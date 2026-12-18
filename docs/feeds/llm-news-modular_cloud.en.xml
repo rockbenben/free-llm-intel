@@ -7,7 +7,124 @@
     <language>en</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-modular_cloud.en.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Tue, 15 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Modular: MAX 26.8: 20 new models across 13 architectures and…</title>
+      <link>https://www.modular.com/blog/max-26-8-20-new-models-across-13-architectures-and-mojo-1-3-sum-types</link>
+      <guid isPermaLink="true">https://www.modular.com/blog/max-26-8-20-new-models-across-13-architectures-and-mojo-1-3-sum-types?li=1</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Full title: Modular: MAX 26.8: 20 new models across 13 architectures and Mojo 1.3: Sum types</description>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=modular_cloud/545e2d81d46e&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=modular_cloud/545e2d81d46e&amp;lang=en">English</a></p>
+<p>December 17, 2026</p>
+<h1>MAX 26.8: 20 new models across 13 architectures and Mojo 1.3: Sum types</h1>
+<p>Modular Team</p>
+<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/6b2341f8758c6b14c2450e1f_Modular-26.8.jpeg" alt=""></p>
+<p>Product</p>
+<p>MAX 26.8 and Mojo 1.3 make it easier to build AI software at every layer, from a PyTorch-style model API down to the systems code that runs it.</p>
+<p><strong>MAX 26.8 includes:</strong></p>
+<ul><li>20+ new models across 13 architectures</li><li>Stabilized PyTorch-like model API</li><li>Hugging Face-style <code>AutoModel</code> for running models without a server</li><li><code>max export</code> to compile models into binaries</li><li>Beta features: a model-agnostic serving engine and quantization workflow</li></ul>
+<p><strong>Mojo 1.3 highlights:</strong></p>
+<ul><li>Sum types: <code>union</code> and <code>enum</code></li><li>A new <code>guard</code> statement</li><li>Better handling of heterogeneous error types</li><li>Type inference on lambdas</li></ul>
+<p>This week, we also launched our new MAX hardware plugin system: all the code you need to bring up a new accelerator is contained in one directory, making it easier than ever to add a new chip to MAX. Read more and explore our example plugins in <a href="https://www.modular.com/blog/accelerating-hardware-bringup-in-max-with-plugins">Accelerating hardware bringup in MAX with plugins</a>.</p>
+<h2>MAX 26.8</h2>
+<p>MAX 26.8 shortens the path from a model's first line of code to production. To write or port a model, you can build on the stabilized PyTorch-like model API. To get started even faster, <code>AutoModel</code>, a Hugging Face-style interface, lets you name a model and run it, no server required. More than 20 new models across 13 architectures work out of the box and can be adapted to specific use cases. Once you’re ready for production, the new <code>max export</code> command compiles a model once into an artifact.</p>
+<p>MAX 26.8 also includes two beta features: a new model-agnostic serving engine and a quantization workflow, which lets you convert existing model checkpoints to formats such as NVFP4, MXFP4, and MXFP8.</p>
+<h3>New model architectures</h3>
+<p>In MAX 26.8, we focused on adding popular models, introducing more than 20 across a range of families:</p>
+<ul><li><strong>Moonshot AI:</strong> Kimi K3 and <a href="https://huggingface.co/moonshotai/Kimi-K3.1-Pro">Kimi-K3.1-Pro</a>, with text and image input.</li><li><strong>DeepSeek:</strong> <a href="https://huggingface.co/nvidia/DeepSeek-V4.1-Flash-NVFP4">DeepSeek-V4.1-Flash</a> in MXFP4 and NVFP4, with data- and expert-parallel serving, DSpark speculative decoding, image input, and constrained tool calling.</li><li><strong>Mistral:</strong> <a href="https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B-NVFP4">Mistral-Large-4-1T-A52B</a> in NVFP4, with text and image input and DSpark speculative decoding. Runs on the new engine.</li><li><strong>Muse Spark:</strong> <a href="https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B-NVFP4">Muse-Spark-Open-816B-A42B</a> in NVFP4, with its <a href="https://huggingface.co/Inferact/Muse-Spark-Open-DSpark">DSpark draft model</a>.</li><li><strong>Thinking Machines:</strong> <a href="https://huggingface.co/thinkingmachines/Inkling-2-Small">Inkling-2-Small</a> and <a href="https://huggingface.co/thinkingmachines/Inkling-2-Mini">Inkling-2-Mini</a>, both with text and image input.</li><li><strong>Tencent:</strong> <a href="https://huggingface.co/tencent/Hy4-FP8">Hy4</a>, <a href="https://huggingface.co/tencent/Hy4-preview-FP8">Hy4-preview</a>, and <a href="https://huggingface.co/tencent/Hy4-flash">Hy4-flash</a>, with MTP and DFly speculative decoding.</li><li><strong>Reflection:</strong> <a href="https://huggingface.co/reflection/Beam-1.0-501B-A23B-NVFP4">Beam-1.0-501B-A23B</a> in NVFP4, with a <a href="https://huggingface.co/reflection/Beam-1.0-501B-A23B-DFlash2">DFlash2 draft model</a> for speculative decoding.</li><li><strong>LiquidAI LFM3 family:</strong><a href="https://huggingface.co/LiquidAI/LFM3-1.7B">LFM3-1.7B</a> and <a href="https://huggingface.co/LiquidAI/LFM3-1.7B-Base">LFM3-1.7B-Base</a> for text<a href="https://huggingface.co/LiquidAI/LFM3-VL-2B">LFM3-VL-2B</a> for image and video input<a href="https://huggingface.co/LiquidAI/LFM3-Omni-2B">LFM3-Omni-2B</a> for text, image, and video together<a href="https://huggingface.co/LiquidAI/LFM3-Audio-2B">LFM3-Audio-2B</a> for audio</li><li><strong>LiquidAI d1 and LFM2:</strong> <a href="https://huggingface.co/LiquidAI/d1-2B">d1-2B</a> and <a href="https://huggingface.co/LiquidAI/d1-Omni-2B">d1-Omni-2B</a> with text, image, and video input, plus LFM2-VL checkpoints.</li><li><strong>poolside:</strong> <a href="https://huggingface.co/poolside/Laguna-S-2.1-NVFP4">Laguna-S-2.1</a> in NVFP4.</li><li><strong>Ricursive:</strong> <a href="https://huggingface.co/ricursiveAI/Ripple-65B-Preview-NVFP4">Ripple-65B</a> Base and NVFP4 previews.</li><li><strong>Recursive:</strong> <a href="https://huggingface.co/RecursiveSI/flint">Flint</a>.</li></ul>
+<h3>Model APIs are stable</h3>
+<p>With MAX 26.8, the <code>max.nn</code>, <code>max.tensor</code>, and <code>max.functional</code> packages are out of experimental and are now the default way to write models. Using these new APIs, one can write a model eagerly, the way you would in PyTorch, and MAX will run it as efficiently as you would if you were to run it in production. <a href="https://www.modular.com/blog/reintroducing-max-module">Reintroducing MAX's Module</a> covers the design and technical details in depth.</p>
+<p>If you're upgrading from the previous version, change your <code>max.experimental.<em></code> imports to <code>max.</em></code>. The previous graph-based APIs are deprecated, remain available in <code>max.nn.legacy</code>, and are planned for removal in MAX 27.1. We also provide a <a href="https://github.com/modular/skills/tree/main/migrate-max-v2-to-v3">skill</a> to help you migrate from the legacy APIs.</p>
+<p>MAX 26.8 also introduces the <code>AutoModel</code> and <code>AutoPipeline</code> APIs. Modeled after Hugging Face’s high-level API, they make it easy to run MAX pipelines in Python without starting a server. In 26.8, they accept chat messages and images and support multiple modalities, including image-generation models such as FLUX. Set <code>eager=True</code> to run a model operation by operation, step through it in <code>pdb</code>, and print real tensor values for debugging.</p>
+<p>python</p>
+<pre><code>from max.pipelines import AutoModel, AutoTokenizer
+
+tokenizer = AutoTokenizer(&quot;LiquidAI/LFM3-1.7B-Base&quot;)
+inputs = tokenizer([&quot;The capital of France is&quot;])
+with AutoModel(&quot;LiquidAI/LFM3-1.7B-Base&quot;, max_length=4096) as model:
+    result = model.generate(**inputs, max_new_tokens=8, top_k=1)
+print(tokenizer.decode(result.sequences[0], skip_special_tokens=True))</code></pre>
+<p>The <code>LLM</code> class has been removed; use <code>AutoModel</code> or <code>AutoPipeline</code> instead. Start with the <a href="https://max.modular.com/develop/">model developer guides</a> and the <a href="https://llm.modular.com/">LLM book</a> to learn the new API; the book walks you through building and serving an LLM from scratch.</p>
+<h3>Compile once with <code>max export</code></h3>
+<p>Once you've authored a model, it's ready to deploy. MAX 26.8 introduces <code>max export</code>, which compiles a model into a single <code>.m</code> artifact containing its compiled graphs, tokenizer, and serving settings. You can then serve the artifact with <code>max serve --model</code> without recompiling. <code>max export</code> also supports cross-compilation via the <code>--target</code> flag, so you can build artifacts for your production hardware from a different machine.</p>
+<p>bash</p>
+<pre><code>max export --model LiquidAI/LFM3-1.7B --max-batch-size 16 --output lfm3.m
+max serve --model lfm3.m</code></pre>
+<h3>Beta: New MAX serving engine</h3>
+<p>MAX 26.7 introduces a new engine for MAX serving, which is available as a beta. <a href="https://github.com/modular/modular/tree/main/max/mach">The new engine is source available</a> and powers Modular Cloud. From an end user’s perspective, usage is unchanged: you still run it via <code>max serve</code>, which serves OpenAI-compatible API endpoints.</p>
+<p><strong>Why a new engine:</strong> every feature now works for every model, because the engine has no model-specific code. It reads what each model needs from the artifact <code>max export</code> produces, so speculative decoding with algorithms such as EAGLE, DFlash, and DSpark, multimodal input, structured output, and every other serving feature work across all the models listed above. GPU nodes also skip compilation at startup. We've moved all Modular Cloud workloads to the new engine and are actively investing in it. We plan to remove the older engine in early 2027, and new features will land only in the new engine.</p>
+<p><strong>Plans to rewrite MAX serving engine in Mojo</strong></p>
+<p>The new engine is written in Rust, which raises the question: why not write it in Mojo? The short answer is that we plan to. Mojo is entering <a href="https://mojolang.org/docs/roadmap/#phase-2">Phase 2</a> of its development, transitioning from a language for coding accelerators to a systems programming language. Over the next few releases, we plan to migrate the engine from Rust to Mojo incrementally. We don’t want to rush the process; instead, we want to design the right interfaces and language features so the MAX serve rewrite rests on a solid foundation.</p>
+<h3>Experimental: Quantization workflow</h3>
+<p>MAX 26.7 introduces a new quantization workflow with <code>max quantize</code>, which lets you convert existing model checkpoints to formats such as NVFP4, MXFP4, and MXFP8. This supports a complete deployment workflow in MAX: quantize a model to a low-precision format, test it, and deploy it. You can choose which layers to quantize and use the <code>--error-report-dir</code> flag to report precision loss for each layer. The following quantizes the <code>feed_forward</code> layers from the original Bfloat16 format into NVFP4 and then serves the model.</p>
+<p>bash</p>
+<pre><code>max quantize --model LiquidAI/LFM3-1.7B --quantization-format nvfp4 \
+  --targets 'feed_forward\.w2$' --output ./lfm3-nvfp4
+max serve --model ./lfm3-nvfp4</code></pre>
+<h2>Mojo 1.3</h2>
+<p>Mojo developers already know <code>struct</code>: it requires all its values to be initialized and acts as an &quot;and&quot; type (a product type, for the language nerds). Mojo 1.3 adds <code>enum</code> and <code>union</code> to represent mutually exclusive values, also known as &quot;or&quot; types, or sum types.</p>
+<ul><li><code>enum</code> types provide choices between options.</li><li><code>union</code> types add the ability to attach a payload to each choice.</li></ul>
+<p>Mojo also introduces a new <code>guard</code> statement, which provides compiler guarantees for early exits from functions. It also works with <code>union</code> types to bind values without adding indentation. Here is an example combining <code>enum</code>, <code>union</code>, and <code>guard</code>, which pair well with the pattern matching introduced in Mojo 1.2:</p>
+<p>mojo</p>
+<pre><code>enum SantaStatus:
+    case naughty
+    case nice
+
+
+union Present(Writable):
+    case toy(String)
+    case coal()
+
+    def write_to(self, mut writer: Some[Writer]):
+        &quot;&quot;&quot;Makes Present conform to Writable&quot;&quot;&quot;
+        match self:
+            case .toy(name):
+                writer.write(&quot;Nice! A new &quot;, name, &quot;!&quot;)
+            case .coal():
+                writer.write(&quot;Oh, no! Coal!&quot;)
+
+
+def check_list(status: SantaStatus, request: String) -&gt; Present:
+    guard status == .nice else:
+        return .coal()
+
+    return .toy(request)</code></pre>
+<p>You can already see <code>enum</code>, <code>union</code> , and <code>guard</code> being used across the Modular codebase, where they are leading to notable cleanups.</p>
+<p>Mojo error handling has been enhanced, with <code>try</code> blocks now supporting multiple typed <code>except</code> clauses:</p>
+<p>mojo</p>
+<pre><code>try:
+    read_input()
+    parse_input()
+except IOError as error:
+    recover_io(error)
+except ParseError as error:
+    report_parse_error(error)
+except as error:
+    report_other_error(error)</code></pre>
+<p>Finally, Mojo supports partially typed lambda expressions, reducing the need for type annotations when types can be inferred. For example, Mojo can infer the argument types for <code>apply</code> and the return type of <code>double</code>:</p>
+<p>mojo</p>
+<pre><code>def apply(f: Some[def(Int, Int) -&gt; Int]) -&gt; Int:
+      return f(1, 2)
+
+var b = apply(lambda x, y: x + y)         # infer from the callee argument type.
+var double = lambda (x: Int): x * 2       # result type inferred as `Int`</code></pre>
+<p>Mojo 1.3 also has many other improvements you can find in <a href="https://mojolang.org/releases/v1.3.0/">the full changelog</a>. Upgrade your Mojo projects and try them today.</p>
+<h2>Get started</h2>
+<p>For the full list of changes, see the <a href="https://max.modular.com/releases/v26.8/">MAX changelog</a> and the <a href="https://mojolang.org/releases/v1.3.0/">Mojo changelog</a>. If you're upgrading MAX, remove <code>experimental</code> from your <code>max.experimental.*</code> imports. The previous graph-based layers now live in <code>max.nn.legacy</code>, which will be removed in MAX 27.1. We'd like to hear what you build: share it on the <a href="https://forum.modular.com/">Modular forum</a> or <a href="https://discord.gg/modular">Discord</a>, open an issue or start a discussion on <a href="https://github.com/modular/modular">GitHub</a>.</p>
+<h2>Read more from Modular</h2>
+<p>View all blogs</p>
+<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/6ada33a38fa22d25cecfaab5_ProductReleaseBlogPost-Option_9.1.jpeg" alt=""></p>
+<p>MAX is now source available and open to everyone</p>
+<p>October 22, 2026</p>
+<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/6ada2f7b9f71f84fdcd7ddf1_image.png" alt=""></p>
+<p>Modular 26.7: Opening up MAX</p>
+<p>October 22, 2026</p>
+<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/6a7b1bf1bd5b664c84aac08f_Blog-26.5-sm.jpeg" alt=""></p>
+<p>Modular 26.5: Mojo 1.0 is here!</p>
+<p>August 11, 2026</p>
+<p>Build the future of AI with Modular</p>
+<ul><li><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/68cc733ff9050921bab7782c_emoji-dev.png" alt="Person with blonde hair using a laptop with an Apple logo.">Sign up todaySignup to our Cloud Platform today to get started easily.<a href="https://docs.modular.com/max/get-started">Sign Up</a></li><li><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/68cc733fb111718bbd49ca31_emoji-zoom.png" alt="Magnifying glass emoji with black handle and round clear lens.">Browse open modelsBrowse our model catalog, or deploy your own custom model<a href="https://www.modular.com/models">Browse models</a></li></ul>]]></content:encoded>
+    </item>
     <item>
       <title>Modular: Accelerating hardware bringup in MAX with plugins</title>
       <link>https://www.modular.com/blog/accelerating-hardware-bringup-in-max-with-plugins</link>
@@ -4718,53 +4835,6 @@ comptime THREADS_Y    = 4    #  threads along (y)
 <p>May 19, 2026</p>
 <p>Modverse #54: AMD AI DevDay, New Modular Offices, and a Community That Keeps Shipping</p>
 <p>May 4, 2026</p>
-<p>Build the future of AI with Modular</p>
-<ul><li><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/68cc733ff9050921bab7782c_emoji-dev.png" alt="Person with blonde hair using a laptop with an Apple logo.">Sign up todaySignup to our Cloud Platform today to get started easily.<a href="https://docs.modular.com/max/get-started">Sign Up</a></li><li><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/68cc733fb111718bbd49ca31_emoji-zoom.png" alt="Magnifying glass emoji with black handle and round clear lens.">Browse open modelsBrowse our model catalog, or deploy your own custom model<a href="https://www.modular.com/models">Browse models</a></li></ul>]]></content:encoded>
-    </item>
-    <item>
-      <title>Modular: The path to Mojo 1.0</title>
-      <link>https://www.modular.com/blog/the-path-to-mojo-1-0</link>
-      <guid isPermaLink="true">https://www.modular.com/blog/the-path-to-mojo-1-0?li=1</guid>
-      <pubDate>Fri, 05 Dec 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=modular_cloud/f15470fce080&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=modular_cloud/f15470fce080&amp;lang=en">English</a></p>
-<p>December 5, 2025</p>
-<h1>The path to Mojo 1.0</h1>
-<p>Modular Team</p>
-<p>Product</p>
-<p>Just about three years ago, the Mojo language started its journey from little more than an idea. Mojo <a href="https://docs.modular.com/mojo/changelog">has sure grown up a lot since </a><a href="https://docs.modular.com/mojo/changelog">then</a>, pushing the frontiers of <a href="https://www.modular.com/blog/achieving-state-of-the-art-performance-on-amd-mi355----in-just-14-days">today’s latest accelerators</a>, powering MAX (which in turn drives <a href="https://www.modular.com/blog/tts-1-max-ranked-1-speech-model-on-artificial-analysis">world-leading AI models</a>), and being adopted by countless developers for a wide range of applications spanning from <a href="https://github.com/spluta/MMMAudio">audio processing</a> to <a href="https://academic.oup.com/bioinformaticsadvances/article/5/1/vbaf292/8325233">bioinformatics</a>. Today, we’re excited to talk about the next big step in Mojo’s journey: <strong>Mojo 1.0!</strong></p>
-<h2>Our vision for Mojo 1.0</h2>
-<p>We recently published <a href="https://docs.modular.com/mojo/vision">our vision for Mojo as a language</a> and why Modular built it in the first place. To quote from that document:</p>
-<blockquote>Our vision for Mojo is to be the one programming language developers need to target diverse hardware—CPUs, GPUs, and other accelerators—using Python's intuitive syntax combined with modern systems programming capabilities.</blockquote>
-<p>Alongside that, we provided <a href="https://docs.modular.com/mojo/roadmap">our roadmap for Mojo’s development</a>, broken into conceptual phases for the language. <a href="https://docs.modular.com/mojo/roadmap#phase-1-high-performance-cpu--gpu-coding">Phase 1</a> leans into Mojo’s initial killer application: writing high-performance kernels for GPUs and CPUs in a powerful, expressive language. The growing number of people learning GPU programming for the first time with our <a href="https://puzzles.modular.com/">Mojo GPU puzzles</a> is one testament to the value Mojo brings in this area. Mojo has allowed Modular to <a href="https://www.modular.com/blog/achieving-state-of-the-art-performance-on-amd-mi355----in-just-14-days">rapidly get the most out of the latest accelerators</a> on the market and fuels all of <a href="https://www.modular.com/customers">Modular’s AI workloads</a>.</p>
-<p>While we want Mojo to achieve its full roadmap potential over time, we also want to bring an epoch of stability to the Mojo development experience, and thus a 1.0 version. As such, <strong>Mojo will reach 1.0 once we complete the</strong> <strong>goals we’ve listed for Phase 1 in our roadmap</strong>, providing stability for developers seeking a high-performance CPU and GPU programming language.</p>
-<p>Work is well underway for the remaining features and quality work we need to complete for this phase, and we feel confident that Mojo will get to 1.0 sometime in 2026. This will also allow us to <strong>open source the Mojo compiler</strong> <a href="https://docs.modular.com/mojo/faq/#will-mojo-be-open-sourced">as promised</a>.</p>
-<p>While we are excited about this milestone, this of course won’t be the end of Mojo development! Some commonly requested capabilities for more general systems programming won’t be completed for 1.0, such as a robust async programming model and support for private members. Read below for more information on that!</p>
-<h2>Why a 1.0 now?</h2>
-<p>A 1.0 version for Mojo makes sense now for several reasons: first, we’d like to establish an epoch of stability within the Mojo ecosystem. A vibrant and growing community has formed around Mojo, and more people are looking to build larger projects using it. To date, the rapid pace of change in Mojo and its libraries has been a challenge.</p>
-<p>We want to make it much easier to maintain a Mojo project by giving developers the confidence that what they write today won’t break tomorrow. The introduction of semantic versioning, markers for stable and unstable interfaces, and an overall intentionality in language changes will provide an even more solid foundation for someone developing against Mojo 1.x.</p>
-<p>Mojo packages that use stabilized APIs should keep building across the 1.x series, even as we continue to add in new features that don’t make 1.0 itself. This will let the growing number of community Mojo libraries interoperate, unlocking increasingly complex Mojo projects.</p>
-<p>We’re excited to have more Mojicians come to the platform. Announcing a 1.0 for the language will be a sign to the rest of the world to come and try out Mojo, or to come back and see how it has grown since the last time they kicked the tires. That’s why it’s important to us to have an excellent documentation and tooling experience for new and returning developers.</p>
-<p>Planning for Mojo 1.0 has also been hugely valuable to the Modular team, as it provides a forcing function for focus and prioritization. There’s so much that can be worked on when developing a language that it’s helpful to identify what we <strong>weren’t</strong> going to be able to do before 1.0. That lets us direct effort to making a more solid experience for what Mojo is great at today, and polish an initial set of features before adding more.</p>
-<p>Regarding the Mojo standard library, we’ve planned to give sufficient time to run each new language feature through it. This lets us identify bugs or areas of improvement before we call a feature “done”. We also expect 1.0 to have relatively few library features “stabilized” and expand that scope over time incrementally.</p>
-<h2>What’s next after 1.0?</h2>
-<p>Mojo 1.0 will be a milestone to celebrate, but it is only a step in a much longer journey. There are many features that won’t quite make the 1.0 launch, some of which we plan to roll out incrementally in 1.x releases. Many of these features (e.g. a “match” statement and enums) will be backward compatible and won’t break existing code, so we can add them into 1.x releases.</p>
-<p>That said, we know that Mojo 1.0 won’t be perfect! There are some important language features in Phase 2 of the Mojo language roadmap that will introduce breaking changes to the language and standard library. For example, the ability to mark fields “private” is essential to providing memory safety.</p>
-<p>During the development of Mojo 1.x, we will announce plans for a source breaking Mojo 2.0, and will build support for it under an “experimental” flag to allow opt-in support to this language mode. This means the Mojo compiler will support both 1.x and 2.0 packages, and we aim to make them link compatible - just like C++’20 is source incompatible with C++’98, but developers can build hybrid ecosystems. We will then enable package-by-package migration from 1.x to 2.x over time when 2.0 converges and ships.</p>
-<p>Right now we are laser-focused on getting 1.0 out the door, but we have great confidence we’ll be able to navigate this future transition smoothly. Mojo learns a lot great things from Python, as well as from things that didn’t go as well: we’ll do what we can to avoid a transition like Python 2 to 3!</p>
-<h2>Join the community and follow along!</h2>
-<p>Our work towards Mojo 1.0 will be done in the open, and we welcome feedback and pull requests that help make the language even better. There are some great ways to participate:</p>
-<ul><li>Check out the new language and library additions as they roll out on a nightly basis in our open-source <a href="https://github.com/modular/modular"><code>modular</code></a> repository.</li><li>Have detailed discussions about language and interface design in <a href="https://forum.modular.com/">the Modular forum</a>.</li><li>Visit <a href="https://www.modular.com/community">our new community page</a> for even more resources.</li></ul>
-<p>Mojo 1.0 will be a big step for the language in the year to come!</p>
-<p>Discover what Modular can do for you</p>
-<p>Request a demo</p>
-<h2>Read more from Modular</h2>
-<p>View all blogs</p>
-<p>Modular 26.5: Mojo 1.0 is here!</p>
-<p>August 11, 2026</p>
-<p>Modular 26.4: SOTA MoE Serving, Model Bringup via Agent Skills, Mojo 1.0 Beta 2 and More</p>
-<p>June 18, 2026</p>
-<p>Translating to Mojo via AI Agents</p>
-<p>May 13, 2026</p>
 <p>Build the future of AI with Modular</p>
 <ul><li><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/68cc733ff9050921bab7782c_emoji-dev.png" alt="Person with blonde hair using a laptop with an Apple logo.">Sign up todaySignup to our Cloud Platform today to get started easily.<a href="https://docs.modular.com/max/get-started">Sign Up</a></li><li><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/68cc733fb111718bbd49ca31_emoji-zoom.png" alt="Magnifying glass emoji with black handle and round clear lens.">Browse open modelsBrowse our model catalog, or deploy your own custom model<a href="https://www.modular.com/models">Browse models</a></li></ul>]]></content:encoded>
     </item>

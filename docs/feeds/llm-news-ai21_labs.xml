@@ -7,7 +7,97 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-ai21_labs.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Wed, 16 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Harness Optimizer 实战：六个真实场景</title>
+      <link>https://www.ai21.com/blog/real-world-use-cases-harness-optimizer/</link>
+      <guid isPermaLink="true">https://www.ai21.com/blog/real-world-use-cases-harness-optimizer/</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：The Harness Optimizer at work: Six real-world use cases</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=ai21_labs/ba5121e96b11&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=ai21_labs/ba5121e96b11&amp;lang=en">English</a></p>
+<p><em>本文由 </em>Guy Freund**、<em>Assaf Gerner、Guy Rephaeli、Eli Lepkifker、Isgav Davidowitz 和 Niv Granot 撰写。</em></p>
+<p>在 Harness Optimizer 系列的上一篇文章中，我们解释了<a href="https://www.ai21.com/blog/stop-tuning-agents-by-hand-harness-optimizer/">为什么我们不再手动调优 agent</a>，并介绍了 AI21 Harness Optimizer，说明它如何自动为我们调优 agent。它会读取 agent 失败的情况，提出修复方案并进行测试，只保留效果最佳的方案。</p>
+<p>纸面上听起来很不错。真正的问题是，它在实际工作中表现如何。在本系列第二部分中，我们将分享六个真实用例，展示 Harness Optimizer 如何提升准确率、降低成本、缩短延迟——有时三者兼得。</p>
+<p>有些案例来自客户：他们的 agent 已在生产环境中运行，服务真实用户，也产生真实账单。另一些则来自我们自己的 agent：我们发现 Optimizer 能比我们手动调优更快地实现更高质量后，便开始把过去靠手动调优的内部 agent 交给它处理。</p>
+<h3>用例 #1：优化生产环境中的 RAG agent</h3>
+<ul><li><strong>任务：</strong> 我们的一位企业客户运行着一个生产环境 agent，通过接入的工具和数据库回答终端用户的问题，因此每个问题都会触发跨多个工具的复杂检索流程。由于它是一个在线 chatbot，回答必须足够快，同时还要确保答案有依据且质量高。</li><li><strong>配置：</strong> 优化目标：事实准确性、任务完成度、成本和延迟。配置空间：System prompt、工具的可用性及其描述、模型选择和模型参数（temperature、reasoning effort）</li><li><strong>结果：</strong> 留出集上的任务准确率从 73.9% 提升至 76.5%，同时 agent 的成本降低了 2.8×，并保持原有的低延迟。</li></ul>
+<p><img src="https://www.ai21.com/wp-content/uploads/2026/12/aoa2-fig1-rag-agent-score-vs-cost.gif" alt=""></p>
+<p><em>图 1。</em> <em>开发集得分与每 1,000 个问题的成本。基线、其他模型和优化后的 harness 的对比。</em></p>
+<h3>用例 #2：提高 RL 训练的样本效率</h3>
+<ul><li><strong>任务：</strong> 我们的一位企业级 post-training 客户希望用 RL 训练其生产环境 agent 背后的模型。但 RL 需要数万次 rollout，而训练算力有限，因此每次运行都必须尽可能提高样本效率。因此，在开始任何训练之前，我们先用 Harness Optimizer 尽可能提高 agent 的通过率，让 RL 能从更强的起点开始，并大幅减少所需的 rollout。</li><li><strong>配置：</strong> 优化目标：留出集上的通过率。配置空间：System prompt、工具描述和预处理代码</li><li><strong>结果：</strong> 以约 6× 少的 rollout 达到了相同的性能。Harness 优化加上 10 个 RL 步骤，在 6,960 次 rollout 后达到了 77% 的验证得分；而在手写 harness 上进行 RL，需要完整的 40,960 次 rollout 才刚达到 72%。</li></ul>
+<p><img src="https://www.ai21.com/wp-content/uploads/2026/12/aoa2-fig2-rl-sample-efficiency.gif" alt=""></p>
+<p><em>图 2。</em> <em>验证得分与 rollout 总数的对比：在手写 harness 上进行 160 个 RL 步骤，与通过 harness 优化进行 10 个 RL 步骤。</em></p>
+<h3>用例 #3：有时，你真正需要的并不只是 LLM</h3>
+<ul><li><strong>任务：</strong> 我们的一位企业客户找到我们，明确希望通过 post-trained 模型降低其生产环境 agent 的成本，同时保持或提升准确率。在立即开始训练之前，我们先问了一个简单的问题：这项任务真的需要 LLM 吗？</li><li><strong>配置：</strong> 优化目标：pass@1 和成本。配置空间：增加一层可供 optimizer 调优的预处理代码（从空函数开始），仅在确有需要时才使用模型</li><li><strong>结果：</strong> 在 10 个候选方案中，Optimizer 合成了一个 Python 程序，在不调用 LLM 的情况下取得 77.0% 的得分，与 frontier-model agent（GPT-6 Luna，78.5%）相当，且成本为零。</li></ul>
+<p><img src="https://www.ai21.com/wp-content/uploads/2026/12/aoa2-fig3-code-only-pass-at-1-vs-cost.gif" alt=""></p>
+<p><em>图 3。pass@1 与每 1,000 项任务的成本对比，涵盖手写 harness、优化后的 harness 和纯代码方案。</em></p>
+<h3>用例 #4：检测 RL 训练中的奖励作弊</h3>
+<ul><li><strong>任务：</strong> 在 RL 训练期间，模型可能学会在没有真正完成任务的情况下满足评分器要求（reward hacking）。我们构建了一个检测器，在模型训练时读取 rollout，并在模型开始学会作弊时向我们发出警报，以便我们停止运行并检查相关环境。我们还会在运行评测时使用该检测器，报告模型的 reward hacking 率。</li><li><strong>配置：</strong> 优化目标：综合衡量 rubric 区分作弊 rollout 与合规 rollout 的准确性，以及 LLM judge 对 rubric 通用性和领域无关性的评分。配置空间：rubric 数量、rubric 内容，以及每条 rubric 的阈值（如果有任何 rubric 达到其阈值，该 rollout 就会被标记为作弊）</li><li><strong>结果：</strong> 准确率从 77.6% 提升至 97.1%。它也具备泛化能力：在一个新的领域用例中，面对它从未见过的一种作弊方式，它捕获了约 80% 的作弊行为，同时误标为作弊的合规 rollout 不到 1%。</li></ul>
+<p><img src="https://www.ai21.com/wp-content/uploads/2026/12/aoa2-fig4-reward-hack-detector-rounds.gif" alt=""></p>
+<p><em>图 4。</em> <em>经过六轮优化后，Optimizer 尝试的候选方案的准确率，以及逐轮变更记录。</em></p>
+<h3>用例 #5：减少对评测的察觉</h3>
+<ul><li><strong>任务：</strong> 我们与一位向企业客户销售 RL 环境的客户合作，帮助他们防范 eval awareness：模型知道自己正在接受测试，因此表现得与非评测场景下可能不同。</li><li><strong>配置：</strong> 优化目标：受评估模型是否表现出 eval awareness，以及改写是否保留任务目标。配置空间：system prompt、user prompt、工具描述、工具响应</li><li><strong>结果：</strong> 通过改写任务，我们将 eval awareness 从 97% 降至 25%。</li></ul>
+<p><img src="https://www.ai21.com/wp-content/uploads/2026/12/aoa2-fig5-eval-awareness-rewrite.gif" alt=""></p>
+<p><em>图 5。</em> <em>某个任务的改写示例，原始版本为灰色，改写版本为粉色，并展示了改写前后该任务中存在 awareness 的 rollout 数量。</em></p>
+<h3>用例 #6：优化 judge 成本</h3>
+<ul><li><strong>任务：</strong> 在 RL 训练中，评分器通常是 LLM-as-a-Judge：它会为每个 rollout 评分，而一次训练就会累计数万个 rollout。我们的一位企业客户使用 frontier model 作为其生产环境 agent 训练过程中的 judge，每个 rollout 调用三次。我们在 post-training 工作中的目标是每个 rollout 只调用一次，并使用能找到的最小 LLM，同时尽量贴近原始 judge 的评分结果。</li><li><strong>配置：</strong> 成功衡量方式：与原始 judge 的一致性，按 rubric 和最终奖励分别衡量，并与每个 rollout 的成本对比（多目标）。配置空间：judge 模型、评分指令、调用次数、reasoning effort，以及当 judge 是决策模型时的通过阈值</li><li><strong>结果：</strong> 一个每个 rollout 只调用一次的小型 LLM，在 55× 更低的成本下，对 91.8% 的 rubric 判定与原始 judge 达成一致。对于一次包含 100K 个 rollout 的训练，judge 费用从约 $4,000 降至 $70。</li></ul>
+<p><em>图 6。</em> <em>每次包含 100K 个 rollout 的训练中，LLM-as-a-Judge 的成本及其与原始 judge 的一致性：原始 judge 与效果最佳的小型 LLM。</em></p>
+<h2>六项任务，一个循环</h2>
+<p>生产环境 agent、训练任务、作弊检测器、RL 环境、judge。上文详述的用例各不相同，但 Harness Optimizer 调优它们时所遵循的方法始终不变：给 Optimizer 一种评估工作效果的方式，以及它可以调整的参数，然后让它进行搜索。</p>
+<p>同一个 Optimizer 也支持我们在 frontier post-training 平台中开展的 harness 优化工作，为企业客户交付专用的 open model，并配套经过优化的生产环境 harness。</p>
+<p>这是 Harness Optimizer 系列的第二篇文章。第一部分介绍了我们如何构建它，以及构建它的原因。<a href="https://www.ai21.com/blog/stop-tuning-agents-by-hand-harness-optimizer">阅读第一部分</a> <strong>→</strong></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>2026 年，我们不再手动调优智能体，转而构建 Harness Optimizer</title>
+      <link>https://www.ai21.com/blog/stop-tuning-agents-by-hand-harness-optimizer/</link>
+      <guid isPermaLink="true">https://www.ai21.com/blog/stop-tuning-agents-by-hand-harness-optimizer/</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：2026 was the year we stopped hand-tuning agents and built a Harness Optimizer instead</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=ai21_labs/7d3f2f9589c3&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=ai21_labs/7d3f2f9589c3&amp;lang=en">English</a></p>
+<p><em>本文由 Isgav Davidowitz 撰写。</em></p>
+<p>和许多团队一样，多年来，我们在 AI21 一直靠人工调优 agent，从测试公开基准到为客户构建生产环境中的 agent，都是如此。人工调优很繁琐：AI 工程师阅读失败的运行结果、编辑提示词和 agent 参数，然后重新运行评估。无论我们使用脚本还是 coding agent，这项工作都存在重复，且难以标准化。</p>
+<p>然而，潜在的回报让我们坚持了下来。如图 1 所示，围绕模型的 harness 变动，会大幅影响质量和性能。我们知道，一个优秀的 agent 通常意味着 harness 经过了优化。</p>
+<p><em>图 1. 不同模型在两种 harness 中公布的分数。线条显示了差距。</em></p>
+<p>这项工作重复繁琐，却可能带来重大回报。正是这一点促使我们构建 Harness Optimizer（Harness 优化器），将这项工作自动化。我们希望它能够：</p>
+<ul><li>借鉴研究人员的经验</li><li>控制成本，包括优化过程的成本，以及在生产环境中运行优化后的 harness 和模型的成本</li><li>让人类参与其中，以确保可观测性和控制力</li></ul>
+<p>本文是 Harness Optimizer 系列的第一部分，详细介绍了我们的构建成果。第二部分将分享真实应用案例，展示 Harness Optimizer 如何带来显著改善。</p>
+<h2>harness 优化问题</h2>
+<p>harness 是模型周围的脚手架：提示词、工具、技能、控制循环和设置，它们共同将模型转变为 agent。harness 的每个部分都可能影响质量、成本和延迟，因此优秀的优化器必须能够控制 agent 暴露的每项配置（模型、模型参数、提示词、技能、工具等）。为了搜索这个广阔的空间，我们采用进化优化，思路与近期的 <a href="https://arxiv.org/abs/2507.19457">GEPA</a> 和 <a href="https://arxiv.org/abs/2603.28052">Meta-Harness</a> 等研究相同。我们维护一个候选配置池，每一轮都会以池中的某个候选项为父项，生成一个新候选项。接下来选择的父项，旨在推动准确率与成本、延迟之间的 Pareto 前沿，从而同时提升这三个指标（图 2）。</p>
+<p>Pareto 前沿 位于前沿 纳入池中 由其父项生成</p>
+<p><strong>C0</strong>24 个候选项中的第 1 个</p>
+<p><em>图 2. 一次 Terminal-Bench 运行中的 24 个候选项，按尝试顺序排列，展示准确率和每项任务的成本。准确率从 86.7% 提升到最佳候选项 C17 的 96.7%，其每项任务成本为 $0.028。</em></p>
+<p>控制 harness 的所有配置，会让搜索空间变得庞大而复杂。以一个 agent 为例：它有 10 个模型、4 个推理力度等级、4 种答案选择方式、5 种步骤限制、4 种超时设置，以及 4 个可分别开关的工具。即使不修改提示词，可选配置也已超过 51,000 种，实际上让搜索空间几乎无限。</p>
+<h2>利用先验知识引导搜索</h2>
+<p>搜索几乎无限的空间并不现实。一个基础优化器（执行进化循环的简单 agent）总是陷入局部最优，而拥有多年经验的 Forward Deployed Researchers（FDRs，前线部署研究员）则能高效地探索这个空间。我们希望将他们的先验知识融入优化过程，因此为优化器配备了一套算法工具箱。每种工具都是一个独立单元，涵盖 agent 可用的一种分析类型、算法或技能，并说明何时以及如何使用。当一次优化运行发现某项方法效果不错时，它就会加入工具箱，这样当前运行以及未来的运行都能从中受益。</p>
+<p>有些工具很简单，比如一段代码片段，它会将失败情况划分为不同类别，帮助优化器了解需要修复什么（图 3）；或者一个模型筛选阶段，在循环开始前挑选一个既便宜又优秀的模型，因为在循环中测试每个候选模型并不可行。</p>
+<p><em>图 3. 图 2 所示运行在 Harness Optimizer UI 中的“运行仍然失败的原因”面板。它根据每个开发集样例最常出现的错误，对 13 个至少失败过一次的样例进行排序。其中有 10 个样例出现了 API 调用失败或 agent 用尽步骤的情况。这些属于 harness 问题，而非推理错误。每个类别旁边的线条显示了这种情况在各候选项中出现的频率，从第一个候选项到最后一个。</em></p>
+<p>其他工具则更加复杂。例如，选择便宜模型时，pass@1 可能偏低且具有误导性，因此筛选过程还会检查 pass@k，因为当 pass@k 远高于 pass@1 时，测试时扩展可以弥补验证差距。随后，优化器可以将候选项从简单 agent 转为更复杂的架构，例如我们在早前文章 <a href="https://www.ai21.com/blog/the-verifiability-litmus-test-for-agent-design/">The verifiability litmus test for agent design</a> 中讨论过的 generator–verifier–aggregator 多 agent 系统。</p>
+<p>工具箱展现了我们的能力，却没有告诉优化器该如何从分析过渡到提出解决方案，因此我们将其架构拆分为两个组件：</p>
+<ul><li><strong>Analyzer</strong>（分析器）：在每个优化步骤中运行相关分析</li><li><strong>Proposer</strong>（提议器）：读取分析结果，并使用工具箱提出新的 harness 候选项</li></ul>
+<p>这样做减少了上下文用量，整体上也提升了 Harness Optimizer 的性能。至此，搜索过程本身已实现自动化，并由研究人员的知识引导，在基准测试和客户应用场景中都取得了良好结果。接下来要解决的问题，是控制其成本，并让人们能够观察和引导它。</p>
+<h2>在控制成本的同时进行优化</h2>
+<p>优化成本主要来自评估：每个候选项都可能在数千个样例上运行，而进化搜索会尝试许多候选项。我们通过两种方式降低成本：从每次评估中学习，并谨慎选择评估对象。此外，为了控制总支出，我们为整个流程设定预算，同时计入优化和评估成本，并在此预算下达到预期的准确率、成本和延迟目标。</p>
+<p>首先，Harness Optimizer 会从每次评估中学习。经典的进化循环只关注即将被修改的父项，而不会考虑它在祖先候选项中尝试过什么。如果它重新评估了之前几代已经失败的方案，就会造成浪费。为了避免这一点，我们让 Analyzer 获取一路演化而来的完整进化树，包括哪些方法有效、哪些无效。这种方法还有一个额外优势：可以将多个有效候选项组合成一个新提议的候选项，而经典进化优化并不具备这一能力。</p>
+<p>其次，它只在必要时进行评估。在确定一项变更之前，Optimizer 会先在少数几个它应该修复的目标样例，以及少数几个父项已经解决的对照样例上进行快速试运行，然后由 Proposer 根据结果决定接受、修改还是放弃该变更。获接受的候选项接着会在一小批随机样例上与其父项对比：如果获得具有统计显著性的提升，就进入全面评估；如果结果尚不明确，则增加样例，直到信号清晰为止。</p>
+<p>图 4 展示了完整架构。</p>
+<p><em>图 4. Harness Optimizer 的架构。模型筛选阶段会挑选排名靠前的模型。每一轮中，Analyzer 会找出失败原因，Proposer 则做出一项变更；两者都会使用工具箱。候选项会先进行试运行，再分批评估，只有表现更好时才会加入候选池。工程师可以跟进并引导每一步。</em></p>
+<h2>人类参与其中</h2>
+<p>如果优化器只返回最终配置，它就是一个黑箱。我们希望工程师能够观察每个步骤及其背后的推理过程，从而质疑系统的选择，将黑箱变成白箱。图 5 展示了来自我们 UI 的真实示例。</p>
+<p>开发集台账：每个样例的难度、首次解决它的候选项、最常见的失败以及标记。</p>
+<p>运行摘要：关键结果、有效的方法以及走不通的尝试。</p>
+<p>候选项沿袭关系：每个候选项的父项、变更、得分和判定。</p>
+<p>某个候选项与其父项的配置对比。</p>
+<p>候选项存在的原因：背后的推理及所做的变更。</p>
+<p>某个候选项与其父项逐个样例的结果对比。</p>
+<p>某项结果背后的运行过程，逐步呈现。</p>
+<p><em>图 5. Harness Optimizer UI 中的一次运行：台账、摘要、候选项沿袭关系、配置及其推理过程、结果和运行过程。</em></p>
+<p>自主优化还不够完善。Optimizer 仍可能犯错，比如执着于某个模型系列，或追逐无济于事的变更，从而浪费金钱和算力。遇到这些情况，或者工程师有自己的想法时，他们都可以通过界面在特定节点介入、接管并引导搜索（图 6）。</p>
+<p><em>图 6. 一位工程师要求优化器以更便宜的版本替代 C8，并减少 Sonnet 5 的升级调用次数。Optimizer 会分析失败情况并提出下一个候选项。</em></p>
+<p>每次客户合作或研究项目结束后，系统都会跟踪研究人员手动完成的工作，例如他们亲自做出的调整，或是在 Optimizer 之外运行的分析。这些发现会由一位研究人员审核，被标记为有用的内容会自动作为新操作、新分析和新工具加入 Optimizer 的工具箱，使其能够持续改进，并从研究人员的直觉中学习。</p>
+<h2>优化器的当前进展</h2>
+<p>如今，Harness Optimizer 已应用于各类任务：在生产环境中调优编程 agent 和复杂问答 agent、校准评判模型，并参与我们的后训练工作。所有任务都以相同的自动化循环为基础，但使用的工具和人类参与程度各不相同。这正是我们在<a href="https://www.ai21.com/blog/ai21-post-training-platform/">前沿后训练平台</a>中进行 harness 优化所采用的自动化循环。正如图 1 所示，合适的模型与 harness 配对，可以在单靠训练带来的提升之外，进一步提升性能。</p>
+<p>本系列的下一篇文章将介绍真实应用案例和结果。<a href="https://www.ai21.com/blog/real-world-use-cases-harness-optimizer/">阅读第二部分</a> <strong>→</strong></p>]]></content:encoded>
+    </item>
     <item>
       <title>推出 AI21 Platform：面向前沿级专业智能的 AI21 Platform</title>
       <link>https://www.ai21.com/blog/ai21-post-training-platform/</link>
@@ -3060,77 +3150,6 @@ WHERE
 <p>他的完整演讲见下文。</p>
 <p>在这次于巴黎举行的 <a href="https://www.raisesummit.com/">RAISE Summit</a> 的演讲中，Ori 勾勒出了一条实现&quot;AI all the work&quot;的清晰路径。他说，工作无非是六十亿个等待被理解、被拆解为步骤并被正确执行的任务。虽然大语言模型通常能把单个步骤做对——大约有 90% 的成功率——但现实世界的任务需要多个步骤。而当你把步骤串联起来时，那些小错误会不断累积放大。这就是为什么仅靠提示工程对企业来说远远不够。我们需要的是既像提示一样灵活、又像手工编排的工作流一样稳健的东西。</p>
 <p>这正是 <a href="https://www.ai21.com/blog/maestro-technical-overview/">Maestro</a> 背后的理念。它帮助开发者构建企业级的<a href="https://www.ai21.com/blog/maestro-putting-knowledge-to-work/">知识智能体（knowledge agents）</a>，通过生成多个计划、选择最优方案并校验每一个步骤来解决任务。它与具体模型无关（model-agnostic），允许对预算和需求进行控制，并会连同成绩单（report card）和执行图（execution graph）一起返回输出，展示 agent 做了什么以及为什么这么做。我们构建 Maestro，是为了超越单轮推理，给企业一个可以放心托付的系统，让它来……</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>为什么 Grounding 依然是企业 AI 的基石</title>
-      <link>https://www.ai21.com/blog/grounding-bedrock-enterprise-ai/</link>
-      <guid isPermaLink="true">https://www.ai21.com/blog/grounding-bedrock-enterprise-ai/</guid>
-      <pubDate>Wed, 30 Jul 2025 00:00:00 +0000</pubDate>
-      <description>原文标题：Why Grounding is (Still) the Bedrock of Enterprise AI</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=ai21_labs/f148fe05a595&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=ai21_labs/f148fe05a595&amp;lang=en">English</a></p>
-<p>如今的企业领导者早已越过&quot;生成式 AI 在实验室里能干什么&quot;的初始炒作，转而追问这项技术如何在风险受控的生产环境中驱动可度量的业务价值。然而，即便过去一年的 AI 模型取得了非凡进步，部署它们的企业仍然把幻觉<a href="https://cdn.prod.website-files.com/65d0d38fc4ec8ce8a8921654/685ac42fd2ed80e09b44e889_ICONIQ%20Analytics_Insights_The_AI_Builders_Playbook_2025.pdf">列为</a>头号挑战。</p>
-<p>在 AI 这样快节奏的行业里，grounding（事实扎根）或许是个&quot;老&quot;话题，但它仍是那层信心保障——把生成式 AI 从一个投机性的研发项目变成<a href="https://www.ai21.com/blog/how-boards-can-shape-ai-strategy/">董事会级的战略投资</a>。它确保 AI 系统运作的依据不是公共互联网上庞大而通用的信息，而是你的组织那具体、及时、权威的现实。对负责规模化部署 AI 的领导者来说，理解 grounding 是一项战略必需——它直接关联风险缓释、全组织信任和投资回报。</p>
-<p>本文将定义 grounding、探讨为什么忠实（faithful）的 LLM 对企业 ROI 至关重要、检视当前 LLM grounding 的挑战，并分享挑选更擅长 grounding 的 LLM 的一些建议。</p>
-<h2>定义 grounding：从通用知识到企业智能</h2>
-<p>从根本上说，LLM 是一台精密的推理引擎，而不是数据仓库。它的知识是静态的——冻结于训练完成的那一刻——也是通用的——对单个组织的私有数据和独特上下文毫无察觉。LLM 可以写一首关于供应链管理的十四行诗，但它对你的供应链一无所知。</p>
-<p>阻碍企业 AI 广泛采用的最大单一障碍，是 LLM 倾向于生成&quot;看似合理却完全错误&quot;的回答。幻觉是 LLM 工作原理的副产品：生成最可能的词序列，却没有内在的&quot;真&quot;的概念。对企业而言，基于幻觉行事的后果，轻则损害品牌声誉，重则带来重大法律与财务责任。</p>
-<p>一个擅长 grounding 的 LLM，能把模型的语言能力桥接到具体企业的实际上下文上，同时化解幻觉风险。一个良好扎根的系统用具体的外部信息约束 LLM，指示它完全基于所提供的上下文作答，而非其训练数据。换句话说，它对自己的上下文保持忠实。</p>
-<p>最主流的技术是检索增强生成（RAG）。在 RAG 管道里，用户的查询先触发一个检索系统，去组织的可信数据源——CRM、内部 wiki 或数据库——搜索相关信息。这份检索到的、最新的信息连同原始查询一起发给 LLM。模型随后生成一个完全扎根于这些被浮现信息之上的最终答案。这确保输出经过验证、最新，并符合企业的运营现实。</p>
-<p>一个 RAG 驱动的聊天机器人的流程大致如下：</p>
-<p>至关重要的是，这一流程还引入了一层可审计性。一个良好扎根的 AI 系统能对其响应提供来源标注，引用所用的具体文档或段落。这让用户能即刻核验 AI 的主张、追溯其推理，把 LLM 从一个不可预测的黑箱变成透明、可信赖的伙伴。这种可验证性，才是从根本上为 AI 投资去风险的要素。</p>
-<p>有了 grounding，当 LLM 收到外部数据（通过 RAG 或文件上传），它知道如何紧贴这些外部数据。话虽如此，不同模型对检索答案的忠实程度仍有高低。一个忠实的 LLM——一个善于保持扎根的 LLM——让企业可以放心地从自己的 AI 系统获得可靠的响应：既事实正确，又与组织独特的术语、用例和领域对齐。</p>
-<h2>建立信任，解锁企业 ROI</h2>
-<p>不被使用的技术，价值为零。对内部 AI 工具，采用由信任驱动。如果员工认为一个 AI 工具不可靠，他们就不会把它纳入自己的工作流，承诺的生产力增益也就无从兑现。Grounding 正是这份信任赖以铺设的基石。当员工与一个良好扎根的 AI 系统交互，他们得到的答案自带证据基础，形成一个信心的正反馈循环。</p>
-<p>这种信任具有连锁效应，带来可度量的生产力提升和可量化的 ROI。下表总结了 grounding 为何对企业的 AI 领导者重要：</p>
-<table><thead><tr><th><strong>业务驱动力</strong></th><th><strong>实证</strong></th></tr></thead><tbody><tr><td>⬇️ 降低声誉与法律风险</td><td>Google 母公司 Alphabet 在其 Bard 聊天机器人首场 demo 中闹出事实错误后，<a href="https://www.npr.org/2023/02/09/1155650909/google-chatbot--error-bard-shares">蒸发了</a>1,000 亿美元市值。</td></tr><tr><td>⬆️ 提高员工对 AI 工具的内部采用率</td><td>50% 的美国员工<a href="https://www.mckinsey.com/capabilities/mckinsey-digital/our-insights/superagency-in-the-workplace-empowering-people-to-unlock-ais-full-potential-at-work">把</a>不准确列为对生成式 AI 的顾虑——仅次于网络安全（51%）的第二大顾虑。</td></tr><tr><td>⬆️ 提升组织生产力</td><td>LinkedIn 为其客服团队部署了 RAG 系统，约六个月后，<a href="https://arxiv.org/pdf/2404.17723">单问题处理时长中位数</a>下降了 28.6%。</td></tr></tbody></table>
-<p>这些例子揭示一个清晰的模式：可靠扎根的 AI，交付可度量、具有战略意义的回报。</p>
-<h2>直面 grounding 的挑战</h2>
-<p>Grounding 极其有用，但在生产中有效实施它会暴露一连串复杂挑战。从概念验证走向一个稳健、可扩展、可信的 grounded AI 系统，需要在评估、检索和模型行为的复杂权衡中穿行。</p>
-<p>一个基础挑战是客观度量 grounding 的困难。虽然<a href="https://www.ai21.com/blog/rag-evaluation-youre-doing-it-wrong/">没有单一指标能完美刻画总体质量</a>，但一个值得关注的公开 benchmark 是 Google DeepMind 与 Google Research 的 <a href="https://www.kaggle.com/benchmarks/google/facts-grounding">FACTS Grounding</a>。FACTS 评估 LLM&quot;在所提供的长篇文档基础上生成事实准确的响应&quot;的能力，涵盖多种领域。</p>
-<p>FACTS 支持最多 32,000 token，采用两阶段评估：一个响应同时按有用性、以及对照文档的事实准确性来评判。这防止模型用&quot;短小、安全、毫无价值&quot;的答案来刷分。像 FACTS 这样的标准化 benchmark 的建立，其重要性可以说丝毫不亚于技术本身。它确立了一套关于事实性的通用客观语言，给领导者一个量化工具来比较模型、做出有底气的投资决策。</p>
-<p>除度量之外，要构建真正生产就绪的 LLM grounding 系统，还必须应对若干其他挑战：</p>
-<ul><li>精确率 vs. 召回率：RAG 系统的心脏——检索器——面临一个经典权衡。召回率是找齐所有相关信息的能力，精确率是只返回相关信息的能力。为一个调优常常牺牲另一个。取得正确平衡需要高级技术，如结合向量与关键词方法的混合检索，以及用重排过滤噪声。</li><li>创造力 vs. 拒答：LLM 的价值在于综合信息和生成流畅文本。有效的 grounding 需要驯服这种创造力——它同时也是幻觉的源头——把模型限制在可验证的上下文内，同时不扼杀它有效表达的能力。在医疗或金融这类高风险应用中，一个错误答案远比没有答案更具破坏性。这要求超越 LLM 的默认行为（它们被训练成&quot;永远有用&quot;），实现弃权能力（Abstention Ability）——识别信息不足并优雅拒答的能力。</li><li>最新信息 vs. 参数化记忆：当来自 RAG 系统的新信息与 LLM 训练中沉淀的内部旧知识冲突时，就会发生知识冲突。这种情况下，模型可能无视提供的上下文、退回到自己的记忆。缓解之道是选择更善于忠实遵循指令、优先采信来源事实的 LLM。</li></ul>
-<h2>在事实性、效率与成本之间平衡</h2>
-<p>成功穿越这些挑战，需要一个为企业及其生产就绪工作流刻意打造的 LLM。最优秀的忠实 LLM 在事实准确性和上下文连贯性上拿到高分，同时保持低延迟与低成本。三者的平衡确保一个 LLM 真正可规模化使用：既被干系人信任，又契合预算要求。</p>
-<p>一个三者兼备的忠实 LLM，尤其适合需要领域专属可信回答、快速周转、或一次处理海量文档的用例，例如：</p>
-<ul><li>智能企业助手：让员工用自然语言提问，即刻获得基于上下文的准确回答，来源涵盖广泛的可信数据——内部文档、公开记录或网络内容。例如，一位产品经理可以快速检索散落在几十份文档中的过往 PRD、用户反馈和 A/B 测试结果，了解某个功能的完整历史。</li><li>尽职调查与合同审查：查询交易文件或历史合同记录中的具体条款与条件，辅助起草和谈判。例如，公司法务可以在紧迫期限内快速搜索数千页的历史合同、财务报表和公开记录，为其建议提供依据。</li><li>技术手册问答：查询机器文档语料（如用户手册、维修指南、过往事故报告和传感器日志）。例如，在发生故障时，工程师可以即刻排障并解决问题。</li></ul>
-<p>在高度受监管行业运营的组织——满足严格的数据隐私要求是入场券——需要一个可以私有化部署的忠实 LLM：虚拟私有云（VPC）、本地部署，甚至物理隔离（air-gapped）环境。这确保与模型共享的组织信息完全留在组织边界之内，把意外数据泄露的风险降到最低。</p>
-<h2>一个为 Grounding 而造的 LLM</h2>
-<p>在 AI21 Labs，我们构建 Jamba 开放模型家族时，把事实性、效率和成本放在最前面。</p>
-<p>持续、可度量的改进见证了我们提供企业级模型的承诺。最新发布 <a href="https://docs.ai21.com/changelog#introducing-jamba-1-7">Jamba 1.7</a> 专门增强了 grounding——以 FACTS benchmark 度量——它是我们持续专注于构建&quot;对企业给定上下文保持忠实&quot;的 LLM 的缩影。</p>
-<p>Jamba 还拥有 256K token 的上下文窗口，是开放模型中最大的之一，从根本上提升 RAG 的质量。开发者不必检索细碎、割裂的文本&quot;chunk&quot;再祈祷找对片段，而是可以把整份文档或大块连贯章节喂给 Jamba。这极大提高了捕获全部相关信息的概率，让 LLM 能产出细腻、准确得多的答案——尤其对于需要跨多文档综合信息的复杂查询。</p>
-<p>最后，是 Jamba 的核心创新：它的<a href="https://www.ai21.com/blog/announcing-jamba/#h-jamba-offers-the-best-of-both-worlds-nbsp">创新混合架构</a>，将 Transformer 与状态空间模型（SSM）——具体是 <a href="https://www.ai21.com/research/jamba-a-hybrid-transformer-mamba-language-model/">Mamba</a>——结合。这一融合兼得两界之长：Transformer 的高性能与 SSM 处理长信息序列的高效率。</p>
-<h2>把未来建在信任的地基上</h2>
-<p>生成式 AI 对企业的承诺，只有凭借可证明可信、可靠、安全的技术才能兑现。卓越的 grounding 是交付这份信任地基的核心技术学科——它穿越复杂挑战，造就一个从架构起就为企业部署现实而打造的 LLM。</p>
-<p>从一个有前景的 AI 试点走向生产级能力，既需要合适的技术，也需要合适的专长。我们邀请你与我们专家团队交流。一起探索 Jamba 业界领先的 grounding 表现如何为你的 AI 计划去风险、建立持久的信任地基，并释放生成式 AI 在你企业中的全部潜力。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Karpathy 的牵引绳</title>
-      <link>https://www.ai21.com/blog/karpathys-leash/</link>
-      <guid isPermaLink="true">https://www.ai21.com/blog/karpathys-leash/</guid>
-      <pubDate>Wed, 23 Jul 2025 00:00:00 +0000</pubDate>
-      <description>原文标题：Karpathy’s Leash</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=ai21_labs/96adbe0da34f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=ai21_labs/96adbe0da34f&amp;lang=en">English</a></p>
-<p>Andrej Karpathy 近日提醒道，我们对完全自主的 AI agent&quot;兴奋过头了&quot;——并敦促开发者&quot;把 AI 拴在绳子上&quot;。<a href="https://www.ai21.com/blog/karpathys-leash/#d3c1bdbe-2c5d-4883-a520-559005551989">1</a>他的观点直白而真实：先进 AI 的挑战不在于让它行动，而在于确保它可靠地、在边界内行动。</p>
-<h2>复利式的问题</h2>
-<p>如今的大语言模型前一秒还显得超越人类，后一秒就犯下&quot;人类绝不会犯&quot;的错误。<a href="https://www.ai21.com/blog/karpathys-leash/#be075f60-a5fe-4113-a329-2e43e1a5fc49">2</a>但可靠性问题远比单个模型的错误更深。在企业环境中，AI 系统必须在庞大而陌生的动作空间中穿行——由多个工具、数据库和决策点组成的复杂工作流并不在其训练之内。当你把多个 AI 操作串联起来时，错误会以指数级累积。第一步的一个小幻觉，到第五步就成了大事故。</p>
-<p>这正是传统的&quot;prompt-and-pray&quot;做法——把复杂请求丢进 AI 模型然后祈祷好运——在现实应用中失灵的原因。步骤越多，出错的概率越大。对于处理财务分析、尽职调查或研究综合等多步流程的企业来说，这种不可预测性是一票否决项。如果我们不能信任 AI 在复杂工作流中保持专注，就不能把它用于业务关键工作。</p>
-<p>关键在于——正如 Karpathy 所主张的——约束 AI 的行为，本质上就是给我们的 AI agent 系上一条由逻辑、监督和护栏编成的牵绳。</p>
-<h2>超越黑箱 AI：论&quot;受约束的自主&quot;</h2>
-<p>解法在于从根本上重新思考 AI 系统的架构方式。与其依赖单体语言模型端到端地处理复杂任务，我们需要混合架构：把神经推理的灵活性与符号控制系统的可靠性结合起来。</p>
-<p>考虑一种神经-符号（neuro-symbolic）方法：概率性语言模型负责单个步骤内的推理任务，而符号逻辑统辖整个系统——强制执行结构、对照显式要求校验输出，并就资源分配和执行路径做出有原则的决策。这种架构不是限制智能——而是疏导智能。</p>
-<p>这类系统处理复杂任务的起点，是生成把工作量拆解为可管理步骤的结构化执行计划。它们分析任务要求和可用资源，然后构建逻辑工作流，决定执行哪些操作、按什么顺序、投入多少算力。在每个阶段，多种方案会被并行评估，权衡成功可能性与成本。</p>
-<p>校验在多个层面持续发生。不只是检查最终输出，每项要求都被单独校验——既用语言模型做上下文理解，也用确定性代码检查结构性约束。当输出不满足要求时，系统会在继续之前自动纠正。如果生成了多个解，就选择满足全部要求中得分最高的那个。</p>
-<p>其成果是多步 AI 工作流中空前的可靠性与准确性。传统 AI 系统如黑箱般运行，而受约束的架构通过结构化执行计划交付完全的透明——每个决策点都可审计、可调试。用户能完全看到 agent 选择做什么、为什么这么做；同时系统在每一步校验输出，确保整个工作流始终准确，而不是在最后祈祷好运。</p>
-<p>这种全面的方法转化为企业真正需要的务实控制力。用户可以指定离散的要求——无论是内容风格、输出结构、安全护栏还是领域特定约束——系统会独立校验每项要求，在预算内自动尝试纠正，并就该要求成功与否给出详细报告。同时，显式的算力预算限制和延迟约束在选择执行路径时会被遵守，在彻底性与效率之间动态权衡。这些系统不只是产出答案，它们交付完整的履行报告，精确展示每项要求是如何被满足的，并对整个过程以及途中所做的任何纠正保持完全透明。</p>
-<h2>企业的当务之急</h2>
-<p>这种方法重塑了组织用 AI 处理复杂高风险任务的方式。以财务尽调为例——一个可能需要分析数百份文档、提取特定事实、交叉验证数字并以精确格式呈现发现的过程。传统 AI 模型可能生成一份令人信服、却包含捏造事实或遗漏关键细节的报告。</p>
-<p>有了受约束的 AI 架构，我们可以放心地自动化这样的工作流。系统规划每一步（检索文档、识别关键事实、编制结构化报告），对照显式要求校验每一条内容，并附带一条完整的审计轨迹交付结果——精确记录每项要求是如何达成的。</p>
-<p>企业不再需要赌一个可能脱轨的聪明 AI。它们可以部署通过透明、经校验的执行赢得信任的受约束 AI agent——既拓展可能的边界，又牢牢处于掌控之中。</p>
-<h2>把理论付诸实践</h2>
-<p>这些不只是理论概念。在 AI21，我们已经把这一理念实现在 <a href="https://www.ai21.com/maestro/">AI21 Maestro</a> 中——我们用于构建可靠知识智能体的企业系统。这个平台证明：受约束的自主不是限制——而是解放。用正确的架构约束绑定 AI，反而让它在企业环境中得以成就更多。</p>
-<p>Karpathy 的牵绳，最终关乎的是可问责性，而非束缚。这正是 AI 成为业务关键工作中可靠伙伴所需要的。未来不属于无边界的 AI，而属于在边界内可靠行动的 AI。</p>
-<ul><li><a href="https://www.businessinsider.com/openai-cofounder-andrej-karpathy-keep-ai-on-the-leash-2025-6#:~:text=Andrej%20Karpathy%20thinks%20we%27re%20getting,agents%20that%20act%20without%20supervision">https://www.businessinsider.com/openai-cofounder-andrej-karpathy-keep-ai-on-the-leash-2025-6</a> <a href="https://www.ai21.com/blog/karpathys-leash/#d3c1bdbe-2c5d-4883-a520-559005551989-link">↩︎</a></li><li>ibid <a href="https://www.ai21.com/blog/karpathys-leash/#be075f60-a5fe-4113-a329-2e43e1a5fc49-link">↩︎</a></li></ul>]]></content:encoded>
     </item>
   </channel>
 </rss>

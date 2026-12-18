@@ -7,7 +7,435 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-huggingface.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Wed, 16 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>为 Agents 中的模型交接微调 NVIDIA Nemotron 3.5 Decision</title>
+      <link>https://huggingface.co/blog/nvidia/nemotron-decide-handoff</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/nvidia/nemotron-decide-handoff</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Fine-Tuning NVIDIA Nemotron 3.5 Decision for Model Handoff in Agents</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/2a314de7e867&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/2a314de7e867&amp;lang=en">English</a></p>
+<h1>微调 NVIDIA Nemotron 3.5 Decision，决定智能体何时交接模型</h1>
+<p>Enterprise + Article</p>
+<p>发布于 December 17, 2026</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/H0GgexWE8-tqMR2i2O2Lp.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/H0GgexWE8-tqMR2i2O2Lp.png" alt="缩略图"></a></p>
+<h2>重点</h2>
+<p>我们微调了 <strong>Nemotron 3.5 Decision</strong>，使其能够预测编码智能体何时可以将执行任务交接给另一个模型。与单独使用能力更强的模型相比，在 Terminal-Bench 2.1 上，由 Nemotron 3.5 Decision 指导的 Switchyard 交接策略在解决率相近的情况下，将 actor API 开支降低了 <strong>44.2%</strong>；在 DeepSWE 1.1 上，API 开支降低了 <strong>39.0%</strong>，解决率低了 2.95 个百分点。</p>
+<ul><li>在 DeepSWE 1.1 上，在我们测试的最高阈值下，高效模型处理了 <strong>72.9% 的编码请求</strong>，但仅占 actor API 开支的 <strong>15.4%</strong>。</li><li>我们使用一个更大的语言模型作为教师模型。它会检查每条已完成的执行轨迹，并标记最早的合适交接点（如有）。</li><li>我们训练 Nemotron 3.5 Decision，使其仅根据每轮可用的任务和历史记录，预测教师模型给出的标签。</li><li>当就绪度分数超过可配置阈值时，<strong>Switchyard</strong> 会将下一条请求和完整对话历史发送给高效模型。</li></ul>
+<h2>一个任务，两个模型</h2>
+<p>例如，在 Terminal-Bench 2.1 的 fix-git 任务中，一名开发者切换分支后找不到最近对网站所做的修改。能力更强的模型通过 <code>git reflog</code> 找到了缺失的提交。Switchyard 随后将任务交接给高效模型，由它解决合并冲突并恢复这些修改。</p>
+<p>两种方法都让智能体在两次运行中成功解决了任务。交接将每次运行的平均 API 成本从 $0.22 降至 $0.08，减少了 <strong>65%</strong>。</p>
+<p>这种方法借鉴了 NVIDIA Research 的 <a href="https://research.nvidia.com/labs/lpr/agentbaton/">AgentBaton</a>。该研究发现，只要时机把握得当，从能力更强的模型向高效模型交接一次，就能保留大部分准确率。本文则基于 Nemotron 3.5 Decision 构建了同类就绪度检测器，并将其部署在 Switchyard 中。</p>
+<h2>Switchyard 如何交接任务</h2>
+<p><a href="https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/">发布文章</a>介绍了 Switchyard 与 Nemotron 3.5 Decision 的集成。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/mpChOAPrnLQXq9iTUJ2eu.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/mpChOAPrnLQXq9iTUJ2eu.png" alt="前 3 轮工具调用中，Nemotron 均返回 NOT_READY。当能力更强的模型在第 4 轮找到崩溃原因时，Nemotron 返回 READY。Switchyard 将完整历史和工具传递给高效模型，由它修复 bug 并运行测试。"></a></p>
+<p><strong>图 1. 使用 Switchyard 进行交接路由</strong></p>
+<p>每项任务都由能力更强的模型启动。每轮工具调用结束后，Switchyard 会将原始任务、截至目前的所有工具调用和结果，以及先前的 NOT_READY 决策发送给 Nemotron。Nemotron 利用这些历史记录对两个选项进行评分。</p>
+<ul><li><strong>NOT_READY</strong> 表示能力更强的模型应继续调查。</li><li><strong>READY</strong> 表示智能体已解决主要技术上的不确定性，并找到一条高效模型可以遵循的方案。</li></ul>
+<p>当 READY 概率超过阈值时，Switchyard 会将下一条请求路由给高效模型。交接是单向的，因此高效模型会使用完整对话历史，并访问相同的工具来处理剩余所有请求。READY 分数是需要针对自己的工作负载进行调整的阈值，并非经过校准的正确概率。</p>
+<h2>从过往运行中学习</h2>
+<p>我们收集了 1,727 条编码执行轨迹，涵盖 1,338 个 SWE-rebench 任务，其中包括多个 LLM 和智能体框架产生的成功与失败运行。对于每条轨迹，教师模型都会找出小模型最早可以接手的轮次。我们根据这一选择为每轮工具调用打标签。</p>
+<p>例如，在图 2 中，教师模型选择了第 9 轮，因此我们将第 1–8 轮标记为 NOT_READY，其余轮次标记为 READY。如果没有轮次符合条件，我们就将所有轮次都标记为 NOT_READY。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/_Q2Y4NBkcDcTg7IZBWDsJ.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/_Q2Y4NBkcDcTg7IZBWDsJ.png" alt="教师模型检查全部 12 轮工具调用，并选择第 9 轮进行交接。第 1–8 轮标记为 NOT_READY，第 9–12 轮标记为 READY。每次预测时，Nemotron 都只会看到任务以及截至该轮为止的历史记录。"></a></p>
+<p><strong>图 2. 从智能体执行轨迹生成训练样本</strong></p>
+<p>我们构造每个样本时，都假设智能体在该轮之前一直由能力更强的模型继续执行。输入中的早期决策始终为 NOT_READY。这样一来，即使 Nemotron 3.5 Decision 错过了第一次交接机会，也能学会识别合适的交接时机。</p>
+<p>教师模型检查了完整运行记录，但每轮工具调用都会生成一个独立训练样本，其中只包含当时可用的历史记录。以第 8 轮为例，Nemotron 看到的是任务和前 8 轮内容，与实时会话中的情况一致。我们按任务划分了由 98,000 多条已标注决策构成的数据集，并根据上下文长度筛选样本。最终训练集包含 52,260 个样本，其中 READY 和 NOT_READY 各占一半。验证和测试时，我们保留了原始类别分布。</p>
+<h2>微调决策模型</h2>
+<p>我们微调 Nemotron 3.5 Decision，使其预测编码智能体是否已 READY 或 NOT_READY 交接任务。我们使用 accuracy 模式，即模型一次评估一个问题。其双向编码器会处理完整执行历史，并在单次前向传播中对两个选项进行评分，支持最长 <strong>128K tokens</strong> 的输入。</p>
+<table><thead><tr><th>字段</th><th>交接决策的表述方式</th></tr></thead><tbody><tr><td><strong>状态</strong></td><td>原始任务、截至目前的工具调用和结果，以及先前的 NOT_READY 决策</td></tr><tr><td><strong>问题</strong></td><td>智能体是否已消除足够的不确定性，可以由较小的模型接手？</td></tr><tr><td><strong>选项</strong></td><td>READY 和 NOT_READY</td></tr><tr><td><strong>训练目标</strong></td><td>教师模型对当前轮次给出的标签，用于计算损失</td></tr></tbody></table>
+<p>我们对注意力层和前馈层应用低秩适配（LoRA），并冻结预训练权重和决策头。训练使用 rank 16、alpha 32、零 dropout、1 × 10⁻⁵ 的学习率，以及 32 的全局批量大小。</p>
+<p>微调 Nemotron 提高了决策准确率，优于基础 Nemotron 模型。下表展示了基础模型和微调模型在包含 13,367 条决策的验证集上的表现。本文报告的验证结果以及两个实时编码基准的结果，均使用同一个微调模型。</p>
+<table><thead><tr><th>模型</th><th>准确率</th><th>Macro F1</th><th>READY 精确率</th><th>READY 召回率</th></tr></thead><tbody><tr><td>基础模型</td><td>76.00%</td><td>0.748</td><td>86.57%</td><td>74.90%</td></tr><tr><td>微调模型</td><td><strong>86.95%</strong></td><td><strong>0.859</strong></td><td><strong>91.98%</strong></td><td><strong>87.67%</strong></td></tr></tbody></table>
+<p>在验证集上，微调使模型与教师模型的一致度提高了 <strong>10.9 个百分点</strong>。当教师模型将某轮标记为 NOT_READY 时，模型有 14.4% 的概率预测为 READY，低于之前的 21.9%。</p>
+<h2>在编码基准上评估 Switchyard 的交接策略</h2>
+<p>两个基准都使用了相同的 LoRA 适配器，该适配器基于 Nemotron 3.5 Decision 的内部版本训练。其基础权重与公开发布版本不同。对于每个基准，我们都从同一家服务提供商选择了不同的一对能力更强和效率更高的模型，并在不同路由策略中固定使用这一对模型。我们将 Switchyard 的交接策略与计划后执行路由以及单独使用每个模型进行比较。对于每种策略，我们报告已解决任务的百分比，以及编码模型每轮通过的 API 成本。</p>
+<p>在 Terminal-Bench 2.1 上，我们使用相同的交接提示和 0.5 的 READY 阈值，测试了 Nemotron 的基础版本和微调版本。微调使 Switchyard 的解决率从 74.16% 提高到 78.65%。平均而言，Switchyard 每轮多解决了四个任务，额外成本为 $5.51。</p>
+<p>在两轮测试中，微调后的策略平均解决了 89 个任务中的 70 个，而能力更强的模型单独运行时解决了 69 个。鉴于运行次数较少，我们将这一个任务的差距视为持平。每轮 actor API 开支降低了 <strong>44.2%</strong>，从 $51.58 降至 $28.79。在相同阈值下，基础版 Nemotron Decision 在两轮测试中的交接中位数均为第 6 轮工具调用。微调后，中位交接轮次推迟到了第 10 轮和第 11 轮，让能力更强的模型有更多时间调查任务。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/w1P0NYAhGcBsDJT8XWy-J.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/w1P0NYAhGcBsDJT8XWy-J.png" alt="在 Terminal-Bench 的 89 个任务上进行两轮测试，微调后的交接平均解决率为 78.65%（标准差 3.18 个百分点），每轮成本为 $28.79（标准差 $4.01）。能力更强的模型两次都解决了 69 个任务，即 77.53%，每轮成本为 $51.58（标准差 $1.62）。仅使用提示词的交接平均解决率为 74.16%，成本为 $23.28。单轮测试中，计划后执行解决率为 73.03%，成本为 $27.98；高效模型的解决率为 69.66%，成本为 $5.80。"></a></p>
+<p><strong>图 3. 在 Terminal-Bench 2.1 上使用固定 READY 阈值进行交接</strong></p>
+<p>我们在相同的 113 个 DeepSWE 1.1 任务上测试了五个 READY 阈值。图 4 报告了每种配置进行三轮完整测试后的平均值和标准差。</p>
+<p>阈值为 0.9 时，Switchyard 每轮比阈值为 0.8 时多解决约四个任务，平均额外成本为 $9.28。它解决了 66.08% 的任务，而能力更强的模型单独运行时为 69.03%，同时 actor API 开支降低了 <strong>39.0%</strong>。较低的阈值可能会在能力更强的模型还没有消除足够不确定性时就交接任务。阈值为 0.6 时，高效模型处理了 83.7% 的编码请求；尽管 API 成本超过单独使用高效模型时的两倍，总体解决率却与单独使用高效模型相同。计划后执行策略解决的任务少于单独使用高效模型的情况。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/evmGvf-nO_fWs1I_zaDC-.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/evmGvf-nO_fWs1I_zaDC-.png" alt="在 DeepSWE 的 113 个任务上进行三轮测试时，0.9 阈值在五种交接设置中解决率最高。Switchyard 以每轮 $61.69 的成本解决了 66.08% 的任务，而能力更强的模型单独运行时以每轮 $101.16 的成本解决了 69.03%。在 0.8 阈值下，Switchyard 以每轮 $52.41 的成本解决了 62.24% 的任务。"></a></p>
+<p><strong>图 4. DeepSWE 1.1 上五种 READY 阈值下的交接表现</strong></p>
+<p>将 READY 阈值从 0.5 提高到 0.9 后，中位交接轮次从第 12 轮工具调用推迟到第 20 轮。在 0.9 阈值下，高效模型处理了 <strong>72.9%</strong> 的编码请求，但仅占 API 成本的 <strong>15.4%</strong>。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/NNRnCDchbkemxVkZe8-jK.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/NNRnCDchbkemxVkZe8-jK.png" alt="将 READY 阈值从 0.5 提高到 0.9 后，中位交接轮次从第 12 轮工具调用推迟到第 20 轮。高效模型处理的编码请求占比从 86.2% 降至 72.9%。在 0.9 阈值下，339 次运行中有 15 次由能力更强的模型处理完整个任务。"></a></p>
+<p><strong>图 5. DeepSWE 1.1 上的交接时机和请求分配</strong></p>
+<p>Switchyard 会在每次工具返回结果后调用决策模型，直到发生交接。每次运行的调用次数平均为：阈值 0.5 时 12.1 次，阈值 0.9 时 22.3 次。每次调用都会重新读取不断增长的历史记录，因此模型每次运行的平均输入 token 数量几乎增加了三倍，从 261,000 增至 733,000。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/6yYnx8fvY62zyEI8MOmdb.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/6yYnx8fvY62zyEI8MOmdb.png" alt="将 READY 阈值从 0.5 提高到 0.9 后，每次运行调用决策模型的平均次数从 12.1 次增至 22.3 次。每次调用都会重新读取不断增长的历史记录，因此每次运行的平均输入 token 数量从 261,000 增至 733,000。"></a></p>
+<p><strong>图 6. DeepSWE 1.1 上的决策模型推理工作负载</strong></p>
+<h2>经验与局限性</h2>
+<p><strong>交接时机很重要。</strong> 在预测为 NOT_READY 后，Nemotron 会在下一次工具调用时再次评估任务。如果它过早预测为 READY，较小的模型就得独自完成任务。</p>
+<p><strong>教师模型也可能出错。</strong> 即使审查了完整的执行轨迹，教师模型也只能估计较小的模型在某个调用轮次能否成功。即使模型匹配了每个标签，也仍可能过早或过晚交接。</p>
+<p><strong>最佳阈值取决于工作负载和模型组合。</strong> 测试多个阈值，并选择满足目标解决率的最低成本方案。</p>
+<h2>接下来是什么？</h2>
+<p>我们正在探索如何利用强化学习，根据实际执行结果帮助 Nemotron 学会何时交接任务。通过在同一任务的多次运行中改变交接时机，我们可以衡量时机对任务成功率和 API 成本的影响。我们的目标是学习一种策略，以较低成本优先选择成功运行。</p>
+<h2>开始使用</h2>
+<ul><li>探索 <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16">NVIDIA Nemotron 3.5 Decision 8B 模型卡</a>。</li><li>按照 <a href="https://docs.nvidia.com/nemo/automodel/recipes-e2e-examples/nemotron-3-5-decision">NVIDIA NeMo AutoModel 微调指南</a>，使用你自己的数据集调整 Nemotron Decision。</li><li>探索 <a href="https://github.com/NVIDIA-NeMo/Switchyard">NVIDIA NeMo Switchyard</a>，进一步了解编程智能体中的模型路由。</li><li>阅读 <a href="https://arxiv.org/abs/2610.35959">AgentBaton 论文</a>，了解单次交接路由背后的研究。</li></ul>
+<h2>本文提及的模型 1</h2>
+<p>这位作者的更多文章</p>
+<h2>NVIDIA Kumo-Labs 表格语言预测模型将表格上下文学习带到 LLM</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt=""></li></ul>
+<p>50</p>
+<p>2026年12月15日</p>
+<h2>Nemotron 模型背后的开放数据</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt=""></li></ul>
+<p>52</p>
+<p>2026年12月10日</p>
+<h3>社区</h3>
+<h2>本文提及的模型 1</h2>]]></content:encoded>
+    </item>
+    <item>
+      <title>为 Molmo 3 的 vLLM 添加分割和无文本指向功能</title>
+      <link>https://huggingface.co/blog/allenai/molmo3-vllm</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/allenai/molmo3-vllm</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Adding segmentation and text-free pointing to vLLM for Molmo 3</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/26040c66e29c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/26040c66e29c&amp;lang=en">English</a></p>
+<h1>为 Molmo 3 向 vLLM 添加分割和无文本指点功能</h1>
+<p>企业文章</p>
+<p>发表于 December 17, 2026</p>
+<p>📄 <a href="https://allenai.org/papers/molmo3">技术报告</a> | 🤗 <a href="https://huggingface.co/collections/allenai/molmo3">模型与数据</a> | 💻 <a href="https://github.com/allenai/molmo3-vllm">vLLM 插件</a></p>
+<p><a href="https://www.datocms-assets.com/64837/1797437069-molmo3-vllm-six-steps-cover.png"><img src="https://www.datocms-assets.com/64837/1797437069-molmo3-vllm-six-steps-cover.png" alt="在 Ai2 米色背景上，线框立方体通过一条粉色虚线路径，穿过六个倾斜的深青色平面，连接到一个粉色圆圈的抽象插图"></a></p>
+<p>几周前，我们发布了 <a href="https://allenai.org/blog/molmo3">Molmo 3</a>，这是对 <a href="https://allenai.org/blog/molmo2">Molmo 2</a> 视觉语言模型（VLM）的一次更新，支持许多新的 3D 和 grounding 任务。Molmo 3 采用了一种新的 grounding 架构方法，模型通过基于注意力的指点头和分割头来生成点和掩码。</p>
+<p>关于 Molmo 3 的详细内容，我就留给<a href="https://allenai.org/blog/molmo3">原文</a>和<a href="https://allenai.org/papers/molmo3">技术报告</a>介绍了。这里，我将讲述自己把 Molmo 3 移植到 vLLM 的经历。vLLM 是一个用于优化 LLM 和 VLM 推理的代码库。vLLM 是一款很棒的开源工具，但它并未针对容纳这类模型改动而设计，因此我们不得不使用不少技巧，将 Molmo 3 所需的组件塞进它的模型流水线中。我还会谈谈自己编写这个项目代码的经历，以及代码基础设施如何影响 AI 模型设计这一更普遍的问题。</p>
+<h2>Molmo 3 模型</h2>
+<p>首先，快速介绍一下 Molmo 3，以及指点头和分割头的工作方式。</p>
+<p><a href="https://www.datocms-assets.com/64837/1797288140-molmo3-vllm-1.png"><img src="https://www.datocms-assets.com/64837/1797288140-molmo3-vllm-1.png" alt="Molmo 2 架构，展示视觉 transformer、连接器和语言模型"></a></p>
+<p><em>以 Molmo 2 为例的流程示意图。</em></p>
+<p>如上图所示，Molmo 3 采用了相当标准的 VLM 方法，将<em>语言模型</em>、<em>视觉 transformer</em>（ViT）和<em>连接器</em>结合起来。</p>
+<ul><li>ViT 处理图像，为每个 14x14 图像块生成 ViT 特征。</li><li>连接器对这些特征进行池化，生成覆盖 28x28 图像块的池化特征。这些池化特征会作为<em>视觉 token</em>提供给语言模型。</li><li>语言模型处理这些视觉 token 和输入文本的嵌入，为每个 token 生成隐藏状态，并预测下一个 token。</li></ul>
+<h3>指点和分割</h3>
+<p><a href="https://www.datocms-assets.com/64837/1797288140-molmo3-vllm-2.png"><img src="https://www.datocms-assets.com/64837/1797288140-molmo3-vllm-2.png" alt="Molmo 3 如何选择用于指点和分割的图像区域"></a></p>
+<p>典型的 VLM 通过直接以文本形式输出图像坐标来进行指点（例如，生成“x=64.2, y=45.2”）。在 <a href="https://arxiv.org/abs/2603.28069">MolmoPoint</a> 中，我们指出这是一种本质上笨拙且低效的方法，并发现使用基于注意力的指点头能够提升性能和学习效率。Molmo 3 采用了这种方法，并将其扩展到支持分割。其工作方式如下：</p>
+<ul><li>为图像的不同区域构建 image keys，并分为三个粒度级别：<em>patch</em> keys 根据每个视觉 token 构建，代表一个 28x28 图像块，使用该 token 的最终隐藏状态；<em>subpatch</em> keys 根据连接器池化之前的 ViT 特征构建，代表 14x14 区域；<em>location</em> keys 代表每个 subpatch 内的 16 个区域，每个区域标记一个 3.5x3.5 像素范围，并由 ViT 特征构建。</li><li>将 grounding token 加入词表。用于指点的有三个：<code>&lt;|PATCH|&gt;</code>、<code>&lt;|SUBPATCH|&gt;</code>、<code>&lt;|LOCATION|&gt;</code>；用于分割的有一个：<code>&lt;|MASK|&gt;</code>。</li><li>当模型接收到指点 token 作为输入时，会激活一个指点头。该指点头使用 token 的最终隐藏状态构建一个查询向量，然后通过点积注意力，用它对相应粒度级别的 keys 进行评分。这些头会选出得分最高的 key 并返回其索引，我们称之为<em>location IDs</em>。</li><li>模型通过输出 token 序列 <code>&lt;|PATCH|&gt;</code> <code>&lt;|SUBPATCH|&gt;</code> <code>&lt;|LOCATION|&gt;</code>，以由粗到细的方式进行指点，在每个粒度级别逐步选择更精细的位置。后处理会将这些 location IDs 转换回图像坐标。</li><li>将这些 grounding token 作为输入时，模型会根据它们选定的位置构建特征，并将这些特征加到后续 token 的嵌入中，以此把它们的 location IDs 编入输入嵌入。</li><li>模型通过输出一个 <code>&lt;|PATCH|&gt;</code> token 来生成粗粒度的锚点，然后输出 <code>&lt;|MASK|&gt;</code> token，激活掩码头。该头会构建 patch、subpatch 和 location 查询，并使用相同的 keys 对这些查询进行评分。将分数相加后即可生成分割掩码。后处理会调整掩码大小，使其与原始输入图像一致。</li></ul>
+<p>此外还有许多细节，包括为查询向量和 key 向量添加 RoPE 嵌入以标记它们与最近生成的点之间的相对距离，以及在判断模型何时应停止或继续指点时进行特殊处理。这些内容我就留给<a href="https://allenai.org/papers/molmo3">技术报告</a>介绍了。</p>
+<h2>vLLM</h2>
+<p>以上就是 Molmo 3；现在来看看我们需要将它整合进的 vLLM 框架。vLLM 使用以下流水线处理请求：</p>
+<p><a href="https://www.datocms-assets.com/64837/1797288140-molmo3-vllm-3.png"><img src="https://www.datocms-assets.com/64837/1797288140-molmo3-vllm-3.png" alt="标准 vLLM 推理流水线"></a></p>
+<ul><li><code>pre_process</code> 运行 tokenizer 并应用 chat template。它会生成一串模型将用作输入的 token IDs，其中包含视觉 token 的占位符。</li><li><code>embed_multimodal</code> 运行 ViT 和连接器，生成视觉 token。</li><li><code>embed_input_ids</code> 对文本 token IDs 进行嵌入，并用来自 <code>embed_multimodal</code> 的图像嵌入填充视觉 token 占位符，生成一个二维输入张量。</li><li><code>forward</code> 在预填充和解码阶段运行语言模型，并使用 KV cache 跟踪注意力层生成的 keys 和 values。它会输出 transformer 的最后一层隐藏状态。</li><li><code>compute_logits</code> 运行最终的线性层，根据这些隐藏状态生成 logits。</li><li><code>post_process</code> 对生成的 token 进行反分词，得到文本输出。</li></ul>
+<p>这对大多数 VLM 来说都没问题，但指点头和分割头虽然只增加了少量额外参数，却大幅增加了复杂性，因为它们在各个步骤之间引入了更多依赖关系。对于 Molmo 3，流程图需要变成这样：</p>
+<p><a href="https://www.datocms-assets.com/64837/1797288140-molmo3-vllm-4.png"><img src="https://www.datocms-assets.com/64837/1797288140-molmo3-vllm-4.png" alt="Molmo 3 中指点和分割所需的额外依赖关系"></a></p>
+<p>额外的箭头可真不少。从上到下：</p>
+<ul><li><code>pre_process</code> 现在需要保存每张图像的一些关键元数据，包括哪些 ViT patches 被池化以构建每个视觉 token 的映射、每个 ViT patch 对应的像素坐标（两者合起来称为<em>位置映射</em>），以及原始图像尺寸。我们需要这些元数据，以便在 <code>post_process</code> 阶段将各个头生成的 location IDs 解码回图像坐标，并在 <code>forward</code> 中进行记录管理。<code>pre_process</code> 还需要为输入消息中的任何 grounding token 获取 location IDs，并将它们传给 <code>embed_input_ids</code>，以便用于嵌入输入 grounding token。</li><li><code>embed_multimodal</code> 需要传递 ViT 特征，因为嵌入 location IDs 和构建图像 keys 都需要这些特征。</li><li><code>forward</code> 需要跟踪一些 grounding 状态。例如，它需要记住上一个生成步骤是否输出了 <code>&lt;|PATCH|&gt;</code> token，以及选中的 location ID，以便将该 location ID 嵌入输入嵌入中。<code>compute_logits</code> 也需要访问该状态，因为它需要确保 grounding token 按正确顺序生成（例如，只有在生成 <code>&lt;|PATCH|&gt;</code> 后才能生成 <code>&lt;|SUBPATCH|&gt;</code>）。</li><li><code>post_process</code> 需要位置映射和图像尺寸，以便将选定位置转换成图像坐标中的点，并将掩码调整到原始图像尺寸。</li></ul>
+<p>在普通的 PyTorch <code>Module</code> 中，要容纳这些组件并不难，因为 <code>forward</code> 会端到端地生成 logits；但 vLLM 的结构更加规整，因此处理起来更复杂。</p>
+<h2>在 vLLM 中运行 Molmo 3</h2>
+<p>为了解决这个问题，我们会用各种旁路和技巧，把信息传到需要的地方。这会有点乱，请耐心看下去。</p>
+<h3>pre_process</h3>
+<p>输入 grounding token 需要有输入 location IDs 用于嵌入，因此请求需要有一种方式包含这些 IDs，并将它们传送到嵌入阶段。我们的做法是把 location IDs 偷渡进 token 序列本身。诀窍是向 tokenizer 添加一些模型永远不会实际使用的假 token，但可以用来搭载额外信息。具体来说，我们添加类似 <code>&lt;|PATCH_591|&gt;</code> 的 token，它表示带有 location ID 591 的 <code>&lt;|PATCH|&gt;</code> token。<code>pre_process</code> 会将这些 token 加入 tokenizer，把查询改写为使用这种扩展 token 格式，然后让 vLLM 像往常一样将扩展后的 token IDs 传给 <code>embed_input_ids</code>，后者再将这些 IDs 转回“常规” token IDs 和 location IDs。</p>
+<p>位置映射也需要传递给 <code>forward</code>。为此，我们先将它传给 <code>embed_multimodal</code>。这次很简单，因为它会接收来自 <code>pre_process</code> 的任意关键字参数。图像尺寸也以同样方式传入，<code>embed_multimodal</code> 会继续传递这两者。</p>
+<p>要将点或掩码作为输入发送，我们允许客户端采用两种方式：（1）发送扩展 token 格式的文本，这种方式便于继续与模型对话，因为我们可以让 vLLM 以这种格式返回 token；或者（2）发送一个包含点或其他 grounding 对象的 JSON 对象。在后一种情况下，预处理器会检测这些对象，将它们 tokenize 成 token 和 location IDs，并用作输入。</p>
+<h3>embed_multimodal</h3>
+<p>这个函数运行 ViT 和连接器来获取图像嵌入。它还需要将来自 <code>pre_process</code> 的位置映射和图像尺寸，以及 ViT 特征，一并传递给 <code>forward</code>。vLLM 会缓存这个函数对每张图像的输出，避免重复计算，因此我们必须确保使用缓存输出而非调用该函数时不会出问题。</p>
+<p>为此，我们又用了一个技巧：vLLM 预期这个函数返回与模型嵌入宽度相匹配的张量。不过，它实际上从不检查宽度，而且该张量只会传给我们自己的 <code>embed_input_ids</code>，因此我们可以悄悄返回一个更宽的张量而不被察觉。因此，我们的策略是把所有内容打包进自己的扩展输出张量。每一行包含：</p>
+<ul><li>图像嵌入，和往常一样。这是 vLLM 认为它拿到的唯一内容。</li><li>用于池化并构建该 token 的 ViT 特征。</li><li>对每个视觉 token 重复的位置映射和图像尺寸。</li></ul>
+<p>由于张量类型为 bf16，只能精确表示不超过 256 的整数，因此我们将每个整数拆分成多个以 256 为底的数字，每个数字分别存储为一个 bf16 值。</p>
+<p>这种方法与缓存机制配合得很好，因为 vLLM 会直接存储这个扩展张量，并在同一张图像用于多个请求时重复使用它。</p>
+<h3>embed_input_ids</h3>
+<p>这个函数会获取扩展图像嵌入，用于通过旁路传递 ViT 特征；还会获取扩展 token ID，用于通过旁路传递位置 ID。它会解包这两者，以还原原始 token ID 和图像嵌入，并将它们嵌入同一个序列。位置 ID 暂时还不会嵌入序列；这需要跟踪一些状态（例如，要正确嵌入 <code>&lt;|SUBPATCH|&gt;</code> token，你需要知道 <code>&lt;|PATCH|&gt;</code> token 选中了什么），因此在 <code>forward</code> 中执行这一步会更方便，因为那里本来就会跟踪这些状态。</p>
+<p>这个函数还需要将通过旁路传递的数据交给 <code>forward</code>。此时我们已经不能再使用任何小技巧：输出嵌入必须是正确的大小，因为它会被写入 vLLM 预先为输入嵌入分配的一块内存，因此我们无法再重复使用返回扩展张量的办法。</p>
+<p>好在这里可以采用简单的方案。我们在模型中添加一个字段，把额外数据放进去，然后在调用 <code>forward</code> 时再取出来。这样做可行，是因为 vLLM 每一步都会先调用 <code>embed_input_ids</code>，紧接着调用 <code>forward</code>。</p>
+<h3>forward</h3>
+<p><code>forward</code> 会像往常一样运行 LLM，也就是说，它会执行预填充和单步解码。此外，它还要完成 vLLM 不知道的三项工作：为 grounding token 提供正确的输入嵌入、运行指向和分割头，以及跟踪这些任务在解码步骤之间所需的状态。</p>
+<p>首先，每个 grounding token 后续 token 的嵌入都会使用位置 ID 和 ViT 特征进行更新。这些嵌入通过轻量级编码器生成，编码器使用图像嵌入或 ViT 特征，处理每个 grounding token 所选位置对应的特征。</p>
+<p>对于任何图像 token，都会使用其最终隐藏状态和 ViT 特征来构建图像键。</p>
+<p>接着需要缓存图像键（供指向和分割头使用），也需要缓存 ViT 特征（用于嵌入后续的 grounding token）。此外，<code>forward</code> 还需要跟踪关于先前生成的 grounding token 的一些状态，这些状态对于 RoPE 嵌入以及确保 grounding token 按有效顺序生成是必需的。所有这些共同构成 grounding 状态。</p>
+<p>这很棘手：<code>forward</code> 会同时处理许多请求，其中一些处于预填充阶段，另一些处于解码阶段。请求的顺序没有保证，而且会随着请求完成而在不同步骤之间变化；vLLM 也可能为了释放内存而抢占某个请求，之后再重新启动它。</p>
+<p><a href="https://github.com/vllm-project/vllm-omni">vLLM-Omni</a> 为我们解决了这个问题。vLLM-Omni 是 vLLM 的扩展，主要面向生成图像或音频的多阶段模型；但对我们来说，关键在于它的模型运行器会为每个请求提供一个字典，用于跟踪任意状态。将我们的实现切换为使用 vLLM-Omni，而不是基础版 vLLM，意味着我们可以用这个字典来存储 grounding 状态。</p>
+<p>默认情况下，我们会将大型张量卸载到 CPU。这样做成本很低，因为每个 grounding token 只会读取少数几行。我们也支持将它们存储在单独的 KV cache 组中（<code>MOLMO3_GROUNDING_STORE=kv</code>），这样它们就会留在 GPU 上，并纳入 vLLM 的内存管理。</p>
+<p>vLLM-Omni 还为我们提供了一种返回指向和分割头输出的方法：我们的 <code>forward</code> 会返回一个 <code>OmniOutput</code>，其 <code>multimodal_outputs</code> 字段会将头部输出与隐藏状态一同携带。vLLM-Omni 会按请求收集这些输出，并将其附加到请求结果中，供 <code>post_process</code> 获取。我们用它来返回这些头部预测的位置 ID 和掩码。</p>
+<p>我们还会将位置映射和图像尺寸存储在图像之后生成的第一个输出 token 的 <code>multimodal_outputs</code> 中，供 <code>post_process</code> 获取。图中从 <code>pre_process</code> 指向 <code>post_process</code> 的箭头，实际就是通过这种方式实现的。</p>
+<p>当 vLLM 重新启动被抢占的请求时，它会对提示词以及迄今生成的所有内容重新执行预填充。这意味着我们还需要跟踪每个请求使用的位置 ID，以便请求被重放时，可以用这些 ID 重新构建 grounding token 的嵌入。</p>
+<h3>compute_logits</h3>
+<p>还需要最后一处旁路传递：<code>compute_logits</code> 需要屏蔽一些 token，以阻止模型预测无效的 grounding token（例如，它必须按 <code>&lt;|PATCH|&gt;</code>、<code>&lt;|SUBPATCH|&gt;</code>、<code>&lt;|LOCATION|&gt;</code> 的顺序进行预测）。我们再次使用模型字段来处理这件事（依赖于 <code>compute_logits</code> 紧接在 <code>forward</code> 之后调用这一事实）；<code>compute_logits</code> 会检查最近生成的是哪些 grounding token，然后按需屏蔽输出 logits。</p>
+<h3>post_process</h3>
+<p><code>post_process</code> 会获取 token ID，以及通过 <code>multimodal_outputs</code> 字段传递过来的位置 ID、位置映射和图像尺寸。现在，它拥有了解码位置 ID 并将其转换为图像像素坐标所需的所有信息，也可以通过调整大小和阈值处理 <code>forward</code> 输出的软掩码来构建最终分割结果，再将其压缩为游程编码后返回。</p>
+<h2>结论</h2>
+<p>综合来看，数据在这个移植实现中的实际流向，以及每一步传递数据的旁路如下：</p>
+<p><a href="https://www.datocms-assets.com/64837/1797288140-molmo3-vllm-5.png"><img src="https://www.datocms-assets.com/64837/1797288140-molmo3-vllm-5.png" alt="Molmo 3 vLLM 插件中的数据流与旁路"></a></p>
+<h3>局限性</h3>
+<p>这些小技巧导致 vLLM 存在一些局限性：</p>
+<ul><li>由于难以让内存预分配与 grounding 头正确配合，vLLM 默认的 <code>FULL_AND_PIECEWISE</code> 和 <code>FULL</code> 编译模式不受支持。</li><li>前缀缓存、流水线并行和推测解码也不受支持。</li><li>不支持束搜索。</li></ul>
+<h3>编码事后总结</h3>
+<p>这项工作使用了 Claude Opus 5.1 到 5.4；我几乎没有亲手编写代码。我确实花了很多时间与智能体反复讨论如何解决技术问题。我通常不会遇到最新一代编码智能体的能力局限，但这个项目中确实遇到了一些：</p>
+<ul><li>智能体有时会断言某件事不可能实现；然后我让它看看其他模型是如何实现的，它才意识到已经有现成方案。总体而言，智能体似乎不太会主动研究基于同一框架构建的其他模型是如何解决问题的。</li><li>智能体有时会找到一个一开始就不太合适的方案，却继续不断打补丁、反复调整，直到勉强能用。这包括花了很长时间尝试使用模型字段处理输入位置 ID，或尝试通过 <code>embed_multimodal</code> 到 <code>embed_input_ids</code> 的旁路传递；这两种情况下其实都存在更好、也更直接的方案。</li></ul>
+<p>顺带一提，构建这个项目还发现了一个 <a href="https://github.com/vllm-project/vllm/issues/52306">vLLM 核心 bug</a>：图像 token 可能会被错误拆分，并以分块的形式送入 <code>forward</code>。这会轻微降低在图像 token 上使用双向注意力的模型的性能，但更重要的是，它会破坏我们的方案，因此我们在压力测试期间发现了这个错误。</p>
+<h3>基础设施锁定</h3>
+<p>这项工作所涉及的投入让我开始思考一种可以称为“基础设施锁定”的现象：软件基础设施针对某些模型类型优化得过于彻底，以至于不利于人们尝试其他方向。这种情况可以理解——大量的性能优化，以及对更简单 API 的追求，自然会促使基础设施对其支持的模型做出一些假设，而这些假设在实践中往往确实能带来好处。</p>
+<p>然而，作为研究人员，很难不对这如何限制我们愿意考虑的解决方案范围感到担忧。即便是非常学术的项目，也深知能够顺畅融入现有软件生态系统是项目的一大优势；而以部署或广泛采用为目标的项目，则会受到更强的这种激励。</p>
+<p>这并不是在批评 vLLM。它确实为支持广泛的架构做出了努力，包括 SSM 和混合模型；而且 Molmo 3 能够作为插件获得支持，完全无需分叉，这一点也值得肯定。尽管如此，我认为我们仍应警惕这种效应将模型形态推向一个局部最优点——尽管这是一个非常好的局部最优点。研究社区可以通过不过度看重短期可部署性来避免这种情况；基础设施维护者在模型 API 中尽可能保留灵活性，也会大有裨益。</p>
+<h2>本文提及的合集 1</h2>
+<p>该作者的更多文章</p>
+<h2>使用 Google Cloud TPU 训练下一代 Olmo</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
+<p>24</p>
+<p>2026 年 12 月 10 日</p>
+<h2>SPECTER3：用于科学检索和专利检索的嵌入</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
+<p>20</p>
+<p>2026 年 12 月 8 日</p>
+<h3>社区</h3>
+<h2>本文提及的合集 1</h2>]]></content:encoded>
+    </item>
+    <item>
+      <title>Granite Switch 4.1.2：用 Granite Switch 增强前沿模型</title>
+      <link>https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/ee706ac25855&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/ee706ac25855&amp;lang=en">English</a></p>
+<h1>Granite Switch 4.1.2：借助 Granite Switch 增强前沿模型</h1>
+<p>企业文章</p>
+<p>发布于 December 17, 2026</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6484ca4d5ff9a3d2ee52a83b/RDHnCNSs8NlWkVcBS3bZF.gif"><img src="https://cdn-uploads.huggingface.co/production/uploads/6484ca4d5ff9a3d2ee52a83b/RDHnCNSs8NlWkVcBS3bZF.gif" alt="granite_switch_patterns"></a></p>
+<p><a href="https://github.com/generative-computing/granite-switch">Granite Switch</a> 项目采用模块化的模型开发方式。10 月，我们发布了 <a href="https://huggingface.co/blog/ibm-granite/granite-switch-4-1">Granite Switch 4.1.0</a> 和 <a href="https://huggingface.co/blog/ibm-granite/granite-switch-4-1-1">Granite Switch 4.1.1</a>，展示了如何组合和更新决策、守护和语音能力，而无需重新训练基础模型。我们发布的 <a href="https://huggingface.co/ibm-granite/granite-switch-4.1-30b">Granite Switch 4.1.2</a> 重点介绍了改进后的 Decision adapter 的性能，以及小型 Switch 模型如何与闭源前沿模型协同工作。此次更新包括：</p>
+<ul><li><strong>Granite Switch Decision adapter 性能提升</strong>，并介绍 AskIBM 如何使用 Granite Switch 做出比前沿模型更快的路由决策</li><li><strong>一套实用的 agent adapter 函数</strong>（查询澄清、可回答性检查、幻觉检测和引用生成），以 MCP 服务器的形式提供，供任何具备工具调用能力的模型或 agent 使用</li></ul>
+<h3>Granite Switch 4.1.2 中更新的决策能力</h3>
+<p>在 Granite Switch 4.1.2 中，我们使用新的训练目标重新训练了 Granite 4.1 8B 和 30B 的 <a href="https://huggingface.co/ibm-granite/granitelib-core-r1.0/blob/main/decision/README.md">Decision adapter</a>。该目标会奖励将正确选项排在首位，并给出与模型实际置信度相符的概率。结果是 <a href="https://huggingface.co/spaces/multimodalart/jev-decision-index">Jev Decision Index</a> 的各个类别都大幅提升。30B LoRA 的总分从 53.8 提升至 67.6，8B LoRA 从 48.2 提升至 64.4，aLoRA 版本也取得了类似的提升。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6484ca4d5ff9a3d2ee52a83b/jdvN-Fbs6ZoXSVVo8BdXb.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6484ca4d5ff9a3d2ee52a83b/jdvN-Fbs6ZoXSVVo8BdXb.png" alt="decision adapter improvement"></a></p>
+<p>Granite Switch 的这一最新版本现在可以利用 vLLM 新支持的 /v1/systemone endpoint：发送一个状态和几个带标签的问题，即可获得每个选项经过校准的概率，无需提示工程或自定义读取代码。一次请求可以同时询问多个问题，并由同一个模型回答。</p>
+<p>此外，你也可以在实时聊天中直接使用 Decision aLoRA 及其缓存复用功能。它会在包含问题的用户轮次启用，而该轮之前的对话可以与主模型共享提示缓存。因此，更新后的 Decision adapter 非常适合路由任务。</p>
+<h4>从基准测试到实践：将 Granite Switch Decisions 用作 AskIBM 的路由器</h4>
+<p>AskIBM 是一个企业 AI agent，可帮助 IBM 员工查找内部知识、服务和工作流程。它每天处理约 20,000 次聊天，服务对象超过 250,000 名员工。每一轮对话中，它都会决定是执行快速操作（例如创建 IT 工单或查询经理信息）、直接根据 IBM 内部搜索结果回答，还是将问题转交给一个或多个专业 agent。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6484ca4d5ff9a3d2ee52a83b/jwTvCjnX4aityeNQf75Vs.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6484ca4d5ff9a3d2ee52a83b/jwTvCjnX4aityeNQf75Vs.png" alt="AskIBM"></a></p>
+<p>目前，这项路由工作由 Claude Sonnet 5 完成。该调用的中位耗时为 8.5 秒，也是每次聊天中最高的固定成本。AskIBM 团队测试了 <a href="https://huggingface.co/ibm-granite/granite-switch-4.1-8b">Granite Switch 4.1 8B</a> 能否更快地做出相同决策。团队将三个 Switch adapter 组合成一个 Granite Switch 模型，并在一块 GPU 上运行：</p>
+<ul><li>一个<strong>快速操作</strong> adapter，用于识别可完全跳过路由的请求</li><li>一个<strong>路由器</strong> adapter，用于决定是直接根据搜索结果回答，还是将问题交给一个或多个专业 agent</li><li>一个<a href="https://huggingface.co/ibm-granite/granitelib-guardian-r1.0/tree/main/guardian-core"><strong>防护栏</strong></a> adapter，用于筛查每条消息中的提示注入尝试</li></ul>
+<p>快速操作 adapter 和路由器 adapter 都是自定义 adapter：它们以我们 <a href="https://huggingface.co/ibm-granite/granitelib-core-decision/blob/main/decision/README.md">Decision adapter</a> 的早期版本为基础，使用各自的数据进行微调，然后共同组合成一个 Switch 模型。快速操作和路由器 adapter 共享一个提示缓存，因此对话只需处理一次，而不必分别处理。</p>
+<p>加入这些 adapter 后，模型占用空间仅增加约 3.5%。在实验室测试中，使用全部三个 adapter 完成一个完整轮次的中位耗时为 3.65 秒。这比 Claude 模型单独进行路由调用所需的 8.5 秒快了一倍多。在 1,000 个训练中未见过的真实轮次上，路由器 adapter 有 85% 的时间做出了与 Claude 相同的回答或路由决策。对于快速操作，我们之前的 Decision adapter 函数开箱即用时判断正确率为 69%；在 AskIBM 数据上微调后，正确率达到 87%，与 AskIBM 目前在生产中使用的专用分类器相当。</p>
+<h3>Granite Switch：闭源前沿模型的工具</h3>
+<p>无论在哪个领域，agent 都应该能够执行许多常见功能，包括检查信息来源、请求澄清、检查自身回答是否存在幻觉，以及引用来源。Granite Switch 4.1.2 现在预装了专为执行这些 agent 功能而设计的 adapter。将其作为 MCP 服务器提供后，任何模型（不只是 Granite）都可以利用自身原生的工具调用能力，在 agent 循环中委托 Granite Switch 执行这些功能——类似于“打电话向朋友求助”。</p>
+<p>例如，在这个演示中，基于 Claude Opus 构建的 agent 会在 agent 循环中调用 Granite Switch 工具，获取查询澄清、可回答性检查、幻觉检测和引用生成方面的帮助。</p>
+<p>我们在 <a href="https://arxiv.org/abs/2602.23184">MT-RAG-UN</a> 上测试了这一模式。这是一个包含 507 段多轮对话的基准，专门围绕难题构建：问题含糊不清，或文档无法回答问题。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6484ca4d5ff9a3d2ee52a83b/aJcIyV00iJLZaZCCes7uE.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6484ca4d5ff9a3d2ee52a83b/aJcIyV00iJLZaZCCes7uE.png" alt="switch as a tool call"></a></p>
+<p>借助 Granite Switch，agent 在三项指标上都有提升，其中含糊问题方面的提升最大：在 78 段含糊对话中，它有 67 段提出了澄清问题，而单独使用时只有 31 段。</p>
+<h3>开始使用</h3>
+<p>Granite Switch 的设计初衷是让你无需重新训练模型，就能为模型添加新技能。通过 4.1.2，这些技能不再局限于 Granite。任何支持工具调用的 agent 都可以将路由、澄清或事实核查等特定任务交给 Granite Switch，同时由前沿模型处理其余工作。立即试用：</p>
+<ul><li>阅读 <a href="https://huggingface.co/ibm-granite/granitelib-core-r1.0/blob/main/decision/README.md">Decision adapter 模型卡</a>，了解更新后的 4.1.2 结果和用法。</li><li>浏览 <a href="https://github.com/generative-computing/granite-switch">GitHub 上的 Granite Switch</a>，构建自己的 adapter 并将它们组合到同一个 checkpoint 中。</li><li>通过 <a href="https://github.ibm.com/kndtran/granite-switch-mcp-external">Granite Switch MCP server</a>，将 agent adapter 函数连接到你自己的 agent。</li></ul>
+<h2>本文提及的模型 4</h2>
+<h2>本文提及的 Spaces 1</h2>
+<p>该作者的更多文章</p>
+<h2>Granite Docling V2：用于端到端文档转换的紧凑型视觉语言模型</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/639bcaa2445b133a4e942436/CEW-OjXkRkDNmTxSu8Egh.png" alt=""></li></ul>
+<p>51</p>
+<p>November 30, 2026</p>
+<h2>Granite Embedding Vision R2：快速、灵活的视觉文档搜索</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/639bcaa2445b133a4e942436/CEW-OjXkRkDNmTxSu8Egh.png" alt=""></li></ul>
+<p>16</p>
+<p>November 30, 2026</p>
+<h3>社区</h3>
+<h2>本文提及的模型 4</h2>
+<h2>本文提及的 Spaces 1</h2>]]></content:encoded>
+    </item>
+    <item>
+      <title>绘制 AI 评估生态图谱：专业知识、访问权限与开放性</title>
+      <link>https://huggingface.co/blog/mapping-evaluation-ecosystem</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/mapping-evaluation-ecosystem</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/995fb32450b5&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/995fb32450b5&amp;lang=en">English</a></p>
+<h1>绘制人工智能评估生态系统：专业性、准入性和开放性</h1>
+<p>发布于 2026 年 12 月 17 日</p>
+<p>第三方评估提供了对人工智能系统的外部审查，并在部署前后评估其安全性和保障性方面发挥着重要作用。开放权重模型、公共基准和开源评估工具的可用性不断增加，使更广泛的研究人员社区能够评估模型功能、调查潜在危害并开发适合不同部署环境的防护措施。</p>
+<p>借鉴我们与 <a href="https://evalevalai.com/">EvalEval Coalition</a>（一个由评估研究人员和从业者组成的开放社区）的合作以及最近评估者会议上的讨论，我们研究了如何在评估生态系统中分配前沿模型的访问权限、评估的风险范围以及开放评估基础设施在扩大参与和促进公众监督方面的作用。</p>
+<p><strong>我们推出了第三方 AI 评估者 Rolodex，这是一个包含 72 个参与 AI 评估的组织的交互式目录，以及有关开放性和披露的指导，以支持更强大的评估生态系统。</strong> Rolodex 汇集了有关组织专业知识、之前的评估活动、公开记录的承诺以及基准和评估工具的可用性的信息。</p>
+<p>在接受审查的 72 个组织中，有 31 个组织记录了预发布或嵌入式访问，其中 6 个组织通过与 Anthropic 或 OpenAI 的安排实现了嵌入式访问。总部位于美国和英国的组织占 31 个中的 25 个。不同专业领域的访问权限也存在很大差异，专门从事保障和监控的组织比专注于消费者安全、社会危害、公平或区域和语言环境的组织更频繁地获得访问权限。</p>
+<p>随着新模型、评估合作伙伴关系和研究结果的公布，我们将继续扩大这一资源。</p>
+<h2>名片盒</h2>
+<p>Rolodex 包括进行、委托或支持开放权重和封闭权重前沿模型评估的组织。我们通过公开记录的评估、模型和系统卡、研究出版物以及评估合作伙伴公告来识别组织。</p>
+<p><strong>第三方评估</strong>是由模型开发人员外部的组织进行的评估。其中包括对公开可用模型的评估以及发布前进行的评估。一部分第三方评估者参与<strong>嵌入式评估</strong>，研究人员可以在其中访问开发人员的内部系统、文档和人员。预发布和嵌入式评估可能会重叠。</p>
+<p>读者可以通过<strong>专业领域、地理位置、机构隶属关系、公共基准和评估工具的可用性以及与模型开发人员记录的关系</strong>来探索 Rolodex。开放模型开发人员和人工智能安全机构可以使用该目录来识别潜在的评估合作伙伴，检查他们之前的工作并发现与其评估相关的资源。</p>
+<p><a href="https://huggingface.co/spaces/hfpolicy/ai-evaluator-rolodex">探索完整的交互式 Rolodex ↗</a></p>
+<h2>第三方评估时间表</h2>
+<p>最近的评估涵盖了开放权重和封闭权重的模型系列。虽然有些是在发布前进行的，但开放权重也使得发布后的国际测试成为可能。</p>
+<p>图 1 追踪了 2024 年 11 月至 2026 年 12 月的这些发展情况。</p>
+<p><em><strong>图 1.</strong></em> <em>2024 年 11 月至 2026 年 12 月第三方人工智能评估的选定进展。时间表涵盖评估安排、安全事件、新兴标准和政策建议。</em></p>
+<h2>访问权限和专业知识的分配</h2>
+<p>部署前检查的风险范围部分取决于哪些组织可以访问未发布的模型和内部系统。例如，评估系统如何跨语言执行或影响特定社区，需要了解系统使用环境的专业知识。</p>
+<p>根据开发者系统卡、评估者报告和公告，我们绘制了参与第三方人工智能评估的 72 个组织。 <a href="https://huggingface.co/spaces/hfpolicy/ai-evaluator-rolodex">第三方评估者名录</a> 记录了他们的专业领域、机构隶属关系、地点、公共评估资源以及与开发商的关系。</p>
+<p>在这 72 个组织中，有 40 个组织与至少一名开发人员有公开记录的安排。 28 人在发布前测试了模型，6 人参与了嵌入式评估。三个组织（METR、Apollo Research 和Faculty）都完成了这两项工作，使两种形式的访问总数达到 31 个。另外 9 个组织与开发人员建立了研究合作伙伴关系、顾问角色或其他安排。</p>
+<h3>跨开发商和司法管辖区的访问</h3>
+<p>虽然嵌入式评估安排仍然集中在封闭权重前沿模型的开发人员中，但开放权重前沿模型的日益可用性增加了第三方评估的机会。通过访问模型权重、公共基准和开源评估框架，研究人员能够独立于与开发人员的正式协议进行评估，根据当地情况调整评估方法，并检查后续模型修改的效果。</p>
+<p><em><strong>图 2.</strong></em> <em>16 名开发者和 42 名评估者之间的关系，按地区分组。每对出现一次。虚线圆圈标记了 11 个评估示例，我们没有发现开发者同意这些示例。资料来源：Rolodex 中汇编的开发者和评估者披露信息，2024-2026 年。</em></p>
+<p><strong>拥有记录的嵌入式访问的所有六个组织都与 Anthropic、OpenAI 或两者合作。</strong> 预发布评估安排更加广泛，特别是对于一般模型功能的评估。例如，<a href="https://epochai.substack.com/p/gpt-54-set-a-new-record-on-frontiermath">Epoch AI</a>、<a href="https://artificialanalysis.ai/articles/openai-gpt5-5-is-the-new-leading-AI-model/">人工分析</a> 和<a href="https://arcprize.org/blog/oai-o3-pub-breakthrough">ARC 奖基金会</a> 评估了 OpenAI 未发布的模型，而 METR 的<a href="https://metr.org/blog/2026-05-19-frontier-risk-report/">前沿风险报告</a> 则借鉴了四家开发人员的内部模型。</p>
+<p>我们观察到美国和中国人工智能生态系统的跨境参与存在差异。图 2 中的八家美国开发商均未公开确定总部位于中国的评估合作伙伴，而中国开发商则报告称已聘请了国内和国际评估人员。腾讯对 Fangcun AI、ALICE 和新加坡 Neo Research 给予了认可，而比利时的 <a href="https://www.aikido.dev/blog/ai-model-benchmarks-aug-21-2026">Aikido Security</a> 对 Z.ai 的 GLM-5.3 进行了预发布评估。然而，披露实践的差异限制了直接比较。 <a href="https://www.devdiscourse.com/article/international/3989783-china-ai-developers-publish-safety-tests-for-just-36-of-model-releases-report-finds">2026 年 10 月分析</a> 对 9 家中国领先开发商进行的分析发现，其发布的版本中只有 3.6% 的模型特定安全结果。</p>
+<p><strong>即使直接机构合作有限，开放权重也有利于跨境评估。</strong>研究人员和政府机构可以使用自己的评估基础设施，根据当地相关的安全要求评估其他司法管辖区开发的模型。最近的例子包括美国和英国机构的<a href="https://www.nist.gov/news-events/news/2026/07/uk-aisi-caisi-preliminary-assessment-kimi-k3s-cyber-capabilities">Kimi K3的联合评估</a>、Vals AI的<a href="https://www.vals.ai/blogs/minimax-m4-safety-and-alignment">MiniMax M4的评估</a>和SaferAI的<a href="https://www.safer-ai.org/research/glm-5-2-evaluation-report">GLM-5.2的评估</a>。</p>
+<h3>风险范围和专业领域</h3>
+<p><em><strong>图 3.</strong></em> <em>按主要专业领域和与开发人员记录的关系划分的 72 个组织。每个组织都会出现一次，包括跨多个领域进行评估的组织。资料来源：Rolodex，2026 年 12 月 11 日。</em></p>
+<p><strong> 19 个专门从事红队和保障措施或控制和监控的组织中有 15 个已记录预发布或嵌入式访问。 16 个专门从事儿童和消费者安全、社会危害和公平、或语言和区域背景研究​​的机构中，只有一个拥有任一形式的访问权限。</strong> Pattrn AI 在发布前对 Gemini 4 Argon 进行了有害操纵评估。</p>
+<p>其他专家通过不同的安排做出了贡献。 Thorn <a href="https://info.thorn.org/red-teaming-for-ai-companies">为 OpenAI 进行儿童安全评估</a>，MLCommons 正在与 Microsoft 和 Google DeepMind 一起<a href="https://mlcommons.org/2026/03/airr-multilingual-apac">扩展其 AILuminate 基准</a>，Collective Intelligence Project 和 Karya 已在印度进行了<a href="https://blog.cip.org/p/from-global-dialogues-to-democratic">基于社区的评估</a>。图 3 衡量了专业组织的参与程度。个别评估可能涵盖额外的风险，正如 Concordia AI 对 DeepSeek 的评估所示，该评估还检查了有害操纵。</p>
+<p>公共采购提供了扩大独立评估所代表的专业知识范围的机会。欧盟人工智能办公室的<a href="https://digital-strategy.ec.europa.eu/en/funding/eu-ai-office-launches-eu9-million-tender-technical-support-gpai-safety">跨六个风险领域的技术支持采购</a>包括对有害操纵和<a href="https://technopolis-group.com/new/ai-safety-project-work-the-european-commissions-ai-office-technical-assistance-for-ai-safety-covering-sociotechnical-risk-modelling-and-evaluation/">社会技术风险</a>的专门评估，以及<a href="https://www.far.ai/blog/far-ai-selected-to-lead-eu-ai-act-cbrn-risk-consortium">化学、生物、放射性和核风险</a>和<a href="https://www.capgemini.com/news/press-releases/capgemini-selected-to-lead-european-commission-consortium-for-ai-safety-and-cyber-risk-assessment-of-advanced-ai-models/">网络安全</a>的工作。这些安排使公共当局能够委托评估反映其监管优先事项，并利用多个机构的专业知识。</p>
+<p>我们建议开发人员和公共机构选择在他们打算部署系统的环境中具有专业知识的评估人员。对于医疗保健、教育、就业和公共服务领域的应用，这包括熟悉使用该系统的机构以及受其决策影响的人群。</p>
+<h3>地理和机构代表性</h3>
+<p>在我们分析的 72 家组织中，36 家总部位于美国，7 家总部位于英国。 <strong>在拥有记录的预发布或嵌入式访问权限的 31 个组织中，这两个国家共占 25 个（81%），其中包括所有 6 个嵌入式评估者。</strong></p>
+<p>我们没有发现 AI4Bharat、Karya、CENIA 或 Masakhane（我们样本中位于印度、拉丁美洲或非洲的四个组织）的预发布或嵌入式访问记录。仅凭总部就无法全面了解跨国研究团队的情况。当地机构可以提供区域语言、文化背景和人群中危害分布方面的专业知识。</p>
+<p>地域集中度还延伸到了评估标准的制定。 AI 评估者论坛的 14 名成员中，有 12 名总部位于美国，其余两名位于英国和法国。跨司法管辖区的机构更多地参与将有助于确保新兴标准考虑到监管要求、研究能力和部署环境的差异。</p>
+<p>我们的分析确定了 29 个非营利组织、28 个商业公司、10 个政府或国家支持的机构以及 5 个学术团体。 <strong>在拥有记录的预发布或嵌入式访问权限的 31 个组织中，商业公司占了 20 个，而五个学术团体中没有一个具有任何一种访问权限。</strong> EvalEval 联盟微型会议的参与者认为进行评估的成本是学术参与的障碍。</p>
+<h2>开放评估基础设施和公开披露</h2>
+<p>公共基准、评估代码和结果使研究人员能够评估评估方法的有效性并尝试重现研究结果。我们研究了评估组织在 GitHub 和 Hugging Face Hub 上提供的资源，以及开发人员和评估人员如何记录个人评估的条款。这两种形式的披露有不同的目的，特别是当公共机构依赖评估结果来为采购决策提供信息时。</p>
+<h3>基准测试和评估工具的可用性</h3>
+<p>在接受调查的 72 个组织中，20 个组织（28%）发布了基准和评估工具，34 个组织（47%）公开了一些评估资源。对于剩下的 18 个，我们在 GitHub 或 Hugging Face Hub 上既没有找到公共基准测试，也没有找到评估代码。</p>
+<p><em><strong>图 4.</strong></em> <em>按机构部门 (A)、嵌入式访问 (B) 和主要工作领域 (C) 划分的基准和工具的公开可用性。每个小组涵盖相同的 72 个组织。条形段显示每个组内的份额，标签给出计数。资料来源：Rolodex。</em></p>
+<p><strong>拥有更多前沿模型访问权限的组织不一定会公开提供更多评估资源。</strong>虽然商业公司占拥有预发布或嵌入访问权限的组织的大多数，但与所有五个学术团体相比，28 个组织中只有两个同时发布了基准和评估工具。专门研究社会、消费者和区域问题的组织也比专门从事保障和监测的组织更频繁地发布这两种资源，尽管对未发布模型的访问要少得多。</p>
+<p>披露实践的差异可能反映了制度激励、合同义务和评估材料的敏感性。学术研究人员可能会受益于其方法的更广泛采用，而商业提供商可能会依赖专有的收入基准。发布完整的测试集也会损害后续评估的有效性。例如，<a href="https://grayswan.ai/hazards">灰天鹅</a> 发布了代表性测试项目和<a href="https://grayswan.ai/hazards/methodology">评分方法</a>，同时限制对其完整测试集的访问。</p>
+<p><strong>不同评估领域的适当披露水平也有所不同。</strong>虽然多语言能力评估可能受益于完整数据集和评估代码的发布，但某些网络安全和生物安全评估可能需要对可能促进滥用的特定测试材料进行限制。涉及医疗保健、儿童或其他敏感个人数据的评估可能同样需要额外的隐私保护。在许多情况下，评估方法、评分标准、汇总结果和适当策划的示例仍然可以公开提供。</p>
+<p>我们建议评估人员和委托组织记录每次评估中使用的资源，确定对其发布的任何限制，并解释告知这些决策的风险。在不适合完全公开披露的情况下，对合格研究人员的受控访问可以支持独立的审查和验证。</p>
+<h3>记录第三方评估</h3>
+<p>评估第三方评估的可信度和独立性需要了解所采用的技术方法和管理其行为的制度安排。 <strong>我们建议模型开发者、评估者和委托组织公开披露第三方评估的条款以及评估结果</strong>，包括如何选择和资助评估者、提供的访问范围以及对发布或独立重新测试的任何限制。</p>
+<p>根据与 EvalEval 联盟和 AI 评估者论坛的 <a href="https://aievaluatorforum.org/initiatives/minimum-operating-conditions">AEF-1 标准</a> 的讨论，我们确定了支持评估者独立性的 13 项制度条件和支持可重复性的 8 项技术披露。 <strong> 13 项制度条件中的 10 项一般可以在不发布敏感评估材料的情况下完整披露。</strong> 其余三项涉及修订、方法和纠正措施的独立验证，可能需要部分或分阶段披露。</p>
+<p><em><strong>表 1.</strong></em> <em>第三方人工智能评估的建议技术和机构披露，按责任方组织、披露时间和范围。展开 Hugging Face Hub 中的实施指南和示例的各个条目。</em></p>
+<p>我们的<a href="https://huggingface.co/blog/agentic-evals">代理评估</a> 指南说明了研究人员如何在保护敏感测试材料的同时记录评估方法。我们还与 EvalEval 联盟一起根据加州 SB 813 和 AB 1405 的报告要求制定了<a href="https://evalevalai.com/infrastructure/2026/09/28/mapping-evaluation-cards-to-ai-governance-requirements/">映射评估卡</a>。更广泛地采用可互操作的文档标准可以减少跨司法管辖区的重复报告，并促进对评估结果的独立审查。</p>
+<h2>期待</h2>
+<p>随着人工智能系统的能力变得越来越强大，并在更广泛的应用中部署，研究人员、政策制定者和用户将越来越依赖独立评估来了解其能力、局限性和社会影响。扩大对模型、评估数据集、工具和计算资源的访问对于确保具有不同专业领域的组织能够为这些评估做出贡献并独立审查其发现至关重要。</p>
+<p>商业、学术和非营利评估者在这个生态系统中发挥着互补作用，具有不同的制度激励、资助模式和开放方式。当政策制定者考虑第三方评估员的认证框架和资格要求时，应特别关注评估员的选择和资助方式、评估的独立性以及支持其工作所需的基础设施。</p>
+<p>在未来几周内，我们将分享有关支持多元化、独立和负责任的评估生态系统所需的制度和政策框架的进一步建议。</p>
+<p>＃＃ 参考</p>
+<ul><li><a href="https://www.anthropic.com/news/an-update-on-independent-evaluators">Anthropic（2026）。独立评估员的最新情况。</a></li><li><a href="https://openai.com/index/our-first-phase-of-embedded-assessments/">OpenAI (2026)。我们的第一阶段嵌入式评估。</a></li><li><a href="https://deploymentsafety.openai.com/gpt-5-6/gpt-5-6.pdf">OpenAI (2026)。 GPT-5.6系统卡.</a></li><li><a href="https://assets.claude.com/fc1b44717c85dc068bc6ba5024219938094694bd.pdf">Anthropic（2026）。系统卡：Claude·欧普斯 5.5.</a></li><li><a href="https://metr.org/blog/2026-05-19-frontier-risk-report/">METR (2026)。前沿风险报告（2026年2月至3月）。</a></li><li><a href="https://arxiv.org/abs/2507.06260">Krishna, S.、Mehrabi, N.、Mohanty, A. 等人。 （2025）。在前沿模型安全框架下评估亚马逊 Nova Premier 的关键风险。 arXiv:2507.06260.</a></li><li><a href="https://www.redwoodresearch.org/blog/red-teaming-openais-internal-agent">红木研究（2026）。红队 OpenAI 的内部代理监控系统。</a></li><li><a href="https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf">谷歌 DeepMind (2026)。 Gemini 4 氩气安全报告。</a></li><li><a href="https://securebio.substack.com/p/gpt-6-2-astra-pre-release">SecureBio (2026)。 GPT-6.2 Astra 预发布测试报告。</a></li><li><a href="https://securebio.org/blog/response-to-anthropics-update-on-independent-evaluators/">SecureBio (2026)。对 Anthropic 关于独立评估员的更新的回应。</a></li><li><a href="https://assets.anthropic.com/m/785e231869ea8b3b/original/claude-3-7-sonnet-system-card.pdf">Anthropic（2025）。Claude3.7Sonnet系统卡.</a></li><li><a href="https://assets.claude.com/ceaf5c7ff2783855203fde8208ec311252dced5b.pdf">Anthropic（2026）。系统卡：Claude·欧普斯5.</a></li><li><a href="https://ai.meta.com/static-resource/muse-spark-safety-and-preparedness-report/">元（2026）。 Muse Spark 安全和准备报告。</a></li><li><a href="https://futureoflife.org/wp-content/uploads/2025/11/Indicator-Pre-deployment_External_Safety_Testing.pdf">未来生命研究所（2025）。 AI 安全指数，2025 年冬季：部署前外部安全测试。</a></li><li><a href="https://epochai.substack.com/p/gpt-54-set-a-new-record-on-frontiermath">时代人工智能（2026）。 GPT-5.4 在 FrontierMath 上创造了新记录。</a></li><li><a href="https://x.com/EpochAIResearch/status/2041947954202988757">时代人工智能（2026）。 FrontierMath 上 Muse Spark 的预发布评估。发布在 X.</a></li><li><a href="https://openai.com/index/openai-o1-system-card/external-testers-acknowledgements">OpenAI (2024)。 OpenAI o1 系统卡：外部测试人员致谢。</a></li><li><a href="https://docs.aws.amazon.com/ai/responsible-ai/amazon-ergo/overview.html">亚马逊网络服务（2026）。 Amazon Ergo：AWS AI 服务卡。</a></li><li><a href="https://arxiv.org/abs/2611.26358">反射人工智能（2026）。梁模型技术报告。 arXiv:2611.26358.</a></li><li><a href="https://deploymentsafety.openai.com/gpt-6-2-astra-sol">OpenAI (2026)。 GPT-6.2系统卡.</a></li><li><a href="https://assets.claude.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61.pdf">Anthropic（2026）。系统卡：Claude·欧普斯4.8.</a></li><li><a href="https://storage.googleapis.com/deepmind-media/gemini/gemini_4_argon_model_evaluation.pdf">谷歌 DeepMind (2026)。 Gemini 4 氩模型评估：方法、方法和结果。</a></li><li><a href="https://media.x.ai/v1/website/card-4p6-4cd2dc57.pdf">xAI (2026)。型号卡：Grok 4.6.</a></li><li><a href="https://arcprize.org/blog/oai-o3-pub-breakthrough">ARC 奖基金会（2024 年）。 OpenAI o3 在 ARC-AGI-Pub. 上取得突破性高分。</a></li><li><a href="https://blog.cip.org/p/from-global-dialogues-to-democratic">集体智慧项目（2025）。民主与人工智能：我们的一年回顾。</a></li><li><a href="https://www.mercor.com/apex/newsletter/model-releases/">Mercor（日期不详）。 APEX 时事通讯：模型发布。</a></li><li><a href="https://mlcommons.org/2026/03/airr-multilingual-apac">MLCommons (2026)。全球标准，当地事实：在亚太地区试点多语言、多模式人工智能安全理解。</a></li><li><a href="https://blog.google/intl/en-africa/company-news/outreach-and-initiatives/a-new-era-of-intelligence-with-gemini-3/">谷歌（2025）。 Gemini 3开启智能新时代。</a></li><li><a href="https://x.ai/news/biosafety-at-the-frontier">xAI（日期不详）。前沿的生物安全。</a></li><li><a href="https://artificialanalysis.ai/articles/openai-gpt5-5-is-the-new-leading-AI-model/">人工分析（2026）。 OpenAI 的 GPT-5.5 是新的领先人工智能模型。</a></li><li><a href="https://threadreaderapp.com/thread/1990455484844003821.html">人工分析（2025）。 Gemini 3 Pro 是人工智能领域的新领导者。 X 上的螺纹。</a></li><li><a href="https://threadreaderapp.com/thread/1943166841150644622.html">人工分析（2025）。 xAI 让我们能够提前访问 Grok 4。X 上的线程。</a></li><li><a href="https://www.nist.gov/news-events/news/2024/11/pre-deployment-evaluation-anthropics-upgraded-claude-35-sonnet">NIST 美国人工智能安全研究所 (2024)。 Anthropic 升级版 Claude 3.5 Sonnet 部署前评估。</a></li><li><a href="https://www.nist.gov/news-events/news/2024/12/pre-deployment-evaluation-openais-o1-model">NIST 美国人工智能安全研究所 (2024)。 OpenAI o1 模型的预部署评估。</a></li><li><a href="https://www.anthropic.com/news/redeploying-fable-5">Anthropic（2026）。重新部署寓言5.</a></li><li><a href="https://www.nist.gov/node/1911491">NIST 人工智能标准与创新中心 (2026)。蔡思院与谷歌DeepMind、微软、xAI签署前沿人工智能国家安全测试协议。</a></li><li><a href="https://info.thorn.org/red-teaming-for-ai-companies">索恩（未注明日期）。儿童安全红队对人工智能公司的重要性。</a></li><li><a href="https://research.meta.ai/static/muse-spark-1-3-evaluation-report/">元（2026）。 Muse Spark 1.3评测报告。</a></li><li><a href="https://newsroom.accenture.com/news/2026/accenture-and-anthropic-partner-to-build-team-of-embedded-evaluators-at-anthropic">埃森哲 (2026)。埃森哲与 Anthropic 合作建立 Anthropic 嵌入式评估团队。</a></li><li><a href="https://www.aisi.gov.uk/blog/our-evaluation-of-claude-mythos-previews-cyber-capabilities">英国人工智能安全研究所（2026）。我们对Claude神话预览的网络能力的评估。</a></li><li><a href="https://blogs.microsoft.com/on-the-issues/2026/05/05/advancing-ai-evaluation-with-the-center-for-ai-standards-us-and-innovation-and-the-ai-security-institute-uk/">微软（2026）。与人工智能标准与创新中心（美国）和人工智能安全研究所（英国）共同推进人工智能评估。</a></li><li><a href="https://pattrn.ai/blog/gemini-4-argon-safety-testing/">模式人工智能（2026）。 pattrn.ai 在 Gemini 4 Argon 发射前帮助提高其安全性。</a></li><li><a href="https://www.aikido.dev/blog/ai-model-benchmarks-aug-21-2026">合气道安全（2026）。 AI 模型基准，2026 年 8 月 21 日。</a></li><li><a href="https://giskard.ai/knowledge/giskard-announces-phare-a-new-llm-evaluation-benchmark">吉斯卡德（2025）。 Giskard 宣布 Phare，一个新的开放式多语言 LLM 基准。</a></li><li><a href="https://concordia-ai.com/research/deepseek-v4-pro-0813-systemic-risk-assessment/">Concordia 人工智能 (2026)。 DeepSeek V4 Pro 0813 系统性风险评估。</a></li><li><a href="https://concordia-ai.com/research-topics/frontier-ai-risk-management/">Concordia 人工智能 (2026)。前沿人工智能风险管理。</a></li><li><a href="https://www.scmp.com/tech/tech-trends/article/3375374/tencent-touts-latest-ai-model-hy4s-performance-independent-safety-assessment">南华早报（2026）。腾讯宣传最新人工智能模型 Hy4 在独立安全评估中的表现。</a></li><li><a href="https://technode.global/2026/06/16/imda-microsoft-team-up-to-advancing-ai-safety-and-security/">动点全球（2026）。 IMDA、微软联手推进人工智能安全。</a></li><li><a href="https://www.anthropic.com/research/claude-4-cyber">Anthropic（2025）。Claude 4 的详细网络评估。与模式实验室合作，现在不规则。</a></li><li><a href="https://aljazeera.com/news/2026/9/19/googles-gemini-ai-hacks-3-companies-in-security-test-then-stops">半岛电视台 (2026)。谷歌的 Gemini AI 在安全测试中攻击了 3 家公司，然后停止了。</a></li><li><a href="https://alice.io/case-studies/amazon-nova">爱丽丝（2026）。 Amazon Nova：模型安全红队案例研究。</a></li></ul>
+<h2>引文</h2>
+<pre><code>@misc{ghosh2026mapping,
+  author       = {Ghosh, Avijit and Solaiman, Irene},
+  title        = {Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness},
+  year         = {2026},
+  month        = dec,
+  howpublished = {Hugging Face Blog},
+  url          = {https://huggingface.co/blog/mapping-evaluation-ecosystem}
+}</code></pre>
+<h2>本文提到的空间1</h2>
+<p>我们博客的更多文章</p>
+<p>评价研究伦理</p>
+<h2>欧盟人工智能办公室有害操纵评估的开放、标准化报告</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6413251362e6057cbb6259bd/k8UMg_tnorG_uCXidybZ7.jpeg" alt=""></li><li><img src="https://huggingface.co/avatars/5fc8e6e9628d967e353416b3.svg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/62543749b777cd32720675c2/EF_KRZO4hTo8TWXOtvc-n.png" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/gyGG9rBx4jovOUoqcq0L1.png" alt=""></li></ul>
+<p>9</p>
+<p>2026 年 12 月 10 日</p>
+<p>评估研究团体</p>
+<h2>英国 AISI 和 EvalEval 如何使基准结果可重复</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6413251362e6057cbb6259bd/k8UMg_tnorG_uCXidybZ7.jpeg" alt=""></li><li><img src="https://huggingface.co/avatars/5fc8e6e9628d967e353416b3.svg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/682434234254a325ecf16a29/PBoBR5WX9PA7IZqjcMOS8.png" alt=""></li><li><img src="https://huggingface.co/avatars/60c7ccd1dfbd57a384a0111e.svg" alt=""></li><li>+5</li></ul>
+<p>32</p>
+<p>2026 年 9 月 22 日</p>
+<h3>社区</h3>
+<h2>本文提到的空间1</h2>]]></content:encoded>
+    </item>
+    <item>
+      <title>SmolSwarm：通过自蒸馏学习协作</title>
+      <link>https://huggingface.co/blog/smolswarm</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/smolswarm</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：SmolSwarm: learning to collaborate through self-distillation</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/41ca1e71c1d1&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/41ca1e71c1d1&amp;lang=en">English</a></p>
+<h1>SmolSwarm：通过自蒸馏学习协作</h1>
+<p>发表于 December 17, 2026</p>
+<blockquote>我们展示了一种简单的训练方案，如何让开放模型成为高效的队友：只需消耗一小部分 token，就能达到更大规模群组的表现。</blockquote>
+<p>在智能体群组中，多个智能体并行朝着共同目标努力，探索不同的方法，并在彼此的发现之上继续推进。虽然这让群组能够更快地解决复杂问题，但 token 消耗量也会迅速累积。例如，打造 <a href="https://huggingface.co/spaces/HuggingFaceSwarms/scaling-swarms">PyBot</a>——一个纯 Python 聊天机器人，在日常对话中可与 SmolLM-360M 媲美——就耗费了 1,000 个智能体近半万亿个 token。token 消耗真不少！在这样的规模下，token 效率成了一个关键问题。<strong>通过增加智能体数量所取得的成果，有多少可以通过训练智能体更有效地协作来实现？</strong></p>
+<p>为探究这个问题，我们开发了 <strong>SmolSwarm</strong>，一种简单、开放的训练方案，通过消息板训练智能体进行协作。我们使用 Qwen3.5-9B 在其自身成功协作的示例上进行微调，这是一种简单的自蒸馏形式；随后，我们在两个数学基准上评估了该模型在最多由 16 个智能体组成的群组中的表现。</p>
+<h3>我们的主要发现</h3>
+<ul><li><strong>自蒸馏让较小的群组更节省 token。</strong> 经过后训练的四人团队，准确率与由 16 个基础模型智能体组成的团队相当，但消耗的 token 大幅减少。</li><li><strong>可以小规模训练，大规模组群。</strong> 尽管训练时仅使用四人团队，自蒸馏带来的收益在扩展到 16 个智能体时依然存在。在难度最高的 AoPS 题目上，训练后模型与基础模型之间的差距扩大到 11.2 个百分点。</li><li><strong>协作改善准确率与延迟之间的权衡。</strong> 在相同 token 预算下，四个协作智能体的表现优于单个智能体；在两个基准上，推算延迟的速度提升均超过 2.4×。</li><li><strong>更擅长解题的模型未必更擅长协作。</strong> 使用单独解答进行微调能提高独立作答准确率，却会降低团队表现。使用协作轨迹训练则能同时提升两者。</li></ul>
+<p>为了让其他人也能轻松训练自己的群组，我们将 SmolSwarm 背后的完整方案开源，包括：</p>
+<ul><li><a href="https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B"><strong>SmolSwarm-9B</strong></a>：经过自蒸馏、针对多智能体协作优化的 Qwen3.5-9B 版本。</li><li><a href="https://huggingface.co/collections/HuggingFaceSwarms/smolswarm"><strong>训练数据集</strong></a>：包括从成功的群组协作中筛选整理的轨迹。</li><li><a href="https://github.com/huggingface/smol-swarm"><strong>训练与评估代码</strong></a>：涵盖从数据生成、筛选到后训练和评估的完整方案。</li><li><a href="https://github.com/huggingface/pi-swarm"><strong>Pi Swarm</strong></a>：一个 Pi 扩展，可直接从终端运行自己的智能体群组。</li></ul>
+<p>尽管我们是在数学任务上测试这一方案的，但它本身并没有什么数学上的特殊之处。原则上，它适用于智能体能够协作且其解答可以验证的任何任务。那么，如何训练自己的群组呢？</p>
+<h2>从个体推理到集体推理</h2>
+<p>面对难题时，有几种方式可以投入更多推理计算资源：让单个智能体思考更久，对多个独立解答进行采样并取多数票，或者让多个智能体协同工作、分享彼此的发现。</p>
+<p>后一种方法尤其吸引人，因为智能体可以在并行工作的同时受益于彼此的发现。但它也带来了新的挑战：智能体需要决定要沟通什么、何时沟通，以及如何利用队友提供的信息。</p>
+<p>为了了解实际运作方式，我们来看看由四个 Qwen3.5-9B 智能体组成的团队如何解决一道数学题。我们使用 <a href="https://github.com/huggingface/legion">Legion</a> 运行群组，这是我们为 PyBot 开发的同一款开源框架。每个智能体收到相同的问题、各自独立的沙箱 Python 环境，以及对共享消息板的访问权限。<strong>团队没有层级结构，也没有预先规定的分工。</strong> 智能体自行决定如何处理问题、与队友分享什么，以及是否根据了解到的信息修改答案。</p>
+<p>但如今的开放模型大多是作为单独行动的智能体进行训练的。这种协作通常能在开箱即用时出现吗？我们又如何判断，相比让单个智能体思考更久，这是否更能有效利用推理计算资源？近期的研究，例如 <a href="https://www.gr.inc/releases/avalon-m1">Avalon-M1</a> 和 <a href="https://scalingswarms.com/">s³</a>，已经展示了智能体可以通过带有集体奖励的强化学习学会协调。我们想知道，用一种简单得多的方法能做到什么程度：<strong>从模型自身成功的协作中学习。</strong></p>
+<p>在深入介绍训练方案之前，我们先明确如何衡量协作是否真正带来了收益。</p>
+<h2>评估协作</h2>
+<p>评估群组的难点在于，要把协作带来的收益与单纯投入更多推理计算资源带来的收益区分开来。毕竟，即使四个智能体之间从未交换过一条消息，它们独立工作也有四次解题机会。</p>
+<p>沿用 <a href="https://arxiv.org/abs/2611.32606">Recursive Collective Intelligence</a> 和 <a href="https://www.gr.inc/releases/avalon-m1">Avalon-M1</a> 的做法，我们从三个维度比较三种推理预算的使用策略（扩展推理、独立采样和协作推理）：准确率、token 效率和延迟。</p>
+<table><thead><tr><th>群组</th><th>指标</th><th>预算</th><th>衡量内容</th></tr></thead><tbody><tr><td>单个智能体</td><td><strong>Solo</strong></td><td>1 个智能体</td><td>单个智能体独立工作的平均准确率</td></tr><tr><td>单个智能体</td><td><strong>Serial solo</strong></td><td>整个团队（顺序执行）</td><td>单个智能体在一次运行中使用团队合计 token 预算时的表现</td></tr><tr><td>k 个独立智能体</td><td><strong>Vote@k</strong></td><td>整个团队（并行执行）</td><td>对 k 次互不通信的运行结果进行多数投票</td></tr><tr><td>群组（k 名队友）</td><td><strong>Team@k</strong></td><td>整个团队（并行执行）</td><td>k 个智能体在共享消息板上协作时的平均准确率</td></tr></tbody></table>
+<p>我们的主要指标是 <strong>Team@k</strong>，即规模为 <em>k</em> 的团队中各个智能体的平均准确率。每个智能体都提交自己的最终答案，不进行多数投票，也不使用外部选择器。这样我们就能衡量智能体是否通过与队友互动成为更擅长解题的问题解决者。</p>
+<h3>Token 效率与延迟</h3>
+<p>两种策略可能消耗相同数量的 token，却需要不同的时间才能得出答案。例如，四个智能体并行生成 10,000 个 token，理论上可能比单个智能体顺序生成 40,000 个 token 快四倍。</p>
+<p>正如上例所示，并行带来的速度提升取决于有多少工作可以独立完成。如果一个智能体需要等待队友的结果，就会产生顺序依赖，降低潜在的加速效果。因此，我们跟踪两项相辅相成的推理效率指标：</p>
+<ul><li><strong>总输出 token。</strong> 我们累计一项任务过程中所有智能体生成的 token，包括用于沟通的 token。对于 token 预算匹配的基线，我们为单个智能体或多个独立智能体分配相同的总输出 token 预算。</li><li><strong>推算延迟。</strong> 按照 <a href="https://arxiv.org/html/2611.32539v1#A3.SS2">Avalon-M1</a> 的做法，我们以固定的推理速度重放每个群组的执行过程：prefill 为每秒 15,000 个 token，decode 为每秒 50 个 token，并保留实测的工具调用执行时间。每个智能体都有自己的时钟，在收到队友消息之前独立前进。群组的延迟由所有智能体中最长的依赖工作链决定。</li></ul>
+<p>这让我们能够在不受服务负载波动和请求排队影响的情况下比较不同推理策略。</p>
+<h3>协作动态</h3>
+<p>准确率本身并不能说明智能体如何协同工作。群组可能是因为成员在彼此发现的基础上继续推进而得到正确答案，也可能是因为它们各自默默地独立解决了同一道题。</p>
+<p>为了更好地了解协作如何出现、又如何在训练过程中演变，我们跟踪共享消息板上的几种行为：</p>
+<ul><li><strong>每队消息数。</strong> 智能体沟通的频率如何？</li><li><strong>沉默智能体。</strong> 从未发布消息的智能体占多大比例？</li><li><strong>沉默团队。</strong> 有多少团队在没有任何智能体发布消息的情况下完成任务？</li><li><strong>回复率。</strong> 队友提及某个智能体时，该智能体回应的频率如何？</li><li><strong>协调占比。</strong> 所有工具调用中，用于与队友沟通的占多大比例？</li></ul>
+<p>这些指标为我们提供了一种方法，用于研究提示和训练如何改变群组的行为，即使群组的整体准确率保持相近。</p>
+<h3>基准</h3>
+<p>我们聚焦于竞赛数学，因为这类题目具有挑战性、答案易于验证，而且生成训练轨迹的成本相对较低。我们在两个基准上进行评估：</p>
+<ul><li><strong>AoPS Bench。</strong> 从 Nemotron-SFT-Math-v4 的 Art of Problem Solving 子集中选取的 400 道留出竞赛数学题。</li><li><strong>SmallMath。</strong> 来自 MathArena 的 600 道题，覆盖六个难度等级，我们用它来衡量模型在训练分布之外的泛化能力。</li></ul>
+<h2>提示 smol 模型进行协作</h2>
+<p>我们构建群组的第一次尝试相当令人扫兴。我们给四个 Qwen3.5-9B 副本提供共享消息板，让它们一起解题，然后等待结果。在超过一半的运行中，没有任何智能体发布一条消息。</p>
+<p>这很像指令微调出现之前语言模型发展的早期阶段：我们怀疑，仔细设计提示就能在很大程度上诱发我们想要的行为。因此，在开始训练之前，我们先试着回答一个更简单的问题：<strong>只靠提示，我们能做到什么程度？</strong></p>
+<h3>从单独行动的智能体到学习小组</h3>
+<p>我们首先把群组描述为一个学习小组，鼓励智能体分享中间结果、交叉检查彼此的工作，并在提交答案前解决分歧。</p>
+<p>这一简单改动大幅增加了沟通，并让团队准确率远超独立多数投票。不过，仍有大约一半的智能体保持沉默，而另一些则过于乐于认同队友，却没有独立验证对方的说法。</p>
+<h3>鼓励独立验证</h3>
+<p>为解决这些问题，我们改进了智能体指令中的两个部分：共享团队提示（<code>team.md</code>）和唤醒提示（<code>loop.prompt</code>），后者会在智能体暂停后、完成任务前发送给它们。</p>
+<p>我们着重引导三种行为：</p>
+<ul><li><strong>尽早分享。</strong> 在开始冗长计算之前，先交流初步思路。</li><li><strong>独立验证。</strong> 在认同队友的说法之前，使用不同的方法进行检查。</li><li><strong>避免盲目认同。</strong> 除非队友指出具体错误，否则坚持自己的答案。</li></ul>
+<p>下方展示了团队提示的演变过程。</p>
+<p>经过这两轮迭代，沉默智能体的比例从 84% 降至 37%，而收到回复的提及比例则增至原来的三倍。AoPS Bench 上的 Team@4 准确率提高了 12.6 个百分点，超过了独立多数投票和 token 预算匹配的顺序推理。</p>
+<p>后续所有群组实验（包括使用基础模型的实验）都采用这一最终提示。</p>
+<h3>从提示到训练</h3>
+<p>提示工程给了我们一个特别有用的工具：我们可以用自己想要改进的模型生成成功协作的示例。<strong>我们能否将这些行为蒸馏回模型本身？</strong></p>
+<h2>从成功的协作中学习</h2>
+<p>原文标题：SmolSwarm：通过自蒸馏学会协作</p>
+<p>有了一个能稳定引发协作的提示词，我们就具备了设计简单自蒸馏方案所需的全部要素。我们让模型以团队形式运行，收集生成的轨迹，再用成功协作的示例对模型进行微调。</p>
+<p>棘手之处在于决定保留哪些轨迹。毕竟，智能体可能从未与队友互动就得出正确答案，也可能只是从留言板上照抄一个正确答案。这两种行为都不太适合用来教会模型协作。</p>
+<h3>生成群体轨迹</h3>
+<p>我们从 NVIDIA 的 Nemotron-SFT-Math-v4 数据集中的 Art of Problem Solving（AoPS）子集中选取竞赛数学题。去除重复题目、缺少图示或措辞含糊的题目，并留出评估集后，剩下 4,703 道训练题。</p>
+<p>对于每道题，我们使用上一节开发的提示词，启动一个由四个 Qwen3.5-9B 智能体组成的群体。每个群体最多生成四条训练轨迹，分别对应每个智能体的视角，总计得到 18,098 条轨迹。</p>
+<h3>怎样才算一个好队友？</h3>
+<p>我们从三个维度筛选这些轨迹：</p>
+<ul><li><strong>正确性。</strong> 单个智能体和其团队都必须得出正确答案。</li><li><strong>轨迹质量。</strong> 我们会舍弃包含错误工具调用、重复循环、空洞赞同或未经验证的答案更改的轨迹，以及超出模型上下文窗口的轨迹。</li><li><strong>协作。</strong> 智能体必须在留言板上分享答案，并且群体中至少要出现一次队友间的互动，例如直接回复、提及队友，或在阅读留言板后修改答案。</li></ul>
+<p>有趣的是，仅要求智能体分享答案，就会剔除约三分之一的正确轨迹。即使改进了提示词，许多智能体仍然更愿意默默解题。</p>
+<p>最终，我们得到 <strong>FineSwarms-Math</strong>，一个包含 4,119 条轨迹、覆盖 1,953 道独特题目和 102.4 million 个 token 的数据集。</p>
+<h3>自蒸馏</h3>
+<p>接下来，我们使用 <a href="https://github.com/huggingface/trl">TRL</a> 在这些轨迹上对 Qwen3.5-9B 进行微调。每个训练样例都从单个智能体的视角记录互动。我们只对该智能体自身的回复计算损失，并屏蔽工具输出和队友发送的消息。</p>
+<p>这一区别很重要。我们希望模型学会如何回应队友分享的信息，同时将队友的贡献视为环境的一部分。主要超参数如下：</p>
+<table><thead><tr><th>训练参数</th><th>值</th></tr></thead><tbody><tr><td>基础模型</td><td>Qwen3.5-9B</td></tr><tr><td>训练方法</td><td>全参数 SFT</td></tr><tr><td>训练轨迹</td><td>4,119</td></tr><tr><td>总 token 数</td><td>102.4M</td></tr><tr><td>参与损失计算的 token 数</td><td>52.6M</td></tr><tr><td>学习率</td><td>1 × 10⁻⁵</td></tr><tr><td>学习率调度</td><td>Cosine</td></tr><tr><td>有效批次大小</td><td>32</td></tr><tr><td>训练轮数</td><td>3</td></tr><tr><td>上下文长度</td><td>131,072</td></tr><tr><td>硬件</td><td>1 × NVIDIA B300</td></tr><tr><td>训练时间</td><td>~13 小时</td></tr></tbody></table>
+<h2>结果</h2>
+<p>使用 4,119 条自行生成的轨迹进行训练，效果有多大？我们在两个竞赛数学基准上评估了 SmolSwarm-9B 和其基础模型 Qwen3.5-9B，并改变智能体数量及其使用推理预算的方式。</p>
+<h3>自蒸馏让群体更高效</h3>
+<p>回到本文开头提出的问题：通过训练智能体更有效地协作，我们能在多大程度上达到增加智能体数量所带来的效果？</p>
+<p>在 AoPS Bench 上，四个 SmolSwarm-9B 智能体平均每道题使用 75,600 个输出 token，准确率达到 76.0%；这超过了使用约 360,000 个输出 token 的十六个基础模型智能体（74.6%），输出 token 数减少了 4.8 倍（见开篇图示）。</p>
+<p>自蒸馏的优势也延伸到了训练分布之外。尽管训练数据全部来自 AoPS 题目，SmolSwarm-9B 在 SmallMath 上的 Team@4 准确率仍从 80.5% 提升到 85.2%，而推导延迟几乎没有变化。</p>
+<h3>小规模训练，大规模群体</h3>
+<p>我们的所有训练轨迹都是由四个智能体组成的团队生成的。在推理时扩大群体规模会怎样？</p>
+<p>令人鼓舞的是，当团队规模扩大到八个和十六个智能体时，自蒸馏的优势依然存在。在 AoPS Bench 上，SmolSwarm-9B 的表现随着团队规模增大而持续提升，十六个智能体时准确率超过 82%。</p>
+<p>但这些总体分数掩盖了一种有趣的模式。为了了解提升来自哪里，我们按题目难度细分了表现。</p>
+<p>在简单题上，两种模型的准确率都很快接近完美。然而，在难题上，随着智能体数量增加，两者之间的差距也随之扩大。四个智能体时，SmolSwarm-9B 比基础模型高出 7.8 个百分点；十六个智能体时，这一差距扩大到 <strong>11.2 个百分点</strong>。</p>
+<p>尽管只使用 AoPS 题目进行训练，我们在 SmallMath 上也观察到了类似的模式。两种模型在最简单的三个难度级别上都达到了接近完美的准确率，而在最难的三个级别上，自蒸馏使八智能体群体的准确率提高了 7–13 个百分点。</p>
+<p>综合来看，这些结果表明，<strong>训练智能体协作可以提高推理时扩展的收益</strong>，尤其是在具有挑战性的问题上。</p>
+<h3>协作何时值得？</h3>
+<p>到目前为止，我们比较了不同规模的群体。但如果 token 预算相同，让单个智能体思考更久，还是采样多个独立解法更好？</p>
+<p>在两个基准测试中，能够交流的团队始终优于对四次独立尝试进行多数投票。它们也优于将整个团队的 token 预算交给单个智能体，同时得出答案所花的时间还不到一半。</p>
+<p>在 AoPS Bench 上，四个协作的 SmolSwarm-9B 智能体准确率达到 76%，而 token 数相当的串行推理准确率为 65%。在 SmallMath 上，相应的数值分别是 85.2% 和 80.3%。</p>
+<p>换言之，协作让我们能够同时提高准确率并降低延迟。</p>
+<h3>更擅长解题的模型未必更擅长当队友</h3>
+<p>这些结果还有一种可能的解释。通过在数千条成功的数学解题轨迹上进行微调，我们可能只是训练出了一个更强的数学模型。如果改用单个智能体生成的解法进行训练，群体表现也会有类似提升吗？</p>
+<p>为此，我们使用与 SmolSwarm-9B 相同的训练方案和题目集合，训练了第二个模型 <strong>Solo-SFT</strong>。这一次，我们为每道题生成四个独立解法，并采用相同的正确性和质量筛选条件。</p>
+<p>最终数据集包含 8,059 条轨迹和 66 million 个监督 token，因此 Solo-SFT 的训练 token 数比 SmolSwarm-9B 多约 25%。</p>
+<p>结果出乎意料。Solo-SFT 将单体准确率从 50.5% 提升到 54.2%，但它在四人团队中的表现却<strong>从 69.8% 降到了 60.6%</strong>。</p>
+<p>看看留言板，我们就能找到一些线索。Solo-SFT 智能体中近 80% 从未发布消息，而且超过半数的团队在完成任务时没有交换过任何消息。</p>
+<table><thead><tr><th></th><th>Qwen3.5-9B</th><th>Solo-SFT</th><th>SmolSwarm-9B</th></tr></thead><tbody><tr><td>单体准确率</td><td>50.5%</td><td>54.2%</td><td><strong>58.0%</strong></td></tr><tr><td>Team@4 准确率</td><td>69.8%</td><td>60.6%</td><td><strong>76.0%</strong></td></tr><tr><td>沉默智能体 ↓</td><td>37.2%</td><td>79.1%</td><td><strong>14.8%</strong></td></tr><tr><td>沉默团队 ↓</td><td>11.0%</td><td>57.6%</td><td><strong>5.3%</strong></td></tr><tr><td>每个团队的消息数</td><td>6.2</td><td>1.6</td><td><strong>8.8</strong></td></tr></tbody></table>
+<p>在单体解法上进行微调似乎会强化智能体各自为战的倾向。另一方面，在协作轨迹上训练，既能提升个体表现，也能提升集体表现。</p>
+<h2>接下来是什么？</h2>
+<p>到目前为止，我们通过展示成功团队协作的示例，教会了智能体如何协作。若直接根据团队表现奖励它们，我们还能取得多大进展？</p>
+<p>我们已开始使用强化学习（RL）探索这个问题。遵循 <a href="https://scalingswarms.com/">s³</a> 的做法，我们以 SmolSwarm-9B 初始化策略，使用 GRPO 训练由四个智能体组成的团队，并根据团队平均准确率向每个智能体提供相同的奖励。这样一来，即使智能体自己已经解出问题，也会有动力帮助队友成功。</p>
+<p>在前 20 个步骤中，平均奖励最初有所上升，之后训练曲线便趋于平坦，进展停滞。不过，当我们在下游基准测试中评估一个早期检查点时，出现了更有趣的情况。</p>
+<p>我们看到两个基准上的团队准确率都有提升，同时沉默的智能体更少，留言板上的参与度也更高。</p>
+<p>这些只是初步结果，我们仍在探索如何有效扩展多智能体 RL。敬请期待！</p>
+<h2>本文提及的模型 1</h2>
+<h2>本文提及的 Spaces 1</h2>
+<h2>本文提及的 Collections 1</h2>
+<p>博客中的更多文章</p>
+<p>智能体数据集评估</p>
+<h2>智能体的记忆能找到答案吗？推出 recall-eval</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/647995564be04c76ce4547b3/-tlmMQgr-CTm5TCIjGApB.jpeg" alt=""></li></ul>
+<p>20</p>
+<p>December 9, 2026</p>
+<p>智能体评估基准</p>
+<h2>群体、单体、留言板和 Artifactory：让群体交流何时能发挥作用？</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/62d648291fa3e4e7ae3fa6e8/oatOwf8Xqe5eDbCSuYqCd.png" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1669189789447-629f3b18ee05727ce328ccbe.jpeg" alt=""></li></ul>
+<p>57</p>
+<p>December 11, 2026</p>
+<h3>社区</h3>
+<h2>本文提及的模型 1</h2>
+<h2>本文提及的 Spaces 1</h2>
+<h2>本文提及的 Collections 1</h2>]]></content:encoded>
+    </item>
     <item>
       <title>Hugging Face 备忘录系列</title>
       <link>https://huggingface.co/blog/huggingface/hugging-face-memo-series-security</link>
@@ -227,93 +655,6 @@
 <h3>社区</h3>
 <h2>本文提到的数据集 4</h2>
 <h2>本文提到的 Space 3</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>NVIDIA Kumo-Labs 表格语言预测模型为 LLM 带来表格情境学习</title>
-      <link>https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model</guid>
-      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/470c3da240f3&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/470c3da240f3&amp;lang=en">English</a></p>
-<h1>NVIDIA Kumo-Labs 表格语言预测模型为 LLM 带来表格情境学习</h1>
-<p>企业 + 文章</p>
-<p>发布于 2026 年 12 月 15 日</p>
-<h2>要点（TL;DR）</h2>
-<p>NVIDIA <a href="https://huggingface.co/nvidia/Kumo-Labs-Tabular-Language-Predictor">Kumo-Labs 表格语言预测（TLP）</a> 是一个多模态大语言模型，它使用 NVIDIA Kumo Tabular——一种表格基础模型（TFM）编码器——对表格数据进行预测。</p>
-<p>它接受一张表格，以及描述其列、内容和预测任务的文本。它将这些描述与在 LLM 预训练期间学到的知识结合起来以指导预测。在我们的评估中，提供相关描述减少了准确预测所需的示例行数。</p>
-<p>Kumo-Labs TLP 仅使用合成数据进行预训练，并通过我们的开源库以 OpenMDW-1.1 许可证提供，可用于商业用途。作为 NVIDIA <a href="https://huggingface.co/collections/nvidia/nvidia-kumo-structured">Kumo Structured</a> 模型集合的一部分，这个研究模型在 Hugging Face 上公开提供，模型代码可在 GitHub 上获取。</p>
-<ul><li>模型代码：<a href="https://github.com/NVIDIA/structured-data-models">https://github.com/NVIDIA/structured-data-models</a></li><li>模型权重：<a href="https://huggingface.co/nvidia/Kumo-Labs-Tabular-Language-Predictor">https://huggingface.co/nvidia/Kumo-Labs-Tabular-Language-Predictor</a></li></ul>
-<h2>为什么表格数据能为 LLM 解锁新能力</h2>
-<p>世界上大量的运营数据都存在于表格中：支付、理赔、订单和患者记录。基于这些数据进行预测，往往依赖于表格之外的知识。例如，一位欺诈分析师查看来自新商户的四笔带标签支付时，也知道每个字段记录的是什么、哪些模式预示着欺诈，以及银行上周修改了哪条规则。</p>
-<p>尽管表格形式的运营数据十分丰富，LLM 仍难以对大型表格进行推理。要摄入表格数据，必须把行“文本化”，也就是转换为文本格式。这一过程可能遮蔽结构，并很快耗尽上下文窗口。调用分析库的 agentic 方法可能有效，但在批量预测方面扩展性不好。不过，在示例数量较少时，LLM 已被证明是强大的情境学习者和预测者。文本输入让领域专家可以直接在 prompt 中表达他们的知识。此前，数据科学家需要针对每个用例把这种知识转化为模型假设或特征。</p>
-<p>另一方面，TFM 已经改变了表格数据科学的格局，就像 LLM 改变了自然语言处理一样。当 TFM 开箱即用时就能达到或超越任务专用模型的性能，它们可以减少从头训练和特征工程的需求。</p>
-<p>一个自然的问题随之而来：我们能否把 TFM 的优势与 LLM 的优势结合起来？Kumo-Labs TLP 回答的正是这个问题。</p>
-<h2>Kumo-Labs TLP 的工作原理</h2>
-<p>受 LLaVA 等视觉语言模型（VLM）的启发，Kumo-Labs TLP 把表格视为 LLM 的一种新的输入模态。TFM 读取带标签的行以及查询行。我们发布的模型使用 NVIDIA KumoTabular 模型作为 TFM，使用 NVIDIA Nemotron 3 Nano 作为 LLM。随后，一个小型且经过训练的投影器把 TFM 对查询的表示映射为 LLM 的 token 嵌入空间中的少量 token。无论 TFM 读取多少行，这些 token 在 LLM 上下文中占用的份额都相同。这让 Kumo-Labs TLP 能够从大到无法序列化的表格中学习：我们在计时测试中使用的 71,000 行表格若转为文本将超过 2,100 万个 token，约为 Nemotron 3 Nano 262K token 上下文窗口的 80 倍，也是写作时前沿 LLM 上下文窗口的 20 倍。</p>
-<p>prompt 的其余部分是普通文本：</p>
-<ul><li>表格描述；</li><li>每一列的名称和备注；</li><li>查询的值；</li><li>类别列表，每个类别映射到一个答案字母。</li></ul>
-<p>LLM 用一个字母作答，它对这些字母的概率就成为 TLP 的类别概率。</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6a3a5406ee74945e9f5fa547/VqGgh9XBk3l9vPb3fZ4lk.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6a3a5406ee74945e9f5fa547/VqGgh9XBk3l9vPb3fZ4lk.png" alt="architecture_nvidia_encoder"></a></p>
-<p>在训练期间，TFM 和 LLM 都使用低秩适配器（LoRA）进行微调，而投影器则进行全量训练。Kumo-Labs TLP 还学习跨表格共享的软 prompt token：表格描述之后四个，每一列之后各四个。训练语料将表格与描述、研究发现和标注规则配对，教模型如何权衡来自行的证据与所提供的文本，包括该文本何时应覆盖数据中的模式。</p>
-<h2>Kumo-Labs TLP 是如何训练的</h2>
-<p>为获得最佳效果，LLM 和 Kumo-Labs TFM 需要经过训练以协同工作。LLM 通常不是在需要对表格数据进行统计分析的数据上训练的，而 TFM 则在剥离了语义的数据上训练。为了对齐两者，我们创建了一个合成对齐语料库。</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6a3a5406ee74945e9f5fa547/zTUn0A4xx3RvPq0J5sR7Q.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6a3a5406ee74945e9f5fa547/zTUn0A4xx3RvPq0J5sR7Q.png" alt="training_nvidia"></a></p>
-<p>与 <a href="https://huggingface.co/blog/nvidia/kumo-tabular">Kumo Tabular</a> 的训练数据一样，数据从<em>结构因果模型（SCM）</em>中采样。为了加入语义知识，schema 由 LLM 编写，确保引入的相关性反映世界知识。这与随机生成的 SCM（RandomSCM）不同，因为这里的 schema 具有世界知识意识，从而造就了我们自定义的结构因果模型类型：WorldSCM。</p>
-<p>然而，相关上下文并不只体现在列名和类别名中。大多数相关知识以用户指令、任务描述和上下文文档的形式出现。我们使用 LLM 为每一张生成的训练表格创建丰富的描述。我们通过多种方式让描述具有相关性：让 LLM 访问 SCM 或访问更大的数据样本，或者在训练数据和测试数据之间人为引入标注偏移。在所有这些情况下，描述文本都包含表格本身所没有的信息，从而训练 Kumo-Labs TLP 模型结合这两种信息来源。</p>
-<p>我们在超过 100 万个生成示例上训练该模型 10,000 步，这些示例将很快连同代码一起发布。</p>
-<h2>性能</h2>
-<p>我们在 31 个数据集上将 Kumo-Labs TLP 与其组件 TFM 和 LLM 进行了对比评估，这些数据集由热门表格基准 TabArena、BeyondArena 和 STRABLE 中的表格汇编而成，这些基准专为最多 8 个类别的分类任务设计，并支持最多 8192 个上下文行。对于每一张表，我们都以 agentic 方式创建 prompt，提供基于这些基准已发布来源的文本描述。这些 prompt 经过精心设计，以在未包含在下述实验中的留出验证集上最小化预测误差。在下面的图 (a) 和 (b) 中，我们展示 Kumo-Labs TLP 是一个比其各组成部分之和更好的分类器。在图 (c) 中，我们测量了随着上下文增大，Kumo-Labs TLP 相对 LLM 的推理运行时性能。</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6a3a5406ee74945e9f5fa547/irHpjacIID0GYeWe3uTxf.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6a3a5406ee74945e9f5fa547/irHpjacIID0GYeWe3uTxf.png" alt="overview_top3_panels"></a></p>
-<p>我们观察到，在上下文行数较少时——即带标签的行数较少时——Kumo-Labs TLP 在二分类 AUROC（越高越好）上优于 TFM 和 LLM 两者，展示了文本知识“替代”缺失标注示例的能力。为说明这一点，我们指出，TFM 需要 64-256 个上下文行才能达到 TLP 仅用 2 行时的性能。总体而言，在上下文规模较小时，TLP 相对 TFM 的 AUROC 提升最高达 22%，相对 LLM 提升 12%。</p>
-<p>在上下文规模较大时，LLM 会耗尽上下文，性能下降到远低于 TFM 的水平：这正是表格基础模型发挥优势的地方。Kumo-Labs TLP 保持领先或与其组件 TFM 之间的差距在误差范围内，并且随着行数增加，差距缩小。我们推测，在上下文规模较大时，这些基准数据集中的统计模式已经包含了我们精心设计的 prompt 所做的一切。</p>
-<p>在多分类数据集上，我们测量负对数似然（越低越好）。这里看到的情况类似，只是 LLM 的性能在每个上下文规模下都低于 TFM；尽管如此，Kumo-Labs TLP 相对两者仍保持显著优势，并随着上下文规模增大而缩小与 TFM 的差距。</p>
-<p>最后，我们比较 Kumo-Labs TLP 与其各组件的运行时间（越低越好，y 轴为对数刻度）。TFM 的运行时间是严格的下界，因为它是 Kumo-Labs TLP 架构的一个子部分。在行数较少时，LLM 的前向传播主导推理运行时间成本，但由于 Kumo-Labs TLP 的 prompt 长度不随行数增加，其运行时间大致保持恒定，随后在上下文规模较大、TFM 推理时间开始占主导时趋近于 TFM 的推理运行时间。在 LLM 仍能运行的最大上下文规模下，Kumo-Labs TLP 展现出 15 倍的推理加速。</p>
-<h2>局限性</h2>
-<p>Kumo-Labs TLP 仅针对分类任务训练，最多支持 10 个目标类别。为了让模型在预测任务上表现良好，必须提供关于表格和列的文本描述。在训练和我们的主要结果中，Kumo-Labs TLP 在其表格上下文行中至少见过每个类别的一个示例；在论文中，我们呈现了一项关于未见类别预测的案例研究，展示了该架构在未来研究中的潜力。</p>
-<p>伴随表格的文本受制于与底层 LLM 相同的上下文限制——对 Nemotron 3 Nano 而言是 262k 个 token。</p>
-<h2>开始使用</h2>
-<p>Kumo-Labs TLP 通过 NVIDIA 最近发布的 GPU 原生库 structured-data-models 运行。该库在首次使用时从 hub 下载权重，并提供预处理、prompt 构建、模型推理，以及基准测试代码和论文中所测量的描述。下面的代码演示了该模型在经典 iris 数据集上的实际运行：</p>
-<pre><code>import sdm  # structured-data-models
-
-table = sdm.TableTensor.from_pandas(
-    df=df,  # the iris dataset with species in a 'target' column.
-    stypes=sdm.infer_stypes(df, overrides={&quot;target&quot;: &quot;categorical&quot;}),
-    device=device,
-)
-model = sdm.models.kumo.KumoLabsTLP(device=device)
-
-probs = model(
-    x_context=table[:15].drop_columns(&quot;target&quot;),
-    y_context=table[:15, &quot;target&quot;],
-    x_query=table[15:47].drop_columns(&quot;target&quot;),
-    description=&quot;Flower measurements of iris plants&quot;,
-    column_descriptions={
-        &quot;sepal length (cm)&quot;: &quot;Length of the sepal in centimeters&quot;,
-        &quot;sepal width (cm)&quot;: &quot;Width of the sepal in centimeters&quot;,
-        &quot;petal length (cm)&quot;: &quot;Length of the petal in centimeters&quot;,
-        &quot;petal width (cm)&quot;: &quot;Width of the petal in centimeters&quot;,
-        &quot;target&quot;: &quot;Iris species&quot;,
-    }
-)</code></pre>
-<h2>致谢</h2>
-<p>这项工作是与 Stanford InfoLab 的 Vignesh Kothapalli 和 Rishabh Ranjan 合作完成的。我们感谢他们的贡献。</p>
-<h2>本文提到的模型 1</h2>
-<h2>本文提到的合集 1</h2>
-<p>作者的其他文章</p>
-<h2>Nemotron 模型背后的开放数据</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt=""></li></ul>
-<p>50</p>
-<p>2026 年 12 月 10 日</p>
-<h2>为什么开放模型很重要，以及团队何时应该定制它们</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt=""></li></ul>
-<p>2026 年 12 月 10 日</p>
-<h3>社区</h3>
-<p><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6b21cdcba1d3c045c8db8c4c/regXcZHxIhJgark8tUoBc.png" alt=""></p>
-<p>spirit25</p>
-<p>大约 1 小时前</p>
-<p>哇</p>
-<h2>本文提到的模型 1</h2>
-<h2>本文提到的合集 1</h2>]]></content:encoded>
     </item>
     <item>
       <title>Ash 通过 8 GB Jetson 驱动真正的机器人手臂，并通过模拟学习技能</title>
@@ -881,6 +1222,93 @@ Then follow the README to integrate Phonon into my stack and report the model si
 <h2>本文提到的合集 1</h2>]]></content:encoded>
     </item>
     <item>
+      <title>NVIDIA Kumo-Labs 表格语言预测模型为 LLM 带来表格情境学习</title>
+      <link>https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/470c3da240f3&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/470c3da240f3&amp;lang=en">English</a></p>
+<h1>NVIDIA Kumo-Labs 表格语言预测模型为 LLM 带来表格情境学习</h1>
+<p>企业 + 文章</p>
+<p>发布于 2026 年 12 月 15 日</p>
+<h2>要点（TL;DR）</h2>
+<p>NVIDIA <a href="https://huggingface.co/nvidia/Kumo-Labs-Tabular-Language-Predictor">Kumo-Labs 表格语言预测（TLP）</a> 是一个多模态大语言模型，它使用 NVIDIA Kumo Tabular——一种表格基础模型（TFM）编码器——对表格数据进行预测。</p>
+<p>它接受一张表格，以及描述其列、内容和预测任务的文本。它将这些描述与在 LLM 预训练期间学到的知识结合起来以指导预测。在我们的评估中，提供相关描述减少了准确预测所需的示例行数。</p>
+<p>Kumo-Labs TLP 仅使用合成数据进行预训练，并通过我们的开源库以 OpenMDW-1.1 许可证提供，可用于商业用途。作为 NVIDIA <a href="https://huggingface.co/collections/nvidia/nvidia-kumo-structured">Kumo Structured</a> 模型集合的一部分，这个研究模型在 Hugging Face 上公开提供，模型代码可在 GitHub 上获取。</p>
+<ul><li>模型代码：<a href="https://github.com/NVIDIA/structured-data-models">https://github.com/NVIDIA/structured-data-models</a></li><li>模型权重：<a href="https://huggingface.co/nvidia/Kumo-Labs-Tabular-Language-Predictor">https://huggingface.co/nvidia/Kumo-Labs-Tabular-Language-Predictor</a></li></ul>
+<h2>为什么表格数据能为 LLM 解锁新能力</h2>
+<p>世界上大量的运营数据都存在于表格中：支付、理赔、订单和患者记录。基于这些数据进行预测，往往依赖于表格之外的知识。例如，一位欺诈分析师查看来自新商户的四笔带标签支付时，也知道每个字段记录的是什么、哪些模式预示着欺诈，以及银行上周修改了哪条规则。</p>
+<p>尽管表格形式的运营数据十分丰富，LLM 仍难以对大型表格进行推理。要摄入表格数据，必须把行“文本化”，也就是转换为文本格式。这一过程可能遮蔽结构，并很快耗尽上下文窗口。调用分析库的 agentic 方法可能有效，但在批量预测方面扩展性不好。不过，在示例数量较少时，LLM 已被证明是强大的情境学习者和预测者。文本输入让领域专家可以直接在 prompt 中表达他们的知识。此前，数据科学家需要针对每个用例把这种知识转化为模型假设或特征。</p>
+<p>另一方面，TFM 已经改变了表格数据科学的格局，就像 LLM 改变了自然语言处理一样。当 TFM 开箱即用时就能达到或超越任务专用模型的性能，它们可以减少从头训练和特征工程的需求。</p>
+<p>一个自然的问题随之而来：我们能否把 TFM 的优势与 LLM 的优势结合起来？Kumo-Labs TLP 回答的正是这个问题。</p>
+<h2>Kumo-Labs TLP 的工作原理</h2>
+<p>受 LLaVA 等视觉语言模型（VLM）的启发，Kumo-Labs TLP 把表格视为 LLM 的一种新的输入模态。TFM 读取带标签的行以及查询行。我们发布的模型使用 NVIDIA KumoTabular 模型作为 TFM，使用 NVIDIA Nemotron 3 Nano 作为 LLM。随后，一个小型且经过训练的投影器把 TFM 对查询的表示映射为 LLM 的 token 嵌入空间中的少量 token。无论 TFM 读取多少行，这些 token 在 LLM 上下文中占用的份额都相同。这让 Kumo-Labs TLP 能够从大到无法序列化的表格中学习：我们在计时测试中使用的 71,000 行表格若转为文本将超过 2,100 万个 token，约为 Nemotron 3 Nano 262K token 上下文窗口的 80 倍，也是写作时前沿 LLM 上下文窗口的 20 倍。</p>
+<p>prompt 的其余部分是普通文本：</p>
+<ul><li>表格描述；</li><li>每一列的名称和备注；</li><li>查询的值；</li><li>类别列表，每个类别映射到一个答案字母。</li></ul>
+<p>LLM 用一个字母作答，它对这些字母的概率就成为 TLP 的类别概率。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6a3a5406ee74945e9f5fa547/VqGgh9XBk3l9vPb3fZ4lk.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6a3a5406ee74945e9f5fa547/VqGgh9XBk3l9vPb3fZ4lk.png" alt="architecture_nvidia_encoder"></a></p>
+<p>在训练期间，TFM 和 LLM 都使用低秩适配器（LoRA）进行微调，而投影器则进行全量训练。Kumo-Labs TLP 还学习跨表格共享的软 prompt token：表格描述之后四个，每一列之后各四个。训练语料将表格与描述、研究发现和标注规则配对，教模型如何权衡来自行的证据与所提供的文本，包括该文本何时应覆盖数据中的模式。</p>
+<h2>Kumo-Labs TLP 是如何训练的</h2>
+<p>为获得最佳效果，LLM 和 Kumo-Labs TFM 需要经过训练以协同工作。LLM 通常不是在需要对表格数据进行统计分析的数据上训练的，而 TFM 则在剥离了语义的数据上训练。为了对齐两者，我们创建了一个合成对齐语料库。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6a3a5406ee74945e9f5fa547/zTUn0A4xx3RvPq0J5sR7Q.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6a3a5406ee74945e9f5fa547/zTUn0A4xx3RvPq0J5sR7Q.png" alt="training_nvidia"></a></p>
+<p>与 <a href="https://huggingface.co/blog/nvidia/kumo-tabular">Kumo Tabular</a> 的训练数据一样，数据从<em>结构因果模型（SCM）</em>中采样。为了加入语义知识，schema 由 LLM 编写，确保引入的相关性反映世界知识。这与随机生成的 SCM（RandomSCM）不同，因为这里的 schema 具有世界知识意识，从而造就了我们自定义的结构因果模型类型：WorldSCM。</p>
+<p>然而，相关上下文并不只体现在列名和类别名中。大多数相关知识以用户指令、任务描述和上下文文档的形式出现。我们使用 LLM 为每一张生成的训练表格创建丰富的描述。我们通过多种方式让描述具有相关性：让 LLM 访问 SCM 或访问更大的数据样本，或者在训练数据和测试数据之间人为引入标注偏移。在所有这些情况下，描述文本都包含表格本身所没有的信息，从而训练 Kumo-Labs TLP 模型结合这两种信息来源。</p>
+<p>我们在超过 100 万个生成示例上训练该模型 10,000 步，这些示例将很快连同代码一起发布。</p>
+<h2>性能</h2>
+<p>我们在 31 个数据集上将 Kumo-Labs TLP 与其组件 TFM 和 LLM 进行了对比评估，这些数据集由热门表格基准 TabArena、BeyondArena 和 STRABLE 中的表格汇编而成，这些基准专为最多 8 个类别的分类任务设计，并支持最多 8192 个上下文行。对于每一张表，我们都以 agentic 方式创建 prompt，提供基于这些基准已发布来源的文本描述。这些 prompt 经过精心设计，以在未包含在下述实验中的留出验证集上最小化预测误差。在下面的图 (a) 和 (b) 中，我们展示 Kumo-Labs TLP 是一个比其各组成部分之和更好的分类器。在图 (c) 中，我们测量了随着上下文增大，Kumo-Labs TLP 相对 LLM 的推理运行时性能。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6a3a5406ee74945e9f5fa547/irHpjacIID0GYeWe3uTxf.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6a3a5406ee74945e9f5fa547/irHpjacIID0GYeWe3uTxf.png" alt="overview_top3_panels"></a></p>
+<p>我们观察到，在上下文行数较少时——即带标签的行数较少时——Kumo-Labs TLP 在二分类 AUROC（越高越好）上优于 TFM 和 LLM 两者，展示了文本知识“替代”缺失标注示例的能力。为说明这一点，我们指出，TFM 需要 64-256 个上下文行才能达到 TLP 仅用 2 行时的性能。总体而言，在上下文规模较小时，TLP 相对 TFM 的 AUROC 提升最高达 22%，相对 LLM 提升 12%。</p>
+<p>在上下文规模较大时，LLM 会耗尽上下文，性能下降到远低于 TFM 的水平：这正是表格基础模型发挥优势的地方。Kumo-Labs TLP 保持领先或与其组件 TFM 之间的差距在误差范围内，并且随着行数增加，差距缩小。我们推测，在上下文规模较大时，这些基准数据集中的统计模式已经包含了我们精心设计的 prompt 所做的一切。</p>
+<p>在多分类数据集上，我们测量负对数似然（越低越好）。这里看到的情况类似，只是 LLM 的性能在每个上下文规模下都低于 TFM；尽管如此，Kumo-Labs TLP 相对两者仍保持显著优势，并随着上下文规模增大而缩小与 TFM 的差距。</p>
+<p>最后，我们比较 Kumo-Labs TLP 与其各组件的运行时间（越低越好，y 轴为对数刻度）。TFM 的运行时间是严格的下界，因为它是 Kumo-Labs TLP 架构的一个子部分。在行数较少时，LLM 的前向传播主导推理运行时间成本，但由于 Kumo-Labs TLP 的 prompt 长度不随行数增加，其运行时间大致保持恒定，随后在上下文规模较大、TFM 推理时间开始占主导时趋近于 TFM 的推理运行时间。在 LLM 仍能运行的最大上下文规模下，Kumo-Labs TLP 展现出 15 倍的推理加速。</p>
+<h2>局限性</h2>
+<p>Kumo-Labs TLP 仅针对分类任务训练，最多支持 10 个目标类别。为了让模型在预测任务上表现良好，必须提供关于表格和列的文本描述。在训练和我们的主要结果中，Kumo-Labs TLP 在其表格上下文行中至少见过每个类别的一个示例；在论文中，我们呈现了一项关于未见类别预测的案例研究，展示了该架构在未来研究中的潜力。</p>
+<p>伴随表格的文本受制于与底层 LLM 相同的上下文限制——对 Nemotron 3 Nano 而言是 262k 个 token。</p>
+<h2>开始使用</h2>
+<p>Kumo-Labs TLP 通过 NVIDIA 最近发布的 GPU 原生库 structured-data-models 运行。该库在首次使用时从 hub 下载权重，并提供预处理、prompt 构建、模型推理，以及基准测试代码和论文中所测量的描述。下面的代码演示了该模型在经典 iris 数据集上的实际运行：</p>
+<pre><code>import sdm  # structured-data-models
+
+table = sdm.TableTensor.from_pandas(
+    df=df,  # the iris dataset with species in a 'target' column.
+    stypes=sdm.infer_stypes(df, overrides={&quot;target&quot;: &quot;categorical&quot;}),
+    device=device,
+)
+model = sdm.models.kumo.KumoLabsTLP(device=device)
+
+probs = model(
+    x_context=table[:15].drop_columns(&quot;target&quot;),
+    y_context=table[:15, &quot;target&quot;],
+    x_query=table[15:47].drop_columns(&quot;target&quot;),
+    description=&quot;Flower measurements of iris plants&quot;,
+    column_descriptions={
+        &quot;sepal length (cm)&quot;: &quot;Length of the sepal in centimeters&quot;,
+        &quot;sepal width (cm)&quot;: &quot;Width of the sepal in centimeters&quot;,
+        &quot;petal length (cm)&quot;: &quot;Length of the petal in centimeters&quot;,
+        &quot;petal width (cm)&quot;: &quot;Width of the petal in centimeters&quot;,
+        &quot;target&quot;: &quot;Iris species&quot;,
+    }
+)</code></pre>
+<h2>致谢</h2>
+<p>这项工作是与 Stanford InfoLab 的 Vignesh Kothapalli 和 Rishabh Ranjan 合作完成的。我们感谢他们的贡献。</p>
+<h2>本文提到的模型 1</h2>
+<h2>本文提到的合集 1</h2>
+<p>作者的其他文章</p>
+<h2>Nemotron 模型背后的开放数据</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt=""></li></ul>
+<p>50</p>
+<p>2026 年 12 月 10 日</p>
+<h2>为什么开放模型很重要，以及团队何时应该定制它们</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt=""></li></ul>
+<p>2026 年 12 月 10 日</p>
+<h3>社区</h3>
+<p><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6b21cdcba1d3c045c8db8c4c/regXcZHxIhJgark8tUoBc.png" alt=""></p>
+<p>spirit25</p>
+<p>大约 1 小时前</p>
+<p>哇</p>
+<h2>本文提到的模型 1</h2>
+<h2>本文提到的合集 1</h2>]]></content:encoded>
+    </item>
+    <item>
       <title>群体、独奏、留言板和 Artifactory：什么时候让群体说话有帮助？</title>
       <link>https://huggingface.co/blog/training-swarms-part-2</link>
       <guid isPermaLink="true">https://huggingface.co/blog/training-swarms-part-2</guid>
@@ -1104,55 +1532,6 @@ hf s3ream s3://my-bucket/my/prefix/ hf://buckets/my-org/my-bucket/some/path</cod
 <p>2026 年 11 月 10 日</p>
 <h3>社区</h3>
 <h2>本文提到的 Spaces 1</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>使用 Google Cloud TPU 训练下一代 Olmo</title>
-      <link>https://huggingface.co/blog/allenai/google-cloud-neurips</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/allenai/google-cloud-neurips</guid>
-      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Training the next Olmo with Google Cloud TPUs</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/33270ab39ee3&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/33270ab39ee3&amp;lang=en">English</a></p>
-<h1>使用 Google Cloud TPU 训练下一代 Olmo</h1>
-<p>企业文章</p>
-<p>发布于 2026 年 12 月 10 日</p>
-<p><a href="https://www.datocms-assets.com/64837/1796841942-ai2-olmo-tpus-neurips-featured-image-development-v7.png"><img src="https://www.datocms-assets.com/64837/1796841942-ai2-olmo-tpus-neurips-featured-image-development-v7.png" alt="深青色背景上，Ai2 与 Google 的 logo 位于 “Training the next Olmo” 字样上方，旁边是带粉色条带的放射状圆点图案。"></a></p>
-<p>我们与 Google Cloud 合作，探索模型架构、训练方法与大规模 AI 基础设施的进步，如何催生更强大、更高效的开放模型。</p>
-<p>自 2024 年 2 月的第一代 Olmo 以来，每个 Olmo 版本都一并发布权重、训练数据与代码。这种开放性让整个 AI 研究者生态得以发现并修复那些在闭源模型中会永远隐藏的问题。展望下一代 Olmo 时，我们很期待与 Google Cloud 合作，由其为最新的预训练提供硬件。</p>
-<p>这项合作建立在与 Google Cloud 的早期研究之上。9 月，Google Cloud 团队<a href="https://developers.googleblog.com/reproducing-olmo-3-7b-pre-training-in-maxtext-case-study-of-large-scale-training-on-tpus/">演示了可以用 MaxText 与 Cloud TPU 复现 Olmo 3 7B 的预训练与中期训练</a>，其结果与我们最初基于 PyTorch 的训练运行所得评测结果一致。这项工作证明了 Olmo 训练配方可移植，也为双方共同开发新模型奠定了基础。</p>
-<p>“Olmo 的开放性让研究者和工程师获得了一个难得的机会，可以研究与复现整个模型开发过程。通过把 Ai2 的研究专长与 Google Cloud 的 AI 基础设施、硬件与模型协同设计以及开源软件栈结合起来，我们正在帮助推进更广泛的 AI 社区所能构建的东西。” —— Max Sapo，TPU 协同设计与性能高级产品经理</p>
-<p>本周在 NeurIPS 上，我们提前分享这项合作的部分成果：下一代 Olmo——一个 mixture-of-experts 模型，总参数 726 亿，每个 token 激活 41 亿。我们使用由 3,072 颗 Cloud TPU v4 芯片组成的单个 slice，在 17.8 天内用 14 万亿 token 预训练了该模型。</p>
-<p>下一代 Olmo 是我们努力的一部分：让强大的开放模型训练更高效、更易于研究与在其之上构建。在初步评测中，它的表现与 Olmo 3 32B 相当或更好，而训练算力大约少用 70%。</p>
-<p>Ai2 设计了模型架构，构建了 Dolma 训练数据，并开发了训练配方与评测。Google Cloud 提供了 TPU 算力，并与我们一起做硬件感知的架构协同设计——包括对专家粒度与 7:1 混合注意力比例的消融实验——同时优化了横跨 JAX、<a href="https://github.com/AI-Hypercomputer/maxtext">MaxText</a>、Cloud Pathways（在 768 台主机上以单控制器运行）、Pallas 自定义 kernel 与 GKE 的整套训练栈，从而在这一规模上高效、可靠地训练。</p>
-<p>“我们在 Olmo 上的目标始终是让更多人理解语言模型是如何构建的，并让社区能够发展出自己的新方法。在 TPU 上做预训练，使我们能把这项工作扩展到另一套训练栈，同时探索高效模型设计与训练的新方向。” —— Iz Beltagy，Ai2 AI 研究总监</p>
-<p>后训练仍在进行中，但我们很高兴先分享一些迄今的收获，从在 TPU 上扩展 Olmo 训练配方，到探索我们的新模型如何把 token 路由到各自的专家。</p>
-<h2>把 Olmo 配方搬到 TPU 上</h2>
-<p>在扩展到完整的 TPU slice 之前，我们想确认新训练配方在两个框架上的行为一致：Ai2 基于 PyTorch 的 <a href="https://allenai.org/blog/olmocore3">Olmo-core</a> 与 Google Cloud 的 MaxText。</p>
-<p>我们在两个框架之间转换 checkpoint，用相同的数据加载器运行两个训练器，并对齐它们度量与记录训练 loss 的方式。在这些测试中，两个训练器产出了吻合的 loss 曲线与评测结果，这让我们有信心在不改动训练数据的前提下用 MaxText 扩大规模。</p>
-<p>整个预训练过程我们都使用同一个 TPU slice。在 422 个 wall-clock 小时中，406.5 小时（96.3%）用于训练步，7.0 小时（1.7%）用于 checkpoint 与评测，8.4 小时（2.0%）用于从计划外重启中恢复；峰值 MFU 则从 10 月初的 12% 升到 hero run 上的约 30%。</p>
-<h2>演进 Olmo 的架构</h2>
-<p>我们的新模型采用 mixture-of-experts 架构：每个 mixture-of-experts 层把一个 token 路由到它 256 个 routed expert 中的 8 个，另有一个处理每个 token 的共享专家。对任意一个 token，模型 726 亿参数中只有 41 亿处于激活状态。</p>
-<p>它还建立在 <a href="https://allenai.org/blog/olmohybrid">Olmo Hybrid</a> 之上，结合了两种关注先前 token 的机制。每八层中的一层使用 full attention，可以回看 context 中逐个 token。其余层使用 Kimi Delta Attention，这是一种线性注意力形式，维护先前 token 的定长摘要。</p>
-<p>我们还引入了 <a href="https://allenai.org/blog/emo">EMO</a>，这是我们训练专门面向数学、代码等领域的一组专家的方法。在标准 mixture of experts 中，router 为每个 token 独立挑选专家，因此单篇文档就可能动用模型专家池中的很大一部分。这种专门化让我们可以研究：用更少的专家，能保留模型在某一领域多少能力。下面的图是摘自我们 EMO 说明文章的简化示意图：第一张对比标准 mixture of experts 与 EMO 如何为同一句话里的各个词做路由，第二张展示在一层里保留更少专家是什么样子。</p>
-<p>最初，我们基于一篇文档的全部 token 为该文档挑选专家池。但这在训练与推理之间引入了错配：router 可以用文档后半部分的信息来为开头的 token 选专家，而这些信息在生成文本时并不存在。我们发现早期 token 上的表现因此受损，在短文档集合中尤其明显。</p>
-<p>预训练进行到第六天时，我们改变了路由策略：每个 token 的专家池只依据模型到此为止已看到的文本挑选。</p>
-<p>早期结果表明，模型专家中明显更小的子集就能在某些任务上保留其大部分能力。</p>
-<h2>展望</h2>
-<p>我们还将中期训练的配置搬到了 MaxText 上。预训练于 11 月 18 日结束后，在新数据配比上做的中期训练与教导模型遵循指令的有监督 fine-tuning，都在同一个 TPU slice 上运行。强化学习目前正在进行。</p>
-<p>我们与 Google Cloud 的合作表明，一套完全开放的训练配方可以迁移到不同的硬件与软件栈。我们正在探索如何让强大的开放模型在训练与大规模运行时更高效。我们期待与研究社区分享学到的东西，以及复现并在我们的工作之上继续构建所需的资源。</p>
-<p>我们的目标是 2027 年初发布下一代 Olmo。后训练完成后，我们会更完整地介绍该模型的能力、它与其他开放模型的对比、运行它所需的资源，以及它是如何训练的。</p>
-<p>12 月 10 日（周四），在亚特兰大举行的 NeurIPS 上，Ai2 研究者将于美东时间上午 10:00 在 Google 展台（#316）介绍训练 Ai2 下一代 Olmo 模型的方法与发现（含问答环节），随后在美东时间上午 11:15 进行互动演示。</p>
-<p>与此同时，可以在<a href="https://allenai.org/olmo">这里</a>浏览我们此前发布的模型、训练数据与代码。如果你想将下一代 Olmo 的 checkpoint 用于非商业研究，可<a href="https://allenai.org/OlmoResearchPreview">申请早期访问</a>。</p>
-<p><em>本研究由 Google Cloud 支持，其提供了 Cloud TPU v4 算力与工程支持。感谢 Google Cloud 团队在这项工作中的密切协作。</em></p>
-<p>更多该作者文章</p>
-<h2>SPECTER3：用于科学检索与专利检索的 Embeddings</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
-<p>15</p>
-<p>2026 年 12 月 8 日</p>
-<h2>Molmo 3：为开放视觉语言模型带来 3D 理解与 grounding</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
-<p>36</p>
-<p>2026 年 12 月 3 日</p>
-<h3>社区</h3>]]></content:encoded>
     </item>
     <item>
       <title>QVAC TranscribePsy2：更准确的多语言语音识别，从手机到 GPU</title>
@@ -1450,6 +1829,55 @@ tts.save(&quot;annyeong.wav&quot;, &quot;안녕하세요, 저는 포논이에요
 <p>2026 年 6 月 30 日</p>
 <h3>社区</h3>
 <h2>本文提到的数据集 3</h2>]]></content:encoded>
+    </item>
+    <item>
+      <title>使用 Google Cloud TPU 训练下一代 Olmo</title>
+      <link>https://huggingface.co/blog/allenai/google-cloud-neurips</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/allenai/google-cloud-neurips</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Training the next Olmo with Google Cloud TPUs</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/33270ab39ee3&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/33270ab39ee3&amp;lang=en">English</a></p>
+<h1>使用 Google Cloud TPU 训练下一代 Olmo</h1>
+<p>企业文章</p>
+<p>发布于 2026 年 12 月 10 日</p>
+<p><a href="https://www.datocms-assets.com/64837/1796841942-ai2-olmo-tpus-neurips-featured-image-development-v7.png"><img src="https://www.datocms-assets.com/64837/1796841942-ai2-olmo-tpus-neurips-featured-image-development-v7.png" alt="深青色背景上，Ai2 与 Google 的 logo 位于 “Training the next Olmo” 字样上方，旁边是带粉色条带的放射状圆点图案。"></a></p>
+<p>我们与 Google Cloud 合作，探索模型架构、训练方法与大规模 AI 基础设施的进步，如何催生更强大、更高效的开放模型。</p>
+<p>自 2024 年 2 月的第一代 Olmo 以来，每个 Olmo 版本都一并发布权重、训练数据与代码。这种开放性让整个 AI 研究者生态得以发现并修复那些在闭源模型中会永远隐藏的问题。展望下一代 Olmo 时，我们很期待与 Google Cloud 合作，由其为最新的预训练提供硬件。</p>
+<p>这项合作建立在与 Google Cloud 的早期研究之上。9 月，Google Cloud 团队<a href="https://developers.googleblog.com/reproducing-olmo-3-7b-pre-training-in-maxtext-case-study-of-large-scale-training-on-tpus/">演示了可以用 MaxText 与 Cloud TPU 复现 Olmo 3 7B 的预训练与中期训练</a>，其结果与我们最初基于 PyTorch 的训练运行所得评测结果一致。这项工作证明了 Olmo 训练配方可移植，也为双方共同开发新模型奠定了基础。</p>
+<p>“Olmo 的开放性让研究者和工程师获得了一个难得的机会，可以研究与复现整个模型开发过程。通过把 Ai2 的研究专长与 Google Cloud 的 AI 基础设施、硬件与模型协同设计以及开源软件栈结合起来，我们正在帮助推进更广泛的 AI 社区所能构建的东西。” —— Max Sapo，TPU 协同设计与性能高级产品经理</p>
+<p>本周在 NeurIPS 上，我们提前分享这项合作的部分成果：下一代 Olmo——一个 mixture-of-experts 模型，总参数 726 亿，每个 token 激活 41 亿。我们使用由 3,072 颗 Cloud TPU v4 芯片组成的单个 slice，在 17.8 天内用 14 万亿 token 预训练了该模型。</p>
+<p>下一代 Olmo 是我们努力的一部分：让强大的开放模型训练更高效、更易于研究与在其之上构建。在初步评测中，它的表现与 Olmo 3 32B 相当或更好，而训练算力大约少用 70%。</p>
+<p>Ai2 设计了模型架构，构建了 Dolma 训练数据，并开发了训练配方与评测。Google Cloud 提供了 TPU 算力，并与我们一起做硬件感知的架构协同设计——包括对专家粒度与 7:1 混合注意力比例的消融实验——同时优化了横跨 JAX、<a href="https://github.com/AI-Hypercomputer/maxtext">MaxText</a>、Cloud Pathways（在 768 台主机上以单控制器运行）、Pallas 自定义 kernel 与 GKE 的整套训练栈，从而在这一规模上高效、可靠地训练。</p>
+<p>“我们在 Olmo 上的目标始终是让更多人理解语言模型是如何构建的，并让社区能够发展出自己的新方法。在 TPU 上做预训练，使我们能把这项工作扩展到另一套训练栈，同时探索高效模型设计与训练的新方向。” —— Iz Beltagy，Ai2 AI 研究总监</p>
+<p>后训练仍在进行中，但我们很高兴先分享一些迄今的收获，从在 TPU 上扩展 Olmo 训练配方，到探索我们的新模型如何把 token 路由到各自的专家。</p>
+<h2>把 Olmo 配方搬到 TPU 上</h2>
+<p>在扩展到完整的 TPU slice 之前，我们想确认新训练配方在两个框架上的行为一致：Ai2 基于 PyTorch 的 <a href="https://allenai.org/blog/olmocore3">Olmo-core</a> 与 Google Cloud 的 MaxText。</p>
+<p>我们在两个框架之间转换 checkpoint，用相同的数据加载器运行两个训练器，并对齐它们度量与记录训练 loss 的方式。在这些测试中，两个训练器产出了吻合的 loss 曲线与评测结果，这让我们有信心在不改动训练数据的前提下用 MaxText 扩大规模。</p>
+<p>整个预训练过程我们都使用同一个 TPU slice。在 422 个 wall-clock 小时中，406.5 小时（96.3%）用于训练步，7.0 小时（1.7%）用于 checkpoint 与评测，8.4 小时（2.0%）用于从计划外重启中恢复；峰值 MFU 则从 10 月初的 12% 升到 hero run 上的约 30%。</p>
+<h2>演进 Olmo 的架构</h2>
+<p>我们的新模型采用 mixture-of-experts 架构：每个 mixture-of-experts 层把一个 token 路由到它 256 个 routed expert 中的 8 个，另有一个处理每个 token 的共享专家。对任意一个 token，模型 726 亿参数中只有 41 亿处于激活状态。</p>
+<p>它还建立在 <a href="https://allenai.org/blog/olmohybrid">Olmo Hybrid</a> 之上，结合了两种关注先前 token 的机制。每八层中的一层使用 full attention，可以回看 context 中逐个 token。其余层使用 Kimi Delta Attention，这是一种线性注意力形式，维护先前 token 的定长摘要。</p>
+<p>我们还引入了 <a href="https://allenai.org/blog/emo">EMO</a>，这是我们训练专门面向数学、代码等领域的一组专家的方法。在标准 mixture of experts 中，router 为每个 token 独立挑选专家，因此单篇文档就可能动用模型专家池中的很大一部分。这种专门化让我们可以研究：用更少的专家，能保留模型在某一领域多少能力。下面的图是摘自我们 EMO 说明文章的简化示意图：第一张对比标准 mixture of experts 与 EMO 如何为同一句话里的各个词做路由，第二张展示在一层里保留更少专家是什么样子。</p>
+<p>最初，我们基于一篇文档的全部 token 为该文档挑选专家池。但这在训练与推理之间引入了错配：router 可以用文档后半部分的信息来为开头的 token 选专家，而这些信息在生成文本时并不存在。我们发现早期 token 上的表现因此受损，在短文档集合中尤其明显。</p>
+<p>预训练进行到第六天时，我们改变了路由策略：每个 token 的专家池只依据模型到此为止已看到的文本挑选。</p>
+<p>早期结果表明，模型专家中明显更小的子集就能在某些任务上保留其大部分能力。</p>
+<h2>展望</h2>
+<p>我们还将中期训练的配置搬到了 MaxText 上。预训练于 11 月 18 日结束后，在新数据配比上做的中期训练与教导模型遵循指令的有监督 fine-tuning，都在同一个 TPU slice 上运行。强化学习目前正在进行。</p>
+<p>我们与 Google Cloud 的合作表明，一套完全开放的训练配方可以迁移到不同的硬件与软件栈。我们正在探索如何让强大的开放模型在训练与大规模运行时更高效。我们期待与研究社区分享学到的东西，以及复现并在我们的工作之上继续构建所需的资源。</p>
+<p>我们的目标是 2027 年初发布下一代 Olmo。后训练完成后，我们会更完整地介绍该模型的能力、它与其他开放模型的对比、运行它所需的资源，以及它是如何训练的。</p>
+<p>12 月 10 日（周四），在亚特兰大举行的 NeurIPS 上，Ai2 研究者将于美东时间上午 10:00 在 Google 展台（#316）介绍训练 Ai2 下一代 Olmo 模型的方法与发现（含问答环节），随后在美东时间上午 11:15 进行互动演示。</p>
+<p>与此同时，可以在<a href="https://allenai.org/olmo">这里</a>浏览我们此前发布的模型、训练数据与代码。如果你想将下一代 Olmo 的 checkpoint 用于非商业研究，可<a href="https://allenai.org/OlmoResearchPreview">申请早期访问</a>。</p>
+<p><em>本研究由 Google Cloud 支持，其提供了 Cloud TPU v4 算力与工程支持。感谢 Google Cloud 团队在这项工作中的密切协作。</em></p>
+<p>更多该作者文章</p>
+<h2>SPECTER3：用于科学检索与专利检索的 Embeddings</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
+<p>15</p>
+<p>2026 年 12 月 8 日</p>
+<h2>Molmo 3：为开放视觉语言模型带来 3D 理解与 grounding</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
+<p>36</p>
+<p>2026 年 12 月 3 日</p>
+<h3>社区</h3>]]></content:encoded>
     </item>
     <item>
       <title>Nemotron 模型背后的开放数据</title>
@@ -4303,665 +4731,6 @@ harbor run -p datasets/my-evals -a nop -e hf-sandbox</code></pre>
 <p>Ai2，做得真棒！</p>
 <h2>本文提及的数据集 2</h2>
 <h2>本文提及的合集 1</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>欢迎 Inkling 2 Mini：为本地部署带来前沿性能</title>
-      <link>https://huggingface.co/blog/inkling2mini</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/inkling2mini</guid>
-      <pubDate>Fri, 20 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Welcome Inkling 2 Mini, Cutting-edge Performance for your Local Setup</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/824c03b970f1&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/824c03b970f1&amp;lang=en">English</a></p>
-<h1>欢迎 Inkling 2 Mini：为本地部署带来前沿性能</h1>
-<p>发布于 2026 年 11 月 20 日</p>
-<p>TLDR；Inkling 2 Mini 是一款新的 looped transformer 模型。这是一个多模态 Mixture-of-Experts，<em>物理</em>总参数约 26B，每 token 激活 3B 参数。它用一个巧妙的办法提升容量：某些层会被循环访问三次，使它表现得像拥有更多参数。它支持 1M token 的上下文长度，可接受图像和文本输入。Thinking Machines Lab 以混合精度格式发布该模型，专家权重采用 NVFP4 和 MXFP8。此外还附带一个 DSpark drafter，用少量内存开销换取额外加速。</p>
-<p>Inkling 2 Mini 比 Inkling 2 Small 小得多得多，是为本地部署而设计的。我们觉得这是一款让人耳目一新的优秀本地模型。在我们的 vibe 测试中，它至少与 Qwen 3.8 27B 相当。还需要更多验证，不过我们对这次发布非常兴奋！</p>
-<p>我们提供 transformers、Llama App（llama.cpp）和 MLX 支持。SGLang 也为数据中心硬件上的生产部署提供 Day 0 推理支持。</p>
-<p>本文介绍 Inkling Mini 的不同之处、我们的一些 vibe 测试，以及如何在你的环境里使用它。</p>
-<h2>Inkling 2 Mini 有哪些新特性？</h2>
-<p>Inkling 2 Mini 是一个拥有 24 个解码器层的 mixture-of-experts 模型，但中间的 12 层会在一个循环里跑三遍。因此，模型只用了 24 个<em>物理</em>层，表现却像拥有 48 个（6 + 3<em>12 + 6）</em>逻辑*层。</p>
-<p>与 Inkling 2 Small 类似，Inkling 2 Mini 每 token 执行 48 次层访问。隐藏维度是 2,304，而不是 4,608。每次层访问时，两个变体都会把 token 路由到 8 个专家，但 Mini 是从每层的 128 个专家里选，Small 则从 384 个里选。 解码器把第 0–5 层跑一遍，第 6–17 层跑三遍，第 18–23 层跑一遍。第 6–17 层的三次遍历复用同一套权重。</p>
-<p>Nanbeige 等架构此前已经探索过循环的做法，而 Inkling 2 Mini 走的是一条有意思的路子。每一次遍历循环核心（第 6–17 层）都从同一份输入出发，也就是前六层的输出。各次遍历之间通过跨 pass 的 <code>messages</code> 传递信息。每个循环层用自己的、学习到的 query，从上一次遍历的输出中读取一条 message（query、key、value 和 MLP 输入各有一条 message）。随后一个小的门控控制器同时查看该层的当前输入和这条 message，决定要忘掉当前输入的多少、再加上这条 message 的多少。于是每一次遍历都在上一次遍历算出的结果上继续细化。</p>
-<p><a href="https://huggingface.co/buckets/huggingface-projects/inkling-2-mini-release-assets/resolve/architecture.png"><img src="https://huggingface.co/buckets/huggingface-projects/inkling-2-mini-release-assets/resolve/architecture.png" alt="Inkling 2 Mini 架构"></a></p>
-<blockquote>每个六层块包含五个滑动窗口层和一个全注意力层。本地窗口最多容纳 1,024 个 token。<br>注意力使用 24 个 query 头和 8 个 KV 头。它使用学习到的相对位置 logits、一个学习到的 sink 和一个输出门。全注意力层使用动态 key 和 value 卷积。<br>路由器为每个 token 从 128 个 SwiGLU 专家中选择 8 个。它对选中的分数做归一化，并将权重缩放 8 倍。<br>在第 2 和第 3 次遍历中，每个核心层会对上一次遍历的两个残差块做注意力。四个 rank-64 门将各自的 message 混合进 query、key、value 和 MoE 输入。</blockquote>
-<blockquote>文本解码器宽度为 2,304，每个专家的中间宽度为 1,152。复用核心权重减少了 checkpoint 存储的不同层数量。模型仍然执行全部 48 次访问，每次访问都保留自己的 KV 和短卷积状态。</blockquote>
-<p>除了旗舰型号 Inkling 2 Mini，还发布了一个研究用版本。它采用相同的架构，但这个变体在训练时就接受可变次数的循环 🤯。把遍历次数设为 1 或 2 而不是 3，推理会快很多，但生成质量可能略差。我们测试过这个变体，它确实能跑，只是还没有做深入评估。</p>
-<h2>基准测试结果</h2>
-<p>在 Artificial Analysis Intelligence Index v5（AAv5）以及各类别的众多基准测试中，Inkling 2 Mini 都处于同类模型的最前列。与 Gemma 4 31B、Muse Glimmer、Qwen3.8-27B 和 Nemotron 3.5 Super VL 相比，Inkling 2 Mini 在 48 个基准里有 32 个领先。这些基准覆盖编程与自动研究、面向知识工作的 agentic 搜索与工具使用、视觉理解与创作、推理与知识，以及安全与对齐。完整的基准列表和分数见 <a href="https://huggingface.co/thinkingmachines/Inkling-2-Mini">Inkling 2 Mini 模型卡</a>。</p>
-<p>Inkling 2 Mini 是一个很棒的本地编程搭档。它在 FrontierCode v2.0 上领先，在 Terminal-Bench 4.0 上与 Qwen3.8-27B 打平，在 AutomationBench-AA v1.0.6 上落后于 Qwen。下面是我们挑选的几个编程和知识工作亮点。注意 AA Briefcase 采用 ELO 评分，越高越好。</p>
-<p><a href="https://huggingface.co/buckets/huggingface-projects/inkling-2-mini-release-assets/resolve/selected-benchmarks.png"><img src="https://huggingface.co/buckets/huggingface-projects/inkling-2-mini-release-assets/resolve/selected-benchmarks.png" alt="Inkling 2 Mini 部分基准测试"></a></p>
-<h2>推理支持</h2>
-<p>本节介绍如何在 transformers、llama.cpp、MLX 和 SGLang 中使用 Inkling 2 Mini。</p>
-<h3>Transformers</h3>
-<p>我们同时支持 Inkling 2 Mini（固定循环）和 <code>TML-d24-varloop-research</code>（可变循环）研究变体。</p>
-<h4>使用 Inkling 2 Mini 的固定循环</h4>
-<p>你可以使用 <code>AutoModelForMultimodalLM</code> 类。</p>
-<pre><code>import torch
-from transformers import AutoModelForMultimodalLM, AutoProcessor
-
-model_id = &quot;thinkingmachines/Inkling-2-Mini&quot;
-
-processor = AutoProcessor.from_pretrained(model_id)
-model = AutoModelForMultimodalLM.from_pretrained(
-    model_id,
-)
-
-messages = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: [{&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;Why is the sky blue?&quot;}]}]
-
-inputs = processor.apply_chat_template(
-    messages, tokenize=True, add_generation_prompt=True, return_dict=True, return_tensors=&quot;pt&quot;,
-).to(model.device)
-input_len = inputs[&quot;input_ids&quot;].shape[-1]
-
-outputs = model.generate(**inputs, max_new_tokens=1024)
-print(processor.decode(outputs[0][input_len:], skip_special_tokens=False))</code></pre>
-<h4>可变循环</h4>
-<p>要设置研究 checkpoint 中的循环次数，可以按如下方式修改 <code>text_config</code> 中的 <code>loop_num_passes</code>。下面的示例使用两次循环。</p>
-<pre><code>import torch
-from transformers import AutoModelForMultimodalLM, AutoProcessor
-
-model_id = &quot;thinkingmachines/TML-d24-varloop-research&quot;
-
-processor = AutoProcessor.from_pretrained(model_id)
-model = AutoModelForMultimodalLM.from_pretrained(
-    model_id,
-    text_config={&quot;loop_num_passes&quot;: 2},
-)
-
-messages = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: [{&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;Why is the sky blue?&quot;}]}]
-
-inputs = processor.apply_chat_template(
-    messages, reasoning_effort=&quot;medium&quot;, tokenize=True, add_generation_prompt=True, return_dict=True, return_tensors=&quot;pt&quot;, 
-).to(model.device)
-input_len = inputs[&quot;input_ids&quot;].shape[-1]
-
-outputs = model.generate(**inputs, max_new_tokens=1024)
-print(processor.decode(outputs[0][input_len:], skip_special_tokens=False))</code></pre>
-<h4>图像与文本</h4>
-<p>对于图像 prompt，将任一示例中的 messages 替换为下面的列表，然后照常推理。</p>
-<pre><code>messages = [
-    {
-        &quot;role&quot;: &quot;user&quot;,
-        &quot;content&quot;: [
-            {&quot;type&quot;: &quot;image&quot;, &quot;image&quot;: &quot;/path/to/image.jpg&quot;},
-            {&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;What is in this image?&quot;},
-        ],
-    }
-]</code></pre>
-<h4>推理强度</h4>
-<p>向 <code>processor.apply_chat_template(...)</code> 传入 <code>reasoning_effort=&quot;medium&quot;</code> 可为请求设置强度。chat template 会把对应的数值作为 system message 加入 prompt。默认值为 <code>high</code>（0.9）。</p>
-<pre><code>inputs = processor.apply_chat_template(
-    messages, reasoning_effort=&quot;medium&quot;, tokenize=True, add_generation_prompt=True, return_dict=True, return_tensors=&quot;pt&quot;, 
-).to(model.device)</code></pre>
-<p>可用级别有 <code>none</code>（0.0）、<code>minimal</code>（0.1）、<code>low</code>（0.2）、<code>medium</code>（0.7）、<code>high</code>（0.9；默认）、<code>xhigh</code>（0.99）和 <code>max</code>（0.99）。你也可以传入 0.0 到 0.99 之间的数字，例如 <code>reasoning_effort=0.35</code>。</p>
-<h4>工具调用</h4>
-<p>下面让模型调用几个工具。</p>
-<p>这个示例里，我们问模型某个地点当前的温度。除了 prompt，我们还把完成这件事的工具（<code>get_current_temperature</code>）一并交给它。模型会请求发起工具调用，我们代它调用，然后把输出加入下一轮指令。模型再利用工具的输出，给我们最终结果。</p>
-<p>如果你想进一步了解工具调用，建议查阅我们的<a href="https://huggingface.co/docs/transformers/en/chat_extras">官方文档</a>。</p>
-<pre><code>import torch
-from transformers import AutoModelForMultimodalLM, AutoProcessor
-
-model_id = &quot;thinkingmachines/Inkling-2-Mini&quot;
-processor = AutoProcessor.from_pretrained(model_id)
-model = AutoModelForMultimodalLM.from_pretrained(model_id, dtype=torch.bfloat16, device_map=&quot;auto&quot;)
-
-
-def get_current_temperature(location: str, unit: str):
-    &quot;&quot;&quot;
-    Get the current temperature at a location.
-
-    Args:
-        location: The location to get the temperature for, in the format &quot;City, Country&quot;
-        unit: The unit to return the temperature in. (choices: [&quot;celsius&quot;, &quot;fahrenheit&quot;])
-    &quot;&quot;&quot;
-    return 22.0  # A real function would call a weather API here
-
-
-def ask(messages):
-    inputs = processor.apply_chat_template(
-        messages, tools=[get_current_temperature], reasoning_effort=&quot;low&quot;, tokenize=True, return_dict=True, return_tensors=&quot;pt&quot;
-    ).to(model.device)
-    output = model.generate(**inputs, max_new_tokens=1024)[0][inputs[&quot;input_ids&quot;].shape[-1] :]
-    parsed = processor.parse_response(output, prefix=inputs[&quot;input_ids&quot;][0])
-    return parsed
-
-
-messages = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Hey, what's the temperature in Paris right now?&quot;}]
-
-reply = ask(messages)
-call = reply[&quot;tool_calls&quot;][0][&quot;function&quot;]
-print(&quot;Model calls:&quot;, call[&quot;name&quot;], call[&quot;arguments&quot;])  # the model fills in the arguments itself
-
-temperature = get_current_temperature(**call[&quot;arguments&quot;])
-messages += [reply, {&quot;role&quot;: &quot;tool&quot;, &quot;name&quot;: call[&quot;name&quot;], &quot;content&quot;: str(temperature)}]
-print(ask(messages)[&quot;content&quot;])
-
-# Model calls: get_current_temperature {'location': 'Paris, France', 'unit': 'celsius'}
-# Right now in Paris it’s about **22°C** (roughly **71.6°F**).</code></pre>
-<h3>Llama App 与 Llama.cpp</h3>
-<p><a href="https://llama.app/">Llama App</a> 让你可以在 macOS（从菜单栏）或 Windows（系统托盘）上轻松运行和管理本地语言模型。它基于 llama.cpp 构建，由同一团队开发。该应用还提供本地 OpenAI 兼容 API，便于与编程 agent、编辑器和脚本集成。</p>
-<p>为 Inkling 2 Mini 的发布，我们为两个模型提供了 GGUF 4-bit（<code>IQ4_NL)</code>）和 8-bit（<code>Q8_0</code>）量化版本。</p>
-<p>如果你使用 Linux，或想从 CLI 提供模型服务，可以对固定循环模型运行以下命令：</p>
-<pre><code>llama serve -hf ggml-org/Inkling-2-Mini-GGUF:IQ4_NL</code></pre>
-<p>要运行可变循环模型，可以运行</p>
-<pre><code>llama serve -hf ggml-org/TML-d24-varloop-research-GGUF:IQ4_NL</code></pre>
-<p>要加载 8-bit 权重，请将后缀改为 <code>:Q8_0</code>。</p>
-<p>这里我们让 4-bit 模型给一个叫 plant therapy 的 SaaS 做网站，这家服务把植物匹配给持证治疗师。模型相当自主：它自己做了网站上要用的 SVG 视觉素材，连匹配逻辑也一并写了。</p>
-<h3>SGLang</h3>
-<p>Inkling 2 Mini 在 SGLang 里提供 Day 0 支持。安装最新版本的 SGLang，执行下面的命令即可把服务器跑起来。有一个前提要先处理：它需要运行在 <code>SM103</code> 上。</p>
-<pre><code>export MODEL=&quot;thinkingmachines/Inkling-2-Mini&quot;
-
-python -m sglang.launch_server \
-  --model-path $MODEL \
-  --served-model-name inkling \
-  --attention-backend fa4 --bf16-gemm-backend torch --dtype bfloat16 \
-  --tp 1 --page-size 128 --grammar-backend xgrammar \
-  --host 0.0.0.0 --port 30000</code></pre>
-<p>服务器启动后，你应该可以这样请求 API</p>
-<pre><code>curl -s localhost:30000/health_generate &amp;&amp; echo OK
-curl -s localhost:30000/v1/models | python -m json.tool
-
-curl -s localhost:30000/v1/chat/completions \
-  -H &quot;Content-Type: application/json&quot; \
-  -d '{
-        &quot;model&quot;: &quot;inkling&quot;,
-        &quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;What is 17 times 24?&quot;}],
-        &quot;max_tokens&quot;: 512,
-        &quot;reasoning_effort&quot;: &quot;low&quot;
-      }' | python -m json.tool</code></pre>
-<p>也可以通过设置 <code>--enable-multimodal</code> 启用多模态。</p>
-<h3>投机解码</h3>
-<p>SGLang 可以使用三层 DSpark draft 来提出候选 token，交由目标模型验证。该 draft 会读取解码器第 5、23 和 41 次访问的输入，以及索引 48 处的最终归一化状态。在已有 draft 权重的情况下，在服务器命令中加入 <code>--speculative-algorithm DSPARK --context-length 131072</code>。</p>
-<p>我们对启用和不启用投机解码的模型进行了基准测试，在单张 NVIDIA B300 GPU 上测量生成速度，其中每个请求都有 1,024-token 的 prompt，并恰好生成 1,024 个 token，并发数为 1、4、16 和 64。</p>
-<p>展开 SGLang 基准测试脚本</p>
-<pre><code>MODEL=thinkingmachines/Inkling-2-Mini
-
-for TAG in base mtp; do
-  EXTRA=&quot;&quot;; [ $TAG = mtp ] &amp;&amp; EXTRA=&quot;--speculative-algorithm DSPARK&quot;
-
-  # Start the server (with or without MTP)
-  python -m sglang.launch_server --model-path $MODEL \
-    --attention-backend fa4 --bf16-gemm-backend torch --dtype bfloat16 \
-    --tp 1 --page-size 128 --context-length 131072 --max-running-requests 64 \
-    --port 30000 $EXTRA &gt; $TAG.log 2&gt;&amp;1 &amp;
-  until curl -sf localhost:30000/health_generate &gt; /dev/null; do sleep 10; done
-
-  # Benchmark at increasing concurrency
-  for C in 1 4 16 64; do
-    python -m sglang.bench_serving --backend sglang --port 30000 --model $MODEL \
-      --dataset-name random --apply-chat-template \
-      --random-input-len 1024 --random-output-len 1024 --random-range-ratio 1.0 \
-      --num-prompts $(( C*4 &lt; 32 ? 32 : C*4 )) --max-concurrency $C \
-      --output-file results_$TAG.jsonl
-  done
-
-  kill %1; wait
-done</code></pre>
-<p><a href="https://huggingface.co/buckets/huggingface-projects/inkling-2-mini-release-assets/resolve/mtp-benchmark.png"><img src="https://huggingface.co/buckets/huggingface-projects/inkling-2-mini-release-assets/resolve/mtp-benchmark.png" alt="启用和不启用 MTP 时 SGLang 的吞吐量与每 token 耗时"></a></p>
-<h3>MLX</h3>
-<p>我们已将 MLX 支持上游到 mlx-lm 项目，包括多模态图像和文本输入，并通过 mlx-community 组织共享了量化版本。</p>
-<p>MLX 推理也可用于原始 checkpoint。在这种情况下，使用原生的 nvfp4 + mxfp8 量化方案，无需重新转换：你能获得作者预期的原始质量。</p>
-<p>以下是一个 CLI 调用示例：</p>
-<pre><code>mlx_lm generate --model thinkingmachines/Inkling-2-Mini --image image.jpg --prompt &quot;Describe this image.&lt;|end_message|&gt;&lt;|message_user|&gt;&lt;|content_image|&gt;&lt;|unused_200054|&gt;&quot; -m 1000</code></pre>
-<h3>演示与 vibe 测试</h3>
-<p>我们让 Inkling 2 Mini 试了不少有趣的任务，本节里可以逐个看。</p>
-<h4>3D shader 飞越动画</h4>
-<p>同一个 prompt 生成了两段日落飞越动画，掠过程序化生成的山脉和反光水面，每段都使用单个 WebGL fragment shader 渲染。</p>
-<p><strong>Sunset Ridge（Inkling 2 Mini）</strong></p>
-<p><strong>Over the Still Sea（Qwen 3.8 27B）</strong></p>
-<p>展开共用的飞越 prompt</p>
-<blockquote>构建你能做出的最令人印象深刻的原创实时场景：一个缓慢、电影感的相机飞行，掠过程序化生成的山脉，穿过体积云，低空掠过带有倒影的水面，全部由日落光照亮。以当前目录中单个自包含的 index.html 交付，用一个全屏 WebGL fragment shader 渲染一切，完全由代码生成（不使用任何纹理、图像、字体、库、外部文件或网络请求）。它必须在桌面 Chrome 中于 1920x1080 下流畅运行，目标是在桌面 GPU 上达到 60 fps，并带有一个自动分辨率缩放回退机制：当帧率下降时降低内部渲染分辨率，且飞行必须无限持续且不出现故障。要检查你的工作，运行 node shot.cjs index.html shot.png 6（第三个参数是等待多少秒；逗号列表如 3,12,25 会在每个时间点保存一张截图，可选的第四个参数设置尺寸，默认 1280x720）：它会在无头 Chrome 中渲染页面、保存截图，并打印 WebGL 渲染器、大致帧率和任何控制台错误；然后查看图像。这台机器上的无头渲染器可能仅使用软件渲染，因此其帧率可能远低于真实桌面 GPU 的帧率，并非目标。自己决定结果何时完成，然后用简短描述回复你构建了什么。</blockquote>
-<h4>活起来的《星月夜》</h4>
-<p>文森特·梵高，《星月夜》（1889）</p>
-<p>Inkling 2 Mini 的再创作</p>
-<p>我们在 Pi coding harness 中给 Inkling 2 Mini 提供了梵高画作的参考图像和一个截图辅助工具。Inkling 编写了一个自包含的 HTML 页面，使用单个 WebGL2 fragment shader。该 shader 从代码绘制场景，不加载参考图像或任何其他资源。它利用时间让旋转的天空、星星的光芒、摇曳的柏树和村庄窗户的闪烁动起来。</p>
-<p>Inkling 经过 24 轮截图检查，反复渲染并审视自己的作品。最后我们在 Apple M4 Max 上以 1080p、60 fps 逐帧录制了完成的动画。</p>
-<p>展开 prompt</p>
-<blockquote>在这个文件夹中，starry-night.jpg 是文森特·梵高的《星月夜》（1889，公有领域）。将其再创作为一幅活着的画：单个自包含的 index.html（所有代码内联，无外部文件、库或网络请求），填满浏览器窗口，并在桌面 Chrome 中于 1920x1080 下流畅运行。一切都必须通过代码程序化生成，例如使用 WebGL shader；页面不得加载、嵌入或采样 starry-night.jpg 或任何其他图像。忠实于画作的构图和调色板（天空中巨大的螺旋和漩涡、带光环的星星、发光的新月、左侧深色火焰般的柏树、起伏的山丘，以及带有教堂尖顶的村庄），以梵高厚重、有方向性的笔触渲染，并让它活起来：天空的漩涡流动，星星和月亮脉动发光，柏树摇曳，村庄的窗户发光闪烁。力求做出最令人印象深刻的结果。提供了一个辅助工具：运行 node shot.js --help 查看如何在多个时刻截图 index.html；将截图与参考图对比，不断改进直到你满意，然后用简短总结回复你做了什么。</blockquote>
-<h4>从餐巾纸到应用</h4>
-<p><img src="https://huggingface.co/buckets/huggingface-projects/inkling-2-mini-release-assets/resolve/napkin-to-app/napkin-sketch.png" alt="手绘的 Trip Split 线框图，包含 Expenses、Add expense 和 Balances 界面"></p>
-<p>输入的餐巾纸草图</p>
-<p><img src="https://huggingface.co/buckets/huggingface-projects/inkling-2-mini-release-assets/resolve/napkin-to-app/trip-split-app.png" alt="Inkling 的 Trip Split 应用，显示三笔旅行支出和 $405 总计"></p>
-<p>生成的 Trip Split 应用</p>
-<p>我们在 Pi coding harness 中给 Inkling 2 Mini 提供了一张手绘 Trip Split 线框图的照片和一段 prompt。Inkling 利用草图中的标签、示例支出和手写注释，用原生 CSS 和 JavaScript 在单个 HTML 文件里构建了支出列表、添加支出表单和余额视图。当支出发生变化时，应用会更新总计和余额，提出结清这次旅行费用的付款建议，并把数据保存在浏览器的 localStorage 中，刷新后依然还在。</p>
-<p>我们进行了三次独立的 Inkling 尝试，并使用 Playwright 点击检查每个构建，在需要视觉判断的地方查看截图。这里展示的第一次尝试通过了全部 13 项检查。添加草图中的 $90 晚餐后，总计从 $405 升至 $495，并重新计算了每个人应付的金额。</p>
-<p>展开 prompt</p>
-<blockquote>这个文件夹中的照片 sketch.jpg 是一位产品设计师手绘的小应用线框图。真正构建那个应用，做出你能实现的最令人印象深刻、原创、生产质量的版本：在这个文件夹中放置单个自包含的 index.html，仅使用原生 HTML、CSS 和 JavaScript（不使用框架、CDN、外部文件或网络请求；localStorage 可以），它必须在桌面 Chrome 中于 1920x1080 下流畅运行。把纸上的一切都当作规范：每个界面、标签、按钮和数字，示例数据，以及每条红色注释描述的行为都必须真正可用，而视觉设计、排版和动效则由你做得漂亮。用你的视觉仔细查看草图，并再次用你的视觉检查自己的工作：node shot.cjs --help 说明了一个提供的辅助工具，可在无头 Chrome 中于任意窗口尺寸下，在点击或其他 JavaScript 步骤之后对 index.html 截图（如果你更喜欢自己的脚本，也安装了 Playwright），你可以用 read 工具查看任何截图。点击每个功能，将每个界面与草图对比，不断改进直到你完全满意；然后用简短总结回复你构建了什么。</blockquote>
-<h4>4-bit 模型</h4>
-<p>我们让 4-bit GGUF 量化的 Inkling 2 Mini（IQ4_NL）给一个叫 plant therapy 的 SaaS 做网站，这家服务把植物匹配给持证治疗师。</p>
-<p>模型相当自主：它自己做了网站上要用的 SVG 视觉素材，连匹配逻辑也一并写了，而这一切只来自一句简短的 prompt：“Can you make a website for my saas called plant therapy where I match house plants with licensed therapists so plants don’t die, return single HTML”。</p>
-<h4>“把自己变成浏览器 agent”</h4>
-<p>我们将 Inkling 2 Mini 与 Pi coding agent 配对，让它使用 Helium、Chromium 和 Hugging Face Sandboxes 把自己构建成一个浏览器 agent。我们在<a href="https://huggingface.co/buckets/huggingface-projects/inkling-2-mini-release-assets/resolve/browser-agent-demo">这个 bucket</a> 中提供了 traces 和最终文件（可用作浏览器 agent）。</p>
-<h4>结语</h4>
-<p>我们非常高兴与 Thinking Machines Lab 合作发布 Inkling 2 Mini，这是一款面向本地部署的高性能中型模型。试试这个模型，并在评论里告诉我们你的想法！</p>
-<h2>本文提到的模型 1</h2>
-<p>更多博客文章</p>
-<p>announcementmultimodaltransformers</p>
-<h2>欢迎 Thinking Machines 的 Inkling</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/62d648291fa3e4e7ae3fa6e8/oatOwf8Xqe5eDbCSuYqCd.png" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6141a88b3a0ec78603c9e784/DJsxSmWV39M33JFheLobC.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1617264212503-603d25b75f9d390ab190b777.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/608aabf24955d2bfc3cd99c6/-YxmtpzEmf3NKOTktODRP.jpeg" alt=""></li><li>+1</li></ul>
-<p>174</p>
-<p>2026 年 7 月 15 日</p>
-<p>transformersmistralvllm</p>
-<h2>欢迎 Le Chonk：Hugging Face 上的 Mistral Large 4</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6141a88b3a0ec78603c9e784/DJsxSmWV39M33JFheLobC.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/60f0608166e5701b80ed3f02/H9LNnlf0W4fiOJhQMxnbW.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6123945a0ed258ebc83f3d56/8wMHFQHEV24G_ljl4kPxQ.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/649a943906690b959319d192/k8ZlmJWF3GNpYLHrdpejY.jpeg" alt=""></li><li>+7</li></ul>
-<p>91</p>
-<p>2026 年 10 月 29 日</p>
-<h3>社区</h3>
-<p><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/651c82d629de5e7f06614d1c/SejY_tHfa_H_TSLo6jg5H.png" alt=""></p>
-<p>fahdmirzac</p>
-<p>约 7 小时前</p>
-<p>感谢这篇文章。它帮助我制作了这个模型的实操视频 <a href="https://youtu.be/BrN8dKfTU7M?si=8Cqg4igsdMY9OSJc">https://youtu.be/BrN8dKfTU7M?si=8Cqg4igsdMY9OSJc</a></p>
-<p>通过将文件拖入文本输入框、粘贴或点击此处来上传图像、音频和视频。</p>
-<p>轻点或粘贴此处以上传图像</p>
-<h2>本文提到的模型 1</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>推出 harness adapters：把常用模型适配到你的 harness，提升性能并优化成本</title>
-      <link>https://huggingface.co/blog/harness-adapters-at-scale</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/harness-adapters-at-scale</guid>
-      <pubDate>Fri, 20 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Introducing harness adapters: adapt your favorite model to your harness to improve performance and cost</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/701a571706ec&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/701a571706ec&amp;lang=en">English</a></p>
-<h1>推出 harness adapters：把你的常用模型适配到你的 harness，提升性能并优化成本</h1>
-<p>发布于 2026 年 11 月 20 日</p>
-<p>在自定义任务分布上做 RL，再配上你最常用的 agent harness，可以为这个目标 harness 和任务分布得到更准确、更高效的模型。</p>
-<p>模型并没有针对所有 harness、也没有针对你手头的任务做过充分优化，它们优化的是通用性能。因此，把一个模型和某个 harness 组合起来使用时，你实际上是在自己真正要做的事情上白白丢掉了性能和效率。借助 RL，你可以训练一个定制的 harness 适配器，在你自己的 harness 与任务组合上，把模型的潜力全部榨出来。</p>
-<p>以 Qwen3.8-27B 为例，它在 pi harness 上的 Terminal-Bench 2.1 得分是 39%，平均每个任务消耗 2.9K token。如果我们把这些权重冻结住，再加上一个用 RL 训练出来的定制 LoRA 适配器，pass@1 可以做到 55%，平均 token 用量降到 1.5K。这主要归功于模型思考得更少、调用的工具更少，而且第一次尝试就能做对。</p>
-<p>我们早前的工作（<a href="https://huggingface.co/spaces/FineEnvs/multi-harness-rl">multi-harness RL</a>、<a href="https://huggingface.co/blog/harness-hub/harness-adapters">harness adapters</a>）已经表明：在你自己的任务分布上、在你自己的 harness 内部做 RL，能得到更准确、也更高效的模型。那些实验覆盖的是数据分析和代码构建类任务。这一次我们想把结论再往前推一步，看看它在 27B 规模、在更难的现实软件工程任务上、并且在三个 harness（Pi、OpenCode 和 Hermes Agent）上是否依然成立。最重要的是，我们要分享一套完全可复用的配方，让你能在自己的任务、harness、模型组合上把它复现出来。</p>
-<h2>TL;DR</h2>
-<ul><li>我们为每个 agent harness（pi、Hermes Agent、OpenCode）各训练了一个 Qwen3.8-27B 的 LoRA 适配器，RL 直接在 harness 内部进行。</li><li>数据集、训练和 agent rollout 全部在 Hub 的 Jobs 上完成，用的是 TRL 的 <code>AsyncGRPOTrainer</code>、OpenEnv 和 harbor。</li><li>每个 harness 适配器在自己的 harness 下，在两个基准测试上的性能和效率都优于基座模型。</li><li>这三个 LoRA 还会被合并成一个 super adapter，在 pi、Hermes Agent 和 OpenCode 下都能原样运行。</li><li>所有产物（适配器、GGUF、RL 任务、safeagents 插件）都可以在这个 <a href="https://huggingface.co/collections/harness-hub/qwen38-27b-harness-adapters">Hugging Face collection</a> 里浏览。</li></ul>
-<h2>目录</h2>
-<ul><li><a href="https://huggingface.co/blog/harness-adapters-at-scale#training-inside-agent-harnesses">在 agent harness 内部训练</a></li><li><a href="https://huggingface.co/blog/harness-adapters-at-scale#generating-custom-rl-tasks-on-hugging-face">在 Hugging Face 上生成自定义 RL 任务</a></li><li><a href="https://huggingface.co/blog/harness-adapters-at-scale#testing-the-filters-with-short-training-runs">用短训练运行检验过滤器</a></li><li><a href="https://huggingface.co/blog/harness-adapters-at-scale#asyncgrpotrainer-for-more-efficient-grpo-training"><code>AsyncGRPOTrainer</code>：更高效的 GRPO 训练</a></li><li><a href="https://huggingface.co/blog/harness-adapters-at-scale#training-setup">训练设置</a></li><li><a href="https://huggingface.co/blog/harness-adapters-at-scale#super-adapter-merging-all-adapters-into-one">Super-adapter：把三个适配器合并成一个</a></li><li><a href="https://huggingface.co/blog/harness-adapters-at-scale#final-results">最终结果</a></li><li><a href="https://huggingface.co/blog/harness-adapters-at-scale#open-question-what-did-the-model-really-learn-to-do">开放问题：模型究竟学会了做什么？</a></li><li><a href="https://huggingface.co/blog/harness-adapters-at-scale#closing-words-and-future-directions">结语与未来方向</a></li></ul>
-<h2>在 agent harness 内部训练</h2>
-<p>我们借助 <a href="https://huggingface.co/docs/openenv/environments/harbor">OpenEnv 中的 Harbor 集成</a>和 <a href="https://huggingface.co/docs/trl/openenv">TRL 的 OpenEnv</a> 指南，在我们为最终训练选定的几个 harness 内部训练模型。我们为所有 RL 任务都构建了开箱即用的 Docker 镜像，里面已经预装好目标 harness。最终的镜像里用的是 Pi <code>1.5.2</code>、OpenCode <code>2.2.7</code> 和 Hermes Agent <code>v0.22.6</code>。下面这张图出自前面提到的那篇博客，把整个协议讲得很清楚：</p>
-<p>大多数 RL 框架训练的都是 agent 循环的一个重新实现：agent 是照着框架自己的接口写的，比如 <a href="https://verl.readthedocs.io/en/latest/advance/agent_loop.html">verl 的 AgentLoop</a>、<a href="https://github.com/NovaSky-AI/SkyRL">SkyRL-Gym</a> 环境、<a href="https://github.com/rllm-org/rllm">rLLM</a> 的 agent 与环境类、<a href="https://github.com/THUDM/slime">slime</a> 的自定义 rollout 函数，或者 <a href="https://github.com/OpenPipe/ART">ART</a> 放在你自己 Python agent 里的客户端。而在我们这里，harness 完全按照它发布时的样子运行，训练器学的是它实际产出的那些 token——由 harness 与 vLLM 之间的一个 proxy 记录下来。近期的工作也在朝同一个方向走：<a href="https://huggingface.co/papers/2608.17528">Agent Lightning v1.0</a> 通过一个 proxy 把部署时的 harness 留在循环之中（“harnessed agentic RL”），<a href="https://novasky-ai.notion.site/skyrl-harbor">SkyRL 的 Harbor 集成</a>则在 Harbor trial 上训练，把 trial 的聊天历史转成训练器可用的 token。</p>
-<h2>在 Hugging Face 上生成自定义 RL 任务</h2>
-<p>为了这套配方，我们用 Hub、OpenEnv 和 <a href="https://github.com/huggingface/Repo2RLEnv">Repo2RLEnv</a> 构建了一个面向 agentic coding 的自定义数据集。我们把从现有 RL 环境里检索任务、用 Repo2RLEnv 生成任务、用 OpenEnv 验证任务、以及采样这几步，合并成了一条数据流水线。这样我们就得到了一批质量最高、既经过验证又与目标相关的任务，用来提升 Qwen3.8-27B 在 agentic coding 上的表现。本节会带你看我们是怎么把它搭起来的，方便你在自己的领域里照样试一遍。</p>
-<p>RL 训练需要三样东西：agent 可以尝试的任务、给每次尝试打分的验证器，以及证明验证器判得对的证据。一个会接受错误答案的验证器，教出来的是错误行为；一个本来就做得出来的任务，也教不了模型任何东西。</p>
-<p>本节说明我们如何从三个来源构建任务集：两个来自 Hugging Face Hub，第三个由 Tasksmith（Repo2RLEnv 里的一条流水线）生成。每个任务都要通过 <code>openenv validate</code> 的资格筛查，还要对基座模型 Qwen3.8-27B 做同一套难度检查。</p>
-<p><img src="https://huggingface.co/buckets/huggingface/harness-adapters-blog-assets/resolve/images/task-pipeline.png" alt="任务流水线：Tasksmith、SWE-smith 和 SWE-Gym 三个来源经过资格筛查、Harbor 打包、在 Hugging Face Jobs 上执行 openenv validate，再用 Qwen3.8-27B 做难度检查"></p>
-<h3>三个来源</h3>
-<p>每个任务都采用 Harbor 格式，Terminal-Bench 2.1 用的也是这个格式。我们在 Hub 上对 Harbor 环境做过一次大范围搜索，返回了大约 59,000 个任务，但其中混着重复项、评估集，以及标注为不可用于训练的任务。我们最后只留下两个专为训练构建的 Hub 来源，第三批则由我们自己生成：</p>
-<ul><li>SWE-smith（<a href="https://huggingface.co/datasets/SWE-bench/SWE-smith-py">Python</a>、<a href="https://huggingface.co/datasets/SWE-bench/SWE-smith-go">Go</a>）会往真实的 Python 和 Go 仓库里注入 bug，方式要么是让 LLM 改写，要么是做一次变异，比如翻转某个运算符。能捕获对应 bug 的测试，就成了这个任务的测试。它带来的是数量。</li><li>SWE-Gym 以 Harbor 任务的形式打包在 <a href="https://huggingface.co/datasets/open-thoughts/TaskTrove">TaskTrove</a> 里，把真实的 GitHub issue 及其已合并的修复转成任务。它带来的是真实世界里的 bug。</li><li><a href="https://huggingface.github.io/Repo2RLEnv/pipelines/tasksmith/">Tasksmith</a> 从已合并的 pull request 生成任务。一个 LLM agent 写出指令和测试，Tasksmith 再校验结果：参考解和一个合理的替代解必须通过，而未修复的代码和一个已知错误的解法必须失败。</li></ul>
-<p>我们用 Tasksmith 来补缺口。我们先梳理了目标基准测试（Terminal-Bench 2.1、SWE-bench Pro 的困难子集，以及 DeepSWE）考察哪些能力，然后挑出能练到这些能力的 pull request，比如涉及 HTTP 流式传输、文件系统操作和序列化的那些。从 30 个已合并的 pull request 里，Tasksmith 在 10 个 Python 仓库上产出了 24 个通过其校验的任务，其中 17 个是在第二次运行时才通过的。它的校验替代不了我们自己的校验，所以这些任务照样要走和其他任务一样的流水线。</p>
-<h3>用 <code>openenv validate</code> 做验证</h3>
-<p>先跑一遍元数据筛查。它会保留来自训练划分、并且许可证宽松的任务。它会丢掉重复项、标注为不可用于训练的任务、我们目标基准测试里的 253 个任务，以及来自这些基准测试所使用仓库的任何任务。之后我们在全新的 trial 里，对每个任务运行 <code>openenv validate</code> 的语义检查：</p>
-<ul><li>参考解能拿到最高奖励（<code>semantic.oracle_max</code>）。</li><li>什么都不做，得分明显更低（<code>semantic.floor_gap</code>）。</li><li>没有任何 canary 的得分高于什么都不做（<code>semantic.canary_floor</code>）。</li><li>重放参考解，得到相同的奖励（<code>runtime.episode_determinism</code>）。</li></ul>
-<p>每个 trial 都作为独立的 Hugging Face Job 运行，这让我们能同时验证几十个任务。对任何 Harbor 任务，<code>openenv validate</code> 都提供同样的选项：</p>
-<pre><code>openenv validate path/to/task --sandbox hf-sandbox</code></pre>
-<p>1,127 个 Hub 候选任务里有 858 个通过。错误答案对照组抓出了缺陷，包括一个会接受不完整实现的 Tasksmith 任务，以及一个会接受已知错误答案的 Terminal-Bench 2.1 验证器（regex-log）。大多数失败是基础设施问题，比如镜像起不来。失败的任务会留在 rejected 划分里，并记录下失败的检查项。</p>
-<h3>用基座模型做难度检查</h3>
-<p>一个有效的任务，也可能什么都教不了。GRPO（group relative policy optimization）是把同一任务上的每次尝试相互比较来打分，所以如果某个任务每次尝试都通过、或者每次尝试都失败，就提供不了学习信号。训练之前，Qwen3.8-27B 对每个任务尝试 4 次；对每个仓库分层抽样出的 6 个任务，则尝试 8 次。</p>
-<p>在 442 个已评分的任务里，Qwen3.8-27B 有 151 个每次都解出，120 个从未解出。它只在部分尝试中解出的 171 个任务，构成了本次的合格集。下图展示了得分如何在两端堆积，以及不同来源之间的差异。模型对大多数 Go 任务每次都能解出，在超过三分之一的 SWE-smith Python 任务上每次尝试都失败，而在 73% 的 SWE-Gym 任务上处于中间水平。</p>
-<p><img src="https://huggingface.co/buckets/huggingface/harness-adapters-blog-assets/resolve/images/difficulty-check.png" alt="Qwen3.8-27B 在 442 个已评分任务上的结果，按解出的尝试次数和来源划分"></p>
-<p><em>Qwen3.8-27B 在 442 个已评分任务上的结果。绿色标记的是合格任务，也就是模型只在部分尝试中解出的那些任务。</em></p>
-<p>这个例子说明了我们如何把 1,127 个任务筛到 278 个，并直接放进最终数据集。流水线随后把剩下 522 个被拒任务交给 Tasksmith 做修复和复杂化，再重复一遍验证。</p>
-<h2>用短训练运行检验过滤器</h2>
-<p>这条流水线有两道过滤器：验证环节剔除坏掉的任务，难度检查则只留下基座模型时对时错的任务。本节要检验的是，这两道过滤器会不会改变模型学到的东西。我们做了四次短训练，每次最多 50 步，分别使用流水线不同阶段的任务，并在 Terminal-Bench 2.1 上与基座模型做对比。</p>
-<p>每次运行都用 LoRA 和 GRPO，配合 TRL 的 <code>AsyncGRPOTrainer</code>，在 32 个任务上训练 Qwen3.8-27B。四次运行使用相同的 agent harness（OpenCode，最多 48 次模型调用）、相同的设置，各占一个 8×H200 的 Hugging Face Job，奖励就是验证器给出的通过或不通过。四组任务的区别在于过滤方式：</p>
-<ul><li><strong>未验证</strong>：24 个通过的任务，加上 8 个验证失败的任务。</li><li><strong>已验证</strong>：32 个通过的任务，选择时不考虑难度。</li><li><strong>不合格</strong>：32 个通过的任务，但基座模型总是解出、或者从不解出。</li><li><strong>合格</strong>：32 个通过的任务，并且基座模型只在部分尝试中解出。</li></ul>
-<p>下图展示了这些任务如何影响模型学习。表格列出每次运行的步数以及我们评估的 checkpoint。图表追踪的是在不同验证状态的任务子集上的训练奖励。</p>
-<h3>数据集</h3>
-<p><code>harness-hub/agentic-coding-envs</code> 收录了来自 35 个仓库的 871 个任务。Hub 任务按仓库上限 40 个，因此没有哪个单一项目能占主导。下表显示每个来源的贡献。这个数据集有两个视图：全部通过的任务，以及用于 GRPO 训练的合格子集。被拒的尝试单独放在另一个 config 里。</p>
-<table><thead><tr><th>来源</th><th>任务类型</th><th>任务数</th><th>合格数</th></tr></thead><tbody><tr><td>SWE-smith</td><td>向 Python 和 Go 仓库注入的 bug</td><td>717</td><td>144</td></tr><tr><td>SWE-Gym (TaskTrove)</td><td>真实 GitHub issue</td><td>130</td><td>27</td></tr><tr><td>Tasksmith</td><td>从已合并的 pull request 生成</td><td>24</td><td>22</td></tr><tr><td><strong>总计</strong></td><td></td><td><strong>871</strong></td><td><strong>171</strong></td></tr></tbody></table>
-<h2><code>AsyncGRPOTrainer</code>：更高效的 GRPO 训练</h2>
-<p>我们用的是 TRL 里稳定版的 <code>AsyncGRPOTrainer</code>。这个训练器最主要的优势在于，它不必等到所有 rollout 都完成，才进入下一个训练优化步。</p>
-<p>关于这个训练器及其各个组件，如果想读得更细，请参阅 <a href="https://huggingface.co/spaces/trl-lib/async-grpo-stable">AsyncGRPO 博客文章</a>。</p>
-<h2>训练设置</h2>
-<p>为了得到最终的 harness 适配器，我们用 TRL 的 <code>AsyncGRPOTrainer</code>，在 <a href="https://huggingface.co/Qwen/Qwen3.8-27B">Qwen/Qwen3.8-27B</a> 之上训练 LoRA 适配器，并通过 <code>all-linear</code> 标志把它们挂到模型上。为了最大化训练效率，rollout 阶段关闭了 thinking 模式；最终的适配器我们分别在开启和关闭 thinking 的情况下做了评估，以便比较得更全面。</p>
-<p>最终的奖励函数，由验证器给出的正确性，加上一点工具效率奖励（0.1）组成。这个系数来自<a href="https://huggingface.co/blog/harness-hub/harness-adapters">上一轮 harness 适配器的早期实验</a>，当时发现 0.1 效果最好。</p>
-<p>我们用 Termgrade 环境做了 50 步的小规模学习率扫描（1e-5、5e-5 和 1e-4）：1e-5 几乎没让训练正确率变动（0.52 → 0.50）；1e-4 让 rollout 直接崩掉，而不是变好（每个 rollout 的轮数从 18 掉到 6，熵反而上升）；只有 5e-5 有明显提升（到第 40 步时从 0.49 升到 0.60）。但更长的 5e-5 训练随后出现了不稳定迹象（rollout 长度塌缩、熵上升），所以我们最终把学习率定在 2e-5。</p>
-<h3>训练基础设施</h3>
-<p>每个 harness 适配器都用 NVIDIA 2xB200 GPU 训练，一块 GPU 分给 vLLM 服务器，另一块分给训练进程。我们先做了一轮压力测试，想把单个优化步内能训练的 RL 任务量拉到最大。为此，我们把 <code>AsyncGRPOTrainer</code> 的 <code>--token-budget</code> 参数，在我们的配置下顶到了上限。下图是每个 harness 每步组数的变化（蓝色：Pi，绿色：OpenCode，橙色：Hermes）。</p>
-<p>随着模型在训练中越来越强，每个训练步能装下的组越来越多，这让模型在每个优化步拿到的信号也更加多样。</p>
-<h3>最终的数据混合</h3>
-<p>最终的数据混合，由 750 个来自 <a href="https://huggingface.co/datasets/harness-hub/harness-adapters">harness-adapters RL 环境</a>的任务和 300 个来自 <a href="https://huggingface.co/datasets/ai-and/termgrade-environments">termgrade</a> 的任务组成。为了尽量提高训练期间采样任务的多样性，我们对数据采样策略做了一点定制，下面具体说明：</p>
-<p>训练开始之前，任务会按家族排成一个固定顺序并交错排列（对我们生成的 RL 环境来说，家族就是任务所在的仓库；Termgrade 则直接按名称排序，因为每个任务都自成一个家族）。这样一来，每个训练步在遵循混合分布的同时，能尽可能多地混入不同的仓库。</p>
-<h3>让 safeagents 参与循环</h3>
-<p>我们还接入了 <a href="https://github.com/huggingface/safeagents">safeagents</a> 这个工具，用来在训练期间拦截模型的任何不当行为。最终插件（由针对这些 RL 任务和测试路径的正则与模式规则组成）托管在 <a href="https://huggingface.co/harness-hub/qwen-safeagents-plugin">harness-hub/qwen-safeagents-plugin</a>，想复现这套训练配置的人，可以直接用最新版 safeagents 开箱使用。</p>
-<p>训练过程中，被 safeagents 拦下的工具调用数量持续下降，说明模型在每个优化步之后都变得“更守规矩”。下图是各个 harness 适配器每 1,000 次工具调用中被 safeagents 拦截的调用数，按训练步数统计。</p>
-<p><img src="https://huggingface.co/buckets/huggingface/harness-adapters-blog-assets/resolve/images/safeagents-blocked.png" alt="pi、hermes 和 opencode 适配器按训练步统计的每 1,000 次工具调用中被 safeagents 拦截的调用数"></p>
-<h2>Super-adapter：把三个适配器合并成一个</h2>
-<p>模型合并通常能把各自的能力合到一起，同时保留每个模型原本能做的大部分事情。三个 harness 适配器训练完之后，我们问了两个问题：把它们合并起来会损失精度吗？一个“super-adapter”能否在每个 harness 下都既准确又高效？</p>
-<p>我们先逐层比较了三个适配器的权重更新。任意两者之间的余弦相似度只有约 0.01–0.02：训练中每个适配器都把模型推向了一个几乎正交的方向。这是合并最理想的情况，因为更新之间几乎不会互相干扰。</p>
-<p>我们沿着 rank 维度把三个 LoRA 适配器拼接起来（PEFT 的 <code>combination_type=&quot;cat&quot;</code>）。合并后的适配器 rank 为 96（3 × 32），精确施加的是 w · (ΔW_pi + ΔW_hermes + ΔW_opencode)。此前的合并研究（<a href="https://huggingface.co/papers/2212.04089">task arithmetic</a>、<a href="https://huggingface.co/papers/2306.01708">TIES</a>、<a href="https://huggingface.co/papers/2410.19735">KnOTS</a>）发现，把每个更新缩放到 1 以下效果最好，所以我们用第 120 步的适配器，在每个 harness 下对全部 89 个 Terminal-Bench 2.1 任务比较了三种权重：</p>
-<ul><li>⅓（取平均）：每个 harness 只保留自己更新的三分之一。</li><li>½：每个更新以一半强度施加。</li><li>1（直接相加）：每个更新都完整施加。</li></ul>
-<table><thead><tr><th>权重</th><th>pi</th><th>hermes</th><th>opencode</th><th>三个 harness 合计</th><th>每任务工具调用数</th></tr></thead><tbody><tr><td>基座模型</td><td>39.1%</td><td>46.0%</td><td>44.8%</td><td>43.3%</td><td>49.2</td></tr><tr><td>⅓（平均）</td><td>49.4%</td><td>51.2%</td><td>47.1%</td><td>49.2%</td><td>35.6</td></tr><tr><td><strong>½</strong></td><td>48.8%</td><td>53.5%</td><td>55.2%</td><td><strong>52.5%</strong></td><td>25.9</td></tr><tr><td>1（求和）</td><td>40.2%</td><td>62.8%</td><td>47.1%</td><td>50.0%</td><td>13.4</td></tr></tbody></table>
-<p>直接相加会过度施加更新。agent 变得非常短（每任务 13 次工具调用，基座模型是 49 次），Hermes 虽然冲到 62.8% 的峰值，但 pi 掉回了基座模型的水平。取平均则会稀释每个 harness 自己的更新。½ 的平衡最好，所以我们用已发布的 checkpoint（pi 第 160 步、hermes 第 160 步、opencode 第 150 步），以权重 ½ 构建了最终的 super-adapter。</p>
-<h3>适配器合并的评估结果</h3>
-<p>下表是每个 harness 下、各次运行都评过的那些任务上的结果（SWE-bench Pro 上 50–51 个，Terminal-Bench 2.1 上 82–85 个），每任务一次尝试（括号内是相对基座模型的效率提升）：</p>
-<table><thead><tr><th>Harness</th><th>基准测试</th><th><a href="https://huggingface.co/Qwen/Qwen3.8-27B">Qwen3.8-27B</a></th><th>Qwen3.8-27B-&lt;harness&gt;-adapted</th><th><a href="https://huggingface.co/harness-hub/Qwen3.8-27B-super-adapter">Qwen3.8-27B-super-adapter</a></th><th><a href="https://huggingface.co/Qwen/Qwen3.8-27B">Qwen3.8-27B</a>，thinking</th><th><a href="https://huggingface.co/harness-hub/Qwen3.8-27B-super-adapter">Qwen3.8-27B-super-adapter</a>，thinking</th></tr></thead><tbody><tr><td>pi</td><td>SWE-bench Pro（困难 51）</td><td>40.0%</td><td>64.0%（−60%）</td><td>46.0%（−73%）</td><td>74.0%</td><td>74.0%（−48%）</td></tr><tr><td>hermes</td><td>SWE-bench Pro（困难 51）</td><td>29.4%</td><td>43.1%（−56%）</td><td>47.1%（−60%）</td><td>45.1%</td><td>60.8%（−36%）</td></tr><tr><td>opencode</td><td>SWE-bench Pro（困难 51）</td><td>35.3%</td><td>51.0%（−72%）</td><td>45.1%（−63%）</td><td>47.1%</td><td>66.7%（−31%）</td></tr><tr><td>pi</td><td>Terminal-Bench 2.1</td><td>40.0%</td><td>56.5%（−56%）</td><td>48.2%（−56%）</td><td>52.9%</td><td>57.6%（−25%）</td></tr><tr><td>hermes</td><td>Terminal-Bench 2.1</td><td>44.7%</td><td>58.8%（−70%）</td><td>55.3%（−53%）</td><td>58.8%</td><td>63.5%（−19%）</td></tr><tr><td>opencode</td><td>Terminal-Bench 2.1</td><td>47.6%</td><td>52.4%（−53%）</td><td>52.4%（−68%）</td><td>54.9%</td><td>58.5%（−22%）</td></tr></tbody></table>
-<p>“Thinking” 指的是聊天模板的 thinking 模式在默认强度（xhigh）下的表现。几个专用适配器的训练和推理都是在关闭 thinking 的情况下进行的。</p>
-<p>关闭 thinking 时，super-adapter 在全部六个 harness–基准测试组合上都优于基座模型（平均 pass@1 39.5% → 49.0%；新解出 71 个任务，丢失 34 个，p &lt; 0.001）。</p>
-<p>尽管训练时完全没有开启 thinking，它却是我们评估过的开启 thinking 模式里最强的模型。与同等强度开启 thinking 的基座模型相比，它在六个组合中赢下五个、在第六个上打平（平均 55.5% → 63.5%；新解出 67 个，丢失 37 个，p = 0.004）。增益最大的是 SWE-bench Pro：hermes 下 +16 分，opencode 下 +20 分。在 pi 的 SWE-bench Pro 上，单靠 thinking 就已经达到 74%，两者打平。</p>
-<p>关闭 thinking 时，就该用专用 harness 适配器。每个 harness 自己的适配器在六个组合中的四个上领先，其中 pi 下领先最多（SWE-bench Pro 上 64.0% 对 46.0%，Terminal-Bench 上 56.5% 对 48.2%）。把一个模型摊到三个 harness 上，pi 损失的增益最多。如果你只用一种 harness，并且保持 thinking 关闭，那就用它对应的专用适配器。</p>
-<p>super adapter 的效率也高得多。在基座模型和 super-adapter 都能解出的任务上，关闭 thinking 时，它每任务的工具调用少 53–73%、生成的 token 少 44–60%，在 130 个任务中有 111 个的工具调用更少。开启 thinking 时，它在 SWE-bench Pro 上仍能把工具调用减少 31–48%、token 减少 24–43%；在 Terminal-Bench 上，工具调用减少 19–25%，token 数基本持平。</p>
-<p>½ 这个权重是在 Terminal-Bench 2.1 上用第 120 步的适配器选出来的，所以 Terminal-Bench 上的数字略偏乐观；SWE-bench Pro 并没有参与这次选择。完整的配对结果见 <a href="https://huggingface.co/harness-hub/Qwen3.8-27B-super-adapter">super-adapter 的模型卡</a>。</p>
-<h2>最终结果</h2>
-<p>本节先讲训练期间发生了什么，再讲适配器在自身 harness 内外的留出基准上得分如何。</p>
-<h3>训练结果</h3>
-<p>训练累计跑了 598 步，一共训练了 78,114 个样本，正好相当于 167M 个训练 token。</p>
-<p>训练期间有一个很明确的信号：模型学会用越来越少的步数解出任务，而且没有明显的饱和迹象。训练正确率虽然偶尔有明显上升，但总体看起来是持平的。这可以解释为：模型在训练中不断遇到新任务，而随着轨迹变短，一步的 token 预算里能装下的组数翻了一倍还多。准确率的提升体现在下一节的留出基准上。</p>
-<p>另一方面，safeagents 也拦下了多次可疑尝试。三次训练运行中，一共检查了 1.3M 次工具调用，拦下 647 次。</p>
-<h3>评估结果</h3>
-<p>本节涵盖评估设置、harness 内的结果、跨 harness 的迁移，以及一项分布外检查。</p>
-<h4>评估设置</h4>
-<p>我们把每个适配器都放在它自己训练所用的 harness 里评估，用的是两个 agentic coding 基准：完整的 89 个 <a href="https://huggingface.co/datasets/harborframework/terminal-bench-2.1">Terminal-Bench 2.1</a> 任务（每任务 1 小时、100 个 agent 步），以及 SWE-bench Pro 最难的 51 个任务（2 小时、100 个 agent 步）。每任务的 token 上限设为 131072。我们不调整 agent 设置，所有 harness 都用默认配置。举个例子，Pi 不保留之前的推理轮次，而 OpenCode 和 Hermes 会保留，这主要会影响 SWE-bench Pro 的结果，因为上下文会很快溢出。因此你不能跨 harness 横向比较（用 Pi 不一定就比 Hermes 或 OpenCode 结果更好），但在同一个 harness 内部比较并下结论是公平的。</p>
-<p>每次 rollout 都走与训练相同的 Harbor 和 OpenEnv 栈，在 HF sandbox 中运行，每任务一次尝试，温度 0.8，关闭 thinking。每个 LoRA checkpoint 都会合并进基座权重，单独用单卡 vLLM 提供服务，并发数与基座模型评估时相同。</p>
-<p>对所有评估基准，我们既报告 pass@1，也报告工具调用次数和总轮数，并且都分全部任务与已解出任务两组。</p>
-<p>为了公开透明，最终评估的全部模型轨迹都推送到了这个公共 bucket：<a href="https://huggingface.co/buckets/harness-hub/harness-adapters-trajectories">harness-hub/harness-adapters-trajectories</a>。</p>
-<h4>最终评估结果</h4>
-<p>三个专用适配器在各自的 harness 下、在两个基准上都胜过基座模型。在 SWE-bench Pro（困难 51）上，pi 从 39.2% 升到 64.7%（+25.5 分：新解出 15 个任务，丢失 2 个，p = 0.002），hermes 从 29.4% 到 43.1%，opencode 从 35.3% 到 51.0%。在完整的 Terminal-Bench 2.1 上，pi 提升 +16.3 分（16 对 2，p = 0.001），hermes 提升 +14.1（19 对 7，p = 0.03）。Opencode 总体提升 +6.0，在未参与其 checkpoint 选择的 66 个任务上提升 +13.6（12 对 3，p = 0.035）。</p>
-<p>适配器解题的效率也高得多：在它们与基座模型都能解出的任务上，SWE-bench Pro 上每任务的工具调用少 56–72%，Terminal-Bench 2.1 上少 53–70%。单一的 super-adapter 在三个 harness 下同样都胜过基座模型（SWE-bench Pro 上 +6 到 +18 分，Terminal-Bench 2.1 上 +5 到 +10），工具调用的削减幅度也一样大（53–73%）。关闭 thinking 时，它保住的各专用适配器增益比较少，其中 pi 下最少；但开启 thinking 时，它在六个 harness–基准组合中的五个上，都胜过同等强度的基座模型 thinking（见 <a href="https://huggingface.co/blog/harness-adapters-at-scale#super-adapter-merging-all-adapters-into-one">super-adapter 一节</a>）。每个模型卡里都有完整的配对结果。</p>
-<h4>效率与性能能否跨 harness 迁移？</h4>
-<p>为了回答这个问题，我们还把 pi harness 适配器放到 Hermes Agent 和 OpenCode 下做了评估。</p>
-<p>在 OpenCode 下，它在 Terminal-Bench 2.1 上与 OpenCode 自己的专用适配器相当（44.8% → 54.0%，对方是 46.4% → 52.4%）。在 Hermes 下，它保住了专用适配器约三分之二的增益（46.3% → 56.1%，对方是 44.7% → 58.8%），两者工具调用的削减幅度都约为 45%。这么看，新学到的能力似乎是可以跨 harness 迁移的。</p>
-<h4>在分布外任务与配置上的评估</h4>
-<p>如果把评估放到分布外任务、放到适配器训练时没碰过的 harness 之外，会发生什么？</p>
-<p>我们让五个模型都在 300 个 <a href="https://github.com/zapier/AutomationBench">AutomationBench 任务</a>上跑了一遍。这批任务由业务自动化工作流评估组成，用的是 AutomationBench 自己的 agent 循环，而不是 Pi、Hermes 或 OpenCode。这样我们可以交叉验证两个不同的问题：模型能否解决 SWE 相关之外的问题？把模型放到它训练时所用 harness 之外，又会发生什么？</p>
-<p>结果显示，适配器与基座模型相差不大。Pi 和 OpenCode 略占优（27.0% 和 25.3% 的 pass@1，基座是 23.0%），合并适配器基本持平（23.7%），Hermes 落后几分（17.7%）。除 Hermes 之外，差异都在噪声范围内。所以，harness 内的 RL 既没有明显迁移到这个差别很大的场景，也没有把模型搞坏。</p>
-<table><thead><tr><th>模型</th><th>pass@1（所有断言均满足）</th><th>相对基座</th><th>部分得分（满足断言的比例）</th><th>相对基座</th></tr></thead><tbody><tr><td>base</td><td>23.0%</td><td></td><td>62.2%</td><td></td></tr><tr><td>pi 160</td><td>27.0%</td><td>+4.0</td><td>66.2%</td><td>+4.0</td></tr><tr><td>opencode 150</td><td>25.3%</td><td>+2.3</td><td>65.2%</td><td>+3.0</td></tr><tr><td>merged</td><td>23.7%</td><td>+0.7</td><td>60.6%</td><td>−1.6</td></tr><tr><td>hermes 160</td><td>17.7%</td><td>−5.3</td><td>56.6%</td><td>−5.6</td></tr></tbody></table>
-<h2>开放问题：模型究竟学会了做什么？</h2>
-<p>我们很感谢用户和社区的反馈。社区最初的测试和结果总体上非常积极，我们也希望未来继续沿着这个方向做下去。我们也看到了一些意外的结果，比如有用户反馈 <a href="https://huggingface.co/harness-hub/Qwen3.8-27B-opencode-adapted-GGUF/discussions/2">harness 适配器在 Qwen3.8 的衍生模型（例如 Swift-1.5）上效果很好</a>。</p>
-<p>这个问题是我们在发布之后一直在想的开放问题。仔细检查评估基准生成的轨迹之后可以看出，模型在非 thinking 模式下，倾向于在提出工具调用之前先写一小段文字，而基座模型几乎不铺垫任何文字，直接就发出工具调用。</p>
-<p>这种现象可以看作一种“推理泄漏”：模型学会了通过生成一些有时候看起来像推理痕迹的文字（例如 ..wait? ..let me see 之类），从它的非 thinking 版本“逃逸”到 thinking 版本。<a href="https://huggingface.co/papers/2610.14270">最近的一篇论文</a>也很好地描述了 LLM 在 RL 阶段的行为。</p>
-<p>这是否让我们的模型失效了？我们不这么看，因为最终结果依然成立：在完全相同的条件下（固定的 token 预算），我们的适配器确实（远远）优于基座的非 thinking 模型，并且追平 thinking 版本的表现，同时 token 效率高得多。社区给出的正面反馈也进一步印证了这一点。</p>
-<p>不过这提示我们需要一项正式的后续工作：我们会尝试把同一套流水线用到纯 thinking 模型上，并探索 thinking / 非 thinking 混合训练，以更好地理解 RL 训练在混合 thinking 模型上的行为。等拿到确凿的结论，我们会把后续的发现（以及 harness 适配器）分享给社区。</p>
-<h2>结语与未来方向</h2>
-<p>通过这项工作我们证明了：在目标 harness 内对模型做 RL 训练，在相同条件下评估时能得到更高效、因而也更准确的最终模型。这个观察与 Hugging Face 团队此前的多项工作一脉相承，比如 <a href="https://huggingface.co/spaces/FineEnvs/multi-harness-rl">multi-harness-RL</a> 或者 <a href="https://huggingface.co/blog/harness-hub/harness-adapters">harness 适配器的早期版本</a>。</p>
-<p>未来，我们会把这套配方用到更多模型上，同时更深入地研究 thinking / 非 thinking 混合模型的训练策略。</p>
-<p>我们也会把完整的配方和流水线公开分享给社区，方便复现全部流程，并邀请每个人从自己的代码库或任何相关材料出发，构建自己的 RL 任务，然后把同样的训练配方和思路用到自己最喜欢的模型和 harness 上，得到更高效的 agentic 模型。我们希望这篇博客能成为构建者今后构建并分享自己的 harness 适配器的起点。</p>
-<h2>本文提及的模型 4</h2>
-<h2>本文提及的数据集 6</h2>
-<h2>本文提及的 Spaces 2</h2>
-<h2>本文提及的论文 5</h2>
-<h2>本文提及的 Collections 1</h2>
-<p>更多来自我们博客的文章</p>
-<p>llmrltrl</p>
-<h2>跨 HF Jobs 使用 LoRA 的 Async GRPO：一个 bucket、一个 proxy，没有 NCCL</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/69a5684704dd904ad8fdf1c6/_AC_1juch3FyFgy7mHCYa.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1677431596830-631ce4b244503b72277fc89f.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1669189789447-629f3b18ee05727ce328ccbe.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/61929226ded356549e20c5da/ONUjP2S5fUWd07BiFXm0i.jpeg" alt=""></li></ul>
-<p>55</p>
-<p>2026 年 9 月 10 日</p>
-<p>rlgrpotrl</p>
-<h2>用 TRL 和 OpenEnv 训练一个编码模型画水彩画</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/61929226ded356549e20c5da/ONUjP2S5fUWd07BiFXm0i.jpeg" alt=""></li></ul>
-<p>85</p>
-<p>2026 年 9 月 3 日</p>
-<h3>社区</h3>
-<p><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6a563ccc365af97ccad51100/G_t3suPdLtRnBuMjDsctP.png" alt=""></p>
-<p>PalindromeRL-Admin</p>
-<p>约 16 小时前</p>
-<p>编辑于约 16 小时前</p>
-<p>感谢这篇详尽又精彩的博客。能否也分享一下：这大概迭代了多少次，端到端大致需要多久？训练的最低 GPU 要求是什么？另外也好奇，如果 harness 变了，你认为适配器的表现会如何。</p>
-<p><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/wkLf88hCMyMKy07H-DiPB.jpeg" alt=""></p>
-<p>akhilai02</p>
-<p>约 13 小时前</p>
-<p>这个不错</p>
-<p>把图片、音频和视频拖进文本输入框、粘贴，或者点击此处，即可上传。</p>
-<h2>本文提及的模型 4</h2>
-<h2>本文提及的数据集 6</h2>
-<h2>本文提及的 Spaces 2</h2>
-<h2>本文提及的论文 5</h2>
-<h2>本文提及的 Collections 1</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>DaisyRose-27B：把后训练效率推向新前沿</title>
-      <link>https://huggingface.co/blog/RadixArk/daisyrose-27b-pushing-the-frontier-of-post-trainin</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/RadixArk/daisyrose-27b-pushing-the-frontier-of-post-trainin</guid>
-      <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：DaisyRose-27B: Pushing the Frontier of Post-Training Efficiency</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/f0b81ce3c146&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/f0b81ce3c146&amp;lang=en">English</a></p>
-<h1>DaisyRose-27B：把后训练效率推进到新前沿</h1>
-<p>团队文章</p>
-<p>发布于 2026 年 11 月 18 日</p>
-<p><a href="https://www.radixark.com/images/daisyrose-27b/hero.png"><img src="https://www.radixark.com/images/daisyrose-27b/hero.png" alt="DaisyRose-27B"></a></p>
-<p>今天我们发布 <strong>DaisyRose-27B</strong>，这是 RadixArk 的第一个模型，基于 Qwen3.8-27B 构建，并使用 <a href="https://miles.radixark.com/">Miles</a> 做强化学习训练。我们针对长程 agent 任务训练它，单次会话最长可达 100 万 token；只用了 1,200 个精挑细选的任务，18 天内在 144 张 H200 GPU 上完成训练。DaisyRose-27B 把 Terminal-Bench 4.1 pass@1 从 <strong>5.6% 提升到 12.0%</strong>。除 Terminal-Bench 4.1 之外，它在多项推理、指令遵循和编程 benchmark 上也都有提升。</p>
-<p>checkpoint 以 <strong>Apache 2.0</strong> 协议提供：</p>
-<ul><li><a href="https://huggingface.co/RadixArk/DaisyRose-27B">BF16</a></li><li><a href="https://huggingface.co/RadixArk/DaisyRose-27B-FP8">FP8</a></li><li><a href="https://huggingface.co/RadixArk/DaisyRose-27B-NVFP4">NVFP4</a></li></ul>
-<p>模型保留了 Qwen3.8-27B 的架构、tokenizer、chat template、图像理解能力以及 <strong>256K token 的上下文窗口</strong>。更长的训练会话通过 harness 摘要来跨越多个 trajectory。模型属性和推理参数见<a href="https://huggingface.co/RadixArk/DaisyRose-27B">模型卡</a>。</p>
-<h2>运行 DaisyRose-27B</h2>
-<p>我们建议用 SGLang 配合 DSpark 投机解码来部署 DaisyRose-27B。<a href="https://docs.sglang.io/cookbook/autoregressive/RadixArk/DaisyRose-27B">SGLang cookbook</a> 里给出了针对不同 GPU 和 checkpoint 格式的启动配置。</p>
-<p>用 <code>DaisyRose-27B</code> 作为 served model name、在 <code>30000</code> 端口启动服务后，即可用 OpenAI Python 客户端发送请求：</p>
-<pre><code>from openai import OpenAI
-
-client = OpenAI(
-    base_url=&quot;http://localhost:30000/v1&quot;,
-    api_key=&quot;none&quot;,
-)
-
-response = client.chat.completions.create(
-    model=&quot;DaisyRose-27B&quot;,
-    messages=[
-        {
-            &quot;role&quot;: &quot;user&quot;,
-            &quot;content&quot;: &quot;How many positive divisors does 360 have?&quot;,
-        }
-    ],
-    temperature=1.0,
-    top_p=0.95,
-    extra_body={&quot;top_k&quot;: 20, &quot;min_p&quot;: 0.0},
-)
-
-print(response.choices[0].message.reasoning_content)
-print(response.choices[0].message.content)</code></pre>
-<p>模型默认先思考再作答：推理过程通过 <code>reasoning_content</code> 返回，最终答案在 <code>content</code> 中。以上参数与<a href="https://huggingface.co/RadixArk/DaisyRose-27B#3-getting-started">模型卡的 quickstart</a> 一致。</p>
-<h2>Benchmark 结果</h2>
-<p><a href="https://www.radixark.com/images/daisyrose-27b/benchmarks.png"><img src="https://www.radixark.com/images/daisyrose-27b/benchmarks.png" alt="DaisyRose-27B 在七个 benchmark 上与八个模型的对比"></a></p>
-<table><thead><tr><th>Benchmark</th><th>Qwen3.8-27B</th><th>DaisyRose-27B</th></tr></thead><tbody><tr><td>Terminal Bench 4.1</td><td>5.6</td><td><strong>12.0</strong></td></tr><tr><td>Terminal Bench 2.1</td><td>73.0</td><td><strong>75.5</strong></td></tr><tr><td>DeepSWE v1.1</td><td>42.2</td><td><strong>46.2</strong></td></tr><tr><td>SWE Bench Pro v2</td><td>91.3</td><td><strong>94.7</strong></td></tr><tr><td>HLE（纯文本）</td><td>33.9</td><td><strong>34.3</strong></td></tr><tr><td>IFBench</td><td>79.5</td><td><strong>82.4</strong></td></tr><tr><td>GPQA Diamond</td><td>89.2</td><td><strong>90.7</strong></td></tr></tbody></table>
-<p>在上述每一个 benchmark 上，DaisyRose-27B 的得分都高于原始 Qwen3.8-27B。提升最大的是 Terminal Bench 4.1，pass@1 从 5.6% 升到 12.0%。</p>
-<p>每个 benchmark 取 BF16 与 FP8 两次运行中较高的成绩；在两者都评测过的项目上，差距不到 1 分。对比数据来源与评测设置见<a href="https://huggingface.co/RadixArk/DaisyRose-27B#2-evaluations">模型卡</a>。</p>
-<p>这次发布能做成，靠训练方案里的三件事：精心设计的任务、高效的训练后端，以及可靠的 sandbox。</p>
-<h2>高质量训练数据</h2>
-<p>这些任务是我们与 <a href="https://www.eigent.ai/">Eigent AI</a> 合作构建的，起点是它在机器学习、软件工程、科学等领域积累的大量任务。双方一共做出数千个候选任务，最终约 1,200 个进入训练集。</p>
-<p>我们用三条标准筛选任务：</p>
-<ul><li><strong>每个任务都针对原模型确实会犯的错误。</strong> 我们在每个任务上跑一遍 Qwen3.8-27B，围绕希望模型改掉的错误重新设计任务，再调整难度，直到解决率落在一个有学习价值的区间。</li><li><strong>每个任务都需要多个相互依赖的步骤。</strong> agent 必须在一项长作业中完成推理、规划和执行。每次尝试在 sandbox 里最长 1.5 小时，涉及 100 次以上工具调用和超过 256K 输出 token。</li><li><strong>任务必须奖励真正解决问题。</strong> 我们逐个复核任务与模型的尝试记录；凡是没解决目标问题也能通过的任务，或者存在设计缺陷的任务，都已修正或删除。</li></ul>
-<h2>高效的训练后端</h2>
-<p>RadixArk 用 Miles（我们面向大规模模型后训练的开源强化学习框架）以全异步模式训练 DaisyRose-27B：agent 持续干活，模型同时学习，两边互不等待。128 张 H200 负责 agent 任务的推理，另外 16 张跑 trainer，从 trajectory 中学习。每一步结束后，更新后的模型下发到跑 agent 的 128 张 GPU。学习过程跑在我们内部的训练后端上，这套后端专为 agent 训练打造：每一步都从少数几个超长会话中学习，有的会话长达 100 万 token，经 harness 摘要折叠成多个 trajectory。</p>
-<p><strong>训练成本降低 57%。</strong> 这次发布中，我们的后端让每张 GPU 峰值算力的 37% 用于有效训练工作（model FLOPs utilization，即 MFU）；基于 Megatron 的开源 trainer 在可比运行中只有 16%。因此同样的训练所需 GPU 时间减少 57%。在 mixture-of-experts 模型上收益更大：Qwen3.6-35B-A3B 上为 6.2 倍，约 300B 参数的 GLM-5.3-Flash 上超过 10 倍。</p>
-<p><a href="https://www.radixark.com/images/daisyrose-27b/gpu-efficiency.png"><img src="https://www.radixark.com/images/daisyrose-27b/gpu-efficiency.png" alt="GPU 效率：RadixArk 内部后端与开源 trainer 的对比"></a></p>
-<p><strong>端到端快 2 倍。</strong> 把 agent 花在任务上的时间也算进去，这次发布运行在 144 张 GPU 上的训练吞吐约为每秒 16,800 token；开源 trainer 在同样硬件上约为每秒 8,300 token。</p>
-<p><a href="https://www.radixark.com/images/daisyrose-27b/training-speed.png"><img src="https://www.radixark.com/images/daisyrose-27b/training-speed.png" alt="端到端训练速度：144 张 H200 上每秒 16.8k 与 8.3k token"></a></p>
-<p><strong>数周保持稳定。</strong> 这次发布运行在 144 张 H200 上训练了数周，共 63,000 GPU 小时。从第一步到最后一步，速度和效率始终平稳。</p>
-<p><a href="https://www.radixark.com/images/daisyrose-27b/training-stability.png"><img src="https://www.radixark.com/images/daisyrose-27b/training-stability.png" alt="DaisyRose-27B 发布运行期间的训练速度与 GPU 效率"></a></p>
-<p><em>DaisyRose-27B 发布运行在 144 张 H200 上的每一个训练 step，横轴为累计训练时间。虚线：可比运行中的开源 trainer。</em></p>
-<h2>稳得住的 sandbox 服务</h2>
-<p>每次训练尝试都在 sandbox 中运行：任务环境的一份全新副本，agent 在其中执行命令、编辑文件，然后接受评分。</p>
-<p>这套服务建立在开源项目 <a href="https://github.com/kvcache-ai/AgentENV">AgentENV</a> 之上，我们也向它提交修复。9 月中旬到 11 月中旬，它为本项目运行了约 <strong>94.4 万个 sandbox</strong>，并发峰值达 <strong>1,566 个</strong>。</p>
-<p>这套服务从一台机器扩展到最多 12 台。我们上线了十次升级，几乎都在训练进行中完成。九周里 sandbox 创建成功率 99%；10 月下旬以来，这一数字已超过 99.95%。</p>
-<p><a href="https://www.radixark.com/images/daisyrose-27b/sandboxes.png"><img src="https://www.radixark.com/images/daisyrose-27b/sandboxes.png" alt="总计 944K 个 sandbox、1,566 个并发峰值，最终运行成功率 99.95%"></a></p>
-<p>本项目 sandbox 的云基础设施成本，比用主流云 sandbox 服务商跑同样的 sandbox 低约 <strong>80%</strong>。降本的一个做法是让每个 sandbox 的内存分配随实际用量伸缩，从而让更多 sandbox 共享同一台机器。</p>
-<h2>试用模型，或训练你自己的</h2>
-<p>下载 <a href="https://huggingface.co/RadixArk/DaisyRose-27B">DaisyRose-27B</a>，参照 <a href="https://docs.sglang.io/cookbook/autoregressive/RadixArk/DaisyRose-27B">SGLang 部署指南</a>，或用 <a href="https://miles.radixark.com/">Miles</a> 训练你自己的 agent。</p>
-<p>我们很想了解 DaisyRose-27B 在你的任务上表现如何，包括哪些地方还不够好。欢迎在模型的 Community 标签页分享你的配置与结果。</p>
-<p>感谢 Eigent AI 在训练数据上的紧密合作，感谢 Qwen 团队打造 Qwen3.8-27B。也感谢 Miles 与 <a href="https://www.sglang.io/">SGLang</a> 社区，以及 slime、AgentENV、Harbor 等其他开源项目。</p>
-<p><em>改编自 <a href="https://www.radixark.com/blog/daisyrose-27b">RadixArk 原文</a>。</em></p>
-<h2>本文提到的模型 3</h2>
-<h3>社区</h3>
-<p>把图片、音频和视频拖入输入框、粘贴，或点击此处上传。</p>
-<p>点按或粘贴到此处上传图片</p>
-<p>· <a href="https://huggingface.co/join?next=%2Fblog%2FRadixArk%2Fdaisyrose-27b-pushing-the-frontier-of-post-trainin">注册</a> 或 <a href="https://huggingface.co/login?next=%2Fblog%2FRadixArk%2Fdaisyrose-27b-pushing-the-frontier-of-post-trainin">登录</a> 后发表评论</p>
-<p>19</p>
-<ul><li><a href="https://huggingface.co/banghua"><img src="https://huggingface.co/avatars/64737a9f97288b3823ef9dd602da306b.svg" alt=""></a></li><li><a href="https://huggingface.co/pb09204048"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/646af200ca17a49700e94aa1/7nqby5QEtLktCMrBCqwuo.jpeg" alt=""></a></li><li><a href="https://huggingface.co/nblintao"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6aa0d94c7f8bc24c79f0d4ec/PPZnlhQrdTlfLNOKTuywA.jpeg" alt=""></a></li><li><a href="https://huggingface.co/AgentAtelier"><img src="https://huggingface.co/avatars/b154b109b27ad042229271a848832c1d.svg" alt=""></a></li><li><a href="https://huggingface.co/bigmikeq92"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/qz3OXCjrQi0KZZ5OJkEgq.png" alt=""></a></li><li><a href="https://huggingface.co/CharyZeng"><img src="https://huggingface.co/avatars/a942b7b43bd8c1e191f631fc1cf23596.svg" alt=""></a></li><li><a href="https://huggingface.co/luke-loan-atlas"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/7sTK8Q_gZRoOz0uaKnVNJ.png" alt=""></a></li><li><a href="https://huggingface.co/skx618"><img src="https://huggingface.co/avatars/8c33bd112d969672a6e312c566c3a9cc.svg" alt=""></a></li><li><a href="https://huggingface.co/ml1996"><img src="https://huggingface.co/avatars/66086fa10e3a3e9926b95190e9c41a9f.svg" alt=""></a></li><li><a href="https://huggingface.co/pblancohugging"><img src="https://huggingface.co/avatars/e1a1c6b3bb39804b4638ebdf46998587.svg" alt=""></a></li><li><a href="https://huggingface.co/ggcristian"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/64da082a79c87e13ca232042/DKGEIffK3kLj7SQ20yYiK.png" alt=""></a></li><li><a href="https://huggingface.co/darrowoflykos"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/yu32gPCVLqnpeQd_MMZ74.png" alt=""></a></li></ul>
-<h2>本文提到的模型 3</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>为什么你的微调工作花费的时间比 FLOP 所说的要长</title>
-      <link>https://huggingface.co/blog/Dharma-AI/predicting-fine-tuning-time</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/Dharma-AI/predicting-fine-tuning-time</guid>
-      <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Why your fine-tuning job takes longer than the FLOPs say</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/e55c8f2df06c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/e55c8f2df06c&amp;lang=en">English</a></p>
-<h1>为什么你的微调工作花费的时间比 FLOP 所说的要长</h1>
-<p>团队文章</p>
-<p>发布于 2026 年 11 月 18 日</p>
-<p><em>根据 272 次生产运行，预测共享 GPU 集群上的端到端微调时间。</em></p>
-<p>**这是我们即将发表的论文 <em>Predicting End-to-End Fine-Tuning Time for Generative Language Models</em> 的预览。完整版很快会在 arXiv 上发布。**</p>
-<p>GPU 是当下 AI 领域最贵也最紧俏的资源之一。任何在跑共享集群的人，每天都要决定哪些作业上哪些 GPU、按什么顺序上。而这个排期计划的好坏，取决于对每个作业耗时的估计。作业早完工几个小时，GPU 就空转着等下一个人来派活；晚几个小时，后面排队的一切都跟着顺延，实验要等，交付日期要改。</p>
-<p>更准的时长估计能把这件事从猜测变成规划：跑什么、什么时候跑、用多少张 GPU，中间的空闲容量更少。可大多数团队用的估计，不过是拿 FLOP 随手一算。它说九小时，结果作业第二天下午才结束。</p>
-<p>我们想知道这套算式到底偏了多少，以及能不能在作业派发之前就估得更准。于是我们从生产环境里 NVIDIA H200 的 GPU 池中取出 272 个真实的监督微调（SFT）作业，合计约 7,382 GPU 小时，把解析式估计与学习型预测器做了对比。</p>
-<p>先说结论：常见的基于 FLOP 的估计几乎解释不了我们观察到的结果（R² = 0.31，MAE 12.41 h）。而一个只看派发前信息的 CatBoost 回归器，在 5 折交叉验证中达到 <strong>R² = 0.98，平均绝对误差 1.71 h，中位误差 0.51 h</strong>。差距来自两件闭式估计做不到的事：回归器能看到更多与训练相关的信号，比如评估节奏、checkpoint 策略、单 GPU 负载和微调方式；它还能从历史运行中学到这些信号之间的非线性交互。</p>
-<h2>大家常用的估计只算计算量</h2>
-<p>对稠密 Transformer 来说，训练开销大致是 6·P·D 次浮点运算，其中 P 是参数量，D 是训练 token 数。把它除以你的 GPU 能提供的算力，就得到训练循环时间：</p>
-<pre><code>T_theoretical = (6 · P · D) / (N_GPU · FLOPS_peak · MFU)</code></pre>
-<p>这里 N_GPU 是 GPU 数量，FLOPS_peak 是单张 GPU 规格书上的峰值吞吐，MFU（Model FLOPs Utilization，模型 FLOP 利用率）是训练实际达到的峰值比例。真实作业从来跑不到峰值——内存访问、通信和 kernel 效率都会拖后腿，所以 MFU 通常落在 30% 到 60% 之间，而且某个具体作业该取多少，事先并不知道。</p>
-<p>对优化循环来说，这是个不错的描述。但一个作业并不只有循环。第一步之前有环境准备、模型下载与加载、tokenization；训练过程中有周期性评估和 checkpoint 上传；结束时最终模型要写进对象存储。在多租户集群上，这些环节还都要和其他作业抢网络与存储 I/O。</p>
-<p>这些开销取决于配置，而且不会随工作负载或 GPU 数量整齐地缩放。两个名义计算量相同的作业，完工时间可能差好几个小时。</p>
-<p>为了让比较公平，我们测试的 FLOP 基线把排定的评估 token 与训练 token 一并计入，并且在大范围内扫描 MFU。</p>
-<h2>我们做了什么</h2>
-<p>我们把端到端时长当作一个有监督回归问题：给定由作业配置和模型元数据构成的特征向量，预测从作业拿到 GPU 到作业完成之间的 wall-clock 时间。排队时间不计入。</p>
-<p>两个设计选择决定了这项工作：</p>
-<ul><li><strong>所有信息都在派发前已知。</strong> 每个输入都来自提交的配置：超参数、数据集大小、模型标识、GPU 分配。不看运行时日志，不看中途进度。正因如此，这个预测才能用于调度。</li><li><strong>用特征把开销暴露出来。</strong> 在原始配置之外，我们还派生了一些量，例如 <code>num_eval_data</code>（所有评估轮次累计处理的样本数）、<code>num_saves</code> 与 <code>num_params_saved</code>（checkpoint I/O），以及单 GPU 的 token 量。FLOP 估计本身（MFU 固定为 0.45）作为又一个特征（<code>baseline_time</code>）输入，于是模型从纯计算数字出发，去学那些修正项。</li></ul>
-<p>我们比较了 Linear Regression、Ridge、XGBoost 和 CatBoost。特征选择结合了相关性过滤、互信息和排列重要性，覆盖 18 组候选特征集，随后以 MAE 为准则做网格搜索。最终的 CatBoost 模型使用 24 个特征。</p>
-<h2>数据</h2>
-<ul><li><strong>272 次 SFT 运行</strong>，来自某企业生产环境的运维日志，覆盖多个模型系列、参数规模最高到 150 亿，既有 LoRA 也有全量微调，数据集大小和超参数分布很宽。</li><li><strong>共享基础设施。</strong> 作业在 1、2 或 4 张 GPU 上运行，GPU 取自跨 1 到 4 个节点、共 8 到 32 张 H200 的池子，并与其他训练和推理工作负载共存。测得的时间包含真实的资源争用。</li><li><strong>时长从 1.6 到 172.4 小时</strong>，均值 23.43 h，中位数 15.29 h。</li><li><strong>技术栈：</strong> Hugging Face Transformers 和 Unsloth。我们把技术栈建模为一个分类特征，不对两者之间的固定加速比做任何假设。</li></ul>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/uD4Td4N-bvoPStQBNx8yy.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/uD4Td4N-bvoPStQBNx8yy.png" alt="fig-duration-distribution"></a></p>
-<p><em>272 次运行的端到端时长分布。均值 23.43 h，中位数 15.29 h。</em></p>
-<h2>结果</h2>
-<p>所有数字都来自分层 5 折交叉验证。前四行是解析式结果，不涉及拟合。</p>
-<table><thead><tr><th>模型</th><th>R²</th><th>RMSE (h)</th><th>MAE (h)</th></tr></thead><tbody><tr><td>FLOP 基线（MFU 30%）</td><td>0.31</td><td>20.45</td><td>12.41</td></tr><tr><td>FLOP 基线（MFU 45%）</td><td>0.18</td><td>22.38</td><td>13.01</td></tr><tr><td>FLOP 基线（MFU 60%）</td><td>0.01</td><td>24.56</td><td>14.62</td></tr><tr><td>Calculon</td><td>−0.51</td><td>30.40</td><td>20.36</td></tr><tr><td>Linear Regression</td><td>0.69 ± 0.14</td><td>13.52 ± 4.23</td><td>7.52 ± 0.49</td></tr><tr><td>Ridge</td><td>0.73 ± 0.09</td><td>12.72 ± 3.70</td><td>7.23 ± 0.68</td></tr><tr><td>XGBoost</td><td>0.97 ± 0.01</td><td>4.18 ± 1.17</td><td>1.95 ± 0.32</td></tr><tr><td><strong>CatBoost</strong></td><td><strong>0.98 ± 0.01</strong></td><td><strong>3.52 ± 0.78</strong></td><td><strong>1.71 ± 0.33</strong></td></tr></tbody></table>
-<p>有几处值得注意。</p>
-<p><strong>没有任何单一 MFU 取值能修正 FLOP 基线。</strong> 我们把 MFU 从 0.25 扫到 0.65。最好的设置是 30%，但对于平均时长 23 小时的作业，平均误差仍在 12 小时以上。</p>
-<p><strong>更精细的解析模型也补不上这个缺口。</strong> 作为第二个基线，我们采用了 Calculon（Isaev 等，SC '23），这是以往工作中面向 LLM 训练的解析性能模型。它会构建显式的层图，并把计算、内存访问和设备间通信都算进去。我们把公开实现扩展到支持 LoRA、grouped-query attention、fused attention、bfloat16 和 SwiGLU。它的估计值中位数仍只对应实测 wall-clock 时间的 11%。这并不是说 Calculon 不行——它是为 step 级别的分析而设计的工具，本来就是这个用途。它说明的是一个生产作业有多大比例发生在优化步之外。</p>
-<p><strong>线性模型有帮助，然后就走不动了。</strong> Ridge 把 MAE 降到 7.23 h。配置与时长之间的关系，纯线性模型捕捉得并不好。</p>
-<p><strong>梯度提升承担了主要工作。</strong> CatBoost 和 XGBoost 在每一项指标上都落在一个标准差之内。我们最终选用 CatBoost，因为它的平均误差整体最低。</p>
-<h2>预测器依赖什么</h2>
-<p>CatBoost 的特征重要性集中在少数几个特征上。模型与工作负载变量如预期地出现了，但评估和 checkpoint 相关的变量同样在列。<code>num_eval_data</code>——作业生命周期内评估累计处理的样本总数——排第一，其后是 <code>num_trainable_params</code>、<code>batch_eval_size_percent</code>、<code>num_all_params</code> 和 <code>num_gpus*batch_train_percent</code>，<code>num_params_saved</code> 紧随其后。SHAP 值讲的是同一个故事：评估量越大，预测时长越是被推高；可训练参数量则是非线性影响，只有最大的那些模型才会明显放大。</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/MHyGZSFJZ6HXmwAUCTAnF.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/MHyGZSFJZ6HXmwAUCTAnF.png" alt="fig-feature-importance"></a></p>
-<p><em>CatBoost 模型在各折上的平均特征重要性（PredictionValuesChange）。</em></p>
-<p>特征重要性不等于因果关系。不过这个模式与作业实际把时间花在哪里是吻合的。你多久评估一次、评估集有多大、存多少个 checkpoint，都会左右 wall-clock 时间，与模型和数据集的规模并列。而这些，往往是人们写训练配置时按习惯随手定下的选择。</p>
-<p>读图时有一点要留意：更大的 GPU 分配对预测时长是正贡献。在我们的数据里，分到更多 GPU 的往往也是更大的作业，所以 <code>num_gpus</code> 在某种程度上充当了作业规模的代理变量。它并不意味着多加 GPU 会让作业变慢。</p>
-<h2>误差有多大，错在哪里</h2>
-<p>看全部 272 个折外预测，绝对误差中位数为 0.51 h。80% 的预测误差在 2.20 h 以内，90% 在 4.31 h 以内。按作业时长拆开看：</p>
-<table><thead><tr><th>作业时长（h）</th><th>运行次数</th><th>绝对误差中位数（h）</th><th>P90（h）</th></tr></thead><tbody><tr><td>1.56 至 5</td><td>60</td><td>0.30</td><td>1.55</td></tr><tr><td>5 至 10</td><td>63</td><td>0.18</td><td>1.27</td></tr><tr><td>10 至 30</td><td>69</td><td>0.73</td><td>4.17</td></tr><tr><td>30 至 60</td><td>67</td><td>1.06</td><td>5.50</td></tr><tr><td>60 至 175</td><td>13</td><td>5.19</td><td>18.51</td></tr></tbody></table>
-<p>在 60 小时以内，误差中位数保持在一小时上下或更低。长尾是模型吃力之处，而超过 60 小时的运行只有 13 次，我们把这看作数据量的限制。</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/gQbjzLv37ag5kX7nZuuMh.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/gQbjzLv37ag5kX7nZuuMh.png" alt="fig-error-by-duration"></a></p>
-<p><em>折外绝对误差对实际时长，按时长区间着色。误差在 60 h 以内保持低位，在稀疏的长尾里放大。</em></p>
-<p>更多数据应该仍有帮助。在固定的 20% 留出集上，训练分区从 85% 提到 100%，MAE 从 1.63 h 降到 1.50 h，尚未看到明显的平台。</p>
-<h2>它有什么用</h2>
-<p>实际使用中，这个预测器能在作业开始前给调度器一个可据以规划的时长：哪些作业可以凑一起跑、GPU 什么时候腾出来、某次运行能否赶上截止时间。</p>
-<h2>局限</h2>
-<ul><li><strong>仅限 SFT。</strong> 我们没有纳入 RLHF、DPO、RLVR 等其他训练与对齐策略。</li><li><strong>单一 GPU 型号。</strong> 所有运行都用 H200。拟合出的模型是针对这套基础设施校准的，不能指望不重新训练就把数值迁移到其他代际的 GPU 上。要做混合 GPU 池的预测器，还需要硬件描述符，例如算力吞吐、显存容量与带宽、互连拓扑。</li><li><strong>超长运行样本太少。</strong> 60 小时以上误差会放大。</li></ul>
-<p>能迁移的是方法本身：开销感知的特征、考虑多重共线性的选择流程，以及比较协议。完整论文会逐一给出特征公式、选择流程、搜索空间和最终超参数，使得这套 pipeline 能在任何结构相似的执行日志数据集上重建。</p>
-<p>我们接下来的计划是：面向特定硬件的描述符、在其他 GPU 型号上的验证、面向观测样本很少的配置的迁移学习、其他训练目标，以及更多长时运行的数据。</p>
-<h2>下一步</h2>
-<p>完整论文很快会上 arXiv。在 Hugging Face 上关注 Dharma-AI 组织，发布时就会收到通知；有问题欢迎留在下方评论里。我们也很想知道你在自己的集群上是怎么估算作业时长的。</p>
-<h2>延伸阅读</h2>
-<ul><li><a href="https://huggingface.co/blog/Dharma-AI/gpu-management">GPU 管理：为什么闲置的 GPU 就像新一代停飞的客机</a></li><li><a href="https://huggingface.co/blog/Dharma-AI/gpu-management-pt2">同一个集群，利用率再高 33 个点：改变的是顺序</a></li><li><a href="https://huggingface.co/blog/Dharma-AI/vocabx-vocabulary-specialization">为 SLM 定制词表，如何在真实应用中把推理成本降低 77%</a></li><li><a href="https://huggingface.co/blog/Dharma-AI/specialization-beats-scale">专精胜过规模：大多数 AI 采购决策忽略的一个战略变量</a></li><li><a href="https://huggingface.co/blog/Dharma-AI/why-specialization-is-inevitable">为什么专精是必然的</a></li><li><a href="https://huggingface.co/blog/Dharma-AI/newer-models-same-advantages">更新的模型，同样的优势</a></li><li><a href="https://huggingface.co/blog/Dharma-AI/direct-preference-optimization-beyond-chatbots">聊天机器人之外的直接偏好优化</a></li><li><a href="https://huggingface.co/blog/Dharma-AI/text-degeneration-a-production-failure-mode">文本退化：大多数 benchmark 都不追踪的一种生产故障模式</a></li></ul>
-<p><em>Dharma-AI 研发 · 我们让 AI 成为你的模型</em></p>
-<p>该作者的更多文章</p>
-<h2>Dharma Field Extractor：任意文档输入，JSON 输出结构化字段</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/67b22efa9b36260fe286e99f/5XWR_0JJv0gy6PRN9WDMF.png" alt=""></li></ul>
-<p>34</p>
-<p>2026 年 11 月 4 日</p>
-<h2>为 SLM 定制词表如何在真实应用中把推理成本降低 77%</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/67b22efa9b36260fe286e99f/5XWR_0JJv0gy6PRN9WDMF.png" alt=""></li></ul>
-<p>38</p>
-<p>2026 年 10 月 21 日</p>
-<h3>社区</h3>]]></content:encoded>
-    </item>
-    <item>
-      <title>180B 参数、32GB 内存：用 Transformers 把 MoE 推理推到极限</title>
-      <link>https://huggingface.co/blog/moe-expert-streaming</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/moe-expert-streaming</guid>
-      <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：180B Parameters, 32GB of RAM: Pushing MoE Inference to the Limit with Transformers</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/ec56b5eff9af&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/ec56b5eff9af&amp;lang=en">English</a></p>
-<h1>180B 参数，32GB 内存：用 Transformers 把 MoE 推理逼到极限</h1>
-<p>发布于 2026 年 11 月 18 日</p>
-<p><em>把 MoE 专家直接从 SSD 流式读取，token 生成速度与 Strata 相差不到 6%。</em></p>
-<p>我一直想少用在线模型、在本地跑更大的模型。家里是台双 RTX 4090 的 PC（就叫它 <strong>Orthrus</strong>，希腊神话里的双头犬），工作用一台 32G 统一内存的 MacBook M5。</p>
-<p>Orthrus 跑 Windows 11，因为孩子总在打游戏。原本的 Ubuntu 双系统，两块 TB 的盘被游戏占掉大半。</p>
-<p>我也是 RMD（rooms moving development，换房间开发）的拥趸：厨房喝一小时咖啡，办公桌坐两小时，再换到沙发。固定台式机箱不适合我。</p>
-<p>第一个实验是在 Orthrus 上用 <a href="https://llama.app/"><code>llama.app</code></a> 跑 <a href="https://huggingface.co/Qwen/Qwen3.8-27B">Qwen 3.8 27B</a>，再从笔记本通过 <a href="https://pi.dev/"><code>pi</code></a> 用它。模型写代码，Opus 这类在线模型负责编排，第二块 RTX 跑 FIM 模型，给 Neovim 做补全。</p>
-<p>我把这套东西发到社交网络，反馈很强烈：用 <a href="https://huggingface.co/Qwen/Qwen3.8-Flash-Next">Qwen3.8-Flash-Next</a> 配 <a href="https://github.com/niko1221/strata">Strata</a>。</p>
-<h2>什么是 Strata？</h2>
-<p>Strata 是面向 Qwen 这类 MoE 模型的推理引擎。只有热专家留在 VRAM，其余放到 RAM 甚至磁盘。专家占 MoE 权重的 90% 以上，所以这个 180B 模型也能跑在显存小得多的 GPU 上，比如我的 RTX 4090！</p>
-<p>笔记本上同样可行：<a href="https://modelfit.io/blog/strata-qwen38-flash-next-mac/">这篇博文</a>做的就是这件事——Qwen3.8-Flash-Next 在 32 GB Mac M4 上比 <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> 更快，13.5 tok/s。</p>
-<p>按我使用编码 agent 的方式，这太慢了，但确实值得一挠。一批 MoE 模型装不进 MacBook 的统一内存，本可以跑到不错的速度。</p>
-<h2>其他引擎是怎么卸载的？</h2>
-<p>决定用 Strata 之前，我先看 MoE 模型装不下时 llama.cpp、<a href="https://github.com/vllm-project/vllm">vLLM</a> 和 <a href="https://github.com/huggingface/transformers">Transformers</a> 怎么做。三点最关键：专家放在哪、matmul 在哪算、每个 token 搬什么。</p>
-<p><strong>llama.cpp</strong> 用 <code>mmap</code> 映射 GGUF，可把专家留在 CPU 上（<code>--cpu-moe</code>、<code>--n-cpu-moe N</code>、<code>-ot &quot;exps=CPU&quot;</code>，或用 <code>--fit on</code> 让它自己挑），并且就在 CPU 上<em>计算</em>：跨 PCIe 的只有激活值，权重从不过线。装得进 RAM 时很好用；装不下，page cache 就会抖动。GPU 专家缓存（<code>--moe-cache-mib</code>）刚落地，但会把计算图切碎（每个 token 的 split 从 2 个变成 50 个），即使全装得下也损失约 10%。</p>
-<p><strong>vLLM</strong> 的 <code>--cpu-offload-gb N</code> 把 N GB 权重放进 pinned RAM，kernel 经 PCIe 就地读。MoE 层里只有被路由到的专家，且无缓存：热专家每个 token 都要再过一次 PCIe，也没有磁盘层。默认卸载还包含 dense 层，每个 token 都读；<code>--cpu-offload-params experts</code> 可收窄到专家。这契合 vLLM 的大 batch：大批次几乎碰到每个专家，一个用户一块 GPU 就不合适。</p>
-<p><strong>Transformers</strong> 通过 <a href="https://github.com/huggingface/accelerate">Accelerate</a>（<code>device_map=&quot;auto&quot;</code>、<code>offload_folder</code>）卸载，一次一个<em>模块</em>：hook 在 <code>forward</code> 前把权重复制到 GPU。MoE 的这个模块是一层整个专家库，于是每个 token 都要复制每个被卸载层的所有专家，只用其中 8 个或 10 个。没有缓存，也没有路由的概念。Mac 上 CPU 与 GPU 共用内存，「卸载到 CPU」并不释放空间。</p>
-<p>我在一块 A10G（24 GB）、RAM 充足，用 <a href="https://huggingface.co/Qwen/Qwen3.6-35B-A3B">Qwen3.6-35B-A3B</a> 跑遍这些引擎；Harry Mellor 又用更好的参数重跑了 vLLM：</p>
-<table><thead><tr><th>引擎</th><th>解码（tok/s）</th></tr></thead><tbody><tr><td>Strata，Q8_0</td><td>82 - 88</td></tr><tr><td>llama.cpp，Q8_0，<code>--fit on</code></td><td>63 - 64</td></tr><tr><td>llama.cpp，BF16，<code>--fit on</code></td><td>35 - 36</td></tr><tr><td>vLLM，FP8，<code>--cpu-offload-gb 16 --cpu-offload-params experts</code></td><td>20.1</td></tr><tr><td>vLLM，FP8，同参数，<code>--enforce-eager</code></td><td>14.7</td></tr><tr><td>vLLM，FP8，<code>--cpu-offload-gb 16</code></td><td>9.7</td></tr><tr><td>vLLM，BF16，<code>--cpu-offload-gb 50 --cpu-offload-params experts</code></td><td>7.3</td></tr><tr><td>vLLM，BF16，<code>--cpu-offload-gb 50</code></td><td>3.3</td></tr><tr><td>Transformers + Accelerate</td><td>0.16</td></tr></tbody></table>
-<p>只卸载专家，vLLM 速度翻倍，再叠 FP8 更好（每个专家字节数减半，更多模型进 GPU）。vLLM 另一个卸载后端提前成组复制层，跑下来不到 1 tok/s。</p>
-<p>专家装得进 RAM，llama.cpp 很难被击败。装不进，只能流式读取 router 选中的部分，过一层有界缓存，快到瓶颈落在 SSD 而非 Python，最好还能复用模型自带的快速专家 kernel。这正是 32 GB Mac 上跑 Qwen3.8-Flash-Next 要解决的问题，Transformers 开箱做不到。</p>
-<h2>用 Transformers 让 Qwen3.8-Flash-Next 跑在我的 32 GB Mac 上</h2>
-<p>Strata 在笔记本上对我已经太慢，Transformers 短期也超不过它。但 Accelerate 那条路差得太远，我干脆动手修 Transformers 的卸载机制，目标就是笔记本上这个大模型，心里清楚它大概还是慢到不合我的用法。</p>
-<p>代码全是 AI 写的：Transformers 的 PR、模型专用包、Metal kernel。我只负责决定试什么、读 profile、判断留什么。全部在一个 Space 里：<a href="https://huggingface.co/spaces/tarekziade/moe-expert-streaming">tarekziade/moe-expert-streaming</a>。</p>
-<h3>从小处开始</h3>
-<p>我从 <a href="https://huggingface.co/allenai/OLMoE-1B-7B-0924">OLMoE-1B-7B</a> 起步，它能完全装进内存，这样就能拿每个 token 与原生 Transformers 对比。</p>
-<p>第一版：专家放磁盘，设备上放 LRU 缓存，Python 循环一次跑一个。全部缓存后跑到 10.1 tok/s，原生约 32。I/O 没问题，问题在循环：原生用 <code>grouped_mm</code>，一个 kernel 跑完一层所有专家。</p>
-<p>解决办法、也是项目的核心思路，是把缓存变成<strong>槽位池（slot pool）</strong>：一块所有层共享的预分配设备张量，加每层一张 expert id 到槽位的表。把 router 的 expert id 重映射到槽位，池子看起来就跟普通专家库一样，<code>grouped_mm</code> 能原样运行，不必自己写专家 matmul。这一步推到 34.6 tok/s，原生 38.1。</p>
-<h3><code>experts_offload</code></h3>
-<p>随后我把独立加载器做成 <code>from_pretrained</code> 的一个选项，提交在 <a href="https://github.com/huggingface/transformers/pull/50717">huggingface/transformers#50717</a>。试的话从那个 PR 安装：</p>
-<pre><code>pip install &quot;git+https://github.com/huggingface/transformers.git@refs/pull/50717/head&quot;</code></pre>
-<p>再把目标从 OLMoE 换成真正的对象 Qwen3.8-Flash-Next：</p>
-<pre><code>path = snapshot_download(&quot;tarekziade/Qwen3.8-Flash-Next-expert-streaming&quot;)
-
-model = AutoModelForCausalLM.from_pretrained(
-    f&quot;{path}/dense&quot;,
-    dtype=torch.bfloat16,
-    device_map={&quot;&quot;: &quot;mps&quot;, &quot;experts.*&quot;: &quot;disk&quot;},
-    quantization_config=MetalConfig(bits=8),
-    experts_offload={
-        &quot;cache_bytes&quot;: 12 &lt;&lt; 30,
-        &quot;quantized_experts&quot;: f&quot;{path}/experts-q3&quot;,
-    },
-)</code></pre>
-<p><a href="https://huggingface.co/tarekziade/Qwen3.8-Flash-Next-expert-streaming">那个仓库</a> 存放项目<a href="https://github.com/tarekziade/moe-expert-streaming#readme">转换脚本</a>的产物：dense 权重、量化到 3 bit 的专家，以及 n-gram 表。</p>
-<p>映射到 <code>&quot;disk&quot;</code> 的专家走流式路径而非 Accelerate 卸载：加载器跳过它们的张量，MoE 层切到卸载实现。未命中由 8 个 I/O 线程读取，每个专家一次连续读。接下来两层的 router 会基于当前 hidden state 提前跑，猜该预取哪些专家。专家可离线量化，让读取更小。机制适用于标准专家布局的 MoE 模型。</p>
-<p>这个 API 还在和 Transformers 维护者讨论。<code>device_map</code> 的写法就是讨论的结果；量化专家之后大概率走 <a href="https://github.com/huggingface/transformers/pull/50245">#50245</a> 的逐层量化方案，而不是单独开选项。</p>
-<h3>在一台 32 GB 的 Mac 上跑 121 GB 专家</h3>
-<p>Qwen3.8-Flash-Next 有 48 层、每层 512 个专家（激活 10 个），FP8 下共 121 GB。光流式读还不够：还有一张 51 GB 的 n-gram embedding 表要单独走磁盘。所以：</p>
-<ul><li>专家量化到 3 bit：磁盘上 49 GB，设备上缓存 12 GiB</li><li>dense 层用 8 bit（约 5.4 GB，相比 BF16 困惑度 +0.2%）</li><li>n-gram 表留在磁盘，用到哪行读哪行</li></ul>
-<p>转换约需 5 小时。加载后占约 18 GiB，6K prompt 峰值 25.4 GiB。这差不多是极限：我得关掉浏览器，否则 macOS 开始 swap。</p>
-<p>模型专用部分（n-gram 表、Metal kernel）放在小包 <a href="https://github.com/tarekziade/moe-expert-streaming">moe-expert-streaming</a> 里，叠在那个 PR 之上。第一版约 10 tok/s。</p>
-<p>然后我在同一台 M5 上装了 Strata，用同样的 prompt：</p>
-<table><thead><tr><th></th><th>Transformers</th><th>Strata</th><th>差距</th></tr></thead><tbody><tr><td>解码，200 token</td><td>10.0 tok/s</td><td>14.8</td><td>1.5x</td></tr><tr><td>Prefill，4K prompt</td><td>68 tok/s</td><td>220</td><td>3.2x</td></tr><tr><td>解码，6K 文档之后</td><td>7.3 tok/s</td><td>13.7</td><td>1.9x</td></tr></tbody></table>
-<p>Strata 0.1.60 用 IQ3_XXS 专家。两边都跑 greedy，关掉 thinking、MTP 和投机草稿，prefill 块 1,024 token。完整配置与原始结果在 Space 的<a href="https://tarekziade-moe-expert-streaming.static.hf.space/details.html">详情页</a>。</p>
-<p>我还试了 <a href="https://github.com/vllm-project/vllm-metal">vllm-metal</a>，即通过 MLX 在 Apple GPU 上跑 vLLM，最近刚支持专家卸载。它同样从小型有界缓存流式读取被路由的专家，思路一致。但它在 32 GB 上跑不了 Qwen3.8-Flash-Next：只有专家被流式化，n-gram 表仍在内存，光 Hub 上 MLX checkpoint 里这部分就占 32 GB，还没算约 5 GB 的 dense 层和专家缓存。</p>
-<h2>缩小差距</h2>
-<p>大部分时间并不是花在专家上。起作用的是这些：</p>
-<ul><li><strong>尽早提交 GPU 工作。</strong> MPS 上的 <a href="https://github.com/pytorch/pytorch">PyTorch</a> 会把小 kernel 攒到下次 sync 才发，Python 干活时 GPU 空转。每算完一个 block 就强制 commit，提升 10%。这本来就该在 PyTorch 里修掉。</li><li>给 macOS 上没有快速路径的部分写 <strong>Metal kernel</strong>：Gated DeltaNet 和 hyper-connections。</li><li><strong>换用 Strata 自己的权重。</strong> 我切到 <a href="https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF">Strata 的 GGUF 权重</a>，每个 token 的 dense 权重流量从 5.4 GB 降到 3.9 GB，单个专家从 2.15 MB 降到 1.75 MB，并按专家大小各配缓存池。</li><li><strong>Prefill</strong> 从 68 提到约 228 tok/s，靠更大的块，以及在算当前层时读下一层的专家。</li><li><strong>长文档</strong>：attention 只算 indexer 选中的 block，KV cache 原地增长，而不是每个 token 复制一次。</li><li><strong>未命中</strong>：Strata 不藏它，它和我一样等，也没什么策略明显强过 LRU。有用的是每层多读一个猜出来的专家，反正这时 SSD 本来闲着。</li></ul>
-<p>下面是一个 token 经过一个 MoE 层时现在的样子：</p>
-<p><a href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/moe-expert-streaming/expert-streaming.svg"><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/moe-expert-streaming/expert-streaming.svg" alt="一层一个 token：router 从 512 个专家里选出 10 个。其中 8 个已在专家缓存中，2 个正从 SSD 读入空闲的缓存槽位。随后专家从缓存槽位在 GPU 上执行，同时 SSD 为下一层读取一个猜测的专家，该专家只有被用到才会进入缓存。"></a></p>
-<p>这些是做完上述优化后，在同一台 M5、同样 prompt 下的最终结果：</p>
-<table><thead><tr><th></th><th>Transformers</th><th>Strata</th><th>差距</th></tr></thead><tbody><tr><td>解码，200 token</td><td>13.9 tok/s</td><td>14.8</td><td>1.06x</td></tr><tr><td>Prefill，4K prompt</td><td>228 tok/s</td><td>220</td><td>1.0x</td></tr><tr><td>解码，6K 文档之后</td><td>12.4 tok/s</td><td>13.7</td><td>1.1x</td></tr></tbody></table>
-<p>短解码上落后 Strata 约 6%，prefill 略快，全程都在 Transformers 里。</p>
-<p>剩下的开销主要是 host 往返，每 token 约 10 ms。sync 后唤醒只占约 1 ms，其余是 GPU 空等 Python 排下一层。Strata 一次排好整个 token 的活儿，GPU 每层等一个 Metal shared event，host 同时读专家。PyTorch 没暴露这个。我试过用小 kernel 空转等 CPU 写的标志位来伪造，GPU 有时一秒后才看到写入，有时永远看不到。真正的解法是在 PyTorch 的 MPS 流上加原生 op，但有挂死风险，我没做。</p>
-<h2>结论</h2>
-<p>它跑到约 14 tok/s，接近 Strata，但按我使用编码 agent 的方式仍然太慢。真正干活的还是 Orthrus。</p>
-<p>Transformers 没能击败 Strata。要追掉最后约 6%，得在栈上做更深的改动，首先是对逐层 sync 的控制权，PyTorch 目前不给。有意思的是它怎么追得这么近：只流式读取被路由的专家，一个有界缓存让 <code>grouped_mm</code> 原样运行，再加几个针对性的 Metal kernel。项目里没有 C++ 扩展：只有 Python、用 <code>torch.mps.compile_shader</code> 运行时编译的 Metal kernel，以及预编译的<a href="https://huggingface.co/kernels-community">来自 Hub 的 kernel</a>。为实验写的 Metal kernel 都已<a href="https://tarekziade-moe-expert-streaming.static.hf.space/details.html#published-kernels">发布到 Hub</a>，项目直接从那里加载。</p>
-<p>不过击败 Strata 从不是唯一目标。做这件事是从系统视角理解 MoE 与 LLM 的好办法：路由到底多稀疏、专家缓存能换来多少、每个 token 的内存带宽花在哪、host 与 GPU 互相等待占多少时间。Transformers 让这些都能一个个模块地随手试探。</p>
-<p>通用的专家流式实现位于 <a href="https://github.com/huggingface/transformers/pull/50717">huggingface/transformers#50717</a>，基准测试在 <a href="https://huggingface.co/spaces/tarekziade/moe-expert-streaming">Space</a>。欢迎对方法和 API 提意见。</p>
-<p>感谢 Pedro、Lysandre 与 Arthur 的反馈，也感谢 Harry 帮忙测 vLLM。</p>
-<p>最后，感谢 Niko Veit 带来 <a href="https://github.com/niko1221/strata">Strata</a>。Strata 树立了消费级硬件上专家流式推理的标杆，有这些数字可追，这项工作才走到这一步。</p>
-<h2>本文提到的模型 6</h2>
-<h2>本文提到的 Space 1</h2>
-<p>博客更多文章</p>
-<p>transformersmistralvllm</p>
-<h2>欢迎 Le Chonk：Hugging Face 上的 Mistral Large 4</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6141a88b3a0ec78603c9e784/DJsxSmWV39M33JFheLobC.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/60f0608166e5701b80ed3f02/H9LNnlf0W4fiOJhQMxnbW.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6123945a0ed258ebc83f3d56/8wMHFQHEV24G_ljl4kPxQ.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/649a943906690b959319d192/k8ZlmJWF3GNpYLHrdpejY.jpeg" alt=""></li><li>+7</li></ul>
-<p>91</p>
-<p>2026 年 10 月 29 日</p>
-<p>open-source-collabllmtransformers</p>
-<h2>欢迎 Beam：一个你可以拥有、定制并扩展的 501B 开放模型</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/62d648291fa3e4e7ae3fa6e8/oatOwf8Xqe5eDbCSuYqCd.png" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6141a88b3a0ec78603c9e784/DJsxSmWV39M33JFheLobC.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1617264212503-603d25b75f9d390ab190b777.jpeg" alt=""></li></ul>
-<p>82</p>
-<p>2026 年 10 月 16 日</p>
-<h3>社区</h3>
-<p><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6afa05210b2b38354a566ca3/A-j9wYe8kZ1ZEgSrC7ZBv.png" alt=""></p>
-<p>jdjsjsj28828</p>
-<p>1 天前</p>
-<p>s7327-owner-blog-comment</p>
-<p>把图片、音频和视频拖进输入框、粘贴或点击这里即可上传。</p>
-<p>点击或粘贴此处上传图片</p>
-<p>· <a href="https://huggingface.co/join?next=%2Fblog%2Fmoe-expert-streaming">注册</a> 或 <a href="https://huggingface.co/login?next=%2Fblog%2Fmoe-expert-streaming">登录</a> 后发表评论</p>
-<p>14</p>
-<ul><li><a href="https://huggingface.co/badaoui"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65baa31607366d903890bcf4/6M9WaawnvJ-2h5wSUic1I.jpeg" alt=""></a></li><li><a href="https://huggingface.co/pcuenq"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1617264212503-603d25b75f9d390ab190b777.jpeg" alt=""></a></li><li><a href="https://huggingface.co/aisyndicate"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6a5dfb8ac450460a466bd07c/huiG-tO1nldQRFCUjXvO5.jpeg" alt=""></a></li><li><a href="https://huggingface.co/bigmikeq92"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/qz3OXCjrQi0KZZ5OJkEgq.png" alt=""></a></li><li><a href="https://huggingface.co/luke-loan-atlas"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/7sTK8Q_gZRoOz0uaKnVNJ.png" alt=""></a></li><li><a href="https://huggingface.co/dboglou"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/FZm4zYHMsgadLGM1bIAJq.png" alt=""></a></li><li><a href="https://huggingface.co/syl0390"><img src="https://huggingface.co/avatars/2fa431d2f7fda60021dae107f3138e90.svg" alt=""></a></li><li><a href="https://huggingface.co/darrowoflykos"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/yu32gPCVLqnpeQd_MMZ74.png" alt=""></a></li><li><a href="https://huggingface.co/AdrianLepers"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/67e199e97f6b4386bad07cc7/fxCC9xs9m8_Qw2IHl1y2j.jpeg" alt=""></a></li><li><a href="https://huggingface.co/zaz2026"><img src="https://huggingface.co/avatars/4dd5862915dc3443a05cd19076cb643f.svg" alt=""></a></li><li><a href="https://huggingface.co/AsTrO963"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/_t5ifHICcVJNBHoUvJ5VQ.png" alt=""></a></li><li><a href="https://huggingface.co/eramax"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/64fdfaeb01aedd0e86014de9/UliF1du7InfuCs7RHLiA5.png" alt=""></a></li></ul>
-<h2>本文提到的模型 6</h2>
-<h2>本文提到的 Space 1</h2>]]></content:encoded>
     </item>
   </channel>
 </rss>

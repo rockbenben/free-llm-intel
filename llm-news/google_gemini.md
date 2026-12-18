@@ -1,6 +1,6 @@
 # Google Gemini (Google AI Studio) 文章归档
 
-> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2026-12-17**（标题自动汉化、附发布日期与原文链接）。
+> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2026-12-18**（标题自动汉化、附发布日期与原文链接）。
 > 厂商：Google Gemini (Google AI Studio)（`google_gemini`） ｜ [返回订阅源总览](../llm-news-feeds.md)
 
 ## 订阅入口
@@ -125,7 +125,7 @@
 114. [推出模型生命周期功能。某些模型现在将指定生命周期阶段和弃用时间表。请参阅以下文档了解更多信息：](https://aistudio.google.com/docs/changelog#01-12-2026)（2026-01-12） <!--orig:Launched model lifecycle feature. Some models will now specify the lifecycle stage and deprecation timeline. See the following documentation for more information:-->
 115. [Launched support for Cloud Storage buckets and any public and private DB pre-signed URL as data input source for the Gemini API. The file size limit has also increased from 20MB to 100MB. For details…](https://aistudio.google.com/docs/changelog#01-08-2026)（2026-01-08） <!--orig:Launched support for Cloud Storage buckets and any public and private DB pre-signed URL as data input source for the Gemini API. The file size limit has also increased from 20MB to 100MB. For details…-->
 116. [Introduced a breaking change to the Interactions API in v1beta. The total_reasoning_tokens field has been renamed to total_thought_tokens to better align with the concept of "thoughts" in thinking mo…](https://aistudio.google.com/docs/changelog#12-19-2025)（2025-12-19） <!--orig:Introduced a breaking change to the Interactions API in v1beta. The total_reasoning_tokens field has been renamed to total_thought_tokens to better align with the concept of "thoughts" in thinking mo…-->
-117. [推出 Gemini 3 Flash Preview（gemini-3-flash-preview），以极低的成本提供快速的前沿级性能，可与大型型号相媲美。凭借升级的视觉和空间推理，...](https://aistudio.google.com/docs/changelog#12-17-2025)（2025-12-17） <!--orig:Launched Gemini 3 Flash Preview, gemini-3-flash-preview, delivering fast frontier-class performance that rivals larger models at a fraction of the cost. With upgraded visual and spatial reasoning, an…-->
+117. [推出 Gemini 3 Flash Preview（gemini-3-flash-preview），以极低的成本提供快速的前沿级性能，可与大型型号相媲美。凭借升级的视觉和空间推理，...](https://aistudio.google.com/docs/changelog#12-17-2025)（2025-12-17） <!--orig:Launched Gemini 3 Flash Preview, gemini-3-flash-preview<!-->
 118. [发布了 gemini-2.5-flash-native-audio-preview-12-2025，这是 Live API 的新本机音频模型。此更新提高了模型处理复杂工作流程的能力。要了解更多信息，请参阅 Live AP...](https://aistudio.google.com/docs/changelog#12-12-2025)（2025-12-12） <!--orig:Released gemini-2.5-flash-native-audio-preview-12-2025, a new native audio model for the Live API. This update improves the model's ability to handle complex workflows. To learn more, see the Live AP…-->
 119. [推出交互 API。该 API 提供了与 Gemini 模型和代理交互的统一接口。要了解更多信息，请参阅交互 API 指南。](https://aistudio.google.com/docs/changelog#12-11-2025)（2025-12-11） <!--orig:Launched the Interactions API. This API provides a unified interface for interacting with Gemini models and agents. To learn more, see the Interactions API guide.-->
 120. [推出了对​​我们的文本转语音模型的增强功能，Gemini 2.5 Flash TTS 预览（针对低延迟进行了优化）和 Gemini 2.5 Pro TTS 预览（针对质量进行了优化），包括增强的表现力、p…](https://aistudio.google.com/docs/changelog#12-10-2025)（2025-12-10） <!--orig:Launched enhancements to our text-to-speech models, Gemini 2.5 Flash TTS preview (optimized for low latency) and Gemini 2.5 Pro TTS preview (optimized for quality), including enhanced expressivity, p…-->

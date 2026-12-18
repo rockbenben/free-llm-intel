@@ -656,6 +656,44 @@
     ],
     "promotions": "实行**峰谷定价**（元/百万 tokens，高峰为工作日 9:00–12:00、14:00–18:00，空闲半价）：deepseek-flash 输出 8.0/4.0、缓存命中 0.04/0.02；deepseek-v4-pro 输出 27.0/13.5、缓存命中 0.30/0.15。**周边 API 计费**：Search API（文字）与 Fetch API 每 1,000 次成功请求 5 元（自 2026 年 11 月 18 日起调用模型触发的服务端搜索与网页抓取工具本身不再计费，结果按模型 Token 用量计费）；文件解析与 OCR 每 1,000 页 1.5 元；**语音 API 限时 5 折**：语音合成（TTS）1.5 元/万字符（刊例 3 元）、语音识别（ASR）0.39 元/小时音频（刊例 0.78 元）。费用优先扣减赠送余额。"
   },
+  "dify": {
+    "_evidence": [
+      {
+        "quote": "500 app runs / monthIncludes 500 app runs per workspace per month. Each app execution counts as one run when it starts. Runs are shared across your workspace.",
+        "url": "https://dify.ai/pricing"
+      },
+      {
+        "quote": "200 AI credits total (basic models)Use your one-time AI credits to run supported basic models. Credit usage varies by model. You can also use your own API key at your provider’s rates, even after your credits run out.",
+        "url": "https://dify.ai/pricing"
+      },
+      {
+        "quote": "50 MB knowledge base vector storageHigh Quality indexing stores vectors so your knowledge base can find content by meaning. This quota measures the space those vectors use, not the size of the files you upload.",
+        "url": "https://dify.ai/pricing"
+      },
+      {
+        "quote": "1,000 trigger events totalTrigger events automatically start workflows through schedule, webhook, or plugin triggers. Sandbox includes 1,000 trigger events in total, with no monthly reset.",
+        "url": "https://dify.ai/pricing"
+      }
+    ],
+    "_summary": "Sandbox 新增每月 500 次应用运行额度，并明确 200 AI credits 为基础模型的一次性额度；另新增 50 MB 向量存储和 1,000 次总量触发事件额度。",
+    "_updated": "2026-12-18 09:48:10",
+    "free_models": [
+      "基础模型 —— 200 AI credits 一次性额度；按模型类型消耗（用量因模型而异）；用尽后可使用自己的 API Key，按提供商费率计费"
+    ],
+    "free_quota": "Sandbox 免费：**200 AI credits total（basic models，一次性）**、**500 app runs / month**、5 Apps、1 Member、50 知识库文档、50 MB 知识库向量存储、1,000 次总量触发事件（不重置）",
+    "guide_meta": {
+      "scenarios": [
+        "code"
+      ],
+      "short": "Dify Cloud Sandbox 免费：基础模型 200 AI credits 一次性额度、每月 500 次应用运行，另含 5 Apps、50 个知识库文档及 50 MB 向量存储。",
+      "signup": "email",
+      "tiers": [
+        "onetime",
+        "recurring"
+      ],
+      "tip": "200 AI credits 是一次性额度；每月 500 次应用运行与 credits 是不同额度，用完 credits 后使用自己的 API Key 将按提供商费率计费。"
+    }
+  },
   "dmxapi": {
     "_evidence": [
       {
@@ -1195,16 +1233,32 @@
       {
         "quote": "Starter resets automatically every month, while Pro and Fleet reset automatically every week.",
         "url": "https://inference.net/subscription/"
+      },
+      {
+        "quote": "GLM-5.3≈1,400/mo\nKimi K3.1 Pro≈910/mo\nKimi K3.1 Pro Cyber≈310/mo",
+        "url": "https://inference.net/subscription/"
+      },
+      {
+        "quote": "GLM-5.3≈1,600/wk\nKimi K3.1 Pro≈1,000/wk\nKimi K3.1 Pro Cyber≈350/wk",
+        "url": "https://inference.net/subscription/"
+      },
+      {
+        "quote": "≈28,000 turns/week\non DeepSeek V4.1 Flash 1214\n≈10.1× Starter's monthly pace",
+        "url": "https://inference.net/subscription/"
+      },
+      {
+        "quote": "GLM-5.3≈3,200/wk\nKimi K3.1 Pro≈2,100/wk\nKimi K3.1 Pro Cyber≈710/wk",
+        "url": "https://inference.net/subscription/"
       }
     ],
-    "_summary": "新增 $20/月起的 Inference Pass 订阅，提供按月或按周重置的常设额度；平台不再能概括为全付费且无免费额度。",
-    "_updated": "2026-12-17 10:38:54",
+    "_summary": "Inference Pass 各档额度及对应模型估算次数下调，Fleet 每周 DeepSeek 额度由约 38,000 次降至约 28,000 次。",
+    "_updated": "2026-12-18 09:48:10",
     "free_models": [
-      "**Starter（$20/月）** —— DeepSeek V4.1 Flash 1214 约 12,000 次/月；GLM-5.3 约 2,400 次/月；Kimi K3.1 Pro 约 1,300 次/月；Kimi K3.1 Pro Cyber 约 480 次/月；Claude Opus 5.5 约 250 次/月；GPT-6.3 Astra 约 120 次/月",
-      "**Pro（$100/月）** —— DeepSeek V4.1 Flash 1214 约 14,000 次/周；GLM-5.3 约 2,800 次/周；Kimi K3.1 Pro 约 1,500 次/周；Kimi K3.1 Pro Cyber 约 550 次/周；Claude Opus 5.5 约 290 次/周；GPT-6.3 Astra 约 140 次/周",
-      "**Fleet（$200/月）** —— DeepSeek V4.1 Flash 1214 约 38,000 次/周；GLM-5.3 约 7,600 次/周；Kimi K3.1 Pro 约 4,100 次/周；Kimi K3.1 Pro Cyber 约 1,500 次/周；Claude Opus 5.5 约 590 次/周；GPT-6.3 Astra 约 290 次/周"
+      "**Starter（$20/月）** —— DeepSeek V4.1 Flash 1214 约 12,000 次/月；GLM-5.3 约 1,400 次/月；Kimi K3.1 Pro 约 910 次/月；Kimi K3.1 Pro Cyber 约 310 次/月；Claude Opus 5.5 约 250 次/月；GPT-6.3 Astra 约 120 次/月",
+      "**Pro（$100/月）** —— DeepSeek V4.1 Flash 1214 约 14,000 次/周；GLM-5.3 约 1,600 次/周；Kimi K3.1 Pro 约 1,000 次/周；Kimi K3.1 Pro Cyber 约 350 次/周；Claude Opus 5.5 约 290 次/周；GPT-6.3 Astra 约 140 次/周",
+      "**Fleet（$200/月）** —— DeepSeek V4.1 Flash 1214 约 28,000 次/周；GLM-5.3 约 3,200 次/周；Kimi K3.1 Pro 约 2,100 次/周；Kimi K3.1 Pro Cyber 约 710 次/周；Claude Opus 5.5 约 590 次/周；GPT-6.3 Astra 约 290 次/周"
     ],
-    "free_quota": "新增按月订阅 Inference Pass：Starter $20/月，约 12,000 次 DeepSeek V4.1 Flash 1214 turns/月；Pro $100/月，约 14,000 次/周；Fleet $200/月，约 38,000 次/周。Starter 每月重置，Pro 和 Fleet 每周重置。页面未证明存在无需付费即可领取的免费额度。",
+    "free_quota": "新增按月订阅 Inference Pass：Starter $20/月，约 12,000 次 DeepSeek V4.1 Flash 1214 turns/月；Pro $100/月，约 14,000 次/周；Fleet $200/月，约 28,000 次/周。Starter 每月重置，Pro 和 Fleet 每周重置。页面未证明存在无需付费即可领取的免费额度。",
     "guide_meta": {
       "scenarios": [
         "code",
@@ -1556,18 +1610,6 @@
   "moss": {
     "_evidence": [
       {
-        "quote": "📢 MOSS-Live API 于 12 月 4 日 12:00（北京时间）起区分语音／视频计费。立即体验 →",
-        "url": "https://platform.moss.cn/docs/models"
-      },
-      {
-        "quote": "WebSocket /v1/realtime¥0.15 / 分钟3 积分 / 分钟✓✓",
-        "url": "https://platform.moss.cn/docs/models"
-      },
-      {
-        "quote": "限时免费0 积分——MOSS-VL-Realtime-1.0Beta",
-        "url": "https://platform.moss.cn/docs/models"
-      },
-      {
         "quote": "¥0.48 / 百万 Tokens9.60 积分 / 百万 Tokens",
         "url": "https://platform.moss.cn/docs/models"
       },
@@ -1634,14 +1676,24 @@
       {
         "quote": "MOSS-VL-1.0Betasnapshot: moss-vl-1.0-2026-07-08多模态理解模型，Beta · 文本指令 + 图片/视频 → 文本POST /v1/responses限时免费0 积分",
         "url": "https://platform.moss.cn/docs/models"
+      },
+      {
+        "quote": "MOSS-VL 系列模型将于 12 月 21 日 15:00 恢复计费。",
+        "url": "https://platform.moss.cn/docs/models"
+      },
+      {
+        "quote": "MOSS-VL-1.0Betasnapshot: moss-vl-1.0-2026-07-08多模态理解模型，Beta · 文本指令 + 图片/视频 → 文本POST /v1/responses限时免费0 积分",
+        "url": "https://platform.moss.cn/docs/models"
+      },
+      {
+        "quote": "MOSS-VL-Realtime-1.0Betasnapshot: moss-vl-realtime-1.0-2026-09-09实时视频理解模型，Beta · 连续图片帧 + 文本 → 增量文本WebSocket /v1/realtime限时免费0 积分",
+        "url": "https://platform.moss.cn/docs/models"
       }
     ],
-    "_summary": "新增 MOSS-MOVA-1.1 限时免费活动，并明确 MOSS-Live 1.1 的限免预计于 12 月 21 日 15:00 结束。",
-    "_updated": "2026-12-17 10:38:54",
+    "_summary": "MOSS-VL 系列限时免费活动新增明确结束时间，将于 12 月 21 日 15:00 恢复计费。",
+    "_updated": "2026-12-18 09:48:10",
     "free_models": [
-      "**限时免费 0 积分**：`moss-live-1.1`（实时音视频对话模型，支持边听边说、主动视觉与待机唤醒，WebSocket `/v1/realtime` 或 WebRTC，¥0/分钟＝0 积分/分钟；预计限免至 12 月 21 日 15:00）、`moss-vl-1.0`（Beta，文本指令和图片／视频转为文本，`POST /v1/responses`）、`moss-vl-realtime-1.0`（Beta，连续图片帧和文本转为增量文本，WebSocket `/v1/realtime`）、`MOSS-MOVA-1.1`（文生与首尾帧音视频同步生成，限时免费）",
-      "**Nex-N2.6 API 计费（已恢复原价）**：输入（未命中缓存）¥0.80/百万 Tokens＝16 积分、输入（命中缓存）¥0.23/百万 Tokens＝4.60 积分、输出 ¥2.80/百万 Tokens＝56 积分，实际按积分结算",
-      "**其他付费模型**：TTS 系列 MOSS-TTS-2.0-Flash-Preview、MOSS-TTS-2.0-Pro-Preview（均为 ¥0.20/万字符＝4 积分/万字符），MOSS-TTS-1.5-Flash / MOSS-TTS-1.0-Pro / MOSS-TTSD-1.0（¥2/万字符＝40 积分/万字符）；音色设计 MOSS-Voice-Design-2.0（¥0.20/万字符＝4 积分/万字符）；转写 MOSS-Transcribe-Diarize-Pro（¥2/小时＝40 积分/小时）；文生图 MOSS-Image-Base-1.0 / MOSS-Image-SFT-1.0（低分辨率 ¥0.20/张＝4 积分，高分辨率 ¥0.30/张＝6 积分）"
+      "**限时免费 0 积分**：`moss-live-1.1`（实时音视频对话模型，支持边听边说、主动视觉与待机唤醒，WebSocket `/v1/realtime` 或 WebRTC，¥0 / 分钟＝0 积分 / 分钟；预计限免至 12 月 21 日 15:00）、`moss-vl-1.0`（Beta，限时免费 0 积分，预计于 12 月 21 日 15:00 恢复计费；文本指令和图片／视频转为文本，`POST /v1/responses`）、`moss-vl-realtime-1.0`（Beta，限时免费 0 积分，预计于 12 月 21 日 15:00 恢复计费；连续图片帧和文本转为增量文本，WebSocket `/v1/realtime`）、`MOSS-MOVA-1.1`（文生与首尾帧音视频同步生成，限时免费）"
     ],
     "guide_meta": {
       "scenarios": [
@@ -1669,7 +1721,7 @@
       "MOSS-Live-1.1 与两款 MOSS-VL 视觉模型的限免无公开截止日。TTS、音色设计、转写和文生图按积分计费",
       "`nex-n2.6` 是**推理模型**：小 max_tokens 下 reasoning 吃满预算、content 为空（finish_reason=length），不是坏——要给足 max_tokens 才能拿到正文"
     ],
-    "validity": "MOSS-MOVA-1.1 于 12 月 22 日 15:00 上线并限时免费；MOSS-Live 1.1 限免预计至 12 月 21 日 15:00；MOSS-VL-1.0 和 MOSS-VL-Realtime-1.0 仍为限时 0 积分，页面未注明截止时间。"
+    "validity": "MOSS-VL 系列模型将于 12 月 21 日 15:00 恢复计费；MOSS-MOVA-1.1 于 12 月 22 日 15:00 上线并限时免费；MOSS-Live 1.1 预计限免至 12 月 21 日 15:00。"
   },
   "nango": {
     "_evidence": [

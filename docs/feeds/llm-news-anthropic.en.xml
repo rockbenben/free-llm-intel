@@ -7,7 +7,331 @@
     <language>en</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-anthropic.en.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Wed, 16 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Introducing Claude Conjectures</title>
+      <link>https://www.anthropic.com/conjectures</link>
+      <guid isPermaLink="true">https://www.anthropic.com/conjectures?li=1</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/699859a80f98&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/699859a80f98&amp;lang=en">English</a></p>
+<h1>Claude Conjectures</h1>
+<p>Our scientists have been working with Claude to search public scientific data for noteworthy patterns. This has produced tens of thousands of candidate discoveries in biology. Today, we’re sharing the most promising ideas in an open catalog and providing up to $100 million in grants so that scientists can pursue them.</p>
+<p><a href="https://conjectures.claude.com/">Explore the catalog</a></p>
+<p>Dec 17, 2026</p>
+<p>Category</p>
+<p><a href="https://www.anthropic.com/news/announcements">Announcements</a></p>
+<p>Team</p>
+<p><a href="https://www.anthropic.com/science">Science</a></p>
+<p>Topics</p>
+<ul><li><a href="https://www.anthropic.com/search?topic=discovery">Discovery</a></li><li><a href="https://www.anthropic.com/search?topic=life-sciences">Life sciences</a></li><li><a href="https://www.anthropic.com/search?topic=funding">Funding</a></li><li><a href="https://www.anthropic.com/search?topic=open-source">Open source</a></li></ul>
+<p>Over the past two months, our molecular biology team has worked with teams of Claude agents to make tens of thousands of candidate discoveries. The agents analyzed publicly available genomics data, using existing techniques and new ones developed with our team. We’re now sharing a curated list of several hundred of these candidates as Claude Conjectures: an <a href="https://conjectures.claude.com/">open catalog</a> in which researchers can examine the evidence behind each one and take up those they find compelling for further research. We’re also starting a grant program, providing up to $100 million in funding for scientists to pursue these conjectures.</p>
+<p>The catalog spans the tree of life. It includes conjectures about:</p>
+<ul><li><a href="https://conjectures.claude.com/genome-gazing/29">Genetic codes</a> that are read eight letters at a time rather than three, challenging one of biology’s most basic rules;</li><li><a href="https://conjectures.claude.com/genome-gazing/25">A previously overlooked gene</a> that’s active in the human brain, a rare find in recent years;</li><li><a href="https://conjectures.claude.com/genome-gazing/37">Naturally occurring gene editors</a> that could potentially be turned into tools for medicine;</li><li><a href="https://conjectures.claude.com/genome-gazing/26">A form of RNA splicing in human cells</a> that might contribute to some postviral autoimmune diseases; and even</li><li><a href="https://conjectures.claude.com/genome-gazing/22">A new family of olfactory receptors</a> that might resolve the long-standing question of why sharks have such a keen sense of smell.</li></ul>
+<p>We use the term <em>conjectures</em> to mean statements that are supported by strong evidence, but that haven’t been confirmed by experiment. They’re more developed than <em>hypotheses</em> (especially in the everyday sense of that term), and each has been refined by our human scientists. Each Claude Conjecture puts forth a specific claim, describes the evidence for it, explains why it could be important, and suggests ideas for further research.</p>
+<p>Experiments will be critical in pursuing these conjectures—and we’re offering grants to researchers with the relevant expertise to design and conduct them. Scientists can apply for these grants with a form found alongside each conjecture on the <a href="https://conjectures.claude.com/">catalog website</a> (see below for more on how to apply).</p>
+<p>We’ve also begun testing some of the conjectures in our own lab. We have preliminary evidence supporting four of them, involving a new family of RNA-guided enzymes that cut DNA, the likely role of <a href="https://conjectures.claude.com/genome-gazing/32">a bacterial enzyme that has puzzled scientists for 50 years</a>, <a href="https://conjectures.claude.com/genome-gazing/33">a DNA-cutting enzyme in corals</a>, and what might be the <a href="https://conjectures.claude.com/genome-gazing/34">first described</a> “self-splicing” proteins in animals. We report the evidence from these tests in a <a href="https://www.anthropic.com/document/scaling-agentic-discovery-reveals-anomalous-biological-phenomena">technical paper</a> that we’re also posting today.</p>
+<p>Claude Conjectures gives the first hint of a new era in biology in which ideas are plentiful. Our scientists have been impressed with the quality of the conjectures—they noted that they’d normally be lucky to come up with a handful of comparably strong ideas in a year. We look forward to working with scientists to see what this first catalog of conjectures yields, and to sharing what we learn as we go.</p>
+<h2>Making conjectures with Claude</h2>
+<p>We ran teams of thousands of Claude agents across publicly available data on genomes and protein structures. We usually gave the agents only high-level guidance, asking them to look for “anything that looks novel, unusual, or unprecedented that would, if true, change our understanding of biology or provide us with a lead for a new tool.” The agents organized themselves, with some coordinating the work and others brought in briefly for specialist jobs. Many of these searches are still running.</p>
+<p>The agents found leads in several ways. Some ran custom analyses, such as searching for repeat patterns in DNA or for signs of known DNA-binding enzymes. Some ran models that predict how molecules fold and fit together. Many of these searches drew on our team’s database of protein and DNA data, called mgdb, which lets agents look up billions of proteins and the DNA around them. We’re making a public version available today as a <a href="https://conjectures.claude.com/methods/mgdb">connector for Claude</a>.</p>
+<p>One of the key <a href="https://www.anthropic.com/document/scaling-agentic-discovery-reveals-anomalous-biological-phenomena">methods</a> Claude used to make these conjectures is what we call “genome gazing.” We provide Claude with up to 64,000 letters of raw DNA from public databases and ask it to identify noteworthy patterns without using any specialist software. From the sequence alone, recent models are often able to tell the structure, and sometimes even the function, of the proteins the DNA encodes. Our models are rapidly improving at these tasks, and we expect to share more on this soon.</p>
+<p><strong>Genome gazing is like recognizing constellations in stars:</strong> Claude looks for meaningful patterns in a vast amount of raw DNA. Here, the sky shows DNA from a soil virus, and the water shows the RNA version. Eight letters interrupt a gene read in threes. Claude’s conjecture, which hasn’t been tested by experiment, is that a tRNA with two anticodon arms may read all eight as a single amino acid, glycine.</p>
+<p>Another method is to find distant relatives among proteins by looking at their shapes, which can be similar even when their sequences are not. Tools for comparing protein shapes exist, but users must choose between accurate but slow ones and fast but less accurate ones. Working with our team, Claude developed an algorithm that matches the accuracy of the slow tools at nearly the speed of the fast ones. We’re releasing this algorithm today as an <a href="https://conjectures.claude.com/methods/via-align">open-source tool called VIA-align</a>.</p>
+<p>Even for agents, the process of discovery often involved teamwork and serendipity. One agent was wrapping up a search for salt-gland genes in sharks when it noticed <a href="https://conjectures.claude.com/genome-gazing/22">an overlooked group of genes</a> active in a shark’s nose. In another case, one team of agents had identified an interesting bacterial protein with no known target, and another was looking into unexplained edits in insect DNA. Together, their findings suggest <a href="https://conjectures.claude.com/genome-gazing/37">a possible naturally occurring gene editor</a>. In a third case, an agent set out to disprove a claim about sloths’ antibodies and instead stumbled on signs of <a href="https://conjectures.claude.com/genome-gazing/111">unusual antibodies in hippos</a>.</p>
+<p>When an agent finds an interesting lead, other agents critique it. They then evaluate its novelty and how well the evidence supports the lead by reading through and citing the openly available scientific literature. From there, they attempt to reproduce the analysis, and another group of agents grades how important the lead would be if true. If a lead does well on these checks, the agents post it in a forum that our science team monitors, often tagging the people they expect to be most interested. Our scientists then engage with the leads they find most promising, requesting clarification, suggesting further analyses, and challenging the agents’ reasoning. This back-and-forth refines a lead into a conjecture: an idea that at least one scientist on the team believes is well supported and worth testing.</p>
+<h2>Conjectures across the tree of life</h2>
+<p>These conjectures concern bacteria, archaea, viruses, fungi, plants, and animals, as well as topics from the chemistry of DNA to the origins of complex cells to human disease. In the catalog, each conjecture is described, alongside the evidence that underlies it and suggestions for further research; the examples below give a sense of their range.</p>
+<p>Some conjectures suggest that biology’s basic rules are more flexible than we realized. Consider the genetic code. Conventional wisdom is that DNA is written in four letters, which cells read three at a time. Each group of three specifies one of 20 amino acids, the building blocks of proteins, or acts as punctuation, like “start” and “stop.” A few exceptions are known, but <a href="https://conjectures.claude.com/genome-gazing/genetic-codes">Claude may have found more</a>: viruses that use <a href="https://conjectures.claude.com/genome-gazing/27">new DNA letters</a>, bacteria that use <a href="https://conjectures.claude.com/genome-gazing/4">an unfamiliar amino acid</a>, and codes that are read <a href="https://conjectures.claude.com/genome-gazing/30">four</a>, <a href="https://conjectures.claude.com/genome-gazing/29">eight, or even 16 letters at a time</a>, a notable departure from the standard three.</p>
+<p>Other conjectures concern how cells apply these rules. Many of these involve messenger RNAs, the working instructions for making proteins. These are normally copied from genes, but <a href="https://conjectures.claude.com/genome-gazing/24">a marine microbe</a> appears to build some of them from hundreds of small, overlapping templates. Our own cells may do something unexpected, too. When a human cell senses a virus, it activates an enzyme that cuts up RNA (both that of the virus and its own). The pieces were thought to be destroyed, but <a href="https://conjectures.claude.com/genome-gazing/26">cells appear to splice</a> some of them back together and may use them to make new proteins. Even more speculatively, this could be a way for cells to tell the immune system they’ve been infected, and could also help explain why infections sometimes trigger autoimmune disorders.</p>
+<p>Still other conjectures may lead to new tools for medicine and science. Following up on one of them, our scientists investigated a new family of RNA-guided enzymes that cut DNA, which we’ve named <a href="https://conjectures.claude.com/genome-gazing/31">FRIDGE</a>. <a href="https://conjectures.claude.com/genome-gazing/37">Another conjecture suggests</a> that some bacteria can naturally edit DNA, using an approach that’s similar to base editing, a human-made method now in clinical trials. Another bacterium, found in the mouse gut, <a href="https://conjectures.claude.com/genome-gazing/9">may rewrite part of a gene</a> using a library of 137 stored templates. The catalog lists about 60 more conjectures like these under “<a href="https://conjectures.claude.com/genome-gazing/gene-editors">Nature’s gene editors</a>.”</p>
+<p>And some conjectures may simply show us something new about the living world. For example, sharks are famous for their sense of smell, but have only a few dozen known smell-receptor genes; <a href="https://conjectures.claude.com/genome-gazing/22">Claude found</a> an overlooked group of genes—often hundreds or thousands of copies in a single shark species—that might encode a new family of smell receptors. In <a href="https://conjectures.claude.com/genome-gazing/38">another case</a>, agents noticed that hummingbirds may lack killer T cells, a part of the immune system that destroys infected cells and is thought to be present in all other land vertebrates. Other <a href="https://conjectures.claude.com/genome-gazing/39">agents found</a> that some bread molds may pass down the shattered genome of a giant virus, scattered across hundreds of tiny rings of DNA, without the protein shell that normally encloses a virus—a surprise, since hundreds of separate pieces should be easy to lose from one generation to the next.</p>
+<p>These are just a few of the hundreds of conjectures in <a href="https://conjectures.claude.com/">the catalog</a>. Some will undoubtedly prove false; others may already be known to scientists. For the rest, we hope that sharing them can give labs new insight into their existing work, as well as promising ideas to pursue.</p>
+<h2>Working with the scientific community</h2>
+<p>These conjectures build on the work of generations of scientists. As we’ve been developing them, we’ve received feedback on them from biologists outside Anthropic. Below, we share some reactions from external scientists who have read—and in some cases have already begun researching—the conjectures.</p>
+<blockquote>“People will look back on this as a moment in time when something important changed. A common point of skepticism about AI is that it can’t generate new ideas. These conjectures challenge that premise; they show that scientists now have a new partner capable of generating ideas worth working on. So many important discoveries trace back to a molecular tool discovered in a genome mining campaign, like this project. New tools from the processes uncovered by these conjectures could have a massive impact.”Michael FischbachStanford University</blockquote>
+<h2>Scientific institutions in the early phase of exploring conjectures</h2>
+<p>Johns HopkinsIBEIndianaChicago</p>
+<h3>Johns Hopkins University</h3>
+<blockquote>These conjectures represent the product of applying a high-level understanding of molecular biology to the vastness of life’s diversity, which we life scientists seldom consider with the same level of depth that we reserve for the ‘classic model organisms,’ like E. coli, yeast, and humans. Not all of these cases surprised me, but some of its observations made me do a double-take and think: huh, that would be really cool if it were true; let’s test it out.</blockquote>
+<p>Stephen Fried</p>
+<p>Johns Hopkins University</p>
+<h4>Conjectures</h4>
+<h4>Eukaryote-like tubulins of a marine bacterium may fold without the chaperonin CCT</h4>
+<h4>Copepod proteins with mirrored cysteine spacing may fold into exceptionally long β-hairpins held by disulfide ladders</h4>
+<h4>Membrane proteins from bacteria lacking the signal recognition particle may still need it when heterologously expressed</h4>
+<p>01</p>
+<p>/</p>
+<p>03</p>
+<p><img src="https://assets.claude.com/1e970e9b11b61773ce2b1f6fadcffebda63dfd14.png?w=2560&amp;q=70&amp;fm=webp&amp;fit=max" alt="Diagram titled “A bacterium’s eukaryote-like tubulins may fold without CCT”. In a eukaryote, α- and β-tubulin pass through the chaperonin CCT and five cofactors to form a folded dimer. In the Opitutales bacterium, both tubulin genes are transcribed but genes for CCT and the cofactors were not found, so its tubulins, 91% identical, are proposed to fold into a dimer without them."></p>
+<p><img src="https://assets.claude.com/9db80c5bcc65e035e82262c896457b0758062101.png?w=2560&amp;q=70&amp;fm=webp&amp;fit=max" alt="Diagram titled “Mirrored cysteines may pair to hold one long β-hairpin”. A copepod protein has 18 cysteines whose spacing along one arm mirrors the other, around a 25-residue bend. Folded at the bend, the arms are proposed to pair through nine disulfides. A predicted AlphaFold structure shows the same long hairpin, with disulfides in yellow. For comparison, most proteins fold around a hydrophobic core, and antimicrobial β-hairpins have one to four disulfides."></p>
+<p><img src="https://assets.claude.com/b41bedfef83067cb94afe5f461edce0d1e234c8a.png?w=2560&amp;q=70&amp;fm=webp&amp;fit=max" alt="Diagram titled “Proteins from SRP-lacking bacteria may need SRP in other cells”. In typical bacteria, SRP docks on the ribosome and binds a membrane protein’s hydrophobic first helix for insertion. In SRP-lacking bacteria, the protein appears to insert without SRP. In a heterologous host, the same protein is proposed to insert with SRP, and poorly when SRP is removed."></p>
+<p>In eukaryotes, CCT folds α- and β-tubulin, and five cofactors assemble them into dimers. The bacterium transcribes both tubulin genes. Solid lines mark observed components and steps, and dashed lines mark those proposed or not found.</p>
+<p>In this 250-residue <em>Tigriopus californicus</em> protein, the intervals (in residues) between cysteines (C) along one half, or arm, recur in reverse along the other. Arcs join equal intervals, and chain ends are shortened. Folding the observed sequence (solid) in half into the proposed hairpin (dashed) would pair all 18 cysteines, as in its AlphaFold model (bottom, residues 40–250). Known folds appear at left.</p>
+<p>SRP typically docks on ribosomal protein uL29 and recognizes a nascent protein’s hydrophobic first transmembrane helix for membrane insertion. In SRP-lacking bacteria, this helix is still hydrophobic, but slow translation or membrane-bound mRNA could make SRP dispensable, whereas in a heterologous host the same protein may insert poorly without SRP. Solid lines mark observations, and dashed lines mark proposals.</p>
+<ul><li>Stephen Fried, Associate Professor of chemistry and biophysics</li><li>Jonathan Ouyang, JHU undergraduate majoring in biophysics</li></ul>
+<h3>Institute of Evolutionary Biology (IBE) at CSIC-UPF, Spain</h3>
+<blockquote>Science is often driven by serendipity: noticing an unusual pattern, making an unexpected connection, or following a lead that takes our research in an entirely new direction. As scientists, we often experience these moments through conversations with colleagues, looking at the same data from different perspectives. I find it particularly exciting that Claude has the potential to become a powerful new contributor to this creative aspect of scientific discovery, encouraging us to explore questions that we might not have considered otherwise.</blockquote>
+<p>Rosa Fernández</p>
+<p>Institute of Evolutionary Biology (IBE) at CSIC-UPF, Spain</p>
+<h4>Conjectures</h4>
+<h4>Widespread retrotransposition may have scattered conserved genes from ancestral linkage groups in several invertebrate lineages</h4>
+<h4>Spiders and horseshoe crabs may assemble BTB–zinc-finger mRNAs by trans-splicing exons from different chromosomes</h4>
+<p>01</p>
+<p>/</p>
+<p>02</p>
+<p><img src="https://assets.claude.com/9db24a76debfdc4996d431ebb8b4b907ded48ab1.png?w=2560&amp;q=70&amp;fm=webp&amp;fit=max" alt="Diagram titled “Retrotransposition may have helped scatter linked genes”. In starfish, three linked genes with ancient introns sit on one ancestral chromosome. In a glass sponge, gene 1 keeps its place and introns, while genes 2 and 3 are proposed to have been copied through spliced mRNA onto other chromosomes, without introns."></p>
+<p><img src="https://assets.claude.com/55c104d59e5abd06d736ac08a00888a9f3ea94bb.png?w=2560&amp;q=70&amp;fm=webp&amp;fit=max" alt="Diagram titled “Exons from different chromosomes may be trans-spliced”. In the fly lola gene, first and last exons on the same chromosome are transcribed separately and joined by trans-splicing. In spiders and horseshoe crabs, BTB and zinc-finger exons, often on different chromosomes, are proposed to be joined the same way into a BTB–zinc-finger protein."></p>
+<p>Three example genes remain linked in starfish and many other animals and retain ancient introns, whose positions are shared among distantly related animals. In glass sponges, intronless copies on other chromosomes would have replaced many originals. Dashes mark proposed steps and lost originals.</p>
+<p>Trans-splicing joins first exons (gold) to a nearby last exon (blue) in fly <em>lola</em>, whereas it would often join BTB (gold) and zinc-finger (orange) exons from different chromosomes in spiders and horseshoe crabs. Solid lines mark observations, and dashed lines mark proposals.</p>
+<ul><li>Members of the Metazoa Phylogenomics and Genome Evolution Lab, led by Rosa Fernández, CSIC Tenured Scientist</li></ul>
+<h3>Indiana University Bloomington</h3>
+<blockquote>Although the mechanism remains to be established experimentally, this provides a strong starting point for investigating fundamental questions about how these novel RNA elements replicate and are maintained. We see this project as an excellent opportunity to evaluate and inform AI-generated hypotheses with biochemical and structural experiments.</blockquote>
+<p>Keerthi Gottipati</p>
+<p>Indiana University Bloomington</p>
+<h4>Conjecture</h4>
+<h4>Many obelisks, viroid-like RNAs of bacteria, may have a stem-loop promoter within their Oblin-1 gene</h4>
+<p><img src="https://assets.claude.com/8c4905d7e0993abceecd915be4049fa0d67a5293.png?w=2560&amp;q=70&amp;fm=webp&amp;fit=max" alt="Diagram titled “Obelisks may use a stem-loop as an RNA promoter”. In bacterial DNA, RNA polymerase binds a DNA promoter and transcribes a gene into mRNA. In an obelisk in Streptococcus, the host polymerase is proposed to bind a stem-loop in the Oblin-1 gene of the circular RNA genome; the minus strand begins and ends at one site beside it."></p>
+<p>Bacterial RNA polymerase normally initiates transcription at DNA promoters (top). In <em>Streptococcus sanguinis</em> (bottom), most long, linear minus (noncoding) strands begin and end beside a predicted stem-loop in the obelisk’s Oblin-1 gene. The rod-shaped circular genome (plus strand) is shown open, and dashes mark proposed features, including copying by host RNA polymerase.</p>
+<ul><li>Kay Choi, PhD, Principal Investigator of the Choi Lab, focused on structure and function of viral RNA</li><li>Keerthi Gottipati, PhD, Co-investigator of the Choi Lab</li></ul>
+<h3>University of Chicago</h3>
+<blockquote>One of the powers of Claude and AI in general is that it’s possible to go through mountains of papers and datasets and rapidly identify patterns that may have otherwise been overlooked. We have been working with Anthropic researcher Chew Chai, an excellent scientist we have collaborated with previously, and this contributed to our enthusiasm for the project. It’s encouraging that Anthropic is interested in working with researchers and we are hopeful that a strong collaboration could lead to exciting scientific discoveries.</blockquote>
+<p>Amy Herbert</p>
+<p>University of Chicago</p>
+<h4>Conjecture</h4>
+<h4>Most olfactory receptors in sharks may belong to a largely overlooked GPR139-like family</h4>
+<p><img src="https://assets.claude.com/4af54503b5b3ab3a3c7e98aadebae430abc4804d.png?w=2560&amp;q=70&amp;fm=webp&amp;fit=max" alt="Diagram titled “Most shark olfactory receptors may be GPR139-like”. Classical receptors: at most about 138 genes and scarce RNA in the shark’s nose. The GPR139-like family: usually hundreds to thousands of genes and abundant nose RNA, proposed to make odor receptors."></p>
+<p>This family may encode odor receptors, and it exceeds the classical odor-detecting receptors on olfactory neurons in gene number per genome (usually, across sharks, rays, and chimaeras) and in shark nose expression. The classical receptors comprise vomeronasal type 2 receptors (V2Rs) and three other families. Solid lines mark observations, dashed lines mark proposals, and symbols do not represent counts.</p>
+<ul><li>Amy Herbert, PhD, Assistant Professor in the Department of Organismal Biology and Anatomy</li><li>Matthew McCoy, PhD, Director of Computational Biology at Phinomics Inc. and Pathways to Independence Instructor in the Department of Organismal Biology and Anatomy</li><li>Sophia Kelly, PhD candidate in the Integrative Biology Program</li></ul>
+<h2>How to apply</h2>
+<p>We’re offering grants to researchers who want to explore a conjecture. Scientists can apply for these grants with a form found alongside each conjecture on the catalog website. Applicants must be affiliated with an academic or nonprofit institution and must have its approval to apply. They must also have access to Claude through either Claude Enterprise or Team Plan, including the <a href="https://claude.com/programs/team-plan-for-scientists">Claude Team plan for scientists</a>.</p>
+<p>Each accepted project will get an initial award of $120,000 in cash—which includes up to $20,000 for indirect costs—and an additional $100,000 in Claude credits through our <a href="https://www.anthropic.com/news/ai-for-science-program">AI for Science program</a>. Grantees who share their progress publicly within six months (for example, in a paper, preprint, or publicly available dataset) can apply for additional funding. If a grantee’s institution requires less for indirect costs, the balance may be repurposed toward research. The cash award is for research on the conjecture and, at the lab’s discretion, for its other research, within our grant terms.</p>
+<p>Labs design and run their own experiments, and all results belong to them. We have no say over what they publish, although we ask that grantees share their results publicly—including null results—within six months. Researchers who have already been working on a closely related idea, or have related unpublished data, are also encouraged to apply.</p>
+<p>Applications are open today, and there’s no fixed deadline. One grant will be awarded per conjecture. Labs can apply for more than one award, but Anthropic may limit the number of applications per researcher or organization. We’ll start reviewing applications in the first week of January and aim to respond quickly. For full details, read the <a href="https://conjectures.claude.com/grant-terms">grant program terms</a>.</p>
+<p>Researchers who want Claude’s help with these conjectures should also apply to our <a href="https://www.anthropic.com/news/life-sciences-verification-program">Life Sciences Verification Program</a>, which gives verified organizations access to Claude Mythos, Opus, and Sonnet models with safeguards adapted for biological research.</p>
+<p>Finally, for scientists who are interested in collaborating with us to pursue their own ideas, we’re reopening <a href="https://www.anthropic.com/news/open-call-guest-investigators-life-sciences">our guest investigators program</a>, in which researchers spend eight to 12 weeks working directly with our scientists and Claude on a project they propose.</p>
+<p><a href="https://conjectures.claude.com">Browse the Conjectures catalog</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>How the Claude Code team uses Artifacts</title>
+      <link>https://claude.com/resources/articles/how-the-claude-code-team-uses-artifacts</link>
+      <guid isPermaLink="true">https://claude.com/resources/articles/how-the-claude-code-team-uses-artifacts?li=1</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/a7700370014a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/a7700370014a&amp;lang=en">English</a></p>
+<p>In October, the Claude Code team created and shared a &quot;Project Tracker&quot; artifact that held the team's overarching goals, milestones, owners, and rules. That same day, we asked Claude for another artifact, a meeting brief to help us prepare for the first phase of the project. We haven't opened the meeting brief since the meeting, but we continue to update and reference the tracker. It's a living source of truth.</p>
+<p>A Project Tracker artifact showing the team's goals, milestones, owners, and rules.</p>
+<p>Before Claude builds an artifact for us, we ask how long it will stay relevant. A living artifact, one a team depends on, needs an owner and upkeep, which we often delegate to Claude through a routine (a task Claude runs on a schedule). An ephemeral artifact, which nobody will open next week, doesn't need that level of attention.</p>
+<p>A meeting brief artifact for preparing a project's first phase.</p>
+<p>This post covers the two kinds of artifacts our teams make, examples of each, how routines and live data keep living artifacts current, and what to save from ephemeral ones before you discard them.</p>
+<h2>Ask how long an artifact will stay relevant</h2>
+<p>An <a href="https://claude.com/features/artifacts">artifact (opens in new tab)</a> is anything Claude makes for you. It can be a document, a dashboard, a prototype, or a small interactive tool. While there are many different types of artifacts you can create, we find that they typically fall into two buckets:</p>
+<ul><li><strong>Ephemeral artifacts</strong> are useful for a short period of time, not maintained, disregarded as time marches forward.</li><li><strong>Living artifacts</strong> provide lasting value over long periods of time, are frequently maintained or connected to live data, and are referenced or viewed often.</li></ul>
+<p>To quickly identify which bucket an artifact falls into, simply ask &quot;How long will this artifact remain relevant?&quot;</p>
+<p>We make plenty of both kinds of artifacts, and sometimes they start as one kind and drift into the other. The table below shows where they differ:</p>
+<table><thead><tr><th></th><th>Ephemeral</th><th>Living</th></tr></thead><tbody><tr><td>Job</td><td>Supports one moment, like a meeting or review</td><td>Supports ongoing work, like a project or a product launch</td></tr><tr><td>Who opens it</td><td>You and a few others, for that point in time</td><td>Someone comes back on an ongoing basis, even if only you</td></tr><tr><td>Data</td><td>A snapshot</td><td>Live through Claude Data or refreshed by a routine, with the last refresh time shown</td></tr><tr><td>Upkeep</td><td>None</td><td>A named owner, or a routine</td></tr><tr><td>Ends when</td><td>Someone has acted on it</td><td>The initiative the artifact was supporting ends</td></tr><tr><td>Examples</td><td>Meeting brief or page, rollout timeline, review brief, mockup</td><td>Program or project tracker, standing dashboard, reference page</td></tr></tbody></table>
+<h2>Ephemeral artifacts serve a short-term purpose</h2>
+<p>We create ephemeral artifacts for a single, typically short-lived purpose, like testing a hypothesis or briefing a reviewer. Here are a few examples:</p>
+<h3>Testing a hypothesis</h3>
+<p>One engineer on our team wanted to see where time goes when products are rolling out. Claude built a timeline artifact to help them visualize that. Some bars ran much longer than others, which led the engineer to hypothesize, but when they asked Claude to check their hypothesis, it turned out to be false.</p>
+<p>The artifact got one refresh when Claude checked the hypothesis and that was it.</p>
+<p>A timeline artifact showing how time is allocated during product rollouts.</p>
+<h3>A temporary catch-all</h3>
+<p>In October, we hosted some members of the Claude Code community at our office. We wanted to hear from our users directly on how they were leveraging Claude Code and in what ways that the product could improve. When the guests provided feedback, we had Claude add it to one artifact. By the end of the night, it was all in one place, organized by category, so we could identify the common themes and start acting on them.</p>
+<p>An artifact collecting community event feedback.</p>
+<p>We do the same with whiteboards in Claude Meetings (beta). When we join a call with Claude, we ask it to start a whiteboard so that we can visualize the discussion we're having and track our collective thoughts. Often the whiteboard becomes raw input for another working session, and we discard it once it's been processed.</p>
+<p>A Claude Meetings (beta) whiteboard visualizing the discussion during a call.</p>
+<h3>Review briefs</h3>
+<p>Sometimes we have Claude build an artifact that explains a batch of changes posted for review. It introduces those changes from first principles, for a reviewer who often has little or no context. Once that batch merges, the artifact is discarded.</p>
+<p>A review brief visualizing a batch of changes.</p>
+<h3>Midputs, between an input and output</h3>
+<p>Our user research (UXR) team calls the half-finished work Claude makes between the inputs and the outputs &quot;midputs.&quot;</p>
+<p>In software development, the input is often an idea or hypothesis, the midput is a prototype artifact, and the output is a formal CR, assuming the prototype holds up.</p>
+<p>A prototype midput that helps teams test ideas.</p>
+<p>Before building something with a lot of open design choices, an engineer on our team asked Claude to put every design decision on one artifact. Each had a description, a diagram, an example, and Claude's recommendation with supporting evidence.</p>
+<p>The next morning that engineer submitted their picks, overruled Claude on a couple, and Claude started building it in the repo. The midput had done its job and the engineer liked the format enough to have Claude save it as a skill they could rerun later.</p>
+<p>A design-decisions artifact with Claude's recommendation for each choice, later saved as a skill.</p>
+<h2>Living artifacts give people a reason to come back</h2>
+<p>Some artifacts remain useful for as long as the work they support. Each example below stays current through a routine or live data from connectors.</p>
+<h3>An up-to-date document</h3>
+<p>When the team discusses where a project or program stands, they point to its tracker. They refer to action items by number and link back to it in every weekly recap. Routines in Claude Tag keep it up to date and we log each change, so we have a history of how things shift over time.</p>
+<h3>A standing dashboard</h3>
+<p>When we launch a product, our Data Science team creates a dashboard artifact with Claude Data. The dashboard pulls live data through connectors, so we can track KPIs and trend lines. This dashboard artifact becomes the team's reference for what it knows about the product, and we keep coming back to it. When we want to track another metric, we ask Claude to add it.</p>
+<p>A standing dashboard artifact pulls live data through connectors.</p>
+<h3>A personal review queue</h3>
+<p>One of our engineers who reviews a lot of critical changes keeps an artifact that lists every change waiting for their review. The artifact shows each change's before-and-after states, including small videos of the UX flows. Claude keeps it current with scheduled tasks (formerly routines, in research preview).</p>
+<p>A personal review queue with each change's before-and-after states.</p>
+<h3>Keeping a living artifact current</h3>
+<ul><li><strong>One link.</strong> <a href="https://code.claude.com/docs/en/artifacts">Each published update (opens in new tab)</a> becomes a new version at the same URL, and a fresh session can update an existing artifact.</li><li><strong>Live data.</strong> An artifact can <a href="https://code.claude.com/docs/en/artifacts#pull-live-data-with-mcp-connectors">call connectors (opens in new tab)</a> each time someone visits it. By default, these calls use each viewer's own connectors, not the publisher's.</li><li><strong>Stored data.</strong> Artifacts can <a href="https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them">save information between visits (opens in new tab)</a>, either personal to each viewer or shared across teammates. Storage is capped at 100MB by default. If you need more room, we encourage you to use a separate backend and expose it through a connector.</li><li><strong>A scheduled task (formerly routine).</strong> You can point a <a href="https://code.claude.com/docs/en/routines">scheduled task (opens in new tab)</a> at an artifact you've already published to keep it up to date. Run the routine in <a href="https://code.claude.com/docs/en/claude-code-on-the-web">the cloud (opens in new tab)</a> so it keeps running when the owner's laptop is closed.</li></ul>
+<p>Most of these work in both Claude Code and the Claude app on web and desktop, on paid plans.</p>
+<h2>Before you discard an ephemeral artifact, save the prompt or layout</h2>
+<p>In several of the examples we listed above, the artifacts had a limited shelf life, but we kept parts of them to reuse in the future.</p>
+<p>The engineer who had Claude put every design decision on one artifact (see &quot;Midputs&quot;) kept the format as a skill they can rerun. A user researcher built an artifact to explore free-text survey answers. It started as a snapshot, but the topic list and filters were worth keeping, so the next day they moved into the team's permanent research tool.</p>
+<p>An artifact for exploring free-text survey answers by topic.</p>
+<p>Before you let an ephemeral artifact go, check whether the prompt or the layout are worth keeping.</p>
+<h2>Getting started</h2>
+<p>To make an artifact, ask Claude for one and describe what you want to see. Once you get the first version, you can ask for changes in plain language.</p>
+<p>If you've never made one, start here:</p>
+<pre><code>Make an artifact that shows [what you want to see].</code></pre>
+<p>Living artifacts also need upkeep. You can set that up in two ways:</p>
+<ul><li><strong>Connectors</strong> bring in <a href="https://code.claude.com/docs/en/artifacts#pull-live-data-with-mcp-connectors">live data (opens in new tab)</a> each time someone opens the artifact.</li><li><strong>Scheduled tasks</strong> have Claude <a href="https://code.claude.com/docs/en/routines">update the artifact (opens in new tab)</a> on a cadence.</li></ul>
+<p>Asking for a living artifact looks like this:</p>
+<pre><code>Make an artifact my team can use daily. Pull live data from [connector], and show when the data was last refreshed.</code></pre>
+<p>If your team makes artifacts, tell us which ones you kept or threw away, and what we can do to make artifacts better for you and your team.</p>
+<p><em>With thanks to Erik Olesund, Jane Leibrock, Celeste Ridlen, JB Lau, Euan Lau, and Lily Zhao for letting me describe their work, and to Aleksandra Todorova, Addy Osmani, and Lydia Hallie for their reviews.</em></p>
+<p><em>All images in this blog are illustrative only and do not contain real data or information.</em></p>
+<p>Article</p>
+<p>Dec 17, 2026</p>
+<h3>How to evaluate new models: four best practices from six teams</h3>
+<p>Optiver, Rogo, Deloitte, Walleye Capital, Factory, and Box on building evals from real work and finding the right balance between quality and cost.</p>
+<p>Article</p>
+<p>Dec 17, 2026</p>
+<h3>The path to an AI-native SDLC: where and how to start</h3>
+<p>The prerequisites and three steps for getting started: agree on targets, find your biggest bottleneck, and fix it with one team.</p>
+<p>Claude Code</p>
+<p>Article</p>
+<p>Dec 16, 2026</p>
+<h3>Rethinking Claude Code best practices</h3>
+<p>Our best practices moved from the prompt to your setup. Here’s how to set up long-running sessions that are more secure, stay on task, and end up with code that passes your checks.</p>
+<p>Claude Code</p>
+<p>(opens in new tab)</p>
+<p>Article</p>
+<p>Dec 14, 2026</p>
+<h3>Don't let infrastructure slow down your agent build</h3>
+<p>Enterprise agent projects are rarely delayed because the agent is too hard to build. More often, they are blocked on data, access, and infrastructure.</p>
+<p>Claude Platform</p>
+<p>Article</p>
+<p>Dec 11, 2026</p>
+<h3>Giving defenders the advantage in the AI transition</h3>
+<p>Anthropic Cybersecurity Lead Michael Moore shares steps security teams can take now to defend against AI-enabled attacks, and why he thinks AI will favor defenders in the long run.</p>
+<p>Claude Enterprise</p>
+<p>Article</p>
+<p>Dec 8, 2026</p>
+<h3>Our PRs doubled every 45 days. Here's how code review kept up.</h3>
+<p>How we decide which changes need a human reviewer: across the Claude Code CLI and the Claude apps, reverts fell by about two thirds while we landed more than seven times as many changes.</p>
+<p>Claude Code</p>
+<p>(opens in new tab)</p>
+<h2>Transform how your organization operates with Claude</h2>
+<p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
+<h3>Get the developer newsletter</h3>
+<p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
+<p>Please provide your email address if you'd like to receive our monthly developer newsletter. By submitting, you acknowledge the Anthropic <a href="https://www.anthropic.com/legal/privacy">Privacy Policy(opens in new tab)</a> and can unsubscribe at any time.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Advancing Claude for Microsoft 365</title>
+      <link>https://claude.com/resources/articles/claude-for-microsoft-365-enterprise</link>
+      <guid isPermaLink="true">https://claude.com/resources/articles/claude-for-microsoft-365-enterprise?li=1</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/baf5e9e87788&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/baf5e9e87788&amp;lang=en">English</a></p>
+<p><a href="https://marketplace.microsoft.com/en-us/product/WA200010724?tab=Overview">Claude for Outlook (opens in new tab)</a> is now generally available on all paid plans, joining <a href="https://marketplace.microsoft.com/en-us/product/WA200010725">Claude for Excel, PowerPoint, and Word (opens in new tab)</a>.</p>
+<p>We've also redesigned redlining in Word and improved how Claude builds decks in PowerPoint.</p>
+<h3>New in Outlook, Word, and PowerPoint</h3>
+<p><strong>Email and meetings in Outlook.</strong> Claude helps you catch up on unread email and draft replies. With this update, you can tell it when a draft doesn't match your writing style, for example, if it's too formal or too long, and save that feedback for future email drafts. We've added support for recurring meetings as well.</p>
+<p><strong>Redlining in Word.</strong> We wanted to make Claude's edits easier to follow, especially for legal teams working on contracts. Its tracked changes are now listed in one place for you to accept or reject. There's also an expanded sidebar that shows the edits next to your chat, in case you have questions about any of them.</p>
+<p>Claude now lists all tracked changes in one place and shows edits in an expanded sidebar next to your chat. This screenshot was generated with demo information, for illustrative purposes only.</p>
+<p><strong>Deck building in PowerPoint.</strong> Claude is now better at following your company's templates and choosing charts that make sense for your data. It can also work on several slides at the same time, using the first one it builds as a style guide for the rest of the deck.</p>
+<p>An illustrative screenshot shows Claude working on a PowerPoint deck.</p>
+<blockquote>“In internal evals, the improvement of Claude for PowerPoint has been clear, with gains in visual craft as well as basic formatting. Our consultants see it too, reporting a notable improvement in understanding layout and slides that are closer to production-ready.”</blockquote>
+<p>Abhirath Sharma Manager, TSG Product Management, Bain &amp; Company</p>
+<blockquote>“At PwC, our teams are using Claude for PowerPoint within the Microsoft 365 tools they already rely on every day, raising the bar on how we turn complex analysis into clear, compelling stories for clients. Our people focus their effort where clients see significant value: testing the thinking, sharpening the insight and shaping the recommendation. Every deliverable still gets human review before it reaches a client. That’s how we scale AI with trust.”</blockquote>
+<p>Sanjay Subramanian Anthropic Alliance Leader and Principal, PwC US</p>
+<h3>Controls for your security team</h3>
+<p>On Enterprise plans, your security team can review add-in sessions through the <a href="https://support.claude.com/en/articles/13015708-access-the-compliance-api">Compliance API (opens in new tab)</a> or stream activity to your own <a href="https://support.claude.com/en/articles/14447276-configure-a-custom-opentelemetry-collector-for-office-agents">OpenTelemetry collector (opens in new tab)</a>. They can also encrypt add-in data with customer-managed keys. If you use <a href="https://claude.com/resources/articles/microsoft-purview-sensitivity-labels">Microsoft Purview, (opens in new tab)</a> you can choose which sensitivity labels are off limits.</p>
+<h3>Getting started</h3>
+<p>Admins can install the add-ins from the Microsoft 365 admin center. There's one listing for <a href="https://marketplace.microsoft.com/en-us/product/WA200010725">Excel, PowerPoint, and Word (opens in new tab)</a> and another for <a href="https://marketplace.microsoft.com/en-us/product/WA200010724?tab=Overview">Outlook</a>. For help planning a rollout, <a href="https://claude.com/contact-sales">talk to sales (opens in new tab)</a>.</p>
+<p>Customers who run Claude through Amazon Bedrock, Google Cloud Vertex AI, Microsoft Foundry, or their own gateway can now manage the add-ins from the <a href="https://claude.com/docs/office-agents/admin-console">Enterprise Admin Console (opens in new tab)</a> (beta).</p>
+<p>Article</p>
+<p>Dec 17, 2026</p>
+<h3>Offer zero data retention with Enterprise Frontier Safeguards to your eligible customers</h3>
+<p>Claude Platform</p>
+<p>Article</p>
+<p>Dec 17, 2026</p>
+<h3>Talk instead of type with Claude in more apps and languages</h3>
+<p>Dictate in almost any app on your computer, have Claude help you write, and translate conversations out loud.</p>
+<p>Claude apps</p>
+<p>Article</p>
+<p>Dec 16, 2026</p>
+<h3>Let users sign up and connect to your plugin with their Claude account</h3>
+<p>Developers can now add Claude as a sign in option for their plugin. Available today in beta.</p>
+<p>Claude apps</p>
+<p>Article</p>
+<p>Dec 15, 2026</p>
+<h3>Making Claude Science easier to use and share</h3>
+<p>Researchers can now use Claude Science alongside their other projects and tools in Claude.</p>
+<p>Claude Science</p>
+<p>Article</p>
+<p>Dec 15, 2026</p>
+<h3>Bringing Salesforce into Claude</h3>
+<p>Sellers can now research companies, prep for calls, review pipeline, and draft CRM updates with our new Salesforce in Claude plugin.</p>
+<p>Claude Enterprise</p>
+<p>Article</p>
+<p>Dec 14, 2026</p>
+<h3>Introducing a model router for Claude Enterprise</h3>
+<p>Claude Enterprise</p>
+<p>1 more</p>
+<p>: Claude apps</p>
+<p>Claude apps</p>
+<h2>Transform how your organization operates with Claude</h2>
+<p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
+<h3>Get the developer newsletter</h3>
+<p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
+<p>Please provide your email address if you'd like to receive our monthly developer newsletter. By submitting, you acknowledge the Anthropic <a href="https://www.anthropic.com/legal/privacy">Privacy Policy(opens in new tab)</a> and can unsubscribe at any time.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Let users sign up and connect to your plugin with their Clau…</title>
+      <link>https://claude.com/resources/articles/connect-plugins-with-claude-account</link>
+      <guid isPermaLink="true">https://claude.com/resources/articles/connect-plugins-with-claude-account?li=1</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Full title: Let users sign up and connect to your plugin with their Claude account</description>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/6975bd165165&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/6975bd165165&amp;lang=en">English</a></p>
+<p>Starting today, users can sign up or sign in to supported plugins with their Claude account. Plugins connect Claude to apps and tools. When Claude suggests relevant ones in chat, like a research database for citing sources, new users often need an account first. Now, they can use their Claude account to create one, making it easier to add plugins with fewer logins to manage.</p>
+<p><img src="https://assets.claude.com/351e749e390db86636d0175755defecfe2260e55.gif" alt="Sign in with Claude for plugins"></p>
+<h2>For plugin developers: reach more Claude users</h2>
+<p>Claude can suggest a plugin to users at the moment they need it. If they’re new to the product, the sign up step can often be where potential new users fall off. To make that step simpler, developers can now add Claude as a sign in option from their plugin’s MCP server.</p>
+<p>This helps developers:</p>
+<ul><li><strong>Acquire new users.</strong> Reduce drop-offs at sign up by making it easier for Claude users to try a product for the first time.</li><li><strong>Get more existing users connected.</strong> Users who already have an account with a plugin can link to it with their Claude account.</li></ul>
+<p>In addition to plugins, developers can add Claude as a sign in option on the login page of their own app or website. If their customers use Claude Platform, developers can also let eligible organizations <a href="https://claude.com/resources/articles/linked-billing-on-claude-platform">link their billing</a>.</p>
+<p>Signing in with Claude works alongside <a href="https://claude.com/docs/connectors/building/enterprise-managed-auth">auto-connect</a>, which lets Team and Enterprise admins connect plugins for everyone in their organization. Supporting both gives a plugin more reach by making it easier for individuals and organizations to connect.</p>
+<h2>For Claude users: manage fewer logins</h2>
+<p>Whether users are signing up for a new app or connecting a plugin, signing in with Claude gives them one less login to manage. Users can now sign in with Claude to plugins from Airtable, Apollo, Clerk, Consensus, Descript, Evernote, Harvest, HyperFrames, Lucid, monday.com, Netlify, Runway, Sentry, Supabase, Supermetrics, Vercel, vidIQ, Webflow, Wix, WordPress.com, Zapier and Zoho, with HubSpot and Plaud coming soon.</p>
+<p><img src="https://assets.claude.com/6ceee4355c1b4931cfa1f454cb6d7041ee9f2efc.png" alt="Sign in with Claude is available on supported plugins"></p>
+<h2>Getting started</h2>
+<p>The beta is available on Free, Pro, Max, Ultra and Team plans. Signing in with Claude is for account creation and login only and doesn’t include Claude credits or usage from a Claude plan.</p>
+<p>Developers can add support for signing in with Claude by creating an app in <a href="https://platform.claude.com/customers/oauth-apps">Claude Console</a> and following the steps in the <a href="https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-with-claude">docs</a>.</p>
+<p>Article</p>
+<p>Dec 17, 2026</p>
+<h3>Offer zero data retention with Enterprise Frontier Safeguards to your eligible customers</h3>
+<p>Claude Platform</p>
+<p>Article</p>
+<p>Dec 17, 2026</p>
+<h3>Talk instead of type with Claude in more apps and languages</h3>
+<p>Dictate in almost any app on your computer, have Claude help you write, and translate conversations out loud.</p>
+<p>Claude apps</p>
+<p>Article</p>
+<p>Dec 16, 2026</p>
+<h3>Advancing Claude for Microsoft 365</h3>
+<p>Claude Enterprise</p>
+<p>Article</p>
+<p>Dec 15, 2026</p>
+<h3>Making Claude Science easier to use and share</h3>
+<p>Researchers can now use Claude Science alongside their other projects and tools in Claude.</p>
+<p>Claude Science</p>
+<p>Article</p>
+<p>Dec 15, 2026</p>
+<h3>Bringing Salesforce into Claude</h3>
+<p>Sellers can now research companies, prep for calls, review pipeline, and draft CRM updates with our new Salesforce in Claude plugin.</p>
+<p>Claude Enterprise</p>
+<p>Article</p>
+<p>Dec 14, 2026</p>
+<h3>Introducing a model router for Claude Enterprise</h3>
+<p>Claude Enterprise</p>
+<p>1 more</p>
+<p>: Claude apps</p>
+<p>Claude apps</p>
+<h2>Transform how your organization operates with Claude</h2>
+<p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
+<h3>Get the developer newsletter</h3>
+<p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
+<p>Please provide your email address if you'd like to receive our monthly developer newsletter. By submitting, you acknowledge the Anthropic <a href="https://www.anthropic.com/legal/privacy">Privacy Policy(opens in new tab)</a> and can unsubscribe at any time.</p>]]></content:encoded>
+    </item>
     <item>
       <title>Advancing the Model Hardware Standard with Arm</title>
       <link>https://www.anthropic.com/news/model-hardware-standard-arm</link>
@@ -2757,6 +3081,52 @@
 <p>Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.</p>]]></content:encoded>
     </item>
     <item>
+      <title>J.Crew brings its signature approach to styling to life with…</title>
+      <link>https://claude.com/resources/articles/j-crew-style-advisor-with-claude</link>
+      <guid isPermaLink="true">https://claude.com/resources/articles/j-crew-style-advisor-with-claude?li=1</guid>
+      <pubDate>Thu, 12 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Full title: J.Crew brings its signature approach to styling to life with Claude</description>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/de39c5946a7a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/de39c5946a7a&amp;lang=en">English</a></p>
+<p>Online, shopping usually happens one product at a time, so a customer who finds a sweater has to search again for the pants and shoes that go with it. To change that, J.Crew today launched Style Advisor, an AI stylist on <a href="https://www.jcrew.com/">JCrew.com (opens in new tab)</a> that helps customers shop by complete outfit. J.Crew’s team built it with <a href="https://claude.com/product/claude-code">Claude Code (opens in new tab)</a> using multiple Claude models, from Fable to Haiku, each matched to the work it does best. It is available now for women’s and men’s styles in the U.S.</p>
+<p>For more than 40 years, J.Crew’s own stylists have built complete looks by balancing proportion, color, and layering and by pairing pieces in unexpected ways. Style Advisor brings that expertise online. Customers describe what they need, such as an outfit for a beach wedding or a first job interview, and it answers with complete looks drawn from J.Crew’s own photo shoots. They can keep refining from there, so shopping becomes a visual conversation.</p>
+<h2><strong>How it's built</strong></h2>
+<p>J.Crew’s product team used <a href="https://www.anthropic.com/claude/fable">Claude Fable (opens in new tab)</a> 5.1, Anthropic’s model for complex, open-ended work, to plan how Style Advisor should reason like a stylist, then built a working prototype with <a href="https://www.anthropic.com/claude/opus">Claude Opus (opens in new tab)</a> 5.5 in Claude Code. J.Crew’s engineers took that prototype to production. In each conversation, <a href="https://www.anthropic.com/claude/sonnet">Claude Sonnet (opens in new tab)</a> 5.5 acts as the stylist and decides each step of the response, while <a href="https://www.anthropic.com/claude/haiku">Claude Haiku (opens in new tab)</a> 5.5 handles quick, focused tasks so Style Advisor answers quickly. Because every look comes from J.Crew’s stylists, its recommendations stay consistent with J.Crew’s styling point of view.</p>
+<h3><strong>How customers use Style Advisor</strong></h3>
+<ul><li><strong>Shop complete outfits.</strong> Every recommendation starts from looks J.Crew stylists created for the brand's catalog shoots, and Style Advisor shows them in photos so customers see the full outfit.</li><li><strong>Build from a single piece.</strong> A customer can start with one item and get suggestions for the pieces that complete the look.</li><li><strong>Dress for the occasion. </strong>Customers can say where they're going, whether that's a vacation, a holiday party, or a wedding, and get recommendations for it.</li><li><strong>Get J.Crew's point of view. </strong>Style Advisor applies the same styling principles a J.Crew stylist would use in a store.</li></ul>
+<h2><strong>What's next</strong></h2>
+<p>At launch, Style Advisor helps customers find new outfit ideas and shop with more confidence. Over time, J.Crew plans to make it more personal by tailoring suggestions to each customer's preferences and past purchases, and to bring it to more markets and product lines.</p>
+<p>“As consumer expectations evolve and AI opens up new possibilities for retail, J.Crew is challenging the traditional model of online shopping, moving beyond individual product searches toward a more connected and inspiration-led experience,” said Libby Wadle, Chief Executive Officer of J.Crew Group. “For a long time, we’ve been thinking about how customers will want to shop in the future, and how we can lead that evolution rather than react to it. We see an opportunity to fundamentally rethink the shopping experience. Through our work with Anthropic, we're bringing decades of J.Crew styling, merchandising and creative expertise together to help shape what’s next for customer behavior.”</p>
+<p>“J.Crew has one of the most recognizable points of view in fashion, and its team used Claude to bring that expertise to customers in a new way,” said Paul Smith, Chief Commercial Officer, Anthropic. “They used a frontier model to build the experience and faster, more efficient models to run it, so customers get quick answers that stay true to the brand’s styling.”</p>
+<p><em><strong>Start building with <a href="https://claude.com/product/claude-code">Claude Code (opens in new tab)</a> today.</strong></em></p>
+<p>Article</p>
+<p>Nov 9, 2026</p>
+<h3>JPMorganChase expands Claude Code to more employees across the firm</h3>
+<p>Claude Code</p>
+<p>Article</p>
+<p>Oct 28, 2026</p>
+<h3>IDC brings Quanta into Claude and adopts Claude across the company</h3>
+<p>IDC integrated Claude as part of its Quanta platform, and it has rolled Claude out across its own business</p>
+<p>Claude Cowork</p>
+<p>Claude Code</p>
+<p>1 more</p>
+<p>: Claude Enterprise</p>
+<p>Claude Enterprise</p>
+<p>Article</p>
+<p>Oct 21, 2026</p>
+<h3>HCLTech joins the Claude Partner Network as a Global Premier partner</h3>
+<p>HCLTech will bring Claude into the solutions it provides for banks, hospitals, telecom companies, and manufacturers.</p>
+<p>Article</p>
+<p>Sep 28, 2026</p>
+<h3>A new approach to agent security with Claude Managed Agents and NVIDIA</h3>
+<p>Note: This blog has been updated from its original version to include additional technical details on Claude Managed Agents.</p>
+<p>Claude Platform</p>
+<h2>Transform how your organization operates with Claude</h2>
+<p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
+<h3>Get the developer newsletter</h3>
+<p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
+<p>Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.</p>]]></content:encoded>
+    </item>
+    <item>
       <title>Introducing Claude for Manufacturing</title>
       <link>https://claude.com/resources/articles/claude-for-manufacturing</link>
       <guid isPermaLink="true">https://claude.com/resources/articles/claude-for-manufacturing?li=1</guid>
@@ -2928,52 +3298,6 @@
 <p>Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.</p>]]></content:encoded>
     </item>
     <item>
-      <title>J. Crew brings its signature approach to styling to life wit…</title>
-      <link>https://claude.com/resources/articles/j-crew-style-advisor-with-claude</link>
-      <guid isPermaLink="true">https://claude.com/resources/articles/j-crew-style-advisor-with-claude?li=1</guid>
-      <pubDate>Thu, 12 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Full title: J. Crew brings its signature approach to styling to life with Claude</description>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/de39c5946a7a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/de39c5946a7a&amp;lang=en">English</a></p>
-<p>Online, shopping usually happens one product at a time, so a customer who finds a sweater has to search again for the pants and shoes that go with it. To change that, J.Crew today launched Style Advisor, an AI stylist on <a href="https://www.jcrew.com/">JCrew.com (opens in new tab)</a> that helps customers shop by complete outfit. J.Crew’s team built it with <a href="https://claude.com/product/claude-code">Claude Code (opens in new tab)</a> using multiple Claude models, from Fable to Haiku, each matched to the work it does best. It is available now for women’s and men’s styles in the U.S.</p>
-<p>For more than 40 years, J.Crew’s own stylists have built complete looks by balancing proportion, color, and layering and by pairing pieces in unexpected ways. Style Advisor brings that expertise online. Customers describe what they need, such as an outfit for a beach wedding or a first job interview, and it answers with complete looks drawn from J.Crew’s own photo shoots. They can keep refining from there, so shopping becomes a visual conversation.</p>
-<h2><strong>How it's built</strong></h2>
-<p>J.Crew’s product team used <a href="https://www.anthropic.com/claude/fable">Claude Fable (opens in new tab)</a> 5.1, Anthropic’s model for complex, open-ended work, to plan how Style Advisor should reason like a stylist, then built a working prototype with <a href="https://www.anthropic.com/claude/opus">Claude Opus (opens in new tab)</a> 5.5 in Claude Code. J.Crew’s engineers took that prototype to production. In each conversation, <a href="https://www.anthropic.com/claude/sonnet">Claude Sonnet (opens in new tab)</a> 5.5 acts as the stylist and decides each step of the response, while <a href="https://www.anthropic.com/claude/haiku">Claude Haiku (opens in new tab)</a> 5.5 handles quick, focused tasks so Style Advisor answers quickly. Because every look comes from J.Crew’s stylists, its recommendations stay consistent with J.Crew’s styling point of view.</p>
-<h3><strong>How customers use Style Advisor</strong></h3>
-<ul><li><strong>Shop complete outfits.</strong> Every recommendation starts from looks J.Crew stylists created for the brand's catalog shoots, and Style Advisor shows them in photos so customers see the full outfit.</li><li><strong>Build from a single piece.</strong> A customer can start with one item and get suggestions for the pieces that complete the look.</li><li><strong>Dress for the occasion. </strong>Customers can say where they're going, whether that's a vacation, a holiday party, or a wedding, and get recommendations for it.</li><li><strong>Get J.Crew's point of view. </strong>Style Advisor applies the same styling principles a J.Crew stylist would use in a store.</li></ul>
-<h2><strong>What's next</strong></h2>
-<p>At launch, Style Advisor helps customers find new outfit ideas and shop with more confidence. Over time, J.Crew plans to make it more personal by tailoring suggestions to each customer's preferences and past purchases, and to bring it to more markets and product lines.</p>
-<p>“As consumer expectations evolve and AI opens up new possibilities for retail, J.Crew is challenging the traditional model of online shopping, moving beyond individual product searches toward a more connected and inspiration-led experience,” said Libby Wadle, Chief Executive Officer of J.Crew Group. “For a long time, we’ve been thinking about how customers will want to shop in the future, and how we can lead that evolution rather than react to it. We see an opportunity to fundamentally rethink the shopping experience. Through our work with Anthropic, we're bringing decades of J.Crew styling, merchandising and creative expertise together to help shape what’s next for customer behavior.”</p>
-<p>“J.Crew has one of the most recognizable points of view in fashion, and its team used Claude to bring that expertise to customers in a new way,” said Paul Smith, Chief Commercial Officer, Anthropic. “They used a frontier model to build the experience and faster, more efficient models to run it, so customers get quick answers that stay true to the brand’s styling.”</p>
-<p><em><strong>Start building with <a href="https://claude.com/product/claude-code">Claude Code (opens in new tab)</a> today.</strong></em></p>
-<p>Article</p>
-<p>Nov 9, 2026</p>
-<h3>JPMorganChase expands Claude Code to more employees across the firm</h3>
-<p>Claude Code</p>
-<p>Article</p>
-<p>Oct 28, 2026</p>
-<h3>IDC brings Quanta into Claude and adopts Claude across the company</h3>
-<p>IDC integrated Claude as part of its Quanta platform, and it has rolled Claude out across its own business</p>
-<p>Claude Cowork</p>
-<p>Claude Code</p>
-<p>1 more</p>
-<p>: Claude Enterprise</p>
-<p>Claude Enterprise</p>
-<p>Article</p>
-<p>Oct 21, 2026</p>
-<h3>HCLTech joins the Claude Partner Network as a Global Premier partner</h3>
-<p>HCLTech will bring Claude into the solutions it provides for banks, hospitals, telecom companies, and manufacturers.</p>
-<p>Article</p>
-<p>Sep 28, 2026</p>
-<h3>A new approach to agent security with Claude Managed Agents and NVIDIA</h3>
-<p>Note: This blog has been updated from its original version to include additional technical details on Claude Managed Agents.</p>
-<p>Claude Platform</p>
-<h2>Transform how your organization operates with Claude</h2>
-<p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
-<h3>Get the developer newsletter</h3>
-<p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
-<p>Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.</p>]]></content:encoded>
-    </item>
-    <item>
       <title>Your apps can now open in Claude, and Claude can work in the…</title>
       <link>https://claude.com/resources/articles/interactive-connectors-full-tool</link>
       <guid isPermaLink="true">https://claude.com/resources/articles/interactive-connectors-full-tool?li=1</guid>
@@ -3092,211 +3416,6 @@
 <p>Oct 22, 2026</p>
 <h3>Building agents: When to fold subagents into your main agent loop</h3>
 <p>When building agents in Claude Platform, using fewer subagents in favor of progressively disclosed context and tools can improve quality while reducing cost and latency. Here’s when and how to migrate.</p>
-<p>Claude Platform</p>
-<h2>Transform how your organization operates with Claude</h2>
-<p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
-<h3>Get the developer newsletter</h3>
-<p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
-<p>Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>More ways to work with Claude: Sheets, Whiteboards, and Inte…</title>
-      <link>https://claude.com/resources/articles/more-ways-to-work-with-claude-sheets-whiteboards-and-interactive-connectors</link>
-      <guid isPermaLink="true">https://claude.com/resources/articles/more-ways-to-work-with-claude-sheets-whiteboards-and-interactive-connectors?li=1</guid>
-      <pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Full title: More ways to work with Claude: Sheets, Whiteboards, and Interactive Connectors</description>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/39358eeccb70&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/39358eeccb70&amp;lang=en">English</a></p>
-<p>We've seen Claude Code change how developers work. Engineers went from manually coding line by line, to describing ideas and reviewing what Claude built. It reconnected them with the joy of building. Our goal is to bring that magic to every team, and today we're expanding what Claude makes possible. We're introducing new artifact types with <strong>Claude Sheets,</strong> <strong>Claude Whiteboards</strong>, and <strong>Claude Data</strong>. We're also making it easier to work in your most-used apps with an upgrade to <strong>interactive connectors</strong>. <strong>Claude Meetings</strong> is coming soon.</p>
-<h2>All your connectors and context</h2>
-<p>In Claude Code, the context Claude needs is already in the codebase. For other teams, context sprawls across emails, apps, and drives. Claude reaches it through connectors built on the <a href="https://www.anthropic.com/news/model-context-protocol">Model Context Protocol (opens in new tab)</a> (MCP), the open standard we introduced for connecting AI to the tools you use. Claude Marketplace lists more than 9,000 connectors and plugins, including community-built ones.</p>
-<p><a href="https://claude.com/resources/articles/interactive-connectors-full-tool"><strong>Interactive connectors</strong> (opens in new tab)</a> take this further. Starting today, partners can embed their apps directly in Claude, so you can work in Adobe, Atlassian, and others without switching tabs. Plugins from Salesforce (beta), NetSuite, and Workday (beta) come with built-in skills, so sellers can prep for a call, accountants can analyze financial data, and HR teams can handle time off and expenses.</p>
-<h2>Bring ideas to life faster, together</h2>
-<p>Starting today, Claude can build spreadsheets, whiteboards, and dashboards with your team. These work with its existing abilities to create <a href="https://www.youtube.com/watch?v=To5nrYqvR44">documents, slide decks, and designs (opens in new tab)</a>, and with <a href="https://support.claude.com/en/articles/17454997-get-started-with-claude-motion">Claude Motion (opens in new tab)</a> (beta), which helps you turn content into short animations. In each one, Claude quickly picks up what you need, so your thinking sets the pace of work:</p>
-<ul><li><a href="https://claude.com/resources/articles/sheets-whiteboards-data"><strong>New artifact types</strong> (opens in new tab)</a>:In Claude Sheets, your team and Claude build spreadsheets together, collaboratively organize data, create and edit formulas, and work across multiple tabs.Claude Whiteboards is a digital whiteboard that your team can use to lay out and organize ideas together in a meeting, then ask Claude to summarize the findings.Claude Data (formerly Dashboards) connects to tools like Snowflake and Salesforce and can use definitions your data team certifies (beta) to create dashboards, visual data stories, or narrated short videos.</li></ul>
-<p>You can also ask Claude to build custom artifacts for the way your team works, like an account tracker, a daily briefing, a project status board, or a contract review table. Since Claude carries the same context through every step, an idea can carry over from a whiteboard to a spreadsheet to a dashboard, without the need to reiterate the details.</p>
-<p>Coming soon, <strong>Claude Meetings</strong> will let you add Claude to a call to take notes and update the documents your team is working on during the conversation.</p>
-<h2>Teams already working this way</h2>
-<p>Inside Anthropic, non-technical teams are starting to get as much out of Claude as our engineers. Our legal team worked with Claude to build a Slack-based legal review tool that automatically draws redlines from the team’s own playbook. This brought marketing reviews from three days down to 24 hours, and easy fixes are made before a lawyer reviews the draft. Our finance team turned a long business update document for executives into an interactive page, and now the whole team updates it together with Claude.</p>
-<p>Neither of these teams writes code, but they're experts in their fields. They used Claude to turn that knowledge into tools that saved them time, and that others can use. Our customers are working this way too:</p>
-<p><img src="https://assets.claude.com/0a17621af2bfc623c9104a3dd9fba2e6ebfc89d5.svg" alt="Datadog"></p>
-<blockquote>“At Datadog, Claude has extended from coding to knowledge work. Our product managers are using Claude to move from an idea to a feature brief, PRD, and testable prototype much faster, giving them more time to focus on customer needs, product judgment, and the right problems to solve. When someone builds something good with Claude at Datadog, it spreads fast.”</blockquote>
-<p>Yanbing Li, Chief Product Officer, Datadog</p>
-<p><img src="https://assets.claude.com/8a33e695a4b145386eca05940de86cb5782b22c3.svg" alt="Gusto"></p>
-<blockquote>At Gusto, one member of the commercial legal team built a tool in a few hours that turns negotiated terms into signature-ready contracts. Turnaround went from over a week to hours, with that person still reviewing anything negotiated.</blockquote>
-<p>Gusto</p>
-<p><img src="https://assets.claude.com/d6f4aa0286766975a05548621fb66283ec2bfe32.svg" alt="Hubspot"></p>
-<blockquote>“Claude and HubSpot work seamlessly together, so our CSMs have all the context they need to walk in prepared for every call. Live dashboards in Claude pull from HubSpot to show what matters for each call and which customers to reach out to next, and follow-up emails are drafted within 30 minutes of a call ending. Work that used to take hours every week now runs in the background, so our team can focus on helping customers build better solutions, prove value, and grow better.”</blockquote>
-<p>Jon Dick, Chief Customer Officer, Hubspot</p>
-<p><img src="https://assets.claude.com/eef8a51d4b99d31d65fa28d41f247f85bc363b45.svg" alt="Accenture"></p>
-<blockquote>“At Accenture, Claude is helping us transform the way our legal teams work. We're excited about the opportunity to reimagine legal workflows and unlock new ways for our legal professionals to support our business.”</blockquote>
-<p>Mindy Lok, Legal Chief Technology Officer, Chief Intellectual Property Officer, Accenture</p>
-<p><img src="https://assets.claude.com/97c2cf17bb75ef2c4f1d0986904838b87ab4f8b5.svg" alt="Advantage Solutions"></p>
-<blockquote>“Our FP&amp;A team used to spend about 10 hours every forecast cycle on slides, commentary, and validation. We automated that assembly work in Claude and brought it down to under 30 minutes. Claude took all of that off our plate. Now we're doing what finance is supposed to do: finding the insight and driving the decision. That's a meaningful shift for a team supporting a business of this size.”</blockquote>
-<p>Ash Gupta, Director of Financial Planning and Analysis, Advantage Solutions</p>
-<p><img src="https://assets.claude.com/0a17621af2bfc623c9104a3dd9fba2e6ebfc89d5.svg" alt="Datadog"></p>
-<blockquote>“At Datadog, Claude has extended from coding to knowledge work. Our product managers are using Claude to move from an idea to a feature brief, PRD, and testable prototype much faster, giving them more time to focus on customer needs, product judgment, and the right problems to solve. When someone builds something good with Claude at Datadog, it spreads fast.”</blockquote>
-<p>Yanbing Li, Chief Product Officer, Datadog</p>
-<p><img src="https://assets.claude.com/8a33e695a4b145386eca05940de86cb5782b22c3.svg" alt="Gusto"></p>
-<blockquote>At Gusto, one member of the commercial legal team built a tool in a few hours that turns negotiated terms into signature-ready contracts. Turnaround went from over a week to hours, with that person still reviewing anything negotiated.</blockquote>
-<p>Gusto</p>
-<p><img src="https://assets.claude.com/d6f4aa0286766975a05548621fb66283ec2bfe32.svg" alt="Hubspot"></p>
-<blockquote>“Claude and HubSpot work seamlessly together, so our CSMs have all the context they need to walk in prepared for every call. Live dashboards in Claude pull from HubSpot to show what matters for each call and which customers to reach out to next, and follow-up emails are drafted within 30 minutes of a call ending. Work that used to take hours every week now runs in the background, so our team can focus on helping customers build better solutions, prove value, and grow better.”</blockquote>
-<p>Jon Dick, Chief Customer Officer, Hubspot</p>
-<p><img src="https://assets.claude.com/eef8a51d4b99d31d65fa28d41f247f85bc363b45.svg" alt="Accenture"></p>
-<blockquote>“At Accenture, Claude is helping us transform the way our legal teams work. We're excited about the opportunity to reimagine legal workflows and unlock new ways for our legal professionals to support our business.”</blockquote>
-<p>Mindy Lok, Legal Chief Technology Officer, Chief Intellectual Property Officer, Accenture</p>
-<p><img src="https://assets.claude.com/97c2cf17bb75ef2c4f1d0986904838b87ab4f8b5.svg" alt="Advantage Solutions"></p>
-<blockquote>“Our FP&amp;A team used to spend about 10 hours every forecast cycle on slides, commentary, and validation. We automated that assembly work in Claude and brought it down to under 30 minutes. Claude took all of that off our plate. Now we're doing what finance is supposed to do: finding the insight and driving the decision. That's a meaningful shift for a team supporting a business of this size.”</blockquote>
-<p>Ash Gupta, Director of Financial Planning and Analysis, Advantage Solutions</p>
-<p><img src="https://assets.claude.com/0a17621af2bfc623c9104a3dd9fba2e6ebfc89d5.svg" alt="Datadog"></p>
-<blockquote>“At Datadog, Claude has extended from coding to knowledge work. Our product managers are using Claude to move from an idea to a feature brief, PRD, and testable prototype much faster, giving them more time to focus on customer needs, product judgment, and the right problems to solve. When someone builds something good with Claude at Datadog, it spreads fast.”</blockquote>
-<p>Yanbing Li, Chief Product Officer, Datadog</p>
-<p>1/5</p>
-<h2>Built for and with enterprises</h2>
-<p>As Claude starts to connect to more tools, businesses need better ways to oversee its access and actions. We build in security and compliance controls to help enterprises meet their own requirements, and we use the same Claude for our own most sensitive work. On Enterprise plans, admins decide who can use which products and connectors, and set spend limits for the organization at a granular level.</p>
-<p>That control applies to the tools Claude connects to. With <a href="https://support.claude.com/en/articles/15537633-auto-connect-your-organization-s-apps-to-claude"><strong>Claude auto-connect</strong> (opens in new tab)</a>, now in beta on eligible Team and Enterprise plans, connecting an app like Notion, Atlassian, or Dropbox is a one-time setup. Employees are then connected to the tool the first time they use it in Claude, instead of connecting each one individually.</p>
-<p>Whichever way a tool is connected, Claude works within your existing permissions. Admins can also limit what each connector does, meaning that Claude might be able to read Slack but not send messages on your behalf.</p>
-<p>Protecting sensitive business data is core to how we build, and we're continuing to harden those protections as Claude takes on longer, more complex work:</p>
-<ul><li><a href="https://claude.com/resources/articles/unified-claude-enterprise">Data from Enterprise organizations (opens in new tab)</a> is encrypted in transit and at rest.</li><li>On Enterprise plans, security teams <a href="https://support.claude.com/en/articles/15167101-get-started-with-claude-compliance-api-integrations">can see how Claude is being used (opens in new tab)</a>, through audit logs and a Compliance API that works with more than 100 security and compliance tools, including Splunk and CrowdStrike.</li><li>In the new Claude experience on Enterprise, each cloud session runs in its own <a href="https://claude.com/resources/articles/unified-claude-enterprise">isolated virtual machine (opens in new tab)</a>, with connector credentials kept outside it.</li></ul>
-<h2>Work that keeps up with your ideas</h2>
-<p>Modern work is set up around software, but Claude works around you. It knows your team's work through the tools you connect, helps you bring ideas to life in the formats you need, and runs within the controls your admins set. That leaves you more time to focus and make progress on big goals.</p>
-<p>Article</p>
-<p>Nov 10, 2026</p>
-<h3>Your apps can now open in Claude, and Claude can work in them</h3>
-<p>Our partners can now embed their apps directly in Claude, so you and Claude can work in the same tool, on the same screen, without switching tabs.</p>
-<p>Claude appsMCP</p>
-<p>Article</p>
-<p>Nov 10, 2026</p>
-<h3>Introducing Claude Whiteboards, Claude Sheets, and Claude Data</h3>
-<p>Now you can brainstorm on whiteboards, build sheets, and share data directly in Claude.</p>
-<p>Claude apps</p>
-<p>Article</p>
-<p>Nov 9, 2026</p>
-<h3>Claude Fable 5.2 and Mythos 5.2</h3>
-<p>Introducing Claude Fable 5.2 and Claude Mythos 5.2, our new models for the hardest technical challenges.</p>
-<p>Claude apps</p>
-<p>Claude Code</p>
-<p>1 more</p>
-<p>: Claude Platform</p>
-<p>Claude Platform</p>
-<p>(opens in new tab)</p>
-<p>Article</p>
-<p>Nov 5, 2026</p>
-<h3>Introducing Personal Finance in Claude</h3>
-<p>Ask Claude about your money and get straight answers from the accounts you connect.</p>
-<h2>Transform how your organization operates with Claude</h2>
-<p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
-<h3>Get the developer newsletter</h3>
-<p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
-<p>Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Introducing Claude Whiteboards, Claude Sheets, and Claude Da…</title>
-      <link>https://claude.com/resources/articles/sheets-whiteboards-data</link>
-      <guid isPermaLink="true">https://claude.com/resources/articles/sheets-whiteboards-data?li=1</guid>
-      <pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Full title: Introducing Claude Whiteboards, Claude Sheets, and Claude Data</description>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/001cd33c9652&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/001cd33c9652&amp;lang=en">English</a></p>
-<p>Today we’re launching Claude Whiteboards and Claude Sheets in beta, and <a href="https://claude.com/resources/articles/dashboards-and-motion">Claude Dashboards (opens in new tab)</a> becomes generally available as Claude Data. Whiteboards is a shared board where your team brainstorms with Claude, Sheets is a spreadsheet Claude builds and edits with you, and Claude Data adds data stories, certified queries, and live sharing. These are available on all paid plans.</p>
-<p>Working with Claude on a project often meant moving the output over to another tool or program, where Claude didn’t have live access to follow progress and changes. Now, your documents, boards, sheets, and dashboards can stay in Claude, with access for your team to continue editing together. When ready, you can bring the outputs directly into tools from our partners and continue working there.</p>
-<h2>Claude Whiteboards</h2>
-<p>Many people use Claude as a thought partner, but brainstorming with it has typically meant copy-pasting the results elsewhere so you can then start brainstorming or collaborating with your coworkers. Now, you can talk through a messy plan out loud with Claude, and Claude can turn it into a board with a timeline with owners and dates, so you and your team can collaborate in real time. In a retro meeting, for example, everyone can add their notes, and Claude can group them by theme and draft the action items for each person. You can focus on any part of the board by dragging a box around it and asking Claude questions. When you’re done brainstorming, Claude can turn the board into a doc or deck, or bring it into tools like Lucid, Miro, or Vani by Zoho, where you can continue working on it with your team.</p>
-<h2>Claude Sheets</h2>
-<p>Claude can now generate spreadsheets with tabs, formulas, formatting, and drop-downs, often from just a prompt like asking for a campaign tracker or a hiring budget. It can edit in the cells, outlining each new edit so you can track changes. You can share sheets with your team, so you and Claude can work on them together.</p>
-<p>For now, sheets have simple spreadsheet functionality, but we are working on adding more. When you need the full functionality of Excel, you can export your file to .xlsx or CSV, or use <a href="https://claude.com/claude-for-microsoft-365">Claude for Excel (opens in new tab)</a>. You can also continue working in partner tools including Airtable, Asana, monday.com, and Smartsheet.</p>
-<h2>Claude Data</h2>
-<p><a href="https://claude.com/resources/articles/dashboards-and-motion">Claude Dashboards (opens in new tab)</a> launched in beta in October, enabling teams to ask quick questions of their company’s data in tools like Amazon Redshift, BigQuery, and ClickHouse. Starting today, it’s generally available as Claude Data. We changed the name because the way companies use their data is broader than dashboards, and the product now covers how they work more broadly. Certified queries and live sharing are in beta. Here are some ways teams can use Claude Data:</p>
-<ul><li><strong>Create certified definitions of metrics. </strong>Your data team can certify the queries everyone should use, so you don’t end up building or working on dashboards with conflicting data. Charts built on these metrics carry a &quot;certified&quot; badge showing they’re certified.</li><li><strong>Craft stories</strong> <strong>from data.</strong> You can work with Claude in Claude Data to draft data stories or narrated videos from your metrics, for you to review before sharing.</li><li><strong>Share current numbers with</strong> <strong>everyone.</strong> With live sharing, your colleagues can see up-to-date numbers when they open a shared dashboard, even if they don’t have access to the connectors that keep that data current. Viewers see the results of the queries you’ve approved, and can’t run others with your access.</li><li><strong>Match your look-and-feel. </strong>Design systems are now supported in Claude Data.</li><li><strong>Get faster loading with caching. </strong>Previously, every dashboard would reload on every load. Now, dashboards support caching, and refresh cadences can be set on a per-dashboard basis.</li><li><strong>Track changes over time. </strong>Claude Data now has tracked changes, so you can see who has made edits and roll back to a specific version if needed.</li></ul>
-<p>Our partners for Claude Data include Amplitude, Mixpanel, Omni, PostHog, and Sigma.</p>
-<h2>Work in your other tools, too</h2>
-<p>Starting today, <a href="https://claude.com/resources/articles/interactive-connectors-full-tool">interactive connectors (opens in new tab)</a> can open as full apps beside your conversation or in full screen, so you can work in tools like Adobe, Atlassian, Box, and Notion yourself, or ask Claude to make changes with you.</p>
-<h2>Getting started</h2>
-<p>Claude Whiteboards, Sheets, and Data work on web, desktop, and mobile. Claude Data needs a data connector, such as a warehouse or CRM.</p>
-<p><strong>For admins:</strong> On Team plans, all three are on by default. On Enterprise plans, Claude Whiteboards and Sheets are off by default, and Claude Data turns on by default on November 19, 2026. You can change these anytime in Organization settings &gt; Artifacts.</p>
-<p>Article</p>
-<p>Nov 10, 2026</p>
-<h3>Your apps can now open in Claude, and Claude can work in them</h3>
-<p>Our partners can now embed their apps directly in Claude, so you and Claude can work in the same tool, on the same screen, without switching tabs.</p>
-<p>Claude appsMCP</p>
-<p>Article</p>
-<p>Nov 10, 2026</p>
-<h3>More ways to work with Claude: Sheets, Whiteboards, and Interactive Connectors</h3>
-<p>Work at the speed of thought</p>
-<p>Claude apps</p>
-<p>Article</p>
-<p>Nov 9, 2026</p>
-<h3>Claude Fable 5.2 and Mythos 5.2</h3>
-<p>Introducing Claude Fable 5.2 and Claude Mythos 5.2, our new models for the hardest technical challenges.</p>
-<p>Claude apps</p>
-<p>Claude Code</p>
-<p>1 more</p>
-<p>: Claude Platform</p>
-<p>Claude Platform</p>
-<p>(opens in new tab)</p>
-<p>Article</p>
-<p>Nov 5, 2026</p>
-<h3>Introducing Personal Finance in Claude</h3>
-<p>Ask Claude about your money and get straight answers from the accounts you connect.</p>
-<h2>Transform how your organization operates with Claude</h2>
-<p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
-<h3>Get the developer newsletter</h3>
-<p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
-<p>Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Anthropic launches roadshow for proposed initial public offe…</title>
-      <link>https://www.anthropic.com/news/roadshow-launch</link>
-      <guid isPermaLink="true">https://www.anthropic.com/news/roadshow-launch?li=1</guid>
-      <pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Full title: Anthropic launches roadshow for proposed initial public offering</description>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/84757a8b6e04&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/84757a8b6e04&amp;lang=en">English</a></p>
-<p>Today Anthropic, PBC launched the roadshow for its proposed initial public offering of its Class A common stock.</p>
-<p>The proposed offering consists of 825,000,000 shares of Class A common stock. Of these, 801,351,354 shares are being offered by Anthropic and 23,648,646 shares are being offered by certain existing stockholders. Anthropic will not receive any proceeds from the sale of shares by the selling stockholders. Anthropic also expects to grant the underwriters a 30-day option to purchase up to an additional 123,750,000 shares of its Class A common stock.</p>
-<p>The initial public offering price is expected to be between $70.00 and $78.00 per share. Anthropic has applied to list its Class A common stock on the Nasdaq Global Select Market under the symbol “ANT.”</p>
-<p><em>The proposed offering will be made only by means of a prospectus. Copies of the preliminary prospectus may be obtained from: Goldman Sachs &amp; Co. LLC, Attention: Prospectus Department, 200 West Street, New York, NY 10282, by telephone at (866) 471-2526, or by email at prospectus-ny@ny.email.gs.com; or Morgan Stanley &amp; Co. LLC, Attention: Prospectus Department, 180 Varick Street, 2nd Floor, New York, NY 10014.</em></p>
-<p><em>A registration statement relating to these securities has been filed with the U.S. Securities and Exchange Commission but has not yet become effective. These securities may not be sold, nor may offers to buy be accepted, prior to the time the registration statement becomes effective. Today’s announcement does not constitute an offer to sell or the solicitation of an offer to buy these securities, nor shall there be any sale of these securities in any state or jurisdiction in which such offer, solicitation, or sale would be unlawful prior to registration or qualification under the securities laws of any such state or jurisdiction.</em></p>]]></content:encoded>
-    </item>
-    <item>
-      <title>JPMorganChase expands Claude Code to more employees across t…</title>
-      <link>https://claude.com/resources/articles/jpmorganchase-expands-claude-code</link>
-      <guid isPermaLink="true">https://claude.com/resources/articles/jpmorganchase-expands-claude-code?li=1</guid>
-      <pubDate>Mon, 09 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Full title: JPMorganChase expands Claude Code to more employees across the firm</description>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/efcd29611b50&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/efcd29611b50&amp;lang=en">English</a></p>
-<p>JPMorganChase is rolling out Claude across the firm, to more employees beyond engineers. In the Commercial and Investment Bank, work moves into production faster, and the firm redeploys that capacity against its business priorities.</p>
-<p>Teams are modernizing other legacy systems, and engineers are building their own agents, including pull request review and self-healing agents, and sharing what works.</p>
-<p>Infrastructure and operations teams use <a href="https://claude.com/product/claude-code">Claude Code (opens in new tab)</a> for monitoring, alerting and root cause analysis. The firm's security team uses our frontier models to find and fix vulnerabilities faster, work we first described in <a href="https://www.anthropic.com/glasswing">Project Glasswing (opens in new tab)</a>.</p>
-<h2><strong>Reaching product teams and advisors</strong></h2>
-<p>The people closest to the business are building with Claude too. Product teams turn requirements directly into engineering backlogs, and other teams use Claude Code for risk and controls assessments and program planning.</p>
-<p>Knowledge work is already underway. Much of the product development lifecycle happens outside the code: research, requirements, design and planning.</p>
-<p>In their Asset &amp; Wealth Management business, JPMorganChase is putting the people with the deepest business insight and the boldest ideas alongside their technology and product experts into small, empowered teams. This is helping them to more easily build and deliver customized client investment solutions at scale. Claude Code is now part of their engineering workflow, and teams are moving faster while putting every change through more rigorous testing before it reaches clients.</p>
-<p>Last month, J.P. Morgan Asset Management announced a connector that brings 55ip's ActiveTax Technology® into <a href="https://claude.com/resources/articles/claude-for-financial-advisors">Claude for Financial Advisors (opens in new tab)</a>, putting tax-aware portfolio transition analysis into advisors' daily work.</p>
-<h2><strong>Built for a regulated firm</strong></h2>
-<p>Claude Code runs in controlled environments, including Devspace, the firm’s containerized development platform, on its own infrastructure. The intent is to prevent agents from getting direct access to employee credentials or internal systems. Access widens in stages, and new Claude models go through the firm’s own approval process before anyone there can use them.</p>
-<p>Code ships under the same discipline. Thousands of automated tests and approval gates check every change, and an automated gate returns a hard pass or halt that the pipeline enforces, so Claude can't sign off on its own work. People stay accountable for every production change.</p>
-<p>Over the past year, JPMorganChase’s use of Claude has grown from software engineering to cyber defense to tools for financial advisors, and what JPMorganChase asks of us is shaping what we build for other regulated institutions. Claude working inside the controls of one of the world’s largest financial institutions is what we are building toward.</p>
-<p>Article</p>
-<p>Oct 28, 2026</p>
-<h3>IDC brings Quanta into Claude and adopts Claude across the company</h3>
-<p>IDC integrated Claude as part of its Quanta platform, and it has rolled Claude out across its own business</p>
-<p>Claude Cowork</p>
-<p>Claude Code</p>
-<p>1 more</p>
-<p>: Claude Enterprise</p>
-<p>Claude Enterprise</p>
-<p>Article</p>
-<p>Oct 21, 2026</p>
-<h3>HCLTech joins the Claude Partner Network as a Global Premier partner</h3>
-<p>HCLTech will bring Claude into the solutions it provides for banks, hospitals, telecom companies, and manufacturers.</p>
-<p>Article</p>
-<p>Sep 28, 2026</p>
-<h3>A new approach to agent security with Claude Managed Agents and NVIDIA</h3>
-<p>Note: This blog has been updated from its original version to include additional technical details on Claude Managed Agents.</p>
-<p>Claude Platform</p>
-<p>Article</p>
-<p>Sep 23, 2026</p>
-<h3>How CodeRabbit, Power Digital, and ThoughtSpot scale with Snowflake and Vercel on Claude Marketplace</h3>
-<p>CodeRabbit expanded its Vercel plan through Claude Marketplace, and Power Digital and ThoughtSpot expanded their Snowflake capacity using their existing Anthropic commitment.</p>
 <p>Claude Platform</p>
 <h2>Transform how your organization operates with Claude</h2>
 <p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>

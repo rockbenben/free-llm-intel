@@ -7,7 +7,133 @@
     <language>en</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-anyscale.en.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Thu, 10 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Orchestrating Robot Rollouts with Ray</title>
+      <link>https://anyscale.com/blog/physical-ai-robot-rollouts</link>
+      <guid isPermaLink="true">https://anyscale.com/blog/physical-ai-robot-rollouts?li=1</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anyscale/3276c083d432&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anyscale/3276c083d432&amp;lang=en">English</a></p>
+<p><a href="https://www.anyscale.com/">Home</a><a href="https://www.anyscale.com/blog">Blog</a>Blog Detail</p>
+<h1>Orchestrating Robot Rollouts with Ray</h1>
+<p>By <a href="https://www.anyscale.com/blog?author=mark-towers">Mark Towers</a> | December 17, 2026</p>
+<h2>LinkRobotics rollouts aren't LLM rollouts</h2>
+<p>Reinforcement learning for LLMs has a luxury robotics doesn't: cheap, homogeneous environments. Most run in a CPU sandbox to execute code, verify maths, or browse the web, so when you want to scale training you just add more sandboxes, and the cost stays small compared to training.</p>
+<p>Physical AI shifts where compute is needed. The environment is now a robot arm, a video world model, or a GPU physics simulator, and none of them is as cheap or as easy to scale. Each also needs different hardware (robots with on-device or centralised cloud inference, world models with multi-GPU model parallelism, simulators with their own kind of GPU) and each fails in its own way. That makes scaling in physical AI a heterogeneous compute problem.</p>
+<p>Crucially, you can’t avoid that problem by picking just one environment: the robot arm gives the most valuable data, but only a few hundred episodes a day and with human oversight, while simulators give thousands of steps a second in long-tail settings but can differ significantly from a robot’s real-world deployment. The tempting fix is a separate solution for each environment, but that leaves you maintaining three stacks instead of improving the policy.</p>
+<p>Ray was built for exactly this kind of problem, which is why it’s already the most common backbone for LLM post-training, underpinning open-source frameworks such as veRL, OpenRLHF, and SkyRL. This post shows how you can run robots, world models, and physics simulators on one Ray cluster instead of three stacks. By the end, you’ll know which Ray feature meets each environment’s requirements, and how a single Python program can schedule, scale, and coordinate all three.</p>
+<h2>LinkCollecting data from heterogeneous robotic environments</h2>
+<p>Post-training a robot policy, such as a vision-language-action (VLA) model or world-action model (WAM), can draw on three environment data sources: real robots, world models, and physics simulators. Each has their own resource constraints: robots need a remote policy that scales with the fleet, world models need their policy on the same node, and simulators need their own kind of GPU. Each source poses its own scheduling, scaling, and coordination challenges, and Ray has a primitive for each.</p>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/2fL35rTjl1Wdz1uKAPmQOs/ee3e576f3bd4f212f93cca1a3f7a08e4/Collecting_data_from_heterogeneous_robotic_environments.png" alt="Collecting data from heterogeneous robotic environments"></p>
+<p>Collecting data from heterogeneous robotic environments</p>
+<h3>LinkRobots</h3>
+<p>Physical setup, manual resets between episodes, and mechanical failures limit each robot to a few hundred, or perhaps a thousand, episodes a day, making robot data the scarcest and most valuable of the three sources. The problem is that the control policy is also often too large to run on the robot’s local hardware, so typically a remote inference server with larger GPUs computes the next action. Training with robots therefore commonly has three requirements: a centralised inference server must scale with the size of the fleet and of the policy, data processing must never block a control loop, and one robot's failure must not stop the others.</p>
+<p><strong>Ray's</strong> <strong>solution</strong>: A Ray Serve deployment acts as the centralised inference server: it manages resources efficiently while distributing policy requests across a fleet of robots with fluctuating availability. On each robot, the main thread only reads sensors and executes actions; it requests next actions asynchronously, and Ray actors process, filter, and save the sensor data. Those actors can also be configured to restart automatically after a hardware failure or reboot, so one robot’s failure stays with that robot.</p>
+<h3>LinkWorld models</h3>
+<p>Robots scale with hardware, setup, and human oversight. In comparison, world models learn to emulate the real world: given the policy’s actions, they generate the video frames that would follow. This lets you train on long-tail or dangerous scenarios without touching real hardware: the policy selects an action, the world model predicts the outcome, and the loop repeats. The catch is the size of the job as world models need significantly larger GPUs, or several working together. Further, it is highly beneficial for the GPUs running the world-model and policy to run on the same node to minimise inter-node communication of large frame tensors<strong>. </strong></p>
+<p><strong>Ray's</strong> <strong>solution</strong>: Ray works at the orchestration level, coordinating between the cloud resource provider and what a script requests, so it can give both guarantees at once: a placement group reserves the GPUs for the world model and its policy on the same node, as one unit. Frames move within the node instead of across the network, and both start together, so no GPU sits idle waiting for its partner.</p>
+<h3>LinkPhysics simulators</h3>
+<p>Isaac Lab, MuJoCo and others programs simulate physics directly by stepping explicit equations for rigid bodies, joints and contacts, thus giving deterministic and highly parallelisable testing environments. The challenge is that getting a simulation right takes careful configuration, and even then there's a sim-to-real gap between simulated and deployed behavior. Additionally, these simulators also have their own hardware needs; <a href="https://isaac-sim.github.io/IsaacLab/main/source/isaaclab/installation.html">Isaac Lab</a>, for example, officially supports only GPUs with RT cores (RTX-class cards such as the L40S), which data-centre GPUs like the A100 and H100 lack. Rollouts and training therefore want different hardware: L40S GPUs for rollouts and A100s or H100s for training, with fast links between them to move policy weights and training data. In the case where the policy and environment both fit on one GPU, it's optimal for them to share it for rollouts, so observations and actions never leave the device. That gives the scheduler two jobs: tell one kind of GPU from another, and if possible keep each environment on the same GPU as its policy.</p>
+<p><strong>Ray's solution:</strong> Custom resources label nodes by capability (for example, an <code>rtx_gpu</code> tag on L40S nodes), so each simulator lands only on a GPU pool that suits it. Each actor runs one vectorised environment and its policy on a single GPU, and Ray scales the actors across the pool while the H100s stay with the learner and the world model.</p>
+<table><thead><tr><th><strong>Environment Type</strong></th><th><strong>Hardware</strong></th><th><strong>Where the policy runs</strong></th><th><strong>Throughput metric</strong></th><th><strong>Cost per sample</strong></th><th><strong>Data Value</strong></th></tr></thead><tbody><tr><td>Robots</td><td>Edge machine (CPU)</td><td>Shared Ray Serve deployment</td><td>episodes/day</td><td>Highest</td><td>Highest</td></tr><tr><td>World model</td><td>H100 node (4 GPUs + 1 policy GPU)</td><td>Same node, own GPU</td><td>frames/s</td><td>High</td><td>High</td></tr><tr><td>Physics simulator</td><td>GPU pool per simulator (RTX / L40S for Isaac Lab)</td><td>Same GPU as the envs</td><td>steps/s</td><td>Lowest</td><td>Medium</td></tr></tbody></table>
+<h2>LinkUsing all three environment types in one Ray cluster</h2>
+<p>Each environment type now has its place in the cluster. Many teams want all three (real robots, world models, and physics simulators) training one policy, and they might change the mix as a project matures, for example starting in simulation, adding a world model, then fine-tuning on robots. With a separate stack per source, each change to that mix means new data formats, new weight-sync paths, and new failure modes. With Ray, it means editing a single Python program that ingests, processes, and trains on every source, using the same driver pattern that veRL, OpenRLHF, and SkyRL already use for LLM post-training.</p>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/7pfavKTSaQaalukS6Q3ugs/8783a76594752bb9c2dad951cb3ef45b/Each_data_source_places_its_policy_differently__all_under_one_Ray_Core_program.png" alt="Each data source places its policy differently, all under one Ray Core program"></p>
+<p>Each data source places its policy differently, all under one Ray Core program</p>
+<p>In this image, we outline a very basic architecture for each environment type, their communication and how Ray can be used for each part.</p>
+<ul><li><strong>The data collectors.</strong> Each data source gets its own Ray actor, a stateful Python worker that Ray places on a node and requests exactly the resources it needs. This allows the simulator and world-model actors to keep their policy next to their environment, while real robot actors call one shared policy.</li><li><strong>The shared robot policy.</strong> One Ray serve deployment batches inference requests from every robot and scales its replicas with the fleet, so many robots share each GPU instead of each needing its own.</li><li><strong>The trajectory pipeline.</strong> The Ray actors can write the generated trajectory data into a shared storage, then Ray Data reads them back and samples each source with its own weight. This means that the cheap simulation data doesn't drown out scarce real-world data and changing the mix is a change to those weights, not to the infrastructure.</li><li><strong>The learner.</strong> Ray Train can run distributed training (DDP or FSDP) on a H100 pool over the mixed stream and writes versioned checkpoints to shared storage for easy and efficient scaling of training resources.</li><li><strong>GPU-to-GPU weight sync.</strong> Pulling a multi-GB VLA checkpoint from S3 into every collector is slow and leaves rollout GPUs idle while they wait. <a href="https://docs.ray.io/en/latest/ray-core/direct-transport/direct-transport.html">Ray Direct Transport (RDT)</a> keeps tensors in GPU memory and moves them directly between actors over NCCL, or over NVLink and RDMA through NIXL, instead of copying and downloading them in hard drives. Further, the learner can push new weights straight to the simulator and world-model policy actors and the Serve replicas between episodes, and keep S3 checkpoints for durability and versioning.</li></ul>
+<p>Finally, Ray allows these loops to run at very different speeds. A simulator actor produces thousands of steps a second, while a real robot produces a few hundred episodes a day. If the learner waited for every source on each iteration, the simulators would sit idle waiting on the robots. So the loops run asynchronously: collectors keep collecting with the last weights they received, and the learner trains on whatever data has arrived.</p>
+<h3>LinkImplementing in a few lines of Ray</h3>
+<p>The resource requests behind that architecture fit in one file. Each placement requirement from the sections above becomes a declarative request, using three scheduling mechanisms and one Ray Serve deployment:</p>
+<ul><li><strong>Custom resources</strong> tag nodes by capability. Isaac Lab nodes advertise <code>rtx_gpu</code>, and each robot's edge machine advertises a unique resource such as <code>franka_02</code>, so an actor can only land where it belongs.</li><li><code><strong>accelerator_type</strong></code> pins the Ray Train learner to H100 nodes.</li><li><strong>Placement groups</strong> reserve a bundle of GPUs on one node, so the world model and its policy start together and stay together.</li></ul>
+<p><strong>A Ray Serve deployment</strong> gives every robot the same policy, with <code>@serve.batch</code> folding many robots' requests into one forward pass.</p>
+<pre><code>import ray
+from ray import serve
+from ray.util.placement_group import placement_group
+from ray.util.scheduling_strategies import PlacementGroupSchedulingStrategy
+from ray.train import ScalingConfig, RunConfig
+from ray.train.torch import TorchTrainer
+
+CKPT = &quot;s3://my-bucket/vla-posttrain&quot;
+
+# Physics simulators (Isaac Lab, MuJoCo, Genesis): env and policy share one GPU.
+# Isaac Lab wants RT cores, so its pool starts with --resources='{&quot;rtx_gpu&quot;: 1}'
+@ray.remote(num_gpus=1, resources={&quot;rtx_gpu&quot;: 1}, max_restarts=-1)
+class SimActor:
+    def __init__(self, num_envs=4096):
+        ...  # one vectorised env + the policy, both on this GPU
+    def collect(self): ...  # batched obs -&gt; policy -&gt; batched actions; trajectories to CKPT
+
+# World model and policy: separate GPUs, same node
+@ray.remote(num_gpus=4)
+class WorldModelActor:
+    def step(self, actions): ...  # tensor-parallel video world model
+
+@ray.remote(num_gpus=1)
+class PolicyActor:
+    def act(self, obs): ...
+
+pg = placement_group([{&quot;GPU&quot;: 4, &quot;CPU&quot;: 1}, {&quot;GPU&quot;: 1, &quot;CPU&quot;: 1}], strategy=&quot;STRICT_PACK&quot;)
+ray.get(pg.ready())
+world_model = WorldModelActor.options(scheduling_strategy=PlacementGroupSchedulingStrategy(
+    placement_group=pg, placement_group_bundle_index=0)).remote()
+policy = PolicyActor.options(scheduling_strategy=PlacementGroupSchedulingStrategy(
+    placement_group=pg, placement_group_bundle_index=1)).remote()
+
+# Real robots: one shared policy on Ray Serve, batching requests from every robot
+@serve.deployment(ray_actor_options={&quot;num_gpus&quot;: 1},
+                  autoscaling_config={&quot;min_replicas&quot;: 1, &quot;max_replicas&quot;: 4})
+class RobotPolicy:
+    @serve.batch(max_batch_size=32, batch_wait_timeout_s=0.005)
+    async def __call__(self, obs_batch): ...  # one forward pass for many robots
+
+robot_policy = serve.run(RobotPolicy.bind(), name=&quot;robot-policy&quot;)
+
+# Each robot is a CPU-only actor on its edge machine (started with e.g. --resources='{&quot;franka_02&quot;: 1}')
+@ray.remote(num_cpus=1, max_restarts=-1)
+class RealRobotActor:
+    def __init__(self, policy):
+        self.policy = policy  # the same DeploymentHandle for every robot
+    async def collect(self): ...  # obs -&gt; await self.policy.remote(obs) -&gt; action, at control rate
+
+sims = [SimActor.remote() for _ in range(16)]
+robots = [RealRobotActor.options(resources={name: 1}).remote(robot_policy)
+          for name in [&quot;franka_01&quot;, &quot;franka_02&quot;, &quot;franka_03&quot;]]
+
+# Ray Data mixes sources by weight and streams them into the learner on the H100 pool
+robot_trajectories = ray.data.read_parquet(f&quot;{CKPT}/robot_trajectories&quot;)
+sim_trajectories = ray.data.read_parquet(f&quot;{CKPT}/sim_trajectories&quot;)
+mixed_trajectories = robot_trajectories.mix(sim_trajectories, weights=[0.75, 0.25]) 
+trainer = TorchTrainer(
+    train_loop_per_worker,  # Add your own training function here
+    datasets={&quot;train&quot;: trajectories},
+    scaling_config=ScalingConfig(num_workers=8, use_gpu=True, accelerator_type=&quot;H100&quot;),
+    run_config=RunConfig(storage_path=CKPT),
+)</code></pre>
+<p>The three stacks from the introduction never appear: simulators, world models, and robots share one cluster, one scheduler, and one Python program.</p>
+<h2>LinkTakeaways</h2>
+<p>Physical AI already has hard research questions about training methods and model architecture. Data ingestion, preprocessing, and environment scaling shouldn't be among them Ray helps handle those problems easily:</p>
+<ul><li><strong>Each job gets the right hardware.</strong> A GPU pool per simulator, H100s for learning and world-models, and edge machines for robots, all through declarative resource requests.</li><li><strong>The policy sits where each environment needs it.</strong> Same GPU for simulators, same node for world models, one shared Ray Serve deployment for robots.</li><li><strong>Each pool scales on its own.</strong> Add simulator actors or robots without touching anything else; the autoscaler scales each node type separately.</li><li><strong>Nothing waits on the slowest source.</strong> A simulator producing thousands of steps per second and a robot producing a few hundred episodes a day feed the same learner, and neither waits for the other.</li><li><strong>Failures stay local.</strong> A robot e-stop or a simulator crash restarts one actor, not the whole job.</li></ul>
+<p>Ray helps keep your team spending its time on the policy rather than the plumbing.</p>
+<h2>LinkMore guides on Ray for Physical AI</h2>
+<ul><li>Learn how Physical Intelligence uses Ray: <a href="https://www.anyscale.com/resources/case-study/physical-intelligence">https://www.anyscale.com/resources/case-study/physical-intelligence</a></li><li>How to fine-tune a VLA policy using Ray Data + Train: <a href="https://www.anyscale.com/blog/vision-language-action-pipelines-vla-robotics-ray-anyscale">https://www.anyscale.com/blog/vision-language-action-pipelines-vla-robotics-ray-anyscale</a></li><li>Scaling your pretraining pipelines for Physical AI using Isaac Lab: <a href="https://www.anyscale.com/blog/science-of-robot-decisions-ray-anyscale">https://www.anyscale.com/blog/science-of-robot-decisions-ray-anyscale</a></li><li>Running JEPA world model in real-time on Ray: <a href="https://www.anyscale.com/blog/real-time-inference-for-jepa-world-models-ray-anyscale">https://www.anyscale.com/blog/real-time-inference-for-jepa-world-models-ray-anyscale</a></li></ul>
+<p>Build Physical AI workloads faster with the Anyscale Physical Agent Skills: <a href="https://www.anyscale.com/blog/introducing-the-anyscale-physical-ai-skill">https://www.anyscale.com/blog/introducing-the-anyscale-physical-ai-skill</a></p>
+<h4>Table of contents</h4>
+<ul><li><a href="https://www.anyscale.com/blog/physical-ai-robot-rollouts#robotics-rollouts-aren't-llm-rollouts">Robotics rollouts aren't LLM rollouts</a></li><li><a href="https://www.anyscale.com/blog/physical-ai-robot-rollouts#collecting-data-from-heterogeneous-robotic-environments">Collecting data from heterogeneous robotic environments</a></li><li><a href="https://www.anyscale.com/blog/physical-ai-robot-rollouts#robots">Robots</a></li><li><a href="https://www.anyscale.com/blog/physical-ai-robot-rollouts#world-models">World models</a></li><li><a href="https://www.anyscale.com/blog/physical-ai-robot-rollouts#physics-simulators">Physics simulators</a></li><li><a href="https://www.anyscale.com/blog/physical-ai-robot-rollouts#using-all-three-environment-types-in-one-ray-cluster">Using all three environment types in one Ray cluster</a></li><li><a href="https://www.anyscale.com/blog/physical-ai-robot-rollouts#implementing-in-a-few-lines-of-ray">Implementing in a few lines of Ray</a></li><li><a href="https://www.anyscale.com/blog/physical-ai-robot-rollouts#takeaways">Takeaways</a></li><li><a href="https://www.anyscale.com/blog/physical-ai-robot-rollouts#more-guides-on-ray-for-physical-ai">More guides on Ray for Physical AI</a></li></ul>
+<h4>Sharing</h4>
+<h4>Tags</h4>
+<h4>Sign up for product updates</h4>
+<h4>Recommended content</h4>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/saTQPqZdJIQFUHHnrDCfn/51c67ad8bf634ba849bd402ae165c951/migrating-claude-code-traffic-opus-self-hosted-glm.png?w=140" alt="migrating-claude-code-traffic-opus-self-hosted-glm"></p>
+<h4>Migrating our Claude Code traffic from Opus to self-hosted GLM</h4>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/1RtJutSWGGQyI9meoBCOgw/ccdef168e5d451da8b0c9ae9386d2b36/social_card_1500x1000.png?w=140" alt="Anyscale logo social card"></p>
+<h4>We’re staying independent to build a full-stack AI cloud</h4>
+<p><img src="https://images.ctfassets.net/xjan103pcp94/4TIybwDmnFOagzpbRYW7GD/1aab18012a231b54cccc804e2d3e2150/Enabling_Mid-Epoch_Training_Resumption_with_Ray_Train.png?w=140" alt="Enabling Mid-Epoch Training Resumption with Ray Train"></p>
+<h4>Enabling Mid-Epoch Training Resumption with Ray Train</h4>
+<h2>Explore Anyscale today</h2>
+<p>Build, run, and scale any AI workload on Ray with a multi-cloud platform built for production AI.</p>
+<p><a href="https://authkit.anyscale.com/?utm_source=anyscale&amp;utm_content=exploreblock&amp;utm_medium=website&amp;utm_campaign=cta">Start for Free</a><a href="https://www.anyscale.com/book/demo?utm_source=anyscale&amp;utm_content=exploreblock&amp;utm_medium=website&amp;utm_campaign=cta">Talk to an expert</a></p>]]></content:encoded>
+    </item>
     <item>
       <title>Migrating our Claude Code traffic from Opus to self-hosted G…</title>
       <link>https://anyscale.com/blog/migrating-claude-code-traffic</link>
@@ -5675,86 +5801,6 @@ def train_loop_per_worker(config: dict):
 <h4>We’re staying independent to build a full-stack AI cloud</h4>
 <p><img src="https://images.ctfassets.net/xjan103pcp94/4TIybwDmnFOagzpbRYW7GD/1aab18012a231b54cccc804e2d3e2150/Enabling_Mid-Epoch_Training_Resumption_with_Ray_Train.png?w=140" alt="Enabling Mid-Epoch Training Resumption with Ray Train"></p>
 <h4>Enabling Mid-Epoch Training Resumption with Ray Train</h4>
-<h2>Explore Anyscale today</h2>
-<p>Build, run, and scale any AI workload on Ray with a multi-cloud platform built for production AI.</p>
-<p><a href="https://authkit.anyscale.com/?utm_source=anyscale&amp;utm_content=exploreblock&amp;utm_medium=website&amp;utm_campaign=cta">Start for Free</a><a href="https://www.anyscale.com/book/demo?utm_source=anyscale&amp;utm_content=exploreblock&amp;utm_medium=website&amp;utm_campaign=cta">Talk to an expert</a></p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Ray Train V2: Unified Distributed Training on Ray</title>
-      <link>https://anyscale.com/blog/ray-train-v2-unified-distributed-training-on-ray</link>
-      <guid isPermaLink="true">https://anyscale.com/blog/ray-train-v2-unified-distributed-training-on-ray?li=1</guid>
-      <pubDate>Tue, 04 Nov 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anyscale/9d79ccff5006&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anyscale/9d79ccff5006&amp;lang=en">English</a></p>
-<p><a href="https://www.anyscale.com/">Home</a><a href="https://www.anyscale.com/blog">Blog</a>Blog Detail</p>
-<h1>Ray Train V2: Unified Distributed Training on Ray</h1>
-<p>By <a href="https://www.anyscale.com/blog?author=matthew-deng">Matthew Deng</a>, <a href="https://www.anyscale.com/blog?author=justin-yu">Justin Yu</a>, <a href="https://www.anyscale.com/blog?author=timothy-seah">Timothy Seah</a>, <a href="https://www.anyscale.com/blog?author=jason-li">Jason Li</a>, <a href="https://www.anyscale.com/blog?author=lehui-liu">Lehui Liu</a>, <a href="https://www.anyscale.com/blog?author=xinyuan-gui">Xinyuan Gui</a> and <a href="https://www.anyscale.com/blog?author=richard-liaw">Richard Liaw</a> | November 4, 2025</p>
-<p>Over the past few releases, the Ray Train team has focused on improving the developer experience and runtime stability for distributed training workloads.</p>
-<p><strong>Ray Train V2</strong> builds on this foundation — providing better usability, stronger reliability guarantees, and a cleaner API surface that enables faster feature development across the stack.</p>
-<p>To that end, all new functionality introduced this quarter is built on <strong>Ray Train V2</strong>, and we strongly encourage users to begin migrating. See the <a href="https://github.com/ray-project/enhancements/blob/main/reps/2024-10-18-train-tune-api-revamp/2024-10-18-train-tune-api-revamp.md">Train Tune API Revamp REP</a> and the <a href="https://github.com/ray-project/ray/issues/49454">Migration Guide</a> for full details.</p>
-<h3>LinkAsynchronous Checkpointing</h3>
-<p>Ray Train has an existing set of functionality around managing model checkpoints. By default, checkpoints are uploaded synchronously to the target directory when the train.report API is called. However, this can cause GPU utilization to be low if checkpoints are large or are frequently saved.</p>
-<p>To address this, Ray Train V2 now offers built-in asynchronous checkpoint uploading. If enabled, checkpoints can be uploaded to cloud storage in a separate CPU thread, so GPU training jobs don’t pause during I/O operations. This approach keeps GPU utilization high when checkpoints are large or frequent. Read more about asynchronous checkpointing in <a href="https://docs.ray.io/en/releases-2.51.1/train/user-guides/checkpoints.html#asynchronous-checkpoint-uploading">the documentation</a>.</p>
-<pre><code>1def train_fn(config):
-2    ...
-3    metrics = {...}
-4    tmpdir = tempfile.mkdtemp()
-5    ...  # Save checkpoint to tmpdir
-6    checkpoint = Checkpoint.from_directory(tmpdir)
-7    train.report(
-8        metrics,
-9        checkpoint=checkpoint,
-10        checkpoint_upload_mode=train.CheckpointUploadMode.ASYNC,
-11    )</code></pre>
-<h3>LinkAsynchronous Validation</h3>
-<p>It is common to validate the model periodically during training to measure model performance and prevent overfitting. The standard way to do this is to periodically switch between training and validation within the training loop.</p>
-<p>In Ray 2.51, Ray Train now allows you to asynchronously validate the model in a separate Ray task. This means you can</p>
-<ul><li>Run validation in parallel without blocking the training loop, leading to higher training goodput</li><li>Run validation on different (cheaper, less efficient) hardware than training</li><li>Easily scale out the validation using Ray Data or Ray Train</li><li>Leverage autoscaling to launch machines only for the duration of the validation</li></ul>
-<p>Read more about asynchronous checkpoint validation in <a href="https://docs.ray.io/en/master/train/user-guides/asynchronous-validation.html">the documentation</a>.</p>
-<pre><code>1def validate_fn(checkpoint, config):
-2    ...
-3    return {&quot;score&quot;: ...}
-4
-5def train_fn(config):
-6    ...
-7    ray.train.report(
-8        metrics,
-9        checkpoint=checkpoint,
-10        checkpoint_upload_mode=ray.train.CheckpointUploadMode.ASYNC,
-11        validate_fn=validate_fn,
-12        validate_config={&quot;dataset&quot;: ...},
-13    )</code></pre>
-<h3>LinkJaxTrainer on TPU</h3>
-<p>Ray Train now offers a <strong>JaxTrainer</strong> API, which enables seamless scaling of distributed <strong>JAX</strong> training to <strong>TPUs.</strong></p>
-<p>Distributed JAX has historically required users to run in a multi-controller configuration, spawning parallel processes across each device. However, this style of execution can be hard to recover from failures and can be hard to develop against iteratively.</p>
-<p>With this new API, users can now scale JAX workloads natively on TPUs with the same single-controller orchestration and fault tolerance as other commonly used APIs like Ray Train’s TorchTrainer and TensorFlowTrainer. Read more about <a href="https://docs.ray.io/en/master/train/getting-started-jax.html">JAX</a> on Ray Train in the documentation.</p>
-<pre><code>1from ray.train.v2.jax import JaxTrainer
-2from ray.train import ScalingConfig
-3
-4def train_func():
-5    # Your JAX training code here.
-6
-7scaling_config = ScalingConfig(num_workers=4, use_tpu=True, topology=&quot;4x4&quot;, accelerator_type=&quot;TPU-V6E&quot;)
-8trainer = JaxTrainer(train_func, scaling_config=scaling_config)
-9result = trainer.fit()</code></pre>
-<h3>LinkLocal Mode for streamlined debugging</h3>
-<p>Ray Train v2 now offers a “local” mode of execution. In <code>local mode</code>, instead of the default execution strategy of running training code across multiple Ray actors in parallel, local mode executes your training function directly in the current process, without needing to change your code. This provides a simplified debugging environment where you can iterate quickly on your training logic.</p>
-<p>Local mode supports two execution modes:</p>
-<ul><li>Single-process mode: Runs your training function in a single process, ideal for rapid iteration and debugging.</li><li>Multi-process mode with torchrun: Launches multiple processes for multi-GPU training, useful for debugging distributed training logic with familiar tools.</li></ul>
-<p>Read more about <a href="https://docs.ray.io/en/master/train/user-guides/local_mode.html">local mode on the Ray Train documentation</a>.</p>
-<h2>LinkLooking Ahead</h2>
-<p>Ray Train V2 lays the groundwork for the next generation of distributed training — one that’s <strong>more modular, performant, and developer-friendly</strong>. Upcoming releases will extend this foundation with enhanced fault tolerance, deeper framework integrations, and unified experiment management across Train and Tune.</p>
-<h4>Table of contents</h4>
-<ul><li><a href="https://www.anyscale.com/blog/ray-train-v2-unified-distributed-training-on-ray#asynchronous-checkpointing">Asynchronous Checkpointing</a></li><li><a href="https://www.anyscale.com/blog/ray-train-v2-unified-distributed-training-on-ray#asynchronous-validation">Asynchronous Validation</a></li><li><a href="https://www.anyscale.com/blog/ray-train-v2-unified-distributed-training-on-ray#jaxtrainer-on-tpu">JaxTrainer on TPU</a></li><li><a href="https://www.anyscale.com/blog/ray-train-v2-unified-distributed-training-on-ray#local-mode-for-streamlined-debugging">Local Mode for streamlined debugging</a></li><li><a href="https://www.anyscale.com/blog/ray-train-v2-unified-distributed-training-on-ray#looking-ahead">Looking Ahead</a></li></ul>
-<h4>Sharing</h4>
-<h4>Tags</h4>
-<h4>Sign up for product updates</h4>
-<h4>Recommended content</h4>
-<p><img src="https://images.ctfassets.net/xjan103pcp94/3uRWLXRJv2sisfuH1UpkBg/7ffa981a092ba41c591b03ef933976bf/kuberay-production-best-practices-field.png?w=140" alt="kuberay-production-best-practices-field"></p>
-<h4>KubeRay in production: best practices from the field</h4>
-<p><img src="https://images.ctfassets.net/xjan103pcp94/5odqs3bDXHHrUGye7EReO6/12a5fb11fc7d119b1ce905d420821160/ExternalRayTorchTPUblog.png?w=140" alt="Announcing Ray support for PyTorch on Google TPUs"></p>
-<h4>Announcing Ray support for PyTorch on Google TPUs</h4>
-<p><img src="https://images.ctfassets.net/xjan103pcp94/6rF9ECqCFk5OjE7RftoynJ/e003a1df2ce07a3177dbdd4d1fe76473/Running_Ray_at_scale_on_Kubernetes_with_KubeRay.png?w=140" alt="Running Ray at scale on Kubernetes with KubeRay"></p>
-<h4>Running Ray at scale on Kubernetes with KubeRay</h4>
 <h2>Explore Anyscale today</h2>
 <p>Build, run, and scale any AI workload on Ray with a multi-cloud platform built for production AI.</p>
 <p><a href="https://authkit.anyscale.com/?utm_source=anyscale&amp;utm_content=exploreblock&amp;utm_medium=website&amp;utm_campaign=cta">Start for Free</a><a href="https://www.anyscale.com/book/demo?utm_source=anyscale&amp;utm_content=exploreblock&amp;utm_medium=website&amp;utm_campaign=cta">Talk to an expert</a></p>]]></content:encoded>

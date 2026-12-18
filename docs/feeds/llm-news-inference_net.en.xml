@@ -7,7 +7,310 @@
     <language>en</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-inference_net.en.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Thu, 10 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>AI Code Security Review: Automated Vulnerability Scanning Gu…</title>
+      <link>https://inference.net/guides/ai-code-security-review-and-vulnerability-scanning/</link>
+      <guid isPermaLink="true">https://inference.net/guides/ai-code-security-review-and-vulnerability-scanning/?li=1</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Full title: AI Code Security Review: Automated Vulnerability Scanning Guide</description>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/a8e445f73f72&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/a8e445f73f72&amp;lang=en">English</a></p>
+<p>Static analysis tools catch the easy bugs. Semgrep and CodeQL will flag an unparameterized SQL query or a leaked cloud key in three seconds flat.</p>
+<p>What actually slips into production is almost never a one-line pattern match. It is broken access control where a new API endpoint forgets to check whether the signed-in user belongs to the organization ID in the request. Or a webhook handler that checks a cryptographic signature on the main path and skips it on a fallback branch. Catching those bugs means reading the code diff right next to your authentication middleware and security assumptions.</p>
+<p>And yet most teams who bolt a general AI model onto pull requests turn it off within a month. Either the bot floods every pull request with 14 noisy style nitpicks until engineers ignore it, or a consumer model refuses to review a security regression test because it spots a cross-site scripting payload in the diff.</p>
+<h2>How a two-tier defensive review pipeline works</h2>
+<p>If you want engineers to trust automated security comments, treat the pipeline like a compiler pass rather than a chat assistant. Run static analysis first so you never waste model passes rediscovering basic lint rules. Then split the AI review across two open-access cyber models built specifically for defensive code auditing.</p>
+<p><img src="https://inference.net/assets/ci-defensive-pipeline-D1-l5RW2.png" alt="Flow diagram of a two-tier automated security review pipeline routing pull requests through Semgrep and DeepSeek Flash Cyber, escalating the top 10% high-risk diffs to Kimi K3.1 Pro Cyber for GitHub Code Scanning alerts and patches under Zero Data Retention"></p>
+<p>Two-tier defensive security pipeline. Fast screening catches issues across every pull request, while sensitive changes escalate for deep multi-file auditing.</p>
+<p>Here is what each stage handles in practice:</p>
+<ul><li><strong>Deterministic pre-filter:</strong> Extract only the changed code hunks, surrounding function bodies, and any warnings from Semgrep or CodeQL. Skip lockfiles, documentation, and generated assets completely.</li><li><strong>Shared repository security context:</strong> Put your stable security reference at the top of the system prompt: authentication middleware, tenant isolation rules, role definitions, and known safe patterns. Because that prefix stays identical from one pull request to the next, Inference.net automatically caches it for faster, cheaper repeat reads.</li><li><strong>Fast pull request screening on <a href="https://inference.net/models/deepseek-v4-1-flash-1017-cyber/">DeepSeek Flash Cyber</a>:</strong> Review every code pull request against your security context. Ask it to return strict JSON and report a finding only when it can point to an exact file, line number, and concrete exploit precondition.</li><li><strong>Deep auditing on <a href="https://inference.net/models/kimi-k3-1-pro-cyber/">Kimi K3.1 Pro Cyber</a>:</strong> Escalate only the high-risk slice, such as changes touching authentication, billing, permissions, cryptography, or anything flagged as high severity during screening. Kimi K3.1 Pro Cyber traces data flows across multiple files and drafts minimal patches along with unit tests.</li><li><strong>High-signal reporting:</strong> Upload structured alerts to GitHub Code Scanning using SARIF (Static Analysis Results Interchange Format) so findings track cleanly across commits, and post inline pull request comments only for high-confidence medium, high, or critical issues.</li></ul>
+<h2>Drop-in GitHub Actions review script</h2>
+<p>You do not need a heavy vendor platform to test this on your own repository today. Both DeepSeek Flash Cyber and Kimi K3.1 Pro Cyber have open self-serve access on Inference.net with no waitlist.</p>
+<p>Store your key as <code>INFERENCE_API_KEY</code> in GitHub Secrets and point the client at the global endpoint (<code>https://api.inference.net/v1</code>). Do not send cyber requests to the US-only host (<code>us.api.inference.net</code>), which returns <code>400 region_not_supported</code> on cyber routes.</p>
+<p>python</p>
+<pre><code>import json
+import os
+import subprocess
+from openai import OpenAI
+
+client = OpenAI(
+    base_url=&quot;https://api.inference.net/v1&quot;,
+    api_key=os.environ[&quot;INFERENCE_API_KEY&quot;],
+)
+
+with open(&quot;.security/threat-model-prefix.md&quot;, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:
+    frozen_prefix = f.read()
+
+diff = subprocess.check_output(
+    [&quot;git&quot;, &quot;diff&quot;, &quot;origin/main...HEAD&quot;, &quot;--&quot;, &quot;*.ts&quot;, &quot;*.py&quot;, &quot;*.go&quot;],
+    text=True,
+)
+
+schema = {
+    &quot;name&quot;: &quot;security_findings&quot;,
+    &quot;strict&quot;: True,
+    &quot;schema&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;properties&quot;: {
+            &quot;escalate_to_deep_audit&quot;: {&quot;type&quot;: &quot;boolean&quot;},
+            &quot;findings&quot;: {
+                &quot;type&quot;: &quot;array&quot;,
+                &quot;items&quot;: {
+                    &quot;type&quot;: &quot;object&quot;,
+                    &quot;properties&quot;: {
+                        &quot;file&quot;: {&quot;type&quot;: &quot;string&quot;},
+                        &quot;line&quot;: {&quot;type&quot;: &quot;integer&quot;},
+                        &quot;cwe&quot;: {&quot;type&quot;: &quot;string&quot;},
+                        &quot;severity&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;enum&quot;: [&quot;medium&quot;, &quot;high&quot;, &quot;critical&quot;]},
+                        &quot;precondition&quot;: {&quot;type&quot;: &quot;string&quot;},
+                        &quot;fix&quot;: {&quot;type&quot;: &quot;string&quot;},
+                    },
+                    &quot;required&quot;: [&quot;file&quot;, &quot;line&quot;, &quot;cwe&quot;, &quot;severity&quot;, &quot;precondition&quot;, &quot;fix&quot;],
+                    &quot;additionalProperties&quot;: False,
+                },
+            },
+        },
+        &quot;required&quot;: [&quot;escalate_to_deep_audit&quot;, &quot;findings&quot;],
+        &quot;additionalProperties&quot;: False,
+    },
+}
+
+response = client.chat.completions.create(
+    model=&quot;deepseek-v4.1-flash-1017-cyber&quot;,
+    temperature=0,
+    response_format={&quot;type&quot;: &quot;json_schema&quot;, &quot;json_schema&quot;: schema},
+    messages=[
+        {
+            &quot;role&quot;: &quot;system&quot;,
+            &quot;content&quot;: (
+                &quot;You are a defensive security reviewer auditing an owned codebase. &quot;
+                &quot;Report only verifiable security flaws with a concrete exploit precondition. &quot;
+                &quot;Ignore style nits and theoretical issues without a reachable input path.\n\n&quot;
+                + frozen_prefix
+            ),
+        },
+        {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: f&quot;Audit this pull request diff:\n\n{diff}&quot;},
+    ],
+)
+
+result = json.loads(response.choices[0].message.content)
+print(json.dumps(result, indent=2))</code></pre>
+<p>Two small details in that script do most of the work to prevent alert fatigue. Setting <code>strict: True</code> on the JSON schema forces the model to supply a concrete <code>precondition</code> and a CWE (Common Weakness Enumeration) category for every alert, cutting vague &quot;consider sanitizing input&quot; noise. And keeping <code>frozen_prefix</code> at the top of the system message without dynamic timestamps keeps the prompt cache warm across consecutive runs.</p>
+<h2>Privacy, acceptable use, and rolling out safely</h2>
+<p>Sending private source code to an inference API calls for a clear privacy boundary. New Inference.net accounts start with <a href="https://inference.net/zero-data-retention/">Zero Data Retention</a> enabled by default under SOC 2 Type II controls. Cyber models may undergo automated safety and abuse screening under our acceptable use policy, and screened prompts and responses are deleted after screening and never retained or used for training. Use cyber endpoints strictly on codebases and systems you own or have written authorization to test.</p>
+<p>When rolling this out across an engineering team, run it in shadow mode for two weeks first. Send findings to a private Slack channel or GitHub Code Scanning dashboard without blocking merges, and track how many alerts turn out to be real issues. Once engineers confirm that more than 70% of flagged items are worth fixing, turn on inline pull request comments for <code>high</code> and <code>critical</code> findings only.</p>
+<p>For deeper API usage and multi-turn security workflows, see our <a href="https://inference.net/guides/deepseek-v4-1-flash-cyber-api-guide/">DeepSeek V4.1 Flash Cyber API guide</a>, <a href="https://inference.net/guides/kimi-k3-1-pro-cyber-api-guide/">Kimi K3.1 Pro Cyber API guide</a>, or the full <a href="https://inference.net/solutions/defensive-security-and-code-auditing/">Defensive Security &amp; Code Auditing solution page</a>.</p>
+<h2>Model specs and monthly cost reference</h2>
+<p>If you want to budget a pipeline before turning it on, here are the live December 16, 2026 catalog rates (<code>GET https://api.inference.net/v1/models</code>) and a realistic monthly estimate for a 25-engineer team merging 500 pull requests per month.</p>
+<table><thead><tr><th>Model</th><th>API Identifier</th><th>Best Used For</th><th>Context Window</th><th>Input / Cached / Output ($/1M)</th></tr></thead><tbody><tr><td><a href="https://inference.net/models/deepseek-v4-1-flash-1017-cyber/">DeepSeek Flash Cyber</a></td><td><code>deepseek-v4.1-flash-1017-cyber</code></td><td>Every pull request screening &amp; static analysis triage</td><td>1,040,000</td><td><code>$0.30</code> / <code>$0.007</code> / <code>$1.00</code></td></tr><tr><td><a href="https://inference.net/models/kimi-k3-1-pro-cyber/">Kimi K3.1 Pro Cyber</a></td><td><code>kimi-k3.1-pro-cyber</code></td><td>Deep multi-file tracing &amp; patch generation</td><td>1,048,576</td><td><code>$2.00</code> / <code>$0.20</code> / <code>$10.00</code></td></tr></tbody></table>
+<p>Assume your shared repository security context is 120,000 tokens, each pull request adds 15,000 fresh diff tokens, and fast screening outputs 2,500 tokens of structured JSON:</p>
+<ul><li><strong>Fast screening (500 pull requests on DeepSeek Flash Cyber):</strong> Each pull request works out to about <code>$0.0078</code> with automatic prompt caching (98% off cached reads), or <strong><code>$3.92/month</code></strong> across all 500 pull requests.</li><li><strong>Deep escalation (top 10%, or 50 sensitive pull requests on Kimi K3.1 Pro Cyber):</strong> With 180,000 cached context tokens (90% off cached reads), 25,000 fresh diff tokens, and 4,000 output tokens, each escalated review runs about <code>$0.126</code>, or <strong><code>$6.30/month</code></strong> total.</li></ul>
+<p>Even factoring in cold cache misses on fresh branches that double or triple uncached reads, the full two-tier security gate lands around <code>$18</code> to <code>$35</code> per month. Compare that against the cost of shipping one missed tenant-isolation bug to production.</p>
+<h2>Frequently Asked Questions</h2>
+<h3>Can AI code security review replace static analysis tools like Semgrep or CodeQL?</h3>
+<p>No. Static analysis tools are fast and reliable for syntax-level patterns like hardcoded secrets or unsafe database strings. Cyber models cover the bugs static rules struggle to see: broken object-level authorization, multi-file business logic flaws, and filtering false positives from static scanners.</p>
+<h3>Why do general-purpose models fail on security code audits?</h3>
+<p>General consumer models often refuse when a pull request contains exploit regression tests, raw SQL injection payloads, deserialization fixtures, or security validation code. Cyber-tuned models like DeepSeek Flash Cyber and Kimi K3.1 Pro Cyber analyze defensive security diffs directly without breaking your build pipeline.</p>
+<h3>Which endpoint should automated pipelines call for Inference.net cyber models?</h3>
+<p>Always send cyber model requests to the global endpoint <code>https://api.inference.net/v1</code> (or <code>https://api.inference.net</code> for Anthropic Messages). The US-only host <code>https://us.api.inference.net/v1</code> does not serve cyber models and returns HTTP <code>400 region_not_supported</code>.</p>
+<h3>Is proprietary source code retained or used for training when calling cyber models?</h3>
+<p>New Inference.net accounts have <a href="https://inference.net/zero-data-retention/">Zero Data Retention</a> enabled by default under SOC 2 Type II controls. Cyber models may undergo automated safety and abuse screening under our acceptable use policy, and screened prompts and responses are deleted after screening and never retained or used for training.</p>
+<h3>How much does automated AI pull request security scanning cost per month?</h3>
+<p>On live December 16, 2026 catalog rates, screening 500 pull requests per month on DeepSeek Flash Cyber with prompt caching and escalating the top 10% high-risk diffs to Kimi K3.1 Pro Cyber typically lands between <code>$18</code> and <code>$35</code> per month.</p>
+<p>deepseek-v4.1-flash-1017</p>
+<p>Input $0.07/1MOutput $0.50/1MCached $0.006/1M1M context</p>
+<p>1M context, low-cost coding and high-volume automation</p>
+<pre><code>curl https://api.inference.net/v1/chat/completions \
+  -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+    &quot;model&quot;: &quot;deepseek-v4.1-flash-1017&quot;,
+    &quot;messages&quot;: [
+      { &quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Write a concise TypeScript helper that retries a failed fetch with backoff.&quot; }
+    ]
+  }'</code></pre>
+<h2>Related reading</h2>
+<p>Back to all guides</p>
+<p>GuideDecember 10, 2026</p>
+<p>Hosted Abliterated LLM API: DeepSeek and Kimi Cyber</p>
+<p>Compare hosted DeepSeek and Kimi Cyber API prices, open access vs. reviewed models, and Zero Data Retention. Try the OpenAI SDK.</p>
+<p>GuideDecember 07, 2026</p>
+<p>Run Claude Code with Open-Weight Models: Setup &amp; Cost</p>
+<p>Run Claude Code on Kimi K3.1 Pro, DeepSeek V4.1 Flash, and GLM-5.3 via native /v1/messages. Verified env vars, role routing, and 85% cache math.</p>
+<p>GuideDecember 07, 2026</p>
+<p>Kimi K3.1 Pro Cyber API Guide: AppSec &amp; Security Agents</p>
+<p>Run Kimi K3.1 Pro Cyber (kimi-k3.1-pro-cyber) via OpenAI &amp; Anthropic APIs: $2/$10 per 1M, $0.20 cached, 1M context, open access, vs DeepSeek Cyber.</p>
+<p>GuideDecember 07, 2026</p>
+<p>Zero Data Retention (ZDR) LLM API Guide for Enterprise</p>
+<p>Enterprise buyer guide to Zero Data Retention (ZDR) LLM APIs on Inference.net: verified ZDR-eligible models, prompt caching, US routing, and live pricing.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Claude Code Pricing (2026): Plans, Workflows &amp; Open-Source P…</title>
+      <link>https://inference.net/guides/claude-code-pricing-and-open-source-pass/</link>
+      <guid isPermaLink="true">https://inference.net/guides/claude-code-pricing-and-open-source-pass/?li=1</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Full title: Claude Code Pricing (2026): Plans, Workflows &amp; Open-Source Pass</description>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/0920e2212287&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/0920e2212287&amp;lang=en">English</a></p>
+<p>Most developers hit the same snag two weeks after adopting Claude Code. The terminal loop feels quick and genuinely helpful. Then a 5-hour rolling cap trips at 2:30 PM in the middle of a refactor, or a direct API key racks up a surprising bill during an afternoon of multi-file edits.</p>
+<p>Claude Code itself is free to install. What actually shapes both the speed of your workflow and your monthly bill is which models handle each part of a session. Because Inference.net implements the Anthropic Messages protocol natively at <code>https://api.inference.net/v1/messages</code>, including streaming, tool calling, prompt caching, and extended reasoning, you can plug open-weight models straight into Claude Code without giving up the terminal experience you already like.</p>
+<h2>Matching each coding role to the right model</h2>
+<p>Claude Code already separates your work into three internal roles: a heavy planner for architecture and tough debugging, a daily driver for standard code edits, and a fast helper for background subagents, repository search, and log summaries. Most people leave every single slot pointed at one expensive proprietary model.</p>
+<p>That single-model setup slows down simple tasks and burns through your allowance on routine file searches. Splitting those slots across models that excel at each job works noticeably better:</p>
+<ul><li><strong>Fast search and background loops (DeepSeek V4.1 Flash):</strong> Built for speed. Assign it to repository grep loops, test-output summaries, and quick boilerplate edits so subagents return answers right away instead of eating into your heavy-reasoning budget.</li><li><strong>Everyday feature work (GLM-5.3):</strong> Reliable tool calling and clean multi-file edits make it a strong default for day-to-day feature builds, migrations, and refactoring.</li><li><strong>Deep architecture and hard debugging (Kimi K3.1 Pro or Claude Opus 5.5):</strong> Save your heaviest reasoning model for tricky cross-module bugs, design plans, and unfamiliar codebases where getting the first pass right saves hours.</li></ul>
+<p>If a weaker model loops 30 times on a gnarly TypeScript error, you lose time even if the tokens were cheap. Routing by task gives you fast turns on simple steps and real reasoning depth when the code gets messy.</p>
+<h2>Running open-source models natively inside Claude Code</h2>
+<p>On <a href="https://inference.net/subscription/">Inference Pass</a>, every plan includes all 24 hosted open-weight and frontier models (DeepSeek, GLM, Kimi, Claude, GPT, Gemini, and Grok) under one recurring subscription. Wiring a split-role Claude Code setup takes three commands with the Inference command-line tool (<code>@inference/cli</code>), which backs up your existing <code>~/.claude/settings.json</code> before changing anything:</p>
+<p>bash</p>
+<pre><code>npm install -g @inference/cli
+inf auth login
+
+inf pass on claude \
+  --model glm-5.3 \
+  --opus moonshotai/kimi-k3.1-pro \
+  --sonnet glm-5.3 \
+  --haiku deepseek-v4.1-flash-1214</code></pre>
+<p>Passing <code>--haiku deepseek-v4.1-flash-1214</code> also binds Claude Code's small-fast and subagent model settings, so background search and context compaction automatically route to DeepSeek V4.1 Flash. Check your remaining allowance anytime with <code>inf pass status</code>, or restore your original configuration cleanly with <code>inf pass off claude</code>. Full options live in the <a href="https://inference.net/docs/cli/">command-line tool docs</a> and <a href="https://inference.net/docs/integrations/claude-code/">Claude Code integration guide</a>.</p>
+<h3>Prefer pay-as-you-go with zero monthly commitment?</h3>
+<p>You do not need a subscription if you only open Claude Code a few hours a week or want metered keys for automated pipelines. Create a project key in <a href="https://inference.net/dashboard/api-keys/">API keys</a> (new accounts receive <code>$5</code> in welcome credit on their first eligible payment) and point Claude Code at Inference.net with standard environment variables:</p>
+<p>bash</p>
+<pre><code>export INFERENCE_API_KEY=&quot;inf_sk_...&quot;
+export ANTHROPIC_BASE_URL=&quot;https://api.inference.net&quot;
+export ANTHROPIC_AUTH_TOKEN=&quot;$INFERENCE_API_KEY&quot;
+export ANTHROPIC_MODEL='glm-5.3[1m]'
+export ANTHROPIC_DEFAULT_OPUS_MODEL='moonshotai/kimi-k3.1-pro[1m]'
+export ANTHROPIC_DEFAULT_SONNET_MODEL='glm-5.3[1m]'
+export ANTHROPIC_DEFAULT_HAIKU_MODEL='deepseek-v4.1-flash-1214[1m]'
+export CLAUDE_CODE_SUBAGENT_MODEL='deepseek-v4.1-flash-1214[1m]'
+claude</code></pre>
+<p>Two small details trip almost everyone up the first time. Leave <code>/v1</code> off <code>ANTHROPIC_BASE_URL</code>, because Claude Code appends <code>/v1/messages</code> automatically (adding <code>/v1</code> causes a <code>404</code> error). And keep single quotes around <code>[1m]</code> so your shell does not treat the brackets as a filename pattern. Inference.net strips the <code>[1m]</code> suffix on the server while enabling the full context window inside Claude Code.</p>
+<h2>Picking the right billing style for how you work</h2>
+<p>When engineers compare Anthropic consumer plans, pay-per-token API keys, and Inference Pass, the right fit comes down to daily habits:</p>
+<ul><li><strong>Pay-as-you-go API</strong> fits spiky schedules, automated build scripts, and developers who code almost exclusively on DeepSeek V4.1 Flash. You pay nothing during quiet weeks. See our <a href="https://inference.net/guides/open-source-model-subscription-vs-pay-per-token-api/">subscription vs. pay-per-token guide</a> for full crossover curves.</li><li><strong>Inference Pass Starter</strong> fits solo developers coding daily across Claude Code, OpenCode, or Codex who want predictable billing while mixing GLM-5.3, Kimi K3.1 Pro, and occasional Claude turns.</li><li><strong>Inference Pass Pro or Fleet</strong> fits heavy daily agent users who run multiple parallel git worktrees and want weekly allowance resets instead of rationing usage over a full calendar month.</li></ul>
+<p>New Inference.net accounts also start with <a href="https://inference.net/zero-data-retention/">Zero Data Retention</a> enabled by default under SOC 2 Type II controls, which clears a common security hurdle for company repositories. If you are weighing other terminal coding tools alongside Claude Code, read our <a href="https://inference.net/guides/claude-code-alternatives/">Claude Code alternatives guide</a>.</p>
+<h2>Plan details and live cost reference</h2>
+<p>If you want to inspect the exact numbers behind these workflows, here is how a realistic 40-turn coding session compares across models, followed by the Inference Pass tiers and per-token catalog rates as of December 16, 2026.</p>
+<p><img src="https://inference.net/assets/claude-code-cost-matrix-Bv1McSFX.png" alt="Horizontal bar chart comparing cost per 40-turn Claude Code session across DeepSeek V4.1 Flash ($0.03), GLM-5.3 ($0.16), Kimi K3.1 Pro ($0.42), Claude Sonnet 4.6 ($0.93), and Claude Opus 5.5 ($1.15)"></p>
+<p>Estimated cost for a 40-turn coding session (560K input tokens with automatic prompt caching and 36K output tokens) using live December 16, 2026 catalog rates.</p>
+<h3>Inference Pass plans</h3>
+<p>Every tier includes all 24 plan models. Turn estimates assume single-model usage; mixing models draws proportionally from the same period allowance.</p>
+<table><thead><tr><th>Plan</th><th>Monthly Price</th><th>Reset Cycle</th><th>Parallel Streams</th><th>DeepSeek Flash Pace</th><th>GLM-5.3 Pace</th><th>Kimi K3.1 Pro Pace</th></tr></thead><tbody><tr><td><strong>Starter</strong></td><td><code>$20/mo</code></td><td>Monthly</td><td>1 stream</td><td>~12,000 turns/mo</td><td>~2,400 turns/mo</td><td>~1,300 turns/mo</td></tr><tr><td><strong>Pro</strong></td><td><code>$100/mo</code></td><td>Weekly</td><td>2 parallel</td><td>~14,000 turns/wk</td><td>~2,800 turns/wk</td><td>~1,500 turns/wk</td></tr><tr><td><strong>Fleet</strong></td><td><code>$200/mo</code></td><td>Weekly</td><td>4 parallel</td><td>~38,000 turns/wk</td><td>~7,600 turns/wk</td><td>~4,100 turns/wk</td></tr></tbody></table>
+<h3>Live per-token catalog rates</h3>
+<p>In a typical 40-turn refactor, your system prompt and open files repeat on every turn, so coding agents routinely see around an 85% prompt cache hit rate (84,000 fresh input tokens, 476,000 cached reads, and 36,000 output tokens). Rates below come from <code>GET https://api.inference.net/v1/models</code> on December 16, 2026. You can adjust turn counts and cache rates in the <a href="https://inference.net/tools/llm-pricing-calculator/?preset=coding-agent">LLM Pricing Calculator</a>.</p>
+<table><thead><tr><th>Model</th><th>API Identifier</th><th>Context Window</th><th>Input / Cached / Output ($/1M)</th><th>40-Turn Session</th></tr></thead><tbody><tr><td><a href="https://inference.net/models/deepseek-v4-1-flash-1214/">DeepSeek V4.1 Flash</a></td><td><code>deepseek-v4.1-flash-1214</code></td><td>1,040,000</td><td><code>$0.07</code> / <code>$0.007</code> / <code>$0.50</code></td><td><strong><code>$0.0272</code></strong></td></tr><tr><td><a href="https://inference.net/models/glm-5-3/">GLM-5.3</a></td><td><code>glm-5.3</code></td><td>1,048,576</td><td><code>$0.32</code> / <code>$0.064</code> / <code>$2.80</code></td><td><strong><code>$0.1581</code></strong></td></tr><tr><td><a href="https://inference.net/models/kimi-k3-1-pro/">Kimi K3.1 Pro</a></td><td><code>moonshotai/kimi-k3.1-pro</code></td><td>1,048,576</td><td><code>$1.35</code> / <code>$0.135</code> / <code>$6.75</code></td><td><strong><code>$0.4207</code></strong></td></tr><tr><td><a href="https://inference.net/models/">Claude Sonnet 4.6</a></td><td><code>claude-sonnet-4-6</code></td><td>1,000,000</td><td><code>$3.00</code> / <code>$0.30</code> / <code>$15.00</code></td><td><strong><code>$0.9348</code></strong></td></tr><tr><td><a href="https://inference.net/models/">Claude Opus 5.5</a></td><td><code>claude-opus-5-5</code></td><td>1,000,000</td><td><code>$4.00</code> / <code>$0.20</code> / <code>$20.00</code></td><td><strong><code>$1.1512</code></strong></td></tr></tbody></table>
+<p>At 10 sessions a day across 22 working days (220 sessions per month), metered usage lands around <code>$253</code> on Claude Opus 5.5, <code>$35</code> on GLM-5.3, and <code>$6</code> on DeepSeek V4.1 Flash.</p>
+<h2>Frequently Asked Questions</h2>
+<h3>Can I use open-source models inside Claude Code without running a proxy?</h3>
+<p>Yes. Inference.net implements the Anthropic Messages protocol natively at <code>https://api.inference.net/v1/messages</code>. Run <code>inf pass on claude</code> with an Inference Pass plan, or point <code>ANTHROPIC_BASE_URL</code> to <code>https://api.inference.net</code> (without <code>/v1</code>) to use DeepSeek V4.1 Flash, GLM-5.3, and Kimi K3.1 Pro directly.</p>
+<h3>Does Inference Pass include Claude and GPT models alongside open-weight models?</h3>
+<p>Yes. Every Inference Pass tier includes all 24 plan models, covering DeepSeek, GLM, Kimi, Claude, GPT, Gemini, and Grok. You can assign heavy architecture work to Kimi K3.1 Pro or Claude Opus 5.5 while running routine search and test loops on DeepSeek V4.1 Flash.</p>
+<h3>How much does Claude Code cost per month in 2026?</h3>
+<p>You can run Claude Code three ways: on an Anthropic consumer plan (Pro at <code>$20/mo</code> or Max at <code>$100/mo</code> and <code>$200/mo</code>), on pay-per-token API billing, or on <a href="https://inference.net/subscription/">Inference Pass</a> (<code>$20/mo</code> Starter, <code>$100/mo</code> Pro, or <code>$200/mo</code> Fleet) with native access to open-weight and frontier models.</p>
+<h3>How much does a typical 40-turn coding session cost across models?</h3>
+<p>For a 40-turn session with 560,000 input tokens at an 85% cache hit rate and 36,000 output tokens on December 16, 2026 catalog rates, DeepSeek V4.1 Flash comes out to about <code>$0.03</code>, GLM-5.3 to <code>$0.16</code>, Kimi K3.1 Pro to <code>$0.42</code>, Claude Sonnet 4.6 to <code>$0.93</code>, and Claude Opus 5.5 to <code>$1.15</code>.</p>
+<h3>When is pay-as-you-go cheaper than a $20/mo subscription?</h3>
+<p>If you code exclusively on DeepSeek V4.1 Flash, you would need roughly 735 full 40-turn sessions in a month to spend <code>$20</code> on pay-per-token billing. A monthly Pass starts making sense once you mix GLM-5.3, Kimi K3.1 Pro, or frontier models into daily development.</p>
+<p>deepseek-v4.1-flash-1017</p>
+<p>Input $0.07/1MOutput $0.50/1MCached $0.006/1M1M context</p>
+<p>1M context, low-cost coding and high-volume automation</p>
+<pre><code>curl https://api.inference.net/v1/chat/completions \
+  -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+    &quot;model&quot;: &quot;deepseek-v4.1-flash-1017&quot;,
+    &quot;messages&quot;: [
+      { &quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Write a concise TypeScript helper that retries a failed fetch with backoff.&quot; }
+    ]
+  }'</code></pre>
+<h2>Related reading</h2>
+<p>Back to all guides</p>
+<p>GuideDecember 16, 2026</p>
+<p>Open-Source Model Subscription vs. Pay-Per-Token API (2026)</p>
+<p>Compare flat-rate Inference Pass coding plans against pay-per-token APIs across real workflows, parallel agents, and break-even costs for open models.</p>
+<p>GuideDecember 07, 2026</p>
+<p>Run Claude Code with Open-Weight Models: Setup &amp; Cost</p>
+<p>Run Claude Code on Kimi K3.1 Pro, DeepSeek V4.1 Flash, and GLM-5.3 via native /v1/messages. Verified env vars, role routing, and 85% cache math.</p>
+<p>GuideDecember 05, 2026</p>
+<p>Claude Code Alternatives (2026): Harnesses &amp; Open Models</p>
+<p>Compare Claude Code alternatives (Cursor, Cline, OpenCode, Codex) or run Claude Code on DeepSeek ($0.08/1M) and GLM-5.3 via /v1/messages.</p>
+<p>GuideDecember 07, 2026</p>
+<p>Anthropic Messages API for Open Models: Setup &amp; Pricing</p>
+<p>Call Kimi K3.1 Pro, Kimi K3.1 Pro Cyber, DeepSeek V4.1 Flash, and GLM-5.3 over native Anthropic /v1/messages with Claude Code, SDKs, and prompt caching.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Open-Source Model Subscription vs. Pay-Per-Token API (2026)</title>
+      <link>https://inference.net/guides/open-source-model-subscription-vs-pay-per-token-api/</link>
+      <guid isPermaLink="true">https://inference.net/guides/open-source-model-subscription-vs-pay-per-token-api/?li=1</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/db643f65d0e0&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/db643f65d0e0&amp;lang=en">English</a></p>
+<p>Every few months a team asks whether a flat-rate model subscription actually beats paying per token. Most comparisons dodge the question with a vague &quot;it depends.&quot; That does not help much when you are deciding how to set up your terminal agents for the next quarter.</p>
+<p>In practice, subscriptions and metered APIs are built for very different daily workflows. Once you look at how you actually code across a normal week, the right choice becomes obvious fast.</p>
+<h2>Why mixed-model coding workflows favor Inference Pass</h2>
+<p>Almost nobody sticks to a single model all month anymore. During a regular afternoon of feature work, you want DeepSeek V4.1 Flash to search a repository and run quick test loops, GLM-5.3 to write everyday features and refactors, and Kimi K3.1 Pro or Claude Opus 5.5 when an architectural bug demands serious reasoning.</p>
+<p><a href="https://inference.net/subscription/">Inference Pass</a> is built around that mixed workflow. Instead of paying for three separate vendor subscriptions or watching a meter tick up every time you open a large file, every Pass tier gives you all 24 hosted open-weight and frontier models under one flat plan.</p>
+<p>And the practical differences go beyond predictable billing:</p>
+<ul><li><strong>One setup across all your coding tools.</strong> A single command wires up Claude Code, OpenCode, Codex, Pi, Grok, and Claude Desktop at once, backing up your existing settings before making changes.</li><li><strong>Weekly allowance resets on Pro and Fleet.</strong> On a monthly reset, one intense launch week can drain most of your allowance and leave you rationing turns for three weeks. Pro and Fleet refill every seven days, and optional prepaid overage lets you keep shipping through a deadline spike without a hard lockout.</li><li><strong>Parallel agent streams.</strong> If you run multiple git worktrees or background agents side by side, Pro gives you 2 parallel full-speed streams and Fleet gives you 4, so agents do not wait in line behind each other.</li></ul>
+<p>If you code every day and routinely switch between GLM-5.3, Kimi K3.1 Pro, and frontier models, a flat subscription usually pays for itself well before the month ends.</p>
+<h2>When pay-per-token billing is the better fit</h2>
+<p>Subscriptions are designed for interactive, human-paced coding. Metered pay-per-token API keys win clearly in four situations:</p>
+<ul><li><strong>Automated pipelines and production backends.</strong> GitHub Actions, background scripts, and customer-facing apps need elastic capacity rather than per-seat interactive plans. Metered API keys charge live catalog rates with zero markup.</li><li><strong>Light or occasional coding.</strong> If you only spin up a coding agent a couple of afternoons a week, paying nothing during quiet weeks beats carrying a recurring monthly fee.</li><li><strong>Pure DeepSeek V4.1 Flash workflows.</strong> DeepSeek V4.1 Flash is already inexpensive enough on metered billing that a solo developer running routine scripts rarely spends more than a few dollars a month.</li><li><strong>High burst concurrency.</strong> Paid pay-per-token accounts scale up to 1,000 requests per minute on open-access routes instead of operating inside interactive stream counts.</li></ul>
+<p>You do not have to standardize your entire company on just one option. Many teams put engineers on <a href="https://inference.net/subscription/">Inference Pass</a> for interactive terminals while keeping separate pay-per-token project keys for automated tests and production services under the same Inference.net account.</p>
+<h2>Checking your own usage and getting started</h2>
+<p>Guessing how many sessions you run is the easiest way to pick the wrong tier. Check two quick signals first.</p>
+<p>If you already call Inference.net with API keys, open <a href="https://inference.net/dashboard/usage/">Usage</a> to see your trailing 30-day model mix and cached-read share. If you are planning a brand-new setup, plug your typical turn count into the <a href="https://inference.net/tools/llm-pricing-calculator/?preset=coding-agent">LLM Pricing &amp; Prompt-Cache Calculator</a>.</p>
+<p>When a subscription fits your workflow, setup takes under a minute with the <a href="https://inference.net/docs/cli/">Inference command-line tool</a>:</p>
+<p>bash</p>
+<pre><code>npm install -g @inference/cli
+inf auth login
+inf pass on --all
+inf pass status</code></pre>
+<p><code>inf pass on --all</code> detects supported coding tools on your machine, creates reversible backups first, and lets you inspect remaining allowance straight from the terminal.</p>
+<h2>Break-even chart and live pricing reference</h2>
+<p>If you want the exact crossover numbers behind these recommendations, the chart and tables below map a realistic 40-turn coding session (560,000 total input tokens at an 85% prompt cache hit rate plus 36,000 output tokens) against live December 16, 2026 catalog rates from <code>GET https://api.inference.net/v1/models</code>.</p>
+<p><img src="https://inference.net/assets/pass-vs-payg-breakeven-DbfXVWk0.png" alt="Line chart showing monthly pay-as-you-go API spend versus monthly 40-turn coding sessions for Claude Opus 5.5, Kimi K3.1 Pro, GLM-5.3, and DeepSeek V4.1 Flash against Inference Pass Starter, Pro, and Fleet price ceilings"></p>
+<p>Monthly pay-per-token spend versus Inference Pass tiers using live December 16, 2026 catalog rates with automatic prompt caching.</p>
+<h3>Sessions needed to cross Starter ($20/mo) and Pro ($100/mo)</h3>
+<table><thead><tr><th>Model</th><th>API Identifier</th><th>Input / Cached / Output ($/1M)</th><th>40-Turn Session</th><th>Crosses <code>$20/mo</code></th><th>Crosses <code>$100/mo</code></th></tr></thead><tbody><tr><td>DeepSeek V4.1 Flash</td><td><code>deepseek-v4.1-flash-1214</code></td><td><code>$0.07</code> / <code>$0.007</code> / <code>$0.50</code></td><td><code>$0.0272</code></td><td><strong>735 sessions</strong></td><td><strong>3,675 sessions</strong></td></tr><tr><td>GLM-5.3</td><td><code>glm-5.3</code></td><td><code>$0.32</code> / <code>$0.064</code> / <code>$2.80</code></td><td><code>$0.1581</code></td><td><strong>127 sessions</strong></td><td><strong>633 sessions</strong></td></tr><tr><td>Kimi K3.1 Pro</td><td><code>moonshotai/kimi-k3.1-pro</code></td><td><code>$1.35</code> / <code>$0.135</code> / <code>$6.75</code></td><td><code>$0.4207</code></td><td><strong>48 sessions</strong></td><td><strong>238 sessions</strong></td></tr><tr><td>Kimi K3.1 Pro Cyber</td><td><code>kimi-k3.1-pro-cyber</code></td><td><code>$2.00</code> / <code>$0.20</code> / <code>$10.00</code></td><td><code>$0.6232</code></td><td><strong>33 sessions</strong></td><td><strong>161 sessions</strong></td></tr><tr><td>Claude Opus 5.5</td><td><code>claude-opus-5-5</code></td><td><code>$4.00</code> / <code>$0.20</code> / <code>$20.00</code></td><td><code>$1.1512</code></td><td><strong>18 sessions</strong></td><td><strong>87 sessions</strong></td></tr></tbody></table>
+<h3>Inference Pass tier summary</h3>
+<ul><li><strong>Starter (<code>$20/mo</code>, resets monthly, 1 stream):</strong> Up to roughly 12,000 DeepSeek V4.1 Flash turns, 2,400 GLM-5.3 turns, 1,300 Kimi K3.1 Pro turns, 480 Kimi K3.1 Pro Cyber turns, or 250 Claude Opus 5.5 turns per month.</li><li><strong>Pro (<code>$100/mo</code>, resets weekly, 2 parallel streams):</strong> Roughly 5.1x Starter's monthly pace (~14,000 Flash turns, 2,800 GLM-5.3 turns, or 1,500 Kimi K3.1 Pro turns per week).</li><li><strong>Fleet (<code>$200/mo</code>, resets weekly, 4 parallel streams):</strong> Roughly 13.8x Starter's monthly pace (~38,000 Flash turns, 7,600 GLM-5.3 turns, or 4,100 Kimi K3.1 Pro turns per week).</li></ul>
+<p>An engineer running 60 Kimi K3.1 Pro sessions a month spends <code>$25.24</code> on metered tokens, already above Starter. Running 250 mixed sessions across GLM-5.3, Kimi K3.1 Pro, and Claude Opus 5.5 easily lands between <code>$85</code> and <code>$160</code> on pay-as-you-go. Meanwhile, 100 sessions spent purely on DeepSeek V4.1 Flash totals <code>$2.72</code>.</p>
+<h2>Frequently Asked Questions</h2>
+<h3>Is there a flat-rate subscription for DeepSeek, GLM-5.3, and Kimi coding agents?</h3>
+<p>Yes. <a href="https://inference.net/subscription/">Inference Pass</a> (<code>$20/mo</code> Starter, <code>$100/mo</code> Pro, <code>$200/mo</code> Fleet) covers 24 models including DeepSeek V4.1 Flash, GLM-5.3, Kimi K3.1 Pro, Kimi K3.1 Pro Cyber, Claude, GPT, Gemini, and Grok. One setup connects to Claude Code, OpenCode, Codex, Pi, Grok, and Claude Desktop.</p>
+<h3>What happens if I hit my Inference Pass allowance before reset?</h3>
+<p>Starter resets monthly while Pro and Fleet reset every seven days. You can also turn on pay-as-you-go overage backed by prepaid credits in plan settings so active coding sessions keep moving without a hard lockout.</p>
+<h3>Can I use one Inference.net account for both a Pass subscription and automated API keys?</h3>
+<p>Yes. Inference Pass uses a dedicated plan key managed through the Inference command-line tool for interactive coding agents, while project API keys continue billing per token for production apps, automated pipelines, and batch workloads.</p>
+<h3>When does a monthly subscription beat pay-per-token billing?</h3>
+<p>On live December 16, 2026 rates for 40-turn coding sessions with automatic prompt caching, a <code>$20/mo</code> Starter Pass pays for itself after 18 Claude Opus 5.5 sessions, 48 Kimi K3.1 Pro sessions, or 127 GLM-5.3 sessions. Pure DeepSeek V4.1 Flash usage stays cheaper on pay-as-you-go until roughly 735 sessions per month.</p>
+<h3>Why does prompt caching affect pay-per-token bills so much?</h3>
+<p>Coding agents resend your system prompt and inspected files on every turn. Automatic prompt caching discounts repeated prefixes by 80% to 98% depending on the model, which often cuts metered bills by 3x to 5x compared to uncached list rates.</p>
+<p>deepseek-v4.1-flash-1017</p>
+<p>Input $0.07/1MOutput $0.50/1MCached $0.006/1M1M context</p>
+<p>1M context, low-cost coding and high-volume automation</p>
+<pre><code>curl https://api.inference.net/v1/chat/completions \
+  -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+    &quot;model&quot;: &quot;deepseek-v4.1-flash-1017&quot;,
+    &quot;messages&quot;: [
+      { &quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Write a concise TypeScript helper that retries a failed fetch with backoff.&quot; }
+    ]
+  }'</code></pre>
+<h2>Related reading</h2>
+<p>Back to all guides</p>
+<p>GuideDecember 16, 2026</p>
+<p>Claude Code Pricing (2026): Plans, Workflows &amp; Open-Source Pass</p>
+<p>Run Claude Code with DeepSeek, GLM-5.3, and Kimi natively on Inference Pass or pay-per-token API. Covers model routing, setup, and full cost breakdowns.</p>
+<p>GuideDecember 06, 2026</p>
+<p>Cheapest LLM API in 2026: Verified Per-1M Rates &amp; Cache Math</p>
+<p>Compare the cheapest LLM API models per 1M fresh, cached, and output tokens on Inference.net with 40-turn coding-agent and extraction cost math.</p>
+<p>ArticleFebruary 19, 2026</p>
+<p>Llama vs ChatGPT (2026): Open-Weight Models vs GPT-5 &amp; GPT-6</p>
+<p>Compare open-weight models (Llama 4, DeepSeek V4.1, GLM-5.3, Kimi K3.1) against GPT-5 and GPT-6 on benchmarks, live API pricing, and privacy.</p>
+<p>ArticleJune 17, 2025</p>
+<p>Best AI APIs for Developers (2026): Live Pricing &amp; Model Guide</p>
+<p>Compare the best AI APIs in 2026 across serverless LLMs, coding agents, speech, vision, and extraction with verified per-1M token pricing and code.</p>]]></content:encoded>
+    </item>
     <item>
       <title>Cline and Roo Code API Setup for DeepSeek and Kimi</title>
       <link>https://inference.net/guides/cline-roo-code-deepseek-kimi-setup/</link>
@@ -4018,7 +4321,7 @@ fast claude on \
 <p>Predictable monthly access for coding agents and high-volume OpenAI-compatible API workloads.</p>]]></content:encoded>
     </item>
     <item>
-      <title>DeepSeek API Pricing (2026): From $0.08/1M</title>
+      <title>DeepSeek API Pricing: Models and Caching</title>
       <link>https://inference.net/guides/deepseek-api-pricing/</link>
       <guid isPermaLink="true">https://inference.net/guides/deepseek-api-pricing/?li=1</guid>
       <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
@@ -6300,1195 +6603,6 @@ print(product.model_dump_json(indent=2))</code></pre>
 <p>ArticleJune 19, 2026</p>
 <p>Price Scraping with AI: Extract Product Prices into JSON</p>
 <p>Build a price scraping pipeline that turns messy e-commerce HTML into typed JSON. Schema design, sale vs list price, currency validation, Turbo vs Small.</p>
-<p>ArticleJune 14, 2026</p>
-<p>AI Web Scraping in Python: HTML to Validated JSON</p>
-<p>Build an AI web scraping pipeline in Python: fetch HTML, clean it with lxml, and extract validated JSON with a Pydantic schema and Schematron.</p>
-<p>Explore serverless models</p>
-<p>Compare open-weight and frontier models, context windows, and per-token pricing.</p>
-<p>Inference Pass plans</p>
-<p>Predictable monthly access for coding agents and high-volume OpenAI-compatible API workloads.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Product Data Extraction: E-Commerce HTML to a Typed Feed</title>
-      <link>https://inference.net/content/product-data-extraction/</link>
-      <guid isPermaLink="true">https://inference.net/content/product-data-extraction/?li=1</guid>
-      <pubDate>Sat, 20 Jun 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/2018f105cef4&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/2018f105cef4&amp;lang=en">English</a></p>
-<h2>What Product Data Extraction Actually Means</h2>
-<p>If you run a catalog, a marketplace, or a data-ingestion pipeline, you have probably already solved the easy half of product data extraction: you can pull the HTML for thousands of product pages. The hard half is everything after that. Every site uses different markup, every template drifts over time, and you need the <em>same</em> product record out of all of them. That is where most pipelines turn into a pile of brittle, per-site selectors that break the week after you ship them.</p>
-<p>Product data extraction is the process of converting an arbitrary e-commerce product page's HTML into a typed, validated product record (name, price, specifications, variants, and more) that conforms to a stable schema and can load straight into a downstream feed. It is not the same thing as fetching the page, and it is not the same thing as publishing schema.org markup for search engines. It is the step where messy markup becomes clean, conforming JSON.</p>
-<p>The distinction matters because it tells you where quality is won or lost. Fetching either succeeds or fails; there is not much subtlety to it. Extraction is the part where field accuracy, schema adherence, and consistency across templates actually live, and it is the part that quietly eats your engineering time. A model built for this task gives you strict, schema-conforming JSON on every page instead of selectors you maintain forever. Schematron is the family of long-context models Inference.net trained specifically to extract clean, typed JSON from messy HTML, and it is what this guide builds on.</p>
-<p>Rendering diagram…</p>
-<p><em>Figure 1: Product Data Extraction Pipeline. Schematron is the extraction layer; fetching, cleaning, validating, and feed formatting are separate, swappable steps you own.</em></p>
-<p>This article walks the whole loop: design a product schema once, clean the HTML, call the model, validate the result, format your feed, and scale it across many sites. If you want the broader framing of turning messy HTML into typed JSON, that is covered in our guide on the <a href="https://inference.net/content/html-to-json-extraction-api/">HTML-to-JSON extraction API</a>.</p>
-<h2>Separate Crawling and Fetching from Extraction</h2>
-<p>The single most useful thing you can do before writing any code is to split your pipeline into layers and keep them independent. A product data extraction pipeline has five distinct jobs:</p>
-<ul><li><strong>Fetch or crawl</strong> the product page with your existing stack (requests, a headless browser, or a fetch API).</li><li><strong>Clean</strong> the HTML to strip scripts, styles, and boilerplate.</li><li><strong>Extract</strong> the fields you care about by sending the cleaned HTML and a schema to the model.</li><li><strong>Validate</strong> the typed result against your schema and business rules.</li><li><strong>Format and store</strong> the record in your downstream feed.</li></ul>
-<p>Schematron owns exactly one of these: extraction. It is not a proxy network, a browser automation layer, or an anti-bot tool, and it does not try to be. Fetching the page is your job, with whatever tooling already works for you. Keeping fetch and extract as separate, swappable layers is the whole point: marketplace pages in 2026 are harder to retrieve than they used to be, and you want to be able to change how you fetch without touching how you structure the result.</p>
-<p>This is also why a product scraping API built around a schema scales better than one built around selectors. The extraction layer does not care which fetcher produced the HTML, so the same extraction logic survives every change to your crawl layer. If you are working in Python, the same fetch-clean-extract loop is laid out step by step in our walkthrough on <a href="https://inference.net/content/ai-web-scraping-python/">AI web scraping in Python</a>.</p>
-<h2>Design the Product Schema</h2>
-<p>The schema is the most important artifact in the whole pipeline, because with Schematron it is the <em>only</em> control surface. The model does not take a system or user prompt with instructions. It reads your schema (field names, types, and descriptions) and returns JSON that conforms to it. Everything you want the model to do has to be expressed in the schema itself.</p>
-<h3>Required vs Optional Fields</h3>
-<p>The first decision is which fields are required and which are optional. A field is required only if it is present on every valid product; if a page can legitimately omit it, make it optional with a sensible default so a missing value does not fail the whole extraction. In practice that means <code>name</code> and <code>price</code> are required, while almost everything else (specs, tags, variants, images, breadcrumbs, currency, availability, identifiers, brand) is optional and defaults to an empty value.</p>
-<table><thead><tr><th>Field</th><th>Required?</th><th>Type</th><th>Notes</th></tr></thead><tbody><tr><td><code>name</code></td><td>Required</td><td>string</td><td>Exact product name</td></tr><tr><td><code>price</code></td><td>Required</td><td>number</td><td>Primary price, not list price</td></tr><tr><td><code>currency</code></td><td>Optional</td><td>string</td><td>ISO code, e.g. USD</td></tr><tr><td><code>availability</code></td><td>Optional</td><td>string</td><td>Stock status</td></tr><tr><td><code>sku</code> / <code>gtin</code></td><td>Optional</td><td>string</td><td>Product identifier</td></tr><tr><td><code>brand</code></td><td>Optional</td><td>string</td><td>Brand or manufacturer</td></tr><tr><td><code>specs</code></td><td>Optional</td><td>object / map</td><td>Nested or string-to-string</td></tr><tr><td><code>variants</code></td><td>Optional</td><td>list of objects</td><td>Size, color, price</td></tr><tr><td><code>tags</code></td><td>Optional</td><td>list of strings</td><td>Labels</td></tr><tr><td><code>images</code></td><td>Optional</td><td>list of strings</td><td>Image URLs</td></tr></tbody></table>
-<p><em>Required fields appear on every valid product; optional fields default to empty so a missing value does not fail the extraction.</em></p>
-<h3>Specs, Variants, Tags, Images, and Breadcrumbs</h3>
-<p>Real product pages carry more than a name and a price, and each of these shapes maps cleanly to a schema construct. Specifications can be a nested typed object when you know the keys in advance (RAM, storage, weight) or a <code>dict[str, str]</code> when they vary product to product. Variants are a list of objects (each with its own size, color, SKU, and price). Tags, image URLs, and breadcrumb trails are all lists of strings.</p>
-<p>Because there is no prompt, field descriptions do the work that instructions would normally do. A <code>description</code> of &quot;the primary price of the product, not a struck-through list price&quot; or &quot;the exact product name as shown in the title or primary heading&quot; tells the model how to resolve the ambiguity that every real page contains. Here is the reusable schema in both Pydantic and Zod:</p>
-<p>python</p>
-<pre><code>from pydantic import BaseModel, Field
-
-class Variant(BaseModel):
-    sku: str | None = Field(default=None, description=&quot;Variant SKU or identifier.&quot;)
-    title: str | None = Field(default=None, description=&quot;Variant name, e.g. size or color.&quot;)
-    price: float | None = Field(default=None, description=&quot;Variant price if it differs from the primary price.&quot;)
-
-class Product(BaseModel):
-    # Required: present on every valid product.
-    name: str = Field(
-        ...,
-        description=&quot;Exact product name as shown in the title or primary heading.&quot;,
-    )
-    price: float = Field(
-        ...,
-        description=&quot;Primary price of the product, not a struck-through list price.&quot;,
-    )
-
-    # Optional: frequently missing, so default to empty values instead of failing.
-    currency: str | None = Field(default=None, description=&quot;ISO currency code, e.g. USD.&quot;)
-    availability: str | None = Field(default=None, description=&quot;Stock status, e.g. in stock or out of stock.&quot;)
-    sku: str | None = Field(default=None, description=&quot;Primary SKU or GTIN if present.&quot;)
-    brand: str | None = Field(default=None, description=&quot;Brand or manufacturer name.&quot;)
-    specs: dict[str, str] = Field(
-        default_factory=dict,
-        description=&quot;Key product specifications as name/value pairs.&quot;,
-    )
-    variants: list[Variant] = Field(
-        default_factory=list,
-        description=&quot;Purchasable variants such as size or color options.&quot;,
-    )
-    tags: list[str] = Field(
-        default_factory=list,
-        description=&quot;Tags or labels assigned to the product.&quot;,
-    )
-    images: list[str] = Field(
-        default_factory=list,
-        description=&quot;Image URLs for the product.&quot;,
-    )
-    breadcrumbs: list[str] = Field(
-        default_factory=list,
-        description=&quot;Category breadcrumb trail from the page.&quot;,
-    )</code></pre>
-<p>typescript</p>
-<pre><code>import { z } from &quot;zod&quot;;
-
-const Variant = z.object({
-  sku: z.string().optional().describe(&quot;Variant SKU or identifier.&quot;),
-  title: z.string().optional().describe(&quot;Variant name, e.g. size or color.&quot;),
-  price: z
-    .number()
-    .optional()
-    .describe(&quot;Variant price if it differs from the primary price.&quot;),
-});
-
-export const Product = z.object({
-  // Required: present on every valid product.
-  name: z
-    .string()
-    .describe(&quot;Exact product name as shown in the title or primary heading.&quot;),
-  price: z
-    .number()
-    .describe(&quot;Primary price of the product, not a struck-through list price.&quot;),
-
-  // Optional: frequently missing, so default to empty values instead of failing.
-  currency: z.string().optional().describe(&quot;ISO currency code, e.g. USD.&quot;),
-  availability: z
-    .string()
-    .optional()
-    .describe(&quot;Stock status, e.g. in stock or out of stock.&quot;),
-  sku: z.string().optional().describe(&quot;Primary SKU or GTIN if present.&quot;),
-  brand: z.string().optional().describe(&quot;Brand or manufacturer name.&quot;),
-  specs: z
-    .record(z.string())
-    .default({})
-    .describe(&quot;Key product specifications as name/value pairs.&quot;),
-  variants: z
-    .array(Variant)
-    .default([])
-    .describe(&quot;Purchasable variants such as size or color options.&quot;),
-  tags: z
-    .array(z.string())
-    .default([])
-    .describe(&quot;Tags or labels assigned to the product.&quot;),
-  images: z
-    .array(z.string())
-    .default([])
-    .describe(&quot;Image URLs for the product.&quot;),
-  breadcrumbs: z
-    .array(z.string())
-    .default([])
-    .describe(&quot;Category breadcrumb trail from the page.&quot;),
-});</code></pre>
-<h2>From Messy HTML to a Typed Record: A Worked Example</h2>
-<p>With a schema in hand, the rest of the pipeline is short. Let's take a deliberately messy product fragment and run it all the way to a validated record. This is the same shape of work whether the page comes from a large marketplace or a small store, because the schema (not a per-site selector) drives the extraction.</p>
-<h3>Clean the HTML First</h3>
-<p>Schematron was trained on HTML that had been pre-cleaned with <code>lxml</code> to strip scripts, styles, and inline JavaScript, so aligning your preprocessing with that improves accuracy and cuts token count. Other tools (Readability, Trafilatura, BeautifulSoup, or even targeted regex) are acceptable; <code>lxml</code> is simply the one that matches training. Err on the side of removing less rather than more, since the model is robust to leftover noise.</p>
-<p>python</p>
-<pre><code>import lxml.html as LH
-from lxml.html.clean import Cleaner
-
-HTML_CLEANER = Cleaner(
-    scripts=True,
-    javascript=True,
-    style=True,
-    inline_style=True,
-    safe_attrs_only=False,
-)
-
-def strip_noise(html: str) -&gt; str:
-    &quot;&quot;&quot;Remove scripts, styles, and JavaScript from HTML using lxml.&quot;&quot;&quot;
-    if not html or not html.strip():
-        return &quot;&quot;
-    try:
-        doc = LH.fromstring(html)
-        cleaned = HTML_CLEANER.clean_html(doc)
-        return LH.tostring(cleaned, encoding=&quot;unicode&quot;)
-    except Exception:
-        return &quot;&quot;</code></pre>
-<p>Here is the kind of input you are dealing with after fetching and a light clean: inconsistent tags, inline styling, and product facts scattered across the markup.</p>
-<p>html</p>
-<pre><code>&lt;nav class=&quot;breadcrumbs&quot;&gt;
-  &lt;a href=&quot;https://store.example.com/&quot;&gt;Home&lt;/a&gt; &amp;raquo; &lt;a href=&quot;https://store.example.com/laptops&quot;&gt;Laptops&lt;/a&gt; &amp;raquo; &lt;span&gt;MacBook Pro M3&lt;/span&gt;
-&lt;/nav&gt;
-&lt;div id=&quot;item&quot; style=&quot;padding:0&quot;&gt;
-  &lt;h2 class=&quot;title&quot;&gt;MacBook Pro M3&lt;/h2&gt;
-  &lt;p&gt;Price: &lt;b&gt;$2,499.99&lt;/b&gt; USD&lt;/p&gt;
-  &lt;span class=&quot;stock&quot;&gt;In stock&lt;/span&gt;
-  &lt;ul info&gt;
-    &lt;li&gt;RAM: 16GB&lt;/li&gt;
-    &lt;li&gt;Storage: 512GB SSD&lt;/li&gt;
-  &lt;/ul&gt;
-  &lt;span class=&quot;tag&quot;&gt;laptop&lt;/span&gt;
-  &lt;span class=&quot;tag&quot;&gt;professional&lt;/span&gt;
-  &lt;span class=&quot;tag&quot;&gt;macbook&lt;/span&gt;
-  &lt;span class=&quot;tag&quot;&gt;apple&lt;/span&gt;
-&lt;/div&gt;</code></pre>
-<h3>Call Schematron with the Schema</h3>
-<p>The call uses the OpenAI-compatible API, so if you already use the OpenAI SDK, you only change the base URL and the model id. Pass the cleaned HTML as the user message and the schema through <code>response_format</code>, keep temperature at zero (the model is trained to perform best there), and you are done. The full reference for this lives in the <a href="https://inference.net/docs/api/models/schematron/">Schematron docs</a>.</p>
-<p>python</p>
-<pre><code>import os
-
-from openai import OpenAI
-
-from product_schema import Product
-from clean_html import strip_noise
-
-# Client setup (OpenAI-compatible)
-client = OpenAI(
-    base_url=&quot;https://api.inference.net/v1&quot;,
-    api_key=os.environ.get(&quot;INFERENCE_API_KEY&quot;),
-)
-
-with open(&quot;messy-product.html&quot;) as f:
-    html = strip_noise(f.read())
-
-resp = client.beta.chat.completions.parse(
-    model=&quot;inference-net/schematron-v2-small&quot;,
-    messages=[
-        {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: html},
-    ],
-    response_format=Product,
-    temperature=0,
-)
-
-print(resp.choices[0].message.parsed.model_dump_json(indent=2))</code></pre>
-<p>The TypeScript path is identical in spirit, using Zod for the schema:</p>
-<p>typescript</p>
-<pre><code>import OpenAI from &quot;openai&quot;;
-import { zodResponseFormat } from &quot;openai/helpers/zod&quot;;
-import { Product } from &quot;./product-schema&quot;;
-
-const openai = new OpenAI({
-  baseURL: &quot;https://api.inference.net/v1&quot;,
-  apiKey: process.env.INFERENCE_API_KEY,
-});
-
-const resp = await openai.chat.completions.parse({
-  model: &quot;inference-net/schematron-v2-small&quot;,
-  messages: [{ role: &quot;user&quot;, content: html }],
-  response_format: zodResponseFormat(Product, &quot;product&quot;),
-  temperature: 0,
-});
-
-console.log(resp.choices[0].message.content);</code></pre>
-<h3>The JSON Output</h3>
-<p>Because the model runs in strict JSON mode, the response conforms to your schema every time. For the fragment above, you get a clean, typed record:</p>
-<p>json</p>
-<pre><code>{
-  &quot;name&quot;: &quot;MacBook Pro M3&quot;,
-  &quot;price&quot;: 2499.99,
-  &quot;currency&quot;: &quot;USD&quot;,
-  &quot;availability&quot;: &quot;In stock&quot;,
-  &quot;specs&quot;: {
-    &quot;RAM&quot;: &quot;16GB&quot;,
-    &quot;Storage&quot;: &quot;512GB SSD&quot;
-  },
-  &quot;tags&quot;: [
-    &quot;laptop&quot;,
-    &quot;professional&quot;,
-    &quot;macbook&quot;,
-    &quot;apple&quot;
-  ],
-  &quot;breadcrumbs&quot;: [
-    &quot;Home&quot;,
-    &quot;Laptops&quot;,
-    &quot;MacBook Pro M3&quot;
-  ]
-}</code></pre>
-<p>That is the core of product data extraction in JSON format: messy HTML in, a record that matches your schema out, with no selector to maintain when the page changes next month.</p>
-<h2>Validate Before You Trust the Record</h2>
-<p>Strict JSON mode guarantees the output matches your schema's shape, but it does not guarantee the values make business sense. A price can parse as a number and still be wrong; a currency can be missing on a page that should have one. Validate on ingest anyway: parse the response with Pydantic (or your validator of choice), handle validation errors explicitly, and add the business-rule checks your feed depends on.</p>
-<p>python</p>
-<pre><code>from pydantic import ValidationError
-
-from product_schema import Product
-
-ALLOWED_CURRENCIES = {&quot;USD&quot;, &quot;EUR&quot;, &quot;GBP&quot;}
-
-def validate_record(raw: dict) -&gt; Product | None:
-    &quot;&quot;&quot;Return a validated Product, or None to route the record to a review queue.&quot;&quot;&quot;
-    try:
-        product = Product.model_validate(raw)
-    except ValidationError as exc:
-        # Shape did not match the schema. Send to a review queue, do not load.
-        print(f&quot;schema validation failed: {exc}&quot;)
-        return None
-
-    # Business rules: shape is valid, but the values still have to make sense.
-    if product.price &lt;= 0:
-        print(&quot;rejected: price must be greater than zero&quot;)
-        return None
-    if product.currency is not None and product.currency not in ALLOWED_CURRENCIES:
-        print(f&quot;rejected: unexpected currency {product.currency}&quot;)
-        return None
-
-    return product</code></pre>
-<p>The pattern is simple, but it is the gate that protects everything downstream. Records that parse cleanly and pass your rules flow into the feed. Records that fail go to a review queue instead of quietly corrupting your catalog, which is exactly the kind of bug you do not want to find three weeks later in production. It is belt-and-suspenders by design, and it costs you almost nothing.</p>
-<h2>Format the Downstream Product Feed</h2>
-<p>Once a record is validated, it is your canonical product object, and you can shape it into whatever the consumer needs. Keep the extracted record canonical and do the feed-specific mapping in a separate step, so a single extraction can serve a catalog import, a marketplace listing format, and a search index document without re-running the model.</p>
-<p>python</p>
-<pre><code>from product_schema import Product
-
-def to_feed_row(product: Product) -&gt; dict:
-    &quot;&quot;&quot;Map a canonical Product into one downstream feed format.
-
-    Keep extraction and mapping separate so one extraction can serve many feeds.
-    &quot;&quot;&quot;
-    return {
-        &quot;title&quot;: product.name,
-        &quot;price&quot;: f&quot;{product.price:.2f}&quot;,
-        &quot;currency&quot;: product.currency or &quot;USD&quot;,
-        &quot;availability&quot;: product.availability or &quot;unknown&quot;,
-        &quot;brand&quot;: product.brand or &quot;&quot;,
-        &quot;attributes&quot;: product.specs,
-        &quot;labels&quot;: product.tags,
-        &quot;image_links&quot;: product.images,
-    }</code></pre>
-<p>Separating extraction from mapping keeps both simple. The extraction layer produces one well-typed record per page, and each downstream feed gets its own thin mapping function. When a feed format changes, you touch the mapper, not the extraction.</p>
-<h2>Scale Extraction Across Many Sites</h2>
-<p>The reason a schema-first approach scales is that it generalizes. The same <code>Product</code> schema runs against HTML from any source, because extraction is driven by the schema rather than by selectors tuned to one site's DOM. Adding a new site to your pipeline usually means adding a fetcher, not a new parser.</p>
-<p>For volume, move to the asynchronous APIs instead of looping synchronous calls. The Batch API accepts up to 50,000 extraction jobs in a single submission, lets you poll status asynchronously, and can send optional webhook updates within a 24-hour window. For smaller bundles, the Group API takes up to 50 requests in one payload and gives you a single callback when the whole group finishes. Both are documented under the <a href="https://inference.net/docs/api/async/batch/">Batch API</a> and <a href="https://inference.net/docs/api/async/group/">Group API</a> pages.</p>
-<p>One thing to watch as you scale is page size. Each request has a long but finite context window, so very large pages should be chunked or trimmed to the relevant region before extraction. If you are weighing whether to build this orchestration yourself or lean on a managed layer, our piece on <a href="https://inference.net/content/data-extraction-sdk/">build vs buy for an extraction pipeline</a> walks through the tradeoffs.</p>
-<h2>What It Costs: Schematron V2 Small vs Turbo</h2>
-<p>Cost on a catalog run is dominated by input tokens, because product pages are large and the JSON you get back is small. That makes the per-token rate the number to optimize, and it is where the two V2 models differ.</p>
-<table><thead><tr><th>Model</th><th>Input ($/1M)</th><th>Output ($/1M)</th><th>Use when</th></tr></thead><tbody><tr><td>V2 Small</td><td>$0.05</td><td>$0.25</td><td>Hardest pages, complex schemas</td></tr><tr><td>V2 Turbo</td><td>$0.03</td><td>$0.15</td><td>High-throughput catalog runs</td></tr></tbody></table>
-<p><em>Pricing from the current model pages. Turbo is roughly 40% cheaper per token on both input and output.</em></p>
-<p>The table above shows the two list prices: V2 Turbo undercuts V2 Small by roughly 40% on both input and output tokens. The rule of thumb is straightforward: reach for Turbo on high-throughput, cost-sensitive catalog runs at scale, and use Small for the hardest pages, the most complex schemas, or the longest documents where extraction quality matters most.</p>
-<p>For a sense of scale, a cleaned product page is usually a few thousand input tokens with a small JSON output, so a run of 1,000 pages lands in the low tens of cents on Turbo. At that price the bottleneck is almost never the extraction model. If high-throughput extraction is your default, Schematron V2 Turbo is the model to start with.</p>
-<h2>How Good Is the Extraction? Schematron V2 Quality Metrics</h2>
-<p>Skeptical data engineers should not take &quot;it returns clean JSON&quot; on faith, so here are the numbers from the Schematron V2 launch. Because the model runs in strict JSON mode with 100% schema adherence, valid JSON is not the interesting question; field quality is.</p>
-<p><img src="https://inference.net/assets/v2-quality-_wJNQ5eI.png" alt="Schematron V2 Extraction Quality"></p>
-<p>Schematron V2 Extraction Quality - LLM-as-judge score (GPT 5.4, 1-5 scale).</p>
-<p>On an LLM-as-judge evaluation (GPT 5.4 as judge, scored 1 to 5), Schematron V2 Small scores 4.060 and V2 Turbo scores 4.039, putting both within a hair of each other and of the previous-generation 8B model at 4.070. On SimpleQA, which measures factual accuracy in web-search-augmented extraction, V2 Small reaches 83.10 and V2 Turbo reaches 79.42, against a GPT-5 Nano no-search baseline of 8.54 that shows how far a general model drifts without grounding. On throughput, the gap reverses in Turbo's favor: on a single H100 with a 10k-input, 500-output workload, Turbo runs 4.14 requests per second to Small's 2.47.</p>
-<p>The takeaway lines up with the cost guidance. Small edges Turbo on quality, Turbo wins decisively on speed, and both are close enough to frontier quality that the choice is about throughput and budget, not about whether the extraction will be good enough. For a deeper look at how these models are evaluated, see our breakdown of <a href="https://inference.net/content/best-llm-for-data-extraction/">how extraction models are benchmarked</a>.</p>
-<h2>When Schematron Is Not the Right Layer</h2>
-<p>A schema-guided extraction model is not the answer to every web data problem, and knowing where it does not fit will save you time.</p>
-<ul><li><strong>Your problem is fetching, not structuring.</strong> If you are fighting rate limits, rendering, or anti-bot defenses, that is a crawler, proxy, or browser-automation problem. Extraction starts after you have the HTML.</li><li><strong>The data is already clean and machine-readable.</strong> If a page exposes well-formed JSON-LD or the site offers a product API, parse it directly. You do not need a model to read structured data that is already structured.</li><li><strong>You have one fixed template that never changes.</strong> For a single, stable page layout, a maintained CSS or XPath selector can be cheaper than any model call.</li><li><strong>Your inputs are scanned PDFs or images.</strong> That is OCR and document-intelligence territory, not HTML extraction.</li></ul>
-<p>Being honest about these boundaries is also what makes the rest of the pipeline trustworthy: use the model where messy, varied HTML is the actual problem, and use simpler tools everywhere else.</p>
-<h2>Frequently Asked Questions</h2>
-<p><strong>What fields should a product schema include?</strong> Make <code>name</code> and <code>price</code> required, and treat the rest (currency, availability, SKU or GTIN, brand, specs, variants, tags, images, breadcrumbs) as optional fields with defaults so a missing value does not fail the extraction.</p>
-<p><strong>How do you handle product variants and specifications?</strong> Model variants as a list of objects, each with its own attributes like size, color, and price, and model specs as a nested object when the keys are known or a string-to-string map when they vary across products. Field descriptions tell the model how to interpret each one.</p>
-<p><strong>Do I send the whole page or just part of it?</strong> You can send long pages thanks to the model's long-context window, but each request still has a finite limit, so chunk or trim very large pages to the relevant region before extraction.</p>
-<p><strong>How much does product data extraction cost with an API?</strong> At list pricing, Schematron V2 Small is $0.05 per million input tokens and $0.25 per million output tokens, and V2 Turbo is $0.03 and $0.15 respectively, so a thousand typical product pages costs in the low tens of cents on Turbo.</p>
-<p><strong>Can I use the same schema across different sites?</strong> Yes. Because extraction is schema-driven rather than selector-driven, one <code>Product</code> schema runs against HTML from any source, which is the whole reason the approach scales across many sites.</p>
-<h2>Conclusion</h2>
-<p>Product data extraction stops being a maintenance treadmill once you treat it as a pipeline of independent layers: design a typed schema once, clean the HTML, send it to a schema-guided model, validate the result, map it into your feed, and scale the whole thing with batch APIs. The schema is the contract that makes every step downstream predictable, and it is what lets one extraction layer serve every site you add.</p>
-<p>If you want to turn a real product page into a typed record, the fastest way to see it work is to run your own schema and a page of messy HTML through the model.</p>
-<h2>Related Reading</h2>
-<ul><li><a href="https://inference.net/content/html-to-json-extraction-api/">HTML-to-JSON Extraction API: Extract Typed Data from Messy Web Pages</a>. The typed-extraction-versus-DOM-converter foundation this guide builds on.</li><li><a href="https://inference.net/content/ai-web-scraping-python/">AI Web Scraping in Python: HTML to Validated JSON</a>. The full fetch, clean, and validate code path in Python.</li><li><a href="https://inference.net/content/best-llm-for-data-extraction/">Best LLM for Data Extraction: Schematron Quality Metrics</a>. How to benchmark extraction quality on your own pages.</li><li><a href="https://inference.net/content/price-scraping/">Price Scraping with AI: Extract Product Prices into JSON</a>. The price-focused slice of this workflow when you only need the number.</li><li><a href="https://inference.net/content/best-web-scraping-api-ecommerce/">Best Web Scraping API for E-Commerce Product Data</a>. How to grade fetch and extraction APIs for product records by cost and quality.</li></ul>
-<h2>Related reading &amp; models</h2>
-<p>Back to all articles</p>
-<p>ArticleJune 14, 2026</p>
-<p>HTML-to-JSON Extraction API: Extract Typed Data from Messy Web Pages</p>
-<p>Turn any web page into typed JSON using a schema-driven extraction API. Python + TypeScript examples, Pydantic/Zod schemas, and a batch pipeline for 10K+ pages.</p>
-<p>ArticleJune 20, 2026</p>
-<p>Best Web Scraping API for E-Commerce Product Data</p>
-<p>The best web scraping API for e-commerce is the one that returns typed, validated product JSON, not just pages. A schema-first rubric, example, and cost math.</p>
-<p>ArticleJune 22, 2026</p>
-<p>Financial Data Extraction Software for Web Pages &amp; Filings</p>
-<p>Turn HTML filings, investor-relations pages, and financial tables into typed, validated JSON with schemas, evidence links, and a cost model.</p>
-<p>ArticleJune 19, 2026</p>
-<p>Price Scraping with AI: Extract Product Prices into JSON</p>
-<p>Build a price scraping pipeline that turns messy e-commerce HTML into typed JSON. Schema design, sale vs list price, currency validation, Turbo vs Small.</p>
-<p>Explore serverless models</p>
-<p>Compare open-weight and frontier models, context windows, and per-token pricing.</p>
-<p>Inference Pass plans</p>
-<p>Predictable monthly access for coding agents and high-volume OpenAI-compatible API workloads.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Competitor Price Scraping: A Schema-First Pipeline</title>
-      <link>https://inference.net/content/competitor-price-scraping/</link>
-      <guid isPermaLink="true">https://inference.net/content/competitor-price-scraping/?li=1</guid>
-      <pubDate>Fri, 19 Jun 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/0142cb1d9f16&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/0142cb1d9f16&amp;lang=en">English</a></p>
-<h2>The Hard Part Is Not Fetching the Page</h2>
-<p>If you have run competitor price monitoring for more than a quarter, you know the failure rarely looks like an outage. It looks like a dashboard that keeps updating with numbers that happen to be wrong. A competitor redesigns a product template, your selector starts grabbing the struck-through list price instead of the live one, and nothing throws an error. The pipeline reports a hundred percent success while it quietly feeds bad data into your repricing logic.</p>
-<p>Competitor price scraping is the practice of collecting product prices from competitor websites on a recurring schedule and turning them into normalized records you can compare against your own catalog. The hard part is rarely fetching a single page once. It is turning thousands of differently built, frequently changing competitor pages into clean, typed records, on a schedule, without silently corrupting the data downstream.</p>
-<p>This guide lays out a schema-first pipeline for that job. You define the price record you want as a typed schema, keep fetching separate from extraction, and use a model that returns strict JSON matching your schema regardless of how the page is laid out. We cover the required schema fields, deduplication and validation, batch extraction with webhooks for recurring runs, an honest cost model at 10k, 100k, and 1M pages, and the accuracy checks that catch silent failures before they reach a pricing decision.</p>
-<h2>Why Competitor Price Pages Break Rule-Based Selectors</h2>
-<p>A CSS or XPath selector encodes an assumption about where a value lives in a specific page's DOM. That assumption is fragile because you do not control the pages. Competitors change layouts on their schedule, not yours, and competitive price scraping at any real breadth means tracking dozens of sites, each with its own templates.</p>
-<p>The breakage modes are predictable once you have seen them a few times:</p>
-<ul><li><strong>JavaScript-rendered prices.</strong> Many retailers inject the price client-side after the initial HTML loads, so a selector run against the raw response finds nothing or finds a placeholder. Extracting the real price often requires a headless browser, and rotating IPs or user agents alone is frequently not enough on large sites.</li><li><strong>List price versus sale price.</strong> A product card shows a struck-through original price and a live price. A selector keyed to the first <code>.price</code> node grabs whichever the new layout puts first, and that is not always the one you want.</li><li><strong>A/B-tested and localized layouts.</strong> The same URL serves different markup to different sessions, and localized pages change currency symbols, decimal separators, and stock wording.</li><li><strong>Variant and bundle markup.</strong> A price sits inside a variant picker or a bundle widget, so the &quot;price on the page&quot; is ambiguous without knowing which variant is selected.</li><li><strong>Anti-bot interstitials.</strong> A challenge page returns a completely different DOM, and a naive selector either fails or, worse, matches something on the interstitial.</li></ul>
-<p>Now multiply that by every competitor you track and every page template each one runs. The selector-maintenance bill never stops growing, and each break is one more chance to ship a silent wrong value instead of a clean error.</p>
-<p>A schema takes the opposite approach. Instead of describing where a value sits in the DOM, you describe what you want: a record with an offer price, a currency, and a stock status. A model that extracts against that schema reads the page's meaning rather than its structure, so a layout change does not break the contract. Here is the kind of messy markup a competitor page actually serves:</p>
-<p>html</p>
-<pre><code>&lt;div class=&quot;product&quot; data-sku=&quot;EXT-4421&quot;&gt;
-  &lt;h1 class=&quot;pdp-title&quot;&gt;Aurora 14&quot; Ultrabook (16GB / 512GB)&lt;/h1&gt;
-
-  &lt;div class=&quot;price-block&quot;&gt;
-    &lt;span class=&quot;was&quot; aria-label=&quot;original price&quot;&gt;&lt;s&gt;$1,299.00&lt;/s&gt;&lt;/span&gt;
-    &lt;span class=&quot;now&quot; data-testid=&quot;price&quot;&gt;$1,099.00&lt;/span&gt;
-    &lt;span class=&quot;ccy&quot;&gt;USD&lt;/span&gt;
-  &lt;/div&gt;
-
-  &lt;p class=&quot;stock in-stock&quot;&gt;In stock - ships in 1-2 days&lt;/p&gt;
-
-  &lt;div class=&quot;variant-picker&quot;&gt;
-    &lt;button class=&quot;variant selected&quot; data-variant=&quot;16-512&quot;&gt;16GB / 512GB&lt;/button&gt;
-    &lt;button class=&quot;variant&quot; data-variant=&quot;32-1tb&quot;&gt;32GB / 1TB (+$240.00)&lt;/button&gt;
-  &lt;/div&gt;
-
-  &lt;script type=&quot;application/ld+json&quot;&gt;
-    {&quot;@type&quot;:&quot;Product&quot;,&quot;offers&quot;:{&quot;price&quot;:&quot;1099.00&quot;,&quot;priceCurrency&quot;:&quot;USD&quot;}}
-  &lt;/script&gt;
-  &lt;style&gt;.price-block .was{color:#999}&lt;/style&gt;
-&lt;/div&gt;</code></pre>
-<p>There is a list price, a current price, a currency, stock text, variant markup, and a script tag, all jumbled together. A selector pipeline needs a rule for each of those quirks. A schema-first pipeline needs one schema.</p>
-<h2>The Pipeline: Fetch, Extract, Validate, Store</h2>
-<p>Before any code, fix the shape of the system. A durable competitor price scraping pipeline has five stages, and the discipline that makes it durable is keeping fetching and extraction in separate stages:</p>
-<ul><li><strong>Fetch or render</strong> each competitor page with your existing crawler and proxy stack.</li><li><strong>Pre-clean</strong> the HTML with <code>lxml</code> to strip scripts, styles, and boilerplate.</li><li><strong>Extract</strong> by sending the cleaned HTML and your response schema to a schema-guided model, which returns strict JSON.</li><li><strong>Validate and deduplicate</strong> the record, then route anything low-confidence to a review queue.</li><li><strong>Store</strong> the validated record in a price-history table that downstream pricing and alerting read from.</li></ul>
-<p>The reason to draw the boundary between stage one and stage three so firmly is that they are different problems with different tools. Fetching is an availability and anti-bot problem solved by proxies and headless browsers. Extraction is a correctness problem solved by a schema. <a href="https://inference.net/docs/api/models/schematron/">Schematron</a> is the extraction layer here; it does not crawl, render JavaScript, solve CAPTCHAs, or rotate proxies. If you are choosing between a crawler and the extraction model, you are asking the wrong question, because you need both in different stages.</p>
-<p>Rendering diagram…</p>
-<p><em>Figure 1: Schema-First Competitor Price-Monitoring Pipeline</em></p>
-<p>The schema is the stable contract that runs through the middle of this diagram. Everything upstream can change vendors, and everything downstream can change consumers, as long as the record shape stays fixed.</p>
-<h2>The Required Price-Monitoring Schema</h2>
-<p>The schema is the most important design decision in the whole pipeline, because it is both the extraction contract and the validation contract. For price monitoring, a record needs seven fields at minimum:</p>
-<ul><li><strong><code>sku</code></strong> — your internal product identifier, so you can match a competitor's listing back to your own catalog.</li><li><strong><code>competitor</code></strong> — the competitor's domain or name, so a record is attributable.</li><li><strong><code>offer_price</code></strong> — the current purchasable price as a number, not a string.</li><li><strong><code>currency</code></strong> — an ISO 4217 code, so $10 and €10 never get compared as if they were equal.</li><li><strong><code>availability</code></strong> — a constrained enum (in stock, out of stock, preorder, unknown) rather than free text.</li><li><strong><code>captured_at</code></strong> — the timestamp of the fetch, which is what turns a pile of records into a price history.</li><li><strong><code>evidence</code></strong> — the exact text the price was read from. This is the field most pipelines skip and the one that makes silent failures auditable.</li></ul>
-<p>The evidence field is the one most teams skip, and it is worth a paragraph on its own. When a reviewer sees a price that moved 40 percent overnight, the fastest way to tell a real promotion from an extraction miss is to read the source text the model pulled the number from. Storing that text costs almost nothing, and it pays for itself the first time it stops you repricing against a number that was never really on the page.</p>
-<p>Because the extraction model has no prompt or instruction channel, every bit of steering you want lives in the schema itself: field types, required flags, and field descriptions. A description like &quot;the current purchasable price, not the struck-through list price&quot; is how you resolve the list-versus-sale ambiguity, and there is nowhere else to put it. Keep temperature at zero for deterministic extraction.</p>
-<h3>Defining the Schema in Python (Pydantic)</h3>
-<p>In Python, a Pydantic model gives you the schema and the validator in one definition:</p>
-<p>python</p>
-<pre><code>from enum import Enum
-
-from pydantic import BaseModel, Field
-
-class Availability(str, Enum):
-    in_stock = &quot;in_stock&quot;
-    out_of_stock = &quot;out_of_stock&quot;
-    preorder = &quot;preorder&quot;
-    unknown = &quot;unknown&quot;
-
-class PriceRecord(BaseModel):
-    sku: str = Field(
-        ...,
-        description=&quot;Your internal product identifier used to match this listing to your catalog.&quot;,
-    )
-    competitor: str = Field(
-        ...,
-        description=&quot;The competitor's domain or brand name.&quot;,
-    )
-    offer_price: float = Field(
-        ...,
-        description=(
-            &quot;The current purchasable price as a number, not the struck-through &quot;
-            &quot;list price. If a variant is selected, use the selected variant's price.&quot;
-        ),
-    )
-    currency: str = Field(
-        ...,
-        description=&quot;ISO 4217 currency code, e.g. USD, EUR, GBP.&quot;,
-    )
-    availability: Availability = Field(
-        ...,
-        description=&quot;Stock status read from the page.&quot;,
-    )
-    captured_at: str = Field(
-        ...,
-        description=&quot;ISO 8601 timestamp of when the page was fetched.&quot;,
-    )
-    evidence: str = Field(
-        ...,
-        description=(
-            &quot;The exact source text the offer price was read from, copied verbatim &quot;
-            &quot;from the page so a reviewer can audit the extraction.&quot;
-        ),
-    )
-    list_price: float | None = Field(
-        default=None,
-        description=&quot;The struck-through original price, if shown.&quot;,
-    )
-    seller: str | None = Field(
-        default=None,
-        description=&quot;The seller or merchant name, if distinct from the competitor.&quot;,
-    )</code></pre>
-<p>The enum on <code>availability</code> and the description on <code>offer_price</code> are not decoration. They are the only mechanism you have to tell the model what &quot;price&quot; means on an ambiguous page.</p>
-<h3>The Same Schema in TypeScript (Zod)</h3>
-<p>If your pipeline runs on TypeScript, Zod expresses the identical contract, and <code>.describe()</code> carries the same field-level guidance:</p>
-<p>typescript</p>
-<pre><code>import { z } from &quot;zod&quot;;
-
-export const PriceRecord = z.object({
-  sku: z
-    .string()
-    .describe(
-      &quot;Your internal product identifier used to match this listing to your catalog.&quot;,
-    ),
-  competitor: z.string().describe(&quot;The competitor's domain or brand name.&quot;),
-  offerPrice: z
-    .number()
-    .describe(
-      &quot;The current purchasable price as a number, not the struck-through list price. If a variant is selected, use the selected variant's price.&quot;,
-    ),
-  currency: z.string().describe(&quot;ISO 4217 currency code, e.g. USD, EUR, GBP.&quot;),
-  availability: z
-    .enum([&quot;in_stock&quot;, &quot;out_of_stock&quot;, &quot;preorder&quot;, &quot;unknown&quot;])
-    .describe(&quot;Stock status read from the page.&quot;),
-  capturedAt: z
-    .string()
-    .describe(&quot;ISO 8601 timestamp of when the page was fetched.&quot;),
-  evidence: z
-    .string()
-    .describe(
-      &quot;The exact source text the offer price was read from, copied verbatim from the page so a reviewer can audit the extraction.&quot;,
-    ),
-  listPrice: z
-    .number()
-    .nullable()
-    .describe(&quot;The struck-through original price, if shown.&quot;),
-  seller: z
-    .string()
-    .nullable()
-    .describe(&quot;The seller or merchant name, if distinct from the competitor.&quot;),
-});</code></pre>
-<p>Whichever language you use, the schema is portable: the same record shape drives extraction, validation, and storage.</p>
-<h2>Fetching Pages Separately From Extracting Fields</h2>
-<p>It is tempting to let one tool fetch and extract in a single call. Resist it. The reasons show up the first time something breaks.</p>
-<p>When fetch and extract are coupled, a proxy outage and a schema bug look identical from the outside: both produce empty or wrong records. Pull them apart and a fetch failure stays a fetch failure, an extraction failure stays an extraction failure, and you can go fix the thing that actually broke.</p>
-<p>Separation also unlocks three concrete wins:</p>
-<ul><li><strong>Cache the raw HTML.</strong> If you store the fetched HTML, you can re-extract with an improved schema without paying to re-fetch. Re-fetching is expensive and rate-limited; re-extraction is cheap.</li><li><strong>Swap the fetch vendor freely.</strong> Your proxy or headless provider can change without touching a line of extraction code, because the extraction stage only ever sees HTML.</li><li><strong>Monitor and bill the two independently.</strong> Fetch cost is dominated by proxy and rendering infrastructure; extraction cost is per-token. Keeping them separate keeps your cost model legible.</li></ul>
-<p>The one preprocessing step worth doing before extraction is cleaning the HTML. Schematron was trained on HTML that had been pre-cleaned with <code>lxml</code> to strip scripts, styles, and inline JavaScript, so aligning your preprocessing with that improves extraction quality and consistency.</p>
-<p>python</p>
-<pre><code>import lxml.html as LH
-from lxml.html.clean import Cleaner
-
-HTML_CLEANER = Cleaner(
-    scripts=True,
-    javascript=True,
-    style=True,
-    inline_style=True,
-    safe_attrs_only=False,
-)
-
-def strip_noise(html: str) -&gt; str:
-    &quot;&quot;&quot;Remove scripts, styles, and JavaScript from HTML using lxml.&quot;&quot;&quot;
-    if not html or not html.strip():
-        return &quot;&quot;
-    try:
-        doc = LH.fromstring(html)
-        cleaned = HTML_CLEANER.clean_html(doc)
-        return LH.tostring(cleaned, encoding=&quot;unicode&quot;)
-    except Exception:
-        return &quot;&quot;</code></pre>
-<p>Other tools such as Readability, Trafilatura, or BeautifulSoup are acceptable; <code>lxml</code> is simply the one that matches training, and you should err on removing less content rather than more. If you want a fuller walkthrough of the fetch-and-clean stage in Python, including how to <a href="https://inference.net/content/ai-web-scraping-python/">clean the HTML first</a> before extraction, that pattern is covered in depth separately. The payoff of cleaning before extraction is that the model receives signal instead of noise, and because the model enforces <a href="https://inference.net/docs/api/structured-outputs/">strict schema adherence</a>, the JSON you get back is always shaped like your schema.</p>
-<h2>Extracting Price Records With Schematron</h2>
-<p>With a clean page and a schema, the extraction itself is a single call against an OpenAI-compatible endpoint. You pass the HTML as the user message and the schema as the response format; there is no prompt to write.</p>
-<p>python</p>
-<pre><code>import os
-from datetime import datetime, timezone
-
-from openai import OpenAI
-
-from lxml_clean import strip_noise
-from price_record_schema import PriceRecord
-
-client = OpenAI(
-    base_url=&quot;https://api.inference.net/v1&quot;,
-    api_key=os.environ.get(&quot;INFERENCE_API_KEY&quot;),
-)
-
-def extract_price(raw_html: str, sku: str, competitor: str) -&gt; PriceRecord:
-    html = strip_noise(raw_html)  # pre-clean before sending to the model
-
-    resp = client.beta.chat.completions.parse(
-        model=&quot;inference-net/schematron-v2-turbo&quot;,
-        messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: html}],
-        response_format=PriceRecord,
-        temperature=0,  # deterministic extraction
-    )
-
-    record = resp.choices[0].message.parsed
-    # The model has no prompt channel for runtime values like the fetch time,
-    # so set captured_at and your own identifiers after extraction.
-    record.captured_at = datetime.now(timezone.utc).isoformat()
-    record.sku = sku
-    record.competitor = competitor
-    return record
-
-if __name__ == &quot;__main__&quot;:
-    with open(&quot;messy-product-html.html&quot;, encoding=&quot;utf-8&quot;) as fh:
-        page = fh.read()
-    rec = extract_price(page, sku=&quot;EXT-4421&quot;, competitor=&quot;example-competitor.com&quot;)
-    print(rec.model_dump_json(indent=2))</code></pre>
-<p>A few details matter here. The base URL is <code>https://api.inference.net/v1</code>, the model identifier is <code>inference-net/schematron-v2-turbo</code>, and temperature is zero. The schema goes in <code>response_format</code>, and because the model runs in strict JSON mode with full schema adherence, the response is always valid JSON that matches your record shape. That property changes what a validation failure means: it can no longer be malformed JSON, so any failure is a content problem like a missing price or an unexpected currency, which is exactly the class of problem you want your validation to focus on.</p>
-<h3>A Small Example: HTML to a Typed Record</h3>
-<p>Run the messy markup from earlier through the cleaner and then the extraction call, and you get back a record like this:</p>
-<p>json</p>
-<pre><code>{
-  &quot;sku&quot;: &quot;EXT-4421&quot;,
-  &quot;competitor&quot;: &quot;example-competitor.com&quot;,
-  &quot;offer_price&quot;: 1099.0,
-  &quot;currency&quot;: &quot;USD&quot;,
-  &quot;availability&quot;: &quot;in_stock&quot;,
-  &quot;captured_at&quot;: &quot;2026-06-13T14:02:11+00:00&quot;,
-  &quot;evidence&quot;: &quot;$1,099.00 USD&quot;,
-  &quot;list_price&quot;: 1299.0,
-  &quot;seller&quot;: null
-}</code></pre>
-<p>Notice the <code>evidence</code> field carries the exact source string the price came from, the <code>offer_price</code> is the live price rather than the struck-through one (because the schema description said so), and <code>currency</code> is a normalized code. This is a record your pricing logic can consume directly. If you want to try this path yourself before wiring up the full pipeline, you can run a single page through the model from the quickstart.</p>
-<h2>Deduplication and Validation</h2>
-<p>Extraction gives you records. Turning them into a trustworthy price history takes two more steps, and this is where most pipelines either earn or lose the trust of the team that depends on them.</p>
-<p><strong>Deduplicate so the history reflects changes, not fetches.</strong> A recurring sweep re-fetches the same products constantly, and the vast majority of fetches find no change. If you write a row on every fetch, your price-history table becomes mostly noise. Dedup on the tuple of <code>(sku, competitor, offer_price, currency, availability)</code> and persist a new row only when one of those changes, keyed by <code>captured_at</code>. The result is a compact table where every row is an actual price event.</p>
-<p><strong>Validate beyond schema validity.</strong> Strict mode already guarantees the JSON matches your schema, so validation here is about business rules, not syntax. The checks worth running on every record are:</p>
-<ul><li><code>offer_price</code> is greater than zero.</li><li><code>currency</code> is in your allowlist of expected currencies.</li><li><code>availability</code> is one of the enum values.</li><li><code>offer_price</code> falls within a sane band relative to the last known price for that product, so a 10x jump gets flagged rather than stored.</li><li>The evidence text actually contains the extracted price string.</li></ul>
-<p>python</p>
-<pre><code>from price_record_schema import Availability, PriceRecord
-
-ALLOWED_CURRENCIES = {&quot;USD&quot;, &quot;EUR&quot;, &quot;GBP&quot;, &quot;CAD&quot;, &quot;AUD&quot;}
-MAX_PRICE_JUMP = 10.0  # flag a record if price moves more than 10x vs last known
-
-def normalize_price_text(text: str) -&gt; str:
-    return text.replace(&quot;,&quot;, &quot;&quot;).replace(&quot;$&quot;, &quot;&quot;).replace(&quot;€&quot;, &quot;&quot;).replace(&quot;£&quot;, &quot;&quot;)
-
-def is_valid(record: PriceRecord, last_price: float | None) -&gt; tuple[bool, str]:
-    &quot;&quot;&quot;Business-rule validation. Schema validity is already guaranteed by strict mode.&quot;&quot;&quot;
-    if record.offer_price &lt;= 0:
-        return False, &quot;non_positive_price&quot;
-    if record.currency not in ALLOWED_CURRENCIES:
-        return False, &quot;unexpected_currency&quot;
-    if record.availability == Availability.unknown:
-        return False, &quot;unknown_availability&quot;
-    if last_price is not None and last_price &gt; 0:
-        ratio = record.offer_price / last_price
-        if ratio &gt; MAX_PRICE_JUMP or ratio &lt; (1 / MAX_PRICE_JUMP):
-            return False, &quot;price_band&quot;
-    # Evidence-consistency: the extracted price must appear in the source text.
-    price_str = f&quot;{record.offer_price:.2f}&quot;.rstrip(&quot;0&quot;).rstrip(&quot;.&quot;)
-    if price_str not in normalize_price_text(record.evidence):
-        return False, &quot;evidence_mismatch&quot;
-    return True, &quot;ok&quot;
-
-def dedupe_key(record: PriceRecord) -&gt; tuple:
-    return (
-        record.sku,
-        record.competitor,
-        record.offer_price,
-        record.currency,
-        record.availability.value,
-    )
-
-def persist_if_changed(record: PriceRecord, last_key: tuple | None, store) -&gt; bool:
-    &quot;&quot;&quot;Write a new history row only when the dedupe key changes.&quot;&quot;&quot;
-    key = dedupe_key(record)
-    if key == last_key:
-        return False  # no change; do not write a duplicate history row
-    store.append(record)  # keyed by captured_at downstream
-    return True</code></pre>
-<h3>Catching Silent Failures</h3>
-<p>That last check, evidence consistency, is the single most valuable line in the pipeline. A silent failure is a record that is schema-valid and plausible but wrong, and the only thing that distinguishes it from a real price change is whether the number the model returned can be found in the text it claims to have read it from. If the extracted price is not present in the evidence, the record does not get trusted, full stop.</p>
-<p>Validate on ingest even though the model should always return schema-valid JSON. The schema guarantee protects you from malformed output; the business-rule and evidence checks protect you from confidently wrong output, and those are different threats. This validation discipline is the same one that underpins a <a href="https://inference.net/content/automated-data-extraction/">broader extraction architecture</a> for any web data, not just prices.</p>
-<h2>Recurring Monitoring: Batch Extraction and Webhooks</h2>
-<p>A one-off extraction is a synchronous call. A recurring monitoring sweep across tens of thousands of products is an asynchronous job, and that is what the <a href="https://inference.net/docs/api/async/batch/">Batch API</a> is for.</p>
-<p>The pattern is to build a JSONL file with one line per competitor URL, where each line's <code>custom_id</code> is your record key (a SKU-and-competitor pair, say), and each <code>body</code> contains the cleaned HTML and the same response schema you use synchronously. You upload that file, create a batch against <code>https://batch.inference.net/v1</code>, and the job begins immediately. A single batch can include up to 50,000 requests and the input file can be up to 200 MB, with a 24-hour completion window.</p>
-<p>python</p>
-<pre><code>import json
-import os
-
-from openai import OpenAI
-
-from price_record_schema import PriceRecord
-
-client = OpenAI(
-    base_url=&quot;https://batch.inference.net/v1&quot;,  # NOTE: batch host, not api.inference.net
-    api_key=os.environ[&quot;INFERENCE_API_KEY&quot;],
-)
-
-SCHEMA = {
-    &quot;type&quot;: &quot;json_schema&quot;,
-    &quot;json_schema&quot;: {
-        &quot;name&quot;: &quot;price_record&quot;,
-        &quot;strict&quot;: True,
-        &quot;schema&quot;: PriceRecord.model_json_schema(),
-    },
-}
-
-def build_batch_file(pages: dict[str, str], path: str = &quot;batchinput.jsonl&quot;) -&gt; str:
-    &quot;&quot;&quot;pages maps custom_id (your record key) -&gt; cleaned HTML for that competitor page.&quot;&quot;&quot;
-    with open(path, &quot;w&quot;, encoding=&quot;utf-8&quot;) as fh:
-        for custom_id, html in pages.items():
-            line = {
-                &quot;custom_id&quot;: custom_id,  # e.g. &quot;EXT-4421@example-competitor.com&quot;
-                &quot;method&quot;: &quot;POST&quot;,
-                &quot;url&quot;: &quot;/v1/chat/completions&quot;,
-                &quot;body&quot;: {
-                    &quot;model&quot;: &quot;inference-net/schematron-v2-turbo&quot;,
-                    &quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: html}],
-                    &quot;response_format&quot;: SCHEMA,
-                    &quot;temperature&quot;: 0,
-                },
-            }
-            fh.write(json.dumps(line) + &quot;\n&quot;)
-    return path
-
-def submit_sweep(pages: dict[str, str]) -&gt; str:
-    path = build_batch_file(pages)  # up to 50,000 lines; file up to 200 MB
-    batch_input_file = client.files.create(file=open(path, &quot;rb&quot;), purpose=&quot;batch&quot;)
-
-    batch = client.batches.create(
-        input_file_id=batch_input_file.id,
-        endpoint=&quot;/v1/chat/completions&quot;,
-        completion_window=&quot;24h&quot;,
-        metadata={&quot;description&quot;: &quot;nightly competitor price sweep&quot;},
-        # webhook_url is not in the official SDK types; pass via extra_body in Python.
-        extra_body={&quot;webhook_url&quot;: &quot;https://example.com/price-webhook&quot;},
-    )
-    return batch.id
-
-def collect_results(batch_id: str) -&gt; dict[str, dict]:
-    &quot;&quot;&quot;Call this when your webhook reports status == 'completed'.
-
-    The webhook POST body looks like:
-        {&quot;batch_id&quot;: &quot;...&quot;, &quot;status&quot;: &quot;completed&quot;, &quot;metadata&quot;: {...}}
-    Output line order is NOT input order, so map by custom_id.
-    &quot;&quot;&quot;
-    batch = client.batches.retrieve(batch_id)
-    out = client.files.content(batch.output_file_id).text
-    results: dict[str, dict] = {}
-    for line in out.splitlines():
-        row = json.loads(line)
-        record = row[&quot;response&quot;][&quot;body&quot;][&quot;choices&quot;][0][&quot;message&quot;][&quot;content&quot;]
-        results[row[&quot;custom_id&quot;]] = json.loads(record)
-    return results</code></pre>
-<p>Two operational details make this production-grade. First, pass a <code>webhook_url</code> so you get an HTTPS POST with the batch id and status when the run finishes, instead of polling; note that this parameter sits outside the official SDK types, so in TypeScript you cast the params and in Python you pass it via <code>extra_body</code>. A <a href="https://inference.net/docs/api/async/webhooks/">webhook when the batch finishes</a> is what lets you trigger validation and storage automatically. Second, the output line order does not match the input order, so you map results back to products by <code>custom_id</code>, never by position. You are only charged for completed requests; anything that expires lands in the error file for a retry. For smaller recurring runs, the Group API takes up to 50 requests in one payload with a single callback when the whole group is done.</p>
-<h2>A Cost Model for 10k, 100k, and 1M Pages</h2>
-<p>Extraction cost is one of the few parts of this pipeline you can compute exactly, so do it rather than guess. Start with a per-page token budget. A cleaned competitor product page runs around 6,000 input tokens, and a compact price record is around 300 output tokens. With those assumptions, per-page cost is just the token counts times the model's rates.</p>
-<p>At current model-page pricing, Schematron V2 Turbo is $0.03 per million input tokens and $0.15 per million output tokens, which works out to roughly $0.000225 per page. Schematron V2 Small is $0.05 per million input and $0.25 per million output, or about $0.000375 per page. Scale those out:</p>
-<table><thead><tr><th>Pages</th><th>V2 Turbo</th><th>V2 Small</th></tr></thead><tbody><tr><td>10,000</td><td>$2.25</td><td>$3.75</td></tr><tr><td>100,000</td><td>$22.50</td><td>$37.50</td></tr><tr><td>1,000,000</td><td>$225.00</td><td>$375.00</td></tr></tbody></table>
-<p><em>Assumptions: ~6,000 input tokens per cleaned page, ~300 output tokens per record. Extraction only; fetch/proxy cost is separate.</em></p>
-<p><img src="https://inference.net/assets/cost-per-volume-CSaBb2vP.png" alt="Extraction cost by volume, Schematron V2 Turbo vs Small"></p>
-<p>Extraction Cost by Volume - Schematron V2 Turbo vs Small, extraction only</p>
-<p>The headline is that extraction is cheap. Monitoring a million pages costs a few hundred dollars on the extraction line, and your numbers will scale linearly with page size and schema size, which is why showing the formula matters more than the exact figure. The cost that dominates a price-monitoring budget is fetching, not extracting. Record-based fetch APIs that bundle proxy and rendering infrastructure run far higher per unit; Bright Data's Web Scraper API, for instance, is around $1.50 per 1,000 records on pay-as-you-go. That contrast is the whole argument for keeping fetch and extract on separate cost lines, and it is the same calculus behind any decision to <a href="https://inference.net/content/data-extraction-sdk/">build it in-house or call an API</a> for the extraction layer.</p>
-<h3>Schematron V2 Small vs Turbo</h3>
-<p>The two models trade quality against throughput and cost, and a monitoring pipeline can use both.</p>
-<table><thead><tr><th>Dimension</th><th>V2 Small</th><th>V2 Turbo</th></tr></thead><tbody><tr><td>Input price /M</td><td>$0.05</td><td>$0.03</td></tr><tr><td>Output price /M</td><td>$0.25</td><td>$0.15</td></tr><tr><td>Throughput (H100)</td><td>2.47 req/s</td><td>4.14 req/s</td></tr><tr><td>Quality (1-5 judge)</td><td>4.060</td><td>4.039</td></tr><tr><td>Best for</td><td>Hard pages, re-checks</td><td>High-volume sweep</td></tr></tbody></table>
-<p><em>Throughput and quality from the Schematron V2 launch evaluation; pricing from current model pages.</em></p>
-<p>Use Turbo for the high-volume recurring sweep, where throughput and cost dominate. Reserve Small for the hard pages, or as a second-pass re-check on records that failed validation, where the marginal quality is worth the marginal cost. Both far exceed the previous-generation models on extraction quality.</p>
-<h2>Accuracy Checks and Human-Review Thresholds</h2>
-<p>No competitor price scraping pipeline should aim for zero human review; it should aim for a small, high-signal review queue. The way you get there is with thresholds rather than all-or-nothing trust.</p>
-<p>Route a record to human review when any of these is true: a required field is missing, the price moved beyond a configured band relative to the last known value, the currency changed, or the evidence text does not contain the extracted price. Everything else flows straight through. Tuning the band is the lever that controls queue size: too tight and reviewers drown in routine promotions, too loose and a real error slips by. Start conservative and relax it as you build confidence in the validated fields.</p>
-<p>A periodic sampling audit is a cheap insurance policy on top of the thresholds. Re-extract a random sample of pages with V2 Small and compare against what the Turbo sweep produced; systematic disagreement is your early signal of drift on a particular competitor's template.</p>
-<p>The reason you can automate most records rather than reviewing all of them is that the extraction layer is measurably reliable. On the published Schematron V2 quality evaluation, where a GPT-5.4 judge graded extractions on a 1-to-5 scale, V2 Small scored 4.060 and V2 Turbo scored 4.039, with both models outperforming DeepSeek V3.2 and GPT-5.4 Nano. Turbo also processed 4.14 requests per second on a single H100 in the same evaluation, which is what makes the high-volume sweep practical. If you want to evaluate extraction quality on your own pages, the <a href="https://inference.net/content/best-llm-for-data-extraction/">published extraction-quality metrics</a> and how to reproduce them are worth reading before you commit to thresholds.</p>
-<h2>When Schematron Is Not the Right Layer</h2>
-<p>Schema-first extraction is the right tool for turning HTML into typed price records. It is not the right tool for every adjacent problem, and being clear about that is part of designing the pipeline well.</p>
-<p>It is not the right layer when the entire problem is fetching. If you do not have the HTML yet because a site's anti-bot defenses are the blocker, you need a crawler, proxy, and headless-browser layer first; extraction has nothing to work on until that layer succeeds. It is not the right layer when the source is a pure PDF or image with no HTML, which is an OCR and document-intelligence problem. And it is not the right layer when you have no engineers to run a pipeline and what you actually want is a turnkey dashboard with product matching built in, which is what the packaged price scraping tools and price scraping software sell. If a single stable selector already works on a single site that never changes, you do not need a model at all.</p>
-<p>The framing that keeps this honest is that the extraction model complements the fetch layer rather than replacing it. The win is on the correctness axis, turning messy retrieved HTML into records you can trust, and you should reach for it when that is where your bottleneck actually lives.</p>
-<h2>Conclusion</h2>
-<p>A competitor price scraping pipeline that holds up over time looks the same regardless of which sites you track: a stable typed schema with an evidence field, fetching kept separate from extraction, deduplication and validation that catch silent failures before they reach a pricing decision, batch extraction with webhooks for the recurring sweep, and an extraction cost that is a rounding error next to fetch. The schema is the contract that lets everything around it change.</p>
-<p>For a small test, run a single page or a small batch through the model from the quickstart and see the records it produces against your own competitor pages. For ongoing monitoring at scale, where throughput, schema design, and dedicated capacity become the real questions, it is worth talking through the pipeline with someone who builds this.</p>
-<h2>Related Reading</h2>
-<ul><li><a href="https://inference.net/content/html-to-json-extraction-api/">HTML-to-JSON Extraction API</a> — the product-hub explainer on typed extraction versus DOM converters.</li><li><a href="https://inference.net/content/automated-data-extraction/">Automated Data Extraction from Websites</a> — architecture, schema design, and validation in depth.</li><li><a href="https://inference.net/content/firecrawl-alternatives/">Firecrawl Alternatives for Structured Extraction</a> — when the bottleneck is JSON quality, not crawling.</li><li><a href="https://inference.net/content/price-scraping/">Price Scraping with AI: Extract Product Prices into JSON</a> — the single-page price extraction pattern this pipeline scales up.</li><li><a href="https://inference.net/content/product-data-extraction/">Product Data Extraction: E-Commerce HTML to a Typed Feed</a> — extracting the full product record alongside the price.</li></ul>
-<h2>Related reading &amp; models</h2>
-<p>Back to all articles</p>
-<p>ArticleJune 19, 2026</p>
-<p>Price Scraping with AI: Extract Product Prices into JSON</p>
-<p>Build a price scraping pipeline that turns messy e-commerce HTML into typed JSON. Schema design, sale vs list price, currency validation, Turbo vs Small.</p>
-<p>ArticleJune 21, 2026</p>
-<p>Real Estate Data Scraping: Extract Listings, Agents, and Prices into JSON</p>
-<p>Real estate data scraping into typed JSON: define a listing schema, run Schematron on messy HTML, then normalize and validate address, price, and status.</p>
-<p>ArticleJune 18, 2026</p>
-<p>ScrapeGraphAI Alternatives: Schema-First Extraction</p>
-<p>Comparing ScrapeGraphAI's prompt-graph interface with schema-first extraction. Repeatability, validation, cost, and latency for reliable HTML-to-JSON.</p>
-<p>ArticleJune 20, 2026</p>
-<p>Best Web Scraping API for E-Commerce Product Data</p>
-<p>The best web scraping API for e-commerce is the one that returns typed, validated product JSON, not just pages. A schema-first rubric, example, and cost math.</p>
-<p>Explore serverless models</p>
-<p>Compare open-weight and frontier models, context windows, and per-token pricing.</p>
-<p>Inference Pass plans</p>
-<p>Predictable monthly access for coding agents and high-volume OpenAI-compatible API workloads.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Price Scraping with AI: Extract Product Prices into JSON</title>
-      <link>https://inference.net/content/price-scraping/</link>
-      <guid isPermaLink="true">https://inference.net/content/price-scraping/?li=1</guid>
-      <pubDate>Fri, 19 Jun 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/f5940bc66b1a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/f5940bc66b1a&amp;lang=en">English</a></p>
-<h2>What a Price Scraping Pipeline Actually Needs</h2>
-<p>A price scraper that returns the string <code>$1,299.99</code> has not finished the job. Price scraping is the practice of turning e-commerce HTML into typed price records: not a single number, but a structured offer with an amount, a currency, a list price, a sale price, an availability state, the variant it applies to, and the seller behind it. The number is the easy part. The record is what your pipeline can validate, deduplicate, and store.</p>
-<p>That distinction is where most price scraping projects quietly fall apart. The same product page can show three different prices at once: a crossed-out list price, a sale price, and a &quot;from $X&quot; range for variants. Prices arrive as locale-formatted strings (<code>1.299,00</code> in one market, <code>1,299.00</code> in another) wrapped in currency symbols, and the markup that holds them changes whenever the site ships a redesign. A CSS selector that works on Monday returns <code>None</code> on Friday.</p>
-<p>This article is for engineers building price-monitoring, catalog, and marketplace pipelines who already have a way to fetch pages and need reliable typed JSON out of the HTML those crawlers return. We will design a real price schema, run schema-guided extraction on raw HTML, validate the price and currency fields properly, and choose between Schematron V2 Turbo and Small with side-by-side outputs.</p>
-<p>Before any of that, it helps to be precise about what a usable price record contains:</p>
-<table><thead><tr><th>Field</th><th>Type</th><th>Why it matters</th></tr></thead><tbody><tr><td><code>sale_price</code></td><td>number</td><td>The current price the buyer pays</td></tr><tr><td><code>list_price</code></td><td>number</td><td>Original price; needed to compute discount</td></tr><tr><td><code>currency</code></td><td>ISO 4217</td><td>Disambiguates amounts across markets</td></tr><tr><td><code>availability</code></td><td>enum</td><td>Out-of-stock pages must not yield a number</td></tr><tr><td><code>variants</code></td><td>list</td><td>Per-SKU price and stock on multi-variant pages</td></tr><tr><td><code>seller</code></td><td>string</td><td>Same product, different sellers and prices</td></tr><tr><td><code>coupons</code></td><td>list</td><td>Conditional discounts, not part of base price</td></tr><tr><td><code>evidence</code></td><td>string</td><td>Source text the price was read from</td></tr></tbody></table>
-<p><em>Fields map onto the schema.org <code>Offer</code> vocabulary (<code>price</code>, <code>priceCurrency</code>, <code>availability</code>).</em></p>
-<p>Most of these fields map almost one-to-one onto the <a href="https://schema.org/Offer">schema.org <code>Offer</code></a> vocabulary that many e-commerce sites already embed as JSON-LD: <code>price</code>, <code>priceCurrency</code>, <code>availability</code>, <code>priceValidUntil</code>. When that JSON-LD is present and stable, it is the cleanest signal on the page. When it is missing, partial, or wrong, you are back to reading the rendered HTML, and the stability hierarchy of on-page signals runs from JSON-LD down through meta tags and <code>data-*</code> attributes to brittle CSS selectors over visible text. A schema-guided model reads all of those at once, which is the whole reason it holds up where selectors break.</p>
-<h2>Fetch and Extract Are Two Different Jobs</h2>
-<p>Price scraping bundles two jobs that are easy to conflate. The first is <strong>fetch</strong>: getting the HTML at all, which means rendering JavaScript, rotating proxies, handling rate limits, and getting past anti-bot defenses. The second is <strong>extract</strong>: turning that HTML into a typed record. Most price scraping tools are built around the fetch problem and treat extraction as an afterthought, which is exactly why their extraction breaks first.</p>
-<p>Keeping the two separate is the single most useful architectural decision in a price pipeline. The fetch layer is your existing crawler or proxy stack. The extraction layer is where <a href="https://inference.net/docs/api/models/schematron/">schema-guided extraction with Schematron</a> lives: a family of long-context models trained to take messy HTML plus a schema and return conforming JSON. Schematron does not fetch pages, render JavaScript, rotate proxies, or solve CAPTCHAs. It runs after retrieval, on the HTML you already have.</p>
-<p>If you do not yet have the fetch side solved, that is its own topic; <a href="https://inference.net/content/ai-web-scraping-python/">fetching and cleaning page HTML</a> in Python covers it end to end, and choosing a crawler is a separate decision from choosing an extractor. For the rest of this guide, assume a product page's raw HTML has already landed in a string variable, and focus on everything downstream of that.</p>
-<p>The full pipeline, with the seam between fetch and extract drawn explicitly:</p>
-<p>Rendering diagram…</p>
-<p><em>Figure 1: Fetch is your existing stack; Schematron is the extraction layer that runs on the HTML you already have. Records that fail validation route to a review queue instead of the store.</em></p>
-<h2>A Schema for Product Price Extraction</h2>
-<p>The schema is the contract. With Schematron there is no system prompt and no user instruction; the model uses only the schema you pass and the descriptions on its fields to decide what to extract. That constraint works in your favor. There is no prompt to drift and no instruction that quietly means one thing on a clean page and something else on a messy one. Everything the model needs lives in one typed object, so the whole behavior of the extractor sits in code you can review and version.</p>
-<p>Here is a <code>ProductOffer</code> model in Pydantic. Notice that every ambiguous field carries a description, because the description is the only place to disambiguate which of several displayed prices is the sale price.</p>
-<p>python</p>
-<pre><code>from enum import Enum
-from typing import Optional
-
-from pydantic import BaseModel, Field
-
-class Availability(str, Enum):
-    in_stock = &quot;in_stock&quot;
-    out_of_stock = &quot;out_of_stock&quot;
-    preorder = &quot;preorder&quot;
-    backorder = &quot;backorder&quot;
-    discontinued = &quot;discontinued&quot;
-    unknown = &quot;unknown&quot;
-
-class Coupon(BaseModel):
-    code: Optional[str] = Field(
-        default=None, description=&quot;Coupon or promo code, e.g. 'SPRING15'.&quot;
-    )
-    description: str = Field(
-        ..., description=&quot;What the coupon does, e.g. 'Save 15% at checkout'.&quot;
-    )
-    value: Optional[str] = Field(
-        default=None,
-        description=&quot;The discount the coupon applies, as shown, e.g. '15%' or '$10'.&quot;,
-    )
-
-class Bundle(BaseModel):
-    is_bundle: bool = Field(
-        ..., description=&quot;True if this listing sells multiple products together.&quot;
-    )
-    components: list[str] = Field(
-        default_factory=list,
-        description=&quot;Names of the products included in the bundle.&quot;,
-    )
-
-class Variant(BaseModel):
-    sku: Optional[str] = Field(default=None, description=&quot;Variant SKU or id if shown.&quot;)
-    name: str = Field(..., description=&quot;Variant name, e.g. 'Space Gray, 512GB'.&quot;)
-    sale_price: Optional[float] = Field(
-        default=None, description=&quot;Current price for this variant if shown.&quot;
-    )
-    availability: Availability = Field(
-        default=Availability.unknown,
-        description=&quot;Stock state for this specific variant.&quot;,
-    )
-
-class ProductOffer(BaseModel):
-    name: str = Field(
-        ..., description=&quot;Exact product name as shown in the title or primary heading.&quot;
-    )
-    sku: Optional[str] = Field(
-        default=None, description=&quot;Product SKU, MPN, or id if present on the page.&quot;
-    )
-    currency: Optional[str] = Field(
-        default=None,
-        description=&quot;ISO 4217 currency code inferred from the price, e.g. 'USD', 'EUR'.&quot;,
-    )
-    list_price: Optional[float] = Field(
-        default=None,
-        description=(
-            &quot;Original or struck-through price before any discount. &quot;
-            &quot;Null if the page shows only one price.&quot;
-        ),
-    )
-    sale_price: Optional[float] = Field(
-        default=None,
-        description=(
-            &quot;Current price the buyer pays. If only one price is shown, put it here. &quot;
-            &quot;Null if the product has no purchasable price.&quot;
-        ),
-    )
-    availability: Availability = Field(
-        default=Availability.unknown,
-        description=&quot;Whether the product can be purchased right now.&quot;,
-    )
-    seller: Optional[str] = Field(
-        default=None, description=&quot;Seller or merchant name if shown (e.g. marketplace).&quot;
-    )
-    coupons: list[Coupon] = Field(
-        default_factory=list, description=&quot;Any coupons or promo codes offered.&quot;
-    )
-    bundle: Optional[Bundle] = Field(
-        default=None, description=&quot;Bundle details if this listing is a bundle.&quot;
-    )
-    variants: list[Variant] = Field(
-        default_factory=list,
-        description=&quot;Per-variant prices and stock if the page lists variants.&quot;,
-    )
-    evidence: Optional[str] = Field(
-        default=None,
-        description=&quot;Short snippet of source text the price was read from.&quot;,
-    )</code></pre>
-<p>The same schema expressed with Zod, for TypeScript pipelines:</p>
-<p>typescript</p>
-<pre><code>import { z } from &quot;zod&quot;;
-
-const Availability = z.enum([
-  &quot;in_stock&quot;,
-  &quot;out_of_stock&quot;,
-  &quot;preorder&quot;,
-  &quot;backorder&quot;,
-  &quot;discontinued&quot;,
-  &quot;unknown&quot;,
-]);
-
-const Coupon = z.object({
-  code: z.string().nullable().describe(&quot;Coupon or promo code, e.g. 'SPRING15'.&quot;),
-  description: z
-    .string()
-    .describe(&quot;What the coupon does, e.g. 'Save 15% at checkout'.&quot;),
-  value: z
-    .string()
-    .nullable()
-    .describe(&quot;The discount the coupon applies, as shown, e.g. '15%' or '$10'.&quot;),
-});
-
-const Variant = z.object({
-  sku: z.string().nullable().describe(&quot;Variant SKU or id if shown.&quot;),
-  name: z.string().describe(&quot;Variant name, e.g. 'Space Gray, 512GB'.&quot;),
-  salePrice: z
-    .number()
-    .nullable()
-    .describe(&quot;Current price for this variant if shown.&quot;),
-  availability: Availability.describe(&quot;Stock state for this specific variant.&quot;),
-});
-
-export const ProductOffer = z.object({
-  name: z
-    .string()
-    .describe(&quot;Exact product name as shown in the title or primary heading.&quot;),
-  sku: z.string().nullable().describe(&quot;Product SKU, MPN, or id if present.&quot;),
-  currency: z
-    .string()
-    .nullable()
-    .describe(&quot;ISO 4217 currency code inferred from the price, e.g. 'USD', 'EUR'.&quot;),
-  listPrice: z
-    .number()
-    .nullable()
-    .describe(
-      &quot;Original or struck-through price before any discount. Null if one price is shown.&quot;,
-    ),
-  salePrice: z
-    .number()
-    .nullable()
-    .describe(
-      &quot;Current price the buyer pays. If only one price is shown, put it here. Null if no purchasable price.&quot;,
-    ),
-  availability: Availability.describe(
-    &quot;Whether the product can be purchased right now.&quot;,
-  ),
-  seller: z.string().nullable().describe(&quot;Seller or merchant name if shown.&quot;),
-  coupons: z.array(Coupon).describe(&quot;Any coupons or promo codes offered.&quot;),
-  bundle: z
-    .object({
-      isBundle: z
-        .boolean()
-        .describe(&quot;True if this listing sells multiple products together.&quot;),
-      components: z
-        .array(z.string())
-        .describe(&quot;Names of the products included in the bundle.&quot;),
-    })
-    .nullable()
-    .describe(&quot;Bundle details if this listing is a bundle.&quot;),
-  variants: z
-    .array(Variant)
-    .describe(&quot;Per-variant prices and stock if the page lists variants.&quot;),
-  evidence: z
-    .string()
-    .nullable()
-    .describe(&quot;Short snippet of source text the price was read from.&quot;),
-});</code></pre>
-<h3>Sale Price, List Price, Coupons, and Bundles</h3>
-<p>The hard cases all come down to telling the model which number is which. Model <code>list_price</code> and <code>sale_price</code> as separate fields rather than a single <code>price</code>, and let the discount be derived rather than scraped. Describe <code>list_price</code> as the original or struck-through price and <code>sale_price</code> as the current price the buyer pays; that one sentence is what stops the model from swapping them on a page where the sale price appears first visually.</p>
-<p>Coupons and bundles need their own structure. A coupon is rarely a price, it is a conditional modifier (&quot;save 15% with code SPRING&quot;), so model it as a list of <code>{code, description, value}</code> rather than folding it into the price. A bundle (&quot;buy the camera and get the bag&quot;) changes what the offer even refers to, so a <code>bundle</code> sub-object with <code>is_bundle</code> and a list of components keeps a bundled listing from silently overwriting the standalone product's price. Because the model only has the schema to work from, each of these fields earns its keep through its description.</p>
-<h3>Unavailable Products and Variants</h3>
-<p>An out-of-stock page is where naive extractors hallucinate. If <code>price</code> is required and the page shows no purchasable price, a model under pressure to fill the field may invent one. Make <code>price</code> and <code>sale_price</code> optional, and add an <code>availability</code> enum (<code>in_stock</code>, <code>out_of_stock</code>, <code>preorder</code>, <code>backorder</code>, <code>discontinued</code>, <code>unknown</code>) so the correct output for a sold-out product is a record with a null price and <code>availability=&quot;out_of_stock&quot;</code>, not a fabricated number. Modeling absence explicitly is how you keep junk out of the database.</p>
-<p>Variants are the other multiplier. A single page often lists several SKUs (sizes, colors, configurations), each with its own price and stock state. A <code>variants</code> list, where each entry carries its own <code>sku</code>, <code>price</code>, and <code>availability</code>, captures that without collapsing everything into one ambiguous &quot;from&quot; price.</p>
-<h2>Running Extraction on Raw HTML</h2>
-<p>With the schema defined, extraction is three steps: clean the HTML, call the model, and read the typed result.</p>
-<h3>Clean the HTML First (Recommended)</h3>
-<p>Schematron was trained on HTML that had been pre-cleaned with <code>lxml</code>'s <code>Cleaner</code> to strip scripts, styles, and inline JavaScript, so aligning your preprocessing with that improves both quality and cost. Cleaning removes the markup the model does not need, which cuts input tokens, and input tokens are what you pay for most. Other tools (Readability, Trafilatura, BeautifulSoup, or targeted regex) are acceptable; <code>lxml</code> simply matches the training distribution. When in doubt, remove less rather than more.</p>
-<h3>Call Schematron with Your Schema</h3>
-<p>The call uses the OpenAI-compatible Chat Completions API, so if you have an OpenAI client you have most of the integration already. Point the <code>base_url</code> at <code>https://api.inference.net/v1</code>, supply your Inference API key, put the cleaned HTML in the user message, and pass the schema as the response format. Use <code>inference-net/schematron-v2-turbo</code> as the default for price work and keep <code>temperature</code> at <code>0</code>, which is what the model is tuned for.</p>
-<p>The input is the page's raw HTML. A representative product page — a struck-through list price, a sale price, a coupon, a stock badge, and two variants — lands in the user message looking like this:</p>
-<p>html</p>
-<pre><code>&lt;div class=&quot;pdp&quot; data-product-id=&quot;SKU-44821&quot;&gt;
-  &lt;h1 class=&quot;product-title&quot;&gt;Aurora 27&quot; 4K Monitor&lt;/h1&gt;
-  &lt;div class=&quot;seller&quot;&gt;Sold by &lt;span&gt;NorthLight Electronics&lt;/span&gt;&lt;/div&gt;
-  &lt;div class=&quot;price-box&quot;&gt;
-    &lt;span class=&quot;was&quot;&gt;List: &lt;s&gt;$499.99&lt;/s&gt;&lt;/span&gt;
-    &lt;span class=&quot;now&quot;&gt;$399.99&lt;/span&gt;
-    &lt;span class=&quot;ccy&quot;&gt;USD&lt;/span&gt;
-  &lt;/div&gt;
-  &lt;div class=&quot;promo&quot;&gt;Use code &lt;b&gt;SAVE10&lt;/b&gt; for an extra 10% off at checkout&lt;/div&gt;
-  &lt;div class=&quot;stock in&quot;&gt;In stock - ships in 24h&lt;/div&gt;
-  &lt;ul class=&quot;variants&quot;&gt;
-    &lt;li data-sku=&quot;SKU-44821-SLV&quot;&gt;Silver - $399.99 - in stock&lt;/li&gt;
-    &lt;li data-sku=&quot;SKU-44821-BLK&quot;&gt;Black - $409.99 - backordered&lt;/li&gt;
-  &lt;/ul&gt;
-&lt;/div&gt;</code></pre>
-<p>python</p>
-<pre><code>import os
-
-import lxml.html as LH
-from lxml.html.clean import Cleaner
-from openai import OpenAI
-
-from schema import ProductOffer
-
-HTML_CLEANER = Cleaner(
-    scripts=True,
-    javascript=True,
-    style=True,
-    inline_style=True,
-    safe_attrs_only=False,
-)
-
-def strip_noise(html: str) -&gt; str:
-    &quot;&quot;&quot;Remove scripts, styles, and JavaScript from HTML using lxml.&quot;&quot;&quot;
-    if not html or not html.strip():
-        return &quot;&quot;
-    try:
-        doc = LH.fromstring(html)
-        cleaned = HTML_CLEANER.clean_html(doc)
-        return LH.tostring(cleaned, encoding=&quot;unicode&quot;)
-    except Exception:
-        return &quot;&quot;
-
-client = OpenAI(
-    base_url=&quot;https://api.inference.net/v1&quot;,
-    api_key=os.environ.get(&quot;INFERENCE_API_KEY&quot;),
-)
-
-def extract_offer(raw_html: str) -&gt; ProductOffer:
-    cleaned = strip_noise(raw_html)
-    resp = client.beta.chat.completions.parse(
-        model=&quot;inference-net/schematron-v2-turbo&quot;,
-        messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: cleaned}],
-        response_format=ProductOffer,
-        temperature=0,
-    )
-    return resp.choices[0].message.parsed
-
-if __name__ == &quot;__main__&quot;:
-    with open(&quot;messy-product.html&quot;) as f:
-        offer = extract_offer(f.read())
-    print(offer.model_dump_json(indent=2))</code></pre>
-<p>Two things are doing the work here. The HTML goes in as the raw user message because the model expects the page, not a prompt about the page. And <a href="https://inference.net/docs/api/structured-outputs/">strict JSON Schema outputs</a> mean the response conforms to <code>ProductOffer</code> rather than free text you would have to parse and repair.</p>
-<h3>Representative JSON Output</h3>
-<p>For a product page showing a sale price, a struck-through list price, a coupon, and an in-stock badge, the extractor returns a record like this:</p>
-<p>json</p>
-<pre><code>{
-  &quot;name&quot;: &quot;Aurora 27\&quot; 4K Monitor&quot;,
-  &quot;sku&quot;: &quot;SKU-44821&quot;,
-  &quot;currency&quot;: &quot;USD&quot;,
-  &quot;list_price&quot;: 499.99,
-  &quot;sale_price&quot;: 399.99,
-  &quot;availability&quot;: &quot;in_stock&quot;,
-  &quot;seller&quot;: &quot;NorthLight Electronics&quot;,
-  &quot;coupons&quot;: [
-    {
-      &quot;code&quot;: &quot;SAVE10&quot;,
-      &quot;description&quot;: &quot;Extra 10% off at checkout&quot;,
-      &quot;value&quot;: &quot;10%&quot;
-    }
-  ],
-  &quot;bundle&quot;: null,
-  &quot;variants&quot;: [
-    {
-      &quot;sku&quot;: &quot;SKU-44821-SLV&quot;,
-      &quot;name&quot;: &quot;Silver&quot;,
-      &quot;sale_price&quot;: 399.99,
-      &quot;availability&quot;: &quot;in_stock&quot;
-    },
-    {
-      &quot;sku&quot;: &quot;SKU-44821-BLK&quot;,
-      &quot;name&quot;: &quot;Black&quot;,
-      &quot;sale_price&quot;: 409.99,
-      &quot;availability&quot;: &quot;backorder&quot;
-    }
-  ],
-  &quot;evidence&quot;: &quot;List: $499.99 $399.99 USD&quot;
-}</code></pre>
-<p>Every field conforms to the schema, the optional fields that did not apply are absent or null, and there is nothing to clean up before it enters your store.</p>
-<p>If high-throughput price extraction is where you are headed, Schematron V2 Turbo is built for exactly this shape of work.</p>
-<h2>Validating Price and Currency Fields</h2>
-<p>Schema-valid is not the same as semantically valid. Schematron guarantees the JSON matches the structure of <code>ProductOffer</code>, but it cannot know that your business rules require a non-negative price or that a sale price above the list price is a sign something went wrong. Those invariants are the pipeline's job, and price data has a specific set worth enforcing on every record.</p>
-<p>Check that the amount is non-negative, that the currency is in an allowlist of ISO 4217 codes you actually support, that <code>sale_price</code> does not exceed <code>list_price</code>, and that <code>availability</code> is one of your enum values. Records that fail go to a review queue rather than into the catalog; the <a href="https://inference.net/content/automated-data-extraction/">validation and review-queue patterns</a> for automated extraction generalize directly to prices.</p>
-<p>Two normalization steps matter enough to call out. First, never store money as a float; binary floating point cannot represent most decimal prices exactly, so convert to integer minor units or <code>Decimal</code> before any arithmetic, and remember that most currencies have two minor-unit digits while a few like JPY have zero. Second, normalize the currency itself: map the symbol the model saw (<code>$</code>, <code>£</code>, <code>€</code>, <code>¥</code>) to an ISO 4217 code and parse the numeric string with the page's locale in mind.</p>
-<p>python</p>
-<pre><code>from decimal import Decimal, ROUND_HALF_UP
-
-from schema import ProductOffer
-
-# Currencies you actually support, with their minor-unit digits (ISO 4217).
-SUPPORTED_CURRENCIES = {&quot;USD&quot;: 2, &quot;EUR&quot;: 2, &quot;GBP&quot;: 2, &quot;JPY&quot;: 0}
-
-class PriceValidationError(ValueError):
-    pass
-
-def to_minor_units(amount: float, currency: str) -&gt; int:
-    &quot;&quot;&quot;Convert a price to integer minor units (e.g. cents) using Decimal.&quot;&quot;&quot;
-    digits = SUPPORTED_CURRENCIES[currency]
-    quant = Decimal(1).scaleb(-digits)  # 0.01 for 2-digit, 1 for JPY
-    value = Decimal(str(amount)).quantize(quant, rounding=ROUND_HALF_UP)
-    return int(value.scaleb(digits))
-
-def validate_offer(offer: ProductOffer) -&gt; dict:
-    &quot;&quot;&quot;Check semantic invariants and return a money-safe record, or raise.&quot;&quot;&quot;
-    if offer.currency is None or offer.currency not in SUPPORTED_CURRENCIES:
-        raise PriceValidationError(f&quot;Unsupported currency: {offer.currency!r}&quot;)
-
-    if offer.sale_price is None and offer.availability.value == &quot;in_stock&quot;:
-        raise PriceValidationError(&quot;In-stock product is missing a price&quot;)
-
-    for label, price in ((&quot;list&quot;, offer.list_price), (&quot;sale&quot;, offer.sale_price)):
-        if price is not None and price &lt; 0:
-            raise PriceValidationError(f&quot;Negative {label} price: {price}&quot;)
-
-    if (
-        offer.list_price is not None
-        and offer.sale_price is not None
-        and offer.sale_price &gt; offer.list_price
-    ):
-        raise PriceValidationError(&quot;sale_price exceeds list_price&quot;)
-
-    return {
-        &quot;name&quot;: offer.name,
-        &quot;currency&quot;: offer.currency,
-        &quot;list_minor&quot;: (
-            to_minor_units(offer.list_price, offer.currency)
-            if offer.list_price is not None
-            else None
-        ),
-        &quot;sale_minor&quot;: (
-            to_minor_units(offer.sale_price, offer.currency)
-            if offer.sale_price is not None
-            else None
-        ),
-        &quot;availability&quot;: offer.availability.value,
-    }
-
-def ingest(offer: ProductOffer, review_queue: list) -&gt; dict | None:
-    try:
-        return validate_offer(offer)
-    except PriceValidationError as exc:
-        review_queue.append({&quot;offer&quot;: offer.model_dump(), &quot;reason&quot;: str(exc)})
-        return None</code></pre>
-<h2>Schematron V2 Turbo vs Small for Price Extraction</h2>
-<p>The brief most price pipelines face is a cost-quality tradeoff across millions of pages, which is precisely the choice between the two Schematron V2 models.</p>
-<h3>Quality and Throughput (Published Metrics)</h3>
-<p>The Schematron V2 launch post graded extractions with an LLM-as-judge (GPT-5.4, on a 1-to-5 scale): V2 Small scored 4.060 and V2 Turbo 4.039, close enough that both clear the bar for structured price extraction, and both outperformed DeepSeek V3.2 and GPT-5.4 Nano on the same benchmark. On the SimpleQA benchmark the two land at 83.10 (Small) and 79.42 (Turbo). Where they separate is throughput: on a single H100, Turbo runs 4.14 requests per second against Small's 2.47.</p>
-<table><thead><tr><th>Metric</th><th>V2 Turbo</th><th>V2 Small</th></tr></thead><tbody><tr><td>LLM-as-judge (1-5)</td><td>4.039</td><td>4.060</td></tr><tr><td>SimpleQA</td><td>79.42</td><td>83.10</td></tr><tr><td>Throughput (req/s, 1x H100)</td><td>4.14</td><td>2.47</td></tr><tr><td>Input ($/M tokens)</td><td>$0.03</td><td>$0.05</td></tr><tr><td>Output ($/M tokens)</td><td>$0.15</td><td>$0.25</td></tr></tbody></table>
-<p><em>Quality and throughput from the Schematron V2 launch post (LLM-as-judge graded by GPT-5.4); pricing from the current model pages. Throughput measured at 10k input / 500 output tokens.</em></p>
-<p><img src="https://inference.net/assets/quality-throughput-C-l-p4qF.png" alt="Schematron V2 throughput in requests per second on a single H100, Turbo versus Small"></p>
-<p>Schematron V2 Throughput - Requests per second on a single H100 (10k in / 500 out).</p>
-<p>You can see the <a href="https://inference.net/content/best-llm-for-data-extraction/">published extraction quality metrics</a> in more detail, but the short version is that the quality gap is small and the throughput and cost gap is not.</p>
-<h3>Side-by-Side Output and a Failure Case</h3>
-<p>Run the same cleaned HTML through both models and the difference usually disappears. For a standard offer (one price, one currency, in stock), Turbo and Small return effectively identical records.</p>
-<p>python</p>
-<pre><code>import os
-
-from openai import OpenAI
-
-from schema import ProductOffer
-
-client = OpenAI(
-    base_url=&quot;https://api.inference.net/v1&quot;,
-    api_key=os.environ.get(&quot;INFERENCE_API_KEY&quot;),
-)
-
-MODELS = [
-    &quot;inference-net/schematron-v2-turbo&quot;,
-    &quot;inference-net/schematron-v2-small&quot;,
-]
-
-def extract_with(model: str, cleaned_html: str) -&gt; ProductOffer:
-    resp = client.beta.chat.completions.parse(
-        model=model,
-        messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: cleaned_html}],
-        response_format=ProductOffer,
-        temperature=0,
-    )
-    return resp.choices[0].message.parsed
-
-if __name__ == &quot;__main__&quot;:
-    with open(&quot;messy-product.html&quot;) as f:
-        cleaned_html = f.read()  # already cleaned upstream in your pipeline
-    for model in MODELS:
-        offer = extract_with(model, cleaned_html)
-        print(f&quot;\n=== {model} ===&quot;)
-        print(offer.model_dump_json(indent=2))</code></pre>
-<p>The gap shows up on complexity. On a page with a deep variant matrix or an ambiguous bundle, Turbo occasionally mis-assigns a per-variant price or flattens a bundle, while Small more reliably keeps the structure intact, which tracks with Small being tuned for the highest quality on complex schemas and very long pages. The practical rule: make Turbo the default for high-volume, simple-to-moderate offer schemas, and route the page classes that are genuinely hard (dense variants, ambiguous coupon math, very long pages) to Small. Sample both on a representative set before committing a page class to one model.</p>
-<h3>Cost per Page</h3>
-<p>Cost follows directly from per-token pricing. V2 Turbo is $0.03 per million input tokens and $0.15 per million output tokens; V2 Small is $0.05 per million input and $0.25 per million output. Take an illustrative cleaned product page of roughly 3,000 input tokens producing a 300-token record. That is about $0.00009 input plus $0.000045 output on Turbo, so a few hundredths of a cent per page, and proportionally more on Small.</p>
-<p><img src="https://inference.net/assets/cost-per-million-B1nxoGgk.png" alt="Illustrative extraction cost per one million product pages, Turbo versus Small"></p>
-<p>Illustrative Cost per 1M Product Pages - Assuming ~3,000 input + 300 output tokens per cleaned page.</p>
-<p>Input tokens dominate the bill, which is the second reason to clean HTML with <code>lxml</code>: fewer input tokens is both a quality and a cost lever. Comparing <a href="https://inference.net/models/schematron-v2-turbo/">Schematron V2 Turbo</a> and Small on your own pages, with your own token profile, is the only way to size this precisely.</p>
-<h2>When Schematron Is Not the Right Layer</h2>
-<p>Schema-guided extraction is the right tool for messy, varied, changing HTML. It is the wrong tool in four situations, and being honest about them keeps your pipeline cheap and your expectations realistic.</p>
-<p>If your real problem is fetching (JavaScript rendering, residential proxies, CAPTCHAs, anti-bot), an extraction model does nothing for you; pair it with a crawler or proxy provider that solves that. If the page already exposes clean, stable JSON-LD <code>Offer</code> data or a public or backend JSON/GraphQL API with the exact fields you need, parse that directly and skip the model call entirely. If you are scraping a handful of fixed layouts that never change, a maintained set of CSS or XPath selectors is cheaper and fully deterministic. And if you have a sub-millisecond synchronous latency budget, any model call is too slow.</p>
-<p>The <a href="https://inference.net/content/data-extraction-sdk/">build-versus-buy tradeoff for extraction</a> is worth working through deliberately rather than reaching for a model by default.</p>
-<h2>Putting the Pipeline Together</h2>
-<p>A reliable price pipeline is the same six steps every time: fetch the HTML with your existing stack, clean it with <code>lxml</code>, define the offer schema once, extract with Schematron, validate the price and currency invariants, and store or deduplicate the result. The seam between fetch and extract is what keeps each layer replaceable and each failure diagnosable.</p>
-<p>For recurring monitoring at scale, move off synchronous calls. The <a href="https://inference.net/docs/api/async/batch/">Batch API</a> accepts up to 50,000 extraction jobs at once with optional webhooks and a 24-hour window, and the Group API handles smaller groups of 50 or fewer requests as a single job with one callback when it finishes. Both let a monitoring run process a day's worth of pages without holding open connections.</p>
-<p>The fastest way to see whether this fits your pages is to run one through it. Send a sample product page's HTML and your schema and look at the JSON that comes back.</p>
-<h2>Related Reading</h2>
-<ul><li><a href="https://inference.net/content/ai-web-scraping-python/">AI Web Scraping in Python</a> — the fetch and clean side of the pipeline, end to end.</li><li><a href="https://inference.net/content/html-to-json-extraction-api/">HTML-to-JSON Extraction API</a> — the general pattern behind turning any web page into typed JSON.</li><li><a href="https://inference.net/content/best-llm-for-data-extraction/">Best LLM for Data Extraction</a> — how to evaluate extraction models on your own pages.</li><li><a href="https://inference.net/content/competitor-price-scraping/">Competitor Price Scraping: A Schema-First Pipeline</a> — the recurring, multi-site version of this workflow with dedup and validation.</li><li><a href="https://inference.net/content/product-data-extraction/">Product Data Extraction: E-Commerce HTML to a Typed Feed</a> — extracting the full product record, not just the price.</li></ul>
-<h2>Related reading &amp; models</h2>
-<p>Back to all articles</p>
-<p>ArticleJune 21, 2026</p>
-<p>Real Estate Data Scraping: Extract Listings, Agents, and Prices into JSON</p>
-<p>Real estate data scraping into typed JSON: define a listing schema, run Schematron on messy HTML, then normalize and validate address, price, and status.</p>
-<p>ArticleJune 19, 2026</p>
-<p>Competitor Price Scraping: A Schema-First Pipeline</p>
-<p>Build a competitor price scraping pipeline that holds up: a typed schema, fetch separated from extraction, dedup, validation, and a real cost model.</p>
-<p>ArticleJune 14, 2026</p>
-<p>HTML-to-JSON Extraction API: Extract Typed Data from Messy Web Pages</p>
-<p>Turn any web page into typed JSON using a schema-driven extraction API. Python + TypeScript examples, Pydantic/Zod schemas, and a batch pipeline for 10K+ pages.</p>
 <p>ArticleJune 14, 2026</p>
 <p>AI Web Scraping in Python: HTML to Validated JSON</p>
 <p>Build an AI web scraping pipeline in Python: fetch HTML, clean it with lxml, and extract validated JSON with a Pydantic schema and Schematron.</p>

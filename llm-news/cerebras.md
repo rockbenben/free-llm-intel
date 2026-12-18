@@ -1,6 +1,6 @@
 # Cerebras Inference (晶圆级推理) 文章归档
 
-> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2026-12-17**（标题自动汉化、附发布日期与原文链接）。
+> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2026-12-18**（标题自动汉化、附发布日期与原文链接）。
 > 厂商：Cerebras Inference (晶圆级推理)（`cerebras`） ｜ [返回订阅源总览](../llm-news-feeds.md)
 
 ## 订阅入口
@@ -10,11 +10,11 @@
 ## 全部文章（共 62 篇，按日期倒序；无日期条目列于最后）
 
 1. [Thinking Machines Lab 的 Inkling 2 Small 在 Cerebras 上线，最高每秒 2,000 个 token](https://www.cerebras.ai/blog/inkling-2) <!--orig:Inkling 2 Small from Thinking Machine Lab launches on Cerebras at 2,000 tokens per second >>-->
-2. [来自我们的 CEO：打造晶圆级需要什么，以及它为何能持续下去](https://www.cerebras.ai/blog/what-it-took-to-build-wafer-scale-and-why-it-lasts) <!--orig:What It Took to Build Wafer-Scale, and Why It Lasts-->
-3. [Gimlet Labs 将由 NVIDIA 和 Cerebras 驱动的超高速推理集群部署到生产环境](https://www.cerebras.ai/blog/gimlet-labs-deploys-ultrafast-inference-cluster-powered-by-nvidia-and-cerebras-into-production) <!--orig:Gimlet Labs Deploys Ultrafast Inference Cluster Powered by NVIDIA and Cerebras into Production-->
-4. [Cerebras 推出解耦式推理](https://www.cerebras.ai/blog/cerebras-launches-disaggregated-inference) <!--orig:Cerebras launches disaggregated inference-->
-5. [高级代码，晶圆级性能](https://www.cerebras.ai/blog/high-level-code-wafer-scale-performance) <!--orig:High-level code, wafer-scale performance-->
-6. [如何实现晶圆级良率](https://www.cerebras.ai/blog/how-to-yield-at-wafer-scale) <!--orig:How to Yield at Wafer Scale-->
+2. [Gimlet Labs 将由 NVIDIA 和 Cerebras 驱动的超高速推理集群部署到生产环境](https://www.cerebras.ai/blog/gimlet-labs-deploys-ultrafast-inference-cluster-powered-by-nvidia-and-cerebras-into-production) <!--orig:Gimlet Labs Deploys Ultrafast Inference Cluster Powered by NVIDIA and Cerebras into Production-->
+3. [Cerebras 推出解耦式推理](https://www.cerebras.ai/blog/cerebras-launches-disaggregated-inference) <!--orig:Cerebras launches disaggregated inference-->
+4. [高级代码，晶圆级性能](https://www.cerebras.ai/blog/high-level-code-wafer-scale-performance) <!--orig:High-level code, wafer-scale performance-->
+5. [如何实现晶圆级良率](https://www.cerebras.ai/blog/how-to-yield-at-wafer-scale) <!--orig:How to Yield at Wafer Scale-->
+6. [来自我们的 CEO：打造晶圆级需要什么，以及它为何能持续下去](https://www.cerebras.ai/blog/what-it-took-to-build-wafer-scale-and-why-it-lasts) <!--orig:What It Took to Build Wafer-Scale, and Why It Lasts-->
 7. [MoE 规模化：让稀疏模型在真实硬件上跑得快](https://www.cerebras.ai/blog/moe-guide-scale) <!--orig:MoE at Scale: Making Sparse Models Fast on Real Hardware-->
 8. [我们如何在 Cerebras 上部署万亿参数前沿模型](https://www.cerebras.ai/blog/how-we-deploy-trillion-parameter-frontier-models-on-cerebras) <!--orig:How we deploy Trillion-parameter frontier models on Cerebras-->
 9. [模型再聪明，也救不了糟糕的 harness](https://www.cerebras.ai/blog/a-smarter-model-won-t-save-your-bad-harness) <!--orig:A Smarter Model Won’t Save Your Bad Harness-->

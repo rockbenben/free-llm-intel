@@ -7,7 +7,124 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-modular_cloud.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Tue, 15 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Modular：MAX 26.8：覆盖 13 种架构的 20 个新模型，以及 Mojo 1.3：求和类型</title>
+      <link>https://www.modular.com/blog/max-26-8-20-new-models-across-13-architectures-and-mojo-1-3-sum-types</link>
+      <guid isPermaLink="true">https://www.modular.com/blog/max-26-8-20-new-models-across-13-architectures-and-mojo-1-3-sum-types</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Modular: MAX 26.8: 20 new models across 13 architectures and Mojo 1.3: Sum types</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=modular_cloud/545e2d81d46e&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=modular_cloud/545e2d81d46e&amp;lang=en">English</a></p>
+<p>2026年12月17日</p>
+<h1>MAX 26.8：涵盖 13 种架构的 20 款新模型，以及 Mojo 1.3：和类型</h1>
+<p>Modular 团队</p>
+<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/6b2341f8758c6b14c2450e1f_Modular-26.8.jpeg" alt=""></p>
+<p>产品</p>
+<p>MAX 26.8 和 Mojo 1.3 让各个层面的 AI 软件开发变得更加轻松，从 PyTorch 风格的模型 API 到运行模型的系统代码皆是如此。</p>
+<p><strong>MAX 26.8 包括：</strong></p>
+<ul><li>涵盖 13 种架构的 20 多款新模型</li><li>稳定版 PyTorch 风格模型 API</li><li>类似 Hugging Face 的 <code>AutoModel</code>，可在不启动服务器的情况下运行模型</li><li><code>max export</code>，可将模型编译成二进制文件</li><li>Beta 功能：与模型无关的服务引擎和量化工作流</li></ul>
+<p><strong>Mojo 1.3 亮点：</strong></p>
+<ul><li>和类型：<code>union</code> 和 <code>enum</code></li><li>新的 <code>guard</code> 语句</li><li>更好地处理异构错误类型</li><li>Lambda 表达式的类型推断</li></ul>
+<p>本周，我们还推出了全新的 MAX 硬件插件系统：启动新加速器所需的全部代码都包含在一个目录中，让向 MAX 添加新芯片变得前所未有地简单。阅读<a href="https://www.modular.com/blog/accelerating-hardware-bringup-in-max-with-plugins">借助插件加速 MAX 硬件 bringup</a>，了解详情并探索我们的示例插件。</p>
+<h2>MAX 26.8</h2>
+<p>MAX 26.8 缩短了模型从写下第一行代码到投入生产的路径。编写或移植模型时，你可以基于稳定版 PyTorch 风格模型 API 进行开发。若想更快上手，类似 Hugging Face 的接口 <code>AutoModel</code> 允许你指定模型名称并直接运行，无需服务器。超过 20 款涵盖 13 种架构的新模型开箱即用，并可根据具体用例进行调整。准备好投入生产后，新的 <code>max export</code> 命令可将模型一次性编译为一个制品。</p>
+<p>MAX 26.8 还包含两项 Beta 功能：新的与模型无关的服务引擎，以及量化工作流，可将现有模型检查点转换为 NVFP4、MXFP4 和 MXFP8 等格式。</p>
+<h3>新模型架构</h3>
+<p>在 MAX 26.8 中，我们重点加入了热门模型，涵盖多个系列，共超过 20 款：</p>
+<ul><li><strong>Moonshot AI：</strong> Kimi K3 和 <a href="https://huggingface.co/moonshotai/Kimi-K3.1-Pro">Kimi-K3.1-Pro</a>，支持文本和图像输入。</li><li><strong>DeepSeek：</strong> <a href="https://huggingface.co/nvidia/DeepSeek-V4.1-Flash-NVFP4">DeepSeek-V4.1-Flash</a>，提供 MXFP4 和 NVFP4 版本，支持数据并行与专家并行服务、DSpark 推测解码、图像输入和受限工具调用。</li><li><strong>Mistral：</strong> <a href="https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B-NVFP4">Mistral-Large-4-1T-A52B</a>，提供 NVFP4 版本，支持文本和图像输入以及 DSpark 推测解码。可在新引擎上运行。</li><li><strong>Muse Spark：</strong> <a href="https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B-NVFP4">Muse-Spark-Open-816B-A42B</a>，提供 NVFP4 版本，并配有其 <a href="https://huggingface.co/Inferact/Muse-Spark-Open-DSpark">DSpark 草稿模型</a>。</li><li><strong>Thinking Machines：</strong> <a href="https://huggingface.co/thinkingmachines/Inkling-2-Small">Inkling-2-Small</a> 和 <a href="https://huggingface.co/thinkingmachines/Inkling-2-Mini">Inkling-2-Mini</a>，两者均支持文本和图像输入。</li><li><strong>Tencent：</strong> <a href="https://huggingface.co/tencent/Hy4-FP8">Hy4</a>、<a href="https://huggingface.co/tencent/Hy4-preview-FP8">Hy4-preview</a> 和 <a href="https://huggingface.co/tencent/Hy4-flash">Hy4-flash</a>，支持 MTP 和 DFly 推测解码。</li><li><strong>Reflection：</strong> <a href="https://huggingface.co/reflection/Beam-1.0-501B-A23B-NVFP4">Beam-1.0-501B-A23B</a>，提供 NVFP4 版本，并配有用于推测解码的 <a href="https://huggingface.co/reflection/Beam-1.0-501B-A23B-DFlash2">DFlash2 草稿模型</a>。</li><li><strong>LiquidAI LFM3 系列：</strong><a href="https://huggingface.co/LiquidAI/LFM3-1.7B">LFM3-1.7B</a> 和 <a href="https://huggingface.co/LiquidAI/LFM3-1.7B-Base">LFM3-1.7B-Base</a> 支持文本输入<a href="https://huggingface.co/LiquidAI/LFM3-VL-2B">LFM3-VL-2B</a> 支持图像和视频输入<a href="https://huggingface.co/LiquidAI/LFM3-Omni-2B">LFM3-Omni-2B</a> 同时支持文本、图像和视频输入<a href="https://huggingface.co/LiquidAI/LFM3-Audio-2B">LFM3-Audio-2B</a> 支持音频输入</li><li><strong>LiquidAI d1 和 LFM2：</strong> <a href="https://huggingface.co/LiquidAI/d1-2B">d1-2B</a> 和 <a href="https://huggingface.co/LiquidAI/d1-Omni-2B">d1-Omni-2B</a> 支持文本、图像和视频输入，此外还提供 LFM2-VL 检查点。</li><li><strong>poolside：</strong> <a href="https://huggingface.co/poolside/Laguna-S-2.1-NVFP4">Laguna-S-2.1</a>，提供 NVFP4 版本。</li><li><strong>Ricursive：</strong> <a href="https://huggingface.co/ricursiveAI/Ripple-65B-Preview-NVFP4">Ripple-65B</a> Base 和 NVFP4 预览版。</li><li><strong>Recursive：</strong> <a href="https://huggingface.co/RecursiveSI/flint">Flint</a>。</li></ul>
+<h3>模型 API 已稳定</h3>
+<p>在 MAX 26.8 中，<code>max.nn</code>、<code>max.tensor</code> 和 <code>max.functional</code> 软件包已退出实验阶段，现在是编写模型的默认方式。使用这些新 API，你可以像在 PyTorch 中一样即时编写模型，而 MAX 的运行效率与模型投入生产时相当。<a href="https://www.modular.com/blog/reintroducing-max-module">重新介绍 MAX 的 Module</a>深入介绍了其设计和技术细节。</p>
+<p>如果你要从上一版本升级，请将 <code>max.experimental.<em></code> 导入改为 <code>max.</em></code>。之前基于计算图的 API 已弃用，仍可通过 <code>max.nn.legacy</code> 使用，并计划在 MAX 27.1 中移除。我们还提供了一个<a href="https://github.com/modular/skills/tree/main/migrate-max-v2-to-v3">迁移指南</a>，帮助你从旧版 API 迁移。</p>
+<p>MAX 26.8 还引入了 <code>AutoModel</code> 和 <code>AutoPipeline</code> API。它们借鉴了 Hugging Face 的高级 API，让你无需启动服务器即可在 Python 中轻松运行 MAX pipeline。在 26.8 中，它们接受聊天消息和图像，并支持多种模态，包括 FLUX 等图像生成模型。设置 <code>eager=True</code>，即可逐个操作地运行模型、在 <code>pdb</code> 中逐步调试，并打印真实张量值以进行调试。</p>
+<p>python</p>
+<pre><code>from max.pipelines import AutoModel, AutoTokenizer
+
+tokenizer = AutoTokenizer(&quot;LiquidAI/LFM3-1.7B-Base&quot;)
+inputs = tokenizer([&quot;The capital of France is&quot;])
+with AutoModel(&quot;LiquidAI/LFM3-1.7B-Base&quot;, max_length=4096) as model:
+    result = model.generate(**inputs, max_new_tokens=8, top_k=1)
+print(tokenizer.decode(result.sequences[0], skip_special_tokens=True))</code></pre>
+<p><code>LLM</code> 类已移除；请改用 <code>AutoModel</code> 或 <code>AutoPipeline</code>。请从<a href="https://max.modular.com/develop/">模型开发者指南</a>和 <a href="https://llm.modular.com/">LLM 手册</a>开始，了解新 API；该手册将带你从头开始构建并部署 LLM。</p>
+<h3>使用 <code>max export</code> 一次编译</h3>
+<p>编写好模型后，就可以部署了。MAX 26.8 引入了 <code>max export</code>，可将模型编译成单个 <code>.m</code> 制品，其中包含已编译的计算图、tokenizer 和服务设置。之后，你可以通过 <code>max serve --model</code> 提供该制品的服务，无需重新编译。<code>max export</code> 还支持通过 <code>--target</code> 标志进行交叉编译，因此你可以在另一台机器上为生产硬件构建制品。</p>
+<p>bash</p>
+<pre><code>max export --model LiquidAI/LFM3-1.7B --max-batch-size 16 --output lfm3.m
+max serve --model lfm3.m</code></pre>
+<h3>Beta：全新的 MAX 服务引擎</h3>
+<p>MAX 26.7 引入了一个用于 MAX 服务的新引擎，目前以 Beta 形式提供。<a href="https://github.com/modular/modular/tree/main/max/mach">新引擎开放源代码</a>，并为 Modular Cloud 提供支持。从终端用户的角度来看，用法没有变化：你仍通过 <code>max serve</code> 运行它，它会提供兼容 OpenAI 的 API endpoint。</p>
+<p><strong>为什么需要新引擎：</strong> 现在所有功能都适用于所有模型，因为引擎不包含任何针对特定模型的代码。它会从 <code>max export</code> 生成的制品中读取每个模型所需的信息，因此，使用 EAGLE、DFlash 和 DSpark 等算法进行推测解码、多模态输入、结构化输出以及其他所有服务功能，都能用于上面列出的全部模型。GPU 节点启动时也无需编译。我们已将 Modular Cloud 的所有工作负载迁移到新引擎，并正积极投入资源进行开发。我们计划在 2027 年初移除旧引擎，后续新功能也只会在新引擎中推出。</p>
+<p><strong>计划用 Mojo 重写 MAX 服务引擎</strong></p>
+<p>新引擎由 Rust 编写，这自然会引出一个问题：为什么不使用 Mojo 编写？简而言之，我们计划这么做。Mojo 正进入其开发的<a href="https://mojolang.org/docs/roadmap/#phase-2">第二阶段</a>，从加速器编程语言转向系统编程语言。在接下来的几个版本中，我们计划逐步将引擎从 Rust 迁移到 Mojo。我们不希望仓促推进，而是希望设计好合适的接口和语言功能，为 MAX serve 重写奠定坚实基础。</p>
+<h3>实验性功能：量化工作流</h3>
+<p>MAX 26.7 引入了新的量化工作流 <code>max quantize</code>，可将现有模型检查点转换为 NVFP4、MXFP4 和 MXFP8 等格式。这为 MAX 提供了完整的部署工作流：将模型量化为低精度格式、进行测试，然后部署。你可以选择要量化的层，并使用 <code>--error-report-dir</code> 标志报告每层的精度损失。以下命令会将原始 Bfloat16 格式中的 <code>feed_forward</code> 层量化为 NVFP4，然后提供模型服务。</p>
+<p>bash</p>
+<pre><code>max quantize --model LiquidAI/LFM3-1.7B --quantization-format nvfp4 \
+  --targets 'feed_forward\.w2$' --output ./lfm3-nvfp4
+max serve --model ./lfm3-nvfp4</code></pre>
+<h2>Mojo 1.3</h2>
+<p>Mojo 开发者已经熟悉 <code>struct</code>：它要求所有值都已初始化，是一种“与”类型（语言爱好者也称之为乘积类型）。Mojo 1.3 增加了 <code>enum</code> 和 <code>union</code>，用于表示互斥值，也就是“或”类型，或称和类型。</p>
+<ul><li><code>enum</code> 类型提供多个选项供选择。</li><li><code>union</code> 类型允许为每个选项附加一个负载。</li></ul>
+<p>Mojo 还引入了新的 <code>guard</code> 语句，为函数提前退出提供编译器保证。它也可与 <code>union</code> 类型配合使用，无需增加缩进即可绑定值。以下示例结合了 <code>enum</code>、<code>union</code> 和 <code>guard</code>，它们与 Mojo 1.2 引入的模式匹配功能相得益彰：</p>
+<p>mojo</p>
+<pre><code>enum SantaStatus:
+    case naughty
+    case nice
+
+
+union Present(Writable):
+    case toy(String)
+    case coal()
+
+    def write_to(self, mut writer: Some[Writer]):
+        &quot;&quot;&quot;Makes Present conform to Writable&quot;&quot;&quot;
+        match self:
+            case .toy(name):
+                writer.write(&quot;Nice! A new &quot;, name, &quot;!&quot;)
+            case .coal():
+                writer.write(&quot;Oh, no! Coal!&quot;)
+
+
+def check_list(status: SantaStatus, request: String) -&gt; Present:
+    guard status == .nice else:
+        return .coal()
+
+    return .toy(request)</code></pre>
+<p>你已经可以在 Modular 代码库中看到 <code>enum</code>、<code>union</code> 和 <code>guard</code> 的应用，它们显著简化了代码。</p>
+<p>Mojo 的错误处理也得到增强，<code>try</code> 块现在支持多个带类型的 <code>except</code> 子句：</p>
+<p>mojo</p>
+<pre><code>try:
+    read_input()
+    parse_input()
+except IOError as error:
+    recover_io(error)
+except ParseError as error:
+    report_parse_error(error)
+except as error:
+    report_other_error(error)</code></pre>
+<p>最后，Mojo 支持部分指定类型的 Lambda 表达式。当类型可以推断时，这能减少对类型注解的需求。例如，Mojo 可以推断 <code>apply</code> 的参数类型和 <code>double</code> 的返回类型：</p>
+<p>mojo</p>
+<pre><code>def apply(f: Some[def(Int, Int) -&gt; Int]) -&gt; Int:
+      return f(1, 2)
+
+var b = apply(lambda x, y: x + y)         # infer from the callee argument type.
+var double = lambda (x: Int): x * 2       # result type inferred as `Int`</code></pre>
+<p>Mojo 1.3 还有许多其他改进，可在<a href="https://mojolang.org/releases/v1.3.0/">完整更新日志</a>中查看。现在就升级你的 Mojo 项目并体验这些功能吧。</p>
+<h2>开始使用</h2>
+<p>完整变更列表请参阅 <a href="https://max.modular.com/releases/v26.8/">MAX 更新日志</a> 和 <a href="https://mojolang.org/releases/v1.3.0/">Mojo 更新日志</a>。如果要升级 MAX，请从 <code>max.experimental.*</code> 导入中移除 <code>experimental</code>。之前基于图的层现已移至 <code>max.nn.legacy</code>，并将于 MAX 27.1 中移除。我们期待了解你构建了什么：欢迎分享到 <a href="https://forum.modular.com/">Modular 论坛</a> 或 <a href="https://discord.gg/modular">Discord</a>，在 <a href="https://github.com/modular/modular">GitHub</a> 上提交 issue 或发起讨论。</p>
+<h2>阅读更多 Modular 内容</h2>
+<p>查看所有博客</p>
+<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/6ada33a38fa22d25cecfaab5_ProductReleaseBlogPost-Option_9.1.jpeg" alt=""></p>
+<p>MAX 现已开放源代码，人人皆可使用</p>
+<p>October 22, 2026</p>
+<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/6ada2f7b9f71f84fdcd7ddf1_image.png" alt=""></p>
+<p>Modular 26.7：开放 MAX</p>
+<p>October 22, 2026</p>
+<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/6a7b1bf1bd5b664c84aac08f_Blog-26.5-sm.jpeg" alt=""></p>
+<p>Modular 26.5：Mojo 1.0 来了！</p>
+<p>August 11, 2026</p>
+<p>与 Modular 一起构建 AI 的未来</p>
+<ul><li><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/68cc733ff9050921bab7782c_emoji-dev.png" alt="Person with blonde hair using a laptop with an Apple logo.">立即注册今天注册我们的 Cloud Platform，轻松开始使用。<a href="https://docs.modular.com/max/get-started">注册</a></li><li><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/68cc733fb111718bbd49ca31_emoji-zoom.png" alt="Magnifying glass emoji with black handle and round clear lens.">浏览开放模型浏览我们的模型目录，或部署你自己的定制模型<a href="https://www.modular.com/models">浏览模型</a></li></ul>]]></content:encoded>
+    </item>
     <item>
       <title>Modular：通过插件加速 MAX 中的硬件启动</title>
       <link>https://www.modular.com/blog/accelerating-hardware-bringup-in-max-with-plugins</link>
@@ -3996,39 +4113,6 @@ comptime THREADS_Y    = 4    #  threads along (y)
 <p>2026 年会更大。敬请期待。</p>
 <p><strong>— Modular 团队</strong> 🔥</p>
 <p><a href="https://www.modular.com/community">加入社区</a> · <a href="https://www.modular.com/customers">预约演示</a></p>]]></content:encoded>
-    </item>
-    <item>
-      <title>通往 Mojo 1.0 之路</title>
-      <link>https://www.modular.com/blog/the-path-to-mojo-1-0</link>
-      <guid isPermaLink="true">https://www.modular.com/blog/the-path-to-mojo-1-0</guid>
-      <pubDate>Fri, 05 Dec 2025 00:00:00 +0000</pubDate>
-      <description>原文标题：Modular: The path to Mojo 1.0</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=modular_cloud/f15470fce080&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=modular_cloud/f15470fce080&amp;lang=en">English</a></p>
-<h1>通往 Mojo 1.0 之路</h1>
-<p>大约三年前的此刻，Mojo 语言从还只是一个念头的状态踏上了旅程。自<a href="https://docs.modular.com/mojo/changelog">那时</a><a href="https://docs.modular.com/mojo/changelog">以来</a>，Mojo 确实长大了许多：推动<a href="https://www.modular.com/blog/achieving-state-of-the-art-performance-on-amd-mi355----in-just-14-days">当今最新加速器</a>的性能边界、驱动 MAX（而 MAX 又支撑着<a href="https://www.modular.com/blog/tts-1-max-ranked-1-speech-model-on-artificial-analysis">世界领先的 AI 模型</a>），并被无数开发者采用，应用于从<a href="https://github.com/spluta/MMMAudio">音频处理</a>到<a href="https://academic.oup.com/bioinformaticsadvances/article/5/1/vbaf292/8325233">生物信息学</a>的广泛场景。今天，我们很高兴谈谈 Mojo 旅程中的下一步大事：<strong>Mojo 1.0！</strong></p>
-<h2>我们对 Mojo 1.0 的愿景</h2>
-<p>我们不久前发布了 <a href="https://docs.modular.com/mojo/vision">Mojo 作为一门语言的愿景</a>，以及 Modular 最初为何打造它。引用那份文档中的一段话：</p>
-<blockquote>我们对 Mojo 的愿景，是成为开发者所需的那一门编程语言——用它面向多样硬件（CPU、GPU 及其他加速器），以 Python 直观语法结合现代系统编程能力进行开发。</blockquote>
-<p>同时，我们给出了 <a href="https://docs.modular.com/mojo/roadmap">Mojo 的开发路线图</a>，把语言的发展分为若干概念阶段。<a href="https://docs.modular.com/mojo/roadmap#phase-1-high-performance-cpu--gpu-coding">Phase 1</a> 聚焦 Mojo 最初的杀手级应用：用一门强大、富有表达力的语言为 GPU 和 CPU 编写高性能 kernel。越来越多人在我们的 <a href="https://puzzles.modular.com/">Mojo GPU puzzles</a> 上第一次学习 GPU 编程，正是 Mojo 在这一领域价值的证明之一。Mojo 让 Modular 得以<a href="https://www.modular.com/blog/achieving-state-of-the-art-performance-on-amd-mi355----in-just-14-days">快速榨取市面上最新加速器的极限性能</a>，并为<a href="https://www.modular.com/customers">Modular 的所有 AI 工作负载</a>提供动力。</p>
-<p>虽然我们期望 Mojo 随着时间充分实现整条路线图的潜力，我们也希望为 Mojo 开发体验带来一段稳定的纪元，因此就有了 1.0 版本。也就是说，<strong>当我们完成路线图中为 Phase 1 列出的目标时，Mojo 就会迎来 1.0</strong>，为寻求高性能 CPU 与 GPU 编程语言的开发者提供稳定性。</p>
-<p>本阶段还需完成的功能与质量工作已在全力推进，我们有信心 Mojo 将在 2026 年的某个时刻达到 1.0。这也将让我们能<a href="https://docs.modular.com/mojo/faq/#will-mojo-be-open-sourced">如约</a><strong>开源 Mojo 编译器</strong>。</p>
-<p>虽然我们对这个里程碑感到兴奋，但这当然不会是 Mojo 开发的终点！一些常被要求的、面向更通用系统编程的能力不会在 1.0 完成，比如健壮的异步编程模型和私有成员的支持。更多信息请看下文！</p>
-<h2>为什么是现在要 1.0？</h2>
-<p>Mojo 的 1.0 版本此刻推出有多个理由：首先，我们希望确立 Mojo 生态内的稳定纪元。一个充满活力的成长型社区已经围绕 Mojo 形成，越来越多人想用它构建更大的项目。到目前为止，Mojo 及其库的快速变化一直是个挑战。</p>
-<p>我们希望通过让开发者确信&quot;今天写的东西明天不会坏&quot;，使维护 Mojo 项目容易得多。语义化版本控制、稳定与不稳定接口的标记，以及对语言变更的整体刻意规划，将为基于 Mojo 1.x 开发的开发者提供更坚实的基础。</p>
-<p>使用已稳定 API 的 Mojo 包，应当在整个 1.x 系列中保持可构建，即便我们继续添加不进入 1.0 的新特性。这让不断增多的社区 Mojo 库可以互相操作，解锁日益复杂的 Mojo 项目。</p>
-<p>我们很高兴有更多 Mojicians 来到这个平台。宣布语言 1.0，是向外界发出信号：来试试 Mojo，或者回来看看自上次尝鲜以来它已成长为何模样。正因如此，为新老开发者提供出色的文档与工具链体验对我们非常重要。</p>
-<p>对 Mojo 1.0 的规划对 Modular 团队也极具价值，因为它是一个聚焦与优先级的强制机制。开发一门语言时可做的事情太多，识别出我们在 1.0 之前<strong>不会</strong>去做什么反而很有帮助。这让我们把精力投向把 Mojo 今天擅长的部分做成更扎实的体验，先打磨好初始的一组特性，再添加更多。</p>
-<p>关于 Mojo 标准库，我们计划给每个新语言特性留出足够的时间在库中走一遍。这让我们在把特性称为&quot;完成&quot;之前发现 bug 或改进点。我们也预期 1.0 会有相对较少的库特性被&quot;稳定化&quot;，并随时间渐进地扩大这个范围。</p>
-<h2>1.0 之后是什么？</h2>
-<p>Mojo 1.0 将是一个值得庆祝的里程碑，但它只是一段更长旅程中的一步。有许多特性赶不上 1.0 首发，其中一些我们计划在 1.x 版本中渐进推出。这些特性大多（例如 &quot;match&quot; 语句和 enum）向后兼容、不会破坏现有代码，所以我们可以把它们加进 1.x。</p>
-<p>话虽如此，我们知道 Mojo 1.0 不会完美！Mojo 语言路线图 Phase 2 里有一些重要语言特性会引入对语言和标准库的破坏性变更。例如，把字段标记为 &quot;private&quot; 的能力，对提供内存安全至关重要。</p>
-<p>在 Mojo 1.x 的开发期间，我们会公布一次源码破坏性的 Mojo 2.0 的计划，并在一个 &quot;experimental&quot; 标志下构建对它的支持，允许选择启用这一语言模式。这意味着 Mojo 编译器会同时支持 1.x 和 2.0 的包，我们目标是让它们链接兼容——就像 C++'20 与 C++'98 源码不兼容，但开发者可以构建混合生态一样。之后当 2.0 收敛发布时，我们会促成逐包从 1.x 向 2.x 的迁移。</p>
-<p>眼下我们全神贯注于把 1.0 交付出去，但我们非常确信能够平稳地走完这次未来的过渡。Mojo 从 Python 学到了很多好的东西，也从那些做得不那么好的地方学到了经验：我们会尽力避免一场像 Python 2 到 3 那样的过渡！</p>
-<h2>加入社区，一起跟进！</h2>
-<p>我们迈向 Mojo 1.0 的工作将公开进行，我们欢迎反馈和 pull request 帮助这门语言更进一步。有一些很好的参与方式：</p>
-<ul><li>在我们开源的 <a href="https://github.com/modular/modular"><code>modular</code></a> 仓库里，以 nightly 方式体验陆续推出的新语言与库特性。</li><li>在 <a href="https://forum.modular.com/">Modular 论坛</a>对语言和接口设计展开深入讨论。</li><li>访问<a href="https://www.modular.com/community">我们的新社区页面</a>获取更多资源。</li></ul>
-<p>在未来一年，Mojo 1.0 将是这门语言的一大步！</p>]]></content:encoded>
     </item>
   </channel>
 </rss>

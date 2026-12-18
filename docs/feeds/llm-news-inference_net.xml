@@ -7,7 +7,312 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-inference_net.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Thu, 10 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>AI 代码安全审查：自动化漏洞扫描指南</title>
+      <link>https://inference.net/guides/ai-code-security-review-and-vulnerability-scanning/</link>
+      <guid isPermaLink="true">https://inference.net/guides/ai-code-security-review-and-vulnerability-scanning/</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：AI Code Security Review: Automated Vulnerability Scanning Guide</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/a8e445f73f72&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/a8e445f73f72&amp;lang=en">English</a></p>
+<p>静态分析工具可以捕获简单的错误。 Semgrep 和 CodeQL 将在三秒内标记未参数化的 SQL 查询或泄露的云密钥。</p>
+<p>实际投入生产的几乎从来都不是单行模式匹配。这是一种破坏性的访问控制，新的 API 端点忘记检查登录用户是否属于请求中的组织 ID。或者是一个 Webhook 处理程序，用于检查主路径上的加密签名并在后备分支上跳过它。捕获这些错误意味着阅读身份验证中间件和安全假设旁边的代码差异。</p>
+<p>然而，大多数将通用人工智能模型附加到拉取请求上的团队会在一个月内关闭它。要么机器人用 14 个嘈杂的风格挑剔淹没每个拉取请求，直到工程师忽略它，要么消费者模型拒绝审查安全回归测试，因为它在差异中发现了跨站点脚本有效负载。</p>
+<h2>两层防御性审查流程如何运作</h2>
+<p>如果您希望工程师信任自动安全注释，请将管道视为编译器通道而不是聊天助手。首先运行静态分析，这样您就不会浪费模型传递来重新发现基本的 lint 规则。然后将人工智能审查分为两个专门为防御性代码审计而构建的开放访问网络模型。</p>
+<p><img src="https://inference.net/assets/ci-defensive-pipeline-D1-l5RW2.png" alt="两层自动安全审查管道通过 Semgrep 和 DeepSeek Flash Cyber 路由拉取请求的流程图，将前 10% 的高风险差异升级到 Kimi K3.1 Pro Cyber，以在零数据保留下发出 GitHub 代码扫描警报和补丁"></p>
+<p>两层防御安全管道。快速筛选可以捕获每个拉取请求中的问题，而敏感更改则升级以进行深度多文件审核。</p>
+<p>以下是每个阶段在实践中处理的内容：</p>
+<ul><li><strong>确定性预过滤器：</strong> 仅提取已更改的代码块、周围的函数体以及来自 Semgrep 或 CodeQL 的任何警告。完全跳过锁定文件、文档和生成的资产。</li><li><strong>共享存储库安全上下文：</strong> 将稳定的安全参考放在系统提示符的顶部：身份验证中间件、租户隔离规则、角色定义和已知的安全模式。由于该前缀从一个拉取请求到下一个拉取请求都保持相同，因此 Inference.net 会自动缓存它，以实现更快、更便宜的重复读取。</li><li><strong>在 <a href="https://inference.net/models/deepseek-v4-1-flash-1017-cyber/">DeepSeek Flash Cyber​​</a> 上快速筛选请求：</strong> 根据您的安全上下文审查每个代码拉取请求。要求它返回严格的 JSON，并仅在它可以指向确切的文件、行号和具体的利用前提条件时才报告发现结果。</li><li><strong>对 <a href="https://inference.net/models/kimi-k3-1-pro-cyber/">Kimi K3.1 Pro Cyber​​</a> 进行深度审核：</strong> 仅升级高风险部分，例如涉及身份验证、计费、权限、加密技术或筛选期间标记为高严重性的任何内容的更改。 Kimi K3.1 Pro Cyber​​ 跟踪多个文件中的数据流，并起草最小的补丁和单元测试。</li><li><strong>高信号报告：</strong> 使用 SARIF（静态分析结果交换格式）将结构化警报上传到 GitHub 代码扫描，以便结果可以清晰地跟踪提交，并仅针对高可信度的中、高或关键问题发布内联拉取请求评论。</li></ul>
+<h2>内置 GitHub Actions 审核脚本</h2>
+<p>现在，您不需要重型供应商平台来在您自己的存储库上进行测试。 DeepSeek Flash Cyber​​ 和 Kimi K3.1 Pro Cyber​​ 都可以在 Inference.net 上开放自助访问，无需等待。</p>
+<p>将您的密钥以 <code>INFERENCE_API_KEY</code> 形式存储在 GitHub Secrets 中，并将客户端指向全局端点 (<code>https://api.inference.net/v1</code>)。不要向仅限美国的主机 (<code>us.api.inference.net</code>) 发送网络请求，该主机会在网络路由上返回 <code>400 region_not_supported</code>。</p>
+<p>Python</p>
+<pre><code>import json
+import os
+import subprocess
+from openai import OpenAI
+
+client = OpenAI(
+    base_url=&quot;https://api.inference.net/v1&quot;,
+    api_key=os.environ[&quot;INFERENCE_API_KEY&quot;],
+)
+
+with open(&quot;.security/threat-model-prefix.md&quot;, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:
+    frozen_prefix = f.read()
+
+diff = subprocess.check_output(
+    [&quot;git&quot;, &quot;diff&quot;, &quot;origin/main...HEAD&quot;, &quot;--&quot;, &quot;*.ts&quot;, &quot;*.py&quot;, &quot;*.go&quot;],
+    text=True,
+)
+
+schema = {
+    &quot;name&quot;: &quot;security_findings&quot;,
+    &quot;strict&quot;: True,
+    &quot;schema&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;properties&quot;: {
+            &quot;escalate_to_deep_audit&quot;: {&quot;type&quot;: &quot;boolean&quot;},
+            &quot;findings&quot;: {
+                &quot;type&quot;: &quot;array&quot;,
+                &quot;items&quot;: {
+                    &quot;type&quot;: &quot;object&quot;,
+                    &quot;properties&quot;: {
+                        &quot;file&quot;: {&quot;type&quot;: &quot;string&quot;},
+                        &quot;line&quot;: {&quot;type&quot;: &quot;integer&quot;},
+                        &quot;cwe&quot;: {&quot;type&quot;: &quot;string&quot;},
+                        &quot;severity&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;enum&quot;: [&quot;medium&quot;, &quot;high&quot;, &quot;critical&quot;]},
+                        &quot;precondition&quot;: {&quot;type&quot;: &quot;string&quot;},
+                        &quot;fix&quot;: {&quot;type&quot;: &quot;string&quot;},
+                    },
+                    &quot;required&quot;: [&quot;file&quot;, &quot;line&quot;, &quot;cwe&quot;, &quot;severity&quot;, &quot;precondition&quot;, &quot;fix&quot;],
+                    &quot;additionalProperties&quot;: False,
+                },
+            },
+        },
+        &quot;required&quot;: [&quot;escalate_to_deep_audit&quot;, &quot;findings&quot;],
+        &quot;additionalProperties&quot;: False,
+    },
+}
+
+response = client.chat.completions.create(
+    model=&quot;deepseek-v4.1-flash-1017-cyber&quot;,
+    temperature=0,
+    response_format={&quot;type&quot;: &quot;json_schema&quot;, &quot;json_schema&quot;: schema},
+    messages=[
+        {
+            &quot;role&quot;: &quot;system&quot;,
+            &quot;content&quot;: (
+                &quot;You are a defensive security reviewer auditing an owned codebase. &quot;
+                &quot;Report only verifiable security flaws with a concrete exploit precondition. &quot;
+                &quot;Ignore style nits and theoretical issues without a reachable input path.\n\n&quot;
+                + frozen_prefix
+            ),
+        },
+        {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: f&quot;Audit this pull request diff:\n\n{diff}&quot;},
+    ],
+)
+
+result = json.loads(response.choices[0].message.content)
+print(json.dumps(result, indent=2))</code></pre>
+<p>该脚本中的两个小细节完成了防止警报疲劳的大部分工作。在 JSON 模式上设置 <code>strict: True</code> 会强制模型为每个警报提供具体的 <code>precondition</code> 和 CWE（常见弱点枚举）类别，从而消除模糊的“考虑清理输入”噪音。将 <code>frozen_prefix</code> 保留在系统消息的顶部而不使用动态时间戳可以使提示缓存在连续运行中保持温暖。</p>
+<h2>隐私、可接受的使用以及安全推出</h2>
+<p>将私有源代码发送到推理 API 需要明确的隐私边界。新的 Inference.net 帐户开始时在 SOC 2 Type II 控制下默认启用<a href="https://inference.net/zero-data-retention/">零数据保留</a>。根据我们可接受的使用政策，网络模型可能会接受自动安全和滥用筛选，筛选后的提示和响应将在筛选后删除，并且永远不会保留或用于培训。严格在您拥有或具有书面测试授权的代码库和系统上使用网络端点。</p>
+<p>在整个工程团队中推广此功能时，请先在影子模式下运行两周。将结果发送到私有 Slack 通道或 GitHub 代码扫描仪表板，而不阻止合并，并跟踪有多少警报被证明是真正的问题。一旦工程师确认超过 70% 的标记项目值得修复，请仅针对 <code>high</code> 和 <code>critical</code> 结果打开内联拉取请求评论。</p>
+<p>有关更深入的 API 使用和多轮安全工作流程，请参阅我们的<a href="https://inference.net/guides/deepseek-v4-1-flash-cyber-api-guide/">DeepSeek V4.1 Flash Cyber​​ API 指南</a>、<a href="https://inference.net/guides/kimi-k3-1-pro-cyber-api-guide/">Kimi K3.1 Pro Cyber​​ API 指南</a> 或完整的<a href="https://inference.net/solutions/defensive-security-and-code-auditing/">防御安全和代码审核解决方案页面</a>。</p>
+<h2>型号规格及每月费用参考</h2>
+<p>如果您想在开启管道之前对其进行预算，请参阅 2026 年 12 月 16 日的实时目录费率 (<code>GET https://api.inference.net/v1/models</code>) 以及 25 名工程师团队每月合并 500 个拉取请求的实际每月估算。</p>
+<table><thead><tr><th>型号</th><th>API 标识符</th><th>最佳用途</th><th>上下文窗口</th><th>输入/缓存/输出 ($/1M)</th></tr></thead><tbody><tr><td><a href="https://inference.net/models/deepseek-v4-1-flash-1017-cyber/">DeepSeek Flash Cyber​​</a></td><td><code>deepseek-v4.1-flash-1017-cyber</code></td><td>每个拉取请求筛选和静态分析分类</td><td>1,040,000</td><td><code>$0.30</code> / <code>$0.007</code> / <code>$1.00</code></td></tr><tr><td><a href="https://inference.net/models/kimi-k3-1-pro-cyber/">Kimi K3.1 Pro Cyber​​</a></td><td><code>kimi-k3.1-pro-cyber</code></td><td>深度多文件跟踪和补丁生成</td><td>1,048,576</td><td>1,048,576 <code>$2.00</code> / <code>$0.20</code> / <code>$10.00</code></td></tr></tbody></table>
+<p>假设您的共享存储库安全上下文有 120,000 个令牌，每个拉取请求添加 15,000 个新的 diff 令牌，并且快速筛选输出 2,500 个结构化 JSON 令牌：</p>
+<ul><li><strong>快速筛选（DeepSeek Flash Cyber​​ 上的 500 个拉取请求）：</strong> 通过自动提示缓存，每个拉取请求的结果约为 <code>$0.0078</code>（缓存读取的 98% 折扣），或所有 500 个拉取请求中的 <strong><code>$3.92/month</code></strong>。</li><li><strong>深度升级（Kimi K3.1 Pro Cyber​​ 上的前 10% 或 50 个敏感拉取请求）：</strong> 使用 180,000 个缓存上下文令牌（缓存读取的 90% 折扣）、25,000 个新差异令牌和 4,000 个输出令牌，每个升级审查运行大约 <code>$0.126</code> 或总计 <strong><code>$6.30/month</code></strong>。</li></ul>
+<p>即使考虑到新分支上的冷缓存未命中导致未缓存读取的两倍或三倍，完整的两层安全门每月也会达到 <code>$18</code> 到 <code>$35</code> 左右。将其与将一个错过的租户隔离错误运送到生产环境的成本进行比较。</p>
+<h2>常见问题</h2>
+<h3>AI代码安全审查能否取代Semgrep或CodeQL等静态分析工具？</h3>
+<p>不会。静态分析工具对于硬编码秘密或不安全数据库字符串等语法级模式快速可靠。网络模型涵盖了静态规则难以发现的错误：对象级授权损坏、多文件业务逻辑缺陷以及过滤静态扫描仪的误报。</p>
+<h3>为什么通用模型无法通过安全代码审核？</h3>
+<p>当拉取请求包含漏洞回归测试、原始 SQL 注入有效负载、反序列化装置或安全验证代码时，一般消费者模型通常会拒绝。 DeepSeek Flash Cyber​​ 和 Kimi K3.1 Pro Cyber​​ 等网络调整模型可以直接分析防御安全差异，而不会破坏您的构建管道。</p>
+<h3>自动化管道应调用哪个端点来调用 Inference.net 网络模型？</h3>
+<p>始终将网络模型请求发送到全局端点 <code>https://api.inference.net/v1</code>（或对于人性消息为 <code>https://api.inference.net</code>）。仅限美国的主机 <code>https://us.api.inference.net/v1</code> 不提供网络模型并返回 HTTP <code>400 region_not_supported</code>。</p>
+<h3>调用网络模型时是否保留专有源代码或用于培训？</h3>
+<p>新的 Inference.net 帐户在 SOC 2 Type II 控制下默认启用<a href="https://inference.net/zero-data-retention/">零数据保留</a>。根据我们可接受的使用政策，网络模型可能会接受自动安全和滥用筛选，筛选后的提示和响应将在筛选后删除，并且永远不会保留或用于培训。</p>
+<h3>自动化 AI 拉取请求安全扫描每月费用是多少？</h3>
+<p>根据 2026 年 12 月 16 日的实时目录费率，每月在 DeepSeek Flash Cyber​​ 上筛选 500 个拉取请求并进行即时缓存，并将前 10% 的高风险差异升级到 Kimi K3.1 Pro Cyber​​，通常每月在 <code>$18</code> 和 <code>$35</code> 之间。</p>
+<p>deepseek-v4.1-flash-1017</p>
+<p>输入 $0.07/1M 输出 $0.50/1MCached $0.006/1M1M 上下文</p>
+<p>1M 上下文、低成本编码和大批量自动化</p>
+<pre><code>curl https://api.inference.net/v1/chat/completions \
+  -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+    &quot;model&quot;: &quot;deepseek-v4.1-flash-1017&quot;,
+    &quot;messages&quot;: [
+      { &quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Write a concise TypeScript helper that retries a failed fetch with backoff.&quot; }
+    ]
+  }'</code></pre>
+<h2>相关阅读</h2>
+<p>返回所有指南</p>
+<p>指南2026 年 12 月 10 日</p>
+<p>托管 Abliterated LLM API：DeepSeek 和 Kimi Cyber</p>
+<p>比较托管 DeepSeek 和 Kimi Cyber API 价格、开放访问与审查模型以及零数据保留。尝试使用 OpenAI SDK。</p>
+<p>指南2026 年 12 月 7 日</p>
+<p>使用开放权重模型运行 Claude 代码：设置和成本</p>
+<p>通过本机 /v1/messages 在 Kimi K3.1 Pro、DeepSeek V4.1 Flash 和 GLM-5.3 上运行 Claude Code。已验证环境变量、角色路由和 85% 缓存数学。</p>
+<p>指南2026 年 12 月 7 日</p>
+<p>Kimi K3.1 Pro Cyber API 指南：应用程序安全和安全代理</p>
+<p>通过 OpenAI 和 Anthropic API 运行 Kimi K3.1 Pro Cyber (kimi-k3.1-pro-cyber)：每 1M 2 美元/10 美元，缓存 0.20 美元，1M 上下文，开放访问，与 DeepSeek Cyber 相比。</p>
+<p>指南2026 年 12 月 7 日</p>
+<p>企业零数据保留 (ZDR) LLM API 指南</p>
+<p>Inference.net 上的零数据保留 (ZDR) LLM API 企业买家指南：经过验证的 ZDR 合格模型、提示缓存、美国路由和实时定价。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Claude Code 定价（2026）：套餐、工作流与开源方案</title>
+      <link>https://inference.net/guides/claude-code-pricing-and-open-source-pass/</link>
+      <guid isPermaLink="true">https://inference.net/guides/claude-code-pricing-and-open-source-pass/</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Claude Code Pricing (2026): Plans, Workflows &amp; Open-Source Pass</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/0920e2212287&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/0920e2212287&amp;lang=en">English</a></p>
+<p>大多数开发人员在采用 Claude Code 两周后都遇到了同样的障碍。终端循环感觉很快而且很有帮助。然后，在重构过程中，下午 2:30 会发生 5 小时的滚动上限，或者在一个下午的多文件编辑过程中，直接 API 密钥会产生令人惊讶的账单。</p>
+<p>Claude Code 本身可以免费安装。真正决定工作流程速度和每月账单的是哪些模型处理会话的每个部分。由于 Inference.net 在 <code>https://api.inference.net/v1/messages</code> 上原生实现了 Anthropic Messages 协议，包括流式传输、工具调用、提示缓存和扩展推理，因此您可以将开放权重模型直接插入 Claude Code 中，而无需放弃您已经喜欢的终端体验。</p>
+<h2>将每个编码角色与正确的模型相匹配</h2>
+<p>Claude Code 已经将您的工作分为三个内部角色：用于架构和艰难调试的重型规划器、用于标准代码编辑的日常驱动程序以及用于后台子代理、存储库搜索和日志摘要的快速助手。大多数人将每个插槽都指向一种昂贵的专有型号。</p>
+<p>这种单一模型的设置会减慢简单任务的速度，并消耗您日常文件搜索的津贴。将这些插槽分配给擅长每项工作的模型，效果明显更好：</p>
+<ul><li><strong>快速搜索和后台循环（DeepSeek V4.1 Flash）：</strong> 专为速度而打造。将其分配给存储库 grep 循环、测试输出摘要和快速样板编辑，以便子代理立即返回答案，而不是占用您的繁重推理预算。</li><li><strong>日常功能工作 (GLM-5.3)：</strong> 可靠的工具调用和干净的多文件编辑使其成为日常功能构建、迁移和重构的强大默认设置。</li><li><strong>深度架构和硬调试（Kimi K3.1 Pro 或 Claude Opus 5.5）：</strong> 保存最繁重的推理模型，以应对棘手的跨模块错误、设计计划和不熟悉的代码库，其中第一次通过正确可以节省数小时。</li></ul>
+<p>如果较弱的模型因严重的 TypeScript 错误而循环 30 次，即使令牌很便宜，您也会浪费时间。当代码变得混乱时，按任务路由可以让您快速执行简单的步骤并获得真正的推理深度。</p>
+<h2>在 Claude Code 中本地运行开源模型</h2>
+<p>在 <a href="https://inference.net/subscription/">Inference Pass</a> 上，每个计划都包含一次定期订阅下的全部 24 个托管开放权重和前沿模型（DeepSeek、GLM、Kimi、Claude、GPT、Gemini 和 Grok）。连接拆分角色 Claude Code 设置需要使用 Inference 命令行工具 (<code>@inference/cli</code>) 执行三个命令，该工具会在更改任何内容之前备份现有的 <code>~/.claude/settings.json</code>：</p>
+<p>巴什</p>
+<pre><code>npm install -g @inference/cli
+inf auth login
+
+inf pass on claude \
+  --model glm-5.3 \
+  --opus moonshotai/kimi-k3.1-pro \
+  --sonnet glm-5.3 \
+  --haiku deepseek-v4.1-flash-1214</code></pre>
+<p>传递<code>--haiku deepseek-v4.1-flash-1214</code>还会绑定Claude Code的small-fast和subagent模型设置，因此后台搜索和上下文压缩会自动路由到DeepSeek V4.1 Flash。使用 <code>inf pass status</code> 随时检查您的剩余配额，或使用 <code>inf pass off claude</code> 干净地恢复原始配置。完整选项位于 <a href="https://inference.net/docs/cli/">命令行工具文档</a> 和 <a href="https://inference.net/docs/integrations/claude-code/">Claude 代码集成指南</a>。</p>
+<h3>更喜欢按量付费、每月零承诺？</h3>
+<p>如果您每周只打开 Claude Code 几个小时或者想要用于自动化管道的计量密钥，则不需要订阅。在 <a href="https://inference.net/dashboard/api-keys/">API 密钥</a> 中创建项目密钥（新帐户在首次符合条件的付款时会收到 <code>$5</code> 欢迎积分），并使用标准环境变量将 Claude 代码指向 Inference.net：</p>
+<p>巴什</p>
+<pre><code>export INFERENCE_API_KEY=&quot;inf_sk_...&quot;
+export ANTHROPIC_BASE_URL=&quot;https://api.inference.net&quot;
+export ANTHROPIC_AUTH_TOKEN=&quot;$INFERENCE_API_KEY&quot;
+export ANTHROPIC_MODEL='glm-5.3[1m]'
+export ANTHROPIC_DEFAULT_OPUS_MODEL='moonshotai/kimi-k3.1-pro[1m]'
+export ANTHROPIC_DEFAULT_SONNET_MODEL='glm-5.3[1m]'
+export ANTHROPIC_DEFAULT_HAIKU_MODEL='deepseek-v4.1-flash-1214[1m]'
+export CLAUDE_CODE_SUBAGENT_MODEL='deepseek-v4.1-flash-1214[1m]'
+claude</code></pre>
+<p>有两个小细节几乎让每个人第一次都感到困惑。将 <code>/v1</code> 保留为 <code>ANTHROPIC_BASE_URL</code>，因为 Claude Code 自动附加 <code>/v1/messages</code>（添加 <code>/v1</code> 会导致 <code>404</code> 错误）。并在 <code>[1m]</code> 周围保留单引号，这样您的 shell 就不会将括号视为文件名模式。 Inference.net 去除了服务器上的 <code>[1m]</code> 后缀，同时启用了 Claude Code 内的完整上下文窗口。</p>
+<h2>选择适合您工作方式的计费方式</h2>
+<p>当工程师比较 Anthropic 消费者计划、按代币付费的 API 密钥和 Inference Pass 时，正确的选择取决于日常习惯：</p>
+<ul><li><strong>即用即付 API</strong> 适合紧张的时间表、自动构建脚本以及几乎完全在 DeepSeek V4.1 Flash 上进行编码的开发人员。在安静的几周里，您无需支付任何费用。请参阅我们的<a href="https://inference.net/guides/open-source-model-subscription-vs-pay-per-token-api/">订阅与按代币付费指南</a> 了解完整的交叉曲线。</li><li><strong>Inference Pass Starter</strong> 适合每天在 Claude Code、OpenCode 或 Codex 上编码的独立开发人员，他们希望在混合 GLM-5.3、Kimi K3.1 Pro 和偶尔的 Claude 轮流时实现可预测的计费。</li><li><strong>Inference Pass Pro 或 Fleet</strong> 适合运行多个并行 git 工作树并希望每周重置配额而不是在整个日历月内配给使用的大量日常代理用户。</li></ul>
+<p>新的 Inference.net 帐户还以在 SOC 2 Type II 控制下默认启用的<a href="https://inference.net/zero-data-retention/">零数据保留</a> 开始，这消除了公司存储库的常见安全障碍。如果您正在权衡其他终端编码工具和 Claude Code，请阅读我们的 <a href="https://inference.net/guides/claude-code-alternatives/">Claude Code 替代指南</a>。</p>
+<h2>方案详情及实时费用参考</h2>
+<p>如果您想检查这些工作流程背后的确切数字，以下是实际的 40 轮编码会话如何在模型之间进行比较，然后是截至 2026 年 12 月 16 日的推理通行证层和每个代币目录费率。</p>
+<p><img src="https://inference.net/assets/claude-code-cost-matrix-Bv1McSFX.png" alt="比较 DeepSeek V4.1 Flash (0.03 美元)、GLM-5.3 (0.16 美元)、Kimi K3.1 Pro (0.42 美元)、Claude Sonnet 4.6 (0.93 美元) 和 Claude Opus 5.5 (1.15 美元) 中每 40 回合 Claude Code 会话成本的水平条形图"></p>
+<p>使用 2026 年 12 月 16 日的实时目录费率估算 40 轮编码会话（具有自动提示缓存的 560K 输入令牌和 36K 输出令牌）的成本。</p>
+<h3>推理通行证计划</h3>
+<p>每层均包含全部 24 种计划型号。转弯估计假设使用单一模型；混合模型按比例从同一时期的津贴中提取。</p>
+<table><thead><tr><th>计划</th><th>每月价格</th><th>复位周期</th><th>并行流</th><th>DeepSeek 快闪</th><th>GLM-5.3 步速</th><th>Kimi K3.1 Pro 佩斯</th></tr></thead><tbody><tr><td><strong>入门</strong></td><td><code>$20/mo</code></td><td>每月</td><td>1 条流</td><td>~12,000 转/月</td><td>~2,400 转/月</td><td>~1,300 转/月</td></tr><tr><td><strong>专业版</strong></td><td><code>$100/mo</code></td><td>每周</td><td>2并联</td><td>~14,000 转/周</td><td>~2,800 转/周</td><td>~1,500 转/周</td></tr><tr><td><strong>舰队</strong></td><td><code>$200/mo</code></td><td>每周</td><td>4并联</td><td>~38,000 转/周</td><td>~7,600 转/周</td><td>~4,100 转/周</td></tr></tbody></table>
+<h3>实时每个代币目录费率</h3>
+<p>在典型的 40 轮重构中，系统提示和打开文件每轮都会重复，因此编码代理通常会看到大约 85% 的提示缓存命中率（84,000 个新输入令牌、476,000 个缓存读取和 36,000 个输出令牌）。以下费率来自 2026 年 12 月 16 日的 <code>GET https://api.inference.net/v1/models</code>。您可以在 <a href="https://inference.net/tools/llm-pricing-calculator/?preset=coding-agent">LLM 定价计算器</a> 中调整轮数和缓存费率。</p>
+<table><thead><tr><th>型号</th><th>API 标识符</th><th>上下文窗口</th><th>输入/缓存/输出 ($/1M)</th><th>40 轮会议</th></tr></thead><tbody><tr><td><a href="https://inference.net/models/deepseek-v4-1-flash-1214/">DeepSeek V4.1 闪存</a></td><td><code>deepseek-v4.1-flash-1214</code></td><td>1,040,000</td><td><code>$0.07</code> / <code>$0.007</code> / <code>$0.50</code></td><td><strong><code>$0.0272</code></strong></td></tr><tr><td><a href="https://inference.net/models/glm-5-3/">GLM-5.3</a></td><td><code>glm-5.3</code></td><td>1,048,576</td><td>1,048,576 <code>$0.32</code> / <code>$0.064</code> / <code>$2.80</code></td><td><strong><code>$0.1581</code></strong></td></tr><tr><td><a href="https://inference.net/models/kimi-k3-1-pro/">基米K3.1 Pro</a></td><td><code>moonshotai/kimi-k3.1-pro</code></td><td>1,048,576</td><td>1,048,576 <code>$1.35</code> / <code>$0.135</code> / <code>$6.75</code></td><td><strong><code>$0.4207</code></strong></td></tr><tr><td><a href="https://inference.net/models/">Claude Sonnet 4.6</a></td><td><code>claude-sonnet-4-6</code></td><td>1,000,000</td><td><code>$3.00</code> / <code>$0.30</code> / <code>$15.00</code></td><td><strong><code>$0.9348</code></strong></td></tr><tr><td><a href="https://inference.net/models/">Claude Opus 5.5</a></td><td><code>claude-opus-5-5</code></td><td>1,000,000</td><td><code>$4.00</code> / <code>$0.20</code> / <code>$20.00</code></td><td><strong><code>$1.1512</code></strong></td></tr></tbody></table>
+<p>在 22 个工作日内每天进行 10 个会话（每月 220 个会话）时，计量使用量在 Claude Opus 5.5 上约为 <code>$253</code>、在 GLM-5.3 上约为 <code>$35</code>、在 DeepSeek V4.1 Flash 上约为 <code>$6</code>。</p>
+<h2>常见问题</h2>
+<h3>我可以在 Claude Code 中使用开源模型而不运行代理吗？</h3>
+<p>是的。 Inference.net 在 <code>https://api.inference.net/v1/messages</code> 上本地实现了 Anthropic Messages 协议。使用 Inference Pass 计划运行 <code>inf pass on claude</code>，或将 <code>ANTHROPIC_BASE_URL</code> 指向 <code>https://api.inference.net</code>（不含 <code>/v1</code>）以直接使用 DeepSeek V4.1 Flash、GLM-5.3 和 Kimi K3.1 Pro。</p>
+<h3>Inference Pass 是否包括 Claude 和 GPT 模型以及开放权重模型？</h3>
+<p>是的。每个 Inference Pass 层都包含所有 24 个计划模型，涵盖 DeepSeek、GLM、Kimi、Claude、GPT、Gemini 和 Grok。您可以将繁重的架构工作分配给 Kimi K3.1 Pro 或 Claude Opus 5.5，同时在 DeepSeek V4.1 Flash 上运行例行搜索和测试循环。</p>
+<h3>2026 年 Claude Code 每月费用是多少？</h3>
+<p>您可以通过三种方式运行 Claude Code：在 Anthropic 消费者计划（<code>$20/mo</code> 的 Pro 版或 <code>$100/mo</code> 和 <code>$200/mo</code> 的 Max 版）上、按代币付费 API 计费或在 <a href="https://inference.net/subscription/">Inference Pass</a>（<code>$20/mo</code> Starter、<code>$100/mo</code> Pro 或 <code>$200/mo</code> Fleet）上本地访问开放权重和前沿模型。</p>
+<h3>跨模型典型的 40 轮编码会话需要多少费用？</h3>
+<p>对于 2026 年 12 月 16 日目录率、具有 560,000 个输入令牌、85% 缓存命中率和 36,000 个输出令牌的 40 轮会话，DeepSeek V4.1 Flash 的结果约为 <code>$0.03</code>、GLM-5.3 至 <code>$0.16</code>、Kimi K3.1 Pro 至 <code>$0.42</code>、Claude Sonnet 4.6 至<code>$0.93</code>，以及Claude Opus 5.5 至 <code>$1.15</code>。</p>
+<h3>即用即付何时比 20 美元/月订阅更便宜？</h3>
+<p>如果您专门在 DeepSeek V4.1 Flash 上进行编码，则一个月内大约需要 735 个完整的 40 回合会话才能在按代币付费计费上花费 <code>$20</code>。一旦您将 GLM-5.3、Kimi K3.1 Pro 或前沿模型混合到日常开发中，月票就开始有意义了。</p>
+<p>deepseek-v4.1-flash-1017</p>
+<p>输入 $0.07/1M 输出 $0.50/1MCached $0.006/1M1M 上下文</p>
+<p>1M 上下文、低成本编码和大批量自动化</p>
+<pre><code>curl https://api.inference.net/v1/chat/completions \
+  -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+    &quot;model&quot;: &quot;deepseek-v4.1-flash-1017&quot;,
+    &quot;messages&quot;: [
+      { &quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Write a concise TypeScript helper that retries a failed fetch with backoff.&quot; }
+    ]
+  }'</code></pre>
+<h2>相关阅读</h2>
+<p>返回所有指南</p>
+<p>指南2026 年 12 月 16 日</p>
+<p>开源模型订阅与按代币付费 API (2026)</p>
+<p>将固定费率 Inference Pass 编码计划与跨真实工作流程、并行代理和开放模型的收支平衡成本的按令牌付费 API 进行比较。</p>
+<p>指南2026 年 12 月 7 日</p>
+<p>使用开放权重模型运行 Claude 代码：设置和成本</p>
+<p>通过本机 /v1/messages 在 Kimi K3.1 Pro、DeepSeek V4.1 Flash 和 GLM-5.3 上运行 Claude Code。已验证环境变量、角色路由和 85% 缓存数学。</p>
+<p>指南2026 年 12 月 05 日</p>
+<p>Claude Code替代方案 (2026)：线束和开放模型</p>
+<p>比较 Claude Code 替代方案（Cursor、Cline、OpenCode、Codex）或通过 /v1/messages 在 DeepSeek ($0.08/1M) 和 GLM-5.3 上运行 Claude Code。</p>
+<p>指南2026 年 12 月 7 日</p>
+<p>适用于开放模型的Anthropic消息 API：设置和定价</p>
+<p>使用 Claude 代码、SDK 和提示缓存，通过本机 Anthropic /v1/messages 调用 Kimi K3.1 Pro、Kimi K3.1 Pro Cyber、DeepSeek V4.1 Flash 和 GLM-5.3。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>开源模型订阅与按 token 付费 API（2026）</title>
+      <link>https://inference.net/guides/open-source-model-subscription-vs-pay-per-token-api/</link>
+      <guid isPermaLink="true">https://inference.net/guides/open-source-model-subscription-vs-pay-per-token-api/</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Open-Source Model Subscription vs. Pay-Per-Token API (2026)</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/db643f65d0e0&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/db643f65d0e0&amp;lang=en">English</a></p>
+<p>原文标题：开源模型订阅与按 token 付费 API（2026）</p>
+<p>每隔几个月，就会有团队问：固定费率的模型订阅真的比按 token 付费更划算吗？大多数比较都会用一句含糊的“视情况而定”来回避这个问题。但当你要决定下个季度如何配置终端代理时，这种回答没多大帮助。</p>
+<p>实际上，订阅和按量计费的 API 面向的是截然不同的日常工作流程。只要看看自己平常一周是如何编写代码的，很快就能看出哪种选择更合适。</p>
+<h2>为什么混合模型编码工作流程更适合 Inference Pass</h2>
+<p>如今，几乎没人会整个月都只用一个模型。在一个普通的功能开发下午，你可能会用 DeepSeek V4.1 Flash 搜索代码库并快速运行测试循环，用 GLM-5.3 编写日常功能和重构代码，而当架构层面的 bug 需要深入推理时，则会用 Kimi K3.1 Pro 或 Claude Opus 5.5。</p>
+<p><a href="https://inference.net/subscription/">Inference Pass</a> 专为这种混合工作流程打造。你无需分别订阅三家供应商的服务，也不必每次打开大型文件都盯着计费数字不断跳动；每个 Pass 档位都以统一的固定方案提供全部 24 款托管开源权重模型和前沿模型。</p>
+<p>实际差异还不止于账单可预测：</p>
+<ul><li><strong>所有编码工具使用同一套配置。</strong> 一条命令即可同时配置 Claude Code、OpenCode、Codex、Pi、Grok 和 Claude Desktop，并在修改前备份现有设置。</li><li><strong>Pro 和 Fleet 每周重置额度。</strong> 如果按月重置，一周高强度的发布工作就可能耗尽大部分额度，导致你接下来的三周不得不省着用。Pro 和 Fleet 每七天补充一次额度；可选的预付超额用量让你在截止日期前用量激增时也能继续交付，不会被硬性锁定。</li><li><strong>并行代理流。</strong> 如果你同时运行多个 git worktree 或后台代理，Pro 可提供 2 条全速并行流，Fleet 可提供 4 条，因此代理不必排队等待彼此完成。</li></ul>
+<p>如果你每天都编写代码，而且经常在 GLM-5.3、Kimi K3.1 Pro 和前沿模型之间切换，固定订阅通常在月底之前就能回本。</p>
+<h2>按 token 付费何时更合适</h2>
+<p>订阅是为交互式、符合人工节奏的编码而设计的。在以下四种情况下，按量计费的按 token 付费 API 密钥显然更合适：</p>
+<ul><li><strong>自动化流水线和生产后端。</strong> GitHub Actions、后台脚本和面向客户的应用需要弹性容量，而不是按席位计费的交互式方案。按量计费的 API 密钥按照实时目录价格收费，不加价。</li><li><strong>轻度或偶尔编码。</strong> 如果你每周只在几个下午启动编码代理，那么在闲置周不产生费用，胜过一直承担每月固定费用。</li><li><strong>纯 DeepSeek V4.1 Flash 工作流程。</strong> DeepSeek V4.1 Flash 的按量计费价格已经足够低，独立开发者用它运行常规脚本，每月开销通常不超过几美元。</li><li><strong>高突发并发量。</strong> 付费的按 token 账户在开放访问路由上最高可扩展至每分钟 1,000 个请求，而不受交互式并行流数量的限制。</li></ul>
+<p>你不必让整个公司只采用其中一种方案。许多团队会让工程师使用 <a href="https://inference.net/subscription/">Inference Pass</a> 进行交互式终端编码，同时在同一个 Inference.net 账户下，为自动化测试和生产服务保留单独的按 token 付费项目密钥。</p>
+<h2>检查自己的用量并开始使用</h2>
+<p>猜测自己会运行多少次会话，是选错档位最简单的方式。先检查两个快速指标。</p>
+<p>如果你已经通过 API 密钥调用 Inference.net，打开 <a href="https://inference.net/dashboard/usage/">Usage</a> 查看过去 30 天的模型使用构成和缓存读取占比。如果你正准备搭建全新的配置，可以将典型的轮次数量输入 <a href="https://inference.net/tools/llm-pricing-calculator/?preset=coding-agent">LLM 定价与提示词缓存计算器</a>。</p>
+<p>如果订阅适合你的工作流程，使用 <a href="https://inference.net/docs/cli/">Inference 命令行工具</a> 不到一分钟即可完成配置：</p>
+<p>bash</p>
+<pre><code>npm install -g @inference/cli
+inf auth login
+inf pass on --all
+inf pass status</code></pre>
+<p><code>inf pass on --all</code> 会检测你机器上受支持的编码工具，先创建可还原的备份，并让你直接在终端中查看剩余额度。</p>
+<h2>盈亏平衡图表与实时价格参考</h2>
+<p>如果你想了解这些建议背后的确切临界值，以下图表和表格将一场真实的 40 轮编码会话（输入 token 总计 560,000 个，提示词缓存命中率为 85%，另有 36,000 个输出 token）与 <code>GET https://api.inference.net/v1/models</code> 返回的 2026 年 12 月 16 日实时目录价格进行对比。</p>
+<p><img src="https://inference.net/assets/pass-vs-payg-breakeven-DbfXVWk0.png" alt="折线图展示 Claude Opus 5.5、Kimi K3.1 Pro、GLM-5.3 和 DeepSeek V4.1 Flash 每月按量付费 API 支出，以及每月 40 轮编码会话的费用，并与 Inference Pass Starter、Pro 和 Fleet 的价格上限进行比较"></p>
+<p>使用 2026 年 12 月 16 日实时目录价格并启用自动提示词缓存时，每月按 token 付费的开销与 Inference Pass 各档位的对比。</p>
+<h3>达到 Starter（$20/mo）和 Pro（$100/mo）费用所需的会话数</h3>
+<table><thead><tr><th>Model</th><th>API Identifier</th><th>Input / Cached / Output ($/1M)</th><th>40-Turn Session</th><th>Crosses <code>$20/mo</code></th><th>Crosses <code>$100/mo</code></th></tr></thead><tbody><tr><td>DeepSeek V4.1 Flash</td><td><code>deepseek-v4.1-flash-1214</code></td><td><code>$0.07</code> / <code>$0.007</code> / <code>$0.50</code></td><td><code>$0.0272</code></td><td><strong>735 次会话</strong></td><td><strong>3,675 次会话</strong></td></tr><tr><td>GLM-5.3</td><td><code>glm-5.3</code></td><td><code>$0.32</code> / <code>$0.064</code> / <code>$2.80</code></td><td><code>$0.1581</code></td><td><strong>127 次会话</strong></td><td><strong>633 次会话</strong></td></tr><tr><td>Kimi K3.1 Pro</td><td><code>moonshotai/kimi-k3.1-pro</code></td><td><code>$1.35</code> / <code>$0.135</code> / <code>$6.75</code></td><td><code>$0.4207</code></td><td><strong>48 次会话</strong></td><td><strong>238 次会话</strong></td></tr><tr><td>Kimi K3.1 Pro Cyber</td><td><code>kimi-k3.1-pro-cyber</code></td><td><code>$2.00</code> / <code>$0.20</code> / <code>$10.00</code></td><td><code>$0.6232</code></td><td><strong>33 次会话</strong></td><td><strong>161 次会话</strong></td></tr><tr><td>Claude Opus 5.5</td><td><code>claude-opus-5-5</code></td><td><code>$4.00</code> / <code>$0.20</code> / <code>$20.00</code></td><td><code>$1.1512</code></td><td><strong>18 次会话</strong></td><td><strong>87 次会话</strong></td></tr></tbody></table>
+<h3>Inference Pass 档位概要</h3>
+<ul><li><strong>Starter（<code>$20/mo</code>，每月重置，1 条并行流）：</strong> 每月最多约可处理 12,000 轮 DeepSeek V4.1 Flash、2,400 轮 GLM-5.3、1,300 轮 Kimi K3.1 Pro、480 轮 Kimi K3.1 Pro Cyber，或 250 轮 Claude Opus 5.5。</li><li><strong>Pro（<code>$100/mo</code>，每周重置，2 条并行流）：</strong> 每月使用量约为 Starter 的 5.1 倍（每周约 14,000 轮 Flash、2,800 轮 GLM-5.3，或 1,500 轮 Kimi K3.1 Pro）。</li><li><strong>Fleet（<code>$200/mo</code>，每周重置，4 条并行流）：</strong> 每月使用量约为 Starter 的 13.8 倍（每周约 38,000 轮 Flash、7,600 轮 GLM-5.3，或 4,100 轮 Kimi K3.1 Pro）。</li></ul>
+<p>一名工程师每月运行 60 次 Kimi K3.1 Pro 会话，按量计费的 token 费用为 <code>$25.24</code>，已经超过 Starter 的价格。若在 GLM-5.3、Kimi K3.1 Pro 和 Claude Opus 5.5 上混合运行 250 次会话，按量付费的费用很容易达到 <code>$85</code> 到 <code>$160</code>。相比之下，纯用 DeepSeek V4.1 Flash 运行 100 次会话，总费用为 <code>$2.72</code>。</p>
+<h2>常见问题</h2>
+<h3>DeepSeek、GLM-5.3 和 Kimi 编码代理有固定费率订阅吗？</h3>
+<p>有。<a href="https://inference.net/subscription/">Inference Pass</a>（Starter <code>$20/mo</code>、Pro <code>$100/mo</code>、Fleet <code>$200/mo</code>）涵盖 24 款模型，包括 DeepSeek V4.1 Flash、GLM-5.3、Kimi K3.1 Pro、Kimi K3.1 Pro Cyber、Claude、GPT、Gemini 和 Grok。一套配置即可连接 Claude Code、OpenCode、Codex、Pi、Grok 和 Claude Desktop。</p>
+<h3>如果在重置前用完 Inference Pass 额度，会发生什么？</h3>
+<p>Starter 每月重置，Pro 和 Fleet 则每七天重置。你也可以在方案设置中启用由预付额度支持的按量超额计费，这样正在进行的编码会话就能继续运行，不会被硬性锁定。</p>
+<h3>一个 Inference.net 账户可以同时用于 Pass 订阅和自动化 API 密钥吗？</h3>
+<p>可以。Inference Pass 使用通过 Inference 命令行工具管理的专用方案密钥，供交互式编码代理使用；项目 API 密钥则继续按 token 计费，适用于生产应用、自动化流水线和批处理工作负载。</p>
+<h3>每月订阅何时比按 token 计费更划算？</h3>
+<p>根据 2026 年 12 月 16 日的实时价格，对于启用自动提示词缓存的 40 轮编码会话，<code>$20/mo</code> 的 Starter Pass 在 Claude Opus 5.5 会话达到 18 次、Kimi K3.1 Pro 会话达到 48 次，或 GLM-5.3 会话达到 127 次后即可回本。纯 DeepSeek V4.1 Flash 用量则要达到每月约 735 次会话，按量付费才会变得更贵。</p>
+<h3>为什么提示词缓存会对按 token 账单产生这么大影响？</h3>
+<p>编码代理每一轮都会重新发送系统提示词和检查过的文件。自动提示词缓存会根据模型不同，将重复前缀的费用降低 80% 到 98%；与未缓存的标价相比，按量计费账单通常可降低 3 倍到 5 倍。</p>
+<p>deepseek-v4.1-flash-1017</p>
+<p>输入 $0.07/1M输出 $0.50/1M缓存 $0.006/1M1M 上下文</p>
+<p>1M 上下文，适用于低成本编码和高用量自动化</p>
+<pre><code>curl https://api.inference.net/v1/chat/completions \
+  -H &quot;Authorization: Bearer $INFERENCE_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+    &quot;model&quot;: &quot;deepseek-v4.1-flash-1017&quot;,
+    &quot;messages&quot;: [
+      { &quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Write a concise TypeScript helper that retries a failed fetch with backoff.&quot; }
+    ]
+  }'</code></pre>
+<h2>延伸阅读</h2>
+<p>返回所有指南</p>
+<p>指南 2026年12月16日</p>
+<p>Claude Code 定价（2026）：方案、工作流程与开源 Pass</p>
+<p>通过 Inference Pass 或按 token 付费 API，使用 DeepSeek、GLM-5.3 和 Kimi 原生运行 Claude Code。涵盖模型路由、配置和完整成本细目。</p>
+<p>指南 2026年12月06日</p>
+<p>2026 年最便宜的 LLM API：已验证的每 1M token 价格与缓存计算</p>
+<p>对比 Inference.net 上每 1M 个新鲜、缓存和输出 token 费用最低的 LLM API 模型，并提供 40 轮编码代理和信息提取的成本计算。</p>
+<p>文章 2026年2月19日</p>
+<p>Llama 与 ChatGPT（2026）：开放权重模型与 GPT-5、GPT-6</p>
+<p>从基准测试、实时 API 定价和隐私方面，对比开放权重模型（Llama 4、DeepSeek V4.1、GLM-5.3、Kimi K3.1）与 GPT-5 和 GPT-6。</p>
+<p>文章 2025年6月17日</p>
+<p>面向开发者的最佳 AI API（2026）：实时定价与模型指南</p>
+<p>对比 2026 年最佳 AI API，涵盖无服务器 LLM、编码代理、语音、视觉和信息提取，并提供已验证的每 1M token 价格和代码。</p>]]></content:encoded>
+    </item>
     <item>
       <title>面向 DeepSeek 和 Kimi 的 Cline 与 Roo Code API 配置</title>
       <link>https://inference.net/guides/cline-roo-code-deepseek-kimi-setup/</link>
@@ -4058,7 +4363,7 @@ fast claude on \
       <link>https://inference.net/guides/deepseek-api-pricing/</link>
       <guid isPermaLink="true">https://inference.net/guides/deepseek-api-pricing/</guid>
       <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：DeepSeek API Pricing (2026): From $0.08/1M</description>
+      <description>原文标题：DeepSeek API Pricing: Models and Caching</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/edf4d5b63ce3&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/edf4d5b63ce3&amp;lang=en">English</a></p>
 <h2>Inference.net 上的 DeepSeek API 实时价格</h2>
 <p>在 Inference.net 上，<code>deepseek-v4.1-flash-1017</code> 的 DeepSeek API 价格低至<strong>每 100 万输入 token <code>$0.08</code></strong>、<strong>每 100 万输出 token <code>$0.635</code></strong>、<strong>每 100 万缓存输入读取 token <code>$0.007</code></strong>；该模型的上下文窗口为 1,040,000 token，支持视觉和工具调用。所有标准 DeepSeek 路由均可通过同一个 API key 访问 OpenAI <code>/v1/chat/completions</code>、<code>/v1/responses</code> 和原生 Anthropic <code>/v1/messages</code>，按量计费，不加价。</p>
@@ -6289,1163 +6594,6 @@ print(product.model_dump_json(indent=2))</code></pre>
 <p>比较 open-weight 模型与前沿模型、context window 及每 token 定价。</p>
 <p>Inference Pass 套餐</p>
 <p>为 coding agent 和大规模 OpenAI-compatible API 工作负载提供可预期的按月访问服务。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>商品数据提取：把电商 HTML 变成有类型的 feed</title>
-      <link>https://inference.net/content/product-data-extraction/</link>
-      <guid isPermaLink="true">https://inference.net/content/product-data-extraction/</guid>
-      <pubDate>Sat, 20 Jun 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Product Data Extraction: E-Commerce HTML to a Typed Feed</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/2018f105cef4&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/2018f105cef4&amp;lang=en">English</a></p>
-<h1>商品数据提取：把电商 HTML 变成有类型的 feed</h1>
-<h2>商品数据提取到底指什么</h2>
-<p>如果你在运营一个商品目录（catalog）、一个 marketplace，或者一条数据摄取流水线，那商品数据提取里轻松的那一半你多半已经解决了：你能把成千上万个商品页的 HTML 拉下来。难的是之后的一切。每个站点的标记方式都不一样，每个模板都会随时间漂移，而你需要在所有这些页面里拿到<em>同一份</em>商品记录。大多数流水线就是在这里退化成一堆脆弱的、按站点定制的 selector，上线一周后就失效。</p>
-<p>商品数据提取，是把任意一个电商商品页的 HTML 转换成一条有类型、经过校验的商品记录（name、price、规格、variant 等）的过程：该记录遵循一份稳定的 schema，可以直接载入下游 feed。它和抓取页面不是一回事，也和为搜索引擎发布 schema.org 标记不是一回事。它是脏标记变成干净、合规 JSON 的那一步。</p>
-<p>这个区分之所以重要，是因为它告诉你质量在哪一环被赢得或丢掉。抓取要么成功、要么失败，没多少微妙之处。抽取才是字段准确率、schema 遵从度与跨模板一致性真正所在的地方，也正是悄悄吃掉你工程时间的那一环。为这项任务而训练的模型，能在每一个页面上给你严格、符合 schema 的 JSON，而不是你要永远维护的 selector。Schematron 是 Inference.net 专门训练来从脏 HTML 中抽取干净、有类型 JSON 的长上下文模型家族，本指南就建立在它之上。</p>
-<p><em>图 1：商品数据提取流水线。Schematron 是抽取层；抓取、清洗、校验与 feed 格式化都是你自己拥有的、彼此独立、可替换的步骤。</em></p>
-<p>本文走完整个闭环：先设计一次商品 schema，清洗 HTML，调用模型，校验结果，格式化你的 feed，再把它扩展到许多站点。如果你想要把脏 HTML 变成有类型 JSON 的更大框架，我们那篇 <a href="https://inference.net/content/html-to-json-extraction-api/">HTML 转 JSON 抽取 API</a> 指南已经讲过。</p>
-<h2>让爬取与抓取独立于抽取</h2>
-<p>在写任何代码之前，你能做的最有用的一件事，是把流水线拆成层，并让它们彼此独立。一条商品数据提取流水线有五项不同的工作：</p>
-<ul><li><strong>抓取或爬取</strong>商品页，用你现有的技术栈（requests、无头浏览器，或某个 fetch API）。</li><li><strong>清洗</strong>HTML，剥掉 script、style 与模板样板。</li><li><strong>抽取</strong>你关心的字段：把清洗后的 HTML 与一份 schema 发给模型。</li><li><strong>校验</strong>类型化的结果，对照你的 schema 与业务规则。</li><li><strong>格式化并存储</strong>记录，写入你的下游 feed。</li></ul>
-<p>Schematron 只承担其中一项：抽取。它不是 proxy 网络，不是浏览器自动化层，也不是反爬工具，它也不打算成为这些。抓取页面是你的事，用任何已经对你有效的工具去做。把抓取与抽取保持为彼此独立、可替换的层，正是全部要点：2026 年的 marketplace 页面比过去更难取到，你需要能在不碰结果如何组织的前提下改变抓取方式。</p>
-<p>这也是为什么围绕 schema 构建的商品抓取 API，比围绕 selector 构建的更容易扩展。抽取层不关心 HTML 是哪个 fetcher 产出的，所以同一套抽取逻辑能在爬取层每一次变动后存活下来。如果你用 Python 工作，同样的 fetch-clean-extract 循环，我们在 <a href="https://inference.net/content/ai-web-scraping-python/">Python 中的 AI 网页抓取</a> 演练里一步一步铺开了。</p>
-<h2>设计商品 schema</h2>
-<p>schema 是整个流水线里最重要的产物，因为对 Schematron 来说它是<em>唯一</em>的控制面。模型不接受带指令的 system 或 user prompt。它读你的 schema（字段名、类型与描述），返回符合它的 JSON。你想让模型做的一切，都必须表达在 schema 本身里。</p>
-<h3>必填字段与选填字段</h3>
-<p>第一个决定是哪些字段必填、哪些选填。一个字段只有在每个有效商品上都出现时才必填；如果页面可以合法地省略它，就把它设为选填并给一个合理的默认值，这样一个缺失值不会让整次抽取失败。实际做法是 <code>name</code> 与 <code>price</code> 必填，而几乎其他所有字段（规格、标签、variant、图片、面包屑、货币、库存状态、标识符、品牌）都是选填，并默认成空值。</p>
-<table><thead><tr><th>字段</th><th>是否必填？</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>name</code></td><td>必填</td><td>string</td><td>精确的商品名称</td></tr><tr><td><code>price</code></td><td>必填</td><td>number</td><td>主价格，不是划线价</td></tr><tr><td><code>currency</code></td><td>选填</td><td>string</td><td>ISO 代码，例如 USD</td></tr><tr><td><code>availability</code></td><td>选填</td><td>string</td><td>库存状态</td></tr><tr><td><code>sku</code> / <code>gtin</code></td><td>选填</td><td>string</td><td>商品标识符</td></tr><tr><td><code>brand</code></td><td>选填</td><td>string</td><td>品牌或制造商</td></tr><tr><td><code>specs</code></td><td>选填</td><td>object / map</td><td>嵌套对象或 string 到 string 的映射</td></tr><tr><td><code>variants</code></td><td>选填</td><td>list of objects</td><td>尺码、颜色、价格</td></tr><tr><td><code>tags</code></td><td>选填</td><td>list of strings</td><td>标签</td></tr><tr><td><code>images</code></td><td>选填</td><td>list of strings</td><td>图片 URL</td></tr></tbody></table>
-<p><em>必填字段出现在每个有效商品上；选填字段默认为空，这样一个缺失值不会让抽取失败。</em></p>
-<h3>规格、variant、标签、图片与面包屑</h3>
-<p>真实的商品页承载的不只是名称和价格，而这些形状每一个都能干净地映射到某种 schema 构造。规格在你事先知道键的情况下可以是一个嵌套的类型化对象（RAM、存储、重量），在键随商品变化时则是 <code>dict[str, str]</code>。variant 是对象列表（每个都有自己的尺码、颜色、SKU 和价格）。标签、图片 URL 与面包屑路径都是字符串列表。</p>
-<p>因为这里没有 prompt，字段描述承担了通常由指令承担的工作。一段写着“商品的主价格，而不是划掉的目录价”或“标题或主标题中显示的确切商品名称”的 <code>description</code>，告诉模型如何消解每个真实页面里都存在的歧义。下面是同时以 Pydantic 与 Zod 给出的可复用 schema：</p>
-<p>python</p>
-<pre><code>from pydantic import BaseModel, Field
-
-class Variant(BaseModel):
-    sku: str | None = Field(default=None, description=&quot;Variant SKU or identifier.&quot;)
-    title: str | None = Field(default=None, description=&quot;Variant name, e.g. size or color.&quot;)
-    price: float | None = Field(default=None, description=&quot;Variant price if it differs from the primary price.&quot;)
-
-class Product(BaseModel):
-    # Required: present on every valid product.
-    name: str = Field(
-        ...,
-        description=&quot;Exact product name as shown in the title or primary heading.&quot;,
-    )
-    price: float = Field(
-        ...,
-        description=&quot;Primary price of the product, not a struck-through list price.&quot;,
-    )
-
-    # Optional: frequently missing, so default to empty values instead of failing.
-    currency: str | None = Field(default=None, description=&quot;ISO currency code, e.g. USD.&quot;)
-    availability: str | None = Field(default=None, description=&quot;Stock status, e.g. in stock or out of stock.&quot;)
-    sku: str | None = Field(default=None, description=&quot;Primary SKU or GTIN if present.&quot;)
-    brand: str | None = Field(default=None, description=&quot;Brand or manufacturer name.&quot;)
-    specs: dict[str, str] = Field(
-        default_factory=dict,
-        description=&quot;Key product specifications as name/value pairs.&quot;,
-    )
-    variants: list[Variant] = Field(
-        default_factory=list,
-        description=&quot;Purchasable variants such as size or color options.&quot;,
-    )
-    tags: list[str] = Field(
-        default_factory=list,
-        description=&quot;Tags or labels assigned to the product.&quot;,
-    )
-    images: list[str] = Field(
-        default_factory=list,
-        description=&quot;Image URLs for the product.&quot;,
-    )
-    breadcrumbs: list[str] = Field(
-        default_factory=list,
-        description=&quot;Category breadcrumb trail from the page.&quot;,
-    )</code></pre>
-<p>typescript</p>
-<pre><code>import { z } from &quot;zod&quot;;
-
-const Variant = z.object({
-  sku: z.string().optional().describe(&quot;Variant SKU or identifier.&quot;),
-  title: z.string().optional().describe(&quot;Variant name, e.g. size or color.&quot;),
-  price: z
-    .number()
-    .optional()
-    .describe(&quot;Variant price if it differs from the primary price.&quot;),
-});
-
-export const Product = z.object({
-  // Required: present on every valid product.
-  name: z
-    .string()
-    .describe(&quot;Exact product name as shown in the title or primary heading.&quot;),
-  price: z
-    .number()
-    .describe(&quot;Primary price of the product, not a struck-through list price.&quot;),
-
-  // Optional: frequently missing, so default to empty values instead of failing.
-  currency: z.string().optional().describe(&quot;ISO currency code, e.g. USD.&quot;),
-  availability: z
-    .string()
-    .optional()
-    .describe(&quot;Stock status, e.g. in stock or out of stock.&quot;),
-  sku: z.string().optional().describe(&quot;Primary SKU or GTIN if present.&quot;),
-  brand: z.string().optional().describe(&quot;Brand or manufacturer name.&quot;),
-  specs: z
-    .record(z.string())
-    .default({})
-    .describe(&quot;Key product specifications as name/value pairs.&quot;),
-  variants: z
-    .array(Variant)
-    .default([])
-    .describe(&quot;Purchasable variants such as size or color options.&quot;),
-  tags: z
-    .array(z.string())
-    .default([])
-    .describe(&quot;Tags or labels assigned to the product.&quot;),
-  images: z
-    .array(z.string())
-    .default([])
-    .describe(&quot;Image URLs for the product.&quot;),
-  breadcrumbs: z
-    .array(z.string())
-    .default([])
-    .describe(&quot;Category breadcrumb trail from the page.&quot;),
-});</code></pre>
-<h2>从脏 HTML 到有类型的记录：一个完整示例</h2>
-<p>schema 在手，流水线剩下的部分就很短了。我们拿一段故意做得很脏的商品片段，把它一路跑到一条通过校验的记录。无论页面来自大型 marketplace 还是小店，工作形态都一样，因为驱动抽取的是 schema，而不是按站点定制的 selector。</p>
-<h3>先清洗 HTML</h3>
-<p>Schematron 是在用 <code>lxml</code> 预先清洗过的 HTML 上训练的——去掉 script、style 与内联 JavaScript——所以让你的预处理与之一致，能提升准确率并减少 token 数。其他工具（Readability、Trafilatura、BeautifulSoup，甚至针对性的正则）都可以接受；<code>lxml</code> 只是恰好与训练时的做法匹配。清洗时宁可少删、不要多删，因为模型对残留噪声很鲁棒。</p>
-<p>python</p>
-<pre><code>import lxml.html as LH
-from lxml.html.clean import Cleaner
-
-HTML_CLEANER = Cleaner(
-    scripts=True,
-    javascript=True,
-    style=True,
-    inline_style=True,
-    safe_attrs_only=False,
-)
-
-def strip_noise(html: str) -&gt; str:
-    &quot;&quot;&quot;Remove scripts, styles, and JavaScript from HTML using lxml.&quot;&quot;&quot;
-    if not html or not html.strip():
-        return &quot;&quot;
-    try:
-        doc = LH.fromstring(html)
-        cleaned = HTML_CLEANER.clean_html(doc)
-        return LH.tostring(cleaned, encoding=&quot;unicode&quot;)
-    except Exception:
-        return &quot;&quot;</code></pre>
-<p>下面是抓取并做一次轻度清洗后你会面对的那类输入：不一致的标签、内联样式，以及散落在标记各处的商品事实。</p>
-<p>html</p>
-<pre><code>&lt;nav class=&quot;breadcrumbs&quot;&gt;
-  &lt;a href=&quot;https://store.example.com/&quot;&gt;Home&lt;/a&gt; &amp;raquo; &lt;a href=&quot;https://store.example.com/laptops&quot;&gt;Laptops&lt;/a&gt; &amp;raquo; &lt;span&gt;MacBook Pro M3&lt;/span&gt;
-&lt;/nav&gt;
-&lt;div id=&quot;item&quot; style=&quot;padding:0&quot;&gt;
-  &lt;h2 class=&quot;title&quot;&gt;MacBook Pro M3&lt;/h2&gt;
-  &lt;p&gt;Price: &lt;b&gt;$2,499.99&lt;/b&gt; USD&lt;/p&gt;
-  &lt;span class=&quot;stock&quot;&gt;In stock&lt;/span&gt;
-  &lt;ul info&gt;
-    &lt;li&gt;RAM: 16GB&lt;/li&gt;
-    &lt;li&gt;Storage: 512GB SSD&lt;/li&gt;
-  &lt;/ul&gt;
-  &lt;span class=&quot;tag&quot;&gt;laptop&lt;/span&gt;
-  &lt;span class=&quot;tag&quot;&gt;professional&lt;/span&gt;
-  &lt;span class=&quot;tag&quot;&gt;macbook&lt;/span&gt;
-  &lt;span class=&quot;tag&quot;&gt;apple&lt;/span&gt;
-&lt;/div&gt;</code></pre>
-<h3>带上 schema 调用 Schematron</h3>
-<p>这次调用用的是 OpenAI 兼容 API，所以如果你已经在用 OpenAI SDK，只需改 base URL 和 model id。把清洗后的 HTML 作为 user message，把 schema 通过 <code>response_format</code> 传进去，temperature 保持为 0（模型就是在这个设定下表现最好），就完成了。完整参考在 <a href="https://inference.net/docs/api/models/schematron/">Schematron 文档</a> 里。</p>
-<p>python</p>
-<pre><code>import os
-
-from openai import OpenAI
-
-from product_schema import Product
-from clean_html import strip_noise
-
-# Client setup (OpenAI-compatible)
-client = OpenAI(
-    base_url=&quot;https://api.inference.net/v1&quot;,
-    api_key=os.environ.get(&quot;INFERENCE_API_KEY&quot;),
-)
-
-with open(&quot;messy-product.html&quot;) as f:
-    html = strip_noise(f.read())
-
-resp = client.beta.chat.completions.parse(
-    model=&quot;inference-net/schematron-v2-small&quot;,
-    messages=[
-        {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: html},
-    ],
-    response_format=Product,
-    temperature=0,
-)
-
-print(resp.choices[0].message.parsed.model_dump_json(indent=2))</code></pre>
-<p>TypeScript 这条路思路相同，只是用 Zod 表达 schema：</p>
-<p>typescript</p>
-<pre><code>import OpenAI from &quot;openai&quot;;
-import { zodResponseFormat } from &quot;openai/helpers/zod&quot;;
-import { Product } from &quot;./product-schema&quot;;
-
-const openai = new OpenAI({
-  baseURL: &quot;https://api.inference.net/v1&quot;,
-  apiKey: process.env.INFERENCE_API_KEY,
-});
-
-const resp = await openai.chat.completions.parse({
-  model: &quot;inference-net/schematron-v2-small&quot;,
-  messages: [{ role: &quot;user&quot;, content: html }],
-  response_format: zodResponseFormat(Product, &quot;product&quot;),
-  temperature: 0,
-});
-
-console.log(resp.choices[0].message.content);</code></pre>
-<h3>JSON 输出</h3>
-<p>因为模型运行在严格 JSON 模式下，响应每一次都符合你的 schema。对于上面那个片段，你会得到一条干净、有类型的记录：</p>
-<p>json</p>
-<pre><code>{
-  &quot;name&quot;: &quot;MacBook Pro M3&quot;,
-  &quot;price&quot;: 2499.99,
-  &quot;currency&quot;: &quot;USD&quot;,
-  &quot;availability&quot;: &quot;In stock&quot;,
-  &quot;specs&quot;: {
-    &quot;RAM&quot;: &quot;16GB&quot;,
-    &quot;Storage&quot;: &quot;512GB SSD&quot;
-  },
-  &quot;tags&quot;: [
-    &quot;laptop&quot;,
-    &quot;professional&quot;,
-    &quot;macbook&quot;,
-    &quot;apple&quot;
-  ],
-  &quot;breadcrumbs&quot;: [
-    &quot;Home&quot;,
-    &quot;Laptops&quot;,
-    &quot;MacBook Pro M3&quot;
-  ]
-}</code></pre>
-<p>这就是以 JSON 格式做商品数据提取的核心：脏 HTML 进去，符合你 schema 的记录出来，页面下个月改版时也没有 selector 需要维护。</p>
-<h2>先校验，再信任记录</h2>
-<p>严格 JSON 模式保证输出符合 schema 的形状，但不保证这些值在业务上讲得通。一个价格可以解析成数字却仍然是错的；一个本该有货币的页面可能缺了货币。无论如何都要在摄取时校验：用 Pydantic（或你选的校验器）解析响应，显式处理校验错误，并加上你的 feed 所依赖的业务规则检查。</p>
-<p>python</p>
-<pre><code>from pydantic import ValidationError
-
-from product_schema import Product
-
-ALLOWED_CURRENCIES = {&quot;USD&quot;, &quot;EUR&quot;, &quot;GBP&quot;}
-
-def validate_record(raw: dict) -&gt; Product | None:
-    &quot;&quot;&quot;Return a validated Product, or None to route the record to a review queue.&quot;&quot;&quot;
-    try:
-        product = Product.model_validate(raw)
-    except ValidationError as exc:
-        # Shape did not match the schema. Send to a review queue, do not load.
-        print(f&quot;schema validation failed: {exc}&quot;)
-        return None
-
-    # Business rules: shape is valid, but the values still have to make sense.
-    if product.price &lt;= 0:
-        print(&quot;rejected: price must be greater than zero&quot;)
-        return None
-    if product.currency is not None and product.currency not in ALLOWED_CURRENCIES:
-        print(f&quot;rejected: unexpected currency {product.currency}&quot;)
-        return None
-
-    return product</code></pre>
-<p>这个模式很简单，但它是保护下游一切的闸门。能干净解析并通过你规则的记录流入 feed。失败的记录进入复核队列，而不是悄悄污染你的商品目录——这正是你不想在三周后才在生产里发现的那类 bug。这是刻意的双保险，而它几乎不花你什么成本。</p>
-<h2>格式化下游商品 feed</h2>
-<p>记录一旦通过校验，它就是你的规范商品对象，你可以把它塑造成消费方需要的任何形状。让抽取出的记录保持规范，feed 专属的映射放在单独一步里做，这样一次抽取就能同时服务商品目录导入、marketplace 上架格式与搜索索引文档，而不必重跑模型。</p>
-<p>python</p>
-<pre><code>from product_schema import Product
-
-def to_feed_row(product: Product) -&gt; dict:
-    &quot;&quot;&quot;Map a canonical Product into one downstream feed format.
-
-    Keep extraction and mapping separate so one extraction can serve many feeds.
-    &quot;&quot;&quot;
-    return {
-        &quot;title&quot;: product.name,
-        &quot;price&quot;: f&quot;{product.price:.2f}&quot;,
-        &quot;currency&quot;: product.currency or &quot;USD&quot;,
-        &quot;availability&quot;: product.availability or &quot;unknown&quot;,
-        &quot;brand&quot;: product.brand or &quot;&quot;,
-        &quot;attributes&quot;: product.specs,
-        &quot;labels&quot;: product.tags,
-        &quot;image_links&quot;: product.images,
-    }</code></pre>
-<p>把抽取与映射分开，能让两者都保持简单。抽取层为每个页面产出一条类型良好的记录，每个下游 feed 各自拥有一个薄薄的映射函数。当某个 feed 格式变化时，你改的是 mapper，而不是抽取。</p>
-<h2>把抽取扩展到许多站点</h2>
-<p>schema 优先的做法之所以能扩展，是因为它可以泛化。同一个 <code>Product</code> schema 能跑在任何来源的 HTML 上，因为抽取由 schema 驱动，而不是由针对某个站点 DOM 调好的 selector 驱动。往流水线里加一个新站点，通常意味着加一个 fetcher，而不是加一个新的 parser。</p>
-<p>要上量的话，改用异步 API，而不是同步调用一个个循环。Batch API 一次提交最多接受 50,000 个抽取任务，允许你异步轮询状态，还能在 24 小时窗口内发送可选的 webhook 更新。量小一些的批次，Group API 一次 payload 最多接受 50 个请求，并在这个组整体完成时给你一个单一回调。两者分别记录在 <a href="https://inference.net/docs/api/async/batch/">Batch API</a> 与 <a href="https://inference.net/docs/api/async/group/">Group API</a> 页面。</p>
-<p>扩展时要留意的一点是页面大小。每个请求都有很长但有限的上下文窗口，所以非常大的页面应当在抽取前分块，或裁剪到相关的区域。如果你在权衡这套编排要自己搭，还是靠一个托管层，我们那篇 <a href="https://inference.net/content/data-extraction-sdk/">抽取流水线的自建与采购</a> 文章梳理了其中的取舍。</p>
-<h2>成本如何：Schematron V2 Small 对比 Turbo</h2>
-<p>跑一次商品目录，成本主要由输入 token 主导，因为商品页很大，而返回的 JSON 很小。这使得每 token 的价格成为要优化的数字，也正是两个 V2 模型不同的地方。</p>
-<table><thead><tr><th>模型</th><th>输入（$/1M）</th><th>输出（$/1M）</th><th>适用场景</th></tr></thead><tbody><tr><td>V2 Small</td><td>$0.05</td><td>$0.25</td><td>最难的页面、复杂的 schema</td></tr><tr><td>V2 Turbo</td><td>$0.03</td><td>$0.15</td><td>高吞吐的商品目录任务</td></tr></tbody></table>
-<p><em>价格取自当前的模型页面。Turbo 在输入与输出上每 token 都便宜约 40%。</em></p>
-<p>上表给出两个标价：V2 Turbo 在输入 token 与输出 token 上都比 V2 Small 便宜约 40%。经验法则很直接：规模化、高吞吐、对成本敏感的商品目录任务用 Turbo；最难的页面、最复杂的 schema，或抽取质量最重要的最长文档，用 Small。</p>
-<p>给一个数量级上的概念：一个清洗过的商品页通常是几千个输入 token，外加一小段 JSON 输出，所以跑 1,000 个页面在 Turbo 上落在几十美分的低位区间。在这个价位，瓶颈几乎从来不是抽取模型。如果高吞吐抽取是你的默认需求，从 Schematron V2 Turbo 开始。</p>
-<h2>抽取效果有多好？Schematron V2 质量指标</h2>
-<p>持怀疑态度的数据工程师不该把“它返回干净的 JSON”当作信念接受，所以这里给出 Schematron V2 发布时的数字。因为模型运行在带 100% schema 遵从度的严格 JSON 模式下，合法 JSON 不是有趣的问题；字段质量才是。</p>
-<p><img src="https://inference.net/assets/v2-quality-_wJNQ5eI.png" alt="Schematron V2 抽取质量"></p>
-<p>Schematron V2 抽取质量——LLM-as-judge 得分（GPT 5.4，1-5 分量表）。</p>
-<p>在一项 LLM-as-judge 评测中（以 GPT 5.4 作裁判，按 1 到 5 分打分），Schematron V2 Small 得 4.060，V2 Turbo 得 4.039，两者彼此之间差之毫厘，与前一代 8B 模型的 4.070 相比也差之毫厘。在衡量网页搜索增强抽取的事实准确率的 SimpleQA 上，V2 Small 达到 83.10，V2 Turbo 达到 79.42，而 GPT-5 Nano 在无搜索条件下的基线是 8.54，这显示了通用模型在没有依据时会漂移得多远。在吞吐上，差距反转到 Turbo 这边：在单块 H100 上，以 10k 输入、500 输出的负载，Turbo 每秒跑 4.14 个请求，Small 为 2.47。</p>
-<p>结论与成本建议一致。Small 在质量上略胜 Turbo，Turbo 在速度上决定性地胜出，而两者都足够接近前沿质量，所以这个选择关乎吞吐与预算，而不是抽取会不会足够好。想更深入看这些模型如何被评估，见我们对 <a href="https://inference.net/content/best-llm-for-data-extraction/">抽取模型如何做基准测试</a> 的拆解。</p>
-<h2>Schematron 不适用的场景</h2>
-<p>一个受 schema 引导的抽取模型不是所有网页数据问题的答案，知道它不适合哪里能给你省时间。</p>
-<ul><li><strong>你的问题是抓取，不是结构化。</strong> 如果你在对抗速率限制、渲染或反爬防御，那是 crawler、proxy 或浏览器自动化的问题。抽取是在你拿到 HTML 之后才开始的。</li><li><strong>数据已经干净且机器可读。</strong> 如果页面暴露了格式良好的 JSON-LD，或站点提供了商品 API，直接解析就好。你不需要模型去读已经结构化的数据。</li><li><strong>你只有一个永不变的固定模板。</strong> 对于单一、稳定的页面布局，一个持续维护的 CSS 或 XPath selector 可能比任何一次模型调用都便宜。</li><li><strong>你的输入是扫描版 PDF 或图片。</strong> 那属于 OCR 与文档智能的地盘，不是 HTML 抽取。</li></ul>
-<p>对这些边界保持诚实，也正是流水线其余部分值得信任的原因：在脏而多变的 HTML 是真正问题的地方用模型，在其他地方用更简单的工具。</p>
-<h2>常见问题</h2>
-<p><strong>商品 schema 应该包含哪些字段？</strong> 让 <code>name</code> 与 <code>price</code> 必填，把其余（currency、availability、SKU 或 GTIN、brand、specs、variants、tags、images、breadcrumbs）当作带默认值的选填字段，这样一个缺失值不会让抽取失败。</p>
-<p><strong>如何处理商品 variant 与规格？</strong> 把 variant 建模成对象列表，每个对象都有自己的属性，比如尺码、颜色和价格；规格在键已知时建模成嵌套对象，在键随商品变化时建模成 string 到 string 的映射。字段描述告诉模型如何解释每一个。</p>
-<p><strong>我是发整页还是只发一部分？</strong> 得益于模型的长上下文窗口，你可以发很长的页面，但每个请求仍有有限的上限，所以在抽取前要把特别大的页面分块或裁剪到相关区域。</p>
-<p><strong>用 API 做商品数据提取要花多少钱？</strong> 按标价，Schematron V2 Small 是每百万输入 token 0.05 美元、每百万输出 token 0.25 美元，V2 Turbo 分别是 0.03 与 0.15，所以在 Turbo 上跑 1,000 个典型商品页，成本落在几十美分的低位。</p>
-<p><strong>同一个 schema 能跨不同站点用吗？</strong> 能。因为抽取是 schema 驱动而非 selector 驱动，一个 <code>Product</code> schema 就能跑在任何来源的 HTML 上，这正是该做法能跨许多站点扩展的全部原因。</p>
-<h2>结论</h2>
-<p>一旦你把商品数据提取当成由彼此独立的层组成的流水线——设计一次类型化 schema、清洗 HTML、发给受 schema 引导的模型、校验结果、映射进你的 feed，并用 batch API 扩展整件事——它就不再是一场没完没了的维护苦役。schema 是让下游每一步都可预测的契约，也是让一个抽取层服务你新增的每一个站点的东西。</p>
-<p>如果你想把一个真实的商品页变成一条有类型的记录，看它工作的最快方式，是拿你自己的 schema 和一页脏 HTML 跑一遍模型。</p>
-<h2>延伸阅读</h2>
-<ul><li><a href="https://inference.net/content/html-to-json-extraction-api/">HTML 转 JSON 抽取 API：从脏网页中抽取有类型的数据</a>。本指南所建立的“类型化抽取 vs DOM 转换器”基础。</li><li><a href="https://inference.net/content/ai-web-scraping-python/">Python 中的 AI 网页抓取：HTML 到校验过的 JSON</a>。Python 里完整的抓取、清洗与校验代码路径。</li><li><a href="https://inference.net/content/best-llm-for-data-extraction/">用于数据抽取的最佳 LLM：Schematron 质量指标</a>。如何在你自己的页面上对抽取质量做基准测试。</li><li><a href="https://inference.net/content/price-scraping/">用 AI 做价格抓取：把商品价格提取成 JSON</a>。当你只需要那个数字时，这条工作流中聚焦价格的那一切片。</li><li><a href="https://inference.net/content/best-web-scraping-api-ecommerce/">面向电商商品数据的最佳网页抓取 API</a>。如何按成本与质量给商品记录的抓取与抽取 API 打分。</li></ul>]]></content:encoded>
-    </item>
-    <item>
-      <title>竞品价格抓取：schema 优先的流水线</title>
-      <link>https://inference.net/content/competitor-price-scraping/</link>
-      <guid isPermaLink="true">https://inference.net/content/competitor-price-scraping/</guid>
-      <pubDate>Fri, 19 Jun 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Competitor Price Scraping: A Schema-First Pipeline</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/0142cb1d9f16&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/0142cb1d9f16&amp;lang=en">English</a></p>
-<h2>难点不在于抓取页面</h2>
-<p>如果你做竞品价格监控已经超过一个季度，就会知道，故障很少表现为服务中断。更常见的是，仪表盘不断更新，但显示的数字却是错的。竞争对手重新设计产品页模板后，你的选择器开始抓取带删除线的标价，而不是当前售价，却没有触发任何错误。流水线报告成功率为百分之百，同时悄悄把错误数据送入你的重新定价逻辑。</p>
-<p>竞品价格抓取，是指定期收集竞争对手网站上的产品价格，并将其转换成可与你自己的产品目录比较的规范化记录。难点通常不在于成功抓取某个页面一次，而在于按计划把数千个结构各异、频繁变化的竞品页面转换成干净、带类型的记录，同时不悄无声息地损坏下游数据。</p>
-<p>本指南为这项工作介绍一条 schema 优先的流水线：将所需的价格记录定义为带类型的 schema，把抓取与提取分开，并使用无论页面布局如何、都能返回严格符合 schema 的 JSON 的模型。我们会介绍必需的 schema 字段、去重与验证、通过 webhook 批量提取以支持定期运行、覆盖 1 万、10 万和 100 万个页面的真实成本模型，以及在静默故障影响定价决策之前将其发现的准确性检查。</p>
-<h2>为什么竞品价格页面会让基于规则的选择器失效</h2>
-<p>CSS 或 XPath 选择器把一个假设写进了规则：某个值位于特定页面 DOM 中的什么位置。这个假设很脆弱，因为页面不受你控制。竞争对手会按自己的时间表改变布局，而不是按你的时间表。只要竞品价格抓取达到一定覆盖范围，就意味着要跟踪数十个网站，而每个网站都有自己的模板。</p>
-<p>见过几次之后，你就会发现这些失效模式很容易预料：</p>
-<ul><li><strong>由 JavaScript 渲染的价格。</strong> 许多零售商会在初始 HTML 加载后，在客户端注入价格，因此针对原始响应运行的选择器要么找不到内容，要么只能找到占位符。提取真实价格通常需要 headless browser；对于大型网站，仅仅轮换 IP 或 user agent 往往还不够。</li><li><strong>标价与促销价。</strong> 产品卡片同时显示带删除线的原价和当前售价。匹配第一个 <code>.price</code> 节点的选择器，会抓取新布局中排在最前面的那个值，而它未必是你想要的价格。</li><li><strong>A/B 测试与本地化布局。</strong> 同一个 URL 会针对不同会话返回不同的标记，而本地化页面还会改变货币符号、小数分隔符和库存表述。</li><li><strong>规格与组合商品的标记。</strong> 价格位于规格选择器或组合商品控件中；如果不知道选中的是哪个规格，“页面上的价格”本身就有歧义。</li><li><strong>反机器人拦截页。</strong> 验证页面返回的是完全不同的 DOM，简单的选择器要么失效，要么更糟，匹配到了拦截页上的某个内容。</li></ul>
-<p>现在，把这些问题乘以你跟踪的所有竞争对手，再乘以各家使用的所有页面模板。选择器的维护成本只会不断增长，而每次失效都可能让错误数值悄然流入下游，而不是产生明确的报错。</p>
-<p>schema 采用相反的思路。你不描述某个值在 DOM 中的位置，而是描述自己需要的内容：一条包含报价、货币和库存状态的记录。按照这一 schema 提取的模型读取的是页面的含义，而不是页面结构，因此布局变化不会破坏约定。下面是竞品页面实际可能返回的杂乱标记：</p>
-<p>html</p>
-<pre><code>&lt;div class=&quot;product&quot; data-sku=&quot;EXT-4421&quot;&gt;
-  &lt;h1 class=&quot;pdp-title&quot;&gt;Aurora 14&quot; Ultrabook (16GB / 512GB)&lt;/h1&gt;
-
-  &lt;div class=&quot;price-block&quot;&gt;
-    &lt;span class=&quot;was&quot; aria-label=&quot;original price&quot;&gt;&lt;s&gt;$1,299.00&lt;/s&gt;&lt;/span&gt;
-    &lt;span class=&quot;now&quot; data-testid=&quot;price&quot;&gt;$1,099.00&lt;/span&gt;
-    &lt;span class=&quot;ccy&quot;&gt;USD&lt;/span&gt;
-  &lt;/div&gt;
-
-  &lt;p class=&quot;stock in-stock&quot;&gt;In stock - ships in 1-2 days&lt;/p&gt;
-
-  &lt;div class=&quot;variant-picker&quot;&gt;
-    &lt;button class=&quot;variant selected&quot; data-variant=&quot;16-512&quot;&gt;16GB / 512GB&lt;/button&gt;
-    &lt;button class=&quot;variant&quot; data-variant=&quot;32-1tb&quot;&gt;32GB / 1TB (+$240.00)&lt;/button&gt;
-  &lt;/div&gt;
-
-  &lt;script type=&quot;application/ld+json&quot;&gt;
-    {&quot;@type&quot;:&quot;Product&quot;,&quot;offers&quot;:{&quot;price&quot;:&quot;1099.00&quot;,&quot;priceCurrency&quot;:&quot;USD&quot;}}
-  &lt;/script&gt;
-  &lt;style&gt;.price-block .was{color:#999}&lt;/style&gt;
-&lt;/div&gt;</code></pre>
-<p>其中混杂着标价、当前售价、货币、库存文字、规格标记和 script 标签。基于选择器的流水线需要为每种特殊情况编写一条规则，而 schema 优先的流水线只需要一个 schema。</p>
-<h2>流水线：抓取、提取、验证、存储</h2>
-<p>写代码之前，先确定系统的整体结构。一条可靠耐用的竞品价格抓取流水线包含五个阶段，而让它经得起变化的关键，是严格分开抓取与提取：</p>
-<ul><li><strong>抓取或渲染</strong>：用现有的 crawler 与代理工具栈获取每个竞品页面。</li><li><strong>预清理</strong>：用 <code>lxml</code> 清理 HTML，去掉脚本、样式和模板性内容。</li><li><strong>提取</strong>：将清理后的 HTML 和响应 schema 发送给一个由 schema 引导的模型，由其返回严格的 JSON。</li><li><strong>验证与去重</strong>：检查记录，再把置信度较低的结果送入复核队列。</li><li><strong>存储</strong>：将验证通过的记录写入价格历史表，供下游定价和告警系统读取。</li></ul>
-<p>之所以要严格划清第一阶段与第三阶段的边界，是因为它们是不同的问题，需要不同的工具。抓取解决的是可用性和反机器人问题，依靠代理与 headless browser；提取解决的是正确性问题，依靠 schema。这里的 <a href="https://inference.net/docs/api/models/schematron/">Schematron</a> 是提取层：它不爬取页面、不渲染 JavaScript、不解 CAPTCHA，也不轮换代理。如果你在 crawler 与提取模型之间二选一，那就问错了问题，因为你需要在不同阶段同时使用二者。</p>
-<p>正在渲染图表……</p>
-<p><em>图 1：schema 优先的竞品价格监控流水线</em></p>
-<p>schema 是贯穿这张图中间部分的稳定约定。只要记录结构保持不变，上游可以更换任何供应商，下游也可以更换任何消费方。</p>
-<h2>价格监控必需的 schema</h2>
-<p>schema 是整条流水线中最重要的设计决策，因为它既是提取约定，也是验证约定。对于价格监控，一条记录至少需要七个字段：</p>
-<ul><li><strong><code>sku</code></strong>——你的内部产品标识符，用来把竞品商品映射回自己的产品目录。</li><li><strong><code>competitor</code></strong>——竞争对手的域名或名称，用来明确记录的来源。</li><li><strong><code>offer_price</code></strong>——当前实际可购买的价格，必须是数字而不是字符串。</li><li><strong><code>currency</code></strong>——ISO 4217 代码，确保不会把 10 美元与 10 欧元当作相等的金额比较。</li><li><strong><code>availability</code></strong>——受约束的枚举值（有货、缺货、预购、未知），而不是自由文本。</li><li><strong><code>captured_at</code></strong>——抓取时间戳，它让一堆记录构成价格历史。</li><li><strong><code>evidence</code></strong>——读取价格时依据的确切文本。大多数流水线会忽略这个字段，而它恰恰能让静默故障得到审计。</li></ul>
-<p>证据字段是大多数团队都会跳过的内容，值得单独用一段来说明。当复核人员发现价格一夜之间变动 40% 时，要区分真实促销与提取出错，最快的方法就是阅读模型提取数字所依据的原文。存储这些文本几乎没有成本；第一次帮你避免根据页面上根本不存在的数字重新定价时，它就已经值回成本。</p>
-<p>由于提取模型没有 prompt 或指令通道，你希望施加的所有引导都必须放在 schema 本身之中：字段类型、必填标记和字段描述。要消除标价与促销价的歧义，就需要写入“当前实际可购买的价格，而不是带删除线的标价”这样的描述，除此之外没有别处可写。将 temperature 保持为零，以实现确定性的提取。</p>
-<h3>用 Python（Pydantic）定义 schema</h3>
-<p>在 Python 中，一份 Pydantic model 定义即可同时提供 schema 和 validator：</p>
-<p>python</p>
-<pre><code>from enum import Enum
-
-from pydantic import BaseModel, Field
-
-class Availability(str, Enum):
-    in_stock = &quot;in_stock&quot;
-    out_of_stock = &quot;out_of_stock&quot;
-    preorder = &quot;preorder&quot;
-    unknown = &quot;unknown&quot;
-
-class PriceRecord(BaseModel):
-    sku: str = Field(
-        ...,
-        description=&quot;Your internal product identifier used to match this listing to your catalog.&quot;,
-    )
-    competitor: str = Field(
-        ...,
-        description=&quot;The competitor's domain or brand name.&quot;,
-    )
-    offer_price: float = Field(
-        ...,
-        description=(
-            &quot;The current purchasable price as a number, not the struck-through &quot;
-            &quot;list price. If a variant is selected, use the selected variant's price.&quot;
-        ),
-    )
-    currency: str = Field(
-        ...,
-        description=&quot;ISO 4217 currency code, e.g. USD, EUR, GBP.&quot;,
-    )
-    availability: Availability = Field(
-        ...,
-        description=&quot;Stock status read from the page.&quot;,
-    )
-    captured_at: str = Field(
-        ...,
-        description=&quot;ISO 8601 timestamp of when the page was fetched.&quot;,
-    )
-    evidence: str = Field(
-        ...,
-        description=(
-            &quot;The exact source text the offer price was read from, copied verbatim &quot;
-            &quot;from the page so a reviewer can audit the extraction.&quot;
-        ),
-    )
-    list_price: float | None = Field(
-        default=None,
-        description=&quot;The struck-through original price, if shown.&quot;,
-    )
-    seller: str | None = Field(
-        default=None,
-        description=&quot;The seller or merchant name, if distinct from the competitor.&quot;,
-    )</code></pre>
-<p><code>availability</code> 上的枚举和 <code>offer_price</code> 上的描述并非装饰。对于存在歧义的页面，这是你告诉模型“价格”究竟指什么的唯一机制。</p>
-<h3>用 TypeScript（Zod）定义同一个 schema</h3>
-<p>如果你的流水线用 TypeScript 运行，Zod 可以表达完全相同的约定，而 <code>.describe()</code> 承载的也是同样的字段级引导：</p>
-<p>typescript</p>
-<pre><code>import { z } from &quot;zod&quot;;
-
-export const PriceRecord = z.object({
-  sku: z
-    .string()
-    .describe(
-      &quot;Your internal product identifier used to match this listing to your catalog.&quot;,
-    ),
-  competitor: z.string().describe(&quot;The competitor's domain or brand name.&quot;),
-  offerPrice: z
-    .number()
-    .describe(
-      &quot;The current purchasable price as a number, not the struck-through list price. If a variant is selected, use the selected variant's price.&quot;,
-    ),
-  currency: z.string().describe(&quot;ISO 4217 currency code, e.g. USD, EUR, GBP.&quot;),
-  availability: z
-    .enum([&quot;in_stock&quot;, &quot;out_of_stock&quot;, &quot;preorder&quot;, &quot;unknown&quot;])
-    .describe(&quot;Stock status read from the page.&quot;),
-  capturedAt: z
-    .string()
-    .describe(&quot;ISO 8601 timestamp of when the page was fetched.&quot;),
-  evidence: z
-    .string()
-    .describe(
-      &quot;The exact source text the offer price was read from, copied verbatim from the page so a reviewer can audit the extraction.&quot;,
-    ),
-  listPrice: z
-    .number()
-    .nullable()
-    .describe(&quot;The struck-through original price, if shown.&quot;),
-  seller: z
-    .string()
-    .nullable()
-    .describe(&quot;The seller or merchant name, if distinct from the competitor.&quot;),
-});</code></pre>
-<p>无论使用哪种语言，schema 都可以移植：同一种记录结构贯穿提取、验证和存储。</p>
-<h2>将页面抓取与字段提取分开</h2>
-<p>让一个工具在一次调用中完成抓取与提取，看起来很有吸引力。但请不要这样做：第一次出故障时，你就会明白原因。</p>
-<p>抓取与提取耦合时，代理服务中断和 schema 的 bug 从外部看毫无区别：都会生成空记录或错误记录。将二者拆开，抓取失败就是抓取失败，提取失败就是提取失败，你才能修复真正出了问题的部分。</p>
-<p>这种分离还会带来三项具体好处：</p>
-<ul><li><strong>缓存原始 HTML。</strong> 存储抓取到的 HTML 后，就可以使用改进后的 schema 再次提取，而无需支付重新抓取的费用。重新抓取成本高，且受 rate limit 限制；再次提取则很便宜。</li><li><strong>自由更换抓取供应商。</strong> 更换代理或 headless browser 服务商时，不用修改一行提取代码，因为提取阶段接触的始终只有 HTML。</li><li><strong>分别监控与计费。</strong> 抓取成本主要来自代理与渲染基础设施，提取则按 token 计费。保持分离，成本模型才能清楚易懂。</li></ul>
-<p>提取前值得做的一项预处理是清理 HTML。Schematron 训练时使用的是经过 <code>lxml</code> 预清理、去掉脚本、样式和行内 JavaScript 的 HTML，因此让你的预处理方式与训练一致，有助于提升提取质量和一致性。</p>
-<p>python</p>
-<pre><code>import lxml.html as LH
-from lxml.html.clean import Cleaner
-
-HTML_CLEANER = Cleaner(
-    scripts=True,
-    javascript=True,
-    style=True,
-    inline_style=True,
-    safe_attrs_only=False,
-)
-
-def strip_noise(html: str) -&gt; str:
-    &quot;&quot;&quot;Remove scripts, styles, and JavaScript from HTML using lxml.&quot;&quot;&quot;
-    if not html or not html.strip():
-        return &quot;&quot;
-    try:
-        doc = LH.fromstring(html)
-        cleaned = HTML_CLEANER.clean_html(doc)
-        return LH.tostring(cleaned, encoding=&quot;unicode&quot;)
-    except Exception:
-        return &quot;&quot;</code></pre>
-<p>Readability、Trafilatura 或 BeautifulSoup 等其他工具也可以；<code>lxml</code> 只是与训练预处理相匹配的那个选择，而清理时宁可少删，也不要删得太多。如果你想更完整地了解 Python 抓取与清理阶段，包括如何在提取前<a href="https://inference.net/content/ai-web-scraping-python/">先清理 HTML</a>，另有文章详细介绍了这一模式。先清理再提取的好处在于，模型接收到的是有效信号，而不是噪声；由于模型会<a href="https://inference.net/docs/api/structured-outputs/">严格遵守 schema</a>，返回的 JSON 结构始终符合你的 schema。</p>
-<h2>用 Schematron 提取价格记录</h2>
-<p>有了清理干净的页面和 schema，提取本身只需调用一次兼容 OpenAI 的 endpoint。将 HTML 作为 user message 传入，将 schema 作为响应格式传入，无需编写 prompt。</p>
-<p>python</p>
-<pre><code>import os
-from datetime import datetime, timezone
-
-from openai import OpenAI
-
-from lxml_clean import strip_noise
-from price_record_schema import PriceRecord
-
-client = OpenAI(
-    base_url=&quot;https://api.inference.net/v1&quot;,
-    api_key=os.environ.get(&quot;INFERENCE_API_KEY&quot;),
-)
-
-def extract_price(raw_html: str, sku: str, competitor: str) -&gt; PriceRecord:
-    html = strip_noise(raw_html)  # pre-clean before sending to the model
-
-    resp = client.beta.chat.completions.parse(
-        model=&quot;inference-net/schematron-v2-turbo&quot;,
-        messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: html}],
-        response_format=PriceRecord,
-        temperature=0,  # deterministic extraction
-    )
-
-    record = resp.choices[0].message.parsed
-    # The model has no prompt channel for runtime values like the fetch time,
-    # so set captured_at and your own identifiers after extraction.
-    record.captured_at = datetime.now(timezone.utc).isoformat()
-    record.sku = sku
-    record.competitor = competitor
-    return record
-
-if __name__ == &quot;__main__&quot;:
-    with open(&quot;messy-product-html.html&quot;, encoding=&quot;utf-8&quot;) as fh:
-        page = fh.read()
-    rec = extract_price(page, sku=&quot;EXT-4421&quot;, competitor=&quot;example-competitor.com&quot;)
-    print(rec.model_dump_json(indent=2))</code></pre>
-<p>这里有几个细节很重要：base URL 是 <code>https://api.inference.net/v1</code>，模型标识符是 <code>inference-net/schematron-v2-turbo</code>，temperature 为零。schema 通过 <code>response_format</code> 传入；由于模型在严格 JSON 模式下运行，并完全遵守 schema，响应始终是有效 JSON，且符合记录结构。这一特性改变了验证失败的含义：失败不再可能是 JSON 格式错误，而只会是缺少价格、出现意外货币等内容问题，这正是你希望验证聚焦的问题类别。</p>
-<h3>一个小示例：从 HTML 到带类型的记录</h3>
-<p>将前面的杂乱标记先交给清理器处理，再调用提取，就会返回类似下面的记录：</p>
-<p>json</p>
-<pre><code>{
-  &quot;sku&quot;: &quot;EXT-4421&quot;,
-  &quot;competitor&quot;: &quot;example-competitor.com&quot;,
-  &quot;offer_price&quot;: 1099.0,
-  &quot;currency&quot;: &quot;USD&quot;,
-  &quot;availability&quot;: &quot;in_stock&quot;,
-  &quot;captured_at&quot;: &quot;2026-06-13T14:02:11+00:00&quot;,
-  &quot;evidence&quot;: &quot;$1,099.00 USD&quot;,
-  &quot;list_price&quot;: 1299.0,
-  &quot;seller&quot;: null
-}</code></pre>
-<p>注意，<code>evidence</code> 字段承载着价格所依据的确切原始字符串，<code>offer_price</code> 是当前售价而不是带删除线的标价（因为 schema 描述明确要求如此），而 <code>currency</code> 是规范化代码。这条记录可以直接交给定价逻辑使用。如果你想在搭建完整流水线之前亲自尝试，可以通过 quickstart 把单个页面送入模型运行。</p>
-<h2>去重与验证</h2>
-<p>提取会给出记录，但要将其变成可信的价格历史，还需要两个步骤。大多数流水线能否赢得依赖它们的团队的信任，关键就在这里。</p>
-<p><strong>去重，让历史反映变化，而不是抓取次数。</strong> 定期扫描会反复抓取同一批产品，绝大多数抓取都不会发现变化。如果每次抓取都写入一行，价格历史表就会充斥噪声。应根据 <code>(sku, competitor, offer_price, currency, availability)</code> 这一元组去重，只有其中某一项变化时才保存一条以 <code>captured_at</code> 为键的新记录。这样得到的表紧凑清晰，每一行都对应一次真实的价格事件。</p>
-<p><strong>验证不能止于 schema 合法。</strong> 严格模式已经保证 JSON 符合 schema，因此这里的验证关注的是业务规则，而不是语法。每条记录都值得运行以下检查：</p>
-<ul><li><code>offer_price</code> 大于零。</li><li><code>currency</code> 位于预期货币的允许列表中。</li><li><code>availability</code> 是枚举值之一。</li><li><code>offer_price</code> 相对该产品上一次已知价格处于合理区间，使十倍跳变被标记，而不是直接存储。</li><li>证据文本确实包含提取出的价格字符串。</li></ul>
-<p>python</p>
-<pre><code>from price_record_schema import Availability, PriceRecord
-
-ALLOWED_CURRENCIES = {&quot;USD&quot;, &quot;EUR&quot;, &quot;GBP&quot;, &quot;CAD&quot;, &quot;AUD&quot;}
-MAX_PRICE_JUMP = 10.0  # flag a record if price moves more than 10x vs last known
-
-def normalize_price_text(text: str) -&gt; str:
-    return text.replace(&quot;,&quot;, &quot;&quot;).replace(&quot;$&quot;, &quot;&quot;).replace(&quot;€&quot;, &quot;&quot;).replace(&quot;£&quot;, &quot;&quot;)
-
-def is_valid(record: PriceRecord, last_price: float | None) -&gt; tuple[bool, str]:
-    &quot;&quot;&quot;Business-rule validation. Schema validity is already guaranteed by strict mode.&quot;&quot;&quot;
-    if record.offer_price &lt;= 0:
-        return False, &quot;non_positive_price&quot;
-    if record.currency not in ALLOWED_CURRENCIES:
-        return False, &quot;unexpected_currency&quot;
-    if record.availability == Availability.unknown:
-        return False, &quot;unknown_availability&quot;
-    if last_price is not None and last_price &gt; 0:
-        ratio = record.offer_price / last_price
-        if ratio &gt; MAX_PRICE_JUMP or ratio &lt; (1 / MAX_PRICE_JUMP):
-            return False, &quot;price_band&quot;
-    # Evidence-consistency: the extracted price must appear in the source text.
-    price_str = f&quot;{record.offer_price:.2f}&quot;.rstrip(&quot;0&quot;).rstrip(&quot;.&quot;)
-    if price_str not in normalize_price_text(record.evidence):
-        return False, &quot;evidence_mismatch&quot;
-    return True, &quot;ok&quot;
-
-def dedupe_key(record: PriceRecord) -&gt; tuple:
-    return (
-        record.sku,
-        record.competitor,
-        record.offer_price,
-        record.currency,
-        record.availability.value,
-    )
-
-def persist_if_changed(record: PriceRecord, last_key: tuple | None, store) -&gt; bool:
-    &quot;&quot;&quot;Write a new history row only when the dedupe key changes.&quot;&quot;&quot;
-    key = dedupe_key(record)
-    if key == last_key:
-        return False  # no change; do not write a duplicate history row
-    store.append(record)  # keyed by captured_at downstream
-    return True</code></pre>
-<h3>发现静默故障</h3>
-<p>最后这一项证据一致性检查，是整条流水线中最有价值的一项。静默故障是指记录符合 schema、看似合理，但实际上是错的。要将它与真实价格变化区分开，唯一依据是：模型返回的数字，是否能在它声称读取的原文中找到。如果提取的价格没有出现在证据中，这条记录就不能被信任，没有例外。</p>
-<p>即便模型理应始终返回符合 schema 的 JSON，也要在数据写入时进行验证。schema 保证防范的是格式错误的输出；业务规则与证据检查防范的是言之凿凿却错误的输出，这是两种不同的威胁。同样的验证纪律，也支撑着适用于任何 Web 数据、而不只是价格的<a href="https://inference.net/content/automated-data-extraction/">更广泛的提取架构</a>。</p>
-<h2>定期监控：批量提取与 webhook</h2>
-<p>一次性提取是同步调用；对数万种产品进行定期监控扫描，则是异步任务，这正是 <a href="https://inference.net/docs/api/async/batch/">Batch API</a> 的用途。</p>
-<p>做法是构建一个 JSONL 文件，每个竞品 URL 对应一行。每行的 <code>custom_id</code> 是你的记录键（例如 SKU 与竞争对手的组合），每个 <code>body</code> 则包含清理后的 HTML，以及与同步调用相同的响应 schema。上传文件后，向 <code>https://batch.inference.net/v1</code> 创建 batch，任务会立即开始。单个 batch 最多包含 50,000 个请求，输入文件最大为 200 MB，完成窗口为 24 小时。</p>
-<p>python</p>
-<pre><code>import json
-import os
-
-from openai import OpenAI
-
-from price_record_schema import PriceRecord
-
-client = OpenAI(
-    base_url=&quot;https://batch.inference.net/v1&quot;,  # NOTE: batch host, not api.inference.net
-    api_key=os.environ[&quot;INFERENCE_API_KEY&quot;],
-)
-
-SCHEMA = {
-    &quot;type&quot;: &quot;json_schema&quot;,
-    &quot;json_schema&quot;: {
-        &quot;name&quot;: &quot;price_record&quot;,
-        &quot;strict&quot;: True,
-        &quot;schema&quot;: PriceRecord.model_json_schema(),
-    },
-}
-
-def build_batch_file(pages: dict[str, str], path: str = &quot;batchinput.jsonl&quot;) -&gt; str:
-    &quot;&quot;&quot;pages maps custom_id (your record key) -&gt; cleaned HTML for that competitor page.&quot;&quot;&quot;
-    with open(path, &quot;w&quot;, encoding=&quot;utf-8&quot;) as fh:
-        for custom_id, html in pages.items():
-            line = {
-                &quot;custom_id&quot;: custom_id,  # e.g. &quot;EXT-4421@example-competitor.com&quot;
-                &quot;method&quot;: &quot;POST&quot;,
-                &quot;url&quot;: &quot;/v1/chat/completions&quot;,
-                &quot;body&quot;: {
-                    &quot;model&quot;: &quot;inference-net/schematron-v2-turbo&quot;,
-                    &quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: html}],
-                    &quot;response_format&quot;: SCHEMA,
-                    &quot;temperature&quot;: 0,
-                },
-            }
-            fh.write(json.dumps(line) + &quot;\n&quot;)
-    return path
-
-def submit_sweep(pages: dict[str, str]) -&gt; str:
-    path = build_batch_file(pages)  # up to 50,000 lines; file up to 200 MB
-    batch_input_file = client.files.create(file=open(path, &quot;rb&quot;), purpose=&quot;batch&quot;)
-
-    batch = client.batches.create(
-        input_file_id=batch_input_file.id,
-        endpoint=&quot;/v1/chat/completions&quot;,
-        completion_window=&quot;24h&quot;,
-        metadata={&quot;description&quot;: &quot;nightly competitor price sweep&quot;},
-        # webhook_url is not in the official SDK types; pass via extra_body in Python.
-        extra_body={&quot;webhook_url&quot;: &quot;https://example.com/price-webhook&quot;},
-    )
-    return batch.id
-
-def collect_results(batch_id: str) -&gt; dict[str, dict]:
-    &quot;&quot;&quot;Call this when your webhook reports status == 'completed'.
-
-    The webhook POST body looks like:
-        {&quot;batch_id&quot;: &quot;...&quot;, &quot;status&quot;: &quot;completed&quot;, &quot;metadata&quot;: {...}}
-    Output line order is NOT input order, so map by custom_id.
-    &quot;&quot;&quot;
-    batch = client.batches.retrieve(batch_id)
-    out = client.files.content(batch.output_file_id).text
-    results: dict[str, dict] = {}
-    for line in out.splitlines():
-        row = json.loads(line)
-        record = row[&quot;response&quot;][&quot;body&quot;][&quot;choices&quot;][0][&quot;message&quot;][&quot;content&quot;]
-        results[row[&quot;custom_id&quot;]] = json.loads(record)
-    return results</code></pre>
-<p>有两个运维细节让这一方案达到生产级要求。第一，传入 <code>webhook_url</code>，让运行完成时通过 HTTPS POST 接收 batch ID 和状态，而不是轮询。请注意，这个参数不属于官方 SDK 的类型定义，因此在 TypeScript 中需要对参数做类型断言，在 Python 中则通过 <code>extra_body</code> 传入。<a href="https://inference.net/docs/api/async/webhooks/">batch 完成时触发的 webhook</a> 能让你自动启动验证与存储。第二，输出行的顺序与输入不同，因此必须用 <code>custom_id</code> 把结果映射回产品，绝不能按位置匹配。只对已完成的请求计费；过期请求都会进入错误文件，供后续重试。对于规模较小的定期运行，Group API 支持在一个 payload 中提交最多 50 个请求，并在整组完成后回调一次。</p>
-<h2>1 万、10 万和 100 万个页面的成本模型</h2>
-<p>提取成本是这条流水线中少数可以精确计算的部分，所以应该实际计算，而不是猜测。首先确定每页的 token 预算：清理后的竞品产品页大约有 6,000 个输入 token，一条紧凑的价格记录大约有 300 个输出 token。在这些假设下，每页成本就是 token 数乘以模型费率。</p>
-<p>按当前模型页面上的定价，Schematron V2 Turbo 每百万输入 token 收费 $0.03，每百万输出 token 收费 $0.15，约合每页 $0.000225。Schematron V2 Small 每百万输入 token 收费 $0.05，每百万输出 token 收费 $0.25，约合每页 $0.000375。按页面数量放大后如下：</p>
-<table><thead><tr><th>页面数</th><th>V2 Turbo</th><th>V2 Small</th></tr></thead><tbody><tr><td>10,000</td><td>$2.25</td><td>$3.75</td></tr><tr><td>100,000</td><td>$22.50</td><td>$37.50</td></tr><tr><td>1,000,000</td><td>$225.00</td><td>$375.00</td></tr></tbody></table>
-<p><em>假设：清理后每页约 6,000 个输入 token，每条记录约 300 个输出 token。仅含提取；抓取与代理费用另计。</em></p>
-<p><img src="https://inference.net/assets/cost-per-volume-CSaBb2vP.png" alt="按规模比较提取成本：Schematron V2 Turbo 与 Small"></p>
-<p>不同规模下的提取成本——Schematron V2 Turbo 与 Small，仅含提取费用</p>
-<p>重点是提取很便宜。监控一百万个页面，提取这一项只需几百美元；费用会随页面大小与 schema 大小线性变化，因此展示计算公式比给出某个精确金额更重要。价格监控预算中占主导的是抓取，而不是提取。捆绑代理与渲染基础设施、按记录计费的抓取 API，单位成本要高得多；例如，Bright Data 的 Web Scraper API 按量付费约为每 1,000 条记录 $1.50。这个对比就是将抓取与提取分列计费的全部理由，在决定提取层是<a href="https://inference.net/content/data-extraction-sdk/">内部自建还是调用 API</a> 时，背后的权衡也完全相同。</p>
-<h3>Schematron V2 Small 与 Turbo</h3>
-<p>两个模型在质量、吞吐量与成本之间做出了不同取舍，监控流水线可以同时使用二者。</p>
-<table><thead><tr><th>维度</th><th>V2 Small</th><th>V2 Turbo</th></tr></thead><tbody><tr><td>输入价格 / 百万 token</td><td>$0.05</td><td>$0.03</td></tr><tr><td>输出价格 / 百万 token</td><td>$0.25</td><td>$0.15</td></tr><tr><td>吞吐量（H100）</td><td>2.47 req/s</td><td>4.14 req/s</td></tr><tr><td>质量（评审打分 1–5）</td><td>4.060</td><td>4.039</td></tr><tr><td>最适合</td><td>困难页面、复查</td><td>大规模扫描</td></tr></tbody></table>
-<p><em>吞吐量与质量来自 Schematron V2 发布时的评测；定价来自当前模型页面。</em></p>
-<p>在吞吐量和成本最重要的大规模定期扫描中使用 Turbo。将 Small 留给困难页面，或者用于第二轮复查未通过验证的记录：在这些场景中，额外的质量收益值得付出额外成本。两个模型的提取质量都远超上一代。</p>
-<h2>准确性检查与人工复核阈值</h2>
-<p>竞品价格抓取流水线不该以零人工复核为目标，而应力求让复核队列规模小、有效信息多。实现这一点靠的是阈值，而不是非全信即全不信。</p>
-<p>只要出现以下任意情况，就将记录送入人工复核：缺少必填字段；价格相对上一次已知值超出配置的区间；货币发生变化；或者证据文本不包含提取出的价格。其余记录直接通过。调整价格区间是控制队列规模的关键：太窄，日常促销就会淹没复核人员；太宽，真正的错误就会漏过。起初应保守一些，随着对已验证字段的信心增加，再逐步放宽。</p>
-<p>在阈值之外，定期抽样审计是成本很低的一层保险。随机抽取一些页面，用 V2 Small 再次提取，并与 Turbo 扫描的结果比较；系统性分歧就是某个竞品模板发生漂移的早期信号。</p>
-<p>之所以能自动处理大多数记录，而不必逐条复核，是因为提取层的可靠性可以量化。在已公布的 Schematron V2 质量评测中，GPT-5.4 作为评审，以 1 到 5 分为提取结果打分：V2 Small 得分为 4.060，V2 Turbo 为 4.039，二者均优于 DeepSeek V3.2 和 GPT-5.4 Nano。同一评测中，Turbo 在单张 H100 上达到每秒处理 4.14 个请求，令大规模扫描切实可行。如果你想在自己的页面上评估提取质量，那么在确定阈值之前，值得先阅读<a href="https://inference.net/content/best-llm-for-data-extraction/">已公布的提取质量指标</a>及其复现方法。</p>
-<h2>Schematron 不适合充当哪一层</h2>
-<p>schema 优先的提取适合将 HTML 转换成带类型的价格记录。但它并非周边每个问题的正确工具，明确这一点，也是良好流水线设计的一部分。</p>
-<p>如果问题完全在于抓取，它就不是正确的工具层。如果网站的反机器人防护挡住了你，让你连 HTML 都拿不到，就需要先建立 crawler、代理和 headless browser 层；只有这一层成功，提取才有内容可处理。如果源文件是纯 PDF 或图片，没有 HTML，它也不是正确的工具层，那属于 OCR 和文档智能问题。如果你没有工程师来运行流水线，真正想要的是一个内置产品匹配的开箱即用仪表盘，它同样不是正确的工具层——成套的价格抓取工具与软件售卖的正是后者。如果某个从不变化的网站上，一条稳定的选择器已经够用，那么根本不需要模型。</p>
-<p>要客观看待它，就应把提取模型视为抓取层的补充，而不是替代。它的收益在于正确性：把获取到的杂乱 HTML 转换成可信记录。只有瓶颈确实在这里时，才应该使用它。</p>
-<h2>结论</h2>
-<p>无论跟踪哪些网站，能长期运行的竞品价格抓取流水线都有相同的形态：稳定、带类型且含证据字段的 schema；彼此分离的抓取与提取；在静默故障影响定价决策之前将其发现的去重与验证；支持定期扫描的批量提取与 webhook；以及相对于抓取费用几乎可以忽略的提取成本。schema 就是那个让周围一切都可以变化的约定。</p>
-<p>要做小规模测试，可以通过 quickstart 将单个页面或一小批页面送入模型，看看它对你自己的竞品页面会生成什么记录。要持续开展大规模监控，真正需要考虑的就变成了吞吐量、schema 设计和专用容量，此时值得找一位搭建这类系统的人讨论整条流水线。</p>
-<h2>延伸阅读</h2>
-<ul><li><a href="https://inference.net/content/html-to-json-extraction-api/">HTML-to-JSON 提取 API</a>——产品枢纽介绍文章，解释带类型的提取与 DOM 转换器的区别。</li><li><a href="https://inference.net/content/automated-data-extraction/">从网站自动提取数据</a>——深入介绍架构、schema 设计与验证。</li><li><a href="https://inference.net/content/firecrawl-alternatives/">用于结构化提取的 Firecrawl 替代方案</a>——适用于瓶颈在 JSON 质量而非爬取的场景。</li><li><a href="https://inference.net/content/price-scraping/">用 AI 抓取价格：将产品价格提取为 JSON</a>——这条流水线扩展的单页价格提取模式。</li><li><a href="https://inference.net/content/product-data-extraction/">产品数据提取：将电商 HTML 转换为带类型的数据流</a>——在提取价格的同时提取完整产品记录。</li></ul>
-<h2>相关阅读与模型</h2>
-<p>返回全部文章</p>
-<p>文章2026年6月19日</p>
-<p>用 AI 抓取价格：将产品价格提取为 JSON</p>
-<p>构建价格抓取流水线，将杂乱的电商 HTML 转换成带类型的 JSON。涵盖 schema 设计、促销价与标价、货币验证，以及 Turbo 与 Small 的比较。</p>
-<p>文章2026年6月21日</p>
-<p>房地产数据抓取：将房源、经纪人与价格提取为 JSON</p>
-<p>将房地产抓取数据转换成带类型的 JSON：定义房源 schema，用 Schematron 处理杂乱 HTML，然后规范化并验证地址、价格与状态。</p>
-<p>文章2026年6月18日</p>
-<p>ScrapeGraphAI 替代方案：schema 优先的提取</p>
-<p>比较 ScrapeGraphAI 的 prompt-graph 界面与 schema 优先的提取。从可重复性、验证、成本和延迟等角度，探讨如何实现可靠的 HTML-to-JSON 转换。</p>
-<p>文章2026年6月20日</p>
-<p>最适合电商产品数据的 Web 抓取 API</p>
-<p>最适合电商的 Web 抓取 API，应返回带类型、经过验证的产品 JSON，而不只是页面。介绍 schema 优先的评选标准、示例与成本计算。</p>
-<p>探索 serverless 模型</p>
-<p>比较开放权重模型与前沿模型、上下文窗口以及按 token 计费的价格。</p>
-<p>Inference Pass 套餐</p>
-<p>为 coding agent 和高流量的 OpenAI-compatible API 工作负载提供可预测的按月访问方案。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>用 AI 抓取价格：把商品价格提取为 JSON</title>
-      <link>https://inference.net/content/price-scraping/</link>
-      <guid isPermaLink="true">https://inference.net/content/price-scraping/</guid>
-      <pubDate>Fri, 19 Jun 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Price Scraping with AI: Extract Product Prices into JSON</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/f5940bc66b1a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/f5940bc66b1a&amp;lang=en">English</a></p>
-<h1>用 AI 抓取价格：把商品价格提取为 JSON</h1>
-<h2>价格抓取流水线真正需要什么</h2>
-<p>一个只返回 <code>$1,299.99</code> 这个字符串的价格抓取器，并没有把工作做完。价格抓取是把电商 HTML 变成带类型的价格记录的实践：不是单个数字，而是一条结构化的 offer，包含金额、货币、原价、售价、库存状态、它对应的 variant，以及背后的卖家。数字是容易的那部分。记录才是你的流水线能够校验、去重并存储的东西。</p>
-<p>正是这一区别，让大多数价格抓取项目悄无声息地崩掉。同一个商品页可以同时显示三种不同的价格：划线的原价、售价，以及面向 variant 的 “from $X” 起价区间。价格以按 locale 格式化的字符串形式出现（一个市场是 <code>1.299,00</code>，另一个市场是 <code>1,299.00</code>），外面还裹着货币符号，而承载它们的标记结构，只要站点发布一次改版就会变。周一还能用的 CSS selector，周五就返回 <code>None</code>。</p>
-<p>本文面向构建价格监控、目录与市场化流水线的工程师——他们已经有一套抓取页面的办法，需要从那些爬虫返回的 HTML 里可靠地拿到带类型的 JSON。我们会设计一份真实的价格 schema，对原始 HTML 运行 schema 引导的抽取，正确地校验价格与货币字段，并在 Schematron V2 Turbo 与 Small 之间做出选择，附上并排输出。</p>
-<p>在讲这些之前，先精确说清一条可用的价格记录里都有什么，会很有帮助：</p>
-<table><thead><tr><th>字段</th><th>类型</th><th>为什么重要</th></tr></thead><tbody><tr><td><code>sale_price</code></td><td>number</td><td>买家当前支付的价格</td></tr><tr><td><code>list_price</code></td><td>number</td><td>原始价格；计算折扣时需要</td></tr><tr><td><code>currency</code></td><td>ISO 4217</td><td>消除不同市场之间金额的歧义</td></tr><tr><td><code>availability</code></td><td>enum</td><td>缺货页面绝不能产出数字</td></tr><tr><td><code>variants</code></td><td>list</td><td>多 variant 页面上每个 SKU 的价格与库存</td></tr><tr><td><code>seller</code></td><td>string</td><td>同一商品，不同卖家与价格</td></tr><tr><td><code>coupons</code></td><td>list</td><td>附条件折扣，不属于基础价格</td></tr><tr><td><code>evidence</code></td><td>string</td><td>价格是从哪段源文本读出来的</td></tr></tbody></table>
-<p><em>这些字段映射到 schema.org 的 <code>Offer</code> 词汇表（<code>price</code>、<code>priceCurrency</code>、<code>availability</code>）。</em></p>
-<p>这些字段大多几乎一一对应到 <a href="https://schema.org/Offer">schema.org 的 <code>Offer</code></a> 词汇表，而许多电商站点早已把它以内嵌 JSON-LD 的形式给出：<code>price</code>、<code>priceCurrency</code>、<code>availability</code>、<code>priceValidUntil</code>。当这份 JSON-LD 存在且稳定时，它就是页面上最干净的信号。当它缺失、不完整或出错时，你就得回头读渲染后的 HTML，而页面上各信号的稳定性排序，是从 JSON-LD 往下，经过 meta 标签与 <code>data-*</code> 属性，一直到对可见文本使用、脆弱易碎的 CSS selector。schema 引导的模型会把这些一次性全部读进来，这正是它在 selector 失效之处依然站得住脚的全部原因。</p>
-<h2>抓取与抽取是两件不同的工作</h2>
-<p>价格抓取把两件容易被混为一谈的工作捆在一起。第一件是 <strong>fetch</strong>：把 HTML 拿到手，这意味着渲染 JavaScript、轮换代理、处理速率限制，以及绕过反爬防御。第二件是 <strong>extract</strong>：把那份 HTML 变成一条带类型的记录。多数价格抓取工具是围绕 fetch 问题构建的，把抽取当成事后附带，这正是它们的抽取部分最先崩掉的原因。</p>
-<p>把两者分开，是价格流水线里唯一最有用的架构决策。fetch 层就是你现有的爬虫或代理栈。抽取层则是 <a href="https://inference.net/docs/api/models/schematron/">schema 引导的 Schematron 抽取</a>所在之处：一族长上下文模型，训练目标是接收脏乱的 HTML 加一份 schema，返回符合规范的 JSON。Schematron 不抓页面、不渲染 JavaScript、不轮换代理，也不解 CAPTCHA。它在取回页面之后运行，作用在你已经拿到的 HTML 上。</p>
-<p>如果你还没解决 fetch 那一侧，那是另一个话题：用 Python <a href="https://inference.net/content/ai-web-scraping-python/">抓取并清洗页面 HTML</a>这篇从头到尾讲了这件事，而“选爬虫”与“选抽取器”是两个独立的决策。本指南余下部分，假设某个商品页的原始 HTML 已经落进一个字符串变量，只关注从那之后的一切。</p>
-<p>完整流水线如下，fetch 与 extract 之间的接缝被显式画出：</p>
-<p>正在渲染图表…</p>
-<p><em>图 1：fetch 是你现有的技术栈；Schematron 是运行在你已有 HTML 上的抽取层。未通过校验的记录会被路由到审核队列，而不是进入存储。</em></p>
-<h2>用于商品价格抽取的 schema</h2>
-<p>schema 就是契约。用 Schematron 时没有 system prompt，也没有 user instruction；模型只依据你传入的 schema 以及各字段上的 description 来决定抽取什么。这个约束对你有利：没有会漂移的 prompt，也没有哪条指令会在干净页面上悄悄表达一个意思、在脏页面上又表达另一个意思。模型需要的一切都活在一个带类型的对象里，因此抽取器的全部行为都躺在你可以审阅、可以版本化的代码中。</p>
-<p>下面是一个用 Pydantic 写的 <code>ProductOffer</code> 模型。注意每个可能有歧义的字段都带 description，因为 description 是唯一能分清“页面上好几个价格里哪一个才是售价”的地方。</p>
-<p>python</p>
-<pre><code>from enum import Enum
-from typing import Optional
-
-from pydantic import BaseModel, Field
-
-class Availability(str, Enum):
-    in_stock = &quot;in_stock&quot;
-    out_of_stock = &quot;out_of_stock&quot;
-    preorder = &quot;preorder&quot;
-    backorder = &quot;backorder&quot;
-    discontinued = &quot;discontinued&quot;
-    unknown = &quot;unknown&quot;
-
-class Coupon(BaseModel):
-    code: Optional[str] = Field(
-        default=None, description=&quot;Coupon or promo code, e.g. 'SPRING15'.&quot;
-    )
-    description: str = Field(
-        ..., description=&quot;What the coupon does, e.g. 'Save 15% at checkout'.&quot;
-    )
-    value: Optional[str] = Field(
-        default=None,
-        description=&quot;The discount the coupon applies, as shown, e.g. '15%' or '$10'.&quot;,
-    )
-
-class Bundle(BaseModel):
-    is_bundle: bool = Field(
-        ..., description=&quot;True if this listing sells multiple products together.&quot;
-    )
-    components: list[str] = Field(
-        default_factory=list,
-        description=&quot;Names of the products included in the bundle.&quot;,
-    )
-
-class Variant(BaseModel):
-    sku: Optional[str] = Field(default=None, description=&quot;Variant SKU or id if shown.&quot;)
-    name: str = Field(..., description=&quot;Variant name, e.g. 'Space Gray, 512GB'.&quot;)
-    sale_price: Optional[float] = Field(
-        default=None, description=&quot;Current price for this variant if shown.&quot;
-    )
-    availability: Availability = Field(
-        default=Availability.unknown,
-        description=&quot;Stock state for this specific variant.&quot;,
-    )
-
-class ProductOffer(BaseModel):
-    name: str = Field(
-        ..., description=&quot;Exact product name as shown in the title or primary heading.&quot;
-    )
-    sku: Optional[str] = Field(
-        default=None, description=&quot;Product SKU, MPN, or id if present on the page.&quot;
-    )
-    currency: Optional[str] = Field(
-        default=None,
-        description=&quot;ISO 4217 currency code inferred from the price, e.g. 'USD', 'EUR'.&quot;,
-    )
-    list_price: Optional[float] = Field(
-        default=None,
-        description=(
-            &quot;Original or struck-through price before any discount. &quot;
-            &quot;Null if the page shows only one price.&quot;
-        ),
-    )
-    sale_price: Optional[float] = Field(
-        default=None,
-        description=(
-            &quot;Current price the buyer pays. If only one price is shown, put it here. &quot;
-            &quot;Null if the product has no purchasable price.&quot;
-        ),
-    )
-    availability: Availability = Field(
-        default=Availability.unknown,
-        description=&quot;Whether the product can be purchased right now.&quot;,
-    )
-    seller: Optional[str] = Field(
-        default=None, description=&quot;Seller or merchant name if shown (e.g. marketplace).&quot;
-    )
-    coupons: list[Coupon] = Field(
-        default_factory=list, description=&quot;Any coupons or promo codes offered.&quot;
-    )
-    bundle: Optional[Bundle] = Field(
-        default=None, description=&quot;Bundle details if this listing is a bundle.&quot;
-    )
-    variants: list[Variant] = Field(
-        default_factory=list,
-        description=&quot;Per-variant prices and stock if the page lists variants.&quot;,
-    )
-    evidence: Optional[str] = Field(
-        default=None,
-        description=&quot;Short snippet of source text the price was read from.&quot;,
-    )</code></pre>
-<p>同一个 schema 用 Zod 表达，供 TypeScript 流水线使用：</p>
-<p>typescript</p>
-<pre><code>import { z } from &quot;zod&quot;;
-
-const Availability = z.enum([
-  &quot;in_stock&quot;,
-  &quot;out_of_stock&quot;,
-  &quot;preorder&quot;,
-  &quot;backorder&quot;,
-  &quot;discontinued&quot;,
-  &quot;unknown&quot;,
-]);
-
-const Coupon = z.object({
-  code: z.string().nullable().describe(&quot;Coupon or promo code, e.g. 'SPRING15'.&quot;),
-  description: z
-    .string()
-    .describe(&quot;What the coupon does, e.g. 'Save 15% at checkout'.&quot;),
-  value: z
-    .string()
-    .nullable()
-    .describe(&quot;The discount the coupon applies, as shown, e.g. '15%' or '$10'.&quot;),
-});
-
-const Variant = z.object({
-  sku: z.string().nullable().describe(&quot;Variant SKU or id if shown.&quot;),
-  name: z.string().describe(&quot;Variant name, e.g. 'Space Gray, 512GB'.&quot;),
-  salePrice: z
-    .number()
-    .nullable()
-    .describe(&quot;Current price for this variant if shown.&quot;),
-  availability: Availability.describe(&quot;Stock state for this specific variant.&quot;),
-});
-
-export const ProductOffer = z.object({
-  name: z
-    .string()
-    .describe(&quot;Exact product name as shown in the title or primary heading.&quot;),
-  sku: z.string().nullable().describe(&quot;Product SKU, MPN, or id if present.&quot;),
-  currency: z
-    .string()
-    .nullable()
-    .describe(&quot;ISO 4217 currency code inferred from the price, e.g. 'USD', 'EUR'.&quot;),
-  listPrice: z
-    .number()
-    .nullable()
-    .describe(
-      &quot;Original or struck-through price before any discount. Null if one price is shown.&quot;,
-    ),
-  salePrice: z
-    .number()
-    .nullable()
-    .describe(
-      &quot;Current price the buyer pays. If only one price is shown, put it here. Null if no purchasable price.&quot;,
-    ),
-  availability: Availability.describe(
-    &quot;Whether the product can be purchased right now.&quot;,
-  ),
-  seller: z.string().nullable().describe(&quot;Seller or merchant name if shown.&quot;),
-  coupons: z.array(Coupon).describe(&quot;Any coupons or promo codes offered.&quot;),
-  bundle: z
-    .object({
-      isBundle: z
-        .boolean()
-        .describe(&quot;True if this listing sells multiple products together.&quot;),
-      components: z
-        .array(z.string())
-        .describe(&quot;Names of the products included in the bundle.&quot;),
-    })
-    .nullable()
-    .describe(&quot;Bundle details if this listing is a bundle.&quot;),
-  variants: z
-    .array(Variant)
-    .describe(&quot;Per-variant prices and stock if the page lists variants.&quot;),
-  evidence: z
-    .string()
-    .nullable()
-    .describe(&quot;Short snippet of source text the price was read from.&quot;),
-});</code></pre>
-<h3>售价、原价、优惠券与套装</h3>
-<p>所有难缠的情况，归根结底都是要让模型知道哪个数字是哪个。把 <code>list_price</code> 和 <code>sale_price</code> 建模成两个独立字段，而不是一个 <code>price</code>，并让折扣由这两个字段推导出来，而不是直接抓取。把 <code>list_price</code> 描述为原始价或划线价，把 <code>sale_price</code> 描述为买家当前支付的售价；就是这一句话，能阻止模型在“售价在视觉上排在前面”的页面上把两者对调。</p>
-<p>优惠券与套装需要各自的结构。优惠券很少是一个价格，而是一种带条件的修饰（“用码 SPRING 省 15%”），所以把它建模成 <code>{code, description, value}</code> 的列表，而不是折进价格里。套装（“买相机送包”）会改变这条 offer 到底指什么，因此带 <code>is_bundle</code> 和组件列表的 <code>bundle</code> 子对象，能避免一个套装商品悄悄覆盖掉单品本身的价格。由于模型只能依据 schema 工作，这里每个字段都是靠自己的 description 挣得存在价值的。</p>
-<h3>无货商品与 variant</h3>
-<p>缺货页面正是朴素抽取器开始幻觉的地方。如果 <code>price</code> 是必填字段，而页面上并没有可购买的价格，一个被逼着填满该字段的模型可能会凭空造一个。把 <code>price</code> 和 <code>sale_price</code> 设为可选，并加上 <code>availability</code> 枚举（<code>in_stock</code>、<code>out_of_stock</code>、<code>preorder</code>、<code>backorder</code>、<code>discontinued</code>、<code>unknown</code>），这样售罄商品的正确输出就是一条价格为 null、<code>availability=&quot;out_of_stock&quot;</code> 的记录，而不是一个捏造出来的数字。把“不存在”显式建模，才能把垃圾挡在数据库之外。</p>
-<p>variant 是另一个复杂度放大器。单个页面常常列出多个 SKU（尺码、颜色、配置），每个都有自己的价格与库存状态。一个 <code>variants</code> 列表——每一项各自带上 <code>sku</code>、<code>price</code> 和 <code>availability</code>——就能抓住这些信息，而不必把一切塌缩成一个含糊的 “from” 起价。</p>
-<h2>在原始 HTML 上运行抽取</h2>
-<p>schema 定义好之后，抽取就是三步：清洗 HTML、调用模型、读取带类型的结果。</p>
-<h3>先清洗 HTML（推荐）</h3>
-<p>Schematron 训练时所用的 HTML，是先用 <code>lxml</code> 的 <code>Cleaner</code> 预清洗过、剥掉 scripts、styles 与 inline JavaScript 的，所以让你的预处理流程与之对齐，能同时改善质量和成本。清洗会去掉模型不需要的标记，从而削减 input token，而 input token 是你付费最多的部分。其他工具（Readability、Trafilatura、BeautifulSoup，或有针对性的正则）也都可以；<code>lxml</code> 只是更贴合训练分布。拿不准时，宁可少删，不要多删。</p>
-<h3>用你的 schema 调用 Schematron</h3>
-<p>这次调用走 OpenAI 兼容的 Chat Completions API，所以如果你已经有 OpenAI 客户端，集成就完成了大半。把 <code>base_url</code> 指向 <code>https://api.inference.net/v1</code>，填入你的 Inference API key，把清洗后的 HTML 放进 user message，并把 schema 作为 response format 传入。价格类工作默认用 <code>inference-net/schematron-v2-turbo</code>，并把 <code>temperature</code> 保持在 <code>0</code>，这是模型调优时所用的值。</p>
-<p>输入是页面的原始 HTML。一个有代表性的商品页——带划线的原价、售价、优惠券、库存标记，还有两个 variant——进入 user message 之后长这样：</p>
-<p>html</p>
-<pre><code>&lt;div class=&quot;pdp&quot; data-product-id=&quot;SKU-44821&quot;&gt;
-  &lt;h1 class=&quot;product-title&quot;&gt;Aurora 27&quot; 4K Monitor&lt;/h1&gt;
-  &lt;div class=&quot;seller&quot;&gt;Sold by &lt;span&gt;NorthLight Electronics&lt;/span&gt;&lt;/div&gt;
-  &lt;div class=&quot;price-box&quot;&gt;
-    &lt;span class=&quot;was&quot;&gt;List: &lt;s&gt;$499.99&lt;/s&gt;&lt;/span&gt;
-    &lt;span class=&quot;now&quot;&gt;$399.99&lt;/span&gt;
-    &lt;span class=&quot;ccy&quot;&gt;USD&lt;/span&gt;
-  &lt;/div&gt;
-  &lt;div class=&quot;promo&quot;&gt;Use code &lt;b&gt;SAVE10&lt;/b&gt; for an extra 10% off at checkout&lt;/div&gt;
-  &lt;div class=&quot;stock in&quot;&gt;In stock - ships in 24h&lt;/div&gt;
-  &lt;ul class=&quot;variants&quot;&gt;
-    &lt;li data-sku=&quot;SKU-44821-SLV&quot;&gt;Silver - $399.99 - in stock&lt;/li&gt;
-    &lt;li data-sku=&quot;SKU-44821-BLK&quot;&gt;Black - $409.99 - backordered&lt;/li&gt;
-  &lt;/ul&gt;
-&lt;/div&gt;</code></pre>
-<p>python</p>
-<pre><code>import os
-
-import lxml.html as LH
-from lxml.html.clean import Cleaner
-from openai import OpenAI
-
-from schema import ProductOffer
-
-HTML_CLEANER = Cleaner(
-    scripts=True,
-    javascript=True,
-    style=True,
-    inline_style=True,
-    safe_attrs_only=False,
-)
-
-def strip_noise(html: str) -&gt; str:
-    &quot;&quot;&quot;Remove scripts, styles, and JavaScript from HTML using lxml.&quot;&quot;&quot;
-    if not html or not html.strip():
-        return &quot;&quot;
-    try:
-        doc = LH.fromstring(html)
-        cleaned = HTML_CLEANER.clean_html(doc)
-        return LH.tostring(cleaned, encoding=&quot;unicode&quot;)
-    except Exception:
-        return &quot;&quot;
-
-client = OpenAI(
-    base_url=&quot;https://api.inference.net/v1&quot;,
-    api_key=os.environ.get(&quot;INFERENCE_API_KEY&quot;),
-)
-
-def extract_offer(raw_html: str) -&gt; ProductOffer:
-    cleaned = strip_noise(raw_html)
-    resp = client.beta.chat.completions.parse(
-        model=&quot;inference-net/schematron-v2-turbo&quot;,
-        messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: cleaned}],
-        response_format=ProductOffer,
-        temperature=0,
-    )
-    return resp.choices[0].message.parsed
-
-if __name__ == &quot;__main__&quot;:
-    with open(&quot;messy-product.html&quot;) as f:
-        offer = extract_offer(f.read())
-    print(offer.model_dump_json(indent=2))</code></pre>
-<p>这里有两处在起作用。HTML 以原始 user message 的形式直接送入，因为模型期望看到的是页面本身，而不是一段关于页面的 prompt。而 <a href="https://inference.net/docs/api/structured-outputs/">严格的 JSON Schema 输出</a>意味着响应会符合 <code>ProductOffer</code>，而不是你还需要解析和修补的自由文本。</p>
-<h3>有代表性的 JSON 输出</h3>
-<p>对于一个展示售价、划线原价、优惠券和“有货”标记的商品页，抽取器返回的记录如下：</p>
-<p>json</p>
-<pre><code>{
-  &quot;name&quot;: &quot;Aurora 27\&quot; 4K Monitor&quot;,
-  &quot;sku&quot;: &quot;SKU-44821&quot;,
-  &quot;currency&quot;: &quot;USD&quot;,
-  &quot;list_price&quot;: 499.99,
-  &quot;sale_price&quot;: 399.99,
-  &quot;availability&quot;: &quot;in_stock&quot;,
-  &quot;seller&quot;: &quot;NorthLight Electronics&quot;,
-  &quot;coupons&quot;: [
-    {
-      &quot;code&quot;: &quot;SAVE10&quot;,
-      &quot;description&quot;: &quot;Extra 10% off at checkout&quot;,
-      &quot;value&quot;: &quot;10%&quot;
-    }
-  ],
-  &quot;bundle&quot;: null,
-  &quot;variants&quot;: [
-    {
-      &quot;sku&quot;: &quot;SKU-44821-SLV&quot;,
-      &quot;name&quot;: &quot;Silver&quot;,
-      &quot;sale_price&quot;: 399.99,
-      &quot;availability&quot;: &quot;in_stock&quot;
-    },
-    {
-      &quot;sku&quot;: &quot;SKU-44821-BLK&quot;,
-      &quot;name&quot;: &quot;Black&quot;,
-      &quot;sale_price&quot;: 409.99,
-      &quot;availability&quot;: &quot;backorder&quot;
-    }
-  ],
-  &quot;evidence&quot;: &quot;List: $499.99 $399.99 USD&quot;
-}</code></pre>
-<p>每个字段都符合 schema，不适用的可选字段要么缺席、要么为 null，在它进入你的存储之前没有任何需要收拾的东西。</p>
-<p>如果你的方向是高吞吐的价格抽取，Schematron V2 Turbo 正是为这种工作形态打造的。</p>
-<h2>校验价格与货币字段</h2>
-<p>schema 合法并不等于语义合法。Schematron 保证 JSON 符合 <code>ProductOffer</code> 的结构，但它无从知道你的业务规则要求价格非负，也无从知道售价高于原价意味着出了问题。这些不变量是流水线的职责，而价格数据有一组特定的不变量，值得对每条记录都强制执行。</p>
-<p>检查金额非负、货币落在你实际支持的 ISO 4217 代码白名单内、<code>sale_price</code> 不超过 <code>list_price</code>，以及 <code>availability</code> 是你枚举里的某个值。未通过的记录进入审核队列而不是进目录；为自动化抽取准备的<a href="https://inference.net/content/automated-data-extraction/">校验与审核队列模式</a>可以直接推广到价格上。</p>
-<p>有两个归一化步骤值得单独点名。第一，绝不要用 float 存储金额；二进制浮点无法精确表示大多数十进制价格，所以在做任何算术之前，先转成整数最小货币单位或 <code>Decimal</code>，并记住大多数货币有两位小数位，而像 JPY 这样的少数货币是零位。第二，把货币本身归一化：把模型看到的符号（<code>$</code>、<code>£</code>、<code>€</code>、<code>¥</code>）映射到 ISO 4217 代码，并在解析数字字符串时把页面的 locale 考虑进去。</p>
-<p>python</p>
-<pre><code>from decimal import Decimal, ROUND_HALF_UP
-
-from schema import ProductOffer
-
-# Currencies you actually support, with their minor-unit digits (ISO 4217).
-SUPPORTED_CURRENCIES = {&quot;USD&quot;: 2, &quot;EUR&quot;: 2, &quot;GBP&quot;: 2, &quot;JPY&quot;: 0}
-
-class PriceValidationError(ValueError):
-    pass
-
-def to_minor_units(amount: float, currency: str) -&gt; int:
-    &quot;&quot;&quot;Convert a price to integer minor units (e.g. cents) using Decimal.&quot;&quot;&quot;
-    digits = SUPPORTED_CURRENCIES[currency]
-    quant = Decimal(1).scaleb(-digits)  # 0.01 for 2-digit, 1 for JPY
-    value = Decimal(str(amount)).quantize(quant, rounding=ROUND_HALF_UP)
-    return int(value.scaleb(digits))
-
-def validate_offer(offer: ProductOffer) -&gt; dict:
-    &quot;&quot;&quot;Check semantic invariants and return a money-safe record, or raise.&quot;&quot;&quot;
-    if offer.currency is None or offer.currency not in SUPPORTED_CURRENCIES:
-        raise PriceValidationError(f&quot;Unsupported currency: {offer.currency!r}&quot;)
-
-    if offer.sale_price is None and offer.availability.value == &quot;in_stock&quot;:
-        raise PriceValidationError(&quot;In-stock product is missing a price&quot;)
-
-    for label, price in ((&quot;list&quot;, offer.list_price), (&quot;sale&quot;, offer.sale_price)):
-        if price is not None and price &lt; 0:
-            raise PriceValidationError(f&quot;Negative {label} price: {price}&quot;)
-
-    if (
-        offer.list_price is not None
-        and offer.sale_price is not None
-        and offer.sale_price &gt; offer.list_price
-    ):
-        raise PriceValidationError(&quot;sale_price exceeds list_price&quot;)
-
-    return {
-        &quot;name&quot;: offer.name,
-        &quot;currency&quot;: offer.currency,
-        &quot;list_minor&quot;: (
-            to_minor_units(offer.list_price, offer.currency)
-            if offer.list_price is not None
-            else None
-        ),
-        &quot;sale_minor&quot;: (
-            to_minor_units(offer.sale_price, offer.currency)
-            if offer.sale_price is not None
-            else None
-        ),
-        &quot;availability&quot;: offer.availability.value,
-    }
-
-def ingest(offer: ProductOffer, review_queue: list) -&gt; dict | None:
-    try:
-        return validate_offer(offer)
-    except PriceValidationError as exc:
-        review_queue.append({&quot;offer&quot;: offer.model_dump(), &quot;reason&quot;: str(exc)})
-        return None</code></pre>
-<h2>用于价格抽取的 Schematron V2 Turbo 与 Small 对比</h2>
-<p>大多数价格流水线面对的核心问题，是在数百万个页面上做成本与质量的权衡，而这恰恰就是两个 Schematron V2 模型之间的选择。</p>
-<h3>质量与吞吐（已公布的指标）</h3>
-<p>Schematron V2 的发布文章用 LLM-as-judge（GPT-5.4，1 到 5 分制）给抽取结果打分：V2 Small 得 4.060，V2 Turbo 得 4.039，两者足够接近，都过了结构化价格抽取的门槛，并且在同一个基准上都优于 DeepSeek V3.2 和 GPT-5.4 Nano。在 SimpleQA 基准上，两者的成绩分别是 83.10（Small）和 79.42（Turbo）。它们拉开差距的地方是吞吐：在单张 H100 上，Turbo 每秒跑 4.14 个请求，Small 是 2.47。</p>
-<table><thead><tr><th>指标</th><th>V2 Turbo</th><th>V2 Small</th></tr></thead><tbody><tr><td>LLM-as-judge（1-5）</td><td>4.039</td><td>4.060</td></tr><tr><td>SimpleQA</td><td>79.42</td><td>83.10</td></tr><tr><td>吞吐（req/s，单张 H100）</td><td>4.14</td><td>2.47</td></tr><tr><td>输入（$/百万 token）</td><td>$0.03</td><td>$0.05</td></tr><tr><td>输出（$/百万 token）</td><td>$0.15</td><td>$0.25</td></tr></tbody></table>
-<p><em>质量与吞吐数据来自 Schematron V2 发布文章（LLM-as-judge 由 GPT-5.4 打分）；价格来自当前的模型页面。吞吐在 10k 输入 / 500 输出 token 条件下测得。</em></p>
-<p><img src="https://inference.net/assets/quality-throughput-C-l-p4qF.png" alt="单张 H100 上 Schematron V2 的吞吐（每秒请求数），Turbo 对比 Small"></p>
-<p>Schematron V2 吞吐——单张 H100 上的每秒请求数（10k in / 500 out）。</p>
-<p>你可以在<a href="https://inference.net/content/best-llm-for-data-extraction/">已公布的抽取质量指标</a>里看到更详细的内容，但简短版本是：质量差距很小，而吞吐与成本差距不是。</p>
-<h3>并排输出与一个失败案例</h3>
-<p>把同一份清洗后的 HTML 分别喂给两个模型，差异通常会消失。对于标准 offer（一个价格、一种货币、有货），Turbo 与 Small 返回的记录实际上完全一致。</p>
-<p>python</p>
-<pre><code>import os
-
-from openai import OpenAI
-
-from schema import ProductOffer
-
-client = OpenAI(
-    base_url=&quot;https://api.inference.net/v1&quot;,
-    api_key=os.environ.get(&quot;INFERENCE_API_KEY&quot;),
-)
-
-MODELS = [
-    &quot;inference-net/schematron-v2-turbo&quot;,
-    &quot;inference-net/schematron-v2-small&quot;,
-]
-
-def extract_with(model: str, cleaned_html: str) -&gt; ProductOffer:
-    resp = client.beta.chat.completions.parse(
-        model=model,
-        messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: cleaned_html}],
-        response_format=ProductOffer,
-        temperature=0,
-    )
-    return resp.choices[0].message.parsed
-
-if __name__ == &quot;__main__&quot;:
-    with open(&quot;messy-product.html&quot;) as f:
-        cleaned_html = f.read()  # already cleaned upstream in your pipeline
-    for model in MODELS:
-        offer = extract_with(model, cleaned_html)
-        print(f&quot;\n=== {model} ===&quot;)
-        print(offer.model_dump_json(indent=2))</code></pre>
-<p>差距出现在复杂度上。在 variant 矩阵很深或套装含义含糊的页面上，Turbo 偶尔会把某个 variant 的价格分错，或把套装结构压平，而 Small 更可靠地保持结构完整——这与 Small 是为复杂 schema 和超长页面上的最高质量而调优相吻合。实用规则：高体量、简单到中等复杂度的 offer schema 默认用 Turbo；把真正困难的页面类别（密集 variant、含糊的优惠券计算、超长页面）路由给 Small。在把某个页面类别固定交给某一个模型之前，先在代表性样本上把两者都采样一遍。</p>
-<h3>每页成本</h3>
-<p>成本直接由按 token 定价推出。V2 Turbo 是每百万 input token $0.03、每百万 output token $0.15；V2 Small 是每百万 input $0.05、每百万 output $0.25。取一个示意性的清洗后商品页，大约 3,000 个 input token，产出一条 300 token 的记录。在 Turbo 上大约是 $0.00009 的输入加上 $0.000045 的输出，也就是每页几百分之一美分，Small 上按比例更高。</p>
-<p><img src="https://inference.net/assets/cost-per-million-B1nxoGgk.png" alt="每百万商品页的示意性抽取成本，Turbo 对比 Small"></p>
-<p>每 100 万商品页的示意性成本——假设每个清洗后的页面约 3,000 input + 300 output token。</p>
-<p>input token 构成了账单的主体，这是用 <code>lxml</code> 清洗 HTML 的第二个理由：更少的 input token 既是质量杠杆，也是成本杠杆。在你自己的页面上、用你自己的 token 画像来对比 <a href="https://inference.net/models/schematron-v2-turbo/">Schematron V2 Turbo</a> 与 Small，才是把这个数估准的唯一办法。</p>
-<h2>什么时候 Schematron 不是合适的那一层</h2>
-<p>schema 引导的抽取，是处理脏乱、多样、不断变化的 HTML 的正确工具。但在四种情形下它是错误的工具，对这些情形保持诚实，能让你的流水线更便宜、期望更现实。</p>
-<p>如果你真正的问题在 fetch（JavaScript 渲染、住宅代理、CAPTCHA、反爬），抽取模型一点也帮不上你；把它和能解决该问题的爬虫或代理服务搭配起来。如果页面本身已经暴露干净稳定的 JSON-LD <code>Offer</code> 数据，或者有公开的或后端的 JSON/GraphQL API 提供你所需的字段，那就直接解析它，完全跳过模型调用。如果你抓取的只是少数几种永不改变的固定布局，维护一套 CSS 或 XPath selector 更便宜，也完全确定。而如果你的同步延迟预算在亚毫秒级，任何模型调用都太慢了。</p>
-<p>抽取上<a href="https://inference.net/content/data-extraction-sdk/">自建还是采购的权衡</a>，值得刻意推敲一遍，而不是默认伸手去拿模型。</p>
-<h2>把流水线拼起来</h2>
-<p>一条可靠的价格流水线每次都是同样六步：用你现有的技术栈抓取 HTML，用 <code>lxml</code> 清洗，一次性把 offer schema 定义好，用 Schematron 抽取，校验价格与货币的不变量，然后存储或对结果去重。fetch 与 extract 之间的接缝，正是让每一层都可替换、每一次失败都可诊断的东西。</p>
-<p>要做规模化的周期性监控，就别再用同步调用。<a href="https://inference.net/docs/api/async/batch/">Batch API</a> 一次最多接收 50,000 个抽取任务，支持可选的 webhooks 和 24 小时窗口期；Group API 则把 50 个或更少请求的较小分组当作单个任务处理，完成时给一次回调。两者都能让一次监控运行处理完一天量的页面，而无需一直保持连接打开。</p>
-<p>想知道这套东西是否适配你的页面，最快的办法就是拿一个页面跑一遍。把一份样例商品页的 HTML 和你的 schema 发过去，看看回来的 JSON。</p>
-<h2>延伸阅读</h2>
-<ul><li><a href="https://inference.net/content/ai-web-scraping-python/">用 Python 做 AI 网页抓取</a>——流水线里 fetch 与清洗那一侧，端到端。</li><li><a href="https://inference.net/content/html-to-json-extraction-api/">HTML 转 JSON 抽取 API</a>——把任意网页变成带类型 JSON 背后的通用模式。</li><li><a href="https://inference.net/content/best-llm-for-data-extraction/">最适合数据抽取的 LLM</a>——如何在你自己页面上评估抽取模型。</li><li><a href="https://inference.net/content/competitor-price-scraping/">竞品价格抓取：schema 优先的流水线</a>——这条工作流的周期性、多站点版本，带上去重与校验。</li><li><a href="https://inference.net/content/product-data-extraction/">商品数据抽取：从电商 HTML 到带类型的 feed</a>——抽取完整的商品记录，而不只是价格。</li></ul>]]></content:encoded>
     </item>
   </channel>
 </rss>
