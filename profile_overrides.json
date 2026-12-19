@@ -47,10 +47,6 @@
   "aliyun_qwen": {
     "_evidence": [
       {
-        "quote": "首次注册千问AI平台后，大部分模型会自动获得独立的免费额度。其中文本类模型的免费额度累计超过7000万 Token。",
-        "url": "https://platform.qianwenai.com/docs/resources/free-quota"
-      },
-      {
         "quote": "每个模型均有独立的免费额度（通常为 100 万 Token），不能跨模型合并或转移使用。",
         "url": "https://platform.qianwenai.com/docs/resources/free-quota"
       },
@@ -121,25 +117,33 @@
       {
         "quote": "已下架免费额度的模型列表",
         "url": "https://platform.qianwenai.com/docs/resources/free-quota"
+      },
+      {
+        "quote": "新用户完成实名认证并首次开通千问AI平台后，北京地域的部分模型会自动获得独立的免费额度。",
+        "url": "https://platform.qianwenai.com/docs/resources/free-quota"
+      },
+      {
+        "quote": "新用户免费额度仅适用于华北 2（北京）。在新加坡等其他地域调用模型时，即使北京地域仍有剩余额度，也会按目标地域的价格计费。",
+        "url": "https://platform.qianwenai.com/docs/resources/free-quota"
       }
     ],
-    "_summary": "官方免费额度页的「已下架免费额度」列表已包含档案中作为示例的 qwen-max、qwen3.7-max、qwen-plus 等，因此需更新 free_models 示例并说明下架状态。",
-    "_updated": "2026-12-12 20:18:50",
+    "_summary": "新用户免费额度明确仅适用于华北 2（北京），其他地域调用按目标地域计费。",
+    "_updated": "2026-12-19 09:32:09",
     "free_models": [
       "`qwen3.8-max` 等文本与代码、多模态、图像、视频、音频、向量、重排模型 —— 大部分模型**独立享有 100 万 Token** 免费额度，有效期 **90 天**（开通时已发布的模型自账号开通日起算，开通后新上线的模型自发布日起算），快照版本与不带日期的最新版本额度独立计算，仅抵扣实时推理",
       "`qwen-max`、`qwen3.7-max`、`qwen-plus` 等已下架免费额度的模型 —— 新用户**不再获得**该模型免费额度，已发放给老用户的额度仍可继续使用至到期或耗尽，具体以权益页面显示为准"
     ],
-    "free_quota": "新用户完成实名认证并首次开通千问AI平台后，大部分模型会自动获得独立的免费额度（通常每模型 100 万 Token），具体以权益页面显示为准；新模型上线仍会发放额度；部分模型额度下架后新用户不再获得，老用户可用至到期或耗尽",
+    "free_quota": "新用户完成实名认证并首次开通千问AI平台后，仅北京地域的部分模型会自动获得独立免费额度；其他地域调用按目标地域价格计费。",
     "guide_meta": {
       "scenarios": [
         "flagship"
       ],
-      "short": "大部分模型各 100 万 Token / 90 天（部分模型额度已下架，以权益页为准）",
+      "short": "北京地域部分模型各有独立免费额度，通常为 100 万 Token、有效期通常 90 天；其他地域不适用。",
       "signup": "phone",
       "tiers": [
         "onetime"
       ],
-      "tip": "已认证用户需在权益页面手动开启「免费额度用尽即停」；仅抵扣实时推理，批量及联网工具会扣费。"
+      "tip": "须使用北京地域接入地址和 API Key；开启「免费额度用尽即停」以防额度耗尽后按量计费。"
     },
     "notes": "账户欠费时，只有产生欠费的服务会被停止（即使该服务仍有免费额度也无法调用），其他服务不受影响；工作台显示的免费额度数据存在分钟级延迟。",
     "preconditions": "新用户需先完成实名认证才能开通千问AI平台并获得免费额度；此前已开通但未完成实名认证的用户可继续使用已有免费额度",
@@ -1273,6 +1277,25 @@
     },
     "notes": "平台已从早期的 Gateway 观测平台转型为托管 Serverless LLM API 平台。提供 OpenAI 兼容端点（`/v1/chat/completions`、`/v1/responses`）以及 Anthropic 原生端点（`/v1/messages`），支持 Prompt Caching，默认开启零数据留存（ZDR）。",
     "promotions": "首充活动：首次符合资格的付款可获赠 $5 迎新赠金（Get $5 welcome credit on your first eligible payment）；无免费档额外活动。"
+  },
+  "kiro": {
+    "_evidence": [
+      {
+        "quote": "The Free Tier includes access to open weight models, Claude Sonnet 4.5, and Claude Haiku 4.5, with limits.",
+        "url": "https://kiro.dev/pricing/"
+      },
+      {
+        "quote": "| **Claude Haiku 4.5**  |   200K  |   0.4x  |  US, EU |   ✓  |  ✓  |   ✓  |   ✓    |   ✓   |",
+        "url": "https://kiro.dev/docs/models.md"
+      }
+    ],
+    "_summary": "Kiro Free 新增 Claude Haiku 4.5；模型表确认其与 Claude Sonnet 4.5 同属 Free 可用模型。",
+    "_updated": "2026-12-19 09:32:09",
+    "free_models": [
+      "开源权重模型 —— Free 档可用 DeepSeek 3.2、MiniMax M2.1、MiniMax M2.5、GLM-5 和 Qwen3 Coder Next，按模型倍率消耗每月 50 Credits",
+      "Claude Sonnet 4.5 —— Free 档限量可用",
+      "Claude Haiku 4.5 —— Free 档可用，0.4x"
+    ]
   },
   "lightning_ai": {
     "_evidence": [

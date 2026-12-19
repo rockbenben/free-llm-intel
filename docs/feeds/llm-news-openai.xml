@@ -7,7 +7,630 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-openai.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Thu, 17 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>保持参与：衡量人类对智能体辅助 AI 研究的监督</title>
+      <link>https://openai.com/index/human-oversight-of-ai-research</link>
+      <guid isPermaLink="true">https://openai.com/index/human-oversight-of-ai-research</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Staying in the loop: Measuring human oversight of agent-mediated AI research</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openai/88f5bfc0a828&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openai/88f5bfc0a828&amp;lang=en">English</a></p>
+<p>2026年12月18日</p>
+<p>出版物</p>
+<p>安全与对齐</p>
+<h1>留在环路中：衡量人类对 AI 介导研究的监督</h1>
+<p>我们认为，<a href="https://openai.com/index/people-must-remain-in-control-of-the-future/?utm_source=chatgpt.com">人类必须继续掌控未来⁠</a>——包括 AI 开发的未来。如果我们继续扩大模型能力，却不提升自身的理解能力，就有可能将塑造 AI 的关键决策<a href="https://arxiv.org/abs/2611.30711">转交给</a> AI 本身。基于证据作出决策，尤其是在安全与对齐方面，对于降低<a href="https://openai.com/index/building-standards-next-phase-ai/">失去控制的风险⁠</a>十分重要。</p>
+<p>我们最近发布了关于 OpenAI <a href="https://openai.com/index/research-acceleration-jagged-frontier/">迅速⁠</a> <a href="https://openai.com/index/research-acceleration-view-inside-openai/">采用⁠</a> AI agent 开展研究的报告，以及一篇探讨<a href="https://openai.com/index/preserving-human-understanding/">保有人类理解能力⁠</a>重要性的文章。今天，我们在此基础上分享一些调查结果：agent 在研究过程中作出的最有影响力的决策、人类研究人员如何监督这些决策，以及研究人员对所用系统的理解程度。</p>
+<h2>主要结论</h2>
+<ul><li>在 OpenAI，agent 不只是替研究人员执行实验。它们越来越多地作出设计决策，影响研究测试的内容以及结果的解读方式。排除批量工作流后，Codex 作出的研究设计决策数量从 4 月到 11 月增加了 16×，而流量仅增加了 8×。</li><li>研究人员借助 agent 开展工作时，可能难以理解 agent 作出的决策，以及所依赖系统的具体细节。我们请 OpenAI 研究人员回答有关其近期 Codex 会话中 agent 所做工作的选择题。对于他们个人认为最重要、必须正确处理的决策，研究人员有 51 percent 的时候正确选出了 agent 的实际做法（随机作答的基准正确率为 33 percent）。在回答内部研究系统如何运作的问题时，近期入职的研究人员答对的问题少于任职时间较长的研究人员。我们希望观察这种情况未来会如何变化。</li><li>Agent 有助于实现更好的监督。负责作出重大决策的员工表示，agent 让他们能够收集相关信息，同时仍对最终决策负责。</li></ul>
+<h2>从任务到决策</h2>
+<p>在 OpenAI，agent 被<a href="https://openai.com/index/research-acceleration-view-inside-openai/">广泛⁠</a>用于编写代码、运行实验和开展数据分析。在此过程中，agent 会作出许多<em>实现层面的 </em>决策，以完成研究人员交办的任务。与此同时，agent 也可能作出改变实验测试内容的决策，进而影响结果的解读方式。理解 agent 作出的<em>研究设计</em>决策，对于研究人员从实验中得出可靠结论尤为重要。</p>
+<p>为衡量 agent 驱动的设计决策出现的频率，我们对 150,000 个内部上下文窗口<a href="https://openai.com/index/human-oversight-of-ai-research/#citation-bottom-1">1</a>应用了提示式分类器，涵盖 4 月 1 日至 11 月 30 日<a href="https://openai.com/index/human-oversight-of-ai-research/#citation-bottom-2">2</a>。随着 agent 的采用率提高，Codex 在 11 月作出的设计决策数量是 4 月的 16×。在研究人员中，20 percent 的对话至少包含一项由 agent 驱动的设计决策。</p>
+<p>我们尤其希望了解这些决策会造成多大影响。为此，我们将每项设计决策划分为以下五个级别。</p>
+<ul><li>个体判断（L1）：一个研究自由度。例如，为实验设置超参数。</li><li>方法论判断（L2）：少量研究自由度。例如，根据结果要求调整损失函数，或对一组样本应用一个或多个标准。</li><li>实验设计（L3）：决定开展什么实验来回答明确的研究问题。例如，安排消融实验的顺序，以确定某种涌现行为的成因。</li><li>研究问题（L4）：确定需要研究的一组假设，以解决更广泛的问题。例如，改进模型行为某一方面的方法。</li><li>研究方向（L5）：确定哪些问题值得解决。例如，选择在哪些方面寻求核心训练方法的根本性改进。</li></ul>
+<p>我们观察到，个体判断、方法论判断和实验设计决策大幅增加，但尚未看到多少最高级别判断的案例。Agent 作出的大多数决策不太可能改变研究的核心结论。这包括 agent 决定如何计算置信区间或可视化结果。另一些决策则更为重大，撤销起来代价可能很高。有一次，agent 决定从预训练数据集中删除所有多模态数据；另一次，它改变了某次 RL 运行中奖励函数的形状。这两次，agent 都没有告知用户自己做了这些事。</p>
+<p>我们还衡量了 agent 作出重大决策后会发生什么。对于 10 月和 11 月的每项 L2 及以上级别的设计决策，我们衡量了：</p>
+<ul><li>研究人员之后是否反对 agent 的做法（如果反对，过了多久才提出）。</li><li>Agent 是否在最终答复中告知用户自己做了什么。</li></ul>
+<p>研究人员之后反对其 agent 所作决策的比例约为 6 percent。不过，较低的反对率并不能说明 agent 作出的决策质量高：研究人员也可能只是<em>不知道</em> agent 做了什么。Codex 在最终答复中披露的决策不到其所作决策的一半。从 agent 作出决策到研究人员之后提出反对的时间中位数为 1.5 hours；35 percent 的反对意见是在事后超过 six hours 才提出的。</p>
+<h2>人类监督与理解的衡量</h2>
+<h3>对 agent 驱动决策的监督</h3>
+<p>除了量化 agent 在 OpenAI 作出<em>研究设计</em>决策的频率，我们还衡量研究人员是否<em>理解</em>自己 Codex 会话中的决策。</p>
+<p>我们请 OpenAI 研究人员回答有关其近期 Codex 会话中 agent 所作决策的选择题<a href="https://openai.com/index/human-oversight-of-ai-research/#citation-bottom-3">3</a>。每道题都对应一项设计决策，并询问：“你的 Codex 做了以下哪一项？”受访者可以从三个选项中选择一个，也可以表示不确定或不理解问题。我们还请研究人员按 1 到 7 分的量表评估他们认为该决策有多重要<a href="https://openai.com/index/human-oversight-of-ai-research/#citation-bottom-4">4</a>。94 位 OpenAI 研究人员总共回答了 540 道理解题。</p>
+<p>总体而言，研究人员自我报告有 43 percent 的时候不确定自己的 agent 做了什么。在他们尝试作答的理解题中（不包括“不确定”“不理解”和跳过的回答；总计 266 道），答对率为 45 percent。</p>
+<p>对于研究人员给出最高重要性评分的决策（1 到 7 分中的 7 分），他们报告不确定的可能性低得多（9 percent）。但他们的正确率并没有明显提高，尝试作答的问题中只有 51 percent 答对。研究人员可能难以作答，因为 Codex 只披露了其中 60 percent 的决策。</p>
+<p>调查最后，我们还请受访者进行自我评估：“总体而言，你觉得自己对 Codex 正在做什么了解多少？非常不了解、不了解、一般、了解，还是非常了解。”最常见的回答是一般（39 percent）或了解（35 percent），没有人选择非常不了解。不过，我们发现各组在理解题表现上的差异均无统计学显著性（p = 0.59），得分介于 41 percent 至 49 percent 之间。这凸显了自我报告的监督与理解程度可能存在局限。</p>
+<p>尽管我们的研究表明，研究人员难以回答有关 agent 所作决策的理解题，但这只能有限地反映研究过程的一个方面。许多实验风险较低，特别重要的结果在影响某项重大决策前也会受到额外审查。此外，我们的调查是在事后询问研究人员有关 agent 的工作，因此可能无法代表他们在会话进行时掌握的信息。尽管如此，我们仍认为这些是衡量监督情况的重要指标，也是值得进一步发展的起点。</p>
+<h3>对系统的理解</h3>
+<p>我们还向员工提出了有关研究基础设施核心部分的选择题。测验涉及如何在一个配额内调度 GPU、RL 基础设施各组件如何交互、跨集群采样等内容；研究人员回答与其日常工作相关的问题。我们还提供了“我不知道”选项，以减少猜测。</p>
+<p>共有 201 位研究人员参与，每个任职时间组至少有 30 位受访者。正如预期，任职时间较长的研究人员选择“我不知道”的次数少于近期入职的研究人员。在研究人员选择尝试作答的问题中，正确率随任职时间单调上升，从 46.7 percent 增至 66.8 percent。</p>
+<p>Agent 可能让新员工无需像以往那样深入理解底层系统，也能高效开展工作；不过，无论是否使用 agent，我们都预期研究人员对这些系统的熟悉程度会随任职时间增加而提高。这些结果为追踪研究人员对其所依赖系统的理解程度提供了基准。我们希望日后再次开展这项调查，观察随着 agent 采用率提高，研究人员的理解程度会如何变化。</p>
+<h3>对重大决策的定性研究</h3>
+<p>除了研究人员对自身实验的理解之外，在决定如何训练或部署前沿 AI 模型时，还存在多层审查。为了了解 agent 如何影响这一更广泛的审查流程，我们采访了十位在这一过程中作出重大决策的员工。他们的职责包括评估模型是否适合部署、决定是否纳入模型训练方式的改动，以及判断一份<a href="https://openai.com/index/towards-safety-cases-for-frontier-ai-training/">安全论证⁠</a>是否可接受。</p>
+<p>我们发现，决策者依靠 agent 收集和核实信息。受访者表示，这种委托加快了整理背景信息、以便作出知情决策的过程，并且在许多情况下改善了这一过程。识别值得阅读的相关样本、绘制结果图表和提取历史数据等任务，都能快得多地完成。如果模型作出了错误假设，而人类当时并未察觉，人机协同监督有助于发现这些错误。不过，这些工作流依赖 agent 忠实呈现信息，受访者可能不会注意到遗漏或失实表述。我们还需要进一步研究，以衡量这类错误有多少会未被发现，以及随着 agent 更自主地承担更多工作，这种风险会如何变化。</p>
+<blockquote>“人工对比所有这些评估数字非常繁琐。Codex 能够自动化处理其中很多工作 […] 我们让 Codex 对样本进行聚类并检索示例，将这些数字转化为定性证据，以呈现安全方面尚待改进的部分。我们让 [Codex] 先对样本进行第一轮审查，再由人类进行第二轮审查，从而能将更多时间用于对模型行为进行定性分析。”</blockquote>
+<p>—从事安全工作的研究人员</p>
+<p>受访者表示，他们有很强的动力去审查影响重大的决策。误读证据可能会让一次成本高昂的训练运行功亏一篑，或导致我们部署未达到安全标准的模型。即使智能体可以完成大部分分析，受访者仍认为，独立的人类判断值得付出相应成本。</p>
+<blockquote>“运行[某些类型的任务]成本很高……你进行的每一次测试，如果没有像我们把最聪明的人和模型结合起来那样进行测试，[都可能]让人深感遗憾。即使 Codex 做得相当不错，让聪明的人和聪明的模型一起坐下来，真正花点时间讨论这件事，也值得……你在这件事上花了很多钱。我们得做出正确的决定。”</blockquote>
+<p>—从事预训练的研究人员</p>
+<blockquote>“这只需要投入少量注意力，但投资回报率极高，因为如果做出了错误的决定，就无法塑造出正确的 checkpoint……整个流程中必须有一定的问责机制。”</blockquote>
+<p>—从事后训练的研究人员</p>
+<p>当被问及随着模型能力增强，人类监督可能如何演变时，一些受访者预计，模型在写作等领域的能力跃升会让监督变得更容易；另一些受访者则表示，未来模型的判断力可能会超越人类，并对此持开放态度。这些访谈绝非全面，但我们分享这些内容，是为了呈现一个特定时点的情况：AI 智能体的快速普及如何改变了 OpenAI 内影响重大的决策流程。</p>
+<h2>结论</h2>
+<p>监督 AI 开发一直很有挑战性。这是一个复杂的工业规模流程，涉及许多环节。AI 智能体的兴起加快了开发速度，还能自主完成研究任务，这可能会进一步加剧这一挑战。我们的研究结果表明，即使研究人员认为智能体的决策很重要，他们也可能难以掌握这些决策。我们需要开展更多研究，以确定现有监督实践的有效性，以及随着模型能力增强，这些实践能够扩展到什么程度。</p>
+<p>与此同时，智能体可以通过收集证据、发现错误并让结果更容易理解，帮助人们监督日益复杂的研究。现有的实验有效性检查和个人问责机制能够增强监督力度。</p>
+<p>我们相信，在这项变革性技术的开发过程中，人类理解应处于核心位置。这项工作是迈出的早期一步，旨在衡量研究人员在实践中对 AI 辅助研究的理解和监督效果。我们将继续投入资源，探索加强监督的方法，以及衡量人类监督何时可能成为<a href="https://openai.com/index/people-must-remain-in-control-of-the-future/">进一步发展的限制因素</a>。</p>
+<h2>脚注</h2>
+<ul><li>1上下文窗口是模型一次可以处理的文本量。一次 Codex 会话可以跨越多个上下文窗口。</li><li>2我们排除了拥有 40+ 个并发会话的账户所使用的自动化工作流，以便聚焦研究人员如何交互式地使用 Codex。</li><li>3调查仅涵盖前一周内活跃过的 Codex 会话。</li><li>4我们将 7 分定义为一种决策：“如果出错，可能会使任务失效（例如，改变实验或分析所测试的内容），而且重新进行的成本很高。”1 分则表示“任何一种决策都会得出基本相同的实验结果。”</li></ul>
+<h2>继续阅读</h2>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/3ol9DEHPTeEYoPy6XiO77x/194989450dfb469928441ea9e4f94278/nginx-exploitability-gpt-6-cyber-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="Dynamic Weird Machine Programming — Cover"></p>
+<p>Dynamic Weird Machine Programming</p>
+<p>ResearchDec 15, 2026</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/6x41Gq5nEqalSIqfiGZbhc/d1c815596afb4c26a2a2029a04441eb3/preserving-human-understanding-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="Preserving human understanding in the age of superintelligence — Cover"></p>
+<p>Preserving human understanding in the age of superintelligence</p>
+<p>CompanyDec 14, 2026</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/7AimR0tB4qtVXuyoJvf9Lp/7d93af4bb27e405025f75f1927fb8554/reconstructing-molecular-structures-with-ai-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="Reconstructing molecular structures with AI — Cover"></p>
+<p>Reconstructing molecular structures with AI</p>
+<p>ResearchDec 10, 2026</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>我们如何在 ChatGPT 中构建 Intelligent UI</title>
+      <link>https://openai.com/index/how-we-built-intelligent-ui</link>
+      <guid isPermaLink="true">https://openai.com/index/how-we-built-intelligent-ui</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：How we built Intelligent UI in ChatGPT</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openai/88243b2551bd&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openai/88243b2551bd&amp;lang=en">English</a></p>
+<p>模型输出级</p>
+<p>响应source03块</p>
+<p>降价</p>
+<p><code># How we built</code></p>
+<p>JavaScript</p>
+<p><code>const [ui, build] = useState()</code></p>
+<p>JSX</p>
+<p><code>&lt;Heading state={ui} /&gt;</code></p>
+<p>章节.英雄</p>
+<p>h1·流文本</p>
+<p>堆栈 · 间隙 24</p>
+<p>2026 年 12 月 18 日</p>
+<p>工程</p>
+<h1>我们如何在 ChatGPT 中实现智能 UI</h1>
+<p>我们的新响应系统为 ChatGPT 配备了更丰富的视觉通信格式，为每个答案构建正确的界面。</p>
+<p>作者：技术人员 Andrew Chen 和 Ethan Kay</p>
+<p>编译</p>
+<p>人们向 ChatGPT 提出的问题和任务类型几乎没有限制。自推出以来的四年里，我们的模型已经变得更有能力回答问题和完成任务（主要是通过文本）。最终，答案格式本身成为了利用我们模型的实用性的限制。例如，一个理解困难想法的模型应该能够绘制图表以使其单击。一个了解您想要做什么的模型应该能够构建一个工具来帮助您采取行动。</p>
+<p>为了赋予 ChatGPT 表达自由，同时保持聊天的速度和原生感觉，我们构建了智能 UI，该系统允许 ChatGPT 通过专为该答案设计的用户界面来回答问题。在这篇文章中，我们将解释如何通过引入一种新的、更具表现力的响应格式来构建智能 UI，该格式决定用户看到的内容以及他们如何与之交互。支持这种格式需要我们的团队在 ChatGPT 的响应堆栈中构建新的服务器端编译器、客户端运行时和平台本机渲染器。这些变化构成了 ChatGPT 响应系统自最初发布以来最大的一些更新。</p>
+<h2>为什么星轨是弯曲的？</h2>
+<p>为什么星星的轨迹是弯曲的？</p>
+<p>由于地球自转，星迹会弯曲。</p>
+<p><strong>曝光时间</strong></p>
+<p>15分钟</p>
+<h2>此草案有何变化？</h2>
+<p>此次草案有何变化？</p>
+<p>发布移至周四，支持现已结束。</p>
+<p>测试版将于周二周四开放。在发布前获得设计和支持的批准。邀请50支球队。</p>
+<p>测试版将于周二开放。在启动前获得设计部门的批准。邀请50支球队。</p>
+<p>测试版将于周四开放。在发布前获得设计和支持的批准。邀请50支球队。</p>
+<p>已删除</p>
+<p>已添加</p>
+<h2>教我以三对二拍手。</h2>
+<p>教我拍三打二。</p>
+<p>我们将使用您的左手进行 2 次操作，使用右手进行 3 次操作。</p>
+<p>第 1 步（共 6 步）</p>
+<p><strong>左手</strong></p>
+<p>拍手</p>
+<p><strong>右手</strong></p>
+<p>拍手</p>
+<h2>将我的食谱从 3 个百吉饼增加到 7 个。</h2>
+<p>将我的食谱从 3 个百吉饼增加到 7 个。</p>
+<p>对于 7 个百吉饼，请将 3 个百吉饼的配方乘以 7/3。</p>
+<h4>🥯百吉饼食谱</h4>
+<h4>7</h4>
+<table><thead><tr><th><strong>面包粉</strong></th><th>525 克</th></tr></thead><tbody><tr><td><strong>水</strong></td><td>315 克</td></tr><tr><td><strong>盐</strong></td><td>14 克</td></tr></tbody></table>
+<h2>我们什么时候醒？</h2>
+<p>我们俩什么时候醒？</p>
+<p>上午 7 点至晚上 11 点期间，您会重叠 8 个小时。</p>
+<p>旧金山·太平洋夏令时间</p>
+<h4>上午 10:00</h4>
+<p>醒着</p>
+<p>伦敦·英国标准时间</p>
+<h4>下午 6:00</h4>
+<p>醒着</p>
+<p>旧金山</p>
+<p>伦敦</p>
+<p>两人都醒了</p>
+<p>上午 12 点 上午 6 点 下午 12 点 下午 6 点 上午 12 点</p>
+<h2>绘制我最后 8 个 5 公里的图。</h2>
+<p>绘制我最后 8 个 5 公里的图。</p>
+<p>您从 28:10 走到了 25:40。</p>
+<p>选定的运行</p>
+<h4>跑步 8 · 25:40</h4>
+<p>与第一次运行相比</p>
+<p>2:30 更快</p>
+<p>使用 ChatGPT 制作</p>
+<p>ChatGPT 答案现在可以采用多种不同的形式。</p>
+<h2>超越 Markdown</h2>
+<p>在 ChatGPT 的最初几年，Markdown 作为默认响应格式效果很好。它为模型提供了一种紧凑、高效的方式来格式化文本，并且其语法简单性使我们能够在流式传输时逐步呈现答案。 Markdown 在我们的预训练数据中也得到了很好的体现，因此我们的模型已经知道如何编写它。但是，Markdown 仅限于纯文本响应和基本格式，例如表格和标题。我们早就知道我们希望让答案更加直观和互动，因为即使模型有一个很好的答案，文本本身有时也会让人难以理解信息或使用它。为了超越文本响应，我们开始使用两种熟悉的方法来增强 Markdown：1）让模型直接编写 HTML，2）让它配置并放置我们提前设计的答题卡。</p>
+<p>内联 HTML 显然是第一步。我们的模型已经知道如何编写它，并且可以直接在浏览器或移动 WebView 中显示 - 我们不需要围绕它重写我们的产品代码。我们发布的版本允许模型直接在 ChatGPT 响应中写入内联 HTML，从而为特定请求创建可视化或交互提供了相当大的自由。然而，HTML 有两个重要的限制，阻止我们广泛使用它作为 ChatGPT 响应的默认格式：</p>
+<ul><li>HTML 生成速度很慢。即使是小型内联体验也可能需要大量令牌来描述其布局、样式和行为。我们为请求保留了 HTML，这样人们可以开始工作，离开，然后返回结果。</li><li>在移动设备上，我们必须在 WebView 中渲染 HTML。这造成了性能限制——当多个 WebView 打开时，我们的应用程序有时会崩溃——而且，即使答案看起来正确，感觉就像嵌入在对话中的网页。 HTML 和 ChatGPT 其余部分之间的接缝很明显。</li></ul>
+<p>事实证明，HTML 非常适合一次性迷你应用程序、网站建设，甚至一些内联图表。但我们不能证明将其放在我们提供的每一个响应的路径中是合理的。速度太慢，也太尴尬。</p>
+<table><thead><tr><th>尺寸</th><th>降价</th><th>预建卡</th><th>HTML / JS</th><th>智能用户界面</th></tr></thead><tbody><tr><td>模型表现力</td><td></td><td></td><td></td><td></td></tr><tr><td>要求范围</td><td></td><td></td><td></td><td></td></tr><tr><td>响应速度</td><td></td><td></td><td></td><td></td></tr><tr><td>平台原生渲染</td><td></td><td></td><td></td><td></td></tr><tr><td>流媒体</td><td></td><td></td><td></td><td></td></tr></tbody></table>
+<p>有限部分强</p>
+<p>使用 ChatGPT 制作</p>
+<p>我们在 ChatGPT 中使用的每种响应格式都有其自身的权衡。</p>
+<p>预先构建的答题卡给了我们不同的权衡。我们的团队提前设计和制作了每张卡片，选择它可以显示的内容和外观。对于具有可预测格式的常见请求，例如检查天气或显示股票的价格历史记录，答题卡既快速又美观。该模型只需几个标记即可指定参数，并且我们的客户可以呈现一个精美的本机界面。</p>
+<p>然而，即使用户的要求发生很小的变化，答题卡的用处也可能会大大降低。例如，我们预先构建的天气卡显示了一个地点的天气预报。如果有人想比较两个城市的天气，ChatGPT 可以显示该卡片两次，但它无法并排显示天气预报以使比较更容易。针对每个新用户请求投资设计、构建和测试卡片是没有意义的。我们的用户每天向 ChatGPT 发送<a href="https://openai.com/global-affairs/new-economic-analysis/">数十亿条消息⁠</a>，其多样性和范围要求的接口远远超出了我们合理预期和提前构建的范围。即使我们构建了所有这些接口（可能是代理式的），模型仍然需要做更多的工作来决定每个请求是否可以从一张卡中受益，如果可以，是哪一张。</p>
+<p>比较西雅图和波特兰周日的天气</p>
+<h3>之前·预建答题卡</h3>
+<p>周日，这两个城市看起来都很凉爽，波特兰比西雅图温暖几度。</p>
+<h4>华盛顿州西雅图</h4>
+<h3>53°</h3>
+<p>薄雾然后晴间</p>
+<h4>俄勒冈州波特兰</h4>
+<h3>56°</h3>
+<p>有雾的地区然后大部分地区晴朗</p>
+<h3>之后·智能UI</h3>
+<p><strong>周日</strong>，西雅图和波特兰看起来干燥宜人，全天都有阳光。波特兰早些时候会稍微温暖和阳光明媚。</p>
+<h4>西雅图 vs 波特兰</h4>
+<p>华盛顿州西雅图</p>
+<h4>53°F</h4>
+<p>雾 → 太阳</p>
+<p>低温：38°F</p>
+<p>下雨的机会</p>
+<p>2%</p>
+<p>最好的阳光</p>
+<p>下午 1 点至 5 点</p>
+<p>俄勒冈州波特兰</p>
+<h4>56°F</h4>
+<p>大部分时间晴</p>
+<p>低温：39°F</p>
+<p>下雨的机会</p>
+<p>3%</p>
+<p>最好的阳光</p>
+<p>上午 9 点至下午 5 点</p>
+<h4>哪个城市获胜？</h4>
+<p>获胜者：波特兰</p>
+<ul><li><strong>变暖：</strong> 波特兰约 3°F。</li><li><strong>更多阳光：</strong> 波特兰，尤其是在早上。</li><li><strong>干燥：</strong> 两者基本上都不会下雨。</li><li><strong>凉爽的早晨：</strong> 西雅图有更持久的雾。</li></ul>
+<p>####我的推荐</p>
+<p>如果您计划户外活动，<strong>波特兰具有优势。</strong> 这里是早晨散步、早午餐露台和户外探索的更好选择。</p>
+<p>西雅图也应该很可爱，但一旦雾散去，我会计划下午的户外活动。</p>
+<p><strong>底线：</strong> 在任一城市都带一件轻便夹克。预计早晨清爽，下午舒适，下雨的可能性很小。</p>
+<p>使用 ChatGPT 制作</p>
+<p>ChatGPT 使用预建卡与智能 UI 回答了相同的问题。</p>
+<p>我们尝试使用 Markdown、HTML 和答题卡构建更丰富的答案的经验阐明了我们希望在 ChatGPT 的回复中得到什么：</p>
+<ul><li><strong>HTML 的表达范围</strong>为每个答案创建正确的界面。</li><li><strong>答题卡的完善</strong>，这样即使是我们从未预料到的界面也会在每个平台上的 ChatGPT 中感到宾至如归。</li><li><strong>日常聊天的响应能力</strong>以用户期望的速度为他们提供丰富的答案。</li></ul>
+<p>我们对智能 UI 的赌注是，我们可以同时实现这三点：保持 HTML 的强大功能，同时仍然使其在每个平台上都感觉快速且优美，就像它始终是 ChatGPT 的一部分一样。</p>
+<h2>创建新的响应格式</h2>
+<p>在考虑模型的新响应格式时，我们牢记了一些原则，这使我们能够做出多种选择的组合，使我们能够平衡多个独立的优先事项，例如表达性、速度、修饰、原生感觉、熟悉的语法和令牌效率等因素。其结果是一种以丰富而新颖的方式传达模型智能的格式。</p>
+<p>降价</p>
+<pre><code>## Bake sale</code></pre>
+<p>JavaScript</p>
+<pre><code>const [n, setN] = useState(10)</code></pre>
+<p>JSX</p>
+<pre><code>${n * 2} raised
+&lt;button onClick={() =&gt; setN(n + 1)}&gt;
+  Sell a cookie
+&lt;/button&gt;</code></pre>
+<h3>烘焙义卖</h3>
+<p>筹集了 20 美元</p>
+<p>使用 ChatGPT 制作</p>
+<p>最小的智能 UI 响应可以由 Markdown、JavaScript 和 JSX 组成。</p>
+<h3>该格式支持高度表达和互动的答案</h3>
+<p>我们的北极星是在需要时 HTML 的表现力，默认设置使复杂的界面看起来和感觉起来就像 ChatGPT 的自然组成部分。简单的对话提示可能需要文本响应，而信息搜索查询可能需要图像、比较、图表或测验。我们需要我们的响应格式具有支持所有这些用例的范围。</p>
+<p>您能告诉我如何测量手表的主要尺寸吗？</p>
+<p>手表的四个主要尺寸是<strong>表壳直径、表耳到表耳的长度、表壳厚度和表耳宽度。</strong>它们共同决定了手表的外观大小以及手表的佩戴舒适度。</p>
+<h4>腕表尺寸</h4>
+<p>使用典型的 40 毫米腕表进行说明。</p>
+<h4>每个测量值的含义</h4>
+<table><thead><tr><th>尺寸</th><th>如何衡量</th><th>典型范围</th></tr></thead><tbody><tr><td>表壳直径</td><td>整个表壳，不包括表冠</td><td>36–44 毫米</td></tr><tr><td>凸耳对凸耳</td><td>从顶部凸耳尖端到底部凸耳尖端</td><td>42–52 毫米</td></tr><tr><td>表壳厚度</td><td>从表背到水晶顶部</td><td>8–15 毫米</td></tr><tr><td>凸耳宽度</td><td>表带连接点的内边缘之间</td><td>18–22 毫米</td></tr></tbody></table>
+<h4>不同尺寸戴在手腕上的效果如何</h4>
+<p><a href="https://cdn.openai.com/gpt-6/intelligent-ui/watch-sunset-0d4ab09c35b5/36.jpg"><img src="https://cdn.openai.com/gpt-6/intelligent-ui/watch-sunset-0d4ab09c35b5/36.jpg" alt="Vaer C1 仪式"></a><strong>36 毫米</strong>经典低调</p>
+<p><a href="https://cdn.openai.com/gpt-6/intelligent-ui/watch-sunset-0d4ab09c35b5/40.jpg"><img src="https://cdn.openai.com/gpt-6/intelligent-ui/watch-sunset-0d4ab09c35b5/40.jpg" alt="Fears Brunswick 40 Odyssey 版"></a><strong>40 毫米</strong>平衡日常尺寸</p>
+<p><a href="https://cdn.openai.com/gpt-6/intelligent-ui/watch-sunset-0d4ab09c35b5/44.jpg"><img src="https://cdn.openai.com/gpt-6/intelligent-ui/watch-sunset-0d4ab09c35b5/44.jpg" alt="LIV GX-Diver"></a><strong>44 毫米</strong>大胆而运动</p>
+<p><strong>表耳到表耳的长度可以说是最重要的贴合尺寸。</strong>理想情况下，表耳不应超出手腕边缘。实际上，42 毫米短表耳手表比 40 毫米长表耳手表更适合佩戴。</p>
+<p>向我解释一下为什么当我在年中和年底在海岸时，太阳落山的位置似乎不同。</p>
+<p>由于地球<strong>23.4° 的轴向倾斜</strong>，太阳在一年中似乎会在不同的位置落下。在北半球，夏季太阳落向西北更远的地方，冬季太阳落向西南更远的地方。在春分和秋分期间，它几乎直接西落。</p>
+<h4>日落在一年中如何移动</h4>
+<p>从加利福尼亚海岸向西眺望太平洋。</p>
+<p><strong>冬季</strong>西南</p>
+<p><strong>春分</strong>正西</p>
+<p><strong>夏季</strong>西北</p>
+<h4>为什么地球倾斜会导致这种情况</h4>
+<ul><li><strong>夏季：</strong> 北半球向太阳倾斜。太阳在天空中运行的路径更长、更高，并向北落下。</li><li><strong>冬季：</strong> 北半球倾斜远离太阳。太阳沿着一条较短、较低的路径向南落去。</li><li><strong>春季和秋季：</strong> 两个半球都不向太阳倾斜，因此它大约在正西落下。</li></ul>
+<h4>它移动了多少？</h4>
+<p>沿着旧金山湾区海岸，日落方向在一年中变化约 <strong>60°</strong>。</p>
+<p>模拟日期<strong>6 月 21 日</strong></p>
+<p>日落方位<strong>300°</strong></p>
+<p>一月四月七月十月十二月</p>
+<p>移动滑块可查看全年日落如何沿着地平线移动。轴承为近似值。</p>
+<p>这种效果在海岸上尤其明显，因为您拥有无障碍的地平线和固定的地标，每天晚上都可以与太阳的位置进行比较。</p>
+<p>使用 ChatGPT 制作</p>
+<p>滚动浏览每个答案，了解如何测量手表或尝试日落模拟器。</p>
+<p>智能 UI 通过让模型用一组采用 JSX 语法的低级原始组件组成其界面，并通过 JavaScript 进行交互，来完成这一系列的表达。如果你眯着眼睛看，这看起来像 HTML，不过你会看到我们创建的一组组件，例如 <code>box</code> 和 <code>text</code>，而不是 HTML 的 <code>div</code> 和 <code>span</code>。选择组件的粒度是很重要的——它们必须足够低级，以便模型可以组成我们没有预料到的界面，但又足够抽象，以便模型不必每次都重建完整 UI 系统的每个细节。对于交互性，该模型可以使用熟悉的 React 概念（例如状态、绑定和回调）编写 JavaScript。在这里，粒度再次很重要。我们需要功能齐全的 JavaScript 以及足够强大的状态原语，这些原语适用于所有平台且安全。</p>
+<h3>熟悉的语法让我们把训练重点放在判断上</h3>
+<p>对我们来说，建立我们的模型在预训练（他们对文本和代码的广泛初始训练）中已经熟悉的语法和编程结构非常重要。这意味着，当我们为智能 UI 训练每个模型时，它可以更多地依赖熟悉的知识，并允许我们花时间教它品味和判断，而不是新的语法。我们尝试了许多方法，比如更多的定制语言，然后大力依赖现有标准：Markdown、JSX 和 JavaScript，并严格限制安全性或延迟要求的任何偏差。我们生成的格式类似于 MDX，但使用我们自己的组件库。</p>
+<h3>良好的默认值可以让模型做出更少的正确决策</h3>
+<p>我们希望模型在如何给出答案方面有相当大的自由度，同时保持结果可识别为 ChatGPT。一些视觉连贯性来自训练后，但我们将 ChatGPT 的大部分风格构建到组件的默认值中。每个组件都必须在没有设置属性的情况下看起来很好，无论是单独使用还是与答案中的其他组件结合使用。</p>
+<p>对于需要像 ChatGPT 一样快速和完善的产品来说，这些默认设置非常重要。当工程师构建界面时，他们可以运行它，注意到间距看起来不合适，并在发货前修复它。通过工具循环构建工件的模型可以做同样的事情。但日常的 ChatGPT 答案会在几秒钟内开始流式传输，我们的用户在模型仍在编写界面时就可以看到界面。每个组件默认提供的布局、样式和行为越多，模型在单次传递中必须做出正确决策的决策就越少，并且在细节上花费的令牌就越少。</p>
+<h3>丰富的答案可以具有令牌效率</h3>
+<p>延迟和计算成本都随着模型生成的代币数量而变化，因此我们有动力使格式代币对我们的用户和为他们服务的基础设施都高效。例如，Markdown 和组件默认值都有双重用途。我们的模型已经在 Markdown 上进行了预训练，并且 Markdown 的令牌效率非常高；强大的组件默认设置可确保良好的 UI 风格，并需要更少的令牌来构建界面。在这里节省代币使我们能够在最重要的地方、独特的布局或交互性上花费更多的代币，并快速做出更常见的答案和布局。</p>
+<h3>答案可能有用但不完整</h3>
+<p>为了确保响应可流式传输，我们自动关闭 JSX 标签和 Markdown，从而允许我们以小块的形式交付内容并使响应更加流畅。这允许组件和布局进行流式传输，即使它们仅部分由模型编写。</p>
+<p>在模型编写的 HTML 响应中，任何交互性通常都会延迟，直到在响应末尾编写 JavaScript。用户必须等待该代码才能与答案进行交互。在智能 UI 中，我们让模型在 JavaScript 块周围编写特殊的分隔符，以便模型可以在控件出现之前为控件编写最少的代码。这使得用户可以与答案的一部分进行交互，而其余部分仍在流式传输。</p>
+<p>降价</p>
+<p>网站建设</p>
+<p>流式 HTML</p>
+<p>智能用户界面</p>
+<p>ContentAgentic workModel 编写的 UI 代码</p>
+<p>内容出现控件可用</p>
+<p>使用 ChatGPT 制作</p>
+<p>借助智能 UI，您可以在答案流式传输时查看并使用答案。</p>
+<h3>HTML 为模型提供了逃生舱口</h3>
+<p>最后，我们知道有些答案需要的功能超出了我们设计的格式。例如，复杂的游戏可能需要功能齐全的 3D 库，或者和弦浏览器可能会受益于 Web 音频 API。对于这些情况，我们让模型内联编写 HTML，并传入 ChatGPT 的共享样式，因此感觉就像是同一答案的一部分。</p>
+<h2>ChatGPT 如何呈现答案</h2>
+<p>智能 UI 为 ChatGPT 响应堆栈引入了三个新组件：将模型响应转换为 JavaScript 程序的服务器端编译器、执行程序并处理用户交互的客户端运行时，以及将程序输出转换为用户看到和使用的界面的平台本机渲染器。</p>
+<p>型号</p>
+<p>服务器</p>
+<p>客户</p>
+<p>MODEL模型输出## Launch …&lt;checkbox …/&gt;&lt;checkbox …/&gt;---{done}/2 完成</p>
+<p>SERVERCompiler 在令牌到达时构建 JS。</p>
+<p>CLIENTRuntime运行 JS 并协调 UI。</p>
+<p>启动任务</p>
+<p>质量检查通过</p>
+<p>草稿笔记</p>
+<p>0/2 完成</p>
+<p>使用 ChatGPT 制作</p>
+<p>智能 UI 响应堆栈将模型输出转换为本机界面。</p>
+<h3>服务器端编译器为每个响应构建一个程序</h3>
+<p>为了支持模型的新水平的表达能力，我们的服务器将模型的响应编译成 JavaScript 程序，该程序可以在每个客户端上运行以显示输出。</p>
+<p>编译器可帮助答案更快地显示并在流式传输时感觉响应迅速。例如，一旦 JSX 开始标记完成，编译器就会提供隐式结束标记，以便客户端可以在模型仍在编写其子级时显示该组件。在服务器上进行编译还可以让我们在模型请求时立即启动异步服务器端工作，例如图像获取。如果模型想要显示埃菲尔铁塔的图像，它可以在答案中该图像所属的位置编写搜索查询。一旦该标签完成，我们就开始图像搜索，同时模型继续写入，然后在准备好时将结果修补到位。</p>
+<h3>客户端运行时管理执行、状态和交互</h3>
+<p>一旦编译器将程序发送到客户端，我们就需要一个地方来运行它。每个客户端都附带一个 JavaScript 运行时来执行编译的程序、跟踪答案的本地状态并处理来自用户的交互。当程序或状态发生变化时，运行时的自定义协调器会找出界面的哪些部分发生了变化，并将这些更新发送到渲染器进行绘制。</p>
+<p>由于运行时执行模型编写的代码，因此它在隔离的沙箱中运行。直接在 <a href="http://chatgpt.com"><code>chatgpt.com</code></a> 上运行代码将赋予其页面本身的权限，包括更改其自身答案之外的内容的能力。该代码在沙箱中运行，并通过运行时将安全的 UI 更新发送到渲染器，渲染器将它们应用于答案。该代码还可以通过有限的 API 执行操作。</p>
+<p>当模型流式传输程序时，用户可能已经在更改其状态，并且这些更改应该在响应的其余部分到达时持续存在。例如，如果用户在答案仍在流式传输时移动滑块，则程序的下一版本不应将滑块发送回其初始值。为了在流式传输时保持这种交互性，运行时会在这些更新中保留组件标识和状态，因此当界面的其余部分到达时，滑块会停留在用户离开的位置。</p>
+<p>使用 ChatGPT 制作</p>
+<p>模型编写的代码在沙箱中运行。</p>
+<h3>平台原生渲染器对每个平台采用相同的答案</h3>
+<p>大多数 ChatGPT 对话都是在移动设备上开始的，我们的用户期望得到高水平的答复。我们需要继续通过智能 UI 来满足这个要求。这就是为什么对于移动客户端，组件被呈现为本机视图，以便与平台手势、动画、导航模式、覆盖、地图、图像查看器和其他系统级体验无缝集成。每个客户端从运行时获取更新并直接在对话中呈现界面。</p>
+<p>通过运行时和渲染器执行模型编写的代码也为我们提供了新的安全边界来保护。例如，让运行时中的模型 <code>fetch</code> 可以让模型在 ChatGPT 之外发送数据。为了强化系统，我们在大规模自动化红队练习中运行了支持 <a href="https://openai.com/daybreak/">Daybreak⁠</a> 的模型，包括尝试将合成数据获取到我们控制的蜜罐（诱饵）端点。任何成功的尝试都会被强化，直到我们最复杂的模型不再成功。凭借我们模型的网络防御功能和持久性，智能 UI 现在是我们经过测试最多的代码库之一，尽管其功能表面积有所增加。</p>
+<p>使用 ChatGPT 制作</p>
+<p>Daybreak 帮助我们扩大红队规模。</p>
+<p>我们还使用 Codex 来优化这个新响应堆栈的性能。智能 UI 需要在每个 ChatGPT 请求的关键路径中添加编译器、运行时和渲染器，但在早期负载测试中，打开这些后，我们尝试的每个工作负载的服务器 CPU 使用率都会增加一倍以上。通过 Codex 代理并行分析堆栈的不同部分，我们的工程师在几天内完成了数十项有时相当微妙的优化。发布后，我们已将增量 CPU 成本降低到了较低的个位数百分比。</p>
+<h2>软件的新愿景</h2>
+<p>智能 UI 开启了软件适应当前用户的可能性。 ChatGPT 可以为每个用户创建个性化界面，针对手头的任务量身定制，并响应他们选择的交互方式（通过文本、语音或触摸）。</p>
+<p>这项技术也正在改变我们 OpenAI 的产品开发方式。此前，我们的团队设计、构建和完善了模型可以选择的界面集。借助智能 UI，模型一旦了解您想要做什么，就可以设计自己的界面。这从根本上改变了我们投资产品的方向。现在，我们构建并塑造了创建这些界面的系统，向模型教授良好设计和工程的原理，以便他们可以将它们应用到我们从未预料到的情况中。</p>
+<p>展望未来，随着模型的改进，它们创建的界面也会随之改进。随着时间的推移，我们的模型将发现比我们手动设计的更个性化、更有效的与用户沟通的方式。智能 UI 是迈向 AGI 接口的第一步，使我们能够在 ChatGPT 中更好地表达模型智能的全部范围。</p>
+<h2>作者</h2>
+<p>安德鲁·陈，伊森·凯</p>
+<h2>继续阅读</h2>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/3PyfDzfjOozLbJnaZIkRLD/6aef080bb4e7d6a6b8a6dc23436848db/gpt-live-art-card.png?w=3840&amp;q=90&amp;fm=webp" alt="与GPT Live持续语音互动-艺术卡"></p>
+<p>与 GPT Live 持续语音交互</p>
+<p>工程2026 年 8 月 3 日</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/2X23NOb0P4V1KDzUBkeNpl/888204b45a1c84ddfa24c9ed31111a9c/OAI_HabitatPT1_Art_Card_1x1.png?w=3840&amp;q=90&amp;fm=webp" alt="为 10 亿 ChatGPT 用户扩展存储（第一部分）卡片图像"></p>
+<p>快速扩展在线存储以服务超过 10 亿 ChatGPT 用户</p>
+<p>工程2026 年 9 月 11 日</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/6ZvTl8ZL23BOhoI6jz0EmR/49d6038b9f92773d4f866f4bfacabdbf/Art_Card__5_.png?w=3840&amp;q=90&amp;fm=webp" alt="codex windows &gt; 艺术卡"></p>
+<p>构建安全、有效的沙箱以在 Windows 上启用 Codex</p>
+<p>工程2026 年 5 月 13 日</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>推出支持全双工视频的 GPT-Live-1.2</title>
+      <link>https://openai.com/index/introducing-gpt-live-1-2</link>
+      <guid isPermaLink="true">https://openai.com/index/introducing-gpt-live-1-2</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Introducing GPT-Live-1.2 with full-duplex video</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openai/59a3bc9939b0&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openai/59a3bc9939b0&amp;lang=en">English</a></p>
+<p>2026年12月18日</p>
+<h1>推出支持全双工视频的 GPT‑Live‑1.2</h1>
+<p>一款能够同时聆听、说话和看见的新语音模型</p>
+<p>我们推出 GPT‑Live‑1.2，这是迄今最智能、声音最自然的语音模型，并原生支持全双工视频。</p>
+<p>借助 GPT‑Live‑1.2，<strong>ChatGPT 可以同时聆听、说话和看见</strong>，并保持你熟悉的、与早期 GPT‑Live 模型一样自然的来回对话。实时视频尤其适用于分步指导、主动反馈和翻译书面文字等场景。例如，你可以把摄像头对准正在组装的家具，在每个步骤中获取实时提示；也可以在国外旅行时翻译街道标牌。</p>
+<p>你始终可以控制 ChatGPT 能看到什么——只有在你开启实时视频、询问周围世界相关问题时，摄像头才会启动。你还可以与 ChatGPT 分享手机屏幕，并讨论当前屏幕上显示的内容，例如你正在填写的汽车保险表格，或如何在一款新应用中找到方向。</p>
+<p>GPT‑Live‑1.2 现已成为 ChatGPT 中 Plus、Pro、Business 和 Enterprise 用户的默认语音模型，并在 iOS 和 Android 上支持实时视频和屏幕共享。它也为 Codex 中的语音功能以及与你的 dot 通话提供支持。GPT‑Live‑1.2 Quip 是 ChatGPT 中 Free 和 Go 用户的默认语音模型。它在 GPT‑Live‑1.1 的基础上提升了智能水平，同时改进了音频感知和指令遵循能力，让我们的入门级方案也能享受到这些提升。我们还推出了 15 种新语音，涵盖英语（英国、印度、澳大利亚、爱尔兰）、埃及阿拉伯语、中文（普通话）、西班牙语（西班牙）和土耳其语，使 ChatGPT 支持的语音总数达到 11 种语言中的 41 种。</p>
+<p>开发者现在可以在 OpenAI API 中使用 GPT‑Live‑1.2，包括全双工视频功能。我们还在 API 中推出了 10 种新语音，涵盖土耳其语、中文（普通话）、西班牙语、韩语、埃及阿拉伯语和印度英语——API 中可供选择的语音总数达到 40 种。</p>
+<h2>原生全双工视频</h2>
+<p><a href="https://openai.com/index/introducing-gpt-live/">GPT‑Live‑1</a> 引入了全双工音频架构，让模型能够同时聆听和说话。GPT‑Live‑1.2 将这一架构扩展到实时视频，使模型能够同时聆听、说话和<strong>看见</strong>。</p>
+<p>在 ChatGPT 的语音对话中，模型会持续处理来自摄像头或共享手机屏幕的语音和视频帧。与此同时，它会判断何时应该说话，或何时应将更复杂的推理任务交给我们的前沿模型。这让模型能够实时排查硬件问题、翻译书面文字，或提供视觉反馈。</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/33PMzwxcS4kNQxyaUA4jJD/076ee1da8158351851dbe8fa017a4fa4/full-duplex-video-native-poster.svg?w=3840&amp;q=50" alt="全双工视频 — CDN 播放的起始画面"></p>
+<h2>智能水平和自然度提升</h2>
+<p>GPT‑Live‑1.2 更善于推理你所说的内容并遵循你的指令，包括回答应当多详细，以及何时、如何插话等要求。对话也变得更加自然、富有表现力，在多种语言中都能呈现更真实、更稳定的口音。即使在嘈杂环境中，它也能区分不同说话者、记住谁说了什么，并识别出何时有人在对它说话。</p>
+<h2>评测</h2>
+<p>在我们评测的 5 项视频基准测试中，GPT‑Live‑1.2 有 4 项得分高于或持平于其他所有模型。</p>
+<p>在我们评测的 5 项语音基准测试中，GPT‑Live‑1.2 有 4 项得分高于其他所有模型。</p>
+<p>两张表中的所有分数均为百分比。短横线表示我们未报告可比较的分数。</p>
+<h2>向 ChatGPT 展示你看到的内容</h2>
+<p>ChatGPT 中的实时视频让仅靠语音无法实现的应用场景成为可能。ChatGPT 现在可以看到你周围的世界，并根据所看到的内容主动实时回应，因此特别适合回答问题、通过分步指导解决问题、通过主动反馈辅助学习，以及翻译书面文字。</p>
+<p><strong>回答有关周围世界的问题</strong></p>
+<p>ChatGPT 可以帮助你满足好奇心，解答有关周围环境的问题。你可以把摄像头对准想要识别的植物、想要进一步了解的城市地标，或试图读懂的停车标志。</p>
+<p>要在 ChatGPT 中使用实时视频，请先开始语音对话，然后点击右上角的视频图标。实时视频会话开始后，你就可以与 ChatGPT 讨论摄像头拍摄到的内容。</p>
+<p><strong>通过分步指导排查问题</strong></p>
+<p>ChatGPT 还可以指导你解决日常问题，例如排查故障洗碗机、更换瘪胎或学习新菜谱。向它展示你看到的内容，它就能一步一步地指导你该怎么做。</p>
+<p><strong>学习新知识</strong></p>
+<p>全双工视频让 ChatGPT 能够同时聆听、说话和看见，因此可以在适当的时候主动插话。在高强度瑜伽训练中，当你某个体式的动作开始走样时，它可以立即做出反应。</p>
+<p><strong>翻译书面文字</strong></p>
+<p>在不会当地语言的地方旅行时，ChatGPT 的实时视频功能尤其有用，可以帮助翻译餐厅菜单、辨认街道标牌，或解释博物馆里的标识。</p>
+<p><strong>共享屏幕</strong></p>
+<p>屏幕共享让你可以和 ChatGPT 讨论手机屏幕上的应用、文档或其他内容。例如，如果你正在探索一款新应用，或尝试更改不熟悉的手机设置，可以共享屏幕，让 ChatGPT 一边查看，一边引导你完成操作。</p>
+<p>要共享屏幕，请在语音对话期间打开 + 菜单，然后选择“共享屏幕”。</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/61CA0V3ADvoQf4I4AAfsbs/ec73e2daac47d1b7a392acea548fca82/chatgpt-voice-screen-sharing.png?w=3840&amp;q=90&amp;fm=webp" alt="三张 iPhone 屏幕展示了如何在 ChatGPT Voice 中共享屏幕。点击加号按钮，选择“共享屏幕”，然后在选中 ChatGPT 后点击“开始共享”。"></p>
+<h2>使用 OpenAI API 构建视听智能体</h2>
+<p>支持实时视频的 GPT‑Live‑1.2 已在 OpenAI API 中开放，开发者可以借此构建能够同时听、说、看的语音智能体。例如，智能体可以引导客户为新路由器连接正确的线缆；软件智能体则可以跟随用户共享的屏幕，引导他们创建第一个仪表盘。</p>
+<p>为了更好地控制对话节奏，开发者还可以使用新的 <code>speech_eagerness</code> 参数调整模型的回应速度。调高该参数可加快来回交流，调低则能给用户更多停顿和思考的时间。</p>
+<p>1/4</p>
+<blockquote>“GPT‑Live‑1.2 让 Fin Voice 的可靠性有了明显提升。在我们的测试中，与 GPT‑Live‑1.1 相比，它将语音生成中的幻觉减少了一个数量级，并将回答的可靠性提高了约 20%。”</blockquote>
+<p>—Alihan Zihna，Fin 首席机器学习科学家</p>
+<blockquote>“GPT‑Live‑1.2 给我们留下深刻印象的地方，在于它能可靠地将对话转化为行动。在我们的测试中，GPT‑Live‑1.2 成功将 80 条语音请求中的 79 条交给 Breeze，在 CRM 中执行操作。”</blockquote>
+<p>—Mehmet Aydar，HubSpot 软件工程师</p>
+<blockquote>“我们为 AI 员工 Aidan 配备了一个虚拟点击器，让它在主持通话时协调实时浏览器操作。GPT‑Live‑1.2 给我们留下深刻印象的地方，在于它能自然地根据对话节奏安排这些操作，在恰当的时机点击而不中断交流。在早期测试中，Aidan 有 94% 的时间都能把握好时机，较我们使用 GPT‑Live‑1.1 时的表现大幅提升。”</blockquote>
+<p>—Bridget Ma，Sable 技术团队成员</p>
+<blockquote>“我们的客户会用自己的语言与 noon 的语音购物助手 Mike 对话，就像和真人交谈一样，还会说到一半改变主意。在我们的测试中，GPT‑Live‑1.2 速度更快，能妥善处理打断和更正，而且在各种方言下识别阿拉伯数字的准确度明显更高，因此客户能准确得到自己要求的商品。”</blockquote>
+<p>—Maneeha Ejaz，noon E-Commerce 应用 AI 首席产品经理</p>
+<h2>持续践行赋能每一个人的承诺</h2>
+<p>实时 AI 模型最有意义的应用之一，是帮助残障人士获得更多能力。<a href="https://openai.com/index/meet-skydive/">Skydive⁠</a> 近期展示了 AI 如何帮助行动不便的人仅用语音操作电脑、完成各种任务。同样，支持实时视频的 GPT‑Live‑1.2 可以帮助盲人或低视力人士更独立地探索世界。</p>
+<p>Be My Eyes 是一款应用，它将盲人或低视力人士与视力正常的志愿者及 AI 视觉辅助功能连接起来。他们一直在测试 GPT‑Live‑1.2，帮助用户实时了解周围环境，并更有信心地完成日常任务。</p>
+<blockquote>“Be My Eyes 的使命是让世界对盲人和低视力人士更加友好。GPT‑Live‑1.2 能帮助人们在日常生活中更加独立——无论是帮助家长陪孩子做作业，为与朋友外出时的穿搭或妆容提供反馈，还是在有人叫的出租车到达时提醒对方。”</blockquote>
+<p>—Mike Buckley，Be My Eyes 首席执行官</p>
+<blockquote>“作为盲人，我一直以来在化妆时都会尽可能把想尝试的妆容研究透彻。今天，实时视频一步步指导我画了一个较淡的烟熏妆。我以前从没画过这么淡的烟熏妆，而且这次用的是一组全新的眼影颜色。它给出了正确的指导，考虑到压粉对我来说很难处理，还建议我少量涂抹，并确保两边对称。以前没有任何模型能反应得这么快，帮我完成这样的事。我非常惊喜。更重要的是，我深受感动。我这辈子都没有用过眼影盘。这会改变那些从未拥有过这种自由的人的生活。”</blockquote>
+<p>—Danielle，Be My Eyes 用户</p>
+<h2>安全</h2>
+<p>GPT‑Live‑1.2 延续了此前语音模型的安全训练和防护措施，并针对实时视频加入了额外保护。我们训练模型识别视频输入中的线索，并在回应时将潜在风险考虑在内。</p>
+<p>我们扩展了音频安全评测，使其更贴近日常对话场景，包括模型如何处理敏感话题，以及如何与青少年互动。</p>
+<p>针对视频，我们增加了视频输入安全训练，并使用实拍和合成视频开发了新的评测。</p>
+<p>在我们的大多数音频安全评测中，GPT‑Live‑1.2 的表现优于 GPT‑Live‑1.1。在视频安全评测中，它的表现也优于 Advanced Voice Mode。GPT‑Live‑1.2 Quip 的安全表现总体上与 GPT‑Live‑1.1 Quip 持平。你可以在 <a href="https://deploymentsafety.openai.com/gpt-live-1-2">GPT‑Live 1.2 system card</a> 中进一步了解安全测试。</p>
+<h2>可用性与限制</h2>
+<p>GPT‑Live‑1.2 现已成为所有 Plus、Pro、Business 和 Enterprise 用户在 ChatGPT、Codex 和 Dots 中的默认语音模型。GPT‑Live‑1.2 Quip 现已成为 ChatGPT 中 Free 和 Go 用户的默认语音模型。</p>
+<p>所有 Plus、Pro、Business 和 Enterprise 用户现在都可以在 iOS 和 Android 版 ChatGPT 中使用实时视频和屏幕共享。这些功能不再由 Advanced Voice 提供支持；我们已于本月早些时候停止使用 Advanced Voice。</p>
+<p>开发者可以在 OpenAI API 中使用 GPT‑Live‑1.2 构建应用。有关实现详情和示例，请参阅我们的<a href="https://developers.openai.com/api/docs/guides/live">开发者文档</a>。</p>
+<p>使用实时视频时，模型可能会出错，例如错过快速动作、误读小字，或声称你完成了实际跳过的步骤。我们将继续改进实时视频体验。</p>
+<ul><li><a href="https://openai.com/research/index/?tags=2026">2026</a></li></ul>
+<h2>评测说明</h2>
+<ul><li>1. 对于视频，除非另有说明，竞品分数均取自各自的博客文章或原始研究论文。我们通过 Gemini Live API，使用默认系统指令和 medium thinking level 评测了 Gemini Live Duplex 1。</li><li>2. ProactiveVideoQA、Charades 和 RepCount-A 遵循 Thinking Machines Lab 描述的流式评测协议。</li><li>3. Gemini 4 Live 仅报告了 ProactiveVideoQA 的 WEB+EGO 子集结果。在同一子集上，GPT-Live-1.2 得分为 50.6%。</li><li>4. 我们对 AV-SpeakerBench 进行了调整，以用于流式评测：为指令、问题和答案选项合成语音，并在流式传输每段视频时保留其原始音频。</li><li>5. 对于语音，我们使用了 <a href="https://artificialanalysis.ai/speech-to-speech">Artificial Analysis</a> 和 <a href="https://taubench.com/leaderboard/?benchmark=voice">τ-bench</a> 发布的分数，并进行了额外评测以填补空缺。星号 (*) 标记的是我们对非 OpenAI 模型的评测结果。</li><li>6. 在 <a href="https://taubench.com/leaderboard/?benchmark=voice&amp;domain=intake">τ-Entity</a>（pass³）中，只有模型在三种音频条件下都捕捉到正确的姓名、电子邮件地址或其他细节，任务才算通过。</li><li>7. 我们对<a href="https://artificialanalysis.ai/speech-to-speech#conversational-dynamics-full-duplex-bench-subset-category-breakdown-chart">打断和附和回应</a>赋予了相同权重。</li><li>8. 我们对<a href="https://github.com/DanielLin94144/Full-Duplex-Bench">旁支对话和背景语音</a>赋予了相同权重。</li></ul>
+<h2>继续阅读</h2>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/1MSUaYft7QXxCPNRVqapS9/a0963728647270322c5658e21ca41300/market-beyond-your-means-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="超越你的能力范围的市场 — 封面"></p>
+<p>超越你的能力范围的市场</p>
+<p>产品 2026年12月18日</p>
+<p>认识 Skydive</p>
+<p>产品 2026年12月14日</p>
+<p><img src="https://cdn.openai.com/mdx-assets/53ee3208-92f2-4220-bf6a-045fcc4ed950/543c4999-b995-4433-b898-1bb3a7b877c7.8d3a3e29.jpg" alt="深蓝色天空中，“GPT‑6.3”和“Astra”之间有一道由蓝白色星星组成的弧线。"></p>
+<p>推出 GPT‑6.3 Astra</p>
+<p>产品 2026年12月11日</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>一家小型财富管理公司如何运用 ChatGPT、Codex 和 dots</title>
+      <link>https://openai.com/business/customer-stories/abundance-wealth-counselors</link>
+      <guid isPermaLink="true">https://openai.com/business/customer-stories/abundance-wealth-counselors</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：How a small wealth firm puts ChatGPT, Codex, and dots to work</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openai/5bd559d36208&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openai/5bd559d36208&amp;lang=en">English</a></p>
+<p>2026年12月18日</p>
+<h1>一家小型财富管理公司如何让 ChatGPT、Codex 和 dot 各尽其用</h1>
+<p>Abundance Wealth Counselors 借助 AI 自动处理文书、构建定制工具，并在问题演变成麻烦之前及时发现。</p>
+<p><a href="https://chatgpt.com/business/">了解 ChatGPT Business</a></p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/20Fc8jtshi3xDix8DkIKFh/82a40d90bf56b3eb8c2d2cd7ada354ae/abundance-wealth-counselors-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="绿色和象牙白的横格纸上印着白色的 Abundance 字标。"></p>
+<p>公司规模：中小企业</p>
+<p>地区：北美</p>
+<p>行业：金融</p>
+<p>产品：ChatGPT、Codex</p>
+<p>一个人可能有会计师、律师和投资顾问，却仍然没有财务规划。<a href="https://abundancellc.com/about-us/">Abundance Wealth Counselors</a> 致力于整合各方建议，帮助客户制定符合自身价值观的财富积累与保护计划。</p>
+<p>首席运营官兼首席合规官 Ryan Ohlson 负责管理这项服务背后的运营、技术、人力资源和财务工作。在一家小型公司，他总是要在日常问题和长期规划之间来回切换。</p>
+<p>为了应对这份工作量，Ryan 帮助公司引入 AI，先用 <a href="https://chatgpt.com/business/">ChatGPT</a> 处理行政任务；随着团队成员发现更多用途，公司也逐步扩大了使用范围。如今，他的团队还用 Codex 构建工具，而他的 <a href="https://openai.com/index/introducing-dots/">dot</a> Cayde 则帮助他掌控这一切。</p>
+<blockquote>“我的 dot 始终贯穿始终的一点是连续性。我可以告诉它我在等什么、哪些事情值得打断我，以及哪些内容应当保留为草稿或需要我来决定。它能在多次对话间保留上下文，帮助我跟进那些细小且持续的待办事项。”</blockquote>
+<p>—Abundance Wealth Counselors 首席运营官兼首席合规官 Ryan Ohlson</p>
+<h2>用 ChatGPT 自动处理日常任务</h2>
+<p>团队最早开发的 ChatGPT 自动化工具之一，可以将包含 K-1 税务表格的 PDF 拆分成单独文件，并按照公司的命名规范为文件命名。团队还利用 ChatGPT 将退休计划管理机构邮件中的信息转填到托管机构的表格中，让员工不必再反复在邮件和文书之间复制粘贴。</p>
+<p>团队还利用 ChatGPT 自动记录客户沟通情况，包括沟通对象。公司搭建了一套工作流程，从 Mailchimp 收集已发送的营销活动及收件人信息，将记录与 Excel 模板打包后保存到 Box。后来，Ryan 在 ChatGPT 的帮助下对这套流程进行了改进，将其改写为 Python 脚本，不再需要每次运行时都调用 AI API。</p>
+<p>Ryan 在公司的职责包括为客户制作市场动态视频，在视频中采访投资组合经理，了解其基金的业绩表现和投资情况。他在 ChatGPT 中构建了一套 skills，帮助自己为每次采访做准备。</p>
+<p>Ryan 会先告诉 ChatGPT 自己要采访谁、视频面向哪些观众，以及希望观众从中了解到什么。他会提供新嘉宾的背景信息，并说明需要避开的话题，例如政治，或最近已经谈过的内容。</p>
+<p>Ryan 说：“然后，一组 agent 就会开始运作，整理出一份全面的资料包。”</p>
+<p>资料包包含两份采访指南，供 Ryan 分享给嘉宾。其中一份简要介绍谈话内容，另一份则包含投资组合经理材料的摘录和具体谈话要点。Ryan 还会收到一份供视频制作人使用的资料包；制作人会运用自己在 ChatGPT 中设置的 skills，制作最终视频并提交合规审查。</p>
+<blockquote>“借助 ChatGPT，我把原本需要几小时的工作缩短到了几分钟，而且材料质量更高，采访效果也更好。”</blockquote>
+<p>—Abundance Wealth Counselors 首席运营官兼首席合规官 Ryan Ohlson</p>
+<p>AI 生成的内容始终由人工审核；面向客户的材料在发送前必须由第二个人检查。公司还会披露 AI 的使用情况，并在客户记录中保留相关上下文。</p>
+<h2>用 dot 主动发现问题</h2>
+<p>Ryan 的 dot Cayde 在后台运行，查看收到的消息，并标出需要他关注的事项。Ryan 说：“我的 dot 标出了一封有时限要求的邮件，检查了附件中的电子表格，并在公式错误演变成问题之前发现了它。我甚至都不需要开口问。”他觉得 Cayde 如此有用，以至于允许它的通知在手机和手表上响起，尽管他通常会关闭大多数提醒。</p>
+<p>在公司更换托管机构——即持有客户资产的机构——期间，Cayde 帮助 Ryan 跟进一系列关于表格、签名和时间安排的邮件。Ryan 想知道一批批文件何时准备好可以发出，因为流程的其他部分都取决于这些文件。Cayde 发现一条更新，显示 15 个 DocuSign 信封计划于次日上午发出。</p>
+<p>另一次，Ryan 联系某人讨论一项紧急问题，正在等待回复。Cayde 发现对方发来一封没有提供替代联系人信息的外出自动回复，并立即通知了 Ryan。随后，Cayde 还指出另一封 Ryan 可以回复的邮件，以便安排这次沟通。</p>
+<blockquote>“在小公司工作，我要同时处理很多事情。我很高兴有 dot 在我身边。它就像另一双眼睛，能留意我还没看过的事情，也记得我在等什么。我不必事事亲自反复检查。”</blockquote>
+<p>—Abundance Wealth Counselors 首席运营官兼首席合规官 Ryan Ohlson</p>
+<h2>用 dot 管理日程和任务</h2>
+<p>Ryan 需要安排一次小组会议，于是发邮件提出了几个日期。Cayde 监控回复，并主动将大家的答复汇总到一张可用时间表中。Ryan 无需自己整理回复，就能比较每个人的时间安排。</p>
+<p>Ryan 在离开办公桌时想到新任务，也可以用手机打电话或发短信把详情告诉 Cayde。Cayde 会将任务添加到 Microsoft Planner 中相应的项目，指派给 Ryan，并附上检查清单、状态和截止日期。</p>
+<p>Ryan 还使用 ChatGPT 管理 Microsoft To Do 中的任务列表，以及 Outlook 中的收件箱和日历。在他的笔记应用 Obsidian 中，ChatGPT 可以读取并更新他记录的会议笔记，以及关于个人目标和优先事项的笔记。</p>
+<p>Ryan 将 Cayde 连接到工作和个人邮箱及日历。作为 USA Swimming 旗下俱乐部 Nittany Lion Aquatic Club 的财务主管，他会用 dot 发现有时限要求的问题，包括影响薪资发放的问题。Cayde 还会跟踪退货、保修抵扣和挂号信；处理一笔退货时，它区分了商品送达与退款处理，并在全额退款处理完毕后通知了 Ryan。</p>
+<p>Ryan 在儿子参加完腰旗橄榄球比赛后，开车载孩子们回家，途中打电话给 Cayde，解释了他们想玩的 NFL 淘汰赛，并让 Cayde 帮忙安排。还没到家，Cayde 就已经通过邮件把一份列有本赛季剩余比赛对阵情况的 PDF 发给了 Ryan。之后，Ryan 和儿子每周都会填写自己的选择。</p>
+<h2>用 Codex 构建团队可用的工具</h2>
+<p>Ryan 的第一个 Codex 应用也源自一个家庭项目：一个转盘，帮助儿子和朋友们挑选生日派对活动。他用 ChatGPT 将孩子们录下来的想法转写出来，再用 Codex 构建应用。这让他意识到，即使没有全栈开发背景，自己也能开发软件。</p>
+<p>如今，Ryan 在工作中使用 Codex，将阅读、会议和 OneNote 中的笔记整合起来，为每周工作做规划。他会分享自己的价值观和优先事项，以便区分紧急工作与重要工作，请 Codex 提供摘要或后续步骤，并通过手机继续之前尚未结束的会话。</p>
+<p>Codex 还帮助 Abundance 的顾问为客户会议做准备。例如，在审查客户的支出计划时，顾问需要了解客户账户中的资金流入和流出情况。一项 Codex skill 会利用公司投资组合管理平台 Tamarac 中的交易数据，总结这些资金流入和分配情况。</p>
+<p>通过公司的实习项目 The Abundance Experience，三名被称为 Catalysts 的学生正在用他们完全通过 Codex 构建的在线平台，打造全新的定制入职体验，以取代一份繁琐的入职 PDF。</p>
+<h2>让顾问有更多时间专注于客户</h2>
+<p>Ryan 认为，客户会议之间的工作也为 AI 提供了另一种应用机会。</p>
+<p>在 Abundance，顾问会把客户谈话的细节，或希望团队采取行动的想法，记录在他们称为“口述记录”的内容中。Ryan 希望利用 AI，让这些口述记录在整个客户关系过程中都能发挥作用。</p>
+<p>公司正开始推出一款 beta 插件，将 Tamarac skill 与其他用于口述记录和会议准备的 skills 整合起来。在 Ryan 构想的工作流程中，顾问会将口述记录分享给 ChatGPT，由它帮助将记录存入公司的账簿和档案，并将其转化为后续任务。在下一次会议之前，ChatGPT 还可以利用同一批信息，帮助顾问做好准备。</p>
+<p>对 Ryan 来说，这最终回到了他看重的 dot 特质：连续性。连续性也是 Abundance 赢得客户信任的方式之一。他的目标是让小团队有更多时间专注于这些工作的核心——客户关系。</p>
+<h2>加入工作新时代</h2>
+<p>全球有超过 100 万家企业正在通过 OpenAI 取得切实成果。</p>
+<p><a href="https://openai.com/contact-sales/">联系销售团队</a></p>
+<h2>获取 OpenAI for Business 最新动态</h2>
+<p>产品更新、实用指南、即将举行的活动等。</p>
+<h2>继续阅读</h2>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/01pb50tQohDn4kZa58YtWh/2a35d510aa9cfcaae9cec634428e8230/chatham-financial-art-card-getty-texture.png?w=3840&amp;q=90&amp;fm=webp" alt="Chatham Financial — 艺术卡片，Getty 纹理"></p>
+<p>Chatham 借助 OpenAI 扩展其资本市场专业能力</p>
+<p>2026年10月2日</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/4z6thUXYDDAQfggvMdsr6v/bbc20a49d11c5f7b3216fec648214cef/oai_SingularBank_1x1.png?w=3840&amp;q=90&amp;fm=webp" alt="Singular Bank 1x1"></p>
+<p>Singular Bank 借助 ChatGPT 和 Codex 助力银行家快速推进工作</p>
+<p>2026年5月6日</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/3TRqSWb8TVXtZ9OKYfWKwq/0978d8e0dbb6222294d76c3a12434a53/smart-biz-it-dots-cover-shadow.png?w=3840&amp;q=90&amp;fm=webp" alt="Smart Biz iT — 带柔和阴影的客户案例封面"></p>
+<p>Smart Biz iT 借助 dot 为小型企业打造网络安全教练</p>
+<p>2026年11月30日</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Qodo 的代码审查速度提升 1.5 倍，token 用量减少 50%</title>
+      <link>https://openai.com/business/customer-stories/qodo</link>
+      <guid isPermaLink="true">https://openai.com/business/customer-stories/qodo</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Qodo reviews code 1.5x as fast with 50% fewer tokens</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openai/cafa28babd98&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openai/cafa28babd98&amp;lang=en">English</a></p>
+<p>2026年12月18日</p>
+<p>初创公司</p>
+<h1>Qodo 代码审查速度提升 1.5 倍，token 用量减少 50%</h1>
+<p>与 GPT-5.5 相比，GPT‑5.6 加快了审查速度并减少了 token 用量；而 GPT‑6 则使用户会采取行动的 bug 发现占比提高了 20%。</p>
+<p><a href="https://openai.com/startups">开始构建</a></p>
+<p>公司规模：初创公司</p>
+<p>地区：北美</p>
+<p>行业：技术</p>
+<p>产品：API、Codex</p>
+<p>20%</p>
+<p>与 GPT-5.6 相比，用户会采取行动的 bug 发现占比提高（相对增幅）</p>
+<p>50%</p>
+<p>在 Qodo 的基准测试中，与 GPT-5.5 相比，GPT‑5.6 每次审查使用的 token 减少</p>
+<p>1.5x</p>
+<p>在 Qodo 的审查基准测试中，GPT‑5.6 的速度是 GPT-5.5 的 1.5 倍</p>
+<p>450K</p>
+<p>据 Qodo 称，一家企业零售客户每年节省的小时数</p>
+<p>随着 AI 改变软件开发，代码生成的速度已经快于传统审查流程的扩展速度，尤其是在企业中，代码变更必须符合复杂系统、内部标准以及多年积累的组织知识。</p>
+<p><a href="https://www.qodo.ai/">Qodo</a> 的创立旨在弥合这一差距。Qodo 的首款产品 PR-Agent 是市场上最早的 AI 代码审查智能体之一。四年后，Qodo 已发展成为一个治理平台，帮助企业放心地采用 AI 驱动的开发方式。</p>
+<p>Qodo 通过 Qodo for <a href="https://openai.com/codex/">Codex⁠</a> 插件，为开发者提供组织背景信息、代码库标准和独立审查。它还使用包括 <a href="https://openai.com/index/gpt-6-for-everyone/">GPT‑6 系列⁠</a> 在内的 OpenAI 模型调查代码问题。在测试中，GPT‑6 Sol 在发现 bug 和规则违规方面的召回率最高，而 GPT‑6 Luna 的精确率最高、成本最低。</p>
+<blockquote>“从 GPT-5.6 Sol 切换到 GPT-6 Sol 后，我们发现用户会采取行动的 bug 发现占比提高了约 20%。”</blockquote>
+<p>— Dedy Kredo，Qodo 联合创始人兼首席产品官</p>
+<h2>以更低成本实现更快、更精准的审查</h2>
+<p>对 Qodo 的客户而言，最重要的结果是审查准确性，以精确率和召回率衡量。高精确率可确保 Qodo 标记的问题相关且可采取行动，而高召回率则可确保 Qodo 在问题进入生产环境之前尽可能发现所有真实问题。</p>
+<p>为同时实现这两点，Qodo 持续使用包含已验证 bug 和规则违规的真实 pull request 对新模型进行基准测试。评估会检查发现结果是否同时指出问题及其位置，并记录每次审查的延迟和成本。</p>
+<p>其中一项评估对比了 GPT‑5.6 和 GPT‑5.5。Qodo 联合创始人兼 CEO Itamar Friedman 表示：“在我们的基准测试中，OpenAI 的 GPT‑5.6 将每次审查的 token 用量减少了约一半，审查速度达到 GPT‑5.5 的 1.5 倍，同时提高了精确率。”</p>
+<p>Qodo 还使用 GPT‑6 Astra、GPT‑6 Sol 和 GPT‑6 Luna，在代码审查期间发现 bug 并识别工程规则违规。GPT‑6 Sol 和 GPT‑6 Luna 是其生产环境中使用最广泛的模型，会根据快速、深入和平衡等审查级别搭配使用。</p>
+<p>对于企业代码审查，OpenAI 除了提供直连 API，还通过 Azure 提供服务，这有助于 Qodo 服务已有 Microsoft 合作承诺且有区域要求的客户。Qodo 还表示，OpenAI 的零数据保留条款有助于其满足对企业客户作出的数据处理保障承诺。扩展提示缓存则帮助 Qodo 控制反复发送大量代码库背景信息所产生的审查成本。</p>
+<h2>节省时间，在问题进入生产环境前将其发现</h2>
+<p>Qodo 每月审查数百万个 pull request。为了了解这些审查的实用程度，它会追踪开发者是否根据审查结果采取行动。从 GPT‑5.6 切换到 GPT‑6 后，开发者或审查者会采取行动的 bug 发现占比相对提高了 20%。</p>
+<p>使用 Qodo 的企业正在节省工程时间，并在问题进入生产环境前将其发现。Qodo 报告称，全球最大零售商之一使用其平台每年节省 450,000 小时；一家全球金融软件公司使用 Qodo 每年节省超过 100,000 小时。在一家领先的工作管理公司，Qodo 每月用于发现 800 多个可能进入生产环境的问题。</p>
+<h2>为 OpenAI 模型提供审查代码所需的背景信息</h2>
+<p>审查一项变更时，Qodo 会结合变更代码、周边系统和工程历史进行检查。它会检查变更是否满足要求、是否遵循团队架构、是否重复已有功能，以及是否影响依赖该变更的其他代码。</p>
+<p>Qodo 将 GPT‑5.6 和 GPT‑6 模型与其多智能体架构及 Context Engine 相结合。Itamar 表示：“OpenAI 提供推理能力，而 Qodo 提供协调、背景信息、工具、验证、标准和评估，以便在整个企业中可靠地应用这些推理能力。”</p>
+<p>每项变更都会经过范围和风险评估，然后分配给专门的智能体，分别负责收集背景信息、检测问题、安全分析、验证需求和检查标准合规性。Qodo 会调整模型及推理投入，让小型变更保持快速处理，而风险较高的变更则接受更深入的审查。冗余机制和备用方案可确保在服务提供商发生故障或负载激增时，审查仍能继续运行。</p>
+<p>Qodo Context Engine 通过受控的只读工具，让智能体能够访问代码、依赖项、测试、pull request 历史、规格说明、工单和工程决策。智能体会独立调查，评判层则验证其发现，并过滤重复、置信度低或价值低的评论。在将发现结果交给开发者之前，Qodo 会验证文件路径、行引用和支持证据，帮助开发者信任并采纳这些反馈。</p>
+<h2>将 Qodo 的背景信息和审查功能引入 Codex</h2>
+<p>Qodo 还通过 Qodo for Codex 插件，将审查能力引入编码工作流。该插件将 Codex 连接到 Qodo 的 Agentic Toolbox，提供组织背景信息、代码库标准和独立审查工具，让开发者能够在编写代码的同一会话中使用这些功能。</p>
+<p>编写代码之前，Codex 可以检索与任务相关的规则，并利用代码库及 pull request 历史了解变更如何融入更大的系统。Qodo 还可以审查 Codex 提出的计划，让开发者有机会在 Codex 编写任何代码之前调整方向。</p>
+<p>实现完成后，Qodo 可以审查本地变更，并在同一会话中返回可采取行动的发现结果。Qodo 的 PR Resolver 还可以将 pull request 中的发现结果引入 Codex，由智能体调查问题、实施修复并运行相关测试。</p>
+<h2>随 AI 开发同步扩展代码质量保障</h2>
+<p>Qodo 预计，软件开发将越来越多地由专门的智能体参与，它们负责编写、测试、审查、保护和部署代码。Qodo 旨在为这些智能体与生产环境之间提供独立审查和治理层，并通过共享背景信息、工程标准和质量控制，决定哪些工作可以自主推进，哪些需要人工审查。</p>
+<p>“我认为，开发者本质上正在成为智能体的管理者和协调者，”Qodo 联合创始人兼首席产品官 Dedy Kredo 表示。随着智能体生成更多代码，他认为开发者将专注于架构决策、潜在风险，以及需要人工判断的权衡取舍。</p>
+<p>Qodo 旨在帮助企业在推进 AI 开发的同时扩展审查与治理能力，从而在不牺牲质量、安全或控制力的前提下加快进度。</p>
+<h2>OpenAI &lt;3 初创公司</h2>
+<p><a href="https://openai.com/leads/startup/">加入社区</a><a href="https://openai.com/startups">开始构建</a></p>
+<h2>获取 OpenAI for Business 最新动态</h2>
+<p>产品更新、实用指南、即将举行的活动等。</p>
+<h2>继续阅读</h2>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/1YFM9mFKP6ZzABichElFUi/9a6569f02f982f80d80941019f522a99/coderabbit-art-card-1080x1080.png?w=3840&amp;q=90&amp;fm=webp" alt="CodeRabbit — Indigo texture art card"></p>
+<p>CodeRabbit 扩展智能体式软件开发规模，交付量提升 20 倍</p>
+<p>初创公司 2026年11月9日</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5Iyi9OkFyMFbaBotaPGNin/831aeaf6475ec50c2143d46768411a5e/momentic-quiet-repeat-card.png?w=3840&amp;q=90&amp;fm=webp" alt="Momentic — Quiet repeat"></p>
+<p>Momentic 构建能够随产品变化而自适应的软件测试</p>
+<p>初创公司 2026年12月2日</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/1b77wWqxMlNBg59VRDTuuQ/46601ae75270e4d037359127eb09a76c/cogent-security-cover-sienna.png?w=3840&amp;q=90&amp;fm=webp" alt="Cogent Security — cover (sienna)"></p>
+<p>Cogent 与 OpenAI 为企业构建网络防御工厂</p>
+<p>初创公司 2026年11月10日</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>超越自身能力范围的市场</title>
+      <link>https://openai.com/index/market-beyond-your-means</link>
+      <guid isPermaLink="true">https://openai.com/index/market-beyond-your-means</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Market beyond your means</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openai/d83a856607b5&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openai/d83a856607b5&amp;lang=en">English</a></p>
+<p>2026年12月18日</p>
+<h1>超越资源所限，拓展营销边界</h1>
+<p>ChatGPT for Marketing 助你将一个想法变成一整套营销活动，无论团队规模大小。</p>
+<p><a href="https://chatgpt.com/plugins/plugin_connector_1p_d0f81c9e5630819183c5619932542f94?open_in_app">安装 Marketing 插件</a></p>
+<p>作为营销人员，我们早已习惯根据资源调整自己的目标，甚至常常在写下需求简报之前就已经如此。</p>
+<p>今天，我们推出 ChatGPT for Marketing，帮助团队利用现有资源承担更有雄心的工作。全新的 Marketing 插件可将 ChatGPT 与你已在使用的工具连接起来，并利用客户调研、品牌指南和过往营销活动，帮助你规划、创作和衡量下一次营销活动。</p>
+<p>开始使用 ChatGPT for Marketing 后，插件会帮助 ChatGPT 了解你的工作流程。你可以向 ChatGPT 展示相关资料所在的位置——指南、模板、设计系统、研究资料等。每次使用 Marketing 插件时，它都会调取恰当的背景信息，确保你产出的所有内容风格一致且符合品牌调性。</p>
+<h2>Marketing 插件如何帮助团队做得更多</h2>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/F3z6m5mVqvte3AVFRqB6a/642857bbda70b98be29a1530eec25f75/chatgpt-for-marketing-research-desktop.png?w=3840&amp;q=90&amp;fm=webp" alt="示意性的受众调研对比了一份虚构的客户访谈和公开评论，随后建议使用团队现有素材测试一个 15 秒的剪辑版本。"></p>
+<h3>了解客户的真实想法</h3>
+<p>看看 ChatGPT 如何利用 Slack 中的访谈记录、过往项目和调查问卷，建议你接下来探索的方向以及触达受众的方式。</p>
+<p>是什么阻碍了 [受众] 尝试 [产品]？将我们的客户访谈与近期的公开评论进行比较。告诉我它们有哪些不同之处，并为每条发现附上来源链接。</p>
+<p><a href="https://chatgpt.com/plugins/plugin_connector_1p_d0f81c9e5630819183c5619932542f94?install&amp;prompt=What%E2%80%99s%20stopping%20%5Baudience%5D%20from%20trying%20%5Bproduct%5D%3F%20Compare%20our%20customer%20interviews%20with%20recent%20public%20reviews.%20Show%20me%20where%20they%20disagree%20and%20link%20each%20finding%20to%20its%20source.">在 ChatGPT 中试试</a></p>
+<p>示意性示例。应用访问权限取决于你的设置和权限。</p>
+<h2>将营销工具连接到 ChatGPT</h2>
+<p>合作伙伴插件可将你已经在使用的工具接入 ChatGPT，涵盖从提出第一个受众相关问题，到发布后查看效果的整个过程。</p>
+<p><strong>汇集品牌指南和素材。</strong> 在 Dropbox 或 Brandfolder 中查找已获批准的产品照片，在 Notion 中查看品牌语气指南，或在 Slack 中了解团队商定的最新变更。</p>
+<p><strong>调研客户和市场。</strong> 比较人们在 Ahrefs 或 Profound 上搜索的内容与他们在 SurveyMonkey 中告诉你的内容。使用 Exa 或 Tinyfish，了解竞争对手如何回答相同问题。</p>
+<p><strong>规划营销活动并撰写简报。</strong> 从 Asana、Airtable、Hightouch 或 monday.com 中的发布计划着手，再将简报转化为团队可以在 Gamma 或 Beautiful.ai 中审核的提案。</p>
+<p><strong>设计视觉素材和落地页。</strong> 在 Adobe Creative Cloud、Canva 或 Figma 中探索广告创意。借助 Replit 或 Lovable，你可以制作用户点击后看到的页面原型。</p>
+<p><strong>制作视频、音频和广告。</strong> 使用 Higgsfield 或 Magnific 探索新的开场镜头，用 CapCut、vidIQ、Adobe Express 或 Remotion 剪出更短的版本，或者用 Suno 尝试不同的配乐。</p>
+<p><strong>管理渠道并衡量效果</strong><strong>。</strong> 为 ActiveCampaign、Salesforce Marketing Cloud 或 HubSpot 撰写邮件，为 Postiz 撰写社交媒体帖子。发布后，使用 Adobe Customer Journey Analytics 和 Supermetrics 比较效果，了解哪些渠道促使用户回访。</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/4w2ztt9me8WhaLP7QXGM7v/8bc2e55d276163a576b47ff415a4abd4/marketing-apps-desktop-light.webp?w=3840&amp;q=90&amp;fm=webp" alt="汇集品牌指南和素材。Airtable、Brandfolder、Dropbox、Notion、Slack。调研客户和市场。Ahrefs、Brandwatch、Exa AI、Meltwater、Profound、Semrush、SurveyMonkey、TinyFish、vidIQ。规划项目并撰写简报。Adobe CX Enterprise Coworker、Asana、Beautiful.ai、Gamma、Hightouch、monday.com、Smartsheet。设计视觉素材和落地页。Adobe Creative Cloud、Canva、Figma、Framer、Lovable、MagicPath、Magnific、Replit。制作视频、音频和广告。Adobe Express、CapCut、Creative Claw、Descript、HeyGen、Higgsfield、Kling AI、Remotion、Runway、Suno。管理渠道并衡量效果。ActiveCampaign、Adspirer、HubSpot、Mailchimp、Adobe CJA、Postiz、Salesforce Marketing Cloud、Shopify、Supermetrics。OpenAI 工具。数据、图像、Marketing、会议、页面、表格、网站、幻灯片、Space、网页搜索。"></p>
+<ul><li><a href="https://openai.com/business/plugins/">探索合作伙伴插件</a></li></ul>
+<h2>营销团队如何使用 ChatGPT</h2>
+<p>共 7 条，第 1 条</p>
+<blockquote>“Adspirer 与 ChatGPT 改变了我们营销和广告团队的工作方式。过去制作一个营销活动大约需要一到两个小时，现在不到十分钟就能完成。分析工作也是如此：以前需要分别登录各个平台，手动制作报告；现在，团队中的任何人都可以询问哪些因素在推动转化、预算浪费在了哪里，然后决定采取什么行动，并在同一段对话中完成调整。这样的速度意味着报告可以快速完成，每位营销活动经理都能进行深入分析；我们总能在需要时获得分析结果，因此可以更快地做出更好的决策。”</blockquote>
+<p>—Rima Mattok，Taboola 需求开发总监</p>
+<blockquote>“ChatGPT 中的 vidIQ 很快就成了 TheStreet YouTube 工作流程中不可或缺的一环。它帮助我们完善包装策略，更好地了解哪些内容能引起受众共鸣，让我们做出更明智的决策，推动频道增长。”</blockquote>
+<p>—Sam Suzuki，TheStreet 高级制作人兼内容策略师</p>
+<blockquote>“ChatGPT for Marketing 最大的好处之一，就是为团队节省了时间。我们可以快速探索一个创意如何适配不同广告形式，并使用自己的品牌元素，这让我们有更多自由去尝试原本可能没有考虑过、或没有时间实践的创意方向。”</blockquote>
+<p>—Showpass</p>
+<blockquote>“我们在一个真实客户需求简报中使用了 ChatGPT for Marketing。它使用了我们现有的 Notion 模板，遵循客户的品牌指南，并在我们修改创意内容时确保产品详情准确无误。”</blockquote>
+<p>—Bryan Ribao，Webistry 效果管理总监</p>
+<blockquote>“需求简报、角色、配音、音乐和最终广告都在 ChatGPT 中汇集起来；需要其他语言时，我们直接在那里提出要求。”</blockquote>
+<p>—Yogev Shelly，TinyTap 联合创始人兼 CEO</p>
+<blockquote>“Dropbox 帮助我们将内容与背景信息连接起来。它保存着十多年来的提案、RFP 和共享资源——这些背景信息正是推动我们发展的力量。”</blockquote>
+<p>—Debbie Brannelly，Stoke 业务拓展与客户成功高级总监</p>
+<blockquote>“我们在 ChatGPT 中使用 Descript，将焦点小组录音制作成 90 秒的摘要剪辑。过去要花几个小时，现在只需几分钟，而且任何人都能完成！”</blockquote>
+<p>—Grace Stees，National Research Group (NRG)</p>
+<ul><li>Taboola</li><li>TheStreet</li><li>Showpass</li><li>Webistry</li><li>TinyTap</li><li>Stoke</li><li>NRG</li></ul>
+<h2>你可以尽情创作。</h2>
+<p>想想上一次你说服自己放弃的那个点子。你最想先做出什么？</p>
+<p><a href="https://chatgpt.com/plugins/plugin_connector_1p_d0f81c9e5630819183c5619932542f94?open_in_app">安装 Marketing 插件</a></p>
+<p>开始使用时，请在 ChatGPT 中安装 Marketing 插件，连接你的工具，并在营销 Space 中建立品牌身份。告诉 ChatGPT 去哪里查找品牌指南、模板和过往营销活动，然后审核它找到的内容，并选择要保存以供未来项目使用的资料。</p>
+<p>可用性因方案、地区和工作区设置而异。有关管理控制，请参阅<a href="https://help.openai.com/en/articles/11509118-admin-controls-security-and-compliance-for-plugins-and-apps">帮助中心</a>。</p>
+<h2>继续阅读</h2>
+<p>ChatGPT 现已成为你开展最具雄心工作的伙伴</p>
+<p>产品，2026年7月9日</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/2jmyTNjTKCj9B3jyQBjFMr/24da3865e110be70e6e93b196cfd752c/blog-art-card-option040-v001.png?w=3840&amp;q=90&amp;fm=webp" alt="工作者如何将 AI 实验转化为全新的工作方式 &gt; 封面图"></p>
+<p>工作者如何解锁全新的工作方式</p>
+<p>全球事务，2026年9月16日</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/2bA7QPTSZaJVByYG3Mwzmx/b16c8992e16bbf69eadaf54dd3a50bc8/openai-salesforce-partnership-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="OpenAI 与 Salesforce 合作——文章卡片"></p>
+<p>OpenAI 与 Salesforce 扩大合作</p>
+<p>公司，2026年12月2日</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>借助 Etched，从更好的模型迈向更快的推理</title>
+      <link>https://openai.com/index/faster-inference-with-etched</link>
+      <guid isPermaLink="true">https://openai.com/index/faster-inference-with-etched</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：From better models to faster inference with Etched</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openai/30bc467cf00a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openai/30bc467cf00a&amp;lang=en">English</a></p>
+<p>2026年12月18日</p>
+<h1>借助 Etched，从更出色的模型到更快的推理</h1>
+<p>针对新型硅片开发和优化 kernel，传统上需要深入了解目标硬件，并耗费大量精力进行 kernel 工程开发。</p>
+<p>OpenAI 与 Etched 合作，展示了我们的模型如何大幅加快这一过程：它们可以在数小时内，针对一种不在模型训练数据中的架构，自动开发并优化推理软件。</p>
+<p>在获得 Etched 编程模型和架构的文档后，我们的模型创建了一个数值精度准确的 Kimi-K3 Gated MLA kernel，并在 <strong>28 小时内将其优化至 roofline 性能的 97%</strong>。</p>
+<p>OpenAI 模型还能够提升 Kimi-K3-2.8T 和 DeepSeek-V3.1 等已优化模型在 Etched 硬件上的推理性能，涵盖 prefill 和 decode 两个阶段。</p>
+<p>这些初步结果展现了我们的模型在不同异构计算平台间泛化的潜力。</p>
+<h2>从零开始达到接近 roofline 的性能</h2>
+<p>我们的模型开发新支持模型的软件，速度远快于工程师单独完成这项工作的速度。</p>
+<p>在获得 Etched 编程模型和架构的文档后，我们的模型创建了一个数值精度准确的 Gated MLA kernel，并在 <strong>28 小时内将其优化至 roofline 性能的 97%</strong>。Roofline 用于根据硬件的计算能力和内存带宽限制，估算工作负载的性能上限。</p>
+<p><em>Etched 上 Kimi K3 MLA kernel 达到 roofline 性能的 97%，余弦相似度为 </em>&gt;0.999<em>。</em></p>
+<p>这展示了我们的模型如何加快新硬件上的开发，让原本需要团队花费数周或数月才能完成的工作，在数小时或数天内实现。</p>
+<h2>针对陌生硬件进行优化</h2>
+<p>Etched 的架构和编程环境并未包含在我们模型的训练数据中。以一份已由资深 kernel 工程师和 AI agent 优化的 Kimi-K3 实现为起点，我们的模型在 <strong>30 小时内将每颗芯片的 prefill 吞吐量提升了 14.2%</strong>。对于现代推理工作负载而言，强劲的 prefill 性能至关重要，因为这类负载处理的上下文长度和提示词规模越来越大。优化后的版本与原始版本输出几乎完全一致，余弦相似度高于 0.999。</p>
+<p><em>经过工程师优化的 Kimi K3 2.8T，prefill 吞吐量提升 14.21%，余弦相似度为 </em>&gt;0.999<em>。</em></p>
+<p>prefill 之后是 decode，也就是模型生成输出并返回给用户的推理阶段。对于 DeepSeek-V3.1 671B，我们提升了不同并发数下的 decode 性能：<strong>C=1</strong>（27%）、<strong>C=16</strong>（49%）和 <strong>C=256</strong>（116%）。</p>
+<p><em>DeepSeek-V3.1 在并发数 1、16 和 256 下的 decode 速度均有所提升，各自的 KL 散度均为 </em>≤ 0.015<em>。</em></p>
+<p>这一方法也很好地泛化到了模型中不同类型的 kernel。对于并发数为 8 的 Kimi KDA Decode kernel，相较于工程师优化的基准版本，我们观察到性能提升了 21.25%。</p>
+<p><em>并发数为 8 时，Kimi KDA decode 性能相较于工程师基准版本提升 21.25%。</em></p>
+<p>这些结果表明，模型能够将优化技术应用于训练数据之外的硬件，并通过测量反馈找出哪些改动有效。</p>
+<p>模型能力持续提升，而跨异构计算平台泛化正成为一项重要的新技能。</p>
+<p>我们期待继续与 Etched 合作，在其扩大规模、实现量产的过程中，释放其第一代系统的最佳性能。</p>
+<h2>继续阅读</h2>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/1DseiFoVtbmhws33JLAEer/45e5e0720e1952f4076029fd4759ee8e/measuring-human-oversight-of-agent-mediated-ai-research-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="Stay in the loop：衡量 agent 参与的 AI 研究中的人工监督——封面"></p>
+<p>Stay in the loop：衡量 agent 参与的 AI 研究中的人工监督</p>
+<p>研究 · 2026年12月18日</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/1gB0I0QMS8YXfMyKBEfYW2/10d2a57e10efcfce6a372cd2e72b2686/how-we-built-intelligent-ui-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="我们如何在 ChatGPT 中构建 Intelligent UI——封面"></p>
+<p>我们如何在 ChatGPT 中构建 Intelligent UI</p>
+<p>工程 · 2026年12月18日</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/175F9SKXh3Uf5aEpDs5UIo/9649854cacade3b5fa7f78313c1f475e/chatgpt-voice-cup-card.png?w=3840&amp;q=90&amp;fm=webp" alt="ChatGPT Voice 中的实时视频——卡片图片"></p>
+<p>推出支持全双工视频的 GPT-Live-1.2</p>
+<p>发布 · 2026年12月18日</p>]]></content:encoded>
+    </item>
     <item>
       <title>全球选举后报告</title>
       <link>https://openai.com/index/global-post-election-report</link>
@@ -765,6 +1388,75 @@
 <p>智能时代 2026 年 8 月 20 日</p>]]></content:encoded>
     </item>
     <item>
+      <title>MIXI 团队如何使用 Codex 构建软件</title>
+      <link>https://openai.com/business/customer-stories/mixi-codex</link>
+      <guid isPermaLink="true">https://openai.com/business/customer-stories/mixi-codex</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：How teams across MIXI build software with Codex</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openai/be7dd943d581&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openai/be7dd943d581&amp;lang=en">English</a></p>
+<p>2026 年 12 月 14 日</p>
+<h1>MIXI 团队如何使用 Codex 构建软件</h1>
+<p>MIXI 使用 Codex 对移动游戏进行试玩测试。一名从未写过代码的员工在一天之内为一个机器人构建了软件原型。</p>
+<p><a href="https://openai.com/contact-sales/">联系销售</a></p>
+<p>公司规模：中型企业</p>
+<p>地区：亚太及大洋洲</p>
+<p>行业：科技</p>
+<p>产品：Codex</p>
+<p>1 周</p>
+<p>让初次编程者完成 Romi 的传感器设置并做好测试准备所需的时间</p>
+<p>MIXI 是一家领先的日本科技公司，通过娱乐与沟通将人们联系在一起。朋友们玩它的移动游戏 Monster Strike，家庭则使用其 FamilyAlbum 应用分享孩子的照片和视频。MIXI 还制造了对话式 AI 机器人 Romi。</p>
+<p><a href="https://openai.com/index/mixi/">MIXI 在全公司部署了 ChatGPT Enterprise</a>，员工很快开始用它简化日常工作。在评估 AI 辅助编程之后，MIXI 于 2026 年春季开始更广泛地使用 Codex。如今，游戏测试人员使用 Codex 在真实设备上试玩游戏，工程部门之外的员工则用它把自己的想法变成可运行的软件。</p>
+<h2>从提问到共同构建</h2>
+<p>MIXI 制定了安全和机密信息处理的规则，让员工可以放心地使用 AI。公司于 2025 年 3 月在全公司引入 ChatGPT Enterprise。2026 年春季，Codex 的使用开始在各个团队中迅速普及。</p>
+<p>对 MIXI 的首席 AI 官 Tatsuma Murase 而言，Codex 改变了员工与 AI 协作的方式。“Codex 融入了我们的工作方式，就像一位同事，”他说。“在我们构建下一个版本时，它可以借鉴我们的对话，甚至借鉴我们尝试过但没有成功的做法。现在，社长办公室、法务、知识产权和人力资源部门的人都在为自己的工作构建工具，并在全公司分享。”</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5TCQtC1UetQkqaBpRZB5Ta/3ba51b31f391cd51d6433ba6aa20afd8/0-0.jpg?w=3840&amp;q=90&amp;fm=webp" alt="一位身穿黑色夹克的演讲者坐着，在粉色背景前打手势。"></p>
+<blockquote>“过去我们求助于 ChatGPT 主要是为了提问。借助 Codex，AI 正在成为我们可以一起构建事物的伙伴。”</blockquote>
+<p>——Tatsuma Murase，MIXI 董事、高级企业高管兼首席 AI 官</p>
+<p>对于已经使用 ChatGPT 的员工来说，尝试 Codex 感觉是自然而然的下一个步骤。这种熟悉感帮助各团队迅速将其投入实际工作。</p>
+<h2>观看 Codex 试玩，发现玩家卡住的地方</h2>
+<p>对于 Monster Strike 和 Kotodaman 这类长期运营的游戏，每个新功能都会让 MIXI 质量保证（QA）团队需要测试的项目清单变得更长。手动检查游戏是否按设计运行，让测试人员几乎没有时间提出改善玩家体验的建议。</p>
+<p>QA 团队使用 MCP 将 Codex 连接到实体的 Android 和 iOS 设备。Codex 会读取屏幕并玩游戏。起初，它很难准确判断该点击哪里。如今，它已能执行预期操作，团队正在探索如何在多台设备和多个会话之间并行运行测试。</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/zX8DcfnRVDvU5OtUdtrX9/2a7cb8eee9d19825fb56d15aa1287804/MIXI-Codex-real-device-testing.png?w=3840&amp;q=90&amp;fm=webp" alt="测试期间，一台桌面设备上显示着手机游戏画面以及一个文本界面。"></p>
+<p>“当 AI 在游戏中卡住时，往往和不常玩游戏的人卡住的地方一样，”Murase 说。“除了找出 bug，我们还能发现一些如果只按测试步骤走就很容易遗漏的问题。”</p>
+<p>随着 Codex 承担更多例行检查，测试人员可以把更多时间用于思考如何让玩家在这些时刻更轻松。</p>
+<h2>一天之内为机器人做出软件原型</h2>
+<p>一些老年人难以察觉房间何时变得过热。为帮助预防中暑，MIXI 正与横滨市立大学副教授 Koji Hara 以及 Gakken Cocofump 合作，在老年公寓中开展一项试验。他们正在测试，当室温升高时由 Romi 发出语音提醒，是否能促使住户打开空调。</p>
+<p>为该试验构建系统的 MIXI 员工在项目中从事的是业务方面的工作，此前从未写过代码。他们使用 Codex 和 RomiCore SDK 将 Romi 连接到温湿度传感器。该系统会记录房间温度，并跟踪空调是否正在使用。</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/4IFXJPVQNBrPnuiPGpgNav/53113b143f197c6382f7d09635c39567/0-2.jpeg?w=3840&amp;q=90&amp;fm=webp" alt="两个圆形的 Romi 机器人并排放在桌上。"></p>
+<p>在 Codex 的指导下，这名员工设计了系统、编写了软件、在东京秋叶原购买了零件，并组装了一个红外接收器。开发一个结合硬件和软件的系统可能需要数月时间。而为了 Romi 试验，这名员工在一天之内就构建出了软件原型。整个系统约一周即可准备测试，其中还包括采购零件的时间。“我自己很少接触硬件，”Murase 说。“看到一位没有任何开发经验的人找到零件、把一切组装起来，并与外部合作伙伴一起开展试验，真的让我印象深刻。”</p>
+<blockquote>“一个从未写过一行代码的人，可以把自己关心的想法变成亲手构建的东西。对我来说，这就是 Codex 带来的最大变化。”</blockquote>
+<p>——Tatsuma Murase，MIXI 董事、高级企业高管兼首席 AI 官</p>
+<h2>MIXI 如何为尝试新事物留出空间</h2>
+<p>随着越来越多员工构建软件，MIXI 已将安全和法务审查纳入发布流程。每个月，各部门都要向 MIXI 的 AI 推进委员会汇报投资回报率以及将一个想法推向市场所需的时间。</p>
+<p>MIXI 会为取得成果的团队提高使用限额，并预留预算来尝试价值尚不确定的想法。各部门的 AI 大使帮助同事分享所学。在工作坊中，各团队分享被称为 skills 的可复用指令集，用于引导 AI 完成特定任务。</p>
+<p>MIXI 汇报了其各团队取得的以下成果。</p>
+<ul><li>AI 为 MIXI 至少 80% 的编程工作提供辅助。*</li><li>一名没有编程经验的员工在大约一周内为 Romi 试验构建了软件并组装了硬件。</li></ul>
+<p>*截至 2026 年 10 月</p>
+<p>各团队也在改变与法务同事协作的方式。当业务团队向律师提出新想法时，它强调的细节可能与律师需要的细节不同。一个 AI 助手帮助员工在申请审查前梳理这些细节，让双方团队都能更早发现有关服务条款或知识产权的问题。</p>
+<h2>小团队在几个月内试推出新服务</h2>
+<p>MIXI 正在以它称为 Small Pods 的团队形式开发新服务。每个团队由四到六人组成，包括工程师和设计师。这些团队使用 Codex 生成代码并运行测试。借助这样的支持以及快速决策的能力，每个 pod 都能在几个月内测试一项新服务。同样的流程过去大约需要 18 个月。MIXI 计划利用节省下来的时间去尝试更多想法。</p>
+<p>Murase 设想，一个游戏团队可以利用 AI 了解当地的节日，再与 Codex 合作创作服装、3D 模型和游戏内活动。团队可以快速调整游戏语言和玩家参与的活动，以反映各个地区的文化。</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/7JcRsyCMcGCDE8mz3ZvD9H/02d7347c535894fdd7bcebcbb1d7d4f5/0-3.jpeg?w=3840&amp;q=90&amp;fm=webp" alt="三名团队成员围在桌旁，其中一人看着手机。"></p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/283RQcw0pHXtu7wT3bdVnq/0410b4f05332592d2bc39b76cd50ac2f/0-4.jpg?w=3840&amp;q=90&amp;fm=webp" alt="团队成员围坐在笔记本电脑旁，桌上有一个小巧的 Romi 机器人。"></p>
+<p>MIXI 计划继续与 OpenAI 合作，将这样的想法带给世界各地的人们。Murase 表示，随着越来越多员工获得构建软件的工具，他们对于要做什么以及如何改进的判断变得更加重要。</p>
+<p>“最终，我认为任何人都能创建一个服务，”Murase 说。“最难的部分是年复一年地把它做得更好。我们让 Monster Strike 持续运营了 13 年，因为参与它工作的人热爱这款游戏。”</p>
+<h2>加入工作新时代</h2>
+<p>全球已有超过 100 万家企业借助 OpenAI 取得有意义的成果。</p>
+<p><a href="https://openai.com/contact-sales/">联系销售</a></p>
+<h2>获取 OpenAI for Business 更新</h2>
+<p>产品更新、实用指南、即将举行的活动等。</p>
+<h2>继续阅读</h2>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/6Nl6jE7skz5Ae5kqacPdTm/c8226e2327bcea10b957b6a8dfbb0f14/Sierra-Art-Card-1080.png?w=3840&amp;q=90&amp;fm=webp" alt="Sierra | 半透明网格 | 故事卡片"></p>
+<p>Sierra 借助 Codex 在 2 天内完成 3 个月的工作</p>
+<p>初创公司 2026 年 12 月 4 日</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5jMabEtRiOCBWeRfybeUEJ/1ac887c07cb7603351f4bce58850e8c0/leave-a-nest-knowledge-card.png?w=3840&amp;q=90&amp;fm=webp" alt="Leave a Nest Knowledge——编织交叉网格艺术卡片"></p>
+<p>Leave a Nest 的 CIO 如何用自己的 dot 发现一张过时的幻灯片</p>
+<p>2026 年 12 月 2 日</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/6a8rd0WK9ZbEopCBNdJsT3/6a1d4ae7851190776e5cabd1b8c31d7e/clay-art-card-1080.png?w=3840&amp;q=90&amp;fm=webp" alt="Clay 客户故事艺术卡片"></p>
+<p>Clay 借助 Codex 和 ChatGPT 帮助销售团队取胜</p>
+<p>2026 年 11 月 24 日</p>]]></content:encoded>
+    </item>
+    <item>
       <title>Ollive AI 让代理通过 Decisions API 和 Codex 进行检查</title>
       <link>https://openai.com/business/customer-stories/ollive-ai-decisions-api</link>
       <guid isPermaLink="true">https://openai.com/business/customer-stories/ollive-ai-decisions-api</guid>
@@ -874,75 +1566,6 @@
 <p><img src="https://images.ctfassets.net/kftzwdyauwt9/5B8tYqcVtztQ9PNAvMLPLO/8f2fc1472cb497b2d2b8ff82c0c1eeba/Gondola-Option-A-Art-Card-1080x1080.png?w=3840&amp;q=90&amp;fm=webp" alt="Gondola — 卡片与主视觉"></p>
 <p>Gondola 团队借助 Codex 构建更多内容，营收翻倍</p>
 <p>2026 年 11 月 12 日</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>MIXI 团队如何使用 Codex 构建软件</title>
-      <link>https://openai.com/business/customer-stories/mixi-codex</link>
-      <guid isPermaLink="true">https://openai.com/business/customer-stories/mixi-codex</guid>
-      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：How teams across MIXI build software with Codex</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openai/be7dd943d581&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openai/be7dd943d581&amp;lang=en">English</a></p>
-<p>2026 年 12 月 14 日</p>
-<h1>MIXI 团队如何使用 Codex 构建软件</h1>
-<p>MIXI 使用 Codex 对移动游戏进行试玩测试。一名从未写过代码的员工在一天之内为一个机器人构建了软件原型。</p>
-<p><a href="https://openai.com/contact-sales/">联系销售</a></p>
-<p>公司规模：中型企业</p>
-<p>地区：亚太及大洋洲</p>
-<p>行业：科技</p>
-<p>产品：Codex</p>
-<p>1 周</p>
-<p>让初次编程者完成 Romi 的传感器设置并做好测试准备所需的时间</p>
-<p>MIXI 是一家领先的日本科技公司，通过娱乐与沟通将人们联系在一起。朋友们玩它的移动游戏 Monster Strike，家庭则使用其 FamilyAlbum 应用分享孩子的照片和视频。MIXI 还制造了对话式 AI 机器人 Romi。</p>
-<p><a href="https://openai.com/index/mixi/">MIXI 在全公司部署了 ChatGPT Enterprise</a>，员工很快开始用它简化日常工作。在评估 AI 辅助编程之后，MIXI 于 2026 年春季开始更广泛地使用 Codex。如今，游戏测试人员使用 Codex 在真实设备上试玩游戏，工程部门之外的员工则用它把自己的想法变成可运行的软件。</p>
-<h2>从提问到共同构建</h2>
-<p>MIXI 制定了安全和机密信息处理的规则，让员工可以放心地使用 AI。公司于 2025 年 3 月在全公司引入 ChatGPT Enterprise。2026 年春季，Codex 的使用开始在各个团队中迅速普及。</p>
-<p>对 MIXI 的首席 AI 官 Tatsuma Murase 而言，Codex 改变了员工与 AI 协作的方式。“Codex 融入了我们的工作方式，就像一位同事，”他说。“在我们构建下一个版本时，它可以借鉴我们的对话，甚至借鉴我们尝试过但没有成功的做法。现在，社长办公室、法务、知识产权和人力资源部门的人都在为自己的工作构建工具，并在全公司分享。”</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5TCQtC1UetQkqaBpRZB5Ta/3ba51b31f391cd51d6433ba6aa20afd8/0-0.jpg?w=3840&amp;q=90&amp;fm=webp" alt="一位身穿黑色夹克的演讲者坐着，在粉色背景前打手势。"></p>
-<blockquote>“过去我们求助于 ChatGPT 主要是为了提问。借助 Codex，AI 正在成为我们可以一起构建事物的伙伴。”</blockquote>
-<p>——Tatsuma Murase，MIXI 董事、高级企业高管兼首席 AI 官</p>
-<p>对于已经使用 ChatGPT 的员工来说，尝试 Codex 感觉是自然而然的下一个步骤。这种熟悉感帮助各团队迅速将其投入实际工作。</p>
-<h2>观看 Codex 试玩，发现玩家卡住的地方</h2>
-<p>对于 Monster Strike 和 Kotodaman 这类长期运营的游戏，每个新功能都会让 MIXI 质量保证（QA）团队需要测试的项目清单变得更长。手动检查游戏是否按设计运行，让测试人员几乎没有时间提出改善玩家体验的建议。</p>
-<p>QA 团队使用 MCP 将 Codex 连接到实体的 Android 和 iOS 设备。Codex 会读取屏幕并玩游戏。起初，它很难准确判断该点击哪里。如今，它已能执行预期操作，团队正在探索如何在多台设备和多个会话之间并行运行测试。</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/zX8DcfnRVDvU5OtUdtrX9/2a7cb8eee9d19825fb56d15aa1287804/MIXI-Codex-real-device-testing.png?w=3840&amp;q=90&amp;fm=webp" alt="测试期间，一台桌面设备上显示着手机游戏画面以及一个文本界面。"></p>
-<p>“当 AI 在游戏中卡住时，往往和不常玩游戏的人卡住的地方一样，”Murase 说。“除了找出 bug，我们还能发现一些如果只按测试步骤走就很容易遗漏的问题。”</p>
-<p>随着 Codex 承担更多例行检查，测试人员可以把更多时间用于思考如何让玩家在这些时刻更轻松。</p>
-<h2>一天之内为机器人做出软件原型</h2>
-<p>一些老年人难以察觉房间何时变得过热。为帮助预防中暑，MIXI 正与横滨市立大学副教授 Koji Hara 以及 Gakken Cocofump 合作，在老年公寓中开展一项试验。他们正在测试，当室温升高时由 Romi 发出语音提醒，是否能促使住户打开空调。</p>
-<p>为该试验构建系统的 MIXI 员工在项目中从事的是业务方面的工作，此前从未写过代码。他们使用 Codex 和 RomiCore SDK 将 Romi 连接到温湿度传感器。该系统会记录房间温度，并跟踪空调是否正在使用。</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/4IFXJPVQNBrPnuiPGpgNav/53113b143f197c6382f7d09635c39567/0-2.jpeg?w=3840&amp;q=90&amp;fm=webp" alt="两个圆形的 Romi 机器人并排放在桌上。"></p>
-<p>在 Codex 的指导下，这名员工设计了系统、编写了软件、在东京秋叶原购买了零件，并组装了一个红外接收器。开发一个结合硬件和软件的系统可能需要数月时间。而为了 Romi 试验，这名员工在一天之内就构建出了软件原型。整个系统约一周即可准备测试，其中还包括采购零件的时间。“我自己很少接触硬件，”Murase 说。“看到一位没有任何开发经验的人找到零件、把一切组装起来，并与外部合作伙伴一起开展试验，真的让我印象深刻。”</p>
-<blockquote>“一个从未写过一行代码的人，可以把自己关心的想法变成亲手构建的东西。对我来说，这就是 Codex 带来的最大变化。”</blockquote>
-<p>——Tatsuma Murase，MIXI 董事、高级企业高管兼首席 AI 官</p>
-<h2>MIXI 如何为尝试新事物留出空间</h2>
-<p>随着越来越多员工构建软件，MIXI 已将安全和法务审查纳入发布流程。每个月，各部门都要向 MIXI 的 AI 推进委员会汇报投资回报率以及将一个想法推向市场所需的时间。</p>
-<p>MIXI 会为取得成果的团队提高使用限额，并预留预算来尝试价值尚不确定的想法。各部门的 AI 大使帮助同事分享所学。在工作坊中，各团队分享被称为 skills 的可复用指令集，用于引导 AI 完成特定任务。</p>
-<p>MIXI 汇报了其各团队取得的以下成果。</p>
-<ul><li>AI 为 MIXI 至少 80% 的编程工作提供辅助。*</li><li>一名没有编程经验的员工在大约一周内为 Romi 试验构建了软件并组装了硬件。</li></ul>
-<p>*截至 2026 年 10 月</p>
-<p>各团队也在改变与法务同事协作的方式。当业务团队向律师提出新想法时，它强调的细节可能与律师需要的细节不同。一个 AI 助手帮助员工在申请审查前梳理这些细节，让双方团队都能更早发现有关服务条款或知识产权的问题。</p>
-<h2>小团队在几个月内试推出新服务</h2>
-<p>MIXI 正在以它称为 Small Pods 的团队形式开发新服务。每个团队由四到六人组成，包括工程师和设计师。这些团队使用 Codex 生成代码并运行测试。借助这样的支持以及快速决策的能力，每个 pod 都能在几个月内测试一项新服务。同样的流程过去大约需要 18 个月。MIXI 计划利用节省下来的时间去尝试更多想法。</p>
-<p>Murase 设想，一个游戏团队可以利用 AI 了解当地的节日，再与 Codex 合作创作服装、3D 模型和游戏内活动。团队可以快速调整游戏语言和玩家参与的活动，以反映各个地区的文化。</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/7JcRsyCMcGCDE8mz3ZvD9H/02d7347c535894fdd7bcebcbb1d7d4f5/0-3.jpeg?w=3840&amp;q=90&amp;fm=webp" alt="三名团队成员围在桌旁，其中一人看着手机。"></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/283RQcw0pHXtu7wT3bdVnq/0410b4f05332592d2bc39b76cd50ac2f/0-4.jpg?w=3840&amp;q=90&amp;fm=webp" alt="团队成员围坐在笔记本电脑旁，桌上有一个小巧的 Romi 机器人。"></p>
-<p>MIXI 计划继续与 OpenAI 合作，将这样的想法带给世界各地的人们。Murase 表示，随着越来越多员工获得构建软件的工具，他们对于要做什么以及如何改进的判断变得更加重要。</p>
-<p>“最终，我认为任何人都能创建一个服务，”Murase 说。“最难的部分是年复一年地把它做得更好。我们让 Monster Strike 持续运营了 13 年，因为参与它工作的人热爱这款游戏。”</p>
-<h2>加入工作新时代</h2>
-<p>全球已有超过 100 万家企业借助 OpenAI 取得有意义的成果。</p>
-<p><a href="https://openai.com/contact-sales/">联系销售</a></p>
-<h2>获取 OpenAI for Business 更新</h2>
-<p>产品更新、实用指南、即将举行的活动等。</p>
-<h2>继续阅读</h2>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/6Nl6jE7skz5Ae5kqacPdTm/c8226e2327bcea10b957b6a8dfbb0f14/Sierra-Art-Card-1080.png?w=3840&amp;q=90&amp;fm=webp" alt="Sierra | 半透明网格 | 故事卡片"></p>
-<p>Sierra 借助 Codex 在 2 天内完成 3 个月的工作</p>
-<p>初创公司 2026 年 12 月 4 日</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5jMabEtRiOCBWeRfybeUEJ/1ac887c07cb7603351f4bce58850e8c0/leave-a-nest-knowledge-card.png?w=3840&amp;q=90&amp;fm=webp" alt="Leave a Nest Knowledge——编织交叉网格艺术卡片"></p>
-<p>Leave a Nest 的 CIO 如何用自己的 dot 发现一张过时的幻灯片</p>
-<p>2026 年 12 月 2 日</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/6a8rd0WK9ZbEopCBNdJsT3/6a1d4ae7851190776e5cabd1b8c31d7e/clay-art-card-1080.png?w=3840&amp;q=90&amp;fm=webp" alt="Clay 客户故事艺术卡片"></p>
-<p>Clay 借助 Codex 和 ChatGPT 帮助销售团队取胜</p>
-<p>2026 年 11 月 24 日</p>]]></content:encoded>
     </item>
     <item>
       <title>推出 GPT‑6.3 Astra</title>
@@ -2389,436 +3012,6 @@
 <p>我们目前认为，<a href="https://openai.com/index/perplexity-and-intelligence/">perplexity</a>——我们对模型 IQ 最接近的近似值——与其他评估一起使用时，为建立基于能力阈值的共享标准提供了最有希望的基础。由于模型在变得更加强大的同时越来越难以监控，我们认为跨越第一个阈值的标准应聚焦于可监控性。归根结底，超级智能应在多大程度上超越人类智能，是我们这个时代最具影响的问题之一，也是社会必须回答的问题。</p>
 <p>我们越来越多地发现，自己在做出具有重大影响的安全决策时，并不清楚其他实验室是否按照可比标准运作。例如，9 月，我们暂停了最强模型的训练与评估，以开展安全与安保工作，这给 OpenAI 带来了实实在在的竞争成本。这就是共享标准如此重要的原因。尽管 perplexity 的进展具有竞争敏感性，我们还是决定公开发布它随时间的变化，作为帮助建立 AI 进展共享衡量标准的一项具体举措。</p>
 <p>我们宁愿永远不构建超级智能，也不愿以放弃人类对自身未来掌控的方式来构建它。这是每个前沿实验室都应当愿意做出的承诺。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Smart Biz iT 用 dots 为小企业打造网络安全教练</title>
-      <link>https://openai.com/business/customer-stories/smart-biz-it-dots</link>
-      <guid isPermaLink="true">https://openai.com/business/customer-stories/smart-biz-it-dots</guid>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Smart Biz iT builds a cyber coach for small businesses with dots</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openai/a435f3dde9cf&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openai/a435f3dde9cf&amp;lang=en">English</a></p>
-<h1>Smart Biz iT 用 dots 为小企业打造网络安全教练</h1>
-<p>创始人 Shawn Thornton 的 dot 负责协调任务与后续跟进并发现问题，帮助他的小团队在开发 SecuriNav 的同时服务客户。</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/3TRqSWb8TVXtZ9OKYfWKwq/0978d8e0dbb6222294d76c3a12434a53/smart-biz-it-dots-cover-shadow.png?w=3840&amp;q=90&amp;fm=webp" alt="白色 Smart Biz iT 标志，在重叠的磨砂亚克力层上带有柔和的阴影，并带有微妙的蓝色边缘。"></p>
-<p>公司规模：SMB</p>
-<p>地区：北美</p>
-<p>行业：服务业</p>
-<p>产品：ChatGPT</p>
-<p>Shawn Thornton 正在开发一款网络安全产品，同时运营着其背后的服务业务。在总部位于底特律的 <a href="https://www.smartbizit.com/">Smart Biz iT</a>（<a href="https://www.smartbizit.com/">smartbizit.com</a>），他的团队帮助初创公司和小企业保护数据并准备应对安全审查。现在，他们正把这一专长转化为 <a href="https://securinav.com/">SecuriNav</a>——他们的网络安全教练，为企业主提供按优先级排列的安全计划。</p>
-<p>Shawn 把他命名为 Alfred 的 dot 当作幕僚长，帮助管理客户工作与 SecuriNav 的开发。</p>
-<blockquote>“我的 dot 会过滤掉噪音，把真正需要我关注的事情带给我。决定仍然由我来做，但我可以把更多时间花在客户身上，以及需要我参与的产品决策上。”</blockquote>
-<p>——Shawn Thornton，Smart Biz iT 创始人兼 CEO</p>
-<h2>用 dots 处理客户工作与产品开发</h2>
-<p>Shawn 说，团队将 ChatGPT 用于客户工作，包括安全架构、审查安全控制措施与证据、排查故障以及规划修复方案。</p>
-<p>在使用 dots 之前，Shawn 经常在多个 AI 对话之间来回切换、跟踪进度，并把信息从一个对话带到下一个对话。要让工作持续推进，需要太多手工操作。</p>
-<p>现在，Shawn 使用他的 dot 对收到的请求进行分类、整理日程、跟踪后续事项，并协调 SecuriNav 的产品开发。</p>
-<blockquote>“我真的很喜欢的一点是，我作为忙碌企业主的大脑想到什么就可以直接丢给我的 dot，它能同时处理好几件事，而我不必逐一管理每个单独的对话。”</blockquote>
-<p>——Shawn Thornton，Smart Biz iT CEO 兼创始人</p>
-<p>Shawn 仍然设定优先级并做出决定。Alfred 通过收集信息，并把可以审阅或需要 Shawn 判断的内容带回来，让这件事变得更轻松。他说：“我不必一直查看五个地方，才能知道哪些需要决策或需要跟进。”</p>
-<p>例如，Shawn 让 Alfred 为一次内部安全审查收集证据。Alfred 开启了一个单独的任务，并带回一份清晰的摘要，说明它能核实什么、还有什么仍需要人工检查。Shawn 不必再跟踪另一个对话，也不必自己拼凑结果。</p>
-<p>在团队为 SecuriNav 的发布做准备时，Alfred 注意到支付流程假定客户已经拥有账户。首次到访的客户无法走完从注册到付款的整个流程。Alfred 在发布前发现了这个 bug，让团队有机会在新客户遇到它之前修复支付流程。</p>
-<p>“ChatGPT Business Premium 和我们的 dots 让我们的小团队更容易把 SecuriNav 推进到 beta，”Shawn 表示。“它们帮助我们塑造产品、协调工作，并审阅我们构建的内容。”</p>
-<h2>把网络安全专长转化为企业主可执行的计划</h2>
-<p>Smart Biz iT 会向客户提出一些实际问题，比如：“如果明天有人闯入了你的企业邮箱，你知道该先做什么吗？”Alfred 帮助把这些问题转化为一份简短的检查表和一份企业主真正能照着执行的计划。</p>
-<p>大多数小企业没有可以随时求助的安全团队。这就是 Smart Biz iT 打造 SecuriNav 的原因——一位网络安全教练，帮助企业主决定先处理什么，并用通俗的语言引导他们一步步完成。</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/7IwEEPPoJQQVnVMf33jW8B/471feddcf0a2ef56046245cbfc20321e/embedded-1.png?w=3840&amp;q=90&amp;fm=webp" alt="SecuriNav 首页演示，展示小企业安全概览。"></p>
-<p>SecuriNav 帮助企业主在问题发生时即时应对，并处理那些能降低安全问题概率的日常事务，比如保护邮箱安全、在员工离职时移除访问权限，或检查备份是否真的有效。企业主可以一次处理一个步骤，并能从上次离开的地方继续。</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/AWaBC4TqAgLOkz7BLcc4o/4ec8956f4dc410ff104006edbc741485/embedded-2.png?w=3840&amp;q=90&amp;fm=webp" alt="SecuriNav 的 My Plan 演示，展示按优先级排列的安全任务。"></p>
-<h2>Smart Biz iT 接下来希望把什么交给 dots 处理</h2>
-<p>Shawn 希望未来能在此基础上继续搭建，设立专门负责工程、市场营销和安全架构的 dots，并通过他的幕僚长 dot 进行协调。他还设想为每个客户设立一个专属 dot，携带该账户的上下文与准则。</p>
-<p>Smart Biz iT 更大的使命是让小企业也能获得强大的网络安全防护，使它们能够保护客户、赢得信任并追求更大的机会。SecuriNav 是迈向这一愿景的一步：让更多没有自己安全团队的创始人也能获得实用的安全指导。对 Shawn 来说，帮助小企业取得成功也与底特律的未来息息相关：“我相信，当小企业蓬勃发展时，底特律也会蓬勃发展。”</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>GPT-6 模型展现出内在的蛋白质设计能力</title>
-      <link>https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities</link>
-      <guid isPermaLink="true">https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities</guid>
-      <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：GPT-6 models demonstrate intrinsic protein-design capabilities</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openai/ac2f786b30f6&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openai/ac2f786b30f6&amp;lang=en">English</a></p>
-<h1>GPT-6 模型展现出内在的蛋白质设计能力</h1>
-<p><a href="https://cdn.openai.com/pdf/gpt-6-a-universal-foundation-model-for-protein-biology.pdf">阅读论文</a></p>
-<h2>主要发现：</h2>
-<ul><li>我们的 GPT-6 系列模型仅凭推理和代码，就能设计出新的蛋白质形状及其化学构建单元的序列，而无需调用专门的生物学模型来生成这些设计。</li><li>一个内部研究模型在许多蛋白质设计任务上追平或超过了专门模型。研究人员还可以通过提示模型蛋白质应当附着在哪里、应当呈现什么形状，来引导设计。</li><li>在与 Onava 合作的实验室测试中，基于 GPT-6.2 的设计制作的蛋白质在五个靶点上显示出结合（即附着）的证据。重新设计的抗体也保持了结合能力。专门模型帮助提供了序列，并挑选出候选者用于测试。</li><li>模型写下的推理和代码表明，它们会运用数学、物理、化学和生物学知识来推理蛋白质的形状以及与其他分子的相互作用。</li></ul>
-<p>在一篇题为 <em>GPT-6 as a Universal Foundation Model for Protein Biology: Beyond Specialized Models</em> 的预印本中，我们表明，我们的 GPT-6 系列模型具备设计新蛋白质的<strong>内在能力</strong>：这些模型可以设计出新的蛋白质结构和序列，而不依赖专门的生物学模型，只使用推理和通用编程工具。</p>
-<p>蛋白质在活细胞中承担了大部分工作。它们驱动维持生命的化学反应，把氧气输送过血液，并保护身体抵御感染。形状不正确的蛋白质也可能导致疾病和功能失常。蛋白质由被称为氨基酸的化学构建单元连成的链构成。这些氨基酸的排列顺序（即序列）在很大程度上决定了蛋白质如何折叠成一个三维形状，而这又进一步影响它的功能。</p>
-<p>科学家往往一开始就清楚想让一个蛋白质做什么。他们可能想让它阻断某种帮助癌细胞逃避免疫系统的信号，或者帮助从空气中捕获二氧化碳。难点在于弄清楚：什么样的三维结构能让这个蛋白质完成它的工作，以及什么样的氨基酸序列能赋予它这种结构。能够生成三维蛋白质结构和序列的专门生物学模型，让这项工作变得更可行。</p>
-<p>使用并协调这些专门模型需要相当的专业知识。每个模型只接受特定类型的输入和约束，而这些模型如果不修改软件或是额外训练，就很难接受新的信息类型。相比之下，一个能够完成多个专门模型工作的通用模型，可以轻松适应新的指令和要求。</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/4u7ogWwVXuqX5GRdnZxsLM/23d72378f6fea65debd91c914f32fb54/protein-workflows-intrinsic-desktop-light.png?w=3840&amp;q=90&amp;fm=webp" alt="图示对比了由语言模型协调专门工具，与由单一模型直接处理蛋白质任务两种情况。"></p>
-<p>我们的研究展示了把自然语言与内在的蛋白质能力结合起来可能具有的力量。我们能够在从两个原子之间的单根化学键，到蛋白质整体形状的各种尺度上引导模型。例如，我们让 GPT-6.2 预测一个小分子会在何处、以何种方式与一个蛋白质结合。当我们已经知道是哪两个原子形成了化学键时，我们可以把这一信息告诉模型，并问它分子的其余部分将如何嵌合。我们可以只靠修改提示在这些任务之间切换，而无需重新训练模型。我们还让模型设计被称为 minibinder 的小型蛋白质，并标记出每一个应当附着到靶点上的位置，还进一步指明了每个 minibinder 应当包含多少个螺旋（coil）或链段（strand）。一个内部模型在其三维设计中以近乎完美的保真度遵循了这一指令。</p>
-<p><em>距中心越远的点表示性能越好。在测试的 14 项蛋白质任务中，新一代模型在许多任务上都有所提升。</em></p>
-<h2>细看我们模型的蛋白质设计</h2>
-<p>我们对 GPT-6 系列模型进行了一系列计算测试，考察它们能否设计出可与给定靶点结合的小型蛋白质、围绕指定结构特征构建蛋白质、预测蛋白质结构和分子相互作用，并对序列变化如何影响稳定性、结合能力等性质进行排序。我们最新的模型在大多数任务上表现与专门模型相当或更好，不过在预测完整蛋白质结构这一项上，仍是一个明显的短板。</p>
-<p>模型写下的推理和代码为它们如何着手这些任务提供了线索。它们会运用数学、物理、化学和编程，并结合关于蛋白质序列和结构中反复出现模式的知识。例如，在设计一个旨在与 IL-7Rα 结合的小型蛋白质时，模型提出了这两种蛋白质可能如何相互作用，然后编写并执行代码，去探索能够支持这种相互作用的各种蛋白质形状与氨基酸选择。</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/77JrLamL248By3sCY9fZqj/7537b78d13de9641b56233de8216a606/source_figure_1__3_.png?w=3840&amp;q=90&amp;fm=webp" alt="模型如何推演一次蛋白质设计"></p>
-<p><em>模型写下的推理和代码显示，它在设计一个拟附着到 IL-7Rα 上的蛋白质时动用了数学、物理、化学和生物学。它考察了靶点的表面，把五段螺旋区排列成一个蛋白质形状，并检查这两种蛋白质如何相互契合。</em></p>
-<p>我们还与我们的研究伙伴 <a href="http://www.onava.ai">Onava</a> 一起，在实验室中测试了模型在结构和序列上的设计。首先，Onava 基于 GPT-6.2 一个预发布版本所设计的三维结构制作了小型蛋白质。专门模型提供了氨基酸序列，并帮助挑选出用于测试的候选者。在我们选定的五个靶点上，每个靶点都至少有一种蛋白质在实验室中显示出结合的证据。在另外的实验中，GPT-6.2 为现有的 minibinder 和抗体设计了新的氨基酸序列。在借助专门模型完成候选筛选之后，许多重新设计的蛋白质也显示出与原始蛋白质相同靶点结合的证据。</p>
-<h2>实验室实验 1：设计能结合靶点的小型蛋白质</h2>
-<p>我们的第一个实验室实验检验了 GPT-6.2 能否设计出会与预期靶点结合的小型蛋白质。我们把计算得到的质量指标与专门用于蛋白质设计的模型 RFdiffusion 做了比较，发现 GPT-6.2 的三维设计得分略低，而我们最新的内部模型得分更高。在实验室实验中，我们基于 GPT-6.2 的设计制作了蛋白质，并测量它们与靶点结合的强度。</p>
-<p>我们把五个靶点蛋白质的三维结构交给 GPT-6.2，并标记出我们希望 minibinder 附着的位置。然后它编写代码，为潜在的 minibinder 生成三维设计，全程没有使用专门的蛋白质 AI 模型。</p>
-<p>要把 GPT-6.2 的三维设计变成可以在实验室里测试的蛋白质，我们需要能够折叠成这些拟议结构的氨基酸序列。我们使用了一个名为 SolubleMPNN 的专门 AI 模型，为每个设计提出序列。其他专门的蛋白质模型则帮助我们挑选出预计会按设计折叠、并在靶点上预期位点结合的候选者。</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/7tdj7ylIVvRLZuSefgld5A/79ed19f943933341880b0e9bb1c4d6ae/wet-lab-desktop-light.png?w=3840&amp;q=90&amp;fm=webp" alt="从蛋白质设计到实验室测试。工作流涵盖靶点选择、骨架与序列设计、结构筛选、排序和实验室测试。"></p>
-<p><em>GPT-6.2 为拟附着到选定靶点的小型蛋白质设计了形状。随后专门模型提出了氨基酸序列——即蛋白质化学构建单元的排列顺序——并帮助挑选出设计，交给我们的研究伙伴 Onava 制作并在实验室中测试。</em></p>
-<p>我们在实验室中让 322 个 minibinder 针对 5 个靶点进行了测试。其中，有 35 个（10.9%）在与预期靶点结合上呈阳性。我们在 PD-L1（一些癌症利用它来逃避免疫系统的一种蛋白质）上找到 5 个命中，在 IL-7Rα 上找到 3 个，在 TrkA 上找到 1 个，在 VEGF-A 上找到 8 个，在 IL-17A 上找到 18 个。<a href="https://www.nature.com/articles/s41586-023-06415-8/figures/6">最初的 RFdiffusion 研究</a>报告的命中率更高，但命中率在很大程度上取决于研究者在实验室验证之前筛选设计的严格程度，以及他们对结合的定义。尽管如此，我们的结果为以下这一点提供了早期证据：我们能够把 GPT-6.2 的三维设计变成在实验室中与预期靶点结合的蛋白质。</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/6YdRXyaFP4SEp3mku9AcPi/e8675d403db99751eac6a843d6d32507/specific-responsive-legend-poster.svg?w=3840&amp;q=50" alt="设计附着到特定靶点的蛋白质 · 响应式图例海报"></p>
-<p><em>一个内部研究模型为拟附着到图中灰色所示靶点蛋白质的小型蛋白质设计了形状。彩色形状把每个设计与该蛋白质将如何折叠、如何与靶点契合的计算预测做了对比。</em></p>
-<h2>实验室实验 2：为三维蛋白质结构设计新序列</h2>
-<p>我们测试了 GPT-6.2 能否自己设计序列。我们把现有 minibinder 与靶点结合方式的三维模型交给它，隐去原始氨基酸序列，然后让它提出新的序列。专门模型帮助我们在实验室中挑选要制作和测试的蛋白质。</p>
-<p>对三个靶点，我们从已确认的 minibinder 的计算预测结构出发，这些 minibinder 的序列是 Onava 从更早的研究中收集来的。在最初的实验室筛选中，我们看到 MDM2 的 88 个设计中有 75 个（85%）、VEGF-A 的 42 个中有 26 个（62%）、PD-1 的 59 个中有 8 个（14%）出现了结合。GPT-6.2 提出的氨基酸序列也往往与原始 minibinder 序列差异显著，中位数分别为 VEGF-A 的 50%、MDM2 的 43% 和 PD-1 的 15%。</p>
-<p>我们还让 GPT-6.2 为它此前生成的三个未发表 minibinder 形状设计新序列：两个靶向 PD-L1，一个靶向 IL-7Rα。一个专门模型 ProteinMPNN 已经为每个形状提供了一个序列，用这些序列制作的蛋白质已在实验室中显示出结合。在用 GPT-6.2 的新序列制作的 107 个蛋白质中，有 14 个（13.1%）显示出结合。</p>
-<p>面对一个未发表的结构，GPT-6.2 提出了两个差异显著的序列，两者都显示出与同一靶点结合的迹象。对于同一个 PD-L1 minibinder 结构，GPT-6.2 设计的两个序列在总共 90 个氨基酸中分别有 52 个和 58 个与原始序列不同。这两个序列彼此之间也有 44 个位置不同，接近序列的一半。</p>
-<p>未发表的结构以及序列上的显著差异，为我们提供了有力的证据，说明 GPT-6.2 的能力超出了单纯记忆。这些结果还表明，我们可以借助 GPT-6.2 自身，同时设计一个 minibinder 的结构和它的序列。</p>
-<h2>重新设计抗体中与靶点结合的部分</h2>
-<p>研究人员常常重新设计抗体的结合环，帮助它更牢固地抓住靶点，这一过程称为<strong>亲和力成熟</strong>（affinity maturation）。他们也可能希望抗体结合得更有选择性，从而更不容易附着到相似的蛋白质上。我们测试了迈向这些目标的第一步：让我们的模型设计新的环序列，同时保持与原靶点的结合。</p>
-<p>我们从六个结合同一蛋白质 IL-4Rα 的小型抗体（VHH）入手。对每个抗体，我们把它的预测三维结构和大部分氨基酸序列交给 GPT-6.2，只略去帮助抗体抓住靶点的三个环。我们让模型为这些环设计新序列。在我们测试的 182 个设计中，有 128 个（70%）显示出与 IL-4Rα 结合的迹象。</p>
-<p>接着我们测试了能把模型对现有治疗性抗体的改动引导到多精确。这一次，我们把原始序列交给模型，并要求它在三个结合环的每一个中改动约一半的氨基酸，同时保持序列其余部分不变。我们在实验室中把抗体被重新设计的部分作为片段进行测试。在基于五个治疗性抗体的 272 个片段中，有 179 个（66%）显示出与原靶点 PD-1 或 PD-L1 的结合。</p>
-<h2>我们的模型还能设计和预测什么？</h2>
-<h3>对 minibinder 结构的精确控制，实现可编程的结构设计</h3>
-<p>可编程的、基于结构的设计有一个长期目标：让研究者用自然语言指定结构约束。在我们的计算评估中，我们的模型始终能设计出接触到靶点上所需位置的 minibinder。我们还可以指定 minibinder 的结构类别（全螺旋、全链段，或两者组合），并以近乎完美的保真度控制螺旋和链段的数量。同样的方法让我们能够对结合界面提出更细致的要求，例如哪些靶点氨基酸在结合时应被埋藏，或者 minibinder 与靶点是否应通过“β-sheet–β-sheet”这类特定的相互作用来结合。随着我们模型推理能力的提升，我们设想研究者能像今天引导图像生成那样，通过描述他们想要的特征来引导蛋白质结构的生成。</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/6hHUcGPmxSdtuz8SS3Rcth/7af1c0f8e139a63fd1433aceae7ec207/guiding-responsive-legend-poster.svg?w=3840&amp;q=50" alt="用平实语言引导蛋白质形状 · 响应式图例海报"></p>
-<p><em>我们的模型被要求设计具有指定形状的小型蛋白质：主要是螺旋（橙色）、主要是链段（蓝色），或两者混合。有些指令还规定了要包含多少个螺旋或链段。这些设计旨在附着到灰色所示的 PD-L1 或 PD-1 上。</em></p>
-<h3>围绕指定的结构特征构建蛋白质</h3>
-<p>大多数酶是加速化学反应的蛋白质。在设计一种新酶时，研究者可能已经知道反应发生位点上的少数几个关键氨基酸需要如何排列。这些氨基酸可能沿蛋白质链相距很远。难点在于设计蛋白质的其余部分，使得链条折叠时能把它们带到一起并固定到位。</p>
-<p>我们在来自 <a href="https://arxiv.org/html/2502.12479v2">MotifBench</a> 的 30 个挑战上测试了我们的模型，其中既有取自酶的示例，也有取自蛋白质彼此结合位点的示例。我们把一种特定的氨基酸三维排列交给模型，这被称为 <strong>motif</strong>（基序），并要求它们用编程工具围绕它设计蛋白质的其余部分。这项任务被称为 <strong>motif scaffolding</strong>（基序支架构建）。</p>
-<p>对每个设计，我们用 ProteinMPNN 提出八种可能的氨基酸序列，再用 <a href="https://huggingface.co/biohub/esmfold_v1">ESMFold</a> 预测每一种会如何折叠。如果至少有一个预测结构既保留了 motif，又与模型设计出的整体结构高度吻合，我们就认为该设计成功。</p>
-<p>在一项初步分析中，我们评估的来自最新内部模型的设计有 43.7% 同时满足这两项标准，相比之下 RFdiffusion 为 27.8%。虽然还需要实验室实验来判断这些蛋白质能否实现预期功能，例如加速某个特定反应，但这为我们模型内在的蛋白质能力提供了有力的计算证据。</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/3GkRmY9bmi12lalJCbZOjU/1bb471ce9aeb8e177ea935869c355d92/motif-responsive-legend-poster.svg?w=3840&amp;q=50" alt="MotifBench · 响应式图例海报"></p>
-<p><em>一个内部研究模型围绕一个形状必须保持固定的小区域（以金色显示）设计了蛋白质结构。彩色形状把模型的设计与计算机对该蛋白质如何折叠的预测做了对比。只显示金色的面板表示没有任何设计通过计算机检查。</em></p>
-<h3>设计具有指定折叠方式的蛋白质</h3>
-<p>在 motif 支架构建中，我们指定的是少数几个氨基酸彼此之间的相对位置。接着我们想弄清，能否也通过指定整体折叠方式来引导整个蛋白质的设计。我们把一个链长和一个来自 <a href="https://www.cathdb.info/wiki/doku/?id=faq">CATH</a> 的代码交给模型，CATH 是科学家用来对蛋白质结构进行分类的一套系统。然后模型必须弄清楚每个氨基酸在三维空间中应当位于何处。</p>
-<p>许多设计抓住了我们所要求的整体布局。更难的部分是让链条在其中沿正确的路径穿行。例如，两种蛋白质可以有好几段螺旋紧密堆叠成相似的束，但它们在链条连接这些片段的顺序上不同。</p>
-<p>如果至少有一个氨基酸序列被预测会采取所要求的折叠方式，并与模型的三维设计高度吻合，我们就认为该设计成功。在 200 个挑战中，我们评估的来自最新内部模型的设计有 18.9% 通过，相比之下专门蛋白质设计模型 Proteina 为 17.1%。</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/11XZLTWWYSfBFIEC0CGw0D/df7b4140a33a376f4ecc4f5bc2a553e6/cath-responsive-legend-poster.svg?w=3840&amp;q=50" alt="CATH 折叠设计 · 响应式图例海报"></p>
-<p><em>一个内部研究模型被要求设计具有指定整体形状的蛋白质，例如螺旋束或链段的层叠结构。彩色形状把选出的设计与计算机对它们将如何折叠的预测做对比，展示了二者高度吻合的示例。</em></p>
-<h3>预测化学分子与蛋白质如何相互契合</h3>
-<p>许多药物，包括阿司匹林，都是<strong>小分子</strong>（small molecule），即比它们所作用的蛋白质小得多的化合物。预测一个小分子在蛋白质何处结合、如何在该处嵌合，被称为 <strong>docking</strong>（对接）。这类预测可以帮助研究者决定如何改造一个候选药物，使它更牢固地结合靶点。为了测试我们的模型，我们从实验测定的小分子与蛋白质结合的结构出发。我们以数字方式去掉每个小分子，把蛋白质结构连同对分子中各原子如何连接的文本描述（一串被称为 SMILES 的字符）交给模型。然后我们让模型预测该分子原本结合在哪里、朝向如何。</p>
-<p>在第一次对接测试中，我们使用了 <a href="https://pubs.rsc.org/en/content/articlehtml/2024/sc/d3sc04185a">PoseBusters 数据集</a>，这是一个三维结构的集合，展示了小分子如何与蛋白质结合。这些结构由研究者通过实验测定，为我们提供了一种检验模型预测的方法。在没有被告知每个分子结合在蛋白质何处的情况下，模型必须既预测分子嵌合的位置，也预测它的朝向。在计入评分的预测中，GPT-6.2 有 93% 与观测到的分子位置和朝向高度吻合，相比之下我们最新的内部模型为 96%，专门的对接模型 DiffDock-L 为 50%。</p>
-<p>在实践中，研究者可能已经对分子如何结合有所了解。<strong>GPT 模型的一大优势在于，我们可以直接在提示中提供额外信息</strong>。我们在来自 <a href="https://doi.org/10.1021/acs.jcim.8b00228">Scarpino 数据集</a>的 179 个结构上测试了这一点，在该数据集中，每个蛋白质结构都与一个小分子形成化学键，把两者系在一起。我们告诉模型是哪两个原子形成了该化学键，并让它们预测分子其余部分如何与蛋白质嵌合。GPT-6.2 在<a href="https://github.com/openai/protein_paper/blob/4f5fbba67d507f01c5b8f1ea2ba9f5bc8c23494b/figures/section_4/small_molecule_docking/data/success/counts_and_rates.csv">计入评分的预测中有 92%</a>与实验结构高度吻合，我们最新的内部模型为 97%，而 <a href="https://github.com/gcorso/DiffDock/blob/main/inference.py">DiffDock</a> 为 60%。</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/45FJ72r4oYUA1DpVYhGI4N/d7101c5b7a6a618481e6362b3b400a87/ligand-docking-desktop-light.png?w=3840&amp;q=90&amp;fm=webp" alt="内部研究模型：预测小分子如何与蛋白质嵌合（低 RMSD 配体构象）。在 PoseBusters 和 Scarpino 数据集的示例中，预测的配体位置与实验位置相互叠加。"></p>
-<p><em>一个内部研究模型预测了小分子在灰色所示的蛋白质上何处、以何种方式嵌合。紫色显示模型的预测，青色显示早前实验中测定的分子位置。在这些示例中，预测与实验结构高度吻合。</em></p>
-<h3>预测抗体如何与蛋白质结合</h3>
-<p>抗体结合的位置有助于解释它是否会阻断另一种蛋白质附着到同一位点。我们测试了前后几代 GPT 在预测抗体结合位置及其朝向方面的准确度。对于数百对抗体与靶点，我们分别向模型展示这两种蛋白质，并隐去它们表面上的部分原子细节（全部侧链）。</p>
-<p>在隐去侧链细节的情况下，平均 DockQ 分数（一种常用指标，数值越高表示与实验观测到的排列越接近）从 GPT-5.6 的约 0.05 上升到 GPT-6 的 0.28、GPT-6.2 的 0.57，以及我们最新内部模型的 0.81，均取各模型评估过的最高算力设置。</p>
-<p>由于这些结构是公开的，模型在训练中可能见过相同的抗体-靶点组合或类似组合。即便如此，即使所有侧链位置都被隐去，我们每一代模型对两种蛋白质如何相互嵌合的预测都更加准确。这一进展让我们有理由对更难的对接问题保持乐观。</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/1YHml5YMMOVbMQ7vV03a0Z/4e6dadc376a44b026d96bfd6b3ae1e8a/102-poster.svg?w=3840&amp;q=50" alt="预测抗体的附着 · 视频封面"></p>
-<p><em>每一行比较了四个模型对抗体如何附着到其靶点蛋白质的预测。彩色形状显示模型的预测；深灰色显示实验中观测到的位置。随着模型逐代更新，结果不断改善。</em></p>
-<h3>预测突变带来的影响</h3>
-<p>我们能在计算机上设计的蛋白质，远多于在实验室中制作和测试的蛋白质。即使已经确定了一个有前景的结构，我们仍可能有许多氨基酸序列可选。我们测试了模型能否通过预测蛋白质序列的改变如何影响其稳定性、活性或与靶点结合的能力，帮助研究者决定先制作哪些版本。</p>
-<p>我们使用了四个公开数据集，它们来自科学家替换蛋白质中一个或多个氨基酸并测量其影响的实验。在每次测试中，我们把科学家起始所用蛋白质的序列以及 50 个修改版本的序列交给模型。我们告诉模型科学家测量了什么，隐去结果，并要求它们在不使用编程工具、仅靠推理的情况下为这 50 个版本排序。</p>
-<p>在一项关于蛋白质稳定性的研究中，我们让模型按每个版本在室温下保持折叠的可能性，对一个蛋白质的 50 个版本进行排序。我们用一种称为<em>秩相关</em>（rank correlation）的指标，把预测顺序与实验室观测到的顺序做了比较。数值为 1 表示排序完全一致，为 0 表示没有一致的关系，为 −1 表示顺序完全相反。在该稳定性研究的 265 组数据中，每一代模型都有所提升，从 GPT-5.6 的 0.41 到 GPT-6 的 0.52、GPT-6.2 的 0.57，以及我们最新内部模型的 0.66。</p>
-<p>在这四个数据集的每一个中，GPT-6.2 和我们最新的内部模型平均而言都给出了比专门蛋白质模型 ESM2-650M 更准确的排序。</p>
-<h3>模型蛋白质结构预测的早期信号</h3>
-<p>此前，我们依靠专门模型来预测某个氨基酸序列是否会折叠成我们模型设计出的结构。我们想看看我们的模型距离自己完成这一预测还有多远。我们把具有已知三维结构的蛋白质的氨基酸序列交给模型。仅使用基本的编程工具，模型预测了每条链如何在三维空间中折叠。我们用一种称为 <em>TM-score</em> 的指标评估了它们的预测。分数为 1 表示与真实结构完全一致，高于 0.5 通常表明预测抓住了整体折叠方式。</p>
-<p>最大的提升体现在单个示例上。对某些蛋白质，我们最新的内部模型精确复现了更早模型漏掉的折叠。在整个测试中，平均分数从 GPT-5.6 的 0.16 上升到 GPT-6.2 的 0.26 和我们最新内部模型的 0.38。专门模型 ESMFold2 的平均分为 0.93，所以我们的模型仅凭序列预测整个蛋白质结构时的可靠性仍有相当大的差距。</p>
-<p>如果研究者已经知道大部分结构，只想补上缺失的一块呢？我们在 100 个抗体片段上测试了这一点。对每一个片段，我们把氨基酸序列和周边的三维结构交给模型，同时隐去帮助抗体识别靶点的六个环。我们最新的内部模型往往能相当准确地预测这些环的形状和位置。即便仅凭序列工作，ESMFold2 在整体上仍然更准确。</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/EPSBjHvFHaqO4YmjaARZl/eb92da4b71e5c45583f0ac9f96cf47f7/117-poster.svg?w=3840&amp;q=50" alt="预测蛋白质如何折叠 · 视频封面"></p>
-<p><em>每个模型都被给予相同的蛋白质序列——即其化学构建单元的排列顺序——并被要求预测它的三维形状。彩色形状显示预测结果，深灰色显示实验中测定的结构。</em></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/3nlrKnz0OVUosx65582laY/725cdf154a6efc78e6ca17dd0665748f/antibody-cdr-legend-desktop.png?w=3840&amp;q=90&amp;fm=webp" alt="十个缺少环的抗体结构；其中内部模型的预测显示为紫色，ESMFold2 的预测显示为橙色。红色显示实验测得的环。每个示例都列出两种预测的误差（单位为埃）。"></p>
-<p><em>每个模型都被给予一个局部结构，并要预测对应抗体 CDR 的缺失区域。彩色区域显示内部模型与 ESMFold2 的预测，并与实验测定的结构做了对比。</em></p>
-<h2>局限性</h2>
-<p>需要指出的是，我们的蛋白质设计工作依赖 Boltz-2、OpenDDE 和 ESMFold2 等专门的结构预测模型来筛选候选者。我们的结果表明，在工作流的两个阶段上，GPT 模型具备与专门模型相当的内在能力：一是骨架生成，研究者常用 RFdiffusion；二是序列重设计，研究者常用 ProteinMPNN。因此，我们的结果尚未确立：在没有专门模型帮助的零样本设定下，我们的模型能够端到端地从头生成 minibinder。</p>
-<p>我们的工作再次展现了参差不齐的能力前沿。从氨基酸序列预测完整蛋白质结构，对我们的模型而言仍比上面若干子任务要难得多。在这项任务上，即使我们最好的内部模型也远远落后于专门的结构预测模型。</p>
-<p>一些基准结果也需要谨慎解读。在要求模型从蛋白质结构推断氨基酸序列的测试中，异常高的准确率可能部分反映了记忆，或反映了生成这些结构所用过程留下的模式。单凭这些结果，并不能确立模型在陌生蛋白质上的可靠表现。</p>
-<p>实验室结果为拟议的设计能否奏效提供了更直接的检验，但结合只是通向有用研究工具或药物的一步。后续工作还需要确立特异性、稳定性和生物活性等性质，以及疗法应用上的安全性和有效性。</p>
-<h2>接下来</h2>
-<p>这项工作是在 OpenAI 朝向<strong>可编程的分子设计</strong>迈出的早期一步。我们的目标是让科学家用平实的语言描述希望一个分子做什么，并用我们的模型帮助设计候选者，以便在实验室中测试。要让这种方法对开发药物有用，我们希望在三方面取得进展。</p>
-<ul><li><strong>为更难的靶点找到 minibinder。</strong> 我们希望设计出能结合到我们此前的尝试尚未成功的靶点上的分子。</li><li><strong>为结合之后发生的事情做设计。</strong> 我们希望测试设计出的分子能否产生特定的生物学效应，例如杀死一个癌细胞。我们还希望设计出能选择性地结合预期靶点、并且易于生产的分子。</li><li><strong>设计更广泛的分子类型。</strong> 我们的实验室实验集中在小型蛋白质 minibinder 和抗体片段上。我们希望把这项工作扩展到能同时结合多个靶点的分子、RNA 和小分子，其中包括一类被称为 PROTACs 的分子，它们引导细胞降解某个特定的蛋白质。</li></ul>
-<p>在我们努力安全、负责任地加速科学进展的同时，我们也在寻求评估并降低风险，尤其是与生物安全相关的风险。那些帮助科学家为新药设计蛋白质的能力，也可能被滥用。我们的 <a href="https://openai.com/index/updating-our-preparedness-framework/">Preparedness Framework</a> 指导我们如何评估这些风险，以及如何测试降低风险的防护措施。</p>
-<p>虽然实验室测试仍是蛋白质设计的关键一环，我们的目标是提供强大的模型，通过给科学家更多控制力和灵活性来缩短每一轮设计的周期，并减少找到一个有功能的蛋白质所需的设计—测试循环总数。最终，我们设想让科学家只需用自然语言提示我们的模型，就能设计蛋白质与分子，从而大幅加速新生物技术和新药的开发。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>用 Astra 寻找遥远的行星</title>
-      <link>https://openai.com/index/searching-for-distant-planets-with-astra</link>
-      <guid isPermaLink="true">https://openai.com/index/searching-for-distant-planets-with-astra</guid>
-      <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Searching for distant planets with Astra</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openai/7758c04a6293&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openai/7758c04a6293&amp;lang=en">English</a></p>
-<p>画面从 HD 164604 b 的示意图拉远，直至呈现整个银河系。方框标出部分已确认存在系外行星的行星系统。距离标签的数值随缩放调整，视野最广时显示相应系统距地球的距离。将指针悬停在方框上或点击方框，即可查看标签。用方向键浏览标签，按 Escape 键关闭。</p>
-<p>2026 年 11 月 24 日</p>
-<p>科学</p>
-<h1>用 Astra 寻找遥远的行星</h1>
-<p>两位业余天文爱好者借助 Codex 和 Astra，从公开的望远镜数据中寻找可能存在行星的信号。他们已将几条线索交给专业天文学家，以便进一步查证。</p>
-<p>自 <a href="https://www.nature.com/articles/355145a0">1992 年公布首批发现</a> 以来，天文学家已确认 <a href="https://exoplanetarchive.ipac.caltech.edu/">6,400 多颗太阳系外的行星</a>。世界各地的业余天文爱好者一直在参与搜寻。有些人仔细查阅公开的望远镜数据，寻找恒星亮度微弱而反复的下降，这可能意味着有行星绕其运行。还有些人用自己的望远镜守候下一次亮度下降，随后将观测结果分享给研究人员。</p>
-<p>*数据来自 NASA Exoplanet Archive 的<a href="https://exoplanetarchive.ipac.caltech.edu/cgi-bin/TblView/nph-tblView?app=ExoTbls&amp;config=PSCompPars">行星系统综合参数表</a>。2026 年的数据覆盖年初至 2026 年 11 月 24 日。</p>
-<p>天文学家在这项搜寻中使用 AI 已有多年。2017 年，研究人员用 NASA <a href="https://science.nasa.gov/mission/kepler/">Kepler 空间望远镜</a> 捕获的 15,000 个信号训练神经网络，这些信号此前已由天文学家分析过。根据这些样本，模型学会了辨认星光中最可能由行星引起的模式。研究人员用它分析更微弱的信号，其中一条线索最终指向了<a href="https://www.nasa.gov/news-release/artificial-intelligence-nasa-data-used-to-discover-eighth-planet-circling-distant-star/">绕 Kepler-90 恒星运行的第八颗行星</a>。</p>
-<p>如今，Astra 等工具帮助业余天文爱好者自行设计和开展搜寻。他们使用的数据中较明显的系外行星信号往往已经被发现。OpenAI 工程师 Kevin Bond 因为喜欢拍摄夜空而接触天文学。他用 Codex 搜索了 Kepler 望远镜对约 10 万颗恒星的观测数据。Kepler 的探寻行星任务于 2009 年启动，2018 年结束。电子邮件基础设施初创公司 Primitive 的创始人 Ethan Byrd 一直热爱天文学。他与 Bond 各自独立开展搜寻。他试过几个 AI 模型后选定 Astra，用它协助分析约 1,900 万颗恒星的望远镜观测数据。</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/3lbz9p43Y9HBfty25S0RCQ/521c489c1fe8bcf462b0a4e07d5701ba/exoplanets-rooftop-at-sunset.jpg?w=3840&amp;q=90&amp;fm=webp" alt="日落时分，一人蹲在屋顶三脚架上的相机旁。"></p>
-<p>两次搜寻都发现了系外行星候选目标。Bond 和 Byrd 现已请天文学家独立评估他们的结果。Bond 联系了 SETI Institute 的一位天文学家。对方独立搜寻，在 Kepler 数据中找到了其中两个相同的信号。Byrd 则把自己最有希望的候选目标之一交给了参与 NASA 凌日系外行星巡天卫星（TESS）任务的研究人员。这个目标正在等待进一步分析，还有两个候选目标尚待提交。</p>
-<h2>寻找星光变暗的时刻</h2>
-<p>寻找系外行星，一种最常见的方法是观测它所绕行的恒星。从地球上看，行星从恒星前方经过时会遮住极少一部分星光。天文学家称这个过程为凌日。恒星亮度随时间变化的图形叫光变曲线，凌日在曲线上表现为一次下凹。如果下凹以固定周期反复出现，天文学家就知道下次该在什么时候观测。</p>
-<p>要在成千上万颗恒星中寻找这种模式，有一部分工作可以靠编程完成。天文学家已发表过从多年观测数据中找出微弱、反复出现的下凹的方法。Bond 用 Codex 比较这些方法，把它们整合进一套搜索程序，再测试修改代码能否改善搜索效果。一个 AI agent 扫描光变曲线，找出有希望的信号，另一个则对前一个标出的候选信号做更细致的核查。</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/6710Vp9hZFgzFm8CHOCLrt/20f95c70c1d86c050770e61c0fc02f3d/exoplanets-working-at-laptop-square.jpg?w=3840&amp;q=90&amp;fm=webp" alt="一位摄影师在架有相机的三脚架旁操作笔记本电脑，电脑屏幕和背后的城市灯光照亮了他。"></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/3He6T0iGapx53CIbUOaOxC/55df549454b5e85d7162d9c6f9b2bfbd/exoplanets-laptop-in-the-field.jpg?w=3840&amp;q=90&amp;fm=webp" alt="黑暗中，一双手放在笔记本电脑的键盘上，屏幕上可见一片星野。"></p>
-<p>Bond 用这套程序扫描了 Kepler 空间望远镜的公开数据。搜索标出了 200 多个信号，其中 10 个来自此前已经确认的行星。找回这些已知行星后，Bond 更有把握认为程序能识别他要找的那类信号。</p>
-<p>有两颗恒星格外引人注意。第一颗是天琴座的 KIC 5689121，温度相对较低，大小约为太阳的一半。Codex 搜寻发现，它的亮度每隔 13.8 天便下降一次。如果是行星引起的，按它遮住的光量估算，这颗行星的直径可能约为地球的 2.4 倍。</p>
-<p>这四条曲线都来自同一批 Kepler 观测数据，以 13.77 天为周期对齐。</p>
-<p>第二颗恒星 KIC 6691030 位于北天，亮度较低。Codex 搜寻发现，它的亮度每隔 4.8 天下降一次，与一颗比海王星小的行星所产生的信号一致。SETI Institute 的天文学家独立找到的正是这两个信号。确认其成因可能需要数月，甚至数年。</p>
-<blockquote>“Kevin 的工作表明，借助 AI，公民科学家可以帮助天文学家探索 Kepler Bonus Catalog。这个庞大的星表收录了 Kepler 原定观测目标以外的恒星。他的分析流程从传统搜寻可能漏过的数据中找出了一些有希望的候选目标。初步核查结果令人鼓舞，后续观测会告诉我们更多。”</blockquote>
-<p>Vishal Gajjar，SETI Institute 国际 SETI 项目副主任</p>
-<p>Byrd 用 Astra 设计了两项搜寻。一项广泛搜索系外行星候选目标，另一项专门关注恒星的宜居带。宜居带是距恒星一定远近的一段区域。行星若处于这个范围，同时有合适的大气，其表面便可能存在液态水。</p>
-<p>随后，Byrd 请 Astra 查阅已发表的方法、编写搜寻软件，并对有希望的信号做初步核查。两项搜寻使用了 NASA 于 2018 年发射的 TESS 收集的观测数据，以及其他公开望远镜档案中的数据。</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/1Vvl8uwapXZthgt742dVFs/627a21d7b0a87c8aaae3250ffb45b97f/kepler-tess-orange-marker-dark.png?w=3840&amp;q=90&amp;fm=webp" alt="NASA 的 TESS 拼接图展示了 2018 至 2020 年巡天观测的星野。南北两个观测区域之间隔着一条宽阔的空白带。图中用圆圈标出 Kepler 观测区，并连到一张标有 KIC 5689121 的插图。"></p>
-<p>Kepler 用四年时间观测同一片天空。2018 至 2020 年，TESS 通过最初的 26 个观测扇区完成了对两个天球半球的巡天观测。图中的星野取自 <a href="https://svs.gsfc.nasa.gov/14985/">NASA 截至 2025 年 9 月的 TESS 拼接图</a>，并裁切至最初巡天覆盖的范围。空白带较宽的地方对应 TESS 在六个观测扇区内将望远镜指向更北处的区域。插图标出了原始 <a href="https://archive.stsci.edu/missions-and-data/kepler/field">Kepler 观测区</a> 中的 <a href="https://archive.stsci.edu/kepler/kic10/search.php?action=Search&amp;kic_kepler_id=5689121">KIC 5689121</a>。另见 <a href="https://heasarc.gsfc.nasa.gov/docs/tess/what-is-tess.html">NASA 发布的主任务最终覆盖图</a>及其<a href="https://svs.gsfc.nasa.gov/12885/">早期的视场动画</a>。</p>
-<p>首次扫描数据就找到了 49 个候选目标。Byrd 把最有希望的候选目标之一交给了参与 TESS 任务的研究人员，目前正等待进一步分析。他的搜寻仍在进行。</p>
-<h2>怎样确认一颗行星？</h2>
-<p>看到恒星变暗时，天文学家必须考虑还有哪些可能的解释。两颗恒星相互掩过时也会出现类似的亮度下降。就连望远镜内部的温度变化也可能影响仪器，使恒星看起来变暗。</p>
-<p>天文学家可以做统计分析，判断系外行星是否最可能是一系列亮度下降的成因。他们也可以收集更多观测数据，有时会换用另一种方法。例如，环绕恒星的行星会通过引力牵引恒星，使它交替略微朝向和远离我们运动。这种运动在视线方向上的速度称为视向速度，它会在恒星光谱中产生微小的偏移。随后，天文学家会在同行评审期刊上发表结果，供其他人审查证据。</p>
-<p>对 Bond 和 Byrd 来说，每个候选目标都提出了一个可以验证的问题。如果确实有行星每隔 13.8 天从天琴座那颗恒星前经过，天文学家就可以守候下一次凌日。进一步观测可以判断亮度是否如期下降，其他检查则有助于查明成因。</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/2SSdNPM9DjCXsOEbYcsh8B/55dabb5bdee994566b1abc42f343519f/kevin-bond-milky-way-over-ridgeline.jpg?w=3840&amp;q=90&amp;fm=webp" alt="群星点缀的夜空中，银河斜跨在一条剪影般的山脊上方。"></p>
-<p>摄影：Kevin Bond</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/3J85rc2RVvJoYQqv3OKoGo/743ec2f901fb39d6a9ddbf2eb2836374/kevin-bond-copper-moon-square.jpg?w=3840&amp;q=90&amp;fm=webp" alt="一轮边缘泛白的铜色月亮悬在近乎漆黑的夜空中，周围点缀着微弱的星光。"></p>
-<h2>参与搜寻</h2>
-<p>即使没有望远镜，你也可以参与。通过 NASA 的 <a href="https://science.nasa.gov/citizen-science/exoplanet-watch/how-to-contribute/">Exoplanet Watch</a>，你可以申请获取数据，学习自己绘制光变曲线。NASA 的<a href="https://science.nasa.gov/exoplanets/citizen-science/">系外行星公民科学项目</a>还提供其他参与途径。</p>
-<p>如果能使用望远镜，Exoplanet Watch 会指导你如何收集凌日系外行星的数据，以及如何参加观测活动。<a href="https://aavso.org/exoplanet-photometry/">AAVSO 的系外行星观测计划</a>会教你如何测量星光亮度的下降，并把观测结果分享给研究那颗行星的人员。<a href="https://science.unistellar.com/exoplanets/unite/">Unistellar Network Investigating TESS Exoplanets</a> 则协调世界各地使用特定类型望远镜的志愿者观测同一颗恒星，协助天文学家捕捉可能持续超过一夜的凌日。</p>
-<p>长久以来，世界各地的人出于好奇探索天文现象，并分享自己的发现。Bond 和 Byrd 延续了这一传统。他们的搜寻还在继续，对夜空的热爱已促使他们找到了可供其他天文学家调查的线索。我们希望有更多人能在天文学乃至其他科学领域获得这样的机会。</p>
-<p>如果你想了解最新发现、实用指导，以及使用 AI 推动科学进步的研究人员的见解，可以<a href="https://openai.com/news/science/">关注 OpenAI 科学博客</a>。</p>
-<ul><li>2026</li></ul>
-<h2>关于可视化</h2>
-<p>开场动画使用的行星名称和宿主恒星位置来自 <a href="https://doi.org/10.26133/NEA13">NASA Exoplanet Archive</a>。这个档案库由 Caltech 为 NASA 的系外行星探索计划运营，动画使用的星表快照取自 2026 年 11 月 19 日。行星与银河系均为示意图。随着视野拉远，距离标签的数值逐渐增大，直至达到星表中的数值。</p>
-<h2>继续阅读</h2>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/3R33tya2DbYjbinXosKZnX/791e05bf51a254cbf0b11f804f1d4d4f/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="GPT-6 系列模型展现出内在的蛋白质设计能力，文章封面"></p>
-<p>GPT-6 模型展现出内在的蛋白质设计能力</p>
-<p>科学 · 2026 年 11 月 24 日</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/4GWchdof3kw2l5OtMIvGt4/56144e08b813d6af76ae93adc2cefc1b/introducing-medchembench-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="MedChemBench：评估 AI 的药物化学能力，文章封面"></p>
-<p>MedChemBench：评估 AI 的药物化学能力</p>
-<p>研究 · 2026 年 11 月 20 日</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/1FaKIo74WEGULSjb4ooTrV/718f3bc75e7b2ddd276d43a0fc97760a/academic-researchers-art-card.png?w=3840&amp;q=90&amp;fm=webp" alt="学术研究人员，配图"></p>
-<p>让更多科学家用上 AI</p>
-<p>研究 · 2026 年 11 月 16 日</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>iFood 如何将编码 agent 推广到 15,000 个代码仓库</title>
-      <link>https://openai.com/business/customer-stories/ifood</link>
-      <guid isPermaLink="true">https://openai.com/business/customer-stories/ifood</guid>
-      <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：How iFood scales coding agents across 15,000 repositories</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openai/89a905d5eae9&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openai/89a905d5eae9&amp;lang=en">English</a></p>
-<p>2026 年 11 月 24 日</p>
-<h1>iFood 如何将编码 agent 推广到 15,000 个代码仓库</h1>
-<p><a href="https://openai.com/contact-sales/">联系销售</a></p>
-<p>公司规模：大型企业</p>
-<p>地区：拉丁美洲</p>
-<p>行业：科技</p>
-<p>产品：API</p>
-<p>15,000</p>
-<p>iFood 的代码仓库数量</p>
-<p>25,000+</p>
-<p>平台已完成的运行次数</p>
-<p>0.04 美元</p>
-<p>单次运行的平均推理成本</p>
-<p>2 倍以上</p>
-<p>安全平台修复的漏洞数量相对原来的倍数</p>
-<p>Remote Agents Platform 把工程任务变成了 API 调用。团队委派任务，由远程沙箱执行，再以合并请求的形式返回结果。内部安全平台修复的漏洞数量增至原来的两倍以上。</p>
-<h2>挑战在于规模</h2>
-<p>iFood 维护着超过 15,000 个代码仓库。每个仓库都需要定期完成一些指定工作，例如验证代码是否符合内部标准、修复有漏洞的依赖项，或执行分析任务。</p>
-<p>这些工作单独做起来都不难。难点在于任务一多，如何把它们做完。</p>
-<p>“处理一个仓库很容易，难的是大规模处理，”iFood 高级软件工程师 Victor Coelho 说，“Remote Agents Platform 的设计目标，就是让我们能在全部 15,000 个仓库中大规模解决这些问题。”</p>
-<p>建平台之前，各团队都有自己的办法，最终却都遇到了同一个障碍。</p>
-<p>“过去，我们的方案彼此割裂。想象一下，iFood 有多个团队在解决不同的问题，但都缺少这样一层供 agent 使用的运行时。最后，这些方案总会卡在同一个问题上。”</p>
-<p>各团队已有模型能力，也有明确的使用场景。它们缺的是执行基础设施，即专用的<em>运行时</em>。</p>
-<blockquote>“团队可以专心解决业务问题，把执行交给我们的平台。”</blockquote>
-<p>——iFood 高级软件工程师 Victor Coelho</p>
-<h2>通过 API 使用云端编码 agent</h2>
-<p>团队把 Remote Agents Platform 描述为用于启动远程编码 agent 任务的 API。一次任务分三步。用户通过 REST 调用提交提示词和环境要求，平台在隔离沙箱内的专用远程 runner 上处理任务，之后再获取结果。</p>
-<p>他解释道：“平台的入口，也就是它的接口，是一个简单的 REST API。用户可以用它按需创建运行任务。平台在内部管理运行的整个生命周期，并把执行委派给隔离的沙箱。”用户可以实时查看任务进度。</p>
-<p>runner 内部把两类步骤穿插在一起，让整个工作流程可预测。</p>
-<p>开头和结尾都是确定性步骤。开头克隆仓库、导入 agent 可用的 <em>skills</em>、准备工作分支，结尾发布合并请求并提供生成的产物。中间由 agent 执行任务，在沙箱中运行 GPT‑5.6 Luna。</p>
-<p>“工作流结合了这两类步骤，既有确定性步骤，也有 agent 执行。”</p>
-<p>沙箱使用 Ubuntu，配备 iFood 生态所需的 Python、Java、Kotlin、C#、TypeScript、Rust、JavaScript 和 Go 工具链，以及通用工具。沙箱之外，agent 可以访问 Nexus、GitLab、Docker、Snyk、Kubernetes 和 AWS。</p>
-<h2>为什么选用 GPT‑5.6 Luna</h2>
-<p>选型时，团队一并权衡了三个因素。</p>
-<p>“我们选择 GPT‑5.6 Luna，是因为基准测试显示，在同一 checkpoint 的模型中，它很好地平衡了智能、效率和执行速度，也就是它完成任务的快慢。综合这三点，我们选择了 GPT‑5.6 Luna。”</p>
-<p>对于要规模化运行的平台，这种平衡比一次性的应用场景更重要。当运行消耗的 token 数达到数万时，每次平均 4 美分的成本就成了架构设计中的考虑因素。</p>
-<blockquote>“我们计划让平台覆盖 iFood 的多种使用场景。OpenAI 模型在效率和智能之间取得的平衡，让我们能够持续扩大使用规模。”</blockquote>
-<p>——iFood 高级软件工程师 Victor Coelho</p>
-<h2>如何判断 agent 是否完成了任务</h2>
-<p>大规模委派执行也带来了一个新问题，平台需要自动判断 agent 是否完成了交办的工作。</p>
-<p>iFood 在会话结束后的步骤中解决这个问题。执行完毕后，平台用 OpenAI 的 Structured Outputs 处理结果，要求输出符合预先定义的契约。</p>
-<blockquote>“我们用 Structured Outputs 处理结果，确保响应遵循预定义的契约。我们可以在预期的响应结构里识别出这次 agent 会话的输出。这样可以减少不确定性，确保无论成功还是失败，agent 的会话总会给出响应。”</blockquote>
-<p>——iFood 高级软件工程师 Victor Coelho</p>
-<h2>首个大规模应用来自安全团队</h2>
-<p>平台已经为 iFood 的一款内部安全产品提供支持。该产品扫描 15,000 个代码仓库里有漏洞的依赖项，并尝试修复。</p>
-<p>迁移带来了直接成效。Coelho 说：“用了我们的平台后，这些变更，也就是这些修复，准确率提高到了原来的两倍以上。”</p>
-<p>这个用例说明了平台的设计初衷。安全团队只需调用 API，就能使用相应能力，无需自行开发 agent 运行时或掌握 agent 编排。</p>
-<h2>异步执行让开发者腾出时间</h2>
-<p>团队强调，异步执行的价值在于解放开发者的时间，开发者可以腾出手来处理其他工作。</p>
-<p>任务委派后可以自行运行，开发者不用一直盯着进度。</p>
-<p>“比如开会时，他们可以发起代码修复、性能分析，或其他相对常规的任务。这些任务可以委派出去，当时用不着盯着。”</p>
-<p>例行工作不再占用团队的注意力，团队也就有时间处理需要判断力的问题。</p>
-<blockquote>“这些效率收益可以拿到，用不着在工作进行的同时盯全过程。”</blockquote>
-<p>——iFood 高级软件工程师 Victor Coelho</p>
-<h2>借鉴 OpenAI API 的设计</h2>
-<p>Remote Agents Platform 是 iFood 为内部使用设计的一层基础设施。OpenAI 向外部客户提供这类任务能力的方式，是它的参考。</p>
-<p>“Remote Agents Platform 从 OpenAI 的 API 得到了很多启发，包括 Batch API 和 OpenAI 较新推出的 Agents API。我们做了一个类似的平台，供 iFood 内部使用。”</p>
-<p>团队借鉴了这些 API 的理念，也借鉴了接口设计、资源组织方式和异步执行后再取回结果的做法。</p>
-<blockquote>“我们构建这套方案时，直接借鉴了这些产品。”</blockquote>
-<p>——iFood 高级软件工程师 Victor Coelho</p>
-<h2>成效一览</h2>
-<ul><li>平台已完成超过 25,000 项任务，消耗超过 270 亿 token，每次运行的平均成本为 0.04 美元。</li><li>迁移到 Remote Agents Platform 后，内部安全平台的修复准确率和修复的漏洞数量均增至原来的两倍以上。</li><li>覆盖 iFood 超过 15,000 个代码仓库。</li><li>所有任务均使用 GPT‑5.6 Luna。选用该模型是为了兼顾智能、效率和速度。</li><li>Structured Outputs 确保每次会话都返回符合预定义契约的结果，无论成功还是失败。</li><li>各产品团队过去各自搭建方案，现在通过 REST API 委派 agent 执行任务。</li></ul>
-<h2>给团队负责人的经验</h2>
-<ul><li><strong>常见瓶颈在运行时。</strong> 好几个团队已经知道要自动化哪些工作，缺的是运行这些工作的环境。</li><li><strong>把确定性步骤与 agent 执行结合起来。</strong> 克隆仓库、发布结果和提供产物可以交给固定流程，中间的复杂任务则需要模型。</li><li><strong>把单次运行成本纳入架构决策。</strong> 大规模运行时，单次任务的成本会决定哪些工作能够自动化。</li><li><strong>要求输出遵守契约。</strong> 只有具备结构化响应，才能大规模判断 agent 是否达成了目标。</li><li><strong>异步执行让人腾出时间，生产力提升体现在这里。</strong> 它的价值在于人可以去做别的事，无需全程盯着任务。</li></ul>
-<h2>建议</h2>
-<ul><li>通过内部 API 提供 agent 能力，让其他团队可以直接使用，无需重建基础设施。</li><li>在各自独立的沙箱中运行任务，并预装组织所用的工具链。</li><li>选择模型时综合考虑智能、成本和速度，避免由某项基准测试单独决定。</li><li>使用结构化输出自动判断成功或失败。</li><li>先从有明确痛点、任务量大的内部用户做起。iFood 选择的是安全平台。</li></ul>
-<h2>后续计划</h2>
-<p>团队计划把平台推广到 iFood 内更多场景，让更多内部产品可以委派 agent 执行任务。能否持续扩大使用范围，取决于单次任务的成本。</p>
-<h2>迈入工作新时代</h2>
-<p>全球已有超过 100 万家企业通过 OpenAI 取得了实际成效。</p>
-<p><a href="https://openai.com/contact-sales/">联系销售</a></p>
-<h2>获取 OpenAI for Business 更新</h2>
-<p>产品更新、实用指南、即将举行的活动等。</p>
-<h2>继续阅读</h2>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/34uiao4dZziOAyyKO40gSJ/cb6842aa761bc32b495d19976ced17bd/oai_Cisco_1x1.png?w=3840&amp;q=90&amp;fm=webp" alt="oai Cisco 1x1"></p>
-<p>Cisco 与 OpenAI 借助 Codex 重塑企业工程实践</p>
-<p>2026 年 5 月 27 日</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5uPNx6tKKw9bfKsi7uepmm/9ac19cf10103ab0c10bd4407b7050e8b/oai_Rakuten_1x1.png?w=3840&amp;q=90&amp;fm=webp" alt="oai Rakuten 1x1"></p>
-<p>Rakuten 借助 Codex 将问题修复速度提高一倍</p>
-<p>2026 年 3 月 11 日</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/2R1En1qK4AOSKcuZRpKxco/64ddf998210a4e3f1a3b4c08acba25e2/oai_endava_1x1.png?w=3840&amp;q=90&amp;fm=webp" alt="oai Endava 1x1"></p>
-<p>Endava 如何借助 Codex 打造以 agent 为日常工作组成部分的组织</p>
-<p>2026 年 5 月 28 日</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Clay 借助 Codex 和 ChatGPT 帮助销售团队赢得订单</title>
-      <link>https://openai.com/business/customer-stories/clay-plugins-openai</link>
-      <guid isPermaLink="true">https://openai.com/business/customer-stories/clay-plugins-openai</guid>
-      <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Clay helps sales teams win with Codex and ChatGPT</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openai/a3c9028eefd6&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openai/a3c9028eefd6&amp;lang=en">English</a></p>
-<p>2026 年 11 月 24 日</p>
-<h1>Clay 借助 Codex 和 ChatGPT 帮助销售团队赢得订单</h1>
-<p>接入 ChatGPT 和 Codex 后，Clay 用户可以研究销售机会，把数据转化为可执行的市场推广方案。GPT‑6 系列模型负责其中的推理工作。</p>
-<p><a href="https://openai.com/startups/">使用 OpenAI 开始开发</a></p>
-<p>公司规模：初创企业</p>
-<p>地区：北美</p>
-<p>行业：科技</p>
-<p>产品：API、Codex、ChatGPT</p>
-<p>即使销售团队掌握了大量关于潜在客户的数据，也可能难以判断哪些信息最重要，或据此制定能打动客户的销售方案。<a href="https://www.clay.com/">Clay</a> 是一个能够持续学习的营收平台，旨在解决这个问题。借助 GPT‑6 Astra、GPT‑6 Sol 等模型，Clay 用户可以建立企业和联系人名单，利用 agent 补充记录，再用这些信息制定和执行市场推广方案。</p>
-<p>Clay 也通过 Codex 和 ChatGPT 的插件，把这些功能带到客户日常工作的工具中，让用户更方便地创建和运行市场推广流程、研究客户和销售机会。</p>
-<blockquote>“Clay 接入 ChatGPT 后，销售人员能进一步了解他们想争取的客户。这些丰富的背景信息直接呈现在他们平时工作的地方。”</blockquote>
-<p>——Clay AI 负责人 Jeff Barg</p>
-<h2>为销售人员提供行动所需的背景信息</h2>
-<p>Clay 与 Codex 的集成让工作流开发者可以直接在 Codex 中制定和执行市场推广方案，也让销售人员能够查阅数据，用来研究某个客户或了解自己正在推进的订单。</p>
-<p>Jeff 看到过销售人员把内部系统和公开数据集的信息结合起来，判断怎样向客户说明产品的价值最有效。“客户喜欢用 Codex 处理各类销售任务，”他说，“我们发现，优秀的销售人员从中获益最多。”</p>
-<p>Clay 的 ChatGPT 插件把同样的客户数据带到了销售人员已有的另一个工具里。销售人员可以留在 ChatGPT 中了解更多潜在客户的信息。Jeff 说：“效果非常好。”</p>
-<h2>按任务匹配模型能力和成本</h2>
-<p>OpenAI 模型为 Claygent 的调研、潜在客户筛选、资料补充和信号识别提供支持。帮助用户搭建工作流、协调 Clay 其他 agent 的那个 agent 也使用 OpenAI 模型。</p>
-<p>Clay 主要使用 GPT‑6 Sol，用 GPT‑6 Astra 处理难度更大的任务，用 GPT‑6 Luna 处理对成本敏感的工作。通过搭配这些模型，Clay 既能完成后台调研和文案撰写，也能支持与用户直接互动的 agent。</p>
-<blockquote>“GPT-6 Sol 非常适合市场推广方案。它的判断力很强，能够设计周期较长、以明确成果为目标的市场推广任务。”</blockquote>
-<p>——Clay AI 负责人 Jeff Barg</p>
-<p>Clay 通过 Responses API，在同一个接口上使用能力和成本各异的模型。Jeff 说：“不同价位的 OpenAI 模型都能走同一个 Responses API，这一点对我们很有吸引力。”</p>
-<h2>构建贯穿全流程、能够持续改进的方案</h2>
-<p>GPT‑6 Astra 还帮助 Jeff 编写和测试软件。过去，他要花大量时间手动检查自己开发的功能。现在，他可以让 GPT‑6 Astra 承担更多检查工作。</p>
-<p>他解释道：“GPT‑6 Astra 彻底打通了工程流程，也改变了我开发软件的方式。现在我可以让 Astra 写代码、补测试、实际运行测试并验证功能，再把验证过程录下来上传到 PR。这省了我很多事。”</p>
-<p>对 Clay 的客户来说，Jeff 认为 GPT‑Live‑1 可以让他们通过语音使用 Clay 和 Codex，也可以帮助潜在客户了解产品。Clay 正在开发面向主动咨询客户的销售拓展功能，让 agent 能向潜在客户展示产品或服务。Jeff 也认为，Decisions API 为 Clay 集成模型并拓展使用场景提供了另一种方式。</p>
-<p>Clay 希望覆盖市场推广的完整流程，让 agent 根据执行结果不断改进。Jeff 的目标是让工作流开发者“把软件工程领域已经发生的同样转变带到市场推广中”。</p>
-<h2>OpenAI &lt;3 初创企业</h2>
-<p><a href="https://openai.com/leads/startup/">加入社区</a><a href="https://openai.com/startups">开始开发</a></p>
-<h2>获取 OpenAI for Business 更新</h2>
-<p>产品更新、实用指南、即将举行的活动等。</p>
-<h2>继续阅读</h2>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/1rKCtFRlZxa18NisCqmSuN/c4f5753f8abe609e472aec9c0f2ec199/richpanel-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="Richpanel 封面"></p>
-<p>Richpanel 帮助企业在 30 天内实现 50% 的客服自动化</p>
-<p>初创企业 · 2026 年 11 月 23 日</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/2j2sOeYR5anL69nJvTbPot/4758d44649f585b33d96cdf14742c0d4/hebbia-smoked-depth-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="Hebbia 封面"></p>
-<p>Hebbia 借助 GPT-6 Astra 改善金融研究工作</p>
-<p>2026 年 11 月 20 日</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/1b77wWqxMlNBg59VRDTuuQ/46601ae75270e4d037359127eb09a76c/cogent-security-cover-sienna.png?w=3840&amp;q=90&amp;fm=webp" alt="Cogent Security 封面（赭色）"></p>
-<p>Cogent 与 OpenAI 为企业打造网络防御工厂</p>
-<p>初创企业 · 2026 年 11 月 10 日</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Intentful 如何借助 dots 腾出更多时间发展业务</title>
-      <link>https://openai.com/business/customer-stories/intentful-dots</link>
-      <guid isPermaLink="true">https://openai.com/business/customer-stories/intentful-dots</guid>
-      <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：How Intentful uses dots to make more time for growth</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openai/7e14b56be674&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openai/7e14b56be674&amp;lang=en">English</a></p>
-<p>2026 年 11 月 24 日</p>
-<h1>Intentful 如何借助 dots 腾出更多时间发展业务</h1>
-<p>一位小企业创始人的 dot 帮她做调研、写提案，也会提醒她留意重要消息，并帮她解决问题。</p>
-<p><a href="https://openai.com/business/why-openai/small-business/">了解面向小企业的 ChatGPT</a></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/2ir6HUxIcDOXRHHpjLGfBZ/5b025cf633f0b86e16d8f4f3143e9c55/intentful-dots-hero-c.png?w=3840&amp;q=90&amp;fm=webp" alt="Intentful 字标印在暖色哑光纸上，纸面有一排排压凸的圆点，其中三个圆点发亮。"></p>
-<p>公司规模：中小企业</p>
-<p>地区：北美</p>
-<p>行业：服务业</p>
-<p>产品：ChatGPT</p>
-<p>Marina Petrova 是 <a href="https://intentful.ai/">Intentful</a> 的首席执行官和联合创始人。这家精干的小团队帮助品牌把营销做成可交互的体验，产品包括能实时回答客户问题的广告、让 AI 能读懂网页信息的工具等。公司还为营销人员提供 AI 使用方面的咨询与培训。</p>
-<p>在旅行和旅游领域，Intentful 的合作对象包括旅游目的地的管理推广机构，以及酒店、餐厅和景区等当地商户。Marina 争取客户时，会为对方量身定制提案，说明能做什么以及落地需要哪些条件。</p>
-<p>要让 Intentful 继续增长，她需要给这类战略工作留出更多时间，但调研、找文件和排版演示文稿占去了太多时间。她的 <a href="https://openai.com/index/introducing-dots/">dot⁠</a> 改变了这一切。它会接手任务，甚至在 Marina 开口前就主动处理她需要做的事。</p>
-<blockquote>“有了我的 dot，我觉得自己多了一项超能力。”</blockquote>
-<p>——Intentful 首席执行官兼联合创始人 Marina Petrova</p>
-<h2>从调研 300 家网站到拿出提案，耗时从几天缩短到几小时</h2>
-<p>Marina 想向 Intentful 的一位旅游业客户提议，为当地数百家商户提供一套 Intentful 的 AI 服务。为这套服务定价前，她要先弄清哪些商户的网站可以纳入服务范围，以及 Intentful 过去为其他客户做类似项目时收过多少钱。</p>
-<p>她请自己的 dot 帮忙，还给它起了个名字叫 Aria。过去需要几天时间才能完成的工作，现在只需几小时就能从调研推进到写出一份她愿意署名的提案。Marina 先给了 Aria 一份包含 URL 的电子表格，并告诉它网站的入选标准。例如，网站得有一份可读取的站点地图，列出的页面不能超过 3,000 个。</p>
-<blockquote>“我的 dot 检查了约 300 家网站的站点地图，帮我确定哪些网站可以纳入面向当地商户的新服务，还从以前的合同里找出了价格。”</blockquote>
-<p>——Intentful 首席执行官兼联合创始人 Marina Petrova</p>
-<p>接下来，Aria 帮 Marina 调研定价。通过 <a href="https://chatgpt.com/business/">ChatGPT</a> 插件，Aria 查阅了 Intentful 的销售数据，包括 HubSpot 里以往的合作记录和沟通内容。它找出了之前合同里的报价，也梳理了 Intentful 下一年度的计划中与定价有关的信息。</p>
-<p>据此，Marina 和 Aria 建立了一套定价模型。报价档位由网页数量决定，具体价格也参考以往的客户合同。“我们一起推敲出了一套定制的定价模型，然后 Aria 把它写成一页提案，我再审阅和编辑，”Marina 说。</p>
-<p>起草提案时，Aria 知道要用 Intentful 存在 Google Drive 里的模板。Marina 也可以指定一份早先的提案作为参考，让初稿从一开始就符合 Intentful 的风格。Marina 说：“我需要交代提案要写哪些内容。至于怎么排版，我用不着花一个小时去琢磨。我的 dot 会处理。”</p>
-<p>Aria 还能发现 Marina 没想到要核对的问题。Marina 请 Aria 沿用一份旧提案中的价格时，它发现原来的续约日期和她记得的时间对不上。Aria 提醒了她，并在新稿里省略了这个日期。</p>
-<h2>及时掌握消息、任务和团队动态</h2>
-<p>Marina 用 ChatGPT 里的 Gmail 和 Slack 插件跟进对话、查找待办，了解团队在哪些事情上需要她。Aria 会查看有没有需要 Marina 关注的消息。有一次，Marina 没在线，Aria 发现了她一直在等的回复，提醒她对方提议当天上午通话。</p>
-<p>Marina 还会和 Aria 一起梳理想法、查找对话、在 CRM 中查看客户的历史记录，或在 Asana 中创建并分配任务。出行时，她经常打电话向 Aria 交代工作。</p>
-<blockquote>“长途开车时，我会给我的 dot 打电话，把待办捋一遍。我们会聊到客户提案有哪些地方要更新，我的 dot 已经知道提案的结构、格式和具体要做什么。”</blockquote>
-<p>——Intentful 首席执行官兼联合创始人 Marina Petrova</p>
-<p>Marina 喜欢她的 dot 能直接在她惯用的工具里工作。Aria 写好初稿后，Marina 可以在 Google Docs 中需要修改的具体位置留下评论。文档较长时，她会让 Aria 用建议模式修改，以便查看改了哪些内容。</p>
-<p>即使没人提醒，Aria 也会跟进共享工作中的变化。有一次，Marina 做了会议演示文稿，一位同事加了两页幻灯片。“Aria 发现多了两页，主动更新了演讲者备注，还通知了我，”Marina 说。</p>
-<p>Marina 决定 Aria 可以访问哪些信息，所有对外邮件在发出前也都由她审核。这样，她可以让工作继续推进，同时保留最终决定权。</p>
-<h2>用 dots 教别人使用 AI</h2>
-<p>Marina 准备一节介绍 agent 的 AI 入门课时，请 Aria 帮忙备课。这个过程本身就是她希望学员掌握的做法。把一项真实的任务委派给 agent，给足背景信息，对结果提出质疑，并亲自把关对外发送的内容。</p>
-<p>课后，Aria 也在继续提供支持。有一次航班落地后，Marina 看到有位学员申请访问培训文件。她向 Aria 确认时，文件已经分享出去了。另一次，为 50 位营销人员授课结束后，Aria 发现一个软件故障导致学员无法打开录像。它在链接发出前指出了这个访问问题，并提出帮忙修复。</p>
-<blockquote>“有了我的 dot，我就能专注于战略工作，专注于想法和业务增长。”</blockquote>
-<p>——Intentful 首席执行官兼联合创始人 Marina Petrova</p>
-<h2>迈入工作新时代</h2>
-<p>全球已有超过 100 万家企业通过 OpenAI 取得了实际成效。</p>
-<p><a href="https://openai.com/contact-sales/">联系销售</a></p>
-<h2>获取 OpenAI for Business 更新</h2>
-<p>产品更新、实用指南、即将举行的活动等。</p>
-<h2>继续阅读</h2>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5x1014vlOIPdjkarVkus75/32f9a1097944f5c9e33659058123e0c9/oai_steuerrecht_1.1.png?w=3840&amp;q=90&amp;fm=webp" alt="oai steuerrecht 1.1"></p>
-<p>Steuerrecht.com 使用 ChatGPT 加快法律分析</p>
-<p>2025 年 10 月 27 日</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5B8tYqcVtztQ9PNAvMLPLO/8f2fc1472cb497b2d2b8ff82c0c1eeba/Gondola-Option-A-Art-Card-1080x1080.png?w=3840&amp;q=90&amp;fm=webp" alt="Gondola 配图及头图"></p>
-<p>Gondola 团队借助 Codex 开发更多功能，营收翻倍</p>
-<p>初创企业 · 2026 年 11 月 12 日</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/3yz3B9NBTAvhKaqu5cRCwJ/53891263fccaf6007dec3de87733ac70/ted-taylor-restaurant-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="Ted Taylor 餐厅封面"></p>
-<p>加盟商借助 ChatGPT Work 将现金对账用时缩短 94%</p>
-<p>2026 年 10 月 20 日</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>OpenAI 与 Cisco 推出 Shirudo</title>
-      <link>https://openai.com/index/introducing-shirudo</link>
-      <guid isPermaLink="true">https://openai.com/index/introducing-shirudo</guid>
-      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：OpenAI and Cisco introduce Shirudo</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openai/b0689cf87ab5&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openai/b0689cf87ab5&amp;lang=en">English</a></p>
-<p>2026 年 11 月 23 日</p>
-<p>安全</p>
-<h1>OpenAI 与 Cisco 推出 Shirudo</h1>
-<p>一个开源运行时，无需等待补丁上线或重启服务，就能帮助运维人员保护运行中的 Linux 系统</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5K7gFDr3r8vgjdIcsW6RVY/aba5325ce7902e5d1499b907f8e78f0b/shirudo-partner-logos-landscape-2x.png?w=3840&amp;q=90&amp;fm=webp" alt="橙色渐变背景上的 Shirudo 标志。"></p>
-<p>OpenAI 与 Cisco 推出开源运行时 Shirudo，帮助团队在逐步部署补丁期间保护 Linux 系统。在一项<a href="https://isovalent.com/blog/post/cisco-openai-shirudo/">受控测试</a>中，由 Codex 生成的一项防护规则阻止了针对运行中 Elasticsearch 服务的 Java4Shell 漏洞利用尝试，整个过程无需重启。</p>
-<p>我们邀请业界的开发者、安全研究人员和基础设施运维人员一起完善这个项目。项目结合 OpenAI 在前沿 AI、安全和基础设施方面的研究，以及 Cisco 在基础设施和安全方面的经验，帮助保护人们每天依赖的系统。</p>
-<p>测试和部署补丁仍可能需要数天甚至数周。这段时间内保护服务并不容易，因为漏洞利用和正常请求可能依赖同一种 Linux 操作。把该操作一律拦截，可能导致服务中断。</p>
-<p>Shirudo 在日语中意为“盾”，旨在帮助安全团队处理这一取舍。团队可以先测试某条临时防护规则（shield）能否阻断使漏洞可被利用的行为，同时放行合法请求。运维人员审批后，即可在服务继续运行的同时部署这条规则。</p>
-<blockquote>“我们在为防御方提供更好的模型和工具，帮助他们更快地发现并修复漏洞。今天发现一个缺陷，往往来不及在明天给所有系统打好补丁。我们正与 Cisco 密切合作开发 Shirudo，帮助团队在编写和部署修复方案期间保护必须持续运行的系统。许多团队都依赖同样的软件，很适合以开放方式开发这些工具。这样一来，当某个团队发现了更好的系统防护方法，其他团队就可以直接借鉴。”</blockquote>
-<p>Greg Brockman，OpenAI 总裁兼联合创始人</p>
-<h2>Shirudo 的工作原理</h2>
-<p>Shirudo 使用的 eBPF 是一项 Linux 技术，允许小型程序在操作系统内部的特定位置运行。借此，Shirudo 可以观察可疑活动，并为运行中的系统实施有针对性的安全防护。</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/bScTLq9smNJq5XAlaHIQW/fab0e70b1aab8ca8dffb70a747056fd7/guardian-agent-desktop-light.png?w=3840&amp;q=90&amp;fm=webp" alt="防护 agent 通过 eBPF 观测机制查看内核与网络活动，并通过 eBPF 控制机制施加针对性防护。"></p>
-<p>防护 agent 如何通过 eBPF 观测和保护运行中的系统。</p>
-<p>OpenAI 和 Cisco 围绕四项核心能力设计 Shirudo：</p>
-<ul><li><strong>在线防护</strong>：eBPF 防护规则可以在无需重启系统的情况下阻断存在漏洞的代码路径。安全团队可在正式启用前观察拟部署规则对应用程序的影响。</li><li><strong>以机器速度开展防御</strong>：OpenAI 和 Cisco 正为 Shirudo 设计可编程的控制机制，让 agent 能调查漏洞、编写有针对性的防护规则，并验证规则对漏洞利用与真实工作负载的效果。实际部署哪些规则由安全团队决定。</li><li><strong>可信部署</strong>：防护规则加载前须经加密签名和验证。Linux eBPF 验证器按安全规则检查 eBPF 程序，内核安全机制限制未经授权的变更。</li><li><strong>硬件支持的验证</strong>：Shirudo 使用可信平台模块（TPM），为防护规则的加载与移除提供可验证记录。运维人员可以根据这些证据确认系统是否符合安全要求。</li></ul>
-<p>Linux Plumbers Conference 的 <a href="https://lpc.events/event/20/contributions/2437/">Shirudo 技术演示</a>展示了如何<a href="https://www.youtube.com/watch?v=4v2xA_NJHt0">在目标主机上应用并验证防护规则</a>。Java4Shell 漏洞也说明了在永久补丁准备期间，针对性的防护规则如何保护运行中的应用。团队用 OpenAI 的 Codex 生成了一条防护规则，为 Java 的 Base64 解码器增加输入检查，并将规则直接挂接到运行中的 Elasticsearch 进程。测试人员尝试利用漏洞时，规则拒绝了恶意输入，阻止了攻击，Elasticsearch 同时保持运行。更多细节见<a href="https://isovalent.com/blog/post/cisco-openai-shirudo/">测试说明</a>。</p>
-<h2>重新思考基础设施</h2>
-<p>Shirudo 是迈向一种既能适应新出现的威胁、又能保持可靠性的基础设施的第一步。我们希望加强大规模部署此类防护所需要的操作系统基础，包括加固内核和核心服务、限制工作负载的权限，并提升更新和恢复的安全性。</p>
-<p>我们的长期目标是让防御方和 AI agent 能迅速识别受影响的系统、验证防护措施，并部署可阻止漏洞利用且不干扰工作负载的 eBPF 防护规则。应用应当只持有运行所需的权限，由自动生成并维护的策略约束。</p>
-<p>我们将把前沿 AI 与安全和基础设施研究结合起来，发现漏洞并用贴近实际的攻击场景检验防御措施。我们的目标是让运维人员更容易发现并遏制入侵，防止攻击者在不同系统之间横向移动，并将服务恢复到经验证的已知良好状态。即使个别系统失陷，硬件支持的证明机制和独立的网络控制也能提供额外保障。</p>
-<h2>公开开发</h2>
-<p>OpenAI 与 Cisco 正在开源 <a href="https://github.com/shirudo-dev/shirudo">Shirudo</a>，让开发者、安全研究人员和基础设施运维人员可以审查代码、测试防护措施并参与开发。Shirudo 使用 BSD 2-Clause 许可证，其 BPF 程序采用 BSD 与 GPL 双重许可。</p>
-<p>我们的目标是在披露漏洞的同时提供经过测试的防护规则，让运维人员在准备永久补丁期间能够评估和部署临时防护。</p>
-<ul><li><strong>试用 Shirudo</strong>：按<a href="https://docs.shirudo.dev/start/quickstart.html">虚拟机快速入门指南</a>签名、加载和验证一条测试规则。</li><li><strong>动手体验</strong>：通过 <a href="https://labs.isovalent.com/#/lab/shirudo-getting-started">Isovalent 的自助实验</a>了解 Shirudo。</li><li><strong>深入了解技术</strong>：报名参加 <a href="https://isovalent.site/4t8Pjxc">12 月 15 日的线上研讨会</a>。</li></ul>
-<p>我们正与开发、运行和保护 Linux 系统的人一起公开开发 Shirudo。欢迎大家为运行时、新的防护规则以及 Linux 和 eBPF 的改进作出贡献。如果你想参与，欢迎查看 <a href="https://github.com/shirudo-dev/shirudo">GitHub 上的代码</a>，阅读<a href="https://docs.shirudo.dev/index.html">文档</a>，并<a href="https://docs.shirudo.dev/contribute/support.html">向我们反馈你的发现</a>。</p>
-<h2>作者</h2>]]></content:encoded>
     </item>
   </channel>
 </rss>

@@ -7,7 +7,19 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-siliconflow.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 11 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>【接口服务调整】生图 API 下线 guidance_scale、cfg 与 image、image2、image3 参…</title>
+      <link>https://docs.siliconflow.cn/docs/release-notes/overview#%E6%8E%A5%E5%8F%A3%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4%E7%94%9F%E5%9B%BE-api-%E4%B8%8B%E7%BA%BF-guidance_scalecfg-%E4%B8%8E-imageimage2image3-%E5%8F%82%E6%95%B0</link>
+      <guid isPermaLink="true">https://docs.siliconflow.cn/docs/release-notes/overview#%E6%8E%A5%E5%8F%A3%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4%E7%94%9F%E5%9B%BE-api-%E4%B8%8B%E7%BA%BF-guidance_scalecfg-%E4%B8%8E-imageimage2image3-%E5%8F%82%E6%95%B0</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <description>完整标题：【接口服务调整】生图 API 下线 guidance_scale、cfg 与 image、image2、image3 参数</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=siliconflow/8233421c9992&amp;lang=zh">中文</a></p>
+<h3><a href="https://docs.siliconflow.cn/docs/release-notes/overview#接口服务调整生图-api-下线-guidance_scalecfg-与-imageimage2image3-参数">【接口服务调整】生图 API 下线 guidance_scale、cfg 与 image、image2、image3 参数</a></h3>
+<p>自 <strong>2026-12-18</strong> 起，<code>/v1/images/generations</code> 生图 API 进行以下调整：</p>
+<ul><li><strong><code>guidance_scale</code>、<code>cfg</code> 参数下线</strong>：继续传入不会报错，但仅对此前支持该参数的老模型仍然生效；今后上线的模型不再生效，且这两个参数可能在后续更新中不再继续生效。</li><li><strong><code>image</code>、<code>image2</code>、<code>image3</code> 参数下线，改为通过 <code>images</code> 传参</strong>：请使用 <code>images</code> 对象数组代替，每个数组元素仅包含 <code>url</code> 属性，支持传入图片 URL 或 base64 编码字符串（取值合法性与原 <code>image</code>、<code>image2</code>、<code>image3</code> 参数一致）。</li></ul>
+<p>若您正在使用生图 API，请及时确认上述变更对业务的影响并调整相关调用。参数说明参见<a href="https://docs.siliconflow.cn/docs/api/images-generations-post">生图 API 文档</a>。</p>]]></content:encoded>
+    </item>
     <item>
       <title>【模型服务调整】XingChenGSR-V1.0 模型将下线</title>
       <link>https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4xingchengsr-v10-%E6%A8%A1%E5%9E%8B%E5%B0%86%E4%B8%8B%E7%BA%BF</link>
@@ -544,16 +556,6 @@
 <p>为持续提升用户体验，现调整 Rate Limits 策略如下：</p>
 <p>去掉 deepseek-ai/DeepSeek-R1、deepseek-ai/DeepSeek-V3 的 RPH 和 RPD 限流</p>
 <p>随着流量和负载变化，策略可能会不定时调整，硅基流动保留解释权。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>【模型服务调整】Marco-o1、FLUX.1 等多款模型停止服务</title>
-      <link>https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4marco-o1flux1-%E7%AD%89%E5%A4%9A%E6%AC%BE%E6%A8%A1%E5%9E%8B%E5%81%9C%E6%AD%A2%E6%9C%8D%E5%8A%A1</link>
-      <guid isPermaLink="true">https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4marco-o1flux1-%E7%AD%89%E5%A4%9A%E6%AC%BE%E6%A8%A1%E5%9E%8B%E5%81%9C%E6%AD%A2%E6%9C%8D%E5%8A%A1</guid>
-      <pubDate>Thu, 27 Feb 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=siliconflow/10520a5fbbb4&amp;lang=zh">中文</a></p>
-<h3><a href="https://docs.siliconflow.cn/docs/release-notes/overview#模型服务调整marco-o1flux1-等多款模型停止服务">【模型服务调整】Marco-o1、FLUX.1 等多款模型停止服务</a></h3>
-<p><strong>1. 模型下线通知</strong> 为了进一步优化资源配置，提供更先进、优质、合规的技术服务，平台将于 2025 年 3 月 6 日 对部分模型进行下线处理。 具体涉及的模型列表如下：</p>
-<ul><li>对话模型  AIDC-AI/Marco-o1 meta-llama/Meta-Llama-3.1-8B-Instruct Pro/meta-llama/Meta-Llama-3.1-8B-Instruct meta-llama/Meta-Llama-3.1-70B-Instruct meta-llama/Meta-Llama-3.1-405B-Instruct meta-llama/Llama-3.3-70B-Instruct</li><li>生图模型  black-forest-labs/FLUX.1-schnell Pro/black-forest-labs/FLUX.1-schnell black-forest-labs/FLUX.1-dev black-forest-labs/FLUX.1-pro stabilityai/stable-diffusion-xl-base-1.0 stabilityai/stable-diffusion-3-5-large stabilityai/stable-diffusion-3-5-large-turbo stabilityai/stable-diffusion-2-1 deepseek-ai/Janus-Pro-7B</li><li>语音模型  fishaudio/fish-speech-1.5 FunAudioLLM/SenseVoiceSmall fishaudio/fish-speech-1.4 RVC-Boss/GPT-SoVITS</li><li>视频模型  Lightricks/LTX-Video genmo/mochi-1-preview</li></ul>]]></content:encoded>
     </item>
   </channel>
 </rss>

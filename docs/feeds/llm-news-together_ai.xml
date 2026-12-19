@@ -7,7 +7,73 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-together_ai.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Wed, 16 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>多集群是起点，而不是终点</title>
+      <link>https://www.together.ai/blog/multi-cluster-fine-tuning</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/multi-cluster-fine-tuning</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Multi-cluster is where you start, not where you end up</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/2a5db315a1e1&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/2a5db315a1e1&amp;lang=en">English</a></p>
+<p>Model Shaping</p>
+<p>发布于 12/18/2026</p>
+<h1>多集群是起点，而非终点</h1>
+<p>即使你拥有一千块 GPU，也仍可能无法运行一个需要十六个节点的作业。</p>
+<ul><li>作者：Gleb Vazhenin、Arseniy Belorukov、Gleb Khaykin</li><li>本文链接：<a href="https://www.together.ai/post-training">Together AI 上的后训练</a><a href="https://www.together.ai/gpu-clusters">Together GPU Clusters</a></li></ul>
+<p>摘要</p>
+<ul><li><strong>起点：</strong> 多节点训练依赖同一数据中心内的 InfiniBand，因此，基于这类硬件构建的服务从一开始就是多集群的。</li><li><strong>数据平面：</strong> 将集群接入微调服务只需在注册表中添加一条记录并同步；每个组件都会在选择接入的集群上自行安装。</li><li><strong>布局：</strong> 每个工作负载都有自己的集群，由 Together GPU Clusters 按需创建，并可在运行期间调整规模。</li><li><strong>扩缩容：</strong> 队列中尚未调度的作业决定要接入多少块 GPU；工作完成后，容量便会释放归还。</li></ul>
+<p>在数据中心内部，节点通过 InfiniBand 互连，我们的多节点训练依赖的正是它。数据中心之间则没有这样的链路。一个需要十六个节点全速互通的作业，必须在同一栋楼里找到这十六个节点，不能从附近另一处借来四个。</p>
+<p>容量是真实存在的，而且非常充足。但它们并不能互换。容量分布在不同数据中心的多个集群中，通常还由不同的供应商提供；每个作业都只能在其中一个集群内运行。</p>
+<p>人们往往很晚才意识到由此带来的后果。任何构建在这类硬件之上的面向用户服务——<a href="https://www.together.ai/post-training">微调</a>、定制训练、推理 API——不管是否愿意，都必然是多集群的。不存在一种配置能让它只在单个集群中运行，也不存在某种增长规模能改变这一事实。</p>
+<p>问题的另一面是，GPU 是整栋楼里最贵的东西。你占着却不用的节点不只是闲置而已。它本可以运行其他团队的工作负载，也可以作为 spot 容量出售。目标不是“拥有足够多的 GPU”，而是“占用正在使用的资源，并尽快归还其余资源，让别人也能用上”。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6b1b3ee6a2970702286c761a_ft-elastic-fleet-1200x675.gif" alt="微调需求激增时扩展容量的动画示意图：作业填满专用 GPU 集群，Together GPU Clusters 在其他区域待命的数据平面接入 GPU，积压作业逐渐清空，工作完成后容量随之归还。"></p>
+<p>作业不断涌入，专用集群被填满，GPU 在队列所在的位置接入，积压作业由此得到处理，工作完成后容量便会归还。</p>
+<h2>可随处部署的数据平面</h2>
+<p>如果一项服务必须跨集群运行，那么运行在集群上的部分就必须具备可移植性。对我们来说，这部分就是微调数据平面：Flyte 数据平面、用于 gang 调度的 Volcano、Kubeflow 训练 operator、pod 模板、用于报告集群可用资源的 agent、模型缓存 reconciler、清理守护进程。控制平面——API、作业处理器、Flyte 管理端、数据库、对象存储——则完全部署在其他位置，并与它们通信。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6b0f1362992e62b2ec1eb0d2_ft-dataplane-1200x675.gif" alt="微调作业如何到达 GPU 的动画示意图：作业进入微调 API，控制平面将其传递给 GPU Kubernetes 集群中的数据平面，Volcano 负责调度，训练 operator 在 GPU 节点上启动作业。"></p>
+<p>一个数据平面。下方方框里的所有组件都必须完成安装、注册并处于就绪状态，之后才能运行第一个作业。</p>
+<p>第一个集群是我们手动配置的。只有一个集群时这样做没问题；到了两个就不行了，因为第二个集群的形态总会和第一个有所不同，而这些差异最终只存在某个人的脑子里，而不是某个文件中。</p>
+<p>于是，接入集群变成了在注册表中添加一条记录：</p>
+<pre><code>- name: &lt;cluster-name&gt;
+  clusterType: gpu
+  infraType: ic
+  storageClass: wekafs
+  components:
+    flyte-data-plane: true
+    training-operator: true
+    volcano: true
+    hf-model-cache-reconciler: true
+  additionalLabels:
+    fine-tuning: &quot;true&quot;
+    gpu-type: h100</code></pre>
+<p>这会生成一个 ArgoCD 集群 secret，其中为每个启用的组件都附加了一个标签。每个组件都有自己的 ApplicationSet，会在选择接入的集群上自行安装。目前约有 30 个集群通过这种方式接入。启用一个集群只需切换一个布尔值；关闭时则会移除相应应用，而不是留下孤儿资源。</p>
+<p>工作负载 chart 会分层叠加配置值，因此集群只需声明实际存在差异的部分：</p>
+<pre><code>values.yaml                 # chart defaults
++ values-prod.yaml          # environment
++ values-&lt;cluster&gt;.yaml     # only the deltas</code></pre>
+<p>这些差异主要是 pod 模板配置——CPU、内存、GPU 和 RDMA 请求会根据节点拓扑设置——以及节点亲和性。</p>
+<p>最重要的是信息流动的方向。每个集群都运行一个 agent 来报告自身资源，控制平面中没人需要手动维护集群列表。注册表是声明集群的唯一位置，控制平面中的集群配置则由它生成。添加集群只需在注册表中增加一条记录并同步，无需修改代码，也无需发布服务新版本。如果做不到这一点，每新增一个集群就意味着要修改配置并发布我们运行中最繁忙的服务；实际结果就是，集群数量会在这件事变得麻烦时悄然停止增长。</p>
+<h2>两种扩展方式</h2>
+<p>一旦部署数据平面的成本足够低，扩展就有两种方式。</p>
+<p>第一种是在同一个集群中运行更多工作负载——让微调、RL 和推理作为租户，共用一个大型集群。硬件利用率会更高，但代价是你得永远管理相互干扰的问题。各租户共享网络架构、文件系统和调度器队列。不同团队可能会构建并运行这些服务，因此配额问题随之而来，如何处理闲置容量的问题也一样。这样做可行，但共享集群总会给租户之间带来摩擦。</p>
+<p>第二种是让每个工作负载都拥有自己的集群，并在同一数据中心内运行多个集群。这样一来，干扰不再是需要管理的问题，而是根本不可能发生的问题。每个集群也可以根据自身任务来配置——GPU 类型、互连、存储、区域——而不必在三个需求各异的工作负载之间折中。</p>
+<p>第二种方式的代价是集群数量会大幅增加，而且每个集群都需要安装、注册、监控和升级整套组件。只有在部署数据平面的成本几乎为零时，这才负担得起，而这正是上一节所讲的内容。这两种选择是相互关联的：只有当创建集群的成本足够低时，才适合为每个工作负载配备独立集群。</p>
+<p>这还需要大多数基础设施都不具备的机制——按需创建集群、跨区域创建集群，并在集群运行期间调整其规模。这正是 <a href="https://www.together.ai/gpu-clusters">Together GPU Clusters</a> 为我们提供的能力。每个团队都能拥有自己的集群，而不是在别人的集群中排队。</p>
+<h2>然后，GPU 成了唯一会移动的部分</h2>
+<p>集群是有状态的，因此能够调整集群规模的重要性远超表面看起来的程度。拆除集群来归还 GPU，也会丢掉 operator、缓存的权重、容器层、注册信息和存储配置——也就是上图中的所有内容。调整规模则能让这些东西保持就绪，GPU 成为唯一会接入和退出的部分。</p>
+<p>扩缩容的信号来自队列，而非利用率。GPU 正在忙碌，并不能说明你是否需要更多 GPU；无法调度的作业则会准确告诉你缺少多少节点。因此，需求以尚未调度的工作量来衡量，而默认的闲置冗余容量为零。</p>
+<h2>对照运行数小时的作业，队列等待十分钟</h2>
+<p>上方动画将大约十分钟的实际过程压缩呈现。作业到达时没有可运行的节点；队列深度成为需求指标；向供应商请求节点，节点随后加入集群；镜像和权重缓存确认节点可用；调度器再将作业分配到节点上。</p>
+<p>对微调来说，这几乎不算什么。一次典型运行会持续四小时到几天，因此资源配置所花的时间最多只占总运行时间的百分之几——而且只需支付一次，而不是每个作业都要支付一次，因为排在第一个作业后面的所有作业，都能运行在已经就绪的节点上。</p>
+<p>这一点也无法推广到其他场景。它之所以可行，是因为作业运行时间长，而且没人会实时等待某个特定作业的结果。对于在线服务流量来说，十分钟的冷启动无法接受，因此必须保持一定容量处于就绪状态。工作负载能否缩容至零，首先取决于工作负载本身，其次才取决于基础设施。</p>
+<h2>结论</h2>
+<p>这里几乎没有任何内容涉及训练代码。硬件的形态——数据中心内部高速互连，数据中心之间则没有互连——决定了多集群是起始条件，而不是之后才会达到的阶段。既然如此，有效的做法就是让数据平面可以通过一条配置记录部署到集群上，因为只有这样，给每个工作负载配置自己的集群，而不是让它共享别人的集群，才负担得起。之后的一切都是资源记录工作：弄清楚有哪些容量、哪些已经被占用，以及节点需要多长时间才能真正投入使用。</p>
+<p>Together GPU Clusters</p>
+<p>为每个工作负载配置独立的 GPU 集群</p>
+<p>按需跨区域创建集群，并在集群运行期间调整其规模。</p>
+<p>探索 GPU Clusters</p>
+<h2>相关文章</h2>]]></content:encoded>
+    </item>
     <item>
       <title>多教师策略内蒸馏（MOPD）</title>
       <link>https://www.together.ai/blog/multi-teacher-on-policy-distillation</link>
@@ -4522,75 +4588,6 @@ together beta endpoints get $ENDPOINT_ID
 <h2>后续步骤</h2>
 <p>加入等候队列，在 M3 开放权重于 Together AI 可用时获得通知：https://www.together.ai/models/minimax-m3</p>
 <p>查看 MiniMax 模型设计师与 Together 推理团队的深度解读：https://x.com/togethercompute/status/2061613292028612654</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Together AI 如何打造全球最快的语音转文字栈</title>
-      <link>https://www.together.ai/blog/how-together-ai-built-the-worlds-fastest-speech-to-text-stack</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/how-together-ai-built-the-worlds-fastest-speech-to-text-stack</guid>
-      <pubDate>Fri, 29 May 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：How Together AI built the world’s fastest speech-to-text stack</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/30bf527d0022&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/30bf527d0022&amp;lang=en">English</a></p>
-<p>NVIDIA TensorRT 多 profile 引擎、条件化 NVIDIA CUDA graph、事件化 I/O、共享内存，以及支撑 Together ASR 延迟结果的 Python GC 修复。</p>
-<p>Artificial Analysis 报告的 speed factor（每秒转录的输入音频秒数）——越高越好</p>
-<h2><strong>模态很重要</strong></h2>
-<p>一个 100 万 token 的文本 prompt 能装下整个《哈利·波特》系列，体积也只有约 5 MB。这个规模听起来巨大，但输入本身是紧凑的。文本到达时几乎可以直接用于推理：tokenize、组批、送进模型。</p>
-<p>音频改变了问题的形状。同样内容的有声书有 5 到 10 GB，比文本大约三个数量级。在它抵达 GPU 之前，服务器要先解容器格式、重采样、滤噪、跑 VAD、切分语音、计算音频特征。</p>
-<p>模型侧也反转了。如今的 LLM 有数千亿乃至上万亿参数，服务的工作自然集中在 GPU 内部：量化、KV 缓存、attention kernel、批处理和并行。语音转文字模型小得多，通常在数亿到低位数十亿参数之间，因此周围的数据通路重要得多。</p>
-<p>这让 ASR 服务成为一个全路径的系统问题，横跨 GPU 执行、CPU 预处理、内存搬运、传输、连接调度和运行时行为。同一套栈还要服务两种不同的形态：最看重吞吐的离线转录，以及由延迟和抖动主导的流式转录。</p>
-<p>Together 的 ASR 栈服务 Artificial Analysis 榜单上延迟最低的两个语音转文字模型：NVIDIA 的 Parakeet-TDT 0.6B v3 和 OpenAI 的 Whisper Large v3。其中更快的那个，NVIDIA Parakeet-TDT 0.6B v3，能在 10 秒内转录约 20 小时语音——大致相当于《哈利·波特》电影全系列总时长。</p>
-<p>本文其余部分拆解这一结果背后的生产改动：面向真实音频形状的 TensorRT profile、GPU 侧的解码器控制流、更少拷贝的 CPU 路径、事件化流式 I/O，以及运行时 GC 控制。</p>
-<h2><strong>为真实音频形状编译编码器</strong></h2>
-<p>Parakeet 是 encoder-decoder 架构，约 95% 的权重在编码器里。编码器接收变长语音段、产生声学帧给解码器，这使它成为第一个要优化的地方。</p>
-<p>音频输入长度跨度极大：从 200ms 的流式包到 30 秒不间断语音。为一种输入形状调优的 kernel 计划在另一种形状上可能慢得多，所以引擎在编译时就需要知道它将看到的形状分布。</p>
-<p>在 TensorRT 之前，我们已经用 <code>torch.compile</code> 加 CUDA graph 走优化过的 PyTorch 路径，并按同样的形状 profile 调优过。这给了我们一个强基线：不离开 PyTorch 栈的形状感知执行。</p>
-<p>TensorRT 为生产提供了一条更快的编码器路径。它提前构建优化的执行计划：尽可能融合 kernel、调优内存布局，并针对我们预期服务的形状范围对 kernel 变体做基准测试。</p>
-<p>重要的细节是 profile 调优。只按最大输入形状调优的单一引擎，会迫使较短音频段走填充（padded）路径——对Streaming chunk 和短句尤其昂贵。一个多 profile 的 TensorRT 引擎让我们能在内存里只保留一份编码器权重的同时，按请求选择正确的优化 profile。</p>
-<p>内存节省有限，大约从 6 GB 到 5 GB。更大的收益是避免坏的形状匹配，以及从优化的 PyTorch 迁到按 profile 调优的 TensorRT。在小输入区间，profile 感知的 TensorRT 可以比把请求塞进大填充 profile 快若干倍。</p>
-<p>编码器优化完成后，解码器循环成为下一个瓶颈。</p>
-<h2><strong>把 CPU 从解码器循环中移除</strong></h2>
-<p>Parakeet 的解码器遍历编码器的声学帧，为每个帧发出一个 token 或一个 <code>BLANK</code>（不推进转录的帧）。代码本质上是：</p>
-<p><code>state = init()</code></p>
-<p><code>for frame in encoder_output:</code></p>
-<p><code> token = predict(frame, state)</code></p>
-<p><code> if token != BLANK:</code></p>
-<p><code> emit(token)</code></p>
-<p><code> state = update(state, token)</code></p>
-<p>profiling 时我们发现 <code>predict</code> 和 <code>update</code> 都很快，每次迭代的 GPU 工作以微秒计。</p>
-<p>昂贵的是这个分支：</p>
-<p><code>if token != BLANK:</code></p>
-<p>这个分支要求 CPU 从 GPU 内存把 token 读回来决定走哪条路。这个主机同步使解码循环无法被捕获为单个 CUDA graph，并迫使每次迭代都在 Python 里往返。GPU 做几微秒的工作、等 CPU、启动下一个 kernel，每个请求重复几千次这种模式。</p>
-<p>条件 CUDA graph 节点把这个分支搬到了 GPU 上。一个小的设备侧 kernel 评估条件，并告诉 CUDA 运行时是否进入&quot;发出 token 并更新状态&quot;的子图。分支在 GPU 内部解决，于是整个解码循环——计数器、条件、发出、状态更新——可以被捕获为单个 CUDA graph 并一次启动。</p>
-<p>CPU 退出了解码器的内层循环，结果是解码器快 2 到 3 倍。</p>
-<h2><strong>停止拷贝音频字节</strong></h2>
-<p>编码器和解码器跑顺之后，剩下的延迟来自模型周边的 CPU 路径。这正是我们审计过的大多数 ASR 代码的延迟预算所在：多余的拷贝、热路径上不必要的进程跳转、以及本应提高并行度的单线程函数。</p>
-<p>第一个杠杆是消除不必要的进程边界。</p>
-<p>音频预处理——无论文件解码、重采样、语音活动检测（VAD）、特征提取还是分块处理——大多是 I/O 或会释放 Python 全局解释器锁（GIL）的原生 C/C++ 工作。典型的微服务架构把预处理拆到三四个独立进程里，为工作负载并不需要的隔离付费。把其中大部分工作折叠进更少的进程，能消除在大文件上可能耗掉数百毫秒的内存拷贝和序列化/反序列化环节。</p>
-<p>当真需要进程间通信时，ZeroMQ 之类的常见选项也带来可观开销。在我们的负载中，一个基于持久 Unix domain socket、直接传原始音频字节的简单自定义协议在高并发下表现最好，因为它的帧封装最小、且避免反复建连。</p>
-<p>对大文件，socket 仍有两次拷贝：发送方用户态到内核缓冲，然后内核缓冲到接收方用户态。为避开这条路径，我们使用共享内存。共享内存让两个进程映射同一块物理区域，生产者写入的数据无需内核往返就对消费者可见。这给了我们一条零拷贝的数据通路。</p>
-<p>复杂性成本是真实的，所以只在数据量值得时才动用共享内存。</p>
-<h2><strong>对流式使用事件化 I/O</strong></h2>
-<p>流式 ASR 增加另一个问题：连接生命周期。</p>
-<p>我们的第一个流式实现用&quot;每连接一个线程&quot;。当数百条流同时发送 chunk，数百个线程一起被唤醒，GIL 争用爆炸，尾延迟飙升。</p>
-<p>我们改为一个线程阻塞在 <code>epoll</code> 上。</p>
-<p><code>epoll</code> 让一个线程注册数千条连接，用一次系统调用问内核：&quot;其中任何一条有数据时叫醒我&quot;。消息到达时，内核返回整个就绪集合，该线程处理活跃 socket 后再回去睡眠。</p>
-<p>同样的负载，调度器压力小得多。对流式 ASR，这种可预测性很重要，因为被延迟的部分转录会让语音系统&quot;感觉慢&quot;——即使平均延迟看起来正常。</p>
-<h2><strong>冻结启动状态，消除 GC 尾延迟</strong></h2>
-<p>我们差点漏掉这一项。</p>
-<p>流式工作负载承压时，p50 和 p90 延迟健康，但 p95 会周期性飙升约 200 ms。日志显示队列深度很小、GPU 时间正常，但平时 5 ms 内完成的 CPU 函数突然要跑 100 ms 以上。</p>
-<p>后台有什么东西在从请求循环偷时间。</p>
-<p>Profiling 指向 Python 的垃圾回收器（GC）。Python 大多数内存管理用引用计数，另有一个检测循环引用的收集器捕捉引用环。该收集器分代运行：最老的一代存放长生命周期对象，full collection 会遍历庞大的对象图。</p>
-<p>我们在启动时预分配了一大片缓冲池、模型状态和查找表，专门为了避免稳态下的分配延迟。那些长生命周期对象落进了最老的一代，于是 full GC pass 要遍历数十万个引用。那就是那 200 ms 的停顿。</p>
-<p>修复是启动预分配之后的一行：</p>
-<p><code>gc.freeze()</code></p>
-<p><code>gc.freeze()</code> 告诉 Python 把预分配状态排除在后续 GC 扫描之外，正常请求作用域的对象照常被回收，而巨大的初始状态不再被动。</p>
-<p>p95 飙升消失了，p50 也改善了，因为系统能维持更平滑的流量形态。</p>
-<p>教训是：在模型之外继续 profiling。GPU 时间、队列深度、模型执行一切看起来正常；延迟飙升住在 Python 运行时里。</p>
-<h2><strong>语音延迟是端到端的系统问题</strong></h2>
-<p>语音 agent 通常以级联方式运行：ASR 产出转录，LLM 生成响应，TTS 产出音频。ASR 是这条路径的第一级，它的延迟和抖动设定了用户可见响应时间的最早下界。</p>
-<p>上述优化各自针对这条路径的不同部分。TensorRT 多 profile 引擎为真实音频形状调优编码器执行；条件 CUDA graph 把 CPU 往返从解码器循环中移除；持久 Unix domain socket、共享内存和 <code>epoll</code> 削减 CPU 路径开销；<code>gc.freeze()</code> 消除一个运行时层面的 p95 失败模式。</p>
-<p>同样的约束适用于栈的其余部分：每一级都必须在模型执行、预处理、传输、调度和运行时行为上同时控制中位延迟和尾延迟。</p>
-<p><a href="https://www.together.ai/models/parakeet-tdt-0-6b-v3">NVIDIA Parakeet-TDT 0.6B v3</a> 和 <a href="https://www.together.ai/models/openai-whisper-large-v3">OpenAI Whisper Large v3</a> 已在 Together 上架。如果你在扩展生产语音 AI，联系我们。</p>
-<p><em>Parakeet v3 是 v2 的继任者。v2 是一个仅英文模型，曾在 Hugging Face Open ASR Leaderboard 上创下单语言吞吐纪录。v3 大幅扩展了这一基础：语言支持从英语扩展到 25 种欧洲语言，新增无需语言提示的自动语言检测，并在 170 万小时音频数据上训练——包括 NVIDIA 的 Granary 多语言语料库。</em></p>]]></content:encoded>
     </item>
   </channel>
 </rss>

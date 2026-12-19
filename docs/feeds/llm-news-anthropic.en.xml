@@ -9,6 +9,455 @@
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-anthropic.en.xml" rel="self" type="application/rss+xml"/>
     <lastBuildDate>Thu, 17 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
+      <title>Offer zero data retention with Enterprise Frontier Safeguard…</title>
+      <link>https://claude.com/resources/articles/offer-zero-data-retention-with-enterprise-frontier-safeguards</link>
+      <guid isPermaLink="true">https://claude.com/resources/articles/offer-zero-data-retention-with-enterprise-frontier-safeguards?li=1</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Full title: Offer zero data retention with Enterprise Frontier Safeguards to your eligible customers</description>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/9cf483906378&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/9cf483906378&amp;lang=en">English</a></p>
+<p>Companies building products on Claude can now offer their eligible customers zero data retention (ZDR) with <a href="https://claude.com/resources/articles/zero-data-retention-with-enterprise-frontier-safeguards">Enterprise Frontier Safeguards (EFS)</a>, available today in public beta. Your customers can get access to our most capable models, like Claude Fable 5.2, in your products <em>with ZDR</em> and automated safety monitoring to help detect sophisticated misuse.</p>
+<p>We've been developing EFS with over 100 customers, including a quarter of the Fortune 100. Previously, EFS ZDR only covered a company's internal use of Claude. Customers like Blitzy, Grok Build, and Harvey have been working to bring it to <em>their</em> customers in private beta. Now you can offer it to your customers in the products you build on the Claude Platform, whether that's a coding agent, an analytics tool, a contract review tool for legal teams, or a research tool for financial teams.</p>
+<p><img src="https://assets.claude.com/715620b4156dace31bb24630fbdb2a759066684b.svg" alt="Blitzy"></p>
+<blockquote>“For our banking customers, zero data retention isn’t optional. With Enterprise Frontier Safeguards, we see a path to safely bringing eligible customers Claude’s most capable models while maintaining their requirements.”</blockquote>
+<p>Sid Pardeshi, CTO</p>
+<p><img src="https://assets.claude.com/9447073367b83132335cb2c191c36bef275f48e6.svg" alt="Harvey"></p>
+<blockquote>“Client confidentiality and security are fundamental to legal work, and we take that responsibility as seriously as the teams we serve. Enterprise Frontier Safeguards lets us offer customers access to frontier models with strong safety controls and zero data retention.”</blockquote>
+<p>John LaBarre, Chief Legal Officer</p>
+<p><img src="https://assets.claude.com/66a80d1b3afbd910e5065510a5acc304645ac015.svg" alt="Rogo"></p>
+<blockquote>“Financial institutions need access to the most capable AI models and confidence that those capabilities can be deployed safely. We’re excited to work with Anthropic on Enterprise Frontier Safeguards to bring more frontier AI capabilities to our clients.”</blockquote>
+<p>Strib Walker, Head of Product</p>
+<h2>Offer ZDR to your customers</h2>
+<p>To offer legacy ZDR safely, we've historically relied on <a href="https://www.anthropic.com/research/next-generation-constitutional-classifiers">classifiers</a> that screen individual requests for misuse. But sophisticated attacks generally span multiple queries, so any single request might look harmless on its own. To catch attacks like these, we use an additional defensive layer called automated safety monitoring. This layer looks for patterns of misuse across many requests. Through EFS, Anthropic can provide automated safety monitoring without storing any customer data. Instead, automated safety monitoring analyzes data stored entirely on infrastructure controlled by your customers or your company.</p>
+<p><img src="https://assets.claude.com/c818e81a98fa6aa6e9405557321b81b18106fe7a.png" alt="Comparison of legacy ZDR and EFS ZDR. Both use Claude alignment and real-time classifiers; only EFS ZDR adds automated safety monitoring, which detects an attack split across requests and creates a case for review."></p>
+<p>Automated safety monitoring can help businesses detect intentional misuse that could lead to serious harm (like offensive cyber operations). It can also help detect agents that take actions beyond a user's intentions.</p>
+<p>With EFS, your customer or your company brings the storage for inputs and outputs, and neither Anthropic nor your cloud provider keeps a copy once it's delivered there. This provides the following guarantees:</p>
+<ul><li><strong>Zero data retention.</strong> Neither Anthropic nor your cloud provider retains your customers' data. The storage owner (your customer or your company) configures access policies and audit logging, and encrypts safety data with its own keys.</li><li><strong>No human review by Anthropic or your cloud provider.</strong> Only automated safety monitoring and the storage owner access stored inputs and outputs.</li><li><strong>We never train on your data.</strong> Inputs and outputs are used only for automated safety monitoring, never for model or classifier training.</li></ul>
+<p>To offer EFS ZDR, both your company and your customers need to be eligible. See the <a href="https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility">documentation</a> for details on eligibility.</p>
+<p>If you or your customers aren't eligible yet, you can <a href="https://claude.com/form/enterprise-frontier-safeguards">register interest</a> or talk to your account team. In the meantime, those customers can use Claude's most capable models in your product under the default <a href="https://support.claude.com/en/articles/15425996-data-retention-practices-for-covered-models">data retention policy</a>.</p>
+<h2>How it works</h2>
+<p>With EFS ZDR, you control who manages the storage and assign each customer a User Profile. Automated safety monitoring then looks for misuse and flags potential risks as Safety Cases for the storage owner to review.</p>
+<h3>Choose who manages the storage and the reviews</h3>
+<p>You have two options for who manages the storage and responds to Safety Cases:</p>
+<ul><li><strong>Your customer manages.</strong> Your customer stores safety data in its own cloud account, and its team reviews cases. This takes more setup and gives the customer more control. Your team can only see the Safety Cases, which don't include your customer's inputs and outputs. With this option, your customer has EFS ZDR.</li><li><strong>You manage.</strong> Your team stores safety data and reviews cases on your customers' behalf, which means less setup for each customer. Your team can access the flagged inputs and outputs. With this option, your company has EFS ZDR.</li></ul>
+<p>With either option, the storage owner can use Amazon S3 or Google Cloud Storage in its own account, billed by its cloud provider as usual for storage, reads, writes, key operations, and any network transfer.</p>
+<p><img src="https://assets.claude.com/f73b52d015e6602e04eaf6bf2eb4093c0f68db2a.png" alt="EFS ZDR architecture for products built on Claude. Automated safety systems write safety data to storage in your customer's or your own cloud account and read it for monitoring. The storage owner reviews Safety Cases. Anthropic receives safety correspondence and monitoring metadata, never inputs, outputs, or excerpts."></p>
+<h3>Assign each customer a User Profile</h3>
+<p>A <a href="https://platform.claude.com/docs/en/manage-claude/user-profiles">User Profile</a> is an ID for each customer that you send with every request you make on their behalf, so we can tell your customers' traffic apart. It doesn't need to include the customer's name, and you don't need to send us one. You mark which customers are eligible, then route their requests to an EFS workspace. If we ever need to act on misuse under our Usage Policy, User Profiles let us restrict a single customer instead of your whole organization. You don't need User Profiles for your company's internal use of Claude.</p>
+<h3>Review Safety Cases</h3>
+<p>When automated safety monitoring finds a risk, it creates a Safety Case for your customer or your team to review, depending on your implementation. Customers who manage the storage can access cases from their cloud storage. You can read them through an API (where supported) or, if you manage the storage, from your cloud storage. Safety Cases can also be integrated with security information and event management systems. Only the team that manages the storage can access flagged inputs and outputs. No one at Anthropic or the cloud provider sees inputs and outputs.</p>
+<h2>Get started</h2>
+<p>You can offer EFS ZDR to your eligible customers in public beta on the native Claude Platform, Claude Platform on AWS, Amazon Bedrock, and Claude on Google Cloud. Support for Microsoft Foundry is coming soon.</p>
+<p>Companies eligible to offer EFS ZDR will be notified with instructions on how to get started. Read the <a href="https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms">developer docs</a> to learn how to set up EFS and the <a href="https://trust.anthropic.com/resources?s=a7lwkeieqk3ggz29k954j&amp;name=enterprise-frontier-safeguards:-technical-overview">security whitepaper</a> for how the architecture works. You can also deploy EFS through <a href="https://partnerhub.claude.com/directory/">consulting partners</a> like Accenture, KPMG, and PwC.</p>
+<p>Article</p>
+<p>Dec 17, 2026</p>
+<h3>Talk instead of type with Claude in more apps and languages</h3>
+<p>Dictate in almost any app on your computer, have Claude help you write, and translate conversations out loud.</p>
+<p>Claude apps</p>
+<p>Article</p>
+<p>Dec 16, 2026</p>
+<h3>Let users sign up and connect to your plugin with their Claude account</h3>
+<p>Developers can now add Claude as a sign in option for their plugin. Available today in beta.</p>
+<p>Claude apps</p>
+<p>Article</p>
+<p>Dec 16, 2026</p>
+<h3>Advancing Claude for Microsoft 365</h3>
+<p>Claude Enterprise</p>
+<p>Article</p>
+<p>Dec 15, 2026</p>
+<h3>Making Claude Science easier to use and share</h3>
+<p>Researchers can now use Claude Science alongside their other projects and tools in Claude.</p>
+<p>Claude Science</p>
+<p>Article</p>
+<p>Dec 15, 2026</p>
+<h3>Bringing Salesforce into Claude</h3>
+<p>Sellers can now research companies, prep for calls, review pipeline, and draft CRM updates with our new Salesforce in Claude plugin.</p>
+<p>Claude Enterprise</p>
+<p>Article</p>
+<p>Dec 14, 2026</p>
+<h3>Introducing a model router for Claude Enterprise</h3>
+<p>Claude Enterprise</p>
+<p>1 more</p>
+<p>: Claude apps</p>
+<p>Claude apps</p>
+<h2>Transform how your organization operates with Claude</h2>
+<p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
+<h3>Get the developer newsletter</h3>
+<p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
+<p>Please provide your email address if you'd like to receive our monthly developer newsletter. By submitting, you acknowledge the Anthropic <a href="https://www.anthropic.com/legal/privacy">Privacy Policy(opens in new tab)</a> and can unsubscribe at any time.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>How to evaluate new models: four best practices from six tea…</title>
+      <link>https://claude.com/resources/articles/how-teams-evaluate-new-models</link>
+      <guid isPermaLink="true">https://claude.com/resources/articles/how-teams-evaluate-new-models?li=1</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Full title: How to evaluate new models: four best practices from six teams</description>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/c8d2eaccbab4&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/c8d2eaccbab4&amp;lang=en">English</a></p>
+<p>Public benchmarks are a useful starting place for understanding model capabilities. But as we noted when introducing <a href="https://www.anthropic.com/claude-opus-5-5">Claude Opus 5.5 (opens in new tab)</a>, at today’s capability levels, benchmark margins alone can’t tell the whole story. Advanced models are starting to saturate many benchmarks. On a subset of SWE-bench Pro, for example, <a href="https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf">Claude Opus 5.5 solved 89.9% of tasks and Claude Fable 5.2 solved 93%. (opens in new tab)</a> And sometimes these small gaps are due to <a href="https://www.anthropic.com/engineering/infrastructure-noise">infrastructure noise (opens in new tab)</a>, not performance.</p>
+<p>Our guide to <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">evals for AI agents (opens in new tab)</a> covers the mechanics of graders, trials, and pass rates. But to learn what evals look like in practice, we looked at how six teams (a trading firm, a hedge fund, a consultancy, and three software companies) test new models against the work they actually do.</p>
+<p>These teams build evals from real work, run every effort setting, score speed, cost, and consistency next to accuracy, and keep checking the eval itself. Here's how they do it, and what you can borrow.</p>
+<h2>1. Build your eval from real work</h2>
+<p>To understand how a model will perform on your work, build your eval with real-world tasks and grade against the standard your own people are expected to meet. Rogo and Walleye Capital design their evals this way by creating tasks, reference answers, and rubrics with domain experts who actually do the work.</p>
+<h3>Rogo: hold the model to the same bar as analysts</h3>
+<p>Rogo operates an AI platform for investment banks, private equity firms, and other financial firms.</p>
+<p>Public finance benchmarks usually test a sub-skill or a final number with the source text handed to the model. “Finance holds its people to a higher bar,” said Alex Wang, Applied AI at Rogo. “Judgment in finance is exercised even before the core analysis begins, from determining the appropriate sources, whether filings, transcripts or market data, to reconciling the nuances specific to each company or transaction.”</p>
+<p>To replicate financial work, Rogo built BigFinance Bench, with 928 open-ended research tasks written by finance professionals. The tasks cover valuation, comparables, M&amp;A, earnings quality, and screening. In Rogo’s evals, models work open-book with tools, just like someone in finance would.</p>
+<p>Across the benchmark, Rogo developed 15,656 individual grading criteria, authored by 52 finance professionals and independently audited by 12 senior reviewers. Each task has an average of 17 weighted criteria that assess the quality of the underlying research, the application of financial concepts, and the rigor of the analysis, rather than simply the accuracy of the final answer. By scoring each step, Rogo gets a clearer picture of a model’s actual performance.</p>
+<p>&quot;A wrong answer with a clean derivation gets fixed in a minute, while a right answer with no derivation cannot be trusted and so cannot be used,&quot; Wang said.</p>
+<h3>Walleye Capital: test where the work happens</h3>
+<p>Hedge fund Walleye Capital builds its evals on the same kind of tasks its researchers work on, in the same environment they use. &quot;Public benchmarks can't tell us much here, because they don't run against our data, our code, or our conventions,&quot; said Frank Corrao, Head of Central Equity Quant Research Engineering at Walleye Capital.</p>
+<p>Tasks range from routine data analysis to alpha modeling and portfolio optimization. The agent works in a real checkout of Walleye's code, with access to real market data.</p>
+<p>The evals help Walleye’s team understand where in the workflow they can rely on a model, and where a person still needs to be more closely involved. They also help Walleye determine how the instructions, tools, and harness around the model should improve.</p>
+<h2>2. Re-test every effort level when a new model lands</h2>
+<p>When a new model lands, you’ll want to revisit your effort settings, which determine how much a model reasons, checks, and explores before it answers. More effort often equals more tokens, so finding the right default setting for your work is how you balance quality and cost.</p>
+<p>Optiver, Deloitte, and Factory each found that a new model at a lower effort setting matched or beat an earlier model at a higher effort. (We’ve written extensively on how to <a href="https://claude.com/resources/articles/claude-model-and-effort-level-in-claude-code">choose model and effort settings (opens in new tab)</a>).</p>
+<h3>Optiver: same accuracy, half the reasoning budget</h3>
+<p>Among other evals, global trading firm Optiver tests new models on the exam it gives trading interns: 88 questions covering market mechanics, derivatives pricing, and risk and hedging. Optiver gave each model the full exam five times at each effort level, from low to extra-high, without tools.</p>
+<table><thead><tr><th>Effort</th><th>Claude Opus 5.5</th><th>Claude Opus 5</th></tr></thead><tbody><tr><td>Low</td><td>74.3%</td><td>68.4%</td></tr><tr><td>Medium</td><td>75.7%</td><td>72.0%</td></tr><tr><td>High</td><td>75.9%</td><td>73.4%</td></tr><tr><td>Extra-high</td><td>76.8%</td><td>75.0%</td></tr></tbody></table>
+<p>Results from Optiver’s internal testing on Opus models, September 2026</p>
+<p>When comparing Opus models, Optiver found that Opus 5.5 at medium effort scored 75.7%, against 75.0% for Opus 5 at extra-high effort, and Opus 5.5 used 53% fewer output tokens. The new model matched the old model’s extra-high score at a lower effort setting, for about half the reasoning budget.</p>
+<p>On Optiver’s agentic coding suite, where results vary more from run to run, Opus 5.5 also did more with less at the same setting. Both models ran at high effort, and Opus 5.5 matched Opus 5’s judged quality with 31% fewer agent turns and 21% fewer output tokens.</p>
+<h3>Deloitte: find the lowest setting that holds up</h3>
+<p>Deloitte tests Opus 5.5 on two kinds of work its consultants do regularly. One is reviewing code for bugs. The other is analyzing a business problem and recommending what to do. For each task, Deloitte sets a quality standard and finds the lowest effort setting that consistently meets it. “We look at the average, but we also look at what the model got wrong. One missed bug or one bad calculation can matter,” said Carl Bennett, CIO of Deloitte Consulting LLP.</p>
+<p>In code review, Opus 5.5 caught 72% of known bugs at its lowest effort setting, compared with 56% for Opus 5 at high effort. For business analysis, Deloitte asks three questions:</p>
+<ul><li>Are the calculations right?</li><li>Is it clear what the evidence shows and what the model assumed?</li><li>Does the analysis support the recommendation?</li></ul>
+<p>Opus 5.5 met that standard at low effort on many of the tasks Deloitte tested. Deloitte runs the evaluation again for each new type of work.</p>
+<p>Deloitte also counts the time people spend reviewing and correcting the work. “If we pay less for an answer but have to run it again or spend more time fixing it, the job can still cost us more,” Bennett said.</p>
+<h3>Factory: the payoff is a new default</h3>
+<p>For Factory, which builds AI coding agents for the enterprise, the effort setting affects what customers pay and how long they wait. &quot;We default to the reasoning level that best balances cost and results,&quot; said Zimu Li, Member of Technical Staff at Factory.</p>
+<p>While that’s historically been a high effort setting, Factory found that Opus 5.5 on medium matched Opus 5 at high on internal evals, while using 20 to 25% fewer output tokens, making it the first Anthropic model Factory would default to at medium effort.</p>
+<h2>3. Score more than pass or fail</h2>
+<p>Choosing the right effort level means finding the right balance between quality and cost, so scoring has to go beyond simple pass or fail rates. Box and Deloitte measure factors like how long models take, what their work cost, the repeatability of their results, and what went wrong along the way.</p>
+<h3>Box: repeated runs reveal consistency</h3>
+<p>In its model evaluations, Box, an Intelligent Content Management platform, grades the deliverables produced by AI agents using expert-built test cases, not actual customer content.</p>
+<p>An expert writes a rubric of weighted criteria for each task, including traps that penalize a model for confidently stating something the documents don’t support. On the same run, Box tracks tokens, cost, time to finish, and tools called. Box also measures consistency across repeated runs, because customers tend to run the same task across every contract or invoice.</p>
+<p>&quot;One run tells you what a model can do, repeated runs tell you what it will do,&quot; said Yashodha Bhavnani, VP of AI Products at Box. &quot;Inconsistency doesn't just cost you the bad deliverable; it costs you the ability to trust the good ones.&quot;</p>
+<p>In Box's evaluations, Opus 5.5 used a third of the tokens Opus 5 did to achieve the same level of quality.</p>
+<h3>Deloitte: count misses and false alarms together</h3>
+<p>When evaluating code review, Deloitte builds cases with known defects so it can see which bugs a model catches, which it misses, and how often it flags an issue that doesn’t really exist.</p>
+<p>&quot;If you measure only bugs caught, you can reward a model for raising every possible concern. If you measure only false alarms, a model that says very little can look good while missing important defects,&quot; Bennett said.</p>
+<p>Deloitte found that Opus 5.5 caught more of the known bugs while giving reviewers less noise to work through.</p>
+<h2>4. Check the eval, not just the model</h2>
+<p>An eval needs upkeep like any other tool. Reading how models handle your hardest tasks shows whether the eval still measures what you built it to measure, and when it’s time to raise the bar.</p>
+<h3>Optiver: a pitfall no earlier model caught</h3>
+<p>Optiver’s market-data evaluation gives models trade messages from several data feeds and asks which are worth combining. The messages carry nanosecond timestamps that must be analyzed without losing precision. Humans and models alike often convert those timestamps to standard floating-point data types, which rounds them and distorts the downstream analysis with a timing pattern that isn’t real.</p>
+<p>Opus 5.5 noticed that its first calculation produced an unusually regular pattern. It checked the original timestamps, found the rounding, and reran the comparison at full precision. It earned 96.3% of available marks against 93.2% for Opus 5, using 39% fewer output tokens, and ranked first of the eight models Optiver tested.</p>
+<p>“We knew that it was a specific item that no prior model had picked up on during any eval, so it was interesting and exciting to see a model find it and handle it correctly,” said Rohan Mirchandani, Senior AI Engineer at Optiver.</p>
+<p>That pitfall was one of the last things models consistently failed in its analysis eval, so that benchmark is now near saturation. Optiver plans to build a harder eval in the same domain.</p>
+<h3>Rogo: retire what every model passes</h3>
+<p>Rogo works the same way, adding tasks that prove each new capability its product gains and retiring the ones every model now passes. &quot;Treat the eval as a product, not a one-time report,&quot; Wang said.</p>
+<h2>A checklist for your next model eval</h2>
+<p>Looking across these teams, the same best practices keep showing up:</p>
+<ul><li><strong>Start from the inputs and standards of the real work.</strong></li><li><strong>Sweep every effort level, set a default, and revisit with each new model.</strong></li><li><strong>Score more than the task pass rate, including latency, cost, and variance.</strong></li><li><strong>Retire tasks and build harder ones as your eval nears saturation.</strong></li></ul>
+<p>&quot;Evals should be an obsession for any company that builds AI,&quot; said Rogo’s Alex Wang.</p>
+<p>To build your first eval suite, watch our on-demand session, <a href="https://claude.com/resources/webinars/evals-for-ai-agents-how-product-builders-get-the-most-out-of-every-new-model">Evals for AI agents (opens in new tab)</a>.</p>
+<p>Article</p>
+<p>Dec 18, 2026</p>
+<h3>Seven security projects for defenders to start now</h3>
+<p>Anthropic Cybersecurity Lead Michael Moore shares seven longer-term projects that security teams should start now to keep hardening against AI-enabled attacks.</p>
+<p>Claude Enterprise</p>
+<p>Article</p>
+<p>Dec 17, 2026</p>
+<h3>The path to an AI-native SDLC: where and how to start</h3>
+<p>The prerequisites and three steps for getting started: agree on targets, find your biggest bottleneck, and fix it with one team.</p>
+<p>Claude Code</p>
+<p>Article</p>
+<p>Dec 16, 2026</p>
+<h3>How the Claude Code team uses Artifacts</h3>
+<p>Some artifacts serve a purpose for a short period of time, others become lasting tools a team comes back to. This is how the Claude Code team tells them apart and keeps the lasting ones up to date.</p>
+<p>Article</p>
+<p>Dec 16, 2026</p>
+<h3>Rethinking Claude Code best practices</h3>
+<p>Our best practices moved from the prompt to your setup. Here’s how to set up long-running sessions that are more secure, stay on task, and end up with code that passes your checks.</p>
+<p>Claude Code</p>
+<p>(opens in new tab)</p>
+<p>Article</p>
+<p>Dec 14, 2026</p>
+<h3>Don't let infrastructure slow down your agent build</h3>
+<p>Enterprise agent projects are rarely delayed because the agent is too hard to build. More often, they are blocked on data, access, and infrastructure.</p>
+<p>Claude Platform</p>
+<p>Article</p>
+<p>Dec 11, 2026</p>
+<h3>Giving defenders the advantage in the AI transition</h3>
+<p>Anthropic Cybersecurity Lead Michael Moore shares steps security teams can take now to defend against AI-enabled attacks, and why he thinks AI will favor defenders in the long run.</p>
+<p>Claude Enterprise</p>
+<h2>Transform how your organization operates with Claude</h2>
+<p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
+<h3>Get the developer newsletter</h3>
+<p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
+<p>Please provide your email address if you'd like to receive our monthly developer newsletter. By submitting, you acknowledge the Anthropic <a href="https://www.anthropic.com/legal/privacy">Privacy Policy(opens in new tab)</a> and can unsubscribe at any time.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>How T-Mobile uses Claude to reimagine the customer experienc…</title>
+      <link>https://claude.com/resources/articles/how-t-mobile-uses-claude</link>
+      <guid isPermaLink="true">https://claude.com/resources/articles/how-t-mobile-uses-claude?li=1</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Full title: How T-Mobile uses Claude to reimagine the customer experience</description>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/2a02f058de25&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/2a02f058de25&amp;lang=en">English</a></p>
+<p><a href="https://claude.com/customers/t-mobile">T-Mobile (opens in new tab)</a> has expanded the use of Claude across its software engineering teams to fundamentally change how it builds technology, bringing new experiences to customers faster, and improving the ones they already rely on. With Claude playing a growing role across the software development lifecycle, the company is finding new ways to tackle complex engineering challenges, accelerate innovation, and put more choice in customers' hands.</p>
+<p>One of the clearest examples is T-Mix. Launched nationwide on November 5, T-Mix gives customers more freedom to personalize their wireless plans and choose the benefits that matter most to them. It represents a significant evolution in how T-Mobile delivers wireless plans and benefits to its customers. But delivering that kind of flexibility requires much more than changing what's included in a plan. Behind every customer interaction are thousands of interconnected systems, from commerce and orders to partner integrations and provisioning. Making those systems work together is complex, especially when introducing new experiences that change how customers shop for and manage wireless service.</p>
+<p>T-Mobile, which serves more than 140 million customers, is modernizing its technology, bringing more engineering in-house, and asking Claude to help its teams design, build, test, and improve. With Claude helping engineers work across complex systems and accelerate development, T-Mobile brought T-Mix to life in just a few months.</p>
+<p>&quot;One of the most exciting ways that we're using Claude is to deliver new value propositions to our customers faster and easier than ever before,&quot; said Jeff Simon, Executive Vice President and Chief Information Officer at T-Mobile.</p>
+<h2>Building better customer experiences starts behind the scenes</h2>
+<p>For customers, the technology behind a wireless transaction should be invisible. Whether they're adding a line, upgrading a device or choosing benefits, they should be able to get what they need without thinking about all the systems making it possible. For T-Mobile's engineers, that means understanding how thousands of systems interact, many built at different times and for different purposes. Even a seemingly simple change can have implications across multiple applications.</p>
+<p>Claude is helping manage that complexity. Instead of relying solely on engineers' knowledge of individual systems, teams start by asking Claude to build a knowledge graph, a map of how a system works and what it connects to. Before changing any code, they use that map to understand how neighboring applications behave and identify dependencies. Most of this work happens in Claude Code, directly in the terminal where engineers already work. In one case, T-Mobile used Claude to map one of its most complex systems over a single weekend and propose fixes for problems customers had recently experienced. That capability is increasingly important as T-Mobile introduces more personalized experiences. With T-Mix, teams had to rethink how plans and benefits are configured, how orders are processed, and how different systems work together across digital channels and stores.</p>
+<p>For T-Mix, Claude helped product and design teams review requirements and shape the experience, and helped engineers write, change, test, and refine the code. Combined with T-Mobile's modernized technology and engineering expertise, these capabilities helped make an ambitious launch possible in months. And the same approach is changing how T-Mobile develops and improves experiences throughout T-Life, the app customers use to manage their wireless service and access benefits.</p>
+<h2>Building app experiences three times faster with NexCode</h2>
+<p>With NexCode, T-Mobile's in-house AI development platform, engineers use Claude to move from product requirements and designs to working software more quickly. Claude helps turn those requirements into code that follows T-Mobile's standards, along with unit tests that check each piece works as intended. It also reviews new code as it's written to catch problems before customers see them. That allows teams to spend less time on repetitive tasks and more time solving complex problems and improving customer experiences.</p>
+<p>Since rolling out NexCode, T-Mobile has doubled the speed at which it delivers new features in T-Life, and 70% of critical issues are now caught at the first level of review, before customers see them. With NexCode, engineers have accelerated screen and analytics development by 3x, so work that previously took about three days now takes about one. NexCode has also helped T-Mobile double its app software release cadence, creating more opportunities to bring new features and improvements to customers.</p>
+<p>&quot;At T-Mobile, we keep the customer at the center of absolutely everything we do. We start with their experience and then we work backwards from there,&quot; Simon said.</p>
+<h2>Cutting the time to identify software issues by more than half with MIRA</h2>
+<p>Delivering a great customer experience doesn't end when new software launches. It's just as important to make sure the technology customers rely on every day works the way it should. With MIRA, T-Mobile's AI-powered system for investigating customer issues, engineers can trace problems across complex applications, identify potential root causes and propose fixes for review.</p>
+<p>Previously, investigating an issue could mean manually searching through logs and tracing a customer's transaction across multiple systems. That process could take hours or even days for especially complex problems, particularly when multiple applications were involved. Powered by Claude, MIRA agents search T-Mobile's systems and code for the root cause, find the error, and write a proposed fix. They send the fix to the developer who owns that code, and an engineer reviews and approves it before it ships. For straightforward API failures, MIRA has cut the time it takes to find the root cause by more than half.</p>
+<p>&quot;Before we started working with Claude, tracing issues through a transaction flow would commonly take hours, if not days,&quot; Simon said. &quot;They would have to manually go through logs, trace systems, transactions, but now using Claude and AI, we're able to do that in minutes.&quot;</p>
+<p>Some issues affect only a small number of people and can be particularly difficult to track down. By reducing the time and effort required to investigate them, MIRA helps engineers address more issues, including problems that might otherwise be difficult to prioritize or diagnose.</p>
+<h2>Transforming how T-Mobile builds technology</h2>
+<p>As AI becomes more deeply integrated into T-Mobile's engineering processes, human expertise remains central. Engineers review and validate AI-generated code, assess proposed fixes and make decisions about what moves into production. T-Mobile also completed security and governance reviews before expanding Claude's use across its software engineering teams.</p>
+<p>With Claude, engineers can take on work that used to be too slow or too complicated to attempt, which leaves them more time to build better products and experiences for customers.</p>
+<p>By investing in its technology, engineering talent and AI-powered capabilities, T-Mobile is building the foundation to deliver more choice, greater flexibility and better customer experiences.</p>
+<p><em>Learn more by reading T-Mobile's <a href="https://claude.com/customers/t-mobile">customer story (opens in new tab)</a>.</em></p>
+<p>Article</p>
+<p>Dec 18, 2026</p>
+<h3>Morgan Stanley works with Claude to investigate financial differences and help fund administration</h3>
+<p>Morgan Stanley worked with Anthropic to create agents that trace information and investigate exceptions, giving finance and fund specialists more time for work that requires their judgment.</p>
+<p>Article</p>
+<p>Dec 15, 2026</p>
+<h3>Bringing Salesforce into Claude</h3>
+<p>Sellers can now research companies, prep for calls, review pipeline, and draft CRM updates with our new Salesforce in Claude plugin.</p>
+<p>Claude Enterprise</p>
+<p>Article</p>
+<p>Dec 14, 2026</p>
+<h3>Introducing the reseller program for the Claude Partner Network</h3>
+<p>Article</p>
+<p>Dec 2, 2026</p>
+<h3>New ways to build with Claude on AWS</h3>
+<p>Claude Managed Agents for Amazon Bedrock and Claude via AWS AI Factories give customers more choice in how they build agents and where they deploy Claude.</p>
+<p>Claude Managed Agents</p>
+<p>Article</p>
+<p>Nov 12, 2026</p>
+<h3>J.Crew brings its signature approach to styling to life with Claude</h3>
+<p>J.Crew's new Style Advisor uses Claude to offer a more personalized way to shop online, with complete looks instead of individual products.</p>
+<p>Claude Code</p>
+<p>Article</p>
+<p>Nov 9, 2026</p>
+<h3>JPMorganChase expands Claude Code to more employees across the firm</h3>
+<p>Claude Code</p>
+<h2>Transform how your organization operates with Claude</h2>
+<p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
+<h3>Get the developer newsletter</h3>
+<p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
+<p>Please provide your email address if you'd like to receive our monthly developer newsletter. By submitting, you acknowledge the Anthropic <a href="https://www.anthropic.com/legal/privacy">Privacy Policy(opens in new tab)</a> and can unsubscribe at any time.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>The path to an AI-native SDLC: where and how to start</title>
+      <link>https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start</link>
+      <guid isPermaLink="true">https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start?li=1</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/a68c2200641f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/a68c2200641f&amp;lang=en">English</a></p>
+<p>The most popular article on Claude.com, the <a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook">AI-native SDLC playbook</a>, lays out a comprehensive and practical blueprint for what an enterprise software development lifecycle looks like when each stage (plan, design, build, test, deploy, maintain) is fully enabled by AI. The goal is to ensure acceleration at one stage isn't bottlenecked by another.</p>
+<p><img src="https://assets.claude.com/e06aa338c47e34675821feb136bfa08c9494c038.gif" alt="Animated diagram of work flowing through the six SDLC stages. Code is written in minutes at Build, then waits for days at Deploy, held up by review queues, change boards, and release windows."></p>
+<p><em><strong>Speeding up one stage isn't enough.</strong> AI-assisted coding gets more work moving, but it backs up at code review and release evidence.</em></p>
+<p>It was written based on <a href="https://claude.dev/blog/solving-code-review-at-anthropic/">our experience at Anthropic</a>, which moves fast, as well as our work with large, regulated enterprises undergoing ambitious transformations. Governance and auditability were essential components within each step.</p>
+<p>Since its publication two things have prompted us to expand on its guidance:</p>
+<ul><li>We've worked with more teams with different levels of maturity, tech debt, budget, and organizational structures.</li><li>We've launched <a href="https://claude.com/product/claude-ship">Claude Ship</a> and made significant updates to <a href="https://claude.com/product/claude-security">Claude Security</a>, which provide additional options that teams can adopt to streamline their processes from build to maintain.</li></ul>
+<p>The original article and free <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook">Claude Academy course</a> remain the best place to understand the final state—this article will go deeper into the question we've heard most frequently from technical and business leaders on this topic, &quot;how do we get started?&quot;</p>
+<p>We'll cover the prerequisites for this evolution and the three steps you can take to determine where to start so you can show meaningful progress (and continue to build on that progress).</p>
+<p><img src="https://assets.claude.com/b4b0f7cccf71c3fe4de56d7b8e7e831746480565.png" alt="Diagram of three steps from first use of Claude Code to an AI-native SDLC. Before you begin: make it a team habit. Step 1: agree on your target. Step 2: find your bottleneck. Step 3: fix the bottleneck you picked. After the first change ships, clear one bottleneck, then find the next."></p>
+<p>You don't have to change everything at once. Find the stage where work waits the longest, fix it with one team, then move to the next one. Let's start with the prerequisites.</p>
+<h2>Before you begin: the prerequisites</h2>
+<p>You are ready for Step 1 when these statements are true for at least one team:</p>
+<p><strong>1. The team uses Claude Code on real work every week</strong>. <strong>In other words the build phase starts first.</strong> If you are rolling Claude Code out for the first time, make setup easy. <a href="https://claude.com/customers/stripe">Stripe deployed Claude Code to 1,370 engineers</a> with a zero-configuration setup that worked immediately on every developer's machine.</p>
+<p><strong>2. Agents can read and check your codebase and ticket systems.</strong> Start with a repo where it's easier for Claude to act with full context. For example, one with a corrected and merged repo map and a short, shared <code>CLAUDE.md</code>. Make sure you can track all sessions there so you can produce evals to iterate downstream. Claude should also be able to connect to the tools your coding team uses whether internal tools or third-party plugins.</p>
+<p>You'll also want to review how different features work with your stack. For example, <a href="https://claude.com/resources/articles/code-review-is-now-generally-available">Code Review</a> is part of <a href="https://claude.com/product/claude-ship">Claude Ship</a>, which needs GitHub repositories and a Claude Team or Enterprise plan. Claude Ship isn't available with Zero Data Retention, the HIPAA configuration or customer-managed encryption keys. Find out if your teams use Claude directly or through a cloud provider. Identify what must stay in your network. Some features <a href="https://code.claude.com/docs/en/feature-availability">depend on the provider</a>, so decide this before you choose tools.</p>
+<p><img src="https://assets.claude.com/661fd2a607b0192047ecec819716174113fd5443.gif" alt="Animated diagram of Claude Ship. Code Review finds issues on a PR, PR Steward (beta) pushes fixes, and Claude Approvals (beta) approves under team policy until the PR is ready to merge."></p>
+<p><strong>3. Claude Code sessions</strong> <a href="https://code.claude.com/docs/en/monitoring-usage"><strong>export telemetry</strong></a> <strong>to a system you already monitor.</strong> You can see usage, cost and tool failures for each team. This data helps you identify bottlenecks, build the business case, and quickly catch technical issues.</p>
+<p><strong>4. Set limits on what agents can reach before you give them more autonomy</strong>. Claude Code's sandbox limits where shell commands can write and which sites they can reach. In our internal use, the sandbox <a href="https://www.anthropic.com/engineering/how-we-contain-claude">cut permission prompts by 84%</a>. Anthropic's engineers code on remote virtual machines (VMs), where agents can reach <a href="https://claude.com/resources/articles/how-anthropic-secures-its-ai-native-software-development-lifecycle">only an approved list of destinations</a>. <a href="https://claude.com/resources/articles/enterprise-guide-to-securing-coding-agents">The enterprise guide to securing coding agents</a> provides detailed best practice guidance.</p>
+<p><strong>5. You are set up technically for success.</strong> Tests and the build run with one command, so Claude can check its own work. If you repeat a code check by hand, make it a <a href="https://claude.com/resources/articles/building-verification-loops-in-claude-code-with-skills">verification skill</a>. Claude can query at least one internal system through a tool your team designed, such as an <a href="https://code.claude.com/docs/en/mcp">MCP server</a>. This gives Claude the internal knowledge of your stack, company, and domain.</p>
+<p><strong>6. A directly responsible individual</strong> (DRI) or a specific team owns the rollout and a senior leader has agreed to serve as champion of the overall initiative.</p>
+<h2>Step 1: Agree on your overall targets</h2>
+<p>Engineering, security, product and release must be aligned on the same targets and desired outcomes or teams can start working at cross purposes. While you can also have stage specific goals, overall targets help focus efforts and scope.</p>
+<h3>Set goals you can measure</h3>
+<p>Pick one number for speed and one for quality. The first identifies the bottleneck and the second ensures additional speed doesn't come from reducing the integrity of the final output.</p>
+<p>The target for the Claude Code team was for <a href="https://claude.dev/blog/solving-code-review-at-anthropic/">most PRs to merge with at most one person involved</a> (inclusive of the author) without an increase in reverts or incidents.</p>
+<p>From June to September, merged PRs to the Claude Code codebase more than doubled while the share we had to revert fell by more than 40%.</p>
+<p><a href="https://www.intercom.com/blog/ai-is-approving-our-pull-requests-heres-how-we-made-it-safe">Intercom</a> used slightly different speed and quality metrics: averaged PRs merged for everyone in R&amp;D and downtime from breaking code changes.</p>
+<h3>Set your risk levels</h3>
+<p>Each organization will have different approaches to measuring and tolerating risk. This is an essential step because, like a quality target, it creates a necessary constraint on what bottlenecks you can remove.</p>
+<p>Ask a senior engineer and your control owner to sort recent changes into three lists with rationale: exploration, routine, and critical. These ideally should be decisions driven from a review of industry regulations and the scope of the impact as well as from data on past incidents, issues, reverts, and fix forwards.</p>
+<p>At the risk of stating the obvious, if the team doesn't work to move more changes toward requiring fewer human approvals then the bottlenecks will remain. This should be the stated goal. The common misconception, however, is that this means having the enterprise take on more risk.</p>
+<p>If every change gets the same level of review, the bottleneck will remain. The goal is to focus reviewers on the changes that carry the most risk, and to lighten review on lower-risk changes as your data supports it.</p>
+<p>Getting there starts with stronger safeguards. Put guardrails in place to monitor changes, and use AI to reduce the burden on reviewers (e.g. with code review) before you reduce approvals.</p>
+<p>As described in <a href="https://claude.dev/blog/our-prs-doubled-every-45-days/">Our PRs doubled every 45 days. Here's how code review kept up</a>, the Claude Code team used a classifier to identify risky changes based on their description of the product and risks (you can use <a href="https://code.claude.com/docs/en/approvals-classifiers">Claude Approvals</a> for this currently in beta). They also made design choices like starting to reduce the Claude Code CLI's startup path to isolate risk in smaller components.</p>
+<p><img src="https://assets.claude.com/e1f48a39ea7300e27e9cc7cde17a246f550807f7.png" alt="Diagram of three risk tiers for a team's code, from lower to higher risk. Exploration, such as prototypes and throwaway scripts: people review the output. Routine, such as small, well-tested changes: people review test results and findings. Critical, such as payments and authentication: people review every step, spec to release."></p>
+<h3>Build a small eval set</h3>
+<p>Evals are test cases that define correct results for your team. Look for them in your repos. We <a href="https://claude.dev/blog/solving-code-review-at-anthropic/#how-we-make-the-reviewer-better">built our reviewer's eval set</a> from past PRs that caused incidents, with their reverts and fix-forwards. Engineers who knew the code confirmed each bug. <a href="https://code.claude.com/docs/en/eval-builder"><code>/eval-builder</code></a> (beta) can help you build one from your own PRs. Start with:</p>
+<ul><li>Incidents, reverts and fix-forwards</li><li>Bugs that review missed</li><li>Review comments that found real problems</li></ul>
+<p>If you save session transcripts, point Claude at them and ask how engineers actually used the skill or workflow you want to evaluate. It can pull out the tasks people gave it, where they corrected it, and which models, settings, and costs were involved. The corrections make good test cases.</p>
+<p>Use a small sample as your first eval set. Test Claude's work against your own code and reviewers. Keep this step short.</p>
+<h3>Assign your owners</h3>
+<p>Most organizations need:</p>
+<ul><li><strong>An executive sponsor</strong> for engineering, security and assurance. This person is the DRI for priorities and agrees to one approach for all teams.</li><li><strong>A product owner</strong> for the specs and the intent. The intent states what to build.</li><li><strong>A tech lead</strong> who writes the review policy.</li><li><strong>A security lead,</strong> from the start. Claude Code's <a href="https://code.claude.com/docs/en/claude-security">security tools</a> run in addition to your current scanners. If you can't use our managed products, the practices still apply. You can run /security-review and the open-source security review GitHub Action yourself.</li><li><strong>A platform engineer and a release or change manager</strong> who build and run the approval gates.</li></ul>
+<h2>Step 2: Find your bottleneck</h2>
+<p>At the end of this step, you should have identified one bottleneck with an owner and a baseline.</p>
+<h3>Map your current state and find your longest wait</h3>
+<p>Identify the path from idea to production for the work produced by the team. Gather data from the last month to three months at each stage.</p>
+<table><thead><tr><th><strong>Stage</strong></th><th><strong>Measure the time from…</strong></th><th><strong>Data source</strong></th></tr></thead><tbody><tr><td><strong>Plan</strong></td><td>Request created → requirements approved</td><td>Tracker</td></tr><tr><td><strong>Design</strong></td><td>Requirements approved → spec approved</td><td>Tracker or design docs</td></tr><tr><td><strong>Build and test</strong></td><td>Ready to build → PR ready for review</td><td>Tracker and PR history</td></tr><tr><td><strong>Deploy: CI</strong></td><td>CI triggered → final result, including queue time and reruns</td><td>CI history</td></tr><tr><td><strong>Deploy: review</strong></td><td>PR ready for review → required approvals complete</td><td>PR history</td></tr><tr><td><strong>Deploy: release</strong></td><td>PR merged → live in production</td><td>PR history and deployment logs</td></tr><tr><td><strong>Maintain</strong></td><td>Problem detected → fix live in production</td><td>Incident tracker and deployment logs</td></tr></tbody></table>
+<p>Identify the stage with the longest wait. Make sure it has a willing owner with time reserved each week.</p>
+<p><img src="https://assets.claude.com/6e87fe684a0d638014ae2a7f9205b4af408c9d37.png" alt="Chart asking which stage to fix first. Of one change's 20 days, 15 were spent waiting: Plan 2 days, Design 2 days, Build no wait, Test 1 day, Deploy review 7 days (the longest wait), and Deploy release 3 days. A second column shows how much agents do at each stage on a crawl, walk, run scale, with Deploy review moving up one level."></p>
+<p>Then determine what maturity stage you are at currently and your desired end state. Generally:</p>
+<ul><li><strong>Crawl</strong>: People prompt</li><li><strong>Walk</strong>: People approve</li><li><strong>Run</strong>: People set limits and/or policies</li></ul>
+<h3>Diagnose the issue and plan your AI native solution</h3>
+<p><img src="https://assets.claude.com/518503145eb631ee8c3c81c423694f0600216e79.png" alt="Diagram of who does what in an AI-native SDLC. Claude drafts the intent, writes the spec, plans then writes code, runs tests and fixes failures, reviews every PR, and diagnoses incidents. A person accepts the intent, signs off the spec, approves the plan, checks the results, approves the PR and release, and decides what to fix. Production issues feed back into planning."></p>
+<p>The implementation details of each stage and solution can be found in the <a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook">AI-native SDLC playbook</a>, but at a high level:</p>
+<table><thead><tr><th><strong>Stage</strong></th><th><strong>Common issues</strong></th><th><strong>Suggested progression</strong></th></tr></thead><tbody><tr><td><strong>Plan</strong></td><td>Ideas, including those from customers and the field, lose context or stall before product owners can decide on them.</td><td><strong>Crawl</strong>: A product owner works with Claude to draft a PRD.<strong>Walk</strong>: A person asks Claude to draft <a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook#sd-s1"><code>intent.md</code></a> using a governed skill. Accepted or closed by the product owner.<strong>Run</strong>: Your product organization defines what an intent looks like, and distributes the definition as a plugin. The intent.md is automatically drafted by Claude as the product owner brings in business context and requirements, and is merged into the feature branch of the git repository for Claude Code to reference as a source of truth.</td></tr><tr><td><strong>Design</strong></td><td>Time and detail is lost between the plan and design stages. Security, compliance, brand or UX assessments are lengthy and issues still arise later in the process.Teams spend too long debating how something should work before they have anything to try.</td><td><strong>Crawl</strong>: An engineer works with Claude to produce a design doc. Security, compliance, and privacy impact assessments are separate.<strong>Walk</strong>: Claude uses the accepted <code>intent.md</code> as a trigger to write one <a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook#sd-s2"><code>spec.md</code></a> covering requirements and design. Claude applies policies maintained by security, compliance and privacy teams as it writes the spec.<strong>Run</strong>: For Claude Code, <a href="https://claude.com/resources/articles/running-an-ai-native-engineering-org">we now plan more</a> in PRs and prototypes and less in design docs. Many internal users try the prototypes, and we act on their feedback. If Claude rates a launch low risk, the team can approve its own project security review.</td></tr><tr><td><strong>Build</strong></td><td>Engineers have to guide and approve each step, so they can only manage a few tasks at once.Code quality and consistency vary.</td><td><strong>Crawl:</strong> An engineer agrees the approach with Claude before any code is written, including which files will change and which tests to run. They review each edit and command as Claude works.<strong>Walk:</strong> Claude builds from <code>spec.md</code> in auto mode using shared skills, hooks, and a well-maintained <code>CLAUDE.md</code><strong>Run:</strong> Engineers run <a href="https://claude.com/resources/articles/projects-redesigned">several sessions at once</a>, each in its own environment <a href="https://claude.com/resources/articles/enterprise-guide-to-securing-coding-agents">within the limits you set</a>, with a clear definition of done.</td></tr><tr><td><strong>Test</strong></td><td>Defects are found late so people have to check Claude's work multiple times.</td><td><strong>Crawl</strong>: Engineers run some checks before opening a PR but it's not consistent or systemic.<strong>Walk</strong>: <code>CLAUDE.md</code> tells Claude to run the <a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook#sd-s4">build, tests and lint</a> before saying the work is done. Claude fixes any problems and shows the results. Engineers step in if Claude gets stuck or needs a decision.<strong>Run</strong>: Before a PR opens, Claude also uses <a href="https://claude.com/resources/articles/building-verification-loops-in-claude-code-with-skills">verification loops</a> with skills like <code>/code-review</code> to find bugs and <code>/verify</code> to check that the change works in the app. <a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook#sd-s4">Evals</a> use real tasks to show whether changes to Claude's setup make its work better or worse.</td></tr><tr><td><strong>Deploy</strong></td><td>CI takes long because it runs more tests than necessary or jobs wait for available machines.There are more PRs than people can review.</td><td><strong>Crawl:</strong> CI runs the same tests on every PR. An engineer reviews their peer's PR manually and with Claude. Authors revise, then ask for another review.<strong>Walk:</strong> Claude <a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook#sd-s5">helps diagnose CI failures</a> and <a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook#sd-s5">reviews every PR</a> using the team's <code>REVIEW.md</code>. Engineers run a slash command like <a href="https://code.claude.com/docs/en/ship-command"><code>/ship</code></a> to open a PR and have Claude work on review comments and failed checks. A code owner approves every PR. A hook blocks Claude’s Bash deploy commands until a release manager approves.<strong>Run:</strong> Teams use <a href="https://claude.com/resources/articles/agentic-coding-is-straining-ci-heres-how-we-scaled-test-impact-analysis-at-anthropic">test impact analysis</a> to choose which tests to run on each PR. <a href="https://claude.dev/blog/the-work-after-you-open-a-pr/">PR Steward</a> (beta) works on review feedback and failed CI checks. <a href="https://code.claude.com/docs/en/approvals">Claude Approvals</a> (beta) uses rules and risk levels set by the team to decide who needs to approve each change and when Claude can approve it.</td></tr><tr><td><strong>Maintain</strong></td><td>Urgent incidents wait for someone to respond.New vulnerabilities are found between scans.</td><td><strong>Crawl:</strong> People respond to alerts and incidents as they come in. Security scans run before releases or audits.<strong>Walk:</strong> When a metric goes outside its normal range, a script <a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook#sd-s6">starts Claude</a> with read-only access. Claude investigates and writes an <code>intent.md</code>, then the service owner or on-call engineer decides whether to fix the problem now, schedule it or dismiss it. <a href="https://claude.com/product/claude-security">Claude Security</a> (beta) scans code regularly, checks its findings and suggests patches for people to review.<strong>Run:</strong> For serious problems, Claude can open a PR for review or start a pre-approved runbook. <a href="https://claude.com/resources/articles/ai-ci-cd-on-call">Claude Tag</a> is the first to respond to incidents in Slack. People guide it and authorize its actions. Teams add an eval for each incident they fix and each type of vulnerability they find.</td></tr></tbody></table>
+<h2>Step 3: Fix the bottleneck you picked</h2>
+<p>Apply the solution you chose to one real change using your own code and controls. At the end of this step, the change is in production and you can compare results to your baseline.</p>
+<h3>Prepare for the new process</h3>
+<p>One option is a workshop where your team builds a feature together. Start these items early, because some take longer than the workshop:</p>
+<p>One core feature on an existing repo, with its product owner present. A product requirements document (PRD) with eight features is too big. A one-person change is too small for a pod, which is a group of four to six people.</p>
+<p>Real, masked examples of system inputs, and at least 10 acceptance cases with expected results</p>
+<p>Your policies and standards in the repo, each with a named owner</p>
+<p>Repo and CI access for all participants, and a way to deploy to production</p>
+<p>Security, single sign-on and connector approvals for your tools and systems</p>
+<p>Everyone on site. When people are remote, one person shares a screen and parallel work stops.</p>
+<p>Check this list together two days before the workshop. If documents or test cases are missing, change the use case. You won't have time to create them during the workshop.</p>
+<h3>Run the change</h3>
+<p>Follow the progression in Step 2 for the stage you picked. Prompt each step by hand, then automate the steps that work reliably. Write a policy as a skill before you enforce it. Use a hook for each rule that has no exceptions.</p>
+<p><img src="https://assets.claude.com/5203a5b59b0831064286980f2756027c94051433.png" alt="Diagram of three ways to test an agent before you automate. By hand: you prompt each step, until it catches your past bugs. In shadow: Claude reviews without acting, until it misses nothing serious your reviewers catch. Automated: Claude reviews before you approve, and you pause if reverts rise."></p>
+<p><strong>Run a new agent in shadow mode first:</strong></p>
+<ul><li>Grade it on your eval set.</li><li>Let it assess live changes without taking action.</li><li>Compare its output with your team's decisions.</li></ul>
+<p>At Anthropic, new AI reviewers <a href="https://claude.com/resources/articles/how-anthropic-secures-its-ai-native-software-development-lifecycle">start in shadow mode</a>, and people approve their comments until they trust the reviewer. <a href="https://code.claude.com/docs/en/claude-ship">Claude Approvals</a> (beta) has an observe-only mode for the same purpose. Shadow mode can continue after your first change ships. Run the eval set again when you change a rule, a skill or the model.</p>
+<h3>Compare and expand</h3>
+<p>Compare your results to the baseline and record the gaps. Then add more teams if you hit your speed target while keeping reverts flat.</p>
+<p><img src="https://assets.claude.com/0cfe6b77599c42167eff7cd77a8772832b014395.png" alt="Two-by-two grid for checking whether the pilot worked after 30 days live. Ships in 15 days with revert rate not up: roll out to more teams. Ships in 15 days with revert rate up: add tests for missed bugs. Takes longer with revert rate not up: recheck the bottleneck. Takes longer with revert rate up: back to shadow mode."></p>
+<p><strong>Share the standard from your first teams.</strong> When they agree on a framework, leaders should support it and help new teams adopt it. Without one standard, teams use different methods.</p>
+<p>Use the same intent format, review policy and approval gates for all teams. Inside those limits, teams choose how they work and propose changes to the standard.</p>
+<p>Record what you learned where the whole company can use it. To do this, move private laptop setups into shared skills, plugins and managed settings.</p>
+<p>Give shared plugins clear owners. We suggest two or three engineers from different teams, who approve the content and keep it current. At minimum, <a href="https://claude.com/resources/articles/how-claude-code-works-in-large-codebases-best-practices-and-where-to-start">give one person authority over settings and plugins</a>. <a href="https://code.claude.com/docs/en/plugins/org">Managed settings</a> can install the plugins for everyone.</p>
+<h2>Your reward for all this hard work? A new bottleneck.</h2>
+<p>After you fix one bottleneck, a new one often appears. Our Deputy CISO <a href="https://claude.com/resources/articles/how-anthropic-secures-its-ai-native-software-development-lifecycle">writes</a> that, in his experience, test and CI is the most painful bottleneck for engineering teams that make this change.</p>
+<p>That doesn't mean your work was for naught. Each bottleneck is one step closer to completing your evolution to an AI-native SDLC.</p>
+<h2>Acknowledgements</h2>
+<p><em>Thanks to Andrei Korchagin, Bernard Park, Morgan Westlee Lunt, Tom Deaney and Akshay Surve for reviewing and contributing to this guide.</em></p>
+<h2>Addendum: frequent questions</h2>
+<h3>We already track work in other tools. Do we have to move everything to markdown in git?</h3>
+<p>No. You can use your current tools and markdown together. For each artifact, such as a spec or a ticket, choose one source of truth and link the two copies. Start with a link from each record to its commit.</p>
+<h3>Will we ever stop reading code?</h3>
+<p>For some code, probably. Few engineers read assembly today, and some source code can go the same way. There is no one size fits all—each organization and team should decide based on its needs.</p>
+<h3>How do we make our codebase easy for agents to read and check?</h3>
+<p>Agents need two things. They need context about your code, and they need deterministic checks, such as tests and lint rules, that show if their work is correct. Pick the approach for your type of codebase.</p>
+<p>For modern apps that your team changes often, ask Claude to read the repo and draft the map. The repo owner corrects and merges it for use in later steps. The map should include:</p>
+<ul><li>The main areas of the code</li><li>How to build and test each area</li><li>The team's conventions</li><li>Common problems for new engineers</li></ul>
+<p>A map may not be enough for legacy apps and monorepos. Keep current technical and non-technical documentation where Claude can access it, such as a wiki. This can include:</p>
+<ul><li>API documentation</li><li>Business rules and logic</li><li>How key workflows run</li></ul>
+<p>Also measure how long your test command takes. If yours takes more than about two minutes, find a faster subset for the area you plan to change.</p>
+<h3>Our codebase is decades old. Where do we start?</h3>
+<p>This is the hardest case we see. Don't start on your most fragile system. Start with a small task, such as test coverage, on-call triage or one migration. Our guide to <a href="https://claude.com/resources/articles/how-to-prepare-for-ai-driven-code-modernization-projects">preparing for AI-driven code modernization</a> covers the larger job.</p>
+<h3>We have one very large monorepo. Will Claude Code work on it?</h3>
+<p>Yes, but a larger repo needs more careful setup:</p>
+<ul><li>Start with one package or subsystem. Launch Claude from that directory, so it loads the local <code>CLAUDE.md</code> and the shared root file.</li><li>Give each area its own test and lint commands.</li><li>Prevent reads of generated and vendored code.</li><li>Add a code intelligence plugin, so Claude can find symbols without a file scan.</li><li>If a change crosses packages, plan it first and keep it in one session.</li><li>Give the shared setup one owner.</li></ul>
+<p>The <a href="https://code.claude.com/docs/en/large-codebases">large codebase guide</a> has the settings. <a href="https://claude.com/resources/articles/how-claude-code-works-in-large-codebases-best-practices-and-where-to-start">Our post on large codebases</a> covers rollout and ownership.</p>
+<h3>Our work is in many repos and tools. How does Claude find what it needs?</h3>
+<p>Before you adjust review, connect Claude to the systems that a change uses:</p>
+<ul><li>Take one real change. List each place that has information about it, such as repos, the tracker and design documents.</li><li>Let Claude query each place under your current access rules.</li><li>Test Claude with questions your senior engineers can answer. If an answer is wrong, fix the tool or remove the old document.</li></ul>
+<h3>What if one change spans several services and teams?</h3>
+<p>Give the spec one owner. Each team writes a sub-spec that links to the spec and states the team's responsibility. Compare the sub-specs for gaps and overlaps before the build starts. The <a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook">playbook</a> suggests a dedicated intent repo only when intent spans many repos.</p>
+<p>Article</p>
+<p>Dec 18, 2026</p>
+<h3>Seven security projects for defenders to start now</h3>
+<p>Anthropic Cybersecurity Lead Michael Moore shares seven longer-term projects that security teams should start now to keep hardening against AI-enabled attacks.</p>
+<p>Claude Enterprise</p>
+<p>Article</p>
+<p>Dec 17, 2026</p>
+<h3>How to evaluate new models: four best practices from six teams</h3>
+<p>Optiver, Rogo, Deloitte, Walleye Capital, Factory, and Box on building evals from real work and finding the right balance between quality and cost.</p>
+<p>Article</p>
+<p>Dec 16, 2026</p>
+<h3>How the Claude Code team uses Artifacts</h3>
+<p>Some artifacts serve a purpose for a short period of time, others become lasting tools a team comes back to. This is how the Claude Code team tells them apart and keeps the lasting ones up to date.</p>
+<p>Article</p>
+<p>Dec 16, 2026</p>
+<h3>Rethinking Claude Code best practices</h3>
+<p>Our best practices moved from the prompt to your setup. Here’s how to set up long-running sessions that are more secure, stay on task, and end up with code that passes your checks.</p>
+<p>Claude Code</p>
+<p>(opens in new tab)</p>
+<p>Article</p>
+<p>Dec 14, 2026</p>
+<h3>Don't let infrastructure slow down your agent build</h3>
+<p>Enterprise agent projects are rarely delayed because the agent is too hard to build. More often, they are blocked on data, access, and infrastructure.</p>
+<p>Claude Platform</p>
+<p>Article</p>
+<p>Dec 11, 2026</p>
+<h3>Giving defenders the advantage in the AI transition</h3>
+<p>Anthropic Cybersecurity Lead Michael Moore shares steps security teams can take now to defend against AI-enabled attacks, and why he thinks AI will favor defenders in the long run.</p>
+<p>Claude Enterprise</p>
+<h2>Transform how your organization operates with Claude</h2>
+<p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
+<h3>Get the developer newsletter</h3>
+<p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
+<p>Please provide your email address if you'd like to receive our monthly developer newsletter. By submitting, you acknowledge the Anthropic <a href="https://www.anthropic.com/legal/privacy">Privacy Policy(opens in new tab)</a> and can unsubscribe at any time.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Talk instead of type with Claude in more apps and languages</title>
+      <link>https://claude.com/resources/articles/talk-instead-of-type</link>
+      <guid isPermaLink="true">https://claude.com/resources/articles/talk-instead-of-type?li=1</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/2fc4686162fc&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/2fc4686162fc&amp;lang=en">English</a></p>
+<p>Today, we’re launching quick write in beta in the Claude desktop app. You can use it to talk instead of type in almost any app or website on your computer, or to have Claude write or edit something for you. We’re also launching live translation in beta, which translates out loud between you and someone who speaks another language, and adding more languages to voice mode and dictation. These updates join <a href="https://claude.com/changelog/voice-conversations-in-claude-code">voice conversations in Claude Code (opens in new tab)</a>, which we launched in beta on web and desktop earlier this week.</p>
+<p>It’s often easier to say something out loud than to type it, especially when you’re still working out what you want to communicate. Now you can do that in more of the places where you work.</p>
+<p><img src="https://assets.claude.com/e5cf3765a7265a7d23dfe873635afcb1fa37ce21.gif" alt="Someone uses quick write to have Claude draft an email reply, then dictates a message in team chat"></p>
+<h2>Use quick write in almost any app</h2>
+<p>Once you turn on quick write in the Claude desktop app on Mac, Windows, or Linux, you can use it in your other apps. You need to click where you want to write, for example an email or a message to a coworker, then hold down a keyboard shortcut and start talking. The text appears right there, so you don’t have to copy it over from Claude. Claude can also tidy up what you said, so “Let’s meet at 3, actually, make it 4” becomes “Let’s meet at 4.”</p>
+<p>If you want help with wording, use a second shortcut and tell Claude what you need, for example, “Tell him Thursday’s fine, but could we do 2?” Claude will draft the reply for you to check and send. You can also select text and ask Claude to change it, like making a paragraph shorter or friendlier.</p>
+<p>Quick write only listens while you hold the shortcut and it doesn’t take screenshots. If Claude needs to read text in your window that you haven’t selected, it asks first, unless you’ve chosen to always allow it for that app or site. Your audio isn’t stored, but your requests and cleaned-up dictations are <a href="https://support.claude.com/en/articles/18981055">saved as text (opens in new tab)</a>. What you dictate or ask isn’t used to train our models unless it’s flagged for safety review.</p>
+<p>The feature is available in beta on Free, Pro, Max, and Ultra plans, and isn’t on Team or Enterprise yet. It doesn’t work in terminals or password fields. If your IT team manages your computer, they may need to allow it.</p>
+<h2>Speak the language you’re most comfortable with</h2>
+<p>On all plans, you can now dictate in <a href="https://support.claude.com/en/articles/10065434-use-dictation-on-claude-mobile">60 languages (opens in new tab)</a>, up from 23, and talk in voice mode in <a href="https://support.claude.com/en/articles/11101966-use-voice-mode">50 languages (opens in new tab)</a>, up from 15. Languages other than English are in beta.</p>
+<p>With live translation, you and someone who speaks another language can share one phone, and Claude translates out loud for both of you. It’s in beta on iPhone and Android, for Pro, Max, and Ultra plans, in all 50 voice mode languages. Let the other person know Claude is translating, and double-check anything important, since it can make mistakes.</p>
+<p><img src="https://assets.claude.com/e7322b92dc297a104c4812f4f24c6c367c4ccbf2.png" alt="Live translation on a phone, showing a conversation in French on the top half and English on the bottom half"></p>
+<h2>Get work done in voice mode</h2>
+<p>Voice mode used to be mostly for conversation. Now you can also give Claude a task, like making a presentation, writing a document, or updating a spreadsheet, and keep talking while it works.</p>
+<p>For example, you could say, “I’m meeting a customer tomorrow. Find my notes from our last few calls and make me some slides.” This is available on Pro, Max, Ultra, and Team plans.</p>
+<p><img src="https://assets.claude.com/9b4f55aa936f44df2fae7c063e1fb591be6302ab.png" alt="A spoken request to find call notes and make slides, surrounded by notes and finished slides"></p>
+<h2>Getting started</h2>
+<p>To try quick write, download or update the Claude desktop app and turn it on in Settings. <a href="https://support.claude.com/en/articles/18981055">Learn more about quick write (opens in new tab)</a>.</p>
+<p>To use live translation, update the Claude app on your iPhone or Android phone, start a chat, and ask Claude something like “Help me talk with someone who speaks French.” You can also talk to Claude on <a href="https://support.claude.com/en/articles/18637277-use-claude-for-apple-watch">Apple Watch (opens in new tab)</a> or in the car with CarPlay.</p>
+<p>Article</p>
+<p>Dec 17, 2026</p>
+<h3>Offer zero data retention with Enterprise Frontier Safeguards to your eligible customers</h3>
+<p>Claude Platform</p>
+<p>Article</p>
+<p>Dec 16, 2026</p>
+<h3>Let users sign up and connect to your plugin with their Claude account</h3>
+<p>Developers can now add Claude as a sign in option for their plugin. Available today in beta.</p>
+<p>Claude apps</p>
+<p>Article</p>
+<p>Dec 16, 2026</p>
+<h3>Advancing Claude for Microsoft 365</h3>
+<p>Claude Enterprise</p>
+<p>Article</p>
+<p>Dec 15, 2026</p>
+<h3>Making Claude Science easier to use and share</h3>
+<p>Researchers can now use Claude Science alongside their other projects and tools in Claude.</p>
+<p>Claude Science</p>
+<p>Article</p>
+<p>Dec 15, 2026</p>
+<h3>Bringing Salesforce into Claude</h3>
+<p>Sellers can now research companies, prep for calls, review pipeline, and draft CRM updates with our new Salesforce in Claude plugin.</p>
+<p>Claude Enterprise</p>
+<p>Article</p>
+<p>Dec 14, 2026</p>
+<h3>Introducing a model router for Claude Enterprise</h3>
+<p>Claude Enterprise</p>
+<p>1 more</p>
+<p>: Claude apps</p>
+<p>Claude apps</p>
+<h2>Transform how your organization operates with Claude</h2>
+<p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
+<h3>Get the developer newsletter</h3>
+<p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
+<p>Please provide your email address if you'd like to receive our monthly developer newsletter. By submitting, you acknowledge the Anthropic <a href="https://www.anthropic.com/legal/privacy">Privacy Policy(opens in new tab)</a> and can unsubscribe at any time.</p>]]></content:encoded>
+    </item>
+    <item>
       <title>Introducing Claude Conjectures</title>
       <link>https://www.anthropic.com/conjectures</link>
       <guid isPermaLink="true">https://www.anthropic.com/conjectures?li=1</guid>
@@ -3119,303 +3568,6 @@
 <p>Sep 28, 2026</p>
 <h3>A new approach to agent security with Claude Managed Agents and NVIDIA</h3>
 <p>Note: This blog has been updated from its original version to include additional technical details on Claude Managed Agents.</p>
-<p>Claude Platform</p>
-<h2>Transform how your organization operates with Claude</h2>
-<p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
-<h3>Get the developer newsletter</h3>
-<p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
-<p>Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Introducing Claude for Manufacturing</title>
-      <link>https://claude.com/resources/articles/claude-for-manufacturing</link>
-      <guid isPermaLink="true">https://claude.com/resources/articles/claude-for-manufacturing?li=1</guid>
-      <pubDate>Thu, 12 Nov 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/bc121fc85136&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/bc121fc85136&amp;lang=en">English</a></p>
-<p>Today we’re launching <a href="http://claude.com/solutions/manufacturing">Claude for Manufacturing (opens in new tab)</a>, a plugin that includes skills for work from pricing a new job to diagnosing a stopped machine. An estimator can now have Claude read a customer’s request, compare costs on similar jobs, and draft the quote. The plugin works from a manufacturer’s own records through connectors to Autodesk Fusion, Infor, Microsoft 365, and Oracle NetSuite. Claude for Manufacturing is built so the person responsible can review and approve the work before it reaches a customer or supplier.</p>
-<p>Manufacturing teams can spend much of the day gathering information. In a 2025 Manufacturing Leadership Council survey, 79% of manufacturers said they <a href="https://manufacturingleadershipcouncil.com/survey-october/">enter data  (opens in new tab)</a>manually. With Claude carrying each process to the point of review, an estimator can focus on the price, a quality engineer on the fix, and a technician on what to check first.</p>
-<h2><strong>Skills built for manufacturers</strong></h2>
-<p>The plugin’s 17 skills cover sales, quality, operations, supply chain, design, and setup. Some handle a single task, while others run several in order, so Claude can carry a job through several steps until a person needs to review it. The skills can run processes that include:</p>
-<ul><li><strong>Quoting a new job</strong>: An estimator can ask Claude to read a customer’s request, list what’s missing, compare costs on similar jobs, and draft the quote for release.</li><li><strong>Investigating a failed inspection</strong>: A quality engineer can have Claude document the failure, check past reports for the same problem, rank the likely causes, and draft the corrective action report.</li><li><strong>Diagnosing a breakdown</strong>: A technician can have Claude read the sensor exports, repair notes, photos, and manual, then rank the likely causes for the technician to check and decide on next steps.</li><li><strong>Sourcing from another supplier</strong>: A buyer can have Claude prepare the request for quotes, then compare the bids that come back.</li><li><strong>Comparing designs with Autodesk Fusion</strong>: An engineer can have Claude generate variations from an existing model, score them against the engineer’s targets, and draft a decision memo.</li><li><strong>Reporting on production</strong>: A plant manager can have Claude compile production data into one report showing output against target, equipment downtime, and what the downtime and missed output cost.</li></ul>
-<p>These skills are a starting point. Organizations can build on them to fit their specific operations, and we plan to add new manufacturing skills over time.</p>
-<h2><strong>Connectors to manufacturing systems</strong></h2>
-<p>Claude for Manufacturing works with the software at the core of manufacturing operations, and that software stays central to how teams run the business:</p>
-<ul><li><strong>Autodesk Fusion</strong>: Engineers can compare more design options before choosing one, because Claude generates variations from their existing model.</li><li><strong>Infor</strong>: Buyers and planners can check purchase orders and stock before they act, because Claude looks them up in Infor.</li><li><strong>Microsoft 365</strong>: Quality engineers can bring procedures, supplier emails, and exported reports into one job, because Claude finds them in shared folders and inboxes.</li><li><strong>Oracle NetSuite</strong>: Estimators can price new work against actual orders, inventory, production steps, and job costs, because Claude pulls those records when it drafts a quote.</li></ul>
-<p>Manufacturers can also use the plugin with systems that have no connector. They save regular exports from those systems to Microsoft 365, and Claude works from the files to draft a quote or compile a production report.</p>
-<h2><strong>Making changes in Infor with Claude</strong></h2>
-<p>Infor, which makes core software for manufacturers, is also <a href="https://claude.ai/directory/infor">releasing its own plugin (opens in new tab)</a>. With the Infor connector in Claude for Manufacturing, teams can look up records. With Infor’s plugin, they can also make changes in Infor from Claude.</p>
-<p>For example, if a steel shipment slips by two weeks, a buyer can ask Claude which customer orders are affected and how much steel other sites have. Once the buyer approves, Claude can release a purchase order to another supplier and reschedule the affected production in Infor. Claude’s access follows the buyer’s Infor permissions.</p>
-<h2><strong>Manufacturing teams stay in control</strong></h2>
-<p>Skills are built to end with a user’s review, so an estimator checks and releases a quote, and a quality engineer verifies a fix for the corrective action report. To support that review, Claude can link figures and claims back to the underlying data and documents.</p>
-<p>Claude for Manufacturing doesn’t operate equipment. For that, Anthropic is developing the <a href="https://www.anthropic.com/news/model-hardware-standard-research-preview">Model Hardware Standard (opens in new tab)</a>, a research preview that gives programmable equipment a standard way to describe its measurements, settings, and safety limits.</p>
-<h2><strong>How to get started</strong></h2>
-<p>On Team or Enterprise plans, <a href="https://claude.ai/customize/plugins/id/45112ff2-6233-4954-b8ec-c448ef2d1e59%40anthropic-plugin-directory">install the plugin (opens in new tab)</a> and tell Claude, “Set us up.” Claude asks which systems the team uses, tests the connectors, and reports which skills can’t fully run yet.</p>
-<p>To see the plugin at work, <a href="https://claude.com/resources/webinars/claude-for-manufacturing-put-your-plants-know-how-to-work">register for our technical webinar (opens in new tab)</a> on November 17 at 11:00 a.m. ET. To talk through a company’s manufacturing systems, <a href="https://claude.com/contact-sales">contact our sales team (opens in new tab)</a>.</p>
-<p>Article</p>
-<p>Nov 12, 2026</p>
-<h3>Operate Claude Managed Agents inside your security perimeter</h3>
-<p>Introducing self-hosted Claude Managed Agents. Now you can run agents in your own environment, whether that’s in your own cloud or on-premise. You host the agents, credentials, and session history, and choose where requests to Claude are sent.</p>
-<p>Claude PlatformClaude Managed Agents</p>
-<p>Article</p>
-<p>Nov 12, 2026</p>
-<h3>Introducing Claude Meetings</h3>
-<p>Add Claude to your video call and get the work started while you talk</p>
-<p>Article</p>
-<p>Nov 10, 2026</p>
-<h3>Your apps can now open in Claude, and Claude can work in them</h3>
-<p>Our partners can now embed their apps directly in Claude, so you and Claude can work in the same tool, on the same screen, without switching tabs.</p>
-<p>Claude appsMCP</p>
-<p>Article</p>
-<p>Nov 10, 2026</p>
-<h3>More ways to work with Claude: Sheets, Whiteboards, and Interactive Connectors</h3>
-<p>Work at the speed of thought</p>
-<p>Claude apps</p>
-<h2>Transform how your organization operates with Claude</h2>
-<p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
-<h3>Get the developer newsletter</h3>
-<p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
-<p>Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Introducing Claude Meetings</title>
-      <link>https://claude.com/resources/articles/claude-meetings</link>
-      <guid isPermaLink="true">https://claude.com/resources/articles/claude-meetings?li=1</guid>
-      <pubDate>Thu, 12 Nov 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/779abe288b1c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/779abe288b1c&amp;lang=en">English</a></p>
-<p>Claude can now join your video calls as a visible participant, follow the conversation and start on work during the meeting. Claude Meetings is now in beta.</p>
-<p>Your team can ask Claude questions during the meeting, out loud or in chat. By default, Claude answers in writing, and it can use your connected tools with your permission.</p>
-<p><img src="https://assets.claude.com/c3058c8a8e4222788e9d908be5c697697137faaa.png" alt="screenshot off a meeting with Claude as a participant"></p>
-<p>Claude also works with you live to build docs, <a href="https://claude.com/resources/articles/sheets-whiteboards-data">whiteboards (opens in new tab)</a>, or other artifacts, while teammates on the invite refine them. Claude writes the notes and action items, so no one on the call has to.</p>
-<p>Claude Meetings is starting to roll out in beta on Team and Enterprise plans. Support for other video conferencing platforms is coming soon.</p>
-<h2>What it looks like</h2>
-<p>Say your team is planning a customer event, and Claude is on the call. You say, “Claude, start a doc for this plan.” Claude writes up what the team has said so far, and teammates on the invite can edit the plan while you keep talking.</p>
-<p>When you start discussing the budget, someone asks Claude what last year’s event cost. Claude asks for their approval to look it up, posts it in the meeting chat, and compares it to the current plan. When you start discussing timelines, someone asks Claude to put it on a whiteboard, and the team works on the schedule alongside the doc.</p>
-<p><img src="https://assets.claude.com/6230bdd7ee4d9bd1415ac139dc9e54e4f0defe0e.png" alt="Screenshot showing a meeting with customer plan"></p>
-<p>Before the meeting ends, someone asks Claude to share a recap with the team. After the call, any notes, action items, plan, and whiteboard are on the meeting’s page in <a href="http://claude.ai">claude.ai (opens in new tab)</a>.</p>
-<p><img src="https://assets.claude.com/a8f4de962073f5e5b755fbefdb73a4bc4a764785.png" alt="Screenshot showing a meetings document in progress"></p>
-<p>Later, you can go back to meetings you were part of and ask Claude about them, or add Claude to the next one from your calendar in claude.ai.</p>
-<p>We’re working with partners like Gong, Attention, Granola, Fireflies.ai, Otter, and Plaud, so you’ll soon be able to send a meeting’s transcript to the tools your team already uses.</p>
-<h2>Security and privacy</h2>
-<p>Claude adds a separate page for each meeting in <a href="http://claude.ai">claude.ai (opens in new tab)</a> with the notes, transcript, and anything it built. People from your organization on the invite can see it and edit what Claude made, and it can be shared with others in your organization from the page.</p>
-<p>By default, Claude is set to stay out of calls when someone from outside your organization is invited, and to leave if someone from outside joins partway through. An admin can allow Claude on calls with outside guests. On those calls, Claude posts its notice in the call’s chat but doesn’t reply there, and what guests say is included in the notes and transcript.</p>
-<p>Claude uses each person’s connected tools with that person’s permission. It asks the first time, and a yes applies going forward. For now, when someone asks out loud, Claude asks each time to confirm who’s speaking. An answer posted in the call’s chat is visible to everyone on the call.</p>
-<p>When Claude joins, it appears as a participant and posts a notice in the call’s chat. It saves a transcript, summary, and screen descriptions, not audio.</p>
-<p>Before you add Claude or turn on auto-join, make sure everyone on your calls is OK with being transcribed.</p>
-<h2>Getting started</h2>
-<p>Claude joins when someone adds it or has auto-join on. Support is currently available for Google Meet, with other platforms coming soon. On Team plans, inviting Claude to your meetings is available by default, and an admin can turn it off. On Enterprise plans, an admin turns it on for all or part of the organization. While it’s in beta, it isn’t available to some organizations, including those with zero data retention (ZDR), HIPAA-ready configuration, or customer-managed encryption keys (CMEK).</p>
-<p>During the beta, Claude’s notes and transcripts are free on Team and Enterprise plans. So are its answers in your calls, unless an answer uses one of your connected tools, which counts toward your plan’s usage. The docs, <a href="https://claude.com/resources/articles/sheets-whiteboards-data">whiteboards, (opens in new tab)</a> and other artifacts Claude makes in a call are free through February 10, 2027.</p>
-<p>Setup steps are in the <a href="https://support.claude.com/en/articles/18325154">Help Center</a>.</p>
-<p>Article</p>
-<p>Nov 12, 2026</p>
-<h3>Operate Claude Managed Agents inside your security perimeter</h3>
-<p>Introducing self-hosted Claude Managed Agents. Now you can run agents in your own environment, whether that’s in your own cloud or on-premise. You host the agents, credentials, and session history, and choose where requests to Claude are sent.</p>
-<p>Claude PlatformClaude Managed Agents</p>
-<p>Article</p>
-<p>Nov 12, 2026</p>
-<h3>Introducing Claude for Manufacturing</h3>
-<p>A new plugin with 17 skills and four connectors helps manufacturers draft quotes, quality reports, and supplier requests from the systems they already run.</p>
-<p>Article</p>
-<p>Nov 10, 2026</p>
-<h3>Your apps can now open in Claude, and Claude can work in them</h3>
-<p>Our partners can now embed their apps directly in Claude, so you and Claude can work in the same tool, on the same screen, without switching tabs.</p>
-<p>Claude appsMCP</p>
-<p>Article</p>
-<p>Nov 10, 2026</p>
-<h3>More ways to work with Claude: Sheets, Whiteboards, and Interactive Connectors</h3>
-<p>Work at the speed of thought</p>
-<p>Claude apps</p>
-<h2>Transform how your organization operates with Claude</h2>
-<p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
-<h3>Get the developer newsletter</h3>
-<p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
-<p>Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Using Claude Opus 5.5 as your daily driver for knowledge wor…</title>
-      <link>https://claude.com/resources/articles/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work</link>
-      <guid isPermaLink="true">https://claude.com/resources/articles/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work?li=1</guid>
-      <pubDate>Thu, 12 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Full title: Using Claude Opus 5.5 as your daily driver for knowledge work</description>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/21c1ce1eda76&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/21c1ce1eda76&amp;lang=en">English</a></p>
-<p>Claude Opus 5.5 is now the default model in Claude on Pro, Max, Ultra, and Team plans. We recommend it as your daily driver for knowledge work, meaning the model you leave selected when you work with Claude on research, analysis, and writing or producing memos, reports, spreadsheets, and decks.</p>
-<p>If you or your team have been using Sonnet for daily work and saving Opus for heavy analysis or complex projects, it’s worth reconsidering because a more capable model can finish a task by doing less work, which <a href="https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence">can then offset much of its higher price per token</a>.</p>
-<p>Here's how the current models compare:</p>
-<table><thead><tr><th><strong>Model</strong></th><th><strong>Use it for</strong></th><th><strong>Price per million tokens (input / output)</strong>*</th><th><strong>Relative speed</strong></th></tr></thead><tbody><tr><td>Claude Haiku 5.5</td><td>Quick lookups and high-volume work where speed matters most</td><td>$0.10 / $0.50</td><td>Fastest</td></tr><tr><td>Claude Sonnet 5.5</td><td>Quick, well-scoped tasks, and polished documents, slides, and spreadsheets from a clear brief</td><td>$2 / $10</td><td>Fast</td></tr><tr><td>Claude Opus 5.5</td><td>Most knowledge work: research, analysis, and finished docs, decks, and spreadsheets that need judgment</td><td>$4 / $20</td><td>Moderate</td></tr><tr><td>Claude Fable 5.2</td><td>The most ambitious, open-ended technical work, in fields like coding, finance, and the sciences</td><td>$8 / $40</td><td>Moderate</td></tr></tbody></table>
-<p>**Prices are for usage billed by the token (<a href="https://platform.claude.com/docs/en/models/opus-5-5/overview">model comparison</a>). Haiku 5.5's prices apply to prompts up to 100k tokens, and longer prompts cost $0.50 / $2.50. On Pro, Max, Ultra, and Team plans, higher-priced models use your limits faster. Pro plans and standard seats on Team and seat-based Enterprise plans don’t include Fable 5.2 in their limits outside limited-time launch offers, so it runs on usage credits.*</p>
-<p><a href="https://www.anthropic.com/claude-haiku-5-5"><strong>Haiku 5.5</strong></a> is our fastest and least expensive model, built for quick lookups and high-volume work like writing summaries and sorting data. This is our first Haiku model with effort controls, so you can ask for a more careful pass before switching to a larger model. It’s best suited to short, narrowly scoped tasks. For longer analysis, switch to Opus 5.5.</p>
-<p><a href="https://www.anthropic.com/claude-sonnet-5-5"><strong>Sonnet 5.5</strong></a> is faster and cheaper than Opus 5.5 for well-scoped tasks that have a clear brief. This could be asking Claude to turn finished notes into a polished document, or to build a deck using a slide template. At higher-effort settings, however, cost per task with Sonnet 5.5 gets close to Opus 5.5, so if you find yourself pushing Sonnet to Extra high or Max effort, consider switching to Opus 5.5.</p>
-<p><strong><a href="https://www.anthropic.com/claude-opus-5-5">Opus 5.5</a> </strong>is built for complex work that needs careful judgment, like research, financial analysis, and producing finished docs, decks, and spreadsheets. We share details on why we recommend Opus 5.5 for daily knowledge work later.</p>
-<p><a href="https://www.anthropic.com/claude-fable-and-mythos-5-2"><strong>Fable 5.2</strong></a> is best for your most demanding reasoning and long-running work, like deep multi-step research or coding that you can hand off to a large team of subagents that run for hours. For most knowledge work, start with Opus 5.5 and move to Fable 5.2 when a project’s scope and complexity calls for it. Fable 5.2 is available on all paid plans, though <a href="https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan">how it draws on your usage</a> depends on your plan.</p>
-<p>Whichever model you're on, if Claude didn’t do as well as you expected, try a higher effort first before moving up a model. If it had the context, clearly tried, and still got it wrong, move up a model.</p>
-<h2><strong>Opus 5.5 does its best work on documents, research, finance, and charts</strong></h2>
-<p>Opus 5.5 follows instructions precisely and stays in scope, so the spreadsheets, slides, and documents it produces often need little editing. It's careful with figures and sources, too. In one internal research test, Opus 5.5 wrote reports on a company's quarterly performance using only a saved snapshot of the web, in which the company’s earnings release was hard to locate. An automated grader checked every figure and quote against the pages in that snapshot, under a condition that the report would fail if even a single figure or quote was invented. Across effort settings, 16 of its 18 reports passed.</p>
-<p>Its writing is clearer than that of earlier models, too. Opus 5.5 puts the most important information first, uses less jargon, and follows the writing rules you give it, and on longer tasks it says plainly what it did, what it found, and what it needs from you. That also makes its work easier to check, which we count as a safety benefit as well as a practical one.</p>
-<p>John Ruelas, a staff software engineer at Ramp, <a href="https://www.anthropic.com/claude-opus-5-5">said</a>: “It writes like a good colleague, and follows our writing rules. A design spec came out usable with very minimal edits, and when it rewrote one of our prompts I preferred its version to my own.”</p>
-<p>Financial analysis is another strength. Opus 5.5 reads dense filings, financial models, and charts accurately and keeps track of context across a whole project or deal. In another internal test, it analyzed a proposed merger between two fictional HR software companies, building a financial model in Excel and then turning it into an executive presentation on whether the deal made sense at its price. It finished in 63 minutes, compared with 93 for Opus 5 on the same task, at half the cost, with a more thorough model, and an easier-to-read presentation.</p>
-<p>Frank Corrao, who leads central equity quant research engineering at investment firm Walleye Capital, <a href="https://www.anthropic.com/claude-opus-5-5">said</a> that at higher effort settings, Opus 5.5 “detected that the minute indexing in our own instructions was off by one and corrected for it, noting that this would cost it points with the grader. It was right, and no model we’ve tested had caught and acted on that before.”</p>
-<p>Opus 5.5 is our best Opus model for vision. It reads dense documents, charts, screenshots, and diagrams accurately, which makes it reliable for pulling data out of documents. Even at its lowest effort setting, it read values off dense charts more accurately than Opus 5 did at its highest.</p>
-<h2><strong>Getting more out of Opus 5.5</strong></h2>
-<p>Each new model is a reason to retest what you hand to Claude and to drop prompting habits built for older models.</p>
-<h3><strong>Try these tasks first</strong></h3>
-<ul><li><strong>Ask for a finished file.</strong> If you want a spreadsheet or a document, ask for the spreadsheet or document rather than an outline to build from. More often than not, Opus 5.5 can get from your request to the finished file in one pass.</li><li><strong>Have it check long documents.</strong> Give it a long plan, report, or deck and ask it to find mistakes and inconsistencies. Opus 5.5 catches details that are easy to miss in long documents, such as a chart in a deck that doesn’t match its source data.</li><li><strong>Hand it a research question.</strong> Ask a question without a set answer and have it pull sources together, work through long documents, and write up what it finds as a memo, report, or deck.</li><li><strong>Try visual work.</strong> Its vision gains carry over to design, so try it for prototyping an interface, building a website, or illustrating a concept.</li></ul>
-<p><img src="https://assets.claude.com/43af7ca2d9f20a0722825b0c207cd80af4d3fdab.png" alt="illustration of tasks for claude opus 5.5"></p>
-<h3><strong>Change these prompting habits</strong></h3>
-<ul><li><strong>Connect Claude to your work files and systems.</strong> This is one of the most useful steps for getting output that fits your work, because when Claude can reach your files and systems through connectors, it can go get what a task needs instead of working only from what you paste in. On Team and Enterprise plans, an owner has to turn a connector on before members can use it.</li><li><strong>Say what done looks like in your first message.</strong> Instead of prompting Claude with instructions one at a time, describe your goal, the finished output, and when you want it to stop and ask. Opus 5.5 carries long, multipart work through to the end better than Opus 5 did.</li><li><strong>Delete “think hard” and “think carefully.”</strong> Thinking is always on for Opus 5.5, and it decides how much to think based on your request and the effort level. In our testing, removing those lines made replies start sooner, with no clear drop in quality.</li><li><strong>Start at Medium effort.</strong> Medium is the default for Opus 5.5, and on our coding and knowledge-work evaluations, Opus 5.5 at Medium matched or beat Opus 5 at High. Higher settings think longer and cost more without always producing better work, so move up to High when Medium stalls. To change the setting, click the model name next to the send button and choose Effort.</li><li><strong>Attach the chart instead of retyping it.</strong> Share the chart, screenshot, or diagram itself rather than copying its numbers into the prompt. Workarounds built for earlier models, like transcribing a chart's values, may no longer be needed.</li><li><strong>Name the styles you don't want.</strong> For design work, a general instruction like “avoid a generic look” tends to swap one default style for another. Naming specific patterns to avoid, such as a cream background or pill-shaped buttons, works better.</li><li><strong>Give it your house style.</strong> Paste your brand or writing guidelines into the request, or point Claude to your best existing decks, for example in a Google Drive folder it can reach through a connector, and ask it to match them. Expect a few rounds before it's exactly right.</li></ul>
-<p><img src="https://assets.claude.com/d61fa79e1e1a38bd6ad4547ddb66c993ef569705.png" alt="illustration of prompting habits for claude opus 5.5"></p>
-<p>The effort finding held for early testers, too. Zimu Li, Member of Technical Staff at Factory, <a href="https://www.anthropic.com/claude-opus-5-5">said</a>, “Claude Opus 5.5 is the first model we’d default to at medium effort. In our testing it matched Opus 5 on high effort, while using 20 to 25% fewer output tokens.”</p>
-<h2><strong>Testing Opus 5.5 on a demo project</strong></h2>
-<p>Here's what all this looks like on one project we worked through in a demo. At a hypothetical retail company, revenue growth had slowed over the past year, leadership had four theories about why, and an analyst had a folder of material: spreadsheets of sales by store, PDFs from the latest leadership off-site, and other files. With Opus 5.5 at Medium effort, the prompt read, roughly:</p>
-<p><code>Growth slowed a lot this year. Leadership has a couple of theories about why; they're in [my manager's] note. Everything I have is in the uploaded folder. Please test each of the four theories against the data and tell me which ones hold up.</code></p>
-<p>The prompt doesn't tell Claude to think hard, and it doesn't say which file to check for which theory. It states the goal and what the final output looks like, and leaves the approach to Claude.</p>
-<p>Claude found that the data didn't support any of the four theories, though one couldn't be fully ruled out. It then proposed an explanation that nobody had raised: new stores had opened too close to existing ones and were drawing sales away from them. The pattern was a little unclear with the stores listed by city, and clear once they were filtered by proximity to a new store. Claude backed the finding with a regression of the sales impact against that distance.</p>
-<p>Next, Claude turned the analysis into a document that holds charts and interactive elements alongside text, including a slider showing how sales change with the distance between a new store and an existing one. A teammate reviewed the doc at the same time.</p>
-<p>The manager then asked Claude to turn the doc into board slides that opened with the answer. For teammates who don't use Claude, docs export to Word, PDF, or Google Docs, and decks export to PowerPoint, PDF, or Google Slides.</p>
-<p>To see the whole project, including the Q&amp;A, <a href="https://claude.com/resources/webinars/opus-5-5-for-work">watch the Opus 5.5 for Work session on demand</a>.</p>
-<h2><strong>Try Opus 5.5 on your own work</strong></h2>
-<p>Pick something you'd normally split across several requests, like a research memo, a variance analysis, or a deck built from an existing doc. Give Opus 5.5 the files and a description of the finished result in one message, leave it at Medium effort, and compare the result with what you're used to getting from other models.</p>
-<p>Article</p>
-<p>Nov 12, 2026</p>
-<h3>Operate Claude Managed Agents inside your security perimeter</h3>
-<p>Introducing self-hosted Claude Managed Agents. Now you can run agents in your own environment, whether that’s in your own cloud or on-premise. You host the agents, credentials, and session history, and choose where requests to Claude are sent.</p>
-<p>Claude PlatformClaude Managed Agents</p>
-<p>Article</p>
-<p>Nov 12, 2026</p>
-<h3>J. Crew brings its signature approach to styling to life with Claude</h3>
-<p>J.Crew's new Style Advisor uses Claude to offer a more personalized way to shop online, with complete looks instead of individual products.</p>
-<p>Claude Code</p>
-<p>Article</p>
-<p>Nov 12, 2026</p>
-<h3>Introducing Claude for Manufacturing</h3>
-<p>A new plugin with 17 skills and four connectors helps manufacturers draft quotes, quality reports, and supplier requests from the systems they already run.</p>
-<p>Article</p>
-<p>Nov 12, 2026</p>
-<h3>Introducing Claude Meetings</h3>
-<p>Add Claude to your video call and get the work started while you talk</p>
-<h2>Transform how your organization operates with Claude</h2>
-<p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
-<h3>Get the developer newsletter</h3>
-<p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
-<p>Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Your apps can now open in Claude, and Claude can work in the…</title>
-      <link>https://claude.com/resources/articles/interactive-connectors-full-tool</link>
-      <guid isPermaLink="true">https://claude.com/resources/articles/interactive-connectors-full-tool?li=1</guid>
-      <pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Full title: Your apps can now open in Claude, and Claude can work in them</description>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/19f8bc589a9b&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/19f8bc589a9b&amp;lang=en">English</a></p>
-<p>Earlier this year, we launched <a href="https://claude.com/resources/articles/interactive-tools-in-claude">interactive connectors (opens in new tab)</a> to bring a small live view of tools into Claude. Starting today, where a connector supports it, you can open a tool beside your conversation or expand it to full screen, and ask Claude to work alongside you and make changes directly.</p>
-<p>This is rolling out on the web and in the Claude desktop app on all plans, as part of the <a href="https://claude.com/resources/articles/cowork-is-now-claude">new Claude experience (opens in new tab)</a> that brings chat and Cowork together. You’ll see these features once your account is updated with the new Claude or your organization turns it on.</p>
-<p>What’s new:</p>
-<ul><li><strong>Claude can work in your open tools.</strong> You can ask Claude to make changes to a page, row, or file that you have open and approve its actions the same way you approve a connector’s actions. Changes appear in the tool as Claude makes them, so you can keep working right alongside it.</li><li><strong>The whole tool</strong> <strong>opens next to your conversation.</strong> You can work in the tool and hide the chat or go full screen when you need room. For tools like Confluence or Notion, that means you get the full editor, signed into your own account, rather than a limited preview.</li><li><strong>Open a connected tool directly, without having to write a Claude prompt. </strong>When you want Claude’s help, you can ask from the same screen.</li><li><strong>Pin the tools you use most.</strong> You can arrange them alongside your artifacts and access them with one click in your sidebar and the + menu.</li></ul>
-<h2>Work with Claude in the tools you use</h2>
-<p>We’re starting with a small group of tools from our directory, including Asana, Canva, Carta, Dropbox, monday.com, Smartsheet, Vercel, and Webflow.</p>
-<p>Here’s what you can do with some of the tools available in Claude today:</p>
-<ul><li><strong>Adobe.</strong> Ask Claude to retouch, edit and add effects to photos; highlight, edit and redact PDFs.</li><li><strong>Atlassian.</strong> Open a Confluence page beside your chat, ask Claude to write and edit, and review its changes live on the page.</li><li><strong>Box.</strong> Open a Box file beside your chat, ask Claude to revise it, and compare the versions side by side before you keep the changes.</li><li><strong>HubSpot. </strong>Prioritize pipeline tasks and follow-ups, then act on them in Claude.</li><li><strong>Notion.</strong> Ask Claude to create a Notion doc or database. Build as you chat, or edit it yourself, without leaving Claude.</li></ul>
-<p><img src="https://assets.claude.com/98d2cbf9c0392a81da0d53ea7666bf08528db80e.png" alt="Logos of 13 tools that support interactive connectors in Claude"></p>
-<p>Figma, Harvey, and Shopify are also building integrations, and we encourage other developers to do the same.</p>
-<h2>For developers: built on MCP Apps</h2>
-<p>Interactive connectors run on MCP Apps, the open extension to the <a href="https://modelcontextprotocol.io/docs/getting-started/intro">Model Context Protocol (opens in new tab)</a> that lets an MCP server bring its own interface into AI applications. An MCP App you build isn’t limited to Claude and can run in any AI application that supports the <a href="https://modelcontextprotocol.io/extensions/apps/overview">extension (opens in new tab)</a>.</p>
-<p>Until now, MCP Apps in Claude have mainly appeared as interactive views in the conversation. Claude now supports more of the extension, such as app tools, along with embedded sites, so a developer’s full app can run inside Claude.</p>
-<p>Support for these capabilities is in public preview for developers. Developers can start building with them today. Read our <a href="https://claude.com/docs/connectors/building/mcp-apps/getting-started">docs (opens in new tab)</a> to start building.</p>
-<h2>Getting started</h2>
-<p>You can connect the tools we mention above from the <a href="https://claude.ai/directory/featured/interactive-connectors">directory (opens in new tab)</a>, then open any tool from your chat or pin it to your sidebar.</p>
-<p><strong>For admins:</strong> If your organization already allows all of a connector’s tools, its new features appear as they roll out. Admins can restrict a connector’s tools the same way they do today.</p>
-<p>Article</p>
-<p>Nov 10, 2026</p>
-<h3>More ways to work with Claude: Sheets, Whiteboards, and Interactive Connectors</h3>
-<p>Work at the speed of thought</p>
-<p>Claude apps</p>
-<p>Article</p>
-<p>Nov 10, 2026</p>
-<h3>Introducing Claude Whiteboards, Claude Sheets, and Claude Data</h3>
-<p>Now you can brainstorm on whiteboards, build sheets, and share data directly in Claude.</p>
-<p>Claude apps</p>
-<p>Article</p>
-<p>Nov 9, 2026</p>
-<h3>Claude Fable 5.2 and Mythos 5.2</h3>
-<p>Introducing Claude Fable 5.2 and Claude Mythos 5.2, our new models for the hardest technical challenges.</p>
-<p>Claude apps</p>
-<p>Claude Code</p>
-<p>1 more</p>
-<p>: Claude Platform</p>
-<p>Claude Platform</p>
-<p>(opens in new tab)</p>
-<p>Article</p>
-<p>Nov 5, 2026</p>
-<h3>Introducing Personal Finance in Claude</h3>
-<p>Ask Claude about your money and get straight answers from the accounts you connect.</p>
-<h2>Transform how your organization operates with Claude</h2>
-<p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
-<h3>Get the developer newsletter</h3>
-<p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
-<p>Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>How Curative is building a national provider network with ag…</title>
-      <link>https://claude.com/resources/articles/how-curative-is-building-a-national-provider-network-with-agents-on-claude</link>
-      <guid isPermaLink="true">https://claude.com/resources/articles/how-curative-is-building-a-national-provider-network-with-agents-on-claude?li=1</guid>
-      <pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Full title: How Curative is building a national provider network with agents on Claude</description>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/6f42239c080a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/6f42239c080a&amp;lang=en">English</a></p>
-<p><em>In our series, <strong>How startups build with Claude</strong>, we highlight how startups are transforming their industries with AI. In this article, we share how Curative built a hierarchy of agents on Claude to sign provider contracts about 50 times faster than its team did in 2025.</em></p>
-<table><thead><tr><th>The quick pitch</th><th></th></tr></thead><tbody><tr><td>Name</td><td>Curative</td></tr><tr><td>Founded</td><td>2020; launched its health plan in 2022</td></tr><tr><td>Founders</td><td>Fred Turner (CEO), Isaac Turner (CTO), Tami Wilson-Ciranna (President)</td></tr><tr><td>Stack</td><td>Claude Platform, Claude Code, bespoke claims system</td></tr><tr><td>Growth</td><td><a href="https://www.businesswire.com/news/home/20251202857803/en/Curative-Raises-$150-Million-in-Series-B-Funding-to-Redefine-the-Future-of-Health-Insurance">$150M Series B at a $1.275B valuation. 165,000+ members and 1,200+ employers</a> (Dec 2025). 23,000 provider contracts signed with Gwen. 2,000 to 2,400 new contracts a week, up from 2,100 in all of 2025.</td></tr></tbody></table>
-<p><a href="https://curative.com/">Curative</a> sells health insurance to employers, with $0 copays and $0 deductibles for in-network care once members complete a Baseline Visit. Curative didn’t start out in insurance. It started as a lab startup and ended up processing 10% of all US COVID-19 tests according to their internal estimates. As a result, they started working with nearly every insurer in the country.</p>
-<p>Its British founders, used to a system where patients don’t pay for care, saw inefficiencies and set out to build a payer focused on prevention. They realized they had significantly underestimated how hard building a national network would be.</p>
-<p>“Sometimes naivety is good in startups, because you don’t know that it’s impossible. And then along the way you figure out a way to make it not impossible,” said Curative CEO Fred Turner. “Last year we signed 2,100 contracts, twice as many as we did the year before, but at 2,000 a year, we realized it would still be a 30-year build. There is a reason there are only a handful of national networks and they were all built about 30 years ago.”</p>
-<p>Curative needed to accelerate contract signings, but hiring alone couldn’t close a gap that size.</p>
-<p>Their solution: Gwen, an agent that works one provider deal from initial outreach to signature, surrounded by smaller agents that review its rates, check its messages, answer its questions, and escalate to humans for non-standard pricing.</p>
-<p><img src="https://assets.claude.com/b72a4b872ebbed253dc2492d8d0db2c4664b6b2f.png" alt="Diagram of Gwen, Curative’s provider deal agent on Claude Opus, showing what it reads, the actions it takes, and the Haiku judge, Sonnet rate reviewer, and person who check its work."></p>
-<p>Here is how they built it and what broke along the way.</p>
-<h2><strong>Gwen: the provider contracts agent</strong></h2>
-<p>Gwen works both inbound and outbound leads. Each run of Gwen handles a single provider, mostly on Claude Opus, so nothing from other deals influences it.</p>
-<p>For example, if a practice fills in the form on Curative’s website, Gwen will research the practice and reply with proposed rates based on a purchased claims data set and price-transparency files payers are now required to publish. Gwen will show providers these market rate data to help with negotiations.</p>
-<p>The rate reviewer runs on Sonnet. When Gwen wants to exceed its standard rate template, it writes out why, and the reviewer decides whether the rate makes sense.</p>
-<p>“For a long time there was a big approval queue where Gwen had to get rates approved if she wanted to go a certain amount above the template, but we relaxed over time. Having a second agent review rates worked better than just giving Gwen more authority,” said Fred.</p>
-<p>The Sonnet rate reviewer clears about two-thirds of Gwen’s requests and then anything non-standard goes to Fred for approval.</p>
-<p>“The requests I see are from a big medical group or someone with a weird request that would come to me even if this wasn’t an agent-led motion,” said Fred.</p>
-<p>Outbound deals take more persistence, because practices are busy. Some providers’ replies come after the fourteenth email and the ninth fax.</p>
-<p>Image used with permission from Curative.</p>
-<p>A judge, which runs on Haiku, reads every communication before it’s sent. Curative added it after Gwen copied providers on internal notes about how high it could go. A blocked message comes back with the reason, so Gwen can rewrite it and try again.</p>
-<p>Each contract takes about 20 million tokens to complete, roughly a tenth of the original cost. These efficiencies enable one of Curative’s core strategies: signing smaller providers that have often been overlooked by larger networks.</p>
-<p>“The agent will happily give you the same level of attention whether you are a large hospital system or if you’re a solo provider,” Fred explained. “From that agent’s perspective, this provider is its only focus.”</p>
-<p>During negotiations, Gwen checks practice redlines against Curative’s policy document, then writes Python to merge both sides’ changes into a final document.</p>
-<p>From form to signature, the process can be as quick as an hour. Once the contract is signed, a separate credentialing agent checks the provider’s licenses, and agents load the provider’s data and contract so claims can price against it.</p>
-<p>Curative’s contracting team has grown from 45 to about 55 people since Gwen launched, each about 2.5 times as productive. They hand Gwen cold outreach and paperwork and take over warm leads by phone. Curative pays its contracting team on Gwen’s deals too, so people and agents share one target.</p>
-<p>“People’s work becomes more about the relationship and less about paperwork,” said Fred.</p>
-<p>Fred also believes faster contracting helps small practices stay independent. “If you start a medical practice and it takes three months to get in network and credentialed, you’re just not getting paid for three months,” he said.</p>
-<p>Gwen is not Curative’s only agent. Brad, another Opus-based agent, helps sell Curative’s plan to employers, mainly through brokers. Brad follows up with brokers on each quote and helps underwriters move faster by pulling employee data out of the spreadsheets underwriters used to scrub by hand.</p>
-<p>Using human-agent teams, Curative can now answer emailed or faxed claims disputes in under 30 minutes, with a letter specific to that claim. “Claims dispute responses used to take about 90 days and now take under 30 minutes by email or fax,” said Fred. “Most payers use a set of templates that are mail-merged together. That leaves a provider deeply unsatisfied, because usually the template doesn’t actually explain what’s going on. Now providers get a customized letter that explains the specifics of the individual claim, what’s happening, and why.”</p>
-<p>All of their agents sit on bespoke claims, prior authorization, and finance systems that 13 engineers rebuilt this year with Claude Code. The team had once sized building a claims system alone at 100 engineer-years.</p>
-<p>“We’re not trying to plug [these agents] into a claim system,” Fred said. “The claim system is Python running in AWS, and it has an MCP and it has an API, and Claude wrote it, so it understands it.”</p>
-<h2><strong>What Curative learned from building agents that negotiate with people</strong></h2>
-<p>Here’s what the Curative team learned about how to build agents that negotiate with people.</p>
-<ul><li><strong>Start with one general tool.</strong> “We started off with, ‘Oh, we’ll have tools,’ and that doesn’t work that well, because redlining is quite complex,” Fred said. “What we found works best is that the model just has one tool, which is run Python, and it does all the redlining with a docx library. It works beautifully.”</li><li><strong>Meet people on their channel.</strong> A fax tool more than doubled Gwen’s win rate. Many providers now handwrite on a printed fax and fax it back. “It’s meeting people where they are,” said Curative CTO Isaac Turner. “Yes, they have email, but really they’re comfortable in fax.”</li><li><strong>Keep each run isolated.</strong> One Gwen run sees one provider and keeps no memory across deals. Brad, Curative’s sales agent, does keep memories, which works but needs care. “You can end up making notes that are wrong and then get into these doom loops, where it has a bad memory that can never be cleared,” Fred noted.</li><li><strong>Improve the system from outside the run.</strong> Every few days, Fred gives Claude Code the same prompt: sample the last 10,000 runs, flag anything weird, and open a PR to fix it. “The improvement loops come from running Claude Code over lots of historic conversations and asking how could this have gotten better,” he said.</li><li><strong>Experiment away from PHI first.</strong> For a long time Gwen was barred from protected health information (PHI), so early mistakes were in lower-risk settings. Where agents touch PHI now, back-end controls limit what enters a conversation, and agent activity is logged for audit. “We learned how to do it there and then transferred it over into PHI land,” said Fred. Signing Business Associate Agreements (BAAs), the contracts HIPAA requires before a vendor can handle PHI, has gotten easier too. “Anthropic especially has been very good about getting HIPAA-compliant versions of the latest services out very quickly,” said Isaac. “We’ve been able to onboard these new technologies very quickly despite it being regulated.”</li><li><strong>Watch what the agent starts doing on its own and make sure it matches your risk profile.</strong> When providers asked for a flyer to share internally, Gwen made one with its Python tool, with no policy telling it to. When a front desk turned away a member at an in-network practice, Gwen asked the office to train its staff, then checked that the member got in.</li></ul>
-<h2><strong>Where Curative is going next</strong></h2>
-<p>Next, Curative plans to bring agents to care navigation, extending the reach of the 130 people who guide and coach its members.</p>
-<p>Fred expects agents on the provider side too. A large share of claims disputes already appear to be written by agents, and he hopes providers will use agents to negotiate contracts. “There’s a clearing price, and the faster you find the clearing price, everybody can get on with providing care,” he said.</p>
-<table><thead><tr><th>Best practices from the Curative team</th><th></th></tr></thead><tbody><tr><td>How much authority should an agent start with?</td><td>Less than you think it can handle. Gwen began with a human approval queue for any rate above the template. Curative loosened the limits in steps and for more deterministic decisions, then added the rate reviewer, with Fred still approving what it doesn’t clear.</td></tr><tr><td>What happens when the agent gets it wrong?</td><td>Plan for it, and compare it with the alternative. “The bar isn’t perfect,” Isaac said. “The bar is, if you had a thousand people signing contracts, how many mistakes would they make that you regret?”</td></tr><tr><td>How do you audit hundreds of thousands of messages?</td><td>Log everything, put a judge agent on every outbound message, and have Claude Code sample the runs.</td></tr></tbody></table>
-<p><em>Start building with the <a href="https://platform.claude.com">Claude Platform</a> today.</em></p>
-<p>Article</p>
-<p>Nov 9, 2026</p>
-<h3>Safely scaling multi-agent teams with Claude Fable 5.2</h3>
-<p>How a team of 1,000 agents running an early version of Claude Fable 5.2 reproduced a formal proof of Fermat's Last Theorem with general tools, a shared database, and layered safety controls.</p>
-<p>(opens in new tab)</p>
-<p>Article</p>
-<p>Nov 9, 2026</p>
-<h3>Which Claude model should you build with?</h3>
-<p>How to choose between Claude Fable 5.2, Opus 5.5, Sonnet 5.5, and Haiku 5.5 by task, cost, and effort level.</p>
-<p>Claude PlatformClaude Code</p>
-<p>(opens in new tab)</p>
-<p>Article</p>
-<p>Oct 27, 2026</p>
-<h3>Manage costs and demonstrate ROI for Claude Code on Google Cloud</h3>
-<p>Best practices for managing costs and measuring return on investment for Claude Code on Google Cloud.</p>
-<p>Claude Code</p>
-<p>Article</p>
-<p>Oct 22, 2026</p>
-<h3>Building agents: When to fold subagents into your main agent loop</h3>
-<p>When building agents in Claude Platform, using fewer subagents in favor of progressively disclosed context and tools can improve quality while reducing cost and latency. Here’s when and how to migrate.</p>
 <p>Claude Platform</p>
 <h2>Transform how your organization operates with Claude</h2>
 <p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>

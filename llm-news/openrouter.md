@@ -1,6 +1,6 @@
 # OpenRouter (模型统一网关) 文章归档
 
-> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2026-12-16**（标题自动汉化、附发布日期与原文链接）。
+> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2026-12-19**（标题自动汉化、附发布日期与原文链接）。
 > 厂商：OpenRouter (模型统一网关)（`openrouter`） ｜ [返回订阅源总览](../llm-news-feeds.md)
 
 ## 订阅入口
@@ -154,7 +154,7 @@
 143. [OpenRouter 可靠性和自动故障转移：请求如何保持成功](https://openrouter.ai/blog/insights/reliability-failover/)（2026-06-12） <!--orig:OpenRouter Reliability & Automatic Failover: How Requests Keep Succeeding-->
 144. [用 Fusion 超越前沿模型表现](https://openrouter.ai/blog/announcements/fusion-beats-frontier/)（2026-06-12） <!--orig:Surpassing Frontier Performance with Fusion-->
 145. [开饭了](https://openrouter.ai/blog/insights/dinner-is-served/)（2026-06-11） <!--orig:Dinner is Served-->
-146. [什么是 LLM 网关？您的应用与 AI 模型之间缺失的一层](https://openrouter.ai/blog/insights/llm-gateway/)（2026-06-11） <!--orig:What Is an LLM Gateway? The Missing Layer Between Your App and AI Models-->
+146. [什么是 LLM 网关？您的应用与 AI 模型之间缺失的一层](https://openrouter.ai/blog/insights/llm-gateway/)（2026-06-11） <!--orig:What Is an AI Gateway? Architecture, Routing, and How to Choose One-->
 147. [Advisor：给任意模型一条通往更强模型的求助线](https://openrouter.ai/blog/announcements/advisor-server-tool/)（2026-06-10） <!--orig:Advisor: Give Any Model a Lifeline to a Smarter One-->
 148. [Gemini 2.5 Flash API - 定价、快速入门和提供商比较](https://openrouter.ai/blog/tutorials/gemini-25-flash-api-pricing-quickstart-provider-comparison/)（2026-06-09） <!--orig:Gemini 2.5 Flash API - Pricing, Quickstart & Provider Comparison-->
 149. [欧盟 AI 法案与科罗拉多州 ADMT 合规：AI 智能体的人工监督](https://openrouter.ai/blog/tutorials/human-oversight-eu-ai-act-compliance-agent-sdk/)（2026-06-08） <!--orig:EU AI Act & Colorado ADMT Compliance: Human Oversight for AI Agents-->

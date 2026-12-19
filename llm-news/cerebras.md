@@ -1,6 +1,6 @@
 # Cerebras Inference (晶圆级推理) 文章归档
 
-> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2026-12-18**（标题自动汉化、附发布日期与原文链接）。
+> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2026-12-19**（标题自动汉化、附发布日期与原文链接）。
 > 厂商：Cerebras Inference (晶圆级推理)（`cerebras`） ｜ [返回订阅源总览](../llm-news-feeds.md)
 
 ## 订阅入口
@@ -9,8 +9,8 @@
 
 ## 全部文章（共 62 篇，按日期倒序；无日期条目列于最后）
 
-1. [Thinking Machines Lab 的 Inkling 2 Small 在 Cerebras 上线，最高每秒 2,000 个 token](https://www.cerebras.ai/blog/inkling-2) <!--orig:Inkling 2 Small from Thinking Machine Lab launches on Cerebras at 2,000 tokens per second >>-->
-2. [Gimlet Labs 将由 NVIDIA 和 Cerebras 驱动的超高速推理集群部署到生产环境](https://www.cerebras.ai/blog/gimlet-labs-deploys-ultrafast-inference-cluster-powered-by-nvidia-and-cerebras-into-production) <!--orig:Gimlet Labs Deploys Ultrafast Inference Cluster Powered by NVIDIA and Cerebras into Production-->
+1. [Gimlet Labs 将由 NVIDIA 和 Cerebras 驱动的超高速推理集群部署到生产环境](https://www.cerebras.ai/blog/gimlet-labs-deploys-ultrafast-inference-cluster-powered-by-nvidia-and-cerebras-into-production) <!--orig:Gimlet Labs Deploys Ultrafast Inference Cluster Powered by NVIDIA and Cerebras into Production-->
+2. [Thinking Machines Lab 的 Inkling 2 Small 在 Cerebras 上线，最高每秒 2,000 个 token](https://www.cerebras.ai/blog/inkling-2) <!--orig:Inkling 2 Small launches on Cerebras at up to 2,000 tokens per second-->
 3. [Cerebras 推出解耦式推理](https://www.cerebras.ai/blog/cerebras-launches-disaggregated-inference) <!--orig:Cerebras launches disaggregated inference-->
 4. [高级代码，晶圆级性能](https://www.cerebras.ai/blog/high-level-code-wafer-scale-performance) <!--orig:High-level code, wafer-scale performance-->
 5. [如何实现晶圆级良率](https://www.cerebras.ai/blog/how-to-yield-at-wafer-scale) <!--orig:How to Yield at Wafer Scale-->

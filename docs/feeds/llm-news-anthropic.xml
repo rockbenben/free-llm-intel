@@ -9,6 +9,458 @@
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-anthropic.xml" rel="self" type="application/rss+xml"/>
     <lastBuildDate>Thu, 17 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
+      <title>为符合条件的客户提供零数据保留和 Enterprise Frontier Safeguards</title>
+      <link>https://claude.com/resources/articles/offer-zero-data-retention-with-enterprise-frontier-safeguards</link>
+      <guid isPermaLink="true">https://claude.com/resources/articles/offer-zero-data-retention-with-enterprise-frontier-safeguards</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Offer zero data retention with Enterprise Frontier Safeguards to your eligible customers</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/9cf483906378&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/9cf483906378&amp;lang=en">English</a></p>
+<p>让符合条件的客户通过 Enterprise Frontier Safeguards 使用零数据保留</p>
+<p>基于 Claude 构建产品的公司，现在可以通过 <a href="https://claude.com/resources/articles/zero-data-retention-with-enterprise-frontier-safeguards">Enterprise Frontier Safeguards (EFS)</a> 为符合条件的客户提供零数据保留 (ZDR) 服务。该服务现已开放公测。客户可以在你的产品中使用我们能力最强的模型，例如 Claude Fable 5.2，<em>同时启用 ZDR</em> 和自动化安全监控，以帮助检测复杂的滥用行为。</p>
+<p>我们与 100 多家客户共同开发了 EFS，其中包括四分之一的《财富》100 强企业。此前，EFS ZDR 仅适用于公司内部使用 Claude 的场景。Blitzy、Grok Build 和 Harvey 等客户一直在私测中努力将其提供给<em>自己的</em>客户。现在，你可以在基于 Claude Platform 构建的产品中为客户提供这项服务，无论你的产品是编码代理、分析工具、法律团队使用的合同审查工具，还是金融团队使用的研究工具。</p>
+<p><img src="https://assets.claude.com/715620b4156dace31bb24630fbdb2a759066684b.svg" alt="Blitzy"></p>
+<blockquote>“对于我们的银行客户而言，零数据保留是必不可少的。借助 Enterprise Frontier Safeguards，我们看到了一条安全地让符合条件的客户使用 Claude 能力最强模型、同时满足其要求的途径。”</blockquote>
+<p>Sid Pardeshi，CTO</p>
+<p><img src="https://assets.claude.com/9447073367b83132335cb2c191c36bef275f48e6.svg" alt="Harvey"></p>
+<blockquote>“客户保密和安全是法律工作的根本，我们对这份责任的重视程度不亚于我们服务的团队。Enterprise Frontier Safeguards 让我们能够在严格安全控制和零数据保留的前提下，为客户提供使用前沿模型的机会。”</blockquote>
+<p>John LaBarre，首席法务官</p>
+<p><img src="https://assets.claude.com/66a80d1b3afbd910e5065510a5acc304645ac015.svg" alt="Rogo"></p>
+<blockquote>“金融机构需要使用能力最强的 AI 模型，并确信这些能力能够安全部署。我们很高兴能与 Anthropic 合作推出 Enterprise Frontier Safeguards，为客户带来更多前沿 AI 能力。”</blockquote>
+<p>Strib Walker，产品负责人</p>
+<h2>为客户提供 ZDR</h2>
+<p>过去，为了安全地提供传统 ZDR，我们一直依赖<a href="https://www.anthropic.com/research/next-generation-constitutional-classifiers">分类器</a>来筛查单个请求中的滥用行为。但复杂攻击通常会跨越多个查询，因此任何单个请求单独看来都可能无害。为了发现这类攻击，我们采用了名为自动化安全监控的额外防御层。该层会检查多个请求中的滥用模式。借助 EFS，Anthropic 无需存储任何客户数据即可提供自动化安全监控。自动化安全监控分析的数据完全存储在由客户或你的公司控制的基础设施上。</p>
+<p><img src="https://assets.claude.com/c818e81a98fa6aa6e9405557321b81b18106fe7a.png" alt="传统 ZDR 与 EFS ZDR 的比较。两者都使用 Claude 对齐和实时分类器；只有 EFS ZDR 增加了自动化安全监控，该监控可检测拆分到多个请求中的攻击，并创建供审查的案件。"></p>
+<p>自动化安全监控可以帮助企业发现可能导致严重危害的蓄意滥用行为（例如进攻性网络行动），也可以帮助发现采取超出用户意图的行动的代理。</p>
+<p>使用 EFS 时，由你的客户或公司提供输入和输出的存储空间；数据传输到该存储空间后，Anthropic 和你的云服务提供商都不会保留副本。这带来以下保障：</p>
+<ul><li><strong>零数据保留。</strong> Anthropic 和你的云服务提供商都不会保留客户的数据。存储所有者（你的客户或公司）负责配置访问策略和审计日志记录，并使用自己的密钥加密安全数据。</li><li><strong>Anthropic 和你的云服务提供商均不进行人工审查。</strong> 只有自动化安全监控和存储所有者可以访问存储的输入和输出。</li><li><strong>我们绝不会使用你的数据训练模型。</strong> 输入和输出仅用于自动化安全监控，绝不会用于模型或分类器训练。</li></ul>
+<p>要提供 EFS ZDR，你的公司和客户都必须符合条件。有关资格要求的详情，请参阅<a href="https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility">文档</a>。</p>
+<p>如果你或你的客户目前还不符合条件，可以<a href="https://claude.com/form/enterprise-frontier-safeguards">登记意向</a>，或联系你的客户团队。在此期间，这些客户可以在你的产品中使用 Claude 能力最强的模型，并遵循默认的<a href="https://support.claude.com/en/articles/15425996-data-retention-practices-for-covered-models">数据保留政策</a>。</p>
+<h2>工作原理</h2>
+<p>使用 EFS ZDR 时，你可以控制由谁管理存储，并为每位客户分配一个 User Profile。自动化安全监控会查找滥用行为，并将潜在风险标记为 Safety Case，供存储所有者审查。</p>
+<h3>选择存储和审查的管理方</h3>
+<p>存储和 Safety Case 的处理有两种管理方式：</p>
+<ul><li><strong>由客户管理。</strong> 客户将安全数据存储在自己的云账户中，并由其团队审查案件。这种方式需要更多设置，但能让客户拥有更多控制权。你的团队只能查看 Safety Case，其中不包含客户的输入和输出。采用此选项时，客户拥有 EFS ZDR。</li><li><strong>由你管理。</strong> 你的团队代替客户存储安全数据并审查案件，这意味着每位客户需要进行的设置较少。你的团队可以访问被标记的输入和输出。采用此选项时，你的公司拥有 EFS ZDR。</li></ul>
+<p>无论采用哪种方式，存储所有者都可以在自己的账户中使用 Amazon S3 或 Google Cloud Storage，并像往常一样向云服务提供商支付存储、读取、写入、密钥操作和任何网络传输费用。</p>
+<p><img src="https://assets.claude.com/f73b52d015e6602e04eaf6bf2eb4093c0f68db2a.png" alt="基于 Claude 构建的产品的 EFS ZDR 架构。自动化安全系统会将安全数据写入客户或你自己的云账户中的存储空间，并读取数据以进行监控。存储所有者负责审查 Safety Case。Anthropic 会收到安全通信和监控元数据，但绝不会接收输入、输出或摘录。"></p>
+<h3>为每位客户分配 User Profile</h3>
+<p><a href="https://platform.claude.com/docs/en/manage-claude/user-profiles">User Profile</a> 是为每位客户分配的 ID。你代表客户发送的每个请求都要附带该 ID，以便我们区分不同客户的流量。ID 不必包含客户名称，你也不需要将其发送给我们。你可以标记符合条件的客户，然后将他们的请求路由到 EFS workspace。如果我们需要依据《使用政策》处理滥用行为，User Profile 可让我们限制单个客户，而不是整个组织。你公司内部使用 Claude 时，不需要 User Profile。</p>
+<h3>审查 Safety Case</h3>
+<p>自动化安全监控发现风险时，会根据你的实施方式创建 Safety Case，供客户或你的团队审查。自行管理存储的客户可以从其云存储中访问案件。你可以通过 API（在支持的情况下）读取案件；如果由你管理存储，也可以从你的云存储中读取。Safety Case 还可以与安全信息和事件管理系统集成。只有管理存储的团队能够访问被标记的输入和输出。Anthropic 和云服务提供商的任何人员都看不到输入和输出。</p>
+<h2>开始使用</h2>
+<p>在公测期间，你可以通过原生 Claude Platform、AWS 上的 Claude Platform、Amazon Bedrock 和 Google Cloud 上的 Claude，为符合条件的客户提供 EFS ZDR。对 Microsoft Foundry 的支持即将推出。</p>
+<p>符合提供 EFS ZDR 资格的公司将收到通知和入门说明。阅读<a href="https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms">开发者文档</a>，了解如何设置 EFS；阅读<a href="https://trust.anthropic.com/resources?s=a7lwkeieqk3ggz29k954j&amp;name=enterprise-frontier-safeguards:-technical-overview">安全白皮书</a>，了解其架构的工作原理。你也可以通过 Accenture、KPMG 和 PwC 等<a href="https://partnerhub.claude.com/directory/">咨询合作伙伴</a>部署 EFS。</p>
+<p>文章</p>
+<p>2026 年 12 月 17 日</p>
+<h3>在更多应用和语言中使用 Claude 语音输入，而非打字</h3>
+<p>在电脑上的几乎任何应用中口述内容，让 Claude 帮你写作，并大声翻译对话。</p>
+<p>Claude apps</p>
+<p>文章</p>
+<p>2026 年 12 月 16 日</p>
+<h3>让用户使用 Claude 账户注册并连接到你的插件</h3>
+<p>开发者现在可以将 Claude 添加为插件的登录选项。现已开放测试版。</p>
+<p>Claude apps</p>
+<p>文章</p>
+<p>2026 年 12 月 16 日</p>
+<h3>推进 Claude for Microsoft 365</h3>
+<p>Claude Enterprise</p>
+<p>文章</p>
+<p>2026 年 12 月 15 日</p>
+<h3>让 Claude Science 更易于使用和分享</h3>
+<p>研究人员现在可以在 Claude 中将 Claude Science 与其他项目和工具搭配使用。</p>
+<p>Claude Science</p>
+<p>文章</p>
+<p>2026 年 12 月 15 日</p>
+<h3>将 Salesforce 引入 Claude</h3>
+<p>借助全新的 Salesforce in Claude 插件，销售人员现在可以研究公司、准备通话、查看销售管道并起草 CRM 更新。</p>
+<p>Claude Enterprise</p>
+<p>文章</p>
+<p>2026 年 12 月 14 日</p>
+<h3>为 Claude Enterprise 推出模型路由器</h3>
+<p>Claude Enterprise</p>
+<p>更多 1 项</p>
+<p>: Claude apps</p>
+<p>Claude apps</p>
+<h2>借助 Claude 改变组织的运营方式</h2>
+<p><a href="https://claude.com/pricing#api">查看价格</a><a href="https://claude.com/contact-sales">联系销售</a></p>
+<h3>订阅开发者通讯</h3>
+<p>产品更新、操作指南、社区亮点等内容，每月发送到你的收件箱。</p>
+<p>如果你希望接收我们的每月开发者通讯，请提供你的电子邮箱地址。提交即表示你确认已阅读 Anthropic <a href="https://www.anthropic.com/legal/privacy">隐私政策</a>，并且可以随时取消订阅。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>如何评估新模型：来自六个团队的四项最佳实践</title>
+      <link>https://claude.com/resources/articles/how-teams-evaluate-new-models</link>
+      <guid isPermaLink="true">https://claude.com/resources/articles/how-teams-evaluate-new-models</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：How to evaluate new models: four best practices from six teams</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/c8d2eaccbab4&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/c8d2eaccbab4&amp;lang=en">English</a></p>
+<p>Public 基准是了解模型能力的一个有用起点。但正如我们在介绍 <a href="https://www.anthropic.com/claude-opus-5-5">Claude Opus 5.5</a>时所指出的，按照当今的能力水平，仅凭基准测试的差距并不能说明全部情况。先进模型在许多基准测试中的表现已开始趋于饱和。例如，在 SWE-bench Pro 的一个子集中，<a href="https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf">Claude Opus 5.5 解决了 89.9% 的任务，Claude Fable 5.2 解决了 93%。</a> 有时，这些微小差距源于<a href="https://www.anthropic.com/engineering/infrastructure-noise">基础设施噪声</a>，而非性能差异。</p>
+<p>我们关于 <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">AI agent 评估</a>的指南介绍了评分器、试验和通过率的运作机制。但要了解评估在实际中是什么样的，我们考察了六个团队（一家交易公司、一家对冲基金、一家咨询公司和三家软件公司）如何针对实际工作测试新模型。</p>
+<p>这些团队以真实工作为基础构建评估，测试每个 effort 设置，在准确性之外还评估速度、成本和一致性，并持续检查评估本身。下面是他们的做法，以及你可以借鉴的经验。</p>
+<h2>1. 根据真实工作构建评估</h2>
+<p>要了解模型在你的工作中的表现，应使用真实任务构建评估，并按照你要求员工达到的标准进行评分。Rogo 和 Walleye Capital 采用这种方式，由真正从事相关工作的领域专家设计任务、参考答案和评分标准。</p>
+<h3>Rogo：以分析师所遵循的同一标准衡量模型</h3>
+<p>Rogo 为投资银行、私募股权公司及其他金融机构提供 AI 平台。</p>
+<p>公共金融基准通常测试某项子技能或最终数字，并将来源文本提供给模型。Rogo 的 Applied AI 团队成员 Alex Wang 表示：“金融行业对从业人员的要求更高。金融分析中的判断甚至在核心分析开始前就已开始，包括确定适当的信息来源——无论是申报文件、文字记录还是市场数据——以及梳理每家公司或每笔交易特有的细微差异。”</p>
+<p>为了复现金融工作，Rogo 构建了 BigFinance Bench，其中包含由金融专业人士编写的 928 项开放式研究任务。这些任务涵盖估值、可比公司分析、并购、盈利质量和筛选。在 Rogo 的评估中，模型可以像金融从业者一样开卷使用工具。</p>
+<p>在整个基准中，Rogo 制定了 15,656 条独立评分标准，由 52 位金融专业人士编写，并由 12 位资深审核人员独立审查。每项任务平均有 17 条加权标准，用于评估底层研究的质量、金融概念的应用，以及分析的严谨性，而不是只看最终答案是否准确。通过为每个步骤评分，Rogo 得以更清晰地了解模型的实际表现。</p>
+<p>Wang 表示：“推导过程清晰的错误答案，一分钟内就能纠正；而没有推导过程的正确答案无法令人信任，因此也无法使用。”</p>
+<h3>Walleye Capital：在工作实际发生的地方进行测试</h3>
+<p>对冲基金 Walleye Capital 根据研究人员实际处理的同类任务构建评估，并在他们使用的同一环境中进行测试。Walleye Capital 的 Central Equity Quant Research Engineering 负责人 Frank Corrao 表示：“公共基准在这里说明不了太多，因为它们没有使用我们的数据、代码或规范进行测试。”</p>
+<p>任务范围从常规数据分析到 alpha 建模和投资组合优化。Agent 在 Walleye 代码的真实工作副本中运行，并可访问真实市场数据。</p>
+<p>这些评估帮助 Walleye 的团队了解在工作流程中的哪些环节可以依赖模型，哪些环节仍需要人员更密切地参与。它们也帮助 Walleye 判断模型周围的指令、工具和执行框架应如何改进。</p>
+<h2>2. 新模型推出时，重新测试每个 effort 级别</h2>
+<p>新模型推出时，你需要重新审视 effort 设置。这些设置决定模型在回答前进行多少推理、检查和探索。更高 effort 通常意味着消耗更多 token，因此，为你的工作找到合适的默认设置，是平衡质量与成本的关键。</p>
+<p>Optiver、Deloitte 和 Factory 都发现，新模型在较低 effort 设置下，表现可以媲美甚至超过旧模型在较高 effort 设置下的表现。（我们详细介绍过如何<a href="https://claude.com/resources/articles/claude-model-and-effort-level-in-claude-code">选择模型和 effort 设置</a>。）</p>
+<h3>Optiver：推理预算减半，准确性不变</h3>
+<p>全球交易公司 Optiver 会通过交易实习生的考试来测试新模型，这只是其多项评估之一。考试包含 88 道题，涉及市场机制、衍生品定价、风险和对冲。Optiver 在每个 effort 级别（从低到超高）下，让每个模型完整作答五次，不使用工具。</p>
+<table><thead><tr><th>Effort</th><th>Claude Opus 5.5</th><th>Claude Opus 5</th></tr></thead><tbody><tr><td>Low</td><td>74.3%</td><td>68.4%</td></tr><tr><td>Medium</td><td>75.7%</td><td>72.0%</td></tr><tr><td>High</td><td>75.9%</td><td>73.4%</td></tr><tr><td>Extra-high</td><td>76.8%</td><td>75.0%</td></tr></tbody></table>
+<p>Optiver 对 Opus 模型进行内部测试的结果，September 2026</p>
+<p>对比 Opus 模型时，Optiver 发现 Opus 5.5 在 medium effort 下得分为 75.7%，高于 Opus 5 在 extra-high effort 下的 75.0%，而 Opus 5.5 使用的输出 token 少了 53%。新模型以较低的 effort 设置达到旧模型在 extra-high 下的成绩，推理预算约为其一半。</p>
+<p>在 Optiver 的 agentic 编码测试套件中，测试结果在不同运行之间的波动更大，但 Opus 5.5 在相同设置下也以更少的资源完成了更多工作。两个模型都以 high effort 运行，Opus 5.5 在评审质量与 Opus 5 相当的情况下，agent 轮次减少了 31%，输出 token 减少了 21%。</p>
+<h3>Deloitte：找到能够稳定达标的最低设置</h3>
+<p>Deloitte 使用 Opus 5.5 测试顾问经常从事的两类工作：一类是检查代码中的 bug，另一类是分析业务问题并提出建议。对于每项任务，Deloitte 都会设定质量标准，并找出能够持续达标的最低 effort 设置。Deloitte Consulting LLP 的 CIO Carl Bennett 表示：“我们会看平均表现，也会看模型错在哪里。漏掉一个 bug 或算错一个数字，都可能造成影响。”</p>
+<p>在代码审查中，Opus 5.5 在最低 effort 设置下发现了 72% 的已知 bug，而 Opus 5 在 high effort 下发现了 56%。在业务分析方面，Deloitte 会提出三个问题：</p>
+<ul><li>计算是否正确？</li><li>是否清楚说明了证据显示的内容，以及模型作出的假设？</li><li>分析是否支持所提出的建议？</li></ul>
+<p>在 Deloitte 测试的许多任务中，Opus 5.5 在 low effort 下达到了这一标准。Deloitte 会针对每种新的工作类型重新进行评估。</p>
+<p>Deloitte 还会计算人员审查和修正工作所花费的时间。Bennett 表示：“如果我们为答案付的钱少了，但不得不重新运行，或者花更多时间修正，工作成本仍可能更高。”</p>
+<h3>Factory：收获是新的默认设置</h3>
+<p>Factory 为企业构建 AI 编码 agent，effort 设置会影响客户的费用和等待时间。Factory 的技术团队成员 Zimu Li 表示：“我们会将最能平衡成本与效果的推理级别设为默认值。”</p>
+<p>Factory 过去通常采用 high effort 设置，但其发现，在内部评估中，Opus 5.5 的 medium 表现与 Opus 5 的 high 相当，同时输出 token 减少了 20% 到 25%。因此，它成为 Factory 首个会默认采用 medium effort 的 Anthropic 模型。</p>
+<h2>3. 评分不应只有通过或未通过</h2>
+<p>选择合适的 effort 级别，就是在质量与成本之间找到恰当的平衡，因此评分不能只看简单的通过率或未通过率。Box 和 Deloitte 会衡量模型所需时间、工作成本、结果的可重复性，以及过程中出现的问题等因素。</p>
+<h3>Box：重复运行揭示一致性</h3>
+<p>在模型评估中，智能内容管理平台 Box 使用专家构建的测试用例，对 AI agent 生成的交付成果进行评分，而不是使用真实客户内容。</p>
+<p>专家会为每项任务编写一套加权评分标准，其中包括一些陷阱：如果模型自信地声称文档并不支持的内容，就会被扣分。在同一次运行中，Box 还会跟踪 token 数、成本、完成时间和调用的工具。Box 也会衡量多次运行之间的一致性，因为客户通常会对每份合同或发票执行同一项任务。</p>
+<p>Box 的 AI 产品副总裁 Yashodha Bhavnani 表示：“单次运行告诉你模型能做什么，重复运行则告诉你它会做什么。不一致带来的损失不仅是交付成果有误，还会让你无法信任那些正确的成果。”</p>
+<p>在 Box 的评估中，Opus 5.5 使用的 token 数只有 Opus 5 的三分之一，质量却达到了同一水平。</p>
+<h3>Deloitte：同时统计漏报和误报</h3>
+<p>在评估代码审查时，Deloitte 会构建包含已知缺陷的案例，从而了解模型发现了哪些 bug、漏掉了哪些 bug，以及它多频繁地标记实际并不存在的问题。</p>
+<p>Bennett 表示：“如果只统计发现的 bug，模型可能会因为提出所有可能的问题而得到奖励。如果只统计误报，那么一个几乎不说话的模型可能看起来表现不错，却漏掉了重要缺陷。”</p>
+<p>Deloitte 发现，Opus 5.5 发现了更多已知 bug，同时也减少了审查人员需要处理的噪声。</p>
+<h2>4. 检查评估本身，而不只是模型</h2>
+<p>评估和其他工具一样，需要持续维护。阅读模型如何处理最棘手的任务，可以看出评估是否仍在衡量你最初希望它衡量的内容，以及何时该提高标准。</p>
+<h3>Optiver：此前没有模型发现的陷阱</h3>
+<p>Optiver 的市场数据评估会向模型提供来自多个数据源的交易消息，并要求模型判断哪些消息值得合并。这些消息带有纳秒级时间戳，分析时必须避免精度损失。无论是人还是模型，都经常会把这些时间戳转换为标准浮点数据类型；转换会对其进行舍入，导致后续分析被一种并不存在的时间模式扭曲。</p>
+<p>Opus 5.5 注意到，第一次计算得出的模式异常规律。它检查了原始时间戳，发现了舍入问题，并以完整精度重新进行了比较。它得到了可用分数的 96.3%，而 Opus 5 为 93.2%；同时，它使用的输出 token 少了 39%，在 Optiver 测试的八个模型中排名第一。</p>
+<p>Optiver 的高级 AI 工程师 Rohan Mirchandani 表示：“我们知道，这是一个具体问题，此前没有任何模型在任何评估中发现过，所以看到模型发现并正确处理它，既令人感兴趣，也令人兴奋。”</p>
+<p>这个陷阱是模型在分析类评估中最后一批仍无法稳定解决的问题之一，因此该基准现在已接近饱和。Optiver 计划在同一领域构建更难的评估。</p>
+<h3>Rogo：淘汰所有模型都能通过的任务</h3>
+<p>Rogo 也采用同样的做法，添加能够验证产品每项新能力的任务，并淘汰如今所有模型都能通过的任务。Wang 表示：“要把评估当作产品，而不是一次性的报告。”</p>
+<h2>下一次模型评估清单</h2>
+<p>纵观这些团队，可以反复看到同样的最佳实践：</p>
+<ul><li><strong>从真实工作的输入和标准出发。</strong></li><li><strong>测试每个 effort 级别，设定默认值，并在每个新模型推出时重新审视。</strong></li><li><strong>评分不应只看任务通过率，还要包括延迟、成本和方差。</strong></li><li><strong>随着评估接近饱和，淘汰旧任务并构建更难的新任务。</strong></li></ul>
+<p>Rogo 的 Alex Wang 表示：“对于任何开发 AI 的公司来说，评估都应该是一种执念。”</p>
+<p>要构建你的第一套评估流程，可以观看我们的点播分享：<a href="https://claude.com/resources/webinars/evals-for-ai-agents-how-product-builders-get-the-most-out-of-every-new-model">AI agent 评估</a>。</p>
+<p>文章</p>
+<p>Dec 18, 2026</p>
+<h3>安全团队现在就可以启动的七个项目</h3>
+<p>Anthropic 网络安全负责人 Michael Moore 分享了七个长期项目，安全团队现在就可以启动，以持续加强防御，应对 AI 助力的攻击。</p>
+<p>Claude Enterprise</p>
+<p>文章</p>
+<p>2026年12月17日</p>
+<h3>通往 AI 原生 SDLC 的路径：从何处以及如何开始</h3>
+<p>开始之前的准备工作和三个步骤：商定目标、找到最大的瓶颈，并与一个团队一起解决它。</p>
+<p>Claude Code</p>
+<p>文章</p>
+<p>2026年12月16日</p>
+<h3>Claude Code 团队如何使用 Artifacts</h3>
+<p>有些 artifacts 只在短时间内发挥作用，另一些则会成为团队反复使用的长期工具。以下是 Claude Code 团队区分两者并确保长期工具保持最新的方法。</p>
+<p>文章</p>
+<p>2026年12月16日</p>
+<h3>重新思考 Claude Code 最佳实践</h3>
+<p>我们的最佳实践重点已从提示词转向了配置。以下是如何设置长时间运行的会话，让它们更安全、专注于任务，并最终生成能通过检查的代码。</p>
+<p>Claude Code</p>
+<p>文章</p>
+<p>2026年12月14日</p>
+<h3>别让基础设施拖慢你的智能体开发</h3>
+<p>企业智能体项目很少是因为智能体太难构建而延误。更多时候，它们受阻于数据、访问权限和基础设施。</p>
+<p>Claude Platform</p>
+<p>文章</p>
+<p>2026年12月11日</p>
+<h3>在 AI 转型中让防御者占据优势</h3>
+<p>Anthropic 网络安全负责人 Michael Moore 分享了安全团队现在可以采取哪些措施来防御 AI 驱动的攻击，以及他为何认为从长远来看 AI 将有利于防御者。</p>
+<p>Claude Enterprise</p>
+<h2>用 Claude 变革组织的运营方式</h2>
+<p><a href="https://claude.com/pricing#api">查看价格</a><a href="https://claude.com/contact-sales">联系销售</a></p>
+<h3>获取开发者通讯</h3>
+<p>产品更新、操作指南、社区亮点等内容。每月发送到你的收件箱。</p>
+<p>如果你希望接收我们的每月开发者通讯，请提供你的电子邮件地址。提交即表示你确认 Anthropic <a href="https://www.anthropic.com/legal/privacy">隐私政策</a>，并且可以随时取消订阅。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>T-Mobile 如何利用 Claude 重塑客户体验</title>
+      <link>https://claude.com/resources/articles/how-t-mobile-uses-claude</link>
+      <guid isPermaLink="true">https://claude.com/resources/articles/how-t-mobile-uses-claude</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：How T-Mobile uses Claude to reimagine the customer experience</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/2a02f058de25&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/2a02f058de25&amp;lang=en">English</a></p>
+<p><a href="https://claude.com/customers/t-mobile">T-Mobile</a>已将 Claude 扩展到软件工程团队的各个领域，从根本上改变技术构建方式，更快地为客户带来新体验，并改进客户已经依赖的服务。随着 Claude 在整个软件开发生命周期中发挥越来越重要的作用，T-Mobile 正在探索应对复杂工程挑战、加速创新以及让客户拥有更多选择的新方法。</p>
+<p>最明显的例子之一就是 T-Mix。T-Mix 于 November 5 在全国推出，让客户可以更自由地定制无线套餐，并选择对自己最重要的福利。这代表着 T-Mobile 在向客户提供无线套餐和福利方面的一次重大演进。但要实现这种灵活性，远不只是更改套餐包含的内容。每一次客户互动的背后，都有数千个相互关联的系统，涵盖商业交易、订单、合作伙伴集成和服务开通。让这些系统协同工作十分复杂，尤其是在推出会改变客户选购和管理无线服务方式的新体验时。</p>
+<p>T-Mobile 为超过 140 million 名客户提供服务，目前正在推进技术现代化、将更多工程工作转为内部完成，并借助 Claude 帮助团队进行设计、构建、测试和改进。在 Claude 的帮助下，工程师能够跨复杂系统开展工作并加快开发进度，T-Mobile 仅用几个月就实现了 T-Mix。</p>
+<p>T-Mobile 执行副总裁兼首席信息官 Jeff Simon 表示：“我们使用 Claude 最令人振奋的方式之一，就是比以往更快、更轻松地为客户带来新的价值主张。”</p>
+<h2>打造更好的客户体验，始于幕后</h2>
+<p>对客户而言，无线交易背后的技术应该是无形的。无论是添加一条线路、升级设备，还是选择福利，客户都应该能够轻松获得所需服务，而无需考虑背后有哪些系统在支撑。对 T-Mobile 的工程师而言，这意味着要了解数千个系统如何相互作用，其中许多系统是在不同时间、为不同目的构建的。即便是看似简单的变更，也可能影响多个应用。</p>
+<p>Claude 正在帮助管理这种复杂性。团队不再只依赖工程师对各个系统的了解，而是首先让 Claude 构建知识图谱，绘制系统的工作方式以及它与哪些部分相连。在更改任何代码之前，他们会利用这张图了解相邻应用的运行情况并识别依赖关系。大部分工作都在 Claude Code 中完成，也就是工程师日常工作的终端环境中。在一个案例中，T-Mobile 用 Claude 在一个周末内梳理了一个最复杂的系统，并针对客户近期遇到的问题提出修复方案。随着 T-Mobile 推出更多个性化体验，这项能力变得越来越重要。为了推出 T-Mix，团队必须重新思考套餐和福利的配置方式、订单的处理方式，以及不同系统如何在数字渠道和门店之间协同工作。</p>
+<p>对于 T-Mix，Claude 帮助产品和设计团队审查需求并完善体验，也帮助工程师编写、修改、测试和优化代码。这些能力与 T-Mobile 现代化的技术和工程专业知识相结合，让这一雄心勃勃的项目得以在几个月内推出。同样的方法也正在改变 T-Mobile 开发和改进 T-Life 体验的方式。T-Life 是客户用于管理无线服务和获取福利的应用。</p>
+<h2>借助 NexCode 将应用体验开发速度提升至三倍</h2>
+<p>借助 T-Mobile 内部的 AI 开发平台 NexCode，工程师使用 Claude 更快地将产品需求和设计转化为可运行的软件。Claude 帮助将这些需求转化为符合 T-Mobile 标准的代码，并生成单元测试，检查各部分是否按预期运行。它还会在新代码编写过程中进行审查，在客户发现问题之前及时识别缺陷。这样一来，团队可以减少在重复性任务上花费的时间，把更多精力用于解决复杂问题和改善客户体验。</p>
+<p>自推出 NexCode 以来，T-Mobile 在 T-Life 中交付新功能的速度提升了一倍；目前，70% 的关键问题都能在第一轮审查中、在客户看到之前被发现。借助 NexCode，工程师将屏幕和分析功能的开发速度提升了 3x，过去大约需要三天的工作，现在大约一天就能完成。NexCode 还帮助 T-Mobile 将应用软件发布频率提高了一倍，为客户带来新功能和改进创造了更多机会。</p>
+<p>Simon 表示：“在 T-Mobile，我们所做的一切都始终以客户为中心。我们从客户体验出发，再以此为基础倒推工作方式。”</p>
+<h2>借助 MIRA 将软件问题的定位时间缩短一半以上</h2>
+<p>打造出色的客户体验，并不会随着新软件发布而结束。确保客户日常依赖的技术正常运行，同样重要。借助 MIRA——T-Mobile 用于调查客户问题的 AI 系统——工程师可以追踪复杂应用中的问题、识别潜在根本原因，并提出修复方案供审核。</p>
+<p>过去，调查问题可能意味着要手动搜索日志，并在多个系统中追踪客户的交易。对于特别复杂的问题，尤其是涉及多个应用时，这个过程可能需要数小时甚至数天。由 Claude 驱动的 MIRA agent 会搜索 T-Mobile 的系统和代码，寻找根本原因、定位错误并编写建议的修复方案。它们会将修复方案发送给负责相关代码的开发人员，由工程师审核并批准后再发布。对于简单的 API 故障，MIRA 将根本原因的定位时间缩短了一半以上。</p>
+<p>Simon 表示：“在开始使用 Claude 之前，沿着交易流程追踪问题通常需要数小时，甚至数天。工程师必须手动检查日志，追踪系统和交易；而现在借助 Claude 和 AI，我们可以在几分钟内完成。”</p>
+<p>有些问题只影响少数人，因此可能特别难以追查。MIRA 减少了调查这些问题所需的时间和精力，帮助工程师处理更多问题，包括那些原本难以排定优先级或诊断的问题。</p>
+<h2>变革 T-Mobile 构建技术的方式</h2>
+<p>随着 AI 更深入地融入 T-Mobile 的工程流程，人类专业知识仍然至关重要。工程师会审查和验证 AI 生成的代码、评估建议的修复方案，并决定哪些内容可以进入生产环境。在扩大 Claude 在软件工程团队中的使用范围之前，T-Mobile 还完成了安全和治理审查。</p>
+<p>借助 Claude，工程师可以着手处理过去因耗时过长或过于复杂而难以尝试的工作，从而有更多时间为客户打造更好的产品和体验。</p>
+<p>通过投资技术、工程人才和 AI 能力，T-Mobile 正在夯实基础，以提供更多选择、更高灵活性和更好的客户体验。</p>
+<p><em>阅读 T-Mobile 的<a href="https://claude.com/customers/t-mobile">客户案例</a>，了解详情。</em></p>
+<p>文章</p>
+<p>Dec 18, 2026</p>
+<h3>Morgan Stanley 与 Claude 合作调查财务差异并协助基金管理</h3>
+<p>Morgan Stanley 与 Anthropic 合作创建 agent，用于追踪信息和调查异常情况，让财务和基金专业人员有更多时间从事需要运用判断力的工作。</p>
+<p>文章</p>
+<p>Dec 15, 2026</p>
+<h3>将 Salesforce 引入 Claude</h3>
+<p>借助我们全新的 Salesforce in Claude 插件，销售人员现在可以调研公司、准备电话沟通、查看销售线索进展，并起草 CRM 更新。</p>
+<p>Claude Enterprise</p>
+<p>文章</p>
+<p>Dec 14, 2026</p>
+<h3>推出 Claude Partner Network 经销商计划</h3>
+<p>文章</p>
+<p>Dec 2, 2026</p>
+<h3>在 AWS 上使用 Claude 构建的新方式</h3>
+<p>Claude Managed Agents for Amazon Bedrock 和 Claude via AWS AI Factories 为客户提供更多选择，让他们可以决定如何构建 agent，以及在哪里部署 Claude。</p>
+<p>Claude Managed Agents</p>
+<p>文章</p>
+<p>Nov 12, 2026</p>
+<h3>J.Crew 借助 Claude 将其标志性的造型理念付诸实践</h3>
+<p>J.Crew 全新的 Style Advisor 使用 Claude，为在线购物提供更个性化的方式，推荐完整造型，而非单件商品。</p>
+<p>Claude Code</p>
+<p>文章</p>
+<p>Nov 9, 2026</p>
+<h3>JPMorganChase 将 Claude Code 扩展至公司更多员工</h3>
+<p>Claude Code</p>
+<h2>借助 Claude 改变组织的运营方式</h2>
+<p><a href="https://claude.com/pricing#api">查看定价</a><a href="https://claude.com/contact-sales">联系销售团队</a></p>
+<h3>获取开发者通讯</h3>
+<p>产品更新、使用指南、社区焦点介绍等内容，每月直达你的收件箱。</p>
+<p>如果你希望接收每月一期的开发者通讯，请提供你的电子邮箱地址。提交即表示你知悉 Anthropic 的<a href="https://www.anthropic.com/legal/privacy">隐私政策</a>，并且可以随时取消订阅。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>迈向 AI 原生 SDLC：从哪里开始以及如何着手</title>
+      <link>https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start</link>
+      <guid isPermaLink="true">https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：The path to an AI-native SDLC: where and how to start</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/a68c2200641f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/a68c2200641f&amp;lang=en">English</a></p>
+<p>原文标题：AI 原生 SDLC 之路：从哪里开始，如何着手</p>
+<p>Claude.com 上最受欢迎的文章 <a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook">AI 原生 SDLC 操作指南</a>，为企业软件开发生命周期提供了一套全面且实用的蓝图，阐述了当各个阶段（规划、设计、构建、测试、部署、维护）都由 AI 全面赋能时，整个流程会是什么样子。其目标是确保某一阶段的提速不会被另一阶段拖慢。</p>
+<p><img src="https://assets.claude.com/e06aa338c47e34675821feb136bfa08c9494c038.gif" alt="动画示意图：工作依次流经 SDLC 的六个阶段。代码在构建阶段几分钟内就能写好，却在部署阶段等待数天，受阻于审查队列、变更委员会和发布窗口。"></p>
+<p><em><strong>只加快一个阶段还不够。</strong> AI 辅助编程能让更多工作流转起来，但工作会积压在代码审查和发布证据环节。</em></p>
+<p>这篇文章基于<a href="https://claude.dev/blog/solving-code-review-at-anthropic/">我们在 Anthropic 的经验</a>，以及我们与正在进行雄心勃勃转型的大型受监管企业合作的经验撰写。治理和可审计性是每个步骤不可或缺的组成部分。</p>
+<p>文章发布以来，有两件事促使我们进一步完善其中的建议：</p>
+<ul><li>我们与更多团队开展了合作，这些团队在成熟度、技术债务、预算和组织结构方面各不相同。</li><li>我们推出了 <a href="https://claude.com/product/claude-ship">Claude Ship</a>，并对 <a href="https://claude.com/product/claude-security">Claude Security</a> 进行了重大更新，为团队从构建到维护的流程优化提供了更多可选方案。</li></ul>
+<p>原文和免费的 <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook">Claude Academy 课程</a>仍是了解最终形态的最佳起点；本文将深入探讨我们从技术和业务负责人那里最常听到的问题：“我们该如何开始？”</p>
+<p>我们将介绍这一演进所需的前提条件，以及你可以采取的三个步骤，帮助你确定从哪里着手，从而展现有意义的进展（并在此基础上持续推进）。</p>
+<p><img src="https://assets.claude.com/b4b0f7cccf71c3fe4de56d7b8e7e831746480565.png" alt="示意图：从首次使用 Claude Code 到实现 AI 原生 SDLC 的三个步骤。开始之前：让它成为团队习惯。步骤 1：就目标达成一致。步骤 2：找到瓶颈。步骤 3：解决选定的瓶颈。第一个改动上线后，清除一个瓶颈，再找出下一个。"></p>
+<p>你不必一次性改变所有事情。找到工作等待时间最长的阶段，先与一个团队一起解决它，再转向下一个阶段。我们先从前提条件说起。</p>
+<h2>开始之前：前提条件</h2>
+<p>至少有一个团队满足以下条件时，你就可以开始步骤 1：</p>
+<p><strong>1. 团队每周都会在实际工作中使用 Claude Code</strong>。<strong>换句话说，构建阶段要先行启动。</strong> 如果你是首次部署 Claude Code，请让设置过程尽可能简单。<a href="https://claude.com/customers/stripe">Stripe 向 1,370 名工程师部署了 Claude Code</a>，采用零配置方案，让它能够在每位开发者的机器上立即运行。</p>
+<p><strong>2. Agent 可以读取并检查你的代码库和工单系统。</strong> 从一个更便于 Claude 在完整上下文中执行任务的 repo 开始。例如，repo map 已修正并合并，且配有简短、团队共享的 <code>CLAUDE.md</code>。确保你能追踪其中的所有会话，以便生成 evals 并迭代下游流程。Claude 还应能连接到编码团队使用的工具，无论是内部工具还是第三方插件。</p>
+<p>你还需要了解不同功能如何与你的技术栈协同工作。例如，<a href="https://claude.com/resources/articles/code-review-is-now-generally-available">Code Review</a> 是 <a href="https://claude.com/product/claude-ship">Claude Ship</a> 的一部分，需要 GitHub 仓库以及 Claude Team 或 Enterprise 计划。Claude Ship 不支持 Zero Data Retention、HIPAA 配置或客户管理的加密密钥。了解你的团队是直接使用 Claude，还是通过云服务提供商使用。确定哪些内容必须留在你的网络中。有些功能<a href="https://code.claude.com/docs/en/feature-availability">取决于服务提供商</a>，因此应在选择工具之前做出决定。</p>
+<p><img src="https://assets.claude.com/661fd2a607b0192047ecec819716174113fd5443.gif" alt="Claude Ship 的动画示意图。Code Review 在 PR 中发现问题，PR Steward（beta）提交修复，Claude Approvals（beta）则按照团队策略进行审批，直到 PR 可以合并。"></p>
+<p><strong>3. Claude Code 会话</strong><a href="https://code.claude.com/docs/en/monitoring-usage"><strong>将遥测数据导出</strong></a><strong>到你已在监控的系统中。</strong> 你可以查看各团队的使用情况、成本和工具故障数据。这些数据有助于你发现瓶颈、构建业务论证，并快速发现技术问题。</p>
+<p><strong>4. 在赋予 Agent 更多自主权之前，先限制它们可以访问的范围</strong>。Claude Code 的沙盒会限制 shell 命令可写入的位置和可访问的网站。在我们的内部使用中，沙盒<a href="https://www.anthropic.com/engineering/how-we-contain-claude">将权限提示减少了 84%</a>。Anthropic 的工程师在远程虚拟机（VM）上编写代码，Agent 只能访问<a href="https://claude.com/resources/articles/how-anthropic-secures-its-ai-native-software-development-lifecycle">经过批准的目标列表</a>中的地址。<a href="https://claude.com/resources/articles/enterprise-guide-to-securing-coding-agents">企业版编码 Agent 安全指南</a>提供了详细的最佳实践建议。</p>
+<p><strong>5. 做好技术准备，确保能够顺利推进。</strong> 测试和构建都能通过一条命令运行，这样 Claude 就能检查自己的工作。如果你需要手动重复执行某项代码检查，可以将其做成一个<a href="https://claude.com/resources/articles/building-verification-loops-in-claude-code-with-skills">验证技能</a>。Claude 可以通过团队设计的工具查询至少一个内部系统，例如 <a href="https://code.claude.com/docs/en/mcp">MCP server</a>。这能让 Claude 掌握有关你的技术栈、公司和领域的内部知识。</p>
+<p><strong>6. 有一位直接负责人</strong>（DRI）或一个明确的团队负责推动部署，并且有一位高级领导者同意担任整体计划的倡导者。</p>
+<h2>步骤 1：就总体目标达成一致</h2>
+<p>工程、安全、产品和发布团队必须围绕相同的目标和预期成果保持一致，否则团队可能会各行其是。你也可以为不同阶段设定具体目标，但总体目标有助于集中精力并界定范围。</p>
+<h3>设定可衡量的目标</h3>
+<p>选择一个速度指标和一个质量指标。前者用于找出瓶颈，后者确保提速不会以降低最终产出质量为代价。</p>
+<p>Claude Code 团队的目标是让<a href="https://claude.dev/blog/solving-code-review-at-anthropic/">大多数 PR 在最多一人参与的情况下合并</a>（包括作者），同时不增加回滚或事故。</p>
+<p>从 6 月到 9 月，合并到 Claude Code 代码库的 PR 数量增加了一倍以上，而我们需要回滚的比例下降了 40% 以上。</p>
+<p><a href="https://www.intercom.com/blog/ai-is-approving-our-pull-requests-heres-how-we-made-it-safe">Intercom</a>采用了略有不同的速度和质量指标：R&amp;D 所有成员平均合并的 PR 数量，以及由代码变更引发的停机时间。</p>
+<h3>设定风险等级</h3>
+<p>每个组织衡量和容忍风险的方式都不尽相同。这一步至关重要，因为与质量目标一样，它会对你可以消除哪些瓶颈形成必要约束。</p>
+<p>请一位高级工程师和负责控制的负责人，将近期变更按理由分成三类：探索性、常规和关键。这些决策最好基于对行业法规和影响范围的审查，同时参考过去的事故、问题、回滚和前向修复数据。</p>
+<p>虽然显而易见，但还是要指出：如果团队不努力让更多变更只需更少的人类审批，瓶颈就会一直存在。这应当是明确的目标。然而，常见的误解是，这意味着企业要承担更多风险。</p>
+<p>如果每项变更都接受同等程度的审查，瓶颈就会一直存在。目标是让审查人员专注于风险最高的变更，并在数据支持的情况下，减轻对低风险变更的审查力度。</p>
+<p>实现这一目标，首先要加强防护措施。建立护栏来监控变更，并使用 AI 减轻审查人员的负担（例如通过代码审查），然后再减少审批环节。</p>
+<p>正如<a href="https://claude.dev/blog/our-prs-doubled-every-45-days/">我们的 PR 每 45 天翻一倍：代码审查如何跟上</a>中所述，Claude Code 团队使用分类器，根据产品描述和风险来识别高风险变更（目前处于 beta 阶段的 <a href="https://code.claude.com/docs/en/approvals-classifiers">Claude Approvals</a>也可用于此目的）。他们还在设计上做出了一些调整，例如开始缩短 Claude Code CLI 的启动路径，以便将风险隔离在更小的组件中。</p>
+<p><img src="https://assets.claude.com/e1f48a39ea7300e27e9cc7cde17a246f550807f7.png" alt="示意图：团队代码的三个风险等级，从低到高。探索性变更，例如原型和一次性脚本：由人审查输出。常规变更，例如小型且测试充分的改动：由人审查测试结果和发现。关键变更，例如支付和身份验证：由人审查从规格到发布的每一步。"></p>
+<h3>构建一组小型 eval</h3>
+<p>Evals 是用于定义团队正确结果的测试用例。可以从 repo 中寻找这些用例。我们<a href="https://claude.dev/blog/solving-code-review-at-anthropic/#how-we-make-the-reviewer-better">根据曾引发事故的过往 PR 构建了审查器的 eval 集</a>，其中包括相关的回滚和前向修复。熟悉代码的工程师确认了每个 bug。 <a href="https://code.claude.com/docs/en/eval-builder"><code>/eval-builder</code></a>（beta）可以帮助你根据自己的 PR 构建 eval 集。可以从以下内容开始：</p>
+<ul><li>事故、回滚和前向修复</li><li>审查时遗漏的 bug</li><li>发现实际问题的审查意见</li></ul>
+<p>如果你保存了会话记录，可以让 Claude 查看这些记录，并询问工程师实际上如何使用你想要评估的技能或工作流。它可以提取人们交给它的任务、他们纠正它的地方，以及涉及的模型、设置和成本。这些修正内容很适合作为测试用例。</p>
+<p>先用少量样本构建第一组 eval。使用你自己的代码和审查人员来测试 Claude 的工作。这个步骤要尽量简短。</p>
+<h3>指定负责人</h3>
+<p>大多数组织需要以下角色：</p>
+<ul><li><strong>工程、安全和保障方面的高管赞助人。</strong> 此人是优先事项的 DRI，并同意所有团队采用统一方案。</li><li><strong>负责规格和意图的产品负责人。</strong> 意图说明要构建什么。</li><li><strong>编写审查策略的技术负责人。</strong></li><li><strong>从一开始就参与的安全负责人。</strong> Claude Code 的<a href="https://code.claude.com/docs/en/claude-security">安全工具</a>会在你当前使用的扫描器之外运行。如果你无法使用我们的托管产品，这些实践仍然适用。你可以自行运行 /security-review 和开源的 security review GitHub Action。</li><li><strong>负责构建并运行审批关卡的平台工程师，以及发布或变更经理。</strong></li></ul>
+<h2>步骤 2：找到瓶颈</h2>
+<p>完成这一步后，你应该已经找到了一个瓶颈，并为它指定了负责人，同时建立了基线。</p>
+<h3>绘制当前状态并找出等待时间最长的环节</h3>
+<p>梳理团队产出的工作从构想到上线的路径。收集每个阶段过去一个月至三个月的数据。</p>
+<table><thead><tr><th><strong>阶段</strong></th><th><strong>测量从……开始所用的时间</strong></th><th><strong>数据来源</strong></th></tr></thead><tbody><tr><td><strong>规划</strong></td><td>创建请求 → 批准需求</td><td>Tracker</td></tr><tr><td><strong>设计</strong></td><td>批准需求 → 批准规格说明</td><td>Tracker 或设计文档</td></tr><tr><td><strong>构建与测试</strong></td><td>准备构建 → PR 准备好接受审查</td><td>Tracker 和 PR 历史记录</td></tr><tr><td><strong>部署：CI</strong></td><td>触发 CI → 得出最终结果，包括排队时间和重跑</td><td>CI 历史记录</td></tr><tr><td><strong>部署：审查</strong></td><td>PR 准备好接受审查 → 完成所需批准</td><td>PR 历史记录</td></tr><tr><td><strong>部署：发布</strong></td><td>合并 PR → 在生产环境上线</td><td>PR 历史记录和部署日志</td></tr><tr><td><strong>维护</strong></td><td>发现问题 → 修复在生产环境上线</td><td>事件跟踪器和部署日志</td></tr></tbody></table>
+<p>找出等待时间最长的阶段。确保有人愿意负责，并且每周为此预留时间。</p>
+<p><img src="https://assets.claude.com/6e87fe684a0d638014ae2a7f9205b4af408c9d37.png" alt="图表询问应先修复哪个阶段。一次变更总共耗时 20 天，其中 15 天花在等待上：规划 2 天、设计 2 天、构建无等待、测试 1 天、部署审查 7 天（等待时间最长），部署发布 3 天。第二列以 crawl、walk、run 的成熟度等级，展示 agents 在各阶段完成的工作量，其中部署审查提升了一个等级。"></p>
+<p>然后确定你当前所处的成熟度阶段，以及希望达到的最终状态。通常：</p>
+<ul><li><strong>Crawl</strong>：由人编写提示词</li><li><strong>Walk</strong>：由人审批</li><li><strong>Run</strong>：由人设定限制和/或策略</li></ul>
+<h3>诊断问题并规划你的 AI 原生解决方案</h3>
+<p><img src="https://assets.claude.com/518503145eb631ee8c3c81c423694f0600216e79.png" alt="AI 原生 SDLC 中各方职责示意图。Claude 起草意图、编写规格说明、制定计划并编写代码、运行测试并修复失败、审查每个 PR、诊断事件。人接受意图、签署规格说明、批准计划、检查结果、批准 PR 和发布，并决定要修复什么。生产问题会反馈到规划环节。"></p>
+<p>各阶段及解决方案的实施细节见 <a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook">AI-native SDLC playbook</a>，概括来说：</p>
+<table><thead><tr><th><strong>阶段</strong></th><th><strong>常见问题</strong></th><th><strong>建议的推进路径</strong></th></tr></thead><tbody><tr><td><strong>规划</strong></td><td>想法（包括来自客户和一线的信息）会丢失上下文，或在产品负责人能够做出决定前停滞不前。</td><td><strong>Crawl</strong>：产品负责人与 Claude 合作起草 PRD。<strong>Walk</strong>：由人使用受治理的 skill，请 Claude 起草 <a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook#sd-s1"><code>intent.md</code></a>。由产品负责人接受或关闭。<strong>Run</strong>：产品团队定义意图的格式，并将该定义作为插件分发。产品负责人提供业务背景和需求时，Claude 会自动起草 intent.md，并将其合并到 git 仓库的功能分支中，供 Claude Code 作为事实来源参考。</td></tr><tr><td><strong>设计</strong></td><td>从规划阶段到设计阶段，时间和细节有所流失。安全、合规、品牌或 UX 评估耗时很长，流程后期仍会出现问题。团队花太多时间争论某项功能应该如何运作，却没有任何可供尝试的东西。</td><td><strong>Crawl</strong>：工程师与 Claude 合作撰写设计文档。安全、合规和隐私影响评估彼此分开。<strong>Walk</strong>：Claude 将已接受的 <code>intent.md</code> 作为触发条件，编写一份涵盖需求和设计的 <a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook#sd-s2"><code>spec.md</code></a>。Claude 编写规格说明时会应用由安全、合规和隐私团队维护的策略。<strong>Run</strong>：对于 Claude Code，<a href="https://claude.com/resources/articles/running-an-ai-native-engineering-org">我们现在更多地在 PR 和原型中进行规划</a>，较少依赖设计文档。许多内部用户会试用原型，我们会根据他们的反馈采取行动。如果 Claude 评估认为发布风险较低，团队可以自行批准项目安全审查。</td></tr><tr><td><strong>构建</strong></td><td>工程师必须指导并批准每一步，因此一次只能管理少数几项任务。代码质量和一致性也各不相同。</td><td><strong>Crawl:</strong> 编写任何代码之前，工程师会先与 Claude 确定方案，包括要修改哪些文件、运行哪些测试。Claude 工作时，他们会审查每项编辑和命令。<strong>Walk:</strong> Claude 在自动模式下基于 <code>spec.md</code> 进行构建，并使用共享 skills、hooks 和维护良好的 <code>CLAUDE.md</code>。<strong>Run:</strong> 工程师<a href="https://claude.com/resources/articles/projects-redesigned">同时运行多个会话</a>，每个会话都在自己的环境中运行，并<a href="https://claude.com/resources/articles/enterprise-guide-to-securing-coding-agents">遵守你设定的限制</a>，且有明确的完成标准。</td></tr><tr><td><strong>测试</strong></td><td>缺陷发现得太晚，人们不得不多次检查 Claude 的工作。</td><td><strong>Crawl</strong>：工程师会在创建 PR 前运行一些检查，但并不一致，也没有形成系统。<strong>Walk</strong>：<code>CLAUDE.md</code> 会要求 Claude 在宣布工作完成前运行<a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook#sd-s4">构建、测试和 lint</a>。Claude 会修复问题并展示结果。如果 Claude 陷入困境或需要做出决定，工程师会介入。<strong>Run</strong>：创建 PR 之前，Claude 还会使用<a href="https://claude.com/resources/articles/building-verification-loops-in-claude-code-with-skills">验证循环</a>，借助 <code>/code-review</code> 等 skills 查找 bug，并用 <code>/verify</code> 检查变更在应用中是否有效。<a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook#sd-s4">Evals</a> 会使用真实任务，评估对 Claude 设置所做的更改究竟让它的工作变好还是变差。</td></tr><tr><td><strong>部署</strong></td><td>CI 耗时很长，因为它运行了不必要的测试，或者任务在等待可用机器。PR 数量超过了人们能够审查的数量。</td><td><strong>Crawl:</strong> CI 会在每个 PR 上运行相同的测试。工程师手动并借助 Claude 审查同事的 PR。作者修改后，再请求审查。<strong>Walk:</strong> Claude 会<a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook#sd-s5">帮助诊断 CI 故障</a>，并使用团队的 <code>REVIEW.md</code> <a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook#sd-s5">审查每个 PR</a>。工程师运行类似 <a href="https://code.claude.com/docs/en/ship-command"><code>/ship</code></a> 的斜杠命令来创建 PR，并让 Claude 处理审查意见和失败的检查。每个 PR 都由代码所有者批准。一个 hook 会阻止 Claude 执行 Bash 部署命令，直到发布经理批准。<strong>Run:</strong> 团队使用<a href="https://claude.com/resources/articles/agentic-coding-is-straining-ci-heres-how-we-scaled-test-impact-analysis-at-anthropic">测试影响分析</a>来选择每个 PR 要运行的测试。<a href="https://claude.dev/blog/the-work-after-you-open-a-pr/">PR Steward</a>（beta）会处理审查反馈和失败的 CI 检查。<a href="https://code.claude.com/docs/en/approvals">Claude Approvals</a>（beta）会根据团队设定的规则和风险等级，决定每项变更需要谁批准，以及 Claude 何时可以批准。</td></tr><tr><td><strong>维护</strong></td><td>紧急事件等待有人响应。扫描间隔期间会发现新的漏洞。</td><td><strong>Crawl:</strong> 人们收到警报或事件时再进行响应。安全扫描在发布前或审计时运行。<strong>Walk:</strong> 当某项指标超出正常范围时，脚本会在<a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook#sd-s6">只读访问权限下启动 Claude</a>。Claude 会调查并编写 <code>intent.md</code>，然后由服务负责人或值班工程师决定是立即修复问题、安排修复时间，还是忽略问题。<a href="https://claude.com/product/claude-security">Claude Security</a>（beta）会定期扫描代码、核查发现的问题，并提出补丁供人审查。<strong>Run:</strong> 对于严重问题，Claude 可以创建 PR 供审查，或启动预先批准的操作手册。<a href="https://claude.com/resources/articles/ai-ci-cd-on-call">Claude Tag</a> 会在 Slack 中首先响应事件。人们会指导 Claude 并授权其采取行动。团队会为每个已修复的事件和发现的每种漏洞添加一个 eval。</td></tr></tbody></table>
+<h2>第 3 步：修复你选定的瓶颈</h2>
+<p>使用你自己的代码和控制措施，将选定的解决方案应用于一项真实变更。完成此步骤时，变更应已在生产环境上线，你可以将结果与基线进行比较。</p>
+<h3>为新流程做准备</h3>
+<p>一种做法是举办研讨会，让团队一起构建一项功能。尽早开始准备以下事项，因为其中有些需要的时间会超过研讨会本身：</p>
+<p>现有代码仓库中的一项核心功能，并由其产品负责人参加。包含八项功能的产品需求文档（PRD）太大；一个人的变更对于一个 pod 来说又太小，而 pod 是由四到六人组成的小组。</p>
+<p>真实且经过脱敏的系统输入示例，以及至少 10 个带预期结果的验收用例</p>
+<p>代码仓库中的策略和标准，每项都指定一位负责人</p>
+<p>所有参与者都能访问代码仓库和 CI，并且具备部署到生产环境的方式</p>
+<p>安全、单点登录以及工具和系统连接器的审批</p>
+<p>所有人都在现场。远程参与时，一人共享屏幕会导致并行工作停滞。</p>
+<p>在研讨会前两天一起检查这份清单。如果缺少文档或测试用例，就更换用例。你们没有时间在研讨会期间创建这些内容。</p>
+<h3>执行变更</h3>
+<p>针对你选定的阶段，按照第 2 步中的推进路径操作。先手动提示每一步，再将效果可靠的步骤自动化。先把策略编写成 skill，再强制执行。对于没有例外的规则，使用 hook。</p>
+<p><img src="https://assets.claude.com/5203a5b59b0831064286980f2756027c94051433.png" alt="在自动化之前测试 agent 的三种方式示意图。手动：你为每一步编写提示词，直到它能发现你过去遇到的 bug。影子模式：Claude 只审查、不采取行动，直到它不再漏掉审查者能发现的严重问题。自动化：Claude 在你批准前进行审查，如果回滚增加，就暂停。"></p>
+<p><strong>先在影子模式下运行新 agent：</strong></p>
+<ul><li>在你的 eval 集上为其评分。</li><li>让它评估线上变更，但不采取行动。</li><li>将它的输出与你团队的决策进行比较。</li></ul>
+<p>在 Anthropic，新 AI 审查器会<a href="https://claude.com/resources/articles/how-anthropic-secures-its-ai-native-software-development-lifecycle">先以影子模式运行</a>，由人批准它们的评论，直到大家信任审查器。<a href="https://code.claude.com/docs/en/claude-ship">Claude Approvals</a>（beta）提供仅观察模式，用途相同。首次变更上线后，影子模式仍可继续运行。每次更改规则、skill 或模型时，都要重新运行 eval 集。</p>
+<h3>比较并扩大范围</h3>
+<p>将结果与基线进行比较，并记录差距。如果达到速度目标且回滚率保持不变，再增加更多团队。</p>
+<p><img src="https://assets.claude.com/0cfe6b77599c42167eff7cd77a8772832b014395.png" alt="用于检查试点在上线 30 天后是否成功的四象限图。15 天内上线且回滚率未上升：推广到更多团队。15 天内上线但回滚率上升：为漏掉的 bug 添加测试。耗时更长但回滚率未上升：重新检查瓶颈。耗时更长且回滚率上升：回到影子模式。"></p>
+<p><strong>将第一个团队形成的标准分享出去。</strong> 当他们就某个框架达成一致后，领导者应予以支持，并帮助新团队采用它。没有统一标准时，各团队会采用不同的方法。</p>
+<p>所有团队使用相同的意图格式、审查策略和批准关卡。在这些限制范围内，各团队可以自行选择工作方式，并提出对标准的修改建议。</p>
+<p>将学到的经验记录在全公司都能使用的地方。为此，把私人笔记本电脑上的配置迁移到共享 skills、插件和托管设置中。</p>
+<p>为共享插件指定明确的负责人。我们建议由来自不同团队的两到三名工程师负责审批内容并保持更新。至少要<a href="https://claude.com/resources/articles/how-claude-code-works-in-large-codebases-best-practices-and-where-to-start">指定一人负责设置和插件</a>。<a href="https://code.claude.com/docs/en/plugins/org">托管设置</a>可以为所有人安装插件。</p>
+<h2>你付出这些辛苦后的回报？一个新的瓶颈。</h2>
+<p>修复一个瓶颈后，往往会出现新的瓶颈。我们的副首席信息安全官<a href="https://claude.com/resources/articles/how-anthropic-secures-its-ai-native-software-development-lifecycle">写道</a>，根据他的经验，对于进行这种转变的工程团队来说，测试和 CI 是最令人头疼的瓶颈。</p>
+<p>这并不意味着你之前的工作白费了。每解决一个瓶颈，你就离完成向 AI 原生 SDLC 的转型更近一步。</p>
+<h2>致谢</h2>
+<p><em>感谢 Andrei Korchagin、Bernard Park、Morgan Westlee Lunt、Tom Deaney 和 Akshay Surve 审阅并为本指南做出贡献。</em></p>
+<h2>补充说明：常见问题</h2>
+<h3>我们已经在其他工具中跟踪工作。必须把所有内容都迁移到 git 中的 markdown 吗？</h3>
+<p>不必。你可以同时使用现有工具和 markdown。对于每件制品（例如规格说明或工单），选定一个真实来源，并将两份副本相互链接。可以先让每条记录链接到对应的 commit。</p>
+<h3>我们以后会不再阅读代码吗？</h3>
+<p>对于某些代码来说，可能会。如今很少有工程师阅读汇编语言，有些源代码或许也会如此。没有一种方案适合所有人——每个组织和团队都应根据自身需求做决定。</p>
+<h3>怎样才能让我们的代码库便于 agents 阅读和检查？</h3>
+<p>Agents 需要两样东西：有关代码的上下文，以及能够确定性地检查其工作是否正确的机制，例如测试和 lint 规则。根据你的代码库类型选择合适的方法。</p>
+<p>对于团队经常修改的现代应用，可以让 Claude 阅读 repo 并起草地图。repo 所有者负责修正并合并，以便后续步骤使用。地图应包括：</p>
+<ul><li>代码的主要区域</li><li>各区域的构建和测试方法</li><li>团队的约定</li><li>新工程师常遇到的问题</li></ul>
+<p>对于旧版应用和 monorepo，地图可能不够用。将最新的技术和非技术文档保存在 Claude 可以访问的地方，例如 wiki 中。内容可以包括：</p>
+<ul><li>API 文档</li><li>业务规则和逻辑</li><li>关键工作流程的运行方式</li></ul>
+<p>同时测量测试命令的耗时。如果你的测试命令耗时超过约两分钟，就为计划修改的区域找出一组更快的测试子集。</p>
+<h3>我们的代码库已有几十年历史。应该从哪里开始？</h3>
+<p>这是我们遇到的最棘手的情况。不要从最脆弱的系统着手。从一项小任务开始，例如提高测试覆盖率、值班问题分诊或一次迁移。我们的<a href="https://claude.com/resources/articles/how-to-prepare-for-ai-driven-code-modernization-projects">为 AI 驱动的代码现代化做好准备</a>指南介绍了更大规模的工作。</p>
+<h3>我们有一个非常大的 monorepo。Claude Code 能在其中工作吗？</h3>
+<p>可以，但更大的 repo 需要更谨慎地进行设置：</p>
+<ul><li>从一个 package 或子系统开始。从该目录启动 Claude，这样它就会加载本地的 <code>CLAUDE.md</code> 和共享的根目录文件。</li><li>为每个区域设置各自的测试和 lint 命令。</li><li>禁止读取生成的代码和 vendored 代码。</li><li>添加代码智能插件，这样 Claude 就能查找符号，而不必扫描文件。</li><li>如果一次修改涉及多个 package，先进行规划，并在同一个会话中完成。</li><li>指定一位负责人维护共享设置。</li></ul>
+<p><a href="https://code.claude.com/docs/en/large-codebases">大型代码库指南</a>介绍了相关设置。<a href="https://claude.com/resources/articles/how-claude-code-works-in-large-codebases-best-practices-and-where-to-start">我们关于大型代码库的文章</a>介绍了推广和所有权管理。</p>
+<h3>我们的工作分散在许多 repo 和工具中。Claude 如何找到所需内容？</h3>
+<p>调整审核流程之前，先让 Claude 连接到修改所涉及的系统：</p>
+<ul><li>选取一次真实的修改，列出所有包含相关信息的位置，例如 repo、跟踪工具和设计文档。</li><li>让 Claude 按照当前的访问规则查询各处信息。</li><li>用高级工程师能够回答的问题来测试 Claude。如果回答有误，就修复工具或移除过时文档。</li></ul>
+<h3>如果一次修改涉及多个服务和团队，该怎么办？</h3>
+<p>为规格说明指定一位负责人。每个团队编写一份子规格说明，链接到该规格说明并明确团队的职责。开始构建之前，对比各份子规格说明，找出遗漏和重叠之处。<a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook">操作手册</a>建议，只有当意图涉及多个 repo 时，才专门创建一个 intent repo。</p>
+<p>文章</p>
+<p>2026年12月18日</p>
+<h3>防御者现在就可以启动的七个安全项目</h3>
+<p>Anthropic 网络安全负责人 Michael Moore 分享七个长期项目，安全团队应立即启动，以持续加强对 AI 驱动攻击的防御。</p>
+<p>Claude Enterprise</p>
+<p>文章</p>
+<p>2026年12月17日</p>
+<h3>如何评估新模型：来自六个团队的四条最佳实践</h3>
+<p>Optiver、Rogo、Deloitte、Walleye Capital、Factory 和 Box 分享如何基于真实工作构建评估，以及如何在质量和成本之间找到合适的平衡。</p>
+<p>文章</p>
+<p>2026年12月16日</p>
+<h3>Claude Code 团队如何使用 Artifacts</h3>
+<p>有些 artifacts 只在短期内发挥作用，有些则会成为团队反复使用的长期工具。本文介绍 Claude Code 团队如何区分两者，并让长期使用的 artifacts 保持最新。</p>
+<p>文章</p>
+<p>2026年12月16日</p>
+<h3>重新思考 Claude Code 最佳实践</h3>
+<p>我们的最佳实践已经从提示词转向了设置。以下介绍如何设置长时间运行的会话，让会话更加安全、保持专注，并最终生成通过检查的代码。</p>
+<p>Claude Code</p>
+<p>文章</p>
+<p>2026年12月14日</p>
+<h3>别让基础设施拖慢你的 agent 构建进度</h3>
+<p>企业 agent 项目很少是因为 agent 太难构建而延期。更常见的是，它们受阻于数据、访问权限和基础设施。</p>
+<p>Claude Platform</p>
+<p>文章</p>
+<p>2026年12月11日</p>
+<h3>在 AI 转型中让防御者占据优势</h3>
+<p>Anthropic 网络安全负责人 Michael Moore 分享安全团队现在可以采取哪些措施来防御 AI 驱动的攻击，以及他为何认为从长远来看 AI 将有利于防御者。</p>
+<p>Claude Enterprise</p>
+<h2>使用 Claude 改变组织的运营方式</h2>
+<p><a href="https://claude.com/pricing#api">查看价格</a><a href="https://claude.com/contact-sales">联系销售</a></p>
+<h3>订阅开发者通讯</h3>
+<p>产品更新、操作指南、社区亮点等内容，每月发送到你的收件箱。</p>
+<p>如果你想接收我们的月度开发者通讯，请提供你的电子邮箱地址。提交即表示你知悉 Anthropic 的<a href="https://www.anthropic.com/legal/privacy">隐私政策</a>，并且可以随时取消订阅。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>在更多应用和语言中使用 Claude 语音交互，而非打字</title>
+      <link>https://claude.com/resources/articles/talk-instead-of-type</link>
+      <guid isPermaLink="true">https://claude.com/resources/articles/talk-instead-of-type</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Talk instead of type with Claude in more apps and languages</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/2fc4686162fc&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/2fc4686162fc&amp;lang=en">English</a></p>
+<p>原文标题：在更多应用和语言中与 Claude 对话，而不是打字</p>
+<p>今天，我们在 Claude 桌面应用中推出处于 beta 阶段的 quick write。你可以用它在电脑上的几乎任何应用或网站中以语音代替打字，也可以让 Claude 帮你撰写或编辑内容。我们还推出了处于 beta 阶段的实时翻译功能，可在你和另一位使用不同语言的人之间进行语音翻译，并为语音模式和听写功能增加了更多语言。这些更新与本周早些时候在网页版和桌面版推出 beta 的 <a href="https://claude.com/changelog/voice-conversations-in-claude-code">Claude Code 语音对话</a>一同发布。</p>
+<p>很多时候，说出来比打字更容易，尤其是在你还没想清楚要表达什么的时候。现在，你可以在更多工作场景中这样做。</p>
+<p><img src="https://assets.claude.com/e5cf3765a7265a7d23dfe873635afcb1fa37ce21.gif" alt="有人使用 quick write 让 Claude 起草邮件回复，随后在团队聊天中口述一条消息"></p>
+<h2>在几乎任何应用中使用 quick write</h2>
+<p>在 Mac、Windows 或 Linux 上的 Claude 桌面应用中启用 quick write 后，你就可以在其他应用中使用它。只需点击你想要输入内容的位置，比如邮件或发给同事的消息，然后按住键盘快捷键并开始说话。文字会直接出现在那里，因此你不必从 Claude 中复制内容。Claude 还可以帮你润色说出的内容，让“我们 3 点见吧，等等，改成 4 点”变成“我们 4 点见吧。”</p>
+<p>如果你需要措辞方面的帮助，可以使用另一个快捷键并告诉 Claude 你的需求，例如：“告诉他周四可以，不过我们能不能改到 2 点？”Claude 会为你起草回复，供你检查并发送。你也可以选中文字并要求 Claude 修改，比如缩短一段文字，或让语气更亲切。</p>
+<p>只有在按住快捷键时，quick write 才会监听，而且不会截屏。如果 Claude 需要读取窗口中你没有选中的文字，它会先征求你的同意，除非你已选择始终允许它访问该应用或网站。你的音频不会被存储，但你的请求和润色后的听写内容会<a href="https://support.claude.com/en/articles/18981055">以文本形式保存</a>。除非内容被标记为需要进行安全审核，否则你口述或提出的内容不会用于训练我们的模型。</p>
+<p>该功能在 Free、Pro、Max 和 Ultra 计划中以 beta 版提供，Team 和 Enterprise 计划暂不支持。它无法在终端或密码字段中使用。如果你的电脑由 IT 团队管理，他们可能需要先允许使用该功能。</p>
+<h2>使用你最熟悉的语言交流</h2>
+<p>现在，所有计划都支持使用<a href="https://support.claude.com/en/articles/10065434-use-dictation-on-claude-mobile">60 种语言</a>进行听写，高于原来的 23 种；语音模式则支持使用<a href="https://support.claude.com/en/articles/11101966-use-voice-mode">50 种语言</a>交流，高于原来的 15 种。英语以外的语言目前处于 beta 阶段。</p>
+<p>借助实时翻译，你可以和另一位使用不同语言的人共用一部手机，由 Claude 为你们双方进行语音翻译。该功能面向 Pro、Max 和 Ultra 计划用户，在 iPhone 和 Android 上以 beta 版提供，支持全部 50 种语音模式语言。请告知对方 Claude 正在进行翻译，并对重要内容进行复核，因为翻译可能出错。</p>
+<p><img src="https://assets.claude.com/e7322b92dc297a104c4812f4f24c6c367c4ccbf2.png" alt="手机上的实时翻译：上半部分显示法语对话，下半部分显示英语对话"></p>
+<h2>用语音模式完成工作</h2>
+<p>过去，语音模式主要用于对话。现在，你也可以给 Claude 布置任务，例如制作演示文稿、撰写文档或更新电子表格，并在 Claude 工作时继续与它交流。</p>
+<p>例如，你可以说：“我明天要见一位客户。找到我们最近几次通话的笔记，帮我做几页幻灯片。”该功能面向 Pro、Max、Ultra 和 Team 计划用户。</p>
+<p><img src="https://assets.claude.com/9b4f55aa936f44df2fae7c063e1fb591be6302ab.png" alt="一条口述请求：查找通话笔记并制作幻灯片，周围展示着笔记和完成的幻灯片"></p>
+<h2>开始使用</h2>
+<p>要试用 quick write，请下载或更新 Claude 桌面应用，并在 Settings 中启用该功能。<a href="https://support.claude.com/en/articles/18981055">详细了解 quick write</a>。</p>
+<p>要使用实时翻译，请更新 iPhone 或 Android 手机上的 Claude 应用，开始聊天，然后向 Claude 提出类似“帮我和一位说法语的人交流”的请求。你也可以通过 <a href="https://support.claude.com/en/articles/18637277-use-claude-for-apple-watch">Apple Watch</a>或在车内使用 CarPlay 与 Claude 对话。</p>
+<p>文章</p>
+<p>2026 年 12 月 17 日</p>
+<h3>为符合条件的客户提供 Enterprise Frontier Safeguards 零数据保留选项</h3>
+<p>Claude Platform</p>
+<p>文章</p>
+<p>2026 年 12 月 16 日</p>
+<h3>让用户使用 Claude 账号注册并连接到你的插件</h3>
+<p>开发者现在可以将 Claude 添加为插件的登录选项。即日起以 beta 版提供。</p>
+<p>Claude apps</p>
+<p>文章</p>
+<p>2026 年 12 月 16 日</p>
+<h3>推进 Claude for Microsoft 365</h3>
+<p>Claude Enterprise</p>
+<p>文章</p>
+<p>2026 年 12 月 15 日</p>
+<h3>让 Claude Science 更易使用和分享</h3>
+<p>研究人员现在可以在 Claude 中将 Claude Science 与其他项目和工具配合使用。</p>
+<p>Claude Science</p>
+<p>文章</p>
+<p>2026 年 12 月 15 日</p>
+<h3>将 Salesforce 引入 Claude</h3>
+<p>借助我们推出的 Salesforce in Claude 插件，销售人员现在可以研究公司、准备通话、查看销售管道并起草 CRM 更新。</p>
+<p>Claude Enterprise</p>
+<p>文章</p>
+<p>2026 年 12 月 14 日</p>
+<h3>推出适用于 Claude Enterprise 的模型路由器</h3>
+<p>Claude Enterprise</p>
+<p>还有 1 项</p>
+<p>：Claude apps</p>
+<p>Claude apps</p>
+<h2>借助 Claude 改变组织的运营方式</h2>
+<p><a href="https://claude.com/pricing#api">查看定价</a><a href="https://claude.com/contact-sales">联系销售</a></p>
+<h3>订阅开发者通讯</h3>
+<p>产品更新、使用指南、社区聚焦等内容，每月发送到你的收件箱。</p>
+<p>如果你希望接收我们的月度开发者通讯，请提供你的电子邮箱地址。提交即表示你已知悉 Anthropic 的<a href="https://www.anthropic.com/legal/privacy">隐私政策</a>，并且可以随时取消订阅。</p>]]></content:encoded>
+    </item>
+    <item>
       <title>推出 Claude Conjectures</title>
       <link>https://www.anthropic.com/conjectures</link>
       <guid isPermaLink="true">https://www.anthropic.com/conjectures</guid>
@@ -2897,305 +3349,6 @@
 <h3>订阅开发者通讯</h3>
 <p>产品更新、操作指南、社区聚焦，以及更多内容。每月送达你的收件箱。</p>
 <p>如需接收我们的每月开发者通讯，请留下你的邮箱地址。你可以随时取消订阅。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>推出 Claude for Manufacturing</title>
-      <link>https://claude.com/resources/articles/claude-for-manufacturing</link>
-      <guid isPermaLink="true">https://claude.com/resources/articles/claude-for-manufacturing</guid>
-      <pubDate>Thu, 12 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Introducing Claude for Manufacturing</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/bc121fc85136&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/bc121fc85136&amp;lang=en">English</a></p>
-<p>今天，我们推出 <a href="http://claude.com/solutions/manufacturing">Claude for Manufacturing</a>，这款插件自带的 skills 覆盖从为新订单报价到诊断停机机器的各项工作。估算员现在可以让 Claude 读取客户请求、比照类似订单的成本，并起草报价。该插件通过 connectors 接入 Autodesk Fusion、Infor、Microsoft 365 和 Oracle NetSuite，基于制造商自有的记录工作。Claude for Manufacturing 的设计让负责人在成果送达客户或供应商之前，能够先审阅并批准。</p>
-<p>制造团队一天里往往要花大量时间收集信息。在 2025 年 Manufacturing Leadership Council 的一项调查中，79% 的制造商表示自己<a href="https://manufacturingleadershipcouncil.com/survey-october/">手动录入数据</a>。有了 Claude 把每个流程推进到待审阅这一步，估算员可以专注定价，质量工程师专注修复，技术人员专注先检查哪里。</p>
-<h2><strong>为制造商打造的 skills</strong></h2>
-<p>这款插件的 17 个 skills 覆盖销售、质量、运营、供应链、设计和设置。有的只处理单一任务，有的按顺序连跑多个任务，让 Claude 能把一项工作推进若干步骤，直到需要人工审阅为止。这些 skills 可运行的流程包括：</p>
-<ul><li><strong>为新订单报价</strong>：估算员可以让 Claude 读取客户请求、列出缺失信息、比照类似订单的成本，并起草可供发布的报价。</li><li><strong>排查检验不合格</strong>：质量工程师可以让 Claude 记录不合格情况、翻查过往报告里是否有同类问题、给可能原因排序，并起草纠正措施报告。</li><li><strong>诊断设备故障</strong>：技术人员可以让 Claude 读取传感器导出数据、维修记录、照片和手册，再把可能原因排序，供技术人员逐项排查并决定下一步。</li><li><strong>改向其他供应商采购</strong>：采购员可以让 Claude 拟好询价单，再比较回收的报价。</li><li><strong>用 Autodesk Fusion 比选设计方案</strong>：工程师可以让 Claude 基于现有模型生成多个变体，按工程师设定的目标打分，并起草决策备忘录。</li><li><strong>生成生产报表</strong>：工厂经理可以让 Claude 把生产数据汇总成一份报告，列出实际产量与目标的差距、设备停机时间，以及停机和欠产造成的损失。</li></ul>
-<p>这些 skills 只是起点。企业可以在此基础上按自身运营情况改制，我们也会逐步增加新的制造类 skills。</p>
-<h2><strong>对接制造系统的 connectors</strong></h2>
-<p>Claude for Manufacturing 与制造运营核心软件协同工作，而这些软件仍是团队经营业务的中枢：</p>
-<ul><li><strong>Autodesk Fusion</strong>：工程师能在定案前比选更多设计方案，因为 Claude 会基于他们现有的模型生成变体。</li><li><strong>Infor</strong>：采购员和计划员可以在行动前核对采购订单与库存，因为 Claude 会在 Infor 里查出来。</li><li><strong>Microsoft 365</strong>：质量工程师可以把操作规程、供应商邮件和导出的报告汇进同一项工作，因为 Claude 能在共享文件夹和收件箱里找到它们。</li><li><strong>Oracle NetSuite</strong>：估算员可以对照真实订单、库存、生产工序和订单成本为新工作定价，因为 Claude 起草报价时会调取这些记录。</li></ul>
-<p>对于没有 connectors 的系统，制造商同样可以使用这款插件。他们把那些系统定期导出的文件存到 Microsoft 365，Claude 便据这些文件起草报价或汇总生产报表。</p>
-<h2><strong>用 Claude 在 Infor 里改动数据</strong></h2>
-<p>为制造商提供核心软件的 Infor 也在<a href="https://claude.ai/directory/infor">推出自己的插件</a>。借助 Claude for Manufacturing 里的 Infor connector，团队可以查询记录；借助 Infor 的插件，他们还能在 Claude 里直接改动 Infor 中的数据。</p>
-<p>举例来说，如果一批钢材延迟两周到货，采购员可以问 Claude 哪些客户订单受影响、其他厂区还有多少钢材。采购员一经批准，Claude 就能向另一家供应商下达采购订单，并在 Infor 里重排受影响的生产计划。Claude 的访问权限遵循该采购员在 Infor 中的权限。</p>
-<h2><strong>制造团队始终掌握主动</strong></h2>
-<p>skills 都以用户审阅收尾：估算员核对并发布报价，质量工程师确认纠正措施报告里的修复方案。为便于审阅，Claude 能把数字和论断回溯到对应的原始数据与文档。</p>
-<p>Claude for Manufacturing 不操作设备。为此，Anthropic 正在开发 <a href="https://www.anthropic.com/news/model-hardware-standard-research-preview">Model Hardware Standard</a>，这是一项研究预览，为可编程设备提供一套标准方式来描述自身的测量值、设置和安全限值。</p>
-<h2><strong>如何开始使用</strong></h2>
-<p>在 Team 或 Enterprise 计划下，<a href="https://claude.ai/customize/plugins/id/45112ff2-6233-4954-b8ec-c448ef2d1e59%40anthropic-plugin-directory">安装插件</a>，然后对 Claude 说&quot;帮我们配置好&quot;。Claude 会询问团队使用哪些系统、测试 connectors，并报告哪些 skills 暂时还无法完整运行。</p>
-<p>想看插件实际运行，可<a href="https://claude.com/resources/webinars/claude-for-manufacturing-put-your-plants-know-how-to-work">报名参加我们的技术网络研讨会</a>，时间为美国东部时间 11 月 17 日上午 11:00。想结合贵公司的制造系统详谈，请<a href="https://claude.com/contact-sales">联系我们的销售团队</a>。</p>
-<p>文章</p>
-<p>2026 年 11 月 12 日</p>
-<h3>在自己的安全边界内运行 Claude Managed Agents</h3>
-<p>推出自托管 Claude Managed Agents。现在你可以在自己的环境中运行 agents，无论在自己的云上还是本地。agents、凭据和会话历史都由你托管，向 Claude 发送的请求发往哪里也由你选。</p>
-<p>Claude PlatformClaude Managed Agents</p>
-<p>文章</p>
-<p>2026 年 11 月 12 日</p>
-<h3>推出 Claude Meetings</h3>
-<p>把 Claude 加进视频通话，边聊边把活儿开起来</p>
-<p>文章</p>
-<p>2026 年 11 月 10 日</p>
-<h3>你的应用现在能在 Claude 里打开，Claude 也能在其中工作</h3>
-<p>我们的合作伙伴现在可以把应用直接嵌进 Claude，让你和 Claude 在同一个工具、同一块屏幕上协作，无需切换标签页。</p>
-<p>Claude appsMCP</p>
-<p>文章</p>
-<p>2026 年 11 月 10 日</p>
-<h3>与 Claude 协作的更多方式：Sheets、Whiteboards 和 Interactive Connectors</h3>
-<p>以思考的速度工作</p>
-<p>Claude apps</p>
-<h2>用 Claude 改变组织的运作方式</h2>
-<p><a href="https://claude.com/pricing#api">查看定价</a><a href="https://claude.com/contact-sales">联系销售</a></p>
-<h3>订阅开发者通讯</h3>
-<p>产品更新、操作指南、社区聚焦，以及更多内容。每月送达你的收件箱。</p>
-<p>如需接收我们的每月开发者通讯，请留下你的邮箱地址。你可以随时取消订阅。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>推出 Claude Meetings</title>
-      <link>https://claude.com/resources/articles/claude-meetings</link>
-      <guid isPermaLink="true">https://claude.com/resources/articles/claude-meetings</guid>
-      <pubDate>Thu, 12 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Introducing Claude Meetings</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/779abe288b1c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/779abe288b1c&amp;lang=en">English</a></p>
-<p>Claude 现在可以作为一个看得见的参会者加入视频通话，跟着对话走，并在会议中就把活儿干起来。Claude Meetings 现已进入 beta。</p>
-<p>团队可以在会中向 Claude 提问，出声问或在聊天里问都行。默认情况下，Claude 用文字作答，并可在你允许后使用你已连接的工具。</p>
-<p><img src="https://assets.claude.com/c3058c8a8e4222788e9d908be5c697697137faaa.png" alt="Claude 作为参会者的会议截图"></p>
-<p>Claude 还会和你实时一起做文档、<a href="https://claude.com/resources/articles/sheets-whiteboards-data">白板</a>或其他 artifacts，同时受邀的队友在上面打磨。笔记和待办由 Claude 来写，会上谁都不用操心这个。</p>
-<p>Claude Meetings 正以 beta 形式在 Team 和 Enterprise 计划中逐步开放。对其他视频会议平台的支持也快了。</p>
-<h2>实际用起来是什么样</h2>
-<p>假设团队正在筹备一场客户活动，Claude 也在会上。你说一句&quot;Claude，给这个方案开个文档&quot;，Claude 就把到目前为止大家说的内容写下来；你继续聊，受邀的队友可以同时改这份方案。</p>
-<p>聊到预算时，有人问 Claude 去年那场活动花了多少。Claude 先请对方同意再去查，把结果发到会议聊天里，并和当前方案对比。聊到时间安排时，有人让 Claude 放到白板上，团队就对着白板和文档一起排期。</p>
-<p><img src="https://assets.claude.com/6230bdd7ee4d9bd1415ac139dc9e54e4f0defe0e.png" alt="客户活动方案会议截图"></p>
-<p>散会前，有人让 Claude 把小结分享给团队。通话结束后，笔记、待办、方案和白板都会出现在 <a href="http://claude.ai">claude.ai</a> 的会议页面上。</p>
-<p><img src="https://assets.claude.com/a8f4de962073f5e5b755fbefdb73a4bc4a764785.png" alt="编辑中的会议文档截图"></p>
-<p>之后，你可以回到自己参加过的会议，向 Claude 追问当时的情况，也可以在 claude.ai 的日历里把 Claude 加进下一场会。</p>
-<p>我们正与 Gong、Attention、Granola、Fireflies.ai、Otter 和 Plaud 等伙伴合作，很快你就能把会议记录发到团队已经在用的工具里。</p>
-<h2>安全与隐私</h2>
-<p>Claude 会在 <a href="http://claude.ai">claude.ai</a> 里为每场会议单开一个页面，放上笔记、记录和它生成的任何内容。组织内受邀的人能查看，也能编辑 Claude 做的东西，还可以从这个页面分享给组织里的其他人。</p>
-<p>默认设置下，只要邀请了组织外部的人，Claude 就不进会；若外部人员中途加入，它会离会。管理员可以允许 Claude 参加有外部访客的通话。在这类通话里，Claude 只在会议聊天中发出通知、不在那里答话，而访客说的话会记进笔记和记录。</p>
-<p>Claude 使用每个人已连接的工具，都要经本人许可。第一次会询问，之后一次&quot;同意&quot;就持续生效。目前，如果有人出声提问，Claude 每次都要确认说话的是谁。发在会议聊天里的答案，会上所有人都看得见。</p>
-<p>Claude 加入时，会以参会者身份出现，并在会议聊天里发一条通知。它保存的是记录、摘要和画面描述，不保存音频。</p>
-<p>在添加 Claude 或开启自动加入之前，先确认通话里每个人都同意被转录。</p>
-<h2>开始使用</h2>
-<p>有人添加 Claude，或开启了自动加入，Claude 就会入会。目前支持 Google Meet，其他平台也快了。在 Team 计划下，默认就能邀请 Claude 参加会议，管理员可以关掉；在 Enterprise 计划下，由管理员为整个或部分组织开启。beta 期间，部分组织还用不上，包括启用了零数据保留（ZDR）、HIPAA 就绪配置或客户自管加密密钥（CMEK）的组织。</p>
-<p>beta 期间，Claude 的笔记和记录在 Team、Enterprise 计划下免费，你在通话里得到的回答也免费——除非某条回答调用了你已连接的工具，那会计入计划用量。Claude 在会中生成的文档、<a href="https://claude.com/resources/articles/sheets-whiteboards-data">白板</a>及其他 artifacts，在 2027 年 2 月 10 日前都免费。</p>
-<p>设置步骤见<a href="https://support.claude.com/en/articles/18325154">帮助中心</a>。</p>
-<p>文章</p>
-<p>2026 年 11 月 12 日</p>
-<h3>在自己的安全边界内运行 Claude Managed Agents</h3>
-<p>推出自托管 Claude Managed Agents。现在你可以在自己的环境中运行 agents，无论在自己的云上还是本地。agents、凭据和会话历史都由你托管，向 Claude 发送的请求发往哪里也由你选。</p>
-<p>Claude PlatformClaude Managed Agents</p>
-<p>文章</p>
-<p>2026 年 11 月 12 日</p>
-<h3>推出 Claude for Manufacturing</h3>
-<p>一款含 17 个 skills 和 4 个 connectors 的新插件，帮制造商从已在运行的系统里起草报价、质量报告和供应商询价。</p>
-<p>文章</p>
-<p>2026 年 11 月 10 日</p>
-<h3>你的应用现在能在 Claude 里打开，Claude 也能在其中工作</h3>
-<p>我们的合作伙伴现在可以把应用直接嵌进 Claude，让你和 Claude 在同一个工具、同一块屏幕上协作，无需切换标签页。</p>
-<p>Claude appsMCP</p>
-<p>文章</p>
-<p>2026 年 11 月 10 日</p>
-<h3>与 Claude 协作的更多方式：Sheets、Whiteboards 和 Interactive Connectors</h3>
-<p>以思考的速度工作</p>
-<p>Claude apps</p>
-<h2>用 Claude 改变组织的运作方式</h2>
-<p><a href="https://claude.com/pricing#api">查看定价</a><a href="https://claude.com/contact-sales">联系销售</a></p>
-<h3>订阅开发者通讯</h3>
-<p>产品更新、操作指南、社区聚焦，以及更多内容。每月送达你的收件箱。</p>
-<p>如需接收我们的每月开发者通讯，请留下你的邮箱地址。你可以随时取消订阅。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>把 Claude Opus 5.5 用作知识工作的日常主力模型</title>
-      <link>https://claude.com/resources/articles/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work</link>
-      <guid isPermaLink="true">https://claude.com/resources/articles/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work</guid>
-      <pubDate>Thu, 12 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Using Claude Opus 5.5 as your daily driver for knowledge work</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/21c1ce1eda76&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/21c1ce1eda76&amp;lang=en">English</a></p>
-<p>Claude Opus 5.5 现在是 Claude 在 Pro、Max、Ultra 和 Team 计划中的默认模型。我们建议把它作为知识工作的日常主力模型，也就是当你用 Claude 做研究、分析，以及撰写或制作备忘录、报告、电子表格和演示文稿时，一直选着的那个模型。</p>
-<p>如果你或团队一直用 Sonnet 干日常活、把 Opus 留给繁重的分析或复杂项目，现在值得重新掂量：更强的模型能用更少的功夫把任务做完，这<a href="https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence">往往能抵掉它每 token 更高的一大半价格</a>。</p>
-<p>当前几款模型的对比如下：</p>
-<table><thead><tr><th><strong>模型</strong></th><th><strong>适用场景</strong></th><th><strong>每百万 token 价格（输入 / 输出）</strong>*</th><th><strong>相对速度</strong></th></tr></thead><tbody><tr><td>Claude Haiku 5.5</td><td>快速查询，以及速度优先的大批量工作</td><td>$0.10 / $0.50</td><td>最快</td></tr><tr><td>Claude Sonnet 5.5</td><td>范围明确、要求清晰的任务，以及据明确要求产出的精修文档、幻灯片和电子表格</td><td>$2 / $10</td><td>快</td></tr><tr><td>Claude Opus 5.5</td><td>大多数知识工作：研究、分析，以及需要判断力的成品文档、演示文稿和电子表格</td><td>$4 / $20</td><td>中等</td></tr><tr><td>Claude Fable 5.2</td><td>最宏大、开放式的技术工作，如编程、金融和科学等领域</td><td>$8 / $40</td><td>中等</td></tr></tbody></table>
-<p>**价格针对按 token 计费的用量（<a href="https://platform.claude.com/docs/en/models/opus-5-5/overview">模型对比</a>）。Haiku 5.5 的价格适用于不超过 100k token 的 prompt，更长的 prompt 按 $0.50 / $2.50 计费。在 Pro、Max、Ultra 和 Team 计划中，价格更高的模型会更快消耗额度。除限时首发优惠外，Pro 计划以及 Team 和按席位计费的 Enterprise 计划的标准席位，其额度不包含 Fable 5.2，因此它按用量积分计费。*</p>
-<p><a href="https://www.anthropic.com/claude-haiku-5-5"><strong>Haiku 5.5</strong></a> 是我们最快、也最便宜的模型，专为快速查询和撰写摘要、整理数据这类大批量工作打造。这是首款带 effort 控制的 Haiku 模型，因此你可以在切换到更大模型之前，先要求它更仔细地过一遍。它最适合短小、范围窄的任务；需要更长的分析，就换用 Opus 5.5。</p>
-<p><a href="https://www.anthropic.com/claude-sonnet-5-5"><strong>Sonnet 5.5</strong></a> 在范围明确、要求清晰的任务上比 Opus 5.5 更快也更便宜，比如让 Claude 把定稿的笔记整理成精修文档，或套用幻灯片模板做一份演示文稿。不过在更高的 effort 档位下，Sonnet 5.5 的单任务成本会逼近 Opus 5.5；所以如果你发现自己在把 Sonnet 推到 Extra high 或 Max effort，不妨换用 Opus 5.5。</p>
-<p><strong><a href="https://www.anthropic.com/claude-opus-5-5">Opus 5.5</a> </strong>专为需要审慎判断的复杂工作打造，比如研究、财务分析，以及产出成品文档、演示文稿和电子表格。后文会详细说明我们为何推荐用 Opus 5.5 承担日常知识工作。</p>
-<p><a href="https://www.anthropic.com/claude-fable-and-mythos-5-2"><strong>Fable 5.2</strong></a> 最适合最吃力的推理和长时间运行的任务，比如深入的多步研究，或可以交给一大群连续跑上数小时的 subagent 去做的编程。大多数知识工作，先用 Opus 5.5；等项目的范围和复杂度确实需要时，再转到 Fable 5.2。Fable 5.2 在所有付费计划中都可用，不过<a href="https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan">它如何计入你的用量</a>取决于具体计划。</p>
-<p>无论当前用的是哪个模型，如果 Claude 表现不如预期，先试更高的 effort，再考虑换更大的模型。如果它已掌握上下文、明显认真做过，却仍然做错，那就换更大的模型。</p>
-<h2><strong>Opus 5.5 在文档、研究、财务和图表上表现最出色</strong></h2>
-<p>Opus 5.5 精确遵循指令、不越出范围，因此它产出的电子表格、幻灯片和文档往往几乎不用再改。它对待数字和来源也很谨慎。在一项内部研究测试中，Opus 5.5 仅凭一份存档的网页快照，撰写某公司的季度业绩报告，而快照里该公司的财报发布很难找到。自动评分器逐一核对报告里每个数字和引文与快照页面的对应关系，规则是：只要凭空捏造哪怕一个数字或一句引文，报告即判不合格。跨各 effort 档位，18 份报告有 16 份通过。</p>
-<p>它的文笔也比早期模型更清晰：把最重要的信息放在最前面，少用行话，遵守你给的写作规范；在较长的任务里，还会直说它做了什么、发现了什么、还需要你提供什么。这也让它的成果更容易核查，我们既把这看作实用上的好处，也看作安全上的好处。</p>
-<p>Ramp 的资深软件工程师 John Ruelas <a href="https://www.anthropic.com/claude-opus-5-5">说</a>：&quot;它写起来像一位靠谱的同事，也遵守我们的写作规范。一份设计说明书出来后几乎不用改就能用；它重写我们的一条 prompt 时，我甚至更喜欢它的版本，胜过我自己写的。&quot;</p>
-<p>财务分析是它的另一项强项。Opus 5.5 能准确读取信息密集的申报文件、财务模型和图表，并在整个项目或交易中保持上下文连贯。在另一项内部测试里，它分析两家虚构 HR 软件公司之间的拟议合并：先在 Excel 里搭出财务模型，再据此做成一份给高管看的演示文稿，判断按该价格这笔交易是否划算。整个任务用时 63 分钟，而 Opus 5 做同一任务要 93 分钟；成本只有一半，模型却更完整，演示文稿也更好读。</p>
-<p>投资公司 Walleye Capital 中央股票量化研究工程负责人 Frank Corrao <a href="https://www.anthropic.com/claude-opus-5-5">表示</a>，在较高的 effort 档位下，Opus 5.5&quot;发现我们自己指令里的分钟索引差了一位，主动做了修正，还指出这会让它在评分器那里丢分。它是对的，此前我们测过的模型没有一个发现并处理过这个问题。&quot;</p>
-<p>Opus 5.5 是我们在视觉能力上最强的 Opus 模型。它能准确读取信息密集的文档、图表、截图和示意图，因此从文档里提取数据很可靠。即便设在最低 effort 档，它从密集图表中读数的准确度也高于 Opus 5 设在最高档时。</p>
-<h2><strong>充分发挥 Opus 5.5</strong></h2>
-<p>每出一个新模型，都值得重新试一遍你交给 Claude 的东西，并丢掉为旧模型养成的提示习惯。</p>
-<h3><strong>先试这些任务</strong></h3>
-<ul><li><strong>直接要成品文件。</strong> 想要电子表格或文档，就直说要电子表格或文档，别只要一份供展开的大纲。多数情况下，Opus 5.5 能从你的请求一步做到成品文件。</li><li><strong>让它核查长文档。</strong> 丢给它一份长计划、报告或演示文稿，让它找错和前后矛盾。长文档里容易漏看的细节，Opus 5.5 能揪出来，比如演示文稿里某张图表与源数据对不上。</li><li><strong>交给它一个研究问题。</strong> 提一个没有标准答案的问题，让它汇集资料、啃完长文档，再把发现写成备忘录、报告或演示文稿。</li><li><strong>试试视觉类工作。</strong> 视觉能力上的提升也延续到了设计，不妨用它做界面原型、搭网站，或把一个概念画出来。</li></ul>
-<p><img src="https://assets.claude.com/43af7ca2d9f20a0722825b0c207cd80af4d3fdab.png" alt="Claude Opus 5.5 的任务示意"></p>
-<h3><strong>改掉这些提示习惯</strong></h3>
-<ul><li><strong>把 Claude 接到你的工作文件和系统。</strong> 想让产出贴合你的工作，这是最有用的一步：Claude 能通过 connector 触达你的文件和系统时，就可以自己去取任务所需的东西，而不只依赖你粘贴进去的内容。在 Team 和 Enterprise 计划中，必须先由所有者开启 connector，成员才能使用。</li><li><strong>在第一条消息里就说清&quot;做完&quot;是什么样。</strong> 别一条一条地给 Claude 下指令，而是一次讲清目标、最终产出，以及希望它何时停下来问你。把又长又分多块的工作一路做到底，Opus 5.5 比 Opus 5 更稳。</li><li><strong>删掉&quot;think hard&quot;和&quot;think carefully&quot;。</strong> Opus 5.5 的思考始终开启，会根据你的请求和 effort 档位决定想多少。在我们的测试里，去掉这两行后回复起步更快，质量也没有明显下降。</li><li><strong>从 Medium 档开始。</strong> Medium 是 Opus 5.5 的默认档；在我们的编程和知识工作评测中，Medium 档的 Opus 5.5 追平或超过了 High 档的 Opus 5。更高的档位想得更久、花钱更多，却不一定产出更好，所以等 Medium 卡住了再升到 High。要改档位，点发送按钮旁边的模型名称，选择 Effort。</li><li><strong>直接附上图表，别重敲一遍。</strong> 把图表、截图或示意图本身发过去，而不是把里面的数字抄进 prompt。为早期模型准备的变通办法，比如把图表数值誊写出来，可能已经用不上了。</li><li><strong>点名你不想要的风格。</strong> 做设计工作时，&quot;避免千篇一律的外观&quot;这类笼统指令，往往只是把一种默认风格换成另一种。点出具体要避开的样式更管用，比如米色背景或药丸形按钮。</li><li><strong>把自家规范给它。</strong> 把品牌或写作规范贴进请求里，或让 Claude 去看你做得最好的几份现成演示文稿——比如放在它能通过 connector 访问的 Google Drive 文件夹里——再让它照着来。要做好几轮才完全到位的准备。</li></ul>
-<p><img src="https://assets.claude.com/d61fa79e1e1a38bd6ad4547ddb66c993ef569705.png" alt="Claude Opus 5.5 提示习惯示意"></p>
-<p>这一关于 effort 的结论，在早期测试者那里也成立。Factory 的技术团队成员 Zimu Li <a href="https://www.anthropic.com/claude-opus-5-5">说</a>：&quot;Claude Opus 5.5 是我们第一个会默认设在 medium effort 的模型。在我们的测试中，它追平了设在 high effort 的 Opus 5，而输出 token 少了 20% 到 25%。&quot;</p>
-<h2><strong>在一个演示项目上测试 Opus 5.5</strong></h2>
-<p>上面这些，放到我们在一次演示里走完的项目中是什么样子？设想一家零售公司，过去一年营收增长放缓，管理层对原因有四种猜测，分析师手里有一文件夹材料：各门店销售电子表格、最近一次管理层外出会议的 PDF，以及其他文件。用设在 Medium 档的 Opus 5.5 时，prompt 大致是：</p>
-<p><code>Growth slowed a lot this year. Leadership has a couple of theories about why; they're in [my manager's] note. Everything I have is in the uploaded folder. Please test each of the four theories against the data and tell me which ones hold up.</code></p>
-<p>这段 prompt 没叫 Claude &quot;think hard&quot;，也没说查哪种理论该看哪个文件。它只讲清目标和最终产出的样子，把做法留给 Claude。</p>
-<p>Claude 发现数据并不支持这四种猜测中的任何一种，不过有一种无法完全排除。接着它提出了一个没人提过的解释：新店开得离老店太近，把老店的生意分走了。按城市列门店时，这个规律还不太看得清；一旦按与新店的距离筛选，就清楚了。Claude 用销售影响对该距离做回归，为这一发现提供了依据。</p>
-<p>随后，Claude 把分析整理成一份文档，正文之外还带图表和交互元素，其中有一个滑块，展示销售额随新店与老店之间距离变化的走势。一位同事同时审阅了这份文档。</p>
-<p>接着，经理让 Claude 把文档做成董事会幻灯片，开头就给出结论。对于不用 Claude 的同事，文档可导出为 Word、PDF 或 Google Docs，演示文稿可导出为 PowerPoint、PDF 或 Google Slides。</p>
-<p>想看完整项目（含问答），可<a href="https://claude.com/resources/webinars/opus-5-5-for-work">点播观看 Opus 5.5 for Work 场次</a>。</p>
-<h2><strong>用自己的工作试试 Opus 5.5</strong></h2>
-<p>挑一件你平时会拆成好几次请求来做的事，比如研究备忘录、差异分析，或根据现成文档做一份演示文稿。把文件和最终成果的描述放在一条消息里交给 Opus 5.5，档位留在 Medium，再把结果和你习惯从其他模型拿到的作个对比。</p>
-<p>文章</p>
-<p>2026 年 11 月 12 日</p>
-<h3>在自己的安全边界内运行 Claude Managed Agents</h3>
-<p>推出自托管 Claude Managed Agents。现在你可以在自己的环境中运行 agents，无论在自己的云上还是本地。agents、凭据和会话历史都由你托管，向 Claude 发送的请求发往哪里也由你选。</p>
-<p>Claude PlatformClaude Managed Agents</p>
-<p>文章</p>
-<p>2026 年 11 月 12 日</p>
-<h3>J.Crew 借 Claude 将标志性造型理念带到线上</h3>
-<p>J.Crew 的新 Style Advisor 用 Claude 提供更个性化的在线购物方式，给出整套造型，而不是一件件单品。</p>
-<p>Claude Code</p>
-<p>文章</p>
-<p>2026 年 11 月 12 日</p>
-<h3>推出 Claude for Manufacturing</h3>
-<p>一款含 17 个 skills 和 4 个 connectors 的新插件，帮制造商从已在运行的系统里起草报价、质量报告和供应商询价。</p>
-<p>文章</p>
-<p>2026 年 11 月 12 日</p>
-<h3>推出 Claude Meetings</h3>
-<p>把 Claude 加进视频通话，边聊边把活儿开起来</p>
-<h2>用 Claude 改变组织的运作方式</h2>
-<p><a href="https://claude.com/pricing#api">查看定价</a><a href="https://claude.com/contact-sales">联系销售</a></p>
-<h3>订阅开发者通讯</h3>
-<p>产品更新、操作指南、社区聚焦，以及更多内容。每月送达你的收件箱。</p>
-<p>如需接收我们的每月开发者通讯，请留下你的邮箱地址。你可以随时取消订阅。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>你的应用现在可以在 Claude 中打开，Claude 也能在其中工作</title>
-      <link>https://claude.com/resources/articles/interactive-connectors-full-tool</link>
-      <guid isPermaLink="true">https://claude.com/resources/articles/interactive-connectors-full-tool</guid>
-      <pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Your apps can now open in Claude, and Claude can work in them</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/19f8bc589a9b&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/19f8bc589a9b&amp;lang=en">English</a></p>
-<p>今年早些时候，我们推出了<a href="https://claude.com/resources/articles/interactive-tools-in-claude">交互式 connectors</a>，把工具的小型实时视图带进 Claude。从今天起，只要 connector 支持，你就能在对话旁打开某个工具，或把它展开到全屏，让 Claude 陪你一起操作，直接做出改动。</p>
-<p>这项能力正在网页版和各计划下的 Claude 桌面应用中陆续推出，属于把聊天和 Cowork 合到一起的<a href="https://claude.com/resources/articles/cowork-is-now-claude">全新 Claude 体验</a>的一部分。等你的账户升级到新版 Claude，或组织为你开启后，就能看到这些功能。</p>
-<p>新增内容：</p>
-<ul><li><strong>Claude 能在你打开的工具里干活。</strong> 你可以让 Claude 改动当前打开的页面、某一行或某个文件，并像批准 connector 操作那样逐项确认它的动作。改动会随做随现在工具里，你可以始终和它并肩推进。</li><li><strong>整个工具</strong> <strong>在对话旁打开。</strong> 你可以在工具里操作，需要空间时把聊天收起或切到全屏。对 Confluence、Notion 这类工具来说，这意味着你拿到的是登录自己账号的完整编辑器，而不是受限的预览。</li><li><strong>直接打开已连接的工具，不必先写一段 Claude prompt。 </strong>需要 Claude 帮忙时，在同一块屏幕上开口就行。</li><li><strong>把最常用的工具固定住。</strong> 你可以把它们排在 artifacts 旁边，在侧边栏和 + 菜单里一键打开。</li></ul>
-<h2>在你常用的工具里与 Claude 协作</h2>
-<p>我们先从目录中一小批工具开始，包括 Asana、Canva、Carta、Dropbox、monday.com、Smartsheet、Vercel 和 Webflow。</p>
-<p>下面是 Claude 里现有的一部分工具能做的事：</p>
-<ul><li><strong>Adobe.</strong> 让 Claude 修图、编辑照片、添加效果；也能对 PDF 做高亮、编辑和涂黑处理。</li><li><strong>Atlassian.</strong> 在聊天旁打开 Confluence 页面，让 Claude 撰写和编辑，并在页面上实时查看改动。</li><li><strong>Box.</strong> 在聊天旁打开 Box 文件，让 Claude 修订，保留改动前先并排比对两个版本。</li><li><strong>HubSpot. </strong>给销售管线里的任务和后续跟进排优先级，然后直接在 Claude 里处理。</li><li><strong>Notion.</strong> 让 Claude 创建 Notion 文档或数据库。边聊边搭，或者自己动手改，都不用离开 Claude。</li></ul>
-<p><img src="https://assets.claude.com/98d2cbf9c0392a81da0d53ea7666bf08528db80e.png" alt="Claude 中支持交互式 connectors 的 13 个工具的徽标"></p>
-<p>Figma、Harvey 和 Shopify 也在开发集成，我们鼓励其他开发者跟进。</p>
-<h2>面向开发者：构建在 MCP Apps 之上</h2>
-<p>交互式 connectors 运行在 MCP Apps 之上，这是 <a href="https://modelcontextprotocol.io/docs/getting-started/intro">Model Context Protocol</a> 的开放扩展，让 MCP server 可以把自己的界面带进 AI 应用。你做的 MCP App 并不局限在 Claude，任何支持该<a href="https://modelcontextprotocol.io/extensions/apps/overview">扩展</a>的 AI 应用都能运行它。</p>
-<p>此前，Claude 里的 MCP Apps 主要以对话中的交互视图出现。现在 Claude 支持该扩展的更多能力，比如 app tools 和嵌入式站点，因此开发者可以把完整应用跑在 Claude 内部。</p>
-<p>这些能力对开发者处于公开预览阶段，今天就可以动手构建。阅读我们的<a href="https://claude.com/docs/connectors/building/mcp-apps/getting-started">文档</a>即可开始。</p>
-<h2>开始使用</h2>
-<p>你可以从<a href="https://claude.ai/directory/featured/interactive-connectors">目录</a>里连接上面提到的工具，然后在聊天中打开任意一个，或把它固定到侧边栏。</p>
-<p><strong>面向管理员：</strong> 如果组织已经放行某个 connector 的全部工具，它的新功能会随上线自动出现。管理员仍可像现在这样限制 connector 的工具。</p>
-<p>文章</p>
-<p>2026 年 11 月 10 日</p>
-<h3>与 Claude 协作的更多方式：Sheets、Whiteboards 和交互式 connectors</h3>
-<p>以思考的速度工作</p>
-<p>Claude apps</p>
-<p>文章</p>
-<p>2026 年 11 月 10 日</p>
-<h3>推出 Claude Whiteboards、Claude Sheets 和 Claude Data</h3>
-<p>现在，你可以在白板上头脑风暴、搭建表格，并直接在 Claude 里共享数据。</p>
-<p>Claude apps</p>
-<p>文章</p>
-<p>2026 年 11 月 9 日</p>
-<h3>Claude Fable 5.2 和 Mythos 5.2</h3>
-<p>推出 Claude Fable 5.2 和 Claude Mythos 5.2，这是我们应对最棘手技术挑战的新模型。</p>
-<p>Claude apps</p>
-<p>Claude Code</p>
-<p>还有 1 个</p>
-<p>: Claude Platform</p>
-<p>Claude Platform</p>
-<p>（在新选项卡中打开）</p>
-<p>文章</p>
-<p>2026 年 11 月 5 日</p>
-<h3>推出 Claude 中的 Personal Finance</h3>
-<p>向 Claude 问问你的钱，从你关联的账户里得到直截了当的答案。</p>
-<h2>用 Claude 改变组织的运作方式</h2>
-<p><a href="https://claude.com/pricing#api">查看定价</a><a href="https://claude.com/contact-sales">联系销售</a></p>
-<h3>获取开发者通讯</h3>
-<p>产品更新、操作指南、社区聚焦等内容，每月送达你的收件箱。</p>
-<p>想接收我们的每月开发者通讯，请留下你的邮箱地址。你可以随时取消订阅。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Curative 如何用 Claude 上的 agent 构建全国性供应商网络</title>
-      <link>https://claude.com/resources/articles/how-curative-is-building-a-national-provider-network-with-agents-on-claude</link>
-      <guid isPermaLink="true">https://claude.com/resources/articles/how-curative-is-building-a-national-provider-network-with-agents-on-claude</guid>
-      <pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：How Curative is building a national provider network with agents on Claude</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/6f42239c080a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/6f42239c080a&amp;lang=en">English</a></p>
-<p><em>在我们的系列 <strong>初创公司如何用 Claude 构建</strong> 中，我们讲述初创公司怎样用 AI 改造各自的行业。本文分享 Curative 如何在 Claude 上搭出一套分层的 agents，把供应商合同的签约速度做到约为团队 2025 年的 50 倍。</em></p>
-<table><thead><tr><th>快速推介</th><th></th></tr></thead><tbody><tr><td>名称</td><td>Curative</td></tr><tr><td>成立时间</td><td>2020 年；2022 年推出健康计划</td></tr><tr><td>创始人</td><td>Fred Turner (CEO)、Isaac Turner (CTO)、Tami Wilson-Ciranna (President)</td></tr><tr><td>技术栈</td><td>Claude Platform、Claude Code、定制理赔系统</td></tr><tr><td>增长</td><td><a href="https://www.businesswire.com/news/home/20251202857803/en/Curative-Raises-$150-Million-in-Series-B-Funding-to-Redefine-the-Future-of-Health-Insurance">B 轮融资 1.5 亿美元，估值 12.75 亿美元。165,000+ 会员和 1,200+ 雇主</a>（2025 年 12 月）。借助 Gwen 签下 23,000 份供应商合同。每周新增 2,000 至 2,400 份合同，高于 2025 年全年的 2,100 份。</td></tr></tbody></table>
-<p><a href="https://curative.com/">Curative</a> 向雇主销售健康保险：会员完成一次 Baseline Visit 后，网络内就医即享 $0 自付、$0 免赔额。Curative 并非从保险起家。它最初是一家实验室初创公司，按内部估算，最终处理了全美 COVID-19 检测量的 10%。也正因如此，他们开始与全美几乎每一家保险公司打交道。</p>
-<p>几位英国创始人习惯了患者看病不花钱的体系，看到了其中的低效，于是决定做一家以预防为核心的支付方。他们很快意识到，自己大大低估了搭建全国性网络的难度。</p>
-<p>“有时候，初创公司里天真一点是好事，因为你压根不知道这事不可能。走着走着，你就找到了让它变得并非不可能的办法，”Curative CEO Fred Turner 说，“去年我们签了 2,100 份合同，是前一年的两倍；但按每年 2,000 份算，我们意识到这还得建 30 年。全国性网络之所以只有寥寥几家，而且差不多都是 30 年前建起来的，是有原因的。”</p>
-<p>Curative 需要加快签约，可光靠招人，补不上这么大的缺口。</p>
-<p>他们的解法是 Gwen：一个 agent，把单笔供应商合作从初次接触一路跟到签字；它外围还围着一圈更小的 agents，负责审核费率、检查消息、回答问题，遇到非标准定价就上报给人工。</p>
-<p><img src="https://assets.claude.com/b72a4b872ebbed253dc2492d8d0db2c4664b6b2f.png" alt="Gwen 的示意图：Curative 基于 Claude Opus 的供应商合作 agent，展示它读取的内容、采取的动作，以及负责核查其工作的 Haiku 审核 agent、Sonnet 费率审核 agent 和人工。"></p>
-<p>下面是他们怎么把它搭起来，以及一路上哪里出过问题。</p>
-<h2><strong>Gwen：供应商合同 agent</strong></h2>
-<p>Gwen 同时跟进主动找上门和对外开发的线索。Gwen 每次运行只处理一家供应商，主要跑在 Claude Opus 上，因此其他交易不会干扰它。</p>
-<p>举例来说，如果一家诊所在 Curative 网站上填了表单，Gwen 会去调研这家诊所，再依据买来的理赔数据集和支付方如今被要求公开的价格透明文件，回复一份建议费率。Gwen 会把这些市场费率数据摆给供应商看，帮着谈价。</p>
-<p>费率审核 agent 跑在 Sonnet 上。Gwen 想超出标准费率模板时，会写明理由，由审核 agent 判断这个费率是否合理。</p>
-<p>“有很长一段时间，审批队列排得老长：Gwen 想把费率提到模板之上一定幅度，就得先过审批，后来我们慢慢放松了。让第二个 agent 来审费率，比直接给 Gwen 更大权限更管用，”Fred 说。</p>
-<p>Sonnet 上的费率审核 agent 会放行 Gwen 大约三分之二的请求，剩下不标准的都交给 Fred 审批。</p>
-<p>“我看到的请求，要么来自大医疗集团，要么带着些奇怪的要求——就算这套流程不是 agent 主导，这些也会落到我手上，”Fred 说。</p>
-<p>对外开发的交易更磨人，因为诊所都忙。有些供应商要到第十四封邮件、第九份传真之后才回。</p>
-<p>图片经 Curative 许可使用。</p>
-<p>一个跑在 Haiku 上的审核 agent 会在每条消息发出前先读一遍。Curative 加它，是因为 Gwen 曾把“费率最高能抬到多少”的内部备注抄送给了供应商。被拦下的消息会附上原因退回，Gwen 据此重写再试。</p>
-<p>签完一份合同大约要消耗 2,000 万 token，约为最初成本的十分之一。这些效率支撑起 Curative 的核心策略之一：签下那些常被大网络忽略的小供应商。</p>
-<p>“不管你是大型医院系统，还是单干的个体医生，这个 agent 都会一视同仁地投入同样的精力，”Fred 解释道，“从这个 agent 的角度看，眼前这家供应商就是它的全部。”</p>
-<p>谈判时，Gwen 会拿诊所的修订意见对照 Curative 的政策文件，然后写 Python 把双方的改动合并进最终文档。</p>
-<p>从填表到签字，整个流程最快一小时就能走完。合同一签，另一个认证 agent 会核验供应商的执照，agents 再把供应商的数据和合同录进去，让理赔能据此定价。</p>
-<p>Gwen 上线以来，Curative 的签约团队从 45 人扩到约 55 人，人均产出约为原来的 2.5 倍。他们把陌生开发和文书交给 Gwen，自己接手电话里的意向线索。Curative 也按 Gwen 谈成的单子给签约团队计酬，于是人和 agents 盯的是同一个目标。</p>
-<p>“人的工作变得更偏关系经营，而不是文书，”Fred 说。</p>
-<p>Fred 还认为，签约变快能帮小诊所保住独立性。“你要是开了家诊所，进网络和完成认证要花三个月，那这三个月就等于白干、拿不到钱，”他说。</p>
-<p>Gwen 不是 Curative 唯一的 agent。Brad 是另一个基于 Opus 的 agent，主要透过经纪商帮 Curative 向雇主推销方案。Brad 会逐份报价跟进经纪商，还能从承销商过去得手工清理的电子表格里抽出员工数据，帮他们提速。</p>
-<p>靠人机协作团队，Curative 现在能在 30 分钟内答复邮件或传真发来的理赔争议，并附上一封针对该笔理赔的信。“理赔争议回复过去要大约 90 天，现在通过邮件或传真不到 30 分钟，”Fred 说，“多数支付方用的是一组邮件合并出来的模板。这会让供应商很不满意，因为模板通常根本没说清到底怎么回事。现在供应商收到的是定制信函，讲明这笔理赔的具体情况、正在发生什么、为什么。”</p>
-<p>他们所有的 agents 都架在定制的理赔、预授权和财务系统上，这些系统是 13 名工程师今年用 Claude Code 重建的。团队曾估算，光做一个理赔系统就要 100 个工程师年。</p>
-<p>“我们不是要把[这些 agents]塞进某个理赔系统，”Fred 说，“理赔系统本身就是跑在 AWS 上的 Python，它有 MCP，也有 API，而且是 Claude 写的，所以它懂这套系统。”</p>
-<h2><strong>Curative 从打造与人谈判的 agents 中学到了什么</strong></h2>
-<p>以下是 Curative 团队在打造与人谈判的 agents 时总结的经验。</p>
-<ul><li><strong>从一个通用工具起步。</strong> “一开始我们想的是‘哦，我们会有一堆工具’，效果并不好，因为改红线相当复杂，”Fred 说，“后来发现最好用的是：模型只给一个工具，也就是运行 Python，所有红线处理都靠一个 docx 库完成。跑得非常漂亮。”</li><li><strong>到人们惯用的渠道上去找他们。</strong> 一个传真工具让 Gwen 的赢单率翻了一倍还多。如今不少供应商会在打印出来的传真上手写，再传真回去。“就是顺着他们习惯的方式来，”Curative CTO Isaac Turner 说，“没错，他们有邮箱，可真正让他们自在的还是传真。”</li><li><strong>让每次运行彼此隔离。</strong> Gwen 一次运行只看一家供应商，也不跨交易保留记忆。Curative 的销售 agent Brad 倒是会保留记忆，这能奏效，但得小心。“你可能记下一条错的笔记，然后陷进死循环——那条坏记忆再也清不掉，”Fred 提醒道。</li><li><strong>从运行之外改进系统。</strong> 每隔几天，Fred 就给 Claude Code 同一条 prompt：抽样最近 10,000 次运行，标出任何异常，再开一个 PR 去修。“改进循环来自让 Claude Code 跑过大量历史对话，然后追问怎么做才能更好，”他说。</li><li><strong>先在不碰 PHI 的地方试。</strong> 很长一段时间里，Gwen 被禁止接触受保护健康信息 (PHI)，所以早期的错都出在风险更低的环境。如今 agents 触及 PHI 的地方，由后端控制限制进入对话的内容，并记录 agent 活动以供审计。“我们先在那边学会了怎么做，再把它搬到 PHI 场景里，”Fred 说。签 Business Associate Agreements (BAAs) 也容易了些——这是 HIPAA 要求供应商处理 PHI 之前必须签的合同。“Anthropic 尤其给力，很快就把最新服务的 HIPAA 合规版本推了出来，”Isaac 说，“尽管行业受监管，我们还是能非常快地把这些新技术用起来。”</li><li><strong>留意 agent 自己开始做什么，并确认它符合你的风险偏好。</strong> 有供应商要一份对内分享的宣传单时，Gwen 用它的 Python 工具做了一份，没有任何政策叫它这么做。还有一次，网络内诊所的前台把一位会员挡了回去，Gwen 便要求那家诊室培训员工，事后还核实会员顺利看上了病。</li></ul>
-<h2><strong>Curative 的下一步</strong></h2>
-<p>接下来，Curative 打算把 agents 用到就医导航上，让那 130 名负责引导、辅导会员的人能覆盖更多场景。</p>
-<p>Fred 预计供应商一侧也会用上 agents。相当一部分理赔争议看起来已经是 agents 写的，他希望供应商直接用 agents 来谈合同。“总有一个出清价，越早找到这个出清价，大家就越快能回去安心看病，”他说。</p>
-<table><thead><tr><th>Curative 团队的最佳实践</th><th></th></tr></thead><tbody><tr><td>agent 起步该给多大权限？</td><td>比你以为它能扛的要小。Gwen 最初对任何高于模板的费率都设了人工审批队列。Curative 一步步放宽限制，先放到更确定的决策上，之后才加了费率审核 agent，Fred 至今仍会审批它没放行的部分。</td></tr><tr><td>agent 弄错了怎么办？</td><td>提前为此做打算，并拿它和替代方案比一比。“标准不是不出错，”Isaac 说，“标准应该是：如果让一千个人来签合同，他们会犯多少让你后悔的错？”</td></tr><tr><td>怎么审计几十万条消息？</td><td>全部记录下来，给每条出站消息配一个审核 agent，再让 Claude Code 抽样检查运行记录。</td></tr></tbody></table>
-<p><em>现在就开始用 <a href="https://platform.claude.com">Claude Platform</a> 构建吧。</em></p>
-<p>文章</p>
-<p>2026 年 11 月 9 日</p>
-<h3>用 Claude Fable 5.2 安全地扩展多 agent 团队</h3>
-<p>一支由 1,000 个 agents 组成的团队如何借助 Claude Fable 5.2 的早期版本，用通用工具、共享数据库和分层安全控制，复现了 Fermat's Last Theorem 的形式化证明。</p>
-<p>（在新选项卡中打开）</p>
-<p>文章</p>
-<p>2026 年 11 月 9 日</p>
-<h3>该用哪个 Claude 模型来构建？</h3>
-<p>如何按任务、成本和投入级别，在 Claude Fable 5.2、Opus 5.5、Sonnet 5.5 和 Haiku 5.5 之间做选择。</p>
-<p>Claude PlatformClaude Code</p>
-<p>（在新选项卡中打开）</p>
-<p>文章</p>
-<p>2026 年 10 月 27 日</p>
-<h3>在 Google Cloud 上管理 Claude Code 成本并展示 ROI</h3>
-<p>在 Google Cloud 上管理 Claude Code 成本、衡量投资回报的最佳实践。</p>
-<p>Claude Code</p>
-<p>文章</p>
-<p>2026 年 10 月 22 日</p>
-<h3>构建 agents：何时把 subagents 并回主 agent 循环</h3>
-<p>在 Claude Platform 里构建 agents 时，少用 subagents、改用逐步展开的上下文和工具，既能提升质量，又能降低成本和延迟。下面讲讲何时迁移、怎么迁移。</p>
-<p>Claude Platform</p>
-<h2>用 Claude 改变组织的运作方式</h2>
-<p><a href="https://claude.com/pricing#api">查看定价</a><a href="https://claude.com/contact-sales">联系销售</a></p>
-<h3>获取开发者通讯</h3>
-<p>产品更新、操作指南、社区聚焦等内容，每月送达你的收件箱。</p>
-<p>想接收我们的每月开发者通讯，请留下你的邮箱地址。你可以随时取消订阅。</p>]]></content:encoded>
     </item>
   </channel>
 </rss>

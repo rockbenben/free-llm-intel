@@ -7,7 +7,72 @@
     <language>en</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-together_ai.en.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Wed, 16 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Multi-cluster is where you start, not where you end up</title>
+      <link>https://www.together.ai/blog/multi-cluster-fine-tuning</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/multi-cluster-fine-tuning?li=1</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/2a5db315a1e1&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/2a5db315a1e1&amp;lang=en">English</a></p>
+<p>Model Shaping</p>
+<p>Published 12/18/2026</p>
+<h1>Multi-cluster is where you start, not where you end up</h1>
+<p>You can own a thousand GPUs and still be unable to run a job that needs sixteen nodes.</p>
+<ul><li>AuthorsGleb Vazhenin, Arseniy Belorukov, Gleb Khaykin</li><li>Links in this article<a href="https://www.together.ai/post-training">Post-Training on Together AI</a><a href="https://www.together.ai/gpu-clusters">Together GPU Clusters</a></li></ul>
+<p>Summary</p>
+<ul><li><strong>The starting point:</strong> Multi-node training relies on InfiniBand inside one data center, so a service built on that hardware is multi-cluster from the start.</li><li><strong>The dataplane:</strong> Onboarding a cluster for fine-tuning is one registry entry and a sync, and each component installs itself on the clusters that opted in.</li><li><strong>The layout:</strong> Each workload gets its own cluster, created on demand and resized while it runs with Together GPU Clusters.</li><li><strong>The scaling:</strong> Unplaced jobs in the queue set how many GPUs to attach, and the capacity goes back once the work is done.</li></ul>
+<p>Inside a data center, nodes are wired together with InfiniBand, which is what our multi-node training relies on. Between data centers there is no such link. A job that needs sixteen nodes talking to each other at full speed has to find all sixteen in one building. It cannot borrow four from down the road.</p>
+<p>Capacity is real, and there is plenty of it. What it is not is interchangeable. It is a set of clusters, in different data centers, often with different providers, and a job lives inside exactly one of them.</p>
+<p>People tend to discover the consequence late. Any user-facing service built on top of that hardware — <a href="https://www.together.ai/post-training">fine-tuning</a>, custom training, an inference API — is multi-cluster whether it wanted to be or not. There is no configuration in which it is running in a single cluster, and no amount of growth that makes that true.</p>
+<p>The other half of the problem is that GPUs are the most expensive thing in the building. A node you are holding but not using is not merely idle. It is a node that could be running another team's workload, or be sold as spot capacity. The target is not &quot;have enough GPUs&quot;. It is &quot;hold what you are using, and give the rest back quickly enough for it to matter to someone&quot;.</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6b1b3ee6a2970702286c761a_ft-elastic-fleet-1200x675.gif" alt="Animated diagram of fine-tuning scaling out when demand spikes: jobs fill the dedicated GPU cluster, standby dataplanes on Together GPU Clusters in other regions attach GPUs, the backlog drains, and the capacity is returned."></p>
+<p>Jobs pile up, the dedicated cluster fills, GPUs are attached where the queue is, the backlog drains into them, and the capacity goes back once the work is done.</p>
+<h2>A dataplane you can drop anywhere</h2>
+<p>If a service has to span clusters, the thing that runs on a cluster has to be portable. For us that is the fine-tuning dataplane: a Flyte data plane, Volcano for gang scheduling, the Kubeflow training operator, a pod template, an agent that reports what the cluster has free, a model-cache reconciler, a cleanup daemon. The control plane — API, job processor, Flyte admin, database, object storage — lives somewhere else entirely and talks to all of them.</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6b0f1362992e62b2ec1eb0d2_ft-dataplane-1200x675.gif" alt="Animated diagram of how a fine-tuning job reaches the GPUs: it arrives at the fine-tuning API, the control plane passes it to the dataplane in a GPU Kubernetes cluster, Volcano schedules it, and the training operator starts it on GPU nodes."></p>
+<p>One dataplane. Everything in the lower box has to be installed, registered and warm before a single job can run.</p>
+<p>The first cluster we set up by hand. That is fine for one. It stops being fine at two, because the second cluster is never quite the same shape as the first, and the differences end up living in somebody's head instead of in a file.</p>
+<p>So onboarding became one entry in a registry:</p>
+<pre><code>- name: &lt;cluster-name&gt;
+  clusterType: gpu
+  infraType: ic
+  storageClass: wekafs
+  components:
+    flyte-data-plane: true
+    training-operator: true
+    volcano: true
+    hf-model-cache-reconciler: true
+  additionalLabels:
+    fine-tuning: &quot;true&quot;
+    gpu-type: h100</code></pre>
+<p>That renders into an ArgoCD cluster secret carrying one label per enabled component. Each component is its own ApplicationSet, installing itself on whichever clusters opted in. Around thirty are wired this way. Turning one on is flipping a boolean; turning it off removes the app rather than leaving an orphan behind.</p>
+<p>The workload chart layers its values so a cluster only states what actually differs:</p>
+<pre><code>values.yaml                 # chart defaults
++ values-prod.yaml          # environment
++ values-&lt;cluster&gt;.yaml     # only the deltas</code></pre>
+<p>The deltas are mostly pod-template shapes — CPU, memory, GPU and RDMA requests follow node topology — plus node affinity.</p>
+<p>The part that matters most is which way the information flows. Each cluster runs an agent that reports what it has, and nobody maintains a list of clusters in the control plane by hand. The registry is the only place a cluster is declared, and the control plane's cluster configuration is generated from it. Adding a cluster is one registry entry and a sync, and it does not need a code change or a release of the service. If it did, every new cluster would mean a config change and a release on the busiest service we run, and in practice the fleet would quietly stop growing at whatever number made that annoying.</p>
+<h2>Two ways to get bigger</h2>
+<p>Once a dataplane is cheap to install, there are two ways to grow.</p>
+<p>The first is to put more workloads into the same cluster — fine-tuning, RL and inference as tenants of one big cluster. Hardware gets used well. In exchange you manage interference forever. Tenants share the network fabric, the filesystem and the scheduler queue. Different teams may build and run those services, so quota questions come up, and so does the question of what to do with capacity that sits idle. It can be done, but sharing a cluster always adds friction between tenants.</p>
+<p>The second is to give each workload its own cluster, and run several clusters inside the same data center. Interference stops being something you manage and becomes something that cannot happen. Each cluster can also be shaped for its job — GPU type, interconnect, storage, region — instead of being a compromise between three workloads with different needs.</p>
+<p>The bill for the second option is that you now have a lot of clusters, and each one needs the whole stack installed, registered, monitored and upgraded. That is only affordable if standing up a dataplane costs almost nothing, which is the previous section. The two choices are linked: cluster-per-workload is a good idea exactly when a cluster is cheap to create.</p>
+<p>It also needs machinery that most infrastructure does not have — creating clusters on demand, across regions, and resizing them while they are running. That is the part <a href="https://www.together.ai/gpu-clusters">Together GPU Clusters</a> does for us. A team gets its own cluster rather than a queue position in somebody else's.</p>
+<h2>Then GPUs became the part that moves</h2>
+<p>A cluster is stateful, which is why being able to resize one matters more than it sounds. Tearing a cluster down to give GPUs back also throws away the operators, the cached weights, the container layers, the registration and the storage wiring — everything in the diagram above. Resizing keeps all of that warm and leaves the GPUs as the only part that comes and goes.</p>
+<p>The signal to scale comes from the queue, not from utilization. A busy GPU tells you nothing about whether you need more of them; a job that could not be placed tells you exactly how many nodes are missing. So demand is measured as unplaced work, and idle headroom defaults to zero.</p>
+<h2>Ten minutes of queue against a job that runs for hours</h2>
+<p>The animation above compresses roughly ten minutes of real time. A job arrives with nowhere to run; the queue depth becomes demand; nodes are requested from the provider and join the cluster; the image and weights caches mark them usable; the scheduler places the job.</p>
+<p>For fine-tuning, that barely registers. A typical run is four hours to a couple of days, so provisioning costs a few percent of wall-clock at most — and it is paid once rather than per job, because everything queued behind the first one lands on nodes that are already warm.</p>
+<p>This is also the part that does not generalize. It works because the jobs are long and nobody is waiting on any single one of them in real time. Serving traffic would find a ten-minute cold start unacceptable and would have to keep capacity warm instead. Scale-to-zero is a property of the workload before it is a property of the infrastructure.</p>
+<h2>Conclusion</h2>
+<p>Almost none of this was training code. The shape of the hardware — fast inside a data center, absent between them — makes multi-cluster the starting condition rather than a stage you reach later. Once that is true, the useful move is to make a dataplane something you can drop onto a cluster with one config entry, because that is what makes it affordable to give each workload its own cluster instead of a share of someone else's. Everything after that is bookkeeping: knowing what capacity exists, what is already spoken for, and how long a node takes to become genuinely usable.</p>
+<p>Together GPU Clusters</p>
+<p>Give each workload its own GPU cluster</p>
+<p>Create clusters on demand, across regions, and resize them while they are running.</p>
+<p>Explore GPU Clusters</p>
+<h2>Related articles</h2>]]></content:encoded>
+    </item>
     <item>
       <title>Multi-teacher on-policy distillation (MOPD)</title>
       <link>https://www.together.ai/blog/multi-teacher-on-policy-distillation</link>
@@ -4757,80 +4822,6 @@ together beta endpoints get $ENDPOINT_ID
 <h2>Next Steps</h2>
 <p>‍<a href="https://www.together.ai/models/minimax-m3">Join the waitlist to get notified when M3 open weights are available on Together AI</a>.</p>
 <p>‍<a href="https://x.com/togethercompute/status/2061613292028612654">Check out the deep dive from MiniMax model designers and the Together inference team.</a></p>
-<h2>Related articles</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>How Together AI built the world’s fastest speech-to-text sta…</title>
-      <link>https://www.together.ai/blog/how-together-ai-built-the-worlds-fastest-speech-to-text-stack</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/how-together-ai-built-the-worlds-fastest-speech-to-text-stack?li=1</guid>
-      <pubDate>Fri, 29 May 2026 00:00:00 +0000</pubDate>
-      <description>Full title: How Together AI built the world’s fastest speech-to-text stack</description>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/30bf527d0022&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/30bf527d0022&amp;lang=en">English</a></p>
-<p>Inference</p>
-<p>Published 5/29/2026</p>
-<h1>How Together AI built the world’s fastest speech-to-text stack</h1>
-<p>NVIDIA TensorRT multi-profile engines, conditional NVIDIA CUDA graphs, evented I/O, shared memory, and the Python GC fix behind Together’s ASR latency results.</p>
-<ul><li>AuthorsSebastien Beurnier</li></ul>
-<p>Artificial Analysis reported speed factor (Input audio seconds transcribed per second) -- Higher is better</p>
-<h2><strong>Modality matters</strong></h2>
-<p>A 1M-token text prompt can fit the entire Harry Potter series and still only weigh around 5 MB. That scale sounds enormous, but the input itself is compact. Text also arrives almost ready for inference: tokenize it, batch it, and move it through the model.</p>
-<p>Audio changes the shape of the problem. The same Harry Potter corpus as audiobooks is 5 to 10 GB, roughly three orders of magnitude larger than the text. Before any of it reaches the GPU, the server has to decode the container, resample, filter noise, run VAD, segment speech, and compute audio features.</p>
-<p>The model side flips too. LLMs these days have hundreds of billions or trillions of parameters, so serving work naturally concentrates inside the GPU: quantization, KV cache, attention kernels, batching, and parallelism. Speech-to-text models are much smaller, often in the hundreds of millions to low billions of parameters, so the surrounding data path matters much more.</p>
-<p>That makes ASR serving a full-path systems problem spanning GPU execution, CPU preprocessing, memory movement, transport, connection scheduling, and runtime behavior. The same stack also has to serve two different regimes: offline transcription, where throughput matters most, and streaming transcription, where latency and jitter dominate.</p>
-<p>Together’s ASR stack serves the two lowest-latency speech-to-text models ranked by Artificial Analysis: NVIDIA’s Parakeet-TDT 0.6B v3 and OpenAI’s Whisper Large v3. The faster of the two, NVIDIA Parakeet-TDT 0.6B v3, can transcribe roughly 20 hours of speech, about the runtime of the Harry Potter film franchise, in under 10 seconds.</p>
-<p>The rest of this post breaks down the production changes behind that result: TensorRT profiles for real audio shapes, GPU-side decoder control flow, lower-copy CPU paths, evented streaming I/O, and runtime GC control.</p>
-<h2><strong>Compile the encoder for real audio shapes</strong></h2>
-<p>Parakeet uses an encoder-decoder architecture, and roughly 95% of its weights sit in the encoder. The encoder takes a variable-length speech segment and produces acoustic frames for the decoder, which made it the first place to optimize.</p>
-<p>Audio inputs span a wide range of lengths, from a 200 ms streaming packet to 30 seconds of uninterrupted speech. A kernel plan tuned for one input shape can be substantially slower at another, so the engine needs to know the shape distribution it will see at compile time.</p>
-<p>Before TensorRT, we were already using an optimized PyTorch path with <code>torch.compile</code> and CUDA graphs, tuned across the same shape profiles. That gave us a strong baseline: profile-aware execution without leaving the PyTorch stack.</p>
-<p>TensorRT gave us a faster encoder path for production. It builds an optimized execution plan ahead of time, fusing kernels where possible, tuning memory layouts, and benchmarking kernel variants for the shape ranges we expect to serve.</p>
-<p>The important detail is profile tuning. A single engine tuned only for the largest input shape forces shorter audio segments into a padded path, which is especially costly for streaming chunks and short utterances. A multi-profile TensorRT engine lets us keep one copy of the encoder weights in memory while selecting the right optimization profile per request.</p>
-<p>The memory savings were modest, roughly 6 GB to 5 GB. The larger win was avoiding bad shape matches and moving from optimized PyTorch to TensorRT for tuned profiles. In the small-input regime, profile-aware TensorRT can be several times faster than sending those requests through a large padded profile.</p>
-<p>With the encoder optimized, the decoder loop became the next bottleneck.</p>
-<h2><strong>Remove the CPU from the decoder loop</strong></h2>
-<p>Parakeet’s decoder iterates over the encoder’s acoustic frames and emits either a token or a <code>BLANK</code> for frames that do not advance the transcript. The code is essentially:</p>
-<p><code>state = init()</code></p>
-<p><code>for frame in encoder_output:</code></p>
-<p><code> token = predict(frame, state)</code></p>
-<p><code> if token != BLANK:</code></p>
-<p><code> emit(token)</code></p>
-<p><code> state = update(state, token)</code></p>
-<p>When profiling, we found that <code>predict</code> and <code>update</code> were both fast. The per-iteration GPU work was measured in microseconds.</p>
-<p>The expensive line was the branch:</p>
-<p><code>if token != BLANK:</code></p>
-<p>That branch requires the CPU to read the token back from GPU memory to decide which path to take. This host sync prevents the decode loop from being captured as a single CUDA graph and forces every iteration to round-trip through Python. The GPU does a few microseconds of work, waits for the CPU, launches the next kernel, and repeats that pattern thousands of times per request.</p>
-<p>Conditional CUDA graph nodes moved that branch onto the GPU. A small device-side kernel evaluates the condition and tells the CUDA runtime whether to enter the token-emission and state-update subgraph. The branch resolves without leaving the GPU, so the entire decoder loop, counter, condition, emit, and state update, can be captured and launched as one CUDA graph.</p>
-<p>The CPU leaves the decoder’s inner loop, and the result is a 2 to 3x faster decoder.</p>
-<h2><strong>Stop copying audio bytes</strong></h2>
-<p>Once the encoder and decoder were running well, the remaining latency came from the CPU path around the model. That is where most ASR code we’ve audited spends its latency budget: redundant copies, unnecessary process hops on the hot path, and single-threaded functions that would benefit from higher parallelism.</p>
-<p>The first lever was collapsing unnecessary process boundaries.</p>
-<p>Audio preprocessing, whether file decoding, resampling, voice activity detection (VAD), feature extraction, or chunk handling, is mostly I/O or native C/C++ work that releases the Python Global Interpreter Lock (GIL). A typical microservice architecture splits preprocessing across three or four separate processes, paying for isolation the workload does not need. Collapsing most of that work into fewer processes removes kernel copies and serialization/deserialization passes that can cost hundreds of milliseconds on large files.</p>
-<p>When inter-process communication is genuinely needed, common options like ZeroMQ also carry meaningful overhead. In our workload, a simple custom protocol over persistent Unix domain sockets carrying raw audio bytes performs best under high concurrency because it keeps framing minimal and avoids repeated connection setup.</p>
-<p>For large files, sockets still impose two copies: sender userspace to kernel buffer, then kernel buffer to receiver userspace. To avoid that path, we use shared memory. With shared memory, both processes map the same physical region, so data written by the producer is visible to the consumer without a kernel round trip. That gives us a zero-copy data path.</p>
-<p>The complexity cost is real, so shared memory is worth reaching for only when the data volume justifies it.</p>
-<h2><strong>Use evented I/O for streaming</strong></h2>
-<p>Streaming ASR adds another problem: connection lifecycle.</p>
-<p>Our first streaming implementation used one thread per connection. When hundreds of streams sent chunks at once, hundreds of threads woke up together, GIL contention exploded, and tail latency spiked.</p>
-<p>We moved to one thread blocked on <code>epoll</code>.</p>
-<p><code>epoll</code> lets one thread register thousands of connections and ask the kernel in a single syscall: “wake me up when any of these has data.” When messages arrive, the kernel returns the full ready set, and that thread processes the active sockets before going back to sleep.</p>
-<p>Same workload, far less scheduler pressure. For streaming ASR, that predictability matters because delayed partial transcripts can make a voice system feel slow even when average latency looks fine.</p>
-<h2><strong>Freeze startup state to remove GC tail latency</strong></h2>
-<p>We almost missed this one.</p>
-<p>Under load for streaming workflows, p50 and p90 latency looked healthy, but p95 would periodically spike by about 200 ms. The logs showed small queue depth and normal GPU times, but CPU functions that normally ran in under 5 ms suddenly took over 100 ms.</p>
-<p>Something in the background was stealing time from the request loop.</p>
-<p>Profiling pointed at Python’s garbage collector (GC). Python uses reference counting for most memory management, with a cycle-detecting collector to catch reference cycles. That collector runs in generations. The oldest generation contains long-lived objects, and full collections can walk a large object graph.</p>
-<p>We had preallocated a large pool of buffers, model state, and lookup tables at startup specifically to avoid allocation latency at steady state. Those long-lived objects landed in the oldest generation, so full GC passes walked hundreds of thousands of references. That was the 200 ms stall.</p>
-<p>The fix was one line after startup preallocation:</p>
-<p><code>gc.freeze()</code></p>
-<p><code>gc.freeze() </code>tells Python to exclude the preallocated state from future GC scans, so normal request-scoped objects still get collected while the giant initial state is left alone.</p>
-<p>The p95 spikes disappeared, and p50 improved because the system could sustain smoother traffic patterns.</p>
-<p>The lesson was to keep profiling beyond the model. GPU time, queue depth, and model execution all looked normal; the latency spike lived in the Python runtime.</p>
-<h2><strong>Voice latency is an end-to-end systems problem</strong></h2>
-<p>Voice agents usually run as a cascade: ASR produces a transcript, an LLM generates the response, and TTS produces audio. ASR is the first stage in that path, so its latency and jitter set the earliest bound on user-visible response time.</p>
-<p>The optimizations above target different parts of that path. TensorRT multi-profile engines tune encoder execution for real audio shapes. Conditional CUDA graphs remove CPU round trips from the decoder loop. Persistent Unix domain sockets, shared memory, and <code>epoll</code> reduce CPU-path overhead. <code>gc.freeze()</code> removes a runtime-level p95 failure mode.</p>
-<p>The same constraint applies to the rest of the stack: every stage has to control both median latency and tail latency across model execution, preprocessing, transport, scheduling, and runtime behavior.</p>
-<p>‍<a href="https://www.together.ai/models/parakeet-tdt-0-6b-v3">NVIDIA Parakeet-TDT 0.6B v3</a> and <a href="https://www.together.ai/models/openai-whisper-large-v3">OpenAI Whisper Large v3</a> are available on Together. Reach out if you’re scaling voice AI in production.</p>
-<p><em>Parakeet v3 is the successor to v2, which was an English-only model that set the pace on the Hugging Face Open ASR Leaderboard for single-language throughput. v3 extends that foundation significantly, expanding language support from English to 25 European languages, adding automatic language detection without requiring a language prompt, and was trained on 1.7 million hours of audio data — including NVIDIA's Granary multilingual corpus.</em></p>
 <h2>Related articles</h2>]]></content:encoded>
     </item>
   </channel>
