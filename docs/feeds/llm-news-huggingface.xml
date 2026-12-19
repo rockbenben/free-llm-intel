@@ -15,16 +15,16 @@
       <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/bfb1dfb3f52a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/bfb1dfb3f52a&amp;lang=en">English</a></p>
-<h1>使用 NVIDIA Nemotron 3.5 Transcribe 进行阿拉伯语 ASR：为什么提示语言很重要</h1>
+<h1>使用 NVIDIA Nemotron 3.5 Transcribe 进行阿拉伯语 ASR：提示词语言为何重要</h1>
 <p>企业 + 文章</p>
-<p>发布于 December 18, 2026</p>
-<p>如果提示已经写明“仅使用阿拉伯文字”，那么用英语还是阿拉伯语书写，会有影响吗？</p>
-<p>对于阿拉伯语转写，值得两种都测试。在包含 6,189 个片段的 SADA 测试集上，使用阿拉伯语指令时，NVIDIA Nemotron 3.5 Transcribe 的词错误率（WER）<strong>降低了 19.9%</strong>。后续实验表明，指令语言和措辞都对这一改进有所贡献。</p>
-<p>在一段阿拉伯语录音上，英文提示生成了泰米尔文字。阿拉伯语提示生成的转写文本经过归一化后与参考文本一致。</p>
+<p>发布于 2026 年 12 月 18 日</p>
+<p>如果提示已经写明“仅使用阿拉伯文字”，那么这条指令用英语写还是用阿拉伯语写，结果会有差别吗？</p>
+<p>做阿拉伯语转写时，两种写法都值得试一试。在包含 6,189 个片段的 SADA 测试集上，使用阿拉伯语指令时，NVIDIA Nemotron 3.5 Transcribe 的词错误率（WER）<strong>降低了 19.9%</strong>。后续实验表明，准确率的改善既与指令所用语言有关，也与具体措辞有关。</p>
+<p>对同一段阿拉伯语录音，英文提示生成了泰米尔文字。阿拉伯语提示生成的转写文本经过归一化后与参考文本一致。</p>
 <p>另一项针对 Open Universal Arabic ASR Leaderboard 全部六个测试集的比较也显示，使用阿拉伯语指令时错误率较低，不过英文和阿拉伯语两次运行使用了不同的硬件。</p>
 <h2>为什么指令语言会影响阿拉伯语 ASR？</h2>
 <p><a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B">Nemotron 3.5 Transcribe</a> 是一款遵循指令的语音模型。正如<a href="https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Transcribe-Technical-Report.pdf">技术报告</a>所述，该模型结合了一个将音频转换为嵌入的语音编码器，以及一个根据这些嵌入和用户文本指令生成转写文本的语言模型。指令可以要求逐字转写、整理后的书面形式、翻译、说话人标签或其他输出风格。因此，指令也是转写配置的一部分。</p>
-<p>阿拉伯语让这种关系很容易观察到。语音在现代标准阿拉伯语（MSA）和地区方言之间有所不同，而参考转写文本也体现了关于拼写、语流不畅、数字和语码转换的选择。使用错误的文字系统会立刻显现出来，但更细微的差异则需要固定的评分器。<a href="https://huggingface.co/spaces/elmresearchcenter/open_universal_arabic_asr_leaderboard">Open Universal Arabic ASR Leaderboard</a> 提供了六个测试集，分别来自 SADA、Common Voice 18.0、MASC clean 和 noisy、MGB-2 以及 Casablanca。本次评估所用清单包含 46,757 个片段，音频总时长约 60 小时。</p>
+<p>阿拉伯语让这种关系很容易观察到。语音在现代标准阿拉伯语（MSA）和地区方言之间有所不同，而参考转写文本也体现了关于拼写、口语中的停顿、重复等不流利现象、数字和语码转换的选择。使用错误的文字系统会立刻显现出来，但更细微的差异则需要统一的评分器。<a href="https://huggingface.co/spaces/elmresearchcenter/open_universal_arabic_asr_leaderboard">Open Universal Arabic ASR Leaderboard</a> 提供了六个测试集，分别来自 SADA、Common Voice 18.0、MASC clean 和 noisy、MGB-2 以及 Casablanca。本次评估所用清单包含 46,757 个片段，音频总时长约 60 小时。</p>
 <h2>阿拉伯语指令对相同音频有多大帮助？</h2>
 <p>这项配对比较在两种指令下评估了 SADA 测试集中的全部 6,189 个片段。音频、模型权重、解码设置和评分器均保持不变；只有指令有所变化。完整的推理和评分细节见“测量与可复现性说明”。</p>
 <p><strong>英文指令</strong></p>
@@ -48,12 +48,12 @@
 <p>在原英文指令内容下，将提示语言切换为阿拉伯语后，WER 降低了 10.47 个百分点。在另一种指令内容下，将语言从英语切换为阿拉伯语后，WER 降低了 5.90 个百分点。这两种效果相差 4.57 个百分点（95% 的源录音重采样区间：3.38 至 5.62 个百分点），构成一种交互效应：提示语言的影响取决于措辞。</p>
 <p>同一种语言内部，措辞也会产生影响。在英语中，第二种指令的内容使 WER 降低了 5.38 个百分点。在阿拉伯语中，内容差异带来的变化为 0.81 个百分点。没有任何单一数值可以概括阿拉伯语指令普遍带来的好处；结果仅适用于这些提示和这个测试集。</p>
 <h2>提示效应在模型的哪个环节出现？</h2>
-<p>模型架构有助于定位这种影响。音频会经过 Parallel Expert Encoder：一个 ASR 分支处理声学特征，而一个冻结的说话人分离分支提供说话人活动信息。一个投影层将合并后的帧映射到语言模型的嵌入空间。这些投影后的帧会替换用户轮次中的音频占位符。随后，Nemotron 3.5 Lightning 语言模型会在同一序列中读取文本指令和音频嵌入，并逐个 token 预测转写文本。</p>
+<p>模型架构有助于定位这种影响。音频会经过 Parallel Expert Encoder：一个 ASR 分支处理声学特征，而一个冻结的说话人分段（diarization）分支提供说话人活动信息。一个投影层将合并后的帧映射到语言模型的嵌入空间。这些投影后的帧会替换用户消息中的音频占位符。随后，Nemotron 3.5 Lightning 语言模型会在同一序列中读取文本指令和音频嵌入，并逐个 token 预测转写文本。</p>
 <p><a href="https://cdn-uploads.huggingface.co/production/uploads/69d3b8f1ff3dcb003329920a/rWUFflQeIjUkVJOa7gCOM.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/69d3b8f1ff3dcb003329920a/rWUFflQeIjUkVJOa7gCOM.png" alt="在两种提示下，编码器对八个片段生成了完全相同的音频嵌入。另一项测试中，英文提示下有 62% 的片段，其首个携带文字系统信息的 token 为阿拉伯语；阿拉伯语提示下这一比例为 93%。"></a></p>
 <p><em>图 2. 根据技术报告中描述的模型架构绘制的简化实验示意图。在检查的八个片段中，两种提示下编码器输出以及进入语言模型的音频嵌入完全相同。柱状图展示了另一项 6,189 个片段探测中，首个携带文字系统信息的选定 token 所属的文字类别；跳过了此前不含文字系统信息的 token，并使用 tokenizer 字节对部分 UTF-8 前缀进行分类。</em></p>
 <p>对于这八个片段，英语和阿拉伯语提示下的编码器输出逐位相同，插入语言模型输入音频位置的嵌入也相同。提示还改变了周围的文本，可能也改变了音频嵌入对应的 token 位置。语言模型处理每个序列后，其音频位置的隐藏状态出现了差异。这表明，对于这些片段，观察到的分歧出现在音频编码之后；但这并不能确定某个特定指令特征或内部回路的作用。</p>
-<p>另一项探测考察了首个携带文字系统信息的选定 token：跳过更早的不含文字系统信息的 token，并使用 tokenizer 字节对部分 UTF-8 前缀进行分类。在英文提示下，3,825 个 SADA 片段的首个此类 token 被判定为阿拉伯语，590 个被判定为泰米尔文。在阿拉伯语提示下，5,767 个片段中首个此类 token 为阿拉伯语，178 个为泰米尔文。这些计数与最终转写文本所用的文字系统高度吻合。在英文提示生成的转写文本以非阿拉伯文字为主的片段中，返回的 top 20 token 中往往没有阿拉伯语候选项；这些列表中的阿拉伯语候选项平均占 3% 的概率质量。这项探测显示，文字系统的差异通常在首次生成携带文字系统信息的 token 时就已显现。返回的 top 20 并不能衡量该列表之外的阿拉伯语 token 所获得的概率。</p>
-<p>综合来看，这些观察结果表明，指令会影响语言模型如何呈现编码后的音频，且差异从首个携带文字系统信息的 token 开始显现。但它们无法证明模型在内部如何表示口语。</p>
+<p>另一项探测考察了首个携带文字系统信息的选定 token：跳过更早的不含文字系统信息的 token，并使用 tokenizer 字节对部分 UTF-8 前缀进行分类。在英文提示下，3,825 个 SADA 片段的首个此类 token 被判定为阿拉伯语，590 个被判定为泰米尔文。在阿拉伯语提示下，5,767 个片段中首个此类 token 为阿拉伯语，178 个为泰米尔文。这些计数与最终转写文本所用的文字系统高度吻合。在英文提示生成的转写文本以非阿拉伯文字为主的片段中，返回的 top 20 token 中往往没有阿拉伯语候选项；这些列表中的阿拉伯语候选项平均占 3% 的概率质量。这项探测显示，文字系统的差异通常在首次生成携带文字系统信息的 token 时就已显现。返回的 top 20 并不能衡量该列表之外的阿拉伯文字 token 所获得的概率。</p>
+<p>综合来看，这些观察结果表明，指令会影响语言模型如何将编码后的音频转写成文字，且差异从首个携带文字系统信息的 token 开始显现。但它们无法证明模型在内部如何表示口语。</p>
 <h2>在英文提示中注明阿拉伯语有帮助吗？</h2>
 <p>如果在英文中明确注明阿拉伯语，能否获得类似的提升？在模型和推理设置保持不变的情况下，对全部 6,189 个 SADA 片段测试了两种英文替代提示。一种仅为“Transcribe this Arabic audio.”。另一种保留原提示，只将“Language: as spoken”替换为“Language: Arabic”。</p>
 <table><thead><tr><th>提示</th><th>WER</th><th>CER</th><th>泰米尔文字输出</th></tr></thead><tbody><tr><td>原英文提示</td><td>56.55%</td><td>38.00%</td><td>585</td></tr><tr><td>“Transcribe this Arabic audio.”</td><td>54.24%</td><td>35.22%</td><td>336</td></tr><tr><td>原英文提示，使用“Language: Arabic”</td><td>57.51%</td><td>37.89%</td><td>507</td></tr><tr><td>阿拉伯语指令</td><td>45.27%</td><td>24.85%</td><td>172</td></tr></tbody></table>
@@ -65,12 +65,12 @@
 <h3>测试仅允许阿拉伯文字的解码约束</h3>
 <p>一项解码约束屏蔽了包含非阿拉伯字母的 token，同时仍允许数字、标点和空格。将该约束应用于原英文提示后，WER 从 56.55% 上升至 75.85%。在 1,267 个片段中，输出完全不含字母；许多回答使用了允许的符号，或一直生成到长度上限。在这项实验中，限制可用文字系统并未提高转写准确率。</p>
 <h3>消息位置和方言提示的影响较小</h3>
-<p>将阿拉伯语指令从用户消息移到系统消息后，泰米尔文脚本输出从 172 次降至 32 次，而 WER 从 45.27% 升至 47.93%。其他错误脚本的响应有所增加，触及生成长度上限的次数也从 21 次升至 57 次。为每段 SADA 音频指定沙特方言，使 WER 增加了 0.23 个百分点；使用每段音频标注的方言，则使 WER 降低了 0.04 个百分点。将每段 Casablanca 音频的国家标签用作方言提示，使该数据集的 WER 降低了 0.60 个百分点。这些控制措施都未能复现阿拉伯语用户指令带来的较大提升。</p>
+<p>将阿拉伯语指令从用户消息移到系统消息后，泰米尔文字输出从 172 次降至 32 次，而 WER 从 45.27% 升至 47.93%。使用其他错误文字系统的输出有所增加，触及生成长度上限的次数也从 21 次升至 57 次。为每段 SADA 音频指定沙特方言，使 WER 增加了 0.23 个百分点；使用每段音频标注的方言，则使 WER 降低了 0.04 个百分点。将每段 Casablanca 音频的国家标签用作方言提示，使该数据集的 WER 降低了 0.60 个百分点。这些控制措施都未能复现阿拉伯语用户指令带来的较大提升。</p>
 <h2>这一提升在六个阿拉伯语测试集上是否成立？</h2>
 <p>匹配实验在统一推理设置下，测量了更改指令对一个数据集的影响。随后，我们在全部六个测试集上运行了阿拉伯语指令。作为对比，我们使用同一固定版本的评分器，重新评分了此前采用英文提示生成的预测结果。这项六数据集对比中，英文和阿拉伯语使用了不同的推理运行和硬件，因此它提供的是更广泛的趋势证据，而非第二次完全匹配的提示实验。</p>
 <table><thead><tr><th>测试集</th><th>音频片段数</th><th>先前英文 WER / CER</th><th>阿拉伯语 WER / CER</th></tr></thead><tbody><tr><td>SADA</td><td>6,189</td><td>56.41% / 37.85%</td><td>45.27% / 24.85%</td></tr><tr><td>Common Voice 18</td><td>10,471</td><td>12.39% / 4.58%</td><td>11.75% / 4.05%</td></tr><tr><td>MASC clean</td><td>8,612</td><td>23.55% / 8.93%</td><td>19.47% / 5.15%</td></tr><tr><td>MASC noisy</td><td>9,394</td><td>37.26% / 16.07%</td><td>32.14% / 11.17%</td></tr><tr><td>MGB-2</td><td>5,365</td><td>14.50% / 6.25%</td><td>13.38% / 5.43%</td></tr><tr><td>Casablanca</td><td>6,726</td><td>71.92% / 40.85%</td><td>63.32% / 29.27%</td></tr><tr><td><strong>六个测试集的非加权平均值</strong></td><td><strong>46,757</strong></td><td><strong>36.01% / 19.09%</strong></td><td><strong>30.89% / 13.32%</strong></td></tr></tbody></table>
-<p>所有测试集上的两项指标均有所下降。平均 WER 降低了 5.12 个百分点，CER 降低了 5.77 个百分点。此处的平均值是六个语料库级别分数的非加权平均值，并非汇总所有音频片段后计算出的单一分数。这里的英文 SADA 结果 56.41% 来自先前的运行；上文的 56.55% 则来自匹配重跑。</p>
-<p>Open Universal Arabic ASR Leaderboard 自 November 25, 2026 起收录 Nemotron 3.5 Transcribe。截至 December 9, 2026，其<a href="https://huggingface.co/spaces/elmresearchcenter/open_universal_arabic_asr_leaderboard/blob/main/app.py">公开条目</a>报告的平均 WER 为 37.55%，平均 CER 为 20.80%。本文报告的 WER 30.89% 和 CER 13.32% 来自我们单独进行的阿拉伯语指令评估。Nemotron 3.5 Transcribe 是一款通用多语言转录模型，而排行榜上专为阿拉伯语构建的模型报告了更低的平均分。如果提示测试后，模型在你的目标方言或领域上仍存在准确率差距，可以考虑微调。本文末尾的资源中包含沙特方言微调教程。</p>
+<p>所有测试集上的两项指标均有所下降。平均 WER 降低了 5.12 个百分点，CER 降低了 5.77 个百分点。此处的平均值是六个语料库层面分数的非加权平均值，并非汇总所有音频片段后计算出的单一分数。这里的英文 SADA 结果 56.41% 来自先前的运行；上文的 56.55% 则来自匹配重跑。</p>
+<p>Open Universal Arabic ASR Leaderboard 自 2026 年 11 月 25 日 起收录 Nemotron 3.5 Transcribe。截至 2026 年 12 月 9 日，其<a href="https://huggingface.co/spaces/elmresearchcenter/open_universal_arabic_asr_leaderboard/blob/main/app.py">公开条目</a>报告的平均 WER 为 37.55%，平均 CER 为 20.80%。本文报告的 WER 30.89% 和 CER 13.32% 来自我们单独进行的阿拉伯语指令评估。Nemotron 3.5 Transcribe 是一款通用多语言转录模型，而排行榜上专为阿拉伯语构建的模型报告了更低的平均分。如果提示测试后，模型在你的目标方言或领域上仍存在准确率差距，可以考虑微调。本文末尾的资源中包含沙特方言微调教程。</p>
 <h2>基准覆盖范围与地区表现</h2>
 <p>这六个测试集涵盖不同类型的阿拉伯语语音，包括 Common Voice 18 中的朗读句子、MASC 中的 YouTube 录音、MGB-2 中的广播语音、SADA 中的沙特电视节目，以及 Casablanca 中的电视剧。</p>
 <p>SADA 提供说话人方言标签；Casablanca 则涵盖北非、埃及、黎凡特和阿拉伯半岛的八个国家组。</p>
@@ -85,28 +85,28 @@
 <h2>分数的计算方式</h2>
 <p>所有条件的评分均使用排行榜中<a href="https://github.com/Natural-Language-Processing-Elm/open_universal_arabic_asr_leaderboard/blob/070341f8f49fddd723a3f4c40340a543b86eeb26/eval.py">未经修改的 <code>eval.py</code>，提交版本为 <code>070341f8</code></a>。在比较之前，评分器会对参考文本和预测文本应用相同的规范化处理：移除指定标点和阿拉伯语变音符号，规范化特定的 hamza 和 alef 形式，将东阿拉伯数字转换为西阿拉伯数字，并把单独出现的 و 与后续单词连写。例如，إلى 和 الى 会被视为相同。比较时会保留拉丁字母，包括语码混用文本。对于每个测试集，WER 是所有音频片段的词错误总数除以参考文本总词数。</p>
 <h2>测量与可复现性说明</h2>
-<p>匹配对比运行在一台 NVIDIA DGX Station GB300 上，使用 <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B/tree/9d8cd6b79bfdd427b6558a5fdbf76fcaf8c75341">BF16 checkpoint 修订版本 <code>9d8cd6b7</code></a>、vLLM 0.32.0、<a href="https://github.com/NVIDIA-NeMo/Speech/commit/2ed70aba1104df1940af0d6a0b811d3e255f3053">NeMo Speech 插件的提交版本 <code>2ed70ab</code></a>、16 kHz 音频、温度 0，并禁用了推理功能。两种指令都放在音频之前的用户消息中。请求按批次交替运行；全部 6,189 段音频均在两种指令下完成处理，没有失败或缺失的请求。</p>
-<p>评分使用的是排行榜中未经修改、提交版本为 <a href="https://github.com/Natural-Language-Processing-Elm/open_universal_arabic_asr_leaderboard/blob/070341f8f49fddd723a3f4c40340a543b86eeb26/eval.py"><code>070341f8</code></a> 的评分器。它会先规范化参考文本和预测文本，再计算语料库级别的 WER 和 CER。在所有条件下，解码输出在评分前均通过了模型卡中的生成循环防护机制。该机制会合并长串完全重复的序列。</p>
+<p>匹配对比运行在一台 NVIDIA DGX Station GB300 上，使用 <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B/tree/9d8cd6b79bfdd427b6558a5fdbf76fcaf8c75341">BF16 checkpoint 修订版本 <code>9d8cd6b7</code></a>、vLLM 0.32.0、<a href="https://github.com/NVIDIA-NeMo/Speech/commit/2ed70aba1104df1940af0d6a0b811d3e255f3053">NeMo Speech 插件的提交版本 <code>2ed70ab</code></a>、16 kHz 音频、温度 0，并关闭了模型的思考模式。两种指令都放在音频之前的用户消息中。请求按批次交替运行；全部 6,189 段音频均在两种指令下完成处理，没有失败或缺失的请求。</p>
+<p>评分使用的是排行榜中未经修改、提交版本为 <a href="https://github.com/Natural-Language-Processing-Elm/open_universal_arabic_asr_leaderboard/blob/070341f8f49fddd723a3f4c40340a543b86eeb26/eval.py"><code>070341f8</code></a> 的评分器。它会先规范化参考文本和预测文本，再计算语料库层面的 WER 和 CER。在所有条件下，解码输出在评分前均通过了模型卡中的生成循环护栏。该机制会合并长串完全重复的序列。</p>
 <p>对源录音进行重采样，并保持两种提示对应的预测结果配对后，WER 改善幅度的 95% bootstrap 区间为 <strong>9.94–12.65 个百分点</strong>。这估计的是录音样本带来的不确定性，并不衡量重新运行推理产生的变化。</p>
 <h2>实验结果说明了什么</h2>
-<p>在提示实验中，将原始指令翻译成阿拉伯语，取得了大部分提示带来的提升（SADA 上 11.28 个 WER 百分点中的 10.47 个）；仅用英文指出目标语言是阿拉伯语则没有效果。对检查过的八段音频，在两种指令下，音频编码器生成的表示完全相同，而语言模型的隐藏状态则有所不同。在另一项独立测试中，我们发现提示的影响最早可追溯到第一个包含文字脚本的 token。差异似乎出现在语言模型内部，但这些测试无法充分解释其原因。</p>
+<p>在提示实验中，将原始指令翻译成阿拉伯语，取得了大部分提示带来的提升（SADA 上 11.28 个 WER 百分点中的 10.47 个）；仅用英文指出目标语言是阿拉伯语则没有效果。对检查过的八段音频，在两种指令下，音频编码器生成的表示完全相同，而语言模型的隐藏状态则有所不同。在另一项独立测试中，我们发现提示的影响最早可追溯到第一个包含带有文字系统信息的 token。差异似乎出现在语言模型内部，但这些测试无法充分解释其原因。</p>
 <p>阿拉伯语指令带来的提升出乎意料，因为除上下文偏置关键词外，训练使用的都是英文指令提示。</p>
 <p>更广泛的六数据集对比显示，每个测试集上的表现改善方向一致，不过这些测试使用了不同的运行和硬件。对于遵循指令的语音模型，指令应与解码器和评分器一样，纳入评估流程。对于本次评估的阿拉伯语语音，在英文指令之外测试目标语言指令，无需更改模型权重也能显著提高准确率。实际部署时，应针对所用提示和语音测量这一收益的幅度。</p>
-<p>在实际使用中，如果要用 Nemotron 3.5 Transcribe 处理阿拉伯语音频，可以从上面的阿拉伯语指令开始，并将其放在音频之前的用户消息中。不要依赖在英文指令中提及阿拉伯语，也不要在解码时屏蔽非阿拉伯语 token；这两种方法在这些测试中都没有带来相同的提升。之后，应使用固定的评分器（例如排行榜的 <code>eval.py</code>），在具有代表性的自有音频样本上评估英文和阿拉伯语指令，再做选择。</p>
+<p>在实际使用中，如果要用 Nemotron 3.5 Transcribe 处理阿拉伯语音频，可以从上面的阿拉伯语指令开始，并将其放在音频之前的用户消息中。不要依赖在英文指令中提及阿拉伯语，也不要在解码时屏蔽非阿拉伯文字 token；这两种方法在这些测试中都没有带来相同的提升。之后，应使用统一的评分器（例如排行榜的 <code>eval.py</code>），在具有代表性的自有音频样本上评估英文和阿拉伯语指令，再做选择。</p>
 <h2>开始使用</h2>
 <p>Nemotron 3.5 Transcribe 是一款可在 Hugging Face 上获取的开放权重模型。要在自有音频上测试阿拉伯语指令，或进一步适配特定方言，可以从以下资源入手：</p>
-<ul><li>从 <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B">NVIDIA Nemotron 3.5 Transcribe 模型卡</a>下载权重。模型卡也介绍了本实验使用的生成循环防护机制。</li><li>阅读 <a href="https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Transcribe-Technical-Report.pdf">Nemotron 3.5 Transcribe 技术报告</a>，了解架构和评估细节。</li><li>在 <a href="https://huggingface.co/blog/nvidia/nemotron-transcribe-granary">NVIDIA Nemotron 3.5 Transcribe and Granary v2 发布博客</a>中查看模型的其他指令模式，包括翻译和带说话人归属信息的转录。</li><li>使用排行榜的 <a href="https://github.com/Natural-Language-Processing-Elm/open_universal_arabic_asr_leaderboard/blob/main/eval.py"><code>eval.py</code></a>评估自有运行结果，并在 <a href="https://huggingface.co/spaces/elmresearchcenter/open_universal_arabic_asr_leaderboard">Open Universal Arabic ASR Leaderboard</a>上比较模型。</li><li>通过 <a href="https://developer.nvidia.com/blog/fine-tuning-nvidia-nemotron-for-saudi-arabic-dialects-with-a-path-to-other-languages/">Fine-Tuning NVIDIA Nemotron for Saudi Arabic Dialects</a>将模型适配沙特方言。这是一套面向 Nemotron 3.5 ASR、使用 SADA 的 NeMo 工作流。</li><li>通过 <a href="https://huggingface.co/blog/nvidia/fine-tuning-nemotron-35-asr">How to Fine-Tune Nemotron 3.5 ASR for Your Language, Domain, or Accent</a>，将同样的方法用于其他方言和领域。</li></ul>
+<ul><li>从 <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B">NVIDIA Nemotron 3.5 Transcribe 模型卡</a>下载权重。模型卡也介绍了本实验使用的生成循环护栏。</li><li>阅读 <a href="https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Transcribe-Technical-Report.pdf">Nemotron 3.5 Transcribe 技术报告</a>，了解架构和评估细节。</li><li>在 <a href="https://huggingface.co/blog/nvidia/nemotron-transcribe-granary">NVIDIA Nemotron 3.5 Transcribe 与 Granary v2 发布文章</a>中查看模型的其他指令模式，包括翻译和带说话人归属信息的转录。</li><li>使用排行榜的 <a href="https://github.com/Natural-Language-Processing-Elm/open_universal_arabic_asr_leaderboard/blob/main/eval.py"><code>eval.py</code></a>评估自有运行结果，并在 <a href="https://huggingface.co/spaces/elmresearchcenter/open_universal_arabic_asr_leaderboard">Open Universal Arabic ASR Leaderboard</a>上比较模型。</li><li>通过 <a href="https://developer.nvidia.com/blog/fine-tuning-nvidia-nemotron-for-saudi-arabic-dialects-with-a-path-to-other-languages/">Fine-Tuning NVIDIA Nemotron for Saudi Arabic Dialects</a>将模型适配沙特方言。这是一套面向 Nemotron 3.5 ASR、使用 SADA 的 NeMo 工作流。</li><li>通过 <a href="https://huggingface.co/blog/nvidia/fine-tuning-nemotron-35-asr">How to Fine-Tune Nemotron 3.5 ASR for Your Language, Domain, or Accent</a>，将同样的方法用于其他方言和领域。</li></ul>
 <h2>本文提及的模型 1</h2>
 <h2>本文提及的 Spaces 1</h2>
 <p>来自这位作者的更多内容</p>
 <h2>微调 NVIDIA Nemotron 3.5 Decision：用于 Agent 中的模型交接</h2>
 <ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt=""></li></ul>
 <p>16</p>
-<p>December 17, 2026</p>
+<p>2026 年 12 月 17 日</p>
 <h2>NVIDIA Kumo-Labs 表格语言预测模型将表格上下文学习带入 LLM</h2>
 <ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt=""></li></ul>
 <p>50</p>
-<p>December 15, 2026</p>
+<p>2026 年 12 月 15 日</p>
 <h3>社区</h3>
 <h2>本文提及的模型 1</h2>
 <h2>本文提及的 Spaces 1</h2>]]></content:encoded>
@@ -118,43 +118,43 @@
       <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/69748ed58227&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/69748ed58227&amp;lang=en">English</a></p>
-<h1>最精细的 Qwen4 harness adapter：一个 LoRA adapter，在所有推理级别实现高效的 agentic 编码</h1>
-<p>发布于 December 18, 2026</p>
-<p>像 <code>high</code> 一样思考，像 <code>low</code> 一样消耗。在 SWE-bench Pro Hard 上，我们的 Qwen4-35B-A3B harness adapter 在 <code>high</code> 推理强度下，每次成功解决任务所用的输出 token 比基础模型在 <code>low</code> 下少 <strong>21%</strong>。在 <code>high</code> 下，两种模型的解决率均为 <strong>69.3%</strong>（avg@3，即每项任务尝试三次后的平均解决率）。</p>
-<p>图 1 展示了切换 <code>low</code>、<code>high</code> 和 <code>xhigh</code> 时准确率与 token 使用量的变化。<a href="https://huggingface.co/harness-hub/Qwen4-35B-A3B-pi-adapted#results">模型卡</a>对比了 adapter 与基础模型。由于图表只统计所有展示模型都成功解决的任务，因此 token 数量使用了另一组任务。</p>
-<p><em><a href="https://huggingface.co/buckets/huggingface/harness-adapters-blog-assets/resolve/qwen4-harness-adapters/pareto-anim.png">图 1</a>。每条线连接同一模型的三个推理级别。切换基准测试来对比各次运行。</em></p>
+<h1>最优秀的 Qwen4 harness 适配器：一个 LoRA 适配器，高效支持各个推理档位的智能体编程</h1>
+<p>发布于 2026 年 12 月 18 日</p>
+<p>像 <code>high</code> 一样思考，像 <code>low</code> 一样消耗。在 SWE-bench Pro Hard 上，我们的 Qwen4-35B-A3B harness adapter 在 <code>high</code> 推理强度下，每次成功解决任务所用的输出 token 比基座模型在 <code>low</code> 下少 <strong>21%</strong>。在 <code>high</code> 下，两种模型的解题率均为 <strong>69.3%</strong>（avg@3，即每项任务尝试三次后的平均解题率）。</p>
+<p>图 1 展示了切换 <code>low</code>、<code>high</code> 和 <code>xhigh</code> 时准确率与 token 使用量的变化。<a href="https://huggingface.co/harness-hub/Qwen4-35B-A3B-pi-adapted#results">模型卡</a>对比了 adapter 与基座模型。由于图表只统计所有展示模型都成功解决的任务，因此 token 数量使用了另一组任务。</p>
+<p><em><a href="https://huggingface.co/buckets/huggingface/harness-adapters-blog-assets/resolve/qwen4-harness-adapters/pareto-anim.png">图 1</a>。每条线连接同一模型的三个推理档位。切换基准测试来对比各次运行。</em></p>
 <p><a href="https://huggingface.co/harness-hub/Qwen4-35B-A3B-pi-adapted">获取 adapter</a>，或使用 llama.cpp 在本地运行<a href="https://huggingface.co/harness-hub/Qwen4-35B-A3B-pi-adapted-GGUF">合并后的 GGUF</a>。</p>
 <h2>什么是 Qwen4-35B-A3B-pi-adapted？</h2>
-<p><a href="https://huggingface.co/blog/harness-adapters-at-scale">Harness adapter</a> 是一小组权重，通过在 agent harness（为模型提供提示词和工具的软件）中进行强化学习（RL）训练得到。我们使用<a href="https://huggingface.co/docs/peft/main/en/conceptual_guides/lora">低秩适配（LoRA）</a>来训练这些权重，同时冻结基础模型。Adapter 可以减少每项已解决任务所需的输出 token 数和工具调用次数，也可以提高模型在 Terminal-Bench 2.1 和 SWE-bench Pro 等基准测试上的得分。</p>
+<p><a href="https://huggingface.co/blog/harness-adapters-at-scale">Harness adapter</a> 是一小组权重，通过在 agent harness（为模型提供提示词和工具的软件）中进行强化学习（RL）训练得到。我们使用<a href="https://huggingface.co/docs/peft/main/en/conceptual_guides/lora">低秩适配（LoRA）</a>来训练这些权重，同时冻结基座模型。Adapter 可以减少每项已解决任务所需的输出 token 数和工具调用次数，也可以提高模型在 Terminal-Bench 2.1 和 SWE-bench Pro 等基准测试上的得分。</p>
 <p>自发布<a href="https://huggingface.co/harness-hub/models">首批 harness adapter</a>以来，我们增加了对更多 harness、更高推理强度以及可在本地运行的新模型的支持。</p>
-<p>对于 Qwen4-35B-A3B-pi-adapted，我们的目标是为 <a href="https://github.com/earendil-works/pi">Pi 编码 agent</a> 的三个推理级别<strong>训练一个 adapter</strong>。我们也分享了训练方案。我们使用 TRL 的 <a href="https://huggingface.co/docs/trl/main/en/async_grpo_trainer"><code>AsyncGRPOTrainer</code></a>，在 <a href="https://huggingface.co/datasets/harness-hub/UltraTerminal">UltraTerminal 数据集</a>中的软件工程和终端任务上进行训练。</p>
+<p>对于 Qwen4-35B-A3B-pi-adapted，我们的目标是为 <a href="https://github.com/earendil-works/pi">Pi 编码 agent</a> 的三个推理档位<strong>训练一个 adapter</strong>。我们也分享了训练方案。我们使用 TRL 的 <a href="https://huggingface.co/docs/trl/main/en/async_grpo_trainer"><code>AsyncGRPOTrainer</code></a>，在 <a href="https://huggingface.co/datasets/harness-hub/UltraTerminal">UltraTerminal 数据集</a>中的软件工程和终端任务上进行训练。</p>
 <p>社区也为其他 harness 和模型构建了 adapter。你可以在 Hub 上通过 <a href="https://huggingface.co/models?other=harness-adapter"><code>harness-adapter</code> 标签</a>浏览这些 adapter。</p>
-<h2>在单一推理级别进行 GRPO 训练</h2>
-<p>我们之前的方案使用<a href="https://huggingface.co/docs/trl/main/en/grpo_trainer">组相对策略优化（GRPO）</a>，并且只针对单一推理级别进行训练。我们为 Qwen3.8-27B 训练的第一个 Pi adapter 关闭了思考模式。之后的运行使用聊天模板中的默认推理级别，而 <a href="https://huggingface.co/collections/harness-hub/qwen4-35b-a3b-harness-adapters">Qwen4 预览版 adapter</a> 则在 <code>xhigh</code> 下训练。</p>
-<p>使用 <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen4-35B-A3B</a> 时，我们发现一个推理级别上的提升并不能稳定地迁移到其他级别。一种可能的解释与聊天模板有关。模板会更改系统提示词中的一句话，告诉模型应投入多少推理强度。在单一强度下训练的 adapter 只会看到这一指令的一种版本。</p>
-<p>在早期的 Qwen3.8-27B 实验中，我们发现 adapter 在相同推理级别下跨 harness 的迁移效果更好。社区成员也报告了类似结果。图 2 展示了这种差异。</p>
+<h2>在单一推理档位进行 GRPO 训练</h2>
+<p>我们之前的方案使用<a href="https://huggingface.co/docs/trl/main/en/grpo_trainer">组相对策略优化（GRPO）</a>，并且只针对单一推理档位进行训练。我们为 Qwen3.8-27B 训练的第一个 Pi adapter 关闭了思考模式。之后的运行使用聊天模板中的默认推理档位，而 <a href="https://huggingface.co/collections/harness-hub/qwen4-35b-a3b-harness-adapters">Qwen4 预览版 adapter</a> 则在 <code>xhigh</code> 下训练。</p>
+<p>使用 <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen4-35B-A3B</a> 时，我们发现一个推理档位上的提升并不能稳定地迁移到其他级别。一种可能的解释与聊天模板有关。模板会更改系统提示词中的一句话，告诉模型应投入多少推理强度。在单一强度下训练的 adapter 只会看到这一指令的一种版本。</p>
+<p>在早期的 Qwen3.8-27B 实验中，我们发现 adapter 在相同推理档位下跨 harness 的迁移效果更好。社区成员也报告了类似结果。图 2 展示了这种差异。</p>
 <p><em><a href="https://huggingface.co/buckets/huggingface/harness-adapters-blog-assets/resolve/qwen4-harness-adapters/effort-transfer.png">图 2</a>。在 <code>high</code> 下训练的 adapter，在 <code>low</code> 和 <code>xhigh</code> 下会看到不同的指令。</em></p>
 <h2>相关工作</h2>
-<p>其他团队如何训练支持多个推理级别的模型？我们对比了它们如何选择推理强度、如何组织 RL 训练，以及如何奖励效率。表 1 总结了这些方法。</p>
+<p>其他团队如何训练支持多个推理档位的模型？我们对比了它们如何选择推理强度、如何组织 RL 训练，以及如何奖励效率。表 1 总结了这些方法。</p>
 <p>表 1. 推理模型如何控制推理强度并奖励效率</p>
 <table><thead><tr><th>工作</th><th>推理强度控制</th><th>训练</th><th>奖励或损失</th></tr></thead><tbody><tr><td><a href="https://labs.baseten.co/articles/nibbling-open-source-post-training">Nibbling (Base Labs)</a></td><td>Inkling 2 Small 上从 low 到 xhigh 的离散级别</td><td>领域专用 GRPO，然后使用 β=0.2\beta = 0.2 进行多教师在线策略蒸馏（MOPD）</td><td>以均值为中心的奖励，不除以标准差或响应长度，并设置 2 的重要性采样上限。编码成本统计输出 token、0.2 × 输入 token 和 50 × 工具使用秒数。STEM 任务仅对正确解答中高于第 75 百分位的解答施加惩罚。</td></tr><tr><td><a href="https://huggingface.co/papers/2612.11484">MiniMax-M4, §6.2.3</a></td><td>Agent 使用离散级别</td><td>联合 CISPO 训练，然后进行 MOPD</td><td>超过每个提示词与预算组较低分位数后，施加有上限的 token 和轮次数惩罚。惩罚呈指数衰减，且 Cmax⁡&lt;1C_{\max} &lt; 1。</td></tr><tr><td><a href="https://huggingface.co/papers/2611.32131">Baidu ERNIE</a></td><td>离散级别</td><td>联合 GSPO，使用密集 KL 惩罚</td><td>在低和中等级别使用带缓冲区的长度惩罚。最高级别使用针对冻结参考策略的 token 求和反向 KL 惩罚，β=0.5\beta = 0.5，且不使用长度惩罚。</td></tr><tr><td><a href="https://huggingface.co/papers/2609.19969">DeepSeek-V4.1-Flash, §5.1.4</a></td><td>标量预算 b∈[1,100]b \in [1,100]</td><td>联合 RL，然后进行在线策略蒸馏（OPD）</td><td>有上限的线性 token 惩罚，价格按指数衰减：k(b)=k0exp⁡(−(b−bmin⁡)/τ)k(b) = k_0 \exp(-(b-b_{\min})/\tau)。奖励按提示词和预算分别居中。</td></tr><tr><td><a href="https://huggingface.co/papers/2607.24653">Kimi K3</a> 和 <a href="https://huggingface.co/papers/2606.19348">DeepSeek-V4</a></td><td>离散级别</td><td>专家 RL，然后进行多教师 OPD</td><td>每个领域和推理强度使用不同的教师，并采用阈值或长度惩罚。Kimi 会统计工具参数。反向 KL 蒸馏会整合这些教师。</td></tr><tr><td><a href="https://huggingface.co/papers/2601.08310">ORBIT</a></td><td>从 low 到 xhigh 的离散级别</td><td>顺序 RL、权重平均，然后进行多教师 OPD</td><td>使用二元、可验证的奖励，并逐步缩短限制（32k、16k、8k 和 4k），不使用长度惩罚。蒸馏使用反向 KL。</td></tr><tr><td><a href="https://huggingface.co/papers/2512.20848">Nemotron 3</a> 和 <a href="https://thinkingmachines.ai/news/introducing-inkling/">Inkling</a></td><td>离散级别或 [0,0.99][0,0.99] 范围内的标量</td><td>监督微调（SFT），然后进行联合 RL</td><td>在提示词中加入推理强度标签，并按推理强度设置每个 token 的成本。NVIDIA 还通过截断 3–12% 的 SFT 示例来教会模型遵守硬性预算。</td></tr><tr><td><a href="https://huggingface.co/papers/2508.18773">ThinkDial</a></td><td>三种离散模式</td><td>按模式进行 SFT，然后使用 DAPO</td><td>按等级加权的 min–max 长度奖励同时涵盖推理和答案 token。另设独立惩罚（±0.5），以避免将推理内容挪到答案中。</td></tr><tr><td><a href="https://huggingface.co/papers/2503.04697">L1 / LCPO</a>、<a href="https://huggingface.co/papers/2508.17196">BudgetThinker</a>、<a href="https://huggingface.co/papers/2510.27042">e1</a> 和 <a href="https://huggingface.co/papers/2505.15612">LASER-DE</a></td><td>Token 预算或相对预算 r∈[0.2,1]r \in [0.2,1]</td><td>预算条件化 GRPO</td><td>精确长度或最大长度（L1）、二次惩罚（BudgetThinker）、硬阈值（e1）或阶梯奖励（LASER-DE）。</td></tr></tbody></table>
-<p>这些方法大多在多个推理级别上进行联合训练，但奖励函数各不相同。有些方法会限制效率奖励的上限，以避免输出长度崩塌。另一些则针对每个推理级别调整长度奖励。</p>
+<p>这些方法大多在多个推理档位上进行联合训练，但奖励函数各不相同。有些方法会限制效率奖励的上限，以避免输出长度崩塌。另一些则针对每个推理档位调整长度奖励。</p>
 <p>Nibbling 还会统计输入 token，以鼓励模型更高效地检查输入。一些方法（包括 ERNIE 和 ORBIT）会在最高推理强度下省略长度惩罚。另一些方法（包括 DeepSeek-V4.1-Flash、MiniMax-M4 和 Nibbling）会施加较小的惩罚，并让惩罚随推理强度提高而衰减。无论采用哪种方式，模型在最高推理强度下都有更大的推理空间。</p>
 <h2>基线</h2>
-<p>RL 阶段我们继续使用 GRPO，并从一个简单的基线开始。我们将 <a href="https://huggingface.co/datasets/harness-hub/UltraTerminal">UltraTerminal</a> 困难子集中 447 项任务分别复制到三个推理级别中。</p>
+<p>RL 阶段我们继续使用 GRPO，并从一个简单的基线开始。我们将 <a href="https://huggingface.co/datasets/harness-hub/UltraTerminal">UltraTerminal</a> 困难子集中 447 项任务分别复制到三个推理档位中。</p>
 <p>在一次 GRPO 步骤中，模型会在 <code>low</code>、<code>high</code> 和 <code>xhigh</code> 下运行同一项任务。每种推理强度都有各自的一组尝试，称为 rollout。如图 3 所示，我们在每组内部比较 rollout，并将三个损失取平均，用于一次更新。</p>
-<p><em><a href="https://huggingface.co/buckets/huggingface/harness-adapters-blog-assets/resolve/qwen4-harness-adapters/multi-effort-grpo.png">图 3</a>。每个推理级别对损失的贡献均为三分之一。</em></p>
+<p><em><a href="https://huggingface.co/buckets/huggingface/harness-adapters-blog-assets/resolve/qwen4-harness-adapters/multi-effort-grpo.png">图 3</a>。每个推理档位对损失的贡献均为三分之一。</em></p>
 <p>每种推理强度使用相同的工具调用预算。长度惩罚从第一个 token 起线性增长，并分别在 <code>low</code>、<code>high</code> 和 <code>xhigh</code> 下达到 8k、16k 和 32k token 的上限。</p>
-<p>设 EE 为三个推理级别构成的集合。对 e∈Ee \in E 求平均，得到最终损失</p>
+<p>设 EE 为三个推理档位构成的集合。对 e∈Ee \in E 求平均，得到最终损失</p>
 <p>Lmulti(θ)=13∑e∈ELGRPO(e)(θ). \mathcal{L}_{\mathrm{multi}}(\theta) = \frac{1}{3} \sum_{e \in E} \mathcal{L}_{\mathrm{GRPO}}^{(e)}(\theta).</p>
-<p>展开每个推理级别的 GRPO 损失</p>
+<p>展开每个推理档位的 GRPO 损失</p>
 <p>对于从 De\mathcal{D}_e 中采样的任务 xx，旧策略会在推理强度 ee 下生成一组 GG 个 rollout。我们根据每个 rollout 相对于组内其他 rollout 的优势 A^i(e)\hat{A}_i^{(e)} 进行计算。</p>
 <p>y1,…,yG∼πold(⋅∣x,e) y_1,\ldots,y_G \sim \pi_{\mathrm{old}}(\cdot \mid x,e)</p>
 <p>Token 重要性比率用于比较在给定前序 token 的情况下，同一 token 在当前策略和旧策略下的概率。</p>
 <p>ρi,t(θ)=πθ(yi,t∣x,e,yi,&lt;t)πold(yi,t∣x,e,yi,&lt;t) \rho_{i,t}(\theta) = \frac{\pi_\theta(y_{i,t} \mid x,e,y_{i,\lt t})} {\pi_{\mathrm{old}}(y_{i,t} \mid x,e,y_{i,\lt t})}</p>
 <p>记 ρ=ρi,t(θ)\rho = \rho_{i,t}(\theta)，A=A^i(e)A = \hat{A}_i^{(e)}，则单个 token 的截断目标为</p>
 <p>si,t=min⁡(ρA, clip(ρ,1−ε,1+ε)A). s_{i,t} = \min\bigl(\rho A,\ \mathrm{clip}(\rho,1-\varepsilon,1+\varepsilon) A\bigr).</p>
-<p>我们先对每个 rollout 中的 token 求平均，再对组求平均。期望是针对任务和采样得到的 rollout 求取。</p>
+<p>我们先对每个 rollout 中的 token 求平均，再在组内对各次 rollout 求平均。期望是针对任务和采样得到的 rollout 求取。</p>
 <p>LGRPO(e)(θ)=−E[1G∑i=1G1∣yi∣∑t=1∣yi∣si,t]. \mathcal{L}_{\mathrm{GRPO}}^{(e)}(\theta) = -\mathbb{E}\left[ \frac{1}{G} \sum_{i=1}^{G} \frac{1}{|y_i|} \sum_{t=1}^{|y_i|} s_{i,t} \right].</p>
 <p>基线使用默认的 GRPO 优势归一化方法：从每个奖励中减去组内平均奖励，再将结果除以组内标准差。</p>
 <h2>受相关研究启发的变体</h2>
@@ -162,60 +162,60 @@
 <h3>移除默认的 GRPO 归一化</h3>
 <p>对于针对固定提示词和推理强度 (x,e)(x,e) 采样得到的 GG 个 rollout，标准 GRPO 根据 rollout ii 的奖励 rir_i 和组内平均值 rˉ\bar r 计算其优势。</p>
 <p>A^i=ri−rˉstd(r)+ε,rˉ=1G∑j=1Grj \hat{A}_i = \frac{r_i-\bar r}{\mathrm{std}(r)+\varepsilon}, \qquad \bar r = \frac{1}{G}\sum_{j=1}^{G} r_j</p>
-<p>验证器会给每个 rollout 打分：通过时为 viv_i=1，失败时为 0。对于正确的 rollout，我们会加入一项与推理强度相关的长度项，以及一项减少工具使用的奖励。这两项合起来构成效率调整项 bib_i，其数值相对于正确性奖励较小。</p>
+<p>验证器会给每个 rollout 打分：通过时为 viv_i=1，失败时为 0。对于通过的 rollout，我们会加入一项随推理强度变化的长度项，以及一项奖励较少工具调用的加分。这两项合起来构成效率调整项 bib_i，其数值相对于正确性奖励较小。</p>
 <p>bi=αlenslen(yi;e)+αtoolstool(yi) b_i = \alpha_{\mathrm{len}} s_{\mathrm{len}}(y_i;e) + \alpha_{\mathrm{tool}} s_{\mathrm{tool}}(y_i)</p>
 <p>ri=vi(1+bi) r_i = v_i(1+b_i)</p>
 <p>如果一组中的每个 rollout 都解决了任务，会发生什么？所有 rollout 获得相同的正确性奖励 1。减去平均值时，这个常数会抵消，对标准差也没有影响。</p>
 <p>ri−rˉ=bi−bˉ,std(r)=std(b) r_i-\bar r = b_i-\bar b, \qquad \mathrm{std}(r) = \mathrm{std}(b)</p>
-<p>将这些术语代入 GRPO 优势函数，在 std(b)≫ε\mathrm{std}(b) \gg \varepsilon 时可得以下近似。</p>
+<p>将这些量代入 GRPO 优势估计式，在 std(b)≫ε\mathrm{std}(b) \gg \varepsilon 时可得以下近似。</p>
 <p>A^iGRPO=bi−bˉstd(b)+ε≈bi−bˉstd(b) \hat A_i^{\mathrm{GRPO}} = \frac{b_i-\bar b}{\mathrm{std}(b)+\varepsilon} \approx \frac{b_i-\bar b}{\mathrm{std}(b)}</p>
-<p>正如 <a href="https://huggingface.co/papers/2611.32131">Baidu ERNIE, Proposition 4.1</a> 中的分析所示，这会在所有 rollout 都通过的分组中造成两种失效模式。</p>
-<ul><li><strong>细微的效率差异会被放大。</strong> 在既有通过也有失败的分组中，奖励的标准差可能为 0.50。此时，0.02 的效率差异对优势的贡献约为 0.04。如果所有 rollout 都通过，标准差降至 0.02，同样的差异就会贡献约 1，与典型的通过/失败信号一样大。</li><li><strong>惩罚不再取决于推理力度。</strong> 在 <code>high</code> 下，长度惩罚的增长速度只有 <code>low</code> 的一半。当长度在 bib_i 中占主导时，同一个因子会同时缩放 (bi−bˉ)/std(b)(b_i-\bar b)/\mathrm{std}(b) 的分子和分母，两者相互抵消。随着越来越多的分组在每次尝试中都能解决任务，<code>high</code> 也会像 <code>low</code> 一样受到缩短输出的压力。</li></ul>
+<p>如 <a href="https://huggingface.co/papers/2611.32131">百度 ERNIE 论文的命题 4.1</a> 中的分析所示，这会在所有 rollout 都通过的分组中造成两种问题。</p>
+<ul><li><strong>细微的效率差异会被放大。</strong> 在既有通过也有失败的分组中，奖励的标准差可能为 0.50。此时，0.02 的效率差异对优势的贡献约为 0.04。如果所有 rollout 都通过，标准差降至 0.02，同样的差异就会贡献约 1，与典型的通过/失败信号一样大。</li><li><strong>惩罚不再取决于推理强度。</strong> 在 <code>high</code> 下，长度惩罚的增长速度只有 <code>low</code> 的一半。当长度在 bib_i 中占主导时，同一个因子会同时缩放 (bi−bˉ)/std(b)(b_i-\bar b)/\mathrm{std}(b) 的分子和分母，两者相互抵消。随着越来越多的分组在每次尝试中都能解决任务，<code>high</code> 也会像 <code>low</code> 一样受到缩短输出的压力。</li></ul>
 <p>从分母中去掉标准差（<code>scale_rewards=&quot;none&quot;</code>），就会得到我们在 Dr. GRPO 实验中使用的均值中心化优势。当所有 rollout 都通过时，它会简化为</p>
 <p>A^iDr. GRPO=ri−rˉ=bi−bˉ. \hat A_i^{\mathrm{Dr.\,GRPO}} = r_i-\bar r = b_i-\bar b.</p>
 <p>正确性项仍会抵消，但 bi−bˉb_i-\bar b 会保持原来的尺度。这样就保留了 <code>high</code> 下较温和的长度惩罚。图 4 在同一组 rollout 上比较了这两种计算方式。</p>
 <p><em><a href="https://huggingface.co/buckets/huggingface/harness-adapters-blog-assets/resolve/qwen4-harness-adapters/std-inflation.png">图 4</a>。将混合分组切换为所有 rollout 都通过的分组，观察归一化如何改变优势。</em></p>
-<h3>根据每个推理力度调整长度惩罚</h3>
+<h3>根据每个推理强度调整长度惩罚</h3>
 <p>有些方法会为长度惩罚设定一个下限。低于该阈值后，继续缩短答案不会获得更多奖励。这可以防止模型生成过短的答案。</p>
-<p>我们的基线惩罚会线性增长，直到达到 8k、16k 和 32k token 上限。我们还测试了另一种上限，其数值取自基础模型在各推理力度下成功解决任务时所用 token 数的中位数。</p>
+<p>我们的基线惩罚会线性增长，直到达到 8k、16k 和 32k token 上限。我们还测试了另一种上限，其数值取自基座模型在各推理强度下成功解决任务时所用 token 数的中位数。</p>
 <h3>在 <code>xhigh</code> 下保留较小的惩罚</h3>
-<p>我们也希望在 <code>xhigh</code> 下获得一些效率提升。参考 DeepSeek-V4.1-Flash、MiniMax-M4 和 Nibbling 的做法，我们在每种推理力度下都保留了长度惩罚，但随着推理力度增加而降低其权重。</p>
+<p>我们也希望在 <code>xhigh</code> 下获得一些效率提升。参考 DeepSeek-V4.1-Flash、MiniMax-M4 和 Nibbling 的做法，我们在每种推理强度下都保留了长度惩罚，但随着推理强度增加而降低其权重。</p>
 <p>在 Dr. GRPO 实验（J1）中，我们根据分组内其他通过的 rollout，衡量输出 token 数 TiT_i 和工具调用次数 NiN_i。设 PP 为通过的 rollout 集合。我们只惩罚超过每项指标第 25 百分位数的部分，并按 token 预算 LeL_e 和工具调用预算 BeB_e 进行缩放。其中 [z]+=max⁡(0,z)[z]_+ = \max(0,z)。</p>
 <p>gi=[Ti−Q0.25(TP)]+Le+[Ni−Q0.25(NP)]+Be g_i = \frac{[T_i-Q_{0.25}(T_P)]_+}{L_e} + \frac{[N_i-Q_{0.25}(N_P)]_+}{B_e}</p>
 <p>我们仅对至少有两个通过结果的分组中的通过 rollout 应用惩罚。</p>
 <p>ri=vi−1[vi=1] 1[∣P∣≥2] min⁡(0.6,kegi) r_i = v_i - \mathbb{1}[v_i=1]\,\mathbb{1}[|P|\ge 2]\, \min(0.6,k_e g_i)</p>
 <p>对于 <code>low</code>、<code>high</code> 和 <code>xhigh</code>，我们分别将 kek_e 设为 0.4、0.1 和 0.03。0.6 的上限确保通过结果的奖励始终高于失败结果。随后，我们对奖励进行中心化，但不除以标准差。</p>
 <h3>限制模型总能解决的任务占比</h3>
-<p>当所有 rollout 都通过时，奖励差异只来自效率。在筛选后的实验中，对于基础模型在某种推理力度下三次尝试都能解决的任务，我们全部剔除；对于它从未解决的任务，则只保留 10%。在 J1 中，我们重新加入了 5% 的始终可解决任务，让模型仍能略微获得缩短简单任务答案的动力。</p>
+<p>当所有 rollout 都通过时，奖励差异只来自效率。在筛选后的实验中，对于基座模型在某种推理强度下三次尝试都能解决的任务，我们全部剔除；对于它从未解决的任务，则只保留 10%。在 J1 中，我们重新加入了 5% 的始终可解决任务，让模型仍能略微获得缩短简单任务答案的动力。</p>
 <h3>实验总结</h3>
 <p>表 2 展示了我们如何组合这些改动。斜杠分隔的数值依次对应 <code>low</code>、<code>high</code> 和 <code>xhigh</code>。</p>
-<table><thead><tr><th>实验</th><th>优势</th><th>长度惩罚与工具奖励</th><th>下限</th><th>任务</th></tr></thead><tbody><tr><td>基线</td><td>标准 GRPO</td><td>长度惩罚 0.2min⁡(1,T/Le)0.2\min(1,T/L_e)，其中 LeL_e = 8k / 16k / 32k。工具奖励 0.2max⁡(0,1−N/30)0.2\max(0,1-N/30)。</td><td>无</td><td>三种推理力度下的全部 447 个任务</td></tr><tr><td>筛选数据 + 调整后奖励</td><td>标准 GRPO</td><td>形式相同，上限依据基础模型的中位数设定：8,192 / 12,288 / 24,576 tokens，以及 14 / 15 / 21 次工具调用</td><td>无</td><td>剔除始终可解决的任务，保留 10% 始终无法解决的任务</td></tr><tr><td>筛选数据 + 带下限的奖励</td><td>标准 GRPO</td><td>与调整后奖励相同</td><td><code>high</code> 下为 8,192 tokens，<code>xhigh</code> 下为 12,288 tokens</td><td>相同的筛选数据</td></tr><tr><td>Dr. GRPO (J1)</td><td>均值中心化</td><td>分组相对惩罚，权重为 0.4 / 0.1 / 0.03，上限为 0.6</td><td>通过的 rollout 的第 25 百分位数</td><td>筛选数据 + 5% 始终可解决的任务</td></tr><tr><td>J1c</td><td>均值中心化</td><td>与 J1 相同</td><td>与 J1 相同</td><td>从第 150 步继续训练 J1 至第 180 步，加入 40% 始终可解决的任务</td></tr></tbody></table>
+<table><thead><tr><th>实验</th><th>优势</th><th>长度惩罚与工具调用奖励</th><th>下限</th><th>任务</th></tr></thead><tbody><tr><td>基线</td><td>标准 GRPO</td><td>长度惩罚 0.2min⁡(1,T/Le)0.2\min(1,T/L_e)，其中 LeL_e = 8k / 16k / 32k。工具调用奖励 0.2max⁡(0,1−N/30)0.2\max(0,1-N/30)。</td><td>无</td><td>三种推理强度下的全部 447 个任务</td></tr><tr><td>筛选数据 + 调整后奖励</td><td>标准 GRPO</td><td>形式相同，上限依据基座模型的中位数设定：8,192 / 12,288 / 24,576 tokens，以及 14 / 15 / 21 次工具调用</td><td>无</td><td>剔除始终可解决的任务，保留 10% 始终无法解决的任务</td></tr><tr><td>筛选数据 + 带下限的奖励</td><td>标准 GRPO</td><td>与调整后奖励相同</td><td><code>high</code> 下为 8,192 tokens，<code>xhigh</code> 下为 12,288 tokens</td><td>相同的筛选数据</td></tr><tr><td>Dr. GRPO (J1)</td><td>均值中心化</td><td>按组内相对表现计算的惩罚，权重为 0.4 / 0.1 / 0.03，上限为 0.6</td><td>通过的 rollout 的第 25 百分位数</td><td>筛选数据 + 5% 始终可解决的任务</td></tr><tr><td>J1c</td><td>均值中心化</td><td>与 J1 相同</td><td>与 J1 相同</td><td>从第 150 步继续训练 J1 至第 180 步，加入 40% 始终可解决的任务</td></tr></tbody></table>
 <h2>最终结果</h2>
-<p>我们通过 Pi 端到端评估比较训练信号，以了解每次实验在多大程度上缩短了模型的答案，以及它是否仍能解决任务。</p>
+<p>我们把训练信号同 Pi 的端到端评测对照，看看各次训练把答案缩短了多少，以及模型还能不能完成任务。</p>
 <h3>评估设置</h3>
-<p>我们在 Terminal-Bench 2.1（89 个任务，每次尝试四小时）和 SWE-bench Pro 的困难子集（51 个任务，每次尝试两小时）上，通过 Pi 运行候选检查点和基础模型。Agent 超时按失败计。每个任务在 <code>low</code>、<code>high</code> 和 <code>xhigh</code> 下各尝试三次，并报告平均解决率（avg@3）。</p>
-<p>我们只比较两个模型都有评分结果的任务上的准确率。对于<a href="https://huggingface.co/harness-hub/Qwen4-35B-A3B-pi-adapted#results">发布的检查点</a>，这包括 Terminal-Bench 的 89 个任务中的 86 个，以及 SWE-bench Pro 的全部 51 个任务。在成本方面，我们比较两个模型在相同推理力度下都能解决的任务中，每次成功尝试的输出 token 数和工具调用次数。</p>
+<p>我们在 Terminal-Bench 2.1（89 个任务，每次尝试四小时）和 SWE-bench Pro 的困难子集（51 个任务，每次尝试两小时）上，通过 Pi 运行候选checkpoint和基座模型。Agent 超时按失败计。每个任务在 <code>low</code>、<code>high</code> 和 <code>xhigh</code> 下各尝试三次，并报告平均解题率（avg@3）。</p>
+<p>我们只比较两个模型都有评分结果的任务上的准确率。对于<a href="https://huggingface.co/harness-hub/Qwen4-35B-A3B-pi-adapted#results">发布的checkpoint</a>，这包括 Terminal-Bench 的 89 个任务中的 86 个，以及 SWE-bench Pro 的全部 51 个任务。在成本方面，我们比较两个模型在相同推理强度下都能解决的任务中，每次成功尝试的输出 token 数和工具调用次数。</p>
 <h3>训练信号</h3>
-<p>基线在每种推理力度下的输出都变短了。比较第 1–20 步与第 101–120 步，每次 rollout 的平均输出 token 数在 <code>low</code> 下从 8.9k 降至 6.7k（−25%），在 <code>high</code> 下从 10.3k 降至 8.4k（−19%），在 <code>xhigh</code> 下从 18.8k 降至 16.2k（−14%）。不同推理力度的长短顺序保持不变。但到第 150 步时，<code>high</code> 和 <code>low</code> 的 10 步平均值分别为 6.5k 和 6.4k tokens。我们想确认这对准确率有何影响。</p>
+<p>基线在每种推理强度下的输出都变短了。比较第 1–20 步与第 101–120 步，每次 rollout 的平均输出 token 数在 <code>low</code> 下从 8.9k 降至 6.7k（−25%），在 <code>high</code> 下从 10.3k 降至 8.4k（−19%），在 <code>xhigh</code> 下从 18.8k 降至 16.2k（−14%）。各档位输出长度的相对次序没有变化。但到第 150 步时，<code>high</code> 和 <code>low</code> 的 10 步平均值分别为 6.5k 和 6.4k tokens。我们想确认这对准确率有何影响。</p>
 <p>同期，所有 rollout 获得相同奖励的分组占比从 31% 上升至 40%。这些分组不会产生梯度。在所有 rollout 都通过、但奖励仍有差异的分组中，除以标准差可能会放大长度上的细微差异。</p>
-<p>在 Dr. GRPO 实验（J1）中，同样两个时间窗口内的输出长度几乎没有变化。<code>low</code> 下从 7.9k 降至 7.6k，<code>high</code> 下从 9.8k 降至 9.5k，而 <code>xhigh</code> 下保持在 16.0k。解决率从 56% 上升至 57%。采用均值中心化、按推理力度设置权重，并且仅在超过分组第 25 百分位数后才施加惩罚，几乎没有留下缩短答案的动力。图 5 展示了两次实验的走势如何分化。</p>
+<p>在 Dr. GRPO 实验（J1）中，同样两个时间窗口内的输出长度几乎没有变化。<code>low</code> 下从 7.9k 降至 7.6k，<code>high</code> 下从 9.8k 降至 9.5k，而 <code>xhigh</code> 下保持在 16.0k。解题率从 56% 上升至 57%。采用均值中心化、按推理强度设置权重，并且仅在超过分组第 25 百分位数后才施加惩罚，进一步缩短答案能带来的收益已经很小。图 5 展示了两次实验的走势如何分化。</p>
 <p><em><a href="https://huggingface.co/buckets/huggingface/harness-adapters-blog-assets/resolve/qwen4-harness-adapters/training-signals.png">图 5</a>。曲线展示基线和 J1 的 10 步滑动平均值。竖线标记第 140 步。</em></p>
-<h3>各实验的最佳检查点</h3>
-<p>表 3 报告了相对于基础模型的 avg@3 变化（以百分点计），以及每次成功尝试的平均输出 token 数变化百分比。每个基准的三个分数依次对应 <code>low</code> / <code>high</code> / <code>xhigh</code>。</p>
-<table><thead><tr><th>实验与检查点</th><th>Terminal-Bench 2.1</th><th>SWE-bench Pro Hard</th><th>avg@3 平均变化</th><th>输出 token 数</th></tr></thead><tbody><tr><td><strong>基线，第 140 步</strong></td><td>−4.5 / +1.4 / +1.6</td><td>−1.0 / 0.0 / 0.0</td><td><strong>−0.4</strong></td><td><strong>−19%</strong></td></tr><tr><td>筛选数据 + 调整后奖励，第 150 步</td><td>+5.2 / +3.3 / −0.2</td><td>+7.2 / +5.9 / −3.9</td><td>+2.9</td><td>−7%</td></tr><tr><td>筛选数据 + 带下限的奖励，第 100 步</td><td>−0.8 / +1.4 / −0.6</td><td>+3.9 / +4.6 / +1.6</td><td>+1.7</td><td>−6%</td></tr><tr><td>J1c，第 180 步</td><td>0.0 / +5.2 / +2.4</td><td>+2.9 / +1.3 / −2.9</td><td>+1.5</td><td>−5%</td></tr></tbody></table>
+<h3>各实验的最佳checkpoint</h3>
+<p>表 3 报告了相对于基座模型的 avg@3 变化（以百分点计），以及每次成功尝试的平均输出 token 数变化百分比。每个基准的三个分数依次对应 <code>low</code> / <code>high</code> / <code>xhigh</code>。</p>
+<table><thead><tr><th>实验与checkpoint</th><th>Terminal-Bench 2.1</th><th>SWE-bench Pro Hard</th><th>avg@3 平均变化</th><th>输出 token 数</th></tr></thead><tbody><tr><td><strong>基线，第 140 步</strong></td><td>−4.5 / +1.4 / +1.6</td><td>−1.0 / 0.0 / 0.0</td><td><strong>−0.4</strong></td><td><strong>−19%</strong></td></tr><tr><td>筛选数据 + 调整后奖励，第 150 步</td><td>+5.2 / +3.3 / −0.2</td><td>+7.2 / +5.9 / −3.9</td><td>+2.9</td><td>−7%</td></tr><tr><td>筛选数据 + 带下限的奖励，第 100 步</td><td>−0.8 / +1.4 / −0.6</td><td>+3.9 / +4.6 / +1.6</td><td>+1.7</td><td>−6%</td></tr><tr><td>J1c，第 180 步</td><td>0.0 / +5.2 / +2.4</td><td>+2.9 / +1.3 / −2.9</td><td>+1.5</td><td>−5%</td></tr></tbody></table>
 <p>准确率表现最好的实验节省的 token 最少。剔除始终可解决的任务、为惩罚设置下限，以及从分母中去掉标准差，都会削弱长度信号。这些实验在 SWE-bench Pro 的 <code>low</code> 和 <code>high</code> 下提升了几个百分点，但只减少了 5–7% 的输出 token。</p>
-<p>在 <code>xhigh</code> 下，所有实验的成绩都与基础模型相差约四个百分点以内。表 3 中，只有基线第 140 步的检查点在全部六种设置下都比基础模型使用更少的输出 token，且工具调用次数也更少。</p>
+<p>在 <code>xhigh</code> 下，所有实验的成绩都与基座模型相差约四个百分点以内。表 3 中，只有基线第 140 步的checkpoint在全部六种设置下都比基座模型使用更少的输出 token，且工具调用次数也更少。</p>
 <h3>为什么选择第 140 步</h3>
 <p>表 4 展示了基线训练过程中准确率与输出长度之间的权衡变化。</p>
-<table><thead><tr><th>基线检查点</th><th>avg@3 平均变化（百分点）</th><th>每次成功尝试的输出 token 数</th></tr></thead><tbody><tr><td>第 100 步</td><td>+0.7</td><td>−12%</td></tr><tr><td>第 120 步</td><td>−12.8</td><td>−28%</td></tr><tr><td><strong>第 140 步</strong></td><td><strong>−0.4</strong></td><td><strong>−19%</strong></td></tr><tr><td>第 150 步</td><td>−1.0（仅对 Terminal-Bench 的 <code>low</code> 进行了部分评估）</td><td>约 −21%</td></tr></tbody></table>
-<p>第 120 步时，模型每次成功尝试的输出 token 数比基础模型少 28%，但平均得分下降了 12.8 个百分点。到第 140 步时，差距缩小至 0.4 个百分点，模型仍少用了 19% 的 token。第 150 步节省的 token 略多，但在低推理力度下，其 SWE-bench Pro 成绩比基础模型低 7.8 个百分点。</p>
-<p>我们选择第 140 步，是因为在两个基准的每种推理力度下，模型每次成功尝试使用的输出 token 和工具调用次数都少于基础模型。在全部六项准确率比较中，差异的 95% bootstrap 区间都包含零。最大降幅出现在低推理力度下的 Terminal-Bench 2.1（−4.5 个百分点，95% 区间为 −10.7 至 +1.9）。</p>
-<p>在两个模型以相同推理力度都能解决的任务上，<a href="https://huggingface.co/harness-hub/Qwen4-35B-A3B-pi-adapted#results">最终配对评估</a>显示，Terminal-Bench 2.1 每次成功尝试的输出 token 数减少了 9–11%，SWE-bench Pro 则减少了 19–33%。</p>
-<p>发布前，我们检查了请求是否到达预期模型，以及评分是否与试验日志相符。我们没有发现 SWE-bench Pro 上存在答案泄露的证据。在 Terminal-Bench 上，基础模型和适配后的模型都在少数任务中查阅了已发布的解答。移除这些任务后，结果变化不到一个百分点。</p>
+<table><thead><tr><th>基线checkpoint</th><th>avg@3 平均变化（百分点）</th><th>每次成功尝试的输出 token 数</th></tr></thead><tbody><tr><td>第 100 步</td><td>+0.7</td><td>−12%</td></tr><tr><td>第 120 步</td><td>−12.8</td><td>−28%</td></tr><tr><td><strong>第 140 步</strong></td><td><strong>−0.4</strong></td><td><strong>−19%</strong></td></tr><tr><td>第 150 步</td><td>−1.0（仅对 Terminal-Bench 的 <code>low</code> 进行了部分评估）</td><td>约 −21%</td></tr></tbody></table>
+<p>第 120 步时，模型每次成功尝试的输出 token 数比基座模型少 28%，但平均得分下降了 12.8 个百分点。到第 140 步时，差距缩小至 0.4 个百分点，模型仍少用了 19% 的 token。第 150 步节省的 token 略多，但在低推理强度下，其 SWE-bench Pro 成绩比基座模型低 7.8 个百分点。</p>
+<p>我们选择第 140 步，是因为在两个基准的每种推理强度下，模型每次成功尝试使用的输出 token 和工具调用次数都少于基座模型。在全部六项准确率比较中，差异的 95% bootstrap 区间都包含零。最大降幅出现在低推理强度下的 Terminal-Bench 2.1（−4.5 个百分点，95% 区间为 −10.7 至 +1.9）。</p>
+<p>在两个模型以相同推理强度都能解决的任务上，<a href="https://huggingface.co/harness-hub/Qwen4-35B-A3B-pi-adapted#results">最终配对评估</a>显示，Terminal-Bench 2.1 每次成功尝试的输出 token 数减少了 9–11%，SWE-bench Pro 则减少了 19–33%。</p>
+<p>发布前，我们检查了请求是否到达预期模型，以及评分是否与试验日志相符。我们没有发现 SWE-bench Pro 上存在答案泄露的证据。在 Terminal-Bench 上，基座模型和适配后的模型都在少数任务中查阅了已发布的解答。移除这些任务后，结果变化不到一个百分点。</p>
 <h2>结论</h2>
-<p>为了训练一个适用于三种推理力度的 Qwen4 adapter，我们在每种推理力度下运行相同的 RL 任务，分别计算 GRPO loss，再取平均值。</p>
-<p>在我们的任务组合和大约 150 个优化步骤下，最简单的方案带来了准确率与 token 节省之间的最佳平衡。我们认为，要持续降低输出长度，需要足够强的长度惩罚。将已解决的任务保留在训练组合中、沿用默认的 GRPO 归一化方式，并从第一个 token 开始施加惩罚，都有助于保留这一信号。</p>
-<p>从简单的基线开始，并在端到端基准上测试每项改动。就我们的情况而言，仅凭训练曲线无法判断模型是否仍能解决相同的任务。逐一比较各推理力度下的检查点，正是我们选择<a href="https://huggingface.co/harness-hub/Qwen4-35B-A3B-pi-adapted">第 140 步</a>的依据。</p>
+<p>为了训练一个适用于三种推理强度的 Qwen4 适配器，我们在每种推理强度下运行相同的 RL 任务，分别计算 GRPO 损失，再取平均值。</p>
+<p>在我们的任务组合和大约 150 个优化步骤下，最简单的方案带来了准确率与 token 开销之间的最佳平衡。我们认为，要持续降低输出长度，需要足够强的长度惩罚。把模型能解出的任务留在训练数据中、沿用默认的 GRPO 归一化方式，并从第一个 token 开始施加惩罚，都有助于保留这一信号。</p>
+<p>从简单的基线开始，并在端到端基准上测试每项改动。就我们的情况而言，仅凭训练曲线无法判断模型是否仍能解决相同的任务。逐一比较各推理强度下的checkpoint，正是我们选择<a href="https://huggingface.co/harness-hub/Qwen4-35B-A3B-pi-adapted">第 140 步</a>的依据。</p>
 <h2>本文提及的模型 3</h2>
 <h2>本文提及的数据集 1</h2>
 <h2>本文提及的论文 10</h2>
@@ -225,18 +225,18 @@
 <h2>适用于所有人的 Harness Adapters，来了！</h2>
 <ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/62d648291fa3e4e7ae3fa6e8/oatOwf8Xqe5eDbCSuYqCd.png" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1648631057413-noauth.png" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/63e0eea7af523c37e5a77966/B6Qs5bgr8wXcy2tPl6CVQ.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/5e3aec01f55e2b62848a5217/PMKS0NNB4MJQlTSFzh918.jpeg" alt=""></li></ul>
 <p>110</p>
-<p>2026年12月7日</p>
+<p>2026 年 12 月 7 日</p>
 <p>rltrlagents</p>
 <p>热门</p>
 <h2>推出 harness adapters：让你喜爱的模型适配你的 harness，以提升性能并降低成本</h2>
 <ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1648631057413-noauth.png" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/62d648291fa3e4e7ae3fa6e8/oatOwf8Xqe5eDbCSuYqCd.png" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/63e0eea7af523c37e5a77966/B6Qs5bgr8wXcy2tPl6CVQ.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/5e3aec01f55e2b62848a5217/PMKS0NNB4MJQlTSFzh918.jpeg" alt=""></li><li>+6</li></ul>
 <p>236</p>
-<p>2026年11月20日</p>
+<p>2026 年 11 月 20 日</p>
 <h3>社区</h3>
 <h2>本文提及的模型 3</h2>
 <h2>本文提及的数据集 1</h2>
 <h2>本文提及的论文 10</h2>
-<h2>本文提及的合集 1</h2>]]></content:encoded>
+<h2>本文提及的集合 1</h2>]]></content:encoded>
     </item>
     <item>
       <title>为 Molmo 3 的 vLLM 添加分割和无文本指向功能</title>

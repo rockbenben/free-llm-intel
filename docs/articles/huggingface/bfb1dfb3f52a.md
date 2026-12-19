@@ -7,22 +7,22 @@ date: 2026-12-18
 lang: zh
 captured: 2026-12-19
 extractor: readability-v1
-translator: llm
+translator: agent
 status: translated
-body_sha: 3a39f79f6777
+body_sha: 0e4f7867c52b
 ---
 
-# 使用 NVIDIA Nemotron 3.5 Transcribe 进行阿拉伯语 ASR：为什么提示语言很重要
+# 使用 NVIDIA Nemotron 3.5 Transcribe 进行阿拉伯语 ASR：提示词语言为何重要
 
 企业 + 文章
 
-发布于 December 18, 2026
+发布于 2026 年 12 月 18 日
 
-如果提示已经写明“仅使用阿拉伯文字”，那么用英语还是阿拉伯语书写，会有影响吗？
+如果提示已经写明“仅使用阿拉伯文字”，那么这条指令用英语写还是用阿拉伯语写，结果会有差别吗？
 
-对于阿拉伯语转写，值得两种都测试。在包含 6,189 个片段的 SADA 测试集上，使用阿拉伯语指令时，NVIDIA Nemotron 3.5 Transcribe 的词错误率（WER）**降低了 19.9%**。后续实验表明，指令语言和措辞都对这一改进有所贡献。
+做阿拉伯语转写时，两种写法都值得试一试。在包含 6,189 个片段的 SADA 测试集上，使用阿拉伯语指令时，NVIDIA Nemotron 3.5 Transcribe 的词错误率（WER）**降低了 19.9%**。后续实验表明，准确率的改善既与指令所用语言有关，也与具体措辞有关。
 
-在一段阿拉伯语录音上，英文提示生成了泰米尔文字。阿拉伯语提示生成的转写文本经过归一化后与参考文本一致。
+对同一段阿拉伯语录音，英文提示生成了泰米尔文字。阿拉伯语提示生成的转写文本经过归一化后与参考文本一致。
 
 另一项针对 Open Universal Arabic ASR Leaderboard 全部六个测试集的比较也显示，使用阿拉伯语指令时错误率较低，不过英文和阿拉伯语两次运行使用了不同的硬件。
 
@@ -30,7 +30,7 @@ body_sha: 3a39f79f6777
 
 [Nemotron 3.5 Transcribe](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B) 是一款遵循指令的语音模型。正如[技术报告](https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Transcribe-Technical-Report.pdf)所述，该模型结合了一个将音频转换为嵌入的语音编码器，以及一个根据这些嵌入和用户文本指令生成转写文本的语言模型。指令可以要求逐字转写、整理后的书面形式、翻译、说话人标签或其他输出风格。因此，指令也是转写配置的一部分。
 
-阿拉伯语让这种关系很容易观察到。语音在现代标准阿拉伯语（MSA）和地区方言之间有所不同，而参考转写文本也体现了关于拼写、语流不畅、数字和语码转换的选择。使用错误的文字系统会立刻显现出来，但更细微的差异则需要固定的评分器。[Open Universal Arabic ASR Leaderboard](https://huggingface.co/spaces/elmresearchcenter/open_universal_arabic_asr_leaderboard) 提供了六个测试集，分别来自 SADA、Common Voice 18.0、MASC clean 和 noisy、MGB-2 以及 Casablanca。本次评估所用清单包含 46,757 个片段，音频总时长约 60 小时。
+阿拉伯语让这种关系很容易观察到。语音在现代标准阿拉伯语（MSA）和地区方言之间有所不同，而参考转写文本也体现了关于拼写、口语中的停顿、重复等不流利现象、数字和语码转换的选择。使用错误的文字系统会立刻显现出来，但更细微的差异则需要统一的评分器。[Open Universal Arabic ASR Leaderboard](https://huggingface.co/spaces/elmresearchcenter/open_universal_arabic_asr_leaderboard) 提供了六个测试集，分别来自 SADA、Common Voice 18.0、MASC clean 和 noisy、MGB-2 以及 Casablanca。本次评估所用清单包含 46,757 个片段，音频总时长约 60 小时。
 
 ## 阿拉伯语指令对相同音频有多大帮助？
 
@@ -84,7 +84,7 @@ WER 降低了 11.28 个百分点。
 
 ## 提示效应在模型的哪个环节出现？
 
-模型架构有助于定位这种影响。音频会经过 Parallel Expert Encoder：一个 ASR 分支处理声学特征，而一个冻结的说话人分离分支提供说话人活动信息。一个投影层将合并后的帧映射到语言模型的嵌入空间。这些投影后的帧会替换用户轮次中的音频占位符。随后，Nemotron 3.5 Lightning 语言模型会在同一序列中读取文本指令和音频嵌入，并逐个 token 预测转写文本。
+模型架构有助于定位这种影响。音频会经过 Parallel Expert Encoder：一个 ASR 分支处理声学特征，而一个冻结的说话人分段（diarization）分支提供说话人活动信息。一个投影层将合并后的帧映射到语言模型的嵌入空间。这些投影后的帧会替换用户消息中的音频占位符。随后，Nemotron 3.5 Lightning 语言模型会在同一序列中读取文本指令和音频嵌入，并逐个 token 预测转写文本。
 
 [![在两种提示下，编码器对八个片段生成了完全相同的音频嵌入。另一项测试中，英文提示下有 62% 的片段，其首个携带文字系统信息的 token 为阿拉伯语；阿拉伯语提示下这一比例为 93%。](https://cdn-uploads.huggingface.co/production/uploads/69d3b8f1ff3dcb003329920a/rWUFflQeIjUkVJOa7gCOM.png)](https://cdn-uploads.huggingface.co/production/uploads/69d3b8f1ff3dcb003329920a/rWUFflQeIjUkVJOa7gCOM.png)
 
@@ -92,9 +92,9 @@ WER 降低了 11.28 个百分点。
 
 对于这八个片段，英语和阿拉伯语提示下的编码器输出逐位相同，插入语言模型输入音频位置的嵌入也相同。提示还改变了周围的文本，可能也改变了音频嵌入对应的 token 位置。语言模型处理每个序列后，其音频位置的隐藏状态出现了差异。这表明，对于这些片段，观察到的分歧出现在音频编码之后；但这并不能确定某个特定指令特征或内部回路的作用。
 
-另一项探测考察了首个携带文字系统信息的选定 token：跳过更早的不含文字系统信息的 token，并使用 tokenizer 字节对部分 UTF-8 前缀进行分类。在英文提示下，3,825 个 SADA 片段的首个此类 token 被判定为阿拉伯语，590 个被判定为泰米尔文。在阿拉伯语提示下，5,767 个片段中首个此类 token 为阿拉伯语，178 个为泰米尔文。这些计数与最终转写文本所用的文字系统高度吻合。在英文提示生成的转写文本以非阿拉伯文字为主的片段中，返回的 top 20 token 中往往没有阿拉伯语候选项；这些列表中的阿拉伯语候选项平均占 3% 的概率质量。这项探测显示，文字系统的差异通常在首次生成携带文字系统信息的 token 时就已显现。返回的 top 20 并不能衡量该列表之外的阿拉伯语 token 所获得的概率。
+另一项探测考察了首个携带文字系统信息的选定 token：跳过更早的不含文字系统信息的 token，并使用 tokenizer 字节对部分 UTF-8 前缀进行分类。在英文提示下，3,825 个 SADA 片段的首个此类 token 被判定为阿拉伯语，590 个被判定为泰米尔文。在阿拉伯语提示下，5,767 个片段中首个此类 token 为阿拉伯语，178 个为泰米尔文。这些计数与最终转写文本所用的文字系统高度吻合。在英文提示生成的转写文本以非阿拉伯文字为主的片段中，返回的 top 20 token 中往往没有阿拉伯语候选项；这些列表中的阿拉伯语候选项平均占 3% 的概率质量。这项探测显示，文字系统的差异通常在首次生成携带文字系统信息的 token 时就已显现。返回的 top 20 并不能衡量该列表之外的阿拉伯文字 token 所获得的概率。
 
-综合来看，这些观察结果表明，指令会影响语言模型如何呈现编码后的音频，且差异从首个携带文字系统信息的 token 开始显现。但它们无法证明模型在内部如何表示口语。
+综合来看，这些观察结果表明，指令会影响语言模型如何将编码后的音频转写成文字，且差异从首个携带文字系统信息的 token 开始显现。但它们无法证明模型在内部如何表示口语。
 
 ## 在英文提示中注明阿拉伯语有帮助吗？
 
@@ -123,7 +123,7 @@ WER 降低了 11.28 个百分点。
 
 ### 消息位置和方言提示的影响较小
 
-将阿拉伯语指令从用户消息移到系统消息后，泰米尔文脚本输出从 172 次降至 32 次，而 WER 从 45.27% 升至 47.93%。其他错误脚本的响应有所增加，触及生成长度上限的次数也从 21 次升至 57 次。为每段 SADA 音频指定沙特方言，使 WER 增加了 0.23 个百分点；使用每段音频标注的方言，则使 WER 降低了 0.04 个百分点。将每段 Casablanca 音频的国家标签用作方言提示，使该数据集的 WER 降低了 0.60 个百分点。这些控制措施都未能复现阿拉伯语用户指令带来的较大提升。
+将阿拉伯语指令从用户消息移到系统消息后，泰米尔文字输出从 172 次降至 32 次，而 WER 从 45.27% 升至 47.93%。使用其他错误文字系统的输出有所增加，触及生成长度上限的次数也从 21 次升至 57 次。为每段 SADA 音频指定沙特方言，使 WER 增加了 0.23 个百分点；使用每段音频标注的方言，则使 WER 降低了 0.04 个百分点。将每段 Casablanca 音频的国家标签用作方言提示，使该数据集的 WER 降低了 0.60 个百分点。这些控制措施都未能复现阿拉伯语用户指令带来的较大提升。
 
 ## 这一提升在六个阿拉伯语测试集上是否成立？
 
@@ -139,9 +139,9 @@ WER 降低了 11.28 个百分点。
 | Casablanca | 6,726 | 71.92% / 40.85% | 63.32% / 29.27% |
 | **六个测试集的非加权平均值** | **46,757** | **36.01% / 19.09%** | **30.89% / 13.32%** |
 
-所有测试集上的两项指标均有所下降。平均 WER 降低了 5.12 个百分点，CER 降低了 5.77 个百分点。此处的平均值是六个语料库级别分数的非加权平均值，并非汇总所有音频片段后计算出的单一分数。这里的英文 SADA 结果 56.41% 来自先前的运行；上文的 56.55% 则来自匹配重跑。
+所有测试集上的两项指标均有所下降。平均 WER 降低了 5.12 个百分点，CER 降低了 5.77 个百分点。此处的平均值是六个语料库层面分数的非加权平均值，并非汇总所有音频片段后计算出的单一分数。这里的英文 SADA 结果 56.41% 来自先前的运行；上文的 56.55% 则来自匹配重跑。
 
-Open Universal Arabic ASR Leaderboard 自 November 25, 2026 起收录 Nemotron 3.5 Transcribe。截至 December 9, 2026，其[公开条目](https://huggingface.co/spaces/elmresearchcenter/open_universal_arabic_asr_leaderboard/blob/main/app.py)报告的平均 WER 为 37.55%，平均 CER 为 20.80%。本文报告的 WER 30.89% 和 CER 13.32% 来自我们单独进行的阿拉伯语指令评估。Nemotron 3.5 Transcribe 是一款通用多语言转录模型，而排行榜上专为阿拉伯语构建的模型报告了更低的平均分。如果提示测试后，模型在你的目标方言或领域上仍存在准确率差距，可以考虑微调。本文末尾的资源中包含沙特方言微调教程。
+Open Universal Arabic ASR Leaderboard 自 2026 年 11 月 25 日 起收录 Nemotron 3.5 Transcribe。截至 2026 年 12 月 9 日，其[公开条目](https://huggingface.co/spaces/elmresearchcenter/open_universal_arabic_asr_leaderboard/blob/main/app.py)报告的平均 WER 为 37.55%，平均 CER 为 20.80%。本文报告的 WER 30.89% 和 CER 13.32% 来自我们单独进行的阿拉伯语指令评估。Nemotron 3.5 Transcribe 是一款通用多语言转录模型，而排行榜上专为阿拉伯语构建的模型报告了更低的平均分。如果提示测试后，模型在你的目标方言或领域上仍存在准确率差距，可以考虑微调。本文末尾的资源中包含沙特方言微调教程。
 
 ## 基准覆盖范围与地区表现
 
@@ -184,29 +184,29 @@ SADA 提供说话人方言标签；Casablanca 则涵盖北非、埃及、黎凡�
 
 ## 测量与可复现性说明
 
-匹配对比运行在一台 NVIDIA DGX Station GB300 上，使用 [BF16 checkpoint 修订版本 `9d8cd6b7`](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B/tree/9d8cd6b79bfdd427b6558a5fdbf76fcaf8c75341)、vLLM 0.32.0、[NeMo Speech 插件的提交版本 `2ed70ab`](https://github.com/NVIDIA-NeMo/Speech/commit/2ed70aba1104df1940af0d6a0b811d3e255f3053)、16 kHz 音频、温度 0，并禁用了推理功能。两种指令都放在音频之前的用户消息中。请求按批次交替运行；全部 6,189 段音频均在两种指令下完成处理，没有失败或缺失的请求。
+匹配对比运行在一台 NVIDIA DGX Station GB300 上，使用 [BF16 checkpoint 修订版本 `9d8cd6b7`](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B/tree/9d8cd6b79bfdd427b6558a5fdbf76fcaf8c75341)、vLLM 0.32.0、[NeMo Speech 插件的提交版本 `2ed70ab`](https://github.com/NVIDIA-NeMo/Speech/commit/2ed70aba1104df1940af0d6a0b811d3e255f3053)、16 kHz 音频、温度 0，并关闭了模型的思考模式。两种指令都放在音频之前的用户消息中。请求按批次交替运行；全部 6,189 段音频均在两种指令下完成处理，没有失败或缺失的请求。
 
-评分使用的是排行榜中未经修改、提交版本为 [`070341f8`](https://github.com/Natural-Language-Processing-Elm/open_universal_arabic_asr_leaderboard/blob/070341f8f49fddd723a3f4c40340a543b86eeb26/eval.py) 的评分器。它会先规范化参考文本和预测文本，再计算语料库级别的 WER 和 CER。在所有条件下，解码输出在评分前均通过了模型卡中的生成循环防护机制。该机制会合并长串完全重复的序列。
+评分使用的是排行榜中未经修改、提交版本为 [`070341f8`](https://github.com/Natural-Language-Processing-Elm/open_universal_arabic_asr_leaderboard/blob/070341f8f49fddd723a3f4c40340a543b86eeb26/eval.py) 的评分器。它会先规范化参考文本和预测文本，再计算语料库层面的 WER 和 CER。在所有条件下，解码输出在评分前均通过了模型卡中的生成循环护栏。该机制会合并长串完全重复的序列。
 
 对源录音进行重采样，并保持两种提示对应的预测结果配对后，WER 改善幅度的 95% bootstrap 区间为 **9.94–12.65 个百分点**。这估计的是录音样本带来的不确定性，并不衡量重新运行推理产生的变化。
 
 ## 实验结果说明了什么
 
-在提示实验中，将原始指令翻译成阿拉伯语，取得了大部分提示带来的提升（SADA 上 11.28 个 WER 百分点中的 10.47 个）；仅用英文指出目标语言是阿拉伯语则没有效果。对检查过的八段音频，在两种指令下，音频编码器生成的表示完全相同，而语言模型的隐藏状态则有所不同。在另一项独立测试中，我们发现提示的影响最早可追溯到第一个包含文字脚本的 token。差异似乎出现在语言模型内部，但这些测试无法充分解释其原因。
+在提示实验中，将原始指令翻译成阿拉伯语，取得了大部分提示带来的提升（SADA 上 11.28 个 WER 百分点中的 10.47 个）；仅用英文指出目标语言是阿拉伯语则没有效果。对检查过的八段音频，在两种指令下，音频编码器生成的表示完全相同，而语言模型的隐藏状态则有所不同。在另一项独立测试中，我们发现提示的影响最早可追溯到第一个包含带有文字系统信息的 token。差异似乎出现在语言模型内部，但这些测试无法充分解释其原因。
 
 阿拉伯语指令带来的提升出乎意料，因为除上下文偏置关键词外，训练使用的都是英文指令提示。
 
 更广泛的六数据集对比显示，每个测试集上的表现改善方向一致，不过这些测试使用了不同的运行和硬件。对于遵循指令的语音模型，指令应与解码器和评分器一样，纳入评估流程。对于本次评估的阿拉伯语语音，在英文指令之外测试目标语言指令，无需更改模型权重也能显著提高准确率。实际部署时，应针对所用提示和语音测量这一收益的幅度。
 
-在实际使用中，如果要用 Nemotron 3.5 Transcribe 处理阿拉伯语音频，可以从上面的阿拉伯语指令开始，并将其放在音频之前的用户消息中。不要依赖在英文指令中提及阿拉伯语，也不要在解码时屏蔽非阿拉伯语 token；这两种方法在这些测试中都没有带来相同的提升。之后，应使用固定的评分器（例如排行榜的 `eval.py`），在具有代表性的自有音频样本上评估英文和阿拉伯语指令，再做选择。
+在实际使用中，如果要用 Nemotron 3.5 Transcribe 处理阿拉伯语音频，可以从上面的阿拉伯语指令开始，并将其放在音频之前的用户消息中。不要依赖在英文指令中提及阿拉伯语，也不要在解码时屏蔽非阿拉伯文字 token；这两种方法在这些测试中都没有带来相同的提升。之后，应使用统一的评分器（例如排行榜的 `eval.py`），在具有代表性的自有音频样本上评估英文和阿拉伯语指令，再做选择。
 
 ## 开始使用
 
 Nemotron 3.5 Transcribe 是一款可在 Hugging Face 上获取的开放权重模型。要在自有音频上测试阿拉伯语指令，或进一步适配特定方言，可以从以下资源入手：
 
-- 从 [NVIDIA Nemotron 3.5 Transcribe 模型卡](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B)下载权重。模型卡也介绍了本实验使用的生成循环防护机制。
+- 从 [NVIDIA Nemotron 3.5 Transcribe 模型卡](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B)下载权重。模型卡也介绍了本实验使用的生成循环护栏。
 - 阅读 [Nemotron 3.5 Transcribe 技术报告](https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Transcribe-Technical-Report.pdf)，了解架构和评估细节。
-- 在 [NVIDIA Nemotron 3.5 Transcribe and Granary v2 发布博客](https://huggingface.co/blog/nvidia/nemotron-transcribe-granary)中查看模型的其他指令模式，包括翻译和带说话人归属信息的转录。
+- 在 [NVIDIA Nemotron 3.5 Transcribe 与 Granary v2 发布文章](https://huggingface.co/blog/nvidia/nemotron-transcribe-granary)中查看模型的其他指令模式，包括翻译和带说话人归属信息的转录。
 - 使用排行榜的 [`eval.py`](https://github.com/Natural-Language-Processing-Elm/open_universal_arabic_asr_leaderboard/blob/main/eval.py)评估自有运行结果，并在 [Open Universal Arabic ASR Leaderboard](https://huggingface.co/spaces/elmresearchcenter/open_universal_arabic_asr_leaderboard)上比较模型。
 - 通过 [Fine-Tuning NVIDIA Nemotron for Saudi Arabic Dialects](https://developer.nvidia.com/blog/fine-tuning-nvidia-nemotron-for-saudi-arabic-dialects-with-a-path-to-other-languages/)将模型适配沙特方言。这是一套面向 Nemotron 3.5 ASR、使用 SADA 的 NeMo 工作流。
 - 通过 [How to Fine-Tune Nemotron 3.5 ASR for Your Language, Domain, or Accent](https://huggingface.co/blog/nvidia/fine-tuning-nemotron-35-asr)，将同样的方法用于其他方言和领域。
@@ -223,7 +223,7 @@ Nemotron 3.5 Transcribe 是一款可在 Hugging Face 上获取的开放权重模
 
 16
 
-December 17, 2026
+2026 年 12 月 17 日
 
 ## NVIDIA Kumo-Labs 表格语言预测模型将表格上下文学习带入 LLM
 
@@ -231,7 +231,7 @@ December 17, 2026
 
 50
 
-December 15, 2026
+2026 年 12 月 15 日
 
 ### 社区
 

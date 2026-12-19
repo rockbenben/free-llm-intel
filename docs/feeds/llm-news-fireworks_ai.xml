@@ -564,39 +564,39 @@
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=fireworks_ai/8dbc32865ec0&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=fireworks_ai/8dbc32865ec0&amp;lang=en">English</a></p>
 <p>随着 AI 产品不断发展、代码库不断扩展、工程团队不断壮大，落实一致的数据保留和处理政策可能颇具挑战。一个 API 参数就可能决定一段对话是否会被存储。一次新的部署也可能在安全团队尚未批准的区域引入数据处理。</p>
 <p>今天，我们推出两项适用于整个账户的治理设置，让你可以在账户层面落实这些政策。所有账户均可使用这些设置，无需企业合同：<strong>Data Retention Controls</strong>（数据保留控制）用于管理哪些功能可以持久化数据。<strong>Inference and Dedicated Training Location</strong>（推理和专用训练位置）用于控制工作负载可以在哪些位置运行。</p>
-<h2>Data Retention Controls</h2>
+<h2>数据保留控制</h2>
 <p>Fireworks 提供 <a href="https://fireworks.ai/blog/what-zero-data-retention-means-at-fireworks">zero data retention</a>（零数据保留，ZDR），并作出三项简单承诺：</p>
-<ul><li>请求完成后，我们不会保留你的提示或模型输出；唯一例外是仅供你的账户使用的提示缓存，并会在 24 小时内删除。</li><li>Fireworks 的任何人都不会查看你的内容。</li><li>我们不会使用你的推理内容来训练通用基础模型。为了优化推理速度，我们会根据你通过设置控制的流量来调整 speculator。</li></ul>
-<p>有些功能会存储内容，因为这正是它们发挥作用的方式。Responses API 最多可保留一段对话 30 天，让多轮对话应用和 agentic 应用无需重新发送完整历史记录，只需引用上一个响应，就能方便地保持上下文。其后台模式可异步运行耗时较长的推理任务或 agent 任务，并将结果保留最多 24 小时，直到你的应用取回结果。模型训练会生成检查点和权重，供你部署、评估并持续改进。</p>
+<ul><li>请求完成后，我们不会保留你的提示或模型输出；唯一例外是仅供你的账户使用的提示缓存，并会在 24 小时内删除。</li><li>Fireworks 的任何人都不会查看你的内容。</li><li>我们不会使用你的推理内容来训练通用基础模型。为了优化推理速度，我们会在你可控的设置下，利用请求流量调优推测解码器（speculator）。</li></ul>
+<p>有些功能会存储内容，因为这正是它们发挥作用的方式。Responses API 最多可保留一段对话 30 天，让多轮对话应用和 智能体应用无需重新发送完整历史记录，只需引用上一个响应，就能方便地保持上下文。其后台模式可异步运行耗时较长的推理任务或 智能体任务，并将结果保留最多 24 小时，直到你的应用取回结果。模型训练会生成检查点和权重，供你部署、评估并持续改进。</p>
 <p>Data Retention Controls 允许账户管理员限制账户中所有用户和 API key 对这些功能的访问。你可以单独启用任一控制项，也可以同时启用两者。</p>
 <p>Fireworks 控制台中的 Data Retention Controls，位于 Settings → Governance → Data Retention。除非管理员启用相应控制项，否则它们默认保持关闭。</p>
 <h3>已保存的响应</h3>
-<p><strong>限制内容：</strong> Responses API 调用，除非设置了 <code>store: false</code> 和 <code>background: false</code>；设置了 <code>store: true</code> 的 Chat Completions 调用；以及自定义模型上传或导入。Chat Completions 是 Fireworks 无状态且兼容 OpenAI 的推理 endpoint，适用于自行管理对话历史和工具执行的应用。除非请求明确传入 <code>store: true</code>，否则不会存储任何内容。</p>
+<p><strong>限制内容：</strong> Responses API 调用，除非设置了 <code>store: false</code> 和 <code>background: false</code>；设置了 <code>store: true</code> 的 Chat Completions 调用；以及自定义模型上传或导入。Chat Completions 是 Fireworks 无状态且兼容 OpenAI 的推理端点，适用于自行管理对话历史和工具执行的应用。除非请求明确传入 <code>store: true</code>，否则不会存储任何内容。</p>
 <p><a href="https://docs.fireworks.ai/accounts/data-retention#what-it-controls">查看完整列表 →</a></p>
-<p><strong>适用场景：</strong> 启用此控制项，可让对话历史和模型上传内容完全不进入 Fireworks 平台。无状态推理仍可正常使用，包括 Chat Completions、Anthropic Messages API、embeddings、reranking，以及传入 <code>store: false</code> 的 Responses API 调用。被拦截的请求会返回错误。</p>
+<p><strong>适用场景：</strong> 启用此控制项，可以阻止在 Fireworks 平台保存对话历史，并禁止上传或导入自定义模型。无状态推理仍可正常使用，包括 Chat Completions、Anthropic Messages API、向量嵌入、重排序，以及传入 <code>store: false</code> 的 Responses API 调用。被拦截的请求会返回错误。</p>
 <h3>训练后的模型和检查点</h3>
 <p><strong>限制内容：</strong> 微调任务、Training API、评估任务，以及自定义模型上传或导入。<a href="https://docs.fireworks.ai/accounts/data-retention#what-it-controls">查看完整列表 →</a></p>
-<p><strong>适用场景：</strong> 启用此控制项可限制在 Fireworks 上进行的训练活动；如果你在 Fireworks 上训练，请保持关闭。Training API 请求和响应仍受 ZDR 保护，各训练步骤之间传递的 rollout 数据会在 6 小时内删除。检查点的生命周期为 30 天，也可以随时删除。你从检查点晋升的模型没有过期时间，仅对你的账户保持私有，并且经过静态加密；此外，还可使用客户管理密钥（CMEK）。</p>
+<p><strong>适用场景：</strong> 启用此控制项可限制在 Fireworks 上进行的训练活动；如果你在 Fireworks 上训练，请保持关闭。Training API 请求和响应仍受 ZDR 保护，各训练步骤之间传递的 轨迹采样（rollout）数据会在 6 小时内删除。检查点的生命周期为 30 天，也可以随时删除。从检查点提升为正式模型后，模型不会过期，仅对本账户可见，且静态存储时加密；此外，还可使用客户管理密钥（CMEK）。</p>
 <h3>这些控制项不会改变的内容</h3>
 <p>这两项控制都不会改变提示缓存、运营和计费元数据、法律规定的保留要求以及滥用防范。</p>
 <p><a href="https://docs.fireworks.ai/accounts/data-retention">阅读 Data Retention Controls 文档 →</a></p>
-<h2>Inference and Dedicated Training Location</h2>
+<h2>推理与专用训练位置</h2>
 <p>对于数据处理受到地域限制的组织，Inference and Dedicated Training Location 控制项允许管理员将服务限制在单个区域内运行。</p>
-<p>我们将从美国开始。该政策适用于每个 API key，并涵盖：</p>
-<ul><li>Serverless 推理</li><li>专用推理和训练</li><li>发往由 Fireworks 提供服务的模型的 Nexus 请求。（如果 Nexus 将请求路由到第三方模型提供商，则请求的处理方式由该提供商的条款管辖。）</li></ul>
+<p>我们将从美国开始。该政策适用于账户下的所有 API 密钥，并涵盖：</p>
+<ul><li>无服务器（Serverless）推理</li><li>专用推理和训练</li><li>发往由 Fireworks 提供服务的模型的 Nexus 请求。（如果 Nexus 将请求路由到第三方模型提供商，则请求的处理方式由该提供商的条款管辖。）</li></ul>
 <p>启用后，Fireworks 会拒绝发送到 <code>api.fireworks.ai</code> 的推理请求，并返回 403。请改为将请求发送到 <code>us.api.fireworks.ai</code>，并使用在美国提供服务的模型。区域以外的新部署和专用训练任务也会被拒绝。</p>
 <p>Fireworks 控制台中的 Inference and Dedicated Training Location，位于 Settings → Governance。除非管理员选择一个区域，否则账户不受限制。</p>
-<h3>配置仅限美国的处理</h3>
+<h3>将数据处理限制在美国</h3>
 <p><strong>位置设置会强制执行区域限制。</strong> 启用前，请更新客户端和基础设施，以免生产流量中断：</p>
 <ul><li><strong>更新推理客户端。</strong> 将请求指向 <code>us.api.fireworks.ai</code>，并使用<a href="https://docs.fireworks.ai/serverless/us-only-serverless">仅限美国的 Serverless 模型 ID</a>。</li><li><strong>迁移专用部署。</strong> 替换位于美国以外的部署。即使该政策阻止向现有部署发送请求，它们仍会继续运行并产生费用。</li><li><strong>指定训练区域。</strong> 为每个专用训练任务配置明确的<a href="https://docs.fireworks.ai/deployments/regions">美国区域</a>。</li><li>在账户的 Governance 设置中<strong>启用位置限制</strong>。</li></ul>
 <h3>范围和可用性</h3>
-<p>位置政策规定 Fireworks 在何处处理工作负载。检查点、输出和其他工件的存储位置由单独的设置管理，默认位于美国。如果你的组织需要对数据存储位置作出进一步保证和/或需要其他区域，请<a href="https://fireworks.ai/company/contact-us">联系我们</a>。</p>
+<p>位置政策规定 Fireworks 在何处处理工作负载。检查点、输出和其他产物的存储位置由单独的设置管理，默认位于美国。如果你的组织需要对数据存储位置作出进一步保证和/或需要其他区域，请<a href="https://fireworks.ai/company/contact-us">联系我们</a>。</p>
 <p>还需考虑以下几点：</p>
-<ul><li>区域限制生效期间，<strong>Serverless 训练</strong>不可用。专用训练仍受支持。</li><li>区域限制生效期间，不支持<strong>主权部署</strong>（即在你自己的 GPU 或云上运行 Fireworks），因为 Fireworks 无法保证其运行位置。</li><li>通过你自己的 Anthropic、OpenAI 或 Amazon Bedrock 账户访问的<strong>第三方模型</strong>遵循相应提供商的区域配置。</li><li><strong>仅限美国的 serverless 推理</strong>价格高于标准的 <a href="https://docs.fireworks.ai/serverless/pricing">serverless 定价</a>。</li></ul>
+<ul><li>区域限制生效期间，<strong>无服务器（Serverless）训练</strong>不可用。专用训练仍受支持。</li><li>区域限制生效期间，不支持<strong>主权部署</strong>（即在你自己的 GPU 或云上运行 Fireworks），因为 Fireworks 无法保证其运行位置。</li><li>通过你自己的 Anthropic、OpenAI 或 Amazon Bedrock 账户访问的<strong>第三方模型</strong>遵循相应提供商的区域配置。</li><li><strong>仅限美国的 serverless 推理</strong>价格高于标准的 <a href="https://docs.fireworks.ai/serverless/pricing">serverless 定价</a>。</li></ul>
 <p><a href="https://docs.fireworks.ai/accounts/inference-and-dedicated-training-location">阅读 Inference and Dedicated Training Location 文档 →</a></p>
 <h2>开始使用</h2>
 <p>账户管理员可以在 Fireworks 控制台的 <strong>Settings → Governance</strong> 下，通过 <code>firectl</code> 或 Policy Settings API（需要管理员登录会话）配置这两项设置。保存后，变更会立即生效。</p>
-<p>如需进一步了解我们的 ZDR 政策，请参阅 <a href="https://fireworks.ai/blog/what-zero-data-retention-means-at-fireworks">What Zero Data Retention Means at Fireworks</a>。</p>
+<p>如需进一步了解我们的 ZDR 政策，请参阅 <a href="https://fireworks.ai/blog/what-zero-data-retention-means-at-fireworks">Fireworks 如何实施零数据保留</a>。</p>
 <ul><li><a href="https://fireworks.ai/blog?blogTypes=Announcement">公告</a></li><li><a href="https://fireworks.ai/blog?topics=Security">安全</a></li><li><a href="https://fireworks.ai/blog?topics=Inference">推理</a></li><li><a href="https://fireworks.ai/blog?topics=Training">训练</a></li></ul>]]></content:encoded>
     </item>
     <item>
