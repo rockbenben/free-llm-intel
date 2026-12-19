@@ -3,7 +3,7 @@ vendor: anthropic
 title: 推出 Claude Haiku 5.5
 original_title: Introducing Claude Haiku 5.5
 url: https://www.anthropic.com/claude-haiku-5-5
-date: 2026-10-06
+date: 2026-10-07
 lang: zh
 captured: 2026-10-11
 extractor: readability-v1

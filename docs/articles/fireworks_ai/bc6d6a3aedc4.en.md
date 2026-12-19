@@ -3,7 +3,7 @@ vendor: fireworks_ai
 title: Gen-1 Slides: Opus 5-level decks at a fraction of the cost
 original_title: Gen-1 Slides: Opus 5-level decks at a fraction of the cost
 url: https://fireworks.ai/blog/gen-1-slides-opus-5-level-decks-at-a-fraction-of-the-cost
-date: 9/10/2026
+date: 2026-09-10
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

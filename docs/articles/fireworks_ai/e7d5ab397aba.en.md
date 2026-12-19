@@ -3,7 +3,7 @@ vendor: fireworks_ai
 title: DeepSeek V4 Pro is Redefining Security Agent Economics
 original_title: 
 url: https://fireworks.ai/blog/DeepSeek-V4-Pro-Security
-date: 8/26/2026
+date: 2026-08-26
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

@@ -7,12 +7,54 @@
     <language>en</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-poolside.en.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Tue, 28 Jul 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 02 Jul 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Introducing Laguna XS 2.1</title>
+      <link>https://poolside.ai/blog/introducing-laguna-xs-2-1</link>
+      <guid isPermaLink="true">https://poolside.ai/blog/introducing-laguna-xs-2-1?li=1</guid>
+      <pubDate>Thu, 02 Jul 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/ff526afb348f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/ff526afb348f&amp;lang=en">English</a></p>
+<p>Today we're releasing Laguna XS 2.1, an upgraded version of our Laguna XS.2 model.</p>
+<p>Laguna XS 2.1 is a 33B total parameter Mixture-of-Experts model with 3B activated parameters per token, designed for agentic coding and long-horizon work on a local machine. It's the same architecture as XS.2, with a notable improvement on SWE-bench Multilingual and stronger performance on terminal-style tasks.</p>
+<h2>XS 2.1 vs XS.2</h2>
+<p>XS 2.1 improves upon XS.2 across a key field of agentic coding benchmarks. The largest move is on SWE-bench Multilingual, up 5.4 points to 63.1%.</p>
+<ul><li>Laguna XS 2.1 33B-A3B</li><li>Laguna XS.2 33B-A3B</li><li>Qwen3.6 35B-A3B</li><li>North Mini Code (Cohere) 30B-A3B</li><li>MAI-Code-1-Flash 137B-A5B</li><li>gpt-oss-120b 117B-A5B</li><li>Claude Haiku 4.5 -</li><li>GPT-5.4 Nano -</li></ul>
+<h3>SWE-bench Verified</h3>
+<p>SWE-bench Verified</p>
+<p>Resolved tasks on SWE-bench Verified.</p>
+<h3>SWE-bench Multilingual</h3>
+<p>SWE-bench Multilingual</p>
+<p>Resolved tasks on SWE-bench Multilingual.</p>
+<h3>SWE-Bench Pro</h3>
+<p>SWE-Bench Pro</p>
+<p>Resolved tasks on SWE-Bench Pro.</p>
+<h3>Terminal-Bench 2.0</h3>
+<p>Terminal-Bench 2.0</p>
+<p>Resolved tasks on Terminal-Bench 2.0.</p>
+<p>Benchmarks as of 2 July 2026. † We have chosen to include dense models with larger activated parameter counts to highlight the relative efficiency of MoE models.</p>
+<h2>A better local experience</h2>
+<p>XS 2.1 is supported in vLLM, SGLang, NVIDIA TensorRT-LLM, HF transformers and Ollama, with llama.cpp support coming soon. We’re also making three quantized checkpoints available—FP8, INT4 &amp; NVFP4—allowing XS 2.1 to be deployed in setups with tighter VRAM &amp; compute budgets. We also intend to make quantized GGUF checkpoints available in the near future as part of our native llama.cpp support.</p>
+<p>We’re also open-weighting DFlash speculator models for each XS 2.1 checkpoint. We trained these speculators to balance overhead and acceptance rate. In our tests, these speculator models double the achieved tok/s, making local inference of XS 2.1 even faster than it was before.</p>
+<p>We are serving the model at 256K context length on <a href="https://platform.poolside.ai/">  our API</a> and through <a href="https://openrouter.ai/provider/poolside">  OpenRouter</a>.</p>
+<h2>A more open license</h2>
+<p>We are licensing Laguna XS 2.1 under OpenMDW-1.1.</p>
+<p>We are making this change to support open model distribution for the community. OpenMDW-1.1 is fully permissive and designed for models and related artifacts, giving developers and organizations a more consistent framework for using, modifying and deploying open models.</p>
+<p>We are glad to support the <a href="https://www.linuxfoundation.org/press/linux-foundation-releases-openmdw-1.1-nvidia-adopts-openmdw-for-cosmos-isaac-gr00t-ising-and-nemotron-ai-model-families">  direction NVIDIA and the Linux Foundation</a> are taking with OpenMDW, and we think this is a useful step toward reducing licensing friction for open model releases.</p>
+<h2>Get started</h2>
+<ul><li><strong>Download the weights</strong> from the <a href="https://huggingface.co/collections/poolside/laguna-xs-21">  Laguna XS 2.1 collection</a> on Hugging Face — BF16, FP8, NVFP4, and INT4.</li><li><strong>Use the model</strong> on <a href="https://openrouter.ai/provider/poolside">  OpenRouter</a> (poolside/laguna-xs-2.1) or via <a href="https://platform.poolside.ai/">  our API</a>. Free and paid endpoints are both available with paid pricing matched to XS.2 at $0.10 / $0.20 / $0.05 per 1M input / output / cache-read tokens.</li><li><strong>Run it locally</strong> with Ollama, llama.cpp, TRT-LLM, vLLM, or SGLang, and add the DFlash draft model for faster inference.</li><li><strong>Install <a href="https://poolside.ai/get-started">  pool</a></strong>, our terminal-based coding agent, for the best agent experience with the model.</li></ul>
+<p>We want to see what people build with XS 2.1, and we want your feedback. Try both models side by side and tell us where 2.1 is better and where it isn't. Join our <a href="https://discord.gg/PtTS6EwXG">  Discord</a> to share what you find and talk to the team directly, or reach us at models@poolside.ai or on <a href="https://x.com/poolsideai">  X</a>.</p>
+<p><em>Laguna XS.2 will sunset on our API after 1 week. XS.2 will remain available as part of <a href="https://www.baseten.co/library/laguna-xs/">  Baseten’s Model Library</a> for dedicated deployments.</em></p>
+<p><strong>Footnotes</strong></p>
+<p>All benchmarking for Laguna XS 2.1 was completed using Laude Institute’s Harbor Framework with our <a href="https://github.com/poolsideai/pool">  agent harness</a>, with a maximum of 500 steps and sandboxed execution. The same sampling parameters were used for all Laguna XS 2.1 benchmarking: temperature=1.0, top_k=20 and top_p=1, with thinking mode enabled and a context length of 256K tokens. All tasks were run in their own sandbox using 8 GB RAM/2 CPUs, with the exception of Terminal-Bench 2.0, which used 48 GB RAM/32 CPUs.</p>
+<p>Some base task images and verifiers were patched to fix infrastructure reliability issues inherent in task setup, such as rate limits on third-party dependencies in external registries used by the verifier. All four agentic benchmarks were run with patched images. We also ran a reward-hack judge post-hoc on Laguna XS 2.1 evaluation runs and did not find significant reward hacking after joint judge review and manual review.</p>
+<ul><li>SWE-bench Verified: mean pass@1 averaged over 4 attempts per task</li><li>SWE-bench Multilingual: mean pass@1 averaged over 4 attempts per task</li><li>SWE-Bench Pro: mean pass@1 averaged over 2 attempts per task</li><li>Terminal-Bench 2.0: mean pass@1 averaged over 5 attempts per task; 48 GB RAM/32 CPUs</li></ul>
+<ul><li>We used the highest publicly-referenced scores for all comparison models across each benchmark. In all cases these were official scores published in release blog posts or equivalent, with the exception of gpt-oss-120b and Claude Haiku 4.5 where the highest published (verified) scores for SWE-Bench Pro and Terminal-Bench 2.0 are from their respective official leaderboards.</li></ul>]]></content:encoded>
+    </item>
     <item>
       <title>Poolside on Dell: an efficient path for frontier AI inside y…</title>
       <link>https://poolside.ai/blog/poolside-on-dell</link>
       <guid isPermaLink="true">https://poolside.ai/blog/poolside-on-dell?li=1</guid>
-      <pubDate>Tue, 28 Jul 2026 00:00:00 +0000</pubDate>
+      <pubDate>Thu, 28 May 2026 00:00:00 +0000</pubDate>
       <description>Full title: Poolside on Dell: an efficient path for frontier AI inside your boundary</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/4040529e5942&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/4040529e5942&amp;lang=en">English</a></p>
 <p>Most enterprise AI conversations still start with a cloud assumption: the model lives somewhere else, the data goes to the model, and the work happens through an API. That default has pushed many organizations into tradeoffs they should not have had to make: choosing between capability and control, speed and security, experimentation and governance - while creating a cost structure where AI economics scale linearly with token consumption</p>
@@ -52,52 +94,10 @@
 <p>And if you’re thinking through how this could work inside your own infrastructure, email me directly at <a href="mailto:colin@poolside.ai">  colin@poolside.ai</a></p>]]></content:encoded>
     </item>
     <item>
-      <title>Introducing Laguna XS 2.1</title>
-      <link>https://poolside.ai/blog/introducing-laguna-xs-2-1</link>
-      <guid isPermaLink="true">https://poolside.ai/blog/introducing-laguna-xs-2-1?li=1</guid>
-      <pubDate>Tue, 21 Jul 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/ff526afb348f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/ff526afb348f&amp;lang=en">English</a></p>
-<p>Today we're releasing Laguna XS 2.1, an upgraded version of our Laguna XS.2 model.</p>
-<p>Laguna XS 2.1 is a 33B total parameter Mixture-of-Experts model with 3B activated parameters per token, designed for agentic coding and long-horizon work on a local machine. It's the same architecture as XS.2, with a notable improvement on SWE-bench Multilingual and stronger performance on terminal-style tasks.</p>
-<h2>XS 2.1 vs XS.2</h2>
-<p>XS 2.1 improves upon XS.2 across a key field of agentic coding benchmarks. The largest move is on SWE-bench Multilingual, up 5.4 points to 63.1%.</p>
-<ul><li>Laguna XS 2.1 33B-A3B</li><li>Laguna XS.2 33B-A3B</li><li>Qwen3.6 35B-A3B</li><li>North Mini Code (Cohere) 30B-A3B</li><li>MAI-Code-1-Flash 137B-A5B</li><li>gpt-oss-120b 117B-A5B</li><li>Claude Haiku 4.5 -</li><li>GPT-5.4 Nano -</li></ul>
-<h3>SWE-bench Verified</h3>
-<p>SWE-bench Verified</p>
-<p>Resolved tasks on SWE-bench Verified.</p>
-<h3>SWE-bench Multilingual</h3>
-<p>SWE-bench Multilingual</p>
-<p>Resolved tasks on SWE-bench Multilingual.</p>
-<h3>SWE-Bench Pro</h3>
-<p>SWE-Bench Pro</p>
-<p>Resolved tasks on SWE-Bench Pro.</p>
-<h3>Terminal-Bench 2.0</h3>
-<p>Terminal-Bench 2.0</p>
-<p>Resolved tasks on Terminal-Bench 2.0.</p>
-<p>Benchmarks as of 2 July 2026. † We have chosen to include dense models with larger activated parameter counts to highlight the relative efficiency of MoE models.</p>
-<h2>A better local experience</h2>
-<p>XS 2.1 is supported in vLLM, SGLang, NVIDIA TensorRT-LLM, HF transformers and Ollama, with llama.cpp support coming soon. We’re also making three quantized checkpoints available—FP8, INT4 &amp; NVFP4—allowing XS 2.1 to be deployed in setups with tighter VRAM &amp; compute budgets. We also intend to make quantized GGUF checkpoints available in the near future as part of our native llama.cpp support.</p>
-<p>We’re also open-weighting DFlash speculator models for each XS 2.1 checkpoint. We trained these speculators to balance overhead and acceptance rate. In our tests, these speculator models double the achieved tok/s, making local inference of XS 2.1 even faster than it was before.</p>
-<p>We are serving the model at 256K context length on <a href="https://platform.poolside.ai/">  our API</a> and through <a href="https://openrouter.ai/provider/poolside">  OpenRouter</a>.</p>
-<h2>A more open license</h2>
-<p>We are licensing Laguna XS 2.1 under OpenMDW-1.1.</p>
-<p>We are making this change to support open model distribution for the community. OpenMDW-1.1 is fully permissive and designed for models and related artifacts, giving developers and organizations a more consistent framework for using, modifying and deploying open models.</p>
-<p>We are glad to support the <a href="https://www.linuxfoundation.org/press/linux-foundation-releases-openmdw-1.1-nvidia-adopts-openmdw-for-cosmos-isaac-gr00t-ising-and-nemotron-ai-model-families">  direction NVIDIA and the Linux Foundation</a> are taking with OpenMDW, and we think this is a useful step toward reducing licensing friction for open model releases.</p>
-<h2>Get started</h2>
-<ul><li><strong>Download the weights</strong> from the <a href="https://huggingface.co/collections/poolside/laguna-xs-21">  Laguna XS 2.1 collection</a> on Hugging Face — BF16, FP8, NVFP4, and INT4.</li><li><strong>Use the model</strong> on <a href="https://openrouter.ai/provider/poolside">  OpenRouter</a> (poolside/laguna-xs-2.1) or via <a href="https://platform.poolside.ai/">  our API</a>. Free and paid endpoints are both available with paid pricing matched to XS.2 at $0.10 / $0.20 / $0.05 per 1M input / output / cache-read tokens.</li><li><strong>Run it locally</strong> with Ollama, llama.cpp, TRT-LLM, vLLM, or SGLang, and add the DFlash draft model for faster inference.</li><li><strong>Install <a href="https://poolside.ai/get-started">  pool</a></strong>, our terminal-based coding agent, for the best agent experience with the model.</li></ul>
-<p>We want to see what people build with XS 2.1, and we want your feedback. Try both models side by side and tell us where 2.1 is better and where it isn't. Join our <a href="https://discord.gg/PtTS6EwXG">  Discord</a> to share what you find and talk to the team directly, or reach us at models@poolside.ai or on <a href="https://x.com/poolsideai">  X</a>.</p>
-<p><em>Laguna XS.2 will sunset on our API after 1 week. XS.2 will remain available as part of <a href="https://www.baseten.co/library/laguna-xs/">  Baseten’s Model Library</a> for dedicated deployments.</em></p>
-<p><strong>Footnotes</strong></p>
-<p>All benchmarking for Laguna XS 2.1 was completed using Laude Institute’s Harbor Framework with our <a href="https://github.com/poolsideai/pool">  agent harness</a>, with a maximum of 500 steps and sandboxed execution. The same sampling parameters were used for all Laguna XS 2.1 benchmarking: temperature=1.0, top_k=20 and top_p=1, with thinking mode enabled and a context length of 256K tokens. All tasks were run in their own sandbox using 8 GB RAM/2 CPUs, with the exception of Terminal-Bench 2.0, which used 48 GB RAM/32 CPUs.</p>
-<p>Some base task images and verifiers were patched to fix infrastructure reliability issues inherent in task setup, such as rate limits on third-party dependencies in external registries used by the verifier. All four agentic benchmarks were run with patched images. We also ran a reward-hack judge post-hoc on Laguna XS 2.1 evaluation runs and did not find significant reward hacking after joint judge review and manual review.</p>
-<ul><li>SWE-bench Verified: mean pass@1 averaged over 4 attempts per task</li><li>SWE-bench Multilingual: mean pass@1 averaged over 4 attempts per task</li><li>SWE-Bench Pro: mean pass@1 averaged over 2 attempts per task</li><li>Terminal-Bench 2.0: mean pass@1 averaged over 5 attempts per task; 48 GB RAM/32 CPUs</li></ul>
-<ul><li>We used the highest publicly-referenced scores for all comparison models across each benchmark. In all cases these were official scores published in release blog posts or equivalent, with the exception of gpt-oss-120b and Claude Haiku 4.5 where the highest published (verified) scores for SWE-Bench Pro and Terminal-Bench 2.0 are from their respective official leaderboards.</li></ul>]]></content:encoded>
-    </item>
-    <item>
       <title>Long context update: Laguna XS.2 and M.1</title>
       <link>https://poolside.ai/blog/long-context-update-laguna-xs-2-and-m-1</link>
       <guid isPermaLink="true">https://poolside.ai/blog/long-context-update-laguna-xs-2-and-m-1?li=1</guid>
-      <pubDate>Thu, 02 Jul 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 26 May 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/ff1fa4a4aab1&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/ff1fa4a4aab1&amp;lang=en">English</a></p>
 <p>We have been thrilled to see the community start to build with our Laguna XS.2 and Laguna M.1 foundation models.</p>
 <p>In the 4 weeks since making both models available we have seen over 1 trillion tokens processed and Laguna XS.2's weights have been downloaded from Hugging Face over 50,000 times.</p>
@@ -129,7 +129,7 @@
       <title>AI, your way: introducing the Poolside Platform</title>
       <link>https://poolside.ai/blog/introducing-the-poolside-platform</link>
       <guid isPermaLink="true">https://poolside.ai/blog/introducing-the-poolside-platform?li=1</guid>
-      <pubDate>Tue, 26 May 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 05 May 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/d0817db85cfd&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/d0817db85cfd&amp;lang=en">English</a></p>
 <p>Today we’re announcing the <a href="https://poolside.ai/enterprise">  Poolside Platform</a>: a production-grade system for running AI agents inside your boundary, anywhere your business needs it to run. The Poolside Platform is built to help enterprises adopt AI while not compromising on security or governance.</p>
 <p>One platform to manage AI with the most complex requirements. You choose the model and the Platform meets you where that choice lands.</p>
@@ -155,7 +155,7 @@
       <title>Laguna XS.2 and M.1: A Deeper Dive</title>
       <link>https://poolside.ai/blog/laguna-a-deeper-dive</link>
       <guid isPermaLink="true">https://poolside.ai/blog/laguna-a-deeper-dive?li=1</guid>
-      <pubDate>Mon, 11 May 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 28 Apr 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/7363379c0fa6&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/7363379c0fa6&amp;lang=en">English</a></p>
 <h2>!important</h2>
 <p>2026-05-26</p>
@@ -273,7 +273,7 @@
       <title>Introducing Laguna XS.2 and Laguna M.1</title>
       <link>https://poolside.ai/blog/introducing-laguna-xs2-m1</link>
       <guid isPermaLink="true">https://poolside.ai/blog/introducing-laguna-xs2-m1?li=1</guid>
-      <pubDate>Tue, 05 May 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 28 Apr 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/76937b4601ad&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/76937b4601ad&amp;lang=en">English</a></p>
 <h2>We’re releasing two foundation models and two products into preview today.</h2>
 <h2>!important</h2>
@@ -340,7 +340,7 @@
       <title>Tools of the Trade: C2C Activation Offloading on Grace Black…</title>
       <link>https://poolside.ai/blog/tools-of-the-trade-c2c-activation-offloading-on-grace-blackwell</link>
       <guid isPermaLink="true">https://poolside.ai/blog/tools-of-the-trade-c2c-activation-offloading-on-grace-blackwell?li=1</guid>
-      <pubDate>Tue, 28 Apr 2026 00:00:00 +0000</pubDate>
+      <pubDate>Wed, 18 Mar 2026 00:00:00 +0000</pubDate>
       <description>Full title: Tools of the Trade: C2C Activation Offloading on Grace Blackwell</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/4af6dbeb4b91&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/4af6dbeb4b91&amp;lang=en">English</a></p>
 <p><strong>TL;DR: </strong>We show that NVIDIA's Grace Blackwell NVLink C2C link can be used to offload MLP activations to host memory during training, replacing activation checkpointing with a faster alternative. On Qwen3-30B-3A, this yields a 6–13% end-to-end throughput improvement at roughly 0.5% additional peak memory. For models with very large MLP blocks, a selective variant recovers most of the benefit. We share our ablations, profiles, and the general principle behind the technique.</p>
@@ -715,7 +715,7 @@
       <title>Announcing the acquisition of Fern Labs</title>
       <link>https://poolside.ai/blog/fern-labs-acquisition</link>
       <guid isPermaLink="true">https://poolside.ai/blog/fern-labs-acquisition?li=1</guid>
-      <pubDate>Tue, 28 Apr 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 18 Nov 2025 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/0eef2aa0292a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/0eef2aa0292a&amp;lang=en">English</a></p>
 <p>Poolside transforms enterprises into AI-native, agentic organizations. We know first hand that building value-driving AI inside of large organizations takes more than a capable foundation model: it requires systems of agents that can operate in production environments and a high-touch motion with teams who know how to deploy them where failure has real consequences.</p>
 <p>That’s why we’re excited to announce that Poolside acquired Fern Labs, a London-based forward‑deployed research engineering company behind Bridge, a multi‑agent orchestration layer built for high‑stakes production environments.</p>
@@ -736,10 +736,29 @@
 <p>Getting there requires deploying at scale and learning from those deployments, to bridge the gap between lab research and real enterprise value. We’re super excited to have Fern Labs join the team at a key part of Poolside’s growth.</p>]]></content:encoded>
     </item>
     <item>
+      <title>Enabling the Agentic Enterprise with Redpanda</title>
+      <link>https://poolside.ai/blog/partnering-with-redpanda</link>
+      <guid isPermaLink="true">https://poolside.ai/blog/partnering-with-redpanda?li=1</guid>
+      <pubDate>Tue, 28 Oct 2025 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/56f0509a4769&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/56f0509a4769&amp;lang=en">English</a></p>
+<p>We’re excited to announce a strategic partnership with Redpanda, the leading streaming data platform for enterprise, to deliver vertically-integrated AI through agents and multi-agent systems across the highest-consequence environments: government, defense and Global 2000 enterprises.</p>
+<p>Poolside builds foundation models, agents and orchestration systems to transform how work gets done in the enterprise. Our partnership with Redpanda makes 300+ enterprise data sources instantly and securely available to our agents across every environment.</p>
+<p>We’re working towards a future where enterprises can effectively deploy agents at scale: the foundation for the agentic enterprise. Authorized and traceable access to your data, inside your firewall, is a requirement. Poolside is engineered for your most important work—work that demands trust and auditability without compromising the intelligence delivered.</p>
+<h2>Why access to data is the missing piece</h2>
+<p>As agents become more capable, they need secure, consistent access to data to solve the hardest problems in the highly-complex environments of modern enterprises. The most intelligent model-agent systems are only as effective as the context they have access to—and only as safe as the authorization framework underneath.</p>
+<p>This partnership combines Poolside’s single and multi-agent systems (intelligence), our policy-driven agent orchestration (control) and Redpanda’s streaming data fabric and distributed log (context).</p>
+<p>The result is a controllable, observable agent workforce: agents within a reasoning layer powered by Poolside’s foundation models; a flexible, performant query engine (not fixed collections of tools); clear policies for action; and centralized orchestration where complexity is managed in the data plane.</p>
+<p>Least-privilege control for humans and agents accessing data across your enterprise, with no compromises on performance or security. Enterprises can feel safe bringing Poolside and Redpanda to their most sensitive data environments with full support for bring-your-own-cloud (BYOC), on-premise and air-gapped environments.</p>
+<h2>How we're working together</h2>
+<p>We’re collaborating with Redpanda to build agent-friendly abstractions on top of their data platform, supercharged by Redpanda’s acquisition of Oxla. Redpanda Connect handles ingestion from 300+ sources; Oxla, now part of Redpanda’s Agentic Data Plane (ADP), puts a powerful query engine at an agent’s fingertips, making live data easier to fetch, filter and shape into context.</p>
+<p>In our joint architecture, enterprise consumers can subscribe, inspect and approve data access events—enabling human-in-the-loop controls and robust forensics across all agent interactions with critical, proprietary data.</p>
+<p>This partnership broadens our reach to knowledge work across the enterprise by unlocking almost every data source imaginable for our agents to act on—with full observability and full control.</p>]]></content:encoded>
+    </item>
+    <item>
       <title>The finishing touches</title>
       <link>https://poolside.ai/blog/post-training-in-the-model-factory</link>
       <guid isPermaLink="true">https://poolside.ai/blog/post-training-in-the-model-factory?li=1</guid>
-      <pubDate>Wed, 18 Mar 2026 00:00:00 +0000</pubDate>
+      <pubDate>Mon, 25 Aug 2025 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/d35095d92056&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/d35095d92056&amp;lang=en">English</a></p>
 <p><strong>TL;DR: </strong>We wrap up our series on the Model Factory with an explanation of how we use it to conduct post-training at scale. Specifically, we begin by discussing two of the post-training techniques that we use at Poolside: supervised fine tuning (SFT) and reinforcement learning (RL). We discuss how the Model Factory supports orchestrating large-scale post-training workloads, using SFT and RL workloads as examples. We then conclude by introducing two tools that we’ve built for post-training at Poolside: a dataset viewer, called Podium, and GPU&lt;&gt;GPU weight transfer.</p>
 <h2>Introduction</h2>
@@ -800,52 +819,10 @@
 <p>This series of posts has required input from almost every engineer at Poolside. We would like to thank everyone for their thoughtful comments and insights on the posts; they’ve benefited tremendously from your comments. We would also like to thank the design team for their tireless work on the diagrams for this series. Lastly, we would like to thank the Dagster, Neptune and Grafana teams for their continued support and collaboration.</p>]]></content:encoded>
     </item>
     <item>
-      <title>Enabling the Agentic Enterprise with Redpanda</title>
-      <link>https://poolside.ai/blog/partnering-with-redpanda</link>
-      <guid isPermaLink="true">https://poolside.ai/blog/partnering-with-redpanda?li=1</guid>
-      <pubDate>Tue, 18 Nov 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/56f0509a4769&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/56f0509a4769&amp;lang=en">English</a></p>
-<p>We’re excited to announce a strategic partnership with Redpanda, the leading streaming data platform for enterprise, to deliver vertically-integrated AI through agents and multi-agent systems across the highest-consequence environments: government, defense and Global 2000 enterprises.</p>
-<p>Poolside builds foundation models, agents and orchestration systems to transform how work gets done in the enterprise. Our partnership with Redpanda makes 300+ enterprise data sources instantly and securely available to our agents across every environment.</p>
-<p>We’re working towards a future where enterprises can effectively deploy agents at scale: the foundation for the agentic enterprise. Authorized and traceable access to your data, inside your firewall, is a requirement. Poolside is engineered for your most important work—work that demands trust and auditability without compromising the intelligence delivered.</p>
-<h2>Why access to data is the missing piece</h2>
-<p>As agents become more capable, they need secure, consistent access to data to solve the hardest problems in the highly-complex environments of modern enterprises. The most intelligent model-agent systems are only as effective as the context they have access to—and only as safe as the authorization framework underneath.</p>
-<p>This partnership combines Poolside’s single and multi-agent systems (intelligence), our policy-driven agent orchestration (control) and Redpanda’s streaming data fabric and distributed log (context).</p>
-<p>The result is a controllable, observable agent workforce: agents within a reasoning layer powered by Poolside’s foundation models; a flexible, performant query engine (not fixed collections of tools); clear policies for action; and centralized orchestration where complexity is managed in the data plane.</p>
-<p>Least-privilege control for humans and agents accessing data across your enterprise, with no compromises on performance or security. Enterprises can feel safe bringing Poolside and Redpanda to their most sensitive data environments with full support for bring-your-own-cloud (BYOC), on-premise and air-gapped environments.</p>
-<h2>How we're working together</h2>
-<p>We’re collaborating with Redpanda to build agent-friendly abstractions on top of their data platform, supercharged by Redpanda’s acquisition of Oxla. Redpanda Connect handles ingestion from 300+ sources; Oxla, now part of Redpanda’s Agentic Data Plane (ADP), puts a powerful query engine at an agent’s fingertips, making live data easier to fetch, filter and shape into context.</p>
-<p>In our joint architecture, enterprise consumers can subscribe, inspect and approve data access events—enabling human-in-the-loop controls and robust forensics across all agent interactions with critical, proprietary data.</p>
-<p>This partnership broadens our reach to knowledge work across the enterprise by unlocking almost every data source imaginable for our agents to act on—with full observability and full control.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Unveiling Poolside&apos;s first-party partnership with AWS</title>
-      <link>https://poolside.ai/blog/unveiling-our-partnership-with-aws</link>
-      <guid isPermaLink="true">https://poolside.ai/blog/unveiling-our-partnership-with-aws?li=1</guid>
-      <pubDate>Tue, 28 Oct 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/24c6a2386ac9&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/24c6a2386ac9&amp;lang=en">English</a></p>
-<p>Today, we’re thrilled to announce a transformative partnership with Amazon Web Services (AWS) that establishes Poolside as a first-party AWS offering. This strategic relationship means Poolside's product and models are now available to be contracted directly from AWS, marking a significant milestone in our trajectory.</p>
-<p>It all started almost a year ago — at a time when we were looking to secure 1,000 GPUs and find a partner with whom we could scale. Our relationship grew from our first training cluster earlier this year to now our 10,000 GPU cluster and, fast-forward, executing on a unique and ambitious go-to-market plan together with AWS that fundamentally accelerates our future.</p>
-<p>We couldn't be more excited about what this means for our customers and for us. We found in AWS, a team that like us deeply cares about customers and executes relentlessly.</p>
-<h2>In practice...</h2>
-<p>A first-party AWS experience offers enterprises access to our product and models just like if we were a native AWS service. This allows enterprises to start using Poolside without additional contracting, simply by accepting AWS standard T&amp;C’s, by burning down their existing AWS spend commitments, and by securing the same level of enterprise support, security, and governance they expect from any AWS services. Through EC2 availability and a seamless Amazon Bedrock integration, enterprises can start deployment straight away.</p>
-<h2>A logical next step</h2>
-<p>Poolside was built for enterprise from day 1 given our ability to deploy on our customers’ side, and our focus on prioritizing governance requirements and data privacy needs. At Poolside we don’t use customer data to train our foundational models – and we can do so thanks to our approach to improve models via Reinforcement Learning From Code Execution Feedback, or RLCEF. It allows us to push past the limit of available code and reasoning data [[]](https://poolside.ai/blog/unveiling-our-partnership-with-aws#6969f1982507), generating synthetic training data at scale. This gives our customers the best of both worlds: sophisticated models in their developers’ hands, with the assurance that their most important asset – their data – stays private.</p>
-<p>Our partnership and tight integration with AWS delivers precisely this – it allows customers to run Poolside within their AWS Virtual Private Cloud and leverage AWS's enterprise-grade security infrastructure, to maintain control over their IP and deploy Poolside where their data lives.</p>
-<p>This, as they say, is a big deal. Poolside foundation models are designed to be fine-tuned with customers’ codebases and data, producing a proprietary and tailored software engineering oriented model. Deploying Poolside models where data is stored, within a company’s firewalls, on the world’s most secure cloud, and with no data shared back with us, is the manifestation of our core principles. We believe companies shouldn’t have to mortgage their future and compromise their security or governance standards to build their own intelligence layers.</p>
-<p>As we continue to work on offering increasingly more choice to customers, we are excited to be leveraging AWS Trainium chips to power inference for our malibu and point foundation models. Trainium enables optimal price performance for customers and enhanced availability. As of today, Poolside foundation models can now both be powered by Trainium or NVIDIA chips. [[]](https://poolside.ai/blog/unveiling-our-partnership-with-aws#0625bf4e9c1f)</p>
-<p>Despite the unparalleled experience that Poolside on AWS offers, we remain committed to flexibility in deployment. We continue to support air-gapped environments, on-prem deployments, and other cloud environments to meet diverse enterprise needs.</p>
-<h2>Accelerating our vision</h2>
-<p>Poolside exists to bring about <a href="https://poolside.ai/blog/announcing-our-500-million-fundraise-to-make-progress-towards-agi">  ubiquitous software intelligence to the world</a>. We believe everyone should have the ability to build and create software of all types and we intend to make this happen over the course of the next several years starting with software assistance and fullstack solutions for developers and enterprises around the world. This partnership dramatically accelerates this vision by making us accessible through the world's leading cloud platform. From our foundation models to fine-tuned enterprise solutions, everything is now available directly through AWS, backed by the infrastructure and support enterprises trust.</p>
-<h2>Getting started</h2>
-<p>Currently, we're focusing our efforts on highly complex environments. If you're interested in accessing Poolside through AWS, <a href="https://poolside.ai/form">  let's discuss</a> how we can bring the next generation of AI for software engineering to your engineers while maintaining the security and control your enterprise demands.</p>
-<p>Our partnership with AWS is a critical step to building the AI future we all deserve and we couldn't be more excited about what's coming!</p>]]></content:encoded>
-    </item>
-    <item>
       <title>The carrier and the beacon</title>
       <link>https://poolside.ai/blog/the-carrier-and-the-beacon</link>
       <guid isPermaLink="true">https://poolside.ai/blog/the-carrier-and-the-beacon?li=1</guid>
-      <pubDate>Mon, 25 Aug 2025 00:00:00 +0000</pubDate>
+      <pubDate>Thu, 14 Aug 2025 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/2840b7c6f444&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/2840b7c6f444&amp;lang=en">English</a></p>
 <h2>Running inference and evaluations inside the Model Factory</h2>
 <p><strong>TL;DR:</strong> We present the details of how we run inference and evaluations at Poolside. We first introduce our inference codebase (known as Atlas) and explain how Atlas's current design came to be. We then describe how Atlas is structured, before we move on and discuss how we implement inference across a wide range of hardware platforms. Then, we describe how we deploy and serve inference as part of the Model Factory. Finally, we conclude by discussing how we use Atlas in tandem with our evaluations platform to robustly judge our models during pre-training and beyond.</p>
@@ -913,7 +890,7 @@
       <title>Designing a world-class code execution environment</title>
       <link>https://poolside.ai/blog/designing-a-world-class-code-execution-environment</link>
       <guid isPermaLink="true">https://poolside.ai/blog/designing-a-world-class-code-execution-environment?li=1</guid>
-      <pubDate>Thu, 14 Aug 2025 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 12 Aug 2025 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/93d2e945ce04&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/93d2e945ce04&amp;lang=en">English</a></p>
 <p><strong>TL;DR: </strong>We present the details of Poolside's code execution environment. We first describe how we pull in repositories from the outside world into Saucer, our revision serving system. We then discuss our approach for automatically converting repositories into images, including our use of AI agents for this task. We also discuss how we efficiently represent multiple revisions by using layers, and how we serve code execution requests at scale.</p>
 <h2>Introduction</h2>
@@ -974,7 +951,7 @@
       <title>Titan, the Model Factory&apos;s furnace</title>
       <link>https://poolside.ai/blog/titan-the-model-factory-s-furnace</link>
       <guid isPermaLink="true">https://poolside.ai/blog/titan-the-model-factory-s-furnace?li=1</guid>
-      <pubDate>Tue, 12 Aug 2025 00:00:00 +0000</pubDate>
+      <pubDate>Thu, 07 Aug 2025 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/c00bd64fa37b&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/c00bd64fa37b&amp;lang=en">English</a></p>
 <p><strong>TL;DR:</strong> We present details of our distributed training codebase, known as Titan. Titan provides several close-to-the-hardware tricks, optimizations, and logging facilities for large scale foundation model training. We then discuss how we use Titan as part of the Model Factory to conduct architectural experimentation at scale, and we conclude with a discussion of how we reliably train large foundation models across our 10K GPU cluster.</p>
 <h2>Introduction</h2>
@@ -1036,7 +1013,7 @@
       <title>Gathering and processing raw materials for the Model Factory</title>
       <link>https://poolside.ai/blog/gathering-and-processing-raw-materials-for-the-model-factory</link>
       <guid isPermaLink="true">https://poolside.ai/blog/gathering-and-processing-raw-materials-for-the-model-factory?li=1</guid>
-      <pubDate>Thu, 07 Aug 2025 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 29 Jul 2025 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/e07c6a836f67&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/e07c6a836f67&amp;lang=en">English</a></p>
 <h2>A deep dive into the Model Factory's data pipelines</h2>
 <p><strong>TL;DR</strong>: Data is the lifeblood of foundation model training. In this post we’ll present a deep dive into our data processing pipelines and workflows, spanning our entire data workflow. In particular, we discuss the engineering behind every aspect of our data pipelines, including data ingest, synthetic data generation, filtering, deduplication, blending and streaming.</p>
@@ -1134,7 +1111,7 @@ void our_memcpy(void* dst, void* src, size_t nbytes) {
       <title>The hidden engineering behind foundation model building</title>
       <link>https://poolside.ai/blog/introducing-the-model-factory</link>
       <guid isPermaLink="true">https://poolside.ai/blog/introducing-the-model-factory?li=1</guid>
-      <pubDate>Tue, 29 Jul 2025 00:00:00 +0000</pubDate>
+      <pubDate>Thu, 17 Jul 2025 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/7d4fe7232916&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/7d4fe7232916&amp;lang=en">English</a></p>
 <h2>Introducing the Model Factory</h2>
 <p><strong>TL;DR</strong>: Traditional foundation model training approaches require substantial manual interaction, little signal for improvement, and slow iteration times. To resolve these issues, we built the Model Factory, Poolside’s internal systems framework for quickly training, scaling, and experimenting with novel foundation models. In this post, we share our methodology and reasoning for building the Model Factory.</p>
@@ -1196,51 +1173,39 @@ void our_memcpy(void* dst, void* src, size_t nbytes) {
 <p>We hope you enjoyed this tour of our Model Factory. Check out our next installment for a deep dive into our data pipelines, our workflows, and a discussion of how we process and refine massive datasets for use in LLM training.</p>]]></content:encoded>
     </item>
     <item>
-      <title>Our vision: Purpose</title>
-      <link>https://poolside.ai/vision/purpose</link>
-      <guid isPermaLink="true">https://poolside.ai/vision/purpose?li=1</guid>
-      <pubDate>Thu, 24 Jul 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/4b02b130ce51&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/4b02b130ce51&amp;lang=en">English</a></p>
-<p>2023-10-07</p>
-<h1>Poolside's journey to AGI</h1>
-<p>Jason Warner</p>
-<p>CEO &amp; Co-founder</p>
-<p>@ poolside</p>
-<p>Eiso Kant</p>
-<p>CTO &amp; Co-founder</p>
-<p>@ poolside</p>
-<p>We believe in a positive technological future, one of abundance for humanity, one where AI progress will help us drive improvements in science, health, housing, food, and education by making it better, more affordable and more accessible.</p>
-<p>To get there, we need to develop sufficiently advanced Artificial Intelligence, and today we’re still far from it. We believe that all of humanity’s greatest technological breakthroughs can be traced back to continuous iteration, with ideas building on top of each other and compounding. We believe that in our life-time neural networks will be capable of learning anything and everything at human skill level and beyond.</p>
-<p>We believe the fastest path to AGI is by mastering software development—long horizon multi-step, complex task software development. In building long horizon task software systems, you need to have an understanding and model of the world, and be capable of reasoning and planning, not to mention being able to weigh alternatives. Software development, in our opinion, represents a lot of what makes up human intelligence. It is also a capability that, as we continue to improve it, has a massive immediate positive impact on progress in our world. Mastering software generalizes to being able to think and reason and plan, all of which make up base intelligence. So while we are not software only, it is with this understanding and insight that unlocks all future AI capabilities.</p>
-<p>We want to work towards a future where artificial intelligence will integrate in our lives in such a way that most economically valuable work can be done by machines, giving people the freedom to choose how they spend their time.</p>
-<h2>Sequencing the journey forward</h2>
-<p>The journey towards this future is a long one and ambitious goals to nudge humanity towards more abundance can only be achieved if Poolside is around for the long-term. This is why we feel very strongly about the importance of sequencing towards this future.</p>
-<ul><li>### Step one Assist developers in building software by building the most capable AI for software development</li><li>### Step two Allow anyone to build software by making AI-led, human-assisted interactions the next abstraction for building software</li><li>### Step three Generalize these capabilities beyond software to all other fields</li></ul>
-<p>We believe that over time interactions with machines will go from human-led, AI-assisted to AI-led, human-assisted.</p>
-<p>Our first major milestone in step 1 is to significantly surpass the state of the art that is currently held by general purpose models. To do this we’re focused on training a large language model that is entirely oriented towards software development and allowing it to improve by completing millions of tasks in tens of thousands of real world software projects.</p>
-<p>We call this approach Reinforcement Learning from Code Execution Feedback and we’ll be sharing a lot more about it.</p>
-<p>Some of our strong beliefs, weakly held (empirical results will show us) are:</p>
-<ul><li>To push beyond current capabilities you need to train your own foundation model</li><li>You can't fine-tune your way to success — major capabilities 'emerge' from training a base model and are made accurate and useful during fine-tuning</li><li>Scale matters, more compute and data solve for a large subset of problems</li><li>Not all tokens are equal — there is a lot of value in truly obsessing over the quality of our data</li><li>Building our own training stack allows us to iterate faster</li><li>Synthetic data generation — while seemingly counterintuitive, works and works particularly well for code. Over time we suspect that all data that models are trained on will become synthetic</li><li>Yes, larger models are more likely to show the strongest capabilities, but once you have them you can distill them into smaller models that are useful in production</li><li>For LLMs to improve at software development, they need to have a real world environment in which they can improve through self-play</li></ul>
-<h2>Who we are and what drives us</h2>
-<p>We believe big missions are achieved by small groups of people who are deeply passionate and committed to the problem they’re tackling. They are resilient, low-ego, kind-hearted and bring lots of raw brain power to the table.</p>
-<p>The team that is formed at the beginning of a company is the biggest determinant of its success. Which is why we’re very proud of the team we’ve assembled and hope if you are reading this you’ll consider joining the mission.</p>
-<p>Work alongside some of</p>
-<p>the world's top talent</p>
-<p>, at the forefront of applied research and engineering at scale.</p>
-<p>→ View open roles</p>
-<p>→ View open roles</p>]]></content:encoded>
-    </item>
-    <item>
       <title>Announcements</title>
       <link>https://poolside.ai/blog#d-2025-07-17-9</link>
       <guid isPermaLink="true">https://poolside.ai/blog#d-2025-07-17-9?li=1</guid>
       <pubDate>Thu, 17 Jul 2025 00:00:00 +0000</pubDate>
     </item>
     <item>
+      <title>Unveiling Poolside&apos;s first-party partnership with AWS</title>
+      <link>https://poolside.ai/blog/unveiling-our-partnership-with-aws</link>
+      <guid isPermaLink="true">https://poolside.ai/blog/unveiling-our-partnership-with-aws?li=1</guid>
+      <pubDate>Wed, 04 Dec 2024 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/24c6a2386ac9&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/24c6a2386ac9&amp;lang=en">English</a></p>
+<p>Today, we’re thrilled to announce a transformative partnership with Amazon Web Services (AWS) that establishes Poolside as a first-party AWS offering. This strategic relationship means Poolside's product and models are now available to be contracted directly from AWS, marking a significant milestone in our trajectory.</p>
+<p>It all started almost a year ago — at a time when we were looking to secure 1,000 GPUs and find a partner with whom we could scale. Our relationship grew from our first training cluster earlier this year to now our 10,000 GPU cluster and, fast-forward, executing on a unique and ambitious go-to-market plan together with AWS that fundamentally accelerates our future.</p>
+<p>We couldn't be more excited about what this means for our customers and for us. We found in AWS, a team that like us deeply cares about customers and executes relentlessly.</p>
+<h2>In practice...</h2>
+<p>A first-party AWS experience offers enterprises access to our product and models just like if we were a native AWS service. This allows enterprises to start using Poolside without additional contracting, simply by accepting AWS standard T&amp;C’s, by burning down their existing AWS spend commitments, and by securing the same level of enterprise support, security, and governance they expect from any AWS services. Through EC2 availability and a seamless Amazon Bedrock integration, enterprises can start deployment straight away.</p>
+<h2>A logical next step</h2>
+<p>Poolside was built for enterprise from day 1 given our ability to deploy on our customers’ side, and our focus on prioritizing governance requirements and data privacy needs. At Poolside we don’t use customer data to train our foundational models – and we can do so thanks to our approach to improve models via Reinforcement Learning From Code Execution Feedback, or RLCEF. It allows us to push past the limit of available code and reasoning data [[]](https://poolside.ai/blog/unveiling-our-partnership-with-aws#6969f1982507), generating synthetic training data at scale. This gives our customers the best of both worlds: sophisticated models in their developers’ hands, with the assurance that their most important asset – their data – stays private.</p>
+<p>Our partnership and tight integration with AWS delivers precisely this – it allows customers to run Poolside within their AWS Virtual Private Cloud and leverage AWS's enterprise-grade security infrastructure, to maintain control over their IP and deploy Poolside where their data lives.</p>
+<p>This, as they say, is a big deal. Poolside foundation models are designed to be fine-tuned with customers’ codebases and data, producing a proprietary and tailored software engineering oriented model. Deploying Poolside models where data is stored, within a company’s firewalls, on the world’s most secure cloud, and with no data shared back with us, is the manifestation of our core principles. We believe companies shouldn’t have to mortgage their future and compromise their security or governance standards to build their own intelligence layers.</p>
+<p>As we continue to work on offering increasingly more choice to customers, we are excited to be leveraging AWS Trainium chips to power inference for our malibu and point foundation models. Trainium enables optimal price performance for customers and enhanced availability. As of today, Poolside foundation models can now both be powered by Trainium or NVIDIA chips. [[]](https://poolside.ai/blog/unveiling-our-partnership-with-aws#0625bf4e9c1f)</p>
+<p>Despite the unparalleled experience that Poolside on AWS offers, we remain committed to flexibility in deployment. We continue to support air-gapped environments, on-prem deployments, and other cloud environments to meet diverse enterprise needs.</p>
+<h2>Accelerating our vision</h2>
+<p>Poolside exists to bring about <a href="https://poolside.ai/blog/announcing-our-500-million-fundraise-to-make-progress-towards-agi">  ubiquitous software intelligence to the world</a>. We believe everyone should have the ability to build and create software of all types and we intend to make this happen over the course of the next several years starting with software assistance and fullstack solutions for developers and enterprises around the world. This partnership dramatically accelerates this vision by making us accessible through the world's leading cloud platform. From our foundation models to fine-tuned enterprise solutions, everything is now available directly through AWS, backed by the infrastructure and support enterprises trust.</p>
+<h2>Getting started</h2>
+<p>Currently, we're focusing our efforts on highly complex environments. If you're interested in accessing Poolside through AWS, <a href="https://poolside.ai/form">  let's discuss</a> how we can bring the next generation of AI for software engineering to your engineers while maintaining the security and control your enterprise demands.</p>
+<p>Our partnership with AWS is a critical step to building the AI future we all deserve and we couldn't be more excited about what's coming!</p>]]></content:encoded>
+    </item>
+    <item>
       <title>Announcing our $500 million fundraise to make progress towar…</title>
       <link>https://poolside.ai/blog/announcing-our-500-million-fundraise-to-make-progress-towards-agi</link>
       <guid isPermaLink="true">https://poolside.ai/blog/announcing-our-500-million-fundraise-to-make-progress-towards-agi?li=1</guid>
-      <pubDate>Wed, 04 Dec 2024 00:00:00 +0000</pubDate>
+      <pubDate>Wed, 02 Oct 2024 00:00:00 +0000</pubDate>
       <description>Full title: Announcing our $500 million fundraise to make progress towards AGI</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/7cd7647d4a53&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/7cd7647d4a53&amp;lang=en">English</a></p>
 <h2>The next twenty years in history...</h2>
@@ -1271,6 +1236,41 @@ void our_memcpy(void* dst, void* src, size_t nbytes) {
 <p>The ability to see a problem, and build technology to solve it, is a super power that we want to bring to everyone. The mission is big. The approach is hard. It’ll be expensive. <strong>And it’ll be so worth it.</strong></p>
 <p>Stay tuned here for more on our progress towards AGI, news about our products and behind the scenes stories of a deeply passionate team working from across the world on one of the world's hardest challenges.</p>
 <p>If the above speaks to you, and you want to show up every day to work with kind hearted, low-ego, hard working, intellectually curious people, who want to do the best work of their life, reach out to us.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Our vision: Purpose</title>
+      <link>https://poolside.ai/vision/purpose</link>
+      <guid isPermaLink="true">https://poolside.ai/vision/purpose?li=1</guid>
+      <pubDate>Sat, 07 Oct 2023 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/4b02b130ce51&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/4b02b130ce51&amp;lang=en">English</a></p>
+<p>2023-10-07</p>
+<h1>Poolside's journey to AGI</h1>
+<p>Jason Warner</p>
+<p>CEO &amp; Co-founder</p>
+<p>@ poolside</p>
+<p>Eiso Kant</p>
+<p>CTO &amp; Co-founder</p>
+<p>@ poolside</p>
+<p>We believe in a positive technological future, one of abundance for humanity, one where AI progress will help us drive improvements in science, health, housing, food, and education by making it better, more affordable and more accessible.</p>
+<p>To get there, we need to develop sufficiently advanced Artificial Intelligence, and today we’re still far from it. We believe that all of humanity’s greatest technological breakthroughs can be traced back to continuous iteration, with ideas building on top of each other and compounding. We believe that in our life-time neural networks will be capable of learning anything and everything at human skill level and beyond.</p>
+<p>We believe the fastest path to AGI is by mastering software development—long horizon multi-step, complex task software development. In building long horizon task software systems, you need to have an understanding and model of the world, and be capable of reasoning and planning, not to mention being able to weigh alternatives. Software development, in our opinion, represents a lot of what makes up human intelligence. It is also a capability that, as we continue to improve it, has a massive immediate positive impact on progress in our world. Mastering software generalizes to being able to think and reason and plan, all of which make up base intelligence. So while we are not software only, it is with this understanding and insight that unlocks all future AI capabilities.</p>
+<p>We want to work towards a future where artificial intelligence will integrate in our lives in such a way that most economically valuable work can be done by machines, giving people the freedom to choose how they spend their time.</p>
+<h2>Sequencing the journey forward</h2>
+<p>The journey towards this future is a long one and ambitious goals to nudge humanity towards more abundance can only be achieved if Poolside is around for the long-term. This is why we feel very strongly about the importance of sequencing towards this future.</p>
+<ul><li>### Step one Assist developers in building software by building the most capable AI for software development</li><li>### Step two Allow anyone to build software by making AI-led, human-assisted interactions the next abstraction for building software</li><li>### Step three Generalize these capabilities beyond software to all other fields</li></ul>
+<p>We believe that over time interactions with machines will go from human-led, AI-assisted to AI-led, human-assisted.</p>
+<p>Our first major milestone in step 1 is to significantly surpass the state of the art that is currently held by general purpose models. To do this we’re focused on training a large language model that is entirely oriented towards software development and allowing it to improve by completing millions of tasks in tens of thousands of real world software projects.</p>
+<p>We call this approach Reinforcement Learning from Code Execution Feedback and we’ll be sharing a lot more about it.</p>
+<p>Some of our strong beliefs, weakly held (empirical results will show us) are:</p>
+<ul><li>To push beyond current capabilities you need to train your own foundation model</li><li>You can't fine-tune your way to success — major capabilities 'emerge' from training a base model and are made accurate and useful during fine-tuning</li><li>Scale matters, more compute and data solve for a large subset of problems</li><li>Not all tokens are equal — there is a lot of value in truly obsessing over the quality of our data</li><li>Building our own training stack allows us to iterate faster</li><li>Synthetic data generation — while seemingly counterintuitive, works and works particularly well for code. Over time we suspect that all data that models are trained on will become synthetic</li><li>Yes, larger models are more likely to show the strongest capabilities, but once you have them you can distill them into smaller models that are useful in production</li><li>For LLMs to improve at software development, they need to have a real world environment in which they can improve through self-play</li></ul>
+<h2>Who we are and what drives us</h2>
+<p>We believe big missions are achieved by small groups of people who are deeply passionate and committed to the problem they’re tackling. They are resilient, low-ego, kind-hearted and bring lots of raw brain power to the table.</p>
+<p>The team that is formed at the beginning of a company is the biggest determinant of its success. Which is why we’re very proud of the team we’ve assembled and hope if you are reading this you’ll consider joining the mission.</p>
+<p>Work alongside some of</p>
+<p>the world's top talent</p>
+<p>, at the forefront of applied research and engineering at scale.</p>
+<p>→ View open roles</p>
+<p>→ View open roles</p>]]></content:encoded>
     </item>
   </channel>
 </rss>

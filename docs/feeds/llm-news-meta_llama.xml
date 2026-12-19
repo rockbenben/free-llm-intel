@@ -1107,6 +1107,36 @@
 <p>我们承诺在资金之外继续支持这些获奖者——通过导师辅导、社区建设和传播他们的故事——因为他们的工作证明了可穿戴 AI 技术在现实世界中的积极价值。</p>]]></content:encoded>
     </item>
     <item>
+      <title>重塑独立生活：Meta 的 AI 模型如何帮助匹兹堡大学变革辅助机器人</title>
+      <link>https://ai.meta.com/blog/assistive-robotics-university-of-pittsburgh-sam-dino/</link>
+      <guid isPermaLink="true">https://ai.meta.com/blog/assistive-robotics-university-of-pittsburgh-sam-dino/</guid>
+      <pubDate>Mon, 27 Jul 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Reimagining Independence: How Meta’s AI Models Are Helping the University of Pittsburgh Transform Assistive Robotics</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=meta_llama/6d5a403735e0&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=meta_llama/6d5a403735e0&amp;lang=en">English</a></p>
+<p>在匹兹堡的心脏地带，一场静悄悄的变革正在进行——它有望重新定义&quot;独立&quot;对于残障人士的意义。这场运动的中心是<a href="https://www.herl.pitt.edu/">人类工程研究实验室（HERL）</a>——匹兹堡大学的一家先驱机构。该实验室目前正牵头一项获得<a href="https://arpa-h.gov/">美国卫生高级研究计划局（ARPA-H）</a>最高 4 150 万美元资助的计划。ARPA-H 是旨在支持变革性生物医学与健康突破的美国研究资助机构。在 ARPA-H 的支持下，HERL 团队与创新辅助技术先驱 <a href="https://assistivetech.dev/">ATDev</a>正在打造&quot;为残障人士提供独立性的机器人辅助移动与操作平台&quot;（RAMMP），将前沿机器人技术、人工智能与以用户为中心的设计融为一体。</p>
+<p>对于美国约 <a href="https://www.volpe.dot.gov/news/us-dot-volpe-center-human-factors-study-informs-rule-air-travelers-disabilities">550 万轮椅使用者</a>而言，行动能力的保持关乎个人机会和日常生活的参与。当辅助技术无法反映真实世界的复杂性时，它就可能侵蚀使用者的信心、独立性和人身安全。数据令人警醒：美国急诊科每年治疗的轮椅相关伤害超过 <a href="https://www.pittwire.pitt.edu/features-articles/2025/11/04/advanced-research-projects-agency-health-rammp-herl">10 万例</a>，多由绊倒和跌落所致。因此，对更智能、更安全、更适应性强的技术的需求迫在眉睫。</p>
+<h2>RAMMP：辅助移动的新时代</h2>
+<p>这项由 ARPA-H 支持的机器人辅助移动与操作平台（<a href="https://arpa-h.gov/explore-funding/awards/2771">RAMMP</a>）项目，旨在通过整合先进机器人技术、新型操作系统和数字孪生技术——为安全可靠、可扩展的测试与开发构建虚拟仿真环境——来弥补当前机器人移动平台设计的不足。RAMMP 的方案还融合了人工智能，使用了 Meta 多款开源 AI 视觉模型，包括 <a href="https://ai.meta.com/research/dinov3/">DINO</a> 和 <a href="https://ai.meta.com/research/sam3/">Segment Anything Model（SAM）</a>。</p>
+<p>DINO 和 SAM 已经助力了从医学影像到野生动物保护等各类项目。DINO 是一款自监督视觉 Transformer，擅长从无标签数据中学习视觉表征，非常适合标注数据稀缺的环境。SAM 则以&quot;分割一切&quot;为设计目标，只需极少的提示就能识别并勾画出图像或视频中的任意物体。Segment Anything 的多面性与精准度，使其在精确物体识别至关重要的领域成为基础工具。</p>
+<h2>为真实世界而工程：在边缘设备上运行 DINOv3 和 SAM</h2>
+<p>对于依赖辅助设备的人来说，每一秒都至关重要。日常环境的不可预测性——突然冲出到人行道上的孩子、眼前骤然出现的马路缘、一串掉落的钥匙——都要求即时反应。在设备本地直接处理相机图像和传感器数据（即边缘计算），能让机器人移动平台成为反应敏捷的工具。而这些工具必须在人们生活的各种动态环境中保持稳健与一致。</p>
+<p>与此同时，在算力有限、电池供电的硬件上部署 DINOv3 和 SAM 这样的强大 AI 模型，是严峻的工程挑战。真实部署必须考虑电池续航、散热、不稳定的网络连接，以及严格的尺寸与重量限制等现实因素。</p>
+<p>然而，如果终端用户无法用这些新型机器人系统完成日常生活活动，那么克服上述约束对他们就毫无意义。这些更新的方法让用户以更自然的方式与机器人交互，以其眼前的环境作为上下文，使工程师和用户都免于设计和使用复杂、耗时的界面。将自然语言与图像数据结合来查询用户与机器人所处的环境、下达更直接的指令，能显著降低认知负荷和上下文切换次数——哪怕只是&quot;从桌上拿起一个杯子&quot;这样简单的动作。</p>
+<p>RAMMP 团队已把这一能力整合进其首个原型机：基于 DINO 构建的工具可查询机器人的图像传感器，检测自动门按钮、杯子，以及用于导航辅助的路缘/地面。随着该功能就绪进入真实世界测试，工程师们正聚焦语音与触控输入，让用户选择并与环境中的特定物体交互。除了确保模型输出准确性与时间一致性这一既有挑战，还新增了确保跨用户提示与输入的稳健性和可预测性的挑战。</p>
+<p>DINOv3 充当设备的紧凑、高效&quot;视觉大脑&quot;——一个通用底座，其上可叠加面向目标检测或运动追踪等动作的任务专用轻量模块，从而实现视觉数据的复用并节省电量。</p>
+<p>在机器人系统开发中同时应用这两个模型时，工程师会为边缘设备优化模型：缩减内存占用、在适当时机采用更低精度，并以适配真实条件的格式部署，从而确保用户获得可靠的实时运行。通过以实用分辨率运行并高效批处理，两个模型即使装进机器人移动平台和机械臂所用的紧凑电池硬件，也能保持快速可靠——有时会为移动中的用户所需的速度与稳定性，牺牲一点边界精度或特征细节。这种精度与实用性之间的平衡，正是本项目的核心理念。</p>
+<p>“对于辅助机器人，性能不只看基准测试的准确率，更看系统能否在日常生活的不确定性中可靠运行，”RAMMP 项目首席参谋 Sivashankar Sivakanthan 表示，“在设备端运行 DINOv3 和 SAM 这类模型，才能实现用户可以信任的实时感知——无需依赖网络，也不牺牲安全。”</p>
+<p>RAMMP 的感知系统构建在 RF-DETR 之上——这是一个用 DINOv2 嵌入微调过的轻量检测模型。训练数据由 SAM 自动标注，使团队能够快速生成覆盖辅助设备在真实世界所遇到的各种角度、高度、背景和光照情况的高质量标注。数据增强与多视角策略进一步保证了跨视角的一致性。最终成果是一个聪明、自适应，并能提供更安全、更自信移动体验的系统。</p>
+<p>通过将 SAM 的标注能力与 DINOv2 丰富的视觉表征结合并融入微调后的 RF-DETR 模型，RAMMP 实现了实时的 360 度环境感知和自适应物体检测。</p>
+<h2>面向未来的协作愿景</h2>
+<p>HERL 与 ATDev 作为 RAMMP 联盟中的关键伙伴携手合作，各为项目带来独特优势。HERL 以其在生物医学工程和以用户为中心研究方面的深厚专长牵头此次计划，为下一代辅助移动树立愿景。ATDev 则带来扎实的工程视角，把 HERL 的转化研究成果落地到真实设备中。HERL 与 ATDev 的合作示范了学术引领与技术创新如何结合，打造出既具突破性又深切贴合用户真实生活体验的移动解决方案。</p>
+<p>除整合前沿人工智能外，HERL 的方法还高度强调协作：在整个设计过程中吸纳轮椅使用者、临床医生和倡导团体的参与。这种参与式行动方法论确保技术回应的是真实世界的需求，而非假设中的需求。RAMMP 背后的国家联盟包括 Kinova Robotics、LUCI Mobility、ATDev 等伙伴，以及卡内基梅隆大学、康奈尔大学、东北大学和普渡大学的学术带头人。</p>
+<p>“通过 RAMMP，ARPA-H 致力于创造一个未来：行动受限的美国人能够借助先进机器人更轻松地独立生活、追求工作、享受休闲，”ARPA-H 项目经理 <a href="https://arpa-h.gov/about/people/mansoor-khan">Mansoor Khan</a> 表示，“Meta 的视觉模型是让机器人平台能够'看见'的关键技术。这些模型帮助机器人理解场景、在世界中导航、拾取正确的物体——显著减轻用户的认知负担，提升独立性。”</p>
+<p>除了增强个人行动能力，RAMMP 还旨在催化匹兹堡及整个宾夕法尼亚州新的就业与制造业机会，培育先进移动解决方案与本土生产。这一愿景将技术进步与经济、社会进步编织在一起。</p>
+<p>“RAMMP 团队通过 ARPA-H 所构建的，让我们得以一瞥：当我们不再安于现状时，美国健康创新是什么模样，”ARPA-H 主任 <a href="https://arpa-h.gov/about/people/alicia-jackson">Alicia Jackson 博士</a> 表示，“数百万行动受限的美国人值得拥有主动走向他们的技术，而不是要求他们去适应的技术。与 Meta 这样的世界级创新者合作，把前沿 AI 带入辅助机器人，正是我们让这一切以超出所有人想象的速度成为现实的方式。”</p>
+<p>展望未来，RAMMP 团队将继续推进下一代感知模型（包括 SAM 3.1 和 DINOv3）的整合，以进一步提升实时环境理解与交互能力。后续工作将聚焦于增强时间一致性、多样真实条件下的稳健性，以及与决策和控制系统更紧密的整合。通过结合这些进展，RAMMP 致力于迈向这样的辅助系统：不仅能准确感知环境，还能随时间适应每位用户独特的需求、行为与情境。下一代辅助机器人不仅将移动一个个的人——它将推动整个社会更接近这样一个世界：无论能力如何，每个人都能充分、独立地参与其中。</p>]]></content:encoded>
+    </item>
+    <item>
       <title>Meta AI 不止会思考，更会行动</title>
       <link>https://about.fb.com/news/2026/07/meta-ai-muse-spark-doesnt-just-think-it-acts/</link>
       <guid isPermaLink="true">https://about.fb.com/news/2026/07/meta-ai-muse-spark-doesnt-just-think-it-acts/</guid>
@@ -1154,6 +1184,145 @@
 <p>Facebook Verified 徽章意味着该个人资料属于一个真实的人——一个完成了自拍验证并符合我们信任与安全标准的人。在你回应一条商品列表、接受一次约会邀请或参与一场对话之前，它是一个快速、醒目的信号：另一端是一个真实的人。</p>
 <p>Facebook Verified 徽章并不意味着 Facebook 对该用户表示背书，也不保证其绝对可信。所有用户仍然受 Meta 各项政策的约束，例如<a href="https://l.facebook.com/l.php?u=https%3A%2F%2Ftransparency.meta.com%2Fpolicies%2Fcommunity-standards%2F%3Fsource%3Dhttps%253A%252F%252Fwww.facebook.com%252Fcommunitystandards%252F&amp;h=AUDBpa-riGhEl4Z8SFVoHo-Dv2vFfeFLVXSBRyKPzKO_9dIihBj1hotYpgVsEQWF08DtH4I17Kt-2HimPTvOy5TsqDIF3pguSYWO8LCHXuYUZfbC9lJzAuqS7smbIeMt3X7HBv1iTGSB_w">社区准则</a>和<a href="https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.facebook.com%2Fpolicies_center%2Fcommerce%2F&amp;h=AUAp1UoEFFPeoXIJkL9VLuMciH-vFU-HoyiNguaQGIa1u_keVqLwDHo1BmZNKddiMVmj9hkaM_QKG-CHRvC8NIvMVGZeq1edHriPsmlgiVrsLmvGQPFrHkbclSaXjXjp6GyQS4zY4ZsWLw">商务政策</a>。</p>
 <p>随着 AI 让人们在 Facebook 上能做的事情越来越多，一个能够区分真实用户的清晰信号变得至关重要。这正是 Facebook Verified 的意义所在：让 Facebook 上那些重要的时刻扎根于真实的人。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Meta 的 AI 模型如何为 Genesis Mission 首批项目提供动力</title>
+      <link>https://ai.meta.com/blog/genesis-mission-lawrence-berkeley-national-laboratory-segment-anything-dino/</link>
+      <guid isPermaLink="true">https://ai.meta.com/blog/genesis-mission-lawrence-berkeley-national-laboratory-segment-anything-dino/</guid>
+      <pubDate>Tue, 21 Jul 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：How Meta’s AI Models Are Powering the First Wave of Genesis Mission Projects</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=meta_llama/d2ad2e50084b&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=meta_llama/d2ad2e50084b&amp;lang=en">English</a></p>
+<p><a href="https://www.lbl.gov/">劳伦斯·伯克利国家实验室</a>——<a href="https://www.energy.gov/">美国能源部</a>旗下顶级研究实验室之一，以物理学、化学和材料科学领域屡获诺贝尔奖的成果闻名——运营着这个星球上一些最先进的科学设施。其中之一是<a href="https://als.lbl.gov/">先进光源（Advanced Light Source，ALS）</a>，一座足球场大小的设施，能产生极亮的 X 射线光束，让研究者可以从原子、分子尺度一路观测到植物。ALS 的仪器被称为光束线（beamlines），会产生海量数据——而随着近期设施升级大幅提高其分辨率与速度，数据量已爆炸式增长到科学家难以消化的程度。</p>
+<p>数字令人震撼：能源部的光源与中子源设施如今每年产生数十 PB 数据——即数百万 GB，大致相当于连续流媒体播放 200 万小时的高清视频。这种积压并非一直存在。升级后的探测器从每 6 秒拍摄一张图像跃升到每秒 10 万张，意味着这些设施产生的数据比十年前高出数个数量级，传统的人工分析根本无法跟上。</p>
+<p>问题不仅在于体量：领域专家稀缺且不堪重负；而现代原位实验（in-situ experiments）——科学家在化学反应或材料失效等动态过程发生的同时进行观察——要求实时解读，这是任何人工团队都无法做到的。</p>
+<p>分析难题很大程度上归结为一项任务：分割（segmentation）——在图像中识别不同结构并为其勾画精确边界的过程。在计算机视觉中，分割支撑着从区分肿瘤与健康组织的医学影像扫描，到把行人与路面区分开的自动驾驶汽车等一切应用。在科研中，分割能把一张原始的 X 射线图像从一片灰度像素墙变成标注了有意义结构的地图——细胞壁、矿物颗粒、半导体层——供研究者量化并跨实验比较。</p>
+<h2>SYNAPS-I 与 Genesis Mission</h2>
+<p>2025 年底，白宫启动了 <a href="https://www.energy.gov/undersecretaryforscience/genesis-mission/genesis-mission">Genesis Mission</a>——一项由能源部牵头、利用先进人工智能加速科学发现与技术领先的全国性宏大倡议。SYNAPS-I（协同中子与光子科学——智能，SYnergistic Neutron And Photon Science – Intelligence）是其旗舰项目之一：一个由伯克利实验室牵头，携手<a href="https://www.anl.gov/">阿贡</a>、<a href="https://www.bnl.gov/world/">布鲁克海文</a>、<a href="https://www.ornl.gov/">橡树岭</a>和 <a href="https://www6.slac.stanford.edu/">SLAC</a>国家实验室的多实验室计划，目标是将 X 射线与中子科学的数据分析从长达数月的瓶颈转变为实时发现引擎，科学成像是其主要目标之一。没有哪个瓶颈比图像分割更尖锐：从实验数据中提取有意义的结构，每个数据集可能要消耗专家数周的心力。</p>
+<p>SYNAPS-I 分割管线的核心，是 Meta 发布的两个开源基础模型：<a href="https://ai.meta.com/research/sam3/">Segment Anything Model 3</a>（SAM 3）和 <a href="https://ai.meta.com/research/dinov3/">DINOv3</a>。</p>
+<h2>SAM 和 DINO 如何变革科学成像</h2>
+<p>DINOv3 是一款自监督视觉模型，意味着它无需人工先行标注就能从原始图像中学习视觉模式。它擅长理解图像中不同结构代表什么、位于何处。SAM 将这种理解再推进一步：为图像中的每个物体勾画精确边界——就像科学家仔细手工描画结构一样，但耗时以秒计，而非数小时。</p>
+<p>两个模型共同构成一条互补的管线：SAM 提供精确到像素的边界，DINO 则提供全局上下文以识别每个结构及其在样品中的位置。SYNAPS-I 团队用能源部光束线采集的科学成像数据对两个模型进行微调，并将其部署到 <a href="https://www.nersc.gov/">NERSC</a> 等国家级超算设施的 300 块 A100 GPU 上——这些高性能计算芯片支撑着当今最先进的 AI 系统。成果是：一个完整重建、带语义标注的三维体数据被送回亲自站在光束线仪器前的科学家手中，在实验仍在运行时即可进行解读。总周转时间：约 15 分钟。</p>
+<h2>真实世界影响：理解葡萄藤的抗旱韧性</h2>
+<p>SYNAPS-I 团队用一个迫切的农业挑战验证了这条管线——在细胞层面理解葡萄藤如何应对干旱。利用在先进光源采集的显微 CT 扫描，管线重建出葡萄茎的三维体数据，并自动识别木质部导管——植物体内负责输水的微观管道。通过追踪这些导管随干旱加剧发生的变化，研究者获得的洞见可以为培育抗旱作物提供依据，为面向未来的农业韧性提供解决方案。</p>
+<p>葡萄藤茎的显微 CT 扫描，由 SYNAPS-I 完成分割。青色：含水的木质部导管；深紫色：已干枯。</p>
+<p>过去每个时间步需要一个月专家标注的工作，如今只需 15 分钟，让科学家能以数据采集本身的速度研究动态生物过程。</p>
+<h2>为什么开源很重要</h2>
+<p>国家实验室会把未发表的研究数据和 AI 模型保留在政府基础设施上，而不是外部云服务。工作进行期间必须在安全平台上管理。Meta 的开源方式使这成为可能。SYNAPS-I 团队可以在自己的安全计算环境中下载、微调和部署 SAM 与 DINO，将在自然图像上训练的原始模型适配到其从未被设计用于的科学领域。</p>
+<p>SYNAPS-I 拥有横跨五个国家实验室的 60 名研究者，正在建设这样一个未来：用户设施作为智能发现平台运行——AI 不只是更快地处理数据，还帮助科学生成假设、推荐下一步实验、并跨设施传递知识，使一条光束线上的突破惠及所有光束线上的研究者。随着 Genesis 从种子项目扩展到完整计划，这一开源根基有望在一个不断扩大的国家优先事项清单上加速发现。</p>
+<p>在最近的 Trillion Parameter Consortium（万亿参数联盟）活动上，能源部副部长 Dario Gil 谈到了这项工作的前景。</p>
+<p>“SYNAPS-I 将 AI、先进计算与实验系统无缝结合，在数据产生的同时进行分析并实时指导实验，用自适应的自动化决策取代缓慢的人工步骤，”他说，“这把发现时间从数天压缩到瞬间，建立起一种持续、自我改进的科学研究模式，这对释放 Genesis Mission 的全部潜力至关重要。”</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>推出 Muse Spark 1.1</title>
+      <link>https://ai.meta.com/blog/introducing-muse-spark-meta-model-api/</link>
+      <guid isPermaLink="true">https://ai.meta.com/blog/introducing-muse-spark-meta-model-api/</guid>
+      <pubDate>Thu, 09 Jul 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Introducing Muse Spark 1.1</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=meta_llama/f8a956094e52&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=meta_llama/f8a956094e52&amp;lang=en">English</a></p>
+<p>今天，我们很高兴推出 Muse Spark 1.1——Meta Superintelligence Labs 的最新模型，也是 Muse Spark 的一次重要升级。Muse Spark 1.1 是一个面向 agentic 任务构建的多模态推理模型，在工具与计算机使用、编程和多模态理解上均有大幅提升。</p>
+<p>凭借这些改进，Muse Spark 1.1 推进了性能-效率前沿。与本周发布的 <a href="https://ai.meta.com/blog/introducing-muse-image-muse-video-msl/">Muse Image</a> 一起，这次发布让我们更接近个人超级智能（personal superintelligence）的愿景：帮助你追求目标、创作你想象中的东西、深化你的人际关系，并在你最珍视的事情上采取行动。</p>
+<p>伴随本次发布，我们同步上线了全新 <a href="https://developer.meta.com/ai/resources/blog/build-with-muse-spark">Meta Model API</a> 的公开预览，开发者可通过它访问 Muse Spark 1.1。该模型现已在 Meta AI 应用和 <a href="https://meta.ai/">meta.ai</a> 上以&quot;Thinking&quot;（思考）模式提供。</p>
+<h2>评测</h2>
+<p>关于评测的更多细节，<a href="https://ai.meta.com/static-resource/muse-spark-1-1-evaluation-report">请见我们的报告</a><a href="https://ai.meta.com/static-resource/muse-spark-1-1-eval-methodology">。</a></p>
+<h2>Agent</h2>
+<p>Muse Spark 1.1 在个人 agentic 任务上表现出色——这类任务需要在多种外部应用与服务之间进行规划和调度。它能零样本泛化到新的原生工具、MCP 服务器和自定义技能。</p>
+<p>它处理复杂项目的速度显著快于 Muse Spark，因为训练目标就是编排多 agent 系统以优化端到端延迟。作为主 agent，它可以收集上下文、制定计划，并把执行分派给并行的子 agent。作为子 agent，它恪守职责、理解可用工具，并知道何时向主 agent 升级汇报。</p>
+<p>Muse Spark 1.1 能主动管理其 100 万 token 的上下文窗口。它记得已执行的动作，能检索很久之前工作中的信息，并以保留后续工作关键步骤的方式进行上下文压缩。</p>
+<h2>计算机使用</h2>
+<p>Muse Spark 1.1 擅长横跨多个应用、信息实时变化的 computer-use 工作流。它能在长时间会话中保持上下文、适应不断变化的需求，并以最少的人工干预导航陌生的界面。</p>
+<p>Muse Spark 1.1 不再逐次点击地推理每一个桌面步骤，而是理解何时该自动化、何时该直接操作界面。我们训练模型在自动化更快时编写脚本、在直接交互更简单时点击、并在每一步生成成批的动作。</p>
+<p>Agentic 晚宴筹备：在真实应用中，会出现改变任务的新上下文。Muse Spark 1.1 在下晚餐订单时察觉到这些变化，无需用户介入即做出必要更新。</p>
+<h2>编程</h2>
+<p>Muse Spark 1.1 在涉及大型复杂代码库的真实任务上，编程性能大幅提升。它能诊断并修复复杂 bug、在企业级系统中实现新功能、执行大规模代码迁移。在创建 Web 应用、端到端问答等用例中，Muse Spark 1.1 相比我们的首个模型显示出巨大进步。</p>
+<p>我们训练模型顺畅适配多样化的 harness，并可靠处理复杂的多轮动态。Muse Spark 1.1 在主流 agentic 编程环境中表现良好，支持规划模式、目标条件化、子 agent 委派、上下文压缩等常用功能。</p>
+<p>OpenCode 中的调试演示：Muse Spark 1.1 构建一个聊天 Web 应用，自动截图识别用户可见的故障，把问题追溯到相关代码并实施修复，然后验证变更。模型无缝结合了编程、多模态理解与工具调用。</p>
+<p>在 Meta 内部，开发者和研究员每天都在用 Muse Spark 1.1 更快地构建、更聪明地工作。在我们的主要内部编程评测 Meta Internal Coding Bench 上，Muse Spark 1.1 相比 Muse Spark 显著进步，可与领先的同类产品竞争。</p>
+<p>研究员们现在也在其工作流中借助 Muse Spark 1.1 来自动化模型开发与评测任务。</p>
+<p>OpenCode 中的 DeepSWE 评测：Muse Spark 1.1 在不同推理强度下对 DeepSWE 任务子集进行自评，并基于结果生成分析仪表盘。</p>
+<h2>多模态</h2>
+<p>除编程与 agentic 能力外，Muse Spark 1.1 在感知、多模态推理和工具使用方面同样出色。它能与现实环境交互并产出有依据的输出，强项包括视觉到代码（visual-to-code）的成果生成、超详尽的图像与视频描述，以及面向多模态用例的 agentic 工作流执行。</p>
+<p>当感知与行动需要同步发生时，Muse Spark 1.1 的多模态能力尤为宝贵。模型能检视视觉与音频信息、在长工作流中保留细节，并在代表用户操作计算机时运用这些细节。</p>
+<p>Facebook Marketplace agent：利用智能手机拍摄的视频，Muse Spark 1.1 提取有用的照片并对产品进行推理，操作用户的浏览器，代用户在 Facebook Marketplace 上发布商品列表。</p>
+<h2>安全</h2>
+<p>在部署之前，我们依照<a href="https://ai.meta.com/static-resource/Meta_Advanced-AI-Scaling-Framework-v2">高级 AI 扩展框架（Advanced AI Scaling Framework）</a>进行了全面的安全评估。该框架为我们最先进的模型定义了评估、威胁模型与部署门槛。</p>
+<p>在所有前沿风险类别——化学与生物、网络安全、失控（Loss of Control）——中，我们的评估显示 Muse Spark 1.1 均在安全裕度内运行。Muse Spark 1.1 对直接越狱攻击以及来自不可信数据、提示注入、开发者提示攻击的间接攻击表现出强抵抗力。因此，它展现出更好的对抗鲁棒性、更低的幻觉率和更少的谄媚（sycophancy）倾向。</p>
+<p>关于 1.1 的完整安全态势记录在我们的 <a href="https://ai.meta.com/static-resource/muse-spark-1-1-evaluation-report">Muse Spark 1.1 评测报告</a>中。</p>
+<h2>可用性</h2>
+<p>开发者首次可以通过新的 Meta Model API（现已公开预览）开始基于 Muse Spark 1.1 构建。Muse Spark 1.1 的早期合作伙伴称赞该模型是一个完整的 agentic 底座：把长上下文处理与强大的编程、推理能力结合于一身，足以承接大规模的 agentic 工作负载。</p>
+<p>“Muse Spark 最令人印象深刻之处在于一个模型里装了这么多东西：百万 token 的海量上下文、完整的多模态支持（图像、视频、PDF）、内置带引用的搜索、强大的推理、顶级的编程能力（尤其是前端和设计）、结构化输出和并行工具调用——全部装在一个简洁的 OpenAI 兼容包里。一个完整的 agentic 底座。”</p>
+<p>— Amjad Masad，Replit CEO</p>
+<p>“Meta 显然在为严肃的 agentic 编程而构建——在让真实编程工作负载得以大规模运行的价位上提供强大的工具使用能力。这种组合很罕见，也正是我们希望 Cline 的开发者尽早用上它的原因。”</p>
+<p>— Saoud Rizwan，Cline CEO</p>
+<p>“在用 Box 的企业工作评测集测试时，Muse Spark 展现出与当今领先前沿模型相当的企业级能力。这样的智能水平，加上它在专业服务、公共部门、工业运营等行业中结构化、流程化工作流上的强项，使它成为各类组织颇具说服力的选择。”</p>
+<p><strong>— Yashodha Bhavnani，Box AI 产品副总裁</strong></p>
+<p>&quot;Muse Spark 1.1 是一款运行 agent 的出色模型——快速、强大，配合 OpenClaw 用起来非常畅快。&quot;</p>
+<p>— Dave Morin，OpenClaw Foundation</p>
+<p>我们很高兴发布 Muse Spark 1.1，这是我们研究实力的证明。还有更多模型正在训练中，我们期待与大家分享。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>推出 Muse Image 与 Muse Video</title>
+      <link>https://ai.meta.com/blog/introducing-muse-image-muse-video-msl/</link>
+      <guid isPermaLink="true">https://ai.meta.com/blog/introducing-muse-image-muse-video-msl/</guid>
+      <pubDate>Tue, 07 Jul 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Introducing Muse Image and Muse Video</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=meta_llama/57a59d53b521&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=meta_llama/57a59d53b521&amp;lang=en">English</a></p>
+<p>我们很高兴发布 Muse Image 并预览 Muse Video——由 Meta Superintelligence Labs 开发的首批媒体生成模型。</p>
+<p>Muse Image 是我们迄今最先进的图像生成模型：忠实遵循指令、精准编辑、并可从多个参考图进行合成。它还将 agentic 工具调用能力带入媒体生成，并与 Muse Spark 集成。Muse Video 基于同样的预训练底座，带来卓越的画面保真度并原生支持音频。</p>
+<p>Muse Image 今天起在 Meta AI 应用和 <a href="https://meta.ai/">meta.ai</a> 上开放，并在美国的 Instagram Stories 及部分国家的 WhatsApp 上线，即将登陆 Facebook。Muse Video 即将面向创作者和 Meta AI 推出。</p>
+<h2>Muse Image：Agentic 图像生成</h2>
+<p>Muse Image 不是直接把提示词映射为图像，而是以 agent 的方式运作：它会调用搜索和编程工具来提升准确性、对自己的生成结果进行自我精炼，并通过扩展测试时算力（test-time compute）持续改进。Muse Image 还与 Muse Spark 集成，让两个模型共享工具、共同规划，实现强大的 agentic 媒体生成。</p>
+<h3>工具使用</h3>
+<p>我们为 Muse Image 提供了可增强的 agentic 能力的工具。</p>
+<p><strong>编程。</strong> 在强化学习过程中，Muse Image 学会了编写并执行代码，生成准确的图表和二维码，并以渲染出的图形为条件来提升生成图像的准确性。Muse Spark 与 Muse Image 还集成了代码与媒体生成的组合能力，用来制作动态 GIF、内嵌图像的网页以及交互式视觉游戏。</p>
+<p><strong>搜索。</strong> Muse Image 学会了搜索网络，把生成的图像锚定在事实性与实时信息以及视觉参考之上。启用搜索后，知识密集型提示（尤其是涉及时事和真实世界事实的提示）的事实准确性得到提升。</p>
+<p>Muse Image 随搜索工具使用而提升（胜率来自内部消融实验）。</p>
+<h3>自我精炼</h3>
+<p>Muse Image 会在其思维链中反思并改进自己的工作。这种自我精炼行为有多种形式：当某个小细节不对时做局部编辑、当较大范围出错时从头重新生成，或换用工具调用等不同策略来生成更符合事实的内容。我们并没有设计这种行为——它是在 RL 训练中自然涌现的，因为自我精炼能产出更好的图像，从而获得更高奖励。</p>
+<p>Muse Image 随涌现的自我精炼而提升（胜率来自内部消融实验）。</p>
+<p>自我精炼：寻找参考图</p>
+<p>自我精炼：组装版面</p>
+<p>“我正在拼装这页杂志版式，把证明步骤、标题和时尚人像编织成一个协调的版面，同时检查字体排印、间距和金色点缀细节，营造精致的编辑部风格。”</p>
+<p>自我精炼：修正公式</p>
+<p>“我正在修正公式，补上缺失的除号，把版面更新为表达式 S = n(n + 1) / 2，并复核周围文字的清晰度与一致性。”</p>
+<p>自我精炼：检查图像</p>
+<p>“我正在审查生成的杂志图像，确认微距细节、光面版式与准确的证明过程然后再分享。如果你愿意，我可以调整字体排印或更换人像。接下来你想调整什么？”</p>
+<p>✓ 完成</p>
+<h3>测试时算力扩展</h3>
+<p>与语言模型一样，Muse Image 在推理时&quot;思考&quot;得越多就越好。随着测试时算力增加，模型会进行更多推理、发起更多工具调用、使用更多自我精炼步骤来改进其生成结果。提升推理强度（即增加测试时算力）能改善人类偏好 Elo 分数，并呈现近似对数线性的扩展关系。值得注意的是，这些算力横跨两类截然不同的工作——用于推理的文本 token 与用于生成的视觉 token——而质量是二者总算力的函数。</p>
+<p>我们发现，Token 预算的明智使用对有效的测试时扩展同样重要。Best-of-N（BoN，让模型生成多张图再挑最好的一张）在早期能提升质量，但很快饱和。把同样的算力花在有目的的推理上，扩展性要好得多。推理与工具使用相结合会产生复利效应：工具让模型能够触及其已有知识之外的东西——无论是搜索它欠缺的参考，还是写代码把精确细节做对——填补单靠推理无法弥合的空白。</p>
+<p>Muse Image 随测试时算力扩展而提升（Elo 来自内部消融实验）。</p>
+<h3>图像编辑</h3>
+<p>Muse Image 能精准地编辑图像，只改用户要求改的地方。如我们的示例所示，它能遵循多种多样的指令。</p>
+<p>Muse Image 在多个编辑回合之间保持连贯，支持迭代打磨和面向目标结果的开放式头脑风暴。</p>
+<h3>多参考图合成</h3>
+<p>Muse Image 可以在提示中合成来自多张输入参考图的元素，包括人物、物体、服装、风格和环境。它支持在提示中图文交错排列，以完成复杂的图像合成。</p>
+<h3>图像基准</h3>
+<p>截至撰写时，按人类偏好 Elo 排名衡量，Muse Image 在 Arena 的文生图、单图编辑和多图编辑三个榜单上均位居第二。</p>
+<p>Arena Elo 排名（截至 2026 年 7 月 5 日）。</p>
+<h2>Muse Video 预览</h2>
+<p>在发布 Muse Image 的同时，我们分享 Muse Video 的早期预览。它在提示遵循度、画面保真度和时间一致性方面具备竞争力表现。我们正在当前存在性能差距的领域投入，例如音视频同步和物理上准确的快速运动。Muse Video 即将面向创作者和 Meta AI 推出。</p>
+<p>在 Arena 上，截至撰写时，Muse Video 的文生视频人类偏好 Elo 排名第三。</p>
+<p>Arena Elo 排名（截至 2026 年 7 月 5 日）。</p>
+<h2>Content Seal（内容印章）</h2>
+<p>为帮助人们核验图像是否由 AI 生成，Muse Image 内置了我们的隐形水印系统 Content Seal。在 Meta AI 应用和 <a href="https://meta.ai/">meta.ai</a> 上用 Muse Image 创建的图像都带有一个隐藏的溯源信号——即使被裁剪、压缩、缩放或截屏也能保持完好。我们计划很快把 Content Seal 扩展到视频。我们正在预览一款<a href="https://meta.ai/identification">检测工具</a>，让你检查图像是否带有 Content Seal 水印，为你初步判断图像是否由 Meta AI 制作提供途径。</p>
+<h2>Meta 产品中的 Muse Image</h2>
+<p>Muse Image 与 Meta 生态深度连接。我们在图像与视频生成上的持续投入，将进一步帮助创作者和企业在 Meta 各产品上生成动态内容。</p>
+<p>面向小企业的营销素材</p>
+<p>直接在 Instagram 内使用的个性化预设</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>从脑波到文字：Brain2Qwerty 开辟无需手术的沟通新路径</title>
+      <link>https://ai.meta.com/blog/brain2qwerty-brain-ai-human-communication/</link>
+      <guid isPermaLink="true">https://ai.meta.com/blog/brain2qwerty-brain-ai-human-communication/</guid>
+      <pubDate>Mon, 29 Jun 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：From Brain Waves to Words: Brain2Qwerty Offers a New Path to Communication Without Surgery</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=meta_llama/47fcf170ba7b&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=meta_llama/47fcf170ba7b&amp;lang=en">English</a></p>
+<p>去年，我们推出了 <a href="https://ai.meta.com/blog/brain-ai-research-human-communication/">Brain2Qwerty</a> v1——一项利用 AI 将大脑活动解码为文字、无需任何手术植入物的研究。现在，我们分享下一步进展：Brain2Qwerty v2。这是性能最强的端到端管线，能够从非侵入式脑记录中实时解码句子，其准确度正逼近过去只有开颅手术类技术才能达到的水平。</p>
+<p>为帮助加速神经科学突破，我们开源 Brain2Qwerty v1 和 v2 的完整训练代码，我们的合作伙伴巴斯克认知、大脑与语言中心（BCBL）则发布 <a href="https://huggingface.co/datasets/bcbl190626/SpanishBCBL">v1 数据集</a>。我们相信，这项研究有潜力为<a href="https://thejns.org/view/journals/j-neurosurg/130/4/article-p1080.xml">数百万</a>因脑部病变而无法沟通的人带来真正的改变。立体定位脑电图（stereotactic EEG）和皮层脑电图（ECoG）等侵入式手段已经证明，将信号输入 AI 解码器的神经假体可以恢复沟通能力，但难以规模化。我们的非侵入式方法有助于弥合这一鸿沟。</p>
+<p>我们用约 22 000 个句子训练了 Brain2Qwerty v2，数据来自 9 位志愿者，每人佩戴脑磁图（MEG）设备主动打字录制 10 小时。我们不依赖人工设计的神经事件检测管线，而是用端到端深度学习直接从原始脑信号解码。</p>
+<p>在神经数据上微调大语言模型，使系统能够利用语义上下文，在嘈杂的脑记录与连贯语言之间架起桥梁。我们还部署了 AI agent 来探索解码管线的优化方案，最终训练配置由工程师人工选定。</p>
+<p>成果是：Brain2Qwerty v2 能够从嘈杂的神经输入中连贯地还原句子，单词准确率达到 61%，相较<a href="https://www.nature.com/articles/s41593-023-01304-9">其他非侵入式方法</a> 8% 的单词准确率大幅提升。而在我们表现最好的参与者身上，单词准确率达到 78%，超过一半的句子解码误差在一个词以内。</p>
+<p>我们还发现，解码准确率随数据量呈对数线性提升——这意味着与手术方案的剩余性能差距，仅靠数据规模化就可能进一步缩小。这项工作是我们构建开放式大脑基础模型努力的一部分：包括用于感知编码的 <a href="https://ai.meta.com/blog/tribe-v2-brain-predictive-foundation-model/">Tribev2</a>、用于规模化处理脑数据的 <a href="https://arxiv.org/html/2605.03169v1">NeuralSet</a>，以及用于系统性评估模型的 <a href="https://arxiv.org/abs/2605.08495">NeuralBench</a>。我们与社区紧密协作，通过 <a href="https://digitalbrainproject.org/">Digital Brain Project</a> 中近期设立、用于激励开放数据集的 500 万美元基金推进这一工作。我们希望，这项开放进行的工作能让神经科学以更快速度识别、诊断和治疗神经系统疾病，不再各自为战。</p>]]></content:encoded>
     </item>
     <item>
       <title>Muse Spark 简介：向个人超级智能扩展</title>
@@ -1228,170 +1397,6 @@
 <p>这项工作并不会取代人工监督，而是把人工监督提升到了一个更高的位置。我们的团队负责设计引导模型行为的原则，用真实场景严格验证这些原则，并在其之上叠加额外的护栏，来兜住模型仍然可能漏掉的情况。最终得到的防护，覆盖范围更广、执行也更一致，并且会随着模型推理能力的提升而不断改进。</p>
 <h2>公开我们的工作</h2>
 <p>随着我们对 Meta AI 做出重大改进、并部署自己能力最强的模型，Safety &amp; Preparedness Reports 会展示我们在每一个步骤上如何评测和管理风险。我们也会继续投入防护、测试与研究，让人们能够依赖一种带有内置防护、旨在帮助保障其安全的 AI 体验。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>推出 Muse Image 与 Muse Video</title>
-      <link>https://ai.meta.com/blog/introducing-muse-image-muse-video-msl/</link>
-      <guid isPermaLink="true">https://ai.meta.com/blog/introducing-muse-image-muse-video-msl/</guid>
-      <description>原文标题：Introducing Muse Image and Muse Video</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=meta_llama/57a59d53b521&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=meta_llama/57a59d53b521&amp;lang=en">English</a></p>
-<p>我们很高兴发布 Muse Image 并预览 Muse Video——由 Meta Superintelligence Labs 开发的首批媒体生成模型。</p>
-<p>Muse Image 是我们迄今最先进的图像生成模型：忠实遵循指令、精准编辑、并可从多个参考图进行合成。它还将 agentic 工具调用能力带入媒体生成，并与 Muse Spark 集成。Muse Video 基于同样的预训练底座，带来卓越的画面保真度并原生支持音频。</p>
-<p>Muse Image 今天起在 Meta AI 应用和 <a href="https://meta.ai/">meta.ai</a> 上开放，并在美国的 Instagram Stories 及部分国家的 WhatsApp 上线，即将登陆 Facebook。Muse Video 即将面向创作者和 Meta AI 推出。</p>
-<h2>Muse Image：Agentic 图像生成</h2>
-<p>Muse Image 不是直接把提示词映射为图像，而是以 agent 的方式运作：它会调用搜索和编程工具来提升准确性、对自己的生成结果进行自我精炼，并通过扩展测试时算力（test-time compute）持续改进。Muse Image 还与 Muse Spark 集成，让两个模型共享工具、共同规划，实现强大的 agentic 媒体生成。</p>
-<h3>工具使用</h3>
-<p>我们为 Muse Image 提供了可增强的 agentic 能力的工具。</p>
-<p><strong>编程。</strong> 在强化学习过程中，Muse Image 学会了编写并执行代码，生成准确的图表和二维码，并以渲染出的图形为条件来提升生成图像的准确性。Muse Spark 与 Muse Image 还集成了代码与媒体生成的组合能力，用来制作动态 GIF、内嵌图像的网页以及交互式视觉游戏。</p>
-<p><strong>搜索。</strong> Muse Image 学会了搜索网络，把生成的图像锚定在事实性与实时信息以及视觉参考之上。启用搜索后，知识密集型提示（尤其是涉及时事和真实世界事实的提示）的事实准确性得到提升。</p>
-<p>Muse Image 随搜索工具使用而提升（胜率来自内部消融实验）。</p>
-<h3>自我精炼</h3>
-<p>Muse Image 会在其思维链中反思并改进自己的工作。这种自我精炼行为有多种形式：当某个小细节不对时做局部编辑、当较大范围出错时从头重新生成，或换用工具调用等不同策略来生成更符合事实的内容。我们并没有设计这种行为——它是在 RL 训练中自然涌现的，因为自我精炼能产出更好的图像，从而获得更高奖励。</p>
-<p>Muse Image 随涌现的自我精炼而提升（胜率来自内部消融实验）。</p>
-<p>自我精炼：寻找参考图</p>
-<p>自我精炼：组装版面</p>
-<p>“我正在拼装这页杂志版式，把证明步骤、标题和时尚人像编织成一个协调的版面，同时检查字体排印、间距和金色点缀细节，营造精致的编辑部风格。”</p>
-<p>自我精炼：修正公式</p>
-<p>“我正在修正公式，补上缺失的除号，把版面更新为表达式 S = n(n + 1) / 2，并复核周围文字的清晰度与一致性。”</p>
-<p>自我精炼：检查图像</p>
-<p>“我正在审查生成的杂志图像，确认微距细节、光面版式与准确的证明过程然后再分享。如果你愿意，我可以调整字体排印或更换人像。接下来你想调整什么？”</p>
-<p>✓ 完成</p>
-<h3>测试时算力扩展</h3>
-<p>与语言模型一样，Muse Image 在推理时&quot;思考&quot;得越多就越好。随着测试时算力增加，模型会进行更多推理、发起更多工具调用、使用更多自我精炼步骤来改进其生成结果。提升推理强度（即增加测试时算力）能改善人类偏好 Elo 分数，并呈现近似对数线性的扩展关系。值得注意的是，这些算力横跨两类截然不同的工作——用于推理的文本 token 与用于生成的视觉 token——而质量是二者总算力的函数。</p>
-<p>我们发现，Token 预算的明智使用对有效的测试时扩展同样重要。Best-of-N（BoN，让模型生成多张图再挑最好的一张）在早期能提升质量，但很快饱和。把同样的算力花在有目的的推理上，扩展性要好得多。推理与工具使用相结合会产生复利效应：工具让模型能够触及其已有知识之外的东西——无论是搜索它欠缺的参考，还是写代码把精确细节做对——填补单靠推理无法弥合的空白。</p>
-<p>Muse Image 随测试时算力扩展而提升（Elo 来自内部消融实验）。</p>
-<h3>图像编辑</h3>
-<p>Muse Image 能精准地编辑图像，只改用户要求改的地方。如我们的示例所示，它能遵循多种多样的指令。</p>
-<p>Muse Image 在多个编辑回合之间保持连贯，支持迭代打磨和面向目标结果的开放式头脑风暴。</p>
-<h3>多参考图合成</h3>
-<p>Muse Image 可以在提示中合成来自多张输入参考图的元素，包括人物、物体、服装、风格和环境。它支持在提示中图文交错排列，以完成复杂的图像合成。</p>
-<h3>图像基准</h3>
-<p>截至撰写时，按人类偏好 Elo 排名衡量，Muse Image 在 Arena 的文生图、单图编辑和多图编辑三个榜单上均位居第二。</p>
-<p>Arena Elo 排名（截至 2026 年 7 月 5 日）。</p>
-<h2>Muse Video 预览</h2>
-<p>在发布 Muse Image 的同时，我们分享 Muse Video 的早期预览。它在提示遵循度、画面保真度和时间一致性方面具备竞争力表现。我们正在当前存在性能差距的领域投入，例如音视频同步和物理上准确的快速运动。Muse Video 即将面向创作者和 Meta AI 推出。</p>
-<p>在 Arena 上，截至撰写时，Muse Video 的文生视频人类偏好 Elo 排名第三。</p>
-<p>Arena Elo 排名（截至 2026 年 7 月 5 日）。</p>
-<h2>Content Seal（内容印章）</h2>
-<p>为帮助人们核验图像是否由 AI 生成，Muse Image 内置了我们的隐形水印系统 Content Seal。在 Meta AI 应用和 <a href="https://meta.ai/">meta.ai</a> 上用 Muse Image 创建的图像都带有一个隐藏的溯源信号——即使被裁剪、压缩、缩放或截屏也能保持完好。我们计划很快把 Content Seal 扩展到视频。我们正在预览一款<a href="https://meta.ai/identification">检测工具</a>，让你检查图像是否带有 Content Seal 水印，为你初步判断图像是否由 Meta AI 制作提供途径。</p>
-<h2>Meta 产品中的 Muse Image</h2>
-<p>Muse Image 与 Meta 生态深度连接。我们在图像与视频生成上的持续投入，将进一步帮助创作者和企业在 Meta 各产品上生成动态内容。</p>
-<p>面向小企业的营销素材</p>
-<p>直接在 Instagram 内使用的个性化预设</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>推出 Muse Spark 1.1</title>
-      <link>https://ai.meta.com/blog/introducing-muse-spark-meta-model-api/</link>
-      <guid isPermaLink="true">https://ai.meta.com/blog/introducing-muse-spark-meta-model-api/</guid>
-      <description>原文标题：Introducing Muse Spark 1.1</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=meta_llama/f8a956094e52&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=meta_llama/f8a956094e52&amp;lang=en">English</a></p>
-<p>今天，我们很高兴推出 Muse Spark 1.1——Meta Superintelligence Labs 的最新模型，也是 Muse Spark 的一次重要升级。Muse Spark 1.1 是一个面向 agentic 任务构建的多模态推理模型，在工具与计算机使用、编程和多模态理解上均有大幅提升。</p>
-<p>凭借这些改进，Muse Spark 1.1 推进了性能-效率前沿。与本周发布的 <a href="https://ai.meta.com/blog/introducing-muse-image-muse-video-msl/">Muse Image</a> 一起，这次发布让我们更接近个人超级智能（personal superintelligence）的愿景：帮助你追求目标、创作你想象中的东西、深化你的人际关系，并在你最珍视的事情上采取行动。</p>
-<p>伴随本次发布，我们同步上线了全新 <a href="https://developer.meta.com/ai/resources/blog/build-with-muse-spark">Meta Model API</a> 的公开预览，开发者可通过它访问 Muse Spark 1.1。该模型现已在 Meta AI 应用和 <a href="https://meta.ai/">meta.ai</a> 上以&quot;Thinking&quot;（思考）模式提供。</p>
-<h2>评测</h2>
-<p>关于评测的更多细节，<a href="https://ai.meta.com/static-resource/muse-spark-1-1-evaluation-report">请见我们的报告</a><a href="https://ai.meta.com/static-resource/muse-spark-1-1-eval-methodology">。</a></p>
-<h2>Agent</h2>
-<p>Muse Spark 1.1 在个人 agentic 任务上表现出色——这类任务需要在多种外部应用与服务之间进行规划和调度。它能零样本泛化到新的原生工具、MCP 服务器和自定义技能。</p>
-<p>它处理复杂项目的速度显著快于 Muse Spark，因为训练目标就是编排多 agent 系统以优化端到端延迟。作为主 agent，它可以收集上下文、制定计划，并把执行分派给并行的子 agent。作为子 agent，它恪守职责、理解可用工具，并知道何时向主 agent 升级汇报。</p>
-<p>Muse Spark 1.1 能主动管理其 100 万 token 的上下文窗口。它记得已执行的动作，能检索很久之前工作中的信息，并以保留后续工作关键步骤的方式进行上下文压缩。</p>
-<h2>计算机使用</h2>
-<p>Muse Spark 1.1 擅长横跨多个应用、信息实时变化的 computer-use 工作流。它能在长时间会话中保持上下文、适应不断变化的需求，并以最少的人工干预导航陌生的界面。</p>
-<p>Muse Spark 1.1 不再逐次点击地推理每一个桌面步骤，而是理解何时该自动化、何时该直接操作界面。我们训练模型在自动化更快时编写脚本、在直接交互更简单时点击、并在每一步生成成批的动作。</p>
-<p>Agentic 晚宴筹备：在真实应用中，会出现改变任务的新上下文。Muse Spark 1.1 在下晚餐订单时察觉到这些变化，无需用户介入即做出必要更新。</p>
-<h2>编程</h2>
-<p>Muse Spark 1.1 在涉及大型复杂代码库的真实任务上，编程性能大幅提升。它能诊断并修复复杂 bug、在企业级系统中实现新功能、执行大规模代码迁移。在创建 Web 应用、端到端问答等用例中，Muse Spark 1.1 相比我们的首个模型显示出巨大进步。</p>
-<p>我们训练模型顺畅适配多样化的 harness，并可靠处理复杂的多轮动态。Muse Spark 1.1 在主流 agentic 编程环境中表现良好，支持规划模式、目标条件化、子 agent 委派、上下文压缩等常用功能。</p>
-<p>OpenCode 中的调试演示：Muse Spark 1.1 构建一个聊天 Web 应用，自动截图识别用户可见的故障，把问题追溯到相关代码并实施修复，然后验证变更。模型无缝结合了编程、多模态理解与工具调用。</p>
-<p>在 Meta 内部，开发者和研究员每天都在用 Muse Spark 1.1 更快地构建、更聪明地工作。在我们的主要内部编程评测 Meta Internal Coding Bench 上，Muse Spark 1.1 相比 Muse Spark 显著进步，可与领先的同类产品竞争。</p>
-<p>研究员们现在也在其工作流中借助 Muse Spark 1.1 来自动化模型开发与评测任务。</p>
-<p>OpenCode 中的 DeepSWE 评测：Muse Spark 1.1 在不同推理强度下对 DeepSWE 任务子集进行自评，并基于结果生成分析仪表盘。</p>
-<h2>多模态</h2>
-<p>除编程与 agentic 能力外，Muse Spark 1.1 在感知、多模态推理和工具使用方面同样出色。它能与现实环境交互并产出有依据的输出，强项包括视觉到代码（visual-to-code）的成果生成、超详尽的图像与视频描述，以及面向多模态用例的 agentic 工作流执行。</p>
-<p>当感知与行动需要同步发生时，Muse Spark 1.1 的多模态能力尤为宝贵。模型能检视视觉与音频信息、在长工作流中保留细节，并在代表用户操作计算机时运用这些细节。</p>
-<p>Facebook Marketplace agent：利用智能手机拍摄的视频，Muse Spark 1.1 提取有用的照片并对产品进行推理，操作用户的浏览器，代用户在 Facebook Marketplace 上发布商品列表。</p>
-<h2>安全</h2>
-<p>在部署之前，我们依照<a href="https://ai.meta.com/static-resource/Meta_Advanced-AI-Scaling-Framework-v2">高级 AI 扩展框架（Advanced AI Scaling Framework）</a>进行了全面的安全评估。该框架为我们最先进的模型定义了评估、威胁模型与部署门槛。</p>
-<p>在所有前沿风险类别——化学与生物、网络安全、失控（Loss of Control）——中，我们的评估显示 Muse Spark 1.1 均在安全裕度内运行。Muse Spark 1.1 对直接越狱攻击以及来自不可信数据、提示注入、开发者提示攻击的间接攻击表现出强抵抗力。因此，它展现出更好的对抗鲁棒性、更低的幻觉率和更少的谄媚（sycophancy）倾向。</p>
-<p>关于 1.1 的完整安全态势记录在我们的 <a href="https://ai.meta.com/static-resource/muse-spark-1-1-evaluation-report">Muse Spark 1.1 评测报告</a>中。</p>
-<h2>可用性</h2>
-<p>开发者首次可以通过新的 Meta Model API（现已公开预览）开始基于 Muse Spark 1.1 构建。Muse Spark 1.1 的早期合作伙伴称赞该模型是一个完整的 agentic 底座：把长上下文处理与强大的编程、推理能力结合于一身，足以承接大规模的 agentic 工作负载。</p>
-<p>“Muse Spark 最令人印象深刻之处在于一个模型里装了这么多东西：百万 token 的海量上下文、完整的多模态支持（图像、视频、PDF）、内置带引用的搜索、强大的推理、顶级的编程能力（尤其是前端和设计）、结构化输出和并行工具调用——全部装在一个简洁的 OpenAI 兼容包里。一个完整的 agentic 底座。”</p>
-<p>— Amjad Masad，Replit CEO</p>
-<p>“Meta 显然在为严肃的 agentic 编程而构建——在让真实编程工作负载得以大规模运行的价位上提供强大的工具使用能力。这种组合很罕见，也正是我们希望 Cline 的开发者尽早用上它的原因。”</p>
-<p>— Saoud Rizwan，Cline CEO</p>
-<p>“在用 Box 的企业工作评测集测试时，Muse Spark 展现出与当今领先前沿模型相当的企业级能力。这样的智能水平，加上它在专业服务、公共部门、工业运营等行业中结构化、流程化工作流上的强项，使它成为各类组织颇具说服力的选择。”</p>
-<p><strong>— Yashodha Bhavnani，Box AI 产品副总裁</strong></p>
-<p>&quot;Muse Spark 1.1 是一款运行 agent 的出色模型——快速、强大，配合 OpenClaw 用起来非常畅快。&quot;</p>
-<p>— Dave Morin，OpenClaw Foundation</p>
-<p>我们很高兴发布 Muse Spark 1.1，这是我们研究实力的证明。还有更多模型正在训练中，我们期待与大家分享。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>重塑独立生活：Meta 的 AI 模型如何帮助匹兹堡大学变革辅助机器人</title>
-      <link>https://ai.meta.com/blog/assistive-robotics-university-of-pittsburgh-sam-dino/</link>
-      <guid isPermaLink="true">https://ai.meta.com/blog/assistive-robotics-university-of-pittsburgh-sam-dino/</guid>
-      <description>原文标题：Reimagining Independence: How Meta’s AI Models Are Helping the University of Pittsburgh Transform Assistive Robotics</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=meta_llama/6d5a403735e0&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=meta_llama/6d5a403735e0&amp;lang=en">English</a></p>
-<p>在匹兹堡的心脏地带，一场静悄悄的变革正在进行——它有望重新定义&quot;独立&quot;对于残障人士的意义。这场运动的中心是<a href="https://www.herl.pitt.edu/">人类工程研究实验室（HERL）</a>——匹兹堡大学的一家先驱机构。该实验室目前正牵头一项获得<a href="https://arpa-h.gov/">美国卫生高级研究计划局（ARPA-H）</a>最高 4 150 万美元资助的计划。ARPA-H 是旨在支持变革性生物医学与健康突破的美国研究资助机构。在 ARPA-H 的支持下，HERL 团队与创新辅助技术先驱 <a href="https://assistivetech.dev/">ATDev</a>正在打造&quot;为残障人士提供独立性的机器人辅助移动与操作平台&quot;（RAMMP），将前沿机器人技术、人工智能与以用户为中心的设计融为一体。</p>
-<p>对于美国约 <a href="https://www.volpe.dot.gov/news/us-dot-volpe-center-human-factors-study-informs-rule-air-travelers-disabilities">550 万轮椅使用者</a>而言，行动能力的保持关乎个人机会和日常生活的参与。当辅助技术无法反映真实世界的复杂性时，它就可能侵蚀使用者的信心、独立性和人身安全。数据令人警醒：美国急诊科每年治疗的轮椅相关伤害超过 <a href="https://www.pittwire.pitt.edu/features-articles/2025/11/04/advanced-research-projects-agency-health-rammp-herl">10 万例</a>，多由绊倒和跌落所致。因此，对更智能、更安全、更适应性强的技术的需求迫在眉睫。</p>
-<h2>RAMMP：辅助移动的新时代</h2>
-<p>这项由 ARPA-H 支持的机器人辅助移动与操作平台（<a href="https://arpa-h.gov/explore-funding/awards/2771">RAMMP</a>）项目，旨在通过整合先进机器人技术、新型操作系统和数字孪生技术——为安全可靠、可扩展的测试与开发构建虚拟仿真环境——来弥补当前机器人移动平台设计的不足。RAMMP 的方案还融合了人工智能，使用了 Meta 多款开源 AI 视觉模型，包括 <a href="https://ai.meta.com/research/dinov3/">DINO</a> 和 <a href="https://ai.meta.com/research/sam3/">Segment Anything Model（SAM）</a>。</p>
-<p>DINO 和 SAM 已经助力了从医学影像到野生动物保护等各类项目。DINO 是一款自监督视觉 Transformer，擅长从无标签数据中学习视觉表征，非常适合标注数据稀缺的环境。SAM 则以&quot;分割一切&quot;为设计目标，只需极少的提示就能识别并勾画出图像或视频中的任意物体。Segment Anything 的多面性与精准度，使其在精确物体识别至关重要的领域成为基础工具。</p>
-<h2>为真实世界而工程：在边缘设备上运行 DINOv3 和 SAM</h2>
-<p>对于依赖辅助设备的人来说，每一秒都至关重要。日常环境的不可预测性——突然冲出到人行道上的孩子、眼前骤然出现的马路缘、一串掉落的钥匙——都要求即时反应。在设备本地直接处理相机图像和传感器数据（即边缘计算），能让机器人移动平台成为反应敏捷的工具。而这些工具必须在人们生活的各种动态环境中保持稳健与一致。</p>
-<p>与此同时，在算力有限、电池供电的硬件上部署 DINOv3 和 SAM 这样的强大 AI 模型，是严峻的工程挑战。真实部署必须考虑电池续航、散热、不稳定的网络连接，以及严格的尺寸与重量限制等现实因素。</p>
-<p>然而，如果终端用户无法用这些新型机器人系统完成日常生活活动，那么克服上述约束对他们就毫无意义。这些更新的方法让用户以更自然的方式与机器人交互，以其眼前的环境作为上下文，使工程师和用户都免于设计和使用复杂、耗时的界面。将自然语言与图像数据结合来查询用户与机器人所处的环境、下达更直接的指令，能显著降低认知负荷和上下文切换次数——哪怕只是&quot;从桌上拿起一个杯子&quot;这样简单的动作。</p>
-<p>RAMMP 团队已把这一能力整合进其首个原型机：基于 DINO 构建的工具可查询机器人的图像传感器，检测自动门按钮、杯子，以及用于导航辅助的路缘/地面。随着该功能就绪进入真实世界测试，工程师们正聚焦语音与触控输入，让用户选择并与环境中的特定物体交互。除了确保模型输出准确性与时间一致性这一既有挑战，还新增了确保跨用户提示与输入的稳健性和可预测性的挑战。</p>
-<p>DINOv3 充当设备的紧凑、高效&quot;视觉大脑&quot;——一个通用底座，其上可叠加面向目标检测或运动追踪等动作的任务专用轻量模块，从而实现视觉数据的复用并节省电量。</p>
-<p>在机器人系统开发中同时应用这两个模型时，工程师会为边缘设备优化模型：缩减内存占用、在适当时机采用更低精度，并以适配真实条件的格式部署，从而确保用户获得可靠的实时运行。通过以实用分辨率运行并高效批处理，两个模型即使装进机器人移动平台和机械臂所用的紧凑电池硬件，也能保持快速可靠——有时会为移动中的用户所需的速度与稳定性，牺牲一点边界精度或特征细节。这种精度与实用性之间的平衡，正是本项目的核心理念。</p>
-<p>“对于辅助机器人，性能不只看基准测试的准确率，更看系统能否在日常生活的不确定性中可靠运行，”RAMMP 项目首席参谋 Sivashankar Sivakanthan 表示，“在设备端运行 DINOv3 和 SAM 这类模型，才能实现用户可以信任的实时感知——无需依赖网络，也不牺牲安全。”</p>
-<p>RAMMP 的感知系统构建在 RF-DETR 之上——这是一个用 DINOv2 嵌入微调过的轻量检测模型。训练数据由 SAM 自动标注，使团队能够快速生成覆盖辅助设备在真实世界所遇到的各种角度、高度、背景和光照情况的高质量标注。数据增强与多视角策略进一步保证了跨视角的一致性。最终成果是一个聪明、自适应，并能提供更安全、更自信移动体验的系统。</p>
-<p>通过将 SAM 的标注能力与 DINOv2 丰富的视觉表征结合并融入微调后的 RF-DETR 模型，RAMMP 实现了实时的 360 度环境感知和自适应物体检测。</p>
-<h2>面向未来的协作愿景</h2>
-<p>HERL 与 ATDev 作为 RAMMP 联盟中的关键伙伴携手合作，各为项目带来独特优势。HERL 以其在生物医学工程和以用户为中心研究方面的深厚专长牵头此次计划，为下一代辅助移动树立愿景。ATDev 则带来扎实的工程视角，把 HERL 的转化研究成果落地到真实设备中。HERL 与 ATDev 的合作示范了学术引领与技术创新如何结合，打造出既具突破性又深切贴合用户真实生活体验的移动解决方案。</p>
-<p>除整合前沿人工智能外，HERL 的方法还高度强调协作：在整个设计过程中吸纳轮椅使用者、临床医生和倡导团体的参与。这种参与式行动方法论确保技术回应的是真实世界的需求，而非假设中的需求。RAMMP 背后的国家联盟包括 Kinova Robotics、LUCI Mobility、ATDev 等伙伴，以及卡内基梅隆大学、康奈尔大学、东北大学和普渡大学的学术带头人。</p>
-<p>“通过 RAMMP，ARPA-H 致力于创造一个未来：行动受限的美国人能够借助先进机器人更轻松地独立生活、追求工作、享受休闲，”ARPA-H 项目经理 <a href="https://arpa-h.gov/about/people/mansoor-khan">Mansoor Khan</a> 表示，“Meta 的视觉模型是让机器人平台能够'看见'的关键技术。这些模型帮助机器人理解场景、在世界中导航、拾取正确的物体——显著减轻用户的认知负担，提升独立性。”</p>
-<p>除了增强个人行动能力，RAMMP 还旨在催化匹兹堡及整个宾夕法尼亚州新的就业与制造业机会，培育先进移动解决方案与本土生产。这一愿景将技术进步与经济、社会进步编织在一起。</p>
-<p>“RAMMP 团队通过 ARPA-H 所构建的，让我们得以一瞥：当我们不再安于现状时，美国健康创新是什么模样，”ARPA-H 主任 <a href="https://arpa-h.gov/about/people/alicia-jackson">Alicia Jackson 博士</a> 表示，“数百万行动受限的美国人值得拥有主动走向他们的技术，而不是要求他们去适应的技术。与 Meta 这样的世界级创新者合作，把前沿 AI 带入辅助机器人，正是我们让这一切以超出所有人想象的速度成为现实的方式。”</p>
-<p>展望未来，RAMMP 团队将继续推进下一代感知模型（包括 SAM 3.1 和 DINOv3）的整合，以进一步提升实时环境理解与交互能力。后续工作将聚焦于增强时间一致性、多样真实条件下的稳健性，以及与决策和控制系统更紧密的整合。通过结合这些进展，RAMMP 致力于迈向这样的辅助系统：不仅能准确感知环境，还能随时间适应每位用户独特的需求、行为与情境。下一代辅助机器人不仅将移动一个个的人——它将推动整个社会更接近这样一个世界：无论能力如何，每个人都能充分、独立地参与其中。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Meta 的 AI 模型如何为 Genesis Mission 首批项目提供动力</title>
-      <link>https://ai.meta.com/blog/genesis-mission-lawrence-berkeley-national-laboratory-segment-anything-dino/</link>
-      <guid isPermaLink="true">https://ai.meta.com/blog/genesis-mission-lawrence-berkeley-national-laboratory-segment-anything-dino/</guid>
-      <description>原文标题：How Meta’s AI Models Are Powering the First Wave of Genesis Mission Projects</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=meta_llama/d2ad2e50084b&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=meta_llama/d2ad2e50084b&amp;lang=en">English</a></p>
-<p><a href="https://www.lbl.gov/">劳伦斯·伯克利国家实验室</a>——<a href="https://www.energy.gov/">美国能源部</a>旗下顶级研究实验室之一，以物理学、化学和材料科学领域屡获诺贝尔奖的成果闻名——运营着这个星球上一些最先进的科学设施。其中之一是<a href="https://als.lbl.gov/">先进光源（Advanced Light Source，ALS）</a>，一座足球场大小的设施，能产生极亮的 X 射线光束，让研究者可以从原子、分子尺度一路观测到植物。ALS 的仪器被称为光束线（beamlines），会产生海量数据——而随着近期设施升级大幅提高其分辨率与速度，数据量已爆炸式增长到科学家难以消化的程度。</p>
-<p>数字令人震撼：能源部的光源与中子源设施如今每年产生数十 PB 数据——即数百万 GB，大致相当于连续流媒体播放 200 万小时的高清视频。这种积压并非一直存在。升级后的探测器从每 6 秒拍摄一张图像跃升到每秒 10 万张，意味着这些设施产生的数据比十年前高出数个数量级，传统的人工分析根本无法跟上。</p>
-<p>问题不仅在于体量：领域专家稀缺且不堪重负；而现代原位实验（in-situ experiments）——科学家在化学反应或材料失效等动态过程发生的同时进行观察——要求实时解读，这是任何人工团队都无法做到的。</p>
-<p>分析难题很大程度上归结为一项任务：分割（segmentation）——在图像中识别不同结构并为其勾画精确边界的过程。在计算机视觉中，分割支撑着从区分肿瘤与健康组织的医学影像扫描，到把行人与路面区分开的自动驾驶汽车等一切应用。在科研中，分割能把一张原始的 X 射线图像从一片灰度像素墙变成标注了有意义结构的地图——细胞壁、矿物颗粒、半导体层——供研究者量化并跨实验比较。</p>
-<h2>SYNAPS-I 与 Genesis Mission</h2>
-<p>2025 年底，白宫启动了 <a href="https://www.energy.gov/undersecretaryforscience/genesis-mission/genesis-mission">Genesis Mission</a>——一项由能源部牵头、利用先进人工智能加速科学发现与技术领先的全国性宏大倡议。SYNAPS-I（协同中子与光子科学——智能，SYnergistic Neutron And Photon Science – Intelligence）是其旗舰项目之一：一个由伯克利实验室牵头，携手<a href="https://www.anl.gov/">阿贡</a>、<a href="https://www.bnl.gov/world/">布鲁克海文</a>、<a href="https://www.ornl.gov/">橡树岭</a>和 <a href="https://www6.slac.stanford.edu/">SLAC</a>国家实验室的多实验室计划，目标是将 X 射线与中子科学的数据分析从长达数月的瓶颈转变为实时发现引擎，科学成像是其主要目标之一。没有哪个瓶颈比图像分割更尖锐：从实验数据中提取有意义的结构，每个数据集可能要消耗专家数周的心力。</p>
-<p>SYNAPS-I 分割管线的核心，是 Meta 发布的两个开源基础模型：<a href="https://ai.meta.com/research/sam3/">Segment Anything Model 3</a>（SAM 3）和 <a href="https://ai.meta.com/research/dinov3/">DINOv3</a>。</p>
-<h2>SAM 和 DINO 如何变革科学成像</h2>
-<p>DINOv3 是一款自监督视觉模型，意味着它无需人工先行标注就能从原始图像中学习视觉模式。它擅长理解图像中不同结构代表什么、位于何处。SAM 将这种理解再推进一步：为图像中的每个物体勾画精确边界——就像科学家仔细手工描画结构一样，但耗时以秒计，而非数小时。</p>
-<p>两个模型共同构成一条互补的管线：SAM 提供精确到像素的边界，DINO 则提供全局上下文以识别每个结构及其在样品中的位置。SYNAPS-I 团队用能源部光束线采集的科学成像数据对两个模型进行微调，并将其部署到 <a href="https://www.nersc.gov/">NERSC</a> 等国家级超算设施的 300 块 A100 GPU 上——这些高性能计算芯片支撑着当今最先进的 AI 系统。成果是：一个完整重建、带语义标注的三维体数据被送回亲自站在光束线仪器前的科学家手中，在实验仍在运行时即可进行解读。总周转时间：约 15 分钟。</p>
-<h2>真实世界影响：理解葡萄藤的抗旱韧性</h2>
-<p>SYNAPS-I 团队用一个迫切的农业挑战验证了这条管线——在细胞层面理解葡萄藤如何应对干旱。利用在先进光源采集的显微 CT 扫描，管线重建出葡萄茎的三维体数据，并自动识别木质部导管——植物体内负责输水的微观管道。通过追踪这些导管随干旱加剧发生的变化，研究者获得的洞见可以为培育抗旱作物提供依据，为面向未来的农业韧性提供解决方案。</p>
-<p>葡萄藤茎的显微 CT 扫描，由 SYNAPS-I 完成分割。青色：含水的木质部导管；深紫色：已干枯。</p>
-<p>过去每个时间步需要一个月专家标注的工作，如今只需 15 分钟，让科学家能以数据采集本身的速度研究动态生物过程。</p>
-<h2>为什么开源很重要</h2>
-<p>国家实验室会把未发表的研究数据和 AI 模型保留在政府基础设施上，而不是外部云服务。工作进行期间必须在安全平台上管理。Meta 的开源方式使这成为可能。SYNAPS-I 团队可以在自己的安全计算环境中下载、微调和部署 SAM 与 DINO，将在自然图像上训练的原始模型适配到其从未被设计用于的科学领域。</p>
-<p>SYNAPS-I 拥有横跨五个国家实验室的 60 名研究者，正在建设这样一个未来：用户设施作为智能发现平台运行——AI 不只是更快地处理数据，还帮助科学生成假设、推荐下一步实验、并跨设施传递知识，使一条光束线上的突破惠及所有光束线上的研究者。随着 Genesis 从种子项目扩展到完整计划，这一开源根基有望在一个不断扩大的国家优先事项清单上加速发现。</p>
-<p>在最近的 Trillion Parameter Consortium（万亿参数联盟）活动上，能源部副部长 Dario Gil 谈到了这项工作的前景。</p>
-<p>“SYNAPS-I 将 AI、先进计算与实验系统无缝结合，在数据产生的同时进行分析并实时指导实验，用自适应的自动化决策取代缓慢的人工步骤，”他说，“这把发现时间从数天压缩到瞬间，建立起一种持续、自我改进的科学研究模式，这对释放 Genesis Mission 的全部潜力至关重要。”</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>从脑波到文字：Brain2Qwerty 开辟无需手术的沟通新路径</title>
-      <link>https://ai.meta.com/blog/brain2qwerty-brain-ai-human-communication/</link>
-      <guid isPermaLink="true">https://ai.meta.com/blog/brain2qwerty-brain-ai-human-communication/</guid>
-      <description>原文标题：From Brain Waves to Words: Brain2Qwerty Offers a New Path to Communication Without Surgery</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=meta_llama/47fcf170ba7b&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=meta_llama/47fcf170ba7b&amp;lang=en">English</a></p>
-<p>去年，我们推出了 <a href="https://ai.meta.com/blog/brain-ai-research-human-communication/">Brain2Qwerty</a> v1——一项利用 AI 将大脑活动解码为文字、无需任何手术植入物的研究。现在，我们分享下一步进展：Brain2Qwerty v2。这是性能最强的端到端管线，能够从非侵入式脑记录中实时解码句子，其准确度正逼近过去只有开颅手术类技术才能达到的水平。</p>
-<p>为帮助加速神经科学突破，我们开源 Brain2Qwerty v1 和 v2 的完整训练代码，我们的合作伙伴巴斯克认知、大脑与语言中心（BCBL）则发布 <a href="https://huggingface.co/datasets/bcbl190626/SpanishBCBL">v1 数据集</a>。我们相信，这项研究有潜力为<a href="https://thejns.org/view/journals/j-neurosurg/130/4/article-p1080.xml">数百万</a>因脑部病变而无法沟通的人带来真正的改变。立体定位脑电图（stereotactic EEG）和皮层脑电图（ECoG）等侵入式手段已经证明，将信号输入 AI 解码器的神经假体可以恢复沟通能力，但难以规模化。我们的非侵入式方法有助于弥合这一鸿沟。</p>
-<p>我们用约 22 000 个句子训练了 Brain2Qwerty v2，数据来自 9 位志愿者，每人佩戴脑磁图（MEG）设备主动打字录制 10 小时。我们不依赖人工设计的神经事件检测管线，而是用端到端深度学习直接从原始脑信号解码。</p>
-<p>在神经数据上微调大语言模型，使系统能够利用语义上下文，在嘈杂的脑记录与连贯语言之间架起桥梁。我们还部署了 AI agent 来探索解码管线的优化方案，最终训练配置由工程师人工选定。</p>
-<p>成果是：Brain2Qwerty v2 能够从嘈杂的神经输入中连贯地还原句子，单词准确率达到 61%，相较<a href="https://www.nature.com/articles/s41593-023-01304-9">其他非侵入式方法</a> 8% 的单词准确率大幅提升。而在我们表现最好的参与者身上，单词准确率达到 78%，超过一半的句子解码误差在一个词以内。</p>
-<p>我们还发现，解码准确率随数据量呈对数线性提升——这意味着与手术方案的剩余性能差距，仅靠数据规模化就可能进一步缩小。这项工作是我们构建开放式大脑基础模型努力的一部分：包括用于感知编码的 <a href="https://ai.meta.com/blog/tribe-v2-brain-predictive-foundation-model/">Tribev2</a>、用于规模化处理脑数据的 <a href="https://arxiv.org/html/2605.03169v1">NeuralSet</a>，以及用于系统性评估模型的 <a href="https://arxiv.org/abs/2605.08495">NeuralBench</a>。我们与社区紧密协作，通过 <a href="https://digitalbrainproject.org/">Digital Brain Project</a> 中近期设立、用于激励开放数据集的 500 万美元基金推进这一工作。我们希望，这项开放进行的工作能让神经科学以更快速度识别、诊断和治疗神经系统疾病，不再各自为战。</p>]]></content:encoded>
     </item>
   </channel>
 </rss>

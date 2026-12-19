@@ -13,17 +13,17 @@
 2. [Compound 与 Compound Mini](https://console.groq.com/docs/changelog.md#compound-and-compound-mini)（2026-09-21） <!--orig:Compound and Compound Mini-->
 3. [Batch API 在验证时检查模型访问权限](https://console.groq.com/docs/changelog.md#batch-api-checks-model-access-at-validation)（2026-09-21） <!--orig:Batch API Checks Model Access at Validation-->
 4. [Python SDK v1.7.0 与 TypeScript SDK v1.6.0](https://console.groq.com/docs/changelog.md#python-sdk-v170-and-typescript-sdk-v160)（2026-09-21） <!--orig:Python SDK v1.7.0 and TypeScript SDK v1.6.0-->
-5. [MiniMax M2.7（企业版）](https://console.groq.com/docs/changelog.md#minimax-m27-enterprise)（2026-08-10） <!--orig:MiniMax M2.7 (Enterprise)-->
-6. [输入与输出 Token 速率限制（ITPM / OTPM）](https://console.groq.com/docs/changelog.md#input-and-output-token-rate-limits-itpm--otpm)（2026-08-10） <!--orig:Input and Output Token Rate Limits (ITPM / OTPM)-->
-7. [Llama 3.1 8B Instant 与 Llama 3.3 70B Versatile](https://console.groq.com/docs/changelog.md#llama-31-8b-instant-and-llama-33-70b-versatile)（2026-08-10） <!--orig:Llama 3.1 8B Instant and Llama 3.3 70B Versatile-->
-8. [Qwen 3 32B 与 Llama 4 Scout 17B](https://console.groq.com/docs/changelog.md#qwen-3-32b-and-llama-4-scout-17b)（2026-08-10） <!--orig:Qwen 3 32B and Llama 4 Scout 17B-->
-9. [Compound browser_automation 工具](https://console.groq.com/docs/changelog.md#compound-browserautomation-tool)（2026-08-10） <!--orig:Compound browser\_automation Tool-->
-10. [Python SDK v1.6.0 与 TypeScript SDK v1.5.0](https://console.groq.com/docs/changelog.md#python-sdk-v160-and-typescript-sdk-v150)（2026-08-10） <!--orig:Python SDK v1.6.0 and TypeScript SDK v1.5.0-->
-11. [2026 年第一季度变更日志条目](https://github.com/groq/groq-changelog/commit/abaa8395286b622a837adb5d6b44709845d1edba)（2026-05-06） <!--orig:Q1 2026 changelog entries (#19) · groq/groq-changelog@abaa839 · GitHub-->
-12. [MiniMax M2.5 与 Qwen3-VL 32B Instruct（企业版）](https://console.groq.com/docs/changelog.md#minimax-m25-and-qwen3vl-32b-instruct-enterprise)（2026-04-18） <!--orig:MiniMax M2.5 and Qwen3-VL 32B Instruct (Enterprise)-->
-13. [Orpheus Arabic Saudi 新增语音](https://console.groq.com/docs/changelog.md#new-voices-for-orpheus-arabic-saudi)（2026-04-18） <!--orig:New Voices for Orpheus Arabic Saudi-->
-14. [Python SDK v1.2.0 与 TypeScript SDK v1.1.2](https://console.groq.com/docs/changelog.md#python-sdk-v120-and-typescript-sdk-v112)（2026-04-18） <!--orig:Python SDK v1.2.0 and TypeScript SDK v1.1.2-->
-15. [Groq 率先将 NVIDIA Groq 3 LPX 与 Vera Rubin NVL72 推向市场](https://groq.com/blog/groq-among-the-first-to-bring-nvidia-groq-3-lpx-and-vera-rubin-nvl72-to-market)（2026-03-24） <!--orig:Groq Among the First to Bring NVIDIA Groq 3 LPX and Vera Rubin NVL72 to Market-->
+5. [Groq 率先将 NVIDIA Groq 3 LPX 与 Vera Rubin NVL72 推向市场](https://groq.com/blog/groq-among-the-first-to-bring-nvidia-groq-3-lpx-and-vera-rubin-nvl72-to-market)（2026-08-24） <!--orig:Groq Among the First to Bring NVIDIA Groq 3 LPX and Vera Rubin NVL72 to Market-->
+6. [MiniMax M2.7（企业版）](https://console.groq.com/docs/changelog.md#minimax-m27-enterprise)（2026-08-10） <!--orig:MiniMax M2.7 (Enterprise)-->
+7. [输入与输出 Token 速率限制（ITPM / OTPM）](https://console.groq.com/docs/changelog.md#input-and-output-token-rate-limits-itpm--otpm)（2026-08-10） <!--orig:Input and Output Token Rate Limits (ITPM / OTPM)-->
+8. [Llama 3.1 8B Instant 与 Llama 3.3 70B Versatile](https://console.groq.com/docs/changelog.md#llama-31-8b-instant-and-llama-33-70b-versatile)（2026-08-10） <!--orig:Llama 3.1 8B Instant and Llama 3.3 70B Versatile-->
+9. [Qwen 3 32B 与 Llama 4 Scout 17B](https://console.groq.com/docs/changelog.md#qwen-3-32b-and-llama-4-scout-17b)（2026-08-10） <!--orig:Qwen 3 32B and Llama 4 Scout 17B-->
+10. [Compound browser_automation 工具](https://console.groq.com/docs/changelog.md#compound-browserautomation-tool)（2026-08-10） <!--orig:Compound browser\_automation Tool-->
+11. [Python SDK v1.6.0 与 TypeScript SDK v1.5.0](https://console.groq.com/docs/changelog.md#python-sdk-v160-and-typescript-sdk-v150)（2026-08-10） <!--orig:Python SDK v1.6.0 and TypeScript SDK v1.5.0-->
+12. [2026 年第一季度变更日志条目](https://github.com/groq/groq-changelog/commit/abaa8395286b622a837adb5d6b44709845d1edba)（2026-05-06） <!--orig:Q1 2026 changelog entries (#19) · groq/groq-changelog@abaa839 · GitHub-->
+13. [MiniMax M2.5 与 Qwen3-VL 32B Instruct（企业版）](https://console.groq.com/docs/changelog.md#minimax-m25-and-qwen3vl-32b-instruct-enterprise)（2026-04-18） <!--orig:MiniMax M2.5 and Qwen3-VL 32B Instruct (Enterprise)-->
+14. [Orpheus Arabic Saudi 新增语音](https://console.groq.com/docs/changelog.md#new-voices-for-orpheus-arabic-saudi)（2026-04-18） <!--orig:New Voices for Orpheus Arabic Saudi-->
+15. [Python SDK v1.2.0 与 TypeScript SDK v1.1.2](https://console.groq.com/docs/changelog.md#python-sdk-v120-and-typescript-sdk-v112)（2026-04-18） <!--orig:Python SDK v1.2.0 and TypeScript SDK v1.1.2-->
 16. [GroqCloud：持续扩容以满足需求](https://groq.com/blog/groqcloud-expanding-to-meet-demand)（2026-02-16） <!--orig:GroqCloud: Expanding to Meet Demand-->
 17. [从 PlayAI 到 Orpheus TTS 的平台范围迁移](https://console.groq.com/docs/changelog.md#platformwide-migration-from-playai-to-orpheus-tts)（2026-01-30） <!--orig:Platform-wide Migration from PlayAI to Orpheus TTS-->
 18. [12-01-25 更新日志](https://github.com/groq/groq-changelog/commit/1820d161308546dffffa80bf32485202ffb64459)（2025-12-02） <!--orig:12-01-25 changelog (#18) · groq/groq-changelog@1820d16 · GitHub-->
@@ -84,6 +84,6 @@
 73. [LLM 中的上下文长度：优化企业 AI 性能](https://groq.com/blog/the-crucial-role-of-context-length-in-large-language-models-for-business-applications)（2024-10-21） <!--orig:Context Length in LLMs: Optimize Business AI Performance-->
 74. [Groq 与沙特阿美合作建设全球最大 AI 数据中心](https://groq.com/blog/groq-aramco-data-center-partnership)（2024-09-12） <!--orig:Groq Partners with Aramco on World’s Largest AI Data Center-->
 75. [Groq 在其 LPU™ 推理引擎上发布 Meta Llama 3 Instruct AI 模型](https://groq.com/blog/12-hours-later-groq-is-running-llama-3-instruct-8-70b-by-meta-ai-on-its-lpu-inference-enginge)（2024-04-20） <!--orig:Groq Launches Meta's Llama 3 Instruct AI Models on LPU™ Inference Engine-->
-76. [Groq LPU 在基准测试中拿下延迟与吞吐量双冠](https://groq.com/blog/artificialanalysis-ai-llm-benchmark-doubles-axis-to-fit-new-groq-lpu-inference-engine-performance-results)（2024-03-08） <!--orig:Groq LPU Tops Latency & Throughput in Benchmark-->
+76. [Groq LPU 在基准测试中拿下延迟与吞吐量双冠](https://groq.com/blog/artificialanalysis-ai-llm-benchmark-doubles-axis-to-fit-new-groq-lpu-inference-engine-performance-results)（2024-02-08） <!--orig:Groq LPU Tops Latency & Throughput in Benchmark-->
 77. [Groq 为阿贡国家实验室将新冠药物研发提速 333 倍](https://groq.com/blog/groq-accelerates-covid-drug-discovery-333x-versus-legacy-solutions)（2021-12-16） <!--orig:Groq Accelerates COVID Drug Discovery by 333x for Argonne National Lab-->
 78. [为什么 AI 需要新的芯片架构](https://groq.com/blog/why-ai-requires-a-new-chip-architecture)（2019-10-22） <!--orig:Why AI Requires a New Chip Architecture-->

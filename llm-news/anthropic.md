@@ -192,34 +192,34 @@
 180. [调查我们网络安全评估中的三起真实世界事故](https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals)（2026-07-30） <!--orig:Investigating three incidents in our cybersecurity evaluations \ Anthropic-->
 181. [我们对开放权重模型的立场](https://www.anthropic.com/news/position-open-weights-models)（2026-07-27） <!--orig:Our position on open-weights models \ Anthropic-->
 182. [推出 Claude Opus 5](https://www.anthropic.com/news/claude-opus-5)（2026-07-24） <!--orig:Introducing Claude Opus 5 \ Anthropic-->
-183. [关于近期 Claude Code 质量报告的更新](https://www.anthropic.com/engineering/april-23-postmortem)（2026-04-23） <!--orig:An update on recent Claude Code quality reports \ Anthropic-->
-184. [Project Deal：由 Claude 运营的市场实验](https://www.anthropic.com/features/project-deal)（2026-04-21） <!--orig:Project Deal: our Claude-run marketplace experiment-->
-185. [扩展 Managed Agents：把「大脑」与「双手」解耦](https://www.anthropic.com/engineering/managed-agents)（2026-04-08） <!--orig:Scaling Managed Agents: Decoupling the brain from the hands \ Anthropic-->
-186. [我们如何构建 Claude Code auto 模式：一种更安全地跳过许可的方式](https://www.anthropic.com/engineering/claude-code-auto-mode)（2026-03-25） <!--orig:How we built Claude Code auto mode: a safer way to skip permissions \ Anthropic-->
-187. [长时段应用开发的 harness 设计](https://www.anthropic.com/engineering/harness-design-long-running-apps)（2026-03-24） <!--orig:Harness design for long-running application development \ Anthropic-->
-188. [Claude Opus 4.6 在 BrowseComp 上的评测感知](https://www.anthropic.com/engineering/eval-awareness-browsecomp)（2026-03-06） <!--orig:Eval awareness in Claude Opus 4.6’s BrowseComp performance \ Anthropic-->
-189. [Claude Code 的诞生](https://www.anthropic.com/features/making-of-claude-code)（2026-02-23） <!--orig:The making of Claude Code-->
-190. [量化 agentic 编码评测中的基础设施噪声](https://www.anthropic.com/engineering/infrastructure-noise)（2026-02-05） <!--orig:Quantifying infrastructure noise in agentic coding evals \ Anthropic-->
-191. [用一队并行的 Claude 构建一个 C 编译器](https://www.anthropic.com/engineering/building-c-compiler)（2026-02-05） <!--orig:Building a C compiler with a team of parallel Claudes \ Anthropic-->
-192. [NASA 首次用 AI 规划火星车行驶路线](https://www.anthropic.com/features/claude-on-mars)（2026-01-24） <!--orig:The first AI-planned drive on Mars-->
-193. [设计抗 AI 的技术评测](https://www.anthropic.com/engineering/AI-resistant-technical-evaluations)（2026-01-21） <!--orig:Designing AI resistant technical evaluations \ Anthropic-->
-194. [揭秘 AI agent 的评测](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)（2026-01-09） <!--orig:Demystifying evals for AI agents \ Anthropic-->
-195. [长时间运行 agent 的有效 harness](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)（2025-11-26） <!--orig:Effective harnesses for long-running agents \ Anthropic-->
-196. [Claude 开发者平台推出高级工具使用功能](https://www.anthropic.com/engineering/advanced-tool-use)（2025-11-24） <!--orig:Introducing advanced tool use on the Claude Developer Platform \ Anthropic-->
-197. [用 MCP 结合代码执行：构建更高效的 agent](https://www.anthropic.com/engineering/code-execution-with-mcp)（2025-11-04） <!--orig:Code execution with MCP: building more efficient AI agents \ Anthropic-->
-198. [超越许可提示：让 Claude Code 更安全、更自主](https://www.anthropic.com/engineering/claude-code-sandboxing)（2025-10-20） <!--orig:Making Claude Code more secure and autonomous with sandboxing \ Anthropic-->
-199. [用 Agent Skills 为 agent 装备现实世界的能力](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills)（2025-10-16） <!--orig:Equipping agents for the real world with Agent Skills \ Anthropic-->
-200. [为 AI agent 做有效的上下文工程](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2025-09-29） <!--orig:Effective context engineering for AI agents \ Anthropic-->
-201. [近期三起故障的复盘报告](https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues)（2025-09-17） <!--orig:A postmortem of three recent issues \ Anthropic-->
-202. [为 agent 编写高效的工具——借助 agent](https://www.anthropic.com/engineering/writing-tools-for-agents)（2025-09-11） <!--orig:Writing effective tools for AI agents—using AI agents \ Anthropic-->
-203. [桌面扩展：为 Claude Desktop 一键安装 MCP 服务器](https://www.anthropic.com/engineering/desktop-extensions)（2025-06-26） <!--orig:Claude Desktop Extensions: One-click MCP server installation for Claude Desktop \ Anthropic-->
-204. [我们如何构建多 agent 研究系统](https://www.anthropic.com/engineering/multi-agent-research-system)（2025-06-13） <!--orig:How we built our multi-agent research system \ Anthropic-->
-205. [Claude Code 最佳实践](https://www.anthropic.com/engineering/claude-code-best-practices)（2025-04-18） <!--orig:Best practices for Claude Code-->
-206. [「think」工具：让 Claude 在复杂工具使用情境中停下来思考](https://www.anthropic.com/engineering/claude-think-tool)（2025-03-20） <!--orig:The "think" tool: Enabling Claude to stop and think \ Anthropic-->
-207. [用 Claude 3.5 Sonnet 在 SWE-bench Verified 上抬高标杆](https://www.anthropic.com/engineering/swe-bench-sonnet)（2025-01-06） <!--orig:Claude SWE-Bench Performance \ Anthropic-->
-208. [构建高效的 agent](https://www.anthropic.com/engineering/building-effective-agents)（2024-12-19） <!--orig:Building Effective AI Agents \ Anthropic-->
-209. [推出 Contextual Retrieval（上下文检索）](https://www.anthropic.com/engineering/contextual-retrieval)（2024-09-19） <!--orig:Contextual Retrieval in AI Systems \ Anthropic-->
-210. [产品发布公告](https://claude.com/blog-category/announcements) <!--orig:Product announcements Category-->
-211. [西班牙语（西班牙）](https://claude.com/es/blog) <!--orig:Español (España)-->
-212. [发布我们更新后的负责任扩展政策](https://www.anthropic.com/news/announcing-our-updated-responsible-scaling-policy) <!--orig:Announcing our updated Responsible Scaling Policy \ Anthropic-->
-213. [我们如何在各产品中约束 Claude](https://www.anthropic.com/engineering/how-we-contain-claude) <!--orig:How we contain Claude across products \ Anthropic-->
+183. [我们如何在各产品中约束 Claude](https://www.anthropic.com/engineering/how-we-contain-claude)（2026-05-25） <!--orig:How we contain Claude across products \ Anthropic-->
+184. [关于近期 Claude Code 质量报告的更新](https://www.anthropic.com/engineering/april-23-postmortem)（2026-04-23） <!--orig:An update on recent Claude Code quality reports \ Anthropic-->
+185. [Project Deal：由 Claude 运营的市场实验](https://www.anthropic.com/features/project-deal)（2026-04-21） <!--orig:Project Deal: our Claude-run marketplace experiment-->
+186. [扩展 Managed Agents：把「大脑」与「双手」解耦](https://www.anthropic.com/engineering/managed-agents)（2026-04-08） <!--orig:Scaling Managed Agents: Decoupling the brain from the hands \ Anthropic-->
+187. [我们如何构建 Claude Code auto 模式：一种更安全地跳过许可的方式](https://www.anthropic.com/engineering/claude-code-auto-mode)（2026-03-25） <!--orig:How we built Claude Code auto mode: a safer way to skip permissions \ Anthropic-->
+188. [长时段应用开发的 harness 设计](https://www.anthropic.com/engineering/harness-design-long-running-apps)（2026-03-24） <!--orig:Harness design for long-running application development \ Anthropic-->
+189. [Claude Opus 4.6 在 BrowseComp 上的评测感知](https://www.anthropic.com/engineering/eval-awareness-browsecomp)（2026-03-06） <!--orig:Eval awareness in Claude Opus 4.6’s BrowseComp performance \ Anthropic-->
+190. [Claude Code 的诞生](https://www.anthropic.com/features/making-of-claude-code)（2026-02-23） <!--orig:The making of Claude Code-->
+191. [量化 agentic 编码评测中的基础设施噪声](https://www.anthropic.com/engineering/infrastructure-noise)（2026-02-05） <!--orig:Quantifying infrastructure noise in agentic coding evals \ Anthropic-->
+192. [用一队并行的 Claude 构建一个 C 编译器](https://www.anthropic.com/engineering/building-c-compiler)（2026-02-05） <!--orig:Building a C compiler with a team of parallel Claudes \ Anthropic-->
+193. [NASA 首次用 AI 规划火星车行驶路线](https://www.anthropic.com/features/claude-on-mars)（2026-01-24） <!--orig:The first AI-planned drive on Mars-->
+194. [设计抗 AI 的技术评测](https://www.anthropic.com/engineering/AI-resistant-technical-evaluations)（2026-01-21） <!--orig:Designing AI resistant technical evaluations \ Anthropic-->
+195. [揭秘 AI agent 的评测](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)（2026-01-09） <!--orig:Demystifying evals for AI agents \ Anthropic-->
+196. [长时间运行 agent 的有效 harness](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)（2025-11-26） <!--orig:Effective harnesses for long-running agents \ Anthropic-->
+197. [Claude 开发者平台推出高级工具使用功能](https://www.anthropic.com/engineering/advanced-tool-use)（2025-11-24） <!--orig:Introducing advanced tool use on the Claude Developer Platform \ Anthropic-->
+198. [用 MCP 结合代码执行：构建更高效的 agent](https://www.anthropic.com/engineering/code-execution-with-mcp)（2025-11-04） <!--orig:Code execution with MCP: building more efficient AI agents \ Anthropic-->
+199. [超越许可提示：让 Claude Code 更安全、更自主](https://www.anthropic.com/engineering/claude-code-sandboxing)（2025-10-20） <!--orig:Making Claude Code more secure and autonomous with sandboxing \ Anthropic-->
+200. [用 Agent Skills 为 agent 装备现实世界的能力](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills)（2025-10-16） <!--orig:Equipping agents for the real world with Agent Skills \ Anthropic-->
+201. [为 AI agent 做有效的上下文工程](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2025-09-29） <!--orig:Effective context engineering for AI agents \ Anthropic-->
+202. [近期三起故障的复盘报告](https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues)（2025-09-17） <!--orig:A postmortem of three recent issues \ Anthropic-->
+203. [为 agent 编写高效的工具——借助 agent](https://www.anthropic.com/engineering/writing-tools-for-agents)（2025-09-11） <!--orig:Writing effective tools for AI agents—using AI agents \ Anthropic-->
+204. [桌面扩展：为 Claude Desktop 一键安装 MCP 服务器](https://www.anthropic.com/engineering/desktop-extensions)（2025-06-26） <!--orig:Claude Desktop Extensions: One-click MCP server installation for Claude Desktop \ Anthropic-->
+205. [我们如何构建多 agent 研究系统](https://www.anthropic.com/engineering/multi-agent-research-system)（2025-06-13） <!--orig:How we built our multi-agent research system \ Anthropic-->
+206. [Claude Code 最佳实践](https://www.anthropic.com/engineering/claude-code-best-practices)（2025-04-18） <!--orig:Best practices for Claude Code-->
+207. [「think」工具：让 Claude 在复杂工具使用情境中停下来思考](https://www.anthropic.com/engineering/claude-think-tool)（2025-03-20） <!--orig:The "think" tool: Enabling Claude to stop and think \ Anthropic-->
+208. [用 Claude 3.5 Sonnet 在 SWE-bench Verified 上抬高标杆](https://www.anthropic.com/engineering/swe-bench-sonnet)（2025-01-06） <!--orig:Claude SWE-Bench Performance \ Anthropic-->
+209. [构建高效的 agent](https://www.anthropic.com/engineering/building-effective-agents)（2024-12-19） <!--orig:Building Effective AI Agents \ Anthropic-->
+210. [发布我们更新后的负责任扩展政策](https://www.anthropic.com/news/announcing-our-updated-responsible-scaling-policy)（2024-10-15） <!--orig:Announcing our updated Responsible Scaling Policy \ Anthropic-->
+211. [推出 Contextual Retrieval（上下文检索）](https://www.anthropic.com/engineering/contextual-retrieval)（2024-09-19） <!--orig:Contextual Retrieval in AI Systems \ Anthropic-->
+212. [产品发布公告](https://claude.com/blog-category/announcements) <!--orig:Product announcements Category-->
+213. [西班牙语（西班牙）](https://claude.com/es/blog) <!--orig:Español (España)-->

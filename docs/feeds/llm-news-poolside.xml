@@ -7,56 +7,12 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-poolside.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Tue, 28 Jul 2026 00:00:00 +0000</lastBuildDate>
-    <item>
-      <title>Poolside on Dell：在您的边界内实现前沿人工智能的有效途径</title>
-      <link>https://poolside.ai/blog/poolside-on-dell</link>
-      <guid isPermaLink="true">https://poolside.ai/blog/poolside-on-dell</guid>
-      <pubDate>Tue, 28 Jul 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Poolside on Dell: an efficient path for frontier AI inside your boundary</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=poolside/4040529e5942&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/4040529e5942&amp;lang=en">English</a></p>
-<h1>Poolside on Dell：在您的边界内实现前沿人工智能的有效途径</h1>
-<p>大多数企业级 AI 的讨论仍然始于一个云端假设：模型住在别处，数据去往模型，工作通过 API 完成。这一默认设置把许多组织推向了它们本不必面对的取舍：在能力与控制、速度与安全、实验与治理之间做选择——同时创造出一种让 AI 的经济性随 token 消耗线性增长的成本结构。</p>
-<p>运行在 Dell 上的 Poolside 为客户提供另一条路径：在自己边界内运行的前沿 AI，企业可以在更靠近自身数据的位置安全地生成 token，获得更好的性能、更强的治理和更可预测的经济性。它构建在 Dell 的企业级基础设施之上，底下是 NVIDIA 的加速计算平台、网络和 AI 软件，上面是 Poolside 的安全 agent 平台。</p>
-<p>对于高度受监管的团队，这很重要，因为它们的要求往往没有商量余地。国防、情报、金融服务、医疗和关键基础设施组织所处的环境里，敏感代码和数据不能脱离客户的掌控。气隙网络、STIG 加固镜像、获批硬件清单、已有的 ATO 边界、成型的采购路径，这些都不是边缘情况，它们就是运营模式本身。</p>
-<p>但本地部署的理由比监管指令宽泛得多。agentic AI 可能消耗好几个数量级的 token，而且它不是一份干净、可预测的 API 负载。随着采用规模扩大，agent 运行得更久、走更多步骤、调用更多工具，有时在产出有用结果之前已经做了大量工作。在按量计费的模型下，这种 token 的不确定性会直接变成成本的不确定性。</p>
-<p>有了本地部署，组织可以围绕已知的基础设施成本做规划，通过更高的利用率改善 token 经济性，并在自己的运营模式内部治理可用性，而不必依赖共享容量、上游限流或某家厂商的发布排期。团队不必把每一次用量上升都当成新的预算风险，而是可以专注于让 agent 在创造价值的位置上干活。</p>
-<p>访问与审计遵循同样的逻辑。身份经由既有的身份提供商流转。轨迹日志落在现有的安全工具里，包括 SIEM。数据留存遵循组织既有的策略。整个部署没有任何一环处在安全团队世界模型之外，因为没有任何一环被要求如此。贯穿其中的主线是控制。对于运行关键负载的组织，AI 必须运行在它们已经信任的高效基础设施、安全边界和运营模式之内。这不是配置上的偏好，而是能否使用 AI 的先决条件。</p>
-<p>大多数 AI 工具仍然假设相反的前提：团队可以把工作发到某个云服务，围绕某家厂商去调整自己的控制，或者接受对 agent 如何运作的有限可见性。</p>
-<p>正是这道差距决定了我们以这样的方式构建 Poolside，也决定了我们与 Dell 的合作为何重要。</p>
-<h2>最难的部署教会我们的事</h2>
-<p>差不多两年前，有人问 Poolside 能否把前沿 AI 带进大多数厂商从未触及的环境：气隙、STIG 加固、涉密、主权。在不到九个月里，Poolside 从原型走到了全球最安全的环境之一内部、拿到 ATO 批准的生产部署。我们认识到，这类部署没有统一的模板；但我们也证明了，路径是存在的。</p>
-<p>那部分工作塑造了我们对技术栈每一层的思考方式。Ubuntu 和 RHEL 按 DISA STIG 加固。RKE2 跑在涉密 Kubernetes 基线上。完全气隙运行，没有任何出站调用。身份、加密 secrets、对象存储和本地容器镜像仓库全部打包在边界之内。凭据在运行时注入，并自动从输出、日志和 agent 轨迹中脱敏。每一个 agent 动作都被记录成可检索的轨迹，可导出到组织的 SIEM。这些没有一样是事后补装的，它们是我们出发的地基，因为我们为之构建的那些团队把安全当作先决条件，而不是一个功能。</p>
-<p>此后我们一直在更难的问题上推进。我们的推理层是 vLLM 的自研变体，在客户实际运行的负载上比上游快得多，而且这个差距还在持续拉大。结果是单个节点在 SLA 之内能服务更多开发者，并且我们每交付一个版本，计算足迹都更高效。在这套足迹的最小一端，我们在 Dell Pro Max GB10 或 <a href="https://www.nvidia.com/en-us/products/workstations/dgx-spark/">NVIDIA DGX Spark</a> 这类边缘级硬件上运行我们的 Laguna XS 模型，早期结果很有力，针对的正是单开发者和小型团队的用例——这些场景此前没有合适又负担得起的本地方案。</p>
-<p>这条轨迹是一以贯之的：越来越多的 AI 技术栈正在离开远端云服务，进入客户自己掌控的基础设施，从安全的数据中心到更小的本地部署足迹。</p>
-<h2>Poolside on Dell</h2>
-<p>在 Dell 硬件上，Poolside 以交钥匙系统的形式交付，有两种配置。合适的路径取决于客户已经拥有什么样的基础设施，以及他们希望我们带来多少。</p>
-<p><strong>单节点 RKE2，完全自包含。 </strong>运行 Poolside 所需的一切都随交付包一起提供：跑在 STIG 加固 Ubuntu 上的 RKE2 Kubernetes 集群、PostgreSQL、承担 S3 兼容对象存储的 SeaweedFS、承担身份的 Keycloak、cert-manager、NVIDIA GPU operator、本地容器镜像仓库、推理栈，以及 Poolside Console。客户提供硬件。没有外部依赖，没有出站网络要求。大多数国防、情报和涉密客户走的是这条路，因为它能干净地落进已有的 ATO 边界之内。</p>
-<p><strong>用 Helm 装在客户的 Kubernetes 上，灵活。 </strong>对于运行自己 Kubernetes 平台的企业客户——无论是上游发行版、Red Hat OpenShift 还是托管的同类产品——由客户提供周边基础设施：容器镜像仓库、身份提供商、PostgreSQL、证书管理、ingress、storage class 以及 GPU operator。</p>
-<p>Poolside 通过 Helm 安装在它们之上。同一个平台，同一个 Console，同一套审计模型。变化的只是我们带来的部分与客户已经就位的部分之间的那道接缝。</p>
-<p>对于要把 Poolside 服务给数千名开发者的组织，我们也支持在 Dell 硬件上做多节点集群。多个企业机架节点作为一个 Poolside 集群运行，推理与平台服务分布在它们之间，同时向每一位用户呈现同一个 Console 和同一套审计模型。当单节点足迹无法覆盖全部用户群体、但部署又必须留在客户边界之内时，大型企业和联邦项目办公室走的就是这条路。</p>
-<h2>推出面向 Dell AI Factory 的 Poolside Blueprint</h2>
-<p>Dell 客户现在有了一条从采购订单到跑起来的部署之间更可复制的路径。</p>
-<p>面向 <a href="https://www.dell.com/en-us/dt/corporate/newsroom/announcements/detailpage.press-releases~usa~2026~03~dell-ai-factory-with-nvidia-delivers-proven-path-to-enterprise-ai-roi.htm">Dell AI Factory with NVIDIA</a> 的 Poolside Blueprint 是一套经过 Dell 验证的部署自动化，收录在 <a href="https://www.dell.com/en-us/lp/dt/automation-platform">Dell Automation Platform</a> 目录里。它把 Poolside 的安装包进 Dell 标准的编排、生命周期和验证工作流之中。一个预检校验器会在安装继续之前确认客户的硬件与周边基础设施符合该平台的要求。随后 Blueprint 按照 Dell 客户在其他 Dell AI Factory 解决方案上已经在用的同一套自动化模式，在其之上部署 Poolside。</p>
-<p>对于通过 <a href="https://www.dell.com/en-us/dt/corporate/newsroom/announcements/detailpage.press-releases~usa~2026~03~dell-ai-factory-with-nvidia-delivers-proven-path-to-enterprise-ai-roi.htm">Dell AI Factory with NVIDIA</a> 采购的客户，这带来了一条从硬件交付到运行中、受治理的 Poolside 环境的更可复制路径。Dell 带来企业级基础设施和部署自动化。NVIDIA 带来加速计算、网络和 AI 软件。Poolside 带来运行在其上的安全 agent 平台。合在一起，这给了客户一条从采购订单到生产部署更清晰的路线：安装前的未知项更少，途中的定制集成工作也更少。</p>
-<h2>从客户现状出发</h2>
-<p>高效部署只是通往生产的一半，另一半是采购。</p>
-<p>公共部门和受监管的企业买家，通常通过既有的合同载体、OEM 协议以及经销商关系来采用新技术，而这些他们的采购与安全团队早已熟悉。对于已经在大规模采购 Dell 基础设施的客户，Poolside on Dell AI Factory with NVIDIA 给了他们一条更熟悉的采用路线：它能与既有的采购动作对齐，而不必把每一次部署都强行塞进一条全新的厂商路径。这对客户团队很重要，因为采用安全 AI 的障碍很少只在技术层面，它同样在运营、商业和流程层面。从已获批的基础设施到受治理的部署这条路越顺，客户就能越快从评估走到真正的使用。</p>
-<h2>多条路径中的一条</h2>
-<p>Dell 硬件是 Poolside Platform 四条部署路径之一。客户也可以在自己的裸金属上部署 Poolside，在 AWS、Azure 或 Google Cloud 上已有的 VPC 内部署，或者通过 Helm 部署在客户自备的 NVIDIA AI 基础设施上。同样的基础模型、同样的 Console、同样的 agent 编排、同样的审计轨迹，在所有这些路径上都是一致的。</p>
-<p>这之所以重要，是因为这段旅程很少在同一处开始并在同一处结束。一个组织可能从安全机房里的一台塔式服务器起步，随着用户规模增长扩展到企业机架，再为一项相邻的、敏感度较低的工作接入某个区域的 VPC——全程都不需要更换底层平台。Poolside Platform 从一开始就是为这一点而设计的。</p>
-<h2>这让什么成为可能</h2>
-<p>对于那些数据、工作流和采购路径要求 AI 必须在自己边界内运行的客户，Poolside on Dell AI Factory with NVIDIA 满足这一要求的每一个部分。硬件是经过认证的。部署路径是经过验证的。平台就是为那些 cloud-first AI 工具往往难以采用、甚至无法采用的环境而构建的。而从第一天起，客户就保有着模型权重、审计轨迹、运维控制权，以及更高效的 token 经济性。</p>
-<p>对这些组织而言，本地的前沿 AI 就应该是这个样子。</p>
-<p><a href="https://poolside.ai/enterprise">→ 了解更多关于 Poolside Platform 的信息</a></p>
-<p><a href="https://poolside.ai/contact">→ 和我们聊聊在你的环境里部署 Poolside</a></p>
-<p>如果你正在琢磨这件事在你自己的基础设施里可以怎么运转，直接给我发邮件到 <a href="mailto:colin@poolside.ai">colin@poolside.ai</a></p>]]></content:encoded>
-    </item>
+    <lastBuildDate>Thu, 02 Jul 2026 00:00:00 +0000</lastBuildDate>
     <item>
       <title>推出 Laguna XS 2.1</title>
       <link>https://poolside.ai/blog/introducing-laguna-xs-2-1</link>
       <guid isPermaLink="true">https://poolside.ai/blog/introducing-laguna-xs-2-1</guid>
-      <pubDate>Tue, 21 Jul 2026 00:00:00 +0000</pubDate>
+      <pubDate>Thu, 02 Jul 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Introducing Laguna XS 2.1</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=poolside/ff526afb348f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/ff526afb348f&amp;lang=en">English</a></p>
 <h1>Introducing Laguna XS 2.1</h1>
@@ -97,10 +53,54 @@
 <ul><li>对每个基准上的所有对比模型，我们采用的都是公开引用到的最高分。所有情况下这些都是发布博文或同等材料里公布的官方分数，例外是 gpt-oss-120b 和 Claude Haiku 4.5：它们在 SWE-Bench Pro 和 Terminal-Bench 2.0 上的最高公布（verified）分数来自各自的官方排行榜。</li></ul>]]></content:encoded>
     </item>
     <item>
+      <title>Poolside on Dell：在您的边界内实现前沿人工智能的有效途径</title>
+      <link>https://poolside.ai/blog/poolside-on-dell</link>
+      <guid isPermaLink="true">https://poolside.ai/blog/poolside-on-dell</guid>
+      <pubDate>Thu, 28 May 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Poolside on Dell: an efficient path for frontier AI inside your boundary</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=poolside/4040529e5942&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/4040529e5942&amp;lang=en">English</a></p>
+<h1>Poolside on Dell：在您的边界内实现前沿人工智能的有效途径</h1>
+<p>大多数企业级 AI 的讨论仍然始于一个云端假设：模型住在别处，数据去往模型，工作通过 API 完成。这一默认设置把许多组织推向了它们本不必面对的取舍：在能力与控制、速度与安全、实验与治理之间做选择——同时创造出一种让 AI 的经济性随 token 消耗线性增长的成本结构。</p>
+<p>运行在 Dell 上的 Poolside 为客户提供另一条路径：在自己边界内运行的前沿 AI，企业可以在更靠近自身数据的位置安全地生成 token，获得更好的性能、更强的治理和更可预测的经济性。它构建在 Dell 的企业级基础设施之上，底下是 NVIDIA 的加速计算平台、网络和 AI 软件，上面是 Poolside 的安全 agent 平台。</p>
+<p>对于高度受监管的团队，这很重要，因为它们的要求往往没有商量余地。国防、情报、金融服务、医疗和关键基础设施组织所处的环境里，敏感代码和数据不能脱离客户的掌控。气隙网络、STIG 加固镜像、获批硬件清单、已有的 ATO 边界、成型的采购路径，这些都不是边缘情况，它们就是运营模式本身。</p>
+<p>但本地部署的理由比监管指令宽泛得多。agentic AI 可能消耗好几个数量级的 token，而且它不是一份干净、可预测的 API 负载。随着采用规模扩大，agent 运行得更久、走更多步骤、调用更多工具，有时在产出有用结果之前已经做了大量工作。在按量计费的模型下，这种 token 的不确定性会直接变成成本的不确定性。</p>
+<p>有了本地部署，组织可以围绕已知的基础设施成本做规划，通过更高的利用率改善 token 经济性，并在自己的运营模式内部治理可用性，而不必依赖共享容量、上游限流或某家厂商的发布排期。团队不必把每一次用量上升都当成新的预算风险，而是可以专注于让 agent 在创造价值的位置上干活。</p>
+<p>访问与审计遵循同样的逻辑。身份经由既有的身份提供商流转。轨迹日志落在现有的安全工具里，包括 SIEM。数据留存遵循组织既有的策略。整个部署没有任何一环处在安全团队世界模型之外，因为没有任何一环被要求如此。贯穿其中的主线是控制。对于运行关键负载的组织，AI 必须运行在它们已经信任的高效基础设施、安全边界和运营模式之内。这不是配置上的偏好，而是能否使用 AI 的先决条件。</p>
+<p>大多数 AI 工具仍然假设相反的前提：团队可以把工作发到某个云服务，围绕某家厂商去调整自己的控制，或者接受对 agent 如何运作的有限可见性。</p>
+<p>正是这道差距决定了我们以这样的方式构建 Poolside，也决定了我们与 Dell 的合作为何重要。</p>
+<h2>最难的部署教会我们的事</h2>
+<p>差不多两年前，有人问 Poolside 能否把前沿 AI 带进大多数厂商从未触及的环境：气隙、STIG 加固、涉密、主权。在不到九个月里，Poolside 从原型走到了全球最安全的环境之一内部、拿到 ATO 批准的生产部署。我们认识到，这类部署没有统一的模板；但我们也证明了，路径是存在的。</p>
+<p>那部分工作塑造了我们对技术栈每一层的思考方式。Ubuntu 和 RHEL 按 DISA STIG 加固。RKE2 跑在涉密 Kubernetes 基线上。完全气隙运行，没有任何出站调用。身份、加密 secrets、对象存储和本地容器镜像仓库全部打包在边界之内。凭据在运行时注入，并自动从输出、日志和 agent 轨迹中脱敏。每一个 agent 动作都被记录成可检索的轨迹，可导出到组织的 SIEM。这些没有一样是事后补装的，它们是我们出发的地基，因为我们为之构建的那些团队把安全当作先决条件，而不是一个功能。</p>
+<p>此后我们一直在更难的问题上推进。我们的推理层是 vLLM 的自研变体，在客户实际运行的负载上比上游快得多，而且这个差距还在持续拉大。结果是单个节点在 SLA 之内能服务更多开发者，并且我们每交付一个版本，计算足迹都更高效。在这套足迹的最小一端，我们在 Dell Pro Max GB10 或 <a href="https://www.nvidia.com/en-us/products/workstations/dgx-spark/">NVIDIA DGX Spark</a> 这类边缘级硬件上运行我们的 Laguna XS 模型，早期结果很有力，针对的正是单开发者和小型团队的用例——这些场景此前没有合适又负担得起的本地方案。</p>
+<p>这条轨迹是一以贯之的：越来越多的 AI 技术栈正在离开远端云服务，进入客户自己掌控的基础设施，从安全的数据中心到更小的本地部署足迹。</p>
+<h2>Poolside on Dell</h2>
+<p>在 Dell 硬件上，Poolside 以交钥匙系统的形式交付，有两种配置。合适的路径取决于客户已经拥有什么样的基础设施，以及他们希望我们带来多少。</p>
+<p><strong>单节点 RKE2，完全自包含。 </strong>运行 Poolside 所需的一切都随交付包一起提供：跑在 STIG 加固 Ubuntu 上的 RKE2 Kubernetes 集群、PostgreSQL、承担 S3 兼容对象存储的 SeaweedFS、承担身份的 Keycloak、cert-manager、NVIDIA GPU operator、本地容器镜像仓库、推理栈，以及 Poolside Console。客户提供硬件。没有外部依赖，没有出站网络要求。大多数国防、情报和涉密客户走的是这条路，因为它能干净地落进已有的 ATO 边界之内。</p>
+<p><strong>用 Helm 装在客户的 Kubernetes 上，灵活。 </strong>对于运行自己 Kubernetes 平台的企业客户——无论是上游发行版、Red Hat OpenShift 还是托管的同类产品——由客户提供周边基础设施：容器镜像仓库、身份提供商、PostgreSQL、证书管理、ingress、storage class 以及 GPU operator。</p>
+<p>Poolside 通过 Helm 安装在它们之上。同一个平台，同一个 Console，同一套审计模型。变化的只是我们带来的部分与客户已经就位的部分之间的那道接缝。</p>
+<p>对于要把 Poolside 服务给数千名开发者的组织，我们也支持在 Dell 硬件上做多节点集群。多个企业机架节点作为一个 Poolside 集群运行，推理与平台服务分布在它们之间，同时向每一位用户呈现同一个 Console 和同一套审计模型。当单节点足迹无法覆盖全部用户群体、但部署又必须留在客户边界之内时，大型企业和联邦项目办公室走的就是这条路。</p>
+<h2>推出面向 Dell AI Factory 的 Poolside Blueprint</h2>
+<p>Dell 客户现在有了一条从采购订单到跑起来的部署之间更可复制的路径。</p>
+<p>面向 <a href="https://www.dell.com/en-us/dt/corporate/newsroom/announcements/detailpage.press-releases~usa~2026~03~dell-ai-factory-with-nvidia-delivers-proven-path-to-enterprise-ai-roi.htm">Dell AI Factory with NVIDIA</a> 的 Poolside Blueprint 是一套经过 Dell 验证的部署自动化，收录在 <a href="https://www.dell.com/en-us/lp/dt/automation-platform">Dell Automation Platform</a> 目录里。它把 Poolside 的安装包进 Dell 标准的编排、生命周期和验证工作流之中。一个预检校验器会在安装继续之前确认客户的硬件与周边基础设施符合该平台的要求。随后 Blueprint 按照 Dell 客户在其他 Dell AI Factory 解决方案上已经在用的同一套自动化模式，在其之上部署 Poolside。</p>
+<p>对于通过 <a href="https://www.dell.com/en-us/dt/corporate/newsroom/announcements/detailpage.press-releases~usa~2026~03~dell-ai-factory-with-nvidia-delivers-proven-path-to-enterprise-ai-roi.htm">Dell AI Factory with NVIDIA</a> 采购的客户，这带来了一条从硬件交付到运行中、受治理的 Poolside 环境的更可复制路径。Dell 带来企业级基础设施和部署自动化。NVIDIA 带来加速计算、网络和 AI 软件。Poolside 带来运行在其上的安全 agent 平台。合在一起，这给了客户一条从采购订单到生产部署更清晰的路线：安装前的未知项更少，途中的定制集成工作也更少。</p>
+<h2>从客户现状出发</h2>
+<p>高效部署只是通往生产的一半，另一半是采购。</p>
+<p>公共部门和受监管的企业买家，通常通过既有的合同载体、OEM 协议以及经销商关系来采用新技术，而这些他们的采购与安全团队早已熟悉。对于已经在大规模采购 Dell 基础设施的客户，Poolside on Dell AI Factory with NVIDIA 给了他们一条更熟悉的采用路线：它能与既有的采购动作对齐，而不必把每一次部署都强行塞进一条全新的厂商路径。这对客户团队很重要，因为采用安全 AI 的障碍很少只在技术层面，它同样在运营、商业和流程层面。从已获批的基础设施到受治理的部署这条路越顺，客户就能越快从评估走到真正的使用。</p>
+<h2>多条路径中的一条</h2>
+<p>Dell 硬件是 Poolside Platform 四条部署路径之一。客户也可以在自己的裸金属上部署 Poolside，在 AWS、Azure 或 Google Cloud 上已有的 VPC 内部署，或者通过 Helm 部署在客户自备的 NVIDIA AI 基础设施上。同样的基础模型、同样的 Console、同样的 agent 编排、同样的审计轨迹，在所有这些路径上都是一致的。</p>
+<p>这之所以重要，是因为这段旅程很少在同一处开始并在同一处结束。一个组织可能从安全机房里的一台塔式服务器起步，随着用户规模增长扩展到企业机架，再为一项相邻的、敏感度较低的工作接入某个区域的 VPC——全程都不需要更换底层平台。Poolside Platform 从一开始就是为这一点而设计的。</p>
+<h2>这让什么成为可能</h2>
+<p>对于那些数据、工作流和采购路径要求 AI 必须在自己边界内运行的客户，Poolside on Dell AI Factory with NVIDIA 满足这一要求的每一个部分。硬件是经过认证的。部署路径是经过验证的。平台就是为那些 cloud-first AI 工具往往难以采用、甚至无法采用的环境而构建的。而从第一天起，客户就保有着模型权重、审计轨迹、运维控制权，以及更高效的 token 经济性。</p>
+<p>对这些组织而言，本地的前沿 AI 就应该是这个样子。</p>
+<p><a href="https://poolside.ai/enterprise">→ 了解更多关于 Poolside Platform 的信息</a></p>
+<p><a href="https://poolside.ai/contact">→ 和我们聊聊在你的环境里部署 Poolside</a></p>
+<p>如果你正在琢磨这件事在你自己的基础设施里可以怎么运转，直接给我发邮件到 <a href="mailto:colin@poolside.ai">colin@poolside.ai</a></p>]]></content:encoded>
+    </item>
+    <item>
       <title>长上下文更新：Laguna XS.2 和 M.1</title>
       <link>https://poolside.ai/blog/long-context-update-laguna-xs-2-and-m-1</link>
       <guid isPermaLink="true">https://poolside.ai/blog/long-context-update-laguna-xs-2-and-m-1</guid>
-      <pubDate>Thu, 02 Jul 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 26 May 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Long context update: Laguna XS.2 and M.1</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=poolside/ff1fa4a4aab1&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/ff1fa4a4aab1&amp;lang=en">English</a></p>
 <h1>长上下文更新：Laguna XS.2 和 M.1</h1>
@@ -134,7 +134,7 @@
       <title>AI，你的方式：引入 Poolside 平台</title>
       <link>https://poolside.ai/blog/introducing-the-poolside-platform</link>
       <guid isPermaLink="true">https://poolside.ai/blog/introducing-the-poolside-platform</guid>
-      <pubDate>Tue, 26 May 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 05 May 2026 00:00:00 +0000</pubDate>
       <description>原文标题：AI, your way: introducing the Poolside Platform</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=poolside/d0817db85cfd&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/d0817db85cfd&amp;lang=en">English</a></p>
 <h1>AI，你的方式：引入 Poolside 平台</h1>
@@ -162,7 +162,7 @@
       <title>Laguna XS.2 和 M.1：深入探讨</title>
       <link>https://poolside.ai/blog/laguna-a-deeper-dive</link>
       <guid isPermaLink="true">https://poolside.ai/blog/laguna-a-deeper-dive</guid>
-      <pubDate>Mon, 11 May 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 28 Apr 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Laguna XS.2 and M.1: A Deeper Dive</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=poolside/7363379c0fa6&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/7363379c0fa6&amp;lang=en">English</a></p>
 <h1>Laguna XS.2 和 M.1：深入探讨</h1>
@@ -282,7 +282,7 @@
       <title>Laguna XS.2 和 Laguna M.1 简介</title>
       <link>https://poolside.ai/blog/introducing-laguna-xs2-m1</link>
       <guid isPermaLink="true">https://poolside.ai/blog/introducing-laguna-xs2-m1</guid>
-      <pubDate>Tue, 05 May 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 28 Apr 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Introducing Laguna XS.2 and Laguna M.1</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=poolside/76937b4601ad&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/76937b4601ad&amp;lang=en">English</a></p>
 <h1>Laguna XS.2 和 Laguna M.1 简介</h1>
@@ -351,7 +351,7 @@
       <title>称手工具：在 Grace Blackwell 上做 C2C 激活值卸载</title>
       <link>https://poolside.ai/blog/tools-of-the-trade-c2c-activation-offloading-on-grace-blackwell</link>
       <guid isPermaLink="true">https://poolside.ai/blog/tools-of-the-trade-c2c-activation-offloading-on-grace-blackwell</guid>
-      <pubDate>Tue, 28 Apr 2026 00:00:00 +0000</pubDate>
+      <pubDate>Wed, 18 Mar 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Tools of the Trade: C2C Activation Offloading on Grace Blackwell</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=poolside/4af6dbeb4b91&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/4af6dbeb4b91&amp;lang=en">English</a></p>
 <h1>Tools of the Trade: C2C Activation Offloading on Grace Blackwell</h1>
@@ -727,7 +727,7 @@
       <title>宣布收购 Fern Labs</title>
       <link>https://poolside.ai/blog/fern-labs-acquisition</link>
       <guid isPermaLink="true">https://poolside.ai/blog/fern-labs-acquisition</guid>
-      <pubDate>Tue, 28 Apr 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 18 Nov 2025 00:00:00 +0000</pubDate>
       <description>原文标题：Announcing the acquisition of Fern Labs</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=poolside/0eef2aa0292a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/0eef2aa0292a&amp;lang=en">English</a></p>
 <h1>宣布收购 Fern Labs</h1>
@@ -750,10 +750,31 @@
 <p>走到那一步需要规模化地部署并从这些部署中学习，从而弥合实验室研究与真实企业价值之间的差距。在 Poolside 增长的关键节点上能有 Fern Labs 加入团队，我们无比兴奋。</p>]]></content:encoded>
     </item>
     <item>
+      <title>利用 Redpanda 实现代理企业</title>
+      <link>https://poolside.ai/blog/partnering-with-redpanda</link>
+      <guid isPermaLink="true">https://poolside.ai/blog/partnering-with-redpanda</guid>
+      <pubDate>Tue, 28 Oct 2025 00:00:00 +0000</pubDate>
+      <description>原文标题：Enabling the Agentic Enterprise with Redpanda</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=poolside/56f0509a4769&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/56f0509a4769&amp;lang=en">English</a></p>
+<h1>利用 Redpanda 实现代理企业</h1>
+<p>我们很高兴宣布与 Redpanda 达成战略合作伙伴关系。Redpanda 是面向企业的领先流式数据平台，我们要通过智能体（agent）与多智能体系统，在后果最重大的环境中交付垂直整合的 AI：政府、国防以及 Global 2000 企业。</p>
+<p>Poolside 构建基础模型、智能体和编排系统，改变企业中工作完成的方式。我们与 Redpanda 的合作，让 300 多个企业数据源在所有环境中即时、安全地供我们的智能体调用。</p>
+<p>我们正在朝向一个未来努力：企业能够真正大规模部署智能体，也就是代理企业（agentic enterprise）的基础设施。在你的防火墙之内，对你数据拥有经授权且可追溯的访问，是硬性要求。Poolside 为你的头等重要的工作而设计——那些既要求信任与可审计、又不能在交付的智能水平上打折扣的工作。</p>
+<h2>为什么说数据访问是缺失的那一块</h2>
+<p>随着智能体能力越来越强，它们需要安全、一致的数据访问，才能在现代企业高度复杂的环境中解决最难的问题。最聪明的模型—智能体系统，其效果只取决于它能拿到的上下文，其安全程度只取决于底层的那套授权框架。</p>
+<p>这次合作把 Poolside 的单智能体与多智能体系统（智能）、我们基于策略的智能体编排（控制），以及 Redpanda 的流式数据网格与分布式日志（上下文）结合在了一起。</p>
+<p>得到结果是一支可控、可观测的智能体队伍：智能体运行在由 Poolside 基础模型驱动的推理层里；一个灵活、高性能的查询引擎（而不是固定不变的工具集合）；清晰的行动策略；以及集中式编排——复杂度在数据面（data plane）里被统一管理。</p>
+<p>对企业内数据访问的人和智能体实施最小权限控制，同时在性能与安全上不做任何妥协。企业可以放心地把 Poolside 和 Redpanda 带到自己最敏感的数据环境中，因为我们完整支持自带云（BYOC）、本地部署（on-premise）和气隙（air-gapped）环境。</p>
+<h2>我们如何协同工作</h2>
+<p>我们正在与 Redpanda 一起，在他们的数据平台之上构建对智能体友好的抽象层，并由 Redpanda 收购 Oxla 一事进一步加持。Redpanda Connect 负责从 300 多个来源做数据接入；Oxla 现在是 Redpanda 智能体数据平面（Agentic Data Plane，ADP）的一部分，它把强大的查询引擎直接放到智能体手边，让实时数据更容易被拉取、过滤并整理成上下文。</p>
+<p>在我们的联合架构中，企业侧的消费方可以订阅、检视并批准数据访问事件——从而在所有智能体与关键专有数据的交互中，实现人在回路（human-in-the-loop）的控制和扎实的取证能力。</p>
+<p>这次合作把我们的触达面扩展到企业中的各类知识工作，因为我们的智能体现几乎可以对任何能想到的数据源采取行动——同时具备完整的可观测性与完整的控制权。</p>]]></content:encoded>
+    </item>
+    <item>
       <title>最后的润色</title>
       <link>https://poolside.ai/blog/post-training-in-the-model-factory</link>
       <guid isPermaLink="true">https://poolside.ai/blog/post-training-in-the-model-factory</guid>
-      <pubDate>Wed, 18 Mar 2026 00:00:00 +0000</pubDate>
+      <pubDate>Mon, 25 Aug 2025 00:00:00 +0000</pubDate>
       <description>原文标题：The finishing touches</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=poolside/d35095d92056&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/d35095d92056&amp;lang=en">English</a></p>
 <h1>最后的润色</h1>
@@ -816,56 +837,10 @@
 <p>本系列文章需要 Poolside 几乎每一位工程师的参与。我们要感谢每个人对文章提出的用心评论与洞见；它们从你们的意见中受益极大。我们也要感谢设计团队为本系列的图表付出的不懈工作。最后，我们要感谢 Dagster、Neptune 和 Grafana 团队持续的支持与合作。</p>]]></content:encoded>
     </item>
     <item>
-      <title>利用 Redpanda 实现代理企业</title>
-      <link>https://poolside.ai/blog/partnering-with-redpanda</link>
-      <guid isPermaLink="true">https://poolside.ai/blog/partnering-with-redpanda</guid>
-      <pubDate>Tue, 18 Nov 2025 00:00:00 +0000</pubDate>
-      <description>原文标题：Enabling the Agentic Enterprise with Redpanda</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=poolside/56f0509a4769&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/56f0509a4769&amp;lang=en">English</a></p>
-<h1>利用 Redpanda 实现代理企业</h1>
-<p>我们很高兴宣布与 Redpanda 达成战略合作伙伴关系。Redpanda 是面向企业的领先流式数据平台，我们要通过智能体（agent）与多智能体系统，在后果最重大的环境中交付垂直整合的 AI：政府、国防以及 Global 2000 企业。</p>
-<p>Poolside 构建基础模型、智能体和编排系统，改变企业中工作完成的方式。我们与 Redpanda 的合作，让 300 多个企业数据源在所有环境中即时、安全地供我们的智能体调用。</p>
-<p>我们正在朝向一个未来努力：企业能够真正大规模部署智能体，也就是代理企业（agentic enterprise）的基础设施。在你的防火墙之内，对你数据拥有经授权且可追溯的访问，是硬性要求。Poolside 为你的头等重要的工作而设计——那些既要求信任与可审计、又不能在交付的智能水平上打折扣的工作。</p>
-<h2>为什么说数据访问是缺失的那一块</h2>
-<p>随着智能体能力越来越强，它们需要安全、一致的数据访问，才能在现代企业高度复杂的环境中解决最难的问题。最聪明的模型—智能体系统，其效果只取决于它能拿到的上下文，其安全程度只取决于底层的那套授权框架。</p>
-<p>这次合作把 Poolside 的单智能体与多智能体系统（智能）、我们基于策略的智能体编排（控制），以及 Redpanda 的流式数据网格与分布式日志（上下文）结合在了一起。</p>
-<p>得到结果是一支可控、可观测的智能体队伍：智能体运行在由 Poolside 基础模型驱动的推理层里；一个灵活、高性能的查询引擎（而不是固定不变的工具集合）；清晰的行动策略；以及集中式编排——复杂度在数据面（data plane）里被统一管理。</p>
-<p>对企业内数据访问的人和智能体实施最小权限控制，同时在性能与安全上不做任何妥协。企业可以放心地把 Poolside 和 Redpanda 带到自己最敏感的数据环境中，因为我们完整支持自带云（BYOC）、本地部署（on-premise）和气隙（air-gapped）环境。</p>
-<h2>我们如何协同工作</h2>
-<p>我们正在与 Redpanda 一起，在他们的数据平台之上构建对智能体友好的抽象层，并由 Redpanda 收购 Oxla 一事进一步加持。Redpanda Connect 负责从 300 多个来源做数据接入；Oxla 现在是 Redpanda 智能体数据平面（Agentic Data Plane，ADP）的一部分，它把强大的查询引擎直接放到智能体手边，让实时数据更容易被拉取、过滤并整理成上下文。</p>
-<p>在我们的联合架构中，企业侧的消费方可以订阅、检视并批准数据访问事件——从而在所有智能体与关键专有数据的交互中，实现人在回路（human-in-the-loop）的控制和扎实的取证能力。</p>
-<p>这次合作把我们的触达面扩展到企业中的各类知识工作，因为我们的智能体现几乎可以对任何能想到的数据源采取行动——同时具备完整的可观测性与完整的控制权。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>揭晓 Poolside 与 AWS 的第一方合作伙伴关系</title>
-      <link>https://poolside.ai/blog/unveiling-our-partnership-with-aws</link>
-      <guid isPermaLink="true">https://poolside.ai/blog/unveiling-our-partnership-with-aws</guid>
-      <pubDate>Tue, 28 Oct 2025 00:00:00 +0000</pubDate>
-      <description>原文标题：Unveiling Poolside&apos;s first-party partnership with AWS</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=poolside/24c6a2386ac9&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/24c6a2386ac9&amp;lang=en">English</a></p>
-<h1>揭晓 Poolside 与 AWS 的第一方合作伙伴关系</h1>
-<p>今天，我们非常激动地宣布与 Amazon Web Services（AWS）建立一段具有变革意义的合作伙伴关系，Poolside 由此成为 AWS 的第一方产品。这一战略关系意味着 Poolside 的产品与模型现在可以直接向 AWS 签约获取，这是我们发展轨迹上的一个重要里程碑。</p>
-<p>一切始于差不多一年前——那时我们正想拿到 1,000 块 GPU，并找到一个能与我们一起扩规模的伙伴。我们的关系从今年早些时候的第一个训练集群，发展到现在这个 10,000 块 GPU 的集群；快进到今天，我们与 AWS 正在共同执行一份独特而有雄心的 go-to-market 计划，它从根本上加速着我们的未来。</p>
-<p>对于这一切意味着什么——无论是对我们的客户还是对我们自己——我们再兴奋不过了。我们在 AWS 身上找到了一支和我们一样深切关心客户、并且不懈执行的团队。</p>
-<h2>落到实践中……</h2>
-<p>第一方的 AWS 体验让企业能够像我们是一个原生 AWS 服务那样获取我们的产品和模型。这让企业无需额外的签约就能开始使用 Poolside：只需接受 AWS 的标准条款与条件，只需消耗他们已有的 AWS 消费承诺，就能获得他们对任何 AWS 服务所期待的同等级别的企业支持、安全与治理。借助 EC2 的可获得性以及无缝的 Amazon Bedrock 集成，企业可以立刻开始部署。</p>
-<h2>顺理成章的下一步</h2>
-<p>Poolside 从第一天起就是为企业而建的，因为我们能够部署在客户那一侧，也因为我们专注于把治理要求和数据隐私需求放在优先位置。在 Poolside，我们不会用客户数据来训练我们的基础模型——而我们能做到这一点，靠的是我们通过 Reinforcement Learning From Code Execution Feedback（也就是 RLCEF）来改进模型的方法。它让我们得以突破可用代码与推理数据的限制 [[]](https://poolside.ai/blog/unveiling-our-partnership-with-aws#6969f1982507)，大规模生成合成训练数据。这让客户同时得到两边的好处：开发者手中有精密的模型，同时又确信自己最重要的资产——他们的数据——保持私密。</p>
-<p>我们与 AWS 的合作伙伴关系以及紧密集成交付的正是这一点——它让客户能够在自己的 AWS Virtual Private Cloud 之内运行 Poolside，并借助 AWS 企业级的安全基础设施，把对自身 IP 的掌控留在手里，把 Poolside 部署在他们数据所在的地方。</p>
-<p>正如人们所说，这是一件大事。Poolside 基础模型的设计目标，是用客户的代码库和数据做微调，产出一个专有的、为客户定制的、面向软件工程的模型。把 Poolside 模型部署在数据存储的地方、部署在一家公司的防火墙之内、部署在这个世界上最安全的云上，并且不向我们回传任何数据——这正是我们核心原则的体现。我们相信，企业不应该为了构建自己的智能层而抵押未来，也不应该为此牺牲自己的安全或治理标准。</p>
-<p>在我们持续为客户带来更多选择的过程中，我们很高兴能用 AWS Trainium 芯片为我们的 malibu 和 point 基础模型提供推理算力。Trainium 为客户带来最优的价格性能，并提升可用性。从今天起，Poolside 基础模型既可以由 Trainium 驱动，也可以由 NVIDIA 芯片驱动。[[]](https://poolside.ai/blog/unveiling-our-partnership-with-aws#0625bf4e9c1f)</p>
-<p>尽管 Poolside on AWS 带来的体验无可比拟，我们依然致力于部署上的灵活性。我们继续支持 air-gapped 环境、on-prem 部署以及其他云环境，以满足企业多样化的需求。</p>
-<h2>加速我们的愿景</h2>
-<p>Poolside 的存在，是为了给全世界带来<a href="https://poolside.ai/blog/announcing-our-500-million-fundraise-to-make-progress-towards-agi">  无处不在的软件智能</a>。我们相信每个人都应该有能力构建和创造各种类型的软件，并打算在未来几年里把这件事变成现实：先为全球的开发者和企业提供软件辅助与 fullstack 解决方案。这段合作关系通过让我们在世界领先的云平台上变得可被获取，极大地加速了这个愿景。从我们的基础模型到微调过的企业解决方案，一切现在都可以直接通过 AWS 获得，背后是企业所信赖的基础设施与支持。</p>
-<h2>如何开始</h2>
-<p>目前我们把精力集中在高度复杂的环境上。如果你有兴趣通过 AWS 获取 Poolside，<a href="https://poolside.ai/form">  我们来聊聊</a>怎样才能把下一代面向软件工程 AI 带给你的工程师，同时守住你所在企业要求的安全与掌控。</p>
-<p>我们与 AWS 的合作是构建我们所有人都理应享有的那个 AI 未来的关键一步，对于即将到来的一切，我们再兴奋不过了！</p>]]></content:encoded>
-    </item>
-    <item>
       <title>载体和信标</title>
       <link>https://poolside.ai/blog/the-carrier-and-the-beacon</link>
       <guid isPermaLink="true">https://poolside.ai/blog/the-carrier-and-the-beacon</guid>
-      <pubDate>Mon, 25 Aug 2025 00:00:00 +0000</pubDate>
+      <pubDate>Thu, 14 Aug 2025 00:00:00 +0000</pubDate>
       <description>原文标题：The carrier and the beacon</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=poolside/2840b7c6f444&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/2840b7c6f444&amp;lang=en">English</a></p>
 <h1>载体和信标</h1>
@@ -935,7 +910,7 @@
       <title>设计世界一流的代码执行环境</title>
       <link>https://poolside.ai/blog/designing-a-world-class-code-execution-environment</link>
       <guid isPermaLink="true">https://poolside.ai/blog/designing-a-world-class-code-execution-environment</guid>
-      <pubDate>Thu, 14 Aug 2025 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 12 Aug 2025 00:00:00 +0000</pubDate>
       <description>原文标题：Designing a world-class code execution environment</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=poolside/93d2e945ce04&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/93d2e945ce04&amp;lang=en">English</a></p>
 <h1>设计世界一流的代码执行环境</h1>
@@ -998,7 +973,7 @@
       <title>泰坦，模型工厂的熔炉</title>
       <link>https://poolside.ai/blog/titan-the-model-factory-s-furnace</link>
       <guid isPermaLink="true">https://poolside.ai/blog/titan-the-model-factory-s-furnace</guid>
-      <pubDate>Tue, 12 Aug 2025 00:00:00 +0000</pubDate>
+      <pubDate>Thu, 07 Aug 2025 00:00:00 +0000</pubDate>
       <description>原文标题：Titan, the Model Factory&apos;s furnace</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=poolside/c00bd64fa37b&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/c00bd64fa37b&amp;lang=en">English</a></p>
 <h1>泰坦，模型工厂的熔炉</h1>
@@ -1062,7 +1037,7 @@
       <title>为模型工厂收集和加工原材料</title>
       <link>https://poolside.ai/blog/gathering-and-processing-raw-materials-for-the-model-factory</link>
       <guid isPermaLink="true">https://poolside.ai/blog/gathering-and-processing-raw-materials-for-the-model-factory</guid>
-      <pubDate>Thu, 07 Aug 2025 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 29 Jul 2025 00:00:00 +0000</pubDate>
       <description>原文标题：Gathering and processing raw materials for the Model Factory</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=poolside/e07c6a836f67&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/e07c6a836f67&amp;lang=en">English</a></p>
 <h1>为模型工厂收集和加工原材料</h1>
@@ -1162,7 +1137,7 @@ void our_memcpy(void* dst, void* src, size_t nbytes) {
       <title>基础模型建设背后隐藏的工程</title>
       <link>https://poolside.ai/blog/introducing-the-model-factory</link>
       <guid isPermaLink="true">https://poolside.ai/blog/introducing-the-model-factory</guid>
-      <pubDate>Tue, 29 Jul 2025 00:00:00 +0000</pubDate>
+      <pubDate>Thu, 17 Jul 2025 00:00:00 +0000</pubDate>
       <description>原文标题：The hidden engineering behind foundation model building</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=poolside/7d4fe7232916&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/7d4fe7232916&amp;lang=en">English</a></p>
 <h1>基础模型建设背后隐藏的工程</h1>
@@ -1226,42 +1201,6 @@ void our_memcpy(void* dst, void* src, size_t nbytes) {
 <p>希望你喜欢这次对 Model Factory 的导览。请留意我们的下一期，届时我们会深入讲解自己的数据流水线和工作流，并讨论我们如何为 LLM 训练处理和精炼海量数据集。</p>]]></content:encoded>
     </item>
     <item>
-      <title>我们的愿景：宗旨</title>
-      <link>https://poolside.ai/vision/purpose</link>
-      <guid isPermaLink="true">https://poolside.ai/vision/purpose</guid>
-      <pubDate>Thu, 24 Jul 2025 00:00:00 +0000</pubDate>
-      <description>原文标题：Our vision: Purpose</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=poolside/4b02b130ce51&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/4b02b130ce51&amp;lang=en">English</a></p>
-<p>2023-10-07</p>
-<h1>Poolside 通往 AGI 的旅程</h1>
-<p>Jason Warner</p>
-<p>CEO 兼联合创始人</p>
-<p>@ poolside</p>
-<p>Eiso Kant</p>
-<p>CTO 兼联合创始人</p>
-<p>@ poolside</p>
-<p>我们相信一个积极的技术未来，一个属于人类的丰裕未来；在那个未来里，AI 的进步会帮助我们推动科学、健康、住房、食物和教育的改善，让它们变得更好、更可负担、更容易获得。</p>
-<p>要到那里，我们需要发展出足够先进的人工智能，而今天我们距离它还很远。我们相信，人类所有最伟大的技术突破都可以追溯到持续的迭代——想法彼此叠加、不断复利。我们相信，在有生之年，神经网络将能够学习任何一切东西，并达到人类技能水平乃至超越它。</p>
-<p>我们相信通往 AGI 最快的路径，是掌握软件开发——那种长周期的、多步骤的、复杂任务的软件开发。在构建长周期任务的软件系统时，你需要对世界有一种理解和模型，要具备推理与规划的能力，更不用说还要能权衡各种备选方案。在我们看来，软件开发代表了构成人类智能的很多东西。它同时也是一种能力：随着我们持续改进它，它会对我们这个世界的进步产生巨大的、即时的正面影响。掌握软件可以泛化为能够思考、能够推理、能够规划，而这些共同构成了基础智能。所以，尽管我们并不是只做软件，但正是带着这份理解与洞察，才能解锁未来所有的 AI 能力。</p>
-<p>我们想朝着这样一个未来努力：人工智能如此地融入我们的生活，以至于大多数具有经济价值的工作都能交由机器完成，从而让人拥有选择如何度过自己时间的自由。</p>
-<h2>为这段旅程排好前进的顺序</h2>
-<p>通往这个未来的旅程很漫长，而那些推动人类走向更丰裕的雄心目标，只有在 Poolside 能够长期存在的前提下才可能实现。正因如此，我们非常强烈地认为，面向这个未来排好先后顺序至关重要。</p>
-<ul><li>### 第一步 通过打造面向软件开发的最强 AI，来辅助开发者构建软件</li><li>### 第二步 让「AI 主导、人类辅助」的交互成为构建软件的下一层抽象，从而让任何人都能构建软件</li><li>### 第三步 把这些能力从软件泛化到所有其他领域</li></ul>
-<p>我们相信，随着时间推移，人与机器的交互会从人类主导、AI 辅助，变成 AI 主导、人类辅助。</p>
-<p>我们在第一步里的第一个重大里程碑，是显著超越目前由通用模型保持的 state of the art。为此，我们专注于训练一个完全面向软件开发的大语言模型，并让它通过在数万个真实世界软件项目中完成数百万个任务来获得改进。</p>
-<p>我们把这种方法称为 Reinforcement Learning from Code Execution Feedback，之后会分享大量关于它的内容。</p>
-<p>我们有几条深信不疑、却并不固执坚持的信念（实证结果会告诉我们答案）：</p>
-<ul><li>要想突破当前的能力，你需要训练自己的基础模型</li><li>你没法靠微调走通这条路——主要能力是在训练基础模型时「涌现」出来的，并在微调阶段变得准确而有用的</li><li>规模很重要，更多的算力和数据能解决很大一类问题</li><li>并非所有 token 都是等价的——真正对我们的数据质量偏执到底，价值巨大</li><li>构建我们自己的训练技术栈，让我们能更快地迭代</li><li>合成数据生成——看起来有违直觉，但它确实有效，而且在代码上尤其有效。随着时间推移，我们猜测模型所训练的全部数据都会变成合成数据</li><li>是的，更大的模型更有可能展现出最强的能力，但一旦你有了它们，就能把它们蒸馏成在生产中有用小模型</li><li>要想让 LLM 在软件开发上进步，它们需要一个真实世界的环境，让它们能通过 self-play 来改进</li></ul>
-<h2>我们是谁，以及什么在驱动我们</h2>
-<p>我们相信，伟大的使命是由一小群人对所要解决的问题怀有深深的热爱与投入来完成实现的。他们坚韧、低 ego、心地善良，并且为这件事带来大量纯粹的智力。</p>
-<p>一家公司初创时形成的团队，是它能否成功最大的决定因素。正因如此，我们为我们组建起来的这支团队感到非常骄傲，也希望正在读这段文字的你，能考虑加入这个使命。</p>
-<p>与世界上一些</p>
-<p>顶尖人才</p>
-<p>一起工作，站在大规模应用研究与工程的最前沿。</p>
-<p>→ 查看在招职位</p>
-<p>→ 查看在招职位</p>]]></content:encoded>
-    </item>
-    <item>
       <title>公告</title>
       <link>https://poolside.ai/blog#d-2025-07-17-9</link>
       <guid isPermaLink="true">https://poolside.ai/blog#d-2025-07-17-9</guid>
@@ -1269,10 +1208,35 @@ void our_memcpy(void* dst, void* src, size_t nbytes) {
       <description>原文标题：Announcements</description>
     </item>
     <item>
+      <title>揭晓 Poolside 与 AWS 的第一方合作伙伴关系</title>
+      <link>https://poolside.ai/blog/unveiling-our-partnership-with-aws</link>
+      <guid isPermaLink="true">https://poolside.ai/blog/unveiling-our-partnership-with-aws</guid>
+      <pubDate>Wed, 04 Dec 2024 00:00:00 +0000</pubDate>
+      <description>原文标题：Unveiling Poolside&apos;s first-party partnership with AWS</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=poolside/24c6a2386ac9&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/24c6a2386ac9&amp;lang=en">English</a></p>
+<h1>揭晓 Poolside 与 AWS 的第一方合作伙伴关系</h1>
+<p>今天，我们非常激动地宣布与 Amazon Web Services（AWS）建立一段具有变革意义的合作伙伴关系，Poolside 由此成为 AWS 的第一方产品。这一战略关系意味着 Poolside 的产品与模型现在可以直接向 AWS 签约获取，这是我们发展轨迹上的一个重要里程碑。</p>
+<p>一切始于差不多一年前——那时我们正想拿到 1,000 块 GPU，并找到一个能与我们一起扩规模的伙伴。我们的关系从今年早些时候的第一个训练集群，发展到现在这个 10,000 块 GPU 的集群；快进到今天，我们与 AWS 正在共同执行一份独特而有雄心的 go-to-market 计划，它从根本上加速着我们的未来。</p>
+<p>对于这一切意味着什么——无论是对我们的客户还是对我们自己——我们再兴奋不过了。我们在 AWS 身上找到了一支和我们一样深切关心客户、并且不懈执行的团队。</p>
+<h2>落到实践中……</h2>
+<p>第一方的 AWS 体验让企业能够像我们是一个原生 AWS 服务那样获取我们的产品和模型。这让企业无需额外的签约就能开始使用 Poolside：只需接受 AWS 的标准条款与条件，只需消耗他们已有的 AWS 消费承诺，就能获得他们对任何 AWS 服务所期待的同等级别的企业支持、安全与治理。借助 EC2 的可获得性以及无缝的 Amazon Bedrock 集成，企业可以立刻开始部署。</p>
+<h2>顺理成章的下一步</h2>
+<p>Poolside 从第一天起就是为企业而建的，因为我们能够部署在客户那一侧，也因为我们专注于把治理要求和数据隐私需求放在优先位置。在 Poolside，我们不会用客户数据来训练我们的基础模型——而我们能做到这一点，靠的是我们通过 Reinforcement Learning From Code Execution Feedback（也就是 RLCEF）来改进模型的方法。它让我们得以突破可用代码与推理数据的限制 [[]](https://poolside.ai/blog/unveiling-our-partnership-with-aws#6969f1982507)，大规模生成合成训练数据。这让客户同时得到两边的好处：开发者手中有精密的模型，同时又确信自己最重要的资产——他们的数据——保持私密。</p>
+<p>我们与 AWS 的合作伙伴关系以及紧密集成交付的正是这一点——它让客户能够在自己的 AWS Virtual Private Cloud 之内运行 Poolside，并借助 AWS 企业级的安全基础设施，把对自身 IP 的掌控留在手里，把 Poolside 部署在他们数据所在的地方。</p>
+<p>正如人们所说，这是一件大事。Poolside 基础模型的设计目标，是用客户的代码库和数据做微调，产出一个专有的、为客户定制的、面向软件工程的模型。把 Poolside 模型部署在数据存储的地方、部署在一家公司的防火墙之内、部署在这个世界上最安全的云上，并且不向我们回传任何数据——这正是我们核心原则的体现。我们相信，企业不应该为了构建自己的智能层而抵押未来，也不应该为此牺牲自己的安全或治理标准。</p>
+<p>在我们持续为客户带来更多选择的过程中，我们很高兴能用 AWS Trainium 芯片为我们的 malibu 和 point 基础模型提供推理算力。Trainium 为客户带来最优的价格性能，并提升可用性。从今天起，Poolside 基础模型既可以由 Trainium 驱动，也可以由 NVIDIA 芯片驱动。[[]](https://poolside.ai/blog/unveiling-our-partnership-with-aws#0625bf4e9c1f)</p>
+<p>尽管 Poolside on AWS 带来的体验无可比拟，我们依然致力于部署上的灵活性。我们继续支持 air-gapped 环境、on-prem 部署以及其他云环境，以满足企业多样化的需求。</p>
+<h2>加速我们的愿景</h2>
+<p>Poolside 的存在，是为了给全世界带来<a href="https://poolside.ai/blog/announcing-our-500-million-fundraise-to-make-progress-towards-agi">  无处不在的软件智能</a>。我们相信每个人都应该有能力构建和创造各种类型的软件，并打算在未来几年里把这件事变成现实：先为全球的开发者和企业提供软件辅助与 fullstack 解决方案。这段合作关系通过让我们在世界领先的云平台上变得可被获取，极大地加速了这个愿景。从我们的基础模型到微调过的企业解决方案，一切现在都可以直接通过 AWS 获得，背后是企业所信赖的基础设施与支持。</p>
+<h2>如何开始</h2>
+<p>目前我们把精力集中在高度复杂的环境上。如果你有兴趣通过 AWS 获取 Poolside，<a href="https://poolside.ai/form">  我们来聊聊</a>怎样才能把下一代面向软件工程 AI 带给你的工程师，同时守住你所在企业要求的安全与掌控。</p>
+<p>我们与 AWS 的合作是构建我们所有人都理应享有的那个 AI 未来的关键一步，对于即将到来的一切，我们再兴奋不过了！</p>]]></content:encoded>
+    </item>
+    <item>
       <title>宣布完成 5 亿美元融资，推进迈向 AGI 的进程 — Poolside</title>
       <link>https://poolside.ai/blog/announcing-our-500-million-fundraise-to-make-progress-towards-agi</link>
       <guid isPermaLink="true">https://poolside.ai/blog/announcing-our-500-million-fundraise-to-make-progress-towards-agi</guid>
-      <pubDate>Wed, 04 Dec 2024 00:00:00 +0000</pubDate>
+      <pubDate>Wed, 02 Oct 2024 00:00:00 +0000</pubDate>
       <description>原文标题：Announcing our $500 million fundraise to make progress towards AGI</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=poolside/7cd7647d4a53&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/7cd7647d4a53&amp;lang=en">English</a></p>
 <h2>历史中的下一个二十年……</h2>
@@ -1303,6 +1267,42 @@ void our_memcpy(void* dst, void* src, size_t nbytes) {
 <p>看到一个问题，并构建技术去解决它——这种能力是一种超能力，我们想把它带给每个人。使命很宏大。路线很艰难。花费会很贵。<strong>而它会无比值得。</strong></p>
 <p>请持续关注这里，了解更多关于我们迈向 AGI 的进展、产品动态，以及一支来自世界各地、满怀热忱的团队如何攻克世界上最难的挑战之一的幕后故事。</p>
 <p>如果上面这些说中了你，如果你愿意每天都来到这里，和心地善良、自我很小、努力工作、对知识充满好奇、想要做出此生最好作品的人一起共事，请联系我们。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>我们的愿景：宗旨</title>
+      <link>https://poolside.ai/vision/purpose</link>
+      <guid isPermaLink="true">https://poolside.ai/vision/purpose</guid>
+      <pubDate>Sat, 07 Oct 2023 00:00:00 +0000</pubDate>
+      <description>原文标题：Our vision: Purpose</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=poolside/4b02b130ce51&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/4b02b130ce51&amp;lang=en">English</a></p>
+<p>2023-10-07</p>
+<h1>Poolside 通往 AGI 的旅程</h1>
+<p>Jason Warner</p>
+<p>CEO 兼联合创始人</p>
+<p>@ poolside</p>
+<p>Eiso Kant</p>
+<p>CTO 兼联合创始人</p>
+<p>@ poolside</p>
+<p>我们相信一个积极的技术未来，一个属于人类的丰裕未来；在那个未来里，AI 的进步会帮助我们推动科学、健康、住房、食物和教育的改善，让它们变得更好、更可负担、更容易获得。</p>
+<p>要到那里，我们需要发展出足够先进的人工智能，而今天我们距离它还很远。我们相信，人类所有最伟大的技术突破都可以追溯到持续的迭代——想法彼此叠加、不断复利。我们相信，在有生之年，神经网络将能够学习任何一切东西，并达到人类技能水平乃至超越它。</p>
+<p>我们相信通往 AGI 最快的路径，是掌握软件开发——那种长周期的、多步骤的、复杂任务的软件开发。在构建长周期任务的软件系统时，你需要对世界有一种理解和模型，要具备推理与规划的能力，更不用说还要能权衡各种备选方案。在我们看来，软件开发代表了构成人类智能的很多东西。它同时也是一种能力：随着我们持续改进它，它会对我们这个世界的进步产生巨大的、即时的正面影响。掌握软件可以泛化为能够思考、能够推理、能够规划，而这些共同构成了基础智能。所以，尽管我们并不是只做软件，但正是带着这份理解与洞察，才能解锁未来所有的 AI 能力。</p>
+<p>我们想朝着这样一个未来努力：人工智能如此地融入我们的生活，以至于大多数具有经济价值的工作都能交由机器完成，从而让人拥有选择如何度过自己时间的自由。</p>
+<h2>为这段旅程排好前进的顺序</h2>
+<p>通往这个未来的旅程很漫长，而那些推动人类走向更丰裕的雄心目标，只有在 Poolside 能够长期存在的前提下才可能实现。正因如此，我们非常强烈地认为，面向这个未来排好先后顺序至关重要。</p>
+<ul><li>### 第一步 通过打造面向软件开发的最强 AI，来辅助开发者构建软件</li><li>### 第二步 让「AI 主导、人类辅助」的交互成为构建软件的下一层抽象，从而让任何人都能构建软件</li><li>### 第三步 把这些能力从软件泛化到所有其他领域</li></ul>
+<p>我们相信，随着时间推移，人与机器的交互会从人类主导、AI 辅助，变成 AI 主导、人类辅助。</p>
+<p>我们在第一步里的第一个重大里程碑，是显著超越目前由通用模型保持的 state of the art。为此，我们专注于训练一个完全面向软件开发的大语言模型，并让它通过在数万个真实世界软件项目中完成数百万个任务来获得改进。</p>
+<p>我们把这种方法称为 Reinforcement Learning from Code Execution Feedback，之后会分享大量关于它的内容。</p>
+<p>我们有几条深信不疑、却并不固执坚持的信念（实证结果会告诉我们答案）：</p>
+<ul><li>要想突破当前的能力，你需要训练自己的基础模型</li><li>你没法靠微调走通这条路——主要能力是在训练基础模型时「涌现」出来的，并在微调阶段变得准确而有用的</li><li>规模很重要，更多的算力和数据能解决很大一类问题</li><li>并非所有 token 都是等价的——真正对我们的数据质量偏执到底，价值巨大</li><li>构建我们自己的训练技术栈，让我们能更快地迭代</li><li>合成数据生成——看起来有违直觉，但它确实有效，而且在代码上尤其有效。随着时间推移，我们猜测模型所训练的全部数据都会变成合成数据</li><li>是的，更大的模型更有可能展现出最强的能力，但一旦你有了它们，就能把它们蒸馏成在生产中有用小模型</li><li>要想让 LLM 在软件开发上进步，它们需要一个真实世界的环境，让它们能通过 self-play 来改进</li></ul>
+<h2>我们是谁，以及什么在驱动我们</h2>
+<p>我们相信，伟大的使命是由一小群人对所要解决的问题怀有深深的热爱与投入来完成实现的。他们坚韧、低 ego、心地善良，并且为这件事带来大量纯粹的智力。</p>
+<p>一家公司初创时形成的团队，是它能否成功最大的决定因素。正因如此，我们为我们组建起来的这支团队感到非常骄傲，也希望正在读这段文字的你，能考虑加入这个使命。</p>
+<p>与世界上一些</p>
+<p>顶尖人才</p>
+<p>一起工作，站在大规模应用研究与工程的最前沿。</p>
+<p>→ 查看在招职位</p>
+<p>→ 查看在招职位</p>]]></content:encoded>
     </item>
   </channel>
 </rss>

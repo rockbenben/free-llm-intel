@@ -39,12 +39,12 @@
 27. [未来属于每个人](https://about.fb.com/news/2026/08/the-future-is-for-everyone/)（2026-08-10） <!--orig:The Future is for Everyone-->
 28. [Meta 宣布与 BlackRock 达成新的战略合资，在埃尔帕索建设数据中心](https://about.fb.com/news/2026/07/meta-announces-new-venture-with-blackrock-to-develop-data-center-in-el-paso/)（2026-07-28） <!--orig:Meta Announces New Strategic Venture With BlackRock to Develop Data Center in El Paso-->
 29. [公布 AI Glasses Impact Grant 资助名单：帮助人们更安全地工作、更高效地学习、更独立地生活](https://about.fb.com/news/2026/07/ai-glasses-helping-people-work-learn-live-independently/)（2026-07-27） <!--orig:Announcing the AI Glasses Impact Grant Recipients: Helping People Work, Learn, and Live More Independently-->
-30. [Meta AI 不止会思考，更会行动](https://about.fb.com/news/2026/07/meta-ai-muse-spark-doesnt-just-think-it-acts/)（2026-07-24） <!--orig:Meta AI Doesn’t Just Think, It Acts-->
-31. [推出 Facebook Verified（Facebook 认证）](https://about.fb.com/news/2026/07/introducing-facebook-verified/)（2026-07-24） <!--orig:Introducing Facebook Verified-->
-32. [Muse Spark 简介：向个人超级智能扩展](https://ai.meta.com/blog/introducing-muse-spark-msl/)（2026-04-08） <!--orig:Introducing Muse Spark: Scaling Towards Personal Superintelligence-->
-33. [我们如何扩展构建与测试最先进 AI 的方式](https://ai.meta.com/blog/scaling-how-we-build-test-advanced-ai/)（2026-04-08） <!--orig:Scaling How We Build and Test Our Most Advanced AI-->
-34. [推出 Muse Image 与 Muse Video](https://ai.meta.com/blog/introducing-muse-image-muse-video-msl/) <!--orig:Introducing Muse Image and Muse Video-->
-35. [推出 Muse Spark 1.1](https://ai.meta.com/blog/introducing-muse-spark-meta-model-api/) <!--orig:Introducing Muse Spark 1.1-->
-36. [重塑独立生活：Meta 的 AI 模型如何帮助匹兹堡大学变革辅助机器人](https://ai.meta.com/blog/assistive-robotics-university-of-pittsburgh-sam-dino/) <!--orig:Reimagining Independence: How Meta’s AI Models Are Helping the University of Pittsburgh Transform Assistive Robotics-->
-37. [Meta 的 AI 模型如何为 Genesis Mission 首批项目提供动力](https://ai.meta.com/blog/genesis-mission-lawrence-berkeley-national-laboratory-segment-anything-dino/) <!--orig:How Meta’s AI Models Are Powering the First Wave of Genesis Mission Projects-->
-38. [从脑波到文字：Brain2Qwerty 开辟无需手术的沟通新路径](https://ai.meta.com/blog/brain2qwerty-brain-ai-human-communication/) <!--orig:From Brain Waves to Words: Brain2Qwerty Offers a New Path to Communication Without Surgery-->
+30. [重塑独立生活：Meta 的 AI 模型如何帮助匹兹堡大学变革辅助机器人](https://ai.meta.com/blog/assistive-robotics-university-of-pittsburgh-sam-dino/)（2026-07-27） <!--orig:Reimagining Independence: How Meta’s AI Models Are Helping the University of Pittsburgh Transform Assistive Robotics-->
+31. [Meta AI 不止会思考，更会行动](https://about.fb.com/news/2026/07/meta-ai-muse-spark-doesnt-just-think-it-acts/)（2026-07-24） <!--orig:Meta AI Doesn’t Just Think, It Acts-->
+32. [推出 Facebook Verified（Facebook 认证）](https://about.fb.com/news/2026/07/introducing-facebook-verified/)（2026-07-24） <!--orig:Introducing Facebook Verified-->
+33. [Meta 的 AI 模型如何为 Genesis Mission 首批项目提供动力](https://ai.meta.com/blog/genesis-mission-lawrence-berkeley-national-laboratory-segment-anything-dino/)（2026-07-21） <!--orig:How Meta’s AI Models Are Powering the First Wave of Genesis Mission Projects-->
+34. [推出 Muse Spark 1.1](https://ai.meta.com/blog/introducing-muse-spark-meta-model-api/)（2026-07-09） <!--orig:Introducing Muse Spark 1.1-->
+35. [推出 Muse Image 与 Muse Video](https://ai.meta.com/blog/introducing-muse-image-muse-video-msl/)（2026-07-07） <!--orig:Introducing Muse Image and Muse Video-->
+36. [从脑波到文字：Brain2Qwerty 开辟无需手术的沟通新路径](https://ai.meta.com/blog/brain2qwerty-brain-ai-human-communication/)（2026-06-29） <!--orig:From Brain Waves to Words: Brain2Qwerty Offers a New Path to Communication Without Surgery-->
+37. [Muse Spark 简介：向个人超级智能扩展](https://ai.meta.com/blog/introducing-muse-spark-msl/)（2026-04-08） <!--orig:Introducing Muse Spark: Scaling Towards Personal Superintelligence-->
+38. [我们如何扩展构建与测试最先进 AI 的方式](https://ai.meta.com/blog/scaling-how-we-build-test-advanced-ai/)（2026-04-08） <!--orig:Scaling How We Build and Test Our Most Advanced AI-->

@@ -3,7 +3,7 @@ vendor: fireworks_ai
 title: Can open models carry readable silent signals before they speak? Reproducing J-Lens Readouts on Kimi K3 & Qwen3.5-9B
 original_title: 
 url: https://fireworks.ai/blog/J-Lens-Kimi-K3-Qwen
-date: 8/12/2026
+date: 2026-08-12
 lang: en
 captured: 2026-10-05
 extractor: readability-v1
