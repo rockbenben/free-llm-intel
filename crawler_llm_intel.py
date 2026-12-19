@@ -1605,11 +1605,12 @@ def parse_feed_xml(raw: str, base_url: str, stype: str = "feed") -> list[Article
              if e.tag.rsplit("}", 1)[-1].lower()
              in (("item", "entry") if want == "item_or_entry" else (want,))]
 
-    seen: set[str] = set()
+    seen: dict[str, Article] = {}
+    dates_by_link: dict[str, set[str]] = {}
     for item in items:
         title = ""
         link = ""
-        date_raw = ""
+        date_fields = {}
         desc_raw = ""
         for child in item:
             tag = child.tag.rsplit("}", 1)[-1].lower()
@@ -1625,8 +1626,13 @@ def parse_feed_xml(raw: str, base_url: str, stype: str = "feed") -> list[Article
                     link = href
                 elif (child.text or "").strip() and not link:
                     link = child.text.strip()
-            elif tag in ("pubdate", "published", "updated", "date") and not date_raw:
-                date_raw = (child.text or "").strip()
+            elif tag in ("pubdate", "published", "updated", "date"):
+                if (day := normalize_feed_date((child.text or "").strip())):
+                    date_fields.setdefault(tag, set()).add(day)
+        # XML 顺序不是优先级。同优先级给两个日期时留空；updated 只兼容旧源。
+        published = date_fields.get("pubdate", set()) | date_fields.get("published", set())
+        days = published or date_fields.get("date") or date_fields.get("updated") or set()
+        date = next(iter(days)) if len(days) == 1 else ""
         if not link:
             for child in item:
                 if child.tag.rsplit("}", 1)[-1].lower() == "guid" \
@@ -1638,15 +1644,21 @@ def parse_feed_xml(raw: str, base_url: str, stype: str = "feed") -> list[Article
         title = _feed_title_from_description(title, desc_raw)
         if commit_feed:
             title = _clean_commit_title(title)
-        if not title or not link.startswith("http") or link in seen:
+        if not title or not link.startswith("http"):
             continue
         # 拿不到真标题、只剩一个日期的条目直接丢弃 —— 产出纯日期条目等于什么都没说
         if _is_date_only_title(title):
             continue
-        seen.add(link)
-        articles.append(Article(
-            title=title, url=link, date=normalize_feed_date(date_raw),
-            source="RSS/Atom 订阅源", stype=stype))
+        if link in seen:
+            dates_by_link[link].update(days)
+            observed = dates_by_link[link]
+            seen[link].date = next(iter(observed)) if len(observed) == 1 else ""
+            continue
+        article = Article(title=title, url=link, date=date,
+                          source="RSS/Atom 订阅源", stype=stype)
+        seen[link] = article
+        dates_by_link[link] = set(days)
+        articles.append(article)
     return articles
 
 
@@ -2830,6 +2842,53 @@ def extract_md_changelog(raw: str, base_url: str, stype: str = "changelog",
     return rows if len(rows) >= 3 else []
 
 
+class _DatedArticleCards(PageParser):
+    """日期只归属包住它的链接，不借下一张或上一张卡片的日期。"""
+
+    def __init__(self, url: str):
+        super().__init__(url)
+        self._dates: set[str] = set()
+        self.card_dates: dict[str, set[str]] = {}
+
+    def handle_starttag(self, tag, attrs):
+        super().handle_starttag(tag, attrs)
+        if tag == "a":
+            self._dates = set()
+        if tag == "time" and self._a_href and not self._skip_depth:
+            raw = dict(attrs).get("datetime") or ""
+            if re.fullmatch(r"20\d{2}-\d{2}-\d{2}", raw):
+                if (day := normalize_feed_date(raw)):
+                    self._dates.add(day)
+
+    def handle_endtag(self, tag):
+        if tag == "a" and self._a_href and not self._skip_depth:
+            self.card_dates.setdefault(self._a_href, set()).update(self._dates)
+        super().handle_endtag(tag)
+
+
+def _poolside_articles(raw: str, base: str, stype: str, max_items: int) -> list[Article]:
+    parser = _DatedArticleCards(base)
+    parser.feed(raw)
+    parser.close()
+    cards = {}
+    dates_by_key: dict[str, set[str]] = {}
+    for (url, _), heading in zip(parser.links, parser.link_headings):
+        parsed = urlparse(url)
+        if (not heading or not _same_site(url, base) or parsed.fragment
+                or not re.fullmatch(r"/(?:blog|vision)/[^/]+/?", parsed.path)):
+            continue
+        key = _article_key(url)
+        cards.setdefault(key, (heading, url))
+        dates_by_key.setdefault(key, set()).update(parser.card_dates.get(url, set()))
+    articles = []
+    for key, (title, url) in cards.items():
+        days = dates_by_key[key]
+        day = _drop_future_date(next(iter(days))) if len(days) == 1 else ""
+        articles.append(Article(title=title, url=url, date=day,
+                                source="官方页面文章列表", stype=stype))
+    return sorted(articles, key=lambda a: a.date, reverse=True)[:max_items]
+
+
 def extract_articles_from_page(page: PageResult, max_items: int = 8) -> list[Article]:
     """
     从已抓取的博客 / 更新页 HTML 链接中启发式提取文章条目（无 RSS 时的兜底）：
@@ -2839,6 +2898,10 @@ def extract_articles_from_page(page: PageResult, max_items: int = 8) -> list[Art
     if not page.ok:
         return []
     raw = page.raw or page.text or ""
+    base = page.final_url or page.url
+    if (urlparse(base).hostname in {"poolside.ai", "www.poolside.ai"}
+            and urlparse(base).path.rstrip("/") == "/blog" and page.raw):
+        return _poolside_articles(page.raw, base, page.stype, max_items)
     # 纯 Markdown（docs 站 .md 端点，可能以 front-matter `---` 开头）：
     # HTML 结构全部依赖标签，这里走独立分支
     head = raw.lstrip()[:800].lower()
@@ -10592,6 +10655,37 @@ def _batch_issues(root: Path, vendors: list[str]) -> list[str]:
     return issues
 
 
+def _qc_article_date(raw) -> tuple[str, datetime | None]:
+    """严格识别日期字段，另保留能够证明为同一时刻的时区信息。"""
+    text = str(raw or "").strip()
+    if not text:
+        return "", None
+    if re.fullmatch(r"\d{1,2}/\d{1,2}/20\d{2}", text):
+        m, day, year = map(int, text.split("/"))
+        if m <= 12 and day <= 12 and m != day:
+            return "", None
+        if m > 12:
+            day, m = m, day
+        return _ymd_or_empty(year, m, day), None
+    if re.fullmatch(r"(?:20\d{2}\d{2}\d{2}|20\d{2}[-/.年]\s*\d{1,2}[-/.月]\s*\d{1,2}日?)", text):
+        return normalize_feed_date(text), None
+    try:
+        stamp = datetime.fromisoformat(text.replace("Z", "+00:00"))
+    except ValueError:
+        if re.fullmatch(r"[A-Za-z]+\.?\s+\d{1,2},?\s+20\d{2}", text):
+            return normalize_feed_date(text), None
+        if not re.fullmatch(r"(?:[A-Za-z]{3},\s+)?\d{1,2}\s+[A-Za-z]{3}\s+20\d{2}\s+"
+                            r"\d{2}:\d{2}(?::\d{2})?\s+(?:[+-]\d{4}|UT|UTC|GMT)", text):
+            return "", None
+        try:
+            stamp = parsedate_to_datetime(text)
+        except (TypeError, ValueError):
+            return "", None
+    if stamp.year < 2000:
+        return "", None
+    return stamp.date().isoformat(), stamp if stamp.utcoffset() is not None else None
+
+
 def _article_date_warning(row: dict, read_meta) -> tuple | None:
     """比较发布日期声明，不把抓取日期当成发布日期证据。"""
     if row.get("en_status") in {"fetch_failed", "paywall", "index_page", "unreachable"} and row.get("zh_status") != "translated":
@@ -10610,21 +10704,23 @@ def _article_date_warning(row: dict, read_meta) -> tuple | None:
         return None
     values["ledger"] = row.get("date", "")
     captures["ledger"] = row.get("captured", "")
-    norm = {label: normalize_feed_date(str(value or "")) for label, value in values.items()}
+    dates = {label: _qc_article_date(value) for label, value in values.items()}
+    norm = {label: date[0] for label, date in dates.items()}
     invalid = tuple(label for label, value in values.items() if str(value or "").strip() and not norm[label])
     missing = tuple(label for label, value in values.items() if not str(value or "").strip())
-    distinct = set(norm.values()) - {""}
+    valid = [(day, stamp) for day, stamp in dates.values() if day]
     reasons = []
-    if len(distinct) > 1:
+    if any(a_day != b_day and (a_stamp is None or b_stamp is None or a_stamp != b_stamp)
+           for i, (a_day, a_stamp) in enumerate(valid) for b_day, b_stamp in valid[i + 1:]):
         reasons.append("日期冲突")
     if invalid:
-        reasons.append("无效日期：" + ", ".join(invalid))
+        reasons.append("无效或有歧义的日期：" + ", ".join(invalid))
     if missing and len(missing) < len(values):
         reasons.append("日期缺失：" + ", ".join(missing))
     if not reasons:
         return None
     fallback = tuple(label for label, value in norm.items()
-                     if value and value == normalize_feed_date(str(captures[label] or "")))
+                     if value and value == _qc_article_date(captures[label])[0])
     # 指纹不含标题、正文、抓取时间或同一天的不同日期格式。
     signature = (tuple((label, norm[label] or str(value or "").strip()) for label, value in values.items()),
                  tuple(reasons))
