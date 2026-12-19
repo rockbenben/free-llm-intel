@@ -68,6 +68,8 @@
 
 同一篇文章改标题不应换文件，同一变更日志的不同锚点却须分别存储。用 `fulltext.bodies_key` 和 `url_hash` 生成台账键和 slug，直接用去掉锚点的 `normalize_url` 会把多条更新合并。中文文件用展示标题，英文文件用原题。归档清理不能连带删除语料。
 
+**发布日期警告。** `python crawler_llm_intel.py --translation-qc --qc-base HEAD` 对比本次变动涉及的英文正文、中文正文和台账发布日期。新增或变化的冲突、部分缺失或无效日期只记为 `WARN [article-date]`，相同的历史警告不会再刷屏。可用 `--qc-path docs/articles/<vendor>/<slug>.md` 查看指定文章现存的问题。执行 `python crawler_llm_intel.py --qc-article-dates-all` 可离线扫描全部台账。日期与抓取日相同仅提示可能回退，不代表已确认发布日期；检查不会改正文、台账、RSS 日期或 GUID。
+
 **先盘点本轮台账。** `docs/feeds/bodies.json` 中的 `en_status` 对应英文文件的 `status`。待译队列只包含英文成功的条目，清零仍可能漏掉抓取失败。
 
 1. 用 `--fetch-bodies --allow-browser --fetch-vendor <id>` 分批回捞。默认遵守退避，确认需要立即重试才加 `--ignore-body-retry`。不要重抓已有真实中文译文的行。

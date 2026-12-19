@@ -10057,6 +10057,8 @@ def build_arg_parser() -> argparse.ArgumentParser:
                         help="预览指定 Markdown 文件（可重复，缺省扫描 docs/articles）")
     parser.add_argument("--furniture-rule", type=str.upper,
                         help="只展示指定规则的统计与样本，例如 R3、R8 或 INLINE")
+    parser.add_argument("--qc-article-dates-all", action="store_true",
+                        help="离线全量核对正文发布日期（只报告，不改历史日期或 RSS）")
     parser.add_argument("--translation-qc", action="store_true",
                         help="只读 QC（不巡检、不联网）：检查本批中文译文与同名 .en.md 的"
                              "代码块逐字、URL 多重集与 U+FFFD；"
@@ -10590,6 +10592,99 @@ def _batch_issues(root: Path, vendors: list[str]) -> list[str]:
     return issues
 
 
+def _article_date_warning(row: dict, read_meta) -> tuple | None:
+    """比较发布日期声明，不把抓取日期当成发布日期证据。"""
+    if row.get("en_status") in {"fetch_failed", "paywall", "index_page", "unreachable"} and row.get("zh_status") != "translated":
+        return None
+    values = {}
+    captures = {}
+    for label, field in (("EN", "en_path"), ("ZH", "zh_path")):
+        path = row.get(field, "")
+        if not re.fullmatch(r"docs/articles/[a-z0-9_]+/[\w-]+(?:\.en)?\.md", path):
+            continue
+        meta = read_meta(path)
+        if meta is not None:
+            values[label] = meta.get("date", "")
+            captures[label] = meta.get("captured", "")
+    if not values:  # 缺文件、无效 frontmatter 仍由原来的语料校验负责
+        return None
+    values["ledger"] = row.get("date", "")
+    captures["ledger"] = row.get("captured", "")
+    norm = {label: normalize_feed_date(str(value or "")) for label, value in values.items()}
+    invalid = tuple(label for label, value in values.items() if str(value or "").strip() and not norm[label])
+    missing = tuple(label for label, value in values.items() if not str(value or "").strip())
+    distinct = set(norm.values()) - {""}
+    reasons = []
+    if len(distinct) > 1:
+        reasons.append("日期冲突")
+    if invalid:
+        reasons.append("无效日期：" + ", ".join(invalid))
+    if missing and len(missing) < len(values):
+        reasons.append("日期缺失：" + ", ".join(missing))
+    if not reasons:
+        return None
+    fallback = tuple(label for label, value in norm.items()
+                     if value and value == normalize_feed_date(str(captures[label] or "")))
+    # 指纹不含标题、正文、抓取时间或同一天的不同日期格式。
+    signature = (tuple((label, norm[label] or str(value or "").strip()) for label, value in values.items()),
+                 tuple(reasons))
+    details = "; ".join(f"{label}={value or '（空）'}" for label, value in values.items())
+    hint = f"；{', '.join(fallback)} 与抓取日相同，可能是回退值，不能据此确认发布日期" if fallback else ""
+    return signature, f"{' / '.join(reasons)}：{details}{hint}"
+
+
+def _article_date_warnings(root: Path, *, revision: str | None = None,
+                           changed: set[str] | None = None, paths=(), all_articles=False) -> list[str]:
+    """增量模式比对基线警告指纹；显式路径则展示当前问题。"""
+    import fulltext
+    ledger = "docs/feeds/bodies.json"
+    current = fulltext.load_bodies(root / ledger)
+    if revision is not None:
+        if not changed:
+            return []
+        previous = (json.loads(_qc_git(root, "show", f"{revision}:{ledger}"))["bodies"]
+                    if _qc_git(root, "ls-tree", revision, "--", ledger) else {})
+    else:
+        previous = {}
+    selected = {Path(path).as_posix() for path in paths}
+
+    def read(path, *, old=False):
+        try:
+            if old and path in changed:
+                return fulltext.parse_body_doc(_qc_git(root, "show", f"{revision}:{path}"), Path(path))[0]
+            return fulltext.read_body_doc(root / path)[0]
+        except (OSError, ValueError, subprocess.CalledProcessError):
+            return None
+
+    warnings = []
+    for key, row in sorted(current.items()):
+        old = previous.get(key, {})
+        row_paths = {row.get("en_path"), row.get("zh_path")}
+        if revision is None:
+            if not all_articles and not selected.intersection(row_paths):
+                continue
+        elif not row_paths.intersection(changed) and all(
+            row.get(field) == old.get(field) for field in ("date", "en_path", "zh_path")
+        ):
+            continue
+        result = _article_date_warning(row, read)
+        if not result:
+            continue
+        prior = _article_date_warning(old, lambda path: read(path, old=True)) if old else None
+        if prior and prior[0] == result[0]:
+            continue
+        warnings.append(f"{key.replace(chr(9), ' ')}：{result[1]}")
+    return warnings
+
+
+def _cmd_article_dates_all(args, root) -> int:
+    warnings = _article_date_warnings(root, all_articles=True)
+    for warning in warnings:
+        print(f"  WARN [article-date] {warning}")
+    print(f"  [article-date] 全量扫描：{len(warnings)} 篇存在日期疑点。未修改历史日期。")
+    return 0
+
+
 def _cmd_translation_qc(args, root) -> int:
     import fulltext
     try:
@@ -10600,11 +10695,16 @@ def _cmd_translation_qc(args, root) -> int:
             drift, recheck = _ledger_delta(root, revision, changed)
             issues.extend(drift)
             paths = _translation_paths(root, changed | recheck)
+            date_warnings = _article_date_warnings(root, revision=revision, changed=changed)
+        else:
+            date_warnings = _article_date_warnings(root, paths=paths)
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
         print(f"  [translation-qc] 无法读取增量或台账：{exc}", file=sys.stderr)
         return 2
     for issue in issues:
         print(f"  HARD {issue}")
+    for warning in date_warnings:
+        print(f"  WARN [article-date] {warning}")
     if args.qc_batch:
         print(f"  [qc-batch] 台账验收发现 {len(issues)} 项问题。")
     if not paths:
@@ -10624,7 +10724,7 @@ def _cmd_translation_qc(args, root) -> int:
             print(f"    HARD {msg}")
         for msg in r["warn"]:
             print(f"    warn {msg}")
-    print(f"  结论：HARD {res['hard']} / WARN {res['warn']}。"
+    print(f"  结论：HARD {res['hard']} / WARN {res['warn'] + len(date_warnings)}。"
           f"{'有硬性问题，退出码 1。' if res['hard'] else '无硬性问题。'}")
     return 1 if res["hard"] else 0
 
@@ -10866,6 +10966,7 @@ def _dispatch(run, argv: list[str] | None = None) -> int:
     root = _repo_root()
     # 按 CLI 原有优先级选定唯一入口，再决定是否需要写锁和正文批次。
     commands = (
+        (args.qc_article_dates_all, _cmd_article_dates_all),
         (args.furniture_preview, _cmd_furniture_preview),
         (args.digest_packet, _cmd_digest_packet),
         (args.score_articles, _cmd_score_articles),
@@ -10883,7 +10984,7 @@ def _dispatch(run, argv: list[str] | None = None) -> int:
         (args.backfill_dates or args.backfill_links or args.backfill_orig, _cmd_backfill),
     )
     command = next((fn for enabled, fn in commands if enabled), run)
-    if (command in (_cmd_furniture_preview, _cmd_digest_packet, _cmd_translation_qc)
+    if (command in (_cmd_furniture_preview, _cmd_digest_packet, _cmd_translation_qc, _cmd_article_dates_all)
             or (command is _cmd_repolish_titles and args.repolish_dry_run)
             or (command is run and args.picks_audit)):
         return command(args, root)
