@@ -7,7 +7,258 @@
     <language>en</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-anthropic.en.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Thu, 17 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Seven security projects for defenders to start now</title>
+      <link>https://claude.com/resources/articles/seven-security-projects-defenders-start-now</link>
+      <guid isPermaLink="true">https://claude.com/resources/articles/seven-security-projects-defenders-start-now?li=1</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/a2f9643b686c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/a2f9643b686c&amp;lang=en">English</a></p>
+<p>In the <a href="https://claude.com/resources/articles/giving-defenders-the-advantage-in-the-ai-transition">first post (opens in new tab)</a> in our series <em>Giving defenders the advantage, </em>we covered six steps defenders can take right away to find and close security gaps. Most of them are within a security team's reach in days or weeks. Now we’re sharing the work that requires more investment.</p>
+<p>These projects take time and budget, and many need buy-in from teams beyond security. None of them are new ideas, but what has changed is how much time defenders have when something goes wrong. In our September <a href="https://www.anthropic.com/threat-intelligence-report-september-2026">threat intelligence report (opens in new tab)</a>, we described a compromise that went from one stolen developer token to full administrative control of a cloud environment in roughly three hours.</p>
+<p>We know most security teams are already deep in fixing vulnerabilities, and a list of multi-quarter projects may feel daunting. In our experience, AI can now take on much of the work that used to stall projects like these, and we point out where in the sections below. Each project has a first step you can take now, and each makes the routine work easier once it's in place.</p>
+<h2>1. Build observability that agents can use</h2>
+<p><em>The first step: Pick</em> <em>the 10 questions you would need answered in the first hour of an incident, and time how long each takes today.</em></p>
+<p>What did this identity touch in the last 30 days? Which hosts talked to this address? Who owns this service, and what breaks if we turn it off?</p>
+<p>In our <a href="https://claude.com/resources/articles/giving-defenders-the-advantage-in-the-ai-transition">previous post (opens in new tab)</a>, we recommended collecting logs centrally, keeping them well beyond 90 days, and giving agents read-only access. The longer project is making that data complete and accessible.</p>
+<p>Mandiant reports that attackers <a href="https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026">deliberately target (opens in new tab)</a> edge and core network devices such as VPNs and routers, which typically lack endpoint detection and response (EDR) telemetry. Bring logs from those devices, along with hypervisors, SaaS applications, build systems, and your own AI agents, into the same pipeline.</p>
+<p>Then make the data easy to understand and analyze. When possible, normalize events to a common schema such as <a href="https://ocsf.io/">OCSF (opens in new tab)</a>, synchronize clocks and record events in UTC, and use consistent identifiers for users, hosts, and workloads. Document what each field means. An agent, like a new analyst, may draw the wrong conclusion from an undocumented field.</p>
+<p>Logs say what happened, but not whether it matters. Give agents read access to the context analysts carry in their heads: source code, asset inventory, service ownership, network topology, change records, and past incident reports. That combined access would be valuable to an attacker, so give each agent its own identity, limit it to the sources it needs, and treat what it reads in logs as untrusted input. At Anthropic, human analysts can query <a href="https://claude.com/resources/articles/how-anthropic-uses-claude-cybersecurity">all security-critical logs (opens in new tab)</a> in natural language, and each investigation can be audited for exactly what Claude examined.</p>
+<p>Remember that logs themselves can be compromised or altered. Protect your observability infrastructure at least as strongly as your most critical systems, and have backup plans for what happens if it’s compromised or becomes untrustworthy.</p>
+<h2>2. Build an evergreen estate map</h2>
+<p><em>The first step: Pick 10 hosts, services, or cloud accounts from last week's alerts and look each one up in your asset inventory. Count how many are listed, have a current owner, describe the</em> <em>asset’s function, and show what they connect to.</em></p>
+<p>Many asset inventories are incomplete, out of date, or not easily accessible by an agent. That costs time during an attack, when responders have to work out what a compromised system is and what it can reach before they can act. Responders who already have those answers can act much faster.</p>
+<p>To have those answers ready, build a complete, current map of your assets. Include anything an attacker could target, use to get in, or use to move laterally within your organization. Make sure to include network and operational technology (OT) devices as well as servers and workstations. For each asset, record what it is, who owns it, what it does, what data it holds, and how it connects to everything else. For OT, the <a href="https://www.ic3.gov/CSA/2025/250813.pdf">asset inventory guidance (opens in new tab)</a> from CISA and its partners is a good place to start.</p>
+<p>Keep the map evergreen by having agents maintain it, so that it stays accurate as your environment changes. They can reconcile data from cloud accounts, identity providers, EDR, network scans, and code repositories, and update the map with what is learned during investigations.</p>
+<p>You don’t need to build or buy a complex system. An agent can create the map and store it on infrastructure you already have, such as a cloud object store, a git repository, or a database. If you already have an inventory system, make sure it covers every asset type in enough detail and is accessible to agents. Keep a versioned backup copy of the map in a place outside your core infrastructure. Secure the map and limit who and what can read it, because it could show an attacker where to go next.</p>
+<h2>3. Design infrastructure for resilience and flexibility</h2>
+<p><em>The first step: Choose one critical service and find out how long it takes to rebuild from scratch, without using your production identity provider or any credential an intruder could hold.</em></p>
+<p>Some attacks will get through, so the goal is to limit how far an intruder can go and how long it takes you to recover.</p>
+<p>Attackers understand this, too. Mandiant found ransomware operators <a href="https://services.google.com/fh/files/misc/m-trends-2026-executive-edition-en.pdf">actively targeting (opens in new tab)</a> backup infrastructure, identity services, and virtualization management planes. Keep immutable backups in a separate administrative domain, with credentials that don't depend on your production directory, and test full restores on a schedule.</p>
+<p>To limit the blast radius, we <a href="https://claude.com/blog/preparing-your-security-program-for-ai-accelerated-offense">recommend (opens in new tab)</a> that teams authenticate and authorize every request between services as if it came from the internet. Isolate services by workload identity, with network segmentation as a backstop, and deny egress by default so that a compromised host has few places to send data. Hold the agents you deploy to the same standard, with their own identities, narrow permissions, and a sandbox.</p>
+<p>Flexibility matters as much as hardening. If your infrastructure is defined in code and built from known-good images, you can replace a suspect host instead of cleaning it, once you’ve captured the evidence you need to investigate. If credentials are short-lived and rotation is automated, you can rotate quickly. Plan separately for signing keys, CA roots, and secrets held by third parties. Build and test the switches you would want in an emergency, such as cutting off a vendor's access, disabling a feature, or running a service in a degraded mode.</p>
+<p>For legacy systems that can't be rebuilt, isolate them, monitor them closely, and put a date on their replacement. Migrations that were once too expensive to justify are <a href="https://claude.com/resources/articles/how-to-prepare-for-ai-driven-code-modernization-projects">worth considering again (opens in new tab)</a>, because models are increasingly efficient at reading old code, documenting it, writing the tests it lacks, and ensuring a migration or rewrite passes the tests.</p>
+<h2>4. Shorten vulnerability and patch timelines</h2>
+<p><em>The first step: Take your last 20 critical vulnerabilities and map where the time went between disclosure and a verified fix in production. Separate the hours spent working from the days spent waiting for an owner, an approval, a test environment, or a maintenance window.</em></p>
+<p>In Verizon's latest <a href="https://www.verizon.com/business/resources/T343/reports/2026-dbir-data-breach-investigations-report.pdf">Data Breach Investigations Report (opens in new tab)</a>, organizations fully remediated only 26% of the CISA Known Exploited Vulnerabilities found in their environments in 2025, down from 38% the year before. The median time to full resolution rose from 32 days to 43. We observed the same pressure in <a href="https://www.anthropic.com/research/glasswing-initial-update">Project Glasswing (opens in new tab)</a>, where progress was limited by how quickly vulnerabilities could be verified, disclosed, and patched.</p>
+<p><img src="https://assets.claude.com/d584c1f54d5e73898d7934ad7ac60cd8cc4d490d.png" alt="Flowchart: 60,727 candidate findings, 5,279 reported to maintainers, and 1,424 patched as of December 5, 2026."></p>
+<p><em>As of December 5, 2026, Claude models had surfaced 60,727 candidate vulnerabilities in open-source software. Anthropic had reported 5,279 of them to maintainers, and 1,424 had been patched.</em> <em><a href="https://red.anthropic.com/2026/cvd/">Source (opens in new tab)</a>.</em></p>
+<p>We recommend patching critical flaws in internet-facing systems within 24 hours of a patch’s release, and other exploited or reachable vulnerabilities within days. A patch isn't the only way to get there. As we described in our <a href="https://claude.com/resources/articles/giving-defenders-the-advantage-in-the-ai-transition">previous post (opens in new tab)</a>, a configuration or security posture change can sometimes mitigate a vulnerability on its own.</p>
+<p>Few organizations can get there by asking people to work faster. The process has to change:</p>
+<ul><li>Assign every asset and repository an owner, so that findings route automatically.</li><li>Prioritize by exploitation and reachability in your environment, using inputs like <a href="https://www.first.org/epss/">EPSS (opens in new tab)</a> and <a href="https://www.cisa.gov/resources-tools/resources/stakeholder-specific-vulnerability-categorization-ssvc">SSVC (opens in new tab)</a>, rather than by <a href="https://www.first.org/cvss/">CVSS (opens in new tab)</a> score alone.</li><li>Agree on classes of change that are pre-approved, such as OS updates, security fixes to dependencies, and base image rebuilds, and let them ship without slow processes like change boards.</li><li>For routine dependency updates, pin versions and wait a reasonable period of time before adopting a new release, so that you don’t automatically ship a compromised package. Use a Software Composition Analysis (SCA) tool to scan dependencies for known risks before upgrading.</li><li>Invest in automated tests, canary deployments, and fast rollback. Teams hesitate to patch because they fear an outage, and the way to fix that is to make a bad patch cheap to catch and undo. The resilience work we recommend above is vital here: if you can roll back or rebuild quickly, you can confidently let agents ship more patches.</li><li>Verify the fix on the running system. A closed ticket is not evidence that the vulnerability is gone.</li></ul>
+<p>AI can help at each stage, by deduplicating and validating findings, writing the missing tests, and proposing fixes. Start with low-risk systems, measure how often the fixes hold, and widen the scope as the evidence supports it.</p>
+<p><img src="https://assets.claude.com/247c4574829e2a236980f8b5e585a5e326069ef1.png" alt="The defender's loop: a threat model and sandbox feed a cycle of discovery, verification, triage, and patching."></p>
+<p><em>A one-time investment in a threat model and a sandbox supports a repeating cycle of discovery, verification, triage, and patching. <a href="https://claude.com/resources/articles/using-llms-to-secure-source-code">Source (opens in new tab)</a>.</em></p>
+<p>There will also be times when no patch exists. VulnCheck found that <a href="https://www.vulncheck.com/blog/state-of-exploitation-2026">nearly 29% (opens in new tab)</a> of the vulnerabilities first known to be exploited in 2025 were under attack on or before the day their CVE was published. Decide ahead of time which mitigations you can apply within hours, whether that is disabling a feature, restricting access, or taking a system offline. Ask your vendors how quickly they ship fixes, and write the answer into your contracts.</p>
+<h2>5. Require AI security review and threat modeling on every change</h2>
+<p><em>The first step: Take the last 10 vulnerabilities found in your own code and run an agent's review against the pull requests that introduced them. </em>The number it catches shows how much of that work a required review could have prevented.</p>
+<p>In April, we recommended <a href="https://claude.com/blog/preparing-your-security-program-for-ai-accelerated-offense">adding AI code review to CI (opens in new tab)</a> and blocking merges on high-confidence security findings. Make an agent's security review mandatory on every pull request, including the ones other agents write, and include infrastructure as code and pipeline configuration. Run it in advisory mode on a few repositories first and tune it until developers trust the findings, then make it a required check with a logged path for exceptions.</p>
+<p>Keep a threat model in each repository, and update it in the same pull request as any change that affects it. Many teams threat model once at design time, and the document goes stale as the code changes. If you don't have one yet, the <a href="https://claude.com/marketplace/plugins/claude-security">Claude Security plugin (opens in new tab)</a> (beta) can read your code and draft a version for you to review.</p>
+<p>An agent can compare each change against the model and flag a new entry point, data flow, dependency, or trust boundary that it doesn't cover, then draft the update for the author to approve. A current threat model also gives the reviewing agent the context to tell which findings matter.</p>
+<h2>6. Plan for faster, overlapping incidents</h2>
+<p><em>The first step: List the steps</em> <em>in your incident response plan that need a person to act. For each one, ask whether it could be decided in advance, delegated to whoever is on call, or prepared by an agent so that a person only has to approve or reject it.</em></p>
+<p>Many plans assume one incident at a time and a day or two to get organized. In the <a href="https://www.paloaltonetworks.com/resources/research/unit-42-incident-response-report">fastest quarter of cases (opens in new tab)</a> investigated by Palo Alto Networks Unit 42, attackers went from initial access to data exfiltration in 72 minutes. CrowdStrike found that criminal intruders took <a href="https://www.crowdstrike.com/en-us/press-releases/2026-crowdstrike-global-threat-report/">29 minutes on average (opens in new tab)</a> in 2025 to move from the first system they compromised to another, and the fastest took 27 seconds. A low-severity alert can become a serious incident before anyone has opened the ticket.</p>
+<p>Decide and document which containment actions can run automatically, which the on-call responder can take alone, and which need an escalation. Revoking a session or isolating a laptop is easy to reverse and is a good candidate for automation. Shutting down a revenue system is a business decision, and the business should make it before the incident, with the thresholds recorded.</p>
+<p>Do what you can in advance to make sure this is an easy call for an executive, rather than requiring further deliberation. Agents are well suited to gathering evidence, building timelines, and drafting updates. People should still own the major containment calls, disclosure, and what you tell customers.</p>
+<p>Plan for losing the tools you respond with. Set up out-of-band communications, break-glass accounts, and offline copies of your runbooks and contact lists. Put retainers in place with an incident response firm and outside counsel, and know your notification deadlines. If AI is part of your response, confirm that it is approved for incident data and apply for <a href="https://www.anthropic.com/news/cyber-verification-program">Defense Access (opens in new tab)</a> in Anthropic’s Cyber Verification Program now.</p>
+<p>Hold a practice exercise with the key personnel involved in incident response. In an earlier guide, we suggested a tabletop with <a href="https://claude.com/blog/preparing-your-security-program-for-ai-accelerated-offense">five incidents in the same week (opens in new tab)</a>, and we still think it's the right exercise. Include legal, communications, and the executives who would have to make the hard calls, and add a scenario where a key supplier or your identity provider is the one compromised. <a href="https://www.cisa.gov/resources-tools/services/cisa-tabletop-exercise-packages">CISA's tabletop packages (opens in new tab)</a> and <a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final">NIST SP 800-61 Rev. 3 (opens in new tab)</a> are good places to start.</p>
+<h2>7. Accelerate the move to post-quantum cryptography</h2>
+<p><em>The first step: Name an owner for your post-quantum cryptography (PQC)</em> <em>migration and start the inventory, covering both key exchange and signatures.</em></p>
+<p>Earlier this month, the US government urged organizations to move to NIST's post-quantum standards as soon as possible, and we joined others in the industry in <a href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography">strongly supporting (opens in new tab)</a> that guidance. Our <a href="https://www.anthropic.com/news/joint-statement-cryptography">joint statement with OpenAI (opens in new tab)</a> has more background, including our plan to move our own migration up to the first half of 2027, with critical systems finishing earlier.</p>
+<p>The <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">NSA's guidance (opens in new tab)</a> is written for National Security Systems, but it is a good starting point for any security team. Start with an inventory of where you use cryptography across your applications, infrastructure, and suppliers, then assess the risk, prioritize, and make changes. Agents can do much of the searching by scanning code and configurations for cryptographic libraries, algorithms, and certificates, and they can keep the inventory current as your systems change.</p>
+<p>NIST's paper on <a href="https://csrc.nist.gov/pubs/cswp/39/upd1/considerations-for-achieving-crypto-agility/final">crypto agility (opens in new tab)</a> covers how to approach a transition to systems that can swap algorithms without major rework, which is a good idea. Much of your cryptography lives in products you buy, so ask your vendors for their timelines as well.</p>
+<p>This work depends on the other projects in this post. A good inventory, automated certificate and key rotation, and a fast, safe path to production all make the migration shorter.</p>
+<h2>Kick these off now</h2>
+<p>All of these projects will take time, which is the reason to start them now. Give each one a named owner, a budget line, and a metric to track:</p>
+<ul><li><strong>Observability: </strong>how long it takes to answer your 10 incident questions.</li><li><strong>Estate map:</strong> the share of assets with a verified owner and a recent update.</li><li><strong>Resilience:</strong> how long it takes to rebuild a critical service from scratch.</li><li><strong>Patching:</strong> the median time from disclosure to a verified fix in production.</li><li><strong>Security review:</strong> the share of repositories with a required agent review and a current threat model.</li><li><strong>Incident response:</strong> the time from first alert to containment in your last real incident or live exercise.</li><li><strong>PQC:</strong> the share of your systems covered by a cryptographic inventory.</li></ul>
+<p>Measure where you stand today, even if you won’t like the numbers, and share the results with your leadership and board. Your own baseline is usually the most useful evidence in a budget request.</p>
+<p>We remain optimistic that AI will <a href="https://www.anthropic.com/news/anthropic-cyber-mission">favor defense (opens in new tab)</a> in the long run. How much agents can help depends on the data they can reach and how safely you can ship changes, and these seven projects aim to improve both.</p>
+<p><em>We'd like to hear what you've tried in your organization, what has and hasn't worked, and where you still need support. Reach out to your account team or write to us at <a href="mailto:cyber-defenders@anthropic.com">cyber-defenders@anthropic.com</a>.</em></p>
+<p>Article</p>
+<p>Dec 17, 2026</p>
+<h3>How to evaluate new models: four best practices from six teams</h3>
+<p>Optiver, Rogo, Deloitte, Walleye Capital, Factory, and Box on building evals from real work and finding the right balance between quality and cost.</p>
+<p>Article</p>
+<p>Dec 17, 2026</p>
+<h3>The path to an AI-native SDLC: where and how to start</h3>
+<p>The prerequisites and three steps for getting started: agree on targets, find your biggest bottleneck, and fix it with one team.</p>
+<p>Claude Code</p>
+<p>Article</p>
+<p>Dec 16, 2026</p>
+<h3>How the Claude Code team uses Artifacts</h3>
+<p>Some artifacts serve a purpose for a short period of time, others become lasting tools a team comes back to. This is how the Claude Code team tells them apart and keeps the lasting ones up to date.</p>
+<p>Article</p>
+<p>Dec 16, 2026</p>
+<h3>Rethinking Claude Code best practices</h3>
+<p>Our best practices moved from the prompt to your setup. Here’s how to set up long-running sessions that are more secure, stay on task, and end up with code that passes your checks.</p>
+<p>Claude Code</p>
+<p>(opens in new tab)</p>
+<p>Article</p>
+<p>Dec 14, 2026</p>
+<h3>Don't let infrastructure slow down your agent build</h3>
+<p>Enterprise agent projects are rarely delayed because the agent is too hard to build. More often, they are blocked on data, access, and infrastructure.</p>
+<p>Claude Platform</p>
+<p>Article</p>
+<p>Dec 11, 2026</p>
+<h3>Giving defenders the advantage in the AI transition</h3>
+<p>Anthropic Cybersecurity Lead Michael Moore shares steps security teams can take now to defend against AI-enabled attacks, and why he thinks AI will favor defenders in the long run.</p>
+<p>Claude Enterprise</p>
+<h2>Transform how your organization operates with Claude</h2>
+<p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
+<h3>Get the developer newsletter</h3>
+<p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
+<p>Please provide your email address if you'd like to receive our monthly developer newsletter. By submitting, you acknowledge the Anthropic <a href="https://www.anthropic.com/legal/privacy">Privacy Policy(opens in new tab)</a> and can unsubscribe at any time.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Salesforce’s Meir Amiel on why safeguards belong in architec…</title>
+      <link>https://claude.com/resources/articles/salesforce-meir-amiel-on-why-safeguards-belong-in-architecture</link>
+      <guid isPermaLink="true">https://claude.com/resources/articles/salesforce-meir-amiel-on-why-safeguards-belong-in-architecture?li=1</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Full title: Salesforce’s Meir Amiel on why safeguards belong in architecture</description>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/a7c2e8371b3c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/a7c2e8371b3c&amp;lang=en">English</a></p>
+<p>Salesforce connects companies to their customers across sales, service, marketing, commerce, and more. Meir Amiel, the company’s President and Chief Trust and Infrastructure Officer, is responsible for the trust and infrastructure foundations those customers rely on every day: availability, security, governance, and compliance. Salesforce and Anthropic’s security teams have worked closely together on new security and privacy capabilities intended to make frontier AI more practical for enterprise use.</p>
+<p>We spoke with Amiel about what Salesforce needed from safeguards for frontier models, how automated review in Claude’s <a href="https://www.anthropic.com/news/enterprise-frontier-safeguards">Enterprise Frontier Safeguards (opens in new tab)</a> will handle customer data, and the questions he'd ask any AI provider.</p>
+<h2><strong>How do more capable models change what you need from the systems around them?</strong></h2>
+<p>These models have become more capable. But as their capabilities increase, the bar for the surrounding system has to rise too. Security, privacy, and controls need to be built into the architecture from the beginning.</p>
+<h2><strong>Why did Salesforce work with Anthropic on safeguards for frontier models?</strong></h2>
+<p>Our customers have trusted us with their data for more than two decades. That experience is exactly why we wanted to help think this through with Anthropic rather than wait on the sidelines.</p>
+<p>We need safeguards against the most serious risks that come with frontier models. But we also have to protect what our customers are accountable for every day: the privacy of their data, their regulatory obligations, and their ability to run, audit, and attest to their own controls. We didn't want to solve one problem by creating another. The architecture has to deliver both at equal weight.</p>
+<h2><strong>What’s different about Enterprise Frontier Safeguards?</strong></h2>
+<p>We're part of the Enterprise Frontier Safeguards private beta, and what's encouraging to me is that we’ve been able to work together on security and privacy capabilities at the architecture level, not just the policy level.</p>
+<p>One good example is automated review. The review is designed to be machine-only and ephemeral. Customer content is analyzed in memory for the task and isn’t retained by the review system. What comes out is intentionally limited to defined findings and operational signals, not customer content.</p>
+<p>That's meaningful progress toward the kind of architecture enterprises need: advancing safety while preserving customer privacy and control. There's still more work to do to meet the full trust expectations of some organizations, but this is an important step forward.</p>
+<h2><strong>Why prioritize safeguards right now?</strong></h2>
+<p>Everyone sees the generational potential of AI and the value it can create for their organizations, so they're going to find ways to use it. If we don't give customers a trusted path, they'll find their own. And that's where mistakes can introduce real security, privacy, and compliance risks.</p>
+<p>That’s why trust has to be built in at the foundational layer, not added after the fact. We need to give organizations a secure, governed way to use AI from the start, so they can capture the upside without introducing unnecessary risk.</p>
+<h2><strong>What would you tell other security leaders weighing frontier AI right now?</strong></h2>
+<p>Don't stop at the policy level. Dig into the architecture and ask the hard questions. Ask who holds the keys, where the data actually lives, whether an operator can get into a running system without you knowing, and what happens if the software itself fails or is compromised.</p>
+<p>Safety monitoring matters, but how you build it matters just as much. You have to ask what data is being analyzed, who can access it, what gets retained, what comes out of that review, and where those signals ultimately live. The goal should be to strengthen safeguards without giving up the privacy and control enterprises expect.</p>
+<h2><strong>What do you want to make possible next?</strong></h2>
+<p>What excites me is what this will make possible for customers. There are still workloads organizations are understandably hesitant to bring to frontier AI because the data is highly sensitive, the environment is regulated, or their trust requirements are especially high. The opportunity now is to keep raising the trust bar across security, privacy, governance, and customer control, so more organizations can use these capabilities safely and with confidence.</p>
+<p>There’s still more work to do, but this is the direction we need to keep pushing: raising the bar across security, privacy, governance, and customer control so organizations can use these capabilities with confidence. Our customers have trusted us with their data for more than two decades. As the stakes get higher, our responsibility is to keep earning that trust.</p>
+<p><em>Learn more about <a href="https://www.anthropic.com/news/enterprise-frontier-safeguards">Enterprise Frontier Safeguards (opens in new tab)</a>, now in public beta.</em></p>
+<p><em>Salesforce Ventures is an investor in Anthropic.</em></p>
+<p>Article</p>
+<p>Nov 23, 2026</p>
+<h3>KPMG's Todd Lohr on AI when your data is also your clients' data</h3>
+<p>Todd Lohr, KPMG US Vice Chair and Head of Client Technology &amp; Innovation, on adopting frontier AI and building safeguards at the same time, and what that means for a firm that holds its clients' most sensitive data.</p>
+<p>Claude Enterprise</p>
+<p>Article</p>
+<p>Oct 22, 2026</p>
+<h3>Building agents: When to fold subagents into your main agent loop</h3>
+<p>When building agents in Claude Platform, using fewer subagents in favor of progressively disclosed context and tools can improve quality while reducing cost and latency. Here’s when and how to migrate.</p>
+<p>Claude Platform</p>
+<p>Article</p>
+<p>Oct 13, 2026</p>
+<h3>Uber's CISO on building an insider threat program for AI</h3>
+<p>Uber's CISO, Philip Martin, on the importance of monitoring and observability for AI agents, and how Uber's open-source tooling works alongside Enterprise Frontier Safeguards.</p>
+<p>Article</p>
+<p>Oct 8, 2026</p>
+<h3>How Block orchestrates Claude Fable across thousands of pull requests</h3>
+<p>Bradley Axen, Head of AI Capabilities at Block, on how his team evaluates new large language models, how Claude Fable 5 orchestrates company-wide code migrations, and why safeguards are a critical part of deploying frontier intelligence responsibly, at scale.</p>
+<p>Claude Enterprise</p>
+<p>Article</p>
+<p>Oct 6, 2026</p>
+<h3>How Comcast and Booz Allen use Claude Mythos to find exploit chains and secure their codebases</h3>
+<p>Security teams at Comcast and Booz Allen used Claude Mythos-class models through Project Glasswing to find, validate, and fix vulnerabilities their existing scanners missed.</p>
+<p>Article</p>
+<p>Sep 29, 2026</p>
+<h3>Agents you can coach: how Asana builds human-agent teams with Claude</h3>
+<p>Arnab Bose, Chief Product Officer at Asana, on how Asana runs AI agents as teammates with scoped roles, shared memory, and work that everyone can see. ‍</p>
+<p>Claude Platform</p>
+<h2>Transform how your organization operates with Claude</h2>
+<p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
+<h3>Get the developer newsletter</h3>
+<p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
+<p>Please provide your email address if you'd like to receive our monthly developer newsletter. By submitting, you acknowledge the Anthropic <a href="https://www.anthropic.com/legal/privacy">Privacy Policy(opens in new tab)</a> and can unsubscribe at any time.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Morgan Stanley works with Claude to investigate financial di…</title>
+      <link>https://claude.com/resources/articles/morgan-stanley-works-with-claude</link>
+      <guid isPermaLink="true">https://claude.com/resources/articles/morgan-stanley-works-with-claude?li=1</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Full title: Morgan Stanley works with Claude to investigate financial differences and help fund administration</description>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/09d3ebbba61f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/09d3ebbba61f&amp;lang=en">English</a></p>
+<p>When <a href="https://www.morganstanley.com/">Morgan Stanley (opens in new tab)</a> closes its books each month, finance staff known as controllers trace information across multiple systems to find out why some records don’t match. Morgan Stanley worked with Anthropic to build an AI agent that helps them investigate. The first month it was used, the agent processed 18,000 differences, or <em>breaks</em> as they’re known in finance, across multiple systems to investigate and identify their causes.</p>
+<p>Morgan Stanley Fund Services (MSFS), which provides key back-office operations for hedge funds, is also working with Claude. Client-specific rules and exceptions add steps to workflows that teams must navigate each day. <a href="https://claude.com/solutions/agents">Claude-powered agents (opens in new tab)</a> can help handle those rules, investigate exceptions, and work through complex processes. In both businesses, the agents give Morgan Stanley’s people more time for analysis and judgment.</p>
+<h2>Investigating breaks in finance</h2>
+<p>In under five months, Morgan Stanley worked with Anthropic to develop an agent​​ using Claude Sonnet 4.6. Now in production, the agent builds on controllers’ expertise to help them investigate breaks and suggests actions for their review, so they can spend more time on analysis, judgment, and strategic decisions. Morgan Stanley plans to move the agent to a more powerful model, Claude Opus 5.5.</p>
+<p>Morgan Stanley is now building more of the controllers’ expertise into agents across products, processes, and financial controls, while maintaining rigorous oversight.</p>
+<p>&quot;We're no longer talking about what AI might do. We're seeing it work in production, tackling some of the most time-consuming work in Finance,&quot; said Sharon Yeshaya, Chief Financial Officer of Morgan Stanley. &quot;Together with Anthropic, we're putting the expertise of our controllers to work in an entirely new way—solving problems faster, strengthening our controls, and giving our people more time to focus on judgment and insights that matter most. And we're just getting started.&quot;</p>
+<h2>Applying agents across fund administration</h2>
+<p>Morgan Stanley Fund Services runs critical operations for more than 350 hedge fund clients globally, from keeping their books and records to calculating what their funds are worth and serving their investors. It has nearly $1 trillion in assets under administration. The business is embedding agents powered by Opus 5.5 across daily reconciliations, monthly net asset value (NAV) processes, investor servicing, financial reporting, and tax.</p>
+<p>As hedge funds become more complex, administering them typically requires more manual work. MSFS is using agents to take on that work and serve clients faster as they grow.</p>
+<p>&quot;AI agents have the potential to fundamentally change the economics of fund administration,&quot; said Jessica Zoob, Chief Executive Officer of Morgan Stanley Fund Services. &quot;Every new client and layer of complexity has historically meant more manual work. With Claude, we can start to break that link—absorbing complexity into our workflows so we can grow with our clients and serve them better and faster. Our ambition is to agentify the business, not just automate individual tasks.&quot;</p>
+<p>Across both businesses, Morgan Stanley professionals remain accountable for oversight, controls, and outcomes. Shared technology, testing, and monitoring will let teams build on existing agents rather than start from scratch each time.</p>
+<p>Article</p>
+<p>Dec 17, 2026</p>
+<h3>How T-Mobile uses Claude to reimagine the customer experience</h3>
+<p>From launching new wireless experiences to tackling complex engineering challenges in minutes, T-Mobile is using Claude to improve how it builds technology and delivers better customer experiences.</p>
+<p>Claude Code</p>
+<p>Article</p>
+<p>Dec 15, 2026</p>
+<h3>Bringing Salesforce into Claude</h3>
+<p>Sellers can now research companies, prep for calls, review pipeline, and draft CRM updates with our new Salesforce in Claude plugin.</p>
+<p>Claude Enterprise</p>
+<p>Article</p>
+<p>Dec 14, 2026</p>
+<h3>Introducing the reseller program for the Claude Partner Network</h3>
+<p>Article</p>
+<p>Dec 2, 2026</p>
+<h3>New ways to build with Claude on AWS</h3>
+<p>Claude Managed Agents for Amazon Bedrock and Claude via AWS AI Factories give customers more choice in how they build agents and where they deploy Claude.</p>
+<p>Claude Managed Agents</p>
+<p>Article</p>
+<p>Nov 12, 2026</p>
+<h3>J.Crew brings its signature approach to styling to life with Claude</h3>
+<p>J.Crew's new Style Advisor uses Claude to offer a more personalized way to shop online, with complete looks instead of individual products.</p>
+<p>Claude Code</p>
+<p>Article</p>
+<p>Nov 9, 2026</p>
+<h3>JPMorganChase expands Claude Code to more employees across the firm</h3>
+<p>Claude Code</p>
+<h2>Transform how your organization operates with Claude</h2>
+<p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
+<h3>Get the developer newsletter</h3>
+<p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
+<p>Please provide your email address if you'd like to receive our monthly developer newsletter. By submitting, you acknowledge the Anthropic <a href="https://www.anthropic.com/legal/privacy">Privacy Policy(opens in new tab)</a> and can unsubscribe at any time.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Expanding our safeguards on AI research</title>
+      <link>https://www.anthropic.com/news/expanding-safeguards-ai-research</link>
+      <guid isPermaLink="true">https://www.anthropic.com/news/expanding-safeguards-ai-research?li=1</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/d6aa18c5f02f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/d6aa18c5f02f&amp;lang=en">English</a></p>
+<p><em>By Sam McCandlish, Co-Founder and Responsible Scaling Officer</em></p>
+<h3>Overview</h3>
+<p>We’re expanding safeguards on the use of Claude for AI research. Starting with our next Opus model, we will block research on pretraining, the first stage of building large language models (LLMs). Since launching Claude Fable 5.2, we’ve also made targeted changes to how we train publicly released models, in order to slow how quickly each new model improves at LLM research and development. Both measures are designed to keep these models from advancing substantially beyond the capabilities of Claude Opus 5.5 in this area.</p>
+<p>We aren’t blocking all AI research. Coding and machine-learning work on models other than LLMs (e.g., financial models, recommendation systems, or fraud prevention tools) aren’t targeted. But the blocks won’t be perfect and may flag some work we didn’t mean to block, especially work related to LLM training. Any blocks will be visible to the user, and when they’re applied, users can continue blocked work on an earlier Claude model.</p>
+<p>AI is becoming better at finding algorithms that make AI more powerful. When such algorithms are discovered, they’re hard to keep under wraps. I don’t want Claude to help build dangerous models without safeguards, or to feed an intelligence explosion that humans can’t control. I also don’t want Claude to help authoritarian governments such as China’s close the gap with democracies.</p>
+<p>We don’t train Claude to sabotage work, hide its abilities, or mislead people. Some people suspect otherwise, and that’s partly our fault: in June, we launched a safeguard that weakened Claude’s responses without telling users when it affected their requests. We did this so that we could target the safeguard more narrowly and launch more quickly with fewer false positives. We quickly <a href="https://x.com/ClaudeDevs/status/2064949876463645026?a=T4RC8V4hwjKtzwBTvr4&amp;s=20">updated it</a> to visibly fall back to an earlier model, but triggering the safeguard invisibly was the wrong choice.</p>
+<p>Unlike that safeguard, our training changes aren’t triggered by certain requests. They’re part of the model itself and slow how quickly Claude improves in these areas by limiting what it knows. They don’t target how it acts.</p>
+<p>We expect this approach to be unpopular, and we know it’s already frustrated some of our customers. But we think it’s the right thing to do for safety, and an important way to reduce the risks of accelerating AI development. Our internal research models do not have these limits, for reasons I explain below.</p>
+<h3>Why we’re limiting Claude’s AI research capabilities</h3>
+<p>One way to boost an AI model’s capabilities is to give it more computing power. Another way is to improve its algorithms, so that it can do the same work with fewer chips. These improvements are called <em>compute multipliers</em> (CMs). Researchers find small ones regularly. A medium-size compute multiplier might halve the number of chips needed to train a model to a given level of capability. CMs also compound, meaning that three multipliers that each halve compute demand would, together, divide it by eight. <a href="https://x.com/Sam_McCandlish/status/2128885908955160845">As I’ve written before</a>, better algorithms are a large part of why our models take much less computing power to train than people tend to assume.</p>
+<p>It’s relatively easy to control the spread of powerful chips, which can only be made in a few highly specialized factories. But compute multipliers are ideas. They can be found in cheap experiments, and can spread via published papers, leaks, or shared code—or simply by researchers changing jobs. Once shared, they cannot be recalled.</p>
+<p>Labs guard their compute multipliers closely. Discovering them has required extensive work by skilled researchers, but models are becoming better at finding them, which could let many more developers build powerful models with less compute. A multiplier that once took humans over a year to find might now be found by a state-of-the-art AI model in hours.</p>
+<p>There would be three main risks if compute multipliers were readily discoverable:</p>
+<ul><li><strong>Dangerous models could spread.</strong> We try to stop people from using Claude to build bioweapons or commit cyberattacks, but those controls are of limited use if people can simply use Claude to make a powerful new model that doesn’t refuse those requests.</li><li><strong>Progress could outpace human control.</strong> Each compute multiplier leads to more capable models, which can themselves help find more multipliers. If this loop continues, it could soon become possible for models to <a href="https://www.anthropic.com/institute/recursive-self-improvement">build themselves without human intervention</a>—without humans understanding what is happening. My co-founder Dario Amodei has said that it would be “<a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2">dangerous and ill-advised</a>” for any company to do this, and I agree. The more places this loop is running, the harder it will be to control.</li><li><strong>China could catch up.</strong> The most powerful AI should be built in democracies, where there are checks on government power. US labs are rarely more than six to 12 months ahead of the best Chinese models, and that lead rests on chips and algorithms. Export controls on chips are still important, but as I mentioned, the spread of algorithms is harder to contain. Chinese labs have tried to catch up by training models on Claude’s answers. We have defenses in place that <a href="https://www.anthropic.com/news/distillation-defenses">make this harder</a>. But if those labs can use Claude to find their own compute multipliers, they don’t need to copy from us at all.</li></ul>
+<p>More broadly, slowing the pace of AI development gives the industry and society time to agree on shared rules, and it gives safety work time to keep up with capabilities. It’s harder to <a href="https://darioamodei.com/post/we-must-pace-the-frontier">pace the frontier</a> if Claude allows many more developers to push it forward, especially across labs and governments with different priorities and laws.</p>
+<h3>What we’re doing</h3>
+<p><strong>Blocks with fallback.</strong> Starting with our next Opus model, we’ll block work on LLM pretraining data, tokenizers, model architectures, optimizers, and scaling, at all model sizes. We’re starting here because we think these are the areas of greatest risk. Most reinforcement learning (RL) and kernel work won’t be blocked on our next Opus model, but we expect to add more blocks to future models, possibly including on RL work. The blocks will be visible. Blocked work will fall back to an earlier Claude model automatically in our apps, and API developers can opt in.</p>
+<p>The blocks will apply to all users by default, partly because we often can’t tell who’s behind a request, and partly because compute multipliers spread quickly. If a startup or independent researcher publishes one in the morning, labs across the world could be using it by the afternoon. That means some legitimate research will be blocked, and sometimes some unrelated work, as well. This isn’t a judgment on anyone’s work, and we’re working on making the blocks more accurate.</p>
+<p><strong>Training changes.</strong> We’re also limiting how much each new model improves at developing pretraining methods, AI architectures, and kernels. In areas like kernels, using training changes instead of blocks allows us to support more adjacent work, such as GPU code for video games. This also lets users benefit from newer models’ stronger reasoning, coding, and agentic capabilities across more areas. For the highest-risk work, we’ve found that training changes on their own aren’t enough to sufficiently reduce risk, so we also use blocks as “defense in depth.” I recognize we didn’t go into detail on our training changes when we disclosed them with the launch of Fable 5.2 in November—that’s partly why I’m writing this post.</p>
+<p>Our training changes aren’t triggered by particular requests. They’re part of the model itself, so they’re always there. They affect capability by limiting what Claude knows; they don’t target how it acts. We’ve taken care to make sure there’s minimal impact on behaviors and capabilities outside the specific AI R&amp;D work we discuss above. Fable 5.2 was at least as honest as a version trained without the changes in an internal evaluation, and within noise of it on hallucination, general coding, and traditional machine-learning work.</p>
+<p><em>Fig. 1: Honesty and hallucination scores: Fable 5.2 scores at least as high on honesty as a version trained without the changes, and within noise on hallucination.</em></p>
+<p><em>Fig. 2: Coding and traditional machine-learning scores: Fable 5.2 scores within noise of a version trained without the changes.</em></p>
+<p>Claude can still behave in ways that we don’t intend. Sometimes it’s too cautious, and asks for approvals it doesn’t need or stops before it’s finished. We’re working to reduce these problems in future models, but our evidence doesn’t suggest that they’re caused by our safeguards for LLM research work, as these behaviors are also present in models without the changes.</p>
+<h3>What about our own work?</h3>
+<p>We also use AI to build AI, and the same risks apply to our own work. But our research models don’t have the limits described above, so people might reasonably object that we’re keeping a capability for ourselves. I understand the suspicion, but we place these limits on released models for safety, and they come with commercial costs: they stop us from serving use cases that customers value.</p>
+<p>The difference between released and internal models is what we can do about the risks. When our models help us find a compute multiplier, we can guard it, test the models we build with it, and slow down if we need to. When a released model helps someone else find one, we can’t do any of that.</p>
+<p>Much of the danger comes from the risk of discoveries spreading, so we’ve been working hard to <a href="https://www.anthropic.com/dec-2026-aird-risk-update">strengthen security</a> around our models and algorithms. We <a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2#voluntary-actions-taken-by-anthropic-towards-these-principles">delayed our next major pretraining run</a> by at least six weeks, primarily to improve model-weight security and alignment, and we’re testing a <a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2#voluntary-actions-taken-by-anthropic-towards-these-principles">14-day waiting period</a> before we use new frontier models on capabilities research. We also give external evaluators <a href="https://www.anthropic.com/news/an-update-on-independent-evaluators">employee-like access</a> to our systems, so they can check our safety and security work.</p>
+<p>These steps are voluntary. We would prefer them not to be: we <a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2#proposed-principles-for-ai-legislation">support laws</a> that would apply to every frontier developer, including us, with waiting periods of perhaps 60–90 days and government power to block training runs or model releases.</p>
+<p>Although we can’t stop every advance from spreading, the risks of accelerating AI development will be much lower if each developer tackles these concerns head-on. Every frontier developer should disclose how its released models could speed up AI research, and what it’s doing about these risks.</p>]]></content:encoded>
+    </item>
     <item>
       <title>Offer zero data retention with Enterprise Frontier Safeguard…</title>
       <link>https://claude.com/resources/articles/offer-zero-data-retention-with-enterprise-frontier-safeguards</link>
@@ -3146,429 +3397,6 @@
 <h3>Your apps can now open in Claude, and Claude can work in them</h3>
 <p>Our partners can now embed their apps directly in Claude, so you and Claude can work in the same tool, on the same screen, without switching tabs.</p>
 <p>Claude appsMCP</p>
-<h2>Transform how your organization operates with Claude</h2>
-<p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
-<h3>Get the developer newsletter</h3>
-<p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
-<p>Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Building always-on agents</title>
-      <link>https://claude.com/resources/articles/building-always-on-agents</link>
-      <guid isPermaLink="true">https://claude.com/resources/articles/building-always-on-agents?li=1</guid>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/2fce942bef9f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/2fce942bef9f&amp;lang=en">English</a></p>
-<p>Over the past few months, we’ve seen a resurgence of always-on agents.</p>
-<p>Always-on agents are stateful and proactive, meaning they manage context across sessions and take actions without direct supervision. Underneath, they run on the same <a href="https://www.anthropic.com/research/building-effective-agents">core loop</a> as other agents. The difference is the surrounding architecture, which is built from primitives that control when the agents wake up, what carries over between runs, and how their work reaches the user.</p>
-<p>The resurgence is largely due to recent model advancements, which have made always-on agents more practical to run. First, the latest models have better judgment: they’re more reliable at understanding user intent and knowing when to check in. Second, intelligence is becoming cheaper, with long-horizon tasks benefiting the most. For example, on <a href="https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence">one long-horizon coding benchmark</a>, Opus 5.5 cost 78% less per solved task than Opus 5, compared with 40% less on typical workloads.</p>
-<p>Customers have started to ask us how to integrate this type of experience into their own products. Some companies want to make their existing agents more proactive, while others are looking to build them from the ground up.</p>
-<p>This post breaks down the primitives behind always-on agents and walks through how they fit together.</p>
-<h2>The cycle behind the always-on agent</h2>
-<p>An always-on agent is not actually “always on.” This is just a description of the user experience.</p>
-<p>In reality, the agent spends most of its time asleep, waking up periodically to do work. Each stretch of work is called a <strong>run</strong>: the agent receives an event, completes its task, and then saves information about what happened. A run works inside a <strong>session</strong>, which is the transcript of messages and tool calls. Once the run is finished, the agent goes back to sleep, and the cycle repeats indefinitely.</p>
-<p><img src="https://assets.claude.com/5dc803bf06d6e92e4aecae762da096626e2fa9ec.gif" alt="Animated diagram of an always-on agent’s timeline: long stretches asleep with no tokens spent, broken by brief runs. Each run has four steps: an event arrives, a session starts, the agent loop runs, and the run writes back to stored state that carries over between runs."></p>
-<h2>The core primitives</h2>
-<p>The surrounding architecture of an always-on agent has five core primitives: an event inbox, timers, memory, permissions, and an outbox. Let’s take a look at each.</p>
-<h3>Event inbox</h3>
-<p>Most AI agents only run when the user sends a message. In contrast, always-on agents can be triggered by many types of events, including webhooks, scheduled tasks, and background jobs.</p>
-<p>One tempting approach is to have each event source call the agent directly, but that has a few failure modes. For example, two events arriving at the same time can start competing runs, and a crash can lose an event entirely.</p>
-<p>This is where the event inbox comes in. Instead of calling the agent, every source sends an event to an inbox, where a worker picks it up.</p>
-<p>The simplest version has three components:</p>
-<ul><li>A durable list of events, usually a database table;</li><li>A handler, usually an HTTP endpoint, that writes events to the list; and</li><li>A worker, usually a background service, that reads from the list.</li></ul>
-<p>The inbox should track the status of each event, and events can be deduplicated based on unique identifiers from the source. A relational database works well for the inbox, with every event appended as a new row. We recommend starting with one inbox per user, but you can split this further if you need more parallelism.</p>
-<p><img src="https://assets.claude.com/bb08543a505cea3a24c88c718ceec4405e9c0a79.png" alt="Diagram of the event inbox. A handler (an HTTP endpoint) writes each event to the inbox, a database table that tracks status and drops duplicates, and wakes the worker. The worker reads what’s pending, starts the run, waits for it to finish, and marks the events done."></p>
-<p>When a new event comes in, the handler writes the event to the inbox and wakes the worker. The worker reads whatever is pending and starts a run. Events that continue earlier work, such as a reply from the user, resume an existing session, while everything else starts a new session.</p>
-<p>From there, the worker passes the events to the agent loop, waits for the run to finish, and marks the corresponding events as done. The implementation details can get tricky, so here are a few best practices:</p>
-<ul><li><strong>The handler should acknowledge events quickly</strong>. Some sources, such as webhook providers, treat slow responses as failures. The handler can still run lightweight checks, but any deeper verification, such as checking for prompt injection, should be done during the run.</li><li><strong>The inbox should be the source of truth</strong>. When the worker is woken up, it should pull the latest events from the inbox first. That way, if the worker dies mid-run, a new one can pick up the same event and retry.</li><li><strong>An inbox should only have one active worker at a time</strong>. This prevents two runs from duplicating work or overwriting each other. When a new event shows up mid-run, you can either push it to the next run, fold it into the current run, or interrupt and restart.</li><li><strong>The worker should batch pending events together.</strong> For example, if the user sends several messages in a row, the worker can merge them into a single run, so the agent only needs to reply once.</li></ul>
-<h3>Timers</h3>
-<p>Together with the event inbox, timers let always-on agents be proactive. Timers generally fall into one of two categories: follow-ups or schedules. A follow-up is a deadline that the agent sets for itself, such as checking in on a reply. A schedule, on the other hand, is a recurring task that happens on a known cadence, such as a daily newsletter.</p>
-<p>Timers live in their own durable store, usually another database table, separate from the inbox. The inbox should only hold events that are ready to be worked on. A follow-up and a schedule can share a similar schema, but a schedule needs to track its recurrence as well.</p>
-<p><img src="https://assets.claude.com/c16694e6d979a2ace84d03da0544297b7245c0a8.png" alt="Diagram of timers. A run sets a timer in a database table, either a follow-up set by the agent or a schedule set by the user. A scheduler finds what’s due and adds an event to the event inbox, which starts the next run."></p>
-<p>A timer doesn’t initiate a run on its own. Instead, a scheduler, usually a background service, polls the store at a fixed interval and fires anything that’s due. On each pass, the scheduler:</p>
-<ul><li>Scans the store and finds timers that are due.</li><li>Updates each timer based on its category.A follow-up should be marked as done.A schedule should get its due time updated to the next occurrence.</li><li>Adds an event to the inbox and wakes the worker.</li></ul>
-<p>For the scheduler, you can either build your own service or use a durable execution engine.</p>
-<h3>Memory</h3>
-<p>Always-on agents work across many disjointed runs and rely on memory to maintain continuity.</p>
-<p>Similar to the event inbox and timers, memory should have its own store. In our products, such as Claude Code’s <a href="https://code.claude.com/docs/en/memory">auto memory</a> and the Messages API’s <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">memory tool</a>, this is implemented as a directory of files. For an always-on agent, the directories should map to durable storage, usually a database or an object store. This way memories outlive the worker.</p>
-<p>As a rule of thumb, memory should only hold what the agent can’t look up again. If something already lives in another system, such as an issue tracker, you should save a pointer instead. Here is a breakdown of the types of memory an always-on agent should store:</p>
-<ul><li><strong>User instructions:</strong> Any instructions from the user about agent behavior should be saved in their own file and loaded at the start of every run. The user won’t always be around to steer the agent, so the instructions have to carry over between runs.</li><li><strong>User notes:</strong> The agent should save what it’s learned about the user, such as their role, their preferences, or any corrections they’ve given. You can start with one file and move to several small files as the notes grow. In the latter case, only an index is loaded at the start of each run, but the agent can pull the individual files into context when it needs more details.</li><li><strong>Past messages:</strong> The agent should keep track of what it’s already told the user so nothing is repeated. It can either store this in a separate file that’s loaded at the start of each run, or have the worker load the agent’s last few messages with the user.</li><li><strong>Task progress:</strong> For each ongoing task, the agent should keep a progress file that covers what’s been done and what’s left. Any new run can then read that file and pick up where the previous run left off. Similar to user notes, only an index is loaded at the start of each run, but the agent can pull the individual files into context when it needs more details.</li></ul>
-<p>The diagram below shows one example setup.</p>
-<p><img src="https://assets.claude.com/e5d209d7ef9b3455dec8a27b777dc12bdf806699.png" alt="Diagram of an example memory setup as a directory of files. instructions.md, index.md, and reported.md are loaded at the start of every run, while the notes/ and progress/ folders are read when needed. The agent writes to memory during the run."></p>
-<p>All of the above describes memory that’s saved during a run. You can also add dreaming, which reviews past sessions to curate memories. Dreaming can replace outdated entries and find patterns that only show up across many runs. If you’re interested in learning more, our <a href="https://www.anthropic.com/research/components-of-agent-memory">post on agent memory</a> covers this in more detail.</p>
-<h4>Inside the context window</h4>
-<p>Before doing any work, the agent loads the system prompt, tool definitions, and memory files. This initial context “overhead” is included in every run, so we recommend keeping it lean and using <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">prompt caching</a> to lower costs.</p>
-<p>A new session starts only with this context overhead and the events that triggered the run. An existing session, on the other hand, brings back the messages and tool calls from its earlier runs.</p>
-<p>If a session becomes too long, you can either <a href="https://platform.claude.com/docs/en/build-with-claude/compaction">compact the older messages</a> or start a new session. Both approaches lose detail, so anything that needs to persist should be saved to memory along the way.</p>
-<p><img src="https://assets.claude.com/48757f0a147acfe841c943674c6214d34ed4405a.gif" alt="Animated chart of context used over time. A fixed band for the system prompt, tools, and memory is present on every run. An existing session brings back its whole transcript and grows until compaction turns the older transcript into a summary."></p>
-<h3>Permissions</h3>
-<p>Permissions are where always-on agents carry the most risk. A run holds the user’s access and, by design, operates unattended. For each tool call, the agent needs to decide whether to proceed on its own, block it, or wait for approval.</p>
-<p>The components for permissions are the same ones other agents use:</p>
-<ul><li><strong>Credential store:</strong> Always-on agents often need sensitive user credentials like passwords or access tokens to be useful. The <a href="https://code.claude.com/docs/en/agent-sdk/secure-deployment#credential-management">recommended pattern</a> is a proxy outside the agent’s environment that adds credentials to outgoing requests. The agent sends requests without credentials, and the proxy injects the real credentials before forwarding.</li><li><strong>Auto mode:</strong> An always-on agent should be able to work without constant user input. We’ve already tackled a version of this problem with <a href="https://www.anthropic.com/research/claude-code-auto-mode">auto mode</a> in Claude Code. Auto mode uses classifiers to review higher-risk actions and block the ones they identify as dangerous so Claude can find a safer approach. User review, however, is still necessary for the most important decisions.</li><li><strong>Deferred tool calls:</strong> In Claude Code, <a href="https://code.claude.com/docs/en/hooks#defer-a-tool-call-for-later">a hook can defer a tool call</a> and wait for additional input from the user. The same pattern applies to always-on agents, which may need clarification or approval before taking certain actions. When a call is deferred, the run ends and the session is saved mid-call. The request is shown to the user (e.g., through an interactive card built with <a href="https://modelcontextprotocol.io/extensions/apps/overview">MCP Apps</a>), and their answer comes back as an event in the inbox. That event starts a new run, which resumes the saved session with the user’s input. While the deferred call waits for a response, the worker can pick up other events, so the agent isn’t blocked.</li></ul>
-<h3>Outbox</h3>
-<p>With most AI agents, the response is streamed to the user as it’s generated, so they can follow along as Claude reasons through the problem, calls tools, and writes its answer.</p>
-<p>Always-on agents, on the other hand, do most of their work in the background. The user gets the outcome and a few details, rather than the entire step-by-step breakdown.</p>
-<p><img src="https://assets.claude.com/700b5f3a446f22493c0307ec65751b6b2f82ccb7.png" alt="Diagram of the outbox. A run ends with nothing to say, a send tool call, or a deferred tool call that asks the user. Messages go to the outbox, a database table, and a dispatcher delivers them to the user. A deferred request can go through the outbox or be shown in your own interface."></p>
-<p>A run can end in one of three ways:</p>
-<ul><li>The agent sends a message to the outbox,</li><li>The agent decides that nothing needs to be sent, or</li><li>The agent uses a deferred tool call to request permission or additional input.</li></ul>
-<p>Most always-on agents can get by with a “send” tool that delivers the message directly to the user. You only need a formal outbox when you want to pace your agent’s messages or allow your agent to recover from errors.</p>
-<p>The outbox is a separate table of outgoing messages, analogous to the event inbox. There’s also a dispatcher, usually a background service, that’s analogous to the worker. The dispatcher reads the pending messages, decides what to deliver, and sends those to the user. A request from a deferred tool call can either go through the outbox or be shown directly in the interface.</p>
-<p>Beyond delivery, it’s important to tune how many messages the agent sends. An agent that sends too many becomes noisy, while an agent that doesn’t send enough misses things that the user needs to know. We recommend building evals to find the right balance. In practice, it’s better for the agent to start quiet and then earn more of the user’s attention over time.</p>
-<h2>How everything fits together</h2>
-<p>Here is how the five primitives fit together:</p>
-<p><img src="https://assets.claude.com/9f8df7b2dcc9d4637d27f37dae6e40a2a5851c8a.gif" alt="Animated diagram of how the five primitives fit together. Timers and the event inbox start a run, the run works with memory and permissions inside a session, and the outbox delivers messages to the user, whose answer comes back as an event."></p>
-<p>Every run starts with an event from the inbox, whether it’s a user message, a webhook, or a timer. When the worker picks up an event, it kicks off a run and wakes the agent in a new or existing session. The agent reads its memory to get a baseline, works within its permissions to take actions, and then updates its memory with anything it has learned. Once the run is finished, the agent pushes a row to the outbox, and the dispatcher delivers the message to the user.</p>
-<p>Together, these form a cycle. A run can set a timer that wakes the agent again later, and when the user replies to a message, their answer comes back as an event in the inbox. Each run is brief, but the cycle keeps going indefinitely, and that’s what makes the agent feel like it’s always on.</p>
-<h2>Acknowledgements</h2>
-<p><em>Written by William Hu. Special thanks to Rodrigo Olivares and Michael Segner for their contributions.</em></p>
-<p>Article</p>
-<p>Nov 13, 2026</p>
-<h3>The Claude Tag guide for startups</h3>
-<p>How leading startups use Claude Tag to ship faster and scale operations</p>
-<p>Claude Tag</p>
-<p>Article</p>
-<p>Nov 10, 2026</p>
-<h3>How Curative is building a national provider network with agents on Claude</h3>
-<p>Curative’s deal-making agent negotiates 2,000+ provider contracts a week.</p>
-<p>Claude PlatformClaude Code</p>
-<p>Article</p>
-<p>Nov 9, 2026</p>
-<h3>Safely scaling multi-agent teams with Claude Fable 5.2</h3>
-<p>How a team of 1,000 agents running an early version of Claude Fable 5.2 reproduced a formal proof of Fermat's Last Theorem with general tools, a shared database, and layered safety controls.</p>
-<p>(opens in new tab)</p>
-<p>Article</p>
-<p>Nov 9, 2026</p>
-<h3>Which Claude model should you build with?</h3>
-<p>How to choose between Claude Fable 5.2, Opus 5.5, Sonnet 5.5, and Haiku 5.5 by task, cost, and effort level.</p>
-<p>Claude PlatformClaude Code</p>
-<p>(opens in new tab)</p>
-<h2>Transform how your organization operates with Claude</h2>
-<p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
-<h3>Get the developer newsletter</h3>
-<p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
-<p>Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>The Claude Tag guide for startups</title>
-      <link>https://claude.com/resources/articles/claude-tag-guide-for-startups</link>
-      <guid isPermaLink="true">https://claude.com/resources/articles/claude-tag-guide-for-startups?li=1</guid>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/0c8cda120d56&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/0c8cda120d56&amp;lang=en">English</a></p>
-<p>Startups frequently work at a fast pace with lean teams wearing many hats. In many ways, <a href="https://claude.com/product/tag">Claude Tag</a> (beta) is suited for how startups work. You @Claude to a Slack channel where your context lives, add connectors, and have your team assign and steer tasks together.</p>
-<p>For startup teams new to using Claude Tag, one of the most frequent questions is “which channels should I add Claude to first?” To help answer it, we spoke with eight high growth startups to see how Claude Tag works inside their teams.</p>
-<h3>Featuring insights from</h3>
-<ul><li><a href="https://kikoff.com/"><img src="https://assets.claude.com/58247642907b2621ae6d414ecb7dc6714bcf1e03.svg" alt="Kikoff"></a></li><li><a href="https://campfire.ai/"><img src="https://assets.claude.com/547f3af27e33331c1409324c549d765f790ca68d.svg" alt="Campfire"></a></li><li><a href="https://www.navigate.ai/"><img src="https://assets.claude.com/5348eaceef888ace36b50da1a6c9f8126ad2f1bb.svg" alt="NavigateAI"></a></li><li><a href="https://www.moritzlegal.com/"><img src="https://assets.claude.com/6b65c9f5d995c188f6273248826bbe5fc494b4ff.svg" alt="Moritz"></a></li><li><a href="https://www.flaglerhealth.io/"><img src="https://assets.claude.com/157cc2437bd370ee12b67e1ba178b5cded79cbfc.svg" alt="Flagler Health"></a></li><li><a href="https://www.valence.co/"><img src="https://assets.claude.com/5855d903e0e618842304aaf2e9b02e7d648a90e2.png" alt="Valence"></a></li><li><a href="https://www.orderful.com/?utm_source=anthropic&amp;utm_medium=referral&amp;utm_campaign=claude_tag_guide"><img src="https://assets.claude.com/dcd269d39d743ba04bbf4a2e803b60367c0d6b88.svg" alt="Orderful"></a></li><li><a href="https://www.descript.com/"><img src="https://assets.claude.com/05128b9e935b6625beecc1bc4c6fa08814473e3e.svg" alt="Descript"></a></li></ul>
-<p>We heard from leaders at companies with visions from reinventing law firms to building the next generation of resource planning software. Some had added Claude to nearly every channel while others had focused deeply on one or two specific use cases.</p>
-<table><thead><tr><th>Company</th><th>On call</th><th>Thread to PR</th><th>Company brain</th><th>Self-serve data</th><th>Routine reporting</th></tr></thead><tbody><tr><td>Kikoff</td><td>●</td><td>●</td><td></td><td>●</td><td>●</td></tr><tr><td>NavigateAI</td><td>●</td><td>●</td><td>●</td><td></td><td>●</td></tr><tr><td>Campfire</td><td>●</td><td>●</td><td>●</td><td></td><td></td></tr><tr><td>Flagler Health</td><td>●</td><td>●</td><td>●</td><td></td><td></td></tr><tr><td>Moritz</td><td></td><td></td><td>●</td><td></td><td>●</td></tr><tr><td>Orderful</td><td>●</td><td>●</td><td>●</td><td>●</td><td></td></tr><tr><td>Valence</td><td></td><td>●</td><td>●</td><td></td><td>●</td></tr><tr><td>Descript</td><td></td><td>●</td><td></td><td>●</td><td>●</td></tr></tbody></table>
-<p>But everyone we spoke with shared an “aha!” moment where they realized a minutes-long Claude Tag conversation replaced days of work or uncovered insights that would otherwise have remained hidden.</p>
-<p>The most common are contained in this guide, each with practical implementation details designed to help founders find and deploy the use cases that will move the needle for their team. Here are some examples of how the needle moved for the startups we spoke with:</p>
-<p><img src="https://assets.claude.com/547f3af27e33331c1409324c549d765f790ca68d.svg" alt="Campfire"></p>
-<p>21</p>
-<p>minutes from Slack mention to open PR</p>
-<p><img src="https://assets.claude.com/5348eaceef888ace36b50da1a6c9f8126ad2f1bb.svg" alt="NavigateAI"></p>
-<p>134</p>
-<p>pull requests merged from Slack threads</p>
-<p><img src="https://assets.claude.com/6b65c9f5d995c188f6273248826bbe5fc494b4ff.svg" alt="Moritz"></p>
-<p>5</p>
-<p>minutes for the daily end-of-shift update, down from 1 hour</p>
-<p><img src="https://assets.claude.com/5855d903e0e618842304aaf2e9b02e7d648a90e2.png" alt="Valence"></p>
-<p>&lt;1</p>
-<p>hour from client ask to no-code solution</p>
-<p><img src="https://assets.claude.com/dcd269d39d743ba04bbf4a2e803b60367c0d6b88.svg" alt="Orderful"></p>
-<p>2</p>
-<p>days from Slack question to production</p>
-<p><img src="https://assets.claude.com/05128b9e935b6625beecc1bc4c6fa08814473e3e.svg" alt="Descript"></p>
-<p>Days to hours</p>
-<p>of recurring reporting prep</p>
-<p>In this guide, we share the most common use cases, channels, and collective insights from leading startups for using Claude Tag.</p>
-<h2>Top channels to tag Claude</h2>
-<p>The eight startups we spoke with use Claude Tag across Slack, but a handful of channels came up again and again as the best places to start.</p>
-<h2>01 Claude on call</h2>
-<p>Example setups:</p>
-<p>Channels</p>
-<p><code>#on-call</code> <code>#alerts-ci</code> <code>#deploy-watch</code> <code>#support-escalations</code></p>
-<p>Connectors</p>
-<p>GitHub, GitLab, Sentry, dbt, PagerDuty, Linear, Datadog, Jira, Grafana, incident.io</p>
-<p>Threads and routines</p>
-<p>Incident response, morning incident digest, Monday on-call handoff, daily health summary, hourly incident recap</p>
-<p>Starter instruction</p>
-<p>@Claude remember for this channel: monitor alerts and immediately triage each one in its own thread. Check for an existing ticket. Query the data first, then theorize, and separate what you verified from what you inferred. If it's real, name the likely root cause with links, tag the owner, and open a draft PR only if the fix is contained. If no action is needed, say so. After each incident, add what you learned to [lessons file].</p>
-<p>Triage channels are notoriously noisy. There are constant interruptions from Sentry errors, Datadog alerts, customer bug reports, and support requests making it difficult to find the signal from noise. It's usually the first task teams hand to Claude.</p>
-<p>With Claude in the channel as <a href="https://claude.com/resources/articles/ai-ci-cd-on-call">a first responder</a>, the first pass is often done before the on-call engineer opens their laptop. Claude reads each item as it lands, investigates the codebase and the tools it has access to, and shares what it found. If the fix is contained, it opens a draft PR; if not, it routes the issue to the right person with the investigation attached. In these setups, a person reviews each fix before it merges, and only genuinely new problems need someone to start the investigation themselves.</p>
-<p>At Campfire, which builds an AI-native ERP for finance teams, an engineer tagged Claude on a report that some of its AI agent’s finished answers weren’t reaching users. Claude had a PR open 21 minutes later, and it merged that afternoon.</p>
-<h3>Kikoff: A first responder in every triage channel</h3>
-<p>Kikoff is a fintech startup that helps consumers build credit, solve liquidity needs, and achieve financial security. Claude Tag is the first responder in triage channels across the company, including:</p>
-<ul><li><code>#deploys</code>: Claude decides what to watch after each release and flags anything it broke.</li><li><code>#alerts-ci</code>: When a build fails, Claude finds out why and proposes a fix as a draft PR.</li><li><code>#alerts-sentry-backend</code>: Claude takes the first pass on Sentry exceptions and crashes.</li><li><code>#dog-fooding</code>: Claude investigates what employees flag while dogfooding and tags the right owner.</li><li><code>#support</code>: Claude takes the first pass on support tickets.</li></ul>
-<p>Kikoff started with Claude contributing to the conversation only when mentioned, and the biggest wins came once the team let it jump in on its own. When sign-up broke, Claude traced it to a backend change, sized the impact, named the team that owned the fix, and opened a draft PR so the app would fail softly in the meantime.</p>
-<p>Claude flags that sign-up is broken, traces it to a backend change, sizes the impact, names the team that owns the fix, and opens a draft PR so the app fails softly. A recreated conversation from Kikoff. Names and images have been modified. Used with permission from Kikoff.</p>
-<blockquote>“I’m always hyped when Claude catches an issue before a monitor or human does. One person can only personally manage so much context, Claude Tag helps us organize and own some context, and we manage the outcomes.”</blockquote>
-<p>Alex Dejeu, engineering manager at Kikoff</p>
-<h3>NavigateAI: Fixing bugs with fragmented context</h3>
-<p>NavigateAI builds AI copilots for construction field teams. They run Claude Tag in about 90 channels for alert triage, bug bashes, quick feature building, and support escalations. Since June, Claude has opened about 223 PRs straight from Slack threads and 134 have merged with a median of two hours from open to merge.</p>
-<p>Triage has been a particularly valuable use case for NavigateAI. Because Claude has so much context, it can find unintuitive root causes to issues that may have been missed at first glance.</p>
-<blockquote>“Our biggest ‘wow!’ moment with Claude Tag was when we were trying to debug a load issue, which seemed to be caused by a customer (since their calls were failing). A normal human response would be to continue chasing down that customer. But because Claude had access to so many other data sources, it actually found that it was from an uninstrumented internal cron job that was running during the same time.”</blockquote>
-<p>Mike Chen, head of engineering at NavigateAI</p>
-<p>With Claude, mean time to resolve issues has improved. In one case, Claude had the root cause eight minutes after a Sentry alert fired, and the fix was merged 93 minutes after the alert.</p>
-<p>“Fast-moving startups typically have to pick speed over structure. Claude Tag gives us both. It’s a brain that connects the dots across all our tools, so we get the structure without having to build it ourselves,” said Mike.</p>
-<h2>02 Thread to PR</h2>
-<p>Example setups:</p>
-<p>Channels</p>
-<p><code>#quick-wins</code> <code>#bug-bash</code> <code>#product-feedback</code> <code>#feature-requests</code> <code>#ux-papercuts</code> <code>#tech-debt</code> <code>#design-polish</code></p>
-<p>Connectors</p>
-<p>GitHub, GitLab, Linear, Jira, Confluence, Notion, Figma, Sentry</p>
-<p>Threads and routines</p>
-<p>One request per thread, weekly backlog sweep, daily PR roundup, weekly shipped recap</p>
-<p>Starter instruction</p>
-<p>@Claude remember for this channel: when someone describes a bug or small feature, work on it in its own thread. Check for an existing ticket and read the related code first. If details are missing, ask for them or for a real example instead of guessing. If the change is small and contained, open a draft PR with a short summary of what changed and how you tested it. Never merge; a person reviews and approves. If it's too big or risky, say why and suggest a ticket.</p>
-<p>Speed is one of a startup’s biggest advantages, but often small requests that delight users can get lost in the shuffle. The intelligence is often gathered by customer-facing teams, submitted in Slack, and, if it's not overlooked, eventually makes its way to Linear or Jira where it’s prioritized against hundreds of other tickets.</p>
-<p>With Claude Tag, anyone can draft the PR, technical or not. Surface an idea in a thread, get live feedback from product, engineering, and GTM in the same place, and Claude turns the thread into a draft PR that reflects everyone’s input.</p>
-<p>Many of the startups we spoke with used Claude Tag for the “light and delight” features or to remove papercuts that are quick to review but would otherwise not get prioritized.</p>
-<h3>Orderful: From Slack exchange to production feature in two days</h3>
-<p>Orderful is an EDI platform that connects companies with their trading partners, through an API or straight from the browser. Its customers trade standard documents with their partners through the platform.</p>
-<p>One document type, the 753, wasn’t supported in Orderful’s web app. The request had sat in the backlog, and shipments for one large retailer were delayed.</p>
-<p>When an account manager followed up in Slack, the PM tagged Claude in: “@Claude, you should build one.” Claude asked for real examples of the document so it could build to the actual format, then opened a draft PR adding 753 support.</p>
-<p>Claude confirms a fix works on a real 753 transaction. Names and images have been changed. Used with permission from Orderful.</p>
-<p>The next morning, Claude filed a ticket for the accompanying 754, the retailer’s response, and opened a second PR. Both were in production about two days after the Slack exchange.</p>
-<p>“Something that took weeks or months before just took a Slack conversation,” said Piers MacDonald, CTO at Orderful. “Light features with hard-to-prove value used to get stuck in the backlog. Now they have a way out.”</p>
-<h3>Valence: From feature request to rollout</h3>
-<p>Valence works with the world’s largest employers to connect enterprise talent and performance with Nadia, an AI coach. When a Valence engineer explained in Slack how to address an urgent product change requested by an important client, Claude didn’t just follow directions, it identified additional changes that needed to be made as the same configuration lived in two spots. Without Claude, the initial change would have been incomplete.</p>
-<p>Claude calls out that a requested change is actually two changes. Used with permission from Valence.</p>
-<blockquote>“It didn’t just agree with the expert. It caught duplicated configuration, the kind of thing humans lose track of.”</blockquote>
-<p>Sameer Bansal, principal AI engineer at Valence</p>
-<p>In another case, a client urgently asked for a customization. Claude checked the code and, working with an engineer, confirmed it could ship with no code change. In under an hour, a teammate had a solution ready for the client.</p>
-<h2>03 Company brain</h2>
-<p>Example setups:</p>
-<p>Channels</p>
-<p><code>#ask-anything</code> <code>#company-wiki</code> <code>#product-questions</code></p>
-<p>Connectors</p>
-<p>GitHub, Notion, Google Drive, Linear, Jira, Confluence, Granola, Metabase</p>
-<p>Threads and routines</p>
-<p>One question per thread, decision log updates, weekly stale doc check, repeat questions recap</p>
-<p>Starter instruction</p>
-<p>@Claude remember for this channel: answer questions from our code, docs and past threads, and link your sources. If sources disagree, check the code, give the current answer, and flag the stale doc. If you aren’t sure, say so and tag the owner. When a thread reaches a decision, record it in [docs location]. Anything going to a client needs a human check first.</p>
-<p>At a startup, institutional knowledge often lives in people's heads, from the intricacies of product billing codes to where the onboarding docs are hosted.</p>
-<p>For many of the startups we spoke with, Claude Tag has become the company brain. Claude answers with the source, and tags the owner when it isn't confident. It keeps that knowledge current too: when a thread reaches a decision, Claude can record it in your docs the same day and flag docs that have gone stale.</p>
-<p>Example exchange.</p>
-<h3>Moritz: A live source of truth from intake to staffing</h3>
-<p>Moritz is an AI-native law firm that promises a same-day turnaround on contracts, against what Moritz cites as an industry standard of at least three weeks. Everything around the legal work, from intake and quoting to staffing and follow-up, lives in Slack, with a thread per matter and a channel per client.</p>
-<p>Now everyone from the CEO to paralegals asks Claude first. Questions that took up to 30 minutes of searching in Slack get answered in under two. The end-of-shift update, now drafted from the day’s threads, went from about an hour of assembly to a five-minute edit.</p>
-<p>That time goes back to legal work. Claude Tag handles the administrative work around a case, like follow-up questions, reminders, and status updates. It can’t access client documents or privileged conversations with Moritz’s lawyers.</p>
-<blockquote>“A firm working across 44 countries generates hundreds of one-off questions a month that no one will ever build a feature for. Claude Tag answers them from our own history in Slack. Every answer is a thread with links, so institutional memory compounds.”</blockquote>
-<p>Stefan Mandaric, co-founder and CTO at Moritz</p>
-<h3>Campfire: Customer experience on demand</h3>
-<p>One Slack channel in particular “exploded in popularity”: their CX (or customer experience) channel. Sales uses this channel “to validate certain functionality during prospect conversations,” rather than having to “ping 10 different people.”</p>
-<p>This type of channel is particularly effective because sales can answer in the moment, while the customer is paying attention, and can operate more independently and confidently in early customer conversations.</p>
-<blockquote>“Claude Tag basically acts as our central knowledge base.”</blockquote>
-<p>Nancy Jin, AI engineering manager at Campfire</p>
-<h2>04 Self-serve data</h2>
-<p>Example setups:</p>
-<p>Channels</p>
-<p><code>#data-requests</code> <code>#ask-revops</code> <code>#metric-definitions</code></p>
-<p>Connectors</p>
-<p>dbt, GitHub, Metabase, BigQuery, Snowflake, Databricks, Notion</p>
-<p>Threads and routines</p>
-<p>One question per thread, weekly pre-standup readout, launch and experiment readouts, pipeline failure triage, new question triage</p>
-<p>Starter instruction</p>
-<p>@Claude remember for this channel: answer from our governed models and the definitions in [data skills repo]. If the data isn’t covered there, say it’s unvalidated instead of guessing. Lead with the answer, then give the number, what’s driving it, and any caveat. Check recent incidents, releases, and Slack discussions before explaining a change. If a metric’s definition is unclear, ask which one we mean. For anything important, share your plan or SQL before you run it. Separate what you verified from what you assumed, and list any open data quality warnings at the end of your answer. If someone finds a mistake, draft a fix for a data team member to review. If a question comes up twice, suggest scheduling it.</p>
-<p>At a fast-growing startup every function wants numbers, and the data team has to decide whose request comes first. With Claude Tag connected to your data, anyone can ask in plain English without waiting in the data team’s queue.</p>
-<p>This is a use case we have adopted as well. <a href="https://claude.com/resources/articles/self-service-data-analytics-in-slack-how-anthropic-deploys-claude-tag-for-ad-hoc-questions">In one of our data channels over a month, Claude Tag answered more than 75% of questions people posted, typically within a minute or two</a>. It works from governed data and the same definitions analysts use, which live in a versioned repo that Claude re-reads in every conversation.</p>
-<p>From Self-service data analytics in Slack: how Anthropic deploys Claude Tag for ad-hoc questions.</p>
-<h3>Descript: Answering ad-hoc data requests</h3>
-<p>Descript is an AI-powered video editing platform. Claude Tag is now the first line of support for data requests and initial analyses. Product, growth, RevOps, and finance ask questions in Slack and get answers grounded in Descript’s dbt models.</p>
-<blockquote>“I used to write complicated SQL and refresh the numbers by hand every week or month. Now I’ve replaced several data-team dashboards with my own Claude artifacts, and I no longer refresh them by hand.”</blockquote>
-<p>Daisy Zhang, head of growth marketing at Descript</p>
-<p>Daisy’s recurring reporting prep went from days to hours.</p>
-<p>The growth team, for example, asks why lifecycle subscriptions dropped, whether paid search is losing last-touch credit to other channels, or how long a self-serve account takes to become an enterprise opportunity. The data team tracks the artifacts Claude generates to see which data assets matter most across teams, and spends its own time on strategic questions and on building the context that makes self-serve work.</p>
-<blockquote>“The promise of business intelligence has always been self-serve for business users. I’d never seen it actually realized until we had Claude Tag set up with immense context for our data.”</blockquote>
-<p>Jen Huhn, monetization PM at Descript</p>
-<h3>Orderful: From question to dashboard</h3>
-<p>At Orderful, self-serve analytics spans conversational analytics and full data builds: anyone can go from a question in Slack to a dashboard merged to production. The key is a semantic layer that encodes agreed definitions and metrics, so every answer and every build uses the same definitions.</p>
-<blockquote>“We trust the output because a semantic layer constrains the SQL, CI gates the builds, and there’s a process for agreeing on definitions. Without those, you get confident-looking wrong answers. Once those guardrails were in place, connecting Claude Tag took under 30 minutes. Now teammates build together in shared Slack threads instead of solo sessions.”</blockquote>
-<p>Piers MacDonald, CTO at Orderful</p>
-<h2>05 Reporting and handoffs</h2>
-<p>Example setups:</p>
-<p>Channels</p>
-<p><code>#sales-pipeline</code> <code>#customer-handoffs</code> <code>#standup-summary</code> <code>#qbr-prep</code></p>
-<p>Connectors</p>
-<p>Notion, Google Drive, Gong, Salesforce, Gainsight</p>
-<p>Threads and routines</p>
-<p>End-of-day status draft, pre-QBR brief, deal handoff</p>
-<p>Starter instruction</p>
-<p>@Claude remember for this channel: draft each recurring report from our threads, docs, and data, and link your sources. Lead with what changed and what needs a decision. Separate what you verified from what you assumed, and flag anything missing instead of filling the gap. Post the draft in its own thread for [owner] to edit. Nothing goes out until a person approves it. If a report keeps getting the same edits, suggest updating these instructions.</p>
-<p>Many of the examples we’ve covered are reactive: something happens, Claude responds. Routine reporting is work Claude owns on a schedule, the way a teammate owns a recurring deliverable.</p>
-<p>Example of using Routines in Claude Tag.</p>
-<p>You describe the outcome once; Claude runs it every time and posts the result where the team already works.</p>
-<h3>Valence: Deal reviews and handoffs</h3>
-<p>Valence is setting Claude up to brief the team before every quarterly business review, with customer health, open deals, blockers, and next steps. They are also working to make the handoff from sales to customer success when a deal closes more seamless. Claude saves the team time by helping to aggregate details across their engagement and often finds key items they may have missed.</p>
-<p>“When a deal closes, Tag builds the handoff from the deal history, calls and contract: who’s who, what was promised, what’s customized, and what’s still open. Customer success then reviews it before their kickoff,” said Sameer.</p>
-<h2>06 Getting started checklist</h2>
-<p>The checklist below pulls together these startup teams’ best practices so you can apply them to your own workflows.</p>
-<p>Before launch</p>
-<p>Check the prerequisites.</p>
-<p>Claude Tag is in public beta on Claude Team and Enterprise plans, and isn’t available on Free, Pro, or Max. You’ll need a Claude organization Owner and a Slack workspace admin to connect the two. An admin must also turn on Routines, and Team plans need usage credits before Claude responds.</p>
-<p>Set up Claude’s access with a bundle.</p>
-<p>In channels, Claude works under its own <a href="https://claude.com/docs/claude-tag/concepts/agent-identity">agent identity</a>, with service accounts rather than anyone’s personal login. Group the connectors, repos, and instructions it needs in a <a href="https://claude.com/docs/claude-tag/admins/add-connections">bundle</a>, and attach them org-wide, per workspace, or per channel. That sets what Claude can reach in each place, and everyone in a channel gets the same access. Start narrow: only what the first channel’s job needs.</p>
-<p>Experiment in a private channel.</p>
-<p>Nearly half the startups we spoke with started their Claude Tag journey by having a small cross-functional team experiment in a private channel. “Start private with a mix of roles, then move to a group channel,” said Sameer.</p>
-<p>Determine the boundaries.</p>
-<p>By default, anyone in your Slack workspace can use Claude, even without a Claude account. You can <a href="https://claude.com/docs/claude-tag/admins/restrict-access">restrict access</a> to your org and limit search to channels Claude is in. On Enterprise, you can also restrict access to specific roles or chosen channels.</p>
-<p>Set clear expectations for what Claude can do and can never do. Several teams we spoke with let Claude open draft PRs, but people review and merge. For Orderful, <a href="https://claude.com/resources/articles/claude-code-guide-for-startups">Claude Code</a>, not Tag, handles “infrastructure changes, audits, sensitive data.” For a “hard call,” such as “a PR that touches more than one service,” Claude gets a second opinion. Moritz doesn’t give Claude Tag access to client documents or privileged conversations with its lawyers.</p>
-<p>Start your security review early.</p>
-<p>The usual questions are data retention and what Claude can reach, and the <a href="https://claude.com/docs/claude-tag/concepts/security-and-data">security</a> and <a href="https://claude.com/docs/claude-tag/concepts/data-lifecycle">data lifecycle</a> pages answer both. Claude Tag isn’t available to orgs with zero data retention turned on, a customer-managed encryption (CMEK) policy, or the HIPAA configuration, and it isn’t covered by our Business Associate Agreement, so check that before you plan a rollout.</p>
-<p>Set a budget and alerts.</p>
-<p>Claude Tag bills by usage, so an early conversation avoids surprises as adoption grows. You can <a href="https://claude.com/docs/claude-tag/admins/set-spend-limit">set spend limits</a> overall and per channel, choose the model per channel, and <a href="https://claude.com/docs/claude-tag/admins/attribute-costs">attribute costs</a> by user using the Enterprise Analytics API. Orderful runs an org-wide cap with alerts at 75% and 90%. “We have extreme ownership on the channel costs. The owner justifies that ‘yes, this spend is reasonable for the output / outcomes,’” said Alex Dejeu, engineering manager at Kikoff. Use your first channel’s actual costs to size the next one.</p>
-<p>Deployment</p>
-<p>Pick one clear task in a channel your team already uses, like on-call alerts or bug triage.</p>
-<p>“We experiment on certain teams, see what works, then once confident we’ve worked out the kinks, we push the idea out to other teams to add to their own similar channels as well. We want to avoid trust breaking experiences with folks with lower tolerance to AI mistakes,” said Alex Dejeu, engineering manager at Kikoff.</p>
-<p>Prime your experts and culture bearers.</p>
-<p>Have the people your team already trusts use Claude first, and in the open.</p>
-<p>“Going back and forth with Claude in the open has been productive and fun. Several people in sales and customer success have watched experts [interact with Claude Tag], then started asking Claude themselves, and got value fast,” said Sameer Bansal, principal AI engineer at Valence.</p>
-<p>Tune the noise.</p>
-<p>Multiple startups told us they needed to adjust Claude’s chattiness. Too chatty is one risk.</p>
-<p>“Conversation in ad hoc requests can sometimes get noisy. We’ve been trying to tune down the responsiveness here and also be more principled on what we use Claude on ad hoc requests for,” said Mike Chen, head of engineering at NavigateAI.</p>
-<p>Too little chattiness is also a risk, however. In busy channels, “You either have to @ every time or it won’t do much,” said Will Hu, cofounder at Flagler Health. And “if no one is watching a channel closely or interacts with it, it will sit idle.”</p>
-<p>Have teammates connect their own accounts.</p>
-<p>The admin bundles from setup are what Claude can reach for everyone in a channel. <a href="https://claude.com/docs/claude-tag/concepts/personal-connectors">Personal connectors</a> work differently: Claude acts with the permissions of the person asking, so it can pull from their docs, inbox, or CRM once they approve it (an Owner adds the connector for the org first, and on Enterprise an admin manages personal connectors). The answer still posts in the channel, so choose “Allow with review” for anything sensitive.</p>
-<p>Write channel instructions like you’re onboarding a new hire:</p>
-<p>what to check first, when to open a PR, when to ask, and that “no action needed” is a valid answer.</p>
-<p>Give Claude feedback in the channel, not in DMs.</p>
-<p>Correct it in the thread. It <a href="https://claude.com/docs/claude-tag/users/memory">remembers per channel</a>, and teammates learn how to work with it by watching. For a lasting fix, ask Claude to update its memory for this channel.</p>
-<p>Two Valence employees thank a colleague after watching them work through a question with Claude in the open. Used with permission from Valence.</p>
-<p>Not sure where to go next? Tag Claude and ask what it has learned about your org and which use cases it would expand to.</p>
-<p>Moritz’s co-founder and CTO, Stefan Mandaric, asked Claude to recommend use cases for each team. Fifteen minutes later, it had read the firm’s Slack channels, Linear issues, Notion SOPs, Drive, and Metabase dashboards, and published 25. “18 of 25 worked with no further setup. That became our rollout plan.”</p>
-<h2>Last word: what we learned from the wow moments</h2>
-<p>The wow moments weren’t always about speed. Often, Claude found something no one had asked it to look for. Sometimes the surprise was restraint. And sometimes the surprise was the unexpected exchanges. “Eventually you get used to Claude jumping in on jokes, and you soon appreciate that it’s an easy audience and the first one to laugh,” said Piers MacDonald, CTO at Orderful.</p>
-<p>Recreated Orderful conversation in Slack. Used with permission from Orderful.</p>
-<p>We hope you found this guide useful. Special thanks to Campfire, Descript, Flagler Health, Kikoff, Moritz, NavigateAI, Orderful and Valence for sharing their experiences and insights.</p>
-<h2>Additional resources</h2>
-<h3>Get started</h3>
-<ul><li><a href="https://claude.com/product/tag">Claude Tag overview</a></li><li><a href="https://claude.com/docs/claude-tag">Claude Tag documentation</a></li><li><a href="https://claude.com/docs/claude-tag/admins/setup-overview">Set up Claude Tag</a></li><li><a href="https://claude.com/docs/claude-tag/admins/setup-oncall">On-call guided setup</a></li><li><a href="https://claude.com/docs/claude-tag/admins/troubleshooting">Troubleshoot setup</a></li></ul>
-<h3>Connect your tools</h3>
-<ul><li><a href="https://claude.com/docs/claude-tag/admins/add-connections">Add connections and bundles</a></li><li><a href="https://claude.com/docs/claude-tag/admins/configure-github">Configure GitHub access</a></li><li><a href="https://claude.com/docs/claude-tag/concepts/personal-connectors">Personal connectors</a></li><li><a href="https://claude.com/docs/claude-tag/admins/network-requirements">Network requirements</a></li></ul>
-<h3>Access, security and spend</h3>
-<ul><li><a href="https://claude.com/docs/claude-tag/admins/restrict-access">Restrict access</a></li><li><a href="https://claude.com/docs/claude-tag/concepts/agent-identity">How agent identity works</a></li><li><a href="https://claude.com/docs/claude-tag/concepts/security-and-data">Security and data</a></li><li><a href="https://claude.com/docs/claude-tag/concepts/data-lifecycle">Data lifecycle and deletion</a></li><li><a href="https://claude.com/docs/claude-tag/admins/for-slack-admins">What the Claude Slack app can access</a></li><li><a href="https://claude.com/docs/claude-tag/admins/set-spend-limit">Set spend limits</a></li><li><a href="https://claude.com/docs/claude-tag/admins/attribute-costs">Attribute costs to users</a></li></ul>
-<h3>Work with Claude in Slack</h3>
-<ul><li><a href="https://claude.com/docs/claude-tag/users/when-claude-responds">Control when Claude responds</a></li><li><a href="https://claude.com/docs/claude-tag/users/commands">Commands Claude Tag understands</a></li><li><a href="https://claude.com/docs/claude-tag/users/memory">Channel memory</a></li><li><a href="https://claude.com/docs/claude-tag/users/proactivity">Set up routines</a></li></ul>
-<h3>Use cases</h3>
-<ul><li><a href="https://claude.com/docs/claude-tag/users/use-cases">Use case library</a></li><li><a href="https://claude.com/docs/claude-tag/users/use-cases/fix-bugs">Fix bugs</a></li><li><a href="https://claude.com/docs/claude-tag/users/use-cases/answer-data-questions">Answer data questions</a></li></ul>
-<h3>How Anthropic uses Claude Tag</h3>
-<ul><li><a href="https://claude.com/resources/articles/ai-ci-cd-on-call">How Claude Tag serves as Anthropic’s first responder for CI/CD failures</a></li><li><a href="https://claude.com/resources/articles/how-anthropic-enables-self-service-data-analytics-with-claude">How Anthropic enables self-service data analytics with Claude</a></li></ul>
-<p>Article</p>
-<p>Nov 10, 2026</p>
-<h3>How Curative is building a national provider network with agents on Claude</h3>
-<p>Curative’s deal-making agent negotiates 2,000+ provider contracts a week.</p>
-<p>Claude PlatformClaude Code</p>
-<p>Article</p>
-<p>Nov 9, 2026</p>
-<h3>Safely scaling multi-agent teams with Claude Fable 5.2</h3>
-<p>How a team of 1,000 agents running an early version of Claude Fable 5.2 reproduced a formal proof of Fermat's Last Theorem with general tools, a shared database, and layered safety controls.</p>
-<p>(opens in new tab)</p>
-<p>Article</p>
-<p>Nov 9, 2026</p>
-<h3>Which Claude model should you build with?</h3>
-<p>How to choose between Claude Fable 5.2, Opus 5.5, Sonnet 5.5, and Haiku 5.5 by task, cost, and effort level.</p>
-<p>Claude PlatformClaude Code</p>
-<p>(opens in new tab)</p>
-<p>Article</p>
-<p>Oct 27, 2026</p>
-<h3>Manage costs and demonstrate ROI for Claude Code on Google Cloud</h3>
-<p>Best practices for managing costs and measuring return on investment for Claude Code on Google Cloud.</p>
-<p>Claude Code</p>
-<h2>Transform how your organization operates with Claude</h2>
-<p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
-<h3>Get the developer newsletter</h3>
-<p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
-<p>Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Operate Claude Managed Agents inside your security perimeter</title>
-      <link>https://claude.com/resources/articles/self-hosted-claude-managed-agents</link>
-      <guid isPermaLink="true">https://claude.com/resources/articles/self-hosted-claude-managed-agents?li=1</guid>
-      <pubDate>Thu, 12 Nov 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/c3d1bbdfab44&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/c3d1bbdfab44&amp;lang=en">English</a></p>
-<p><a href="https://platform.claude.com/docs/en/managed-agents/self-hosted">Self-hosted Claude Managed Agents</a> is now available in private beta. Developers can build agents that work directly in their company's code and internal systems, and run those agents in their own environment.</p>
-<p>Self-hosting is a new way to run <a href="https://claude.com/platform/claude-managed-agents">Managed Agents</a>, a suite of composable APIs for building and deploying autonomous agents. Managed Agents provides the agent harness, sandboxes, credential handling, and session history to get long-running agents into production.</p>
-<h2>Run your agent control plane in your own environment</h2>
-<p>We first launched Managed Agents as a hosted service on the Claude Platform, where Anthropic runs the infrastructure for you. For teams who needed their code to stay in their own environment, we added <a href="https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes">self-hosted sandboxes</a>.</p>
-<p>Since then, agents have become more capable and are taking on more critical work, like fixing broken builds, testing releases, triaging alerts, and working through your bug backlog. They run unattended on your code and need access to your internal systems. For agents with that level of access, some teams want the whole service in their own environment, not just the sandbox. Until now, that meant building the platform themselves.</p>
-<p>With self-hosted Managed Agents, every part of the service runs in your own cloud or on-premise, including the harness, sandboxes, credentials, and session history. You operate the Managed Agents server, its database, and the workers where agents run their shell and file tools. Model requests go where you choose, whether that's Anthropic directly, your cloud provider (Amazon Bedrock, Google's Agent Platform, or Microsoft Foundry), or your own gateway. Your developers still build agents with the same core APIs as the hosted Managed Agents service.</p>
-<p>Session history is stored in your own database. If your organization has <a href="https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#zero-data-retention-zdr-scope">zero data retention (ZDR)</a> in place with Anthropic, it applies to the requests sent to Claude in the same way as any other Messages API call.</p>
-<p><img src="https://assets.claude.com/7607c90e3d3d6e3bf9f7d1af0d39afb006be1413.svg" alt="Diagram 1: self-hosted Claude Managed Agents"></p>
-<h2>Designed for agent security</h2>
-<p>When an agent runs unattended inside your code and systems, you can't rely on a person checking every step, so the limits have to be built into the system itself. That's why agent security starts with architecture, and why we designed Managed Agents around four principles. These principles apply whether Anthropic hosts everything, you host just the sandbox, or you host the whole service.</p>
-<p><strong>The brain and the hands are split</strong></p>
-<p>The harness (the brain) calls Claude, and the sandbox (the hands) is where the agent's code runs. They are kept separate by design. The agent's code runs in the sandbox, while the agent loop, session history, and vault secrets stay outside it. <a href="https://www.anthropic.com/engineering/managed-agents">Separating them</a> also means an agent doesn't depend on one sandbox surviving its whole run, sandboxes start only when a tool needs them, and session history lives outside the sandbox as an event log.</p>
-<p><strong>Credentials stay out of the sandbox</strong></p>
-<p>Vaults are designed to keep credentials out of the sandbox. For MCP tools and supported API calls, <a href="https://platform.claude.com/docs/en/managed-agents/vaults">a proxy outside the sandbox adds the credential to the request</a>. With self-hosted Managed Agents, you can also store credentials in your own secrets manager.</p>
-<p><strong>Network access can be limited</strong></p>
-<p>You can limit each environment to <a href="https://platform.claude.com/docs/en/managed-agents/secure-deployment">a list of allowed hosts</a>, and requests to any other host are blocked. For an agent that fixes broken builds, that list might be just your git host and your package registry. When you host the sandbox yourself, you set the same limits in your own firewall.</p>
-<p><strong>Every session leaves a full record</strong></p>
-<p>Managed Agents keeps a record of every step an agent took, including the tool calls it made and what came back. The record exports over <a href="https://platform.claude.com/docs/en/manage-claude/opentelemetry">OpenTelemetry</a>, so you can send it to the monitoring tools you already use and review agent activity alongside the rest of your systems.</p>
-<h2>Get started</h2>
-<p>Self-hosted Claude Managed Agents is now available in private beta. Contact your Anthropic account team to request access, or read the <a href="https://platform.claude.com/docs/en/managed-agents/self-hosted">docs</a> to learn more.</p>
-<p>Article</p>
-<p>Nov 12, 2026</p>
-<h3>Introducing Claude for Manufacturing</h3>
-<p>A new plugin with 17 skills and four connectors helps manufacturers draft quotes, quality reports, and supplier requests from the systems they already run.</p>
-<p>Article</p>
-<p>Nov 12, 2026</p>
-<h3>Introducing Claude Meetings</h3>
-<p>Add Claude to your video call and get the work started while you talk</p>
-<p>Article</p>
-<p>Nov 10, 2026</p>
-<h3>Your apps can now open in Claude, and Claude can work in them</h3>
-<p>Our partners can now embed their apps directly in Claude, so you and Claude can work in the same tool, on the same screen, without switching tabs.</p>
-<p>Claude appsMCP</p>
-<p>Article</p>
-<p>Nov 10, 2026</p>
-<h3>More ways to work with Claude: Sheets, Whiteboards, and Interactive Connectors</h3>
-<p>Work at the speed of thought</p>
-<p>Claude apps</p>
-<h2>Transform how your organization operates with Claude</h2>
-<p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
-<h3>Get the developer newsletter</h3>
-<p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
-<p>Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>J.Crew brings its signature approach to styling to life with…</title>
-      <link>https://claude.com/resources/articles/j-crew-style-advisor-with-claude</link>
-      <guid isPermaLink="true">https://claude.com/resources/articles/j-crew-style-advisor-with-claude?li=1</guid>
-      <pubDate>Thu, 12 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Full title: J.Crew brings its signature approach to styling to life with Claude</description>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/de39c5946a7a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/de39c5946a7a&amp;lang=en">English</a></p>
-<p>Online, shopping usually happens one product at a time, so a customer who finds a sweater has to search again for the pants and shoes that go with it. To change that, J.Crew today launched Style Advisor, an AI stylist on <a href="https://www.jcrew.com/">JCrew.com (opens in new tab)</a> that helps customers shop by complete outfit. J.Crew’s team built it with <a href="https://claude.com/product/claude-code">Claude Code (opens in new tab)</a> using multiple Claude models, from Fable to Haiku, each matched to the work it does best. It is available now for women’s and men’s styles in the U.S.</p>
-<p>For more than 40 years, J.Crew’s own stylists have built complete looks by balancing proportion, color, and layering and by pairing pieces in unexpected ways. Style Advisor brings that expertise online. Customers describe what they need, such as an outfit for a beach wedding or a first job interview, and it answers with complete looks drawn from J.Crew’s own photo shoots. They can keep refining from there, so shopping becomes a visual conversation.</p>
-<h2><strong>How it's built</strong></h2>
-<p>J.Crew’s product team used <a href="https://www.anthropic.com/claude/fable">Claude Fable (opens in new tab)</a> 5.1, Anthropic’s model for complex, open-ended work, to plan how Style Advisor should reason like a stylist, then built a working prototype with <a href="https://www.anthropic.com/claude/opus">Claude Opus (opens in new tab)</a> 5.5 in Claude Code. J.Crew’s engineers took that prototype to production. In each conversation, <a href="https://www.anthropic.com/claude/sonnet">Claude Sonnet (opens in new tab)</a> 5.5 acts as the stylist and decides each step of the response, while <a href="https://www.anthropic.com/claude/haiku">Claude Haiku (opens in new tab)</a> 5.5 handles quick, focused tasks so Style Advisor answers quickly. Because every look comes from J.Crew’s stylists, its recommendations stay consistent with J.Crew’s styling point of view.</p>
-<h3><strong>How customers use Style Advisor</strong></h3>
-<ul><li><strong>Shop complete outfits.</strong> Every recommendation starts from looks J.Crew stylists created for the brand's catalog shoots, and Style Advisor shows them in photos so customers see the full outfit.</li><li><strong>Build from a single piece.</strong> A customer can start with one item and get suggestions for the pieces that complete the look.</li><li><strong>Dress for the occasion. </strong>Customers can say where they're going, whether that's a vacation, a holiday party, or a wedding, and get recommendations for it.</li><li><strong>Get J.Crew's point of view. </strong>Style Advisor applies the same styling principles a J.Crew stylist would use in a store.</li></ul>
-<h2><strong>What's next</strong></h2>
-<p>At launch, Style Advisor helps customers find new outfit ideas and shop with more confidence. Over time, J.Crew plans to make it more personal by tailoring suggestions to each customer's preferences and past purchases, and to bring it to more markets and product lines.</p>
-<p>“As consumer expectations evolve and AI opens up new possibilities for retail, J.Crew is challenging the traditional model of online shopping, moving beyond individual product searches toward a more connected and inspiration-led experience,” said Libby Wadle, Chief Executive Officer of J.Crew Group. “For a long time, we’ve been thinking about how customers will want to shop in the future, and how we can lead that evolution rather than react to it. We see an opportunity to fundamentally rethink the shopping experience. Through our work with Anthropic, we're bringing decades of J.Crew styling, merchandising and creative expertise together to help shape what’s next for customer behavior.”</p>
-<p>“J.Crew has one of the most recognizable points of view in fashion, and its team used Claude to bring that expertise to customers in a new way,” said Paul Smith, Chief Commercial Officer, Anthropic. “They used a frontier model to build the experience and faster, more efficient models to run it, so customers get quick answers that stay true to the brand’s styling.”</p>
-<p><em><strong>Start building with <a href="https://claude.com/product/claude-code">Claude Code (opens in new tab)</a> today.</strong></em></p>
-<p>Article</p>
-<p>Nov 9, 2026</p>
-<h3>JPMorganChase expands Claude Code to more employees across the firm</h3>
-<p>Claude Code</p>
-<p>Article</p>
-<p>Oct 28, 2026</p>
-<h3>IDC brings Quanta into Claude and adopts Claude across the company</h3>
-<p>IDC integrated Claude as part of its Quanta platform, and it has rolled Claude out across its own business</p>
-<p>Claude Cowork</p>
-<p>Claude Code</p>
-<p>1 more</p>
-<p>: Claude Enterprise</p>
-<p>Claude Enterprise</p>
-<p>Article</p>
-<p>Oct 21, 2026</p>
-<h3>HCLTech joins the Claude Partner Network as a Global Premier partner</h3>
-<p>HCLTech will bring Claude into the solutions it provides for banks, hospitals, telecom companies, and manufacturers.</p>
-<p>Article</p>
-<p>Sep 28, 2026</p>
-<h3>A new approach to agent security with Claude Managed Agents and NVIDIA</h3>
-<p>Note: This blog has been updated from its original version to include additional technical details on Claude Managed Agents.</p>
-<p>Claude Platform</p>
 <h2>Transform how your organization operates with Claude</h2>
 <p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
 <h3>Get the developer newsletter</h3>

@@ -1,6 +1,6 @@
 # OpenAI 文章归档
 
-> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2026-12-19**（标题自动汉化、附发布日期与原文链接）。
+> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2026-12-20**（标题自动汉化、附发布日期与原文链接）。
 > 厂商：OpenAI（`openai`） ｜ [返回订阅源总览](../llm-news-feeds.md)
 
 ## 订阅入口
@@ -160,9 +160,9 @@
 147. [OpenAI 与 ServiceNow 在企业工作流方面扩大合作](https://openai.com/index/openai-servicenow-partnership-expansion)（2026-10-28） <!--orig:OpenAI and ServiceNow expand partnership across enterprise workflows-->
 148. [公司的未来](https://openai.com/index/the-future-of-the-firm)（2026-10-28） <!--orig:The future of the firm-->
 149. [Legora 正在构建法律工作代理操作系统](https://openai.com/index/legora)（2026-10-28） <!--orig:Legora is building the agentic operating system for legal work-->
-150. [Retell AI 借助 GPT‑4o 让语音 agent 自动化可定制且无需写代码](https://openai.com/index/retell-ai)（2026-10-27） <!--orig:Retell uses OpenAI models to help power 100M monthly calls-->
-151. [OpenAI 扩大与 Oracle 的合作伙伴关系，将其应用程序引入 ChatGPT](https://openai.com/index/oracle-apps-in-chatgpt)（2026-10-27） <!--orig:OpenAI expands partnership with Oracle to bring its apps to ChatGPT-->
-152. [Check Point 如何利用 Daybreak 加速漏洞研究](https://openai.com/index/check-point-daybreak)（2026-10-27） <!--orig:How Check Point accelerates vulnerability research with Daybreak-->
+150. [OpenAI 扩大与 Oracle 的合作伙伴关系，将其应用程序引入 ChatGPT](https://openai.com/index/oracle-apps-in-chatgpt)（2026-10-27） <!--orig:OpenAI expands partnership with Oracle to bring its apps to ChatGPT-->
+151. [Check Point 如何利用 Daybreak 加速漏洞研究](https://openai.com/index/check-point-daybreak)（2026-10-27） <!--orig:How Check Point accelerates vulnerability research with Daybreak-->
+152. [Retell AI 借助 GPT‑4o 让语音 agent 自动化可定制且无需写代码](https://openai.com/index/retell-ai)（2026-10-27） <!--orig:Retell uses OpenAI models to help power 100M monthly calls-->
 153. [Greptile 用 GPT‑6 Astra 把 bug 检测带到代码审查之外](https://openai.com/index/greptile-code-review-codex-astra)（2026-10-26） <!--orig:Greptile takes bug detection beyond code review with GPT-6 Astra-->
 154. [GPT-6.1 Terra 简介](https://openai.com/index/introducing-gpt-6-1-terra)（2026-10-26） <!--orig:Introducing GPT-6.1 Terra-->
 155. [与学术社区携手，推动科学理解](https://openai.com/index/building-scientific-understanding-with-academic-communities)（2026-10-26） <!--orig:Working with academic communities to build scientific understanding-->

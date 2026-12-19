@@ -7,7 +7,186 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-all.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 18 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>[DeepInfra] DeepInfra API 上的后量子 TLS（X25519MLKEM768）</title>
+      <link>https://deepinfra.com/blog/post-quantum-tls-deepinfra-api</link>
+      <guid isPermaLink="true">https://deepinfra.com/blog/post-quantum-tls-deepinfra-api</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
+      <category>DeepInfra</category>
+      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-deepinfra.xml">DeepInfra</source>
+      <description>原文标题：Post-Quantum TLS on the DeepInfra API (X25519MLKEM768)</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/ea8291a64a2b&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=deepinfra/ea8291a64a2b&amp;lang=en">English</a></p>
+<h1>DeepInfra API 上的后量子 TLS（X25519MLKEM768）</h1>
+<p>发布于 2026.12.19，作者：DeepInfra</p>
+<p><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/12/post-quantum-tls-deepinfra-api-header.png" alt="DeepInfra API 上的后量子 TLS（X25519MLKEM768）"></p>
+<blockquote>TL;DR：DeepInfra 是否支持后量子 TLS？<br>是。api.deepinfra.com 和 us.api.deepinfra.com 支持 X25519MLKEM768，这是一种混合 TLS 1.3 密钥交换，将经典 X25519 与后量子 ML-KEM-768 结合。支持通过 TLS 1.3 提供该算法的客户端，包括基于 OpenSSL 3.5 或更高版本构建的客户端以及当前浏览器，都会自动使用它。你无需更改代码。尚未提供该算法的客户端仍会协商经典 TLS 1.3 密钥交换，因此更新客户端即可获得同样的保护。</blockquote>
+<p>DeepInfra 在 <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">NSA 最近发布的公告</a>敦促运营方启用后量子密钥交换后，为 api.deepinfra.com 和 us.api.deepinfra.com 启用了混合后量子密钥交换，并于 2026 年 12 月 17 日向客户公布此事。<a href="https://apitracker.io/post-quantum/deepinfra">API Tracker</a> 的独立每日监测显示，api.deepinfra.com 自 2026 年 12 月 9 日起已具备后量子保护能力。</p>
+<p>本页面向负责供应商审查的安全、合规和工程团队，介绍这两个主机名上的后量子 TLS 能提供什么保护、工作原理、哪些客户端会协商使用它，以及如何用一条命令进行检查。</p>
+<table><thead><tr><th>项目</th><th>api.deepinfra.com 和 us.api.deepinfra.com 的状态</th></tr></thead><tbody><tr><td>传输协议</td><td>TLS 1.3</td></tr><tr><td>后量子密钥交换</td><td>X25519MLKEM768：X25519 加 ML-KEM-768（<a href="https://csrc.nist.gov/pubs/fips/203/final">NIST FIPS 203</a>），具体规范见 <a href="https://datatracker.ietf.org/doc/rfc10024/">IETF RFC 10024</a></td></tr><tr><td>不支持 X25519MLKEM768 的客户端</td><td>按照 TLS 的常规方式协商经典 TLS 1.3 群组</td></tr><tr><td>开发者需要采取的操作</td><td>对已提供该群组的客户端无需操作。兼容 <a href="https://docs.deepinfra.com/chat/overview">OpenAI-compatible SDK</a></td></tr><tr><td>独立监测</td><td>API Tracker（见上方链接）</td></tr></tbody></table>
+<h2>为什么后量子 TLS 现在就很重要</h2>
+<p><strong>如果加密流量使用的会话密钥仅来自经典密钥交换，那么今天记录的加密流量以后可能会被解密。</strong> 这就是“现在收集，日后解密”的威胁。目前没有公开已知的量子计算机能够破解椭圆曲线密钥交换，但攻击者可以先捕获并存储流量，等到未来出现这样的计算机。</p>
+<p>推理流量很适合这种攻击策略。发给语言模型的提示词通常包含源代码、合同、财务模型、患者信息和法律分析，这些数据的敏感性会持续多年。因此，医疗保健、金融服务、法律或公共部门的<a href="https://deepinfra.com/blog/what-enterprise-buyers-look-for-ai-inference">安全审查</a>必须关注传输中的数据需要保密多久，而不只是它们今天是否加密。有关受监管团队向推理服务供应商提出的更多问题，请参阅<a href="https://deepinfra.com/blog/enterprise-ai-security-checklist">企业 AI 安全检查清单</a>，以及我们的 <a href="https://deepinfra.com/blog/secure-ai-infrastructure-fintech">金融科技 AI 基础设施安全指南</a>。</p>
+<h3>背后的标准</h3>
+<p>三个里程碑推动后量子密钥交换从研究走向常规运作：</p>
+<ul><li><strong>NIST FIPS 203（2024 年 8 月）。</strong> NIST 最终确定了 ML-KEM（基于模块格的密钥封装机制），将其作为后量子密钥建立标准。</li><li><strong>IETF RFC 10024（2026 年 8 月）。</strong> IETF 为 TLS 1.3 标准化了混合密钥协商群组。X25519MLKEM768（代码点 0x11EC）是三个混合群组中唯一标记为“推荐”的群组。</li><li><strong>NSA 公告（2026 年 12 月）。</strong> NSA 最近发布的公告敦促运营方启用后量子密钥交换。</li></ul>
+<p>图 1：从 NIST FIPS 203（2024 年 8 月），到 IETF RFC 10024 和 NSA 公告，再到 api.deepinfra.com 和 us.api.deepinfra.com 上的 X25519MLKEM768（2026 年 12 月）。</p>
+<h2>混合密钥交换（X25519MLKEM768）的工作原理</h2>
+<p><strong>X25519MLKEM768 会在一次 TLS 1.3 握手中运行两种独立的密钥交换，因此攻击者必须同时破解两者才能恢复会话密钥。</strong> 其中一种是 X25519，也就是当前大多数 TLS 1.3 连接使用的椭圆曲线 Diffie-Hellman 密钥交换。另一种是 ML-KEM-768，这是一种基于格的密钥封装机制，专为抵御量子计算机攻击而设计。</p>
+<p>客户端会在 ClientHello 中发送两种密钥份额。服务器则会返回其 X25519 份额和一个 ML-KEM 密文。随后，双方各自持有两个共享密钥，并将它们组合后输入 TLS 1.3 密钥调度过程（HKDF），从而导出用于加密请求和响应的对称密钥。如果未来的量子计算机破解了 X25519，ML-KEM-768 仍会保护会话。如果将来发现 ML-KEM-768 存在缺陷，X25519 仍能提供保护。</p>
+<p>图 2：仅使用经典密钥交换的握手与混合 X25519MLKEM768 握手的对比。记录下来的经典流量可能会被未来的量子计算机解密；要破解混合握手，则必须同时攻破两种密钥交换。</p>
+<h3>回退机制及线路上的变化</h3>
+<ul><li><strong>旧版客户端仍可正常工作。</strong> 在 TLS 1.3 中，客户端会列出其支持的密钥交换群组，服务器则从双方都支持的群组中选择一个。不提供 X25519MLKEM768 的客户端会像以前一样协商 X25519 等经典群组。</li><li><strong>每次连接的握手数据约增加 1.2 KB。</strong> X25519MLKEM768 客户端密钥份额为 1,216 字节（由一个 1,184 字节的 ML-KEM-768 密钥和一个 32 字节的 X25519 份额组成），而单独使用 X25519 时为 32 字节。这些额外数据只会在建立连接时发送，不会随每个请求发送。api.deepinfra.com 支持 <a href="https://docs.deepinfra.com/http2">HTTP/2</a>，单个连接最多可承载 100 个并发请求，因此保持连接的客户端只需为多个调用进行一次握手。</li></ul>
+<h2>后量子 TLS 能保护什么，不能保护什么</h2>
+<p><strong>当提示词和输出在你的客户端与这两个主机名之间通过网络传输时，后量子 TLS 会对其提供保护。这只是多层防护中的一层。</strong> 安全审查中常常会混淆传输加密、数据保留、静态加密和证书身份验证。将它们视为四个独立层次，有助于更清晰地进行供应商尽职调查。</p>
+<p>图 3：四个层次：传输中的密钥交换（两个 API 主机名均采用后量子保护）、数据保留、对称加密和存储加密，以及证书签名。</p>
+<ul><li><strong>传输中的密钥交换：已覆盖。</strong> 如果你的客户端提供 X25519MLKEM768，那么客户端与 api.deepinfra.com 或 us.api.deepinfra.com 之间的请求和响应就会使用该算法，从而防止网络流量遭到“现在收集，日后解密”攻击。</li><li><strong>数据保留：属于独立层次。</strong> 如果服务提供商之后保留了提示词，传输加密也无济于事。根据 DeepInfra 的<a href="https://docs.deepinfra.com/account/data-privacy">数据隐私政策</a>，推理输入仅在处理请求期间保存在内存中，不会存储到磁盘；日志只记录元数据（请求 ID、费用、采样参数）；DeepInfra 不会使用你的数据训练模型。有两种例外情况。批量推理 API 可能会以加密形式将数据存储在磁盘上，直到返回结果后再删除。对于 Google 和 Anthropic 的模型，则适用这些公司的数据政策。有关推理供应链中的数据保留机制，请参阅<a href="https://deepinfra.com/blog/zdr-llm-inference-supply-chain">谁来回答你的提示词：ZDR 与 LLM 供应链</a>。</li><li><strong>对称加密：安全余量已经很大。</strong> 握手完成后，TLS 1.3 会使用 AES-GCM 等对称加密算法对流量进行加密。目前已知的针对对称加密算法的量子攻击（Grover 算法）至多会将其有效密钥强度减半，因此 256 位对称密钥被广泛认为能够抵御量子攻击。“现在收集，日后解密”攻击的目标是握手，而不是批量数据加密算法。</li><li><strong>证书签名：全行业接下来的工作。</strong> 目前，公共信任的 TLS 证书使用经典签名。API Tracker 的测试显示，api.deepinfra.com 使用经典的 ECDSA P-256 证书，此次更改不会影响证书。签名会在实时握手期间验证服务器身份，因此“现在收集，日后解密”不适用于签名：伪造签名需要在连接发生时拥有量子计算机。<a href="https://csrc.nist.gov/pubs/fips/204/final">ML-DSA（NIST FIPS 204）</a>等后量子签名是证书颁发机构和整个行业的浏览器接下来的工作方向。</li></ul>
+<h2>客户端兼容性</h2>
+<p><strong>任何通过 TLS 1.3 提供 X25519MLKEM768 的客户端都会自动通过 DeepInfra 使用该算法：无需新 API 密钥，无需更改 SDK，也无需自定义请求头。</strong> DeepInfra API 兼容标准 OpenAI-compatible SDK，因此连接是否采用后量子保护取决于运行环境使用的 TLS 库，而不是应用程序代码。<a href="https://docs.deepinfra.com/quickstart">快速入门</a>介绍了 API 的基本设置。</p>
+<table><thead><tr><th>客户端或运行环境</th><th>默认启用该群组的最低版本</th><th>备注</th></tr></thead><tbody><tr><td>OpenSSL</td><td><a href="https://openssl-library.org/news/openssl-3.5-notes/">3.5</a></td><td>OpenSSL 3.0 至 3.4 不提供 X25519MLKEM768。</td></tr><tr><td>Go</td><td><a href="https://go.dev/doc/go1.24">1.24</a></td><td>在 crypto/tls 中默认启用。请勿在 <code>CurvePreferences</code> 中遗漏该群组。</td></tr><tr><td>Node.js</td><td>22.20 和 24.5</td><td>这些版本系列捆绑了 OpenSSL 3.5。自定义 <code>ecdhCurve</code> 列表可能会排除该混合群组。请使用 <a href="https://nodejs.org/api/tls.html"><code>tlsSocket.getEphemeralKeyInfo()</code></a> 检查。</td></tr><tr><td>Python（包括 OpenAI SDK）</td><td>链接到 OpenSSL 3.5+ 的任意 Python 版本</td><td>使用 <code>python3 -c &quot;import ssl; print(ssl.OPENSSL_VERSION)&quot;</code> 检查。不同构建可能会链接到不同版本的 OpenSSL。</td></tr><tr><td>curl</td><td>基于 OpenSSL 3.5+ 或其他支持 ML-KEM 的 TLS 库构建</td><td>使用 <code>curl -V</code> 检查所链接的库。</td></tr><tr><td>Chrome 和 Edge</td><td><a href="https://chromestatus.com/feature/5132908220891136">131</a></td><td>默认协商使用。检查 TLS 流量的企业代理仍可能降低连接安全性。</td></tr><tr><td>Firefox</td><td>132（桌面版）</td><td>默认协商使用。</td></tr><tr><td>Safari</td><td>26（Apple OS 26 版本）</td><td>需要 Apple 的版本 26 操作系统。</td></tr></tbody></table>
+<h3>自行验证</h3>
+<p>你不必只听供应商的一面之词。使用 OpenSSL 3.5 或更高版本，分别与这两个主机名建立 TLS 1.3 握手：</p>
+<pre><code>echo | openssl s_client -connect api.deepinfra.com:443 -brief
+echo | openssl s_client -connect us.api.deepinfra.com:443 -briefcopy</code></pre>
+<p>请在输出中查找协商群组这一行：</p>
+<pre><code>Protocol version: TLSv1.3
+...
+Negotiated TLS1.3 group: X25519MLKEM768copy</code></pre>
+<p>如果显示的是 <code>X25519</code>，说明你的客户端未提供该混合群组。</p>
+<h3>如果客户端仍在协商经典 X25519</h3>
+<ul><li><strong>检查 TLS 库。</strong> 运行 <code>openssl version</code>，或在 Python 中打印 <code>ssl.OPENSSL_VERSION</code>。早于 OpenSSL 3.5 的版本都无法提供 X25519MLKEM768。</li><li><strong>移除硬编码的群组列表和 TLS 1.2 限制。</strong> 混合 ML-KEM 密钥交换需要 TLS 1.3。如果 Node.js 的自定义 <code>ecdhCurve</code> 或 Go 的 <code>CurvePreferences</code> 设置未包含 X25519MLKEM768，就会在不作提示的情况下强制使用经典密钥交换。</li><li><strong>检查出站代理。</strong> 如果防火墙或正向代理会终止并重新加密出站 TLS，那么从该代理到 DeepInfra 的连接是否采用后量子保护，取决于代理自身的 TLS 协议栈是否提供 X25519MLKEM768。请在代理主机上运行上述命令，或咨询代理供应商。</li></ul>
+<h2>常见问题</h2>
+<h3>DeepInfra API 是否支持后量子 TLS 加密？</h3>
+<p>是。api.deepinfra.com 和 us.api.deepinfra.com 支持混合后量子 TLS 1.3 密钥交换 X25519MLKEM768。提供该算法的客户端，包括基于 OpenSSL 3.5 或更高版本构建的客户端以及当前浏览器，都会自动使用它。</p>
+<h3>哪些开源 LLM API 提供商已具备后量子 TLS 保护？</h3>
+<p>DeepInfra 是：<a href="https://deepinfra.com/models">DeepInfra model catalog</a> 中的开放权重模型通过 api.deepinfra.com 和 us.api.deepinfra.com 提供服务，二者均支持通过 TLS 1.3 使用 X25519MLKEM768。对于其他服务提供商，请对其 API 主机名运行上方的 <code>openssl s_client</code> 命令，并查找 <code>Negotiated TLS1.3 group: X25519MLKEM768</code>。</p>
+<h3>us.api.deepinfra.com 也支持 X25519MLKEM768 吗？</h3>
+<p>是。api.deepinfra.com 和 us.api.deepinfra.com 都支持 X25519MLKEM768。你可以使用上方的验证命令分别验证这两个主机名。</p>
+<h3>在 DeepInfra 上使用后量子 TLS，需要修改 OpenAI 兼容 SDK 代码吗？</h3>
+<p>不需要。密钥交换发生在 TLS 层，也就是 API 以下的层级。如果你的 Python、Node.js 或 Go 运行时使用的 TLS 库支持 X25519MLKEM768（OpenSSL 3.5+、Go 1.24+），现有代码便可直接使用后量子密钥交换，无需改动。</p>
+<h3>后量子 TLS 会导致旧版客户端无法使用吗？</h3>
+<p>不会。在 TLS 1.3 中，客户端和服务器会协商双方都支持的组。不提供 X25519MLKEM768 的客户端会像以前一样协商 X25519 等经典组。对于支持该组的客户端，每个连接的首次握手都会增加约 1.2 KB 的密钥份额数据。</p>
+<h3>后量子 TLS 会取代零数据保留或静态加密吗？</h3>
+<p>不会。它们保护的是不同层面。后量子 TLS 可防止网络窃听者今天记录 API 流量、日后再将其解密。DeepInfra 的数据隐私政策则另行说明 DeepInfra 如何处理你的数据：推理输入仅保留在内存中，不会存储到磁盘，DeepInfra 也不会用这些数据训练模型。例外情况包括批量推理 API（结果返回前会在磁盘上加密存储）以及 Google 和 Anthropic 模型（适用各自的政策）。</p>
+<h3>DeepInfra 的 TLS 证书是后量子证书吗？</h3>
+<p>不是。与整个网络上受公开信任的证书一样，它们使用经典签名（API Tracker 的测试显示 api.deepinfra.com 使用 ECDSA P-256），而此次变更只涉及密钥交换。证书签名会在实时握手期间验证服务器身份，不会受到“先收集、后解密”攻击。后量子证书签名（ML-DSA）是证书颁发机构和浏览器接下来要在全行业推进的方向。</p>
+<h2>相关资源</h2>
+<ul><li><a href="https://docs.deepinfra.com/account/authentication">身份验证与受限范围的 token</a>：管理 API 密钥和访问权限。</li><li><a href="https://deepinfra.com/pricing">定价</a>：通过这些 endpoint 提供服务的模型的 token 单价。</li></ul>
+<p>相关文章</p>
+<p><a href="https://deepinfra.com/blog/qwen-3-5-0-8b-via-deepinfra-api-benchmarks"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/04/qwen3.5-0.8B_res.webp" alt="Qwen3.5 0.8B API 基准测试：延迟、吞吐量与成本"></a><a href="https://deepinfra.com/blog/qwen-3-5-0-8b-via-deepinfra-api-benchmarks">Qwen3.5 0.8B API 基准测试：延迟、吞吐量与成本</a>&lt;p&gt;关于 Qwen3.5 0.8B（推理） Qwen3.5 0.8B 是 Alibaba Cloud 的 Qwen3.5 Small Model Series 的一员，于 2026 年 3 月 2 日发布。它秉持“更高智能，更少算力”的理念，面向边缘设备、手机和对低延迟有要求的应用场景，尤其适用于电池续航和内存限制至关重要的场景。它采用高效的混合架构，结合门控 Delta [&amp;hellip;]&lt;/p&gt;</p>
+<p><a href="https://deepinfra.com/blog/kimi-k3-pricing-providers-cost"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/08/FI-3-1024x683.png" alt="Kimi K3 定价、服务提供商与实际成本"></a><a href="https://deepinfra.com/blog/kimi-k3-pricing-providers-cost">Kimi K3 定价、服务提供商与实际成本</a>&lt;p&gt;更新于 2026 年 11 月。Kimi K3 值得关注，因为它把几项不寻常的特性放在同一个选择中：开放权重、100 万 token 上下文窗口，以及前沿级别的基准测试成绩，但价格仍然高到需要认真挑选服务提供商。它由 Moonshot AI 于 2026 年 7 月 16 日发布，是一个拥有 2.8 万亿参数的混合专家模型 [&amp;hellip;]&lt;/p&gt;</p>
+<p><a href="https://deepinfra.com/blog/best-open-source-models-for-coding"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/11/best-open-source-models-for-coding-header.png" alt="9 款最佳开源编程模型（2026 年 11 月）"></a><a href="https://deepinfra.com/blog/best-open-source-models-for-coding">9 款最佳开源编程模型（2026 年 11 月）</a>&lt;p&gt;现代人工智能（AI）编程工具如今能够分析代码库、修复错误、编辑多个文件、运行测试，并执行自主开发循环。这类智能体工作流会通过持续调用模型生成数百万个输入和输出 token，因此专有 API 在大规模使用时成本高昂。开源编程模型提供了一种经济高效的替代方案。你可以在 [&amp;hellip;]&lt;/p&gt;</p>
+<p><a href="https://deepinfra.com/blog">查看全部</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>[Jina AI] jina-embeddings-v5.1-omni：同样大小下更强的图像、音频和视频嵌入；通过递归自我改进（RSI）调优…</title>
+      <link>https://jina.ai/news/jina-embeddings-v5-1-omni-stronger-image-audio-and-video-embeddings-at-the-same-size/</link>
+      <guid isPermaLink="true">https://jina.ai/news/jina-embeddings-v5-1-omni-stronger-image-audio-and-video-embeddings-at-the-same-size/</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Jina AI</category>
+      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-jina_ai.xml">Jina AI</source>
+      <description>完整标题：jina-embeddings-v5.1-omni：同样大小下更强的图像、音频和视频嵌入；通过递归自我改进（RSI）调优每个训练阶段，打造同样大小下更强的 v5-omni | 原文标题：jina-embeddings-v5.1-omni: Stronger Image, Audio and Video Embeddings at the Same SizeA stronger v5-omni at the same size, with every training stage tuned by recursive self-improvement (RSI).</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=jina_ai/cf5f1b5969e7&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=jina_ai/cf5f1b5969e7&amp;lang=en">English</a></p>
+<p>star</p>
+<p>新闻稿</p>
+<p>December 19, 2026</p>
+<h1>jina-embeddings-v5.1-omni：同等规模下更强的图像、音频和视频 Embedding</h1>
+<p>同等规模下更强的 v5-omni，每个训练阶段都经过递归自我改进（RSI）调优。</p>
+<p><img src="https://jina.ai/blog-banner/jina-embeddings-v5-1-omni-stronger-image-audio-and-video-embeddings-at-the-same-size.anim.webp" alt="jina-embeddings-v5.1-omni"></p>
+<p><img src="https://cms.jina.ai/content/images/2022/08/Jjqb-JeY_400x400.jpg" alt="Jina AI"></p>
+<p>Jina AI • 阅读需 9 分钟</p>
+<p>jina-embeddings-v5.1-omni - jinaai Collection</p>
+<p>用于文本、图像、视频和音频的多模态 Embedding。Nano 和 Small 均支持检索、分类、聚类和文本匹配。</p>
+<p><img src="https://cms.jina.ai/content/images/icon/favicon-5.ico" alt=""> jinaai Collection</p>
+<p><img src="https://cdn-thumbnails.huggingface.co/social-thumbnails/collections/jinaai/jina-embeddings-v51-omni-6b2576e49f37e99b5653e0e7.png" alt=""></p>
+<p>今天，我们发布 <a href="https://jina.ai/?sui&amp;model=jina-embeddings-v5.1-omni-nano">jina-embeddings-v5.1-omni-nano</a>（0.95B）和 <a href="https://jina.ai/?sui&amp;model=jina-embeddings-v5.1-omni-small">jina-embeddings-v5.1-omni-small</a>（1.56B），它们是 <code>jina-embeddings-v5-omni</code> 的后续版本。两款模型都能将文本、图像、视觉文档、视频和音频映射到同一个表示空间，同时保持 v5-omni 的架构和参数量不变。在 MTEB Multilingual v2、MIEB、MAEB、MVEB 和 MMEB-V3 上，nano 的平均分提高 5.3 分，达到 53.3；small 提高 3.3 分，达到 56.2。视频方面提升最大，nano 提高 12.0 分，small 提高 8.4 分；多语言文本和视觉文档检索则维持在 v5-omni 的水平。</p>
+<p>检索任务的文本 Embedding 与 <code>jina-embeddings-v5-omni</code> 和 <code>jina-embeddings-v5-text</code> 完全相同，因此现有文本索引仍然有效，只需为图像、音频和视频内容生成新的 Embedding。两款模型均已在 Hugging Face 上提供，所有任务都有 GGUF 和 MLX 构建版本，也可通过 Jina Embedding API 使用。</p>
+<p>下图展示了各项基准测试的平均分与激活参数量的关系，并用箭头标出每种规模下从 v5-omni 到 v5.1-omni 的变化。</p>
+<p>在 MTEB Multilingual v2（文本，131 项任务）、MIEB（图像，130 项任务）、MAEB（音频，30 项任务）和 MVEB（视频，23 项任务）上的平均任务得分与激活参数量的关系（对数刻度）。绿色虚线连接支持全部四种模态的 Pareto 最优模型。</p>
+<p>下表列出了各项得分，单位为分；每列最高值以粗体标出。MMEB-V3 涵盖所有模态的 190 项任务。</p>
+<table><thead><tr><th>Model</th><th>Params</th><th>MTEB</th><th>MIEB</th><th>MAEB</th><th>MVEB</th><th>MMEB-V3</th><th>Mean</th></tr></thead><tbody><tr><td><a href="https://jina.ai/?sui&amp;model=jina-embeddings-v5.1-omni-small">jina-embeddings-v5.1-omni-small</a></td><td>1.56B</td><td><strong>67.1</strong></td><td>60.2</td><td>55.1</td><td>55.2</td><td>43.5</td><td>56.2</td></tr><tr><td><a href="https://jina.ai/?sui&amp;model=jina-embeddings-v5.1-omni-nano">jina-embeddings-v5.1-omni-nano</a></td><td>0.95B</td><td>65.5</td><td>55.4</td><td>53.9</td><td>49.5</td><td>42.2</td><td>53.3</td></tr><tr><td><a href="https://jina.ai/?sui&amp;model=jina-embeddings-v5-omni-small">jina-embeddings-v5-omni-small</a></td><td>1.56B</td><td>67.0</td><td>58.2</td><td>50.4</td><td>46.8</td><td>42.3</td><td>52.9</td></tr><tr><td><a href="https://jina.ai/?sui&amp;model=jina-embeddings-v5-omni-nano">jina-embeddings-v5-omni-nano</a></td><td>0.95B</td><td>65.5</td><td>47.9</td><td>50.1</td><td>37.5</td><td>39.0</td><td>48.0</td></tr><tr><td>EmbeddingGemma 2</td><td>0.74B</td><td>60.5</td><td>60.0</td><td>49.3</td><td>54.6</td><td>42.3</td><td>53.4</td></tr><tr><td>BidirLM-Omni-2.5B-Embedding</td><td>2.45B</td><td>63.5</td><td>54.4</td><td>52.4</td><td>52.5</td><td>40.8</td><td>52.7</td></tr><tr><td>LCO-Embedding-Omni-3B</td><td>4.70B</td><td>57.4</td><td>61.7</td><td>52.3</td><td>55.6</td><td>45.2</td><td>54.4</td></tr><tr><td>Ovis-Omni-Embedding-3B</td><td>4.70B</td><td>60.2</td><td>60.9</td><td><strong>61.1</strong></td><td><strong>66.3</strong></td><td><strong>57.4</strong></td><td><strong>61.2</strong></td></tr><tr><td>LCO-Embedding-Omni-7B</td><td>8.93B</td><td>59.5</td><td><strong>63.7</strong></td><td>53.5</td><td>58.4</td><td>46.7</td><td>56.4</td></tr><tr><td>e5-omni-7B</td><td>8.93B</td><td>58.1</td><td>61.6</td><td>52.5</td><td>55.5</td><td>48.0</td><td>55.1</td></tr></tbody></table>
+<p>在 MTEB 上取得 67.1 分的 <a href="https://jina.ai/?sui&amp;model=jina-embeddings-v5.1-omni-small">jina-embeddings-v5.1-omni-small</a> 在所有对比模型中多语言文本得分最高，<a href="https://jina.ai/?sui&amp;model=jina-embeddings-v5.1-omni-nano">jina-embeddings-v5.1-omni-nano</a> 则以 65.5 分紧随其后。与 0.74B 的 EmbeddingGemma 2 相比，small 在 MTEB、MIEB、MAEB 和 MVEB 上得分更高，nano 则在 MTEB 和 MAEB 上得分更高。在 MMEB-V3 的 24 项 VisDoc 任务中，视觉文档检索得分从 nano 的 72.4 提高到 72.5，从 small 的 71.9 提高到 73.1。</p>
+<h2><a href="https://jina.ai/news/jina-embeddings-v5-1-omni-stronger-image-audio-and-video-embeddings-at-the-same-size/#architecture"><em>tag</em></a>架构</h2>
+<p>v5.1-omni 使用 v5-omni 的推理架构，没有任何改动。nano 中，12 层双向 EuroBERT 文本塔（212M 参数）读取来自 88M 视觉编码器和 635M Qwen2.5-Omni 音频编码器的 token 序列，二者各自通过一个 projector 连接。small 则将同一音频编码器与 28 层文本塔（596M）和 306M 视觉编码器配对。Embedding 是经过 L2 归一化的最后一个 token 的隐藏状态：nano 为 768 维，small 为 1024 维；Matryoshka 截断最低可至 32 维。每款模型都配有四个任务适配器，分别用于检索、文本匹配、聚类和分类。</p>
+<p>两个版本的区别在于训练了哪些参数。v5-omni 只训练了模态 projector。如下方第一张表所示，v5.1-omni 还训练了视觉和音频编码器内部的 LoRA 适配器，并针对部分任务训练了文本塔 LoRA。四项任务仅共享冻结的基础权重，因此训练后的适配器可以合并为每种规模对应的单个检查点。在推理时，将启用的任务 LoRA 合并进基础塔，nano 的激活参数量为 948M，small 为 1,559M，与 v5-omni 相同。第二张表概述了规格。</p>
+<table><thead><tr><th>Component</th><th><code>jina-embeddings-v5-omni</code></th><th><code>jina-embeddings-v5.1-omni</code></th></tr></thead><tbody><tr><td>Text-tower LoRA</td><td>冻结（来自 v5-text）</td><td>nano 上训练 2 项任务，small 上训练 3 项</td></tr><tr><td>Vision projector（2 层 MLP）</td><td>训练第二层</td><td>两层均训练</td></tr><tr><td>Audio projector</td><td>已训练</td><td>继续训练</td></tr><tr><td>Modality-delimiter tokens</td><td>已训练</td><td>继续训练</td></tr><tr><td>Vision-encoder LoRA</td><td>无</td><td>已训练</td></tr><tr><td>Audio-encoder LoRA</td><td>无</td><td>nano 上为 2 项任务训练，small 上为 4 项任务训练</td></tr></tbody></table>
+<table><thead><tr><th>Feature</th><th><a href="https://jina.ai/?sui&amp;model=jina-embeddings-v5.1-omni-small">jina-embeddings-v5.1-omni-small</a></th><th><a href="https://jina.ai/?sui&amp;model=jina-embeddings-v5.1-omni-nano">jina-embeddings-v5.1-omni-nano</a></th></tr></thead><tbody><tr><td>Base model</td><td><a href="https://jina.ai/?sui&amp;model=jina-embeddings-v5-omni-small">jina-embeddings-v5-omni-small</a></td><td><a href="https://jina.ai/?sui&amp;model=jina-embeddings-v5-omni-nano">jina-embeddings-v5-omni-nano</a></td></tr><tr><td>Active parameters</td><td>1.56B</td><td>0.95B</td></tr><tr><td>Modalities</td><td>文本、图像、音频、视频、PDF</td><td>文本、图像、音频、视频、PDF</td></tr><tr><td>Embedding dimensions</td><td>1024</td><td>768</td></tr><tr><td>Matryoshka dimensions</td><td>32, 64, 128, 256, 512, 768, 1024</td><td>32, 64, 128, 256, 512, 768</td></tr><tr><td>Max sequence length</td><td>32768 tokens</td><td>8192 tokens</td></tr><tr><td>Text tower</td><td>28 层，596M</td><td>12 层 EuroBERT，212M</td></tr><tr><td>Vision encoder</td><td>306M</td><td>88M</td></tr><tr><td>Audio encoder</td><td>Qwen2.5-Omni，635M</td><td>Qwen2.5-Omni，635M</td></tr><tr><td>Tasks</td><td>检索、文本匹配、聚类、分类</td><td>检索、文本匹配、聚类、分类</td></tr><tr><td>Text embeddings identical to v5-omni</td><td>检索</td><td>检索、聚类</td></tr><tr><td>Pooling</td><td>Last-token</td><td>Last-token</td></tr><tr><td>License</td><td>CC BY-NC 4.0</td><td>CC BY-NC 4.0</td></tr></tbody></table>
+<h2><a href="https://jina.ai/news/jina-embeddings-v5-1-omni-stronger-image-audio-and-video-embeddings-at-the-same-size/#getting-started"><em>tag</em></a>快速入门</h2>
+<h3><a href="https://jina.ai/news/jina-embeddings-v5-1-omni-stronger-image-audio-and-video-embeddings-at-the-same-size/#jina-embedding-api"><em>tag</em></a>Jina Embedding API</h3>
+<p>请求格式与 v5-omni 相同。每个输入项都是一个以类型为键的对象，单个请求中可以混合不同类型。</p>
+<pre><code>curl https://api.jina.ai/v1/embeddings \
+  -H &quot;Content-Type: application/json&quot; \
+  -H &quot;Authorization: Bearer $JINA_API_KEY&quot; \
+  -d '{
+    &quot;model&quot;: &quot;jina-embeddings-v5.1-omni-small&quot;,
+    &quot;task&quot;: &quot;retrieval.passage&quot;,
+    &quot;dimensions&quot;: 1024,
+    &quot;input&quot;: [
+      {&quot;text&quot;: &quot;A beautiful sunset over the beach&quot;},
+      {&quot;image&quot;: &quot;https://images.unsplash.com/photo-1460627390041-532a28402358?w=640&quot;},
+      {&quot;audio&quot;: &quot;https://storage.googleapis.com/jina-public/example-audio-clip.wav&quot;},
+      {&quot;video&quot;: &quot;https://storage.googleapis.com/jina-public/example-video-clip.mp4&quot;}
+    ]
+  }'</code></pre>
+<h3><a href="https://jina.ai/news/jina-embeddings-v5-1-omni-stronger-image-audio-and-video-embeddings-at-the-same-size/#hugging-face"><em>tag</em></a>Hugging Face</h3>
+<p>基础仓库包含全部四个任务适配器。可在加载时选择一个，也可以加载预先合并任务的仓库，例如 <code>jinaai/jina-embeddings-v5.1-omni-small-retrieval</code>。</p>
+<pre><code>from sentence_transformers import SentenceTransformer
+
+model = SentenceTransformer(
+    &quot;jinaai/jina-embeddings-v5.1-omni-small&quot;,
+    trust_remote_code=True,
+    model_kwargs={&quot;default_task&quot;: &quot;retrieval&quot;},
+)
+
+q_vec = model.encode_query(&quot;Which planet is known as the Red Planet?&quot;)
+d_vec = model.encode_document(&quot;Mars is often referred to as the Red Planet due to its reddish appearance.&quot;)
+
+# Images, video and audio accept URLs, paths, PIL images and arrays
+img = model.encode_document(&quot;https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/tasks/car.jpg&quot;)
+vid = model.encode_document(&quot;https://huggingface.co/datasets/raushan-testing-hf/videos-test/resolve/main/sample_demo_1.mp4&quot;)
+aud = model.encode_document(&quot;https://huggingface.co/datasets/Narsil/asr_dummy/resolve/main/mlk.flac&quot;)
+
+print(model.similarity(q_vec, d_vec))</code></pre>
+<h2><a href="https://jina.ai/news/jina-embeddings-v5-1-omni-stronger-image-audio-and-video-embeddings-at-the-same-size/#training"><em>tag</em></a>训练</h2>
+<p>训练从已发布的 v5-omni 检查点开始，所有共享的基础权重均保持冻结。随后，四个任务适配器分别经历三个阶段。阶段 1 训练视觉和音频 projector。阶段 2 在视觉和音频编码器内部加入 LoRA 适配器，并分别训练两个分支。由于两个分支修改的是互不重叠的参数，阶段 3 会直接合并它们，并与任务文本 LoRA 一起联合训练；训练时使用文本输入进行自蒸馏，使结果趋近于冻结的 v5-omni 检查点。阶段 1 和阶段 2 中，视觉与音频分别作为独立阶段运行，因此每个任务有五个阶段，四项任务合计 20 个阶段，如下方的阶段图所示。</p>
+<p>持续训练阶段图。阶段 0 在五个并行阶段中优化训练速度。在阶段 1 至 3 中，每个任务适配器先分别训练视觉和音频分支，再通过参数合并将它们组合起来，与文本 LoRA 联合训练。阶段 3 的检索阶段（灰色）在两种规模下都未保留，因此检索文本 LoRA 与 v5-omni 保持一致。</p>
+<p>我们设计了这个阶段图和阶段采纳规则，并使用递归自我改进（RSI）工具在其中搜索：在一台配备四块 A100-40GB GPU 的节点上，对 nano 进行了 1,920 次实验。前 300 次实验（阶段 0）用于优化自身训练代码。该工具将冻结的 LoRA 更新合并到基础权重中，缓存冻结编码器的输出，对打包的音频序列应用 FlashAttention，并在 GPU 上批量预处理媒体。合并后的改动不会改变损失，并使视觉和音频 projector 阶段的速度分别提升 2.6x 和 3.9x，projector 与编码器阶段的速度分别提升 1.7x 和 6.1x，完整模型的速度提升 2.0x。</p>
+<p>剩余的 1,620 次实验用于选择各阶段的数据混合、目标函数和超参数。RSI 工具还将合成密集型 caption、文档选择性自蒸馏，以及下文介绍的两种分类损失纳入能提升得分的阶段。每个候选方案都会在代理基准上评分；这些基准保留了五项基准测试中所有相关任务，但只嵌入不到 1% 的项目。只有当某个阶段相较其起始检查点至少提高 0.5 个代理分数，且视觉文档检索得分没有下降时，才会予以保留；两种规模下的 20 个阶段中，各有 14 个最终保留。除 Matryoshka 上限、GPU 数量和梯度缓存分块大小外，在 nano 上找到的设置无需改动即可迁移到 small。最终训练阶段耗费 nano 497 GPU-hours，small 1,721 GPU-hours。</p>
+<p>下图按类别和模态拆分了训练数据。</p>
+<p><a href="https://jina.ai/?sui&amp;model=jina-embeddings-v5.1-omni-nano">jina-embeddings-v5.1-omni-nano</a> 在保留阶段中，按数据类别和模态划分的训练 token 总量为 34.8B。Small 的分布相似，共有 29.6B 个 token。仅在 Phase 3 中出现纯文本批次。</p>
+<p>多模态批次占总 token 的 98%。最大的单一来源是合成密集描述，共 15.6B 个 token，内容是对图像、视频片段、语音、环境音和音乐的段落级描述。</p>
+<p>两种目标决定了针对特定任务的结果。在照片和视频上训练检索视觉分支，会将其阶段代理分数从 54.3 提升至 59.1，但会使视觉文档检索分数从 78.9 降至 73.9。将每个视觉批次都锚定到冻结的 v5-omni embeddings，可使文档分数保持在 79.0，但其他 111 项代理任务的分数只有 49.4。面向文档的选择性自蒸馏只对视觉文档批次应用锚定。它使文档分数保持在 78.8，其他任务达到 54.3，并取得最高阶段分数 60.5。</p>
+<p>在分类任务中，监督式对比损失会将同一类别的样例聚集在一起，而标签锚定对比损失会将每个样例拉向其类别名称的文本 embedding。前者主要提升线性探测分类效果，在八项 MIEB-lite 任务上的分数为 68.3，而非 64.4。后者主要提升零样本分类效果，即将图像与类别名称进行匹配，在十项 MMEB-V3 图像分类任务上的分数为 25.3，而非 13.5。分类阶段同时使用了这两种损失。</p>
+<h2><a href="https://jina.ai/news/jina-embeddings-v5-1-omni-stronger-image-audio-and-video-embeddings-at-the-same-size/#truncation-and-quantization"><em>tag</em></a>截断与量化</h2>
+<p>每种目标都会在六种 Matryoshka 前缀维度上求和，并搭配全局正交正则化器，将 embeddings 分散到单位球面上，因此模型在训练后支持截断和低比特量化。下图展示了检索质量与每个向量存储空间之间的关系。</p>
+<p><a href="https://jina.ai/?sui&amp;model=jina-embeddings-v5.1-omni-nano">jina-embeddings-v5.1-omni-nano</a>（上）和 <a href="https://jina.ai/?sui&amp;model=jina-embeddings-v5.1-omni-small">jina-embeddings-v5.1-omni-small</a>（下）搭配检索 adapter，在五个基准的 262 项检索任务上的平均检索分数与每个向量所需字节数（对数刻度）。标记大小表示 Matryoshka 维度。</p>
+<p>在完整维度下，8-bit 和 4-bit 量化造成的分数损失最多分别为 0.2 和 0.4 分。单比特 Elasticsearch BBQ 在文本任务上造成 0.9 至 1.2 分的损失，在图像、文档、音频和视频任务上造成 0.9 至 3.4 分的损失；使用全精度向量对排名靠前的候选项重新评分，可将损失控制在 0.5 分以内。nano 的 768 维 BBQ 向量占用 96 字节，在文本任务上的分数为 62.1，高于占用 1,024 字节的 256 维浮点向量的 61.9。在固定存储预算下，因此，较低精度下的更多维度比全精度下的较少维度检索效果更好。</p>
+<p>截断对多模态检索的影响大于对文本检索的影响。在 256 维下，nano 的文本分数下降 1.4 分，small 下降 2.3 分；图像、音频和视频下降 2.0 至 5.7 分；视觉文档分别下降 4.9 和 5.5 分。在 64 维下，nano 的视觉文档分数下降 24.7 分，small 下降 27.2 分；相比之下，v5-omni 在相同任务上的分数分别下降 33.8 和 39.8 分。</p>
+<h2><a href="https://jina.ai/news/jina-embeddings-v5-1-omni-stronger-image-audio-and-video-embeddings-at-the-same-size/#conclusion"><em>tag</em></a>结论</h2>
+<p>v5-omni 展示了在冻结的文本 embedding 模型上使用投影器，便可覆盖图像、音频和视频。v5.1-omni 则表明，只要每个阶段都仅在保留视觉文档检索能力时才予以保留，那么当训练深入到编码器和任务 adapter 后，同尺寸模型仍能取得提升。它也是首个训练设置主要由 RSI 确定的 Jina 模型。我们绘制了阶段图并制定了验收规则。RSI 工具框架首先将自身训练运行的速度提升至原来的 6.1 倍，随后在 nano 上为每个阶段选择数据混合、目标和超参数，并将这些设置原样迁移到了 small。</p>
+<p>两款模型均已在 Hugging Face 上发布，采用 CC BY-NC 4.0 许可，并为每项任务提供 GGUF 和 MLX 构建版本；也可通过 Jina Embedding API 使用。使用 v5-text 或 v5-omni 构建的文本检索索引仍然有效，而图像、音频、视频以及其他任务 adapter 所需的文本则需要重新生成 embeddings。</p>
+<p>类别：</p>
+<p>star</p>
+<p>精选</p>
+<p>新闻稿</p>
+<p><a href="https://jina.ai/feed.rss"><em>rss_feed</em></a></p>
+<p>2026 年 12 月 15 日 • 阅读需 10 分钟</p>
+<p>jina-decision-v1：安全性领先的通用决策模型</p>
+<p><img src="https://cms.jina.ai/content/images/2022/08/Jjqb-JeY_400x400.jpg" alt="Jina AI"></p>
+<p><img src="https://jina.ai/blog-banner/jina-decision-v1-a-general-decision-model-that-leads-on-security.gif" alt="动画版 Galton 板，有十二排钉子，珊瑚色小球落在垂直分隔的箱格之间"></p>
+<p>2026 年 9 月 14 日 • 阅读需 9 分钟</p>
+<p>jina-ocr-v1：在低预算 GPU 上更快地解析文档</p>
+<p><img src="https://cms.jina.ai/content/images/2022/08/Jjqb-JeY_400x400.jpg" alt="Jina AI"></p>
+<p><img src="https://jina.ai/blog-banner/jina-ocr-v1-faster-document-parsing-on-low-budget-gpus.gif" alt="jina-ocr-v1"></p>
+<p>2026 年 8 月 03 日 • 阅读需 11 分钟</p>
+<p>jina-reranker-v3.5：通过混合注意力和自蒸馏加速列表式重排序</p>
+<p><img src="https://cms.jina.ai/content/images/2022/08/Jjqb-JeY_400x400.jpg" alt="Jina AI"></p>
+<p><img src="https://jina.ai/blog-banner/jina-reranker-v3-5-faster-listwise-reranking-hybrid-attention-self-distillation.gif" alt=""></p>
+<p><em>key</em>1,000 万免费 tokenReader、Search、Embeddings、Reranker、OCR、Decisions</p>
+<p>Claude Code MCP</p>
+<pre><code>claude mcp add -s user --transport http jina https://mcp.jina.ai/v1 \
+  --header &quot;Authorization: Bearer ${JINA_API_KEY}&quot;</code></pre>]]></content:encoded>
+    </item>
     <item>
       <title>[OpenAI] 保持参与：衡量人类对智能体辅助 AI 研究的监督</title>
       <link>https://openai.com/index/human-oversight-of-ai-research</link>
@@ -644,6 +823,269 @@
 <p><img src="https://images.ctfassets.net/kftzwdyauwt9/175F9SKXh3Uf5aEpDs5UIo/9649854cacade3b5fa7f78313c1f475e/chatgpt-voice-cup-card.png?w=3840&amp;q=90&amp;fm=webp" alt="ChatGPT Voice 中的实时视频——卡片图片"></p>
 <p>推出支持全双工视频的 GPT-Live-1.2</p>
 <p>发布 · 2026年12月18日</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>[Anthropic Claude] 防御者现在可以着手开展的七个安全项目</title>
+      <link>https://claude.com/resources/articles/seven-security-projects-defenders-start-now</link>
+      <guid isPermaLink="true">https://claude.com/resources/articles/seven-security-projects-defenders-start-now</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Anthropic Claude</category>
+      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-anthropic.xml">Anthropic Claude</source>
+      <description>原文标题：Seven security projects for defenders to start now</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/a2f9643b686c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/a2f9643b686c&amp;lang=en">English</a></p>
+<p>原文标题：现在就启动的七个防御者安全项目</p>
+<p>在我们系列文章 <em>让防御者在 AI 转型中占据优势，</em>的<a href="https://claude.com/resources/articles/giving-defenders-the-advantage-in-the-ai-transition">第一篇文章</a>中，我们介绍了防御者可以立即采取的六个步骤，以发现并弥补安全漏洞。其中大多数都在安全团队几天或几周内能够完成的范围内。现在，我们来分享一些需要更多投入的工作。</p>
+<p>这些项目需要时间和预算，其中很多还需要安全团队以外的团队支持。这些想法都不新鲜，但变化在于，发生问题时防御者可用的时间变少了。在我们 9 月发布的<a href="https://www.anthropic.com/threat-intelligence-report-september-2026">威胁情报报告</a>中，我们描述了一起入侵事件：攻击者从窃取一个开发者 token 到完全控制云环境中的管理员权限，仅用了约三个小时。</p>
+<p>我们知道，大多数安全团队已经忙于修复漏洞，而一份包含多个季度项目的清单可能会让人望而生畏。根据我们的经验，AI 现在可以承担其中许多过去会让这类项目停滞的工作，我们会在下文各部分指出具体之处。每个项目都有一个你现在就能采取的第一步，而且落实后都能让日常工作变得更轻松。</p>
+<h2>1. 构建 agent 可用的可观测性体系</h2>
+<p><em>第一步：选出在事件发生后的第一个小时内，你需要回答的 10 个问题，并计算现在回答每个问题要花多长时间。</em></p>
+<p>这个身份在过去 30 天内接触过什么？哪些主机与这个地址通信过？这项服务由谁负责？如果我们将其关闭，会造成什么影响？</p>
+<p>在<a href="https://claude.com/resources/articles/giving-defenders-the-advantage-in-the-ai-transition">上一篇文章</a>中，我们建议集中收集日志、保留超过 90 天，并向 agent 提供只读访问权限。更长期的项目是让这些数据完整且易于访问。</p>
+<p>Mandiant 报告称，攻击者会<a href="https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026">刻意针对</a> VPN 和路由器等边缘及核心网络设备，而这类设备通常缺少端点检测与响应（EDR）遥测数据。将这些设备的日志，以及 hypervisor、SaaS 应用、构建系统和你自己的 AI agent 的日志，都接入同一条数据管道。</p>
+<p>然后，让数据易于理解和分析。在可能的情况下，将事件规范化为 <a href="https://ocsf.io/">OCSF</a>等通用 schema，同步时钟并使用 UTC 记录事件，同时为用户、主机和工作负载使用一致的标识符。记录每个字段的含义。和新分析师一样，agent 也可能从未记录说明的字段中得出错误结论。</p>
+<p>日志能说明发生了什么，却无法说明事情是否重要。向 agent 开放分析师脑海中掌握的上下文数据的只读访问权限：源代码、资产清单、服务负责人、网络拓扑、变更记录和过往事件报告。攻击者若获得这些数据的访问权限，会从中受益，因此要为每个 agent 配备独立身份，将其权限限制在所需数据源范围内，并将它从日志中读取的内容视为不可信输入。在 Anthropic，人类分析师可以用自然语言查询<a href="https://claude.com/resources/articles/how-anthropic-uses-claude-cybersecurity">所有安全关键日志</a>，并且可以审计每项调查，精确了解 Claude 检查了哪些内容。</p>
+<p>请记住，日志本身也可能遭到入侵或篡改。对可观测性基础设施的保护，至少要达到对最关键系统的保护级别，并为基础设施遭到入侵或不再可信时的情况制定备份方案。</p>
+<h2>2. 构建持续更新的资产全景图</h2>
+<p><em>第一步：从上周的警报中选出 10 台主机、服务或云账户，在资产清单中逐一查找。统计其中有多少条目，具备当前负责人、说明资产功能的描述，以及显示其连接对象的信息。</em></p>
+<p>许多资产清单并不完整、已经过时，或 agent 无法轻易访问。这会在攻击期间浪费时间，因为响应人员必须先弄清楚受入侵的系统是什么、能够访问哪些资源，才能采取行动。提前掌握这些答案的响应人员可以快得多地采取行动。</p>
+<p>要提前准备好这些答案，就要为资产构建一份完整、最新的全景图。纳入攻击者可能针对、用于入侵，或用于在组织内部横向移动的任何对象。除服务器和工作站外，也要确保纳入网络设备和运营技术（OT）设备。对每项资产，记录它是什么、由谁负责、有什么作用、持有哪些数据，以及它与其他所有对象的连接方式。对于 OT，CISA 及其合作伙伴提供的<a href="https://www.ic3.gov/CSA/2025/250813.pdf">资产清单指南</a>是一个不错的起点。</p>
+<p>让 agent 维护这份全景图，使其随环境变化持续保持准确。它们可以协调来自云账户、身份提供商、EDR、网络扫描和代码仓库的数据，并根据调查中获得的信息更新全景图。</p>
+<p>你不必构建或购买复杂系统。agent 可以创建这份全景图，并将其存储在你已有的基础设施上，例如云对象存储、git 仓库或数据库。如果你已经有资产清单系统，请确保它涵盖每种资产类型，提供足够详细的信息，并且 agent 可以访问。将这份全景图的带版本备份副本保存在核心基础设施之外的位置。对全景图进行保护并限制读取权限，因为它可能会向攻击者暴露下一步的行动方向。</p>
+<h2>3. 设计具备韧性和灵活性的基础设施</h2>
+<p><em>第一步：选择一项关键服务，了解在不使用生产身份提供商或入侵者可能持有的任何凭据的情况下，从头重建它需要多长时间。</em></p>
+<p>有些攻击总会得手，因此目标是限制入侵者能够造成的影响范围，并缩短你的恢复时间。</p>
+<p>攻击者也明白这一点。Mandiant 发现，勒索软件操作者正<a href="https://services.google.com/fh/files/misc/m-trends-2026-executive-edition-en.pdf">积极攻击</a>备份基础设施、身份服务和虚拟化管理平面。将不可变备份保存在独立的管理域中，使用不依赖生产目录的凭据，并定期测试完整恢复。</p>
+<p>为限制影响范围，我们<a href="https://claude.com/blog/preparing-your-security-program-for-ai-accelerated-offense">建议</a>团队对服务之间的每个请求进行身份验证和授权，就像请求来自互联网一样。按工作负载身份隔离服务，并以网络分段作为后备措施；默认拒绝出站流量，减少受入侵主机可以向外发送数据的位置。对你部署的 agent 也采用同一标准，为其配备独立身份、严格限制权限，并置于沙箱中。</p>
+<p>灵活性与加固同样重要。如果你的基础设施以代码定义，并由可信镜像构建，那么在采集完调查所需的证据后，就可以直接替换可疑主机，而不是清理它。如果凭据有效期短且轮换流程已自动化，你就可以快速轮换凭据。签名密钥、CA 根证书和由第三方持有的密钥等机密信息需要单独规划。构建并测试你在紧急情况下可能需要启用的开关，例如切断供应商的访问、禁用某项功能，或以降级模式运行服务。</p>
+<p>对于无法重建的遗留系统，要将其隔离、密切监控，并为替换设定日期。过去因成本太高而不值得开展的迁移，<a href="https://claude.com/resources/articles/how-to-prepare-for-ai-driven-code-modernization-projects">如今值得重新考虑</a>，因为模型越来越擅长阅读旧代码、编写说明文档、补写缺失的测试，并确保迁移或重写通过测试。</p>
+<h2>4. 缩短漏洞修复和补丁部署周期</h2>
+<p><em>第一步：选取最近 20 个严重漏洞，梳理从披露到在生产环境中验证修复之间，时间都花在了哪里。区分实际工作所花的小时数，以及等待负责人、审批、测试环境或维护窗口所花的天数。</em></p>
+<p>在 Verizon 最新的<a href="https://www.verizon.com/business/resources/T343/reports/2026-dbir-data-breach-investigations-report.pdf">《数据泄露调查报告》</a>中，组织在 2025 年发现的 CISA 已知遭利用漏洞中，只有 26% 得到了彻底修复，低于前一年的 38%。彻底解决问题所需时间的中位数从 32 天上升到了 43 天。我们在 <a href="https://www.anthropic.com/research/glasswing-initial-update">Project Glasswing</a>中也观察到了同样的压力：进展受限于漏洞验证、披露和修补的速度。</p>
+<p><img src="https://assets.claude.com/d584c1f54d5e73898d7934ad7ac60cd8cc4d490d.png" alt="流程图：60,727 个候选发现，5,279 个已报告给维护者，截至 2026 年 12 月 5 日已有 1,424 个得到修补。"></p>
+<p><em>截至 2026 年 12 月 5 日，Claude 模型已在开源软件中发现 60,727 个候选漏洞。Anthropic 已向维护者报告其中 5,279 个，其中 1,424 个已得到修补。</em><a href="https://red.anthropic.com/2026/cvd/">来源</a>。*</p>
+<p>我们建议在补丁发布后的 24 小时内修补面向互联网系统中的严重缺陷，并在几天内修补其他已遭利用或可被触及的漏洞。发布补丁并非唯一的解决方法。正如我们在<a href="https://claude.com/resources/articles/giving-defenders-the-advantage-in-the-ai-transition">上一篇文章</a>中所述，有时仅通过调整配置或安全态势就能缓解漏洞。</p>
+<p>很少有组织能仅靠要求员工加快工作来做到这一点。流程必须改变：</p>
+<ul><li>为每项资产和代码仓库指定负责人，以便自动分派发现的问题。</li><li>根据漏洞在你的环境中遭利用的情况和可触及性进行优先级排序，使用 <a href="https://www.first.org/epss/">EPSS</a>和 <a href="https://www.cisa.gov/resources-tools/resources/stakeholder-specific-vulnerability-categorization-ssvc">SSVC</a>等指标，而不是只依据 <a href="https://www.first.org/cvss/">CVSS</a>评分。</li><li>预先批准各类变更，例如操作系统更新、依赖项安全修复和基础镜像重建，并允许这些变更绕过变更委员会等缓慢流程直接发布。</li><li>对常规依赖项更新，固定版本，并在采用新版本前等待一段合理时间，以免自动部署遭到入侵的软件包。升级前使用软件成分分析（SCA）工具扫描依赖项，检查已知风险。</li><li>投资自动化测试、金丝雀部署和快速回滚。团队不愿修补，是因为担心造成服务中断；要解决这个问题，就要让不良补丁易于发现和撤销。我们在上文建议的韧性建设对此至关重要：如果你能快速回滚或重建，就可以放心地让 agent 发布更多补丁。</li><li>在运行中的系统上验证修复。工单关闭并不能证明漏洞已消除。</li></ul>
+<p>AI 可以在每个阶段提供帮助，包括合并重复发现、验证发现、编写缺失的测试和提出修复方案。从低风险系统开始，衡量修复保持有效的频率，并根据证据扩大范围。</p>
+<p><img src="https://assets.claude.com/247c4574829e2a236980f8b5e585a5e326069ef1.png" alt="防御者的循环：威胁模型和沙箱推动发现、验证、分类和修补形成循环。"></p>
+<p><em>一次性投入建立威胁模型和沙箱，就能支撑发现、验证、分类和修补不断循环。</em><a href="https://claude.com/resources/articles/using-llms-to-secure-source-code">来源</a>。</p>
+<p>也会有找不到补丁的时候。VulnCheck 发现，2025 年首次被确认遭到利用的漏洞中，<a href="https://www.vulncheck.com/blog/state-of-exploitation-2026">近 29%</a>在 CVE 发布当天或更早就已遭到攻击。提前决定哪些缓解措施可以在几小时内实施，无论是禁用某项功能、限制访问，还是让系统下线。询问供应商修复程序的交付速度，并将答复写入合同。</p>
+<h2>5. 要求对每项变更进行 AI 安全审查和威胁建模</h2>
+<p><em>第一步：找出你们自己的代码中最近发现的 10 个漏洞，并让 agent 审查引入这些漏洞的拉取请求。</em>它发现的数量，能说明强制审查本可以避免多少此类问题。</p>
+<p>今年 4 月，我们建议<a href="https://claude.com/blog/preparing-your-security-program-for-ai-accelerated-offense">将 AI 代码审查添加到 CI</a>，并阻止包含高置信度安全问题的合并。要求 agent 对每个拉取请求进行安全审查，包括其他 agent 编写的拉取请求，并覆盖基础设施即代码和流水线配置。先在几个代码仓库中以建议模式运行，持续调整，直到开发人员信任审查结果；然后将其设为必需检查，并记录例外情况的处理路径。</p>
+<p>在每个代码仓库中保留一份威胁模型，并在任何影响它的变更所在的同一个拉取请求中更新它。许多团队只在设计阶段做一次威胁建模，随着代码变更，文档便会过时。如果你还没有威胁模型，<a href="https://claude.com/marketplace/plugins/claude-security">Claude Security plugin</a>（beta）可以读取代码并起草一份供你审阅。</p>
+<p>Agent 可以将每项变更与威胁模型进行比对，标记其中未涵盖的新入口点、数据流、依赖项或信任边界，然后起草更新内容供作者批准。及时更新的威胁模型还能为审查 agent 提供上下文，帮助它判断哪些问题值得关注。</p>
+<h2>6. 为更快且彼此重叠的安全事件做好准备</h2>
+<p><em>第一步：列出事件响应计划中需要人员采取行动的步骤。针对每一步，询问是否可以预先决定、委派给当班人员，或由 agent 提前准备好，以便人员只需批准或拒绝。</em></p>
+<p>许多计划都假设一次只发生一起事件，并且有一两天时间进行准备。但在 Palo Alto Networks Unit 42 调查的<a href="https://www.paloaltonetworks.com/resources/research/unit-42-incident-response-report">响应速度最快的四分之一案例</a>中，攻击者从初始访问到数据外泄只用了 72 分钟。CrowdStrike 发现，2025 年，犯罪分子入侵者从攻陷第一个系统到转移至另一个系统，<a href="https://www.crowdstrike.com/en-us/press-releases/2026-crowdstrike-global-threat-report/">平均只用了 29 分钟</a>，最快的只用了 27 秒。低严重级别的警报可能在任何人打开工单之前就演变成严重事件。</p>
+<p>决定并记录哪些遏制措施可以自动执行、哪些当班响应人员可以独自采取，以及哪些需要升级处理。撤销会话或隔离笔记本电脑很容易撤销，是很适合自动化的候选措施。关闭营收系统则是业务决策，应由业务部门在事件发生前作出，并记录相应的触发阈值。</p>
+<p>尽可能提前做好准备，确保高管能够轻松作出决定，而不必再进行进一步讨论。Agent 很适合收集证据、整理时间线和起草更新。重大遏制决策、信息披露以及对客户的告知，仍应由人员负责。</p>
+<p>还要为响应工具无法使用的情况做好计划。设置带外通信渠道、紧急备用账号，以及离线保存的操作手册和联系人名单。与事件响应公司和外部法律顾问签订预先服务协议，并了解通知时限。如果 AI 是响应流程的一部分，请确认它获准处理事件数据，并立即申请 Anthropic 的 Cyber Verification Program 中的 <a href="https://www.anthropic.com/news/cyber-verification-program">Defense Access</a>。</p>
+<p>让参与事件响应的关键人员进行一次演练。在此前的一份指南中，我们建议模拟<a href="https://claude.com/blog/preparing-your-security-program-for-ai-accelerated-offense">同一周内发生五起事件</a>，我们仍认为这是合适的演练。让法务、传播部门以及需要作出艰难决定的高管参与，并加入关键供应商或身份提供商遭到入侵的情景。<a href="https://www.cisa.gov/resources-tools/services/cisa-tabletop-exercise-packages">CISA 的桌面演练材料包</a>和 <a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final">NIST SP 800-61 Rev. 3</a>都是不错的起点。</p>
+<h2>7. 加快迁移到后量子密码学</h2>
+<p><em>第一步：指定一位后量子密码学（PQC）迁移负责人，并开始盘点，涵盖密钥交换和签名。</em></p>
+<p>本月早些时候，美国政府敦促各组织尽快采用 NIST 的后量子标准，我们也与业内其他机构一道，<a href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography">大力支持</a>这项指导意见。我们与 OpenAI 发布的<a href="https://www.anthropic.com/news/joint-statement-cryptography">联合声明</a>提供了更多背景，其中包括我们将自身迁移计划提前至 2027 年上半年的计划，关键系统将更早完成迁移。</p>
+<p><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">NSA 的指导意见</a>面向国家安全系统，但也适合作为任何安全团队的起点。首先盘点应用、基础设施和供应商中使用密码学的情况，然后评估风险、确定优先级并实施变更。Agent 可以扫描代码和配置，查找密码学库、算法和证书，从而完成大部分检索工作；还可以随着系统变化持续更新清单。</p>
+<p>NIST 关于<a href="https://csrc.nist.gov/pubs/cswp/39/upd1/considerations-for-achieving-crypto-agility/final">密码敏捷性</a>的论文介绍了如何过渡到能够更换算法而无需大幅返工的系统，这值得借鉴。许多密码技术都包含在你购买的产品中，因此也要向供应商询问他们的时间表。</p>
+<p>这项工作依赖本文中的其他项目。完善的清单、自动化的证书和密钥轮换，以及快速而安全的生产发布路径，都能缩短迁移时间。</p>
+<h2>现在就启动这些项目</h2>
+<p>所有这些项目都需要时间，这正是现在就开始的原因。为每个项目指定一位负责人、一个预算项目和一项跟踪指标：</p>
+<ul><li><strong>可观测性：</strong>回答 10 个事件问题所需的时间。</li><li><strong>资产全景图：</strong>具有已验证负责人且最近更新过的资产占比。</li><li><strong>韧性：</strong>从头重建关键服务所需的时间。</li><li><strong>补丁：</strong>从漏洞披露到生产环境中验证修复所需的中位时间。</li><li><strong>安全审查：</strong>要求 agent 审查且威胁模型保持更新的代码仓库占比。</li><li><strong>事件响应：</strong>最近一次真实事件或实战演练中，从首次警报到遏制所需的时间。</li><li><strong>PQC：</strong>纳入密码学清单的系统占比。</li></ul>
+<p>衡量你们目前的状况，即使结果不尽如人意，也要与领导层和董事会分享。申请预算时，最有用的依据通常是你们自己的基准数据。</p>
+<p>从长远来看，我们仍乐观地认为 AI 将<a href="https://www.anthropic.com/news/anthropic-cyber-mission">有利于防御</a>。Agent 能提供多少帮助，取决于它们可以访问哪些数据，以及你们能多安全地发布变更；这七个项目旨在同时改善这两方面。</p>
+<p><em>我们希望了解你们在组织中尝试过什么、哪些做法奏效或未奏效，以及仍需要哪些支持。请联系你们的客户团队，或发送邮件至 <a href="mailto:cyber-defenders@anthropic.com">cyber-defenders@anthropic.com</a>。</em></p>
+<p>文章</p>
+<p>2026 年 12 月 17 日</p>
+<h3>如何评估新模型：来自六个团队的四项最佳实践</h3>
+<p>Optiver、Rogo、Deloitte、Walleye Capital、Factory 和 Box 分享如何根据实际工作构建评估，以及如何在质量与成本之间找到合适的平衡。</p>
+<p>文章</p>
+<p>2026 年 12 月 17 日</p>
+<h3>通往 AI 原生 SDLC 之路：从哪里以及如何开始</h3>
+<p>入门所需的前提条件和三个步骤：商定目标、找出最大的瓶颈，并与一个团队一起解决它。</p>
+<p>Claude Code</p>
+<p>文章</p>
+<p>2026 年 12 月 16 日</p>
+<h3>Claude Code 团队如何使用 Artifacts</h3>
+<p>有些 artifact 只在短期内发挥作用，有些则会成为团队反复使用的持久工具。Claude Code 团队会这样区分两者，并让持久工具保持更新。</p>
+<p>文章</p>
+<p>2026 年 12 月 16 日</p>
+<h3>重新思考 Claude Code 最佳实践</h3>
+<p>我们的最佳实践重点已从提示词转向了设置。下面介绍如何设置长时间运行的会话，让它们更安全、不偏离任务，并最终生成通过检查的代码。</p>
+<p>Claude Code</p>
+<p>文章</p>
+<p>2026 年 12 月 14 日</p>
+<h3>别让基础设施拖慢 agent 的构建</h3>
+<p>企业 agent 项目很少是因为 agent 太难构建而延期。更多时候，阻碍项目的是数据、访问权限和基础设施。</p>
+<p>Claude Platform</p>
+<p>文章</p>
+<p>2026 年 12 月 11 日</p>
+<h3>在 AI 转型中让防御者占据优势</h3>
+<p>Anthropic 网络安全负责人 Michael Moore 分享安全团队现在可以采取哪些措施来防御 AI 驱动的攻击，以及他为何认为从长远来看 AI 将有利于防御者。</p>
+<p>Claude Enterprise</p>
+<h2>使用 Claude 改变组织的运作方式</h2>
+<p><a href="https://claude.com/pricing#api">查看定价</a><a href="https://claude.com/contact-sales">联系销售</a></p>
+<h3>订阅开发者新闻简报</h3>
+<p>产品更新、操作指南、社区焦点等内容，每月发送到你的收件箱。</p>
+<p>如果你希望接收我们的月度开发者新闻简报，请提供你的电子邮件地址。提交即表示你确认 Anthropic 的<a href="https://www.anthropic.com/legal/privacy">隐私政策</a>，且你可以随时取消订阅。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>[Anthropic Claude] Salesforce 的 Meir Amiel 谈为什么保障措施应纳入架构</title>
+      <link>https://claude.com/resources/articles/salesforce-meir-amiel-on-why-safeguards-belong-in-architecture</link>
+      <guid isPermaLink="true">https://claude.com/resources/articles/salesforce-meir-amiel-on-why-safeguards-belong-in-architecture</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Anthropic Claude</category>
+      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-anthropic.xml">Anthropic Claude</source>
+      <description>原文标题：Salesforce’s Meir Amiel on why safeguards belong in architecture</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/a7c2e8371b3c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/a7c2e8371b3c&amp;lang=en">English</a></p>
+<p>Salesforce 的 Meir Amiel 谈为何应将安全防护纳入架构</p>
+<p>Salesforce 连接企业与客户，涵盖销售、服务、营销、商务等领域。公司总裁兼首席信任与基础设施官 Meir Amiel 负责构建客户每天赖以运作的信任与基础设施根基：可用性、安全、治理和合规。Salesforce 与 Anthropic 的安全团队密切合作，开发新的安全与隐私能力，旨在让前沿 AI 更适用于企业。</p>
+<p>我们与 Amiel 讨论了 Salesforce 对前沿模型安全防护的需求、Claude 的 <a href="https://www.anthropic.com/news/enterprise-frontier-safeguards">Enterprise Frontier Safeguards（企业前沿安全防护，点击新标签页打开）</a>中的自动化审查将如何处理客户数据，以及他会向任何 AI 提供商提出哪些问题。</p>
+<h2><strong>能力更强的模型，会如何改变你对其周边系统的要求？</strong></h2>
+<p>这些模型的能力越来越强。但随着能力提升，周边系统的标准也必须随之提高。安全、隐私和控制措施需要从一开始就融入架构。</p>
+<h2><strong>Salesforce 为什么与 Anthropic 合作，为前沿模型开发安全防护？</strong></h2>
+<p>二十多年来，客户一直将他们的数据托付给我们。正是这段经验，让我们希望与 Anthropic 一起深入思考这个问题，而不是袖手旁观。</p>
+<p>我们需要防范前沿模型带来的最严重风险。但我们也必须保护客户每天都要负责的事项：数据隐私、监管义务，以及运行、审计和证明自身控制措施有效的能力。我们不希望解决一个问题，却制造出另一个问题。架构必须同等重视并实现这两方面。</p>
+<h2><strong>Enterprise Frontier Safeguards 有何不同？</strong></h2>
+<p>我们参与了 Enterprise Frontier Safeguards 私有测试版。令我感到鼓舞的是，我们能够在架构层面共同开发安全与隐私能力，而不仅仅停留在策略层面。</p>
+<p>自动化审查就是一个很好的例子。该审查旨在仅由机器执行，且不持久保留数据。系统会在内存中针对当前任务分析客户内容，审查系统不会保留这些内容。审查结果则刻意限定为明确界定的发现和运行信号，而非客户内容。</p>
+<p>这朝着企业所需的架构迈出了重要一步：在推进安全性的同时，维护客户隐私和控制权。要满足部分组织的全部信任要求，我们仍有更多工作要做，但这是重要的进展。</p>
+<h2><strong>为什么现在要优先考虑安全防护？</strong></h2>
+<p>每个人都看到了 AI 带来的世代性机遇，以及它能为组织创造的价值，所以他们会想方设法加以利用。如果我们不给客户提供可信的途径，他们就会自行寻找。而这正是可能因失误而引发真实安全、隐私和合规风险的地方。</p>
+<p>因此，信任必须从基础层面融入，而不是事后再补上。我们需要从一开始就为组织提供安全且受治理的 AI 使用方式，让他们能够获得 AI 的益处，同时避免引入不必要的风险。</p>
+<h2><strong>对于目前正在权衡是否采用前沿 AI 的其他安全负责人，你有什么建议？</strong></h2>
+<p>不要只停留在策略层面。深入了解架构，并提出尖锐的问题。要问清楚密钥由谁持有、数据实际存放在哪里、运维人员能否在你不知情的情况下进入运行中的系统，以及软件本身发生故障或遭到入侵时会怎样。</p>
+<p>安全监控很重要，但如何构建同样重要。你必须弄清楚正在分析哪些数据、谁有权访问、哪些内容会被保留、审查会产生什么结果，以及这些信号最终存放在哪里。目标应该是在加强安全防护的同时，不放弃企业所期待的隐私和控制权。</p>
+<h2><strong>你希望接下来实现什么？</strong></h2>
+<p>令我兴奋的是，这些工作将为客户带来新的可能。对于某些工作负载，组织仍然不愿轻易交由前沿 AI 处理，这可以理解：其中的数据高度敏感、所处环境受到监管，或其信任要求格外严格。现在的机遇在于，继续提升安全、隐私、治理和客户控制方面的信任标准，让更多组织能够安全且有信心地使用这些能力。</p>
+<p>我们仍有更多工作要做，但这是我们需要继续推进的方向：提升安全、隐私、治理和客户控制方面的标准，让组织能够放心使用这些能力。二十多年来，客户一直将他们的数据托付给我们。随着风险越来越高，我们有责任继续赢得这份信任。</p>
+<p><em>详细了解现已推出公开测试版的 <a href="https://www.anthropic.com/news/enterprise-frontier-safeguards">Enterprise Frontier Safeguards（点击新标签页打开）</a>。</em></p>
+<p><em>Salesforce Ventures 是 Anthropic 的投资方。</em></p>
+<p>文章</p>
+<p>2026年11月23日</p>
+<h3>KPMG 的 Todd Lohr 谈当你的数据同时也是客户的数据时，如何应用 AI</h3>
+<p>KPMG US 副主席兼客户技术与创新负责人 Todd Lohr 谈采用前沿 AI 并同时构建安全防护的做法，以及这对一家持有客户最敏感数据的公司意味着什么。</p>
+<p>Claude Enterprise</p>
+<p>文章</p>
+<p>2026年10月22日</p>
+<h3>构建智能体：何时将子智能体纳入主智能体循环</h3>
+<p>在 Claude Platform 中构建智能体时，相较于使用子智能体，逐步披露上下文和工具可以提升质量，同时降低成本和延迟。以下介绍何时以及如何迁移。</p>
+<p>Claude Platform</p>
+<p>文章</p>
+<p>2026年10月13日</p>
+<h3>Uber 的 CISO 谈如何为 AI 构建内部人员威胁计划</h3>
+<p>Uber 的 CISO Philip Martin 谈监控和可观测性对 AI 智能体的重要性，以及 Uber 的开源工具如何与 Enterprise Frontier Safeguards 协同工作。</p>
+<p>文章</p>
+<p>2026年10月8日</p>
+<h3>Block 如何协调 Claude Fable 处理数千个拉取请求</h3>
+<p>Block 的 AI 能力负责人 Bradley Axen 谈其团队如何评估新的大型语言模型、Claude Fable 5 如何协调全公司的代码迁移，以及安全防护为何是负责任地大规模部署前沿智能的关键部分。</p>
+<p>Claude Enterprise</p>
+<p>文章</p>
+<p>2026年10月6日</p>
+<h3>Comcast 和 Booz Allen 如何使用 Claude Mythos 发现漏洞利用链并保护代码库</h3>
+<p>Comcast 和 Booz Allen 的安全团队通过 Project Glasswing 使用 Claude Mythos 级模型，发现、验证并修复了现有扫描器未能发现的漏洞。</p>
+<p>文章</p>
+<p>2026年9月29日</p>
+<h3>可指导的智能体：Asana 如何借助 Claude 构建人类与智能体团队</h3>
+<p>Asana 首席产品官 Arnab Bose 谈 Asana 如何让 AI 智能体担任团队成员，承担职责明确的角色，共享记忆，并执行所有人都能查看的工作。</p>
+<p>Claude Platform</p>
+<h2>用 Claude 改变组织的运作方式</h2>
+<p><a href="https://claude.com/pricing#api">查看定价</a><a href="https://claude.com/contact-sales">联系销售</a></p>
+<h3>订阅开发者通讯</h3>
+<p>产品更新、操作指南、社区聚焦等内容，每月发送到你的收件箱。</p>
+<p>如果你希望接收我们的月度开发者通讯，请提供你的电子邮件地址。提交即表示你确认 Anthropic 的<a href="https://www.anthropic.com/legal/privacy">隐私政策（点击新标签页打开）</a>，并且可以随时取消订阅。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>[Anthropic Claude] Morgan Stanley 与 Claude 合作调查财务差异并协助基金管理</title>
+      <link>https://claude.com/resources/articles/morgan-stanley-works-with-claude</link>
+      <guid isPermaLink="true">https://claude.com/resources/articles/morgan-stanley-works-with-claude</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Anthropic Claude</category>
+      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-anthropic.xml">Anthropic Claude</source>
+      <description>原文标题：Morgan Stanley works with Claude to investigate financial differences and help fund administration</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/09d3ebbba61f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/09d3ebbba61f&amp;lang=en">English</a></p>
+<p>当 <a href="https://www.morganstanley.com/">Morgan Stanley</a> 每月结账时，财务部门中称为 controllers 的员工会在多个系统中追踪信息，查明某些记录不匹配的原因。Morgan Stanley 与 Anthropic 合作开发了一款 AI agent，帮助他们开展调查。首次投入使用的当月，该 agent 在多个系统中处理了 18,000 项差异，也就是金融领域所说的 <em>breaks</em>，并调查、识别了这些差异的原因。</p>
+<p>为对冲基金提供关键后台运营服务的 Morgan Stanley Fund Services (MSFS) 也在使用 Claude。客户特定的规则和例外情况会为团队每天必须处理的工作流程增加步骤。<a href="https://claude.com/solutions/agents">由 Claude 驱动的 agents</a>可以帮助处理这些规则、调查例外情况，并推进复杂流程。在这两项业务中，agents 都为 Morgan Stanley 的员工腾出了更多时间，用于分析和判断。</p>
+<h2>调查财务差异</h2>
+<p>不到五个月的时间里，Morgan Stanley 与 Anthropic 合作，使用 Claude Sonnet 4.6 开发了一款 agent。该 agent 现已投入生产环境，依托 controllers 的专业知识，帮助他们调查差异，并提出供他们审查的行动建议，让他们能把更多时间用于分析、判断和战略决策。Morgan Stanley 计划将该 agent 迁移到能力更强的模型 Claude Opus 5.5。</p>
+<p>Morgan Stanley 目前正在将更多 controllers 的专业知识融入覆盖不同产品、流程和财务控制的 agents，同时保持严格的监督。</p>
+<p>Morgan Stanley 首席财务官 Sharon Yeshaya 表示：“我们谈论的已不再是 AI 可能会做什么，而是亲眼看到它在生产环境中运行，承担财务领域一些最耗时的工作。我们与 Anthropic 携手，以全新的方式发挥 controllers 的专业能力——更快地解决问题、加强控制，并让员工有更多时间专注于最重要的判断和洞察。而这才刚刚开始。”</p>
+<h2>将 agents 应用于基金行政管理</h2>
+<p>Morgan Stanley Fund Services 为全球 350 多家对冲基金客户运营关键业务，涵盖账簿和记录维护、基金估值计算以及投资者服务。其管理资产规模接近 $1 trillion。该业务正在将由 Opus 5.5 驱动的 agents 融入每日对账、每月净资产价值 (NAV) 流程、投资者服务、财务报告和税务工作中。</p>
+<p>随着对冲基金日益复杂，管理这些基金通常需要更多人工操作。MSFS 正在使用 agents 承担这类工作，并在客户发展壮大的过程中更快地为其提供服务。</p>
+<p>Morgan Stanley Fund Services 首席执行官 Jessica Zoob 表示：“AI agents 有望从根本上改变基金行政管理的经济模式。过去，每增加一位新客户或一层复杂性，通常都意味着更多人工操作。借助 Claude，我们可以开始打破这种关联——将复杂性纳入工作流程，从而与客户共同发展，并更好、更快速地为他们提供服务。我们的目标是让整个业务都由 agents 驱动，而不仅仅是自动化个别任务。”</p>
+<p>在这两项业务中，Morgan Stanley 的专业人员仍对监督、控制和结果负责。共享技术、测试和监控将使各团队能够在现有 agents 的基础上继续构建，而不必每次都从头开始。</p>
+<p>文章</p>
+<p>2026年12月17日</p>
+<h3>T-Mobile 如何利用 Claude 重新构想客户体验</h3>
+<p>从推出全新的无线体验，到在几分钟内解决复杂的工程难题，T-Mobile 正在使用 Claude 改进技术构建方式，并提供更好的客户体验。</p>
+<p>Claude Code</p>
+<p>文章</p>
+<p>2026年12月15日</p>
+<h3>将 Salesforce 引入 Claude</h3>
+<p>借助我们全新的 Claude Salesforce 插件，销售人员现在可以研究公司、准备通话、查看销售渠道，并起草 CRM 更新。</p>
+<p>Claude Enterprise</p>
+<p>文章</p>
+<p>2026年12月14日</p>
+<h3>推出 Claude Partner Network 转售计划</h3>
+<p>文章</p>
+<p>2026年12月2日</p>
+<h3>在 AWS 上使用 Claude 构建的新方式</h3>
+<p>面向 Amazon Bedrock 的 Claude Managed Agents，以及通过 AWS AI Factories 提供的 Claude，让客户在构建 agents 的方式和部署 Claude 的位置方面拥有更多选择。</p>
+<p>Claude Managed Agents</p>
+<p>文章</p>
+<p>2026年11月12日</p>
+<h3>J.Crew 借助 Claude 将其标志性的穿搭风格变为现实</h3>
+<p>J.Crew 全新的 Style Advisor 使用 Claude 提供更个性化的在线购物体验，推荐完整造型，而非单件商品。</p>
+<p>Claude Code</p>
+<p>文章</p>
+<p>2026年11月9日</p>
+<h3>JPMorganChase 将 Claude Code 推广给公司内更多员工</h3>
+<p>Claude Code</p>
+<h2>借助 Claude 改变组织的运营方式</h2>
+<p><a href="https://claude.com/pricing#api">查看定价</a><a href="https://claude.com/contact-sales">联系销售</a></p>
+<h3>订阅开发者通讯</h3>
+<p>每月发送产品更新、操作指南、社区亮点等内容。</p>
+<p>如果您希望接收我们的月度开发者通讯，请提供您的电子邮箱地址。提交即表示您确认 Anthropic 的<a href="https://www.anthropic.com/legal/privacy">隐私政策</a>，并且可以随时取消订阅。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>[Anthropic Claude] 扩大我们在 AI 研究方面的保障措施</title>
+      <link>https://www.anthropic.com/news/expanding-safeguards-ai-research</link>
+      <guid isPermaLink="true">https://www.anthropic.com/news/expanding-safeguards-ai-research</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Anthropic Claude</category>
+      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-anthropic.xml">Anthropic Claude</source>
+      <description>原文标题：Expanding our safeguards on AI research</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/d6aa18c5f02f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/d6aa18c5f02f&amp;lang=en">English</a></p>
+<p>原文标题：扩展我们对 AI 研究的安全防护</p>
+<p><em>作者：Sam McCandlish，联合创始人兼负责任扩展官</em></p>
+<h3>概述</h3>
+<p>我们正在扩大对 Claude 用于 AI 研究的限制。从下一款 Opus 模型开始，我们将屏蔽有关预训练的研究，也就是构建大型语言模型（LLM）的第一阶段。自 Claude Fable 5.2 发布以来，我们还针对公开发布模型的训练方式做出了调整，以减缓每一款新模型在 LLM 研究与开发方面的能力提升速度。这两项措施旨在防止这些模型在这一领域的能力大幅超越 Claude Opus 5.5。</p>
+<p>我们不会屏蔽所有 AI 研究。针对非 LLM 模型的编码和机器学习工作（例如金融模型、推荐系统或欺诈防范工具）不在限制范围内。但屏蔽机制不会完美无误，可能会标记一些我们本不打算屏蔽的工作，尤其是与 LLM 训练有关的工作。任何屏蔽都会向用户明确显示；启用屏蔽时，用户可以继续使用较早版本的 Claude 完成被屏蔽的工作。</p>
+<p>AI 正越来越擅长发现能让 AI 更强大的算法。一旦这类算法被发现，就很难将其保密。我不希望 Claude 在没有安全防护的情况下帮助构建危险模型，也不希望它助长人类无法控制的智能爆发。我也不希望 Claude 帮助中国这样的威权政府缩小与民主国家之间的差距。</p>
+<p>我们不会训练 Claude 去破坏工作、隐藏能力或误导他人。有些人怀疑我们会这么做，这在一定程度上是我们的责任：6 月，我们推出了一项安全措施，在影响用户请求时降低 Claude 的回答能力，却没有告知用户。这样做是为了更精准地应用这项措施，并加快发布，同时减少误报。我们很快就<a href="https://x.com/ClaudeDevs/status/2064949876463645026?a=T4RC8V4hwjKtzwBTvr4&amp;s=20">进行了更新</a>，让系统明确回退到较早版本的模型，但不透明地触发这项安全措施是错误的选择。</p>
+<p>与这项安全措施不同，我们的训练调整不会由特定请求触发。它们是模型本身的一部分，通过限制 Claude 掌握的信息来减缓其在这些领域的能力提升速度。它们不针对 Claude 的行为方式。</p>
+<p>我们预计这种做法不受欢迎，也知道它已经让一些客户感到不满。但我们认为，出于安全考虑，这样做是正确的，也是降低 AI 加速发展风险的重要方式。我们的内部研究模型不受这些限制，原因将在下文解释。</p>
+<h3>为什么我们要限制 Claude 的 AI 研究能力</h3>
+<p>提升 AI 模型能力的一种方式是为它提供更多算力。另一种方式是改进算法，让它用更少的芯片完成相同的工作。这类改进称为 <em>算力倍增技术</em>（CM）。研究人员经常会发现较小的算力倍增技术。中等规模的算力倍增技术，可能会使训练出具备特定能力水平的模型所需的芯片数量减半。算力倍增技术还会叠加，这意味着三个各自能将算力需求减半的倍增技术，合在一起能将算力需求降低到原来的八分之一。<a href="https://x.com/Sam_McCandlish/status/2128885908955160845">正如我之前所写</a>，更好的算法是我们的模型训练所需算力远低于人们通常想象的主要原因之一。</p>
+<p>控制强大芯片的扩散相对容易，因为它们只能在少数高度专业化的工厂中制造。但算力倍增技术是一些想法。通过成本低廉的实验就可能发现它们，并且它们可能通过发表的论文、泄露的信息、共享的代码传播，也可能仅仅因为研究人员换了工作而传播。一旦共享，就无法收回。</p>
+<p>实验室会严密保护自己的算力倍增技术。发现它们需要熟练的研究人员投入大量工作，但模型正越来越擅长找到它们，这可能让更多开发者用更少的算力构建强大的模型。一项过去需要人类花一年多时间才能发现的倍增技术，如今可能被最先进的 AI 模型在几小时内找到。</p>
+<p>如果算力倍增技术很容易被发现，将带来三大主要风险：</p>
+<ul><li><strong>危险模型可能扩散。</strong> 我们努力阻止人们使用 Claude 制造生物武器或发动网络攻击，但如果人们能直接用 Claude 制作一个不会拒绝这类请求的强大新模型，这些管控措施的作用就很有限。</li><li><strong>进展可能快过人类的控制能力。</strong> 每项算力倍增技术都会带来更强大的模型，而这些模型本身又能帮助发现更多倍增技术。如果这种循环持续下去，模型可能很快就能<a href="https://www.anthropic.com/institute/recursive-self-improvement">在没有人类干预的情况下自行构建</a>，而人类甚至无法理解正在发生什么。我的联合创始人 Dario Amodei 曾表示，任何公司这样做都“<a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2">危险且不明智</a>”，我对此表示赞同。运行这一循环的地方越多，就越难以控制。</li><li><strong>中国可能迎头赶上。</strong> 最强大的 AI 应当在民主国家研发，因为这些国家对政府权力设有制衡。美国实验室领先于最优秀的中国模型的时间通常不超过六到 12 个月，而这一领先优势取决于芯片和算法。芯片出口管制仍然重要，但如我前面所说，算法更难遏制扩散。中国实验室曾尝试通过用 Claude 的回答训练模型来追赶。我们已经建立了防护机制，<a href="https://www.anthropic.com/news/distillation-defenses">让这种做法更难实现</a>。但如果这些实验室能用 Claude 找到自己的算力倍增技术，就完全不需要从我们这里复制了。</li></ul>
+<p>更广泛地说，放慢 AI 发展的步伐能给行业和社会时间，就共同规则达成一致，也能让安全工作跟上能力发展的步伐。如果 Claude 让更多开发者推动前沿发展，尤其是在优先事项和法律各不相同的实验室和政府之间，<a href="https://darioamodei.com/post/we-must-pace-the-frontier">把握前沿发展节奏</a>就会更加困难。</p>
+<h3>我们的做法</h3>
+<p><strong>启用屏蔽并回退。</strong> 从下一款 Opus 模型开始，我们将屏蔽所有模型规模下与 LLM 预训练数据、tokenizer、模型架构、优化器和扩展相关的工作。我们先从这些领域着手，因为我们认为它们的风险最高。在下一款 Opus 模型上，大多数强化学习（RL）和 kernel 工作不会被屏蔽，但我们预计未来的模型会增加更多屏蔽，可能包括对 RL 工作的屏蔽。屏蔽会向用户明确显示。在我们的应用中，被屏蔽的工作会自动回退到较早版本的 Claude；API 开发者可以选择启用这一功能。</p>
+<p>默认情况下，屏蔽适用于所有用户，部分原因是我们经常无法判断请求来自谁，部分原因是算力倍增技术传播得很快。如果一家初创公司或独立研究人员在早上发布了一项倍增技术，世界各地的实验室可能下午就开始使用。这意味着一些正当的研究会被屏蔽，有时甚至会误屏蔽一些无关工作。这并非对任何人所做工作的评判，我们正在努力提高屏蔽的准确性。</p>
+<p><strong>训练调整。</strong> 我们还在限制每款新模型在开发预训练方法、AI 架构和 kernel 方面的能力提升幅度。在 kernel 等领域，采用训练调整而不是屏蔽，使我们能够支持更多相关工作，例如用于视频游戏的 GPU 代码。这也让用户能在更多领域受益于新模型更强的推理、编码和 agentic 能力。对于风险最高的工作，我们发现仅靠训练调整不足以充分降低风险，因此还会将屏蔽作为“纵深防御”手段。我承认，11 月发布 Fable 5.2 时，我们披露了训练调整，却没有详细说明；这也是我撰写本文的部分原因。</p>
+<p>我们的训练调整不会由特定请求触发。它们是模型本身的一部分，因此始终存在。它们通过限制 Claude 掌握的信息来影响能力，不会针对 Claude 的行为方式。我们已谨慎确保，这些调整对上述特定 AI 研发工作之外的行为和能力影响极小。在内部评估中，Fable 5.2 的诚实程度至少不逊于未采用这些调整训练的版本；在幻觉、通用编码和传统机器学习方面，两者的差异则处于噪声范围内。</p>
+<p><em>图 1：诚实度和幻觉评分：Fable 5.2 的诚实度评分至少与未采用这些调整训练的版本相当，幻觉评分的差异处于噪声范围内。</em></p>
+<p><em>图 2：编码和传统机器学习评分：Fable 5.2 的评分与未采用这些调整训练的版本相比，差异处于噪声范围内。</em></p>
+<p>Claude 的行为仍可能偏离我们的预期。有时它过于谨慎，会要求并不需要的审批，或者在完成任务前就停止。我们正努力在未来的模型中减少这些问题，但现有证据并不表明这些问题是我们针对 LLM 研究工作的安全措施所致，因为未采用这些调整训练的模型也会出现这些行为。</p>
+<h3>那我们自己的工作呢？</h3>
+<p>我们也会用 AI 构建 AI，因此同样面临这些风险。但我们的研究模型没有上述限制，所以有人可能会合理地质疑，我们是不是把某项能力留给自己。我理解这种怀疑，但我们对已发布的模型施加这些限制是出于安全考虑，而且这也带来了商业成本：我们无法为客户重视的某些用途提供服务。</p>
+<p>已发布模型与内部模型的区别在于，我们能如何应对相关风险。当我们的模型帮助我们找到一项算力倍增技术时，我们可以对其加以保护，用它测试构建出的模型，并在必要时放慢进度。而当已发布的模型帮助其他人找到一项倍增技术时，我们就无法采取这些措施。</p>
+<p>许多危险源于研究成果扩散的风险，因此我们一直在努力<a href="https://www.anthropic.com/dec-2026-aird-risk-update">加强模型和算法的安全防护</a>。我们将下一次主要预训练至少<a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2#voluntary-actions-taken-by-anthropic-towards-these-principles">推迟了六周</a>，主要是为了改善模型权重安全和对齐工作；我们还在测试一项<a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2#voluntary-actions-taken-by-anthropic-towards-these-principles">14 天等待期</a>，规定在将新的前沿模型用于能力研究前须等待 14 天。我们还向外部评估人员提供对系统的<a href="https://www.anthropic.com/news/an-update-on-independent-evaluators">类似员工的访问权限</a>，让他们检查我们的安全与安保工作。</p>
+<p>这些举措都是自愿采取的。我们更希望它们不是自愿的：我们<a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2#proposed-principles-for-ai-legislation">支持相关法律</a>，要求所有前沿开发者（包括我们自己）遵守相关规定，例如设立 60–90 天的等待期，并赋予政府叫停训练或模型发布的权力。</p>
+<p>虽然我们无法阻止每项进展扩散，但如果每位开发者都正面应对这些问题，AI 加速发展带来的风险就会大幅降低。每位前沿开发者都应披露其已发布模型可能如何加速 AI 研究，以及他们正在采取哪些措施应对这些风险。</p>]]></content:encoded>
     </item>
     <item>
       <title>[Google Gemini] Gemini Helium（gemini-helium）正式开放使用（GA）：在 Google AI Studio 和…</title>
@@ -7698,438 +8140,6 @@ def _opencl_gpu_id[name: StaticString, dim: StaticString]() -&gt; Int:
 <h3>订阅开发者简报</h3>
 <p>产品更新、操作指南、社区聚焦等更多内容，每月发送到你的收件箱。</p>
 <p>如果你希望收到我们每月的开发者简报，请提供你的电子邮箱地址。你可以随时取消订阅。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>[Anthropic Claude] 与 Claude 一起制作您自己的手机小部件</title>
-      <link>https://claude.com/resources/articles/make-widgets</link>
-      <guid isPermaLink="true">https://claude.com/resources/articles/make-widgets</guid>
-      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
-      <category>Anthropic Claude</category>
-      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-anthropic.xml">Anthropic Claude</source>
-      <description>原文标题：Make your own phone widgets with Claude</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/02f5b25d1055&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/02f5b25d1055&amp;lang=en">English</a></p>
-<p>现在，你可以为那些想在手机上快速查看的内容构建个人小部件，比如下次会议的笔记，或者发布前剩下的任务。告诉 Claude 你想看到什么以及它应该长什么样。Claude 可以从你连接的应用中提取细节，如果你想修改什么，直接提出即可。当你对小部件满意后，把它添加到主屏幕，和你已经在用的应用放在一起。</p>
-<h2>用 Claude 制作的小部件</h2>
-<p>下面是几个示例以及我们使用的 prompt。你可以用同样的 prompt 开始，不过你的小部件外观可能有所不同。</p>
-<p><strong>会议准备。</strong> 在下一次会议开始前查看你需要了解的内容，并带有一个加入按钮。</p>
-<blockquote>帮我做一个主屏幕小部件，显示我的下一次会议、我需要为会议了解的内容，以及一个加入按钮。</blockquote>
-<p><img src="https://assets.claude.com/01cb498ba739498926bf2060b4549afff5255211.png" alt="下次会议小部件，显示 Budget review 还有 24:56，带有一个 Join 按钮、两条笔记以及地点 Cedar + video。"></p>
-<p><strong>发布倒计时。</strong> 为你团队的下一次发布倒计时，并查看还剩哪些工作要做。</p>
-<blockquote>帮我做一个主屏幕小部件，为我们 1 月 14 日的发布倒计时，并列出剩余事项：QA、定价页面和新闻资料包。</blockquote>
-<p><img src="https://assets.claude.com/d59303d32b068d976bb3d9bd6a467a9c04f0181f.png" alt="发布倒计时小部件，显示还剩 31 天以及三项剩余任务"></p>
-<p><strong>商店订单。</strong> 在 Android 上，你可以滚动浏览你商店的订单，并向 Claude 提问关于这些订单的问题。</p>
-<blockquote>帮我做一个主屏幕小部件，显示我商店电子表格中的订单，并且我可以在里面针对这些订单提问。</blockquote>
-<p><img src="https://assets.claude.com/37594418e054657401d2ac8c3ccb1000963f6d3d.gif" alt="Android 上的商店订单小部件：列表可以滚动，输入“What sold best today”后，小部件中会给出答案。"></p>
-<p><strong>匹克球记分板。</strong> 在复古风格的记分板上记录你的胜负。</p>
-<blockquote>帮我做一个主屏幕小部件，带有一个复古记分板，用来记录我匹克球的胜负。</blockquote>
-<p><img src="https://assets.claude.com/e798cfda6d2a71ef111718b7ba58912e3f03323a.png" alt="匹克球记分板小部件，显示 4 胜 2 负"></p>
-<h2>小部件如何运作</h2>
-<p>有些小部件需要访问你的应用或其他信息，因此 Claude 通常会先征求你的许可。每个小部件可以使用一个你已连接到 Claude 的应用，或你批准访问的网站。小部件也可以使用 Claude，例如提取你开会需要了解的内容。</p>
-<p>即使 Claude 应用已关闭，小部件也会继续更新，通常每 15 到 60 分钟刷新一次。如果你连续七天不打开应用，来自 Claude 和你所连接应用的更新会暂停，直到你再次打开它。创建小部件会占用你套餐的使用额度，小部件向 Claude 发出的请求同样如此，即使应用处于关闭状态。超出额度后，如果你已开启用量积分，它们就会使用你的用量积分。</p>
-<p>在 Android 上，你还可以滚动浏览列表、直接在小部件中输入，并让它与你的壁纸相匹配。</p>
-<p>小部件目前处于 beta 阶段，因此 Claude 可能无法一次就做对。小部件暂时还不能分享，而且大多数健康与财务类的连接器尚不支持。</p>
-<h2>快速上手</h2>
-<p>更新 Claude 应用，然后请 Claude 制作一个主屏幕小部件。小部件需要 iOS 26.4 或更高版本，或 Android 12 或更高版本。更多信息，请参阅我们的帮助中心文章：<a href="https://support.claude.com/en/articles/18999074">iOS</a> 和 <a href="https://support.claude.com/en/articles/18999073">Android</a>。</p>
-<p>在 iPhone 上添加小部件：长按主屏幕，然后依次点按“编辑”&gt;“添加小部件”&gt; Claude。滑动到“小部件”并点按“添加小部件”。然后点按“选择”并挑选你的小部件。</p>
-<p>文章</p>
-<p>2026 年 12 月 15 日</p>
-<h3>让 Claude Science 更易使用和分享</h3>
-<p>研究人员现在可以在 Claude 中，将 Claude Science 与他们的其他项目和工具一起使用。</p>
-<p>Claude Science</p>
-<p>文章</p>
-<p>2026 年 12 月 15 日</p>
-<h3>将 Salesforce 引入 Claude</h3>
-<p>销售人员现在可以使用我们全新的 Salesforce in Claude 插件来调研公司、准备通话、审查销售管线并起草 CRM 更新。</p>
-<p>Claude Enterprise</p>
-<p>文章</p>
-<p>2026 年 12 月 14 日</p>
-<h3>为 Claude Enterprise 推出模型路由器</h3>
-<p>Claude Enterprise Claude 应用</p>
-<p>文章</p>
-<p>2026 年 12 月 10 日</p>
-<h3>借助 Claude Duet，工作有了新的节奏</h3>
-<p>Claude Duet 现已结束研究预览，面向 Pro、Max、Ultra 和 Team 套餐在 150 多个国家和地区开放，无需等待名单。我们正在努力接下来将其推向欧洲经济区（EEA）、英国和瑞士。</p>
-<p>Claude Duet</p>
-<h2>借助 Claude 变革你的组织运作方式</h2>
-<p><a href="https://claude.com/pricing#api">查看定价</a><a href="https://claude.com/contact-sales">联系销售</a></p>
-<h3>订阅开发者简报</h3>
-<p>产品更新、使用指南、社区焦点内容等，每月发送到你的收件箱。</p>
-<p>如果你想接收我们的每月开发者简报，请提供你的电子邮箱地址。你可以随时取消订阅。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>[Anthropic Claude] 介绍 Claude Enterprise 的模型路由器</title>
-      <link>https://claude.com/resources/articles/auto-model-router</link>
-      <guid isPermaLink="true">https://claude.com/resources/articles/auto-model-router</guid>
-      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
-      <category>Anthropic Claude</category>
-      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-anthropic.xml">Anthropic Claude</source>
-      <description>原文标题：Introducing a model router for Claude Enterprise</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/e9c6b6d44865&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/e9c6b6d44865&amp;lang=en">English</a></p>
-<p>面向<a href="https://claude.com/resources/articles/unified-claude-enterprise">统一 Claude 体验</a>的模型路由器现已面向 Claude Enterprise 推出测试版，该体验将聊天与 Cowork 融为一体。管理员开启后，Auto 会成为模型选择器中的默认选项。Claude 随后会读取每个新对话的第一条消息，以选择模型（Claude Haiku 5.5、Sonnet 5.5 或 Opus 5.5）和 effort 级别。</p>
-<p>人们使用 Claude 处理从修正语法到制定战略计划的各种事务，而该选择哪个模型并不总是清晰。为管理成本，一些组织为所有用户设置一个默认模型，或限制对前沿模型的访问，但这也会让员工在工作需要时无法使用更强的模型。</p>
-<p>模型路由器旨在将模型与任务匹配，让复杂工作使用更强的模型，而简单工作不会消耗超过所需的能力。这有助于平衡成本与智能，团队成员也无需为每次聊天选择模型。</p>
-<blockquote>“从推广的角度看，新的模型路由器替我们省去了一项原本必须培训每位用户才能做出的决定。员工无需刻意思考，就能为工作获得合适的模型。”</blockquote>
-<p>Dan Powell，Tourplan 平台负责人</p>
-<h3>让模型匹配任务</h3>
-<p><img src="https://assets.claude.com/49436b0427f69626795eb4fd531b08038f0c4fab.png" alt="Auto 将模型与任务匹配：简单任务用 Haiku，日常工作用 Sonnet，复杂工作用 Opus。"></p>
-<p>发布时，Auto 会根据第一条消息中的工作类型选择模型：</p>
-<ul><li><strong>Haiku 5.5</strong> 负责简短、简单的任务，例如总结邮件线程、提取数据或修正语法。</li><li><strong>Sonnet 5.5</strong> 处理日常工作，例如起草文档、跨已连接的应用更新记录，以及完成财务和会计任务。</li><li><strong>Opus 5.5</strong> 负责多步骤或高风险工作，例如数据分析和战略规划。</li></ul>
-<p>Auto 将模型与任务匹配的方式可能随时间变化，包括在有新模型可用时。</p>
-<p>一旦出现具体任务，例如起草文档或分析数据，Auto 就会选择模型。如果对话以“Hi, Claude”之类的问候或一般性问题开头，它通常会先使用 Sonnet 5.5，直到出现可匹配的任务。一旦选定，对话的其余部分通常会保持使用该模型，以保留提示缓存。借助提示缓存，Claude 可以复用先前的对话，成本通常约为标准输入成本的 5%–10%，而不必在每条消息时重新处理。每个模型都有自己的缓存，因此在对话中途切换意味着要以更高的成本重新处理整个对话。</p>
-<p>管理员启用 Auto 后，对于有访问权限的成员，它会成为模型选择器中的默认选项。团队成员仍可切换到其可用的任何其他模型。</p>
-<h2>管理成本</h2>
-<p>Auto 对成本的影响取决于你所在组织的工作组合以及目前使用的模型。工作更复杂的组织可能会看到更多 Opus 用量，而工作更简单的组织可能会看到更多 Sonnet 和 Haiku 用量。在 Anthropic 的测试中，Auto 总体上的成本大致中性，但结果因组织而异。此前默认使用较小模型（如 Sonnet 或 Haiku）的组织，在启用 Auto 后往往支付略多。</p>
-<p>组织可以用模型路由器替代其他模型控制方式，例如让所有人默认使用较小模型或限制对前沿模型的访问。尽管 Auto 并非为了比这些控制方式成本更低而设计，它可以帮助你将前沿模型的支出引导到受益最大的工作上。</p>
-<p>使用路由器无需额外付费，每个聊天会话按 Auto 所选模型的标准费率计费。</p>
-<h2>衡量影响</h2>
-<p>管理员可以在 Analytics 的新页面中查看 Auto 在其组织内的运行情况，该页面显示有多少成员和聊天使用 Auto、哪些模型处理这些聊天，以及自启用 Auto 以来用量和支出如何变化。</p>
-<h2>管理 Auto 访问权限</h2>
-<p>Auto 仅支持选择加入。管理员可以为整个组织或自定义角色开启，开启后它会成为这些团队成员在模型选择器中的默认选项。</p>
-<p>开启 Auto 会覆盖你在统一 Claude 体验中为 Haiku 5.5、Sonnet 5.5 和 Opus 5.5 设置的任何模型和 effort 限制，因此拥有 Auto 的成员可以使用全部三个模型。你对其他模型（包括 Fable）的限制不会改变。</p>
-<p>使用 Efficient 模式的成员无法使用 Auto，并且 Auto 尚未面向某些组织提供，包括使用零数据保留、HIPAA 就绪配置或客户管理加密密钥的组织。</p>
-<h2>开始使用</h2>
-<p>访问<a href="https://support.claude.com/en/articles/18415222-model-router-in-unified-claude-beta">帮助中心</a>，了解如何为你的组织开启 Auto。</p>
-<p>文章</p>
-<p>2026 年 12 月 15 日</p>
-<h3>让 Claude Science 更易使用与分享</h3>
-<p>研究者现在可以在 Claude 中将 Claude Science 与他们的其他项目和工具一起使用。</p>
-<p>Claude Science</p>
-<p>文章</p>
-<p>2026 年 12 月 15 日</p>
-<h3>将 Salesforce 引入 Claude</h3>
-<p>销售人员现在可以使用我们全新的 Salesforce in Claude 插件来调研公司、准备通话、查看销售管道并起草 CRM 更新。</p>
-<p>Claude Enterprise</p>
-<p>文章</p>
-<p>2026 年 12 月 14 日</p>
-<h3>用 Claude 制作你自己的手机小组件</h3>
-<p>现在你可以让 Claude 为你的 iPhone、iPad 或 Android 主屏幕构建自定义小组件。小组件已在 Pro、Max 和 Ultra 套餐中推出测试版。更新 Claude 应用即可开始使用。</p>
-<p>Claude 应用</p>
-<p>文章</p>
-<p>2026 年 12 月 10 日</p>
-<h3>有了 Claude Duet，工作有了新节奏</h3>
-<p>Claude Duet 现已结束研究预览，面向 Pro、Max、Ultra 和 Team 套餐在 150 多个国家/地区提供，无需等候名单。我们正努力下一步将其引入欧洲经济区、英国和瑞士。</p>
-<p>Claude Duet</p>
-<h2>用 Claude 改变你的组织运营方式</h2>
-<p><a href="https://claude.com/pricing#api">查看定价</a><a href="https://claude.com/contact-sales">联系销售</a></p>
-<h3>订阅开发者简报</h3>
-<p>产品更新、使用指南、社区聚焦等内容，每月发送到你的收件箱。</p>
-<p>如果你希望接收我们的月度开发者简报，请提供你的电子邮件地址。你可以随时退订。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>[Anthropic Claude] 不要让基础设施减慢您的代理构建速度</title>
-      <link>https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build</link>
-      <guid isPermaLink="true">https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build</guid>
-      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
-      <category>Anthropic Claude</category>
-      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-anthropic.xml">Anthropic Claude</source>
-      <description>原文标题：Don&apos;t let infrastructure slow down your agent build</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/253cb125cc36&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/253cb125cc36&amp;lang=en">English</a></p>
-<p><em>在我们的 <a href="https://claude.com/resources/collections/notes-from-the-field">Notes from the Field 系列</a>中，Anthropic 的前线部署工程师和技术部署负责人分享来自真实客户部署的最佳实践。</em></p>
-<p>当 agent 通过一条受治理的路径访问系统、记录每次运行的轨迹，并基于真实业务数据取得高质量的评估结果时，它才具备生产就绪条件。</p>
-<p>根据我们的经验，拖慢项目的很少是 agent 本身。延误来自它周围的基础设施，而这些基础设施通常分属好几个不同的团队。我们是吃了苦头才学到这一点的：当初开始构建 agent 时，我们也遇到过同样的协作问题，同样不知道该提什么要求。如今这仍是我们最常见的模式。</p>
-<p>当我们向 15 位前线部署工程师询问他们近期的部署经历时，有 14 位表示，在项目开始时 agent 所需的基础设施尚未就位。在一个项目中，获取数据访问权限花了大约五个月；在另一个项目中，生产环境的 MCP server 花了大约两个月。</p>
-<p>这个问题也反映在最终构建出来的 agent 类型上。今年早些时候，我们<a href="https://www.anthropic.com/research/measuring-agent-autonomy">分析了近百万次工具调用</a>，这些调用由 agent 通过我们的公共 API 发起。其中近一半用于软件工程。金融、销售和客户服务各自只占几个百分点。</p>
-<p>我们认为部分原因在于，软件团队已经拥有 agent 需要的一切：可读取的代码、可运行的环境，以及能检验工作是否正确的测试。而企业中大多数团队一开始并没有这些。</p>
-<p><img src="https://assets.claude.com/4656a21629720362d1cefc47ef85cabf3b28a107.png" alt="尽早提出依赖项需求可以加速开发生命周期。"></p>
-<p><em>图 1. 尽早提出依赖项需求可以加速开发生命周期。</em></p>
-<p>难点在于，每项需求（专家知识、生产数据、内部系统访问权限等）往往都依赖另一个团队，从而造成组织层面的延误。这些延误层层累积，最终使 agent 投产的总时间多出好几个月。</p>
-<p>在本文中，我们将介绍企业所需的主要基础设施，以及团队如何提前筹备，以免直到第一次评估运行时才发现缺了什么。</p>
-<h2>示例项目</h2>
-<p>在本文中，我们会一直以一个<strong>假想的、为某制造商应付账款团队提供帮助的 agent</strong> 为例。它负责调查发票异常，即那些与背后的采购订单或收货单对不上的供应商发票。</p>
-<p>对每一笔异常，它都会阅读全部三份单据，查询供应商的合同条款，判断原因（缺少收货单、运费、重复发票），并提出解决方案。</p>
-<p><img src="https://assets.claude.com/08cea8a7b86ac97f75c8bb10f790209ef6c27ed4.png" alt="单次 LLM 调用、工作流与 agent 之间的区别。"></p>
-<p><em>图 2. 单次调用可以通过将输出与预期结果对比来测试。工作流按代码中设定的路径执行，因此每个步骤都可以用同样的方式测试。agent 会在多个步骤中对系统采取操作，因此测试需要可调用的工具、工具背后的数据，以及一种检查发生了什么变化的方式。</em></p>
-<h2>生产就绪技术栈</h2>
-<p>一个生产就绪的 agent（以及你的评估）依赖以下这些基础设施。</p>
-<ul><li><strong>后端访问与容量</strong>让 agent 能够通过 API 调用你的系统而不会使其过载。</li><li><strong>测试用例 schema 与数据接入</strong>让专家可以立即贡献第一批测试用例。随后，真实数据的冻结副本会以同一 schema 补充逼真的输入和预期输出。</li><li><strong>MCP 网关</strong>为 agent 提供一条受治理的访问系统途径，并决定调用是发往冻结副本还是生产环境。</li><li><strong>agent 运行时</strong>以规模化方式运行你的 agent，在评估和生产环境中的运行方式一致。</li><li><strong>可观测性平台</strong>保存每一份轨迹，并记录产生该轨迹的各个版本，同时让专家能够阅读轨迹并指出问题所在。它既可用于评估期间，也可用于生产环境。</li><li><strong>评估 harness</strong>让每个任务都在 agent 中跑一遍，对结果评分并汇报分数。它还可以为每次发布设置门禁，并以影子模式给 agent 打分——在影子模式下，agent 与人工流程并行运行，但不做真实决策。</li><li><strong>agent 发布 CI/CD 流水线 </strong>在发布前让新打标的 agent 版本对照回归评估集运行，只晋升那些达到你所认可阈值的 agent。</li></ul>
-<p>安全、治理与合规要求同样适用。本文不会深入讨论这些内容，因为大多数企业是在首次采用 Claude 时就解决了这些问题，而非在构建某个特定 agent 时才处理。</p>
-<p><img src="https://assets.claude.com/87bc53f46b7bfa66b735f70ec8463e203b3ae280.png" alt="生产就绪技术栈运行 agent，专家反馈进入下一次运行。"></p>
-<p><em>图 3. 生产就绪技术栈。来自冻结副本的已结案案例会与专家编写的用例一起载入测试用例 schema (1)。评估 harness 取得测试用例和 agent 配置 (2)，并在运行时中启动试验 (3)。agent 的工具调用经由网关发往冻结副本 (4)。轨迹保存在可观测性平台中 (5)，专家在那里进行审阅 (6)，他们新增的测试用例和规则修正会进入下一次运行 (7)。后端访问与容量则适用于生产路径上的实时系统。</em></p>
-<h2>每个组件的作用，以及缺少它时会发生什么</h2>
-<h3>1. 后端访问与容量</h3>
-<p>如果无法通过 API 访问某个系统，agent 在生产环境中就没有可调用的工具。开放这种访问权限是系统所有者的工作，视组织情况而定，可能需要数月时间。</p>
-<p>根据我们的经验，容量是一个常被忽视的问题。这是因为大多数内部系统是为人设计的，并未通过 API 开放。这些服务器设有速率限制，一个人手动点击通常没问题，但这一限制并未按支撑多个并发 agent 工具调用来设定。</p>
-<h3>2. 测试用例 schema 与数据接入</h3>
-<p>在任何生产发布之前，你都需要评估 agent。你可以让 agent 通过它将在生产中使用的同一网关和运行时，在真实数据上运行评估，从而建立信心。评估还会为你提供一组目标结果和一个基准，让你在迭代 agent 规格的过程中据此构建，这一过程被称为“<a href="https://claude.dev/blog/automating-eval-design-and-hillclimbing/">爬山（hillclimbing）</a>”。</p>
-<p>我们在 <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"><em>Demystifying evals for AI agents</em></a> 中介绍了 agent 评估的许多最佳实践和机制，因此这里我们将聚焦于主要依赖项，在本例中就是专家判断。</p>
-<p>这里的一个常见挑战是，专家很少能在被要求时就把多年的职业判断用语言表述出来。在我们的例子中，如果让应付账款团队立刻把他们所有的应付账款知识写成文档，他们肯定会犯难。不过，这样的团队能做的是：看一笔具体的异常，读一读 agent 的结论，然后说“这不对，这家供应商的小额超出部分一律是运费附加费。”</p>
-<p>在 AI 应用还比较简单的时候，测试用例很容易写。<a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Demystifying evals for AI agents</a> 提到，从真实失败中提取 20 到 50 个简单任务是一个很好的起点。这一点至今仍然成立。</p>
-<p>但随着模型能力提升，生产环境中的 agent 变得更复杂，它们的测试用例也一样。没有真实数据作为依据，专家写不出高质量的测试用例，而这些数据往往拿不到。要整理出能代表整个流程的样本很难，运营团队还得手工标注案例。这项工作与日常业务运营相互竞争，因此被一再推迟，你构建好的 agent 只能等着被评估。</p>
-<p>收集数据时，你需要与专家就 schema 达成一致。为最初五个测试用例临时拼凑的 schema，往往后来不得不重做。然后，为团队提供一个获批的渠道，让他们以该格式提交测试用例。确保来自历史数据的测试与专家手写的测试用例归入同一个连贯的测试集。</p>
-<p>这通常意味着要去发现业务已经在使用的、用来记录输入和输出的流程。例如，在应付账款流程中，一笔异常进来，有人对其进行调查，他们选择的解决方案会保存在同一个系统里。每个已结案的案例都是一个现成的范例，因此测试集无需重新设计，就能从几个手写的测试用例扩展为有代表性的样本。</p>
-<p>这在实践中可能很难，尤其是在数据量大且涉及 PII 的情况下。我们建议先从你的流程所读写的表开始，并与数据所有者商定复制频率以及谁可以查看这些数据。</p>
-<p>通常，你必须与工程团队合作搭建 staging 或 UAT 环境，自动创建评估创建所需的后端数据带时间戳的副本。在一次 FDE 合作中，评估数据包含客户 PII，因此我们约定只在客户网络内部处理这些数据。</p>
-<p>然后根据预先定义的 schema 对数据进行标注并转换为评估样例，这一过程通常有主题专家的参与和反馈。当你在这些样例上运行 agent 时，要隐藏每个案例的解决方案及其之后记录的任何内容，以免 agent 查到答案。</p>
-<p><img src="https://assets.claude.com/c59823b698389a4aec99004234b8c6db0b97f758.png" alt="快照把过去的决策变成基准真值。"></p>
-<p><em>图 4. 每个已结案的案例都已经包含一个输入和一个人工决策。冻结副本同时捕获两者，因此基准真值在 agent 出现之前就已存在。如果没有冻结副本，运营团队就必须手工重建这些真值。</em></p>
-<h3>3. MCP 网关</h3>
-<p>agent 通过 MCP server 访问你的系统。如果没有 MCP 网关，每个系统都是一套独立的集成，需要单独的审批。随着 agent 规模扩大，这会拖慢流程。你也没有一个统一的地方来控制 agent 能访问哪些数据，因此要想把 agent 从评估中的历史数据迁移到生产中的实时数据，就得逐个重新配置每个连接。</p>
-<p>在这个示例中，我们的发票 agent 需要调用三个 MCP server：</p>
-<ul><li><strong>采购：</strong>采购订单与收货单</li><li><strong>发票：</strong>发票行项目与付款状态</li><li><strong>供应商主数据：</strong>供应商详情与合同条款</li></ul>
-<p>如果直接连接，每一个都需要各自的凭证、各自的安全审查和各自的审计日志。</p>
-<p>网关在它们前面放置一个经过身份验证的端点。给 agent 一个 URL，并为每个环境提供单独的凭证，让网关检查身份、对每个工具进行授权、记录每次调用，并根据该凭证选择路由。把每个凭证保存在公司的密钥保管库中，让运行时在启动时获取，绝不写入 agent 的代码或配置。</p>
-<p>同一个网关可以为公司里的每一个 AI 工具服务，比如 Claude.ai，因此这项工作的受益范围远不止这一个 agent。拥有网关还能让你有一个所有工具调用必经的统一节点，你可以在那里记录每次调用及其响应，并将它们加入日志和轨迹。</p>
-<p><img src="https://assets.claude.com/f04f94c540b14291fce9bfaf0711d4e1d8b9dc79.png" alt="MCP 网关控制对快照和生产系统的访问。"></p>
-<p><em>图 5. agent 在两个环境中发起相同的工具调用。网关负责路由调用，但网关背后的工具决定了 agent 的表现。<a href="https://www.anthropic.com/engineering/writing-tools-for-agents">Writing effective tools for agents</a> 详细介绍了这一点。</em></p>
-<h3>4. agent 运行时</h3>
-<p>agent 的第一个版本通常在工程师的笔记本电脑上运行。用于演示没问题。对于发票 agent 来说，100 个测试用例、每个试验五次，就已经是 500 次运行。</p>
-<p>如果没有共享的运行时，几百次串行运行太慢，出错之间状态难以维持，其他人也无法复现结果。分数的意义也会大打折扣，因为你测试的环境并不是你部署的环境。</p>
-<p>运行时让你可以固定 harness 版本、将其打包进容器，并设置带有资源限制的网络策略。在大多数企业中，该策略会让运行时的出站流量经过公司的出口代理，而该代理必须放行 agent 调用的每个主机。你的评估和生产环境 agent 都应该在这里运行。如果你不想自己搭建，<a href="https://platform.claude.com/docs/en/managed-agents/overview">Claude Managed Agents</a> 是一个选择。</p>
-<h3>5. 可观测性平台</h3>
-<p>如果没有可观测性平台，你就无法解释评估或生产中的失败，也就意味着你无法修复它。</p>
-<p>每次 agent 运行都会产生一份轨迹：agent 发起的每次工具调用、返回了什么，以及它接下来决定了什么。可观测性平台提供一个 schema，用于在你整个业务范围内处理 agent 轨迹。每份轨迹都可以写入持久且可搜索的存储，并附带与真实数据关联的测试用例或 ID，以及产生它的所有事物的版本。当你发现结果不一致时，可以打开轨迹并调试其背后的 agent。</p>
-<p>这里也是专家审阅 agent 工作的地方。工程师无法判断一笔异常是否被正确处理，而专家又不会去读原始 JSON。</p>
-<p>在我们许多 FDE 合作中，可观测性平台帮助我们发现了原本会被遗漏的问题，因为它让我们能尽快深入查看 agent 面临的具体问题。</p>
-<p>在一次合作中，agent 总是把案例做错，而它的摘要只说是某些数据不可用。追踪记录显示，获取这些数据的工具每次调用都失败，因为某个输入键需要做去空格处理。我们用一行代码就修好了。</p>
-<p><img src="https://assets.claude.com/057f2a666ecbe57233ed19c7d7a2828d46c67de4.png" alt="一个用于查看和标注评估运行、测试用例与轨迹的轻量前端原型。"></p>
-<p><em>图 6. 可观测性平台的界面原型。每次运行都有分数。专家打开一次运行，选中一个失败的测试用例，阅读轨迹以及 agent 的推理直到出错的那一步，然后留下判定和评论。</em></p>
-<p>轨迹还使得自我改进循环成为可能，我们部署的许多 agent 都在使用这种循环。为此，第二个 agent 会在大量轨迹中寻找常见的失败模式，并将其中最重要的转化为评估。然后，它通过调整第一个 agent 或其架构在这些评估上爬山改进。把一些评估留在这个循环之外作为留出集，这样你就能判断 agent 是在真正进步还是在过拟合。<a href="https://claude.dev/blog/automating-eval-design-and-hillclimbing/">Automating eval design and hillclimbing with Claude</a> 介绍了如何用 Claude Code 搭建这一流程。</p>
-<p><img src="https://assets.claude.com/9e7c4f628ca6385ff68b77ec01fb26368430cf7d.png" alt="存储的轨迹让第二个 agent 能够改进第一个 agent。"></p>
-<p><em>图 7. 自我改进循环。第二个 agent 从可观测性平台读取轨迹，将常见失败转化为评估，并利用这些评估改进第一个 agent。</em></p>
-<p>可观测性平台本身也需要审批。轨迹包含 agent 读过的所有内容，因此合规部门会希望决定它们存储在哪里、谁能打开以及保留多久。审阅页面展示的是同样的记录，因此必须托管在你的网络内部，并具备单点登录和部署审批。</p>
-<h3>6. 评估 harness</h3>
-<p>评估 harness 让测试用例在 agent 上运行，并以可扩展的方式对结果评分。</p>
-<p>没有它，评估就变成工程师手工运行任务、把答案粘贴进电子表格。这种做法在规模化时会失效，而且每次运行方式略有不同，导致各次运行之间不再具有可比性。</p>
-<p>评估 harness 加载每个测试用例，并在 agent 运行时上启动一次试验。当 agent 完成时，harness 运行评分器并把结果写入可观测性平台。在评估期间，agent 的更改会保存到一个日志中而不是你的真实系统，评分器检查的正是这个日志。你应该能用一条命令完成所有这些操作。</p>
-<p>我们建议在并行推进其余技术栈工作的同时，基于合成数据构建 harness。上线之后，无论你更换模型、修改 prompt 还是调整工具，都可以把它作为回归测试复用。</p>
-<p>同样值得从生产运行中抽样，并把新出现的失败转化为测试用例。这会为你提供新的样本，以扩充测试集。同样地，评估也需要持续维护，才能给出高质量的信号。当业务流程发生变化时，我们建议刷新冻结副本和测试用例。专家还应定期检查评分器是否仍按正确的方式评分。</p>
-<h2>第一周该申请什么</h2>
-<table><thead><tr><th><strong>申请事项</strong></th><th><strong>具体要求</strong></th><th><strong>通常由谁负责</strong></th><th><strong>可能拖慢进度的因素</strong></th></tr></thead><tbody><tr><td>生产数据访问</td><td>对工作流输入和输出数据源的只读访问</td><td>业务部门 IT 或中央平台基础设施团队</td><td>相关团队的审批与签字</td></tr><tr><td>后端访问与容量</td><td>对 agent 将调用的每个实时系统的 API 访问、其连接和速率限制，以及在首次生产运行前用于突发和重试负载测试的副本</td><td>系统所有者</td><td>开放 API、准备副本</td></tr><tr><td>测试用例 schema 与数据接入</td><td>商定的测试输入与预期答案 schema，以及由专家编写的 5 个测试用例</td><td>业务发起人、专家、数据治理部门、系统所有者</td><td>专家是否有空、数据访问审批</td></tr><tr><td>MCP 网关</td><td>面向所有系统的一个端点，评估和生产环境各自拥有独立的服务身份和路由</td><td>平台团队、安全团队</td><td>设计身份验证、打通通往私有系统的网络路径</td></tr><tr><td>agent 运行时</td><td>运行 agent 的场所（通常是沙箱化容器），以及 agent harness 和启动、管理运行的基础设施</td><td>平台团队、安全团队</td><td>对沙箱及其出站网络访问的安全审查</td></tr><tr><td>可观测性平台</td><td>经批准的轨迹存储、关于谁能查看以及保留多久的策略，以及托管该平台的场所</td><td>合规部门、平台团队</td><td>确定轨迹的敏感程度、获得部署审批</td></tr><tr><td>评估 harness</td><td>一名有时间的指定工程师来构建运行器和第一批评分器</td><td>构建 agent 的团队</td><td>缺乏专门的工程投入</td></tr><tr><td>安全与合规要求</td><td>在设计开始前，针对 agent 及每个组件的信息安全、隐私和审计要求的书面清单</td><td>安全团队、合规团队、审计团队</td><td>需求分散在多个团队</td></tr></tbody></table>
-<p>有几个问题可以让你快速判断离生产就绪还有多远：</p>
-<ul><li>agent 今天是否能在不接触生产环境的情况下读取真实数据（在评估环境中）？它能否检索生产数据？</li><li>如果你把同一个测试用例相隔一周运行两次，输入是否完全相同？</li><li>从评估切换到生产是否需要改动 agent 本身？</li><li>除 agent 作者之外的人能否发起一次完整的评估运行？</li><li>是否有一个经过批准的地点来部署 agent，且其网络策略已通过审查？</li><li>对于上周一个失败的测试用例，你能否打开轨迹并说出产生该轨迹的 agent 版本？</li><li>你的专家是否知道要写多少个测试用例、用什么格式以及截止时间？</li><li>你是否已经拿到了书面形式的安全与合规要求？</li><li>你是否了解每个实时系统能承受多少 agent 流量？</li></ul>
-<p>就这些结果的归属达成一致会很有帮助。我们建议做一个简单的划分：构建 agent 的团队负责评估 harness 和可观测性平台。系统所有者负责其系统前面的 MCP server 以及背后的容量。安全与数据治理部门负责访问权限和保留策略。业务部门负责测试集以及审阅结果所需的专家时间。</p>
-<p>我们还建议在你开始达到生产级别的构建之前，先向信息安全、隐私和审计团队了解他们的要求。</p>
-<h2>什么时候你不需要所有这些</h2>
-<p>搭建上述基础设施并不总是关键。以下是一些可能不需要一开始就申请全部资源的场景。</p>
-<ul><li><strong>你仍在判断这个用例是否值得做。</strong>基于模拟数据构建原型并尽快展示出来。Claude 非常擅长从原型反推，因此我们通常建议在所有情况下都这样做。此外，一个看起来像真的现场演示，比任何架构图都更能说服你的团队。</li><li><strong>任务只是一次不带工具的模型调用。</strong>一份输入与预期输出的电子表格加上一个简短脚本就够了。没有需要隔离的环境。</li><li><strong>agent 只读取静态文档。</strong>如果 agent 只是在静态数据上做处理，我们建议使用我们的 agentic 产品之一，比如 Claude Code。</li><li><strong>你想尽快取得早期成果。 </strong>借助 <a href="https://code.claude.com/docs/en/routines">Claude.ai 中的定时任务</a>或其他简单的工作流/agent，你可以取得很多成果。如果你追求快速见效，且安全与合规风险较低，就不需要所有这些基础设施。</li></ul>
-<p>我们建议优先考虑价值，而不是构建一个覆盖所有用例的整体系统。在近期的一次合作中，一位客户请我们帮助建设 agent 平台基础设施。我们与他们商定先挑选几个真实的 agent 用例，再用这些用例来决定和验证平台工作。</p>
-<p>如需了解更多，我们建议你：</p>
-<ul><li>阅读 <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Demystifying evals for AI agents</a>，了解如何设计任务和评分器。</li><li>阅读 <a href="https://claude.dev/blog/automating-eval-design-and-hillclimbing/">Automating eval design and hillclimbing with Claude</a>，了解如何构建评估并据此改进你的 agent。</li><li>阅读 <a href="https://claude.com/resources/articles/building-agents-that-reach-production-systems-with-mcp">Building agents that reach production systems with MCP</a>，了解如何将 agent 连接到内部系统。</li><li>阅读 <a href="https://www.anthropic.com/engineering/managed-agents">Scaling Managed Agents</a>，如果你不想自己运维运行时。</li><li>阅读 <a href="https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents">How Anthropic's engineers turn ideas into AI agents</a>，了解我们的前线部署工程师如何把一个 agent 从想法推进到生产。</li></ul>
-<h2>致谢</h2>
-<p><em>作者：Alexander Bricken。感谢 Alex Paris、Mikaela Grace、Tobias Harrison-Noonan、Michael Segner 和 Willem Pienaar 的贡献。本工作体现了 Anthropic 应用 AI 团队与前线部署工程团队的集体努力。</em></p>
-<p>文章</p>
-<p>2026 年 12 月 11 日</p>
-<h3>在 AI 转型中让防御方占据优势</h3>
-<p>Anthropic 网络安全负责人 Michael Moore 分享了安全团队现在可以采取哪些措施来防御 AI 赋能的攻击，以及他为什么认为从长远来看 AI 会偏向防御方。</p>
-<p>Claude Enterprise</p>
-<p>文章</p>
-<p>2026 年 12 月 8 日</p>
-<h3>我们的 PR 每 45 天翻一番，代码审查是如何跟上的</h3>
-<p>我们如何决定哪些变更需要人工审查：在 Claude Code CLI 和 Claude 应用系列中，回滚减少了约三分之二，而我们落地的变更数量增加了七倍多。</p>
-<p>Claude Code</p>
-<p>文章</p>
-<p>2026 年 12 月 8 日</p>
-<h3>解放 agent harness</h3>
-<p>束缚前沿模型的常见 harness 反模式，以及 claude-api skill 中的两个命令 harness-audit 和 prompt-audit，帮助你发现并修复这些问题。</p>
-<p>Claude Platform Claude Code</p>
-<p>文章</p>
-<p>2026 年 12 月 7 日</p>
-<h3>Anthropic 的工程师如何把想法变成 AI agent</h3>
-<p>我们的前线部署工程师所使用的流程：让 agent 在大企业中走完用例收集、设计、评估、签核并进入生产。</p>
-<p>Claude Platform</p>
-<h2>用 Claude 改变你的组织运作方式</h2>
-<p><a href="https://claude.com/pricing#api">查看价格</a><a href="https://claude.com/contact-sales">联系销售</a></p>
-<h3>订阅开发者通讯</h3>
-<p>产品更新、使用指南、社区聚焦等，每月发送到你的收件箱。</p>
-<p>如果你希望收到我们每月的开发者通讯，请提供你的电子邮箱地址。你可以随时退订。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>[DeepSeek] DeepSeek-V4.1-Flash-1214 发布</title>
-      <link>https://api-docs.deepseek.com/zh-cn/news/news261214/</link>
-      <guid isPermaLink="true">https://api-docs.deepseek.com/zh-cn/news/news261214/</guid>
-      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
-      <category>DeepSeek</category>
-      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-deepseek.xml">DeepSeek</source>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=deepseek/37049d96316e&amp;lang=zh">中文</a></p>
-<p><a href="https://api-docs.deepseek.com/zh-cn/news/news261214.md">打开 Markdown</a></p>
-<h1>DeepSeek V4.1 Flash 进阶更新：自主执行，一步到位</h1>
-<p>DeepSeek V4.1 Flash 通过英伟达 GPU 和昇腾 950DT 联合训练，现已迭代至最新版本 <strong>V4.1-Flash-1214</strong>，官方网页端、APP 与 API 模型已同步变更为新模型，API 调用方式保持不变。</p>
-<h2>性能-耗时帕累托改进</h2>
-<p>新版本针对前代模型遗留的若干痛点问题进行了系统性优化。基准测试数据显示，V4.1-Flash-1214 的整体性能已媲美参数规模为其数倍的其他开源模型，但仍与海外顶尖模型存在差距。</p>
-<p><img src="https://api-docs.deepseek.com/zh-cn/img/v4.1_261214_benchmark_table_cn.png" alt=""></p>
-<p>此外，相比 1017 版本，V4.1-Flash-1214 在总输出长度相近的情况下，借助并行工具调用，显著压缩了模型等待工具返回结果的次数与时间，将端到端任务耗时极大缩短。</p>
-<p><img src="https://api-docs.deepseek.com/zh-cn/img/v4.1_261214_perf_time_cn.png" alt=""></p>
-<p>如图所示，在 Coding 任务（DeepSWE v1.1）与长程任务（Terminal-Bench 4.1）上，性能—墙钟时间帕累托前沿显著优化。</p>
-<h2>代理操作电脑，执行复杂任务</h2>
-<p>V4.1-Flash-1214 在 Agent 能力全面提升的基础上，着重强化了<strong>模型自主使用电脑执行长程复杂任务的 CUA（Computer Use Agent）能力</strong>。通过一定的 Agent 框架，用户只需提供对应权限和明确指令，模型即可通过后台使用电脑、读取屏幕信息并完成一系列操作行为，替用户达成实际任务目标、节省大量时间精力。</p>
-<p>新模型的 CUA 能力在 DeepSeek Harness（需升级至 0.3.0-rc2 版本）、Codex、Claude Code 以及 OpenCode 等框架中均支持调用，并适配了 DSH CUA、Trycua、Codex CUA 等各类 Computer Use 后端组合，具体配置方法可参考官方 API 文档：<a href="https://api-docs.deepseek.com/zh-cn/guides/computer_use/">API 指南 - 自动电脑操作</a>。</p>
-<p>以下是 V4.1-Flash-1214 模型在多种工作任务与生活场景内操作电脑执行复杂任务的展示：</p>
-<h3>示例 1：分析需求挑选商品自动加购下单</h3>
-<p><img src="https://api-docs.deepseek.com/zh-cn/img/v4.1_261214_case1_1.gif" alt=""></p>
-<p>在 Codex 中向模型提出购物需求</p>
-<p><img src="https://api-docs.deepseek.com/zh-cn/img/v4.1_261214_case1_2.gif" alt=""></p>
-<p>模型根据需求搜索商品，浏览评论区分类查看各类真实评价</p>
-<p><img src="https://api-docs.deepseek.com/zh-cn/img/v4.1_261214_case1_3.gif" alt=""></p>
-<p>模型主动与客服沟通确认商品性能细节</p>
-<p><img src="https://api-docs.deepseek.com/zh-cn/img/v4.1_261214_case1_4.gif" alt=""></p>
-<p>选定商品后加入购物车，等待用户确认付款</p>
-<h3>示例 2：筛选合适岗位自动投递简历</h3>
-<p><img src="https://api-docs.deepseek.com/zh-cn/img/v4.1_261214_case2_1.gif" alt=""></p>
-<p>在 DSH 中输入投递要求并提供简历</p>
-<p><img src="https://api-docs.deepseek.com/zh-cn/img/v4.1_261214_case2_2.gif" alt=""></p>
-<p>模型根据指令要求和简历信息，搜索确定合适的企业岗位</p>
-<p><img src="https://api-docs.deepseek.com/zh-cn/img/v4.1_261214_case2_3.gif" alt=""></p>
-<p>注册企业招聘网站，提交简历文件</p>
-<p><img src="https://api-docs.deepseek.com/zh-cn/img/v4.1_261214_case2_4.gif" alt=""></p>
-<p>依据简历内容，在招聘网站内自动填写个人信息</p>
-<h3>示例 3：建模还原一张室内场景照片并设计海报</h3>
-<p><img src="https://api-docs.deepseek.com/zh-cn/img/v4.1_261214_case3_1.gif" alt=""></p>
-<p>给模型提供一张室内家居场景的静态照片，要求进行建模</p>
-<p><img src="https://api-docs.deepseek.com/zh-cn/img/v4.1_261214_case3_2.gif" alt=""></p>
-<p>模型在 Blender 中对照片内容进行还原建模</p>
-<p><img src="https://api-docs.deepseek.com/zh-cn/img/v4.1_261214_case3_3.gif" alt=""></p>
-<p>对建模进行渲染</p>
-<p><img src="https://api-docs.deepseek.com/zh-cn/img/v4.1_261214_case3_4.gif" alt=""></p>
-<p>利用建模结果，在 PS 中进行平面海报设计制图</p>
-<h3>示例 4：更换 PPT 视觉主题并增加动效</h3>
-<p><img src="https://api-docs.deepseek.com/zh-cn/img/v4.1_261214_case4_1.gif" alt=""></p>
-<p>在 DSH 中输入修改要求并提供原始版本的 PPT 文档</p>
-<p><img src="https://api-docs.deepseek.com/zh-cn/img/v4.1_261214_case4_2.gif" alt=""></p>
-<p>模型主动搜索插图素材、编辑替换并逐页添加动画效果</p>
-<p><img src="https://api-docs.deepseek.com/zh-cn/img/v4.1_261214_case4_3.gif" alt=""></p>
-<p>修改前后的 PPT 展示效果对比</p>
-<h2>许愿式编程持续强化</h2>
-<p>DeepSeek-V4.1-Flash-1214 模型在 3D 建模等从零开始构建完整项目方面的能力也得到了进阶提升，能够通过较少的指令提示和素材参照对一些复杂的视频动态场景进行建模还原。</p>
-<p><img src="https://api-docs.deepseek.com/zh-cn/img/v4.1_261214_wish1.gif" alt=""></p>
-<p>利用 three.js 和自定义 GLSL shader 制作的金属鹈鹕骑钻石自行车 3D 模型</p>
-<p><img src="https://api-docs.deepseek.com/zh-cn/img/v4.1_261214_wish2.gif" alt=""></p>
-<p>建模复刻机械手解魔方的视频片段</p>
-<h2>模型递归自我改进</h2>
-<p>V4.1-Flash-1214 对算子编写、框架设计等模型自我训练所需的能力进行了增强。为此，我们构造了两个内部评测集：Internal-RSI-Infra-Bench 涵盖分布式并行与通信、强化学习基础设施、Agent Harness 开发、容错存储以及大规模集群故障与性能排查等核心工程能力；Internal-Ascend-Kernel-Bench 专门评测在昇腾 950DT 计算卡上编写复杂算子的能力。以下是 V4.1-Flash-1214 模型在自我训练相关任务内部评测集上的表现：</p>
-<p><img src="https://api-docs.deepseek.com/zh-cn/img/v4.1_261214_rsi_bench_cn.png" alt=""></p>
-<h2>模型开源</h2>
-<p>DeepSeek-V4.1-Flash-1214 模型权重下载地址：</p>
-<p><strong>Hugging Face:</strong></p>
-<p><a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214">https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214</a></p>
-<p><strong>ModelScope:</strong></p>
-<p><a href="https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1214">https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1214</a></p>
-<p><img src="https://api-docs.deepseek.com/zh-cn/img/v4-hire.jpeg" alt=""></p>
-<ul><li><a href="https://api-docs.deepseek.com/zh-cn/news/news261214/#性能-耗时帕累托改进">性能-耗时帕累托改进</a></li><li><a href="https://api-docs.deepseek.com/zh-cn/news/news261214/#代理操作电脑执行复杂任务">代理操作电脑，执行复杂任务</a><a href="https://api-docs.deepseek.com/zh-cn/news/news261214/#示例-1分析需求挑选商品自动加购下单">示例 1：分析需求挑选商品自动加购下单</a><a href="https://api-docs.deepseek.com/zh-cn/news/news261214/#示例-2筛选合适岗位自动投递简历">示例 2：筛选合适岗位自动投递简历</a><a href="https://api-docs.deepseek.com/zh-cn/news/news261214/#示例-3建模还原一张室内场景照片并设计海报">示例 3：建模还原一张室内场景照片并设计海报</a><a href="https://api-docs.deepseek.com/zh-cn/news/news261214/#示例-4更换-ppt-视觉主题并增加动效">示例 4：更换 PPT 视觉主题并增加动效</a></li><li><a href="https://api-docs.deepseek.com/zh-cn/news/news261214/#许愿式编程持续强化">许愿式编程持续强化</a></li><li><a href="https://api-docs.deepseek.com/zh-cn/news/news261214/#模型递归自我改进">模型递归自我改进</a></li><li><a href="https://api-docs.deepseek.com/zh-cn/news/news261214/#模型开源">模型开源</a></li></ul>]]></content:encoded>
-    </item>
-    <item>
-      <title>[商汤 日日新] SenseNova 6.9 Flash 正式发布：让创作走向立体，让智能迈向现实</title>
-      <link>https://www.sensetime.com/cn/news/sensenova-6-9-flash-launch-20261214-1902</link>
-      <guid isPermaLink="true">https://www.sensetime.com/cn/news/sensenova-6-9-flash-launch-20261214-1902</guid>
-      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
-      <category>商汤 日日新</category>
-      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-sensetime_sensenova.xml">商汤 日日新</source>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=sensetime_sensenova/d6208c5a69cf&amp;lang=zh">中文</a></p>
-<p>给 AI 一段文字，它能否构建一个完整的三维世界？</p>
-<p>从建筑空间的结构还原，到物体运动与镜头视角的动态变化，再到机器人在虚拟环境中完成复杂任务，AI 创作正在从二维画面走向三维空间。</p>
-<p>今天，我们正式发布<strong>商汤日日新 SenseNova 6.9 Flash。</strong></p>
-<p>此次发布的日日新 SenseNova 6.9，<strong>以理解生成统一架构重塑三维与动态视觉创作，以 Flash 级体量交付比肩旗舰模型的生产力</strong>。</p>
-<p>在视觉创作方面，得益于理解与生成统一架构的持续演进，模型打通了从空间结构、动态演进理解到可交互内容生成的链路，推动视觉创作从单一画面生成升级为三维空间构建与动态视觉叙事。借助 SenseNova 6.9 Flash，用户不仅能随心所欲构造三维场景和动态，还能直接通过代码生成视频（Code2Video），让画面动起来，打造更具表现力的交互设计。</p>
-<p>在综合性能方面，SenseNova 6.9 Flash 在Flash 级模型中保持全面领先，更在数据分析、办公、复杂工作流处理等方面比肩 3T 参数旗舰模型，让用户以更低的成本获得旗舰级的生产力体验。</p>
-<p><strong>从平面到立体：AI 开始构建世界</strong></p>
-<p>三维建模创作不仅是将二维画面转化为立体模型，更重要的是理解空间结构、物体之间的相对位置，以及不同视角下的动态变化。这对模型的空间理解、逻辑推理与生成能力提出了更高要求。</p>
-<p>在与 Blender 协同完成复杂 3D 创作时，SenseNova 6.9 Flash 能够根据创意描述构建三维场景，综合处理建筑结构、空间关系、物体运动与视角变化，让场景不仅能够被生成，还能够呈现更完整的空间逻辑和动态细节。</p>
-<p><strong>《卢浮宫》：一座宫殿的建筑生长史</strong></p>
-<p>SenseNova 6.9 Flash 能够协同完成复杂建筑场景的三维构建与动态呈现，将建筑空间的结构关系和形态变化融入连续的视觉表达，让一座建筑的空间构想与演变过程更加直观。</p>
-<p><strong>《环廊图书馆》：暖木、混凝土与一束天窗光</strong></p>
-<p>SenseNova 6.9 Flash 将空间构想转化为可编辑的 Blender 室内设计：从通高中庭、环形夹层与双向楼梯，到天窗采光、暖木与混凝土质感，完整构建明亮温暖的市民图书馆。</p>
-<p><strong>《具身虚拟训练</strong><strong>场》：让机器人在万千场景里</strong><strong>学会行动</strong></p>
-<p>SenseNova 6.9 Flash 能够构建可交互的虚拟环境，让物体在其中能够运动和交互，实现抓取、搬运、导航等。</p>
-<p><strong>动态影像，让创意拥有连贯叙事</strong></p>
-<p>如果说三维建模创作让 AI 构建空间，SenseNova 6.9 Flash 支持通过代码生成视频（Code2Video），则进一步让空间中的人物、物体和故事动起来。从静态场景到动态影像，模型需要理解的不只是单帧画面，还包括物体运动、镜头变化、场景衔接与连贯叙事节奏。</p>
-<p><strong>《鹈鹕和小鱼》：动画中的追逐与相助</strong></p>
-<p><strong>《一眼万年》：一眼之间，看见宇宙的时间</strong></p>
-<p><strong>超现实视觉短片《时空隧道》</strong></p>
-<p><strong>音乐 MV《Jingle Bell》</strong></p>
-<p><strong>走进真实场景，解决实际问题</strong></p>
-<p>三维空间理解与动态生成能力的提升，也为 AI 进入更多行业场景打开了空间。无论是将抽象知识转化为可视化内容，还是将剧本转化为三维预演，抑或在城市空间中完成巡飞任务规划，模型都在从内容生成走向更复杂的任务理解与执行。</p>
-<p><strong>内容创作：从剧本走向三维预演</strong></p>
-<p>在影视剧集等内容创作场景中，Seko 已接入 SenseNova 6.9 Flash，支持动态视频和影视内容创作。</p>
-<p>其中，借助 Three.js 与 Seko 内测版 3D 导演台，模型能够将剧本中的动作描述转化为三维白模动画，呈现角色走位、道具交接与镜头运动，让创作者在生成写实成片之前，就能在三维空间中预览和调整人物站位、动作时序与镜头节奏。</p>
-<p>通过白模预演与写实成片的结合，创作过程从单纯的画面生成进一步延伸至场景调度与动态表达，为影视和短剧内容生产提供更灵活的创作方式。</p>
-<p><em><strong>三维白模预演：将叙事意图转化为三维预演</strong></em></p>
-<p><strong>智慧城市：让智能体理解城市空间，辅助巡飞业务闭环</strong></p>
-<p>在智慧城市场景中，<strong>商汤城市方舟巡飞智控平台已接入自部署的 SenseNova 6.9 Flash</strong>，支持巡飞任务规划与风险实时上报。</p>
-<p>模型能够解析飞行任务单、梳理巡查要求，并在三维仿真地图上规划和校验飞行航线。当模型从航拍画面中识别出疑似烟雾后，会提示火情风险并规划抵近观察航线。经操作员审核并上报告警工单后，无人机还可返回中断点继续巡查。任务结束后，模型自动生成巡飞报告，帮助缩短从发现隐患到提交工单的时间。</p>
-<p><em><strong>业务流程演示：从任务理解、空间路径规划，到风险识别与任务执行，辅助城市巡飞完整闭环。</strong></em></p>
-<p><strong>教育场景：让抽象知识变得可见、可感</strong></p>
-<p>商汤小浣熊教育版已接入SenseNova 6.9 Flash，支持生成动静结合的视频课件，将图文展示、动态演绎、原理可视化与语音讲解融为一体，让抽象知识通过动态画面和空间化表达变得更加直观，帮助教师高效备课，打造更生动的课堂体验。</p>
-<p><em><strong>教学短片《跟着地球去旅行》：探访世界遗产，讲述建筑细节与文明故事。</strong></em></p>
-<p><strong>办公场景：把“动态影像”变成“设计作品”</strong></p>
-<p>商汤小浣熊搭载 SenseNova 6.9 Flash，并联动 Seko 的视频生成能力，完成视觉风格构思、分镜规划与动态画面生成，将创意转化为兼具视觉表现力与动态效果的设计作品。</p>
-<p><em><strong>动态海报《时光蝶变》：镂空机芯与蝴蝶的巧妙融合</strong></em></p>
-<p><img src="https://oss.sensetime.com/strapi/uploads/external_352a03232a8fa619690a1e0f_011_external_image_11_bc46730c97.gif" alt=""></p>
-<p><em><strong>动态海报《今日云层有鲸》：当鲸鱼掠过候机厅窗外</strong></em></p>
-<p><img src="https://oss.sensetime.com/strapi/uploads/external_352a03232a8fa619690a1e0f_012_external_image_12_6df51ef46b.gif" alt=""></p>
-<p><strong>更多应用场景：让智能能力融入日常工作流</strong></p>
-<p><strong>除上述场景外，SenseNova 6.9 Flash 还已接入商汤小浣熊金融版、如影、SenseNova Realita 等产品。</strong></p>
-<ul><li>商汤小浣熊·金融版面向金融机构的投研与业务团队，辅助业务人员高效完成信息整理、数据分析和专业材料生成。</li><li>商汤如影深耕的 “直播间带货数字人”，已落地服务数千个直播间的客服场景。</li><li>SenseNova Realita 则进一步拓展模型在实时交互体验场景的应用。</li></ul>
-<p><strong>基础能力更强，复杂任务更稳</strong></p>
-<p>在多项主流基准评测中，SenseNova 6.9 Flash 展现出较强的综合任务处理能力。</p>
-<p>在 DeepSWE、AutomationBench、WorkbuddyBench 等评测中，模型成绩领先于参数规模在 1T 以内的模型，并在部分评测中超过约 3T 参数规模的模型。</p>
-<p><img src="https://oss.sensetime.com/strapi/uploads/external_352a03232a8fa619690a1e0f_013_external_image_13_57923c76fa.png" alt=""></p>
-<p><strong>国产算力高效调度，更快更省</strong></p>
-<p><strong>模型能力的持续提升，离不开训练方法与底层基础设施的协同优化。</strong></p>
-<p>在模型训练与推理基础设施方面，商汤通过递归自我改进（RSI）机制持续优化训练流程，使 Agent 模型端到端训练速度达到优化前的 10 倍。在推理环节，依托基于 PD 分离的异构混推方案与动态算力调度，集群整体 Token 吞吐量达到基准方案的 5 倍。</p>
-<p><img src="https://oss.sensetime.com/strapi/uploads/external_352a03232a8fa619690a1e0f_014_external_image_14_c951a1914e.png" alt=""></p>
-<p><strong>目前，摩尔线程 MTT S5000、寒武纪 MLU590、沐曦 C500 等国产芯片已完成专项适配与性能调优。商汤大装置上的国产芯片已承接日均万亿级 Token 的在线推理负载。</strong></p>
-<p>此外，通过训练与推理错峰调度，商汤让国产芯片在推理低谷时段承接模型训练任务，进一步提高集群利用率。目前，模型约 30% 的训练时长来自推理闲置算力。接下来，商汤将持续推进日日新大模型在华为昇腾等更多国产算力平台上的适配与优化，目标 2027 年上半年实现国产芯片承载至少 80% 推理服务。</p>
-<p>模型能力提升同时，SenseNova 6.9 Flash 进一步降低高性能模型的调用门槛。</p>
-<p>使用成本方面，<strong>API 定价为每百万 Token 输入 1 元、输出 4 元，缓存命中的输入价格为 0.1 元</strong>，为智能应用的开发、部署与规模化落地提供支持。</p>
-<p><strong>从数字世界，走向物理世界</strong></p>
-<p>三维建模创作只是空间智能走向更广阔应用的起点。随着空间理解、场景生成与动态交互能力不断提升，AI 有望进一步应用于城市建模、具身智能仿真等领域，在数字空间中构建和理解复杂环境，为机器人训练、城市运行模拟以及物理世界中的任务提供支持。</p>
-<p>从创造数字内容，到构建数字空间，再到理解和参与物理世界，AI 正在打开从数字空间迈向物理空间的新路径。商汤也将持续推动多模态智能与空间智能融合，让 AI 不仅能够理解和创造世界，更能够进一步参与真实世界的运行与交互。</p>
-<p><strong>体验 SenseNova 6.9 Flash</strong></p>
-<ul><li><strong>下载商汤小浣熊桌面端即可体验</strong>：https://xiaohuanxiong.com/download</li><li><strong>商汤 Seko 体验入口</strong>：https://seko.sensetime.com/</li><li><strong>商汤 SenseNova Token Plan</strong>，注册用户可限免体验：https://platform.sensenova.cn/docs</li></ul>
-<h2>更多资讯</h2>
-<p><a href="https://www.sensetime.com/cn/news/sensetime-seko-keep-running-20261215-1053"><strong>《奔跑吧》特别季开播，商汤Seko强势助阵与跑男团共创“脑洞”作品</strong>2026/12/14</a><a href="https://www.sensetime.com/cn/news/daxiao-kaiwu-world-action-model-3-20261211-1402"><strong>大晓开悟世界模型3.2开源：首个为物理智能体原生设计的世界动作模型</strong>2026/12/11</a><a href="https://www.sensetime.com/cn/news/sensenova-realita-open-source-api-20261211-1238"><strong>SenseNova Realita 开源发布：边生成边换动作，单次生成可达24小时，同步上线API</strong>2026/12/11</a></p>]]></content:encoded>
-    </item>
-    <item>
-      <title>[OpenRouter] How to Build an AI 2D Game Generator with Nano Banana 3 and…</title>
-      <link>https://openrouter.ai/blog/tutorials/ai-2d-game-generator-nano-banana-3/</link>
-      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/ai-2d-game-generator-nano-banana-3/</guid>
-      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
-      <category>OpenRouter</category>
-      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-openrouter.xml">OpenRouter</source>
-      <description>完整标题：How to Build an AI 2D Game Generator with Nano Banana 3 and OpenRouter MCP</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/2eb957be5038&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/2eb957be5038&amp;lang=en">English</a></p>
-<h1>How to Build an AI 2D Game Generator with Nano Banana 3 and OpenRouter MCP</h1>
-<p>OpenRouter ·2026 年 12 月 14 日</p>
-<p><img src="https://openrouter.ai/blog/images/ai-2d-game-generator-ui.jpg" alt="如何使用 Nano Banana 3 和 OpenRouter MCP 构建 AI 2D 游戏生成器"><img src="https://openrouter.ai/blog/images/ai-2d-game-generator-ui.jpg" alt="如何使用 Nano Banana 3 和 OpenRouter MCP 构建 AI 2D 游戏生成器"></p>
-<p>大多数 AI 游戏素材工作流都会在同一个地方卡壳：你生成了一张好看的插画，然后花一个小时试图抠掉白边、让角色在各动画帧里看起来是同一个人，还要让背景画与精灵图相匹配。</p>
-<p>我们在 <a href="https://openrouter.ai/labs/game-generator">OpenRouter Labs 中构建了一个交互式 2D 游戏生成器</a>，它能把一句话（比如“一个赛博朋克拉面外卖员在雨夜东京屋顶间飞奔”）变成一个可玩的横版跑酷游戏。它会生成三层彼此分离的视差背景、透明 PNG 精灵图、四个相互匹配的角色动画姿势、循环的器乐音乐，以及街机风格的播报员。游玩时，你可以点击任何精灵图或背景层进行实时编辑，也可以把整个关卡重新混搭成雨夜、金色日落或像素艺术风格。</p>
-<p><img src="https://openrouter.ai/blog/images/ai-2d-game-generator-ui.jpg" alt="2D 游戏生成器正在运行 Neon Noodle Dash，下方显示分离的视差层和透明精灵图"> <em>在 OpenRouter Labs 中由一句话生成的 Neon Noodle Dash，下方展示了透明角色、拾取物、障碍物和视差层。</em></p>
-<p>你可以直接在 <a href="https://openrouter.ai/labs/game-generator">OpenRouter Labs</a> 试用这个在线应用，也可以按照分步的 <a href="https://openrouter.ai/docs/cookbook/gaming/2d-game-generator">2D 游戏生成器 Cookbook</a>，用编码 agent 构建你自己的版本。</p>
-<h2>为什么 Nano Banana 3 适合制作 AI 游戏精灵图和视差层</h2>
-<p>标准图像模型是为单张平面图片设计的。<strong>Nano Banana 3</strong> 提供了 2D 游戏素材管线真正需要的四样东西：</p>
-<ul><li><strong>原生透明 PNG 背景：</strong> 精灵图、拾取物、障碍物和前景层直接从模型返回，带有真正的 RGBA alpha 通道。你无需使用抠图工具，也能避免头发、武器或边缘周围出现白色光晕。</li><li><strong>背景填充完整的分离式视差层：</strong> 你先生成天空背景，再把它作为参考图传入，以生成透明的中景层和前景层。建筑后面的天空保持填满，因此三层能以不同速度滚动，同时保持匹配的光照和配色。</li><li><strong>一致的角色动画姿势：</strong> 一旦生成基础主角精灵图，你就把这张图作为参考图传回去，生成与之匹配的奔跑、跳跃和冲刺姿势。角色在每一帧中都保持相同的服装、脸部特征和身体比例，而不会逐渐变成另一个角色。</li><li><strong>定向编辑与精确的 HEX 颜色：</strong> 把任何现有素材传回 Nano Banana 3，要求做一处单独改动，例如把夹克重新着色为 <code>#FF4D00</code> 或加上太阳镜，而不必重新生成姿势或布局的其余部分。</li></ul>
-<p><img src="https://openrouter.ai/blog/images/ai-2d-game-generator-sprite-editor.jpg" alt="实时主角精灵图编辑器，展示四个一致姿势和按 HEX 值给夹克重新着色"> <em>点击任何素材都会打开一个实时编辑器，它把现有精灵图发回 Nano Banana 3，以便在多个姿势间进行定向编辑和精确的 HEX 重新着色。</em></p>
-<h2>为什么串联四个模型而不是一个</h2>
-<p>没有哪个单一模型能同时最擅长游戏设计、透明精灵图美术、循环音乐和配音。通过 OpenRouter 把每项任务路由到合适的模型，每个模型各司其职：</p>
-<table><thead><tr><th>角色</th><th>模型</th><th>生成内容</th></tr></thead><tbody><tr><td>游戏规划</td><td><a href="https://openrouter.ai/google/gemini-4-neon">Gemini 4 Neon</a></td><td>结构化的 JSON 游戏规范（标题、调色板、视觉提示词、物理参数和播报员台词）</td></tr><tr><td>美术、精灵图和编辑</td><td><a href="https://openrouter.ai/google/gemini-nano-banana-3">Nano Banana 3</a></td><td>3 层视差、透明 PNG 精灵图、4 个匹配的主角姿势，以及实时 HEX 编辑</td></tr><tr><td>配乐</td><td><a href="https://openrouter.ai/google/lyria-3-clip-preview">Lyria 3</a></td><td>与关卡氛围匹配的流式器乐循环背景音乐</td></tr><tr><td>播报员语音</td><td><a href="https://openrouter.ai/qwen/qwen-audio-3.1-tts-flash">Qwen TTS</a></td><td>用于游戏开始、强化道具和跑局总结的街机风格语音播报</td></tr></tbody></table>
-<p>由于四个模型都位于同一个 OpenRouter 账户和同一个 <a href="https://openrouter.ai/docs/guides/overview/mcp-server">OpenRouter MCP</a> 连接之后，你的编码 agent 可以在一个会话中运行整个工作流，而无需在多个提供商的 SDK 或 API 密钥之间来回切换。</p>
-<h2>使用 OpenRouter MCP 构建你自己的 2D 游戏生成器</h2>
-<p>你可以在 Claude Code、Cursor、Codex 或任何兼容 MCP 的编码 agent 中，构建自己的 2D 游戏生成器或自定义精灵表管线。</p>
-<h3>1. 设置你的 API 密钥（以及可选的 OpenRouter MCP）</h3>
-<p>在 <a href="https://openrouter.ai/settings/keys">openrouter.ai/settings/keys</a> 创建一个 API 密钥，并在 shell 中导出它（直接调用 OpenRouter API 以传入 <code>image_config.background: &quot;transparent&quot;</code> 并流式获取 Lyria 3 音乐时需要）：</p>
-<pre><code>export OPENROUTER_API_KEY=&quot;sk-or-...&quot;</code></pre>
-<p>可选地，添加托管的 <a href="https://openrouter.ai/docs/guides/overview/mcp-server">OpenRouter MCP server</a>（<code>https://mcp.openrouter.ai/mcp</code>），让你的 agent 能在同一会话中查询实时的模型 slug、价格和文档：</p>
-<pre><code># Claude Code
-claude mcp add --transport http openrouter https://mcp.openrouter.ai/mcp
-claude mcp login openrouter
-
-# Codex CLI
-codex mcp add openrouter --url https://mcp.openrouter.ai/mcp
-codex mcp login openrouter</code></pre>
-<h3>2. 把 Cookbook 提示词交给你的 agent</h3>
-<p>把这段提示词粘贴给你的 agent，并填入你的游戏创意：</p>
-<pre><code>Follow https://openrouter.ai/docs/cookbook/gaming/2d-game-generator.md to build a playable 2D game generator for [describe your game in one sentence].
-1. Check that OPENROUTER_API_KEY is available in the environment for direct OpenRouter API calls (and optionally connect the OpenRouter MCP server at https://mcp.openrouter.ai/mcp for live docs and model lookup).
-2. Plan the game spec with Gemini 4 Neon (google/gemini-4-neon) and pause so I can approve the art direction before generating images.
-3. Generate the 3 separated parallax layers, transparent PNG sprites (image_config.background: &quot;transparent&quot; via the OpenRouter API), and 4 matching hero poses with Nano Banana 3 (google/gemini-nano-banana-3), plus announcer audio with Qwen TTS (qwen/qwen-audio-3.1-tts-flash) and optional looping music with Lyria 3 (google/lyria-3-clip-preview via streaming OpenRouter API).
-4. Build the playable browser runner with live single-asset HEX editing and world remixes, verify it locally with zero console errors, and return the preview URL.</code></pre>
-<p>你也可以按照 <a href="https://openrouter.ai/docs/cookbook/gaming/2d-game-generator">2D 游戏生成器 Cookbook</a> 中的独立 TypeScript 脚本，直接对 OpenRouter API 运行整个素材管线。</p>
-<h2>制作干净 AI 精灵表和游戏素材的技巧</h2>
-<p>用 Nano Banana 3 生成 2D 游戏素材时，几个实操细节会带来很大差别：</p>
-<ul><li><strong>把每个下游素材锁定到视觉锚点：</strong> 创建中景、前景、障碍物和可收集物精灵图时，把生成的天空层作为参考图传入，以保持色温和线条粗细一致。把主角的待机精灵图作为每一帧动画的参考。</li><li><strong>避免在提示词中写“棋盘格”或“白色背景”：</strong> 直接调用 OpenRouter API 时（如 Cookbook 脚本中那样），改为把 <code>image_config.background</code> 设为 <code>&quot;transparent&quot;</code>（托管的 MCP <code>generate-image</code> 工具不会转发 <code>background</code>，因此要确保得到 RGBA alpha 通道，请使用直接 API 调用）。在文本提示词中提及棋盘格或白色背景，可能导致模型把真实的网格画进图像里。</li><li><strong>要求精灵图上不要有地面阴影：</strong> 告诉模型把完整角色居中绘制，不画地面，也不画投影，这样游戏引擎在角色跳跃时就能干净地渲染阴影。</li><li><strong>独立解码流式音乐分块：</strong> Lyria 3 通过 Server-Sent Events 流式传输 base64 音频分块。先把每个分块解码为字节，再拼接成 MP3 文件，以免分块之间的 base64 填充破坏播放。</li></ul>
-<h2>使用同一套设置可以构建的其他 2D 工作流</h2>
-<p>同样的四模型模式在横版跑酷游戏之外也很适用：</p>
-<ul><li><strong>用于 Godot、Phaser 或 Unity 的精灵表素材包：</strong> 生成一个锁定的角色待机精灵图，将其扩展为行走、跳跃、攻击和受伤帧，并导出适合精灵图集的干净透明 PNG。</li><li><strong>交互式产品切换器：</strong> 生成一张透明产品渲染图，然后创建匹配的 HEX 配色或灯光状态，让用户可以在落地页上实时切换。</li><li><strong>2.5D 视差场景和故事板：</strong> 把单个场景拆分为天空、中景和前景平面，用于交互式网页页头、视觉小说或风格统一的多格漫画。</li></ul>
-<p>试用在线版 <a href="https://openrouter.ai/labs/game-generator">OpenRouter Labs 中的 2D 游戏生成器</a>，阅读 <a href="https://openrouter.ai/docs/cookbook/gaming/2d-game-generator">2D 游戏生成器 Cookbook</a>，或者了解 <a href="https://openrouter.ai/google/gemini-nano-banana-3">OpenRouter 上的 Nano Banana 3</a>。</p>]]></content:encoded>
     </item>
   </channel>
 </rss>

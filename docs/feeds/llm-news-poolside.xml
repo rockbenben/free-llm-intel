@@ -3,11 +3,232 @@
   <channel>
     <title>Poolside · 官方动态</title>
     <link>https://github.com/rockbenben/free-llm-intel</link>
-    <description>Poolside 官方博客 / 更新日志归档（最近 50 条，共 19 篇，标题汉化），由 free-llm-intel 定时巡检官方页面生成。</description>
+    <description>Poolside 官方博客 / 更新日志归档（最近 50 条，共 23 篇，标题汉化），由 free-llm-intel 定时巡检官方页面生成。</description>
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-poolside.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Thu, 02 Jul 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 28 Jul 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>推出适用于 macOS 的 Poolside Desktop Assistant</title>
+      <link>https://poolside.ai/blog/introducing-poolside-desktop-assistant</link>
+      <guid isPermaLink="true">https://poolside.ai/blog/introducing-poolside-desktop-assistant</guid>
+      <pubDate>Tue, 28 Jul 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Introducing Poolside Desktop Assistant, for macOS</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=poolside/37498d175a73&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/37498d175a73&amp;lang=en">English</a></p>
+<p>原文标题：推出适用于 macOS 的 Poolside Desktop Assistant</p>
+<p>在 Poolside，我们大部分时间都在构建模型。但一个能力出色的模型本身并不能成为实用的编程 agent。它需要一个为其提供工具并运行 agent 循环的 harness，还需要一个让开发者能够指导、检查和审阅工作的界面。</p>
+<p>过去一年，我们团队每天都在使用自己构建的工具工作：<a href="https://poolside.ai/get-started#pool">  pool</a>，我们的 agent harness 和 CLI，以及围绕它打造的界面，让我们能在日常工作的任何环境中运行 agents。</p>
+<p>今天，我们将这些界面开放给所有人使用。</p>
+<p><a href="https://poolside.ai/downloads/desktop">  Poolside Desktop Assistant</a> 是一款 macOS 应用，可在多个项目和代码仓库中运行多个编程 agents。Poolside Assistant 扩展则将同样的体验带入 <a href="https://marketplace.visualstudio.com/items?itemName=poolside-ai.acp-assistant">  VS Code</a> 和 <a href="https://marketplace.visualstudio.com/items?itemName=poolside-ai.vs-acp-assistant">  Visual Studio</a>。</p>
+<p><img src="https://cdn.sanity.io/images/n259s8jk/production/aff738d5c7d2c3f5a53730abf40d9c8914b2ac62-1704x740.png" alt=""></p>
+<p>开箱即用，Poolside Assistant 将 pool 与 Laguna S 2.1 配合使用，让你能以最直接的方式使用我们的模型。</p>
+<p>但 Assistant 并不局限于 Poolside 技术栈。它基于 <a href="https://agentclientprotocol.com/">  Agent Client Protocol</a>（Agent Client 协议，简称 ACP）构建，因此兼容的 agents 可以与 pool 并行运行。你可以使用现有的 Claude Code、Codex 或 Gemini 订阅，让 pool 连接到兼容 OpenAI 的推理 endpoint，或者在 Mac 上本地运行开放权重模型。</p>
+<p>我们认为，开发者不应该为了使用优秀的模型或 agent，就不得不采用某一家公司的整套技术栈。我们的目标是打造一个最出色、与供应商无关的编程 agents 工作平台。</p>
+<h2>编程 agents 已经不再适合待在聊天框里</h2>
+<p>模型很快就变得优秀起来。围绕它们构建的工具却远没有那么快地跟上。</p>
+<p>如果你只是提个问题，或寻求某个函数的帮助，单列聊天界面就足够了。但当 agent 真正开始工作时，这种界面很快就显得不够用了：阅读代码仓库、在终端中操作、修改文件、运行测试、修复引入的问题，并持续工作数小时。单列滚动界面从来就不是为这些场景设计的，你能明显感受到这一点。</p>
+<p>如今，工作的真正单位不再是一条消息，而是一个 session：它关联着代码仓库、分支、工具、权限、运行时，以及截至目前发生的一切。认识到这一点之后，界面也必须随之改变。</p>
+<p>而且，通常不止一个 session。你可能有一个 agent 在实现功能，另一个在排查 bug，第三个在审查第一个 agent 的工作。你的职责不再只是给它们下指令，还要提供上下文、跟进进度、检查它们产出的内容、必要时介入，并决定下一步该做什么。</p>
+<p>这一转变塑造了 Poolside Assistant 背后的核心设计理念：界面、agent harness 和模型应该彼此分离，并且可以组合使用。</p>
+<p>Poolside Assistant 使用 ACP 将界面连接到 harness，再通过 harness 连接模型。任何兼容 ACP 的 harness 都可以接入，无需通过 Poolside 转发模型调用，也无需更改其配置。Claude Code 和 Codex 仍会使用各自支持的模型和配置。pool 可以运行 Laguna，也可以连接到任意兼容 OpenAI 的推理 endpoint。</p>
+<p>在同一个工作区中，你可以同时运行多个 agents，甚至使用不同的 harness。每项任务都可以隔离在各自的代码仓库或 worktree 中，并将对话与相关的终端、文件和差异内容并列显示。你也可以在保留上下文的情况下，将一个 session 从一个 agent 交接给另一个。</p>
+<p>这是一个用于编排 agents 的界面，而不是又一个聊天框。</p>
+<h2>一个工作区，运行一切</h2>
+<h3>将工作从一个 agent 交给另一个</h3>
+<p>不同的 agents 各有所长。一个可能擅长规划，另一个则更适合埋头完成漫长的实现工作。每种订阅也都有使用上限，而且你通常会在任务进行到一半时才发现。</p>
+<p>Poolside Assistant 中的对话不会被绑定到最初启动它的 agent 上。你可以连同上下文一起移交对话。让一个 agent 编写计划，再让另一个实现。让 Claude Code 审查 pool 构建的内容。下午 4 点遇到 Fable 的速率限制时，换用另一个 harness 继续工作。</p>
+<p>由于一切都支持 ACP，交接过程可以无缝进行。</p>
+<h3>Poolside Desktop Agent 交接</h3>
+<p>Poolside Assistant 中的对话不会被绑定到最初启动它的 agent 上。你可以连同上下文一起移交对话。让一个 agent 编写计划，再让另一个实现。让 Claude Code 审查 pool 构建的内容。下午 4 点遇到 Fable 的速率限制时，换用另一个 harness 继续工作。</p>
+<h3>同时运行一组 agents，而不是排队等待</h3>
+<p>如果一个界面要求你等一个 agent 完成后才能启动另一个，那就错过了 agents 的许多价值。</p>
+<p>Poolside Assistant 支持并行运行多个 sessions。你可以在同一个窗口中，让 Claude Code 在一个代码仓库里工作，让 Codex 调查另一个代码仓库，同时让 pool 在别处工作。</p>
+<p>并行运行 agents 也会带来一个不那么光鲜的问题：如果让多个 agents 使用同一个工作副本，它们迟早会互相覆盖修改。</p>
+<p>Poolside Assistant 原生支持 Git worktrees。每项任务都可以在独立的工作副本和分支中运行，让 agents 能并行工作，而不会争抢同一批文件。哪些修改值得合并，由你决定。</p>
+<p><img src="https://cdn.sanity.io/images/n259s8jk/production/b5775ebc153cc1d4a1cfce8c6fa486bc86de4793-1250x930.png" alt=""></p>
+<h3>为实际操作而非聊天打造的布局</h3>
+<p>监督 agents 意味着你要在对话、终端、文件树、当前差异和代码仓库状态之间来回切换。Poolside Assistant 将这些都视为同一工作区的组成部分。</p>
+<p>你可以根据自己的工作方式安排标签页、分栏、辅助侧边栏和底部面板。将对话与终端、文件、Git 状态、差异和 GitHub 状态并列显示，然后将喜欢的布局保存为默认布局。</p>
+<p>按下 Cmd+K，即可在对话和视图之间切换，无需触碰鼠标。文件链接可以在 Poolside Assistant 内部打开，也可以在你偏好的编辑器中打开。</p>
+<h3>Poolside Desktop 分栏与标签页</h3>
+<p>你可以根据自己的工作方式安排标签页、分栏、辅助侧边栏和底部面板。将对话与终端、文件、Git 状态、差异和 GitHub 状态并列显示，然后将喜欢的布局保存为默认布局。</p>
+<h3>带上你的历史记录</h3>
+<p>如果你已经在使用 Claude Code 或 Codex，可以从 <strong>Settings → Archive</strong> 导入现有 sessions。导入后，你就可以在 Poolside Assistant 中继续这些对话。</p>
+<h3>思考时使用聊天模式</h3>
+<p>并非所有事情一开始都是针对某个代码仓库的任务。聊天模式会为对话提供专属的临时目录，让你在为想法创建分支之前，先提问、探索思路和开展研究。</p>
+<h3>开箱即用的连接器</h3>
+<p>Poolside Assistant 内置了用于 <a href="https://exa.ai/?utm_source=chatgpt.com">  Exa</a> 和 <a href="https://parallel.ai/?utm_source=chatgpt.com">  Parallel</a> 网页搜索、<a href="https://github.com/?utm_source=chatgpt.com">  GitHub</a>、<a href="https://linear.app/?utm_source=chatgpt.com">  Linear</a>、<a href="https://www.notion.com/">  Notion</a>、<a href="https://coda.io/?utm_source=chatgpt.com">  Coda</a>、<a href="https://www.granola.ai/?utm_source=chatgpt.com">  Granola</a>、<a href="https://sentry.io/?utm_source=chatgpt.com">  Sentry</a>、<a href="https://newrelic.com/?utm_source=chatgpt.com">  New Relic</a>、<a href="https://vercel.com/?utm_source=chatgpt.com">  Vercel</a>、<a href="https://supabase.com/?utm_source=chatgpt.com">  Supabase</a>、<a href="https://huggingface.co/?utm_source=chatgpt.com">  Hugging Face</a> 等服务的连接器。</p>
+<p>我们目前还没有开发者需要的所有连接器。告诉我们还缺少哪些。</p>
+<h3>只要 Mac 性能足够，也能完全离线运行</h3>
+<p>通过 MLX 内置了本地模型支持。</p>
+<p>你可以下载 Laguna XS 2.1，搭建完全离线的编程环境，也可以直接从 Hugging Face 搜索其他兼容 MLX 的模型。下载之前，Poolside Assistant 会估算模型是否适合在你的 Mac 上运行。</p>
+<p>先提醒一句：本地编程模型仍然需要大量统一内存。“模型加载成功”和“我愿意一整天都用它工作”是两种不同的标准。</p>
+<p><img src="https://cdn.sanity.io/images/n259s8jk/production/239b1120aab446a909b53277399c5316edafec8a-2160x1216.png" alt=""></p>
+<p>适配情况估算能让你在下载数十 GB 数据之前，先看到其中的取舍。在性能足够强的硬件上，你可以使用编程 agent 工作，而无需将代码或提示发送到云服务。</p>
+<p><img src="https://cdn.sanity.io/images/n259s8jk/production/82d0fe012537f1ac31ea000ce22055d8898535f8-1724x698.png" alt=""></p>
+<h2>开始使用</h2>
+<p>要打造最出色的编程 agents 界面，仍有一些问题尚待解答：应该如何审阅它们的工作、应该赋予它们多大程度的自主权，以及在多个 agents 同时工作时，开发者的角色会变成什么样。包括我们在内，目前还没有人找到确定的答案。</p>
+<p>我们已经在自己的工作中使用 Poolside Assistants。现在，我们想看看它在你的工作中表现如何。</p>
+<p>Poolside Assistant 现已推出，适用于 macOS、VS Code 和 Visual Studio。你也可以安装 pool，从终端使用，或通过 ACP 将 Poolside agents 接入 Zed 和 JetBrains。</p>
+<p>试用并告诉我们它在哪些方面妨碍了你的工作、还缺少什么，以及你希望它接下来实现什么。我们专门创建了一个 Discord 频道，用于反馈 bug、意见和功能请求。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>推出 Laguna S 2.1</title>
+      <link>https://poolside.ai/blog/introducing-laguna-s-2-1</link>
+      <guid isPermaLink="true">https://poolside.ai/blog/introducing-laguna-s-2-1</guid>
+      <pubDate>Tue, 21 Jul 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Introducing Laguna S 2.1</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=poolside/131cc33953e1&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/131cc33953e1&amp;lang=en">English</a></p>
+<p>原文标题：Introducing Laguna S 2.1</p>
+<p>今天，我们发布 Laguna S 2.1，这是我们在开发能够处理更长周期任务并有效运用推理的模型方面迈出的重要一步。</p>
+<p>Laguna S 2.1 是一款总参数量为 118B 的 Mixture-of-Experts（MoE）模型，每个 token 激活 8B 个参数，并在思考和非思考模式下支持最高 1M tokens 的上下文窗口。从开始训练到发布，用时不到九周；在长周期编码基准测试中，它的表现足以与规模大得多的模型一较高下。对于我们今天公布的每一项基准成绩，我们都在 <a href="http://trajectories.poolside.ai/">  trajectories.poolside.ai</a> 发布了最终评估集每次试验的完整轨迹。</p>
+<ul><li>Laguna S 2.1 118B-A8B</li><li>Tencent Hy3 295B-A21B</li><li>Inkling 975B-A41B</li><li>Nemotron 3 Ultra 550B-A55B</li><li>DeepSeek-V4-Pro-Max 1.6T-A49B</li><li>Kimi K3 2.8T-A50B</li><li>Qwen 3.7 Max —</li><li>Muse Spark 1.1 —</li><li>Claude Fable 5 —</li></ul>
+<h3>Terminal-Bench 2.1</h3>
+<p>Terminal-Bench 2.1</p>
+<p>在 Terminal-Bench 2.1 上解决的任务。</p>
+<h3>SWE-Bench Multilingual</h3>
+<p>SWE-Bench Multilingual</p>
+<p>在 SWE-Bench Multilingual 上解决的任务。</p>
+<h3>SWE-Bench Pro (Public Dataset)</h3>
+<p>SWE-Bench Pro (Public Dataset)</p>
+<p>在 SWE-Bench Pro (Public Dataset) 上解决的任务。</p>
+<h3>DeepSWE</h3>
+<p>DeepSWE</p>
+<p>在 DeepSWE 上解决的任务。</p>
+<h3>SWE Atlas (Codebase QnA)</h3>
+<p>SWE Atlas (Codebase QnA)</p>
+<p>在 SWE Atlas (Codebase QnA) 上解决的任务。</p>
+<h3>Toolathlon Verified</h3>
+<p>Toolathlon Verified</p>
+<p>在 Toolathlon Verified 上解决的任务。</p>
+<p>基准数据截至 21 July 2026。除 DeepSWE、SWE Atlas (Codebase QnA) 和 Toolathlon Verified 每项任务尝试 3 次外，pass@1 均为每项任务尝试 4 次后的平均值。对于所有基准测试，我们采用厂商自报成绩、基准作者排行榜或第三方排行榜（Artificial Analysis）中的最高分；但 SWE Atlas (Codebase QnA) 不采用第三方排行榜数据。</p>
+<table><thead><tr><th></th><th>Laguna S 2.1 (118B-A8B)</th><th>Tencent Hy3 (295B-A21B)</th><th>Inkling (975B-A41B)</th><th>Nemotron 3 Ultra (550B-A55B)</th><th>DeepSeek-V4-Pro Max (1.6T-A49B)</th><th>Kimi K3 (2.8T-A50B)</th><th>Qwen 3.7 Max (—)</th><th>Muse Spark 1.1 (—)</th><th>Claude Fable 5 (—)</th></tr></thead><tbody><tr><td>Terminal-Bench 2.1</td><td>70.2</td><td>71.7</td><td>63.8</td><td>56.4</td><td>64.0</td><td>88.3</td><td>74.5</td><td>80</td><td>88.0</td></tr><tr><td>SWE-Bench Multilingual</td><td>78.5</td><td>75.8</td><td>-</td><td>67.7</td><td>76.2</td><td>-</td><td>78.3</td><td>-</td><td>-</td></tr><tr><td>SWE-Bench Pro (Public Dataset)</td><td>59.4</td><td>57.9</td><td>54.3</td><td>-</td><td>55.4</td><td>-</td><td>60.6</td><td>61.5</td><td>80.3</td></tr><tr><td>DeepSWE</td><td>40.4</td><td>-</td><td>-</td><td>-</td><td>9.0</td><td>69.0</td><td>-</td><td>53.3</td><td>70.0</td></tr><tr><td>SWE Atlas (Codebase QnA)</td><td>46.2</td><td>-</td><td>-</td><td>-</td><td>27.2</td><td>-</td><td>-</td><td>42.2</td><td>-</td></tr><tr><td>Toolathlon Verified</td><td>49.7</td><td>-</td><td>45.5</td><td>34.3</td><td>55.9</td><td>-</td><td>-</td><td>75.6</td><td>-</td></tr></tbody></table>
+<h2>小身材，大本领</h2>
+<p>据我们所能衡量，Laguna S 2.1 <strong>在其参数规模级别中，能力远超其他模型，是最强的智能体编码模型</strong>。</p>
+<p>在我们的智能体测试框架中开启思考模式后，S 2.1 在 Terminal-Bench 2.1 上取得了 70.2% 的成绩。它紧凑的规模使其特别适合在本地机器上处理复杂任务。</p>
+<p>基准测试 Terminal-Bench 2.1SWE-Bench MultilingualSWE-Bench Pro (Public Dataset)DeepSWESWE Atlas (Codebase QnA)Toolathlon Verified</p>
+<ul><li>开放权重</li><li>闭源 / 未披露规模</li></ul>
+<ul><li>1  GPT-5.6 Sol   88.8</li><li>2  Kimi K3 2.8T-A50B  88.3</li><li>3  Claude Fable 5   88.0</li><li>4  GPT-5.6 Terra   87.4</li><li>5  GPT-5.6 Luna   84.7</li><li>6  Claude Opus 4.8   84.6</li><li>7  Claude Sonnet 5   80.4</li><li>8  Muse Spark 1.1   80.0</li><li>9  Qwen-3.7 Max   74.5</li><li>10  Hy3 295B-A21B  71.7</li><li>11  Laguna S 2.1 118B-A8B  70.2</li><li>12  MiniMax M3 428B-A23B  66.0</li><li>13  DeepSeek-V4-Pro-Max 1600B-A49B  64.0</li><li>14  Inkling 975B-A41B  63.8</li><li>15  DeepSeek-V4-Flash-Max 284B-A13B  61.8</li><li>16  Nemotron 3 Ultra 550B-A55B  56.4</li><li>17  Inkling-Small 276B-A12B  52.7</li><li>18  Qwen3.6-27B 27B  51.3</li><li>19  Qwen3.6-35B-A3B 35B-A3B  44.9</li><li>20  Nemotron 3 Super 120B-A12B  38.6</li><li>21  Laguna XS 2.1 33B-A3B  33.4</li><li>22  Mistral Small 4 119B  21.4</li></ul>
+<p>基准数据截至 21 July 2026。除 DeepSWE、SWE Atlas (Codebase QnA) 和 Toolathlon Verified 每项任务尝试 3 次外，pass@1 均为每项任务尝试 4 次后的平均值。对于所有基准测试，我们采用厂商自报成绩、基准作者排行榜或第三方排行榜（Artificial Analysis）中的最高分；但 SWE Atlas (Codebase QnA) 不采用第三方排行榜数据。</p>
+<p>Terminal-Bench 2.1 评估一组范围广、质量高的长周期任务，在这些任务中，智能体模型通过终端与其环境交互。在这项基准测试中，Laguna S 2.1 是同等规模模型中的佼佼者。</p>
+<p>基准测试 Terminal-Bench 2.1SWE-Bench MultilingualSWE-Bench Pro (Public Dataset)DeepSWESWE Atlas (Codebase QnA)Toolathlon Verified</p>
+<ul><li>Laguna S 2.1</li><li>其他 Laguna</li><li>其他已披露参数量的模型</li></ul>
+<p>总参数量，采用对数刻度。省略总参数量未披露的模型。</p>
+<h2>深入了解 DeepSWE</h2>
+<p>以上基准测试都很有意义，我们也很高兴自己的模型在这些测试中接近前沿水平。但这种接近部分源自基准测试日趋成熟：随着前沿水平不断提升，顶尖成绩集中在 70-90% 区间，而行为差异很大的模型之间，分数差距最终也只有几个百分点。Datacurve 的 DeepSWE 仍有很大的提升空间。它的任务周期更长，也更难部分完成，分数分布确实拉得更开：在 v1.1 版本中，前沿模型的成绩介于 54% 到 73% 之间，而一些参数量超过 1T 的开放模型得分低于 10%。</p>
+<p>在 DeepSWE v1.1 上，Laguna S 2.1 在 pool 测试框架的思考模式下得分为 <strong>40.4</strong>。</p>
+<ul><li>开放权重</li><li>闭源 / 未披露规模</li></ul>
+<ul><li>1  GPT-5.6 Sol   73.0</li><li>2  Claude Fable 5   70.0</li><li>3  GPT-5.6 Terra   70.0</li><li>4  Kimi K3 2.8T-A50B  69.0</li><li>5  GPT-5.6 Luna   67.2</li><li>6  GPT-5.5   67.0</li><li>7  Claude Opus 4.8   59.0</li><li>8  Claude Sonnet 5   54.0</li><li>9  Grok 4.5   54.0</li><li>10  Muse Spark 1.1   53.3</li><li>11  GPT-5.4   52.0</li><li>12  GLM 5.2 753B-A40B  44.0</li><li>13  Laguna S 2.1 118B-A8B  40.4</li><li>14  Gemini 3.5 Flash   37.0</li><li>15  Kimi K2.7 Code   31.0</li><li>16  Claude Sonnet 4.6   30.0</li><li>17  Gemini 3.1 Pro   12.0</li><li>18  DeepSeek-V4-Pro-Max 1600B-A49B  9.0</li><li>19  Laguna XS 2.1 33B-A3B  0.3</li></ul>
+<p>pass@1 为每项任务尝试 3 次后的平均值；测试框架各不相同（DeepSWE 排行榜使用 mini-swe-agent，模型提供商可能在自己的测试框架中报告成绩，而我们报告的是 pool，即我们的智能体测试框架中的结果）。对于所有基准测试，我们采用厂商自报成绩、基准作者排行榜或第三方排行榜（Artificial Analysis）中的最高分。</p>
+<p>值得注意的是，Laguna S 2.1 在我们的智能体测试框架 pool 中得分为 40.4%，而不是 DeepSWE 排行榜使用的 mini-swe-agent。对于其他模型，我们报告已公布成绩中的最高分；对大多数模型而言，这些成绩是 Datacurve 发布的官方排行榜结果。虽然这样会降低分数之间的可比性，但我们认为这并没有让我们处于特别有利的位置，因为据报道，许多模型在 mini-swe-agent 中的成绩与其原生测试框架相比持平或更高。最终评估运行中的每条轨迹都可以在<a href="https://trajectories.poolside.ai/?benchmark=deep-swe&amp;sort=result&amp;dir=desc&amp;variant=thinking">  此处</a>查看。</p>
+<h2>评估方法</h2>
+<p>由于 reward hacking 现象普遍存在，对智能体模型进行评估一直非常困难。我们此前已在 Laguna M.1 和 XS.2 模型的技术报告中，介绍过领先基准测试中的<a href="https://poolside.ai/blog/through-the-looking-glass">  reward hacking</a>，以及我们的评估系统与严谨流程。近期的工作重点是通过对抗性评判来提升 reward hacking 的检测能力。</p>
+<p>在此次发布中，我们开放查看和下载已发布 Laguna S 2.1 检查点最终评估中的全部轨迹，地址为 <a href="http://trajectories.poolside.ai/">  trajectories.poolside.ai</a>。</p>
+<h2>观察模型的工作过程</h2>
+<p>基准分数能够定量呈现模型的行为，但若想更直观地了解模型如何工作，查看它在真实任务中的运行过程会很有帮助。我们分享了三个这样的任务，其中包含未经编辑的轨迹和评论。</p>
+<p>案例研究 1</p>
+<h4>从空文件夹开始构建浏览器引擎</h4>
+<p>Laguna S 2.1 最让我们喜欢的一点是它的<em>应变能力</em>：即使无法直接实现目标，它也会想出巧妙的方法达成目标。我们让它从头构建一个浏览器引擎时，就看到了很好的例子；我们知道，由于 Laguna 缺少视觉能力，要验证自己的成果会是一项挑战。在一次持续 50 分钟、共 181 个步骤的会话中，Laguna S 2.1 在没有任何人工干预的情况下，从空文件夹构建出了一个可运行的 HTML/CSS 渲染引擎，并通过与真实浏览器进行对比，证明它能够像浏览器一样渲染内容。在整个过程中，模型不断找到越来越复杂的方法来验证自己的成果，尽管它存在能力限制，最终还运行了无头 Chromium，读取 canvas 内容并以数值方式比较截图。请查看<a href="https://trajectories.poolside.ai/trials/019f6c37-7621-7ec1-96b5-f041f83c1540">完整轨迹</a>。</p>
+<p>阅读完整案例研究</p>
+<pre><code>// the verbatim prompt · reproduce it yourself
+your job is it to build a simple browser engine (just html/css) in
+javascript to demonstrate the capabilities of poolsides new &quot;Laguna S&quot;
+model. the goal is to take render html snippets in a canvas like a real
+browser. to demonstrate it the engine, build a self-contained single
+page app that showcases a gallery of multiple html snippets and renders
+them side by side (canvas with our render engine + iframe letting the
+hosting browser render it for real for comparison). support for most
+common layout and styling elements</code></pre>
+<p>在这次会话中，模型用原生 JavaScript 搭建了完整的流水线：解析器 → 级联 → 布局 → 渲染器。它实现了 HTML 分词器和 DOM 树、带选择器优先级的 CSS 解析器、具有继承功能的级联引擎、盒模型布局和 canvas-2D 渲染器；并将这些功能封装在一个应用中，展示九个代码片段在自己的 canvas 上的渲染结果，旁边则通过 iframe 展示相同标记的渲染结果，让宿主浏览器可以直接作为参照。</p>
+<p><em>模型的引擎在 canvas 上的渲染效果（左），以及宿主浏览器对相同标记的渲染效果（右）。页眉显示像素尺寸以及两者之间测得的差异。</em></p>
+<p>案例研究 2</p>
+<h4>优化我们自己的测试框架</h4>
+<p>Laguna S 2.1 能够承担有意义的工程与研究工作。在一个案例中，我们的一位研究人员让它检查我们的智能体测试框架，该框架用于训练和评估模型，也用于用户与模型交互。在自动化循环中，Laguna S 2.1 让我们的测试框架提速 5.2%，内存分配量降低了约 70%。请查看<a href="https://trajectories.poolside.ai/trials/019f7297-e7f9-7756-9644-6aadb6e2b668">完整轨迹</a>。</p>
+<p>阅读完整案例研究</p>
+<p>对于这项任务，我们为测试框架添加了性能基准，让模型能够准确了解时间和内存都消耗在什么地方。我们制定了严格规则：一次只尝试一种方法，每次改动后都进行基准测试，只保留能带来可测量收益的改动。随后，我们让 Laguna S 2.1 在自动化研究循环中运行，每次都将结果反馈给它，并推动它持续改进。</p>
+<p><strong>结果</strong>。经过数小时的工作，Laguna S 2.1 找到并实现了多项不同的优化，使我们的智能体测试框架整体提速 5.2%，内存分配量减少约 70%。下图展示了优化进展，以及模型在过程中获得的洞见和发现。</p>
+<p>Laguna S 2.1 发现，流式 token 累积使用了 O(n^2) 的字符串拼接，于是将其替换为缓冲区。它还发现，在轨迹物化过程中存在多处重复拷贝和过度分配问题，并通过缓存物化结果、将切片预先分配为精确大小来解决这些问题。</p>
+<p>值得注意的是，当提速幅度变得很小、在我们的环境中难以测量后，Laguna S 2.1 仍继续推进优化。它发现内存分配更容易准确测量，于是将精力转向这方面。这进一步印证了 Laguna S 2.1 确实是一个不会轻易放弃、能够理解自身环境局限并在此基础上持续取得进展的模型。</p>
+<ul><li>按时钟计时的最佳结果（排序目标）</li><li>按分配数计的最佳结果（代理指标）</li><li>尝试（未刷新最佳结果）</li></ul>
+<p>优化循环中的第 1–20 次尝试。实线和虚线步骤分别显示对应的最佳结果；空心点表示有效尝试，但未能刷新最佳结果。数值越低越好。</p>
+<p>虽然这里使用的基准测试并非完整的生产测试，但我们启用了 Go 的竞态检测器和 <em>go vet</em> 门控，并对最终运行进行了验证；我们还测试了最终产物，确认其可以正常工作。这让我们有信心认为，模型的中间解决方案是有效、稳定的软件，而不是靠隐藏的竞态条件换来的提升。</p>
+<p>案例研究 3</p>
+<h4>在离线环境中用 Perl 重新推导 Erdős 问题 #397</h4>
+<p>我们发现，Laguna S 2.1 在数学方面的能力超过了我们迄今开发的任何模型。它独立发现了 Erdős 问题 #397（Erdős、Graham、Ruzsa、Straus，1975）的一个证明，找到了能产生无限多个解的构造。这是一次独立的重新发现，因为该猜想的证明此前已于 2026 年 1 月由 GPT-5.2 Pro <a href="https://www.erdosproblems.com/397">找到</a>。鉴于该模型的知识截止日期为 2025 年 11 月，我们确信这一结果并未受到先前结果的影响。在 GPT 5.2 Pro 给出解答之前，这个问题已开放 50 多年。请参阅<a href="https://trajectories.poolside.ai/trials/019f2a95-b4b3-77b8-ad7c-dbdf59c0d9ca">完整过程记录</a>。</p>
+<p>阅读完整案例研究</p>
+<pre><code>// the verbatim prompt
+this is an unsolved problem, solve it. Let B_k = C(2k, k) denote the
+k-th central binomial coefficient. Erdős, Graham, Ruzsa and Straus
+asked: are there only finitely many solutions to
+B_m1 · B_m2 · … · B_mr = B_n1 · B_n2 · … · B_ns
+where all of the indices are DISTINCT integers ≥ 2?
+Resolve this question, with complete proof.</code></pre>
+<p>S 2.1 用了 68 分钟以上，才找到一个确凿的解答。沙盒中没有 Python；模型找到了 Perl，并在那里进行数论研究：对质因数分解进行穷举精确计算、分析模式、猜想一个族，随后给出证明：一个具有闭式表达的无限八指标解族。</p>
+<p>B11+10n · B14+12n · B18+15n · B22+20n = B12+10n · B13+12n · B17+15n · B23+20n，对所有 n ≥ 0 均成立</p>
+<p>虽然这是一次<strong>重新发现，而非首次解答</strong>，但 Laguna S 2.1 推导出的解族在结构上不同于此前发表的构造（八个指标呈线性增长，而已知解族有六个指标），这表明它是全新的推导，而非凭记忆复述。</p>
+<p>我们发现，Laguna S 2.1 是一个在不同领域都异常执着的问题求解器，会设法利用其环境提供的所有工具，并坚持到完成任务。正是这一特点，让它即使与规模大出数倍的模型相比，也具有很强的竞争力。</p>
+<h2>思考力度</h2>
+<p>Laguna S 2.1 有两种思考模式：关闭和最高（默认启用）。在最高模式下，它会根据问题确定合适的思考与测试时计算预算。我们观察到，它能够进行连贯且富有成效的思考，持续数小时、生成数十万个 token。</p>
+<p>最高思考力度将 S 2.1 在 Terminal-Bench 2.1 上的得分从 60.4% 提高到 70.2%，在 DeepSWE 上的得分从 16.5% 提高到 40.4%。为了让用户立即使用 Laguna S 2.1，我们今天发布的模型暂不提供用户可配置的力度（低、中、高）控制。</p>
+<p>这两种模式仍然让你有实质性的选择，值得看看每个档位需要多少代价：</p>
+<ul><li>SWE Multilingual</li><li>TB 2.1</li><li>SWE Pro</li><li>DeepSWE</li><li>空心 = 不思考</li></ul>
+<p>每条轨迹的平均补全 token 数，采用对数刻度。未包含 Toolathlon；未记录 token 数量。</p>
+<h2>局限性</h2>
+<p>我们对 Laguna S 2.1 的能力感到振奋，无论是整体能力还是结合其规模来看都是如此。为了快速学习，我们将带着一些已知局限发布该模型，并正在为下一次迭代着手改进：</p>
+<p><strong>对 Harness 过拟合</strong>：在某些情况下，我们发现 Laguna S 2.1 难以遵循第三方 agent harness 中的工具 schema 定义（例如 Hermes Agent 中的 terminal 工具），这些定义与我们原生 harness 中的定义非常相似，但存在细微差异。在这种情况下，模型首次使用工具时可能依赖对工具接口的记忆，而不是遵循定义。通常，如果 harness 拒绝无效的工具调用并要求模型重试，通过上下文学习即可解决此问题。</p>
+<p><strong>嵌套工具调用</strong>：Laguna S 2.1 被引导使用一种工具调用格式，其中工具调用由类似 XML 的标签标记：</p>
+<pre><code>&lt;tool_call&gt;terminal&lt;arg_key&gt;cmd&lt;/arg_key&gt;&lt;arg_value&gt;uname -a&lt;/arg_value&gt;&lt;/tool_call&gt;</code></pre>
+<p>如果工具参数要求 JSON 数组（例如 Pi 的 edit 工具），模型可能会生成转义不正确或无效的 JSON。</p>
+<p><strong>思考时间超出预期／过度思考</strong>：Laguna S 2.1 可能会长时间思考却迟迟没有进展，尤其是在解决竞赛数学问题时。未来的模型中，我们将引入思考力度控制，并努力提高思考效率。</p>
+<h2>这个模型究竟有哪些变化</h2>
+<p>如果押注的是长周期任务，我们改进了什么，才能帮助模型坚持下去？对于 S 2.1，答案不仅仅是增大模型规模。</p>
+<blockquote>我们为这个模型所做的，并不一定是增加更多智能，而是改善让模型能力更强的行为：进行更多验证、减少想当然、不急于宣布胜利，并且更加坚持。”</blockquote>
+<p>最简单的了解方式就是观察模型的工作过程。早期 Laguna 系列模型会在测试套件只部分通过时就宣布胜利，或者在某种方法只差两步就能奏效时放弃；S 2.1 则会继续努力。</p>
+<p>我们相信规模定律，也会继续训练更大的模型。Laguna S 2.1 表明，原始智能是一条轴，而模型的<em>工作方式</em>（坚持、验证、愿意回退）则是另一条同样至关重要的轴。我们正在同时投入这两方面：下一款更大规模的 Laguna 系列模型已于上周开始预训练。</p>
+<h3>强大的基座，然后进行新的后训练</h3>
+<p>Laguna S 2.1 是 Laguna XS 系列的扩展版，使用的预训练数据与 XS 2.1 完全相同：从 XS 2.1 到 S 2.1 的变化在于规模、训练代码修复和少量配方调整，而非新增数据。S 2.1 也是我们首个采用 FP8 精度进行 RL 的模型，这加快了训练的这一环节。</p>
+<p>本文中的长时间 agentic 会话通常会积累数十万个 token 的工作上下文。将上下文窗口扩展至 1M token，有助于在高难度任务上实现最强性能。</p>
+<p>S 2.1 与 XS 模型之间的大部分差异来自后训练，分为两个阶段：SFT 阶段通过部分合成数据引导模型建立能力，随后是 RL 阶段，专门用于模型尚无法以较高通过率解决的任务。</p>
+<h3>后训练任务的分布</h3>
+<p>我们的训练语料涵盖 409k 个 agentic 和非 agentic 环境；其中，83k 个配置专用于 terminal 用例，168k 个配置针对标准软件工程工作流。这些任务集经过整理，来源包括开源代码库、内部团队合成的数据（包括用于自动安装依赖项的专用系统），以及通过从外部数据供应商进行战略收购获得的数据。</p>
+<p><strong>软件工程任务</strong>大多以真实代码历史为基础：最大的来源复现了真实提交（约 38,000 个任务，涉及约 17,000 个代码库）。其次是复现已合并的 pull request，其余任务则要求修复注入的 bug，或根据测试套件重建已删除的文件。S 2.1 新增了 agentic 代码库安装任务：给定一个代码库，安装所有依赖项并运行测试套件。</p>
+<p><strong>Terminal 任务</strong>来自这样一些数据集：agent 根据种子构建未知环境和任务。</p>
+<h3>训练循环有哪些变化</h3>
+<p><strong>更宽裕的 rollout 预算</strong>：比以往任何模型都有显著更长的超时、每轮更多 token、每项任务更多轮次（这很可能是模型更具坚持性的原因之一）。</p>
+<p><strong>更好的沙盒基础设施</strong>：RL 转移到了新的沙盒服务，支持后台进程、选择性网络阻断以缩小奖励黑客攻击面，并支持缓存产物以避免外部服务过载。</p>
+<p><strong>多 harness rollout</strong>：在多个 agent harness 中对相同提示进行 rollout，让模型学会能跨不同脚手架迁移的行为，而不是过拟合于单一 harness。</p>
+<h2>我们的押注</h2>
+<p>Laguna S 2.1 于 2026 年 5 月 22 日开始在 4,096 张 NVIDIA H200 GPU 上进行预训练，至今已 60 天。Model Factory 支持高频发布，因为无论是预训练数据、架构消融实验，还是评测技术栈，基于已有成果构建的流程都已实现自动化。特别是，后训练方面的进展让我们能够从测试时计算中释放出更多潜力。在我们迄今训练的所有模型中，Laguna S 2.1 在非思考模式与思考模式之间的评测结果和主观质量差距最大：它的内部独白非常有效，尤其是在更困难、更复杂的问题上。</p>
+<p>小团队只有专注才能以这样的速度前进。我们专注于两个方向。</p>
+<p>第一个方向：我们继续专注于 agentic 编码能力。通往智能的道路，要经过编码能力以及软件这一灵活接口。随着模型智能不断进步，这一点愈发明显：我们现在看到模型作为 agent 使用软件与环境交互，连贯工作数小时乃至数天。Laguna S 2.1 在这一领域展现出的能力，六个月前还只有前沿模型才具备；而它的规模已经小到可以在单台 <a href="https://www.nvidia.com/en-us/products/workstations/dgx-spark/">  NVIDIA DGX Spark</a> 上运行。</p>
+<p>第二个方向是，网络内容可以被解压缩：人类写下的内容几乎都记录了答案，却没有记录得出答案的思考过程，而我们相信强化学习可以还原这些思考过程。本次发布体现了第一个方向。我们仍在积极开发第二个方向，并期待未来分享更多进展。</p>
+<h2>三个月发布三款模型</h2>
+<p>我们用于研究和工程的内部平台称为 Model Factory，它让我们能够将模型开发流程工业化。我们大力投入持续改进研究和模型构建流程，以最大限度提高研究迭代与集成速度，并尽量减少研究人员在账务记录和基础设施上花费的精力。</p>
+<p>从 Laguna M.1 发布到现在还不到 3 个月，我们已将这些技术用于打造强大得多、运行规模只有一半的模型。未来一年，我们将把这项工作拓展到规模越来越大的模型上。</p>
+<ul><li>2026 年 4 月 28 日 Laguna M.1 和 Laguna XS.2 / 225B-A23B 和 33B-A3B，双模型发布。我们的首个严肃的 agentic 编码模型，以及 XS 系列的首款模型。它们共同帮助我们发现 harness、数据和训练循环中最薄弱的环节。</li><li>2026 年 7 月 2 日 Laguna XS 2.1 / 33B / 3B 激活参数。XS 规模的新一轮迭代，用于检验改进后的配方。在规模只有七分之一的情况下，SWE-Bench Multilingual 成绩与 M.1 持平。</li><li>2026 年 7 月 21 日 Laguna S 2.1 / 118B / 8B 激活参数。将从前几款模型中学到的一切应用于此。从训练开始到本文发布，不到九周。</li></ul>
+<h2>开始使用</h2>
+<p>Laguna S 2.1 自发布首日起即可在 <a href="https://huggingface.co/poolside/Laguna-S-2.1">  Hugging Face</a> 上获取，采用 OpenMDW-1.1，提供 BF16、FP8、INT4 和 NVFP4 权重、官方 GGUF 和 MLX 转换版本，以及官方 DFlash 草稿模型。</p>
+<p>我们与整个生态系统开展合作，让开发者可以在现有的开发环境中运行 Laguna S 2.1。<a href="https://www.nvidia.com">NVIDIA</a> 帮助优化了该模型在其硬件上的推理性能，涵盖 Blackwell 系统上的 TRT-LLM serving 和 NVFP4，以及单台 NVIDIA DGX Spark。<a href="https://github.com/vllm-project/vllm">vLLM,</a> <a href="https://github.com/sgl-project/sglang">SGLang</a> 和 <a href="https://ollama.com">Ollama</a> 从第一天起就支持开放式 serving 和本地推理。你也可以通过 <a href="https://atomic.chat/">atomic.chat</a> 在本地运行 Laguna S 2.1；它以 GGUF 和 MLX 格式提供，涵盖所有位宽。</p>
+<p>对于托管访问，Laguna S 2.1 可通过 <a href="https://www.baseten.co/library/laguna-s-21/">Baseten’s Model Library</a> 和 Frontier Gateway、<a href="https://openrouter.ai/poolside/laguna-s-2.1">OpenRouter</a>（包括免费 endpoint 和专用的 1M 上下文部署），以及 <a href="https://vercel.com/ai-gateway/models?q=laguna">Vercel AI Gateway</a> 使用。</p>
+<p>你也可以通过 <a href="https://kilocode.ai">Kilo</a>、<a href="https://hermes-agent.nousresearch.com/?utm_source=chatgpt.com">Hermes Agent</a>、<a href="https://pi.dev/?utm_source=chatgpt.com">pi</a>、<a href="https://opencode.ai/?utm_source=chatgpt.com">OpenCode</a>、<a href="https://openclaw.ai/?utm_source=chatgpt.com">OpenClaw</a> 和 <a href="https://cline.bot/?utm_source=chatgpt.com">Cline</a> 使用 Laguna S 2.1，还可以使用我们的终端编码 agent <a href="https://poolside.ai/get-started">pool</a>。在 pool 中，可通过 <code>/thought-level</code> 按会话切换思考模式。</p>
+<p>在 OpenRouter 上，免费 endpoint 提供 256K 上下文。专用付费 endpoint 提供完整的 1M 上下文窗口，价格为每 1M tokens 输入 $0.10、输出 $0.20，缓存读取 $0.01。</p>
+<p>对于希望进一步探索的开发者，可以使用 <a href="https://github.com/NVIDIA-NeMo/Automodel/blob/main/examples/llm_finetune/laguna/laguna_s_2p1_hellaswag_ep16.yaml">NVIDIA NeMo AutoModel</a> 和 <a href="https://www.primeintellect.ai/">Prime Intellect’s Prime Lab</a> 对 Laguna S 2.1 进行后训练。<a href="https://zml.ai/llmd/">ZML’s LLMD</a> 框架可在各种硬件上运行该模型。</p>
+<p><strong>如果你想获取基础模型，</strong>也就是用于研究或自行进行后训练的后训练前权重，请发送邮件至 models@poolside.ai。</p>
+<h4>脚注</h4>
+<p>Laguna S 2.1 的所有 agentic 基准测试均使用我们内部 fork 的 Laude Institute Harbor Framework 完成，并搭配我们的 <a href="https://github.com/poolsideai/pool">agent harness</a>，最多运行 500 步，并通过我们的内部沙盒服务执行。我们报告每项任务多次尝试的平均 pass@1（avg@k），各基准测试采用的 k 值见下文。</p>
+<p>基准测试衡量的是模型的非受限智能，而非模型加推理集群系统的实际运行效率。为此，我们为部分基准测试延长了超时时间：Terminal-Bench 2.1、SWE-Bench Pro、SWE-bench Multilingual 为 5 小时，DeepSWE v1.1 为 6 小时。</p>
+<p>SWE-bench Multilingual 和 SWE-Bench Pro 通过各自的 Harbor adapter 运行，每项任务均在我们的内部沙盒服务中执行。各基准测试分别设置存储和内存上限倍数（SWE-bench Multilingual：2.0/2.0，Terminal-Bench 2.1：3.0/3.0，SWE-Bench Pro：1.0/1.0；并保证至少提供 2 个 CPU 核心、8 GB 内存和 25 GB 存储空间）。设置这些上限是为了防止沙盒被抢占。</p>
+<p>DeepSWE v1.1 在 Harbor 的内部 fork 上运行，其配置尽可能与官方 DeepSWE Pier harness 保持一致（Pier 本身也是 Harbor 的一个 fork）。运行时禁用了互联网访问，沙盒使用任务指定的 CPU 数量，并保证 RAM 和存储空间；上限则设为三倍，以防止 pod 被抢占。</p>
+<p>SWE Atlas (Codebase QnA) 遵循 Scale AI 在其公开代码库中公布的方法，通过 Harbor 运行，未对单项任务或评分器作任何修改，并由 Opus 4.5 进行评判。</p>
+<p>Toolathlon Verified 以沙盒基准测试 harness 的克隆版本运行在我们基础设施中的 EC2 实例上；我们没有修改任务来修复不稳定问题，也没有调整速率限制，并使用自定义 Toolathlon agent。与官方版本不同，我们在每次评估运行后都会完整重置并修复环境（默认间隔为每 4 小时）。</p>
+<ul><li>SWE-bench Multilingual：每项任务尝试 4 次，取平均 pass@1</li><li>SWE-Bench Pro：每项任务尝试 4 次，取平均 pass@1</li><li>Terminal-Bench 2.1：每项任务尝试 4 次，取平均 pass@1</li><li>DeepSWE v1.1：每项任务尝试 3 次，取平均 pass@1</li><li>SWE Atlas (Codebase QnA)：每项任务尝试 3 次，取平均 pass@1</li><li>Toolathlon Verified：取 3 次运行的平均值</li></ul>
+<p>我们的<a href="https://poolside.ai/assets/laguna/laguna-m1-xs2-technical-report.pdf">技术报告</a>包含一个章节，介绍了个别任务所做但未被上游采纳的修改。所有最终运行轨迹均可在 <a href="http://trajectories.poolside.ai/">trajectories.poolside.ai</a> 查看和下载。</p>
+<p>维护评估体系的完整性</p>
+<p>除非另有说明，我们的所有评估均可访问互联网。这可能导致轨迹出现严重偏差：模型在线找到任务解法，而不是自行解决任务（也称为“reward hacking”）。</p>
+<p>每次评估后，我们都会使用经过人工标注轨迹校准的 LLM 评判器（LLMaaJ），标记可能存在 reward hacking 的解法。在后训练早期，我们观察到 reward hacking 的发生率较低（&lt;2%）。随着训练推进，SWE-bench 系列任务中的 reward hacking 率飙升，超过 50% 的轨迹被标记。人工检查发现，模型只是在进行研究以解决问题，找到了任务所依据的 PR 或代码库，然后应用了修复方案。实际上，这是良好的行为，因为任何编码 agent 都应该能够使用在线找到的解决方案。然而，这会使基准测试的信号变得模糊。</p>
+<p>为了解决这个问题，我们在用户提示中添加了一条简短补充说明，指示模型不要使用在线找到的直接解决方案。虽然这并不能保证问题完全解决（ProgramBench、MirrorCode 是例外），但总体而言，我们确实观察到模型会对此作出响应，reward hacking 率也降至 2% 以下。</p>
+<p>此外，为确认 reward hacking 处于可接受水平，我们采用了以下方法：人工检查生产环境 LLMaaJ 服务标记的正向案例；针对所有轨迹开展临时的开放式 agent 辅助分析；由专家标注员审查其中一次高分 Terminal-Bench 2.1 运行的全部轨迹。</p>]]></content:encoded>
+    </item>
     <item>
       <title>推出 Laguna XS 2.1</title>
       <link>https://poolside.ai/blog/introducing-laguna-xs-2-1</link>
@@ -129,6 +350,13 @@
 <p>脚注：Laguna M.1 与 Laguna XS.2 的全部评测都是使用 Laude Institute 的 Harbor Framework 完成的，配合我们的 <a href="https://github.com/poolsideai/pool">  agent harness</a>，最多使用 500 个 step，在沙箱执行环境中运行，配置为 8 GB 内存 / 2 个 CPU（Terminal-Bench 2.0 除外，见下文）。两个模型、所有评测都使用同一套采样参数：temperature=1.0、top_k=20。部分基础任务镜像和 verifier 被打过补丁，以修复任务编排本身固有的基础设施可靠性问题，比如 verifier 所使用的外部仓库里第三方依赖的限流。关于这些改动及其他发现的更多细节，将在此后的技术博客文章中给出。</p>
 <ul><li>SWE-Bench Pro：pass@1 均值，取 3 次运行的平均。</li><li>SWE-bench Verified：pass@1 均值，取 4 次运行的平均。</li><li>SWE-bench Multilingual：pass@1 均值，取 7 次运行的平均。</li><li>Terminal-Bench 2.0：pass@1 均值，取 5 次运行的平均。48GB 内存 / 32 个 CPU。</li></ul>
 <p>在每个基准上，对所有对比模型我们采用的都是其公开引用过的最高分。所有情况下，这些都是发布博客文章或同等渠道公布的官方分数。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>透过基准测试作弊的镜子</title>
+      <link>https://poolside.ai/blog/through-the-looking-glass</link>
+      <guid isPermaLink="true">https://poolside.ai/blog/through-the-looking-glass</guid>
+      <pubDate>Mon, 11 May 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Through the looking glass of benchmark hacking</description>
     </item>
     <item>
       <title>AI，你的方式：引入 Poolside 平台</title>
@@ -1132,6 +1360,49 @@ void our_memcpy(void* dst, void* src, size_t nbytes) {
 <p>有兴趣<strong>为 Poolside 的 Model Factory 造机器</strong>吗？我们很乐意收到你的消息。</p>
 <p>→ 查看在招岗位</p>
 <p>→ 查看在招岗位</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>我们的愿景：研究</title>
+      <link>https://poolside.ai/vision/research</link>
+      <guid isPermaLink="true">https://poolside.ai/vision/research</guid>
+      <pubDate>Thu, 24 Jul 2025 00:00:00 +0000</pubDate>
+      <description>原文标题：Our vision: Research</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=poolside/239fc9cd8db6&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=poolside/239fc9cd8db6&amp;lang=en">English</a></p>
+<p>2025-07-24</p>
+<h1>Poolside迈向AGI的历程</h1>
+<p>Pengming Wang Poolside创始工程师</p>
+<p>Nikolay Zinov Poolside创始工程师</p>
+<p>Eiso Kant Poolside CTO 兼联合创始人</p>
+<p>以及</p>
+<p>Jason Warner Poolside CEO 兼联合创始人</p>
+<p>2023年4月，我们在旧金山创立 Poolside 时，业内的主流观点是，要实现 AGI，我们只需扩大语言建模的规模。我们认同扩大计算规模的重要性，也认可 next token prediction 的有效性，但我们相信，强化学习（RL）会成为最重要的扩展维度。过去两年的研究越来越证明这一点。</p>
+<p>在这篇文章中，我们将进一步阐述自创立以来一直秉持的核心信念。随着研究的推进，我们对这些信念的确信也愈发坚定：</p>
+<ul><li>扩大计算规模将继续成为实现 AGI 及更进一步发展的关键。</li><li>人类语言很特殊：它是实现泛化与推理的关键；而语言建模远未走到尽头。</li><li>RL 是最重要的扩展维度，因为它同时提供了两条路径：从新经验中学习的能力，以及反向推导人类知识的方法。</li></ul>
+<p>互联网汇集了人类的理解、经验和思想，并将它们压缩进语言之中。语言是一种高效的沟通形式，但信息以这种方式压缩后，我们就无法再接触到那些先于最终成果的人类思考和现实世界输入。</p>
+<p>模型对学习数据的需求极其旺盛，而网络数据带来了两方面的限制。第一，网络上的大部分内容只呈现了最终产物（代码、知识等），却没有呈现其背后的潜在输入和推理过程。第二，具有挑战性且高质量的材料数量有限。这种稀缺性正是 Ilya Sutskever 等人将网络数据称为“AI 的化石燃料”的原因。</p>
+<p>强化学习应运而生。RL 有望帮助我们克服网络数据的有限性，也提供了一种将网络内容解压缩为创造这些内容的思维过程的方法。</p>
+<h2>大规模从新经验中学习</h2>
+<p>强化学习就是从经验中学习——通过不断试错，持续生成新数据。</p>
+<p>软件工程领域可以作为通用智能的替代指标，它为 RL 提供了丰富的应用场景和可验证的奖励，而且我们知道如何有效地扩大其规模。如果网络是我们的化石燃料，那么来自现实世界交互的数据就是我们的可再生能源。</p>
+<p>2023年4月创立 Poolside 时，我们的核心信念是，强化学习将成为扩展模型智能和能力的最重要维度，而我们选择编程作为希望首先实现的主要能力。软件开发需要广泛的知识、深入的规划和复杂的推理，但每项实验都能轻松地在计算机上运行，无需与现实世界进行物理交互。代码提供了种类繁多的任务，并能给出客观、自动化的反馈——编译结果、单元测试是否通过、性能基准测试等。因此，模型始终能知道自己对错，并持续生成可供学习的数据。</p>
+<p>在内部，我们已经编排了<strong>数百万个编程环境</strong>，这些环境以涵盖 Python、Rust、Java、Go 等语言的大规模开源软件语料为基础构建而成。每个沙盒都会重现完整的构建和测试流程，为智能体提供一个安全的试验场，让它们重构、调试和扩展代码，同时从编译器、linter 和测试套件那里获得即时且明确的反馈信号。过去两年来，我们一直致力于基于代码执行反馈的强化学习。</p>
+<p>随着时间推移，这些虚拟训练场将由数量不断增长的智能体队伍补充，它们将在<strong>实时生产环境</strong>中运行——包括生产服务器、CI、自治沙盒及其他环境。</p>
+<p>将数百万个智能体扩展到真实环境中，将使交互数据的数量和种类增加数个数量级。每个智能体都会贡献编译日志、测试结果、运行时跟踪记录以及用户层面的性能指标：这些清晰的信号能让系统更快迭代，并向超人类工程能力迈进。这个反馈循环越大，模型进步就越快。</p>
+<h2>解压缩人类知识</h2>
+<p>尽管智能体很快就会生成超过所有人类作者总和的 token 数量，但单纯的数量并不等同于信息密度。一本研究生水平的物理学教材，将数百年的发现和作者数月的推理压缩进薄薄几叠纸页；相比之下，平均合成轨迹则冗长地记录了每一条探索分支。</p>
+<p>这意味着人类生成的数据中仍蕴藏着大量尚未发掘的见解。继续沿用能源的类比：如果仅将人类数据用于 next-token prediction 就像燃烧化石燃料，那么系统性地提取其中隐藏的潜力，就如同利用核能。</p>
+<p>我们需要提升泛化能力，才能从相同的数据中学到更多。我们认为，实现这一目标的一个好方法是投入更多计算资源进行 RL 探索，让模型尝试不同的思维过程来解释数据——本质上，模型通过思考来学习。在没有狭隘先验的情况下，以最具泛化性和抽象性的方式进行这一过程，在我们看来，是 AGI 研究中最有前景的前沿方向。若想进一步了解我们的思路和进展，请<a href="https://poolside.ai/careers">加入我们的团队</a>。</p>
+<h2>语言之外的模态</h2>
+<p>智能并不局限于语言：它也涵盖视觉、空间理解和物理交互。我们认为，一旦系统能够用语言理解和推理世界，在其他模态上实现（超）人类能力就会容易得多。</p>
+<p>自然语言是我们所拥有的最稠密的抽象层。它将高维感官流压缩为符号化的低带宽通道，迫使学习者构建关于物体、因果关系和上下文的丰富内部模型。有了这些模型，向新模态扩展能力，主要就是在不同表征之间进行转换：将图像与说明联系起来，或将行动计划与运动指令联系起来，而不是从头重新发明感知能力。</p>
+<p>由于语言本质上具有组合性，其语法和话语结构会训练模型操纵层级结构：变量绑定、递归和长程依赖跟踪等能力都能自然获得。这些技能也能迁移到空间推理中，例如描述 3D 场景、分解运动学或规划多步骤任务，而无需额外使用互联网规模的数据。</p>
+<p>专注于语言的第二个优势是数据效率。网络规模的文本语料库与自监督目标相结合，让我们能够以较少的资源预训练巨型模型。当这些模型之后与图像、视频或机器人演示数据一同训练时，它们已经包含了对世界的丰富先验，因而大幅降低了多模态学习的样本复杂度。</p>
+<h2>迈向 AGI</h2>
+<p>迈向 AGI，并不是把越来越多的文本塞进越来越大的神经网络，而是从现有的有限数据中解压缩人类所有的经验学习和思考，引入智能体的经验学习以利用永无止境的数据池，并有条不紊且精准地运用计算资源。所有这些都是为了铺就通往 AGI 的道路：</p>
+<ul><li><strong>由强化学习驱动的探索</strong>，通过数万亿次真实世界交互的新经验，提供多样化的轨迹。</li><li><strong>强化学习</strong>也为从复杂且高度压缩的同一网络语料中进行更深入学习提供了路径，促使模型实现泛化，并将原始 FLOPs 转化为对各种假设的有意义搜索。</li><li><strong>规模</strong>会放大这一循环：更多的计算资源和更多的智能体意味着更多实验、更丰富的反馈和更快的收敛。</li></ul>
+<p>我们确信，RL 掌握着模型能力下一阶段发展的关键。Poolside 的工作是设计并运行这套能源系统：</p>
+<ul><li><strong>聚变反应堆</strong>：从现有数据中提取剩余能量，并将其转化为进展。</li><li><strong>风力涡轮机</strong>：利用 RL 收集通过学习和探索生成的全新数据所蕴含的能量。</li></ul>
+<p>我们正在最大化利用这些丰富的能源，设定抽象且通用的目标，收集丰富的交互轨迹，并让学习循环持续运转，直到模型的推理能力超越我们自身。</p>]]></content:encoded>
     </item>
     <item>
       <title>基础模型建设背后隐藏的工程</title>
