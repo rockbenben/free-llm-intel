@@ -1038,12 +1038,12 @@ def _render_digests_pages(
             c = r.get("counts") or {}
             stats_bits = []
             if c.get("changes"):
-                stats_bits.append(f"{c['changes']} 条异动")
+                stats_bits.append(f"{c['changes']} 条额度与政策变化")
             if c.get("releases"):
-                stats_bits.append(f"{c['releases']} 个发布")
+                stats_bits.append(f"{c['releases']} 条发布公告")
             if c.get("selected"):
                 stats_bits.append(f"{c['selected']} 篇精选")
-            stats = " · ".join(stats_bits) or "事实速览"
+            stats = " · ".join(stats_bits) or "动态速览"
             href = f"{r['kind']}/{r['period']}/"
             summary = r.get("summary") or _truncate(_plain(_FRONTMATTER_RE.sub("", r.get("markdown", ""))), 120)
             items.append(
@@ -1056,17 +1056,17 @@ def _render_digests_pages(
 
     idx_canonical = _abs_url(site_base, "digests/")
     idx_desc = (
-        f"按 ISO 周与自然月收口的 LLM 一手情报归档（周报 {len(weekly)} 期、月报 {len(monthly)} 期）："
-        "涵盖原厂模型首发、官方政策与免费额度异动、带标签工程精选。"
+        f"LLM 周报与月报（周报 {len(weekly)} 期、月报 {len(monthly)} 期）："
+        "记录额度与政策变化、模型发布和实用文章。"
     )
     idx_body = f"""
 <section class="hero">
   <h1>LLM 情报周报 / 月报归档</h1>
-  <p class="lede">周报每周一收口上一周，月报次月 1 日收口上个月，历史归档永久保留。每期含本期总结、额度与政策变化、第一方原厂模型发布及精选技术文章。</p>
+  <p class="lede">每周一更新上周周报，每月 1 日更新上月月报。</p>
   <div class="actions-row">
     <a class="btn primary" href="../feeds/llm-weekly.xml">周报 RSS</a>
     <a class="btn" href="../feeds/llm-monthly.xml">月报 RSS</a>
-    <a class="btn" href="../digest.html">交互式阅读 / 复制外发版</a>
+    <a class="btn" href="../digest.html">浏览各期</a>
   </div>
 </section>
 <section class="card">
@@ -1131,11 +1131,6 @@ def _render_digests_pages(
                 nav_bits.append(f'<a class="btn" href="../{ _esc(next_issue["period"]) }/">下一期：{ _esc(next_issue["period"]) } →</a>')
             nav_bits.append('<a class="btn" href="../../">全部期数</a>')
 
-            c = issue.get("counts") or {}
-            curator_label = (
-                "Agent 精编冻结" if issue.get("curator") == "agent"
-                else ("AI 策展冻结" if issue.get("curator") == "llm" else "事实速览")
-            )
             desc = issue.get("summary") or _truncate(_plain(raw_md), 150) or issue["title"]
             md_filename = f"../{period}.md"
 
@@ -1143,16 +1138,10 @@ def _render_digests_pages(
 <article class="card">
   <header>
     <h1 style="margin:0 0 var(--sp-8);font-size:var(--fs-2xl);line-height:1.28">{_esc(issue["title"])}</h1>
-    <div class="meta-row">
-      <span>覆盖 {_esc(issue.get("start", ""))} 至 {_esc(issue.get("end", ""))}</span>
-      <span>更新于 {_esc(issue.get("updated", ""))}</span>
-      <span class="pill ok">{_esc(curator_label)}</span>
-      <span class="pill">{c.get("articles", 0)} 篇动态 · {c.get("releases", 0)} 个发布 · {c.get("changes", 0)} 条异动</span>
-    </div>
     <div class="actions-row">
-      <button type="button" class="btn primary" data-copy-md="{_esc(md_filename)}">📋 复制 Markdown 外发</button>
-      <a class="btn" href="{_esc(md_filename)}" target="_blank" rel="noopener noreferrer">查看原 Markdown</a>
-      <a class="btn" href="../../../digest.html?kind={_esc(kind)}&amp;period={_esc(period)}">交互阅读页</a>
+      <button type="button" class="btn primary" data-copy-md="{_esc(md_filename)}">复制 Markdown</button>
+      <a class="btn" href="{_esc(md_filename)}" target="_blank" rel="noopener noreferrer">打开 Markdown</a>
+      <a class="btn" href="../../../digest.html?kind={_esc(kind)}&amp;period={_esc(period)}">浏览各期</a>
       <a class="btn" href="../../../feeds/llm-{_esc(kind)}.xml">{"周报" if kind == "weekly" else "月报"} RSS</a>
     </div>
   </header>

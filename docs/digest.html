@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <meta id="theme-color-override" name="theme-color" content="#f6f7f9" media="not all">
 <title>LLM 情报周报 / 月报 · free-llm-intel</title>
-<meta name="description" content="按 ISO 周与自然月收口 LLM 免费额度变化、模型发布与精选文章；每期带中英全文阅读链接（有哪版给哪版），可直接复制 Markdown 对外发布。">
+<meta name="description" content="LLM 周报与月报：额度与政策变化、模型发布和实用文章。">
 <link rel="canonical" href="https://free-llm-intel.aishort.top/digests/">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -377,7 +377,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   <section class="top">
     <div>
       <h1>LLM 情报周报 / 月报</h1>
-      <p class="lede">按 ISO 周与自然月收口：周报每周一更新上一周，月报次月 1 日更新上个月；含本期总结、额度变化、原厂模型发布与带标签精选，可一键复制 Markdown 外发。</p>
+      <p class="lede">每周一更新上周周报，每月 1 日更新上月月报。</p>
     </div>
   </section>
 
@@ -395,7 +395,6 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
       <div class="content-head">
         <div>
           <h2 id="issue-title">加载中…</h2>
-          <p class="meta" id="issue-meta"></p>
         </div>
         <div class="content-actions">
           <a class="btn" id="raw-link" href="#" target="_blank" rel="noopener noreferrer">查看 Markdown</a>
@@ -419,7 +418,6 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     note: document.getElementById('side-note'),
     list: document.getElementById('issues'),
     title: document.getElementById('issue-title'),
-    meta: document.getElementById('issue-meta'),
     body: document.getElementById('issue-body'),
     raw: document.getElementById('raw-link'),
     copy: document.getElementById('copy-md'),
@@ -573,8 +571,8 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   function countsLabel(row) {
     var c = row.counts || {};
     var bits = [];
-    if (c.changes) bits.push(c.changes + ' 条额度变化');
-    if (c.releases) bits.push(c.releases + ' 个原厂发布');
+    if (c.changes) bits.push(c.changes + ' 条额度与政策变化');
+    if (c.releases) bits.push(c.releases + ' 条发布公告');
     if (c.selected) bits.push(c.selected + (row.curator && row.curator !== 'none' ? ' 篇精选' : ' 篇速览'));
     return bits.join(' · ') || '本期暂无条目';
   }
@@ -585,7 +583,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     });
     var weekly = rowsFor('weekly').length;
     var monthly = rowsFor('monthly').length;
-    els.note.textContent = '周报 ' + weekly + ' 期 · 月报 ' + monthly + ' 期（历史永久保留）';
+    els.note.textContent = '周报 ' + weekly + ' 期 · 月报 ' + monthly + ' 期';
   }
 
   function renderList() {
@@ -636,12 +634,8 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     renderList();
     setUrl(kind, period, push);
     els.title.textContent = row.title;
-    var curatorText = row.curator === 'agent' ? 'Agent 精编冻结'
-      : (row.curator === 'llm' ? 'AI 策展冻结' : '未策展 · 事实速览');
-    els.meta.textContent = '覆盖 ' + row.start + ' 至 ' + row.end +
-      ' · 数据截至 ' + row.updated + ' · ' + curatorText;
     els.raw.href = row.path;
-    els.body.innerHTML = '<p class="status">正在读取本期 Markdown…</p>';
+    els.body.innerHTML = '<p class="status">正在加载报告…</p>';
     fetch(row.path, { cache: 'no-cache' }).then(function (response) {
       if (!response.ok) throw new Error('HTTP ' + response.status);
       return response.text();
@@ -649,7 +643,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
       state.raw = text;
       els.body.innerHTML = mdToHtml(text);
     }).catch(function (error) {
-      els.body.innerHTML = '<p class="status error">本期 Markdown 读取失败（' +
+      els.body.innerHTML = '<p class="status error">报告加载失败（' +
         escHtml(error.message) + '）。可直接打开 <a href="' + escAttr(row.path) +
         '">' + escHtml(row.path) + '</a>。</p>';
     });

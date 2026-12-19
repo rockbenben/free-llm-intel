@@ -221,7 +221,7 @@ class TestWeeklyMonthlyDigest(unittest.TestCase):
                     self.assertIn(entry["summary"], md)
                     picks = md.partition("## 本期精选\n")[2].partition("\n## ")[0]
                     published = re.findall(
-                        r"^- `([^`]+)` \*\*.*?\*\*：\[.*?\]\(([^)]+)\).*? — 推荐理由：(.*)$",
+                        r"^- `([^`]+)` \*\*.*?\*\*：\[.*?\]\(([^)]+)\).*?。(.*)$",
                         picks, re.M)
                     self.assertCountEqual(published, [
                         (item["tag"], crawler_llm_intel._digest_url(item["url"]), item["reason"])
@@ -310,7 +310,7 @@ class TestWeeklyMonthlyDigest(unittest.TestCase):
         self.assertNotIn("## 本期要点", weekly, "未策展周期不猜要点，必须省略本期要点")
         self.assertIn("curator: none", weekly)
         self.assertIn("## 额度与政策变化", weekly)
-        self.assertIn("变更字段：free_quota", weekly)
+        self.assertNotIn("变更字段", weekly)
         self.assertIn("## 原厂新模型发布", weekly)
         self.assertIn(f"read.html?read=demo/{slug}&lang=zh", weekly)
         self.assertIn(f"read.html?read=demo/{slug}&lang=en", weekly)
@@ -446,6 +446,15 @@ class TestWeeklyMonthlyDigest(unittest.TestCase):
             self.assertEqual(packet["candidates"], [])
             _, errors = c.apply_digest_curations(self.root, entry, intel, "", [], today=today)
             self.assertTrue(any("不在本期" in err for err in errors))
+            # 历史重编显式保留同一期已冻结选文，但仍不能借此新增被排除的选文或跨期。
+            saved, errors = c.apply_digest_curations(
+                self.root, entry, intel, "", [], today=today, keep_frozen=True)
+            self.assertEqual(saved, [f"{entry['kind']}:{entry['period']}"])
+            self.assertEqual(errors, [])
+            outside = [self._intel([c.Article(title=article.title, date="2026-11-08", url=url)])]
+            _, errors = c.apply_digest_curations(
+                self.root, entry, outside, "", [], today=today, keep_frozen=True)
+            self.assertTrue(any("不在本期" in err for err in errors))
 
         def render(case, articles, releases=(), curations=None):
             issues, _ = c.write_digests(self.root, [self._intel(articles)], "", releases, {},
@@ -520,7 +529,7 @@ class TestWeeklyMonthlyDigest(unittest.TestCase):
         self.assertIn(summary_text, w50_md)
         self.assertIn("## 本期精选", w50_md)
         self.assertIn("`省钱` **2026-12-08 · Demo AI**", w50_md)
-        self.assertIn("推荐理由：新增免费推理 API", w50_md)
+        self.assertIn("。新增免费推理 API", w50_md)
         index = json.loads((self.root / "docs/feeds/digests.json").read_text(encoding="utf-8"))
         w50 = next(row for row in index["digests"] if row["period"] == "2026-W50")
         self.assertIn("Demo AI 把免费额度翻倍", w50["summary"])
@@ -659,7 +668,7 @@ class TestWeeklyMonthlyDigest(unittest.TestCase):
         self.assertIn("curator: agent", w50_md)
         self.assertNotIn("## 本期要点", w50_md)
         self.assertIn("## 本期精选", w50_md)
-        self.assertIn("待按新版「本期总结 + 标签」口径重编", w50_md)
+        self.assertNotIn("策展方式", w50_md)
 
     def test_historical_closed_digests_are_never_deleted(self):
         # 制造一篇远早于 12 周滚动窗口的旧周报（2026-W01）与本期文章
@@ -798,3 +807,114 @@ class TestWeeklyMonthlyDigest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class TestDigestDisplayBudget(unittest.TestCase):
+    def test_action_first_and_older_vendor_policy_does_not_replace_latest(self):
+        rows = [
+            {"date": "2026-12-08", "vendor_id": "plan", "summary": "旧价格下线"},
+            {"date": "2026-12-09", "vendor_id": "plan", "summary": "现行方案"},
+            {"date": "2026-12-08", "vendor_id": "stop", "summary": "服务截止"},
+            {"date": "2026-12-10", "vendor_id": "routine", "summary": "文档刷新"},
+        ]
+        picked = crawler_llm_intel._digest_changes_preview(rows)
+        self.assertEqual([r["summary"] for r in picked], ["服务截止", "文档刷新", "现行方案"])
+        self.assertEqual(len(rows), 4)
+
+    def test_report_totals_cover_appendix_and_headline_stays_compact(self):
+        changes = [
+            {"date": "2026-12-07", "vendor_id": f"v{i}", "brand": f"v{i}",
+             "summary": f"独立政策记录 {i}", "diffs": []}
+            for i in range(13)
+        ]
+        releases = [
+            {"date": "2026-12-07", "vendor_id": "v", "brand": "V",
+             "title": f"独立模型公告 {i}", "url": f"https://demo.test/a{i}", "model": f"M{i}"}
+            for i in range(11)
+        ]
+        releases.append({**releases[0], "model": "Second variant"})
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(
+                crawler_llm_intel, "parse_intel_changelog", return_value=changes):
+            root = Path(d)
+            issues, _ = crawler_llm_intel.write_digests(
+                root, [], "", releases, {}, feeds_dir=root/"docs/feeds", today=date(2026,12,14))
+            issue, = issues
+            self.assertEqual(issue["counts"]["changes"], 13)
+            self.assertEqual(issue["counts"]["shown_changes"], 12)
+            self.assertEqual(issue["counts"]["releases"], 11)
+            self.assertEqual(issue["counts"]["shown_releases"], 10)
+            self.assertEqual(sum(len(r["models"]) for r in issue["releases"]), 12)
+            self.assertIn("## 其他额度与政策记录", issue["markdown"])
+            self.assertIn("## 其他原厂发布公告", issue["markdown"])
+            for row in changes:
+                self.assertEqual(issue["markdown"].count(row["summary"] + "。"), 1)
+            for row in releases[:-1]:
+                self.assertIn(row["url"] + ")", issue["markdown"])
+
+
+class TestDigestPublicCopy(unittest.TestCase):
+    def test_change_summary_hides_internal_note_but_keeps_numbers(self):
+        source = "本期免费额度为 14 元；导航栏调整不构成事实变化"
+        self.assertEqual(crawler_llm_intel._digest_policy_copy(source), "本期免费额度为 14 元。")
+        source = "下架 qwen-plus，因此需更新 free_models 示例并说明下架状态。"
+        self.assertEqual(crawler_llm_intel._digest_policy_copy(source), "下架 qwen-plus。")
+        source = "首充 20 元；仅适用于首次付费。"
+        self.assertEqual(crawler_llm_intel._digest_policy_copy(source), source)
+
+class TestDigestTagConsistency(unittest.TestCase):
+    def test_conflict_is_atomic_and_the_same_article_can_be_retagged_in_one_batch(self):
+        c = crawler_llm_intel
+        day = date(2027, 1, 5)
+        url = "https://demo.test/guide#benchmark"
+        art = c.Article(title="公开端点的延迟与质量基准", url=url, date="2026-12-08")
+        intel = [c.VendorIntel(vendor_id="demo", brand="Demo", homepage="https://demo.test",
+                               products=[], all_news_articles=[art])]
+        def edition(kind, period, tag):
+            return {"kind": kind, "period": period,
+                    "summary": "本期有一篇多端点测试。请先用同一任务核对延迟和质量，再决定是否迁移。",
+                    "selected": [{"url": url, "tag": tag,
+                                  "reason": "在相同任务下对照端点的耗时与完成率，作为选型依据。"}]}
+        w = edition("weekly", "2026-W50", "实测")
+        m = edition("monthly", "2026-12", "工具")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.assertEqual(c.apply_digest_curations(root, w, intel, "", [], today=day),
+                             (["weekly:2026-W50"], []))
+            path = root / c.DIGEST_CURATIONS_FILE
+            before = path.read_bytes()
+            packet = c.build_digest_packet(
+                root, intel, "", [], c._parse_period_spec("monthly", "2026-12"), today=day)
+            self.assertEqual(packet["candidates"][0]["published_tag"], "实测")
+            saved, errors = c.apply_digest_curations(root, m, intel, "", [], today=day)
+            self.assertEqual(saved, [])
+            self.assertIn("标签不一致", errors[0])
+            self.assertEqual(path.read_bytes(), before)
+            w["selected"][0]["tag"] = "工具"
+            self.assertEqual(c.apply_digest_curations(
+                root, {"curations": {"weekly": w, "monthly": m}}, intel, "", [], today=day),
+                (["weekly:2026-W50", "monthly:2026-12"], []))
+            w["selected"][0]["url"] = url.replace("#benchmark", "#other")
+            w["selected"][0]["tag"] = "避坑"
+            keys = c._digest_published_tags({"weekly:2026-W50": w, "monthly:2026-12": m})
+            self.assertEqual(len(keys), 2)
+
+    def test_old_and_uncertain_tag_hints_are_not_forwarded_but_rank_remains(self):
+        c = crawler_llm_intel
+        d = c._parse_decision_result({"answers": {
+            "practical_value": {"score": 2.5},
+            "should_exclude": {"noul": 0.01},
+            "primary_tag": {"choice": "save_cost", "confidence": 0.20}}})
+        self.assertEqual(d["tag"], "")
+        self.assertGreater(d["rank"], 2)
+        url = "https://demo.test/practical"
+        intel = [c.VendorIntel(vendor_id="demo", brand="Demo", homepage="https://demo.test",
+                               products=[], all_news_articles=[
+            c.Article(title="可复用的端点部署教程", url=url, date="2026-12-08")])]
+        old = {**d, "tag": "省钱"}
+        old.pop("tag_rule_version")
+        with tempfile.TemporaryDirectory() as tmp:
+            rows, total, _ = c._digest_candidate_articles(
+                Path(tmp), intel, "2026-12-07", "2026-12-13", set(),
+                site_base="", decision_scores={c._digest_score_key("demo", url): old})
+        self.assertEqual(total, 1)
+        self.assertNotIn("tag", rows[0]["decision"])
+        self.assertEqual(rows[0]["score"], round(old["rank"] * 60, 2))
