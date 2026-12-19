@@ -199,6 +199,30 @@ class TestCorpusTitles(unittest.TestCase):
             self.assertEqual(zh_fm["original_title"], "")
             self.assertEqual(ft.translation_qc(Path(d), [e["zh_path"]])["hard"], 0)
 
+    def test_raw_archive_title_survives_initial_capture_and_translation(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            url = "https://x/articles/trusted-title"
+            title = "Fast models for well-specified work"
+            html = self.EN_HTML.replace("<p>", f"<h1>{title}</h1><p>", 1)
+            row = {"vendor": "demo", "url": url, "title": title, "original_title": ""}
+            key = ft.bodies_key("demo", url)
+            bodies = {}
+            ft.fetch_bodies(root, [row], bodies, fetch=lambda u: (html, True, 200, u), today="2026-12-12")
+            entry = bodies[key]
+            source, _ = ft.read_body_doc(root / entry["en_path"])
+            self.assertEqual(source["original_title"], title)
+            renamed = dict(row, title="面向明确任务的快速模型")
+            ft.fetch_bodies(root, [renamed], bodies, fetch=lambda u: (self.EN_HTML, True, 200, u),
+                            only_missing=False, today="2026-12-13")
+            entry = bodies[key]
+            self.assertEqual(ft.read_body_doc(root / entry["en_path"])[0]["original_title"], title)
+            ft.mark_translated(root, bodies, key=key, zh_body_md="这是一篇完整的中文译文。" * 20,
+                               translator="agent", today="2026-12-13")
+            target, _ = ft.read_body_doc(root / entry["zh_path"])
+            self.assertEqual(target["original_title"], title)
+            self.assertEqual(target["title"], entry["title"])
+
     def test_translation_uses_backfilled_original_for_its_anchor_and_keeps_agent_correction(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
@@ -228,6 +252,67 @@ class TestCorpusTitles(unittest.TestCase):
             ft.mark_translated(root, bodies, key=key, zh_body_md="新译文。", translator="agent",
                                today="2026-12-06")
             self.assertEqual(ft.read_body_doc(zh_path)[0]["original_title"], "Manually verified title")
+
+    def test_late_original_evidence_fails_full_corpus_validation_until_reconciled(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            direct = "https://x/canonical/"
+            anchor = "https://x/changelog#one"
+            synthetic_page_title = "Product change history"
+            bodies = {}
+            for url, title in [(direct, "Real original article"), (anchor, synthetic_page_title)]:
+                slug = ft.url_hash(url)
+                key = ft.bodies_key("demo", url)
+                stem = f"docs/articles/demo/{slug}"
+                entry = {"slug": slug, "en_path": stem + ".en.md", "en_status": "ok",
+                         "zh_path": stem + ".md", "zh_status": "translated", "translator": "agent"}
+                bodies[key] = entry
+                ft.write_body_doc(root / entry["en_path"], {"title": title, "status": "ok", "url": url}, "English body.")
+                fm = {"title": "译文标题", "translator": "agent", "status": "translated", "date": "2026-12-10",
+                      "body_sha": ft.body_sha_of("正文。")}
+                ft.write_body_doc(root / entry["zh_path"], fm, "正文。")
+            index = root / "docs/feeds/articles.json"
+            index.parent.mkdir(parents=True)
+            index.write_text(json.dumps({
+                "fields": ["vendor", "url", "title", "original_title"],
+                "articles": [["demo", direct, "译文标题", "Real original article"],
+                             ["demo", anchor, synthetic_page_title, ""],
+                             ["demo", "https://x/changelog#two", "另一节", "Different section"]],
+            }), encoding="utf-8")
+            path = root / bodies[ft.bodies_key("demo", direct)]["zh_path"]
+            old = path.read_bytes().replace(b"\n", b"\r\n")
+            path.write_bytes(old)
+            anchor_path = root / bodies[ft.bodies_key("demo", anchor)]["zh_path"]
+            anchor_before = anchor_path.read_bytes()
+            errors = ft.validate_bodies(root, bodies)
+            self.assertEqual(len(errors), 1)
+            self.assertIn(path.name, errors[0])
+            self.assertIn("original_title", errors[0])
+            self.assertEqual(ft.repair_original_titles(root, bodies), 1)
+            self.assertEqual(ft.repair_original_titles(root, bodies), 0)
+            self.assertEqual(ft.validate_bodies(root, bodies), [])
+            self.assertEqual(anchor_path.read_bytes(), anchor_before)
+            self.assertEqual(path.read_bytes().replace(b"original_title: Real original article\r\n", b""), old)
+            self.assertEqual(ft.translation_qc(root, [str(path.relative_to(root))])["hard"], 0)
+
+    def test_reconcile_manual_draft_from_source_staged_in_body_transaction(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            url = "https://x/story"
+            slug = ft.url_hash(url)
+            entry = {"slug": slug, "en_path": f"docs/articles/demo/{slug}.en.md", "en_status": "ok",
+                     "zh_status": "pending"}
+            bodies = {ft.bodies_key("demo", url): entry}
+            zh_path = root / f"docs/articles/demo/{slug}.md"
+            ft.write_body_doc(zh_path, {"status": "translated", "translator": "agent", "url": url}, "正文。")
+            before = zh_path.read_bytes()
+            with ft.body_batches(root):
+                ft.write_body_doc(root / entry["en_path"], {"status": "ok", "original_title": "True title"}, "English body.")
+                self.assertEqual(ft.reconcile_translations(root, bodies), 1)
+                self.assertEqual(zh_path.read_bytes(), before)
+                ft.save_bodies(root / "docs/feeds/bodies.json", bodies)
+            self.assertEqual(ft.read_body_doc(zh_path)[0]["original_title"], "True title")
+            self.assertEqual(ft.validate_bodies(root, bodies), [])
 
     def test_repair_titles_fixes_corpus_and_is_idempotent(self):
         with tempfile.TemporaryDirectory() as d:

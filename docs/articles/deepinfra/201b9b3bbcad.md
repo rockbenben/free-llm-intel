@@ -1,7 +1,7 @@
 ---
 vendor: deepinfra
 title: Tencent Hy4: Model Overview & API Guide (Hy4 and Hy4 Flash)
-original_title: 
+original_title: Tencent Hy4: Model Overview & API Guide (Hy4 and Hy4 Flash)
 url: https://deepinfra.com/blog/hy4-model-overview
 date: 2026-12-14
 lang: zh

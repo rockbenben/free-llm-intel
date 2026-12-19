@@ -1,7 +1,7 @@
 ---
 vendor: openai
 title: Meet Skydive
-original_title: 
+original_title: Meet Skydive
 url: https://openai.com/index/meet-skydive
 date: 2026-12-14
 lang: zh

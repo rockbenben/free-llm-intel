@@ -178,6 +178,10 @@ jobs:
           FEEDS_BASE: ${{ vars.FEEDS_BASE }}
         run: python refresh_budget.py required python crawler_llm_intel.py --ai-review --ai-titles --feeds-base "$FEEDS_BASE"
 
+      # 原题可能比译文晚进入索引。对齐已有译文，之后的 QC 不免除缺字段问题。
+      - name: Reconcile verified original titles
+        run: python crawler_llm_intel.py --repair-original-titles
+
       # 抓今天新文章的英文正文。必须排在爬虫之后（读它刚写的 articles.json）。
       # 刻意不传 --allow-browser：SPA/反爬页记 fetch_failed，由本地 `--fetch-bodies --allow-browser` 回捞。
       # 增强层，失败不挡提交；写坏的产物由 Verify 拦下。

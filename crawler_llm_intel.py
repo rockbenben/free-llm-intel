@@ -10197,6 +10197,8 @@ def build_arg_parser() -> argparse.ArgumentParser:
                         help="维护模式（不巡检、不联网）：把语料 frontmatter 的 `title` 对齐到"
                              " articles.json 那一行（中文文件→展示标题，英文文件→原文标题）。"
                              "只动这一行，正文与 body_sha 逐字保全；幂等。")
+    parser.add_argument("--repair-original-titles", action="store_true",
+                        help="离线补译文中缺失但已有可靠证据的 original_title；不改正文、日期或台账。")
     parser.add_argument("--repair-body-sha", action="store_true",
                         help="维护模式（不巡检、不联网）：把每个 .md/.en.md 的 frontmatter "
                              "`body_sha` 修成与磁盘正文一致（缺则补、错则改）。只动这一行，"
@@ -10727,6 +10729,14 @@ def _cmd_repair_body_titles(args, root) -> int:
     return 0
 
 
+def _cmd_repair_original_titles(args, root) -> int:
+    import fulltext
+    bodies = fulltext.load_bodies(root / "docs/feeds/bodies.json")
+    fixed = fulltext.repair_original_titles(root, bodies)
+    print(f"  [repair-original-titles] 回填 {fixed} 篇译文的原题；未改正文、日期或台账。")
+    return 0
+
+
 def _cmd_repair_body_sha(args, root) -> int:
     import fulltext
     bodies = fulltext.load_bodies(root / "docs/feeds/bodies.json")
@@ -11174,6 +11184,7 @@ def _dispatch(run, argv: list[str] | None = None) -> int:
         (args.mark_translated, _cmd_mark_translated),
         (args.mark_unreachable, _cmd_mark_unreachable),
         (args.repair_body_titles, _cmd_repair_body_titles),
+        (args.repair_original_titles, _cmd_repair_original_titles),
         (args.repolish_titles, _cmd_repolish_titles),
         (args.repair_body_sha, _cmd_repair_body_sha),
         (args.translation_qc, _cmd_translation_qc),

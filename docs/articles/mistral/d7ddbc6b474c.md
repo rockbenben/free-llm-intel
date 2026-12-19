@@ -1,7 +1,7 @@
 ---
 vendor: mistral
 title: Le Chat
-original_title: 
+original_title: Le Chat
 url: https://mistral.ai/news/le-chat-mistral
 date: 2024-02-26
 lang: zh

@@ -181,6 +181,16 @@ class TestWorkflowYaml(unittest.TestCase):
         self.assertNotIn("--qc-links-advisory", step["run"])
         self.assertNotIn("continue-on-error", step)
 
+    def test_daily_reconciles_new_original_title_evidence_before_translation_checks(self):
+        steps = yaml.safe_load(self.workflow_path.read_text(encoding="utf-8"))["jobs"]["crawl"]["steps"]
+        names = [step.get("name") for step in steps]
+        repair = names.index("Reconcile verified original titles")
+        self.assertLess(names.index("Run intel crawler"), repair)
+        self.assertLess(repair, names.index("Check changed translations"))
+        self.assertIn("--repair-original-titles", steps[repair]["run"])
+        self.assertFalse(steps[repair].get("continue-on-error"))
+        self.assertNotIn("if", steps[repair])
+
     def test_transaction_recovery_precedes_qc_and_clean_check_blocks_commit(self):
         steps = yaml.safe_load(self.workflow_path.read_text(encoding="utf-8"))["jobs"]["crawl"]["steps"]
         runs = [step.get("run", "") for step in steps]

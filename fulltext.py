@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import Callable, Iterable, Sequence, Tuple
 from urllib.parse import parse_qsl, unquote, urlencode, urljoin, urlsplit, urlunsplit
 
-from atomic_io import atomic_write_text
+from atomic_io import atomic_write_bytes, atomic_write_text
 from state_transaction import Batch
 
 # ---------------------------------------------------------------------------
@@ -2311,19 +2311,94 @@ def load_bodies(path: Path) -> dict:
     return entries
 
 
-def _indexed_body_originals(root: Path) -> dict[tuple[str, str], str]:
-    """英文快照可能早于归档的原题回填。按正文身份查索引，只取明确的原文列。"""
-    return {(r["vendor"], url_hash(r["url"])): r["original_title"]
-            for r in iter_article_rows(root / "docs/feeds/articles.json") if r["original_title"]}
+def _indexed_body_titles(root: Path) -> dict[tuple[str, str], dict]:
+    """按语料身份保留明确的原题列和可用于互证的归档标题。"""
+    return {(r["vendor"], url_hash(r["url"])): r
+            for r in iter_article_rows(root / "docs/feeds/articles.json") if r["vendor"] and r["url"]}
+
+
+def _title_text(title: str | None) -> str:
+    return " ".join((title or "").split())
+
+
+def _matching_english_title(source_title: str, archived_title: str) -> str:
+    """原题与展示标题相同时索引会省略原题列；此时要求原文快照与归档一致。"""
+    candidate = _title_text(source_title)
+    if candidate == _title_text(archived_title) and _LATIN.search(candidate) and not _CJK.search(candidate):
+        return candidate
+    return ""
 
 
 def _body_original_title(root: Path, zh_path: Path, en_fm: dict,
-                         indexed_originals: dict | None) -> str:
-    if en_fm.get("original_title"):
-        return en_fm["original_title"]
-    if indexed_originals is None:
-        indexed_originals = _indexed_body_originals(root)
-    return indexed_originals.get((zh_path.parent.name, zh_path.stem), "")
+                         indexed_titles: dict | None) -> str:
+    if source_title := _title_text(en_fm.get("original_title")):
+        return source_title
+    if indexed_titles is None:
+        indexed_titles = _indexed_body_titles(root)
+    row = indexed_titles.get((zh_path.parent.name, zh_path.stem), {})
+    if source_title := _title_text(row.get("original_title")):
+        return source_title
+    # 单页日志的标题可能是整个页面，或切片直接拿了归档显示标题，不算双重证据。
+    if not row or anchor_fragment(row["url"]):
+        return ""
+    return _matching_english_title(en_fm.get("title", ""), row.get("title", ""))
+
+
+def _set_original_title_if_blank(path: Path, title: str) -> bool:
+    """仅补原题这一行，保留译文、其他字段、指纹及换行字节。"""
+    if not title:
+        return False
+    raw = path.read_bytes()
+    fm, _ = parse_body_doc(raw.decode("utf-8").replace("\r\n", "\n"), path)
+    if _title_text(fm.get("original_title")):
+        return False
+    lines = raw.splitlines(keepends=True)
+    close = next(i for i, line in enumerate(lines[1:], 1) if line.rstrip(b"\r\n") == b"---")
+    matches = [i for i in range(1, close) if lines[i].partition(b":")[0].strip() == b"original_title"]
+    if len(matches) > 1:
+        raise ValueError(f"{path}: original_title 字段重复")
+    at = matches[0] if matches else close
+    newline = b"\r\n" if lines[at].endswith(b"\r\n") else b"\n"
+    lines[at:at + bool(matches)] = [b"original_title: " + title.encode("utf-8") + newline]
+    updated = b"".join(lines)
+    batch = _pending_bodies.get()
+    if batch is None:
+        atomic_write_bytes(path, updated)
+    else:
+        batch.put(path, updated)
+    return True
+
+
+def _restore_translation_original_title(root: Path, entry: dict, zh_path: Path, indexed_titles: dict) -> bool:
+    rel = entry.get("en_path") or ""
+    if not rel:
+        return False
+    en_path = root / rel
+    batch = _pending_bodies.get()
+    pending = batch.files.get(Path(rel).as_posix()) if batch is not None else None
+    if pending is not None:
+        # The source capture may be staged in the same body+ledger transaction.
+        if pending[1] is None:
+            return False
+        en_fm, _ = parse_body_doc(pending[1].decode("utf-8"), en_path)
+    elif en_path.is_file():
+        en_fm, _ = read_body_doc(en_path)
+    else:
+        return False
+    return _set_original_title_if_blank(zh_path, _body_original_title(root, zh_path, en_fm, indexed_titles))
+
+
+def repair_original_titles(root: Path, bodies: dict) -> int:
+    """离线回填译文中后来可证实的原题；保留人工校定与缺证据的空值。"""
+    indexed_titles = _indexed_body_titles(root)
+    repaired = 0
+    for entry in bodies.values():
+        if entry.get("en_status") != "ok" or entry.get("zh_status") != "translated" or entry.get("translator") == "native":
+            continue
+        path = root / (entry.get("zh_path") or "")
+        if path.is_file():
+            repaired += _restore_translation_original_title(root, entry, path, indexed_titles)
+    return repaired
 
 
 def save_bodies(path: Path, bodies: dict, *, batch=None) -> None:
@@ -2361,7 +2436,9 @@ def save_bodies(path: Path, bodies: dict, *, batch=None) -> None:
 def validate_bodies(root: Path, bodies: dict) -> list:
     """检查台账状态、正文文件和译者标记，返回违规描述列表。"""
     errs = []
+    indexed_titles = _indexed_body_titles(root)
     for key, e in bodies.items():
+        en_fm = None
         en, zh = e.get("en_status"), e.get("zh_status")
         if en not in ("ok", "fetch_failed", "paywall", "index_page", "unreachable", ""):
             errs.append(f"{key}: 非法 en_status={en!r}")
@@ -2373,8 +2450,8 @@ def validate_bodies(root: Path, bodies: dict) -> list:
         if en == "ok" and not enp.is_file():
             errs.append(f"{key}: en_status=ok 但缺正文文件 {e.get('en_path')!r}")
         elif enp.is_file():
-            fm, body = read_body_doc(enp)
-            if fm.get("status") != en:
+            en_fm, body = read_body_doc(enp)
+            if en_fm.get("status") != en:
                 errs.append(f"{key}: 英文 frontmatter status 与 en_status 不一致")
             if en == "ok" and not body.strip():
                 errs.append(f"{key}: en_status=ok 但正文为空")
@@ -2384,11 +2461,16 @@ def validate_bodies(root: Path, bodies: dict) -> list:
             if not e.get("zh_path") or not (root / e.get("zh_path", "")).exists():
                 errs.append(f"{key}: zh=translated 但缺 {e.get('zh_path')!r}")
             else:
-                _fm, body = read_body_doc(root / e["zh_path"])
+                zh_path = root / e["zh_path"]
+                fm, body = read_body_doc(zh_path)
                 if not body.strip():
                     errs.append(f"{key}: zh=translated 但正文为空")
                 elif e.get("translator") == "native" and not _CJK.search(body):
                     errs.append(f"{key}: translator=native 但正文里没有汉字")
+                elif (en == "ok" and en_fm is not None and e.get("translator") != "native"
+                      and not _title_text(fm.get("original_title"))
+                      and _body_original_title(root, zh_path, en_fm, indexed_titles)):
+                    errs.append(f"{e['zh_path']}: 译文缺少已知的 original_title")
     return errs
 
 
@@ -2748,8 +2830,21 @@ def fetch_bodies(root: Path, rows: list, bodies: dict, *, fetch: Callable,
         # 英文原文 / 抓取失败：写英文侧，保留已有的真实中文译文
         en_rel = f"docs/articles/{vendor}/{slug}.en.md"
         cap = _kept_captured(prev.get("en_path") or "", body)
-        fm = {"vendor": vendor, "title": r.get("original_title") or ex["title"] or r.get("title", ""),
-              "original_title": r.get("original_title", ""), "url": norm,
+        original_title = _title_text(r.get("original_title"))
+        if not original_title and en_status == "ok" and not frag:
+            original_title = _matching_english_title(ex["title"], r.get("title", ""))
+        if not original_title and prev.get("en_path") == en_rel and (root / en_rel).is_file():
+            # A refresh with less evidence must not discard the prior original,
+            # but a damaged snapshot must not prevent a fresh capture either.
+            try:
+                prior, _ = read_body_doc(root / en_rel)
+            except (OSError, ValueError):
+                pass
+            else:
+                if prior.get("url") and bodies_key(vendor, prior["url"]) == key:
+                    original_title = _title_text(prior.get("original_title"))
+        fm = {"vendor": vendor, "title": original_title or ex["title"] or r.get("title", ""),
+              "original_title": original_title, "url": norm,
               "date": ex["date"] or r.get("date", ""), "lang": "en", "captured": cap,
               "extractor": "readability-v1", "status": en_status,
               "body_sha": body_sha_of(body)}
@@ -2943,7 +3038,7 @@ def preview_furniture(body: str, page_url: str) -> tuple[list[tuple[int, str, st
 
 
 def translation_qc_pair(root: Path, zh_rel: str, *,
-                        links_advisory: bool = False, indexed_originals: dict | None = None) -> dict:
+                        links_advisory: bool = False, indexed_titles: dict | None = None) -> dict:
     """检查一篇中文译文与同名 `.en.md` 的机械不变量；只读，不写任何文件。"""
     zh_path = root / zh_rel
     try:
@@ -2963,10 +3058,10 @@ def translation_qc_pair(root: Path, zh_rel: str, *,
 
     hard: list[str] = []
     warn: list[str] = []
-    expected = _body_original_title(root, zh_path, en_fm, indexed_originals)
-    if expected and not fm.get("original_title"):
+    expected = _body_original_title(root, zh_path, en_fm, indexed_titles)
+    if expected and not _title_text(fm.get("original_title")):
         hard.append("译文缺少已知的 original_title")
-    elif expected and fm.get("translator") in {"mt", "llm"} and fm["original_title"] != expected:
+    elif expected and fm.get("translator") in {"mt", "llm"} and _title_text(fm["original_title"]) != expected:
         hard.append("自动译文的 original_title 与原文不一致")
     hard.extend(_translation_code_issues(en, zh, en_fm.get("url", "")))
     if fm.get("translator") == "agent":
@@ -3003,14 +3098,14 @@ def translation_qc(root: Path, rel_paths: Iterable[str], *,
     files: list[dict] = []
     skipped = 0
     by_translator: Counter = Counter()
-    indexed_originals = _indexed_body_originals(root)
+    indexed_titles = _indexed_body_titles(root)
     for raw in rel_paths:
         rel = str(raw).replace("\\", "/")
         if not rel.endswith(".md") or rel.endswith(".en.md") or rel in seen:
             continue
         seen.add(rel)
         r = translation_qc_pair(root, rel, links_advisory=links_advisory,
-                                indexed_originals=indexed_originals)
+                                indexed_titles=indexed_titles)
         if r.get("skipped"):
             skipped += 1
             continue
@@ -3032,6 +3127,7 @@ def reconcile_translations(root: Path, bodies: dict) -> int:
     用于「子代理只写 .md、控制者单点写 ledger」的并发安全收口（避免多进程抢
     bodies.json）。translator 取该 .md frontmatter 里的值（缺省 agent）。
     """
+    indexed_titles = _indexed_body_titles(root)
     n = 0
     for key, e in bodies.items():
         if e.get("en_status") != "ok" or e.get("zh_status") == "translated":
@@ -3045,6 +3141,8 @@ def reconcile_translations(root: Path, bodies: dict) -> int:
         except (ValueError, OSError):
             continue
         if body.strip() and strip_page_furniture(body, fm.get("url") or key.split("\t", 1)[1]).strip():
+            if fm.get("translator") != "native":
+                _restore_translation_original_title(root, e, p, indexed_titles)
             e["zh_path"] = rel
             e["zh_status"] = "translated"
             e["translator"] = fm.get("translator", "agent")
@@ -3058,7 +3156,7 @@ class EmptyTranslationError(ValueError):
 
 def mark_translated(root: Path, bodies: dict, *, key: str, zh_body_md: str,
                     translator: str, today: str, en_fm: dict | None = None,
-                    indexed_originals: dict | None = None) -> None:
+                    indexed_titles: dict | None = None) -> None:
     """把已译好的中文正文落 `.md` 并更新 ledger（不含任何翻译逻辑）。"""
     e = bodies[key]
     vendor = key.split("\t", 1)[0]
@@ -3074,14 +3172,14 @@ def mark_translated(root: Path, bodies: dict, *, key: str, zh_body_md: str,
     if en_fm is None:
         en_path = root / (e.get("en_path") or "")
         en_fm = read_body_doc(en_path)[0] if en_path.is_file() else {}
-    original_title = _body_original_title(root, zh_path, en_fm, indexed_originals)
+    original_title = _body_original_title(root, zh_path, en_fm, indexed_titles)
     if translator == "agent" and zh_path.is_file():
         # 升级译文时保留人工校定过的原题。--zh-file 也可以是尚无 frontmatter 的正文草稿。
         try:
             previous, _ = read_body_doc(zh_path)
         except ValueError:
             previous = {}
-        original_title = previous.get("original_title") or original_title
+        original_title = _title_text(previous.get("original_title")) or original_title
     fm = {"vendor": vendor, "title": e.get("title", ""), "original_title": original_title,
           "url": key.split("\t", 1)[1], "date": e.get("date", ""), "lang": "zh", "captured": today,
           "extractor": "readability-v1", "translator": translator, "status": "translated",
@@ -3245,7 +3343,7 @@ def translate_bodies_llm(root: Path, bodies: dict, translate: Callable, *,
     keys = pending_translation_keys(bodies)
     if only_keys is not None:
         keys = [key for key in keys if key in only_keys]
-    indexed_originals = _indexed_body_originals(root) if keys else {}
+    indexed_titles = _indexed_body_titles(root) if keys else {}
     done = 0
     attempted = 0
     st = stats
@@ -3344,7 +3442,7 @@ def translate_bodies_llm(root: Path, bodies: dict, translate: Callable, *,
             continue                       # 校验不过：宁缺毋残
         try:
             mark_translated(root, bodies, key=key, zh_body_md=zh, translator=translator,
-                            today=today, en_fm=en_fm, indexed_originals=indexed_originals)
+                            today=today, en_fm=en_fm, indexed_titles=indexed_titles)
         except EmptyTranslationError:
             if st is not None:
                 st["rejected"] += 1
