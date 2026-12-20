@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 1054060edb98
+body_sha: d6f2a2c1ff46
 ---
 
 # Building an AI WebTV
@@ -382,42 +382,5 @@ We hope you enjoyed watching the AI WebTV stream and that it will inspire you to
 As this was a first trial, a lot of things were not the focus of the tech demo: generating longer and more varied sequences, adding audio (sound effects, dialogue), generating and orchestrating complex scenarios, or letting a language model agent have more control over the pipeline.
 
 Some of these ideas may make their way into future updates to the AI WebTV, but we also can’t wait to see what the community of researchers, engineers and builders will come up with!
-
-## Models mentioned in this article 4
-
-## Spaces mentioned in this article 5
-
-More Articles from our Blog
-
-open-source
-
-diffusers
-
-generative
-
-## Introducing Modular Diffusers - Composable Building Blocks for Diffusion Pipelines
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1677857909367-624ef9ba9d608e459387b34e.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/63df091910678851bb0cd0e0/FUXFt0C-rUFSppIAu5ZDN.png)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1630334896986-6126e46848005fa9ca5c578c.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1649681653581-5f7fbd813e94f16a85448745.jpeg)
-
-55
-
-March 5, 2026
-
-ethics
-
-text-generation
-
-guide
-
-## Visible Watermarking with Gradio
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1626214544196-60c757ea5f9a76ab3f844f12.png)
-
-21
-
-September 15, 2025
 
 ### Community

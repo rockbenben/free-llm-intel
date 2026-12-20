@@ -5104,3 +5104,77 @@ class TestReferenceLabelBackfill(unittest.TestCase):
         self.assertEqual(found, (1,))
         self.assertEqual(changed, prose.replace('- [[1]]() :', '- [1] :'))
         self.assertEqual(repair_empty_reference_labels(changed, {1, 3, 4, 5}), (changed, ()))
+
+
+class TestHuggingFaceZoomFigures(unittest.TestCase):
+    def test_original_article_figures_only_no_examples_remote_widgets_or_ambiguous_numbering(self):
+        from ops.corpus_audit import hf_author_zoom_figures
+        def fig(number, src):
+            return (f'<figure><medium-zoom src="{src}"></medium-zoom>'
+                    f'<figcaption>Figure {number}. Sample</figcaption></figure>')
+        body = '\n'.join([
+            fig(1, 'assets/real_demo/overview.png'),
+            fig(2, 'https://unverified.example/image.png'),
+            fig(3, 'assets/../hidden.png'),
+            '~~~md', fig(4, 'assets/example/image.png'), '~~~',
+            fig(5, 'assets/demo/one.png'),
+            fig(5, 'assets/demo/two.png'),
+            fig(6, '/blog/assets/team/example.webp'),
+        ])
+        self.assertEqual(hf_author_zoom_figures(body), {
+            1: 'https://huggingface.co/blog/assets/real_demo/overview.png',
+            6: 'https://huggingface.co/blog/assets/team/example.webp',
+        })
+
+
+class TestExactCaptionGalleries(unittest.TestCase):
+    def test_hf_related_footer_keeps_author_links_community_and_ambiguous_tails(self):
+        from fulltext import furniture_drops
+
+        pre = ["## Resources", "- [Author’s resource](https://example.test/)",
+               "## Models mentioned in this article 2"]
+        card = ["guide", "## A recommendation", "- ![](https://huggingface.co/avatars/a.svg)",
+                "- +2", "15", "March 7, 2025"]
+        heading = ["More Articles from our Blog"]
+        footer = heading + card + card
+        post = ["### Community", "Reader contribution"]
+        url = "https://huggingface.co/blog/a-normal-article"
+        combined = pre + footer + post
+        self.assertEqual([line for i, line in enumerate(combined) if furniture_drops(combined, url).get(i) != "R25"],
+                         pre[:2] + post)
+        fence = chr(96) * 3
+        for unchanged in (pre + heading + card + post, pre + footer + ["An author note"] + post,
+                          pre + [fence] + footer + [fence] + post, pre + card + post):
+            self.assertNotIn("R25", furniture_drops(unchanged, url).values())
+        self.assertNotIn("R25", furniture_drops(combined, "https://example.test/blog/post").values())
+
+    def test_caption_only_table_restores_verified_images_in_column_order(self):
+        from ops.corpus_audit import restore_caption_table_images
+
+        left, right = "Figure 23. Absolute latency", "Figure 24. Relative latency"
+        a, b = "https://example.test/absolute.svg", "https://example.test/relative.png"
+        header = f"| {left} | {right} |"
+        table = header + "\n| :--- | ---: |"
+        verified = {(left, right): (a, b)}
+        fixed, restored = restore_caption_table_images(table, verified)
+        self.assertEqual(fixed, table + f"\n| ![{left}]({a}) | ![{right}]({b}) |")
+        self.assertEqual(restored, ((left, right),))
+        for unchanged in (fixed, table + "\n\n" + table, "```md\n" + table + "\n```",
+                          f"| {right} | {left} |\n| --- | --- |", table + "\n| existing | row |"):
+            self.assertEqual(restore_caption_table_images(unchanged, verified), (unchanged, ()))
+
+    def test_exact_caption_gallery_skips_prose_reused_figure_number_and_examples(self):
+        from ops.corpus_audit import restore_caption_galleries
+        caption = '* Figure 5: Model ratings *'
+        prose = ('Figure 5. The text above describes a different example.\n\n'
+                 '* Figure 5: Repeated feature plots *\n\n~~~md\n'
+                 + caption + '\n~~~\n\n' + caption + '\n')
+        assets = ('https://assets.example/rating-a.png', 'https://assets.example/rating-b.png')
+        patched, applied = restore_caption_galleries(prose, {caption: assets})
+        self.assertEqual(applied, (caption,))
+        self.assertEqual(patched.count(caption), 2)
+        self.assertNotIn(assets[0], patched.split('~~~')[1])
+        self.assertEqual([patched.count(u) for u in assets], [1, 1])
+        self.assertIn('rating-b.png)\n\n' + caption, patched)
+        self.assertEqual(restore_caption_galleries(patched, {caption: assets}), (patched, ()))
+        self.assertEqual(restore_caption_galleries(prose + '\n' + caption, {caption: assets})[1], ())

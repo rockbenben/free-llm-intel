@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: fa7aab7b8117
+body_sha: d06b0834ed2f
 ---
 
 # Exploring Quantization Backends in Diffusers
@@ -469,47 +469,6 @@ Here's a quick guide to choosing a quantization backend:
 Quantization significantly lowers the barrier to entry for using large diffusion models. Experiment with these backends to find the best balance of memory, speed, and quality for your needs.
 
 *Acknowledgements: Thanks to [Chunte](https://huggingface.co/Chunte) for providing the thumbnail for this post.*
-
-## Models mentioned in this article 1
-
-## Spaces mentioned in this article 1
-
-## Collections mentioned in this article 1
-
-More Articles from our Blog
-
-guide
-
-diffusers
-
-quantization
-
-## (LoRA) Fine-Tuning FLUX.1-dev on Consumer Hardware
-
-- ![](https://huggingface.co/avatars/e5b8331c9a96cd96b679f38afd30422e.svg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/63ce875d199b36f7552d4f07/bpUrvhXDagzRqZ3vxTcSF.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1649681653581-5f7fbd813e94f16a85448745.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6141a88b3a0ec78603c9e784/DJsxSmWV39M33JFheLobC.jpeg)
-- +1
-
-107
-
-June 19, 2025
-
-guide
-
-diffusers
-
-quantization
-
-## Bringing Nunchaku 4-bit Diffusion Inference to Diffusers
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/655647bf2f76548766fce60f/mZhWuhJb-bzlzp-C3VoO_.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1649681653581-5f7fbd813e94f16a85448745.jpeg)
-
-69
-
-July 23, 2026
 
 ### Community
 

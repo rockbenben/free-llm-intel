@@ -137,6 +137,9 @@ class TestPageFurnitureStrip(unittest.TestCase):
             "R22": ("www.modular.com/blog/x", "Oops! Something went wrong while submitting the form."),
             "R23": ("inference.net/blog/x", "# Title\nA\nAmar Singh"),
             "R24": ("github.com/groq/groq-changelog/commit/abc123", "## 0 commit comments\nComments\n0\n(\n0\n)"),
+            "R25": (hf, "More Articles from our Blog\n"
+                    "guide\n## First card\n- ![](https://huggingface.co/avatars/one.svg)\n4\nMarch 1, 2025\n"
+                    "guide\n## Second card\n- ![](https://huggingface.co/avatars/two.svg)\n5\nMarch 2, 2025"),
         }
         tree = ast.parse(Path(ft.__file__).read_text(encoding="utf-8"))
         declared = {n.value for n in ast.walk(tree) if isinstance(n, ast.Constant)

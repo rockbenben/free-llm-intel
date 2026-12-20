@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: e23da273e97d
+body_sha: 0d35bee32191
 ---
 
 # Run ComfyUI workflows for free with Gradio on Hugging Face Spaces
@@ -517,40 +517,6 @@ The demo we have built with this tutorial is live on Hugging Face Spaces. Come p
 ## 5. Conclusion
 
 😮‍💨, that's all! I know it is a bit of work, but the reward is an easy way to share your workflow with a simple UI and free inference to everyone! As mentioned before, the goal is to automate and streamline this process as much as possible in early 2025! Happy holidays 🎅✨
-
-## Spaces mentioned in this article 1
-
-More Articles from our Blog
-
-gradio
-
-workflows
-
-automatic1111
-
-## Rebuilding AUTOMATIC1111 with Gradio Workflow
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1624431552569-noauth.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1621947938344-noauth.png)
-
-71
-
-September 10, 2026
-
-gradio
-
-workflows
-
-tutorial
-
-## Wire It, Run It, Deploy It: AI Workflows in Gradio
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1624431552569-noauth.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1621947938344-noauth.png)
-
-49
-
-August 25, 2026
 
 ### Community
 

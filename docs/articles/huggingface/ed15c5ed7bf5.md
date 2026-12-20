@@ -9,7 +9,7 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 1bdffe0d7e62
+body_sha: f00250b1b1dc
 ---
 
 # 案例研究：用 Hugging Face Infinity 与现代 CPU 实现毫秒级延迟
@@ -39,6 +39,8 @@ Hugging Face Infinity 由 2 个主要服务组成：
 
 Infinity Container 专为在目标硬件架构上运行而构建，并暴露一个 HTTP /predict 端点用于推理。
 
+![Infinity Overview](https://huggingface.co/blog/assets/46_infinity_cpu_performance/overview.png)
+
 Figure 1. Infinity Overview
 
 一个 Infinity Container 被设计为服务 1 个模型和 1 个任务。任务对应 [Transformers Pipelines 文档](https://huggingface.co/docs/transformers/master/en/main_classes/pipelines)中定义的机器学习任务。撰写本文时，支持的任务包括特征提取/文档嵌入、排序、序列分类和 token 分类。
@@ -48,6 +50,8 @@ Figure 1. Infinity Overview
 ## 基准测试
 
 推理性能基准常常只测量模型执行本身。在这篇博客中，以及在讨论 Infinity 性能时，我们始终测量端到端管道，包括预处理、预测和后处理。在与其他延迟测量比较时请记住这一点。
+
+![Infinity End-to-End Pipeline](https://huggingface.co/blog/assets/46_infinity_cpu_performance/pipeline.png)
 
 Figure 2. Infinity End-to-End Pipeline
 
@@ -100,6 +104,8 @@ curl --request POST `-i` \
 
 下面是 infinity 以 batch size 1 运行在 2 个物理核心上的吞吐对比，对照组为原版 transformers。
 
+![Throughput: Infinity vs Transformers](https://huggingface.co/blog/assets/46_infinity_cpu_performance/throughput.png)
+
 Figure 3. Throughput: Infinity vs Transformers
 
 | Sequence Length | Infinity | Transformers | improvement |
@@ -116,6 +122,8 @@ Figure 3. Throughput: Infinity vs Transformers
 ### 延迟
 
 下面是 Hugging Face Infinity 在 2 个物理核心、Batch Size 1 下某次实验的延迟结果。值得注意的是 Infinity 的稳健与恒定——p95、p99 或 p100（最大延迟）的偏离极小。基准中的其他实验也印证了这一结果。
+
+![Latency (Batch=1, Physical Cores=2)](https://huggingface.co/blog/assets/46_infinity_cpu_performance/latency.png)
 
 Figure 4. Latency (Batch=1, Physical Cores=2)
 

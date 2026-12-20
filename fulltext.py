@@ -535,6 +535,56 @@ def _hf_author_drops(text: Sequence[str], visible: Sequence[int], drop: dict[int
     return out
 
 
+_HF_RELATED_LABEL = "More Articles from our Blog"
+_HF_RELATED_TAG = re.compile(r"[a-z0-9]+(?:[-_.][a-z0-9]+)*")
+_HF_RELATED_DATE = re.compile(
+    r"(?:January|February|March|April|May|June|July|August|September|October|November|December)"
+    r" (?:[1-9]|[12][0-9]|3[01]), 20[0-9]{2}")
+_HF_RELATED_AVATAR = re.compile(
+    r"- !\[\]\(https://(?:cdn-avatars\.huggingface\.co/|huggingface\.co/avatars/)[^)\s]+\)")
+_HF_RELATED_ENTITY = re.compile(
+    r"## (?:Models|Datasets|Spaces|Papers|Collections) mentioned in this article [1-9][0-9]*")
+
+
+def _hf_related_card_drops(text: Sequence[str], visible: list[int]) -> dict[int, str]:
+    """Recognise a complete BlogThumbnail footer, never an isolated label.
+
+    Each card looks like tags, an H2 headline, author avatar(s), optional
+    overflow count, reaction count, and date. If any tail content cannot
+    be classified, leave the whole block unchanged.
+    """
+    if text.count(_HF_RELATED_LABEL) != 1:
+        return {}
+    start = text.index(_HF_RELATED_LABEL)
+    end = next((i for i in range(start + 1, len(text))
+                if text[i] == "### Community"), len(text))
+    i, cards = start + 1, 0
+    while i < end:
+        tag = i
+        while i < end and _HF_RELATED_TAG.fullmatch(text[i]) and i - tag < 12:
+            i += 1
+        if i == tag or i >= end or not re.fullmatch(r"## [^#].*", text[i]):
+            return {}
+        i += 1
+        first = i
+        while i < end and _HF_RELATED_AVATAR.fullmatch(text[i]):
+            i += 1
+        if i == first:
+            return {}
+        if i < end and re.fullmatch(r"- \+[1-9][0-9]*", text[i]):
+            i += 1
+        if (i + 1 >= end or not re.fullmatch(r"[0-9]{1,6}", text[i])
+                or not _HF_RELATED_DATE.fullmatch(text[i + 1])):
+            return {}
+        i += 2
+        cards += 1
+    if cards < 2:
+        return {}
+    while start > 0 and _HF_RELATED_ENTITY.fullmatch(text[start - 1]):
+        start -= 1
+    return {visible[j]: "R25" for j in range(start, end)}
+
+
 def _hf_widget_drops(lines: Sequence[str], visible: list[int], fenced: set[int],
                      page_path: str) -> dict[int, str]:
     """围栏行作为匹配边界保留，围栏中的文本不参与识别。"""
@@ -640,6 +690,7 @@ def _hf_widget_drops(lines: Sequence[str], visible: list[int], fenced: set[int],
                 drop[visible[bare_dash]] = "R14"
             drop.update(authors)
     if page_path.startswith("/blog/"):
+        drop.update(_hf_related_card_drops(text, visible))
         # HF renders entity navigation for mobile and desktop. Keep the first
         # occurrence and every actual entity link/comment. Only remove an empty
         # terminal run whose headings repeat the exact earlier title and count.
@@ -678,6 +729,7 @@ def furniture_drops(lines, page_url: str = ""):
     R22 claude.com / modular.com 的断链分享条与隐藏 Webflow 表单状态反馈。
     R23 inference.net 标题后与作者同首字母的纯字母头像占位。
     R24 github.com commit 页面的仓库头部与末尾评论计数 UI 框。
+    R25 Hugging Face 博客末尾结构完整的推荐卡片。
     """
     fenced, first_head = _fence_mask(lines)
     first_h1 = next((i for i, l in enumerate(lines)

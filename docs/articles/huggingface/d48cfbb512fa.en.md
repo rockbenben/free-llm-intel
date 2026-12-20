@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-06
 extractor: readability-v1
 status: ok
-body_sha: e8245b736fb6
+body_sha: a968ed6ece51
 ---
 
 # Using LoRA for Efficient Stable Diffusion Fine-Tuning
@@ -147,43 +147,6 @@ The quest for easy fine-tuning is not new. In addition to Dreambooth, [*textual 
 [Pivotal Tuning](https://arxiv.org/abs/2106.05744) is a method that tries to combine Textual Inversion with LoRA. First, you teach the model a new concept using Textual Inversion techniques, obtaining a new token embedding to represent it. Then, you train that token embedding using LoRA to get the best of both worlds.
 
 We haven't explored Pivotal Tuning with LoRA yet. Who's up for the challenge? 🤗
-
-## Models mentioned in this article 1
-
-## Spaces mentioned in this article 2
-
-More Articles from our Blog
-
-guide
-
-collaboration
-
-diffusers
-
-## LoRA training scripts of the world, unite!
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/638f308fc4444c6ca870b60a/Q11NK-8-JbiilJ-vk2LAR.png)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1649143001781-624bebf604abc7ebb01789af.jpeg)
-
-80
-
-January 2, 2024
-
-diffusers
-
-stable-diffusion
-
-dreambooth
-
-## Training Stable Diffusion with Dreambooth using Diffusers
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1600014820272-5ec0135ded25d76864d553f1.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1617264212503-603d25b75f9d390ab190b777.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1675508716308-noauth.jpeg)
-
-32
-
-November 7, 2022
 
 ### Community
 

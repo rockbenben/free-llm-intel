@@ -3456,6 +3456,7 @@ trainer = TorchTrainer(
 <h2>Faster: a year of improving tokenizers performance</h2>
 <p>2026 has seen an epic push towards making open-source tokenizers fast and efficient. Inspired by each other, the whole ecosystem got better and faster.</p>
 <p><em>Figure 1: Single-thread encode throughput of each library's releases, by release date. <a href="https://huggingface.co/spaces/tokenizers-community/tokenizers-v1-benchmarks/blob/main/README.md#figure-1-throughput-of-each-librarys-releases">Code and command</a>, <a href="https://huggingface.co/datasets/tokenizers-community/tokenizers-v1-benchmarks/tree/main/race">results</a>.</em></p>
+<p><a href="https://tokenizers-community-tokenizers-throughput-race.static.hf.space/?theme=light">Open the official interactive chart</a></p>
 <p>With the v1.0.0 release, huggingface tokenizers got up to 50x faster than the previous stable release (0.23). <a href="https://huggingface.co/blog/tokenizers-v1-release#technical-deep-dive">Dive into the details</a> at the end of this post.</p>
 <p>We drew inspiration from others' work:</p>
 <ul><li>our SIMD pre-tokenizer follows <a href="https://doi.org/10.1109/HPCA.2012.6169041">Parabix</a> (Cameron et al.) and <a href="https://doi.org/10.1145/3725843.3756052">Interleaved Bitstream Execution for Multi-Pattern Regex Matching on GPUs</a> (MICRO'25) (<a href="https://github.com/huggingface/tokenizers/blob/b592ad5138fef59e3353fd4ead7be5cf16768bf9/tokenizers/bitcannon/mask_splitter_spec.md?plain=1#L8-L11">source</a>);</li><li>our word cache borrows from <a href="https://abseil.io/about/design/swisstables">Swiss Tables</a> and <a href="https://github.com/marcelroed/gigatoken">gigatoken</a>'s pre-token cache (<a href="https://github.com/huggingface/tokenizers/blob/b592ad5138fef59e3353fd4ead7be5cf16768bf9/tokenizers/tk-encode/src/utils/word_cache.rs#L40-L52">source</a>);</li><li>our vocabulary lookups use <a href="https://github.com/RagnarGrootKoerkamp/PtrHash">PtrHash</a> perfect hashing (<a href="https://github.com/huggingface/tokenizers/blob/b592ad5138fef59e3353fd4ead7be5cf16768bf9/tokenizers/tk-encode/src/utils/perfect_hash.rs#L10">source</a>).</li></ul>
@@ -3467,6 +3468,7 @@ trainer = TorchTrainer(
 <p>We took every distinct tokenizer among the 50,000 most downloaded models on the Hub (3,611 tokenizers, 1.4 billion monthly downloads) and compared v1 against 0.23.3:</p>
 <ul><li>the 143 most used, covering 90% of tokenizer downloads, on 4 million FineWeb and FineWeb 2 documents in 1,914 languages;</li><li>every tokenizer with a chat template (about 1,500) on 120,677 chat and agent conversations;</li><li>all 3,611 on a 64,000-document sample plus Unicode edge cases.</li></ul>
 <p><em>Figure 2: Share of encodes where tokenizers v1 gives the same ids as 0.23.3. <a href="https://huggingface.co/spaces/tokenizers-community/tokenizers-parity">Code</a>, <a href="https://huggingface.co/datasets/tokenizers-community/tokenizers-parity-results">results</a>.</em></p>
+<p><a href="https://tokenizers-community-tokenizers-v1-parity.static.hf.space/?theme=light">Open the official interactive chart</a></p>
 <p><strong>v1 gives exactly the same ids as 0.23 in 99.99% of encodes</strong> (one encode is one document through one tokenizer), on FineWeb and on the conversations alike.</p>
 <p>The differences are concentrated in rare scripts only on BERT-style tokenizers: Newa, Cree and Canadian Syllabics, Telugu, Tamil, Balinese, Thai, Kannada, Linear A, Braille, Myanmar and Hebrew. They come from punctuation and Unicode tables which were updated in v1, and are tracked in <a href="https://github.com/huggingface/tokenizers/issues/2728">#2728</a>, <a href="https://github.com/huggingface/tokenizers/issues/2729">#2729</a> and <a href="https://github.com/huggingface/tokenizers/issues/2730">#2730</a>.</p>
 <p>The data and code to reproduce this are in <a href="https://huggingface.co/blog/tokenizers-v1-release#parity-check">the appendix</a>.</p>
@@ -3481,6 +3483,7 @@ trainer = TorchTrainer(
 <ul><li><strong>2.1× smaller</strong> native library in the Python wheel on Linux and macOS (1.7× on Windows, 5× on musl);</li><li><strong>2.7× less memory</strong> in the Rust API: Llama 3's tokenizer keeps 9.8 MiB, down from 27.1 MiB in 0.23.</li></ul>
 <h3>In every language</h3>
 <p>We take extra care about making tokenizers faster on all Unicode scripts, covering most of humanity's written languages.</p>
+<p><img src="https://huggingface.co/buckets/tokenizers-community/blog-assets/resolve/v1-announcement/speedup-by-language-light.webp" alt="Single-thread encode speedup of tokenizers 1.0 over 0.23. Code and command(https://huggingface.co/spaces/tokenizers-comm"></p>
 <p><em>Figure 3: Single-thread encode speedup of tokenizers 1.0 over 0.23. <a href="https://huggingface.co/spaces/tokenizers-community/tokenizers-v1-benchmarks/blob/main/README.md#figure-3-speedup-by-language">Code and command</a>, <a href="https://huggingface.co/datasets/tokenizers-community/tokenizers-v1-benchmarks/tree/main/languages">results</a>.</em></p>
 <h2>What's next</h2>
 <p>This release is only a beginning. Here's what you should expect next:</p>
@@ -3495,6 +3498,7 @@ trainer = TorchTrainer(
 <p>In this section, we give more details about the optimizations behind the <a href="https://huggingface.co/blog/tokenizers-v1-release#faster-a-year-of-improving-tokenizers-performance">up to 50× speedup</a> of <code>tokenizers</code> v1:</p>
 <ul><li><strong>SIMD pre-tokenization</strong> (<code>bitcannon</code>) splits text into words without a regex engine.</li><li><strong>Compact vocabulary lookups</strong>: perfect-hash tables for the vocabulary and the merges.</li><li><strong>Fast added-token matching</strong>: a SIMD scan that skips text where no added token can start.</li><li><strong>Caching in front of the BPE merge</strong>: words known to be a single token, or already seen, skip the BPE merges entirely.</li><li><strong>Faster BPE merges</strong>: cheaper pair lookups, and the right merge algorithm for each word length.</li><li><strong>No allocations</strong> on the hot path, thanks to reusable scratch buffers.</li><li><strong>Multi-threading</strong>: how batches and long inputs are split across threads.</li></ul>
 <p>Here is how they stack up, from the input text to the token ids:</p>
+<p><img src="https://huggingface.co/buckets/tokenizers-community/blog-assets/resolve/v1-announcement/annex/overview-light.webp" alt="How the optimizations stack up. Each box is explained in one of the sections below."></p>
 <p><em>Figure 4: How the optimizations stack up. Each box is explained in one of the sections below.</em></p>
 <h3>1. SIMD bitstreams (<code>bitcannon</code>) &amp; dropping the Unicode dependency</h3>
 <p>Most tokenizers have a step called &quot;pre-tokenization&quot;, where the input text is split into smaller words, easier and faster to process with tokenization algorithms. Pre-tokenization is traditionally expressed as a regular expression, or &quot;regex&quot;: a small language for describing text patterns. Regexes are easy to write and very flexible, which gives model authors a lot of freedom in how they pre-tokenize text.</p>
@@ -3510,6 +3514,7 @@ trainer = TorchTrainer(
 <p><strong><code>bitcannon</code> has zero runtime dependencies</strong>:</p>
 <ul><li>Offline, a small generator (<code>bitmap_gen</code>) queries Oniguruma once across all <strong>1,114,112</strong> Unicode 16 codepoints so classification is <strong>byte-for-byte identical</strong> to v0.23.</li><li>It compresses those 1.1M codepoints into flat, cache-friendly lookup tables (<code>atom_tables.rs</code>) totaling just <strong>35.5 KiB</strong> (<code>36,388 B</code>) in <code>.rodata</code>.</li></ul>
 <p>Overall, the size of the pre-tokenization code in the compiled binary was reduced by a factor 13.</p>
+<p><img src="https://huggingface.co/buckets/tokenizers-community/blog-assets/resolve/v1-announcement/annex/bloat-light.webp" alt="Binary size of the pre-tokenization component in the compiled library, v0.23.1 vs v1"></p>
 <p><em>Figure 6: Binary size of the pre-tokenization component in the compiled library, v0.23.1 vs v1</em></p>
 <p><strong>PRs:</strong> <a href="https://github.com/huggingface/tokenizers/pull/2150">#2150</a> (SIMD UTF-8 classifier + <code>bitmap_gen</code>, drops <code>onig</code>) · <a href="https://github.com/huggingface/tokenizers/pull/2257">#2257</a>, <a href="https://github.com/huggingface/tokenizers/pull/2263">#2263</a>, <a href="https://github.com/huggingface/tokenizers/pull/2567">#2567</a> (Tekken, literals, Kimi K2) · <a href="https://github.com/huggingface/tokenizers/pull/2434">#2434</a>, <a href="https://github.com/huggingface/tokenizers/pull/2650">#2650</a> (<code>bitcannon</code> + RVV SIMD) · <a href="https://github.com/huggingface/tokenizers/pull/2472">#2472</a> (drop <code>unicode-normalization-alignments</code>) · <a href="https://github.com/huggingface/tokenizers/pull/2558">#2558</a> (Unicode 16 parity tables).</p>
 <h3>2. Compact vocabulary lookups: perfect hashing (<code>PtrHash</code>)</h3>
@@ -3519,10 +3524,12 @@ trainer = TorchTrainer(
 <p>Local: the lookup reads one 16-byte entry, a 64-bit key and the token id, instead of following pointers. Compact: for GPT-2 the index that finds the slot of a token takes 16 KB for 50,257 tokens, about 2.6 bits per token. We use <a href="https://github.com/RagnarGrootKoerkamp/PtrHash">PtrHash</a> (<a href="https://arxiv.org/abs/2502.15539">paper</a>) to build it. Our tables keep about 1% of empty slots, which makes lookups cheaper.</p>
 <p>One catch: a perfect hash only promises anything for the keys it was built on. A word that is not in the vocabulary still lands on some slot. So the entry stores the full key, and a lookup ends with one comparison. Equal means hit, different means the word is not a token.</p>
 <p>Short words skip the hashing work: a word of up to 7 bytes is packed into the 64-bit key itself, with its length in the top byte. The same structure holds the merge table of BPE and the added tokens.</p>
+<p><img src="https://huggingface.co/buckets/tokenizers-community/blog-assets/resolve/v1-announcement/annex/perfect-hash-light.webp" alt="Looking up four words in the GPT-2 vocabulary. The index is rebuilt at every load, so the slot numbers change from one r"></p>
 <p><em>Figure 7: Looking up four words in the GPT-2 vocabulary. The index is rebuilt at every load, so the slot numbers change from one run to the next. The token ids don't.</em></p>
 <p>In numbers, for Llama 3:</p>
 <ul><li><strong>Tiny index:</strong> the 128,000 base tokens need a <strong>41.7 KiB</strong> index (<strong>2.67 bits per token</strong>). Llama 3's 4 perfect hash tables (<code>393,846</code> keys in all) take <strong>128.2 KiB</strong> of index together.</li><li><strong>One flat 16-byte entry:</strong> <code>[ 8-byte key | 4-byte (31-bit id + 1 fold bit) | 4-byte padding ]</code>.</li></ul>
 <p><em>Figure 8 (animated): Two lookups in GPT-2's vocabulary. PtrHash turns the word into a slot, and one comparison with the word kept there decides: <code> the</code> is a hit, <code> tokenizers</code> lands on the slot of <code> rigid</code> and misses.</em></p>
+<p><img src="https://huggingface.co/buckets/tokenizers-community/blog-assets/resolve/v1-announcement/annex/memory-light.webp" alt="Memory a loaded Llama 3 tokenizer keeps in the Rust API, 0.23.2 against v1.0.0-rc.6, with v1 split by component."></p>
 <p><em>Figure 9: Memory a loaded Llama 3 tokenizer keeps in the Rust API, 0.23.2 against v1.0.0-rc.6, with v1 split by component.</em></p>
 <p><strong>PRs:</strong> <a href="https://github.com/huggingface/tokenizers/pull/2188">#2188</a>, <a href="https://github.com/huggingface/tokenizers/pull/2321">#2321</a> (<code>BucketVocabStore</code> / <code>PtrHash</code>) · <a href="https://github.com/huggingface/tokenizers/pull/2613">#2613</a> (single-pass vocab build) · <a href="https://github.com/huggingface/tokenizers/pull/2826">#2826</a>, <a href="https://github.com/huggingface/tokenizers/pull/2845">#2845</a> (edge-case &amp; alignment fixes).</p>
 <h3>3. Fast added-token matching: a SIMD first-byte scan</h3>
@@ -3545,6 +3552,7 @@ trainer = TorchTrainer(
 <p>An encode takes the fastest path first: fold, then cache, then merge. Here is one real line through GPT-2, twice.</p>
 <p><em>Figure 13 (animated): Five pre-tokens of Carroll's Jabberwocky line through GPT-2, twice in the same process.</em></p>
 <p>On English text, 9 pre-tokens in 10 fold, and only 3% reach the merge loop. Chinese and Russian have far fewer whole-token pre-tokens: 16% to 54% of them need the merge loop.</p>
+<p><img src="https://huggingface.co/buckets/tokenizers-community/blog-assets/resolve/v1-announcement/annex/word-paths-light.webp" alt="Share of the pre-tokens that get answered per cache level."></p>
 <p><em>Figure 14: Share of the pre-tokens that get answered per cache level.</em></p>
 <p><strong>PRs:</strong> <a href="https://github.com/huggingface/tokenizers/pull/2241">#2241</a> (<code>prove_fold</code>, <code>SparseFold</code>, <code>ByteLevelFold</code>) · <a href="https://github.com/huggingface/tokenizers/pull/2310">#2310</a> (load-time fold decision) · <a href="https://github.com/huggingface/tokenizers/pull/2765">#2765</a> (fold before word cache) · <a href="https://github.com/huggingface/tokenizers/pull/2775">#2775</a>, <a href="https://github.com/huggingface/tokenizers/pull/2822">#2822</a> (neighbor-rank &amp; byte-level <code>prove_fold</code> fixes).</p>
 <h3>5. Faster BPE merges: internal renumbering, a 512×512 hot grid, and hybrid engines</h3>
@@ -3565,6 +3573,7 @@ trainer = TorchTrainer(
 <p><strong>The queue.</strong> It keeps the pairs ordered by rank, takes the lowest, merges it, and queues the new pairs the merge creates. In v1, the pairs a word starts with sit in a list sorted once; only the pairs created by merges go into a small heap.</p>
 <p><em>Figure 18 (animated): The priority queue gets to the same two tokens, taking the lowest pair off a heap at each step (simplified: v1 keeps the starting pairs in a sorted list).</em></p>
 <p><strong>Why the loop wins on short words.</strong> The queue is the asymptotically better algorithm: as words get longer, it does far less work than the loop.</p>
+<p><img src="https://huggingface.co/buckets/tokenizers-community/blog-assets/resolve/v1-announcement/annex/merge-work-light.webp" alt="Work per word of the loop and the queue, by word length."></p>
 <p><em>Figure 19: Work per word of the loop and the queue, by word length.</em></p>
 <p>On short words, though, the difference is small. On <code> tokenizer</code>, the loop reads 45 pair ranks, and the queue does 20 pair lookups and 12 heap operations. There, the loop's simplicity pays off on a modern CPU: all its reads hit one small array that stays in the cache, while each queue step jumps between a heap, a list and the word's records.</p>
 <p>That is where the 24-byte gate comes from. In the microbenchmark of Figure 16, the loop is 4% to 19% faster up to 12 bytes, and the queue is 1.6× faster at 28 bytes and 3× faster at 51. Both give the same tokens.</p>
@@ -3581,6 +3590,7 @@ trainer = TorchTrainer(
 <p>A batch is the case that scales. The batch is cut into tasks of about 8 KiB, big inputs first so that no big one is left alone at the end. Each worker picks the next task from a shared counter. Every worker has its own scratch space, with its own word cache, so threads never share mutable state or wait on each other. Results are given back as they complete, and the calling thread encodes too while it waits.</p>
 <p>Small inputs stay on one thread, because spawning work costs more than it saves: a batch under 8 KiB, or a single string under 16 KiB.</p>
 <p>What about a single long document? It is cut only at special tokens such as <code>&lt;|end_of_text|&gt;</code>, because that is the one place where cutting can't change the tokens. A long string without special tokens is one task, so one thread.</p>
+<p><img src="https://huggingface.co/buckets/tokenizers-community/blog-assets/resolve/v1-announcement/annex/thread-split-light.webp" alt="What the encoder plans for four inputs, with the Llama 3 tokenizer and 8 threads allowed. The plan is printed by the enc"></p>
 <p><em>Figure 21: What the encoder plans for four inputs, with the Llama 3 tokenizer and 8 threads allowed. The plan is printed by the encoder itself. Yellow ticks are special tokens.</em></p>
 <p>The speed follows the plan. In a microbench with Llama 3 on a 28 MB mix of texts (AMD EPYC 7R13, 32 threads, not tokbench), a batch of documents went 11× faster than on one thread, a long string with special tokens in it 7×, and a long string without any 1×.</p>
 <h3>Other under-the-hood optimizations</h3>
@@ -3599,19 +3609,6 @@ trainer = TorchTrainer(
 <h3>Parity check</h3>
 <p>Run on 10 December 2026: tokenizers 0.23.3 against 1.0.0-rc.6.dev.0 (main at <code>1fcc90c8</code>), with the 50,000 most downloaded Hub models as of 26 November 2026.</p>
 <ul><li><strong>Inputs:</strong> 4,047,185 FineWeb documents, each encoded by the 143 most used tokenizers (578,747,455 encodes), and 120,677 conversations encoded by every tokenizer with a chat template (9,150,779 encodes). An encode differs when a single id differs anywhere in the document.</li><li><a href="https://huggingface.co/datasets/tokenizers-community/tokenizers-parity-pool">The tokenizer pool</a>: the 50,000 models, their download counts and the 3,611 distinct tokenizer files.</li><li><a href="https://huggingface.co/datasets/tokenizers-community/tokenizers-parity-corpora">The corpora</a>: the FineWeb sample, the Unicode probes and the chat and agent traces, each row pointing back to its source.</li><li><a href="https://huggingface.co/datasets/tokenizers-community/tokenizers-parity-results">The results</a>: per-tokenizer and per-language summaries, every differing input, and the exact wheels compared.</li><li><a href="https://huggingface.co/spaces/tokenizers-community/tokenizers-parity">The harness</a>: the scripts that ran it on HF Jobs.</li></ul>
-<h2>Datasets mentioned in this article 4</h2>
-<h2>Spaces mentioned in this article 3</h2>
-<p>More Articles from our Blog</p>
-<p>tokenizerstokenizationrust</p>
-<h2>tokenizers v1: encode, decode and scaling, measured</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1674683851722-62441cb7456803e95009a08f.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1608146735109-5fcfb7c407408029ba3577e2.png" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1666977434736-617bc8d1000dbbbf7c225eed.png" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/5e3aec01f55e2b62848a5217/PMKS0NNB4MJQlTSFzh918.jpeg" alt=""></li></ul>
-<p>101</p>
-<p>September 21, 2026</p>
-<p>tokenizerstransformersopen-source</p>
-<h2>Tokenization in Transformers v5: Simpler, Clearer, and More Modular</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/658f3fc8c0b1372b2e991992/SZspcJ3Z5S-W5vayJo-vJ.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/608aabf24955d2bfc3cd99c6/-YxmtpzEmf3NKOTktODRP.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1674683851722-62441cb7456803e95009a08f.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/61929226ded356549e20c5da/ONUjP2S5fUWd07BiFXm0i.jpeg" alt=""></li><li>+2</li></ul>
-<p>129</p>
-<p>December 18, 2025</p>
 <h3>Community</h3>]]></content:encoded>
     </item>
     <item>
@@ -4966,19 +4963,6 @@ pipe._exclude_from_cpu_offload = [&quot;text_encoder&quot;]; // keep the text en
 <p>This is a first preview, so there are a few things to keep in mind:</p>
 <ul><li><strong>Curated models only.</strong> <code>from_pretrained</code> loads only the repositories listed in <code>SUPPORTED_MODELS</code>, each checked against Python Diffusers. Other checkpoints, even of the same architectures, aren't accepted yet.</li><li><strong>Large downloads.</strong> The first run downloads several gigabytes of weights. Later visits read them from the browser's cache.</li><li><strong>GPU memory.</strong> Browsers don't report how much GPU memory there is, and the largest models need a high-end GPU. <code>checkAvailability</code> and CPU offload help.</li><li><strong>One output per call.</strong> Each call takes one prompt and makes one image, video or song, and a pipeline runs one call at a time.</li></ul>
 <p>More models and tasks are on the way. Try the <a href="https://huggingface.co/spaces/webgpu-kernels/diffusers.js">demo</a>, and build something amazing with <a href="https://www.npmjs.com/package/@huggingface/diffusers">the library</a>. Diffusers.js is open source, and we encourage you to post feature requests on <a href="https://github.com/huggingface/diffusers.js/issues">GitHub</a>. Also, if you're a company that makes models and would like yours to run in the browser, for example as a launch demo, we'd love to work with you, so please reach out!</p>
-<h2>Models mentioned in this article 10</h2>
-<h2>Spaces mentioned in this article 1</h2>
-<p>More Articles from our Blog</p>
-<p>cross-origin-storagecosannouncement</p>
-<h2>Experimenting with the proposed Cross-Origin Storage API in Transformers.js</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/qCHAzPfN19g2BtO9jJDNv.jpeg" alt=""></li></ul>
-<p>8</p>
-<p>June 23, 2026</p>
-<p>announcementtransformers.jstransformers</p>
-<h2>Transformers.js v4: Now Available on NPM!</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/61b253b7ac5ecaae3d1efe0c/hwiQ0uvz3t-L5a-NtBIO6.png" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6468b720b2321e47d32683da/aWAEJJ03I9Z5syqDxHObT.jpeg" alt=""></li></ul>
-<p>98</p>
-<p>February 9, 2026</p>
 <h3>Community</h3>]]></content:encoded>
     </item>
     <item>

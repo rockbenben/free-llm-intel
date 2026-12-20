@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 2e67862cfd31
+body_sha: a004ad8f31df
 ---
 
 # Swift 🧨Diffusers: Fast Stable Diffusion for Mac
@@ -82,35 +82,5 @@ We believe there's a lot of untapped potential for image generation in the Apple
 - Release a version for iOS and iPadOS.
 
 There are many more ideas that we are considering. If you'd like to suggest your own, you are most welcome to do so [in our GitHub repo](https://github.com/huggingface/swift-coreml-diffusers).
-
-More Articles from our Blog
-
-coreml
-
-diffusers
-
-stable-diffusion
-
-## Faster Stable Diffusion with Core ML on iPhone, iPad, and Mac
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1617264212503-603d25b75f9d390ab190b777.jpeg)
-
-6
-
-June 15, 2023
-
-coreml
-
-diffusers
-
-stable-diffusion
-
-## Using Stable Diffusion with Core ML on Apple Silicon
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1617264212503-603d25b75f9d390ab190b777.jpeg)
-
-8
-
-December 1, 2022
 
 ### Community

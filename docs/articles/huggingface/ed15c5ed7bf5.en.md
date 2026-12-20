@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: a31885ed25f5
+body_sha: e9afa0037782
 ---
 
 # Case Study: Millisecond Latency using Hugging Face Infinity and modern CPUs
@@ -50,6 +50,8 @@ Hugging Face Infinity consists of 2 main services:
 
 The Infinity Container is built specifically to run on a Target Hardware architecture and exposes an HTTP /predict endpoint to run inference.
 
+![Infinity Overview](https://huggingface.co/blog/assets/46_infinity_cpu_performance/overview.png)
+
 Figure 1. Infinity Overview
 
 An Infinity Container is designed to serve 1 Model and 1 Task. A Task corresponds to machine learning tasks as defined in the [Transformers Pipelines documentation](https://huggingface.co/docs/transformers/master/en/main_classes/pipelines). As of the writing of this blog post, supported tasks include feature extraction/document embedding, ranking, sequence classification, and token classification.
@@ -59,6 +61,8 @@ You can find more information about Hugging Face Infinity at [hf.co/infinity](ht
 ## Benchmark
 
 Inference performance benchmarks often only measure the execution of the model. In this blog post, and when discussing the performance of Infinity, we always measure the end-to-end pipeline including pre-processing, prediction, post-processing. Please keep this in mind when comparing these results with other latency measurements.
+
+![Infinity End-to-End Pipeline](https://huggingface.co/blog/assets/46_infinity_cpu_performance/pipeline.png)
 
 Figure 2. Infinity End-to-End Pipeline
 
@@ -111,6 +115,8 @@ curl --request POST `-i` \
 
 Below you can find the throughput comparison for running infinity on 2 physical cores with batch size 1, compared with vanilla transformers.
 
+![Throughput: Infinity vs Transformers](https://huggingface.co/blog/assets/46_infinity_cpu_performance/throughput.png)
+
 Figure 3. Throughput: Infinity vs Transformers
 
 | Sequence Length | Infinity | Transformers | improvement |
@@ -127,6 +133,8 @@ Figure 3. Throughput: Infinity vs Transformers
 ### Latency
 
 Below, you can find the latency results for an experiment running Hugging Face Infinity on 2 Physical Cores with Batch Size 1. It is remarkable to see how robust and constant Infinity is, with minimal deviation for p95, p99, or p100 (max latency). This result is confirmed for other experiments as well in the benchmark.
+
+![Latency (Batch=1, Physical Cores=2)](https://huggingface.co/blog/assets/46_infinity_cpu_performance/latency.png)
 
 Figure 4. Latency (Batch=1, Physical Cores=2)
 

@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: fe89e651d12d
+body_sha: d5a1e48969fd
 ---
 
 # Swift Transformers Reaches 1.0 – and Looks to the Future
@@ -105,38 +105,6 @@ If you want to follow along in this journey or want to share your ideas, please 
 ## We couldn’t have done this without you 🫵
 
 We are immensely grateful to all the contributors and users of the library for your help and feedback. We love you all, and can't wait to continue working with you to shape the future of on-device generation! ❤️
-
-More Articles from our Blog
-
-coreml
-
-apple
-
-## SOTA OCR with Core ML and dots.ocr
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6597e9f42235d4056bc6980a/6N_Eira5Rj5e8ZdgekKPQ.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1617264212503-603d25b75f9d390ab190b777.jpeg)
-
-65
-
-October 2, 2025
-
-coreml
-
-guide
-
-llm
-
-## WWDC 24: Running Mistral 7B with Core ML
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1617264212503-603d25b75f9d390ab190b777.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6597e9f42235d4056bc6980a/6N_Eira5Rj5e8ZdgekKPQ.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1655385361868-61b85ce86eb1f2c5e6233736.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6032802e1f993496bc14d9e3/w6hr-DEQot4VVkoyRIBiy.png)
-
-65
-
-July 22, 2024
 
 ### Community
 

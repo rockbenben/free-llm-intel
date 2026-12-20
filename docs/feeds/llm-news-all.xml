@@ -4324,6 +4324,7 @@ trainer = TorchTrainer(
 <h2>更快：tokenizers 性能提升的一年</h2>
 <p>2026 年，业界掀起了一场史诗般的推动，力求让开源 tokenizers 更快、更高效。在彼此的启发下，整个生态都变得更好、更快。</p>
 <p><em>图 1：各库各版本的单线程编码吞吐量，按发布日期排列。<a href="https://huggingface.co/spaces/tokenizers-community/tokenizers-v1-benchmarks/blob/main/README.md#figure-1-throughput-of-each-librarys-releases">代码与命令</a>、<a href="https://huggingface.co/datasets/tokenizers-community/tokenizers-v1-benchmarks/tree/main/race">结果</a>。</em></p>
+<p><a href="https://tokenizers-community-tokenizers-throughput-race.static.hf.space/?theme=light">打开官方交互图</a></p>
 <p>随着 v1.0.0 发布，huggingface tokenizers 的速度最高比上一个稳定版本（0.23）快 50 倍。本文末尾将<a href="https://huggingface.co/blog/tokenizers-v1-release#technical-deep-dive">深入细节</a>。</p>
 <p>我们从他人的工作中汲取了灵感：</p>
 <ul><li>我们的 SIMD 预分词器借鉴了 <a href="https://doi.org/10.1109/HPCA.2012.6169041">Parabix</a>（Cameron 等人）以及 <a href="https://doi.org/10.1145/3725843.3756052">Interleaved Bitstream Execution for Multi-Pattern Regex Matching on GPUs</a>（MICRO'25）（<a href="https://github.com/huggingface/tokenizers/blob/b592ad5138fef59e3353fd4ead7be5cf16768bf9/tokenizers/bitcannon/mask_splitter_spec.md?plain=1#L8-L11">源码</a>）；</li><li>我们的词缓存借鉴了 <a href="https://abseil.io/about/design/swisstables">Swiss Tables</a> 和 <a href="https://github.com/marcelroed/gigatoken">gigatoken</a> 的预分词缓存（<a href="https://github.com/huggingface/tokenizers/blob/b592ad5138fef59e3353fd4ead7be5cf16768bf9/tokenizers/tk-encode/src/utils/word_cache.rs#L40-L52">源码</a>）；</li><li>我们的词表查找使用 <a href="https://github.com/RagnarGrootKoerkamp/PtrHash">PtrHash</a> 完美哈希（<a href="https://github.com/huggingface/tokenizers/blob/b592ad5138fef59e3353fd4ead7be5cf16768bf9/tokenizers/tk-encode/src/utils/perfect_hash.rs#L10">源码</a>）。</li></ul>
@@ -4335,6 +4336,7 @@ trainer = TorchTrainer(
 <p>我们取出了 Hub 上下载量最高的 50,000 个模型中每一个不同的 tokenizer（共 3,611 个 tokenizer，每月 14 亿次下载），将 v1 与 0.23.3 进行对比：</p>
 <ul><li>使用最多的 143 个（覆盖 90% 的 tokenizer 下载量），在 1,914 种语言的 400 万篇 FineWeb 与 FineWeb 2 文档上进行；</li><li>每一个带聊天模板的 tokenizer（约 1,500 个），在 120,677 段聊天与 agent 对话上进行；</li><li>全部 3,611 个，在 64,000 篇文档的样本加上 Unicode 边界用例上进行。</li></ul>
 <p><em>图 2：tokenizers v1 给出与 0.23.3 相同 id 的编码所占比例。<a href="https://huggingface.co/spaces/tokenizers-community/tokenizers-parity">代码</a>、<a href="https://huggingface.co/datasets/tokenizers-community/tokenizers-parity-results">结果</a>。</em></p>
+<p><a href="https://tokenizers-community-tokenizers-v1-parity.static.hf.space/?theme=light">打开官方交互图</a></p>
 <p><strong>在 99.99% 的编码中，v1 给出的 id 与 0.23 完全相同</strong>（一次编码即一篇文档经过一个 tokenizer），无论是在 FineWeb 上还是在这些对话上。</p>
 <p>差异仅集中在 BERT 风格 tokenizer 的少数稀有文字上：尼瓦尔文、克里文和加拿大原住民音节文字、泰卢固文、泰米尔文、巴厘文、泰文、卡纳达文、线性文字 A、盲文、缅甸文和希伯来文。这些差异来自 v1 中更新的标点和 Unicode 表，并在 <a href="https://github.com/huggingface/tokenizers/issues/2728">#2728</a>、<a href="https://github.com/huggingface/tokenizers/issues/2729">#2729</a> 和 <a href="https://github.com/huggingface/tokenizers/issues/2730">#2730</a> 中跟踪。</p>
 <p>用于复现这一结果的数据和代码见<a href="https://huggingface.co/blog/tokenizers-v1-release#parity-check">附录</a>。</p>
@@ -4349,6 +4351,7 @@ trainer = TorchTrainer(
 <ul><li>在 Linux 和 macOS 上，Python wheel 中的原生库<strong>体积缩小 2.1 倍</strong>（Windows 上为 1.7 倍，musl 上为 5 倍）；</li><li>Rust API 中<strong>内存占用减少 2.7 倍</strong>：Llama 3 的 tokenizer 占用 9.8 MiB，低于 0.23 中的 27.1 MiB。</li></ul>
 <h3>在每一种语言中</h3>
 <p>我们格外重视让 tokenizers 在所有 Unicode 文字上都更快，覆盖人类绝大多数书面语言。</p>
+<p><img src="https://huggingface.co/buckets/tokenizers-community/blog-assets/resolve/v1-announcement/speedup-by-language-light.webp" alt="tokenizers 1.0 相对 0.23 的单线程编码加速比。代码与命令(https://huggingface.co/spaces/tokenizers-community/tokenizers-v1-benchmarks/blob/"></p>
 <p><em>图 3：tokenizers 1.0 相对 0.23 的单线程编码加速比。<a href="https://huggingface.co/spaces/tokenizers-community/tokenizers-v1-benchmarks/blob/main/README.md#figure-3-speedup-by-language">代码与命令</a>、<a href="https://huggingface.co/datasets/tokenizers-community/tokenizers-v1-benchmarks/tree/main/languages">结果</a>。</em></p>
 <h2>下一步</h2>
 <p>这一版本仅仅是一个开始。接下来你可以期待：</p>
@@ -4363,6 +4366,7 @@ trainer = TorchTrainer(
 <p>在本节中，我们将详细介绍 <code>tokenizers</code> v1 <a href="https://huggingface.co/blog/tokenizers-v1-release#faster-a-year-of-improving-tokenizers-performance">最高 50 倍加速</a>背后的优化：</p>
 <ul><li><strong>SIMD 预分词</strong>（<code>bitcannon</code>）无需正则表达式引擎即可将文本切分为词。</li><li><strong>紧凑的词表查找</strong>：为词表和合并操作使用完美哈希表。</li><li><strong>快速的添加 token 匹配</strong>：通过 SIMD 扫描跳过不可能出现添加 token 起始位置的文本。</li><li><strong>BPE 合并前的缓存</strong>：已知为单个 token 或已见过的词，可完全跳过 BPE 合并。</li><li><strong>更快的 BPE 合并</strong>：更低成本的配对查找，以及针对每种词长选择合适的合并算法。</li><li>热路径上<strong>零内存分配</strong>，得益于可复用的暂存缓冲区。</li><li><strong>多线程</strong>：如何将批处理和长输入拆分到多个线程上。</li></ul>
 <p>下面展示它们如何从输入文本一路叠加到 token id：</p>
+<p><img src="https://huggingface.co/buckets/tokenizers-community/blog-assets/resolve/v1-announcement/annex/overview-light.webp" alt="各项优化如何叠加。每个方框都在下文某一节中解释。"></p>
 <p><em>图 4：各项优化如何叠加。每个方框都在下文某一节中解释。</em></p>
 <h3>1. SIMD 比特流（<code>bitcannon</code>）与移除 Unicode 依赖</h3>
 <p>大多数 tokenizer 都有一个称为&quot;预分词&quot;的步骤，将输入文本切分为更小的词，便于分词算法更容易、更快地处理。预分词传统上用正则表达式，即 &quot;regex&quot; 来表示：这是一种描述文本模式的小型语言。正则表达式易于编写且非常灵活，使模型作者在如何预分词文本上拥有很大自由度。</p>
@@ -4378,6 +4382,7 @@ trainer = TorchTrainer(
 <p><strong><code>bitcannon</code> 的运行时依赖为零：</strong></p>
 <ul><li>在离线状态下，一个小型生成器（<code>bitmap_gen</code>）对所有 <strong>1,114,112</strong> 个 Unicode 16 码点查询一次 Oniguruma，使分类结果与 v0.23 <strong>逐字节完全一致</strong>。</li><li>它将这 110 万个码点压缩成扁平、对缓存友好的查找表（<code>atom_tables.rs</code>），在 <code>.rodata</code> 中总共仅占 <strong>35.5 KiB</strong>（<code>36,388 B</code>）。</li></ul>
 <p>总体而言，编译后二进制文件中预分词代码的体积缩小了 13 倍。</p>
+<p><img src="https://huggingface.co/buckets/tokenizers-community/blog-assets/resolve/v1-announcement/annex/bloat-light.webp" alt="编译库中预分词组件的二进制大小，v0.23.1 对比 v1"></p>
 <p><em>图 6：编译库中预分词组件的二进制大小，v0.23.1 对比 v1</em></p>
 <p><strong>PR：</strong> <a href="https://github.com/huggingface/tokenizers/pull/2150">#2150</a>（SIMD UTF-8 分类器 + <code>bitmap_gen</code>，移除 <code>onig</code>）· <a href="https://github.com/huggingface/tokenizers/pull/2257">#2257</a>、<a href="https://github.com/huggingface/tokenizers/pull/2263">#2263</a>、<a href="https://github.com/huggingface/tokenizers/pull/2567">#2567</a>（Tekken、字面量、Kimi K2）· <a href="https://github.com/huggingface/tokenizers/pull/2434">#2434</a>、<a href="https://github.com/huggingface/tokenizers/pull/2650">#2650</a>（<code>bitcannon</code> + RVV SIMD）· <a href="https://github.com/huggingface/tokenizers/pull/2472">#2472</a>（移除 <code>unicode-normalization-alignments</code>）· <a href="https://github.com/huggingface/tokenizers/pull/2558">#2558</a>（Unicode 16 对等表）。</p>
 <h3>2. 紧凑的词表查找：完美哈希（<code>PtrHash</code>）</h3>
@@ -4387,10 +4392,12 @@ trainer = TorchTrainer(
 <p>局部：查找只读取一个 16 字节的条目——一个 64 位键和 token id——而无需沿着指针追踪。紧凑：对 GPT-2 而言，定位某个 token 槽位的索引对 50,257 个 token 只占 16 KB，约合每个 token 2.6 比特。我们使用 <a href="https://github.com/RagnarGrootKoerkamp/PtrHash">PtrHash</a>（<a href="https://arxiv.org/abs/2502.15539">论文</a>）来构建它。我们的表保留约 1% 的空槽，这降低了查找成本。</p>
 <p>有一个问题：完美哈希只对其构建时所用的键做出保证。一个不在词表中的词仍会落到某个槽位上。因此条目中存储了完整的键，查找以一次比较结束：相等表示命中，不等表示该词不是 token。</p>
 <p>短词可跳过哈希计算：不超过 7 字节的词被直接打包进 64 位键本身，其长度放在最高字节中。同样的结构也用于存放 BPE 的合并表和添加 token。</p>
+<p><img src="https://huggingface.co/buckets/tokenizers-community/blog-assets/resolve/v1-announcement/annex/perfect-hash-light.webp" alt="在 GPT-2 词表中查找四个词。索引在每次加载时重建，因此槽位编号会在不同次运行之间变化，而 token id 不会。"></p>
 <p><em>图 7：在 GPT-2 词表中查找四个词。索引在每次加载时重建，因此槽位编号会在不同次运行之间变化，而 token id 不会。</em></p>
 <p>用数字说明，对于 Llama 3：</p>
 <ul><li><strong>极小的索引：</strong> 128,000 个基础 token 需要一个 <strong>41.7 KiB</strong> 的索引（<strong>每个 token 2.67 比特</strong>）。Llama 3 的 4 张完美哈希表（共 <code>393,846</code> 个键）的索引加起来占 <strong>128.2 KiB</strong>。</li><li><strong>一条扁平的 16 字节条目：</strong> <code>[ 8-byte key | 4-byte (31-bit id + 1 fold bit) | 4-byte padding ]</code>。</li></ul>
 <p><em>图 8（动态图）：在 GPT-2 词表中的两次查找。PtrHash 将词转换为槽位，再与槽中保存的词做一次比较来判定：<code> the</code> 命中，<code> tokenizers</code> 落到了 <code> rigid</code> 的槽位上，因而未命中。</em></p>
+<p><img src="https://huggingface.co/buckets/tokenizers-community/blog-assets/resolve/v1-announcement/annex/memory-light.webp" alt="加载后的 Llama 3 tokenizer 在 Rust API 中占用的内存，0.23.2 对比 v1.0.0-rc.6，其中 v1 按组件拆分。"></p>
 <p><em>图 9：加载后的 Llama 3 tokenizer 在 Rust API 中占用的内存，0.23.2 对比 v1.0.0-rc.6，其中 v1 按组件拆分。</em></p>
 <p><strong>PR：</strong> <a href="https://github.com/huggingface/tokenizers/pull/2188">#2188</a>、<a href="https://github.com/huggingface/tokenizers/pull/2321">#2321</a>（<code>BucketVocabStore</code> / <code>PtrHash</code>）· <a href="https://github.com/huggingface/tokenizers/pull/2613">#2613</a>（单遍构建词表）· <a href="https://github.com/huggingface/tokenizers/pull/2826">#2826</a>、<a href="https://github.com/huggingface/tokenizers/pull/2845">#2845</a>（边界用例与对齐修复）。</p>
 <h3>3. 快速的添加 token 匹配：SIMD 首字节扫描</h3>
@@ -4413,6 +4420,7 @@ trainer = TorchTrainer(
 <p>一次编码优先走最快的路径：先折叠，再查缓存，最后才合并。下面展示同一行真实文本两次经过 GPT-2 的过程。</p>
 <p><em>图 13（动态图）：Carroll 的《Jabberwocky》诗句中的五个预分词单元两次经过 GPT-2，在同一进程中进行。</em></p>
 <p>在英文文本中，每 10 个预分词单元有 9 个被折叠，只有 3% 进入合并循环。中文和俄文的完整 token 预分词单元要少得多：其中 16% 到 54% 需要进入合并循环。</p>
+<p><img src="https://huggingface.co/buckets/tokenizers-community/blog-assets/resolve/v1-announcement/annex/word-paths-light.webp" alt="在每一级缓存处得到解答的预分词单元所占比例。"></p>
 <p><em>图 14：在每一级缓存处得到解答的预分词单元所占比例。</em></p>
 <p><strong>PR：</strong> <a href="https://github.com/huggingface/tokenizers/pull/2241">#2241</a>（<code>prove_fold</code>、<code>SparseFold</code>、<code>ByteLevelFold</code>）· <a href="https://github.com/huggingface/tokenizers/pull/2310">#2310</a>（加载时决定折叠）· <a href="https://github.com/huggingface/tokenizers/pull/2765">#2765</a>（在词缓存之前折叠）· <a href="https://github.com/huggingface/tokenizers/pull/2775">#2775</a>、<a href="https://github.com/huggingface/tokenizers/pull/2822">#2822</a>（相邻秩与字节级 <code>prove_fold</code> 修复）。</p>
 <h3>5. 更快的 BPE 合并：内部重编号、512×512 热网格与混合引擎</h3>
@@ -4433,6 +4441,7 @@ trainer = TorchTrainer(
 <p><strong>队列。</strong> 它按秩保持配对有序，取出秩最低者，合并它，并将合并产生的新配对放入队列。在 v1 中，一个词起始时的那些配对放在一个只排序一次的列表中；只有合并产生的配对才进入一个小堆。</p>
 <p><em>图 18（动态图）：优先队列得到同样两个 token，每一步从堆中取出秩最低的配对（简化表示：v1 将起始配对保存在一个有序列表中）。</em></p>
 <p><strong>为什么循环在短词上更胜一筹。</strong> 队列是渐近意义上更优的算法：随着词变长，它做的工作远少于循环。</p>
+<p><img src="https://huggingface.co/buckets/tokenizers-community/blog-assets/resolve/v1-announcement/annex/merge-work-light.webp" alt="按词长统计的循环与队列每个词的工作量。"></p>
 <p><em>图 19：按词长统计的循环与队列每个词的工作量。</em></p>
 <p>不过在短词上，差异很小。对 <code> tokenizer</code> 而言，循环读取 45 个配对秩，而队列做 20 次配对查找和 12 次堆操作。在这种情况下，循环的简洁性在现代 CPU 上带来了回报：它的所有读取都命中一个驻留在缓存中的小数组，而队列的每一步都要在堆、列表和词的记录之间跳转。</p>
 <p>这正是 24 字节门槛的由来。在图 16 的微基准测试中，长度不超过 12 字节时循环快 4% 到 19%，而在 28 字节时队列快 1.6 倍、在 51 字节时快 3 倍。两者给出的 token 相同。</p>
@@ -4449,6 +4458,7 @@ trainer = TorchTrainer(
 <p>批处理才是能够扩展的场景。批处理被切分为约 8 KiB 的任务，大输入优先，以免最后只剩一个大输入单独处理。每个工作线程从共享计数器中领取下一个任务。每个工作线程都有自己的暂存空间和词缓存，因此线程之间从不共享可变状态，也无需相互等待。结果在完成时即被交回，而调用线程在等待期间也在进行编码。</p>
 <p>小输入保留在单线程上，因为派生工作的开销大于收益：小于 8 KiB 的批处理，或小于 16 KiB 的单个字符串。</p>
 <p>那么单个长文档呢？它只在 <code>&lt;|end_of_text|&gt;</code> 这类特殊 token 处切分，因为只有在那里切分才不会改变 token。不含特殊 token 的长字符串是一个任务，因此只用一个线程。</p>
+<p><img src="https://huggingface.co/buckets/tokenizers-community/blog-assets/resolve/v1-announcement/annex/thread-split-light.webp" alt="使用 Llama 3 tokenizer 且允许 8 个线程时，编码器为四个输入制定的计划。该计划由编码器自身打印。黄色刻度表示特殊 token。"></p>
 <p><em>图 21：使用 Llama 3 tokenizer 且允许 8 个线程时，编码器为四个输入制定的计划。该计划由编码器自身打印。黄色刻度表示特殊 token。</em></p>
 <p>速度随之体现在计划上。在一项使用 Llama 3、针对 28 MB 混合文本的微基准测试中（AMD EPYC 7R13，32 线程，非 tokbench），一批文档比单线程快 11 倍，含特殊 token 的长字符串快 7 倍，而不含任何特殊 token 的长字符串为 1 倍。</p>
 <h3>其他底层优化</h3>

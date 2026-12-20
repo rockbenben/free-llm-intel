@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: f49b317c9c93
+body_sha: 7a13f3a83f01
 ---
 
 # Sentence Transformers is joining Hugging Face!
@@ -73,38 +73,6 @@ Related technique-focused posts:
 - [🪆 Introduction to Matryoshka Embedding Models](https://huggingface.co/blog/matryoshka): truncatable embeddings.
 - [Train 400x faster Static Embedding Models with Sentence Transformers](https://huggingface.co/blog/static-embeddings): attention-free CPU-friendly models.
 - [Binary and Scalar Embedding Quantization for Significantly Faster & Cheaper Retrieval](https://huggingface.co/blog/embedding-quantization): post-training compression of embedding vectors.
-
-More Articles from our Blog
-
-nlp
-
-guide
-
-community
-
-## Training and Finetuning Multi-Vector Embedding Models with Sentence Transformers
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6317233cc92fd6fee317e030/cJHSvvimr1kqgQfHOjO5n.png)
-
-144
-
-August 26, 2026
-
-nlp
-
-guide
-
-community
-
-## Multi-Vector (Late Interaction) Embedding Models with Sentence Transformers
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6317233cc92fd6fee317e030/cJHSvvimr1kqgQfHOjO5n.png)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1620819560688-609bbe2f4932693ca2009d6a.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1641910720684-61dd91afdb45389905634d35.jpeg)
-
-118
-
-August 18, 2026
 
 ### Community
 

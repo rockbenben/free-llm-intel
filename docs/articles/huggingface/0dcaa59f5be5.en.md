@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 9e182aea9c85
+body_sha: b9371c6c5c2a
 ---
 
 # Accelerating SD Turbo and SDXL Turbo Inference with ONNX Runtime and Olive
@@ -147,42 +147,5 @@ Check out some of the resources discussed in this post:
 - [OnnxStack](https://github.com/saddam213/OnnxStack): Community-contributed .NET library enabling Stable Diffusion inference with C# and ONNX Runtime.
 - [SD4J (Stable Diffusion in Java)](https://github.com/oracle-samples/sd4j): Oracle sample for Stable Diffusion with Java and ONNX Runtime.
 - [Inference Stable Diffusion with C# and ONNX Runtime](https://onnxruntime.ai/docs/tutorials/csharp/stable-diffusion-csharp.html): Previously published C# tutorial.
-
-## Models mentioned in this article 6
-
-More Articles from our Blog
-
-guide
-
-collaboration
-
-diffusers
-
-## LoRA training scripts of the world, unite!
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/638f308fc4444c6ca870b60a/Q11NK-8-JbiilJ-vk2LAR.png)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1649143001781-624bebf604abc7ebb01789af.jpeg)
-
-80
-
-January 2, 2024
-
-nlp
-
-intel
-
-quantization
-
-## Blazing Fast SetFit Inference with 🤗 Optimum Intel on Xeon
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6055ae5d25cd24537dd59dc5/eswozkCirLrnyhufN8_-f.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6317233cc92fd6fee317e030/cJHSvvimr1kqgQfHOjO5n.png)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1664643955283-60570320cbe9c7542f3501e3.jpeg)
-- ![](https://huggingface.co/avatars/e05ca715004b39e79472399f75010bda.svg)
-- +2
-
-11
-
-April 3, 2024
 
 ### Community

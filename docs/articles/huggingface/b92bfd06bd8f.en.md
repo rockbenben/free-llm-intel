@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 4275e83c968b
+body_sha: 8fcc3d5595cf
 ---
 
 # Safetensors is Joining the PyTorch Foundation
@@ -66,43 +66,6 @@ Safetensors is open source and contributions are welcome at every level, from bu
 - **PyTorch Foundation:** [pytorch.org/foundation](https://pytorch.org/foundation)
 
 If you're a developer, researcher, or organization that builds on Safetensors and want to be more involved in shaping its direction, open an issue, start a discussion, or reach out to the maintainers directly. The project has always belonged to the community that uses it. The governance now reflects that too.
-
-More Articles from our Blog
-
-guide
-
-partnerships
-
-open-source-collab
-
-## Run AI workloads on any cloud, store on Hugging Face: zero-egress storage with SkyPilot
-
-- ![](https://huggingface.co/avatars/50200d00263e5e8a9aeb265a204dc085.svg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6429b84e8852afdf89beeae5/K5TdNld69Z8bgqFghYyBx.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6a468f8e9a0f24346593df15/w2XYo_Hv7xJ5Cs-5XX9ra.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/61a5dcedf14aa6d7c74925f7/ZbVN8MsvjWwanqOwUdIeC.png)
-- +1
-
-35
-
-July 7, 2026
-
-partnerships
-
-audio
-
-open-source-collab
-
-## Hugging Face and Cerebras bring Gemma 4 to real-time voice AI
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/67f2f500e329a81a62a05d44/DOlzc8GFQzrnfVrsOdtbN.png)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/65d66b494bbd0d92b641cdbb/6-7dm7B-JxcoS1QlCPdMN.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/5e48005437cb5b49818287a5/4uCXGGui-9QifAT4qelxU.png)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/qbWPAosFCnSgPJ-SRNZeG.png)
-
-107
-
-July 1, 2026
 
 ### Community
 

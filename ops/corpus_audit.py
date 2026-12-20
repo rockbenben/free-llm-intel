@@ -101,12 +101,54 @@ def restore_official_pre_fences(body: str, html: str) -> tuple[str, int]:
 FIGURE_CAPTION = re.compile(r"^ {0,3}\*?(?:Figure|图)\s*([1-9]\d*)\s*[.：:]\s*(\S.*?)\s*\*?$", re.I)
 
 
+
+def _caption_asset(url: str) -> bool:
+    if re.search(r"[\s<>()]", url):
+        return False
+    try:
+        asset = urlsplit(url)
+    except ValueError:
+        return False
+    return (asset.scheme == "https" and bool(asset.hostname)
+            and not (asset.username or asset.password or asset.fragment))
+
+
+def _has_previous_media(lines: list[str], index: int, fenced: set[int]) -> bool:
+    end = index - 1
+    while end >= 0 and not lines[end].strip():
+        end -= 1
+    if end < 0 or end in fenced:
+        return False
+    start = end
+    while start > 0 and lines[start - 1].strip() and start - 1 not in fenced:
+        start -= 1
+    return bool(re.search(r"!\[|<(?:img|picture|figure|video)\b", "\n".join(lines[start:end + 1]), re.I))
+
+
+def _insert_caption_media(body: str, slots: list[tuple[int, str, tuple[str, ...]]]) -> str:
+    lines = body.split("\n")
+    insertion = {}
+    for i, caption, assets in slots:
+        label = re.sub(r"[\[\]\\*]", "", caption).strip()[:120]
+        insertion[i] = [
+            f"![{label + f' ({n}/{len(assets)})' if len(assets) > 1 else label}]({url})"
+            for n, url in enumerate(assets, 1)
+        ]
+    out = []
+    for i, line in enumerate(lines):
+        if i in insertion:
+            if out and out[-1]:
+                out.append("")
+            out.extend((*insertion[i], ""))
+        out.append(line)
+    return "\n".join(out)
+
+
 def restore_official_figures(body: str, verified: dict[int, str]) -> tuple[str, tuple[int, ...]]:
     """Place already-verified official assets at unique, empty figure slots.
 
-    The mapping must come from the author's own paired image and caption. A
-    number alone is not evidence for an image URL. This helper never fetches
-    or guesses assets, moves existing illustrations, or edits captions.
+    A number alone is not evidence for an image URL. The caller pairs each
+    image with the original author's caption and verifies that URL first.
     """
     lines = body.split("\n")
     fenced = {i for block in fulltext._fence_ranges(lines) for i in block}
@@ -114,39 +156,119 @@ def restore_official_figures(body: str, verified: dict[int, str]) -> tuple[str, 
     for i, line in enumerate(lines):
         if i not in fenced and (match := FIGURE_CAPTION.fullmatch(line)):
             locations.setdefault(int(match[1]), []).append((i, match[2]))
-    inserts = {}
     used = Counter(verified.values())
+    fixed = {}
     for number, url in verified.items():
-        slots = locations.get(number, [])
-        if len(slots) != 1 or url in body or used[url] != 1 or re.search(r"[\s<>()]", url):
+        candidates = locations.get(number, [])
+        if len(candidates) != 1 or url in body or used[url] != 1 or not _caption_asset(url):
             continue
-        try:
-            asset = urlsplit(url)
-        except ValueError:
-            continue
-        if asset.scheme != "https" or not asset.hostname or asset.username or asset.password or asset.fragment:
-            continue
-        i, caption = slots[0]
-        prev = i - 1
-        while prev >= 0 and not lines[prev].strip():
-            prev -= 1
-        # The previous block already contains an illustration or embedded media.
-        if prev >= 0 and prev not in fenced:
-            block = prev
-            while block > 0 and lines[block - 1].strip() and block - 1 not in fenced:
-                block -= 1
-            if re.search(r"!\[|<(?:img|picture|figure|video)\b", "\n".join(lines[block:prev + 1]), re.I):
-                continue
-        label = re.sub(r"[\[\]\\*]", "", caption).strip()[:120]
-        inserts[i] = (number, f"![{label}]({url})")
-    out = []
+        i, caption = candidates[0]
+        if not _has_previous_media(lines, i, fenced):
+            fixed[i] = (number, caption, (url,))
+    slots = sorted(fixed.items())
+    return _insert_caption_media(body, [(i, row[1], row[2]) for i, row in slots]), tuple(row[0] for _, row in slots)
+
+
+def restore_caption_galleries(
+    body: str, verified: dict[str, tuple[str, ...]],
+) -> tuple[str, tuple[str, ...]]:
+    """Backfill only exact, unique verified caption lines, including multi-image galleries.
+
+    Use for author captions with duplicate figure numbers or a nearby prose
+    paragraph starting with the same number. A part of a caption is not a match.
+    """
+    lines = body.split("\n")
+    fenced = {i for block in fulltext._fence_ranges(lines) for i in block}
+    found = {}
     for i, line in enumerate(lines):
-        if i in inserts:
-            if out and out[-1]:
-                out.append("")
-            out.extend((inserts[i][1], ""))
-        out.append(line)
-    return "\n".join(out), tuple(v[0] for _, v in sorted(inserts.items()))
+        if line in verified and i not in fenced:
+            found.setdefault(line, []).append(i)
+    used = Counter(u for group in verified.values() for u in group)
+    slots = []
+    for caption, positions in found.items():
+        images = verified[caption]
+        if len(positions) != 1 or not images or any(
+                not _caption_asset(u) or u in body or used[u] != 1 for u in images):
+            continue
+        i = positions[0]
+        if not _has_previous_media(lines, i, fenced):
+            slots.append((i, caption, images))
+    slots.sort()
+    return _insert_caption_media(body, slots), tuple(caption for _, caption, _ in slots)
+
+
+def restore_caption_table_images(
+    body: str, verified: dict[tuple[str, ...], tuple[str, ...]],
+) -> tuple[str, tuple[tuple[str, ...], ...]]:
+    """Restore a caption-only Markdown table by adding one matched image row.
+
+    The complete header and column order must match. Leave nonempty tables
+    and ambiguous captions alone. Asset provenance is verified by the caller.
+    """
+    lines = body.split("\n")
+    fenced = {i for block in fulltext._fence_ranges(lines) for i in block}
+    candidates = {}
+    for i, line in enumerate(lines[:-1]):
+        if i in fenced or i + 1 in fenced or not (line.startswith("| ") and line.endswith(" |")):
+            continue
+        captions = tuple(cell.strip() for cell in line[1:-1].split("|"))
+        if captions in verified:
+            candidates.setdefault(captions, []).append(i)
+    used = Counter(url for urls in verified.values() for url in urls)
+    inserted = []
+    for captions, positions in candidates.items():
+        urls = verified[captions]
+        if len(positions) != 1 or len(captions) < 2 or len(captions) != len(urls) or any(
+            not FIGURE_CAPTION.fullmatch(caption) for caption in captions
+        ) or any(not _caption_asset(url) or url in body or used[url] != 1 or "|" in url for url in urls):
+            continue
+        i = positions[0]
+        divider = lines[i + 1].strip()
+        cells = divider[1:-1].split("|")
+        if not (divider.startswith("|") and divider.endswith("|") and len(cells) == len(captions)
+                and all(re.fullmatch(r":?-{3,}:?", cell.strip()) for cell in cells)):
+            continue
+        if (i > 0 and lines[i - 1].strip()) or (i + 2 < len(lines) and lines[i + 2].strip()):
+            continue
+        labels = (re.sub(r"[\[\]\\*]", "", caption).strip()[:120] for caption in captions)
+        row = "| " + " | ".join(f"![{label}]({url})" for label, url in zip(labels, urls)) + " |"
+        inserted.append((i + 2, captions, row))
+    for i, _, row in sorted(inserted, reverse=True):
+        lines.insert(i, row)
+    return "\n".join(lines), tuple(captions for _, captions, _ in sorted(inserted))
+
+
+_AUTHOR_ASSET = re.compile(r"(?:/blog/)?(assets/(?:[A-Za-z0-9_+-]+/)+[A-Za-z0-9_.+-]+\.(?:png|jpe?g|webp|gif))", re.I)
+
+
+def hf_author_zoom_figures(raw: str) -> dict[int, str]:
+    """Read original Hugging Face blog Markdown, never run its <medium-zoom> script.
+
+    Its public renderer can drop the custom image node while retaining the
+    caption. Only accept a sole first-party raster asset and a numbered
+    caption directly in the same figure. The caller still verifies the URL.
+    """
+    lines = raw.splitlines()
+    code = {i for span in fulltext._fence_ranges(lines) for i in span}
+    tree = fulltext._TreeBuilder()
+    tree.feed("\n".join("" if i in code else line for i, line in enumerate(lines)))
+    options = {}
+    for node in fulltext._iter_nodes(tree.root):
+        if node.skip or node.tag != "figure":
+            continue
+        children = [x for x in node.children if not isinstance(x, str) or x.strip()]
+        if len(children) != 2 or any(not isinstance(x, fulltext._Node) or x.skip for x in children):
+            continue
+        image, caption = children
+        if image.tag != "medium-zoom" or caption.tag != "figcaption" or fulltext._text_of(image).strip():
+            continue
+        img = _AUTHOR_ASSET.fullmatch(image.attrs.get("src", ""))
+        title = FIGURE_CAPTION.fullmatch(" ".join(fulltext._text_of(caption).split()))
+        if img and title and not any(name.startswith("on") for name in image.attrs):
+            options.setdefault(int(title[1]), []).append("https://huggingface.co/blog/" + img[1])
+    valid = {n: xs[0] for n, xs in options.items() if len(xs) == 1}
+    counts = Counter(valid.values())
+    return {n: url for n, url in valid.items() if counts[url] == 1}
 
 
 _REFERENCE_HEADING = re.compile(r"^( {0,3})(#{1,6})\s+(.*?)\s*#*\s*$")

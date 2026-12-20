@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: eb22386b6f90
+body_sha: 84b63b7313c5
 ---
 
 # Getting Started With Embeddings
@@ -237,44 +237,6 @@ Once you're comfortable with using embedding models, you may want to train or fi
 - [Binary and Scalar Embedding Quantization for Significantly Faster & Cheaper Retrieval](https://huggingface.co/blog/embedding-quantization): shrink embeddings post-training to cut storage and speed up search.
 
 Thanks for reading!
-
-## Models mentioned in this article 1
-
-## Datasets mentioned in this article 1
-
-## Spaces mentioned in this article 1
-
-More Articles from our Blog
-
-nlp
-
-guide
-
-community
-
-## Training and Finetuning Multi-Vector Embedding Models with Sentence Transformers
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6317233cc92fd6fee317e030/cJHSvvimr1kqgQfHOjO5n.png)
-
-144
-
-August 26, 2026
-
-nlp
-
-guide
-
-community
-
-## Multi-Vector (Late Interaction) Embedding Models with Sentence Transformers
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6317233cc92fd6fee317e030/cJHSvvimr1kqgQfHOjO5n.png)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1620819560688-609bbe2f4932693ca2009d6a.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1641910720684-61dd91afdb45389905634d35.jpeg)
-
-118
-
-August 18, 2026
 
 ### Community
 

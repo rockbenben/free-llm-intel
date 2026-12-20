@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: a69f885fcb2b
+body_sha: 1e13ce56991d
 ---
 
 # The NLP Course is becoming the LLM Course!
@@ -79,43 +79,6 @@ Yes, when they’re useful to students. We will focus on reliable written materi
 ## What’s next?
 
 To get involved with the course, follow the [organization on the hub](https://huggingface.co/huggingface-course) and start a discussion if you'd like to join, suggest interactive units, or propose a live session.
-
-More Articles from our Blog
-
-mlx
-
-open-source
-
-community
-
-## Jun Kim, oMLX creator and maintainer, joins Hugging Face to support the MLX community
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1617264212503-603d25b75f9d390ab190b777.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/5e3aec01f55e2b62848a5217/PMKS0NNB4MJQlTSFzh918.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/5f17f0a0925b9863e28ad517/78BR8GuQiX9a8wbbRlSAC.webp)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/5dd96eb166059660ed1ee413/NQtzmrDdbG0H8qkZvRyGk.jpeg)
-- +1
-
-86
-
-September 22, 2026
-
-tokenizers
-
-tokenization
-
-rust
-
-## tokenizers v1: encode, decode and scaling, measured
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1674683851722-62441cb7456803e95009a08f.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1608146735109-5fcfb7c407408029ba3577e2.png)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1666977434736-617bc8d1000dbbbf7c225eed.png)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/5e3aec01f55e2b62848a5217/PMKS0NNB4MJQlTSFzh918.jpeg)
-
-86
-
-September 21, 2026
 
 ### Community
 

@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 9d54c57709bb
+body_sha: 0c5f5414e8e7
 ---
 
 # Transformers.js v3: WebGPU Support, New Models & Tasks, and More…
@@ -329,36 +329,5 @@ Finally, we're delighted to announce that Transformers.js will now be published 
 We've also moved the repository to the official Hugging Face organization on GitHub ([https://github.com/huggingface/transformers.js](https://github.com/huggingface/transformers.js)), which will be our new home — come say hi! We look forward to hearing your feedback, responding to your issues, and reviewing your PRs!
 
 This is a significant milestone and we're extremely grateful to the community for helping us achieve this long-term goal! None of this would be possible without all of you… thank you! 🤗
-
-More Articles from our Blog
-
-announcement
-
-transformers.js
-
-transformers
-
-## Transformers.js v4: Now Available on NPM!
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/61b253b7ac5ecaae3d1efe0c/hwiQ0uvz3t-L5a-NtBIO6.png)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6468b720b2321e47d32683da/aWAEJJ03I9Z5syqDxHObT.jpeg)
-
-98
-
-February 9, 2026
-
-cross-origin-storage
-
-cos
-
-announcement
-
-## Experimenting with the proposed Cross-Origin Storage API in Transformers.js
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/qCHAzPfN19g2BtO9jJDNv.jpeg)
-
-8
-
-June 23, 2026
 
 ### Community

@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 5279109bee8b
+body_sha: 2fe796bcee71
 ---
 
 # Hugging Face Text Generation Inference available for AWS Inferentia2
@@ -237,43 +237,5 @@ The integration of Hugging Face Text Generation Inference (TGI) with AWS Inferen
 We're actively working on supporting more models, streamlining the compilation process, and refining the caching system.
 
 Thanks for reading! If you have any questions, feel free to contact me on [Twitter](https://twitter.com/_philschmid) or [LinkedIn](https://www.linkedin.com/in/philipp-schmid-a6a2bb196/).
-
-## Models mentioned in this article 4
-
-More Articles from our Blog
-
-announcement
-
-partnerships
-
-aws
-
-## Introducing HUGS - Scale your AI with Open Models
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1624629516652-5ff5d596f244529b3ec0fb89.png)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1605114051380-noauth.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/60f0608166e5701b80ed3f02/H9LNnlf0W4fiOJhQMxnbW.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/w3Z6xyKVBA6np65Tb16dP.jpeg)
-- +1
-
-39
-
-October 23, 2024
-
-guide
-
-announcement
-
-partnerships
-
-## Subscribe to Enterprise Hub with your AWS Account
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1638698875017-noauth.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1608146735109-5fcfb7c407408029ba3577e2.png)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1605114051380-noauth.jpeg)
-
-9
-
-May 9, 2024
 
 ### Community

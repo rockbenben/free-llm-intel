@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 43eec2e47c59
+body_sha: 0df995b883ee
 ---
 
 # Incredibly Fast BLOOM Inference with DeepSpeed and Accelerate
@@ -265,37 +265,5 @@ As this blog post is likely to become outdated if you read this months after it 
 ## Blog credits
 
 Huge thanks to the following kind folks who asked good questions and helped improve the readability of the article: Olatunji Ruwase and Philipp Schmid.
-
-## Models mentioned in this article 1
-
-More Articles from our Blog
-
-habana
-
-partnerships
-
-hardware
-
-## Fast Inference on Large Language Models: BLOOMZ on Habana Gaudi2 Accelerator
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/620b7c408f5871b8a1a168a7/49M2lucv3I24rOMJFnhVd.jpeg)
-
-2
-
-March 28, 2023
-
-habana
-
-partnerships
-
-hardware
-
-## Text-Generation Pipeline on Intel® Gaudi® 2 AI Accelerator
-
-- ![](https://huggingface.co/avatars/bae1951271cabaa1f57ab5bb6b7679fb.svg)
-
-2
-
-February 29, 2024
 
 ### Community

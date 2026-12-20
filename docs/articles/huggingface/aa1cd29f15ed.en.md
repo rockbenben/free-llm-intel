@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 1d72771540e5
+body_sha: 6a920304f29e
 ---
 
 # Introducing Multimodal TextImage Augmentation for Document Images
@@ -247,40 +247,6 @@ For detailed parameters and use case illustrations, refer to the [Albumentations
   organization={Springer}
 }
 ```
-
-## Datasets mentioned in this article 2
-
-More Articles from our Blog
-
-community
-
-evaluation
-
-synthetic-data
-
-## LAVE: Zero-shot VQA Evaluation on Docmatix with LLMs - Do We Still Need Fine-Tuning?
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/640e21ef3c82bd463ee5a76d/nVR1DFPAsiLw6Boys28Rb.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/65d66b494bbd0d92b641cdbb/6-7dm7B-JxcoS1QlCPdMN.jpeg)
-
-17
-
-July 25, 2024
-
-community
-
-datasets
-
-synthetic-data
-
-## Docmatix - a huge dataset for Document Visual Question Answering
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/65d66b494bbd0d92b641cdbb/6-7dm7B-JxcoS1QlCPdMN.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1635201569275-noauth.jpeg)
-
-80
-
-July 18, 2024
 
 ### Community
 
