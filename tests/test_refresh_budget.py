@@ -70,11 +70,9 @@ class TestRefreshBudget(unittest.TestCase):
         self.assertIn("GITHUB_ENV", steps["Set refresh work deadline"]["run"])
         for name in ("Run intel crawler", "Fetch article bodies (incremental)"):
             self.assertIn("refresh_budget.py required", steps[name]["run"])
-        name = "Translate new bodies (machine)"
+        name = "Translate new bodies (Luna)"
         self.assertIn("refresh_budget.py translate", steps[name]["run"])
-        luna = names.index("Translate new bodies (Luna)")
-        self.assertLess(names.index("Fetch article bodies (incremental)"), luna)
-        self.assertLess(luna, names.index(name))
+        self.assertLess(names.index("Fetch article bodies (incremental)"), names.index(name))
         self.assertLess(names.index(name), names.index("Render outputs"))
         for name in ("Render outputs", "Verify generated artifacts and invariants", "Commit all updates"):
             self.assertNotIn("refresh_budget.py", steps[name]["run"])

@@ -32,6 +32,7 @@ name: refresh-intel
 # 订阅前缀依次取 FEEDS_BASE、docs/CNAME 和 GITHUB_REPOSITORY 推导值。
 #
 # 所需配置：
+#   - Variables：REFRESH_AI_API_ENABLED=true 才向巡检开放下列模型凭据。
 #   - Secrets：OPENAI_API_KEY、GEMINI_API_KEY（两者均不可用则第 3 类变化保留旧哈希、次日重试）；
 #   - Settings -> Actions -> General -> Workflow permissions 选 "Read and write permissions"；
 #   - Settings -> Pages：Deploy from a branch，Branch=main、目录=/docs；
@@ -99,6 +100,7 @@ jobs:
       TZ: Asia/Shanghai
       PYTHONIOENCODING: utf-8
       PYTHONUNBUFFERED: "1"
+      REFRESH_AI_API_ENABLED: ${{ vars.REFRESH_AI_API_ENABLED == 'true' }}
       AI_BODIES_BUDGET_SECONDS: ${{ vars.AI_BODIES_BUDGET_SECONDS || '900' }}
       REFRESH_JOB_TIMEOUT_MINUTES: "60"
       REFRESH_PUBLISH_RESERVE_SECONDS: "180"
@@ -170,13 +172,17 @@ jobs:
       # 宁可不提交，也不拿大面积「解析失败」的 README 覆盖上一轮健康产物。
       - name: Run intel crawler
         env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ vars.REFRESH_AI_API_ENABLED == 'true' && secrets.OPENAI_API_KEY || '' }}
+          GEMINI_API_KEY: ${{ vars.REFRESH_AI_API_ENABLED == 'true' && secrets.GEMINI_API_KEY || '' }}
           # 未设置时走代码默认（见 ai_review）
           AI_REVIEW_MODEL: ${{ vars.AI_REVIEW_MODEL }}
           # 留空则读 docs/CNAME，再按 GITHUB_REPOSITORY 推导（fork 后无需配置）
           FEEDS_BASE: ${{ vars.FEEDS_BASE }}
-        run: python refresh_budget.py required python crawler_llm_intel.py --ai-review --ai-titles --feeds-base "$FEEDS_BASE"
+        run: |
+          # 即使关掉 API，也保留待核变化的旧哈希；无 Key 时核查逻辑会跳过调用。
+          args=(--ai-review --feeds-base "$FEEDS_BASE")
+          if [ "$REFRESH_AI_API_ENABLED" = true ]; then args+=(--ai-titles); fi
+          python refresh_budget.py required python crawler_llm_intel.py "${args[@]}"
 
       # 原题可能比译文晚进入索引。对齐已有译文，之后的 QC 不免除缺字段问题。
       - name: Reconcile verified original titles
@@ -191,21 +197,12 @@ jobs:
 
       # 正文只调用 Luna。缺 Key、超限或校验失败的整篇仍为 pending。
       - name: Translate new bodies (Luna)
+        if: env.REFRESH_AI_API_ENABLED == 'true'
         continue-on-error: true
         env:
-          MT_FALLBACK_PATH: ${{ runner.temp }}/luna-failures.json
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_API_KEY: ${{ vars.REFRESH_AI_API_ENABLED == 'true' && secrets.OPENAI_API_KEY || '' }}
           AI_BODIES_LIMIT: ${{ vars.AI_BODIES_LIMIT || '0' }}
         run: python refresh_budget.py translate python crawler_llm_intel.py --ai-bodies --ai-bodies-limit "$AI_BODIES_LIMIT"
-
-      # 仅读取 Luna 失败清单，未轮到的文章留给下次 Luna 巡检。
-      # 代码块 / 行内代码 / 链接目标占位后逐字还原。到点剩余留 pending。
-      - name: Translate new bodies (machine)
-        continue-on-error: true
-        env:
-          MT_FALLBACK_PATH: ${{ runner.temp }}/luna-failures.json
-          MT_BODIES_LIMIT: ${{ vars.MT_BODIES_LIMIT || '80' }}
-        run: python refresh_budget.py translate python crawler_llm_intel.py --mt-bodies --mt-bodies-limit "$MT_BODIES_LIMIT"
 
       - name: Recover interrupted state updates before QC
         run: python state_transaction.py --recover
@@ -215,18 +212,20 @@ jobs:
 
       # Gemini Decision 增量预评分，写 digest_scores.json；无 Key 或失败不阻断。
       - name: Score new articles (Gemini Decision)
+        if: env.REFRESH_AI_API_ENABLED == 'true'
         continue-on-error: true
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY: ${{ vars.REFRESH_AI_API_ENABLED == 'true' && secrets.GEMINI_API_KEY || '' }}
           SCORE_ARTICLES_LIMIT: ${{ vars.SCORE_ARTICLES_LIMIT || '120' }}
         run: python refresh_budget.py optional python crawler_llm_intel.py --score-articles --score-limit "$SCORE_ARTICLES_LIMIT"
 
       # 只策展尚未冻结在 digest_curations.json 的已结束周期；无 Key 或异常不阻断。
       - name: Curate closed digests (AI)
+        if: env.REFRESH_AI_API_ENABLED == 'true'
         continue-on-error: true
         env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ vars.REFRESH_AI_API_ENABLED == 'true' && secrets.OPENAI_API_KEY || '' }}
+          GEMINI_API_KEY: ${{ vars.REFRESH_AI_API_ENABLED == 'true' && secrets.GEMINI_API_KEY || '' }}
           AI_REVIEW_MODEL: ${{ vars.AI_REVIEW_MODEL }}
         run: python refresh_budget.py optional python crawler_llm_intel.py --ai-digests
 

@@ -11082,7 +11082,8 @@ def _cmd_ai_bodies(args, root, parser) -> int:
     if not ai_review.luna_available():
         if fallback_path:
             _atomic_write_text(Path(fallback_path), json.dumps(fulltext.pending_translation_keys(bodies)))
-        print("  [ai-bodies] Luna 未配置或本轮不可用，待译项留给机翻。")
+        handoff = "待译项已登记到机翻清单" if fallback_path else "正文保留待译"
+        print(f"  [ai-bodies] Luna 未配置或本轮不可用，{handoff}。")
         return 0
     pending = len(fulltext.pending_translation_keys(bodies))
     today = datetime.now().strftime("%Y-%m-%d")

@@ -4,6 +4,7 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -11,6 +12,8 @@ from unittest import mock
 import yaml
 
 import crawler_llm_intel
+from fulltext import save_bodies
+from ops.translation_queue import translation_queue
 from tests import CI_EXCLUDED_CLASSES, ci_suite
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -32,6 +35,56 @@ class TestWorkflowYaml(unittest.TestCase):
         on_trigger = data.get("on") or data.get(True, {})
         self.assertIn("schedule", on_trigger)
         self.assertIn("workflow_dispatch", on_trigger)
+
+    def test_model_api_is_opt_in_and_does_not_gate_fetch_or_validation(self):
+        data = yaml.safe_load(self.workflow_path.read_text(encoding="utf-8"))
+        crawl = data["jobs"]["crawl"]
+        by_name = {step["name"]: step for step in crawl["steps"]}
+        self.assertEqual(crawl["env"]["REFRESH_AI_API_ENABLED"],
+                         "${{ vars.REFRESH_AI_API_ENABLED == 'true' }}")
+        self.assertEqual(set(data["on"]["workflow_dispatch"]["inputs"]), {"retry"})
+        self.assertNotIn("Translate new bodies (machine)", by_name)
+        for name in ("Translate new bodies (Luna)", "Score new articles (Gemini Decision)",
+                     "Curate closed digests (AI)"):
+            self.assertEqual(by_name[name]["if"], "env.REFRESH_AI_API_ENABLED == 'true'")
+        step = by_name["Run intel crawler"]
+        self.assertIn('if [ "$REFRESH_AI_API_ENABLED" = true ]; then args+=(--ai-titles); fi', step["run"])
+        self.assertIn("args=(--ai-review", step["run"])  # Keep uncaptured changes queued when keys are off.
+        for step in crawl["steps"]:
+            for key in ("OPENAI_API_KEY", "GEMINI_API_KEY"):
+                if key in step.get("env", {}):
+                    self.assertEqual(step["env"][key], "${{ vars.REFRESH_AI_API_ENABLED == 'true'"
+                                     " && secrets." + key + " || '' }}")
+        for name in ("Fetch article bodies (incremental)", "Check changed translations", "Render outputs",
+                     "Verify generated artifacts and invariants"):
+            self.assertNotIn("if", by_name[name])
+
+    def test_local_translation_queue_only_lists_available_pending_originals(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            ledger = root / "docs/feeds/bodies.json"
+            ledger.parent.mkdir(parents=True)
+            article = "docs/articles/huggingface/intro.en.md"
+            source = root / article
+            source.parent.mkdir(parents=True)
+            source.write_text("Original", encoding="utf-8")
+            key = "huggingface\thttps://example.com/intro"
+            row = {"en_status": "ok", "zh_status": "pending", "en_path": article}
+            save_bodies(ledger, {
+                key: row,
+                "huggingface\thttps://example.com/unavailable": {
+                    **row, "en_path": "docs/articles/huggingface/unavailable.en.md",
+                },
+                "huggingface\thttps://example.com/translated": {**row, "zh_status": "translated"},
+                "huggingface\thttps://example.com/failed": {**row, "en_status": "fetch_failed"},
+            })
+            before = ledger.read_bytes()
+            self.assertEqual(translation_queue(root, "openai"), [])
+            queue = translation_queue(root)
+            self.assertEqual([item["key"] for item in queue], [key])
+            self.assertEqual(queue[0]["en_path"], article)
+            self.assertEqual(queue[0]["zh_path"], "docs/articles/huggingface/intro.md")
+            self.assertEqual(ledger.read_bytes(), before)
 
     def test_workflow_permissions_and_concurrency(self):
         with open(self.workflow_path, "r", encoding="utf-8") as f:
@@ -117,7 +170,7 @@ class TestWorkflowYaml(unittest.TestCase):
         所以当天的合并流条目只有标题没有全文（Higgsfield 那条 456 字节）。
         这一步刻意**不加 continue-on-error**：render 挂了当天就不提交，
         与 INTEL_FAIL_ABORT_RATIO「宁可不提交，也不提交不一致的产物」同一取向；
-        而它前面的 fetch-bodies / mt-bodies 是 continue-on-error（增强层挂了
+        而它前面的 fetch-bodies / ai-bodies 是 continue-on-error（增强层挂了
         不该挡掉当天巡检），两者角色不同，别照抄。
         """
         with open(self.workflow_path, "r", encoding="utf-8") as f:
@@ -125,11 +178,11 @@ class TestWorkflowYaml(unittest.TestCase):
         steps = data["jobs"]["crawl"]["steps"]
         names = [s.get("name", "") for s in steps]
         need = ("Run intel crawler", "Fetch article bodies (incremental)",
-                "Translate new bodies (machine)", "Render outputs",
+                "Translate new bodies (Luna)", "Render outputs",
                 "Verify generated artifacts and invariants")
         for n in need:
             self.assertIn(n, names, f"缺步骤 {n}")
-        self.assertLess(names.index("Translate new bodies (machine)"),
+        self.assertLess(names.index("Translate new bodies (Luna)"),
                         names.index("Render outputs"),
                         "render 必须排在正文步骤之后，否则读不到当天新落的 .md")
         self.assertLess(names.index("Render outputs"),
@@ -165,7 +218,7 @@ class TestWorkflowYaml(unittest.TestCase):
             daily = yaml.safe_load(file)["jobs"]["crawl"]["steps"]
         names = [step.get("name") for step in daily]
         qc = names.index("Check changed translations")
-        self.assertLess(names.index("Translate new bodies (machine)"), qc)
+        self.assertLess(names.index("Translate new bodies (Luna)"), qc)
         self.assertLess(qc, names.index("Render outputs"))
         self.assertIn("--translation-qc", daily[qc]["run"])
         self.assertNotIn("--qc-links-advisory", daily[qc]["run"])
@@ -200,7 +253,7 @@ class TestWorkflowYaml(unittest.TestCase):
 
         recovery = index("python state_transaction.py --recover")
         guard = index("python state_transaction.py --check")
-        self.assertLess(index("--mt-bodies"), recovery)
+        self.assertLess(index("--ai-bodies"), recovery)
         self.assertLess(recovery, index("--translation-qc"))
         self.assertLess(index("tests.ci_suite"), guard)
         self.assertLess(guard, index("git add"))
@@ -271,28 +324,21 @@ class TestWorkflowYaml(unittest.TestCase):
                          "CI crawler run must keep the browser fallback enabled")
         self.assertIn("--ai-review", crawl_step.get("run", ""))
         self.assertIn("--ai-titles", crawl_step.get("run", ""),
-                      "新增标题的 AI 润色必须随巡检开启，否则机翻味标题要等人工发起")
+                      "新增标题的 AI 润色必须随巡检开启，应在模型 API 开启时可用")
 
-    def test_luna_then_machine_translation_with_job_budget(self):
+    def test_luna_translation_with_job_budget(self):
         crawl = yaml.safe_load(self.workflow_path.read_text(encoding="utf-8"))["jobs"]["crawl"]
         variable = "AI_BODIES_BUDGET_SECONDS"
         self.assertEqual(crawl["env"][variable], "${{ vars.AI_BODIES_BUDGET_SECONDS || '900' }}")
         steps = {step.get("name"): step for step in crawl["steps"]}
-        step = steps["Translate new bodies (machine)"]
-        self.assertNotIn(variable, step.get("env", {}))
-        self.assertIn("refresh_budget.py translate", step["run"])
         llm = steps["Translate new bodies (Luna)"]
         self.assertIn("refresh_budget.py translate", llm["run"])
         self.assertIn("--ai-bodies", llm["run"].split())
         self.assertTrue(llm["continue-on-error"])
         self.assertNotIn("GEMINI_API_KEY", llm["env"])
         self.assertNotIn("AI_REVIEW_MODEL", llm["env"])
-        self.assertEqual(llm["env"]["MT_FALLBACK_PATH"], step["env"]["MT_FALLBACK_PATH"])
-        for task in (llm, steps["Run intel crawler"], steps["Curate closed digests (AI)"]):
-            self.assertEqual(task["env"]["OPENAI_API_KEY"], "${{ secrets.OPENAI_API_KEY }}")
-            if task is not llm:
-                self.assertEqual(task["env"]["GEMINI_API_KEY"], "${{ secrets.GEMINI_API_KEY }}")
-        self.assertIn("--mt-bodies", step["run"].split())
+        self.assertNotIn("MT_FALLBACK_PATH", llm["env"])
+        self.assertFalse(any("--mt-bodies" in step.get("run", "") for step in steps.values()))
 
     def test_workflow_backfills_originals_before_crawling(self):
         """英文原文回填是 AI 重译标题的前提，必须接进入口，且排在爬虫之前。

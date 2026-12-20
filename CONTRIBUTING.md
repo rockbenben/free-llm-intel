@@ -72,7 +72,9 @@
 
 **发布日期警告。** `python crawler_llm_intel.py --translation-qc --qc-base HEAD` 对比本次变动涉及的英文正文、中文正文和台账发布日期。新增或变化的冲突、部分缺失或无效日期只记为 `WARN [article-date]`，相同的历史警告不会再刷屏。可用 `--qc-path docs/articles/<vendor>/<slug>.md` 查看指定文章现存的问题。执行 `python crawler_llm_intel.py --qc-article-dates-all` 可离线扫描全部台账。日期与抓取日相同仅提示可能回退，不代表已确认发布日期；检查不会改正文、台账、RSS 日期或 GUID。
 
-**先盘点本轮台账。** `docs/feeds/bodies.json` 中的 `en_status` 对应英文文件的 `status`。待译队列只包含英文成功的条目，清零仍可能漏掉抓取失败。
+**先盘点本轮台账。** 先在原工作区拉回远端最新 `main`（只允许快进，不覆盖本地改动），然后运行 `python -m ops.translation_queue`（可加 `--vendor <id>`）。它只读列出英文文件已存在、尚未登记中文译文的条目，包含台账键、中英文路径及原文链接；不要把它与抓取失败或历史文章复审混在一起。GitHub Actions 默认关闭模型 API。未启用 API 或 Luna 无法完成的正文留给 Dot 精译，不自动机翻。
+
+`docs/feeds/bodies.json` 中的 `en_status` 对应英文文件的 `status`。待译队列只包含英文成功的条目，清零仍可能漏掉抓取失败。
 
 1. 用 `--fetch-bodies --allow-browser --fetch-vendor <id>` 分批回捞。默认遵守退避，确认需要立即重试才加 `--ignore-body-retry`。不要重抓已有真实中文译文的行。
 2. 逐篇打开仍失败的官方原文。能取得真实正文就补回英文再译；暂不可读记 `fetch_failed`，留空并在交付中列明原因。确认管线无法取得才用 `--mark-unreachable <slug> --unreachable-note "<证据>"`，以后可用 `--retry-unreadable` 复查。`index_page` 仅用于目录或链接列表。不得从摘要补写正文。
