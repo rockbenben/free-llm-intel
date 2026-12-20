@@ -24,6 +24,7 @@ RULES = {
 }
 IMAGE = re.compile(r"!\[[^]\n]*\]\((https?://[^)\s]+)\)")
 CODE_LANGUAGE_LABEL = re.compile(r"^(?:python|bash|sh|json|bibtex|javascript|typescript)(?=[{[#<'\"])", re.I)
+QWEN_MEDIA_CONTROL = re.compile(r"^(?:Expand|Collapse|\d{2}:[0-5]\d(?:\s*/\s*\d{2}:[0-5]\d)?)$")
 FAIL_ON_NEW = frozenset({"unclosed-fence", "image-nested-address"})
 
 
@@ -43,6 +44,7 @@ def inspect_body(body: str, *, vendor: str = "") -> tuple[list[dict], Counter]:
                 and CODE_LANGUAGE_LABEL.match(lines[block.start + 1])):
             hits.append({"rule": "qwen-code-ui-label", "line": block.start + 2})
     images = Counter()
+    sections = []
     for i, line in enumerate(lines):
         if i in code_indices:
             continue
@@ -51,9 +53,25 @@ def inspect_body(body: str, *, vendor: str = "") -> tuple[list[dict], Counter]:
         for rule, pattern in RULES.items():
             if pattern.search(plain):
                 hits.append({"rule": rule, "line": i + 1})
+        if vendor == "aliyun_qwen" and QWEN_MEDIA_CONTROL.fullmatch(plain.strip()):
+            hits.append({"rule": "qwen-media-ui-label", "line": i + 1})
+        if h2 := re.fullmatch(r" {0,3}##\s+(.+?)\s*#*\s*", plain):
+            sections.append((i + 1, h2[1].strip().casefold()))
         images.update(IMAGE.findall(plain))
         if re.match(r"^#\s", plain) and plain.count("![") >= 2:
             hits.append({"rule": "multiple-media-in-title", "line": i + 1})
+    # A single repeated subheading is ordinary. Flag a matching run of three
+    # distinct H2s only when separated by enough prose to be article sections.
+    previous = {}
+    for x, y, z in zip(sections, sections[1:], sections[2:]):
+        start = x[0]
+        key = (x[1], y[1], z[1])
+        if len(set(key)) < 3 or z[0] - start < 12:
+            continue
+        earlier = previous.setdefault(key, start)
+        if earlier != start and earlier < start - 12:
+            hits.append({"rule": "repeated-section-sequence", "line": start, "first": earlier})
+            break
     return hits, images
 
 

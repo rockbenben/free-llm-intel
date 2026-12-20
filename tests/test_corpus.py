@@ -1741,6 +1741,115 @@ class TestFulltextExtractor(unittest.TestCase):
         other = ft.extract_article_markdown(html, "https://example.test/blog?id=post")["markdown"]
         self.assertNotIn(ft._fenced_code("# Comment\nx = 1\n\n  y = 2", "python"), other)
 
+    def test_qwen_media_widgets_keep_links_not_controls(self):
+        media = 'https://qianwen-res.oss-cn-beijing.aliyuncs.com/Qwen/demo.mp4'
+        frame = 'https://docs.qwenlm.ai/resources/example.html'
+        video_html = (f'<div class="BlogVideoPlayer--hash"><video class="BlogVideoPlayer__Ele--hash" src="{media}"></video>'
+                      '<div class="BlogVideo__PlayController--hash"><div>00:00 / 00:55</div></div></div>')
+        frame_html = (f'<div class="container--hash"><div class="header--hash">'
+                      '<span class="headerTitle--hash">Official demo</span>'
+                      '<div class="toggleBtn--hash">Expand</div></div>'
+                      f'<iframe src="{frame}" loading="lazy"></iframe></div>')
+        html = ('<main><article><h1>Media</h1><p>' + 'Article body. ' * 24 + '</p>'
+                + video_html + '<p>Video caption from the author.</p>' + frame_html
+                + '<p>Expand</p><p>00:55</p></article></main>')
+        result = ft.extract_article_markdown(html, 'https://qwen.ai/blog?id=post')['markdown']
+        self.assertIn(f'[观看视频]({media})\n\nVideo caption from the author.', result)
+        self.assertIn(f'[Official demo]({frame})', result)
+        self.assertEqual(result.count('Expand'), 1)
+        self.assertEqual(result.count('00:55'), 1)
+        rejected = html.replace(media, 'https://external.example/demo.mp4').replace(
+            frame, 'https://other.example/resources/example.html')
+        self.assertNotIn('external.example', ft.extract_article_markdown(
+            rejected, 'https://qwen.ai/blog?id=post')['markdown'])
+        self.assertNotIn('other.example', ft.extract_article_markdown(
+            rejected, 'https://qwen.ai/blog?id=post')['markdown'])
+        other = ft.extract_article_markdown(html, 'https://example.test/blog?id=post')['markdown']
+        self.assertNotIn(media, other)
+        self.assertNotIn(frame, other)
+        malformed = html.replace(media, 'https://[malformed/demo.mp4')
+        self.assertIn('Video caption from the author.', ft.extract_article_markdown(
+            malformed, 'https://qwen.ai/blog?id=post')['markdown'])
+        narrative = html.replace('</video>', '</video><p>Real prose beside video.</p>')
+        self.assertIn('Real prose beside video.', ft.extract_article_markdown(
+            narrative, 'https://qwen.ai/blog?id=post')['markdown'])
+
+
+    def test_qwen_table_audio_keeps_sample_in_cell_without_player_time(self):
+        source = "https://qianwen-res.oss-cn-beijing.aliyuncs.com/samples/例子 (1).wav"
+        escaped = "https://qianwen-res.oss-cn-beijing.aliyuncs.com/samples/%E4%BE%8B%E5%AD%90%20%281%29.wav"
+        widget = ('<div class="AudioPlayer--aa TableAudioPlayer--bb">'
+                  '<div class="audioFileContent--cc"><div class="audioFileContentLeft--dd">'
+                  '<div class="audioFileContentInfoTime--ee"><div>00:09</div></div></div>'
+                  '<div class="audioFileContentSwitch--ff"><audio class="audioFileItem-player" '
+                  f'src="{source}"></audio><i class="icon-pause"></i></div></div>'
+                  '<div class="audioProgressContent--gg"><div></div></div></div>')
+        html = ('<main><article><h1>Media</h1><p>' + 'Article body. ' * 24 + '</p>'
+                '<table><tr><th>Time</th><th>Sample</th></tr>'
+                f'<tr><td>00:09</td><td>{widget}</td></tr></table></article></main>')
+        extract = lambda h, u: ft.extract_article_markdown(h, u)["markdown"]
+        qwen = "https://qwen.ai/blog?id=post"
+        self.assertIn(f"| 00:09 | [试听]({escaped}) |", extract(html, qwen))
+        self.assertEqual(extract(html, qwen).count("00:09"), 1)
+        groups = html.replace('<th>Time</th>', '<th>Group</th><th>Time</th>').replace(
+            '<tr><td>00:09</td>', '<tr><td rowspan="2">Clone</td><td>00:09</td>').replace(
+            '</table>', f'<tr><td>00:12</td><td>{widget}</td></tr></table>')
+        self.assertIn(f"| Clone | 00:12 | [试听]({escaped}) |", extract(groups, qwen))
+        self.assertNotIn("[试听]", extract(html, "https://elsewhere.test/blog?id=post"))
+        self.assertNotIn("[试听]", extract(html, "https://qwen.ai/elsewhere?id=post"))
+        self.assertNotIn("[试听]", extract(html.replace(source, "https://other.test/s.wav"), qwen))
+        self.assertNotIn("[试听]", extract(html.replace(source, "https://[bad/s.wav"), qwen))
+        self.assertNotIn("[试听]", extract(html.replace(source, source + r"\misleading.wav"), qwen))
+        self.assertNotIn("[试听]", extract(html.replace(' TableAudioPlayer--bb', ''), qwen))
+        mixed = html.replace('</audio>', '</audio><p>Author note, do not drop.</p>')
+        self.assertIn("Author note, do not drop.", extract(mixed, qwen))
+        self.assertNotIn("[试听]", extract(mixed, qwen))
+
+    def test_hf_article_video_keeps_official_demo_not_publisher_html_shell(self):
+        url = "https://cdn-uploads.huggingface.co/production/uploads/abc/demo.mp4"
+        fallback = "https://huggingface.co/spaces/user/demo/resolve/main/demo.webm"
+        shell = "<p>&lt;video autoplay loop muted playsinline width=\"100%\" src=\"</p>"
+        body = ('<main><h1>Media</h1><div class="blog-content prose copiable-code-container">'
+                '<p>' + "Article body. " * 24 + '</p>' + shell +
+                f'<p><video controls src="{url}"></video></p>"&gt;'
+                '<p>Author caption intact.</p>'
+                f'<video><source src="{fallback}" type="video/webm"></video>'
+                '</div></main>')
+        page = "https://huggingface.co/blog/user/article"
+        render = lambda h, u: ft.extract_article_markdown(h, u)["markdown"]
+        result = render(body, page)
+        self.assertIn(f"[Watch video]({url})\n\nAuthor caption intact.", result)
+        self.assertIn(f"[Watch video]({fallback})", result)
+        self.assertNotIn("<video autoplay", result)
+        self.assertNotIn('"&gt;', result)
+        self.assertNotIn("[Watch video]", render(body, "https://elsewhere.test/blog/user/article"))
+        wrong = body.replace(url, "https://other.test/demo.mp4")
+        self.assertIn("<video autoplay", render(wrong, page))
+        self.assertNotIn("https://other.test/demo.mp4", render(wrong, page))
+        authored = body.replace(f'<video controls src="{url}"></video>', f'<a href="{url}">Watch video</a>')
+        self.assertIn("<video autoplay", render(authored, page))
+        self.assertIn("Author caption intact.", render(authored, page))
+
+    def test_qwen_audio_archive_requires_verified_unique_cell_alignment(self):
+        from ops.qwen_audio_archive import recover_tables
+        src = "https://qianwen-res.oss-cn-beijing.aliyuncs.com/demo.wav"
+        official = ('<table><tr><th>Clock</th><th>Sample</th></tr>'
+                    '<tr><td>00:33</td><td><div class="AudioPlayer--a TableAudioPlayer--b">'
+                    '<div class="audioFileContentInfoTime--t"><div>00:10</div></div>'
+                    '<div class="audioFileContentSwitch--s"><audio class="audioFileItem-player" '
+                    f'src="{src}"></audio></div></div></td></tr></table>')
+        old = "| Clock | Sample |\n| --- | --- |\n| 00:33 | 00:04 |"
+        result, links = recover_tables("Intro.\n\n"+old+"\n\nAuthor.", [official], {src})
+        self.assertEqual(links, 1)
+        self.assertIn(f"| 00:33 | [试听]({src}) |", result)
+        self.assertTrue(result.endswith("\n\nAuthor."))
+        for ambiguous in (old + "\n\n" + old, old.replace("00:33", "00:45"),
+                          chr(96) * 3 + "\n\n" + old + "\n\n" + chr(96) * 3):
+            with self.assertRaises(ValueError):
+                recover_tables(ambiguous, [official], {src})
+        with self.assertRaises(ValueError):
+            recover_tables(old, [official], set())
+
     def test_direct_and_lazy_figure_images_survive_html_extraction(self):
         html = (
             "<main><article><h1>Figures</h1><p>" + "Article body. " * 24 + "</p>"
@@ -1755,6 +1864,49 @@ class TestFulltextExtractor(unittest.TestCase):
         self.assertIn("Two measurements from the same experiment.", md)
         self.assertIn("![Missing chart]()", md)
         self.assertNotIn("![]()", md)
+
+    def test_openai_article_hero_uses_visible_canonical_title_and_publication_date(self):
+        html = ('<main><article><div data-article-hero-copy-region="meta">'
+                '<p class="text-meta text-primary-100">2026年9月8日</p></div><h1 data-article-hero-copy-region="headline"><span>'
+                '<span class="sr-only">图像更新</span>'
+                '<span aria-hidden="true">图像更新<span data-letter-index="1"><img src="/spr.png"></span></span>'
+                '</span></h1><p>' + "Article body. " * 20 + '</p>'
+                '<p><img src="/result.png" alt="Result"><time datetime="2026-12-18">Dec 18, 2026</time></p>'
+                '</article></main>')
+        zh = "https://openai.com/zh-Hans-CN/index/test/"
+        output = ft.extract_article_markdown(html, zh)
+        self.assertEqual(output["title"], "图像更新")
+        self.assertEqual(output["date"], "2026-09-08")
+        self.assertIn("# 图像更新", output["markdown"])
+        self.assertNotIn("/spr.png", output["markdown"])
+        self.assertIn("/result.png", output["markdown"])
+        english = html.replace("2026年9月8日", "November 4, 2026")
+        self.assertEqual(ft.extract_article_markdown(english, "https://openai.com/index/test/")["date"], "2026-11-04")
+        self.assertEqual(ft.extract_article_markdown(html.replace("2026年9月8日", "2030年2月31日"), zh)["date"], "")
+        only = html.replace('<span class="sr-only">图像更新</span>', "")
+        self.assertIn("/spr.png", ft.extract_article_markdown(only, zh)["markdown"])
+        self.assertIn("/spr.png", ft.extract_article_markdown(html, "https://other.test/zh-Hans-CN/index/test/")["markdown"])
+
+    def test_anthropic_feature_preserves_letter_text_and_real_reused_hero_image(self):
+        html = ('<main><article><section class="hash_hero">'
+                '<div class="hash_loadingBar" aria-hidden="true"><div class="hash_loadingTrack"></div>'
+                '<span class="hash_loadingText">Loading0%</span></div>'
+                '<h1 class="hash_textTitle"><span class="hash_letterSpan">'
+                '<img class="hash_letterImg" src="/bike.webp" alt=""><span>Project</span></span>'
+                '<span class="hash_letterSpan"> Deal</span></h1><p class="hash_postedDate">posted: April 24</p>'
+                '</section><p>' + "Article body. " * 20 + '</p>'
+                '<p><img src="/bike.webp" alt="Broken bicycle"></p></article></main>')
+        origin = "https://www.anthropic.com/features/project-deal"
+        result = ft.extract_article_markdown(html, origin)
+        self.assertEqual(result["title"], "Project Deal")
+        self.assertIn("# Project Deal", result["markdown"])
+        self.assertIn("posted: April 24", result["markdown"])
+        self.assertIn("![Broken bicycle](https://www.anthropic.com/bike.webp)", result["markdown"])
+        self.assertEqual(result["markdown"].count("/bike.webp"), 1)
+        self.assertNotIn("Loading0%", result["markdown"])
+        alternate = html.replace('aria-hidden="true"', 'aria-hidden="false"')
+        self.assertIn("Loading0%", ft.extract_article_markdown(alternate, origin)["markdown"])
+        self.assertEqual(ft.extract_article_markdown(html, "https://elsewhere.test/features/project-deal")["markdown"].count("/bike.webp"), 2)
 
     def test_openai_language_artwork_is_not_an_article_heading_or_figure(self):
         html = (
@@ -4510,6 +4662,43 @@ class TestTranslationQc(unittest.TestCase):
             (root / rel).with_suffix(".en.md").unlink()
             self.assertIn("no-reference", article_review.build_queue(root, {})[0]["signals"])
 
+    def test_review_queue_can_include_native_and_flag_an_exact_chinese_duplicate(self):
+        from ops import article_review
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            rel = "docs/articles/v/a.md"
+            ledger = root / "docs/feeds/bodies.json"
+            key = "v\thttps://v.example/a"
+            row = dict(zh_status="translated", zh_path=rel, translator="native")
+            prose = "官方中文正文讨论适用条件、实际限制、使用场景和验证方式。" * 4
+            self._pair(root, rel, prose, prose)
+            zh = root / rel
+            fm, body = ft.read_body_doc(zh)
+            fm["translator"] = "native"
+            ft.write_body_doc(zh, fm, body)
+            ft.save_bodies(ledger, {key: row})
+            self.assertEqual(article_review.build_queue(root, {}), [])
+            included, = article_review.build_queue(root, {}, include_native=True)
+            self.assertEqual(included["status"], "pending")
+            self.assertIn("duplicated-chinese-snapshot", included["signals"])
+            # Matching examples are not evidence of duplicated Chinese prose.
+            fence = chr(96) * 3
+            sample = "Intro.\n\n" + fence + "\n" + prose + "\n" + fence
+            self._pair(root, rel, sample, sample)
+            row["translator"] = "agent"
+            ft.save_bodies(ledger, {key: row})
+            self.assertNotIn("duplicated-chinese-snapshot", article_review.build_queue(root, {})[0]["signals"])
+
+    def test_corpus_audit_flags_a_repeated_heading_sequence_not_a_single_heading(self):
+        from ops.corpus_audit import inspect_body
+        gap = "\n" + "A substantive paragraph.\n" * 8
+        sections = "## Intro" + gap + "## Results" + gap + "## Methods" + gap
+        rules = lambda text: [h["rule"] for h in inspect_body(text)[0]]
+        self.assertIn("repeated-section-sequence", rules(sections + sections))
+        self.assertNotIn("repeated-section-sequence", rules(sections + "## Results" + gap))
+        fence = chr(96) * 3
+        self.assertNotIn("repeated-section-sequence", rules(fence + "\n" + sections + sections + fence))
+
     def test_archive_screening_separates_prose_controls_and_code_literals(self):
         from ops.corpus_audit import inspect_body
         fence = chr(96) * 3
@@ -4526,6 +4715,16 @@ class TestTranslationQc(unittest.TestCase):
         self.assertEqual(images, {"https://example.test/figure.png": 1})
         self.assertNotIn("image-nested-address", {
             r["rule"] for r in inspect_body("![x](https://x.test/f.png)")[0]})
+
+    def test_qwen_media_leftovers_are_advisory_and_ignore_code(self):
+        from ops.corpus_audit import FAIL_ON_NEW, inspect_body
+        body = "\n".join(["Expand", "00:00 / 01:26", "Use Expand to see more.",
+                          "At 00:55 there is dialogue.", chr(96) * 3, "Collapse", chr(96) * 3])
+        self.assertEqual(inspect_body(body, vendor="aliyun_qwen")[0],
+                         [{"rule": "qwen-media-ui-label", "line": 1},
+                          {"rule": "qwen-media-ui-label", "line": 2}])
+        self.assertEqual(inspect_body(body, vendor="other")[0], [])
+        self.assertNotIn("qwen-media-ui-label", FAIL_ON_NEW)
 
     def test_archive_screening_does_not_block_old_or_advisory_findings(self):
         from ops.corpus_audit import corpus_report

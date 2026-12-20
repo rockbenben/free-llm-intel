@@ -280,7 +280,7 @@
 267. [Paul Christiano 加入 OpenAI Foundation 董事会](https://openai.com/index/paul-christiano-joins-openai-foundation-board)（2026-09-09） <!--orig:Paul Christiano joins OpenAI Foundation Board-->
 268. [GPT‑5.6 Sol 如何助力开展量子计算实验](https://openai.com/index/codex-quantum-computing-experiments)（2026-09-08） <!--orig:How GPT-5.6 Sol helps run quantum computing experiments-->
 269. [让更多工作成为可能](https://openai.com/index/the-work-now-within-reach)（2026-09-08） <!--orig:The Work Now Within Reach-->
-270. [隆重推出 ChatGPT 图像 2.5 隆重推出 ChatGPT 图像 2.5ChatGPT 图像 2.5](https://openai.com/index/introducing-chatgpt-images-2-5)（2026-09-08） <!--orig:Introducing ChatGPT Images 2.5-->
+270. [隆重推出 ChatGPT 图像 2.5](https://openai.com/index/introducing-chatgpt-images-2-5)（2026-09-08） <!--orig:Introducing ChatGPT Images 2.5-->
 271. [OpenAI 扩大相关计划，从课堂到新闻编辑部全面支持新闻业](https://openai.com/index/supporting-journalism-from-classrooms-to-newsrooms)（2026-09-08） <!--orig:OpenAI expands initiatives to support journalism from classrooms to newsrooms-->
 272. [关于纳维–斯托克斯千禧年大奖难题](https://openai.com/index/navier-stokes-solution)（2026-09-08） <!--orig:On the Navier–Stokes Millennium Prize Problem-->
 273. [资助有关 AI 与青少年发展的新研究](https://openai.com/index/teen-development-research-grants)（2026-09-08） <!--orig:Funding grants for new research into AI and teen development-->

@@ -21,7 +21,7 @@ from datetime import datetime
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Callable, Iterable, Sequence, Tuple
-from urllib.parse import parse_qsl, unquote, urlencode, urljoin, urlsplit, urlunsplit
+from urllib.parse import parse_qsl, quote, unquote, urlencode, urljoin, urlsplit, urlunsplit
 
 from atomic_io import atomic_write_bytes, atomic_write_text
 from state_transaction import Batch
@@ -1168,7 +1168,7 @@ def _image_md(node) -> str:
     return f"![{alt}]({src})" if src or alt else ""
 
 
-def _inline(node) -> str:
+def _inline(node, *, inline_render=None) -> str:
     parts = []
     for ch in node.children:
         if isinstance(ch, str):
@@ -1181,7 +1181,10 @@ def _inline(node) -> str:
             # aria-hidden 的逐字 HTML 都拼进句子
             parts.append(_math_md(ch))
             continue
-        inner = _inline(ch)
+        if inline_render and (rendered := inline_render(ch)) is not None:
+            parts.append(rendered)
+            continue
+        inner = _inline(ch, inline_render=inline_render)
         if ch.tag in ("strong", "b"):
             parts.append(f"**{inner}**" if inner.strip() else inner)
         elif ch.tag in ("em", "i"):
@@ -1200,17 +1203,60 @@ def _inline(node) -> str:
     return "".join(parts)
 
 
-def _table_to_md(tbl) -> str:
-    """把 <table> 渲染为 Markdown 管道表（首行作表头；忽略 rowspan/colspan）。"""
-    rows = []
-    for tr in _iter_nodes(tbl):
-        if tr.tag != "tr":
-            continue
-        cells = [_inline(td).strip().replace("\n", " ")
-                 for td in tr.children
-                 if isinstance(td, _Node) and td.tag in ("td", "th") and not td.skip]
-        if cells:
-            rows.append(cells)
+def _expand_sample_table(source: list[list], rows: list[list[str]]) -> list[list[str]]:
+    """Flatten HTML spans for Markdown; repeat row labels and reserve merged columns."""
+    grid: dict[tuple[int, int], str] = {}
+
+    def span(node, attr, available):
+        raw = node.attrs.get(attr) or ""
+        if not re.fullmatch(r"[0-9]{1,3}", raw):
+            return 1
+        value = int(raw)
+        if value == 0 and attr == "rowspan":
+            return available
+        return max(1, min(available, value))
+
+    limit = 64
+    for i, cells in enumerate(source):
+        col = 0
+        for node, value in zip(cells, rows[i]):
+            while (i, col) in grid:
+                col += 1
+            wide = span(node, "colspan", limit)
+            down = span(node, "rowspan", len(source) - i)
+            if col + wide > limit or any((r, c) in grid
+                    for r in range(i, i + down) for c in range(col, col + wide)):
+                return rows  # Malformed spans: preserve the cell text without guessing.
+            for r in range(i, i + down):
+                for c in range(col, col + wide):
+                    grid[r, c] = value if c == col else ""
+            col += wide
+    width = 1 + max((c for _, c in grid), default=-1)
+    return [[grid.get((i, c), "") for c in range(width)] for i in range(len(source))]
+
+
+def _table_to_md(tbl, *, inline_render=None) -> str:
+    """把 <table> 渲染为 Markdown 管道表（首行作表头；带官方试听的表格保留跨行分组）。"""
+    source_rows = [
+        [td for td in tr.children if isinstance(td, _Node) and td.tag in ("td", "th") and not td.skip]
+        for tr in _iter_nodes(tbl) if tr.tag == "tr"
+    ]
+    source_rows = [row for row in source_rows if row]
+    has_sample = False
+
+    def render_inline(node):
+        nonlocal has_sample
+        fragment = inline_render(node)
+        has_sample = has_sample or fragment is not None
+        return fragment
+
+    render = render_inline if inline_render is not None else None
+    rows = [[_inline(td, inline_render=render).strip().replace("\n", " ") for td in row]
+            for row in source_rows]
+    if has_sample:
+        # The sample tables contain grouped rows: align recordings with their headers.
+        # Leave the existing layout of other tables alone.
+        rows = _expand_sample_table(source_rows, rows)
     if not rows:
         return ""
     width = max(len(r) for r in rows)
@@ -1308,6 +1354,105 @@ def _qwen_chroma_code(pre) -> str | None:
     return _fenced_code(text, lang) if text.strip() else None
 
 
+def _qwen_part(node, prefix: str) -> bool:
+    return isinstance(node, _Node) and any(
+        c.startswith(prefix + "--") for c in (node.attrs.get("class") or "").split()
+    )
+
+
+def _qwen_table_audio(node) -> str | None:
+    """Retain a source sample in its original cell, without player status/time labels."""
+    if node.tag != "div" or not all(_qwen_part(node, part) for part in ("AudioPlayer", "TableAudioPlayer")):
+        return None
+    media = []
+    ui_parts = ("audioFileContent", "audioFileContentLeft", "audioFileContentInfo",
+                "audioFileContentInfoTime", "audioFileContentSwitch", "audioProgressContent",
+                "audioProgressContainer", "audioProgressBar")
+
+    def ui_only(parent, *, time=False):
+        for child in parent.children:
+            if isinstance(child, str):
+                if child.strip() and not (time and re.fullmatch(r"[0-9]{2,}:[0-5][0-9]", child.strip())):
+                    return False
+                continue
+            if child.tag == "audio":
+                if (child.children or "audioFileItem-player" not in (child.attrs.get("class") or "").split()
+                        or not _qwen_part(parent, "audioFileContentSwitch")):
+                    return False
+                media.append(child)
+            elif child.tag == "div":
+                classes = (child.attrs.get("class") or "").split()
+                if classes and not any(_qwen_part(child, part) for part in ui_parts):
+                    return False
+                if not ui_only(child, time=time or _qwen_part(child, "audioFileContentInfoTime")):
+                    return False
+            elif child.tag != "i" or child.children or not _qwen_part(parent, "audioFileContentSwitch"):
+                return False
+        return True
+
+    if not ui_only(node) or len(media) != 1:
+        return None
+    src = media[0].attrs.get("src", "")
+    if re.search(r"[\x00-\x1f\x7f<>\\]", src):
+        return None
+    try:
+        url = urlsplit(src)
+    except ValueError:
+        return None
+    if (url.scheme != "https" or url.netloc not in {"qianwen-res.oss-cn-beijing.aliyuncs.com",
+            "qianwen-res.oss-accelerate.aliyuncs.com", "qianwen-res.oss-accelerate-overseas.aliyuncs.com"}
+            or not url.path.lower().endswith((".wav", ".mp3", ".m4a", ".ogg", ".flac"))):
+        return None
+    # Leave any pre-escaped octets intact; encode whitespace and parentheses for Markdown.
+    return f'[试听]({quote(src, safe=":/?#%&=+;,@!$~*\'-_")})'
+
+
+def _qwen_blog_widget(node) -> str | None:
+    """Keep links to Qwen's own demos, never its player or an embedded frame."""
+    is_part = _qwen_part
+    if node.tag != "div" or any(isinstance(x, str) and x.strip() for x in node.children):
+        return None
+    children = [x for x in node.children if isinstance(x, _Node)]
+    if is_part(node, "BlogVideoPlayer"):
+        media = [x for x in children if x.tag == "video" and is_part(x, "BlogVideoPlayer__Ele")]
+        if len(media) != 1 or any(x is not media[0] and not any(
+                is_part(x, part) for part in ("BlogVideoPlayer__Poster", "BlogVideo__PlayMask", "BlogVideo__PlayController"))
+                for x in children):
+            return None
+        src = media[0].attrs.get("src", "")
+        allowed = {"cloud.video.taobao.com", "qianwen-res.oss-cn-beijing.aliyuncs.com",
+                   "qianwen-res.oss-accelerate.aliyuncs.com", "qianwen-res.oss-accelerate-overseas.aliyuncs.com"}
+        prefix, suffix, label = "/", ".mp4", "观看视频"
+    elif is_part(node, "container") and len(children) == 2:
+        head, frame = children
+        if not is_part(head, "header") or frame.tag != "iframe":
+            return None
+        parts = [x for x in head.children if isinstance(x, _Node)]
+        if (any(isinstance(x, str) and x.strip() for x in head.children)
+                or sum(is_part(x, "toggleBtn") for x in parts) != 1
+                or sum(is_part(x, "headerTitle") for x in parts) > 1
+                or any(not (is_part(x, "headerTitle") or is_part(x, "toggleBtn")) for x in parts)):
+            return None
+        src = frame.attrs.get("src", "")
+        allowed = {"docs.qwenlm.ai"}
+        prefix, suffix = "/resources/", ".html"
+        label = next((_text_of(x).strip() for x in parts if is_part(x, "headerTitle")), "")
+        label = label or (frame.attrs.get("title") or "").strip() or "查看互动演示"
+    else:
+        return None
+    if not src or re.search(r"[()\s<>\\]", src):
+        return None
+    try:
+        address = urlsplit(src)
+    except ValueError:
+        return None
+    if (address.scheme != "https" or address.netloc not in allowed
+            or not address.path.startswith(prefix) or not address.path.lower().endswith(suffix)):
+        return None
+    label = " ".join(label.split()).replace("[", r"\[").replace("]", r"\]")
+    return f"[{label}]({src})"
+
+
 def _modular_code_parts(node) -> tuple[str, str, str] | None:
     """Read the separate language label and code content of Modular's Webflow component."""
     def tokens(ch):
@@ -1339,7 +1484,7 @@ def _modular_code_widget(node) -> str | None:
     return _fenced_code(parts[2], parts[1]) if parts else None
 
 
-def _blocks(node, out: list, *, block_render=None) -> None:
+def _blocks(node, out: list, *, block_render=None, table_inline=None) -> None:
     for ch in node.children:
         if isinstance(ch, str):
             stripped = ch.strip()
@@ -1369,7 +1514,7 @@ def _blocks(node, out: list, *, block_render=None) -> None:
             if txt:
                 out.append(txt)
         elif ch.tag == "table":
-            tmd = _table_to_md(ch)
+            tmd = _table_to_md(ch, inline_render=table_inline)
             if tmd:
                 out.append(tmd)
         elif ch.tag in ("ul", "ol"):
@@ -1399,9 +1544,9 @@ def _blocks(node, out: list, *, block_render=None) -> None:
             if t:
                 out.append(t)
         elif ch.tag in ("div", "section", "article", "main", "figure", "span"):
-            _blocks(ch, out, block_render=block_render)
+            _blocks(ch, out, block_render=block_render, table_inline=table_inline)
         else:
-            _blocks(ch, out, block_render=block_render)
+            _blocks(ch, out, block_render=block_render, table_inline=table_inline)
 
 
 def _extract_meta(root, tree) -> Tuple[str, str, str]:
@@ -1437,6 +1582,69 @@ def _absolutize(root, base_url: str) -> None:
             for attr in ("src", "data-src"):
                 if n.attrs.get(attr):
                     n.attrs[attr] = urljoin(base_url, n.attrs[attr])
+
+
+def _hf_author_video(root, base_url: str) -> None:
+    """Preserve first-party blog demo videos as links, not active embeds or fragments."""
+    def media_url(video):
+        children = [x for x in video.children if not isinstance(x, str) or x.strip()]
+        if video.attrs.get("src") and not children:
+            src = video.attrs["src"]
+        elif not video.attrs.get("src") and len(children) == 1 and isinstance(children[0], _Node):
+            node = children[0]
+            if node.tag != "source":
+                return None
+            src = node.attrs.get("src", "")
+        else:
+            return None
+        if not src or re.search(r"[()\\\s<>]", src):
+            return None
+        try:
+            res = urlsplit(urljoin(base_url, src))
+        except ValueError:
+            return None
+        if res.scheme != "https" or not res.path.lower().endswith((".mp4", ".webm", ".mov")):
+            return None
+        if res.netloc == "huggingface.co" and re.match(r"^/(spaces|datasets)/[^/]+/.+/resolve/", res.path):
+            return res.geturl()
+        if res.netloc == "cdn-uploads.huggingface.co" and res.path.startswith("/production/uploads/"):
+            return res.geturl()
+        return None
+
+    converted = set()
+
+    def walk(node):
+        for i, child in enumerate(node.children):
+            if not isinstance(child, _Node) or child.skip:
+                continue
+            if child.tag == "video":
+                if url := media_url(child):
+                    link = _Node("a", {"href": url})
+                    link.children = ["Watch video"]
+                    converted.add(link)
+                    if node.tag in {"p", "span", "li"}:
+                        node.children[i] = link
+                    else:
+                        child.tag, child.attrs, child.children = "p", {}, [link]
+                continue
+            walk(child)
+        # HF's markdown rendering can split a literal HTML player around the real
+        # CDN player. Drop only the two exact shells adjacent to a recognized link.
+        for i in range(1, len(node.children) - 1):
+            lead, middle, tail = node.children[i - 1:i + 2]
+            if (isinstance(lead, _Node) and lead.tag == "p"
+                    and lead.children == ['<video autoplay loop muted playsinline width="100%" src="']
+                    and isinstance(middle, _Node) and middle.tag == "p"
+                    and len(middle.children) == 1 and isinstance(middle.children[0], _Node)
+                    and middle.children[0] in converted
+                    and tail == '">'):
+                lead.skip = True
+                node.children[i + 1] = ""
+
+    for content in _iter_nodes(root):
+        if (content.tag == "div" and not content.skip
+                and {"blog-content", "copiable-code-container"} <= set((content.attrs.get("class") or "").split())):
+            walk(content)
 
 
 def _skip_hf_html_widgets(root, page_path: str) -> None:
@@ -1650,6 +1858,78 @@ def _openai_intelligent_ui(root, page, title: str, date: str) -> Tuple[str, str]
     return title, date
 
 
+def _openai_article_hero(root) -> str | None:
+    """Return the hero's publication date, never another article's card date."""
+    headings = [n for n in _iter_nodes(root)
+                if n.tag == "h1" and n.attrs.get("data-article-hero-copy-region") == "headline" and not n.skip]
+    if len(headings) != 1:
+        return None
+    for parent in (headings[0], *_iter_nodes(headings[0])):
+        if parent.skip:
+            continue
+        for child in parent.children:
+            if (not isinstance(child, _Node) or child.attrs.get("aria-hidden") != "true"
+                    or not any({"data-hit-index", "data-letter-index", "data-flare-letter"} & n.attrs.keys()
+                               for n in _iter_nodes(child))):
+                continue
+            if any((isinstance(s, str) and s.strip()) or (s is not child and isinstance(s, _Node)
+                    and not s.skip and s.attrs.get("aria-hidden") != "true" and _text_of(s).strip())
+                   for s in parent.children):
+                child.skip = True
+    dates = set()
+    found_publication_label = False
+    for node in _iter_nodes(root):
+        if node.attrs.get("data-article-hero-copy-region") != "meta" or node.skip:
+            continue
+        for p in node.children:
+            if (not isinstance(p, _Node) or p.tag != "p" or p.skip
+                    or not {"text-meta", "text-primary-100"} <= set((p.attrs.get("class") or "").split())):
+                continue
+            found_publication_label = True
+            text = " ".join(_text_of(p).split())
+            try:
+                if m := re.fullmatch(r"(\d{4})年(\d{1,2})月(\d{1,2})日", text):
+                    value = datetime(*(int(x) for x in m.groups()))
+                elif re.fullmatch(r"[A-Za-z]{3,9} \d{1,2}, \d{4}", text):
+                    value = datetime.strptime(text, "%B %d, %Y")
+                else:
+                    continue
+            except ValueError:
+                continue
+            dates.add(value.date().isoformat())
+    return (dates.pop() if len(dates) == 1 else "") if found_publication_label else None
+
+
+def _anthropic_feature_hero(root) -> None:
+    """Omit only the decorative letter art and inaccessible progress UI."""
+    def part(node, tag, suffix):
+        return isinstance(node, _Node) and node.tag == tag and any(
+            c.endswith("_" + suffix) for c in (node.attrs.get("class") or "").split()
+        )
+
+    for hero in _iter_nodes(root):
+        if hero.skip or not part(hero, "section", "hero"):
+            continue
+        headings = [x for x in hero.children if part(x, "h1", "textTitle")]
+        if len(headings) != 1:
+            continue
+        heading = headings[0]
+        letters = [x for x in heading.children if part(x, "span", "letterSpan")]
+        if not letters or not _text_of(heading).strip():
+            continue
+        for letter in letters:
+            if not _text_of(letter).strip():
+                continue
+            for child in letter.children:
+                if part(child, "img", "letterImg") and child.attrs.get("alt") == "":
+                    child.skip = True
+        for child in hero.children:
+            if (part(child, "div", "loadingBar") and child.attrs.get("aria-hidden") == "true"
+                    and all(any(part(x, "div", token) or part(x, "span", token) for x in _iter_nodes(child))
+                            for token in ("loadingTrack", "loadingText"))):
+                child.skip = True
+
+
 def extract_article_markdown(html: str, base_url: str) -> dict:
     """返回 {title, byline, date, markdown, reason}。reason="" 表示成功。"""
     html = html or ""
@@ -1664,7 +1944,9 @@ def extract_article_markdown(html: str, base_url: str) -> dict:
     if page.hostname == "openai.com":
         from ops.openai_article_media import normalize_openai_media
         normalize_openai_media(root, base_url, iter_nodes=_iter_nodes, text_of=_text_of, node_type=_Node)
-    if page.hostname == "openai.com" and page.path.startswith("/index/"):
+    hero_date = None
+    if page.hostname == "openai.com" and _strip_path_locale("openai.com", page.path).startswith("/index/"):
+        hero_date = _openai_article_hero(root)
         # Decorative language badges/sprites inside the official headline are
         # distinct from both the headline text and real figures further down.
         for heading in _iter_nodes(root):
@@ -1674,7 +1956,11 @@ def extract_article_markdown(html: str, base_url: str) -> dict:
                             and child.attrs.get("data-language-artwork") == "true"
                             and child.attrs.get("aria-hidden") == "true"):
                         child.skip = True
+    if page.hostname in {"www.anthropic.com", "anthropic.com"} and page.path.startswith("/features/"):
+        _anthropic_feature_hero(root)
     title, byline, date = _extract_meta(root, tree)
+    if hero_date is not None:
+        date = hero_date
     title, date = _openai_intelligent_ui(root, page, title, date)
     if page.hostname == "jina.ai" and page.path.startswith("/news/"):
         for node in _iter_nodes(root):
@@ -1685,6 +1971,8 @@ def extract_article_markdown(html: str, base_url: str) -> dict:
                 node.skip = True
     if page.hostname == "huggingface.co" and page.path.startswith(("/blog/", "/papers/")):
         _skip_hf_html_widgets(root, page.path)
+        if page.path.startswith("/blog/"):
+            _hf_author_video(root, base_url)
 
     def _fail(reason):
         return {"title": title, "byline": byline, "date": date, "markdown": "", "reason": reason}
@@ -1697,12 +1985,13 @@ def extract_article_markdown(html: str, base_url: str) -> dict:
 
     main = _find_main(root)
     blocks: list = []
-    block_render = None
+    block_render = table_inline = None
     if page.hostname == "qwen.ai" and page.path.rstrip("/") == "/blog":
-        block_render = lambda n: _qwen_chroma_code(n) if n.tag == "pre" else None
+        block_render = lambda n: _qwen_chroma_code(n) if n.tag == "pre" else _qwen_blog_widget(n)
+        table_inline = _qwen_table_audio
     elif page.hostname in {"www.modular.com", "modular.com"} and page.path.startswith("/blog/"):
         block_render = _modular_code_widget
-    _blocks(main, blocks, block_render=block_render)
+    _blocks(main, blocks, block_render=block_render, table_inline=table_inline)
     markdown = "\n\n".join(blocks).strip()
     if page.hostname == "cohere.com" and page.path.startswith("/blog/"):
         from ops.cohere_archive_cards import compact_footer

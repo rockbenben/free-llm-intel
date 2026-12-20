@@ -31,7 +31,21 @@ def fingerprint(*files: Path) -> str:
     return digest.hexdigest()
 
 
-def build_queue(root: Path, decisions: dict, *, vendor: str = "") -> list[dict]:
+def _looks_like_duplicated_chinese(path: Path, body: str) -> bool:
+    if not path.is_file() or not body:
+        return False
+    prose = fulltext._qc_without_code(body)
+    cjk = len(re.findall(r"[\u3400-\u9fff]", prose))
+    if cjk < 30 or cjk * 4 < sum(ch.isalpha() for ch in prose):
+        return False
+    raw = path.read_text(encoding="utf-8")
+    if not raw.startswith("---\n"):
+        return False
+    fm, original = fulltext.parse_body_doc(raw, path)
+    return fm.get("lang") == "en" and original == body
+
+
+def build_queue(root: Path, decisions: dict, *, vendor: str = "", include_native: bool = False) -> list[dict]:
     entries = fulltext.load_bodies(root / "docs/feeds/bodies.json")
     rows = []
     for key, entry in entries.items():
@@ -46,7 +60,7 @@ def build_queue(root: Path, decisions: dict, *, vendor: str = "") -> list[dict]:
         old = decisions.get(path)
         native = entry.get("translator") == "native"
         conflict = native and fm.get("translator") != "native"
-        if native and not conflict and not old:
+        if native and not conflict and not old and not include_native:
             continue  # No bilingual review required for correctly marked official Chinese.
         rev = fingerprint(current, en)
         if old and old.get("revision") != rev:
@@ -60,6 +74,8 @@ def build_queue(root: Path, decisions: dict, *, vendor: str = "") -> list[dict]:
             marks.append("provenance-conflict")
         if not native and not en.is_file():
             marks.append("no-reference")
+        elif _looks_like_duplicated_chinese(en, body):
+            marks.append("duplicated-chinese-snapshot")
         if missing:
             marks.append("missing-zh")
         elif not body.strip():
@@ -77,6 +93,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--vendor", default="")
     ap.add_argument("--limit", type=int, default=25, help="0 prints the entire selected queue")
     ap.add_argument("--all", action="store_true", help="also show reviewed and blocked rows")
+    ap.add_argument("--include-native", action="store_true", help="queue correctly marked Chinese originals for media and layout review too")
     ap.add_argument("--json", action="store_true", help="print structured data rather than text")
     args = ap.parse_args(argv)
     if args.limit < 0:
@@ -90,7 +107,7 @@ def main(argv: list[str] | None = None) -> int:
                 or evidence.scheme != "https" or not evidence.netloc
                 or len(item.get("revision", "")) != 64):
             ap.error(f"incomplete review record: {path}")
-    rows = build_queue(root, decisions, vendor=args.vendor)
+    rows = build_queue(root, decisions, vendor=args.vendor, include_native=args.include_native)
     counts = dict(Counter(row["status"] for row in rows))
     selected = [row for row in rows if args.all or row["status"] in ("pending", "stale")]
     if args.limit:

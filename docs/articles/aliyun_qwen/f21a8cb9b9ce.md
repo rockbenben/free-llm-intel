@@ -9,7 +9,7 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: f2cc64588050
+body_sha: dbd9f66142ef
 ---
 
 DashScope
@@ -60,6 +60,8 @@ Demo
 Qwen3.5-LiveTranslate 是基于 Qwen3.5-Omni Thinker-Talker 架构打造的翻译大模型。其中，Thinker 负责接收交错编排的视觉与音频输入，并生成文本译文；Talker 则基于译文文本和源音频输入，完成跨语言音色复刻的语音合成。面向实时同声传译场景，我们采用 chunk-wise 流式输入机制，并引入可读单元标签来控制语音合成粒度，从而有效降低同传时延。同时，借助动态跨语言音色克隆技术，模型能够在实时翻译过程中尽可能保留说话人的原始音色特征。
 
 Qwen3.5-LiveTranslate 模型架构概览
+
+![Qwen3.5-LiveTranslate 模型架构概览](https://qianwen-res.oss-accelerate.aliyuncs.com/Qwen3.5-LiveTranslate/model_arch_v3.png)
 
 ## 更多支持的语言
 

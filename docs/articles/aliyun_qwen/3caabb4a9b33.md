@@ -9,7 +9,7 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: cf99f43d44cd
+body_sha: c229268b1454
 ---
 
 [GitHub](https://github.com/QwenLM/Qwen-RobotManip)[论文](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/papers/Qwen_RobotManip.pdf)
@@ -18,299 +18,228 @@ body_sha: cf99f43d44cd
 
 
 
-07:21
 
 
 
-10:30
 
 经过多种机器人平台和任务的验证，Qwen-RobotManip展现出**新场景适应、未见语言指令跟随以及跨构型迁移**等泛化能力。
 
 
 
-01:13
 
 
 
-00:39
 
 
 
-00:40
 
-查看更多真机评测视频
+[查看更多官方真机评测视频](https://qwen.ai/blog?id=qwen-robotmanip)
 
 
 
-00:56
 
 
 
-00:58
 
 
 
-02:07
 
 
 
-02:28
 
 
 
-02:00
 
 
 
-02:00
 
 
 
-01:04
 
 
 
-01:05
 
 
 
-00:40
 
 
 
-00:26
 
 
 
-00:48
 
 
 
-00:20
 
 
 
-01:11
 
 
 
-01:03
 
 
 
-01:16
 
 
 
-00:13
 
 
 
-00:16
 
 
 
-00:25
 
 
 
-00:21
 
 
 
-00:19
 
 
 
-00:18
 
 
 
-00:14
 
 
 
-00:21
 
 
 
-00:26
 
 
 
-00:23
 
 
 
-00:10
 
 
 
-00:10
 
 
 
-00:10
 
 
 
-00:25
 
 
 
-00:17
 
 
 
-00:20
 
 
 
-00:19
 
 
 
-00:45
 
 
 
-00:23
 
 
 
-00:12
 
 
 
-00:13
 
 
 
-00:11
 
 
 
-00:11
 
 
 
-00:13
 
 
 
-00:20
 
 
 
-00:25
 
 
 
-00:59
 
 
 
-00:50
 
 
 
-00:58
 
 
 
-00:36
 
 
 
-00:44
 
 
 
-00:41
 
 
 
-00:15
 
 
 
-03:05
 
 
 
-04:32
 
 
 
-02:57
 
 
 
-04:01
 
 
 
-01:36
 
 
 
-01:56
 
 
 
-02:13
 
 
 
-02:26
 
 
 
-01:48
 
 
 
-01:56
 
 
 
-01:56
 
 
 
-01:12
 
 
 
-01:18
 
 
 
-10:57
 
 
 
-04:16
 
 
 
-01:01
 
 
 
-03:07
 
 
 
-00:54
 
 
 
-00:44
 
 
 
-00:47
+
+![Qwen-RobotManip 概览](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/robotmanip/images/teaser_v3.png)
 
 语言和多模态基础模型的泛化能力，源于两个条件：异构数据可以在统一框架下对齐，海量且低成本的互联网数据让不同来源的训练信号相互增强。机器人操作能否走通这条路径？
 
@@ -355,6 +284,8 @@ RoboChallenge Table30 v1 通用赛道
 
 ### 从人类演示合成机器人数据
 
+![从人类演示合成机器人数据](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/robotmanip/images/h2r_pipeline.png)
+
 机器人操作数据稀缺且采集成本高昂。我们提出了一套从到人类演示合成机器人操作数据的管线，通过手部到末端执行器重定向、手部移除与修复、深度引导的机器人数据合成，我们将第一人称的人类操作视频转化为覆盖 **15 种机器人构型**的机器人演示数据。
 
 ### 数据源
@@ -367,9 +298,13 @@ RoboChallenge Table30 v1 通用赛道
 
 ### 数据清洗管线
 
+![数据清洗管线](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/robotmanip/images/data_preprocess.png)
+
 我们设计了多阶段的清洗管线以确保 VLA 训练数据的质量和标注正确性。其包含五个状态-动作过滤阶段，主要移除噪声动作、修复时序错位，并验证运动学一致性。同时包含三个跨模态检查以进一步验证语言指令与视频内容的匹配性、视觉观测与记录的机器人状态的一致性，以及视频帧的质量。
 
 ## Qwen-RobotManip 模型设计
+
+![Qwen-RobotManip 模型架构](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/robotmanip/images/method_v2.png)
 
 Qwen-RobotManip 将 Qwen3.5-4B 视觉-语言模型与基于流匹配的扩散 Transformer（DiT）动作专家相结合，并通过三个关键设计实现了一致的跨构型训练：
 
@@ -381,9 +316,13 @@ Qwen-RobotManip 将 Qwen3.5-4B 视觉-语言模型与基于流匹配的扩散 Tr
 
 ## 评测
 
+![仿真和真实世界评测方案](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/robotmanip/images/eval_setting_overall.png)
+
 Qwen-RobotManip 在 500+ 个仿真任务和 80+ 个真实世界任务上进行了测评，涵盖多种机器人构型。
 
 ### 分布外评测的重要性
+
+![分布内基准的对照实验](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/robotmanip/images/iid_diagnostic.png)
 
 在实验中我们发现：**现有的分布内基准测试方法无法反映预训练的质量**。在 LIBERO 和 RoboTwin 等基准上测试与微调时分布一致的任务时，即使策略没有经过大规模机器人预训练而直接从零开始训练，也能达到与先前最优的预训练模型相当的性能。高分并不等于真正的泛化——这仅靠模式匹配就能做到。
 
@@ -406,27 +345,25 @@ Qwen-RobotManip 在 500+ 个仿真任务和 80+ 个真实世界任务上进行�
 
 ### 分布外泛化
 
+![分布外泛化评测结果](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/robotmanip/images/ood_summary.png)
+
 Qwen-RobotManip 在三个分布外泛化维度上大幅超越所有先前模型：任务与场景变化、指令跟随、跨构型迁移。
 
-各基准详细分析
+[在原文查看各基准的交互演示](https://qwen.ai/blog?id=qwen-robotmanip)
 
 **LIBERO-Plus** — 在 7 种扰动（相机、机器人、语言、光照、背景、噪声、布局）下的分布外鲁棒性评测：
 
 
 
-00:22
 
 
 
-00:12
 
 
 
-00:19
 
 
 
-00:07
 
 | 模型 | 相机位姿 | 机器人初始状态 | 语言 | 光照 | 背景 | 传感器噪声 | 物体布局 | 总计 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -444,19 +381,15 @@ Qwen-RobotManip 总体成功率达 **89.0%**，Qwen-RobotManip-Context 达 **91.
 
 
 
-00:43
 
 
 
-00:07
 
 
 
-00:20
 
 
 
-00:09
 
 | 模型 | Easy | 背景 | 光照 | 杂乱摆放 | 桌面高度 | Hard |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -472,19 +405,15 @@ Qwen-RobotManip 在 Hard 设置下可取得最高成功率（**62.6%**），保�
 
 
 
-04:50
 
 
 
-03:00
 
 
 
-03:00
 
 
 
-02:00
 
 | 模型 | 原子操作 | 组合-已见 | 组合-未见 | 总计 |
 | --- | --- | --- | --- | --- |
@@ -501,19 +430,15 @@ Qwen-RobotManip 在 Hard 设置下可取得最高成功率（**62.6%**），保�
 
 
 
-00:43
 
 
 
-01:08
 
 
 
-01:19
 
 
 
-04:31
 
 | 模型 | 桌面操作 | 简单抓放 | 长时序 | 总计 |  |  |  |  |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -531,23 +456,18 @@ Qwen-RobotManip 整体成功率达 **45.6%**，综合得分 **60**，在各子�
 
 
 
-00:05
 
 
 
-00:07
 
 
 
-00:26
 
 
 
-00:07
 
 
 
-00:12
 
 | 模型 | Pick-Diverse | Place-Rel. | Ope.-Mic-Dr. | Ope.-Stapler | Ope.-Table | 平均 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -563,15 +483,12 @@ Qwen-RobotManip 的成功率达 **72.2%**，领先 π0.5\pi_{0.5}π0.5​ 约 22
 
 
 
-00:30
 
 
 
-00:44
 
 
 
-00:12
 
 | 模型 | ARX | UR5 | Franka | 总计 |
 | --- | --- | --- | --- | --- |
@@ -584,11 +501,15 @@ Qwen-RobotManip 的成功率达 **72.2%**，领先 π0.5\pi_{0.5}π0.5​ 约 22
 
 ### 数据规模化：对齐使规模化成为可能
 
+![训练数据规模与下游性能](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/robotmanip/images/scaling_downstream.png)
+
 我们在实验中发现：只有使用统一跨构型表征的模型才呈现清晰的对数线性缩放规律。一旦去掉对齐框架（UnifiedSpace + UnifiedEEF），再多数据也只会带来不稳定或平坦的缩放曲线。这说明**对齐是规模化的前提**。
 
 ## 真机实验
 
 ### 泛化至新场景和新指令
+
+![CobotMagic 实物评测设置](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/robotmanip/images/real-world-cobotmagic-setup.png)
 
 **分布内评测**，覆盖 7 个任务，包括基础抓取放置、可变形物体操作和精密装配：
 
@@ -616,6 +537,8 @@ Qwen-RobotManip 的成功率达 **72.2%**，领先 π0.5\pi_{0.5}π0.5​ 约 22
 Qwen-RobotManip 分别获得了分布内上 **88.6%** 以及分布外 **87.5%** 的成功率，大幅超越 π0.5\pi_{0.5}π0.5​（42.9% / 37.5%）和 StarVLA（20.0% / 0.0%）。
 
 ### 高效跨构型技能迁移
+
+![ARX ALOHA 实物评测设置](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/robotmanip/images/arx_evaluation_setup.png)
 
 **少样本适应。** 所有方法仅使用 5 个任务共 130 条遥操作演示进行联合微调。Qwen-RobotManip 在其中 4 个任务上超越基线：
 
@@ -646,9 +569,17 @@ Qwen-RobotManip 分别获得了分布内上 **88.6%** 以及分布外 **87.5%** 
 
 在 RoboChallenge Table30 v1 赛道中（涵盖 4 个机器人平台上的 30 个任务），Qwen-RobotManip 以 **45% 成功率**和 **59.83 过程分数**排名**第一**，超过亚军 20%。在 8 个双臂协调任务上达到 **40%** 成功率，而 π0.5\pi_{0.5}π0.5​ 为 21.2%。
 
+![RoboChallenge Table30 评测结果](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/robotmanip/images/challenge_rc.png)
+
+![双臂抓放任务评测](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/robotmanip/images/bimanual_pickplace_bar.png)
+
 **双臂协调。** 30 个基准任务中有 8 个任务需要 ALOHA 双臂紧密配合——双臂必须共同稳定、搬运和操作物体。Qwen-RobotManip 的平均成功率达 **40%**，远超 π0.5\pi_{0.5}π0.5​（21.2%）、DM0（16.2%）、GR00T-MULTI（7.5%）和 π0\pi_0π0​（7.5%）。尤其在"将薯条倒入盘中"任务上，Qwen-RobotManip 是*唯一*成功的模型（30% vs. 其余全部 0%）：左臂固定薯条盒、右臂打开盖子、拿起并倒出。双臂表现优异有两方面原因：（1）预训练语料中包含大量双臂演示，模型由此学到了协调的双臂控制原语；（2）人类演示到机器人数据的合成管线从第一人称人类视频进一步扩充了双臂预训练数据。
 
+![双臂协调案例](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/robotmanip/images/case_study-bimanual.png)
+
 **跨构型的鲁棒抓放能力。** 我们在全部四个平台上筛选出 12 个以抓放为核心的任务，从单物体抓取到涉及 4-5 个物体的多步连续操作不等。Qwen-RobotManip 平均成功率 **63.3%**，比次优基线 DM0（48.3%）高出 15.0 个百分点。原因有二：（1）大规模跨构型预训练数据包含了丰富的抓放模式；（2）统一动作空间让基础空间技能在不同构型间得以共享。
+
+![跨构型的抓放案例](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/robotmanip/images/case_study-retry.png)
 
 **反应式错误恢复。** 当物体在抓取过程中滑落时，模型会自主重试直至成功。这一行为是从大规模预训练中涌现的，而非显式编程的结果。
 
