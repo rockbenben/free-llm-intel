@@ -9,7 +9,7 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 8f0e9642b783
+body_sha: 708cc32c4b00
 ---
 
 # Canva 用 AI 释放创造力
@@ -33,6 +33,8 @@ AI 的兴起尤其令我们兴奋，因为它让我们更高效、更有力地�
 从具体、细碎的用例转向更整体的工作流，这一转变为新可能性打开了大门。我们的用户现在可以与 AI 协作来创作、迭代、打磨想法——从最初的头脑风暴一直到最终成品，无论是视频、网站还是演示文稿。这种人与 AI 的伙伴关系对我们是变革性的发展。
 
 > "我们看到 AI 能够帮人们……从那些小众用例走向更偏工作流的事情，我认为这能实现人与技术之间真正的伙伴关系。"
+
+[收听这段音频](https://assets.ctfassets.net/kftzwdyauwt9/3zTAXZhGCwbUrQlEJ94sdA/6f58aaafc17fa55926d2929bd83d1ef1/Canva_clip1.wav)
 
 ## 你认为 AI 为什么对 Canva 的未来如此关键？有没有哪些特别具变革性的 AI 技术或应用？
 
@@ -66,6 +68,8 @@ AI 正在这条工作流中扮演越来越大的角色。起初我们用 AI 简�
 
 > "我们越来越多看到的是，AI 现在能开始把这些环节串起来。不再只是考虑某一个单独的环节，而是思考我如何从一个想法走到一份演示文稿……？"
 
+[收听这段音频](https://assets.ctfassets.net/kftzwdyauwt9/3zWpSyJj4S5NUJ9zMbcdyZ/4042be4c11b713c4d436ac00f9babc4e/Canva_clip2.wav)
+
 ## 你提到 AI 的实验时代已经结束。你看到了哪些信号，说明我们已经正式进入下一阶段？
 
 值得探索的东西仍然很多，但 AI 的价值如今已不容否认。问题不再是"要不要在 AI 上投资和实验"——那已是理所当然。拥抱 AI 的公司将跑赢不拥抱的。
@@ -73,6 +77,8 @@ AI 正在这条工作流中扮演越来越大的角色。起初我们用 AI 简�
 根据 Canva 近期的一项调查，78% 的营销负责人表示 AI 是其长期战略的关键部分；82% 表示 AI 让他们得以专注于更激动人心、更有创造性的工作。这些数据说明，AI 不只关乎效率，也在提升工作满意度与创造力。
 
 > "非常清楚的一点是：用 AI 的人会做得远比不用 AI 的人好。"
+
+[收听这段音频](https://assets.ctfassets.net/kftzwdyauwt9/5QaQhffkeSORls1TIViPO8/fc361d430e66be68c79d41d9e333d143/Canva_clip3.wav)
 
 ## 你谈到过 AI 支持艺术家的潜力——能否详细说说你如何看待 AI 影响艺术界的认可，比如可能帮助某人赢得格莱美？
 

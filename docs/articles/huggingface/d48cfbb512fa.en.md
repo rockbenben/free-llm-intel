@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-06
 extractor: readability-v1
 status: ok
-body_sha: 30511f7cfe11
+body_sha: e8245b736fb6
 ---
 
 # Using LoRA for Efficient Stable Diffusion Fine-Tuning
@@ -192,15 +192,3 @@ thomascarrolljr
 Dec 24, 2025
 
 I'm particularly excited about the lower VRAM requirements. Being able to fine-tune on an 11 GB card opens this up to so many more people who don't have access to high-end hardware. The Pokemon example is perfect for demonstrating real-world results too. [https://playvio.io/](https://playvio.io/)
-
-
-
-
-
-
-
-
-
-## Models mentioned in this article 1
-
-## Spaces mentioned in this article 2

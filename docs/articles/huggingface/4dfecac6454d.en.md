@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 74b062de382d
+body_sha: be16230d16b7
 ---
 
 # 🧨 Diffusers welcomes Stable Diffusion 3
@@ -328,15 +328,3 @@ guide
 June 18, 2026
 
 ### Community
-
-
-
-
-
-
-
-
-
-## Models mentioned in this article 4
-
-## Datasets mentioned in this article 1

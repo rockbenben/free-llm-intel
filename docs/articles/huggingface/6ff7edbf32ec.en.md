@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 6ebee7bffee7
+body_sha: 46e0427e8720
 ---
 
 # Docmatix - A huge dataset for Document Visual Question Answering
@@ -110,17 +110,3 @@ Hot
 July 16, 2024
 
 ### Community
-
-
-
-
-
-
-
-
-
-## Models mentioned in this article 1
-
-## Datasets mentioned in this article 3
-
-## Spaces mentioned in this article 1

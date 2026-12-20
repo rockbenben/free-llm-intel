@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 59b56d7b249f
+body_sha: 9ced8c3c65ac
 ---
 
 # FastRTC: The Real-Time Communication Library for Python
@@ -314,13 +314,3 @@ Apr 10, 2025
 Can you tell me a bit more about the use case [@JuanRoyo](https://huggingface.co/JuanRoyo)  ? WebRTC requires a "handshake" to happen between the two clients. This handshake is taken care of by the `webrtc/offer` route of the FastRTC server. So you can just send a post request there. See this `js` code snippet:
 
 [https://fastrtc.org/userguide/api/](https://fastrtc.org/userguide/api/)
-
-
-
-
-
-
-
-
-
-## Models mentioned in this article 3

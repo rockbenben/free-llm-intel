@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 1e223d0bc434
+body_sha: 186031ebcaf6
 ---
 
 # Kimina-Prover-RL
@@ -267,15 +267,3 @@ More from this author
 July 10, 2025
 
 ### Community
-
-
-
-
-
-
-
-
-
-## Models mentioned in this article 5
-
-## Datasets mentioned in this article 2

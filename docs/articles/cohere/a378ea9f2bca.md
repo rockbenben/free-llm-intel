@@ -9,7 +9,7 @@ captured: 2026-12-17
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: a0e0be99bcdc
+body_sha: 0100e748c8ac
 ---
 
 2026 年 12 月 16 日
@@ -72,6 +72,6 @@ body_sha: a0e0be99bcdc
 
 ## 接下来阅读
 
-- [![深色背景上带有多彩数字的 North Code 和 Cohere 标志](https://cdn.sanity.io/images/rjtqmwfu/web3-prod/60877ad7947c2976a3c39ea36a1007bc28868d6b-3840x2160.png?auto=format&fit=max&q=80&w=440)](https://cohere.com/blog/introducing-north-code)[产品发布](https://cohere.com/blog/tag/product-launch)[Introducing North Code：为企业控制打造的主权 AI 编码平台2026 年 12 月 17 日5 分钟阅读](https://cohere.com/blog/introducing-north-code)
-- [![气隙 AI](https://cdn.sanity.io/images/rjtqmwfu/web3-prod/00e74a8ca6acadb51ba3f5327cf9e92a5766c636-3840x2160.png?auto=format&fit=max&q=80&w=440)](https://cohere.com/blog/air-gapped-ai)[企业 AI](https://cohere.com/blog/tag/enterprise-ai)[气隙 AI：工作原理、安全优势与局限2026 年 12 月 16 日8 分钟阅读](https://cohere.com/blog/air-gapped-ai)
-- [![Cohere Parse 5.1 标志，背景为金色、紫色和黑色的抽象渐变。](https://cdn.sanity.io/images/rjtqmwfu/web3-prod/cb3c50bae1a6b56b43ead52774e684c876ea1092-3840x2160.png?auto=format&fit=max&q=80&w=440)](https://cohere.com/blog/parse-5-1)[产品发布](https://cohere.com/blog/tag/product-launch)[技术](https://cohere.com/blog/tag/technology)[Parse 5.1 — 更快、更智能的 80 种语言企业解析2026 年 12 月 16 日4 分钟阅读](https://cohere.com/blog/parse-5-1)
+- [Introducing North Code：为企业控制打造的主权 AI 编码平台](https://cohere.com/blog/introducing-north-code)
+- [气隙 AI：工作原理、安全优势与局限](https://cohere.com/blog/air-gapped-ai)
+- [Parse 5.1 — 更快、更智能的 80 种语言企业解析](https://cohere.com/blog/parse-5-1)

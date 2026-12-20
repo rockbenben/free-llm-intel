@@ -8,9 +8,8 @@ lang: en
 captured: 2026-11-14
 extractor: readability-v1
 status: ok
-body_sha: 1f1cb3769f4b
+body_sha: ab3aad9d7b46
 ---
-
 
 # Build a Robot Pick-and-Place Simulation with SimReady Assets
 
@@ -220,13 +219,3 @@ November 9, 2026
 November 9, 2026
 
 ### Community
-
-
-
-
-
-
-
-## Datasets mentioned in this article 3
-
-## Spaces mentioned in this article 1

@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-10
 extractor: readability-v1
 status: ok
-body_sha: bfb258d70bbe
+body_sha: acd562085dff
 ---
 
 Oct 09, 2026
@@ -212,6 +212,6 @@ Understand the request → Understand the traffic → Understand the utilization
 
 ## Read this next
 
-- [![Cohere Expands Canadian Footprint with New Ottawa Office](https://storage.ghost.io/c/81/47/8147eb50-617d-4929-b563-3922b88421fd/content/images/2026/10/260902_OfficeAnnouncement_Ottawa_Blog.png)](https://cohere.com/blog/cohere-expands-canadian-footprint-with-new-ottawa-office)[Company News](https://cohere.com/blog/tag/company-news)[Cohere Expands Canadian Footprint with New Ottawa OfficeOct 08, 20262 min read](https://cohere.com/blog/cohere-expands-canadian-footprint-with-new-ottawa-office)
-- [![](https://cdn.sanity.io/images/rjtqmwfu/web3-prod/b416a7d67e66515c45c29ca7b0664a6491ee9d5a-3840x2160.png?auto=format&fit=max&q=80&w=440)](https://cohere.com/blog/building-multilingual-bridges)[Research](https://cohere.com/blog/tag/research)[Multilingual Bridges: How Data Mixing Unlocks In-Language ReasoningOct 06, 20269 min read](https://cohere.com/blog/building-multilingual-bridges)
-- [![North 2 juxtaposed on a purple, green, and black background](https://cdn.sanity.io/images/rjtqmwfu/web3-prod/8e4c711d1fc7c3be2acdbda3b85c7160e277c891-3840x2160.jpg?auto=format&fit=max&q=80&w=440)](https://cohere.com/blog/introducing-north-2)[Product Launch](https://cohere.com/blog/tag/product-launch)[North 2: Enterprise AI without compromisesOct 05, 20264 min read](https://cohere.com/blog/introducing-north-2)
+- [Cohere Expands Canadian Footprint with New Ottawa Office](https://cohere.com/blog/cohere-expands-canadian-footprint-with-new-ottawa-office)
+- [Multilingual Bridges: How Data Mixing Unlocks In-Language Reasoning](https://cohere.com/blog/building-multilingual-bridges)
+- [North 2: Enterprise AI without compromises](https://cohere.com/blog/introducing-north-2)

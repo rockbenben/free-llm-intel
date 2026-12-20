@@ -8,9 +8,8 @@ lang: en
 captured: 2026-11-07
 extractor: readability-v1
 status: ok
-body_sha: f87925076760
+body_sha: fd41383d7d98
 ---
-
 
 # Egyptian and Nigerian English join the Open ASR Leaderboard
 
@@ -97,11 +96,3 @@ wookute221
 about 7 hours ago
 
 hay
-
-
-
-
-
-
-
-## Spaces mentioned in this article 2

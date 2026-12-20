@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 1b4a7427376c
+body_sha: 61c2b6ac50ed
 ---
 
 # Hugging Face partners with TruffleHog to Scan for Secrets
@@ -110,13 +110,3 @@ Kudos to the TruffleHog team for offering such a great tool to make our communit
 ## Models mentioned in this article 1
 
 ### Community
-
-
-
-
-
-
-
-
-
-## Models mentioned in this article 1

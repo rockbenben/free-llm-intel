@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 7e417a1b1a4d
+body_sha: 8574362f2af7
 ---
 
 ## A novel method for parsing PDF documents written in right-to-left (RTL) and underrepresented languages
@@ -22,6 +22,12 @@ In [RAG](https://www.ai21.com/blog/structured-rag-enterprise-accuracy/) architec
 As part of a systematic parser evaluation, we tested the effect of language on parsing quality using a synthetic dataset of documents containing text and tables. The results were stark: documents written in right-to-left (RTL) languages suffered a significant drop in parsing quality compared to LTR documents, and were plagued by formatting errors and flagrant hallucinations.
 
 This wasn’t just an academic finding. We were building RAG systems that needed to support Hebrew and other RTL languages, and this parsing gap was seriously compromising our clients’ ability to work with their own data. Realizing that current parsers were inadequate for both our benchmarks and our customers’ needs, we set out to address this gap.
+
+![Hebrew table parsing comparison](https://www.ai21.com/wp-content/uploads/2026/01/Hebrew-Table-Parsing-Comparison-2-1024x538.webp)
+
+![Hebrew table parsing example](https://www.ai21.com/wp-content/uploads/2026/01/Hebrew-Table-1-1024x538.webp)
+
+![Hebrew table parsed with GPT-4.1](https://www.ai21.com/wp-content/uploads/2026/01/Hebrew-Table-1024x476.webp)
 
 Parsing with GPT-4.1 resulted in numerous hallucinations in the text. For example, replacing “upper urinary tract (דרכי השתן העליונות)” with “lower urinary tract (דרכי שתן תחתונות)”.
 
@@ -50,6 +56,8 @@ We tried several approaches to determine the optimal way to encode this “Engli
 
 This shape-based encoding proved highly effective. Our experiments reveal a key insight: graphical structure—both of the text and the document—matters more for parsing quality than semantic content**.** By prioritizing the layout, we successfully leveraged high-performance English parsing for RTL languages.
 
+![Word Shape Encoding process](https://www.ai21.com/wp-content/uploads/2026/01/Process-1024x308.webp)
+
 ## Cracking the code: using Word Shape Encoding to improve RTL parsing:
 
 Having identified shape-based mapping as our most promising path, we implemented a solution using the following process:
@@ -57,6 +65,8 @@ Having identified shape-based mapping as our most promising path, we implemented
 - **Build a reference index:** We took a large collection of English words, rendered each word and measured it in a standard font (“Arial”) and size (“10”). This allowed us to measure the precise width and height of each word and map those dimensions into a persistent index. This indexing phase is performed offline, creating a fixed “shape-to-word” index that serves as the foundation for the encoding process.
 
 - **Encode the RTL document: **We extract each word in the document (with the exception of English words and numbers), with its corresponding bounding box. Given the dimensions of the bounding box, we used a KNN algorithm to map each RTL word to an English word with a similar-sized rectangle, using the cosine similarity function to normalize different font sizes. The result was a one-to-one (reversible) mapping between each RTL word and an English word from the shape-to-word index.
+
+![Using bounding boxes for Word Shape Encoding](https://www.ai21.com/wp-content/uploads/2026/01/Using-bounding-box-for-Word-Shape-Encoding-converted-from-png-1024x278.webp)
 
 - **Document rendering: **Once the encoding is complete, we use the results to render an English-equivalent version of the original PDF. This involves two primary actions: **text substitution** and **layout mirroring** to convert the document from RTL to LTR.
 

@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 656a8f83437e
+body_sha: 43eec2e47c59
 ---
 
 # Incredibly Fast BLOOM Inference with DeepSpeed and Accelerate
@@ -299,13 +299,3 @@ hardware
 February 29, 2024
 
 ### Community
-
-
-
-
-
-
-
-
-
-## Models mentioned in this article 1

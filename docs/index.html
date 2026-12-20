@@ -730,6 +730,18 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     gap: var(--sp-8); margin: var(--sp-12) 0;
   }
   .reader-body ul.media-grid li { margin: 0; }
+  .reader-body .article-link-row {
+    display: flex; flex-wrap: wrap; align-items: baseline;
+    gap: var(--sp-6) var(--sp-16);
+  }
+  .reader-body .article-link-row a { overflow-wrap: anywhere; }
+  .reader-body .media-grid > * { min-width: 0; }
+  .reader-body .media-grid a { display: block; }
+  .reader-body .media-unavailable {
+    display: inline-block; padding: var(--sp-6) var(--sp-12);
+    border: 1px dashed var(--line); border-radius: var(--rd-control);
+    color: var(--muted); font-size: var(--fs-sm); overflow-wrap: anywhere;
+  }
   .reader-body .media-grid img {
     width: 100%; max-height: 220px; object-fit: contain;
     background: var(--surface-subtle); border-radius: var(--rd-control);
@@ -1229,10 +1241,11 @@ var FLI = (function () {
   }
   function mdInline(t) {
     var s = htmlEsc(t);
-    s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g,
+    s = s.replace(/!\[([^\]]*)\]\(([^)\s]*)(?:\s+&quot;.*?&quot;)?\)/g,
                   function (_m, alt, src) {
                     // loading=lazy：图片型长文（厂商文章动辄十几张）不该在打开抽屉时
                     // 一次性把几百 KB 拉完；decoding=async 让排版不被图片解码卡住。
+                    if (!src) return '<span class="media-unavailable" data-alt="' + alt + '"></span>';
                     return urlSafe(src, true)
                       ? '<img src="' + src + '" alt="' + alt + '" loading="lazy" decoding="async">'
                       : alt;
@@ -1262,6 +1275,23 @@ var FLI = (function () {
   // 「小于 1 小时」这种写法，只认纯数字会把整组卡片漏掉一半。
   // 数字行要容得下 `&lt;1`（转义后的 `<1`）与 `%`/`+`/`×`：Claude 这类统计卡用「小于 1 小时」，
   // 只认纯数字会把整组卡片漏掉一半；捕获整行（含 `&lt;`），别把符号吞掉。
+  var BARE_MEDIA = /(?:<a [^>]*><img [^>]*><\/a>|<img [^>]*>)/g;
+  // Some publishers emit several images in a single paragraph, without even spaces.
+  function mediaRun(block) {
+    if (!block || !block.startsWith('<p>')) return [];
+    var inner = block.slice(3, -4);
+    return !inner.replace(BARE_MEDIA, '').trim() ? (inner.match(BARE_MEDIA) || []) : [];
+  }
+  // Source action rows can contain adjacent links with no spaces. Only group
+  // wholly link-only paragraphs, not prose, linked images or table cells.
+  var TEXT_LINK = /<a href="[^"]+">[^<>]+<\/a>/g;
+  function decorateLinkRow(block) {
+    if (!block.startsWith('<p>')) return block;
+    var inner = block.slice(3, -4);
+    var links = inner.match(TEXT_LINK) || [];
+    return links.length >= 2 && !inner.replace(TEXT_LINK, '').trim()
+      ? '<p class="article-link-row">' + links.join(' ') + '</p>' : block;
+  }
   var NUM_ONLY_P = /^<p>((?:&lt;|<)?[\d.,]{1,8}\s*[%+×x]?)<\/p>$/;
   // 卡片里的说明行必须短：实测有一条 47 字的正文段落紧跟在最后一张卡后面，
   // 阈值放到 100 字时它会被当成第三行说明吞进卡片（截图里 descript 卡后面粘了整段正文）。
@@ -1315,17 +1345,35 @@ var FLI = (function () {
         continue;
       }
       var k = i, pics = [];
-      while (k < blocks.length && IMG_ONLY_P.test(blocks[k] || '')) { pics.push(blocks[k]); k++; }
+      while (k < blocks.length) {
+        var run = mediaRun(blocks[k]);
+        if (!run.length) break;
+        pics.push.apply(pics, run); k++;
+      }
       if (pics.length >= 2) {
-        out.push('<div class="media-grid">'
-          + pics.map(mediaContent).join('') + '</div>');
+        out.push('<div class="media-grid">' + pics.join('') + '</div>');
         i = k;
         continue;
       }
-      out.push(blocks[i]);
+      out.push(decorateLinkRow(blocks[i]));
       i++;
     }
     return out;
+  }
+
+  // The extractor escapes pipes within Markdown table cells, including in code spans.
+  function tableCells(row) {
+    var cells = [], cell = '';
+    var text = row.trim().replace(/^\||\|$/g, '');
+    for (var i = 0; i < text.length; i++) {
+      if (text[i] === '\\' && (text[i + 1] === '|' || text[i + 1] === '\\')) {
+        cell += text[++i];
+      } else if (text[i] === '|') {
+        cells.push(cell.trim()); cell = '';
+      } else cell += text[i];
+    }
+    cells.push(cell.trim());
+    return cells;
   }
 
   function mdToHtml(md) {
@@ -1364,14 +1412,14 @@ var FLI = (function () {
       }
       if (stripped.charAt(0) === '|' && i + 1 < n &&
           /^\s*\|?[\s\-:|]+\|?\s*$/.test(lines[i + 1])) {
-        var headers = stripped.replace(/^\||\|$/g, '').split('|').map(function (x) { return x.trim(); });
+        var headers = tableCells(stripped);
         i += 2;
         var rows = [];
         while (i < n && (lines[i] || '').trim().charAt(0) === '|') {
-          rows.push(lines[i].trim().replace(/^\||\|$/g, '').split('|').map(function (x) { return x.trim(); }));
+          rows.push(tableCells(lines[i]));
           i++;
         }
-        var ths = headers.map(function (c) { return '<th>' + mdInline(c) + '</th>'; }).join('');
+        var ths = headers.map(function (c) { return '<th scope="col">' + mdInline(c) + '</th>'; }).join('');
         var trs = rows.map(function (r) {
           return '<tr>' + r.map(function (c) { return '<td>' + mdInline(c) + '</td>'; }).join('') + '</tr>';
         }).join('');
@@ -1444,6 +1492,49 @@ var FLI = (function () {
     return null;
   }
 
+  function prepareMedia(wrap, lang, originalUrl) {
+    var en = lang === 'en';
+    function setUnavailable(el, href, alt) {
+      if (alt) el.append(alt + (en ? ' — ' : '：'));
+      el.append(en ? 'Media unavailable. ' : '媒体暂不可用。');
+      if (!href || !/^https?:\/\//i.test(href)) return;
+      var link = wrap.ownerDocument.createElement('a');
+      link.href = href;
+      link.textContent = en ? 'View original ↗' : '查看原文 ↗';
+      link.target = '_blank'; link.rel = 'noopener noreferrer';
+      el.append(link);
+    }
+    wrap.querySelectorAll('.media-unavailable').forEach(function (el) {
+      setUnavailable(el, el.closest('a') ? '' : originalUrl, el.getAttribute('data-alt'));
+    });
+    wrap.querySelectorAll('img').forEach(function (img) {
+      function onError() {
+        if (!img.parentNode) return;
+        var note = wrap.ownerDocument.createElement('span');
+        note.className = 'media-unavailable';
+        setUnavailable(note, img.closest('a') ? '' : originalUrl, img.getAttribute('alt'));
+        img.replaceWith(note);
+      }
+      function enableFullSize() {
+        if (!img.parentNode || !img.closest('.media-grid') || img.closest('a')) return;
+        var source = img.getAttribute('src');
+        if (!source || !/^https?:\/\//i.test(source)) return;
+        var link = wrap.ownerDocument.createElement('a');
+        link.href = source;
+        link.target = '_blank'; link.rel = 'noopener noreferrer';
+        var alt = img.getAttribute('alt');
+        link.setAttribute('aria-label', (en ? 'Open full-size image' : '打开原图') + (alt ? ': ' + alt : ''));
+        img.replaceWith(link); link.append(img);
+      }
+      img.addEventListener('error', onError, { once: true });
+      img.addEventListener('load', enableFullSize, { once: true });
+      if (img.complete) {
+        if (img.naturalWidth === 0) onError();
+        else enableFullSize();
+      }
+    });
+  }
+
   return {
     UNKNOWN: UNKNOWN,
     mapRow: mapRow,
@@ -1460,6 +1551,7 @@ var FLI = (function () {
     diffExcerpt: diffExcerpt,
     richTokens: richTokens,
     mdToHtml: mdToHtml,
+    prepareMedia: prepareMedia,
     loadBody: loadBody,
     langFlags: langFlags,
     _mdInline: mdInline,
@@ -2700,6 +2792,7 @@ var FLI = (function () {
     wrap.className = 'reader-prose';
     wrap.lang = lang === 'en' ? 'en' : 'zh-CN';
     wrap.innerHTML = FLI.mdToHtml(md);
+    FLI.prepareMedia(wrap, lang, reader.link);
     rdBody.replaceChildren(wrap);
     rdBody.scrollTop = 0;
     if (reader.titleZh || reader.titleEn) {

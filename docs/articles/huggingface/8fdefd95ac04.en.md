@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 053d9649819c
+body_sha: 116313094283
 ---
 
 # The Open Arabic LLM Leaderboard 2
@@ -316,17 +316,3 @@ Article author
 Jun 24, 2025
 
 At the time of the release ( February 10, 2025) there was no ALLaM from SDAIA available on the Hub to be evaluated !
-
-
-
-
-
-
-
-
-
-## Models mentioned in this article 2
-
-## Datasets mentioned in this article 5
-
-## Spaces mentioned in this article 1

@@ -9,7 +9,7 @@ captured: 2026-10-23
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 596b20920851
+body_sha: 25f92d07f6c0
 ---
 
 # AI 能理解文化吗？一位退休教师和一名高中生来试试
@@ -56,6 +56,6 @@ Smith 太太说出了一种社会上广泛共有的担忧：AI 文化模型的�
 
 ## 接下来阅读此内容
 
-- [![Rerank 5 标识](https://cdn.sanity.io/images/rjtqmwfu/web3-prod/001e212cb8f99611514f36805a3c3ef32a51f7d9-3840x2160.png?auto=format&fit=max&q=80&w=440)](https://cohere.com/blog/rerank-5)[产品发布](https://cohere.com/blog/tag/product-launch)[公司新闻](https://cohere.com/blog/tag/company-news)[企业人工智能](https://cohere.com/blog/tag/enterprise-ai)[介绍 Rerank 5：精准、高效的企业文档检索2026 年 10 月 21 日8 分钟阅读](https://cohere.com/blog/rerank-5)
-- [![抽象图片](https://cdn.sanity.io/images/rjtqmwfu/web3-prod/29364be119de6f05876cf2f747d763c297eafa69-3840x2160.png?auto=format&fit=max&q=80&w=440)](https://cohere.com/blog/rethinking-confidence-in-reasoning-models)[研究](https://cohere.com/blog/tag/research)[重新思考推理模型的信心2026 年 10 月 20 日6 分钟阅读](https://cohere.com/blog/rethinking-confidence-in-reasoning-models)
-- [![公用事业的 AI 需要能力，也需要控制](https://cdn.sanity.io/images/rjtqmwfu/web3-prod/b36c731c34b23aeeb737f166444aeaa87d9e9c68-1920x1080.png?auto=format&fit=max&q=80&w=440)](https://cohere.com/blog/ai-for-utilities-requires-capability-and-control)[企业人工智能](https://cohere.com/blog/tag/enterprise-ai)[能源与公用事业](https://cohere.com/blog/tag/energy-utilities)[公用事业的 AI 需要能力，也需要控制2026 年 10 月 15 日6 分钟阅读](https://cohere.com/blog/ai-for-utilities-requires-capability-and-control)
+- [介绍 Rerank 5：精准、高效的企业文档检索](https://cohere.com/blog/rerank-5)
+- [重新思考推理模型的信心](https://cohere.com/blog/rethinking-confidence-in-reasoning-models)
+- [公用事业的 AI 需要能力，也需要控制](https://cohere.com/blog/ai-for-utilities-requires-capability-and-control)

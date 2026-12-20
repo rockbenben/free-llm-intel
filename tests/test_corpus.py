@@ -1669,6 +1669,109 @@ class TestFetchFailedExtractionFixes(unittest.TestCase):
 
 
 class TestFulltextExtractor(unittest.TestCase):
+    def test_openai_audio_and_carousel_controls_keep_body_quotes(self):
+        audio = "https://assets.ctfassets.net/kftzwdyauwt9/folder/file.wav"
+        html = (
+            "<main><article><h1>Example</h1><p>" + "Article context. " * 22 + "</p>"
+            '<blockquote>Actual testimony, with text retained.</blockquote>'
+            '<div><div class="flex-col items-center"><div class="items-center gap-4">'
+            '<button aria-label="Play audio"></button><span class="text-meta">Listen</span>'
+            f'</div></div><audio><source src="{audio}"></audio></div>'
+            '<div data-testid="testimonial-carousel-controls">'
+            '<button aria-label="Previous testimonial"></button>'
+            '<span class="text-meta text-primary-60">1 of 4</span>'
+            '<button aria-label="Next testimonial"></button></div>'
+            '<p>Independent paragraph: 1 of 4 respondents.</p></article></main>'
+        )
+        result = ft.extract_article_markdown(html, "https://openai.com/index/test")["markdown"]
+        self.assertIn(f"[Listen to the audio clip]({audio})", result)
+        self.assertIn("Actual testimony, with text retained.", result)
+        self.assertIn("1 of 4 respondents", result)
+        self.assertNotIn("\n\n1 of 4\n\n", result)
+        other = ft.extract_article_markdown(html, "https://example.test/index/test")["markdown"]
+        self.assertIn("\n\n1 of 4\n\n", other)
+        self.assertNotIn(audio, other)
+
+    def test_cohere_terminal_card_rule_keeps_article_targets(self):
+        from ops.cohere_archive_cards import compact_footer
+        prefix = "Article body above.\n\n## Read this next\n\n"
+        items = [
+            f"- [![thumbnail](https://cdn.sanity.io/images/{i}.webp)](https://cohere.com/blog/post-{i})"
+            f"[Topic](https://cohere.com/blog/tag/topic)[Title {i}Dec 17, 20265 min read](https://cohere.com/blog/post-{i})"
+            for i in range(3)
+        ]
+        source = prefix + "\n".join(items)
+        compact = compact_footer(source, lang="en")
+        self.assertEqual(compact.thumbnails, 3)
+        self.assertEqual(compact.body, prefix + "\n".join(
+            f"- [Title {i}](https://cohere.com/blog/post-{i})" for i in range(3)))
+        self.assertIsNone(compact_footer(source + "\n\nReal article prose.", lang="en"))
+        self.assertIsNone(compact_footer(source, lang="zh", expected_links=compact.links))
+
+    def test_modular_code_container_is_fenced_only_on_its_official_blog(self):
+        html = (
+            "<main><article><h1>Code</h1><p>" + "Article body. " * 24 + "</p>"
+            '<div class="code-container"><span class="label bash">Bash</span>'
+            '<div class="code language-plaintext">\n# explanatory comment\n'
+            'echo hi\n  echo indented\n</div><button>Copy</button></div>'
+            '<div class="code-container"><p>Use ordinary prose in a similarly named container.</p></div>'
+            '</article></main>'
+        )
+        valid = ft.extract_article_markdown(html, "https://www.modular.com/blog/example")["markdown"]
+        code = ft._fenced_code("# explanatory comment\necho hi\n  echo indented", "bash")
+        self.assertIn(code, valid)
+        self.assertIn("Use ordinary prose", valid)
+        self.assertNotIn("\nBash\n", valid)
+        other = ft.extract_article_markdown(html, "https://example.test/blog/example")["markdown"]
+        self.assertNotIn(code, other)
+
+    def test_qwen_explicit_code_lines_are_not_flattened(self):
+        html = (
+            "<main><article><h1>Code</h1><p>" + "Article body. " * 24 + "</p>"
+            '<pre class="chroma"><div class="html-code-block">'
+            '<div class="code-block-header-text">python</div><code>'
+            '<span class="line"><span class="cl"># Comment</span></span>'
+            '<span class="line"><span class="cl">x = 1</span></span><br>'
+            '<span class="line"><span class="cl">  y = 2\n</span></span>'
+            '</code></div></pre><pre>raw line 1\nraw line 2</pre></article></main>'
+        )
+        chinese = ft.extract_article_markdown(html, "https://qwen.ai/blog?id=post")["markdown"]
+        self.assertIn(ft._fenced_code("# Comment\nx = 1\n\n  y = 2", "python"), chinese)
+        self.assertIn(ft._fenced_code("raw line 1\nraw line 2"), chinese)
+        other = ft.extract_article_markdown(html, "https://example.test/blog?id=post")["markdown"]
+        self.assertNotIn(ft._fenced_code("# Comment\nx = 1\n\n  y = 2", "python"), other)
+
+    def test_direct_and_lazy_figure_images_survive_html_extraction(self):
+        html = (
+            "<main><article><h1>Figures</h1><p>" + "Article body. " * 24 + "</p>"
+            '<figure><img src="/one.png" alt="First graph">'
+            '<a href="/enlarged"><picture><img data-src="two.png" alt="Second graph"></picture></a>'
+            '<figcaption>Two measurements from the same experiment.</figcaption></figure>'
+            '<p><img alt="Missing chart"><img src=""></p></article></main>'
+        )
+        md = ft.extract_article_markdown(html, "https://x.example/blog/post")["markdown"]
+        self.assertIn("![First graph](https://x.example/one.png)", md)
+        self.assertIn("[![Second graph](https://x.example/blog/two.png)](https://x.example/enlarged)", md)
+        self.assertIn("Two measurements from the same experiment.", md)
+        self.assertIn("![Missing chart]()", md)
+        self.assertNotIn("![]()", md)
+
+    def test_openai_language_artwork_is_not_an_article_heading_or_figure(self):
+        html = (
+            '<main><article><h1>'
+            '<span aria-hidden="true" data-language-artwork="true"><img src="/art.png">[COBOL]</span>'
+            '<span>Advancing coding in low-resource programming languages</span></h1><p>'
+            + "Article body describing the published evaluation. " * 10 +
+            '</p><p><img src="/figure.png" alt="Evaluation"></p></article></main>'
+        )
+        result = ft.extract_article_markdown(html, "https://openai.com/index/coding")
+        self.assertEqual(result["title"], "Advancing coding in low-resource programming languages")
+        self.assertIn("# " + result["title"], result["markdown"])
+        self.assertNotIn("/art.png", result["markdown"])
+        self.assertIn("![Evaluation](https://openai.com/figure.png)", result["markdown"])
+        other = ft.extract_article_markdown(html, "https://example.test/index/coding")
+        self.assertIn("[COBOL]", other["title"])
+
     """正文抽取（密度选主块 + markdown 化 + 硬失败判定），golden fixtures 冻结输入。"""
 
     FIX = ROOT / "tests" / "fixtures" / "articles"
@@ -4373,6 +4476,73 @@ class TestTranslationQc(unittest.TestCase):
             res = ft.translation_qc(root, [rel], links_advisory=links_advisory)
         self.assertEqual(res["checked"], 1, "夹具必须真的被检查到，零检查不算通过")
         return res
+
+    def test_qc_all_works_without_git_and_respects_vendor_scope(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            self._pair(root, "docs/articles/v/a.md", "Intro.", "介绍。")
+            self._pair(root, "docs/articles/w/b.md", "Other.", "其他。")
+            with mock.patch.object(crawler_llm_intel, "_repo_root", return_value=root), \
+                    mock.patch.object(crawler_llm_intel, "_corpus_changes", side_effect=AssertionError("Git")), \
+                    contextlib.redirect_stdout(io.StringIO()) as buf:
+                rc = crawler_llm_intel.main(["--translation-qc", "--qc-all", "--fetch-vendor", "v"])
+            self.assertEqual(rc, 0)
+            self.assertIn("检查 1 篇", buf.getvalue())
+
+    def test_manual_article_review_requires_a_matching_snapshot(self):
+        from ops import article_review
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            rel = "docs/articles/v/a.md"
+            self._pair(root, rel, "Intro.", "介绍。")
+            ledger = root / "docs/feeds/bodies.json"
+            ft.save_bodies(ledger, {"v" + chr(9) + "https://v.example/a": dict(
+                en_status="ok", en_path=rel[:-3] + ".en.md", zh_status="translated",
+                zh_path=rel, translator="agent")})
+            row, = article_review.build_queue(root, {})
+            self.assertEqual(row["source"], "https://v.example/a")
+            self.assertEqual(row["status"], "pending")
+            self.assertEqual(article_review.build_queue(root, {}, vendor="other"), [])
+            decisions = {rel: dict(status="reviewed", revision=row["revision"], note="Read both sources.")}
+            self.assertEqual(article_review.build_queue(root, decisions)[0]["status"], "reviewed")
+            self._pair(root, rel, "Intro. A new paragraph.", "介绍。")
+            self.assertEqual(article_review.build_queue(root, decisions)[0]["status"], "stale")
+            (root / rel).with_suffix(".en.md").unlink()
+            self.assertIn("no-reference", article_review.build_queue(root, {})[0]["signals"])
+
+    def test_archive_screening_separates_prose_controls_and_code_literals(self):
+        from ops.corpus_audit import inspect_body
+        fence = chr(96) * 3
+        body = "\n".join([
+            "普通正文里可以说 Copy code，然后继续。", "复制代码",
+            fence + "python", 'a = "![]()"; b = "[[7]]()"', fence,
+            "示例： " + chr(96) + "![]()" + chr(96), "![Illustration]()",
+            "![Figure](https://example.test/figure.png)",
+            fence + "bash", "visible in unclosed fence", "missing close",
+        ])
+        findings, images = inspect_body(body)
+        self.assertEqual([r["rule"] for r in findings],
+                         ["unclosed-fence", "interactive-control", "image-empty-address"])
+        self.assertEqual(images, {"https://example.test/figure.png": 1})
+        self.assertNotIn("image-nested-address", {
+            r["rule"] for r in inspect_body("![x](https://x.test/f.png)")[0]})
+
+    def test_archive_screening_does_not_block_old_or_advisory_findings(self):
+        from ops.corpus_audit import corpus_report
+        fence = chr(96) * 3
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            p = root / "docs/articles/v/a.md"
+            q = root / "docs/articles/v/new.md"
+            ft.write_body_doc(p, {}, fence + "python\nx = 1")
+            ft.write_body_doc(q, {}, "暂缺配图：![alt]()")
+            with mock.patch("ops.corpus_audit._baseline",
+                            return_value={p.relative_to(root).as_posix(): p.read_text(encoding="utf-8")}):
+                self.assertEqual(corpus_report(root, [p, q], base="before")["hard"], [])
+            ft.write_body_doc(q, {}, "![bad]([https://example.test/p.png])")
+            with mock.patch("ops.corpus_audit._baseline", return_value={}):
+                self.assertEqual(corpus_report(root, [q], base="before")["hard"][0]["rule"],
+                                 "image-nested-address")
 
     def test_batch_option_cannot_start_a_crawl(self):
         with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as exc:

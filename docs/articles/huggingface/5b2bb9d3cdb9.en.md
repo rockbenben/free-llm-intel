@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 128bcf3abfe7
+body_sha: b83ef20e6eb5
 ---
 
 # Make LLM Fine-tuning 2x faster with Unsloth and 🤗 TRL
@@ -198,13 +198,3 @@ quantization
 August 23, 2023
 
 ### Community
-
-
-
-
-
-
-
-
-
-## Datasets mentioned in this article 1

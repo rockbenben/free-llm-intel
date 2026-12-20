@@ -8,7 +8,7 @@ lang: en
 captured: 2026-12-03
 extractor: readability-v1
 status: ok
-body_sha: 6b47fdb9e529
+body_sha: 197b8079ba3c
 ---
 
 
@@ -309,8 +309,6 @@ At larger companies, dots are taking on ongoing responsibilities.
 - For **launch leads**, dots track decisions across teams and draft campaign updates so customer announcements reflect the latest plans.
 
 For executives, dots cut through the noise of Slack and email to help them prepare for meetings and flag decisions their teams are waiting on. They pull together what’s changed since the last conversation and research open questions in the background. Leaders can spend the meeting listening and weighing the trade-offs instead of catching up.
-
-1 of 6
 
 > “My dot starts before I wake up. My morning brief tells me who I’m meeting with, what we promised last time and what I need to do today.”
 

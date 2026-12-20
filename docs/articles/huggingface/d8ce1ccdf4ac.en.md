@@ -8,9 +8,8 @@ lang: en
 captured: 2026-12-01
 extractor: readability-v1
 status: ok
-body_sha: 25365d09ee90
+body_sha: 1822d6cb1914
 ---
-
 
 # Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion
 
@@ -60,7 +59,3 @@ November 30, 2026
 November 12, 2026
 
 ### Community
-
-## Models mentioned in this article 3
-
-## Spaces mentioned in this article 1

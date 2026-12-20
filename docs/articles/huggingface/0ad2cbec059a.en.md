@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 89deb1d3f68d
+body_sha: 5279109bee8b
 ---
 
 # Hugging Face Text Generation Inference available for AWS Inferentia2
@@ -277,13 +277,3 @@ partnerships
 May 9, 2024
 
 ### Community
-
-
-
-
-
-
-
-
-
-## Models mentioned in this article 4

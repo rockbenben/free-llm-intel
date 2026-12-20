@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 63e434b61ace
+body_sha: e00db7014f95
 ---
 
 # HuggingFace, IISc partner to supercharge model building on India's diverse languages
@@ -143,13 +143,3 @@ soph000
 Mar 4, 2025
 
 I am interested in exploring partnership possibilities with Hugging Face. May I send an email to someone in charge of partnerships?
-
-
-
-
-
-
-
-
-
-## Datasets mentioned in this article 1

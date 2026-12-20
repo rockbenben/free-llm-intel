@@ -9,7 +9,7 @@ captured: 2026-11-17
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 68747461a8ef
+body_sha: 3330444db5cb
 ---
 
 2026 年 11 月 16 日
@@ -103,6 +103,6 @@ Compass 平均排名第一，其 nDCG@10（衡量前十条搜索结果排序准�
 
 ## 接下来读这些
 
-- [![](https://cdn.sanity.io/images/rjtqmwfu/web3-prod/7a06e826c9fb34189fdd3344a3de747cc99d53a6-7680x4320.png?auto=format&fit=max&q=80&w=440)](https://cohere.com/blog/cohere-expands-its-sovereign-ai-platform-with-aisle-and-cubic)[公司新闻](https://cohere.com/blog/tag/company-news)[主权 AI](https://cohere.com/blog/tag/sovereign-ai)[Cohere 通过 AISLE 与 cubic 扩展其主权 AI 平台2026 年 11 月 13 日4 分钟阅读](https://cohere.com/blog/cohere-expands-its-sovereign-ai-platform-with-aisle-and-cubic)
-- [![Jaya Baloo，Cohere 首位 CISO](https://cdn.sanity.io/images/rjtqmwfu/web3-prod/2c5b5cf50ad25cbebcf668c622084c0208f89945-3840x2160.png?auto=format&fit=max&q=80&w=440)](https://cohere.com/blog/cohere-welcomes-jaya-baloo-as-first-ciso)[公司新闻](https://cohere.com/blog/tag/company-news)[欢迎 Jaya Baloo 成为 Cohere 首位 CISO2026 年 11 月 12 日3 分钟阅读](https://cohere.com/blog/cohere-welcomes-jaya-baloo-as-first-ciso)
-- [![宣传图：宣布 Cohere Embed 5 与 Rerank 5 在 OpenRouter 上线，白色文字与徽标置于黑、蓝、紫渐变抽象背景之上。](https://cdn.sanity.io/images/rjtqmwfu/web3-prod/2bf7ca0269bb95916830cc2a5116d517ddf6353f-3840x2160.png?auto=format&fit=max&q=80&w=440)](https://cohere.com/blog/embed-rerank-5-openrouter)[面向开发者的 AI](https://cohere.com/blog/tag/ai-for-developers)[Embed 5 与 Rerank 5 现已登陆 OpenRouter2026 年 11 月 4 日6 分钟阅读](https://cohere.com/blog/embed-rerank-5-openrouter)
+- [Cohere 通过 AISLE 与 cubic 扩展其主权 AI 平台](https://cohere.com/blog/cohere-expands-its-sovereign-ai-platform-with-aisle-and-cubic)
+- [欢迎 Jaya Baloo 成为 Cohere 首位 CISO](https://cohere.com/blog/cohere-welcomes-jaya-baloo-as-first-ciso)
+- [Embed 5 与 Rerank 5 现已登陆 OpenRouter](https://cohere.com/blog/embed-rerank-5-openrouter)

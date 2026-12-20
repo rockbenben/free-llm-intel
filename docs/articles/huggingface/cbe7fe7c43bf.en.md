@@ -8,9 +8,8 @@ lang: en
 captured: 2026-12-04
 extractor: readability-v1
 status: ok
-body_sha: 7f1c5beb1be8
+body_sha: 2486e048b396
 ---
-
 
 # VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs
 
@@ -306,7 +305,3 @@ The development of lightweight vision-language models is becoming increasingly i
 One of the most interesting aspects of VisionPsy2 is its two compact model versions, VisionPsy2-850M and VisionPsy2-490M... Both models are designed with edge execution in mind, making them suitable for environments where computing resources are limited. According to the announcement, the development process includes an improved post-training and failure-analysis pipeline, along with geometric depth and vocabulary pruning techniques... These improvements are intended to make the models more capable while keeping their parameter counts below one billion. This approach could be particularly useful for developers interested in building applications that can understand both images and text without requiring powerful hardware.
 
 What makes VisionPsy2 worth following is its focus on making advanced multimodal technology more accessible and practical... Instead of simply increasing model size to improve performance, the project explores how careful optimisation and model compression can deliver better results with fewer resources. This could open up new possibilities for mobile applications, offline AI assistants, image understanding, and other on-device experiences... It will be interesting to see how VisionPsy2-850M and VisionPsy2-490M perform in real-world testing, particularly in terms of accuracy, response speed, memory usage, and battery consumption. Overall, VisionPsy2 represents an interesting development in the effort to bring capable vision-language models to smaller devices.
-
-## Models mentioned in this article 7
-
-## Datasets mentioned in this article 3

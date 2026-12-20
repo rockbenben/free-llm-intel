@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-22
 extractor: readability-v1
 status: ok
-body_sha: 4765bc3a6f4e
+body_sha: 48e4264106d3
 ---
 
 Oct 22, 2026
@@ -59,6 +59,6 @@ There is an interesting space between human cognition and AI’s thinking. Coher
 
 ## Read this next
 
-- [![Rerank 5 logo](https://cdn.sanity.io/images/rjtqmwfu/web3-prod/001e212cb8f99611514f36805a3c3ef32a51f7d9-3840x2160.png?auto=format&fit=max&q=80&w=440)](https://cohere.com/blog/rerank-5)[Product Launch](https://cohere.com/blog/tag/product-launch)[Company News](https://cohere.com/blog/tag/company-news)[Enterprise AI](https://cohere.com/blog/tag/enterprise-ai)[Introducing Rerank 5: precise, efficient enterprise document retrievalOct 21, 20268 min read](https://cohere.com/blog/rerank-5)
-- [![Abstract image](https://cdn.sanity.io/images/rjtqmwfu/web3-prod/29364be119de6f05876cf2f747d763c297eafa69-3840x2160.png?auto=format&fit=max&q=80&w=440)](https://cohere.com/blog/rethinking-confidence-in-reasoning-models)[Research](https://cohere.com/blog/tag/research)[Rethinking confidence in reasoning modelsOct 20, 20266 min read](https://cohere.com/blog/rethinking-confidence-in-reasoning-models)
-- [![AI for utilities requires capability and control](https://cdn.sanity.io/images/rjtqmwfu/web3-prod/b36c731c34b23aeeb737f166444aeaa87d9e9c68-1920x1080.png?auto=format&fit=max&q=80&w=440)](https://cohere.com/blog/ai-for-utilities-requires-capability-and-control)[Enterprise AI](https://cohere.com/blog/tag/enterprise-ai)[Energy & Utilities](https://cohere.com/blog/tag/energy-utilities)[AI for utilities requires capability and controlOct 15, 20266 min read](https://cohere.com/blog/ai-for-utilities-requires-capability-and-control)
+- [Introducing Rerank 5: precise, efficient enterprise document retrieval](https://cohere.com/blog/rerank-5)
+- [Rethinking confidence in reasoning models](https://cohere.com/blog/rethinking-confidence-in-reasoning-models)
+- [AI for utilities requires capability and control](https://cohere.com/blog/ai-for-utilities-requires-capability-and-control)

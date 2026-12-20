@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: dca9c77dfde1
+body_sha: 80cc6213abce
 ---
 
 # SetFitABSA: Few-Shot Aspect Based Sentiment Analysis using SetFit
@@ -302,13 +302,3 @@ retrieval
 October 1, 2025
 
 ### Community
-
-
-
-
-
-
-
-
-
-## Datasets mentioned in this article 1

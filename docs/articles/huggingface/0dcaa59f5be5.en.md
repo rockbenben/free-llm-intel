@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: d2192ba33232
+body_sha: 9e182aea9c85
 ---
 
 # Accelerating SD Turbo and SDXL Turbo Inference with ONNX Runtime and Olive
@@ -186,13 +186,3 @@ quantization
 April 3, 2024
 
 ### Community
-
-
-
-
-
-
-
-
-
-## Models mentioned in this article 6

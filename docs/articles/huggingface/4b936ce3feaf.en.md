@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 0b475de295d7
+body_sha: 0ccb88fbf6d8
 ---
 
 # Open-sourcing Knowledge Distillation Code and Weights of SD-Small and SD-Tiny
@@ -146,13 +146,3 @@ research
 January 4, 2024
 
 ### Community
-
-
-
-
-
-
-
-
-
-## Models mentioned in this article 1

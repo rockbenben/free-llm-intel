@@ -1269,13 +1269,16 @@ experiment_v3::fix_0(val_0(gen_0))</code></pre>
 <h2>reducer 是什么？快速介绍</h2>
 <p>由于基于 LLM 的 agent 是非确定性的，同一查询多次运行会产生不同输出；只要运行足够多次，至少有一个很可能是正确的。难点在于识别哪一个是正确的。这就是 pass@k（k 次运行中至少一次答对的频率）与你实际拿到的分数之间的差距——后者完全取决于你挑出正确输出的能力。</p>
 <p>在 Maestro——AI21 面向 agent 任务的编排元模型（meta model）框架——中，系统会启动多个 agent 并行处理问题，并选择最佳输出。最后一步由一个我们称为 reducer 的组件处理——本质上是一个选择器，它取回所有候选输出，并且希望在我们配置得当时，挑出最好的那个。</p>
+<p><img src="https://www.ai21.com/wp-content/uploads/2026/04/Multi-agent-Workflow-1024x706.webp" alt="多 agent 工作流"></p>
 <p>reducer 可以用几种不同方式做选择。例如，一些通用准则可以是：</p>
+<p><img src="https://www.ai21.com/wp-content/uploads/2026/04/Table-1-5-1024x617.webp" alt="Reducer 类型"></p>
 <p>在为特定用例创建 reducer 时，把规则写得更具体可能更有利；例如，我们可以指示 reducer 更关注可用的上下文、或输出的不同部分，并按不同标准对候选排序。</p>
 <p>SWE-bench 的 reducer 也是如此。我们的准则必须写得具体。</p>
 <h2>为 SWE-bench agent 构建 reducer</h2>
 <h3>SWE-bench 挑战</h3>
 <p>SWE-bench 是评估编码 agent 的一个流行基准。输入是一个 GitHub issue 和一个仓库的 Docker 镜像，期望输出是包含解决该 issue 所需改动的 Git patch。agent 的任务是探索仓库、理解 issue 并生成 patch。只要测试通过，patch 就被视为成功（不论其代码质量）。</p>
 <p>SWE-bench agent 的一种常见做法是使用带单一工具的 ReAct 循环：一个 Docker 终端，让 agent 通过 bash 命令与仓库交互。我们首先在 Maestro 内实现该 agent 来收集一个输出 patch 数据集。我们用两个不同模型（GPT-5 mini 和 MiniMax-M2.1）生成 patch，并对每个样例运行多次以获得 pass@k 分数：</p>
+<p><img src="https://www.ai21.com/wp-content/uploads/2026/04/Score-by-pass%40k-1024x556.webp" alt="不同 k 对应的 pass@k 分数"></p>
 <p>这些结果展示了一个优秀 SWE-bench reducer 的潜力：随着 <em>k</em> 增大分数不断提高，说明在每个实例上多次运行会返回「好」patch 与「坏」patch 的混合。如果我们有一个好的 reducer，只需多次运行同一 agent，依靠 reducer 挑选最佳候选，就能取得显著提升。</p>
 <h3>将 reducer 变体适配到 SWE-bench</h3>
 <p>基于我们对 <a href="https://www.ai21.com/blog/test-time-compute-swe-bench/">SWE-bench</a> 基准的理解，如何实现一个最能支持 agent 输出正确 patch 的 reducer？以下是我们把上述三类 reducer 适配到 SWE-bench 场景的做法：</p>
@@ -2424,7 +2427,8 @@ def reorder_batch_to_split_decodes_and_prefills(...):
 <p>这些 0-advantage 样本会引发训练不稳定，<a href="https://arxiv.org/abs/2503.14476">DAPO</a> 论文用如今已成常规实践的动态采样机制处理了这一问题。动态采样会把没有学习信号的组——无论是太简单还是太难——过滤掉并替换为新输入。无论这些 0-advantage 样本实际上是被训练过程忽略、还是被显式替换，它们都显著拖慢了训练：我们为它们生成了对模型训练毫无影响的浪费样本。</p>
 <p>图 1 展示了 DAPO 训练过程中用于生成的总样本数与实际用于梯度计算的样本数之比。训练低效一目了然：</p>
 <ul><li>初期：<strong>训练效率尚可</strong>，因为许多样本处于&quot;不太简单也不太困难&quot;的区间。</li><li>随训练推进：<strong>训练最多慢至 16 倍</strong>（相比最优采样器），因为样本变得越来越简单。</li></ul>
-<p>说到底，一次训练运行中实际用于训练的生成分布不到 15%。</p>
+<p>最终，整个训练过程中生成的样本只有不到 15% 实际用于训练。</p>
+<p><a href="https://www.ai21.com/wp-content/uploads/2026/01/dapo.webp"><img src="https://www.ai21.com/wp-content/uploads/2026/01/dapo-1024x427.webp" alt="图 1：DAPO 训练效率"></a></p>
 <p>图 1：使用动态采样的 DAPO 训练效率。可以看到，随着训练推进，生成的批次数量与最优生成量（每步一个）之间的差距不断拉大，导致训练越来越慢、越来越低效。</p>
 <p>为了弥合这一巨大的性能落差，我们开发了几种简单方法，并在 <a href="https://www.ai21.com/blog/introducing-jamba2/">Jamba2</a> 的训练中获得了性能收益。</p>
 <h3>离线难度分层</h3>
@@ -2435,11 +2439,13 @@ def reorder_batch_to_split_decodes_and_prefills(...):
 <p>为了优化从训练集中移除过简样本的过程、简化数据再平衡，我们在训练流程中加入了一个简单却有效的启发式。</p>
 <p>假设某数据集的奖励在 [0, 1] 区间。若一个样本组内所有 rollout 的奖励都为 1，则定义该样本&quot;太简单&quot;。这样的样本本来就会被过滤掉——因为所有 rollout 的 advantage 都是 0。假设训练正常推进，我们的模型理应在该样本上继续保持满分，那么没有任何理由在后续批次里继续把它展示给模型。于是，一旦某个样本因&quot;太简单&quot;被过滤，此后每个 epoch 再遇到它时我们持续过滤，省下昂贵的 rollout 生成阶段。训练预算便可重新分配给难度适中的样本。</p>
 <p>图 2 描述了对 GSM8K 数据集应用动态难度过滤后的训练动态。动态过滤带来可观的 3 倍算力效率提升，最终测试分数保持相似——各变体都达到 84%。</p>
+<p><a href="https://www.ai21.com/wp-content/uploads/2026/01/gsm8k_total_batches.webp"><img src="https://www.ai21.com/wp-content/uploads/2026/01/gsm8k_total_batches-1024x427.webp" alt="图 2：GSM8K 训练效率"></a></p>
 <p>图 2：GSM8K 的训练效率。我们把 DAPO 动态采样（红）与提出的方法——动态难度过滤（蓝）以及小睡系数为 5 的动态数据小睡（绿，本文后半部分介绍）——进行对比。可以看到两种方法都大幅减少了训练中生成的批次数，远低于朴素的动态采样。</p>
 <h2>在多任务批次构建中保持高效</h2>
 <p>动态难度过滤虽然带来可观的效率增益，却并非没有缺陷。在 GSM8K 这样的简单数据集上没有取舍，但当进入在多个数据集上训练的现实场景，事情就乱糟糟了<a href="https://www.ai21.com/blog/dynamic-data-snoozing/#ce3be59b-6ec4-4f5f-a3b5-621731f9ed48">1</a>。由于不同任务的学习速度不同，来自各数据集的过滤速率也不同且随时间变化，这让 batch 内数据集的平衡更难控制——使用在线难度过滤时，这可能伤害稳定性。我们需要一种方法：保住效率增益，同时在多数据集之间维持稳定。</p>
 <h3>任务饥荒与模式坍缩：动态难度过滤的风险</h3>
 <p>图 3 中是一个按实证难度分层为简单与困难两个子集的数学数据集。构建 batch 前按等权重从两个子集采样，图中描述的是每一步中各子集在 batch 里的占比。首先，由于组过滤速率不同，我们观察到它们在 batch 中的代表性并不均等。随着训练推进，模型解数学题越来越强，batch 越来越被困难子集占据。</p>
+<p><img src="https://www.ai21.com/wp-content/uploads/2026/01/batch_proportions.webp" alt="图 3：训练批次中各类样本的占比"></p>
 <p>图 3：使用 DAPO 动态采样训练期间 batch 的构成比例。随着训练推进、模型能力增强，训练集中的简单子集因为变得太简单而被更频繁地过滤。</p>
 <p>在大型多任务场景里，上述现象可能引发训练中的意外问题。一个潜在问题是&quot;饥荒&quot;——如果某任务相对其他任务更难，它可能被过滤得比其他数据集更多、在训练中代表性不足。除非我们为它在每个 batch 中保留一定下限的样本，这样的数据集会更慢地进步。</p>
 <p>另一个问题出现在需要精心平衡的冲突任务数据集上。例如：</p>
@@ -2450,6 +2456,7 @@ def reorder_batch_to_split_decodes_and_prefills(...):
 <h2>引入动态数据小睡</h2>
 <p>回顾上面关于冲突任务的数据，&quot;简单样本永远简单&quot;这一假设显然不成立。我们需要一种方式定期回访这些样本，确认它们没有被遗忘。为了在不牺牲在线过滤性能增益的前提下支持这一能力，我们把动态难度过滤演进成了动态数据小睡。</p>
 <p>简单说：不再永久过滤一个过简样本，而是让它&quot;小睡&quot;预设数量的 epoch。图 4 展示了同一数据集在小睡系数 2、3、5 个 epoch 下的表现。更高的小睡系数导致训练中暂时的性能退化更大，但模型能够恢复。这证明了动态数据小睡的可行性：保住动态过滤的性能增益，同时避开多任务场景的潜在陷阱。</p>
+<p><img src="https://www.ai21.com/wp-content/uploads/2026/01/figure4_unified.webp" alt="图 4：对照各组样本采样策略"></p>
 <p>图 4：在有据问答数据集上对比各样本采样方法。动态小睡在可回答与不可回答两个子集（分别为 A、B）上都保持强劲表现，同时维持算力高效。相反，激进过滤（红色）导致训练失衡与模式坍缩。小睡系数控制的是计算效率与训练不稳定风险之间的权衡。</p>
 <p>图 2 展示了动态小睡在 GSM8K 上的表现：更激进的动态过滤有 3 倍效率增益，动态小睡仍有扎实的 2 倍。</p>
 <h3>动态数据小睡的实操</h3>
@@ -2494,6 +2501,9 @@ def reorder_batch_to_split_decodes_and_prefills(...):
 <p>在 <a href="https://www.ai21.com/blog/structured-rag-enterprise-accuracy/">RAG</a> 架构中，文档解析是基础的摄取层。如果解析过程无法准确捕捉文档的结构与语义细微之处，就会向流水线引入大量噪声。这往往造成「垃圾进、垃圾出」的困境，很难靠下游优化或精巧的提示词彻底解决。</p>
 <p>在一次系统性的解析器评估中，我们用一个包含文本与表格的合成文档数据集测试了语言对解析质量的影响。结果触目惊心：以从右向左（RTL）语言书写的文档，其解析质量相比 LTR 文档大幅下降，并且充斥着格式错误和明目张胆的幻觉。</p>
 <p>这不只是学术发现。我们正在构建需要支持希伯来语和其他 RTL 语言的 RAG 系统，而这一解析鸿沟正严重损害客户处理自身数据的能力。认识到现有解析器无论对我们的基准还是客户需求都不够用，我们决心填补这一鸿沟。</p>
+<p><img src="https://www.ai21.com/wp-content/uploads/2026/01/Hebrew-Table-Parsing-Comparison-2-1024x538.webp" alt="希伯来语表格解析对比"></p>
+<p><img src="https://www.ai21.com/wp-content/uploads/2026/01/Hebrew-Table-1-1024x538.webp" alt="希伯来语表格解析示例"></p>
+<p><img src="https://www.ai21.com/wp-content/uploads/2026/01/Hebrew-Table-1024x476.webp" alt="GPT-4.1 解析的希伯来语表格"></p>
 <p>用 GPT-4.1 解析时，文本中出现大量幻觉。例如把「上尿路（דרכי השתן העליונות）」替换成了「下尿路（דרכי שתן תחתונות）」。</p>
 <h3>深入问题</h3>
 <p>为了解决这个挑战，我们开发了一种新技术，把这些语言转换成以英语为中心的解析器能理解的格式。通过弥合这一鸿沟，我们让现有工具在 RTL 语言上释放出全部性能。</p>
@@ -2506,10 +2516,12 @@ def reorder_batch_to_split_decodes_and_prefills(...):
 <p>我们尝试了多种方法，以确定编码这种「英语」表示的最优方式：</p>
 <ul><li><strong>直接翻译：</strong> 我们先把 RTL 文本直接翻译成英语。虽然这为解析器提供了可识别的语言，但词长与方向性的差异造成了严重的格式错误。文本经常越过表格分隔线，破坏文档的原始版面。</li><li><strong>基于长度的映射：</strong> 随后我们尝试把每个 RTL 单词映射到一个字符数完全相同的英文单词。然而由于字符宽度不一（例如 &quot;i&quot; 与 &quot;w&quot;），文本仍无法与原始文档结构对齐，导致重叠和版面不稳定。</li><li><strong>基于形状的映射（最终解法）：</strong> 最后，我们改进方法，按单词的视觉几何形状（而不仅是字符长度）来选择英文单词。通过匹配 RTL 文本的物理「形状」和包围盒，我们成功保全了文档的完整性。</li></ul>
 <p>这种基于形状的编码被证明高度有效。我们的实验揭示了一个关键洞见：图形结构——包括文本的结构和文档的结构——对解析质量的影响比语义内容更大。<strong>通过优先保证版面，我们成功把高性能的英语解析能力借用到了 RTL 语言上。</strong></p>
+<p><img src="https://www.ai21.com/wp-content/uploads/2026/01/Process-1024x308.webp" alt="词形编码流程"></p>
 <h2>破解密码：用 Word Shape Encoding 改进 RTL 解析</h2>
 <p>确定基于形状的映射是最有希望的路径后，我们按以下流程实现了方案：</p>
 <ul><li><strong>构建参考索引：</strong> 我们取一个大型英文词汇集合，用标准字体（&quot;Arial&quot;）和字号（&quot;10&quot;）渲染并测量每个单词。这让我们能测出每个单词的精确宽高，并把这些维度映射进一个持久化索引。这一索引阶段离线完成，创建一张固定的「形状-单词」索引表，作为整个编码过程的基础。</li></ul>
 <ul><li><strong>编码 RTL 文档：</strong> 我们抽取文档中的每个单词（英文单词和数字除外）及其对应的包围盒。根据包围盒的尺寸，我们用 KNN 算法把每个 RTL 单词映射到一个矩形尺寸相近的英文单词，并用余弦相似度函数来归一化不同字号。结果是每个 RTL 单词与「形状-单词」索引表中一个英文单词之间形成一对一（可逆）的映射。</li></ul>
+<p><img src="https://www.ai21.com/wp-content/uploads/2026/01/Using-bounding-box-for-Word-Shape-Encoding-converted-from-png-1024x278.webp" alt="词形编码中的包围盒匹配"></p>
 <ul><li><strong>文档渲染：</strong> 编码完成后，我们利用结果渲染出原始 PDF 的「英语等价」版本。这包括两个主要动作：<strong>文本替换</strong>与<strong>版面镜像</strong>，把文档从 RTL 转换为 LTR。</li><li><strong>文本替换：</strong> 我们把每个 RTL 单词替换为其映射的英文单词。虽然字体统一为 Arial，我们保留了原始样式，包括字号、加粗和斜体。</li><li><strong>空间镜像：</strong> 为契合 LTR 阅读习惯，我们反转所有页面元素的横坐标。<strong>图像与文本：</strong> 移动到页面上的精确镜像位置。<strong>矢量图形：</strong> 完整镜像，确保视觉与结构一致。</li></ul>
 <p>最后，我们把替换和镜像后的元素渲染成一份新的 PDF。这个「看起来像英语」的文件保持了原文档精确的图形结构，同时与标准英语解析器完全兼容。</p>
 <ul><li><strong>文档解析</strong>：处理后的 PDF 现在看起来就是标准英语，任何 LTR 模型无需修改即可处理。为了检验这种通用性，我们以 PDF 转 Markdown（MD）为基准，在多种不同模型架构上进行了实验（详见下文）。</li><li><strong>解码：</strong> 给定 Markdown 输出与原始映射表，我们可以把每个矩形块翻译回原先编码的单词，把原始语义重新带回文本。我们使用 Levenshtein 距离寻找最佳匹配的原始单词，而不是精确匹配。因为一些解析器本质上是统计式的，我们发现它们即使对我们编码后的英文单词也可能产生细微偏差。例如下面这个案例：</li></ul>
@@ -2607,11 +2619,15 @@ def reorder_batch_to_split_decodes_and_prefills(...):
 <p>今天，我们带着 Jamba2 把这一愿景推向市场：在企业可靠性的这些度量上领先的紧凑模型。Jamba2 的构建目标是针对多种来源类型产出有据可依的答案，包括技术手册、研究论文、公司政策和内部知识库，让团队可以把它作为生产栈中一个可靠的组件来部署。</p>
 <h2>指令遵循与 grounding 的领跑者</h2>
 <p>Jamba2 模型在 IFBench、IFEval 和 Collie 等指令遵循 benchmark 以及 FACTS grounding benchmark 上均表现出色。</p>
+<p><img src="https://www.ai21.com/wp-content/uploads/2026/01/enterprise_reliability_benchmarks_for_mini_models_2x-1-1024x484.webp" alt="Mini 模型可靠性基准"></p>
+<p><img src="https://www.ai21.com/wp-content/uploads/2026/01/enterprise_reliability_benchmarks_for_tiny_models_3x-1024x484.webp" alt="小型模型可靠性基准"></p>
 <h2>制胜的可靠性/吞吐比</h2>
 <p>对企业而言，质量出众却在生产级规模下喘不过气的模型是不可用的。</p>
 <p>Jamba2 利用其省内存的架构，在上下文扩展到 100K token 时依然保持高吞吐与高企业级可靠性——这映射了我们对企业 QA 工作流真实用量的预期。</p>
+<p><img src="https://www.ai21.com/wp-content/uploads/2026/01/enterprise_reliability_score_vs_throughput_2x-1-1024x650.webp" alt="可靠性与吞吐量对比"></p>
 <h2>企业任务上的致胜利器</h2>
 <p>在一场由人类评估的 Jamba2 Mini 与 Ministral3 14B 对比中，测试集为真实企业任务 prompt，Jamba2 Mini 在整体输出质量和胜率上表现出统计学显著的领先。任务混合了企业 QA、指令繁重的开发者 prompt，以及摘要和起草等其他常见业务任务。这一胜率体现了人类偏好，特别关注事实性、风格、约束遵循、指令遵循和有用性。</p>
+<p><img src="https://www.ai21.com/wp-content/uploads/2026/01/Human-Preference_-Jamba2-Mini-vs-Ministral3-14B-1024x497.webp" alt="企业任务的人工对照评估"></p>
 <p><strong>人类评估方法说明</strong>：模型由一支内容评估专家团队按并排盲测协议评估；左右顺序在各条目间做了平衡处理，以消除顺序与优先效应。评估者既要审阅两个输出的绝对指标（总体质量标准以及细粒度错误分析），也要给出人类偏好判断。</p>
 <h2>我们如何构建它</h2>
 <p>为了训练 Jamba2，我们使用了当代 LLM 的后训练流水线。预训练阶段之后，我们在精心策划的 500B token 上对 Jamba2 进行了中期训练，配比中提高了数学和代码的占比，并纳入高质量网页数据和长文档。中期训练阶段以一个简短的<a href="https://arxiv.org/abs/2507.02782">state passing 阶段</a>收尾，用于模型的 Mamba 层——这是一种近期提出的、能有效泛化 SSM 上下文长度的方法。</p>

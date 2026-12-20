@@ -9,7 +9,7 @@ captured: 2026-11-21
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: 3c02109bd241
+body_sha: a061628c6416
 ---
 
 2026-08-11Pretrain Team
@@ -306,7 +306,7 @@ ELR 调度策略的选择空间是非常大的。为寻找有效的调度策略�
 
 分段线性调度策略引入了两个额外超参数：中间点的位置和取值。图 12 展示了对中间点位置和取值进行的网格搜索，最优中间点似乎位于训练较早阶段，且取值较低。不过，该调度策略的迁移能力仍是一个有待研究的问题。
 
-![Clipboard_Screenshot_1785918334.png #center]()
+![Clipboard_Screenshot_1785918334.png #center](https://hy-model-ap-prod-1258344703.cos.ap-guangzhou.myqcloud.com/llm-blog/default/b729e183/2026080516253621_a578df55dd91f5d5db3daa8a09bf3dac.png?q-sign-algorithm=sha1&q-ak=AKIDRl074nOsGdJ9zjMsCRWP3ShmgS3VtX4S&q-sign-time=1785918339;2101278339&q-key-time=1785918339;2101278339&q-header-list=&q-url-param-list=&q-signature=6cfb52104658661f6b4947d95e746c432576894c)
 
 *图 12. 对中间点的位置和值进行网格搜索。在评估的网格范围内，当中间点位于训练较早阶段且取值较低时，能够得到最低的验证损失值。*
 

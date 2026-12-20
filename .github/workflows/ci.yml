@@ -42,6 +42,7 @@ jobs:
             git fetch --no-tags --depth=1 origin "$QC_BASE"
           fi
           python crawler_llm_intel.py --translation-qc --qc-base "$QC_BASE"
+          python -m ops.corpus_audit --base "$QC_BASE"
       - name: Install Playwright Chromium
         run: bash ops/install-chromium.sh
       - name: Verify checked-in artifacts and invariants

@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 0d988a5f4e07
+body_sha: 97c516d71b76
 ---
 
 # IBM and UC Berkeley Diagnose Why Enterprise Agents Fail Using IT-Bench and MAST
@@ -207,15 +207,3 @@ September 15, 2026
 September 9, 2026
 
 ### Community
-
-
-
-
-
-
-
-
-
-## Datasets mentioned in this article 2
-
-## Spaces mentioned in this article 1

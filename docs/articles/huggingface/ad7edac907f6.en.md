@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 7b9783d54cb9
+body_sha: 1407ca03d62c
 ---
 
 # Five Big Improvements to Gradio MCP Servers
@@ -174,13 +174,3 @@ mcp
 July 10, 2025
 
 ### Community
-
-
-
-
-
-
-
-
-
-## Datasets mentioned in this article 1

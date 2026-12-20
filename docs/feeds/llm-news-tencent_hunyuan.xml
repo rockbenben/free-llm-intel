@@ -767,7 +767,7 @@
 <h1>结论</h1>
 <p>我们的研究成果可以转化为两个实践阶段：</p>
 <ul><li><strong>对齐每条响应带来的学习效果。</strong> 对每个候选 training batch 重新调整学习率（以及其他超参数），在相同累计响应数下比较学习曲线，并在共同的验证目标处估计样本成本比率 rN。</li><li><strong>测量系统收益。</strong> 在显存限制内，调整 generation batching 或解码并发度，测量端到端吞吐量 q，并选择能够最大化 q/rN 的可行配置。当系统变化影响学习行为时，重新检查 rN。</li></ul>
-<p>![algorithm-two-stage-v2.png]()</p>
+<p><img src="https://hy-model-ap-prod-1258344703.cos.ap-guangzhou.myqcloud.com/llm-blog/default/71e4f885/2026090823593928_f70506f147502883189db553d2849585.png?q-sign-algorithm=sha1&amp;q-ak=AKIDRl074nOsGdJ9zjMsCRWP3ShmgS3VtX4S&amp;q-sign-time=1788883181;2104243181&amp;q-key-time=1788883181;2104243181&amp;q-header-list=&amp;q-url-param-list=&amp;q-signature=b4da7c3dcd246703772f094a810d27305bf791bc" alt="algorithm-two-stage-v2.png"></p>
 <h1>未来工作</h1>
 <p>一个有趣的问题是：能否预测有效的 batch 范围，而不是每遇到一种新设置，就通过昂贵的 sweep 重新寻找。要回答这一问题，需要从机制上理解近似 batch-size invariance 为什么会出现、其边界由什么决定，以及它为什么最终会失效。重新调整学习率只是第一步。更完整的 scaling 理论还应解释：相关的、依赖 batch size 的超参数，如何在不同模型、目标函数、任务分布和训练阶段之间迁移。</p>
 <p>PPO 的结果进一步表明，即使在同一个训练算法内部，batch size 也可能不具有单一且普适的含义。Actor 和 critic 优化不同的目标，并表现出不同的 gradient-norm scaling 行为，因此它们可能对应不同的 critical training batch。理解这些不同的动态特征，可能会促使我们为两个组件分别设置 batch size、更新计划或调参规则。</p>
@@ -1049,7 +1049,7 @@
 <p><em>图 11. 在 nanoGPT 上比较 MuonH 配合线性调度策略、负平方根调度策略和分段线性调度策略时的表现。分段线性调度策略取得了最低的验证损失值。</em></p>
 <p><strong>如何调节分段线性调度策略的中间点</strong></p>
 <p>分段线性调度策略引入了两个额外超参数：中间点的位置和取值。图 12 展示了对中间点位置和取值进行的网格搜索，最优中间点似乎位于训练较早阶段，且取值较低。不过，该调度策略的迁移能力仍是一个有待研究的问题。</p>
-<p>![Clipboard_Screenshot_1785918334.png #center]()</p>
+<p><img src="https://hy-model-ap-prod-1258344703.cos.ap-guangzhou.myqcloud.com/llm-blog/default/b729e183/2026080516253621_a578df55dd91f5d5db3daa8a09bf3dac.png?q-sign-algorithm=sha1&amp;q-ak=AKIDRl074nOsGdJ9zjMsCRWP3ShmgS3VtX4S&amp;q-sign-time=1785918339;2101278339&amp;q-key-time=1785918339;2101278339&amp;q-header-list=&amp;q-url-param-list=&amp;q-signature=6cfb52104658661f6b4947d95e746c432576894c" alt="Clipboard_Screenshot_1785918334.png #center"></p>
 <p><em>图 12. 对中间点的位置和值进行网格搜索。在评估的网格范围内，当中间点位于训练较早阶段且取值较低时，能够得到最低的验证损失值。</em></p>
 <p><em>总结而言</em>，我们提出了两种适配 AUS 两阶段模式的 ELR 调度策略。由于 Hyperball 优化器可以直接控制 AUS，只要调整 LR 调度策略，就能直接从这些 ELR 调度策略中获益，并取得更优性能。</p>
 <p><strong>核心建议：</strong> 下次跑实验，试试负平方根调度策略和分段线性调度策略！</p>
@@ -1421,9 +1421,9 @@
 <p><strong>这与 CL-bench 中的现象有所不同</strong>。在 CL-bench 中，随着 context 变长，模型表现通常会更明显地下滑，因为更长的输入往往意味着模型需要吸收更多新的复杂知识。而在 CL-bench Life 中，长度只是一个较弱的预测因素。即使 context 不长，但只要它包含大量的噪声、被反复修改，或真正的有用信息分散在的各处时，模型处理这些 context 也可能会非常困难。</p>
 <p><img src="https://hy-model-ap-prod-1258344703.cos.ap-guangzhou.myqcloud.com/llm-blog/default/68558e8d/2026042701210198_59b2900aa03cb2182a51cdb520b535b6.png?q-sign-algorithm=sha1&amp;q-ak=AKIDRl074nOsGdJ9zjMsCRWP3ShmgS3VtX4S&amp;q-sign-time=1777224064;2092584064&amp;q-key-time=1777224064;2092584064&amp;q-header-list=&amp;q-url-param-list=&amp;q-signature=b382a7c8f7b84a88a7e524d816e3befb7a8a694f" alt="image#80%#center"> <strong>图：</strong>在 reasoning 和 non-reasoning 下，不同 context 长度区间中的任务解决率。</p>
 <p>④ 为了进一步理解这些局限，我们分析了模型的失败原因。跨模型来看，<strong>最主要的错误类型是 context misuse</strong>，即模型错误理解或使用了这些信息。值得注意的是，<strong>这与 CL-bench 中的 context misuse 不完全相同</strong>。在 CL-bench 中，误用 context 往往意味着模型错误地应用了 context 新定义的知识。而在 CL-bench Life 中，错误更多因为模型没有捋清一个事件或一段对话的来龙去脉等。例如，混淆了一个随口提到的“他”到底指谁，依赖了已经被后续的修订推翻了的早期信息进行推理，或者把一段个人的行为轨迹看成孤立事件，而没有推理出一个长期的习惯。</p>
-<p>![image#90%#center]() <strong>表：</strong>四类错误在不同模型中的分布。Context misuse 是主要失败因素，而格式错误和拒答相对较少。</p>
+<p><img src="https://hy-model-ap-prod-1258344703.cos.ap-guangzhou.myqcloud.com/llm-blog/default/68558e8d/2026042701213922_9eb60bc8bf2b004e4db7d1cc0d5f1d8c.png?q-sign-algorithm=sha1&amp;q-ak=AKIDRl074nOsGdJ9zjMsCRWP3ShmgS3VtX4S&amp;q-sign-time=1777224102;2092584102&amp;q-key-time=1777224102;2092584102&amp;q-header-list=&amp;q-url-param-list=&amp;q-signature=07b32b27c3fde3bddd57a483e40c99f6be46ff9a" alt="image#90%#center"> <strong>表：</strong>四类错误在不同模型中的分布。Context misuse 是主要失败因素，而格式错误和拒答相对较少。</p>
 <p>下面，我们深入分析了模型在群聊类 context 中的常见错误，来进一步探索模型在日常生活场景下 context learning 失败的原因。</p>
-<p>![image#50%#center]() <strong>图：</strong>沟通和日常交流类别中 群聊 context 的错误分析。</p>
+<p><img src="https://hy-model-ap-prod-1258344703.cos.ap-guangzhou.myqcloud.com/llm-blog/default/68558e8d/2026042701221132_c00b57557743e709b8b96933432e0dfa.png?q-sign-algorithm=sha1&amp;q-ak=AKIDRl074nOsGdJ9zjMsCRWP3ShmgS3VtX4S&amp;q-sign-time=1777224134;2092584134&amp;q-key-time=1777224134;2092584134&amp;q-header-list=&amp;q-url-param-list=&amp;q-signature=83f7498eed9cf1ac2998629142ad6643dc4ad969" alt="image#50%#center"> <strong>图：</strong>沟通和日常交流类别中 群聊 context 的错误分析。</p>
 <p><strong>在群聊和会议类 context 中，最常见的错误是角色混淆以及说话人归因错误</strong>，包含模型不能正确记忆哪些话是谁说的以及引用了哪些话。例如，在一个由 Alice、Brenda、Clara 三人协作答复用户食谱与园艺提问的 Slack 频道中，Gemini 把&quot;创建频道、发起规则&quot;的 Alice 误认为是上级 ，把真正拍板裁决的 Clara 当作其下属，推断错了这个组织里面的人际关系角色。因此之后一连串的上下级汇报关系也搞错了。</p>
 <p>这说明模型理解群聊 context 的核心难点不仅在于需要时刻跟踪事件的发生，这还需要在混乱的多人互动中持续维护用户信息、说话人的身份，以及在实际参与者之间不断变化的关系中保持鲁棒。</p>
 <p>总体来看，这些进一步的实验发现说明了 <strong>CL-bench Life 并不只是 CL-bench 一个更难的版本，而是一个互补的评估基准</strong>：它评估模型是否能够在真实生活中那些杂乱、碎片化、持续变化的 context 上进行鲁棒推理。</p>

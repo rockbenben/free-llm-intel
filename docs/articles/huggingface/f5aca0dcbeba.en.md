@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 1a1470cd2f5f
+body_sha: 5b7a8d9cf2c7
 ---
 
 # Democratizing AI Safety with RiskRubric.ai
@@ -112,13 +112,3 @@ We are also working on additional integrations that would make this easier and m
 
 We also have an AMA session to connect with the community and answer any further questions - feel free to register and attend!
 [https://noma.security/behind-the-riskrubric-ai-algorithm-an-ama-on-transparent-ai-model-risk/](https://noma.security/behind-the-riskrubric-ai-algorithm-an-ama-on-transparent-ai-model-risk/)
-
-
-
-
-
-
-
-
-
-## Datasets mentioned in this article 1

@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 43da8b6b41e9
+body_sha: 2d5a17062739
 ---
 
 April 7, 2025
@@ -36,7 +36,7 @@ This shift from specific, granular use cases to more holistic workflows has open
 
 > “We’re seeing AI be able to help [...] move from those niche use cases into more workflow oriented things, which enable, I think, true partnership between humans and technology.”
 
-Listen
+[Listen to the audio clip](https://assets.ctfassets.net/kftzwdyauwt9/3zTAXZhGCwbUrQlEJ94sdA/6f58aaafc17fa55926d2929bd83d1ef1/Canva_clip1.wav)
 
 ## Why do you think AI is so crucial to Canva's future, and are there any specific AI-powered technologies or applications you’ve found to be particularly transformative?
 
@@ -68,7 +68,7 @@ Throughout these advancements we always place people at the centre of creativity
 
 > “What we’re increasingly seeing is that now AI can start connecting those bits together. So not just thinking about one individual bit, but how do I get from idea to deck [...]?”
 
-Listen
+[Listen to the audio clip](https://assets.ctfassets.net/kftzwdyauwt9/3zWpSyJj4S5NUJ9zMbcdyZ/4042be4c11b713c4d436ac00f9babc4e/Canva_clip2.wav)
 
 ## You mentioned that the era of AI experimentation is over. What signals are you seeing that suggest we’ve officially moved into the next phase?
 
@@ -78,7 +78,7 @@ From a recent Canva survey, 78% of marketing leaders said they see AI as a criti
 
 > “It’s very clear that people with AI are going to do way better than people without AI.”
 
-Listen
+[Listen to the audio clip](https://assets.ctfassets.net/kftzwdyauwt9/5QaQhffkeSORls1TIViPO8/fc361d430e66be68c79d41d9e333d143/Canva_clip3.wav)
 
 ## You’ve touched on AI's potential to support artists—could you elaborate on how you see AI impacting artistic recognition, like possibly helping someone win a Grammy?
 

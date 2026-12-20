@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 0d3bcef37656
+body_sha: c7f978a7eea7
 ---
 
 # Supercharged Customer Service with Machine Learning
@@ -689,13 +689,3 @@ community
 August 26, 2026
 
 ### Community
-
-
-
-
-
-
-
-
-
-## Models mentioned in this article 3

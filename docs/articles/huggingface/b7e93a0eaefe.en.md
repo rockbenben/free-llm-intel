@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 99d6d3d569ea
+body_sha: 05f2cad64904
 ---
 
 # Launching the Artificial Analysis Text to Image Leaderboard & Arena
@@ -106,13 +106,3 @@ nlp
 November 20, 2024
 
 ### Community
-
-
-
-
-
-
-
-
-
-## Spaces mentioned in this article 4

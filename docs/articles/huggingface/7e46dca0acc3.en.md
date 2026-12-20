@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 1031d8e22c54
+body_sha: eb22386b6f90
 ---
 
 # Getting Started With Embeddings
@@ -326,17 +326,3 @@ gscode
 Jul 18, 2025
 
 For your awareness, I believe the API URL for the all-MiniLM-L6-v2 transformer has now changed, meaning that the Google Colab Notebook doesn't work as written. The new URL is provided in the Hugging Face forum post here and updating to the new URL seems to fix the issue: [https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/discussions/116](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/discussions/116)
-
-
-
-
-
-
-
-
-
-## Models mentioned in this article 1
-
-## Datasets mentioned in this article 1
-
-## Spaces mentioned in this article 1

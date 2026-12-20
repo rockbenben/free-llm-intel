@@ -10244,6 +10244,9 @@ def build_arg_parser() -> argparse.ArgumentParser:
                         help="只读 QC（不巡检、不联网）：检查本批中文译文与同名 .en.md 的"
                              "代码块逐字、URL 多重集与 U+FFFD；"
                              "默认检查中英文任一侧有 Git 改动的译稿（含未跟踪文件），可用 --qc-path 点名")
+    parser.add_argument("--qc-all", action="store_true",
+                        help="配合 --translation-qc：离线扫描全部中英对照存档，可按厂商筛选；"
+                             "不用 Git 增量，日期另用 --qc-article-dates-all")
     parser.add_argument("--qc-path", action="append", default=[],
                         help="配合 --translation-qc：点名要检查的中文 .md（可重复）")
     parser.add_argument("--qc-base", default="HEAD",
@@ -10915,7 +10918,12 @@ def _cmd_translation_qc(args, root) -> int:
     try:
         issues = _batch_issues(root, args.fetch_vendor) if args.qc_batch else []
         paths = args.qc_path
-        if not paths:
+        if args.qc_all:
+            vendors = set(args.fetch_vendor or ())
+            paths = [p.relative_to(root).as_posix() for p in sorted((root / "docs/articles").glob("*/*.md"))
+                     if not p.name.endswith(".en.md") and (not vendors or p.parent.name in vendors)]
+            date_warnings = []
+        elif not paths:
             revision, changed = _corpus_changes(root, args.qc_base)
             drift, recheck = _ledger_delta(root, revision, changed)
             issues.extend(drift)
@@ -11188,6 +11196,8 @@ def _dispatch(run, argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.qc_batch and not args.translation_qc:
         parser.error("--qc-batch 须配合 --translation-qc 使用")
+    if args.qc_all and (not args.translation_qc or args.qc_path):
+        parser.error("--qc-all 须配合 --translation-qc，不能同时指定 --qc-path")
     root = _repo_root()
     # 按 CLI 原有优先级选定唯一入口，再决定是否需要写锁和正文批次。
     commands = (

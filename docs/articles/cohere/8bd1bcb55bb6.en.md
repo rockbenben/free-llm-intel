@@ -8,7 +8,7 @@ lang: en
 captured: 2026-11-17
 extractor: readability-v1
 status: ok
-body_sha: ee432c8c48fc
+body_sha: d49da4f67776
 ---
 
 Nov 16, 2026
@@ -102,6 +102,6 @@ By [Luke Ross](https://cohere.com/blog/authors/luke-ross), [Dennis Zhao](https:/
 
 ## Read this next
 
-- [![](https://cdn.sanity.io/images/rjtqmwfu/web3-prod/7a06e826c9fb34189fdd3344a3de747cc99d53a6-7680x4320.png?auto=format&fit=max&q=80&w=440)](https://cohere.com/blog/cohere-expands-its-sovereign-ai-platform-with-aisle-and-cubic)[Company News](https://cohere.com/blog/tag/company-news)[Sovereign AI](https://cohere.com/blog/tag/sovereign-ai)[Cohere Expands Its Sovereign AI Platform with AISLE and cubicNov 13, 20264 min read](https://cohere.com/blog/cohere-expands-its-sovereign-ai-platform-with-aisle-and-cubic)
-- [![Jaya Baloo, Cohere's First CISO](https://cdn.sanity.io/images/rjtqmwfu/web3-prod/2c5b5cf50ad25cbebcf668c622084c0208f89945-3840x2160.png?auto=format&fit=max&q=80&w=440)](https://cohere.com/blog/cohere-welcomes-jaya-baloo-as-first-ciso)[Company News](https://cohere.com/blog/tag/company-news)[Welcoming Jaya Baloo as Cohere's First CISONov 12, 20263 min read](https://cohere.com/blog/cohere-welcomes-jaya-baloo-as-first-ciso)
-- [![Promotional graphic announcing Cohere Embed 5 and Rerank 5 availability on OpenRouter, featuring white text and logos against an abstract black, blue, and purple gradient background.](https://cdn.sanity.io/images/rjtqmwfu/web3-prod/2bf7ca0269bb95916830cc2a5116d517ddf6353f-3840x2160.png?auto=format&fit=max&q=80&w=440)](https://cohere.com/blog/embed-rerank-5-openrouter)[AI for Developers](https://cohere.com/blog/tag/ai-for-developers)[Embed 5 and Rerank 5 now on OpenRouterNov 04, 20266 min read](https://cohere.com/blog/embed-rerank-5-openrouter)
+- [Cohere Expands Its Sovereign AI Platform with AISLE and cubic](https://cohere.com/blog/cohere-expands-its-sovereign-ai-platform-with-aisle-and-cubic)
+- [Welcoming Jaya Baloo as Cohere's First CISO](https://cohere.com/blog/cohere-welcomes-jaya-baloo-as-first-ciso)
+- [Embed 5 and Rerank 5 now on OpenRouter](https://cohere.com/blog/embed-rerank-5-openrouter)

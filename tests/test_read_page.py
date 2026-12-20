@@ -233,6 +233,67 @@ class TestReadPage(unittest.TestCase):
         )
         self.assertTrue(self.page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
 
+    def test_adjacent_figures_missing_images_and_literal_table_pipes(self):
+        from playwright.sync_api import expect
+
+        pixel = ("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwC"
+                 "AAAAC0lEQVR42mP8/x8AAwMCAO+aBGkAAAAASUVORK5CYII=")
+        self.bodies["/articles/demo/first.md"] += (
+            f"\n\n![第一张]({pixel})![第二张]({pixel})"
+            "\n\n这是一条独立图注。"
+            "\n\n![无图片地址]()"
+            "\n\n[![暂时无法加载](https://fixture.test/unavailable.png)](https://demo.test/figure)"
+            "\n\n| 条件 | 结果 |\n|---|---|\n| `a \\| b` | 正常 |\n"
+        )
+        self.page.set_viewport_size({"width": 360, "height": 740})
+        self.page.goto(ORIGIN + "/read.html?read=demo/first&lang=zh")
+        prose = self.page.locator(".reader-prose")
+        expect(prose.locator(".media-grid img")).to_have_count(2)
+        expect(prose.locator(".media-grid + p")).to_have_text("这是一条独立图注。")
+        bad = prose.locator(".media-unavailable")
+        expect(bad).to_have_count(2)
+        expect(bad.first.get_by_role("link")).to_have_attribute("href", "https://demo.test/first")
+        expect(bad.last).to_have_text("暂时无法加载：媒体暂不可用。")
+        expect(bad.last.locator("xpath=..")).to_have_attribute("href", "https://demo.test/figure")
+        expect(prose.get_by_role("cell")).to_have_count(2)
+        expect(prose.get_by_role("cell").first).to_have_text("a | b")
+        self.assertTrue(self.page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+
+    def test_remote_gallery_bare_images_open_full_size(self):
+        import base64
+        from playwright.sync_api import expect
+
+        image = base64.b64decode(
+            "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aBGkAAAAASUVORK5CYII="
+        )
+        self.page.route(ORIGIN + "/gallery-*.png",
+                        lambda route: route.fulfill(content_type="image/png", body=image))
+        self.bodies["/articles/demo/first.en.md"] += (
+            f"\n\n![First]({ORIGIN}/gallery-1.png)![Second]({ORIGIN}/gallery-2.png)\n"
+        )
+        self.page.goto(ORIGIN + "/read.html?read=demo/first&lang=en")
+        links = self.page.locator(".media-grid").get_by_role("link")
+        expect(links).to_have_count(2)
+        for i, label in enumerate(("First", "Second"), 1):
+            link = links.get_by_alt_text(label)
+            expect(link).to_be_visible()
+            expect(links.nth(i - 1)).to_have_attribute("href", f"{ORIGIN}/gallery-{i}.png")
+
+    def test_adjacent_action_links_wrap_without_reformatting_prose(self):
+        from playwright.sync_api import expect
+
+        self.bodies["/articles/demo/first.md"] += (
+            "\n\n[Hugging Face](https://demo.test/hf)[ModelScope](https://demo.test/ms)"
+            "\n\n详见[官方文档](https://demo.test/docs)[API](https://demo.test/api)。\n"
+        )
+        self.page.set_viewport_size({"width": 360, "height": 740})
+        self.page.goto(ORIGIN + "/read.html?read=demo/first&lang=zh")
+        group = self.page.locator(".article-link-row")
+        expect(group).to_have_count(1)
+        expect(group.get_by_role("link")).to_have_count(2)
+        expect(group.get_by_role("link", name="Hugging Face")).to_have_attribute("href", "https://demo.test/hf")
+        expect(self.page.locator(".reader-prose p").filter(has_text="详见")).to_have_count(1)
+
     def test_standalone_rendering_without_modal_dialog(self):
         from playwright.sync_api import expect
 

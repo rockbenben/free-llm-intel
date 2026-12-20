@@ -639,6 +639,16 @@ def _hf_widget_drops(lines: Sequence[str], visible: list[int], fenced: set[int],
             if bare_dash is not None:
                 drop[visible[bare_dash]] = "R14"
             drop.update(authors)
+    if page_path.startswith("/blog/"):
+        # HF renders entity navigation for mobile and desktop. Keep the first
+        # occurrence and every actual entity link/comment. Only remove an empty
+        # terminal run whose headings repeat the exact earlier title and count.
+        entity = re.compile(r"## (?:Models|Datasets|Spaces) mentioned in this article [1-9][0-9]*")
+        end = len(text)
+        while end and entity.fullmatch(text[end - 1]):
+            end -= 1
+        if end < len(text) and all(line in text[:end] for line in text[end:]):
+            drop.update((visible[j], "R22") for j in range(end, len(text)))
     return drop
 
 
@@ -664,6 +674,7 @@ def furniture_drops(lines, page_url: str = ""):
     R19 Hugging Face 页头的作者头像、姓名与机构卡片列表（BlogAuthorsByline）。
     R20 mistral.ai 文末阅读进度占位（0%）。
     R21 together.ai 侧栏跑马灯混入「目录」的重复链接项。
+    R22 Hugging Face 响应式导航在正文末尾重复且无内容的实体标题。
     R22 claude.com / modular.com 的断链分享条与隐藏 Webflow 表单状态反馈。
     R23 inference.net 标题后与作者同首字母的纯字母头像占位。
     R24 github.com commit 页面的仓库头部与末尾评论计数 UI 框。
@@ -1149,6 +1160,14 @@ def _find_main(root) -> _Node:
     return best
 
 
+def _image_md(node) -> str:
+    # Some non-JS pictures only populate data-src, e.g. lazy-loaded figures.
+    # Do not guess a filename or pull in other media sources.
+    src = node.attrs.get("src") or node.attrs.get("data-src") or ""
+    alt = node.attrs.get("alt") or ""
+    return f"![{alt}]({src})" if src or alt else ""
+
+
 def _inline(node) -> str:
     parts = []
     for ch in node.children:
@@ -1173,9 +1192,7 @@ def _inline(node) -> str:
             href = ch.attrs.get("href", "")
             parts.append(f"[{inner}]({href})" if inner.strip() else inner)
         elif ch.tag == "img":
-            src = ch.attrs.get("src", "")
-            alt = ch.attrs.get("alt", "")
-            parts.append(f"![{alt}]({src})")
+            parts.append(_image_md(ch))
         elif ch.tag == "br":
             parts.append("\n")
         else:
@@ -1261,7 +1278,68 @@ def _fenced_code(text: str, language: str = "") -> str:
     return f"{fence}{language}\n{text}\n{fence}"
 
 
-def _blocks(node, out: list) -> None:
+def _qwen_chroma_code(pre) -> str | None:
+    """Convert Qwen's explicit code lines, not surrounding language/copy UI."""
+    def cls(n, token):
+        return isinstance(n, _Node) and token in (n.attrs.get("class") or "").split()
+
+    if not cls(pre, "chroma"):
+        return None
+    blocks = [n for n in pre.children if cls(n, "html-code-block")]
+    if len(blocks) != 1:
+        return None
+    inside = list(_iter_nodes(blocks[0]))
+    codes = [n for n in inside if n.tag == "code" and not n.skip]
+    labels = [n for n in inside if cls(n, "code-block-header-text") and not n.skip]
+    if len(codes) != 1 or len(labels) != 1:
+        return None
+    lang = _text_of(labels[0]).strip()
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_+.#-]*", lang):
+        return None
+    lines = []
+    for child in codes[0].children:
+        if cls(child, "line") and child.tag == "span":
+            lines.append(_text_of(child).removesuffix("\n"))
+        elif isinstance(child, _Node) and child.tag == "br":
+            lines.append("")
+        elif not isinstance(child, str) or child.strip():
+            return None
+    text = "\n".join(lines)
+    return _fenced_code(text, lang) if text.strip() else None
+
+
+def _modular_code_parts(node) -> tuple[str, str, str] | None:
+    """Read the separate language label and code content of Modular's Webflow component."""
+    def tokens(ch):
+        return set((ch.attrs.get("class") or "").split())
+
+    if node.tag != "div" or "code-container" not in tokens(node):
+        return None
+    children = [ch for ch in node.children if isinstance(ch, _Node)]
+    labels = [ch for ch in children if ch.tag == "span" and "label" in tokens(ch)]
+    code = [ch for ch in children if ch.tag == "div" and "code" in tokens(ch)]
+    if (len(labels) != 1 or len(code) != 1
+            or any(n not in labels and n not in code and n.tag != "button" for n in children)
+            or any(isinstance(txt, str) and txt.strip() not in {"", "Copy"} for txt in node.children)):
+        return None
+    marker = _text_of(labels[0]).strip()
+    langs = sorted(t.removeprefix("language-") for t in tokens(code[0]) if t.startswith("language-"))
+    if len(langs) != 1:
+        return None
+    # Bash examples are sometimes tagged plaintext, despite the site's Bash label.
+    lang = marker.lower() if langs[0] == "plaintext" else langs[0]
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_+.#-]*", lang):
+        return None
+    text = _text_of(code[0]).strip("\n")
+    return (marker, lang, text) if text.strip() else None
+
+
+def _modular_code_widget(node) -> str | None:
+    parts = _modular_code_parts(node)
+    return _fenced_code(parts[2], parts[1]) if parts else None
+
+
+def _blocks(node, out: list, *, block_render=None) -> None:
     for ch in node.children:
         if isinstance(ch, str):
             stripped = ch.strip()
@@ -1270,12 +1348,24 @@ def _blocks(node, out: list) -> None:
             continue
         if ch.skip or ch.tag in _DROP_TAGS:
             continue
+        if block_render and (block := block_render(ch)) is not None:
+            out.append(block)
+            continue
         if ch.tag in _HEADINGS:
             txt = _inline(ch).strip()
             if txt:
                 out.append(f"{_HEADINGS[ch.tag]} {txt}")
         elif ch.tag == "p":
             txt = _inline(ch).strip()
+            if txt:
+                out.append(txt)
+        elif (ch.tag in ("img", "picture") or
+              (ch.tag == "a" and not _has_struct_block(ch)
+               and any(n.tag == "img" for n in _iter_nodes(ch)))):
+            # As a direct child of a figure these nodes are not visited via a <p>.
+            txt = (_image_md(ch) if ch.tag == "img" else _inline(ch)).strip()
+            if ch.tag == "a" and txt and ch.attrs.get("href"):
+                txt = f"[{txt}]({ch.attrs['href']})"
             if txt:
                 out.append(txt)
         elif ch.tag == "table":
@@ -1309,9 +1399,9 @@ def _blocks(node, out: list) -> None:
             if t:
                 out.append(t)
         elif ch.tag in ("div", "section", "article", "main", "figure", "span"):
-            _blocks(ch, out)
+            _blocks(ch, out, block_render=block_render)
         else:
-            _blocks(ch, out)
+            _blocks(ch, out, block_render=block_render)
 
 
 def _extract_meta(root, tree) -> Tuple[str, str, str]:
@@ -1343,8 +1433,10 @@ def _absolutize(root, base_url: str) -> None:
     for n in _iter_nodes(root):
         if n.tag == "a" and n.attrs.get("href"):
             n.attrs["href"] = urljoin(base_url, n.attrs["href"])
-        elif n.tag == "img" and n.attrs.get("src"):
-            n.attrs["src"] = urljoin(base_url, n.attrs["src"])
+        elif n.tag == "img":
+            for attr in ("src", "data-src"):
+                if n.attrs.get(attr):
+                    n.attrs[attr] = urljoin(base_url, n.attrs[attr])
 
 
 def _skip_hf_html_widgets(root, page_path: str) -> None:
@@ -1568,8 +1660,21 @@ def extract_article_markdown(html: str, base_url: str) -> dict:
         pass
     root = tree.root
     _absolutize(root, base_url)
-    title, byline, date = _extract_meta(root, tree)
     page = urlsplit(base_url)
+    if page.hostname == "openai.com":
+        from ops.openai_article_media import normalize_openai_media
+        normalize_openai_media(root, base_url, iter_nodes=_iter_nodes, text_of=_text_of, node_type=_Node)
+    if page.hostname == "openai.com" and page.path.startswith("/index/"):
+        # Decorative language badges/sprites inside the official headline are
+        # distinct from both the headline text and real figures further down.
+        for heading in _iter_nodes(root):
+            if heading.tag == "h1" and not heading.skip:
+                for child in heading.children:
+                    if (isinstance(child, _Node) and child.tag == "span"
+                            and child.attrs.get("data-language-artwork") == "true"
+                            and child.attrs.get("aria-hidden") == "true"):
+                        child.skip = True
+    title, byline, date = _extract_meta(root, tree)
     title, date = _openai_intelligent_ui(root, page, title, date)
     if page.hostname == "jina.ai" and page.path.startswith("/news/"):
         for node in _iter_nodes(root):
@@ -1592,8 +1697,17 @@ def extract_article_markdown(html: str, base_url: str) -> dict:
 
     main = _find_main(root)
     blocks: list = []
-    _blocks(main, blocks)
+    block_render = None
+    if page.hostname == "qwen.ai" and page.path.rstrip("/") == "/blog":
+        block_render = lambda n: _qwen_chroma_code(n) if n.tag == "pre" else None
+    elif page.hostname in {"www.modular.com", "modular.com"} and page.path.startswith("/blog/"):
+        block_render = _modular_code_widget
+    _blocks(main, blocks, block_render=block_render)
     markdown = "\n\n".join(blocks).strip()
+    if page.hostname == "cohere.com" and page.path.startswith("/blog/"):
+        from ops.cohere_archive_cards import compact_footer
+        if footer := compact_footer(markdown, lang="en"):
+            markdown = footer.body
 
     # 硬失败判定（抓不到不猜）：反爬 > 付费墙 > SPA 壳 > 正文过短
     # 正常安全文章的示例日志也会写 Access Denied，脚本里也可能有同名字符串。

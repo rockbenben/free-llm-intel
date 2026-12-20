@@ -8,9 +8,8 @@ lang: en
 captured: 2026-12-04
 extractor: readability-v1
 status: ok
-body_sha: 556307f2f169
+body_sha: c9b34c66e8c8
 ---
-
 
 # Welcome Qwen 4: Cutting-edge intelligence on-device
 
@@ -397,5 +396,3 @@ jekkej
 about 3 hours ago
 
 Great how about Qwen 4 27b?
-
-## Models mentioned in this article 2

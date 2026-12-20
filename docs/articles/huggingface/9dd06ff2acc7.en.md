@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: f86ad9f8b67f
+body_sha: 0ff2abcfabf6
 ---
 
 # Profiling in PyTorch (Part 3): Attention is all you profile
@@ -512,13 +512,3 @@ about 1 month ago
 
 
 This comment has been hidden
-
-
-
-
-
-
-
-
-
-## Datasets mentioned in this article 1

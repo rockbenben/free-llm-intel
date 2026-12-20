@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: ea0b460bb424
+body_sha: ea9b037348e0
 ---
 
 # Introducing SynthID Text
@@ -192,13 +192,3 @@ macshsgshedd
 Jul 22, 2025
 
 How can i get API access
-
-
-
-
-
-
-
-
-
-## Spaces mentioned in this article 1

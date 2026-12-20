@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 857d8cc6351e
+body_sha: 957b41a8d4a3
 ---
 
 # Faster Training and Inference: Habana Gaudi®-2 vs Nvidia A100 80GB
@@ -147,13 +147,3 @@ hardware
 March 28, 2023
 
 ### Community
-
-
-
-
-
-
-
-
-
-## Models mentioned in this article 5

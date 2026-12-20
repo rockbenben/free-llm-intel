@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 395da2907808
+body_sha: 0255ccf4f723
 ---
 
 # Japanese Stable Diffusion
@@ -174,13 +174,3 @@ text to image
 November 25, 2022
 
 ### Community
-
-
-
-
-
-
-
-
-
-## Models mentioned in this article 6

@@ -78,6 +78,17 @@ class TestOpenAIIntelligentUIExtraction(unittest.TestCase):
 
 
 class TestPageFurnitureStrip(unittest.TestCase):
+    def test_hf_empty_duplicate_entity_headings_only_at_the_end(self):
+        import fulltext
+        heading = "## Models mentioned in this article 2"
+        source = "https://huggingface.co/blog/example"
+        content = heading + "\n\n[Entity](https://huggingface.co/a/b)\n\n### Community\n\nRetained comment."
+        old = content + "\n\n" + heading
+        self.assertEqual(fulltext.strip_page_furniture(old, source).strip(), content)
+        with_following_content = old + "\n\nNot a mobile duplicate alone."
+        self.assertEqual(fulltext.strip_page_furniture(with_following_content, source), with_following_content)
+        self.assertEqual(fulltext.strip_page_furniture(old, "https://example.test/blog/example"), old)
+
     def test_jina_removes_decorative_chip_glyph_but_preserves_prose(self):
         from fulltext import extract_article_markdown
 

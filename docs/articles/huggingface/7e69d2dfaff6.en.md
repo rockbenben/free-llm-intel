@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 6203ed248edf
+body_sha: 5d61f6c150ea
 ---
 
 # Powerful ASR + diarization + speculative decoding with Hugging Face Inference Endpoints
@@ -316,15 +316,3 @@ tetttssts
 Apr 27, 2025
 
 Tffg
-
-
-
-
-
-
-
-
-
-## Models mentioned in this article 3
-
-## Spaces mentioned in this article 1

@@ -8,9 +8,8 @@ lang: en
 captured: 2026-12-19
 extractor: readability-v1
 status: ok
-body_sha: 761b424b52e6
+body_sha: 83d386daa7c5
 ---
-
 
 # Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters
 
@@ -234,7 +233,3 @@ December 17, 2026
 December 15, 2026
 
 ### Community
-
-## Models mentioned in this article 1
-
-## Spaces mentioned in this article 1

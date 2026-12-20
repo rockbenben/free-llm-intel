@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: fc67c46c3395
+body_sha: a31885ed25f5
 ---
 
 # Case Study: Millisecond Latency using Hugging Face Infinity and modern CPUs
@@ -185,13 +185,3 @@ nlp
 October 26, 2021
 
 ### Community
-
-
-
-
-
-
-
-
-
-## Models mentioned in this article 1

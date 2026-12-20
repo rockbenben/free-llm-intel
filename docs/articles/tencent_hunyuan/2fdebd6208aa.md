@@ -9,7 +9,7 @@ captured: 2026-11-21
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: 8b8106e806c4
+body_sha: 05ef593b89b9
 ---
 
 2026-09-22RL Team
@@ -261,7 +261,7 @@ Takeaway
 - **对齐每条响应带来的学习效果。** 对每个候选 training batch 重新调整学习率（以及其他超参数），在相同累计响应数下比较学习曲线，并在共同的验证目标处估计样本成本比率 rN。
 - **测量系统收益。** 在显存限制内，调整 generation batching 或解码并发度，测量端到端吞吐量 q，并选择能够最大化 q/rN 的可行配置。当系统变化影响学习行为时，重新检查 rN。
 
-![algorithm-two-stage-v2.png]()
+![algorithm-two-stage-v2.png](https://hy-model-ap-prod-1258344703.cos.ap-guangzhou.myqcloud.com/llm-blog/default/71e4f885/2026090823593928_f70506f147502883189db553d2849585.png?q-sign-algorithm=sha1&q-ak=AKIDRl074nOsGdJ9zjMsCRWP3ShmgS3VtX4S&q-sign-time=1788883181;2104243181&q-key-time=1788883181;2104243181&q-header-list=&q-url-param-list=&q-signature=b4da7c3dcd246703772f094a810d27305bf791bc)
 
 # 未来工作
 

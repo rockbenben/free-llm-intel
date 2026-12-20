@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 5a9f50bde587
+body_sha: 27bb96fc08f8
 ---
 
 # Open R1: Update #2
@@ -390,15 +390,3 @@ Hi, thanks for the impressive work on Open R1!
 I had a question about the data processing for SFT. From what I understand, the training uses the default dataset. Since this dataset contains multiple responses per question, I'm curious how the final SFT training data was constructed.
 
 Were all the responses used during training, or was there a filtering step to select only the correct or high-quality answers? Any clarification on this would be greatly appreciated.
-
-
-
-
-
-
-
-
-
-## Models mentioned in this article 8
-
-## Datasets mentioned in this article 7

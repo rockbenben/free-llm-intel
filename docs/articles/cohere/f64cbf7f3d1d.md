@@ -9,7 +9,7 @@ captured: 2026-10-10
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: b077cf9cd29e
+body_sha: 7de91bb421e2
 ---
 
 # Embed 与 Rerank 该用共享推理还是专属推理
@@ -209,6 +209,6 @@ Reranking
 
 ## 延伸阅读
 
-- [![Cohere 在渥太华设立新办公室，扩大加拿大布局](https://storage.ghost.io/c/81/47/8147eb50-617d-4929-b563-3922b88421fd/content/images/2026/10/260902_OfficeAnnouncement_Ottawa_Blog.png)](https://cohere.com/blog/cohere-expands-canadian-footprint-with-new-ottawa-office)[公司新闻](https://cohere.com/blog/tag/company-news)[Cohere 在渥太华设立新办公室，扩大加拿大布局Oct 08, 20262 分钟阅读](https://cohere.com/blog/cohere-expands-canadian-footprint-with-new-ottawa-office)
-- [![](https://cdn.sanity.io/images/rjtqmwfu/web3-prod/b416a7d67e66515c45c29ca7b0664a6491ee9d5a-3840x2160.png?auto=format&fit=max&q=80&w=440)](https://cohere.com/blog/building-multilingual-bridges)[研究](https://cohere.com/blog/tag/research)[多语言之桥：数据混合如何解锁语言内推理Oct 06, 20269 分钟阅读](https://cohere.com/blog/building-multilingual-bridges)
-- [![North 2 置于紫色、绿色和黑色背景上](https://cdn.sanity.io/images/rjtqmwfu/web3-prod/8e4c711d1fc7c3be2acdbda3b85c7160e277c891-3840x2160.jpg?auto=format&fit=max&q=80&w=440)](https://cohere.com/blog/introducing-north-2)[产品发布](https://cohere.com/blog/tag/product-launch)[North 2：不妥协的企业级 AIOct 05, 20264 分钟阅读](https://cohere.com/blog/introducing-north-2)
+- [Cohere 在渥太华设立新办公室，扩大加拿大布局](https://cohere.com/blog/cohere-expands-canadian-footprint-with-new-ottawa-office)
+- [多语言之桥：数据混合如何解锁语言内推理](https://cohere.com/blog/building-multilingual-bridges)
+- [North 2：不妥协的企业级 AI](https://cohere.com/blog/introducing-north-2)

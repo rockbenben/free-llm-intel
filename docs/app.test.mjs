@@ -155,7 +155,7 @@ test('mdToHtml: pipe 表格', () => {
   const md = '| Model | Score |\n|---|---|\n| A | 1 |\n| B | 2 |\n';
   const h = FLI.mdToHtml(md);
   assert.match(h, /<thead>/);
-  assert.match(h, /<th>Model<\/th>/);
+  assert.match(h, /<th scope="col">Model<\/th>/);
   assert.match(h, /<td>A<\/td>/);
   assert.equal((h.match(/<tr>/g) || []).length, 3);
 });

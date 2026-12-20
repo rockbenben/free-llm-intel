@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 33282052b85b
+body_sha: 1772a3d68e20
 ---
 
 # DeepMath: A lightweight math reasoning Agent with smolagents
@@ -190,15 +190,3 @@ May 7
 
 
 This comment has been hidden
-
-
-
-
-
-
-
-
-
-## Models mentioned in this article 2
-
-## Datasets mentioned in this article 5

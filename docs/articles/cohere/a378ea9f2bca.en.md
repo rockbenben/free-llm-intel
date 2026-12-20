@@ -8,7 +8,7 @@ lang: en
 captured: 2026-12-17
 extractor: readability-v1
 status: ok
-body_sha: 7a34816f72c1
+body_sha: db4e5c86455e
 ---
 
 Dec 16, 2026
@@ -71,6 +71,6 @@ Discover how [North Automations](https://cohere.com/north/automations) can help 
 
 ## Read this next
 
-- [![North Code and the Cohere logo on a dark background of multi-colored numerials](https://cdn.sanity.io/images/rjtqmwfu/web3-prod/60877ad7947c2976a3c39ea36a1007bc28868d6b-3840x2160.png?auto=format&fit=max&q=80&w=440)](https://cohere.com/blog/introducing-north-code)[Product Launch](https://cohere.com/blog/tag/product-launch)[Introducing North Code: The sovereign AI coding platform, built for enterprise controlDec 17, 20265 min read](https://cohere.com/blog/introducing-north-code)
-- [![Air-gapped AI](https://cdn.sanity.io/images/rjtqmwfu/web3-prod/00e74a8ca6acadb51ba3f5327cf9e92a5766c636-3840x2160.png?auto=format&fit=max&q=80&w=440)](https://cohere.com/blog/air-gapped-ai)[Enterprise AI](https://cohere.com/blog/tag/enterprise-ai)[Air-gapped AI: How it works, security benefits, and limitationsDec 16, 20268 min read](https://cohere.com/blog/air-gapped-ai)
-- [![Cohere Parse 5.1 logo against an abstract gold, purple and black gradient background.](https://cdn.sanity.io/images/rjtqmwfu/web3-prod/cb3c50bae1a6b56b43ead52774e684c876ea1092-3840x2160.png?auto=format&fit=max&q=80&w=440)](https://cohere.com/blog/parse-5-1)[Product Launch](https://cohere.com/blog/tag/product-launch)[Technology](https://cohere.com/blog/tag/technology)[Parse 5.1 — faster, smarter enterprise parsing in 80 languages.Dec 16, 20264 min read](https://cohere.com/blog/parse-5-1)
+- [Introducing North Code: The sovereign AI coding platform, built for enterprise control](https://cohere.com/blog/introducing-north-code)
+- [Air-gapped AI: How it works, security benefits, and limitations](https://cohere.com/blog/air-gapped-ai)
+- [Parse 5.1 — faster, smarter enterprise parsing in 80 languages.](https://cohere.com/blog/parse-5-1)

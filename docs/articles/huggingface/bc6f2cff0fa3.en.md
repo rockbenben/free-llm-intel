@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 872a4af00eb6
+body_sha: e530757af8e7
 ---
 
 # The Technology Behind BLOOM Training
@@ -412,13 +412,3 @@ community
 September 9, 2025
 
 ### Community
-
-
-
-
-
-
-
-
-
-## Models mentioned in this article 2
