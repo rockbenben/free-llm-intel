@@ -4477,19 +4477,6 @@ trainer = TorchTrainer(
 <h3>对等性检查</h3>
 <p>运行于 2026 年 12 月 10 日：tokenizers 0.23.3 对比 1.0.0-rc.6.dev.0（main 分支位于 <code>1fcc90c8</code>），使用截至 2026 年 11 月 26 日下载量最高的 50,000 个 Hub 模型。</p>
 <ul><li><strong>输入：</strong> 4,047,185 篇 FineWeb 文档，每篇由 143 个使用最多的 tokenizer 编码（578,747,455 次编码），以及 120,677 段由每个带聊天模板的 tokenizer 编码的对话（9,150,779 次编码）。只要文档中任何一处有单个 id 不同，即视为一次编码存在差异。</li><li><a href="https://huggingface.co/datasets/tokenizers-community/tokenizers-parity-pool">tokenizer 池</a>：50,000 个模型、它们的下载次数以及 3,611 个不同的 tokenizer 文件。</li><li><a href="https://huggingface.co/datasets/tokenizers-community/tokenizers-parity-corpora">语料库</a>：FineWeb 样本、Unicode 探针以及聊天与 agent 轨迹，每一行都指回其来源。</li><li><a href="https://huggingface.co/datasets/tokenizers-community/tokenizers-parity-results">结果</a>：按 tokenizer 和按语言汇总、每一处不同的输入，以及所比较的具体 wheel。</li><li><a href="https://huggingface.co/spaces/tokenizers-community/tokenizers-parity">测试框架</a>：在 HF Jobs 上运行它的脚本。</li></ul>
-<h2>本文提到的数据集 4</h2>
-<h2>本文提到的 Space 3</h2>
-<p>我们博客的更多文章</p>
-<p>tokenizerstokenizationrust</p>
-<h2>tokenizers v1：编码、解码与扩展，实测</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1674683851722-62441cb7456803e95009a08f.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1608146735109-5fcfb7c407408029ba3577e2.png" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1666977434736-617bc8d1000dbbbf7c225eed.png" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/5e3aec01f55e2b62848a5217/PMKS0NNB4MJQlTSFzh918.jpeg" alt=""></li></ul>
-<p>101</p>
-<p>2026 年 9 月 21 日</p>
-<p>tokenizerstransformersopen-source</p>
-<h2>Transformers v5 中的分词：更简单、更清晰、更模块化</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/658f3fc8c0b1372b2e991992/SZspcJ3Z5S-W5vayJo-vJ.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/608aabf24955d2bfc3cd99c6/-YxmtpzEmf3NKOTktODRP.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1674683851722-62441cb7456803e95009a08f.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/61929226ded356549e20c5da/ONUjP2S5fUWd07BiFXm0i.jpeg" alt=""></li><li>+2</li></ul>
-<p>129</p>
-<p>2025 年 12 月 18 日</p>
 <h3>社区</h3>
 <h2>本文提到的数据集 4</h2>
 <h2>本文提到的 Space 3</h2>]]></content:encoded>
@@ -6140,19 +6127,6 @@ pipe._exclude_from_cpu_offload = [&quot;text_encoder&quot;]; // keep the text en
 <p>这是首个预览版，因此有几点需要留意：</p>
 <ul><li><strong>仅限精选模型。</strong> <code>from_pretrained</code> 只加载 <code>SUPPORTED_MODELS</code> 中列出的仓库，每个仓库都对照 Python Diffusers 检查过。其他检查点即使属于相同的架构，目前也不被接受。</li><li><strong>下载量大。</strong> 首次运行会下载数 GB 的权重。后续访问会直接从浏览器缓存读取。</li><li><strong>GPU 内存。</strong> 浏览器不会报告有多少 GPU 内存，而最大的模型需要高端 GPU。<code>checkAvailability</code> 和 CPU 卸载可以提供帮助。</li><li><strong>每次调用一个输出。</strong> 每次调用接收一个提示词，生成一张图像、一段视频或一首歌曲，而一个管线一次只运行一个调用。</li></ul>
 <p>更多模型和任务正在路上。试试<a href="https://huggingface.co/spaces/webgpu-kernels/diffusers.js">演示</a>，用<a href="https://www.npmjs.com/package/@huggingface/diffusers">这个库</a>做出令人惊叹的东西吧。Diffusers.js 是开源的，我们鼓励你在 <a href="https://github.com/huggingface/diffusers.js/issues">GitHub</a> 上提出功能请求。另外，如果你是模型厂商，希望你的模型能在浏览器中运行（例如作为发布 demo），我们很乐意与你合作，欢迎联系我们！</p>
-<h2>本文提到的模型 10</h2>
-<h2>本文提到的 Space 1</h2>
-<p>博客更多文章</p>
-<p>cross-origin-storagecosannouncement</p>
-<h2>在 Transformers.js 中试验拟议的跨源存储 API</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/qCHAzPfN19g2BtO9jJDNv.jpeg" alt=""></li></ul>
-<p>8</p>
-<p>2026 年 6 月 23 日</p>
-<p>announcementtransformers.jstransformers</p>
-<h2>Transformers.js v4：现已登陆 NPM！</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/61b253b7ac5ecaae3d1efe0c/hwiQ0uvz3t-L5a-NtBIO6.png" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6468b720b2321e47d32683da/aWAEJJ03I9Z5syqDxHObT.jpeg" alt=""></li></ul>
-<p>98</p>
-<p>2026 年 2 月 9 日</p>
 <h3>社区</h3>
 <h2>本文提到的模型 10</h2>
 <h2>本文提到的 Space 1</h2>]]></content:encoded>

@@ -9,7 +9,7 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 5ab42859483b
+body_sha: 50ee19b576b1
 ---
 
 # 度量语音识别中的基准优化
@@ -134,43 +134,20 @@ Parakeet 是唯一一个在真实音频上复现基准、在同说话人克隆�
 
 ## 文中提到的论文 1
 
-我们博客的更多文章
 
-audio
 
-speech
 
-leaderboard
 
-## The Open ASR Leaderboard Adds Its First Global South Language
 
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6384db7fb2906edaf835a91d/MOTXxaOmjlTZ8wONYifnD.jpeg)
-- ![](https://huggingface.co/avatars/82ecee27d4b68fd5df3d3b3506600e7a.svg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/67bc3e2f4b9d3615a6e2c982/8x33LQ0fwbnUtIn9CAwv2.png)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6673251287330d7378e6b5e3/VVvuAsOUMiAPNgsdoRZjM.png)
-- +6
 
-60
 
-2026 年 8 月 28 日
 
-audio
 
-speech
 
-benchmark
 
-## Introducing Real World VoiceEQ: Measuring the human quality of voice AI
 
-- ![](https://huggingface.co/avatars/e5663d6740afc5aa42d6cfb6360ef084.svg)
-- ![](https://huggingface.co/avatars/a7a92c5f9e01577dd7bcebe5a345f2f7.svg)
-- ![](https://huggingface.co/avatars/5ddb29b461d38a9edc9a985fd15ce534.svg)
-- ![](https://huggingface.co/avatars/62e4f62d21f3ad9b314819f9c45161d3.svg)
-- +9
 
-34
 
-2026 年 7 月 15 日
 
 ### 社区
 

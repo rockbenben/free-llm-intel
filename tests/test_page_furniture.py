@@ -152,6 +152,25 @@ class TestPageFurnitureStrip(unittest.TestCase):
                 fenced = f"```md\n{body}\n```"
                 self.assertEqual(ft.strip_page_furniture(fenced, url), fenced)
 
+    def test_hf_localized_footer_keeps_discussion_and_real_links(self):
+        url = "https://huggingface.co/blog/example"
+        cards = ("我们博客的其他文章\n指南\n## 第一篇\n"
+                 "- ![](https://huggingface.co/avatars/one.svg)\n4\n2025 年 3 月 1 日\n"
+                 "NLP\n## 第二篇\n"
+                 "- ![](https://huggingface.co/avatars/two.svg)\n5\n2025年3月2日")
+        login = ("· [注册](https://huggingface.co/join?next=%2Fblog%2Fexample)"
+                 "或[登录](https://huggingface.co/login?next=%2Fblog%2Fexample)即可评论")
+        avatar = "- [![](https://huggingface.co/avatars/three.svg)](https://huggingface.co/test)"
+        intro = "正文有[原始引用](https://example.com/paper)。"
+        comment = "### 社区\n真实讨论：[资料](https://example.com/discussion)"
+        self.assertEqual(ft.strip_page_furniture(
+            f"{intro}\n{cards}\n{comment}\n{login}\n{avatar}", url),
+            f"{intro}\n{comment}")
+        decoy = f"{intro}\n{cards}\n不能作为卡片删除的正文\n{comment}"
+        self.assertEqual(ft.strip_page_furniture(decoy, url), decoy)
+        wrong_page = f"{login.replace('%2Fexample', '%2Fother')}\n{avatar}"
+        self.assertEqual(ft.strip_page_furniture(wrong_page, url), wrong_page)
+
     def test_count_requires_a_control_and_preserves_table_and_code(self):
         tail = "2026\n| --- | --- |\n```\n收藏\n42\n```"
         for label in ("点赞", "收藏", "关注"):

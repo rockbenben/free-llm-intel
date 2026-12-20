@@ -8,10 +8,9 @@ lang: zh
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: d6a6e3c55514
+body_sha: 5dab4da1e145
 translator: agent
 ---
-
 
 # 面向文档图像的多模态 TextImage 增强登场
 
@@ -253,37 +252,20 @@ visualize(transformed['image'])
 
 ## 本文提到的 Datasets 2
 
-我们博客的更多文章
 
-community
 
-evaluation
 
-synthetic-data
 
-## LAVE：用 LLM 在 Docmatix 上做零样本 VQA 评估——还需要微调吗？
 
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/640e21ef3c82bd463ee5a76d/nVR1DFPAsiLw6Boys28Rb.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/65d66b494bbd0d92b641cdbb/6-7dm7B-JxcoS1QlCPdMN.jpeg)
 
-17
 
-2024 年 7 月 25 日
 
-community
 
-datasets
 
-synthetic-data
 
-## Docmatix——一个用于文档视觉问答的大型数据集
 
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/65d66b494bbd0d92b641cdbb/6-7dm7B-JxcoS1QlCPdMN.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1635201569275-noauth.jpeg)
 
-80
 
-2024 年 7 月 18 日
 
 ### 社区
 
@@ -295,21 +277,8 @@ synthetic-data
 
 点击或粘贴到这里上传图片
 
-· [注册](https://huggingface.co/join?next=%2Fblog%2Fdoc_aug_hf_alb)或[登录](https://huggingface.co/login?next=%2Fblog%2Fdoc_aug_hf_alb)即可评论
 
 
 
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/63e3f98a9db5da2dc1efab76/7DEh2SkVDHt5VMGmdLLsP.jpeg)](https://huggingface.co/alkibijad)
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/63ee535a190ddd6214f30dc2/f4pNRFs9XVLToponWndWJ.jpeg)](https://huggingface.co/de-Rodrigo)
-- [![](https://huggingface.co/avatars/af4083af77a109281b129215012e5429.svg)](https://huggingface.co/babaswananda)
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/OqiF10RKo-bytyIkmX8HJ.png)](https://huggingface.co/privategeek24)
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/638eb5f949de7ae552dd6211/mJkQJGpn9tXV37N2VLFCh.jpeg)](https://huggingface.co/derek-thomas)
-- [![](https://huggingface.co/avatars/3c8e246a1ee0a8bbad66c4ffb46cfc7e.svg)](https://huggingface.co/drdn)
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/Y5Lr9MsfuTrUNOig29z62.jpeg)](https://huggingface.co/BeefOven)
-- [![](https://huggingface.co/avatars/fe3107c60414d2241fa21a451c78f71f.svg)](https://huggingface.co/nightwatch)
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/BNZWfvArvA_5BEi8Ta_c2.png)](https://huggingface.co/psyche414)
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/1670594087059-630412d57373aacccd88af95.jpeg)](https://huggingface.co/alfredplpl)
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/660c2d134ba2fcc848b03e21/oIxOALwKoNaNw3nh0bmrS.png)](https://huggingface.co/qubvel-hf)
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/64789feb79f2d49511ed7db4/IzaIwiVgnkTZHrcLDQk0C.jpeg)](https://huggingface.co/Molbap)
 
 ## 本文提到的 Datasets 2

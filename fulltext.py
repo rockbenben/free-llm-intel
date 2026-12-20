@@ -240,7 +240,7 @@ _SAME_OR_HIGHER_THAN_H2_RE = re.compile(r"^#{1,2}\s")
 _HF_COMMENT_LOGIN_RE = re.compile(
     r"·?\s*\[(?:Sign up|注册)\]\(https://huggingface\.co/join\?next=([^)]*)\)"
     r"\s*(?:or|或)\s*\[(?:log in|登录)\]\(https://huggingface\.co/login\?next=([^)]*)\)"
-    r"\s*(?:to comment|(?:以|来)?发表评论)[。.]?", re.I)
+    r"\s*(?:to comment|(?:以|来|后(?:可)?|即可)?\s*(?:发表)?评论)[。.]?", re.I)
 _HF_UPLOAD_IMAGE_RE = re.compile(
     r"(?:Tap or paste here to upload images|Click or paste here to upload images|"
     r"(?:点击|点按)或(?:在此)?粘贴(?:此处)?(?:以)?(?:即可)?上传(?:图片|图像))[。.]?", re.I)
@@ -535,15 +535,23 @@ def _hf_author_drops(text: Sequence[str], visible: Sequence[int], drop: dict[int
     return out
 
 
-_HF_RELATED_LABEL = "More Articles from our Blog"
-_HF_RELATED_TAG = re.compile(r"[a-z0-9]+(?:[-_.][a-z0-9]+)*")
+_HF_RELATED_LABELS = {
+    "More Articles from our Blog", "博客里的更多文章", "来自我们博客的更多文章",
+    "我们博客的更多文章", "博客更多文章", "博客中的更多文章", "更多博客文章",
+    "本博客的更多文章", "博客上的更多文章", "我们博客中的更多文章",
+    "来自我们博客的其他文章", "我们博客的其他文章", "更多来自我们博客的文章",
+}
+_HF_COMMUNITY_LABELS = {"### Community", "### 社区"}
+_HF_RELATED_TAG = re.compile(r"[a-z0-9]+(?:[-_.][a-z0-9]+)*|研究|指南|音频", re.I)
 _HF_RELATED_DATE = re.compile(
     r"(?:January|February|March|April|May|June|July|August|September|October|November|December)"
-    r" (?:[1-9]|[12][0-9]|3[01]), 20[0-9]{2}")
+    r" (?:[1-9]|[12][0-9]|3[01]), 20[0-9]{2}"
+    r"|20[0-9]{2}\s*年\s*(?:[1-9]|1[0-2])\s*月\s*(?:[1-9]|[12][0-9]|3[01])\s*日")
 _HF_RELATED_AVATAR = re.compile(
     r"- !\[\]\(https://(?:cdn-avatars\.huggingface\.co/|huggingface\.co/avatars/)[^)\s]+\)")
 _HF_RELATED_ENTITY = re.compile(
-    r"## (?:Models|Datasets|Spaces|Papers|Collections) mentioned in this article [1-9][0-9]*")
+    r"## (?:(?:Models|Datasets|Spaces|Papers|Collections) mentioned in this article"
+    r"|本文(?:提到|提及)的\s*(?:模型|数据集|Spaces?|论文|合集))\s+[1-9][0-9]*")
 
 
 def _hf_related_card_drops(text: Sequence[str], visible: list[int]) -> dict[int, str]:
@@ -553,11 +561,12 @@ def _hf_related_card_drops(text: Sequence[str], visible: list[int]) -> dict[int,
     overflow count, reaction count, and date. If any tail content cannot
     be classified, leave the whole block unchanged.
     """
-    if text.count(_HF_RELATED_LABEL) != 1:
+    labels = [j for j, line in enumerate(text) if line in _HF_RELATED_LABELS]
+    if len(labels) != 1:
         return {}
-    start = text.index(_HF_RELATED_LABEL)
+    start = labels[0]
     end = next((i for i in range(start + 1, len(text))
-                if text[i] == "### Community"), len(text))
+                if text[i] in _HF_COMMUNITY_LABELS), len(text))
     i, cards = start + 1, 0
     while i < end:
         tag = i
@@ -624,10 +633,7 @@ def _hf_widget_drops(lines: Sequence[str], visible: list[int], fenced: set[int],
             explicit_controls.add(j)
 
     # 兼容登录行已在旧轮被清掉、但因英文 "." 分行残留下来的上传控件提示及孤立 "." / "-"
-    comm_pos = next((j for j, ln in enumerate(text) if ln in ("### Community", "### 社区")), None)
-    _hf_tail_boundary = re.compile(
-        r"^(?:## (?:Models|Datasets|Spaces|Papers|Collections) mentioned in this article|"
-        r"## 本文提到的|More Articles from our Blog|来自我们博客的更多文章)")
+    comm_pos = next((j for j, ln in enumerate(text) if ln in _HF_COMMUNITY_LABELS), None)
     for j in range(len(text)):
         if visible[j] in drop:
             continue
@@ -651,7 +657,8 @@ def _hf_widget_drops(lines: Sequence[str], visible: list[int], fenced: set[int],
                 nxt_j += 1
             if nxt_j < len(text) and text[nxt_j] == "-":
                 nxt_j += 1
-            if nxt_j == len(text) or _hf_tail_boundary.match(text[nxt_j]):
+            if (nxt_j == len(text) or text[nxt_j] in _HF_RELATED_LABELS
+                    or _HF_RELATED_ENTITY.fullmatch(text[nxt_j])):
                 for k in range(j, nxt_j):
                     drop[visible[k]] = "R17"
 

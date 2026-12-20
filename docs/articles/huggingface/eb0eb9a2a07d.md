@@ -8,10 +8,9 @@ lang: zh
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 75f4cc81059c
+body_sha: 7db591b96920
 translator: agent
 ---
-
 
 # 探索 Diffusers 中的量化后端
 
@@ -479,40 +478,20 @@ pipe = FluxPipeline.from_pretrained(
 
 ## 文中提到的 Collections 1
 
-我们博客的更多文章
 
-guide
 
-diffusers
 
-quantization
 
-## (LoRA) Fine-Tuning FLUX.1-dev on Consumer Hardware
 
-- ![](https://huggingface.co/avatars/e5b8331c9a96cd96b679f38afd30422e.svg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/63ce875d199b36f7552d4f07/bpUrvhXDagzRqZ3vxTcSF.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1649681653581-5f7fbd813e94f16a85448745.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6141a88b3a0ec78603c9e784/DJsxSmWV39M33JFheLobC.jpeg)
-- +1
 
-107
 
-2025 年 6 月 19 日
 
-guide
 
-diffusers
 
-quantization
 
-## Bringing Nunchaku 4-bit Diffusion Inference to Diffusers
 
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/655647bf2f76548766fce60f/mZhWuhJb-bzlzp-C3VoO_.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1649681653581-5f7fbd813e94f16a85448745.jpeg)
 
-69
 
-2026 年 7 月 23 日
 
 ### 社区
 
