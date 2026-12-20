@@ -5063,3 +5063,44 @@ class TestTranslationQc(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestVerifiedFigureBackfill(unittest.TestCase):
+    def test_keeps_existing_and_ambiguous_slots_and_replays_only_a_verified_image(self):
+        from ops.corpus_audit import restore_official_figures
+        quoted = "\n".join(("Examples:", "~~~md", "Figure 1: example", "~~~", ""))
+        archive = quoted + "\n".join((
+            "", "Text before.", "", "*图 1：原文图注。*", "",
+            "![Existing](https://img.example/existing.png)", "", "图 2：不替换现有图。", "",
+            "图 3：重复编号 A。", "", "图 3：重复编号 B。", "",
+            "图 4：未验证的本地路径。", "",
+        ))
+        images = {1: "https://img.example/verified.png", 2: "https://img.example/other.png",
+                  3: "https://img.example/ambiguous.png", 4: "/guessed.png"}
+        changed, applied = restore_official_figures(archive, images)
+        self.assertEqual(applied, (1,))
+        self.assertEqual(changed, archive.replace(
+            "*图 1：原文图注。*", "![原文图注。](https://img.example/verified.png)\n\n*图 1：原文图注。*"))
+        self.assertEqual(restore_official_figures(changed, images), (changed, ()))
+
+
+class TestReferenceLabelBackfill(unittest.TestCase):
+    def test_no_href_is_label_and_real_fragments_keep_links(self):
+        tree = ft._TreeBuilder()
+        tree.feed('<p><a id="1">[1]</a>: <a href="#1">Original</a>; <a href=" ">Plain label</a></p>')
+        root = ft._find_main(tree.root)
+        ft._absolutize(root, 'https://example.test/article')
+        self.assertEqual(ft._inline(root), '[1]: [Original](https://example.test/article#1); Plain label')
+
+    def test_only_repairs_verified_unique_bibliography_rows(self):
+        from ops.corpus_audit import repair_empty_reference_labels
+        prose = ('[[1]](): narrative sample\n\n## 参考文献\n\n'
+                 '- [[1]]() : [Paper](https://example.test/paper)\n'
+                 '- [[2]]() : no matching anchor\n'
+                 '- [[3]]() : first\n- [[3]]() : duplicate\n\n'
+                 '~~~md\n[[4]](): snippet\n~~~\n\n'
+                 '## Elsewhere\n\n[[5]](): not in references\n')
+        changed, found = repair_empty_reference_labels(prose, {1, 3, 4, 5})
+        self.assertEqual(found, (1,))
+        self.assertEqual(changed, prose.replace('- [[1]]() :', '- [1] :'))
+        self.assertEqual(repair_empty_reference_labels(changed, {1, 3, 4, 5}), (changed, ()))

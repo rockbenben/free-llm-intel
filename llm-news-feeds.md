@@ -4,7 +4,7 @@
 
 ## 厂商博客 / 更新动态订阅源
 
-> 由 `crawler_llm_intel.py` 自动整理，最近更新：**2026-12-20 11:21:32**。
+> 由 `crawler_llm_intel.py` 自动整理，最近更新：**2026-12-20 17:17:00**。
 >
 > 各厂商的官方博客、工程文章、更新日志**单独维护在此**，不混入 README 的免费额度情报；
 > 每个厂商下方列出从官方 RSS / 博客页**实际抓取的最新文章**（标题自动汉化、附发布日期与原文链接）。
@@ -32,7 +32,7 @@
   3. [Morgan Stanley 与 Claude 合作调查财务差异并协助基金管理](https://claude.com/resources/articles/morgan-stanley-works-with-claude)（2026-12-18）
   4. [扩大我们在 AI 研究方面的保障措施](https://www.anthropic.com/news/expanding-safeguards-ai-research)（2026-12-18）
   5. [为符合条件的客户提供零数据保留和 Enterprise Frontier Safeguards](https://claude.com/resources/articles/offer-zero-data-retention-with-enterprise-frontier-safeguards)（2026-12-17）
-  - 📄 完整文章归档（共 217 篇）：[anthropic.md](llm-news/anthropic.md)
+  - 📄 完整文章归档（共 215 篇）：[anthropic.md](llm-news/anthropic.md)
 
 ### OpenAI (openai)
 - 页面：[官方博客](https://openai.com/news/)

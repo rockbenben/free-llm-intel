@@ -7,6 +7,7 @@ import argparse
 import json
 import re
 import subprocess
+from urllib.parse import urlsplit
 
 import fulltext
 
@@ -95,6 +96,90 @@ def restore_official_pre_fences(body: str, html: str) -> tuple[str, int]:
             body = wrapped.replace(needle, "\n" + new + "\n", 1)[1:-1]
             fixed += 1
     return body, fixed
+
+
+FIGURE_CAPTION = re.compile(r"^ {0,3}\*?(?:Figure|图)\s*([1-9]\d*)\s*[.：:]\s*(\S.*?)\s*\*?$", re.I)
+
+
+def restore_official_figures(body: str, verified: dict[int, str]) -> tuple[str, tuple[int, ...]]:
+    """Place already-verified official assets at unique, empty figure slots.
+
+    The mapping must come from the author's own paired image and caption. A
+    number alone is not evidence for an image URL. This helper never fetches
+    or guesses assets, moves existing illustrations, or edits captions.
+    """
+    lines = body.split("\n")
+    fenced = {i for block in fulltext._fence_ranges(lines) for i in block}
+    locations: dict[int, list[tuple[int, str]]] = {}
+    for i, line in enumerate(lines):
+        if i not in fenced and (match := FIGURE_CAPTION.fullmatch(line)):
+            locations.setdefault(int(match[1]), []).append((i, match[2]))
+    inserts = {}
+    used = Counter(verified.values())
+    for number, url in verified.items():
+        slots = locations.get(number, [])
+        if len(slots) != 1 or url in body or used[url] != 1 or re.search(r"[\s<>()]", url):
+            continue
+        try:
+            asset = urlsplit(url)
+        except ValueError:
+            continue
+        if asset.scheme != "https" or not asset.hostname or asset.username or asset.password or asset.fragment:
+            continue
+        i, caption = slots[0]
+        prev = i - 1
+        while prev >= 0 and not lines[prev].strip():
+            prev -= 1
+        # The previous block already contains an illustration or embedded media.
+        if prev >= 0 and prev not in fenced:
+            block = prev
+            while block > 0 and lines[block - 1].strip() and block - 1 not in fenced:
+                block -= 1
+            if re.search(r"!\[|<(?:img|picture|figure|video)\b", "\n".join(lines[block:prev + 1]), re.I):
+                continue
+        label = re.sub(r"[\[\]\\*]", "", caption).strip()[:120]
+        inserts[i] = (number, f"![{label}]({url})")
+    out = []
+    for i, line in enumerate(lines):
+        if i in inserts:
+            if out and out[-1]:
+                out.append("")
+            out.extend((inserts[i][1], ""))
+        out.append(line)
+    return "\n".join(out), tuple(v[0] for _, v in sorted(inserts.items()))
+
+
+_REFERENCE_HEADING = re.compile(r"^( {0,3})(#{1,6})\s+(.*?)\s*#*\s*$")
+_EMPTY_REFERENCE_LABEL = re.compile(r"^(\s*(?:[-+*]\s+)?)\[\[([1-9]\d*)\]\]\(\)(?=\s*[:：])")
+
+
+def repair_empty_reference_labels(body: str, source_anchor_ids: set[int]) -> tuple[str, tuple[int, ...]]:
+    """Remove phantom links only in a bibliography, after checking the author's numbered anchors."""
+    lines = body.split("\n")
+    code = {i for slot in fulltext._fence_ranges(lines) for i in slot}
+    active = 0
+    hits = {}
+    for i, line in enumerate(lines):
+        if i in code:
+            continue
+        if heading := _REFERENCE_HEADING.match(line):
+            depth = len(heading[2])
+            if active and depth <= active:
+                active = 0
+            if heading[3].strip().casefold() in {"references", "参考文献", "參考文獻"}:
+                active = depth
+        if active and (match := _EMPTY_REFERENCE_LABEL.match(line)):
+            number = int(match[2])
+            if number in source_anchor_ids:
+                hits.setdefault(number, []).append((i, match))
+    edited = []
+    for number, found in hits.items():
+        if len(found) != 1:
+            continue
+        i, match = found[0]
+        lines[i] = f"{match[1]}[{number}]" + lines[i][match.end():]
+        edited.append(number)
+    return "\n".join(lines), tuple(edited)
 
 
 def _git(root: Path, *args: str) -> bytes:

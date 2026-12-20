@@ -3104,9 +3104,20 @@ RETIRED_NEWS_URL_PREFIXES: tuple[str, ...] = (
 )
 
 
+# Claude 的旧博客入口会跳到资源目录；语言切换和栏目页不是文章。
+# 完整匹配路径，保留同一语言下带文章 slug 的真实详情页。
+_CLAUDE_ARTICLE_INDEX_URL = re.compile(
+    r"https?://claude\.com/(?:[a-z]{2}(?:-[a-z]{2})?/)?"
+    r"(?:blog|resources/articles|blog-category/[a-z0-9-]+)/?(?:[?#].*)?",
+    re.IGNORECASE,
+)
+
+
 def _is_retired_news_url(url: str) -> bool:
-    """URL 是否属于已废弃的新闻源（新抓取与历史归档都要挡）。"""
-    return any((url or "").startswith(p) for p in RETIRED_NEWS_URL_PREFIXES)
+    """URL 是否属于已废弃的新闻源或已确认的非文章入口。"""
+    value = url or ""
+    return (bool(_CLAUDE_ARTICLE_INDEX_URL.fullmatch(value))
+            or any(value.startswith(p) for p in RETIRED_NEWS_URL_PREFIXES))
 
 
 _SENSENOVA_NEWS_HISTORY = {
@@ -4561,7 +4572,7 @@ def _drops_news_article(vendor_id: str, url: str, *, title: str = "",
     """按来源、条目身份和厂商收录范围排除文章。
 
     排除情况：
-      * 已退役新闻源的历史残留（见 `RETIRED_NEWS_URL_PREFIXES`）；
+      * 已退役新闻源的历史残留，或被误认成文章的目录入口；
       * 商汤集团新闻中心里超出日日新订阅范围的稿件；
       * `NEWS_CANONICAL_ONLY_VENDORS` 里由 changelog 式抽取给分节**现编**的
         `#d-<日期>-<n>` 锚点 —— 页面上不存在这个 id，点开只落到列表页顶部。

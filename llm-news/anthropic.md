@@ -8,7 +8,7 @@
 - 页面：[官方博客](https://claude.com/resources/articles)
 - 页面：[新闻 / 更新](https://www.anthropic.com/news)
 
-## 全部文章（共 217 篇，按日期倒序；无日期条目列于最后）
+## 全部文章（共 215 篇，按日期倒序；无日期条目列于最后）
 
 1. [防御者现在可以着手开展的七个安全项目](https://claude.com/resources/articles/seven-security-projects-defenders-start-now)（2026-12-18） <!--orig:Seven security projects for defenders to start now-->
 2. [Salesforce 的 Meir Amiel 谈为什么保障措施应纳入架构](https://claude.com/resources/articles/salesforce-meir-amiel-on-why-safeguards-belong-in-architecture)（2026-12-18） <!--orig:Salesforce’s Meir Amiel on why safeguards belong in architecture-->
@@ -225,5 +225,3 @@
 213. [构建高效的 agent](https://www.anthropic.com/engineering/building-effective-agents)（2024-12-19） <!--orig:Building Effective AI Agents \ Anthropic-->
 214. [发布我们更新后的负责任扩展政策](https://www.anthropic.com/news/announcing-our-updated-responsible-scaling-policy)（2024-10-15） <!--orig:Announcing our updated Responsible Scaling Policy \ Anthropic-->
 215. [推出 Contextual Retrieval（上下文检索）](https://www.anthropic.com/engineering/contextual-retrieval)（2024-09-19） <!--orig:Contextual Retrieval in AI Systems \ Anthropic-->
-216. [产品发布公告](https://claude.com/blog-category/announcements) <!--orig:Product announcements Category-->
-217. [西班牙语（西班牙）](https://claude.com/es/blog) <!--orig:Español (España)-->

@@ -1193,7 +1193,8 @@ def _inline(node, *, inline_render=None) -> str:
             parts.append(f"`{inner}`" if inner.strip() else inner)
         elif ch.tag == "a":
             href = ch.attrs.get("href", "")
-            parts.append(f"[{inner}]({href})" if inner.strip() else inner)
+            # Named anchors can be labels, not hyperlinks; an empty target is not clickable.
+            parts.append(f"[{inner}]({href})" if href.strip() and inner.strip() else inner)
         elif ch.tag == "img":
             parts.append(_image_md(ch))
         elif ch.tag == "br":
@@ -1576,8 +1577,8 @@ def _iter_nodes(node):
 def _absolutize(root, base_url: str) -> None:
     """把 a[href]/img[src] 按 base_url 绝对化（图片保留远程 URL，不下载）。"""
     for n in _iter_nodes(root):
-        if n.tag == "a" and n.attrs.get("href"):
-            n.attrs["href"] = urljoin(base_url, n.attrs["href"])
+        if n.tag == "a" and (href := n.attrs.get("href", "").strip()):
+            n.attrs["href"] = urljoin(base_url, href)
         elif n.tag == "img":
             for attr in ("src", "data-src"):
                 if n.attrs.get(attr):

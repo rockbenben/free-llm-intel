@@ -37,6 +37,55 @@ class TestRetiredNewsSource(unittest.TestCase):
         self.assertFalse(r("https://poolside.ai/blog#d-2026-07-21-19"), "poolside 真帖子卡片")
         self.assertFalse(r("https://openai.com/index/introducing-gpt-5-5"), "openai 真文章")
 
+    def test_claude_index_urls_do_not_match_article_details(self):
+        retired = crawler_llm_intel._is_retired_news_url
+        for path in (
+            "/es/blog", "/fr/blog/", "/de/resources/articles",
+            "/pt-BR/resources/articles?categories=product-updates",
+            "/blog-category/announcements#featured",
+        ):
+            with self.subTest(path=path):
+                self.assertTrue(retired("https://claude.com" + path))
+        for url in (
+            "https://claude.com/es/blog/launch-post",
+            "https://claude.com/resources/articles/agent-observability-on-the-claude-platform",
+            "https://claude.com/es/resources/articles/launch-post",
+            "https://claude.com/es/blogger",
+            "https://claude.com.example/es/blog",
+            "https://example.com/es/blog",
+        ):
+            with self.subTest(url=url):
+                self.assertFalse(retired(url))
+
+    def test_claude_indexes_are_not_collected_or_retained_in_news(self):
+        listing = "https://claude.com/es/blog"
+        category = "https://claude.com/blog-category/announcements"
+        detail = "https://claude.com/es/blog/sample-article"
+        rows = [(listing, "Español (España)"), (category, "Product announcements Category"),
+                (detail, "Official sample article")]
+        xml = "<rss version=\"2.0\"><channel>" + "".join(
+            f"<item><title>{title}</title><link>{url}</link></item>" for url, title in rows
+        ) + "</channel></rss>"
+        page = crawler_llm_intel.PageResult(
+            url="https://claude.com/blog/rss.xml", stype="feed", ok=True, raw=xml)
+        intel = crawler_llm_intel.VendorIntel(
+            vendor_id="anthropic", brand="Claude", homepage="https://claude.com",
+            products=[], news_pages=[page])
+        crawler_llm_intel.collect_news_articles(intel, session=None)
+        self.assertEqual([a.url for a in intel.all_news_articles], [detail])
+        with tempfile.TemporaryDirectory() as td:
+            archive = Path(td) / "anthropic.md"
+            archive.write_text(
+                "# Anthropic 文章归档\n\n## 全部文章（共 2 篇）\n\n"
+                f"1. [西班牙语（西班牙）]({listing})\n"
+                f"2. [产品发布公告]({category})\n",
+                encoding="utf-8")
+            self.assertEqual([a.url for a in crawler_llm_intel.parse_archived_articles(archive)],
+                             [listing, category])
+            with mock.patch.object(crawler_llm_intel, "translate_to_zh", lambda t: t):
+                crawler_llm_intel.write_news_archives(Path(td), [intel], clean_removed=False)
+            self.assertEqual([a.url for a in crawler_llm_intel.parse_archived_articles(archive)], [detail])
+
     def test_bailian_changelog_retired_without_hitting_sibling_docs(self):
         """阿里云百炼「新发布模型」变更日志（2026-09-30 换成千问官方动态接口）。
 
