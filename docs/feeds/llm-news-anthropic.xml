@@ -15,100 +15,99 @@
       <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Seven security projects for defenders to start now</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/a2f9643b686c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/a2f9643b686c&amp;lang=en">English</a></p>
-<p>原文标题：现在就启动的七个防御者安全项目</p>
-<p>在我们系列文章 <em>让防御者在 AI 转型中占据优势，</em>的<a href="https://claude.com/resources/articles/giving-defenders-the-advantage-in-the-ai-transition">第一篇文章</a>中，我们介绍了防御者可以立即采取的六个步骤，以发现并弥补安全漏洞。其中大多数都在安全团队几天或几周内能够完成的范围内。现在，我们来分享一些需要更多投入的工作。</p>
-<p>这些项目需要时间和预算，其中很多还需要安全团队以外的团队支持。这些想法都不新鲜，但变化在于，发生问题时防御者可用的时间变少了。在我们 9 月发布的<a href="https://www.anthropic.com/threat-intelligence-report-september-2026">威胁情报报告</a>中，我们描述了一起入侵事件：攻击者从窃取一个开发者 token 到完全控制云环境中的管理员权限，仅用了约三个小时。</p>
-<p>我们知道，大多数安全团队已经忙于修复漏洞，而一份包含多个季度项目的清单可能会让人望而生畏。根据我们的经验，AI 现在可以承担其中许多过去会让这类项目停滞的工作，我们会在下文各部分指出具体之处。每个项目都有一个你现在就能采取的第一步，而且落实后都能让日常工作变得更轻松。</p>
-<h2>1. 构建 agent 可用的可观测性体系</h2>
-<p><em>第一步：选出在事件发生后的第一个小时内，你需要回答的 10 个问题，并计算现在回答每个问题要花多长时间。</em></p>
-<p>这个身份在过去 30 天内接触过什么？哪些主机与这个地址通信过？这项服务由谁负责？如果我们将其关闭，会造成什么影响？</p>
-<p>在<a href="https://claude.com/resources/articles/giving-defenders-the-advantage-in-the-ai-transition">上一篇文章</a>中，我们建议集中收集日志、保留超过 90 天，并向 agent 提供只读访问权限。更长期的项目是让这些数据完整且易于访问。</p>
-<p>Mandiant 报告称，攻击者会<a href="https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026">刻意针对</a> VPN 和路由器等边缘及核心网络设备，而这类设备通常缺少端点检测与响应（EDR）遥测数据。将这些设备的日志，以及 hypervisor、SaaS 应用、构建系统和你自己的 AI agent 的日志，都接入同一条数据管道。</p>
-<p>然后，让数据易于理解和分析。在可能的情况下，将事件规范化为 <a href="https://ocsf.io/">OCSF</a>等通用 schema，同步时钟并使用 UTC 记录事件，同时为用户、主机和工作负载使用一致的标识符。记录每个字段的含义。和新分析师一样，agent 也可能从未记录说明的字段中得出错误结论。</p>
-<p>日志能说明发生了什么，却无法说明事情是否重要。向 agent 开放分析师脑海中掌握的上下文数据的只读访问权限：源代码、资产清单、服务负责人、网络拓扑、变更记录和过往事件报告。攻击者若获得这些数据的访问权限，会从中受益，因此要为每个 agent 配备独立身份，将其权限限制在所需数据源范围内，并将它从日志中读取的内容视为不可信输入。在 Anthropic，人类分析师可以用自然语言查询<a href="https://claude.com/resources/articles/how-anthropic-uses-claude-cybersecurity">所有安全关键日志</a>，并且可以审计每项调查，精确了解 Claude 检查了哪些内容。</p>
-<p>请记住，日志本身也可能遭到入侵或篡改。对可观测性基础设施的保护，至少要达到对最关键系统的保护级别，并为基础设施遭到入侵或不再可信时的情况制定备份方案。</p>
-<h2>2. 构建持续更新的资产全景图</h2>
-<p><em>第一步：从上周的警报中选出 10 台主机、服务或云账户，在资产清单中逐一查找。统计其中有多少条目，具备当前负责人、说明资产功能的描述，以及显示其连接对象的信息。</em></p>
-<p>许多资产清单并不完整、已经过时，或 agent 无法轻易访问。这会在攻击期间浪费时间，因为响应人员必须先弄清楚受入侵的系统是什么、能够访问哪些资源，才能采取行动。提前掌握这些答案的响应人员可以快得多地采取行动。</p>
-<p>要提前准备好这些答案，就要为资产构建一份完整、最新的全景图。纳入攻击者可能针对、用于入侵，或用于在组织内部横向移动的任何对象。除服务器和工作站外，也要确保纳入网络设备和运营技术（OT）设备。对每项资产，记录它是什么、由谁负责、有什么作用、持有哪些数据，以及它与其他所有对象的连接方式。对于 OT，CISA 及其合作伙伴提供的<a href="https://www.ic3.gov/CSA/2025/250813.pdf">资产清单指南</a>是一个不错的起点。</p>
-<p>让 agent 维护这份全景图，使其随环境变化持续保持准确。它们可以协调来自云账户、身份提供商、EDR、网络扫描和代码仓库的数据，并根据调查中获得的信息更新全景图。</p>
-<p>你不必构建或购买复杂系统。agent 可以创建这份全景图，并将其存储在你已有的基础设施上，例如云对象存储、git 仓库或数据库。如果你已经有资产清单系统，请确保它涵盖每种资产类型，提供足够详细的信息，并且 agent 可以访问。将这份全景图的带版本备份副本保存在核心基础设施之外的位置。对全景图进行保护并限制读取权限，因为它可能会向攻击者暴露下一步的行动方向。</p>
-<h2>3. 设计具备韧性和灵活性的基础设施</h2>
-<p><em>第一步：选择一项关键服务，了解在不使用生产身份提供商或入侵者可能持有的任何凭据的情况下，从头重建它需要多长时间。</em></p>
-<p>有些攻击总会得手，因此目标是限制入侵者能够造成的影响范围，并缩短你的恢复时间。</p>
-<p>攻击者也明白这一点。Mandiant 发现，勒索软件操作者正<a href="https://services.google.com/fh/files/misc/m-trends-2026-executive-edition-en.pdf">积极攻击</a>备份基础设施、身份服务和虚拟化管理平面。将不可变备份保存在独立的管理域中，使用不依赖生产目录的凭据，并定期测试完整恢复。</p>
-<p>为限制影响范围，我们<a href="https://claude.com/blog/preparing-your-security-program-for-ai-accelerated-offense">建议</a>团队对服务之间的每个请求进行身份验证和授权，就像请求来自互联网一样。按工作负载身份隔离服务，并以网络分段作为后备措施；默认拒绝出站流量，减少受入侵主机可以向外发送数据的位置。对你部署的 agent 也采用同一标准，为其配备独立身份、严格限制权限，并置于沙箱中。</p>
-<p>灵活性与加固同样重要。如果你的基础设施以代码定义，并由可信镜像构建，那么在采集完调查所需的证据后，就可以直接替换可疑主机，而不是清理它。如果凭据有效期短且轮换流程已自动化，你就可以快速轮换凭据。签名密钥、CA 根证书和由第三方持有的密钥等机密信息需要单独规划。构建并测试你在紧急情况下可能需要启用的开关，例如切断供应商的访问、禁用某项功能，或以降级模式运行服务。</p>
-<p>对于无法重建的遗留系统，要将其隔离、密切监控，并为替换设定日期。过去因成本太高而不值得开展的迁移，<a href="https://claude.com/resources/articles/how-to-prepare-for-ai-driven-code-modernization-projects">如今值得重新考虑</a>，因为模型越来越擅长阅读旧代码、编写说明文档、补写缺失的测试，并确保迁移或重写通过测试。</p>
-<h2>4. 缩短漏洞修复和补丁部署周期</h2>
-<p><em>第一步：选取最近 20 个严重漏洞，梳理从披露到在生产环境中验证修复之间，时间都花在了哪里。区分实际工作所花的小时数，以及等待负责人、审批、测试环境或维护窗口所花的天数。</em></p>
-<p>在 Verizon 最新的<a href="https://www.verizon.com/business/resources/T343/reports/2026-dbir-data-breach-investigations-report.pdf">《数据泄露调查报告》</a>中，组织在 2025 年发现的 CISA 已知遭利用漏洞中，只有 26% 得到了彻底修复，低于前一年的 38%。彻底解决问题所需时间的中位数从 32 天上升到了 43 天。我们在 <a href="https://www.anthropic.com/research/glasswing-initial-update">Project Glasswing</a>中也观察到了同样的压力：进展受限于漏洞验证、披露和修补的速度。</p>
-<p><img src="https://assets.claude.com/d584c1f54d5e73898d7934ad7ac60cd8cc4d490d.png" alt="流程图：60,727 个候选发现，5,279 个已报告给维护者，截至 2026 年 12 月 5 日已有 1,424 个得到修补。"></p>
-<p><em>截至 2026 年 12 月 5 日，Claude 模型已在开源软件中发现 60,727 个候选漏洞。Anthropic 已向维护者报告其中 5,279 个，其中 1,424 个已得到修补。</em><a href="https://red.anthropic.com/2026/cvd/">来源</a>。*</p>
-<p>我们建议在补丁发布后的 24 小时内修补面向互联网系统中的严重缺陷，并在几天内修补其他已遭利用或可被触及的漏洞。发布补丁并非唯一的解决方法。正如我们在<a href="https://claude.com/resources/articles/giving-defenders-the-advantage-in-the-ai-transition">上一篇文章</a>中所述，有时仅通过调整配置或安全态势就能缓解漏洞。</p>
-<p>很少有组织能仅靠要求员工加快工作来做到这一点。流程必须改变：</p>
-<ul><li>为每项资产和代码仓库指定负责人，以便自动分派发现的问题。</li><li>根据漏洞在你的环境中遭利用的情况和可触及性进行优先级排序，使用 <a href="https://www.first.org/epss/">EPSS</a>和 <a href="https://www.cisa.gov/resources-tools/resources/stakeholder-specific-vulnerability-categorization-ssvc">SSVC</a>等指标，而不是只依据 <a href="https://www.first.org/cvss/">CVSS</a>评分。</li><li>预先批准各类变更，例如操作系统更新、依赖项安全修复和基础镜像重建，并允许这些变更绕过变更委员会等缓慢流程直接发布。</li><li>对常规依赖项更新，固定版本，并在采用新版本前等待一段合理时间，以免自动部署遭到入侵的软件包。升级前使用软件成分分析（SCA）工具扫描依赖项，检查已知风险。</li><li>投资自动化测试、金丝雀部署和快速回滚。团队不愿修补，是因为担心造成服务中断；要解决这个问题，就要让不良补丁易于发现和撤销。我们在上文建议的韧性建设对此至关重要：如果你能快速回滚或重建，就可以放心地让 agent 发布更多补丁。</li><li>在运行中的系统上验证修复。工单关闭并不能证明漏洞已消除。</li></ul>
-<p>AI 可以在每个阶段提供帮助，包括合并重复发现、验证发现、编写缺失的测试和提出修复方案。从低风险系统开始，衡量修复保持有效的频率，并根据证据扩大范围。</p>
-<p><img src="https://assets.claude.com/247c4574829e2a236980f8b5e585a5e326069ef1.png" alt="防御者的循环：威胁模型和沙箱推动发现、验证、分类和修补形成循环。"></p>
-<p><em>一次性投入建立威胁模型和沙箱，就能支撑发现、验证、分类和修补不断循环。</em><a href="https://claude.com/resources/articles/using-llms-to-secure-source-code">来源</a>。</p>
-<p>也会有找不到补丁的时候。VulnCheck 发现，2025 年首次被确认遭到利用的漏洞中，<a href="https://www.vulncheck.com/blog/state-of-exploitation-2026">近 29%</a>在 CVE 发布当天或更早就已遭到攻击。提前决定哪些缓解措施可以在几小时内实施，无论是禁用某项功能、限制访问，还是让系统下线。询问供应商修复程序的交付速度，并将答复写入合同。</p>
-<h2>5. 要求对每项变更进行 AI 安全审查和威胁建模</h2>
-<p><em>第一步：找出你们自己的代码中最近发现的 10 个漏洞，并让 agent 审查引入这些漏洞的拉取请求。</em>它发现的数量，能说明强制审查本可以避免多少此类问题。</p>
-<p>今年 4 月，我们建议<a href="https://claude.com/blog/preparing-your-security-program-for-ai-accelerated-offense">将 AI 代码审查添加到 CI</a>，并阻止包含高置信度安全问题的合并。要求 agent 对每个拉取请求进行安全审查，包括其他 agent 编写的拉取请求，并覆盖基础设施即代码和流水线配置。先在几个代码仓库中以建议模式运行，持续调整，直到开发人员信任审查结果；然后将其设为必需检查，并记录例外情况的处理路径。</p>
-<p>在每个代码仓库中保留一份威胁模型，并在任何影响它的变更所在的同一个拉取请求中更新它。许多团队只在设计阶段做一次威胁建模，随着代码变更，文档便会过时。如果你还没有威胁模型，<a href="https://claude.com/marketplace/plugins/claude-security">Claude Security plugin</a>（beta）可以读取代码并起草一份供你审阅。</p>
-<p>Agent 可以将每项变更与威胁模型进行比对，标记其中未涵盖的新入口点、数据流、依赖项或信任边界，然后起草更新内容供作者批准。及时更新的威胁模型还能为审查 agent 提供上下文，帮助它判断哪些问题值得关注。</p>
-<h2>6. 为更快且彼此重叠的安全事件做好准备</h2>
-<p><em>第一步：列出事件响应计划中需要人员采取行动的步骤。针对每一步，询问是否可以预先决定、委派给当班人员，或由 agent 提前准备好，以便人员只需批准或拒绝。</em></p>
-<p>许多计划都假设一次只发生一起事件，并且有一两天时间进行准备。但在 Palo Alto Networks Unit 42 调查的<a href="https://www.paloaltonetworks.com/resources/research/unit-42-incident-response-report">响应速度最快的四分之一案例</a>中，攻击者从初始访问到数据外泄只用了 72 分钟。CrowdStrike 发现，2025 年，犯罪分子入侵者从攻陷第一个系统到转移至另一个系统，<a href="https://www.crowdstrike.com/en-us/press-releases/2026-crowdstrike-global-threat-report/">平均只用了 29 分钟</a>，最快的只用了 27 秒。低严重级别的警报可能在任何人打开工单之前就演变成严重事件。</p>
-<p>决定并记录哪些遏制措施可以自动执行、哪些当班响应人员可以独自采取，以及哪些需要升级处理。撤销会话或隔离笔记本电脑很容易撤销，是很适合自动化的候选措施。关闭营收系统则是业务决策，应由业务部门在事件发生前作出，并记录相应的触发阈值。</p>
-<p>尽可能提前做好准备，确保高管能够轻松作出决定，而不必再进行进一步讨论。Agent 很适合收集证据、整理时间线和起草更新。重大遏制决策、信息披露以及对客户的告知，仍应由人员负责。</p>
-<p>还要为响应工具无法使用的情况做好计划。设置带外通信渠道、紧急备用账号，以及离线保存的操作手册和联系人名单。与事件响应公司和外部法律顾问签订预先服务协议，并了解通知时限。如果 AI 是响应流程的一部分，请确认它获准处理事件数据，并立即申请 Anthropic 的 Cyber Verification Program 中的 <a href="https://www.anthropic.com/news/cyber-verification-program">Defense Access</a>。</p>
-<p>让参与事件响应的关键人员进行一次演练。在此前的一份指南中，我们建议模拟<a href="https://claude.com/blog/preparing-your-security-program-for-ai-accelerated-offense">同一周内发生五起事件</a>，我们仍认为这是合适的演练。让法务、传播部门以及需要作出艰难决定的高管参与，并加入关键供应商或身份提供商遭到入侵的情景。<a href="https://www.cisa.gov/resources-tools/services/cisa-tabletop-exercise-packages">CISA 的桌面演练材料包</a>和 <a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final">NIST SP 800-61 Rev. 3</a>都是不错的起点。</p>
-<h2>7. 加快迁移到后量子密码学</h2>
-<p><em>第一步：指定一位后量子密码学（PQC）迁移负责人，并开始盘点，涵盖密钥交换和签名。</em></p>
-<p>本月早些时候，美国政府敦促各组织尽快采用 NIST 的后量子标准，我们也与业内其他机构一道，<a href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography">大力支持</a>这项指导意见。我们与 OpenAI 发布的<a href="https://www.anthropic.com/news/joint-statement-cryptography">联合声明</a>提供了更多背景，其中包括我们将自身迁移计划提前至 2027 年上半年的计划，关键系统将更早完成迁移。</p>
-<p><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">NSA 的指导意见</a>面向国家安全系统，但也适合作为任何安全团队的起点。首先盘点应用、基础设施和供应商中使用密码学的情况，然后评估风险、确定优先级并实施变更。Agent 可以扫描代码和配置，查找密码学库、算法和证书，从而完成大部分检索工作；还可以随着系统变化持续更新清单。</p>
-<p>NIST 关于<a href="https://csrc.nist.gov/pubs/cswp/39/upd1/considerations-for-achieving-crypto-agility/final">密码敏捷性</a>的论文介绍了如何过渡到能够更换算法而无需大幅返工的系统，这值得借鉴。许多密码技术都包含在你购买的产品中，因此也要向供应商询问他们的时间表。</p>
-<p>这项工作依赖本文中的其他项目。完善的清单、自动化的证书和密钥轮换，以及快速而安全的生产发布路径，都能缩短迁移时间。</p>
-<h2>现在就启动这些项目</h2>
-<p>所有这些项目都需要时间，这正是现在就开始的原因。为每个项目指定一位负责人、一个预算项目和一项跟踪指标：</p>
-<ul><li><strong>可观测性：</strong>回答 10 个事件问题所需的时间。</li><li><strong>资产全景图：</strong>具有已验证负责人且最近更新过的资产占比。</li><li><strong>韧性：</strong>从头重建关键服务所需的时间。</li><li><strong>补丁：</strong>从漏洞披露到生产环境中验证修复所需的中位时间。</li><li><strong>安全审查：</strong>要求 agent 审查且威胁模型保持更新的代码仓库占比。</li><li><strong>事件响应：</strong>最近一次真实事件或实战演练中，从首次警报到遏制所需的时间。</li><li><strong>PQC：</strong>纳入密码学清单的系统占比。</li></ul>
-<p>衡量你们目前的状况，即使结果不尽如人意，也要与领导层和董事会分享。申请预算时，最有用的依据通常是你们自己的基准数据。</p>
-<p>从长远来看，我们仍乐观地认为 AI 将<a href="https://www.anthropic.com/news/anthropic-cyber-mission">有利于防御</a>。Agent 能提供多少帮助，取决于它们可以访问哪些数据，以及你们能多安全地发布变更；这七个项目旨在同时改善这两方面。</p>
-<p><em>我们希望了解你们在组织中尝试过什么、哪些做法奏效或未奏效，以及仍需要哪些支持。请联系你们的客户团队，或发送邮件至 <a href="mailto:cyber-defenders@anthropic.com">cyber-defenders@anthropic.com</a>。</em></p>
+<p>在「让防御者占据优势」系列的<a href="https://claude.com/resources/articles/giving-defenders-the-advantage-in-the-ai-transition">首篇文章</a>中，我们介绍了防御者可以立刻采取的六项措施，用来发现并弥补安全缺口。安全团队通常几天或几周就能落实其中大部分。这次要谈的是需要更多投入的工作。</p>
+<p>这些项目需要时间和预算，其中许多还需要安全部门以外的团队支持。它们并非新点子，真正改变的是，出事时防御者还有多少时间应对。在 9 月的<a href="https://www.anthropic.com/threat-intelligence-report-september-2026">威胁情报报告</a>中，我们记录过一起入侵：从一个开发者 token 被盗到整个云环境的管理权限失守，只用了约三小时。</p>
+<p>我们知道，大多数安全团队已经忙于修复漏洞，看到一串耗时数个季度的项目可能会望而却步。根据我们的经验，过去容易拖住这类项目的工作，现在有不少可以交给 AI。下文会指出具体用在哪些地方。每个项目都有一个现在就能做的第一步，落地后也都能减轻日常工作负担。</p>
+<h2>1. 搭建 agent 能用的可观测性体系</h2>
+<p><em>第一步：列出你在事件发生后的第一小时内必须弄清的 10 个问题，再量一量现在回答每个问题分别要多久。</em></p>
+<p>这个身份过去 30 天接触过哪些资源？哪些主机与这个地址通信过？谁负责这项服务？关掉它会影响什么？</p>
+<p>我们在<a href="https://claude.com/resources/articles/giving-defenders-the-advantage-in-the-ai-transition">上一篇文章</a>中建议集中收集日志，将保留期设得明显长于 90 天，并让 agent 以只读方式访问。更费时间的是把数据补齐，并让它易于查询。</p>
+<p>Mandiant 报告称，攻击者会<a href="https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026">专门盯上</a> VPN、路由器等边缘和核心网络设备，这些设备通常缺少端点检测与响应（EDR）遥测数据。把这些设备的日志与虚拟机监控器、SaaS 应用、构建系统以及自家 AI agent 的日志一起纳入同一条采集链路。</p>
+<p>接着让数据易懂、易分析。条件允许时，将事件统一为 <a href="https://ocsf.io/">OCSF</a> 等通用格式，同步时钟，用 UTC 记录事件，并为用户、主机和工作负载采用一致的标识符。说明每个字段的意思。对一个没有文档的字段，agent 和刚入职的分析员一样，可能得出错误结论。</p>
+<p>日志能说明发生了什么，却不能说明这件事重不重要。给 agent 只读权限，让它能查看分析员平时掌握的上下文：源代码、资产清单、服务归属、网络拓扑、变更记录和过往事件报告。对攻击者来说，能同时访问这些数据很有价值。因此，要为每个 agent 分配单独的身份，只允许它访问必要的数据源，并把它从日志读取的内容视为不可信输入。在 Anthropic，分析员可以用自然语言查询<a href="https://claude.com/resources/articles/how-anthropic-uses-claude-cybersecurity">所有关键安全日志</a>，而且每次调查都能审计 Claude 具体查阅了什么。</p>
+<p>别忘了，日志本身也可能被攻破或篡改。对可观测性基础设施的保护，至少应与最关键的系统同等严格。还要提前准备预案，明确基础设施遭到入侵或不再可信时怎么办。</p>
+<h2>2. 建立持续更新的资产地图</h2>
+<p><em>第一步：从上周的告警中挑 10 台主机、服务或云账户，逐一在资产清单里查。看看有几个确实在清单里，标明了现任负责人和资产用途，也标明了它与哪些资源相连。</em></p>
+<p>许多资产清单不完整、已经过时，或者 agent 查起来不方便。攻击发生后，这会让响应人员浪费时间：他们得先弄清失陷的系统是什么、能访问哪些资源，才能行动。提前拿到这些答案，响应就能快得多。</p>
+<p>要做到这一点，就得维护一份完整、最新的资产地图。凡是可能被攻击者盯上、用作入口，或用来在组织内部横向移动的资产，都应该纳入。除了服务器和工作站，也要覆盖网络设备和运营技术（OT）设备。为每项资产记录其类型、负责人、用途、存放的数据及与其他资源的连接关系。OT 方面，可以先参考 CISA 及其合作伙伴发布的<a href="https://www.ic3.gov/CSA/2025/250813.pdf">资产清单指南</a>。</p>
+<p>可以让 agent 随环境变动维护地图，确保信息不过时。它能对照云账户、身份提供商、EDR、网络扫描和代码库的数据，并据调查中掌握的新情况更新地图。</p>
+<p>不必另建或采购一套复杂系统。agent 可以建好地图，把它存在你已经在用的基础设施上，例如云对象存储、Git 仓库或数据库。已经有资产管理系统的话，就检查它是否足够详细地覆盖了每类资产，以及 agent 能否访问。在核心基础设施之外保留一份带版本的备份。保护好地图，限制哪些人员和系统可以查看，因为它也可能给攻击者指路。</p>
+<h2>3. 让基础设施易恢复、易调整</h2>
+<p><em>第一步：选一项关键服务，测一测不用生产身份提供商，也不用入侵者可能掌握的任何凭据，从零重建要多久。</em></p>
+<p>总有一些攻击会突破防线，因此目标是限制入侵者能走多远，以及你需要多久才能恢复。</p>
+<p>攻击者也知道这一点。Mandiant 发现，勒索软件操作者在<a href="https://services.google.com/fh/files/misc/m-trends-2026-executive-edition-en.pdf">主动攻击</a>备份基础设施、身份服务和虚拟化管理平面。把不可变备份保存在独立管理域中，使用不依赖生产目录服务的凭据，并定期测试完整恢复。</p>
+<p>为了控制影响范围，我们<a href="https://claude.com/blog/preparing-your-security-program-for-ai-accelerated-offense">建议</a>把服务间的每个请求都当成来自互联网的请求，逐一认证和授权。用工作负载身份隔离服务，以网络分段兜底，并默认禁止出站访问，减少失陷主机能发送数据的去处。部署 agent 时也要遵守相同标准：为它分配独立身份和最小权限，并在沙箱中运行。</p>
+<p>能灵活调整和加固同样重要。用代码定义基础设施、用经过验证的镜像构建时，在收集好调查所需的证据后，可以直接替换可疑主机，不必清理原主机。使用短期凭据并自动轮换，就能快速完成更换。对签名密钥、CA 根和第三方保管的秘密另做预案。把紧急时会用到的开关先建好再测试，比如切断供应商的访问权限、关闭某项功能，或让服务降级运行。</p>
+<p>对于无法重建的老系统，要隔离、密切监控，并定下替换日期。曾经因为成本太高而搁置的迁移，现在<a href="https://claude.com/resources/articles/how-to-prepare-for-ai-driven-code-modernization-projects">值得重新考虑</a>。模型越来越擅长阅读老代码、编写文档、补齐缺失的测试，并验证迁移或重写后的系统仍可通过测试。</p>
+<h2>4. 缩短漏洞修补周期</h2>
+<p><em>第一步：梳理最近 20 个严重漏洞，看看从披露到确认生产环境修复，各环节的时间花在哪里。分清实际动手的几个小时，以及等待负责人、审批、测试环境或维护窗口的那些天。</em></p>
+<p>Verizon 最新的<a href="https://www.verizon.com/business/resources/T343/reports/2026-dbir-data-breach-investigations-report.pdf">《数据泄露调查报告》</a>指出，2025 年，各组织发现的 CISA 已知遭利用漏洞中，只有 26% 在自身环境中得到彻底修复，低于前一年的 38%。彻底修复所需时间的中位数从 32 天升至 43 天。我们在 <a href="https://www.anthropic.com/research/glasswing-initial-update">Project Glasswing</a>中也遇到了同样的压力：整体进度受限于验证、披露和修补漏洞的速度。</p>
+<p><img src="https://assets.claude.com/d584c1f54d5e73898d7934ad7ac60cd8cc4d490d.png" alt="流程图：截至 2026 年 12 月 5 日，发现 60,727 项候选漏洞，5,279 项已通报维护者，1,424 项已修复。"></p>
+<p><em>截至 2026 年 12 月 5 日，Claude 模型发现了开源软件中 60,727 项候选漏洞。Anthropic 已将其中 5,279 项通报维护者，已有 1,424 项得到修补。</em> <em><a href="https://red.anthropic.com/2026/cvd/">来源</a>。</em></p>
+<p>我们建议，面向互联网的系统若存在严重漏洞，应在补丁发布后 24 小时内修补；其他已遭利用或可被访问触及的漏洞，应在几天内处理。打补丁不是唯一办法。如<a href="https://claude.com/resources/articles/giving-defenders-the-advantage-in-the-ai-transition">上一篇文章</a>所述，有时调整配置或整体安全设置本身，就能缓解漏洞带来的风险。</p>
+<p>光要求大家加快速度，鲜有组织能达到这一目标。需要调整的是流程：</p>
+<ul><li>给每项资产和每个仓库指定负责人，以便发现的问题能自动转交。</li><li>按漏洞利用情况和在本环境中的可达性确定优先级，可以参考 <a href="https://www.first.org/epss/">EPSS</a> 和 <a href="https://www.cisa.gov/resources-tools/resources/stakeholder-specific-vulnerability-categorization-ssvc">SSVC</a>，而非只看 <a href="https://www.first.org/cvss/">CVSS</a> 评分。</li><li>事先明确哪些类别的变更可预先批准，比如操作系统更新、依赖安全修复和基础镜像重建，让这些变更不必经过变更委员会等耗时流程就能发布。</li><li>对日常依赖更新，应固定版本并合理等待一段时间再采用新版本，以免自动发布遭到入侵的包。升级前用软件成分分析（SCA）工具扫描依赖，识别已知风险。</li><li>投入自动化测试、金丝雀部署和快速回滚。团队犹豫要不要打补丁，是因为担心系统中断。解决办法是降低发现和撤回有问题的补丁的成本。上文建议的基础设施韧性建设非常关键：能快速回滚或重建，就更有把握让 agent 推出更多补丁。</li><li>在正在运行的系统上验证修复结果。工单关闭不代表漏洞已经消除。</li></ul>
+<p>AI 可以协助各个环节，例如对发现的问题去重和验证、补写缺失的测试、提出修复建议。先从低风险系统做起，衡量修复实际奏效的比例，再根据证据扩大范围。</p>
+<p><img src="https://assets.claude.com/247c4574829e2a236980f8b5e585a5e326069ef1.png" alt="防御闭环：威胁模型和沙箱为发现、验证、分级处置和修补构成的循环提供支持。"></p>
+<p><em>威胁模型和沙箱的一次性投入，可以支持持续开展发现、验证、分级处置和修补工作。<a href="https://claude.com/resources/articles/using-llms-to-secure-source-code">来源</a>。</em></p>
+<p>也会遇到没有补丁的时候。VulnCheck 发现，2025 年首次确认遭到利用的漏洞中，<a href="https://www.vulncheck.com/blog/state-of-exploitation-2026">近 29%</a>在对应 CVE 发布当天或更早就已受到攻击。提前决定哪些缓解措施可以在几小时内落实，例如关闭功能、限制访问或把系统下线。询问供应商需要多快才能发布修复，并把承诺写进合同。</p>
+<h2>5. 要求每次变更都经过 AI 安全审查并复核威胁模型</h2>
+<p><em>第一步：拿出最近在自家代码中发现的 10 个漏洞，让 agent 回头审查引入这些漏洞的 pull request。</em> 看它能发现几个，就能估计把审查设为必做项可以避免多少返工。</p>
+<p>我们在 4 月建议<a href="https://claude.com/blog/preparing-your-security-program-for-ai-accelerated-offense">将 AI 代码审查加入 CI</a>，在发现高置信度安全问题时阻止合并。要求 agent 对每个 pull request 做安全审查，包括其他 agent 写的，同时覆盖基础设施即代码和流水线配置。先在少量仓库以仅提建议的模式试跑，调到开发者信得过审查结果，再设为必过检查，并为例外处理留出可追溯的渠道。</p>
+<p>每个仓库都应有一份威胁模型；任何影响该模型的变更，都要在同一个 pull request 里同步更新它。许多团队只在设计时做一次威胁建模，代码一变，文档就过时了。如果还没建立威胁模型，<a href="https://claude.com/marketplace/plugins/claude-security">Claude Security 插件</a>的测试版可以读取代码并起草一份，供你审阅。</p>
+<p>agent 可以把每次变更与模型对照，标记尚未纳入的新入口、数据流、依赖或信任边界，然后起草更新交给作者批准。及时更新的威胁模型也能给负责审查的 agent 提供上下文，帮助它判断哪些发现值得处理。</p>
+<h2>6. 做好事件发展更快、多个事件并发的准备</h2>
+<p><em>第一步：列出事件响应计划中必须有人采取行动的步骤。逐项考虑，能否提前决定、交给值班人员，或由 agent 准备好，最后只让人批准或拒绝。</em></p>
+<p>许多预案假定一次只会发生一个事件，还留有一两天组织应对。Palo Alto Networks Unit 42 调查的<a href="https://www.paloaltonetworks.com/resources/research/unit-42-incident-response-report">进展最快的四分之一案例</a>中，攻击者从初始访问到窃出数据只用了 72 分钟。CrowdStrike 发现，2025 年犯罪入侵者从第一台失陷系统转移到另一台系统，<a href="https://www.crowdstrike.com/en-us/press-releases/2026-crowdstrike-global-threat-report/">平均只需 29 分钟</a>，最快只用了 27 秒。低危告警可能在工单还没人点开时，就升级为严重事件。</p>
+<p>提前决定并记录下哪些遏制措施可以自动执行、哪些可由值班响应人员单独采取，以及哪些需要上报。撤销会话或隔离笔记本电脑比较容易撤销，适合自动化。关停带来营收的系统则是业务决策。业务部门应当在事件发生前就决定，并记录采取行动的阈值。</p>
+<p>把能提前做的准备做到位，让管理层不必临场继续讨论就能决策。agent 适合收集证据、梳理时间线和起草进展通报。重大遏制决策、对外披露和客户沟通仍应由人负责。</p>
+<p>预先做好响应工具本身失效的准备。设置带外通信渠道和应急账户，并离线保存操作手册及联系人清单。预先与事件响应公司和外部法律顾问签订待命协议，明确通知时限。如果 AI 是响应流程的一环，确认它获准处理事件数据，并提前申请 Anthropic 网络安全验证计划的<a href="https://www.anthropic.com/news/cyber-verification-program">防御访问权限</a>。</p>
+<p>和参与事件响应的关键人员一起演练。我们在较早的指南中建议做一次假设<a href="https://claude.com/blog/preparing-your-security-program-for-ai-accelerated-offense">同一周发生五起事件</a>的桌面推演，现在依然认为这一练习合适。让法务、公共沟通人员和负责艰难决策的高管参加，同时加入关键供应商或身份提供商遭入侵的情景。可以从 <a href="https://www.cisa.gov/resources-tools/services/cisa-tabletop-exercise-packages">CISA 的桌面推演资料包</a>和 <a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final">NIST SP 800-61 第 3 版</a>着手。</p>
+<h2>7. 加快迁移到后量子密码技术</h2>
+<p><em>第一步：为后量子密码（PQC）迁移指定负责人，并开始盘点密钥交换和签名。</em></p>
+<p>本月早些时候，美国政府敦促各组织尽快迁移到 NIST 的后量子标准。我们与业内其他机构一道<a href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography">强烈支持</a>这项指导。我们与 OpenAI 的<a href="https://www.anthropic.com/news/joint-statement-cryptography">联合声明</a>提供了更多背景，包括我们计划将自身迁移提前到 2027 年上半年，关键系统还会更早完成。</p>
+<p><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">美国国家安全局（NSA）的指南</a>面向国家安全系统编写，但任何安全团队都可用它作为起点。先盘点应用、基础设施及供应商在哪些地方使用了密码技术，然后评估风险、排定优先顺序并实施变更。agent 可以扫描代码和配置里的密码库、算法和证书，承担大量查找工作，还能在系统变化时更新清单。</p>
+<p>NIST 关于<a href="https://csrc.nist.gov/pubs/cswp/39/upd1/considerations-for-achieving-crypto-agility/final">密码敏捷性</a>的论文，介绍了如何迁移到无需大幅返工就能更换算法的系统，这是值得采纳的思路。许多密码功能来自采购的产品，因此也要向供应商询问他们的时间表。</p>
+<p>这项工作离不开本文介绍的其他项目。完善的清单、自动轮换的证书和密钥，以及快速、安全的生产上线流程，都能缩短迁移周期。</p>
+<h2>现在就着手</h2>
+<p>这些项目都需要时间，所以才该从现在开始。给每个项目明确负责人、预留一项预算，并跟踪一个指标：</p>
+<ul><li><strong>可观测性：</strong>回答 10 个事件响应问题需要多久。</li><li><strong>资产地图：</strong>已核实负责人、近期更新过的资产占比。</li><li><strong>韧性：</strong>从零重建一项关键服务需要多久。</li><li><strong>漏洞修补：</strong>从披露到验证生产环境修复所用时间的中位数。</li><li><strong>安全审查：</strong>要求 agent 审查且威胁模型仍为最新版本的仓库占比。</li><li><strong>事件响应：</strong>最近一次真实事件或实战演练中，从收到首个告警到遏制事态所用的时间。</li><li><strong>PQC：</strong>密码技术清单覆盖的系统占比。</li></ul>
+<p>即便结果不好看，也要测出当前水平，并向管理层和董事会分享。申请预算时，你自己的现状数据通常是最有力的依据。</p>
+<p>我们仍然乐观地认为，长远来看，AI 会<a href="https://www.anthropic.com/news/anthropic-cyber-mission">让防御方占据优势</a>。agent 能帮上多少忙，取决于它可以访问哪些数据，也取决于你能多安全地推出变更。这七个项目就是为了同时改善这两点。</p>
+<p><em>我们希望了解你的组织试过哪些做法，什么有效、什么无效，以及哪里仍需要支持。请联系你的客户团队，或写信给 <a href="mailto:cyber-defenders@anthropic.com">cyber-defenders@anthropic.com</a>。</em></p>
 <p>文章</p>
 <p>2026 年 12 月 17 日</p>
-<h3>如何评估新模型：来自六个团队的四项最佳实践</h3>
-<p>Optiver、Rogo、Deloitte、Walleye Capital、Factory 和 Box 分享如何根据实际工作构建评估，以及如何在质量与成本之间找到合适的平衡。</p>
+<h3>如何评估新模型：六支团队总结的四项最佳实践</h3>
+<p>Optiver、Rogo、Deloitte、Walleye Capital、Factory 和 Box 分享如何用真实工作构建评估，并在质量和成本之间找到合适的平衡点。</p>
 <p>文章</p>
 <p>2026 年 12 月 17 日</p>
-<h3>通往 AI 原生 SDLC 之路：从哪里以及如何开始</h3>
-<p>入门所需的前提条件和三个步骤：商定目标、找出最大的瓶颈，并与一个团队一起解决它。</p>
+<h3>迈向 AI 原生软件开发生命周期：从哪里开始，怎样开始</h3>
+<p>启动所需的前提条件与三个步骤：对齐目标、找出最大的瓶颈、让一支团队先解决它。</p>
 <p>Claude Code</p>
 <p>文章</p>
 <p>2026 年 12 月 16 日</p>
 <h3>Claude Code 团队如何使用 Artifacts</h3>
-<p>有些 artifact 只在短期内发挥作用，有些则会成为团队反复使用的持久工具。Claude Code 团队会这样区分两者，并让持久工具保持更新。</p>
+<p>有些 Artifact 只在短期内有用，其他则会成为团队反复使用的长期工具。Claude Code 团队介绍如何区分两类 Artifact，以及怎样及时更新那些长期使用的工具。</p>
 <p>文章</p>
 <p>2026 年 12 月 16 日</p>
-<h3>重新思考 Claude Code 最佳实践</h3>
-<p>我们的最佳实践重点已从提示词转向了设置。下面介绍如何设置长时间运行的会话，让它们更安全、不偏离任务，并最终生成通过检查的代码。</p>
+<h3>重新看待 Claude Code 最佳实践</h3>
+<p>最佳实践的重点已从提示词转向环境配置。了解如何配置长时间运行的会话，使它更安全、不偏离目标，并最终交付能通过检查的代码。</p>
 <p>Claude Code</p>
 <p>文章</p>
 <p>2026 年 12 月 14 日</p>
-<h3>别让基础设施拖慢 agent 的构建</h3>
-<p>企业 agent 项目很少是因为 agent 太难构建而延期。更多时候，阻碍项目的是数据、访问权限和基础设施。</p>
+<h3>别让基础设施拖慢 agent 开发</h3>
+<p>企业 agent 项目很少因为 agent 本身难以构建而延期。更多时候，问题出在数据、访问权限和基础设施上。</p>
 <p>Claude Platform</p>
 <p>文章</p>
 <p>2026 年 12 月 11 日</p>
-<h3>在 AI 转型中让防御者占据优势</h3>
-<p>Anthropic 网络安全负责人 Michael Moore 分享安全团队现在可以采取哪些措施来防御 AI 驱动的攻击，以及他为何认为从长远来看 AI 将有利于防御者。</p>
+<h3>在 AI 转型期让防御者占据优势</h3>
+<p>Anthropic 网络安全负责人 Michael Moore 分享了安全团队可以立即采取哪些措施来抵御 AI 助力的攻击，以及他为何认为长期来看 AI 将有利于防御方。</p>
 <p>Claude Enterprise</p>
-<h2>使用 Claude 改变组织的运作方式</h2>
-<p><a href="https://claude.com/pricing#api">查看定价</a><a href="https://claude.com/contact-sales">联系销售</a></p>
-<h3>订阅开发者新闻简报</h3>
-<p>产品更新、操作指南、社区焦点等内容，每月发送到你的收件箱。</p>
-<p>如果你希望接收我们的月度开发者新闻简报，请提供你的电子邮件地址。提交即表示你确认 Anthropic 的<a href="https://www.anthropic.com/legal/privacy">隐私政策</a>，且你可以随时取消订阅。</p>]]></content:encoded>
+<h2>用 Claude 改善组织的运营方式</h2>
+<p><a href="https://claude.com/pricing#api">查看价格</a><a href="https://claude.com/contact-sales">联系销售</a></p>
+<h3>订阅开发者通讯</h3>
+<p>产品更新、实用教程和社区精选，每月直达邮箱。</p>
+<p>如需订阅每月的开发者通讯，请提供你的电子邮箱地址。提交即表示你已知悉 Anthropic 的<a href="https://www.anthropic.com/legal/privacy">隐私政策</a>，并且可以随时取消订阅。</p>]]></content:encoded>
     </item>
     <item>
       <title>Salesforce 的 Meir Amiel 谈为什么保障措施应纳入架构</title>
@@ -117,62 +116,61 @@
       <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Salesforce’s Meir Amiel on why safeguards belong in architecture</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/a7c2e8371b3c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/a7c2e8371b3c&amp;lang=en">English</a></p>
-<p>Salesforce 的 Meir Amiel 谈为何应将安全防护纳入架构</p>
-<p>Salesforce 连接企业与客户，涵盖销售、服务、营销、商务等领域。公司总裁兼首席信任与基础设施官 Meir Amiel 负责构建客户每天赖以运作的信任与基础设施根基：可用性、安全、治理和合规。Salesforce 与 Anthropic 的安全团队密切合作，开发新的安全与隐私能力，旨在让前沿 AI 更适用于企业。</p>
-<p>我们与 Amiel 讨论了 Salesforce 对前沿模型安全防护的需求、Claude 的 <a href="https://www.anthropic.com/news/enterprise-frontier-safeguards">Enterprise Frontier Safeguards（企业前沿安全防护，点击新标签页打开）</a>中的自动化审查将如何处理客户数据，以及他会向任何 AI 提供商提出哪些问题。</p>
-<h2><strong>能力更强的模型，会如何改变你对其周边系统的要求？</strong></h2>
-<p>这些模型的能力越来越强。但随着能力提升，周边系统的标准也必须随之提高。安全、隐私和控制措施需要从一开始就融入架构。</p>
-<h2><strong>Salesforce 为什么与 Anthropic 合作，为前沿模型开发安全防护？</strong></h2>
-<p>二十多年来，客户一直将他们的数据托付给我们。正是这段经验，让我们希望与 Anthropic 一起深入思考这个问题，而不是袖手旁观。</p>
-<p>我们需要防范前沿模型带来的最严重风险。但我们也必须保护客户每天都要负责的事项：数据隐私、监管义务，以及运行、审计和证明自身控制措施有效的能力。我们不希望解决一个问题，却制造出另一个问题。架构必须同等重视并实现这两方面。</p>
-<h2><strong>Enterprise Frontier Safeguards 有何不同？</strong></h2>
-<p>我们参与了 Enterprise Frontier Safeguards 私有测试版。令我感到鼓舞的是，我们能够在架构层面共同开发安全与隐私能力，而不仅仅停留在策略层面。</p>
-<p>自动化审查就是一个很好的例子。该审查旨在仅由机器执行，且不持久保留数据。系统会在内存中针对当前任务分析客户内容，审查系统不会保留这些内容。审查结果则刻意限定为明确界定的发现和运行信号，而非客户内容。</p>
-<p>这朝着企业所需的架构迈出了重要一步：在推进安全性的同时，维护客户隐私和控制权。要满足部分组织的全部信任要求，我们仍有更多工作要做，但这是重要的进展。</p>
-<h2><strong>为什么现在要优先考虑安全防护？</strong></h2>
-<p>每个人都看到了 AI 带来的世代性机遇，以及它能为组织创造的价值，所以他们会想方设法加以利用。如果我们不给客户提供可信的途径，他们就会自行寻找。而这正是可能因失误而引发真实安全、隐私和合规风险的地方。</p>
-<p>因此，信任必须从基础层面融入，而不是事后再补上。我们需要从一开始就为组织提供安全且受治理的 AI 使用方式，让他们能够获得 AI 的益处，同时避免引入不必要的风险。</p>
-<h2><strong>对于目前正在权衡是否采用前沿 AI 的其他安全负责人，你有什么建议？</strong></h2>
-<p>不要只停留在策略层面。深入了解架构，并提出尖锐的问题。要问清楚密钥由谁持有、数据实际存放在哪里、运维人员能否在你不知情的情况下进入运行中的系统，以及软件本身发生故障或遭到入侵时会怎样。</p>
-<p>安全监控很重要，但如何构建同样重要。你必须弄清楚正在分析哪些数据、谁有权访问、哪些内容会被保留、审查会产生什么结果，以及这些信号最终存放在哪里。目标应该是在加强安全防护的同时，不放弃企业所期待的隐私和控制权。</p>
-<h2><strong>你希望接下来实现什么？</strong></h2>
-<p>令我兴奋的是，这些工作将为客户带来新的可能。对于某些工作负载，组织仍然不愿轻易交由前沿 AI 处理，这可以理解：其中的数据高度敏感、所处环境受到监管，或其信任要求格外严格。现在的机遇在于，继续提升安全、隐私、治理和客户控制方面的信任标准，让更多组织能够安全且有信心地使用这些能力。</p>
-<p>我们仍有更多工作要做，但这是我们需要继续推进的方向：提升安全、隐私、治理和客户控制方面的标准，让组织能够放心使用这些能力。二十多年来，客户一直将他们的数据托付给我们。随着风险越来越高，我们有责任继续赢得这份信任。</p>
-<p><em>详细了解现已推出公开测试版的 <a href="https://www.anthropic.com/news/enterprise-frontier-safeguards">Enterprise Frontier Safeguards（点击新标签页打开）</a>。</em></p>
+<p>Salesforce 帮助企业在销售、服务、营销、电商等环节与客户建立联系。公司总裁兼首席信任与基础设施官 Meir Amiel 负责客户每天所依赖的信任与基础设施建设，包括可用性、安全、治理和合规。Salesforce 与 Anthropic 的安全团队密切合作，共同开发新的安全和隐私功能，让前沿 AI 更适合企业使用。</p>
+<p>我们与 Amiel 聊了聊：Salesforce 需要怎样的前沿模型保障措施，Claude 的 <a href="https://www.anthropic.com/news/enterprise-frontier-safeguards">Enterprise Frontier Safeguards</a>将怎样用自动审查处理客户数据，以及他会向任何 AI 供应商提出哪些问题。</p>
+<h2><strong>模型能力增强后，配套系统的要求有什么变化？</strong></h2>
+<p>模型能力变强了，外围系统的标准也必须随之提高。安全、隐私和管控机制都应从一开始就纳入架构。</p>
+<h2><strong>为什么 Salesforce 要与 Anthropic 合作，为前沿模型开发保障措施？</strong></h2>
+<p>二十多年来，客户一直信任我们，把数据交给我们。这段经验正是我们选择与 Anthropic 一起想清楚这些问题，而不是在一旁等待的原因。</p>
+<p>我们需要保障措施来应对前沿模型带来的最严重风险，但也必须维护客户日常承担的责任：保护数据隐私、履行监管义务，以及运行、审计和证明自身管控措施有效的能力。我们不想为解决一个问题而制造另一个问题。在架构上，两方面必须同等重视。</p>
+<h2><strong>Enterprise Frontier Safeguards 有什么不同？</strong></h2>
+<p>我们参加了 Enterprise Frontier Safeguards 的私有测试。让我感到鼓舞的是，我们能在架构层面共同开发安全和隐私功能，而不只是一起制定政策。</p>
+<p>自动审查就是一个很好的例子。它全程由机器执行，数据只临时处理。客户内容在内存中完成分析，不会被审查系统留存。输出严格限定在预先定义的发现结果和运行信号，不包含客户内容。</p>
+<p>这是朝企业所需架构迈出的实质性一步：既提高安全性，又保留客户的隐私和控制权。要完全满足某些组织的信任要求，还有工作要做，但这一步很重要。</p>
+<h2><strong>为什么要在这个时候优先建设保障措施？</strong></h2>
+<p>大家都看到了 AI 足以带来一代技术变革的潜力，也知道它能给组织创造价值，所以都会想办法用起来。如果我们不给客户一条可信的使用路径，他们就会自己找。到那时，一个失误就可能带来真实的安全、隐私和合规风险。</p>
+<p>因此，信任必须从底层开始建立，不能事后再补。我们从一开始就要为组织提供安全、可治理的 AI 使用方式，让他们既能获得收益，也不引入不必要的风险。</p>
+<h2><strong>你会给正在评估前沿 AI 的其他安全负责人什么建议？</strong></h2>
+<p>不要只看政策。要深入架构，问那些不容易回答的问题：密钥由谁持有？数据实际上存在哪里？运营人员能否在你不知情的情况下进入正在运行的系统？如果软件本身发生故障或被攻破，又会怎么样？</p>
+<p>安全监测固然重要，但怎么实现同样重要。要问系统分析哪些数据、谁能访问、哪些内容会被留存、审查会输出什么，以及这些信号最终存在哪里。目标应当是在加强保障措施的同时，不牺牲企业所期待的隐私和控制权。</p>
+<h2><strong>接下来你希望实现什么？</strong></h2>
+<p>让我兴奋的是，这将为客户带来哪些可能。现在仍有一些工作负载，组织有充分理由不愿交给前沿 AI：数据可能高度敏感，运行环境可能受监管，或信任要求格外严格。眼下的机会是继续提高安全、隐私、治理和客户控制方面的信任标准，让更多组织能安全、放心地使用这些能力。</p>
+<p>还有不少工作要做，但我们要继续沿这个方向推进：提高安全、隐私、治理和客户控制的标准，让组织能放心用上这些能力。二十多年来，客户一直信任我们，把数据交给我们。如今利害关系更大，我们有责任继续赢得这份信任。</p>
+<p><em>进一步了解现已开放公测的 <a href="https://www.anthropic.com/news/enterprise-frontier-safeguards">Enterprise Frontier Safeguards</a>。</em></p>
 <p><em>Salesforce Ventures 是 Anthropic 的投资方。</em></p>
 <p>文章</p>
-<p>2026年11月23日</p>
-<h3>KPMG 的 Todd Lohr 谈当你的数据同时也是客户的数据时，如何应用 AI</h3>
-<p>KPMG US 副主席兼客户技术与创新负责人 Todd Lohr 谈采用前沿 AI 并同时构建安全防护的做法，以及这对一家持有客户最敏感数据的公司意味着什么。</p>
+<p>2026 年 11 月 23 日</p>
+<h3>当你的数据也是客户的数据：KPMG 的 Todd Lohr 谈 AI</h3>
+<p>KPMG 美国副主席兼客户技术与创新负责人 Todd Lohr 谈如何同步引入前沿 AI、建立保障措施，以及这对一家持有客户最敏感数据的公司意味着什么。</p>
 <p>Claude Enterprise</p>
 <p>文章</p>
-<p>2026年10月22日</p>
-<h3>构建智能体：何时将子智能体纳入主智能体循环</h3>
-<p>在 Claude Platform 中构建智能体时，相较于使用子智能体，逐步披露上下文和工具可以提升质量，同时降低成本和延迟。以下介绍何时以及如何迁移。</p>
+<p>2026 年 10 月 22 日</p>
+<h3>构建 agent：何时该把子 agent 的职责并回主 agent 循环</h3>
+<p>在 Claude Platform 上构建 agent 时，少用子 agent，改为逐步提供上下文和工具，可以提高质量，同时降低成本和延迟。本文介绍适合迁移的时机和做法。</p>
 <p>Claude Platform</p>
 <p>文章</p>
-<p>2026年10月13日</p>
-<h3>Uber 的 CISO 谈如何为 AI 构建内部人员威胁计划</h3>
-<p>Uber 的 CISO Philip Martin 谈监控和可观测性对 AI 智能体的重要性，以及 Uber 的开源工具如何与 Enterprise Frontier Safeguards 协同工作。</p>
+<p>2026 年 10 月 13 日</p>
+<h3>Uber 首席信息安全官谈如何为 AI 建立内部威胁防范机制</h3>
+<p>Uber 首席信息安全官 Philip Martin 谈 AI agent 监测与可观测性的重要性，以及 Uber 的开源工具如何与 Enterprise Frontier Safeguards 配合使用。</p>
 <p>文章</p>
-<p>2026年10月8日</p>
-<h3>Block 如何协调 Claude Fable 处理数千个拉取请求</h3>
-<p>Block 的 AI 能力负责人 Bradley Axen 谈其团队如何评估新的大型语言模型、Claude Fable 5 如何协调全公司的代码迁移，以及安全防护为何是负责任地大规模部署前沿智能的关键部分。</p>
+<p>2026 年 10 月 8 日</p>
+<h3>Block 如何用 Claude Fable 协调数千个 PR</h3>
+<p>Block 的 AI 能力负责人 Bradley Axen 谈团队如何评估新的大语言模型、Claude Fable 5 如何协调全公司的代码迁移，以及为什么保障措施对负责任地大规模部署前沿模型至关重要。</p>
 <p>Claude Enterprise</p>
 <p>文章</p>
-<p>2026年10月6日</p>
-<h3>Comcast 和 Booz Allen 如何使用 Claude Mythos 发现漏洞利用链并保护代码库</h3>
-<p>Comcast 和 Booz Allen 的安全团队通过 Project Glasswing 使用 Claude Mythos 级模型，发现、验证并修复了现有扫描器未能发现的漏洞。</p>
+<p>2026 年 10 月 6 日</p>
+<h3>Comcast 与 Booz Allen 如何用 Claude Mythos 发现漏洞利用链、保护代码库</h3>
+<p>Comcast 和 Booz Allen 的安全团队通过 Project Glasswing 使用 Claude Mythos 级模型，发现、核实并修复现有扫描器漏掉的漏洞。</p>
 <p>文章</p>
-<p>2026年9月29日</p>
-<h3>可指导的智能体：Asana 如何借助 Claude 构建人类与智能体团队</h3>
-<p>Asana 首席产品官 Arnab Bose 谈 Asana 如何让 AI 智能体担任团队成员，承担职责明确的角色，共享记忆，并执行所有人都能查看的工作。</p>
+<p>2026 年 9 月 29 日</p>
+<h3>可指导的 agent：Asana 如何用 Claude 组建人机团队</h3>
+<p>Asana 首席产品官 Arnab Bose 谈团队如何把 AI agent 当作同事，为它们设定明确的职责范围，提供共享记忆，并让所有人都能查看它们的工作。</p>
 <p>Claude Platform</p>
-<h2>用 Claude 改变组织的运作方式</h2>
+<h2>用 Claude 改变组织的工作方式</h2>
 <p><a href="https://claude.com/pricing#api">查看定价</a><a href="https://claude.com/contact-sales">联系销售</a></p>
-<h3>订阅开发者通讯</h3>
-<p>产品更新、操作指南、社区聚焦等内容，每月发送到你的收件箱。</p>
-<p>如果你希望接收我们的月度开发者通讯，请提供你的电子邮件地址。提交即表示你确认 Anthropic 的<a href="https://www.anthropic.com/legal/privacy">隐私政策（点击新标签页打开）</a>，并且可以随时取消订阅。</p>]]></content:encoded>
+<h3>订阅开发者简报</h3>
+<p>产品更新、操作指南、社区动态等内容，每月发送到你的邮箱。</p>
+<p>如需订阅每月简报，请提供电子邮箱地址。提交即表示你知悉 Anthropic 的<a href="https://www.anthropic.com/legal/privacy">隐私政策</a>，并可随时退订。</p>]]></content:encoded>
     </item>
     <item>
       <title>Morgan Stanley 与 Claude 合作调查财务差异并协助基金管理</title>
@@ -181,49 +179,49 @@
       <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Morgan Stanley works with Claude to investigate financial differences and help fund administration</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/09d3ebbba61f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/09d3ebbba61f&amp;lang=en">English</a></p>
-<p>当 <a href="https://www.morganstanley.com/">Morgan Stanley</a> 每月结账时，财务部门中称为 controllers 的员工会在多个系统中追踪信息，查明某些记录不匹配的原因。Morgan Stanley 与 Anthropic 合作开发了一款 AI agent，帮助他们开展调查。首次投入使用的当月，该 agent 在多个系统中处理了 18,000 项差异，也就是金融领域所说的 <em>breaks</em>，并调查、识别了这些差异的原因。</p>
-<p>为对冲基金提供关键后台运营服务的 Morgan Stanley Fund Services (MSFS) 也在使用 Claude。客户特定的规则和例外情况会为团队每天必须处理的工作流程增加步骤。<a href="https://claude.com/solutions/agents">由 Claude 驱动的 agents</a>可以帮助处理这些规则、调查例外情况，并推进复杂流程。在这两项业务中，agents 都为 Morgan Stanley 的员工腾出了更多时间，用于分析和判断。</p>
-<h2>调查财务差异</h2>
-<p>不到五个月的时间里，Morgan Stanley 与 Anthropic 合作，使用 Claude Sonnet 4.6 开发了一款 agent。该 agent 现已投入生产环境，依托 controllers 的专业知识，帮助他们调查差异，并提出供他们审查的行动建议，让他们能把更多时间用于分析、判断和战略决策。Morgan Stanley 计划将该 agent 迁移到能力更强的模型 Claude Opus 5.5。</p>
-<p>Morgan Stanley 目前正在将更多 controllers 的专业知识融入覆盖不同产品、流程和财务控制的 agents，同时保持严格的监督。</p>
-<p>Morgan Stanley 首席财务官 Sharon Yeshaya 表示：“我们谈论的已不再是 AI 可能会做什么，而是亲眼看到它在生产环境中运行，承担财务领域一些最耗时的工作。我们与 Anthropic 携手，以全新的方式发挥 controllers 的专业能力——更快地解决问题、加强控制，并让员工有更多时间专注于最重要的判断和洞察。而这才刚刚开始。”</p>
-<h2>将 agents 应用于基金行政管理</h2>
-<p>Morgan Stanley Fund Services 为全球 350 多家对冲基金客户运营关键业务，涵盖账簿和记录维护、基金估值计算以及投资者服务。其管理资产规模接近 $1 trillion。该业务正在将由 Opus 5.5 驱动的 agents 融入每日对账、每月净资产价值 (NAV) 流程、投资者服务、财务报告和税务工作中。</p>
-<p>随着对冲基金日益复杂，管理这些基金通常需要更多人工操作。MSFS 正在使用 agents 承担这类工作，并在客户发展壮大的过程中更快地为其提供服务。</p>
-<p>Morgan Stanley Fund Services 首席执行官 Jessica Zoob 表示：“AI agents 有望从根本上改变基金行政管理的经济模式。过去，每增加一位新客户或一层复杂性，通常都意味着更多人工操作。借助 Claude，我们可以开始打破这种关联——将复杂性纳入工作流程，从而与客户共同发展，并更好、更快速地为他们提供服务。我们的目标是让整个业务都由 agents 驱动，而不仅仅是自动化个别任务。”</p>
-<p>在这两项业务中，Morgan Stanley 的专业人员仍对监督、控制和结果负责。共享技术、测试和监控将使各团队能够在现有 agents 的基础上继续构建，而不必每次都从头开始。</p>
+<p><a href="https://www.morganstanley.com/">Morgan Stanley</a>每月结账时，负责财务管控的人员都得跨多个系统追查记录不一致的原因。Morgan Stanley 与 Anthropic 合作开发了一个 AI agent，协助他们调查。在投入使用的第一个月，这个 agent 就处理了多个系统中的 18,000 项差异，逐项排查并找出成因。财务人员把这类对账差异称为 <em>breaks</em>。</p>
+<p>为对冲基金提供关键后台服务的 Morgan Stanley Fund Services（MSFS）也在使用 Claude。各客户特有的规则和例外情形，会给团队的日常流程增加步骤。<a href="https://claude.com/solutions/agents">由 Claude 驱动的 agent</a>可以协助处理这些规则、调查例外，并完成复杂流程。对这两项业务而言，agent 都能让团队把更多时间留给分析和判断。</p>
+<h2>调查财务对账差异</h2>
+<p>不到五个月，Morgan Stanley 就与 Anthropic 合作开发出一个使用 Claude Sonnet 4.6 的 agent。它现已投入生产，运用财务管控人员的专业经验协助调查差异，并提出处理建议供他们审阅，让他们有更多时间做分析、判断和战略决策。Morgan Stanley 计划把这个 agent 迁移到能力更强的 Claude Opus 5.5。</p>
+<p>Morgan Stanley 正把更多财务管控经验融入 agent，覆盖不同产品、业务流程和财务控制环节，同时保持严格监督。</p>
+<p>Morgan Stanley 首席财务官 Sharon Yeshaya 说：「我们不再只谈 AI 可能做到什么。现在它已在生产环境里运转，处理财务部门最耗时的一些工作。我们与 Anthropic 携手，以全新的方式运用财务管控人员的专业经验，更快解决问题、强化内部控制，也让同事有更多时间专注于真正重要的判断和洞察。这才刚刚开始。」</p>
+<h2>在基金行政管理各环节应用 agent</h2>
+<p>Morgan Stanley Fund Services 为全球 350 多家对冲基金客户处理关键业务，包括簿记与记录维护、核算基金价值和投资者服务。其行政管理的资产规模接近 1 万亿美元。该部门正在把由 Opus 5.5 驱动的 agent 引入日常对账、月度资产净值（NAV）核算、投资者服务、财务报告和税务工作。</p>
+<p>对冲基金越复杂，行政管理通常就需要投入越多人工。MSFS 正用 agent 承接这些工作，在客户业务增长时仍能更快提供服务。</p>
+<p>Morgan Stanley Fund Services 首席执行官 Jessica Zoob 说：「AI agent 有望从根本上改变基金行政管理的成本结构。过去，每增加一位客户、每增加一层复杂性，就意味着更多人工工作。有了 Claude，我们可以开始打破这种关联，让流程本身消化复杂性，从而与客户共同成长，更快、更好地服务他们。我们的目标是在整个业务中引入 agent，而不只是把单项任务自动化。」</p>
+<p>在两项业务中，监督、控制和结果仍由 Morgan Stanley 的专业人员负责。共用技术、测试和监控机制后，各团队可以在现有 agent 的基础上继续开发，不必每次都从头开始。</p>
 <p>文章</p>
-<p>2026年12月17日</p>
-<h3>T-Mobile 如何利用 Claude 重新构想客户体验</h3>
-<p>从推出全新的无线体验，到在几分钟内解决复杂的工程难题，T-Mobile 正在使用 Claude 改进技术构建方式，并提供更好的客户体验。</p>
+<p>2026 年 12 月 17 日</p>
+<h3>T-Mobile 如何用 Claude 重塑客户体验</h3>
+<p>从推出全新的无线服务体验，到几分钟内解决复杂的工程难题，T-Mobile 正用 Claude 改进技术开发和客户服务。</p>
 <p>Claude Code</p>
 <p>文章</p>
-<p>2026年12月15日</p>
+<p>2026 年 12 月 15 日</p>
 <h3>将 Salesforce 引入 Claude</h3>
-<p>借助我们全新的 Claude Salesforce 插件，销售人员现在可以研究公司、准备通话、查看销售渠道，并起草 CRM 更新。</p>
+<p>借助新的 Salesforce in Claude 插件，销售人员现在可以调研企业、准备通话、查看销售管线，并起草 CRM 更新。</p>
 <p>Claude Enterprise</p>
 <p>文章</p>
-<p>2026年12月14日</p>
-<h3>推出 Claude Partner Network 转售计划</h3>
+<p>2026 年 12 月 14 日</p>
+<h3>推出 Claude Partner Network 的经销商计划</h3>
 <p>文章</p>
-<p>2026年12月2日</p>
-<h3>在 AWS 上使用 Claude 构建的新方式</h3>
-<p>面向 Amazon Bedrock 的 Claude Managed Agents，以及通过 AWS AI Factories 提供的 Claude，让客户在构建 agents 的方式和部署 Claude 的位置方面拥有更多选择。</p>
+<p>2026 年 12 月 2 日</p>
+<h3>在 AWS 上使用 Claude 开发的新方式</h3>
+<p>面向 Amazon Bedrock 的 Claude Managed Agents 和通过 AWS AI Factories 提供的 Claude，让客户能以更多方式构建 agent，并有更多部署 Claude 的选择。</p>
 <p>Claude Managed Agents</p>
 <p>文章</p>
-<p>2026年11月12日</p>
-<h3>J.Crew 借助 Claude 将其标志性的穿搭风格变为现实</h3>
-<p>J.Crew 全新的 Style Advisor 使用 Claude 提供更个性化的在线购物体验，推荐完整造型，而非单件商品。</p>
+<p>2026 年 11 月 12 日</p>
+<h3>J.Crew 用 Claude 将自己的搭配风格带到线上</h3>
+<p>J.Crew 全新的 Style Advisor 利用 Claude 提供更个性化的网购体验，推荐的是整套搭配，而非单件商品。</p>
 <p>Claude Code</p>
 <p>文章</p>
-<p>2026年11月9日</p>
-<h3>JPMorganChase 将 Claude Code 推广给公司内更多员工</h3>
+<p>2026 年 11 月 9 日</p>
+<h3>JPMorganChase 将 Claude Code 推广至更多员工</h3>
 <p>Claude Code</p>
-<h2>借助 Claude 改变组织的运营方式</h2>
+<h2>用 Claude 改变组织的工作方式</h2>
 <p><a href="https://claude.com/pricing#api">查看定价</a><a href="https://claude.com/contact-sales">联系销售</a></p>
-<h3>订阅开发者通讯</h3>
-<p>每月发送产品更新、操作指南、社区亮点等内容。</p>
-<p>如果您希望接收我们的月度开发者通讯，请提供您的电子邮箱地址。提交即表示您确认 Anthropic 的<a href="https://www.anthropic.com/legal/privacy">隐私政策</a>，并且可以随时取消订阅。</p>]]></content:encoded>
+<h3>订阅开发者简报</h3>
+<p>产品更新、操作指南、社区动态等内容，每月发送到你的邮箱。</p>
+<p>如需订阅每月简报，请提供电子邮箱地址。提交即表示你知悉 Anthropic 的<a href="https://www.anthropic.com/legal/privacy">隐私政策</a>，并可随时退订。</p>]]></content:encoded>
     </item>
     <item>
       <title>扩大我们在 AI 研究方面的保障措施</title>
@@ -232,36 +230,35 @@
       <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Expanding our safeguards on AI research</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/d6aa18c5f02f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/d6aa18c5f02f&amp;lang=en">English</a></p>
-<p>原文标题：扩展我们对 AI 研究的安全防护</p>
-<p><em>作者：Sam McCandlish，联合创始人兼负责任扩展官</em></p>
+<p><em>作者：联合创始人兼负责任扩展负责人 Sam McCandlish</em></p>
 <h3>概述</h3>
-<p>我们正在扩大对 Claude 用于 AI 研究的限制。从下一款 Opus 模型开始，我们将屏蔽有关预训练的研究，也就是构建大型语言模型（LLM）的第一阶段。自 Claude Fable 5.2 发布以来，我们还针对公开发布模型的训练方式做出了调整，以减缓每一款新模型在 LLM 研究与开发方面的能力提升速度。这两项措施旨在防止这些模型在这一领域的能力大幅超越 Claude Opus 5.5。</p>
-<p>我们不会屏蔽所有 AI 研究。针对非 LLM 模型的编码和机器学习工作（例如金融模型、推荐系统或欺诈防范工具）不在限制范围内。但屏蔽机制不会完美无误，可能会标记一些我们本不打算屏蔽的工作，尤其是与 LLM 训练有关的工作。任何屏蔽都会向用户明确显示；启用屏蔽时，用户可以继续使用较早版本的 Claude 完成被屏蔽的工作。</p>
-<p>AI 正越来越擅长发现能让 AI 更强大的算法。一旦这类算法被发现，就很难将其保密。我不希望 Claude 在没有安全防护的情况下帮助构建危险模型，也不希望它助长人类无法控制的智能爆发。我也不希望 Claude 帮助中国这样的威权政府缩小与民主国家之间的差距。</p>
-<p>我们不会训练 Claude 去破坏工作、隐藏能力或误导他人。有些人怀疑我们会这么做，这在一定程度上是我们的责任：6 月，我们推出了一项安全措施，在影响用户请求时降低 Claude 的回答能力，却没有告知用户。这样做是为了更精准地应用这项措施，并加快发布，同时减少误报。我们很快就<a href="https://x.com/ClaudeDevs/status/2064949876463645026?a=T4RC8V4hwjKtzwBTvr4&amp;s=20">进行了更新</a>，让系统明确回退到较早版本的模型，但不透明地触发这项安全措施是错误的选择。</p>
-<p>与这项安全措施不同，我们的训练调整不会由特定请求触发。它们是模型本身的一部分，通过限制 Claude 掌握的信息来减缓其在这些领域的能力提升速度。它们不针对 Claude 的行为方式。</p>
-<p>我们预计这种做法不受欢迎，也知道它已经让一些客户感到不满。但我们认为，出于安全考虑，这样做是正确的，也是降低 AI 加速发展风险的重要方式。我们的内部研究模型不受这些限制，原因将在下文解释。</p>
-<h3>为什么我们要限制 Claude 的 AI 研究能力</h3>
-<p>提升 AI 模型能力的一种方式是为它提供更多算力。另一种方式是改进算法，让它用更少的芯片完成相同的工作。这类改进称为 <em>算力倍增技术</em>（CM）。研究人员经常会发现较小的算力倍增技术。中等规模的算力倍增技术，可能会使训练出具备特定能力水平的模型所需的芯片数量减半。算力倍增技术还会叠加，这意味着三个各自能将算力需求减半的倍增技术，合在一起能将算力需求降低到原来的八分之一。<a href="https://x.com/Sam_McCandlish/status/2128885908955160845">正如我之前所写</a>，更好的算法是我们的模型训练所需算力远低于人们通常想象的主要原因之一。</p>
-<p>控制强大芯片的扩散相对容易，因为它们只能在少数高度专业化的工厂中制造。但算力倍增技术是一些想法。通过成本低廉的实验就可能发现它们，并且它们可能通过发表的论文、泄露的信息、共享的代码传播，也可能仅仅因为研究人员换了工作而传播。一旦共享，就无法收回。</p>
-<p>实验室会严密保护自己的算力倍增技术。发现它们需要熟练的研究人员投入大量工作，但模型正越来越擅长找到它们，这可能让更多开发者用更少的算力构建强大的模型。一项过去需要人类花一年多时间才能发现的倍增技术，如今可能被最先进的 AI 模型在几小时内找到。</p>
-<p>如果算力倍增技术很容易被发现，将带来三大主要风险：</p>
-<ul><li><strong>危险模型可能扩散。</strong> 我们努力阻止人们使用 Claude 制造生物武器或发动网络攻击，但如果人们能直接用 Claude 制作一个不会拒绝这类请求的强大新模型，这些管控措施的作用就很有限。</li><li><strong>进展可能快过人类的控制能力。</strong> 每项算力倍增技术都会带来更强大的模型，而这些模型本身又能帮助发现更多倍增技术。如果这种循环持续下去，模型可能很快就能<a href="https://www.anthropic.com/institute/recursive-self-improvement">在没有人类干预的情况下自行构建</a>，而人类甚至无法理解正在发生什么。我的联合创始人 Dario Amodei 曾表示，任何公司这样做都“<a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2">危险且不明智</a>”，我对此表示赞同。运行这一循环的地方越多，就越难以控制。</li><li><strong>中国可能迎头赶上。</strong> 最强大的 AI 应当在民主国家研发，因为这些国家对政府权力设有制衡。美国实验室领先于最优秀的中国模型的时间通常不超过六到 12 个月，而这一领先优势取决于芯片和算法。芯片出口管制仍然重要，但如我前面所说，算法更难遏制扩散。中国实验室曾尝试通过用 Claude 的回答训练模型来追赶。我们已经建立了防护机制，<a href="https://www.anthropic.com/news/distillation-defenses">让这种做法更难实现</a>。但如果这些实验室能用 Claude 找到自己的算力倍增技术，就完全不需要从我们这里复制了。</li></ul>
-<p>更广泛地说，放慢 AI 发展的步伐能给行业和社会时间，就共同规则达成一致，也能让安全工作跟上能力发展的步伐。如果 Claude 让更多开发者推动前沿发展，尤其是在优先事项和法律各不相同的实验室和政府之间，<a href="https://darioamodei.com/post/we-must-pace-the-frontier">把握前沿发展节奏</a>就会更加困难。</p>
-<h3>我们的做法</h3>
-<p><strong>启用屏蔽并回退。</strong> 从下一款 Opus 模型开始，我们将屏蔽所有模型规模下与 LLM 预训练数据、tokenizer、模型架构、优化器和扩展相关的工作。我们先从这些领域着手，因为我们认为它们的风险最高。在下一款 Opus 模型上，大多数强化学习（RL）和 kernel 工作不会被屏蔽，但我们预计未来的模型会增加更多屏蔽，可能包括对 RL 工作的屏蔽。屏蔽会向用户明确显示。在我们的应用中，被屏蔽的工作会自动回退到较早版本的 Claude；API 开发者可以选择启用这一功能。</p>
-<p>默认情况下，屏蔽适用于所有用户，部分原因是我们经常无法判断请求来自谁，部分原因是算力倍增技术传播得很快。如果一家初创公司或独立研究人员在早上发布了一项倍增技术，世界各地的实验室可能下午就开始使用。这意味着一些正当的研究会被屏蔽，有时甚至会误屏蔽一些无关工作。这并非对任何人所做工作的评判，我们正在努力提高屏蔽的准确性。</p>
-<p><strong>训练调整。</strong> 我们还在限制每款新模型在开发预训练方法、AI 架构和 kernel 方面的能力提升幅度。在 kernel 等领域，采用训练调整而不是屏蔽，使我们能够支持更多相关工作，例如用于视频游戏的 GPU 代码。这也让用户能在更多领域受益于新模型更强的推理、编码和 agentic 能力。对于风险最高的工作，我们发现仅靠训练调整不足以充分降低风险，因此还会将屏蔽作为“纵深防御”手段。我承认，11 月发布 Fable 5.2 时，我们披露了训练调整，却没有详细说明；这也是我撰写本文的部分原因。</p>
-<p>我们的训练调整不会由特定请求触发。它们是模型本身的一部分，因此始终存在。它们通过限制 Claude 掌握的信息来影响能力，不会针对 Claude 的行为方式。我们已谨慎确保，这些调整对上述特定 AI 研发工作之外的行为和能力影响极小。在内部评估中，Fable 5.2 的诚实程度至少不逊于未采用这些调整训练的版本；在幻觉、通用编码和传统机器学习方面，两者的差异则处于噪声范围内。</p>
-<p><em>图 1：诚实度和幻觉评分：Fable 5.2 的诚实度评分至少与未采用这些调整训练的版本相当，幻觉评分的差异处于噪声范围内。</em></p>
-<p><em>图 2：编码和传统机器学习评分：Fable 5.2 的评分与未采用这些调整训练的版本相比，差异处于噪声范围内。</em></p>
-<p>Claude 的行为仍可能偏离我们的预期。有时它过于谨慎，会要求并不需要的审批，或者在完成任务前就停止。我们正努力在未来的模型中减少这些问题，但现有证据并不表明这些问题是我们针对 LLM 研究工作的安全措施所致，因为未采用这些调整训练的模型也会出现这些行为。</p>
-<h3>那我们自己的工作呢？</h3>
-<p>我们也会用 AI 构建 AI，因此同样面临这些风险。但我们的研究模型没有上述限制，所以有人可能会合理地质疑，我们是不是把某项能力留给自己。我理解这种怀疑，但我们对已发布的模型施加这些限制是出于安全考虑，而且这也带来了商业成本：我们无法为客户重视的某些用途提供服务。</p>
-<p>已发布模型与内部模型的区别在于，我们能如何应对相关风险。当我们的模型帮助我们找到一项算力倍增技术时，我们可以对其加以保护，用它测试构建出的模型，并在必要时放慢进度。而当已发布的模型帮助其他人找到一项倍增技术时，我们就无法采取这些措施。</p>
-<p>许多危险源于研究成果扩散的风险，因此我们一直在努力<a href="https://www.anthropic.com/dec-2026-aird-risk-update">加强模型和算法的安全防护</a>。我们将下一次主要预训练至少<a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2#voluntary-actions-taken-by-anthropic-towards-these-principles">推迟了六周</a>，主要是为了改善模型权重安全和对齐工作；我们还在测试一项<a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2#voluntary-actions-taken-by-anthropic-towards-these-principles">14 天等待期</a>，规定在将新的前沿模型用于能力研究前须等待 14 天。我们还向外部评估人员提供对系统的<a href="https://www.anthropic.com/news/an-update-on-independent-evaluators">类似员工的访问权限</a>，让他们检查我们的安全与安保工作。</p>
-<p>这些举措都是自愿采取的。我们更希望它们不是自愿的：我们<a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2#proposed-principles-for-ai-legislation">支持相关法律</a>，要求所有前沿开发者（包括我们自己）遵守相关规定，例如设立 60–90 天的等待期，并赋予政府叫停训练或模型发布的权力。</p>
-<p>虽然我们无法阻止每项进展扩散，但如果每位开发者都正面应对这些问题，AI 加速发展带来的风险就会大幅降低。每位前沿开发者都应披露其已发布模型可能如何加速 AI 研究，以及他们正在采取哪些措施应对这些风险。</p>]]></content:encoded>
+<p>我们将扩大对使用 Claude 开展 AI 研究的防护措施。从下一款 Opus 模型开始，我们会阻止有关预训练的研究。预训练是构建大语言模型（LLM）的第一阶段。自 Claude Fable 5.2 发布以来，我们也有针对性地调整了公开发布模型的训练方式，放缓每一代模型在大语言模型研发方面的能力提升。这两项措施旨在让这些模型在这一领域的能力不显著超出 Claude Opus 5.5。</p>
+<p>我们并不是要阻止所有 AI 研究。针对大语言模型之外的模型（例如金融模型、推荐系统或反欺诈工具）开展编程和机器学习工作，不在限制范围内。不过，拦截不可能完全准确，有些本来不打算阻止的工作也可能被标记，尤其是与大语言模型训练相关的工作。拦截会对用户可见，遇到拦截时，用户可以用较早的 Claude 模型继续这项工作。</p>
+<p>AI 越来越擅长寻找能让 AI 变得更强的算法。这些算法一旦被发现，便很难不外泄。我不希望 Claude 帮助构建没有防护措施的危险模型，也不希望它助长人类无法控制的智能爆炸。我也不希望 Claude 帮助中国政府等威权政府缩小与民主国家的差距。</p>
+<p>我们不会训练 Claude 去破坏工作、隐藏能力或误导用户。有些人怀疑我们这样做了，其中一部分责任在我们：6 月，我们推出了一项防护措施，会降低 Claude 的响应能力，却没有告知用户何时影响了他们的请求。我们这么做，是为了更精准地限定措施的适用范围，减少误判并尽快上线。我们随后很快<a href="https://x.com/ClaudeDevs/status/2064949876463645026?a=T4RC8V4hwjKtzwBTvr4&amp;s=20">更新了这一机制</a>，明确显示已回退到较早的模型，但不告知用户就触发防护措施，本身是个错误的决定。</p>
+<p>与那项防护措施不同，训练上的调整不是由特定请求触发的。它们是模型本身的一部分，通过限制 Claude 知道的内容，放缓它在这些领域的进步，而不是针对它的行为方式。</p>
+<p>我们预计这种做法不会受欢迎，也知道它已经让部分客户感到沮丧。但我们认为，为了安全，这样做是对的，也是降低 AI 研发加速风险的一种重要方式。我们的内部研究模型不受这些限制，原因将在下文说明。</p>
+<h3>为什么限制 Claude 的 AI 研究能力</h3>
+<p>提升 AI 模型能力的一种办法是增加算力。另一种办法是改进算法，让它用更少的芯片完成同样的工作。这类改进称为<em>算力乘数</em>（compute multipliers，CM）。研究人员经常发现效果较小的算力乘数。中等规模的算力乘数，可能将模型达到给定能力水平所需的芯片数量减半。这些效果还能叠加：如果三个乘数分别让算力需求减半，合起来就会降到原来的八分之一。<a href="https://x.com/Sam_McCandlish/status/2128885908955160845">正如我以前写过的</a>，更好的算法，是训练我们的模型所需算力远低于人们普遍预期的重要原因。</p>
+<p>高性能芯片只能在少数高度专业化的工厂制造，因此相对容易控制其流向。但算力乘数是想法。低成本实验就可能发现它们，发表论文、泄露消息、分享代码，甚至研究人员跳槽，都可能让它们传播出去。一旦公开，就无法收回。</p>
+<p>各实验室都严密保护自己的算力乘数。过去，要发现它们，需要有经验的研究人员做大量工作；如今，模型越来越擅长这件事，可能让更多开发者用更少算力构建高能力模型。过去人类需要一年多才能找到的乘数，现在最先进的 AI 模型可能只需几小时就能找到。</p>
+<p>如果算力乘数变得容易发现，主要会带来三种风险：</p>
+<ul><li><strong>危险模型可能扩散。</strong> 我们努力阻止人们用 Claude 制造生物武器或发动网络攻击。但如果他们可以直接用 Claude 构建一个不会拒绝这类请求的高能力新模型，这些控制措施的作用就有限了。</li><li><strong>发展速度可能超出人类的控制。</strong> 每个算力乘数都会催生更强的模型，而这些模型又可以帮助发现更多乘数。如果这一循环继续下去，模型很快可能<a href="https://www.anthropic.com/institute/recursive-self-improvement">无需人类干预就能构建自己</a>，人类甚至不知道发生了什么。我的联合创始人 Dario Amodei 说过，任何公司这么做都是「<a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2">危险且不明智的</a>」，我同意这种看法。在越多地方运行这种循环，就越难控制它。</li><li><strong>中国可能赶上来。</strong> 最强大的 AI 应当在政府权力受到制衡的民主国家开发。美国实验室领先中国最先进模型的时间很少超过 6 到 12 个月，这一优势建立在芯片和算法上。芯片出口管制仍然重要，但正如前面所说，算法更难限制传播。中国一些实验室曾试图用 Claude 的回答训练模型以缩小差距。我们已部署<a href="https://www.anthropic.com/news/distillation-defenses">提高这种做法难度的防护措施</a>。但如果这些实验室能用 Claude 找到自己的算力乘数，就根本不必复制我们的回答。</li></ul>
+<p>从更广的角度看，放慢 AI 发展速度，能让行业和社会有时间就共同规则达成一致，也能让安全工作有时间跟上能力的提升。如果 Claude 让更多开发者得以推进技术前沿，而这些实验室或政府的优先事项和法律又各不相同，就更难<a href="https://darioamodei.com/post/we-must-pace-the-frontier">把握前沿研发节奏</a>。</p>
+<h3>我们正在采取哪些措施</h3>
+<p><strong>拦截并回退。</strong> 从下一款 Opus 模型开始，我们会阻止涉及各种规模的大语言模型预训练数据、分词器、模型架构、优化器和扩展规模的工作。我们先从这些领域着手，因为我们认为它们风险最高。下一款 Opus 不会拦截大部分强化学习（RL）和计算内核相关工作，但我们预计会在未来模型中扩大拦截范围，可能包括强化学习。拦截会对用户可见。在我们的应用中，被拦截的工作会自动回退到较早的 Claude 模型，API 开发者也可以选择启用这一机制。</p>
+<p>默认情况下，拦截适用于所有用户。一方面是因为我们常常无法确认请求者的身份，另一方面则是因为算力乘数传播得很快。某家初创公司或某位独立研究人员上午发布一个乘数，当天下午世界各地的实验室就可能已经开始使用它。这意味着一部分正当研究会被拦截，有时连无关工作也会受到影响。这不是对任何人工作的评判。我们正在努力提升拦截的准确性。</p>
+<p><strong>调整训练。</strong> 我们也在限制每一代模型在开发预训练方法、AI 架构和计算内核方面的能力提升幅度。以内核为例，调整训练而不是拦截，让我们能继续支持更多相邻领域的工作，如电子游戏的 GPU 代码。这也让用户能在更多领域用上新模型更强的推理、编程和 agent 能力。对于风险最高的工作，我们发现单靠训练调整仍不足以充分降低风险，因此也采用拦截作为「纵深防御」。我承认，11 月发布 Fable 5.2 时，我们虽披露了训练调整，却没有详细说明。这也是我写这篇文章的部分原因。</p>
+<p>这些训练调整不是由特定请求触发的。它们是模型本身的一部分，始终存在。它们通过限制 Claude 知道的内容来影响能力，而不是针对它的行为方式。我们仔细控制了这些调整的影响，力求把对上述特定 AI 研发之外的行为和能力的影响降至最低。在内部评估中，Fable 5.2 的诚实性至少与未经这些调整的版本相当；在幻觉、一般编程和传统机器学习工作上的表现差异，则在测量噪声范围内。</p>
+<p><em>图 1：诚实性和幻觉评测。Fable 5.2 的诚实性得分至少与未经这些调整的版本相当，幻觉得分差异在测量噪声范围内。</em></p>
+<p><em>图 2：编程和传统机器学习评测。Fable 5.2 与未经这些调整的版本得分差异在测量噪声范围内。</em></p>
+<p>Claude 仍有可能出现我们并不希望看到的行为。有时它过于谨慎，要求不必要的批准，或在完成工作前就停下来。我们正在努力减少未来模型中的这类问题，但目前的证据并不表明它们是大语言模型研究防护措施造成的，因为没有这些调整的模型也会出现这些行为。</p>
+<h3>我们自己的研究又如何？</h3>
+<p>我们也用 AI 构建 AI，我们自身的工作也面临同样的风险。但内部研究模型不受上述限制，因此人们质疑我们把这项能力留给自己，是可以理解的。我理解这种疑虑，但我们出于安全考虑对发布模型设限，而且这样做也有商业代价：我们无法满足部分客户看重的使用场景。</p>
+<p>发布模型和内部模型的区别，在于我们能对风险采取什么措施。当模型帮助我们发现某个算力乘数时，我们可以保护这一发现，测试用它构建的模型，并在必要时放慢进度。当已发布的模型帮助别人发现一个算力乘数时，我们就无法做到这些。</p>
+<p>危险很大一部分来自研究发现可能扩散，因此我们一直在努力<a href="https://www.anthropic.com/dec-2026-aird-risk-update">加强模型和算法的安全保护</a>。我们将<a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2#voluntary-actions-taken-by-anthropic-towards-these-principles">下一轮重大预训练至少推迟六周</a>，主要是为了改善模型权重安全和对齐。我们也在试行<a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2#voluntary-actions-taken-by-anthropic-towards-these-principles">14 天等待期</a>，在此之后才将新的前沿模型用于能力研究。我们还向外部评估人员提供<a href="https://www.anthropic.com/news/an-update-on-independent-evaluators">接近员工级别的系统访问权限</a>，以便他们检查我们的安全与防护工作。</p>
+<p>这些措施都是自愿的。我们希望它们不只是自愿措施：我们<a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2#proposed-principles-for-ai-legislation">支持适用于包括我们在内的所有前沿模型开发者的法律</a>，例如规定 60 到 90 天的等待期，并赋予政府阻止训练或发布模型的权力。</p>
+<p>我们无法阻止每项进展传播，但如果每家开发者都正面应对这些问题，AI 研发提速带来的风险就会小得多。每家前沿模型开发者都应披露，公开发布的模型可能如何加速 AI 研究，以及自己正在怎样应对相关风险。</p>]]></content:encoded>
     </item>
     <item>
       <title>为符合条件的客户提供零数据保留和 Enterprise Frontier Safeguards</title>

@@ -17,31 +17,31 @@
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=jina_ai/cf5f1b5969e7&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=jina_ai/cf5f1b5969e7&amp;lang=en">English</a></p>
 <p>star</p>
 <p>新闻稿</p>
-<p>December 19, 2026</p>
-<h1>jina-embeddings-v5.1-omni：同等规模下更强的图像、音频和视频 Embedding</h1>
-<p>同等规模下更强的 v5-omni，每个训练阶段都经过递归自我改进（RSI）调优。</p>
+<p>2026 年 12 月 19 日</p>
+<h1>jina-embeddings-v5.1-omni：同样大小下更强的图像、音频和视频嵌入；通过递归自我改进（RSI）调优每个训练阶段，打造同样大小下更强的 v5-omni</h1>
+<p>模型规模不变，v5-omni 的表现更强。每个训练阶段都经过递归自我改进（RSI）调优。</p>
 <p><img src="https://jina.ai/blog-banner/jina-embeddings-v5-1-omni-stronger-image-audio-and-video-embeddings-at-the-same-size.anim.webp" alt="jina-embeddings-v5.1-omni"></p>
 <p><img src="https://cms.jina.ai/content/images/2022/08/Jjqb-JeY_400x400.jpg" alt="Jina AI"></p>
-<p>Jina AI • 阅读需 9 分钟</p>
-<p>jina-embeddings-v5.1-omni - jinaai Collection</p>
-<p>用于文本、图像、视频和音频的多模态 Embedding。Nano 和 Small 均支持检索、分类、聚类和文本匹配。</p>
-<p><img src="https://cms.jina.ai/content/images/icon/favicon-5.ico" alt=""> jinaai Collection</p>
+<p>Jina AI · 阅读约需 9 分钟</p>
+<p>jina-embeddings-v5.1-omni：jinaai 模型合集</p>
+<p>支持文本、图像、视频和音频的多模态嵌入。Nano 和 Small 均支持检索、分类、聚类和文本匹配。</p>
+<p><img src="https://cms.jina.ai/content/images/icon/favicon-5.ico" alt="">jinaai 模型合集</p>
 <p><img src="https://cdn-thumbnails.huggingface.co/social-thumbnails/collections/jinaai/jina-embeddings-v51-omni-6b2576e49f37e99b5653e0e7.png" alt=""></p>
-<p>今天，我们发布 <a href="https://jina.ai/?sui&amp;model=jina-embeddings-v5.1-omni-nano">jina-embeddings-v5.1-omni-nano</a>（0.95B）和 <a href="https://jina.ai/?sui&amp;model=jina-embeddings-v5.1-omni-small">jina-embeddings-v5.1-omni-small</a>（1.56B），它们是 <code>jina-embeddings-v5-omni</code> 的后续版本。两款模型都能将文本、图像、视觉文档、视频和音频映射到同一个表示空间，同时保持 v5-omni 的架构和参数量不变。在 MTEB Multilingual v2、MIEB、MAEB、MVEB 和 MMEB-V3 上，nano 的平均分提高 5.3 分，达到 53.3；small 提高 3.3 分，达到 56.2。视频方面提升最大，nano 提高 12.0 分，small 提高 8.4 分；多语言文本和视觉文档检索则维持在 v5-omni 的水平。</p>
-<p>检索任务的文本 Embedding 与 <code>jina-embeddings-v5-omni</code> 和 <code>jina-embeddings-v5-text</code> 完全相同，因此现有文本索引仍然有效，只需为图像、音频和视频内容生成新的 Embedding。两款模型均已在 Hugging Face 上提供，所有任务都有 GGUF 和 MLX 构建版本，也可通过 Jina Embedding API 使用。</p>
-<p>下图展示了各项基准测试的平均分与激活参数量的关系，并用箭头标出每种规模下从 v5-omni 到 v5.1-omni 的变化。</p>
-<p>在 MTEB Multilingual v2（文本，131 项任务）、MIEB（图像，130 项任务）、MAEB（音频，30 项任务）和 MVEB（视频，23 项任务）上的平均任务得分与激活参数量的关系（对数刻度）。绿色虚线连接支持全部四种模态的 Pareto 最优模型。</p>
-<p>下表列出了各项得分，单位为分；每列最高值以粗体标出。MMEB-V3 涵盖所有模态的 190 项任务。</p>
-<table><thead><tr><th>Model</th><th>Params</th><th>MTEB</th><th>MIEB</th><th>MAEB</th><th>MVEB</th><th>MMEB-V3</th><th>Mean</th></tr></thead><tbody><tr><td><a href="https://jina.ai/?sui&amp;model=jina-embeddings-v5.1-omni-small">jina-embeddings-v5.1-omni-small</a></td><td>1.56B</td><td><strong>67.1</strong></td><td>60.2</td><td>55.1</td><td>55.2</td><td>43.5</td><td>56.2</td></tr><tr><td><a href="https://jina.ai/?sui&amp;model=jina-embeddings-v5.1-omni-nano">jina-embeddings-v5.1-omni-nano</a></td><td>0.95B</td><td>65.5</td><td>55.4</td><td>53.9</td><td>49.5</td><td>42.2</td><td>53.3</td></tr><tr><td><a href="https://jina.ai/?sui&amp;model=jina-embeddings-v5-omni-small">jina-embeddings-v5-omni-small</a></td><td>1.56B</td><td>67.0</td><td>58.2</td><td>50.4</td><td>46.8</td><td>42.3</td><td>52.9</td></tr><tr><td><a href="https://jina.ai/?sui&amp;model=jina-embeddings-v5-omni-nano">jina-embeddings-v5-omni-nano</a></td><td>0.95B</td><td>65.5</td><td>47.9</td><td>50.1</td><td>37.5</td><td>39.0</td><td>48.0</td></tr><tr><td>EmbeddingGemma 2</td><td>0.74B</td><td>60.5</td><td>60.0</td><td>49.3</td><td>54.6</td><td>42.3</td><td>53.4</td></tr><tr><td>BidirLM-Omni-2.5B-Embedding</td><td>2.45B</td><td>63.5</td><td>54.4</td><td>52.4</td><td>52.5</td><td>40.8</td><td>52.7</td></tr><tr><td>LCO-Embedding-Omni-3B</td><td>4.70B</td><td>57.4</td><td>61.7</td><td>52.3</td><td>55.6</td><td>45.2</td><td>54.4</td></tr><tr><td>Ovis-Omni-Embedding-3B</td><td>4.70B</td><td>60.2</td><td>60.9</td><td><strong>61.1</strong></td><td><strong>66.3</strong></td><td><strong>57.4</strong></td><td><strong>61.2</strong></td></tr><tr><td>LCO-Embedding-Omni-7B</td><td>8.93B</td><td>59.5</td><td><strong>63.7</strong></td><td>53.5</td><td>58.4</td><td>46.7</td><td>56.4</td></tr><tr><td>e5-omni-7B</td><td>8.93B</td><td>58.1</td><td>61.6</td><td>52.5</td><td>55.5</td><td>48.0</td><td>55.1</td></tr></tbody></table>
-<p>在 MTEB 上取得 67.1 分的 <a href="https://jina.ai/?sui&amp;model=jina-embeddings-v5.1-omni-small">jina-embeddings-v5.1-omni-small</a> 在所有对比模型中多语言文本得分最高，<a href="https://jina.ai/?sui&amp;model=jina-embeddings-v5.1-omni-nano">jina-embeddings-v5.1-omni-nano</a> 则以 65.5 分紧随其后。与 0.74B 的 EmbeddingGemma 2 相比，small 在 MTEB、MIEB、MAEB 和 MVEB 上得分更高，nano 则在 MTEB 和 MAEB 上得分更高。在 MMEB-V3 的 24 项 VisDoc 任务中，视觉文档检索得分从 nano 的 72.4 提高到 72.5，从 small 的 71.9 提高到 73.1。</p>
+<p>今天我们发布 <a href="https://jina.ai/?sui&amp;model=jina-embeddings-v5.1-omni-nano">jina-embeddings-v5.1-omni-nano</a>（9.5 亿参数）和 <a href="https://jina.ai/?sui&amp;model=jina-embeddings-v5.1-omni-small">jina-embeddings-v5.1-omni-small</a>（15.6 亿参数），接续 <code>jina-embeddings-v5-omni</code>。两款模型沿用 v5-omni 的架构和参数量，将文本、图像、视觉文档、视频和音频嵌入同一表征空间。在 MTEB Multilingual v2、MIEB、MAEB、MVEB 和 MMEB-V3 五项基准测试中，nano 的均分提高 5.3 分至 53.3，small 提高 3.3 分至 56.2。视频提升最大，nano 提高 12.0 分，small 提高 8.4 分；多语言文本和视觉文档检索则保持在 v5-omni 的水平。</p>
+<p>用于检索的文本嵌入与 <code>jina-embeddings-v5-omni</code> 和 <code>jina-embeddings-v5-text</code> 完全一致，因此已有文本索引继续有效，只需重新为图像、音频和视频生成嵌入。两款模型均已在 Hugging Face 上提供，各任务都有 GGUF 和 MLX 版本，也可通过 Jina Embedding API 使用。</p>
+<p>下图将各基准的均分与活跃参数量对照绘制；每个规模上的箭头都从 v5-omni 指向 v5.1-omni。</p>
+<p>MTEB Multilingual v2（文本，131 项任务）、MIEB（图像，130 项任务）、MAEB（音频，30 项任务）和 MVEB（视频，23 项任务）的平均任务得分与活跃参数量的关系（对数刻度）。绿色虚线连接支持全部四种模态的帕累托最优模型。</p>
+<p>下表列出完整得分，粗体表示各列最高分。MMEB-V3 涵盖所有模态，共 190 项任务。</p>
+<table><thead><tr><th>模型</th><th>参数量</th><th>MTEB</th><th>MIEB</th><th>MAEB</th><th>MVEB</th><th>MMEB-V3</th><th>均分</th></tr></thead><tbody><tr><td><a href="https://jina.ai/?sui&amp;model=jina-embeddings-v5.1-omni-small">jina-embeddings-v5.1-omni-small</a></td><td>1.56B</td><td><strong>67.1</strong></td><td>60.2</td><td>55.1</td><td>55.2</td><td>43.5</td><td>56.2</td></tr><tr><td><a href="https://jina.ai/?sui&amp;model=jina-embeddings-v5.1-omni-nano">jina-embeddings-v5.1-omni-nano</a></td><td>0.95B</td><td>65.5</td><td>55.4</td><td>53.9</td><td>49.5</td><td>42.2</td><td>53.3</td></tr><tr><td><a href="https://jina.ai/?sui&amp;model=jina-embeddings-v5-omni-small">jina-embeddings-v5-omni-small</a></td><td>1.56B</td><td>67.0</td><td>58.2</td><td>50.4</td><td>46.8</td><td>42.3</td><td>52.9</td></tr><tr><td><a href="https://jina.ai/?sui&amp;model=jina-embeddings-v5-omni-nano">jina-embeddings-v5-omni-nano</a></td><td>0.95B</td><td>65.5</td><td>47.9</td><td>50.1</td><td>37.5</td><td>39.0</td><td>48.0</td></tr><tr><td>EmbeddingGemma 2</td><td>0.74B</td><td>60.5</td><td>60.0</td><td>49.3</td><td>54.6</td><td>42.3</td><td>53.4</td></tr><tr><td>BidirLM-Omni-2.5B-Embedding</td><td>2.45B</td><td>63.5</td><td>54.4</td><td>52.4</td><td>52.5</td><td>40.8</td><td>52.7</td></tr><tr><td>LCO-Embedding-Omni-3B</td><td>4.70B</td><td>57.4</td><td>61.7</td><td>52.3</td><td>55.6</td><td>45.2</td><td>54.4</td></tr><tr><td>Ovis-Omni-Embedding-3B</td><td>4.70B</td><td>60.2</td><td>60.9</td><td><strong>61.1</strong></td><td><strong>66.3</strong></td><td><strong>57.4</strong></td><td><strong>61.2</strong></td></tr><tr><td>LCO-Embedding-Omni-7B</td><td>8.93B</td><td>59.5</td><td><strong>63.7</strong></td><td>53.5</td><td>58.4</td><td>46.7</td><td>56.4</td></tr><tr><td>e5-omni-7B</td><td>8.93B</td><td>58.1</td><td>61.6</td><td>52.5</td><td>55.5</td><td>48.0</td><td>55.1</td></tr></tbody></table>
+<p><a href="https://jina.ai/?sui&amp;model=jina-embeddings-v5.1-omni-small">jina-embeddings-v5.1-omni-small</a> 的 MTEB 得分为 67.1，多语言文本得分在所有对比模型中最高；<a href="https://jina.ai/?sui&amp;model=jina-embeddings-v5.1-omni-nano">jina-embeddings-v5.1-omni-nano</a> 以 65.5 分紧随其后。相比 7.4 亿参数的 EmbeddingGemma 2，small 在 MTEB、MIEB、MAEB 和 MVEB 上得分更高，nano 则在 MTEB 和 MAEB 上得分更高。在 MMEB-V3 的 24 项 VisDoc 视觉文档检索任务上，nano 从 72.4 升至 72.5，small 从 71.9 升至 73.1。</p>
 <h2><a href="https://jina.ai/news/jina-embeddings-v5-1-omni-stronger-image-audio-and-video-embeddings-at-the-same-size/#architecture"><em>tag</em></a>架构</h2>
-<p>v5.1-omni 使用 v5-omni 的推理架构，没有任何改动。nano 中，12 层双向 EuroBERT 文本塔（212M 参数）读取来自 88M 视觉编码器和 635M Qwen2.5-Omni 音频编码器的 token 序列，二者各自通过一个 projector 连接。small 则将同一音频编码器与 28 层文本塔（596M）和 306M 视觉编码器配对。Embedding 是经过 L2 归一化的最后一个 token 的隐藏状态：nano 为 768 维，small 为 1024 维；Matryoshka 截断最低可至 32 维。每款模型都配有四个任务适配器，分别用于检索、文本匹配、聚类和分类。</p>
-<p>两个版本的区别在于训练了哪些参数。v5-omni 只训练了模态 projector。如下方第一张表所示，v5.1-omni 还训练了视觉和音频编码器内部的 LoRA 适配器，并针对部分任务训练了文本塔 LoRA。四项任务仅共享冻结的基础权重，因此训练后的适配器可以合并为每种规模对应的单个检查点。在推理时，将启用的任务 LoRA 合并进基础塔，nano 的激活参数量为 948M，small 为 1,559M，与 v5-omni 相同。第二张表概述了规格。</p>
-<table><thead><tr><th>Component</th><th><code>jina-embeddings-v5-omni</code></th><th><code>jina-embeddings-v5.1-omni</code></th></tr></thead><tbody><tr><td>Text-tower LoRA</td><td>冻结（来自 v5-text）</td><td>nano 上训练 2 项任务，small 上训练 3 项</td></tr><tr><td>Vision projector（2 层 MLP）</td><td>训练第二层</td><td>两层均训练</td></tr><tr><td>Audio projector</td><td>已训练</td><td>继续训练</td></tr><tr><td>Modality-delimiter tokens</td><td>已训练</td><td>继续训练</td></tr><tr><td>Vision-encoder LoRA</td><td>无</td><td>已训练</td></tr><tr><td>Audio-encoder LoRA</td><td>无</td><td>nano 上为 2 项任务训练，small 上为 4 项任务训练</td></tr></tbody></table>
-<table><thead><tr><th>Feature</th><th><a href="https://jina.ai/?sui&amp;model=jina-embeddings-v5.1-omni-small">jina-embeddings-v5.1-omni-small</a></th><th><a href="https://jina.ai/?sui&amp;model=jina-embeddings-v5.1-omni-nano">jina-embeddings-v5.1-omni-nano</a></th></tr></thead><tbody><tr><td>Base model</td><td><a href="https://jina.ai/?sui&amp;model=jina-embeddings-v5-omni-small">jina-embeddings-v5-omni-small</a></td><td><a href="https://jina.ai/?sui&amp;model=jina-embeddings-v5-omni-nano">jina-embeddings-v5-omni-nano</a></td></tr><tr><td>Active parameters</td><td>1.56B</td><td>0.95B</td></tr><tr><td>Modalities</td><td>文本、图像、音频、视频、PDF</td><td>文本、图像、音频、视频、PDF</td></tr><tr><td>Embedding dimensions</td><td>1024</td><td>768</td></tr><tr><td>Matryoshka dimensions</td><td>32, 64, 128, 256, 512, 768, 1024</td><td>32, 64, 128, 256, 512, 768</td></tr><tr><td>Max sequence length</td><td>32768 tokens</td><td>8192 tokens</td></tr><tr><td>Text tower</td><td>28 层，596M</td><td>12 层 EuroBERT，212M</td></tr><tr><td>Vision encoder</td><td>306M</td><td>88M</td></tr><tr><td>Audio encoder</td><td>Qwen2.5-Omni，635M</td><td>Qwen2.5-Omni，635M</td></tr><tr><td>Tasks</td><td>检索、文本匹配、聚类、分类</td><td>检索、文本匹配、聚类、分类</td></tr><tr><td>Text embeddings identical to v5-omni</td><td>检索</td><td>检索、聚类</td></tr><tr><td>Pooling</td><td>Last-token</td><td>Last-token</td></tr><tr><td>License</td><td>CC BY-NC 4.0</td><td>CC BY-NC 4.0</td></tr></tbody></table>
-<h2><a href="https://jina.ai/news/jina-embeddings-v5-1-omni-stronger-image-audio-and-video-embeddings-at-the-same-size/#getting-started"><em>tag</em></a>快速入门</h2>
+<p>v5.1-omni 完全沿用 v5-omni 的推理架构。nano 使用 12 层双向 EuroBERT 文本塔（2.12 亿参数），读取来自 8800 万参数的视觉编码器和 6.35 亿参数的 Qwen2.5-Omni 音频编码器的 token 序列。两个编码器各通过一个投影层与文本塔相连。small 使用同一个音频编码器，搭配 28 层文本塔（5.96 亿参数）和 3.06 亿参数的视觉编码器。嵌入取最后一个 token 的隐藏状态并做 L2 归一化：nano 为 768 维，small 为 1024 维；Matryoshka 截断最低可到 32 维。每款模型均带有四个任务适配器，分别用于检索、文本匹配、聚类和分类。</p>
+<p>两个版本的区别在于训练了哪些参数。v5-omni 只训练模态投影层。v5.1-omni 还训练视觉与音频编码器内部的 LoRA 适配器，并在部分任务中训练文本塔的 LoRA，详见下方第一张表。四个任务只共用冻结的基础权重，因此训练好的适配器可按模型规模合并到同一个检查点。推理时将当前任务的 LoRA 合并到基础网络，nano 的活跃参数量仍是 9.48 亿，small 仍是 15.59 亿，与 v5-omni 相同。第二张表汇总了模型规格。</p>
+<table><thead><tr><th>组件</th><th><code>jina-embeddings-v5-omni</code></th><th><code>jina-embeddings-v5.1-omni</code></th></tr></thead><tbody><tr><td>文本塔 LoRA</td><td>冻结（沿用 v5-text）</td><td>nano 为 2 项任务训练，small 为 3 项</td></tr><tr><td>视觉投影层（两层 MLP）</td><td>训练第二层</td><td>两层都训练</td></tr><tr><td>音频投影层</td><td>已训练</td><td>继续训练</td></tr><tr><td>模态分隔 token</td><td>已训练</td><td>继续训练</td></tr><tr><td>视觉编码器 LoRA</td><td>无</td><td>已训练</td></tr><tr><td>音频编码器 LoRA</td><td>无</td><td>nano 为 2 项任务训练，small 为 4 项</td></tr></tbody></table>
+<table><thead><tr><th>特性</th><th><a href="https://jina.ai/?sui&amp;model=jina-embeddings-v5.1-omni-small">jina-embeddings-v5.1-omni-small</a></th><th><a href="https://jina.ai/?sui&amp;model=jina-embeddings-v5.1-omni-nano">jina-embeddings-v5.1-omni-nano</a></th></tr></thead><tbody><tr><td>基础模型</td><td><a href="https://jina.ai/?sui&amp;model=jina-embeddings-v5-omni-small">jina-embeddings-v5-omni-small</a></td><td><a href="https://jina.ai/?sui&amp;model=jina-embeddings-v5-omni-nano">jina-embeddings-v5-omni-nano</a></td></tr><tr><td>活跃参数量</td><td>15.6 亿</td><td>9.5 亿</td></tr><tr><td>模态</td><td>文本、图像、音频、视频、PDF</td><td>文本、图像、音频、视频、PDF</td></tr><tr><td>嵌入维度</td><td>1024</td><td>768</td></tr><tr><td>Matryoshka 维度</td><td>32, 64, 128, 256, 512, 768, 1024</td><td>32, 64, 128, 256, 512, 768</td></tr><tr><td>最大序列长度</td><td>32768 token</td><td>8192 token</td></tr><tr><td>文本塔</td><td>28 层，5.96 亿参数</td><td>12 层 EuroBERT，2.12 亿参数</td></tr><tr><td>视觉编码器</td><td>3.06 亿参数</td><td>8800 万参数</td></tr><tr><td>音频编码器</td><td>Qwen2.5-Omni，6.35 亿参数</td><td>Qwen2.5-Omni，6.35 亿参数</td></tr><tr><td>任务</td><td>检索、文本匹配、聚类、分类</td><td>检索、文本匹配、聚类、分类</td></tr><tr><td>文本嵌入与 v5-omni 一致的任务</td><td>检索</td><td>检索、聚类</td></tr><tr><td>池化</td><td>最后一个 token</td><td>最后一个 token</td></tr><tr><td>许可证</td><td>CC BY-NC 4.0</td><td>CC BY-NC 4.0</td></tr></tbody></table>
+<h2><a href="https://jina.ai/news/jina-embeddings-v5-1-omni-stronger-image-audio-and-video-embeddings-at-the-same-size/#getting-started"><em>tag</em></a>快速上手</h2>
 <h3><a href="https://jina.ai/news/jina-embeddings-v5-1-omni-stronger-image-audio-and-video-embeddings-at-the-same-size/#jina-embedding-api"><em>tag</em></a>Jina Embedding API</h3>
-<p>请求格式与 v5-omni 相同。每个输入项都是一个以类型为键的对象，单个请求中可以混合不同类型。</p>
+<p>请求格式与 v5-omni 相同。每项输入都是一个以输入类型为键的对象，同一请求可以混用不同类型。</p>
 <pre><code>curl https://api.jina.ai/v1/embeddings \
   -H &quot;Content-Type: application/json&quot; \
   -H &quot;Authorization: Bearer $JINA_API_KEY&quot; \
@@ -57,7 +57,7 @@
     ]
   }'</code></pre>
 <h3><a href="https://jina.ai/news/jina-embeddings-v5-1-omni-stronger-image-audio-and-video-embeddings-at-the-same-size/#hugging-face"><em>tag</em></a>Hugging Face</h3>
-<p>基础仓库包含全部四个任务适配器。可在加载时选择一个，也可以加载预先合并任务的仓库，例如 <code>jinaai/jina-embeddings-v5.1-omni-small-retrieval</code>。</p>
+<p>基础仓库包含全部四种任务适配器。可以在加载时选择其中一种，也可以加载已预先合并任务适配器的仓库，例如 <code>jinaai/jina-embeddings-v5.1-omni-small-retrieval</code>。</p>
 <pre><code>from sentence_transformers import SentenceTransformer
 
 model = SentenceTransformer(
@@ -76,41 +76,41 @@ aud = model.encode_document(&quot;https://huggingface.co/datasets/Narsil/asr_dum
 
 print(model.similarity(q_vec, d_vec))</code></pre>
 <h2><a href="https://jina.ai/news/jina-embeddings-v5-1-omni-stronger-image-audio-and-video-embeddings-at-the-same-size/#training"><em>tag</em></a>训练</h2>
-<p>训练从已发布的 v5-omni 检查点开始，所有共享的基础权重均保持冻结。随后，四个任务适配器分别经历三个阶段。阶段 1 训练视觉和音频 projector。阶段 2 在视觉和音频编码器内部加入 LoRA 适配器，并分别训练两个分支。由于两个分支修改的是互不重叠的参数，阶段 3 会直接合并它们，并与任务文本 LoRA 一起联合训练；训练时使用文本输入进行自蒸馏，使结果趋近于冻结的 v5-omni 检查点。阶段 1 和阶段 2 中，视觉与音频分别作为独立阶段运行，因此每个任务有五个阶段，四项任务合计 20 个阶段，如下方的阶段图所示。</p>
-<p>持续训练阶段图。阶段 0 在五个并行阶段中优化训练速度。在阶段 1 至 3 中，每个任务适配器先分别训练视觉和音频分支，再通过参数合并将它们组合起来，与文本 LoRA 联合训练。阶段 3 的检索阶段（灰色）在两种规模下都未保留，因此检索文本 LoRA 与 v5-omni 保持一致。</p>
-<p>我们设计了这个阶段图和阶段采纳规则，并使用递归自我改进（RSI）工具在其中搜索：在一台配备四块 A100-40GB GPU 的节点上，对 nano 进行了 1,920 次实验。前 300 次实验（阶段 0）用于优化自身训练代码。该工具将冻结的 LoRA 更新合并到基础权重中，缓存冻结编码器的输出，对打包的音频序列应用 FlashAttention，并在 GPU 上批量预处理媒体。合并后的改动不会改变损失，并使视觉和音频 projector 阶段的速度分别提升 2.6x 和 3.9x，projector 与编码器阶段的速度分别提升 1.7x 和 6.1x，完整模型的速度提升 2.0x。</p>
-<p>剩余的 1,620 次实验用于选择各阶段的数据混合、目标函数和超参数。RSI 工具还将合成密集型 caption、文档选择性自蒸馏，以及下文介绍的两种分类损失纳入能提升得分的阶段。每个候选方案都会在代理基准上评分；这些基准保留了五项基准测试中所有相关任务，但只嵌入不到 1% 的项目。只有当某个阶段相较其起始检查点至少提高 0.5 个代理分数，且视觉文档检索得分没有下降时，才会予以保留；两种规模下的 20 个阶段中，各有 14 个最终保留。除 Matryoshka 上限、GPU 数量和梯度缓存分块大小外，在 nano 上找到的设置无需改动即可迁移到 small。最终训练阶段耗费 nano 497 GPU-hours，small 1,721 GPU-hours。</p>
-<p>下图按类别和模态拆分了训练数据。</p>
-<p><a href="https://jina.ai/?sui&amp;model=jina-embeddings-v5.1-omni-nano">jina-embeddings-v5.1-omni-nano</a> 在保留阶段中，按数据类别和模态划分的训练 token 总量为 34.8B。Small 的分布相似，共有 29.6B 个 token。仅在 Phase 3 中出现纯文本批次。</p>
-<p>多模态批次占总 token 的 98%。最大的单一来源是合成密集描述，共 15.6B 个 token，内容是对图像、视频片段、语音、环境音和音乐的段落级描述。</p>
-<p>两种目标决定了针对特定任务的结果。在照片和视频上训练检索视觉分支，会将其阶段代理分数从 54.3 提升至 59.1，但会使视觉文档检索分数从 78.9 降至 73.9。将每个视觉批次都锚定到冻结的 v5-omni embeddings，可使文档分数保持在 79.0，但其他 111 项代理任务的分数只有 49.4。面向文档的选择性自蒸馏只对视觉文档批次应用锚定。它使文档分数保持在 78.8，其他任务达到 54.3，并取得最高阶段分数 60.5。</p>
-<p>在分类任务中，监督式对比损失会将同一类别的样例聚集在一起，而标签锚定对比损失会将每个样例拉向其类别名称的文本 embedding。前者主要提升线性探测分类效果，在八项 MIEB-lite 任务上的分数为 68.3，而非 64.4。后者主要提升零样本分类效果，即将图像与类别名称进行匹配，在十项 MMEB-V3 图像分类任务上的分数为 25.3，而非 13.5。分类阶段同时使用了这两种损失。</p>
+<p>训练从已发布的 v5-omni 检查点开始，冻结所有共享的基础权重。四个任务适配器分别经历三个阶段。第 1 阶段训练视觉和音频投影层。第 2 阶段在视觉和音频编码器内部加入 LoRA 适配器，分别训练两条分支。两条分支修改的参数互不重叠，因此第 3 阶段直接将它们合并，与对应任务的文本 LoRA 一起训练，并以冻结的 v5-omni 检查点为目标对文本输入做自蒸馏。第 1 和第 2 阶段的视觉和音频各自独立运行，因此每项任务有五个训练环节，总共 20 个，见下方流程图。</p>
+<p>持续训练流程图。第 0 阶段优化五个并行环节的训练速度。第 1 到第 3 阶段中，各任务适配器分别训练视觉和音频分支，再将两组参数取并集，与文本 LoRA 联合训练。两个模型规模都没有保留第 3 阶段的检索环节（灰色），因此检索文本 LoRA 与 v5-omni 完全一致。</p>
+<p>我们设计了这张流程图和各环节的保留规则，再用递归自我改进（RSI）框架在这个范围内搜索：在一台配备四块 A100-40GB GPU 的节点上，对 nano 进行了 1920 次实验。框架把最初 300 次实验用于改进自身的训练代码，这就是第 0 阶段。它把冻结的 LoRA 更新合入基础权重，缓存冻结编码器的输出，对打包后的音频序列应用 FlashAttention，并在 GPU 上批量预处理媒体。合并这些改动后，损失不变；视觉和音频投影层的训练速度分别达到原来的 2.6 倍和 3.9 倍，联合训练投影层和编码器时分别达到 1.7 倍和 6.1 倍，整模型则达到 2.0 倍。</p>
+<p>其余 1620 次实验用于选择每个环节的数据配比、训练目标和超参数。RSI 框架还把合成密集描述、按文档筛选的自蒸馏以及下文介绍的两种分类损失，纳入能借此提高分数的环节。每个候选方案都在代理基准上打分：代理基准保留五大基准的所有相关任务，但只对其中不到 1% 的样本生成嵌入。一个环节必须比起始检查点至少多得 0.5 个代理分数点，且不降低视觉文档检索表现，才会保留。两个模型规模都各保留了 20 个环节中的 14 个。在 nano 上找到的设置转用到 small 时，只调整了 Matryoshka 的维度上限、GPU 数量和梯度缓存的分块大小。最后一轮正式训练分别耗费 nano 497 GPU 小时、small 1721 GPU 小时。</p>
+<p>下图按数据类别和模态拆解了训练数据。</p>
+<p><a href="https://jina.ai/?sui&amp;model=jina-embeddings-v5.1-omni-nano">jina-embeddings-v5.1-omni-nano</a> 在保留的环节中，按数据类别和模态分布的训练 token 总共为 348 亿。small 的分布类似，共 296 亿 token。纯文本批次只在第 3 阶段出现。</p>
+<p>多模态批次提供了 98% 的 token。最大的一项数据来源是合成密集描述，共 156 亿 token，内容为对图像、视频片段、语音、环境声音和音乐的段落级描述。</p>
+<p>两种目标影响了各任务的结果。用照片和视频训练检索视觉分支，该环节的代理分数从 54.3 提高到 59.1，但视觉文档检索从 78.9 降到 73.9。如果把每个视觉批次都锚定到冻结的 v5-omni 嵌入，文档得分保持在 79.0，另外 111 项代理任务却只得 49.4。按文档筛选的自蒸馏只对视觉文档批次加入这一约束。结果文档得分保持在 78.8，其余任务得到 54.3，整个环节取得最高分 60.5。</p>
+<p>对于分类，有监督对比损失把同一类别的样本聚在一起，标签锚定对比损失则把每个样本拉近到其类别名称的文本嵌入。前者主要改善线性探针分类，在八项 MIEB-lite 任务中得到 68.3 分，对照得分为 64.4。后者主要改善通过匹配图像与类别名称完成的零样本分类，在十项 MMEB-V3 图像分类任务中得到 25.3 分，对照得分为 13.5。分类训练环节同时采用了这两种损失。</p>
 <h2><a href="https://jina.ai/news/jina-embeddings-v5-1-omni-stronger-image-audio-and-video-embeddings-at-the-same-size/#truncation-and-quantization"><em>tag</em></a>截断与量化</h2>
-<p>每种目标都会在六种 Matryoshka 前缀维度上求和，并搭配全局正交正则化器，将 embeddings 分散到单位球面上，因此模型在训练后支持截断和低比特量化。下图展示了检索质量与每个向量存储空间之间的关系。</p>
-<p><a href="https://jina.ai/?sui&amp;model=jina-embeddings-v5.1-omni-nano">jina-embeddings-v5.1-omni-nano</a>（上）和 <a href="https://jina.ai/?sui&amp;model=jina-embeddings-v5.1-omni-small">jina-embeddings-v5.1-omni-small</a>（下）搭配检索 adapter，在五个基准的 262 项检索任务上的平均检索分数与每个向量所需字节数（对数刻度）。标记大小表示 Matryoshka 维度。</p>
-<p>在完整维度下，8-bit 和 4-bit 量化造成的分数损失最多分别为 0.2 和 0.4 分。单比特 Elasticsearch BBQ 在文本任务上造成 0.9 至 1.2 分的损失，在图像、文档、音频和视频任务上造成 0.9 至 3.4 分的损失；使用全精度向量对排名靠前的候选项重新评分，可将损失控制在 0.5 分以内。nano 的 768 维 BBQ 向量占用 96 字节，在文本任务上的分数为 62.1，高于占用 1,024 字节的 256 维浮点向量的 61.9。在固定存储预算下，因此，较低精度下的更多维度比全精度下的较少维度检索效果更好。</p>
-<p>截断对多模态检索的影响大于对文本检索的影响。在 256 维下，nano 的文本分数下降 1.4 分，small 下降 2.3 分；图像、音频和视频下降 2.0 至 5.7 分；视觉文档分别下降 4.9 和 5.5 分。在 64 维下，nano 的视觉文档分数下降 24.7 分，small 下降 27.2 分；相比之下，v5-omni 在相同任务上的分数分别下降 33.8 和 39.8 分。</p>
-<h2><a href="https://jina.ai/news/jina-embeddings-v5-1-omni-stronger-image-audio-and-video-embeddings-at-the-same-size/#conclusion"><em>tag</em></a>结论</h2>
-<p>v5-omni 展示了在冻结的文本 embedding 模型上使用投影器，便可覆盖图像、音频和视频。v5.1-omni 则表明，只要每个阶段都仅在保留视觉文档检索能力时才予以保留，那么当训练深入到编码器和任务 adapter 后，同尺寸模型仍能取得提升。它也是首个训练设置主要由 RSI 确定的 Jina 模型。我们绘制了阶段图并制定了验收规则。RSI 工具框架首先将自身训练运行的速度提升至原来的 6.1 倍，随后在 nano 上为每个阶段选择数据混合、目标和超参数，并将这些设置原样迁移到了 small。</p>
-<p>两款模型均已在 Hugging Face 上发布，采用 CC BY-NC 4.0 许可，并为每项任务提供 GGUF 和 MLX 构建版本；也可通过 Jina Embedding API 使用。使用 v5-text 或 v5-omni 构建的文本检索索引仍然有效，而图像、音频、视频以及其他任务 adapter 所需的文本则需要重新生成 embeddings。</p>
-<p>类别：</p>
+<p>每个目标函数都在六种 Matryoshka 前缀维度上求和，并配合全局正交正则项，使嵌入分散在单位球面上，因此模型训练完成后支持截断和低位宽量化。下图对照展示了检索质量与每个向量所占的存储空间。</p>
+<p>在五项基准的 262 个检索任务中，采用检索适配器的 <a href="https://jina.ai/?sui&amp;model=jina-embeddings-v5.1-omni-nano">jina-embeddings-v5.1-omni-nano</a>（上）和 <a href="https://jina.ai/?sui&amp;model=jina-embeddings-v5.1-omni-small">jina-embeddings-v5.1-omni-small</a>（下）的平均检索得分与每个向量所占字节数的关系（对数刻度）。标记大小代表 Matryoshka 维度。</p>
+<p>使用完整维度时，8 位和 4 位量化分别最多损失 0.2 和 0.4 分。Elasticsearch 的 1 位 BBQ 量化在文本任务上损失 0.9 至 1.2 分，在图像、文档、音频和视频任务上损失 0.9 至 3.4 分；再用全精度向量对排名靠前的候选重新打分，可把损失控制在 0.5 分以内。nano 的 768 维 BBQ 向量占用 96 字节，文本得分是 62.1，高于占用 1024 字节的 256 维浮点向量的 61.9。因此，在固定存储预算下，用较低精度换取更多维度，比用全精度但保留较少维度的检索效果更好。</p>
+<p>截断对多模态检索的影响大于对文本检索的影响。截断到 256 维后，nano 和 small 的文本分数分别下降 1.4 和 2.3，图像、音频和视频下降 2.0 至 5.7 分，视觉文档分别下降 4.9 和 5.5 分。截断到 64 维时，nano 和 small 的视觉文档分别损失 24.7 和 27.2 分，而 v5-omni 在同样任务上的损失分别是 33.8 和 39.8 分。</p>
+<h2><a href="https://jina.ai/news/jina-embeddings-v5-1-omni-stronger-image-audio-and-video-embeddings-at-the-same-size/#conclusion"><em>tag</em></a>结语</h2>
+<p>v5-omni 已经证明，为冻结的文本嵌入模型加上投影层，就能覆盖图像、音频和视频。v5.1-omni 进一步表明，只要保留的每个训练环节都不损害视觉文档检索，把训练扩展到编码器和任务适配器内部，就能让同一模型在规模不变的情况下继续提升。这也是 Jina 第一款主要由 RSI 决定训练设置的模型。我们画出训练流程图并设定保留标准，RSI 框架先将自身的训练速度最高提升到原来的 6.1 倍，再为 nano 的每个训练环节选择数据配比、训练目标和超参数，并原样转用到 small。</p>
+<p>两款模型均可在 Hugging Face 上按 CC BY-NC 4.0 许可证获取，每项任务都有 GGUF 和 MLX 版本，也可通过 Jina Embedding API 使用。基于 v5-text 或 v5-omni 建立的文本检索索引继续有效；图像、音频、视频以及用于其他任务适配器的文本则需要重新生成嵌入。</p>
+<p>分类：</p>
 <p>star</p>
 <p>精选</p>
 <p>新闻稿</p>
 <p><a href="https://jina.ai/feed.rss"><em>rss_feed</em></a></p>
-<p>2026 年 12 月 15 日 • 阅读需 10 分钟</p>
-<p>jina-decision-v1：安全性领先的通用决策模型</p>
+<p>2026 年 12 月 15 日 · 阅读约需 10 分钟</p>
+<p>jina-decision-v1：在安全方面领先的通用决策模型</p>
 <p><img src="https://cms.jina.ai/content/images/2022/08/Jjqb-JeY_400x400.jpg" alt="Jina AI"></p>
-<p><img src="https://jina.ai/blog-banner/jina-decision-v1-a-general-decision-model-that-leads-on-security.gif" alt="动画版 Galton 板，有十二排钉子，珊瑚色小球落在垂直分隔的箱格之间"></p>
-<p>2026 年 9 月 14 日 • 阅读需 9 分钟</p>
-<p>jina-ocr-v1：在低预算 GPU 上更快地解析文档</p>
+<p><img src="https://jina.ai/blog-banner/jina-decision-v1-a-general-decision-model-that-leads-on-security.gif" alt="动态高尔顿板：珊瑚色小球穿过十二排钉子后落在竖直隔板之间"></p>
+<p>2026 年 9 月 14 日 · 阅读约需 9 分钟</p>
+<p>jina-ocr-v1：用低成本 GPU 更快解析文档</p>
 <p><img src="https://cms.jina.ai/content/images/2022/08/Jjqb-JeY_400x400.jpg" alt="Jina AI"></p>
 <p><img src="https://jina.ai/blog-banner/jina-ocr-v1-faster-document-parsing-on-low-budget-gpus.gif" alt="jina-ocr-v1"></p>
-<p>2026 年 8 月 03 日 • 阅读需 11 分钟</p>
-<p>jina-reranker-v3.5：通过混合注意力和自蒸馏加速列表式重排序</p>
+<p>2026 年 8 月 3 日 · 阅读约需 11 分钟</p>
+<p>jina-reranker-v3.5：用混合注意力和自蒸馏加速列表式重排序</p>
 <p><img src="https://cms.jina.ai/content/images/2022/08/Jjqb-JeY_400x400.jpg" alt="Jina AI"></p>
 <p><img src="https://jina.ai/blog-banner/jina-reranker-v3-5-faster-listwise-reranking-hybrid-attention-self-distillation.gif" alt=""></p>
-<p><em>key</em>1,000 万免费 tokenReader、Search、Embeddings、Reranker、OCR、Decisions</p>
+<p><em>key</em> 1000 万免费 token：读取、搜索、嵌入、重排序、OCR、决策</p>
 <p>Claude Code MCP</p>
 <pre><code>claude mcp add -s user --transport http jina https://mcp.jina.ai/v1 \
   --header &quot;Authorization: Bearer ${JINA_API_KEY}&quot;</code></pre>]]></content:encoded>
