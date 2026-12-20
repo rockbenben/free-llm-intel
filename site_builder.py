@@ -442,6 +442,7 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
   order: 1; margin-left: auto;
   display: flex; align-items: center; gap: var(--sp-4); flex-wrap: wrap;
 }
+.nav-mobile, .rss-address-mobile { display: none; }
 .nav-links a {
   padding: var(--sp-4) var(--sp-10); border-radius: var(--rd-control);
   font-size: var(--fs-sm); color: var(--muted); font-weight: 500;
@@ -538,6 +539,16 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
   font-size: var(--fs-xs); word-break: break-all; flex: 1 1 220px;
 }
 .table-wrap { overflow-x: auto; }
+.rss-filters:not([hidden]) { display: flex; flex-wrap: wrap; gap: var(--sp-12); align-items: end; margin-bottom: var(--sp-12); }
+.rss-filters label { display: grid; gap: var(--sp-4); min-width: 0; }
+.rss-filters label:first-child { flex: 1 1 14rem; }
+.rss-filters input, .rss-filters select {
+  max-width: 100%; min-width: 0; min-height: 38px; padding: var(--sp-6) var(--sp-10);
+  color: var(--fg); background: var(--surface); border: 1px solid var(--line-strong);
+  border-radius: var(--rd-control); font: inherit;
+}
+.rss-results { color: var(--muted); font-size: var(--fs-sm); margin: 0 0 var(--sp-8); }
+#rss-vendor-rows tr[hidden] { display: none; }
 .cell-actions { display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center; }
 .btn.compact { padding: var(--sp-4) var(--sp-8); font-size: var(--fs-xs); }
 table.data { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
@@ -577,13 +588,25 @@ footer.site-footer .footer-links {
     display: flex; align-items: center; justify-content: space-between;
     gap: var(--sp-8); width: 100%;
   }
-  .nav-links {
-    order: 2; margin-left: 0;
-    width: 100%; flex-wrap: nowrap; overflow-x: auto;
-    -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 2px;
+  .nav-desktop { display: none; }
+  .nav-mobile { order: 2; margin: 0; width: 100%; display: flex; align-items: center; }
+  .nav-mobile > a, .nav-more > summary {
+    display: inline-flex; align-items: center; min-height: 38px; padding: var(--sp-6) var(--sp-10);
   }
-  .nav-links::-webkit-scrollbar { display: none; }
-  .nav-links a { white-space: nowrap; flex: 0 0 auto; padding: var(--sp-6) var(--sp-10); }
+  .nav-more { position: relative; margin-left: auto; }
+  .nav-more > summary { cursor: pointer; color: var(--fg); gap: var(--sp-4); }
+  .nav-more > summary::-webkit-details-marker { display: none; }
+  .nav-more-panel {
+    position: absolute; inset-inline-end: 0; top: 100%; display: grid;
+    min-width: 10rem; max-width: calc(100vw - 24px); max-height: 55vh; overflow: auto;
+    background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--rd-control);
+    padding: var(--sp-4); box-shadow: var(--shadow-card);
+  }
+  .nav-more:not([open]) .nav-more-panel { display: none; }
+  .nav-more-panel a { display: flex; min-height: 38px; align-items: center; }
+  table.data .rss-address-wide { display: none; }
+  .rss-address-mobile { display: block; color: var(--muted); }
+  .rss-address-mobile summary { cursor: pointer; }
   .hero, .card { padding: var(--sp-16); box-shadow: none; }
   .hero h1 { font-size: var(--fs-xl); }
   .cta-strip { padding: var(--sp-16); }
@@ -730,12 +753,17 @@ def _render_shell(
         ("vendors", "厂商情报", f"{root_rel}vendors/"),
         ("rss", "RSS 中心", f"{root_rel}rss/"),
     ]
-    nav_html = "".join(
-        f'<a href="{_esc(href)}"'
+    nav_links = {
+        key: f'<a href="{_esc(href)}"'
         + (' aria-current="page"' if key == active_nav else "")
         + f">{_esc(label)}</a>"
         for key, label, href in nav_items
-    ) + f'<a href="{REPO_URL}" target="_blank" rel="noopener noreferrer">GitHub ⭐</a>'
+    }
+    github = f'<a href="{REPO_URL}" target="_blank" rel="noopener noreferrer">GitHub ⭐</a>'
+    nav_html = "".join(nav_links.values()) + github
+    mobile_keys = ("news", active_nav if active_nav in nav_links and active_nav != "news" else "releases")
+    mobile_primary = "".join(nav_links[key] for key in mobile_keys)
+    mobile_more = "".join(link for key, link in nav_links.items() if key not in mobile_keys) + github
 
     crumb_parts: list[str] = []
     for idx, (label, href) in enumerate(breadcrumbs):
@@ -794,7 +822,14 @@ def _render_shell(
         <span id="theme-label">深色</span>
       </button>
     </div>
-    <nav class="nav-links" aria-label="站点导航">{nav_html}</nav>
+    <nav class="nav-links nav-desktop" aria-label="站点导航">{nav_html}</nav>
+    <nav class="nav-links nav-mobile" aria-label="站点导航">
+      {mobile_primary}
+      <details class="nav-more">
+        <summary>更多<span aria-hidden="true">▾</span></summary>
+        <div class="nav-more-panel">{mobile_more}</div>
+      </details>
+    </nav>
   </div>
 </header>
 <main class="wrap">
@@ -1686,6 +1721,39 @@ def _render_vendor_pages(
     }
 
 
+_RSS_FILTER_SCRIPT = r"""
+<script>
+(() => {
+  const rows = Array.from(document.querySelectorAll("#rss-vendor-rows [data-rss-vendor]"));
+  if (!rows.length) return;
+  const panel = document.getElementById("rss-filters");
+  const query = document.getElementById("rss-vendor-query");
+  const source = document.getElementById("rss-source-filter");
+  const results = document.getElementById("rss-results");
+  const normalize = (value) => value.normalize("NFKC").trim().toLowerCase();
+  const haystacks = rows.map((row) =>
+    normalize(row.dataset.rssVendor + " " + row.querySelector("strong").textContent));
+  function filter() {
+    const keywords = normalize(query.value).split(/\s+/).filter(Boolean);
+    let matches = 0;
+    rows.forEach((row, index) => {
+      const show = (!source.value || row.dataset.rssSource === source.value)
+        && keywords.every((word) => haystacks[index].includes(word));
+      row.hidden = !show;
+      if (show) matches++;
+    });
+    results.textContent = matches ? "显示 " + matches + " 家厂商" : "未找到匹配的厂商。";
+  }
+  query.addEventListener("input", filter);
+  source.addEventListener("change", filter);
+  panel.hidden = false;
+  results.hidden = false;
+  filter();
+})();
+</script>
+""".strip()
+
+
 def _render_rss_page(
     docs_dir: Path,
     *,
@@ -1709,9 +1777,10 @@ def _render_rss_page(
     ]
     core_rows = "".join(
         f'<tr><td><strong>{_esc(name)}</strong><div style="color:var(--muted);font-size:var(--fs-xs)">{_esc(note)}</div></td>'
-        f'<td><code>{_esc(abs_u)}</code></td>'
+        f'<td class="rss-address-wide"><code>{_esc(abs_u)}</code></td>'
         f'<td><div class="cell-actions"><a class="btn" href="{_esc(rel_u)}">打开</a>'
-        f'<button type="button" class="btn" data-copy-text="{_esc(abs_u)}">复制</button></div></td></tr>'
+        f'<button type="button" class="btn" data-copy-text="{_esc(abs_u)}">复制</button></div>'
+        f'<details class="rss-address-mobile"><summary>查看订阅地址</summary><code>{_esc(abs_u)}</code></details></td></tr>'
         for name, abs_u, rel_u, note in core_feeds
     )
 
@@ -1728,8 +1797,9 @@ def _render_rss_page(
         zh_abs = f"{base_f}/llm-news-{vid}.xml"
         tag = '<span class="pill">官网有原生源</span>' if vid in native_feed_vendors else '<span class="pill ok">官网无 RSS · 本站自建</span>'
         en_cell = f' · <a href="../feeds/llm-news-{_esc(vid)}.en.xml">EN</a>' if en_exists else ""
+        source_status = "native" if vid in native_feed_vendors else "mirrored"
         vendor_rows.append(
-            f'<tr><td><a href="../vendors/{_esc(vid)}/"><strong>{_esc(intel.brand or vid)}</strong></a> {tag}</td>'
+            f'<tr data-rss-vendor="{_esc(vid)}" data-rss-source="{source_status}"><td><a href="../vendors/{_esc(vid)}/"><strong>{_esc(intel.brand or vid)}</strong></a> {tag}</td>'
             f'<td>{len(dated)} 篇 · {_esc(dated[0].date)}</td>'
             f'<td><div class="cell-actions"><a href="../feeds/llm-news-{_esc(vid)}.xml">中文 XML</a>{en_cell}'
             f'<button type="button" class="btn compact" data-copy-text="{_esc(zh_abs)}">复制地址</button></div></td></tr>'
@@ -1754,7 +1824,16 @@ def _render_rss_page(
 </section>
 <section class="card">
   <h2>单厂商官方动态 RSS（{len(vendor_rows)} 家）</h2>
-  <div class="table-wrap"><table class="data"><thead><tr><th>厂商与来源状态</th><th>归档 / 最新</th><th>订阅</th></tr></thead><tbody>{"".join(vendor_rows) or '<tr><td colspan="3">暂无单厂商 RSS。</td></tr>'}</tbody></table></div>
+  <div class="rss-filters" id="rss-filters" hidden>
+    <label>搜索厂商<input id="rss-vendor-query" type="search" aria-controls="rss-vendor-rows" placeholder="输入厂商名称"></label>
+    <label>订阅源来源<select id="rss-source-filter" aria-controls="rss-vendor-rows">
+      <option value="">全部来源</option>
+      <option value="native">官网有原生源</option>
+      <option value="mirrored">官网无 RSS · 本站自建</option>
+    </select></label>
+  </div>
+  <p id="rss-results" class="rss-results" role="status" hidden></p>
+  <div class="table-wrap"><table class="data"><thead><tr><th>厂商与来源状态</th><th>归档 / 最新</th><th>订阅</th></tr></thead><tbody id="rss-vendor-rows">{"".join(vendor_rows) or '<tr><td colspan="3">暂无单厂商 RSS。</td></tr>'}</tbody></table></div>
 </section>
 """
     json_ld = [
@@ -1786,6 +1865,7 @@ def _render_rss_page(
         body_html=body,
         json_ld=json_ld,
         site_base=site_base,
+        extra_scripts=_RSS_FILTER_SCRIPT,
     )
     changed = _write_if_changed(docs_dir / "rss" / "index.html", html_text)
     return {

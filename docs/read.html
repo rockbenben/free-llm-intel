@@ -572,7 +572,7 @@ var FLI_READ = (function () {
       if (cm) { lines.push({ num: false, text: cm[1] }); k++; continue; }
       break;
     }
-    return lines.length ? { img: firstImg(blocks[i]), lines: lines, hasNum: hasNum, next: k } : null;
+    return lines.length ? { img: mediaContent(blocks[i]), lines: lines, hasNum: hasNum, next: k } : null;
   }
 
   function listClass(items) {
@@ -582,7 +582,8 @@ var FLI_READ = (function () {
     return linked ? ' class="logo-row"' : ' class="media-grid"';
   }
 
-  function firstImg(block) { return (block.match(/<img [^>]*>/) || [''])[0]; }
+  // Call only for paragraphs validated by IMG_ONLY_P; keep any enclosing link.
+  function mediaContent(block) { return block.slice(3, -4); }
 
   function decorateMedia(blocks) {
     var out = [], i = 0;
@@ -610,7 +611,7 @@ var FLI_READ = (function () {
       while (k < blocks.length && IMG_ONLY_P.test(blocks[k] || '')) { pics.push(blocks[k]); k++; }
       if (pics.length >= 2) {
         out.push('<div class="media-grid">'
-          + pics.map(function (b) { return firstImg(b); }).join('') + '</div>');
+          + pics.map(mediaContent).join('') + '</div>');
         i = k;
         continue;
       }

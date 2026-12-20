@@ -21,7 +21,81 @@ def _url_targets(text):
     return _re.findall(r"\]\(([^)]*)\)", text)
 
 
+class TestOpenAIIntelligentUIExtraction(unittest.TestCase):
+    URL = "https://openai.com/index/how-we-built-intelligent-ui"
+    HTML = """<html><head>
+    <meta property="og:title" content="How we built Intelligent UI in ChatGPT">
+    <meta name="twitter:title" content="How we built Intelligent UI in ChatGPT">
+    </head><body><main><article>
+    <section class="-UC1_W_root"><span class="sr-only" role="status">Model output stage</span>
+    <div class="-UC1_W_canvas" data-structure="false">
+    <p>Response source</p>
+    <div data-article-hero-copy-region="meta"><p>December 18, 2026</p><p>Engineering</p></div>
+    <h1 data-article-hero-copy-region="headline">How we <span class="-UC1_W_word"></span> Intelligent UI in ChatGPT</h1>
+    <div data-article-hero-copy-region="subhead"><p>An official standfirst.</p></div>
+    <p data-article-hero-copy-region="support">By Example Author</p>
+    <p>Compile animation control</p></div></section>
+    <p>The article discusses how user interfaces can express model responses.</p>
+    <figure data-updated-ui="true"><div class="rzTn8q_root"><h2>Exposure time</h2>
+    <p>Hidden duplicate answer</p><img src="/watch.png" alt="Watch still"></div>
+    <div class="mt-3">Made with ChatGPT</div><figcaption>Genuine demo caption</figcaption></figure>
+    <figure data-updated-ui="true"><div class="jZau1a_comparison"><table>
+    <tr><th>Dimension</th><th>Rating</th></tr>
+    <tr><th>Streaming</th><td><span class="jZau1a_mark" role="img" aria-label="Partial"></span></td></tr>
+    </table></div><figcaption>Genuine comparison caption</figcaption></figure>
+    <figure data-updated-ui="true"><div class="u095Qa_root">
+    <pre><code>## Bake sale</code></pre></div><figcaption>Genuine code caption</figcaption></figure>
+    <figure data-updated-ui="true"><div class="unrecognized_widget">
+    <p>Keep unrecognized content</p></div><figcaption>Ordinary caption</figcaption></figure>
+    <p>Exposure time appears legitimately in authored prose.</p>
+    <p>Related item dated <time datetime="2026-08-03T00:00:00">Aug 3</time>.</p>
+    </article></main></body></html>"""
+
+    def test_preserve_article_copy_and_include_accessible_ratings_without_demo_state(self):
+        result = ft.extract_article_markdown(self.HTML, self.URL)
+        self.assertEqual("", result["reason"])
+        self.assertEqual("How we built Intelligent UI in ChatGPT", result["title"])
+        self.assertEqual("2026-12-18", result["date"])
+        markdown = result["markdown"]
+        for retained in (
+            "# How we built Intelligent UI in ChatGPT", "An official standfirst.", "By Example Author",
+            "Genuine demo caption", "Genuine comparison caption", "Genuine code caption",
+            "Keep unrecognized content", "Exposure time appears legitimately in authored prose.",
+            "![Watch still](https://openai.com/watch.png)", "| Streaming | Partial |",
+            "```\n## Bake sale\n```", "[View the interactive figure in the original article](" + self.URL + ")",
+        ):
+            self.assertIn(retained, markdown)
+        for removed in ("Response source", "Compile animation control", "Model output stage",
+                        "Hidden duplicate answer", "Made with ChatGPT"):
+            self.assertNotIn(removed, markdown)
+
+    def test_unrelated_path_and_host_keep_similar_markup(self):
+        for url in ("https://openai.com/index/other", "https://example.com/index/how-we-built-intelligent-ui"):
+            result = ft.extract_article_markdown(self.HTML, url)
+            self.assertIn("Response source", result["markdown"])
+            self.assertIn("Hidden duplicate answer", result["markdown"])
+            self.assertEqual("2026-08-03", result["date"])
+
+
 class TestPageFurnitureStrip(unittest.TestCase):
+    def test_jina_removes_decorative_chip_glyph_but_preserves_prose(self):
+        from fulltext import extract_article_markdown
+
+        raw = """
+        <article><p><i class="q-icon material-symbols q-chip__icon"
+         aria-hidden="true" role="presentation">star</i>Press release</p>
+        <h1>Jina factual article title</h1>
+        <p>The star in the original paragraph refers to an actual star. This
+        section is long enough to be treated as the source article body. The
+        reference to a star in this ordinary sentence must never be removed.</p>
+        </article>
+        """
+        jina = extract_article_markdown(raw, "https://jina.ai/news/fixture")["markdown"]
+        other = extract_article_markdown(raw, "https://example.com/news/fixture")["markdown"]
+        self.assertIn("Press release", jina)
+        self.assertIn("The star in the original paragraph", jina)
+        self.assertNotIn("*star*Press release", jina)
+        self.assertIn("*star*Press release", other)
     """中文正文落盘口的页面家具清洗：只删站件，不删正文。
 
     证人按「该红的红在该处」验：删家具的规则、留文献清单的规则、栅栏内部的豁免，

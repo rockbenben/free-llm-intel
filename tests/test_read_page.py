@@ -35,6 +35,17 @@ class TestReadPagePureLogic(unittest.TestCase):
             "if (!m1 || !m2) throw new Error('missing core script');"
             "const FLI = new Function(m1[1] + '\\n;return FLI;')();"
             "const FLI_READ = new Function(m2[1] + '\\n;return FLI_READ;')();"
+            "const image = (n) => '[![figure ' + n + '](https://example.test/' + n + '.png)](https://example.test/view/' + n + ')';"
+            "const gallery = image(1) + '\\n\\n' + image(2);"
+            "const stats = image(1) + '\\n\\n95%\\n\\nAccuracy\\n\\n' + image(2) + '\\n\\n2x\\n\\nSpeed';"
+            "for (const [kind, md] of [['media-grid', gallery], ['stat-grid', stats]]) {"
+            "  const html = FLI_READ.mdToHtml(md);"
+            "  assert.strictEqual(html, FLI.mdToHtml(md));"
+            "  assert(html.includes(kind));"
+            "  for (const id of [1, 2]) {"
+            "    assert(html.includes('<a href=\"https://example.test/view/' + id + '\"><img '));"
+            "  }"
+            "}"
             "const fixtures = JSON.parse(fs.readFileSync(0, 'utf8'));"
             "for (const md of fixtures) {"
             "  assert.strictEqual(FLI_READ.mdToHtml(md), FLI.mdToHtml(md));"
@@ -198,6 +209,29 @@ class TestReadPage(unittest.TestCase):
             route.abort()
 
         self.page.route(f"{ORIGIN}/**", handle_route)
+
+    def test_linked_gallery_keeps_clickable_images_on_a_narrow_dark_reader(self):
+        from playwright.sync_api import expect
+
+        pixel = ("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwC"
+                 "AAAAC0lEQVR42mP8/x8AAwMCAO+aBGkAAAAASUVORK5CYII=")
+        self.bodies["/articles/demo/first.en.md"] += (
+            f"\n\n[![First figure]({pixel})](https://demo.test/original/1)"
+            f"\n\n[![Second figure]({pixel})](https://demo.test/original/2)\n"
+        )
+        self.page.set_viewport_size({"width": 360, "height": 740})
+        self.page.emulate_media(color_scheme="dark")
+        self.page.goto(ORIGIN + "/read.html?read=demo/first&lang=en")
+        links = self.page.locator(".reader-prose .media-grid > a")
+        expect(links).to_have_count(2)
+        for index, label in enumerate(("First figure", "Second figure")):
+            link = links.nth(index)
+            expect(link).to_have_attribute("href", f"https://demo.test/original/{index + 1}")
+            expect(link.get_by_alt_text(label)).to_be_visible()
+        self.page.wait_for_function(
+            "Array.from(document.querySelectorAll('.media-grid img')).every(img => img.naturalWidth > 0)"
+        )
+        self.assertTrue(self.page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
 
     def test_standalone_rendering_without_modal_dialog(self):
         from playwright.sync_api import expect

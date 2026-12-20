@@ -1336,6 +1336,24 @@ class TestCardAnchorTitleExtraction(unittest.TestCase):
                       "标题元素过短时不得把条目丢掉 —— 应退回锚文本，而不是被长度下限滤掉")
 
 
+    def test_jina_card_uses_quasar_title_not_standfirst(self):
+        raw = """
+        <a href="/news/omni"><div class="q-item__label text-h5">
+          Jina Omni <div>embeddings for four modalities</div></div>
+          <div class="q-item__label q-item__label--caption">Different standfirst.</div>
+        </a><a href="/news/fallback">A second article without a title element</a>
+        """
+        base = "https://jina.ai/news/"
+        text, _title, _feeds, links, headings = crawler_llm_intel.parse_html(raw, base)
+        self.assertEqual(headings, ["Jina Omni embeddings for four modalities", ""])
+        page = crawler_llm_intel.PageResult(
+            url=base, stype="news", ok=True, raw=raw, text=text,
+            links=links, link_headings=headings)
+        self.assertEqual(
+            [x.title for x in crawler_llm_intel.extract_articles_from_page(page)],
+            ["Jina Omni embeddings for four modalities", "A second article without a title element"])
+        self.assertEqual(crawler_llm_intel.parse_html(raw, "https://example.com/news/")[4], ["", ""])
+
     def test_misaligned_headings_are_ignored(self):
         """两个列表长度不一致时**整体忽略**标题列表、退回锚文本。
 

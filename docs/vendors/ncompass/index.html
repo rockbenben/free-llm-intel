@@ -173,6 +173,7 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
   order: 1; margin-left: auto;
   display: flex; align-items: center; gap: var(--sp-4); flex-wrap: wrap;
 }
+.nav-mobile, .rss-address-mobile { display: none; }
 .nav-links a {
   padding: var(--sp-4) var(--sp-10); border-radius: var(--rd-control);
   font-size: var(--fs-sm); color: var(--muted); font-weight: 500;
@@ -269,6 +270,16 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
   font-size: var(--fs-xs); word-break: break-all; flex: 1 1 220px;
 }
 .table-wrap { overflow-x: auto; }
+.rss-filters:not([hidden]) { display: flex; flex-wrap: wrap; gap: var(--sp-12); align-items: end; margin-bottom: var(--sp-12); }
+.rss-filters label { display: grid; gap: var(--sp-4); min-width: 0; }
+.rss-filters label:first-child { flex: 1 1 14rem; }
+.rss-filters input, .rss-filters select {
+  max-width: 100%; min-width: 0; min-height: 38px; padding: var(--sp-6) var(--sp-10);
+  color: var(--fg); background: var(--surface); border: 1px solid var(--line-strong);
+  border-radius: var(--rd-control); font: inherit;
+}
+.rss-results { color: var(--muted); font-size: var(--fs-sm); margin: 0 0 var(--sp-8); }
+#rss-vendor-rows tr[hidden] { display: none; }
 .cell-actions { display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center; }
 .btn.compact { padding: var(--sp-4) var(--sp-8); font-size: var(--fs-xs); }
 table.data { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
@@ -308,13 +319,25 @@ footer.site-footer .footer-links {
     display: flex; align-items: center; justify-content: space-between;
     gap: var(--sp-8); width: 100%;
   }
-  .nav-links {
-    order: 2; margin-left: 0;
-    width: 100%; flex-wrap: nowrap; overflow-x: auto;
-    -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 2px;
+  .nav-desktop { display: none; }
+  .nav-mobile { order: 2; margin: 0; width: 100%; display: flex; align-items: center; }
+  .nav-mobile > a, .nav-more > summary {
+    display: inline-flex; align-items: center; min-height: 38px; padding: var(--sp-6) var(--sp-10);
   }
-  .nav-links::-webkit-scrollbar { display: none; }
-  .nav-links a { white-space: nowrap; flex: 0 0 auto; padding: var(--sp-6) var(--sp-10); }
+  .nav-more { position: relative; margin-left: auto; }
+  .nav-more > summary { cursor: pointer; color: var(--fg); gap: var(--sp-4); }
+  .nav-more > summary::-webkit-details-marker { display: none; }
+  .nav-more-panel {
+    position: absolute; inset-inline-end: 0; top: 100%; display: grid;
+    min-width: 10rem; max-width: calc(100vw - 24px); max-height: 55vh; overflow: auto;
+    background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--rd-control);
+    padding: var(--sp-4); box-shadow: var(--shadow-card);
+  }
+  .nav-more:not([open]) .nav-more-panel { display: none; }
+  .nav-more-panel a { display: flex; min-height: 38px; align-items: center; }
+  table.data .rss-address-wide { display: none; }
+  .rss-address-mobile { display: block; color: var(--muted); }
+  .rss-address-mobile summary { cursor: pointer; }
   .hero, .card { padding: var(--sp-16); box-shadow: none; }
   .hero h1 { font-size: var(--fs-xl); }
   .cta-strip { padding: var(--sp-16); }
@@ -356,7 +379,14 @@ footer.site-footer .footer-links {
         <span id="theme-label">深色</span>
       </button>
     </div>
-    <nav class="nav-links" aria-label="站点导航"><a href="../../">动态台</a><a href="../../releases/">模型发布</a><a href="../../digests/">周报·月报</a><a href="../../changes/">政策异动</a><a href="../../vendors/" aria-current="page">厂商情报</a><a href="../../rss/">RSS 中心</a><a href="https://github.com/rockbenben/free-llm-intel" target="_blank" rel="noopener noreferrer">GitHub ⭐</a></nav>
+    <nav class="nav-links nav-desktop" aria-label="站点导航"><a href="../../">动态台</a><a href="../../releases/">模型发布</a><a href="../../digests/">周报·月报</a><a href="../../changes/">政策异动</a><a href="../../vendors/" aria-current="page">厂商情报</a><a href="../../rss/">RSS 中心</a><a href="https://github.com/rockbenben/free-llm-intel" target="_blank" rel="noopener noreferrer">GitHub ⭐</a></nav>
+    <nav class="nav-links nav-mobile" aria-label="站点导航">
+      <a href="../../">动态台</a><a href="../../vendors/" aria-current="page">厂商情报</a>
+      <details class="nav-more">
+        <summary>更多<span aria-hidden="true">▾</span></summary>
+        <div class="nav-more-panel"><a href="../../releases/">模型发布</a><a href="../../digests/">周报·月报</a><a href="../../changes/">政策异动</a><a href="../../rss/">RSS 中心</a><a href="https://github.com/rockbenben/free-llm-intel" target="_blank" rel="noopener noreferrer">GitHub ⭐</a></div>
+      </details>
+    </nav>
   </div>
 </header>
 <main class="wrap">

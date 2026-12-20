@@ -4,7 +4,7 @@
 
 ## 厂商博客 / 更新动态订阅源
 
-> 由 `crawler_llm_intel.py` 自动整理，最近更新：**2026-12-20 07:01:56**。
+> 由 `crawler_llm_intel.py` 自动整理，最近更新：**2026-12-20 11:21:32**。
 >
 > 各厂商的官方博客、工程文章、更新日志**单独维护在此**，不混入 README 的免费额度情报；
 > 每个厂商下方列出从官方 RSS / 博客页**实际抓取的最新文章**（标题自动汉化、附发布日期与原文链接）。
@@ -373,11 +373,11 @@
 - 页面：[官方博客](https://jina.ai/news/)
   - 📡 RSS/Atom：https://jina.ai/feed.rss
 - 📰 **最新文章**（官方源抓取于 2026-12-20，标题自动汉化）：
-  1. [jina-embeddings-v5.1-omni：同样大小下更强的图像、音频和视频嵌入；通过递归自我改进（RSI）调优每个训练阶段，打造同样大小下更强的 v5-omni](https://jina.ai/news/jina-embeddings-v5-1-omni-stronger-image-audio-and-video-embeddings-at-the-same-size/)（2026-12-19）
-  2. [jina-decision-v1: A General Decision Model That Leads on SecurityHighest score on Decision Index 0.3 among the systems we compared, and 7.9 points ahead of the next model on agent security.](https://jina.ai/news/jina-decision-v1-a-general-decision-model-that-leads-on-security/)（2026-12-15）
-  3. [jina-embeddings-v5-omni：文本、图像、音频与视频嵌入：一个模型覆盖四种模态（文本、图像、音频、视频），1.6B 与 0.9B 均为同类最优的全模态嵌入](https://jina.ai/news/jina-embeddings-v5-omni-multimodal-embeddings-for-text-image-audio-and-video/)（2026-05-12）
-  4. [从多模态 LLM 自举音频嵌入：把任意多模态 LLM 变成小型音频嵌入模型，数据量少 25 倍即可超越 CLAP](https://jina.ai/news/bootstrapping-audio-embeddings-from-multimodal-llms/)（2026-03-11）
-  5. [从原始数值识别嵌入模型：读原始数字即可为嵌入模型留指纹的微型 transformer，无需特征工程](https://jina.ai/news/identifying-embedding-models-from-raw-numerical-values/)（2026-03-06）
+  1. [jina-embeddings-v5.1-omni：保持模型规模，提升图像、音频和视频嵌入表现](https://jina.ai/news/jina-embeddings-v5-1-omni-stronger-image-audio-and-video-embeddings-at-the-same-size/)（2026-12-19）
+  2. [jina-decision-v1：在安全性上领先的通用决策模型](https://jina.ai/news/jina-decision-v1-a-general-decision-model-that-leads-on-security/)（2026-12-15）
+  3. [jina-embeddings-v5-omni：面向文本、图像、音频与视频的嵌入模型](https://jina.ai/news/jina-embeddings-v5-omni-multimodal-embeddings-for-text-image-audio-and-video/)（2026-05-12）
+  4. [从多模态 LLM 自举音频嵌入](https://jina.ai/news/bootstrapping-audio-embeddings-from-multimodal-llms/)（2026-03-11）
+  5. [从原始数值识别嵌入模型](https://jina.ai/news/identifying-embedding-models-from-raw-numerical-values/)（2026-03-06）
   - 📄 完整文章归档（共 10 篇）：[jina_ai.md](llm-news/jina_ai.md)
 
 ### Poolside (poolside)

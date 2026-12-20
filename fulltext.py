@@ -17,6 +17,7 @@ import time
 from collections import Counter
 from contextlib import contextmanager
 from contextvars import ContextVar
+from datetime import datetime
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Callable, Iterable, Sequence, Tuple
@@ -1440,6 +1441,123 @@ def _groq_commit_markdown(payload: str, url: str) -> str:
         return ""
 
 
+def _openai_intelligent_ui(root, page, title: str, date: str) -> Tuple[str, str]:
+    """Normalize the article's animated hero and interactive figures, not body prose."""
+    if (page.hostname != "openai.com"
+            or page.path.rstrip("/") != "/index/how-we-built-intelligent-ui"):
+        return title, date
+
+    def token(node, name):
+        return name in (node.attrs.get("class") or "").split()
+
+    def children(node):
+        return (item for item in node.children if isinstance(item, _Node) and not item.skip)
+
+    nodes = [node for node in _iter_nodes(root) if not node.skip]
+    metadata = {}
+    # Head/meta nodes inherit skip; read their attributes without exposing them as prose.
+    for node in _iter_nodes(root):
+        if node.tag == "meta":
+            key = node.attrs.get("property") or node.attrs.get("name")
+            if key in {"og:title", "twitter:title"}:
+                metadata[key] = (node.attrs.get("content") or "").strip()
+
+    for hero in nodes:
+        if hero.tag != "section" or not token(hero, "-UC1_W_root"):
+            continue
+        # The article copy itself lives inside the animated canvas. Promote its
+        # explicit content regions before dropping the layout and live controls.
+        hero_nodes = list(_iter_nodes(hero))
+        for item in hero_nodes:
+            if item.tag == "div" and "data-structure" in item.attrs and token(item, "-UC1_W_canvas"):
+                copy = [part for part in _iter_nodes(item) if not part.skip and (
+                    part.attrs.get("data-article-hero-copy-region") in {"meta", "headline", "subhead"}
+                    or (part.attrs.get("data-article-hero-copy-region") == "support" and part.tag == "p")
+                )]
+                if [part.attrs["data-article-hero-copy-region"] for part in copy] == [
+                        "meta", "headline", "subhead", "support"]:
+                    item.children = copy
+                    published = next((child for child in children(copy[0])
+                                      if child.tag == "p"), None)
+                    if published is not None:
+                        try:
+                            date = datetime.strptime(_text_of(published).strip(), "%B %d, %Y").date().isoformat()
+                        except ValueError:
+                            pass
+            elif item.tag == "span" and item.attrs.get("role") == "status" and token(item, "sr-only"):
+                item.skip = True
+            elif item.tag == "h1" and any(
+                    token(child, "-UC1_W_word") and not _text_of(child).strip()
+                    for child in children(item)):
+                restored = metadata.get("og:title")
+                if restored and restored == metadata.get("twitter:title"):
+                    item.children = [restored]
+                    title = restored
+
+    widgets = {
+        # The bake-sale widget intentionally stays intact: it contains the
+        # authored Markdown/JavaScript/JSX examples, not just live demo output.
+        "rzTn8q_root", "k0QfKa_comparison", "jpIxlW_responses",
+        "sULh4q_root", "Sv7QHW_root", "FnjH1q_root", "YHZc8q_root",
+    }
+    url = page._replace(query="", fragment="").geturl()
+    for figure in nodes:
+        if figure.tag != "figure" or figure.attrs.get("data-updated-ui") != "true":
+            continue
+        parts = list(children(figure))
+        captions = [part for part in parts if part.tag == "figcaption"]
+        if len(captions) != 1:
+            continue
+        comparison = next((part for part in parts if token(part, "jZau1a_comparison")
+                           and any(child.tag == "table" for child in _iter_nodes(part))), None)
+        if comparison is not None:
+            # The colored dots are ratings, not blank data cells. The page provides
+            # the complete values alongside the marks as their accessible names.
+            for cell in _iter_nodes(comparison):
+                if cell.tag != "td" or _text_of(cell).strip():
+                    continue
+                marks = [mark for mark in children(cell) if mark.tag == "span"
+                         and token(mark, "jZau1a_mark") and mark.attrs.get("role") == "img"]
+                if len(marks) == 1 and marks[0].attrs.get("aria-label") in {"Limited", "Partial", "Strong"}:
+                    cell.children = [marks[0].attrs["aria-label"]]
+            # The visual legend is redundant once the values are in the Markdown table.
+            figure.children = [part for part in parts if part is comparison or part is captions[0]]
+            continue
+        demo = next((part for part in parts if widgets.intersection(
+            (part.attrs.get("class") or "").split())), None)
+        if demo is None:
+            continue
+        # Keep static stills and the source caption. The live component's duplicate
+        # states, simulated answers and controls cannot be represented by a text scrape.
+        stills = {}
+        wrappers = {}
+        for anchor in _iter_nodes(demo):
+            if anchor.skip or anchor.tag != "a" or not anchor.attrs.get("href"):
+                continue
+            content = [child for child in anchor.children
+                       if isinstance(child, _Node) or child.strip()]
+            if len(content) == 1 and isinstance(content[0], _Node) and content[0].tag == "img":
+                wrappers[content[0]] = anchor
+        for image in _iter_nodes(demo):
+            if image.tag == "img" and not image.skip and image.attrs.get("src"):
+                stills.setdefault(image.attrs["src"], wrappers.get(image, image))
+        images = [_Node("p") for _ in stills]
+        for block, image in zip(images, stills.values()):
+            block.children = [image]
+        link = _Node("a", {"href": url})
+        link.children = ["View the interactive figure in the original article"]
+        fallback = _Node("p")
+        fallback.children = [link]
+        # Replace only the verified component, retaining sibling source material.
+        i = figure.children.index(demo)
+        figure.children[i:i + 1] = [*images, fallback]
+        for badge in parts:
+            if badge.tag == "div" and badge is not demo and token(badge, "mt-3") \
+                    and _text_of(badge).strip() == "Made with ChatGPT":
+                badge.skip = True
+    return title, date
+
+
 def extract_article_markdown(html: str, base_url: str) -> dict:
     """返回 {title, byline, date, markdown, reason}。reason="" 表示成功。"""
     html = html or ""
@@ -1452,6 +1570,14 @@ def extract_article_markdown(html: str, base_url: str) -> dict:
     _absolutize(root, base_url)
     title, byline, date = _extract_meta(root, tree)
     page = urlsplit(base_url)
+    title, date = _openai_intelligent_ui(root, page, title, date)
+    if page.hostname == "jina.ai" and page.path.startswith("/news/"):
+        for node in _iter_nodes(root):
+            classes = set((node.attrs.get("class") or "").split())
+            if (node.tag == "i" and node.attrs.get("aria-hidden") == "true"
+                    and node.attrs.get("role") == "presentation"
+                    and {"material-symbols", "q-chip__icon"} <= classes):
+                node.skip = True
     if page.hostname == "huggingface.co" and page.path.startswith(("/blog/", "/papers/")):
         _skip_hf_html_widgets(root, page.path)
 

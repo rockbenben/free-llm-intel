@@ -543,6 +543,9 @@ class PageParser(HTMLParser):
     def __init__(self, base_url: str):
         super().__init__(convert_charrefs=True)
         self.base_url = base_url
+        base = urlparse(base_url)
+        self._jina_news_cards = base.hostname == "jina.ai" and base.path.rstrip("/") == "/news"
+        self._a_card_title_div_depth = 0
         self._chunks: list[str] = []
         self._skip_depth = 0
         self._in_title = False
@@ -573,6 +576,7 @@ class PageParser(HTMLParser):
             self._a_text = []
             self._a_heading = []
             self._a_heading_depth = 0
+            self._a_card_title_div_depth = 0
         if tag == "link":
             rel = attr.get("rel", "").lower()
             ltype = attr.get("type", "").lower()
@@ -595,6 +599,15 @@ class PageParser(HTMLParser):
         # 锚内的标题元素：记住进入深度，退出时取文本（见 link_headings）
         if tag in HEADING_TAGS and self._a_href is not None:
             self._a_heading_depth += 1
+        # Jina cards expose their heading as a Quasar label, and the next
+        # label is the standfirst. Don't flatten them into one archive title.
+        if self._jina_news_cards and tag == "div" and self._a_href is not None:
+            classes = set(attr.get("class", "").split())
+            if self._a_card_title_div_depth or (
+                {"q-item__label", "text-h5"} <= classes
+                and "q-item__label--caption" not in classes
+            ):
+                self._a_card_title_div_depth += 1
 
     def handle_endtag(self, tag: str):
         tag = tag.lower()
@@ -605,6 +618,8 @@ class PageParser(HTMLParser):
             self._in_title = False
         if tag in HEADING_TAGS and self._a_heading_depth > 0:
             self._a_heading_depth -= 1
+        if tag == "div" and self._a_card_title_div_depth:
+            self._a_card_title_div_depth -= 1
         if tag == "a" and self._a_href is not None:
             text = re.sub(r"\s+", " ", "".join(self._a_text)).strip()
             heading = re.sub(r"\s+", " ", "".join(self._a_heading)).strip()
@@ -614,6 +629,7 @@ class PageParser(HTMLParser):
             self._a_text = []
             self._a_heading = []
             self._a_heading_depth = 0
+            self._a_card_title_div_depth = 0
         if tag in BLOCK_TAGS:
             self._chunks.append("\n")
 
@@ -624,7 +640,7 @@ class PageParser(HTMLParser):
             self._title_parts.append(data)
         if self._a_href is not None:
             self._a_text.append(data)
-            if self._a_heading_depth > 0:
+            if self._a_heading_depth or self._a_card_title_div_depth:
                 self._a_heading.append(data)
         self._chunks.append(data)
 

@@ -147,6 +147,74 @@ class TestSiteBuilderIsolated(unittest.TestCase):
         self.assertTrue(site_builder._update_index_html_markers(self.docs, **kwargs))
         self.assertFalse(site_builder._update_index_html_markers(self.docs, **kwargs))
 
+    def test_mobile_navigation_and_rss_filters_in_chromium(self):
+        try:
+            from playwright.sync_api import expect, sync_playwright
+        except ImportError as exc:
+            self.skipTest(str(exc))
+        self._run_build()
+
+        with sync_playwright() as playwright:
+            if not Path(playwright.chromium.executable_path).is_file():
+                self.skipTest("Playwright Chromium not installed")
+            browser = playwright.chromium.launch()
+            rss = self.docs / "rss" / "index.html"
+
+            mobile = browser.new_page(viewport={"width": 360, "height": 740})
+            mobile.goto(rss.as_uri())
+            expect(mobile.locator(".nav-desktop")).to_be_hidden()
+            nav = mobile.locator(".nav-mobile")
+            expect(nav.get_by_role("link", name="动态台")).to_be_visible()
+            expect(nav.get_by_role("link", name="RSS 中心")).to_have_attribute("aria-current", "page")
+            summary = nav.locator("summary")
+            summary.focus()
+            mobile.keyboard.press("Enter")
+            expect(nav.get_by_role("link", name="厂商情报")).to_be_visible()
+            expect(nav.get_by_role("link", name="GitHub")).to_be_visible()
+            mobile.keyboard.press("Space")
+            expect(nav.get_by_role("link", name="厂商情报")).to_be_hidden()
+
+            core = mobile.locator("table.data").first
+            expect(core.locator(".rss-address-wide").first).to_be_hidden()
+            disclosure = core.locator(".rss-address-mobile").first
+            expect(disclosure.locator("code")).to_be_hidden()
+            disclosure.locator("summary").click()
+            expect(disclosure.locator("code")).to_contain_text("llm-news-all.xml")
+            expect(core.get_by_role("link", name="打开").first).to_be_visible()
+            expect(core.get_by_role("button", name="复制").first).to_have_attribute(
+                "data-copy-text", "https://example.test/feeds/llm-news-all.xml"
+            )
+
+            rows = mobile.locator("#rss-vendor-rows tr")
+            query = mobile.get_by_role("searchbox", name="搜索厂商")
+            source = mobile.get_by_label("订阅源来源")
+            expect(rows.first).to_be_visible()
+            query.fill("ＡＬＰＨＡ ai")
+            expect(rows.first).to_be_visible()
+            source.select_option("native")
+            expect(rows.first).to_be_hidden()
+            expect(mobile.get_by_role("status")).to_have_text("未找到匹配的厂商。")
+            source.select_option("mirrored")
+            expect(rows.first).to_be_visible()
+            query.fill("missing")
+            expect(rows.first).to_be_hidden()
+            query.fill("")
+            expect(rows.first).to_be_visible()
+            self.assertTrue(mobile.evaluate("document.documentElement.scrollWidth === innerWidth"))
+
+            desktop = browser.new_page(viewport={"width": 1440, "height": 900})
+            desktop.goto(rss.as_uri())
+            expect(desktop.locator(".nav-mobile")).to_be_hidden()
+            expect(desktop.locator(".nav-desktop a")).to_have_count(7)
+            expect(desktop.locator(".rss-address-wide code").first).to_be_visible()
+
+            fallback = browser.new_page(viewport={"width": 360, "height": 740}, java_script_enabled=False)
+            fallback.goto(rss.as_uri())
+            expect(fallback.get_by_role("searchbox", name="搜索厂商")).to_be_hidden()
+            expect(fallback.get_by_role("link", name="Alpha AI")).to_be_visible()
+            fallback.locator(".nav-more summary").click()
+            expect(fallback.locator(".nav-mobile").get_by_role("link", name="厂商情报")).to_be_visible()
+
     def test_generates_seo_and_geo_artifacts_cleanly(self):
         stats = self._run_build()
         self.assertGreater(stats["static_changed"], 0)

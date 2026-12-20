@@ -79,18 +79,17 @@ Negotiated TLS1.3 group: X25519MLKEM768copy</code></pre>
 <p><a href="https://deepinfra.com/blog">查看全部</a></p>]]></content:encoded>
     </item>
     <item>
-      <title>[Jina AI] jina-embeddings-v5.1-omni：同样大小下更强的图像、音频和视频嵌入；通过递归自我改进（RSI）调优…</title>
+      <title>[Jina AI] jina-embeddings-v5.1-omni：保持模型规模，提升图像、音频和视频嵌入表现</title>
       <link>https://jina.ai/news/jina-embeddings-v5-1-omni-stronger-image-audio-and-video-embeddings-at-the-same-size/</link>
       <guid isPermaLink="true">https://jina.ai/news/jina-embeddings-v5-1-omni-stronger-image-audio-and-video-embeddings-at-the-same-size/</guid>
       <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
       <category>Jina AI</category>
       <source url="https://free-llm-intel.aishort.top/feeds/llm-news-jina_ai.xml">Jina AI</source>
-      <description>完整标题：jina-embeddings-v5.1-omni：同样大小下更强的图像、音频和视频嵌入；通过递归自我改进（RSI）调优每个训练阶段，打造同样大小下更强的 v5-omni | 原文标题：jina-embeddings-v5.1-omni: Stronger Image, Audio and Video Embeddings at the Same SizeA stronger v5-omni at the same size, with every training stage tuned by recursive self-improvement (RSI).</description>
+      <description>原文标题：jina-embeddings-v5.1-omni: Stronger Image, Audio and Video Embeddings at the Same Size</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=jina_ai/cf5f1b5969e7&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=jina_ai/cf5f1b5969e7&amp;lang=en">English</a></p>
-<p>star</p>
 <p>新闻稿</p>
 <p>2026 年 12 月 19 日</p>
-<h1>jina-embeddings-v5.1-omni：同样大小下更强的图像、音频和视频嵌入；通过递归自我改进（RSI）调优每个训练阶段，打造同样大小下更强的 v5-omni</h1>
+<h1>jina-embeddings-v5.1-omni：保持模型规模，提升图像、音频和视频嵌入表现</h1>
 <p>模型规模不变，v5-omni 的表现更强。每个训练阶段都经过递归自我改进（RSI）调优。</p>
 <p><img src="https://jina.ai/blog-banner/jina-embeddings-v5-1-omni-stronger-image-audio-and-video-embeddings-at-the-same-size.anim.webp" alt="jina-embeddings-v5.1-omni"></p>
 <p><img src="https://cms.jina.ai/content/images/2022/08/Jjqb-JeY_400x400.jpg" alt="Jina AI"></p>
@@ -262,121 +261,26 @@ print(model.similarity(q_vec, d_vec))</code></pre>
       <source url="https://free-llm-intel.aishort.top/feeds/llm-news-openai.xml">OpenAI</source>
       <description>原文标题：How we built Intelligent UI in ChatGPT</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openai/88243b2551bd&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openai/88243b2551bd&amp;lang=en">English</a></p>
-<p>模型输出</p>
-<p>响应源 · 3 个区块</p>
-<p>Markdown</p>
-<p><code># How we built</code></p>
-<p>JavaScript</p>
-<p><code>const [ui, build] = useState()</code></p>
-<p>JSX</p>
-<p><code>&lt;Heading state={ui} /&gt;</code></p>
-<p>区段 · 主视觉</p>
-<p>h1·流文本</p>
-<p>纵向堆叠 · 间距 24</p>
 <p>2026 年 12 月 18 日</p>
 <p>工程</p>
 <h1>我们如何在 ChatGPT 中构建 Intelligent UI</h1>
 <p>我们的新响应系统为 ChatGPT 配备了更丰富的视觉通信格式，为每个答案构建正确的界面。</p>
 <p>作者：技术人员 Andrew Chen 和 Ethan Kay</p>
-<p>编译</p>
 <p>人们向 ChatGPT 提出的问题和任务类型几乎没有限制。自推出以来的四年里，我们的模型已经变得更有能力回答问题和完成任务（主要是通过文本）。最终，答案格式本身成为了利用我们模型的实用性的限制。例如，一个理解困难想法的模型应该能够画张图帮人豁然开朗。一个了解您想要做什么的模型应该能够构建一个工具来帮助您采取行动。</p>
 <p>为了赋予 ChatGPT 表达自由，同时保持聊天的速度和原生感觉，我们构建了智能 UI，该系统允许 ChatGPT 通过专为该答案设计的用户界面来回答问题。在这篇文章中，我们将解释如何通过引入一种新的、更具表现力的响应格式来构建智能 UI，该格式决定用户看到的内容以及他们如何与之交互。支持这种格式需要我们的团队在 ChatGPT 的响应堆栈中构建新的服务器端编译器、客户端运行时和平台本机渲染器。这些变化构成了 ChatGPT 响应系统自最初发布以来最大的一些更新。</p>
-<h2>为什么星轨是弯曲的？</h2>
-<p>为什么星星的轨迹是弯曲的？</p>
-<p>由于地球自转，星迹会弯曲。</p>
-<p><strong>曝光时间</strong></p>
-<p>15分钟</p>
-<h2>此草案有何变化？</h2>
-<p>此次草案有何变化？</p>
-<p>发布时间改为周四，也需取得支持团队批准。</p>
-<p>测试版将于周二周四开放。发布前取得设计团队和支持团队批准。邀请50支团队。</p>
-<p>测试版将于周二开放。发布前取得设计团队批准。邀请50支团队。</p>
-<p>测试版将于周四开放。发布前取得设计团队和支持团队批准。邀请50支团队。</p>
-<p>已删除</p>
-<p>已添加</p>
-<h2>教我拍出三对二的节奏。</h2>
-<p>教我拍出三对二的节奏。</p>
-<p>在同一段时间内，左手拍 2 下，右手拍 3 下。</p>
-<p>第 1 步（共 6 步）</p>
-<p><strong>左手</strong></p>
-<p>拍手</p>
-<p><strong>右手</strong></p>
-<p>拍手</p>
-<h2>将我的食谱从 3 个百吉饼增加到 7 个。</h2>
-<p>将我的食谱从 3 个百吉饼增加到 7 个。</p>
-<p>对于 7 个百吉饼，请将 3 个百吉饼的配方乘以 7/3。</p>
-<h4>🥯百吉饼食谱</h4>
-<h4>7</h4>
-<table><thead><tr><th><strong>面包粉</strong></th><th>525 克</th></tr></thead><tbody><tr><td><strong>水</strong></td><td>315 克</td></tr><tr><td><strong>盐</strong></td><td>14 克</td></tr></tbody></table>
-<h2>我们什么时候都醒着？</h2>
-<p>我们俩什么时候都醒着？</p>
-<p>以早上 7 点到晚上 11 点为清醒时段，两人有 8 小时同时醒着。</p>
-<p>旧金山·太平洋夏令时间</p>
-<h4>上午 10:00</h4>
-<p>醒着</p>
-<p>伦敦·英国标准时间</p>
-<h4>下午 6:00</h4>
-<p>醒着</p>
-<p>旧金山</p>
-<p>伦敦</p>
-<p>两人都醒着</p>
-<p>午夜 0 点 上午 6 点 中午 12 点 下午 6 点 午夜 0 点</p>
-<h2>把我最近 8 次 5 公里跑步的成绩画成图。</h2>
-<p>把我最近 8 次 5 公里跑步的成绩画成图。</p>
-<p>你的用时从 28:10 缩短到 25:40。</p>
-<p>选中的跑步记录</p>
-<h4>跑步 8 · 25:40</h4>
-<p>与第一次跑步相比</p>
-<p>2:30 更快</p>
-<p>使用 ChatGPT 制作</p>
+<p><a href="https://openai.com/index/how-we-built-intelligent-ui">在原文中查看互动演示</a></p>
 <p>ChatGPT 答案现在可以采用多种不同的形式。</p>
 <h2>超越 Markdown</h2>
 <p>在 ChatGPT 的最初几年，Markdown 作为默认响应格式效果很好。它为模型提供了一种紧凑、高效的方式来格式化文本，并且其语法简单性使我们能够在流式传输时逐步呈现答案。 Markdown 在我们的预训练数据中也得到了很好的体现，因此我们的模型已经知道如何编写它。但是，Markdown 仅限于纯文本响应和基本格式，例如表格和标题。我们早就知道我们希望让答案更加直观和互动，因为即使模型有一个很好的答案，文本本身有时也会让人难以理解信息或使用它。为了超越文本响应，我们开始使用两种熟悉的方法来增强 Markdown：1）让模型直接编写 HTML，2）让它配置并放置我们提前设计的答题卡。</p>
 <p>内联 HTML 显然是第一步。我们的模型已经知道如何编写它，并且可以直接在浏览器或移动 WebView 中显示 - 我们不需要围绕它重写我们的产品代码。我们发布的版本允许模型直接在 ChatGPT 响应中写入内联 HTML，从而为特定请求创建可视化或交互提供了相当大的自由。然而，HTML 有两个重要的限制，阻止我们广泛使用它作为 ChatGPT 响应的默认格式：</p>
 <ul><li>HTML 生成速度很慢。即使是小型内联体验也可能需要大量token来描述其布局、样式和行为。我们为请求保留了 HTML，这样人们可以开始工作，离开，然后返回结果。</li><li>在移动设备上，我们必须在 WebView 中渲染 HTML。这造成了性能限制——当多个 WebView 打开时，我们的应用程序有时会崩溃——而且，即使答案看起来正确，感觉就像嵌入在对话中的网页。 HTML 和 ChatGPT 其余部分之间的接缝很明显。</li></ul>
 <p>事实证明，HTML 非常适合一次性迷你应用程序、网站建设，甚至一些内联图表。但我们不能证明将其放在我们提供的每一个响应的路径中是合理的。速度太慢，也太尴尬。</p>
-<table><thead><tr><th>尺寸</th><th>Markdown</th><th>预建卡</th><th>HTML / JS</th><th>智能用户界面</th></tr></thead><tbody><tr><td>模型表现力</td><td></td><td></td><td></td><td></td></tr><tr><td>适用请求范围</td><td></td><td></td><td></td><td></td></tr><tr><td>响应速度</td><td></td><td></td><td></td><td></td></tr><tr><td>平台原生渲染</td><td></td><td></td><td></td><td></td></tr><tr><td>流式呈现</td><td></td><td></td><td></td><td></td></tr></tbody></table>
+<table><thead><tr><th>维度</th><th>Markdown</th><th>预建卡片</th><th>HTML / JS</th><th>Intelligent UI</th></tr></thead><tbody><tr><td>模型表现力</td><td>有限</td><td>部分支持</td><td>强</td><td>强</td></tr><tr><td>适用请求范围</td><td>强</td><td>有限</td><td>强</td><td>强</td></tr><tr><td>响应速度</td><td>强</td><td>强</td><td>部分支持</td><td>强</td></tr><tr><td>平台原生渲染</td><td>强</td><td>强</td><td>有限</td><td>强</td></tr><tr><td>流式呈现</td><td>强</td><td>部分支持</td><td>部分支持</td><td>强</td></tr></tbody></table>
 <p>有限 · 部分支持 · 强</p>
-<p>使用 ChatGPT 制作</p>
 <p>我们在 ChatGPT 中使用的每种响应格式都有其自身的权衡。</p>
 <p>预先构建的答题卡给了我们不同的权衡。我们的团队提前设计和制作了每张卡片，选择它可以显示的内容和外观。对于具有可预测格式的常见请求，例如检查天气或显示股票的价格历史记录，答题卡既快速又美观。该模型只需几个 token 就能指定参数，并且我们的客户端可以呈现一个精美的本机界面。</p>
 <p>然而，即使用户的要求发生很小的变化，答题卡的用处也可能会大大降低。例如，我们预先构建的天气卡显示了一个地点的天气预报。如果有人想比较两个城市的天气，ChatGPT 可以显示该卡片两次，但它无法并排显示天气预报以使比较更容易。针对每个新用户请求投资设计、构建和测试卡片是没有意义的。我们的用户每天向 ChatGPT 发送<a href="https://openai.com/global-affairs/new-economic-analysis/">数十亿条消息⁠</a>，其多样性和范围要求的接口远远超出了我们合理预期和提前构建的范围。即使我们构建了所有这些接口（可能是代理式的），模型仍然需要做更多的工作来决定每个请求是否可以从一张卡中受益，如果可以，是哪一张。</p>
-<p>比较西雅图和波特兰周日的天气</p>
-<h3>之前·预建答题卡</h3>
-<p>周日，这两个城市看起来都很凉爽，波特兰比西雅图温暖几度。</p>
-<h4>华盛顿州西雅图</h4>
-<h3>53°</h3>
-<p>薄雾然后晴间</p>
-<h4>俄勒冈州波特兰</h4>
-<h3>56°</h3>
-<p>有雾的地区然后大部分地区晴朗</p>
-<h3>之后·智能UI</h3>
-<p><strong>周日</strong>，西雅图和波特兰看起来干燥宜人，全天都有阳光。波特兰早些时候会稍微温暖和阳光明媚。</p>
-<h4>西雅图 vs 波特兰</h4>
-<p>华盛顿州西雅图</p>
-<h4>53°F</h4>
-<p>雾 → 太阳</p>
-<p>低温：38°F</p>
-<p>下雨的机会</p>
-<p>2%</p>
-<p>最好的阳光</p>
-<p>下午 1 点至 5 点</p>
-<p>俄勒冈州波特兰</p>
-<h4>56°F</h4>
-<p>大部分时间晴</p>
-<p>低温：39°F</p>
-<p>下雨的机会</p>
-<p>3%</p>
-<p>最好的阳光</p>
-<p>上午 9 点至下午 5 点</p>
-<h4>哪个城市获胜？</h4>
-<p>获胜者：波特兰</p>
-<ul><li><strong>变暖：</strong> 波特兰约 3°F。</li><li><strong>更多阳光：</strong> 波特兰，尤其是在早上。</li><li><strong>干燥：</strong> 两者基本上都不会下雨。</li><li><strong>凉爽的早晨：</strong> 西雅图有更持久的雾。</li></ul>
-<h4>我的推荐</h4>
-<p>如果您计划户外活动，<strong>波特兰具有优势。</strong> 这里是早晨散步、早午餐露台和户外探索的更好选择。</p>
-<p>西雅图的天气应该也不错，但一旦雾散去，我会计划下午的户外活动。</p>
-<p><strong>简单建议：</strong> 在任一城市都带一件轻便夹克。预计早晨清爽，下午舒适，下雨的可能性很小。</p>
-<p>使用 ChatGPT 制作</p>
+<p><a href="https://openai.com/index/how-we-built-intelligent-ui">在原文中查看互动演示</a></p>
 <p>ChatGPT 使用预建卡与智能 UI 回答了相同的问题。</p>
 <p>我们尝试使用 Markdown、HTML 和答题卡构建更丰富的答案的经验阐明了我们希望在 ChatGPT 的回复中得到什么：</p>
 <ul><li><strong>HTML 的表达范围</strong>为每个答案创建正确的界面。</li><li><strong>答题卡的完善</strong>，这样即使是我们从未预料到的界面也会在每个平台上的 ChatGPT 中感到自然融入。</li><li><strong>日常聊天的响应能力</strong>以用户期望的速度为他们提供丰富的答案。</li></ul>
@@ -398,34 +302,10 @@ print(model.similarity(q_vec, d_vec))</code></pre>
 <p>最小的智能 UI 响应可以由 Markdown、JavaScript 和 JSX 组成。</p>
 <h3>该格式支持高度表达和互动的答案</h3>
 <p>我们的目标是在需要时具备 HTML 的表现力，默认设置使复杂的界面看起来和感觉起来就像 ChatGPT 的自然组成部分。简单的对话提示可能需要文本响应，而信息搜索查询可能需要图像、比较、图表或测验。我们需要我们的响应格式具有支持所有这些用例的范围。</p>
-<p>您能告诉我如何测量手表的主要尺寸吗？</p>
-<p>手表的四个主要尺寸是<strong>表壳直径、表耳到表耳的长度、表壳厚度和表耳宽度。</strong>它们共同决定了手表的外观大小以及手表的佩戴舒适度。</p>
-<h4>腕表尺寸</h4>
-<p>使用典型的 40 毫米腕表进行说明。</p>
-<h4>每个测量值的含义</h4>
-<table><thead><tr><th>尺寸</th><th>如何衡量</th><th>典型范围</th></tr></thead><tbody><tr><td>表壳直径</td><td>整个表壳，不包括表冠</td><td>36–44 毫米</td></tr><tr><td>表耳到表耳的长度</td><td>从上方表耳尖端量到下方表耳尖端</td><td>42–52 毫米</td></tr><tr><td>表壳厚度</td><td>从表背量到表镜顶部</td><td>8–15 毫米</td></tr><tr><td>表耳宽度</td><td>表带连接点的内边缘之间</td><td>18–22 毫米</td></tr></tbody></table>
-<h4>不同尺寸戴在手腕上的效果如何</h4>
-<p><a href="https://cdn.openai.com/gpt-6/intelligent-ui/watch-sunset-0d4ab09c35b5/36.jpg"><img src="https://cdn.openai.com/gpt-6/intelligent-ui/watch-sunset-0d4ab09c35b5/36.jpg" alt="Vaer C1 Ceremony"></a><strong>36 毫米</strong>经典低调</p>
-<p><a href="https://cdn.openai.com/gpt-6/intelligent-ui/watch-sunset-0d4ab09c35b5/40.jpg"><img src="https://cdn.openai.com/gpt-6/intelligent-ui/watch-sunset-0d4ab09c35b5/40.jpg" alt="Fears Brunswick 40 Odyssey 版"></a><strong>40 毫米</strong>平衡日常尺寸</p>
-<p><a href="https://cdn.openai.com/gpt-6/intelligent-ui/watch-sunset-0d4ab09c35b5/44.jpg"><img src="https://cdn.openai.com/gpt-6/intelligent-ui/watch-sunset-0d4ab09c35b5/44.jpg" alt="LIV GX-Diver"></a><strong>44 毫米</strong>大胆而运动</p>
-<p><strong>表耳到表耳的长度可以说是最重要的贴合尺寸。</strong>理想情况下，表耳不应超出手腕边缘。实际上，42 毫米短表耳手表比 40 毫米长表耳手表更适合佩戴。</p>
-<p>向我解释一下为什么当我在年中和年底在海岸时，太阳落山的位置似乎不同。</p>
-<p>由于地球<strong>23.4° 的轴向倾斜</strong>，太阳在一年中似乎会在不同的位置落下。在北半球，夏季太阳落向西北更远的地方，冬季太阳落向西南更远的地方。在春分和秋分期间，它几乎直接西落。</p>
-<h4>日落在一年中如何移动</h4>
-<p>从加利福尼亚海岸向西眺望太平洋。</p>
-<p><strong>冬季</strong>西南</p>
-<p><strong>春分</strong>正西</p>
-<p><strong>夏季</strong>西北</p>
-<h4>为什么地球倾斜会导致这种情况</h4>
-<ul><li><strong>夏季：</strong> 北半球向太阳倾斜。太阳在天空中运行的路径更长、更高，并向北落下。</li><li><strong>冬季：</strong> 北半球倾斜远离太阳。太阳沿着一条较短、较低的路径向南落去。</li><li><strong>春季和秋季：</strong> 两个半球都不向太阳倾斜，因此它大约在正西落下。</li></ul>
-<h4>它移动了多少？</h4>
-<p>沿着旧金山湾区海岸，日落方向在一年中变化约 <strong>60°</strong>。</p>
-<p>模拟日期<strong>6 月 21 日</strong></p>
-<p>日落方位角<strong>300°</strong></p>
-<p>一月四月七月十月十二月</p>
-<p>移动滑块可查看全年日落如何沿着地平线移动。方位角为近似值。</p>
-<p>这种效果在海岸上尤其明显，因为您拥有无遮挡的地平线和固定的地标，每天晚上都可以与太阳的位置进行比较。</p>
-<p>使用 ChatGPT 制作</p>
+<p><img src="https://cdn.openai.com/gpt-6/intelligent-ui/watch-sunset-0d4ab09c35b5/36.jpg" alt="Vaer C1 Ceremony"></p>
+<p><img src="https://cdn.openai.com/gpt-6/intelligent-ui/watch-sunset-0d4ab09c35b5/40.jpg" alt="Fears Brunswick 40 Odyssey 版"></p>
+<p><img src="https://cdn.openai.com/gpt-6/intelligent-ui/watch-sunset-0d4ab09c35b5/44.jpg" alt="LIV GX-Diver"></p>
+<p><a href="https://openai.com/index/how-we-built-intelligent-ui">在原文中查看互动演示</a></p>
 <p>滚动浏览每个答案，了解如何测量手表或尝试日落模拟器。</p>
 <p>智能 UI 通过让模型用一组采用 JSX 语法的低级原始组件组成其界面，并通过 JavaScript 进行交互，来完成这一系列的表达。乍一看，这很像 HTML，不过你会看到我们创建的一组组件，例如 <code>box</code> 和 <code>text</code>，而不是 HTML 的 <code>div</code> 和 <code>span</code>。选择组件的粒度是很重要的——它们必须足够低级，以便模型可以组成我们没有预料到的界面，但又足够抽象，以便模型不必每次都重建完整 UI 系统的每个细节。对于交互性，该模型可以使用熟悉的 React 概念（例如状态、绑定和回调）编写 JavaScript。在这里，粒度再次很重要。我们需要功能齐全的 JavaScript 以及足够强大的状态原语，这些原语适用于所有平台且安全。</p>
 <h3>熟悉的语法让我们把训练重点放在判断上</h3>
@@ -438,29 +318,13 @@ print(model.similarity(q_vec, d_vec))</code></pre>
 <h3>答案可能有用但不完整</h3>
 <p>为了确保响应可流式传输，我们自动关闭 JSX 标签和 Markdown，从而允许我们以小块的形式交付内容并使响应更加流畅。这允许组件和布局进行流式传输，即使它们仅部分由模型编写。</p>
 <p>在模型编写的 HTML 响应中，任何交互性通常都会延迟，直到在响应末尾编写 JavaScript。用户必须等待该代码才能与答案进行交互。在智能 UI 中，我们让模型在 JavaScript 块周围编写特殊的分隔符，以便模型可以在控件出现之前为控件编写最少的代码。这使得用户可以与答案的一部分进行交互，而其余部分仍在流式传输。</p>
-<p>Markdown</p>
-<p>网站建设</p>
-<p>流式 HTML</p>
-<p>智能用户界面</p>
-<p>内容 · agent 执行的工作 · 模型编写的 UI 代码</p>
-<p>内容出现 · 控件可用</p>
-<p>使用 ChatGPT 制作</p>
+<p><a href="https://openai.com/index/how-we-built-intelligent-ui">在原文中查看互动演示</a></p>
 <p>借助智能 UI，您可以在答案流式传输时查看并使用答案。</p>
 <h3>HTML 是模型的备用方案</h3>
 <p>最后，我们知道有些答案需要的功能超出了我们设计的格式。例如，复杂的游戏可能需要功能齐全的 3D 库，或者和弦浏览器可能会受益于 Web 音频 API。对于这些情况，我们让模型内联编写 HTML，并传入 ChatGPT 的共享样式，因此感觉就像是同一答案的一部分。</p>
 <h2>ChatGPT 如何呈现答案</h2>
 <p>智能 UI 为 ChatGPT 响应堆栈引入了三个新组件：将模型响应转换为 JavaScript 程序的服务器端编译器、执行程序并处理用户交互的客户端运行时，以及将程序输出转换为用户看到和使用的界面的平台本机渲染器。</p>
-<p>模型</p>
-<p>服务器</p>
-<p>客户</p>
-<p>MODEL模型输出## Launch …&lt;checkbox …/&gt;&lt;checkbox …/&gt;---{done}/2 完成</p>
-<p>服务器 · 编译器随 token 到达逐步构建 JS。</p>
-<p>客户端 · 运行时执行 JS 并协调 UI 更新。</p>
-<p>启动任务</p>
-<p>质量检查通过</p>
-<p>草稿笔记</p>
-<p>0/2 完成</p>
-<p>使用 ChatGPT 制作</p>
+<p><a href="https://openai.com/index/how-we-built-intelligent-ui">在原文中查看互动演示</a></p>
 <p>智能 UI 响应堆栈将模型输出转换为本机界面。</p>
 <h3>服务器端编译器为每个响应构建一个程序</h3>
 <p>为了支持模型的新水平的表达能力，我们的服务器将模型的响应编译成 JavaScript 程序，该程序可以在每个客户端上运行以显示输出。</p>
@@ -469,12 +333,12 @@ print(model.similarity(q_vec, d_vec))</code></pre>
 <p>一旦编译器将程序发送到客户端，我们就需要一个地方来运行它。每个客户端都附带一个 JavaScript 运行时来执行编译的程序、跟踪答案的本地状态并处理来自用户的交互。当程序或状态发生变化时，运行时的自定义协调器会找出界面的哪些部分发生了变化，并将这些更新发送到渲染器进行绘制。</p>
 <p>由于运行时执行模型编写的代码，因此它在隔离的沙箱中运行。直接在 <a href="http://chatgpt.com"><code>chatgpt.com</code></a> 上运行代码将赋予其页面本身的权限，包括更改其自身答案之外的内容的能力。该代码在沙箱中运行，并通过运行时将安全的 UI 更新发送到渲染器，渲染器将它们应用于答案。该代码还可以通过有限的 API 执行操作。</p>
 <p>当模型流式传输程序时，用户可能已经在更改其状态，并且这些更改应该在响应的其余部分到达时持续存在。例如，如果用户在答案仍在流式传输时移动滑块，则程序的下一版本不应将滑块发送回其初始值。为了在流式传输时保持这种交互性，运行时会在这些更新中保留组件标识和状态，因此当界面的其余部分到达时，滑块会停留在用户离开的位置。</p>
-<p>使用 ChatGPT 制作</p>
+<p><a href="https://openai.com/index/how-we-built-intelligent-ui">在原文中查看互动演示</a></p>
 <p>模型编写的代码在沙箱中运行。</p>
 <h3>平台原生渲染器让同一个回答适配各个平台</h3>
 <p>大多数 ChatGPT 对话都是在移动设备上开始的，用户期待足够流畅、精细的体验。我们需要继续通过智能 UI 来满足这个要求。这就是为什么对于移动客户端，组件被呈现为本机视图，以便与平台手势、动画、导航模式、覆盖、地图、图像查看器和其他系统级体验无缝集成。每个客户端从运行时获取更新并直接在对话中呈现界面。</p>
 <p>通过运行时和渲染器执行模型编写的代码也为我们提供了新的安全边界来保护。例如，让运行时中的模型 <code>fetch</code> 可以让模型在 ChatGPT 之外发送数据。为了强化系统，我们在大规模自动化红队练习中运行了支持 <a href="https://openai.com/daybreak/">Daybreak⁠</a> 的模型，包括尝试将合成数据获取到我们控制的蜜罐（诱饵）端点。任何成功的尝试都会被强化，直到我们最复杂的模型不再成功。凭借我们模型的网络防御功能和持久性，智能 UI 现在是我们经过测试最多的代码库之一，尽管其功能表面积有所增加。</p>
-<p>使用 ChatGPT 制作</p>
+<p><a href="https://openai.com/index/how-we-built-intelligent-ui">在原文中查看互动演示</a></p>
 <p>Daybreak 帮助我们扩大红队规模。</p>
 <p>我们还使用 Codex 来优化这个新响应堆栈的性能。智能 UI 需要在每个 ChatGPT 请求的关键路径中添加编译器、运行时和渲染器，但在早期负载测试中，打开这些后，我们尝试的每个工作负载的服务器 CPU 使用率都会增加一倍以上。借助 Codex agent 并行分析响应栈的不同部分，我们的工程师在几天内完成了数十项有时相当微妙的优化。到上线时，我们已将额外的 CPU 开销降到个位数百分比的低位。</p>
 <h2>软件的新愿景</h2>
@@ -7453,18 +7317,17 @@ copy</code></pre>
 <p><a href="https://deepinfra.com/blog">查看全部</a></p>]]></content:encoded>
     </item>
     <item>
-      <title>[Jina AI] jina-decision-v1: A General Decision Model That Leads on Sec…</title>
+      <title>[Jina AI] jina-decision-v1：在安全性上领先的通用决策模型</title>
       <link>https://jina.ai/news/jina-decision-v1-a-general-decision-model-that-leads-on-security/</link>
       <guid isPermaLink="true">https://jina.ai/news/jina-decision-v1-a-general-decision-model-that-leads-on-security/</guid>
       <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
       <category>Jina AI</category>
       <source url="https://free-llm-intel.aishort.top/feeds/llm-news-jina_ai.xml">Jina AI</source>
-      <description>完整标题：jina-decision-v1: A General Decision Model That Leads on SecurityHighest score on Decision Index 0.3 among the systems we compared, and 7.9 points ahead of the next model on agent security.</description>
+      <description>原文标题：jina-decision-v1: A General Decision Model That Leads on Security</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=jina_ai/b0627c932dd6&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=jina_ai/b0627c932dd6&amp;lang=en">English</a></p>
-<p>star</p>
 <p>新闻稿</p>
 <p>2026 年 12 月 15 日</p>
-<h1>jina-decision-v1: A General Decision Model That Leads on SecurityHighest score on Decision Index 0.3 among the systems we compared, and 7.9 points ahead of the next model on agent security.</h1>
+<h1>jina-decision-v1：在安全性上领先的通用决策模型</h1>
 <p>在我们比较过的系统中，Decision Index 0.3 上得分最高；在 agent 安全方面领先下一个模型 7.9 分。</p>
 <p><img src="https://jina.ai/blog-banner/jina-decision-v1-a-general-decision-model-that-leads-on-security.gif" alt="动态高尔顿板，带有十二排钉子，珊瑚色小球在竖直的储格隔板之间聚集"></p>
 <p><img src="https://cms.jina.ai/content/images/2022/08/Jjqb-JeY_400x400.jpg" alt="Jina AI"></p>

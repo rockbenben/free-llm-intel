@@ -1,18 +1,15 @@
 ---
 vendor: jina_ai
-title: jina-embeddings-v5-omni: Embeddings for Text, Image, Audio and VideoOne model, four modalities: text, image, audio, video. Best-in-class omni embeddings in 1.6B and 0.9B.
-original_title: 
+title: jina-embeddings-v5-omni: Embeddings for Text, Image, Audio and Video
+original_title: jina-embeddings-v5-omni: Embeddings for Text, Image, Audio and Video
 url: https://jina.ai/news/jina-embeddings-v5-omni-multimodal-embeddings-for-text-image-audio-and-video
 date: 2026-05-12
 lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: e80b5ba481c8
+body_sha: b308dd663813
 ---
-
-star
-
 
 Press release
 

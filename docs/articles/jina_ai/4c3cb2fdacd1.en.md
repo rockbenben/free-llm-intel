@@ -1,18 +1,15 @@
 ---
 vendor: jina_ai
-title: 6 minutes readJina Code Embeddings: SOTA Code Retrieval at 0.5B and 1.5BCode generation LLMs → code embeddings: 0.5B/1.5B models achieve SOTA performance across 25 code retrieval benchmarks.
-original_title: 
+title: Jina Code Embeddings: SOTA Code Retrieval at 0.5B and 1.5B
+original_title: Jina Code Embeddings: SOTA Code Retrieval at 0.5B and 1.5B
 url: https://jina.ai/news/jina-code-embeddings-sota-code-retrieval-at-0-5b-and-1-5b
 date: 2025-09-04
 lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 7428085cd9e3
+body_sha: 010f9fbaa85c
 ---
-
-star
-
 
 Press release
 
