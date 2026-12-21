@@ -14,6 +14,68 @@
       <guid isPermaLink="true">https://huggingface.co/blog/LiquidAI/lfm3-dflash2</guid>
       <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
       <description>完整标题：Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/67626c11204e&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/67626c11204e&amp;lang=en">English</a></p>
+<h1>Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters</h1>
+<p>团队文章</p>
+<p>发布于 2026 年 12 月 21 日</p>
+<p>今天我们发布 <a href="https://huggingface.co/collections/LiquidAI/lfm3-drafters-6b23ec765c7b18808ac4f99a"><strong>LFM3-DFlash2 草稿模型系列</strong></a>，包括 <a href="https://huggingface.co/LiquidAI/LFM3-1.7B-DFlash2"><strong>LFM3-1.7B-DFlash2</strong></a> 和 <a href="https://huggingface.co/LiquidAI/LFM3-VL-2B-DFlash2"><strong>LFM3-VL-2B-DFlash2</strong></a>，分别为 <a href="https://huggingface.co/LiquidAI/LFM3-1.7B">LFM3-1.7B</a> 和 <a href="https://huggingface.co/LiquidAI/LFM3-VL-2B">LFM3-VL-2B</a> 提供推测解码所需的草稿模型。我们针对 LFM3 的 4 位版本调优，因为边缘设备最可能运行这一版本；同时也使用 LFM3 推荐的采样设置做了验证。这样一来，笔记本电脑和手机的解码速度更快，而输出仍与仅运行目标模型时一致。</p>
+<ul><li><strong>笔记本电脑更快：</strong>在 Apple M5 Max 上使用推荐采样设置时，LFM3-1.7B 每秒生成 1,353 个 token，是不使用草稿模型时的 3.4 倍。</li><li><strong>手机更快：</strong>在三星 Galaxy S26 Ultra 上，LFM3-1.7B 每秒生成 178 个 token，是不使用草稿模型时的 4.5 倍。</li></ul>
+<h2>草稿树如何加速解码</h2>
+<p>推测解码先让小型草稿模型预测接下来若干个 token，再由较大的目标模型一次性验证，保留首个不接受的预测之前的序列。<a href="https://huggingface.co/papers/2602.06036">DFlash</a> 用一次前向计算生成整块 token 草稿，而非逐个预测。<a href="https://inco.ai/blog/dflash2/">DFlash2</a> 进一步为每个位置保留多个候选，用一个小型选择器挑出最可能的路径。</p>
+<p>我们再向前一步，用最可能的候选构建一棵<strong>树</strong>。每个候选都按从当前 token 出发至该候选的整条路径概率评分，树只保留得分最高的候选。因此，树的形状会适应草稿模型的置信度：把握大时是一条长路径，不确定时则会分出多条备选路径。</p>
+<p>随后，目标模型用一次前向计算验证整棵树。每个节点只关注提示词及自己的祖先节点。在贪心解码中，只有目标模型本来也会选中的草稿 token 才会被接受；采样时则采用修正后的拒绝采样方案（<a href="https://huggingface.co/papers/2211.17192">Leviathan 等</a>、<a href="https://huggingface.co/papers/2302.01318">Chen 等</a>），让输出分布与单独运行目标模型时保持一致。草稿模型只改变 token 输出的速度。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/644249b08443bce4c9890a0f/15ny7n7-fKa9GctYrUnug.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/644249b08443bce4c9890a0f/15ny7n7-fKa9GctYrUnug.png" alt="DFlash2 草稿树示意图"></a></p>
+<h2>如何训练草稿模型</h2>
+<p>每个草稿模型有 3.388 亿个参数，可以在一次前向计算中预测接下来的 15 个 token（块大小为 16）。两个草稿模型分别用 LFM3-1.7B 和 LFM3-VL-2B 的 BF16 版本生成的序列训练，推理时却搭配相应的 4 位目标模型。因此，我们每轮训练后都在 4 位模型上测量草稿接受率，并依据接受率而非验证损失挑选检查点。</p>
+<p>采用哪种 4 位模型取决于芯片：M5 Max 使用公开的 LFM3 Q4_0 QAD 检查点；Galaxy S26 Ultra 使用为骁龙 NPU 定制的 4 位权重格式。两者与 BF16 模型都足够接近，同一个草稿模型无需重新训练即可适配。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/644249b08443bce4c9890a0f/14EsN5ysaZfl255yOdpLV.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/644249b08443bce4c9890a0f/14EsN5ysaZfl255yOdpLV.png" alt="DFlash2 草稿模型的训练过程"></a></p>
+<h2>笔记本电脑和手机上的推理速度</h2>
+<p>我们使用自研推理引擎测速，其 Apple 芯片版本以 <a href="https://github.com/Liquid4All/lfm3-metal">lfm3-metal</a> 发布。测试的批大小为 1，使用 4 位目标模型以及 LFM3 推荐的采样设置（温度 0.1、top-k 50、重复惩罚 1.1）。M5 Max 验证包含 15 个节点的树；Galaxy S26 Ultra 的内存带宽约为前者的八分之一，因此验证包含 34 个节点的树。文本侧采用 SpecForge 的五个数据集，视觉侧采用 MMSpec 的测试集，各数据集权重相同。</p>
+<p><strong>Apple M5 Max。</strong>使用 15 节点的树时，LFM3-1.7B 每秒生成 1,353 个 token，是不使用草稿模型时每秒 400 个的 3.4 倍。每个文本数据集均超过每秒 1,000 个 token。LFM3-VL-2B 达到每秒 1,283 个 token，是基准速度 426 个的 3.0 倍。贪心解码还要更快：文本每秒 1,596 个，视觉每秒 1,389 个。 <a href="https://cdn-uploads.huggingface.co/production/uploads/644249b08443bce4c9890a0f/gIE3FmKYUdVpOutbE4k3f.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/644249b08443bce4c9890a0f/gIE3FmKYUdVpOutbE4k3f.png" alt="M5 Max 上的文本解码速度"></a> <a href="https://cdn-uploads.huggingface.co/production/uploads/644249b08443bce4c9890a0f/QqUUYNlN5WIOkIZ57UFY9.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/644249b08443bce4c9890a0f/QqUUYNlN5WIOkIZ57UFY9.png" alt="M5 Max 上的视觉解码速度"></a></p>
+<p><strong>三星 Galaxy S26 Ultra。</strong>使用 34 节点的树时，LFM3-1.7B 每秒生成 178 个 token，是不使用草稿模型时每秒 40 个的 4.5 倍。LFM3-VL-2B 达到每秒 195 个 token，是基准速度 51 个的 3.8 倍。所有前向计算都在 NPU 上运行，且这些速度是在手机已经升温后持续测得的。较大的草稿树确实有用：验证文本时，手机每次接受 5.4 个 token，M5 Max 则为 5.1 个。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/644249b08443bce4c9890a0f/mMy-aK2YDwj1iv8f7E1Zw.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/644249b08443bce4c9890a0f/mMy-aK2YDwj1iv8f7E1Zw.png" alt="Galaxy S26 Ultra 上的文本解码速度"></a> <a href="https://cdn-uploads.huggingface.co/production/uploads/644249b08443bce4c9890a0f/9rURza1vLe_8ZLikNYfgZ.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/644249b08443bce4c9890a0f/9rURza1vLe_8ZLikNYfgZ.png" alt="Galaxy S26 Ultra 上的视觉解码速度"></a></p>
+<h2>如何使用 LFM3 草稿模型</h2>
+<p>如果你在还有算力余量的新款边缘芯片上运行 4 位 LFM3-1.7B 或 LFM3-VL-2B，可以试用 DFlash2 草稿模型。</p>
+<p><strong>在 Apple 芯片上运行。</strong><a href="https://github.com/Liquid4All/lfm3-metal">lfm3-metal</a> 支持在 Mac 和 iPhone 上用 DFlash2 草稿树验证运行 LFM3-1.7B 与 LFM3-VL-2B。它需要支持 Metal 4 Neural Accelerators 的芯片（M5 或 A19 及更新型号）。在 Mac 上构建并启动聊天：</p>
+<pre><code>git clone https://github.com/Liquid4All/lfm3-metal.git
+cd lfm3-metal`  
+make`  
+uv run chat.py            # LFM3-1.7B`  
+uv run chat.py --vision   # LFM3-VL-2B; /image PATH attaches a picture</code></pre>
+<p>首次运行会从 Hugging Face 下载 Q4_0 模型和 DFlash2 草稿模型，耗时约一分钟。</p>
+<h2>开始使用 LFM3 草稿模型</h2>
+<p>LFM3-1.7B 和 LFM3-VL-2B 的 DFlash2 草稿模型现已在 Hugging Face 上提供：</p>
+<ul><li><strong>下载：</strong>访问 Hugging Face 上的 <a href="https://huggingface.co/collections/LiquidAI/lfm3-drafters-6b23ec765c7b18808ac4f99a">LFM3 草稿模型合集</a>。</li><li><strong>在 Apple 芯片上运行：</strong>在 Mac 或 iPhone 上试用 <a href="https://github.com/Liquid4All/lfm3-metal">lfm3-metal</a> 参考引擎。</li><li><strong>阅读文档：</strong>参见 docs.liquid.ai 上的<a href="https://docs.liquid.ai/lfm/key-concepts/speculative-decoding">推测解码指南</a>。</li></ul>
+<p>如果设备的算力余量较小，例如采用 Apple M4 芯片，合集中也提供了两款 LFM3 的 DSpark 草稿模型：<a href="https://huggingface.co/LiquidAI/LFM3-1.7B-DSpark">LFM3-1.7B-DSpark</a> 和 <a href="https://huggingface.co/LiquidAI/LFM3-VL-2B-DSpark">LFM3-VL-2B-DSpark</a>。</p>
+<p>期待看到大家用它做出什么。</p>
+<h2>引用</h2>
+<p>如需引用，请使用以下参考文献格式或 BibTeX：</p>
+<p>Liquid AI, &quot;LFM3-DFlash2: Hardware-Aware Draft Trees for Edge Devices&quot;, Liquid AI Blog, Dec 2026.</p>
+<pre><code>@article{liquidAI2026lfm3dflash2,
+  author = {Liquid AI},
+  title = {LFM3-DFlash2: Hardware-Aware Draft Trees for Edge Devices},
+  journal = {Liquid AI Blog},
+  year = {2026},
+  note = {www.liquid.ai/blog/lfm3-dflash2},
+}  </code></pre>
+<h2>本文提到的模型 6</h2>
+<h2>本文提到的论文 3</h2>
+<h2>本文提到的合集 1</h2>
+<p>作者的其他文章</p>
+<p><img src="https://cdn-uploads.huggingface.co/production/uploads/644249b08443bce4c9890a0f/wEKXxH6qGa7vmHjn5KA-W.png" alt=""></p>
+<h2>用 LFM3 构建专用多模态模型</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/61b8e2ba285851687028d395/EsTgVtnM2IqVRKgPdfqcB.png" alt=""></li></ul>
+<p>112</p>
+<p>2026 年 10 月 27 日</p>
+<p><img src="https://cdn-uploads.huggingface.co/production/uploads/644249b08443bce4c9890a0f/YxGx9U6yV6_mumklCyMsE.png" alt=""></p>
+<h2>在设备本地用 LFM2.5-24B-A2B 运行快速且保护隐私的智能体</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/61b8e2ba285851687028d395/EsTgVtnM2IqVRKgPdfqcB.png" alt=""></li></ul>
+<p>70</p>
+<p>2026 年 10 月 13 日</p>
+<h3>社区</h3>
+<h2>本文提到的模型 6</h2>
+<h2>本文提到的论文 3</h2>
+<h2>本文提到的合集 1</h2>]]></content:encoded>
     </item>
     <item>
       <title>从提示到行动：Isaac Sim 和 Jetson Orin Nano 中 Microduck 的代理控制</title>
@@ -21,6 +83,96 @@
       <guid isPermaLink="true">https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck</guid>
       <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/52890464b930&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/52890464b930&amp;lang=en">English</a></p>
+<h1>从提示到行动：Isaac Sim 和 Jetson Orin Nano 中 Microduck 的代理控制</h1>
+<p>企业文章</p>
+<p>发布于 2026 年 12 月 21 日</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/13zFdu-sLghkHGdT8c4rB.gif"><img src="https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/13zFdu-sLghkHGdT8c4rB.gif" alt="NVIDIA Jetson 在 Isaac Sim 的咖啡馆场景中操控虚拟 Microduck。"></a></p>
+<h2>摘要</h2>
+<p><a href="https://docs.isaacsim.omniverse.nvidia.com/6.2.0/index.html">NVIDIA Isaac Sim</a> 现已支持 Microduck 的原生 API，可以在仿真环境中开发和测试机器人应用。借助搭载 NVIDIA Cosmos 和 Nemotron 3.5 Bolt 的 Jetson Orin Nano，Hermes 智能体可以让机器人理解场景、导航和回答场景相关问题，使用的应用接口与实体机器人相同。</p>
+<h2>简介</h2>
+<p>借助 <a href="https://pollen-robotics.com/microduck/">Microduck</a> 的原生 API，现在可以在 <a href="https://docs.isaacsim.omniverse.nvidia.com/6.2.0/index.html">NVIDIA Isaac Sim</a> 中开发机器人应用。无论是仿真还是实体 Microduck，开发者都能通过同一接口发送运动指令，接收摄像头画面、传感器读数和机器人状态。本教程利用这项集成构建了一个智能体应用，根据文本指令和摄像头画面控制机器人。</p>
+<p><a href="https://docs.nvidia.com/jetson/orin-nano-devkit/user-guide/index.html">NVIDIA Jetson Orin Nano</a> 运行智能体应用和 Pollen 的机器人控制器。GPU 工作站则运行 Isaac Sim，通过 <a href="https://developer.nvidia.com/newton-physics">Newton 物理引擎</a> 模拟 Microduck 及其环境。这套硬件在环（HIL）环境让开发者能在目标 Jetson 硬件上评估应用，并在可控条件下重复执行任务。</p>
+<p>图 1 概括了硬件在环的工作流程。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/m-YQxaN4ZBV4g1Neo0yEK.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/m-YQxaN4ZBV4g1Neo0yEK.png" alt="Jetson 运行智能体和控制器，Isaac Sim 提供虚拟机器人。"></a></p>
+<p><em>图 1：通过 Isaac Lab 和 Newton 训练出的技能成为智能体可调用的工具；Jetson 控制 Isaac Sim 中的 Microduck，并接收摄像头和状态反馈。</em></p>
+<h2>1. 配置 Isaac Sim 和 Jetson Orin Nano</h2>
+<p>准备一台 Linux GPU 工作站运行 <a href="https://docs.isaacsim.omniverse.nvidia.com/6.2.0/index.html">NVIDIA Isaac Sim 6.2</a>，再用一台 <a href="https://www.jetson-ai-lab.com/">Jetson Orin Nano</a> 运行智能体应用和 Pollen 的机器人控制软件。克隆 <a href="https://github.com/NVIDIA-AI-IOT/Microduck-with-Jetson">Microduck 仓库</a>，两台设备使用同一版本。</p>
+<h3>在 Linux GPU 工作站上</h3>
+<p>工作站需要 Docker 和 NVIDIA GPU 支持。先阅读 <a href="https://www.nvidia.com/en-us/agreements/enterprise-software/isaac-sim-additional-software-and-materials-license/">Isaac Sim 许可协议</a>，再拉取仿真器镜像。</p>
+<pre><code>docker pull nvcr.io/nvidia/isaac-sim:6.2.0</code></pre>
+<p>随后克隆仓库并运行工作站配置脚本：</p>
+<pre><code>git clone https://github.com/NVIDIA-AI-IOT/Microduck-with-Jetson
+cd Microduck-with-Jetson
+
+bash scripts/setup_workstation.sh</code></pre>
+<p>脚本会准备 Python 环境、拉取 Isaac Sim 6.2.0、检查 GPU 是否可用、下载并验证机器人模型和控制策略，以及准备随项目提供的办公室咖啡馆场景。</p>
+<h3>在 Jetson Orin Nano 上</h3>
+<p>使用 <a href="https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/nano-super-developer-kit/">NVIDIA Jetson Orin Nano Super 开发套件</a>，安装最新受支持的 <a href="https://developer.nvidia.com/embedded/jetpack/downloads">NVIDIA JetPack SDK</a>。按<a href="https://docs.nvidia.com/jetson/orin-nano-devkit/user-guide/quick_start.html">官方入门指南</a>准备存储、更新固件并完成首次配置。</p>
+<p>将 Jetson 接入网络，确认工作站可以通过 SSH 访问它。把与工作站相同版本的仓库克隆到所需目录，再运行 Jetson 配置脚本：</p>
+<pre><code>git clone https://github.com/NVIDIA-AI-IOT/Microduck-with-Jetson.git
+cd Microduck-with-Jetson
+bash scripts/setup_jetson.sh</code></pre>
+<p>配置脚本会准备应用、Hermes 智能体、Pollen 服务、WebRTC 摄像头支持和本地模型运行环境。应用使用 <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB?show_file_info=Nemotron-3.5-Bolt-E2B-Q4_K_M.gguf">NVIDIA Nemotron 3.5 Bolt E2B 2GB</a> 理解语言、选择工具并生成 Microduck 的回复。<a href="https://huggingface.co/nvidia/Cosmos3-Edge">NVIDIA Cosmos 3 Edge</a> 则作为视觉语言模型（VLM），分析 Microduck 摄像头的视频、识别物体，并向 Bolt E2B 2GB 提供视觉上下文。两个模型都在 Jetson 本地运行。</p>
+<p>配置结束后，确认工作站上的浏览器能连上 Jetson 的 WebRTC 媒体连接，就可以在 Isaac Sim 中启动 Microduck，再接入 Jetson 应用。</p>
+<h2>2. 在 Isaac Sim 中仿真 Microduck</h2>
+<p>在这套硬件在环环境中，<a href="https://docs.isaacsim.omniverse.nvidia.com/latest/index.html">Isaac Sim</a> 替代实体 Microduck。我们搭建了一个包含虚拟小鸭、家具和其他可交互物件的场景。Newton 模拟小鸭的身体，包括关节运动以及双脚和地面的接触。虚拟摄像头装在头部，画面会随它转头或低头而改变。仿真的飞行时间传感器按 8×8 网格测量场景几何，为控制策略提供估算障碍物距离的依据。</p>
+<p>当我们让 Microduck 向前走一秒时，Jetson Orin Nano 上名为 robotd 的 Pollen 控制器会运行步行策略，把目标关节位置发给 Isaac Sim。对 robotd 来说，控制实体机器人和仿真机器人没有区别。Isaac Sim 推进一步仿真后，会返回更新后的关节位置和惯性测量单元（IMU）读数；控制器再用这些反馈计算下一组目标。正是这个循环让控制策略能够保持虚拟小鸭的平衡，并根据场景移动。图 2 展示了应用如何通过 WebRTC 接到 Pollen 控制器，以及 Pollen 服务如何通过 TCP 与 Isaac Sim 交换指令和传感器数据。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/KYM_x50SH7gouuSyKnLz2.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/KYM_x50SH7gouuSyKnLz2.png" alt="WebRTC 应用经 mediad、robotd 和 tofd 连接仿真或实体硬件。"></a></p>
+<p><em>图 2：同一套应用 API 可以连接 Isaac Sim、MuJoCo 或实体 Microduck。</em></p>
+<p>如图 3 所示，可以从两个视角观察同一次运行：左侧是 Isaac Sim 视口，右侧是 Microduck 的头部摄像头。控制台显示小鸭自己的摄像头画面和测距读数，Jetson 应用就是靠这些输入找到蓝球并判断何时停下。实体机器人和仿真机器人使用相同的控制台。仿真环境还可以重置场景、反复重跑不同情境，让我们调整环境和条件后比较表现。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/xCem8Xpkfvr0J-APbjVZx.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/xCem8Xpkfvr0J-APbjVZx.png" alt="Microduck 走向咖啡馆地面上的蓝球。蓝球位于机器人摄像头画面的中央。"></a></p>
+<p><em>图 3：Microduck 接近蓝球；左侧是 Isaac Sim 视口，右侧是头部摄像头画面。</em></p>
+<p>在仿真中，应用连接 Jetson 上的 Pollen 服务，由 Isaac Sim 提供机器人本体、执行器及传感器。规划中的实体部署也会使用同一个应用，通过共享的 WebRTC 接口、运动指令和传感器消息连接 Microduck 的网络地址及机载服务。</p>
+<h2>3. 通过 Pollen 的浏览器控制台操控 Isaac Sim 中的 Microduck</h2>
+<p>图 2 展示了实体和仿真 Microduck 共用的应用接口。亲自操控是试用这个接口的一个简单方法。通过 Pollen 自带的控制台，可以在浏览器中驾驶小鸭，同时在 Isaac Sim 里看它穿过咖啡馆。两者都运行在 RTX 工作站上。</p>
+<p>完成第 1 节的工作站配置后，就能直接启动 Pollen 控制台。在工作站上打开终端，并在仓库根目录运行：</p>
+<pre><code>.venv/bin/python sim/launch.py --gui</code></pre>
+<p>首次运行会通过工作站上的 Docker 构建 Pollen 的机器人控制器和浏览器控制台，后续会话则复用同一镜像。</p>
+<p>如果只想用浏览器，去掉 --gui 参数即可。Isaac Sim 会在后台运行，你仍能用 Pollen 控制台操控小鸭。</p>
+<p>使用 --gui 时，Isaac Sim 会打开，画面中的小鸭站在咖啡馆地面上。终端输出控制台地址后，在浏览器中打开并点击 Connect。把两个窗口并排摆放，试试 Turn 触控区：向右拖动时，可以看到小鸭用小步转身；控制台画面里，蓝球随之移出头部摄像头的视野，红锥进入画面。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/nRZi_szUSsp-diHJsYo-D.mp4">观看视频</a></p>
+<p><em>视频 1：Microduck 在办公室咖啡馆里转身。左侧是用 RTX 路径追踪重放的运动画面，右侧是同一次转身时录下的 Pollen 控制台。</em></p>
+<p>下一节会把控制权交给 Jetson 上的智能体。小鸭仍在同一个咖啡馆里移动，不过这次由人用自然语言让它走到蓝球旁。</p>
+<h2>4. 将 Jetson Orin Nano 接到 Isaac Sim 中的 Microduck</h2>
+<p>用 Pollen 控制台操控过 Microduck 后，接下来通过聊天发送指令。按 Ctrl+C 结束控制台会话，然后在工作站的仓库根目录运行：</p>
+<pre><code>python3 scripts/jetson_hil.py jetson@orin-nano</code></pre>
+<p>把 jetson@orin-nano 换成第 1 节使用的 SSH 地址，即 Jetson 用户名、@ 和主机名或 IP 地址。</p>
+<p>启动器会在工作站启动 Isaac Sim，并通过 SSH 在 Jetson 上启动 Pollen 机器人控制器、AI 模型和控制台。请保持终端打开。</p>
+<p>在工作站上打开控制台。看到仿真小鸭传来实时摄像头画面后，发送「坐下」。观察小鸭坐下，再展开 Tool activity 查看工具执行结果。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/ZEjDZ76FP8e2d7WQ6WqWL.gif"><img src="https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/ZEjDZ76FP8e2d7WQ6WqWL.gif" alt="镜头掠过站立的 Microduck，移向红色托盘旁薄垫上的一枚棋子；附近有蓝球、绿色立方体和红锥，右侧仍开着 Nemotron 聊天窗口。"></a></p>
+<p><em>图 4：Isaac Sim 默认办公室咖啡馆场景中的 Microduck，以及垫子上的棋子、红色托盘和三个带颜色的目标。</em></p>
+<h2>5. 测试 Microduck 的文本指令和视觉场景理解</h2>
+<p>我们通过控制台引导 Microduck 在 Isaac Sim 的办公室里移动。收到每条指令时，Jetson 上的 Nemotron Bolt 都会选择相应工具来执行。</p>
+<p>第一条指令是「坐下」。Microduck 坐下后，我们接着发出「站起来」，它随即起身。两次姿势变化都能在控制台上看到。</p>
+<p>小鸭站好后，我们让它「看看四周，告诉我你看见了什么」。Microduck 从右向左转头，Cosmos 描述每个视角的画面。视频剪辑中，Nemotron Bolt 用一句话汇总了看到的东西：「我看见一个红锥、一个蓝球和一个绿色立方体！」</p>
+<p>接着就有了具体目标：「走到蓝球旁。」Nemotron 理解这条指令，Cosmos 借助 Microduck 的头部摄像头找到球。随后，机载跟随模块让球保持在视野内，引导 Microduck 向球走去，并在靠近时减速停下。</p>
+<p>最后一条是「翻个身」。Nemotron Bolt 选择翻滚策略，Microduck 翻到背上，再恢复直立。</p>
+<p>想从初始姿势重试这套动作，可以在控制台的「?」菜单中选择 Reset scene and chat。要中断动作可以点 Stop，也可以在工作站终端按 Ctrl+C 结束演示。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/jc2xSgZ7BM1gM10x5KwsP.mp4">观看视频</a></p>
+<p><em>视频 2：观看 Microduck 在 Isaac Sim 中坐下、起立、环视房间、走向蓝球并翻身。控制台会在执行动作的同时显示对应指令；环视时，画面会切换到 Microduck 的摄像头。</em></p>
+<h2>下一步：将智能体接到实体 Microduck</h2>
+<p>本文在 Isaac Sim 中演示了坐下、站立、理解场景、走向蓝球和翻身。Jetson Orin Nano 运行智能体应用和 Pollen 的机器人控制器，工作站则模拟 Microduck 及其环境。</p>
+<p>后续文章将介绍如何通过共享 API，把 Jetson 上的智能体应用接到实体 Microduck 的机载控制服务、摄像头和传感器。</p>
+<h2>参考资料</h2>
+<p>通过 <a href="https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/train-a-microduck/index.html"><strong>Isaac Lab 课程</strong></a>学习如何训练 Microduck，沿 <a href="https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-sim/latest/index.html"><strong>Isaac Sim 学习路线</strong></a>探索软件在环仿真，或观看 <a href="https://www.youtube.com/watch?v=ARoK73JT8-M"><strong>Microduck 直播回放</strong></a>，了解策略训练、从仿真到实体机器人的部署以及 Jetson Orin Nano 上的 AI 智能体控制。</p>
+<ul><li><a href="https://pollen-robotics.com/microduck/">Microduck 入门</a></li><li><a href="https://github.com/isaac-sim/IsaacLab/tree/exp/microduck/source/isaaclab_tasks/isaaclab_tasks/contrib/microduck">Microduck 的训练环境和配置</a></li><li><a href="https://huggingface.co/blog/nvidia/microduck-isaac-lab-sim-to-real">在仿真中训练，在实体机器人上部署：使用 Isaac Lab 3.0 训练 Microduck</a></li><li><a href="https://huggingface.co/blog/nvidia/microduck-obstacle-avoidance">Microduck 避障：使用 Isaac Lab 和 Newton 从仿真迁移到实体机器人</a></li><li><a href="https://developer.nvidia.com/blog/using-ai-agents-to-teach-robots-like-microduck-to-walk-in-simulation/">用 AI 智能体教 Microduck 等机器人在仿真中行走</a></li><li><a href="https://huggingface.co/spaces/nvidia/simready-central">SimReady Central</a></li><li><a href="https://docs.isaacsim.omniverse.nvidia.com/latest/installation/requirements.html">Isaac Sim 系统要求</a></li><li><a href="https://isaac-sim.github.io/IsaacLab/main/index.html">Isaac Lab 文档</a></li><li><a href="https://github.com/newton-physics/newton">Newton 物理引擎</a></li><li><a href="https://github.com/isaac-sim/IsaacLab/blob/develop/docs/source/concepts/actuators.rst#bam-servo-model">基于 Newton 的 BAM 执行器文档</a></li></ul>
+<h2>致谢</h2>
+<p>本演示基于 Pollen Robotics 的 Microduck、Isaac Sim、Isaac Lab 和 Jetson 应用构建。</p>
+<h2>本文提到的模型 2</h2>
+<h2>本文提到的 Space 1</h2>
+<p>作者的其他文章</p>
+<p><img src="https://cdn-uploads.huggingface.co/production/uploads/69d3b8f1ff3dcb003329920a/b7s-be0ljn8ThuMAeMc-f.jpeg" alt=""></p>
+<h2>NVIDIA Nemotron 3.5 Transcribe 的阿拉伯语语音识别：为何提示词语言很重要</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt=""></li></ul>
+<p>31</p>
+<p>2026 年 12 月 18 日</p>
+<p><img src="https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/noq1nh9ezP-i4qwnpkt2u.png" alt=""></p>
+<h2>微调 NVIDIA Nemotron 3.5 Decision：让智能体在模型之间交接</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt=""></li></ul>
+<p>17</p>
+<p>2026 年 12 月 17 日</p>
+<h3>社区</h3>]]></content:encoded>
     </item>
     <item>
       <title>最优秀的 Qwen4 harness 适配器：一个 LoRA 适配器，高效支持各个推理级别的智能体编程</title>

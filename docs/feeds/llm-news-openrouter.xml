@@ -14,6 +14,62 @@
       <guid isPermaLink="true">https://openrouter.ai/blog/announcements/securing-the-inference-supply-chain/</guid>
       <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Securing the inference supply chain: how OpenRouter tests and audits providers</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/ef4c981d3337&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/ef4c981d3337&amp;lang=en">English</a></p>
+<h1>确保推理供应链的安全：OpenRouter 如何测试和审核提供商</h1>
+<p>Sasha Blumenfeld ·12/21/2026</p>
+<p><img src="https://openrouter.ai/blog/images/securing-the-inference-supply-chain.png" alt="保障推理供应链安全：OpenRouter 如何测试和审计服务商"></p>
+<p>零数据保留（ZDR）意味着服务商在请求处理完毕后，不保留你的提示词或模型回复。我们希望，无论你选用哪家服务商，这项承诺对每位客户都意味着同样严格的标准，也希望整个生态持续提高标准。</p>
+<p>因此，我们提高了门槛，并继续免费提供这项能力。经验证的 ZDR（Verified ZDR）是面向通过季度独立审计的服务商新增的等级。不论是否提供 ZDR，OpenRouter 上的每个端点现在都接受金丝雀探测和指纹检测。对不能向任何人暴露的内容（如源代码、客户记录或未公开的计划），你还可使用可信执行环境（TEE）端点，让模型在服务商无法读取请求内容的硬件环境中运行。这样，你可以放心地把 AI 用到更多工作中，仍能按价格和速度在不同服务商之间路由。</p>
+<p>所有套餐均可免费使用经验证的 ZDR。你可以在账户中<a href="https://openrouter.ai/settings/privacy">开启这一选项</a>，也可以在模型标识后添加 <code>:tee</code> 来使用 TEE 端点。</p>
+<h2>无论是否提供 ZDR，每个端点都接受金丝雀探测</h2>
+<p><img src="https://openrouter.ai/blog/images/securing-the-inference-supply-chain-provider-shields.png" alt="OpenRouter 服务商列表用盾牌图标标注各家的数据政策：经验证的 ZDR、经验证的 ZDR（允许安全留存）、ZDR、ZDR（允许安全留存）、记录日志、用于训练或未披露"></p>
+<p>OpenRouter 现已定期对所有可路由端点发送金丝雀探测，无论是否提供 ZDR。范围包括 88 家服务商的 1,436 个端点，其中包括<a href="https://openrouter.ai/api/v1/endpoints/zdr">公开 ZDR 列表</a>上的全部 1,162 个端点。每次探测都只发往一个指定端点，在普通流量中嵌入新生成的一次性诱饵，例如不具备任何权限的凭据或唯一链接。如果服务商遵守 ZDR，提示词就不会被保留，诱饵也不会触发。</p>
+<p>我们也测试不提供 ZDR 的端点。有些服务商为了监控滥用，或依照自己的数据政策保留提示词，但不应有人或工具擅自使用这些数据。在这类端点上，如果诱饵触发，说明留存的提示词发生了泄露或误用，例如源于安全事件、内部人员操作，或者工具越权读取日志。不论你把请求路由到哪家服务商，我们都希望能发现这类问题。</p>
+<p>如果请求结束后有人或程序读取了留存的提示词，并触碰其中的诱饵，就会留下痕迹。尝试使用凭据、访问链接，甚至通过 DNS 解析唯一的主机名，都会被记录。每个诱饵只用于一次探测，因此一旦触发，就能定位到收到该提示词的具体端点。</p>
+<p>并非每次对外请求都意味着服务商违反了 ZDR。推理服务在处理提示词时发送 HTTP 请求是正常的，例如获取附件或调用内置网页工具。但回复结束后，就不应该再有程序依据这条提示词执行操作。若此后链接仍被访问，或凭据仍被试用，就表明提示词曾被保留，后来又被使用：对 ZDR 端点来说，这违反了 ZDR；对任何端点来说，这都意味着数据泄露。诱饵在请求结束后仍然有效，因此即使几天后有人从日志、缓存或备份中取出提示词，我们也能发现。</p>
+<p>你不必只听服务商的承诺。服务商如果保留提示词并在事后触碰其中的诱饵，就会因自身行为被发现，并被移除。</p>
+<h2>指纹检测核实端点是否与声明一致</h2>
+<p>金丝雀探测可以判断服务商是否保留提示词并在之后读取。我们也想确认你拿到的确实是你要求的推理结果：由指定服务商直接提供，运行其宣称的模型和权重检查点，而且没有在接入后悄悄变更。</p>
+<p>为此，我们会定期在服务商网络中发起自动化的合成探测，完全不接触客户流量。我们不依赖单一基准或输出检查，而是结合行为、网络传输、时序、缓存和媒体处理等信号，发现三类问题：</p>
+<ul><li><strong>模型和权重检查点是否一致。</strong> 核实端点实际使用的模型、检查点和服务配置是否与声明一致，从而发现未经告知的模型替换、过时权重、未披露的提示词或参数覆盖、降级后的服务配置，以及 token 用量统计偏差。</li><li><strong>未披露的转发和混合路由。</strong> 即使服务商暗中转售另一家公司的 API，或在同一个端点后把部分流量分给不同后端，单看输出文本也可能很正常。将行为检查与独立的网络、时序、缓存和媒体处理信号结合，可以发现隐藏的转发环节、部分流量混用后端，以及本应独立的服务商共用底层基础设施的情况。</li><li><strong>缓存行为和隔离。</strong> 提示词缓存应该在不改变模型行为、不造成跨边界泄露的前提下加速推理。我们检查命中和未命中缓存时的推理行为是否一致、缓存指标是否如实上报、端点是否把缓存中的完整回复冒充新生成的内容，以及不同服务商的缓存是否保持隔离。</li></ul>
+<p>我们比较同一端点在不同时段的表现，也与提供相同模型的其他端点对照，从而区分真正的异常和推理过程中的正常波动。</p>
+<h2>经验证的 ZDR：要求更严格，每季度接受独立审计</h2>
+<p>金丝雀探测可以发现服务商读取或重用本应删除的提示词，却不能证明提示词确实已删除。这需要能够访问服务商系统的审计机构来核实，因此我们新增了经验证的 ZDR。</p>
+<p>除了满足标准 ZDR 的要求，服务商还必须每季度接受一次依据 OpenRouter ZDR 定义开展的独立审计，证明自己确实删除了你的数据。每次审计都由获认可的安全机构检查服务商处理请求的完整链路，主要通过审查源代码，并核对日志、缓存、存储、遥测和云配置。完整报告直接交给 OpenRouter，两次审计之间也会继续进行金丝雀探测。<a href="https://openrouter.ai/provider/modal">Modal</a> 是第一家通过审计的服务商。</p>
+<p><img src="https://openrouter.ai/blog/images/securing-the-inference-supply-chain-zdr-settings.png" alt="「数据政策」中的「零数据保留」设置，已选中「所有模型，仅限经验证的 ZDR」"></p>
+<p>大型云平台和模型原厂也可以通过严格的第三方风险管理（TPRM）评估获得资格。Google Vertex、Amazon Bedrock 和 OpenAI 均通过这种途径获准。</p>
+<p>每个经验证的 ZDR 端点都会标明取得资格的方式。你可以选择只向这些端点路由请求。</p>
+<h2>服务商的四个等级</h2>
+<p>现在，每家服务商都归入以下四个等级之一，你可以按工作内容的敏感程度选择所需的保障级别：</p>
+<ul><li><strong>暂定（Provisional）。</strong> 适用于新接入或尚未验证的服务商。数据留存和训练政策均显示为未知。这类服务商不具备 ZDR 资格，不进入默认路由，只有你主动开启才会使用。</li><li><strong>安全留存（Safety Retention）。</strong> 服务商可以保留提示词和回复，但仅用于检测、调查和防止滥用，绝不用于训练。你可以决定是否允许 ZDR 请求使用这类服务商。</li><li><strong>标准 ZDR（Standard ZDR）。</strong> 服务商自行声明不会保留你的提示词和模型输出，也不会用它们训练模型，并持续接受金丝雀探测与指纹检测。</li><li><strong>经验证的 ZDR（Verified ZDR）。</strong> 满足标准 ZDR 的所有要求，并且每季度接受独立审计。</li></ul>
+<p>上述分级将于 12 月 24 日生效。</p>
+<p><a href="https://openrouter.ai/providers">服务商页面</a>还列出各家的次级数据处理方所在地区、数据中心所在地区、最近一次渗透测试的日期，以及 SOC 2 和 ISO 27001 合规状态，让你在发送数据前了解端点背后的服务商。</p>
+<h2>TEE 端点让模型在服务商无法读取提示词的环境中运行</h2>
+<p>测试和审计可以核实服务商有没有遵守承诺，而可信执行环境（TEE）让你不必只依赖承诺。模型在服务商硬件上的隔离区域中运行，服务商自己的人员和软件都无法读取该区域中的请求内容，也就无法留存提示词。这样一来，过去可能不适合交给托管模型处理的源代码、客户记录和未公开计划，现在也有了可选方案。</p>
+<p>目前有 16 个模型提供 TEE 端点，来自 <a href="https://openrouter.ai/provider/near-ai">NEAR AI</a>、<a href="https://openrouter.ai/provider/cohere">Cohere</a>、<a href="https://openrouter.ai/provider/tinfoil">Tinfoil</a> 和 <a href="https://openrouter.ai/provider/chutes">Chutes</a>，<a href="https://openrouter.ai/provider/confidential-ai">Confidential AI</a> 也即将加入。要使用 TEE 端点，可以在模型标识后添加 <code>:tee</code>，或将 <code>provider.tee</code> 设为 <code>true</code>：</p>
+<pre><code>curl https://openrouter.ai/api/v1/chat/completions \
+  -H &quot;Authorization: Bearer $OPENROUTER_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+    &quot;model&quot;: &quot;deepseek/deepseek-v4.1-flash-1017:tee&quot;,
+    &quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Hello&quot;}]
+  }'</code></pre>
+<p>OpenRouter 使用隔离区内持有的密钥加密每个请求，不保存请求内容。使用密钥之前，我们会核验隔离区的远程证明。这份报告由硬件本身签名，准确说明正在运行的软件。我们确认签名的信任链可追溯至芯片厂商、运行的软件与服务商公布的版本一致、密钥确实属于该隔离区。服务商无法伪造这份证明，你不必只相信服务商或我们的说法。我们每隔几分钟就重新核验各个隔离区；任何密钥如果超过一小时未重新通过验证，就会停止使用。</p>
+<p>TEE 请求绝不会回退到普通端点。如果模型没有可用的 TEE 端点，请求将返回 404。</p>
+<p><em>“我们创办 Tinfoil，是因为我们相信，使用 AI 模型不应以放弃隐私为代价。基于安全硬件的机密计算在技术上让这一点成为可能，但要让它普及、易用，难度要大得多。因此，我们很高兴看到 OpenRouter 通过 Tinfoil 可验证隐私保护的端点提供机密推理。这是让机密推理成为 AI 生态常态的重要一步。”</em></p>
+<p>—— Tinfoil 联合创始人 Sacha Servan-Schreiber</p>
+<h2>在账户、密钥或单次请求层面强制执行 ZDR</h2>
+<p>你可以在<a href="https://openrouter.ai/settings/privacy">隐私设置</a>中为整个账户强制启用 ZDR，可以通过防护规则为一组 API 密钥启用，也可以在单次请求中指定：</p>
+<pre><code>{
+  &quot;model&quot;: &quot;deepseek/deepseek-v4.1-flash&quot;,
+  &quot;messages&quot;: [{ &quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Hello&quot; }],
+  &quot;provider&quot;: { &quot;zdr&quot;: true }
+}</code></pre>
+<h2>如何开始</h2>
+<ul><li><strong>已经在用 ZDR？</strong> 无需改动。现有用户仍使用标准 ZDR，可以路由到标准和经验证的 ZDR 服务商。仅限经验证的 ZDR 端点会减少可用端点数量，因此需要你主动开启。</li><li><strong>需要更高保障？</strong> 开启经验证的 ZDR，只路由到通过审查的服务商；或者在模型标识后添加 <code>:tee</code>，使用 TEE 端点。所有客户都能开启经验证的 ZDR，管理员也可以在整个组织中强制启用。</li><li><strong>还没用 ZDR？</strong> 可以为账户或单次请求<a href="https://openrouter.ai/settings/privacy">开启 ZDR</a>。详见 <a href="https://openrouter.ai/docs/guides/features/zdr">ZDR 文档</a>。</li></ul>
+<p>我们会继续提高各级 ZDR 的要求，并审核更多服务商是否符合经验证的 ZDR。希望接受审计的服务商，可以联系自己的服务商对接经理，或发邮件至 <a href="mailto:providers@openrouter.ai">providers@openrouter.ai</a>。</p>
+<h2>延伸阅读</h2>
+<ul><li><a href="https://openrouter.ai/blog/announcements/provider-security-transparency/">服务商安全透明度</a></li><li><a href="https://openrouter.ai/blog/announcements/provider-canary-testing/">服务商金丝雀测试</a></li><li><a href="https://openrouter.ai/blog/announcements/tee-encrypted-inference/">TEE 加密推理</a></li><li><a href="https://openrouter.ai/blog/announcements/verified-zdr/">经验证的 ZDR</a></li></ul>]]></content:encoded>
     </item>
     <item>
       <title>提供商金丝雀测试</title>
@@ -21,6 +77,33 @@
       <guid isPermaLink="true">https://openrouter.ai/blog/announcements/provider-canary-testing/</guid>
       <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Provider canary testing</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/7ca92374c3e5&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/7ca92374c3e5&amp;lang=en">English</a></p>
+<h1>提供商金丝雀测试</h1>
+<p>Charles Rockhead 和 Alan Carroll · 2026 年 12 月 21 日</p>
+<p><img src="https://openrouter.ai/blog/images/provider-canary-testing.png" alt="提供商金丝雀测试"></p>
+<p>我们在与提供商签订的协议中规定了零数据保留（ZDR）和其他数据政策。现在，我们希望再往前一步，实际检验提供商有没有兑现承诺。</p>
+<h2>我们在做什么</h2>
+<ul><li><strong>金丝雀测试。</strong> 我们向每个端点发送含有诱饵的请求，不论该端点是否支持 ZDR。诱饵是不应被访问的链接和凭据。如果有人碰了这些诱饵，我们就知道提示被保留并使用过。</li><li><strong>指纹识别。</strong> 我们探测每个端点实际提供的模型和服务方式，发现提供商是否悄悄换了模型，或把你的请求转发给了其他公司。</li></ul>
+<p>这两种方法都不能替代审计或提供商自己的承诺。它们用于检验各家提供商是否遵守了自己声称采用的数据处理规范。</p>
+<h2>为什么不能只听提供商怎么说</h2>
+<p>在 ZDR 端点上，提供商发出响应后不应保留你的提示或模型响应。违背承诺的方式不止一种：记录提示，把提示交给会留下 URL 或密钥供日后使用的内部工具，或者把请求转发给一家你从未同意其数据政策的公司。你与 GPU 之间每多一跳，就多了一个可能留存你数据的地方。</p>
+<p>你收到的响应不会暴露这些行为。只有数据后来被使用时，你才可能发现。所以，我们检查的是请求结束后发生了什么。</p>
+<h2>每个端点都做金丝雀探测，不论是否支持 ZDR</h2>
+<p>OpenRouter 定期向所有经我们路由的端点发送金丝雀探测，不论是否支持 ZDR：覆盖 88 家提供商的 1,436 个端点，包括<a href="https://openrouter.ai/api/v1/endpoints/zdr">公开 ZDR 列表</a>上的全部 1,165 个端点。每次探测都固定发往一个端点，把新生成、仅使用一次的诱饵藏在普通请求里，例如零权限凭据或唯一链接。如果提供商遵守 ZDR，请求结束后提示就不存在，诱饵也不会被碰触。</p>
+<p>我们也测试不支持 ZDR 的端点。有些提供商为监测滥用，或按照自己的数据政策保留提示，但任何人都不应利用这些留存内容采取行动。若这类端点上的诱饵被触发，说明留存的提示泄漏或遭到滥用，原因可能是安全事件、内部人员，或某个工具读取了不应读取的日志。不论你把请求路由给谁，我们都希望发现这类问题。</p>
+<p>如果之后有程序读取了留存的提示，碰触诱饵就会留下记录。尝试使用凭据、打开链接，甚至仅通过 DNS 解析唯一主机名，都会被记录。每个诱饵只对应一次探测，所以每条命中记录都能直接定位到收到提示的那个端点。</p>
+<p>并非每次出站请求都意味着提供商违反了 ZDR。推理服务在处理提示期间发出 HTTP 请求是正常的，例如读取附件或运行内置网页工具。但响应完成后，就不应该再有任何程序基于该提示采取行动。如果此后还有人访问链接或尝试使用凭据，就说明提示曾被保留并在事后使用。对 ZDR 端点，这是违反承诺；对所有端点，这都是泄漏。请求结束后，已经投放的诱饵依然有效，因此即使几天后才有人从日志、缓存或备份中取出提示，我们也能发现。</p>
+<p>你不必只信提供商的一面之词。若提供商保留提示并在事后使用，行为本身就会留下证据。</p>
+<p><strong>让诱饵不露破绽。</strong> 如果诱饵一眼就能识破，测试便不起作用。我们轮换场景、角色、措辞以及诱饵在提示中的位置，避免两次请求看起来一模一样。有些请求像真实对话一样，在前几条普通消息之后才埋入诱饵。我们还每天做自检，故意触发每种诱饵，确认整条告警链路都能工作。</p>
+<h2>指纹识别：端点真的是它声称的那样吗？</h2>
+<p>金丝雀测试能告诉我们提供商是否保留了提示。我们也想确认，你收到的确实是自己请求的推理结果，由你选中的提供商直接提供，运行它所公布的模型与检查点，而且接入后没有悄悄变更。</p>
+<p>为此，我们定期在整个提供商网络中运行自动化合成探测，不接触任何客户流量。我们不依赖单一基准或一次输出检查，而是把行为、网络传输、时序、缓存和媒体处理等互补信号结合起来，找出三类问题：</p>
+<ul><li><strong>模型和检查点的真实性。</strong> 我们检查端点是否提供它所声明的模型、检查点和推理服务配置，以发现悄悄替换模型、权重陈旧、未披露的提示或参数覆盖、服务配置降级，以及 token 计量差异。</li><li><strong>未披露的代理转发和混合路由。</strong> 即使提供商在暗中转售另一家公司的 API，或在同一端点背后把一部分流量分配到不同后端，输出文本看起来也可能完全正常。把行为检查与独立的网络、时序、缓存和媒体处理信号结合起来，能发现隐藏的转发环节、部分混用的路由，以及本应相互独立却共享底层基础设施的提供商。</li><li><strong>缓存行为与隔离。</strong> 提示缓存应加快推理，但不能改变模型输出行为，或让数据跨越隔离边界。我们检查有缓存和无缓存时的表现是否一致、缓存指标是否准确、端点是否把缓存中的旧回复冒充新生成的结果，以及提供商之间的缓存是否保持隔离。</li></ul>
+<p>我们既比较每个端点随时间重复测试的结果，也把它与提供同一模型的其他端点整体对照，区分真正的异常和正常的推理波动。一旦发现异常，就会进一步调查。</p>
+<h2>这些测试在体系中的位置</h2>
+<p>测试是<a href="https://openrouter.ai/blog/announcements/securing-the-inference-supply-chain/">我们落实 ZDR 的方式</a>中的一层：</p>
+<ul><li><strong>协议。</strong> 每家 ZDR 提供商都承诺不留存你的数据。</li><li><strong>测试。</strong> 本文介绍的金丝雀测试和指纹识别会覆盖每个端点，不论是否支持 ZDR。</li><li><strong><a href="https://openrouter.ai/blog/announcements/verified-zdr/">已验证的 ZDR</a>。</strong> 提供商通过每季度一次的独立审计后可以加入，Modal 是首家；云平台和实验室可通过严格的第三方风险管理（TPRM）审核来取得资格。</li><li><strong><a href="https://openrouter.ai/blog/announcements/tee-encrypted-inference/">加密推理</a>。</strong> 对于需要这类保护的工作负载，带有 <code>:tee</code> 标识的端点在硬件隔离区内运行。</li></ul>
+<p>每家提供商的等级及<a href="https://openrouter.ai/blog/announcements/provider-security-transparency/">安全详情</a>都可以在<a href="https://openrouter.ai/providers">提供商页面</a>查看。</p>]]></content:encoded>
     </item>
     <item>
       <title>OpenRouter 上的提供商安全透明度</title>
@@ -28,6 +111,34 @@
       <guid isPermaLink="true">https://openrouter.ai/blog/announcements/provider-security-transparency/</guid>
       <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Provider security transparency on OpenRouter</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/03b7741222d5&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/03b7741222d5&amp;lang=en">English</a></p>
+<h1>OpenRouter 上的提供商安全透明度</h1>
+<p>Shashank Goyal ·12/21/2026</p>
+<p><img src="https://openrouter.ai/blog/images/provider-security-transparency.png" alt="OpenRouter 上的提供商安全透明度"></p>
+<h2>路由请求之前，先了解每家提供商的安全状况</h2>
+<p>通过 OpenRouter 发送请求时，请求会在 105 家推理提供商中的一家运行。过去，想知道某家提供商在哪里处理你的数据、最近一次渗透测试是什么时候，就得一家一家地翻找信任中心、子处理商名单和 PDF 政策文件。许多提供商甚至不公开这些信息。</p>
+<p>从今天开始，<a href="https://openrouter.ai/providers">提供商页面</a>会在同一张表里展示每家提供商的这些信息。</p>
+<h2>页面上有哪些信息</h2>
+<p>除了各家提供商的训练与保留政策，你现在还能看到四项安全信息：</p>
+<table><thead><tr><th>字段</th><th>含义</th></tr></thead><tbody><tr><td><strong>子处理商所在地区</strong></td><td>提供商的子处理商（云服务、CDN、支持工具等）可能在哪里处理你的数据。</td></tr><tr><td><strong>数据中心所在地区</strong></td><td>处理你的请求的 GPU 位于哪里。</td></tr><tr><td><strong>最近一次渗透测试</strong></td><td>该提供商最近一次渗透测试的日期。</td></tr><tr><td><strong>安全审计</strong></td><td>SOC 2 Type 1、SOC 2 Type 2 和 ISO 27001 的状态。</td></tr></tbody></table>
+<p>页面原有的信息也继续保留：提供商是否使用提示词训练模型、保留提示词多久、是否标为「暂定」（Provisional，即我们尚未确认其安全文档符合标准），以及总部所在地、服务条款和隐私政策链接。切换到 <strong>Table（表格）</strong>视图，即可并排比较所有提供商，也可按训练、保留政策及总部所在地筛选。</p>
+<h2>数据来自哪里</h2>
+<p>每个值都来自提供商，包括公开的信任中心、子处理商名单和政策，或发送给我们提供商团队的书面确认。有公开来源时，相应字段会链接到原出处。我们的团队会审核每条记录。</p>
+<p>如果找不到公开来源，提供商也未确认，页面会写明 <strong>Not listed（未列出）</strong>。我们宁可留空，也不愿猜测。我们正在持续补齐<a href="https://openrouter.ai/providers">提供商对照表</a>。</p>
+<h2>目前的覆盖情况</h2>
+<p>我们有意在表格尚未填完时就发布了它。目前：</p>
+<ul><li>105 家提供商中，有 <strong>64 家</strong>至少填写了一项安全信息。</li><li>有 <strong>53 家</strong>列出了 SOC 2 或 ISO 27001 审计。</li><li>有 <strong>45 家</strong>列出了子处理商所在地，有 <strong>36 家</strong>列出了数据中心所在地。</li><li>有 <strong>25 家</strong>公开了最近一次渗透测试的日期。</li></ul>
+<p>在标记为零保留的 58 家提供商中，40 家至少填写了一项安全信息，35 家列出了 SOC 2 或 ISO 审计。</p>
+<p>留下空白正是用意所在。我们已请所有字段显示「未列出」的提供商公开或向我们确认相应信息；随着回复陆续到来，表格也会更新。做敏感工作时，如果两家提供商难分高下，谁愿意披露数据流向，就是一个好用的判断依据。我们希望这一点能推动市场上其他提供商跟进。</p>
+<h2>安全和价格不必二选一</h2>
+<p>把请求路由到符合你要求的提供商，不一定要多花钱。开启零数据保留后，排名前 11 的开放模型中，仍有 8 个通过 OpenRouter 使用比直连模型实验室便宜。例如，按公开标价计算（输入与输出之比为 3:1）：</p>
+<ul><li>GLM 5.3：费用约为直连 Z.AI 的 1/5.6</li><li>Kimi K3：费用约为直连 Moonshot 的 1/5</li><li>DeepSeek V4.1 Flash：费用约为直连 DeepSeek 的 1/2</li><li>Kimi K3.1 Pro：费用约为直连 Moonshot 的 1/2</li></ul>
+<h2>更广泛的提供商信任建设</h2>
+<p>透明度是<a href="https://openrouter.ai/blog/announcements/securing-the-inference-supply-chain/">我们要求提供商承担责任</a>的一环，还与以下机制配合：</p>
+<ul><li><strong>ZDR 分级</strong>：暂定（Provisional）、带安全保留的 ZDR（ZDR with Safety Retention）、标准 ZDR（Standard ZDR）和经验证的 ZDR（Verified ZDR），由你决定需要何种保障。</li><li><strong><a href="https://openrouter.ai/blog/announcements/verified-zdr/">经验证的 ZDR</a></strong>：提供商须通过季度独立审计，或通过严格的第三方风险管理（TPRM）审查。</li><li><strong><a href="https://openrouter.ai/blog/announcements/provider-canary-testing/">持续测试</a></strong>：我们向所有端点发送金丝雀提示词和诱饵凭据，不论其是否支持 ZDR。</li><li><strong><a href="https://openrouter.ai/blog/announcements/tee-encrypted-inference/">TEE 端点</a></strong>：供需要硬件级隔离的工作负载使用。</li></ul>
+<h2>致提供商</h2>
+<p>如果你的字段显示「未列出」，请将子处理商名单、数据中心所在地区、最近一次渗透测试日期和审计报告发送至 <a href="mailto:providers@openrouter.ai">providers@openrouter.ai</a>，我们会更新页面。如果审计仍在进行，也可以告诉我们预计完成日期，我们会把它展示出来。</p>
+<p>请访问 <a href="https://openrouter.ai/providers">openrouter.ai/providers</a>查看表格。</p>]]></content:encoded>
     </item>
     <item>
       <title>OpenRouter 上的加密推理：添加 :tee 并且您的提供商无法读取您的提示</title>
@@ -35,6 +146,33 @@
       <guid isPermaLink="true">https://openrouter.ai/blog/announcements/tee-encrypted-inference/</guid>
       <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Encrypted inference on OpenRouter: add :tee and your provider can&apos;t read your prompts</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/f515e74d998b&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/f515e74d998b&amp;lang=en">English</a></p>
+<h1>OpenRouter 上的加密推理：添加 :tee 并且您的提供商无法读取您的提示</h1>
+<p>Abhinav Pola ·12/21/2026</p>
+<p><img src="https://openrouter.ai/blog/images/tee-encrypted-inference.png" alt="OpenRouter 上的加密推理：添加 :tee 后，提供商无法读取你的提示词"></p>
+<p>零数据保留（ZDR）是一项承诺。提供商签订合同，承诺不保存你的提示词，我们再通过测试核验它是否履约。对许多工作负载来说，这已经够了。但有些场景还不够：即使提供商员工、云主机运营方或潜入提供商网络的攻击者主动查找，你也希望这项保护仍然有效。</p>
+<p>从今天起，你可以获得这种保护。在模型 slug 后加上 `:tee»，OpenRouter 就只会把请求路由给在可信执行环境（TEE）中运行该模型的提供商。TEE 使用经硬件隔离的 CPU 和 GPU，连提供商自己的运维人员也无法读取其中的内存。</p>
+<pre><code>{ &quot;model&quot;: &quot;z-ai/glm-5.3-flash:tee&quot;, &quot;messages&quot;: [...] }</code></pre>
+<p>你也可以保留原来的模型 slug，设置 `&quot;provider&quot;: { &quot;tee&quot;: true }»。API 和 SDK 都不变，也不用管理隔离区的密钥。</p>
+<blockquote>“我们创立 Tinfoil，是因为我们相信，使用 AI 模型不应以放弃隐私为代价。依托安全硬件的机密计算让这在技术上成为可能，但要做到普及和易用，一直更难。因此，我们很高兴看到 OpenRouter 通过 Tinfoil 隐私保护可验证的端点提供机密推理。这是让机密推理成为整个 AI 生态常态的重要一步。”<br>Sacha Servan-Schreiber，Tinfoil 联合创始人</blockquote>
+<h2>工作原理</h2>
+<ul><li><strong>提供商证明自己运行的是什么。</strong> 每家 TEE 提供商都会发布一份硬件证明。芯片签署这份声明，证明特定已知的软件栈正在机密计算模式下运行，并提供一个仅存在于隔离区内的公钥。</li><li><strong>我们持续核验证明。</strong> OpenRouter 会在后台定期校验这些证明，只采用通过核验的隔离区密钥。端点一旦未通过证明核验，就不会再收到 `:tee» 流量。</li><li><strong>我们以隔离区为接收方加密请求。</strong> 每个请求在离开 OpenRouter 基础设施前，都会用经过证明核验的隔离区密钥加密。提供商的主机、网络和员工接触到的始终是密文。响应也以同样的方式加密后返回。</li><li><strong>我们绝不降级。</strong> 如果所选模型没有经过证明核验的 TEE 端点，请求会报错，而不是悄悄转给普通端点。`:tee» 表示只走 TEE，否则不处理。</li></ul>
+<p>可以把它理解为推理场景的 HTTPS。使用 HTTPS 时，你和网站之间经过的网络无法读取流量；使用 `:tee» 时，运行模型的提供商无法读取你的提示词。</p>
+<h2>它能保护什么，又不能保护什么</h2>
+<p>我们想说明确些，因为「已加密」很容易被夸大。</p>
+<ul><li><strong>提供商无法读取你的提示词或模型输出。</strong> 只有在经过证明核验的隔离区内才会解密。</li><li><strong>OpenRouter 在加密之前仍会看到明文请求，</strong>和你今天发给我们的其他请求一样。这是从 OpenRouter 到提供商隔离区的加密，不是从你的设备开始的端到端加密。OpenRouter 不会存储 `:tee» 请求的提示词或输出正文。</li><li><strong>证明能说明正在运行的东西是什么，却不能证明它一定正确。</strong> 因此，我们对 TEE 提供商有比一般提供商更高的要求：推理服务栈须开源且可审查，依赖项须经过审核，架构设计也须由我们亲自审查。</li><li><strong>不同 TEE 的保障并不相同。</strong> 有些设计允许硬件之外的软件分发密钥，保障随之减弱。我们会先审查提供商如何管理密钥和升级，再允许其处理 `:tee» 请求。今后也只会接入通过这项审查的提供商。</li></ul>
+<h2>目前在哪里可以使用</h2>
+<p>`:tee» 已在 NEAR AI、Chutes、Cohere 和 Tinfoil 四家提供商上线，覆盖 16 个模型：</p>
+<table><thead><tr><th>模型</th><th>提供商</th></tr></thead><tbody><tr><td>DeepSeek V4.1 Flash 1017 (`deepseek/deepseek-v4.1-flash-1017:tee»)</td><td>NEAR AI</td></tr><tr><td>DeepSeek V4.1 Flash 1214 (`deepseek/deepseek-v4.1-flash-1214:tee»)</td><td>Chutes, Tinfoil</td></tr><tr><td>GLM 5.3 Flash (`z-ai/glm-5.3-flash:tee»)</td><td>NEAR AI</td></tr><tr><td>GLM 5.3 (`z-ai/glm-5.3:tee»)</td><td>Tinfoil</td></tr><tr><td>GLM 5.1 (`z-ai/glm-5.1:tee»)</td><td>Chutes</td></tr><tr><td>Kimi K3.1 Pro (`moonshotai/kimi-k3.1-pro:tee»)</td><td>Tinfoil</td></tr><tr><td>Kimi K3 (`moonshotai/kimi-k3:tee»)</td><td>Chutes</td></tr><tr><td>Qwen4 35B A3B, Qwen3.8 27B</td><td>Chutes, Cohere</td></tr><tr><td>Qwen3.6 27B, Qwen3.5 27B</td><td>Chutes</td></tr><tr><td>Gemma 4 31B</td><td>Chutes, Cohere, Tinfoil</td></tr><tr><td>Gemma 4 26B A4B</td><td>Chutes, Cohere</td></tr><tr><td>Amazon Ergo 1.0, Inkling 2 Mini</td><td>Chutes</td></tr><tr><td>Inkling 2 Small</td><td>Tinfoil</td></tr></tbody></table>
+<p>还可使用 <code>~deepseek/deepseek-flash-latest:tee»、</code>~z-ai/glm-latest:tee»、<code>~z-ai/glm-flash-latest:tee»、</code>~moonshotai/kimi-pro-latest:tee» 和 `~moonshotai/kimi-latest:tee» 这些别名。完整列表见 <a href="https://openrouter.ai/models?variant=tee">openrouter.ai/models?variant=tee</a>。</p>
+<p>自 12 月 2 日第一个端点上线以来，`:tee» 尚未正式公布就已为数千名开发者处理了逾 110 万个请求，涉及约 760 亿个 token。</p>
+<p>机密 AI 即将到来。</p>
+<h2>定价与性能</h2>
+<p>和 OpenRouter 上的其他端点一样，<code>:tee» 端点由各提供商定价，OpenRouter 不额外加收费用。相比同一模型的标准端点，首个 token 的等待时间可能稍长，因为机密计算会增加开销，TEE 容量目前也还有限。如果两类端点都有用，可以只对敏感请求使用 </code>:tee»，其余请求继续走常规路由。</p>
+<h2>TEE 与 ZDR</h2>
+<p>TEE 独立于 ZDR，并在其基础上增加一层保护。ZDR 告诉你哪些提供商已通过合同承诺不保留数据；<a href="https://openrouter.ai/blog/announcements/verified-zdr/">经验证的 ZDR 公告</a>介绍了我们如何测试并审计这些承诺。除此之外，我们还对每个端点进行<a href="https://openrouter.ai/blog/announcements/provider-canary-testing/">金丝雀测试</a>，并公开各提供商的<a href="https://openrouter.ai/blog/announcements/provider-security-transparency/">安全详情</a>。对已有 TEE 支持的模型，这项承诺会由硬件保障。目前多数前沿闭源模型尚不在 TEE 中运行，因而仍以 ZDR 作为控制措施。我们的<a href="https://openrouter.ai/blog/announcements/securing-the-inference-supply-chain/">发布公告</a>说明了各层如何配合。</p>
+<h2>开始使用</h2>
+<ul><li>在支持的模型 slug 后追加 <code>:tee»，或设置 </code>provider.tee: true»。</li><li>如果你正在运行 TEE 推理栈，并希望接入 `:tee» 流量，请发邮件至 <a href="mailto:providers@openrouter.ai">providers@openrouter.ai</a>。</li></ul>]]></content:encoded>
     </item>
     <item>
       <title>引入经过验证的 ZDR</title>
@@ -42,6 +180,41 @@
       <guid isPermaLink="true">https://openrouter.ai/blog/announcements/verified-zdr/</guid>
       <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Introducing Verified ZDR</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/7de1d1a9e2b7&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/7de1d1a9e2b7&amp;lang=en">English</a></p>
+<h1>引入经过验证的 ZDR</h1>
+<p>Abhinav Pola ·12/21/2026</p>
+<p><img src="https://openrouter.ai/blog/images/verified-zdr.png" alt="引入经过验证的 ZDR"></p>
+<p>从今天起，OpenRouter 推出<a href="https://openrouter.ai/docs/guides/features/zdr">经过验证的 ZDR（Verified ZDR）</a>。这是零数据保留的新等级，面向满足比标准 ZDR 更高要求的提供商。启用后，你的请求只会发给这些提供商，首日即覆盖 127 个模型。</p>
+<p>OpenRouter 上的 ZDR 提供商在合同中承诺，不会保留你的数据。协议固然重要，但它只能告诉你提供商承诺做什么，不能告诉你系统实际做了什么。经过验证的 ZDR 在 ZDR 协议之上增加了要求，每个端点都会明确展示自己符合哪些要求。</p>
+<h2>为什么要这么做</h2>
+<p>通过 OpenRouter 发送提示词时，请求在返回响应前，会经过提供商的负载均衡器、网关、代理、推理引擎和监控系统。其中任何一环都可能留下副本：没关的访问日志、调试模式、崩溃转储、永不过期的缓存，或者流量镜像功能。即便提供商确实相信自己遵循了 ZDR，也可能无意间保留数据。</p>
+<p>我们希望提高整个行业的 ZDR 标准，让每位客户都能简单直接地向处理其数据的提供商提出更高要求。不光问「你承诺零数据保留吗？」，也问「这项承诺靠什么保障？」</p>
+<h2>哪些提供商符合条件</h2>
+<ul><li><strong>通过独立审计的提供商。</strong> 想加入经过验证的 ZDR 的提供商，可以依据 OpenRouter 的 ZDR 定义通过季度独立审计。Modal 是第一家。完整方案见下文。</li><li><strong>通过严格第三方风险管理（TPRM）审查的提供商。</strong> 大型云平台和模型原厂也可以通过严格的第三方风险管理（TPRM）审查获得资格，例如 Google Vertex、Amazon Bedrock 和 OpenAI。此类提供商运营自己的基础设施，通常不向外部审计方开放服务代码。</li></ul>
+<p>无论通过哪条路径，每家经验证的提供商还须接受我们持续的金丝雀测试和指纹检测，并<a href="https://openrouter.ai/blog/announcements/provider-security-transparency/">公开其安全详情</a>，供人在<a href="https://openrouter.ai/providers">提供商页面</a>查看。</p>
+<h2>经过验证的 ZDR 审计方案</h2>
+<h3>审计如何进行</h3>
+<ul><li><strong>仅由独立审计机构开展。</strong> OpenRouter 与少量获认可的安全机构合作开展审计。新机构须经 OpenRouter 安全团队审批。</li><li><strong>每季度一次。</strong> 审计只是系统某一时点的快照，而系统会变化。提供商须每三个月重新接受审计，才能保留标记。</li><li><strong>统一定义。</strong> 每次审计都按 OpenRouter 对 ZDR 的定义开展（见下文），不论由谁审计，结论的含义都一致。</li><li><strong>提供商直接向审计机构付费。</strong> OpenRouter 不收取审计费或上架费。不能花钱从我们这里买到认证。</li><li><strong>OpenRouter 会看到完整报告。</strong> 审计机构将完整报告同时发送给 OpenRouter 和提供商，确保我们收到未经编辑的发现。</li><li><strong>避免利益冲突。</strong> 审计机构须披露前 24 个月内与提供商存在的其他付费关系，例如咨询或渗透测试。</li><li><strong>在 ZDR 协议基础上自愿参加。</strong> 提供商不做审计，也可以保留标准 ZDR 标记。</li></ul>
+<h3>「零数据保留」是什么意思</h3>
+<p>对 OpenRouter 路由的流量，提供商在满足以下条件时，才符合我们的 ZDR 定义：</p>
+<ul><li>提示词、模型输出、图片、文件及工具的输入和输出都不会写入持久化存储，包括磁盘、对象存储、数据库、数据仓库和备份。</li><li>内容不会写入日志、追踪、指标、错误报告、崩溃转储或可观测性工具，包括第三方工具。</li><li>提示词缓存、KV 缓存等内存或缓存里的内容，只在处理该请求所需的时限内保留。</li><li>内容不会用于训练、评估、微调或人工审核。</li><li>内容不会发送给未向 OpenRouter 披露的任何一方。</li><li>依法必须保留用于滥用防范的数据等允许的例外，须明确列出，标明保留期限，并在端点展示。</li></ul>
+<h3>审计机构检查什么</h3>
+<p>每次审计都以证据为基础，审查提供商的完整推理请求路径，主要采用源代码审查，同时核查基础设施与实际云端配置。审计范围至少包括：</p>
+<ul><li><strong>界定范围并审查政策。</strong> 审计机构从提供商的 ZDR 承诺、架构图、保留政策以及记录在案的例外（例如用户主动选择加入的数据收集）着手，商定纳入审计的端点及受审代码的确切版本。</li><li><strong>绘制端到端数据流。</strong> 追踪每个请求从边缘入口经负载均衡器、网关、代理和内部服务抵达推理引擎，再返回的完整过程。审计机构列出接触用户数据的所有组件，并记录数据在何处以明文可见、仅透传，或被缓冲、转换或复制。</li><li><strong>逐组件审查源代码。</strong> 审计机构对每个组件排查用户数据或派生数据可能离开进程内存的所有路径：应用日志、访问日志和调试日志，包括日志级别、字段及错误消息；异常跟踪器、核心转储等错误与崩溃报告；数据库、缓存、队列和对象存储，包括模式和过期设置；指标、追踪和遥测，包括可能携带用户内容的标签；到其他服务的副本，包括镜像、回放、分析及评估或训练流水线；可能关联回原内容的哈希值、指纹、嵌入向量和 token 数量等派生数据；以及内存快照、交换空间和追踪模式等可能持久保存内存或磁盘状态的运行时功能。</li><li><strong>审查配置与基础设施。</strong> 检查部署清单、基础设施即代码及功能开关，以确认生产环境的实际行为：日志的流向与保留期限、存储生命周期规则、备份、存活时间设置、采样率，以及何时能够开启调试或数据收集。审计机构用云环境的只读权限核实实际部署符合代码，包括负载均衡器和网关日志、流量日志、流量镜像和存储政策。不会访问客户数据。</li><li><strong>索取并核验证据。</strong> 若仅靠代码无法回答某个问题，例如第三方服务里的设置或生产启动参数，审计机构会有针对性地索取证据，如配置导出、启动日志或书面确认。在事先约定的情况下，也可以将独特的非敏感金丝雀值送入系统，再检查其中是否出现这些值。</li><li><strong>评级与报告。</strong> 每个组件均评为<strong>合规</strong>、<strong>不合规</strong>或<strong>无法判定</strong>，同时列出评级依据，并在必要时提出修复建议。</li></ul>
+<h3>审计机构提交什么</h3>
+<ul><li>向 OpenRouter 和提供商提交一份<strong>完整报告</strong>，内含逐组件的结果表。</li><li>一份<strong>公开摘要</strong>，说明测试范围、方法、发现及修复状态。</li><li>一份<strong>签署的证明</strong>，明确按 OpenRouter 的 ZDR 定义通过或未通过，并注明审计期间和纳入范围的系统。</li></ul>
+<h3>独立审计加上我们的持续测试</h3>
+<p>审计只是一层保障。OpenRouter 还会对所有端点自行持续进行<a href="https://openrouter.ai/blog/announcements/provider-canary-testing/">金丝雀测试</a>，不论其是否支持 ZDR。我们在实时流量中发送独特的标记值，观察它们是否有被保留或泄露的迹象。审计告诉我们系统是怎么建的，金丝雀测试告诉我们两次审计之间系统如何运行。对于需要硬件级隔离的工作负载，<a href="https://openrouter.ai/blog/announcements/tee-encrypted-inference/">`:tee» 端点</a>运行在硬件隔离区内。各层如何配合，见我们的<a href="https://openrouter.ai/blog/announcements/securing-the-inference-supply-chain/">发布公告</a>。</p>
+<h3>经过验证的 ZDR 属于哪一层</h3>
+<table><thead><tr><th>等级</th><th>含义</th></tr></thead><tbody><tr><td>暂定（Provisional）</td><td>新接入或尚未验证的提供商。不属于 ZDR，只有主动开启才会使用。</td></tr><tr><td>安全保留（Safety Retention）</td><td>提供商可能保留提示词及响应，但只能用于发现、调查和防止滥用，绝不用于训练。你的 ZDR 请求是否允许使用它，由你决定。</td></tr><tr><td>标准 ZDR（Standard ZDR）</td><td>提供商自行声明不保留提示词及输出，也不拿它们训练，并接受持续的金丝雀测试和指纹检测。</td></tr><tr><td><strong>经过验证的 ZDR（Verified ZDR）</strong></td><td>标准 ZDR 加上季度独立审计。</td></tr></tbody></table>
+<p>经过验证的 ZDR 确认提供商的零数据保留承诺已经过独立核验；安全保留决定提供商为防止滥用可保留哪些数据。这两项设置彼此独立。部分模型实验室和超大规模云服务商采用安全保留政策，只有你明确允许，OpenRouter 才会把请求路由到相应端点。</p>
+<h2>你在 OpenRouter 上会看到什么</h2>
+<p>每个经过验证的 ZDR 端点都会展示认证标记及其符合条件的原因。如果提供商通过了审计，还会展示最近一次审计日期和公开摘要链接。</p>
+<p>所有客户都可开启这一选项，企业管理员也可在整个组织范围内强制执行。</p>
+<ul><li><strong>在设置中：</strong>在<a href="https://openrouter.ai/settings/privacy">隐私设置</a>中开启「Verified ZDR only（仅限经过验证的 ZDR）」。</li></ul>
+<h2>提供商如何通过审计获得资格</h2>
+<ul><li>联系 OpenRouter 的提供商团队登记意向，并获取审计要求。邮箱为 <a href="mailto:providers@openrouter.ai">providers@openrouter.ai</a>。</li><li>委托一家获批准的审计机构。委托范围必须引用 OpenRouter 的 ZDR 定义及最低审计范围；审计机构须直接将完整报告发给 OpenRouter。</li><li>修复所有不合规或无法判定的发现，并请审计机构确认修复情况。</li><li>OpenRouter 安全团队审阅报告与证明后，OpenRouter 会自行决定你的端点是否可获得经过验证的 ZDR 标记。</li><li>此后每季度重新审计，以保留这项资格。</li></ul>
+<p>我们认为每位客户都应能够核验数据如何被处理，而不是凭信任来判断。经过验证的 ZDR 是下一步，我们期待在未来几周纳入更多提供商。</p>]]></content:encoded>
     </item>
     <item>
       <title>Decisions API v1: Decisions and Extractions, one endpoint</title>

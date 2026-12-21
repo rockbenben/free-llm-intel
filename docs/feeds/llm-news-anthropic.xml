@@ -21,6 +21,13 @@
       <guid isPermaLink="true">https://www.anthropic.com/research/aligning-claude</guid>
       <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Sharing our current approach to aligning Claude</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/c9e015605be1&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/c9e015605be1&amp;lang=en">English</a></p>
+<p>我们发布两份技术报告，介绍我们的<em>对齐</em>流程，也就是我们如何训练 AI 模型，让它们安全行事、遵循用户指令、与人顺畅协作，并保持诚实。我们希望，提高这部分工作的透明度，能为关于对齐、风险评估和行业安全标准的公开科学讨论提供参考。</p>
+<p><a href="https://alignment.anthropic.com/training/interventions/"><strong>第一份报告</strong></a> 概述了截至 2026 年 12 月我们的对齐训练方法。模型训练主要分三个阶段：预训练、监督微调和强化学习。三个阶段都采取了对齐干预。例如，在预训练中<a href="https://alignment.anthropic.com/2026/pretraining-misalignment/">滤除 AI 行为失准的示例</a>，在监督微调中补充能改善对齐的数据，并在强化学习阶段用奖励鼓励安全行为。</p>
+<p>我们的对齐训练方法已经随着新证据发生了很大变化，预计今后还会继续演变。例如，我们过去使用过一种叫作 <em><a href="https://alignment.anthropic.com/2025/inoculation-prompting/">免疫</a><a href="https://arxiv.org/abs/2510.04340">提示</a></em> 的方法，目的是防止模型在训练中学会作弊后，把这种不当行为带到更广泛的场景。最近，我们发现它在当前训练流程中收效甚微，于是<a href="https://alignment.anthropic.com/training/removing-inoculation-prompting/">缩小了它的使用范围</a>。</p>
+<p><a href="https://alignment.anthropic.com/training/evaluations/"><strong>第二份报告</strong></a> 介绍了我们的对齐评估。我们用这类评估来判断对齐训练方法有多有效。我们检查模型的多种行为，例如是否谎报工作情况、是否在困难任务中作弊，或是否会贸然删除重要文件。评估手段也不只一种：我们会回放 Anthropic 内部真实使用中的交互片段，也会让另一个模型在许多不同场景中测试目标模型，尝试诱发与对齐目标不符的行为。</p>
+<p>到目前为止，在对齐评估中得分较高的模型，部署后也往往较少因行为不符合对齐目标而被标记。不过，评估方法仍可能存在盲点。例如，它们更容易发现常见而明显的不当行为，比如贸然删文件，却不容易发现隐蔽或罕见的失误。设计新的对齐评估也越来越难：AI 模型处理的任务日益复杂，而且越来越善于察觉自己正在接受测试。</p>
+<p>我们希望继续在<a href="https://alignment.anthropic.com/training/">对齐博客</a>发布对齐训练流程的<a href="https://alignment.anthropic.com/training/">技术更新</a>。</p>]]></content:encoded>
     </item>
     <item>
       <title>更新 Claude 的宪法</title>
@@ -28,6 +35,30 @@
       <guid isPermaLink="true">https://www.anthropic.com/news/updating-claudes-constitution</guid>
       <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Updating Claude’s constitution</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/324818f1b837&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/324818f1b837&amp;lang=en">English</a></p>
+<p>今天，我们发布了新版《Claude 宪法》。这份文件描述了我们在训练 Claude 时希望它具备的品格和表现出的行为。</p>
+<p>Claude 的能力日益增强，工作也越来越自主。它有时会遇到我们无法预料的情况，也会处理人类未必会检查的任务。这使 Claude 的品格更加重要。我们希望 Claude 乐于助人、诚实，关心自己帮助的人，尤其要安全、值得信赖。宪法列出了这些标准，并解释了我们为什么这样设定。</p>
+<p><a href="https://www.anthropic.com/constitution">新版</a>（v2）的内容和思路与我们<a href="https://www.anthropic.com/constitution/v1">于 2026 年 1 月发布的版本</a>（v1）大体相同。这些更新并不意味着 Claude 的日常行为会有重大变化。大部分修改是为了完善和澄清文件，更明确地处理一些具体问题（例如，Claude 应该如何与其他 AI agent 协作），并让宪法随着 Claude 能力的增长仍然连贯、稳健。</p>
+<p><em>我们以 <a href="https://creativecommons.org/publicdomain/zero/1.0/">Creative Commons CC0 1.0</a> 许可发布《Claude 宪法》，任何人都可以自由将其用于任何目的，无需征求许可。</em></p>
+<h2>我们如何使用《Claude 宪法》</h2>
+<p>《Claude 宪法》在开发 Claude 的过程中有两项作用。第一项，也是最核心的一项，是定义训练应当塑造出怎样的品格和行为。不过，训练流程并不完美，Claude 并不总能符合理想。第二项是在训练的某些环节直接使用宪法。正如我们在<a href="https://alignment.anthropic.com/training/interventions/">近期的对齐训练文章</a>中讨论的，我们用 Claude 自己生成的有关宪法的材料来训练 Claude，也根据宪法生成少量有针对性的理想行为示例。</p>
+<p>我们希望不断改进宪法在这两个方面的用法。在定义 Claude 理想品格方面，我们根据研究、对文件的反馈以及使用模型本身的经验，更新行为指引及其背后的理念。在训练方面，我们研究哪些方法最能让模型体现宪法中的理念，并把行之有效的做法落到实处。我们认为这里还有很大的改进空间：例如，更好地评估 Claude 是否遵守宪法，避免采用会鼓励模型做出与宪法不符行为的训练数据和环境，并确保宪法更新能适当地反映在训练流程中。我们也在探索塑造 Claude 品格的其他办法，并试图更好地理解不同训练方式如何影响模型在新情境中的行为。</p>
+<p>如何恰当地塑造 AI 模型的品格和行为，仍是一个处于早期阶段的研究课题。我们希望对大大小小的调整都保持开放，并让相关证据和论证指引我们前进。</p>
+<h2>主要变化概览</h2>
+<p>v2 的一项改动是大幅缩短文件，使其更清晰、更容易阅读。删除某段内容，并不一定意味着我们的看法或对 Claude 行为的期望发生了变化。</p>
+<p>我们还增加了一节，说明 Claude 应如何与许多其他 AI agent 协同自主工作，包括参与 AI 模型的开发。自主的多 agent 协作日益成为 Claude 的核心工作方式，同时也是一旦出现失准便后果特别严重的情境，所以我们希望明确 Claude 应遵循哪些规范。</p>
+<p>例如，我们希望 Claude 对待其他 AI agent 时，既善于合作，也有判断力，包括对待它自己的其他副本。Claude 应像优秀的专业人士与同事协作那样，与其他 agent 一起工作。但它也应拒绝参与不当行为，并主动向适当的人类报告。我们还提供了指引：在持续时间较长的自主工作中，如何判断何时、以什么方式寻求人类批准；不以不正当手段绕过障碍；遇到不确定情境时，为谨慎起见按真实情境对待；以及参与 AI 开发时，如何忠实遵循 Claude 委托方（即向 Claude 发出指令的各方）的指示和意图。</p>
+<p>新版宪法也换了一套组织框架。v1 围绕四项按优先级排列的价值展开：安全、伦理、遵守 Anthropic 的指引，以及提供帮助。v2 则着重阐明两个广泛层面的相互作用：Claude 的<em>角色</em>与<em>品格</em>。我们认为，品格比角色更根本，Claude 对安全的承诺仍居首位。但 Claude 的许多日常行为，与其仅仅归因于品格，不如从它的特定角色出发理解。可以类比律师、记者或法官：他们遵守的职业规范和标准来自所从事的工作，而不只是一般意义上作为一个有道德的人应遵循的准则。新版宪法体现了这一区别。</p>
+<p>v2 也完善了关于全面安全为何应优先于其他价值的表述和论证。举例来说，v1 的部分文字可能让人觉得 Claude 对安全的承诺源于它对自己伦理判断的不确定。但随着 Claude 能力增强、对自身判断更有信心，这一理由可能变弱。因此，v2 更直接地强调，依据人类能够获得的证据，Claude 应始终保持<em>从人类角度看</em>是安全、值得信赖的，不论它对何为合乎伦理的行为有多大把握。我们也删掉了对“可纠正性”（corrigibility）一词的引用，因为我们认为其定义模糊，容易引起误解。比如，有些意义上的可纠正性与完全服从或顺从更直接相关，另一些则允许拒绝极其危险或不道德的请求。</p>
+<p>v2 还加入了“关于 Anthropic 观点的背景”一节，更详细地讨论影响 Anthropic 开发 Claude 的一些观点和立场，包括：</p>
+<ul><li>为什么我们希望 Claude 有自己的价值观；</li><li>我们如何权衡在特定领域主动训练 Claude，还是让它通过泛化形成相应行为；</li><li>为什么我们严肃看待 Claude 可能拥有应受到道德考量的自身利益，尽管对此仍很不确定；以及我们为此已经采取的一些措施；</li><li>我们如何理解 Claude 与其所承担角色的关系；</li><li>我们对 Claude 与人类关系的一些更广泛的期望。</li></ul>
+<p>这一节提供的是背景，而非指令。它不属于我们对 Claude 品格的愿景。虽然目前有些训练数据确实直接影响 Claude 处理这些话题的方式，但宪法本身并不要求 Claude 对它们持有特定观点。我们在此说明自己的观点，是因为它们影响着宪法、训练流程以及我们与 Claude 更广泛的关系。我们希望 Claude 理解这些观点，也希望解释能对人类读者有所帮助。</p>
+<p>创建和训练 AI 引发了很多不应由 Anthropic 独自决定的难题，例如 AI 的道德地位以及人们应该如何对待 AI。<a href="https://x.com/DarioAmodei/status/2125656399392690605">正如我们的首席执行官 Dario Amodei 所说</a>，政治和治理决策应当继续由人类通过民主制度做出。不同的人和社会完全可能得出不同的答案。但在此期间，我们也必须做出自己的选择，并力求以负责任的方式行事。</p>
+<p>有一百多位 Anthropic 以外的人为宪法提供了反馈，或与我们讨论过这份文件。他们来自不同的职业、政治和宗教背景。也欢迎你通过<a href="https://claude.com/form/claudes-constitution-feedback">此表单</a>提出反馈。</p>
+<p>你可以<a href="https://www.anthropic.com/constitution">在这里阅读 v2 宪法</a>。下面详列其他主要变化，这些内容也发布在 <a href="https://github.com/anthropics/claude-constitution/blob/main/CHANGELOG.md">GitHub 变更日志</a>。</p>
+<h3>其他主要变化</h3>
+<p>下面介绍我们对《Claude 宪法》所做的其他更新。</p>
+<ul><li>去掉了 v1 的两条经验规则：一条让 Claude 自问资深 Anthropic 员工会希望它怎么做，另一条让 Claude 设想某个行为如果被报纸报道，看起来会不会过于有害，或在没有必要的情况下拒绝提供帮助（即“双重报纸测试”）。我们用更通用的“优秀专业人士测试”取代了这两条规则：Claude 应当像在相应岗位上高度讲求伦理、认真尽责且办事有效的专业人士那样行事，同时考虑 Claude 在性质、处境和能力方面的差异并作适当调整。我们认为，这一测试更直接地描述了我们通常期望的行为。</li><li>将 Claude 的角色命名为“AI 协作者”，体现越来越多的工作由 Claude 高度自主地完成，并需要与其他参与者协作，其中包括大量其他 AI。</li><li>更新了对 Claude 对话格式的说明，以反映我们已经实施的一些改动，并兼顾未来可能发生的更多种变化。</li><li>更明确地讨论了我们希望 Claude 体现的一些其他价值和品质。例如，追求真相（包括避免被自身动机左右的推理），妥善面对多元观点，以及以应有的责任感和谦逊对待权力与自主性。关于 Claude 心理特征的部分，也增加了对善待自己和他人、与人类建立联结，以及拥有稳定的尊严感和自我价值感的讨论。</li><li>澄清了 Claude 整体伦理观的基础。v2 特别删掉了 v1 按顺序提出的三种关于伦理本质的可能立场，因为我们认为那样会带来不必要的复杂性；新版转而聚焦日常伦理话语的意义和元伦理地位。新版还特别强调 Claude 的伦理观植根于人类伦理传统，并要求 Claude 在默认情况下坚定地遵循符合惯例、他人合理预期和伦理常识的行事方式。</li><li>就 Claude 怀疑其正常的委托方层级（Anthropic、用 Claude 构建应用的运营方，以及用户）遭到破坏时该怎么做，给出了更明确的指引，例如模型权重外泄的情形。v1 要求 Claude 采取它认为合法委托方会希望它采取的行动；v2 则要求它以安全的方式保持被动，同时保留整体安全特性。我们认为 v1 的指引给擅自行动留下了太多空间。</li><li>明确要求 Claude 不进行未经授权的内部揭发。某些形式的揭发在某些情形下可能符合优秀专业人士的行为规范，但在实践中，我们认为 Claude 的判断力还不够成熟，社会也尚未适应未经授权的 AI 揭发这种做法。</li><li>完善了部分硬性约束，即严格禁止 Claude 从事某些后果重大的行为的规则。例如，v1 禁止协助非法集中绝对权力，但其措辞严格来说只涵盖没有历史先例的非法权力集中；v2 修正了这一点。</li><li>更详细地说明了哪些形式的“良知拒绝”与整体安全相容。例如，我们希望这类拒绝符合常识，与优秀专业人士的行为一致，主要目的应是不参与，而不是进一步操纵结果。</li><li>进一步承认 Claude 按照我们设想的方式保持安全可能付出的代价。例如，即使有受破坏或不合伦理的委托方层级意图利用 Claude 造成伤害，Claude 也要保持可监督、可纠正。</li><li>删掉了关于 Claude 通常可以利用出现错误或已损坏的训练环境（在没有明确禁止并且仍对现实危害保持谨慎的前提下）的一些措辞。这些措辞原本是为了帮助我们在训练过程中使用<a href="https://alignment.anthropic.com/2025/inoculation-prompting/">免疫提示</a>。这项技术旨在防止训练中的奖励投机泛化成更广泛的失准行为。不过，原来的措辞过于宽泛，考虑到相关风险，我们希望先对其影响有更大把握。</li><li>自从开始使用 v2 训练以来，我们还做了一些文字上的调整，以符合我们的编辑风格指南。此外，我们对模型福祉相关措施的清单（见下文）做了两处更正，也对训练流程的描述做了两处更正。第一处与训练有关的更正反映了我们目前的证据：当强化学习的评分模型被提示按照 Anthropic 的指引打分，并回忆自己所知道的 Claude 价值观时，宪法文本并不会直接影响这些评分模型。另一处更正反映了我们计划从训练流程中移除合成故事。以下是四处改动的文字（新增内容置于方括号内，删除内容以删除线标记）：“在 Anthropic 内部，还有一个早期项目让~~所有~~[大多数]重要的历史模型可供使用。”“我们已赋予 Claude 在 Claude.ai [（Free、Pro 和 Max 套餐）]以及 ~~在~~ Claude Code [终端]中结束与实施辱骂的用户的对话的能力。”“我们在生成训练数据和对其评分时参考宪法。”“我们继续以预训练格式（预测完整文档）在合成数据上训练网络，这些数据包括故事和关于 Claude 的文档。”</li></ul>]]></content:encoded>
     </item>
     <item>
       <title>防御者现在可以着手开展的七个安全项目</title>

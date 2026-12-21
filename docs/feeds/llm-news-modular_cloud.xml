@@ -14,6 +14,99 @@
       <guid isPermaLink="true">https://www.modular.com/blog/one-prompt-four-open-weight-models-on-modular-cloud</guid>
       <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Modular: One prompt, four open-weight models on Modular Cloud</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=modular_cloud/ede2899228fd&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=modular_cloud/ede2899228fd&amp;lang=en">English</a></p>
+<p>﻿2026 年 12 月 21 日</p>
+<h1>Modular：Modular 云上的一个提示、四个开放权重模型</h1>
+<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/6aea257de2b1bc637a0d7dc6_katherine.png" alt=""></p>
+<p>Katherine Weinschenk</p>
+<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/6aea42be5f4105d57e890a69_T02SX4ABHK4-U0BEC357GTW-fa96414724df-512.jpg" alt=""></p>
+<p>Tommy Liu</p>
+<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/6b294586a9681ec28119e4b5_BlogThumb-ModelUpdate.jpeg" alt=""></p>
+<p>社区</p>
+<p>这么多能力出色的开放权重模型，该如何为手头的任务挑一个合适的？哪个模型效果好、响应快，同时又能把成本控制住？</p>
+<p>为了直观地比较不同模型，我们做了一个小型演示应用 <a href="https://www.modular.com/demos/forge">Forge</a>。它把同一个提示同时发给 <a href="https://www.modular.com/models">Modular Cloud</a> 上的多个模型。每个模型都会生成一个可交互的 <a href="https://threejs.org/">Three.js</a> 场景，可以把这些场景并排查看，同时比较每次运行的成本、token 用量和耗时。Forge 是开源的，你可以用自己的 API 密钥运行，也可以在它的代码基础上开发自己的多模型应用。</p>
+<p>Forge 用一个小型 Python 服务封装了开源编程 agent <a href="https://goose-docs.ai/">Goose</a>。本文会介绍 Forge 的运作方式、它如何把 Goose 接到 Modular Cloud，以及我们从四个模型的对比中看到了什么。</p>
+<h2>把 Goose 接入 Modular Cloud</h2>
+<p>Modular Cloud 提供兼容 OpenAI 的推理 API，因此很容易<a href="https://goose-docs.ai/docs/getting-started/providers">接入 Goose</a>。只要在 Goose 配置里添加一个自定义提供商即可：</p>
+<p>json</p>
+<pre><code>{
+  &quot;name&quot;: &quot;modular&quot;,
+  &quot;engine&quot;: &quot;openai&quot;,
+  &quot;api_key_env&quot;: &quot;MODULAR_API_KEY&quot;,
+  &quot;base_url&quot;: &quot;https://api.modular.com/v1/chat/completions&quot;,
+  &quot;models&quot;: [
+    { &quot;name&quot;: &quot;minimax/minimax-m3&quot;, &quot;context_limit&quot;: 1048576 }
+  ],
+  &quot;supports_streaming&quot;: true
+}</code></pre>
+<p>你可以在 <a href="https://console.modular.com/api_keys">Modular Cloud 控制台</a>生成 API 密钥，并查看可用的模型。</p>
+<p>配好提供商并设置 <code>MODULAR_API_KEY</code> 后，Goose 会把每一次模型请求都发给 Modular Cloud：</p>
+<p>bash</p>
+<pre><code>goose run --provider modular --model minimax/minimax-m3 --text &quot;Create an interactive 3D solar system with Three.js. Include orbit controls and a slider to adjust the simulation speed.&quot;</code></pre>
+<p>到这一步，就可以用 Modular Cloud 为 Goose 提供推理服务，把它当作常规编程 agent 来使用。但为了比较模型，我们希望同时把同一个提示发给多个 Goose agent，让各自运行在独立的沙箱里，并排查看各自的进度。</p>
+<p>ℹ️</p>
+<p>我们选择封装 Goose，是因为它是开源编程 agent，也支持 Modular Cloud 之类兼容 OpenAI 的提供商。Modular Cloud 的端点也可以接入其他各种编程助手，例如 <a href="https://docs.modular.com/coding-assistants/cursor">Cursor</a>、<a href="https://docs.modular.com/coding-assistants/opencode">OpenCode</a> 和 <a href="https://docs.modular.com/coding-assistants/pi">Pi</a>。</p>
+<h2>在 Forge 中封装 Goose</h2>
+<p>Forge 把 Goose 带到了浏览器里：</p>
+<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/6b29458482fd5aace9dc3f75_Screenshot_2026-11-10_at_8.27.30_AM.png" alt=""></p>
+<p>在起始页面，你可以选择一个预设提示或自己编写提示，然后挑选最多四个模型进行比较。点击 <strong>Run compare</strong> 后，Forge 会把同一个提示发给所有选中的模型，并行流式展示每个 agent 的进展。agent 全部完成后，Forge 会把它们生成的应用并排展示。</p>
+<p>内部的运作方式如下：</p>
+<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/6b294584a9681ec28119e397_forge-architecture.png" alt=""></p>
+<p>每个 Goose 进程都有自己的沙箱：一个隔离的目录，Goose 在其中运行，并将生成的应用代码保存在里面。这样，各次运行就能彼此独立。</p>
+<h2>配置模型</h2>
+<p>Forge 从 <code>config/models.yaml</code> 读取可用模型列表。每一项都指定了展示名称、Modular Cloud 模型 ID 和 Goose 提供商：</p>
+<p>yaml</p>
+<pre><code>profiles:
+  - key: m3-shared
+    label: MiniMax M3
+    goose_provider: modular
+    model: minimax/minimax-m3
+    api_key_env: MODULAR_API_KEY
+  - key: gemma-4-31b-shared
+    label: Gemma 4 31B
+    goose_provider: modular
+    model: google/gemma-4-31b-it
+    api_key_env: MODULAR_API_KEY
+# ... more models</code></pre>
+<p>Forge 在启动每个进程时，会把这些配置传给 Goose。因为每个模型都使用同一个 <code>modular</code> 提供商，所以所有请求都走同一个 Modular Cloud 端点。</p>
+<h2>并行运行模型</h2>
+<p>点击 <strong>Run compare</strong> 后，Forge 会为每个选中的模型创建一个独立的运行 ID，并为每个模型分别在线程上启动一个 Goose 进程：</p>
+<p>python</p>
+<pre><code>for lane in lanes:
+    start_lane_thread(
+        run_id=lane.run_id,
+        profile=lane.profile,
+        agent_prompt=agent_prompt,
+        max_turns=max_turns,
+        compare_generation=compare_generation,
+    )</code></pre>
+<p>各个 Goose 进程都用 <code>--provider modular --model &lt;model ID&gt;</code> 独立运行，并采用 <code>config/models.yaml</code> 中的模型配置。Forge 收集各次运行的结果，把生成的应用一起展示。</p>
+<h2>实测四个模型</h2>
+<p>我们用不同的提示和模型试用了 Forge。其中一项实验，是让四个模型根据同一句简短提示构建可交互场景：<em>“埃菲尔铁塔。绕着它探索。”</em></p>
+<p>四个模型的做法明显不同。MiniMax M3 做出了一座色调偏暗的铁塔，配上简单的景观。MiniMax M3.1 Flash 则做出一座更华丽、带灯光的铁塔。DeepSeek V4.1 Flash 在周围环境上做得更多：在细致的格构铁塔周围加入了建筑、道路和河流。Gemma 4 31B 的做法简单得多：铁塔结构较为简略，周围也几乎没有布景。</p>
+<p>模型在交互体验上的取舍也各不相同。每个模型都生成了不同的视角控制，可以逐一试用。把这些生成的应用摆在一起亲手探索，就更容易体会其中的差异。</p>
+<p>视觉上的差别，也伴随着显著的运行耗时和成本差别。以下是这次对比的结果：</p>
+<table><thead><tr><th>模型</th><th>成本</th><th>Token 数量</th><th>耗时（Goose 运行时长）</th></tr></thead><tbody><tr><td>MiniMax M3</td><td>$0.1217</td><td>389,919</td><td>2 分 54 秒</td></tr><tr><td>MiniMax M3.1 Flash</td><td>$0.1325</td><td>875,717</td><td>17 分 56 秒</td></tr><tr><td>DeepSeek V4.1 Flash</td><td>$0.1884</td><td>1,056,885</td><td>10 分 6 秒</td></tr><tr><td>Gemma 4 31B</td><td>$0.0166</td><td>59,942</td><td>30 秒</td></tr></tbody></table>
+<p>Gemma 4 31B 的速度和成本都遥遥领先，只用 30 秒就完成，花费约 1.7 美分。它生成的场景也是完成度最低的。DeepSeek V4.1 Flash 做出了更丰富的场景，但 token 用量最多、成本最高。MiniMax M3 不到三分钟完成，而 MiniMax M3.1 Flash 用了近 18 分钟。</p>
+<p>这里没有放之四海而皆准的最佳结果。在某些应用中，更精细的场景可能值得多花时间和成本；另一些应用则更看重更快、更便宜的结果。Forge 让你用自己的提示来做这些对比，选择最适合自己使用场景的取舍。</p>
+<h2>试用 Modular Cloud 上的模型</h2>
+<p>这个实验源自一个简单的问题：让不同模型做同一件事，会得到什么？用 Forge 和 Modular Cloud，你可以亲自试一试。</p>
+<p>要试用，可以克隆 <a href="https://github.com/modular/devrel-extras/tree/main/demos/forge">Forge 项目</a>！README 中有 Forge 的配置和运行说明。</p>
+<p>➡️</p>
+<p>在 <a href="https://www.modular.com/demos">modular.com/demos</a> 查看其他演示，或按我们的<a href="https://docs.modular.com/quickstart">快速入门指南</a>开始动手。</p>
+<h2>阅读更多 Modular 文章</h2>
+<p>查看全部博客文章</p>
+<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/6b2055dfdea430907d5739a3_Blog-Series-CommunityGrantProgram-V2_%25281%2529.jpeg" alt=""></p>
+<p>Modular 社区资助计划：用 Mojo 轻松实现数据序列化</p>
+<p>2026 年 12 月 14 日</p>
+<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/6aeb932a7c8fed75ff9caae5_LLVM-CoverImg.jpeg" alt=""></p>
+<p>Modular 参加 2026 年 LLVM 开发者大会</p>
+<p>2026 年 11 月 16 日</p>
+<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/6aeb932a7c8fed75ff9caae5_LLVM-CoverImg.jpeg" alt=""></p>
+<p>2026 年 LLVM 开发者大会：agent 时代的长效基础设施</p>
+<p>2026 年 11 月 4 日</p>
+<p>与 Modular 一起打造 AI 的未来</p>
+<ul><li><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/68cc733ff9050921bab7782c_emoji-dev.png" alt="一位金发人士在使用一台带 Apple 标志的笔记本电脑。">立即注册，轻松开始使用我们的云平台。<a href="https://docs.modular.com/max/get-started">注册</a></li><li><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/68cc733fb111718bbd49ca31_emoji-zoom.png" alt="配有黑色手柄和透明圆形镜片的放大镜表情。">浏览开放模型。查看我们的模型目录，或部署自己的定制模型。<a href="https://www.modular.com/models">浏览模型</a></li></ul>]]></content:encoded>
     </item>
     <item>
       <title>Modular：ai&amp;签署意向书，加入由 Modular 主导的联盟计划，以加速异构 AI 计算</title>
