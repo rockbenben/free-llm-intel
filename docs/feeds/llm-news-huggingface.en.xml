@@ -7,106 +7,171 @@
     <language>en</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-huggingface.en.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 18 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
-      <title>Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prom…</title>
-      <link>https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts?li=1</guid>
-      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Full title: Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters</description>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/bfb1dfb3f52a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/bfb1dfb3f52a&amp;lang=en">English</a></p>
-<h1>Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters</h1>
+      <title>Up to 4.5x faster LFM3 on laptops and phones with DFlash2 dr…</title>
+      <link>https://huggingface.co/blog/LiquidAI/lfm3-dflash2</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/LiquidAI/lfm3-dflash2?li=1</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Full title: Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters</description>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/67626c11204e&amp;lang=en">English</a></p>
+<h1>Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters</h1>
+<p>Team Article</p>
+<p>Published December 21, 2026</p>
+<p>Today, we release the <a href="https://huggingface.co/collections/LiquidAI/lfm3-drafters-6b23ec765c7b18808ac4f99a"><strong>LFM3-DFlash2 drafter family</strong></a>: <a href="https://huggingface.co/LiquidAI/LFM3-1.7B-DFlash2"><strong>LFM3-1.7B-DFlash2</strong></a> and <a href="https://huggingface.co/LiquidAI/LFM3-VL-2B-DFlash2"><strong>LFM3-VL-2B-DFlash2</strong></a>, speculative-decoding draft models for <a href="https://huggingface.co/LiquidAI/LFM3-1.7B">LFM3-1.7B</a> and <a href="https://huggingface.co/LiquidAI/LFM3-VL-2B">LFM3-VL-2B</a>. We tuned them for the 4-bit versions of LFM3, because that is how you most likely run LFM3 on an edge device. We also validated them with the recommended LFM3 sampling settings. As a result, you get much faster decoding on laptops and phones, with the same output as the target model alone.</p>
+<ul><li><strong>Faster on laptops:</strong> On an Apple M5 Max, LFM3-1.7B generates 1,353 tokens per second with the recommended sampling, 3.4x faster than without a drafter.</li><li><strong>Faster on phones:</strong> On a Samsung Galaxy S26 Ultra, LFM3-1.7B generates 178 tokens per second, 4.5x faster than without a drafter.</li></ul>
+<h2>How draft trees speed up decoding</h2>
+<p>In speculative decoding, a small draft model guesses several upcoming tokens. The large target model then checks all of them in one pass and keeps the guesses up to the first one it disagrees with. <a href="https://huggingface.co/papers/2602.06036">DFlash</a> drafts a whole block of tokens in a single pass instead of one at a time. <a href="https://inco.ai/blog/dflash2/">DFlash2</a> extends this idea, but keeps several candidates for each position and uses a small selector to pick the most likely path.</p>
+<p>In our approach, we go one step further and build a <strong>tree</strong> from the most likely candidates. Each candidate is scored by the probability of its whole path from the current token, and the tree holds the top-scoring ones. So the tree's shape adapts to the drafter. When the drafter is confident, the tree is one long path. When it's unsure, the tree branches into several alternatives.</p>
+<p>The target model then verifies the whole tree in a single forward pass. For this, each node attends only to the prompt and its own ancestors. With greedy decoding, a drafted token is kept only if the target would have picked it. With sampling, a modified rejection sampling scheme (<a href="https://huggingface.co/papers/2211.17192">Leviathan et al.</a>, <a href="https://huggingface.co/papers/2302.01318">Chen et al.</a>) keeps the output distribution identical to the target model alone. The drafter only changes how fast the tokens arrive.</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/644249b08443bce4c9890a0f/15ny7n7-fKa9GctYrUnug.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/644249b08443bce4c9890a0f/15ny7n7-fKa9GctYrUnug.png" alt="dflash2_tree_diagram"></a></p>
+<h2>How we trained the drafters</h2>
+<p>Each drafter has 338.8M parameters and drafts the next 15 tokens in one pass (block size 16). We train the two drafters on rollouts from the BF16 versions of LFM3-1.7B and LFM3-VL-2B. At inference time, the drafters run against their 4-bit targets. That means, after each epoch, we measure the acceptance rate with the 4-bit model and pick the checkpoint based on this instead of the validation loss.</p>
+<p>The 4-bit target depends on the chip. On the M5 Max, it’s the public LFM3 Q4_0 QAD checkpoint. On the Galaxy S26 Ultra, it is a 4-bit weight format built for the Snapdragon NPU. Both stay close enough to the BF16 model that one drafter works for both without retraining.</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/644249b08443bce4c9890a0f/14EsN5ysaZfl255yOdpLV.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/644249b08443bce4c9890a0f/14EsN5ysaZfl255yOdpLV.png" alt="dflash2-training"></a></p>
+<h2>Inference speed on laptops and phones</h2>
+<p>We measure speed with our own inference engine, released for Apple silicon as <a href="https://github.com/Liquid4All/lfm3-metal">lfm3-metal</a>, at batch size 1 with 4-bit targets and the recommended LFM3 sampling settings (temperature 0.1, top-k 50, repetition penalty 1.1). The M5 Max verifies a tree of 15. The Galaxy S26 Ultra has about 8x less memory bandwidth, so it verifies a tree of 34. Text uses the five SpecForge sets and vision the MMSpec test split, with every set weighted equally.</p>
+<p><strong>Apple M5 Max.</strong> With a tree of 15, LFM3-1.7B generates 1,353 tokens per second, 3.4x the 400 tokens per second without a drafter. Every text set stays above 1,000 tokens per second. LFM3-VL-2B reaches 1,283 tokens per second, 3.0x its baseline of 426. Greedy decoding is faster still, at 1,596 tokens per second for text and 1,389 for vision. <a href="https://cdn-uploads.huggingface.co/production/uploads/644249b08443bce4c9890a0f/gIE3FmKYUdVpOutbE4k3f.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/644249b08443bce4c9890a0f/gIE3FmKYUdVpOutbE4k3f.png" alt="dflash2-speed-m5-max-text"></a> <a href="https://cdn-uploads.huggingface.co/production/uploads/644249b08443bce4c9890a0f/QqUUYNlN5WIOkIZ57UFY9.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/644249b08443bce4c9890a0f/QqUUYNlN5WIOkIZ57UFY9.png" alt="dflash2-speed-m5-max-vision"></a></p>
+<p><strong>Samsung Galaxy S26 Ultra.</strong> With a tree of 34, LFM3-1.7B generates 178 tokens per second, 4.5x the 40 tokens per second without a drafter. LFM3-VL-2B reaches 195 tokens per second, 3.8x its baseline of 51. Every forward pass runs on the NPU, and these are sustained speeds on a warm phone. The bigger tree pays off: the phone accepts 5.4 tokens per verification pass for text, against 5.1 on the M5 Max.</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/644249b08443bce4c9890a0f/mMy-aK2YDwj1iv8f7E1Zw.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/644249b08443bce4c9890a0f/mMy-aK2YDwj1iv8f7E1Zw.png" alt="dflash2-speed-s26-text"></a> <a href="https://cdn-uploads.huggingface.co/production/uploads/644249b08443bce4c9890a0f/9rURza1vLe_8ZLikNYfgZ.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/644249b08443bce4c9890a0f/9rURza1vLe_8ZLikNYfgZ.png" alt="dflash2-speed-s26-vision"></a></p>
+<h2>How to use the LFM3 drafters</h2>
+<p>Reach for the DFlash2 drafters when you run 4-bit LFM3-1.7B or LFM3-VL-2B on a recent edge chip with spare compute.</p>
+<p><strong>Run on Apple silicon.</strong> <a href="https://github.com/Liquid4All/lfm3-metal">lfm3-metal</a> runs LFM3-1.7B and LFM3-VL-2B with DFlash2 tree verification on Mac and iPhone. It needs a chip with Metal 4 Neural Accelerators (M5 or A19 and newer). On a Mac, build it and start a chat:</p>
+<pre><code>git clone https://github.com/Liquid4All/lfm3-metal.git
+cd lfm3-metal`  
+make`  
+uv run chat.py            # LFM3-1.7B`  
+uv run chat.py --vision   # LFM3-VL-2B; /image PATH attaches a picture</code></pre>
+<p>The first run downloads the Q4_0 model and DFlash2 drafter from Hugging Face and takes about a minute.</p>
+<h2>Get Started with LFM3 drafters</h2>
+<p>The DFlash2 drafters for LFM3-1.7B and LFM3-VL-2B are available on Hugging Face today:</p>
+<ul><li><strong>Download:</strong> the <a href="https://huggingface.co/collections/LiquidAI/lfm3-drafters-6b23ec765c7b18808ac4f99a">LFM3 Drafters collection</a> on Hugging Face.</li><li><strong>Run on Apple silicon:</strong> try the <a href="https://github.com/Liquid4All/lfm3-metal">lfm3-metal</a> reference engine on your Mac or iPhone.</li><li><strong>Read the docs:</strong> the <a href="https://docs.liquid.ai/lfm/key-concepts/speculative-decoding">speculative decoding guide</a> on docs.liquid.ai.</li></ul>
+<p>For devices with less spare compute, such as Apple M4 chips, the collection also includes DSpark drafters for LFM3: <a href="https://huggingface.co/LiquidAI/LFM3-1.7B-DSpark">LFM3-1.7B-DSpark</a> and <a href="https://huggingface.co/LiquidAI/LFM3-VL-2B-DSpark">LFM3-VL-2B-DSpark</a>.</p>
+<p>We can't wait to see what you build.</p>
+<h2>Citation</h2>
+<p>For citations, please use the following reference or BibTeX:</p>
+<p>Liquid AI, &quot;LFM3-DFlash2: Hardware-Aware Draft Trees for Edge Devices&quot;, Liquid AI Blog, Dec 2026.</p>
+<pre><code>@article{liquidAI2026lfm3dflash2,
+  author = {Liquid AI},
+  title = {LFM3-DFlash2: Hardware-Aware Draft Trees for Edge Devices},
+  journal = {Liquid AI Blog},
+  year = {2026},
+  note = {www.liquid.ai/blog/lfm3-dflash2},
+}  </code></pre>
+<h2>Models mentioned in this article 6</h2>
+<h2>Papers mentioned in this article 3</h2>
+<h2>Collections mentioned in this article 1</h2>
+<p>More from this author</p>
+<p><img src="https://cdn-uploads.huggingface.co/production/uploads/644249b08443bce4c9890a0f/wEKXxH6qGa7vmHjn5KA-W.png" alt=""></p>
+<h2>Build specialized multimodal models with LFM3</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/61b8e2ba285851687028d395/EsTgVtnM2IqVRKgPdfqcB.png" alt=""></li></ul>
+<p>112</p>
+<p>October 27, 2026</p>
+<p><img src="https://cdn-uploads.huggingface.co/production/uploads/644249b08443bce4c9890a0f/YxGx9U6yV6_mumklCyMsE.png" alt=""></p>
+<h2>Run fast, private agents on-device with LFM2.5-24B-A2B</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/61b8e2ba285851687028d395/EsTgVtnM2IqVRKgPdfqcB.png" alt=""></li></ul>
+<p>70</p>
+<p>October 13, 2026</p>
+<h3>Community</h3>
+<h2>Models mentioned in this article 6</h2>
+<h2>Papers mentioned in this article 3</h2>
+<h2>Collections mentioned in this article 1</h2>]]></content:encoded>
+    </item>
+    <item>
+      <title>From Prompt to Action: Agentic Control of Microduck in Isaac…</title>
+      <link>https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck?li=1</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Full title: From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano</description>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/52890464b930&amp;lang=en">English</a></p>
+<h1>From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano</h1>
 <p>Enterprise + Article</p>
-<p>Published December 18, 2026</p>
-<p>If the prompt already says “Use Arabic script only,” does it matter whether it’s written in English or Arabic?</p>
-<p>For Arabic transcription, it’s worth testing both. On the 6,189-clip SADA test set, NVIDIA Nemotron 3.5 Transcribe’s word error rate (WER) was <strong>19.9% lower</strong> with the Arabic instruction. Follow-up experiments showed that both instruction language and wording contributed to the improvement.</p>
-<p>On one Arabic recording, the English prompt produced text in Tamil script. The Arabic prompt produced a transcript that matched the reference after normalization.</p>
-<p>A separate comparison across all six Open Universal Arabic ASR Leaderboard test sets also showed lower error rates with the Arabic instruction, although the English and Arabic runs used different hardware.</p>
-<h2>Why does instruction language matter for Arabic ASR?</h2>
-<p><a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B">Nemotron 3.5 Transcribe</a> is an instruction-following speech model. As described in the <a href="https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Transcribe-Technical-Report.pdf">technical report</a>, the model combines a speech encoder that turns audio into embeddings and a language model that generates the transcript from those embeddings and the user's text instruction. The instruction can ask for verbatim text, a cleaned written form, translation, speaker labels, or other output styles. It is therefore part of the transcription configuration.</p>
-<p>Arabic makes that relationship easy to observe. Speech varies across Modern Standard Arabic (MSA) and regional dialects, while a reference transcript also reflects choices about spelling, disfluencies, numbers, and code-switching. A wrong writing system is visible immediately, but subtler differences require a fixed scorer. The <a href="https://huggingface.co/spaces/elmresearchcenter/open_universal_arabic_asr_leaderboard">Open Universal Arabic ASR Leaderboard</a> provides six test sets drawn from SADA, Common Voice 18.0, MASC clean and noisy, MGB-2, and Casablanca. The manifests used in this evaluation contain 46,757 clips, roughly 60 hours of audio.</p>
-<h2>How much does an Arabic instruction help on the same audio?</h2>
-<p>The matched comparison evaluated all 6,189 clips in the SADA test set under two instructions. The audio, model weights, decoding settings, and scorer stayed fixed; only the instruction changed. Full inference and scoring details appear in Measurement and reproducibility notes.</p>
-<p><strong>English instruction</strong></p>
-<blockquote>Audio transcription. Language: as spoken. Wording: verbatim, including fillers and repetitions. Formatting: punctuation and capitalization. Output: transcript only. Use Arabic script only.</blockquote>
-<p><strong>Arabic instruction</strong></p>
-<blockquote>فرّغ هذا التسجيل الصوتي كما نُطق حرفياً، باللهجة العربية المنطوقة (فصحى أو عامية)، بالحروف العربية. لا تترجم ولا تصحح الكلام. أخرج النص فقط.</blockquote>
-<p>The Arabic instruction asks for a verbatim transcript in the spoken Arabic variety, using Arabic letters, without translation or correction. The paired results were:</p>
-<table><thead><tr><th>Prompt</th><th>WER</th><th>CER</th><th>Predominantly non-Arabic outputs</th></tr></thead><tbody><tr><td>English</td><td>56.55%</td><td>38.00%</td><td>2,317 of 6,189</td></tr><tr><td>Arabic</td><td>45.27%</td><td>24.85%</td><td>422 of 6,189</td></tr></tbody></table>
-<p>The WER improvement was 11.28 percentage points.</p>
-<p>In the initial comparison, predominantly non-Arabic outputs fell from 2,317 to 422 clips. For this count, a nonempty output with letters is predominantly non-Arabic when fewer than half its letters use Arabic script. Pairing each clip’s two predictions shows where the WER gain came from (Figure 1).</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/69d3b8f1ff3dcb003329920a/bi3vrKCfIqpDyhHeJgnVR.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/69d3b8f1ff3dcb003329920a/bi3vrKCfIqpDyhHeJgnVR.png" alt="Of the 11.28-point WER decrease, 9.24 points came from clips that switched to Arabic script, 1.82 from clips with Arabic script under both prompts, and 0.22 from other transitions."></a></p>
-<p><em>Figure 1. Contributions to the 11.28-point WER decrease. On 1,900 clips, the English prompt produced predominantly non-Arabic text and the Arabic prompt produced Arabic script; those clips contributed 9.24 points. The 3,835 clips with Arabic-script output under both prompts contributed 1.82 points. The remaining 454 clips contributed about 0.22 points net. Clips that switched to Arabic script account for most of the gain; accuracy also improved overall across clips with Arabic-script output under both prompts.</em></p>
-<p>The opening clip is one of those transitions. The saved predictions are:</p>
-<p><strong>Reference:</strong> هذا معناه انك انسان ضعيف وخواف</p>
-<p><strong>English-prompt output:</strong> அதன் எனக் தான் தவிர் குவாஸ்.</p>
-<p><strong>Arabic-prompt output:</strong> هذا معناه إنك إنسان ضعيف وخواف.</p>
-<p>The English instruction explicitly requested Arabic script, yet its outputs on some clips used Tamil, Devanagari, Latin, Cyrillic, or other writing systems. The two instructions also differ in wording, so this comparison alone cannot separate the effect of instruction language from the effect of content.</p>
-<h2>Is it the instruction language or the wording?</h2>
-<p>To distinguish those factors, the next test translated the English instruction into Arabic and the Arabic instruction into English. This created a two-by-two comparison on the same SADA clips: each row keeps the requested content approximately fixed, while the columns change the instruction language. The translations preserve the intended instructions as closely as possible, although no translation preserves every nuance.</p>
-<table><thead><tr><th>Instruction content</th><th>English WER / CER</th><th>Arabic WER / CER</th></tr></thead><tbody><tr><td>Original English prompt content</td><td>56.55% / 38.00%</td><td>46.08% / 25.33%</td></tr><tr><td>Original Arabic prompt content</td><td>51.17% / 33.10%</td><td>45.27% / 24.85%</td></tr></tbody></table>
-<p>With the original English instruction content, switching the prompt language to Arabic lowered WER by 10.47 points. With the other instruction content, switching from English to Arabic lowered WER by 5.90 points. The 4.57-point difference between these effects (95% source-recording resampling interval: 3.38 to 5.62 points) is an interaction: the effect of prompt language depended on the wording.</p>
-<p>Wording also mattered within a language. In English, the second instruction's content lowered WER by 5.38 points. In Arabic, the content difference was 0.81 points. No single number describes a universal benefit from Arabic instructions; the result applies to these prompts and this test set.</p>
-<h2>Where do prompt effects appear in the model?</h2>
-<p>The model architecture helps locate the effect. The audio passes through a Parallel Expert Encoder: an ASR branch processes the acoustic features while a frozen diarization branch supplies speaker activity. A projection maps the combined frames into the language model's embedding space. Those projected frames replace an audio placeholder in the user turn. The Nemotron 3.5 Lightning language model then reads the text instruction and audio embeddings in one sequence and predicts the transcript token by token.</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/69d3b8f1ff3dcb003329920a/rWUFflQeIjUkVJOa7gCOM.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/69d3b8f1ff3dcb003329920a/rWUFflQeIjUkVJOa7gCOM.png" alt="The encoder produced identical audio embeddings for eight clips under both prompts. In a separate test, the first script-bearing token was Arabic on 62% of clips with the English prompt and 93% with the Arabic prompt."></a></p>
-<p><em>Figure 2. Simplified experimental view of the model architecture described in the technical report. In eight inspected clips, the encoder output and audio embeddings entering the language model were identical under both prompts. The bars show the script class of the first chosen token carrying script information in a separate 6,189-clip probe; preceding script-neutral tokens were skipped, and tokenizer bytes were used to classify partial UTF-8 prefixes.</em></p>
-<p>For those eight clips, the encoder output was bitwise identical under the English and Arabic prompts, as were the embeddings inserted at the audio positions of the language model input. The prompts also changed the surrounding text and may have shifted the audio embeddings' token positions. Once the language model processed each sequence, its hidden states at the audio positions differed. This locates the observed divergence after audio encoding for those clips; it does not isolate a particular instruction feature or internal circuit.</p>
-<p>A separate probe examined the first chosen token carrying script information, skipping earlier script-neutral tokens and using tokenizer bytes to classify partial UTF-8 prefixes. With the English prompt, that token was classified as Arabic on 3,825 SADA clips and Tamil on 590. With the Arabic prompt, Arabic was first on 5,767 clips and Tamil on 178. These counts closely track the scripts of the completed transcripts. On clips where the English prompt yielded a predominantly non-Arabic transcript, Arabic candidates often did not appear among the returned top 20 tokens; Arabic candidates within those lists accounted for a mean 3% of probability mass. The probe shows that the script difference was often visible at the first script-bearing generation step. The returned top 20 do not measure probability assigned to Arabic tokens outside that list.</p>
-<p>Together, these observations suggest that the instruction influences how the language model renders the encoded audio, with differences visible from the first script-bearing token. They do not establish how the model internally represents the spoken language.</p>
-<h2>Does naming Arabic in an English prompt help?</h2>
-<p>Would explicitly naming Arabic in English produce a similar gain? Two English alternatives were tested on all 6,189 SADA clips while model and inference settings stayed unchanged. One was simply “Transcribe this Arabic audio.” The other kept the original prompt but replaced “Language: as spoken” with “Language: Arabic.”</p>
-<table><thead><tr><th>Prompt</th><th>WER</th><th>CER</th><th>Tamil-script outputs</th></tr></thead><tbody><tr><td>Original English</td><td>56.55%</td><td>38.00%</td><td>585</td></tr><tr><td>“Transcribe this Arabic audio.”</td><td>54.24%</td><td>35.22%</td><td>336</td></tr><tr><td>Original English with “Language: Arabic”</td><td>57.51%</td><td>37.89%</td><td>507</td></tr><tr><td>Arabic instruction</td><td>45.27%</td><td>24.85%</td><td>172</td></tr></tbody></table>
-<p>The short English request lowered WER by 2.31 points relative to the original English instruction; the Arabic instruction lowered it by a further 8.97 points. Changing only the language field to “Arabic” did not improve WER.</p>
-<h2>What else affects script choice?</h2>
-<p>Additional probes tested how language identification, decoding constraints, and message placement affected script choice.</p>
-<h3>Language identification showed a similar Tamil association</h3>
-<p>Under an English request to name the spoken language, the model answered “Tamil” for 714 SADA clips. That included 428 of the 585 clips that the original English transcription prompt rendered in Tamil script. The identification prompt was also in English, so the result could share the same prompt sensitivity. It shows the Tamil association recurring across tasks; it does not independently prove that the audio was recognized as Tamil.</p>
-<h3>Testing an Arabic-only decoding constraint</h3>
-<p>A decoding constraint blocked tokens containing non-Arabic letters while still allowing digits, punctuation, and whitespace. Applied to the original English prompt, this increased WER from 56.55% to 75.85%. On 1,267 clips, the output had no letters at all; many responses used allowed symbols or ran to the length limit. In this experiment, restricting the available script did not improve transcription accuracy.</p>
-<h3>Message placement and dialect hints changed less</h3>
-<p>Moving the Arabic instruction from the user message to the system message reduced Tamil-script outputs from 172 to 32, while WER rose from 45.27% to 47.93%. Other wrong-script responses rose, as did generation-limit hits from 21 to 57. Specifying a Saudi dialect for every SADA clip increased WER by 0.23 points; using each clip's annotated dialect lowered it by 0.04 points. Using each Casablanca clip's country label as a dialect hint lowered that set's WER by 0.60 points. These controls did not reproduce the larger gain from the Arabic user instruction.</p>
-<h2>Does the gain hold across six Arabic test sets?</h2>
-<p>The matched experiment measured the effect of changing the instruction on one dataset under a shared inference setup. The Arabic instruction was then run across all six test sets. For comparison, earlier English-prompt predictions were rescored with the same pinned scorer. This six-set comparison uses different inference runs and hardware for English and Arabic, so it is broader evidence of a pattern rather than a second fully matched prompt experiment.</p>
-<table><thead><tr><th>Test set</th><th>Clips</th><th>Earlier English WER / CER</th><th>Arabic WER / CER</th></tr></thead><tbody><tr><td>SADA</td><td>6,189</td><td>56.41% / 37.85%</td><td>45.27% / 24.85%</td></tr><tr><td>Common Voice 18</td><td>10,471</td><td>12.39% / 4.58%</td><td>11.75% / 4.05%</td></tr><tr><td>MASC clean</td><td>8,612</td><td>23.55% / 8.93%</td><td>19.47% / 5.15%</td></tr><tr><td>MASC noisy</td><td>9,394</td><td>37.26% / 16.07%</td><td>32.14% / 11.17%</td></tr><tr><td>MGB-2</td><td>5,365</td><td>14.50% / 6.25%</td><td>13.38% / 5.43%</td></tr><tr><td>Casablanca</td><td>6,726</td><td>71.92% / 40.85%</td><td>63.32% / 29.27%</td></tr><tr><td><strong>Unweighted six-set mean</strong></td><td><strong>46,757</strong></td><td><strong>36.01% / 19.09%</strong></td><td><strong>30.89% / 13.32%</strong></td></tr></tbody></table>
-<p>Both metrics decreased on every set. The mean WER fell by 5.12 points and CER by 5.77 points. The mean is an unweighted average of the six corpus-level scores, not one score pooled over all clips. The 56.41% English SADA result here comes from the earlier run; the 56.55% result above comes from the matched rerun.</p>
-<p>The Open Universal Arabic ASR Leaderboard has listed Nemotron 3.5 Transcribe since November 25, 2026. As of December 9, 2026, its <a href="https://huggingface.co/spaces/elmresearchcenter/open_universal_arabic_asr_leaderboard/blob/main/app.py">public entry</a> reports 37.55% mean WER and 20.80% mean CER. The 30.89% WER and 13.32% CER reported in this post come from our separate Arabic-instruction evaluation. Nemotron 3.5 Transcribe is a general-purpose multilingual transcription model, and models built specifically for Arabic report lower averages on that leaderboard. If prompt testing leaves an accuracy gap on your target dialect or domain, consider fine-tuning. The resources at the end of this post include a Saudi-dialect fine-tuning walkthrough.</p>
-<h2>Benchmark coverage and regional performance</h2>
-<p>The six test sets cover different types of Arabic speech, from read sentences in Common Voice 18 and YouTube recordings in MASC to broadcast speech in MGB-2, Saudi television programs in SADA, and TV series in Casablanca.</p>
-<p>SADA provides speaker-dialect labels, while Casablanca covers eight country groups across North Africa, Egypt, the Levant, and the Arabian Peninsula.</p>
-<p>Aggregate scores can mask differences in transcription accuracy across regional speech varieties. For example, with the Arabic instruction, WER on Casablanca was 63.32% overall and 43.97% on the 825 clips labeled Egypt.</p>
-<h3>SADA: results by speaker-dialect label</h3>
-<table><thead><tr><th>Speaker-dialect label</th><th>Clips</th><th>English WER</th><th>Arabic WER</th></tr></thead><tbody><tr><td>Najdi</td><td>1,703</td><td>52.44%</td><td>40.56%</td></tr><tr><td>Khaliji</td><td>1,150</td><td>67.00%</td><td>53.11%</td></tr><tr><td>Hijazi</td><td>809</td><td>56.66%</td><td>42.04%</td></tr></tbody></table>
-<h3>Casablanca: results by country label</h3>
-<p>As in the six-set comparison, Casablanca uses the earlier English run and a separate Arabic run on different hardware.</p>
-<table><thead><tr><th>Country label</th><th>Clips</th><th>Earlier English WER</th><th>Arabic WER</th></tr></thead><tbody><tr><td>Algeria</td><td>843</td><td>103.71%</td><td>86.10%</td></tr><tr><td>Egypt</td><td>825</td><td>49.55%</td><td>43.97%</td></tr><tr><td>Jordan</td><td>848</td><td>43.69%</td><td>37.06%</td></tr><tr><td>Mauritania</td><td>948</td><td>95.69%</td><td>85.61%</td></tr><tr><td>Morocco</td><td>1,045</td><td>94.76%</td><td>87.26%</td></tr><tr><td>Palestine</td><td>667</td><td>54.16%</td><td>48.11%</td></tr><tr><td>UAE</td><td>813</td><td>62.37%</td><td>52.03%</td></tr><tr><td>Yemen</td><td>737</td><td>64.97%</td><td>58.70%</td></tr></tbody></table>
-<p>Differences between groups can reflect speech content and recording conditions as well as dialect. WER can exceed 100% when insertions push the error count above the reference word count.</p>
-<p>These results come with limits. The evaluation uses six published benchmark test sets, and SADA, the set used for the matched comparison, is weighted toward Najdi, Khaliji, and Hijazi speech. Casablanca had the highest WER of the six test sets with the Arabic instruction, at 63.32%. The instructions tested are a small sample of the instructions developers could write.</p>
-<h2>How the scores are computed</h2>
-<p>We score all conditions with the leaderboard’s <a href="https://github.com/Natural-Language-Processing-Elm/open_universal_arabic_asr_leaderboard/blob/070341f8f49fddd723a3f4c40340a543b86eeb26/eval.py">unmodified <code>eval.py</code> at commit <code>070341f8</code></a>. Before comparison, the scorer applies the same normalization to references and predictions: removing specified punctuation and Arabic diacritics, normalizing selected hamza and alef forms, converting Eastern Arabic digits to Western digits, and joining a standalone و to the following word. For example, إلى and الى become equivalent. Latin letters remain in the comparison, including code-switched text. Within each test set, WER divides the total word errors across all clips by the total number of reference words.</p>
-<h2>Measurement and reproducibility notes</h2>
-<p>The matched comparison ran on one NVIDIA DGX Station GB300 with <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B/tree/9d8cd6b79bfdd427b6558a5fdbf76fcaf8c75341">BF16 checkpoint revision <code>9d8cd6b7</code></a>, vLLM 0.32.0, the <a href="https://github.com/NVIDIA-NeMo/Speech/commit/2ed70aba1104df1940af0d6a0b811d3e255f3053">NeMo Speech plugin at commit <code>2ed70ab</code></a>, 16 kHz audio, temperature 0, and reasoning disabled. Both instructions appeared in the user message before the audio. Requests alternated in blocks; all 6,189 clips completed under both instructions without failed or missing requests.</p>
-<p>Scores use the unmodified leaderboard scorer at commit <a href="https://github.com/Natural-Language-Processing-Elm/open_universal_arabic_asr_leaderboard/blob/070341f8f49fddd723a3f4c40340a543b86eeb26/eval.py"><code>070341f8</code></a>, which normalizes reference and prediction text before computing corpus-level WER and CER. For every condition, decoded outputs passed through the model card’s generation-loop guardrail before scoring. The guardrail collapses long exact repeated sequences.</p>
-<p>Resampling source recordings while keeping both prompts’ predictions paired gave a 95% bootstrap interval of <strong>9.94–12.65 percentage points</strong> for the WER improvement. This estimates uncertainty from the recording sample; it does not measure variation from rerunning inference.</p>
-<h2>What the experiments establish</h2>
-<p>Across the prompt experiments, translating the original instruction into Arabic captured most of the prompt gain (10.47 of the 11.28 WER points on SADA); simply naming Arabic in English did not. For the eight inspected clips, the audio encoder supplied identical representations under both instructions, while the language model's hidden states differed. In a separate test, we saw the prompt’s effect as early as the first script-bearing token. The difference appears inside the language model, but these tests do not fully explain why.</p>
-<p>The gain from Arabic instructions was unexpected because training used English instruction prompts, apart from context-biasing keywords.</p>
-<p>The broader six-set comparison showed the same direction of improvement on each set, although its runs and hardware differed. For instruction-following speech models, the instruction belongs in the evaluation protocol alongside the decoder and scorer. For the Arabic speech evaluated here, testing target-language instructions alongside English revealed substantial accuracy gains without changing the model weights. The size of that benefit should be measured for the prompts and speech used in each deployment.</p>
-<p>In practice, when using Nemotron 3.5 Transcribe for Arabic audio, start with the Arabic instruction above and keep it in the user message, before the audio. Do not rely on naming Arabic inside an English instruction or on blocking non-Arabic tokens at decoding time; neither recovered the gain in these tests. Then score your English and Arabic instructions on a representative sample of your own audio with a fixed scorer, such as the leaderboard's <code>eval.py</code>, before choosing one.</p>
-<h2>Get started</h2>
-<p>Nemotron 3.5 Transcribe is available as an open-weight model on Hugging Face. To test an Arabic instruction on your own audio, and to go further on a specific dialect, start with these resources:</p>
-<ul><li>Download the weights from the <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B">NVIDIA Nemotron 3.5 Transcribe model card</a>, which also documents the generation-loop guardrail used in these experiments.</li><li>Read the <a href="https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Transcribe-Technical-Report.pdf">Nemotron 3.5 Transcribe technical report</a> for architecture and evaluation details.</li><li>See the model's other instruction modes, including translation and speaker-attributed transcription, in the <a href="https://huggingface.co/blog/nvidia/nemotron-transcribe-granary">NVIDIA Nemotron 3.5 Transcribe and Granary v2 launch blog</a>.</li><li>Score your own runs with the leaderboard's <a href="https://github.com/Natural-Language-Processing-Elm/open_universal_arabic_asr_leaderboard/blob/main/eval.py"><code>eval.py</code></a> and compare models on the <a href="https://huggingface.co/spaces/elmresearchcenter/open_universal_arabic_asr_leaderboard">Open Universal Arabic ASR Leaderboard</a>.</li><li>Adapt a model to Saudi dialects with <a href="https://developer.nvidia.com/blog/fine-tuning-nvidia-nemotron-for-saudi-arabic-dialects-with-a-path-to-other-languages/">Fine-Tuning NVIDIA Nemotron for Saudi Arabic Dialects</a>, a NeMo workflow for Nemotron 3.5 ASR that uses SADA.</li><li>Apply the same approach to other dialects and domains with <a href="https://huggingface.co/blog/nvidia/fine-tuning-nemotron-35-asr">How to Fine-Tune Nemotron 3.5 ASR for Your Language, Domain, or Accent</a>.</li></ul>
-<h2>Models mentioned in this article 1</h2>
+<p>Published December 21, 2026</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/13zFdu-sLghkHGdT8c4rB.gif"><img src="https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/13zFdu-sLghkHGdT8c4rB.gif" alt="NVIDIA Jetson controls a virtual Microduck in an Isaac Sim café."></a></p>
+<h2>TL;DR</h2>
+<p><a href="https://docs.isaacsim.omniverse.nvidia.com/6.2.0/index.html">NVIDIA Isaac Sim</a> now supports Microduck’s native APIs, letting you build and test robot applications in simulation. Add scene understanding, navigation, and scene Q&amp;A with a Hermes agent using NVIDIA Cosmos and Nemotron 3.5 Bolt on Jetson Orin Nano, using the same application interface as the physical robot.</p>
+<h2>Introduction</h2>
+<p>You can now develop applications for <a href="https://pollen-robotics.com/microduck/">Microduck</a> in <a href="https://docs.isaacsim.omniverse.nvidia.com/6.2.0/index.html">NVIDIA Isaac Sim</a> using the robot’s native APIs. Developers can use the same interface to send motion commands and receive camera images, sensor readings, and robot state from either a simulated or physical Microduck. This tutorial uses that integration to build an agent application that interprets text requests and camera observations to control the robot.</p>
+<p><a href="https://docs.nvidia.com/jetson/orin-nano-devkit/user-guide/index.html">NVIDIA Jetson Orin Nano</a> runs the agent application and Pollen’s robot controller, while a GPU workstation runs Isaac Sim with <a href="https://developer.nvidia.com/newton-physics">Newton Physics Engine</a> to simulate Microduck and its environment. This hardware-in-the-loop (HIL) setup lets developers evaluate the application on its target Jetson hardware and repeat tasks under controlled conditions.</p>
+<p>Figure 1 summarizes the hardware-in-the-loop workflow.</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/m-YQxaN4ZBV4g1Neo0yEK.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/m-YQxaN4ZBV4g1Neo0yEK.png" alt="Jetson runs the agent and controller; Isaac Sim provides the virtual robot."></a></p>
+<p><em>Figure 1. Skills trained with Isaac Lab and Newton become agent tools; Jetson controls Microduck in Isaac Sim and receives camera and state feedback.</em></p>
+<h2>1. Set up Isaac Sim and Jetson Orin Nano</h2>
+<p>Prepare a Linux GPU workstation to run <a href="https://docs.isaacsim.omniverse.nvidia.com/6.2.0/index.html">NVIDIA Isaac Sim 6.2</a> and a <a href="https://www.jetson-ai-lab.com/">Jetson Orin Nano</a> to run the agent application and Pollen’s robot control software. Clone the <a href="https://github.com/NVIDIA-AI-IOT/Microduck-with-Jetson">Microduck repository</a> and use the same release on both computers.</p>
+<h3>On the Linux GPU workstation</h3>
+<p>Use a Linux GPU workstation with Docker and NVIDIA GPU support. Review the <a href="https://www.nvidia.com/en-us/agreements/enterprise-software/isaac-sim-additional-software-and-materials-license/">Isaac Sim license</a>, then pull the simulator image.</p>
+<pre><code>docker pull nvcr.io/nvidia/isaac-sim:6.2.0</code></pre>
+<p>Then clone the repository and run the workstation setup:</p>
+<pre><code>git clone https://github.com/NVIDIA-AI-IOT/Microduck-with-Jetson
+cd Microduck-with-Jetson
+
+bash scripts/setup_workstation.sh</code></pre>
+<p>The script prepares the Python environment, pulls Isaac Sim 6.2.0, checks GPU access, downloads and verifies the robot model and policies, and prepares the bundled office café scene.</p>
+<h3>On Jetson Orin Nano</h3>
+<p>Start with an <a href="https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/nano-super-developer-kit/">NVIDIA Jetson Orin Nano Super Developer Kit</a> and install the latest supported <a href="https://developer.nvidia.com/embedded/jetpack/downloads">NVIDIA JetPack SDK</a>. Follow the <a href="https://docs.nvidia.com/jetson/orin-nano-devkit/user-guide/quick_start.html">official getting-started guide</a> for storage preparation, firmware updates, and first-time setup.</p>
+<p>Connect Jetson to your network and confirm that the workstation can reach it over SSH. Then clone the same repository revision used on the workstation into your preferred directory and run the Jetson setup script:</p>
+<pre><code>git clone https://github.com/NVIDIA-AI-IOT/Microduck-with-Jetson.git
+cd Microduck-with-Jetson
+bash scripts/setup_jetson.sh</code></pre>
+<p>The setup script prepares the application, Hermes agent, Pollen services, WebRTC camera support, and local model runtimes. The application uses <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB?show_file_info=Nemotron-3.5-Bolt-E2B-Q4_K_M.gguf">NVIDIA Nemotron 3.5 Bolt E2B 2GB</a> for language understanding, tool selection, and Microduck responses. <a href="https://huggingface.co/nvidia/Cosmos3-Edge">NVIDIA Cosmos 3 Edge</a> serves as the vision-language model (VLM), analyzing video from Microduck’s camera to identify objects and providing visual context to Bolt E2B 2GB. Both models run locally on Jetson.</p>
+<p>Once setup is complete, confirm that the workstation browser can reach Jetson’s WebRTC media connection. You are ready to launch Microduck in Isaac Sim and connect the Jetson application.</p>
+<h2>2. Simulating Microduck in Isaac Sim</h2>
+<p>In our hardware-in-the-loop setup, <a href="https://docs.isaacsim.omniverse.nvidia.com/latest/index.html">Isaac Sim</a> takes the place of the physical Microduck. We built a scene with a simulated duck, furniture, and other objects for the robot to interact with. We use Newton to simulate the duck’s body, modeling the movement of its joints and the contact between its feet and the floor. A virtual camera is mounted on its head so the view changes as the duck turns or looks down. A simulated time-of-flight sensor measures the scene geometry in an 8×8 grid, giving the policy a way to estimate how close the duck is to an object.</p>
+<p>When we ask Microduck to walk forward for one second, Pollen’s controller called robotd activates on the Jetson Orin Nano. It runs a walking policy and sends joint targets to Isaac Sim. From robotd's perspective, this is identical to controlling a real robot or a simulated one. Isaac Sim steps the simulation and sends back updated joint positions and IMU readings. The controller then uses the feedback to compute the next set of targets. This loop is what lets the policy balance and move the virtual duck in response to the scene. Figure 2 shows how the app connects to Pollen’s controller over WebRTC, while Pollen’s services exchange commands and sensor data with Isaac Sim over TCP.</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/KYM_x50SH7gouuSyKnLz2.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/KYM_x50SH7gouuSyKnLz2.png" alt="A WebRTC app connects through mediad, robotd, and tofd to virtual or physical hardware."></a></p>
+<p><em>Figure 2. One application API connects to Isaac Sim, MuJoCo, or real Microduck.</em></p>
+<p>We can watch the same run from two views, as shown in Figure 3, where the Isaac Sim viewport is on the left and the Microduck’s head camera is on the right. The dashboard shows the duck’s own camera and distance readings, which are the same inputs the Jetson app uses to find the blue ball and judge when to stop. The dashboard is identical between the real robot and the simulated one. By using simulation, we have the ability to reset the scene and repeat various scenarios over and over again. This allows us to gauge performance while changing the environment and conditions.</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/xCem8Xpkfvr0J-APbjVZx.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/xCem8Xpkfvr0J-APbjVZx.png" alt="Microduck walks toward a blue ball on the café floor. The ball is centered in the robot’s camera view."></a></p>
+<p><em>Figure 3. Microduck approaches the blue ball, seen from the Isaac Sim viewport (left) and its head camera (right).</em></p>
+<p>In simulation, the app connects to Pollen’s services on Jetson, with Isaac Sim supplying the robot body/actuators and its sensors. For the planned physical deployment, the same app will connect to Microduck’s network address and onboard services through the shared WebRTC interface, motion commands, and sensor messages.</p>
+<h2>3. Driving Microduck in Isaac Sim with Pollen’s browser console</h2>
+<p>Figure 2 shows one application interface for both the physical and simulated Microduck. A simple way to try that interface is to take the controls yourself. Pollen’s stock console lets you drive the duck from a browser while Isaac Sim shows it moving through the café. Both run on the RTX workstation.</p>
+<p>Once you’ve completed workstation setup in Section 1, you can launch Pollen’s console directly. Open a terminal on the workstation desktop and run this command from the repository root:</p>
+<pre><code>.venv/bin/python sim/launch.py --gui</code></pre>
+<p>The first time you run this command, it builds Pollen’s robot controller and browser console in Docker on the workstation. Later sessions reuse that image.</p>
+<p>For a browser-only session, remove the --gui flag. Isaac Sim will run in the background, and you can still drive the duck from Pollen’s console.</p>
+<p>With --gui, Isaac Sim opens with the duck on the café floor. When the terminal prints the console address, open it in a browser and click Connect. Place the two windows side by side and try the Turn pad. As you drag it to the right, you can watch the duck take the small steps that turn its body. In the console, the blue ball slides out of the head-camera view and the red cone comes into sight.</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/nRZi_szUSsp-diHJsYo-D.mp4">Watch video</a></p>
+<p><em>Video 1. Microduck turns in the office café. The left panel is an RTX path-traced replay of the recorded motion. The right panel is Pollen’s console captured during that same turn.</em></p>
+<p>In the next section, we give the controls to the agent on Jetson. The duck still moves through the same café, but this time the instruction comes from a person asking it to walk to the blue ball.</p>
+<h2>4. Connect Jetson Orin Nano to Microduck in Isaac Sim</h2>
+<p>You’ve driven Microduck with Pollen’s console. Now give it a command through chat. Press Ctrl+C to end the console session, then run this from the repository root on the workstation:</p>
+<pre><code>python3 scripts/jetson_hil.py jetson@orin-nano</code></pre>
+<p>Replace jetson@orin-nano with the SSH address from Section 1: your Jetson username followed by @ and its hostname or IP address.</p>
+<p>The launcher starts Isaac Sim on the workstation and uses SSH to start Pollen’s robot controller, the AI models, and the dashboard on Jetson. Keep the terminal open.</p>
+<p>Open the dashboard on the workstation. When the sim duck shows a live camera feed, ask “Sit down.” Watch the duck sit, then expand Tool activity to see the result.</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/ZEjDZ76FP8e2d7WQ6WqWL.gif"><img src="https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/ZEjDZ76FP8e2d7WQ6WqWL.gif" alt="The camera moves past a standing MicroDuck toward a small chess pawn on a thin floor pad beside a red tray. A blue ball, green cube, and red cone sit nearby. Nemotron chat stays open on the right."></a></p>
+<p><em>Figure 4. MicroDuck in the default Isaac Sim office café, with the chess pawn on its pad, the red tray, and three colored targets.</em></p>
+<h2>5. Test Microduck text commands and visual scene understanding</h2>
+<p>We used the dashboard to guide Microduck around the Isaac Sim office. For each request, Nemotron Bolt ran on Jetson and chose the tool that would carry it out.</p>
+<p>We started with “Sit down.” Once Microduck was seated, the next prompt “Stand up.” was sent, the duck rose to its feet, and we could follow both posture changes in the dashboard.</p>
+<p>With the duck standing, we asked, “Look around and tell me what you see.” Microduck turned its head from right to left while Cosmos described each view. In the montage, Nemotron Bolt sums up the scan in one line. “I see a red cone, a blue ball, and a green cube!”</p>
+<p>That gave us a target for the next request: &quot;Walk to the blue ball.&quot; Nemotron works out what we mean, and Cosmos spots the ball through Microduck's head camera. From there, an onboard follower keeps the ball in view and steers Microduck toward it, easing to a stop once it's close.</p>
+<p>We finished with “Roll over.” Nemotron Bolt selected the rollover policy, and Microduck rolled onto its back and came upright again.</p>
+<p>To try the sequence again from the starting pose, open the dashboard’s ⋯ menu and choose Reset scene and chat…. You can interrupt a movement with Stop or end the demo by pressing Ctrl+C in the workstation terminal.</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/jc2xSgZ7BM1gM10x5KwsP.mp4">Watch video</a></p>
+<p><em>Video 2. Watch Microduck sit, stand, scan the room, walk to the blue ball, and roll over in Isaac Sim. The dashboard shows each prompt alongside the motion, and the view switches to Microduck’s camera during the scan.</em></p>
+<h2>Next Step: Connect the agent to a physical Microduck</h2>
+<p>This article demonstrates sitting, standing, scene understanding, walking to the blue ball, and rolling over in Isaac Sim. Jetson Orin Nano runs the agent application and Pollen’s robot controller, while the workstation simulates Microduck and its environment.</p>
+<p>The follow-up article will focus on deploying the agent application on Jetson with a physical Microduck, using the shared API to connect to the robot’s onboard control services, camera, and sensors.</p>
+<h2>Resources</h2>
+<p>Learn to train Microduck with the <a href="https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/train-a-microduck/index.html"><strong>Isaac Lab course</strong></a>, explore software-in-the-loop simulation with the <a href="https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-sim/latest/index.html"><strong>Isaac Sim learning path</strong></a>, or watch the <a href="https://www.youtube.com/watch?v=ARoK73JT8-M"><strong>Microduck livestream</strong></a> for a walkthrough of policy training, sim-to-real deployment, and AI agent control on Jetson Orin Nano.</p>
+<ul><li><a href="https://pollen-robotics.com/microduck/">Microduck getting started</a></li><li><a href="https://github.com/isaac-sim/IsaacLab/tree/exp/microduck/source/isaaclab_tasks/isaaclab_tasks/contrib/microduck">Microduck training environments and configuration</a></li><li><a href="https://huggingface.co/blog/nvidia/microduck-isaac-lab-sim-to-real">Train in Simulation, Deploy on a Real Robot: Microduck with Isaac Lab 3.0</a></li><li><a href="https://huggingface.co/blog/nvidia/microduck-obstacle-avoidance">Microduck Obstacle Avoidance: A Sim2Real Workflow with Isaac Lab and Newton</a></li><li><a href="https://developer.nvidia.com/blog/using-ai-agents-to-teach-robots-like-microduck-to-walk-in-simulation/">Using AI Agents to Teach Robots Like Microduck to Walk in Simulation</a></li><li><a href="https://huggingface.co/spaces/nvidia/simready-central">SimReady Central</a></li><li><a href="https://docs.isaacsim.omniverse.nvidia.com/latest/installation/requirements.html">Isaac Sim requirements</a></li><li><a href="https://isaac-sim.github.io/IsaacLab/main/index.html">Isaac Lab documentation</a></li><li><a href="https://github.com/newton-physics/newton">Newton physics engine</a></li><li><a href="https://github.com/isaac-sim/IsaacLab/blob/develop/docs/source/concepts/actuators.rst#bam-servo-model">Newton-based BAM actuator documentation</a></li></ul>
+<h2>Acknowledgments</h2>
+<p>Built with Pollen Robotics’ Microduck, Isaac Sim, Isaac Lab, and the Jetson application.</p>
+<h2>Models mentioned in this article 2</h2>
 <h2>Spaces mentioned in this article 1</h2>
 <p>More from this author</p>
+<p><img src="https://cdn-uploads.huggingface.co/production/uploads/69d3b8f1ff3dcb003329920a/b7s-be0ljn8ThuMAeMc-f.jpeg" alt=""></p>
+<h2>Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt=""></li></ul>
+<p>31</p>
+<p>December 18, 2026</p>
+<p><img src="https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/noq1nh9ezP-i4qwnpkt2u.png" alt=""></p>
 <h2>Fine-Tuning NVIDIA Nemotron 3.5 Decision for Model Handoff in Agents</h2>
 <ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt=""></li></ul>
-<p>16</p>
+<p>17</p>
 <p>December 17, 2026</p>
-<h2>NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt=""></li></ul>
-<p>50</p>
-<p>December 15, 2026</p>
 <h3>Community</h3>]]></content:encoded>
     </item>
     <item>
@@ -235,6 +300,107 @@
 <h2>Datasets mentioned in this article 1</h2>
 <h2>Papers mentioned in this article 10</h2>
 <h2>Collections mentioned in this article 1</h2>]]></content:encoded>
+    </item>
+    <item>
+      <title>Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prom…</title>
+      <link>https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts?li=1</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Full title: Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters</description>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/bfb1dfb3f52a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/bfb1dfb3f52a&amp;lang=en">English</a></p>
+<h1>Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters</h1>
+<p>Enterprise + Article</p>
+<p>Published December 18, 2026</p>
+<p>If the prompt already says “Use Arabic script only,” does it matter whether it’s written in English or Arabic?</p>
+<p>For Arabic transcription, it’s worth testing both. On the 6,189-clip SADA test set, NVIDIA Nemotron 3.5 Transcribe’s word error rate (WER) was <strong>19.9% lower</strong> with the Arabic instruction. Follow-up experiments showed that both instruction language and wording contributed to the improvement.</p>
+<p>On one Arabic recording, the English prompt produced text in Tamil script. The Arabic prompt produced a transcript that matched the reference after normalization.</p>
+<p>A separate comparison across all six Open Universal Arabic ASR Leaderboard test sets also showed lower error rates with the Arabic instruction, although the English and Arabic runs used different hardware.</p>
+<h2>Why does instruction language matter for Arabic ASR?</h2>
+<p><a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B">Nemotron 3.5 Transcribe</a> is an instruction-following speech model. As described in the <a href="https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Transcribe-Technical-Report.pdf">technical report</a>, the model combines a speech encoder that turns audio into embeddings and a language model that generates the transcript from those embeddings and the user's text instruction. The instruction can ask for verbatim text, a cleaned written form, translation, speaker labels, or other output styles. It is therefore part of the transcription configuration.</p>
+<p>Arabic makes that relationship easy to observe. Speech varies across Modern Standard Arabic (MSA) and regional dialects, while a reference transcript also reflects choices about spelling, disfluencies, numbers, and code-switching. A wrong writing system is visible immediately, but subtler differences require a fixed scorer. The <a href="https://huggingface.co/spaces/elmresearchcenter/open_universal_arabic_asr_leaderboard">Open Universal Arabic ASR Leaderboard</a> provides six test sets drawn from SADA, Common Voice 18.0, MASC clean and noisy, MGB-2, and Casablanca. The manifests used in this evaluation contain 46,757 clips, roughly 60 hours of audio.</p>
+<h2>How much does an Arabic instruction help on the same audio?</h2>
+<p>The matched comparison evaluated all 6,189 clips in the SADA test set under two instructions. The audio, model weights, decoding settings, and scorer stayed fixed; only the instruction changed. Full inference and scoring details appear in Measurement and reproducibility notes.</p>
+<p><strong>English instruction</strong></p>
+<blockquote>Audio transcription. Language: as spoken. Wording: verbatim, including fillers and repetitions. Formatting: punctuation and capitalization. Output: transcript only. Use Arabic script only.</blockquote>
+<p><strong>Arabic instruction</strong></p>
+<blockquote>فرّغ هذا التسجيل الصوتي كما نُطق حرفياً، باللهجة العربية المنطوقة (فصحى أو عامية)، بالحروف العربية. لا تترجم ولا تصحح الكلام. أخرج النص فقط.</blockquote>
+<p>The Arabic instruction asks for a verbatim transcript in the spoken Arabic variety, using Arabic letters, without translation or correction. The paired results were:</p>
+<table><thead><tr><th>Prompt</th><th>WER</th><th>CER</th><th>Predominantly non-Arabic outputs</th></tr></thead><tbody><tr><td>English</td><td>56.55%</td><td>38.00%</td><td>2,317 of 6,189</td></tr><tr><td>Arabic</td><td>45.27%</td><td>24.85%</td><td>422 of 6,189</td></tr></tbody></table>
+<p>The WER improvement was 11.28 percentage points.</p>
+<p>In the initial comparison, predominantly non-Arabic outputs fell from 2,317 to 422 clips. For this count, a nonempty output with letters is predominantly non-Arabic when fewer than half its letters use Arabic script. Pairing each clip’s two predictions shows where the WER gain came from (Figure 1).</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/69d3b8f1ff3dcb003329920a/bi3vrKCfIqpDyhHeJgnVR.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/69d3b8f1ff3dcb003329920a/bi3vrKCfIqpDyhHeJgnVR.png" alt="Of the 11.28-point WER decrease, 9.24 points came from clips that switched to Arabic script, 1.82 from clips with Arabic script under both prompts, and 0.22 from other transitions."></a></p>
+<p><em>Figure 1. Contributions to the 11.28-point WER decrease. On 1,900 clips, the English prompt produced predominantly non-Arabic text and the Arabic prompt produced Arabic script; those clips contributed 9.24 points. The 3,835 clips with Arabic-script output under both prompts contributed 1.82 points. The remaining 454 clips contributed about 0.22 points net. Clips that switched to Arabic script account for most of the gain; accuracy also improved overall across clips with Arabic-script output under both prompts.</em></p>
+<p>The opening clip is one of those transitions. The saved predictions are:</p>
+<p><strong>Reference:</strong> هذا معناه انك انسان ضعيف وخواف</p>
+<p><strong>English-prompt output:</strong> அதன் எனக் தான் தவிர் குவாஸ்.</p>
+<p><strong>Arabic-prompt output:</strong> هذا معناه إنك إنسان ضعيف وخواف.</p>
+<p>The English instruction explicitly requested Arabic script, yet its outputs on some clips used Tamil, Devanagari, Latin, Cyrillic, or other writing systems. The two instructions also differ in wording, so this comparison alone cannot separate the effect of instruction language from the effect of content.</p>
+<h2>Is it the instruction language or the wording?</h2>
+<p>To distinguish those factors, the next test translated the English instruction into Arabic and the Arabic instruction into English. This created a two-by-two comparison on the same SADA clips: each row keeps the requested content approximately fixed, while the columns change the instruction language. The translations preserve the intended instructions as closely as possible, although no translation preserves every nuance.</p>
+<table><thead><tr><th>Instruction content</th><th>English WER / CER</th><th>Arabic WER / CER</th></tr></thead><tbody><tr><td>Original English prompt content</td><td>56.55% / 38.00%</td><td>46.08% / 25.33%</td></tr><tr><td>Original Arabic prompt content</td><td>51.17% / 33.10%</td><td>45.27% / 24.85%</td></tr></tbody></table>
+<p>With the original English instruction content, switching the prompt language to Arabic lowered WER by 10.47 points. With the other instruction content, switching from English to Arabic lowered WER by 5.90 points. The 4.57-point difference between these effects (95% source-recording resampling interval: 3.38 to 5.62 points) is an interaction: the effect of prompt language depended on the wording.</p>
+<p>Wording also mattered within a language. In English, the second instruction's content lowered WER by 5.38 points. In Arabic, the content difference was 0.81 points. No single number describes a universal benefit from Arabic instructions; the result applies to these prompts and this test set.</p>
+<h2>Where do prompt effects appear in the model?</h2>
+<p>The model architecture helps locate the effect. The audio passes through a Parallel Expert Encoder: an ASR branch processes the acoustic features while a frozen diarization branch supplies speaker activity. A projection maps the combined frames into the language model's embedding space. Those projected frames replace an audio placeholder in the user turn. The Nemotron 3.5 Lightning language model then reads the text instruction and audio embeddings in one sequence and predicts the transcript token by token.</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/69d3b8f1ff3dcb003329920a/rWUFflQeIjUkVJOa7gCOM.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/69d3b8f1ff3dcb003329920a/rWUFflQeIjUkVJOa7gCOM.png" alt="The encoder produced identical audio embeddings for eight clips under both prompts. In a separate test, the first script-bearing token was Arabic on 62% of clips with the English prompt and 93% with the Arabic prompt."></a></p>
+<p><em>Figure 2. Simplified experimental view of the model architecture described in the technical report. In eight inspected clips, the encoder output and audio embeddings entering the language model were identical under both prompts. The bars show the script class of the first chosen token carrying script information in a separate 6,189-clip probe; preceding script-neutral tokens were skipped, and tokenizer bytes were used to classify partial UTF-8 prefixes.</em></p>
+<p>For those eight clips, the encoder output was bitwise identical under the English and Arabic prompts, as were the embeddings inserted at the audio positions of the language model input. The prompts also changed the surrounding text and may have shifted the audio embeddings' token positions. Once the language model processed each sequence, its hidden states at the audio positions differed. This locates the observed divergence after audio encoding for those clips; it does not isolate a particular instruction feature or internal circuit.</p>
+<p>A separate probe examined the first chosen token carrying script information, skipping earlier script-neutral tokens and using tokenizer bytes to classify partial UTF-8 prefixes. With the English prompt, that token was classified as Arabic on 3,825 SADA clips and Tamil on 590. With the Arabic prompt, Arabic was first on 5,767 clips and Tamil on 178. These counts closely track the scripts of the completed transcripts. On clips where the English prompt yielded a predominantly non-Arabic transcript, Arabic candidates often did not appear among the returned top 20 tokens; Arabic candidates within those lists accounted for a mean 3% of probability mass. The probe shows that the script difference was often visible at the first script-bearing generation step. The returned top 20 do not measure probability assigned to Arabic tokens outside that list.</p>
+<p>Together, these observations suggest that the instruction influences how the language model renders the encoded audio, with differences visible from the first script-bearing token. They do not establish how the model internally represents the spoken language.</p>
+<h2>Does naming Arabic in an English prompt help?</h2>
+<p>Would explicitly naming Arabic in English produce a similar gain? Two English alternatives were tested on all 6,189 SADA clips while model and inference settings stayed unchanged. One was simply “Transcribe this Arabic audio.” The other kept the original prompt but replaced “Language: as spoken” with “Language: Arabic.”</p>
+<table><thead><tr><th>Prompt</th><th>WER</th><th>CER</th><th>Tamil-script outputs</th></tr></thead><tbody><tr><td>Original English</td><td>56.55%</td><td>38.00%</td><td>585</td></tr><tr><td>“Transcribe this Arabic audio.”</td><td>54.24%</td><td>35.22%</td><td>336</td></tr><tr><td>Original English with “Language: Arabic”</td><td>57.51%</td><td>37.89%</td><td>507</td></tr><tr><td>Arabic instruction</td><td>45.27%</td><td>24.85%</td><td>172</td></tr></tbody></table>
+<p>The short English request lowered WER by 2.31 points relative to the original English instruction; the Arabic instruction lowered it by a further 8.97 points. Changing only the language field to “Arabic” did not improve WER.</p>
+<h2>What else affects script choice?</h2>
+<p>Additional probes tested how language identification, decoding constraints, and message placement affected script choice.</p>
+<h3>Language identification showed a similar Tamil association</h3>
+<p>Under an English request to name the spoken language, the model answered “Tamil” for 714 SADA clips. That included 428 of the 585 clips that the original English transcription prompt rendered in Tamil script. The identification prompt was also in English, so the result could share the same prompt sensitivity. It shows the Tamil association recurring across tasks; it does not independently prove that the audio was recognized as Tamil.</p>
+<h3>Testing an Arabic-only decoding constraint</h3>
+<p>A decoding constraint blocked tokens containing non-Arabic letters while still allowing digits, punctuation, and whitespace. Applied to the original English prompt, this increased WER from 56.55% to 75.85%. On 1,267 clips, the output had no letters at all; many responses used allowed symbols or ran to the length limit. In this experiment, restricting the available script did not improve transcription accuracy.</p>
+<h3>Message placement and dialect hints changed less</h3>
+<p>Moving the Arabic instruction from the user message to the system message reduced Tamil-script outputs from 172 to 32, while WER rose from 45.27% to 47.93%. Other wrong-script responses rose, as did generation-limit hits from 21 to 57. Specifying a Saudi dialect for every SADA clip increased WER by 0.23 points; using each clip's annotated dialect lowered it by 0.04 points. Using each Casablanca clip's country label as a dialect hint lowered that set's WER by 0.60 points. These controls did not reproduce the larger gain from the Arabic user instruction.</p>
+<h2>Does the gain hold across six Arabic test sets?</h2>
+<p>The matched experiment measured the effect of changing the instruction on one dataset under a shared inference setup. The Arabic instruction was then run across all six test sets. For comparison, earlier English-prompt predictions were rescored with the same pinned scorer. This six-set comparison uses different inference runs and hardware for English and Arabic, so it is broader evidence of a pattern rather than a second fully matched prompt experiment.</p>
+<table><thead><tr><th>Test set</th><th>Clips</th><th>Earlier English WER / CER</th><th>Arabic WER / CER</th></tr></thead><tbody><tr><td>SADA</td><td>6,189</td><td>56.41% / 37.85%</td><td>45.27% / 24.85%</td></tr><tr><td>Common Voice 18</td><td>10,471</td><td>12.39% / 4.58%</td><td>11.75% / 4.05%</td></tr><tr><td>MASC clean</td><td>8,612</td><td>23.55% / 8.93%</td><td>19.47% / 5.15%</td></tr><tr><td>MASC noisy</td><td>9,394</td><td>37.26% / 16.07%</td><td>32.14% / 11.17%</td></tr><tr><td>MGB-2</td><td>5,365</td><td>14.50% / 6.25%</td><td>13.38% / 5.43%</td></tr><tr><td>Casablanca</td><td>6,726</td><td>71.92% / 40.85%</td><td>63.32% / 29.27%</td></tr><tr><td><strong>Unweighted six-set mean</strong></td><td><strong>46,757</strong></td><td><strong>36.01% / 19.09%</strong></td><td><strong>30.89% / 13.32%</strong></td></tr></tbody></table>
+<p>Both metrics decreased on every set. The mean WER fell by 5.12 points and CER by 5.77 points. The mean is an unweighted average of the six corpus-level scores, not one score pooled over all clips. The 56.41% English SADA result here comes from the earlier run; the 56.55% result above comes from the matched rerun.</p>
+<p>The Open Universal Arabic ASR Leaderboard has listed Nemotron 3.5 Transcribe since November 25, 2026. As of December 9, 2026, its <a href="https://huggingface.co/spaces/elmresearchcenter/open_universal_arabic_asr_leaderboard/blob/main/app.py">public entry</a> reports 37.55% mean WER and 20.80% mean CER. The 30.89% WER and 13.32% CER reported in this post come from our separate Arabic-instruction evaluation. Nemotron 3.5 Transcribe is a general-purpose multilingual transcription model, and models built specifically for Arabic report lower averages on that leaderboard. If prompt testing leaves an accuracy gap on your target dialect or domain, consider fine-tuning. The resources at the end of this post include a Saudi-dialect fine-tuning walkthrough.</p>
+<h2>Benchmark coverage and regional performance</h2>
+<p>The six test sets cover different types of Arabic speech, from read sentences in Common Voice 18 and YouTube recordings in MASC to broadcast speech in MGB-2, Saudi television programs in SADA, and TV series in Casablanca.</p>
+<p>SADA provides speaker-dialect labels, while Casablanca covers eight country groups across North Africa, Egypt, the Levant, and the Arabian Peninsula.</p>
+<p>Aggregate scores can mask differences in transcription accuracy across regional speech varieties. For example, with the Arabic instruction, WER on Casablanca was 63.32% overall and 43.97% on the 825 clips labeled Egypt.</p>
+<h3>SADA: results by speaker-dialect label</h3>
+<table><thead><tr><th>Speaker-dialect label</th><th>Clips</th><th>English WER</th><th>Arabic WER</th></tr></thead><tbody><tr><td>Najdi</td><td>1,703</td><td>52.44%</td><td>40.56%</td></tr><tr><td>Khaliji</td><td>1,150</td><td>67.00%</td><td>53.11%</td></tr><tr><td>Hijazi</td><td>809</td><td>56.66%</td><td>42.04%</td></tr></tbody></table>
+<h3>Casablanca: results by country label</h3>
+<p>As in the six-set comparison, Casablanca uses the earlier English run and a separate Arabic run on different hardware.</p>
+<table><thead><tr><th>Country label</th><th>Clips</th><th>Earlier English WER</th><th>Arabic WER</th></tr></thead><tbody><tr><td>Algeria</td><td>843</td><td>103.71%</td><td>86.10%</td></tr><tr><td>Egypt</td><td>825</td><td>49.55%</td><td>43.97%</td></tr><tr><td>Jordan</td><td>848</td><td>43.69%</td><td>37.06%</td></tr><tr><td>Mauritania</td><td>948</td><td>95.69%</td><td>85.61%</td></tr><tr><td>Morocco</td><td>1,045</td><td>94.76%</td><td>87.26%</td></tr><tr><td>Palestine</td><td>667</td><td>54.16%</td><td>48.11%</td></tr><tr><td>UAE</td><td>813</td><td>62.37%</td><td>52.03%</td></tr><tr><td>Yemen</td><td>737</td><td>64.97%</td><td>58.70%</td></tr></tbody></table>
+<p>Differences between groups can reflect speech content and recording conditions as well as dialect. WER can exceed 100% when insertions push the error count above the reference word count.</p>
+<p>These results come with limits. The evaluation uses six published benchmark test sets, and SADA, the set used for the matched comparison, is weighted toward Najdi, Khaliji, and Hijazi speech. Casablanca had the highest WER of the six test sets with the Arabic instruction, at 63.32%. The instructions tested are a small sample of the instructions developers could write.</p>
+<h2>How the scores are computed</h2>
+<p>We score all conditions with the leaderboard’s <a href="https://github.com/Natural-Language-Processing-Elm/open_universal_arabic_asr_leaderboard/blob/070341f8f49fddd723a3f4c40340a543b86eeb26/eval.py">unmodified <code>eval.py</code> at commit <code>070341f8</code></a>. Before comparison, the scorer applies the same normalization to references and predictions: removing specified punctuation and Arabic diacritics, normalizing selected hamza and alef forms, converting Eastern Arabic digits to Western digits, and joining a standalone و to the following word. For example, إلى and الى become equivalent. Latin letters remain in the comparison, including code-switched text. Within each test set, WER divides the total word errors across all clips by the total number of reference words.</p>
+<h2>Measurement and reproducibility notes</h2>
+<p>The matched comparison ran on one NVIDIA DGX Station GB300 with <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B/tree/9d8cd6b79bfdd427b6558a5fdbf76fcaf8c75341">BF16 checkpoint revision <code>9d8cd6b7</code></a>, vLLM 0.32.0, the <a href="https://github.com/NVIDIA-NeMo/Speech/commit/2ed70aba1104df1940af0d6a0b811d3e255f3053">NeMo Speech plugin at commit <code>2ed70ab</code></a>, 16 kHz audio, temperature 0, and reasoning disabled. Both instructions appeared in the user message before the audio. Requests alternated in blocks; all 6,189 clips completed under both instructions without failed or missing requests.</p>
+<p>Scores use the unmodified leaderboard scorer at commit <a href="https://github.com/Natural-Language-Processing-Elm/open_universal_arabic_asr_leaderboard/blob/070341f8f49fddd723a3f4c40340a543b86eeb26/eval.py"><code>070341f8</code></a>, which normalizes reference and prediction text before computing corpus-level WER and CER. For every condition, decoded outputs passed through the model card’s generation-loop guardrail before scoring. The guardrail collapses long exact repeated sequences.</p>
+<p>Resampling source recordings while keeping both prompts’ predictions paired gave a 95% bootstrap interval of <strong>9.94–12.65 percentage points</strong> for the WER improvement. This estimates uncertainty from the recording sample; it does not measure variation from rerunning inference.</p>
+<h2>What the experiments establish</h2>
+<p>Across the prompt experiments, translating the original instruction into Arabic captured most of the prompt gain (10.47 of the 11.28 WER points on SADA); simply naming Arabic in English did not. For the eight inspected clips, the audio encoder supplied identical representations under both instructions, while the language model's hidden states differed. In a separate test, we saw the prompt’s effect as early as the first script-bearing token. The difference appears inside the language model, but these tests do not fully explain why.</p>
+<p>The gain from Arabic instructions was unexpected because training used English instruction prompts, apart from context-biasing keywords.</p>
+<p>The broader six-set comparison showed the same direction of improvement on each set, although its runs and hardware differed. For instruction-following speech models, the instruction belongs in the evaluation protocol alongside the decoder and scorer. For the Arabic speech evaluated here, testing target-language instructions alongside English revealed substantial accuracy gains without changing the model weights. The size of that benefit should be measured for the prompts and speech used in each deployment.</p>
+<p>In practice, when using Nemotron 3.5 Transcribe for Arabic audio, start with the Arabic instruction above and keep it in the user message, before the audio. Do not rely on naming Arabic inside an English instruction or on blocking non-Arabic tokens at decoding time; neither recovered the gain in these tests. Then score your English and Arabic instructions on a representative sample of your own audio with a fixed scorer, such as the leaderboard's <code>eval.py</code>, before choosing one.</p>
+<h2>Get started</h2>
+<p>Nemotron 3.5 Transcribe is available as an open-weight model on Hugging Face. To test an Arabic instruction on your own audio, and to go further on a specific dialect, start with these resources:</p>
+<ul><li>Download the weights from the <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B">NVIDIA Nemotron 3.5 Transcribe model card</a>, which also documents the generation-loop guardrail used in these experiments.</li><li>Read the <a href="https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Transcribe-Technical-Report.pdf">Nemotron 3.5 Transcribe technical report</a> for architecture and evaluation details.</li><li>See the model's other instruction modes, including translation and speaker-attributed transcription, in the <a href="https://huggingface.co/blog/nvidia/nemotron-transcribe-granary">NVIDIA Nemotron 3.5 Transcribe and Granary v2 launch blog</a>.</li><li>Score your own runs with the leaderboard's <a href="https://github.com/Natural-Language-Processing-Elm/open_universal_arabic_asr_leaderboard/blob/main/eval.py"><code>eval.py</code></a> and compare models on the <a href="https://huggingface.co/spaces/elmresearchcenter/open_universal_arabic_asr_leaderboard">Open Universal Arabic ASR Leaderboard</a>.</li><li>Adapt a model to Saudi dialects with <a href="https://developer.nvidia.com/blog/fine-tuning-nvidia-nemotron-for-saudi-arabic-dialects-with-a-path-to-other-languages/">Fine-Tuning NVIDIA Nemotron for Saudi Arabic Dialects</a>, a NeMo workflow for Nemotron 3.5 ASR that uses SADA.</li><li>Apply the same approach to other dialects and domains with <a href="https://huggingface.co/blog/nvidia/fine-tuning-nemotron-35-asr">How to Fine-Tune Nemotron 3.5 ASR for Your Language, Domain, or Accent</a>.</li></ul>
+<h2>Models mentioned in this article 1</h2>
+<h2>Spaces mentioned in this article 1</h2>
+<p>More from this author</p>
+<h2>Fine-Tuning NVIDIA Nemotron 3.5 Decision for Model Handoff in Agents</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt=""></li></ul>
+<p>16</p>
+<p>December 17, 2026</p>
+<h2>NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs</h2>
+<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt=""></li></ul>
+<p>50</p>
+<p>December 15, 2026</p>
+<h3>Community</h3>]]></content:encoded>
     </item>
     <item>
       <title>Adding segmentation and text-free pointing to vLLM for Molmo…</title>
@@ -4616,214 +4782,6 @@ TRACKIO_DIR=&quot;$PWD/swarm-results/trackio&quot; uvx trackio show</code></pre>
 <p>hocdz754</p>
 <p>about 17 hours ago</p>
 <p>This comment has been hidden</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Where scientists draw the line on AI agents</title>
-      <link>https://huggingface.co/blog/allenai/where-scientists-draw-the-line-on-ai-agents</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/allenai/where-scientists-draw-the-line-on-ai-agents?li=1</guid>
-      <pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/88bd06d7e0e9&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/88bd06d7e0e9&amp;lang=en">English</a></p>
-<h1>Where scientists draw the line on AI agents</h1>
-<p>Enterprise  Article</p>
-<p>Published November 25, 2026</p>
-<p>📄 <a href="https://allenai.org/papers/responsible-ai-survey">Tech Report</a> <a href="https://www.datocms-assets.com/64837/1795122303-responsible-featured-51.png"><img src="https://www.datocms-assets.com/64837/1795122303-responsible-featured-51.png" alt="Title artwork reading “What scientists need from responsible AI agents” on a teal and plum gradient."></a></p>
-<p>Delegating research tasks to AI does not remove scientists’ responsibility for how the work is accomplished. For example, a researcher using AI to review the literature needs to check whether the system overlooks conflicting evidence or makes claims the cited papers don’t support. Someone handing off data analysis to an agentic system needs to understand which methods it used, which files it accessed, and whether the results can be successfully reproduced. A researcher automating part of a lab protocol needs confidence that the system respects physical safety constraints, such as temperature limits or material toxicity, while a researcher working with human-participant data needs assurance that a system protects participants' privacy and limits who can access their information. Researchers also need clear institutional guidelines for verifying and disclosing AI-assisted work.</p>
-<p>These ethical and safety questions are central to our work on AI for science. Responsible science is about more than accuracy—scientific fields have ethical research norms because of past actions and choices by scientists and scientific communities, and those norms also cover how research is conducted and what impact it has. We want AI tools to expand what scientists can accomplish without compromising their ability to scrutinize evidence, verify methods, and – perhaps most importantly – stand behind their findings.</p>
-<p>To better understand what that requires, we interviewed 17 scientists working in the natural, applied, and social sciences about the responsible development of AI agents. These systems can use tools and carry out research tasks with varying degrees of autonomy. The interviews drew on a network of researchers established through earlier survey work—we wanted to understand how scientists would steer AI’s development to reflect the responsibilities of their fields. We asked where researchers would welcome agentic assistance, what could go wrong, and what safeguards they would need to trust agents with their own studies.</p>
-<p>Our interest in these questions grew out of work to evaluate the safety of models developed at Ai2. As we expand our focus on AI for science, we’ve found that much of the safety work on scientific applications emphasizes catastrophic risks in areas such as biology and nuclear physics. We also need ways to assess whether agents follow the standards of responsible conduct of research in the fields where they’re used.</p>
-<p>One of our main findings concerns trust. Across the interviews, we identified five dimensions of <em>scientific trust</em>: validation, privacy, objectivity, accountability, and transparency. Together, they reflect concerns that go beyond whether an AI system produces a correct answer. Researchers also need to understand how an answer was reached, protect sensitive information, recognize bias, and determine who is charged with verifying and standing behind AI-assisted findings. These are matters of responsible conduct of research.</p>
-<p>Another main finding suggests that scientists should help decide which research tasks agents take on, how those agents operate, and how their performance is evaluated. Even a technically correct result may be unsuitable for scientific use if researchers cannot inspect how it was produced, or if an agent accesses confidential data or files beyond what the researcher authorized.</p>
-<p>A third key finding pertains to the future of science. Interviewees were divided between excitement about AI-driven progress and existential concern about the role of human scientists. They proposed training in AI use and named developing and enforcing guidelines as a critical, timely challenge.</p>
-<h2>Helping researchers check the work</h2>
-<p>For many participants in our interviews, the appeal of AI agents began with time-consuming research tasks—processing large datasets, writing code, documenting experimental procedures, and handling repetitive administrative work. Automating these activities could free researchers to spend more time on fieldwork, mentoring, or developing new ideas. It could also make it possible to analyze volumes of data that would be difficult to examine manually.</p>
-<p>But delegating research tasks creates a corresponding need to verify the work an AI system performs.</p>
-<p>Several participants described checking AI-generated answers against original publications rather than accepting summaries at face value. They worried about confident responses containing subtle inaccuracies, as well as tools that reinforce assumptions by retrieving only studies that support a favored hypothesis.</p>
-<p>But checking the final answer from an AI system is only part of the challenge. Researchers may also need to know which sources an agent omitted, whether it followed the requested methodology, and what information it accessed along the way.</p>
-<p>Our interviews suggest how evaluations of AI agents for scientific research could better reflect these concerns. A literature-review benchmark, for example, could test whether an agent overlooks contradictory evidence or draws conclusions unsupported by its sources. A coding benchmark could assess not only whether the generated code works, but whether the agent accesses files outside its authorized scope. Evaluations of data-processing agents could compare their methods and results with established human workflows.</p>
-<p>These examples point toward a longer-term goal—a participatory benchmark in which scientists help define the research practices and safety requirements that agents should be tested against. We want to evaluate whether systems developed at Ai2 or elsewhere follow the standards of the fields where they’re used, as well as whether they complete assigned tasks.</p>
-<p>These evaluations remain proposals to develop and test with scientists, rather than established solutions. But they offer a direction for our work at Ai2: building open scientific tools means making their behavior and limitations easier to investigate and giving the research community a role in defining what trustworthy performance looks like.</p>
-<h2>Keep scientific judgment in the loop</h2>
-<p>Verification is only one consideration in using AI tools for science. Respondents also raised a more fundamental question—what happens to scientific expertise when AI takes over parts of the research process?</p>
-<p>An early-career biologist described deliberately limiting AI use while acquiring skills they hoped to teach future students. Another researcher questioned whether producing a correct result was sufficient if the researcher learned nothing in the process: even with perfect outputs, “did the person who obtained the perfect outputs get anything out of this?”</p>
-<p>Some participants were concerned that AI-assisted research could diminish learning, though the value of automation depends in part on the researcher and the task. An experienced scientist may reasonably delegate a familiar procedure to save time, while someone still learning that procedure may benefit from doing the work themselves.</p>
-<p>Participants also drew different boundaries around activities involving intellectual contribution. One biologist refused to use AI to generate research ideas, considering that a responsibility to retain personally. Others were more open to AI-assisted ideation or writing. An anthropologist, for example, argued that some sections of scientific papers, particularly routine descriptions of methods and results, are formulaic enough to benefit from automation.</p>
-<p>Even researchers who tried AI for writing sometimes reconsidered. One political scientist described using Claude to help revise a manuscript, then deciding to rewrite the entire paper because the boundaries of their own intellectual contribution had become unclear. “I don’t know what was AI and what was me,” the researcher said.</p>
-<p>Context mattered, too. Having AI critique a manuscript before submission was viewed favorably by some participants, while using it to review another researcher's unpublished work raised concerns. The distinction involves more than technical capability; peer review carries responsibilities around confidentiality, attribution, and the fair evaluation of others' research.</p>
-<p>These disagreements suggest that responsible automation cannot be defined by a universal list of acceptable and unacceptable tasks. Scientific fields have different norms, and individual researchers may have different goals even when performing similar work.</p>
-<p>The same tension applies to safeguards built into AI systems. One political scientist described how content restrictions that prevent AI tools from discussing certain topics could interfere with legitimate research on political violence or human rights violations. Meanwhile, participants working with sensitive human-subject data wanted stronger guarantees about privacy, access, and how information would be used.</p>
-<p>Both are valid concerns. An agent that acts without sufficient safeguards could expose confidential data or produce harmful results, while one that’s constrained too broadly could prevent scientists from pursuing legitimate lines of inquiry.</p>
-<p>This is why scientific communities need a meaningful role in shaping the boundaries of AI assistance. Developers need to understand not only which activities an agent can perform, but which decisions researchers want to retain and where safeguards are necessary—as well as where those safeguards might obstruct valuable work.</p>
-<h2>Build AI agents alongside scientists</h2>
-<p>Our findings point toward an approach to scientific AI development that starts with the people who will use the technology.</p>
-<p>Researchers should be able to examine an agent's contributions, determine which work to assign, and preserve opportunities to develop their own expertise. Achieving that will require technical features such as transparent records of agent actions and granular data controls, alongside evaluations informed by the standards and practices of different scientific communities.</p>
-<p>It will also require continued collaboration. Our study is exploratory; the findings come from interviews with 17 US-based scientists, not a representative survey of scientific opinion or an empirical evaluation of specific AI agents. Participants discussed both the generative AI tools they use today and what they anticipate from more autonomous systems. Their perspectives identify important concerns and design priorities, rather than establishing a consensus about how AI should be used in science.</p>
-<p>Still, they offer a path forward. At Ai2, we believe AI can accelerate scientific discovery while preserving the openness, reproducibility, and independent scrutiny that make research trustworthy. Through our broader efforts to develop and evaluate scientific agents, we aim to put those principles into practice. That means working with scientists to identify worthwhile uses for agents and translating their concerns into concrete evaluations, in addition to making it easier to understand both what these systems accomplish and how they accomplish it.</p>
-<p>The promise of scientific AI isn't simply that researchers can pass off more work. It's that they can pursue questions that might otherwise be out of reach while retaining the knowledge, judgment, and agency needed to make discoveries that are their own.</p>
-<p>More from this author</p>
-<h2>RoboTrack: Point tracking for real-world robotic manipulation</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
-<p>9</p>
-<p>November 23, 2026</p>
-<h2>XYBench: Helping with the problem behind the question</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
-<p>9</p>
-<p>November 13, 2026</p>
-<h3>Community</h3>
-<p><img src="https://huggingface.co/avatars/56e8eb6c2dbf09d30e32171457e31075.svg" alt=""></p>
-<p>hocdz754</p>
-<p>about 4 hours ago</p>
-<p>edited about 4 hours ago</p>
-<p>zqPV test completed</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Microduck Obstacle Avoidance: A Sim2Real Workflow with Isaac…</title>
-      <link>https://huggingface.co/blog/nvidia/microduck-obstacle-avoidance</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/nvidia/microduck-obstacle-avoidance?li=1</guid>
-      <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Full title: Microduck Obstacle Avoidance: A Sim2Real Workflow with Isaac Lab and Newton</description>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/6a28e842b3bf&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/6a28e842b3bf&amp;lang=en">English</a></p>
-<h1>Microduck Obstacle Avoidance: A Sim2Real Workflow with Isaac Lab and Newton</h1>
-<p>Enterprise + Article</p>
-<p>Published November 24, 2026</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/Tqh5FK78Q1qDuzhEDGpqQ.gif"><img src="https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/Tqh5FK78Q1qDuzhEDGpqQ.gif" alt="Microduck obstacle avoidance: simulation to reality"></a></p>
-<h2>TL;DR</h2>
-<p>Add local obstacle avoidance to <a href="https://pollen-robotics.com/microduck/">Microduck</a> while keeping its walking policy fixed. Build varied courses with reusable <a href="https://www.nvidia.com/en-us/glossary/simready/">SimReady</a> assets, model ToF sensing with Newton’s raycaster, and train a controller in <a href="https://developer.nvidia.com/isaac/lab">Isaac Lab</a> to adjust gamepad velocity commands around obstacles. This tutorial covers simulation training, evaluation, export, and real-robot deployment.</p>
-<h2>Introduction</h2>
-<p>A walking policy can keep Microduck balanced, but it does not tell the robot how to steer around an obstacle in its path. In this workflow, we reuse the walking policy from our <a href="https://huggingface.co/blog/nvidia/microduck-isaac-lab-sim-to-real">first Microduck tutorial</a> and keep its weights fixed. This follow-up trains a separate avoidance controller using time-of-flight (ToF) sensing. You choose a direction with a gamepad; the controller adjusts the velocity command before passing it to the walking policy.</p>
-<p><a href="https://isaac-sim.github.io/IsaacLab/main/index.html">NVIDIA Isaac Lab</a> is an open-source framework for training policies across thousands of GPU-parallel simulations and it provides the robot-learning environment. <a href="https://github.com/newton-physics/newton">Newton</a> simulates physics and the sensor’s depth measurements. We will cover the control architecture, train on varied obstacle layouts, evaluate the resulting policies, and prepare the interface for hardware testing.</p>
-<h2>1. Set Microduck obstacle avoidance in Isaac Lab</h2>
-<p>For simulation and training, prepare:</p>
-<ul><li>A Linux system with a compatible NVIDIA GPU and driver. See the <a href="https://isaac-sim.github.io/IsaacLab/main/source/setup/installation/index.html">Isaac Lab installation guide</a> for platform requirements.</li><li>Git with Git LFS, and the uv package manager.</li></ul>
-<p>For physical-robot testing, prepare:</p>
-<ul><li>A configured Microduck. Load the same backlash walking-policy export used by the navigation task.</li><li>A supported ToF sensor with its configuration recorded.</li><li>A paired gamepad and a level test area with obstacles.</li></ul>
-<h3>Quick install</h3>
-<p>Install <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> if it is not already installed. Then clone the exp/microduck branch of the Isaac Lab repository and install its dependencies:</p>
-<pre><code>git lfs install
-git clone --branch exp/microduck https://github.com/isaac-sim/IsaacLab.git
-cd IsaacLab
-uv sync --frozen</code></pre>
-<p>Once setup is complete, list the available Microduck environments and presets:</p>
-<pre><code>uv run isaaclab list_envs --keyword MicroDuck --show_presets</code></pre>
-<h3>Download the walking policy</h3>
-<p>Download and export the <a href="https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.2/Isaac/IsaacLab/PretrainedCheckpoints/rsl_rl/IsaacContrib-Velocity-Rough-MicroDuck_backlash_newtonmjwarp_none_rsl_rl.pt">upstream backlash walking checkpoint</a> once before training. The obstacle avoidance task loads the exported walking policy automatically.</p>
-<pre><code>uv run isaaclab play \
-  --task IsaacContrib-Velocity-Rough-MicroDuck \
-  --rl_library rsl_rl --checkpoint pretrained \
-  --num_envs 1 --visualizer none \
-  --video newton_gl --video_length 1 \
-  presets=backlash</code></pre>
-<h2>2. Build the obstacle course</h2>
-<p>The environment combines simple primitives with <a href="https://www.nvidia.com/en-us/glossary/openusd/">OpenUSD</a> assets available through <a href="https://huggingface.co/spaces/nvidia/simready-central">SimReady Central</a> on Hugging Face. We use a <a href="https://huggingface.co/datasets/nvidia/simready-assets/tree/main/box_cardboard_a01">cardboard box</a>, <a href="https://huggingface.co/datasets/nvidia/simready-assets/tree/main/trashCan_office_black_a03">office bin</a>, <a href="https://huggingface.co/datasets/nvidia/simready-assets/tree/main/table_bedside_b01">bedside cabinet</a> alongside cones. From the IsaacLab repository root, download the pinned box, bin and cabinet packages into assets/simready.</p>
-<pre><code>uvx --from huggingface-hub hf download nvidia/simready-assets \
-  --repo-type dataset \
-  --revision 9d4556bfe80868c1d27a7a7ba1c2774e63e8cedd \
-  --include &quot;box_cardboard_a01/*&quot; \
-  --include &quot;trashCan_office_black_a03/*&quot; \
-  --include &quot;table_bedside_b01/*&quot; \
-  --local-dir ./assets/simready</code></pre>
-<p>At each episode reset, the environment code automatically samples a layout, shuffles the props, and varies their placement and rotation. Most courses scatter obstacles ahead of the duck, with a smaller mix of clear paths, barriers and passages. The code also mirrors layouts and mixes aligned and staggered rows.</p>
-<p>Goals start ahead of the duck. Movement commands guide it toward the goal while the policy adjusts them around obstacles.</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/uesbJUW3FYJxujnhTMbxN.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/uesbJUW3FYJxujnhTMbxN.png" alt="A four-panel grid shows Microduck on a checkerboard floor with rearranged cardboard boxes, bins, cabinets, red cones, white barriers, and green goal markers."></a></p>
-<p>Figure 1. Varied obstacle-course layouts with SimReady assets and primitive geometry.</p>
-<h2>3. Understand how ToF sensing guides the walking policy</h2>
-<p>The <code>IsaacContrib-ObstacleAvoidance-Flat-MicroDuck</code> task separates obstacle avoidance from balance. A navigation policy uses ToF sensing to adjust forward, lateral, and yaw commands at 50 Hz. The frozen walking policy then converts those commands into joint actions, allowing the robot to learn obstacle avoidance without retraining its walking behavior.</p>
-<p>During training, the navigation policy’s actor receives ToF history and body and controller state available on the real robot. Its critic has access to additional simulation state to guide learning, but is not needed for deployment.</p>
-<p>Rewards encourage progress toward the goal, safe arrivals, and movement around obstacles. Following a movement command earns credit only when the robot makes progress with sufficient clearance; risky approaches reduce that credit. Penalties discourage fast approaches, abrupt command changes, collisions, and falls.</p>
-<p>The obstacle-avoidance task lives in <a href="https://github.com/isaac-sim/IsaacLab/tree/exp/microduck/source/isaaclab_tasks/isaaclab_tasks/contrib/microduck_obstacle"><code>isaaclab_tasks.contrib.microduck_obstacle</code></a>. Its configuration is in <a href="https://github.com/isaac-sim/IsaacLab/blob/exp/microduck/source/isaaclab_tasks/isaaclab_tasks/contrib/microduck_obstacle/obstacle_avoidance_env_cfg.py"><code>obstacle_avoidance_env_cfg.py</code></a>, ToF sensing is in <a href="https://github.com/isaac-sim/IsaacLab/blob/exp/microduck/source/isaaclab_tasks/isaaclab_tasks/contrib/microduck_obstacle/sensors.py"><code>sensors.py</code></a>, and actions, commands, observations and rewards are organized under <a href="https://github.com/isaac-sim/IsaacLab/tree/exp/microduck/source/isaaclab_tasks/isaaclab_tasks/contrib/microduck_obstacle/mdp"><code>mdp/</code></a>.</p>
-<h3>Model the ToF sensor</h3>
-<p>MicroDuckToFCamera extends Newton’s LegacyMultiMeshRayCasterCamera to model the VL53L5CX—a compact time-of-flight (ToF) sensor on the microduck that measures distance across an 8×8 grid at 15Hz. The simulated sensor has a 45° field of view and a 0.12–4 m range. It follows the duck’s head, with placement similar to the sensor on the real duck.</p>
-<p>Real recordings informed the sensor placement and floor readings in simulation. Training adds noise, delays and missing measurements—including near the grid’s edges—to expose the policy to imperfect data. The excerpt below shows selected sensor settings already included in the task configuration. You do not need to edit or run this code separately.</p>
-<pre><code># Selected settings; mount and raycast targets omitted.
-head_tof = MicroDuckToFCameraCfg(
-    prim_path=MICRODUCK_HEAD_BODY_PATH,
-    update_period=1.0 / 15.0,
-    pattern_cfg=patterns.PinholeCameraPatternCfg(
-        focal_length=1.0, width=8, height=8,
-        horizontal_aperture=_TOF_APERTURE,
-        vertical_aperture=_TOF_APERTURE,
-    ),
-    randomization=ToFRandomizationCfg(
-        mount_pitch_degrees=(-10.0, 10.0),
-        mount_height_m=(-0.02, 0.02),
-        floor_validity_midpoint_offset_m=(0.0, 0.13),
-        near_floor_edge_impairment_probability=0.5,
-    ),
-    data_types=[&quot;distance_to_image_plane&quot;, &quot;distance_to_camera&quot;],
-    max_distance=TOF_MAX_RANGE,
-    depth_clipping_behavior=&quot;zero&quot;,
-)</code></pre>
-<h2>4. Train the Microduck policy across parallel environments</h2>
-<p>Train the navigation policy with PPO across 16,384 parallel environments for 1,500 training iterations. Its actor, critic, normalizers, and optimizer start fresh. The task configuration loads the fixed walking checkpoint, robot model, and obstacle assets.</p>
-<p>The 16,384 environments shown here are configurable, not a minimum requirement. Lower <code>--num_envs</code> to fit your GPU’s available memory. With fewer environments collecting experience in parallel, reaching comparable policy performance may require more training iterations and longer training time. We also trained this policy on NVIDIA DGX Spark in approximately 6 hours using 4,096 parallel environments for 3,000 PPO updates, demonstrating a smaller-scale configuration for the same workflow.</p>
-<p>Run this command to train the policy:</p>
-<pre><code>uv run isaaclab train \
-  --task IsaacContrib-ObstacleAvoidance-Flat-MicroDuck \
-  --rl_library rsl_rl \
-  --num_envs 16384 \
-  --max_iterations 1500 \
-  --seed 42 \
-  --device cuda:0 \
-  --visualizer none \
-  presets=backlash</code></pre>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/RCQ8kWS0Ky4j_YU1ch-G3.gif"><img src="https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/RCQ8kWS0Ky4j_YU1ch-G3.gif" alt="Camera pulls back from one MicroDuck navigating among cones, boxes, and barriers to reveal neighboring randomized obstacle courses"></a></p>
-<p>Figure 2. Parallel MicroDuck obstacle-avoidance simulation</p>
-<h2>5. Inspect behavior and export the policy to ONNX</h2>
-<p>Playback uses the same props, primitives, frozen walker and sensor randomization as training, with a different seed for new obstacle arrangements.</p>
-<p>Navigation checkpoints are saved under <code>logs/rsl_rl/microduck_obstacle_avoidance_tof_flat_backlash/&lt;timestamp&gt;/</code> relative to the repository root. Choose a <code>model_&lt;iteration&gt;.pt</code> file from your run and replace <code>/absolute/path/to/model.pt</code> below with its path. This plays the policy, opens the Newton viewer and records 20 seconds of simulation. Set --viz to none for headless recording.</p>
-<pre><code>uv run --extra video isaaclab play \
-  --task IsaacContrib-ObstacleAvoidance-Flat-MicroDuck \
-  --rl_library rsl_rl \
-  --checkpoint /absolute/path/to/model.pt \
-  --num_envs 1 \
-  --seed 6173 \
-  --device cuda:0 \
-  --viz newton_gl \
-  --video newton_gl \
-  --video_length 1000 \
-  presets=backlash</code></pre>
-<p>Playback saves TorchScript and ONNX models in the checkpoint’s exported folder. Keep the ONNX data file alongside the model.</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/Tqh5FK78Q1qDuzhEDGpqQ.gif"><img src="https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/Tqh5FK78Q1qDuzhEDGpqQ.gif" alt="Microduck faces red cones and a marked fixed goal. Overlays identify the head-mounted ToF sensor, an 8 × 8 depth grid, and requested versus policy-steered motion."></a></p>
-<p>Figure 3. Cone-course evaluation with requested motion, policy steering, and ToF input overlays.</p>
-<h2>6. Test obstacle avoidance on a real Microduck</h2>
-<p>These <a href="https://github.com/isaac-sim/IsaacLab/tree/exp/microduck/scripts/deploy/microduck_tof_nav">deployment tools</a> run the navigation model on a laptop and send adjusted gamepad commands to the walking policy on the robot. Use the same walking policy that was used during navigation training.</p>
-<p>Section 1 saves the walker’s ONNX export to <code>.pretrained_checkpoints/rsl_rl/https/omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.2/Isaac/IsaacLab/PretrainedCheckpoints/rsl_rl/exported/policy.onnx</code>, relative to the Isaac Lab repository root.</p>
-<p>Load that walking policy using <a href="https://github.com/pollen-robotics/microduck/blob/main/docs/robot/cheatsheet.md#trying-your-own-file">Pollen’s policy-loading guide</a>. The deployment README includes the transfer steps, including how to package an ONNX export that uses an external data file.</p>
-<p>From your Isaac Lab checkout, set up SSH access and check inference with the robot standing upright and still:</p>
-<pre><code>cd scripts/deploy/microduck_tof_nav
-ssh-copy-id microduck@ROBOT_HOST
-uv run nav_pad.py --robot ROBOT_HOST \
-  --model /absolute/path/to/navigation/exported/policy.onnx \
-  --dry-run --seconds 30</code></pre>
-<p>Dry-run copies the helpers and streams sensor data, but sends no movement commands. Watch the proposed commands as obstacles enter the sensor’s view. Keep the navigation ONNX and any companion .data file together.</p>
-<p>Once those checks pass, start supervised gamepad navigation:</p>
-<pre><code>uv run nav_pad.py --robot ROBOT_HOST \
-  --model /absolute/path/to/navigation/exported/policy.onnx</code></pre>
-<p>Hold the stick forward to request movement; the policy adjusts the command to avoid obstacles. Release the stick to stop, press X to toggle navigation, and use Ctrl-C to end the session. Forward speed is capped at 0.15 m/s by default, with an additional close-obstacle brake and stale-input stopping. Start in a clear area and verify stopping before testing a course.</p>
-<p>See the <a href="https://github.com/isaac-sim/IsaacLab/blob/exp/microduck/scripts/deploy/microduck_tof_nav/README.md">deployment README</a> for controls, logs and troubleshooting.</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/zJU03xK6y0Ii0XOWtmiwa.gif"><img src="https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/zJU03xK6y0Ii0XOWtmiwa.gif" alt="A small white and lavender robot walks past three orange cones on a tiled floor, next to a 3D replay of the same run. Below are a sensor distance grid, a cone checklist and a list of the policy’s steering decisions."></a></p>
-<p>Figure 4. Microduck steers around cones using its 8×8 ToF sensor, with real footage on the left and a 3D rebuild from its logs on the right. Blue shows the policy steering, purple shows the operator intervention.</p>
-<h2>7. Explore other locomotion skills for Microduck in Isaac Lab</h2>
-<p>The <a href="https://github.com/isaac-sim/IsaacLab/tree/exp/microduck/source/isaaclab_tasks/isaaclab_tasks/contrib/microduck">Microduck task collection</a> includes velocity tracking on flat and rough terrain; stand-up recovery, sit–stand transitions, and walking with fall recovery (VelStand); ball kicking, ground picking, and forward rolls (Roulade). Roller-skating tasks add velocity tracking and swizzle motion, crouch-gliding, slope descent, standing up on skates, and spins.</p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/bg3GRix2mg67YBbayO_Y5.gif"><img src="https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/bg3GRix2mg67YBbayO_Y5.gif" alt="A looping five-column, three-row grid shows a close-up of one Microduck in each labeled tile: Walking · Flat, Walking · Rough, Roller Skating, Swizzle, RollerSlope, StandUp · Seated, SitStand, GroundPick, BallKick, RollerCrouch, VelStand · Flat, VelStand · Rough, Roulade, RollerStandUp, and Spin."></a></p>
-<p>Figure 5. Fifteen Microduck task views: flat and rough-terrain walking, recovery, object interaction, and roller-skating motions.</p>
-<h2>Build your next policy</h2>
-<p>Start with the <a href="https://huggingface.co/blog/nvidia/microduck-isaac-lab-sim-to-real">first Microduck tutorial</a>, then choose a task from the <a href="https://github.com/isaac-sim/IsaacLab/tree/exp/microduck/source/isaaclab_tasks/isaaclab_tasks/contrib/microduck">Microduck task collection</a> to build your next policy in Isaac Lab with Newton. Explore new behaviors by changing commands, rewards, or environments—from rough-terrain walking to perception-driven obstacle avoidance. Evaluate your policy on scenes outside the training set before testing on the robot.</p>
-<h2>Resources</h2>
-<ul><li><a href="https://pollen-robotics.com/microduck/">Microduck home page</a> (ordering, quick start, installation)</li><li><a href="https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/train-a-microduck/index.html">Train a Microduck in Isaac Lab</a></li><li><a href="https://developer.nvidia.com/blog/using-ai-agents-to-teach-robots-like-microduck-to-walk-in-simulation/">Train Robots to Navigate with AI agents, NVIDIA Isaac Lab and RTX Spark</a></li><li><a href="https://huggingface.co/blog/nvidia/microduck-isaac-lab-sim-to-real">Train in Simulation, Deploy on a Real Robot: Microduck with Isaac Lab 3.0</a></li><li><a href="https://isaac-sim.github.io/IsaacLab/develop/source/setup/installation/index.html">Isaac Lab installation guide</a></li><li><a href="https://github.com/isaac-sim/IsaacLab/tree/exp/microduck/source/isaaclab_tasks/isaaclab_tasks/contrib/microduck">Microduck training environments and configuration</a></li><li><a href="https://github.com/isaac-sim/IsaacLab/blob/develop/docs/source/concepts/actuators.rst#bam-servo-model">Newton-based BAM actuator documentation</a></li><li><a href="https://github.com/pollen-robotics/microduck-arena/blob/main/docs/guides/train-a-policy.md#already-have-an-onnx">Microduck Arena and ONNX submission guide</a></li><li>Explore <a href="https://huggingface.co/blog/nvidia/simready-central-assets-robotics-ai-factories">SimReady Central for more simulation-ready OpenUSD assets from OEMs and asset providers.</a></li><li><a href="https://huggingface.co/blog/nvidia/simready-assets-robot-pick-and-place">Learn how to Build a Robot Pick-and-Place Simulation with SimReady Assets</a></li><li><a href="https://github.com/pollen-robotics/microduck/blob/main/docs/robot/cheatsheet.md#trying-your-own-file">Microduck robot software and deployment guide</a></li></ul>
-<h2>Acknowledgments</h2>
-<p>This workflow builds on Pollen Robotics’ Microduck hardware and software, the original <a href="https://github.com/pollen-robotics/microduck_rl">Microduck reinforcement-learning project</a>, <a href="https://github.com/Rhoban/bam">BAM actuator modeling work</a>, and the Isaac Lab and Newton integrations.</p>
-<h2>Datasets mentioned in this article 1</h2>
-<h2>Spaces mentioned in this article 1</h2>
-<p>More from this author</p>
-<h2>Build a Robot Pick-and-Place Simulation with SimReady Assets</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt=""></li></ul>
-<p>50</p>
-<p>November 13, 2026</p>
-<h2><em>Evaluating Privacy Protection and Practical AI Applications with 100,000 Synthetic Business Documents Across Eight Domains</em></h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt=""></li></ul>
-<p>7</p>
-<p>November 9, 2026</p>
-<h3>Community</h3>]]></content:encoded>
     </item>
   </channel>
 </rss>

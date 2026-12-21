@@ -1,13 +1,13 @@
 # Fireworks AI 文章归档
 
-> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2026-12-20**（标题自动汉化、附发布日期与原文链接）。
+> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2026-12-22**（标题自动汉化、附发布日期与原文链接）。
 > 厂商：Fireworks AI（`fireworks_ai`） ｜ [返回订阅源总览](../llm-news-feeds.md)
 
 ## 订阅入口
 
 - 页面：[官方博客](https://fireworks.ai/blog)
 
-## 全部文章（共 46 篇，按日期倒序；无日期条目列于最后）
+## 全部文章（共 47 篇，按日期倒序；无日期条目列于最后）
 
 1. [数据保留控制、推理与专用训练地点](https://fireworks.ai/blog/data-retention-controls-and-inference-and-dedicated-training-location/)（2026-12-18） <!--orig:Data Retention Controls & Inference and Dedicated Training Location-->
 2. [MiniMax M4 为 Fireworks 带来专业工作的高性价比](https://fireworks.ai/blog/minimax-m4-fireworks/)（2026-12-16） <!--orig:MiniMax M4 brings strong price-performance for professional work to Fireworks-->
@@ -54,4 +54,5 @@
 43. [Trilogy 用 Kimi K3 做开放权重网络安全的实战手册](https://fireworks.ai/blog/trilogy-coe-playbook-for-cybersecurity)（2026-07-26） <!--orig:Trilogy’s Playbook for Open-Weight Cybersecurity with Kimi K3-->
 44. [Fireworks Nexus：为有预算的团队即插即用的开源前沿智能](https://fireworks.ai/blog/fireworks-nexus)（2026-07-26） <!--orig:Fireworks Nexus: Drop-in Open Frontier Intelligence for Teams with Budgets-->
 45. [Kimi K3 足以与 Fable 竞争；Kimi K3 + Fable 则达 SoTA](https://fireworks.ai/blog/kimik3-fable)（2026-07-21） <!--orig:Kimi K3 is competitive with Fable; Kimi K3 + Fable is SoTA.-->
-46. [介绍 FireRouter 与 Opus](https://fireworks.ai/blog/introducing-firerouter-with-opus/) <!--orig:Introducing FireRouter with Opus-->
+46. [通过选择性重新计算重用文档 KV 缓存](https://fireworks.ai/research/reusing-document-kv-caches/) <!--orig:Reusing document KV caches through selective recomputation-->
+47. [介绍 FireRouter 与 Opus](https://fireworks.ai/blog/introducing-firerouter-with-opus/) <!--orig:Introducing FireRouter with Opus-->

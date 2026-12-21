@@ -7,7 +7,35 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-openai.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 18 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>OpenAI Voyager 简介</title>
+      <link>https://openai.com/index/voyager</link>
+      <guid isPermaLink="true">https://openai.com/index/voyager</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Introducing OpenAI Voyager</description>
+    </item>
+    <item>
+      <title>GPT-Ada 帮助物理学家在数十年历史的问题上取得进展</title>
+      <link>https://openai.com/index/gpt-ada-physics</link>
+      <guid isPermaLink="true">https://openai.com/index/gpt-ada-physics</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：GPT-Ada helps physicists make progress on decades-old problems</description>
+    </item>
+    <item>
+      <title>下一代游戏开发</title>
+      <link>https://openai.com/index/next-generation-game-development</link>
+      <guid isPermaLink="true">https://openai.com/index/next-generation-game-development</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：The next generation of game development</description>
+    </item>
+    <item>
+      <title>在 Daybreak 中介绍 GPT‑6.2 网络和网络关键模型</title>
+      <link>https://openai.com/index/introducing-gpt-6-2-cyber</link>
+      <guid isPermaLink="true">https://openai.com/index/introducing-gpt-6-2-cyber</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak</description>
+    </item>
     <item>
       <title>保持参与：衡量人类对智能体辅助 AI 研究的监督</title>
       <link>https://openai.com/index/human-oversight-of-ai-research</link>
@@ -258,6 +286,108 @@
 <p>产品 2026年12月11日</p>]]></content:encoded>
     </item>
     <item>
+      <title>借助 Etched，从更好的模型迈向更快的推理</title>
+      <link>https://openai.com/index/faster-inference-with-etched</link>
+      <guid isPermaLink="true">https://openai.com/index/faster-inference-with-etched</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：From better models to faster inference with Etched</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openai/30bc467cf00a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openai/30bc467cf00a&amp;lang=en">English</a></p>
+<p>2026年12月18日</p>
+<h1>借助 Etched，从更好的模型迈向更快的推理</h1>
+<p>过去，为新芯片开发和优化计算内核（kernel），不仅要透彻了解目标硬件，还得花大量功夫反复实现和调优。</p>
+<p>OpenAI 与 Etched 合作，展示了我们的模型如何大幅加快这一过程：它们可以在数小时内，针对一种不在模型训练数据中的架构，自动开发并优化推理软件。</p>
+<p>在获得 Etched 编程模型和架构的文档后，我们的模型实现了一个数值计算结果准确的 Kimi-K3 Gated MLA kernel，并在 <strong>28 小时内将其优化至 roofline 性能的 97%</strong>。</p>
+<p>OpenAI 模型还能够提升 Kimi-K3-2.8T 和 DeepSeek-V3.1 等已优化模型在 Etched 硬件上的推理性能，涵盖 prefill 和 decode 两个阶段。</p>
+<p>这些初步结果展现了我们的模型将能力推广到不同计算架构的潜力。</p>
+<h2>从零开始达到接近 roofline 的性能</h2>
+<p>要为新支持的模型编写软件，我们的模型能比工程师独立完成这项工作快得多。</p>
+<p>在获得 Etched 编程模型和架构的文档后，我们的模型实现了一个数值计算结果准确的 Gated MLA kernel，并在 <strong>28 小时内将其优化至 roofline 性能的 97%</strong>。Roofline 用于根据硬件的计算能力和内存带宽限制，估算工作负载的性能上限。</p>
+<p><em>Etched 硬件上的 Kimi K3 MLA 内核达到了理论性能上限的 97%，余弦相似度大于 0.999。</em></p>
+<p>这展示了我们的模型如何加快新硬件上的开发，让原本需要团队花费数周或数月才能完成的工作，在数小时或数天内实现。</p>
+<h2>针对陌生硬件进行优化</h2>
+<p>Etched 的架构和编程环境并未包含在我们模型的训练数据中。以一份已由资深 kernel 工程师和 AI agent 优化的 Kimi-K3 实现为起点，我们的模型在 <strong>30 小时内将每颗芯片的 prefill 吞吐量提升了 14.2%</strong>。对于现代推理工作负载而言，强劲的 prefill 性能至关重要，因为这类负载处理的上下文长度和提示词规模越来越大。优化后的版本与原始版本输出几乎完全一致，余弦相似度高于 0.999。</p>
+<p><em>经过工程师优化的 Kimi K3 2.8T，prefill 吞吐量提升 14.21%，余弦相似度为 </em>&gt;0.999<em>。</em></p>
+<p>prefill 之后是 decode，也就是模型生成输出并返回给用户的推理阶段。对于 DeepSeek-V3.1 671B，我们提升了不同并发数下的 decode 性能：<strong>C=1</strong>（27%）、<strong>C=16</strong>（49%）和 <strong>C=256</strong>（116%）。</p>
+<p><em>DeepSeek-V3.1 在并发数 1、16 和 256 下的 decode 速度均有所提升，三种并发设置下的 KL 散度均不超过 0.015。</em></p>
+<p>这一方法也很好地泛化到了模型中不同类型的 kernel。对于并发数为 8 的 Kimi KDA Decode kernel，相较于工程师优化的基准版本，我们观察到性能提升了 21.25%。</p>
+<p><em>并发数为 8 时，Kimi KDA decode 性能相较于工程师基准版本提升 21.25%。</em></p>
+<p>这些结果表明，模型能够将优化技术应用于训练数据之外的硬件，并通过测量反馈找出哪些改动有效。</p>
+<p>模型能力持续提升，而跨异构计算平台泛化正成为一项重要的新技能。</p>
+<p>我们期待继续与 Etched 合作，在其扩大规模、实现量产的过程中，尽可能发挥其第一代系统的性能。</p>
+<h2>继续阅读</h2>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/1DseiFoVtbmhws33JLAEer/45e5e0720e1952f4076029fd4759ee8e/measuring-human-oversight-of-agent-mediated-ai-research-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="保持人在环：衡量由 agent 介入的 AI 研究中人类监督的程度——封面"></p>
+<p>保持人在环：衡量由 agent 介入的 AI 研究中人类监督的程度</p>
+<p>研究 · 2026年12月18日</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/1gB0I0QMS8YXfMyKBEfYW2/10d2a57e10efcfce6a372cd2e72b2686/how-we-built-intelligent-ui-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="我们如何在 ChatGPT 中构建 Intelligent UI——封面"></p>
+<p>我们如何在 ChatGPT 中构建 Intelligent UI</p>
+<p>工程 · 2026年12月18日</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/175F9SKXh3Uf5aEpDs5UIo/9649854cacade3b5fa7f78313c1f475e/chatgpt-voice-cup-card.png?w=3840&amp;q=90&amp;fm=webp" alt="ChatGPT Voice 中的实时视频——卡片图片"></p>
+<p>推出支持全双工视频的 GPT-Live-1.2</p>
+<p>发布 · 2026年12月18日</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>超越自身能力范围的市场</title>
+      <link>https://openai.com/index/market-beyond-your-means</link>
+      <guid isPermaLink="true">https://openai.com/index/market-beyond-your-means</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Market beyond your means</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openai/d83a856607b5&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openai/d83a856607b5&amp;lang=en">English</a></p>
+<p>2026年12月18日</p>
+<h1>超越自身能力范围的市场</h1>
+<p>无论团队有几个人，ChatGPT for Marketing 都能帮你把一个点子做成一整套营销活动。</p>
+<p><a href="https://chatgpt.com/plugins/plugin_connector_1p_d0f81c9e5630819183c5619932542f94?open_in_app">安装 Marketing 插件</a></p>
+<p>做营销的人早就习惯了按手头资源缩小目标，而且往往在动笔写简报前就已经做了取舍。</p>
+<p>今天，我们推出 ChatGPT for Marketing，让团队用现有资源尝试原本难以开展的项目。全新的 Marketing 插件可将 ChatGPT 与你已在使用的工具连接起来，并利用客户调研、品牌指南和过往营销活动，帮助你策划下一场营销活动、制作素材并衡量成效。</p>
+<p>开始使用 ChatGPT for Marketing 后，插件会让 ChatGPT 熟悉你的工作方式。你可以告诉 ChatGPT 到哪里找工作所需的资料——指南、模板、设计系统、研究资料等。每次使用 Marketing 插件时，它都会调取相关资料，让各项产出保持一致，符合品牌要求。</p>
+<h2>Marketing 插件如何帮助团队做得更多</h2>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/F3z6m5mVqvte3AVFRqB6a/642857bbda70b98be29a1530eec25f75/chatgpt-for-marketing-research-desktop.png?w=3840&amp;q=90&amp;fm=webp" alt="示意性的受众调研对比了一份虚构的客户访谈和公开评论，随后建议使用团队现有素材测试一个 15 秒的剪辑版本。"></p>
+<h3>了解客户的真实想法</h3>
+<p>看看 ChatGPT 如何利用 Slack 中的访谈记录、过往项目和调查问卷，建议你接下来探索的方向以及触达受众的方式。</p>
+<p>[受众] 为什么还没试用 [产品]？将我们的客户访谈与近期的公开评论进行比较。找出双方看法不一致的地方，并为每项发现附上来源链接。</p>
+<p><a href="https://chatgpt.com/plugins/plugin_connector_1p_d0f81c9e5630819183c5619932542f94?install&amp;prompt=What%E2%80%99s%20stopping%20%5Baudience%5D%20from%20trying%20%5Bproduct%5D%3F%20Compare%20our%20customer%20interviews%20with%20recent%20public%20reviews.%20Show%20me%20where%20they%20disagree%20and%20link%20each%20finding%20to%20its%20source.">在 ChatGPT 中试试</a></p>
+<p>此处仅作演示。能否访问各应用，取决于你的设置和授权。</p>
+<h2>将营销工具连接到 ChatGPT</h2>
+<p>合作伙伴插件可将你已经在使用的工具接入 ChatGPT，涵盖从提出第一个受众相关问题，到发布后查看效果的整个过程。</p>
+<p><strong>汇集品牌指南和素材。</strong> 在 Dropbox 或 Brandfolder 中查找已获批准的产品照片，在 Notion 中查看品牌语气指南，或在 Slack 中了解团队商定的最新变更。</p>
+<p><strong>调研客户和市场。</strong> 比较人们在 Ahrefs 或 Profound 上搜索的内容与他们在 SurveyMonkey 中告诉你的内容。使用 Exa 或 Tinyfish，了解竞争对手如何回答相同问题。</p>
+<p><strong>规划营销活动并撰写简报。</strong> 从 Asana、Airtable、Hightouch 或 monday.com 中的发布计划着手，再将简报转化为团队可以在 Gamma 或 Beautiful.ai 中审核的提案。</p>
+<p><strong>设计视觉素材和落地页。</strong> 在 Adobe Creative Cloud、Canva 或 Figma 中探索广告创意。借助 Replit 或 Lovable，你可以制作用户点击后看到的页面原型。</p>
+<p><strong>制作视频、音频和广告。</strong> 使用 Higgsfield 或 Magnific 探索新的开场镜头，用 CapCut、vidIQ、Adobe Express 或 Remotion 剪出更短的版本，或者用 Suno 尝试不同的配乐。</p>
+<p><strong>管理渠道并衡量效果</strong><strong>。</strong> 为 ActiveCampaign、Salesforce Marketing Cloud 或 HubSpot 撰写邮件，为 Postiz 撰写社交媒体帖子。发布后，使用 Adobe Customer Journey Analytics 和 Supermetrics 比较效果，了解哪些渠道促使用户回访。</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/4w2ztt9me8WhaLP7QXGM7v/8bc2e55d276163a576b47ff415a4abd4/marketing-apps-desktop-light.webp?w=3840&amp;q=90&amp;fm=webp" alt="汇集品牌指南和素材。Airtable、Brandfolder、Dropbox、Notion、Slack。调研客户和市场。Ahrefs、Brandwatch、Exa AI、Meltwater、Profound、Semrush、SurveyMonkey、TinyFish、vidIQ。规划项目并撰写简报。Adobe CX Enterprise Coworker、Asana、Beautiful.ai、Gamma、Hightouch、monday.com、Smartsheet。设计视觉素材和落地页。Adobe Creative Cloud、Canva、Figma、Framer、Lovable、MagicPath、Magnific、Replit。制作视频、音频和广告。Adobe Express、CapCut、Creative Claw、Descript、HeyGen、Higgsfield、Kling AI、Remotion、Runway、Suno。管理渠道并衡量效果。ActiveCampaign、Adspirer、HubSpot、Mailchimp、Adobe CJA、Postiz、Salesforce Marketing Cloud、Shopify、Supermetrics。OpenAI 工具。数据、图像、Marketing、会议、页面、表格、网站、幻灯片、Space、网页搜索。"></p>
+<ul><li><a href="https://openai.com/business/plugins/">探索合作伙伴插件</a></li></ul>
+<h2>营销团队如何使用 ChatGPT</h2>
+<blockquote>“Adspirer 与 ChatGPT 改变了我们营销和广告团队的工作方式。过去制作一个营销活动大约需要一到两个小时，现在不到十分钟就能完成。分析工作也是如此：以前需要分别登录各个平台，手动制作报告；现在，团队中的任何人都可以询问哪些因素在推动转化、预算浪费在了哪里，然后决定采取什么行动，并在同一段对话中完成调整。这样的速度意味着报告可以快速完成，每位营销活动经理都能进行深入分析；我们总能在需要时获得分析结果，因此可以更快地做出更好的决策。”</blockquote>
+<p>—Rima Mattok，Taboola 需求开发总监</p>
+<blockquote>“ChatGPT 中的 vidIQ 很快就成了 TheStreet YouTube 工作流程中不可或缺的一环。它帮助我们完善包装策略，更好地了解哪些内容能引起受众共鸣，让我们做出更明智的决策，推动频道增长。”</blockquote>
+<p>—Sam Suzuki，TheStreet 高级制作人兼内容策略师</p>
+<blockquote>“ChatGPT for Marketing 最大的好处之一，就是为团队节省了时间。我们可以快速探索一个创意如何适配不同广告形式，并使用自己的品牌元素，这让我们有更多自由去尝试原本可能没有考虑过、或没有时间实践的创意方向。”</blockquote>
+<p>—Showpass</p>
+<blockquote>“我们在一个真实客户需求简报中使用了 ChatGPT for Marketing。它使用了我们现有的 Notion 模板，遵循客户的品牌指南，并在我们修改创意内容时确保产品详情准确无误。”</blockquote>
+<p>—Bryan Ribao，Webistry 效果管理总监</p>
+<blockquote>“需求简报、角色、配音、音乐和最终广告都在 ChatGPT 中汇集起来；需要其他语言时，我们直接在那里提出要求。”</blockquote>
+<p>—Yogev Shelly，TinyTap 联合创始人兼 CEO</p>
+<blockquote>“Dropbox 帮助我们将内容与背景信息连接起来。它保存着十多年来的提案、RFP 和共享资源——这些背景信息正是推动我们发展的力量。”</blockquote>
+<p>—Debbie Brannelly，Stoke 业务拓展与客户成功高级总监</p>
+<blockquote>“我们在 ChatGPT 中使用 Descript，将焦点小组录音制作成 90 秒的摘要剪辑。过去要花几个小时，现在只需几分钟，而且任何人都能完成！”</blockquote>
+<p>—Grace Stees，National Research Group (NRG)</p>
+<ul><li>Taboola</li><li>TheStreet</li><li>Showpass</li><li>Webistry</li><li>TinyTap</li><li>Stoke</li><li>NRG</li></ul>
+<h2>你可以尽情创作。</h2>
+<p>想想上一次你说服自己放弃的那个点子。你最想先做出什么？</p>
+<p><a href="https://chatgpt.com/plugins/plugin_connector_1p_d0f81c9e5630819183c5619932542f94?open_in_app">安装 Marketing 插件</a></p>
+<p>开始使用时，请在 ChatGPT 中安装 Marketing 插件，连接你的工具，并在营销 Space 中建立品牌身份。告诉 ChatGPT 去哪里查找品牌指南、模板和过往营销活动，然后审核它找到的内容，并选择要保存以供未来项目使用的资料。</p>
+<p>可用性因方案、地区和工作区设置而异。有关管理控制，请参阅<a href="https://help.openai.com/en/articles/11509118-admin-controls-security-and-compliance-for-plugins-and-apps">帮助中心</a>。</p>
+<h2>继续阅读</h2>
+<p>ChatGPT 现已成为你开展最具雄心工作的伙伴</p>
+<p>产品，2026年7月9日</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/2jmyTNjTKCj9B3jyQBjFMr/24da3865e110be70e6e93b196cfd752c/blog-art-card-option040-v001.png?w=3840&amp;q=90&amp;fm=webp" alt="工作者如何将 AI 实验转化为全新的工作方式 &gt; 封面图"></p>
+<p>工作者如何解锁全新的工作方式</p>
+<p>全球事务，2026年9月16日</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/2bA7QPTSZaJVByYG3Mwzmx/b16c8992e16bbf69eadaf54dd3a50bc8/openai-salesforce-partnership-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="OpenAI 与 Salesforce 合作——文章卡片"></p>
+<p>OpenAI 与 Salesforce 扩大合作</p>
+<p>公司，2026年12月2日</p>]]></content:encoded>
+    </item>
+    <item>
       <title>一家小型财富管理公司如何运用 ChatGPT、Codex 和 dots</title>
       <link>https://openai.com/business/customer-stories/abundance-wealth-counselors</link>
       <guid isPermaLink="true">https://openai.com/business/customer-stories/abundance-wealth-counselors</guid>
@@ -391,108 +521,6 @@
 <p><img src="https://images.ctfassets.net/kftzwdyauwt9/1b77wWqxMlNBg59VRDTuuQ/46601ae75270e4d037359127eb09a76c/cogent-security-cover-sienna.png?w=3840&amp;q=90&amp;fm=webp" alt="Cogent Security — cover (sienna)"></p>
 <p>Cogent 与 OpenAI 为企业构建网络防御工厂</p>
 <p>初创公司 2026年11月10日</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>超越自身能力范围的市场</title>
-      <link>https://openai.com/index/market-beyond-your-means</link>
-      <guid isPermaLink="true">https://openai.com/index/market-beyond-your-means</guid>
-      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Market beyond your means</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openai/d83a856607b5&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openai/d83a856607b5&amp;lang=en">English</a></p>
-<p>2026年12月18日</p>
-<h1>超越自身能力范围的市场</h1>
-<p>无论团队有几个人，ChatGPT for Marketing 都能帮你把一个点子做成一整套营销活动。</p>
-<p><a href="https://chatgpt.com/plugins/plugin_connector_1p_d0f81c9e5630819183c5619932542f94?open_in_app">安装 Marketing 插件</a></p>
-<p>做营销的人早就习惯了按手头资源缩小目标，而且往往在动笔写简报前就已经做了取舍。</p>
-<p>今天，我们推出 ChatGPT for Marketing，让团队用现有资源尝试原本难以开展的项目。全新的 Marketing 插件可将 ChatGPT 与你已在使用的工具连接起来，并利用客户调研、品牌指南和过往营销活动，帮助你策划下一场营销活动、制作素材并衡量成效。</p>
-<p>开始使用 ChatGPT for Marketing 后，插件会让 ChatGPT 熟悉你的工作方式。你可以告诉 ChatGPT 到哪里找工作所需的资料——指南、模板、设计系统、研究资料等。每次使用 Marketing 插件时，它都会调取相关资料，让各项产出保持一致，符合品牌要求。</p>
-<h2>Marketing 插件如何帮助团队做得更多</h2>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/F3z6m5mVqvte3AVFRqB6a/642857bbda70b98be29a1530eec25f75/chatgpt-for-marketing-research-desktop.png?w=3840&amp;q=90&amp;fm=webp" alt="示意性的受众调研对比了一份虚构的客户访谈和公开评论，随后建议使用团队现有素材测试一个 15 秒的剪辑版本。"></p>
-<h3>了解客户的真实想法</h3>
-<p>看看 ChatGPT 如何利用 Slack 中的访谈记录、过往项目和调查问卷，建议你接下来探索的方向以及触达受众的方式。</p>
-<p>[受众] 为什么还没试用 [产品]？将我们的客户访谈与近期的公开评论进行比较。找出双方看法不一致的地方，并为每项发现附上来源链接。</p>
-<p><a href="https://chatgpt.com/plugins/plugin_connector_1p_d0f81c9e5630819183c5619932542f94?install&amp;prompt=What%E2%80%99s%20stopping%20%5Baudience%5D%20from%20trying%20%5Bproduct%5D%3F%20Compare%20our%20customer%20interviews%20with%20recent%20public%20reviews.%20Show%20me%20where%20they%20disagree%20and%20link%20each%20finding%20to%20its%20source.">在 ChatGPT 中试试</a></p>
-<p>此处仅作演示。能否访问各应用，取决于你的设置和授权。</p>
-<h2>将营销工具连接到 ChatGPT</h2>
-<p>合作伙伴插件可将你已经在使用的工具接入 ChatGPT，涵盖从提出第一个受众相关问题，到发布后查看效果的整个过程。</p>
-<p><strong>汇集品牌指南和素材。</strong> 在 Dropbox 或 Brandfolder 中查找已获批准的产品照片，在 Notion 中查看品牌语气指南，或在 Slack 中了解团队商定的最新变更。</p>
-<p><strong>调研客户和市场。</strong> 比较人们在 Ahrefs 或 Profound 上搜索的内容与他们在 SurveyMonkey 中告诉你的内容。使用 Exa 或 Tinyfish，了解竞争对手如何回答相同问题。</p>
-<p><strong>规划营销活动并撰写简报。</strong> 从 Asana、Airtable、Hightouch 或 monday.com 中的发布计划着手，再将简报转化为团队可以在 Gamma 或 Beautiful.ai 中审核的提案。</p>
-<p><strong>设计视觉素材和落地页。</strong> 在 Adobe Creative Cloud、Canva 或 Figma 中探索广告创意。借助 Replit 或 Lovable，你可以制作用户点击后看到的页面原型。</p>
-<p><strong>制作视频、音频和广告。</strong> 使用 Higgsfield 或 Magnific 探索新的开场镜头，用 CapCut、vidIQ、Adobe Express 或 Remotion 剪出更短的版本，或者用 Suno 尝试不同的配乐。</p>
-<p><strong>管理渠道并衡量效果</strong><strong>。</strong> 为 ActiveCampaign、Salesforce Marketing Cloud 或 HubSpot 撰写邮件，为 Postiz 撰写社交媒体帖子。发布后，使用 Adobe Customer Journey Analytics 和 Supermetrics 比较效果，了解哪些渠道促使用户回访。</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/4w2ztt9me8WhaLP7QXGM7v/8bc2e55d276163a576b47ff415a4abd4/marketing-apps-desktop-light.webp?w=3840&amp;q=90&amp;fm=webp" alt="汇集品牌指南和素材。Airtable、Brandfolder、Dropbox、Notion、Slack。调研客户和市场。Ahrefs、Brandwatch、Exa AI、Meltwater、Profound、Semrush、SurveyMonkey、TinyFish、vidIQ。规划项目并撰写简报。Adobe CX Enterprise Coworker、Asana、Beautiful.ai、Gamma、Hightouch、monday.com、Smartsheet。设计视觉素材和落地页。Adobe Creative Cloud、Canva、Figma、Framer、Lovable、MagicPath、Magnific、Replit。制作视频、音频和广告。Adobe Express、CapCut、Creative Claw、Descript、HeyGen、Higgsfield、Kling AI、Remotion、Runway、Suno。管理渠道并衡量效果。ActiveCampaign、Adspirer、HubSpot、Mailchimp、Adobe CJA、Postiz、Salesforce Marketing Cloud、Shopify、Supermetrics。OpenAI 工具。数据、图像、Marketing、会议、页面、表格、网站、幻灯片、Space、网页搜索。"></p>
-<ul><li><a href="https://openai.com/business/plugins/">探索合作伙伴插件</a></li></ul>
-<h2>营销团队如何使用 ChatGPT</h2>
-<blockquote>“Adspirer 与 ChatGPT 改变了我们营销和广告团队的工作方式。过去制作一个营销活动大约需要一到两个小时，现在不到十分钟就能完成。分析工作也是如此：以前需要分别登录各个平台，手动制作报告；现在，团队中的任何人都可以询问哪些因素在推动转化、预算浪费在了哪里，然后决定采取什么行动，并在同一段对话中完成调整。这样的速度意味着报告可以快速完成，每位营销活动经理都能进行深入分析；我们总能在需要时获得分析结果，因此可以更快地做出更好的决策。”</blockquote>
-<p>—Rima Mattok，Taboola 需求开发总监</p>
-<blockquote>“ChatGPT 中的 vidIQ 很快就成了 TheStreet YouTube 工作流程中不可或缺的一环。它帮助我们完善包装策略，更好地了解哪些内容能引起受众共鸣，让我们做出更明智的决策，推动频道增长。”</blockquote>
-<p>—Sam Suzuki，TheStreet 高级制作人兼内容策略师</p>
-<blockquote>“ChatGPT for Marketing 最大的好处之一，就是为团队节省了时间。我们可以快速探索一个创意如何适配不同广告形式，并使用自己的品牌元素，这让我们有更多自由去尝试原本可能没有考虑过、或没有时间实践的创意方向。”</blockquote>
-<p>—Showpass</p>
-<blockquote>“我们在一个真实客户需求简报中使用了 ChatGPT for Marketing。它使用了我们现有的 Notion 模板，遵循客户的品牌指南，并在我们修改创意内容时确保产品详情准确无误。”</blockquote>
-<p>—Bryan Ribao，Webistry 效果管理总监</p>
-<blockquote>“需求简报、角色、配音、音乐和最终广告都在 ChatGPT 中汇集起来；需要其他语言时，我们直接在那里提出要求。”</blockquote>
-<p>—Yogev Shelly，TinyTap 联合创始人兼 CEO</p>
-<blockquote>“Dropbox 帮助我们将内容与背景信息连接起来。它保存着十多年来的提案、RFP 和共享资源——这些背景信息正是推动我们发展的力量。”</blockquote>
-<p>—Debbie Brannelly，Stoke 业务拓展与客户成功高级总监</p>
-<blockquote>“我们在 ChatGPT 中使用 Descript，将焦点小组录音制作成 90 秒的摘要剪辑。过去要花几个小时，现在只需几分钟，而且任何人都能完成！”</blockquote>
-<p>—Grace Stees，National Research Group (NRG)</p>
-<ul><li>Taboola</li><li>TheStreet</li><li>Showpass</li><li>Webistry</li><li>TinyTap</li><li>Stoke</li><li>NRG</li></ul>
-<h2>你可以尽情创作。</h2>
-<p>想想上一次你说服自己放弃的那个点子。你最想先做出什么？</p>
-<p><a href="https://chatgpt.com/plugins/plugin_connector_1p_d0f81c9e5630819183c5619932542f94?open_in_app">安装 Marketing 插件</a></p>
-<p>开始使用时，请在 ChatGPT 中安装 Marketing 插件，连接你的工具，并在营销 Space 中建立品牌身份。告诉 ChatGPT 去哪里查找品牌指南、模板和过往营销活动，然后审核它找到的内容，并选择要保存以供未来项目使用的资料。</p>
-<p>可用性因方案、地区和工作区设置而异。有关管理控制，请参阅<a href="https://help.openai.com/en/articles/11509118-admin-controls-security-and-compliance-for-plugins-and-apps">帮助中心</a>。</p>
-<h2>继续阅读</h2>
-<p>ChatGPT 现已成为你开展最具雄心工作的伙伴</p>
-<p>产品，2026年7月9日</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/2jmyTNjTKCj9B3jyQBjFMr/24da3865e110be70e6e93b196cfd752c/blog-art-card-option040-v001.png?w=3840&amp;q=90&amp;fm=webp" alt="工作者如何将 AI 实验转化为全新的工作方式 &gt; 封面图"></p>
-<p>工作者如何解锁全新的工作方式</p>
-<p>全球事务，2026年9月16日</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/2bA7QPTSZaJVByYG3Mwzmx/b16c8992e16bbf69eadaf54dd3a50bc8/openai-salesforce-partnership-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="OpenAI 与 Salesforce 合作——文章卡片"></p>
-<p>OpenAI 与 Salesforce 扩大合作</p>
-<p>公司，2026年12月2日</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>借助 Etched，从更好的模型迈向更快的推理</title>
-      <link>https://openai.com/index/faster-inference-with-etched</link>
-      <guid isPermaLink="true">https://openai.com/index/faster-inference-with-etched</guid>
-      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：From better models to faster inference with Etched</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openai/30bc467cf00a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openai/30bc467cf00a&amp;lang=en">English</a></p>
-<p>2026年12月18日</p>
-<h1>借助 Etched，从更好的模型迈向更快的推理</h1>
-<p>过去，为新芯片开发和优化计算内核（kernel），不仅要透彻了解目标硬件，还得花大量功夫反复实现和调优。</p>
-<p>OpenAI 与 Etched 合作，展示了我们的模型如何大幅加快这一过程：它们可以在数小时内，针对一种不在模型训练数据中的架构，自动开发并优化推理软件。</p>
-<p>在获得 Etched 编程模型和架构的文档后，我们的模型实现了一个数值计算结果准确的 Kimi-K3 Gated MLA kernel，并在 <strong>28 小时内将其优化至 roofline 性能的 97%</strong>。</p>
-<p>OpenAI 模型还能够提升 Kimi-K3-2.8T 和 DeepSeek-V3.1 等已优化模型在 Etched 硬件上的推理性能，涵盖 prefill 和 decode 两个阶段。</p>
-<p>这些初步结果展现了我们的模型将能力推广到不同计算架构的潜力。</p>
-<h2>从零开始达到接近 roofline 的性能</h2>
-<p>要为新支持的模型编写软件，我们的模型能比工程师独立完成这项工作快得多。</p>
-<p>在获得 Etched 编程模型和架构的文档后，我们的模型实现了一个数值计算结果准确的 Gated MLA kernel，并在 <strong>28 小时内将其优化至 roofline 性能的 97%</strong>。Roofline 用于根据硬件的计算能力和内存带宽限制，估算工作负载的性能上限。</p>
-<p><em>Etched 硬件上的 Kimi K3 MLA 内核达到了理论性能上限的 97%，余弦相似度大于 0.999。</em></p>
-<p>这展示了我们的模型如何加快新硬件上的开发，让原本需要团队花费数周或数月才能完成的工作，在数小时或数天内实现。</p>
-<h2>针对陌生硬件进行优化</h2>
-<p>Etched 的架构和编程环境并未包含在我们模型的训练数据中。以一份已由资深 kernel 工程师和 AI agent 优化的 Kimi-K3 实现为起点，我们的模型在 <strong>30 小时内将每颗芯片的 prefill 吞吐量提升了 14.2%</strong>。对于现代推理工作负载而言，强劲的 prefill 性能至关重要，因为这类负载处理的上下文长度和提示词规模越来越大。优化后的版本与原始版本输出几乎完全一致，余弦相似度高于 0.999。</p>
-<p><em>经过工程师优化的 Kimi K3 2.8T，prefill 吞吐量提升 14.21%，余弦相似度为 </em>&gt;0.999<em>。</em></p>
-<p>prefill 之后是 decode，也就是模型生成输出并返回给用户的推理阶段。对于 DeepSeek-V3.1 671B，我们提升了不同并发数下的 decode 性能：<strong>C=1</strong>（27%）、<strong>C=16</strong>（49%）和 <strong>C=256</strong>（116%）。</p>
-<p><em>DeepSeek-V3.1 在并发数 1、16 和 256 下的 decode 速度均有所提升，三种并发设置下的 KL 散度均不超过 0.015。</em></p>
-<p>这一方法也很好地泛化到了模型中不同类型的 kernel。对于并发数为 8 的 Kimi KDA Decode kernel，相较于工程师优化的基准版本，我们观察到性能提升了 21.25%。</p>
-<p><em>并发数为 8 时，Kimi KDA decode 性能相较于工程师基准版本提升 21.25%。</em></p>
-<p>这些结果表明，模型能够将优化技术应用于训练数据之外的硬件，并通过测量反馈找出哪些改动有效。</p>
-<p>模型能力持续提升，而跨异构计算平台泛化正成为一项重要的新技能。</p>
-<p>我们期待继续与 Etched 合作，在其扩大规模、实现量产的过程中，尽可能发挥其第一代系统的性能。</p>
-<h2>继续阅读</h2>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/1DseiFoVtbmhws33JLAEer/45e5e0720e1952f4076029fd4759ee8e/measuring-human-oversight-of-agent-mediated-ai-research-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="保持人在环：衡量由 agent 介入的 AI 研究中人类监督的程度——封面"></p>
-<p>保持人在环：衡量由 agent 介入的 AI 研究中人类监督的程度</p>
-<p>研究 · 2026年12月18日</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/1gB0I0QMS8YXfMyKBEfYW2/10d2a57e10efcfce6a372cd2e72b2686/how-we-built-intelligent-ui-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="我们如何在 ChatGPT 中构建 Intelligent UI——封面"></p>
-<p>我们如何在 ChatGPT 中构建 Intelligent UI</p>
-<p>工程 · 2026年12月18日</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/175F9SKXh3Uf5aEpDs5UIo/9649854cacade3b5fa7f78313c1f475e/chatgpt-voice-cup-card.png?w=3840&amp;q=90&amp;fm=webp" alt="ChatGPT Voice 中的实时视频——卡片图片"></p>
-<p>推出支持全双工视频的 GPT-Live-1.2</p>
-<p>发布 · 2026年12月18日</p>]]></content:encoded>
     </item>
     <item>
       <title>全球选举后报告</title>
@@ -1320,54 +1348,6 @@
 <p>2026 年 11 月 24 日</p>]]></content:encoded>
     </item>
     <item>
-      <title>Ollive AI 让代理通过 Decisions API 和 Codex 进行检查</title>
-      <link>https://openai.com/business/customer-stories/ollive-ai-decisions-api</link>
-      <guid isPermaLink="true">https://openai.com/business/customer-stories/ollive-ai-decisions-api</guid>
-      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Ollive AI keeps agents in check with the Decisions API and Codex</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openai/cf43bdf13289&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openai/cf43bdf13289&amp;lang=en">English</a></p>
-<p>2026 年 12 月 14 日</p>
-<h1>Ollive AI 让代理通过 Decisions API 和 Codex 进行检查</h1>
-<p>Ollive AI 正在为 AI 责任构建一层保险：用 Decisions API 标记潜在违规，用 Codex 测试修复方案。</p>
-<p><a href="https://openai.com/startups/">开始使用 OpenAI 构建</a></p>
-<p>公司规模：初创企业</p>
-<p>地区：北美</p>
-<p>行业：技术</p>
-<p>产品：API、Codex</p>
-<p>在 <a href="https://ollive.ai/">Ollive AI</a> 的一个医疗保健演示中，有人致电会员服务。接电话的 AI agent 没有先核实来电者身份，就报出了会员 ID。即便它报出的号码正确，也可能把它给了错误的人。</p>
-<p>“如果今天一个 agent 犯了错，由谁来承担？”Ollive AI 联合创始人兼 CTO Mohit Goyal 问道。</p>
-<p>Mohit 把 Ollive 正在构建的东西描述为“AI 责任的保险层”。对于与其合作的美国医疗保健和法律公司来说，第一步是准确了解 agent 何时违反了合同条款或遗漏了监管要求。</p>
-<p>Ollive 使用其经过形式化验证的 <a href="https://ollive.ai/blog/agent-workforce-risk-protocol/">CARE</a> 规范，借助 OpenAI 的 <a href="https://openai.com/index/decisions-api/">Decisions API⁠</a> 来对照这些要求检查一次会话中发生了什么。对于希望随着每段对话展开而大规模运行这些检查的 Mohit 来说，准确性和成本都很重要。</p>
-<blockquote>“准确性非常高，成本非常低，完全适合我们的用例。”</blockquote>
-<p>— Mohit Goyal，Ollive AI 联合创始人兼 CTO</p>
-<h2>把合同条款转化为 AI 对话规则</h2>
-<p>Ollive 连接公司已经在使用的工具（如 Langfuse 或 Braintrust）来记录其 agent 的行为。公司可以对照所在行业的规则、与特定客户约定的条款以及自身为 agent 设定的限制，来检查 agent 的对话。</p>
-<p>对于每项要求，Ollive 定义一个 Decisions API 可以根据对话回答的问题。在医疗保健演示中，问题是：agent 在分享会员 ID 之前是否核实了来电者身份？在通话后续环节才核实某人的身份，并不能撤销已经发生的泄露。</p>
-<p>Mohit 表示，Decisions API 让 Ollive 能够在单个请求中包含规则和相关对话。对他同样重要的是，它能否在一次次对话之间稳定地应用规则。他说：“我真正喜欢 Decisions API 的一点是它非常一致。”</p>
-<h2>在 Codex 中追踪隐私问题并测试修复</h2>
-<p>在医疗保健演示中，一名开发者将 Ollive 连接到 <a href="https://openai.com/codex/">Codex⁠</a>，并询问为什么 Ollive 标记了与会员服务 agent 的电话对话。Codex 检索出 Ollive 的发现，识别出涉及的隐私规则，并引用了对话的第四轮：当时 agent 报出了会员 ID。</p>
-<p>开发者添加了一项身份验证，然后在发布变更之前请 Codex 向 Ollive 发送三通模拟通话。在这三通通话中，agent 都遵守了 Ollive 评估的规则。</p>
-<p>Mohit 自己的团队也在用 Codex 构建 Ollive。他说：“我喜欢 Codex 把活干完的方式，不需要我过多地指导它。”他估计，自己所有与编码 agent 相关的工作都已经转移到 Codex 上。</p>
-<h2>借助 Decisions API 提升准确性</h2>
-<p>在另一项试点中，Ollive 将一位客户的内部评估转化为针对同一个 agent 的规则。随后，团队将 Ollive 的结果与客户自己的结果进行了比较。</p>
-<p>Mohit 表示，在该测试中，使用 Decisions API 构建的 Ollive 系统准确性高出 8%。它还为客户标记了潜在的监管违规，供其调查。</p>
-<p>在会员服务演示中，修复归结为两个步骤的顺序：先核实来电者身份，再分享 ID。借助 Ollive 和 Codex，开发者可以看到 agent 在哪里弄错了这个顺序，并在下一位客户来电之前测试它是否能正确处理。</p>
-<h2>OpenAI &lt;3 初创企业</h2>
-<p><a href="https://openai.com/leads/startup/">加入社区</a><a href="https://openai.com/startups">开始构建</a></p>
-<h2>获取 OpenAI for Business 更新</h2>
-<p>产品更新、实用指南、即将举行的活动等。</p>
-<h2>继续阅读</h2>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/7hFHaiuRbzcpJRR9SP9ojI/7ea7e178330cd87d5cd1b00891151ed5/oai_braintrust_1x1.png?w=3840&amp;q=90&amp;fm=webp" alt="Braintrust 客户故事卡片 1x1"></p>
-<p>Braintrust 如何借助 Codex 把客户请求变成代码</p>
-<p>2026 年 5 月 29 日</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5Iyi9OkFyMFbaBotaPGNin/831aeaf6475ec50c2143d46768411a5e/momentic-quiet-repeat-card.png?w=3840&amp;q=90&amp;fm=webp" alt="Momentic — 静默重复"></p>
-<p>Momentic 构建随产品变化而调整的软件测试</p>
-<p>初创企业2026 年 12 月 2 日</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/6Nl6jE7skz5Ae5kqacPdTm/c8226e2327bcea10b957b6a8dfbb0f14/Sierra-Art-Card-1080.png?w=3840&amp;q=90&amp;fm=webp" alt="Sierra | 半透明网格 | 故事卡片"></p>
-<p>Sierra 用 Codex 在 2 天内完成 3 个月的工作</p>
-<p>初创企业2026 年 12 月 4 日</p>]]></content:encoded>
-    </item>
-    <item>
       <title>在 CodeRabbit，设计师利用 Codex 将想法转化为软件</title>
       <link>https://openai.com/business/customer-stories/coderabbit-design-production-codex</link>
       <guid isPermaLink="true">https://openai.com/business/customer-stories/coderabbit-design-production-codex</guid>
@@ -1429,6 +1409,54 @@
 <p><img src="https://images.ctfassets.net/kftzwdyauwt9/5B8tYqcVtztQ9PNAvMLPLO/8f2fc1472cb497b2d2b8ff82c0c1eeba/Gondola-Option-A-Art-Card-1080x1080.png?w=3840&amp;q=90&amp;fm=webp" alt="Gondola — 卡片与主视觉"></p>
 <p>Gondola 团队借助 Codex 构建更多内容，营收翻倍</p>
 <p>2026 年 11 月 12 日</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Ollive AI 让代理通过 Decisions API 和 Codex 进行检查</title>
+      <link>https://openai.com/business/customer-stories/ollive-ai-decisions-api</link>
+      <guid isPermaLink="true">https://openai.com/business/customer-stories/ollive-ai-decisions-api</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Ollive AI keeps agents in check with the Decisions API and Codex</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openai/cf43bdf13289&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openai/cf43bdf13289&amp;lang=en">English</a></p>
+<p>2026 年 12 月 14 日</p>
+<h1>Ollive AI 让代理通过 Decisions API 和 Codex 进行检查</h1>
+<p>Ollive AI 正在为 AI 责任构建一层保险：用 Decisions API 标记潜在违规，用 Codex 测试修复方案。</p>
+<p><a href="https://openai.com/startups/">开始使用 OpenAI 构建</a></p>
+<p>公司规模：初创企业</p>
+<p>地区：北美</p>
+<p>行业：技术</p>
+<p>产品：API、Codex</p>
+<p>在 <a href="https://ollive.ai/">Ollive AI</a> 的一个医疗保健演示中，有人致电会员服务。接电话的 AI agent 没有先核实来电者身份，就报出了会员 ID。即便它报出的号码正确，也可能把它给了错误的人。</p>
+<p>“如果今天一个 agent 犯了错，由谁来承担？”Ollive AI 联合创始人兼 CTO Mohit Goyal 问道。</p>
+<p>Mohit 把 Ollive 正在构建的东西描述为“AI 责任的保险层”。对于与其合作的美国医疗保健和法律公司来说，第一步是准确了解 agent 何时违反了合同条款或遗漏了监管要求。</p>
+<p>Ollive 使用其经过形式化验证的 <a href="https://ollive.ai/blog/agent-workforce-risk-protocol/">CARE</a> 规范，借助 OpenAI 的 <a href="https://openai.com/index/decisions-api/">Decisions API⁠</a> 来对照这些要求检查一次会话中发生了什么。对于希望随着每段对话展开而大规模运行这些检查的 Mohit 来说，准确性和成本都很重要。</p>
+<blockquote>“准确性非常高，成本非常低，完全适合我们的用例。”</blockquote>
+<p>— Mohit Goyal，Ollive AI 联合创始人兼 CTO</p>
+<h2>把合同条款转化为 AI 对话规则</h2>
+<p>Ollive 连接公司已经在使用的工具（如 Langfuse 或 Braintrust）来记录其 agent 的行为。公司可以对照所在行业的规则、与特定客户约定的条款以及自身为 agent 设定的限制，来检查 agent 的对话。</p>
+<p>对于每项要求，Ollive 定义一个 Decisions API 可以根据对话回答的问题。在医疗保健演示中，问题是：agent 在分享会员 ID 之前是否核实了来电者身份？在通话后续环节才核实某人的身份，并不能撤销已经发生的泄露。</p>
+<p>Mohit 表示，Decisions API 让 Ollive 能够在单个请求中包含规则和相关对话。对他同样重要的是，它能否在一次次对话之间稳定地应用规则。他说：“我真正喜欢 Decisions API 的一点是它非常一致。”</p>
+<h2>在 Codex 中追踪隐私问题并测试修复</h2>
+<p>在医疗保健演示中，一名开发者将 Ollive 连接到 <a href="https://openai.com/codex/">Codex⁠</a>，并询问为什么 Ollive 标记了与会员服务 agent 的电话对话。Codex 检索出 Ollive 的发现，识别出涉及的隐私规则，并引用了对话的第四轮：当时 agent 报出了会员 ID。</p>
+<p>开发者添加了一项身份验证，然后在发布变更之前请 Codex 向 Ollive 发送三通模拟通话。在这三通通话中，agent 都遵守了 Ollive 评估的规则。</p>
+<p>Mohit 自己的团队也在用 Codex 构建 Ollive。他说：“我喜欢 Codex 把活干完的方式，不需要我过多地指导它。”他估计，自己所有与编码 agent 相关的工作都已经转移到 Codex 上。</p>
+<h2>借助 Decisions API 提升准确性</h2>
+<p>在另一项试点中，Ollive 将一位客户的内部评估转化为针对同一个 agent 的规则。随后，团队将 Ollive 的结果与客户自己的结果进行了比较。</p>
+<p>Mohit 表示，在该测试中，使用 Decisions API 构建的 Ollive 系统准确性高出 8%。它还为客户标记了潜在的监管违规，供其调查。</p>
+<p>在会员服务演示中，修复归结为两个步骤的顺序：先核实来电者身份，再分享 ID。借助 Ollive 和 Codex，开发者可以看到 agent 在哪里弄错了这个顺序，并在下一位客户来电之前测试它是否能正确处理。</p>
+<h2>OpenAI &lt;3 初创企业</h2>
+<p><a href="https://openai.com/leads/startup/">加入社区</a><a href="https://openai.com/startups">开始构建</a></p>
+<h2>获取 OpenAI for Business 更新</h2>
+<p>产品更新、实用指南、即将举行的活动等。</p>
+<h2>继续阅读</h2>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/7hFHaiuRbzcpJRR9SP9ojI/7ea7e178330cd87d5cd1b00891151ed5/oai_braintrust_1x1.png?w=3840&amp;q=90&amp;fm=webp" alt="Braintrust 客户故事卡片 1x1"></p>
+<p>Braintrust 如何借助 Codex 把客户请求变成代码</p>
+<p>2026 年 5 月 29 日</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5Iyi9OkFyMFbaBotaPGNin/831aeaf6475ec50c2143d46768411a5e/momentic-quiet-repeat-card.png?w=3840&amp;q=90&amp;fm=webp" alt="Momentic — 静默重复"></p>
+<p>Momentic 构建随产品变化而调整的软件测试</p>
+<p>初创企业2026 年 12 月 2 日</p>
+<p><img src="https://images.ctfassets.net/kftzwdyauwt9/6Nl6jE7skz5Ae5kqacPdTm/c8226e2327bcea10b957b6a8dfbb0f14/Sierra-Art-Card-1080.png?w=3840&amp;q=90&amp;fm=webp" alt="Sierra | 半透明网格 | 故事卡片"></p>
+<p>Sierra 用 Codex 在 2 天内完成 3 个月的工作</p>
+<p>初创企业2026 年 12 月 4 日</p>]]></content:encoded>
     </item>
     <item>
       <title>推出 GPT‑6.3 Astra</title>
@@ -1705,6 +1733,13 @@
 <p><img src="https://images.ctfassets.net/kftzwdyauwt9/1FaKIo74WEGULSjb4ooTrV/718f3bc75e7b2ddd276d43a0fc97760a/academic-researchers-art-card.png?w=3840&amp;q=90&amp;fm=webp" alt="学术研究人员 — 配图卡片"></p>
 <p>让更多科学家用上 AI</p>
 <p>研究 2026 年 11 月 16 日</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>使用 Codex 进行固件漏洞研究</title>
+      <link>https://openai.com/business/learn/firmware-vulnerability-research-with-codex</link>
+      <guid isPermaLink="true">https://openai.com/business/learn/firmware-vulnerability-research-with-codex</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Firmware Vulnerability Research With Codex</description>
     </item>
     <item>
       <title>OpenAI 与 Moonshot 合作引入早期干预措施以帮助预防暴力相关伤害</title>
@@ -2532,337 +2567,6 @@
 <p><img src="https://images.ctfassets.net/kftzwdyauwt9/4F9glSk1Ol9EvmYUT66hbC/2a16eb5c0091746b1c8a83264369cd92/cisco-cyber-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="Cisco 如何借助 OpenAI 以机器速度开展防御——封面"></p>
 <p>Cisco 如何借助 OpenAI 以机器速度开展防御</p>
 <p>2026 年 11 月 3 日</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Momentic 构建随产品变化而调整的软件测试</title>
-      <link>https://openai.com/business/customer-stories/momentic</link>
-      <guid isPermaLink="true">https://openai.com/business/customer-stories/momentic</guid>
-      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Momentic builds software tests that adapt as products change</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openai/b0b0d8a03e09&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openai/b0b0d8a03e09&amp;lang=en">English</a></p>
-<p>2026 年 12 月 2 日</p>
-<p>初创公司</p>
-<h1>Momentic 构建随产品变化而调整的软件测试</h1>
-<p>Momentic 的 agent 借助 GPT‑6.2 Sol 和 GPT‑6 Luna 测试工作流、集中排查应用 bug、诊断失败原因等，让工程师腾出精力进行构建。</p>
-<p><a href="https://openai.com/business/why-openai/startups/">开始使用 OpenAI 构建</a></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5Iyi9OkFyMFbaBotaPGNin/831aeaf6475ec50c2143d46768411a5e/momentic-quiet-repeat-card.png?w=3840&amp;q=90&amp;fm=webp" alt="深绿色罗纹纹理上的白色 Momentic 字标。"></p>
-<p>公司规模：初创公司</p>
-<p>地区：北美</p>
-<p>行业：技术</p>
-<p>产品：API</p>
-<p>120 万</p>
-<p>Momentic 测试过的 commit 数（2026 年 9 月至 11 月）</p>
-<p>15,000+</p>
-<p>2,400 多家组织使用 Momentic 的 AI QA 工程师 Mo 的 session 数（2026 年 9 月至 11 月）</p>
-<p>360 万+</p>
-<p>为客户运行的测试数（2026 年 9 月至 11 月）</p>
-<p>AI coding agent 正在帮助团队更快地生成功能、重构代码和提交 pull request，但每项变更在交付用户之前仍须验证，而大多数测试工具并未跟上这一速度。</p>
-<p>传统工具依赖与产品界面绑定的脚本，因此十分脆弱。登录流程一变、结账页面一改版，或新产品一上线，测试就会失效。原本应该为工程师节省时间的测试，反而需要他们不断维护。</p>
-<p><a href="https://momentic.ai/">Momentic</a> 的出发点有所不同。这家公司希望工程师只需描述应该发生什么，便能让系统自行确定如何执行和验证，从基于 selector 的自动化转向基于意图的验证。</p>
-<p>如今，Momentic 使用 <a href="https://openai.com/index/introducing-gpt-6-2-astra-sol/">GPT‑6.2 Sol⁠</a> 和 <a href="https://openai.com/index/introducing-gpt-6-sol-and-luna/">GPT‑6 Luna</a>，为可自行维护的测试套件提供高效的浏览器自动化能力。agent 能够诊断失败原因、修复工作流，并在产品变化时保持测试同步更新。同样的模型也驱动着 Mo——Momentic 的 AI QA 工程师。Mo 像真实用户一样使用 Web、移动端和桌面应用，在 bug 随产品发布之前将其找出。</p>
-<blockquote>“我们需要一个在生产环境中可靠、且擅长推理和遵循指令的模型。我们也非常重视规模化运行时的延迟、吞吐量和一致性。OpenAI 为我们提供了支撑企业工作负载所需的性能与成熟的运维能力。”</blockquote>
-<p>—Wei-Wei Wu，Momentic 联合创始人兼 CEO</p>
-<h2>从生成测试到自行维护测试套件</h2>
-<p>Momentic 的产品最初专注于帮助团队根据自然语言指令创建和运行单项测试。工程师描述步骤和预期结果，Momentic 则找到页面上的正确元素并检查结果。但当登录页面发生变化，或新的工作流上线时，工程师仍然必须手动更新或创建测试。</p>
-<p>如今，有了 Momentic 可自行维护的测试套件，工程师可以像往常一样推送代码，而 Momentic 则在后台工作。其 agent 会识别新的工作流，在现有工作流变化时更新测试，同时承担测试维护和发现待验证新流程的工作。</p>
-<p>Momentic 联合创始人 Jeff An 认为，这是 Momentic 在颠覆自己所在的品类。客户一直在问，为什么不直接用 AI 编写测试，而他认为，真正的区别在于测试写好之后发生什么。他希望提供的价值能达到 AI 生成测试的 10 倍，就像 Momentic 第一代产品曾力求比手动测试提升 10 倍一样。</p>
-<p>要让数千项测试与不断变化的产品保持一致，就需要理解产品的运作方式、术语，以及哪些工作流发生了变化。Momentic 的 agent 旨在随时间逐步建立这种理解，让工程师不必亲自管理每一项变化。为此，Momentic 从 GPT‑4o 起就一直基于 OpenAI 模型构建产品，而每一代模型都让其 agent 能够承担耗时更长、自主性更强的工作。</p>
-<h2>找出没人想到要测试的 bug</h2>
-<p>可自行维护的套件解决了维护问题，但套件仍然只检查那些有人想到要编写测试的流程。其余部分都意味着手动集中排查 bug：每次发布前，都要花数小时在应用中逐项点击，并编写复现步骤。</p>
-<p>因此，Momentic 构建了 Mo。这位 AI QA 工程师会对 Web、移动端或桌面应用集中排查 bug，返回自己已经复现过的 bug，并为每一项附上复现步骤、网络和控制台日志，以及视频录制。</p>
-<p>使用 Mo 时，工程师提供一个 URL 或上传移动端构建版本，然后描述应用应如何工作：流程、测试账户、数据规则等。Mo 借助 GPT‑6.2 Sol 规划测试用例，并行执行这些用例，由 GPT‑6 Luna 负责具体操作。随后，工程师可以将 bug 交给 Codex 修复，并在修复发布后让 Mo 重新测试。</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/7Lya8rpxLaDU9EIQ2LHjsZ/67c19fcc1e80eb21d3a3fa736780ebc9/Desktop-Light.png?w=3840&amp;q=90&amp;fm=webp" alt="coding agent 构建并修复应用，同时 Mo 规划测试、探索用户流程、检查 bug，并将发现反馈给 coding agent。"></p>
-<p>为了解与其他 agent 相比 Mo 能发现多少真实 bug，Momentic 构建了公开 benchmark QA Bench。各 agent 获得相同的任务说明和时间限制，在无法访问源代码的情况下测试四款热门开源应用，再根据人工标注的 bug 为报告评分。在该 benchmark 中，Mo 最终发现的已标注 bug 数量，是 Claude Code 最佳配置的 4.6 倍。</p>
-<h2>Momentic 的 agent 如何协作</h2>
-<p>Momentic 最初的 agent 各自负责单项工作，例如 Locator 负责在页面上找到正确元素，Assertion 负责检查预期条件是否成立。这些早期 agent 如今已成为 Momentic 所有产品的基础，Mo 也不例外。</p>
-<p>如今，Momentic 的产品包含二十四个以上的 sub-agent，各自专注于测试的不同环节：视觉理解、功能正确性评估、element grounding、视频推理等。</p>
-<p>Mo 依赖其中许多 agent。在一次 session 中，它们会规划测试用例、操作应用、判断实际发生的情况是否符合预期，并在报告每个 bug 之前先将其复现。从处理每次点击的 agent，到决定下一步测试什么的推理过程，底层都由 OpenAI 模型驱动。</p>
-<h2>运行测试、诊断失败原因并进行修复</h2>
-<p>Momentic 的自行维护方案以三类 agent 为核心：AI action、failure categorization 和 autohealing。</p>
-<p>使用 AI Action agent 时，工程师只需说明目标。agent 随后会确定步骤，并适应当前界面。像“使用这些凭据登录”这样的指令，无论流程需要点击三次还是五次都能奏效，因为 agent 会在界面变化时始终围绕目标执行。该 agent 的当前版本 AI Action V3 能规划流程、缓存已确定的步骤，并在失败时自行修复，同时确保用户意图得到保留，不放过任何回归问题。</p>
-<p>测试失败的原因，可能是产品 bug、预期内的 UI 变化、第三方服务中断、不稳定的依赖，或测试已不再符合预期行为。Momentic 的 categorization agent 会检查截图和日志，为团队提供更清晰的问题信号。</p>
-<p>当 Momentic 检测到预期内的产品变化时，autohealing agent 会更新测试，使其符合预期状态。这些 agent 运行的工作流可能持续数分钟，需要使用多种工具、检查不断变化的产品状态，并在必要时请人介入。</p>
-<h2>从 bug 到回归测试</h2>
-<p>即使 Mo 发现了 bug，且修复已经发布，下次重构时它仍可能再次出现，直到客户发现才有人察觉。因此，Mo 不会止步于发现 bug。当它在关键用户流程中找到 bug 时，工程师可以要求它将这个 bug 转化为回归测试。</p>
-<p>Mo 可以编写、运行和维护传统的回归测试，在团队每次发布时检查产品的核心流程。这些测试会在首次运行后缓存已确定的步骤，使重复运行保持快速、低成本。产品变化时，Mo 会更新测试，而不是让工程师手动修复，从而彻底闭合这一循环，让工程师能够继续构建。</p>
-<h2>让测试跟上 AI 开发的步伐</h2>
-<p>相较于传统工具，Momentic 第一代 AI 原生测试帮助团队更快地创建测试，并缩短测试周期。但随着更多团队采用 AI 编程工具，Momentic 发现一个新的可靠性问题正在出现：验证层也必须变得更加自主。</p>
-<p>如果团队能够更快地生成和发布代码，就需要能跟上产品变化速度的系统，而不是在其他地方制造维护负担。</p>
-<p>Momentic 通过让测试适应产品变化，并将真实 bug 与 UI 变化或第三方服务中断引起的失败区分开来，解决这种维护负担。</p>
-<p>对 Momentic 而言，目标是让工程师对交付的成果有信心，而不必整天编写和维护测试。借助驱动 agent 的 OpenAI 模型，Momentic 构建了每一家软件工厂都至关重要的验证层。</p>
-<h2>OpenAI &lt;3 初创公司</h2>
-<p><a href="https://openai.com/leads/startup/">加入社区</a><a href="https://openai.com/startups">开始构建</a></p>
-<h2>获取 OpenAI for Business 最新动态</h2>
-<p>产品更新、实用指南、近期活动，以及更多内容。</p>
-<h2>继续阅读</h2>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/7iOVHxyFPDjoiis8ttmEaU/d58e2c508fb4c5fa20c253fa912651ef/netomi-texture-b-art-card.png?w=3840&amp;q=90&amp;fm=webp" alt="Netomi——纹理 B 艺术卡片"></p>
-<p>Netomi 为企业开启 agentic web</p>
-<p>初创公司2026 年 11 月 30 日</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/1rKCtFRlZxa18NisCqmSuN/c4f5753f8abe609e472aec9c0f2ec199/richpanel-cover.png?w=3840&amp;q=90&amp;fm=webp" alt="Richpanel——封面"></p>
-<p>Richpanel 帮助企业在 30 天内将 50% 的客服工作自动化</p>
-<p>初创公司2026 年 11 月 23 日</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5B8tYqcVtztQ9PNAvMLPLO/8f2fc1472cb497b2d2b8ff82c0c1eeba/Gondola-Option-A-Art-Card-1080x1080.png?w=3840&amp;q=90&amp;fm=webp" alt="Gondola——艺术卡片与头图"></p>
-<p>Gondola 团队借助 Codex 构建更多成果，收入翻倍</p>
-<p>初创公司2026 年 11 月 12 日</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>让更多人能在 ChatGPT 中用上 dots</title>
-      <link>https://openai.com/index/bringing-dots-to-more-people-in-chatgpt</link>
-      <guid isPermaLink="true">https://openai.com/index/bringing-dots-to-more-people-in-chatgpt</guid>
-      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Bringing dots to more people in ChatGPT</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openai/02aec8b53abe&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openai/02aec8b53abe&amp;lang=en">English</a></p>
-<h1>让更多人能在 ChatGPT 中用上 dots</h1>
-<p>现在，借助 ChatGPT Plus，你将拥有一位能力出众、积极主动的助手。</p>
-<p>我们正在全球范围内把 dots 推向 ChatGPT Plus，并将可用范围扩展到欧洲经济区（EEA）、英国和瑞士。如今，dots 已在全球的 Plus、Pro、Business Standard 和 Business Premium 套餐中可用，并在 ChatGPT Enterprise 中默认启用。</p>
-<p>Dots 是能力出众、积极主动的个人助理，能够承担持续性的职责。它们会了解什么对你重要，按你的方式把事情办成，并在你开口之前主动想办法帮忙。</p>
-<p>在日常生活中，你的 dot 会：</p>
-<ul><li>通过察觉网络账单的意外上涨、寻找更划算的资费，帮你省钱。</li><li>注意到你几周前买的电视正在促销、便宜了 $300，核对商家的保价政策，并在你批准后发起退款申请。</li><li>在多个网站上留意符合你预算和偏好的公寓。</li><li>发现你正在筹办的志愿者活动存在日程冲突，并帮忙重新安排班次。</li><li>帮你搭建网站、制作发布视频，让你的副业顺利起步，并在业务成长过程中持续寻找线索。</li></ul>
-<p>在工作中，这种同样的主动帮忙意味着你的 dot 可以：</p>
-<ul><li>在一夜之间找到一个有潜力的线索，并帮你调整提案话术、更新演示文稿、剪辑一段简短 demo，以及找出能助你赢下这笔交易的合作伙伴。</li><li>标记出可能扰乱你发布计划的 bug，并在公告发出前帮你修好它。</li><li>通过跟踪你对每位潜在客户许下的承诺、标记陷入沉寂的交易，并起草能接着上次进度继续推进的跟进内容，让你的销售管线保持流动。</li></ul>
-<p>你的 dot 会察觉需要完成的事并帮忙处理，让你能专注于自己真正在意的事情。</p>
-<p>我们还在为所有 Plus、Pro 和 Business 用户推出更新后的移动端体验，让你更快抵达自己的 dot 以及你最常用的 ChatGPT 功能。你可以把喜欢的功能固定到标签栏，还可以点进新的 More 标签页，发现 ChatGPT 更多的能力。</p>
-<h2>dots 有哪些新变化</h2>
-<p>自 <a href="https://openai.com/index/introducing-dots/">9 月推出 dots⁠</a> 以来，我们扩充了为其提供支持的模型家族，并让它们更快、更可靠。你的 dot 更善于遵循你的指令，也更记得你习惯的工作方式。它还更懂得何时该跟进到底、何时该向你确认。它不太会再询问你已经给过的许可，同时在采取重要行动前仍会与你确认——因此它按你的条件行事。</p>
-<p>我们还新增了一些方式，让你查看 dot 正在处理什么、让它替你完成结账，并在一天中随时联系到它。</p>
-<ul><li><strong>安全登录并结账。</strong>在你的 dot 的云电脑上登录网站，现在要顺畅、可靠得多。经你批准，你的 dot 可以填入保存在你个人 1Password 保险库或 ChatGPT 密码管理器中的登录信息。它还能用 ChatGPT Wallet 替你完成购买和结账——ChatGPT Wallet 是我们与 American Express、Chase、Mastercard 和 Visa 合作打造的。每笔购买都由你审阅并批准，Wallet 会对你实际的卡信息保密，既不让你的 dot 看到，也不让商家看到。Wallet 面向美国的 ChatGPT Plus 和 Pro 用户开放。</li><li><strong>在更多地方联系到你的 dot。</strong>今天，你可以在 ChatGPT 或 Slack 中找到你的 dot，在 ChatGPT 里或通过 Apple CarPlay 给它打电话；如果你是符合条件的 Pro 用户，还可以通过 iMessage 或 RCS 给它发短信。不久之后，你的 dot 将拥有自己的电子邮件地址。这样你就能把一封邮件里的报价转发给它，得到它与其他方案对比的答复；或者把它抄送到安排日程的邮件串里，找出对所有人都合适的时间。我们还在努力让你的 dot 在会议中帮上忙：记笔记、私下回答你的问题，或在会议进行中主动标记问题，并趁你还在发言时就开始准备后续事项。</li><li><strong>查看你的 dot 正在做什么。</strong>在 ChatGPT 应用中点开 dot 的个人资料页，就能看到它在 ChatGPT、Slack 和短信中正在推进什么，以及它在后台关注着什么。你还可以查看最近的结果，并删除不再希望它处理的任务。</li></ul>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/6Hy4HyCRwvQNIXllblDW7/756d37b45414e02335de65588cbfb54b/activity-view.png?w=3840&amp;q=90&amp;fm=webp" alt="Activity View 展示了正在进行中的任务，以及一次延迟送达的柜子配送的进度。"></p>
-<p>看看你的 dot 正在做什么，以及它在后台留意着什么。</p>
-<h2>Dots 与你已经在用的应用和网站协同</h2>
-<p>你的 dot 可以利用你选择连接的应用中的上下文，发现你可能错过的变化，并在你开口之前把它们标记出来。你可以连接来自 Google、Microsoft 或 iCloud 的电子邮件和日历，并添加 Google Drive 来管理你的文件。</p>
-<p>你的 dot 还可以利用你选择通过 Health、Finances 等 ChatGPT 插件分享的信息。比如在你备战人生第一个 5K 而日程发生变化时，它可能会建议一个更合适的训练时间；或者标记出某个悄悄涨价的订阅。</p>
-<p>我们正与合作伙伴一起，让你的 dot 能处理日常事务。你可以让它通过 OpenTable 预订餐厅、通过 Instacart 订购杂货、从 DoorDash 点晚餐，或者从 Walmart、Best Buy 或 Shop<em>.</em> 补货必需品、挑选完美的礼物。在工作中，你的 dot 可以在 Figma 里做设计、从 HubSpot 和 Atlassian 拉取更新，或者把文件上传到 Microsoft Sharepoint 或 Google Drive。以下是你的 dot 可以使用的众多应用和网站中的一部分：</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/4EYuhpV89dxtdME5g8DEsi/bbcd218f7265bb9099f09d673ec90069/opentable_wordmark-color.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/6dKrNPQD2YkkI69cn4vMVH/0c250316195a08417c3acb770775c295/best-buy-logo.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/4FGKBNKKF18T2szi0iQZ2m/cc31127a05f820658a1ca4991d06cf43/canva_wordmark-color.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/4UVxNaR6qYVsbvc5OnEh53/ff6e4ec0ebb3fd9f1918f04bd7e2a33f/sharepoint.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5A6dIWaoyOyOqvlPwK23h6/9607835365be5123d9d50a4d124f47bd/mercari.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/11h4qZHFTKNcoRKyTRi7Ht/6c10f9552192b181ac6b51f4acc1448c/jb-hi-fi-logo.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/2dvda3TLGHnWEOsGd8khai/c8f361bf8d53f0c87921018fb92525da/ixigo.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/6IZRHM1uvBK1461snvhiIW/dc5c2512916367609aae784c862c428b/doordash_wordmark-color.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/4TxXvg3AvLGtbso9lbmb4U/0e15baf644b2c7900439a222963b462d/iCloud_Mail_1024x1024.png" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5sVFk5ldtE2xPX2F5pG6s6/9a11e1fb46dcbd5e8eb792553124b12b/dropbox_wordmark-solid.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/EfG8Ed4CwjLkOO7DQZktJ/e8570624484214c44d0e19807c844405/seek-logo.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/2GY9FXUyNivvzzTrEYhjFy/18251c72f352b24d1659fb07e16cc2a2/bunnings-logo.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/592p5OcVSZTDBcsaDRNsvL/88059a3ba8f0c4ad7fd160584dca6613/gumtree-logo.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/4EYuhpV89dxtdME5g8DEsi/bbcd218f7265bb9099f09d673ec90069/opentable_wordmark-color.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/6dKrNPQD2YkkI69cn4vMVH/0c250316195a08417c3acb770775c295/best-buy-logo.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/4FGKBNKKF18T2szi0iQZ2m/cc31127a05f820658a1ca4991d06cf43/canva_wordmark-color.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/4UVxNaR6qYVsbvc5OnEh53/ff6e4ec0ebb3fd9f1918f04bd7e2a33f/sharepoint.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5A6dIWaoyOyOqvlPwK23h6/9607835365be5123d9d50a4d124f47bd/mercari.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/11h4qZHFTKNcoRKyTRi7Ht/6c10f9552192b181ac6b51f4acc1448c/jb-hi-fi-logo.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/2dvda3TLGHnWEOsGd8khai/c8f361bf8d53f0c87921018fb92525da/ixigo.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5aL2SaUVWDnCAz5LGkct7G/3884b6b331b70d80f4b4cbd454b5e026/instacart_wordmark-color.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5AcwwoIQc2lCaYk4rj65zW/e944b0fe90d6e0649bc25b43bd8725df/logo-primary.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/7fKbF8xGE2HOhJ0fJOXfV9/f88ebe20e503d5d57d4f65653e9248b7/figma-wordmark-monochrome.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/3OKhQv3zkBMbwQSEHP1akF/31c51938ad5f18b9ba672ab14a5f13a2/atlassian_wordmark-color.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/4Fudl2KHW2ll0vPTRIQuW2/f1a4c3de1529acf42f56fac68b736627/olive-young-official.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5CnsVhn0yqeG1zbslRtfWy/b53683bc3be47ea0f7a31cc8b964a674/carrefour.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/2LTmgWyJUF3thvn5GRPNvn/c8b4902d2ea4c2ce66efb1d26b4c4293/zepto-logo.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/1t7eF0ZNEZZyAq7xz4Fnbo/9f800108c094835f95f82397bcda30af/walmart-logo.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/2QNYJxoXffDFcWMb1GyPjC/b13fad04b46185b717a74110eab3d039/outlook.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/1MAR5Idb6IgDbiLSg3UdCH/b3a842ac46f1de62dcf25b47a344ae91/hubspot_wordmark-color.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/6DX9VrF1ayT0NbPd98OYjD/42ac7127b79e36a27ac05423d4cf3f86/nol-logo.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/1wH9lt1DjR4k4ukUzuEgFV/1c37a66e95879740a7a7f80fee03471e/musinsa.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5HEF2ukXGaocZnAr3QWdFw/8d748f5ed462ef1cfa54a5ad037b223d/makemytrip.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5aL2SaUVWDnCAz5LGkct7G/3884b6b331b70d80f4b4cbd454b5e026/instacart_wordmark-color.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5AcwwoIQc2lCaYk4rj65zW/e944b0fe90d6e0649bc25b43bd8725df/logo-primary.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/7fKbF8xGE2HOhJ0fJOXfV9/f88ebe20e503d5d57d4f65653e9248b7/figma-wordmark-monochrome.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/3OKhQv3zkBMbwQSEHP1akF/31c51938ad5f18b9ba672ab14a5f13a2/atlassian_wordmark-color.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/4Fudl2KHW2ll0vPTRIQuW2/f1a4c3de1529acf42f56fac68b736627/olive-young-official.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5CnsVhn0yqeG1zbslRtfWy/b53683bc3be47ea0f7a31cc8b964a674/carrefour.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/2LTmgWyJUF3thvn5GRPNvn/c8b4902d2ea4c2ce66efb1d26b4c4293/zepto-logo.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/6IZRHM1uvBK1461snvhiIW/dc5c2512916367609aae784c862c428b/doordash_wordmark-color.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/4TxXvg3AvLGtbso9lbmb4U/0e15baf644b2c7900439a222963b462d/iCloud_Mail_1024x1024.png" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5sVFk5ldtE2xPX2F5pG6s6/9a11e1fb46dcbd5e8eb792553124b12b/dropbox_wordmark-solid.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/EfG8Ed4CwjLkOO7DQZktJ/e8570624484214c44d0e19807c844405/seek-logo.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/2GY9FXUyNivvzzTrEYhjFy/18251c72f352b24d1659fb07e16cc2a2/bunnings-logo.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/592p5OcVSZTDBcsaDRNsvL/88059a3ba8f0c4ad7fd160584dca6613/gumtree-logo.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/4EYuhpV89dxtdME5g8DEsi/bbcd218f7265bb9099f09d673ec90069/opentable_wordmark-color.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/6dKrNPQD2YkkI69cn4vMVH/0c250316195a08417c3acb770775c295/best-buy-logo.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/4FGKBNKKF18T2szi0iQZ2m/cc31127a05f820658a1ca4991d06cf43/canva_wordmark-color.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/4UVxNaR6qYVsbvc5OnEh53/ff6e4ec0ebb3fd9f1918f04bd7e2a33f/sharepoint.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5A6dIWaoyOyOqvlPwK23h6/9607835365be5123d9d50a4d124f47bd/mercari.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/11h4qZHFTKNcoRKyTRi7Ht/6c10f9552192b181ac6b51f4acc1448c/jb-hi-fi-logo.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/2dvda3TLGHnWEOsGd8khai/c8f361bf8d53f0c87921018fb92525da/ixigo.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/6IZRHM1uvBK1461snvhiIW/dc5c2512916367609aae784c862c428b/doordash_wordmark-color.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/4TxXvg3AvLGtbso9lbmb4U/0e15baf644b2c7900439a222963b462d/iCloud_Mail_1024x1024.png" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5sVFk5ldtE2xPX2F5pG6s6/9a11e1fb46dcbd5e8eb792553124b12b/dropbox_wordmark-solid.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/EfG8Ed4CwjLkOO7DQZktJ/e8570624484214c44d0e19807c844405/seek-logo.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/2GY9FXUyNivvzzTrEYhjFy/18251c72f352b24d1659fb07e16cc2a2/bunnings-logo.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/592p5OcVSZTDBcsaDRNsvL/88059a3ba8f0c4ad7fd160584dca6613/gumtree-logo.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/3OKhQv3zkBMbwQSEHP1akF/31c51938ad5f18b9ba672ab14a5f13a2/atlassian_wordmark-color.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/1t7eF0ZNEZZyAq7xz4Fnbo/9f800108c094835f95f82397bcda30af/walmart-logo.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/2QNYJxoXffDFcWMb1GyPjC/b13fad04b46185b717a74110eab3d039/outlook.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/1MAR5Idb6IgDbiLSg3UdCH/b3a842ac46f1de62dcf25b47a344ae91/hubspot_wordmark-color.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/6DX9VrF1ayT0NbPd98OYjD/42ac7127b79e36a27ac05423d4cf3f86/nol-logo.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/1wH9lt1DjR4k4ukUzuEgFV/1c37a66e95879740a7a7f80fee03471e/musinsa.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5HEF2ukXGaocZnAr3QWdFw/8d748f5ed462ef1cfa54a5ad037b223d/makemytrip.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5aL2SaUVWDnCAz5LGkct7G/3884b6b331b70d80f4b4cbd454b5e026/instacart_wordmark-color.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5AcwwoIQc2lCaYk4rj65zW/e944b0fe90d6e0649bc25b43bd8725df/logo-primary.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/7fKbF8xGE2HOhJ0fJOXfV9/f88ebe20e503d5d57d4f65653e9248b7/figma-wordmark-monochrome.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/3OKhQv3zkBMbwQSEHP1akF/31c51938ad5f18b9ba672ab14a5f13a2/atlassian_wordmark-color.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/4Fudl2KHW2ll0vPTRIQuW2/f1a4c3de1529acf42f56fac68b736627/olive-young-official.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5CnsVhn0yqeG1zbslRtfWy/b53683bc3be47ea0f7a31cc8b964a674/carrefour.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/2LTmgWyJUF3thvn5GRPNvn/c8b4902d2ea4c2ce66efb1d26b4c4293/zepto-logo.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/1t7eF0ZNEZZyAq7xz4Fnbo/9f800108c094835f95f82397bcda30af/walmart-logo.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/2QNYJxoXffDFcWMb1GyPjC/b13fad04b46185b717a74110eab3d039/outlook.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/1MAR5Idb6IgDbiLSg3UdCH/b3a842ac46f1de62dcf25b47a344ae91/hubspot_wordmark-color.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/6DX9VrF1ayT0NbPd98OYjD/42ac7127b79e36a27ac05423d4cf3f86/nol-logo.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/1wH9lt1DjR4k4ukUzuEgFV/1c37a66e95879740a7a7f80fee03471e/musinsa.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5HEF2ukXGaocZnAr3QWdFw/8d748f5ed462ef1cfa54a5ad037b223d/makemytrip.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/EfG8Ed4CwjLkOO7DQZktJ/e8570624484214c44d0e19807c844405/seek-logo.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/4EYuhpV89dxtdME5g8DEsi/bbcd218f7265bb9099f09d673ec90069/opentable_wordmark-color.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5AcwwoIQc2lCaYk4rj65zW/e944b0fe90d6e0649bc25b43bd8725df/logo-primary.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5sVFk5ldtE2xPX2F5pG6s6/9a11e1fb46dcbd5e8eb792553124b12b/dropbox_wordmark-solid.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/6DX9VrF1ayT0NbPd98OYjD/42ac7127b79e36a27ac05423d4cf3f86/nol-logo.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/11h4qZHFTKNcoRKyTRi7Ht/6c10f9552192b181ac6b51f4acc1448c/jb-hi-fi-logo.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/2LTmgWyJUF3thvn5GRPNvn/c8b4902d2ea4c2ce66efb1d26b4c4293/zepto-logo.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5aL2SaUVWDnCAz5LGkct7G/3884b6b331b70d80f4b4cbd454b5e026/instacart_wordmark-color.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/4TxXvg3AvLGtbso9lbmb4U/0e15baf644b2c7900439a222963b462d/iCloud_Mail_1024x1024.png" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/1MAR5Idb6IgDbiLSg3UdCH/b3a842ac46f1de62dcf25b47a344ae91/hubspot_wordmark-color.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5A6dIWaoyOyOqvlPwK23h6/9607835365be5123d9d50a4d124f47bd/mercari.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5CnsVhn0yqeG1zbslRtfWy/b53683bc3be47ea0f7a31cc8b964a674/carrefour.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/3OKhQv3zkBMbwQSEHP1akF/31c51938ad5f18b9ba672ab14a5f13a2/atlassian_wordmark-color.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/6IZRHM1uvBK1461snvhiIW/dc5c2512916367609aae784c862c428b/doordash_wordmark-color.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/2QNYJxoXffDFcWMb1GyPjC/b13fad04b46185b717a74110eab3d039/outlook.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/4UVxNaR6qYVsbvc5OnEh53/ff6e4ec0ebb3fd9f1918f04bd7e2a33f/sharepoint.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/4Fudl2KHW2ll0vPTRIQuW2/f1a4c3de1529acf42f56fac68b736627/olive-young-official.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/592p5OcVSZTDBcsaDRNsvL/88059a3ba8f0c4ad7fd160584dca6613/gumtree-logo.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/EfG8Ed4CwjLkOO7DQZktJ/e8570624484214c44d0e19807c844405/seek-logo.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/1t7eF0ZNEZZyAq7xz4Fnbo/9f800108c094835f95f82397bcda30af/walmart-logo.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/4FGKBNKKF18T2szi0iQZ2m/cc31127a05f820658a1ca4991d06cf43/canva_wordmark-color.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/3OKhQv3zkBMbwQSEHP1akF/31c51938ad5f18b9ba672ab14a5f13a2/atlassian_wordmark-color.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/2GY9FXUyNivvzzTrEYhjFy/18251c72f352b24d1659fb07e16cc2a2/bunnings-logo.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5HEF2ukXGaocZnAr3QWdFw/8d748f5ed462ef1cfa54a5ad037b223d/makemytrip.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/6DX9VrF1ayT0NbPd98OYjD/42ac7127b79e36a27ac05423d4cf3f86/nol-logo.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/6dKrNPQD2YkkI69cn4vMVH/0c250316195a08417c3acb770775c295/best-buy-logo.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/7fKbF8xGE2HOhJ0fJOXfV9/f88ebe20e503d5d57d4f65653e9248b7/figma-wordmark-monochrome.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/EfG8Ed4CwjLkOO7DQZktJ/e8570624484214c44d0e19807c844405/seek-logo.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/1wH9lt1DjR4k4ukUzuEgFV/1c37a66e95879740a7a7f80fee03471e/musinsa.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/2dvda3TLGHnWEOsGd8khai/c8f361bf8d53f0c87921018fb92525da/ixigo.svg" alt=""></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/5A6dIWaoyOyOqvlPwK23h6/9607835365be5123d9d50a4d124f47bd/mercari.svg" alt=""></p>
-<p>你可以在 <a href="https://chatgpt.com/plugins">Plugin directory</a> 中浏览 ChatGPT 里 10,000+ 个插件的完整列表。我们也在与更多网站提供商合作，让你的 dot 能在没有插件的网站上使用它的云电脑。</p>
-<h2>你的 dot，按你的条件</h2>
-<p>一个助手要真正有用，你必须能安心地把对自己重要的事情托付给它。正因如此，我们从一开始就把<a href="https://openai.com/index/how-we-build-safety-security-and-privacy-into-dots/">隐私、安全和保障构建进 dots⁠</a>。</p>
-<p>在把 dots 带给更多人的同时，我们持续测试并改进内建于其中的安全防护。我们把从测试中学到的东西用于强化安全检查，帮助 dots 遵循你的指令，例如起草一封邮件并等你批准后再发送。我们的 dots <a href="https://deploymentsafety.openai.com/expanding-dots-to-chatgpt-plus">system card</a> 分享了更多关于我们如何测试这些防护的内容。</p>
-<p>我们还将推出新的 <a href="https://openai.com/security-and-privacy/dots-privacy/">dots Privacy Center⁠</a>，让你更容易理解并管理自己的隐私选择——从 dots 能访问什么、能做什么，到你的信息如何被使用。</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/1qMkAuhkaT4lfLZjm73paq/965c6cd6939abb8b113606302db4eed0/privacy.png?w=3840&amp;q=90&amp;fm=webp" alt="隐私控制让用户可以卸载插件、设置指令，并在发送前批准一封邮件。"></p>
-<h2>Dots 正在为各种规模的企业提供动力</h2>
-<p>Dots 现已在所有 ChatGPT Business 席位类型中可用，并在 Enterprise 工作空间中默认开启，让各种规模的企业都能使用属于自己的主动型助手——它还能在组织内充当一名团队成员。</p>
-<p>在小企业，我们已经看到老板们用 dots 处理日常运营、巩固客户关系、掌握业务表现，并把握新的商业机会。他们的 dots 正帮助他们拓展到新的门店、把产品推向市场、开发新的优惠方案，并领先于客户需求——同时让日常工作和承诺保持在正轨上。有了 dots 帮忙让业务持续运转，老板们就有更多余力去匹配自己的雄心——并把心中构想的事业做大。</p>
-<p>在更大的公司里，dots 正在承担持续性的职责。</p>
-<ul><li>Dots 正在帮助<strong>工程师</strong>跟上软件维护。在 bug bash 期间，dots 会分诊报告、运行测试并更新 Linear 工单，让工程师能更早开始修复。</li><li>对<strong>财务团队</strong>，dots 会在月末收集各部门预算并标记差异，省出更多时间去调查数字为何对不上。</li><li>对<strong>发布负责人</strong>，dots 会跟踪跨团队的决策并起草活动更新，让面向客户的公告反映最新的计划。</li></ul>
-<p>对高管而言，dots 能穿透 Slack 和电子邮件的噪音，帮他们为会议做准备，并标记出团队正等着他们做的决策。它们会汇总自上次沟通以来的变化，并在后台研究尚未解决的问题。领导者可以把会议时间花在倾听和权衡取舍上，而不是用来补进度。</p>
-<blockquote>“我的 dot 在我醒来之前就开始工作了。早间简报会告诉我今天要见谁、上次我们承诺了什么，以及我今天需要做什么。”</blockquote>
-<p>Shane Swanson, GTM Manager, Legora</p>
-<blockquote>“我的 dot 大概每天帮我在工作附带的事务性工作上省下一小时以上——跟进电子邮件、Slack 和各种后续事项。这让我有更多空间去做那些本来很难挤进去的工作。它改变了我可以对什么说‘好’。”</blockquote>
-<p>Chinmay Jaju, Director, AI Partnerships, Zendesk</p>
-<blockquote>“我把 dot 当作我的 Chief of Staff，用它分诊请求、安排日程、跟踪后续事项，并帮忙协调 SecuriNav 的开发——那是我们正在为小企业和初创公司打造的网络安全平台。我最喜欢的一点是，我这个忙碌的生意人脑子里冒出什么就能直接丢给它，而它可以同时处理好几件事，不需要我逐个管理每个对话。”</blockquote>
-<p>Shawn Thornton, CEO and Founder, Smart Biz IT</p>
-<blockquote>“我的 dot 在 The Den 真是改变游戏规则般的存在。我们同时有太多事情在进行，当有事情被漏掉或截止日期临近时，它会提醒我。我不必再把所有事都记在脑子里。”</blockquote>
-<p>Chandler Lipe, Founder and CEO, The Den</p>
-<blockquote>“我的 dot 会标记我邮件和日历邀请里的可疑链接。单是这一点就已经值了。每周一，它还会给我一份简短的一周计划，让我看清哪些事需要我、哪些该交办出去、哪些有风险。作为一名总监，这是我最受益的地方。”</blockquote>
-<p>Bryan Ribao, Director of Performance Management, Webistry</p>
-<blockquote>“有了 dots，我可以设定一个目标，然后让它自己干。事情就能完成，我不必盯着每一个步骤。我可以让它调查一个问题、收集上下文，再带着结果回来，然后由我决定什么方案合理。Dots 帮我把我以前根本腾不出手做的工作推进到底。”</blockquote>
-<p>Dan Knox, VP, Engineering - Marketplace, G2</p>
-<h2>开始使用 dots</h2>
-<p>Dots 包含在 ChatGPT Plus、Pro 和 Business 套餐中，使用额度已暂时延长。如果你的 dot 需要在 Codex 或 ChatGPT Work 中启动或管理任务，例如分析你电脑上的文件，这部分工作会照常计入你套餐的使用额度。</p>
-<p>Enterprise 团队可以免费试用 dots 至 2027 年 1 月 13 日。这让团队有时间评估 dots 能在哪些方面提供帮助、了解你的团队需要哪些控制措施，并在 1 月 14 日开始计费前规划如何部署它们。<a href="https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/#citation-bottom-1">1</a></p>
-<ul><li><a href="https://chatgpt.com/dots">认识你的 dot</a></li></ul>
-<h2>脚注</h2>
-<ul><li>1 由 dot 启动的 ChatGPT Work 与 Codex 线程仍计入你现有的使用额度，并在适用时按你现有的费率计费。</li></ul>]]></content:encoded>
-    </item>
-    <item>
-      <title>OpenAI 与 AWS 在 re:Invent 上扩大合作</title>
-      <link>https://openai.com/index/openai-aws-reinvent-2026</link>
-      <guid isPermaLink="true">https://openai.com/index/openai-aws-reinvent-2026</guid>
-      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：OpenAI and AWS expand partnership at re:Invent</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openai/0578a492dd71&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openai/0578a492dd71&amp;lang=en">English</a></p>
-<h1>OpenAI 与 AWS 在 re:Invent 上扩大合作</h1>
-<p>今天，我们正在扩大与 AWS 的合作，通过 Amazon Bedrock 上的 Cyber 模型、面向符合条件客户的 credits，以及联合工程支持，帮助企业强化网络防御并把 AI 投入生产。在 Bedrock 上运行不到 6 个月，OpenAI 模型的增长速度已超过任何其他提供商。</p>
-<p>上个月，我们让企业更容易通过 <a href="https://openai.com/index/chatgpt-enterprise-aws-marketplace/">AWS Marketplace 购买 ChatGPT Enterprise</a>。这是我们与 AWS 更广泛合作的一部分：帮助客户在他们已经信任的环境中运用 OpenAI。开发者可以使用 Astra 及我们的其他前沿模型进行构建，并在 Amazon Bedrock 上使用 Codex。Amazon Bedrock Managed Agents for OpenAI 已进入公开预览，帮助团队构建能够在更长任务中保持上下文的 agent。AWS 工程团队正在使用 Codex 构建内部工具，并让代码变更持续通过审查。</p>
-<p>符合条件的 AWS 客户现在可以通过 Daybreak Red 使用 <a href="https://openai.com/index/introducing-gpt-6-cyber/">GPT‑6 Cyber</a>，并通过 Daybreak Blue 使用 GPT‑6 Sol 和 GPT‑6 Luna，以发现其应用中可利用的漏洞并测试防御能力。GPT‑6.2 Cyber 即将登陆 Bedrock，在网络任务上表现更强，token 使用更高效。</p>
-<p>例如，JPMorgan Chase 正把 OpenAI 的 Cyber 模型用于 Amazon Bedrock 上的红队演练与渗透测试。该银行的安全团队希望更快地从发现潜在弱点推进到评估应对方案。最终由团队决定要做出哪些变更。</p>
-<p><a href="https://openai.com/business/partners/aws/#daybreak-credit-interest">为帮助团队开始使用 Daybreak⁠</a>，我们向关键服务行业中符合条件的 AWS 客户提供最高 2500 万美元由 OpenAI 出资的 AWS credits。每个符合条件的客户可获得 50,000 美元的 credits，用于 Amazon Bedrock 上符合条件的 Daybreak 模型。Credits 将于 2027 年 3 月 31 日到期。</p>
-<p>我们还将把用于代码漏洞的 AWS Continuum 与 Daybreak 连接起来，帮助团队决定哪些漏洞需要优先处理，并在修复上线前进行测试。一个可访问客户记录的对外服务中的缺陷，可能需要立即修复；而同样的缺陷在隔离测试环境中可能根本不可达。AWS Continuum 会使用来自客户 AWS 环境的证据（包括网络路径和访问权限），在确定优先级之前验证哪些漏洞可被利用。这有助于安全团队判断某项风险是否严重到值得打断已排期的工程工作。</p>
-<p>拥有 AWS Continuum 访问权限的开发者，可以通过 Daybreak 把一项发现及其背后的证据带入 Codex。当 Continuum 提出补丁时，开发者可以将其适配到受影响的代码，并测试它在修复漏洞的同时是否保留了客户所依赖的行为。在决定是否合并之前，开发者可以同时看到这次修复为何重要，以及测试结果说明了什么。</p>
-<blockquote>“作为 AWS Continuum 的早期共同设计伙伴，我们通过这项工作帮助塑造应对安全团队所面临挑战的解决方案，让防御者所需的最有影响力的工具更广泛可得。把 Continuum 的漏洞发现与建议修复同 OpenAI Daybreak 的独立审查结合起来，帮助我们在评估中提升了这些修复的质量。通过自动化例行的发现与修复任务，我们的工程师可以专注于需要人类判断的、更复杂的策略与运营决策。这让我们能够扩大修复规模，同时不牺牲安全所要求的严谨性。”</blockquote>
-<p>—Evan McHenry, Chief Information Security Officer, Robinhood Markets, Inc.</p>
-<blockquote>“能够把我们的 Continuum 发现带入 Daybreak，帮助我们在应用和基础设施两侧确定影响最大的安全漏洞的优先级，并让我们快速合并这些 bug 的补丁。”</blockquote>
-<p>—Jacob Brackett, Head of Platform Security, Notion</p>
-<p>企业客户希望我们与 AWS 合作，把他们的 AI 项目推向生产。为此，我们推出了一项联合工程计划来帮助他们实现这一目标。AWS 与 OpenAI 是首个共同派驻人员、在客户自有环境中交付前沿部署工程（forward deployed engineering）的云提供商与 AI 实验室组合，帮助企业把 AI 投入生产并带来可衡量的业务成果。来自 AWS、OpenAI 和 OpenAI Deployment Company 的 FDE 将与客户并肩工作，在客户自己的 AWS 环境中、使用他们的数据、系统和控制措施，解决高价值的业务问题。</p>
-<p>我们还在通过 AWS AI Factories，经由 Amazon Bedrock 把 OpenAI 模型带到客户自己的数据中心。AWS 负责部署和运营专用基础设施，推理——包括 prompt 和响应——都在客户的安全边界内处理。这为那些有严格安全、监管或数据主权要求的政府和企业，提供了一种在自有数据中心使用前沿 AI 的方式，并且用的还是在 AWS Regions 中所用的同一套 Bedrock API。</p>
-<p>在<a href="https://openai.com/business/partners/aws/">这里</a>了解更多并开始使用。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Netomi 为企业解锁 agentic web</title>
-      <link>https://openai.com/business/customer-stories/netomi-2026</link>
-      <guid isPermaLink="true">https://openai.com/business/customer-stories/netomi-2026</guid>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Netomi unlocks the agentic web for the enterprise</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openai/c342853d324f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openai/c342853d324f&amp;lang=en">English</a></p>
-<h1>Netomi 为企业解锁 agentic web</h1>
-<p>Netomi 的 Agentic Digital Experience Studio 借助 OpenAI 的前沿智能，随着每位客户的探索塑造品牌的数字世界。</p>
-<p><a href="https://openai.com/startups/">开始用 OpenAI 构建</a></p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/7iOVHxyFPDjoiis8ttmEaU/d58e2c508fb4c5fa20c253fa912651ef/netomi-texture-b-art-card.png?w=3840&amp;q=90&amp;fm=webp" alt="海军蓝棱纹质感背景上的白色 Netomi 标志。"></p>
-<p>公司规模：初创企业</p>
-<p>地区：北美</p>
-<p>行业：科技</p>
-<p>产品：API</p>
-<p>对全球企业而言，服务数以百万计的客户一直都需要分工。营销、商务和服务各自掌管客户关系的一部分，并以本部门的目标衡量成败。当企业最初用 AI 与客户互动时，它在这种结构里被赋予了一个熟悉的角色：chatbot 变成了客服 agent。</p>
-<p>企业可以召集各部门的专家，识别出为某位客户追逐某个团队的目标有可能损害整体客户关系的情形。然而，要为数以百万计的客户行使这种集体判断，超出了人工团队的能力。Netomi 在<a href="https://openai.com/index/netomi/">为全球企业扩展 agentic 系统</a>的工作基础上更进一步，着手把这种判断带给每一段客户关系：用前沿推理权衡取舍，并实时采取行动。</p>
-<p><a href="http://netomi.com/">Netomi</a> 认为，网站和应用是运用这种判断最具影响力的场所。然而，既有工具要求数字团队预先设计客户旅程：客户可以走哪些路径、产品与服务如何呈现，以及在哪些环节可以应用基础的个性化规则。团队必须预判的客户情境越多，这类决策的数量就成倍增长。</p>
-<p>尝试利用前沿智能来塑造数字体验，带来了技术上的挑战。Netomi 需要开发一套系统，在客户探索的过程中对整个体验进行推理——速度要快到足以实时塑造呈现的内容，成本又要低到企业能在数十亿次访问中承受得起。这项工作促成了 Netomi 用 OpenAI 模型构建其 Agentic Digital Experience（ADX）Studio。</p>
-<blockquote>“Netomi 与 OpenAI 共同的目标，是实现企业级超级智能——让一家企业的集体判断塑造完整的客户关系。”</blockquote>
-<p>——Puneet Mehta，Netomi 创始人兼 CEO</p>
-<h2>把 OpenAI 的前沿智能带进品牌的数字世界</h2>
-<p>Netomi 的愿景是让品牌预先搭建的页面变成一个随着访客浏览而逐渐成形的数字世界。Netomi 开发 ADX Studio，就是为了把这一愿景带给全球企业的数字体验。它结合了 Netomi 的三项技术突破：基于流的 agentic 系统、图结构的数字世界模型，以及预置推理（primed reasoning）。</p>
-<p>“前沿 AI 为彻底改变公司与客户之间的整体关系打开了可能。过去只在孤立时刻做出回应的智能，如今可以持续地塑造体验。”OpenAI API 产品负责人 Nikunj Handa 表示。</p>
-<p>他补充道：“Netomi 的技术突破，如今让企业能够在 web 的各项限制之内，把 OpenAI 的前沿智能带到它们完整的数字体验中。”</p>
-<h2>让企业掌控客户的数字体验</h2>
-<p>ADX Studio 让企业把整个数字资产作为一套智能系统来运营，在品牌的指引下持续针对每位客户做出调整。</p>
-<p>在一次访问过程中，Netomi 会吸收来自客户数据、会话内行为和现实世界状况的信号。这些信号可以包括购买历史、停留时长，以及商品可售情况的变化。在意图不明确时，Netomi 可以呈现称为“micro-elicits”的内联对话元素，以获取明确的反馈。</p>
-<p>Netomi 会结合企业目标对这些信号进行推理，并调用经批准的素材，在品牌政策范围内呈现最佳体验。当客户权衡产品时，Netomi 可以组装并排对比，更突出他们反复查看的属性，并弱化他们一再略过的信息。</p>
-<p>多目标优化会权衡每个决策在各业务职能中的预期影响。为提升客户生命周期价值，Netomi 在决定让谁看到某项促销时，会权衡该促销带来复购的潜力与退货率上升的风险。</p>
-<p>团队通过 Netomi 的 AI 界面 Cortex，用自然语言分析表现、请求更改，并探索推荐的改进项。可观测性与分析能力展示体验是如何调整的，以及客户如何响应。</p>
-<p>Experience Simulator 会在部署前测试更改，比较体验如何针对具有不同历史、目标和处境的合成受众做出适配。团队可以用这些结果改进改动方案，并规划线上实验。</p>
-<h2>实时响应客户信号</h2>
-<p>Netomi 的第一项突破是它基于流的 AI 架构。</p>
-<p>轮次式（turn-based）AI 是以任务为导向的。客户消息与系统回应以线性的一系列轮次展开。而数字体验是一个多维环境。每个元素都在空间中占据一个位置，并与其他每个元素相对。某个元素的突出程度、位置或行为发生变化，都会重塑客户对整体体验的感知与交互方式。</p>
-<p>为了处理这些相互依赖关系，Netomi 开发了一套基于流的 AI 架构，用来响应持续不断的交互事件与情境事件流。当客户浏览时，runtime 会追踪哪些元素可见、它们如何排列，以及客户如何与它们交互。这个不断演进的视图使 runtime 能够应用预置推理，并借助 OpenAI 模型进行更深入的推理。Netomi 利用这种理解来决定是否以及如何一并调整内容、优惠和布局，并受客户不断变化的情境与企业目标的指引。</p>
-<h2>为实时推理准备品牌上下文</h2>
-<p>这套架构依托 Netomi 的第二项突破：图结构的数字世界模型。该模型把品牌的数字存在表示出来，产品、内容素材、政策和操作都是独立的节点。它可以横跨数百万个节点和数千万条连接，刻画哪些内容描述每个产品、客户可以执行哪些操作，以及哪些政策管辖这些操作。</p>
-<p><img src="https://images.ctfassets.net/kftzwdyauwt9/7C6D6uA9B3xbDykMJWK0WJ/698212cdc8c4260cc5d8e6531723912f/netomi-world-model-texture-b-r2.png?w=3840&amp;q=90&amp;fm=webp" alt="构建期 / 运行期示意图"></p>
-<p>Netomi 的第三项突破——预置推理（primed reasoning）——建立在那个模型之上。在客户到来之前，Netomi 用 OpenAI 模型推理品牌的产品、内容、政策和操作之间如何相互契合，并把那些结论存入数字世界模型。在访问期间，runtime 随着信号的到来应用先前的推理，并把实时推理集中在发生变化的部分。一个后台层会追踪不断变化的条件，并在某项决策依赖新信息时检查是否有新信息。</p>
-<p>Netomi 创始人 Puneet Mehta 表示：“Waymo 在客户第一次乘车之前就把整座城市绘制好。我们在客户第一次访问之前，把品牌的数字存在描绘好。”</p>
-<p>自动驾驶汽车在出行前绘好道路与交通规则，随后对实时信号做出响应，比如有行人进入人行横道。Netomi 的工作方式类似：例如，它可以在购物者访问之前，先把某美妆品牌的口红色号、节日内容和自提政策梳理清楚。</p>
-<p>在访问期间，这些信号包括：距离新年前夜还有三天、这位购物者已保存的偏好是哑光质地，以及她正在浏览两支红色口红。Netomi 把这些信号与它对品牌的既有理解结合起来，突出一个红色唇妆的节日造型，并优先展示可在节前配送或自提的哑光色号。</p>
-<h2>把语音与交互元素带到网站和应用中</h2>
-<p>除了这套推理架构，ADX Studio 还使用 GPT‑Live 在品牌的数字体验中直接支持语音对话。OpenAI 的 Intelligent UI 可以渲染交互元素，让客户在 Netomi 调整整体体验的同时，在页面内评估选项并做出选择。</p>
-<p>Netomi 设想的是推荐能体现品牌价值观、语气和视觉识别的新界面元素。随着时间推移，企业可以在同样的品牌政策与 runtime 控制之下，授权实时生成与渲染，而无需事先审核。</p>
-<h2>面向 agentic web 的蓝图</h2>
-<p>凭借这些突破，Netomi 在 web 的延迟与成本约束之内，把 OpenAI 的智能带到完整的数字体验。Netomi 为企业提供了一份蓝图：在数以百万计的客户关系中运用集体判断，并实时据此行动。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>人类必须始终掌控未来</title>
-      <link>https://openai.com/index/people-must-remain-in-control-of-the-future</link>
-      <guid isPermaLink="true">https://openai.com/index/people-must-remain-in-control-of-the-future</guid>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：People must remain in control of the future</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openai/ed36a6f663dd&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openai/ed36a6f663dd&amp;lang=en">English</a></p>
-<h1>人类必须始终掌控未来</h1>
-<p>作者：Sam Altman、Greg Brockman 和 OpenAI</p>
-<p>我们的核心信念是：AI 应当最大限度地增强人的能力，并确保人类始终掌控未来。这既是继续构建 AI 的理由，也是要对超级智能相对于人的能力设置上限的理由。</p>
-<p>AI 已经在加速科学发现、催生新的企业、帮助我们寻找疾病治疗方法，并增强我们的国家安全——包括抵御网络威胁的能力。我们认为，继续构建更聪明的 AI 势在必行。但在展望超级智能时，我们必须审慎选择要建设什么样的世界。我们必须维护个体的能动性、自由，以及人类对自身未来的掌控。</p>
-<p>我们从三个相互重叠的视角看待 AI 的发展：商业、国家与人类。从商业角度看，竞争推动进步，给人们选择，并有助于防止权力集中。从国家角度看，各国在发展最强系统上有着日益重要的利害关系，因为这对其安全与竞争力至关重要。而随着我们接近超级智能，确保其负责任地发展符合我们的共同利益。AI 开发者必须在商业和国家层面继续竞争，同时也要共同努力，为超级智能建立共同标准。我们相信的是一个许多公司都能成功的竞争性 AI 生态，而不是一场应由某一家公司成为唯一赢家的竞赛。</p>
-<p>我们提出两项原则来塑造此类标准：</p>
-<p>第一，应当对超级智能相对于人的聪明程度设置不断演进的限制。即使我们成功构建出完全对齐的 AI，某种远超我们理解能力的东西也可能超出我们的控制。随着对安全、安保与对齐技术的信心增强，以及人类能力的增长，这些限制可以随之演进。</p>
-<p>第二，跨越一个又一个能力阈值的进展，应当以证明已有充分防护措施为前提。共同的安全标准对于确保进展能够继续、同时不让那些更加谨慎的人处于竞争劣势至关重要。这些标准的设计必须能够容纳不同的技术路径，尽量减少第三方滥用的机会，并促进一致的应用，同时承认其解释不可避免地需要一定程度的判断。</p>
-<p>我们目前认为，<a href="https://openai.com/index/perplexity-and-intelligence/">perplexity</a>——我们对模型 IQ 最接近的近似值——与其他评估一起使用时，为建立基于能力阈值的共享标准提供了最有希望的基础。由于模型在变得更加强大的同时越来越难以监控，我们认为跨越第一个阈值的标准应聚焦于可监控性。归根结底，超级智能应在多大程度上超越人类智能，是我们这个时代最具影响的问题之一，也是社会必须回答的问题。</p>
-<p>我们越来越多地发现，自己在做出具有重大影响的安全决策时，并不清楚其他实验室是否按照可比标准运作。例如，9 月，我们暂停了最强模型的训练与评估，以开展安全与安保工作，这给 OpenAI 带来了实实在在的竞争成本。这就是共享标准如此重要的原因。尽管 perplexity 的进展具有竞争敏感性，我们还是决定公开发布它随时间的变化，作为帮助建立 AI 进展共享衡量标准的一项具体举措。</p>
-<p>我们宁愿永远不构建超级智能，也不愿以放弃人类对自身未来掌控的方式来构建它。这是每个前沿实验室都应当愿意做出的承诺。</p>]]></content:encoded>
     </item>
   </channel>
 </rss>

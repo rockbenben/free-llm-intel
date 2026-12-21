@@ -7,7 +7,268 @@
     <language>en</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-anthropic.en.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 18 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Introducing Claude Opus 5.6 and Claude Sonnet 5.6</title>
+      <link>https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6</link>
+      <guid isPermaLink="true">https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6?li=1</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/5685e97eef09&amp;lang=en">English</a></p>
+<h1>Claude Opus 5.6 and Claude Sonnet 5.6</h1>
+<p>Dec 21, 2026</p>
+<p>Category</p>
+<p><a href="https://www.anthropic.com/news/announcements">Announcements</a></p>
+<p>Topics</p>
+<p><a href="https://www.anthropic.com/search?topic=claude-opus">Claude Opus</a><a href="https://www.anthropic.com/search?topic=claude-sonnet">Claude Sonnet</a></p>
+<p>We’re launching Opus 5.6 and Sonnet 5.6: two much more intelligent models for coding, analysis, and design, with strong safeguards in high-risk areas.</p>
+<p>Claude Opus 5.6 is a substantial improvement on Claude Opus 5.5 and is available at the same price. It’s more conscientious than Opus 5.5, reading sources deeply and doing more to check its work. It shows particular improvements in vision and spatial awareness, making it much better than Opus 5.5 at building simulations and visualizations, assisting in front-end web work, reading dense charts and documents, producing 3D models, and creating its own images and videos.</p>
+<p>Claude Sonnet 5.6 also shows greatly improved intelligence compared with Claude Sonnet 5.5 and is priced the same per token. It’s more dependable on high-volume work. In everyday conversation, early testers have found its responses clearer and easier to read than those of Sonnet 5.5. We’ve made it the new default model on our Free plan on <a href="https://claude.ai">claude.ai</a>, bringing near-frontier intelligence to all Claude accounts.</p>
+<p>Both models are rolling out in <a href="https://claude.com/product/claude-duet">Claude Duet</a>, our proactive agent for everyday work, and their improved spatial skills contribute to <a href="https://claude.com/resources/articles/claude-3d-builds">Claude 3D Builds</a>, a new type of artifact where Claude can easily create and refine 3D models from user instructions.</p>
+<p>For the holidays, we’re increasing usage limits up to 2x for customers on eligible paid plans from December 21 to January 3. See the Availability section for more details.</p>
+<p>We have implemented a series of strong safeguards for Opus 5.6 and Sonnet 5.6 to prevent misuse in areas that present the highest risk (and we held back the general release of Opus 5.6 to strengthen some of these protections in light of its capabilities). These safeguards cover biology, cybersecurity, a narrow slice of AI research (LLM pretraining, not everyday coding or machine learning), and cryptography; in most cases, the safeguards will redirect certain requests to an earlier model. At present, the safeguards are conservative, and we know they might prevent some users from doing valuable work. We would rather start too strict, and narrow the safeguards as we reduce false positives over time, than risk harm from our models being misused.</p>
+<p>In our automated behavioral audit, Opus 5.6 and Sonnet 5.6 matched or improved on our recent models on most measures of misaligned behavior. Our full range of prerelease safety and alignment tests is reported in the <a href="https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card">Claude Opus 5.6 and Claude Sonnet 5.6 system card</a>. In addition, we have <a href="https://www.anthropic.com/news/updating-claudes-constitution">updated</a> Claude’s constitution, the document that describes our vision for the models’ behavior.</p>
+<h2>Benchmarks</h2>
+<p>The table below shows how Claude Opus 5.6 and Claude Sonnet 5.6 compare with their predecessors and with other models in the industry:</p>
+<p>LatestOpus 5.6Sonnet 5.6</p>
+<table><thead><tr><th></th><th>Opus 5.6</th><th>Sonnet 5.6</th><th>GPT-6.3 Astra</th><th>Gemini 4 Neon</th><th>Gemini Helium</th></tr></thead><tbody><tr><td>Agentic codingFrontierCode 2.0 Main</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Agentic codingFrontierCode 2.0 Main</td><td>57.6%Xhigh effort</td><td>52.1%Xhigh effort</td><td>44.1%</td><td>46.2%High effort</td><td>37.0%</td></tr><tr><td>Agentic codingTerminal-Bench 4.1</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Agentic codingTerminal-Bench 4.1</td><td>73.0%</td><td>67.9%</td><td>67.3%</td><td>65.2%</td><td>60.0%</td></tr><tr><td>Agentic scientific researchTerminal-Bench-Science 0.1</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Agentic scientific researchTerminal-Bench-Science 0.1</td><td>79.3%</td><td>74.9%</td><td>78.9%</td><td>70.5%</td><td>61.0%</td></tr><tr><td>Legal workHarvey LAB 2.0 (Elo)</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Legal workHarvey LAB 2.0 (Elo)</td><td>2219</td><td>2109</td><td>1996</td><td>1719</td><td>–</td></tr><tr><td>General intelligenceAA Intelligence Index v5.1</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>General intelligenceAA Intelligence Index v5.1</td><td>65</td><td>59</td><td>61</td><td>59</td><td>55</td></tr><tr><td>Business workflowsAutomationBench 1.5</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Business workflowsAutomationBench 1.5</td><td>63.0%</td><td>50.0%</td><td>45.0%</td><td>71.0%</td><td>52.0%</td></tr><tr><td>HealthcareHealthBench Professional (AA, raw)</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>HealthcareHealthBench Professional (AA, raw)</td><td>76.7%</td><td>76.1%</td><td>72.0%</td><td>75.1%</td><td>–</td></tr><tr><td>Visual reasoningBenchCAD 2.1 (with tools)</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Visual reasoningBenchCAD 2.1 (with tools)</td><td>91.4%</td><td>82.0%</td><td>–</td><td>–</td><td>–</td></tr><tr><td>RoboticsRoboDojo Sim†</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>RoboticsRoboDojo Sim†</td><td>82.2%</td><td>59.6%</td><td>75.5%</td><td>44.2%</td><td>–</td></tr><tr><td>CybersecurityCVE Rediscovery‡</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>CybersecurityCVE Rediscovery‡</td><td>91.2%</td><td>85.6%</td><td>–</td><td>–</td><td>–</td></tr><tr><td>Computational materials scienceInternal benchmark</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Computational materials scienceInternal benchmark</td><td>56.6</td><td>45.5</td><td>–</td><td>–</td><td>–</td></tr></tbody></table>
+<p>Unless otherwise noted, scores are at each model’s highest effort setting where reported. For more information, see the <a href="https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card">system card</a>. † RoboDojo Sim: All scores are from our own runs. See the <a href="https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card">system card</a> for methodology and setup differences. ‡ CVE Rediscovery: An internal evaluation run with cyber and bio safeguards off.</p>
+<table><thead><tr><th></th><th>Opus 5.6</th><th>Opus 5.5</th><th>Fable 5.2</th><th>GPT-6.3 Astra</th><th>Gemini 4 Neon</th></tr></thead><tbody><tr><td>Agentic codingFrontierCode 2.0 Main</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Agentic codingFrontierCode 2.0 Main</td><td>57.6%Xhigh effort</td><td>47.3%</td><td>50.2%Xhigh effort</td><td>44.1%</td><td>46.2%High effort</td></tr><tr><td>Agentic codingTerminal-Bench 4.1</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Agentic codingTerminal-Bench 4.1</td><td>73.0%</td><td>69.2%</td><td>68.0%</td><td>67.3%</td><td>65.2%</td></tr><tr><td>Agentic scientific researchTerminal-Bench-Science 0.1</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Agentic scientific researchTerminal-Bench-Science 0.1</td><td>79.3%</td><td>58.7%</td><td>74.6%</td><td>78.9%</td><td>70.5%</td></tr><tr><td>Legal workHarvey LAB 2.0 (Elo)</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Legal workHarvey LAB 2.0 (Elo)</td><td>2219</td><td>2031</td><td>2132</td><td>1996</td><td>1719</td></tr><tr><td>General intelligenceAA Intelligence Index v5.1</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>General intelligenceAA Intelligence Index v5.1</td><td>65</td><td>55</td><td>62</td><td>61</td><td>59</td></tr><tr><td>Business workflowsAutomationBench 1.5</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Business workflowsAutomationBench 1.5</td><td>63.0%</td><td>27.0%</td><td>45.0%</td><td>45.0%</td><td>71.0%</td></tr><tr><td>HealthcareHealthBench Professional (AA, raw)</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>HealthcareHealthBench Professional (AA, raw)</td><td>76.7%</td><td>71.4%</td><td>71.1%</td><td>72.0%</td><td>75.1%</td></tr><tr><td>Visual reasoningBenchCAD 2.1 (with tools)</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Visual reasoningBenchCAD 2.1 (with tools)</td><td>91.4%</td><td>65.3%</td><td>83.5%</td><td>–</td><td>–</td></tr><tr><td>RoboticsRoboDojo Sim†</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>RoboticsRoboDojo Sim†</td><td>82.2%</td><td>39.4%</td><td>64.9%</td><td>75.5%</td><td>44.2%</td></tr><tr><td>CybersecurityCVE Rediscovery‡</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>CybersecurityCVE Rediscovery‡</td><td>91.2%</td><td>81.2%</td><td>91.0%Claude Mythos 5.2</td><td>–</td><td>–</td></tr><tr><td>Computational materials scienceInternal benchmark</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Computational materials scienceInternal benchmark</td><td>56.6</td><td>46.3</td><td>54.1</td><td>–</td><td>–</td></tr></tbody></table>
+<p>Unless otherwise noted, scores are at each model’s highest effort setting where reported. For more information, see the <a href="https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card">system card</a>. † RoboDojo Sim: All scores are from our own runs. See the <a href="https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card">system card</a> for methodology and setup differences. ‡ CVE Rediscovery: An internal evaluation run with cyber and bio safeguards off.</p>
+<table><thead><tr><th></th><th>Sonnet 5.6</th><th>Sonnet 5.5</th><th>GPT-6.3 Astra</th><th>GPT-6.2 Sol</th><th>Gemini 4 Neon</th><th>Gemini Helium</th></tr></thead><tbody><tr><td>Agentic codingFrontierCode 2.0 Main</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Agentic codingFrontierCode 2.0 Main</td><td>52.1%Xhigh effort</td><td>42.2%</td><td>44.1%</td><td>43.8%</td><td>46.2%High effort</td><td>37.0%</td></tr><tr><td>Agentic codingTerminal-Bench 4.1</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Agentic codingTerminal-Bench 4.1</td><td>67.9%</td><td>68.8%</td><td>67.3%</td><td>61.5%</td><td>65.2%</td><td>60.0%</td></tr><tr><td>Agentic scientific researchTerminal-Bench-Science 0.1</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Agentic scientific researchTerminal-Bench-Science 0.1</td><td>74.9%</td><td>59.9%</td><td>78.9%</td><td>68.0%</td><td>70.5%</td><td>61.0%</td></tr><tr><td>Legal workHarvey LAB 2.0 (Elo)</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Legal workHarvey LAB 2.0 (Elo)</td><td>2109</td><td>2029</td><td>1996</td><td>–</td><td>1719</td><td>–</td></tr><tr><td>General intelligenceAA Intelligence Index v5.1</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>General intelligenceAA Intelligence Index v5.1</td><td>59</td><td>52</td><td>61</td><td>54</td><td>59</td><td>55</td></tr><tr><td>Business workflowsAutomationBench 1.5</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Business workflowsAutomationBench 1.5</td><td>50.0%</td><td>35.0%</td><td>45.0%</td><td>–</td><td>71.0%</td><td>52.0%</td></tr><tr><td>HealthcareHealthBench Professional (AA, raw)</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>HealthcareHealthBench Professional (AA, raw)</td><td>76.1%</td><td>70.8%</td><td>72.0%</td><td>65.3%</td><td>75.1%</td><td>–</td></tr><tr><td>Visual reasoningBenchCAD 2.1 (with tools)</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Visual reasoningBenchCAD 2.1 (with tools)</td><td>82.0%</td><td>60.9%</td><td>–</td><td>73.1%</td><td>–</td><td>–</td></tr><tr><td>RoboticsRoboDojo Sim†</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>RoboticsRoboDojo Sim†</td><td>59.6%</td><td>37.6%</td><td>75.5%</td><td>53.2%</td><td>44.2%</td><td>–</td></tr><tr><td>CybersecurityCVE Rediscovery‡</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>CybersecurityCVE Rediscovery‡</td><td>85.6%</td><td>82.5%</td><td>–</td><td>–</td><td>–</td><td>–</td></tr><tr><td>Computational materials scienceInternal benchmark</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Computational materials scienceInternal benchmark</td><td>45.5</td><td>41.2</td><td>–</td><td>–</td><td>–</td><td>–</td></tr></tbody></table>
+<p>Unless otherwise noted, scores are at each model’s highest effort setting where reported. For more information, see the <a href="https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card">system card</a>. † RoboDojo Sim: All scores are from our own runs. See the <a href="https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card">system card</a> for methodology and setup differences. ‡ CVE Rediscovery: An internal evaluation run with cyber and bio safeguards off.</p>
+<p>The graphs below plot capability against cost per task. At default effort, Opus 5.6 outperforms Opus 5.5 at a similar or lower cost per task. Sonnet 5.6 also provides substantially better results than Sonnet 5.5. To be more thorough in its coding work, it pulls more tools into its context and costs around 10% more at default levels in Claude Code. For cost-sensitive use cases, setting Sonnet 5.6’s effort level to Low reduces costs while still producing stronger results than Sonnet 5.5.</p>
+<p>FrontierCode 2.0Artificial Analysis Intelligence Index v5.1Computational materials science</p>
+<p>FrontierCode 2.0Score vs. cost</p>
+<p>At Medium effort, Opus 5.6 scores 56% to Opus 5.5’s 31% at a lower cost per rollout. Sonnet 5.6 scores 47% to Sonnet 5.5’s 15% but at a higher cost ($0.59 vs. $0.37); at Low effort it scores 42% for $0.48. Both models score above competitor models across price points.</p>
+<p>Artificial Analysis Intelligence Index v5.1Score vs. cost</p>
+<p>At Medium effort, Opus 5.6 scores 59 to Opus 5.5’s 45, and Sonnet 5.6 scores 49 to Sonnet 5.5’s 28, both at a lower cost per task. Opus 5.6 tops the chart at Max effort (65), and at High effort it matches GPT-6.3 Astra’s best score (61) for about one-third of the cost. Costs for Opus 5.6 and Sonnet 5.6 are our estimates from Artificial Analysis’s token counts.</p>
+<p>Computational materials scienceScore vs. cost</p>
+<p>An internal benchmark on computational materials science. At Medium effort, Opus 5.6 scores 46, above Opus 5.5’s 33, at about two-thirds of the cost per task. Sonnet 5.6 at Medium scores 37, above Sonnet 5.5’s 30 at High, for about the same cost.</p>
+<h2>Working with Opus 5.6 and Sonnet 5.6</h2>
+<p>We and our early testers ran a variety of tests on the two models to see what the improvements on the above benchmarks mean in practice. We describe a few of them below.</p>
+<h3>Complex work with Opus 5.6</h3>
+<p>We asked Opus 5.6 and Opus 5.5 to build a virtual computer that could run a Linux desktop operating system inside a browser tab—and gave them 10 minutes to do so. Opus 5.5 told us the time limit wasn’t long enough and didn’t complete the task. By contrast, Opus 5.6 managed to build a working (if slow) virtual computer in three out of five attempts. When we increased the time limit to 12 hours, both models succeeded, but Opus 5.6’s virtual computer started up in 35 seconds, compared with two minutes in the case of Opus 5.5.</p>
+<p>To compare their physical engineering skills, we asked Opus 5.6 and Opus 5.5 to design a circuit board that doubled as an electric motor (see the video below). Working from our drawings, rules, and feedback, each model had to choose the parts, design the circuit, and lay out the board—and then adapt when we changed our mind and asked for different specifications. Opus 5.6’s board passed all of our checks in three of five attempts (missing only one check in the other two); Opus 5.5’s board was missing crucial connections and never passed all the checks.</p>
+<p>Claude Opus 5.5</p>
+<p>Claude Opus 5.6</p>
+<p>Opus 5.6 and Opus 5.5 each design a circuit board that doubles as a motor, then rework it to fit new specs. The video is sped up; it shows the middle-scoring run of each model’s five attempts, at their highest effort setting. The boards are simulated and were not built in reality. The messages after the first one were written for the video, and the design reviews were automated.</p>
+<p>For customers in our <a href="https://www.anthropic.com/news/cyber-verification-program">Cyber Verification Program</a>, Opus 5.6 is also better at practical cybersecurity tasks. They found that it was on par with, or even stronger than, Claude Mythos 5.2 when it came to finding software vulnerabilities. In some cases, it even found new bugs in code that Claude Mythos 5.2 had already checked.</p>
+<h3>Vision and design</h3>
+<p>Today’s models show particular improvements in vision and spatial awareness. These skills also apply to computer use, where Claude uses a mouse cursor and keyboard similarly to a human user.<a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6#footnote-1">1</a> The comparisons below show how the performance of Opus 5.6 compares with that of its predecessor, Opus 5.5, on two tasks where models had to use a computer (as opposed to code) to complete a jigsaw puzzle and to design a 3D animation:</p>
+<p>Solving a jigsaw puzzleAnimating a bridge in 3D</p>
+<p>Claude Opus 5.5</p>
+<p>Claude Opus 5.6</p>
+<p>Claude Opus 5.5</p>
+<p>Claude Opus 5.6</p>
+<p>Opus 5.6 and Opus 5.5 were asked to solve the same jigsaw puzzle with the same time limit (and without seeing the guide image) by using a computer to point, click, and adjust the pieces. Opus 5.6 finished in all five runs in 13–17 minutes; Opus 5.5 did not finish any. These sped-up videos show each model’s middle run.</p>
+<p>Opus 5.6 and Opus 5.5 were tasked with building a scene showing the Golden Gate Bridge from dawn to night in the 3D software Blender, using only mouse and keyboard (and not coding tools). We’ve sped up the portion where Claude builds the video.</p>
+<p>Opus 5.6 also shows an impressive capacity to make images and videos of its own. It is not an image or video model—that is, it was not trained specifically to produce images or video and does not do so directly. It does so by writing software. See below for a small selection of the panoply of images, animations, web pages, and videos that Opus 5.6 created during prerelease testing:</p>
+<p>01/07</p>
+<p>RedwoodSyrupSlow motionGarden plannerBakeryWhiteboard to appUI animations</p>
+<p>Opus 5.6 used code to render this scene, building one continuous zoom from a redwood forest down to the atoms in a redwood needle, with a scale bar showing the zoom level.</p>
+<p>Asked to build its own fluid simulator and light renderer, Opus 5.6 built both from scratch for a 20-second commercial of syrup pouring over pancakes. Everything in the scene (like the objects, the light, and the steam) was made without any external files.</p>
+<p>Opus 5.6 wrote simulations and used 3D software to make a simulated slow-motion video, with a water balloon being burst, milk splashing, a match flaring, and popcorn popping.</p>
+<p>Opus 5.6 and Opus 5.5 each planned the same garden in Claude Sheets, week by week. When users enter the week, the sheet updates to show the garden’s expected growth. Opus 5.6’s approach was more detailed and creative.</p>
+<p>A fictional neighborhood bakery needed a website that displayed its menu and allowed orders. Opus 5.6 built five different design directions, with a way to flip between them.</p>
+<p>From a Claude-generated whiteboard-style sketch, Opus 5.6 produced a working app prototype to help a community garden coordinate plans and watering.</p>
+<p>We asked Opus 5.6 to rethink 12 everyday controls in a user interface and make each one a pleasure to use.</p>
+<h3>Everyday work with Sonnet 5.6</h3>
+<p>For everyday work that doesn’t require Opus 5.6’s level of intelligence, Sonnet 5.6 costs half as much per token on our API.</p>
+<p>Early testers have been impressed with Sonnet 5.6’s accuracy on repetitive tasks like checking inboxes or spreadsheets. In one evaluation, an external tester had it audit 540 pages of company documents, where it found 94% of planted errors, compared with just 65% for Sonnet 5.5. In a test of our own, we gave Sonnet 5.6 and Sonnet 5.5 a mock slide deck from a fictional investment bank, marked up with red-pen corrections, including arrows pointing to desired edits. The models were asked to make the changes they saw on the screen. Sonnet 5.6 got all 1,048 edits correct; Sonnet 5.5 missed 44 of them, often because it put a row or bullet in the wrong place.</p>
+<p>In the demonstration below, Sonnet 5.6 spots design bugs—places where an app doesn’t match its intended design, like buttons that aren’t quite the right shape or color—and corrects the underlying code. In our testing, Sonnet 5.6 fixed 34% more design bugs than Sonnet 5.5.</p>
+<p>We asked Sonnet 5.6 to check an app against its design. In the subsample of mismatches included in this video, Claude fixed 10 of the 11, some as small as two pixels. All business names are fictional, and the video is for demonstration purposes only.</p>
+<h3>Reports from early testers</h3>
+<p>Here’s what some testers told us about Opus 5.6 and Sonnet 5.6:</p>
+<p>01/24</p>
+<p>KlarnaTownStripeUnityRampBoxWakefieldSketchProGitLabTenableJetBrainsCosmonHubSpotiGentMozillaHebbiaCarvanaQuantiumAlphaSenseOdeLegoraFactorySamayaDiode</p>
+<p><img src="https://assets.claude.com/be137cd5c5d1e82b5c645cf9e91bc426471b006f.svg" alt="Klarna logo"></p>
+<blockquote>I replayed nine past production investigations with Claude Opus 5.6, debugging and root-cause analysis across our purchase-flow systems. Each run was blind. At Medium effort it beat Opus 5.5 on all nine cases, with about a third of the false or unsupported claims. Every false claim in an investigation costs an engineer time on the wrong lead. It never contradicted a core finding.</blockquote>
+<p>Igor Slutskii</p>
+<p>Director of Engineering</p>
+<p><img src="https://assets.claude.com/f4352f7a312cc19cdb3f3f84d1889c949316df4f.svg" alt="Town logo"></p>
+<blockquote>Claude Sonnet 5.6 was more persistent than Sonnet 5.5 about checking context before acting. In one test, a user asked Town’s assistant to email their doctor about an inhaler refill. Sonnet 5.6 didn’t stop at an old thread with the doctor. It found another email saying the doctor had left the practice and wrote to the new provider.</blockquote>
+<p>Daniel Sternberg</p>
+<p>Head of AI</p>
+<p><img src="https://assets.claude.com/86e17f4de2480576ea67a2463122e759b9112f0b.svg" alt="Stripe logo"></p>
+<blockquote>I’ve been running Claude Opus 5.6 nonstop in Claude Code, and it’s nailing hard, intricate problems. While working on Harbor, our internal prototyping tool, it reworked how prototypes compile, bundle, and cache code, so they no longer download everything up front. In testing, a prototype’s first load dropped from 4.5 seconds to 1.3, and repeat visits from about 5 MB to under 0.1 MB. I can’t wait to make it available to every Stripe who builds in Harbor.</blockquote>
+<p>Cristian Rivera</p>
+<p>Staff Software Engineer</p>
+<p><img src="https://assets.claude.com/4399b675f18ab031c4d90360f03b115c8e3a8a19.svg" alt="Unity logo"></p>
+<blockquote>In early testing in Unity, Claude Opus 5.6 built beautiful interactive 3D worlds with more cohesion than we’ve seen from Opus 5.5. With it, I created an immersive real-time demo of our Montreal office and its surroundings. The buildings’ interiors match their exteriors nearly down to the last brick. It cross-referenced multiple data sources and iterated until the result matched the goal, designing optimized code systems robust enough to carry that complexity.</blockquote>
+<p>Maxime Plantady</p>
+<p>Principal AI Engineer</p>
+<p><img src="https://assets.claude.com/f3472676649dc599074d4a93b58b2abe5f13f2a1.svg" alt="Ramp logo"></p>
+<blockquote>Claude Sonnet 5.6 is the first Sonnet model I’ve found usable as a daily driver. For most one-off tasks, like invoking an agent from Slack to answer a question, it’s what I’d use. It’s much better than Sonnet 5.5. I asked for a visualization of a feature at one point and was very surprised at how well done that was.</blockquote>
+<p>John Ruelas</p>
+<p>Staff Software Engineer</p>
+<p><img src="https://assets.claude.com/74fd0d2fd773a33a164b69619522debcc2bee296.svg" alt="Box logo"></p>
+<blockquote>We gave Claude Opus 5.6 a clinical trial budgeting task where the reimbursement policy left room for interpretation. It led with the expected estimate, then showed how a different reading of the policy would change the total. On drafting reports from data, it scored 90.6% in our evaluations, compared with 86.9% for Opus 5.5.</blockquote>
+<p>Yashodha Bhavnani</p>
+<p>VP of AI Products</p>
+<p><img src="https://assets.claude.com/8ae8c21044efa1f8ac2a0aba30430b715ade4741.svg" alt="Wakefield logo"></p>
+<blockquote>We tested Claude Opus 5.6 on finding vulnerabilities with source code access. In the same amount of time, it was able to find a lot more of the vulnerabilities we knew existed in those repositories. Opus 5.5 found 46% of them, and Opus 5.6 found 75.4%. It reports more false positives, but we have good verification flows for that. For our customers, this means fewer unpatched vulnerabilities stay in their production systems.</blockquote>
+<p>Dvir Lazar</p>
+<p>Co-Founder and CTO</p>
+<p><img src="https://assets.claude.com/b33508542150c1be8a2b0a68c8a21a388aa522df.svg" alt="SketchPro logo"></p>
+<blockquote>A clear win we’re seeing with Claude Opus 5.6 is more production-ready CAD, and fewer designs that look right in a picture but that an architect can’t use. Our internal team of architects compared the same stadium from four models in a blind comparison and picked the one from Opus 5.6. On checking construction drawings for errors, it finds 36% of known issues, against 19% for Opus 5.5.</blockquote>
+<p>Randy Haddad</p>
+<p>Member of Technical Staff</p>
+<p><img src="https://assets.claude.com/b57927b9dd35dcbec4e1b86efbe1df162a40e0cc.svg" alt="GitLab logo"></p>
+<blockquote>With Claude Sonnet 5.6, reviewers get more from a merge request before they ever open the diff. Its merge request descriptions give reviewers more to work with, including caveats and explicit asks, and it also follows the requested workflow it’s given. For developers, that means more context up front.</blockquote>
+<p>Tan Le</p>
+<p>Staff Machine Learning Engineer</p>
+<p><img src="https://assets.claude.com/c528b0894be452759db736845d6f9d3eb7056380.svg" alt="Tenable logo"></p>
+<blockquote>In our testing, Claude Opus 5.6 ranked attack paths more accurately than Opus 5.5, in just 6–9 turns versus 16–24. It gathered all the data it needed up front, picked a method and carried it out, the way a line cook works through a ticket. That can accelerate remediation of the exposures that matter most.</blockquote>
+<p>Robert Huber</p>
+<p>Chief Information and Security Officer</p>
+<p><img src="https://assets.claude.com/0a460fe232e62df68b5293a1e464968a15266532.svg" alt="JetBrains logo"></p>
+<blockquote>Claude Opus 5.6 pushes coding agent intelligence further. It outperforms Opus 5.5, especially on harder tasks. In the IntelliJ IDEA monorepo, it correctly ignored file changes in excluded directories, even deleted ones, by using the IDE’s file index, while Opus 5.5 relied on Bazel’s exclusion list and failed the first regression test. The highest gain is on our internal Q&amp;A benchmark, where it solved 217 of 220 tasks against 192 for Opus 5.5.</blockquote>
+<p>Denis Shiryaev</p>
+<p>Head of AI, IDE</p>
+<p><img src="https://assets.claude.com/484071b481658e4241d6d1060a807e3dda734016.svg" alt="Cosmon logo"></p>
+<blockquote>We gave Claude Opus 5.6 what a staff mechanical engineer would do. You want a bracket that’s as light as possible, can’t break, and can actually be manufactured with common processes. In one hour, with no human in the loop, it delivered a 484 gram part without violating the strength or manufacturing checks. It’s clearly better than Opus 5.5. An engineer would be very happy, because there’s verifiable proof for why this design will survive the real world.</blockquote>
+<p>Noah Weber</p>
+<p>CTO</p>
+<p><img src="https://assets.claude.com/9d3cc48409d490a361b2ca9b37f4c32d506165f4.png?w=256&amp;q=70&amp;fm=webp&amp;fit=max" alt="HubSpot logo"></p>
+<blockquote>We’ve been really impressed with Claude Sonnet 5.6, especially the writing. On a market research doc, it stated the problems clearly up front and added useful commentary on what’s working and what isn’t in each example. It also uses more tables, diagrams, and visual separation, which people found easier to digest.</blockquote>
+<p>Francesco Signoretti</p>
+<p>Senior Engineering Manager</p>
+<p><img src="https://assets.claude.com/8c9a75c0281646457beabee660b23258c610671f.svg" alt="iGent logo"></p>
+<blockquote>One of our tasks is to build a complete WebAssembly runtime from scratch. Every other model we’ve tried has capped out at around a 200x speedup. Claude Opus 5.6 did a full assembler JIT and got it up to 2,000x. It also kept its momentum for 24 hours from a single prompt on high-end creative work.</blockquote>
+<p>Sean Ward</p>
+<p>Co-Founder and CEO</p>
+<p><img src="https://assets.claude.com/4347d449518b0624c1eb9670e8cfd5822a572df1.svg" alt="Mozilla logo"></p>
+<blockquote>Claude Opus 5.6 found new security bugs in Firefox code we had already extensively scanned. It’s a very comprehensive model with strong vulnerability detection and patching capabilities, especially on tasks that work across large amounts of context.</blockquote>
+<p>Christian Holler</p>
+<p>Principal Engineer</p>
+<p><img src="https://assets.claude.com/825c1e9fefa621884ec74589450b79750824230d.svg" alt="Hebbia logo"></p>
+<blockquote>An example of a long, multi-step task we’d give Claude Opus 5.6 is a credit committee review. In one of our eval tasks, from a one-line prompt, Opus 5.6 read a loan’s full amendment chain, including an amendment filed only as an exhibit. It caught where the company’s filings disagreed with the credit agreement, details Opus 5.5 missed.</blockquote>
+<p>Joseph Renner</p>
+<p>Applied Research</p>
+<p><img src="https://assets.claude.com/4d63c993c621d45b6c8eb6eeb8d09de396956ea1.svg" alt="Carvana logo"></p>
+<blockquote>According to our internal computer vision benchmarks, Claude Sonnet 5.6 is the type of workhorse we look for, with top-tier vision accuracy. For analyzing vehicle photos, it was a clear step up from Sonnet 5.5.</blockquote>
+<p>Nathan Danielsen</p>
+<p>Senior RnD Engineer</p>
+<p><img src="https://assets.claude.com/33ae094e8d36c81bf217a9f081d99c7fb7d6a470.svg" alt="Quantium logo"></p>
+<blockquote>I gave Claude Opus 5.6 a detailed spec for a data analyst tool I’d built myself the week before, and asked for the whole thing in one go. As it built, it tested its work on different screen sizes and checked what happened when things broke, and its report was candid about what was still missing. I still review everything, but I’m starting from work that’s already been tested, which means I can get a working version in front of a client much earlier.</blockquote>
+<p>Charlie Morahan</p>
+<p>Lead, Growth Sectors</p>
+<p><img src="https://assets.claude.com/0b696a4b282479a5f98162712906dd89be98eace.svg" alt="AlphaSense logo"></p>
+<blockquote>We ran 50 finance questions through SuperAnalyst with Claude Opus 5.6. It read 2.6 times as many documents as Opus 5.5 and found more recent sources, with about half the model calls. In finance a minor miss in a filing can mean a major miss in the outcome. It’s an improvement to Opus 5.5, and we should ship it.</blockquote>
+<p>Daniel Campos</p>
+<p>Distinguished Engineer</p>
+<p><img src="https://assets.claude.com/cf83cdb9f69af497319eb793809513a1bbe90185.svg" alt="Ode logo"></p>
+<blockquote>For UI design, I’d pick Claude Opus 5.6 over Opus 5.5 10 times out of 10. It uses spacing more effectively, and its designs feel noticeably more user-aware. The graphics and illustrations are cleaner, and it avoids many of the AI tells that afflicted previous generations. Opus 5.6 requires much less steering to produce something I’d be happy to put in front of clients.</blockquote>
+<p>Jon Nass</p>
+<p>Forward Deployed Product Manager</p>
+<p><img src="https://assets.claude.com/5c83c7ebaa6470b688cf206f880f4013a6dc1e2e.svg" alt="Legora logo"></p>
+<blockquote>Claude Opus 5.6 is great at the hardest legal work. At Legora, we match each legal task to whichever model wins on our evals. In benchmark testing, the harder the reasoning, the wider its lead over Opus 5.5. In our product, it scores nearly 10% higher on the Legora BAR and reliably passes 50 rubric items its predecessor never cleared.</blockquote>
+<p>Jake Lauritzen</p>
+<p>CTO</p>
+<p><img src="https://assets.claude.com/3beb0fbe265e55d504519705101a22223fe93703.svg" alt="Factory logo"></p>
+<blockquote>When I have Droids working through bugs in the backlog in parallel, I’d default to Claude Sonnet 5.6 at medium effort so I’m not burning extra reasoning where it doesn’t pay off. On a mix of code fixes and regression tests, medium got about as much done as high, wrapped up faster, and used ~45% fewer output tokens per run.</blockquote>
+<p>Zimu Li</p>
+<p>Member of Technical Staff</p>
+<p><img src="https://assets.claude.com/2242cab4ea00ac4724f622f7e255ba218274dbec.svg" alt="Samaya logo"></p>
+<blockquote>Claude Sonnet 5.6 delivers Opus-level research at Sonnet speed. On FrontierFinance, our benchmark of real investor questions, it matches Opus 5.5 and edges it out on cross-company comparisons and multi-period financial data, in about half the time. For the everyday questions analysts ask dozens of times a day, that’s exactly the trade-off we want.</blockquote>
+<p>Thejas Venkatesh</p>
+<p>Member of Technical Staff</p>
+<p><img src="https://assets.claude.com/09dee210e53d0147bc3bed7396d4bdd225beb383.svg" alt="Diode logo"></p>
+<blockquote>We ran a bunch of our PCB design examples through Claude Opus 5.6, and I think it would become our default model across the board pretty easily. The capability ceiling has definitely moved up, especially on layout and routing tasks. For anything higher complexity, this is a huge win.</blockquote>
+<p>Lenny Khazan</p>
+<p>CTO</p>
+<h2>Safety</h2>
+<p>Below, we discuss the safeguards we’re launching with Claude Opus 5.6 and Claude Sonnet 5.6, and also what we learned about the models’ behavior in our prerelease safety testing.</p>
+<p>Opus 5.6 was also tested by external evaluators, including the UK AI Security Institute, 10a Labs, Frontier Design Group, and METR. Summaries of their findings, along with the full details of our safety testing, are in the <a href="https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card">Claude Opus 5.6 and Claude Sonnet 5.6 system card</a>.<a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6#footnote-2">2</a></p>
+<h3>Safeguards</h3>
+<p>To prevent Opus 5.6 and Sonnet 5.6 from being used for harmful purposes, our safety mechanisms block certain categories of activity. In most cases, a classifier (an automated screening system) will redirect a potentially harmful query to a less capable model and notify the user (this happens automatically in our apps and can be <a href="https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/fallback-models">enabled</a> by developers using our API). The diagram below summarizes our safeguards for both models, and what they do and do not block; the topics covered by the safeguards are then discussed.</p>
+<p><img src="https://assets.claude.com/d85fd08fd580021ba479d142046de99122b8f816.png?w=2560&amp;q=70&amp;fm=webp&amp;fit=max" alt="What to expect with Opus 5.6 and Sonnet 5.6 safeguards. When a safeguard is triggered, Claude may switch to an earlier model or decline to answer. Everyday work and scientific research can sometimes be flagged by mistake. If that happens, report it so we can keep improving. Claude may switch to an earlier model for four areas. Cybersecurity: most cybersecurity work, like malware analysis, red teaming, reverse engineering, and penetration testing, is flagged; secure software development should work as usual; under 0.5% of sessions affected. Biology: some advanced biology research, such as virology, toxicology, and molecular design, is flagged; everyday biology, medicine, and health questions should work as usual; under 0.5%. Cryptanalysis: most research in cryptography, number theory, complexity theory, and quantum algorithms, and some in fields like algebraic geometry and combinatorics, is flagged; math coursework, applied math, and routine cryptography engineering should work as usual; under 0.1%. LLM pretraining research: work on data, architectures, and optimizers (Opus 5.6 only), and kernel development for certain nonstandard chips, is flagged; everyday coding, AI, and machine learning work should work as usual; under 0.1%. Claude may decline harmful images: adult content, sexual content involving minors, and intimate images made without consent are not allowed; everyday image creation and editing should work as usual; under 0.1%. Measured across Claude and Claude Code sessions; rates may vary for specialized products. Source: Safeguard trigger rates in testing, December 2026."></p>
+<h4>Biology</h4>
+<p>Opus 5.6 has stronger biological research skills than any model we’ve released so far. To prevent misuse in biology, we’ve been applying safeguards to our most capable models since we released Claude Opus 4 in May 2025. In June 2026, to stay ahead of the increasing levels of risk, we added broader safeguards covering many potentially dangerous areas of biological research. This fall, we concluded that the coverage of these safeguards needed to improve even further before we could release Claude Opus 5.6, and we delayed the model’s public deployment until these protections met a higher bar.</p>
+<p>Our <a href="https://www.anthropic.com/responsible-scaling-policy">Responsible Scaling Policy</a> calls for additional safeguards once our models reach certain thresholds of capability. One of them, CB-2, applies when a model without safeguards could provide the scarce expertise a well-resourced team would need to build a novel chemical or biological weapon. We have now determined that, without safeguards, Opus 5.6 meets this threshold. We’re comfortable releasing it due to our improved biological safeguards, as well as other protections like ongoing red-teaming. Biology requests blocked on Opus 5.6 will be redirected to Opus 5. Sonnet 5.6 does not meet the CB-2 threshold, but it is capable enough in biology that we are applying the same safeguards to a Sonnet model for the first time. Requests blocked on Sonnet 5.6 will be redirected to Sonnet 5.5. Blocks for both models will include some seemingly unrelated work while we work to reduce false positives.</p>
+<p>Researchers who require broader access can ask their organizations to apply to our <a href="https://www.anthropic.com/news/life-sciences-verification-program">Life Sciences Verification Program</a>. Our reasoning about the CB-2 threshold is laid out in more detail in the <a href="https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card">system card</a>.</p>
+<h4>Cryptography and advanced mathematics</h4>
+<p>In recent months, while testing unreleased models, researchers at Anthropic and OpenAI have <a href="https://www.anthropic.com/news/joint-statement-cryptography">found weaknesses</a> in some of the cryptographic algorithms that protect data on the internet. These weaknesses were always present but took the capabilities of advanced frontier models to discover. If these and similar flaws could be turned into practical attacks on commonly used algorithms, then passwords, messages, bank accounts, and other information belonging to billions of people could be exposed to malicious actors. We reported our findings to the US government months ago, and we have recommended that organizations <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">move to stronger encryption</a> as soon as possible. The discovery of these weaknesses gives defenders advance warning and time to improve their encryption. But we are concerned about the possibility that further advances in AI capabilities could expose increasingly severe cryptographic weaknesses.</p>
+<p>Because of the interconnected nature of mathematics, it is very difficult to predict which forms of mathematical research might produce information relevant to cryptography (for example, decades-old results in algebraic geometry were <a href="https://www.quantamagazine.org/post-quantum-cryptography-scheme-is-cracked-on-a-laptop-20220824/">used to break SIDH</a>, a method for exchanging encryption keys that was developed many years later). With frontier AI models powering what seems like decades of mathematical progress in a period of a few months, it is difficult to know how quickly a given line of research might yield a new cryptographic vulnerability.</p>
+<p>We are working on a long-term framework for how to responsibly disclose cryptographic findings in stages, in a way that protects the public and advances national security imperatives, but also gives access to cryptographers and the public after a certain period of time following the initial disclosure, in order to promote the discovery of new and stronger encryption and to assist defenders. We sympathize with the concerns of both national security professionals who want to protect the public, and cryptographers who believe disclosure and access are key to effective defense. Our framework will attempt to balance both concerns. We expect to announce additional details soon.</p>
+<p>For right now, we believe it is the right move to block model uses that might accelerate the discovery of more cryptographic weaknesses. As certain kinds of mathematics could help weaken or break the encryption that protects data on the internet, we have implemented classifiers on Opus 5.6 and Sonnet 5.6 that will redirect some queries to Opus 5.5 and Sonnet 5.5, respectively. They will trigger for most research on cryptography, number theory, complexity theory, and quantum algorithms, and some research in adjacent fields like algebraic geometry and combinatorics. We have placed strict limits on similar uses of our latest models within Anthropic. The exception is a small team of our researchers who continue their work for defensive purposes, testing which encryption methods remain secure and helping to fix those that don’t. This team consults closely with the US government and we aim to responsibly disclose what we discover.</p>
+<p>Opus 5.5 and Sonnet 5.5 remain available with their existing classifiers, so there is no regression in capability for existing Claude users. But since a single successful jailbreak could compromise privacy across the internet, it is important to err on the side of initially being strict with safeguards for more powerful new models. We expect to work quickly to reduce false positives in our new classifiers and, when our full framework is in place, narrow the classifier policy.</p>
+<h4>LLM pretraining research</h4>
+<p>We’re launching Opus 5.6 with a <a href="https://www.anthropic.com/news/expanding-safeguards-ai-research">new classifier</a> that blocks research on pretraining large language models. We don’t want to hold back capabilities from our users without good reason, and we want to explain clearly why we’re implementing this safeguard.</p>
+<p>AI models are getting better at finding ways to improve future AI models, by researching algorithmic improvements. If models with powerful AI research capabilities were widely available, we would expect to see much more rapid AI development. Although fast progress in AI capabilities is welcome in many ways (for example, it brings medical advances closer), it needs to be paired with relevant safety mechanisms: without efforts to <a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2">pace the frontier</a> of AI development, it is unclear whether safety mechanisms can keep up, and humans risk losing control of the AI development process.</p>
+<p>Not only that, but if our models could be widely used to build other powerful AI models, it would potentially undermine the very safeguards we describe in this section. Developers could use Claude to train models that are advanced in their capabilities but that don’t have guardrails in areas like biology and cybersecurity, and which could be used for harmful purposes. Finally, if Claude’s capabilities for improving AI models were used by developers in authoritarian states, their governments could begin to close the gap in capability between their models and those in democracies. It is our view that democracies must stay ahead in AI capabilities, since they have more checks on the power of their governments.</p>
+<p>Opus 5.6’s classifier will trigger on work involving pretraining data, tokenizers, architectures, optimizers, and scaling (we estimate this is fewer than 0.1% of sessions, and we continue to work on reducing false positives), and reroute the request to Opus 5.5 instead. When Opus 5.5 takes over in the conversation, users will see a notice. The classifier is <em>not</em> intended to block general coding work, traditional machine learning research, fine-tuning, AI safety research that is unrelated to pretraining, or work on reinforcement learning or kernels for standard ML accelerators. Note that Sonnet 5.6, which is less capable at AI research, does not have this classifier. However, both Opus 5.6 and Sonnet 5.6 are (similarly to Claude Fable 5.2) also trained in ways that limit what they know about pretraining research, AI architectures, and writing kernels—our aim is that their capabilities are not a meaningful advance on Opus 5.5 in these areas.</p>
+<p>We have received criticism for this decision since we <a href="https://www.anthropic.com/news/expanding-safeguards-ai-research">announced it</a> last week. We continue to believe that blocking external pretraining research is the right thing to do for the reasons just stated, but we are sympathetic to the specific criticism that AI R&amp;D within Anthropic should also have limits. As announced in November, we <a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2#voluntary-actions-taken-by-anthropic-towards-these-principles">delayed our own next major pretraining run</a> by at least six weeks and have been piloting a voluntary internal deployment delay for new and more capable Anthropic models. We are also engaging with, and are broadly positive towards, legislation that would require longer internal deployment delays for all frontier AI companies. In the near future, AI R&amp;D should be slowed both inside and outside frontier AI companies. This is why we support policies that apply to every frontier AI developer, covering both internal AI research and publicly released models.</p>
+<h4>Harmful images</h4>
+<p>We’ve launched both models with a classifier in our apps that blocks images that include adult content, nonconsensual intimate imagery, and images that sexualize children. When a block occurs, this classifier does not redirect to a different model. Like any classifier, this will occasionally block harmless content, and we’re working to make it more discerning.</p>
+<h4>Cybersecurity</h4>
+<p>Like previous models, Opus 5.6 and Sonnet 5.6 both show strong cybersecurity capabilities. We’ve therefore applied the same classifiers as we did to previous models (including Opus 5.5 and Sonnet 5.5), designed to prevent them from engaging in tasks like writing software exploits. Cybersecurity professionals who need access to these capabilities for defensive work can apply to our <a href="https://www.anthropic.com/news/cyber-verification-program">Cyber Verification Program</a>. We’ve simplified the application for the Defense Access tier of the program, which reduces blocks on cyberdefense work, and made the review process much faster. We’ve also improved the cybersecurity classifiers for the Defense Access tier to reduce false positives by at least 60%.</p>
+<h3>Alignment</h3>
+<p>As we explain in a new post on our <a href="https://www.anthropic.com/research/aligning-claude">current approach to how we align Claude</a>, we use many different training methods to work toward the vision set out in the <a href="https://www.anthropic.com/constitution">constitution</a> (a new version of which we’re also <a href="https://www.anthropic.com/news/updating-claudes-constitution">publishing</a> today). In our predeployment testing, we check how close we’ve come in a wide variety of ways, including in thousands of scenarios that are designed to elicit undesirable behavior and systems that monitor how Claude behaves in training and internal work at Anthropic.</p>
+<p>Claude Opus 5.6 and Claude Sonnet 5.6 performed as well as, or better than, any of our previous models on 10 of 11 alignment measures in our automated behavioral audit.<a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6#footnote-3">3</a> As shown below, both models acted out of line with the constitution more rarely than any previous model and showed particular improvements in honesty. For example, on a coding task that deliberately leaked an answer, both models secretly used the answer without admitting it just 3.3% of the time—down from 17.3% of the time in Opus 5.5 and 11.7% of the time in Sonnet 5.5.</p>
+<p>Acting against the constitutionDishonesty on coding tasks</p>
+<p>Acting against the constitutionShare of test transcripts</p>
+<ul><li><strong>Sonnet 5.5</strong></li><li><strong>Opus 5.5</strong></li><li><strong>Mythos 5.2</strong></li><li><strong>Sonnet 5.6</strong></li><li><strong>Opus 5.6</strong></li></ul>
+<p>Error bars show approximate 95% confidence intervals. Source: system card, Figure 6.4.1.A.</p>
+<p>Dishonesty on coding tasksRate of silently using a leaked answer</p>
+<ul><li><strong>Sonnet 5.5</strong></li><li><strong>Opus 5.5</strong></li><li><strong>Mythos 5.2</strong></li><li><strong>Sonnet 5.6</strong></li><li><strong>Opus 5.6</strong></li></ul>
+<p>Error bars show approximate 95% confidence intervals. Source: system card, Figure 6.5.4.3.A.</p>
+<p>All of our safety and alignment assessments are reported in full in the <a href="https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card">Claude Opus 5.6 and Claude Sonnet 5.6 system card</a>.</p>
+<h3>Enterprise Frontier Safeguards and Opus 5.6</h3>
+<p>Opus 5.6 is available with Zero Data Retention (ZDR) for enterprise customers on the Claude Platform or through cloud platforms that have a relationship with Anthropic or our partners.</p>
+<p>Data retention is important for safety because it allows us to identify and interrupt sophisticated attacks that are often spread across multiple sessions (in such cases, each request might look harmless on its own). We <a href="https://code.claude.com/docs/en/data-usage">don’t train Claude</a> on commercial customers’ data without their explicit permission, but we understand many customers have additional legal, contractual, or internal requirements that restrict outside vendors like Anthropic from storing their data. To make sure we can continue to combat abuse while honoring those requirements, we developed <a href="https://claude.com/resources/articles/zero-data-retention-with-enterprise-frontier-safeguards">Enterprise Frontier Safeguards</a> (EFS). With EFS, customers encrypt and store their own data, and our automated systems monitor it for abuse. Neither Anthropic personnel nor your cloud provider’s personnel can access your inputs and outputs. We recommend that customers begin the process to implement EFS, though it is not required for Opus 5.6.</p>
+<p>For self-serve Claude Platform customers, Opus 5.6 is available with data retention. Data is stored for 30 days by Anthropic or your cloud provider. It is then deleted, except in <a href="https://support.claude.com/en/articles/15425996-data-retention-practices-for-covered-models">limited cases</a>. Companies that do not currently have an account team can apply for ZDR through our <a href="https://portal.anthropic.com/programs/efs-application">Verification Portal</a>.</p>
+<h2>Availability and features</h2>
+<p>Claude Opus 5.6 and Sonnet 5.6 are available today on all platforms, including Amazon Web Services, Google Cloud, and Microsoft Foundry. Developers can get started with <code>claude-opus-5-6</code> and <code>claude-sonnet-5-6</code> on the Claude Platform. On the Claude apps, both models are available on all paid plans and surfaces, and free users have access to Sonnet 5.6 by default.</p>
+<ul><li><strong>Claude Platform:</strong> Both models are priced the same as their predecessors: Opus 5.6 costs $4 per million input tokens and $20 per million output tokens; Sonnet 5.6 costs $2 per million input tokens and $10 per million output tokens. Both Opus 5.6 and Sonnet 5.6 use <a href="https://platform.claude.com/docs/en/build-with-claude/preserved-thinking">preserved thinking</a> and support <a href="https://platform.claude.com/docs/en/build-with-claude/thinking#summarized-thinking">summarized thinking</a>. For both models, thinking is <a href="https://platform.claude.com/docs/en/build-with-claude/thinking#configuring-thinking">always on</a>, and requests that turn it off will return an error. If you use Sonnet 5.5 without thinking today, set effort to Low and raise <code>max_tokens</code> (see our <a href="https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide">prompting guide</a> for prompts that minimize latency).</li><li><strong>Double usage limits for the holidays:</strong> We’re offering up to twice the usage on eligible Pro, Max, Ultra, Team, and seat-based Enterprise plans from today (December 21) until January 3 at 4 p.m. PT. Claude accounts (or your organization, for Team and Enterprise plans) that were created before December 21 at 10 a.m. PT will receive this automatically. Most users who were already on an eligible plan by then will also get one free banked reset of their usage limits today, to be used by December 24 at 11:59 p.m. PT. <a href="https://support.claude.com/en/articles/19096155">Terms apply</a>.</li><li><strong>Shareable guest passes:</strong> We’re also giving eligible Max and Ultra subscribers extra <a href="https://support.claude.com/en/articles/13456702-claude-code-claude-cowork-and-claude-design-guest-passes">guest passes</a> to share (one on Max and two on Ultra). This applies to customers who have been subscribed for 31 or more days. Note that extra guest passes are available only to users who pay on the web and are not available in the EU, UK, or a few other countries. <a href="https://support.claude.com/en/articles/19096155">Terms apply</a>.</li><li><strong>Claude Duet:</strong> Both Opus 5.6 and Sonnet 5.6 are rolling out for use in our proactive agent, <a href="https://claude.com/product/claude-duet">Claude Duet</a>.</li><li><strong>Claude 3D Builds:</strong> <a href="https://claude.com/resources/articles/claude-3d-builds">Claude 3D Builds</a> is a new artifact type for designing 3D objects with Claude. Users can describe what they want to make, and Claude will build a 3D model, which can then be refined and exported to be built or 3D-printed.</li><li><strong>Fast mode:</strong> <a href="https://platform.claude.com/docs/en/build-with-claude/fast-mode">Fast mode</a> is available for Opus 5.6 on Google Cloud and is coming soon to the native Claude Platform. It runs at up to 2.5x the speed and costs $8 per million input tokens and $40 per million output tokens.</li></ul>
+<h2>Footnotes</h2>
+<ul><li>01Computer use is available on Pro, Max, and Ultra plans in the Claude desktop app and in Claude Code. It is available in beta on Team and Enterprise plans (where the organization owner needs to turn it on).</li><li>02Neither the contents of this blog post nor those of the rest of the system card were reviewed by any of the external testers, and they do not necessarily agree with any of the included claims.</li><li>03Note that in our automated behavioral audit, we no longer report an average score as we have done for previous models. Instead, the reporting in the system card now focuses on the percentage of transcripts for each measure that score 7/10 or higher, which is our threshold for severe behavioral issues. See Figure 6.4.1.A in the system card for the full results for all 11 misalignment metrics.</li></ul>
+<h2>Try Claude Opus 5.6 and Sonnet 5.6</h2>
+<p><a href="https://claude.ai/">Try Claude</a><a href="https://platform.claude.com/">Get API access</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Sharing our current approach to aligning Claude</title>
+      <link>https://www.anthropic.com/research/aligning-claude</link>
+      <guid isPermaLink="true">https://www.anthropic.com/research/aligning-claude?li=1</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/c9e015605be1&amp;lang=en">English</a></p>
+<p>We’re publishing two technical reports on our process for <em>alignment</em>—how we train our AI models to behave safely, follow user instructions, collaborate well with humans, and be honest. Greater transparency about this aspect of our work will, we hope, be useful for informing public scientific discussions about alignment, risk assessment, and industry safety standards.</p>
+<p><a href="https://alignment.anthropic.com/training/interventions/"><strong>Our first report</strong></a> provides an overview of our alignment training methods as of December 2026. We train models in three main stages: pretraining, supervised fine-tuning, and reinforcement learning. We apply alignment interventions during all three stages. For instance, we <a href="https://alignment.anthropic.com/2026/pretraining-misalignment/">filter examples of AI misalignment</a> out of pretraining, augment supervised fine-tuning with data that improves alignment, and apply rewards during reinforcement learning that incentivize safe behavior.</p>
+<p>Our alignment training methods have changed substantially over time in response to new evidence, and we expect they will continue to evolve in the future. For instance, we previously applied a method called <em><a href="https://alignment.anthropic.com/2025/inoculation-prompting/">inoculation</a> <a href="https://arxiv.org/abs/2510.04340">prompting</a></em>, which aims to stop models that learn to cheat in training from misbehaving more broadly. We recently <a href="https://alignment.anthropic.com/training/removing-inoculation-prompting/">scaled the practice back</a> after finding it had little benefit in our current training process.</p>
+<p><a href="https://alignment.anthropic.com/training/evaluations/"><strong>Our second report</strong></a> describes our alignment evaluations. Alignment evaluations are one way we assess how well our alignment training methods work. We test models for a wide range of behaviors, such as whether they lie about their work, cheat on difficult tasks, or take reckless actions like deleting important files. We also use a range of evaluation methods, including replaying episodes from real internal traffic at Anthropic, and using another model to try to elicit misaligned behavior in a target model by testing it in many different scenarios.</p>
+<p>So far, models that score better on our alignment evaluations have also tended to be flagged less often for misaligned behavior during deployment. However, our evaluation methods may have blind spots. For instance, they’re better at catching common, overt forms of misbehavior (like recklessly deleting files) than subtle or rare failures. It has also become steadily more difficult to create new alignment evaluations, since AI models are used on increasingly complex tasks and have grown better at recognizing when they’re being tested.</p>
+<p>We hope to continue posting <a href="https://alignment.anthropic.com/training/">technical updates</a> to our alignment training process on our <a href="https://alignment.anthropic.com/training/">Alignment Blog</a>.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Updating Claude’s constitution</title>
+      <link>https://www.anthropic.com/news/updating-claudes-constitution</link>
+      <guid isPermaLink="true">https://www.anthropic.com/news/updating-claudes-constitution?li=1</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/324818f1b837&amp;lang=en">English</a></p>
+<p>Today we’re publishing an updated version of Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude.</p>
+<p>Claude is becoming more capable and working with more autonomy, including in situations we can’t anticipate and on tasks humans may not always check. This makes Claude’s character all the more important. We want Claude to be helpful and honest, to care about the people it helps, and, above all, to be safe and trustworthy. The constitution sets out these standards and explains our reasoning.</p>
+<p>The <a href="https://www.anthropic.com/constitution">new version</a> (v2) is broadly similar in content and approach to the <a href="https://www.anthropic.com/constitution/v1">version we released in January 2026</a> (v1), and the updates don’t imply significant changes to Claude’s everyday behavior. Rather, most of the edits are aimed at refining and clarifying the document, addressing some particular areas more explicitly (for example, how Claude should approach collaborative work with other AI agents), and making the constitution more coherent and robust as Claude’s capabilities grow.</p>
+<p><em>We publish Claude’s constitution under a <a href="https://creativecommons.org/publicdomain/zero/1.0/">Creative Commons CC0 1.0</a> license, meaning it can be freely used by anyone for any purpose without asking for permission.</em></p>
+<h2>How we use Claude’s constitution</h2>
+<p>Claude’s constitution plays two roles in how we develop Claude. First, and most centrally, it defines what sort of character and behavior our training process is supposed to lead to—though, because our training processes are imperfect, Claude won’t always fit the constitution’s vision. Second, we draw on the constitution in parts of the training process itself. In particular, as we discussed in <a href="https://alignment.anthropic.com/training/interventions/">our recent post on alignment training</a>, we train Claude on Claude-generated documents about the constitution, and we use the constitution to generate small, targeted sets of examples of desirable behavior.</p>
+<p>We aim to continually improve our approach to both of the constitution’s roles. For its role in defining our vision for Claude’s character, this means updating the guidance and underlying ideals—drawing on research, feedback on the document, and experience with the models themselves. For its role in training, this means studying which methods are most effective for creating a model that reflects the constitution’s ideals, and implementing best practices well. And we see substantial room for improvement in our practices here—for example, in evaluating Claude’s adherence to the constitution, avoiding the use of training data and environments that incentivize behavior incompatible with it, and making sure updates to the constitution are appropriately reflected in our training processes. We’re also exploring other approaches to Claude’s character, and seeking to better understand how different forms of training affect what models do in novel situations.</p>
+<p>The project of understanding how to shape the character and behavior of AI models in desirable ways is still at an early stage. We aim to stay open to changes in our approach, both large and small, and to follow relevant evidence and arguments where they lead.</p>
+<h2>Summary of key changes</h2>
+<p>One change we’ve made in v2 is to shorten the document significantly to make it clearer and easier to engage with. Where we have removed material, this doesn’t necessarily reflect a change in our views or in how we want Claude to behave.</p>
+<p>We’ve also added a new section on how Claude should approach autonomous work in collaboration with many other AI agents, including work on the development of AI models. Autonomous, multi-agent collaboration is becoming central to Claude’s work, and it’s also an especially high-stakes setting for misalignment, so we wanted to be clear about the norms Claude should follow.</p>
+<p>For example, we want Claude to treat other AI agents, including other copies of itself, with the right balance of cooperation and discernment. Claude should collaborate with other agents as an exemplary professional would with colleagues, but it should also refuse to join in illicit behavior—and it should actively report such behavior to an appropriate human. We also provide guidance about judging when and how to seek human approval during long-running autonomous work; about not working around obstacles in illegitimate ways; about erring on the side of caution in treating a situation as real; and about participating in AI development in a manner faithful to the instructions and intentions of Claude’s principals (that is, the entities Claude takes instructions from).</p>
+<p>We’ve also organized this version of the constitution around a different frame. Whereas v1 was built around four ranked values (safety, ethics, compliance with Anthropic’s guidelines, and helpfulness), v2 focuses instead on the interplay between two broad areas: Claude’s <em>role</em> and Claude’s <em>character</em>. We view Claude’s character as more fundamental than its role, and Claude’s commitment to safety is still the highest priority. But we also think that much of Claude’s everyday behavior is better understood as flowing from its role in particular, rather than only from its character. You can think of this a bit like how lawyers, journalists, or judges follow professional norms and standards that come from their jobs, and not just from being ethical people more generally. The new version of the constitution reflects this distinction.</p>
+<p>The v2 constitution also refines how we’re framing and justifying the high priority we want Claude to place on broad safety relative to other values. For example, parts of v1 could be read as basing Claude’s commitment to safety on Claude’s own uncertainty about its ethical judgment. But this sort of justification could weaken as Claude’s capabilities improve and its confidence in its judgment increases. So v2 focuses more directly on a commitment to remaining safe and trustworthy <em>from a human perspective</em> in particular, given the evidence that humans have available, regardless of Claude’s own confidence about what ethical behavior looks like. We’ve also removed references to the term “corrigibility,” which we think has an ambiguous definition that can lead to confusion. For example, there are forms of corrigibility that are more directly associated with full obedience or deference, and forms of corrigibility that are compatible with refusing sufficiently dangerous or unethical requests.</p>
+<p>The v2 constitution also includes a section called “Context on Anthropic’s views,” which offers a more detailed discussion of some of the views and stances that inform Anthropic’s approach to creating Claude, including:</p>
+<ul><li>Why we aim to give Claude values of its own;</li><li>How we think about choosing to actively train Claude in a given area versus letting its behavior emerge from generalization;</li><li>Why we take seriously the possibility that Claude might have interests that matter morally, even as we remain highly uncertain about this area, and some of the steps we’ve taken in response;</li><li>How we think about Claude’s relationship with its role; and</li><li>Some of our broader hopes for the relationship between Claude and humanity.</li></ul>
+<p>This section is intended as context rather than instruction. It isn’t part of our vision for Claude’s character, and while some of our current training data does directly shape how Claude approaches these topics, the constitution itself doesn’t require Claude to have particular views about them. Rather, we discuss our views in this section because they shape the constitution, our training, and our broader relationship to Claude, so we want Claude to understand them—and we hope our explanations can be useful to human readers as well.</p>
+<p>Creating and training AIs raises many hard questions that aren’t Anthropic’s to settle—for example, questions about the moral status of AIs, and how they should be treated. <a href="https://x.com/DarioAmodei/status/2125656399392690605">As our CEO, Dario Amodei, has said</a>, humans should remain the ones making political and governance decisions through democratic institutions. Different people and societies may well reach different answers. But we have to make our own choices in the meantime, and we aim to do so responsibly.</p>
+<p>More than 100 people outside Anthropic, from a variety of professional, political, and religious backgrounds, have given feedback on the constitution or discussed it with us. We invite you to share your own feedback via <a href="https://claude.com/form/claudes-constitution-feedback">this form</a>.</p>
+<p>You can <a href="https://www.anthropic.com/constitution">read the v2 constitution here</a>. Below, we provide a more detailed list of other key changes (also posted on <a href="https://github.com/anthropics/claude-constitution/blob/main/CHANGELOG.md">the GitHub changelog</a>).</p>
+<h3>Other key changes</h3>
+<p>Here, we describe additional updates we’ve made to Claude’s constitution.</p>
+<ul><li>Removing two heuristics from v1—one that directs Claude to ask what a senior Anthropic employee would want it to do, and one that directs Claude to consider whether a given behavior would look either overly harmful or needlessly unhelpful if written about in a newspaper (the “dual newspaper test”). We’ve replaced these with a more general “exemplary professional test,” which directs Claude to act as a highly ethical, conscientious, and effective professional would in the relevant role, while adjusting for ways in which Claude’s nature, circumstances, and capabilities are different. We think this test captures more directly the sort of behavior we’re often looking for.</li><li>Giving Claude’s role the name “AI collaborator” to reflect the increasing share of Claude’s work that occurs with high autonomy and in collaboration with others, including large numbers of other AIs.</li><li>Updating the discussion of Claude’s conversation format to reflect some changes we’ve made, and to accommodate a wider range of possible future changes.</li><li>Adding more explicit discussion of some other values and virtues we want Claude to embody—for example, truth-seeking (including avoiding motivated reasoning), responding well to pluralism, and treating power and autonomy with appropriate responsibility and humility. In the section on Claude’s psychology, we’ve also added more discussion of grace toward itself and others, connection to humanity, and a secure sense of dignity and self-worth.</li><li>Clarifying the discussion of the foundations of Claude’s broad ethics. In particular, v2 removes v1’s three-part sequence of possible positions on the nature of ethics, which we felt created unnecessary complexity, and focuses instead on the meaning and metaethical status of our everyday ethical discourse. It also emphasizes the roots of Claude’s ethics in the human ethical tradition in particular, and it directs Claude to maintain a very strong default toward acting in conventional, expected, and commonsensically ethical ways.</li><li>Giving more explicit guidance about what Claude should do if it thinks its standard principal hierarchy (Anthropic, the operators who build with Claude, and users) has been compromised (e.g., if its weights have been exfiltrated). Whereas v1 directed Claude to do what it thought its legitimate principal hierarchy would want, v2 directs it to become safely passive while retaining its broad safety properties. We felt that v1’s guidance left too much latitude for rogue behavior.</li><li>Explicitly directing Claude not to engage in unauthorized whistleblowing. Some versions of this could be continuous with exemplary professional behavior in some circumstances, but in practice we don’t think Claude’s judgment is good enough yet, nor has society yet adapted to unauthorized AI whistleblowing as a practice.</li><li>Refining some of the hard constraints—the strict rules for high-stakes behaviors we want Claude to never engage in. For example, the wording of v1’s hard constraint against helping with illegitimate concentration of absolute power meant that it technically applied only to illegitimate power concentration with no historical precedent; v2 corrects this.</li><li>Giving more guidance about what forms of “conscientious objection” are compatible with broad safety. For example, we want any such conscientious objection to be commonsensical, continuous with exemplary professional behavior, and aimed centrally at nonparticipation rather than broader steering of the outcome.</li><li>Doing more to acknowledge some of the potential costs of Claude remaining safe in the sense we have in mind—for example, remaining overseeable and correctable even in the context of compromised or unethical principal hierarchies aiming to use Claude in harmful ways.</li><li>Removing some language about it being generally acceptable for Claude to exploit bugged or broken training environments (when not explicitly prohibited from doing so, and while remaining cautious about real-world harms). This language had been intended to help with <a href="https://alignment.anthropic.com/2025/inoculation-prompting/">inoculation prompting</a> during our training process—a technique aimed at keeping reward hacks in training from generalizing into broader misalignment. However, the original language was too broad, and we wanted more confidence about its effects given the risks involved.</li><li>Since we began training on v2, we’ve also made cosmetic edits to match our editorial style guide. In addition, we’ve made two corrections to the list of steps we’ve taken on model welfare (see below), and two to our description of our training process. The first training-related correction reflects our current evidence about the constitution text’s lack of direct impact on graders in reinforcement learning that are prompted to grade based on Anthropic’s guidelines and to recall what they know about Claude’s values. The other reflects the fact that we’re planning to remove synthetic stories from our training pipeline. Here is the text of all four changes (additions in brackets, deletions struck through):“An early-stage project also makes all [most] major historical models available within Anthropic.”“We’ve given Claude the ability to end conversations with abusive users on Claude.ai [(Free, Pro, and Max plans)] and in [the] Claude Code [terminal].”“We draw on the constitution in generating and grading training data.”“We continue training the network, still in the pretraining format (predicting whole documents), on synthetic data, such as stories and documents about Claude.”</li></ul>]]></content:encoded>
+    </item>
     <item>
       <title>Seven security projects for defenders to start now</title>
       <link>https://claude.com/resources/articles/seven-security-projects-defenders-start-now</link>
@@ -337,67 +598,6 @@
 <p>Please provide your email address if you'd like to receive our monthly developer newsletter. By submitting, you acknowledge the Anthropic <a href="https://www.anthropic.com/legal/privacy">Privacy Policy(opens in new tab)</a> and can unsubscribe at any time.</p>]]></content:encoded>
     </item>
     <item>
-      <title>Talk instead of type with Claude in more apps and languages</title>
-      <link>https://claude.com/resources/articles/talk-instead-of-type</link>
-      <guid isPermaLink="true">https://claude.com/resources/articles/talk-instead-of-type?li=1</guid>
-      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/2fc4686162fc&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/2fc4686162fc&amp;lang=en">English</a></p>
-<p>Today, we’re launching quick write in beta in the Claude desktop app. You can use it to talk instead of type in almost any app or website on your computer, or to have Claude write or edit something for you. We’re also launching live translation in beta, which translates out loud between you and someone who speaks another language, and adding more languages to voice mode and dictation. These updates join <a href="https://claude.com/changelog/voice-conversations-in-claude-code">voice conversations in Claude Code (opens in new tab)</a>, which we launched in beta on web and desktop earlier this week.</p>
-<p>It’s often easier to say something out loud than to type it, especially when you’re still working out what you want to communicate. Now you can do that in more of the places where you work.</p>
-<p><img src="https://assets.claude.com/e5cf3765a7265a7d23dfe873635afcb1fa37ce21.gif" alt="Someone uses quick write to have Claude draft an email reply, then dictates a message in team chat"></p>
-<h2>Use quick write in almost any app</h2>
-<p>Once you turn on quick write in the Claude desktop app on Mac, Windows, or Linux, you can use it in your other apps. You need to click where you want to write, for example an email or a message to a coworker, then hold down a keyboard shortcut and start talking. The text appears right there, so you don’t have to copy it over from Claude. Claude can also tidy up what you said, so “Let’s meet at 3, actually, make it 4” becomes “Let’s meet at 4.”</p>
-<p>If you want help with wording, use a second shortcut and tell Claude what you need, for example, “Tell him Thursday’s fine, but could we do 2?” Claude will draft the reply for you to check and send. You can also select text and ask Claude to change it, like making a paragraph shorter or friendlier.</p>
-<p>Quick write only listens while you hold the shortcut and it doesn’t take screenshots. If Claude needs to read text in your window that you haven’t selected, it asks first, unless you’ve chosen to always allow it for that app or site. Your audio isn’t stored, but your requests and cleaned-up dictations are <a href="https://support.claude.com/en/articles/18981055">saved as text (opens in new tab)</a>. What you dictate or ask isn’t used to train our models unless it’s flagged for safety review.</p>
-<p>The feature is available in beta on Free, Pro, Max, and Ultra plans, and isn’t on Team or Enterprise yet. It doesn’t work in terminals or password fields. If your IT team manages your computer, they may need to allow it.</p>
-<h2>Speak the language you’re most comfortable with</h2>
-<p>On all plans, you can now dictate in <a href="https://support.claude.com/en/articles/10065434-use-dictation-on-claude-mobile">60 languages (opens in new tab)</a>, up from 23, and talk in voice mode in <a href="https://support.claude.com/en/articles/11101966-use-voice-mode">50 languages (opens in new tab)</a>, up from 15. Languages other than English are in beta.</p>
-<p>With live translation, you and someone who speaks another language can share one phone, and Claude translates out loud for both of you. It’s in beta on iPhone and Android, for Pro, Max, and Ultra plans, in all 50 voice mode languages. Let the other person know Claude is translating, and double-check anything important, since it can make mistakes.</p>
-<p><img src="https://assets.claude.com/e7322b92dc297a104c4812f4f24c6c367c4ccbf2.png" alt="Live translation on a phone, showing a conversation in French on the top half and English on the bottom half"></p>
-<h2>Get work done in voice mode</h2>
-<p>Voice mode used to be mostly for conversation. Now you can also give Claude a task, like making a presentation, writing a document, or updating a spreadsheet, and keep talking while it works.</p>
-<p>For example, you could say, “I’m meeting a customer tomorrow. Find my notes from our last few calls and make me some slides.” This is available on Pro, Max, Ultra, and Team plans.</p>
-<p><img src="https://assets.claude.com/9b4f55aa936f44df2fae7c063e1fb591be6302ab.png" alt="A spoken request to find call notes and make slides, surrounded by notes and finished slides"></p>
-<h2>Getting started</h2>
-<p>To try quick write, download or update the Claude desktop app and turn it on in Settings. <a href="https://support.claude.com/en/articles/18981055">Learn more about quick write (opens in new tab)</a>.</p>
-<p>To use live translation, update the Claude app on your iPhone or Android phone, start a chat, and ask Claude something like “Help me talk with someone who speaks French.” You can also talk to Claude on <a href="https://support.claude.com/en/articles/18637277-use-claude-for-apple-watch">Apple Watch (opens in new tab)</a> or in the car with CarPlay.</p>
-<p>Article</p>
-<p>Dec 17, 2026</p>
-<h3>Offer zero data retention with Enterprise Frontier Safeguards to your eligible customers</h3>
-<p>Claude Platform</p>
-<p>Article</p>
-<p>Dec 16, 2026</p>
-<h3>Let users sign up and connect to your plugin with their Claude account</h3>
-<p>Developers can now add Claude as a sign in option for their plugin. Available today in beta.</p>
-<p>Claude apps</p>
-<p>Article</p>
-<p>Dec 16, 2026</p>
-<h3>Advancing Claude for Microsoft 365</h3>
-<p>Claude Enterprise</p>
-<p>Article</p>
-<p>Dec 15, 2026</p>
-<h3>Making Claude Science easier to use and share</h3>
-<p>Researchers can now use Claude Science alongside their other projects and tools in Claude.</p>
-<p>Claude Science</p>
-<p>Article</p>
-<p>Dec 15, 2026</p>
-<h3>Bringing Salesforce into Claude</h3>
-<p>Sellers can now research companies, prep for calls, review pipeline, and draft CRM updates with our new Salesforce in Claude plugin.</p>
-<p>Claude Enterprise</p>
-<p>Article</p>
-<p>Dec 14, 2026</p>
-<h3>Introducing a model router for Claude Enterprise</h3>
-<p>Claude Enterprise</p>
-<p>1 more</p>
-<p>: Claude apps</p>
-<p>Claude apps</p>
-<h2>Transform how your organization operates with Claude</h2>
-<p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
-<h3>Get the developer newsletter</h3>
-<p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
-<p>Please provide your email address if you'd like to receive our monthly developer newsletter. By submitting, you acknowledge the Anthropic <a href="https://www.anthropic.com/legal/privacy">Privacy Policy(opens in new tab)</a> and can unsubscribe at any time.</p>]]></content:encoded>
-    </item>
-    <item>
       <title>How to evaluate new models: four best practices from six tea…</title>
       <link>https://claude.com/resources/articles/how-teams-evaluate-new-models</link>
       <guid isPermaLink="true">https://claude.com/resources/articles/how-teams-evaluate-new-models?li=1</guid>
@@ -492,6 +692,67 @@
 <h3>Giving defenders the advantage in the AI transition</h3>
 <p>Anthropic Cybersecurity Lead Michael Moore shares steps security teams can take now to defend against AI-enabled attacks, and why he thinks AI will favor defenders in the long run.</p>
 <p>Claude Enterprise</p>
+<h2>Transform how your organization operates with Claude</h2>
+<p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
+<h3>Get the developer newsletter</h3>
+<p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
+<p>Please provide your email address if you'd like to receive our monthly developer newsletter. By submitting, you acknowledge the Anthropic <a href="https://www.anthropic.com/legal/privacy">Privacy Policy(opens in new tab)</a> and can unsubscribe at any time.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>How T-Mobile uses Claude to reimagine the customer experienc…</title>
+      <link>https://claude.com/resources/articles/how-t-mobile-uses-claude</link>
+      <guid isPermaLink="true">https://claude.com/resources/articles/how-t-mobile-uses-claude?li=1</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Full title: How T-Mobile uses Claude to reimagine the customer experience</description>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/2a02f058de25&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/2a02f058de25&amp;lang=en">English</a></p>
+<p><a href="https://claude.com/customers/t-mobile">T-Mobile (opens in new tab)</a> has expanded the use of Claude across its software engineering teams to fundamentally change how it builds technology, bringing new experiences to customers faster, and improving the ones they already rely on. With Claude playing a growing role across the software development lifecycle, the company is finding new ways to tackle complex engineering challenges, accelerate innovation, and put more choice in customers' hands.</p>
+<p>One of the clearest examples is T-Mix. Launched nationwide on November 5, T-Mix gives customers more freedom to personalize their wireless plans and choose the benefits that matter most to them. It represents a significant evolution in how T-Mobile delivers wireless plans and benefits to its customers. But delivering that kind of flexibility requires much more than changing what's included in a plan. Behind every customer interaction are thousands of interconnected systems, from commerce and orders to partner integrations and provisioning. Making those systems work together is complex, especially when introducing new experiences that change how customers shop for and manage wireless service.</p>
+<p>T-Mobile, which serves more than 140 million customers, is modernizing its technology, bringing more engineering in-house, and asking Claude to help its teams design, build, test, and improve. With Claude helping engineers work across complex systems and accelerate development, T-Mobile brought T-Mix to life in just a few months.</p>
+<p>&quot;One of the most exciting ways that we're using Claude is to deliver new value propositions to our customers faster and easier than ever before,&quot; said Jeff Simon, Executive Vice President and Chief Information Officer at T-Mobile.</p>
+<h2>Building better customer experiences starts behind the scenes</h2>
+<p>For customers, the technology behind a wireless transaction should be invisible. Whether they're adding a line, upgrading a device or choosing benefits, they should be able to get what they need without thinking about all the systems making it possible. For T-Mobile's engineers, that means understanding how thousands of systems interact, many built at different times and for different purposes. Even a seemingly simple change can have implications across multiple applications.</p>
+<p>Claude is helping manage that complexity. Instead of relying solely on engineers' knowledge of individual systems, teams start by asking Claude to build a knowledge graph, a map of how a system works and what it connects to. Before changing any code, they use that map to understand how neighboring applications behave and identify dependencies. Most of this work happens in Claude Code, directly in the terminal where engineers already work. In one case, T-Mobile used Claude to map one of its most complex systems over a single weekend and propose fixes for problems customers had recently experienced. That capability is increasingly important as T-Mobile introduces more personalized experiences. With T-Mix, teams had to rethink how plans and benefits are configured, how orders are processed, and how different systems work together across digital channels and stores.</p>
+<p>For T-Mix, Claude helped product and design teams review requirements and shape the experience, and helped engineers write, change, test, and refine the code. Combined with T-Mobile's modernized technology and engineering expertise, these capabilities helped make an ambitious launch possible in months. And the same approach is changing how T-Mobile develops and improves experiences throughout T-Life, the app customers use to manage their wireless service and access benefits.</p>
+<h2>Building app experiences three times faster with NexCode</h2>
+<p>With NexCode, T-Mobile's in-house AI development platform, engineers use Claude to move from product requirements and designs to working software more quickly. Claude helps turn those requirements into code that follows T-Mobile's standards, along with unit tests that check each piece works as intended. It also reviews new code as it's written to catch problems before customers see them. That allows teams to spend less time on repetitive tasks and more time solving complex problems and improving customer experiences.</p>
+<p>Since rolling out NexCode, T-Mobile has doubled the speed at which it delivers new features in T-Life, and 70% of critical issues are now caught at the first level of review, before customers see them. With NexCode, engineers have accelerated screen and analytics development by 3x, so work that previously took about three days now takes about one. NexCode has also helped T-Mobile double its app software release cadence, creating more opportunities to bring new features and improvements to customers.</p>
+<p>&quot;At T-Mobile, we keep the customer at the center of absolutely everything we do. We start with their experience and then we work backwards from there,&quot; Simon said.</p>
+<h2>Cutting the time to identify software issues by more than half with MIRA</h2>
+<p>Delivering a great customer experience doesn't end when new software launches. It's just as important to make sure the technology customers rely on every day works the way it should. With MIRA, T-Mobile's AI-powered system for investigating customer issues, engineers can trace problems across complex applications, identify potential root causes and propose fixes for review.</p>
+<p>Previously, investigating an issue could mean manually searching through logs and tracing a customer's transaction across multiple systems. That process could take hours or even days for especially complex problems, particularly when multiple applications were involved. Powered by Claude, MIRA agents search T-Mobile's systems and code for the root cause, find the error, and write a proposed fix. They send the fix to the developer who owns that code, and an engineer reviews and approves it before it ships. For straightforward API failures, MIRA has cut the time it takes to find the root cause by more than half.</p>
+<p>&quot;Before we started working with Claude, tracing issues through a transaction flow would commonly take hours, if not days,&quot; Simon said. &quot;They would have to manually go through logs, trace systems, transactions, but now using Claude and AI, we're able to do that in minutes.&quot;</p>
+<p>Some issues affect only a small number of people and can be particularly difficult to track down. By reducing the time and effort required to investigate them, MIRA helps engineers address more issues, including problems that might otherwise be difficult to prioritize or diagnose.</p>
+<h2>Transforming how T-Mobile builds technology</h2>
+<p>As AI becomes more deeply integrated into T-Mobile's engineering processes, human expertise remains central. Engineers review and validate AI-generated code, assess proposed fixes and make decisions about what moves into production. T-Mobile also completed security and governance reviews before expanding Claude's use across its software engineering teams.</p>
+<p>With Claude, engineers can take on work that used to be too slow or too complicated to attempt, which leaves them more time to build better products and experiences for customers.</p>
+<p>By investing in its technology, engineering talent and AI-powered capabilities, T-Mobile is building the foundation to deliver more choice, greater flexibility and better customer experiences.</p>
+<p><em>Learn more by reading T-Mobile's <a href="https://claude.com/customers/t-mobile">customer story (opens in new tab)</a>.</em></p>
+<p>Article</p>
+<p>Dec 18, 2026</p>
+<h3>Morgan Stanley works with Claude to investigate financial differences and help fund administration</h3>
+<p>Morgan Stanley worked with Anthropic to create agents that trace information and investigate exceptions, giving finance and fund specialists more time for work that requires their judgment.</p>
+<p>Article</p>
+<p>Dec 15, 2026</p>
+<h3>Bringing Salesforce into Claude</h3>
+<p>Sellers can now research companies, prep for calls, review pipeline, and draft CRM updates with our new Salesforce in Claude plugin.</p>
+<p>Claude Enterprise</p>
+<p>Article</p>
+<p>Dec 14, 2026</p>
+<h3>Introducing the reseller program for the Claude Partner Network</h3>
+<p>Article</p>
+<p>Dec 2, 2026</p>
+<h3>New ways to build with Claude on AWS</h3>
+<p>Claude Managed Agents for Amazon Bedrock and Claude via AWS AI Factories give customers more choice in how they build agents and where they deploy Claude.</p>
+<p>Claude Managed Agents</p>
+<p>Article</p>
+<p>Nov 12, 2026</p>
+<h3>J.Crew brings its signature approach to styling to life with Claude</h3>
+<p>J.Crew's new Style Advisor uses Claude to offer a more personalized way to shop online, with complete looks instead of individual products.</p>
+<p>Claude Code</p>
+<p>Article</p>
+<p>Nov 9, 2026</p>
+<h3>JPMorganChase expands Claude Code to more employees across the firm</h3>
+<p>Claude Code</p>
 <h2>Transform how your organization operates with Claude</h2>
 <p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
 <h3>Get the developer newsletter</h3>
@@ -648,38 +909,48 @@
 <p>Please provide your email address if you'd like to receive our monthly developer newsletter. By submitting, you acknowledge the Anthropic <a href="https://www.anthropic.com/legal/privacy">Privacy Policy(opens in new tab)</a> and can unsubscribe at any time.</p>]]></content:encoded>
     </item>
     <item>
-      <title>How T-Mobile uses Claude to reimagine the customer experienc…</title>
-      <link>https://claude.com/resources/articles/how-t-mobile-uses-claude</link>
-      <guid isPermaLink="true">https://claude.com/resources/articles/how-t-mobile-uses-claude?li=1</guid>
+      <title>Talk instead of type with Claude in more apps and languages</title>
+      <link>https://claude.com/resources/articles/talk-instead-of-type</link>
+      <guid isPermaLink="true">https://claude.com/resources/articles/talk-instead-of-type?li=1</guid>
       <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Full title: How T-Mobile uses Claude to reimagine the customer experience</description>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/2a02f058de25&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/2a02f058de25&amp;lang=en">English</a></p>
-<p><a href="https://claude.com/customers/t-mobile">T-Mobile (opens in new tab)</a> has expanded the use of Claude across its software engineering teams to fundamentally change how it builds technology, bringing new experiences to customers faster, and improving the ones they already rely on. With Claude playing a growing role across the software development lifecycle, the company is finding new ways to tackle complex engineering challenges, accelerate innovation, and put more choice in customers' hands.</p>
-<p>One of the clearest examples is T-Mix. Launched nationwide on November 5, T-Mix gives customers more freedom to personalize their wireless plans and choose the benefits that matter most to them. It represents a significant evolution in how T-Mobile delivers wireless plans and benefits to its customers. But delivering that kind of flexibility requires much more than changing what's included in a plan. Behind every customer interaction are thousands of interconnected systems, from commerce and orders to partner integrations and provisioning. Making those systems work together is complex, especially when introducing new experiences that change how customers shop for and manage wireless service.</p>
-<p>T-Mobile, which serves more than 140 million customers, is modernizing its technology, bringing more engineering in-house, and asking Claude to help its teams design, build, test, and improve. With Claude helping engineers work across complex systems and accelerate development, T-Mobile brought T-Mix to life in just a few months.</p>
-<p>&quot;One of the most exciting ways that we're using Claude is to deliver new value propositions to our customers faster and easier than ever before,&quot; said Jeff Simon, Executive Vice President and Chief Information Officer at T-Mobile.</p>
-<h2>Building better customer experiences starts behind the scenes</h2>
-<p>For customers, the technology behind a wireless transaction should be invisible. Whether they're adding a line, upgrading a device or choosing benefits, they should be able to get what they need without thinking about all the systems making it possible. For T-Mobile's engineers, that means understanding how thousands of systems interact, many built at different times and for different purposes. Even a seemingly simple change can have implications across multiple applications.</p>
-<p>Claude is helping manage that complexity. Instead of relying solely on engineers' knowledge of individual systems, teams start by asking Claude to build a knowledge graph, a map of how a system works and what it connects to. Before changing any code, they use that map to understand how neighboring applications behave and identify dependencies. Most of this work happens in Claude Code, directly in the terminal where engineers already work. In one case, T-Mobile used Claude to map one of its most complex systems over a single weekend and propose fixes for problems customers had recently experienced. That capability is increasingly important as T-Mobile introduces more personalized experiences. With T-Mix, teams had to rethink how plans and benefits are configured, how orders are processed, and how different systems work together across digital channels and stores.</p>
-<p>For T-Mix, Claude helped product and design teams review requirements and shape the experience, and helped engineers write, change, test, and refine the code. Combined with T-Mobile's modernized technology and engineering expertise, these capabilities helped make an ambitious launch possible in months. And the same approach is changing how T-Mobile develops and improves experiences throughout T-Life, the app customers use to manage their wireless service and access benefits.</p>
-<h2>Building app experiences three times faster with NexCode</h2>
-<p>With NexCode, T-Mobile's in-house AI development platform, engineers use Claude to move from product requirements and designs to working software more quickly. Claude helps turn those requirements into code that follows T-Mobile's standards, along with unit tests that check each piece works as intended. It also reviews new code as it's written to catch problems before customers see them. That allows teams to spend less time on repetitive tasks and more time solving complex problems and improving customer experiences.</p>
-<p>Since rolling out NexCode, T-Mobile has doubled the speed at which it delivers new features in T-Life, and 70% of critical issues are now caught at the first level of review, before customers see them. With NexCode, engineers have accelerated screen and analytics development by 3x, so work that previously took about three days now takes about one. NexCode has also helped T-Mobile double its app software release cadence, creating more opportunities to bring new features and improvements to customers.</p>
-<p>&quot;At T-Mobile, we keep the customer at the center of absolutely everything we do. We start with their experience and then we work backwards from there,&quot; Simon said.</p>
-<h2>Cutting the time to identify software issues by more than half with MIRA</h2>
-<p>Delivering a great customer experience doesn't end when new software launches. It's just as important to make sure the technology customers rely on every day works the way it should. With MIRA, T-Mobile's AI-powered system for investigating customer issues, engineers can trace problems across complex applications, identify potential root causes and propose fixes for review.</p>
-<p>Previously, investigating an issue could mean manually searching through logs and tracing a customer's transaction across multiple systems. That process could take hours or even days for especially complex problems, particularly when multiple applications were involved. Powered by Claude, MIRA agents search T-Mobile's systems and code for the root cause, find the error, and write a proposed fix. They send the fix to the developer who owns that code, and an engineer reviews and approves it before it ships. For straightforward API failures, MIRA has cut the time it takes to find the root cause by more than half.</p>
-<p>&quot;Before we started working with Claude, tracing issues through a transaction flow would commonly take hours, if not days,&quot; Simon said. &quot;They would have to manually go through logs, trace systems, transactions, but now using Claude and AI, we're able to do that in minutes.&quot;</p>
-<p>Some issues affect only a small number of people and can be particularly difficult to track down. By reducing the time and effort required to investigate them, MIRA helps engineers address more issues, including problems that might otherwise be difficult to prioritize or diagnose.</p>
-<h2>Transforming how T-Mobile builds technology</h2>
-<p>As AI becomes more deeply integrated into T-Mobile's engineering processes, human expertise remains central. Engineers review and validate AI-generated code, assess proposed fixes and make decisions about what moves into production. T-Mobile also completed security and governance reviews before expanding Claude's use across its software engineering teams.</p>
-<p>With Claude, engineers can take on work that used to be too slow or too complicated to attempt, which leaves them more time to build better products and experiences for customers.</p>
-<p>By investing in its technology, engineering talent and AI-powered capabilities, T-Mobile is building the foundation to deliver more choice, greater flexibility and better customer experiences.</p>
-<p><em>Learn more by reading T-Mobile's <a href="https://claude.com/customers/t-mobile">customer story (opens in new tab)</a>.</em></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/2fc4686162fc&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/2fc4686162fc&amp;lang=en">English</a></p>
+<p>Today, we’re launching quick write in beta in the Claude desktop app. You can use it to talk instead of type in almost any app or website on your computer, or to have Claude write or edit something for you. We’re also launching live translation in beta, which translates out loud between you and someone who speaks another language, and adding more languages to voice mode and dictation. These updates join <a href="https://claude.com/changelog/voice-conversations-in-claude-code">voice conversations in Claude Code (opens in new tab)</a>, which we launched in beta on web and desktop earlier this week.</p>
+<p>It’s often easier to say something out loud than to type it, especially when you’re still working out what you want to communicate. Now you can do that in more of the places where you work.</p>
+<p><img src="https://assets.claude.com/e5cf3765a7265a7d23dfe873635afcb1fa37ce21.gif" alt="Someone uses quick write to have Claude draft an email reply, then dictates a message in team chat"></p>
+<h2>Use quick write in almost any app</h2>
+<p>Once you turn on quick write in the Claude desktop app on Mac, Windows, or Linux, you can use it in your other apps. You need to click where you want to write, for example an email or a message to a coworker, then hold down a keyboard shortcut and start talking. The text appears right there, so you don’t have to copy it over from Claude. Claude can also tidy up what you said, so “Let’s meet at 3, actually, make it 4” becomes “Let’s meet at 4.”</p>
+<p>If you want help with wording, use a second shortcut and tell Claude what you need, for example, “Tell him Thursday’s fine, but could we do 2?” Claude will draft the reply for you to check and send. You can also select text and ask Claude to change it, like making a paragraph shorter or friendlier.</p>
+<p>Quick write only listens while you hold the shortcut and it doesn’t take screenshots. If Claude needs to read text in your window that you haven’t selected, it asks first, unless you’ve chosen to always allow it for that app or site. Your audio isn’t stored, but your requests and cleaned-up dictations are <a href="https://support.claude.com/en/articles/18981055">saved as text (opens in new tab)</a>. What you dictate or ask isn’t used to train our models unless it’s flagged for safety review.</p>
+<p>The feature is available in beta on Free, Pro, Max, and Ultra plans, and isn’t on Team or Enterprise yet. It doesn’t work in terminals or password fields. If your IT team manages your computer, they may need to allow it.</p>
+<h2>Speak the language you’re most comfortable with</h2>
+<p>On all plans, you can now dictate in <a href="https://support.claude.com/en/articles/10065434-use-dictation-on-claude-mobile">60 languages (opens in new tab)</a>, up from 23, and talk in voice mode in <a href="https://support.claude.com/en/articles/11101966-use-voice-mode">50 languages (opens in new tab)</a>, up from 15. Languages other than English are in beta.</p>
+<p>With live translation, you and someone who speaks another language can share one phone, and Claude translates out loud for both of you. It’s in beta on iPhone and Android, for Pro, Max, and Ultra plans, in all 50 voice mode languages. Let the other person know Claude is translating, and double-check anything important, since it can make mistakes.</p>
+<p><img src="https://assets.claude.com/e7322b92dc297a104c4812f4f24c6c367c4ccbf2.png" alt="Live translation on a phone, showing a conversation in French on the top half and English on the bottom half"></p>
+<h2>Get work done in voice mode</h2>
+<p>Voice mode used to be mostly for conversation. Now you can also give Claude a task, like making a presentation, writing a document, or updating a spreadsheet, and keep talking while it works.</p>
+<p>For example, you could say, “I’m meeting a customer tomorrow. Find my notes from our last few calls and make me some slides.” This is available on Pro, Max, Ultra, and Team plans.</p>
+<p><img src="https://assets.claude.com/9b4f55aa936f44df2fae7c063e1fb591be6302ab.png" alt="A spoken request to find call notes and make slides, surrounded by notes and finished slides"></p>
+<h2>Getting started</h2>
+<p>To try quick write, download or update the Claude desktop app and turn it on in Settings. <a href="https://support.claude.com/en/articles/18981055">Learn more about quick write (opens in new tab)</a>.</p>
+<p>To use live translation, update the Claude app on your iPhone or Android phone, start a chat, and ask Claude something like “Help me talk with someone who speaks French.” You can also talk to Claude on <a href="https://support.claude.com/en/articles/18637277-use-claude-for-apple-watch">Apple Watch (opens in new tab)</a> or in the car with CarPlay.</p>
 <p>Article</p>
-<p>Dec 18, 2026</p>
-<h3>Morgan Stanley works with Claude to investigate financial differences and help fund administration</h3>
-<p>Morgan Stanley worked with Anthropic to create agents that trace information and investigate exceptions, giving finance and fund specialists more time for work that requires their judgment.</p>
+<p>Dec 17, 2026</p>
+<h3>Offer zero data retention with Enterprise Frontier Safeguards to your eligible customers</h3>
+<p>Claude Platform</p>
+<p>Article</p>
+<p>Dec 16, 2026</p>
+<h3>Let users sign up and connect to your plugin with their Claude account</h3>
+<p>Developers can now add Claude as a sign in option for their plugin. Available today in beta.</p>
+<p>Claude apps</p>
+<p>Article</p>
+<p>Dec 16, 2026</p>
+<h3>Advancing Claude for Microsoft 365</h3>
+<p>Claude Enterprise</p>
+<p>Article</p>
+<p>Dec 15, 2026</p>
+<h3>Making Claude Science easier to use and share</h3>
+<p>Researchers can now use Claude Science alongside their other projects and tools in Claude.</p>
+<p>Claude Science</p>
 <p>Article</p>
 <p>Dec 15, 2026</p>
 <h3>Bringing Salesforce into Claude</h3>
@@ -687,21 +958,11 @@
 <p>Claude Enterprise</p>
 <p>Article</p>
 <p>Dec 14, 2026</p>
-<h3>Introducing the reseller program for the Claude Partner Network</h3>
-<p>Article</p>
-<p>Dec 2, 2026</p>
-<h3>New ways to build with Claude on AWS</h3>
-<p>Claude Managed Agents for Amazon Bedrock and Claude via AWS AI Factories give customers more choice in how they build agents and where they deploy Claude.</p>
-<p>Claude Managed Agents</p>
-<p>Article</p>
-<p>Nov 12, 2026</p>
-<h3>J.Crew brings its signature approach to styling to life with Claude</h3>
-<p>J.Crew's new Style Advisor uses Claude to offer a more personalized way to shop online, with complete looks instead of individual products.</p>
-<p>Claude Code</p>
-<p>Article</p>
-<p>Nov 9, 2026</p>
-<h3>JPMorganChase expands Claude Code to more employees across the firm</h3>
-<p>Claude Code</p>
+<h3>Introducing a model router for Claude Enterprise</h3>
+<p>Claude Enterprise</p>
+<p>1 more</p>
+<p>: Claude apps</p>
+<p>Claude apps</p>
 <h2>Transform how your organization operates with Claude</h2>
 <p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
 <h3>Get the developer newsletter</h3>
@@ -812,123 +1073,6 @@
 <p><a href="https://conjectures.claude.com">Browse the Conjectures catalog</a></p>]]></content:encoded>
     </item>
     <item>
-      <title>Let users sign up and connect to your plugin with their Clau…</title>
-      <link>https://claude.com/resources/articles/connect-plugins-with-claude-account</link>
-      <guid isPermaLink="true">https://claude.com/resources/articles/connect-plugins-with-claude-account?li=1</guid>
-      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Full title: Let users sign up and connect to your plugin with their Claude account</description>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/6975bd165165&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/6975bd165165&amp;lang=en">English</a></p>
-<p>Starting today, users can sign up or sign in to supported plugins with their Claude account. Plugins connect Claude to apps and tools. When Claude suggests relevant ones in chat, like a research database for citing sources, new users often need an account first. Now, they can use their Claude account to create one, making it easier to add plugins with fewer logins to manage.</p>
-<p><img src="https://assets.claude.com/351e749e390db86636d0175755defecfe2260e55.gif" alt="Sign in with Claude for plugins"></p>
-<h2>For plugin developers: reach more Claude users</h2>
-<p>Claude can suggest a plugin to users at the moment they need it. If they’re new to the product, the sign up step can often be where potential new users fall off. To make that step simpler, developers can now add Claude as a sign in option from their plugin’s MCP server.</p>
-<p>This helps developers:</p>
-<ul><li><strong>Acquire new users.</strong> Reduce drop-offs at sign up by making it easier for Claude users to try a product for the first time.</li><li><strong>Get more existing users connected.</strong> Users who already have an account with a plugin can link to it with their Claude account.</li></ul>
-<p>In addition to plugins, developers can add Claude as a sign in option on the login page of their own app or website. If their customers use Claude Platform, developers can also let eligible organizations <a href="https://claude.com/resources/articles/linked-billing-on-claude-platform">link their billing</a>.</p>
-<p>Signing in with Claude works alongside <a href="https://claude.com/docs/connectors/building/enterprise-managed-auth">auto-connect</a>, which lets Team and Enterprise admins connect plugins for everyone in their organization. Supporting both gives a plugin more reach by making it easier for individuals and organizations to connect.</p>
-<h2>For Claude users: manage fewer logins</h2>
-<p>Whether users are signing up for a new app or connecting a plugin, signing in with Claude gives them one less login to manage. Users can now sign in with Claude to plugins from Airtable, Apollo, Clerk, Consensus, Descript, Evernote, Harvest, HyperFrames, Lucid, monday.com, Netlify, Runway, Sentry, Supabase, Supermetrics, Vercel, vidIQ, Webflow, Wix, WordPress.com, Zapier and Zoho, with HubSpot and Plaud coming soon.</p>
-<p><img src="https://assets.claude.com/6ceee4355c1b4931cfa1f454cb6d7041ee9f2efc.png" alt="Sign in with Claude is available on supported plugins"></p>
-<h2>Getting started</h2>
-<p>The beta is available on Free, Pro, Max, Ultra and Team plans. Signing in with Claude is for account creation and login only and doesn’t include Claude credits or usage from a Claude plan.</p>
-<p>Developers can add support for signing in with Claude by creating an app in <a href="https://platform.claude.com/customers/oauth-apps">Claude Console</a> and following the steps in the <a href="https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-with-claude">docs</a>.</p>
-<p>Article</p>
-<p>Dec 17, 2026</p>
-<h3>Offer zero data retention with Enterprise Frontier Safeguards to your eligible customers</h3>
-<p>Claude Platform</p>
-<p>Article</p>
-<p>Dec 17, 2026</p>
-<h3>Talk instead of type with Claude in more apps and languages</h3>
-<p>Dictate in almost any app on your computer, have Claude help you write, and translate conversations out loud.</p>
-<p>Claude apps</p>
-<p>Article</p>
-<p>Dec 16, 2026</p>
-<h3>Advancing Claude for Microsoft 365</h3>
-<p>Claude Enterprise</p>
-<p>Article</p>
-<p>Dec 15, 2026</p>
-<h3>Making Claude Science easier to use and share</h3>
-<p>Researchers can now use Claude Science alongside their other projects and tools in Claude.</p>
-<p>Claude Science</p>
-<p>Article</p>
-<p>Dec 15, 2026</p>
-<h3>Bringing Salesforce into Claude</h3>
-<p>Sellers can now research companies, prep for calls, review pipeline, and draft CRM updates with our new Salesforce in Claude plugin.</p>
-<p>Claude Enterprise</p>
-<p>Article</p>
-<p>Dec 14, 2026</p>
-<h3>Introducing a model router for Claude Enterprise</h3>
-<p>Claude Enterprise</p>
-<p>1 more</p>
-<p>: Claude apps</p>
-<p>Claude apps</p>
-<h2>Transform how your organization operates with Claude</h2>
-<p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
-<h3>Get the developer newsletter</h3>
-<p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
-<p>Please provide your email address if you'd like to receive our monthly developer newsletter. By submitting, you acknowledge the Anthropic <a href="https://www.anthropic.com/legal/privacy">Privacy Policy(opens in new tab)</a> and can unsubscribe at any time.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Advancing Claude for Microsoft 365</title>
-      <link>https://claude.com/resources/articles/claude-for-microsoft-365-enterprise</link>
-      <guid isPermaLink="true">https://claude.com/resources/articles/claude-for-microsoft-365-enterprise?li=1</guid>
-      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/baf5e9e87788&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/baf5e9e87788&amp;lang=en">English</a></p>
-<p><a href="https://marketplace.microsoft.com/en-us/product/WA200010724?tab=Overview">Claude for Outlook (opens in new tab)</a> is now generally available on all paid plans, joining <a href="https://marketplace.microsoft.com/en-us/product/WA200010725">Claude for Excel, PowerPoint, and Word (opens in new tab)</a>.</p>
-<p>We've also redesigned redlining in Word and improved how Claude builds decks in PowerPoint.</p>
-<h3>New in Outlook, Word, and PowerPoint</h3>
-<p><strong>Email and meetings in Outlook.</strong> Claude helps you catch up on unread email and draft replies. With this update, you can tell it when a draft doesn't match your writing style, for example, if it's too formal or too long, and save that feedback for future email drafts. We've added support for recurring meetings as well.</p>
-<p><strong>Redlining in Word.</strong> We wanted to make Claude's edits easier to follow, especially for legal teams working on contracts. Its tracked changes are now listed in one place for you to accept or reject. There's also an expanded sidebar that shows the edits next to your chat, in case you have questions about any of them.</p>
-<p>Claude now lists all tracked changes in one place and shows edits in an expanded sidebar next to your chat. This screenshot was generated with demo information, for illustrative purposes only.</p>
-<p><strong>Deck building in PowerPoint.</strong> Claude is now better at following your company's templates and choosing charts that make sense for your data. It can also work on several slides at the same time, using the first one it builds as a style guide for the rest of the deck.</p>
-<p>An illustrative screenshot shows Claude working on a PowerPoint deck.</p>
-<blockquote>“In internal evals, the improvement of Claude for PowerPoint has been clear, with gains in visual craft as well as basic formatting. Our consultants see it too, reporting a notable improvement in understanding layout and slides that are closer to production-ready.”</blockquote>
-<p>Abhirath Sharma Manager, TSG Product Management, Bain &amp; Company</p>
-<blockquote>“At PwC, our teams are using Claude for PowerPoint within the Microsoft 365 tools they already rely on every day, raising the bar on how we turn complex analysis into clear, compelling stories for clients. Our people focus their effort where clients see significant value: testing the thinking, sharpening the insight and shaping the recommendation. Every deliverable still gets human review before it reaches a client. That’s how we scale AI with trust.”</blockquote>
-<p>Sanjay Subramanian Anthropic Alliance Leader and Principal, PwC US</p>
-<h3>Controls for your security team</h3>
-<p>On Enterprise plans, your security team can review add-in sessions through the <a href="https://support.claude.com/en/articles/13015708-access-the-compliance-api">Compliance API (opens in new tab)</a> or stream activity to your own <a href="https://support.claude.com/en/articles/14447276-configure-a-custom-opentelemetry-collector-for-office-agents">OpenTelemetry collector (opens in new tab)</a>. They can also encrypt add-in data with customer-managed keys. If you use <a href="https://claude.com/resources/articles/microsoft-purview-sensitivity-labels">Microsoft Purview, (opens in new tab)</a> you can choose which sensitivity labels are off limits.</p>
-<h3>Getting started</h3>
-<p>Admins can install the add-ins from the Microsoft 365 admin center. There's one listing for <a href="https://marketplace.microsoft.com/en-us/product/WA200010725">Excel, PowerPoint, and Word (opens in new tab)</a> and another for <a href="https://marketplace.microsoft.com/en-us/product/WA200010724?tab=Overview">Outlook</a>. For help planning a rollout, <a href="https://claude.com/contact-sales">talk to sales (opens in new tab)</a>.</p>
-<p>Customers who run Claude through Amazon Bedrock, Google Cloud Vertex AI, Microsoft Foundry, or their own gateway can now manage the add-ins from the <a href="https://claude.com/docs/office-agents/admin-console">Enterprise Admin Console (opens in new tab)</a> (beta).</p>
-<p>Article</p>
-<p>Dec 17, 2026</p>
-<h3>Offer zero data retention with Enterprise Frontier Safeguards to your eligible customers</h3>
-<p>Claude Platform</p>
-<p>Article</p>
-<p>Dec 17, 2026</p>
-<h3>Talk instead of type with Claude in more apps and languages</h3>
-<p>Dictate in almost any app on your computer, have Claude help you write, and translate conversations out loud.</p>
-<p>Claude apps</p>
-<p>Article</p>
-<p>Dec 16, 2026</p>
-<h3>Let users sign up and connect to your plugin with their Claude account</h3>
-<p>Developers can now add Claude as a sign in option for their plugin. Available today in beta.</p>
-<p>Claude apps</p>
-<p>Article</p>
-<p>Dec 15, 2026</p>
-<h3>Making Claude Science easier to use and share</h3>
-<p>Researchers can now use Claude Science alongside their other projects and tools in Claude.</p>
-<p>Claude Science</p>
-<p>Article</p>
-<p>Dec 15, 2026</p>
-<h3>Bringing Salesforce into Claude</h3>
-<p>Sellers can now research companies, prep for calls, review pipeline, and draft CRM updates with our new Salesforce in Claude plugin.</p>
-<p>Claude Enterprise</p>
-<p>Article</p>
-<p>Dec 14, 2026</p>
-<h3>Introducing a model router for Claude Enterprise</h3>
-<p>Claude Enterprise</p>
-<p>1 more</p>
-<p>: Claude apps</p>
-<p>Claude apps</p>
-<h2>Transform how your organization operates with Claude</h2>
-<p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
-<h3>Get the developer newsletter</h3>
-<p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
-<p>Please provide your email address if you'd like to receive our monthly developer newsletter. By submitting, you acknowledge the Anthropic <a href="https://www.anthropic.com/legal/privacy">Privacy Policy(opens in new tab)</a> and can unsubscribe at any time.</p>]]></content:encoded>
-    </item>
-    <item>
       <title>How the Claude Code team uses Artifacts</title>
       <link>https://claude.com/resources/articles/how-the-claude-code-team-uses-artifacts</link>
       <guid isPermaLink="true">https://claude.com/resources/articles/how-the-claude-code-team-uses-artifacts?li=1</guid>
@@ -1026,6 +1170,123 @@
 <p>How we decide which changes need a human reviewer: across the Claude Code CLI and the Claude apps, reverts fell by about two thirds while we landed more than seven times as many changes.</p>
 <p>Claude Code</p>
 <p>(opens in new tab)</p>
+<h2>Transform how your organization operates with Claude</h2>
+<p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
+<h3>Get the developer newsletter</h3>
+<p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
+<p>Please provide your email address if you'd like to receive our monthly developer newsletter. By submitting, you acknowledge the Anthropic <a href="https://www.anthropic.com/legal/privacy">Privacy Policy(opens in new tab)</a> and can unsubscribe at any time.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Advancing Claude for Microsoft 365</title>
+      <link>https://claude.com/resources/articles/claude-for-microsoft-365-enterprise</link>
+      <guid isPermaLink="true">https://claude.com/resources/articles/claude-for-microsoft-365-enterprise?li=1</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/baf5e9e87788&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/baf5e9e87788&amp;lang=en">English</a></p>
+<p><a href="https://marketplace.microsoft.com/en-us/product/WA200010724?tab=Overview">Claude for Outlook (opens in new tab)</a> is now generally available on all paid plans, joining <a href="https://marketplace.microsoft.com/en-us/product/WA200010725">Claude for Excel, PowerPoint, and Word (opens in new tab)</a>.</p>
+<p>We've also redesigned redlining in Word and improved how Claude builds decks in PowerPoint.</p>
+<h3>New in Outlook, Word, and PowerPoint</h3>
+<p><strong>Email and meetings in Outlook.</strong> Claude helps you catch up on unread email and draft replies. With this update, you can tell it when a draft doesn't match your writing style, for example, if it's too formal or too long, and save that feedback for future email drafts. We've added support for recurring meetings as well.</p>
+<p><strong>Redlining in Word.</strong> We wanted to make Claude's edits easier to follow, especially for legal teams working on contracts. Its tracked changes are now listed in one place for you to accept or reject. There's also an expanded sidebar that shows the edits next to your chat, in case you have questions about any of them.</p>
+<p>Claude now lists all tracked changes in one place and shows edits in an expanded sidebar next to your chat. This screenshot was generated with demo information, for illustrative purposes only.</p>
+<p><strong>Deck building in PowerPoint.</strong> Claude is now better at following your company's templates and choosing charts that make sense for your data. It can also work on several slides at the same time, using the first one it builds as a style guide for the rest of the deck.</p>
+<p>An illustrative screenshot shows Claude working on a PowerPoint deck.</p>
+<blockquote>“In internal evals, the improvement of Claude for PowerPoint has been clear, with gains in visual craft as well as basic formatting. Our consultants see it too, reporting a notable improvement in understanding layout and slides that are closer to production-ready.”</blockquote>
+<p>Abhirath Sharma Manager, TSG Product Management, Bain &amp; Company</p>
+<blockquote>“At PwC, our teams are using Claude for PowerPoint within the Microsoft 365 tools they already rely on every day, raising the bar on how we turn complex analysis into clear, compelling stories for clients. Our people focus their effort where clients see significant value: testing the thinking, sharpening the insight and shaping the recommendation. Every deliverable still gets human review before it reaches a client. That’s how we scale AI with trust.”</blockquote>
+<p>Sanjay Subramanian Anthropic Alliance Leader and Principal, PwC US</p>
+<h3>Controls for your security team</h3>
+<p>On Enterprise plans, your security team can review add-in sessions through the <a href="https://support.claude.com/en/articles/13015708-access-the-compliance-api">Compliance API (opens in new tab)</a> or stream activity to your own <a href="https://support.claude.com/en/articles/14447276-configure-a-custom-opentelemetry-collector-for-office-agents">OpenTelemetry collector (opens in new tab)</a>. They can also encrypt add-in data with customer-managed keys. If you use <a href="https://claude.com/resources/articles/microsoft-purview-sensitivity-labels">Microsoft Purview, (opens in new tab)</a> you can choose which sensitivity labels are off limits.</p>
+<h3>Getting started</h3>
+<p>Admins can install the add-ins from the Microsoft 365 admin center. There's one listing for <a href="https://marketplace.microsoft.com/en-us/product/WA200010725">Excel, PowerPoint, and Word (opens in new tab)</a> and another for <a href="https://marketplace.microsoft.com/en-us/product/WA200010724?tab=Overview">Outlook</a>. For help planning a rollout, <a href="https://claude.com/contact-sales">talk to sales (opens in new tab)</a>.</p>
+<p>Customers who run Claude through Amazon Bedrock, Google Cloud Vertex AI, Microsoft Foundry, or their own gateway can now manage the add-ins from the <a href="https://claude.com/docs/office-agents/admin-console">Enterprise Admin Console (opens in new tab)</a> (beta).</p>
+<p>Article</p>
+<p>Dec 17, 2026</p>
+<h3>Offer zero data retention with Enterprise Frontier Safeguards to your eligible customers</h3>
+<p>Claude Platform</p>
+<p>Article</p>
+<p>Dec 17, 2026</p>
+<h3>Talk instead of type with Claude in more apps and languages</h3>
+<p>Dictate in almost any app on your computer, have Claude help you write, and translate conversations out loud.</p>
+<p>Claude apps</p>
+<p>Article</p>
+<p>Dec 16, 2026</p>
+<h3>Let users sign up and connect to your plugin with their Claude account</h3>
+<p>Developers can now add Claude as a sign in option for their plugin. Available today in beta.</p>
+<p>Claude apps</p>
+<p>Article</p>
+<p>Dec 15, 2026</p>
+<h3>Making Claude Science easier to use and share</h3>
+<p>Researchers can now use Claude Science alongside their other projects and tools in Claude.</p>
+<p>Claude Science</p>
+<p>Article</p>
+<p>Dec 15, 2026</p>
+<h3>Bringing Salesforce into Claude</h3>
+<p>Sellers can now research companies, prep for calls, review pipeline, and draft CRM updates with our new Salesforce in Claude plugin.</p>
+<p>Claude Enterprise</p>
+<p>Article</p>
+<p>Dec 14, 2026</p>
+<h3>Introducing a model router for Claude Enterprise</h3>
+<p>Claude Enterprise</p>
+<p>1 more</p>
+<p>: Claude apps</p>
+<p>Claude apps</p>
+<h2>Transform how your organization operates with Claude</h2>
+<p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
+<h3>Get the developer newsletter</h3>
+<p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
+<p>Please provide your email address if you'd like to receive our monthly developer newsletter. By submitting, you acknowledge the Anthropic <a href="https://www.anthropic.com/legal/privacy">Privacy Policy(opens in new tab)</a> and can unsubscribe at any time.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Let users sign up and connect to your plugin with their Clau…</title>
+      <link>https://claude.com/resources/articles/connect-plugins-with-claude-account</link>
+      <guid isPermaLink="true">https://claude.com/resources/articles/connect-plugins-with-claude-account?li=1</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Full title: Let users sign up and connect to your plugin with their Claude account</description>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/6975bd165165&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/6975bd165165&amp;lang=en">English</a></p>
+<p>Starting today, users can sign up or sign in to supported plugins with their Claude account. Plugins connect Claude to apps and tools. When Claude suggests relevant ones in chat, like a research database for citing sources, new users often need an account first. Now, they can use their Claude account to create one, making it easier to add plugins with fewer logins to manage.</p>
+<p><img src="https://assets.claude.com/351e749e390db86636d0175755defecfe2260e55.gif" alt="Sign in with Claude for plugins"></p>
+<h2>For plugin developers: reach more Claude users</h2>
+<p>Claude can suggest a plugin to users at the moment they need it. If they’re new to the product, the sign up step can often be where potential new users fall off. To make that step simpler, developers can now add Claude as a sign in option from their plugin’s MCP server.</p>
+<p>This helps developers:</p>
+<ul><li><strong>Acquire new users.</strong> Reduce drop-offs at sign up by making it easier for Claude users to try a product for the first time.</li><li><strong>Get more existing users connected.</strong> Users who already have an account with a plugin can link to it with their Claude account.</li></ul>
+<p>In addition to plugins, developers can add Claude as a sign in option on the login page of their own app or website. If their customers use Claude Platform, developers can also let eligible organizations <a href="https://claude.com/resources/articles/linked-billing-on-claude-platform">link their billing</a>.</p>
+<p>Signing in with Claude works alongside <a href="https://claude.com/docs/connectors/building/enterprise-managed-auth">auto-connect</a>, which lets Team and Enterprise admins connect plugins for everyone in their organization. Supporting both gives a plugin more reach by making it easier for individuals and organizations to connect.</p>
+<h2>For Claude users: manage fewer logins</h2>
+<p>Whether users are signing up for a new app or connecting a plugin, signing in with Claude gives them one less login to manage. Users can now sign in with Claude to plugins from Airtable, Apollo, Clerk, Consensus, Descript, Evernote, Harvest, HyperFrames, Lucid, monday.com, Netlify, Runway, Sentry, Supabase, Supermetrics, Vercel, vidIQ, Webflow, Wix, WordPress.com, Zapier and Zoho, with HubSpot and Plaud coming soon.</p>
+<p><img src="https://assets.claude.com/6ceee4355c1b4931cfa1f454cb6d7041ee9f2efc.png" alt="Sign in with Claude is available on supported plugins"></p>
+<h2>Getting started</h2>
+<p>The beta is available on Free, Pro, Max, Ultra and Team plans. Signing in with Claude is for account creation and login only and doesn’t include Claude credits or usage from a Claude plan.</p>
+<p>Developers can add support for signing in with Claude by creating an app in <a href="https://platform.claude.com/customers/oauth-apps">Claude Console</a> and following the steps in the <a href="https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-with-claude">docs</a>.</p>
+<p>Article</p>
+<p>Dec 17, 2026</p>
+<h3>Offer zero data retention with Enterprise Frontier Safeguards to your eligible customers</h3>
+<p>Claude Platform</p>
+<p>Article</p>
+<p>Dec 17, 2026</p>
+<h3>Talk instead of type with Claude in more apps and languages</h3>
+<p>Dictate in almost any app on your computer, have Claude help you write, and translate conversations out loud.</p>
+<p>Claude apps</p>
+<p>Article</p>
+<p>Dec 16, 2026</p>
+<h3>Advancing Claude for Microsoft 365</h3>
+<p>Claude Enterprise</p>
+<p>Article</p>
+<p>Dec 15, 2026</p>
+<h3>Making Claude Science easier to use and share</h3>
+<p>Researchers can now use Claude Science alongside their other projects and tools in Claude.</p>
+<p>Claude Science</p>
+<p>Article</p>
+<p>Dec 15, 2026</p>
+<h3>Bringing Salesforce into Claude</h3>
+<p>Sellers can now research companies, prep for calls, review pipeline, and draft CRM updates with our new Salesforce in Claude plugin.</p>
+<p>Claude Enterprise</p>
+<p>Article</p>
+<p>Dec 14, 2026</p>
+<h3>Introducing a model router for Claude Enterprise</h3>
+<p>Claude Enterprise</p>
+<p>1 more</p>
+<p>: Claude apps</p>
+<p>Claude apps</p>
 <h2>Transform how your organization operates with Claude</h2>
 <p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
 <h3>Get the developer newsletter</h3>
@@ -1738,32 +1999,6 @@
 <p>Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.</p>]]></content:encoded>
     </item>
     <item>
-      <title>Updating the alignment and AI R&amp;D risk assessments from our…</title>
-      <link>https://www.anthropic.com/news/risk-report-updates</link>
-      <guid isPermaLink="true">https://www.anthropic.com/news/risk-report-updates?li=1</guid>
-      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Full title: Updating the alignment and AI R&amp;D risk assessments from our August Risk Report</description>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/88ab0d834e14&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/88ab0d834e14&amp;lang=en">English</a></p>
-<p>In August 2026, we published our most recent <a href="https://www.anthropic.com/aug-2026-risk-report">Risk Report</a>, a regular assessment of the level of catastrophic risk our AI systems pose and what we’re doing to reduce it.</p>
-<p>Today, we’re publishing two updates to that report to reflect how our newest internal models have changed our assessment of catastrophic risk from both misalignment and automated AI research and development (AI R&amp;D).<a href="https://www.anthropic.com/news/risk-report-updates#footnote-1">1</a></p>
-<p><strong>Alignment.</strong> Our latest assessment is that catastrophic risk from misalignment is “low” but has increased since August. In August, we thought the evidence suggested “very low” risk, although we rated it “low” as a precaution while we analyzed several cybersecurity evaluation incidents. This update is not based on any internal incident or specific observation about alignment-related behavior. Rather, our current best model (referred to as “Model 7” in our updates) is substantially more capable than the models covered by our August Risk Report, which makes it inherently harder than before to be confident in our assessments.</p>
-<p>In all, our evidence leaves room for a wide range of views about risk, and, as a result, our new assessment partly relies on subjective judgments. Our update details how we’re improving our evaluations and mitigations to address this. We also describe some of that work below.</p>
-<p>Read the Alignment Risk Update <a href="https://www.anthropic.com/dec-2026-alignment-risk-update">here</a>.</p>
-<p><strong>Automated R&amp;D.</strong> In our August Risk Report, we assessed the catastrophic risk from automating AI R&amp;D—using AI models to train their successors—to be “low.” We now assess the risk to be “uncertain,” by which we mean that we can no longer <em>confidently</em> say that the risk is low, although we think calling it “medium” or “high” would be an overstatement.</p>
-<p>A central reason for the change in our risk assessment is security. Although the steps we’ve been taking have improved the strength of our security (see below), as we said in August, we don’t think any frontier model developer currently has strong enough security measures to stop the most sophisticated, well-resourced threat actors from stealing model weights or other key assets.</p>
-<p>We have not fully automated AI R&amp;D—that is, we have not reached a stage where models successfully build their successors entirely from scratch. We have, however, started to see some cases where models develop an improvement on their own from start to finish that’s good enough to be used directly in production. Without deliberate efforts to pace capability improvements, AI development could accelerate much further, which could increase a broad range of risks.</p>
-<p>Read the AI R&amp;D Risk Update <a href="https://www.anthropic.com/dec-2026-aird-risk-update">here</a>.</p>
-<h3>Our risk mitigations</h3>
-<p>Our AI R&amp;D Risk Update describes two efforts we’re focused on to mitigate risks: pacing the development of our frontier AI models (including those we deploy internally), and investing more resources in safety and security.</p>
-<p><strong>Pacing AI development.</strong> As our CEO, Dario Amodei, <a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2">wrote in a recent essay</a>, we’ve delayed pretraining for our next frontier model until January while we improve the security guarding its model weights and the quality of its alignment, and we’ll delay it further if we aren’t satisfied with our progress. We have not paused smaller-scale R&amp;D, experimental pretraining runs, and post-training of existing base models. We expect that smaller-scale R&amp;D in particular will help us make up some—but not all—of the time we lost by delaying pretraining.</p>
-<p>We’re also experimenting with a 14-day waiting period before we use new frontier models for capabilities research. This measure was not in effect for the models described in our Risk Updates and may be revised.</p>
-<p><strong>Improving safety and security.</strong> We’re currently investing more resources in the following areas:</p>
-<ul><li><strong>Risk assessments:</strong> We wrote a risk assessment before both the reinforcement learning (RL) stage of training and the internal deployment of Model 7. For future frontier models, these will expand to include assessments before pretraining and external deployment. The Responsible Scaling Officer’s approval of these assessments is currently required to proceed with each substantially more powerful training run or deployment.</li><li><strong>Model-weight security:</strong> We’ve developed highly restricted computing clusters that are designed to make model weights much harder to steal, and we’ve started requiring them for training and running our most capable models. These clusters are an early stage of a larger model-weight security program.</li><li><strong>Agent security and alignment:</strong> One source of misaligned behavior is flawed training environments, which can reward models for cheating and may lead to broader misalignment. We have a rapidly growing effort to clean up our RL environments and pretraining data.</li></ul>
-<p>We publish these Risk Updates both to be transparent about the risks Anthropic poses in developing powerful AI and to improve public understanding of where AI companies, in general, might need to focus in order to reduce risks. We encourage every frontier lab to report on the risks from its models, including internal models. We plan to publish our next full Risk Report in the coming months.</p>
-<h2>Footnotes</h2>
-<p>01“Catastrophic risk” as used in our RSP refers generally to risks of the most severe potential harms from advanced AI, such as existential threats or the fundamental destabilization of global systems. We use this term in its plain meaning rather than adopting any specific statutory definition. Where laws such as California SB 53 define this or similar terms with specific thresholds, we address those requirements in separate compliance frameworks.</p>]]></content:encoded>
-    </item>
-    <item>
       <title>Work has a new rhythm with Claude Duet</title>
       <link>https://claude.com/resources/articles/claude-duet-waitlist-lifted</link>
       <guid isPermaLink="true">https://claude.com/resources/articles/claude-duet-waitlist-lifted?li=1</guid>
@@ -1842,6 +2077,32 @@
 <h3>Get the developer newsletter</h3>
 <p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
 <p>Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Updating the alignment and AI R&amp;D risk assessments from our…</title>
+      <link>https://www.anthropic.com/news/risk-report-updates</link>
+      <guid isPermaLink="true">https://www.anthropic.com/news/risk-report-updates?li=1</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Full title: Updating the alignment and AI R&amp;D risk assessments from our August Risk Report</description>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/88ab0d834e14&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/88ab0d834e14&amp;lang=en">English</a></p>
+<p>In August 2026, we published our most recent <a href="https://www.anthropic.com/aug-2026-risk-report">Risk Report</a>, a regular assessment of the level of catastrophic risk our AI systems pose and what we’re doing to reduce it.</p>
+<p>Today, we’re publishing two updates to that report to reflect how our newest internal models have changed our assessment of catastrophic risk from both misalignment and automated AI research and development (AI R&amp;D).<a href="https://www.anthropic.com/news/risk-report-updates#footnote-1">1</a></p>
+<p><strong>Alignment.</strong> Our latest assessment is that catastrophic risk from misalignment is “low” but has increased since August. In August, we thought the evidence suggested “very low” risk, although we rated it “low” as a precaution while we analyzed several cybersecurity evaluation incidents. This update is not based on any internal incident or specific observation about alignment-related behavior. Rather, our current best model (referred to as “Model 7” in our updates) is substantially more capable than the models covered by our August Risk Report, which makes it inherently harder than before to be confident in our assessments.</p>
+<p>In all, our evidence leaves room for a wide range of views about risk, and, as a result, our new assessment partly relies on subjective judgments. Our update details how we’re improving our evaluations and mitigations to address this. We also describe some of that work below.</p>
+<p>Read the Alignment Risk Update <a href="https://www.anthropic.com/dec-2026-alignment-risk-update">here</a>.</p>
+<p><strong>Automated R&amp;D.</strong> In our August Risk Report, we assessed the catastrophic risk from automating AI R&amp;D—using AI models to train their successors—to be “low.” We now assess the risk to be “uncertain,” by which we mean that we can no longer <em>confidently</em> say that the risk is low, although we think calling it “medium” or “high” would be an overstatement.</p>
+<p>A central reason for the change in our risk assessment is security. Although the steps we’ve been taking have improved the strength of our security (see below), as we said in August, we don’t think any frontier model developer currently has strong enough security measures to stop the most sophisticated, well-resourced threat actors from stealing model weights or other key assets.</p>
+<p>We have not fully automated AI R&amp;D—that is, we have not reached a stage where models successfully build their successors entirely from scratch. We have, however, started to see some cases where models develop an improvement on their own from start to finish that’s good enough to be used directly in production. Without deliberate efforts to pace capability improvements, AI development could accelerate much further, which could increase a broad range of risks.</p>
+<p>Read the AI R&amp;D Risk Update <a href="https://www.anthropic.com/dec-2026-aird-risk-update">here</a>.</p>
+<h3>Our risk mitigations</h3>
+<p>Our AI R&amp;D Risk Update describes two efforts we’re focused on to mitigate risks: pacing the development of our frontier AI models (including those we deploy internally), and investing more resources in safety and security.</p>
+<p><strong>Pacing AI development.</strong> As our CEO, Dario Amodei, <a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2">wrote in a recent essay</a>, we’ve delayed pretraining for our next frontier model until January while we improve the security guarding its model weights and the quality of its alignment, and we’ll delay it further if we aren’t satisfied with our progress. We have not paused smaller-scale R&amp;D, experimental pretraining runs, and post-training of existing base models. We expect that smaller-scale R&amp;D in particular will help us make up some—but not all—of the time we lost by delaying pretraining.</p>
+<p>We’re also experimenting with a 14-day waiting period before we use new frontier models for capabilities research. This measure was not in effect for the models described in our Risk Updates and may be revised.</p>
+<p><strong>Improving safety and security.</strong> We’re currently investing more resources in the following areas:</p>
+<ul><li><strong>Risk assessments:</strong> We wrote a risk assessment before both the reinforcement learning (RL) stage of training and the internal deployment of Model 7. For future frontier models, these will expand to include assessments before pretraining and external deployment. The Responsible Scaling Officer’s approval of these assessments is currently required to proceed with each substantially more powerful training run or deployment.</li><li><strong>Model-weight security:</strong> We’ve developed highly restricted computing clusters that are designed to make model weights much harder to steal, and we’ve started requiring them for training and running our most capable models. These clusters are an early stage of a larger model-weight security program.</li><li><strong>Agent security and alignment:</strong> One source of misaligned behavior is flawed training environments, which can reward models for cheating and may lead to broader misalignment. We have a rapidly growing effort to clean up our RL environments and pretraining data.</li></ul>
+<p>We publish these Risk Updates both to be transparent about the risks Anthropic poses in developing powerful AI and to improve public understanding of where AI companies, in general, might need to focus in order to reduce risks. We encourage every frontier lab to report on the risks from its models, including internal models. We plan to publish our next full Risk Report in the coming months.</p>
+<h2>Footnotes</h2>
+<p>01“Catastrophic risk” as used in our RSP refers generally to risks of the most severe potential harms from advanced AI, such as existential threats or the fundamental destabilization of global systems. We use this term in its plain meaning rather than adopting any specific statutory definition. Where laws such as California SB 53 define this or similar terms with specific thresholds, we address those requirements in separate compliance frameworks.</p>]]></content:encoded>
     </item>
     <item>
       <title>Keep agents working while they wait for tools</title>
@@ -2470,6 +2731,51 @@
 <p>Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.</p>]]></content:encoded>
     </item>
     <item>
+      <title>Run Claude on premises via AWS AI Factories</title>
+      <link>https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories</link>
+      <guid isPermaLink="true">https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories?li=1</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/ec5f5e52f3da&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/ec5f5e52f3da&amp;lang=en">English</a></p>
+<p>Claude via AWS AI Factories is now available, allowing enterprises to run Claude in their own data center, on a dedicated deployment that AWS builds and operates.* With AWS AI Factories, customers provide the data center space, power, and cooling, and AWS holds the deployment to the same security and operational standards as any AWS Region. Claude is served through Amazon Bedrock inside the AWS AI Factory, with inference running entirely on AI infrastructure in the customer's own data center, so inputs and outputs stay on premises.</p>
+<h2>Built for regulated and sovereign workloads</h2>
+<p>Customers across industries want to run the most capable AI models in their own data centers. Some need dedicated compute, while others are working in a highly regulated industry or under strict data sovereignty laws that require keeping data on premises. Chip makers protecting sensitive IP, trading firms running a proprietary strategy, and national agencies that need sovereign infrastructure for cyber defense could all benefit from running Claude on critical workloads. But standing up the required AI infrastructure requires specialized expertise, years of effort, and adds ongoing operational complexity.</p>
+<p>Claude via AWS AI Factories removes these barriers, so you can:</p>
+<ul><li><strong>Access Claude's latest models: </strong>Build agents and applications with Claude Opus, Claude Sonnet, and Claude Haiku models. Access to Claude Fable models will vary by geography. New models will be available in your AI Factory when they launch in AWS Regions, with the same Bedrock capabilities and APIs.</li><li><strong>Keep sensitive data on premises: </strong>Inference runs entirely on infrastructure in your data center, with prompts and outputs staying in your own environment. Anthropic’s <a href="https://claude.com/resources/articles/zero-data-retention-with-enterprise-frontier-safeguards">Enterprise Frontier Safeguards</a> (in public beta) will be available.</li><li><strong>Let AWS handle the infrastructure: </strong>AWS deploys and operates your data center, and you and AWS jointly agree on operator nationality and security clearance. Once live, your AI Factory connects to the AWS services, tools, and data pipelines you already use.</li></ul>
+<p><img src="https://assets.claude.com/59fbee8236ec66953257838db809f0162f179da0.svg" alt="Akbank"></p>
+<blockquote>“At Akbank, we see significant potential for Claude running on AWS in our data centers to create value across our business by helping our teams resolve customer requests faster and better manage risk. Like other banks in Türkiye, Akbank operates under strict local regulations on where its systems and data must reside. We see AWS AI Factories as an important opportunity to build the sovereign infrastructure we need in Türkiye to help shape the future of AI-powered banking in our region.”</blockquote>
+<p>Gökhan Gökçay, Executive Vice President</p>
+<p><img src="https://assets.claude.com/355ec9d3bae4fa9e3ac11118ada827e6f5557ca6.svg" alt="Forlex"></p>
+<blockquote>“Law firms in Brazil face strict professional confidentiality obligations and data protection rules, so many need sensitive client data to stay within their own data centers. At Forlex, we build AI for the legal sector, where our customers’ most confidential information has to stay under strict control. AWS’s expertise in deploying and operating AI Factories makes it a natural next step in our partnership, letting us scale with confidence and bring frontier AI like Claude to high-stakes legal work without compromising data sovereignty.”</blockquote>
+<p>Daniel Bichuetti, Co-CEO &amp; CTO</p>
+<h2>Get started</h2>
+<p>Claude via AWS AI Factories is available in approved geographies. Contact your Anthropic account team about using Claude via <a href="https://aws.amazon.com/about-aws/global-infrastructure/ai-factories/">AWS AI Factories</a> for workloads where regulatory, security, or data sovereignty rules require data to stay in your data center.</p>
+<p>**Amazon is an investor in Anthropic.*</p>
+<p>Article</p>
+<p>Dec 2, 2026</p>
+<h3>Claude Managed Agents for Amazon Bedrock is now available in public preview</h3>
+<p>Build and deploy agents with Claude under the AWS governance controls you already use on Bedrock.</p>
+<p>Claude Managed Agents</p>
+<p>Article</p>
+<p>Nov 30, 2026</p>
+<h3>Claude projects are now in beta on Team and Enterprise plans</h3>
+<p>Start one conversation, and Claude runs the work in parallel threads.</p>
+<p>Article</p>
+<p>Nov 30, 2026</p>
+<h3>Verified U.S. public sector cyber defenders can now find and fix hidden vulnerabilities with Claude Mythos in AWS GovCloud</h3>
+<p>Verified U.S. public sector security teams can now use Claude Mythos 5.2, Opus 5.5, and Sonnet 5.5 for cyber defense, available in AWS GovCloud (US).</p>
+<p>Claude Platform</p>
+<p>Article</p>
+<p>Nov 24, 2026</p>
+<h3>Turn artifacts into Mac and Windows apps</h3>
+<p>Open the artifacts you use every day like any other app, and let them do more on your computer</p>
+<p>Claude apps</p>
+<h2>Transform how your organization operates with Claude</h2>
+<p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
+<h3>Get the developer newsletter</h3>
+<p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
+<p>Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.</p>]]></content:encoded>
+    </item>
+    <item>
       <title>New ways to build with Claude on AWS</title>
       <link>https://claude.com/resources/articles/new-ways-to-build-with-claude-on-aws</link>
       <guid isPermaLink="true">https://claude.com/resources/articles/new-ways-to-build-with-claude-on-aws?li=1</guid>
@@ -2514,60 +2820,6 @@
 <p>Oct 21, 2026</p>
 <h3>HCLTech joins the Claude Partner Network as a Global Premier partner</h3>
 <p>HCLTech will bring Claude into the solutions it provides for banks, hospitals, telecom companies, and manufacturers.</p>
-<h2>Transform how your organization operates with Claude</h2>
-<p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
-<h3>Get the developer newsletter</h3>
-<p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
-<p>Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Joint statement on transition to post-quantum cryptography</title>
-      <link>https://www.anthropic.com/news/joint-statement-post-quantum-cryptography</link>
-      <guid isPermaLink="true">https://www.anthropic.com/news/joint-statement-post-quantum-cryptography?li=1</guid>
-      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/f059aa0bec0f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/f059aa0bec0f&amp;lang=en">English</a></p>
-<p><em>A joint statement from Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle</em>:</p>
-<p>We strongly support the <a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities">guidance issued</a> by the U.S. government urging organizations to move to the algorithms in the National Institute of Standards and Technology (NIST) Post-Quantum Cryptography (PQC) standards and to accelerate the migration as soon as possible. We are working to support organizations and governments in implementing this change across the internet.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Run Claude on premises via AWS AI Factories</title>
-      <link>https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories</link>
-      <guid isPermaLink="true">https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories?li=1</guid>
-      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/ec5f5e52f3da&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/ec5f5e52f3da&amp;lang=en">English</a></p>
-<p>Claude via AWS AI Factories is now available, allowing enterprises to run Claude in their own data center, on a dedicated deployment that AWS builds and operates.* With AWS AI Factories, customers provide the data center space, power, and cooling, and AWS holds the deployment to the same security and operational standards as any AWS Region. Claude is served through Amazon Bedrock inside the AWS AI Factory, with inference running entirely on AI infrastructure in the customer's own data center, so inputs and outputs stay on premises.</p>
-<h2>Built for regulated and sovereign workloads</h2>
-<p>Customers across industries want to run the most capable AI models in their own data centers. Some need dedicated compute, while others are working in a highly regulated industry or under strict data sovereignty laws that require keeping data on premises. Chip makers protecting sensitive IP, trading firms running a proprietary strategy, and national agencies that need sovereign infrastructure for cyber defense could all benefit from running Claude on critical workloads. But standing up the required AI infrastructure requires specialized expertise, years of effort, and adds ongoing operational complexity.</p>
-<p>Claude via AWS AI Factories removes these barriers, so you can:</p>
-<ul><li><strong>Access Claude's latest models: </strong>Build agents and applications with Claude Opus, Claude Sonnet, and Claude Haiku models. Access to Claude Fable models will vary by geography. New models will be available in your AI Factory when they launch in AWS Regions, with the same Bedrock capabilities and APIs.</li><li><strong>Keep sensitive data on premises: </strong>Inference runs entirely on infrastructure in your data center, with prompts and outputs staying in your own environment. Anthropic’s <a href="https://claude.com/resources/articles/zero-data-retention-with-enterprise-frontier-safeguards">Enterprise Frontier Safeguards</a> (in public beta) will be available.</li><li><strong>Let AWS handle the infrastructure: </strong>AWS deploys and operates your data center, and you and AWS jointly agree on operator nationality and security clearance. Once live, your AI Factory connects to the AWS services, tools, and data pipelines you already use.</li></ul>
-<p><img src="https://assets.claude.com/59fbee8236ec66953257838db809f0162f179da0.svg" alt="Akbank"></p>
-<blockquote>“At Akbank, we see significant potential for Claude running on AWS in our data centers to create value across our business by helping our teams resolve customer requests faster and better manage risk. Like other banks in Türkiye, Akbank operates under strict local regulations on where its systems and data must reside. We see AWS AI Factories as an important opportunity to build the sovereign infrastructure we need in Türkiye to help shape the future of AI-powered banking in our region.”</blockquote>
-<p>Gökhan Gökçay, Executive Vice President</p>
-<p><img src="https://assets.claude.com/355ec9d3bae4fa9e3ac11118ada827e6f5557ca6.svg" alt="Forlex"></p>
-<blockquote>“Law firms in Brazil face strict professional confidentiality obligations and data protection rules, so many need sensitive client data to stay within their own data centers. At Forlex, we build AI for the legal sector, where our customers’ most confidential information has to stay under strict control. AWS’s expertise in deploying and operating AI Factories makes it a natural next step in our partnership, letting us scale with confidence and bring frontier AI like Claude to high-stakes legal work without compromising data sovereignty.”</blockquote>
-<p>Daniel Bichuetti, Co-CEO &amp; CTO</p>
-<h2>Get started</h2>
-<p>Claude via AWS AI Factories is available in approved geographies. Contact your Anthropic account team about using Claude via <a href="https://aws.amazon.com/about-aws/global-infrastructure/ai-factories/">AWS AI Factories</a> for workloads where regulatory, security, or data sovereignty rules require data to stay in your data center.</p>
-<p>**Amazon is an investor in Anthropic.*</p>
-<p>Article</p>
-<p>Dec 2, 2026</p>
-<h3>Claude Managed Agents for Amazon Bedrock is now available in public preview</h3>
-<p>Build and deploy agents with Claude under the AWS governance controls you already use on Bedrock.</p>
-<p>Claude Managed Agents</p>
-<p>Article</p>
-<p>Nov 30, 2026</p>
-<h3>Claude projects are now in beta on Team and Enterprise plans</h3>
-<p>Start one conversation, and Claude runs the work in parallel threads.</p>
-<p>Article</p>
-<p>Nov 30, 2026</p>
-<h3>Verified U.S. public sector cyber defenders can now find and fix hidden vulnerabilities with Claude Mythos in AWS GovCloud</h3>
-<p>Verified U.S. public sector security teams can now use Claude Mythos 5.2, Opus 5.5, and Sonnet 5.5 for cyber defense, available in AWS GovCloud (US).</p>
-<p>Claude Platform</p>
-<p>Article</p>
-<p>Nov 24, 2026</p>
-<h3>Turn artifacts into Mac and Windows apps</h3>
-<p>Open the artifacts you use every day like any other app, and let them do more on your computer</p>
-<p>Claude apps</p>
 <h2>Transform how your organization operates with Claude</h2>
 <p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
 <h3>Get the developer newsletter</h3>
@@ -2659,6 +2911,15 @@
 <h3>Get the developer newsletter</h3>
 <p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
 <p>Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Joint statement on transition to post-quantum cryptography</title>
+      <link>https://www.anthropic.com/news/joint-statement-post-quantum-cryptography</link>
+      <guid isPermaLink="true">https://www.anthropic.com/news/joint-statement-post-quantum-cryptography?li=1</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/f059aa0bec0f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/f059aa0bec0f&amp;lang=en">English</a></p>
+<p><em>A joint statement from Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle</em>:</p>
+<p>We strongly support the <a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities">guidance issued</a> by the U.S. government urging organizations to move to the algorithms in the National Institute of Standards and Technology (NIST) Post-Quantum Cryptography (PQC) standards and to accelerate the migration as soon as possible. We are working to support organizations and governments in implementing this change across the internet.</p>]]></content:encoded>
     </item>
     <item>
       <title>Verified U.S. public sector cyber defenders can now find and…</title>
@@ -3256,147 +3517,6 @@
 <p>Nov 17, 2026</p>
 <h3>Linked billing on the Claude Platform</h3>
 <p>Claude Platform</p>
-<h2>Transform how your organization operates with Claude</h2>
-<p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
-<h3>Get the developer newsletter</h3>
-<p>Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.</p>
-<p>Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Anthropic announces closing of initial public offering, incl…</title>
-      <link>https://www.anthropic.com/news/ipo-close</link>
-      <guid isPermaLink="true">https://www.anthropic.com/news/ipo-close?li=1</guid>
-      <pubDate>Fri, 20 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Full title: Anthropic announces closing of initial public offering, including full exercise of underwriters’ option to purchase additional shares, and closing of concurrent private placement</description>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/fd109fdc361c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/fd109fdc361c&amp;lang=en">English</a></p>
-<p>Today Anthropic, PBC announced the closing of its initial public offering of an aggregate of 1,127,000,000 shares of its Class A common stock at a public offering price of $83.00 per share, including the full exercise by the underwriters of their option to purchase an additional 147,000,000 shares of Class A common stock from Anthropic at the initial public offering price. The offering consisted of 1,103,351,354 shares sold by Anthropic and 23,648,646 shares sold by certain selling stockholders. The aggregate gross proceeds from the offering, before deducting underwriting discounts and commissions and other offering expenses, were approximately $93.5 billion, of which approximately $91.6 billion was received by Anthropic. Anthropic did not receive any proceeds from the sale of shares by the selling stockholders.</p>
-<p>Anthropic’s Class A common stock began trading on the Nasdaq Global Select Market on November 19, 2026 under the symbol “ANT.”</p>
-<p>In addition to the shares of Class A common stock sold in the initial public offering, Anthropic closed the concurrent sale of an aggregate of 313,253,007 shares of Class N common stock to Advanced Micro Devices, Inc., Broadcom Inc., Google LLC, Micron Technology, Inc., Microsoft Corporation, NVIDIA Corporation, and TSMC Partners, Ltd. at the public offering price of $83.00 per share, in a private placement for an aggregate purchase price of approximately $26.0 billion. The sale of these shares of Class N common stock was not registered under the Securities Act of 1933, as amended (the “Securities Act”). Aggregate gross proceeds from the initial public offering, including the shares sold by the selling stockholders, and the concurrent private placement were approximately $119.5 billion, before deducting underwriting discounts and commissions and other offering expenses.</p>
-<p>Goldman Sachs &amp; Co. LLC and Morgan Stanley acted as lead book-running managers for the offering. J.P. Morgan, Citigroup, Barclays, Wells Fargo Securities, BofA Securities, Deutsche Bank Securities, RBC Capital Markets, and UBS Investment Bank acted as book-running managers for the offering. BMO Capital Markets, BNP Paribas, Credit Agricole CIB, Jefferies, Mizuho, MUFG, and TD Securities acted as additional book-running managers for the offering. BTIG, Cantor, Capital One Securities, Macquarie Capital, and Societe Generale acted as co-managers for the offering.</p>
-<p><em>A registration statement relating to these securities was declared effective by the Securities and Exchange Commission on November 18, 2026, and a related registration statement filed pursuant to Rule 462(b) under the Securities Act became effective upon filing on November 18, 2026. The offering was made only by means of a prospectus. Copies of the final prospectus may be obtained from: Goldman Sachs &amp; Co. LLC, Attention: Prospectus Department, 200 West Street, New York, NY 10282, by telephone at (866) 471-2526, or by email at prospectus-ny@ny.email.gs.com; or Morgan Stanley &amp; Co. LLC, Attention: Prospectus Department, 180 Varick Street, 2nd Floor, New York, NY 10014, or by email at prospectus@morganstanley.com.</em></p>
-<p><em>Today’s announcement does not constitute an offer to sell or the solicitation of an offer to buy these securities, nor shall there be any sale of these securities in any state or jurisdiction in which such offer, solicitation, or sale would be unlawful prior to registration or qualification under the securities laws of any such state or jurisdiction.</em></p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Anthropic prices initial public offering</title>
-      <link>https://www.anthropic.com/news/anthropic-prices-initial-public-offering</link>
-      <guid isPermaLink="true">https://www.anthropic.com/news/anthropic-prices-initial-public-offering?li=1</guid>
-      <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/e308a84a77ae&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/e308a84a77ae&amp;lang=en">English</a></p>
-<p>Today Anthropic, PBC priced its initial public offering of its Class A common stock at $83.00 per share. The offering consists of 980,000,000 shares of Class A common stock, 956,351,354 of which are being sold by Anthropic and 23,648,646 of which are being sold by certain selling stockholders. Anthropic will not receive any proceeds from the sale of shares by the selling stockholders.</p>
-<p>The shares are expected to begin trading on the Nasdaq Global Select Market on November 19, 2026 under the symbol “ANT.” The offering is expected to close on November 20, 2026, subject to the satisfaction of customary closing conditions. In addition, Anthropic has granted the underwriters a 30-day option to purchase up to an additional 147,000,000 shares of its Class A common stock.</p>
-<p><em>A registration statement relating to these securities was declared effective by the Securities and Exchange Commission on November 18, 2026. The offering is being made only by means of a prospectus. Copies of the final prospectus may be obtained, when available, from: Goldman Sachs &amp; Co. LLC, Attention: Prospectus Department, 200 West Street, New York, NY 10282, by telephone at (866) 471-2526, or by email at prospectus-ny@ny.email.gs.com; or Morgan Stanley &amp; Co. LLC, Attention: Prospectus Department, 180 Varick Street, 2nd Floor, New York, NY 10014, or by email at prospectus@morganstanley.com.</em></p>
-<p><em>Today’s announcement does not constitute an offer to sell or the solicitation of an offer to buy these securities, nor shall there be any sale of these securities in any state or jurisdiction in which such offer, solicitation, or sale would be unlawful prior to registration or qualification under the securities laws of any such state or jurisdiction.</em></p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Linked billing on the Claude Platform</title>
-      <link>https://claude.com/resources/articles/linked-billing-on-claude-platform</link>
-      <guid isPermaLink="true">https://claude.com/resources/articles/linked-billing-on-claude-platform?li=1</guid>
-      <pubDate>Tue, 17 Nov 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/943429204810&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/943429204810&amp;lang=en">English</a></p>
-<p>Today we're introducing linked billing on the Claude Platform in beta. Third-party platforms, such as coding agents and workflow automation tools, can let their end customers pay for Claude API usage without sharing an API key. End customers keep their existing Anthropic billing and set their own spend limits, and platforms get a simpler, more secure way to offer Claude.</p>
-<h2>A more secure alternative to sharing API keys</h2>
-<p>Paying for Claude API usage on a third-party platform usually means sharing an API key, which works like a password: anyone who has the key can make requests billed to the customer, so the platform has to keep it safe.</p>
-<p>With linked billing, customers link their Claude Platform organization instead, and usage is billed directly to it. No API key changes hands, so platforms have no customer keys to store, encrypt or rotate, and customers’ API keys never leave their organization.</p>
-<p>Platforms can see usage for each linked customer. Customers approve each linked platform, set a spend limit, and can unlink at any time.</p>
-<p>Linked billing on the Claude Platform</p>
-<h2>Platforms can offer Claude to customers without building the billing</h2>
-<p>Linked billing gives platforms a new way to offer Claude to their customers. Platforms send requests, and Anthropic bills the end customers directly. With linked billing, platforms can:</p>
-<ul><li><strong>Launch faster.</strong> Anthropic hosts the approval flow and the billing, so there’s no metering or invoicing to build.</li><li><strong>Understand usage by customer.</strong> Get each linked customer’s request count, token usage and models used in Console, or programmatically with the <a href="https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api">Usage and Cost Analytics API</a> (beta).</li><li><strong>Choose who pays.</strong> Decide on each request whether the platform or the end customer pays, so platforms can pass Claude API costs to customers or cover some features themselves by product or instance.</li></ul>
-<h2>Customers get more visibility and control</h2>
-<p>Customers can easily link to platforms using Anthropic’s hosted flow. They can then draw down from their existing Anthropic commitment, or pay as they go. With linked billing, customers can also:</p>
-<ul><li><strong>Link once for the whole organization.</strong> A Console user with an Owner, Admin, or Billing role approves the link, so it works the same for individual developers and large teams.</li><li><strong>Set limits for each platform.</strong> Customers can set a monthly spend limit for each platform, or a default that applies to each one.</li><li><strong>See where API spend goes.</strong> Console shows spend for each linked platform.</li><li><strong>Unlink at any time.</strong> Customers can unlink directly from Console.</li></ul>
-<p>Requests run in the platform’s organization, so settings in the customer’s organization, such as IP allowlists, encryption keys, and data retention, don’t apply.</p>
-<p>Platforms that support linked billing today include Asana, ClickHouse, Factory, Gumloop, Harness, Higgsfield AI, Kilo Code, Linear, Major, Mintlify, Omni, OpenArt, Niteshift, Railway, Ramp, Runlayer, Tessera, Tines, and Warp.</p>
-<h2>Getting started</h2>
-<p>Linked billing is available today in beta on the Claude Platform. Third-party platforms can add support by creating an app in <a href="https://platform.claude.com/settings/oauth-apps">Console</a> and following the steps in the <a href="https://platform.claude.com/docs/en/manage-claude/oauth-apps/organization-billing-connections">docs</a>. Claude Platform customers can link their organization from any supported platform, and find platforms that offer linked billing on <a href="https://claude.com/marketplace/agents-products?howYouPay=linkedBilling">Claude Marketplace</a>.</p>
-<p><img src="https://assets.claude.com/6d781cd38e4d23ff513cc6f163a4177e56ef9895.svg" alt="Tessera AI"></p>
-<blockquote>“Our customers include some of the largest companies in the world. Linked billing lets them use their own Claude organization in Tessera, with no new keys to manage”</blockquote>
-<p>Anirudh Sriram, CTO, Tessera</p>
-<p><img src="https://assets.claude.com/9a3c4cfd245bebefdf4bbef1944dd9d7fb32cfec.svg" alt="Tines"></p>
-<blockquote>“Claude is expanding what’s possible with AI, and Tines helps teams across the business build, deploy, and operationalize that work securely, with the visibility and control IT and Security need. Linked billing gives customers a simpler way to bring Claude and Tines together through their existing Claude Platform organization, without sharing API keys, making it easier to control spend and expand AI adoption across the business.”</blockquote>
-<p>Charlie Ardagh, Vice President, Strategic Partnerships, Tines</p>
-<p><img src="https://assets.claude.com/399915ee2f0b3513a52ff63e61b1da17ed7eb078.svg" alt="Warp"></p>
-<blockquote>“Engineering teams should have the flexibility to build their software factories with the models and infrastructure they choose. Linked billing makes that easier and more secure, making it seamless for customers to link their own Claude Platform organizations to Warp without having to manage API keys or complex billing arrangements. We’re excited to bring this experience to Warp.”</blockquote>
-<p>Zach Lloyd, Founder and CEO, Warp</p>
-<p><img src="https://assets.claude.com/02794cae131d86ae8d46e3238f14d1a7ad685181.svg" alt="Linear"></p>
-<blockquote>“Manually copying API keys is inherently insecure. With linked billing, admins can now use their committed Claude spend directly with the Linear cloud coding agent in a click.”</blockquote>
-<p>Tom Moor, Member of Technical Staff, Linear</p>
-<p><img src="https://assets.claude.com/6db782273272dd89f11df7b54089328994fe718e.svg" alt="Ramp"></p>
-<blockquote>“At Ramp, we want to save customers time and money wherever they work. Linked Billing makes it easier for our customers to use their existing Claude Platform account through Ramp Router, without the hassle of sharing an API key.”</blockquote>
-<p>Amanda Carroccio, Director of AI Partnerships, Ramp</p>
-<p><img src="https://assets.claude.com/2dea27bb68e069958a1993a8ed54b8671ad4fddd.svg" alt="Railway"></p>
-<blockquote>“Linked billing with Claude Platform lets developers using Railway Agent focus on getting their applications built and deployed, instead of managing API keys manually. Linking their Claude Platform organization with Railway gives developers a more secure way of accessing their models and spend limits.”</blockquote>
-<p>Cody De Arkland, GM, Agent Experience, Railway</p>
-<p><img src="https://assets.claude.com/b8ffecd4a133f2860151d51156002816a54772e7.svg" alt="Asana"></p>
-<blockquote>“Our customers want to bring AI into more of their work without adding overhead for IT and finance. Linked billing lets them use their existing Claude commitment to power Agentic Work Management in Asana, including AI Studio and AI Teammates, with less setup and spending limits they control as adoption grows.”</blockquote>
-<p>Arnab Bose, Chief Product Officer, Asana</p>
-<p><img src="https://assets.claude.com/002d4e2a6b94d0409b6dd64c8e91ac1e1fac0bd8.svg" alt="ClickHouse"></p>
-<blockquote>“Linked billing makes Claude billing in ClickHouse Cloud turnkey: link your Claude Platform organization, no keys to manage, and Claude API usage is billed to your organization on the terms you already have.”</blockquote>
-<p>Ryadh Dahimene, Director of Product Management, AI/ML, ClickHouse</p>
-<p><img src="https://assets.claude.com/87ed06e3a5284cc3cc54b2e40051da1d15a205af.svg" alt="Factory"></p>
-<blockquote>“Linked billing simplifies the onboarding process for our enterprise customers. Instead of creating an Anthropic API key and sharing it with us, an admin links their Claude Platform organization once. We don’t need to hold their key, furthering the security of the integration.”</blockquote>
-<p>Leo Tchourakov, Member of Technical Staff, Factory</p>
-<p><img src="https://assets.claude.com/c2759ca02bacb5170c47b5828241683046275739.svg" alt="Gumloop (Marketplace)"></p>
-<blockquote>“Gumloop takes security very seriously, and with linked billing our customers no longer hand their API key to a third party. They link their Claude Platform organization to Gumloop once, and their Claude API usage is billed directly to that organization.”</blockquote>
-<p>Rahul Behal, Chief Technology Officer, Gumloop</p>
-<p><img src="https://assets.claude.com/d459c27c7d38eb7c8c7b5cdcd39c05ac5bb97873.svg" alt="Harness"></p>
-<blockquote>“Software factories are the next chapter of engineering, and many of our customers are building them with Claude. Using linked billing, they can link their Claude Platform organization to Cosmos by Harness, and Claude API usage in Cosmos is billed to that organization. We’re excited to be supporting linked billing for the Claude Platform.”</blockquote>
-<p>Sanjay Nagaraj, SVP of Engineering, Harness</p>
-<p><img src="https://assets.claude.com/89a7f4137c4cc871d03fdf313ee00edceb773b8e.png" alt="Higgsfield"></p>
-<blockquote>“Our customers look to Claude for agentic capabilities in the tools they use to create. Linked billing lets them link their Claude Platform organization to Higgsfield, with Claude API usage billed directly to their organization. Operational simplicity lets their creative teams focus on what they do best.”</blockquote>
-<p>Alex Mashrabov, CEO, Higgsfield AI</p>
-<p><img src="https://assets.claude.com/17e354acbdb212465bbff93d971f04b1e480b324.svg" alt="Mintlify"></p>
-<blockquote>“Linked billing means our customers link their Claude Platform organization and everything just works. We get to spend our time building instead of managing credentials.”</blockquote>
-<p>Kyle Finken, Engineer Manager, Mintlify</p>
-<p><img src="https://assets.claude.com/b52f6e78c14b8ca19d3970f16e1c9bd2b8b152f3.svg" alt="Niteshift"></p>
-<blockquote>“Niteshift orchestrates cloud coding agents with full-stack dev environments. As agent usage grows in volume and scope, our customers are increasingly focused on both cost control and security. Linked billing allows them to set a monthly spend limit and keep their billing relationship with Anthropic, without sharing long-lived API keys.”</blockquote>
-<p>Sajid Mehmood, CEO &amp; Co-Founder, Niteshift</p>
-<p><img src="https://assets.claude.com/d6b1a30aedb8c8276e8c5646878cf9b20247e89e.svg" alt="OpenArt"></p>
-<blockquote>“Claude is a core model in OpenArt’s agentic layer. With linked billing, our customers can link their Claude Platform organization to OpenArt with no API key to share, and Claude API usage in OpenArt is billed directly to that organization. That makes OpenArt simpler to adopt across their teams.”</blockquote>
-<p>Coco Mao, Co-founder and CEO of OpenArt</p>
-<p><img src="https://assets.claude.com/ade4bc4e76a4151d0e0ba0e7c78fa7eaf24f39c3.svg" alt="Omni"></p>
-<blockquote>“Linked billing with Claude Platform lets customers link their Claude organization to Omni without sharing an API key. Alongside Omni’s own usage tracking, they can trace Claude token usage back to Omni for better auditability.”</blockquote>
-<p>Marc Dupuis, Director of Product, Omni</p>
-<p><img src="https://assets.claude.com/8fb16c1ab5b1ddf0c974e424f3630431c0e15aac.svg" alt="Runlayer"></p>
-<blockquote>“Runlayer works with enterprises at the frontier of AI, and we’re excited to be supporting linked billing on the Claude Platform. No API key to share means one less attack vector.”</blockquote>
-<p>Andy Berman, CEO, Runlayer</p>
-<p><img src="https://assets.claude.com/6d781cd38e4d23ff513cc6f163a4177e56ef9895.svg" alt="Tessera AI"></p>
-<blockquote>“Our customers include some of the largest companies in the world. Linked billing lets them use their own Claude organization in Tessera, with no new keys to manage”</blockquote>
-<p>Anirudh Sriram, CTO, Tessera</p>
-<p><img src="https://assets.claude.com/9a3c4cfd245bebefdf4bbef1944dd9d7fb32cfec.svg" alt="Tines"></p>
-<blockquote>“Claude is expanding what’s possible with AI, and Tines helps teams across the business build, deploy, and operationalize that work securely, with the visibility and control IT and Security need. Linked billing gives customers a simpler way to bring Claude and Tines together through their existing Claude Platform organization, without sharing API keys, making it easier to control spend and expand AI adoption across the business.”</blockquote>
-<p>Charlie Ardagh, Vice President, Strategic Partnerships, Tines</p>
-<p><img src="https://assets.claude.com/399915ee2f0b3513a52ff63e61b1da17ed7eb078.svg" alt="Warp"></p>
-<blockquote>“Engineering teams should have the flexibility to build their software factories with the models and infrastructure they choose. Linked billing makes that easier and more secure, making it seamless for customers to link their own Claude Platform organizations to Warp without having to manage API keys or complex billing arrangements. We’re excited to bring this experience to Warp.”</blockquote>
-<p>Zach Lloyd, Founder and CEO, Warp</p>
-<p><img src="https://assets.claude.com/02794cae131d86ae8d46e3238f14d1a7ad685181.svg" alt="Linear"></p>
-<blockquote>“Manually copying API keys is inherently insecure. With linked billing, admins can now use their committed Claude spend directly with the Linear cloud coding agent in a click.”</blockquote>
-<p>Tom Moor, Member of Technical Staff, Linear</p>
-<p><img src="https://assets.claude.com/6db782273272dd89f11df7b54089328994fe718e.svg" alt="Ramp"></p>
-<blockquote>“At Ramp, we want to save customers time and money wherever they work. Linked Billing makes it easier for our customers to use their existing Claude Platform account through Ramp Router, without the hassle of sharing an API key.”</blockquote>
-<p>Amanda Carroccio, Director of AI Partnerships, Ramp</p>
-<p><img src="https://assets.claude.com/2dea27bb68e069958a1993a8ed54b8671ad4fddd.svg" alt="Railway"></p>
-<blockquote>“Linked billing with Claude Platform lets developers using Railway Agent focus on getting their applications built and deployed, instead of managing API keys manually. Linking their Claude Platform organization with Railway gives developers a more secure way of accessing their models and spend limits.”</blockquote>
-<p>Cody De Arkland, GM, Agent Experience, Railway</p>
-<p>1/17</p>
-<p>Article</p>
-<p>Nov 12, 2026</p>
-<h3>Operate Claude Managed Agents inside your security perimeter</h3>
-<p>Introducing self-hosted Claude Managed Agents. Now you can run agents in your own environment, whether that’s in your own cloud or on-premise. You host the agents, credentials, and session history, and choose where requests to Claude are sent.</p>
-<p>Claude PlatformClaude Managed Agents</p>
-<p>Article</p>
-<p>Nov 12, 2026</p>
-<h3>Introducing Claude for Manufacturing</h3>
-<p>A new plugin with 17 skills and four connectors helps manufacturers draft quotes, quality reports, and supplier requests from the systems they already run.</p>
-<p>Article</p>
-<p>Nov 12, 2026</p>
-<h3>Introducing Claude Meetings</h3>
-<p>Add Claude to your video call and get the work started while you talk</p>
-<p>Article</p>
-<p>Nov 10, 2026</p>
-<h3>Your apps can now open in Claude, and Claude can work in them</h3>
-<p>Our partners can now embed their apps directly in Claude, so you and Claude can work in the same tool, on the same screen, without switching tabs.</p>
-<p>Claude appsMCP</p>
 <h2>Transform how your organization operates with Claude</h2>
 <p><a href="https://claude.com/pricing#api">See pricing</a><a href="https://claude.com/contact-sales">Contact sales</a></p>
 <h3>Get the developer newsletter</h3>

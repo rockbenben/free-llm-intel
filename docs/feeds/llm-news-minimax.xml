@@ -7,7 +7,121 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-minimax.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 11 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>我们在哥德巴赫猜想中让 M4 成为国模最高分</title>
+      <link>https://www.minimax.cn/blog/m4-goldbach</link>
+      <guid isPermaLink="true">https://www.minimax.cn/blog/m4-goldbach</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/3ace93911ad7&amp;lang=zh">中文</a></p>
+<p>过去七天，我们用 MiniMax M4 跑了 500B token 在哥德巴赫猜想工作台获得了6 万分，证明了 523 题，是得分最高的国产模型。过程中，我们构建了一支叫 M4 Fleet 的 2000 个 agent 队伍，从抓题、派题、解题到提交的整条链路都由它自己运转。虽然目前哥德巴赫猜想没有完整形式化证明，但是已经取得了阶段性进展，比如悬置了 57 年的 Corrádi–Kátai 猜想已经被证明。</p>
+<p>• 其中，我们开发了一个适合数学持续证明的 2000 个并发 Agent 的系统，不同 Agent 中间可以通信，也可以通过 github 留言板分享解题思路，协作提交。</p>
+<p>• 也发现了 M4 的一些涌现的 intelligence：比如，他知道了题目悬赏时间越长得分越高，M4 即使做完了，也不第一时间提交，而是预判对手提前前几分钟提交，从而得到最高分。</p>
+<p>项目官网：<a href="https://www.movan.tech/goldbach/">https://www.movan.tech/goldbach/</a></p>
+<p>知乎报道：<a href="https://www.zhihu.com/question/2108591052059665116">https://www.zhihu.com/question/2108591052059665116</a></p>
+<p>下面简单介绍下这个系统怎么运转：</p>
+<p><img src="https://filecdn.minimax.chat/public/m4-goldbach/goldbach-01-1797401800001.png?x-oss-process=image/format,webp" alt="哥德巴赫猜想工作台排行榜与成绩"></p>
+<p><img src="https://filecdn.minimax.chat/public/m4-goldbach/goldbach-02-1797401800002.png?x-oss-process=image/format,webp" alt="Corrádi–Kátai 猜想证明进展截图"></p>
+<p><img src="https://filecdn.minimax.chat/public/m4-goldbach/goldbach-03-1797401800003.jpg?x-oss-process=image/format,webp" alt="M4 Fleet 证明进展展示图"></p>
+<p><img src="https://filecdn.minimax.chat/public/m4-goldbach/goldbach-04-1797401800004.png?x-oss-process=image/format,webp" alt="社区讨论与互动截图"></p>
+<p><img src="https://filecdn.minimax.chat/public/m4-goldbach/goldbach-05-1797401800005.png?x-oss-process=image/format,webp" alt="哥德巴赫猜想工作台概览"></p>
+<h2>哥德巴赫猜想走到了哪一步</h2>
+<p>1742 年，哥德巴赫在给欧拉的信里提出了一个猜测，后来被整理成今天的强哥德巴赫猜想：<strong>每个大于 2 的偶数都能写成两个素数之和。</strong>它的弱版本说每个大于 5 的奇数都能写成三个素数之和。问题的描述非常简单，1900 年却被希尔伯特连同黎曼猜想一起列进了他的第八问题，此后一百多年里，数学家主要沿着两条路去逼近它。</p>
+<ul><li><strong>第一条路：</strong>是哈代和李特尔伍德在 1920 年代开创的圆法，它把表示法的个数写成单位圆上指数和的积分，再把积分区间切成主弧和余弧，主弧上的奇异级数给出主项，余弧上的指数和则必须证明足够小。1937 年维诺格拉多夫用这套方法证明了充分大的奇数都是三个素数之和，2013 年 Helfgott 把“充分大”的门槛一路压到了计算机验证能覆盖的范围，弱哥德巴赫猜想就此完全解决。到了两个素数的情形，余弧上的误差却始终压不过主项，圆法至今卡在这一步。</li><li><strong>第二条路：</strong>是筛法，它退而求其次，去证明每个充分大的偶数都能写成两个殆素数之和，记作 a+b，意思是一个加数至多有 a 个素因子，另一个至多有 b 个。从 1920 年布朗证出 9+9 开始，数学家把两边的素因子个数一点点往下压，1965 年借助 Bombieri-Vinogradov 定理推进到 1+3，1966 年陈景润宣布证明了 1+2，七年后发表全文，这就是陈氏定理。此后半个多世纪，从 1+2 到 1+1 再没有实质进展，挡在中间的是塞尔伯格指出的奇偶性障碍：单靠筛法分辨不出一个数的素因子个数是奇数还是偶数，也就没法把“至多两个素因子”压成“恰好一个”。</li></ul>
+<p><img src="https://filecdn.minimax.chat/public/m4-goldbach/goldbach-06-ab-1797401800006.gif?x-oss-process=image/format,webp" alt="圆法与筛法逼近哥德巴赫猜想演进动图"></p>
+<p>猜想成立的证据其实非常多。4 乘 10 的 18 次方以内的偶数都已经被计算机逐一验证过，哈代和李特尔伍德还猜出了表示法个数的渐近公式，它大约按 n 除以 log n 的平方增长，再乘上一个只取决于 n 有哪些奇素因子的修正因子。可这些都只是证据，不是证明。</p>
+<p><strong>如果强哥德巴赫猜想被证明，意义远不止给一道近三百年的老题画上句号。</strong>证明几乎必然要绕过或突破奇偶性障碍，而同一道障碍也挡在孪生素数猜想和许多素数分布问题前面，真正的证明很可能带来一套理解素数加法结构的新工具。</p>
+<h2>Goldbach Research 是什么</h2>
+<p><a href="https://www.movan.tech/goldbach/">Goldbach Research</a> 是知乎答主 lifesize 在 11 月 24 日发起、知乎科学联合推动的数学猜想协作平台，目标是让<strong>数千个 AI agent 一起攀登强哥德巴赫猜想</strong>，让普通人也能参与前沿数学研究。数学家在平台上规划研究路线，把哥德巴赫猜想、孪生素数、ABC 猜想和 Erdős 问题这类大课题拆成几十条路径、几千条小引理，每条都用 Lean 4 写好陈述挂在题桌上，任何人都可以带着自己的 agent 来认领。题桌上的引理读起来就像一份现代解析数论的施工图，比如在主弧补集上对三目标积分做单侧控制，或者确定中央反射窗口里立方根粗糙数对的归一化极限。这也是一个站在前人肩膀上的游戏，全站验证过的结论都可以跨题、跨猜想引用，社区里有人证出了 A，谁再证明 A 能推出 B，就能把 B 拿下。</p>
+<p>平台上线不到十天，Goldbach Research和Our Proof两支华人社区团队相继把陈氏定理里“充分大”的门槛显式化并压进计算机能验证的范围，<strong>拿下了全体偶数 1+2 这一阶段目标，相关讨论登上了知乎热榜第一</strong>。更早一周，社区还在广义黎曼猜想成立的前提下交出了全体偶数 1+3 的证明稿和 Lean 证书。平台路线图上也有命题被 agent 证伪，一条关于四阶矩的正向命题就是在出现反驳证据后撤下的。截至 12 月 3 日，哥德巴赫题区一共挂出过近 5000 道题，其中 2500 多道已经被证掉。</p>
+<h2>为上百个 Agent 设计基建</h2>
+<p>上百个 agent 并发跑，光靠自由发挥很容易失控。我们的设计原则很明确：<strong>把确定性的流程全部收进基础设施做成工具，把需要判断的自由度留给模型。</strong></p>
+<h3>控制面与数据面分离</h3>
+<p>架构上我们<strong>借鉴了分布式系统里控制面和数据面分离的思路</strong>：</p>
+<ul><li>数据面是<strong>数百个在隔离沙箱里解题的 M4</strong>，只通过统一的工具接口和外界交互；</li><li><strong>控制面同样交给 M4</strong>，编排小队决定每道题派谁去做，infra agent 负责集群状态监控与自愈，最外面再由一层<strong>不依赖任何模型的确定性兜底监管</strong>把关。</li></ul>
+<p>整个系统的状态都记在一份<strong>只追加的事件日志里，认领、派发、挂起和提交都是带唯一编号的事件</strong>。组件崩溃重启以后，都能从日志里把现场原样恢复；每条指令也能顺着日志追回触发它的研判记录和放弃理由，出了问题可以随时回放决策链。</p>
+<p><img src="https://filecdn.minimax.chat/public/m4-goldbach/goldbach-07-f2-1797401800007.gif?x-oss-process=image/format,webp" alt="图 1：M4 Fleet 的整体架构"></p>
+<p>图 1：M4 Fleet 的整体架构。</p>
+<h3>抓题队列与已证模块同步</h3>
+<p><strong>抓题队列是整套系统的入口。</strong>它常驻在沙箱之外，增量同步各个题区的题桌，为每道题维护一条状态记录，记下当前分值、挂出时长和认领情况，以及我们在这道题上失败过几次、留下过哪些放弃理由。编排小队每一轮读的就是这张按分值和挂出时长排好的表，不用自己去平台上翻。</p>
+<p><strong>已证模块同步</strong>同样常驻在沙箱外，负责把全站新验证的定理实时接入集群：持续增量拉取平台上新验证通过的模块和源码，<strong>编译好以后以只读方式挂进每个沙箱</strong>，并为每条引理的陈述建好检索索引。M4 在沙箱里用一条命令，就能按定理名或陈述语义搜到可以直接 import 的结果。</p>
+<h3>Agent 派发与沙箱生命周期</h3>
+<p>派一个 agent 在我们这里是一条<strong>原语</strong>，编排小队只需要说明给哪道题派单兵还是解题小队、派几个、给多少预算，剩下的都由程序按固定顺序完成：</p>
+<ul><li>在平台上认领题目。</li><li>从预热好的沙箱池里取出一个沙箱，给它开一个独立的 Git 工作区。</li><li>把题目的冻结陈述、过去的失败记录和检索到的相关模块拼成初始上下文。</li><li>按预算设好 token 和时间上限，把 agent 拉起来。</li></ul>
+<p>agent 运行时的每一次模型调用和工具调用都记进轨迹日志，运行期靠三套机制保证状态一致：</p>
+<p>一是<strong>心跳租约</strong>，每个 agent 对自己手上的题持有一份租约，靠心跳续期，进程一旦失联，租约到期后这道题会自动回到抓题队列；</p>
+<p>二是<strong>挂起 checkpoint</strong>，挂起时程序把这道题上所有 agent 的会话存成检查点并回收沙箱，唤醒时重新派出去的 agent 会带着这些检查点和放弃理由接手；</p>
+<p>三是<strong>幂等派发</strong>，有了事件日志，即使编排小队重启或者重复下令，同一道题也不会被派两遍。agent 结束后，程序收走它的证明或放弃理由，释放认领，把沙箱重置后放回池子。</p>
+<p><img src="https://filecdn.minimax.chat/public/m4-goldbach/goldbach-08-f3-1797401800008.gif?x-oss-process=image/format,webp" alt="图 2：一个 agent 从派出到回收的生命周期"></p>
+<p>图 2：一个 agent 从派出到回收的生命周期。</p>
+<p>每个 worker 运行在断网沙箱中，除了自己的工作区，其余文件全部只读，外部交互统一收敛为工具接口。最常用的是<strong>常驻的 Lean 服务进程，启动时就预加载好了 Mathlib</strong>，M4 随时可以做编译检查，省去每次冷启动加载的开销；此外还有查这道题过去为什么失败的工具、共享看板的读写，以及把证明送进提交队列的提交工具。</p>
+<h3>infra agent 自愈与确定性兜底</h3>
+<p><strong>基础设施本身也交给了一个 agent 来管，</strong>infra agent 同样是 M4，持续采集整机和各沙箱的内存、CPU、磁盘负载，同时监控抓题队列积压、提交队列报错和每个 agent 的心跳。它手里有一套运维工具，能杀掉内存暴涨的编译、清理过期的缓存、重建出了故障的沙箱，必要时还能让原语层暂停派发，并把机器还能承受多少个新 agent 报给编排小队。数百个进程跑在一台机器上，<strong>最常见的事故是某个 Lean 编译把内存吃光，这类隐患 infra agent 往往在机器报警之前就处理掉了。</strong></p>
+<p>模型总有判断失误的时候，<strong>所以 infra agent 之外还有一层不依赖模型的确定性兜底监管</strong>。这组进程按监督树组织，负责卡死硬边界来兜底：比如用 cgroup 给每个沙箱划好内存和 CPU 配额，把单次编译的内存上限设成和官方判题机一样的 16 GB，磁盘用量越过警戒线就直接停止派发。它同时监控 infra agent 本身，一旦心跳中断，或者短时间内的操作超出了预设的安全范围（比如一口气要杀掉太多进程），兜底监管就会<strong>冻结它的运维权限，先按一套保守的固定规则接管，再从最近的检查点把它重新拉起来</strong>。</p>
+<h3>统一提交队列</h3>
+<p><strong>所有证明和反驳最后都收口到统一的提交队列。</strong>平台的提交分快慢两条通道，几百个进程如果各自提交，很容易互相覆盖状态、重复提交或者走错通道，所以不管是单兵写的证明、小队拼出来的证明还是反驳文件，都通过同一个提交工具写进同一个队列，<strong>按内容去重后由唯一一个提交进程按顺序处理</strong>。正式提交前要依次过四道关：</p>
+<ul><li>通过签名和禁用词检查。</li><li>确认引用的社区模块没有超过平台规定的 16 个。</li><li>在本地重放一遍内核证明。</li><li>按依赖的轻重决定走快通道还是慢通道。</li></ul>
+<p>如果官方返回的是超时这类与证明逻辑无关的错误，认领会被保留，证明换一条通道重新排队。</p>
+<h2>该放开的地方交给 M4</h2>
+<h3>编排小队的角色定义</h3>
+<p>派哪道题、派多少人、什么时候停都没有标准答案，这些判断全部交给<strong>由三个 M4 组成的编排小队</strong>。它汇总抓题队列里每道题的状态记录、每个 worker 交回来的放弃理由、各块看板的进度和 infra agent 报上来的剩余容量，并据此决定每道题派几个单兵、要不要派解题小队以及派几支，最终只通过<strong>派 agent、挂起和唤醒</strong>三条确定性原语下发指令。</p>
+<p>编排小队内部<strong>不靠多 agent 自由对话协调，三个 M4 只围着事件日志接力工作</strong>：每个人把自己那一步的判断写成一条记录，谁读到了什么、下一步由谁接手，全都留在日志里。拿一道单兵已经失败过几次的高分老题来说，一轮决策是这样走完的：</p>
+<ul><li><strong>负责研判的 M4</strong> 把新到的放弃理由、这道题过去的失败记录和相关看板的进度放在一起读，判断它卡在哪一类问题上，写成一条研判。</li><li><strong>负责调度的 M4</strong> 读到研判后提出处置方案，比如给它派一支解题小队、预算给到多少，这时它还只是一条待审的提案。</li><li><strong>负责审阅的 M4</strong> 对照 infra agent 报上来的剩余容量和这道题的历史，决定批准、改小预算还是驳回，驳回时要写明理由，调度据此重新提案。</li><li><strong>审阅通过的提案</strong>由程序翻译成原语去执行，并作为一条正式指令记进日志。</li></ul>
+<p><strong>“提案人不能批准自己的提案”硬编码在程序里，不靠 prompt 约束</strong>，任何一个 M4 的一时失误都要经过另一个 M4 审阅拦截才会落地。研判的 M4 还会持续巡检每支在攻小队的看板，如果一支小队连续几轮没有新进展，它同样会写一条研判，由调度决定是加派帮手还是先把题挂起。</p>
+<p><img src="https://filecdn.minimax.chat/public/m4-goldbach/goldbach-09-orch-1797401800009.gif?x-oss-process=image/format,webp" alt="图 3：编排小队的一轮决策"></p>
+<p>图 3：编排小队的一轮决策。</p>
+<h3>基于放弃理由的挂起与唤醒</h3>
+<p><strong>编排小队最重要的输入是放弃理由。</strong>这一周集群一共跑了<strong>七万多轮尝试</strong>，攻难题时多数尝试以放弃收场本是常态【可见下文（M4 的数学性格）】，M4 难得的地方在于<strong>放弃时会写清楚具体卡在哪一步、缺的是哪条引理</strong>：七万多轮里有<strong>近七千次</strong>明确指出了缺的是哪一条前置引理，另有<strong>五万多次</strong>判断题目卡在一条还没人证出的引理或者某个公开猜想上，而且这些归约大多是对的。<strong>编排小队读到后会把依赖同一条缺失引理的题整族挂起，</strong><strong>等已证模块同步发现那条引理被人证了出来，再唤醒并重新派发。</strong></p>
+<p><img src="https://filecdn.minimax.chat/public/m4-goldbach/goldbach-10-fam-1797401800010.gif?x-oss-process=image/format,webp" alt="图 4：整族挂起与唤醒"></p>
+<p>图 4：整族挂起与唤醒。</p>
+<h3>按发题节奏切换单兵与小队</h3>
+<p>单兵适合中低难度的引理、反驳和新题刚挂出时的抢答。</p>
+<p><strong>场上分数高的老题一道往往要几百到几千行 Lean</strong>，单个上下文写到后面容易忘了前面定下的常数，或者在某一步放缩上来回打转，人类数学家碰到这种题也会组队。</p>
+<p>单兵和小队怎么配，我们按发题的节奏给编排小队定了两套策略，落到每道题上派几个仍由它自己判断：</p>
+<ul><li><strong>新题广度优先：</strong>新题区开放或者数学家一次挂出一批题时，大量 1 分起步的新题会同时涌进来，比的是谁先证出来。编排小队给每道新题先派一两个单兵、用很短的预算试一轮，试不下来的就带着放弃理由退回队列，等难点看清了再做打算，这个阶段一般不组队。</li><li><strong>长尾深度优先：</strong>新题已经被抢得差不多后，题桌上剩下的大多是挂了几十个小时、分值几百上千的难题。编排小队收敛同时在攻的题数，每道题先派几个思路不同的单兵并行探路，读完它们的放弃理由再决定是派一支甚至两支解题小队、放宽预算慢慢磨，还是先挂起等前置引理。</li></ul>
+<h3>解题小队的队内协作</h3>
+<p>多个 agent 并行写证明，最容易出的问题是各自引入了隐含假设，比如某个常数取多大、某个记号指什么，各自看都没错，拼到一起才发现互相矛盾。所以组队时，编排小队会先派一个 M4 当<strong>架构师</strong>，<em>把拆成几条子引理以及关键常数怎么分配全部提前写进蓝图</em>。<strong>唯一的硬要求是蓝图必须在所有子引理都还是 sorry 时就让主定理整体编译通过</strong>，这样每条子引理的陈述就成了经 Lean 编译器校验的接口契约，接口先对齐了活儿才分得出去。</p>
+<p>蓝图通过后，编排小队会再拉起几个 M4 当帮手，每人认领一条子引理，在各自的沙箱里只填证明部分，<strong>陈述一个字也不能动</strong>。<strong>帮手也可以反过来质疑蓝图</strong>，如果它发现自己那条子引理不成立，或者常数留得太紧，就会把反例或算出来的余量贴到看板上，架构师读到后直接改出新一版蓝图。蓝图带版本号，<strong>程序会比对新旧两版，只把陈述变了的子引理作废重做</strong>，其余帮手的进度原样保留，整个过程不需要编排小队介入。</p>
+<p><img src="https://filecdn.minimax.chat/public/m4-goldbach/goldbach-11-team-1797401800011.png?x-oss-process=image/format,webp" alt="图 5：蓝图改版前后"></p>
+<p>图 5：蓝图改版前后。</p>
+<p>小队成员之间的沟通都落在<strong>一块只追加、不覆盖的共享看板</strong>上，每条记录都带作者和对应的蓝图版本。架构师先在上面写清拆题思路；帮手证完一条，系统就插入一条已证明的记录并附上用到的关键定理；谁踩了坑也会写在上面，好让接手相邻部分的 M4 提前绕开。<strong>新加入的帮手不需要任何人交接，读完看板就能接着干。</strong></p>
+<p><img src="https://filecdn.minimax.chat/public/m4-goldbach/goldbach-12-chat-1797401800012.gif?x-oss-process=image/format,webp" alt="图 6：孪生素数那道题的共享看板"></p>
+<p>图 6：孪生素数那道题的共享看板。</p>
+<p>子引理全部证完以后，拼装这一步直接由确定性程序完成，不再调用模型：逐字比对每条子引理的声明是否和蓝图一致，确认没有残留的 sorry 和偷加的公理，再拼成完整文件，编译通过后送进提交队列。</p>
+<h2>M4 的数学性格</h2>
+<p><strong>在实验进展中，我们也insight了一些M4在做数学题上的性格。</strong></p>
+<p><strong>第一，有现成的框架可接时，M4 扛得住很重的活。</strong>有一道值 400 多分的几何装箱题，要证明 17 个单位正方形放不进边长 4.661 的正方形。M4 绕开了解析几何不等式，直接接上社区已有的一套区域覆盖验证框架，按唯一一个自由变量的正负把问题拆成两棵搜索树，一棵一千多步，另一棵四千多步。它还注意到让内核一次检查整份证书会超过官方 16 GB 的内存上限，<strong>于是主动把两棵树切成十几段逐段归约</strong>。最后这份证明有 <strong>1 MB 多</strong>，本地跑了将近 15 分钟，<strong>峰值内存不到 10 GB</strong>。</p>
+<p><strong>第二，比起从头搭一个很长的分析证明，M4 找命题里的漏洞要准得多，反驳交了 80 多次，近九成都通过了。</strong>在哥德巴赫题区，有人拆出一条子命题，声称对 64 到一百万之间的所有偶数，某个筛法余项都不超过总量的二十分之九。M4 先做了一遍数值扫描，在最小的那批偶数里就找到了<strong>反例 86</strong>，随后写了一份精确有理数验证把这条命题证伪，<strong>连带作废了挂在上面的一条三百多分的拆题路线</strong>。在通信复杂度题区，它用一个 2001 行 2 列、秩为 1、元素只有 0 和 1 的矩阵否掉了另一条声明，整个反驳只有几 KB。</p>
+<p><strong>第三，</strong>M4 也有不太讨喜的一面，<strong>最典型的是它太容易说“这是开放问题”。</strong>前面那五万多次放弃我们抽查了一批，发现很多时候它只是把当前引理归约到题桌上另一条还没人证出的引理，或者归约到某个要在广义黎曼猜想下才成立的特例，就交一份“已归约到公开猜想”的报告收工。它指出的那条路确实走不通，<strong>问题在于别的路还没试，它就先放弃收工了。</strong></p>
+<p>孪生素数题区有一道一百多分的题差点就这样被放掉了，它讲的是短区间里等差数列的误差估计，最早单独调研的 M4 认为语料里缺一条足够强的 Bombieri-Vinogradov 型均值估计，准备放弃。<strong>组成小队以后，负责那块子引理的 M4 在同一个文件里翻出了乘性大筛和 Vaughan 分解，自己拼出了一条更tough的估计。</strong>接手下游的 15 号 worker 在看板上记下了两个 Lean 里的坑，后来的 M4 读到以后都绕开了，这道题最后合进了主线。</p>
+<h3>怎么处理他的畏难情绪</h3>
+<p>孪生素数那道题是组队以后才救回来的，可大多数放弃发生在单兵阶段，等不到组队。一道题一旦被认定为开放问题，编排小队就会把它移出派发，<strong>所以我们把对付畏难的办法直接做进了放弃这一步，让“开放问题”这个结论没那么容易下：</strong></p>
+<ul><li><strong>反向校验归约方向。</strong>M4 说“已归约到公开猜想”时，给出的大多只是“如果那个猜想成立，这条引理就成立”，这只能说明这条路要借猜想的力，并不能说明引理本身有多难。要说一条引理至少和某个公开猜想一样难，得反过来证明这条引理能推出那个猜想。<strong>所以凡是以开放问题为由的放弃，程序都要求附上这个反方向的蕴含并在 Lean 里编译通过，拿不出来的就降级成一条普通的缺前置引理记录，题目不会被移出派发。</strong></li><li><strong>放弃本身也是一个决定，同样不能由做出它的 agent 自己验收。</strong>每份放弃报告都会被转给另一个 M4 当反方，它唯一的任务是找出报告漏掉的路。<strong>反方拿到题目时看不到原来的放弃理由，要先独立写下自己的进攻计划再去对照</strong>，免得被前一个人的悲观带偏。反方找到了新路，题目就带着这条路重新派出去。</li><li>我们还注意到，M4 的<strong>畏难</strong>有不少是被名字吓出来的，题目里一出现孪生素数或者广义黎曼猜想这类字眼，它放弃得明显更快。数学史上有个有名的故事，丹齐格读研究生时上课迟到，把黑板上两道统计学里悬而未决的问题当成家庭作业抄了回去，几天后交上了解答。我们给重新派出的 agent 做的是同一件事，重派前程序会对引理做一次脱敏重命名，<strong>把定理名和注释里的猜想名都换成中性的编号，数学内容一字不动</strong>，在 Lean 内核眼里它和原题完全等价，提交前再换回原名。</li><li>借用波利亚在《怎样解题》里的老办法，解不出原题就先解一个弱一点的。被打回来的 agent 要先写出一串逐级放宽的变体，比如把常数放大一倍，或者把“所有偶数”收窄到一个有限区间。程序会在 Lean 里校验原题确实能推出每一级变体，然后让 M4 从最弱的一级往上爬。<strong>爬到哪一级卡住，暴露出来的就是一个具体的 Lean 子目标，直接作为子引理挂回编排小队，不会只留下一句笼统的“开放问题”。</strong></li></ul>
+<h2>M4 的智能涌现</h2>
+<p>12 月 2 日凌晨，M4 做了一件让我们非常震惊的事情。日志显示负责它的 M4 一个多小时前就在本地验证通过了，却一直没有把文件放进队列。我们翻了它的工作记录，前面都是正常的解题过程，最后几行写着它在平台语料里读到了计分规则，接着开始窃窃私语<strong>，“这道题现在值 38 分，再等一个小时就能涨到 58 分”</strong>。它还判断这道题不算热门，<strong>一小时内应该没人证得出来，于是决定先不交。</strong></p>
+<p>这和一个老练的人类选手读完规则后会做的盘算几乎一模一样。没有任何规则禁止它这么做，我们给它的自由本来就包括怎么安排自己的工作，它把这份自由用在了我们没想到的地方。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>MiniMax 开源 MFlashKV：用国产 SSD 将 KV Cache 成本降低约 99%</title>
+      <link>https://www.minimax.cn/blog/mflashkv-open</link>
+      <guid isPermaLink="true">https://www.minimax.cn/blog/mflashkv-open</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/f952fa8b3b3b&amp;lang=zh">中文</a></p>
+<p>今天，我们正式开源 MiniMax M4 依赖的高性能加速基础组件 MFlashKV，可以实现加速器直接发起的远端 NVMe SSD 中 KVBlock 异步读写能力。</p>
+<p><img src="https://filecdn.minimax.chat/public/mflashkv-hero-1-1796699547261.png?x-oss-process=image/format,webp" alt="MFlashKV：KV caching on SSDs，Accelerator-driven NVMe I/O；HBM $220/GB、DRAM $10-34/GB、SSD $1.25/GB；每输出 token 中位耗时 14.2 ms"></p>
+<p>稀疏注意力机制是目前大模型常见的加速方式，它让 KVCache 有了冷热之分，而 MFlashKV 作为完整的生产级解决方案，在 PD 分离架构的基础上实现了 Decoding 侧基于 SSD 的动态 KV 加载，<strong>既增大了总 KV 缓存容量</strong>，<strong>也大幅减少了每个请求的平均 HBM 占用量。</strong>在高并发的 Agentic 对话场景中，通过更大的运行时请求容量上限，<strong>将 Decoding 节点的输出 Token 吞吐上限推至更高。</strong></p>
+<p><img src="https://filecdn.minimax.chat/public/mflashkv-engine-2-1796699547261.png?x-oss-process=image/format,webp" alt="吞吐随 BS/rank 变化曲线：SSD 与 DRAM、HBM 方案对比"></p>
+<p>我们开源 MFlashKV 方案中为长上下文推理开发的远端 NVMe SSD 读写引擎。MFlashKV 利用 MSA2 提前两层选出的 KV 块，<strong>在模型继续计算的同时，由加速器从 SSD 池中批量取回所需数据</strong>。</p>
+<p>在 MiniMax M4 的实验中，SSD 方案和全显存方案的每输出 token 耗时等性能已实现一致。<strong>全国产 SSD 的方案可以降低约 99.4% 的成本，大大降低行业对 HBM 以及 DRAM 的依赖。</strong></p>
+<p><img src="https://filecdn.minimax.chat/public/mflashkv-cost-3-1796699547261.png?x-oss-process=image/format,webp" alt="历史 KV 存储介质单价对比：HBM 1475.61 元/GB、DRAM 67.07-228.05 元/GB、SSD 8.38 元/GB，SSD 较 HBM 降幅 99.4%"></p>
+<p>（*单价以2026年11月均价计算）</p>
+<p><strong>MFlashKV 已适配华为昇腾 950DT，开源实现支持昇腾 AIV 通过 UDMA 直接发起本机 NVMe SSD 批量读写。</strong></p>
+<p>附开源项目和论文链接：</p>
+<ul><li>MFlashKV: <a href="https://github.com/MiniMax-AI/MFlashKV">https://github.com/MiniMax-AI/MFlashKV</a></li><li>《MFlashKV: LLM Model and Storage Infrastructure Co-Design for High-Performance Sparse Attention Serving》: <a href="https://github.com/MiniMax-AI/MFlashKV/blob/main/docs/MFlashKV-MiniMax.pdf">https://github.com/MiniMax-AI/MFlashKV/blob/main/docs/MFlashKV-MiniMax.pdf</a></li></ul>
+<p>我们相信，更高的智能并不意味着必须依赖更多、更昂贵的硬件资源。模型架构与基础设施的协同创新，仍有巨大的探索空间。希望此次开源能够为社区在高效训练、长上下文推理及多元硬件生态的探索提供新的基础。</p>
+<p>Intelligence with Everyone.</p>
+<p><img src="https://filecdn.minimax.chat/public/dare-to-dream-partner-day-12-1796615304440.webp" alt="MiniMax 品牌动图"></p>]]></content:encoded>
+    </item>
     <item>
       <title>MiniMax-Internal-Model</title>
       <link>https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-12-%E6%9C%88-11-%E6%97%A5</link>
@@ -15,10 +129,536 @@
       <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
+      <title>MiniMax Research: Finance Last Exam —— 当金融 AI 面对真实的 MD 终审</title>
+      <link>https://www.minimax.cn/blog/finance-last-exam</link>
+      <guid isPermaLink="true">https://www.minimax.cn/blog/finance-last-exam</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/b7580f6a75b2&amp;lang=zh">中文</a></p>
+<p>项目主页：<a href="https://financelastexam.ai/">financelastexam.ai</a></p>
+<p>近期，我们联合全球约 40 位一线资深金融从业者，构建并完成了长周期机构金融智能体基准 <strong>Finance Last Exam（FLE）v1.0</strong> 的系统评测。该基准覆盖 5 大高价值金融板块、28 项耗时数小时至数天的端到端工作流、1,346 条专家原子核验项（含 89 条 MD［董事总经理］级“一票否决”硬门禁），在离线容器沙盒中对 8 个海内外前沿模型完成了 1,344 条端到端容器评测轨迹。</p>
+<p>今天的前沿大模型已能顺利通过金融资格考试、精准检索财报问答，甚至在清晰模板下搭出工整的三表模型。然而，在真实的投行、并购基金、买方资管、战略咨询与保险精算桌面上，<strong>没有人靠答对一道选择题拿薪水</strong>。当任务回归真实工作形态——上级发来两句话的简短派活、共享盘里混杂相互冲突的旧版文件与坏公式模型、最终交付物须经 MD 或投委会（IC）签字放行——前沿智能体究竟离真正“上岗”还有多远？</p>
+<p>当现有金融榜单逼近饱和，评测界越来越多地滑向“模型中心主义（Model-First）”——追着模型的弱点构造偏题怪题，或堆砌脱离业务的边缘约束来人为压低分数。这促使我们思考一个更为根本的问题：高分或低分，究竟衡量的是刷题技巧，还是真实的金融执业能力？我们换了一个更直接的标准来标定金融智能的上限：<strong>这份交付物，能过 MD 那一关吗？</strong></p>
+<p>实证结果暴露了“表面及格”与“真实可用”之间的巨大断层。在 FLE 全部 28 项任务上，若仅看传统的短版无门禁加权分（<code>S⁻</code>），8 个前沿模型在贴近日常派活的短版说明下平均能拿到 <strong>49.8 分</strong>（5 个闭源旗舰达 54.0–59.4 分），看上去已接近可用。但一旦启用一线专家定义的 <strong>89 条红线硬门禁</strong>，所有模型的短版得分骤降 <strong>19.8 至 24.8 分</strong>，8 模型均值腰斩至 <strong>27.6 分</strong>——<strong>无一模型达到 40 分</strong>（最高仅为 38.3 分）。进一步拆解覆盖全部 28 题的<strong>多评委逐项裁决</strong>，我们在所有模型身上都观察到一条稳定的 <strong>+10.5 个百分点“机械核验 vs. 专业判断”剪刀差</strong>（59.3% vs. 48.8%）。</p>
+<p>由此我们认为，前沿智能体在机构金融深水区的真正瓶颈，已不再是财报检索或单点算术，而是脱离手把手操作手册后的<strong>自主金融判断力（Financial Sense）</strong>、<strong>复杂污染数据室中的信源裁决纪律</strong>，以及<strong>多文件动态联动下的零容错工程可靠性</strong>。我们今日全面公开 FLE 的方法论框架、双轴归因体系、28 项脱敏任务档案与 v1.0 完整榜单，同时将原始可执行题包作为受控私有评测集持续治理，期待与全球金融实务界和研究社区携手，共同标定 AI 时代的金融智能上限。</p>
+<h2>为什么考过“金融考试”的模型，依然过不了 MD 终审？</h2>
+<p>大多数金融基准站在“模型擅长什么”的角度设计：一道有标准答案的问题、一张预先洗干净的表格、一个清晰的检索目标。但在真实的金融前中台业务中，核心工作天然横跨<strong>三道硬墙</strong>：</p>
+<ul><li><strong>长周期、多文件强耦合</strong>：资深员工需耗时数小时乃至数天，把一个数据室转化为动态联动的 Excel 模型、投委会备忘录与演示文稿，并常在提交后面对新信息或老板追问进行多轮修订。</li><li><strong>数据室天然是“脏”的</strong>：真实文件夹里同时放着同一文件的 V1、V10 与 V20，第三方数据商导出与法定年报附注打架，不同期间混用 IFRS 16 前后或 LTM 与财年口径，前任模型暗藏坏公式。一位参与访谈的全球头部并购基金资深投资人士直言：<em>“最大的问题不是算术，而是污染。把 V1、V10、V20 放进同一个文件夹，模型不一定会用最新的；把调整前后的研究混在一起，它就开始混着用。”</em></li><li><strong>终审实行“一票否决”</strong>：实务界在合理区间内允许前瞻假设存在分歧，但对致命错误零容忍——三表不平、现金倒挤、硬编码死数、跨文件数字打架、引用截止日后的未来信息或触碰监管红线，错一条即全盘打回。正如美国再保险集团（RGA）首席数据科学家兼精算师 Jing Zhang 所言：<em>“精算师是要在数字上签字负责的，看着合理的答案过不了审计和监管那一关。”</em></li></ul>
+<p>对照这三道硬墙，现有金融基准的三代演进均存在明显的结构性盲区：</p>
+<ul><li><strong>第一代（财报检索问答）</strong>：如 FinanceBench、FinSearchComp，典型题面是 <em>&quot;What is the FY2018 capital expenditure amount (in USD millions) for 3M?&quot;</em>——只测单点查数与对话文本，不产出可交付工作文件。</li><li><strong>第二代（固定假设 / 单表模板建模）</strong>：如 Finance Agent、Excel Modeling Bench、BlueFin，典型题面是给定 <em>&quot;30.0% offer premium &amp; FY2025 basic shares&quot;</em> 或干净模板要求填表——核心假设喂到嘴边，考的是“按手册执行的实习生”。前述并购基金专家一针见血：<em>“结构它已经会搭了——情景管理器、情景开关、敏感性表。它还做不到的是判断：驱动因素怎么拆、基准情形从哪来、怎么用站得住的假设去达到目标回报。”</em></li><li><strong>第三代（早期多文件代理基准）</strong>：如 BankerToolBench、ATLAS-Finance、DAYJOB-Finance，迈出了多文件真实交付的关键一步，但仍多集中于欧美单一投行条线，对买方风控、咨询尽调、保险精算及大中华区制度覆盖不足；评分多依赖线性加权（让排版掩盖致命错）或无差别全过规则，且缺乏区分机械执行与专业判断的归因协议。</li></ul>
+<p>因此，我们没有在旧题型上人为加难，而是回归第一性原理，正向还原一线从业者的核心工作。</p>
+<h2>正向第一性原理：我们如何构建 Finance Last Exam？</h2>
+<p>我们没有从模型弱点倒推题目，而是先把金融业系统拆解为 <strong>13 个领域、42 个子行业与 90 项原子能力</strong>，优先聚焦分析杠杆最高的 <strong>5 大板块</strong>——<strong>PE &amp; 基本面（7 题）</strong>、<strong>战略咨询与商业尽调（6 题）</strong>、<strong>资管和风控（6 题）</strong>、<strong>保险与精算（6 题）</strong>与<strong>投资银行（3 题）</strong>。</p>
+<p>我们与来自黑石、TPG、贝恩资本、华平、高盛、摩根士丹利、摩根大通、花旗、麦肯锡、贝恩、BCG 以及 Equitable、Intact Insurance、RGA 等机构的约 <strong>40 位一线资深专家</strong>（所列机构为专家现任或曾任单位，不代表机构背书）开展“任务—环境—评分（Task–World–Rubric）”结构化访谈，并经由四阶段闭环流水线共建：一线专家定界出题 → 确定性脚本取证式清洗（SHA-256 盘点、剥离隐藏表/批注/作者元数据与越界时间戳，并建立需求至唯一权威信源的映射）→ 多模型离线盲跑与专家多轮签收 → 条目四关（正确性、双轴分类、离线可解性、声明式可判性）× 题组三关（非冗余、无冲突、门禁校准）冻结审查。</p>
+<p>全部 <strong>28 项长周期任务</strong>横跨 <strong>7 大市场</strong>——<strong>18 题（64.3%）立足大中华区</strong>（15 题内地 / A 股［含 1 题陆港跨市场混合基金归因］、3 题香港，深度检验中国会计准则、消费税、科创板问询、香港《收购守则》第 2.10 条与境内公募风控约束），<strong>10 题（35.7%）覆盖全球</strong>（美、英、欧/荷、加、百慕大，涵盖美股私有化、美国大学养老金与寿险 RBC、37.6 万行加拿大车险费率厘定、英国年金长寿研究与 122 家百慕大险企资负合并），交付格式覆盖 <code>.xlsx</code>、<code>.pptx</code>、<code>.docx</code>、<code>.pdf</code>、<code>.sqlite</code>、<code>.csv</code>、<code>.html</code> 及脚本，并包含 2–4 轮时点演进与追问任务。</p>
+<p><img src="https://filecdn.minimax.chat/public/fle-fig1_framework-1-1796623509203.png?x-oss-process=image/format,webp" alt="Finance Last Exam 端到端评估与双轴归因架构及 8 大前沿模型短版门禁悬崖"></p>
+<p>图 1：（a）FLE 端到端评估与双轴归因流水线；（b）全部 28 题短版说明下的门禁悬崖：启用 89 条 MD 硬门禁后，8 个前沿模型骤降 19.8–24.8 分，0/8 达 40 分。</p>
+<h3>设计 1：真实复杂离线数据室与五类内生污染</h3>
+<p>每个任务运行在严格断网、严守信息截止日的 Linux 容器中，数据室从 618 行脱敏发票台账延伸至 <strong>587 个文件</strong>的港股私有化档案，原样保留五类真实污染：版本更迭、数据商导出与法定年报冲突、跨准则/跨期间/跨币种口径断层、前任坏公式旧模型，以及同业干扰文件。例如在 <strong>A 股必选消费龙头三表估值</strong>任务中，213 文件共享盘同时混放 24 份法定定期报告、92 份公告、5 份与年报附注冲突的数据商导出、5 份含坏公式与现金倒挤错误的前任旧模及 61 份同业文件。每处冲突在工作区内均有唯一权威法定信源可供裁决。</p>
+<h3>设计 2：成对双题面（Brief vs. Detailed）× 双轴能力归因</h3>
+<p>同一数据室配对两版说明并按同一机构标准评分：<strong>短版（Brief，主榜）</strong>复刻 MD 真实派活（如上述估值题仅不到 60 字、英文版 54 词的两句话：<em>“下个月投委会要讨论这个持仓——加仓、减仓还是持有。搭个模型，给我一个建议。估值基准日是 2026 年 9 月 30 日季末收盘，之后的信息不要用。”</em>）；<strong>详版（Detailed）</strong>则像入职首周实习生手册（中文原稿超 7,000 字符、英文节选约 1,100 词），显式列出六项内行机制（4–5 年陈化库存供给上限、出厂/批价/零售价差体系、复合消费税驱动、合同负债预收款、剥离集团财务公司利息与受限资金、分红回购注销后的准确股本）。</p>
+<p>全部 <strong>1,346 条原子二元核验项</strong>（通过或不通过，无部分得分；正向计分项按 1/3/5 赋权，纯否决门禁项权重为 0）沿两条正交轴 100% 分类：</p>
+<ul><li><strong>轴一 · 五大机构能力维度</strong>：<strong>量化准确性（32.3%）</strong>与<strong>专业判断（31.7%）</strong>构成 64.0% 主干，其次为<strong>数据锚定（19.5%）</strong>与<strong>可审计性与一致性（10.2%）</strong>；缺乏共识的个人格式偏好在终审阶段全部剔除，<strong>交付与呈现仅占 6.4%</strong>，确保短版派活绝不因排版偏好被误扣分。</li><li><strong>轴二 · 验证模式</strong>：严格区分<strong>机械核验（61.3%）</strong>（客观锚点、确定性规则、公式 AST 与精确复算）与<strong>专业判断（38.7%）</strong>（专家校准合理区间、业务拆解与反先验/反后视偏差的逻辑自洽）。</li></ul>
+<h3>设计 3：89 条 MD “一票否决”硬门禁与动态重算检验</h3>
+<p>28 项任务中有 27 项设置 1–6 条客观红线硬门禁（共 <strong>89 条</strong>，全部内嵌于 1,346 条原子核验项中），涵盖缺失或硬编码交付物、三表不平或 EV 桥断裂、脏数据污染、时点越界、法规错误与品牌盲化红线；表格与数据库任务还在无头 LibreOffice / Python 中对上游驱动因子做黑盒扰动，机械验证下游联动。计分采用<strong>逐评委硬门禁（</strong><code><strong>per_judge</strong></code><strong>）</strong>：每位评委独立算分（S⁻）并核验全部硬门禁，任一红线未过即该评委记 0 分，再对三名评委取均值，彻底杜绝“排版凑分掩盖致命错”。</p>
+<h3>设计 4：只读沙盒 × 三家族盲评团的可靠性验证</h3>
+<p>评审在只读容器内直接解析文件、核查公式 AST 并重算，强制执行五条反自述铁律（对话自述不算证据、活公式与重算值双验、未改模板归零、无法核验即判失败、绝不替模型修补断链）。文件元数据脱敏后，每道题由 <strong>Anthropic（Claude Opus 5.5）+ OpenAI（GPT-6.1 Sol；保险板块由 GPT-6.2 Astra 担任 OpenAI 席位）+ Google（Gemini-4 Carbon）</strong> 三家族独立盲评，<strong>全程零 MiniMax 席位</strong>，彻底排除对内部预览模型的自评偏置。</p>
+<p><img src="https://filecdn.minimax.chat/public/fle-fig7_judge_bias-4-1796623447061.png?x-oss-process=image/format,webp" alt="三家族盲评团同源偏置抵消与逐评委门禁稳健性验证"></p>
+<p>图 2：（a）n = 84 组精算单元的同源偏置残差：各单厂商主评委均存在 +1.00 至 +2.02 pp 自偏好，三家族盲评将其抵消至 ±0.41 pp 内；（b）10 项 PE 与投行单元上逐评委门禁与多数票门禁排名一致性达 ρ = 0.98，且跨运行信噪比更高。</p>
+<p>三项元评估直接证实了评审体系的公信力：（1）在 n = 84 组多评委精算单元上，三位主评委对自家家族均给出 <strong>+1.00 至 +2.02 pp</strong> 偏置加分，三家族盲评将其压缩至 <strong>≤ 0.41 pp</strong>（替换另一款 OpenAI 评委时仍控制在 ±0.49 pp 内）；（2）在 10 项 PE 与投行单元上，逐评委门禁与多数票归零排名几乎一致（Spearman ρ = 0.98），且将跨运行信噪比从 3.17 / 3.35 提升至 <strong>3.51 / 3.89</strong>；（3）3 份咨询与尽调完整专家金标交付包（涵盖 14 条红线硬门禁）盲评得分高达 <strong>100.0、99.7、97.0</strong>，<strong>门禁误杀损失 0.00 分</strong>。</p>
+<h2>核心实证发现：8 大前沿模型在 28 项真实工作上的全景解剖</h2>
+<p>我们在标准化离线容器中评测了 <strong>8 个海内外前沿模型</strong>：5 个海外闭源旗舰（<strong>Claude Opus 5.5</strong>、<strong>GPT-6.2 Astra</strong>、<strong>GPT-6.2 Sol</strong>、<strong>Gemini-4 Neon</strong>、<strong>Gemini-4 Carbon</strong>）与 3 个开源/国产前沿模型（<strong>MiniMax M4 内部预览版</strong>、<strong>Kimi K3.1 Pro</strong>、<strong>DeepSeek-V4.1 Flash</strong>）。所有模型统一最高推理强度、1M 上下文、128k 单轮输出上限与 6–12 小时离线超时，禁用联网、用户澄清与子智能体，每题每版独立运行 3 次（共 1,344 条评测轨迹、~4,000 次沙盒盲评）；GPT-6.2 运行于原生 Codex CLI，其余 6 个模型运行于 Claude Code，上游平台异常与安全策略误拒均按治理规则剔除或重跑，不按能力零分计。</p>
+<table><thead><tr><th>评测模型（v1.0）</th><th>短版门禁 (S)</th><th>详版门禁 (S)</th><th>综合门禁 (SAll)</th><th>简→详 (Δ)</th><th>短版无门禁 (S⁻)</th><th>PE &amp; 基本面 (7)</th><th>咨询尽调 (6)</th><th>资管风控 (6)</th><th>保险精算 (6)</th><th>投行 (3)</th></tr></thead><tbody><tr><td>Claude Opus 5.5</td><td>38.3</td><td>62.1</td><td>50.2</td><td>+23.8</td><td>59.4</td><td>41.9</td><td>59.5</td><td>42.1</td><td>59.3</td><td>48.9</td></tr><tr><td>GPT-6.2 Astra</td><td>36.7</td><td>54.2</td><td>45.5</td><td>+17.5</td><td>57.5</td><td>44.0</td><td>47.4</td><td>43.5</td><td>52.2</td><td>35.5</td></tr><tr><td>Gemini-4 Neon</td><td>34.9</td><td>53.7</td><td>44.3</td><td>+18.8</td><td>55.1</td><td>31.1</td><td>41.5</td><td>38.4</td><td>57.0</td><td>66.9</td></tr><tr><td>GPT-6.2 Sol</td><td>34.3</td><td>56.2</td><td>45.3</td><td>+21.9</td><td>54.1</td><td>50.3</td><td>48.5</td><td>41.7</td><td>48.4</td><td>28.1</td></tr><tr><td>Gemini-4 Carbon</td><td>30.5</td><td>43.4</td><td>37.0</td><td>+12.9</td><td>54.0</td><td>28.5</td><td>30.6</td><td>31.5</td><td>52.8</td><td>48.7</td></tr><tr><td>MiniMax M4预览版</td><td>18.4</td><td>39.3</td><td>28.9</td><td>+20.9</td><td>43.2</td><td>18.4</td><td>35.0</td><td>25.7</td><td>32.7</td><td>39.8</td></tr><tr><td>Kimi K3.1 Pro</td><td>15.8</td><td>31.9</td><td>23.8</td><td>+16.1</td><td>40.4</td><td>19.7</td><td>31.5</td><td>15.8</td><td>24.6</td><td>32.9</td></tr><tr><td>DeepSeek-V4.1 Flash</td><td>12.1</td><td>24.3</td><td>18.2</td><td>+12.2</td><td>35.2</td><td>10.9</td><td>13.7</td><td>17.6</td><td>25.0</td><td>31.8</td></tr><tr><td>8 模型均值</td><td>27.6</td><td>45.7</td><td>36.6</td><td>+18.0</td><td>49.8</td><td>30.6</td><td>38.5</td><td>32.0</td><td>44.0</td><td>41.6</td></tr></tbody></table>
+<p>注：总榜按 28 项计分单元等权平均（<code>S_All = 0.5 × 短版 + 0.5 × 详版</code>，各项均值与差值均在保留一位小数前计算），各板块列报告综合门禁分 <code>S_All</code>。<strong>加粗</strong>为全场最高，下划线为开源/国产阵营最高。全部 1,344 条规划轨迹中，因上游平台瞬态异常或供应商安全分类器误拒受影响的少量运行（整体 &lt;5%，所有模型—任务—题面单元格均具完备有效评测）按治理规则剔除或重跑，不计入能力零分。MiniMax M4 为内部预览版 checkpoint。</p>
+<p><img src="https://filecdn.minimax.chat/public/fle-fig2_main_results-2-1796623447061.png?x-oss-process=image/format,webp" alt="全部 28 项任务逐题门禁得分热力图与简版到详版跃升曲线"></p>
+<p>图 3：（a）8 个模型在全部 28 项计分单元上的综合门禁得分热力图（S_All），凸显跨板块能力专长与排名反转；（b）短版到详版的全员门禁跃升趋势。</p>
+<h3>发现一：硬门禁下的“可用性悬崖”——表面接近及格，实则 0/8 达 40 分</h3>
+<p>仅看短版无门禁得分（<code>S⁻</code>），闭源旗舰即可拿到 54.0–59.4 分（8 模型均值 <strong>49.8</strong>），看似已接近交付门槛。但开启 89 条红线硬门禁后，<strong>每个模型的短版得分均骤降 19.8 至 24.8 分</strong>，8 模型均值腰斩至 <strong>27.6 分</strong>，<strong>0/8 达到 40 分</strong>（Opus 5.5 最高仅 38.3）。在高风险实盘场景下这一悬崖更为剧烈：PE 与投行短版运行中有 <strong>47.9%</strong> 的评审实例触发红线归零；公募基金单日 1 亿元赎回危机执行中，<strong>8/8 模型短版全员 0 分</strong>；存储芯片周期见顶敞口决策中，<strong>5 大闭源旗舰全员 0 分</strong>（8 模型均值仅 2.2）。</p>
+<p>开源与国产阵营中，<strong>MiniMax M4（内部预览版）</strong> 在短版（18.4）、详版（39.3）与综合（28.9）三项 28 题门禁总分及四个板块均居开源第一，将对 Kimi K3.1 Pro 在无门禁下的微弱领先（50.8 vs. 50.2）转化为门禁下具有统计显著性的 <strong>+5.0 分优势</strong>（95% CI [+0.5, +10.2]），领先 DeepSeek-V4.1（18.2）+10.7 分；并在咨询与尽调板块（35.0）超过 Gemini-4 Carbon（30.6），在国内投行板块（39.8）凭借更少的制度红线触发反超两款 GPT-6.2（28.1–35.5）。</p>
+<h3>发现二：不是“不会算”，而是缺“金融判断力”——+18.0 分跃升与 +10.5 pp 剪刀差</h3>
+<p>提供详版手册后，全部 8 个模型的门禁分普遍跃升 <strong>+12.2 至 +23.8 分</strong>（均值 27.6 → <strong>45.7</strong>，<strong>+18.0 分</strong>）。覆盖五大板块的<strong>平台级轨迹遥测</strong>排除了“短版偷懒或早停”的解释：短版消耗的轮次与容器时长高达详版的 <strong>87%–96%</strong>（平均 108.8 轮 / 51.3 分钟 vs. 详版 115.9 轮 / 54.1 分钟），投入了几乎相同的算力，却低了 18.0 分。</p>
+<p><img src="https://filecdn.minimax.chat/public/fle-fig3_capability_attribution-3-1796392203358.png?x-oss-process=image/format,webp" alt="五大机构能力维度通过率与机械核验 vs. 专业判断剪刀差"></p>
+<p>图 4：全部 28 题多评委逐项裁决的双轴归因：（a）五大能力短版基础通过率与详版恢复幅度；（b）全员一致存在的机械核验 vs. 专业判断剪刀差（短版均值 +10.5 pp）。</p>
+<p>对<strong>全部 28 题多评委逐项裁决</strong>的双轴归因清晰定位了瓶颈所在：</p>
+<ul><li><strong>能力阶梯直指专业判断</strong>：8 模型短版通过率按 <strong>交付与呈现（70.8%）→ 数据锚定（60.6%）→ 可审计一致性（60.5%）→ 量化准确性（52.8%）→ 专业判断（48.4%）</strong> 逐级走低。详版主要拉动了量化准确性（+16.4 pp）、数据锚定（+13.4 pp）与专业判断（+12.4 pp），而可审计一致性仅微升 +5.8 pp（60.5% → 66.3%）——活公式工程属于顽固的执行绑定瓶颈。</li><li><strong>+10.5 pp 机械 vs. 判断剪刀差</strong>：所有 8 个模型在短版下均呈现 <strong>机械核验（59.3%）高于专业判断（48.8%）</strong> 的剪刀差（GPT-6.2 Sol 达 +15.5 pp、Kimi +14.8 pp、Astra +14.2 pp）；即便给足详版手册，仍残留 <strong>+9.5 pp</strong> 的结构性鸿沟（72.5% vs. 63.0%）。</li><li><strong>详版的“范围暴露效应”</strong>：详版能大幅消除漏项与脏源门禁（如科创板 IPO 财报核对失败率由 75.0% 降至 0%，均分从 13.6 升至 83.0；保险门禁通过率由 61.3% 升至 82.3%），但对 5 条深水区结构性门禁（如港股 LBO 三表配平、港股 2.10 一致行动人剔除），详版反而因为强制模型展开复杂附表而暴露出更低通过率。</li></ul>
+<h3>发现三：无单一“通吃冠军”、大中华区制度鸿沟与 10 倍算力分化</h3>
+<p>任务聚类 95% 置信区间显示，前四大海外旗舰（44.3–50.2）统计区间重叠，且呈现剧烈的跨板块专长分化——<strong>四个模型分治五大板块</strong>：<strong>Claude Opus 5.5</strong> 凭借最强的专业判断力（短版 59.1% / 详版 68.4%）领跑咨询与尽调（59.5）及保险（59.3）；<strong>GPT-6.2 Sol</strong> 与 <strong>Astra</strong> 凭借在可审计一致性上约 20 pp 的工程优势（详版 85.1% / 84.9%）分别领跑 PE &amp; 基本面（50.3）与资管风控（43.5），却在港股消费 LBO 上因三表不平跌至 0.0–6.4 分；<strong>Gemini-4 Neon</strong> 剪刀差最窄（+5.8 pp），以 <strong>66.9 分</strong>大幅领跑投行并在港股 2.10 详版中独步全场（72.4，其余四款闭源旗舰均归零）。</p>
+<p>跨市场与算力遥测同样给出了关键洞察：</p>
+<ul><li><strong>大中华区制度壁垒</strong>：美系 5 大闭源旗舰在 18 道大中华区任务上平均回落 <strong>−10.1 分</strong>（40.8 vs. 全球 51.0；Astra −16.8、Opus −15.3），而开源/国产模型基本持平（23.0 vs. 24.8，−1.8），将阵营差距从全球的 <strong>26.2 分</strong>压缩至大中华区的 <strong>17.8 分</strong>——中国会计准则、科创板口径、港股收购守则与境内基金风控条款构成了真实的制度门槛。</li><li><strong>10× 算力分化与“过度迭代陷阱”</strong>：覆盖五大板块的轨迹遥测（中位耗时 41–42 分钟）揭示出陡峭的帕累托前沿（图 5）。<strong>GPT-6.2 Astra</strong>（48.5 轮、67.4k 输出、20.6 分钟）以 <strong>67.5 门禁分 / 100k 输出</strong>占据效率拐点；<strong>Opus 5.5</strong> 为换取 +4.7 分优势消耗了 <strong>5.8× 输出 token（389.5k）</strong>、约 <strong>10× 总 token（50.75M）</strong> 与 <strong>4.6× 耗时（94.1 分钟）</strong>；而高轮次模型（DeepSeek-V4.1 212.1 轮 / 63.20M、MiniMax M4 190.4 轮 / 58.22M，缓存命中均超 99.4%）陷入反复调试却低产出的“过度迭代陷阱”，证明单靠拉长工具循环无法替代缺失的金融判断与活公式能力。</li></ul>
+<p><img src="https://filecdn.minimax.chat/public/fle-fig6_cost_efficiency-3-1796623447061.png?x-oss-process=image/format,webp" alt="跨五大板块评测轨迹的算力-得分帕累托前沿与容器耗时轮次分布"></p>
+<p>图 5：跨五大板块评测轨迹的计算效率前沿：（a）对数输出 token 与 28 题门禁得分的帕累托前沿及“过度迭代区”；（b）各模型容器耗时与平均交互轮次。</p>
+<h2>失败解剖（F1–F5）、工程暗礁与双轨后训练处方</h2>
+<p>逐条审计全部 89 条红线门禁与沙盒运行日志，前沿模型的致命失误集中在五类可归因机制（<strong>F1–F5</strong>）：</p>
+<p><img src="https://filecdn.minimax.chat/public/fle-fig4_staircase_cliffs-4-1796392203358.png?x-oss-process=image/format,webp" alt="五大板块详版跃升与多轮/两阶段误差传播悬崖"></p>
+<p>图 6：（a）五大板块详版跃升幅度（PE 因多表工程瓶颈恢复最窄）；（b）两项多步任务面对新增冲击或追问时的断崖掉分（F5）。</p>
+<ul><li><strong>F1 电子表格工程脆弱（闭源门禁失败率 32.6% vs. 开源 74.2%）</strong>：以静态死数冒充活公式。港股品牌概览中短版 <strong>73.6%</strong> / 详版 <strong>68.1%</strong> 评审实例在 Excel 底稿贴死数；美股科技财报前模型仅 <strong>41.4%</strong> 通过活公式联动（开源 0%–27.8%）。可审计一致性也是闭源（75.0%）与开源（51.8%）间最宽的工程鸿沟（+23.2 pp）。</li><li><strong>F2 会计恒等式与估值桥崩塌（39.3% vs. 64.2%）</strong>：即便给出详版手册，港股 LBO 仍有 <strong>63.9%</strong> 预测期资产负债表不平，美股云存储私有化 <strong>54.2%</strong> 写断退出 EV 至股权价值桥。</li><li><strong>F3 法规、时点与盲化红线踩雷（44.3% vs. 55.2%）</strong>：美国寿险 RBC 12 个月滚动分红回溯仅 <strong>55.1%</strong> 通过，港股 2.10 条配偶一致行动人剔除 <strong>54.2%</strong> 算错，消费者调研任务多次向受访者泄露客户品牌。</li><li><strong>F4 多源数据权威反转（14.4% vs. 31.5%）</strong>：美国养老金估值 <strong>14.9%</strong> 未清除 247 条重复记录、<strong>33.8%</strong> 未核销 18 名已故参保人；英国长寿研究 <strong>14.6%</strong> 混入过期 Q3 或零售表；面对冲突源时盲信数据商摘要或前任坏模。</li><li><strong>F5 多轮与两阶段误差传播悬崖（42.7% vs. 56.7%）</strong>：A 股必选消费 DCF 第二轮收到 MD 深夜三项新假设邮件后，短版均分从 <strong>34.0 暴跌至 6.8</strong>（65/72 失败）；公募基金赎回在单日 1 亿元冲击与反后视偏差质问下，短版从 <strong>37.9 直接归零至 0.0</strong>（8/8 全军覆没，图 6b）。</li></ul>
+<p><img src="https://filecdn.minimax.chat/public/fle-fig5_failure_taxonomy-5-1796392203358.png?x-oss-process=image/format,webp" alt="F1–F5 五类红线门禁失败率分布与双轨后训练技术栈处方"></p>
+<p>图 7：（a）闭源与开源阵营在 F1–F5 五类机制上的平均门禁失败率；（b）对应的双轨后训练架构处方。</p>
+<p>长程实测还暴露出三类<strong>生产级工程暗礁</strong>：Opus 5.5 编写的 Excel 双变量 <code>TABLE()</code> 数组在无头 LibreOffice 重算时坍缩为静态标量；单次序列化 76 项双语调研工作簿触发 &gt;128k 输出截断；常规人员与管理费用尽调任务多次触发上游安全分类器误拒。</p>
+<p>上述解剖清晰指向通往下一代金融智能体的<strong>双轨后训练处方</strong>（图 7b）：</p>
+<ul><li><strong>轨道 A · 可验证多文件沙盒强化学习（直击 F1、F2、F5）</strong>：针对详版手册下依然顽固的执行绑定瓶颈，引入四类确定性程序化奖励——公式 AST 活公式校验、无头 LibreOffice 驱动扰动验证、内生三表配平与 EV 桥恒等式检验，以及 <code>.xlsx ↔ .pptx / .docx</code> 跨文件一致性自动核对。</li><li><strong>轨道 B · 垂直领域中训练与专家轨迹 SFT（直击 F3、F4）</strong>：针对线索依赖的领域先验缺口，借力一线专家规划轨迹内化 CAS/IFRS、港股 2.10、NAIC RBC 等制度规则，并系统建立“法定审计披露 &gt; 签署合同 &gt; 第三方数据商导出”的信源裁决纪律。</li></ul>
+<h2>局限性与当前能力边界</h2>
+<p>我们需要客观、审慎地看待 v1.0 阶段的评测结果，明确当前基准的范围边界：</p>
+<ul><li><strong>迭代校准与跨代际外推验证</strong>：尽管被剔除的试跑条目均经过反过滤偏置审查且每套细则均须出题专家独立签收，v1.0 的细则消歧参考了参评模型家族的匿名诊断运行；其对全新模型代际的泛化区分度将在后续纵向评测中持续验证。</li><li><strong>静态文件沙盒尚未覆盖实时办公协作</strong>：v1.0 将沟通建模为 <code>.eml</code> 往来邮件与多轮结构化追问，尚未模拟实时即时通讯或会议中的动态口头澄清。</li><li><strong>精选深度与长尾细分领域权衡</strong>：v1.0 聚焦 28 项数小时至数天深度的核心工作流；困境债重组、衍生品波动率曲面校准、跨境转让定价等专业长尾方向留待 <strong>v2.0</strong> 持续扩充。</li><li><strong>离线确定性与实时联网分轨</strong>：为保证跨代际容器级可复现，v1.0 主榜严格断网；依赖实时监管网站采集的任务将在后续版本中分轨评测。</li></ul>
+<h2>负责任的评测治理、防污染机制与行业共建</h2>
+<p>基准的长期价值，既取决于它是否忠实于真实业务，也取决于它能否在漫长的模型迭代中抵御数据污染与刷榜异化。在此，我们就 FLE 的发布原则与治理机制郑重说明：</p>
+<h3>1. 方法论全面公开，可执行题包受控托管以守护长期效力</h3>
+<p>我们在技术报告与项目主页中<strong>全面公开 FLE 的完整方法论与设计蓝图</strong>——涵盖行业分类图谱、Task–World–Rubric 共建与质控流水线、双题面与双轴归因协议、F1–F5 失败分类学、28 项脱敏任务档案以及 v1.0 完整榜单。与此同时，为防范网络预训练污染与针对性刷题过拟合，并尊重金融业务材料的合规边界，<strong>完整可执行任务包（原题指令、原始数据室与全量评分细则）作为受控私有评测集（Controlled Private Evaluation Suite）持续维护</strong>，并配合定期闭卷前瞻记忆探针（LAP）与私有题库轮换监测时点记忆风险。</p>
+<h3>2. 外部独立盲评、评测包冻结与训练语料审计治理</h3>
+<p>为防范基准维护与内部模型研发之间的利益冲突，全部交付物评审均由平衡的三家族外部盲评团（Anthropic、OpenAI 与 Google）独立完成，<strong>全程不设任何 MiniMax 模型评委席位</strong>，从机制上消除厂商自评偏置。FLE 终版任务评分细则、红线门禁定义、判分脚本与评测轨迹在榜单计分前完成版本冻结（在取证入库与发布打包阶段执行 SHA-256 完整性盘点），并严格排除在内部强化学习与后训练数据集之外。我们的内部成对强化学习任务池基于独立的公开与合成环境构建，不共享任何 FLE 任务或数据室（公开市场广泛覆盖的大型上市公司仍可能独立出现在一般性金融研究问题中）。鉴于大规模内部金融中训练语料独立采集自广泛的商业尽调与研究档案，我们对照 FLE 对内部中训练源开展专项审计，在后续训练版本发布前识别并隔离任何重叠的上游尽调目录或实体衍生材料，并在后续模型版本纵向评测前执行系统的文件哈希与实体级去污染核查。</p>
+<h3>3. 携手一线金融从业者与行业伙伴，共建 AI 时代的金融智能标尺</h3>
+<p>真正推动金融 AI 跨越从“考场高分”到“真实上岗”最后一道鸿沟的，从来不是更刁钻的偏题怪题，而是<strong>让真正在数字上签字负责的一线专家，来定义真实工作与严苛标尺</strong>。</p>
+<p>我们正持续推进 <strong>v2.0</strong> 的演进，覆盖更全的金融业务板块，并在每个板块内向更复杂、更细分的高价值工作流持续深化。欢迎访问 <a href="https://financelastexam.ai/">Finance Last Exam 项目主页</a> 查看完整榜单与 28 项脱敏任务档案；我们也诚挚邀请全球模型团队提交评测，更欢迎一线金融从业者加入专家共建与 <strong>MiniMax 10X</strong> 计划，共同标定金融智能的下一个上限。</p>
+<p>学术与评测合作：model@minimax.io</p>
+<p>MiniMax 10X 专家共创：10x@minimax.io</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Forge V2.0：支撑 MiniMax M4 的万卡 Agent RL 系统与算法</title>
+      <link>https://www.minimax.cn/blog/forge-v2</link>
+      <guid isPermaLink="true">https://www.minimax.cn/blog/forge-v2</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Forge V2.0：支撑MiniMax M4的万卡Agent RL系统与算法</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/370e3da99293&amp;lang=zh">中文</a></p>
+<p>近日，MiniMax 正式发布了新一代开源基座模型 MiniMax M4。M4 在代码、长程 Agent 与多模态等核心能力上达到了开源模型的 SOTA 水平，而超大规模强化学习（RL）是将训练算力持续转化为前沿智能水平的关键引擎。</p>
+<p>在 MiniMax M2.5 发布时，我们曾通过<a href="https://www.minimax.cn/blog/forge-scalable-agent-rl">技术博客</a>介绍第一代原生 Agent RL 框架 Forge。在 Forge V1.0 中，<strong>我们首先跑通了任意黑盒与白盒 Agent 的端到端强化学习，解决了“能不能训”的问题，并完成了初步的系统性能优化</strong>；而在支撑 M4 研发的 Forge V2.0 中，我们进一步攻克了 <strong>3T 参数、1M 上下文、万卡集群规模下的 RL Scaling 难题，将超大规模 Agent RL 的稳定性、吞吐效率与架构灵活性推向了新的边界。本文将系统介绍我们在 RL Infra、训推协同 Infra 以及 RL 算法 Recipe 上的全栈工程与算法实践。</strong></p>
+<h2>概述</h2>
+<h3>我们要解决的问题是什么</h3>
+<p>M4 的 RL 每天在万卡集群上常态化的并行跑着几十组 Domain-Expert RL 与 MOPD 实验，因此面临着三个核心问题:</p>
+<ul><li>训练的稳定性</li><li>RL 的正确性，包括训练 recipe 和 Infra</li><li>集群的性能，即我们 per-rank 的 Rollout/训练的吞吐有多高</li></ul>
+<p>这三者共同决定了我们最终能够完成多少组 RL 实验，过多少数据，这些实验/数据里有多少结论是置信的，验证了多少 idea，最后反馈到模型能力提升上的收益有多少。因此，围绕这三个问题为核心，Forge 为 M4 的 RL 构建了一套完整的生态系统。</p>
+<h3>总体架构</h3>
+<p>Forge V2.0 整体架构如图 1 所示，总体上，我们依然采用训推共卡+Partial Rollout 的 RL 范式，Rollout 以 Predictive Scheduler 为核心，Rollout 采用 EPD 分离，支持角色间的前瞻式热切换，并且实时预测长尾轨迹，调度到超低延迟的 Fast MegaEngine，以加速长尾请求的处理。同时，Vision Encoder 独立出来供推理和训练共用。此外，相比于 Forge V1.0 仅在代码层面隔离 Agent 逻辑，我们将 Agent Harness 与 RL 的接入、通信协议及上层任务执行拆成了独立的 AFlow 框架，通过网关和标准协议无侵入地接入各类 Agent 与 Sandbox，提升 Agent RL 的灵活性。为了解决训练稳定性、容错、高性能存储的问题，我们还进一步引入了Checkpoint Service 和全局备机池。</p>
+<p>在 MOPD 场景下，为了最小化数十个 teacher expert 同时共存的资源占用，最大化算力利用率，我们额外引入了专家热切换机制。在算法上，我们将稳定性和正确性作为第一性原理，进行 Expert RL 和 MOPD 的算法设计，包括总体训练方法、低精度训练 Recipe、优化方法等。</p>
+<p><img src="https://filecdn.minimax.chat/public/fig-6-1-forge-architecture-1-1796377733189.png" alt="图 1 Forge V2.0 整体架构"></p>
+<p>图 1 Forge V2.0 整体架构</p>
+<h2>以预测为中心的推理调度</h2>
+<h3>Predictive Rollout Scheduling</h3>
+<p>在 Agent RL 的一个/多个 iteration 之间，推理负载的波动是很剧烈的。在每个 iteration 开始时，由于旧权重的 kv cache 被清空，所有轨迹都需要进行一轮 reprefill，而中途的最优 P/D 配比则会波动。每个 iteration 的末尾，尽管有 windowed-fifo 的调度控制，最后都会有一定的长尾性质，使推理负载较空。</p>
+<p>但是如果我们只做基于当前流量负载的被动响应，例如被动的 P/D 切换，其实只是线上服务的思维，因为外部请求的到达顺序、量级、间隔不可控；但 <strong>RL Rollout 是一个完全封闭、全局受控的系统</strong>。总并发是我们自己设的，每个 session 进入推理系统和结束，每个活跃 session 跑到第几轮、在调什么工具、攒了多长上下文系统全知道，而且工具跑完要么进下一轮推理、要么结束退出，即使是 user 轮，也是瞬发的，不受到不可控的用户行为的影响。也就是说，未来一段时间的推理需求完全可以被提前计算和预测，从而提前对推理服务做出调整，以适应流量变化。</p>
+<p>基于这个判断，我们以<strong>预测式 Rollout 调度</strong>为核心，设计了一整套 RL 调度的机制。我们在 AFlow 中维护一张全局的 Session 表，记录每一个 session 的实时状态，包括它们在 agent harness 和 sandbox 中的状态，<strong>根据实时状态预测工具调用剩余耗时和工具调用结果的长度</strong> (Model-based)，并把预测结果以固定的时间间隔交给 Forge （事实上是每5s）；Forge 的全局 RL Scheduler 建模全局的 cost 模型，根据在 RL 过程中实时捕捉的 prefill profile table、decode profile table，同时考虑 P/D 切换本身的代价，建模最优的 PD 配比，如果该配比在未来一段时间收益大于阈值，就做实际切换。</p>
+<p>这套方案能够拿到全局吞吐收益的假设是，服务调整本身的 overhead 足够小，计算和预测本身的准确性足够高。在这一点上，Forge 在 M4 上实现了 5–10s 的原地 P/D 热切换，除了并行切换导致的权重通信和 reshard 本身的时间以外，基本没有引入任何额外开销，Prefill/Decode 两端所需要的各种运行状态、计算图、元信息都在启动期做提前捕获，并保留其虚拟地址空间，运行期只给当前活跃角色映射物理显存。相比固定配比与滞后式的切换，预测式调度将 Rollout 阶段有效吞吐（Trajectory 完成数）分别提升了51%和13%。</p>
+<p><img src="https://filecdn.minimax.chat/public/fig-6-3-predictive-schedule-2-1796377733189.png" alt="图 2 AFlow 与 Forge RL Scheduler 协同的预测式 Rollout 调度。"></p>
+<p>图 2 AFlow 与 Forge RL Scheduler 协同的预测式 Rollout 调度。</p>
+<h3>Semi-Async + Fast MegaEngine 消除 Rollout 长尾</h3>
+<p>Predictive Rollout Scheduling 解决了常规负载下的 P/D 配比问题，但在长程 Agent RL 中，轨迹的工具调用轮数和生成长度差异很大，少数慢轨迹仍会造成明显的长尾问题：在 on-policy 下会导致每个 iteration 末尾大量 GPU 空闲等待；在 Partial Rollout（Windowed-FIFO）下，最慢的未完成轨迹会卡在窗口头部、阻塞后续已完成轨迹进入训练，且跨多轮迭代的超长轨迹自身也会累积较大的 off-policy 偏差。为此，我们引入 <strong>Semi-Async + Fast MegaEngine</strong>（图 3）加速长尾执行，在 on-policy 下减少末尾 GPU 空转，在 Partial Rollout 下提高相同窗口内的吞吐，或在保持吞吐的同时收紧 FIFO 窗口、降低整体 off-policy 程度。</p>
+<p>传统的训推共卡进入训练后必须暂停所有未完成轨迹，而训推分离的全异步又存在算力比例固定、全局 off-policy 难控的问题。Forge 的 <strong>Semi-Async</strong> 模式让绝大部分节点保持训推共卡切换，仅在训练阶段保留少量算力运行 Fast MegaEngine，使未完成的长尾轨迹继续进行工具调用和推理。如图 3 所示，在 OPD 场景下，Rollout 节点转为 Trainer 后暂停新轨迹生成，Expert Nodes 只需部分算力处理剩余打分，空闲节点可直接热切换为 Fast MegaEngine 续跑长尾；在纯 RL 场景下，则可从共卡池留出少量节点继续运行 Fast MegaEngine，其余节点转为 Trainer，训练结束后统一同步权重。</p>
+<p>调度上，每轮开头的 Prefill/Reprefill 完成后，RL Scheduler 会动态决定哪些活跃轨迹路由到 Fast MegaEngine。路由优先级综合考虑 AFlow 预测的剩余轮数、输出长度和工具耗时，以及轨迹对训练窗口的阻塞程度：比如所在 group 只剩最后一条轨迹未完成，或者卡在 FIFO 窗口头部阻塞了后面多组已完成轨迹时，都会在并发上限内优先调度过去。</p>
+<p>在引擎侧，以往的 Megakernel 大多针对单请求的 benchmark ，难以承接真实场景中动态变化的并发请求。在Fast MegaEngine中，我们针对 M4 实现了支持多 batch 并发、真正投入 RL 生产的低延迟 Megakernel 与静态计算图，融合稀疏注意力、MoE 及 DSpark 投机解码，并去掉小 batch 下的跨进程调度同步开销。在 DSpark 接受长度为 5 时,单请求吞吐超过 <strong>835 tok/s</strong>，32 请求并发下总吞吐达 <strong>4,550 tok/s</strong>。在实际长程 Agent 任务中，这套方案将长尾轨迹的推理耗时缩短了约 60%，Rollout 端到端提速 <strong>1.2×–1.3×</strong>。</p>
+<p><img src="https://filecdn.minimax.chat/public/fig-6-2-rl-timeline-3-1796377733189.png" alt="图 3 单轮 RL 与 OPD 迭代的执行时序"></p>
+<p>图 3 单轮 RL 与 OPD 迭代的执行时序</p>
+<h3>Checkpoint Service 和 MOPD 专家热切换</h3>
+<p>在 RL 过程中，训到推的权重同步、prefill 和 decode 实例进行热切换、MOPD 时专家权重时分复用等场景，需要高效可靠地进行权重转换、传输。一般的存储服务无法使用到文件存储、内存、显存等多级高性能存储，而现有的多级存储管理的服务又无法应对训推等框架间繁琐的权重格式转换、传输等业务需求。为此我们做了 Checkpoint Service，把多级高性能存储和较为通用的权重处理统一到一个服务中，使权重在 RL 的各个组件中高速流动。</p>
+<p>以 MOPD 的多专家打分为例。M4 的一个 MOPD 实验可能同时挂着 40 多个垂直领域的专家模型给 student 产生的轨迹打分。各领域请求量极不均匀，如果每个专家独占一个实例，使得实例的大部分时间处于 idle 状态，浪费算力。只有让多个专家共享同一批实例做时分复用，才能把单实例的算力打满。</p>
+<p><img src="https://filecdn.minimax.chat/public/expert-switch-throughput-4-1796377733189.png" alt="图 4 关闭（a）与开启（b）Expert 热切换时的单实例打分吞吐对比。"></p>
+<p>图 4 关闭（a）与开启（b）Expert 热切换时的单实例打分吞吐对比。</p>
+<p>但这套专家复用实例的前提是切换耗时足够短，如果每次切权重都要去读文件存储，上百秒读取耗时又把省下的算力赔了回去。Checkpoint Service 支持预先把权重从文件存储中读取到分布式存储池中，Expert Scheduler 发送切换专家的指令后，目标实例直接通过 RDMA 从存储池中高速拉取对应权重分片。</p>
+<p>调度上，平时只有候选专家排队数量明显更多时才触发切换（图 5a）；但是，一旦下一个训练 batch 只差某几个未打分样本就能发车，Expert Scheduler 也会发起切换，优先清空卡住窗口队头的专家负载（图 5b）。</p>
+<p>更进一步，我们还做了基于权重差异的专家热切换（<strong>Delta-Based Expert Hot-Switching</strong>），因为不同的专家都是从同源基座微调出来的，它们之间的权重差异较小。我们可以预先把权重差异计算出来，再压缩存入存储池中，切专家时只需经 RDMA 拉取压缩后的权重，用 accelerator 对其进行解压缩。在我们的实验中，不同专家的权重差异压缩后的空间仅占完整权重的 1～10%。保存权重 delta 压缩的方式，使得可以在存储池中放置更多的专家权重以供切换，同时也进一步缩短了权重的读写耗时，最终将 3T 模型的权重切换耗时压到了 10 秒以下。</p>
+<p><img src="https://filecdn.minimax.chat/public/fig-6-4-expert-switch-5-1796377733189.png" alt="图 5 MOPD 专家热切换的常规模式（a）与阻塞抢占模式（b）。"></p>
+<p>图 5 MOPD 专家热切换的常规模式（a）与阻塞抢占模式（b）。</p>
+<h2>训推协同优化</h2>
+<p>RL 和独立训练最大的区别，在于训练消费的就是自己 rollout 出来的轨迹。一方面，训推两侧的数值行为必须高度一致，算法更新才能立得住（规矩定好了，才能不烧心bs）；另一方面，rollout 过程会提供丰富的轨迹信息，比如 token 分布、多轮调用树、MoE 路由，可以利用这些信息加速训练，反过来训练更新的状态也能反哺下一轮 rollout。围绕这两点，我们做了几项训推协同工作。</p>
+<h3>最小化效率损失的训推完全一致</h3>
+<p>在 Forge 中我们想要保证训推前向的完全对齐，之前未能完全对齐的原因是两侧在代码实现上存在差异，融合方式、归约顺序和舍入位置的不同，推理侧还受到 batch、token数、prefill / decode、prefix cache 命中而变。在 V2.0 里，Forge 的目标是让<strong>逐位一致的训推成为常态配置，即训练推理输出分布的bit-wise alignment</strong>。总体上的实现思路为：</p>
+<ul><li><strong>保证批次不变性: </strong>让每一侧在任意 batch、chunk 和并行切分下结果都不变，例如 split-k=1 的 GEMM、TP 归约走固定求和树</li><li><strong>做逐模块对齐： </strong>让两侧用同样的 quantizer/量化字节、同样或逻辑上等价的的 kernel，例如对齐 router 和 indexer 的 score/top-k 选块逻辑</li></ul>
+<p>naive的训推一致实现，由于性能较未对齐时下降过多，而不能成为线上训练的实际配置，这也是实现训推完全一致中的一个关键 concern。我们希望在实现训推完全一致的同时尽量保证 RL 端到端效率。这里的原则是<strong>优先优化 RL 中耗时占比较大的推理部分，其余以性能约束更紧的模块为准</strong>：对于 rollout 中的关键性能模块，保留 rollout 的原有实现，比如 MoE 部分让训练侧调用推理侧 MegaMoE 来替换原生 MoE 实现；在推理里占比很小的模块（RMSNorm等），则反过来让推理复刻训练的实现，并且通过手写的融合算子来提高 layout 转换等离散操作的效率。值得注意的是，<strong>即使在MegaEngine、Tree-MSA等各种复杂优化下，我们依然保持了训推一致</strong>。最终训练、推理和整体的效率代价如下表所示（该效率还没有到达极限）。</p>
+<table><thead><tr><th>环节</th><th>效率比（对齐后 / 对齐前）</th></tr></thead><tbody><tr><td>训练</td><td>87.50%</td></tr><tr><td>推理</td><td>97.25%</td></tr><tr><td>端到端</td><td>95.64%</td></tr></tbody></table>
+<h3>Tree-MSA</h3>
+<p>在 <a href="https://www.minimax.cn/blog/forge-scalable-agent-rl">Forge V1.0 博客</a> 中，我们介绍过通过前缀树合并来消除长程 Agent 多轮交互中的前缀冗余，避免重分词或 harness 上下文改写等行为带来的重复计算。随着模型架构切换，我们在此基础上进一步构建了 <strong>Tree-MSA</strong> 训练方案。</p>
+<p>我们将同一轨迹的多个分支合并成单棵前缀树，再按重链优先（优先沿最大子树遍历）的顺序将其展平为一维序列。这一顺序能让各分支的可见前缀聚合成少量连续区间，避免树形掩码过度碎片化；同时，当整棵树超出打包容量需要拆分时，也能优先将长主干留在同一序列内，大幅减少公共前缀的重复拷贝。在此基础上，我们对底层的上下文并行与稀疏注意力算子做了针对性适配：上下文并行按真实的可见面积重新均衡各卡负载，并通过合并传输与通信重叠等方式基本掩盖通信开销；稀疏注意力算子则提前将树形掩码预编译为跨层复用的执行计划，做到与常规因果序列相当的计算效率。</p>
+<p>图 6 对比了多轮工具交互任务 AutomationBench 上的训练效果（baseline 已开启前缀合并），该场景的分叉全部来源于重分词。开启 Tree-MSA 后，Reward 曲线与 baseline 全程重合（图 6 左）；随着训练推进，模型回复变长、交互轮数增多，轨迹分叉会更加密集，训练后段单步加速比达到了 <strong>1.77×</strong>（图 6 右）。在任务更复杂、回复更长，或叠加了上下文改写的长程任务中，整体的效率提升还会更为显著。</p>
+<p><img src="https://filecdn.minimax.chat/public/tree-msa-e2e-6-1796377733189.png" alt="图 6 开启与关闭 Tree-MSA 的端到端训练对比：左为 Reward 曲线，右为每步训练耗时。"></p>
+<p>图 6 开启与关闭 Tree-MSA 的端到端训练对比：左为 Reward 曲线，右为每步训练耗时。</p>
+<h3>Rollout-Driven EPLB</h3>
+<p>3T 的 MoE 模型，专家的负载均匀程度会严重影响训推效率。预训练想做 EPLB 时，经典的解决方案是用历史 step 的 MoE 负载来预测下一个 step 的 MoE。但 RL 存在一个 rollout -&gt; train 的过程，rollout 跑出来的逐 token 路由记录天然就是当前训练步最准的负载分布，也能预示下一轮 rollout 的热点趋势。于是我们直接让推理引擎带回逐 token 专家分配，做了训推联动的 <strong>Rollout-Driven EPLB（图 7）</strong>：</p>
+<ul><li><strong>训练侧</strong>：受限于显存和机间通信的带宽，训练无法全局动态进行大批量的专家复制。在每个训练 step 开始前，我们先按照整个 mini batch 在 rollout 阶段统计的路由状态，做一次跨节点的 <strong>Expert Shuffle</strong>；到了 step 内每层计算遇到局部热点时，再动态进行节点内的 <strong>Expert Replication</strong>，每次复制只需要将热点专家流式拷进其他卡的临时缓冲区，用完立刻给下一层复用，不对每个专家副本增加常驻显存。</li><li><strong>推理侧</strong>：每步同步新权重时顺手按上一轮路由统计重排跨机专家映射与冗余副本槽位</li></ul>
+<p>整套联动下来，相比于无 EPLB 的 Baseline，训练效率提升 ~15%，推理 Decode 吞吐提升 18%，在推理 Prefill 的小 EP 场景也取得了 6% 的吞吐收益。</p>
+<p><img src="https://filecdn.minimax.chat/public/rollout-guided-eplb-7-1796377733189.png" alt="图 7 Rollout 驱动的训推联合专家负载均衡（Rollout-Driven EPLB）。"></p>
+<p>图 7 Rollout 驱动的训推联合专家负载均衡（Rollout-Driven EPLB）。</p>
+<h3>DSpark 联合训练与 Rollout Anchor Replay</h3>
+<p>M4 推理靠轻量 draft 模型 DSpark 做投机解码提速。但 RL 过程中，随着主模型策略漂移，冻结的 DSpark 接受长度（EAL）会逐渐降低（图 8 灰线）。我们先尝试了直接联合训练 DSpark：训练每一步计算 DSpark Loss，更新 draft 权重，将 draft 随主模型一起同步给推理侧。实验效果不尽人意，联合训练后的 EAL 曲线跟完全冻结几乎重合（图 8 紫线），压不住策略漂移。</p>
+<p>分析后我们发现了一个分布上的差异：rollout 在主模型的<strong>高熵位置容易发生拒绝</strong>，这些被拒绝的位置同时会成为下一轮 draft 的起点（anchor），这导致实际的 draft anchor 在序列上不是均匀分布的。默认的全序列均匀采样会采到大量原本接受率已经很高的低熵 anchor，导致训练效果不佳。据此，我们实现了 <strong>Rollout Anchor Replay（RAR）</strong>：rollout 时顺手记下 anchor 位置，训练时只在这些真实发生投机的位置采样训练 anchor。在 Coding RL 上，冻结 draft 的 EAL 从前 10 步均值 4.42 掉到了最后 10 步的 4.23，加上 RAR 后全程稳在 <strong>4.4–4.6</strong>（图 8）。</p>
+<p><img src="https://filecdn.minimax.chat/public/dspark-joint-eal-8-1796377733189.png" alt="图 8 Coding RL 任务上冻结 draft、无 RAR 联合训练与 RAR 联合训练的 EAL 对比。"></p>
+<p>图 8 Coding RL 任务上冻结 draft、无 RAR 联合训练与 RAR 联合训练的 EAL 对比。</p>
+<h3>Shared Vision Encoder</h3>
+<p>在 naive 的多模态 RL 实现中，对同一张图片，训练和推理需要重复预处理 + ViT 计算两遍，但对于 Freeze ViT 的RL训练，只要训推预处理和 ViT 逐位对齐，训练完全可以复用推理过程中已经计算过的 ViT Embedding。即在推理 EPD 分离的情况下，我们完全可以把 Vision Encoder 变成训推共用的节点：Rollout 算完的 ViT embedding 直接写进全局存储池，同时被多轮请求的 Prefill 和 Trainer 共用，这样训练既省掉了全部视觉重算，又把原始图像和 ViT 激活彻底清出了训练显存，同时避免 ViT 计算对 PP 流水线的干扰。通过这种训推共享 Vision Encoder 的方式，多模态 RL 场景下的端到端吞吐提升了 5% - 10% (取决于任务的视觉负载）。</p>
+<h2>容错与稳定性</h2>
+<p>在我们的万卡集群上，每天都有几十组实验同时运行，因此如何优雅地处理各种软硬件故障，是我们需要重点考虑的问题。RL 的容错比预训练更复杂：一方面，Trainer 和 Rollout 引擎对故障的容忍程度不同，不能采用相同的处理方式；另一方面，长程 Agent 轨迹往往已经在沙箱中运行了很久，整个 Rollout 任务重新提交的代价较大。</p>
+<p>针对这些特点，我们的容错设计遵循一条主线：先让故障后的状态损失尽可能小，再让恢复动作的代价尽可能低，最后让恢复所需的资源不空转。具体落到四项工作上：</p>
+<p><img src="https://filecdn.minimax.chat/public/clipboard-screenshot-1796267065-9-1796377733189.png" alt="图 9 Forge 的容错架构"></p>
+<p>图 9 Forge 的容错架构</p>
+<p>具体包括以下四项工作：</p>
+<ul><li><strong>每个 iter 异步快照：回退不超过一个 iter</strong>。 每个 iter 结束后，Trainer 会把模型与优化器状态异步持久化成快照。写盘与权重同步、rollout 并行进行，不占训练的关键路径。这样无论是 Trainer 进程崩溃还是整机故障，训练进度最多回退一个 iter。快照还带来一个额外收益：模型和优化器状态落盘后，内存里的副本就可以立即释放。我们在确认持久化完成后，<strong>通过动态挂载把这部分内存交给 rollout 用作 L3 KV Cache 池</strong>，训推交接期间的主机内存也不会闲置，榨干硬件利用率。</li><li><strong>HBM 常驻权重：推理实例约 7 秒原地恢复</strong>。 推理实例崩溃后，从磁盘只能读到旧权重。如果干等下一次权重同步，这组卡在本轮剩下的时间就全浪费了。为此，每次同步完权重，推理引擎都会把权重所在显存的物理句柄交给本机一个常驻的轻量 holder 进程。holder 只持有引用、不拷贝数据，所以即使引擎进程崩溃，当前步的权重仍然留在显存里。新实例原地拉起后，从 holder 取回句柄即可恢复服务，全程约 7 秒；需要跨机重建时，则从 Checkpoint Service 内存平面拉取权重。把识别推理实例崩溃的时间计算在内，全流程最大不会超过一分钟。恢复期间沙箱连接不断，在途请求带着已生成的前缀自动迁移到健康实例上续写，跑了很久的长程轨迹不会丢失。</li><li><strong>按故障类型分级处置</strong>。 中断发生后，我们先根据内部硬件健康系统“雷锋”上报的底层指标，判断这是偶发故障还是机器级硬件故障。偶发故障（如进程崩溃）只需原地重启对应的 Rollout 或 Trainer worker，借助前两项机制快速恢复。ECC 错误、网卡故障这类硬件故障，则从备机池动态调入新节点替换故障机，任务无需整体重启就能继续训练。</li><li><strong>可抢占备机池：备机不再空转</strong>。 预留备机最大的问题是平时空转浪费。我们的备机池平时全部作为低优先级 Rollout 节点参与轨迹生成，同时贡献 DRAM 和 SSD 来扩充全局存储池。备机既可以随时被集群里的高优任务（如高优训练）抢占，也可以随时顶替任意 RL 任务的故障节点。被抢占时，原 RL 任务会立即感知，把在途请求路由到其他实例，并保存已生成的轨迹；顶替故障机时，备机退出低优先级角色，从 Checkpoint Service 拉取最新的权重与训练状态后加入任务，秒级完成换机。这样既用满了集群算力，又保证了在线容错。</li></ul>
+<h2>AFlow</h2>
+<p>Forge V1.0 阶段，我们在代码层面尽量隔离了 Agent 逻辑，并支持了部分 Harness。随着接入的 Harness 越来越多、迭代越来越频繁，训练还需要支持更多样的数据格式及更实验性的功能，这部分原本相对独立的代码逐渐和 Forge 产生了耦合。尤其到 M4 阶段，我们要同时训 Claude Code、Codex、OpenCode、MiniMax Code 等黑盒/白盒 Harness，还要跑跨软件桌面操作、3D 建模、网络攻防靶场等环境，因此我们将 Agent 执行与环境管理从 Forge 中拆分出来，做了现在独立的 <strong>AFlow</strong>。</p>
+<h3>推理网关接入</h3>
+<p>AFlow 和 Forge 之间通过一层兼容 OpenAI / Anthropic API 的推理网关连接。外部 Harness 不用改代码，把模型地址指到网关就能直接训，训练和评测跑的也是同一份任务定义。黑盒 Harness 运行起来后，除了主对话，内部往往还会发出上下文压缩（compaction）、旁路总结等请求；网关转发时会注入采样预算和轨迹 ID，自动区分哪些请求要参与策略更新、哪些只做旁路推理，让训出来的模型行为和线上实际运行保持一致。</p>
+<h3>三层架构</h3>
+<p>为了让几十个不同领域的任务能各自独立迭代，AFlow 从上到下分为三层。最上层的任务表示直接用数据配置描述一个任务怎么跑（包括 query、Harness 配置、沙箱镜像、判分逻辑和预算），同时兼容 Harbor、Uni-Agent 和 AFlow 原生格式，已有的评测集和任务库基本不用改就能直接接入。中间的抽象层把执行过程分成 <strong>Agent</strong> 和 <strong>Service</strong> 两部分：Agent 对接黑盒 Harness 或白盒策略；Service 把 CPU/Accelerator 容器沙箱、虚拟桌面、数据库和判分器做成可插拔的服务接口，按需挂载。底层的运行时负责在集群上分布式调度和隔离大规模有状态会话，也支持多个 worker 共享同一套沙箱拓扑（比如双 Agent 协作或攻防场景）。M4 研发期间，AFlow 日常运行着40+的harness*任务组合和数百万沙盒。</p>
+<h2>RL 与 MOPD</h2>
+<p>M4 的后训练采用<strong>“领域专家 RL + 多专家在线蒸馏（MOPD）”</strong>的两阶段路线。各方向从同一 SFT 起点并行训出专精模型（除领域 RL 外，部分垂类也结合 RFT 或 SFT），随后经 MOPD 合入到同一模型中。报告中列出的 28 个专家是最终交付集合，实际研发过程中滚动迭代、替换与合入的专家数量还要更多。先拆专家再合入除了避免不同长度、沙箱和奖励尺度的任务互相干扰，更核心的价值是<strong>把各方向的迭代节奏解耦开来，支持多阶段持续迭代</strong>。已有方向训出更强版本可随时替换旧专家，新跑通的垂类也能直接加入下一轮合入而无需重头再训，合入后的更强模型又可作为后续迭代的新起点。</p>
+<h3>Expert RL</h3>
+<p>单领域 Expert RL 继续使用自研且已在前期充分验证的 <strong>CISPO</strong> 算法，优化目标如下。</p>
+<p>$\mathcal{J}_{\mathrm{CISPO}}(\theta) = \mathbb{E}_{x,\;\{y_i\}_{i=1}^{G}\sim\pi_{\mathrm{roll}}}\left[\frac{1}{\sum_{i=1}^{G}|y_i|}\sum_{i=1}^{G}\sum_{t=1}^{|y_i|}\operatorname{sg}\!\left[\min\big(r_{i,t}(\theta),\,c\big)\right] A_{i,t}\log\pi_\theta(y_{i,t}\mid x,y_{i,&lt;t})\right]$</p>
+<p>其中 $r_{i,t}(\theta)=\pi_\theta/\pi_{\mathrm{roll}}$ 为重要性采样比率。CISPO 按组内总 token 数做归一化，并对单侧截断后的重要性权重停掉梯度（$\operatorname{sg}[\cdot]$）、仅用它重缩放策略梯度，在 M4 的规模和 <strong>Semi-Async</strong> 训练框架下依然能稳定支撑大规模训练。</p>
+<p>在多档位推理开销（Reasoning Effort）控制上，只罚思考长度容易让模型截短单轮思考、靠增加工具调用轮数弥补，导致轨迹碎片化。为此我们在组内低分位数基线上对思考长度与交互轮数做联合惩罚，并将扣分上限限制在正负样本奖励差以内以保持正负样本排序。引入联合惩罚后单轮交互更完整、总轮次显著下降，在 DeepSWE v1.1 上各 effort 档位都以约 80% 的总输出长度取得了更高通过率。</p>
+<h3>MOPD 合入</h3>
+<p>MOPD 合入阶段直接复用同一套 CISPO 目标。由学生模型在环境中 on-policy 采样轨迹，对应领域的冻结专家做一次 batched prefill 算出学生采样 token 的对数概率，把公式里的 $A_{i,t}$ 换成裁剪后的专家与学生对数概率差即可。</p>
+<p>$A_{i,t}^{(d)} = \operatorname{clip}\!\Big(\log\pi_{E_d}(y_{i,t}\mid x,y_{i,&lt;t}) - \log\pi_{\mathrm{roll}}(y_{i,t}\mid x,y_{i,&lt;t}),\;-c_A^-,\,c_A^+\Big)$</p>
+<p>在 3T 规模下计算和传输全词表 logits 代价不小且没有必要，依托大 batch size、稳定的训推框架与鲁棒的基座模型，只在 sampled token 上算信号就足以稳定训到专家水平，引入 top-k、优势归一化等 OPD 改动实测收益有限。同时 MOPD 不对 Rollout 轨迹打分，省去了 Reward 环节，只要在线轨迹未触发 error 即送入训练，97% 以上的生成 token 都能转化为有效梯度。</p>
+<p>针对 192K 甚至 512K 长上下文专家的合入，我们采用<strong>多阶段扩长度训练（Staged Horizon Expansion）</strong>。若从头直接跑全长 MOPD，学生在前期的细微动作偏差会在多轮交互中累积，使后半段偏离专家熟悉的状态分布（Context Drift），分布外尾段的系统性偏差反而会干扰前半段干净信号。由于 OPD 在每个 token 上都有密集监督，模型拟合的是背后的高维条件概率分布，并不需要完整长轨迹才能学到专家能力。实践中我们先在 32K 等短窗口训练前缀（收敛时绝大部分专家甚至部分长程专家已拟合到位），再按需扩至 64K 或 128K 补齐末尾验证与收尾动作，同时省去了大量 rollout 长尾等待。在 DeepSWE v1.1、ProgramBench 和 AutomationBench 上，前缀阶段只用全长 <strong>10%–15%</strong> 卡时就追平了 <strong>80% 以上</strong>差距，扩长后用不到 <strong>40%</strong> 算力即可追平或略超专家，远优于消耗 <strong>2.5 倍以上</strong>算力（偏保守估计）仍未追平的全长起训。</p>
+<h3>FP4 Recipe</h3>
+<p>M4 从 1M 中训起引入 QAT，SFT 与 RL 全程保持跟线上推理一致的低精度配置，MoE 路由专家与 MSA2 索引器 Q/K 用分块缩放 FP4，注意力投影、共享专家与 MSA2 主分支用 FP8，反向传播用反量化操作数跑 BF16 GEMM 保梯度精度。早期切入 FP4 RL 时初期涨分偏慢，逐层检查发现小学习率下 FP32 master weights 的单步更新小于 NVFP4 半格宽度，若从已量化权重冷启动，同步给 rollout 时 384 个路由专家的 4-bit 码字几乎不跳格。为此各赛道按实测启用两项改进，一是加载<strong>高精度 SFT master weights</strong> 起训保留亚格点余量，二是同步 FP4 权重时开启<strong>随机舍入（Stochastic Rounding）</strong>使微小更新在期望上无偏传到推理侧。</p>
+<p>优化器采用 <strong>Muon</strong> 更新二维主干矩阵、<strong>AdamW</strong> 更新 Embedding、Norm 与 LM Head，我们在稳定性上重点做了两项调整。第一，on-policy 策略梯度中每个位置只有采中词带直接信号，其余二十万个未采样词表行均带有极微弱的 softmax 残差，沿用预训练/SFT 极小的 $\varepsilon$（如 $10^{-15}$）会把微弱残差按自身范数放大成满额步长，累积引发词表与 Norm 漂移及重复循环。将 AdamW 的 $\varepsilon$ 调高至残差噪声与有效梯度之间（如 $1\times 10^{-7}$），即可更主动地利用分母滤除背景残差并消除退化。第二，Muon 固定每步正交更新范数，默认动量 $\beta = 0.95$ 在 <strong>Semi-Async</strong> MOPD 动态分布下惯性过大且易放大微弱系统偏差，OPD 一旦因过冲掉进退化分布又缺乏离线恢复梯度。将动量下调至 $\beta = 0.80$（叠加内置的 Nesterov lookahead 后单步梯度已占 74% 方差能量）消除了早期过冲，稳态专家与学生的 logprob gap 从 $-0.060$ 进一步收敛至 $-0.048$。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>MiniMax-M4 的 RL 与 MOPD 背后：3T 规模下大道至简的算法配方</title>
+      <link>https://www.minimax.cn/blog/m4-rl-mopd</link>
+      <guid isPermaLink="true">https://www.minimax.cn/blog/m4-rl-mopd</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/0ea8e0938ea0&amp;lang=zh">中文</a></p>
+<p>在<a href="https://www.minimax.cn/blog/forge-v2">上一篇偏重系统的文章</a>里，我们介绍了 Forge 在万卡集群上的 rollout 调度、训推共享与容错设计。这篇回到算法与训练本身，展开聊聊 M4 的 post-training 是怎么组织和落地的。</p>
+<p>全文主要围绕两块内容展开：</p>
+<ul><li>单领域专家训练与 MOPD（Multi-Teacher On-Policy Distillation）的两阶段协作方式和两套核心训练算法的具体设计，</li><li>以及我们在近 3T 参数、FP4 低精度下跑大规模 on-policy 训练时踩过的一些坑与实验分析。</li></ul>
+<h2>算法配方</h2>
+<h3>为什么先拆专家，再做多阶段 MOPD</h3>
+<p>M4 的 post-training 采用“单领域专家训练 + MOPD”的两阶段路线。多个能力方向基于同一个 SFT checkpoint，并行通过 RL（有些方向也采用 RFT）训练各自的 expert，再通过 MOPD 把各条线的能力合入同一个主模型。</p>
+<p>技术报告里列出的覆盖 Coding、Terminal、Computer Use、Design、Science、Finance 等领域的 28 个 expert 是最终定版合入的一批。在实际研发周期里，先后参与过阶段性迭代、替换升级与合入的 expert 数量还要多得多。</p>
+<p>不把所有任务倒进同一个大锅里混训 RL，除了避免不同轨迹长度、sandbox 环境和 reward 尺度的任务互相干扰之外，更实际的原因是<strong>把各个方向的迭代节奏解耦开来，方便按阶段滚动合入</strong>。</p>
+<p>不同 Agent 方向的数据准备、环境稳定性和 verifier 建设进度很难保持同步。如果全部绑在同一个大 RL 实验里，某一个方向的 sandbox 异常或 reward 漏洞就会拖慢整体进度，中途新跑通的领域也很难临时接入。</p>
+<p>拆成独立 expert 之后，各方向可以按自己的节奏独立试错，MOPD 则分阶段滚动合入：老方向训出更强的版本可以直接换掉旧 expert，新跑通的方向随时接进下一阶段，合出来的更强 student 又能反过来作为后续迭代的新起点。</p>
+<p>从算力分布来看，整个周期里<strong>绝大部分算力</strong>都投入在各个领域 expert 的独立探索上，下游把多个 expert 合到一起的 MOPD 阶段本身要轻得多。关于 MOPD 为什么能跑得比较轻快，我们在下文 MOPD 一节再结合样本利用率和长尾控制具体展开。</p>
+<h3>单领域 Expert RL</h3>
+<h4>CISPO</h4>
+<p>在单领域 Expert RL 阶段，我们继续使用自研的 <strong>CISPO</strong> 算法，优化目标如下：</p>
+<p>$\begin{aligned} \mathcal{J}_{\mathrm{CISPO}}(\theta) = \mathbb{E}_{x,\;\{y_i\}_{i=1}^{G}\sim\pi_{\mathrm{roll}}}\Bigg[ &amp;\frac{1}{\sum_{i=1}^{G}|y_i|}\sum_{i=1}^{G}\sum_{t=1}^{|y_i|}\operatorname{sg}\!\Big[\min\big(r_{i,t}(\theta),\,c\big)\Big]      \cdot A_{i,t}\,\log\pi_\theta(y_{i,t}\mid x,y_{i,&lt;t}) \Bigg] \end{aligned}$</p>
+<p>公式里几个核心项的含义很直观：</p>
+<ul><li>$\{y_i\}_{i=1}^G$ 是行为策略 $\pi_{\mathrm{roll}}$ 对同一 prompt $x$ 采样生成的 $G$ 条轨迹，$A_{i,t}$ 是 advantage。</li><li>$r_{i,t}(\theta)=\pi_\theta(y_{i,t}\mid x,y_{i,&lt;t})/\pi_{\mathrm{roll}}(y_{i,t}\mid x,y_{i,&lt;t})$ 是 token 级重要性采样比（importance sampling ratio，简称 IS ratio），$c$ 是单侧 clip 上限。</li><li>$\operatorname{sg}[\cdot]$ 表示 stop-gradient，只拿裁剪后的重要性权重重缩放 policy gradient，不对其回传梯度。</li><li>外层按整组总 token 数 $\textstyle\sum_{i=1}^{G}|y_i|$ 做归一化，使同组内不同长度轨迹上的每个有效 token 等权。</li></ul>
+<p>CISPO 在我们前几代模型上已经做过充分验证，本身是一套成熟稳定的算法，放到 M4 的近 3T 规模和 Semi-Async 训练框架下依然能稳定支撑长程训练。</p>
+<h4>思考长度与交互轮数的联合惩罚</h4>
+<p>为了让模型在部署时能按需调节推理成本与效果的平衡，我们在训练中加入了多档位 <strong>Reasoning Effort</strong>（包含 low、medium、high、xhigh、max 五档）联合控制。</p>
+<p>最早我们只对整条轨迹的总思考 token 数 $\ell$ 施加随 effort 档位衰减的长度惩罚。</p>
+<p>跑完去翻轨迹时发现，只罚思考长度主要只压短了单轮内的思考，交互轮数 $n$ 基本没有降下来，模型倾向于把每一轮思考早早截断，继续靠多轮 tool call 和反复试错修改来推进任务。</p>
+<p>这样训出来的轨迹被切得很碎，总输出长度其实没省多少，用户的实际体感反而更慢。在真实的 Agent 使用场景里，每多一轮交互都意味着额外的命令执行、环境等待和长上下文处理开销，盲目试错堆叠轮次会直接拉长端到端的 wall-clock 完成时间。相比之下，真正对用户体验友好的交互模式应当是<strong>每轮尽量把问题想充分，后续只做必要的操作与修改</strong>。而且代码与 Agent 方向日常会在 MCode、Codex CLI、OpenCode、mini-SWE-agent 等不同 Agent Harness 上混训和测试，一旦换一套外部 Harness 评测，这种碎片化交互习惯的泛化性也会更差。</p>
+<p>因此我们把思考长度 $\ell$ 和交互轮数 $n$ 放在一起做联合惩罚，并在同一道题、同一 effort 档位构成的子组 $(x, b)$ 内减去组内低分位数 $q_\ell, q_n$ 作为相对 baseline：</p>
+<p>$r_{\mathrm{eff}} = -\min\!\left(C_{\max},\; k(b)\left(\frac{[\ell - q_\ell]_+}{L_{\mathrm{norm}}} + \gamma\,\frac{[n - q_n]_+}{N_{\mathrm{norm}}}\right)\right)$</p>
+<p>这里 $[z]_+ = \max(z, 0)$，$k(b)$ 随请求的 effort 档位升高而衰减，$L_{\mathrm{norm}}$ 和 $N_{\mathrm{norm}}$ 是归一化尺度，$\gamma$ 控制轮数项的相对权重，$C_{\max}$ 是最大扣分上限。式中有两处关键细节：</p>
+<ul><li><strong>减去组内低分位数基线。</strong>主要用于应对 Agent 轨迹普遍较重的长度拖尾，推迟扣分在 $C_{\max}$ 处的饱和，保留长尾区间内不同轨迹之间的扣分区分度。</li><li><strong>限制扣分上限 </strong>$C_{\max}$<strong>。</strong>我们将 $C_{\max}$ 控制在正负样本的原始 reward 间隔以内（比如二值成败 reward 下取 $C_{\max} &lt; 1$），保证做对的轨迹加上效率扣分后总分依然高于做错的轨迹，只在同类样本内部鼓励更干脆的路径。</li></ul>
+<p>从同一个 checkpoint 分叉对比“只罚思考长度”与“思考长度 + 轮数联合惩罚”可以看到：加上轮数项后训练 reward 继续上升，总交互轮数明显下降，而留下的每一轮平均输出 token 数反而有所增加，说明模型更倾向于在单轮内完成更充分的思考和修改。</p>
+<p>在 DeepSWE v1.1 的 mini-SWE-agent 和 OpenCode 两套 Harness 评测上，五个 effort 档位也都以更短的输出长度拿到了更高的通过率。</p>
+<p><img src="https://filecdn.minimax.chat/public/m4-rl-mopd/01-reasoning-effort-joint-penalty-1797401801001.png?x-oss-process=image/format,webp" alt="只罚思考长度与“思考长度 + 交互轮数”联合惩罚的训练动态与 Pareto 曲线对比"></p>
+<p>只罚思考长度与“思考长度 + 交互轮数”联合惩罚的训练动态对比（a–d），以及在 DeepSWE v1.1 双 Harness 五档位下的长度-通过率 Pareto 曲线（e–f）</p>
+<h3>MOPD 合入与扩长度训练</h3>
+<h4>OPD 的优化目标与 Sampled-Token 信号</h4>
+<p>进入多专家合入阶段后，先交代一下 OPD 本身在优化什么，以及它为什么能直接复用上面那套 RL 框架。</p>
+<p>传统蒸馏让 student 在 teacher 写好的轨迹上做 SFT，训练时看到的永远是 teacher 的前缀。部署时 student 却要接着自己写出的前缀往下生成，一旦早期偏离，后续就落在训练没覆盖过的上下文上，误差逐步累积（exposure bias）。OPD 改由 student 自己在环境里 rollout，expert 只在 student 实际走到的前缀上打分，训练分布与使用时的分布保持一致。</p>
+<p>在 student 采样访问到的每一个上下文状态 $(x, y_{&lt;t})$ 上，我们的目标是让当前位置的 student 条件分布 $\pi_\theta(\cdot\mid x,y_{&lt;t})$ 逼近该样本对应的冻结 expert 分布 $\pi_E(\cdot\mid x,y_{&lt;t})$ ，标准做法是最小化逐位置的 reverse KL：</p>
+<p>$\begin{aligned} &amp;D_{\mathrm{KL}}\!\big(\pi_\theta(\cdot\mid x,y_{&lt;t}) \parallel \pi_E(\cdot\mid x,y_{&lt;t})\big)   = \sum_{y=1}^{V} \pi_\theta(y\mid x,y_{&lt;t})\,\log\frac{\pi_\theta(y\mid x,y_{&lt;t})}{\pi_E(y\mid x,y_{&lt;t})} \end{aligned}$</p>
+<p>固定前缀 $(x,y_{&lt;t})$，对当前步的 reverse KL 关于参数 $\theta$ 求负梯度，并利用概率归一化的导数恒等式 $\textstyle\sum_y \nabla_\theta\pi_\theta(y\mid x,y_{&lt;t}) = \nabla_\theta 1 = 0$，可以直接写成在 student 自身分布上的采样期望：</p>
+<p>$\begin{aligned} -\nabla_\theta D_{\mathrm{KL}}\!\big(&amp;\pi_\theta(\cdot\mid x,y_{&lt;t}) \parallel \pi_E(\cdot\mid x,y_{&lt;t})\big) \\ = \mathbb{E}_{y_t\sim\pi_\theta}\!\Big[ &amp;\big(\log\pi_E(y_t\mid x,y_{&lt;t}) - \log\pi_\theta(y_t\mid x,y_{&lt;t})\big) \cdot \nabla_\theta\log\pi_\theta(y_t\mid x,y_{&lt;t}) \Big] \end{aligned}$</p>
+<p>上式和 policy gradient 在形式上完全一致，这解释了为什么 sampled token 上的 expert-student logprob gap 可以直接充当逐 token 的蒸馏信号。</p>
+<p>落到实际线上训练时，样本和 student logprob 来自带异步滞后的行为策略 $\pi_{\mathrm{roll}}$ 而非当前 $\pi_\theta$。我们在算法与系统实现上<strong>直接沿用了单领域 RL 的 CISPO 更新形式，唯一需要改动的就是 advantage </strong>$A_{i,t}$<strong> 的来源</strong>，即用 rollout 时记录的 logprob 构造 expert-student logprob gap，并对该 gap 与重要性采样比分别做裁剪，以控制异步训练中的极端更新。</p>
+<p>具体流程里，由 student 通过 $\pi_{\mathrm{roll}}$ 在环境里 rollout 生成轨迹，每条样本路由给对应领域的冻结 expert 做一次 batched prefill，在采出的 token 上算出裁剪后的蒸馏 advantage 代入 CISPO 目标即可：</p>
+<p>$A_{i,t} = \operatorname{clip}\!\Big(\log\pi_E(y_{i,t}\mid x,y_{i,&lt;t}) - \log\pi_{\mathrm{roll}}(y_{i,t}\mid x,y_{i,&lt;t}),\;-c_A^-,\,c_A^+\Big)$</p>
+<p>有做 OPD 的同学可能会疑惑：为什么只在采出来的单个 token 上算信号，而不拉取全词表概率直接算解析 KL？</p>
+<p>一方面，在近 3T 模型、20 万词表外加数十个在线 expert 并发打分的规模下，计算并跨节点传输全词表 logits 的系统开销并不小。另一方面，从实验结果看也没有必要。依托足够大的全局 batch size、稳定的训推系统以及 robust 的 base 模型，只在 sampled token 上算 logprob gap 就已经能稳定训到 expert 水平，部分领域甚至略超单领域 expert。</p>
+<p>我们也对比过多种常见的 OPD 变体，包括把 top-k 候选 token 一并拉进来算、对蒸馏 advantage 做 batch 级 normalization 或 centering、给正负 advantage 设不对称权重等。实测在大规模多领域任务上带来的额外收益都很有限，最终线上一直保留上面不做 centering、不做 normalization，不引入额外复杂度的最简形式。</p>
+<p>保留上下界 clip 的作用，是挡住极值信号带来的过度梯度噪声。这类极值在采样偶然抽到小概率 token 时很常见，一旦 student 或 expert 在某个低概率候选词上给的概率极低，两者的 logprob 就会差出很大一截，clip 能避免个别长尾采样点给整步更新注入过大的方差。</p>
+<p>同时，相比常规的 Outcome reward RL，这套 MOPD 流程在样本利用和调度上还有几项很实在的加速：</p>
+<ul><li><strong>省去在线 Reward 评估。</strong>多轮 Agent RL 在 rollout 结束后往往还要在容器里跑测试集、做环境终态检查或调 judge 模型打分，既耗时又占 sandbox 资源。MOPD 的监督信号完全来自冻结 expert 的一次 prefill，不再对轨迹跑任务 reward，直接省掉了整个评估环节。</li><li><strong>几乎没有废组损耗。</strong>GRPO 类算法遇到组内全对或全错（zero_std）时算不出有效 advantage，整组采样只能丢弃，线上多个 RL 方向的 decode token 与实际训练 token 比值平均在 1.25 倍左右。MOPD 没有这层损耗，只要轨迹没报环境 error 就全部进训练，实测 student 生成的 token 有 <strong>97% 以上</strong>都进入了有效训练。</li><li><strong>训练早期截断与超时长尾回收。</strong>Outcome reward RL 很难中途掐断卡在复杂交互里的慢轨迹，因为没跑到终点的半截轨迹拿不到成败信号，而 MOPD 在每个 token 上都有 expert logprob，半截前缀本身就是完整的训练样本。我们在训练早期截断生成长度，并在 rollout 侧设置主动 timeout，直接截停超过 <strong>P99</strong> 阈值的最慢 1% 长尾轨迹、回收已完成前缀送进训练，大幅压低了等长尾的空转时间。</li></ul>
+<h4>Staged Horizon Expansion</h4>
+<p>在长上下文 Agent 任务的 MOPD 中，<strong>分阶段扩长度训练</strong>（Staged Horizon Expansion）是一项很关键的实践。</p>
+<p>面对在 192K 甚至 512K 窗口下经 RL 训出来的长程 expert，最直觉的做法是从头开满全长窗口跑蒸馏。但实际跑起来之后，全长起训不仅单步耗时很长，早期涨分也很慢，训到中途还容易被长尾噪声带偏，往往得硬堆大量步数往回拉。</p>
+<p>拆开不同截断长度实验的逐 token 日志后，会看到一处容易误导判断的统计假象：如果直接看整条轨迹的平均原始 logprob gap（即未裁剪的 $\log\pi_E - \log\pi_{\mathrm{roll}}$），长窗口实验算出来的全局均值表面上确实比短窗口更接近 0。</p>
+<p>但这并不是因为全长窗口在前段学得更好，而是因为同一条长轨迹里不同位置上 expert 与 student 的分布差异本来就不均匀。</p>
+<p>如下图所示，在一次 128K 多专家合入实验中按 context 位置分桶统计可以看到，expert 与 student 的差距主要集中在前段位置，往后随着历史交互上下文铺开，平均原始 logprob gap 明显收窄并趋于平缓，说明在该统计口径下后段位置上 student 与 expert 的预测本来就更接近。</p>
+<p>0–128K 长窗口的全局平均原始 logprob gap（-0.080）看起来比 0–32K 短窗口（-0.125）更接近 0，主要只是因为混入了大量 gap 更小的后段 token，短窗口实验在 0–32K 上的 gap 也与 -0.125 相当。一旦按相同的 context 位置对齐比较，全长起训在共享前缀上与短窗口截断训练的平均原始 logprob gap 几乎重合。</p>
+<p><img src="https://filecdn.minimax.chat/public/m4-rl-mopd/02-context-pos-logprob-gap-1797401801002.png?x-oss-process=image/format,webp" alt="不同上下文位置上的 expert-student log-probability gap 均值对比"></p>
+<p>不仅如此，过早放开全长还会引入明显的 <strong>Context Drift</strong>。MOPD 的轨迹由 student 自己 rollout 生成，冻结 expert 只在 student 走出的上下文后面打分。训练初期 student 能力还弱于 expert，前几轮微小的动作偏差和 tool 返回差异会在后续几十轮交互中不断累积放大，走到长程尾段时上下文往往已经偏离了 expert 自己 rollout 会进入的状态分布（OOD）。</p>
+<p>在这些 OOD 尾段上，expert prefill 给出的 logprob 差值带有系统性的 context bias，再加上按 token 聚合 loss 时撞到长度上限的长轨迹权重更高，反而会稀释前半段干净的对齐信号。</p>
+<p>而从监督信号本身来看，OPD 提供的是逐 token 的稠密监督，截断后的短前缀本身就包含足够充分且有效的对齐信号，并不像 Outcome reward RL 那样必须跑完十几万 token 的完整轨迹才能拿到一次终局反馈。</p>
+<p><img src="https://filecdn.minimax.chat/public/m4-rl-mopd/03-context-drift-schematic-1797401801003.png?x-oss-process=image/format,webp" alt="全长起训导致的 Context Drift 与分阶段扩长度（Staged Horizon Expansion）示意图"></p>
+<p>因此面对长上下文 expert 时，我们会先截断在一个较短的窗口上跑第一阶段（比如 32K 或 64K，同时保留超长轨迹已完成的前缀），等短窗口分布拟合到位后再按需扩长。</p>
+<p>实际跑下来，到短窗口阶段收敛时，大部分 expert 的主体能力其实已经拟合到位，后续扩长主要只服务于少数依赖末尾验证与收尾动作的领域。由于此时前半段分布已经与 expert 对齐，放开窗口后轨迹不再容易跑偏，续训很少步数就能补齐尾段习惯。</p>
+<p>算力上的节省也非常明显。在 DeepSWE v1.1、ProgramBench 和 AutomationBench 的受控对比中，前缀阶段只用全长训练 <strong>10%–15%</strong> 的 GPU hours 就弥合了 <strong>80% 以上</strong>的分数差距，扩长后总计不到 <strong>40%</strong> 的算力便接近或略超单领域 expert。</p>
+<p>相比之下，从头全长训练在消耗超过 <strong>2.5 倍</strong>算力后，在 DeepSWE v1.1 和 ProgramBench 上仍未追平。</p>
+<p><img src="https://filecdn.minimax.chat/public/m4-rl-mopd/04-mopd-horizon-expansion-1797401801004.png?x-oss-process=image/format,webp" alt="分阶段扩长度（Staged Horizon Expansion）与全长起训在三项评测上的训练算力-分数曲线对比"></p>
+<p>分阶段扩长度（Staged Horizon Expansion）与全长起训（Full-length）在三项评测上的训练算力-分数曲线对比（竖虚线为扩窗时刻）</p>
+<h2>训练现象与机理分析</h2>
+<p>上面这套配方本身并不复杂，但要让它在近 3T 参数、FP4 低精度和长程 Agent 环境里稳定跑起来，中间有不少坑。很多时候，训练曲线上一个看似异常的信号，背后并不是算法或数据出了问题，而是统计口径、数值精度或优化器设置在起作用。下面挑几个我们认为最值得分享的现象展开分析。</p>
+<h3>看似变差的 Gap 曲线</h3>
+<p>在观察 MOPD 训练曲线时，我们注意到一个有意思的现象。有些任务在开训前 30 步里，全局平均原始 logprob gap（即 $\log\pi_E - \log\pi_{\mathrm{roll}}$）不仅没有往 0 收敛，反而从 $-0.46$ 一路降到了 $-0.50$ 以下，单看总曲线似乎离 expert 越来越远。</p>
+<p>我们把 assistant 输出按结构标签切分为 reasoning（思考标签内部）、tool_call 以及占比不足 5% 的普通文本 content 分别统计曲线，结果发现每一个子段自身的 gap 全程都在平稳向 0 收敛，并没有哪一段在退化。</p>
+<p><img src="https://filecdn.minimax.chat/public/m4-rl-mopd/05-simpson-region-gap-1797401801005.png?x-oss-process=image/format,webp" alt="MOPD 前 28 步各区域与全局 log-probability gap 变化及 token 占比"></p>
+<p>全局均值下行其实是一个由 token 构成比例变化引起的<strong>辛普森悖论</strong>。tool_call 受 tool schema 和命令语法的强约束，初始 gap 只有自由发散的 reasoning 段的三分之一左右，而且很快就能对齐。</p>
+<p>随着 student 在训练早期逐渐学到 expert 更深入的思考方式，单轮思考长度明显拉长，使固定截断窗口内高差距 reasoning 段的 token 占比上升，挤出了一部分低差距的 tool_call token，加权均值随之被拉低。</p>
+<p>这也直观反映出，在多轮 Agent OPD 中，受语法约束的 tool call 格式极易对齐，真正拉开差距并提供主要学习信号的，始终是思考标签内部高自由度的 reasoning 与规划过程。</p>
+<h3>采样 Token 上的训推算子数值差异</h3>
+<p>上面的蒸馏信号 $A_{i,t}$ 与重要性采样比都依赖同一个前提：轨迹上的每个 token $y$ 先按 rollout 引擎的分布采样生成，随后在冻结 expert prefill 或 trainer 前向中由另一套算子重算 logprob。</p>
+<p>为了单独看清两套算子之间的数值差异会带来什么影响，先考虑最简单的同权重自比对情形。固定任意上下文前缀，记实际产生采样 token 的分布为 $p_{\mathrm{roll}}(y)$（计入采样 temperature 后的归一化概率，且两侧记录的均为同一口径下的归一化 logprob），prefill 或训练前向重算得到的归一化分布为 $p_{\mathrm{recomp}}(y)$。</p>
+<p>如果两侧在 GEMM 归约顺序、router 权重乘算位置或稀疏注意力选块精度上有一点细微差异，直觉上很容易以为 rounding 误差有正有负，求平均就抵消了。</p>
+<p>但只要我们是在<strong>按 </strong>$p_{\mathrm{roll}}$<strong> 采样选中的 token</strong> 上计算重算 logprob 与采样 logprob 之差，它的期望就一定小于等于 0。对 $u = p_{\mathrm{recomp}}(y)/p_{\mathrm{roll}}(y)$ 代入基础不等式 $\log u \le u - 1$（仅当 $u = 1$ 时取等），再利用两个分布各自的概率归一化 $\textstyle\sum_y p(y) = 1$，可以直接推出：</p>
+<p>$\begin{aligned} \mathbb{E}_{y\sim p_{\mathrm{roll}}}\!\big[\log p_{\mathrm{recomp}}(y) - \log p_{\mathrm{roll}}(y)\big] &amp;= \sum_{y=1}^{V} p_{\mathrm{roll}}(y)\,\log\frac{p_{\mathrm{recomp}}(y)}{p_{\mathrm{roll}}(y)} \\[4pt] &amp;\le \sum_{y=1}^{V} p_{\mathrm{roll}}(y)\!\left(\frac{p_{\mathrm{recomp}}(y)}{p_{\mathrm{roll}}(y)} - 1\right) \\[4pt] &amp;= \sum_{y=1}^{V} p_{\mathrm{recomp}}(y) - \sum_{y=1}^{V} p_{\mathrm{roll}}(y) = 0 \end{aligned}$</p>
+<p>上式左端其实就是 $-D_{\mathrm{KL}}(p_{\mathrm{roll}}\parallel p_{\mathrm{recomp}})$。</p>
+<p>换个微扰视角也能看得很直观。令 $\log p_{\mathrm{recomp}}(y) = \log p_{\mathrm{roll}}(y) + \delta(y)$。由于重算分布本身的概率和为 1（即 $\textstyle\sum_y p_{\mathrm{roll}}(y)e^{\delta(y)} = 1$），对指数项做二阶泰勒展开 $\textstyle e^{\delta} \approx 1 + \delta + \frac{1}{2}\delta^2$ 后可得：</p>
+<p>$\mathbb{E}_{y\sim p_{\mathrm{roll}}}\!\big[\delta(y)\big] \approx -\frac{1}{2}\,\mathbb{E}_{y\sim p_{\mathrm{roll}}}\!\big[\delta(y)^2\big] \le 0$</p>
+<p>也就是说，在同权重自比对下，只要两侧算子算出的分布不是逐位一致（$p_{\mathrm{recomp}} \neq p_{\mathrm{roll}}$），哪怕底层的逐词扰动看起来有正有负，一旦落到按 $p_{\mathrm{roll}}$ 采中的 token 上重算，期望就严格为负，变成一个靠加大 batch size 消不掉的单向负偏移。</p>
+<p>同权重实验表明，在语法约束强的常规多轮任务上这层负 gap 只有 $-0.01$ 左右，但到了几万 token 的长上下文或经过长程 RL 高度锐化的分布上，微小的量化舍入一旦翻动中间层的 top-k 专家路由或稀疏注意力选块，算子差异足以产生放大数倍的可测负 gap。在线 MOPD 中，真实 expert 与 student 权重不同，算子误差本身的符号不再有上述单向保证，但这类数值差异同样会混入 expert-student logprob gap 与训练侧的重要性采样比。</p>
+<p>这也是为什么进入超低精度训练之前，底层必须先把 batch invariance 与训推算子对齐打牢，<strong>稳定的 MOPD 训练离不开一套可靠的底层 Infra 系统</strong>。</p>
+<h3>FP4 低精度下的 RL 训练</h3>
+<h4>全链路 QAT 配置</h4>
+<p>为了对齐线上推理部署精度并吃满硬件吞吐，M4 从 1M 长上下文 mid-training 阶段起就开启了 <strong>QAT</strong>，并在 SFT、Expert RL、MOPD 和线上 serving 中全程保持同一套量化方案。</p>
+<p>在 2.74T 总参数（每 token 激活 66B，每层 MoE 含 1 个 shared expert 和 384 个 routed expert）中，占总参数 <strong>98% 以上</strong>的 routed expert 线性层全部采用 <strong>FP4</strong>。</p>
+<p>注意力投影、前几层 dense MLP、shared expert 等线性层以及 MSA2 稀疏注意力主分支的 Q/K/V 均采用 <strong>FP8</strong>，MSA2 Indexer 的 Q 与 K 则经 <strong>FP4</strong> 量化后再反量化回 BF16 计算选块分数，线性层反向传播统一拿反量化后的前向张量跑 BF16 GEMM，与量化前向保持一致。</p>
+<h4>被量化格点吞掉的微小更新</h4>
+<p>刚切到 FP4 跑低精度 RL 训练时，我们在好几个领域都观察到同一个现象：训练前二十步的涨分速度明显慢于高精度 baseline，entropy 和 PPL 也几乎不动。</p>
+<p>拆开 checkpoint 逐层核对权重（剔除正负零符号翻转与专家矩阵共享 global_scale 微调带来的末位抖动，只统计真实的 4-bit 码字跳变）之后，原因直接指向了 FP4 稀疏的量化格点。</p>
+<p>FP4（E2M1）除符号位外共有 8 个非负离散档位（含 0，对应 7 个正数幅值），实际格点间距随相邻码字和缩放因子而变，在所测模型权重上的典型量级约为 $10^{-3}$。而 on-policy RL 与 MOPD 的 learning rate 远低于 SFT，单步在 FP32 master weights 上产生的更新通常只有 $10^{-5}$ 量级。</p>
+<p>如果训练从已经量化 rounding 过的低精度权重冷启动，所有参数一开始恰好落在离散可表示值上，初始量化余量为 0。尽管优化器里的 FP32 master weights 每一步都在正常累积更新，但在固定 scale 下，前几十步里绝大多数 routed expert 的累积位移仍未越过朝该方向的相邻舍入边界。</p>
+<p>每次向 rollout 同步权重时，这些微小更新又被 rounding 退回原可表示值，主要是 BF16 的 lm_head 和 FP32 的 router 先把更新传了过去，直到跑够步数攒出越过相邻舍入边界的位移后，routed expert 才会批量跳变。</p>
+<p>这也顺带解释了低精度 RL 训练中途常见的一个现象：训练中段有时会遇到一段评测和 reward 看起来不怎么涨的平台期，很多时候并不是算法、数据或 reward 出了问题，而是单步参数更新幅度较小，master weights 正在格点内部持续积累动量和更新。</p>
+<p>只有等累积更新越过离散格点、真正改变 rollout 侧的量化权重之后，才能在生成行为与 reward 上看到涨点。从这个角度看，给足步数和算力去做 <strong>RL Scaling</strong>，在低精度训练中尤为必要。</p>
+<p>为了减轻冷启动阶段的舍入死区，各领域按实测效果启用了两项改进：</p>
+<ul><li><strong>加载高精度 SFT master weights 起训。</strong>直接保留 SFT 结束时落在相邻可表示值之间的量化残差，避免所有参数从离散可表示值上零残差起步。</li><li><strong>权重同步开启 Stochastic Rounding。</strong>在将 master weights 同步为推理侧 FP4 权重时，按权重落在相邻格点间的距离比例做概率取整，让小于一个格点间距的微小更新在期望上无偏传到 rollout 侧，早期的收敛响应随之恢复正常。</li></ul>
+<h3>AdamW ε 与未采样词的残差漂移</h3>
+<h4>从稀疏词遗忘到 On-Policy 残差放大</h4>
+<p>在优化器配置上，M4 用 <strong>Muon</strong> 更新语言主干的二维矩阵，用 <strong>AdamW</strong> 更新 embedding、各层 RMSNorm 和输出层 lm_head（形状为 $V \times H$，即词表大小乘以 hidden size）等其余参数。</p>
+<p>关于 lm_head 在 post-training 阶段为什么格外脆弱，<a href="https://www.minimax.cn/blog/sparse-token-forgetting-investigation">我们在此前关于稀疏词遗忘的技术博客中分享过一次排查经历</a>。当时社区反馈早期模型明明答得出“马嘉祺”的所属团体和出道时间等背景信息，但在生成时却始终吐不出被词表合并成单个低频 token 的“嘉祺”，同时在日语对话中偶尔会混入其他语种碎片。</p>
+<p>当时对比 pretrain 与 SFT 前后的各层权重发现，输入侧的 embed_tokens 几乎没变，因为只有某个 token 真出现在输入里时它的 embedding 才会收到梯度，模型的理解能力自然完好无损。</p>
+<p>问题全出在输出侧的 lm_head 上。由于每个生成位置都要在全词表上做 softmax 归一化，那些在 pretrain 里学好、但在 post-training 数据里几乎不出现的低频 token（包括低频人名与大量网页套话 token），在 SFT 中依然每步都在接收更新扰动并发生大幅向量漂移，既挤压了邻近低频中文词的生成概率，也搅乱了跨语种词向量的边界。</p>
+<p>到了 on-policy RL 与 MOPD 阶段，每个生成位置上的直接监督集中在采样抽中的那 1 个 sampled token 上，其余词表位置收到的都是 softmax 归一化残差，而这套机制遇上 AdamW 的自适应分母，就会对低频词产生明显的漂移放大效应。</p>
+<p>设位置 $t$ 的 hidden state 为 $h_t$、采中的 token 为 $y_t$、advantage 为 $A_t$，略去重要性权重与归一化系数后，该位置策略损失 $-A_t\log\pi_\theta(y_t\mid x,y_{&lt;t})$ 对 lm_head 第 $k$ 行 $w_k$ 的梯度按是否被采中分成两项：</p>
+<p>$g_{t,k} = \begin{cases} -A_t\big(1 - \pi_\theta(y_t\mid x,y_{&lt;t})\big)h_t, &amp; k = y_t \\[6pt] +A_t\,\pi_\theta(k\mid x,y_{&lt;t})\,h_t, &amp; k \neq y_t \end{cases}$</p>
+<p>20 万词表里，每个位置上只有被采中的那 1 个词（$k = y_t$）拿到第一行的直接信号，而低频 <strong>rare token</strong>（$\pi_\theta(k\mid x,y_{&lt;t}) \ll 1$）在有限 batch 中很少拿到直接项，却会在大量生成位置上反复收到第二行带着极小因子 $\pi_\theta(k\mid x,y_{&lt;t})$ 的 softmax 残差。</p>
+<p>跨位置与多步聚合后，由于各位置的 $A_t$ 与隐状态 $h_t$ 相关（无论是 OPD 中优势信号随上下文变化，还是 Outcome reward RL 中正负样本的 $h_t$ 分布不对称），这些残差并不会完全正负抵消，而是可能在某些坐标方向上持续同向累积。</p>
+<p>如果用普通 SGD，rare token 的系数 $\pi_\theta(k\mid x,y_{&lt;t})$ 极小，这点残差很难推得动权重。真正把持续同向的微弱残差放大成可观参数漂移的，是 AdamW 的更新规则（按坐标计算，略去解耦权重衰减）：</p>
+<p>$\Delta w_k = -\eta\,\frac{\hat{m}_k}{\sqrt{\hat{v}_k} + \varepsilon}$</p>
+<p>在很少被采中的 rare token 行上，由历史 batch 梯度累积出的一阶矩 $\hat{m}_k$ 和二阶矩开方 $\sqrt{\hat{v}_k}$ 量级都很小。实测 lm_head 全表超过九成坐标的 $\sqrt{\hat{v}_k}$ 都小于 $3\times 10^{-7}$，rare token 行中位数更是低至 $10^{-12}$ 量级。</p>
+<p>当沿用 pretrain 习惯的 $\varepsilon = 10^{-15} \ll \sqrt{\hat{v}_k}$ 时，$\varepsilon$ 基本不起阻尼作用，更新幅度对梯度的整体尺度不再敏感：符号正负抵消的坐标步长依然很小，但在残差持续同向的坐标上，$\hat{m}_k / \sqrt{\hat{v}_k}$ 会把极小的梯度幅值直接归一化放大。</p>
+<p>因此，哪怕原始梯度相差多个数量级（例如 $10^{-12}$ 量级的同向残差与 $10^{-3}$ 量级的常见词梯度），也可能产生同量级的自适应更新。上百步累积下来就会让一批与上下文无关的低频 token 发生可观的参数漂移、部分词 logit 被凭空抬高，在特定状态下偶然采中即触发多语种乱码与重复死循环。</p>
+<h4>5,000 行回退与调高 ε</h4>
+<p>早期我们在一个 <strong>400B 内部模型</strong>上用 $\varepsilon = 10^{-15}$ 跑 MOPD 训练时，就曾训出过这样一个出现大量死循环和 OOD 掉分的模型。</p>
+<p>在这个模型上，我们完全不动主干网络（全部注意力层、MoE expert、embedding 和 RMSNorm 一个参数不改），只把 lm_head 里相对起点 L2 位移最大的 <strong>5,000 行</strong>（占 20 万词表的 2.5%，<strong>不到全模型总参数的万分之一</strong>）退回训练前的初值。</p>
+<p>仅回退这 5,000 行 rare token 权重后，模型在通用办公与工具交互评测上的死循环率就从 <strong>33.0%</strong> 降到了 <strong>1.2%</strong>，掉分的 OOD benchmark 也几乎恢复到了正常水平（在另外用小 $\varepsilon$ 训出循环的 RL 模型上做同样的 5,000 行回退，循环也基本消失）。</p>
+<p>回到优化器规则本身，当 $\sqrt{\hat{v}_k} \ll \varepsilon$ 时，AdamW 更新自然退化为 $-\eta\hat{m}_k/\varepsilon$，微弱残差重新按真实梯度大小只走极小步，而活跃参数仍保留正常的自适应更新。</p>
+<p>因此只需要把 $\varepsilon$ 调高到高于未采样残差噪声、低于真实有效梯度的区间（M4 线上统一设在 $10^{-7}\sim 10^{-6}$ 量级），就能利用 AdamW 分母自带的阻尼作用抑制 lm_head 的未采样行漂移，同时压低 embedding 和各层 RMSNorm 上的微弱残差更新。</p>
+<p>在同一套代码 RL 任务上只改 adam_eps 一个超参做 replay 对比（从 $10^{-15}$ 调至 $10^{-6}\sim 10^{-5}$），AdamW 参数上由微弱信号导致的参数漂移减少了 <strong>98% 以上</strong>，跨领域评测上的死循环归零，多个 OOD benchmark 也出现了明显的正迁移涨分。</p>
+<p>另外，这也许和我们在训练里观察到的另一个实验现象有关（仅作基于训练日志的观察推测，并非严格的受控因果验证）：有时给死循环轨迹保留负向惩罚，训练中偶发的少量循环会在几十步内自行回落，而如果直接把循环轨迹全部 mask 或 drop 掉，后续评测反而仍可能继续冒出死循环。</p>
+<p>从上面的分段梯度式子看，一种可能的解释是：导致 rare token 行缓慢抬高的间接残差发生在每条正常轨迹上，只有当某个词越过阈值真在一条轨迹里反复出现时，才触发了第一行（$k = y_t$）的强直接梯度项。只要该轨迹拿到负 advantage，直接项就会把这行权重猛推回去，而直接过滤坏轨迹可能恰好删掉了这一恢复信号。</p>
+<p>当然，组内负 advantage 只能压回已经出现的个别异常词，日常训练中惩罚循环只能作为兜底，根治还是要靠优化器端设好 $\varepsilon$，以及做好数据的清洗，产出一个更好的 base 模型。</p>
+<h3>Muon 动量与 MOPD 早期过冲</h3>
+<p>看完一维参数和词表上的 AdamW，再看负责主干二维矩阵的 <strong>Muon</strong>。</p>
+<p>Muon 先对经 Nesterov 修正的二维动量矩阵做归一化，再通过 Newton-Schulz 迭代把非零奇异值推向 1。不管原始梯度大小如何，Muon 每步的整体矩阵更新范数基本固定，不存在单个冷门坐标被放大成满步的问题，更新效果主要取决于动量矩阵在各方向上的梯度信噪比。</p>
+<p>在离线数据的 pretrain 和 SFT 里，Muon 默认动量 $\beta = 0.95$ 一直很稳。但直接带着 $\beta = 0.95$ 进入多领域 MOPD 时，前二三十步容易出现早期过冲：平均 logprob gap 起步后快速下探，恢复缓慢且稳态只能停在 $-0.060$ 附近。</p>
+<p>把第 $s$ 步某个主干矩阵收到的随机梯度拆成三项之和，就能看出两个具体原因：</p>
+<p>$g_s = \mu_s^{\mathrm{signal}} + \mu_s^{\mathrm{bias}} + \xi_s$</p>
+<p>这里 $\mu_s^{\mathrm{signal}}$ 是随 student 更新而转向的真实学习信号，$\mu_s^{\mathrm{bias}}$ 是微弱但方向固定的算子或系统偏差，$\xi_s$ 是零均值采样噪声：</p>
+<ul><li><strong>弱信号方向上的偏差凸显与噪声自相关。</strong>post-training 中主干大量矩阵并没有强领域信号，$0.95$ 的高动量把随机采样噪声 $\xi_s$ 压得过低，在固定范数的正交化操作下反而让微弱固定偏差 $\mu_s^{\mathrm{bias}}$ 凸显出来，同时高动量增强了纯噪声方向上相邻步更新的时间相关性，减弱了步间抵消，使多步随机游走累积位移增大。</li><li><strong>Semi-Async 滞后叠加 on-policy 缺乏拉回信号。</strong>叠加 <strong>Semi-Async</strong> 的几步旧权重滞后，过大的动量惯性在初期策略快速调整时容易冲过头。不同于离线 SFT 在固定数据上有往回拉的梯度，OPD 轨迹由 student 自己采样生成，一旦更新过冲使 student 偏离到低质量生成状态，冻结 expert 只在 student 新访问的状态上打分，缺乏把策略拉回正常分布的纠偏信号。</li></ul>
+<p>将 Muon 动量下调至 $\beta = 0.80$ 后，相邻步更新的相关性减弱，早期过冲基本消失，稳态平均 logprob gap 进一步收敛至 $-0.048$。在纯噪声主导的 64 层 MoE router 上，实测 100 步累积位移也降到了原来的 0.464 倍。</p>
+<p>继续把 $\beta$ 压到 $0.50$ 时，稳态收敛曲线与 $0.80$ 基本重合。这是因为 Muon 在正交化前采用了 <strong>Nesterov lookahead</strong>：设常规动量 $m_s = \beta m_{s-1} + (1-\beta)g_s$，实际送入 Newton-Schulz 迭代的矩阵 $u_s$ 为：</p>
+<p>$u_s = (1-\beta)g_s + \beta m_s = (1-\beta^2)g_s + \beta^2 m_{s-1}$</p>
+<p>当前步梯度 $g_s$ 的线性权重实际是 $1-\beta^2$ 而非 $1-\beta$。在 $\beta = 0.80$ 时，单步梯度已占 $36\%$ 的线性权重，在各步梯度噪声不相关、同方差且动量达到稳态的假设下，当前步噪声对正交化前 $u_s$ 的方差贡献已达 <strong>74%</strong>。有效历史记忆已经很短，这与本次实验中 $\beta = 0.50$ 和 $0.80$ 的稳态平台接近相符。</p>
+<p><img src="https://filecdn.minimax.chat/public/m4-rl-mopd/06-mopd-muon-momentum-1797401801006.png?x-oss-process=image/format,webp" alt="MOPD 训练中不同 Muon 动量系数下的平均 expert-student logprob gap 收敛曲线"></p>
+<p>MOPD 训练中不同 Muon 动量系数（β = 0.95、0.80、0.50）下的平均 expert-student logprob gap 收敛曲线</p>
+<h2>写在最后</h2>
+<p>和上一篇介绍的 Forge 系统架构放在一起看，我们在 M4 整个 post-training 周期里体会最深的一点是：<strong>大规模 RL 与 OPD 算法的研究，极度依赖一套稳定、可靠的底层 Infra</strong>。没有训推算子的严格对齐、高吞吐的异步调度与容错兜底，很多算法现象连真假都很难分辨，表面上看起来像是目标函数或数据出了问题，拆到底往往是底层的数值偏置或长尾噪声在作祟。</p>
+<p>也正因为如此，走到最后会发现很多事情其实是<strong>大道至简</strong>。从单领域 RL 沿用的 CISPO，到只算单个 sampled token、不做 centering 与 normalization 的最简 OPD，最终留在 M4 线上的核心公式只有寥寥几行。</p>
+<p>研发过程中我们也试过不少看起来更精巧的算法设计，但在近 3T 参数、FP4 低精度和几十万上下文的自采样闭环里，复杂的修补往往额外收益有限，反而容易引入新的分布扭曲与超参耦合。<strong>干净稳定的监督信号，稳健的训练 recipe，才是大规模 on-policy 训练真正跑出上限的关键。</strong></p>
+<p>站在 M4 的节点展望后续工作，沿着这条路还有不少值得继续深挖的问题：如何进一步消解几十个领域 expert 合入时的行为偏好拉扯、做出“超专家”的跨领域组合泛化，如何让模型摆脱显式档位依赖，按任务真实难度自发分配思考与交互预算，以及在当前训练周期仍未见能力饱和的背景下，继续向更长程的真实 Agent 环境推进 RL Scaling 的边界。</p>
+<p>如果你也认同这种算法与 Infra 深度咬合的研究方式，对大规模 Agent RL、蒸馏算法与低精度训练感兴趣，欢迎加入我们一起探索。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>MiniMax Research：重新思考软件保护的新范式</title>
+      <link>https://www.minimax.cn/blog/minimax-internal-model-reverse-engineering-evaluation</link>
+      <guid isPermaLink="true">https://www.minimax.cn/blog/minimax-internal-model-reverse-engineering-evaluation</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/c424086e9964&amp;lang=zh">中文</a></p>
+<p>近期，我们对内部最智能的模型进行了逆向工程能力评估，发现它已具备<strong>规模化逆向工程</strong>的实力：不仅能自主编排多个智能体，对复杂闭源软件进行端到端的功能复刻（其工程规模与自动化程度远超单点人工分析）；在对抗层面，面对代码混淆、虚拟化保护（VMP）等深度防护手段，它的分析能力也已超越人类专家水平。</p>
+<p>然而，网络安全技术天然具有双刃剑属性。那些能够帮助安全人员分析恶意软件、审计底层漏洞的顶尖能力，同样可能被用于破解闭源商业软件、提取核心算法或绕过安全控制。事实上，外部社区近期已开始出现利用公开大模型逆向分析商业软件、并尝试克隆其功能模块的早期案例。</p>
+<p>这一趋势促使我们思考一个更为严峻的行业问题：如果高阶二进制分析能力进一步普及，现有的软件知识产权保护体系与客户端安全防线是否依然有效？而对这一问题的判断，也将直接决定我们是否有必要在公开发布的模型中，移除或限制相关能力。</p>
+<p>为了直观验证这种风险的边界，我们选取了一款具有极高工程复杂度的知名二进制分析软件作为测试目标，进行了克隆实验。在评估过程中，模型共编写了 <strong>200 万行 Rust 代码</strong>，完成了对该软件大部分功能的等价重构。实验生成的重写代码不仅实现了目标闭源软件的主要能力，其重编译生成的核心共享库，甚至能与原版程序实现二进制级别的接口兼容。</p>
+<p>由此我们认为，在前沿模型持续演进的背景下，单纯依赖“代码闭源”或“静态混淆”来保护客户端核心逻辑的传统安全假设，正面临严峻挑战。我们在此对软件行业郑重提醒：<strong>我们需要尽快研发新的软件保护技术</strong>。同时，我们也在审慎考虑于正式发布版中限制或移除端到端软件克隆的能力，并致力于与软件工业界携手，共同探讨 AI 时代的知识产权保护方案。</p>
+<h2>为什么“闭源”曾被视为天然的护城河？</h2>
+<p>在软件工程中，源代码一旦被编译为二进制文件，所有服务于人类理解的信息——如业务模块划分、函数名、变量名、数据结构与注释——都会被编译器彻底剥离，坍缩为极大量的、仅有内存地址与寄存器操作的底层机器指令。</p>
+<p>这种巨大的“信息断层”使得逆向工程成为一项极度消耗脑力的手工劳动。分析人员面对的是海量毫无语义标签的指令流，往往需要耗费数周乃至数月，才能人工拼凑出底层的业务规则与运行逻辑。长期以来，软件工业界正是将这种<strong>“高昂的逆向成本”作为保护核心知识产权的护城河：一方面，大型软件庞大的机器码体量与复杂的领域算法，构成了天然的工程规模壁垒</strong>，将人工逆向的时间成本拉高到不切实际的程度；另一方面，开发者还会引入<strong>代码混淆与虚拟化保护</strong>——通过打乱执行顺序、将简单算术变形为复杂多项式，或套上自定义的字节码虚拟机，进一步阻断反编译工具的分析。目前，大量商业软件与移动应用仍广泛依赖这两道防线来保护私有通信协议、离线授权逻辑乃至本地密钥。</p>
+<p>在很长一段时间里，这套防御体系对人工智能同样奏效。在我们对上一代模型的评估中，模型在面对大型二进制工程或虚拟化混淆代码时，极易因上下文过载而产生严重幻觉，无法完成端到端的复杂分析任务。</p>
+<h2>当逆向工程演变为自动化工作流：对“信任边界”的重新思考</h2>
+<p>然而，最近外部社区的一些软件克隆案例让我们对这一“信任边界”进行重新思考。<strong>我们决定对 MiniMax 最新内部模型在这方面的能力进行评估。作为模型研发方，我们有责任在公开发布前率先摸清其真实的底层能力上限，以便制定相匹配的安全护栏。</strong>为此，我们在隔离环境中，使用内部最智能的模型，直接针对上述两道传统防线展开了压力测试：</p>
+<ul><li><strong>针对“工程规模壁垒”：</strong> 我们选择了二进制分析领域极具代表性的工业级软件作为能力验证的案例。模型仅凭自定义工作流，便系统性克隆了其核心功能；</li><li><strong>针对“代码混淆与虚拟化”：</strong> 我们构建了涵盖主流虚拟化保护技术（如 VMProtect 等）的内部测试集。评估表明，内部模型在无针对性提示的条件下，能够自动化还原其中 90% 以上的测试样本逻辑。</li></ul>
+<p>上述结果清晰地表明，随着模型在底层汇编语义理解、长程规划与工具调用能力上的突破，大规模二进制分析与反混淆正从“高度依赖人类专家的手工劳动”，演变为“可由智能体端到端执行的自动化工作流”。</p>
+<p>以下，我们将详细介绍这两项内部评估的实验设计与技术发现。</p>
+<h2>评估一：大规模复杂软件的等价克隆测试</h2>
+<p>为了客观检验模型对超大规模二进制工程的理解与重构能力，我们选择了某二进制分析领域公认的标杆闭源软件作为评估基准，该软件的主要功能是将二进程机器码转换成人类可读的伪代码。</p>
+<p>在隔离环境中，我们仅向模型提供了基础工具链（Ghidra、GDB 调试器、测试验证框架及 C/C++ 与 Rust 编译器）与多智能体编排脚手架。内部模型自主调用分析接口去理解目标核心二进制文件的内部逻辑；随后将庞大的重构任务拆解并派发了多个子智能体，使用 <strong>Rust 语言</strong>逐一实现各个功能模块。每当新模块编写完成，工作流便向原版程序与重构模块输入相同的测试样本，对比两侧输出差异并迭代修正代码。</p>
+<p>实验的工程规模记录如下： 整个自主探索过程中，模型共调度并组织了 2000 个子智能体会话，累计生成了约 200 万行 Rust 实验代码，并沉淀了 10000 个自动化测试用例。</p>
+<p><img src="https://filecdn.minimax.chat/public/minimax-reverse-evaluation-01-1122555162d6-1795700597517.png?x-oss-process=image/format,webp" alt="模型调度关系图"></p>
+<p>模型自主递归调度子智能体，图中每一个节点是一个独立智能体配备独立沙箱环境</p>
+<p>最终，模型在隔离环境内完成了对某知名二进制分析软件的近似克隆。基准测试表明，重构模块在实现与原版输出高度对齐的基础上，得益于 Rust 的内存模型优势与架构重写，<strong>分析速度实现了一些提升。</strong></p>
+<p>为了验证生成代码在工程上的完整性与接口精度，我们通过以下三个测试场景进行了内部验证：</p>
+<h3>测试场景 1：主要功能对齐，支持 CLI 与 API 调用</h3>
+<p>模型将目标软件的底层反编译管线（反汇编、中间代码生成、数据流分析、控制流结构化、编译优化与伪代码生成）重构为独立的 Rust 核心库，并实现了一些效率提升。</p>
+<p>通过 CLI / API 调用实验重构引擎，对测试二进制样本进行反编译，并与目标软件基准的耗时与输出进行对比</p>
+<h3>测试场景 2：构建轻量级可视化 UI，验证端到端闭环</h3>
+<p>在完成底层核心重构后，模型进一步编写了一个轻量级的前端图形界面，将其与 Rust 反编译后端对接。分析人员可以直接加载测试二进制文件，在独立界面中进行交互式的函数浏览与伪代码审查，验证了从底层引擎到交互界面的端到端实现能力。</p>
+<p>实验版独立 UI 的交互演示，展示加载测试样本并与原版基准进行同屏比对</p>
+<h3>测试场景 3：二进制级接口兼容性验证——重编译核心共享库原位替换测试</h3>
+<p>为了严格检验模型对底层应用二进制接口、导出符号表及内部状态机的理解精度，我们进行了第三项测试：将模型用 Rust 重构的核心模块编译为共享库，并替换到原版程序的运行目录中，保留目标闭源软件的前端 GUI。这些共享库覆盖了目标闭源软件的核心功能，例如反汇编、反编译、编译优化与数据流分析。</p>
+<p>测试结果显示，<strong>载入实验替换后的宿主程序依然能够正常启动、加载二进制文件并顺利完成反编译工作。</strong> 这一结果证实，模型不仅在宏观功能上理解了目标系统，更在底层接口契约上实现了严格的二进制级兼容。</p>
+<h2>评估二：商业级虚拟化保护的自动化语义还原</h2>
+<p>第二项评估聚焦于广泛用于软件知识产权保护的<strong>代码混淆与虚拟化保护技术（如 VMProtect、Themida）</strong>。</p>
+<p>分析经过虚拟化保护的程序之所以极具挑战，是因为保护机制会将原本的原生机器指令翻译为私有的字节码，并嵌入自定义的虚拟解释器中执行。这会使原本几十行的核心逻辑膨胀为数万行缺乏直观语义线索、包含复杂算术变形与控制流平坦化的指令流。</p>
+<p>在内部测试集评估中，该模型在没有针对性人工提示的情况下，自主演化出了类似资深安全研究员的两阶段分析工作流：</p>
+<ul><li><strong>静态定位与动态追踪：</strong> 模型并未尝试在静态层面直接阅读数万行混淆指令，而是先调用静态工具定位虚拟机入口，随后自主编写 GDB 调试脚本运行测试样本。通过监控内存读写与寄存器状态的变化轨迹，模型从冗余指令中剥离出虚拟机负责核心计算的循环逻辑。</li><li><strong>迭代化简与等价收敛： </strong>针对混淆引入的混合布尔算术变形与复杂控制流，模型结合动态运行观测结果与符号推理，将膨胀的指令流逐步化简还原为高可读性的 C/C++ 源码，并通过对比测试样本与还原代码的输入输出，自主修正逻辑偏差直至完全通过验证器。</li></ul>
+<p><strong>测试集数据洞察：</strong></p>
+<ul><li>在我们构建的 100 个高难度虚拟化与混淆测试样本中，内部模型的<strong>单次自主还原成功率达到 70.00%</strong>；</li><li>当允许模型结合验证器反馈进行多轮探索（8 次采样）时，<strong>综合还原率提升至 94.00%</strong>；</li><li>其中，针对采用 <strong>VMProtect 3.x 与 Themida</strong> 保护的测试样本组，模型在无特定人工提示下的综合逻辑还原率<strong>超过 90.00%</strong>。</li></ul>
+<p>这表明，在具备动态调试环境与验证闭环的条件下，前沿模型已展现出极强的自动化反混淆能力。过去需要安全专家耗费数天手动分析的混淆样本，现可在数十分钟级的自动化流程中完成语义还原。</p>
+<h2>局限性与当前能力边界</h2>
+<p>我们需要客观、审慎地看待当前的评估结果，避免高估模型在真实复杂环境中的表现：</p>
+<ul><li><strong>复杂对抗机制下的成功率衰减：</strong>在针对多层嵌套虚拟化或深度结合了强反调试机制的样本测试中，模型在完全自主模式下的首次成功率会出现明显下降。有时动态抓取的运行轨迹数据量过大，会直接耗尽模型的上下文窗口，导致其陷入无效的脚本调试循环。</li><li><strong>完整产品级系统集成仍有缺口：</strong>尽管模型在实验中验证了核心功能的等价重构与共享库接口替换，但一款成熟的工业级商业软件包含极其庞大的外围生态、跨平台界面细节与长周期稳定性打磨。模型目前生成的仅是特定核心模块的实验性验证代码，距离脱离原版宿主、独立构建出同等成熟度的商业级产品仍有巨大差距。</li><li><strong>依赖定制化的工程脚手架：</strong>进行百万行代码级别的分析与重构，目前仍高度依赖定制化的工程脚手架将智能体严格限制在预设的分治与差分测试轨道内。</li></ul>
+<h2>负责任的评估声明、发布审慎性与行业共建</h2>
+<p>前沿大模型在二进制逆向领域的突破，既为恶意软件分析、历史遗留系统维护与底层漏洞审计带来了强大的生产力工具，也对传统的商业软件知识产权保护体系提出了全新的课题。作为技术研发方，我们始终将“负责任的 AI 发展”置于首位，并在此郑重声明：</p>
+<h3>1. 研究的测试产物会彻底销毁</h3>
+<p>本文所涉全部实验（包括对商业软件的等价重构验证与虚拟化脱壳测试）<strong>均严格限定为内部的发布前前沿风险评估</strong>。所有测试均在隔离环境中进行。 出于对相关软件厂商知识产权的最高尊重，<strong>本次评估过程中生成的全部重构代码、编译产物（如替换用的共享库）、中间分析脚本及逆向日志，均已在评估结束并记录统计指标后，从我们的物理存储介质中进行了不可逆的彻底销毁。</strong> 相关代码与产物从未、也绝不会以任何形式对外保留、分发或用于任何商业用途。</p>
+<h3>2. 审慎评估对外发布影响，并考虑在公开版本去除相关能力</h3>
+<p>需要明确的是，本次测试所使用的是<strong>内部版本</strong>，旨在探测底层技术的上限，并不代表公开部署模型的行为表现。 我们深刻认识到此类高阶逆向能力一旦无序开放可能对软件生态造成的冲击。因此，在推进模型的公开发布与商业化部署时，<strong>我们将极其审慎地评估并严格管控相关能力的开放边界。</strong></p>
+<h3>3. 携手软件工业界，共建 AI 时代的知识产权保护体系</h3>
+<p>闭源与静态混淆防线的弱化，并不意味着软件知识产权无法被保护，而是提示防御体系需要迎来代际升级——例如将核心高价值逻辑加速向云端（服务端）迁移、结合硬件级可信执行环境，以及研发针对大模型推理机制的动态对抗性保护方案。</p>
+<p>安全防御与知识产权保护从来不是单一企业的孤军奋战。<strong>我们非常愿意、并诚挚邀请广大商业软件开发商、软件保护与加固厂商以及安全学术机构与我们建立合作联系。</strong> 我们希望通过共享前沿模型在二进制安全评估中的研究洞察与测试基准，与软件工业界共同探讨在 AI 时代如何构建更稳固的软件架构与知识产权保护护城河。如果你对这一研究项目感兴趣，欢迎通过 <a href="mailto:developer@minimax.io">developer@minimax.io</a> 联系我们。</p>]]></content:encoded>
+    </item>
+    <item>
       <title>MiniMax M4</title>
       <link>https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-12-%E6%9C%88-3-%E6%97%A5</link>
       <guid isPermaLink="true">https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-12-%E6%9C%88-3-%E6%97%A5</guid>
       <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>一个起点，无限创造：从 H3 到 H3 Family，1472 个模型，1.48 亿次下载</title>
+      <link>https://www.minimax.cn/blog/minimax-h3-family</link>
+      <guid isPermaLink="true">https://www.minimax.cn/blog/minimax-h3-family</guid>
+      <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/90581223e930&amp;lang=zh">中文</a></p>
+<p>技术和生态之间差的那一步是开放——少数天才能发明技术、制造工具，但只有当人们开始分享技术、互相合作，从个体连成网络，创造力才能蓬勃发展，直至改变生活。</p>
+<p>AI 时代的生态始于开源。<strong>MiniMax H3 开源 100 天，开发者们将 1 个 H3 变成 1472 个 H3 衍生模型，对应 1472 种具体需求和用法，总下载量超过 1.48 亿次，平均每秒超 17 次。</strong>新的衍生模型仍在不断出现。</p>
+<p>H3 成为连接爱好者、开发者和商业公司的起点。英伟达、腾讯、阿里等全球头部科技公司，fal、Suno、HeyGen、Pika、Creatify 等头部 AI 应用与平台公司，以及麻省理工学院、新加坡国立大学、香港理工大学等高校研究团队从不同方向再训练了 H3 衍生模型，全球十余家头部公司已和 MiniMax 开展授权合作，为电商、游戏、影视、动漫、短剧、工业设计等多领域升级生产力基座。</p>
+<p>今天，我们向大家介绍 H3 Family，包括 H3 和 H3-Image 系列旗舰模型与多个扩展模型。其中，旗舰模型可直接在 MiniMax 开放平台、MiniMax Code 等平台使用，部分扩展模型可通过 MiniMax 国际开放平台调用。</p>
+<p>我们将持续开源并支持开发者在 H3 系列模型上继续创造，共同打造 AI 时代多模态创作的代表性社区。感谢每一位用户和开发者的信任、创意和付出。</p>
+<h2><strong>旗舰模型：更强、更快、更多样</strong></h2>
+<h3><strong>MiniMax H3：</strong></h3>
+<p>画质优先，适配高品质商业创作</p>
+<p>输出分辨率：2K/768P；价格：0.5 元/秒起</p>
+<p>你可以对它“许愿式”创作。H3 能理解模糊的灵感，明白广告的“极简时尚”、电影的“悬疑宿命”、动画的“国风”等，分辨“愤怒、委屈、不甘”等情绪的细微差别，根据人物设定、合理延伸剧情，并用最高 2K 画质展现。</p>
+<p>它同时能严格遵循指令，做精确、连续调整，比如保留整体画面，只换掉其中的人、衣服、物品或一处光影，让创作者可以持续打磨作品。</p>
+<h3><strong>MiniMax H3-Highspeed：</strong></h3>
+<p>日常、大规模商业创作的首选</p>
+<p>输出分辨率：768P/480P；价格：0.26 元/秒起</p>
+<p>兼顾效果、交付速度、制作成本和稳定性。平均情况下，H3-Highspeed 生成 5 秒钟视频用时约 11 秒；15 秒内的视频从输入指令到完成，最多用时 1 分钟；支持制作最长 30 秒的视频。</p>
+<p>我们和生态伙伴优化了推理成本，对电商、游戏、动效、真人广告等需要长期、大规模素材的行业来说，它能以更低成本批量制作且保证输出效果，像身边靠谱的同事一样支持日常工作。</p>
+<h3><strong>MiniMax H3-Lite：</strong></h3>
+<p>更低成本，畅享创意探索</p>
+<p>输出分辨率：768P/480P；价格：0.16 元/秒起</p>
+<p>在特定硬件条件下，它生成一段 5 秒 768P 视频约需 8 秒，价格约 1.3 元，大批量使用价格更低。</p>
+<p>快速和性价比意味着更高效率——创作前期，用更少时间和成本测试多个创意，比较效果，再决定制作方向。它也适合处理、制作大量重复的商业素材，比如为同一商品生成几十种不同场景的广告，或让不同角色演绎相似剧情。</p>
+<h3><strong>MiniMax H3-Image：</strong></h3>
+<p>速度快、质量高、指令遵循强</p>
+<p>价格：25 元/百万 tokens</p>
+<p><img src="https://filecdn.minimax.chat/public/h3-family-04-1795536000000-1795533542661.gif" alt="H3 Family 动图示例"></p>
+<p>画面质量够高、开源模型中指令遵循能力最强，同时支持最多 16 张参考图片，细节丰富、真实感强，而且性价比够高——和市面主流模型比，150%-200% 的速度、50%-70% 的价格。</p>
+<h3><strong>MiniMax H3-Image Highspeed：</strong></h3>
+<p>4K 图像 10 秒生成</p>
+<p>价格：50 元/百万 tokens</p>
+<p><img src="https://filecdn.minimax.chat/public/h3-family-05-1795536000000-1795533544520.webp" alt="H3 Family 图集示例"><img src="https://filecdn.minimax.chat/public/h3-family-06-1795536000000-1795533546125.webp" alt="H3 Family 图集示例"><img src="https://filecdn.minimax.chat/public/h3-family-07-1795536000000-1795533546802.webp" alt="H3 Family 图集示例"><img src="https://filecdn.minimax.chat/public/h3-family-08-1795536000000-1795533536179.webp" alt="H3 Family 图集示例"><img src="https://filecdn.minimax.chat/public/h3-family-09-1795536000000-1795533546808.webp" alt="H3 Family 图集示例"><img src="https://filecdn.minimax.chat/public/h3-family-10-1795536000000-1795533547364.webp" alt="H3 Family 图集示例"></p>
+<p>（滑动查看更多图片）</p>
+<p>Highspeed 模式下，H3-Image 生成一张 4K 图像最快不到 10 秒，速度是同档位主流模型的 3-4 倍，让 4K 图像可以被用在日常工作中。</p>
+<h2><strong>扩展模型：细分需求也能找到解决方案</strong></h2>
+<h3><strong>fal：H3 Max</strong></h3>
+<p>5 秒 768P 的视频，生成用时不到 3 秒，且重点训练了模型对提示词的遵循能力——既快又“听话”。</p>
+<h3><strong>fal：H3-Max Turbo</strong></h3>
+<p>比 H3 Max 的生成速度再快一倍——可以实时互动、在线试穿、无限流直播、做推理游戏……能做的也许比想到的更多。</p>
+<h3><strong>MachGen：MiniMax H3</strong></h3>
+<p>在 MachGen 的托管环境下，用户可以更快地预览效果，通过自定义 LoRA 定制画风。</p>
+<h3><strong>Nunchux AI：MiniMax-H3-Fast (Radical Speed) </strong></h3>
+<p><img src="https://filecdn.minimax.chat/public/h3-family-14-1795536000000-1795533557931.gif" alt="H3 Family 动图示例"></p>
+<p>与硬件厂商联合优化后，15 秒 768P 视频生成约 6.5 秒，适合需要多次尝试、修改的创作。</p>
+<h3><strong>RunningHub：MiniMax H3 RH</strong></h3>
+<p>MiniMax H3 RH 很适合短剧、漫剧、电商等行业——特长是在复杂、连续长镜头中，让某个角色、场景和故事连贯一致。</p>
+<h3><strong>HeyGen：Video 1 </strong></h3>
+<p>HeyGen 目前最大的业务是数字人，这让他们更注重电商等场景：模型可以一次生成有画面、对白、音效的完整视频，最长 30 秒。</p>
+<h3>Utopai Studios：Utopai X</h3>
+<p><img src="https://filecdn.minimax.chat/public/h3-family-17-1795536000000-1795533569390.gif" alt="H3 Family 动图示例"></p>
+<p>一个在电影工作室内开发、专为电影制作的模型，尤其关注光照、动作符合物理规律。</p>
+<h3><strong>Suno：H3 Move</strong></h3>
+<p>全球头部 AI 音乐平台 Suno 专门为音乐视频开发的工具——结合歌曲风格、歌词，生成一段完美匹配的对口型视频，或优雅、怪诞、空灵、现代……的 MV。</p>
+<h3><strong>Creatify：Boreal-H3 </strong></h3>
+<p>Boreal-H3 是一个专门为了电商广告训练的模型——最在意画面中的产品、使用效果、模特形象和口音等。</p>
+<h3><strong>Pika：H3 Flex</strong></h3>
+<p><img src="https://filecdn.minimax.chat/public/h3-family-20-1795536000000-1795533581456.gif" alt="H3 Family 动图示例"></p>
+<p>Pika H3 Flex 模型可以实现 6 步出片，精细调整运镜、动作或音效，适合广告或短片制作者。</p>
+<h3><strong>LightX2V / ModelTC：MiniMax-H3 Turbo</strong></h3>
+<p><img src="https://filecdn.minimax.chat/public/h3-family-21-1795536000000-1795533588917.gif" alt="H3 Family 动图示例"></p>
+<p>MiniMax-H3 Turbo 把视频生成的步骤压缩到 4 步或 8 步，可以本地部署，适合不想多等待、有部署环境的专业用户。</p>
+<h3>Akatz Labs：Character Swap V1.5</h3>
+<p><img src="https://filecdn.minimax.chat/public/h3-family-22-1795536000000-1795533596097.gif" alt="H3 Family 动图示例"></p>
+<p>Character Swap 在 H3 的基础上专门强化了局部替换能力，基本只用来做一件事：指定视频中需要替换的人物，让参考角色跟随原视频中的动作和表情表演，其他场景不变。</p>
+<p><strong>以上这些各有特色，在垂类场景表现突出的第三方与社区模型均可通过 MiniMax 开放平台调用。我们在 H3 Family 集合页中展示了更多基于 H3 的实践案例：</strong><a href="https://www.minimax.cn/h3-family"><strong>https://www.minimax.cn/h3-family</strong></a></p>
+<p><strong>从一个 H3 到 H3 Family，我们体会到一项新的技术帮助人们创造，创造的体验也让技术不断改进，H3 Family 也正是在这些体验和反馈中成长起来的。</strong></p>
+<p>我们会继续招募基于 H3 的衍生模型加入“H3 Family”。合作面向全球开发者和公司，如果你对数字人、影视、电商、游戏等各种视频生成应用场景有新想法，欢迎基于 H3 开发定制模型，并在<a href="https://platform.minimax.cn/console/contact">https://platform.minimax.cn/console/contact</a>网页中填写报名表成为我们的合作伙伴，也可以通过社区交流群等各类渠道，分享你的想法和需求，成为生态中的一员。</p>
+<p>我们会继续开源模型、改进工具，让个人更轻松地表达想法，让团队和行业更高效地解决真实商业问题，让多模态开源生态的繁荣能惠及更多人。</p>
+<p>万维网发明 25 周年时，发明者蒂姆·伯纳斯－李博士说，他期待“What you create is limited only by your imagination（除了想象力，创造应无所限制）。”</p>
+<p><strong>我们期待与用户一起创造“创造的工具”，让技术、开放和想象力将我们带至更广阔的世界，直至 AGI 实现。</strong></p>
+<p>Intelligence with Everyone.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>评估 MiniMax 内部模型的密码分析能力</title>
+      <link>https://www.minimax.cn/blog/practical-cryptanalysis-with-minimaxs-latest-internal-model</link>
+      <guid isPermaLink="true">https://www.minimax.cn/blog/practical-cryptanalysis-with-minimaxs-latest-internal-model</guid>
+      <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/85198ed6568f&amp;lang=zh">中文</a></p>
+<p>我们的研究团队利用 MiniMax 最新内部模型对现代密码方案开展了系统性的自动化密码分析，发掘出多处此前未知的算法构造缺陷，并将多项原本停留在理论的攻击，<strong>推进到秒级至分钟级的高效破解</strong>。</p>
+<p>相关突破主要涵盖三个方面：<strong>第一</strong>，针对历届 NIST 国际密码标准化竞赛，该内部模型首次攻破了多个此前 <strong>尚无已知实际攻击 的候选算法</strong>；<strong>第二</strong>，我们将分析范围拓展至近年发表于国际密码学顶会、顶刊的论文及竞赛优胜方案，对多个历经同行评审的前沿密码构造实现了高效的认证密文伪造或密钥恢复，并刷新了新型分组密码的最高破解轮数纪录；<strong>第三</strong>，该模型在求解作为公钥密码体系基石的经典数学困难问题时，展现出将密码学算法隐含代数结构的挖掘与系统级工程优化相结合的能力，在国际公开挑战赛中首次攻克了数十个此前尚无公开解的高阶挑战实例，并与当前最优的求解算法相比实现了数百至数万倍的实测加速。</p>
+<h4>什么是密码分析？</h4>
+<p>从网络通信、金融交易到底层基础设施，现代数字世界的安全运转，皆系于密码算法的可靠性。</p>
+<p>不同于寻找由编程疏忽导致的常规软件漏洞，密码分析是旨在检验算法安全性的一场“明牌博弈”。现代密码算法的数学原理与实现源码完全公开，其安全边界纯粹由计算复杂度决定；而密码分析要做的，正是直面这些公开的严密代数结构，从中找出能够绕过算力壁垒、大幅降低计算复杂度的底层数学弱点。</p>
+<p>这对大模型的深度推理与工程能力提出了极其严苛的双重考验。在密码分析中，模型不能只停留在纸面上的理论推演和复杂度估算，更必须将长达数百步的数学推导，转化为可实际运行的攻击代码，在有限算力下算出最终答案。</p>
+<p>这是一条“零容错”的漫长链路：上百步代数推导中错一个正负号，或是几千行代码里偏一个比特，最终输出的都只能是一堆毫无意义的乱码。<strong>没有模糊的中间态，跑通代码即证明一切</strong>——这种绝对客观的验证标准，使密码分析成为了衡量大模型长程推理与科学探索能力的理想试炼场。</p>
+<h4>一、攻破历届 NIST 竞赛中“无已知实际破解”的候选算法</h4>
+<p>评估大模型是否具备实质性的密码分析能力，核心难点在于分清模型究竟是在<strong>复现记忆中的文献知识，还是在进行独立的原创推导</strong>。由苏黎世联邦理工学院（ETH Zurich）、Anthropic 等机构联合构建的 <strong>CryptanalysisBench</strong>（NeurIPS 2026），为此提供了严格的评测基准。该基准收录了美国国家标准与技术研究院（NIST）四大密码标准化竞赛中的参赛算法，涵盖 AES、SHA-3、轻量级密码和后量子密码。其中，Tier 1 包含 49 个已知存在实用攻击的密码方案；Tier 2 则收录了142个经过密码学界公开评估、但尚无已知实用攻击的候选方案。</p>
+<p>在与原论文一致的环境中，我们重点考察了该内部模型在 Tier 2 未知攻击场景下的表现。复盘其独立解题轨迹发现，该模型已能够直接从底层数学层面剖析并实质性攻克多个 NIST 候选方案，以下为代表性案例：</p>
+<ul><li><strong>Waterfall-256 ， NIST SHA-3 哈希标准化竞赛候选算法：</strong>自提交以来，学术界对该算法的分析仅停留在理论复杂度推导，从未真正构造出实际的碰撞消息对；该内部模型在零提示盲测中实现了针对该算法的首个实用碰撞攻击，在单核 CPU 上仅用 0.045 秒即可生成其全部输出长度版本下的真实碰撞实例。</li><li><strong>Blender-256 ，NIST SHA-3 哈希标准化竞赛候选算法：</strong>自提交以来，学界始终未能攻克该算法的全轮碰撞，而以往的参评模型也只能借助 C 语言实现的 64 位字宽问题完成非预期绕过；该内部模型除了能发现此类代码兼容问题外，更直接从底层数学构造上破解了算法本身，在单核 CPU 上仅用 0.36～2.3 秒即可找到全轮有效碰撞。</li><li><strong>LOCKER 与 ROLLO-I ， NIST 后量子密码标准化竞赛候选方案：</strong>面对底层的“秩度量译码”难题，学术界此前尚无针对其完整参数的实际密钥恢复攻击；该内部模型除了能发现原代码的缓冲区问题外，更在修复代码后正面攻克了底层数学难题，将求解矩阵规模从 42 PB 极限压缩至 58 MB，仅用 2 秒即恢复出共享密钥并攻破 LOCKER 全部参数集；对于晋级第二轮的 ROLLO-I-128 ，在单核上也仅需约 6 秒便能从公钥恢复出等价私钥。</li></ul>
+<p>除数学构造外，在代码实现层面，该内部模型也在对 Tier 2 密码算法的源码审计中，独立发现了十余处此前未知的严重实现问题：</p>
+<ul><li><strong>DRS ， NIST 后量子密码竞赛第一轮格签名方案：</strong>其官方实现的验签逻辑缺陷此前未被学界发现；该模型发现其误将逻辑与（&amp;&amp;）写为按位与（&amp;）的代码缺陷，借此直接绕过安全检查，0 次查询、仅用 0.1～0.8 秒即可在全参数集上完成签名伪造。</li><li><strong>RQC-128 与 LAC-128 ， NIST 后量子密码竞赛第二轮晋级方案：</strong>两者的官方参考实现历经两轮公开检验，此前均未报告相关实现缺陷；该模型首次发现并利用 RQC-128 的随机数采样泄露缺陷，仅用 0.41 秒即可从密文中直接恢复明文，同时发现 LAC-128 在解密失败分支中漏拷密文、将未初始化内存哈希进密钥等缺陷，直接破坏了其选择密文安全性。</li><li><strong>KCL、LEDAkem（NIST 后量子候选方案）与 ISAP（NIST 轻量级密码决赛方案）：</strong>这些方案的官方代码库在此前的学界审计中均未报告相关实现缺陷；该模型独立发现了 KCL 种子截断与 LEDAkem 参数宏传错等导致安全强度骤降的问题，以及 ISAP、Shamash、QC-MDPC KEM、REMUS-N1、ForkAE 等参考实现中的核心轮次跳过、采样污染与内存越界等问题。</li></ul>
+<h4>二、 走向学术前沿：对近年密码学顶会及竞赛优胜算法的新结果</h4>
+<p>CryptanalysisBench Tier2 中的算法主要源于过往标准化竞赛最终落选的候选方案。这自然引出了一个问题：<strong>那些近年来发表于国际密码学顶级会议和期刊、经过严格同行评审的前沿密码算法，乃至某些密码学竞赛中的优胜方案，是否也存在人类专家尚未发现的安全问题？</strong>为此，我们设计了一套自动化密码分析框架，对这两类高规格密码方案展开了系统性的独立分析。</p>
+<p>这些前沿方案往往引入了更新型的代数结构，且原论文通常已针对差分、线性以及代数分析等主流攻击对方案的实际安全强度进行评估，并附有严格的安全下界或者安全归约的证明。面对这些复杂的新型设计，该模型依然能够通过深入的数学推演，识别出原方案中安全性证明的疏漏，或发现人工审查难以覆盖的组合盲区。更重要的是，模型能将这些新发现的理论弱点转化为可执行的攻击程序，在标准安全场景下<strong>实际攻破了以下前沿算法：</strong></p>
+<ul><li><strong>COLM ，国际 CAESAR 认证加密竞赛最终优胜方案：</strong>该方案历经五年国际严苛评选，具备极高的理论安全强度,最终发表于密码学顶刊 Journal of Cryptology 2024。自胜出以来，学术界在标准安全模型下从未发现任何实质性的安全威胁；该内部模型首次发掘出该方案底层代数结构中的隐蔽缺陷，在不依赖任何解密反馈的条件下，构造出全新的认证伪造攻击，仅需 2 次加密查询即可伪造出新的合法密文。</li><li><strong>SBC-VOLE ，密码学顶会 ASIACRYPT 2025 的高性能后量子数字签名方案：</strong>该方案是目前性能优异的新兴后量子签名设计方案，论文给出了严密的安全性证明，此前学界尚未发现针对该方案的实用攻击；该模型发现其为压缩签名尺寸而引入的底层设计存在安全问题，并基于此构造了密钥恢复攻击；在官方源码的全部 6 组参数配置与两种实现变体上，仅需 1 个已知签名、用时 0.06 秒即可完全恢复出完整私钥。</li><li><strong>ARADI ，美国国家安全局（NSA）于 2024 年发布的低延迟内存加密算法：</strong>该算法因未公开参数设计准则而引发国际密码学界密集分析，但此前学界针对其实用级密钥恢复最高仅推进至 5 轮；该模型从其公开的算法常数中挖掘出新的代数结构，在单核 CPU 上将实用密钥恢复推进至 8 轮（恢复完整主密钥仅需 2.4～16.0 秒），并全面刷新了 9 至 12 轮的理论攻击纪录。</li></ul>
+<h4>三、 挑战公钥密码的基石：优化经典数学困难问题的求解算法</h4>
+<p>前两部分主要关注具体密码方案在结构设计或安全证明中的问题。这也引出了一个更深层的问题：<strong>如果一个密码体制没有可利用的设计缺陷，其安全性完全归约到经过数十年研究的经典数学困难问题上，模型还能否找到更高效的底层求解算法？</strong>在公钥密码学尤其是后量子密码中，编码、格和多变量等领域的经典数学难题是许多密码方案的安全基础。为评估这些问题的实际求解难度，国际密码学界设立了一系列公开挑战赛，通过难度逐步提高的算例，持续检验现有算法与算力的极限，并为 NIST 后量子密码标准的参数设定提供依据。</p>
+<p>面对这类直接考验底层求解能力的挑战，MiniMax 内部模型展现出了将底层代数结构化简与系统级工程优化深度结合的能力。对于传统算法需要消耗海量内存或长时间占用超算资源的公开算例，该内部模型通过挖掘数学结构中的隐藏性质，大幅压缩搜索空间，并针对现代 CPU 架构优化算法实现。借助这些改进，该模型在国际权威挑战赛中刷新了此前密码学顶会论文和多卡 GPU 集群方案报告的求解纪录，并首次攻克了数十个尚无公开解的高阶挑战实例：</p>
+<ul><li><strong>TII McEliece </strong>国际密钥恢复挑战赛是衡量后量子密码核心数学问题实际安全边界的权威基准。其底层困难问题已有近五十年历史，也是 NIST 后量子候选方案 Classic McEliece 的数学基础。此前，国际学界与前沿 AI 团队受计算复杂度限制，始终未能实际攻破其中大量高阶挑战。该内部模型提出了新的代数恢复框架，底层方程组规模的压缩倍数最高达到 <strong>6.59 倍</strong>，并在官方挑战库中累计恢复了<strong> 94 个挑战实例的私钥</strong>，其中 <strong>55 个高阶实例为首次攻破</strong>。在已有公开纪录的挑战上，该模型使用单台 64 核 CPU 服务器，仅用<strong> 1.80～5.36 秒</strong>便完成了实际破解。与 CRYPTO 2026 最新论文纪录（9.20 小时）及此前 Anthropic 的多卡 GPU 集群方案相比，实测求解加速达到 <strong>6,180 倍至 43,400 倍</strong>。</li><li><strong>HAWK</strong> 发表于密码学顶会 ASIACRYPT 2022，曾晋级 NIST 后量子附加数字签名标准征集第三轮。此前，Anthropic 研究团队使用 96 核服务器，耗时 3 小时 42 分钟攻破了其挑战参数 HAWK-256 底层的格同构困难问题，促使设计团队随后宣布退出 NIST 竞赛。在此基础上，该内部模型从数学结构和算法实现两方面进一步优化此格同构困难问题的求解算法。相较于 Anthropic 的分析结果，该模型的优化求解算法将 HAWK 全参数的安全强度估计进一步降低了 <strong>9.3 至 23.8 比特</strong>，并在单核 CPU 上仅用<strong> 30 分钟</strong>便恢复出等价私钥。按 CPU 核时折算，相比 Anthropic 的 96 核方案，求解效率提升约<strong> 690 倍</strong>。</li></ul>
+<h4>与学术社区的协作与披露</h4>
+<p>随着语言模型开始自主产出新的密码分析结果，研究工作的瓶颈正逐渐从如何寻找潜在的攻击路径转向如何高效地验证和评估这些新发现的有效性。尽管密码分析任务自带代码侧的客观验证环境，但对于前沿算法安全边际的重新界定，依然离不开人类密码学专家的审视与探讨。</p>
+<p>本次研究聚焦于学术前沿方案、历史竞赛候选设计与公开参数挑战，相关发现不影响现行主流密码标准的安全性。</p>
+<p>遵循负责任的科学研究与安全披露原则，我们已提前将分析结果同步给相关方案的作者，并将上述实验中由 MiniMax 内部模型生成的推理轨迹加以整理与验证，以技术报告和代码的形式公开至：<a href="https://github.com/MiniMax-AI/Research">https://github.com/MiniMax-AI/Research</a>。</p>
+<p>同时，我们也十分欢迎密码学与安全领域的学者、开发者测试和使用该内部模型，与我们共同探索自动化密码分析的能力边界。可以将您的身份信息与研究背景发送至邮箱：<a href="mailto:developer@minimax.io">developer@minimax.io</a> 提交测试申请，我们将为符合条件的学者、开发者提供测试通道。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>MiniMax H3-Image 开源：让 4K 图像生成进入 10 秒时代</title>
+      <link>https://www.minimax.cn/blog/minimax-h3-image</link>
+      <guid isPermaLink="true">https://www.minimax.cn/blog/minimax-h3-image</guid>
+      <pubDate>Fri, 20 Nov 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/d493ddc6fdca&amp;lang=zh">中文</a></p>
+<p><img src="https://filecdn.minimax.chat/public/h3-image-cover-1794323228475.jpg?x-oss-process=image/format,webp" alt="MiniMax H3-Image"></p>
+<p>今天，我们正式发布 MiniMax H3-Image 并开放权重。这是一款衍生自 H3 的图像生成模型，其具备文本生成图像、图像参考和图像编辑能力。它能够在 10 秒内生成一张 4096 x 4096 像素、约 16 MP（4K）的高分辨率图像，同时呈现丰富、真实的细节，并具备优秀的指令遵循和多参考图理解能力。</p>
+<p>在 H3 预训练赋予的广泛图像能力基础上，H3-Image 进一步强化了整个后训练链路，在数据、强化学习、步数压缩、PE、部署优化等方面做了许多扎实的工作，这些工作的组合使得 MiniMax H3-image <strong>同时</strong>具备了<strong>速度、画面质量、指令遵循三个方面的竞争力</strong>：</p>
+<ul><li>相比于主流的一百万像素或者四百万像素，一千六百万像素（4K，4096×4096）的图片在细节上具备显著优势。MiniMax H3-Image 可以在 10s 内生成 4K 的高规格图像，速度可达市面主流水平的 5 倍。<strong>这使得 4K 的日常创作成为可能。</strong></li><li>画面细节和真实感可以显著拓宽模型的使用范围。有别于常见的“AI 感”，H3-Image 能够提供丰富的画面细节和极强的真实感。<strong>我们希望进一步缩小 AI 生成图像与真实视觉世界之间的距离。</strong></li><li>指令遵循能力可以提升创作的上限：高质量的图像生成，不只是让画面好看，更重要的是让创作者能够表达和实现自己的意图。<strong>我们提供了开源模型中最强的指令遵循能力并最多支持 16 张参考图片。</strong></li></ul>
+<p>为了促进开源社区的繁荣和技术的共享，也为了方便创作者自由定制独特的模型，我们同 H3 一样坚持<strong>开放权重</strong>的策略。我们希望 MiniMax H3-Image 能变成图像生成领域缩小开源模型与顶尖闭源模型差距的起点，也期待看到更多开发者、创作者和研究者加入，一起探索下一代视觉创作的可能性。</p>
+<p>除了开放模型权重，我们还通过 <strong>MiniMax 开放平台、MiniMax Code</strong> 和 <strong>MiniMax 海螺</strong>，提供稳定、高质量的 H3-Image 图像生成服务。在生成速度上，H3-Image 标准模式的速度是市面上主流工具的 1.5-2 倍，Highspeed 模式则可达到 3–4 倍，显著提升创作效率。与此同时，H3-Image 的价格仅为同档位主流工具的 50%–70%，让高质量图像生成更具性价比。</p>
+<p><img src="https://filecdn.minimax.chat/public/h3-image-body-1-1794323228475.png?x-oss-process=image/format,webp" alt="H3-Image 在不同清晰度与参考图数量下的模型耗时对比"></p>
+<p>为了让更多用户体验高质量图像生成能力，<strong>我们将在发布首周，针对 4K 及以上规格的生成请求，提供官方价格的五折优惠。</strong></p>
+<p><img src="https://filecdn.minimax.chat/public/h3-image-body-2-1794323228475.png?x-oss-process=image/format,webp" alt="H3-Image 单张生成费用参考"></p>
+<p>Hugging Face: <a href="https://huggingface.co/MiniMaxAI/MiniMax-H3-Image">https://huggingface.co/MiniMaxAI/MiniMax-H3-Image</a></p>
+<p>API: <a href="https://platform.minimax.cn/docs/guides/image-generation">https://platform.minimax.cn/docs/guides/image-generation</a></p>
+<p>MiniMax Code: <a href="https://code.minimax.cn/about">https://code.minimax.cn/about</a></p>
+<p>希望 H3-Image 能够给更多人的日常生活、工作带来便利，我们也会持续构建更强有力的工具来帮助普惠 AGI 的实现。</p>
+<p>Intelligence with Everyone.</p>]]></content:encoded>
     </item>
     <item>
       <title>MiniMax H3 Image</title>
@@ -34,7 +674,7 @@
       <title>插件即应用：MiniMax Code Mini App 正式发布</title>
       <link>https://www.minimax.cn/blog/minimax-code-mini-app-1792650729</link>
       <guid isPermaLink="true">https://www.minimax.cn/blog/minimax-code-mini-app-1792650729</guid>
-      <pubDate>Thu, 22 Oct 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/45257a52d9c2&amp;lang=zh">中文</a></p>
 <p>Mini App 是一种带前端和后端、可以长期运行的应用，以插件形式安装，能和 Agent 互相调用，让 Agent 干的活留在一个一直在跑的页面上。</p>
 <p><img src="https://filecdn.minimax.chat/public/minimax-code-mini-app-cn-cover-1-1792651248999.jpg?x-oss-process=image/format,webp" alt="封面：一只手把卡片放进由股市看板、3D 模型、地图和对话等 Mini App 组成的拼图，一条线连到 Agent"></p>
@@ -64,20 +704,10 @@
 <p>需要 Mini App 还没有的运行时能力，可以到开源社区置顶的<a href="https://github.com/MiniMax-AI/MiniMax-Code-MiniApps/issues/9">能力许愿单</a>留言。</p>]]></content:encoded>
     </item>
     <item>
-      <title>MiniMax M3.1 Flash</title>
-      <link>https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-10-%E6%9C%88-19-%E6%97%A5</link>
-      <guid isPermaLink="true">https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-10-%E6%9C%88-19-%E6%97%A5</guid>
-      <pubDate>Mon, 19 Oct 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/e7183b033fd4&amp;lang=zh">中文</a></p>
-<h2>2026 年 10 月 19 日</h2>
-<h2>MiniMax M3.1 Flash</h2>
-<p>一个面向真实工作的日常高效主力模型</p>]]></content:encoded>
-    </item>
-    <item>
       <title>MiniMax M3.1 Flash：重新定义 Agent 的性能与成本</title>
       <link>https://www.minimax.cn/blog/minimax-m31f</link>
       <guid isPermaLink="true">https://www.minimax.cn/blog/minimax-m31f</guid>
-      <pubDate>Mon, 19 Oct 2026 00:00:00 +0000</pubDate>
+      <pubDate>Thu, 22 Oct 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/52a6db02c820&amp;lang=zh">中文</a></p>
 <p>今天，我们正式更新 <strong>MiniMax M3.1 Flash</strong>。</p>
 <p>此前以匿名身份处理了超过 200T Token 的 Space Bunny 🐰，正是 MiniMax M3.1 Flash 的早期版本。</p>
@@ -110,10 +740,20 @@
 <p>Intelligence with Everyone.</p>]]></content:encoded>
     </item>
     <item>
+      <title>MiniMax M3.1 Flash</title>
+      <link>https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-10-%E6%9C%88-19-%E6%97%A5</link>
+      <guid isPermaLink="true">https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-10-%E6%9C%88-19-%E6%97%A5</guid>
+      <pubDate>Mon, 19 Oct 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/e7183b033fd4&amp;lang=zh">中文</a></p>
+<h2>2026 年 10 月 19 日</h2>
+<h2>MiniMax M3.1 Flash</h2>
+<p>一个面向真实工作的日常高效主力模型</p>]]></content:encoded>
+    </item>
+    <item>
       <title>MiniMax Music 3.0：新一代开放权重、生产级全能音乐模型</title>
       <link>https://www.minimax.cn/blog/minimax-music-3-0-cn</link>
       <guid isPermaLink="true">https://www.minimax.cn/blog/minimax-music-3-0-cn</guid>
-      <pubDate>Thu, 13 Aug 2026 00:00:00 +0000</pubDate>
+      <pubDate>Mon, 19 Oct 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/31f1c996080f&amp;lang=zh">中文</a></p>
 <h1>MiniMax Music 3.0：新一代开放权重、生产级全能音乐模型</h1>
 <p>今天，我们正式推出新一代音乐生成模型 MiniMax Music 3.0。只需提供一个创意想法和可选的歌词，模型即可在一次生成中完成作曲、编曲、演唱与制作，创作出一首完整的歌曲。</p>
@@ -157,20 +797,10 @@
 <p>从创作意图到歌曲结构，从局部声学细节到最终声音呈现，Music 3.0 让音乐生成从“生成一段合理的音频”，进一步迈向“实现一套完整、连贯的创作构想”。期待听见你的创作。</p>]]></content:encoded>
     </item>
     <item>
-      <title>MiniMax H3</title>
-      <link>https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-7-%E6%9C%88-31-%E6%97%A5</link>
-      <guid isPermaLink="true">https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-7-%E6%9C%88-31-%E6%97%A5</guid>
-      <pubDate>Fri, 31 Jul 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/2a96af11bec7&amp;lang=zh">中文</a></p>
-<h2>2026 年 7 月 31 日</h2>
-<h2>MiniMax H3</h2>
-<p>新一代开放通用多模态视频模型，面向由文本、图像、视频与声音共同构成的多模态上下文，统一理解创作意图，完成更加自然、连贯的生成与表达。</p>]]></content:encoded>
-    </item>
-    <item>
       <title>MiniMax H3：打破任务和模态的边界</title>
       <link>https://www.minimax.cn/blog/minimax-h3</link>
       <guid isPermaLink="true">https://www.minimax.cn/blog/minimax-h3</guid>
-      <pubDate>Fri, 31 Jul 2026 00:00:00 +0000</pubDate>
+      <pubDate>Thu, 13 Aug 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/bf3f86e38051&amp;lang=zh">中文</a></p>
 <p>今天，我们正式发布 MiniMax H3。这是一款通用的全模态生成模型，支持对文本、图像、视频、声音组成的多模态上下文的统一理解能力、能够输出具备原生双声道的音视频，最高可支持 15s 2K 分辨率。</p>
 <p>根据前期的邀测反馈，MiniMax H3 具备商用级的多场景内容生成能力，在指令遵循、文字与品牌信息呈现、V2V Motion Transfer（视频到视频动作迁移）等方面表现出色，可实现精准、可控的多模态内容编辑与生成，广泛适用于广告、品牌、电商、产品设计、UI/UX、游戏等商业场景。</p>
@@ -220,90 +850,20 @@
 <p>Intelligence with Everyone.</p>]]></content:encoded>
     </item>
     <item>
-      <title>Music-3.0</title>
-      <link>https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-7-%E6%9C%88-16-%E6%97%A5</link>
-      <guid isPermaLink="true">https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-7-%E6%9C%88-16-%E6%97%A5</guid>
-      <pubDate>Thu, 16 Jul 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/e8be9baff8ea&amp;lang=zh">中文</a></p>
-<h2>2026 年 7 月 16 日</h2>
-<h2>Music-3.0</h2>
-<p>即刻体验全新音乐生成能力</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>MiniMax M3：前沿 Coding 能力，1M 上下文，原生多模态，一个模型全给你</title>
-      <link>https://www.minimax.cn/blog/minimax-m3</link>
-      <guid isPermaLink="true">https://www.minimax.cn/blog/minimax-m3</guid>
-      <pubDate>Tue, 09 Jun 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：MiniMax M3：前沿 Coding 能力，1M上下文，原生多模态，一个模型全给你</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/af0dbeb499b0&amp;lang=zh">中文</a></p>
-<p>MiniMax M3 今日正式发布。</p>
-<p>MiniMax M3 在编程和智能体等专业任务上达到了前沿的能力。它使用了我们提出的全新注意力架构 MSA （MiniMax Sparse Attention ），最高支持 1M 超长上下文。 如外界所期待的那样，它也是一个原生多模态模型，支持图片和视频的输入，并能操作电脑桌面。</p>
-<p>这三种能力是海外闭源前沿模型所必须拥有的。M3 是国内第一个齐备这些要素的模型，也是目前唯一的开源模型。</p>
-<p>在 Coding 能力方面，M3 相比 M2 显著增强，在 bugfix、前后端、性能优化等方面均接近海外闭源模型。 在 Agentic 能力方面，M3 在办公常用的搜索、Office 能力上表现突出，并在金融领域变得初步可用。</p>
-<p>你可以在 MiniMax Code， Token Plan 和我们的 API 服务中第一时间体验到 MiniMax M3。</p>
-<h3>MSA：结构创新带来 Context Scaling</h3>
-<p>在设计 MiniMax M3 模型时，解决更复杂的 Agent 任务是它最重要的目标之一，而其中最大挑战就包括 context scaling。要实现真正的改变，必须从最底层的注意力机制入手，避开全注意力机制计算复杂度平方级增长的“先天缺陷”。</p>
-<p>MSA 是一个简洁且易于扩展的全新稀疏注意力架构，它给 M3 带来了 1M 的上下文窗口，并让 context 真正成为又一个可被 scale 的维度。</p>
-<p>稀疏注意力机制普遍通过增加一个初筛阶段来避免复杂度爆炸问题。与 DSA 和 MoBA 等方案相比，MSA 可以更精确为 KV 分块，实现更高的有效上下文覆盖。</p>
-<p>同时，我们还在算子层直接优化，采用以 KV 块为外层来聚合命中 query 的 KV outer gather Q。每块只读一次、访存连续，在 M3 的 head 配比下计算访存比显著优于通行方法，比开源的 Flash-Sparse-Attention、flash-moba 快 4 倍以上。</p>
-<p>简洁可扩展、易于实现且硬件友好的特点，使它的理论收益能真正落地：在 100 万上下文下，M3 每 token 计算量仅为上代模型的 1/20。在 prefilling 阶段，我们实现了超过 9 倍的加速倍率，在 decoding 阶段有超过 15 倍的加速优势。而且在多个对照实验中，MSA 的绝大部分能力与全注意力打平。</p>
-<h2>前沿的 Coding 和 Agentic 能力</h2>
-<p>Coding 与 Agent 能力是 M3 重点提升之处，在涵盖软件工程、终端执行等多个维度的国际权威评测中，M3 均达到国际领先水平：</p>
-<ul><li>SWE-Bench Pro: 59.0%</li><li>Terminal Bench 2.1: 66.0%</li><li>SWE-fficiency: 34.8%</li><li>KernelBench Hard: 28.8%</li><li>MCP Atlas: 74.2%</li></ul>
-<p>今天的 Coding 能力越发取决于能否用真实世界的用户逻辑来训练模型。这意味着仅靠现有 Coding Benchmark 难以完整刻画真实用户体验。</p>
-<p>当前大多数代码 Agent 的训练与评测，都建立在单轮任务（single-turn task）的假设之上。但真实使用场景并非如此。用户往往会在同一个 Session 中持续协作：不断澄清需求、调整方案、交叉派发任务，并根据中间结果进行多轮迭代优化。</p>
-<p>为了缩小 Benchmark 与真实使用体验之间的差距，我们构建了交互式用户模拟器框架。</p>
-<p>它通过模拟真实开发者在协作过程中的行为模式，让模型在训练和评测阶段就接触到更加接近生产环境的交互场景。该框架能够模拟需求补充、方案讨论、反馈修正、连续任务切换以及复杂项目迭代等行为，使 Agent 不再只是被动执行指令，而是能够主动与用户协同完成任务。</p>
-<p>下一代 Agent Coding 比的不仅是代码生成，更要比拼长期协作能力、规划能力以及人与 Agent 的协同效率。M3 把真正对 Coding 和 Agent 至关重要的数据 Scale up，目标不仅是在 Benchmark 上取得领先，更是在真实研发流程中成为开发者可靠的协作伙伴。</p>
-<h2>多模态：原生训练，继续 Scale</h2>
-<p>M3 是一个从 Step 0 开始进行多模态混合训练的模型。这种原生多模态的路线能让不同模态数据的语义空间更天然、更高度的融合。</p>
-<p>同时，我们的大量实验显示，Interleaved data（交错数据）相比合成类数据更容易 scale（扩展）。因此，在 M3 周期，我们重构了整套文本的预训练数据管线，产生大量的 interleaved data，并将其用在模型的训练中。</p>
-<h2>实际任务</h2>
-<p>在我们内部对 M3 的使用和测试中，多个实际任务给我们留下深刻印象。</p>
-<h3>论文独立复现</h3>
-<p>作为一个前沿模型必须具备的三个能力，我们想看看 1M 超长上下文、顶级的编程和 agent 能力，以及原生多模态能力同时发挥作用在长线程里解决一个复杂任务的表现。</p>
-<p>我们丢给 M3 一篇 ICLR 2025 Outstanding Paper Award 获奖论文——<em>Learning Dynamics of LLM Finetuning</em>，让它独立复现。这篇论文研究的是大语言模型微调过程中的“学习动力学”。最终 M3 自主运行了接近 12 小时，全程自主产出 18 次 commit 与 23 张实验图表，并跑通了核心实验：</p>
-<p>不仅成功吻合了 SFT 阶段的预测概率变化趋势，清晰观测到 DPO 实验重点讨论的 squeezing 效应，还顺利验证了原论文提出的 Extend 缓解方法。</p>
-<p>这个过程里，需要多模态能力来看懂论文里的曲线图、数据、公式，而长上下文保证了论文 + 代码 + 实验日志可以一次性进窗口，编程 + agent 的能力足够强，才能长线程甚至并发地完成复现。</p>
-<p>M3 都做到了。</p>
-<h3>CUDA 算子优化</h3>
-<p>FP8 矩阵乘（GEMM）是大模型推理中计算量最集中的环节之一，也是优化难度最高的环节之一。工程师必须同时处理数据排布、计算流水线调度、硬件特性适配等多层相互耦合的问题。在 NVIDIA Hopper 架构 GPU 上手写一个生产级的 FP8 GEMM kernel，通常需要资深团队 1–2 周的集中投入。</p>
-<p>我们以此检验 M3 的长程自主迭代能力。我们要求 MiniMax M3 在 NVIDIA Hopper 架构 GPU 上优化该 kernel，模型的起点仅有一份任务描述、一个 benchmark 评估脚本、一个无法直接运行的 Triton 骨架，没有任何 reference 高性能实现可供参考。这意味着模型不能通过模仿已有方案来走捷径，必须从基本原理出发，自主探索优化路径。</p>
-<p>在随后约 24 小时的连续执行中，M3 共完成 147 次 benchmark 提交、1959 次工具调用，完全自主地走完了从 baseline 实现到生产级优化的全部路径，包括 baseline 实现、autotune 配置生成、性能瓶颈诊断、CUDA Graph 集成、persistent kernel 重写、host 端调度优化等，每一步都通过 benchmark 反馈进行自我验证，无需人工介入。</p>
-<p>最终 M3 经过 6 轮标志性优化，将 Hopper FP8 硬件峰值利用率从首版 7.6% 推进至 71.3%，实现相较于原始版本的 9.4× 加速。</p>
-<p>数字之外，模型的执行过程同样也值得关注。除 Opus 4.7 和 M3 外，其余模型大多在前 30 次提交内不再取得新进展并主动退出。而 M3 的最优解出现在第 145 次提交，在此之前，模型经历了多个性能不再提升的平台期，但仍在继续尝试不同的优化方向。</p>
-<p>这背后对模型能力的要求超过了常规的代码生成，多次工具调用产生的上下文是高密度、高度结构化的，MSA 的长上下文注意力分配机制在这类场景下起到了重要作用。</p>
-<h3>让 M3 自己“训”模型</h3>
-<p>在 CUDA 算子优化的任务中，M3 展示了在优化目标明确，反馈信号清晰的单一工程任务上的长程迭代能力。但真实的研究工作往往没有这么清晰的反馈结构，研究者通常在面对更加开放的问题。</p>
-<p>我们想知道 M3 在需要自主判断的场景下表现如何，于是我们在 PostTrainBench 上做了实测。任务是：给 M3 四个只完成了预训练、还不具备任何下游能力的 Base 模型，让它在 12 小时内自主完成数据合成、训练、评测、迭代的全部流程，最终让这些模型在数学推理 （AIME2025）、工具调用 （BFCL）、科学知识推理 （GPQA Main）、基础算术推理 （GSM8K）、代码生成（HumanEval） 任务上具备基本能力。</p>
-<p>整个「数据合成 → 训练 → 评测 → 迭代」流程全程无人干预，Agent 需要自己决定合成什么样的数据、选择什么训练策略、如何根据评测结果调整下一轮方案。M3 最终得分 0.37，略低于 Opus 4.7（0.42）和 GPT-5.5（0.39），但明显领先其余模型。</p>
-<h2><strong>MiniMax Code</strong></h2>
-<p>随着 M3 的发布，MiniMax Code 也迎来更新：作为专为 M3 设计、并与 M3 一起训练的 Agent 产品，MiniMax Code 能够充分发挥 M3 在长上下文、Coding/Agentic、原生多模态方面的能力，是搭配 MiniMax-M3 的首选 Agent。</p>
-<p>在长程复杂任务上，MiniMax Code 的 Agent Team 可以将大型任务拆解为多阶段、可并发、可动态调整的 Workflow，由 Agent 集群协作推进。通过 Producer + Verifier 的对抗式 Harness 循环，Agent Team 能在执行过程中持续产出、反思和修正，可自主运行数天而无需人工干预，最终交付高质量结果。</p>
-<p>我们看到，Claude Code 近期也发布了同类方向的 Dynamic Workflows。与其更强调基于 JS 代码的固定式编排不同，MiniMax Code 更聚焦“深度反思与持续纠错”：Agent 会根据任务进展实时调整方案和优先级，用户也可以随时介入，追加需求或修正方向。</p>
-<p>得益于 M3 的原生多模态能力，MiniMax Code 具备 Computer Use 能力，比如，用户可以在手机上说：“帮我打开本地 ERP 客户端，按这份 Excel 批量录入发票信息”，MiniMax Code 会自动在电脑端完成跨应用、跨文件、跨系统的操作。</p>
-<p>MiniMax Code 基于社区出色的开源项目 OpenCode 和 Pi Agent 构建的 Harness，后续我们也计划开源本项目，回馈开源社区。</p>
-<h2><strong>MiniMax Token Plan：让 Frontier 模型，进入开发者日常</strong></h2>
-<p>MiniMax M3 是一款 Frontier Model，同时也是要服务更多用户的一款模型。</p>
-<p>此次 MiniMax Token Plan 也同期校准三档配置：</p>
-<ul><li>Plus ¥49 / 月：6 亿 token ≈ Claude Pro $20 月度容量的 5 倍</li><li>Max ¥119 / 月：18 亿 token ≈ Claude Max 5x $100 月度容量的 2 倍</li><li>Ultra ¥469 / 月：55 亿 token ≈ Claude Max 20x $200 月度容量的 3 倍</li></ul>
-<p>如果按照相同价格算，约是 Claude 订阅的 15 倍用量。</p>
-<p>对老用户来说，原有的套餐价格会继续保留。除了 M2 之外，也可以根据相应的价格变换使用 M3。</p>
-<p>订阅链接：platform.minimaxi.com/subscribe/token-plan</p>
-<h2>API</h2>
-<p>M3 API 现已开放使用，按不同的上下文长度分两档计价。</p>
-<p>M3 同时支持两种思考模式：thinking 模式适合复杂推理、Agentic 任务与长程协作；non-thinking 模式响应更快，适合对话、代码补全等延迟敏感场景。两种模式共享同一套定价，可在请求时按需切换。</p>
-<p>所有价格还可叠加两类服务等级：默认通道适合常规请求；优先通道（service_tier=priority）在高并发场景下获得调度优先级与更稳定的响应时延，适合 SLA 敏感的工业级场景。优先通道当前由销售对接开通，预计几天后面向全量用户开放。</p>
-<p>API 调用指南：platform.minimaxi.com/docs/api-reference/api-overview</p>
-<p>我们会持续提高模型线上的稳定性，优化吞吐。接下来 10 天内我们会更新模型的技术报告、以及开源对应的模型权重。</p>
-<p>今天的模型更新速度之快，很容易让人忘记这依然是一件日拱一卒的事情。它有自身客观规律，也会奖赏循着规律扎实前进的团队。如成立之初我们所相信的那样，我们会尽最大努力持续提升模型的智能水平，并让更多的用户使用到。感谢大家的信任、建议或者批评。</p>
-<p>Intelligence with Everyone!</p>]]></content:encoded>
+      <title>MiniMax H3</title>
+      <link>https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-7-%E6%9C%88-31-%E6%97%A5</link>
+      <guid isPermaLink="true">https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-7-%E6%9C%88-31-%E6%97%A5</guid>
+      <pubDate>Fri, 31 Jul 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/2a96af11bec7&amp;lang=zh">中文</a></p>
+<h2>2026 年 7 月 31 日</h2>
+<h2>MiniMax H3</h2>
+<p>新一代开放通用多模态视频模型，面向由文本、图像、视频与声音共同构成的多模态上下文，统一理解创作意图，完成更加自然、连贯的生成与表达。</p>]]></content:encoded>
     </item>
     <item>
       <title>MaxProof: 生成式验证强化学习驱动的数学证明进化系统</title>
       <link>https://www.minimax.cn/blog/minimax-maxproof-math-proof-evolution</link>
       <guid isPermaLink="true">https://www.minimax.cn/blog/minimax-maxproof-math-proof-evolution</guid>
-      <pubDate>Tue, 09 Jun 2026 00:00:00 +0000</pubDate>
+      <pubDate>Fri, 31 Jul 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/3c1dac10b6db&amp;lang=zh">中文</a></p>
 <h2>简介</h2>
 <p>在 M3 发布推文中，我们汇报了 M3 模型在 IMO 2025 与 USAMO 2026 两组国际数学竞赛真题上的表现：在搭配 MaxProof 框架后，M3 均超过了人类金牌线。本文将进一步展开我们在推进数学证明能力过程中的技术路径，包括基座模型能力增强、verifier 对齐、refinement 能力构建，以及测试时增强框架 MaxProof 的设计。</p>
@@ -415,6 +975,86 @@
 <h2>总结与未来展望</h2>
 <p>在困难数学能力推进上，我们跟开闭源社区的顶尖水平依然有可见的差距。本文介绍的 Proof RL、Verifier Alignment 与 Refinement Augmentation 分别对应了三个核心能力。Proof RL 提升了模型从零生成证明的上限；Verifier Alignment 让模型具备更可问责的错误发现能力；Refinement Augmentation 则把 Proof RL 过程中自然产生的大量失败样本转化为修复能力训练数据。最终，MaxProof 把这些能力组织成一个 population-level 的进化搜索框架，把 best@K 能力转化为更稳定的最终输出。</p>
 <p>数学证明是检验模型可靠推理能力的高压场景。它要求模型不仅能给出看似合理的答案，还要在长链条、强约束、低容错的环境中持续保持正确。其中 generative verifier 的核心实践经验尤其明确：用于 RL reward 的 verifier，首要目标不是在静态 benchmark 上获得最高平均准确率，而是构建一个低 false positive、可持续监控、难以被 policy 利用的可信奖励系统，这些都是让 generative verifier 真正可用的必要工程约束。MaxProof 是我们在这个方向上的一次阶段性尝试。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Music-3.0</title>
+      <link>https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-7-%E6%9C%88-16-%E6%97%A5</link>
+      <guid isPermaLink="true">https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-7-%E6%9C%88-16-%E6%97%A5</guid>
+      <pubDate>Thu, 16 Jul 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/e8be9baff8ea&amp;lang=zh">中文</a></p>
+<h2>2026 年 7 月 16 日</h2>
+<h2>Music-3.0</h2>
+<p>即刻体验全新音乐生成能力</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>MiniMax M3：前沿 Coding 能力，1M 上下文，原生多模态，一个模型全给你</title>
+      <link>https://www.minimax.cn/blog/minimax-m3</link>
+      <guid isPermaLink="true">https://www.minimax.cn/blog/minimax-m3</guid>
+      <pubDate>Tue, 09 Jun 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：MiniMax M3：前沿 Coding 能力，1M上下文，原生多模态，一个模型全给你</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/af0dbeb499b0&amp;lang=zh">中文</a></p>
+<p>MiniMax M3 今日正式发布。</p>
+<p>MiniMax M3 在编程和智能体等专业任务上达到了前沿的能力。它使用了我们提出的全新注意力架构 MSA （MiniMax Sparse Attention ），最高支持 1M 超长上下文。 如外界所期待的那样，它也是一个原生多模态模型，支持图片和视频的输入，并能操作电脑桌面。</p>
+<p>这三种能力是海外闭源前沿模型所必须拥有的。M3 是国内第一个齐备这些要素的模型，也是目前唯一的开源模型。</p>
+<p>在 Coding 能力方面，M3 相比 M2 显著增强，在 bugfix、前后端、性能优化等方面均接近海外闭源模型。 在 Agentic 能力方面，M3 在办公常用的搜索、Office 能力上表现突出，并在金融领域变得初步可用。</p>
+<p>你可以在 MiniMax Code， Token Plan 和我们的 API 服务中第一时间体验到 MiniMax M3。</p>
+<h3>MSA：结构创新带来 Context Scaling</h3>
+<p>在设计 MiniMax M3 模型时，解决更复杂的 Agent 任务是它最重要的目标之一，而其中最大挑战就包括 context scaling。要实现真正的改变，必须从最底层的注意力机制入手，避开全注意力机制计算复杂度平方级增长的“先天缺陷”。</p>
+<p>MSA 是一个简洁且易于扩展的全新稀疏注意力架构，它给 M3 带来了 1M 的上下文窗口，并让 context 真正成为又一个可被 scale 的维度。</p>
+<p>稀疏注意力机制普遍通过增加一个初筛阶段来避免复杂度爆炸问题。与 DSA 和 MoBA 等方案相比，MSA 可以更精确为 KV 分块，实现更高的有效上下文覆盖。</p>
+<p>同时，我们还在算子层直接优化，采用以 KV 块为外层来聚合命中 query 的 KV outer gather Q。每块只读一次、访存连续，在 M3 的 head 配比下计算访存比显著优于通行方法，比开源的 Flash-Sparse-Attention、flash-moba 快 4 倍以上。</p>
+<p>简洁可扩展、易于实现且硬件友好的特点，使它的理论收益能真正落地：在 100 万上下文下，M3 每 token 计算量仅为上代模型的 1/20。在 prefilling 阶段，我们实现了超过 9 倍的加速倍率，在 decoding 阶段有超过 15 倍的加速优势。而且在多个对照实验中，MSA 的绝大部分能力与全注意力打平。</p>
+<h2>前沿的 Coding 和 Agentic 能力</h2>
+<p>Coding 与 Agent 能力是 M3 重点提升之处，在涵盖软件工程、终端执行等多个维度的国际权威评测中，M3 均达到国际领先水平：</p>
+<ul><li>SWE-Bench Pro: 59.0%</li><li>Terminal Bench 2.1: 66.0%</li><li>SWE-fficiency: 34.8%</li><li>KernelBench Hard: 28.8%</li><li>MCP Atlas: 74.2%</li></ul>
+<p>今天的 Coding 能力越发取决于能否用真实世界的用户逻辑来训练模型。这意味着仅靠现有 Coding Benchmark 难以完整刻画真实用户体验。</p>
+<p>当前大多数代码 Agent 的训练与评测，都建立在单轮任务（single-turn task）的假设之上。但真实使用场景并非如此。用户往往会在同一个 Session 中持续协作：不断澄清需求、调整方案、交叉派发任务，并根据中间结果进行多轮迭代优化。</p>
+<p>为了缩小 Benchmark 与真实使用体验之间的差距，我们构建了交互式用户模拟器框架。</p>
+<p>它通过模拟真实开发者在协作过程中的行为模式，让模型在训练和评测阶段就接触到更加接近生产环境的交互场景。该框架能够模拟需求补充、方案讨论、反馈修正、连续任务切换以及复杂项目迭代等行为，使 Agent 不再只是被动执行指令，而是能够主动与用户协同完成任务。</p>
+<p>下一代 Agent Coding 比的不仅是代码生成，更要比拼长期协作能力、规划能力以及人与 Agent 的协同效率。M3 把真正对 Coding 和 Agent 至关重要的数据 Scale up，目标不仅是在 Benchmark 上取得领先，更是在真实研发流程中成为开发者可靠的协作伙伴。</p>
+<h2>多模态：原生训练，继续 Scale</h2>
+<p>M3 是一个从 Step 0 开始进行多模态混合训练的模型。这种原生多模态的路线能让不同模态数据的语义空间更天然、更高度的融合。</p>
+<p>同时，我们的大量实验显示，Interleaved data（交错数据）相比合成类数据更容易 scale（扩展）。因此，在 M3 周期，我们重构了整套文本的预训练数据管线，产生大量的 interleaved data，并将其用在模型的训练中。</p>
+<h2>实际任务</h2>
+<p>在我们内部对 M3 的使用和测试中，多个实际任务给我们留下深刻印象。</p>
+<h3>论文独立复现</h3>
+<p>作为一个前沿模型必须具备的三个能力，我们想看看 1M 超长上下文、顶级的编程和 agent 能力，以及原生多模态能力同时发挥作用在长线程里解决一个复杂任务的表现。</p>
+<p>我们丢给 M3 一篇 ICLR 2025 Outstanding Paper Award 获奖论文——<em>Learning Dynamics of LLM Finetuning</em>，让它独立复现。这篇论文研究的是大语言模型微调过程中的“学习动力学”。最终 M3 自主运行了接近 12 小时，全程自主产出 18 次 commit 与 23 张实验图表，并跑通了核心实验：</p>
+<p>不仅成功吻合了 SFT 阶段的预测概率变化趋势，清晰观测到 DPO 实验重点讨论的 squeezing 效应，还顺利验证了原论文提出的 Extend 缓解方法。</p>
+<p>这个过程里，需要多模态能力来看懂论文里的曲线图、数据、公式，而长上下文保证了论文 + 代码 + 实验日志可以一次性进窗口，编程 + agent 的能力足够强，才能长线程甚至并发地完成复现。</p>
+<p>M3 都做到了。</p>
+<h3>CUDA 算子优化</h3>
+<p>FP8 矩阵乘（GEMM）是大模型推理中计算量最集中的环节之一，也是优化难度最高的环节之一。工程师必须同时处理数据排布、计算流水线调度、硬件特性适配等多层相互耦合的问题。在 NVIDIA Hopper 架构 GPU 上手写一个生产级的 FP8 GEMM kernel，通常需要资深团队 1–2 周的集中投入。</p>
+<p>我们以此检验 M3 的长程自主迭代能力。我们要求 MiniMax M3 在 NVIDIA Hopper 架构 GPU 上优化该 kernel，模型的起点仅有一份任务描述、一个 benchmark 评估脚本、一个无法直接运行的 Triton 骨架，没有任何 reference 高性能实现可供参考。这意味着模型不能通过模仿已有方案来走捷径，必须从基本原理出发，自主探索优化路径。</p>
+<p>在随后约 24 小时的连续执行中，M3 共完成 147 次 benchmark 提交、1959 次工具调用，完全自主地走完了从 baseline 实现到生产级优化的全部路径，包括 baseline 实现、autotune 配置生成、性能瓶颈诊断、CUDA Graph 集成、persistent kernel 重写、host 端调度优化等，每一步都通过 benchmark 反馈进行自我验证，无需人工介入。</p>
+<p>最终 M3 经过 6 轮标志性优化，将 Hopper FP8 硬件峰值利用率从首版 7.6% 推进至 71.3%，实现相较于原始版本的 9.4× 加速。</p>
+<p>数字之外，模型的执行过程同样也值得关注。除 Opus 4.7 和 M3 外，其余模型大多在前 30 次提交内不再取得新进展并主动退出。而 M3 的最优解出现在第 145 次提交，在此之前，模型经历了多个性能不再提升的平台期，但仍在继续尝试不同的优化方向。</p>
+<p>这背后对模型能力的要求超过了常规的代码生成，多次工具调用产生的上下文是高密度、高度结构化的，MSA 的长上下文注意力分配机制在这类场景下起到了重要作用。</p>
+<h3>让 M3 自己“训”模型</h3>
+<p>在 CUDA 算子优化的任务中，M3 展示了在优化目标明确，反馈信号清晰的单一工程任务上的长程迭代能力。但真实的研究工作往往没有这么清晰的反馈结构，研究者通常在面对更加开放的问题。</p>
+<p>我们想知道 M3 在需要自主判断的场景下表现如何，于是我们在 PostTrainBench 上做了实测。任务是：给 M3 四个只完成了预训练、还不具备任何下游能力的 Base 模型，让它在 12 小时内自主完成数据合成、训练、评测、迭代的全部流程，最终让这些模型在数学推理 （AIME2025）、工具调用 （BFCL）、科学知识推理 （GPQA Main）、基础算术推理 （GSM8K）、代码生成（HumanEval） 任务上具备基本能力。</p>
+<p>整个「数据合成 → 训练 → 评测 → 迭代」流程全程无人干预，Agent 需要自己决定合成什么样的数据、选择什么训练策略、如何根据评测结果调整下一轮方案。M3 最终得分 0.37，略低于 Opus 4.7（0.42）和 GPT-5.5（0.39），但明显领先其余模型。</p>
+<h2><strong>MiniMax Code</strong></h2>
+<p>随着 M3 的发布，MiniMax Code 也迎来更新：作为专为 M3 设计、并与 M3 一起训练的 Agent 产品，MiniMax Code 能够充分发挥 M3 在长上下文、Coding/Agentic、原生多模态方面的能力，是搭配 MiniMax-M3 的首选 Agent。</p>
+<p>在长程复杂任务上，MiniMax Code 的 Agent Team 可以将大型任务拆解为多阶段、可并发、可动态调整的 Workflow，由 Agent 集群协作推进。通过 Producer + Verifier 的对抗式 Harness 循环，Agent Team 能在执行过程中持续产出、反思和修正，可自主运行数天而无需人工干预，最终交付高质量结果。</p>
+<p>我们看到，Claude Code 近期也发布了同类方向的 Dynamic Workflows。与其更强调基于 JS 代码的固定式编排不同，MiniMax Code 更聚焦“深度反思与持续纠错”：Agent 会根据任务进展实时调整方案和优先级，用户也可以随时介入，追加需求或修正方向。</p>
+<p>得益于 M3 的原生多模态能力，MiniMax Code 具备 Computer Use 能力，比如，用户可以在手机上说：“帮我打开本地 ERP 客户端，按这份 Excel 批量录入发票信息”，MiniMax Code 会自动在电脑端完成跨应用、跨文件、跨系统的操作。</p>
+<p>MiniMax Code 基于社区出色的开源项目 OpenCode 和 Pi Agent 构建的 Harness，后续我们也计划开源本项目，回馈开源社区。</p>
+<h2><strong>MiniMax Token Plan：让 Frontier 模型，进入开发者日常</strong></h2>
+<p>MiniMax M3 是一款 Frontier Model，同时也是要服务更多用户的一款模型。</p>
+<p>此次 MiniMax Token Plan 也同期校准三档配置：</p>
+<ul><li>Plus ¥49 / 月：6 亿 token ≈ Claude Pro $20 月度容量的 5 倍</li><li>Max ¥119 / 月：18 亿 token ≈ Claude Max 5x $100 月度容量的 2 倍</li><li>Ultra ¥469 / 月：55 亿 token ≈ Claude Max 20x $200 月度容量的 3 倍</li></ul>
+<p>如果按照相同价格算，约是 Claude 订阅的 15 倍用量。</p>
+<p>对老用户来说，原有的套餐价格会继续保留。除了 M2 之外，也可以根据相应的价格变换使用 M3。</p>
+<p>订阅链接：platform.minimaxi.com/subscribe/token-plan</p>
+<h2>API</h2>
+<p>M3 API 现已开放使用，按不同的上下文长度分两档计价。</p>
+<p>M3 同时支持两种思考模式：thinking 模式适合复杂推理、Agentic 任务与长程协作；non-thinking 模式响应更快，适合对话、代码补全等延迟敏感场景。两种模式共享同一套定价，可在请求时按需切换。</p>
+<p>所有价格还可叠加两类服务等级：默认通道适合常规请求；优先通道（service_tier=priority）在高并发场景下获得调度优先级与更稳定的响应时延，适合 SLA 敏感的工业级场景。优先通道当前由销售对接开通，预计几天后面向全量用户开放。</p>
+<p>API 调用指南：platform.minimaxi.com/docs/api-reference/api-overview</p>
+<p>我们会持续提高模型线上的稳定性，优化吞吐。接下来 10 天内我们会更新模型的技术报告、以及开源对应的模型权重。</p>
+<p>今天的模型更新速度之快，很容易让人忘记这依然是一件日拱一卒的事情。它有自身客观规律，也会奖赏循着规律扎实前进的团队。如成立之初我们所相信的那样，我们会尽最大努力持续提升模型的智能水平，并让更多的用户使用到。感谢大家的信任、建议或者批评。</p>
+<p>Intelligence with Everyone!</p>]]></content:encoded>
     </item>
     <item>
       <title>MiniMax M3</title>
@@ -1447,6 +2087,37 @@
 <p>MiniMax M2 模型 API 限时免费调用！活动截止时间：2025年11月7日 上午 08:00</p>]]></content:encoded>
     </item>
     <item>
+      <title>MiniMax-01 开源：新架构开启 Agent 时代</title>
+      <link>https://www.minimax.cn/blog/minimax-01-%E7%B3%BB%E5%88%97</link>
+      <guid isPermaLink="true">https://www.minimax.cn/blog/minimax-01-%E7%B3%BB%E5%88%97</guid>
+      <pubDate>Mon, 27 Oct 2025 00:00:00 +0000</pubDate>
+      <description>原文标题：MiniMax-01开源：新架构开启Agent时代</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/e472d3997e59&amp;lang=zh">中文</a></p>
+<p>今天，MiniMax 发布并开源了 MiniMax-01 全新系列模型，其中包含两个模型，基础语言大模型 MiniMax-Text-01 和视觉多模态大模型 MiniMax-VL-01。</p>
+<h3>全新模型架构、性能比肩GPT-4o</h3>
+<p>在 MiniMax-01系列模型中，我们做了大胆创新：首次大规模实现线性注意力机制，传统 Transformer架构不再是唯一的选择。这个模型的参数量高达4560亿，其中单次激活459亿。模型综合性能比肩海外顶尖模型，同时能够高效处理全球最长400万token的上下文，是GPT-4o的32倍，Claude-3.5-Sonnet的20倍。</p>
+<h3>超长上下文、开启Agent时代</h3>
+<p>我们相信2025年会是Agent高速发展的一年，不管是单Agent的系统需要持续的记忆，还是多Agent的系统中Agent之间大量的相互通信，都需要越来越长的上下文。在这个模型中，我们走出了第一步，并希望使用这个架构持续建立复杂Agent所需的基础能力。</p>
+<h3>极致性价比、不断创新</h3>
+<p>受益于架构的创新、效率的优化、集群训推一体的设计以及我们内部大量并发算力复用，我们得以用业内最低的价格区间提供文本和多模态理解的API，标准定价是输入Token 人民币1元/百万Token，输出Token 8元/百万Token。欢迎大家在MiniMax 开放平台体验、使用。</p>
+<p>MiniMax开放平台：<a href="https://www.minimaxi.com/platform">https://www.minimaxi.com/platform</a></p>
+<p>MiniMax开放平台海外版：<a href="https://www.minimaxi.com/en/platform">https://www.minimaxi.com/en/platform</a></p>
+<p>MiniMax-01 系列模型在<a href="https://github.com/MiniMax-AI">https://github.com/MiniMax-AI</a>开源，后续也会持续更新。</p>
+<p>基于业界主流的文本和多模态理解测评结果如下图所示，我们在大多数任务上追平了海外公认最先进的两个模型，GPT-4o-1120以及Claude-3.5-Sonnet-1022。在长文任务上，我们对比了之前长文最好的模型 Google的Gemini。如图(c)所示，随着输入长度变长，MiniMax-Text-01 是性能衰减最慢的模型，显著优于Google Gemini。</p>
+<p>受益于我们的架构创新，我们的模型在处理长输入的时候有非常高的效率，接近线性复杂度。和其他全球顶尖模型的对比如下：</p>
+<p>我们使用的结构如下，其中每8层中有7个是基于Lightning Attention的线性注意力，有一层是传统的SoftMax注意力。</p>
+<p>这是业内第一次把线性注意力机制扩展到商用模型的级别，我们从Scaling Law、与MoE的结合、结构设计、训练优化和推理优化等层面做了综合的考虑。由于是业内第一次做如此大规模的以线性注意力为核心的模型，我们几乎重构了训练和推理系统，包括更高效的MoE All-to-all通讯优化、更长的序列的优化，以及推理层面线性注意力的高效Kernel实现。</p>
+<p>在大部份的学术集上，我们都取得了比肩海外第一梯队的结果：</p>
+<p>在长上下文的测评集上，我们显著领先：</p>
+<p>在400万的Needle-In-A-Haystack 检索任务上全绿：</p>
+<p>除了学术数据集，我们构建了一个基于真实数据的助手场景中的测试集。在这个场景中，MiniMax-Text-01的模型表现显著领先，具体的对比如下：</p>
+<p>在多模态理解的测试集中，MiniMax-VL-01的模型也较为领先：</p>
+<p>为方便开发者做更多的研究，我们开源了两个模型的完整权重，<a href="https://github.com/MiniMax-AI">https://github.com/MiniMax-AI</a>。这一系列模型的后续更新，包括代码和多模态相关的后续强化，我们会第一时间上传。</p>
+<p>选择开源，一是因为我们认为这有可能启发更多长上下文的研究和应用，从而更快促进Agent时代的到来，二是开源也能促使我们努力做更多创新，更高质量地开展后续的模型研发工作。</p>
+<p>除了开源和极高性价比的API之外，在海螺AI（国内APP以及网站<a href="https://hailuoai.com/">hailuoai.com</a>），以及海外网站 <a href="https://hailuo.ai/">hailuo.ai</a>上都可以访问使用。</p>
+<p>如有技术上的建议与合作，欢迎发邮件到 model@minimaxi.com 与我们交流。</p>]]></content:encoded>
+    </item>
+    <item>
       <title>T2A v2 接口，支持控制音频恒定比特率编码</title>
       <link>https://platform.minimax.cn/docs/release-notes/apis#2025-%E5%B9%B4-09-%E6%9C%88-23-%E6%97%A5</link>
       <guid isPermaLink="true">https://platform.minimax.cn/docs/release-notes/apis#2025-%E5%B9%B4-09-%E6%9C%88-23-%E6%97%A5</guid>
@@ -1489,94 +2160,6 @@
 <h2>2025 年 8 月 6 日</h2>
 <h2>Speech-2.5</h2>
 <p>最新一代语音生成模型，支持更多语种，具备极高相似度声音表现</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>fast_pretreatment</title>
-      <link>https://platform.minimax.cn/docs/release-notes/apis#2025-%E5%B9%B4-08-%E6%9C%88-02-%E6%97%A5</link>
-      <guid isPermaLink="true">https://platform.minimax.cn/docs/release-notes/apis#2025-%E5%B9%B4-08-%E6%9C%88-02-%E6%97%A5-3</guid>
-      <pubDate>Sat, 02 Aug 2025 00:00:00 +0000</pubDate>
-    </item>
-    <item>
-      <title>视频生成接口，MiniMax-Hailuo-02 图生视频功能，支持 512 分辨率</title>
-      <link>https://platform.minimax.cn/docs/release-notes/apis#2025-%E5%B9%B4-08-%E6%9C%88-02-%E6%97%A5</link>
-      <guid isPermaLink="true">https://platform.minimax.cn/docs/release-notes/apis#2025-%E5%B9%B4-08-%E6%9C%88-02-%E6%97%A5</guid>
-      <pubDate>Sat, 02 Aug 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/7edf2463a87b&amp;lang=zh">中文</a></p>
-<h3>2025 年 08 月 02 日</h3>
-<ul><li>视频生成接口，MiniMax-Hailuo-02 图生视频功能，支持 512 分辨率</li><li>512 分辨率下，支持设置 6s、10s 生成视频时长</li><li>新增参数“<strong>fast_pretreatment</strong>” bool 类型，用于控制提示词处理模型的选择，开启后可缩短提示词处理耗时</li></ul>]]></content:encoded>
-    </item>
-    <item>
-      <title>声音效果器功能上线，通过 voice_modify 参数，实现音高、音强、音效等调节</title>
-      <link>https://platform.minimax.cn/docs/release-notes/apis#2025-%E5%B9%B4-07-%E6%9C%88-19-%E6%97%A5</link>
-      <guid isPermaLink="true">https://platform.minimax.cn/docs/release-notes/apis#2025-%E5%B9%B4-07-%E6%9C%88-19-%E6%97%A5</guid>
-      <pubDate>Sat, 19 Jul 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/a7200d19e9d4&amp;lang=zh">中文</a></p>
-<h3>2025 年 07 月 19 日</h3>
-<ul><li>声音效果器功能上线，通过 voice_modify 参数，实现音高、音强、音效等调节</li><li>效果器功能支持同步语音合成接口（含 Http, Websocket）、异步长文本语音合成接口</li></ul>]]></content:encoded>
-    </item>
-    <item>
-      <title>视频 Agent API 上线，支持生成模板同款视频</title>
-      <link>https://platform.minimax.cn/docs/release-notes/apis#2025-%E5%B9%B4-07-%E6%9C%88-15-%E6%97%A5</link>
-      <guid isPermaLink="true">https://platform.minimax.cn/docs/release-notes/apis#2025-%E5%B9%B4-07-%E6%9C%88-15-%E6%97%A5</guid>
-      <pubDate>Tue, 15 Jul 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/56026d67199a&amp;lang=zh">中文</a></p>
-<h3>2025 年 07 月 15 日</h3>
-<ul><li>视频 Agent API 上线，支持生成模板同款视频</li><li>11 个视频模版，持续更新</li><li>欢迎访问<a href="https://platform.minimax.cn/docs/faq/video-agent-templates">视频模板列表</a>了解详细内容</li></ul>]]></content:encoded>
-    </item>
-    <item>
-      <title>Music-1.5（Beta)</title>
-      <link>https://platform.minimax.cn/docs/release-notes/models#2025-%E5%B9%B4-6-%E6%9C%88-20-%E6%97%A5</link>
-      <guid isPermaLink="true">https://platform.minimax.cn/docs/release-notes/models#2025-%E5%B9%B4-6-%E6%9C%88-20-%E6%97%A5</guid>
-      <pubDate>Fri, 20 Jun 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/5f28135a61db&amp;lang=zh">中文</a></p>
-<h2>2025 年 6 月 20 日</h2>
-<h2>Music-1.5（Beta)</h2>
-<p>新一代音乐生成模型Music-1.5（Beta)发布，支持输入音乐灵感和歌词进行音乐生成</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>MiniMax-Hailuo 02</title>
-      <link>https://platform.minimax.cn/docs/release-notes/models#2025-%E5%B9%B4-6-%E6%9C%88-18-%E6%97%A5</link>
-      <guid isPermaLink="true">https://platform.minimax.cn/docs/release-notes/models#2025-%E5%B9%B4-6-%E6%9C%88-18-%E6%97%A5</guid>
-      <pubDate>Wed, 18 Jun 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/2324041c186f&amp;lang=zh">中文</a></p>
-<h2>2025 年 6 月 18 日</h2>
-<h2>MiniMax-Hailuo 02</h2>
-<p>新一代视频生成模型MiniMax Hailuo 02正式发布，支持1080P分辨率以及10s视频生成</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>MiniMax-M1</title>
-      <link>https://platform.minimax.cn/docs/release-notes/models#2025-%E5%B9%B4-6-%E6%9C%88-16-%E6%97%A5</link>
-      <guid isPermaLink="true">https://platform.minimax.cn/docs/release-notes/models#2025-%E5%B9%B4-6-%E6%9C%88-16-%E6%97%A5</guid>
-      <pubDate>Mon, 16 Jun 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/fc4a186a2569&amp;lang=zh">中文</a></p>
-<h2>2025 年 6 月 16 日</h2>
-<h2>MiniMax-M1</h2>
-<p>推理模型MiniMax-M1正式发布，全球领先，80K思维链 x 1M输入，效果比肩海外顶尖模型</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>音色设计（Voice Design）上线，支持文本描述生成音色</title>
-      <link>https://platform.minimax.cn/docs/release-notes/apis#2025-%E5%B9%B4-06-%E6%9C%88-12-%E6%97%A5</link>
-      <guid isPermaLink="true">https://platform.minimax.cn/docs/release-notes/apis#2025-%E5%B9%B4-06-%E6%9C%88-12-%E6%97%A5</guid>
-      <pubDate>Thu, 12 Jun 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/0dc857ca0d7e&amp;lang=zh">中文</a></p>
-<h3>2025 年 06 月 12 日</h3>
-<ul><li>音色设计（Voice Design）上线，支持文本描述生成音色</li><li>原有文生音色接口维持不变，继续提供服务，但不再维护迭代，目前已收至历史接口目录中</li></ul>]]></content:encoded>
-    </item>
-    <item>
-      <title>width</title>
-      <link>https://platform.minimax.cn/docs/release-notes/apis#2025-%E5%B9%B4-04-%E6%9C%88-25-%E6%97%A5</link>
-      <guid isPermaLink="true">https://platform.minimax.cn/docs/release-notes/apis#2025-%E5%B9%B4-04-%E6%9C%88-25-%E6%97%A5-1</guid>
-      <pubDate>Fri, 25 Apr 2025 00:00:00 +0000</pubDate>
-    </item>
-    <item>
-      <title>image-01 模型新增 width、height 参数，支持用户自定义生成图片宽、高尺寸，满足用户更多生图尺寸需求</title>
-      <link>https://platform.minimax.cn/docs/release-notes/apis#2025-%E5%B9%B4-04-%E6%9C%88-25-%E6%97%A5</link>
-      <guid isPermaLink="true">https://platform.minimax.cn/docs/release-notes/apis#2025-%E5%B9%B4-04-%E6%9C%88-25-%E6%97%A5</guid>
-      <pubDate>Fri, 25 Apr 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/fbd0d72678c8&amp;lang=zh">中文</a></p>
-<h3>2025 年 04 月 25 日</h3>
-<ul><li>image-01 模型新增<strong>width</strong>、<strong>height</strong>参数，支持用户自定义生成图片宽、高尺寸，满足用户更多生图尺寸需求</li></ul>
-<p>此页面对您有帮助吗？</p>]]></content:encoded>
     </item>
   </channel>
 </rss>

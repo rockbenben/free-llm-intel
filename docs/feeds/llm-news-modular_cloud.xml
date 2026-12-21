@@ -7,7 +7,14 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-modular_cloud.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 18 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Modular：Modular 云上的一个提示、四个开放权重模型</title>
+      <link>https://www.modular.com/blog/one-prompt-four-open-weight-models-on-modular-cloud</link>
+      <guid isPermaLink="true">https://www.modular.com/blog/one-prompt-four-open-weight-models-on-modular-cloud</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Modular: One prompt, four open-weight models on Modular Cloud</description>
+    </item>
     <item>
       <title>Modular：ai&amp;签署意向书，加入由 Modular 主导的联盟计划，以加速异构 AI 计算</title>
       <link>https://www.modular.com/blog/ai-signs-letter-of-intent-to-join-alliance-program-led-by-modular-to-accelerate-heterogeneous-ai-compute</link>
@@ -3944,176 +3951,6 @@ if WarpRole.is_mma():
 <p>完整拆解见 <a href="https://docs.modular.com/max/changelog">MAX</a> 和 <a href="https://docs.modular.com/mojo/changelog/">Mojo</a> 26.1 changelog。</p>
 <p>Modular 26.1 是让高性能 AI 开发人人可及的又一步。你的问题、反馈和贡献直接塑造这个平台——加入我们在<a href="https://forum.modular.com/">论坛</a>上的讨论，并<a href="https://github.com/modular/modular/issues">报告任何 issue 或功能请求</a>。</p>
 <p>我们迫不及待想看到你构建的东西！</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>如何用 Mojo 击败 Unsloth 的 CUDA Kernel——零 GPU 经验也行</title>
-      <link>https://www.modular.com/blog/how-to-beat-unsloth-s-cuda-kernel-using-mojo-with-zero-gpu-experience</link>
-      <guid isPermaLink="true">https://www.modular.com/blog/how-to-beat-unsloth-s-cuda-kernel-using-mojo-with-zero-gpu-experience</guid>
-      <pubDate>Wed, 14 Jan 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Modular: How to Beat Unsloth&apos;s CUDA Kernel Using Mojo—With Zero GPU Experience</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=modular_cloud/7a82cfa41509&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=modular_cloud/7a82cfa41509&amp;lang=en">English</a></p>
-<h1>如何用 Mojo 击败 Unsloth 的 CUDA Kernel——零 GPU 经验也行</h1>
-<p>🔥</p>
-<p>这是一篇来自 Mojo 社区成员的客座文章。</p>
-<p><strong>TL;DR：</strong> 我接了一个本为 CUDA 专家设计的量化挑战，在 AI 辅助下用 Mojo 解决了它，最终比业界领先的 C++/CUDA 实现快 1.07 倍到 1.84 倍。如果你一直想写 GPU 代码却被其固有复杂度劝退，这就是鼓励你试试 Mojo 的信号。</p>
-<h2>为什么这很重要</h2>
-<p>传统 GPU 编程学习曲线陡峭。性能收益巨大，但通往收益的路（CUDA、PTX、内存层次、占用率调优）让多数开发者还没开始就止步。Mojo 旨在拉平这条曲线：类 Python 语法、系统级性能、无需互操作体操，同样的性能收益。</p>
-<p>我想用一个真实的基准来检验这一点。于是我拿起了 <a href="https://colab.research.google.com/drive/1JqKqA1XWeLHvnYAc0wzrR4JBCnq43HyH?usp=sharing#NF4">Unsloth 的 NF4 反量化谜题</a>——一个有公开基线的实际工作负载——尝试只用 Mojo 击败它。</p>
-<p>下面就是发生的事。</p>
-<h2>挑战：NF4 反量化</h2>
-<p>NF4 是 <a href="https://arxiv.org/abs/2305.14314">QLoRA 论文</a>中的一种 4-bit 量化格式。标准 4-bit 量化把数轴等分成块，但这种方式浪费精度。神经网络的权重通常服从钟形曲线（正态分布）。NF4 通过分位数量化改进这一点——把桶布置成捕获均等的概率质量。</p>
-<p>代价是：NF4 的反量化在计算上比标准格式更重，因此是一个不错的优化目标。</p>
-<p><strong>谜题规则：</strong></p>
-<ul><li>在单个 kernel 中把 NF4 权重转换为 FP16/BF16</li><li>不允许大的中间缓冲区</li><li>不允许 <code>torch.compile</code></li><li>必须运行在 Tesla T4 上</li><li>目标：比 Unsloth 的参考时间 5.33 秒至少快 1.15×</li></ul>
-<h2>我的起点</h2>
-<p>我不是 CUDA 专家，不会在梦里写 PTX。但我会用 Python 和 TypeScript 编码，并且习惯系统地解决问题。</p>
-<p>我的工作流：</p>
-<ul><li><strong>我的角色</strong>：调研、逻辑、约束、系统设计</li><li><strong>AI 工具</strong>：ChatGPT Pro + 一个自建的 Modular 文档 agent</li><li><strong>测试</strong>：原生 Mojo 基准测试框架（三种模型配置、混合精度、每个矩阵 1,000 次启动、严格同步计时）</li></ul>
-<p>第一个结果：<strong>25 秒</strong>。比基线慢五倍。</p>
-<h2>优化之路</h2>
-<h3>迭代 1：两种 kernel 设计</h3>
-<p>在与 AI 头脑风暴几小时内，我做出了两种方案，都在 8 秒左右。有进步，但不够。</p>
-<h3>突破：打包存储（Packed Stores）</h3>
-<p>T4 的瓶颈是内存带宽。每次写一个 16-bit 浮点数很低效，就像派一辆半空的送货车。我修改了两个 kernel，让它们计算两个权重、打包进一个 32-bit 整数、只写一次。</p>
-<p>结果：<strong>4.25s</strong> 和 <strong>4.51s</strong>。我已经超过了最初 5.33s 的目标。</p>
-<h3>反转：基线移动了</h3>
-<p>当我对照<em>当前</em>的 Unsloth 实现做验证时，它已经优化到了 <strong>3.70s</strong>。距离谜题发布已经过了十个月的优化。回去继续干活。</p>
-<h3>L4 之谜</h3>
-<p>我把同样的 kernel 放到 L4 GPU 上运行，以理解跨硬件行为。结果违反直觉：</p>
-<table><thead><tr><th>Kernel</th><th>T4</th><th>L4</th></tr></thead><tbody><tr><td>Unsloth Reference</td><td>3.70s</td><td>3.02s</td></tr><tr><td>Mojo（2D 分块）</td><td>4.25s</td><td>2.59s</td></tr><tr><td>Mojo（Warp-Per-Block）</td><td>4.51s</td><td><strong>2.45s</strong></td></tr></tbody></table>
-<p>我&quot;更慢&quot;的 kernel 在 L4 上赢了。为什么？</p>
-<p><strong>L2 缓存。</strong> T4 只有 4 MB，如果你的内存访问模式不对齐就毫不留情。L4 有 48 MB，吸收了我这个更简单 kernel 的低效，让原始算力大放异彩。</p>
-<h3>最后冲刺：占用率调优</h3>
-<p>每个 SM 可以容纳 64 个 warp。一个 1024 线程的 block 一口气吃掉 32 个槽位。在高寄存器压力下，每个 SM 只能放下一个 block，只剩 32 个 warp。当这些 warp 因内存停顿，别的什么都没有运行。</p>
-<p>我重构为 512 线程的 block（每个占 16 个 warp 槽），允许每个 SM 放 3-4 个 block。更多驻留 warp = 当其他 warp 停顿时有更多可执行的工作。</p>
-<p>T4 最终结果：<strong>3.46 秒。</strong></p>
-<h2>最终成绩</h2>
-<table><thead><tr><th>GPU</th><th>Unsloth (CUDA)</th><th>GB/s</th><th>Mojo</th><th>GB/s</th><th>加速比</th></tr></thead><tbody><tr><td>T4</td><td>3.70s</td><td>162.6</td><td>3.46s</td><td>173.7</td><td><strong>1.07×</strong></td></tr><tr><td>L4</td><td>3.00s</td><td>200.3</td><td>2.40s</td><td>250.2</td><td><strong>1.25×</strong></td></tr><tr><td>A100-40GB</td><td>1.21s</td><td>498.2</td><td>0.66s</td><td>916.2</td><td><strong>1.84×</strong></td></tr><tr><td>H100-PCIe</td><td>0.62s</td><td>973.9</td><td>0.41s</td><td>1474.1</td><td><strong>1.51×</strong></td></tr></tbody></table>
-<h2>布局常量</h2>
-<p>mojo</p>
-<pre><code># constants (bnb NF4)
-comptime NF4_WEIGHTS_PER_BLOCK = 64   # 64 weights per NF4 block
-comptime NF4_BYTES_PER_BLOCK   = 32   # 64 / 2 two 4bit weights per byte
-comptime NF4_BLOCK_SHIFT       = 5    # log2(32) block_id = global_byte &gt;&gt; 5
-comptime STATE2_BLOCKS         = 256  # 256 NF4 blocks per state2 group
-comptime STATE2_SHIFT          = 8    # log2(256) group_id = block_id &gt;&gt; 8
-comptime CODE2_SIZE            = 256  # state2.code lookup table size
-
-# block config
-comptime TILE_BYTES_X = 256  #  bytes processed per row tile (x)
-comptime TILE_ROWS    = 4    #  rows processed per block     (y)
-comptime THREADS_X    = 128  #  threads along (x)
-comptime THREADS_Y    = 4    #  threads along (y)
-
-# Each thread handles 1 byte at   `byte = block_y * TILE_BYTES_X + tx`
-# plus an unrolled second byte at `byte + THREADS_X` -&gt; 2 bytes / thread.
-
-# So per row:
-# 128 threads * 2 bytes/thread = 256 bytes</code></pre>
-<h2>最终 kernel</h2>
-<p>三项优化：</p>
-<ul><li><strong>512 线程 block</strong> 以获得更好的占用率</li><li><strong>打包 32-bit 存储</strong>以减少内存事务</li><li><strong>手动展开（unroll）</strong>让每个线程处理两个字节</li></ul>
-<p>mojo</p>
-<pre><code>fn nf4_dequant_bnb_unroll2_packed_u32_bf16(
-    packed_ptr:    UnsafePointer[U8,  MutAnyOrigin],
-    absmax_q_ptr:  UnsafePointer[U8,  MutAnyOrigin],
-    code2_ptr:     UnsafePointer[F32, MutAnyOrigin],
-    absmax2_ptr:   UnsafePointer[F32, MutAnyOrigin],
-    offset:        F32,
-    out_ptr:       UnsafePointer[U32, MutAnyOrigin],
-    n_rows:        Int,
-    n_bytes_per_row: Int,
-):
-    &quot;&quot;&quot;Dequantizes NF4 packed weights to packed u32 (containing two bf16 values) on GPU with unrolling.
-
-    This kernel processes NF4 quantized weights, dequantizes them using the provided quantization states
-    Stores the results as packed u32 values (each holding two bf16 floats).
-    Uses shared memory for the NF4 table and processes tiles of data with unrolling for efficiency.
-
-    Parameters:
-        packed_ptr: Pointer to packed NF4 weights (uint8)
-        absmax_q_ptr: Pointer to quantized absmax values (uint8)
-        code2_ptr: Pointer to state2 code table (float32)
-        absmax2_ptr: Pointer to state2 absmax values (float32)
-        offset: Quantization offset (float32)
-        out_ptr: Pointer to output packed u32 (each u32 holds two bf16)
-        n_rows: Number of rows in the weight matrix.
-        n_bytes_per_row: Number of packed bytes per row.
-
-    Note: Uses unrolling to process two bytes per thread for better performance.
-    &quot;&quot;&quot;
-    var sh_nf4 = stack_allocation[16, F32, address_space = AddressSpace.SHARED]()
-    var tx = Int(thread_idx.x)
-    var ty = Int(thread_idx.y)
-
-    if ty == 0 and tx &lt; 16:
-        sh_nf4[tx] = NF4_TABLE[tx]
-    barrier()
-
-    var row  = Int(block_idx.x) * TILE_ROWS + ty
-    var byte = Int(block_idx.y) * TILE_BYTES_X + tx
-    if row &gt;= n_rows or byte &gt;= n_bytes_per_row:
-        return
-
-    var row_base = row * n_bytes_per_row
-    var gbyte0   = row_base + byte
-
-    var p0_u8: U8 = packed_ptr[gbyte0]
-    var p0: Int = Int(p0_u8)
-
-    var idx0_first:  Int = (p0 &gt;&gt; 4) &amp; 0x0F
-    var idx0_second: Int =  p0       &amp; 0x0F
-
-    var w0n: F32 = sh_nf4[idx0_first]
-    var w1n: F32 = sh_nf4[idx0_second]
-
-    var block0: Int = gbyte0 &gt;&gt; NF4_BLOCK_SHIFT
-    var q0: U8 = absmax_q_ptr[block0]
-    var code0: F32 = code2_ptr[Int(q0)]
-    var absmax20: F32 = absmax2_ptr[block0 &gt;&gt; STATE2_SHIFT]
-    var scale0: F32 = fma(code0, absmax20, offset)
-
-    var w0: F32 = w0n * scale0
-    var w1: F32 = w1n * scale0
-
-    var b0: BF16 = BF16(w0)
-    var b1: BF16 = BF16(w1)
-    out_ptr[gbyte0] = pack2_bf16_to_u32(b0, b1)
-
-    var byte1 = byte + THREADS_X
-    if byte1 &lt; n_bytes_per_row:
-        var gbyte1 = gbyte0 + THREADS_X
-
-        var p1_u8: U8 = packed_ptr[gbyte1]
-        var p1: Int = Int(p1_u8)
-
-        var idx1_first:  Int = (p1 &gt;&gt; 4) &amp; 0x0F
-        var idx1_second: Int =  p1       &amp; 0x0F
-
-        var w2n: F32 = sh_nf4[idx1_first]
-        var w3n: F32 = sh_nf4[idx1_second]
-
-        var block1: Int = block0 + 4
-        var q1: U8 = absmax_q_ptr[block1]
-        var code1: F32 = code2_ptr[Int(q1)]
-        var absmax21: F32 = absmax2_ptr[block1 &gt;&gt; STATE2_SHIFT]
-        var scale1: F32 = fma(code1, absmax21, offset)
-
-        var w2: F32 = w2n * scale1
-        var w3: F32 = w3n * scale1
-
-        var b2: BF16 = BF16(w2)
-        var b3: BF16 = BF16(w3)
-        out_ptr[gbyte1] = pack2_bf16_to_u32(b2, b3)</code></pre>
-<h2>我学到了什么</h2>
-<p><strong>Mojo 的优势在于它不会碍事。</strong> 我最近在 Triton 里试过类似的 kernel，但打包存储和手动展开都没有明显路径。我把时间花在了与抽象搏斗，而不是实验上。而在 Mojo 里，我可以快速测试不同布局、同时驾驭两种 kernel 架构。</p>
-<p><strong>AI 辅助开发对 GPU 代码同样有效。</strong> 自建文档 agent 加上系统性实验的组合，让我尽管没有 CUDA 背景也能快速推进。</p>
-<p><strong>硬件差异比我预期的更重要。</strong> 同一个 kernel 可能在一块 GPU 上赢、在另一块上输。理解<em>为什么</em>（在这个例子里是 L2 缓存大小）才是真正的学习所在。</p>
-<h2>你也来试试</h2>
-<p>如果你一直对 GPU&quot;好奇&quot;，却被工具链的复杂度劝退，Mojo 的 <a href="https://puzzles.modular.com/">GPU Puzzles</a> 是个不错的入口。基础能力是相通的，你可能会发现它比想象中平易近人。</p>
-<p>感谢 <a href="https://unsloth.ai/">Unsloth</a> 团队贡献的谜题 notebook；这项工作建立在他们的基础之上。</p>
-<p>如有问题，欢迎在 X 上联系 <code>@davidrobertson</code>，或在 GitHub 上关注我的工作 <code>@drobertson-dev</code>。</p>
-<p><a href="https://github.com/drobertson-dev/unsloth-mojo/blob/main/Unsloth_Mojo_Puzzles.ipynb">查看最终 notebook →</a></p>]]></content:encoded>
     </item>
   </channel>
 </rss>

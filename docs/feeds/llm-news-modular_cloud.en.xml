@@ -7,7 +7,107 @@
     <language>en</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-modular_cloud.en.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 18 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Modular: One prompt, four open-weight models on Modular Clou…</title>
+      <link>https://www.modular.com/blog/one-prompt-four-open-weight-models-on-modular-cloud</link>
+      <guid isPermaLink="true">https://www.modular.com/blog/one-prompt-four-open-weight-models-on-modular-cloud?li=1</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Full title: Modular: One prompt, four open-weight models on Modular Cloud</description>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=modular_cloud/ede2899228fd&amp;lang=en">English</a></p>
+<p>December 21, 2026</p>
+<h1>One prompt, four open-weight models on Modular Cloud</h1>
+<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/6aea257de2b1bc637a0d7dc6_katherine.png" alt=""></p>
+<p>Katherine Weinschenk</p>
+<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/6aea42be5f4105d57e890a69_T02SX4ABHK4-U0BEC357GTW-fa96414724df-512.jpg" alt=""></p>
+<p>Tommy Liu</p>
+<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/6b294586a9681ec28119e4b5_BlogThumb-ModelUpdate.jpeg" alt=""></p>
+<p>Community</p>
+<p>With so many capable open-weight models to choose from, how do you find the right one for a task? Which model produces good results, responds quickly, and keeps costs in check?</p>
+<p>To see how different models measure up, we built <a href="https://www.modular.com/demos/forge">Forge</a>, a small demo app that sends one prompt to multiple <a href="https://www.modular.com/models">Modular Cloud</a> models at once. Each model builds an interactive <a href="https://threejs.org/">Three.js</a> scene that you can compare side by side with each run’s cost, token usage, and elapsed time. It’s open source, so you can run it with your own API key or use the code as a starting point for your own multi-model app.</p>
+<p>Under the hood, Forge wraps <a href="https://goose-docs.ai/">Goose</a>, an open-source coding agent, in a small Python server. In this post, we'll walk through how Forge works, how it connects Goose to Modular Cloud, and what we learned from comparing four models.</p>
+<h2>Connecting Goose to Modular Cloud</h2>
+<p>Because Modular Cloud exposes OpenAI-compatible inference APIs, it’s easy to <a href="https://goose-docs.ai/docs/getting-started/providers">connect to Goose</a>. Just set up a custom provider in a Goose config:</p>
+<p>json</p>
+<pre><code>{
+  &quot;name&quot;: &quot;modular&quot;,
+  &quot;engine&quot;: &quot;openai&quot;,
+  &quot;api_key_env&quot;: &quot;MODULAR_API_KEY&quot;,
+  &quot;base_url&quot;: &quot;https://api.modular.com/v1/chat/completions&quot;,
+  &quot;models&quot;: [
+    { &quot;name&quot;: &quot;minimax/minimax-m3&quot;, &quot;context_limit&quot;: 1048576 }
+  ],
+  &quot;supports_streaming&quot;: true
+}</code></pre>
+<p>You can generate an API key and find available models in the <a href="https://console.modular.com/api_keys">Modular Cloud console</a>.</p>
+<p>With the provider config in place and <code>MODULAR_API_KEY</code> set, Goose sends every model request to Modular Cloud:</p>
+<p>bash</p>
+<pre><code>goose run --provider modular --model minimax/minimax-m3 --text &quot;Create an interactive 3D solar system with Three.js. Include orbit controls and a slider to adjust the simulation speed.&quot;</code></pre>
+<p>You can stop here and use Modular Cloud to power Goose as a regular coding agent. To compare models, though, we wanted to send the same prompt to several Goose agents at once, run each one in its own sandbox, and watch their progress side by side.</p>
+<p>ℹ️</p>
+<p>We chose to wrap Goose because it’s an open-source coding agent that supports OpenAI-compatible providers like Modular Cloud. You can also connect Modular Cloud endpoints to a range of other coding assistants, including <a href="https://docs.modular.com/coding-assistants/cursor">Cursor</a>, <a href="https://docs.modular.com/coding-assistants/opencode">OpenCode</a>, <a href="https://docs.modular.com/coding-assistants/pi">Pi</a>, and more.</p>
+<h2>Wrapping Goose in Forge</h2>
+<p>Forge brings Goose into the browser:</p>
+<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/6b29458482fd5aace9dc3f75_Screenshot_2026-11-10_at_8.27.30_AM.png" alt=""></p>
+<p>On the start page, you choose a preset prompt or write your own, then select up to four models to compare. When you click <strong>Run compare</strong>, Forge sends the same prompt to every selected model and streams each agent's progress in parallel. When the agents finish, Forge displays their generated apps side by side.</p>
+<p>Here's how it works under the hood:</p>
+<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/6b294584a9681ec28119e397_forge-architecture.png" alt=""></p>
+<p>Each Goose process gets its own sandbox, which is an isolated folder where Goose runs and saves the generated app's code. This keeps each run independent.</p>
+<h2>Configuring models</h2>
+<p>Forge reads its list of available models from <code>config/models.yaml</code>. Each entry specifies a display name, a Modular Cloud model ID, and the Goose provider:</p>
+<p>yaml</p>
+<pre><code>profiles:
+  - key: m3-shared
+    label: MiniMax M3
+    goose_provider: modular
+    model: minimax/minimax-m3
+    api_key_env: MODULAR_API_KEY
+  - key: gemma-4-31b-shared
+    label: Gemma 4 31B
+    goose_provider: modular
+    model: google/gemma-4-31b-it
+    api_key_env: MODULAR_API_KEY
+# ... more models</code></pre>
+<p>Forge passes this configuration to Goose when it starts each process. Because every model uses the same <code>modular</code> provider, all requests go through the same Modular Cloud endpoint.</p>
+<h2>Running models in parallel</h2>
+<p>When you click <strong>Run compare</strong>, Forge creates a separate run ID for each selected model and starts a Goose process for each one on its own thread:</p>
+<p>python</p>
+<pre><code>for lane in lanes:
+    start_lane_thread(
+        run_id=lane.run_id,
+        profile=lane.profile,
+        agent_prompt=agent_prompt,
+        max_turns=max_turns,
+        compare_generation=compare_generation,
+    )</code></pre>
+<p>Each Goose process runs independently with <code>--provider modular --model &lt;model ID&gt;</code>, using the model configuration from <code>config/models.yaml</code>. Forge collects the results from each run and displays the generated apps together.</p>
+<h2>Putting four models to the test</h2>
+<p>We tried Forge with a range of prompts and models. For one experiment, we asked four models to build an interactive scene from this same short prompt: <em>“The Eiffel Tower. Orbit to explore.”</em></p>
+<p>The four models took noticeably different approaches. MiniMax M3 built a dark tower with a simple landscape. MiniMax M3.1 Flash produced a more ornate, illuminated tower. DeepSeek V4.1 Flash went further with the surrounding environment, adding buildings, roads, and a river around its detailed lattice tower. Gemma 4 31B took a much simpler approach: its scene had a sparse tower structure and little surrounding scenery.</p>
+<p>The models also made different choices about the interactive experience. Each model generated different viewpoint controls to test out. All these differences are easier to appreciate when you can explore the generated apps side by side.</p>
+<p>The visual differences came with significant differences in execution time and cost. Here's a breakdown of this comparison run:</p>
+<table><thead><tr><th>Model</th><th>Cost</th><th>Tokens</th><th>Time (how long Goose ran)</th></tr></thead><tbody><tr><td>MiniMax M3</td><td>$0.1217</td><td>389,919</td><td>2m 54s</td></tr><tr><td>MiniMax M3.1 Flash</td><td>$0.1325</td><td>875,717</td><td>17m 56s</td></tr><tr><td>DeepSeek V4.1 Flash</td><td>$0.1884</td><td>1,056,885</td><td>10m 6s</td></tr><tr><td>Gemma 4 31B</td><td>$0.0166</td><td>59,942</td><td>30s</td></tr></tbody></table>
+<p>Gemma 4 31B was the fastest and least expensive by a wide margin, finishing in just 30 seconds for about 1.7 cents. Its generated scene was also the least developed. DeepSeek V4.1 Flash produced a more elaborate scene, but used the most tokens and had the highest cost. MiniMax M3 finished in under three minutes, while MiniMax M3.1 Flash took nearly 18 minutes.</p>
+<p>There's no universally best result here. A model that produces a more elaborate scene might be worth the extra time and cost for one application, while another application might favor a faster, less expensive result. Forge lets you make those comparisons with your own prompts and decide which trade-offs matter for your use case.</p>
+<h2>Try out Modular Cloud models</h2>
+<p>The original experiment started with a simple question. What happens when you ask different models to build the same thing? With Forge and Modular Cloud, you can test this yourself.</p>
+<p>To try it, clone the <a href="https://github.com/modular/devrel-extras/tree/main/demos/forge">Forge project</a>! The README covers how to set up and run Forge.</p>
+<p>➡️</p>
+<p>Find other demos at <a href="https://www.modular.com/demos">modular.com/demos</a> or start getting hands-on with our <a href="https://docs.modular.com/quickstart">Quickstart</a>.</p>
+<h2>Read more from Modular</h2>
+<p>View all blogs</p>
+<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/6b2055dfdea430907d5739a3_Blog-Series-CommunityGrantProgram-V2_%25281%2529.jpeg" alt=""></p>
+<p>Modular Community Grant Program: Ergonomic Data Serialization in Mojo</p>
+<p>December 14, 2026</p>
+<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/6aeb932a7c8fed75ff9caae5_LLVM-CoverImg.jpeg" alt=""></p>
+<p>Modular at LLVM Developers' Meeting 2026</p>
+<p>November 16, 2026</p>
+<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/6aeb932a7c8fed75ff9caae5_LLVM-CoverImg.jpeg" alt=""></p>
+<p>LLVM Dev Meeting 2026: Durable Infrastructure in the Agentic Era</p>
+<p>November 4, 2026</p>
+<p>Build the future of AI with Modular</p>
+<ul><li><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/68cc733ff9050921bab7782c_emoji-dev.png" alt="Person with blonde hair using a laptop with an Apple logo.">Sign up todaySignup to our Cloud Platform today to get started easily.<a href="https://docs.modular.com/max/get-started">Sign Up</a></li><li><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/68cc733fb111718bbd49ca31_emoji-zoom.png" alt="Magnifying glass emoji with black handle and round clear lens.">Browse open modelsBrowse our model catalog, or deploy your own custom model<a href="https://www.modular.com/models">Browse models</a></li></ul>]]></content:encoded>
+    </item>
     <item>
       <title>Modular: ai&amp; Signs Letter of Intent to Join Alliance Program…</title>
       <link>https://www.modular.com/blog/ai-signs-letter-of-intent-to-join-alliance-program-led-by-modular-to-accelerate-heterogeneous-ai-compute</link>
@@ -4639,189 +4739,6 @@ if WarpRole.is_mma():
 <p>June 18, 2026</p>
 <p>Translating to Mojo via AI Agents</p>
 <p>May 13, 2026</p>
-<p>Build the future of AI with Modular</p>
-<ul><li><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/68cc733ff9050921bab7782c_emoji-dev.png" alt="Person with blonde hair using a laptop with an Apple logo.">Sign up todaySignup to our Cloud Platform today to get started easily.<a href="https://docs.modular.com/max/get-started">Sign Up</a></li><li><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/68cc733fb111718bbd49ca31_emoji-zoom.png" alt="Magnifying glass emoji with black handle and round clear lens.">Browse open modelsBrowse our model catalog, or deploy your own custom model<a href="https://www.modular.com/models">Browse models</a></li></ul>]]></content:encoded>
-    </item>
-    <item>
-      <title>Modular: How to Beat Unsloth&apos;s CUDA Kernel Using Mojo—With Z…</title>
-      <link>https://www.modular.com/blog/how-to-beat-unsloth-s-cuda-kernel-using-mojo-with-zero-gpu-experience</link>
-      <guid isPermaLink="true">https://www.modular.com/blog/how-to-beat-unsloth-s-cuda-kernel-using-mojo-with-zero-gpu-experience?li=1</guid>
-      <pubDate>Wed, 14 Jan 2026 00:00:00 +0000</pubDate>
-      <description>Full title: Modular: How to Beat Unsloth&apos;s CUDA Kernel Using Mojo—With Zero GPU Experience</description>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=modular_cloud/7a82cfa41509&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=modular_cloud/7a82cfa41509&amp;lang=en">English</a></p>
-<p>January 14, 2026</p>
-<h1>How to Beat Unsloth's CUDA Kernel Using Mojo—With Zero GPU Experience</h1>
-<p>David Robertson</p>
-<p>Community</p>
-<p>🔥</p>
-<p>This is a guest post from a Mojo community member.</p>
-<p><strong>TL;DR:</strong> I took a quantization challenge designed for CUDA experts, solved it in Mojo with AI assistance, and ended up 1.07x to 1.84x faster than the state-of-the-art C++/CUDA implementation. If you've ever wanted to write GPU code but bounced off the inherent complexity, this is your sign to try Mojo.</p>
-<h2>Why This Matters</h2>
-<p>Traditional GPU programming has a steep learning curve. The performance gains are massive, but the path to get there (CUDA, PTX, memory hierarchies, occupancy tuning) stops most developers before they start. Mojo aims to flatten that curve: Python-like syntax, systems-level performance, no interop gymnastics, and the same performance gains.</p>
-<p>I wanted to test that with a real benchmark. So I took <a href="https://colab.research.google.com/drive/1JqKqA1XWeLHvnYAc0wzrR4JBCnq43HyH?usp=sharing#NF4">Unsloth's NF4 dequantization puzzle</a>, a practical workload with a published baseline, and tried to beat it using only Mojo.</p>
-<p>Here's what happened.</p>
-<h2>The Challenge: NF4 Dequantization</h2>
-<p>NF4 is a 4-bit quantization format from the <a href="https://arxiv.org/abs/2305.14314">QLoRA paper</a>. Standard 4-bit quantization divides the number line into equal parts, but this approach wastes precision. Neural network weights usually follow a bell curve or normal distribution. NF4 improves this by using quantile quantization, which places the buckets to capture an equal share of the probability mass.</p>
-<p>The tradeoff: NF4 dequantization is computationally heavier than standard formats, making it a good optimization target.</p>
-<p><strong>The puzzle rules:</strong></p>
-<ul><li>Convert NF4 weights to FP16/BF16 in a single kernel</li><li>No large intermediate buffers</li><li>No <code>torch.compile</code></li><li>Must run on a Tesla T4</li><li>Target: beat Unsloth's reference time of 5.33 seconds by at least 1.15×</li></ul>
-<h2>My Starting Point</h2>
-<p>I'm not a CUDA expert. I don't dream in PTX. But I can code in Python and TypeScript, and I'm comfortable working through problems systematically.</p>
-<p>My workflow:</p>
-<ul><li><strong>My role:</strong> research, logic, constraints, system design</li><li><strong>AI tools:</strong> ChatGPT Pro + a custom Modular docs agent</li><li><strong>Testing:</strong> native Mojo benchmark harness (three model configs, mixed precision, 1,000 launches per matrix, strict sync for timing)</li></ul>
-<p>First result: <strong>25 seconds.</strong> Five times slower than baseline.</p>
-<h2>The Optimization Path</h2>
-<h3>Iteration 1: Two Kernel Designs</h3>
-<p>Within a few hours of brainstorming with AI, I had two approaches running around 8 seconds. Progress, but not enough.</p>
-<h3>Breakthrough: Packed Stores</h3>
-<p>The T4's bottleneck is memory bandwidth. Writing a single 16-bit float is inefficient; it's like sending a half-empty delivery truck. I modified both kernels to calculate two weights, pack them into a 32-bit integer, and write once.</p>
-<p>Result: <strong>4.25s</strong> and <strong>4.51s</strong>. I'd passed the original 5.33s target.</p>
-<h3>Plot Twist: The Baseline Moved</h3>
-<p>When I verified against the <em>current</em> Unsloth implementation, it had improved to <strong>3.70s</strong>. Ten months of optimization since the puzzle was published. Back to work.</p>
-<h3>The L4 Mystery</h3>
-<p>I ran the same kernels on an L4 GPU to understand cross-hardware behavior. The results were counterintuitive:</p>
-<table><thead><tr><th>Kernel</th><th>T4</th><th>L4</th></tr></thead><tbody><tr><td>Unsloth Reference</td><td>3.70s</td><td>3.02s</td></tr><tr><td>Mojo (2D Tiled)</td><td>4.25s</td><td>2.59s</td></tr><tr><td>Mojo (Warp-Per-Block)</td><td>4.51s</td><td><strong>2.45s</strong></td></tr></tbody></table>
-<p>My &quot;slower&quot; kernel won on L4. Why?</p>
-<p><strong>L2 cache.</strong> The T4 has 4 MB, which is unforgiving if your memory patterns aren't aligned. The L4 has 48 MB, which absorbed my simpler kernel's inefficiencies and let raw compute shine.</p>
-<h3>Final Push: Occupancy Tuning</h3>
-<p>Each SM can hold 64 warps. A 1024-thread block consumes 32 slots at once. With high register pressure, you fit one block per SM, leaving you with 32 warps. When those warps stall on memory, nothing else runs.</p>
-<p>I restructured to 512-thread blocks (16 warp slots each), allowing 3-4 blocks per SM. More resident warps = more work available when others stall.</p>
-<p>Final T4 result: <strong>3.46 seconds.</strong></p>
-<h2>Final Results</h2>
-<table><thead><tr><th>GPU</th><th>Unsloth (CUDA)</th><th>GB/s</th><th>Mojo</th><th>GB/s</th><th>Speedup</th></tr></thead><tbody><tr><td>T4</td><td>3.70s</td><td>162.6</td><td>3.46s</td><td>173.7</td><td><strong>1.07×</strong></td></tr><tr><td>L4</td><td>3.00s</td><td>200.3</td><td>2.40s</td><td>250.2</td><td><strong>1.25×</strong></td></tr><tr><td>A100-40GB</td><td>1.21s</td><td>498.2</td><td>0.66s</td><td>916.2</td><td><strong>1.84×</strong></td></tr><tr><td>H100-PCIe</td><td>0.62s</td><td>973.9</td><td>0.41s</td><td>1474.1</td><td><strong>1.51×</strong></td></tr></tbody></table>
-<h2>Layout Constants</h2>
-<p>mojo</p>
-<pre><code># constants (bnb NF4)
-comptime NF4_WEIGHTS_PER_BLOCK = 64   # 64 weights per NF4 block
-comptime NF4_BYTES_PER_BLOCK   = 32   # 64 / 2 two 4bit weights per byte
-comptime NF4_BLOCK_SHIFT       = 5    # log2(32) block_id = global_byte &gt;&gt; 5
-comptime STATE2_BLOCKS         = 256  # 256 NF4 blocks per state2 group
-comptime STATE2_SHIFT          = 8    # log2(256) group_id = block_id &gt;&gt; 8
-comptime CODE2_SIZE            = 256  # state2.code lookup table size
-
-# block config
-comptime TILE_BYTES_X = 256  #  bytes processed per row tile (x)
-comptime TILE_ROWS    = 4    #  rows processed per block     (y)
-comptime THREADS_X    = 128  #  threads along (x)
-comptime THREADS_Y    = 4    #  threads along (y)
-
-# Each thread handles 1 byte at   `byte = block_y * TILE_BYTES_X + tx`
-# plus an unrolled second byte at `byte + THREADS_X` -&gt; 2 bytes / thread.
-
-# So per row:
-# 128 threads * 2 bytes/thread = 256 bytes</code></pre>
-<h2>The Final Kernel</h2>
-<p>Three optimizations:</p>
-<ul><li><strong>512-thread blocks</strong> for better occupancy</li><li><strong>Packed 32-bit stores</strong> to reduce memory transactions</li><li><strong>Manual unrolling</strong> to process two bytes per thread</li></ul>
-<p>mojo</p>
-<pre><code>fn nf4_dequant_bnb_unroll2_packed_u32_bf16(
-    packed_ptr:    UnsafePointer[U8,  MutAnyOrigin],
-    absmax_q_ptr:  UnsafePointer[U8,  MutAnyOrigin],
-    code2_ptr:     UnsafePointer[F32, MutAnyOrigin],
-    absmax2_ptr:   UnsafePointer[F32, MutAnyOrigin],
-    offset:        F32,
-    out_ptr:       UnsafePointer[U32, MutAnyOrigin],
-    n_rows:        Int,
-    n_bytes_per_row: Int,
-):
-    &quot;&quot;&quot;Dequantizes NF4 packed weights to packed u32 (containing two bf16 values) on GPU with unrolling.
-
-    This kernel processes NF4 quantized weights, dequantizes them using the provided quantization states
-    Stores the results as packed u32 values (each holding two bf16 floats).
-    Uses shared memory for the NF4 table and processes tiles of data with unrolling for efficiency.
-
-    Parameters:
-        packed_ptr: Pointer to packed NF4 weights (uint8)
-        absmax_q_ptr: Pointer to quantized absmax values (uint8)
-        code2_ptr: Pointer to state2 code table (float32)
-        absmax2_ptr: Pointer to state2 absmax values (float32)
-        offset: Quantization offset (float32)
-        out_ptr: Pointer to output packed u32 (each u32 holds two bf16)
-        n_rows: Number of rows in the weight matrix.
-        n_bytes_per_row: Number of packed bytes per row.
-
-    Note: Uses unrolling to process two bytes per thread for better performance.
-    &quot;&quot;&quot;
-    var sh_nf4 = stack_allocation[16, F32, address_space = AddressSpace.SHARED]()
-    var tx = Int(thread_idx.x)
-    var ty = Int(thread_idx.y)
-
-    if ty == 0 and tx &lt; 16:
-        sh_nf4[tx] = NF4_TABLE[tx]
-    barrier()
-
-    var row  = Int(block_idx.x) * TILE_ROWS + ty
-    var byte = Int(block_idx.y) * TILE_BYTES_X + tx
-    if row &gt;= n_rows or byte &gt;= n_bytes_per_row:
-        return
-
-    var row_base = row * n_bytes_per_row
-    var gbyte0   = row_base + byte
-
-    var p0_u8: U8 = packed_ptr[gbyte0]
-    var p0: Int = Int(p0_u8)
-
-    var idx0_first:  Int = (p0 &gt;&gt; 4) &amp; 0x0F
-    var idx0_second: Int =  p0       &amp; 0x0F
-
-    var w0n: F32 = sh_nf4[idx0_first]
-    var w1n: F32 = sh_nf4[idx0_second]
-
-    var block0: Int = gbyte0 &gt;&gt; NF4_BLOCK_SHIFT
-    var q0: U8 = absmax_q_ptr[block0]
-    var code0: F32 = code2_ptr[Int(q0)]
-    var absmax20: F32 = absmax2_ptr[block0 &gt;&gt; STATE2_SHIFT]
-    var scale0: F32 = fma(code0, absmax20, offset)
-
-    var w0: F32 = w0n * scale0
-    var w1: F32 = w1n * scale0
-
-    var b0: BF16 = BF16(w0)
-    var b1: BF16 = BF16(w1)
-    out_ptr[gbyte0] = pack2_bf16_to_u32(b0, b1)
-
-    var byte1 = byte + THREADS_X
-    if byte1 &lt; n_bytes_per_row:
-        var gbyte1 = gbyte0 + THREADS_X
-
-        var p1_u8: U8 = packed_ptr[gbyte1]
-        var p1: Int = Int(p1_u8)
-
-        var idx1_first:  Int = (p1 &gt;&gt; 4) &amp; 0x0F
-        var idx1_second: Int =  p1       &amp; 0x0F
-
-        var w2n: F32 = sh_nf4[idx1_first]
-        var w3n: F32 = sh_nf4[idx1_second]
-
-        var block1: Int = block0 + 4
-        var q1: U8 = absmax_q_ptr[block1]
-        var code1: F32 = code2_ptr[Int(q1)]
-        var absmax21: F32 = absmax2_ptr[block1 &gt;&gt; STATE2_SHIFT]
-        var scale1: F32 = fma(code1, absmax21, offset)
-
-        var w2: F32 = w2n * scale1
-        var w3: F32 = w3n * scale1
-
-        var b2: BF16 = BF16(w2)
-        var b3: BF16 = BF16(w3)
-        out_ptr[gbyte1] = pack2_bf16_to_u32(b2, b3)</code></pre>
-<h2>What I Learned</h2>
-<p><strong>Mojo's advantage is that it stays out of your way.</strong> I tried a similar kernel in Triton recently but there was no obvious path for packed stores or manual unrolling. I spent time fighting the abstraction instead of experimenting. With Mojo, I could quickly test different layouts and juggle two kernel architectures simultaneously.</p>
-<p><strong>AI-assisted development works for GPU code.</strong> The combination of a custom docs agent and systematic experimentation let me move fast despite my lack of CUDA background.</p>
-<p><strong>Hardware differences matter more than I expected.</strong> The same kernel can win on one GPU and lose on another. Understanding <em>why</em> (in this case, L2 cache size) is where the real learning happens.</p>
-<h2>Try It Yourself</h2>
-<p>If you've been &quot;GPU curious&quot; but bounced off the tooling complexity, Mojo's <a href="https://puzzles.modular.com/">GPU Puzzles</a> are a good entry point. The fundamentals transfer, and you might find it more approachable than you expected.</p>
-<p>Credit to the <a href="https://unsloth.ai/">Unsloth</a> team for the puzzle notebook; this work builds on theirs.</p>
-<p>If you have questions, reach out on X <code>@davidrobertson</code> or follow my work on GitHub <code>@drobertson-dev</code>.</p>
-<p><a href="https://github.com/drobertson-dev/unsloth-mojo/blob/main/Unsloth_Mojo_Puzzles.ipynb">View the final notebook →</a></p>
-<h2>Read more from Modular</h2>
-<p>View all blogs</p>
-<p>Modverse #55: Mojo 1.0 Beta, Community Mojo Libraries, and Real-Time Patient Conversations Powered by MAX</p>
-<p>June 10, 2026</p>
-<p>How I built a pure Mojo app (and 10 libraries) with AI agents</p>
-<p>May 19, 2026</p>
-<p>Modverse #54: AMD AI DevDay, New Modular Offices, and a Community That Keeps Shipping</p>
-<p>May 4, 2026</p>
 <p>Build the future of AI with Modular</p>
 <ul><li><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/68cc733ff9050921bab7782c_emoji-dev.png" alt="Person with blonde hair using a laptop with an Apple logo.">Sign up todaySignup to our Cloud Platform today to get started easily.<a href="https://docs.modular.com/max/get-started">Sign Up</a></li><li><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/68cc733fb111718bbd49ca31_emoji-zoom.png" alt="Magnifying glass emoji with black handle and round clear lens.">Browse open modelsBrowse our model catalog, or deploy your own custom model<a href="https://www.modular.com/models">Browse models</a></li></ul>]]></content:encoded>
     </item>
