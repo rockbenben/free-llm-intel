@@ -14,6 +14,65 @@
       <guid isPermaLink="true">https://openrouter.ai/blog/announcements/batch-api-update/</guid>
       <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Scaling Batch API: reliable and half-price inference at scale</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/69ce5a199179&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/69ce5a199179&amp;lang=en">English</a></p>
+<p>﻿# Scaling Batch API：可靠且半价的大规模推理</p>
+<p>Charles Rockhead · 2026 年 12 月 21 日</p>
+<p><img src="https://openrouter.ai/blog/images/batch-api.png" alt="Scaling Batch API：可靠且半价的大规模推理"></p>
+<p>我们在<a href="https://openrouter.ai/blog/announcements/batch-api/">九月推出 beta 版</a> <a href="https://openrouter.ai/docs/guides/features/batch-api">Batch API</a>时，主张很简单：将不需要立即获得答案的请求打包，接受 24 小时的完成窗口，以标准 token 定价的 50% 支付费用，若叠加提示词缓存则费用更低。</p>
+<p>此后，Batch 从早期 beta 发展为生产级系统，每月处理超过 5 亿次请求，覆盖 <strong>137 个模型</strong>和 <strong>13 家提供商</strong>：</p>
+<ul><li>累计已处理 <strong>9.846 亿次请求和 3.10 万亿 token</strong>。</li><li><strong>过去 30 天处理 5.174 亿次请求</strong>，占历史总量的 53%。</li><li><strong>周请求量增长至 8.3 倍</strong>，由上线首周的 2,250 万次增长至 11 月 30 日所在周的 1.871 亿次，单日峰值为 5,196 万次。</li><li>11 月 22 日至 12 月 20 日的 231 万个批次中，<strong>完成时间中位数为 7.0 分钟</strong>，89.7% 在一小时内完成（73.7% 在十分钟内完成）；作业量达到 beta 时期的五倍，速度仍保持不变。</li></ul>
+<p>随着团队将较重的工作负载带到 Batch，例如评估、目录标注、文档抽取、嵌入和批量图像生成，我们在过去三个月中努力让这些流程易于端到端运行，不再需要自定义轮询循环或针对不同提供商使用特定文件格式。</p>
+<h2>端到端管理批次</h2>
+<p>beta 期间，管理一个批次意味着提交作业、轮询 <code>GET /api/v1/batches/{id}</code> 至作业完成，再从一条内联响应取回完整输出。自九月以来，我们添加了团队端到端管理批量作业所需的接口：</p>
+<ul><li><strong>带签名的回调（<code>callback_url</code>）。</strong> 在批次中传入 <code>callback_url</code>（或在工作区设置中设置默认值），无需轮询，作业达到 <code>completed</code>、<code>failed</code>、<code>expired</code> 或 <code>cancelled</code> 状态时，OpenRouter 就会向服务器发送带签名的 webhook。</li><li><strong>分页结果（<code>GET /api/v1/batches/{id}/results</code>）。</strong> 对于非常大的负载，使用支持安全重试的游标逐页读取规范化的输出行，不必将庞大的响应一次性载入内存；各提供商特有的响应差异被统一为一致结构。</li><li><strong>批次取消（<code>POST /api/v1/batches/{id}/cancel</code>）。</strong> 在支持的提供商上停止正在运行的批次（按组织逐步开放），而不必等待不再需要的工作完成。从未运行的请求不会计费。能否取回已完成的行<a href="https://openrouter.ai/docs/batch-quickstart#cancel-the-batch">取决于提供商</a>，已完成的请求仍然计费。</li><li><strong>批次删除（<code>DELETE /api/v1/batches/{id}</code>）。</strong> 删除已完成批次在 OpenRouter 上存储的数据，并在支持的提供商上触发上游批次和文件清理（上游删除出现暂时性失败时在后台重试）。</li></ul>
+<p>在底层，无效请求会在作业进入队列之前快速失败，格式错误的负载会尽可能在提交时清理。一旦作业运行，损坏的提供商响应会作为不计费的单行错误返回，而不是令整个批次失败。现有工作区护栏和密钥封锁同样适用，在提交时及运行过程中都会强制执行。</p>
+<h2>多模态输入与输出</h2>
+<p>现在 Batch 的能力远超文本补全与嵌入。在输入方面，可以发送 base64 文件和音频、图像（企业版）以及公开图像和视频 URL。这意味着无需 OCR 流程即可分类 PDF 和发票，在一次作业中转录并总结数小时音频，也可直接通过 URL 分析公开 YouTube 视频，不必下载及转码。</p>
+<p>在输出方面，Batch 现在支持批量<a href="https://openrouter.ai/models?variant=batch&amp;output_modalities=image">图像生成</a>和专门的<a href="https://openrouter.ai/models?variant=batch&amp;output_modalities=transcription">语音转文本模型</a>。你可以在一次作业中生成数百个创意素材（以有效期为 24 小时的链接返回），或批量转录数小时的音频。</p>
+<h2>折扣叠加：批量推理加提示词缓存</h2>
+<p>多数团队将批量推理视为统一五折，但批量定价与提示词缓存的折扣可以相乘：</p>
+<ul><li><strong>保持缓存有效。</strong> 交互式流量中，请求之间的间隔经常导致缓存失效。一个批次将共享同一系统提示词、评分标准或少样本示例的数百至数千个请求打包，使前缀缓存贯穿整个作业保持有效。</li><li><strong>缓存读取也享受五折。</strong> 在多数主流提供商上，批量缓存读取费用比标准缓存读取费用低 50%。</li></ul>
+<p>例如，在 <code>anthropic/claude-sonnet-5.6</code> 上完成 1,000 条客服工单的分类作业，每个请求共享约 9,210 token 的客服政策，随后是约 188 token 的独立工单和简洁的 JSON 输出（共计 940 万输入 token 和 10.9 万输出 token）。输入缓存命中率为 97.9% 时，总费用（输入 + 输出）从 19.89 美元降至 1.21 美元：</p>
+<table><thead><tr><th>模式</th><th>费率（输入 / 输出）</th><th>总费用</th><th>相比无缓存同步请求的节省</th></tr></thead><tbody><tr><td>标准同步（无缓存）</td><td>$2.00/M / $10.00/M</td><td>$19.89</td><td>基准</td></tr><tr><td>Batch API</td><td>$1.00/M / $5.00/M</td><td>$9.94</td><td>50.0%</td></tr><tr><td>Batch + 提示词缓存（97.9% 命中率）</td><td>$0.05/M 缓存 + $1.00/M 输入 / $5.00/M 输出</td><td>$1.21</td><td>93.9%</td></tr></tbody></table>
+<p>过去 30 天，在 OpenRouter 上，全部批量输入 token 中 <strong>46.5%</strong> 命中提示词缓存：</p>
+<ul><li><strong>闭源模型工作负载</strong>的缓存命中率通常在 60% 至 74% 之间。</li><li><strong>开放权重模型</strong>通过隐式缓存自动命中 45.5%（DeepSeek 为 53%）。</li><li>在我们费用最高的批量模型上，<strong>总支出（含输出 token）</strong>约比无缓存同步定价低 60%，缓存密集型作业最多低 75%。</li></ul>
+<h2>从小规模执行扩展至大型作业</h2>
+<p>无论发送少量请求，还是数十万次请求，Batch 都可以处理，没有最低规模要求，无需手动分片或管理速率限制。单次 API 调用最多支持直接内联发送 200 MB 数据，不必上传 JSONL 文件；GB 级输出可通过 <code>GET /api/v1/batches/{id}/results</code> 使用可安全重试的游标逐页流式获取。</p>
+<h2>感知运行状况的路由</h2>
+<p>对于有多个提供商的模型，Batch 会在跟踪实时队列状况（等待时间、准入延迟及近期成功率）的同时，路由到支持模型与输入的最低价端点。如果最低价提供商出现积压或行级请求失败，新作业将转移至价格相近的次低价健康端点。提交时因容量不足而被拒绝的作业也会自动故障转移，不会重复提交已被接受的作业。</p>
+<p>近期，某开放权重模型提供商的失败率达到 15%，积压超过四小时。路由将超过 1,100 万次请求转移至另一家运行正常的提供商，请求在几分钟内完成，失败率接近零。</p>
+<h2>团队在批处理中运行哪些工作负载</h2>
+<p>2026 年 11 月 9 日至 12 月 8 日，批量流量明显偏向计算密集型作业，而非轻量分类：</p>
+<ul><li><strong>离线重度推理。</strong> 团队将成本较高的思维链工作负载转移至半价的批量推理，推理消耗了全部批量补全 token 的 39.8%（1,461 亿中的 581 亿，历史累计 1,392 亿）。</li><li><strong>长上下文工作负载。</strong> 团队在 30 天内发送了超过 1,660 万次上下文超过 1 万 token 的批量请求，其中 29 万次处于 100 万 token 上下文区间。</li><li><strong>工具调用及嵌入。</strong> 在这 30 天内，团队在批量作业中执行了 623 万次工具调用；仅 Gemini 嵌入就占历史累计 2,460 万次批量请求。</li></ul>
+<h2>生产环境表现：大规模 Gemini 批量推理</h2>
+<p>Batch 不再只是适用于不重要的隔夜脚本。它的速度和可靠性足以应对真实的生产工作负载。过去一个月，Gemini 平台在 434,687 个结束的作业中实现了个位数分钟的完成时间，以及 99.8% 的单请求可靠性，即便作业包含数千个请求。</p>
+<p>Gemini 是我们最大的批量请求目的地，历史累计 4.366 亿次请求，过去 30 天（11 月 22 日至 12 月 21 日）有 2.178 亿次，单个作业的规模最高达 20 万次请求。</p>
+<p>即便达到这一规模，Google Vertex 上的 Gemini 仍使完成时间在长尾范围内保持可预测：一半作业在 7.2 分钟内完成，p99 为 50.5 分钟，低于一小时。</p>
+<p><img src="https://openrouter.ai/blog/images/batch-api-update/turnaround-cdf.png" alt="2026 年 11 月 22 日至 12 月 20 日，Google Vertex 上 Gemini 与其他所有批量提供商合计的作业累计完成比例随时间变化的对比"></p>
+<p>大型作业同样保持了这一速度。在 Vertex 上 103,985 个包含 1,000 次及以上请求的 Gemini 批次（2.153 亿次请求）中，完成时间中位数为 7.8 分钟，p90 为 14.5 分钟，p99 为 37.0 分钟（99.7% 在一小时内完成）；其他所有提供商合计的 78,835 个作业中，中位数为 15.5 分钟，p90 为 3.3 小时，p99 为 22.0 小时（75.4% 在一小时内完成）。</p>
+<p><img src="https://openrouter.ai/blog/images/batch-api-update/large-batch-turnaround.png" alt="2026 年 11 月 22 日至 12 月 20 日，Google Vertex 上 Gemini 与其他所有批量提供商合计的大型批次（1,000 次及以上请求）完成时间百分位对比"></p>
+<p>在保持这一速度的同时，可靠性也趋于稳定。11 月 23 日至 12 月 20 日，2.033 亿次 Gemini 批量请求中，99.8% 成功，每周都保持在 98.5% 以上，峰值达 99.93%。</p>
+<p><img src="https://openrouter.ai/blog/images/batch-api-update/reliability.png" alt="2026 年 11 月 23 日至 12 月 20 日 Gemini 批量请求每周成功比例"></p>
+<h2>通过 OpenRouter 运行 Gemini 批量推理</h2>
+<p>使用直接路由运行 Gemini 批量推理，或者通过 <a href="https://openrouter.ai/docs/guides/overview/auth/byok">BYOK</a> 使用自有 Google Cloud 凭据。使用 BYOK 时，Google Cloud 直接向你收取推理费用，OpenRouter 仅收取 BYOK 费用，因此在获得完整 OpenRouter Batch 层功能的同时，还可保留现有账单、配额和承诺用量：</p>
+<ul><li><strong>云原生输入（BYOK）。</strong> 将批次直接指向 Cloud Storage JSONL 文件（<code>gs://</code>，最大 1 GB，包括音频与媒体文件）或 BigQuery 表（<code>bq://</code>，按账户逐步开放），也可直接使用简单的内联 JSON。</li><li><strong>与同步请求使用同一格式。</strong> 提交已经用于同步流量的相同 OpenRouter 请求负载，无需维护单独的 Vertex 批量架构或文件转换流程。</li><li><strong>开箱即用的生产工具。</strong> 无需为各提供商构建专用衔接逻辑，即可获得带签名的 webhook、游标分页结果，以及统一的支出和状态日志。</li></ul>
+<h2>开始使用</h2>
+<p>试用 Batch 最快的方法，是将一种已经运行的异步工作负载迁移过来，例如一套评估任务、文档抽取作业或夜间标注流水线，使用已经发给 OpenRouter 的相同请求 <code>body</code>。</p>
+<p>从<a href="https://openrouter.ai/models?variant=batch">批量模型列表</a>中使用模型的常规 slug 选择模型（或者浏览<a href="https://openrouter.ai/models?variant=batch&amp;output_modalities=image">批量图像生成</a>和<a href="https://openrouter.ai/models?variant=batch&amp;output_modalities=transcription">语音转文本模型</a>），获取 <a href="https://openrouter.ai/settings/keys">API 密钥</a>，然后提交首个作业：</p>
+<pre><code>curl https://openrouter.ai/api/v1/batches \
+  -H &quot;Authorization: Bearer $OPENROUTER_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+    &quot;endpoint&quot;: &quot;/v1/responses&quot;,
+    &quot;model&quot;: &quot;google/gemini-4-neon&quot;,
+    &quot;callback_url&quot;: &quot;https://example.com/webhooks/openrouter-batch&quot;,
+    &quot;requests&quot;: [
+      { &quot;custom_id&quot;: &quot;review-1&quot;, &quot;body&quot;: { &quot;input&quot;: &quot;Classify: The fit is perfect.&quot; } },
+      { &quot;custom_id&quot;: &quot;review-2&quot;, &quot;body&quot;: { &quot;input&quot;: &quot;Classify: It arrived broken.&quot; } }
+    ]
+  }'</code></pre>
+<p>OpenRouter 以 <code>202 Accepted</code> 接受批次，完成时向你的 <code>callback_url</code> 发送 <code>batch.completed</code> webhook，并支持通过 <code>GET /api/v1/batches/{id}</code> 直接读取内联结果，或通过 <code>GET /api/v1/batches/{id}/results</code> 分页获取大型输出。</p>
+<ul><li><strong><a href="https://openrouter.ai/docs/batch-quickstart">Batch API 快速入门</a>：</strong> TypeScript、Python 和 Go 示例、webhook 及分页。</li><li><strong><a href="https://openrouter.ai/docs/guides/overview/auth/byok">BYOK 文档</a>：</strong> 使用自己的提供商密钥、账单与配额运行。</li><li><strong>企业与反馈：</strong> 如需 base64 图像或 <code>gs://</code> / <code>bq://</code> 访问，请联系我们；也可在 Discord 的 <code>#feedback</code> 中告诉我们你正在批量处理哪些任务。</li></ul>]]></content:encoded>
     </item>
     <item>
       <title>确保推理供应链的安全：OpenRouter 如何测试和审核提供商</title>

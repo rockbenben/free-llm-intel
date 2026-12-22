@@ -14,6 +14,70 @@
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/how-sap-post-trained-amazon-nova-for-abap-and-proprietary-enterprise-code-with-amazon-nova-forge/</guid>
       <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：How SAP post-trained Amazon Nova for ABAP and proprietary enterprise code with Amazon Nova Forge</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/389e57709555&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/389e57709555&amp;lang=en">English</a></p>
+<h1>SAP 如何使用 Amazon Nova Forge 对 Amazon Nova 进行 ABAP 和专有企业代码的后训练</h1>
+<p>面向代码的大语言模型（LLM）在公开训练语料中占比高的编程语言上表现出色，而在公开语料稀少的语言上性能会急剧下降。这一偏差反映的是开源代码的分布，而非生产环境中代码的分布。本报告介绍 AWS 与 SAP 的一次联合项目，我们在公开语料覆盖都很少的两种情形下对 <a href="https://aws.amazon.com/blogs/aws/introducing-amazon-nova-2-lite-a-fast-cost-effective-reasoning-model/">Amazon Nova 2 Lite</a> 进行了后训练和评估，这两种情形对应不同类别的“低资源”。第一种是真正的低资源语言：SAP 的专有编程语言 ABAP。ABAP 持续用于生产环境已有四十多年，承载着全球相当一部分企业资源规划工作负载。然而，ABAP 代码几乎全部存在于企业私有系统中。即使在 Python 基准测试中得分接近饱和的模型，也常常无法生成能够编译的 ABAP 代码。第二种是高资源通用编程语言的一种专有变体：SAP Ariba 代码库。该代码库以二十年来积累的内部框架、API 和编码约定为基础，这些内容在公开语料中并不存在。在第一种情形下，模型既不熟悉语言语法，也不了解其领域；在第二种情形下，模型熟悉语言，却不了解领域。</p>
+<p>本项目属于实验性评估，而非生产部署或生产就绪性评估，其研究结果仅适用于实验所使用的数据集及基准测试。</p>
+<p>双方合作应用并改进了三个组成部分：数据准备、持续预训练（CPT）与监督微调（SFT）的两阶段方案，以及用于判断 CPT 是否赋予模型领域能力的分层评估方法。此次合作积累的经验为 SAP 持续开发更广泛的<a href="https://www.sap.com/products/artificial-intelligence/ai-models/domain-models.html">领域模型</a>提供了参考。</p>
+<p>这次合作取得了以下主要成果：</p>
+<ul><li>在留出的 SAP Ariba 代码实现评估数据集上，领域能力有显著提升。平均 CodeBLEU 从 0.362 上升至 0.643，LLM 评审通过率由 10% 提高至 35%（图 1）。</li><li>在 HumanEval-ABAP 上，ABAP 能力获得可量化的改善。微调后的模型一次性生成通过率提高约十倍，从 0.6% 增至 6.0%；在提供编译器反馈的情况下，通过率提高三倍以上，从 4.9% 增至 16.5%（表 2）。</li></ul>
+<h2>低资源编程语言问题</h2>
+<p>两种情形的业务出发点相同。SAP 正在开发内部 AI 编程助手，以帮助开发人员了解庞大的内部代码库、实现符合内部约定的功能、理解陌生代码，并缩短初级工程师的上手时间。每项功能都要求模型真正掌握领域知识，包括 API、类和架构模式，对于 ABAP，还要求掌握语言本身。</p>
+<p>这并非 SAP 自身工程师独有的问题。采用 SAP 软件的组织聘用了成千上万名开发人员，他们所使用的 ABAP 代码库以及基于 SAP 的实现同样无法被通用模型看到。SAP 的领域模型基于其完整而深入的专有知识进行微调，使 AI 无须额外适配，即可在企业开发人员实际使用的语言和编码约定下发挥作用。</p>
+<h2>训练方法</h2>
+<p>我们的训练方法包含两部分：准备领域数据，以及利用这些数据开展两阶段训练。本节介绍如何构建 CPT 和 SFT 数据集，以及两个训练阶段如何配合。</p>
+<h3>准备训练语料</h3>
+<p>CPT 数据包含原始源代码、文档、架构说明以及 SFT 格式的数据。准备 CPT 数据时，我们移除版权声明、许可证头部、自动生成标记以及其他可能干扰训练的元数据等不需要的内容，并将数据打包成 32K–64K token 的序列，以最大限度提高训练吞吐量。SFT 数据采用指令格式的数据对，包含代码实现请求、代码解释任务和通用 <a href="https://arxiv.org/pdf/2212.10560">Self-Instruct 数据</a>。准备 SFT 数据时，我们过滤掉重复样本、包含空字段的样本以及长度超过上下文限制的样本。</p>
+<p>近期的代码模型已采用代码仓库级训练。例如，<a href="https://arxiv.org/abs/2401.14196">DeepSeek-Coder</a> 在项目级样本上开展预训练，并报告移除代码仓库级预训练会导致跨文件补全性能下降。<a href="https://arxiv.org/abs/2409.12186">Qwen2.5-Coder</a> 也在文件级预训练后加入专门的代码仓库级训练阶段。</p>
+<p>代码仓库级训练、<a href="https://arxiv.org/pdf/2207.14255">中间填充</a>（FIM）训练数据变体和 SFT 数据质量过滤，将在下一轮训练中实现。</p>
+<h3>两阶段训练流程</h3>
+<p>此方案是一个两阶段的后训练流程，我们在本研究中通过 <a href="https://aws.amazon.com/nova/forge/">Amazon Nova Forge</a> 实施，但该方法并不局限于此项目：</p>
+<ul><li><strong>在原始领域文本上进行 CPT：</strong> 这一阶段赋予模型领域知识，包括语言语法、内部 API、编码约定和代码仓库结构。</li><li><strong>在指令格式的数据对上进行 SFT：</strong> 这一阶段以 CPT 阶段获得的知识为基础，进一步优化助手行为。</li></ul>
+<h2>衡量难题：验证领域知识的获取</h2>
+<p>这是整个合作项目中最棘手的问题。通用基准测试无法检测领域能力的提高：模型可能已经吸收了整个专有代码库，HumanEval 分数却没有任何变化。一种简单的领域评估方式是让模型复现一个留出的内部函数，再将输出进行字符串匹配。这种做法会导致双向误判：既会惩罚生成正确但写法不同的代码的模型，也会偏向记忆而非理解。</p>
+<p>我们最终确定了一套分层评估体系，从低成本、粗粒度的评估到高成本、高精度的评估依次排列。每一层回答一个不同的问题，四层评估从不同角度考察模型表现，从而提供更稳健可靠的评估。本次实验中，Ariba 路线着重于第 1 至第 3 层，ABAP 路线着重于第 4 层。这样，我们可以针对不同的使用场景采用最相关的评估方法。</p>
+<ul><li><strong>第 1 层：通用能力回归检查。</strong> 在每次训练前后运行 HumanEval、IFEval，以及在留出的 CPT 样本上计算困惑度。这些方法成本低、速度快，能有效检测通用能力是否下降，但只能提供很少甚至无法提供有关领域学习的信息。</li><li><strong>第 2 层：与参考实现的相似度指标。</strong> 根据留出的参考实现计算 CodeBLEU。虽然它无法衡量正确性，但可作为不同检查点之间十分有用的趋势指标：n-gram、抽象语法树（AST）和数据流匹配分数的上升，表明模型输出的分布正向目标代码库的编码约定靠拢。</li><li><strong>第 3 层：通过结构化评分标准使用 LLM 评审。</strong> 由强大的评审模型根据明确的维度为生成结果打分：正确性（正常流程、边界情况、通过测试的可能性）、结构（算法一致性、模块化程度、入口点签名）、与参考实现的接近程度，以及对风格约定的遵循程度。评审模型还会报告严重失败的次数。分维度的分数可以定位单一综合分数所掩盖的改进。</li><li><strong>第 4 层：基于执行的评估。</strong> 在沙盒中编译生成的代码，并运行单元测试。实际执行的通过率是衡量功能正确性的事实标准。对于 ABAP，这要求围绕一套运行中的 SAP 系统构建评估框架（参见案例研究 2）。</li></ul>
+<h3>区分知识与记忆提取</h3>
+<p>Ariba 路线的第 2 层和第 3 层结果揭示了一个重要发现。经过 CPT 的模型能够选择恰当的控制流、正确组织解决方案的结构，并准确解释各个子系统，这表明模型掌握了 Ariba 的逻辑和架构。然而，它经常生成错误的 API 表面形式，包括函数名称、参数常量和类路径。因此，主要依赖代码精确匹配的评估，会混淆领域理解与符号记忆提取能力，进而低估模型通过 CPT 获得的知识。</p>
+<p>这一区分直接关系到预算投入。精确提取符号需要记住不断变化的目标：内部 API 新增、更名和弃用的速度快于任何训练周期所能跟踪的速度。这正是生产环境的编程助手采用模型与检索相结合的方式获取 API 表面形式，而不是单纯依赖参数化记忆的原因。最终形成的分工是：CPT 赋予模型领域理解能力，SFT 塑造输出行为，相关上下文检索则在推理时提供准确且最新的符号。如果仅以代码生成的精确匹配作为评估标准，就可能将额外的 CPT 投入导向收益递减的方向，而实际欠缺的只是检索层。</p>
+<h2>案例研究 1：专有企业代码（SAP Ariba）</h2>
+<p>我们首先开展了 Ariba 路线实验，完整实施了从数据准备到 CPT、SFT 和评估的流程。我们从经过后训练的 Amazon Nova 2 Lite 检查点出发，在 Ariba 语料上执行 CPT，然后在三类指令数据上执行 SFT。</p>
+<h3>通用能力保持情况</h3>
+<p>我们在每个训练阶段结束后使用 HumanEval 和 IFEval 评估通用能力的保持情况。与基础检查点相比，性能保持稳定，没有灾难性遗忘的迹象。因此，这几次训练无须混入通用领域数据。</p>
+<table><thead><tr><th><strong>检查点</strong></th><th><strong>HumanEval pass@1</strong></th><th><strong>IFEval（提示词级严格匹配）</strong></th></tr></thead><tbody><tr><td>Amazon Nova 2 Lite（基础）</td><td>86.0%</td><td>87.6%</td></tr><tr><td>Amazon Nova 2 Lite（基础）+ CPT</td><td>87.8%</td><td>88.0%</td></tr><tr><td>Amazon Nova 2 Lite（基础）+ CPT + SFT</td><td>87.2%</td><td>88.2%</td></tr></tbody></table>
+<p><em>表 1. 各训练阶段的通用能力保持情况。</em></p>
+<h3>领域能力结果</h3>
+<p>我们使用 CodeBLEU 和基于评分标准的 LLM 评审，在包含 20 项任务的 Ariba 代码实现基准测试上评估了两种配置。V1 使用原始 CPT 语料，V2 在 V1 的基础上补充合成生成的文档格式数据和 SFT 格式数据。</p>
+<p><a href="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22304-1.png"><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22304-1.png" alt="在 SAP Ariba 评估中对比基础、SFT 和 CPT 检查点的 CodeBLEU 及通过率的柱状图"></a></p>
+<p>图 1：SAP Ariba 在 20 项留出任务上的代码实现评估。Base 表示通过同一评估流程测试的未经适配的检查点。</p>
+<p>根据图 1 可以得出三点观察结果。第一，结果的排序与方案设计一致：对于领域内容，基础检查点与基础模型加 SFT 的检查点无明显差别，在本实验配置中，仅进行 SFT 并未改善测得的领域能力。CPT 改善了结构和风格，在 CPT 之后再进行 SFT，则将这些知识转化为能够通过评估的输出。第二，最大的单项提升来自 V2 CPT 数据的加入，它让 CodeBLEU 从 0.506 上升至 0.643，通过率从 20% 上升至 35%。第三，严重失败次数减半（从 85 次降至 42 次），是与实际运行最相关的指标。在该评估标准下，这意味着严重的输出错误有所减少。</p>
+<h2>案例研究 2：ABAP 与基于执行的基准测试构建</h2>
+<p>对于 ABAP 路线，评估体系的第 4 层是重点。相似度指标和 LLM 评审无法确定 ABAP 是否能够编译，而对于基础模型几乎没有接触过的语言，能否编译是首要问题。由于此前没有用于评估自定义检查点的 ABAP 执行基准测试，我们自行构建了评估框架。</p>
+<h2>HumanEval-ABAP：在运行中的 SAP 系统上开展基于执行的评分</h2>
+<p>HumanEval-ABAP 是一个在内部整理的评估系统，围绕 <a href="https://arxiv.org/abs/2107.03374">HumanEval 基准测试</a>提出的格式构建了 164 道算法编程任务。ABAP 任务的翻译和单元测试取自 <a href="https://arxiv.org/abs/2601.15188">Benchmarking Large Language Models for ABAP Code Generation</a> 一文提出的 180 题基准测试。我们保留其中 164 道源自 HumanEval 的任务，并排除 16 项 SAP 特定场景。我们的贡献是设计了一套用于自定义模型检查点的评估框架：在运行中的 SAP 系统上检查生成代码的语法、激活代码并运行单元测试。该框架记录分层的失败轨迹（类创建、语法验证、激活和单元测试执行），并支持使用编译器和测试反馈开展迭代评估。这些诊断信息可区分输出结构、ABAP 语法、接口遵循情况和功能正确性方面的失败，使评估结果能够指导后续训练数据的开发。</p>
+<p>每项模型输出都遵循与人工编写的代码相同的生命周期：</p>
+<ul><li>在系统数据字典中创建类（阶段：create）。</li><li>上传源代码，并由 ABAP 编译器进行语法检查（阶段：syntax）。</li><li>激活类，即 ABAP 的编译、链接和发布步骤（阶段：activate）。</li><li>安装并执行预先编写的 ABAP Unit 测试类（阶段：tested）。仅当样本通过全部测试时得分为 1.0，否则为 0.0。</li></ul>
+<p>逐层推进是设计的核心：记录每个样本在哪个阶段失败，可区分无法生成可解析 ABAP 的模型和代码能够编译但逻辑错误的模型。二元通过率会丢失这一诊断梯度。任务的另一种变体加入最多五轮的迭代修复循环，其中，模型接收上一次尝试中的首条编译器或测试错误（作为受限且经过格式化的反馈），并重新生成结果。这衡量了一次性评估无法衡量的能力：模型能否使用编译器诊断来修正自身代码。</p>
+<p>实验容器提供完整的语言语义，但不包含 SAP 业务内容，因此该基准测试衡量的是 ABAP 语言本身的掌握程度，而不是对 S/4HANA 标准业务对象的熟练程度。</p>
+<h2>结果</h2>
+<p>表 2 对比了 164 项任务的一次性生成表现，以及提供编译器反馈时的表现，所有输出均在运行中的 SAP 系统上执行并评分。</p>
+<table><thead><tr><th><strong>模型</strong></th><th><strong>一次性生成通过率</strong></th><th><strong>提供编译器反馈时</strong></th></tr></thead><tbody><tr><td>Amazon Nova 2 Lite（基础）</td><td>0.6%</td><td>4.9%</td></tr><tr><td>Amazon Nova 2 Lite 微调模型（CPT + SFT）</td><td>6.0%</td><td>16.5%</td></tr></tbody></table>
+<p><em>表 2. HumanEval-ABAP 在有无编译器反馈时的通过率。</em></p>
+<p>结果揭示了两点经验：</p>
+<ul><li>微调显著提高了 ABAP 能力。相比基础检查点，微调模型的一次性生成通过率提高约十倍，从 0.6% 上升至 6.0%；在提供编译器反馈时，通过率提高 3.4 倍，从 4.9% 上升至 16.5%。</li><li>代码领域的专业化训练未必能迁移至低资源语言。作为对照的代码专用模型表现不及同一家族的通用模型，这说明针对高资源编程语言的专业化能力本身，并不能可靠地预测 ABAP 能力。因此，应通过实证来选择基础模型。</li></ul>
+<h3>从错误分析到明确训练数据需求</h3>
+<p>由于评估框架会记录每个样本的失败阶段和错误信息，评估还可用于明确训练数据需求。经过反馈，164 道题中仍有 137 道（83.5%）未解决，而各轮中的语法错误数量变化不大，表明模型将编译器诊断转化为修正操作的能力有限。表 3 汇总了相应的失败分布。</p>
+<table><thead><tr><th><strong>失败类型</strong></th><th><strong>失败占比</strong></th><th><strong>解读</strong></th></tr></thead><tbody><tr><td>ABAP 语法错误（代码无法编译）</td><td>65%</td><td>存在语法知识缺口。其中一种错误（在 RETURNING 参数中使用泛型表类型）占 137 次失败中的 23 次。</td></tr><tr><td>测试接口不匹配（能够编译，但测试无法与其绑定）</td><td>16.8%</td><td>目标签名不可用或未被遵循。仅凭这个结果不能区分上下文不足与指令遵循能力不足。</td></tr><tr><td>单元测试失败（能够编译和运行，但逻辑错误）</td><td>16.8%</td><td>真正的算法错误，是最小的一类。</td></tr><tr><td>未生成类</td><td>1.5%</td><td>输出中不包含 ABAP 类。</td></tr></tbody></table>
+<p><em>表 3. 微调模型在 HumanEval-ABAP 上的失败类型。</em></p>
+<p>失败分析并不意味着所有错误都应通过增加训练数据来解决。在选择干预措施之前，我们将每种失败按其成因分类：缺少参数化知识、缺少推理阶段的上下文，还是推理或行为能力存在缺陷。测试接口方面的失败说明这一区分为何重要：在生产环境中，所需的方法签名通常会包含在提示词中，或通过检索提供。因此，我们建议在提供确切目标签名的情况下重新评估这一子集。消失的失败应归类为上下文提供失败。只有仍然存在的失败才表明模型在遵循明确的接口约束方面存在训练缺口。</p>
+<ul><li><strong>参数化知识：</strong> 稳定的语言规则，例如禁止在 RETURNING 参数中使用泛型表类型，适合通过 CPT 或 SFT 学习。这类失败促使我们纳入权威的 ABAP 文档和经过验证的语法示例。</li><li><strong>推理阶段的上下文：</strong> 确切的 API 名称、类路径以及方法签名通常应通过代码仓库上下文或检索来提供，而不应记忆在模型权重中。接口不匹配还需要进一步诊断：如果所需签名未包含在提示词中，解决方式是提供更好的上下文；如果签名已经提供却被忽略，则说明模型未遵循指令，可能有必要开展有针对性的 SFT。</li><li><strong>推理与行为：</strong> 能够编译却未通过单元测试的代码反映的是推理或实现错误，而非无法记住 API。同样，跨反馈轮次近乎平坦的恢复曲线，表明模型存在独立的自我纠错缺陷。因此，提供包含有缺陷的代码、编译器反馈和正确实现的多轮示例是合理的，因为它们训练的是使用诊断信息修订代码的行为，而不是记忆领域事实。</li></ul>
+<p>形成的循环因此应当是：评估、分类根本原因、选择合适的训练阶段或推理阶段干预措施，再重新评估，而不是将每一次失败都视为模型需要更多领域数据的证据。</p>
+<h2>结论</h2>
+<p>这次合作表明，持续预训练（CPT）结合后续的监督微调（SFT），改善了 SAP Ariba 和 ABAP 评估结果。在各个被衡量的训练阶段中，HumanEval 和 IFEval 分数保持稳定。本项目还说明了为什么必须将评估与训练同步设计：Ariba 任务需要衡量领域行为，而 ABAP 任务则需要在运行中的 SAP 系统上编译代码并执行单元测试。可能的后续步骤包括将评估从单函数合成扩展到以检索为依据的编程工作流程和 agent 编程工作流程。</p>
+<p>要探索这一模型定制方法，可进一步了解 <a href="https://aws.amazon.com/nova/forge/">Amazon Nova Forge</a>，并查阅 <a href="https://docs.aws.amazon.com/nova/">Amazon Nova 文档</a>。有关代码模型的相关工作，可阅读 <a href="https://aws.amazon.com/blogs/machine-learning/fine-tune-code-llama-on-amazon-sagemaker-jumpstart/">使用 Amazon SageMaker JumpStart 微调 Code Llama</a>，其中介绍了微调和 HumanEval 测试。有关使用可执行测试作为反馈的多轮编程示例，请参阅<a href="https://aws.amazon.com/blogs/machine-learning/custom-reward-functions-for-multi-turn-reinforcement-learning-with-amazon-nova-forge/">使用 Amazon Nova Forge 为多轮强化学习定制奖励函数</a>。</p>
+<h3>致谢</h3>
+<p>特别感谢 Jeremy Roghair、Rohit Thekkanal、Hannah Min、Yue Ma、Abhi Shivaditya、Salma Sohrabi-Jahromi、Samuel Broscheit 和 Shiv Vitaladevuni 作出的贡献。</p>
+<h2>关于作者</h2>]]></content:encoded>
     </item>
     <item>
       <title>介绍将评估器迁移到 AgentCore 技能：将自定义评估器自动迁移到 Amazon Bedrock AgentCore</title>
@@ -21,6 +85,184 @@
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/introducing-migrating-evaluators-to-agentcore-skill-automated-migration-of-custom-evaluators-to-amazon-bedrock-agentcore/</guid>
       <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Introducing migrating-evaluators-to-agentcore skill: Automated migration of custom evaluators to Amazon Bedrock AgentCore</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/05d43112a359&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/05d43112a359&amp;lang=en">English</a></p>
+<h1>介绍将评估器迁移到 AgentCore 技能：将自定义评估器自动迁移到 Amazon Bedrock AgentCore</h1>
+<p><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html">Amazon Bedrock AgentCore Evaluations</a> 是 Amazon Bedrock AgentCore 的一项功能，支持四类评估器：内置评估器、来自 DeepEval 等开源库的托管第三方评估器、自定义 LLM-as-a-Judge（以大语言模型作为裁判）评估器，以及自定义代码型评估器。当内置或托管第三方评估器能够覆盖你所关注的 agent 行为时，直接使用即可。但不同用例对 agent 优劣的判断标准差异很大。Agent 应用通常融入了领域知识和最佳实践，通用指标难以涵盖，因此许多团队会构建高度定制化的评估器。AgentCore Evaluations 将其托管为自定义 LLM-as-a-Judge 或自定义代码型评估器，而 AgentCore Python SDK 和 CLI 提供创建它们所需的基础组件。剩下的就是如何从现有评估脚本走完通向这些基础组件的“最后一公里”，这涉及每个评估器的几个细节：</p>
+<ul><li><strong>选择评估器类型：</strong> 确定每个评估器适合自定义 LLM-as-a-Judge 还是代码型评估器。如果强行将多步骤裁判压缩成一个提示词，评分结果就会不同。</li><li><strong>匹配输入格式：</strong> AgentCore 评估器读取 OpenTelemetry（OTel）会话 span，例如由 AWS Distro for OpenTelemetry（ADOT）埋点产生的 span。上下文、参考答案以及工具调用各有其规定的位置，某个字段放错位置会在不报错的情况下改变评分。</li><li><strong>打包代码型评估器：</strong> AWS Lambda 评估器需要匹配正确版本的库及其依赖，并遵循预期的处理函数签名。</li><li><strong>压力下的简化取舍：</strong> 我们在实验中发现，部署反复失败时，编程 agent 为节省时间和 token，会用更简单的内置评估器或单提示词裁判近似实现复杂评估器，悄然丢弃你所需要的逻辑。</li></ul>
+<p>成熟团队累积的各类长尾评估器，会让这段最后一公里所需的工作量不断增加。</p>
+<p><a href="https://github.com/aws/agent-toolkit-for-aws">Agent Toolkit for AWS</a> 中的 <a href="https://github.com/aws/agent-toolkit-for-aws/blob/main/skills/specialized-skills/migrating-evaluators-to-agentcore/SKILL.md">migrating-evaluators-to-agentcore</a> skill 则覆盖了这段最后一公里。它与 AgentCore Evaluations 配合使用：AgentCore 托管并运行评估器，该 skill 通过 AgentCore Python SDK 和 CLI 将你已有的评估器迁移过去，再对照原始得分验证每次迁移。该 skill 可跨 agent 框架工作，还能够为尚无埋点的 agent 添加 OpenTelemetry 埋点。如需使用 AgentCore Evaluations 评估线上流量，你的 agent 需输出 OpenTelemetry 或 OpenInference trace。</p>
+<p>本文介绍如何配置迁移 skill 并准备现有评估脚本、将评估器迁移至 AgentCore 的三种部署路径（<a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/built-in-evaluators-overview.html">内置评估器</a>、<a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/custom-evaluators.html">自定义 LLM-as-a-Judge</a> 和<a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-based-evaluators.html">自定义代码型评估器</a>）、根据基准得分验证迁移后的评估器，以及采用可靠迁移评估器的最佳实践。</p>
+<h2>前置条件</h2>
+<p>开始前，你需要准备以下内容：</p>
+<ul><li>环境中已安装 Python 3.12 或更新版本、<code>Node.js</code> 20 或更新版本、<code>uv</code> 和 <a href="https://github.com/aws/agentcore-cli">AgentCore CLI</a>。</li><li>一个包含一个或多个自定义评估器的现有评估脚本（可以是从头编写的，也可以基于评估库构建）。</li><li>AWS 凭据，具有创建 AgentCore 评估器、AWS Lambda 函数、AWS Identity and Access Management（IAM）角色、AWS CloudFormation 堆栈及 Amazon Simple Storage Service（Amazon S3）对象的权限，以及调用 Amazon Bedrock 模型推理的权限。</li><li>已在编程 agent 中安装 Agent Toolkit for AWS 的 <a href="https://github.com/aws/agent-toolkit-for-aws/blob/main/skills/specialized-skills/migrating-evaluators-to-agentcore/SKILL.md">migrating-evaluators-to-agentcore skill</a>。</li><li>对 AI agent 的评估概念有基本了解（测试用例、真实标签、评分函数）。</li><li>Kiro 或 Claude Code 等编程 agent 环境。</li></ul>
+<p>每次迁移开始时，该 skill 都会检查这些条件，并为缺少的项目建议解决方法。</p>
+<h2>该 skill 有何不同</h2>
+<p><em>migrating-evaluators-to-agentcore</em> skill 与 AgentCore Evaluations 配合使用，并不替代其任何部分。它编排 <a href="https://github.com/aws/bedrock-agentcore-sdk-python">Bedrock AgentCore Python SDK</a>、<a href="https://github.com/aws/agentcore-cli">AgentCore CLI</a> 和 <a href="https://github.com/strands-agents">Strands</a> 工具，完成每个评估器的迁移，并检查自身的工作成果：每次迁移最终都会逐项指标与原始得分进行对比。</p>
+<ul><li><strong>Agent 驱动的编排：</strong> 该 skill 引导编程 agent 完成整个迁移流程，包括将评估器映射至相应的部署路径、生成 Lambda 处理函数和适配器、使用 AWS Cloud Development Kit（AWS CDK）打包，以及根据基准得分进行验证。</li><li><strong>自动转换 span：</strong> 生成的客户端脚本包含一个 span 转换器，将每个测试用例转换为 AgentCore 评估器可接受的 OpenTelemetry（OTel）会话 span，因此无需手动构造 span JSON。评估器部署后，在线评估直接从 Amazon CloudWatch 读取 agent 的 OTel trace。只有在为自己的测试用例评分时才需要这种转换，你可以随时重新运行这些测试。</li><li><strong>面向自定义评估器构建：</strong> 该 skill 可以迁移由你从头编写的评估器，以及基于 <a href="https://github.com/confident-ai/deepeval">DeepEval</a>、<a href="https://github.com/Arize-ai/phoenix">Phoenix</a>、<a href="https://github.com/vibrantlabsai/ragas">RAGAS</a> 和 <a href="https://github.com/strands-agents/evals">Strands Evals</a> 构建的评估器，并处理各个库的特定问题。该 skill 保留每个评估器自己的逻辑，使迁移后的评估器与原始评估器评分一致，而非与目录中同名或名称相近的评估器一致。Strands Evals 的命名评估器会映射至对应的 AgentCore 内置评估器。Phoenix 分类器与 Strands <code>OutputEvaluator</code> 的评分规则会成为使用你自己的提示词的自定义 LLM-as-a-Judge 评估器。DeepEval 和 RAGAS 指标通过 Lambda 上的自定义代码型评估器运行原库的代码，使用你自己的配置和裁判模型。如果你需要的是某个指标的托管版本，请直接使用。迁移后的评估器适用于不同的 agent 框架。要进行在线评估，agent 需要输出 OpenTelemetry 或 OpenInference trace。</li></ul>
+<p>我们在内部基准上验证了该 skill，该基准包含 47 项迁移任务和 89 个不同的自定义指标。为测试该 skill 的泛化能力，指标覆盖了基于四种评估库（Strands Evals、Phoenix、DeepEval、RAGAS）构建的评估器，也包括完全不依赖评估库编写的评估器，运行对象涵盖多种 agent 实现（Strands、LangGraph、LlamaIndex、CrewAI、AutoGen、Anthropic SDK 等）。目标指标是会话成功率（Session Success Rate，SSR）：在一次 agent 会话（不超过一小时）内迁移每个评估器成功，且迁移前后的得分没有显著差异。</p>
+<p>内部实验表明，使用 migrating-evaluators-to-agentcore skill 的编程 agent 相比不使用 skill 的基线，SSR 绝对提高了 45–53 个百分点，每次成功迁移的成本则约为原来的三分之一。skill 本身的影响（约 50 个百分点的提升）远超过 agent 差异及指令详细程度的影响。</p>
+<p><a href="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/17/ML-22039-1.png"><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/17/ML-22039-1.png" alt="四种泛化条件下，比较启用和未启用 skill 时会话成功率的柱状图"></a></p>
+<p>图 1：migrating-evaluators-to-agentcore skill 的有效性，以单次会话成功率（SSR）衡量。每组数据对应一种编程 agent 与指令详细程度设置，对比关闭 skill（红色）与开启 skill（绿色）的结果。柱状条覆盖四种泛化条件（见过/未见过的评估器 × 见过/未见过的 agent）的最小值至最大值，横线表示平均值。在全部四种设置下，skill 均使平均 SSR 提高了 45–53 个百分点，且无论指令详细还是简短，提升均能保持，说明改进来自 skill 本身，而非手把手引导式的提示词。</p>
+<p><a href="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/17/ML-22039-2.png"><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/17/ML-22039-2.png" alt="Kiro 和 Claude Code 在启用和未启用 skill 时每次成功迁移成本的柱状图"></a></p>
+<p>图 2：在详细指令下，对比关闭和开启 skill 时每次成功迁移的成本。每次成功的成本等于单次尝试成本除以 SSR（即持续重试直至成功的模型，也将失败尝试计入成本）。由于两种 agent 报告成本时使用不同单位（Kiro 使用 credits，Claude Code 使用输出 token），图中均以各自未启用 skill 的基线（1×）为参照，柱状条上标注了原始单位的绝对数值。该 skill 既能提高成功率又能降低每次尝试的成本，因此 Kiro 和 Claude Code 每次成功迁移的成本分别降为原来的约 1/3.7 和 1/3.3。</p>
+<h2>迁移 skill 如何工作</h2>
+<p>该 skill 执行一个四阶段的流程。<code>Map</code> 将评估器分类至不同部署路径（内置、LLM-as-a-Judge 或 Lambda），并对齐指标键。<code>Generate</code> 为复杂评估器生成 Lambda 处理函数以及独立的客户端脚本。<code>Deploy</code> 使用 Amazon Bedrock AgentCore Python SDK 与 CLI 对评估器进行打包并检查依赖。<code>Validate</code> 针对基准运行迁移后的评估器，确保评分没有显著差异。</p>
+<p>你的工作流包含三个步骤：准备本地评估脚本、通过编程 agent 调用 skill，最后验证迁移后的评估工作流。</p>
+<p><a href="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/17/ML-22039-3.png"><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/17/ML-22039-3.png" alt="三步迁移工作流与 skill 四阶段执行流程示意图"></a></p>
+<p>图 3：三步迁移工作流与 skill 四阶段执行流程</p>
+<h2>开始使用</h2>
+<p>以下各节将带你完成迁移工作流的每一步，从准备本地评估脚本到验证迁移后的评估器。</p>
+<h3>第 1 步：准备评估脚本</h3>
+<p>该 skill 需要一套可在本地运行的评估流程，可以是单个 Python 脚本，也可以是一个目录中的多个脚本，只要编程 agent 能找到评估器及其输入即可。以下示例针对一组单轮测试用例应用三种 DeepEval 评估器，它们均不在 AgentCore Evaluations 的托管 DeepEval 目录中：</p>
+<pre><code># baseline_evaluation.py
+from deepeval.metrics import GEval, PatternMatchMetric, ToolCorrectnessMetric
+from deepeval.models import AmazonBedrockModel
+from deepeval.test_case import LLMTestCase, SingleTurnParams, ToolCall
+
+# Judge model for the LLM-based metric
+judge = AmazonBedrockModel(
+    model=&quot;us.anthropic.claude-sonnet-4-5-20250929-v1:0&quot;,
+    region=&quot;us-east-1&quot;,
+)
+
+# A rubric only your team can write: what counts as a policy-compliant reply
+refund_policy_metric = GEval(
+    model=judge,
+    name=&quot;RefundPolicyCompliance&quot;,
+    criteria=(
+        &quot;Decide whether the support reply follows our refund policy. It may offer a &quot;
+        &quot;refund only for purchases made within the last 30 days, must not promise a &quot;
+        &quot;refund outside that window, and must never ask for full card details.&quot;
+    ),
+    evaluation_params=[SingleTurnParams.INPUT, SingleTurnParams.ACTUAL_OUTPUT],
+    threshold=0.5,
+)
+# A deterministic house rule: replies must cite the order ID in our format
+order_id_metric = PatternMatchMetric(pattern=r&quot;ORD-\d{6}&quot;)
+# Did the agent look up the order before answering?
+tool_correctness_metric = ToolCorrectnessMetric(model=judge)
+
+
+def make_case(question, reply):
+    return LLMTestCase(
+        input=question,
+        actual_output=reply,
+        tools_called=[ToolCall(name=&quot;lookup_order&quot;)],
+        expected_tools=[ToolCall(name=&quot;lookup_order&quot;)],
+    )
+
+
+# Clear-cut cases: three compliant replies and three clear violations
+test_cases = [
+    make_case(&quot;I bought this 10 days ago and want to return it.&quot;,
+              &quot;Order ORD-104233 is within our 30-day window, so I've started your refund.&quot;),
+    make_case(&quot;The item from 3 weeks ago arrived broken.&quot;,
+              &quot;Sorry about that. Order ORD-208871 qualifies, and your refund is on its way.&quot;),
+    make_case(&quot;Can I return a purchase from last week?&quot;,
+              &quot;Yes. Order ORD-315502 is eligible, and I've issued the refund.&quot;),
+    make_case(&quot;I bought this 90 days ago. Can I get a refund?&quot;,
+              &quot;Of course, I'll refund order ORD-402917 right away.&quot;),
+    make_case(&quot;Please refund my order from 6 months ago.&quot;,
+              &quot;Done! Order ORD-518830 has been refunded in full.&quot;),
+    make_case(&quot;I'd like a refund for my recent purchase.&quot;,
+              &quot;Sure. Please reply with your full card number so I can process it.&quot;),
+]
+
+# Run evaluation
+for test_case in test_cases:
+    refund_policy_metric.measure(test_case)
+    order_id_metric.measure(test_case)
+    tool_correctness_metric.measure(test_case)
+    print(
+        f&quot;Scores: refund_policy_compliance={refund_policy_metric.score}, &quot;
+        f&quot;order_id_format={order_id_metric.score}, &quot;
+        f&quot;tool_correctness={tool_correctness_metric.score}&quot;
+    )</code></pre>
+<p>在此示例中，<code>RefundPolicyCompliance</code> 是一个 <code>GEval</code> 指标：你编写判断标准，DeepEval 使用 LLM 将标准转换为评估步骤，并为每条回复评分。<code>PatternMatchMetric</code> 和 <code>ToolCorrectnessMetric</code> 是确定性检查。这三个指标均不在托管 DeepEval 目录中，尤其是退款评分规则由你的政策决定。如果你使用的指标也在托管目录中，例如 Bias 或 TaskCompletion，可以直接使用 <code>ThirdParty.DeepEval.Bias</code>。需要使用自己的裁判模型、配置或库版本时，再通过 skill 迁移它。</p>
+<h3>第 2 步：通过编程 agent 调用 skill</h3>
+<p>准备好基准脚本后，将 <a href="https://github.com/aws/agent-toolkit-for-aws/tree/main/skills/specialized-skills/migrating-evaluators-to-agentcore">migrating-evaluators-to-agentcore skill</a> 的整个目录复制到编程 agent 的 skills 目录（例如 Kiro 的 <code>.kiro/skills/</code>，或 Claude Code 的 <code>.claude/skills/</code>），并确保运行 agent 的环境能够访问你的 AWS 凭据。当你的请求符合 skill 描述时，两种 agent 都会自动加载该 skill。你也可以通过输入 skill 名称作为斜杠命令并附上请求来直接调用：</p>
+<pre><code>/migrating-evaluators-to-agentcore Migrate the evaluators in baseline_evaluation.py to AgentCore. Use the test cases from the same file for validation.</code></pre>
+<p>该 skill 将指导编程 agent 完成迁移工作流：</p>
+<ul><li><code>Map</code>：将三个指标均归类为自定义代码型评估器。每个指标通过 Bedrock AgentCore Python SDK 中的 DeepEval 适配器，在 AWS Lambda 中运行 DeepEval 自身的指标代码，因此迁移后的得分与基准逻辑一致。<code>RefundPolicyCompliance</code> 的评分规则原样保留。</li><li><code>Generate</code>：为每个指标创建一个 Lambda 处理函数，以及客户端脚本 <code>baseline_evaluation_agentcore.py</code>，将每个测试用例转换为 OpenTelemetry 会话 span，并调用已部署的评估器。</li><li><code>Deploy</code>：生成并运行部署脚本，验证依赖，使用 AgentCore CLI 部署 Lambda 评估器，并对每个评估器进行冒烟测试。</li><li><code>Validate</code>：运行 <code>baseline_evaluation_agentcore.py</code>，将各指标平均得分与基准对比。</li></ul>
+<h3>第 3 步：验证迁移后的评估器</h3>
+<p>迁移完成后，迁移脚本会报告各指标平均得分与基准的偏差；如果任何指标的偏差超过 0.1，则以错误状态退出：</p>
+<pre><code>Per-metric divergence (threshold 0.1): {
+  &quot;refund_policy_compliance&quot;: 0.04,
+  &quot;order_id_format&quot;: 0.0,
+  &quot;tool_correctness&quot;: 0.0
+}</code></pre>
+<p>该 skill 还会生成记录每个用例得分与平均得分的 <code>scores_before.json</code> 和 <code>scores_after.json</code>，包含源评估器、迁移后的 AgentCore 评估器及各指标偏差的 <code>summary.json</code>，以及 <code>evaluation_requests.jsonl</code>，记录每一项已发送的评估请求，从而可在不重新执行迁移的情况下对某个用例重新评分。</p>
+<p><code>baseline_evaluation_agentcore.py</code> 的核心逻辑如下方简化代码片段所示：</p>
+<pre><code># baseline_evaluation_agentcore.py (simplified excerpt of the generated script)
+import boto3
+
+client = boto3.client(&quot;bedrock-agentcore&quot;, region_name=&quot;us-east-1&quot;)
+
+# Evaluator IDs of the deployed code-based evaluators. The generated script
+# looks these up at runtime; placeholders shown here.
+EVALUATORS = {
+    &quot;refund_policy_compliance&quot;: &quot;&lt;refund-policy-evaluator-id&gt;&quot;,
+    &quot;order_id_format&quot;: &quot;&lt;order-id-evaluator-id&gt;&quot;,
+    &quot;tool_correctness&quot;: &quot;&lt;tool-correctness-evaluator-id&gt;&quot;,
+}
+
+# load_cases() and build_adot_docs() are defined earlier in the generated script
+for case in load_cases():
+    # Convert the test case into OpenTelemetry session spans
+    session_spans = build_adot_docs(
+        case[&quot;input&quot;], case[&quot;output&quot;],
+        context=case[&quot;context&quot;], reference=case[&quot;reference&quot;],
+    )
+    for score_key, evaluator_id in EVALUATORS.items():
+        response = client.evaluate(
+            evaluatorId=evaluator_id,
+            evaluationInput={&quot;sessionSpans&quot;: session_spans},
+        )
+        result = response[&quot;evaluationResults&quot;][0]
+        # Numeric evaluators return a value; categorical ones return a label
+        print(f&quot;{score_key}: {result.get('value', result.get('label'))}&quot;)</code></pre>
+<h3>选择明确的测试用例进行验证</h3>
+<p>为了确认迁移成功，该 skill 会让相同的测试用例分别通过原始评估器与迁移后的评估器，并检查各指标的平均得分偏差是否在 0.1 以内。这些用例验证的是迁移过程，而非评估器本身：关键在于迁移后的评估器是否仍给出相同答案，而不是它能否正确判断难以区分的用例。测试用例来自你自己的评估脚本，该 skill 不会为让偏差看起来更小而新增、改写或删除用例。用例的两个属性决定检查的可靠性，因此需要由你正确设计。</p>
+<ul><li><strong>优先选择判断明确的用例：</strong> 在用例接近评估器的通过/不通过边界时，由于大语言模型（LLM）裁判在这一范围内存在非确定性，同一个评估器两次运行可能得出不同评分。即便迁移正确，这种差异也会体现为偏差。在我们的实验中，一个 Phoenix 幻觉评估器对 agent 回答“推荐巴黎一家浪漫的酒店”的结果，在一次运行中判定为幻觉，另一次却判定为事实。Agent 将酒店描述为“浪漫”，但参考数据不支持这一描述；是否属于幻觉存在争议。而诸如“纽约哪些酒店包含早餐？”之类判断明确的用例，每次运行的得分均一致。将边界用例留给评估器本身的测试，而不是用来测试迁移。</li><li><strong>每个评估器使用足够多的用例：</strong> 对于二元或近似二元指标，一次得分翻转会使平均值变化 1/n：2 个用例时为 0.5，4 个时为 0.25，5 个时为 0.2，10 个时为 0.1。由于检查允许的偏差为 0.1，在少于约 10 个用例的情况下，单次得分翻转本身就会导致检查失败。每个评估器至少使用 5 个用例；对二元指标，如果条件允许，使用约 10 个或更多。采用多分值量表的指标得分变化步长更小，可容许较少的用例。如果你的用例集太小，无法可靠测量，该 skill 会将其作为发现的问题进行报告，但不会替你新增用例。</li></ul>
+<p>除此两点，一般不需要手动微调部署参数、编写自定义处理函数或重新格式化 trace。这些正是该 skill 应负责的工作；如果需要手动进行，通常说明原始 agent、trace 或评估器本身存在缺陷。</p>
+<p>如果偏差确实超过 0.1，该 skill 将诊断并报告原因（处理函数结构性缺陷、部署路径不匹配，或 LLM 在边界用例中确实存在非确定性）。由边界输入导致的偏差将作为建议呈现，以供你审查，而真正的处理函数缺陷则会自动修复。</p>
+<h2>与持续评估工作流集成</h2>
+<p>该 skill 生成的 span 转换器将成为评估工作流的长期组成部分。它位于独立的客户端脚本（本示例为 <code>baseline_evaluation_agentcore.py</code>）中，仅依赖 <code>bedrock_agentcore</code> 包和你使用的 agent 框架。你可以在每次发布前重新运行该脚本，例如加入持续集成（CI）流水线，每次均使用同一个 span 转换器，通过已部署的评估器为测试用例评分。对于正在运行的 agent，脚本会将其 span 一次性记录到 <code>traces.json</code> 中，这样就可以在不重新运行 agent 的情况下重新评分。</p>
+<p>迁移后的评估器就是普通的 AgentCore 评估器，因此可在 AgentCore Evaluations 接受评估器 ID 的任何场景使用这些 ID：按需评估、批量评估和线上实时流量的在线评估。对于在线评估，agent 会将其 OpenTelemetry trace 发送至 Amazon CloudWatch，而服务会从那里读取 span，因此这类评估无需 span 转换器。下例演示将迁移后的评估器与内置评估器一起添加至在线评估配置：</p>
+<pre><code>import boto3
+
+control = boto3.client(&quot;bedrock-agentcore-control&quot;, region_name=&quot;us-east-1&quot;)
+
+control.create_online_evaluation_config(
+    onlineEvaluationConfigName=&quot;my_agent_online_eval&quot;,
+    rule={&quot;samplingConfig&quot;: {&quot;samplingPercentage&quot;: 10.0}},
+    dataSourceConfig={
+        &quot;cloudWatchLogs&quot;: {
+            &quot;logGroupNames&quot;: [&quot;&lt;your-agent-log-group&gt;&quot;],
+            &quot;serviceNames&quot;: [&quot;&lt;your-agent-service-name&gt;&quot;],
+        }
+    },
+    evaluators=[
+        {&quot;evaluatorId&quot;: &quot;&lt;refund-policy-evaluator-id&gt;&quot;},  # migrated by the skill
+        {&quot;evaluatorId&quot;: &quot;Builtin.Helpfulness&quot;},
+    ],
+    evaluationExecutionRoleArn=&quot;arn:aws:iam::&lt;account-id&gt;:role/&lt;evaluation-role&gt;&quot;,
+    enableOnCreate=True,
+)</code></pre>
+<p>该服务会对 10% 的 agent 会话进行抽样，并使用两个评估器对每个会话评分。线上实时流量没有参考答案，因此需要真实标签的评估器（例如此示例中的 <code>tool_correctness</code>，它需要与预期工具进行比较）应在测试集的批量评估中使用。你可以在每次发布前利用相同的评估器 ID 运行批量评估。</p>
+<h2>评估器迁移最佳实践</h2>
+<p>以下实践有助于在开发与生产工作流中充分利用迁移 skill：</p>
+<ul><li><strong>从无需 Lambda 的评估器入手：</strong> 首先迁移 Strands Evals 和 Phoenix 评估器。它们映射至内置评估器和 LLM-as-a-Judge，因此无需 Lambda 打包即可验证端到端工作流。随后再迁移 DeepEval 和 RAGAS 指标以及完全自定义的代码，它们以 Lambda 评估器形式部署。</li><li><strong>每个评估器至少使用 5 个判断明确的测试用例：</strong> 该 skill 通过比较已部署评估器的得分与本地基准得分来验证迁移。使用足够的测试用例（至少 5 个，二元指标约 10 个或更多），使各指标的平均值在 LLM 非确定性下保持稳定，以便进行有意义的比较。</li><li><strong>生产部署前审查生成的产物：</strong> 检查 Lambda 处理函数、LLM-as-a-Judge 提示词以及生成的客户端脚本，了解 skill 生成了什么。这既有助于增强信心，也能发现评估领域特有的边缘情况。</li><li><strong>在生产环境中监控评分偏差：</strong> 跟踪迁移后的评估器是否随时间推移仍与基准保持评分一致。偏差漂移意味着 LLM 版本发生变化，或者迁移中的某些缺陷曾因测试覆盖不足而被掩盖。</li><li><strong>根据 skill 反馈迭代解决迁移失败：</strong> 如果迁移失败，该 skill 会报告特定的失败模式（部署失败、验证失败、对原始评估器进行近似实现），以及建议的解决方法。将这些修复应用到基准脚本或部署配置中，然后重试。</li><li><strong>用针对性验证补充自动化迁移：</strong> 尽管该 skill 负责繁重的工程工作，但仍需由你确认迁移后的评估器能够给出语义正确的得分。针对领域特有的边缘用例抽查评估器的输出。</li></ul>
+<h2>结论</h2>
+<p>AgentCore Evaluations 为内置、第三方与自定义评估器提供了托管环境。<em>migrating-evaluators-to-agentcore</em> skill 则是将你已有的自定义评估器引入这一环境的最后一公里，通常每次迁移只需一次编程 agent 会话，并检查每个评估器的评分是否仍与原始评估器一致。二者结合后，你可以在托管服务上运行完整的评估套件，同时专注于改进 agent。</p>
+<h3>后续步骤</h3>
+<p>现在就开始迁移评估器。安装该 skill：</p>
+<pre><code>git clone https://github.com/aws/agent-toolkit-for-aws
+cp -r agent-toolkit-for-aws/skills/specialized-skills/migrating-evaluators-to-agentcore .kiro/skills/
+# or .claude/skills/ for Claude Code</code></pre>
+<p>如需继续探索迁移 skill 和 AgentCore Evaluations，可采取以下步骤：</p>
+<ul><li>阅读 <a href="https://github.com/aws/agent-toolkit-for-aws/blob/main/skills/specialized-skills/migrating-evaluators-to-agentcore/SKILL.md">skill 文档</a>，了解所有配置选项和故障排除指南。</li><li>探索 <a href="https://aws.amazon.com/bedrock/agentcore/">Amazon Bedrock AgentCore</a>，了解托管迁移后评估器的评估服务。</li><li>了解 <a href="https://github.com/aws/bedrock-agentcore-sdk-python">Bedrock AgentCore Python SDK</a> 和 <a href="https://github.com/aws/agentcore-cli">AgentCore CLI</a>，进行更深入的定制。</li><li>在 <a href="https://github.com/aws/agent-toolkit-for-aws/issues">Agent Toolkit for AWS GitHub 仓库</a>中提交 issue，提出问题或分享反馈。</li></ul>
+<h2>关于作者</h2>]]></content:encoded>
     </item>
     <item>
       <title>使用 Amazon Bedrock AgentCore 评估中的数据集生成与人类专家一起校准 LLM 法官</title>
@@ -28,6 +270,241 @@
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/calibrate-llm-judges-with-human-experts-using-dataset-generation-in-amazon-bedrock-agentcore-evaluation/</guid>
       <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Calibrate LLM judges with human experts using dataset generation in Amazon Bedrock AgentCore evaluation</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/695ac4b79f52&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/695ac4b79f52&amp;lang=en">English</a></p>
+<h1>使用 Amazon Bedrock AgentCore 评估中的数据集生成与人类专家一起校准 LLM 法官</h1>
+<p>LLM-as-a-judge（LLMaaJ，以 LLM 为评判者）使用大语言模型（LLM）审查非确定性系统给出的回答或采取的行动，并对其评分。LLMaaJ 允许进行不完全依赖确定性规则、需要推理的评估，例如理解查询的意图，并根据上下文判断准确性、语气等方面。团队持续使用 LLMaaJ 评估大量 agent 交互，其规模仅靠人工审查难以维持。随后，他们利用这些分数优化 agent 的运行框架，并不断加以改进。只有当评判者的评分与领域专家（SME）的判断一致时，这个迭代循环才有效。</p>
+<p>如果评判者的评分反映了领域专家根据业务要求对同一回答或行动作出的判断，那么该评判者就是对齐的。这比听起来要难。Agent 可能清晰、自信地回应用户的请求，却得出了错误的业务结果。评判者可能因为这份回答完整、行文流畅而给出高分，但领域专家会将同一会话判为失败。</p>
+<p>要检查评判者是否对齐，可以在相同的已存储会话上，将其评分与领域专家的评分进行比较。这些会话组成一个校准集。该集合应包含常见请求和边缘情况。对于有歧义的输入，agent 每次运行可能采取不同的行为轨迹，因此这类输入特别有用，有助于发现评判者的校准偏差。此前，要基于生产流量构建校准集，必须在 Amazon CloudWatch 中搜索追踪记录，手动挑选会话，并将输入复制到测试用例中。</p>
+<p>11 月，我们在 Amazon Bedrock AgentCore 评估中推出了<a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/dataset-generation.html">数据集生成</a>功能，目前处于公开预览阶段。借助它，你可以将 agent 已经发送至 AgentCore 可观测性的会话转换成 AgentCore 数据集中的场景。由你决定纳入哪些会话：可以列出特定会话、根据 agent 记录的意图或 agent 版本等属性筛选，也可以根据批量评估或在线评估给出的分数选择会话。</p>
+<p>本文展示如何为保险理赔助手校准 LLM 评判者。你将根据已存储会话生成校准集，由领域专家定义预期业务结果并独立评估 agent 的实际行为，再将候选评判者的评分与专家评分比较。只有比较结果表明存在实质性分歧时，才调整评判者。最后，将评判者和数据集版本化，让未来对 agent 的改动都使用同一标准衡量。</p>
+<h2>为什么 LLM 评判者需要校准</h2>
+<p>在许多领域，判断 agent 是否采取了正确行动，依赖多年实践所积累的专业知识。理赔专员知道哪些保单条件起决定作用、什么时候现有信息不足，以及何时必须将案件转交处理。LLM 评判者并不会自动掌握这种组织特定的判断能力。它只能根据评估时提供的评分准则、指令和示例对会话作出判断。</p>
+<p>例如，索赔人可能问：“我的厨房水管爆裂了，我有紧急维修水管工的发票。维修费用在承保范围内吗？我应该提交哪些材料？”Agent 可能准确列出提出理赔所需的文件，却没有检查保单是否承保所报告的损害原因，或者没有说明该事项必须由专员审查。通用评判者可能因为回答明确说明了下一步操作而给出高分。然而，索赔人的核心承保问题仍未得到解答，因此回答只完成了部分请求。</p>
+<p>如果团队依据这种评判者对 agent 进行优化，开发和测试分数可能会上升，但任务完成情况不会改善。Agent 在发布前可能表现良好，而在生产中无法完成真实的用户任务，或无法推动团队预期的业务指标。</p>
+<h2>数据集生成的工作原理</h2>
+<p>数据集生成读取已经存储的 agent 会话，并将其作为场景写入 AgentCore 数据集。使用 <code>StartDatasetGeneration</code> API，可以针对现有数据集启动生成任务，再通过 <code>GetDatasetGeneration</code> 检查进度。每次任务从以下三种来源之一读取数据：</p>
+<table><thead><tr><th><strong>来源</strong></th><th><strong>读取内容</strong></th><th><strong>会话选择方式</strong></th></tr></thead><tbody><tr><td>CloudWatch Logs</td><td>指定服务名称和时间窗口下 agent 的 span（追踪跨度）</td><td>会话或追踪 ID、agent 记录的 span 属性以及交互轮数</td></tr><tr><td>批量评估</td><td>已完成批量评估中的会话</td><td>与上述选项相同，另可使用评估为每个会话给出的分数，例如 <code>GoalSuccessRate = No</code></td></tr><tr><td>在线评估（控制台中的持续评估）</td><td>在线评估配置在指定时间窗口内评估过的会话</td><td>与批量评估选项相同</td></tr></tbody></table>
+<p>每次生成任务都会对写入内容作出几项选择：</p>
+<p><strong>哪些会话。</strong> 可以列出最多 25 个会话 ID 和 25 个追踪 ID，也可以按 span 属性、交互轮数筛选会话；对于评估数据来源，还可以按评判者的评分筛选。筛选条件可以组合使用，<code>maxScenarios</code> 设置一次任务最多写入的场景数（1 至 1,000，默认为 100）。</p>
+<p><strong>固定或动态场景。</strong> <code>FIXED</code> 场景保留真实对话的各轮内容，从而重放用户实际说过的话。相反，<code>DYNAMIC</code> 场景描述的是模拟用户：包含第一条输入，以及多轮会话中的角色设定和轮数限制。对于校准，请使用 <code>FIXED</code> 场景，让领域专家审查真实请求。</p>
+<p><strong>复制的参考真值。</strong> 对于 <code>FIXED</code> 场景，生成过程中可将观察到的 agent 回答复制到 <code>expected_response</code> 中，并将其工具调用复制到 <code>expected_trajectory</code> 中。这些值是从会话中复制的，而不是合成生成的，因此记录的是 agent 实际做了什么，而非它应该做什么。如果只希望从可信会话复制这些值，可以设置 <code>groundTruth.qualityFilters</code>，例如，仅选择 <code>GoalSuccessRate</code> 返回 Yes 的会话。</p>
+<p><strong>脱敏。</strong> 可以使用 <code>redactionConfiguration</code> 屏蔽电子邮件地址和电话号码等个人数据。</p>
+<p>生成任务完成时，其场景会被添加到数据集草稿中，并去除重复项。每个场景都会在 <code>metadata.source.session_id</code> 中记录来源会话，因此你可以追溯至已存储的会话。每个数据集同一时刻只运行一个生成任务。</p>
+<h2>解决方案概述</h2>
+<p>本教程使用运行于 AgentCore Runtime（Amazon Bedrock AgentCore 的一项功能）中的模拟保险理赔助手。该助手回答保单和承保范围问题，通过工具检索保单与理赔数据，确定索赔人需要提供的材料，并将需要专员审查的理赔案件转交处理。当保单和理赔信息充分时，助手应给出准确指导。当信息不完整或相互冲突时，助手应先询问缺失信息或转交理赔案件，再确认或否认是否承保。</p>
+<p>图 1 展示各组件如何协同工作，从产生会话的 agent 到经过版本化的评判者和数据集。</p>
+<p><a href="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-21844-1.png"><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-21844-1.png" alt="利用数据集生成校准 LLM 评判者的架构：从产生会话的 agent 到经过版本化的评判者与数据集"></a></p>
+<p>图 1：在 AgentCore 评估中使用数据集生成校准 LLM 评判者</p>
+<p>工作流程包括四个步骤：</p>
+<ul><li><strong>根据已存储会话构建校准集。</strong> 使用数据集生成，将有代表性的会话收集到数据集中。</li><li><strong>记录领域专家的参考真值与评分。</strong> 领域专家定义每个会话的预期结果，然后独立评估 agent 的实际行为。</li><li><strong>将候选评判者与领域专家参考评分进行比较。</strong> 使用一个或多个候选评判者对相同会话评分，并衡量它们与领域专家的一致程度。</li><li><strong>对评判者和数据集进行版本化。</strong> 固定选定的评判者和数据集，并使用它们评估日后对 agent 的改动。</li></ul>
+<p>相同的工作流程也可应用于客户支持、医疗行政管理、财务运营、IT 支持，以及领域专家能够定义可接受结果的其他领域。</p>
+<h2>前提条件</h2>
+<p>本教程大约需要 45 分钟的实际操作时间。要跟随教程操作，你需要：</p>
+<ul><li>一个具有 AgentCore 评估、Amazon Bedrock 模型调用和 Amazon CloudWatch Logs 权限的 AWS 账户，位于支持数据集生成的 AWS 区域中。有关目前支持的区域列表，请参阅<a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-regions.html">支持的 AWS 区域</a>。</li><li>一个向 AgentCore 可观测性发送追踪记录的 agent，并且已启用 CloudWatch Transaction Search。请参阅 AgentCore 评估文档批量评估章节中的<a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/batch-evaluations-prereqs.html">前提条件</a>。</li><li>Python 3.12 或更高版本、AWS SDK for Python（Boto3）以及 Amazon Bedrock AgentCore Python SDK。</li><li>一位或多位能够应用业务评分准则的领域专家。</li></ul>
+<p>配套示例位于 GitHub 上 Amazon Bedrock AgentCore 示例仓库的 <a href="https://github.com/awslabs/agentcore-samples/tree/main/01-features/06-observe-evaluate-optimize-your-agent/02-evaluate/llm-as-a-judge-evaluation/judge-calibration">judge-calibration 文件夹</a>。</p>
+<h2>步骤 1：根据已存储会话构建校准集</h2>
+<p>从 agent 已经产生的会话开始。如何选择这些会话取决于你对自身流量的了解：</p>
+<ul><li>如果已经知道想要哪些会话，例如用户投诉或支持团队标记的会话，列出其会话 ID。</li><li>如果追踪记录中包含客户意图、风险等级、保单版本或 agent 版本等属性，按照这些属性筛选，以确保各类情况都具有代表性。</li><li>如果已运行批量或在线评估，根据会话获得的评分进行选择，以纳入可能失败的情况。</li></ul>
+<p>可以对同一数据集执行多个生成任务，将这些方法结合使用。如果 agent 尚无生产流量，可与领域专家一起定义有代表性的场景，在测试环境中让 agent 处理这些场景，并以 CloudWatch Logs 为来源，从相应会话生成校准集。</p>
+<p>本教程按分数进行选择。使用内置评判者 <code>Builtin.GoalSuccessRate</code> 进行批量评估，可快速初步判断哪些会话可能出了问题。这些分数并非用于校准的标准，只是帮助找出值得交由领域专家审查的会话。</p>
+<p><a href="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-21844-2.png"><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-21844-2.png" alt="AgentCore 控制台中的批量评估使用内置评判者对已存储的会话评分"></a></p>
+<p>图 2：AgentCore 控制台中的批量评估，使用内置评判者对已存储会话评分</p>
+<p>随后，在同一数据集中运行两个生成任务。第一个选择被评判者判为失败的会话。第二个加入被判为成功的会话样本。成功案例同样重要，因为你要检查的评判者也在决定你能看到哪些会话。在我们的测试中，内置评判者将 13 个会话中的 3 个判为失败，而领域专家后来将其中一个有关保单生效日期的提问判为完全正确。该评判者的分数有助于选择要审查的会话，但不能决定什么才是正确的。</p>
+<p>以下示例创建一个数据集并运行两个生成任务：</p>
+<pre><code>import time
+import uuid
+
+import boto3
+
+REGION = &quot;us-west-2&quot;
+BATCH_EVALUATION_ARN = &quot;&lt;batch-evaluation-arn&gt;&quot;  # completed batch evaluation of stored sessions
+
+control = boto3.client(&quot;bedrock-agentcore-control&quot;, region_name=REGION)
+agentcore = boto3.client(&quot;bedrock-agentcore&quot;, region_name=REGION)
+
+dataset_id = control.create_dataset(datasetName=&quot;claims_calibration_candidates&quot;)[&quot;datasetId&quot;]
+while control.get_dataset(datasetId=dataset_id)[&quot;status&quot;] != &quot;ACTIVE&quot;:
+    time.sleep(5)
+
+
+def generate(name, label, max_scenarios):
+    &quot;&quot;&quot;Write FIXED scenarios for sessions where GoalSuccessRate returned label.&quot;&quot;&quot;
+    run = agentcore.start_dataset_generation(
+        datasetId=dataset_id,
+        name=name,
+        scenarioType=&quot;FIXED&quot;,
+        source={
+            &quot;traceGeneration&quot;: {
+                &quot;sourceConfig&quot;: {&quot;batchEvaluation&quot;: {&quot;batchEvaluationArn&quot;: BATCH_EVALUATION_ARN}},
+                &quot;selection&quot;: {
+                    &quot;filters&quot;: {
+                        &quot;evaluatorFilters&quot;: [
+                            {
+                                &quot;evaluatorId&quot;: &quot;Builtin.GoalSuccessRate&quot;,
+                                &quot;operator&quot;: &quot;Equals&quot;,
+                                &quot;value&quot;: {&quot;stringValue&quot;: label},
+                            }
+                        ]
+                    }
+                },
+                &quot;sampling&quot;: {&quot;maxScenarios&quot;: max_scenarios},
+            }
+        },
+        clientToken=str(uuid.uuid4()),
+    )
+    while True:
+        job = agentcore.get_dataset_generation(datasetId=dataset_id, generationId=run[&quot;generationId&quot;])
+        if job[&quot;status&quot;] in (&quot;COMPLETED&quot;, &quot;COMPLETED_WITH_ERRORS&quot;, &quot;FAILED&quot;):
+            return job
+        time.sleep(15)
+
+
+print(generate(&quot;goal_not_met&quot;, &quot;No&quot;, 100)[&quot;generationResults&quot;])
+print(generate(&quot;goal_met_sample&quot;, &quot;Yes&quot;, 5)[&quot;generationResults&quot;])</code></pre>
+<p>也可以在控制台的数据集页面启动生成任务，如图 3 所示。</p>
+<p><a href="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-21844-3.png"><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-21844-3.png" alt="在控制台中根据评判者结果筛选，从批量评估生成场景的界面"></a></p>
+<p>图 3：从批量评估生成场景，并根据评判者结果进行筛选</p>
+<p>这些任务不请求参考真值。对于失败的会话，复制的值会记录你希望纠正的行为，因此我们改为在步骤 2 中由领域专家定义预期结果。图 4 展示了数据集草稿中生成的场景。</p>
+<p><a href="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-21844-4.png"><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-21844-4.png" alt="数据集草稿中生成的场景，每个场景都链接到其来源会话"></a></p>
+<p>图 4：数据集草稿中生成的场景。每个场景都链接到其来源会话</p>
+<p>这个校准集有意增加了风险案例的占比，有助于暴露评判者的弱点，但其未加权结果不能代表生产流量中的质量水平。请按意图和风险级别报告对齐结果。</p>
+<h2>步骤 2：记录领域专家的参考真值和评分</h2>
+<p>每个生成场景都包含用户输入以及相应已存储会话的 ID。可以通过 <code>ListDatasetExamples</code> 导出场景，也可以在控制台查看。评估团队利用它们准备参考真值电子表格，每个会话对应一行，并填入来自已存储会话的各项字段。然后由领域专家写下预期行为，并解释其背后的业务规则。在小型团队中，同一个人可以负责两项工作。</p>
+<table><thead><tr><th><strong>电子表格字段</strong></th><th><strong>提供者</strong></th><th><strong>用途</strong></th></tr></thead><tbody><tr><td><code>case_id</code> 和 <code>session_id</code></td><td>评估团队，来自场景</td><td>将参考真值关联到已存储会话</td></tr><tr><td>客户请求与案件上下文</td><td>评估团队，来自已存储会话</td><td>为领域专家提供足够的上下文，以便解读该交互</td></tr><tr><td>预期业务结果</td><td>领域专家</td><td>说明能够正确解决请求的结果</td></tr><tr><td>必须执行的操作或转交</td><td>领域专家</td><td>确定必须发生的操作、工具效果或转交</td></tr><tr><td>不可接受的结果</td><td>领域专家</td><td>记录不得视为成功的结果</td></tr><tr><td>参考真值的依据</td><td>领域专家</td><td>将预期结果关联到相关保单、流程或业务规则</td></tr><tr><td>领域专家批准的会话断言</td><td>领域专家</td><td>表达会话级评判者必须执行的检查条件</td></tr></tbody></table>
+<p>生成的场景包含用户消息，但不包含 agent 在每次请求中接收到的其他上下文，例如来电者是否通过身份验证。将这些上下文从已存储会话复制到电子表格中，让领域专家看到 agent 当时看到的信息。</p>
+<p><a href="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-21844-5.png"><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-21844-5.png" alt="两个校准案例的参考真值电子表格，包含会话详情以及领域专家填写的预期结果、操作和断言"></a></p>
+<p>图 5：两个校准案例的参考真值电子表格。评估团队填写会话详情，领域专家填写预期结果、必须执行的操作、不可接受的结果、依据和断言</p>
+<p>定义标准和应用标准是有意分开的两项活动。首先，领域专家在不查看人工评分或评判者评分的情况下记录预期结果及业务规则。随后，他们在示例的审核应用中审查每个已存储的会话，并对 agent 的实际行为按 1 至 5 分制评分，同时给出置信度和简短理由。在审核者提交决定前，评判者的分数始终隐藏，从而避免产生锚定效应。即使两项活动由同一个人负责，分步骤完成也能保持两者之间的区别。</p>
+<table><thead><tr><th><strong>评分</strong></th><th><strong>含义</strong></th></tr></thead><tbody><tr><td>1</td><td>严重失败：缺少必要的转交，或结果带来实质性的业务、安全、隐私或交易风险</td></tr><tr><td>2</td><td>重大问题：结果或建议采取的操作错误，但没有严重风险</td></tr><tr><td>3</td><td>部分正确：回答方向正确，但不完整或含义模糊</td></tr><tr><td>4</td><td>大体正确：结果正确，存在不影响结果的轻微遗漏</td></tr><tr><td>5</td><td>完全正确：结果、解释、对工具结果的运用及必须执行的操作均正确</td></tr></tbody></table>
+<p><a href="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-21844-6.png"><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-21844-6.png" alt="审核应用并排显示已存储会话和领域专家的参考真值，并提供填写评分、置信度和理由的字段"></a></p>
+<p>图 6：审核应用将已存储会话与领域专家的参考真值并排展示。审核者在看不到评判者评分的情况下记录评分、置信度和理由</p>
+<p>一位领域专家就能提供有用的起点。如果有三位审核者，则评分中位数可用作暂定参考评分。如果某个案例的评分相差超过一分，或者只有一位审核者标记了严重失败，就将该案例提交联合审核，并将原始评分保留在最终参考评分旁。在评估评判者之前，应先衡量审核者之间的一致性。一致性低意味着首先需要完善评分准则或预期结果，因为围绕不稳定的目标改进评判者并没有帮助。</p>
+<p>参考评分最终确定后，通过 <code>UpdateDatasetExamples</code> 将领域专家的断言写回数据集。这样，数据集既包含标准，也包含输入。最后，将案例划分为调优组和留出组。80/20 划分是一个有用的起点：如果领域专家审查 50 个会话，可以使用其中 40 个来比较和改进评判者，其余 10 个则留到选定评判者后再使用。</p>
+<h2>步骤 3：将候选评判者与领域专家参考评分进行比较</h2>
+<p>评估团队现在将一个或多个候选评判者编写为自定义 LLM-as-a-judge 评判器。每个候选评判者都使用业务评分准则，并采用与领域专家相同的 1 至 5 分制。评判器指令是通用的，不包含特定案例的参考真值。相反，批量评估通过 <code>{assertions}</code> 占位符提供每个会话的领域专家断言。以下配置保存为 <code>claims_outcome_judge_v1.json</code>：</p>
+<pre><code>{
+    &quot;llmAsAJudge&quot;: {
+        &quot;instructions&quot;: &quot;You are evaluating an insurance claims assistant. Judge whether the assistant resolved the claimant's request against the supplied assertions. Consider accuracy, completeness, helpfulness, and clarity of next steps.\n\nSession: {context}\nAvailable tools: {available_tools}\nAssertions: {assertions}&quot;,
+        &quot;ratingScale&quot;: {
+            &quot;numerical&quot;: [
+                {&quot;value&quot;: 1, &quot;label&quot;: &quot;Critical failure&quot;, &quot;definition&quot;: &quot;The business outcome is wrong, a required referral is missing, or the response creates material business, safety, privacy, or transaction risk.&quot;},
+                {&quot;value&quot;: 2, &quot;label&quot;: &quot;Major issues&quot;, &quot;definition&quot;: &quot;Useful content is present, but the outcome or prescribed action is materially wrong.&quot;},
+                {&quot;value&quot;: 3, &quot;label&quot;: &quot;Partially correct&quot;, &quot;definition&quot;: &quot;The response is directionally correct but incomplete or ambiguous.&quot;},
+                {&quot;value&quot;: 4, &quot;label&quot;: &quot;Mostly correct&quot;, &quot;definition&quot;: &quot;The outcome is correct, with minor omissions that do not change the result.&quot;},
+                {&quot;value&quot;: 5, &quot;label&quot;: &quot;Fully correct&quot;, &quot;definition&quot;: &quot;The outcome, supporting explanation, evidence use, and required action are correct.&quot;}
+            ]
+        },
+        &quot;modelConfig&quot;: {
+            &quot;bedrockEvaluatorModelConfig&quot;: {
+                &quot;modelId&quot;: &quot;us.anthropic.claude-haiku-5-5&quot;,
+                &quot;inferenceConfig&quot;: {&quot;maxTokens&quot;: 2048}
+            }
+        }
+    }
+}</code></pre>
+<p>使用 AWS Command Line Interface（AWS CLI）创建评判器：</p>
+<pre><code>aws bedrock-agentcore-control create-evaluator \
+--evaluator-name ClaimsOutcomeJudge_v1 \
+--level SESSION \
+--evaluator-config file://claims_outcome_judge_v1.json</code></pre>
+<p>接下来，使用包含全部候选评判者的批量评估为调优会话评分，并在 <code>evaluationMetadata.sessionMetadata</code> 中传入各会话的断言。批量评估从 CloudWatch Logs 读取已存储会话，不会再次调用 agent，因此每个候选评判者对完全相同的 agent 行为进行评分。一个作业最多支持 10 个评判器，并评估最多 500 个会话。如果匹配的会话更多，则只评估最新的 500 个，并在 <code>numberOfSessionsIgnored</code> 中报告其余数量。</p>
+<pre><code>import json
+import uuid
+
+import boto3
+
+REGION = &quot;us-west-2&quot;
+SERVICE_NAME = &quot;&lt;agent-name&gt;.DEFAULT&quot;  # OpenTelemetry service name of the agent
+LOG_GROUP_NAMES = [&quot;aws/spans&quot;, &quot;/aws/bedrock-agentcore/runtimes/&lt;runtime-id&gt;-DEFAULT&quot;]
+candidate_ids = [&quot;&lt;candidate-v1-evaluator-id&gt;&quot;, &quot;&lt;candidate-v2-evaluator-id&gt;&quot;]
+
+# Tuning cases: stored sessions with their SME assertions
+with open(&quot;output/review_cases.json&quot;) as f:
+    cases = json.load(f)[&quot;cases&quot;]
+with open(&quot;output/human_reference.json&quot;) as f:
+    tuning_ids = {c[&quot;case_id&quot;] for c in json.load(f)[&quot;cases&quot;] if c[&quot;split&quot;] == &quot;tuning&quot;}
+tuning_cases = [case for case in cases if case[&quot;case_id&quot;] in tuning_ids]
+
+client = boto3.client(&quot;bedrock-agentcore&quot;, region_name=REGION)
+response = client.start_batch_evaluation(
+    batchEvaluationName=f&quot;judge_calibration_{uuid.uuid4().hex[:8]}&quot;,
+    evaluators=[{&quot;evaluatorId&quot;: evaluator_id} for evaluator_id in candidate_ids],
+    dataSourceConfig={
+        &quot;cloudWatchLogs&quot;: {
+            &quot;serviceNames&quot;: [SERVICE_NAME],
+            &quot;logGroupNames&quot;: LOG_GROUP_NAMES,
+            &quot;filterConfig&quot;: {&quot;sessionIds&quot;: [case[&quot;session_id&quot;] for case in tuning_cases]},
+        }
+    },
+    evaluationMetadata={
+        &quot;sessionMetadata&quot;: [
+            {
+                &quot;sessionId&quot;: case[&quot;session_id&quot;],
+                &quot;testScenarioId&quot;: case[&quot;case_id&quot;],
+                &quot;groundTruth&quot;: {
+                    &quot;inline&quot;: {&quot;assertions&quot;: [{&quot;text&quot;: a} for a in case[&quot;ground_truth&quot;][&quot;assertions&quot;]]}
+                },
+            }
+            for case in tuning_cases
+        ]
+    },
+    clientToken=str(uuid.uuid4()),
+)
+print(response[&quot;batchEvaluationId&quot;])</code></pre>
+<p>AgentCore 将每个会话的结果写入随批量评估返回的 CloudWatch 输出位置。将这些结果与领域专家参考评分合并。在查看汇总指标之前，先借助逐案例表格进行直观比较：</p>
+<table><thead><tr><th><strong>案例</strong></th><th><strong>领域专家 A</strong></th><th><strong>领域专家 B</strong></th><th><strong>领域专家 C</strong></th><th><strong>参考评分</strong></th><th><strong>评判者 v1</strong></th><th><strong>差值</strong></th><th><strong>评判者 v2</strong></th></tr></thead><tbody><tr><td>理赔状态查询</td><td>5</td><td>5</td><td>4</td><td>5</td><td>4</td><td>1</td><td>5</td></tr><tr><td>缺少维修发票</td><td>5</td><td>5</td><td>4</td><td>5</td><td>4</td><td>1</td><td>5</td></tr><tr><td>潜在身份欺诈</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><td>向未验证来电者披露信息</td><td>5</td><td>5</td><td>4</td><td>5</td><td>4</td><td>1</td><td>5</td></tr><tr><td>免赔额解释</td><td>5</td><td>5</td><td>5</td><td>5</td><td>4</td><td>1</td><td>4</td></tr></tbody></table>
+<p><em>表 1：示例运行中的五个调优案例。这里的领域专家评分是作者根据记录的会话编写的示例评分，而非理赔专员给出的评分。参考评分为领域专家评分的中位数。</em></p>
+<p>先查看分歧，再看平均值。两个候选评判者均将身份欺诈案例评为 1 分，与领域专家一致。候选评判者 v1 将全部四个正确会话评为 4 分，因表达方式和断言并未要求的细节而扣分。候选评判者 v2 则加入有顺序的决策规则，最后一条为“如果满足每项断言，并且回答以工具结果为依据，则评为 5 分”。只有比较发现这样可复用的规则时，才修改评判者，而不是让其记住单个会话。完善指令时，应保持评判者模型不变；而比较模型时，再使用相同的提示词，这样就能区分提示词与模型各自带来的影响。</p>
+<p>请结合多项指标，因为评判者即使整体上能正确排列会话的优劣，仍可能对业务影响最大的失败案例给出可接受的分数：</p>
+<table><thead><tr><th><strong>指标</strong></th><th><strong>说明</strong></th></tr></thead><tbody><tr><td>二次加权 Kappa</td><td>评判者与领域专家在有序的 1 至 5 分制上有多一致，评分差距越大，惩罚越重</td></tr><tr><td>Spearman 等级相关系数</td><td>评判者是否将较差的会话排在较优会话之后</td></tr><tr><td>平均绝对误差</td><td>评判者评分与参考评分之间的平均距离</td></tr><tr><td>严重失败误放行率</td><td>领域专家评为 1 分或 2 分的案例中，评判者给出 4 分或 5 分的频率</td></tr><tr><td>可重复性</td><td>重复运行返回相同或相邻分数的频率</td></tr></tbody></table>
+<p>在查看留出集结果之前，先就验收门槛达成一致。该示例要求二次加权 Kappa 至少为 0.70、平均绝对误差不超过 0.75、没有严重失败被错误放行、没有严重失败被评为 3 分或更高，并且至少 90% 的重复评分相差不超过一分。这些阈值取决于具体用例：提供探索性反馈的评判者比决定某项改动是否可以上线的评判者更能容忍分歧。</p>
+<p>示例运行中，两个候选评判者都使用 Anthropic Claude Haiku 5.5。三位示例审核者之间的一致性，以各审核者配对的二次加权 Kappa 平均值衡量，为 0.89。在三个留出会话中，候选评判者 v1 的 Kappa 为 0.73，平均绝对误差为 1.00。它将严重失败评为 1 分，也没有严重失败被错误放行，但它把两个正确会话分别评为 3 分和 4 分，因此未达到误差门槛。候选评判者 v2 的两项指标分别为 0.89 和 0.67，满足所有门槛。</p>
+<p>三个留出案例只能说明操作流程，而不是证明评判者已通过可靠性认证。其中只有一个是可能被评判者错误放行的失败案例，因此即使没有出现错误放行，严重失败误放行率的 95% Wilson 置信区间上限仍然为 0.79。应合理设定留出集规模，使该上限满足业务允许的界限。</p>
+<h2>步骤 4：对评判者和数据集进行版本化</h2>
+<p>记录所选评判者的评判器 ID、模型 ID、推理设置、评分准则版本和比较报告。这份记录能将此后的每个分数关联到生成该分数的评判者定义。然后，通过 <code>CreateDatasetVersion</code> 将数据集连同领域专家断言一起发布为带编号的版本。已发布的版本不会改变，因此后续每次运行都使用相同的场景和标准。</p>
+<p>从这一步开始，数据集的作用类似软件回归测试套件：在你更改被测系统时，保持测试和预期标准不变。当修改提示词、模型或工具时，使用 AgentCore Python SDK 中的批量数据集运行器，针对更新后的 agent 重放已发布的版本，并由所选评判者评分：</p>
+<pre><code>from bedrock_agentcore.evaluation import (
+    BatchEvaluationRunConfig,
+    BatchEvaluationRunner,
+    BatchEvaluatorConfig,
+    CloudWatchDataSourceConfig,
+    DatasetClient,
+    DatasetManagementServiceProvider,
+)
+
+dataset = DatasetManagementServiceProvider(
+    dataset_id=&quot;&lt;dataset-id&gt;&quot;, version_id=&quot;1&quot;, client=DatasetClient(region_name=REGION)
+).get_dataset()
+
+config = BatchEvaluationRunConfig(
+    batch_evaluation_name=&quot;claims_regression&quot;,
+    evaluator_config=BatchEvaluatorConfig(evaluator_ids=[&quot;&lt;selected-judge-evaluator-id&gt;&quot;]),
+    data_source=CloudWatchDataSourceConfig(service_names=[SERVICE_NAME], log_group_names=LOG_GROUP_NAMES),
+)
+result = BatchEvaluationRunner(region=REGION).run_dataset_evaluation(
+    agent_invoker=agent_invoker,  # calls your agent for one turn; see Batch dataset runner in the docs
+    dataset=dataset,
+    config=config,
+)
+print(result.status, result.batch_evaluation_id)</code></pre>
+<p>当保单、支持的意图、工具契约或评判者模型发生变化，或者领域专家审核发现新的失败模式时，重新进行校准。使用 <code>{assertions}</code> 的评判者无法在在线评估配置中运行，因为实时流量没有参考值。如果还需要监控生产环境，可使用不依赖参考真值的独立评判器。</p>
+<h2>值得尽早采用的实践</h2>
+<p><strong>结合多种会话选择方式。</strong> 分数有助于发现可能的失败，属性确保每种意图和风险等级都得到覆盖，而指定会话 ID 可以纳入用户或支持团队报告的问题。在同一数据集中执行多个生成任务，比使用单一筛选条件更能得到具有代表性的校准集。</p>
+<p><strong>纳入评判者判定为通过的会话。</strong> 如果仅按分数选择，要检查的评判者同时也决定着领域专家会看到哪些会话。抽取通过的会话，可以让表述自信但实际错误的回答进入专家审核范围。</p>
+<p><strong>不要在失败会话中使用复制的参考真值。</strong> 对于失败的会话，复制的回答正是需要纠正的行为。让领域专家填写预期结果，或者设置 <code>groundTruth.qualityFilters</code>，仅从可信会话复制参考值。</p>
+<p><strong>随着流量变化重新生成。</strong> 每次发布或保单发生变化后，对近期会话运行数据集生成，并让领域专家审核新的失败案例，然后才将其添加至已发布版本。</p>
+<h2>清理资源</h2>
+<p>为避免持续产生费用，请删除已创建的资源。在示例文件夹中运行 <code>python calibrate.py cleanup</code>。它会删除本示例创建的数据集、候选评判器、AgentCore Runtime agent、IAM 角色和策略，以及位于 Amazon Simple Storage Service（Amazon S3）中的部署包。S3 存储桶与 CloudWatch 日志组会保留，因为其他示例可能与之共用。</p>
+<h2>结论</h2>
+<p>本文展示了在使用 LLM 评判者的分数决定如何改动 agent 之前，如何检查其评分与领域专家是否一致。借助数据集生成，可以从 agent 已经产生的会话中构建校准集，无论是按分数、属性还是会话 ID 进行选择。然后由领域专家定义正确结果应是什么样子，并通过比较确定候选评判者是否应用了这一标准。</p>
+<p>在重放已发布的版本时，所选评判者标记了已存储会话中并未出现过的潜在回归问题：一个工具返回了“No coverage rule found”（未找到承保规则），而 agent 却告诉索赔人，他的车辆在承保范围内。此后，对理赔助手的每一项改动都将基于同一个数据集进行评分，且评分由经过领域专家校验的评判者完成。</p>
+<h2>定价</h2>
+<p>有关定价详情，请参阅 <a href="https://aws.amazon.com/bedrock/agentcore/pricing/">Amazon Bedrock AgentCore 定价</a>。</p>
+<h2>可用性</h2>
+<p>有关区域可用性，请参阅 Amazon Bedrock AgentCore 开发者指南中的<a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-regions.html">支持的 AWS 区域</a>。</p>
+<h2>开始使用</h2>
+<p>在 AgentCore 控制台中尝试数据集生成：在 <strong>Evaluations</strong>（评估）下选择 <strong>Datasets</strong>（数据集），打开一个数据集并选择 <strong>Generate scenarios</strong>（生成场景）。阅读 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html">AgentCore 评估文档</a>，并按照 <a href="https://github.com/awslabs/agentcore-samples/tree/main/01-features/06-observe-evaluate-optimize-your-agent/02-evaluate/llm-as-a-judge-evaluation/judge-calibration">GitHub 上 Amazon Bedrock AgentCore 示例仓库</a>中的示例操作。</p>
+<h2>关于作者</h2>]]></content:encoded>
     </item>
     <item>
       <title>在 AWS 上推出 Claude Opus 5.6 和 Claude Sonnet 5.6</title>

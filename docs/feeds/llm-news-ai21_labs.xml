@@ -14,6 +14,69 @@
       <guid isPermaLink="true">https://www.ai21.com/blog/frozen-dither-faster-rl-training/</guid>
       <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：One small nudge at initialization brings hidden RL updates back</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=ai21_labs/02e4c43838e8&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=ai21_labs/02e4c43838e8&amp;lang=en">English</a></p>
+<p><em>本文由 Asaf Karnieli 撰写。</em></p>
+<p>后训练包含多个阶段，其中大多数都涉及强化学习（RL）。这是一个探索性的过程，通常需要做大量实验、投入许多算力，才能为特定任务找到合适的训练方案。因此，我们一直在寻找让训练运行得更快、更高效的方法。</p>
+<p>我们推出了 Frozen Dither（FD，冻结抖动）方法，基本上可以零额外成本地加速 RL 实验及整个训练周期。FD 现已成为<a href="https://www.ai21.com/blog/ai21-post-training-platform/">我们的前沿模型后训练平台</a>的默认设置。它的主要贡献如下：</p>
+<ul><li><strong>结果相同，所需步数大幅减少。</strong> 在 16 个模型与任务组合中，有 14 个使用 FD 能够更早达到基线模型的最终准确率，加速最高达 3.2 倍。</li><li><strong>零额外成本，即插即用。</strong> 无需额外运行时间或内存余量。只需在初始化时对权重施加一次微小偏移（图 1），无需搜索超参数。</li><li><strong>适用范围广。</strong> FD 在 16 个模型与任务组合中接受了测试，覆盖三个模型家族，规模从 15 亿到 350 亿参数（稠密模型、MoE 和混合 Mamba），包括 FSDP 和 Megatron 两种框架，以及 agent 任务和普通数学任务。</li><li><strong>适合短程训练。</strong> FD 的收益出现在训练初期，而我们的大部分 agent RL 训练都很短。当许多消融实验并行进行时，每项实验都能更早提供明确的结果信号。</li></ul>
+<h2>相同更新，两种转换：最近舍入在左，Frozen Dither 在右</h2>
+<p>两侧的八个权重都获得相同的 AdamW 更新。不使用抖动时，每个权重必须移动半个间隔。使用 Frozen Dither 时，每个权重从一个固定的随机偏移量（粉色）开始，所以有些权重离舍入阈值很近，一两步就能跨过阈值。</p>
+<p>开始</p>
+<p>rollout 引擎每一步采样时使用的策略</p>
+<p><em>两侧的八个权重都获得相同的 AdamW 更新。采用基线 RTN（左）时，每个权重必须移动半个间隔。采用 Frozen Dither（右）时，每个权重从一个固定的随机偏移量（粉色）开始，因此有些权重离阈值很近，一两步就能跨过阈值。</em></p>
+<h2><strong>舍入隐藏了早期更新</strong></h2>
+<p>典型的 GRPO 训练框架由几个部分组成：rollout 引擎，它根据策略生成补全结果；训练器，在评分后更新策略的权重。与许多训练框架一样，训练器带有优化器，通常是 AdamW。许多常见的 GRPO 训练方案使用 BF16 格式进行训练，仅在优化器中保留一份 FP32 主权重副本：训练器的前向传播和采样器（rollout 引擎）所见的都是主权重转换成 BF16 后的结果。</p>
+<p>将 FP32 数值转换为 <a href="https://en.wikipedia.org/wiki/Bfloat16_floating-point_format">BF16</a> 时，通常采用最近舍入（Round-To-Nearest，RTN），即 FP32 网格中的每个值都舍入到 BF16 网格中最接近的值。权重约为 0.01 时，相邻 BF16 数值间隔为 $6 \times 10^{-5}$，因此只有 FP32 主权重移动这个间隔的一半，即 $3 \times 10^{-5}$ 后，RTN 才会改变 BF16 权重。学习率为 $10^{-6}$ 时，Adam 每步使权重移动约 $10^{-6}$，因此需要大约 30 步同方向的更新，才能使 BF16 权重发生变化，并随之改变策略生成的 rollouts（图 2）。</p>
+<p><img src="https://www.ai21.com/wp-content/uploads/2026/12/Figure-2-1024x609.png" alt=""></p>
+<p><em>图 2。每次 AdamW 更新都使 FP32 主权重在红点之间移动。经过 31 步，超过阈值后，FP32 主权重才会被舍入到下一个 BF16 数值。</em></p>
+<p>以在 BIRD（文本转 SQL）基准测试 [9] 上训练 Qwen3-4B 为例，最近舍入（BF16 转换，基线方法）到第 10 步只传递了 FP32 更新量的 10%，第 30 步为 18%，第 60 步为 25%。在我们检查的每个模型（40 亿至 310 亿参数）中，第一步能传递的更新量仅为 3–4%。这些被隐藏的更新只是延迟传递，并未丢弃：每个 BF16 权重最多滞后其主权重半个 BF16 步长，因此随着总更新量增大，被隐藏的比例也会缩小。</p>
+<p>当更新幅度较小时，舍入所隐藏的更新量最多，例如训练初期和较低学习率下。agent RL 训练通常兼具这两点：训练时间短，且学习率低。这类训练成本较高，因此通常在消耗完算力预算时便停止，而并非等到收敛，训练步数一般为 50–500 步 [3–6]，学习率大多为 $10^{-6}$，每批数据执行一到两次优化器更新，我们的训练也是如此。</p>
+<p><strong>在前几步中，我们发现策略几乎没有变化，因此这些步骤消耗算力所带来的收益很小。更早地传递更新，能让训练更早提供明确信号，使我们能更早调整或停止实验，而不是浪费许多 GPU 小时。</strong></p>
+<h2><strong>我们的解决方案：Frozen Dither</strong></h2>
+<p>我们希望让更多权重更早跨过阈值，将 FP32 主权重的变化反映到负责生成 rollouts 的 BF16 策略上。为此，我们在初始化时将每个 FP32 主权重移动一次，使其处于自身 BF16 舍入区间中的一个随机位置。第 0 步的 BF16 模型在比特级别完全相同，但各个权重与各自舍入阈值的距离已经不同，因此更新量一旦超过该距离，权重就立即发生跳变。</p>
+<p>偏移量只改变权重<em>何时</em>跳变，从不改变其跳变的<em>方向</em>：每个权重仍沿其更新方向移动，只是有些权重比其他权重发生变化更早。设有一次更新，使每个 FP32 权重朝下一个 BF16 数值移动了一个间隔的四分之一。在 RTN 下，没有任何权重跨过自身阈值，因此 BF16 模型完全没有变化，误差每次都是整个更新量。而在 FD 下，偏移量使约四分之一的权重位于离阈值不足四分之一个间隔的位置，因此约四分之一的权重跨越整个间隔，其余不变。平均而言，BF16 模型移动四分之一个间隔：与 FP32 主权重的变化量完全一致。</p>
+<pre><code># once, after loading FP32 master weights, before building the optimizer
+for p in model.parameters():
+    w16  = p.data.to(torch.bfloat16).float()      # what the model runs on
+    step = bf16_spacing(w16)                      # gap to the next BF16 value
+    u    = torch.rand(p.shape, generator=g) - 0.5 # fixed, never redrawn
+    p.data = w16 + u * step                       # still rounds to w16</code></pre>
+<p>图 1 给出了直观演示，比较了训练步数不断增加时，使用及不使用 FD 的几个权重如何变化。</p>
+<h2><strong>在策略仍有调整空间时，最高加速至 3.2 倍</strong></h2>
+<p>我们在多个不同的基准测试和模型上运行了 Frozen Dither。在 16 个模型与任务组合中，有 14 个更早达到基线方法的最终准确率，最高加速达 3.2 倍。领先优势在舍入隐藏更新量最多的前 10–20 步便形成，并持续至第 60 步（图 3）。图 4 展示了每个组合的加速情况。</p>
+<p>学习率相同，更早获得收益</p>
+<p>按 GRPO 步数统计的验证准确率（%）· 3 个随机种子的均值 ± 标准误</p>
+<p>FD　最近舍入　基线最终准确率</p>
+<p>两组从同一个模型开始；第 0 步的数据汇总自两组实验。 来源：AI21 内部训练 · verl FSDP2 / Megatron（Nemotron）· 2026 年 12 月</p>
+<p><em>图 3。学习率相同，更早获得收益：四个组合中 RTN 与 FD 的验证准确率（3 个随机种子的均值 ± 标准误）。两组训练均从同一个模型开始。虚线：RTN 基线的最终准确率。</em></p>
+<p><img src="https://www.ai21.com/wp-content/uploads/2026/12/Figure-4-—-Speed-up-by-task-and-model-size-1024x563.png" alt=""></p>
+<p><em>图 4。FD 相对于 RTN 达到基线最终验证准确率的加速倍数，按任务和模型规模（总参数量）排列。</em></p>
+<p>使用滞后训练器 1–4 步的异步 rollouts，或使用 SGD 和无动量的 Adam 优化器时，也可以获得同样的收益。</p>
+<p>另一个有趣的发现是，检查点可以不保存优化器状态：仅从 BF16 权重恢复，重新创建 Adam 优化器并重新采样 Frozen Dither 偏移量，结果与未中断的训练一致（Nemotron 3 Nano 和 Gemma-4-E4B，各使用三个随机种子）。在运行许多训练消融实验且保存多个检查点时，这使每个检查点的大小仅为包含 FP32 主权重及 Adam 优化器状态的检查点的约六分之一。</p>
+<h2><strong>为何不直接提高学习率？</strong></h2>
+<p>更改学习率通常并不简单，而且需要针对每个任务和模型分别搜索。FD 无需搜索即可获得相当的收益，而在提高学习率确实有效的情况下，FD 还可以在其基础上进一步获得收益（表 1）。</p>
+<p><img src="https://www.ai21.com/wp-content/uploads/2026/12/Table-1-—-Learning-rate-1024x410.png" alt=""></p>
+<h2><strong>固定的偏移量可与逐步随机舍入达到相同效果</strong></h2>
+<p>Nazemi 等人 [2] 和 Gao 与 Gao [1] 都通过在每次优化器更新后对所有权重重新舍入来解决同一个问题。Nazemi 等人使用随机舍入（SR）；Gao 与 Gao 使用 SR 或误差反馈（EF），后者将每个权重的舍入误差保存在第二份 FP32 副本中，并在下一次舍入之前将其加回。这份副本类似于每步更新的抖动偏移量。</p>
+<p>我们证明，收益来自初始偏移量；重新采样（SR/EF）不会进一步带来收益（表 2）。</p>
+<p><img src="https://www.ai21.com/wp-content/uploads/2026/12/Table-2-—-Frozen-vs-per-step-rounding-1024x236.png" alt=""></p>
+<p>重新采样之所以没有帮助，是因为每次新的 SR 采样对采样器输出造成的变化，比整个训练步骤带来的变化还大。这会增加噪声，但不会增加更新量。</p>
+<h2><strong>局限性</strong></h2>
+<p>全量微调训练采用恒定学习率 $10^{-6}$，运行 60 步。在较长的训练中，FD 仍然保持领先，但优势逐渐缩小。舍入所隐藏的更新越少，需要 FD 恢复的更新也越少。</p>
+<p>我们在三个组合中测试了较高的学习率（表 1）；对于 Nano 的起草任务，提高学习率的效果优于学习率为 $10^{-6}$ 的 FD，不过两者的收益可以叠加。验证数据来自与训练数据相同的分布，留出的基准测试（AIME）表现则基本保持不变。起草任务由大语言模型评审打分，FD 在这项任务中的回答更长。</p>
+<p>FD 用于 RL，而不是 SFT，因为 SFT 通常采用约 10 倍的学习率，训练步数也多得多，而且没有采样器根据滞后的策略生成数据。</p>
+<h2><strong>实验设置</strong></h2>
+<ul><li><strong>训练器：</strong> verl FSDP2。Nemotron 3 Nano 使用 Megatron 后端运行（EP 8，关闭思考），对 FP32 主参数应用 FD。</li><li><strong>优化器：</strong> AdamW，学习率 $10^{-6}$。</li><li><strong>批次：</strong> 每步 64 条提示词 × 8 个 rollouts，使用 BF16 vLLM 生成 rollouts。</li><li><strong>基线采样器：</strong> long snooze，是<a href="https://www.ai21.com/blog/dynamic-data-snoozing/">动态数据休眠</a>的一个变体。</li><li><strong>任务：</strong>  <strong>BIRD [9]：</strong> SQL agent，1,024 条提示词，500 条 bird_dev 验证数据。<strong>reTool [5]：</strong> 带代码工具的数学任务，1,024 条 DAPO 提示词，300 条验证数据（AIME 24/25 + DAPO）。<strong>Drafting [8]：</strong> 文档提纲，由 Gemma-4-31B 评审打分，200 条验证数据。<strong>DeepMath [7]：</strong> 单轮数学任务，不使用工具，7,962 条提示词，500 条验证数据，8K 回复；验证值为温度 1 时 4 次采样的均值。<strong>DAPO [2]：</strong> NVIDIA 的设置，在 DAPO 数学任务上使用 R1-Distill-Qwen-1.5B。</li></ul>
+<h2><strong>参考文献</strong></h2>
+<ul><li>Gao and Gao. <a href="https://arxiv.org/abs/2610.41073">bf16 Rounding Silently Discards Most RL Policy Updates: A Hidden Training-Inference Mismatch and an Unbiased One-Line Fix</a>. arXiv:2610.41073, 2026.</li><li>Nazemi, Rybakov, Blankevoort, Mishra and del Mundo (NVIDIA). <a href="https://arxiv.org/abs/2611.13545">Closing the BF16-FP16 Convergence Speed Gap in RL Post-Training with Stochastic Rounding</a>. arXiv:2611.13545, 2026.</li><li>Li et al. <a href="https://arxiv.org/abs/2507.02592">WebSailor: Navigating Super-human Reasoning for Web Agent</a>. arXiv:2507.02592, 2025.</li><li>Luo et al. (Agentica). <a href="https://huggingface.co/agentica-org/DeepSWE-Preview">DeepSWE: Training a State-of-the-Art Coding Agent from Scratch by Scaling RL</a>. 博文，2025。</li><li>Feng et al. <a href="https://arxiv.org/abs/2504.11536">ReTool: Reinforcement Learning for Strategic Tool Use in LLMs</a>. arXiv:2504.11536, 2025.</li><li>Jin et al. <a href="https://arxiv.org/abs/2503.09516">Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning</a>. arXiv:2503.09516, 2025.</li><li>He et al. <a href="https://arxiv.org/abs/2504.11456">DeepMath-103K: A Large-Scale, Challenging, Decontaminated, and Verifiable Mathematical Dataset for Advancing Reasoning</a>. arXiv:2504.11456, 2025.</li><li>Goldstein, Belfer, Belinkov and Gissin. <a href="https://arxiv.org/abs/2610.28819">LIFT: Scoped Constraints for Evaluating and Training Instruction Following</a>. arXiv:2610.28819, 2026.</li><li>Li et al. <a href="https://arxiv.org/abs/2305.03111">Can LLM Already Serve as A Database Interface? A BIg Bench for Large-Scale Database Grounded Text-to-SQLs</a>. NeurIPS, 2023.</li></ul>
+<h2><strong>附录</strong></h2>
+<h3><strong>LoRA：通过合并加速，使用 FD 保留更新</strong></h3>
+<p>LoRA 在冻结的基础权重 W₀ 上训练两个小矩阵 A 和 B。rollout 引擎可以接收 A 和 B，针对每个 token 在每一层额外运行一次 LoRA 计算（未合并），也可以接收经过 BF16 转换的合并权重 W₀ + BA，以普通模型方式运行（已合并）。</p>
+<p>合并可以加快生成速度：在我们的基准测试中，SGLang 的吞吐量提升至 1.4–1.7 倍，vLLM 提升至 1.2–1.4 倍。但这也重新引入了舍入问题。W₀ 已位于 BF16 网格上，BA 则从零开始缓慢增长，因此转换时会将它的大部分更新舍去，正如全量微调中的情况一样。按照 LoRA 通常采用的学习率 $10^{-5}$，10 步之后仅有约 18% 的更新传递到 rollout 模型。</p>
+<p>相同的 Frozen Dither 方法同样有效：在训练开始时采样一个偏移量，每当向 rollout 引擎发送合并权重时，都在转换至 BF16 之前加上同一个偏移量。这没有引入可测量的额外成本（表 3）。</p>
+<p>如上所述，我们发现，在这一情形下重新采样噪声同样没有帮助：在固定偏移量的基础上，训练器每次前向传播都加入新采样的随机舍入，得分反而更低。</p>
+<p><img src="https://www.ai21.com/wp-content/uploads/2026/12/New-Table-1024x424.jpg" alt=""></p>
+<p>对于合并后的 LoRA，FD 在较为保守的学习率（$10^{-5}$）下有帮助。当学习率调得更高时，FD 与合并权重的基线方法在学习率 $3 \times 10^{-5}$ 的 9 个模型与基准组合，以及学习率 $6 \times 10^{-5}$ 的两个起草任务组合中，表现不相上下。在我们测试的所有情况下，提高学习率获得的奖励都高于学习率为 $10^{-5}$ 时的 FD，因此 FD 不能替代学习率搜索（尽管较高学习率可能引入不稳定性）。FD 带来的额外好处，是相对于基础模型的偏移更小：在相同验证奖励下，学习率为 $10^{-5}$ 的 FD 检查点与基础模型的距离（分布外数学提示词上的逐 token KL 散度）相比学习率为 $2 \times 10^{-5}$ 或 $3 \times 10^{-5}$ 的合并权重检查点，缩小到其 1/1.5–1/2。</p>]]></content:encoded>
     </item>
     <item>
       <title>Harness Optimizer 实战：六个真实场景</title>
