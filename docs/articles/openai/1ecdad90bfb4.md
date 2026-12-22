@@ -3,7 +3,7 @@ vendor: openai
 title: Agents SDK 的全新演进
 original_title: 
 url: https://openai.com/index/the-next-evolution-of-the-agents-sdk
-date: 2026-10-02
+date: 2026-04-15
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

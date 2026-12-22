@@ -3,7 +3,7 @@ vendor: huggingface
 title: 搭建一个 AI 网络电视台
 original_title: Building an AI WebTV
 url: https://huggingface.co/blog/ai-webtv
-date: 2022-03-02
+date: 2023-07-17
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

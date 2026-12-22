@@ -3,7 +3,7 @@ vendor: openai
 title: 心理健康安全工作进展通报
 original_title: 
 url: https://openai.com/index/update-on-mental-health-related-work
-date: 2026-09-28
+date: 2026-02-27
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

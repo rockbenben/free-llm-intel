@@ -3,7 +3,7 @@ vendor: huggingface
 title: Open R1：第二次更新
 original_title: "Open R1: Update #2"
 url: https://huggingface.co/blog/open-r1/update-2
-date: 2025-02-06
+date: 2025-02-10
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

@@ -3,7 +3,7 @@ vendor: huggingface
 title: FastRTC: The Real-Time Communication Library for Python
 original_title: FastRTC: The Real-Time Communication Library for Python
 url: https://huggingface.co/blog/fastrtc
-date: 2025-01-12
+date: 2025-02-25
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

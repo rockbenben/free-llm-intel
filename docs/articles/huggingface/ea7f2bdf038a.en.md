@@ -3,7 +3,7 @@ vendor: huggingface
 title: Granite 4.0 Nano: Just how small can you go?
 original_title: Granite 4.0 Nano: Just how small can you go?
 url: https://huggingface.co/blog/ibm-granite/granite-4-nano
-date: 2026-09-14
+date: 2025-10-28
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

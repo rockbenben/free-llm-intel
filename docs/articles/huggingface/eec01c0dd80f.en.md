@@ -3,7 +3,7 @@ vendor: huggingface
 title: Introducing Daggr: Chain apps programmatically, inspect visually
 original_title: Introducing Daggr: Chain apps programmatically, inspect visually
 url: https://huggingface.co/blog/daggr
-date: 2026-02-24
+date: 2026-01-29
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

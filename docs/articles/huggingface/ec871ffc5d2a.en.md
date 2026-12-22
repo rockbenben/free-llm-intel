@@ -3,7 +3,7 @@ vendor: huggingface
 title: mmBERT: ModernBERT goes Multilingual
 original_title: mmBERT: ModernBERT goes Multilingual
 url: https://huggingface.co/blog/mmbert
-date: 2025-10-07
+date: 2025-09-09
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

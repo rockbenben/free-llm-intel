@@ -3,7 +3,7 @@ vendor: huggingface
 title: Make LLM Fine-tuning 2x faster with Unsloth and 🤗 TRL
 original_title: Make LLM Fine-tuning 2x faster with Unsloth and 🤗 TRL
 url: https://huggingface.co/blog/unsloth-trl
-date: 2024-11-21
+date: 2024-01-10
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

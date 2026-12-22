@@ -3,7 +3,7 @@ vendor: huggingface
 title: OpenAI gpt-oss 的技巧：你 🫵 可以在 transformers 中使用
 original_title: Tricks from OpenAI gpt-oss YOU 🫵 can use with transformers
 url: https://huggingface.co/blog/faster-transformers
-date: 2026-09-01
+date: 2025-09-11
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

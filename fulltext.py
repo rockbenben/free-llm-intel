@@ -1754,9 +1754,13 @@ def _publication_evidence(values: set[str], base_url: str) -> tuple[str, tuple[s
                 utc = dt.astimezone(timezone.utc)
                 aliases.add(utc.date().isoformat())
                 instants.add(utc)
-                # SenseTime Chinese news API and its visible date use UTC+08;
-                # its JSON-LD serializes the same instant in UTC.
-                if page.hostname in {"sensetime.com", "www.sensetime.com"} and page.path.startswith("/cn/news/"):
+                # Mainland Chinese article templates render publication dates
+                # in UTC+08 while JSON-LD serializes the same instant in UTC.
+                china_publication = (
+                    page.hostname in {"sensetime.com", "www.sensetime.com"} and page.path.startswith("/cn/news/")
+                    or page.hostname in {"minimax.cn", "www.minimax.cn"} and page.path.startswith("/blog/")
+                )
+                if china_publication:
                     day = dt.astimezone(timezone(timedelta(hours=8))).date().isoformat()
                     aliases.add(day)
         except ValueError:
@@ -1775,6 +1779,60 @@ def _publication_evidence(values: set[str], base_url: str) -> tuple[str, tuple[s
     return "", ()
 
 
+def _headline_publication_label(root, tree, base_url: str) -> set[str]:
+    """Explicit Published label in the immediate headline metadata block.
+
+    Hugging Face team/community articles place this label after H1, while
+    discussion posts have their own time elements. Never inspect those.
+    """
+    page = urlsplit(base_url)
+    matched, _, _ = _head_publication_meta(tree, base_url)
+    if not matched or len(tree.h1_parts) != 1:
+        return set()
+    candidates = set()
+    # Anthropic launch pages use a labelled article metadata rail, not a
+    # blog-header time element. Only the Published definition is authoritative.
+    if page.hostname in {"anthropic.com", "www.anthropic.com"}:
+        rails = [n for n in _iter_nodes(root) if n.attrs.get("data-launch-metadata") == "true" and not n.skip]
+        if len(rails) != 1:
+            return set()
+        for parent in _iter_nodes(rails[0]):
+            children = [c for c in parent.children if isinstance(c, _Node) and not c.skip]
+            for label, value in zip(children, children[1:]):
+                if label.tag != "dt" or value.tag != "dd" or _text_of(label).strip().casefold() != "published":
+                    continue
+                for node in _iter_nodes(value):
+                    if node.tag == "time":
+                        stamp = node.attrs.get("datetime") or ""
+                        if _publication_day(stamp):
+                            candidates.add(stamp)
+        return candidates
+    if page.hostname != "huggingface.co" or not page.path.startswith("/blog/"):
+        return set()
+    for parent in _iter_nodes(root):
+        children = [c for c in parent.children if isinstance(c, _Node) and not c.skip]
+        for i, node in enumerate(children[:-1]):
+            if node.tag != "h1":
+                continue
+            metadata = children[i + 1]
+            if metadata.tag not in {"div", "p", "span"}:
+                continue
+            def visit(n):
+                if n.skip or n.tag in {"a", "article", "aside", "nav", "footer", "section", "time"}:
+                    return
+                if n.tag in {"span", "p"}:
+                    match = re.fullmatch(r"Published\s+(.+)", " ".join(_text_of(n).split()), re.I)
+                    if match:
+                        day = _publication_day(match[1], display=True)
+                        if day:
+                            candidates.add(day)
+                for child in n.children:
+                    if isinstance(child, _Node):
+                        visit(child)
+            visit(metadata)
+    return candidates
+
+
 def _extract_meta(root, tree, base_url: str) -> tuple[str, str, str, tuple[str, ...]]:
     title = ""
     for n in _iter_nodes(root):
@@ -1785,6 +1843,7 @@ def _extract_meta(root, tree, base_url: str) -> tuple[str, str, str, tuple[str, 
         title = "".join(tree.title_parts).strip()
     values = _matching_publication_values(tree, base_url)
     values.update(_article_publication_times(root, base_url))
+    values.update(_headline_publication_label(root, tree, base_url))
     # A page can place its article hero before the primary content container.
     # Only the unique headline header of a canonical article may supply a
     # time explicitly marked pubdate/datePublished.

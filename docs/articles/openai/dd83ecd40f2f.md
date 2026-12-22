@@ -3,7 +3,7 @@ vendor: openai
 title: AutoScout24 用 AI 驱动的工作流扩展工程能力
 original_title: AutoScout24 scales engineering with AI-powered workflows
 url: https://openai.com/index/autoscout24
-date: 2026-10-02
+date: 2026-05-12
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

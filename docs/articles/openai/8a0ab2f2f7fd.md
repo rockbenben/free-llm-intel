@@ -3,7 +3,7 @@ vendor: openai
 title: 打击 AI 的恶意使用：2025 年 6 月
 original_title: Disrupting malicious uses of AI: June 2025
 url: https://openai.com/global-affairs/disrupting-malicious-uses-of-ai-june-2025
-date: 2026-09-30
+date: 2025-06-05
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

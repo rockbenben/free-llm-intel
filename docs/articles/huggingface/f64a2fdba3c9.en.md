@@ -3,7 +3,7 @@ vendor: huggingface
 title: Japanese Stable Diffusion
 original_title: Japanese Stable Diffusion
 url: https://huggingface.co/blog/japanese-stable-diffusion
-date: 2023-08-23
+date: 2022-10-05
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

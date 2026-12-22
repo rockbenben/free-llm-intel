@@ -3,7 +3,7 @@ vendor: huggingface
 title: 用提前编译让您的 ZeroGPU Spaces 更加快速
 original_title: Make your ZeroGPU Spaces go brrr with ahead-of-time compilation
 url: https://huggingface.co/blog/zerogpu-aoti
-date: 2026-09-01
+date: 2025-09-02
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

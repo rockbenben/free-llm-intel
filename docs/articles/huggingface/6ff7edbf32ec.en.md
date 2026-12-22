@@ -3,7 +3,7 @@ vendor: huggingface
 title: Docmatix - a huge dataset for Document Visual Question Answering
 original_title: Docmatix
 url: https://huggingface.co/blog/docmatix
-date: 2025-12-10
+date: 2024-07-18
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

@@ -3,7 +3,7 @@ vendor: openai
 title: 事后经验回放
 original_title: Hindsight Experience Replay
 url: https://openai.com/index/hindsight-experience-replay
-date: 2022-10-19
+date: 2017-07-05
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

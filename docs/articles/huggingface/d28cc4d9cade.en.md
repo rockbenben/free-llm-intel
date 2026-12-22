@@ -3,7 +3,7 @@ vendor: huggingface
 title: Exploring the Daily Papers Page on Hugging Face
 original_title: Exploring the Daily Papers Page on Hugging Face
 url: https://huggingface.co/blog/daily-papers
-date: 2025-03-20
+date: 2024-09-23
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

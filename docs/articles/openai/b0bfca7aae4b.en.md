@@ -3,7 +3,7 @@ vendor: openai
 title: Bringing powerful AI to millions across Europe with Deutsche Telekom
 original_title: Bringing powerful AI to millions across Europe with Deutsche Telekom
 url: https://openai.com/index/deutsche-telekom-collaboration
-date: 2026-09-30
+date: 2025-12-09
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

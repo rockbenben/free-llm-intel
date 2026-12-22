@@ -3,7 +3,7 @@ vendor: openai
 title: Astra for Law 在法律情报方面处于领先地位
 original_title: 
 url: https://openai.com/index/astra-law-6-2
-date: 2026-11-18
+date: 2026-11-17
 lang: zh
 captured: 2026-11-20
 extractor: readability-v1

@@ -3,7 +3,7 @@ vendor: openai
 title: 减少一千条通往根的路径
 original_title: 
 url: https://openai.com/index/a-thousand-fewer-paths-to-root
-date: 2026-11-06
+date: 2026-11-04
 lang: zh
 captured: 2026-11-14
 extractor: readability-v1

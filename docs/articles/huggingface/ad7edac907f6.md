@@ -3,7 +3,7 @@ vendor: huggingface
 title: Gradio MCP Server 的五项重大改进
 original_title: Five Big Improvements to Gradio MCP Servers
 url: https://huggingface.co/blog/gradio-mcp-updates
-date: 2026-04-06
+date: 2025-07-17
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

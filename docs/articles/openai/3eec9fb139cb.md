@@ -3,7 +3,7 @@ vendor: openai
 title: 我们的年龄预测方法
 original_title: 
 url: https://openai.com/index/our-approach-to-age-prediction
-date: 2025-12-18
+date: 2026-01-20
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

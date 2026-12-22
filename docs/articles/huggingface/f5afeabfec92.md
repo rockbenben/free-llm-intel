@@ -3,7 +3,7 @@ vendor: huggingface
 title: Ecom-RLVE：面向电商对话智能体的自适应可验证环境
 original_title: Ecom-RLVE: Adaptive Verifiable Environments for E-Commerce Conversational Agents
 url: https://huggingface.co/blog/ecom-rlve
-date: 2026-03-08
+date: 2026-04-16
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

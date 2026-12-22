@@ -3,7 +3,7 @@ vendor: openai
 title: OpenAI Scholars 2018: Final projects
 original_title: OpenAI Scholars 2018: Final projects
 url: https://openai.com/index/openai-scholars-2018-final-projects
-date: 2023-06-28
+date: 2018-09-10
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

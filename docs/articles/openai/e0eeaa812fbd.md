@@ -3,7 +3,7 @@ vendor: openai
 title: 推出 iOS 版 ChatGPT 应用
 original_title: Introducing the ChatGPT app for iOS
 url: https://openai.com/index/introducing-the-chatgpt-app-for-ios
-date: 2024-03-13
+date: 2023-05-18
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

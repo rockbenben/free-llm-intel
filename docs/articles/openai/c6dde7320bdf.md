@@ -3,7 +3,7 @@ vendor: openai
 title: OpenAI 和希腊政府联手推出“OpenAI for Greece”
 original_title: 
 url: https://openai.com/global-affairs/openai-for-greece
-date: 2026-09-30
+date: 2025-09-05
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

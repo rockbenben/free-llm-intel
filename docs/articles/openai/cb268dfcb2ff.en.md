@@ -3,7 +3,7 @@ vendor: openai
 title: How Leave a Nest’s CIO caught an outdated slide with his dot
 original_title: How Leave a Nest’s CIO caught an outdated slide with his dot
 url: https://openai.com/business/customer-stories/leave-a-nest
-date: 2026-11-16
+date: 2026-12-02
 lang: en
 captured: 2026-12-04
 extractor: readability-v1

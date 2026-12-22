@@ -3,7 +3,7 @@ vendor: huggingface
 title: ScreenEnv：部署你的全栈桌面智能体
 original_title: "ScreenEnv: Deploy your full stack Desktop Agent"
 url: https://huggingface.co/blog/screenenv
-date: 2025-07-11
+date: 2025-07-10
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

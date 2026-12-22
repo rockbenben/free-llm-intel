@@ -3,7 +3,7 @@ vendor: huggingface
 title: VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs
 original_title: 
 url: https://huggingface.co/blog/qvac/visionpsy2-blog
-date: 2026-03-02
+date: 2026-12-03
 lang: en
 captured: 2026-12-04
 extractor: readability-v1

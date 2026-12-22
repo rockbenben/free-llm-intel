@@ -3,7 +3,7 @@ vendor: openai
 title: 我们如何在六个月内构建快速响应的实时语音 AI 系统
 original_title: 
 url: https://openai.com/index/continuous-voice-interaction-with-gpt-live
-date: 2026-10-01
+date: 2026-08-03
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

@@ -3,7 +3,7 @@ vendor: openai
 title: OpenAI 关于非营利组织与公共利益公司的声明
 original_title: 
 url: https://openai.com/index/statement-on-openai-nonprofit-and-pbc
-date: 2026-10-01
+date: 2025-09-11
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

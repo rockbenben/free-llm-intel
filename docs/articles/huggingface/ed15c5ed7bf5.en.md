@@ -3,7 +3,7 @@ vendor: huggingface
 title: Case Study: Millisecond Latency using Hugging Face Infinity and modern CPUs
 original_title: Case Study: Millisecond Latency using Hugging Face Infinity and modern CPUs
 url: https://huggingface.co/blog/infinity-cpu-performance
-date: 2024-08-14
+date: 2022-01-13
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

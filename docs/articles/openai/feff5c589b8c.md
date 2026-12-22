@@ -3,7 +3,7 @@ vendor: openai
 title: 构建 GPT‑5 的实用指南
 original_title: 
 url: https://openai.com/business/guides-and-resources/a-practical-guide-to-building-with-ai
-date: 2026-10-02
+date: 2026-01-15
 lang: zh
 captured: 2026-10-10
 extractor: readability-v1

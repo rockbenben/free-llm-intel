@@ -3,7 +3,7 @@ vendor: sensetime_sensenova
 title: SenseNova U1 信息图增强版 V2 来了！小字更清晰、排版质感向专业设计师看齐
 original_title: 
 url: https://www.sensetime.com/cn/news/51170735
-date: 2026-07-07
+date: 2026-07-08
 lang: zh
 captured: 2026-11-21
 extractor: readability-v1

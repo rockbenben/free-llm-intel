@@ -3,7 +3,7 @@ vendor: openai
 title: The next phase of enterprise AI
 original_title: The next phase of enterprise AI
 url: https://openai.com/index/next-phase-of-enterprise-ai
-date: 2026-10-01
+date: 2026-04-08
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

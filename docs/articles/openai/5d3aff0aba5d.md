@@ -3,7 +3,7 @@ vendor: openai
 title: Daybreak 模型现已在 AWS 上线
 original_title: 
 url: https://openai.com/index/daybreak-models-are-now-available-on-aws
-date: 2026-10-02
+date: 2026-08-11
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

@@ -3,7 +3,7 @@ vendor: huggingface
 title: Hugging Face Text Generation Inference available for AWS Inferentia2
 original_title: Hugging Face Text Generation Inference available for AWS Inferentia2
 url: https://huggingface.co/blog/text-generation-inference-on-inferentia2
-date: 2024-10-16
+date: 2024-02-01
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

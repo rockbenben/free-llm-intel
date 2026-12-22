@@ -3,7 +3,7 @@ vendor: openai
 title: OpenAI 扩大相关计划，从课堂到新闻编辑部全面支持新闻业
 original_title: 
 url: https://openai.com/index/supporting-journalism-from-classrooms-to-newsrooms
-date: 2026-10-01
+date: 2026-09-08
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

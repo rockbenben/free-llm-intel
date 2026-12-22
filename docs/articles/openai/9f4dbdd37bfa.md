@@ -3,7 +3,7 @@ vendor: openai
 title: 提升 ChatGPT 的健康智能
 original_title: 
 url: https://openai.com/index/improving-health-intelligence-in-chatgpt
-date: 2026-10-02
+date: 2026-06-18
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

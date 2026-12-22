@@ -3,7 +3,7 @@ vendor: openai
 title: 欧盟《行为准则》与人工智能在欧洲的未来
 original_title: 
 url: https://openai.com/global-affairs/eu-code-of-practice
-date: 2026-09-30
+date: 2025-07-11
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

@@ -3,7 +3,7 @@ vendor: openai
 title: Uber（优步）借助人工智能打造卓越的按需体验
 original_title: 
 url: https://openai.com/index/uber-enables-outstanding-experiences
-date: 2025-02-13
+date: 2025-02-20
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

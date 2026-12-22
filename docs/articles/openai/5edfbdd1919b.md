@@ -3,7 +3,7 @@ vendor: openai
 title: 用时间分段模型进行预测与控制
 original_title: Prediction and control with temporal segment models
 url: https://openai.com/index/prediction-and-control-with-temporal-segment-models
-date: 2022-04-13
+date: 2017-03-12
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

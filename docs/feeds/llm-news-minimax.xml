@@ -9,10 +9,59 @@
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-minimax.xml" rel="self" type="application/rss+xml"/>
     <lastBuildDate>Tue, 22 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
+      <title>迈向芯片设计智能化，MiniMax 与四家 EDA 龙头企业达成战略合作</title>
+      <link>https://www.minimax.cn/blog/eda-chip-design</link>
+      <guid isPermaLink="true">https://www.minimax.cn/blog/eda-chip-design</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/d8fb86ba918f&amp;lang=zh">中文</a></p>
+<p>今年以来，AI Agent 逐步深入各个专业工业场景，芯片设计是其中技术复杂度与知识密度最高的工程领域之一。从架构探索、电路与逻辑设计到多目标验证与物理实现，前沿模型有机会改变芯片研发的效率、方法乃至设计范式。</p>
+<p>但芯片研发高度依赖工业软件生态与严苛的物理约束。前沿模型要在真实研发流程中稳定发挥作用，需要打通三个关键环节：<strong>建立贴近工程约束的评测基准、将确定性工业软件接入强化学习训练环境，以及用真实的算力需求完成端到端验证。</strong></p>
+<p>过去几个月，我们 10x 团队联合一线芯片专家、高校科研团队与国产 EDA 企业，沿这条路径推进了系统实践：参与构建衡量模型芯片设计能力的科学评测体系，以此持续指导模型迭代；在工业软件闭环中，打通了模拟电路与商用 EDA 的自动化链路，并联合合作伙伴使用 M4 与国产 EDA 工具，完成了百万门级数字加速器从 RTL 到版图的全流程设计，并在两种 FPGA 平台上通过了硬件验证。</p>
+<h2><strong>构建评测基准与强化学习闭环</strong></h2>
+<p>我们启动芯片方向时，遇到的第一个问题是缺少有效的评测基准。通用代码榜很难直接映射到芯片设计。<strong>经过实测发现，在软件工程榜单（如 DeepSWE）上同分的模型，放到模拟电路设计里通过率可以相差近 30 个百分点。</strong>通用软件只需通过单元测试，芯片设计的结果却要同时满足器件物理模型、工艺温压偏差和多个互相牵制的电学指标等要求。数字侧公开 RTL 基准也存在规格残缺、测试过弱与数据污染等问题。基准本身存在偏差，高分就失去了参考意义。</p>
+<p>为此，MiniMax 10x Team 联合海内外 12 家学术单位的一线研究者，构建了长程模拟与混合信号评测基准 <strong>Analog Design Bench</strong>，<strong>相关论文已被 ICLR 2027 录用</strong>。基准包含 50 道原创题目，覆盖电源管理、运放与 OTA、信号链、数据转换、射频高速与接口驱动六大电路家族，从五管 OTA 延伸到 6-bit 100 MS/s 异步 SAR ADC、28 Gb/s CML 驱动与 2.4 GHz LNA，单题最高包含超过 2,000 项电学检查，涵盖多组 PVT 工艺角与 Monte Carlo 失配。</p>
+<p>评测基准详情：<a href="https://chipfirstexam.ai/">https://chipfirstexam.ai/</a></p>
+<p>评测基于开源 SKY130 工艺库与 ngspice 仿真器，采用双沙箱隔离机制。智能体在设计环境里有数小时自主迭代时间，交卷时只提交纯 SPICE 网表，进入完全隔离的隐藏验证器自动判分，禁止理想器件捷径，所有门控全过计为满分。</p>
+<p>对大模型厂商而言，它既能诊断能力短板，区分模型欠缺的是器件物理直觉还是长程规划，也能直接提供强化学习所需的可验证奖励；对芯片设计企业，它同步记录通过率、耗时与 API 成本，帮助团队判断哪些模块已经适合交给智能体提效；对学术界与开源社区，全开源工具链配合隔离验证，提供了一个公开、可复现的统一基准。</p>
+<p>这套基准也直观记录了模型能力的跃升速度。这 50 道题成型于今年 6 至 8 月，当时全球表现最好的模型通过率也只有 78.0%，不少模型停留在 10% 至 30% 区间；短短四个月内，全球已有前沿模型能在这套评测上拿到 100% 满分。随着现有题目逐渐逼近上限，我们计划在近期发布新版基准，进一步拉高电路规模与工程复杂度，保持评测的区分度。</p>
+<p>更重要的是，<strong>它验证了一种可扩展的方法论：只要明确工程师验收设计方案的标准，并通过专业工具自动验证，就有机会将更多真实的工程任务用于模型评测。</strong>顺着这套方法，MiniMax 内部团队已将评测体系横向扩展至数字前端、数字验证、数字中后端与封装测试，围绕功能正确性、可综合性、PPA 与验证覆盖率持续指导模型迭代。</p>
+<p>基准建好后，我们对 MiniMax 模型进行了测试：今年 6 月 MiniMax M3 的单次通过率只有 6.0%，10 月 M3.1-Flash 提到 24.0%，到 12 月 MiniMax M4 跃升至 88.7%，位列国产与开放权重模型第一。</p>
+<p>芯片的高质量训练数据难以从公开渠道获取。我们搭建了大规模强化学习数据自动合成管线：专家与算法团队一起复盘模型在仿真里的薄弱环节，定向合成全新任务并严格隔离评测题，让模型在沙箱里读取真实仿真与报错反馈持续迭代。目前团队已合成数以万计的长程设计任务，跑通了数字前端与模拟前端的强化学习闭环。</p>
+<p>分析超过 3,600 次小时级仿真运行后，我们有三项新的发现：</p>
+<ul><li><strong>绝大多数失败出在多约束电学收敛。</strong>全部失败轨迹中，语法或违规调用占比不到 1%，超过 98% 的失败在于多指标耦合与全 PVT 收敛。引入基于可验证电学奖励的强化学习后，相比监督微调阶段，通过率再拉升超过 30 个百分点，同时单题平均耗时压缩了约三分之一（从 97 分钟降至 66 分钟左右），说明模型学会了更高效的仿真诊断策略，减少了无效试错；</li><li><strong>文字版设计手册提升有限，决定上限的是基座能力与电路 IP 复用。</strong>对照实验显示，给模型外挂文字版设计手册或决策树，6 小时通过率变动只在几个百分点内，甚至可能干扰判断；而提供去参数化的参考拓扑蓝图（即电路 IP 复用），通过率可直接跃升近 20 个百分点。同样，同一模型在 5 种不同智能体框架下，2 小时分数差约 16 个百分点，放宽到 6 小时后收窄至 6 个百分点以内。短期提效靠脚手架，长程收敛最终靠基座自身的物理推理能力；</li><li><strong>孤立的垂直小模型很难支撑芯片设计全流程。</strong>电路设计同时考验器件物理、数学推导、编程与长程规划，强通用底座是前提。同代旗舰模型与小参数版本存在显著代差，先夯实前沿通用基座，再由专家构建可验证环境做领域强化学习，是眼下更走得通的路。</li></ul>
+<h2><strong>M4 在国产 EDA 中完成全流程验证</strong></h2>
+<p>开源沙箱适合做公开评测与算法验证，模型能否真正进产线还要看它能否驾驭商用 EDA。在华大九天的支持下，MiniMax 将涵盖模拟设计与数字全流程的 10 余款国产 EDA 工具接入训练环境，让模型直接从真实运行日志、仿真结果和验证报告中学习。</p>
+<p>在模拟芯片设计链路中，虽然技术社区和文献中有大量经典拓扑，但视觉识图点界面容易失真，转入商用 EDA 主要靠人工重新绘制。我们直接读取结构化电路清单，完成器件符号与工艺库映射后，由 M4 调用 PyAether 底层 API 自动建库、摆器件、还原朝向并连线；生成后强制执行数据库回读校验，逐项核对器件、朝向、端口网络与连线几何，任一不符直接拦截，最后衔接 ALPS 完成 DC、AC 与瞬态仿真。</p>
+<p>这套流程已将 9 大类（运放、电流镜、LDO、StrongARM 比较器、LC 振荡器、DAC、滤波器、SRAM 等）共 200 个开源模拟拓扑批量转化为 Aether 中具有可读性、可自动校验的工程原理图，平均每个电路仅需 8.5 秒，把散落的社区拓扑变成了商用平台里可直接复用和训练的工程资产。</p>
+<p><img src="https://filecdn.minimax.chat/public/minimax-eda-aether-01-1797914438386-1797916559114.png?x-oss-process=image/format,webp" alt="结构化拓扑经 PyAether 批量转入 Aether 工程原理图"></p>
+<p>结构化拓扑经 PyAether 批量转入 Aether 工程原理图</p>
+<p><strong>在链路更长的数字芯片设计中，我们直接以自身的长上下文推理算力需求作为设计目标。</strong>MiniMax 自研的稀疏注意力算法 MSA 在 109B 模型、1M 上下文下可将注意力计算量降低 28.4 倍，但分散访存与选块调度在通用 GPU 上并不占便宜，需要专用硬件把算法带来的计算缩减转化为实际能效提升。</p>
+<p>为了让 M4 能够独立完成一项数字电路设计任务，我们与华大九天、中科院计算所 ChipGPT 团队合作，将涵盖仿真、逻辑综合、布局布线、时序分析和物理验证等环节的七款国产 EDA 工具接入训练环境。训练从使用单个工具开始，随后逐步增加需要协同调用的工具数量，最终要求模型独立完成从 RTL 到物理版图的完整设计流程。</p>
+<p>在 MSA 加速器的设计中，由中科院计算所 ChipGPT 团队开展架构探索、性能评估与硬件方案转化，我们向 M4 提供了 MSA 算法论文和硬件架构说明。M4 通过 MiniMax Code 编写 RTL 代码和测试程序，自主调用上述工具，根据验证及时序分析报告反复修改设计，最终完成了百万门级加速器从 RTL 到基于浙江创芯 55 nm CMOS 工艺 ePDK 及开源标准单元库的物理版图。该设计实现了约 <strong>427.5 万逻辑门</strong>的集成规模，包含 <strong>212.7 万个标准单元</strong>和 <strong>184 块存储宏单元</strong>（含存储宏在内的总等效门数达 <strong>740.6 万</strong>），芯片版图面积 <strong>12.05 mm²</strong>、利用率 <strong>72.35%</strong>，在 1.2 V、100 MHz 条件下功耗为 <strong>308 mW</strong>。</p>
+<p>MSA 加速器设计展示</p>
+<p>硬件验证在两类 FPGA 平台（包括新禹思 VeriTiger-QV19P 等）上完成：100 MHz 主频下通过 <strong>4,920 万组</strong>测试激励且输出逐位一致，32K 上下文单层运算耗时 <strong>136 微秒</strong>。</p>
+<p>除了验证加速器本身的计算性能，我们进一步测试这款加速器的落地应用能力，让它真正参与一款大模型的推理。在这一阶段，我们选择了 MiniMax H3 进行验证，由 FPGA 上的加速器原型承担部分注意力计算，其余计算由 GPU 完成，成功生成了分辨率为 960×544、时长约 5.17 秒、包含双声道音频的真实视频。项目组评估显示，在 32K 上下文、相同延迟上限下，MSA 加速器方案的能效可达 NVIDIA RTX PRO 6000 Blackwell GPU 上所测 CUDA 实现的 7.86 倍。</p>
+<p><img src="https://filecdn.minimax.chat/public/minimax-eda-fpga-02-1797914438386-1797916562513.png?x-oss-process=image/format,webp" alt="FPGA 原型系统"></p>
+<p>FPGA 原型系统</p>
+<p>目前，Analog Design Bench 基于开源 130 nm 工艺库，仅评测电路网表的版图前仿真结果，尚未完全覆盖先进工艺下的复杂器件效应、物理版图设计及寄生参数提取后的仿真与签核。我们仍在完善评测体系，建立防污染私有测试集以降低数据污染风险，并逐步将评测拓展至商用 EDA 全流程。未来我们会把更多可以 Scaling 的成套方法，开源并放在 Chip First Exam 中。</p>
+<p>在工程侧，上述加速器的能效评估和硬件实测结果也有一定的适用范围。我们针对特定的稀疏注意力计算任务，在 32K 上下文和给定的延迟上限下进行评估，结果受工艺库和硬件原型配置的影响，不能直接推及其他场景。目前，我们在模拟和数字电路设计上的进展主要集中在前端及约束明确的任务上。如何处理先进工艺下复杂的寄生效应、完成全芯片物理实现并通过最终流片签核，是我们下一步探索的方向。</p>
+<h2><strong>国模、国芯与国产 EDA 协同</strong></h2>
+<p>行业常问“大模型变强后，会不会替代 EDA”？经过几个月的闭环实践，我们认为，生成越廉价，验证越值钱。大模型擅长理解意图、写脚本和在庞大方案空间里高速试错，但在百万到上亿门规模下，电路是否准确、时序是否收敛、规则签核等必须依靠工业级 EDA 的确定性计算把关。</p>
+<p>把国产商用 EDA 深度接进训练环境，正在形成清晰的双向协同：一方面，商用 EDA 的约束体系与运行日志，让模型在真实工程约束下持续收敛；另一方面，细粒度、开放可编程的底层接口支撑智能体以无头（headless）方式高频调用与自动化迭代，共同推动国产 EDA 加速走向 AI-Native。</p>
+<p>基于这些探索，我们与四家国产 EDA 企业达成战略合作：与华大九天共同研发芯片设计智能体，与概伦电子合作开展模拟芯片设计，与鸿芯微纳推进数字芯片设计，以及与芯和半导体探索芯片封装方案，共同推动大模型与工业软件的双向协同迭代。</p>
+<p><img src="https://filecdn.minimax.chat/public/minimax-eda-primarius-03-1797914438386-1797916568358.jpg?x-oss-process=image/format,webp" alt="MiniMax 与概伦电子战略合作签约仪式"><img src="https://filecdn.minimax.chat/public/minimax-eda-signing-04-1797914438386-1797916569005.jpg?x-oss-process=image/format,webp" alt="MiniMax 与鸿芯微纳战略合作签约仪式"></p>
+<p><img src="https://filecdn.minimax.chat/public/minimax-eda-empyrean-05-1797919982124.jpg?x-oss-process=image/format,webp" alt="MiniMax 与华大九天战略合作签约仪式"><img src="https://filecdn.minimax.chat/public/minimax-eda-xpeedic-06-1797914438386-1797916570355.jpg?x-oss-process=image/format,webp" alt="MiniMax 与芯和半导体战略合作签约仪式"></p>
+<p>（概伦电子高级副总裁但胜钊、华大九天副总经理吾立峰、鸿芯微纳高级副总裁兼 CTO 王宇成、芯和半导体总裁代文亮参加签约仪式）</p>
+<p>在真实的芯片研发流程里，顶层架构定义、任务边界划分、验收标准制定与最终流片签核依然由工程师主导；智能体扩大的是团队的试错带宽，让工程师在同样研发周期内验证更多架构设想，也让前沿算法更快沉淀为高能效专用硬件，推动国模、国芯与国产 EDA 形成正向循环。</p>
+<p>如果你是一线芯片设计专家，或有志于让 AI 赋能芯片设计，欢迎加入 MiniMax 10x Team（联系邮箱：<a href="mailto:10x@minimaxi.com">10x@minimaxi.com</a>）。期待与更多专业人士同行，共建芯片设计智能化的评测与工具底座，持续拓宽它的能力边界。</p>
+<p>Intelligence with Everyone.</p>
+<p><img src="https://filecdn.minimax.chat/public/minimax-eda-minimax-07-1797914438386-1797916564652.webp" alt="MiniMax 品牌动画"></p>]]></content:encoded>
+    </item>
+    <item>
       <title>MiniMax-M4 的 RL 与 MOPD 背后：3T 规模下大道至简的算法配方</title>
       <link>https://www.minimax.cn/blog/m4-rl-mopd</link>
       <guid isPermaLink="true">https://www.minimax.cn/blog/m4-rl-mopd</guid>
-      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/0ea8e0938ea0&amp;lang=zh">中文</a></p>
 <p>在<a href="https://www.minimax.cn/blog/forge-v2">上一篇偏重系统的文章</a>里，我们介绍了 Forge 在万卡集群上的 rollout 调度、训推共享与容错设计。这篇回到算法与训练本身，展开聊聊 M4 的 post-training 是怎么组织和落地的。</p>
 <p>全文主要围绕两块内容展开：</p>
@@ -467,55 +516,6 @@
 <p>优化器采用 <strong>Muon</strong> 更新二维主干矩阵、<strong>AdamW</strong> 更新 Embedding、Norm 与 LM Head，我们在稳定性上重点做了两项调整。第一，on-policy 策略梯度中每个位置只有采中词带直接信号，其余二十万个未采样词表行均带有极微弱的 softmax 残差，沿用预训练/SFT 极小的 $\varepsilon$（如 $10^{-15}$）会把微弱残差按自身范数放大成满额步长，累积引发词表与 Norm 漂移及重复循环。将 AdamW 的 $\varepsilon$ 调高至残差噪声与有效梯度之间（如 $1\times 10^{-7}$），即可更主动地利用分母滤除背景残差并消除退化。第二，Muon 固定每步正交更新范数，默认动量 $\beta = 0.95$ 在 <strong>Semi-Async</strong> MOPD 动态分布下惯性过大且易放大微弱系统偏差，OPD 一旦因过冲掉进退化分布又缺乏离线恢复梯度。将动量下调至 $\beta = 0.80$（叠加内置的 Nesterov lookahead 后单步梯度已占 74% 方差能量）消除了早期过冲，稳态专家与学生的 logprob gap 从 $-0.060$ 进一步收敛至 $-0.048$。</p>]]></content:encoded>
     </item>
     <item>
-      <title>迈向芯片设计智能化，MiniMax 与四家 EDA 龙头企业达成战略合作</title>
-      <link>https://www.minimax.cn/blog/eda-chip-design</link>
-      <guid isPermaLink="true">https://www.minimax.cn/blog/eda-chip-design</guid>
-      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/d8fb86ba918f&amp;lang=zh">中文</a></p>
-<p>今年以来，AI Agent 逐步深入各个专业工业场景，芯片设计是其中技术复杂度与知识密度最高的工程领域之一。从架构探索、电路与逻辑设计到多目标验证与物理实现，前沿模型有机会改变芯片研发的效率、方法乃至设计范式。</p>
-<p>但芯片研发高度依赖工业软件生态与严苛的物理约束。前沿模型要在真实研发流程中稳定发挥作用，需要打通三个关键环节：<strong>建立贴近工程约束的评测基准、将确定性工业软件接入强化学习训练环境，以及用真实的算力需求完成端到端验证。</strong></p>
-<p>过去几个月，我们 10x 团队联合一线芯片专家、高校科研团队与国产 EDA 企业，沿这条路径推进了系统实践：参与构建衡量模型芯片设计能力的科学评测体系，以此持续指导模型迭代；在工业软件闭环中，打通了模拟电路与商用 EDA 的自动化链路，并联合合作伙伴使用 M4 与国产 EDA 工具，完成了百万门级数字加速器从 RTL 到版图的全流程设计，并在两种 FPGA 平台上通过了硬件验证。</p>
-<h2><strong>构建评测基准与强化学习闭环</strong></h2>
-<p>我们启动芯片方向时，遇到的第一个问题是缺少有效的评测基准。通用代码榜很难直接映射到芯片设计。<strong>经过实测发现，在软件工程榜单（如 DeepSWE）上同分的模型，放到模拟电路设计里通过率可以相差近 30 个百分点。</strong>通用软件只需通过单元测试，芯片设计的结果却要同时满足器件物理模型、工艺温压偏差和多个互相牵制的电学指标等要求。数字侧公开 RTL 基准也存在规格残缺、测试过弱与数据污染等问题。基准本身存在偏差，高分就失去了参考意义。</p>
-<p>为此，MiniMax 10x Team 联合海内外 12 家学术单位的一线研究者，构建了长程模拟与混合信号评测基准 <strong>Analog Design Bench</strong>，<strong>相关论文已被 ICLR 2027 录用</strong>。基准包含 50 道原创题目，覆盖电源管理、运放与 OTA、信号链、数据转换、射频高速与接口驱动六大电路家族，从五管 OTA 延伸到 6-bit 100 MS/s 异步 SAR ADC、28 Gb/s CML 驱动与 2.4 GHz LNA，单题最高包含超过 2,000 项电学检查，涵盖多组 PVT 工艺角与 Monte Carlo 失配。</p>
-<p>评测基准详情：<a href="https://chipfirstexam.ai/">https://chipfirstexam.ai/</a></p>
-<p>评测基于开源 SKY130 工艺库与 ngspice 仿真器，采用双沙箱隔离机制。智能体在设计环境里有数小时自主迭代时间，交卷时只提交纯 SPICE 网表，进入完全隔离的隐藏验证器自动判分，禁止理想器件捷径，所有门控全过计为满分。</p>
-<p>对大模型厂商而言，它既能诊断能力短板，区分模型欠缺的是器件物理直觉还是长程规划，也能直接提供强化学习所需的可验证奖励；对芯片设计企业，它同步记录通过率、耗时与 API 成本，帮助团队判断哪些模块已经适合交给智能体提效；对学术界与开源社区，全开源工具链配合隔离验证，提供了一个公开、可复现的统一基准。</p>
-<p>这套基准也直观记录了模型能力的跃升速度。这 50 道题成型于今年 6 至 8 月，当时全球表现最好的模型通过率也只有 78.0%，不少模型停留在 10% 至 30% 区间；短短四个月内，全球已有前沿模型能在这套评测上拿到 100% 满分。随着现有题目逐渐逼近上限，我们计划在近期发布新版基准，进一步拉高电路规模与工程复杂度，保持评测的区分度。</p>
-<p>更重要的是，<strong>它验证了一种可扩展的方法论：只要明确工程师验收设计方案的标准，并通过专业工具自动验证，就有机会将更多真实的工程任务用于模型评测。</strong>顺着这套方法，MiniMax 内部团队已将评测体系横向扩展至数字前端、数字验证、数字中后端与封装测试，围绕功能正确性、可综合性、PPA 与验证覆盖率持续指导模型迭代。</p>
-<p>基准建好后，我们对 MiniMax 模型进行了测试：今年 6 月 MiniMax M3 的单次通过率只有 6.0%，10 月 M3.1-Flash 提到 24.0%，到 12 月 MiniMax M4 跃升至 88.7%，位列国产与开放权重模型第一。</p>
-<p>芯片的高质量训练数据难以从公开渠道获取。我们搭建了大规模强化学习数据自动合成管线：专家与算法团队一起复盘模型在仿真里的薄弱环节，定向合成全新任务并严格隔离评测题，让模型在沙箱里读取真实仿真与报错反馈持续迭代。目前团队已合成数以万计的长程设计任务，跑通了数字前端与模拟前端的强化学习闭环。</p>
-<p>分析超过 3,600 次小时级仿真运行后，我们有三项新的发现：</p>
-<ul><li><strong>绝大多数失败出在多约束电学收敛。</strong>全部失败轨迹中，语法或违规调用占比不到 1%，超过 98% 的失败在于多指标耦合与全 PVT 收敛。引入基于可验证电学奖励的强化学习后，相比监督微调阶段，通过率再拉升超过 30 个百分点，同时单题平均耗时压缩了约三分之一（从 97 分钟降至 66 分钟左右），说明模型学会了更高效的仿真诊断策略，减少了无效试错；</li><li><strong>文字版设计手册提升有限，决定上限的是基座能力与电路 IP 复用。</strong>对照实验显示，给模型外挂文字版设计手册或决策树，6 小时通过率变动只在几个百分点内，甚至可能干扰判断；而提供去参数化的参考拓扑蓝图（即电路 IP 复用），通过率可直接跃升近 20 个百分点。同样，同一模型在 5 种不同智能体框架下，2 小时分数差约 16 个百分点，放宽到 6 小时后收窄至 6 个百分点以内。短期提效靠脚手架，长程收敛最终靠基座自身的物理推理能力；</li><li><strong>孤立的垂直小模型很难支撑芯片设计全流程。</strong>电路设计同时考验器件物理、数学推导、编程与长程规划，强通用底座是前提。同代旗舰模型与小参数版本存在显著代差，先夯实前沿通用基座，再由专家构建可验证环境做领域强化学习，是眼下更走得通的路。</li></ul>
-<h2><strong>M4 在国产 EDA 中完成全流程验证</strong></h2>
-<p>开源沙箱适合做公开评测与算法验证，模型能否真正进产线还要看它能否驾驭商用 EDA。在华大九天的支持下，MiniMax 将涵盖模拟设计与数字全流程的 10 余款国产 EDA 工具接入训练环境，让模型直接从真实运行日志、仿真结果和验证报告中学习。</p>
-<p>在模拟芯片设计链路中，虽然技术社区和文献中有大量经典拓扑，但视觉识图点界面容易失真，转入商用 EDA 主要靠人工重新绘制。我们直接读取结构化电路清单，完成器件符号与工艺库映射后，由 M4 调用 PyAether 底层 API 自动建库、摆器件、还原朝向并连线；生成后强制执行数据库回读校验，逐项核对器件、朝向、端口网络与连线几何，任一不符直接拦截，最后衔接 ALPS 完成 DC、AC 与瞬态仿真。</p>
-<p>这套流程已将 9 大类（运放、电流镜、LDO、StrongARM 比较器、LC 振荡器、DAC、滤波器、SRAM 等）共 200 个开源模拟拓扑批量转化为 Aether 中具有可读性、可自动校验的工程原理图，平均每个电路仅需 8.5 秒，把散落的社区拓扑变成了商用平台里可直接复用和训练的工程资产。</p>
-<p><img src="https://filecdn.minimax.chat/public/minimax-eda-aether-01-1797914438386-1797916559114.png?x-oss-process=image/format,webp" alt="结构化拓扑经 PyAether 批量转入 Aether 工程原理图"></p>
-<p>结构化拓扑经 PyAether 批量转入 Aether 工程原理图</p>
-<p><strong>在链路更长的数字芯片设计中，我们直接以自身的长上下文推理算力需求作为设计目标。</strong>MiniMax 自研的稀疏注意力算法 MSA 在 109B 模型、1M 上下文下可将注意力计算量降低 28.4 倍，但分散访存与选块调度在通用 GPU 上并不占便宜，需要专用硬件把算法带来的计算缩减转化为实际能效提升。</p>
-<p>为了让 M4 能够独立完成一项数字电路设计任务，我们与华大九天、中科院计算所 ChipGPT 团队合作，将涵盖仿真、逻辑综合、布局布线、时序分析和物理验证等环节的七款国产 EDA 工具接入训练环境。训练从使用单个工具开始，随后逐步增加需要协同调用的工具数量，最终要求模型独立完成从 RTL 到物理版图的完整设计流程。</p>
-<p>在 MSA 加速器的设计中，由中科院计算所 ChipGPT 团队开展架构探索、性能评估与硬件方案转化，我们向 M4 提供了 MSA 算法论文和硬件架构说明。M4 通过 MiniMax Code 编写 RTL 代码和测试程序，自主调用上述工具，根据验证及时序分析报告反复修改设计，最终完成了百万门级加速器从 RTL 到基于浙江创芯 55 nm CMOS 工艺 ePDK 及开源标准单元库的物理版图。该设计实现了约 <strong>427.5 万逻辑门</strong>的集成规模，包含 <strong>212.7 万个标准单元</strong>和 <strong>184 块存储宏单元</strong>（含存储宏在内的总等效门数达 <strong>740.6 万</strong>），芯片版图面积 <strong>12.05 mm²</strong>、利用率 <strong>72.35%</strong>，在 1.2 V、100 MHz 条件下功耗为 <strong>308 mW</strong>。</p>
-<p>MSA 加速器设计展示</p>
-<p>硬件验证在两类 FPGA 平台（包括新禹思 VeriTiger-QV19P 等）上完成：100 MHz 主频下通过 <strong>4,920 万组</strong>测试激励且输出逐位一致，32K 上下文单层运算耗时 <strong>136 微秒</strong>。</p>
-<p>除了验证加速器本身的计算性能，我们进一步测试这款加速器的落地应用能力，让它真正参与一款大模型的推理。在这一阶段，我们选择了 MiniMax H3 进行验证，由 FPGA 上的加速器原型承担部分注意力计算，其余计算由 GPU 完成，成功生成了分辨率为 960×544、时长约 5.17 秒、包含双声道音频的真实视频。项目组评估显示，在 32K 上下文、相同延迟上限下，MSA 加速器方案的能效可达 NVIDIA RTX PRO 6000 Blackwell GPU 上所测 CUDA 实现的 7.86 倍。</p>
-<p><img src="https://filecdn.minimax.chat/public/minimax-eda-fpga-02-1797914438386-1797916562513.png?x-oss-process=image/format,webp" alt="FPGA 原型系统"></p>
-<p>FPGA 原型系统</p>
-<p>目前，Analog Design Bench 基于开源 130 nm 工艺库，仅评测电路网表的版图前仿真结果，尚未完全覆盖先进工艺下的复杂器件效应、物理版图设计及寄生参数提取后的仿真与签核。我们仍在完善评测体系，建立防污染私有测试集以降低数据污染风险，并逐步将评测拓展至商用 EDA 全流程。未来我们会把更多可以 Scaling 的成套方法，开源并放在 Chip First Exam 中。</p>
-<p>在工程侧，上述加速器的能效评估和硬件实测结果也有一定的适用范围。我们针对特定的稀疏注意力计算任务，在 32K 上下文和给定的延迟上限下进行评估，结果受工艺库和硬件原型配置的影响，不能直接推及其他场景。目前，我们在模拟和数字电路设计上的进展主要集中在前端及约束明确的任务上。如何处理先进工艺下复杂的寄生效应、完成全芯片物理实现并通过最终流片签核，是我们下一步探索的方向。</p>
-<h2><strong>国模、国芯与国产 EDA 协同</strong></h2>
-<p>行业常问“大模型变强后，会不会替代 EDA”？经过几个月的闭环实践，我们认为，生成越廉价，验证越值钱。大模型擅长理解意图、写脚本和在庞大方案空间里高速试错，但在百万到上亿门规模下，电路是否准确、时序是否收敛、规则签核等必须依靠工业级 EDA 的确定性计算把关。</p>
-<p>把国产商用 EDA 深度接进训练环境，正在形成清晰的双向协同：一方面，商用 EDA 的约束体系与运行日志，让模型在真实工程约束下持续收敛；另一方面，细粒度、开放可编程的底层接口支撑智能体以无头（headless）方式高频调用与自动化迭代，共同推动国产 EDA 加速走向 AI-Native。</p>
-<p>基于这些探索，我们与四家国产 EDA 企业达成战略合作：与华大九天共同研发芯片设计智能体，与概伦电子合作开展模拟芯片设计，与鸿芯微纳推进数字芯片设计，以及与芯和半导体探索芯片封装方案，共同推动大模型与工业软件的双向协同迭代。</p>
-<p><img src="https://filecdn.minimax.chat/public/minimax-eda-primarius-03-1797914438386-1797916568358.jpg?x-oss-process=image/format,webp" alt="MiniMax 与概伦电子战略合作签约仪式"><img src="https://filecdn.minimax.chat/public/minimax-eda-signing-04-1797914438386-1797916569005.jpg?x-oss-process=image/format,webp" alt="MiniMax 与鸿芯微纳战略合作签约仪式"></p>
-<p><img src="https://filecdn.minimax.chat/public/minimax-eda-empyrean-05-1797919982124.jpg?x-oss-process=image/format,webp" alt="MiniMax 与华大九天战略合作签约仪式"><img src="https://filecdn.minimax.chat/public/minimax-eda-xpeedic-06-1797914438386-1797916570355.jpg?x-oss-process=image/format,webp" alt="MiniMax 与芯和半导体战略合作签约仪式"></p>
-<p>（概伦电子高级副总裁但胜钊、华大九天副总经理吾立峰、鸿芯微纳高级副总裁兼 CTO 王宇成、芯和半导体总裁代文亮参加签约仪式）</p>
-<p>在真实的芯片研发流程里，顶层架构定义、任务边界划分、验收标准制定与最终流片签核依然由工程师主导；智能体扩大的是团队的试错带宽，让工程师在同样研发周期内验证更多架构设想，也让前沿算法更快沉淀为高能效专用硬件，推动国模、国芯与国产 EDA 形成正向循环。</p>
-<p>如果你是一线芯片设计专家，或有志于让 AI 赋能芯片设计，欢迎加入 MiniMax 10x Team（联系邮箱：<a href="mailto:10x@minimaxi.com">10x@minimaxi.com</a>）。期待与更多专业人士同行，共建芯片设计智能化的评测与工具底座，持续拓宽它的能力边界。</p>
-<p>Intelligence with Everyone.</p>
-<p><img src="https://filecdn.minimax.chat/public/minimax-eda-minimax-07-1797914438386-1797916564652.webp" alt="MiniMax 品牌动画"></p>]]></content:encoded>
-    </item>
-    <item>
       <title>MiniMax Research：重新思考软件保护的新范式</title>
       <link>https://www.minimax.cn/blog/minimax-internal-model-reverse-engineering-evaluation</link>
       <guid isPermaLink="true">https://www.minimax.cn/blog/minimax-internal-model-reverse-engineering-evaluation</guid>
@@ -723,7 +723,7 @@
       <title>插件即应用：MiniMax Code Mini App 正式发布</title>
       <link>https://www.minimax.cn/blog/minimax-code-mini-app-1792650729</link>
       <guid isPermaLink="true">https://www.minimax.cn/blog/minimax-code-mini-app-1792650729</guid>
-      <pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate>
+      <pubDate>Thu, 22 Oct 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/45257a52d9c2&amp;lang=zh">中文</a></p>
 <p>Mini App 是一种带前端和后端、可以长期运行的应用，以插件形式安装，能和 Agent 互相调用，让 Agent 干的活留在一个一直在跑的页面上。</p>
 <p><img src="https://filecdn.minimax.chat/public/minimax-code-mini-app-cn-cover-1-1792651248999.jpg?x-oss-process=image/format,webp" alt="封面：一只手把卡片放进由股市看板、3D 模型、地图和对话等 Mini App 组成的拼图，一条线连到 Agent"></p>
@@ -756,7 +756,7 @@
       <title>MiniMax M3.1 Flash：重新定义 Agent 的性能与成本</title>
       <link>https://www.minimax.cn/blog/minimax-m31f</link>
       <guid isPermaLink="true">https://www.minimax.cn/blog/minimax-m31f</guid>
-      <pubDate>Thu, 22 Oct 2026 00:00:00 +0000</pubDate>
+      <pubDate>Mon, 19 Oct 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/52a6db02c820&amp;lang=zh">中文</a></p>
 <p>今天，我们正式更新 <strong>MiniMax M3.1 Flash</strong>。</p>
 <p>此前以匿名身份处理了超过 200T Token 的 Space Bunny 🐰，正是 MiniMax M3.1 Flash 的早期版本。</p>
@@ -802,7 +802,7 @@
       <title>MiniMax Music 3.0：新一代开放权重、生产级全能音乐模型</title>
       <link>https://www.minimax.cn/blog/minimax-music-3-0-cn</link>
       <guid isPermaLink="true">https://www.minimax.cn/blog/minimax-music-3-0-cn</guid>
-      <pubDate>Mon, 19 Oct 2026 00:00:00 +0000</pubDate>
+      <pubDate>Thu, 13 Aug 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/31f1c996080f&amp;lang=zh">中文</a></p>
 <h1>MiniMax Music 3.0：新一代开放权重、生产级全能音乐模型</h1>
 <p>今天，我们正式推出新一代音乐生成模型 MiniMax Music 3.0。只需提供一个创意想法和可选的歌词，模型即可在一次生成中完成作曲、编曲、演唱与制作，创作出一首完整的歌曲。</p>
@@ -849,7 +849,7 @@
       <title>MiniMax H3：打破任务和模态的边界</title>
       <link>https://www.minimax.cn/blog/minimax-h3</link>
       <guid isPermaLink="true">https://www.minimax.cn/blog/minimax-h3</guid>
-      <pubDate>Thu, 13 Aug 2026 00:00:00 +0000</pubDate>
+      <pubDate>Fri, 31 Jul 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/bf3f86e38051&amp;lang=zh">中文</a></p>
 <p>今天，我们正式发布 MiniMax H3。这是一款通用的全模态生成模型，支持对文本、图像、视频、声音组成的多模态上下文的统一理解能力、能够输出具备原生双声道的音视频，最高可支持 15s 2K 分辨率。</p>
 <p>根据前期的邀测反馈，MiniMax H3 具备商用级的多场景内容生成能力，在指令遵循、文字与品牌信息呈现、V2V Motion Transfer（视频到视频动作迁移）等方面表现出色，可实现精准、可控的多模态内容编辑与生成，广泛适用于广告、品牌、电商、产品设计、UI/UX、游戏等商业场景。</p>
@@ -909,10 +909,20 @@
 <p>新一代开放通用多模态视频模型，面向由文本、图像、视频与声音共同构成的多模态上下文，统一理解创作意图，完成更加自然、连贯的生成与表达。</p>]]></content:encoded>
     </item>
     <item>
+      <title>Music-3.0</title>
+      <link>https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-7-%E6%9C%88-16-%E6%97%A5</link>
+      <guid isPermaLink="true">https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-7-%E6%9C%88-16-%E6%97%A5</guid>
+      <pubDate>Thu, 16 Jul 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/e8be9baff8ea&amp;lang=zh">中文</a></p>
+<h2>2026 年 7 月 16 日</h2>
+<h2>Music-3.0</h2>
+<p>即刻体验全新音乐生成能力</p>]]></content:encoded>
+    </item>
+    <item>
       <title>MaxProof: 生成式验证强化学习驱动的数学证明进化系统</title>
       <link>https://www.minimax.cn/blog/minimax-maxproof-math-proof-evolution</link>
       <guid isPermaLink="true">https://www.minimax.cn/blog/minimax-maxproof-math-proof-evolution</guid>
-      <pubDate>Fri, 31 Jul 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 09 Jun 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/3c1dac10b6db&amp;lang=zh">中文</a></p>
 <h2>简介</h2>
 <p>在 M3 发布推文中，我们汇报了 M3 模型在 IMO 2025 与 USAMO 2026 两组国际数学竞赛真题上的表现：在搭配 MaxProof 框架后，M3 均超过了人类金牌线。本文将进一步展开我们在推进数学证明能力过程中的技术路径，包括基座模型能力增强、verifier 对齐、refinement 能力构建，以及测试时增强框架 MaxProof 的设计。</p>
@@ -1026,20 +1036,10 @@
 <p>数学证明是检验模型可靠推理能力的高压场景。它要求模型不仅能给出看似合理的答案，还要在长链条、强约束、低容错的环境中持续保持正确。其中 generative verifier 的核心实践经验尤其明确：用于 RL reward 的 verifier，首要目标不是在静态 benchmark 上获得最高平均准确率，而是构建一个低 false positive、可持续监控、难以被 policy 利用的可信奖励系统，这些都是让 generative verifier 真正可用的必要工程约束。MaxProof 是我们在这个方向上的一次阶段性尝试。</p>]]></content:encoded>
     </item>
     <item>
-      <title>Music-3.0</title>
-      <link>https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-7-%E6%9C%88-16-%E6%97%A5</link>
-      <guid isPermaLink="true">https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-7-%E6%9C%88-16-%E6%97%A5</guid>
-      <pubDate>Thu, 16 Jul 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/e8be9baff8ea&amp;lang=zh">中文</a></p>
-<h2>2026 年 7 月 16 日</h2>
-<h2>Music-3.0</h2>
-<p>即刻体验全新音乐生成能力</p>]]></content:encoded>
-    </item>
-    <item>
       <title>MiniMax M3：前沿 Coding 能力，1M 上下文，原生多模态，一个模型全给你</title>
       <link>https://www.minimax.cn/blog/minimax-m3</link>
       <guid isPermaLink="true">https://www.minimax.cn/blog/minimax-m3</guid>
-      <pubDate>Tue, 09 Jun 2026 00:00:00 +0000</pubDate>
+      <pubDate>Mon, 01 Jun 2026 00:00:00 +0000</pubDate>
       <description>原文标题：MiniMax M3：前沿 Coding 能力，1M上下文，原生多模态，一个模型全给你</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/af0dbeb499b0&amp;lang=zh">中文</a></p>
 <p>MiniMax M3 今日正式发布。</p>
@@ -1119,7 +1119,7 @@
       <title>MiniMax Agent Team: 为长程任务，持续进化而生</title>
       <link>https://www.minimax.cn/blog/minimax-agent-team-long-running-1779893521</link>
       <guid isPermaLink="true">https://www.minimax.cn/blog/minimax-agent-team-long-running-1779893521</guid>
-      <pubDate>Mon, 01 Jun 2026 00:00:00 +0000</pubDate>
+      <pubDate>Wed, 27 May 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/e78fad7a153a&amp;lang=zh">中文</a></p>
 <p>今天我们介绍 MiniMax Agent 的整体升级，我们将升级后的 Agent 起了个新名字：Mavis — MiniMax as a Jarvis，你的 AI 管家。</p>
 <p>这次进行了以下更新：</p>
@@ -1228,7 +1228,7 @@
       <title>为什么 MiniMax 大模型不认识&quot;马嘉祺&quot;？Minimax 内部排查稀疏 Token 遗忘问题的记录</title>
       <link>https://www.minimax.cn/blog/sparse-token-forgetting-investigation</link>
       <guid isPermaLink="true">https://www.minimax.cn/blog/sparse-token-forgetting-investigation</guid>
-      <pubDate>Wed, 27 May 2026 00:00:00 +0000</pubDate>
+      <pubDate>Mon, 25 May 2026 00:00:00 +0000</pubDate>
       <description>原文标题：为什么MiniMax大模型不认识&quot;马嘉祺&quot;？MiniMax内部排查稀疏 Token 遗忘问题的记录</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/163f552bfbf0&amp;lang=zh">中文</a></p>
 <h2>背景</h2>
@@ -1301,10 +1301,20 @@
 <p>Opus 4.7 发布之后，也声明了 tokenizer 有变化。虽然不确定是否是类似的问题，还是改变了类似 OPD 的策略或其他的技术，但至少说明 tokenizer 还是存在优化空间的。</p>]]></content:encoded>
     </item>
     <item>
+      <title>Music-2.6</title>
+      <link>https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-4-%E6%9C%88</link>
+      <guid isPermaLink="true">https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-4-%E6%9C%88</guid>
+      <pubDate>Wed, 01 Apr 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/e403c2c88f70&amp;lang=zh">中文</a></p>
+<h2>2026 年 4 月</h2>
+<h2>Music-2.6</h2>
+<p>以声传情：翻唱入心，器乐入魂</p>]]></content:encoded>
+    </item>
+    <item>
       <title>MiniMax M2.7: 开启模型的自我进化</title>
       <link>https://www.minimax.cn/blog/minimax-m27</link>
       <guid isPermaLink="true">https://www.minimax.cn/blog/minimax-m27</guid>
-      <pubDate>Mon, 25 May 2026 00:00:00 +0000</pubDate>
+      <pubDate>Wed, 18 Mar 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/770891337378&amp;lang=zh">中文</a></p>
 <p>在 M2 系列模型发布后的几个月，我们收到了大量热心用户的反馈和建议，这促使我们进一步加速模型的迭代效率。除了更加认真工作之外，我们能找到的唯一途径就是<strong>开启模型和组织的自我进化。MiniMax M2.7是我们第一个模型深度参与迭代自己的模型。 </strong></p>
 <p>M2.7 能够自行构建复杂 Agent Harness，并基于 Agent Teams、复杂 Skills、Tool Search Tool 等能力，完成高度复杂的生产力任务。例如，在研发M2.7的过程中，我们基于模型构建强化学习Harness 中的数十个复杂的 skills，更新自己的 memory，驱动模型自身的强化学习，并基于结果优化强化学习过程和Harness，开启模型的自我进化。</p>
@@ -1350,16 +1360,6 @@
 <p>Intelligence with Everyone.</p>]]></content:encoded>
     </item>
     <item>
-      <title>Music-2.6</title>
-      <link>https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-4-%E6%9C%88</link>
-      <guid isPermaLink="true">https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-4-%E6%9C%88</guid>
-      <pubDate>Wed, 01 Apr 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/e403c2c88f70&amp;lang=zh">中文</a></p>
-<h2>2026 年 4 月</h2>
-<h2>Music-2.6</h2>
-<p>以声传情：翻唱入心，器乐入魂</p>]]></content:encoded>
-    </item>
-    <item>
       <title>MiniMax M2.7</title>
       <link>https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-3-%E6%9C%88-18-%E6%97%A5</link>
       <guid isPermaLink="true">https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-3-%E6%9C%88-18-%E6%97%A5</guid>
@@ -1370,10 +1370,20 @@
 <p>全新语言模型 MiniMax-M2.7 系列模型 MiniMax-M2.7 / M2.7-highspeed 正式发布，开启模型的自我迭代</p>]]></content:encoded>
     </item>
     <item>
+      <title>Music-2.5+</title>
+      <link>https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-3-%E6%9C%88</link>
+      <guid isPermaLink="true">https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-3-%E6%9C%88</guid>
+      <pubDate>Sun, 01 Mar 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/1df1f73fd5e0&amp;lang=zh">中文</a></p>
+<h2>2026 年 3 月 18 日</h2>
+<h2>MiniMax M2.7</h2>
+<p>全新语言模型 MiniMax-M2.7 系列模型 MiniMax-M2.7 / M2.7-highspeed 正式发布，开启模型的自我迭代</p>]]></content:encoded>
+    </item>
+    <item>
       <title>Forge: 可扩展的 Agent 强化学习框架与算法</title>
       <link>https://www.minimax.cn/blog/forge-scalable-agent-rl</link>
       <guid isPermaLink="true">https://www.minimax.cn/blog/forge-scalable-agent-rl</guid>
-      <pubDate>Wed, 18 Mar 2026 00:00:00 +0000</pubDate>
+      <pubDate>Thu, 12 Feb 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/cca9e9709d3d&amp;lang=zh">中文</a></p>
 <p>Forge RL framework hero</p>
 <p>把强化学习推到真实世界的 Agent 上,会撞到一个三角约束:<strong>系统吞吐</strong>、<strong>训练稳定性</strong>、<strong>Agent 灵活性</strong>三者互相拉扯,长期阻碍着大规模 RL 在工业级系统中的落地。</p>
@@ -1848,16 +1858,6 @@
 <p>原文链接: <a href="https://huggingface.co/blog/MiniMax-AI/forge-scalable-agent-rl-framework-and-algorithm">Forge: Scalable Agent RL Framework and Algorithm(Hugging Face)</a></p>]]></content:encoded>
     </item>
     <item>
-      <title>Music-2.5+</title>
-      <link>https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-3-%E6%9C%88</link>
-      <guid isPermaLink="true">https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-3-%E6%9C%88</guid>
-      <pubDate>Sun, 01 Mar 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/1df1f73fd5e0&amp;lang=zh">中文</a></p>
-<h2>2026 年 3 月 18 日</h2>
-<h2>MiniMax M2.7</h2>
-<p>全新语言模型 MiniMax-M2.7 系列模型 MiniMax-M2.7 / M2.7-highspeed 正式发布，开启模型的自我迭代</p>]]></content:encoded>
-    </item>
-    <item>
       <title>MiniMax M2.5: 更快更强更智能，为真实世界生产力而生</title>
       <link>https://www.minimax.cn/blog/minimax-m25</link>
       <guid isPermaLink="true">https://www.minimax.cn/blog/minimax-m25</guid>
@@ -1910,10 +1910,20 @@
 <p><strong>Finance Modeling:</strong> 内部基准测试。主要包含有行业专家构建的金融建模题目，通过 Excel 工具进行端到端的研究、分析任务，每个题目通过专家的 rubrics 进行打分。最终结果取 3 次运行平均值。</p>]]></content:encoded>
     </item>
     <item>
+      <title>MiniMax M2.5</title>
+      <link>https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-2-%E6%9C%88</link>
+      <guid isPermaLink="true">https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-2-%E6%9C%88</guid>
+      <pubDate>Sun, 01 Feb 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/98d05f16d7b5&amp;lang=zh">中文</a></p>
+<h2>2026 年 2 月</h2>
+<h2>MiniMax M2.5</h2>
+<p>全新语言模型 MiniMax-M2.5 系列模型 MiniMax-M2.5 / M2.5-highspeed 正式发布，在编程、工具调用和搜索、办公等生产力场景都达到或刷新了行业的 SOTA</p>]]></content:encoded>
+    </item>
+    <item>
       <title>MiniMax-M2-her 技术深度解析</title>
       <link>https://www.minimax.cn/blog/minimax-m2-her</link>
       <guid isPermaLink="true">https://www.minimax.cn/blog/minimax-m2-her</guid>
-      <pubDate>Thu, 12 Feb 2026 00:00:00 +0000</pubDate>
+      <pubDate>Wed, 28 Jan 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/9cb1072d4d1c&amp;lang=zh">中文</a></p>
 <p><strong>Worlds to Dream, Stories to Live</strong></p>
 <p><em>一份关于如何在生产环境中构建真正可用的 Role-Play Agent 的技术报告。</em></p>
@@ -1956,20 +1966,30 @@
 <p><em><strong>Worlds to Dream, Stories to Live. Let's go together.</strong></em></p>]]></content:encoded>
     </item>
     <item>
-      <title>MiniMax M2.5</title>
-      <link>https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-2-%E6%9C%88</link>
-      <guid isPermaLink="true">https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-2-%E6%9C%88</guid>
-      <pubDate>Sun, 01 Feb 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/98d05f16d7b5&amp;lang=zh">中文</a></p>
-<h2>2026 年 2 月</h2>
-<h2>MiniMax M2.5</h2>
-<p>全新语言模型 MiniMax-M2.5 系列模型 MiniMax-M2.5 / M2.5-highspeed 正式发布，在编程、工具调用和搜索、办公等生产力场景都达到或刷新了行业的 SOTA</p>]]></content:encoded>
+      <title>Speech-2.8</title>
+      <link>https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-1-%E6%9C%88-23-%E6%97%A5</link>
+      <guid isPermaLink="true">https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-1-%E6%9C%88-23-%E6%97%A5</guid>
+      <pubDate>Fri, 23 Jan 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/3373067e9e2d&amp;lang=zh">中文</a></p>
+<h2>2026 年 1 月 23 日</h2>
+<h2>Speech-2.8</h2>
+<p>自然语气词，逼真音色，通透音质</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Music-2.5</title>
+      <link>https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-1-%E6%9C%88-16-%E6%97%A5</link>
+      <guid isPermaLink="true">https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-1-%E6%9C%88-16-%E6%97%A5</guid>
+      <pubDate>Fri, 16 Jan 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/384119d9be22&amp;lang=zh">中文</a></p>
+<h2>2026 年 1 月 16 日</h2>
+<h2>Music-2.5</h2>
+<p>最新音乐模型发布，全维度突破，指挥细节，定义真实</p>]]></content:encoded>
     </item>
     <item>
       <title>MiniMax M2.1: 大幅提升多语言编程，为真实世界复杂任务而生</title>
       <link>https://www.minimax.cn/blog/minimax-m21</link>
       <guid isPermaLink="true">https://www.minimax.cn/blog/minimax-m21</guid>
-      <pubDate>Wed, 28 Jan 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 23 Dec 2025 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/f10efe43a6ef&amp;lang=zh">中文</a></p>
 <p>MiniMax一直在用更AI原生的方式改造自己。这个过程的核心驱动力是模型、Agent脚手架和组织。在探索过程中，我们对上述三点也有了越来越深刻的认知。今天我们开放模型部分的更新，也就是MiniMax M2.1，希望有机会能帮助到更多的企业和个人早日找到更AI原生的工作方式。</p>
 <p>在10月底的M2中，我们主要解决模型成本和模型开放性的问题。在M2.1中，我们致力于提升真实世界复杂任务中的表现：<strong>重点聚焦于更多编程语言和办公场景的可用性，并在这个领域做到最好的水平</strong>。</p>
@@ -2003,69 +2023,6 @@
 <p>提供 M2.1 和 M2.1-lightning 两个版本 API，全面支持自动 Cache。</p>
 <h3>联系我们</h3>
 <p>算法和模型：model@minimax.io | 商务合作：api@minimax.io</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Speech-2.8</title>
-      <link>https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-1-%E6%9C%88-23-%E6%97%A5</link>
-      <guid isPermaLink="true">https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-1-%E6%9C%88-23-%E6%97%A5</guid>
-      <pubDate>Fri, 23 Jan 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/3373067e9e2d&amp;lang=zh">中文</a></p>
-<h2>2026 年 1 月 23 日</h2>
-<h2>Speech-2.8</h2>
-<p>自然语气词，逼真音色，通透音质</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Music-2.5</title>
-      <link>https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-1-%E6%9C%88-16-%E6%97%A5</link>
-      <guid isPermaLink="true">https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-1-%E6%9C%88-16-%E6%97%A5</guid>
-      <pubDate>Fri, 16 Jan 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/384119d9be22&amp;lang=zh">中文</a></p>
-<h2>2026 年 1 月 16 日</h2>
-<h2>Music-2.5</h2>
-<p>最新音乐模型发布，全维度突破，指挥细节，定义真实</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>MiniMax M2 &amp; Agent，大巧若拙</title>
-      <link>https://www.minimax.cn/blog/minimax-m2</link>
-      <guid isPermaLink="true">https://www.minimax.cn/blog/minimax-m2</guid>
-      <pubDate>Tue, 23 Dec 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/d462da8cd4c2&amp;lang=zh">中文</a></p>
-<p>自创立 Day 1 起，我们就坚持&quot;让每个人都拥有充裕的智能 (Intelligence with Everyone)&quot;的愿景。</p>
-<p>今天，我们正式开源并上线了 <strong>MiniMax M2，专为 Agent 和代码而生，仅 Claude Sonnet 8% 价格，2倍速度，限时免费！</strong></p>
-<ul><li><strong>顶级代码能力：</strong>专为端到端开发工作流打造，在Claude Code、Cursor、Cline、Kilo Code、Droid 等多种应用中表现卓越</li><li><strong>强大Agentic表现：</strong>出色规划并稳定执行复杂长链条工具调用任务，协同调用Shell、Browser、Python代码执行器和各种MCP工具</li><li><strong>极致性价比&amp;速度：</strong>通过高效的激活参数设计，实现智能、速度与成本的最佳平衡</li></ul>
-<p>公司内部的小伙伴一直在搭建各种各样的Agent, 来帮助解决公司飞速发展中遇到的各项挑战。这些Agent开始能够完成越来越复杂的任务, 从线上数据的分析、技术问题的调研、日常的编程、用户反馈甚至到HR的简历搜索和筛选。这些Agent和我们的小伙伴一起驱动着公司的发展, 构造<strong>原生的AI组织 (AI Native Company)</strong>，<strong>从研发AGI到和AGI一起进步</strong>。我们越来越强烈地发现, AGI是生产力, 而Agent是一个很好的载体, 代表着从对话类助手的简单问答到用Agent独立完成复杂任务的升级。</p>
-<p>但是我们发现没有一款模型在这些Agent上能完全满足我们的需求。这里面的挑战在于好的模型需要在效果、价格和推理速度上取得好的平衡, 这几乎是一个&quot;不可能三角&quot;: 海外最好的模型可以有不错的效果, 但是价格非常贵且推理速度比较慢; 国内的模型价格也相对便宜, 但是效果和推理速度有差距。这也导致了现有的Agent产品为了有好的效果, 往往价格很贵, 或者速度相对较慢, 比如不少Agent产品包月的价格经常到达几十美金甚至几百美金, 完成一个任务经常需要小时量级。</p>
-<p>我们一直在探索, 能不能有一款模型能在效果、价格和速度上能取得比较好的平衡, 从而让更多的人能受益于Agent时代的智能提升, 延续我们Intelligence with Everyone的愿景。这个模型需要具备非常多样化的能力, 包括编程、使用工具、逻辑能力、知识等等, 而且这个模型需要具备非常快的推理速度和非常低的部署成本。为此我们研发了MiniMax M2, 并开源了出来。</p>
-<p>先看Agent最重要的三个能力, 编程、使用工具和深度搜索的能力, 我们对比了相主流的几个模型:</p>
-<p>可以发现模型在使用工具和深度搜索的能力都非常接近了海外最好的模型，在编程上逊色于海外最好的模型，但是也已经到了国内最好的一档。</p>
-<p>这个里面有一些算法和认知上的提升，我们会陆续做一些分享。但是<strong>最核心的只有一点：要做出来符合要求的模型，首先要我们自己能用起来</strong>。为此我们开发到业务甚至后台的同事，跟算法同学一起花了大量的精力构造环境和评测，开始越来越多的用到日常工作中。</p>
-<p>当我们能把这些复杂场景做好之后，在传统的大模型任务，比如知识、数学等，我们发现把积累的方法迁移过来之后很自然就能取得非常好的结果。比如一个比较流行的整合了10个测试任务的Artificial Analysis榜单，排到了全球前五：</p>
-<p>我们把模型的API价格定在<strong>每百万Token输入0.3美金/2.1元人民币，以及输出1.2美金/8.4元</strong>，同时在线上提供TPS（每秒输出Token数）在100左右的推理服务（还在快速提升）。这个价格是<strong>Claude Sonnet 4.5 的8%，而推理速度快了接近一倍</strong>。</p>
-<p>在上个周末，有不少海内外的热心开发者跟我们一起做了大量测试。为了更方便大家一起探索模型的能力，我们准备把免费测试的时间延长到11月6号。同时，我们也已经在huggingface上<strong>开源了完整的模型权重</strong>，有兴趣的开发者可以自己部署，SGLang和vLLM都已经提供了支持。</p>
-<p>这个价格和推理速度，我们认为在目前的主流模型中是一个非常好的选择。下面从两个视角分析。</p>
-<p>首先是价格 VS 效果，合适的模型应该效果好且价格普惠，也就是落在下图中的绿色部分。这里的效果我们用Artificial Analysis上10个测试集的平均分来表示：</p>
-<p>然后是价格 VS 推理速度。在模型部署的时候，有个取舍是模型往往可以用更慢的推理速度获取更低的价格。合适的模型应该价格普惠且推理速度较快。我们同样对比了目前的几个有代表性的模型：</p>
-<p>除了这些标准数据上的分析，我们也跟Claude Sonnet 4.5和几个开源模型1V1对比了实用的表现：</p>
-<p>这些测试集本周会在Github上公布。</p>
-<p>为了大家更方便的使用Agent相关的能力, 我们在国内上线了我们由M2模型驱动的Agent产品, 并且对海外的版本做了升级。在MiniMax Agent中, 我们提供了两种模式:</p>
-<ul><li><strong>Lightning高效模式：</strong>高效极速版Agent, 在对话问答/轻量级搜索/轻量级代码场景极速输出, 且在效果上以强大agentic能力升级对话类产品体验。</li><li><strong>Pro专业模式：</strong>专业agent能力, 在复杂长程任务上最佳表现, 擅长深度研究/全栈开发/PPT/报告撰写/网页制作等等。</li></ul>
-<p>受益于M2本身的推理速度, 除了性价比高, M2驱动的Agent完成复杂任务的时间也显著更加流畅。</p>
-<p>我们目前在免费提供MiniMax Agent, 直到我们的服务器撑不住为止。</p>
-<h3>如何使用</h3>
-<ul><li>基于MiniMax-M2的通用Agent产品MiniMax Agent现已全面开放使用, 并限时免费: <a href="https://agent.minimaxi.com/">https://agent.minimaxi.com/</a></li><li>MiniMax-M2 API已在MiniMax开放平台开放使用, 并限时免费: <a href="https://platform.minimaxi.com/docs/guides/text-generation">https://platform.minimaxi.com/docs/guides/text-generation</a></li><li>MiniMax-M2模型权重已开源, 可以本地部署使用。</li></ul>
-<h3>本地部署指南</h3>
-<p>从以下HuggingFace目录中下载模型权重:</p>
-<p><a href="https://huggingface.co/MiniMaxAI/MiniMax-M2">https://huggingface.co/MiniMaxAI/MiniMax-M2</a></p>
-<p>我们推荐使用 vLLM 或 SGLang 部署 MiniMax-M2。</p>
-<p>vLLM: 请参考 vLLM Deployment Guide.</p>
-<p><a href="https://huggingface.co/MiniMaxAI/MiniMax-M2/blob/main/docs/vllm_deploy_guide_cn.md">https://huggingface.co/MiniMaxAI/MiniMax-M2/blob/main/docs/vllm_deploy_guide_cn.md</a></p>
-<p>SGLang: 请参考 SGLang Deployment Guide.</p>
-<p><a href="https://huggingface.co/MiniMaxAI/MiniMax-M2/blob/main/docs/sglang_deploy_guide_cn.md">https://huggingface.co/MiniMaxAI/MiniMax-M2/blob/main/docs/sglang_deploy_guide_cn.md</a></p>
-<p>推荐使用以下推理参数以获得最好的性能:</p>
-<p>temperature=1.0, top_p = 0.95, top_k = 20</p>
-<p>工具调用指南: 请参考Tool Calling Guide</p>
-<p><a href="https://huggingface.co/MiniMaxAI/MiniMax-M2/blob/main/docs/tool_calling_guide_cn.md">https://huggingface.co/MiniMaxAI/MiniMax-M2/blob/main/docs/tool_calling_guide_cn.md</a></p>
-<p>Intelligence with Everyone.</p>]]></content:encoded>
     </item>
     <item>
       <title>MiniMax M2.1</title>
@@ -2125,6 +2082,49 @@
 <ul><li><strong>视频生成接口</strong>，新增 <strong>MiniMax-Hailuo-2.3</strong> 和 <strong>MiniMax-Hailuo-2.3-Fast</strong> 两个模型</li><li><strong>MiniMax-Hailuo-2.3</strong> 模型支持文生视频（T2V）和图生视频（I2V）两种生成模式</li><li><strong>MiniMax-Hailuo-2.3-Fast</strong> 模型支持图生视频（I2V）生成模式</li><li>两个模型均支持 768P（6s，10s）和 1080P（6s）分辨率</li></ul>]]></content:encoded>
     </item>
     <item>
+      <title>MiniMax M2 &amp; Agent，大巧若拙</title>
+      <link>https://www.minimax.cn/blog/minimax-m2</link>
+      <guid isPermaLink="true">https://www.minimax.cn/blog/minimax-m2</guid>
+      <pubDate>Mon, 27 Oct 2025 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/d462da8cd4c2&amp;lang=zh">中文</a></p>
+<p>自创立 Day 1 起，我们就坚持&quot;让每个人都拥有充裕的智能 (Intelligence with Everyone)&quot;的愿景。</p>
+<p>今天，我们正式开源并上线了 <strong>MiniMax M2，专为 Agent 和代码而生，仅 Claude Sonnet 8% 价格，2倍速度，限时免费！</strong></p>
+<ul><li><strong>顶级代码能力：</strong>专为端到端开发工作流打造，在Claude Code、Cursor、Cline、Kilo Code、Droid 等多种应用中表现卓越</li><li><strong>强大Agentic表现：</strong>出色规划并稳定执行复杂长链条工具调用任务，协同调用Shell、Browser、Python代码执行器和各种MCP工具</li><li><strong>极致性价比&amp;速度：</strong>通过高效的激活参数设计，实现智能、速度与成本的最佳平衡</li></ul>
+<p>公司内部的小伙伴一直在搭建各种各样的Agent, 来帮助解决公司飞速发展中遇到的各项挑战。这些Agent开始能够完成越来越复杂的任务, 从线上数据的分析、技术问题的调研、日常的编程、用户反馈甚至到HR的简历搜索和筛选。这些Agent和我们的小伙伴一起驱动着公司的发展, 构造<strong>原生的AI组织 (AI Native Company)</strong>，<strong>从研发AGI到和AGI一起进步</strong>。我们越来越强烈地发现, AGI是生产力, 而Agent是一个很好的载体, 代表着从对话类助手的简单问答到用Agent独立完成复杂任务的升级。</p>
+<p>但是我们发现没有一款模型在这些Agent上能完全满足我们的需求。这里面的挑战在于好的模型需要在效果、价格和推理速度上取得好的平衡, 这几乎是一个&quot;不可能三角&quot;: 海外最好的模型可以有不错的效果, 但是价格非常贵且推理速度比较慢; 国内的模型价格也相对便宜, 但是效果和推理速度有差距。这也导致了现有的Agent产品为了有好的效果, 往往价格很贵, 或者速度相对较慢, 比如不少Agent产品包月的价格经常到达几十美金甚至几百美金, 完成一个任务经常需要小时量级。</p>
+<p>我们一直在探索, 能不能有一款模型能在效果、价格和速度上能取得比较好的平衡, 从而让更多的人能受益于Agent时代的智能提升, 延续我们Intelligence with Everyone的愿景。这个模型需要具备非常多样化的能力, 包括编程、使用工具、逻辑能力、知识等等, 而且这个模型需要具备非常快的推理速度和非常低的部署成本。为此我们研发了MiniMax M2, 并开源了出来。</p>
+<p>先看Agent最重要的三个能力, 编程、使用工具和深度搜索的能力, 我们对比了相主流的几个模型:</p>
+<p>可以发现模型在使用工具和深度搜索的能力都非常接近了海外最好的模型，在编程上逊色于海外最好的模型，但是也已经到了国内最好的一档。</p>
+<p>这个里面有一些算法和认知上的提升，我们会陆续做一些分享。但是<strong>最核心的只有一点：要做出来符合要求的模型，首先要我们自己能用起来</strong>。为此我们开发到业务甚至后台的同事，跟算法同学一起花了大量的精力构造环境和评测，开始越来越多的用到日常工作中。</p>
+<p>当我们能把这些复杂场景做好之后，在传统的大模型任务，比如知识、数学等，我们发现把积累的方法迁移过来之后很自然就能取得非常好的结果。比如一个比较流行的整合了10个测试任务的Artificial Analysis榜单，排到了全球前五：</p>
+<p>我们把模型的API价格定在<strong>每百万Token输入0.3美金/2.1元人民币，以及输出1.2美金/8.4元</strong>，同时在线上提供TPS（每秒输出Token数）在100左右的推理服务（还在快速提升）。这个价格是<strong>Claude Sonnet 4.5 的8%，而推理速度快了接近一倍</strong>。</p>
+<p>在上个周末，有不少海内外的热心开发者跟我们一起做了大量测试。为了更方便大家一起探索模型的能力，我们准备把免费测试的时间延长到11月6号。同时，我们也已经在huggingface上<strong>开源了完整的模型权重</strong>，有兴趣的开发者可以自己部署，SGLang和vLLM都已经提供了支持。</p>
+<p>这个价格和推理速度，我们认为在目前的主流模型中是一个非常好的选择。下面从两个视角分析。</p>
+<p>首先是价格 VS 效果，合适的模型应该效果好且价格普惠，也就是落在下图中的绿色部分。这里的效果我们用Artificial Analysis上10个测试集的平均分来表示：</p>
+<p>然后是价格 VS 推理速度。在模型部署的时候，有个取舍是模型往往可以用更慢的推理速度获取更低的价格。合适的模型应该价格普惠且推理速度较快。我们同样对比了目前的几个有代表性的模型：</p>
+<p>除了这些标准数据上的分析，我们也跟Claude Sonnet 4.5和几个开源模型1V1对比了实用的表现：</p>
+<p>这些测试集本周会在Github上公布。</p>
+<p>为了大家更方便的使用Agent相关的能力, 我们在国内上线了我们由M2模型驱动的Agent产品, 并且对海外的版本做了升级。在MiniMax Agent中, 我们提供了两种模式:</p>
+<ul><li><strong>Lightning高效模式：</strong>高效极速版Agent, 在对话问答/轻量级搜索/轻量级代码场景极速输出, 且在效果上以强大agentic能力升级对话类产品体验。</li><li><strong>Pro专业模式：</strong>专业agent能力, 在复杂长程任务上最佳表现, 擅长深度研究/全栈开发/PPT/报告撰写/网页制作等等。</li></ul>
+<p>受益于M2本身的推理速度, 除了性价比高, M2驱动的Agent完成复杂任务的时间也显著更加流畅。</p>
+<p>我们目前在免费提供MiniMax Agent, 直到我们的服务器撑不住为止。</p>
+<h3>如何使用</h3>
+<ul><li>基于MiniMax-M2的通用Agent产品MiniMax Agent现已全面开放使用, 并限时免费: <a href="https://agent.minimaxi.com/">https://agent.minimaxi.com/</a></li><li>MiniMax-M2 API已在MiniMax开放平台开放使用, 并限时免费: <a href="https://platform.minimaxi.com/docs/guides/text-generation">https://platform.minimaxi.com/docs/guides/text-generation</a></li><li>MiniMax-M2模型权重已开源, 可以本地部署使用。</li></ul>
+<h3>本地部署指南</h3>
+<p>从以下HuggingFace目录中下载模型权重:</p>
+<p><a href="https://huggingface.co/MiniMaxAI/MiniMax-M2">https://huggingface.co/MiniMaxAI/MiniMax-M2</a></p>
+<p>我们推荐使用 vLLM 或 SGLang 部署 MiniMax-M2。</p>
+<p>vLLM: 请参考 vLLM Deployment Guide.</p>
+<p><a href="https://huggingface.co/MiniMaxAI/MiniMax-M2/blob/main/docs/vllm_deploy_guide_cn.md">https://huggingface.co/MiniMaxAI/MiniMax-M2/blob/main/docs/vllm_deploy_guide_cn.md</a></p>
+<p>SGLang: 请参考 SGLang Deployment Guide.</p>
+<p><a href="https://huggingface.co/MiniMaxAI/MiniMax-M2/blob/main/docs/sglang_deploy_guide_cn.md">https://huggingface.co/MiniMaxAI/MiniMax-M2/blob/main/docs/sglang_deploy_guide_cn.md</a></p>
+<p>推荐使用以下推理参数以获得最好的性能:</p>
+<p>temperature=1.0, top_p = 0.95, top_k = 20</p>
+<p>工具调用指南: 请参考Tool Calling Guide</p>
+<p><a href="https://huggingface.co/MiniMaxAI/MiniMax-M2/blob/main/docs/tool_calling_guide_cn.md">https://huggingface.co/MiniMaxAI/MiniMax-M2/blob/main/docs/tool_calling_guide_cn.md</a></p>
+<p>Intelligence with Everyone.</p>]]></content:encoded>
+    </item>
+    <item>
       <title>MiniMax M2</title>
       <link>https://platform.minimax.cn/docs/release-notes/models#2025-%E5%B9%B4-10-%E6%9C%88-27-%E6%97%A5</link>
       <guid isPermaLink="true">https://platform.minimax.cn/docs/release-notes/models#2025-%E5%B9%B4-10-%E6%9C%88-27-%E6%97%A5</guid>
@@ -2134,37 +2134,6 @@
 <h2>MiniMax M2</h2>
 <p>全新语言模型MiniMax-M2正式发布，专为高效编码与Agent工作流打造</p>
 <p>MiniMax M2 模型 API 限时免费调用！活动截止时间：2025年11月7日 上午 08:00</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>MiniMax-01 开源：新架构开启 Agent 时代</title>
-      <link>https://www.minimax.cn/blog/minimax-01-%E7%B3%BB%E5%88%97</link>
-      <guid isPermaLink="true">https://www.minimax.cn/blog/minimax-01-%E7%B3%BB%E5%88%97</guid>
-      <pubDate>Mon, 27 Oct 2025 00:00:00 +0000</pubDate>
-      <description>原文标题：MiniMax-01开源：新架构开启Agent时代</description>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/e472d3997e59&amp;lang=zh">中文</a></p>
-<p>今天，MiniMax 发布并开源了 MiniMax-01 全新系列模型，其中包含两个模型，基础语言大模型 MiniMax-Text-01 和视觉多模态大模型 MiniMax-VL-01。</p>
-<h3>全新模型架构、性能比肩GPT-4o</h3>
-<p>在 MiniMax-01系列模型中，我们做了大胆创新：首次大规模实现线性注意力机制，传统 Transformer架构不再是唯一的选择。这个模型的参数量高达4560亿，其中单次激活459亿。模型综合性能比肩海外顶尖模型，同时能够高效处理全球最长400万token的上下文，是GPT-4o的32倍，Claude-3.5-Sonnet的20倍。</p>
-<h3>超长上下文、开启Agent时代</h3>
-<p>我们相信2025年会是Agent高速发展的一年，不管是单Agent的系统需要持续的记忆，还是多Agent的系统中Agent之间大量的相互通信，都需要越来越长的上下文。在这个模型中，我们走出了第一步，并希望使用这个架构持续建立复杂Agent所需的基础能力。</p>
-<h3>极致性价比、不断创新</h3>
-<p>受益于架构的创新、效率的优化、集群训推一体的设计以及我们内部大量并发算力复用，我们得以用业内最低的价格区间提供文本和多模态理解的API，标准定价是输入Token 人民币1元/百万Token，输出Token 8元/百万Token。欢迎大家在MiniMax 开放平台体验、使用。</p>
-<p>MiniMax开放平台：<a href="https://www.minimaxi.com/platform">https://www.minimaxi.com/platform</a></p>
-<p>MiniMax开放平台海外版：<a href="https://www.minimaxi.com/en/platform">https://www.minimaxi.com/en/platform</a></p>
-<p>MiniMax-01 系列模型在<a href="https://github.com/MiniMax-AI">https://github.com/MiniMax-AI</a>开源，后续也会持续更新。</p>
-<p>基于业界主流的文本和多模态理解测评结果如下图所示，我们在大多数任务上追平了海外公认最先进的两个模型，GPT-4o-1120以及Claude-3.5-Sonnet-1022。在长文任务上，我们对比了之前长文最好的模型 Google的Gemini。如图(c)所示，随着输入长度变长，MiniMax-Text-01 是性能衰减最慢的模型，显著优于Google Gemini。</p>
-<p>受益于我们的架构创新，我们的模型在处理长输入的时候有非常高的效率，接近线性复杂度。和其他全球顶尖模型的对比如下：</p>
-<p>我们使用的结构如下，其中每8层中有7个是基于Lightning Attention的线性注意力，有一层是传统的SoftMax注意力。</p>
-<p>这是业内第一次把线性注意力机制扩展到商用模型的级别，我们从Scaling Law、与MoE的结合、结构设计、训练优化和推理优化等层面做了综合的考虑。由于是业内第一次做如此大规模的以线性注意力为核心的模型，我们几乎重构了训练和推理系统，包括更高效的MoE All-to-all通讯优化、更长的序列的优化，以及推理层面线性注意力的高效Kernel实现。</p>
-<p>在大部份的学术集上，我们都取得了比肩海外第一梯队的结果：</p>
-<p>在长上下文的测评集上，我们显著领先：</p>
-<p>在400万的Needle-In-A-Haystack 检索任务上全绿：</p>
-<p>除了学术数据集，我们构建了一个基于真实数据的助手场景中的测试集。在这个场景中，MiniMax-Text-01的模型表现显著领先，具体的对比如下：</p>
-<p>在多模态理解的测试集中，MiniMax-VL-01的模型也较为领先：</p>
-<p>为方便开发者做更多的研究，我们开源了两个模型的完整权重，<a href="https://github.com/MiniMax-AI">https://github.com/MiniMax-AI</a>。这一系列模型的后续更新，包括代码和多模态相关的后续强化，我们会第一时间上传。</p>
-<p>选择开源，一是因为我们认为这有可能启发更多长上下文的研究和应用，从而更快促进Agent时代的到来，二是开源也能促使我们努力做更多创新，更高质量地开展后续的模型研发工作。</p>
-<p>除了开源和极高性价比的API之外，在海螺AI（国内APP以及网站<a href="https://hailuoai.com/">hailuoai.com</a>），以及海外网站 <a href="https://hailuo.ai/">hailuo.ai</a>上都可以访问使用。</p>
-<p>如有技术上的建议与合作，欢迎发邮件到 model@minimaxi.com 与我们交流。</p>]]></content:encoded>
     </item>
     <item>
       <title>T2A v2 接口，支持控制音频恒定比特率编码</title>
@@ -2199,6 +2168,16 @@
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/db989fe6a80a&amp;lang=zh">中文</a></p>
 <h3>2025 年 08 月 28 日</h3>
 <ul><li>视频生成接口，MiniMax-Hailuo-02 首尾帧生成功能上线</li><li>新增参数“<strong>last_frame_image</strong>” string 类型，来控制视频结束帧画面</li><li>支持 768P（6s，10s），1080P（6s）</li></ul>]]></content:encoded>
+    </item>
+    <item>
+      <title>Speech-2.5</title>
+      <link>https://platform.minimax.cn/docs/release-notes/models#2025-%E5%B9%B4-8-%E6%9C%88-6-%E6%97%A5</link>
+      <guid isPermaLink="true">https://platform.minimax.cn/docs/release-notes/models#2025-%E5%B9%B4-8-%E6%9C%88-6-%E6%97%A5</guid>
+      <pubDate>Wed, 06 Aug 2025 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/01ccd06a01b7&amp;lang=zh">中文</a></p>
+<h2>2025 年 8 月 6 日</h2>
+<h2>Speech-2.5</h2>
+<p>最新一代语音生成模型，支持更多语种，具备极高相似度声音表现</p>]]></content:encoded>
     </item>
   </channel>
 </rss>

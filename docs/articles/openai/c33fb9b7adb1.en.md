@@ -3,7 +3,7 @@ vendor: openai
 title: OpenAI Gym Beta
 original_title: OpenAI Gym Beta
 url: https://openai.com/index/openai-gym-beta
-date: 2022-10-19
+date: 2016-04-27
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

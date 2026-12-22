@@ -3,7 +3,7 @@ vendor: huggingface
 title: NeoMME：一个高效的多模态原生多语言编码器
 original_title: NeoMME: an efficient Multimodal-native and Multilingual Encoder
 url: https://huggingface.co/blog/Hcompany/neomme
-date: 2026-09-10
+date: 2026-09-03
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

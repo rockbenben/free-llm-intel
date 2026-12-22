@@ -3,7 +3,7 @@ vendor: openai
 title: 数学与人工智能咨询小组
 original_title: 
 url: https://openai.com/index/advisory-group-on-mathematics-and-ai
-date: 2026-10-06
+date: 2026-09-21
 lang: zh
 captured: 2026-10-10
 extractor: readability-v1

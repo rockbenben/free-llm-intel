@@ -3,7 +3,7 @@ vendor: openai
 title: 智能时代的产业政策
 original_title: 
 url: https://openai.com/index/industrial-policy-for-the-intelligence-age
-date: 2026-09-30
+date: 2026-06-09
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

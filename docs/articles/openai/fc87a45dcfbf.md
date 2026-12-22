@@ -3,7 +3,7 @@ vendor: openai
 title: Heimstaden 正在利用人工智能改变住宅房地产管理
 original_title: 
 url: https://openai.com/index/heimstaden
-date: 2026-10-28
+date: 2026-11-03
 lang: zh
 captured: 2026-11-14
 extractor: readability-v1

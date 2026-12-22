@@ -3,7 +3,7 @@ vendor: openai
 title: 隆重推出 ChatGPT 智能体：连接研究与实践
 original_title: 
 url: https://openai.com/index/introducing-chatgpt-agent
-date: 2026-10-02
+date: 2025-07-17
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

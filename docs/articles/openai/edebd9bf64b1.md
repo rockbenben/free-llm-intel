@@ -3,7 +3,7 @@ vendor: openai
 title: 变分选项发现算法
 original_title: Variational option discovery algorithms
 url: https://openai.com/index/variational-option-discovery-algorithms
-date: 2022-10-19
+date: 2018-07-26
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

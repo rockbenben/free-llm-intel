@@ -3,7 +3,7 @@ vendor: openai
 title: 关于最近 Mixpanel 安全事件的必知事项
 original_title: 
 url: https://openai.com/index/mixpanel-incident
-date: 2026-10-01
+date: 2025-11-26
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

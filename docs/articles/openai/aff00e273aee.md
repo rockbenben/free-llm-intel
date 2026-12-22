@@ -3,7 +3,7 @@ vendor: openai
 title: 持续学习的力量
 original_title: The power of continuous learning
 url: https://openai.com/index/the-power-of-continuous-learning
-date: 2023-06-28
+date: 2022-12-23
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

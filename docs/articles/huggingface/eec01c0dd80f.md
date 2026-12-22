@@ -3,7 +3,7 @@ vendor: huggingface
 title: 推出 Daggr：以编程方式串联应用，以可视化方式检查
 original_title: Introducing Daggr: Chain apps programmatically, inspect visually
 url: https://huggingface.co/blog/daggr
-date: 2026-02-24
+date: 2026-01-29
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

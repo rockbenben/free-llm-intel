@@ -3,7 +3,7 @@ vendor: openai
 title: ChatGPT Business 即将推出高级席位
 original_title: 
 url: https://openai.com/index/premium-seats-chatgpt-business
-date: 2026-10-02
+date: 2026-08-10
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

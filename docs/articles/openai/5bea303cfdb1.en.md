@@ -3,7 +3,7 @@ vendor: openai
 title: GPT-5.1: A smarter, more conversational ChatGPT
 original_title: GPT-5.1: A smarter, more conversational ChatGPT
 url: https://openai.com/index/gpt-5-1
-date: 2026-10-02
+date: 2025-11-12
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

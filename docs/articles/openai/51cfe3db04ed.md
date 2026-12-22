@@ -3,7 +3,7 @@ vendor: openai
 title: 充裕智能背后的全栈体系
 original_title: 
 url: https://openai.com/index/the-full-stack-behind-abundant-intelligence
-date: 2026-10-01
+date: 2026-08-25
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

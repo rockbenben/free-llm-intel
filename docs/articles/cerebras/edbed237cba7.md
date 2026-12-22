@@ -3,7 +3,7 @@ vendor: cerebras
 title: AlphaSense 如何用快速推理让 Agentic 研究变得可交互
 original_title: How AlphaSense Uses Fast Inference to Make Agentic Research Interactive
 url: https://www.cerebras.ai/blog/how-alphasense-uses-fast-inference-to-make-agentic-research-interactive
-date: 
+date: 2026-09-30
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

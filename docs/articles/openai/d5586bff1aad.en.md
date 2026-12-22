@@ -3,7 +3,7 @@ vendor: openai
 title: Sierra completes 3 months of work in 2 days with Codex
 original_title: Sierra completes 3 months of work in 2 days with Codex
 url: https://openai.com/business/customer-stories/sierra-internal-ai-codex
-date: 2026-05-29
+date: 2026-12-04
 lang: en
 captured: 2026-12-05
 extractor: readability-v1

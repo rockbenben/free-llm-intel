@@ -3,7 +3,7 @@ vendor: openai
 title: 助力泰国新一代 AI 初创企业
 original_title: 
 url: https://openai.com/index/supporting-next-generation-ai-startups-thailand
-date: 2026-10-01
+date: 2026-08-28
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

@@ -3,7 +3,7 @@ vendor: openai
 title: Block-sparse GPU kernels
 original_title: Block-sparse GPU kernels
 url: https://openai.com/index/block-sparse-gpu-kernels
-date: 2022-09-21
+date: 2017-12-06
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

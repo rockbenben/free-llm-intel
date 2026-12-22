@@ -3,7 +3,7 @@ vendor: huggingface
 title: 混合专家模型详解
 original_title: Mixture of Experts Explained
 url: https://huggingface.co/blog/moe
-date: 2023-09-04
+date: 2023-12-11
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

@@ -3,7 +3,7 @@ vendor: sensetime_sensenova
 title: 超越 Vision Banana！商汤开源 SenseNova-Vision：视觉任务大统一，经典视觉并入大模型
 original_title: 
 url: https://www.sensetime.com/cn/news/51170760
-date: 2026-07-12
+date: 2026-07-13
 lang: zh
 captured: 2026-11-21
 extractor: readability-v1

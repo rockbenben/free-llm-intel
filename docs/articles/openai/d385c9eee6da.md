@@ -3,7 +3,7 @@ vendor: openai
 title: Choco 用 AI agent 自动化食品配送
 original_title: Choco automates food distribution with AI agents
 url: https://openai.com/index/choco
-date: 2026-10-02
+date: 2026-04-27
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

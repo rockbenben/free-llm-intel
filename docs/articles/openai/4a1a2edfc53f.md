@@ -3,7 +3,7 @@ vendor: openai
 title: 推出 OpenAI 合作伙伴网络
 original_title: 
 url: https://openai.com/index/introducing-openai-partner-network
-date: 2026-10-02
+date: 2026-06-14
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

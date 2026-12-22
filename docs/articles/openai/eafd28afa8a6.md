@@ -3,7 +3,7 @@ vendor: openai
 title: 我们如何使用 Codex 在 28 天内构建 Android 版 Sora
 original_title: 
 url: https://openai.com/index/shipping-sora-for-android-with-codex
-date: 2025-10-30
+date: 2025-12-12
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

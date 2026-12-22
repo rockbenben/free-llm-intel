@@ -3,7 +3,7 @@ vendor: openai
 title: 支持人工智能和儿童安全研究
 original_title: 
 url: https://openai.com/index/children-first-declaration
-date: 2026-11-05
+date: 2026-11-12
 lang: zh
 captured: 2026-11-14
 extractor: readability-v1

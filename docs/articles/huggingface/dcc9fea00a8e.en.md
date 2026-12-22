@@ -3,7 +3,7 @@ vendor: huggingface
 title: Supercharged Customer Service with Machine Learning
 original_title: Supercharged Customer Service with Machine Learning
 url: https://huggingface.co/blog/supercharge-customer-service-with-machine-learning
-date: 2022-09-22
+date: 2022-04-25
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

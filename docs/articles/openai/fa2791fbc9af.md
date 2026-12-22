@@ -3,7 +3,7 @@ vendor: openai
 title: 将 ChatGPT 教师版推广至更多美国学区
 original_title: 
 url: https://openai.com/index/bringing-chatgpt-for-teachers-to-more-us-school-districts
-date: 2026-10-02
+date: 2026-08-26
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

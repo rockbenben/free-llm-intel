@@ -3,7 +3,7 @@ vendor: siliconflow
 title: 【模型服务调整】Qwen2.5-Math、Hunyuan-A52B 等模型停止服务
 original_title: 
 url: https://docs.siliconflow.cn/docs/release-notes/overview
-date: 2024-12-13
+date: 2024-12-05
 lang: zh
 captured: 2026-11-05
 extractor: readability-v1

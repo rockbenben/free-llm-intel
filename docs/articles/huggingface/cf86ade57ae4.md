@@ -3,7 +3,7 @@ vendor: huggingface
 title: 图解基于人类反馈的强化学习（RLHF）
 original_title: Illustrating Reinforcement Learning from Human Feedback (RLHF)
 url: https://huggingface.co/blog/rlhf
-date: 2023-05-26
+date: 2022-12-09
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

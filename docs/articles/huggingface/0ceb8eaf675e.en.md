@@ -3,7 +3,7 @@ vendor: huggingface
 title: Hugging Face partners with TruffleHog to Scan for Secrets
 original_title: Hugging Face partners with TruffleHog to Scan for Secrets
 url: https://huggingface.co/blog/trufflesecurity-partnership
-date: 2025-02-04
+date: 2024-09-04
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

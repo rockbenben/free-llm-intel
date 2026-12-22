@@ -3,7 +3,7 @@ vendor: huggingface
 title: Building an AI WebTV
 original_title: Building an AI WebTV
 url: https://huggingface.co/blog/ai-webtv
-date: 2022-03-02
+date: 2023-07-17
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

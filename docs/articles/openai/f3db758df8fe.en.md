@@ -3,7 +3,7 @@ vendor: openai
 title: A hazard analysis framework for code synthesis large language models
 original_title: A hazard analysis framework for code synthesis large language models
 url: https://openai.com/index/a-hazard-analysis-framework-for-code-synthesis-large-language-models
-date: 2024-02-14
+date: 2022-07-25
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

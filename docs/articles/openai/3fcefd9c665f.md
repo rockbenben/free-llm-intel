@@ -3,7 +3,7 @@ vendor: openai
 title: 借助 GPT‑6 Astra，Parallel 将研究时间和成本减半
 original_title: 
 url: https://openai.com/index/parallel-cuts-time-and-cost-with-astra
-date: 2026-09-28
+date: 2026-09-22
 lang: zh
 captured: 2026-10-10
 extractor: readability-v1

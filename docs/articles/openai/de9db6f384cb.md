@@ -3,7 +3,7 @@ vendor: openai
 title: 修补地球：特工发现关键漏洞时进行全球响应协调
 original_title: 
 url: https://openai.com/index/coordinated-disclosure-of-critical-vulnerabilities
-date: 2026-06-22
+date: 2026-10-21
 lang: zh
 captured: 2026-10-22
 extractor: readability-v1

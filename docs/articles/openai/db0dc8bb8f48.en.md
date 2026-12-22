@@ -3,7 +3,7 @@ vendor: openai
 title: Meet Skydive
 original_title: 
 url: https://openai.com/index/meet-skydive
-date: 2026-09-03
+date: 2026-12-14
 lang: en
 captured: 2026-12-16
 extractor: readability-v1

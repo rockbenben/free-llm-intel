@@ -3,7 +3,7 @@ vendor: openai
 title: Ingredients for robotics research
 original_title: Ingredients for robotics research
 url: https://openai.com/index/ingredients-for-robotics-research
-date: 2022-10-19
+date: 2018-02-26
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

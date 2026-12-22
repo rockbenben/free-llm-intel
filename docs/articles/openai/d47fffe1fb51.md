@@ -3,7 +3,7 @@ vendor: openai
 title: 英国主权人工智能的新篇章
 original_title: 
 url: https://openai.com/index/the-next-chapter-for-uk-sovereign-ai
-date: 2026-09-30
+date: 2025-10-22
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

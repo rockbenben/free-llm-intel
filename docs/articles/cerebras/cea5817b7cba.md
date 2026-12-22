@@ -3,7 +3,7 @@ vendor: cerebras
 title: 为什么速度制胜：更快的推理不只是答案更快——它是通往准确率的新路径
 original_title: "Why speed wins: faster inference is about more than just quicker answers–it’s the new path to accuracy"
 url: https://www.cerebras.ai/blog/speedandaccuracyblog
-date: 
+date: 2026-02-19
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

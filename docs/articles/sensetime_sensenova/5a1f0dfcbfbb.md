@@ -3,7 +3,7 @@ vendor: sensetime_sensenova
 title: 商汤「日日新 V6」发布，最强多模态推理融入“百姓之日用”
 original_title: 
 url: https://www.sensetime.com/cn/news/51169469
-date: 2025-04-10
+date: 2025-04-11
 lang: zh
 captured: 2026-11-21
 extractor: readability-v1

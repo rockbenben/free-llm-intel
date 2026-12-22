@@ -3,7 +3,7 @@ vendor: openai
 title: Planning for AGI and beyond
 original_title: Planning for AGI and beyond
 url: https://openai.com/index/planning-for-agi-and-beyond
-date: 2024-02-14
+date: 2023-02-24
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

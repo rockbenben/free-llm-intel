@@ -3,7 +3,7 @@ vendor: openai
 title: PerfectTed is making AI everyone’s advantage
 original_title: PerfectTed is making AI everyone’s advantage
 url: https://openai.com/business/customer-stories/perfectted
-date: 2025-11-12
+date: 2026-12-17
 lang: en
 captured: 2026-12-18
 extractor: readability-v1

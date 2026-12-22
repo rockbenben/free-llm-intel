@@ -3,7 +3,7 @@ vendor: openai
 title: GPT-5.1 全新上线：更智能、更具对话感的 ChatGPT
 original_title: GPT-5.1: A smarter, more conversational ChatGPT
 url: https://openai.com/index/gpt-5-1
-date: 2026-10-02
+date: 2025-11-12
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

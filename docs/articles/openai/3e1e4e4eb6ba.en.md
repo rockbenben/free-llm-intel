@@ -3,7 +3,7 @@ vendor: openai
 title: AI and efficiency
 original_title: AI and efficiency
 url: https://openai.com/index/ai-and-efficiency
-date: 2022-06-09
+date: 2020-05-05
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

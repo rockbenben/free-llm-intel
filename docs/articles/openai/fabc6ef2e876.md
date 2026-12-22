@@ -3,7 +3,7 @@ vendor: openai
 title: Virgin Atlantic 如何用 Codex 更快交付
 original_title: How Virgin Atlantic ships faster with Codex
 url: https://openai.com/index/virgin-atlantic
-date: 2026-10-02
+date: 2026-05-22
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

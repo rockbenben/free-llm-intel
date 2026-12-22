@@ -3,7 +3,7 @@ vendor: openai
 title: 支持 Distill 创刊
 original_title: Distill
 url: https://openai.com/index/distill
-date: 2023-10-26
+date: 2017-03-20
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

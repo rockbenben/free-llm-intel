@@ -3,7 +3,7 @@ vendor: huggingface
 title: Mixture of Experts Explained
 original_title: Mixture of Experts Explained
 url: https://huggingface.co/blog/moe
-date: 2023-09-04
+date: 2023-12-11
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

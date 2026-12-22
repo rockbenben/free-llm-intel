@@ -3,7 +3,7 @@ vendor: huggingface
 title: IBM and UC Berkeley Diagnose Why Enterprise Agents Fail Using IT-Bench and MAST
 original_title: IBM and UC Berkeley Diagnose Why Enterprise Agents Fail Using IT-Bench and MAST
 url: https://huggingface.co/blog/ibm-research/itbenchandmast
-date: 2026-04-21
+date: 2026-02-18
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

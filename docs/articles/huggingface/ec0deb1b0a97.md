@@ -3,7 +3,7 @@ vendor: huggingface
 title: DeepMath：基于 smolagents 的轻量级数学推理智能体
 original_title: DeepMath: A lightweight math reasoning Agent with smolagents
 url: https://huggingface.co/blog/intel-deepmath
-date: 2025-12-08
+date: 2025-12-04
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

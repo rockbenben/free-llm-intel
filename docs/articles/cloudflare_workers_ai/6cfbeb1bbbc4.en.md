@@ -3,7 +3,7 @@ vendor: cloudflare_workers_ai
 title: Workers AI - Deepgram Flux promotional period over on Dec 8, 2025 - now has pricing
 original_title: Workers AI - Deepgram Flux promotional period over on Dec 8, 2025 - now has pricing
 url: https://developers.cloudflare.com/workers-ai/changelog
-date: 2026-04-21
+date: 2025-12-03
 lang: en
 captured: 2026-10-08
 extractor: readability-v1

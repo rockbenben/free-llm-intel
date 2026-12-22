@@ -3,7 +3,7 @@ vendor: openai
 title: Confidence-Building Measures for Artificial Intelligence: Workshop proceedings
 original_title: Confidence-Building Measures for Artificial Intelligence: Workshop proceedings
 url: https://openai.com/index/confidence-building-measures-for-artificial-intelligence
-date: 2024-02-14
+date: 2023-08-01
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

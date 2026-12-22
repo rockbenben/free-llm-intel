@@ -3,7 +3,7 @@ vendor: cerebras
 title: MoE at Scale: Making Sparse Models Fast on Real Hardware
 original_title: 
 url: https://www.cerebras.ai/blog/moe-guide-scale
-date: 
+date: 2026-10-22
 lang: en
 captured: 2026-10-14
 extractor: readability-v1

@@ -3,7 +3,7 @@ vendor: openai
 title: Cult.fit 通过 Codex 增强运营能力
 original_title: 
 url: https://openai.com/index/cultfit-builds-with-codex
-date: 2026-05-29
+date: 2026-11-05
 lang: zh
 captured: 2026-11-14
 extractor: readability-v1

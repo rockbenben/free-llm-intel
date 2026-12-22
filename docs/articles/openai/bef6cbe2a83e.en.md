@@ -3,7 +3,7 @@ vendor: openai
 title: Detecting and reducing scheming in AI models
 original_title: Detecting and reducing scheming in AI models
 url: https://openai.com/index/detecting-and-reducing-scheming-in-ai-models
-date: 2026-09-23
+date: 2025-09-17
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

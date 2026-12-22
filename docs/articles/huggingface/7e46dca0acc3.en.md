@@ -3,7 +3,7 @@ vendor: huggingface
 title: Getting Started With Embeddings
 original_title: Getting Started With Embeddings
 url: https://huggingface.co/blog/getting-started-with-embeddings
-date: 2026-06-01
+date: 2022-06-23
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

@@ -3,7 +3,7 @@ vendor: openai
 title: Cursor 被 SpaceX 收购后，我们作出的相关决定
 original_title: 
 url: https://openai.com/index/our-decision-on-cursor-following-its-acquisition-by-spacex
-date: 2026-10-01
+date: 2026-08-28
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

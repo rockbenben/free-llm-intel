@@ -3,7 +3,7 @@ vendor: openai
 title: 通过与甲骨文公司达成 4.5GW 合作协议，Stargate（星际之门）项目取得新进展
 original_title: 
 url: https://openai.com/index/stargate-advances-with-partnership-with-oracle
-date: 2026-10-01
+date: 2025-07-22
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

@@ -3,7 +3,7 @@ vendor: inception_labs
 title: 更多开发者。更高吞吐。更好的 Mercury 2。
 original_title: More builders. More throughput. Better Mercury 2.
 url: https://www.inceptionlabs.ai/blog/mercury-2-10x-free-tokens
-date: 2026-09-29
+date:
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

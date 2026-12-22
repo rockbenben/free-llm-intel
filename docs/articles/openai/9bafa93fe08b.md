@@ -3,7 +3,7 @@ vendor: openai
 title: RingCentral 如何将 AI 原生工作方式贯穿工程与运营
 original_title: 
 url: https://openai.com/index/ringcentral
-date: 2026-10-02
+date: 2026-08-12
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

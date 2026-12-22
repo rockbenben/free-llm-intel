@@ -3,7 +3,7 @@ vendor: huggingface
 title: GPU 管理：为什么闲置 GPU 是新时代的「停飞的飞机」
 original_title: GPU Management: Why Idle GPUs Are the New Grounded Aircraft
 url: https://huggingface.co/blog/Dharma-AI/gpu-management
-date: 2026-04-17
+date: 2026-07-30
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

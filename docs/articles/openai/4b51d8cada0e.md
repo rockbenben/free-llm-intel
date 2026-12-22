@@ -3,7 +3,7 @@ vendor: openai
 title: OpenAI Codex 联动 Figma：实现代码与设计的无缝衔接
 original_title: 
 url: https://openai.com/index/figma-partnership
-date: 2026-09-30
+date: 2026-02-26
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

@@ -3,7 +3,7 @@ vendor: cerebras
 title: Why speed wins: faster inference is about more than just quicker answers–it’s the new path to accuracy
 original_title: Why speed wins: faster inference is about more than just quicker answers–it’s the new path to accuracy
 url: https://www.cerebras.ai/blog/speedandaccuracyblog
-date: 
+date: 2026-02-19
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

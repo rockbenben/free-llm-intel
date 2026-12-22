@@ -3,7 +3,7 @@ vendor: openai
 title: OpenAI Scholars 2020：期末项目
 original_title: OpenAI Scholars 2020: Final projects
 url: https://openai.com/index/openai-scholars-2020-final-projects
-date: 2023-06-28
+date: 2020-07-09
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

@@ -3,7 +3,7 @@ vendor: huggingface
 title: Hugging Face 中的 Patch Time Series Transformer
 original_title: Patch Time Series Transformer in Hugging Face
 url: https://huggingface.co/blog/patchtst
-date: 2022-11-27
+date: 2024-02-01
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

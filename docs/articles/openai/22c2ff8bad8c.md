@@ -3,7 +3,7 @@ vendor: openai
 title: Codex 现已面向团队推出即用即付模式
 original_title: 
 url: https://openai.com/index/codex-flexible-pricing-for-teams
-date: 2026-10-02
+date: 2026-04-02
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

@@ -3,7 +3,7 @@ vendor: inception_labs
 title: Mercury 2: the first reasoning model fast enough to pick up the phone
 original_title: Mercury 2: the first reasoning model fast enough to pick up the phone
 url: https://www.inceptionlabs.ai/blog/mercury-2-the-first-reasoning-model-fast-enough-to-pick-up-the-phone
-date: 2026-09-29
+date:
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

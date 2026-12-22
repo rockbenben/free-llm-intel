@@ -3,7 +3,7 @@ vendor: openai
 title: Smart Biz iT builds a cyber coach for small businesses with dots
 original_title: Smart Biz iT builds a cyber coach for small businesses with dots
 url: https://openai.com/business/customer-stories/smart-biz-it-dots
-date: 2026-11-24
+date: 2026-11-30
 lang: en
 captured: 2026-12-01
 extractor: readability-v1

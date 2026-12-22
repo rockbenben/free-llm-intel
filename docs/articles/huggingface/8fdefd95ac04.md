@@ -3,7 +3,7 @@ vendor: huggingface
 title: 开放阿拉伯语 LLM 排行榜 2
 original_title: The Open Arabic LLM Leaderboard 2
 url: https://huggingface.co/blog/leaderboard-arabic-v2
-date: 2024-08-27
+date: 2025-02-10
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

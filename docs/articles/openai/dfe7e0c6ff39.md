@@ -3,7 +3,7 @@ vendor: openai
 title: 重磅发布 GPT‑5.5
 original_title: 
 url: https://openai.com/index/introducing-gpt-5-5
-date: 2026-10-02
+date: 2026-04-23
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

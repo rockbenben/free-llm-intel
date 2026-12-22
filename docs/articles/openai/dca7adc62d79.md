@@ -3,7 +3,7 @@ vendor: openai
 title: 以 GPT‑5.6 推进性价比前沿
 original_title: 
 url: https://openai.com/index/advancing-the-price-performance-frontier-with-gpt-5-6
-date: 2026-10-02
+date: 2026-07-30
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

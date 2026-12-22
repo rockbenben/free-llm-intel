@@ -4,7 +4,7 @@
 
 ## 厂商博客 / 更新动态订阅源
 
-> 由 `crawler_llm_intel.py` 自动整理，最近更新：**2026-12-23 06:14:15**。
+> 由 `crawler_llm_intel.py` 自动整理，最近更新：**2026-12-23 07:18:49**。
 >
 > 各厂商的官方博客、工程文章、更新日志**单独维护在此**，不混入 README 的免费额度情报；
 > 每个厂商下方列出从官方 RSS / 博客页**实际抓取的最新文章**（标题自动汉化、附发布日期与原文链接）。
@@ -131,11 +131,11 @@
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-minimax.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-minimax.xml)
 - 📰 **最新文章**（官方源抓取于 2026-12-23，标题自动汉化）：
-  1. [MiniMax-M4 的 RL 与 MOPD 背后：3T 规模下大道至简的算法配方](https://www.minimax.cn/blog/m4-rl-mopd)（2026-12-22）
-  2. [我们在哥德巴赫猜想中让 M4 成为国模最高分](https://www.minimax.cn/blog/m4-goldbach)（2026-12-16）
-  3. [MiniMax 开源 MFlashKV：用国产 SSD 将 KV Cache 成本降低约 99%](https://www.minimax.cn/blog/mflashkv-open)（2026-12-16）
-  4. [MiniMax-Internal-Model](https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-12-%E6%9C%88-11-%E6%97%A5)（2026-12-11）
-  5. [MiniMax Research: Finance Last Exam —— 当金融 AI 面对真实的 MD 终审](https://www.minimax.cn/blog/finance-last-exam)（2026-12-07）
+  1. [迈向芯片设计智能化，MiniMax 与四家 EDA 龙头企业达成战略合作](https://www.minimax.cn/blog/eda-chip-design)（2026-12-22）
+  2. [MiniMax-M4 的 RL 与 MOPD 背后：3T 规模下大道至简的算法配方](https://www.minimax.cn/blog/m4-rl-mopd)（2026-12-16）
+  3. [我们在哥德巴赫猜想中让 M4 成为国模最高分](https://www.minimax.cn/blog/m4-goldbach)（2026-12-16）
+  4. [MiniMax 开源 MFlashKV：用国产 SSD 将 KV Cache 成本降低约 99%](https://www.minimax.cn/blog/mflashkv-open)（2026-12-16）
+  5. [MiniMax-Internal-Model](https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-12-%E6%9C%88-11-%E6%97%A5)（2026-12-11）
   - 📄 完整文章归档（共 64 篇）：[minimax.md](llm-news/minimax.md)
 
 ### Mistral AI (mistral)
@@ -171,11 +171,11 @@
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-xiaomi_mimo.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-xiaomi_mimo.xml)
 - 📰 **最新文章**（官方源抓取于 2026-12-23，标题自动汉化）：
-  1. [企业用户的账户充值支持对公汇款](https://mimo.mi.com/docs/zh-CN/updates/feature/platform#v2272026-12-17)（2026-12-17）
-  2. [新增对公合作协议线上申请能力](https://mimo.mi.com/docs/zh-CN/updates/feature/platform#v2242026-12-08)（2026-12-08）
-  3. [TokenPlan 限时支持 UltraSpeed 超高速旗舰推理模型](https://mimo.mi.com/docs/zh-CN/updates/feature/platform#v2232026-11-19)（2026-11-19）
-  4. [支持撤销退款](https://mimo.mi.com/docs/zh-CN/updates/feature/platform#v2222026-11-12)（2026-11-12）
-  5. [批量推理（Batch API）结果文件下载提升优化](https://mimo.mi.com/docs/zh-CN/updates/feature/platform#v2212026-11-05)（2026-11-05）
+  1. [和记电讯香港与小米开展 AI 合作，成为 Xiaomi MiMo 香港首家电信运营商合作伙伴](https://mimo.mi.com/docs/zh-CN/news/latest/hthk)（2026-12-18）
+  2. [企业用户的账户充值支持对公汇款](https://mimo.mi.com/docs/zh-CN/updates/feature/platform#v2272026-12-17)（2026-12-17）
+  3. [新增对公合作协议线上申请能力](https://mimo.mi.com/docs/zh-CN/updates/feature/platform#v2242026-12-08)（2026-12-08）
+  4. [TokenPlan 限时支持 UltraSpeed 超高速旗舰推理模型](https://mimo.mi.com/docs/zh-CN/updates/feature/platform#v2232026-11-19)（2026-11-19）
+  5. [支持撤销退款](https://mimo.mi.com/docs/zh-CN/updates/feature/platform#v2222026-11-12)（2026-11-12）
   - 📄 完整文章归档（共 47 篇）：[xiaomi_mimo.md](llm-news/xiaomi_mimo.md)
 
 ### 腾讯混元 (tencent_hunyuan)
@@ -306,11 +306,11 @@
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-cerebras.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-cerebras.xml)
 - 📰 **最新文章**（官方源抓取于 2026-12-23，标题自动汉化）：
-  1. [Gimlet Labs 将由 NVIDIA 和 Cerebras 驱动的超高速推理集群部署到生产环境](https://www.cerebras.ai/blog/gimlet-labs-deploys-ultrafast-inference-cluster-powered-by-nvidia-and-cerebras-into-production)
-  2. [Inkling 2 Small：独特的关注，在 Cerebras 上进行了优化](https://www.cerebras.ai/blog/inkling-2-small-unique-attention-optimized-on-cerebras)
-  3. [Thinking Machines Lab 的 Inkling 2 Small 在 Cerebras 上线，最高每秒 2,000 个 token](https://www.cerebras.ai/blog/inkling-2)
-  4. [Cerebras 推出解耦式推理](https://www.cerebras.ai/blog/cerebras-launches-disaggregated-inference)
-  5. [高级代码，晶圆级性能](https://www.cerebras.ai/blog/high-level-code-wafer-scale-performance)
+  1. [Gimlet Labs 将由 NVIDIA 和 Cerebras 驱动的超高速推理集群部署到生产环境](https://www.cerebras.ai/blog/gimlet-labs-deploys-ultrafast-inference-cluster-powered-by-nvidia-and-cerebras-into-production)（2026-12-16）
+  2. [Inkling 2 Small：独特的关注，在 Cerebras 上进行了优化](https://www.cerebras.ai/blog/inkling-2-small-unique-attention-optimized-on-cerebras)（2026-12-14）
+  3. [Thinking Machines Lab 的 Inkling 2 Small 在 Cerebras 上线，最高每秒 2,000 个 token](https://www.cerebras.ai/blog/inkling-2)（2026-12-11）
+  4. [Cerebras 推出解耦式推理](https://www.cerebras.ai/blog/cerebras-launches-disaggregated-inference)（2026-11-17）
+  5. [高级代码，晶圆级性能](https://www.cerebras.ai/blog/high-level-code-wafer-scale-performance)（2026-11-16）
   - 📄 完整文章归档（共 63 篇）：[cerebras.md](llm-news/cerebras.md)
 
 ### Together AI (together_ai)
@@ -328,11 +328,11 @@
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-fireworks_ai.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-fireworks_ai.xml)
 - 📰 **最新文章**（官方源抓取于 2026-12-23，标题自动汉化）：
-  1. [通过选择性重新计算重用文档 KV 缓存](https://fireworks.ai/research/reusing-document-kv-caches/)（2026-12-21）
-  2. [数据保留控制、推理与专用训练地点](https://fireworks.ai/blog/data-retention-controls-and-inference-and-dedicated-training-location/)（2026-12-18）
-  3. [MiniMax M4 为 Fireworks 带来专业工作的高性价比](https://fireworks.ai/blog/minimax-m4-fireworks/)（2026-12-16）
-  4. [对 API 访问的更强保护：IP 允许列表和工作负载联合身份验证](https://fireworks.ai/blog/stronger-protection-for-api-access-ip-allowlist-and-workload-identity-federation/)（2026-12-15）
-  5. [零数据保留对于 Fireworks 意味着什么](https://fireworks.ai/blog/what-zero-data-retention-means-at-fireworks)（2026-12-11）
+  1. [Flex 和 Spot 推理现已全面上市，让始终在线的智能变得经济实惠](https://fireworks.ai/blog/flex-spot-generally-available/)（2026-12-22）
+  2. [通过选择性重新计算重用文档 KV 缓存](https://fireworks.ai/research/reusing-document-kv-caches/)（2026-12-21）
+  3. [MiniMax M4 follows through on tasks other models leave unfinished](https://fireworks.ai/blog/minimax-m4-agent-performance-and-cost/)（2026-12-21）
+  4. [数据保留控制、推理与专用训练地点](https://fireworks.ai/blog/data-retention-controls-and-inference-and-dedicated-training-location/)（2026-12-18）
+  5. [MiniMax M4 为 Fireworks 带来专业工作的高性价比](https://fireworks.ai/blog/minimax-m4-fireworks/)（2026-12-16）
   - 📄 完整文章归档（共 49 篇）：[fireworks_ai.md](llm-news/fireworks_ai.md)
 
 ### DeepInfra (deepinfra)
@@ -407,9 +407,9 @@
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-inception_labs.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-inception_labs.xml)
 - 📰 **最新文章**（官方源抓取于 2026-12-23，标题自动汉化）：
-  1. [规模化扩散：Mercury 3 发布](https://www.inceptionlabs.ai/blog/introducing-mercury-3)（2026-10-29）
-  2. [Mercury 2 入选 TIME 2026 年度最佳发明](https://www.inceptionlabs.ai/blog/mercury-2-named-to-time-s-best-inventions-of-2026)（2026-10-16）
-  3. [Mercury Voice 发布](https://www.inceptionlabs.ai/blog/introducing-mercury-voice)（2026-10-01）
+  1. [规模化扩散：Mercury 3 发布](https://www.inceptionlabs.ai/blog/introducing-mercury-3)（2026-10-19）
+  2. [Mercury 2 入选 TIME 2026 年度最佳发明](https://www.inceptionlabs.ai/blog/mercury-2-named-to-time-s-best-inventions-of-2026)（2026-10-15）
+  3. [Mercury Voice 发布](https://www.inceptionlabs.ai/blog/introducing-mercury-voice)（2026-09-29）
   4. [Mercury 2.5 简介](https://www.inceptionlabs.ai/blog/introducing-mercury-2-5)（2026-09-24）
   5. [Mercury 2 用于搜索：快到一次查询可以跑上百次](https://www.inceptionlabs.ai/blog/mercury-2-for-search)
   - 📄 完整文章归档（共 15 篇）：[inception_labs.md](llm-news/inception_labs.md)

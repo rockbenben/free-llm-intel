@@ -3,7 +3,7 @@ vendor: huggingface
 title: ScreenEnv: Deploy your full stack Desktop Agent
 original_title: ScreenEnv: Deploy your full stack Desktop Agent
 url: https://huggingface.co/blog/screenenv
-date: 2025-07-11
+date: 2025-07-10
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

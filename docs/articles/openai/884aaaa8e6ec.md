@@ -3,7 +3,7 @@ vendor: openai
 title: 用 ChatGPT 做研究
 original_title: Research with ChatGPT
 url: https://openai.com/academy/search-and-deep-research
-date: 2026-07-14
+date: 2026-04-10
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

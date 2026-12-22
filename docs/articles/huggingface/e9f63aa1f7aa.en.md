@@ -3,7 +3,7 @@ vendor: huggingface
 title: How UK AISI and EvalEval Are Making Benchmark Results Reproducible
 original_title: How UK AISI and EvalEval Are Making Benchmark Results Reproducible
 url: https://huggingface.co/blog/evaleval-aisi
-date: 2026-09-28
+date: 2026-09-22
 lang: en
 captured: 2026-10-10
 extractor: readability-v1

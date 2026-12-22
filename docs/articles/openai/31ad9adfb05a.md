@@ -3,7 +3,7 @@ vendor: openai
 title: Gym Retro：复古游戏环境
 original_title: Gym Retro
 url: https://openai.com/index/gym-retro
-date: 2022-10-19
+date: 2018-05-25
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

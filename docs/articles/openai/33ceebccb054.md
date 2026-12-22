@@ -3,7 +3,7 @@ vendor: openai
 title: 人工智能信任建立措施：研讨会论文集
 original_title: Confidence-Building Measures for Artificial Intelligence: Workshop proceedings
 url: https://openai.com/index/confidence-building-measures-for-artificial-intelligence
-date: 2024-02-14
+date: 2023-08-01
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

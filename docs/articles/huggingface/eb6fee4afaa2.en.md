@@ -3,7 +3,7 @@ vendor: huggingface
 title: Introducing SynthID Text
 original_title: Introducing SynthID Text
 url: https://huggingface.co/blog/synthid-text
-date: 2025-02-17
+date: 2024-10-23
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

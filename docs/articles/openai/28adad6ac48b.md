@@ -3,7 +3,7 @@ vendor: openai
 title: Point-E：从复杂提示词生成 3D 点云的系统
 original_title: Point-E: A system for generating 3D point clouds from complex prompts
 url: https://openai.com/index/point-e
-date: 2021-03-04
+date: 2022-12-16
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

@@ -3,7 +3,7 @@ vendor: cerebras
 title: GLM-4.7：前沿智能，纪录速度——现已登陆 Cerebras
 original_title: "GLM-4.7: Frontier intelligence at record speed — now available on Cerebras"
 url: https://www.cerebras.ai/blog/glm-4-7
-date: 
+date: 2026-01-08
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

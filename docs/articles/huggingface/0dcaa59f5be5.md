@@ -3,7 +3,7 @@ vendor: huggingface
 title: 用 ONNX Runtime 和 Olive 加速 SD Turbo 与 SDXL Turbo 推理
 original_title: Accelerating SD Turbo and SDXL Turbo Inference with ONNX Runtime and Olive
 url: https://huggingface.co/blog/sdxl_ort_inference
-date: 2024-02-03
+date: 2024-01-15
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

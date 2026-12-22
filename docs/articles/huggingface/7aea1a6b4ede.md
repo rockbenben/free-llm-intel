@@ -3,7 +3,7 @@ vendor: huggingface
 title: NLP 课程正在升级为 LLM 课程！
 original_title: The NLP Course is becoming the LLM Course
 url: https://huggingface.co/blog/llm-course
-date: 2025-04-04
+date: 2025-04-03
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

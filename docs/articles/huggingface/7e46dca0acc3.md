@@ -3,7 +3,7 @@ vendor: huggingface
 title: 嵌入入门
 original_title: Getting Started With Embeddings
 url: https://huggingface.co/blog/getting-started-with-embeddings
-date: 2026-06-01
+date: 2022-06-23
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

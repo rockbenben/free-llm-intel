@@ -3,7 +3,7 @@ vendor: openai
 title: Delivering LLM-powered health solutions
 original_title: Delivering LLM-powered health solutions
 url: https://openai.com/index/whoop
-date: 2024-01-12
+date: 2024-01-04
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

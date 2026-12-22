@@ -3,7 +3,7 @@ vendor: inception_labs
 title: Mercury 2 for Search: Fast enough to run a hundred times per query
 original_title: Mercury 2 for Search: Fast enough to run a hundred times per queryRead story
 url: https://www.inceptionlabs.ai/blog/mercury-2-for-search
-date: 2026-09-29
+date:
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

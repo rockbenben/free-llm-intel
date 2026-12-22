@@ -3,7 +3,7 @@ vendor: openai
 title: Spinning Up in Deep RL：工作坊回顾
 original_title: Spinning Up in Deep RL: Workshop review
 url: https://openai.com/index/spinning-up-in-deep-rl-workshop-review
-date: 2020-06-20
+date: 2019-02-26
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

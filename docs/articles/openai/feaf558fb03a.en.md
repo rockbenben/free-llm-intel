@@ -3,7 +3,7 @@ vendor: openai
 title: Expanding Stargate to Michigan
 original_title: Expanding Stargate to Michigan
 url: https://openai.com/index/expanding-stargate-to-michigan
-date: 2026-10-01
+date: 2025-10-30
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

@@ -3,7 +3,7 @@ vendor: huggingface
 title: 用 Hugging Face Inference Endpoints 实现强力 ASR + 说话人分离 + 推测解码
 original_title: Powerful ASR + diarization + speculative decoding with Hugging Face Inference Endpoints
 url: https://huggingface.co/blog/asr-diarization
-date: 2024-08-12
+date: 2024-05-01
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

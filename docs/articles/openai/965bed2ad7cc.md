@@ -3,7 +3,7 @@ vendor: openai
 title: WHOOP——交付 LLM 驱动的健康解决方案
 original_title: WHOOP
 url: https://openai.com/index/whoop
-date: 2024-01-12
+date: 2024-01-04
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

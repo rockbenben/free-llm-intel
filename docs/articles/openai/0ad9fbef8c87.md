@@ -3,7 +3,7 @@ vendor: openai
 title: 持续强化 ChatGPT Atlas 以防止提示注入
 original_title: 
 url: https://openai.com/index/hardening-atlas-against-prompt-injection
-date: 2026-09-30
+date: 2025-12-22
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

@@ -3,7 +3,7 @@ vendor: openai
 title: OpenAI announces leadership transition
 original_title: OpenAI announces leadership transition
 url: https://openai.com/index/openai-announces-leadership-transition
-date: 2024-03-13
+date: 2023-11-17
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

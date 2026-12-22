@@ -3,7 +3,7 @@ vendor: openai
 title: OpenAI nonprofit jam
 original_title: OpenAI nonprofit jam
 url: https://openai.com/global-affairs/openai-nonprofit-jam
-date: 2026-09-30
+date: 2025-07-17
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

@@ -3,7 +3,7 @@ vendor: openai
 title: 开放权重与 AI，惠及所有人
 original_title: 
 url: https://openai.com/global-affairs/open-weights-and-ai-for-all
-date: 2026-09-30
+date: 2025-08-05
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

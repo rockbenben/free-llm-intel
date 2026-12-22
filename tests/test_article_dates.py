@@ -77,6 +77,35 @@ class TestArticleDates(TestCase):
                 self.assertIn("ledger=2026-12-19", warning)
 
 
+    def test_archive_date_drift_is_detected_even_when_only_archive_changes(self):
+        import json
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            target = root / self.en
+            target.parent.mkdir(parents=True)
+            target.write_text("---\ndate: 2026-12-18\nstatus: ok\n---\n\nOriginal.\n", encoding="utf-8")
+            row = {"date": "2026-12-18", "en_path": self.en, "en_status": "ok"}
+            payload = {"bodies": {self.key: row}}
+            ledger = root / "docs/feeds/bodies.json"
+            ledger.parent.mkdir(parents=True)
+            ledger.write_text(json.dumps(payload), encoding="utf-8")
+            archive = root / "llm-news/vendor.md"
+            archive.parent.mkdir()
+            original = "1. [Article](https://example.com/article)（2026-12-18）\n"
+            archive.write_text(original.replace("12-18", "12-19"), encoding="utf-8")
+            def git(_root, command, *args):
+                if command == "ls-tree":
+                    return "exists"
+                if args[0].endswith("bodies.json"):
+                    return json.dumps(payload)
+                if args[0].endswith("llm-news/vendor.md"):
+                    return original
+                raise AssertionError(args)
+            with mock.patch.object(crawler, "_qc_git", side_effect=git):
+                warning, = crawler._article_date_warnings(root, revision="base", changed={"llm-news/vendor.md"})
+                self.assertIn("archive=2026-12-19", warning)
+                self.assertEqual(crawler._translation_paths(root, {"llm-news/vendor.md"}), [])
+
     def test_offset_equivalence_requires_the_same_instant(self):
         row = {"date": "2026-12-19T07:30:00Z", "en_path": self.en, "zh_path": self.zh}
         values = {self.en: {"date": "2026-12-18T23:30:00-08:00"}}
@@ -268,11 +297,38 @@ class TestArticleDates(TestCase):
               '{"@type":"NewsArticle","headline":"Other","datePublished":"2026-12-21"}</script></head>')
         self.assertEqual(ft.extract_article_markdown(conflict + body, url)["date"], "")
 
+    def test_huggingface_community_headline_date_ignores_discussion(self):
+        import fulltext as ft
+        url = "https://huggingface.co/blog/team/story"
+        head = '<head><link rel="canonical" href="' + url + '"></head>'
+        body = ('<article><h1>Team article</h1><div><div><span>Published\n August 14, 2025</span></div></div>'
+                '<p>' + "Article content. " * 40 + '</p><section><span>Published July 10, 2025</span>'
+                '<time datetime="2025-07-10T12:00:00">Comment date</time></section></article>')
+        self.assertEqual(ft.extract_article_markdown(head + body, url)["date"], "2025-08-14")
+        self.assertEqual(ft.extract_article_markdown(head + body, url + "-other")["date"], "")
+        self.assertEqual(ft.extract_article_markdown(head + body.replace("Published\n August", "Updated August"), url)["date"], "")
+        conflict = body.replace("August 14, 2025</span>", "August 14, 2025</span><span>Published August 15, 2025</span>")
+        self.assertEqual(ft.extract_article_markdown(head + conflict, url)["date"], "")
+
+    def test_anthropic_launch_date_definition_not_navigation(self):
+        import fulltext as ft
+        url = "https://www.anthropic.com/claude-sonnet-5-5"
+        head = '<head><link rel="canonical" href="' + url + '"></head>'
+        body = ('<article><h1>Claude Sonnet 5.5</h1><div data-launch-metadata="true"><dl>'
+                '<div><dt>Published</dt><dd><time datetime="2026-09-28">Sep 28, 2026</time></dd></div>'
+                '<div><dt>Updated</dt><dd><time datetime="2026-10-07">Oct 7, 2026</time></dd></div></dl>'
+                '</div><p>' + "Article content. " * 40 + '</p></article>')
+        self.assertEqual(ft.extract_article_markdown(head + body, url)["date"], "2026-09-28")
+        self.assertEqual(ft.extract_article_markdown(head + body.replace("Published", "Updated"), url)["date"], "")
+        self.assertEqual(ft.extract_article_markdown(head + body, url + "-different")["date"], "")
+
     def test_china_site_timezone_scoped_not_global(self):
         import fulltext as ft
         stamp = {"2026-11-16T16:00:00.000Z"}
         self.assertEqual(ft._publication_evidence(stamp, "https://www.sensetime.com/cn/news/story")[0], "2026-11-17")
         self.assertEqual(ft._publication_evidence(stamp, "https://example.com/news/story")[0], "2026-11-16")
+        self.assertEqual(ft._publication_evidence({"2026-05-31T17:31:18.000Z"}, "https://www.minimax.cn/blog/minimax-m3"),
+                         ("2026-06-01", ("2026-05-31", "2026-06-01")))
 
 
     def test_identity_guard_rejects_crossed_translation_and_explicit_anchor(self):

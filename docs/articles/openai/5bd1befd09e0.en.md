@@ -3,7 +3,7 @@ vendor: openai
 title: Joint statement on transition to post-quantum cryptography
 original_title: Joint statement on transition to post-quantum cryptography
 url: https://openai.com/index/joint-statement-post-quantum-cryptography
-date: 2026-10-21
+date: 2026-12-02
 lang: en
 captured: 2026-12-04
 extractor: readability-v1

@@ -3,7 +3,7 @@ vendor: huggingface
 title: Apriel-H1：蒸馏高效推理模型的那个出人意料的关键
 original_title: Apriel-H1: The Surprising Key to Distilling Efficient Reasoning Models
 url: https://huggingface.co/blog/ServiceNow-AI/apriel-h1
-date: 2025-11-03
+date: 2025-11-19
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

@@ -3,7 +3,7 @@ vendor: huggingface
 title: 更快的训练与推理：Habana Gaudi®2 对比 Nvidia A100 80GB
 original_title: Faster Training and Inference: Habana Gaudi®2 vs Nvidia A100 80GB
 url: https://huggingface.co/blog/habana-gaudi-2-benchmark
-date: 2023-09-07
+date: 2022-12-14
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

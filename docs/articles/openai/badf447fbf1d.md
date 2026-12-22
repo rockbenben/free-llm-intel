@@ -3,7 +3,7 @@ vendor: openai
 title: AI 安全需要社会科学家
 original_title: AI safety needs social scientists
 url: https://openai.com/index/ai-safety-needs-social-scientists
-date: 2024-02-14
+date: 2019-02-19
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

@@ -3,7 +3,7 @@ vendor: openai
 title: Welcome, Pieter and Shivon!
 original_title: Welcome, Pieter and Shivon!
 url: https://openai.com/index/welcome-pieter-and-shivon
-date: 2024-03-13
+date: 2016-04-26
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

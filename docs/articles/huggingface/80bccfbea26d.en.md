@@ -3,7 +3,7 @@ vendor: huggingface
 title: Asynchronous Robot Inference: Decoupling Action Prediction and Execution
 original_title: Asynchronous Robot Inference: Decoupling Action Prediction and Execution
 url: https://huggingface.co/blog/async-robot-inference
-date: 2023-04-23
+date: 2025-07-10
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

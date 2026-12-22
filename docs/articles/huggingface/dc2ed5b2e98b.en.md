@@ -3,7 +3,7 @@ vendor: huggingface
 title: 17 Reasons Why Gradio Isn't Just Another UI Library
 original_title: 17 Reasons Why Gradio Isn't Just Another UI Library
 url: https://huggingface.co/blog/why-gradio-stands-out
-date: 2025-04-19
+date: 2025-04-16
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

@@ -3,7 +3,7 @@ vendor: openai
 title: OpenAI 与微软
 original_title: OpenAI and Microsoft
 url: https://openai.com/index/openai-and-microsoft
-date: 2024-03-21
+date: 2016-11-15
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

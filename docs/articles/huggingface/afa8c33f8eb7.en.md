@@ -3,7 +3,7 @@ vendor: huggingface
 title: Getting the Source Right, Not Just the Fact: Source-Aware Verification for MCP Agents
 original_title: Getting the Source Right, Not Just the Fact: Source-Aware Verification for MCP Agents
 url: https://huggingface.co/blog/MultiverseComputingCAI/getting-the-source-right-not-just-the-fact-source
-date: 2024-04-11
+date: 2026-09-29
 lang: en
 captured: 2026-10-10
 extractor: readability-v1

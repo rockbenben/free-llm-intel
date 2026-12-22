@@ -3,7 +3,7 @@ vendor: openai
 title: 评估框架如何推动企业进入 AI 新篇章
 original_title: 
 url: https://openai.com/index/evals-drive-next-chapter-of-ai
-date: 2026-09-22
+date: 2025-11-19
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

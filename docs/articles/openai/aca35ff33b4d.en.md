@@ -3,7 +3,7 @@ vendor: openai
 title: OpenAI Fellows Winter 2019 & Interns Summer 2019
 original_title: OpenAI Fellows Winter 2019 & Interns Summer 2019
 url: https://openai.com/index/openai-fellows-interns-2019
-date: 2024-03-13
+date: 2018-10-09
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

@@ -3,7 +3,7 @@ vendor: openai
 title: 面向代码合成大语言模型的危害分析框架
 original_title: A hazard analysis framework for code synthesis large language models
 url: https://openai.com/index/a-hazard-analysis-framework-for-code-synthesis-large-language-models
-date: 2024-02-14
+date: 2022-07-25
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

@@ -3,7 +3,7 @@ vendor: openai
 title: Indeed 如何利用 AI 改进求职搜索功能
 original_title: 
 url: https://openai.com/index/indeed-maggie-hulce
-date: 2026-10-02
+date: 2026-01-26
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

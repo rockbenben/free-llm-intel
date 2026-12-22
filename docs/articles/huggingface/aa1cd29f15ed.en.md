@@ -3,7 +3,7 @@ vendor: huggingface
 title: Introducing TextImage Augmentation for Document Images
 original_title: Introducing TextImage Augmentation for Document Images
 url: https://huggingface.co/blog/doc_aug_hf_alb
-date: 2024-03-29
+date: 2024-08-06
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

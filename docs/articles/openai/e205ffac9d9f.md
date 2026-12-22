@@ -3,7 +3,7 @@ vendor: openai
 title: 解锁 Codex 运行框架：我们如何构建 App Server
 original_title: 
 url: https://openai.com/index/unlocking-the-codex-harness
-date: 2026-09-11
+date: 2026-02-04
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

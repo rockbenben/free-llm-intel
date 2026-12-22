@@ -3,7 +3,7 @@ vendor: huggingface
 title: Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters
 original_title: Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters
 url: https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts
-date: 2026-12-04
+date: 2026-12-18
 lang: en
 captured: 2026-12-19
 extractor: readability-v1

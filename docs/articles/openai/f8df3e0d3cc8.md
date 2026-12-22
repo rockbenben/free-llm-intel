@@ -3,7 +3,7 @@ vendor: openai
 title: GPT‑Red：解锁稳健性自我优化能力
 original_title: 
 url: https://openai.com/index/unlocking-self-improvement-gpt-red
-date: 2026-09-28
+date: 2026-07-15
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

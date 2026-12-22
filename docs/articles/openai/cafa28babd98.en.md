@@ -3,7 +3,7 @@ vendor: openai
 title: Qodo reviews code 1.5x as fast with 50% fewer tokens
 original_title: Qodo reviews code 1.5x as fast with 50% fewer tokens
 url: https://openai.com/business/customer-stories/qodo
-date: 2026-11-09
+date: 2026-12-18
 lang: en
 captured: 2026-12-19
 extractor: readability-v1

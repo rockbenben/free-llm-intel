@@ -3,7 +3,7 @@ vendor: huggingface
 title: PyTorch 性能分析（第 3 部分）：注意力即是你所分析的一切
 original_title: Profiling in PyTorch (Part 3): Attention is all you profile
 url: https://huggingface.co/blog/torch-attention-profile
-date: 2026-07-06
+date: 2026-07-10
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

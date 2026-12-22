@@ -3,7 +3,7 @@ vendor: openai
 title: OpenAI Foundation 最新动态
 original_title: 
 url: https://openai.com/index/update-on-the-openai-foundation
-date: 2026-10-01
+date: 2026-03-24
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

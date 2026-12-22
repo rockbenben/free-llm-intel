@@ -3,7 +3,7 @@ vendor: openai
 title: 如何防范 AI 智能体在访问链接时泄露用户数据
 original_title: 
 url: https://openai.com/index/ai-agent-link-safety
-date: 2026-09-30
+date: 2026-01-28
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

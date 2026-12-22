@@ -3,7 +3,7 @@ vendor: openai
 title: GPT‑6 系列模型指南
 original_title: 
 url: https://openai.com/index/practical-guide-building-gpt-6
-date: 2026-10-07
+date: 2026-10-02
 lang: zh
 captured: 2026-10-10
 extractor: readability-v1

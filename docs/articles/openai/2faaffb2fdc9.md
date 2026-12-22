@@ -3,7 +3,7 @@ vendor: openai
 title: 借助 OpenAI 实现大规模个性化旅行
 original_title: 
 url: https://openai.com/index/booking-com
-date: 2025-03-12
+date: 2025-03-20
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

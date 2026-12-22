@@ -3,7 +3,7 @@ vendor: openai
 title: Distill
 original_title: Distill
 url: https://openai.com/index/distill
-date: 2023-10-26
+date: 2017-03-20
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

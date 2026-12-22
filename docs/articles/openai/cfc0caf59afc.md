@@ -3,7 +3,7 @@ vendor: openai
 title: 人工智能成为全民赋能的最强力量
 original_title: 
 url: https://openai.com/index/ai-as-the-greatest-source-of-empowerment-for-all
-date: 2026-10-01
+date: 2025-07-21
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

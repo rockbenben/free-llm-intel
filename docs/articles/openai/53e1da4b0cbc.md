@@ -3,7 +3,7 @@ vendor: openai
 title: 思科与 OpenAI 携手用 Codex 重塑企业工程
 original_title: 
 url: https://openai.com/index/cisco
-date: 2026-10-02
+date: 2026-05-27
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

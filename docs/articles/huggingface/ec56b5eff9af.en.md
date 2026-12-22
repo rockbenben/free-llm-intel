@@ -3,7 +3,7 @@ vendor: huggingface
 title: 180B Parameters, 32GB of RAM: Pushing MoE Inference to the Limit with Transformers
 original_title: 
 url: https://huggingface.co/blog/moe-expert-streaming
-date: 2026-09-29
+date: 2026-11-18
 lang: en
 captured: 2026-11-20
 extractor: readability-v1

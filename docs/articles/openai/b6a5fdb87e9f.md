@@ -3,7 +3,7 @@ vendor: openai
 title: 用过程监督改进数学推理
 original_title: Improving mathematical reasoning with process supervision
 url: https://openai.com/index/improving-mathematical-reasoning-with-process-supervision
-date: 2023-10-19
+date: 2023-05-31
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

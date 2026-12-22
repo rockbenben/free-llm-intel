@@ -3,7 +3,7 @@ vendor: openai
 title: Using thousands of AI agents to uncover new leads in biological data
 original_title: 
 url: https://openai.com/index/scaling-ai-research-for-complex-biological-data
-date: 2026-10-19
+date: 2026-10-21
 lang: en
 captured: 2026-10-22
 extractor: readability-v1

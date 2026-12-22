@@ -3,7 +3,7 @@ vendor: openai
 title: Reimagining the email experience with AI
 original_title: Reimagining the email experience with AI
 url: https://openai.com/index/superhuman
-date: 2024-03-21
+date: 2024-03-18
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

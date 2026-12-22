@@ -3,7 +3,7 @@ vendor: openai
 title: NVIDIA 如何借助 ChatGPT 工作扩展专业知识规模
 original_title: 
 url: https://openai.com/index/nvidia/chatgpt-work
-date: 2026-10-02
+date: 2026-08-18
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

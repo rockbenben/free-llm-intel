@@ -3,7 +3,7 @@ vendor: huggingface
 title: MosaicLeaks: Can your research agent keep a secret?
 original_title: MosaicLeaks: Can your research agent keep a secret?
 url: https://huggingface.co/blog/ServiceNow/mosaicleaks
-date: 2026-06-19
+date: 2026-06-18
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

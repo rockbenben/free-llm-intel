@@ -3,7 +3,7 @@ vendor: openai
 title: 走进 JetBrains — 一家正在重塑全球代码编写方式的企业
 original_title: 
 url: https://openai.com/index/jetbrains-2025
-date: 2026-10-02
+date: 2025-11-25
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

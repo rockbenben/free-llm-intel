@@ -3,7 +3,7 @@ vendor: huggingface
 title: 在 Hugging Face Spaces 上用 Gradio 免费运行 ComfyUI 工作流
 original_title: Run ComfyUI workflows for free with Gradio on Hugging Face Spaces
 url: https://huggingface.co/blog/run-comfyui-workflows-on-spaces
-date: 2025-01-15
+date: 2024-01-14
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

@@ -3,7 +3,7 @@ vendor: openai
 title: 团队++
 original_title: Team++
 url: https://openai.com/index/team-plus-plus
-date: 2024-03-13
+date: 2016-03-31
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

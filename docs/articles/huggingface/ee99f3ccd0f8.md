@@ -3,7 +3,7 @@ vendor: huggingface
 title: 并发请求的 Prefill 与 Decode——LLM 性能优化
 original_title: Prefill and Decode for Concurrent Requests
 url: https://huggingface.co/blog/tngtech/llm-performance-prefill-decode-concurrent-requests
-date: 2025-07-28
+date: 2025-04-16
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

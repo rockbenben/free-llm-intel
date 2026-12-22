@@ -3,7 +3,7 @@ vendor: openai
 title: ChatGPT Enterprise 现已在 AWS Marketplace 中提供
 original_title: 
 url: https://openai.com/index/chatgpt-enterprise-aws-marketplace
-date: 2026-08-11
+date: 2026-11-09
 lang: zh
 captured: 2026-11-14
 extractor: readability-v1

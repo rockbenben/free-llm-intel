@@ -3,7 +3,7 @@ vendor: openai
 title: Preply 如何结合 AI 与真人导师实现个性化学习
 original_title: 
 url: https://openai.com/index/preply
-date: 2026-10-02
+date: 2026-06-12
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

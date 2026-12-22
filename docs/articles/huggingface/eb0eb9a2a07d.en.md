@@ -3,7 +3,7 @@ vendor: huggingface
 title: Exploring Quantization Backends in Diffusers
 original_title: Exploring Quantization Backends in Diffusers
 url: https://huggingface.co/blog/diffusers-quantization
-date: 2025-06-27
+date: 2025-05-21
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

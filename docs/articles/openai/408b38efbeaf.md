@@ -3,7 +3,7 @@ vendor: openai
 title: GPT‑5 系统卡增强版：敏感对话
 original_title: 
 url: https://openai.com/index/gpt-5-system-card-sensitive-conversations
-date: 2026-09-28
+date: 2025-10-27
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

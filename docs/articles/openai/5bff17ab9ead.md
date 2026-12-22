@@ -3,7 +3,7 @@ vendor: openai
 title: 推动组织转型，促进业务创新
 original_title: 
 url: https://openai.com/index/dai-nippon-printing
-date: 2026-10-02
+date: 2025-10-28
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

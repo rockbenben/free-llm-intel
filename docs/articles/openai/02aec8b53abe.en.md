@@ -3,7 +3,7 @@ vendor: openai
 title: Bringing dots to more people in ChatGPT
 original_title: Bringing dots to more people in ChatGPT
 url: https://openai.com/index/bringing-dots-to-more-people-in-chatgpt
-date: 2026-11-17
+date: 2026-12-02
 lang: en
 captured: 2026-12-03
 extractor: readability-v1

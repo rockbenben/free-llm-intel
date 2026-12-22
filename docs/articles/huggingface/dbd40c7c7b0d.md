@@ -3,7 +3,7 @@ vendor: huggingface
 title: Open LLM Leaderboard：DROP 深度剖析
 original_title: 'Open LLM Leaderboard: DROP deep dive'
 url: https://huggingface.co/blog/open-llm-leaderboard-drop
-date: 2025-04-27
+date: 2023-12-01
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

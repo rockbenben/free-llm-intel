@@ -3,7 +3,7 @@ vendor: huggingface
 title: Profiling in PyTorch (Part 3): Attention is all you profile
 original_title: Profiling in PyTorch (Part 3): Attention is all you profile
 url: https://huggingface.co/blog/torch-attention-profile
-date: 2026-07-06
+date: 2026-07-10
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

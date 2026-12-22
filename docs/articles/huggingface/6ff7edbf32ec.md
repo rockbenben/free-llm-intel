@@ -3,7 +3,7 @@ vendor: huggingface
 title: Docmatix——面向文档视觉问答的超大规模数据集
 original_title: Docmatix
 url: https://huggingface.co/blog/docmatix
-date: 2025-12-10
+date: 2024-07-18
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

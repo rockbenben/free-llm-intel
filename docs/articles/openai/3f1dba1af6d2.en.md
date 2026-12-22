@@ -3,7 +3,7 @@ vendor: openai
 title: Procgen and MineRL Competitions
 original_title: Procgen and MineRL Competitions
 url: https://openai.com/index/procgen-minerl-competitions
-date: 2024-03-13
+date: 2020-06-20
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

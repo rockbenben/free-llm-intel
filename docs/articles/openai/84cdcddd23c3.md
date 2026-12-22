@@ -3,7 +3,7 @@ vendor: openai
 title: Superhuman——用 AI 重新构想电子邮件体验
 original_title: Superhuman
 url: https://openai.com/index/superhuman
-date: 2024-03-21
+date: 2024-03-18
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

@@ -3,7 +3,7 @@ vendor: openai
 title: Honoring human rights defenders
 original_title: Honoring human rights defenders
 url: https://openai.com/index/honoring-human-rights-defenders
-date: 2026-11-30
+date: 2026-12-10
 lang: en
 captured: 2026-12-11
 extractor: readability-v1

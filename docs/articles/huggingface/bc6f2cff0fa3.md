@@ -3,7 +3,7 @@ vendor: huggingface
 title: BLOOM 训练背后的技术
 original_title: The Technology Behind BLOOM Training
 url: https://huggingface.co/blog/bloom-megatron-deepspeed
-date: 2026-07-29
+date: 2022-07-14
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

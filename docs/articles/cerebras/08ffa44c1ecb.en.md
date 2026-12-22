@@ -3,7 +3,7 @@ vendor: cerebras
 title: What It Took to Build Wafer-Scale, and Why It Lasts
 original_title: From our CEO: What It Took to Build Wafer Scale, and Why It Lasts — read more >
 url: https://www.cerebras.ai/blog/what-it-took-to-build-wafer-scale-and-why-it-lasts
-date: 
+date: 2026-11-05
 lang: en
 captured: 2026-11-06
 extractor: readability-v1

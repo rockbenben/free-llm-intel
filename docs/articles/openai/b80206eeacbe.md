@@ -3,7 +3,7 @@ vendor: openai
 title: 定义并评估 LLM 中的政治偏见
 original_title: Defining and evaluating political bias in LLMs
 url: https://openai.com/index/defining-and-evaluating-political-bias-in-llms
-date: 2026-09-23
+date: 2025-10-09
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

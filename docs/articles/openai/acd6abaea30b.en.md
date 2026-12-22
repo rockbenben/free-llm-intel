@@ -3,7 +3,7 @@ vendor: openai
 title: Retro Contest
 original_title: Retro Contest
 url: https://openai.com/index/retro-contest
-date: 2023-10-26
+date: 2018-04-05
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

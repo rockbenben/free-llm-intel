@@ -3,7 +3,7 @@ vendor: huggingface
 title: Using LoRA for Efficient Stable Diffusion Fine-Tuning
 original_title: Using LoRA for Efficient Stable Diffusion Fine-Tuning
 url: https://huggingface.co/blog/lora
-date: 2023-04-24
+date: 2023-01-26
 lang: en
 captured: 2026-10-06
 extractor: readability-v1

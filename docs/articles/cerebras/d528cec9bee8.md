@@ -3,7 +3,7 @@ vendor: cerebras
 title: Jais 2：主权 AI 的蓝图
 original_title: "Jais 2: A Blueprint for Sovereign AI"
 url: https://www.cerebras.ai/blog/jais2
-date: 
+date: 2025-12-09
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

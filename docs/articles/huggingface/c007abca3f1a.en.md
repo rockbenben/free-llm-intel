@@ -3,7 +3,7 @@ vendor: huggingface
 title: HuggingFace, IISc partner to supercharge model building on India's diverse languages
 original_title: HuggingFace, IISc partner to supercharge model building on India's diverse languages
 url: https://huggingface.co/blog/iisc-huggingface-collab
-date: 2026-09-17
+date: 2025-02-27
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

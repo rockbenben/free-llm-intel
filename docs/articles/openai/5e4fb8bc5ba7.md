@@ -3,7 +3,7 @@ vendor: openai
 title: 各国可如何应对 AI 能力积压问题
 original_title: 
 url: https://openai.com/index/how-countries-can-end-the-capability-overhang
-date: 2026-09-30
+date: 2026-01-21
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

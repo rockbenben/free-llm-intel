@@ -3,7 +3,7 @@ vendor: openai
 title: OpenAI 将收购 Pierre Computer Company, Inc.
 original_title: 
 url: https://openai.com/index/openai-to-acquire-pierre
-date: 2026-11-02
+date: 2026-11-04
 lang: zh
 captured: 2026-11-14
 extractor: readability-v1

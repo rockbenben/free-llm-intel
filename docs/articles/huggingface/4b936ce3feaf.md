@@ -3,7 +3,7 @@ vendor: huggingface
 title: 开源 SD-Small 与 SD-Tiny 的知识蒸馏代码与权重
 original_title: Open-sourcing Knowledge Distillation Code and Weights of SD-Small and SD-Tiny
 url: https://huggingface.co/blog/sd_distillation
-date: 2024-10-08
+date: 2023-08-01
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

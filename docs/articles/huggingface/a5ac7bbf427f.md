@@ -3,7 +3,7 @@ vendor: huggingface
 title: 用 Hugging Face Accelerate 在 DeepSpeed 与 FSDP 间自如切换
 original_title: From DeepSpeed to FSDP and Back Again with Hugging Face Accelerate
 url: https://huggingface.co/blog/deepspeed-to-fsdp-and-back
-date: 2024-12-19
+date: 2024-06-13
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

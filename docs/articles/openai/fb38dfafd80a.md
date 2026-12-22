@@ -3,7 +3,7 @@ vendor: openai
 title: OpenAI 安全性风险赏金计划正式上线
 original_title: 
 url: https://openai.com/index/safety-bug-bounty
-date: 2026-09-30
+date: 2026-03-25
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

@@ -3,7 +3,7 @@ vendor: openai
 title: Canva enables creativity with AI
 original_title: Canva enables creativity with AI
 url: https://openai.com/index/canva-cam-adams
-date: 2025-03-18
+date: 2025-04-07
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

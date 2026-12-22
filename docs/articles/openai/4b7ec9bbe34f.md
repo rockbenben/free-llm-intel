@@ -3,7 +3,7 @@ vendor: openai
 title: 止于未发：Doppel 的 AI 防御系统
 original_title: 
 url: https://openai.com/index/doppel
-date: 2026-10-02
+date: 2025-10-28
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

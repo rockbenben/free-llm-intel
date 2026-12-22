@@ -3,7 +3,7 @@ vendor: huggingface
 title: GPU Management: Why Idle GPUs Are the New Grounded Aircraft
 original_title: GPU Management: Why Idle GPUs Are the New Grounded Aircraft
 url: https://huggingface.co/blog/Dharma-AI/gpu-management
-date: 2026-04-17
+date: 2026-07-30
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

@@ -3,7 +3,7 @@ vendor: huggingface
 title: SetFitABSA: Few-Shot Aspect Based Sentiment Analysis using SetFit
 original_title: SetFitABSA: Few-Shot Aspect Based Sentiment Analysis using SetFit
 url: https://huggingface.co/blog/setfit-absa
-date: 2023-09-12
+date: 2023-12-06
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

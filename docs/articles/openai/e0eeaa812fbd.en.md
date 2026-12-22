@@ -3,7 +3,7 @@ vendor: openai
 title: Introducing the ChatGPT app for iOS
 original_title: Introducing the ChatGPT app for iOS
 url: https://openai.com/index/introducing-the-chatgpt-app-for-ios
-date: 2024-03-13
+date: 2023-05-18
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

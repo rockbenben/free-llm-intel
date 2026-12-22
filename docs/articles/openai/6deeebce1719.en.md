@@ -3,7 +3,7 @@ vendor: openai
 title: Introducing upgrades to Codex
 original_title: Introducing upgrades to Codex
 url: https://openai.com/index/introducing-upgrades-to-codex
-date: 2026-10-02
+date: 2025-09-15
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

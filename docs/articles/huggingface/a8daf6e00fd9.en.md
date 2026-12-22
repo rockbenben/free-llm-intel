@@ -3,7 +3,7 @@ vendor: huggingface
 title: Kimina-Prover-RL
 original_title: Kimina-Prover-RL
 url: https://huggingface.co/blog/AI-MO/kimina-prover-rl
-date: 2025-07-10
+date: 2025-08-14
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

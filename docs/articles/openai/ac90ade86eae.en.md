@@ -3,7 +3,7 @@ vendor: openai
 title: Everyday work with ChatGPT Work
 original_title: Everyday work with ChatGPT Work
 url: https://openai.com/academy/how-to-use-chatgpt-work-for-everyday-tasks
-date: 2026-07-14
+date: 2026-04-23
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

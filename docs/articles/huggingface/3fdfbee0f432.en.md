@@ -3,7 +3,7 @@ vendor: huggingface
 title: Granite 4.1 LLMs: How They’re Built
 original_title: Granite 4.1 LLMs: How They’re Built
 url: https://huggingface.co/blog/ibm-granite/granite-4-1
-date: 2026-03-17
+date: 2026-04-29
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

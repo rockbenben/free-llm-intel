@@ -3,7 +3,7 @@ vendor: openai
 title: OpenAI 与亚马逊宣布建立战略合作伙伴关系
 original_title: 
 url: https://openai.com/index/amazon-partnership
-date: 2026-10-01
+date: 2026-02-27
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

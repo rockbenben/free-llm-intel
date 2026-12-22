@@ -3,7 +3,7 @@ vendor: huggingface
 title: 探索 Diffusers 中的量化后端
 original_title: Exploring Quantization Backends in Diffusers
 url: https://huggingface.co/blog/diffusers-quantization
-date: 2025-06-27
+date: 2025-05-21
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

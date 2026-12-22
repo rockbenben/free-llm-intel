@@ -3,7 +3,7 @@ vendor: openai
 title: 赋能受信访问，迈向网络防御新时代
 original_title: 
 url: https://openai.com/index/scaling-trusted-access-for-cyber-defense
-date: 2026-09-30
+date: 2026-04-14
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

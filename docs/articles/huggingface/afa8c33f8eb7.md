@@ -3,7 +3,7 @@ vendor: huggingface
 title: 把来源弄对，而不只是把事实弄对：面向 MCP Agent 的 source-aware 校验
 original_title: Getting the Source Right, Not Just the Fact: Source-Aware Verification for MCP Agents
 url: https://huggingface.co/blog/MultiverseComputingCAI/getting-the-source-right-not-just-the-fact-source
-date: 2024-04-11
+date: 2026-09-29
 lang: zh
 captured: 2026-10-10
 extractor: readability-v1

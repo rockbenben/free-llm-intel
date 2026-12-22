@@ -3,7 +3,7 @@ vendor: openai
 title: Cooley 如何借助 ChatGPT 加速 IPO 工作
 original_title: 
 url: https://openai.com/index/cooley-gopublic
-date: 2026-10-02
+date: 2026-09-17
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

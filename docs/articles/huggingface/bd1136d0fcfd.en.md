@@ -3,7 +3,7 @@ vendor: huggingface
 title: The Agent Said It Was Done. The Database Disagreed.
 original_title: The Agent Said It Was Done. The Database Disagreed.
 url: https://huggingface.co/blog/microsoft/thinkingbox
-date: 2026-08-27
+date: 2026-10-03
 lang: en
 captured: 2026-10-10
 extractor: readability-v1

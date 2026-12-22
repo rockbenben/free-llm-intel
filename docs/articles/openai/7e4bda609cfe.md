@@ -3,7 +3,7 @@ vendor: openai
 title: Dota 2 更多详情
 original_title: More on Dota 2
 url: https://openai.com/index/more-on-dota-2
-date: 2022-10-19
+date: 2017-08-16
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

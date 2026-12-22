@@ -3,7 +3,7 @@ vendor: huggingface
 title: The Reformer - Pushing the limits of language modeling
 original_title: The Reformer
 url: https://huggingface.co/blog/reformer
-date: 2023-01-24
+date: 2020-07-03
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

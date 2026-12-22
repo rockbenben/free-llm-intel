@@ -3,7 +3,7 @@ vendor: openai
 title: Interpretable and pedagogical examples
 original_title: Interpretable and pedagogical examples
 url: https://openai.com/index/interpretable-and-pedagogical-examples
-date: 2024-01-12
+date: 2017-11-02
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

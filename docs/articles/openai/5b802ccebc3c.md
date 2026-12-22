@@ -3,7 +3,7 @@ vendor: openai
 title: Nextdoor 工程师如何用 Codex 无界构建
 original_title: 
 url: https://openai.com/index/nextdoor
-date: 2026-10-02
+date: 2026-06-09
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

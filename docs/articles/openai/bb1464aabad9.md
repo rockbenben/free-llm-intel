@@ -3,7 +3,7 @@ vendor: openai
 title: WebGPT：通过网页浏览提升语言模型的事实准确性
 original_title: WebGPT: Improving the factual accuracy of language models through web browsing
 url: https://openai.com/index/webgpt
-date: 2024-01-12
+date: 2021-12-16
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

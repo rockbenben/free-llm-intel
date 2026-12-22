@@ -3,7 +3,7 @@ vendor: huggingface
 title: 🧨 Diffusers 迎来 Stable Diffusion 3
 original_title: 🧨 Diffusers welcomes Stable Diffusion 3
 url: https://huggingface.co/blog/sd3
-date: 2023-01-24
+date: 2024-06-12
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

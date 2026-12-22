@@ -3,7 +3,7 @@ vendor: openai
 title: Daybreak 前线防御者计划：投入 10 亿美元保护基本服务
 original_title: 
 url: https://openai.com/index/daybreak-for-frontline-defenders
-date: 2026-09-30
+date: 2026-09-03
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

@@ -3,7 +3,7 @@ vendor: cerebras
 title: MoE 规模化：让稀疏模型在真实硬件上跑得快
 original_title: MoE at Scale: Making Sparse Models Fast on Real Hardware
 url: https://www.cerebras.ai/blog/moe-guide-scale
-date: 
+date: 2026-10-22
 lang: zh
 captured: 2026-10-15
 extractor: readability-v1

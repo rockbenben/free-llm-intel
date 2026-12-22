@@ -3,7 +3,7 @@ vendor: huggingface
 title: 度量语音识别中的基准优化
 original_title: Measuring benchmark optimization in speech recognition
 url: https://huggingface.co/blog/asr-benchmark-optimization
-date: 2026-06-10
+date: 2026-08-21
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

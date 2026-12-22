@@ -3,7 +3,7 @@ vendor: openai
 title: 借助 Kiro 中的 GPT‑5.6 为开发者带来更高性价比
 original_title: 
 url: https://openai.com/index/gpt-5-6-in-kiro
-date: 2026-10-02
+date: 2026-08-24
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

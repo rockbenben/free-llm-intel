@@ -3,7 +3,7 @@ vendor: huggingface
 title: Safetensors is Joining the PyTorch Foundation
 original_title: Safetensors is Joining the PyTorch Foundation
 url: https://huggingface.co/blog/safetensors-joins-pytorch-foundation
-date: 2026-05-12
+date: 2026-04-08
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

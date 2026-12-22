@@ -3,7 +3,7 @@ vendor: openai
 title: 将 ChatGPT 引入 GenAI.mil
 original_title: 
 url: https://openai.com/index/bringing-chatgpt-to-genaimil
-date: 2026-09-30
+date: 2026-02-09
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

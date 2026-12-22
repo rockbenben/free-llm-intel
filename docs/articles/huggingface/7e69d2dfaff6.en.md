@@ -3,7 +3,7 @@ vendor: huggingface
 title: Powerful ASR + diarization + speculative decoding with Hugging Face Inference Endpoints
 original_title: Powerful ASR + diarization + speculative decoding with Hugging Face Inference Endpoints
 url: https://huggingface.co/blog/asr-diarization
-date: 2024-08-12
+date: 2024-05-01
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

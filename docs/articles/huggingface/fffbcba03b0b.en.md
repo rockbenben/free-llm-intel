@@ -3,7 +3,7 @@ vendor: huggingface
 title: NeoMME: an efficient Multimodal-native and Multilingual Encoder
 original_title: NeoMME: an efficient Multimodal-native and Multilingual Encoder
 url: https://huggingface.co/blog/Hcompany/neomme
-date: 2026-09-10
+date: 2026-09-03
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

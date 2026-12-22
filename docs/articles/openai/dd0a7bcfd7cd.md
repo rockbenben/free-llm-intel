@@ -3,7 +3,7 @@ vendor: openai
 title: 在人们最需要的时刻施以援手
 original_title: 
 url: https://openai.com/index/helping-people-when-they-need-it-most
-date: 2026-10-02
+date: 2025-08-26
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

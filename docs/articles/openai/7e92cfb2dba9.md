@@ -3,7 +3,7 @@ vendor: openai
 title: ChatGPT Go 现已面向全球用户开放
 original_title: 
 url: https://openai.com/index/introducing-chatgpt-go
-date: 2026-10-02
+date: 2026-01-16
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

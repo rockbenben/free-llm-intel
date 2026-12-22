@@ -3,7 +3,7 @@ vendor: openai
 title: Variational option discovery algorithms
 original_title: Variational option discovery algorithms
 url: https://openai.com/index/variational-option-discovery-algorithms
-date: 2022-10-19
+date: 2018-07-26
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

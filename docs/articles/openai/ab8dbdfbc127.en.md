@@ -3,7 +3,7 @@ vendor: openai
 title: OpenAI Robotics Symposium 2019
 original_title: OpenAI Robotics Symposium 2019
 url: https://openai.com/index/symposium-2019
-date: 2020-06-20
+date: 2019-06-05
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

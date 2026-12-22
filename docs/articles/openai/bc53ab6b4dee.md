@@ -3,7 +3,7 @@ vendor: openai
 title: 衡量模型在现实世界任务中的表现
 original_title: 
 url: https://openai.com/index/gdpval
-date: 2026-09-23
+date: 2025-09-25
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

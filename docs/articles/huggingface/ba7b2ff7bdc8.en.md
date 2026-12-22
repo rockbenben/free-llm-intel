@@ -3,7 +3,7 @@ vendor: huggingface
 title: Incredibly Fast BLOOM Inference with DeepSpeed and Accelerate
 original_title: Incredibly Fast BLOOM Inference with DeepSpeed and Accelerate
 url: https://huggingface.co/blog/bloom-inference-pytorch-scripts
-date: 2026-07-29
+date: 2022-09-16
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

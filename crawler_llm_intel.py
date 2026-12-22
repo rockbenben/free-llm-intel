@@ -10551,7 +10551,7 @@ def _qc_git(root: Path, *args: str) -> str:
 
 def _corpus_changes(root: Path, base: str) -> tuple[str, set[str]]:
     revision = _qc_git(root, "rev-parse", "--verify", "--end-of-options", f"{base}^{{commit}}").strip()
-    scope = ("docs/articles", "docs/feeds/bodies.json")
+    scope = ("docs/articles", "docs/feeds/bodies.json", "llm-news")
     changed = _qc_git(root, "diff", "--name-only", "-z", revision, "--", *scope)
     untracked = _qc_git(root, "ls-files", "-z", "--others", "--exclude-standard", "--", *scope)
     return revision, set((changed + untracked).split("\0")) - {""}
@@ -10565,7 +10565,7 @@ def _translation_paths(root: Path, changed: set[str]) -> list[str]:
     """中英文任一侧有改动时，选择对应的现存中文稿，含尚未跟踪的文件。"""
     translations = set()
     for path in changed:
-        if not path.endswith(".md"):
+        if not path.startswith("docs/articles/") or not path.endswith(".md"):
             continue
         if path.endswith(".en.md"):
             path = path.removesuffix(".en.md") + ".md"
@@ -10920,7 +10920,7 @@ def _qc_article_date(raw) -> tuple[str, datetime | None]:
     return stamp.date().isoformat(), stamp if stamp.utcoffset() is not None else None
 
 
-def _article_date_warning(row: dict, read_meta) -> tuple | None:
+def _article_date_warning(row: dict, read_meta, archive_date=None) -> tuple | None:
     """比较发布日期声明，不把抓取日期当成发布日期证据。"""
     if row.get("en_status") in {"fetch_failed", "paywall", "index_page", "unreachable"} and row.get("zh_status") != "translated":
         return None
@@ -10938,6 +10938,8 @@ def _article_date_warning(row: dict, read_meta) -> tuple | None:
         return None
     values["ledger"] = row.get("date", "")
     captures["ledger"] = row.get("captured", "")
+    if archive_date is not None:
+        values["archive"] = archive_date
     dates = {label: _qc_article_date(value) for label, value in values.items()}
     norm = {label: date[0] for label, date in dates.items()}
     invalid = tuple(label for label, value in values.items() if str(value or "").strip() and not norm[label])
@@ -10954,7 +10956,7 @@ def _article_date_warning(row: dict, read_meta) -> tuple | None:
     if not reasons:
         return None
     fallback = tuple(label for label, value in norm.items()
-                     if value and value == _qc_article_date(captures[label])[0])
+                     if value and value == _qc_article_date(captures.get(label))[0])
     # 指纹不含标题、正文、抓取时间或同一天的不同日期格式。
     signature = (tuple((label, norm[label] or str(value or "").strip()) for label, value in values.items()),
                  tuple(reasons))
@@ -10978,6 +10980,27 @@ def _article_date_warnings(root: Path, *, revision: str | None = None,
         previous = {}
     selected = {Path(path).as_posix() for path in paths}
 
+    def archive_dates(vendor, raw):
+        dates = {}
+        duplicates = set()
+        for article in _parse_archive_text(raw):
+            key = fulltext.bodies_key(vendor, article.url)
+            if key in dates:
+                duplicates.add(key)
+            dates[key] = article.date
+        return {key: day for key, day in dates.items() if key not in duplicates}
+
+    archived, prior_archived = {}, {}
+    for path in sorted((root / "llm-news").glob("*.md")):
+        rel = path.relative_to(root).as_posix()
+        current_dates = archive_dates(path.stem, _read_archive_text(path))
+        archived.update(current_dates)
+        if revision is not None and rel in changed:
+            raw = _qc_git(root, "show", f"{revision}:{rel}") if _qc_git(root, "ls-tree", revision, "--", rel) else ""
+            prior_archived.update(archive_dates(path.stem, raw))
+        else:
+            prior_archived.update(current_dates)
+
     def read(path, *, old=False):
         try:
             if old and path in changed:
@@ -10993,14 +11016,14 @@ def _article_date_warnings(root: Path, *, revision: str | None = None,
         if revision is None:
             if not all_articles and not selected.intersection(row_paths):
                 continue
-        elif not row_paths.intersection(changed) and all(
-            row.get(field) == old.get(field) for field in ("date", "en_path", "zh_path")
-        ):
+        elif (not row_paths.intersection(changed)
+              and archived.get(key) == prior_archived.get(key)
+              and all(row.get(field) == old.get(field) for field in ("date", "en_path", "zh_path"))):
             continue
-        result = _article_date_warning(row, read)
+        result = _article_date_warning(row, read, archived.get(key))
         if not result:
             continue
-        prior = _article_date_warning(old, lambda path: read(path, old=True)) if old else None
+        prior = _article_date_warning(old, lambda path: read(path, old=True), prior_archived.get(key)) if old else None
         if prior and prior[0] == result[0]:
             continue
         warnings.append(f"{key.replace(chr(9), ' ')}：{result[1]}")

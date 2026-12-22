@@ -3,7 +3,7 @@ vendor: openai
 title: Stripe
 original_title: 
 url: https://openai.com/index/stripe
-date: 2026-10-02
+date: 2023-03-14
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

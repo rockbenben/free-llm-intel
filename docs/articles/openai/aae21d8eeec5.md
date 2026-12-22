@@ -3,7 +3,7 @@ vendor: openai
 title: Higgsfield 如何将简单创意转化为具有电影质感的社交视频
 original_title: 
 url: https://openai.com/index/higgsfield
-date: 2026-09-23
+date: 2026-01-21
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

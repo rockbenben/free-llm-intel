@@ -3,7 +3,7 @@ vendor: inception_labs
 title: Mercury 2 用于搜索：快到一次查询可以跑上百次
 original_title: 'Mercury 2 for Search: Fast enough to run a hundred times per query'
 url: https://www.inceptionlabs.ai/blog/mercury-2-for-search
-date: 2026-09-29
+date:
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

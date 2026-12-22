@@ -3,7 +3,7 @@ vendor: huggingface
 title: SAIR：用 AI 驱动的结构智能加速制药研发
 original_title: SAIR: Accelerating Pharma R&D with AI-Powered Structural Intelligence
 url: https://huggingface.co/blog/SandboxAQ/sair-data-accelerating-drug-discovery-with-ai
-date: 2026-04-07
+date: 2025-09-02
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

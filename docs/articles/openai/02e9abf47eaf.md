@@ -3,7 +3,7 @@ vendor: openai
 title: CodeRabbit scales agentic software development and ships 20x more
 original_title: 
 url: https://openai.com/index/coderabbit-codex-daybreak
-date: 2026-01-09
+date: 2026-11-09
 lang: zh
 captured: 2026-11-14
 extractor: readability-v1

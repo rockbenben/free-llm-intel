@@ -3,7 +3,7 @@ vendor: huggingface
 title: Make your ZeroGPU Spaces go brrr with ahead-of-time compilation
 original_title: Make your ZeroGPU Spaces go brrr with ahead-of-time compilation
 url: https://huggingface.co/blog/zerogpu-aoti
-date: 2026-09-01
+date: 2025-09-02
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

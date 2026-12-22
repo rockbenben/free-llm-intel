@@ -3,7 +3,7 @@ vendor: inception_labs
 title: 推出 Mercury 2
 original_title: Introducing Mercury 2
 url: https://www.inceptionlabs.ai/blog/introducing-mercury-2
-date: 2026-09-29
+date:
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

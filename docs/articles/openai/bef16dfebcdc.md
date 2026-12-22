@@ -3,7 +3,7 @@ vendor: openai
 title: OpenAI 印度计划正式发布
 original_title: 
 url: https://openai.com/index/openai-for-india
-date: 2026-09-30
+date: 2026-02-18
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

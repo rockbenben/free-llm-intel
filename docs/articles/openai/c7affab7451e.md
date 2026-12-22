@@ -3,7 +3,7 @@ vendor: openai
 title: 用 Codex 构建可自我改进的税务智能体
 original_title: 
 url: https://openai.com/index/building-self-improving-tax-agents-with-codex
-date: 2026-09-11
+date: 2026-05-27
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

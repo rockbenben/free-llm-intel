@@ -3,7 +3,7 @@ vendor: huggingface
 title: Granite 4.1 LLM：它们是如何构建的
 original_title: "Granite 4.1 LLMs: How They’re Built"
 url: https://huggingface.co/blog/ibm-granite/granite-4-1
-date: 2026-03-17
+date: 2026-04-29
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

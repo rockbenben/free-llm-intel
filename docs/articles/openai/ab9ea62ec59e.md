@@ -3,7 +3,7 @@ vendor: openai
 title: Australian Payments Plus 借助 ChatGPT 和 Codex 加速前进
 original_title: 
 url: https://openai.com/index/australian-payments-plus
-date: 2026-10-02
+date: 2026-07-07
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

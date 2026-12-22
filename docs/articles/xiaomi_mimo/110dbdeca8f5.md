@@ -3,7 +3,7 @@ vendor: xiaomi_mimo
 title: 和记电讯香港与小米开展 AI 合作，成为 Xiaomi MiMo 香港首家电信运营商合作伙伴
 original_title: 
 url: https://mimo.mi.com/docs/zh-CN/news/latest/hthk
-date: 
+date: 2026-12-18
 lang: zh
 captured: 2026-12-23
 extractor: readability-v1

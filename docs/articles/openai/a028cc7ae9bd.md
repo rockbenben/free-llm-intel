@@ -3,7 +3,7 @@ vendor: openai
 title: 立即开始使用 ChatGPT
 original_title: 
 url: https://openai.com/index/start-using-chatgpt-instantly
-date: 2024-02-15
+date: 2024-04-01
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

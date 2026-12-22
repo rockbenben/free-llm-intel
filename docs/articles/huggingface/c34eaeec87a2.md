@@ -3,7 +3,7 @@ vendor: huggingface
 title: Hugging Face 与 VirusTotal 合作加强 AI 安全
 original_title: Hugging Face and VirusTotal collaborate to strengthen AI security
 url: https://huggingface.co/blog/virustotal
-date: 2025-03-18
+date: 2025-10-22
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1

@@ -3,7 +3,7 @@ vendor: cerebras
 title: How Faster Inference Gives Cybersecurity Companies an Edge
 original_title: How Faster Inference Gives Cybersecurity Companies an Edge
 url: https://www.cerebras.ai/blog/ai-inference-cybersecurity
-date: 
+date: 2026-07-22
 lang: en
 captured: 2026-10-05
 extractor: readability-v1

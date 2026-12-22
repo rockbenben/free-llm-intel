@@ -3,7 +3,7 @@ vendor: openai
 title: Scout24 如何用 AI 打造下一代房地产搜索
 original_title: How Scout24 is building the next generation of real-estate search with AI
 url: https://openai.com/index/scout24
-date: 2026-10-02
+date: 2025-12-09
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1
