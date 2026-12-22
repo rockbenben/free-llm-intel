@@ -7,7 +7,163 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-minimax.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Wed, 16 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>MiniMax-M4 的 RL 与 MOPD 背后：3T 规模下大道至简的算法配方</title>
+      <link>https://www.minimax.cn/blog/m4-rl-mopd</link>
+      <guid isPermaLink="true">https://www.minimax.cn/blog/m4-rl-mopd</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/0ea8e0938ea0&amp;lang=zh">中文</a></p>
+<p>在<a href="https://www.minimax.cn/blog/forge-v2">上一篇偏重系统的文章</a>里，我们介绍了 Forge 在万卡集群上的 rollout 调度、训推共享与容错设计。这篇回到算法与训练本身，展开聊聊 M4 的 post-training 是怎么组织和落地的。</p>
+<p>全文主要围绕两块内容展开：</p>
+<ul><li>单领域专家训练与 MOPD（Multi-Teacher On-Policy Distillation）的两阶段协作方式和两套核心训练算法的具体设计，</li><li>以及我们在近 3T 参数、FP4 低精度下跑大规模 on-policy 训练时踩过的一些坑与实验分析。</li></ul>
+<h2>算法配方</h2>
+<h3>为什么先拆专家，再做多阶段 MOPD</h3>
+<p>M4 的 post-training 采用“单领域专家训练 + MOPD”的两阶段路线。多个能力方向基于同一个 SFT checkpoint，并行通过 RL（有些方向也采用 RFT）训练各自的 expert，再通过 MOPD 把各条线的能力合入同一个主模型。</p>
+<p>技术报告里列出的覆盖 Coding、Terminal、Computer Use、Design、Science、Finance 等领域的 28 个 expert 是最终定版合入的一批。在实际研发周期里，先后参与过阶段性迭代、替换升级与合入的 expert 数量还要多得多。</p>
+<p>不把所有任务倒进同一个大锅里混训 RL，除了避免不同轨迹长度、sandbox 环境和 reward 尺度的任务互相干扰之外，更实际的原因是<strong>把各个方向的迭代节奏解耦开来，方便按阶段滚动合入</strong>。</p>
+<p>不同 Agent 方向的数据准备、环境稳定性和 verifier 建设进度很难保持同步。如果全部绑在同一个大 RL 实验里，某一个方向的 sandbox 异常或 reward 漏洞就会拖慢整体进度，中途新跑通的领域也很难临时接入。</p>
+<p>拆成独立 expert 之后，各方向可以按自己的节奏独立试错，MOPD 则分阶段滚动合入：老方向训出更强的版本可以直接换掉旧 expert，新跑通的方向随时接进下一阶段，合出来的更强 student 又能反过来作为后续迭代的新起点。</p>
+<p>从算力分布来看，整个周期里<strong>绝大部分算力</strong>都投入在各个领域 expert 的独立探索上，下游把多个 expert 合到一起的 MOPD 阶段本身要轻得多。关于 MOPD 为什么能跑得比较轻快，我们在下文 MOPD 一节再结合样本利用率和长尾控制具体展开。</p>
+<h3>单领域 Expert RL</h3>
+<h4>CISPO</h4>
+<p>在单领域 Expert RL 阶段，我们继续使用自研的 <strong>CISPO</strong> 算法，优化目标如下：</p>
+<p>$\begin{aligned} \mathcal{J}_{\mathrm{CISPO}}(\theta) = \mathbb{E}_{x,\;\{y_i\}_{i=1}^{G}\sim\pi_{\mathrm{roll}}}\Bigg[ &amp;\frac{1}{\sum_{i=1}^{G}|y_i|}\sum_{i=1}^{G}\sum_{t=1}^{|y_i|}\operatorname{sg}\!\Big[\min\big(r_{i,t}(\theta),\,c\big)\Big]      \cdot A_{i,t}\,\log\pi_\theta(y_{i,t}\mid x,y_{i,&lt;t}) \Bigg] \end{aligned}$</p>
+<p>公式里几个核心项的含义很直观：</p>
+<ul><li>$\{y_i\}_{i=1}^G$ 是行为策略 $\pi_{\mathrm{roll}}$ 对同一 prompt $x$ 采样生成的 $G$ 条轨迹，$A_{i,t}$ 是 advantage。</li><li>$r_{i,t}(\theta)=\pi_\theta(y_{i,t}\mid x,y_{i,&lt;t})/\pi_{\mathrm{roll}}(y_{i,t}\mid x,y_{i,&lt;t})$ 是 token 级重要性采样比（importance sampling ratio，简称 IS ratio），$c$ 是单侧 clip 上限。</li><li>$\operatorname{sg}[\cdot]$ 表示 stop-gradient，只拿裁剪后的重要性权重重缩放 policy gradient，不对其回传梯度。</li><li>外层按整组总 token 数 $\textstyle\sum_{i=1}^{G}|y_i|$ 做归一化，使同组内不同长度轨迹上的每个有效 token 等权。</li></ul>
+<p>CISPO 在我们前几代模型上已经做过充分验证，本身是一套成熟稳定的算法，放到 M4 的近 3T 规模和 Semi-Async 训练框架下依然能稳定支撑长程训练。</p>
+<h4>思考长度与交互轮数的联合惩罚</h4>
+<p>为了让模型在部署时能按需调节推理成本与效果的平衡，我们在训练中加入了多档位 <strong>Reasoning Effort</strong>（包含 low、medium、high、xhigh、max 五档）联合控制。</p>
+<p>最早我们只对整条轨迹的总思考 token 数 $\ell$ 施加随 effort 档位衰减的长度惩罚。</p>
+<p>跑完去翻轨迹时发现，只罚思考长度主要只压短了单轮内的思考，交互轮数 $n$ 基本没有降下来，模型倾向于把每一轮思考早早截断，继续靠多轮 tool call 和反复试错修改来推进任务。</p>
+<p>这样训出来的轨迹被切得很碎，总输出长度其实没省多少，用户的实际体感反而更慢。在真实的 Agent 使用场景里，每多一轮交互都意味着额外的命令执行、环境等待和长上下文处理开销，盲目试错堆叠轮次会直接拉长端到端的 wall-clock 完成时间。相比之下，真正对用户体验友好的交互模式应当是<strong>每轮尽量把问题想充分，后续只做必要的操作与修改</strong>。而且代码与 Agent 方向日常会在 MCode、Codex CLI、OpenCode、mini-SWE-agent 等不同 Agent Harness 上混训和测试，一旦换一套外部 Harness 评测，这种碎片化交互习惯的泛化性也会更差。</p>
+<p>因此我们把思考长度 $\ell$ 和交互轮数 $n$ 放在一起做联合惩罚，并在同一道题、同一 effort 档位构成的子组 $(x, b)$ 内减去组内低分位数 $q_\ell, q_n$ 作为相对 baseline：</p>
+<p>$r_{\mathrm{eff}} = -\min\!\left(C_{\max},\; k(b)\left(\frac{[\ell - q_\ell]_+}{L_{\mathrm{norm}}} + \gamma\,\frac{[n - q_n]_+}{N_{\mathrm{norm}}}\right)\right)$</p>
+<p>这里 $[z]_+ = \max(z, 0)$，$k(b)$ 随请求的 effort 档位升高而衰减，$L_{\mathrm{norm}}$ 和 $N_{\mathrm{norm}}$ 是归一化尺度，$\gamma$ 控制轮数项的相对权重，$C_{\max}$ 是最大扣分上限。式中有两处关键细节：</p>
+<ul><li><strong>减去组内低分位数基线。</strong>主要用于应对 Agent 轨迹普遍较重的长度拖尾，推迟扣分在 $C_{\max}$ 处的饱和，保留长尾区间内不同轨迹之间的扣分区分度。</li><li><strong>限制扣分上限 </strong>$C_{\max}$<strong>。</strong>我们将 $C_{\max}$ 控制在正负样本的原始 reward 间隔以内（比如二值成败 reward 下取 $C_{\max} &lt; 1$），保证做对的轨迹加上效率扣分后总分依然高于做错的轨迹，只在同类样本内部鼓励更干脆的路径。</li></ul>
+<p>从同一个 checkpoint 分叉对比“只罚思考长度”与“思考长度 + 轮数联合惩罚”可以看到：加上轮数项后训练 reward 继续上升，总交互轮数明显下降，而留下的每一轮平均输出 token 数反而有所增加，说明模型更倾向于在单轮内完成更充分的思考和修改。</p>
+<p>在 DeepSWE v1.1 的 mini-SWE-agent 和 OpenCode 两套 Harness 评测上，五个 effort 档位也都以更短的输出长度拿到了更高的通过率。</p>
+<p><img src="https://filecdn.minimax.chat/public/m4-rl-mopd/01-reasoning-effort-joint-penalty-1797401801001.png?x-oss-process=image/format,webp" alt="只罚思考长度与“思考长度 + 交互轮数”联合惩罚的训练动态与 Pareto 曲线对比"></p>
+<p>只罚思考长度与“思考长度 + 交互轮数”联合惩罚的训练动态对比（a–d），以及在 DeepSWE v1.1 双 Harness 五档位下的长度-通过率 Pareto 曲线（e–f）</p>
+<h3>MOPD 合入与扩长度训练</h3>
+<h4>OPD 的优化目标与 Sampled-Token 信号</h4>
+<p>进入多专家合入阶段后，先交代一下 OPD 本身在优化什么，以及它为什么能直接复用上面那套 RL 框架。</p>
+<p>传统蒸馏让 student 在 teacher 写好的轨迹上做 SFT，训练时看到的永远是 teacher 的前缀。部署时 student 却要接着自己写出的前缀往下生成，一旦早期偏离，后续就落在训练没覆盖过的上下文上，误差逐步累积（exposure bias）。OPD 改由 student 自己在环境里 rollout，expert 只在 student 实际走到的前缀上打分，训练分布与使用时的分布保持一致。</p>
+<p>在 student 采样访问到的每一个上下文状态 $(x, y_{&lt;t})$ 上，我们的目标是让当前位置的 student 条件分布 $\pi_\theta(\cdot\mid x,y_{&lt;t})$ 逼近该样本对应的冻结 expert 分布 $\pi_E(\cdot\mid x,y_{&lt;t})$ ，标准做法是最小化逐位置的 reverse KL：</p>
+<p>$\begin{aligned} &amp;D_{\mathrm{KL}}\!\big(\pi_\theta(\cdot\mid x,y_{&lt;t}) \parallel \pi_E(\cdot\mid x,y_{&lt;t})\big)   = \sum_{y=1}^{V} \pi_\theta(y\mid x,y_{&lt;t})\,\log\frac{\pi_\theta(y\mid x,y_{&lt;t})}{\pi_E(y\mid x,y_{&lt;t})} \end{aligned}$</p>
+<p>固定前缀 $(x,y_{&lt;t})$，对当前步的 reverse KL 关于参数 $\theta$ 求负梯度，并利用概率归一化的导数恒等式 $\textstyle\sum_y \nabla_\theta\pi_\theta(y\mid x,y_{&lt;t}) = \nabla_\theta 1 = 0$，可以直接写成在 student 自身分布上的采样期望：</p>
+<p>$\begin{aligned} -\nabla_\theta D_{\mathrm{KL}}\!\big(&amp;\pi_\theta(\cdot\mid x,y_{&lt;t}) \parallel \pi_E(\cdot\mid x,y_{&lt;t})\big) \\ = \mathbb{E}_{y_t\sim\pi_\theta}\!\Big[ &amp;\big(\log\pi_E(y_t\mid x,y_{&lt;t}) - \log\pi_\theta(y_t\mid x,y_{&lt;t})\big) \cdot \nabla_\theta\log\pi_\theta(y_t\mid x,y_{&lt;t}) \Big] \end{aligned}$</p>
+<p>上式和 policy gradient 在形式上完全一致，这解释了为什么 sampled token 上的 expert-student logprob gap 可以直接充当逐 token 的蒸馏信号。</p>
+<p>落到实际线上训练时，样本和 student logprob 来自带异步滞后的行为策略 $\pi_{\mathrm{roll}}$ 而非当前 $\pi_\theta$。我们在算法与系统实现上<strong>直接沿用了单领域 RL 的 CISPO 更新形式，唯一需要改动的就是 advantage </strong>$A_{i,t}$<strong> 的来源</strong>，即用 rollout 时记录的 logprob 构造 expert-student logprob gap，并对该 gap 与重要性采样比分别做裁剪，以控制异步训练中的极端更新。</p>
+<p>具体流程里，由 student 通过 $\pi_{\mathrm{roll}}$ 在环境里 rollout 生成轨迹，每条样本路由给对应领域的冻结 expert 做一次 batched prefill，在采出的 token 上算出裁剪后的蒸馏 advantage 代入 CISPO 目标即可：</p>
+<p>$A_{i,t} = \operatorname{clip}\!\Big(\log\pi_E(y_{i,t}\mid x,y_{i,&lt;t}) - \log\pi_{\mathrm{roll}}(y_{i,t}\mid x,y_{i,&lt;t}),\;-c_A^-,\,c_A^+\Big)$</p>
+<p>有做 OPD 的同学可能会疑惑：为什么只在采出来的单个 token 上算信号，而不拉取全词表概率直接算解析 KL？</p>
+<p>一方面，在近 3T 模型、20 万词表外加数十个在线 expert 并发打分的规模下，计算并跨节点传输全词表 logits 的系统开销并不小。另一方面，从实验结果看也没有必要。依托足够大的全局 batch size、稳定的训推系统以及 robust 的 base 模型，只在 sampled token 上算 logprob gap 就已经能稳定训到 expert 水平，部分领域甚至略超单领域 expert。</p>
+<p>我们也对比过多种常见的 OPD 变体，包括把 top-k 候选 token 一并拉进来算、对蒸馏 advantage 做 batch 级 normalization 或 centering、给正负 advantage 设不对称权重等。实测在大规模多领域任务上带来的额外收益都很有限，最终线上一直保留上面不做 centering、不做 normalization，不引入额外复杂度的最简形式。</p>
+<p>保留上下界 clip 的作用，是挡住极值信号带来的过度梯度噪声。这类极值在采样偶然抽到小概率 token 时很常见，一旦 student 或 expert 在某个低概率候选词上给的概率极低，两者的 logprob 就会差出很大一截，clip 能避免个别长尾采样点给整步更新注入过大的方差。</p>
+<p>同时，相比常规的 Outcome reward RL，这套 MOPD 流程在样本利用和调度上还有几项很实在的加速：</p>
+<ul><li><strong>省去在线 Reward 评估。</strong>多轮 Agent RL 在 rollout 结束后往往还要在容器里跑测试集、做环境终态检查或调 judge 模型打分，既耗时又占 sandbox 资源。MOPD 的监督信号完全来自冻结 expert 的一次 prefill，不再对轨迹跑任务 reward，直接省掉了整个评估环节。</li><li><strong>几乎没有废组损耗。</strong>GRPO 类算法遇到组内全对或全错（zero_std）时算不出有效 advantage，整组采样只能丢弃，线上多个 RL 方向的 decode token 与实际训练 token 比值平均在 1.25 倍左右。MOPD 没有这层损耗，只要轨迹没报环境 error 就全部进训练，实测 student 生成的 token 有 <strong>97% 以上</strong>都进入了有效训练。</li><li><strong>训练早期截断与超时长尾回收。</strong>Outcome reward RL 很难中途掐断卡在复杂交互里的慢轨迹，因为没跑到终点的半截轨迹拿不到成败信号，而 MOPD 在每个 token 上都有 expert logprob，半截前缀本身就是完整的训练样本。我们在训练早期截断生成长度，并在 rollout 侧设置主动 timeout，直接截停超过 <strong>P99</strong> 阈值的最慢 1% 长尾轨迹、回收已完成前缀送进训练，大幅压低了等长尾的空转时间。</li></ul>
+<h4>Staged Horizon Expansion</h4>
+<p>在长上下文 Agent 任务的 MOPD 中，<strong>分阶段扩长度训练</strong>（Staged Horizon Expansion）是一项很关键的实践。</p>
+<p>面对在 192K 甚至 512K 窗口下经 RL 训出来的长程 expert，最直觉的做法是从头开满全长窗口跑蒸馏。但实际跑起来之后，全长起训不仅单步耗时很长，早期涨分也很慢，训到中途还容易被长尾噪声带偏，往往得硬堆大量步数往回拉。</p>
+<p>拆开不同截断长度实验的逐 token 日志后，会看到一处容易误导判断的统计假象：如果直接看整条轨迹的平均原始 logprob gap（即未裁剪的 $\log\pi_E - \log\pi_{\mathrm{roll}}$），长窗口实验算出来的全局均值表面上确实比短窗口更接近 0。</p>
+<p>但这并不是因为全长窗口在前段学得更好，而是因为同一条长轨迹里不同位置上 expert 与 student 的分布差异本来就不均匀。</p>
+<p>如下图所示，在一次 128K 多专家合入实验中按 context 位置分桶统计可以看到，expert 与 student 的差距主要集中在前段位置，往后随着历史交互上下文铺开，平均原始 logprob gap 明显收窄并趋于平缓，说明在该统计口径下后段位置上 student 与 expert 的预测本来就更接近。</p>
+<p>0–128K 长窗口的全局平均原始 logprob gap（-0.080）看起来比 0–32K 短窗口（-0.125）更接近 0，主要只是因为混入了大量 gap 更小的后段 token，短窗口实验在 0–32K 上的 gap 也与 -0.125 相当。一旦按相同的 context 位置对齐比较，全长起训在共享前缀上与短窗口截断训练的平均原始 logprob gap 几乎重合。</p>
+<p><img src="https://filecdn.minimax.chat/public/m4-rl-mopd/02-context-pos-logprob-gap-1797401801002.png?x-oss-process=image/format,webp" alt="不同上下文位置上的 expert-student log-probability gap 均值对比"></p>
+<p>不仅如此，过早放开全长还会引入明显的 <strong>Context Drift</strong>。MOPD 的轨迹由 student 自己 rollout 生成，冻结 expert 只在 student 走出的上下文后面打分。训练初期 student 能力还弱于 expert，前几轮微小的动作偏差和 tool 返回差异会在后续几十轮交互中不断累积放大，走到长程尾段时上下文往往已经偏离了 expert 自己 rollout 会进入的状态分布（OOD）。</p>
+<p>在这些 OOD 尾段上，expert prefill 给出的 logprob 差值带有系统性的 context bias，再加上按 token 聚合 loss 时撞到长度上限的长轨迹权重更高，反而会稀释前半段干净的对齐信号。</p>
+<p>而从监督信号本身来看，OPD 提供的是逐 token 的稠密监督，截断后的短前缀本身就包含足够充分且有效的对齐信号，并不像 Outcome reward RL 那样必须跑完十几万 token 的完整轨迹才能拿到一次终局反馈。</p>
+<p><img src="https://filecdn.minimax.chat/public/m4-rl-mopd/03-context-drift-schematic-1797401801003.png?x-oss-process=image/format,webp" alt="全长起训导致的 Context Drift 与分阶段扩长度（Staged Horizon Expansion）示意图"></p>
+<p>因此面对长上下文 expert 时，我们会先截断在一个较短的窗口上跑第一阶段（比如 32K 或 64K，同时保留超长轨迹已完成的前缀），等短窗口分布拟合到位后再按需扩长。</p>
+<p>实际跑下来，到短窗口阶段收敛时，大部分 expert 的主体能力其实已经拟合到位，后续扩长主要只服务于少数依赖末尾验证与收尾动作的领域。由于此时前半段分布已经与 expert 对齐，放开窗口后轨迹不再容易跑偏，续训很少步数就能补齐尾段习惯。</p>
+<p>算力上的节省也非常明显。在 DeepSWE v1.1、ProgramBench 和 AutomationBench 的受控对比中，前缀阶段只用全长训练 <strong>10%–15%</strong> 的 GPU hours 就弥合了 <strong>80% 以上</strong>的分数差距，扩长后总计不到 <strong>40%</strong> 的算力便接近或略超单领域 expert。</p>
+<p>相比之下，从头全长训练在消耗超过 <strong>2.5 倍</strong>算力后，在 DeepSWE v1.1 和 ProgramBench 上仍未追平。</p>
+<p><img src="https://filecdn.minimax.chat/public/m4-rl-mopd/04-mopd-horizon-expansion-1797401801004.png?x-oss-process=image/format,webp" alt="分阶段扩长度（Staged Horizon Expansion）与全长起训在三项评测上的训练算力-分数曲线对比"></p>
+<p>分阶段扩长度（Staged Horizon Expansion）与全长起训（Full-length）在三项评测上的训练算力-分数曲线对比（竖虚线为扩窗时刻）</p>
+<h2>训练现象与机理分析</h2>
+<p>上面这套配方本身并不复杂，但要让它在近 3T 参数、FP4 低精度和长程 Agent 环境里稳定跑起来，中间有不少坑。很多时候，训练曲线上一个看似异常的信号，背后并不是算法或数据出了问题，而是统计口径、数值精度或优化器设置在起作用。下面挑几个我们认为最值得分享的现象展开分析。</p>
+<h3>看似变差的 Gap 曲线</h3>
+<p>在观察 MOPD 训练曲线时，我们注意到一个有意思的现象。有些任务在开训前 30 步里，全局平均原始 logprob gap（即 $\log\pi_E - \log\pi_{\mathrm{roll}}$）不仅没有往 0 收敛，反而从 $-0.46$ 一路降到了 $-0.50$ 以下，单看总曲线似乎离 expert 越来越远。</p>
+<p>我们把 assistant 输出按结构标签切分为 reasoning（思考标签内部）、tool_call 以及占比不足 5% 的普通文本 content 分别统计曲线，结果发现每一个子段自身的 gap 全程都在平稳向 0 收敛，并没有哪一段在退化。</p>
+<p><img src="https://filecdn.minimax.chat/public/m4-rl-mopd/05-simpson-region-gap-1797401801005.png?x-oss-process=image/format,webp" alt="MOPD 前 28 步各区域与全局 log-probability gap 变化及 token 占比"></p>
+<p>全局均值下行其实是一个由 token 构成比例变化引起的<strong>辛普森悖论</strong>。tool_call 受 tool schema 和命令语法的强约束，初始 gap 只有自由发散的 reasoning 段的三分之一左右，而且很快就能对齐。</p>
+<p>随着 student 在训练早期逐渐学到 expert 更深入的思考方式，单轮思考长度明显拉长，使固定截断窗口内高差距 reasoning 段的 token 占比上升，挤出了一部分低差距的 tool_call token，加权均值随之被拉低。</p>
+<p>这也直观反映出，在多轮 Agent OPD 中，受语法约束的 tool call 格式极易对齐，真正拉开差距并提供主要学习信号的，始终是思考标签内部高自由度的 reasoning 与规划过程。</p>
+<h3>采样 Token 上的训推算子数值差异</h3>
+<p>上面的蒸馏信号 $A_{i,t}$ 与重要性采样比都依赖同一个前提：轨迹上的每个 token $y$ 先按 rollout 引擎的分布采样生成，随后在冻结 expert prefill 或 trainer 前向中由另一套算子重算 logprob。</p>
+<p>为了单独看清两套算子之间的数值差异会带来什么影响，先考虑最简单的同权重自比对情形。固定任意上下文前缀，记实际产生采样 token 的分布为 $p_{\mathrm{roll}}(y)$（计入采样 temperature 后的归一化概率，且两侧记录的均为同一口径下的归一化 logprob），prefill 或训练前向重算得到的归一化分布为 $p_{\mathrm{recomp}}(y)$。</p>
+<p>如果两侧在 GEMM 归约顺序、router 权重乘算位置或稀疏注意力选块精度上有一点细微差异，直觉上很容易以为 rounding 误差有正有负，求平均就抵消了。</p>
+<p>但只要我们是在<strong>按 </strong>$p_{\mathrm{roll}}$<strong> 采样选中的 token</strong> 上计算重算 logprob 与采样 logprob 之差，它的期望就一定小于等于 0。对 $u = p_{\mathrm{recomp}}(y)/p_{\mathrm{roll}}(y)$ 代入基础不等式 $\log u \le u - 1$（仅当 $u = 1$ 时取等），再利用两个分布各自的概率归一化 $\textstyle\sum_y p(y) = 1$，可以直接推出：</p>
+<p>$\begin{aligned} \mathbb{E}_{y\sim p_{\mathrm{roll}}}\!\big[\log p_{\mathrm{recomp}}(y) - \log p_{\mathrm{roll}}(y)\big] &amp;= \sum_{y=1}^{V} p_{\mathrm{roll}}(y)\,\log\frac{p_{\mathrm{recomp}}(y)}{p_{\mathrm{roll}}(y)} \\[4pt] &amp;\le \sum_{y=1}^{V} p_{\mathrm{roll}}(y)\!\left(\frac{p_{\mathrm{recomp}}(y)}{p_{\mathrm{roll}}(y)} - 1\right) \\[4pt] &amp;= \sum_{y=1}^{V} p_{\mathrm{recomp}}(y) - \sum_{y=1}^{V} p_{\mathrm{roll}}(y) = 0 \end{aligned}$</p>
+<p>上式左端其实就是 $-D_{\mathrm{KL}}(p_{\mathrm{roll}}\parallel p_{\mathrm{recomp}})$。</p>
+<p>换个微扰视角也能看得很直观。令 $\log p_{\mathrm{recomp}}(y) = \log p_{\mathrm{roll}}(y) + \delta(y)$。由于重算分布本身的概率和为 1（即 $\textstyle\sum_y p_{\mathrm{roll}}(y)e^{\delta(y)} = 1$），对指数项做二阶泰勒展开 $\textstyle e^{\delta} \approx 1 + \delta + \frac{1}{2}\delta^2$ 后可得：</p>
+<p>$\mathbb{E}_{y\sim p_{\mathrm{roll}}}\!\big[\delta(y)\big] \approx -\frac{1}{2}\,\mathbb{E}_{y\sim p_{\mathrm{roll}}}\!\big[\delta(y)^2\big] \le 0$</p>
+<p>也就是说，在同权重自比对下，只要两侧算子算出的分布不是逐位一致（$p_{\mathrm{recomp}} \neq p_{\mathrm{roll}}$），哪怕底层的逐词扰动看起来有正有负，一旦落到按 $p_{\mathrm{roll}}$ 采中的 token 上重算，期望就严格为负，变成一个靠加大 batch size 消不掉的单向负偏移。</p>
+<p>同权重实验表明，在语法约束强的常规多轮任务上这层负 gap 只有 $-0.01$ 左右，但到了几万 token 的长上下文或经过长程 RL 高度锐化的分布上，微小的量化舍入一旦翻动中间层的 top-k 专家路由或稀疏注意力选块，算子差异足以产生放大数倍的可测负 gap。在线 MOPD 中，真实 expert 与 student 权重不同，算子误差本身的符号不再有上述单向保证，但这类数值差异同样会混入 expert-student logprob gap 与训练侧的重要性采样比。</p>
+<p>这也是为什么进入超低精度训练之前，底层必须先把 batch invariance 与训推算子对齐打牢，<strong>稳定的 MOPD 训练离不开一套可靠的底层 Infra 系统</strong>。</p>
+<h3>FP4 低精度下的 RL 训练</h3>
+<h4>全链路 QAT 配置</h4>
+<p>为了对齐线上推理部署精度并吃满硬件吞吐，M4 从 1M 长上下文 mid-training 阶段起就开启了 <strong>QAT</strong>，并在 SFT、Expert RL、MOPD 和线上 serving 中全程保持同一套量化方案。</p>
+<p>在 2.74T 总参数（每 token 激活 66B，每层 MoE 含 1 个 shared expert 和 384 个 routed expert）中，占总参数 <strong>98% 以上</strong>的 routed expert 线性层全部采用 <strong>FP4</strong>。</p>
+<p>注意力投影、前几层 dense MLP、shared expert 等线性层以及 MSA2 稀疏注意力主分支的 Q/K/V 均采用 <strong>FP8</strong>，MSA2 Indexer 的 Q 与 K 则经 <strong>FP4</strong> 量化后再反量化回 BF16 计算选块分数，线性层反向传播统一拿反量化后的前向张量跑 BF16 GEMM，与量化前向保持一致。</p>
+<h4>被量化格点吞掉的微小更新</h4>
+<p>刚切到 FP4 跑低精度 RL 训练时，我们在好几个领域都观察到同一个现象：训练前二十步的涨分速度明显慢于高精度 baseline，entropy 和 PPL 也几乎不动。</p>
+<p>拆开 checkpoint 逐层核对权重（剔除正负零符号翻转与专家矩阵共享 global_scale 微调带来的末位抖动，只统计真实的 4-bit 码字跳变）之后，原因直接指向了 FP4 稀疏的量化格点。</p>
+<p>FP4（E2M1）除符号位外共有 8 个非负离散档位（含 0，对应 7 个正数幅值），实际格点间距随相邻码字和缩放因子而变，在所测模型权重上的典型量级约为 $10^{-3}$。而 on-policy RL 与 MOPD 的 learning rate 远低于 SFT，单步在 FP32 master weights 上产生的更新通常只有 $10^{-5}$ 量级。</p>
+<p>如果训练从已经量化 rounding 过的低精度权重冷启动，所有参数一开始恰好落在离散可表示值上，初始量化余量为 0。尽管优化器里的 FP32 master weights 每一步都在正常累积更新，但在固定 scale 下，前几十步里绝大多数 routed expert 的累积位移仍未越过朝该方向的相邻舍入边界。</p>
+<p>每次向 rollout 同步权重时，这些微小更新又被 rounding 退回原可表示值，主要是 BF16 的 lm_head 和 FP32 的 router 先把更新传了过去，直到跑够步数攒出越过相邻舍入边界的位移后，routed expert 才会批量跳变。</p>
+<p>这也顺带解释了低精度 RL 训练中途常见的一个现象：训练中段有时会遇到一段评测和 reward 看起来不怎么涨的平台期，很多时候并不是算法、数据或 reward 出了问题，而是单步参数更新幅度较小，master weights 正在格点内部持续积累动量和更新。</p>
+<p>只有等累积更新越过离散格点、真正改变 rollout 侧的量化权重之后，才能在生成行为与 reward 上看到涨点。从这个角度看，给足步数和算力去做 <strong>RL Scaling</strong>，在低精度训练中尤为必要。</p>
+<p>为了减轻冷启动阶段的舍入死区，各领域按实测效果启用了两项改进：</p>
+<ul><li><strong>加载高精度 SFT master weights 起训。</strong>直接保留 SFT 结束时落在相邻可表示值之间的量化残差，避免所有参数从离散可表示值上零残差起步。</li><li><strong>权重同步开启 Stochastic Rounding。</strong>在将 master weights 同步为推理侧 FP4 权重时，按权重落在相邻格点间的距离比例做概率取整，让小于一个格点间距的微小更新在期望上无偏传到 rollout 侧，早期的收敛响应随之恢复正常。</li></ul>
+<h3>AdamW ε 与未采样词的残差漂移</h3>
+<h4>从稀疏词遗忘到 On-Policy 残差放大</h4>
+<p>在优化器配置上，M4 用 <strong>Muon</strong> 更新语言主干的二维矩阵，用 <strong>AdamW</strong> 更新 embedding、各层 RMSNorm 和输出层 lm_head（形状为 $V \times H$，即词表大小乘以 hidden size）等其余参数。</p>
+<p>关于 lm_head 在 post-training 阶段为什么格外脆弱，<a href="https://www.minimax.cn/blog/sparse-token-forgetting-investigation">我们在此前关于稀疏词遗忘的技术博客中分享过一次排查经历</a>。当时社区反馈早期模型明明答得出“马嘉祺”的所属团体和出道时间等背景信息，但在生成时却始终吐不出被词表合并成单个低频 token 的“嘉祺”，同时在日语对话中偶尔会混入其他语种碎片。</p>
+<p>当时对比 pretrain 与 SFT 前后的各层权重发现，输入侧的 embed_tokens 几乎没变，因为只有某个 token 真出现在输入里时它的 embedding 才会收到梯度，模型的理解能力自然完好无损。</p>
+<p>问题全出在输出侧的 lm_head 上。由于每个生成位置都要在全词表上做 softmax 归一化，那些在 pretrain 里学好、但在 post-training 数据里几乎不出现的低频 token（包括低频人名与大量网页套话 token），在 SFT 中依然每步都在接收更新扰动并发生大幅向量漂移，既挤压了邻近低频中文词的生成概率，也搅乱了跨语种词向量的边界。</p>
+<p>到了 on-policy RL 与 MOPD 阶段，每个生成位置上的直接监督集中在采样抽中的那 1 个 sampled token 上，其余词表位置收到的都是 softmax 归一化残差，而这套机制遇上 AdamW 的自适应分母，就会对低频词产生明显的漂移放大效应。</p>
+<p>设位置 $t$ 的 hidden state 为 $h_t$、采中的 token 为 $y_t$、advantage 为 $A_t$，略去重要性权重与归一化系数后，该位置策略损失 $-A_t\log\pi_\theta(y_t\mid x,y_{&lt;t})$ 对 lm_head 第 $k$ 行 $w_k$ 的梯度按是否被采中分成两项：</p>
+<p>$g_{t,k} = \begin{cases} -A_t\big(1 - \pi_\theta(y_t\mid x,y_{&lt;t})\big)h_t, &amp; k = y_t \\[6pt] +A_t\,\pi_\theta(k\mid x,y_{&lt;t})\,h_t, &amp; k \neq y_t \end{cases}$</p>
+<p>20 万词表里，每个位置上只有被采中的那 1 个词（$k = y_t$）拿到第一行的直接信号，而低频 <strong>rare token</strong>（$\pi_\theta(k\mid x,y_{&lt;t}) \ll 1$）在有限 batch 中很少拿到直接项，却会在大量生成位置上反复收到第二行带着极小因子 $\pi_\theta(k\mid x,y_{&lt;t})$ 的 softmax 残差。</p>
+<p>跨位置与多步聚合后，由于各位置的 $A_t$ 与隐状态 $h_t$ 相关（无论是 OPD 中优势信号随上下文变化，还是 Outcome reward RL 中正负样本的 $h_t$ 分布不对称），这些残差并不会完全正负抵消，而是可能在某些坐标方向上持续同向累积。</p>
+<p>如果用普通 SGD，rare token 的系数 $\pi_\theta(k\mid x,y_{&lt;t})$ 极小，这点残差很难推得动权重。真正把持续同向的微弱残差放大成可观参数漂移的，是 AdamW 的更新规则（按坐标计算，略去解耦权重衰减）：</p>
+<p>$\Delta w_k = -\eta\,\frac{\hat{m}_k}{\sqrt{\hat{v}_k} + \varepsilon}$</p>
+<p>在很少被采中的 rare token 行上，由历史 batch 梯度累积出的一阶矩 $\hat{m}_k$ 和二阶矩开方 $\sqrt{\hat{v}_k}$ 量级都很小。实测 lm_head 全表超过九成坐标的 $\sqrt{\hat{v}_k}$ 都小于 $3\times 10^{-7}$，rare token 行中位数更是低至 $10^{-12}$ 量级。</p>
+<p>当沿用 pretrain 习惯的 $\varepsilon = 10^{-15} \ll \sqrt{\hat{v}_k}$ 时，$\varepsilon$ 基本不起阻尼作用，更新幅度对梯度的整体尺度不再敏感：符号正负抵消的坐标步长依然很小，但在残差持续同向的坐标上，$\hat{m}_k / \sqrt{\hat{v}_k}$ 会把极小的梯度幅值直接归一化放大。</p>
+<p>因此，哪怕原始梯度相差多个数量级（例如 $10^{-12}$ 量级的同向残差与 $10^{-3}$ 量级的常见词梯度），也可能产生同量级的自适应更新。上百步累积下来就会让一批与上下文无关的低频 token 发生可观的参数漂移、部分词 logit 被凭空抬高，在特定状态下偶然采中即触发多语种乱码与重复死循环。</p>
+<h4>5,000 行回退与调高 ε</h4>
+<p>早期我们在一个 <strong>400B 内部模型</strong>上用 $\varepsilon = 10^{-15}$ 跑 MOPD 训练时，就曾训出过这样一个出现大量死循环和 OOD 掉分的模型。</p>
+<p>在这个模型上，我们完全不动主干网络（全部注意力层、MoE expert、embedding 和 RMSNorm 一个参数不改），只把 lm_head 里相对起点 L2 位移最大的 <strong>5,000 行</strong>（占 20 万词表的 2.5%，<strong>不到全模型总参数的万分之一</strong>）退回训练前的初值。</p>
+<p>仅回退这 5,000 行 rare token 权重后，模型在通用办公与工具交互评测上的死循环率就从 <strong>33.0%</strong> 降到了 <strong>1.2%</strong>，掉分的 OOD benchmark 也几乎恢复到了正常水平（在另外用小 $\varepsilon$ 训出循环的 RL 模型上做同样的 5,000 行回退，循环也基本消失）。</p>
+<p>回到优化器规则本身，当 $\sqrt{\hat{v}_k} \ll \varepsilon$ 时，AdamW 更新自然退化为 $-\eta\hat{m}_k/\varepsilon$，微弱残差重新按真实梯度大小只走极小步，而活跃参数仍保留正常的自适应更新。</p>
+<p>因此只需要把 $\varepsilon$ 调高到高于未采样残差噪声、低于真实有效梯度的区间（M4 线上统一设在 $10^{-7}\sim 10^{-6}$ 量级），就能利用 AdamW 分母自带的阻尼作用抑制 lm_head 的未采样行漂移，同时压低 embedding 和各层 RMSNorm 上的微弱残差更新。</p>
+<p>在同一套代码 RL 任务上只改 adam_eps 一个超参做 replay 对比（从 $10^{-15}$ 调至 $10^{-6}\sim 10^{-5}$），AdamW 参数上由微弱信号导致的参数漂移减少了 <strong>98% 以上</strong>，跨领域评测上的死循环归零，多个 OOD benchmark 也出现了明显的正迁移涨分。</p>
+<p>另外，这也许和我们在训练里观察到的另一个实验现象有关（仅作基于训练日志的观察推测，并非严格的受控因果验证）：有时给死循环轨迹保留负向惩罚，训练中偶发的少量循环会在几十步内自行回落，而如果直接把循环轨迹全部 mask 或 drop 掉，后续评测反而仍可能继续冒出死循环。</p>
+<p>从上面的分段梯度式子看，一种可能的解释是：导致 rare token 行缓慢抬高的间接残差发生在每条正常轨迹上，只有当某个词越过阈值真在一条轨迹里反复出现时，才触发了第一行（$k = y_t$）的强直接梯度项。只要该轨迹拿到负 advantage，直接项就会把这行权重猛推回去，而直接过滤坏轨迹可能恰好删掉了这一恢复信号。</p>
+<p>当然，组内负 advantage 只能压回已经出现的个别异常词，日常训练中惩罚循环只能作为兜底，根治还是要靠优化器端设好 $\varepsilon$，以及做好数据的清洗，产出一个更好的 base 模型。</p>
+<h3>Muon 动量与 MOPD 早期过冲</h3>
+<p>看完一维参数和词表上的 AdamW，再看负责主干二维矩阵的 <strong>Muon</strong>。</p>
+<p>Muon 先对经 Nesterov 修正的二维动量矩阵做归一化，再通过 Newton-Schulz 迭代把非零奇异值推向 1。不管原始梯度大小如何，Muon 每步的整体矩阵更新范数基本固定，不存在单个冷门坐标被放大成满步的问题，更新效果主要取决于动量矩阵在各方向上的梯度信噪比。</p>
+<p>在离线数据的 pretrain 和 SFT 里，Muon 默认动量 $\beta = 0.95$ 一直很稳。但直接带着 $\beta = 0.95$ 进入多领域 MOPD 时，前二三十步容易出现早期过冲：平均 logprob gap 起步后快速下探，恢复缓慢且稳态只能停在 $-0.060$ 附近。</p>
+<p>把第 $s$ 步某个主干矩阵收到的随机梯度拆成三项之和，就能看出两个具体原因：</p>
+<p>$g_s = \mu_s^{\mathrm{signal}} + \mu_s^{\mathrm{bias}} + \xi_s$</p>
+<p>这里 $\mu_s^{\mathrm{signal}}$ 是随 student 更新而转向的真实学习信号，$\mu_s^{\mathrm{bias}}$ 是微弱但方向固定的算子或系统偏差，$\xi_s$ 是零均值采样噪声：</p>
+<ul><li><strong>弱信号方向上的偏差凸显与噪声自相关。</strong>post-training 中主干大量矩阵并没有强领域信号，$0.95$ 的高动量把随机采样噪声 $\xi_s$ 压得过低，在固定范数的正交化操作下反而让微弱固定偏差 $\mu_s^{\mathrm{bias}}$ 凸显出来，同时高动量增强了纯噪声方向上相邻步更新的时间相关性，减弱了步间抵消，使多步随机游走累积位移增大。</li><li><strong>Semi-Async 滞后叠加 on-policy 缺乏拉回信号。</strong>叠加 <strong>Semi-Async</strong> 的几步旧权重滞后，过大的动量惯性在初期策略快速调整时容易冲过头。不同于离线 SFT 在固定数据上有往回拉的梯度，OPD 轨迹由 student 自己采样生成，一旦更新过冲使 student 偏离到低质量生成状态，冻结 expert 只在 student 新访问的状态上打分，缺乏把策略拉回正常分布的纠偏信号。</li></ul>
+<p>将 Muon 动量下调至 $\beta = 0.80$ 后，相邻步更新的相关性减弱，早期过冲基本消失，稳态平均 logprob gap 进一步收敛至 $-0.048$。在纯噪声主导的 64 层 MoE router 上，实测 100 步累积位移也降到了原来的 0.464 倍。</p>
+<p>继续把 $\beta$ 压到 $0.50$ 时，稳态收敛曲线与 $0.80$ 基本重合。这是因为 Muon 在正交化前采用了 <strong>Nesterov lookahead</strong>：设常规动量 $m_s = \beta m_{s-1} + (1-\beta)g_s$，实际送入 Newton-Schulz 迭代的矩阵 $u_s$ 为：</p>
+<p>$u_s = (1-\beta)g_s + \beta m_s = (1-\beta^2)g_s + \beta^2 m_{s-1}$</p>
+<p>当前步梯度 $g_s$ 的线性权重实际是 $1-\beta^2$ 而非 $1-\beta$。在 $\beta = 0.80$ 时，单步梯度已占 $36\%$ 的线性权重，在各步梯度噪声不相关、同方差且动量达到稳态的假设下，当前步噪声对正交化前 $u_s$ 的方差贡献已达 <strong>74%</strong>。有效历史记忆已经很短，这与本次实验中 $\beta = 0.50$ 和 $0.80$ 的稳态平台接近相符。</p>
+<p><img src="https://filecdn.minimax.chat/public/m4-rl-mopd/06-mopd-muon-momentum-1797401801006.png?x-oss-process=image/format,webp" alt="MOPD 训练中不同 Muon 动量系数下的平均 expert-student logprob gap 收敛曲线"></p>
+<p>MOPD 训练中不同 Muon 动量系数（β = 0.95、0.80、0.50）下的平均 expert-student logprob gap 收敛曲线</p>
+<h2>写在最后</h2>
+<p>和上一篇介绍的 Forge 系统架构放在一起看，我们在 M4 整个 post-training 周期里体会最深的一点是：<strong>大规模 RL 与 OPD 算法的研究，极度依赖一套稳定、可靠的底层 Infra</strong>。没有训推算子的严格对齐、高吞吐的异步调度与容错兜底，很多算法现象连真假都很难分辨，表面上看起来像是目标函数或数据出了问题，拆到底往往是底层的数值偏置或长尾噪声在作祟。</p>
+<p>也正因为如此，走到最后会发现很多事情其实是<strong>大道至简</strong>。从单领域 RL 沿用的 CISPO，到只算单个 sampled token、不做 centering 与 normalization 的最简 OPD，最终留在 M4 线上的核心公式只有寥寥几行。</p>
+<p>研发过程中我们也试过不少看起来更精巧的算法设计，但在近 3T 参数、FP4 低精度和几十万上下文的自采样闭环里，复杂的修补往往额外收益有限，反而容易引入新的分布扭曲与超参耦合。<strong>干净稳定的监督信号，稳健的训练 recipe，才是大规模 on-policy 训练真正跑出上限的关键。</strong></p>
+<p>站在 M4 的节点展望后续工作，沿着这条路还有不少值得继续深挖的问题：如何进一步消解几十个领域 expert 合入时的行为偏好拉扯、做出“超专家”的跨领域组合泛化，如何让模型摆脱显式档位依赖，按任务真实难度自发分配思考与交互预算，以及在当前训练周期仍未见能力饱和的背景下，继续向更长程的真实 Agent 环境推进 RL Scaling 的边界。</p>
+<p>如果你也认同这种算法与 Infra 深度咬合的研究方式，对大规模 Agent RL、蒸馏算法与低精度训练感兴趣，欢迎加入我们一起探索。</p>]]></content:encoded>
+    </item>
     <item>
       <title>我们在哥德巴赫猜想中让 M4 成为国模最高分</title>
       <link>https://www.minimax.cn/blog/m4-goldbach</link>
@@ -311,160 +467,53 @@
 <p>优化器采用 <strong>Muon</strong> 更新二维主干矩阵、<strong>AdamW</strong> 更新 Embedding、Norm 与 LM Head，我们在稳定性上重点做了两项调整。第一，on-policy 策略梯度中每个位置只有采中词带直接信号，其余二十万个未采样词表行均带有极微弱的 softmax 残差，沿用预训练/SFT 极小的 $\varepsilon$（如 $10^{-15}$）会把微弱残差按自身范数放大成满额步长，累积引发词表与 Norm 漂移及重复循环。将 AdamW 的 $\varepsilon$ 调高至残差噪声与有效梯度之间（如 $1\times 10^{-7}$），即可更主动地利用分母滤除背景残差并消除退化。第二，Muon 固定每步正交更新范数，默认动量 $\beta = 0.95$ 在 <strong>Semi-Async</strong> MOPD 动态分布下惯性过大且易放大微弱系统偏差，OPD 一旦因过冲掉进退化分布又缺乏离线恢复梯度。将动量下调至 $\beta = 0.80$（叠加内置的 Nesterov lookahead 后单步梯度已占 74% 方差能量）消除了早期过冲，稳态专家与学生的 logprob gap 从 $-0.060$ 进一步收敛至 $-0.048$。</p>]]></content:encoded>
     </item>
     <item>
-      <title>MiniMax-M4 的 RL 与 MOPD 背后：3T 规模下大道至简的算法配方</title>
-      <link>https://www.minimax.cn/blog/m4-rl-mopd</link>
-      <guid isPermaLink="true">https://www.minimax.cn/blog/m4-rl-mopd</guid>
+      <title>迈向芯片设计智能化，MiniMax 与四家 EDA 龙头企业达成战略合作</title>
+      <link>https://www.minimax.cn/blog/eda-chip-design</link>
+      <guid isPermaLink="true">https://www.minimax.cn/blog/eda-chip-design</guid>
       <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/0ea8e0938ea0&amp;lang=zh">中文</a></p>
-<p>在<a href="https://www.minimax.cn/blog/forge-v2">上一篇偏重系统的文章</a>里，我们介绍了 Forge 在万卡集群上的 rollout 调度、训推共享与容错设计。这篇回到算法与训练本身，展开聊聊 M4 的 post-training 是怎么组织和落地的。</p>
-<p>全文主要围绕两块内容展开：</p>
-<ul><li>单领域专家训练与 MOPD（Multi-Teacher On-Policy Distillation）的两阶段协作方式和两套核心训练算法的具体设计，</li><li>以及我们在近 3T 参数、FP4 低精度下跑大规模 on-policy 训练时踩过的一些坑与实验分析。</li></ul>
-<h2>算法配方</h2>
-<h3>为什么先拆专家，再做多阶段 MOPD</h3>
-<p>M4 的 post-training 采用“单领域专家训练 + MOPD”的两阶段路线。多个能力方向基于同一个 SFT checkpoint，并行通过 RL（有些方向也采用 RFT）训练各自的 expert，再通过 MOPD 把各条线的能力合入同一个主模型。</p>
-<p>技术报告里列出的覆盖 Coding、Terminal、Computer Use、Design、Science、Finance 等领域的 28 个 expert 是最终定版合入的一批。在实际研发周期里，先后参与过阶段性迭代、替换升级与合入的 expert 数量还要多得多。</p>
-<p>不把所有任务倒进同一个大锅里混训 RL，除了避免不同轨迹长度、sandbox 环境和 reward 尺度的任务互相干扰之外，更实际的原因是<strong>把各个方向的迭代节奏解耦开来，方便按阶段滚动合入</strong>。</p>
-<p>不同 Agent 方向的数据准备、环境稳定性和 verifier 建设进度很难保持同步。如果全部绑在同一个大 RL 实验里，某一个方向的 sandbox 异常或 reward 漏洞就会拖慢整体进度，中途新跑通的领域也很难临时接入。</p>
-<p>拆成独立 expert 之后，各方向可以按自己的节奏独立试错，MOPD 则分阶段滚动合入：老方向训出更强的版本可以直接换掉旧 expert，新跑通的方向随时接进下一阶段，合出来的更强 student 又能反过来作为后续迭代的新起点。</p>
-<p>从算力分布来看，整个周期里<strong>绝大部分算力</strong>都投入在各个领域 expert 的独立探索上，下游把多个 expert 合到一起的 MOPD 阶段本身要轻得多。关于 MOPD 为什么能跑得比较轻快，我们在下文 MOPD 一节再结合样本利用率和长尾控制具体展开。</p>
-<h3>单领域 Expert RL</h3>
-<h4>CISPO</h4>
-<p>在单领域 Expert RL 阶段，我们继续使用自研的 <strong>CISPO</strong> 算法，优化目标如下：</p>
-<p>$\begin{aligned} \mathcal{J}_{\mathrm{CISPO}}(\theta) = \mathbb{E}_{x,\;\{y_i\}_{i=1}^{G}\sim\pi_{\mathrm{roll}}}\Bigg[ &amp;\frac{1}{\sum_{i=1}^{G}|y_i|}\sum_{i=1}^{G}\sum_{t=1}^{|y_i|}\operatorname{sg}\!\Big[\min\big(r_{i,t}(\theta),\,c\big)\Big]      \cdot A_{i,t}\,\log\pi_\theta(y_{i,t}\mid x,y_{i,&lt;t}) \Bigg] \end{aligned}$</p>
-<p>公式里几个核心项的含义很直观：</p>
-<ul><li>$\{y_i\}_{i=1}^G$ 是行为策略 $\pi_{\mathrm{roll}}$ 对同一 prompt $x$ 采样生成的 $G$ 条轨迹，$A_{i,t}$ 是 advantage。</li><li>$r_{i,t}(\theta)=\pi_\theta(y_{i,t}\mid x,y_{i,&lt;t})/\pi_{\mathrm{roll}}(y_{i,t}\mid x,y_{i,&lt;t})$ 是 token 级重要性采样比（importance sampling ratio，简称 IS ratio），$c$ 是单侧 clip 上限。</li><li>$\operatorname{sg}[\cdot]$ 表示 stop-gradient，只拿裁剪后的重要性权重重缩放 policy gradient，不对其回传梯度。</li><li>外层按整组总 token 数 $\textstyle\sum_{i=1}^{G}|y_i|$ 做归一化，使同组内不同长度轨迹上的每个有效 token 等权。</li></ul>
-<p>CISPO 在我们前几代模型上已经做过充分验证，本身是一套成熟稳定的算法，放到 M4 的近 3T 规模和 Semi-Async 训练框架下依然能稳定支撑长程训练。</p>
-<h4>思考长度与交互轮数的联合惩罚</h4>
-<p>为了让模型在部署时能按需调节推理成本与效果的平衡，我们在训练中加入了多档位 <strong>Reasoning Effort</strong>（包含 low、medium、high、xhigh、max 五档）联合控制。</p>
-<p>最早我们只对整条轨迹的总思考 token 数 $\ell$ 施加随 effort 档位衰减的长度惩罚。</p>
-<p>跑完去翻轨迹时发现，只罚思考长度主要只压短了单轮内的思考，交互轮数 $n$ 基本没有降下来，模型倾向于把每一轮思考早早截断，继续靠多轮 tool call 和反复试错修改来推进任务。</p>
-<p>这样训出来的轨迹被切得很碎，总输出长度其实没省多少，用户的实际体感反而更慢。在真实的 Agent 使用场景里，每多一轮交互都意味着额外的命令执行、环境等待和长上下文处理开销，盲目试错堆叠轮次会直接拉长端到端的 wall-clock 完成时间。相比之下，真正对用户体验友好的交互模式应当是<strong>每轮尽量把问题想充分，后续只做必要的操作与修改</strong>。而且代码与 Agent 方向日常会在 MCode、Codex CLI、OpenCode、mini-SWE-agent 等不同 Agent Harness 上混训和测试，一旦换一套外部 Harness 评测，这种碎片化交互习惯的泛化性也会更差。</p>
-<p>因此我们把思考长度 $\ell$ 和交互轮数 $n$ 放在一起做联合惩罚，并在同一道题、同一 effort 档位构成的子组 $(x, b)$ 内减去组内低分位数 $q_\ell, q_n$ 作为相对 baseline：</p>
-<p>$r_{\mathrm{eff}} = -\min\!\left(C_{\max},\; k(b)\left(\frac{[\ell - q_\ell]_+}{L_{\mathrm{norm}}} + \gamma\,\frac{[n - q_n]_+}{N_{\mathrm{norm}}}\right)\right)$</p>
-<p>这里 $[z]_+ = \max(z, 0)$，$k(b)$ 随请求的 effort 档位升高而衰减，$L_{\mathrm{norm}}$ 和 $N_{\mathrm{norm}}$ 是归一化尺度，$\gamma$ 控制轮数项的相对权重，$C_{\max}$ 是最大扣分上限。式中有两处关键细节：</p>
-<ul><li><strong>减去组内低分位数基线。</strong>主要用于应对 Agent 轨迹普遍较重的长度拖尾，推迟扣分在 $C_{\max}$ 处的饱和，保留长尾区间内不同轨迹之间的扣分区分度。</li><li><strong>限制扣分上限 </strong>$C_{\max}$<strong>。</strong>我们将 $C_{\max}$ 控制在正负样本的原始 reward 间隔以内（比如二值成败 reward 下取 $C_{\max} &lt; 1$），保证做对的轨迹加上效率扣分后总分依然高于做错的轨迹，只在同类样本内部鼓励更干脆的路径。</li></ul>
-<p>从同一个 checkpoint 分叉对比“只罚思考长度”与“思考长度 + 轮数联合惩罚”可以看到：加上轮数项后训练 reward 继续上升，总交互轮数明显下降，而留下的每一轮平均输出 token 数反而有所增加，说明模型更倾向于在单轮内完成更充分的思考和修改。</p>
-<p>在 DeepSWE v1.1 的 mini-SWE-agent 和 OpenCode 两套 Harness 评测上，五个 effort 档位也都以更短的输出长度拿到了更高的通过率。</p>
-<p><img src="https://filecdn.minimax.chat/public/m4-rl-mopd/01-reasoning-effort-joint-penalty-1797401801001.png?x-oss-process=image/format,webp" alt="只罚思考长度与“思考长度 + 交互轮数”联合惩罚的训练动态与 Pareto 曲线对比"></p>
-<p>只罚思考长度与“思考长度 + 交互轮数”联合惩罚的训练动态对比（a–d），以及在 DeepSWE v1.1 双 Harness 五档位下的长度-通过率 Pareto 曲线（e–f）</p>
-<h3>MOPD 合入与扩长度训练</h3>
-<h4>OPD 的优化目标与 Sampled-Token 信号</h4>
-<p>进入多专家合入阶段后，先交代一下 OPD 本身在优化什么，以及它为什么能直接复用上面那套 RL 框架。</p>
-<p>传统蒸馏让 student 在 teacher 写好的轨迹上做 SFT，训练时看到的永远是 teacher 的前缀。部署时 student 却要接着自己写出的前缀往下生成，一旦早期偏离，后续就落在训练没覆盖过的上下文上，误差逐步累积（exposure bias）。OPD 改由 student 自己在环境里 rollout，expert 只在 student 实际走到的前缀上打分，训练分布与使用时的分布保持一致。</p>
-<p>在 student 采样访问到的每一个上下文状态 $(x, y_{&lt;t})$ 上，我们的目标是让当前位置的 student 条件分布 $\pi_\theta(\cdot\mid x,y_{&lt;t})$ 逼近该样本对应的冻结 expert 分布 $\pi_E(\cdot\mid x,y_{&lt;t})$ ，标准做法是最小化逐位置的 reverse KL：</p>
-<p>$\begin{aligned} &amp;D_{\mathrm{KL}}\!\big(\pi_\theta(\cdot\mid x,y_{&lt;t}) \parallel \pi_E(\cdot\mid x,y_{&lt;t})\big)   = \sum_{y=1}^{V} \pi_\theta(y\mid x,y_{&lt;t})\,\log\frac{\pi_\theta(y\mid x,y_{&lt;t})}{\pi_E(y\mid x,y_{&lt;t})} \end{aligned}$</p>
-<p>固定前缀 $(x,y_{&lt;t})$，对当前步的 reverse KL 关于参数 $\theta$ 求负梯度，并利用概率归一化的导数恒等式 $\textstyle\sum_y \nabla_\theta\pi_\theta(y\mid x,y_{&lt;t}) = \nabla_\theta 1 = 0$，可以直接写成在 student 自身分布上的采样期望：</p>
-<p>$\begin{aligned} -\nabla_\theta D_{\mathrm{KL}}\!\big(&amp;\pi_\theta(\cdot\mid x,y_{&lt;t}) \parallel \pi_E(\cdot\mid x,y_{&lt;t})\big) \\ = \mathbb{E}_{y_t\sim\pi_\theta}\!\Big[ &amp;\big(\log\pi_E(y_t\mid x,y_{&lt;t}) - \log\pi_\theta(y_t\mid x,y_{&lt;t})\big) \cdot \nabla_\theta\log\pi_\theta(y_t\mid x,y_{&lt;t}) \Big] \end{aligned}$</p>
-<p>上式和 policy gradient 在形式上完全一致，这解释了为什么 sampled token 上的 expert-student logprob gap 可以直接充当逐 token 的蒸馏信号。</p>
-<p>落到实际线上训练时，样本和 student logprob 来自带异步滞后的行为策略 $\pi_{\mathrm{roll}}$ 而非当前 $\pi_\theta$。我们在算法与系统实现上<strong>直接沿用了单领域 RL 的 CISPO 更新形式，唯一需要改动的就是 advantage </strong>$A_{i,t}$<strong> 的来源</strong>，即用 rollout 时记录的 logprob 构造 expert-student logprob gap，并对该 gap 与重要性采样比分别做裁剪，以控制异步训练中的极端更新。</p>
-<p>具体流程里，由 student 通过 $\pi_{\mathrm{roll}}$ 在环境里 rollout 生成轨迹，每条样本路由给对应领域的冻结 expert 做一次 batched prefill，在采出的 token 上算出裁剪后的蒸馏 advantage 代入 CISPO 目标即可：</p>
-<p>$A_{i,t} = \operatorname{clip}\!\Big(\log\pi_E(y_{i,t}\mid x,y_{i,&lt;t}) - \log\pi_{\mathrm{roll}}(y_{i,t}\mid x,y_{i,&lt;t}),\;-c_A^-,\,c_A^+\Big)$</p>
-<p>有做 OPD 的同学可能会疑惑：为什么只在采出来的单个 token 上算信号，而不拉取全词表概率直接算解析 KL？</p>
-<p>一方面，在近 3T 模型、20 万词表外加数十个在线 expert 并发打分的规模下，计算并跨节点传输全词表 logits 的系统开销并不小。另一方面，从实验结果看也没有必要。依托足够大的全局 batch size、稳定的训推系统以及 robust 的 base 模型，只在 sampled token 上算 logprob gap 就已经能稳定训到 expert 水平，部分领域甚至略超单领域 expert。</p>
-<p>我们也对比过多种常见的 OPD 变体，包括把 top-k 候选 token 一并拉进来算、对蒸馏 advantage 做 batch 级 normalization 或 centering、给正负 advantage 设不对称权重等。实测在大规模多领域任务上带来的额外收益都很有限，最终线上一直保留上面不做 centering、不做 normalization，不引入额外复杂度的最简形式。</p>
-<p>保留上下界 clip 的作用，是挡住极值信号带来的过度梯度噪声。这类极值在采样偶然抽到小概率 token 时很常见，一旦 student 或 expert 在某个低概率候选词上给的概率极低，两者的 logprob 就会差出很大一截，clip 能避免个别长尾采样点给整步更新注入过大的方差。</p>
-<p>同时，相比常规的 Outcome reward RL，这套 MOPD 流程在样本利用和调度上还有几项很实在的加速：</p>
-<ul><li><strong>省去在线 Reward 评估。</strong>多轮 Agent RL 在 rollout 结束后往往还要在容器里跑测试集、做环境终态检查或调 judge 模型打分，既耗时又占 sandbox 资源。MOPD 的监督信号完全来自冻结 expert 的一次 prefill，不再对轨迹跑任务 reward，直接省掉了整个评估环节。</li><li><strong>几乎没有废组损耗。</strong>GRPO 类算法遇到组内全对或全错（zero_std）时算不出有效 advantage，整组采样只能丢弃，线上多个 RL 方向的 decode token 与实际训练 token 比值平均在 1.25 倍左右。MOPD 没有这层损耗，只要轨迹没报环境 error 就全部进训练，实测 student 生成的 token 有 <strong>97% 以上</strong>都进入了有效训练。</li><li><strong>训练早期截断与超时长尾回收。</strong>Outcome reward RL 很难中途掐断卡在复杂交互里的慢轨迹，因为没跑到终点的半截轨迹拿不到成败信号，而 MOPD 在每个 token 上都有 expert logprob，半截前缀本身就是完整的训练样本。我们在训练早期截断生成长度，并在 rollout 侧设置主动 timeout，直接截停超过 <strong>P99</strong> 阈值的最慢 1% 长尾轨迹、回收已完成前缀送进训练，大幅压低了等长尾的空转时间。</li></ul>
-<h4>Staged Horizon Expansion</h4>
-<p>在长上下文 Agent 任务的 MOPD 中，<strong>分阶段扩长度训练</strong>（Staged Horizon Expansion）是一项很关键的实践。</p>
-<p>面对在 192K 甚至 512K 窗口下经 RL 训出来的长程 expert，最直觉的做法是从头开满全长窗口跑蒸馏。但实际跑起来之后，全长起训不仅单步耗时很长，早期涨分也很慢，训到中途还容易被长尾噪声带偏，往往得硬堆大量步数往回拉。</p>
-<p>拆开不同截断长度实验的逐 token 日志后，会看到一处容易误导判断的统计假象：如果直接看整条轨迹的平均原始 logprob gap（即未裁剪的 $\log\pi_E - \log\pi_{\mathrm{roll}}$），长窗口实验算出来的全局均值表面上确实比短窗口更接近 0。</p>
-<p>但这并不是因为全长窗口在前段学得更好，而是因为同一条长轨迹里不同位置上 expert 与 student 的分布差异本来就不均匀。</p>
-<p>如下图所示，在一次 128K 多专家合入实验中按 context 位置分桶统计可以看到，expert 与 student 的差距主要集中在前段位置，往后随着历史交互上下文铺开，平均原始 logprob gap 明显收窄并趋于平缓，说明在该统计口径下后段位置上 student 与 expert 的预测本来就更接近。</p>
-<p>0–128K 长窗口的全局平均原始 logprob gap（-0.080）看起来比 0–32K 短窗口（-0.125）更接近 0，主要只是因为混入了大量 gap 更小的后段 token，短窗口实验在 0–32K 上的 gap 也与 -0.125 相当。一旦按相同的 context 位置对齐比较，全长起训在共享前缀上与短窗口截断训练的平均原始 logprob gap 几乎重合。</p>
-<p><img src="https://filecdn.minimax.chat/public/m4-rl-mopd/02-context-pos-logprob-gap-1797401801002.png?x-oss-process=image/format,webp" alt="不同上下文位置上的 expert-student log-probability gap 均值对比"></p>
-<p>不仅如此，过早放开全长还会引入明显的 <strong>Context Drift</strong>。MOPD 的轨迹由 student 自己 rollout 生成，冻结 expert 只在 student 走出的上下文后面打分。训练初期 student 能力还弱于 expert，前几轮微小的动作偏差和 tool 返回差异会在后续几十轮交互中不断累积放大，走到长程尾段时上下文往往已经偏离了 expert 自己 rollout 会进入的状态分布（OOD）。</p>
-<p>在这些 OOD 尾段上，expert prefill 给出的 logprob 差值带有系统性的 context bias，再加上按 token 聚合 loss 时撞到长度上限的长轨迹权重更高，反而会稀释前半段干净的对齐信号。</p>
-<p>而从监督信号本身来看，OPD 提供的是逐 token 的稠密监督，截断后的短前缀本身就包含足够充分且有效的对齐信号，并不像 Outcome reward RL 那样必须跑完十几万 token 的完整轨迹才能拿到一次终局反馈。</p>
-<p><img src="https://filecdn.minimax.chat/public/m4-rl-mopd/03-context-drift-schematic-1797401801003.png?x-oss-process=image/format,webp" alt="全长起训导致的 Context Drift 与分阶段扩长度（Staged Horizon Expansion）示意图"></p>
-<p>因此面对长上下文 expert 时，我们会先截断在一个较短的窗口上跑第一阶段（比如 32K 或 64K，同时保留超长轨迹已完成的前缀），等短窗口分布拟合到位后再按需扩长。</p>
-<p>实际跑下来，到短窗口阶段收敛时，大部分 expert 的主体能力其实已经拟合到位，后续扩长主要只服务于少数依赖末尾验证与收尾动作的领域。由于此时前半段分布已经与 expert 对齐，放开窗口后轨迹不再容易跑偏，续训很少步数就能补齐尾段习惯。</p>
-<p>算力上的节省也非常明显。在 DeepSWE v1.1、ProgramBench 和 AutomationBench 的受控对比中，前缀阶段只用全长训练 <strong>10%–15%</strong> 的 GPU hours 就弥合了 <strong>80% 以上</strong>的分数差距，扩长后总计不到 <strong>40%</strong> 的算力便接近或略超单领域 expert。</p>
-<p>相比之下，从头全长训练在消耗超过 <strong>2.5 倍</strong>算力后，在 DeepSWE v1.1 和 ProgramBench 上仍未追平。</p>
-<p><img src="https://filecdn.minimax.chat/public/m4-rl-mopd/04-mopd-horizon-expansion-1797401801004.png?x-oss-process=image/format,webp" alt="分阶段扩长度（Staged Horizon Expansion）与全长起训在三项评测上的训练算力-分数曲线对比"></p>
-<p>分阶段扩长度（Staged Horizon Expansion）与全长起训（Full-length）在三项评测上的训练算力-分数曲线对比（竖虚线为扩窗时刻）</p>
-<h2>训练现象与机理分析</h2>
-<p>上面这套配方本身并不复杂，但要让它在近 3T 参数、FP4 低精度和长程 Agent 环境里稳定跑起来，中间有不少坑。很多时候，训练曲线上一个看似异常的信号，背后并不是算法或数据出了问题，而是统计口径、数值精度或优化器设置在起作用。下面挑几个我们认为最值得分享的现象展开分析。</p>
-<h3>看似变差的 Gap 曲线</h3>
-<p>在观察 MOPD 训练曲线时，我们注意到一个有意思的现象。有些任务在开训前 30 步里，全局平均原始 logprob gap（即 $\log\pi_E - \log\pi_{\mathrm{roll}}$）不仅没有往 0 收敛，反而从 $-0.46$ 一路降到了 $-0.50$ 以下，单看总曲线似乎离 expert 越来越远。</p>
-<p>我们把 assistant 输出按结构标签切分为 reasoning（思考标签内部）、tool_call 以及占比不足 5% 的普通文本 content 分别统计曲线，结果发现每一个子段自身的 gap 全程都在平稳向 0 收敛，并没有哪一段在退化。</p>
-<p><img src="https://filecdn.minimax.chat/public/m4-rl-mopd/05-simpson-region-gap-1797401801005.png?x-oss-process=image/format,webp" alt="MOPD 前 28 步各区域与全局 log-probability gap 变化及 token 占比"></p>
-<p>全局均值下行其实是一个由 token 构成比例变化引起的<strong>辛普森悖论</strong>。tool_call 受 tool schema 和命令语法的强约束，初始 gap 只有自由发散的 reasoning 段的三分之一左右，而且很快就能对齐。</p>
-<p>随着 student 在训练早期逐渐学到 expert 更深入的思考方式，单轮思考长度明显拉长，使固定截断窗口内高差距 reasoning 段的 token 占比上升，挤出了一部分低差距的 tool_call token，加权均值随之被拉低。</p>
-<p>这也直观反映出，在多轮 Agent OPD 中，受语法约束的 tool call 格式极易对齐，真正拉开差距并提供主要学习信号的，始终是思考标签内部高自由度的 reasoning 与规划过程。</p>
-<h3>采样 Token 上的训推算子数值差异</h3>
-<p>上面的蒸馏信号 $A_{i,t}$ 与重要性采样比都依赖同一个前提：轨迹上的每个 token $y$ 先按 rollout 引擎的分布采样生成，随后在冻结 expert prefill 或 trainer 前向中由另一套算子重算 logprob。</p>
-<p>为了单独看清两套算子之间的数值差异会带来什么影响，先考虑最简单的同权重自比对情形。固定任意上下文前缀，记实际产生采样 token 的分布为 $p_{\mathrm{roll}}(y)$（计入采样 temperature 后的归一化概率，且两侧记录的均为同一口径下的归一化 logprob），prefill 或训练前向重算得到的归一化分布为 $p_{\mathrm{recomp}}(y)$。</p>
-<p>如果两侧在 GEMM 归约顺序、router 权重乘算位置或稀疏注意力选块精度上有一点细微差异，直觉上很容易以为 rounding 误差有正有负，求平均就抵消了。</p>
-<p>但只要我们是在<strong>按 </strong>$p_{\mathrm{roll}}$<strong> 采样选中的 token</strong> 上计算重算 logprob 与采样 logprob 之差，它的期望就一定小于等于 0。对 $u = p_{\mathrm{recomp}}(y)/p_{\mathrm{roll}}(y)$ 代入基础不等式 $\log u \le u - 1$（仅当 $u = 1$ 时取等），再利用两个分布各自的概率归一化 $\textstyle\sum_y p(y) = 1$，可以直接推出：</p>
-<p>$\begin{aligned} \mathbb{E}_{y\sim p_{\mathrm{roll}}}\!\big[\log p_{\mathrm{recomp}}(y) - \log p_{\mathrm{roll}}(y)\big] &amp;= \sum_{y=1}^{V} p_{\mathrm{roll}}(y)\,\log\frac{p_{\mathrm{recomp}}(y)}{p_{\mathrm{roll}}(y)} \\[4pt] &amp;\le \sum_{y=1}^{V} p_{\mathrm{roll}}(y)\!\left(\frac{p_{\mathrm{recomp}}(y)}{p_{\mathrm{roll}}(y)} - 1\right) \\[4pt] &amp;= \sum_{y=1}^{V} p_{\mathrm{recomp}}(y) - \sum_{y=1}^{V} p_{\mathrm{roll}}(y) = 0 \end{aligned}$</p>
-<p>上式左端其实就是 $-D_{\mathrm{KL}}(p_{\mathrm{roll}}\parallel p_{\mathrm{recomp}})$。</p>
-<p>换个微扰视角也能看得很直观。令 $\log p_{\mathrm{recomp}}(y) = \log p_{\mathrm{roll}}(y) + \delta(y)$。由于重算分布本身的概率和为 1（即 $\textstyle\sum_y p_{\mathrm{roll}}(y)e^{\delta(y)} = 1$），对指数项做二阶泰勒展开 $\textstyle e^{\delta} \approx 1 + \delta + \frac{1}{2}\delta^2$ 后可得：</p>
-<p>$\mathbb{E}_{y\sim p_{\mathrm{roll}}}\!\big[\delta(y)\big] \approx -\frac{1}{2}\,\mathbb{E}_{y\sim p_{\mathrm{roll}}}\!\big[\delta(y)^2\big] \le 0$</p>
-<p>也就是说，在同权重自比对下，只要两侧算子算出的分布不是逐位一致（$p_{\mathrm{recomp}} \neq p_{\mathrm{roll}}$），哪怕底层的逐词扰动看起来有正有负，一旦落到按 $p_{\mathrm{roll}}$ 采中的 token 上重算，期望就严格为负，变成一个靠加大 batch size 消不掉的单向负偏移。</p>
-<p>同权重实验表明，在语法约束强的常规多轮任务上这层负 gap 只有 $-0.01$ 左右，但到了几万 token 的长上下文或经过长程 RL 高度锐化的分布上，微小的量化舍入一旦翻动中间层的 top-k 专家路由或稀疏注意力选块，算子差异足以产生放大数倍的可测负 gap。在线 MOPD 中，真实 expert 与 student 权重不同，算子误差本身的符号不再有上述单向保证，但这类数值差异同样会混入 expert-student logprob gap 与训练侧的重要性采样比。</p>
-<p>这也是为什么进入超低精度训练之前，底层必须先把 batch invariance 与训推算子对齐打牢，<strong>稳定的 MOPD 训练离不开一套可靠的底层 Infra 系统</strong>。</p>
-<h3>FP4 低精度下的 RL 训练</h3>
-<h4>全链路 QAT 配置</h4>
-<p>为了对齐线上推理部署精度并吃满硬件吞吐，M4 从 1M 长上下文 mid-training 阶段起就开启了 <strong>QAT</strong>，并在 SFT、Expert RL、MOPD 和线上 serving 中全程保持同一套量化方案。</p>
-<p>在 2.74T 总参数（每 token 激活 66B，每层 MoE 含 1 个 shared expert 和 384 个 routed expert）中，占总参数 <strong>98% 以上</strong>的 routed expert 线性层全部采用 <strong>FP4</strong>。</p>
-<p>注意力投影、前几层 dense MLP、shared expert 等线性层以及 MSA2 稀疏注意力主分支的 Q/K/V 均采用 <strong>FP8</strong>，MSA2 Indexer 的 Q 与 K 则经 <strong>FP4</strong> 量化后再反量化回 BF16 计算选块分数，线性层反向传播统一拿反量化后的前向张量跑 BF16 GEMM，与量化前向保持一致。</p>
-<h4>被量化格点吞掉的微小更新</h4>
-<p>刚切到 FP4 跑低精度 RL 训练时，我们在好几个领域都观察到同一个现象：训练前二十步的涨分速度明显慢于高精度 baseline，entropy 和 PPL 也几乎不动。</p>
-<p>拆开 checkpoint 逐层核对权重（剔除正负零符号翻转与专家矩阵共享 global_scale 微调带来的末位抖动，只统计真实的 4-bit 码字跳变）之后，原因直接指向了 FP4 稀疏的量化格点。</p>
-<p>FP4（E2M1）除符号位外共有 8 个非负离散档位（含 0，对应 7 个正数幅值），实际格点间距随相邻码字和缩放因子而变，在所测模型权重上的典型量级约为 $10^{-3}$。而 on-policy RL 与 MOPD 的 learning rate 远低于 SFT，单步在 FP32 master weights 上产生的更新通常只有 $10^{-5}$ 量级。</p>
-<p>如果训练从已经量化 rounding 过的低精度权重冷启动，所有参数一开始恰好落在离散可表示值上，初始量化余量为 0。尽管优化器里的 FP32 master weights 每一步都在正常累积更新，但在固定 scale 下，前几十步里绝大多数 routed expert 的累积位移仍未越过朝该方向的相邻舍入边界。</p>
-<p>每次向 rollout 同步权重时，这些微小更新又被 rounding 退回原可表示值，主要是 BF16 的 lm_head 和 FP32 的 router 先把更新传了过去，直到跑够步数攒出越过相邻舍入边界的位移后，routed expert 才会批量跳变。</p>
-<p>这也顺带解释了低精度 RL 训练中途常见的一个现象：训练中段有时会遇到一段评测和 reward 看起来不怎么涨的平台期，很多时候并不是算法、数据或 reward 出了问题，而是单步参数更新幅度较小，master weights 正在格点内部持续积累动量和更新。</p>
-<p>只有等累积更新越过离散格点、真正改变 rollout 侧的量化权重之后，才能在生成行为与 reward 上看到涨点。从这个角度看，给足步数和算力去做 <strong>RL Scaling</strong>，在低精度训练中尤为必要。</p>
-<p>为了减轻冷启动阶段的舍入死区，各领域按实测效果启用了两项改进：</p>
-<ul><li><strong>加载高精度 SFT master weights 起训。</strong>直接保留 SFT 结束时落在相邻可表示值之间的量化残差，避免所有参数从离散可表示值上零残差起步。</li><li><strong>权重同步开启 Stochastic Rounding。</strong>在将 master weights 同步为推理侧 FP4 权重时，按权重落在相邻格点间的距离比例做概率取整，让小于一个格点间距的微小更新在期望上无偏传到 rollout 侧，早期的收敛响应随之恢复正常。</li></ul>
-<h3>AdamW ε 与未采样词的残差漂移</h3>
-<h4>从稀疏词遗忘到 On-Policy 残差放大</h4>
-<p>在优化器配置上，M4 用 <strong>Muon</strong> 更新语言主干的二维矩阵，用 <strong>AdamW</strong> 更新 embedding、各层 RMSNorm 和输出层 lm_head（形状为 $V \times H$，即词表大小乘以 hidden size）等其余参数。</p>
-<p>关于 lm_head 在 post-training 阶段为什么格外脆弱，<a href="https://www.minimax.cn/blog/sparse-token-forgetting-investigation">我们在此前关于稀疏词遗忘的技术博客中分享过一次排查经历</a>。当时社区反馈早期模型明明答得出“马嘉祺”的所属团体和出道时间等背景信息，但在生成时却始终吐不出被词表合并成单个低频 token 的“嘉祺”，同时在日语对话中偶尔会混入其他语种碎片。</p>
-<p>当时对比 pretrain 与 SFT 前后的各层权重发现，输入侧的 embed_tokens 几乎没变，因为只有某个 token 真出现在输入里时它的 embedding 才会收到梯度，模型的理解能力自然完好无损。</p>
-<p>问题全出在输出侧的 lm_head 上。由于每个生成位置都要在全词表上做 softmax 归一化，那些在 pretrain 里学好、但在 post-training 数据里几乎不出现的低频 token（包括低频人名与大量网页套话 token），在 SFT 中依然每步都在接收更新扰动并发生大幅向量漂移，既挤压了邻近低频中文词的生成概率，也搅乱了跨语种词向量的边界。</p>
-<p>到了 on-policy RL 与 MOPD 阶段，每个生成位置上的直接监督集中在采样抽中的那 1 个 sampled token 上，其余词表位置收到的都是 softmax 归一化残差，而这套机制遇上 AdamW 的自适应分母，就会对低频词产生明显的漂移放大效应。</p>
-<p>设位置 $t$ 的 hidden state 为 $h_t$、采中的 token 为 $y_t$、advantage 为 $A_t$，略去重要性权重与归一化系数后，该位置策略损失 $-A_t\log\pi_\theta(y_t\mid x,y_{&lt;t})$ 对 lm_head 第 $k$ 行 $w_k$ 的梯度按是否被采中分成两项：</p>
-<p>$g_{t,k} = \begin{cases} -A_t\big(1 - \pi_\theta(y_t\mid x,y_{&lt;t})\big)h_t, &amp; k = y_t \\[6pt] +A_t\,\pi_\theta(k\mid x,y_{&lt;t})\,h_t, &amp; k \neq y_t \end{cases}$</p>
-<p>20 万词表里，每个位置上只有被采中的那 1 个词（$k = y_t$）拿到第一行的直接信号，而低频 <strong>rare token</strong>（$\pi_\theta(k\mid x,y_{&lt;t}) \ll 1$）在有限 batch 中很少拿到直接项，却会在大量生成位置上反复收到第二行带着极小因子 $\pi_\theta(k\mid x,y_{&lt;t})$ 的 softmax 残差。</p>
-<p>跨位置与多步聚合后，由于各位置的 $A_t$ 与隐状态 $h_t$ 相关（无论是 OPD 中优势信号随上下文变化，还是 Outcome reward RL 中正负样本的 $h_t$ 分布不对称），这些残差并不会完全正负抵消，而是可能在某些坐标方向上持续同向累积。</p>
-<p>如果用普通 SGD，rare token 的系数 $\pi_\theta(k\mid x,y_{&lt;t})$ 极小，这点残差很难推得动权重。真正把持续同向的微弱残差放大成可观参数漂移的，是 AdamW 的更新规则（按坐标计算，略去解耦权重衰减）：</p>
-<p>$\Delta w_k = -\eta\,\frac{\hat{m}_k}{\sqrt{\hat{v}_k} + \varepsilon}$</p>
-<p>在很少被采中的 rare token 行上，由历史 batch 梯度累积出的一阶矩 $\hat{m}_k$ 和二阶矩开方 $\sqrt{\hat{v}_k}$ 量级都很小。实测 lm_head 全表超过九成坐标的 $\sqrt{\hat{v}_k}$ 都小于 $3\times 10^{-7}$，rare token 行中位数更是低至 $10^{-12}$ 量级。</p>
-<p>当沿用 pretrain 习惯的 $\varepsilon = 10^{-15} \ll \sqrt{\hat{v}_k}$ 时，$\varepsilon$ 基本不起阻尼作用，更新幅度对梯度的整体尺度不再敏感：符号正负抵消的坐标步长依然很小，但在残差持续同向的坐标上，$\hat{m}_k / \sqrt{\hat{v}_k}$ 会把极小的梯度幅值直接归一化放大。</p>
-<p>因此，哪怕原始梯度相差多个数量级（例如 $10^{-12}$ 量级的同向残差与 $10^{-3}$ 量级的常见词梯度），也可能产生同量级的自适应更新。上百步累积下来就会让一批与上下文无关的低频 token 发生可观的参数漂移、部分词 logit 被凭空抬高，在特定状态下偶然采中即触发多语种乱码与重复死循环。</p>
-<h4>5,000 行回退与调高 ε</h4>
-<p>早期我们在一个 <strong>400B 内部模型</strong>上用 $\varepsilon = 10^{-15}$ 跑 MOPD 训练时，就曾训出过这样一个出现大量死循环和 OOD 掉分的模型。</p>
-<p>在这个模型上，我们完全不动主干网络（全部注意力层、MoE expert、embedding 和 RMSNorm 一个参数不改），只把 lm_head 里相对起点 L2 位移最大的 <strong>5,000 行</strong>（占 20 万词表的 2.5%，<strong>不到全模型总参数的万分之一</strong>）退回训练前的初值。</p>
-<p>仅回退这 5,000 行 rare token 权重后，模型在通用办公与工具交互评测上的死循环率就从 <strong>33.0%</strong> 降到了 <strong>1.2%</strong>，掉分的 OOD benchmark 也几乎恢复到了正常水平（在另外用小 $\varepsilon$ 训出循环的 RL 模型上做同样的 5,000 行回退，循环也基本消失）。</p>
-<p>回到优化器规则本身，当 $\sqrt{\hat{v}_k} \ll \varepsilon$ 时，AdamW 更新自然退化为 $-\eta\hat{m}_k/\varepsilon$，微弱残差重新按真实梯度大小只走极小步，而活跃参数仍保留正常的自适应更新。</p>
-<p>因此只需要把 $\varepsilon$ 调高到高于未采样残差噪声、低于真实有效梯度的区间（M4 线上统一设在 $10^{-7}\sim 10^{-6}$ 量级），就能利用 AdamW 分母自带的阻尼作用抑制 lm_head 的未采样行漂移，同时压低 embedding 和各层 RMSNorm 上的微弱残差更新。</p>
-<p>在同一套代码 RL 任务上只改 adam_eps 一个超参做 replay 对比（从 $10^{-15}$ 调至 $10^{-6}\sim 10^{-5}$），AdamW 参数上由微弱信号导致的参数漂移减少了 <strong>98% 以上</strong>，跨领域评测上的死循环归零，多个 OOD benchmark 也出现了明显的正迁移涨分。</p>
-<p>另外，这也许和我们在训练里观察到的另一个实验现象有关（仅作基于训练日志的观察推测，并非严格的受控因果验证）：有时给死循环轨迹保留负向惩罚，训练中偶发的少量循环会在几十步内自行回落，而如果直接把循环轨迹全部 mask 或 drop 掉，后续评测反而仍可能继续冒出死循环。</p>
-<p>从上面的分段梯度式子看，一种可能的解释是：导致 rare token 行缓慢抬高的间接残差发生在每条正常轨迹上，只有当某个词越过阈值真在一条轨迹里反复出现时，才触发了第一行（$k = y_t$）的强直接梯度项。只要该轨迹拿到负 advantage，直接项就会把这行权重猛推回去，而直接过滤坏轨迹可能恰好删掉了这一恢复信号。</p>
-<p>当然，组内负 advantage 只能压回已经出现的个别异常词，日常训练中惩罚循环只能作为兜底，根治还是要靠优化器端设好 $\varepsilon$，以及做好数据的清洗，产出一个更好的 base 模型。</p>
-<h3>Muon 动量与 MOPD 早期过冲</h3>
-<p>看完一维参数和词表上的 AdamW，再看负责主干二维矩阵的 <strong>Muon</strong>。</p>
-<p>Muon 先对经 Nesterov 修正的二维动量矩阵做归一化，再通过 Newton-Schulz 迭代把非零奇异值推向 1。不管原始梯度大小如何，Muon 每步的整体矩阵更新范数基本固定，不存在单个冷门坐标被放大成满步的问题，更新效果主要取决于动量矩阵在各方向上的梯度信噪比。</p>
-<p>在离线数据的 pretrain 和 SFT 里，Muon 默认动量 $\beta = 0.95$ 一直很稳。但直接带着 $\beta = 0.95$ 进入多领域 MOPD 时，前二三十步容易出现早期过冲：平均 logprob gap 起步后快速下探，恢复缓慢且稳态只能停在 $-0.060$ 附近。</p>
-<p>把第 $s$ 步某个主干矩阵收到的随机梯度拆成三项之和，就能看出两个具体原因：</p>
-<p>$g_s = \mu_s^{\mathrm{signal}} + \mu_s^{\mathrm{bias}} + \xi_s$</p>
-<p>这里 $\mu_s^{\mathrm{signal}}$ 是随 student 更新而转向的真实学习信号，$\mu_s^{\mathrm{bias}}$ 是微弱但方向固定的算子或系统偏差，$\xi_s$ 是零均值采样噪声：</p>
-<ul><li><strong>弱信号方向上的偏差凸显与噪声自相关。</strong>post-training 中主干大量矩阵并没有强领域信号，$0.95$ 的高动量把随机采样噪声 $\xi_s$ 压得过低，在固定范数的正交化操作下反而让微弱固定偏差 $\mu_s^{\mathrm{bias}}$ 凸显出来，同时高动量增强了纯噪声方向上相邻步更新的时间相关性，减弱了步间抵消，使多步随机游走累积位移增大。</li><li><strong>Semi-Async 滞后叠加 on-policy 缺乏拉回信号。</strong>叠加 <strong>Semi-Async</strong> 的几步旧权重滞后，过大的动量惯性在初期策略快速调整时容易冲过头。不同于离线 SFT 在固定数据上有往回拉的梯度，OPD 轨迹由 student 自己采样生成，一旦更新过冲使 student 偏离到低质量生成状态，冻结 expert 只在 student 新访问的状态上打分，缺乏把策略拉回正常分布的纠偏信号。</li></ul>
-<p>将 Muon 动量下调至 $\beta = 0.80$ 后，相邻步更新的相关性减弱，早期过冲基本消失，稳态平均 logprob gap 进一步收敛至 $-0.048$。在纯噪声主导的 64 层 MoE router 上，实测 100 步累积位移也降到了原来的 0.464 倍。</p>
-<p>继续把 $\beta$ 压到 $0.50$ 时，稳态收敛曲线与 $0.80$ 基本重合。这是因为 Muon 在正交化前采用了 <strong>Nesterov lookahead</strong>：设常规动量 $m_s = \beta m_{s-1} + (1-\beta)g_s$，实际送入 Newton-Schulz 迭代的矩阵 $u_s$ 为：</p>
-<p>$u_s = (1-\beta)g_s + \beta m_s = (1-\beta^2)g_s + \beta^2 m_{s-1}$</p>
-<p>当前步梯度 $g_s$ 的线性权重实际是 $1-\beta^2$ 而非 $1-\beta$。在 $\beta = 0.80$ 时，单步梯度已占 $36\%$ 的线性权重，在各步梯度噪声不相关、同方差且动量达到稳态的假设下，当前步噪声对正交化前 $u_s$ 的方差贡献已达 <strong>74%</strong>。有效历史记忆已经很短，这与本次实验中 $\beta = 0.50$ 和 $0.80$ 的稳态平台接近相符。</p>
-<p><img src="https://filecdn.minimax.chat/public/m4-rl-mopd/06-mopd-muon-momentum-1797401801006.png?x-oss-process=image/format,webp" alt="MOPD 训练中不同 Muon 动量系数下的平均 expert-student logprob gap 收敛曲线"></p>
-<p>MOPD 训练中不同 Muon 动量系数（β = 0.95、0.80、0.50）下的平均 expert-student logprob gap 收敛曲线</p>
-<h2>写在最后</h2>
-<p>和上一篇介绍的 Forge 系统架构放在一起看，我们在 M4 整个 post-training 周期里体会最深的一点是：<strong>大规模 RL 与 OPD 算法的研究，极度依赖一套稳定、可靠的底层 Infra</strong>。没有训推算子的严格对齐、高吞吐的异步调度与容错兜底，很多算法现象连真假都很难分辨，表面上看起来像是目标函数或数据出了问题，拆到底往往是底层的数值偏置或长尾噪声在作祟。</p>
-<p>也正因为如此，走到最后会发现很多事情其实是<strong>大道至简</strong>。从单领域 RL 沿用的 CISPO，到只算单个 sampled token、不做 centering 与 normalization 的最简 OPD，最终留在 M4 线上的核心公式只有寥寥几行。</p>
-<p>研发过程中我们也试过不少看起来更精巧的算法设计，但在近 3T 参数、FP4 低精度和几十万上下文的自采样闭环里，复杂的修补往往额外收益有限，反而容易引入新的分布扭曲与超参耦合。<strong>干净稳定的监督信号，稳健的训练 recipe，才是大规模 on-policy 训练真正跑出上限的关键。</strong></p>
-<p>站在 M4 的节点展望后续工作，沿着这条路还有不少值得继续深挖的问题：如何进一步消解几十个领域 expert 合入时的行为偏好拉扯、做出“超专家”的跨领域组合泛化，如何让模型摆脱显式档位依赖，按任务真实难度自发分配思考与交互预算，以及在当前训练周期仍未见能力饱和的背景下，继续向更长程的真实 Agent 环境推进 RL Scaling 的边界。</p>
-<p>如果你也认同这种算法与 Infra 深度咬合的研究方式，对大规模 Agent RL、蒸馏算法与低精度训练感兴趣，欢迎加入我们一起探索。</p>]]></content:encoded>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/d8fb86ba918f&amp;lang=zh">中文</a></p>
+<p>今年以来，AI Agent 逐步深入各个专业工业场景，芯片设计是其中技术复杂度与知识密度最高的工程领域之一。从架构探索、电路与逻辑设计到多目标验证与物理实现，前沿模型有机会改变芯片研发的效率、方法乃至设计范式。</p>
+<p>但芯片研发高度依赖工业软件生态与严苛的物理约束。前沿模型要在真实研发流程中稳定发挥作用，需要打通三个关键环节：<strong>建立贴近工程约束的评测基准、将确定性工业软件接入强化学习训练环境，以及用真实的算力需求完成端到端验证。</strong></p>
+<p>过去几个月，我们 10x 团队联合一线芯片专家、高校科研团队与国产 EDA 企业，沿这条路径推进了系统实践：参与构建衡量模型芯片设计能力的科学评测体系，以此持续指导模型迭代；在工业软件闭环中，打通了模拟电路与商用 EDA 的自动化链路，并联合合作伙伴使用 M4 与国产 EDA 工具，完成了百万门级数字加速器从 RTL 到版图的全流程设计，并在两种 FPGA 平台上通过了硬件验证。</p>
+<h2><strong>构建评测基准与强化学习闭环</strong></h2>
+<p>我们启动芯片方向时，遇到的第一个问题是缺少有效的评测基准。通用代码榜很难直接映射到芯片设计。<strong>经过实测发现，在软件工程榜单（如 DeepSWE）上同分的模型，放到模拟电路设计里通过率可以相差近 30 个百分点。</strong>通用软件只需通过单元测试，芯片设计的结果却要同时满足器件物理模型、工艺温压偏差和多个互相牵制的电学指标等要求。数字侧公开 RTL 基准也存在规格残缺、测试过弱与数据污染等问题。基准本身存在偏差，高分就失去了参考意义。</p>
+<p>为此，MiniMax 10x Team 联合海内外 12 家学术单位的一线研究者，构建了长程模拟与混合信号评测基准 <strong>Analog Design Bench</strong>，<strong>相关论文已被 ICLR 2027 录用</strong>。基准包含 50 道原创题目，覆盖电源管理、运放与 OTA、信号链、数据转换、射频高速与接口驱动六大电路家族，从五管 OTA 延伸到 6-bit 100 MS/s 异步 SAR ADC、28 Gb/s CML 驱动与 2.4 GHz LNA，单题最高包含超过 2,000 项电学检查，涵盖多组 PVT 工艺角与 Monte Carlo 失配。</p>
+<p>评测基准详情：<a href="https://chipfirstexam.ai/">https://chipfirstexam.ai/</a></p>
+<p>评测基于开源 SKY130 工艺库与 ngspice 仿真器，采用双沙箱隔离机制。智能体在设计环境里有数小时自主迭代时间，交卷时只提交纯 SPICE 网表，进入完全隔离的隐藏验证器自动判分，禁止理想器件捷径，所有门控全过计为满分。</p>
+<p>对大模型厂商而言，它既能诊断能力短板，区分模型欠缺的是器件物理直觉还是长程规划，也能直接提供强化学习所需的可验证奖励；对芯片设计企业，它同步记录通过率、耗时与 API 成本，帮助团队判断哪些模块已经适合交给智能体提效；对学术界与开源社区，全开源工具链配合隔离验证，提供了一个公开、可复现的统一基准。</p>
+<p>这套基准也直观记录了模型能力的跃升速度。这 50 道题成型于今年 6 至 8 月，当时全球表现最好的模型通过率也只有 78.0%，不少模型停留在 10% 至 30% 区间；短短四个月内，全球已有前沿模型能在这套评测上拿到 100% 满分。随着现有题目逐渐逼近上限，我们计划在近期发布新版基准，进一步拉高电路规模与工程复杂度，保持评测的区分度。</p>
+<p>更重要的是，<strong>它验证了一种可扩展的方法论：只要明确工程师验收设计方案的标准，并通过专业工具自动验证，就有机会将更多真实的工程任务用于模型评测。</strong>顺着这套方法，MiniMax 内部团队已将评测体系横向扩展至数字前端、数字验证、数字中后端与封装测试，围绕功能正确性、可综合性、PPA 与验证覆盖率持续指导模型迭代。</p>
+<p>基准建好后，我们对 MiniMax 模型进行了测试：今年 6 月 MiniMax M3 的单次通过率只有 6.0%，10 月 M3.1-Flash 提到 24.0%，到 12 月 MiniMax M4 跃升至 88.7%，位列国产与开放权重模型第一。</p>
+<p>芯片的高质量训练数据难以从公开渠道获取。我们搭建了大规模强化学习数据自动合成管线：专家与算法团队一起复盘模型在仿真里的薄弱环节，定向合成全新任务并严格隔离评测题，让模型在沙箱里读取真实仿真与报错反馈持续迭代。目前团队已合成数以万计的长程设计任务，跑通了数字前端与模拟前端的强化学习闭环。</p>
+<p>分析超过 3,600 次小时级仿真运行后，我们有三项新的发现：</p>
+<ul><li><strong>绝大多数失败出在多约束电学收敛。</strong>全部失败轨迹中，语法或违规调用占比不到 1%，超过 98% 的失败在于多指标耦合与全 PVT 收敛。引入基于可验证电学奖励的强化学习后，相比监督微调阶段，通过率再拉升超过 30 个百分点，同时单题平均耗时压缩了约三分之一（从 97 分钟降至 66 分钟左右），说明模型学会了更高效的仿真诊断策略，减少了无效试错；</li><li><strong>文字版设计手册提升有限，决定上限的是基座能力与电路 IP 复用。</strong>对照实验显示，给模型外挂文字版设计手册或决策树，6 小时通过率变动只在几个百分点内，甚至可能干扰判断；而提供去参数化的参考拓扑蓝图（即电路 IP 复用），通过率可直接跃升近 20 个百分点。同样，同一模型在 5 种不同智能体框架下，2 小时分数差约 16 个百分点，放宽到 6 小时后收窄至 6 个百分点以内。短期提效靠脚手架，长程收敛最终靠基座自身的物理推理能力；</li><li><strong>孤立的垂直小模型很难支撑芯片设计全流程。</strong>电路设计同时考验器件物理、数学推导、编程与长程规划，强通用底座是前提。同代旗舰模型与小参数版本存在显著代差，先夯实前沿通用基座，再由专家构建可验证环境做领域强化学习，是眼下更走得通的路。</li></ul>
+<h2><strong>M4 在国产 EDA 中完成全流程验证</strong></h2>
+<p>开源沙箱适合做公开评测与算法验证，模型能否真正进产线还要看它能否驾驭商用 EDA。在华大九天的支持下，MiniMax 将涵盖模拟设计与数字全流程的 10 余款国产 EDA 工具接入训练环境，让模型直接从真实运行日志、仿真结果和验证报告中学习。</p>
+<p>在模拟芯片设计链路中，虽然技术社区和文献中有大量经典拓扑，但视觉识图点界面容易失真，转入商用 EDA 主要靠人工重新绘制。我们直接读取结构化电路清单，完成器件符号与工艺库映射后，由 M4 调用 PyAether 底层 API 自动建库、摆器件、还原朝向并连线；生成后强制执行数据库回读校验，逐项核对器件、朝向、端口网络与连线几何，任一不符直接拦截，最后衔接 ALPS 完成 DC、AC 与瞬态仿真。</p>
+<p>这套流程已将 9 大类（运放、电流镜、LDO、StrongARM 比较器、LC 振荡器、DAC、滤波器、SRAM 等）共 200 个开源模拟拓扑批量转化为 Aether 中具有可读性、可自动校验的工程原理图，平均每个电路仅需 8.5 秒，把散落的社区拓扑变成了商用平台里可直接复用和训练的工程资产。</p>
+<p><img src="https://filecdn.minimax.chat/public/minimax-eda-aether-01-1797914438386-1797916559114.png?x-oss-process=image/format,webp" alt="结构化拓扑经 PyAether 批量转入 Aether 工程原理图"></p>
+<p>结构化拓扑经 PyAether 批量转入 Aether 工程原理图</p>
+<p><strong>在链路更长的数字芯片设计中，我们直接以自身的长上下文推理算力需求作为设计目标。</strong>MiniMax 自研的稀疏注意力算法 MSA 在 109B 模型、1M 上下文下可将注意力计算量降低 28.4 倍，但分散访存与选块调度在通用 GPU 上并不占便宜，需要专用硬件把算法带来的计算缩减转化为实际能效提升。</p>
+<p>为了让 M4 能够独立完成一项数字电路设计任务，我们与华大九天、中科院计算所 ChipGPT 团队合作，将涵盖仿真、逻辑综合、布局布线、时序分析和物理验证等环节的七款国产 EDA 工具接入训练环境。训练从使用单个工具开始，随后逐步增加需要协同调用的工具数量，最终要求模型独立完成从 RTL 到物理版图的完整设计流程。</p>
+<p>在 MSA 加速器的设计中，由中科院计算所 ChipGPT 团队开展架构探索、性能评估与硬件方案转化，我们向 M4 提供了 MSA 算法论文和硬件架构说明。M4 通过 MiniMax Code 编写 RTL 代码和测试程序，自主调用上述工具，根据验证及时序分析报告反复修改设计，最终完成了百万门级加速器从 RTL 到基于浙江创芯 55 nm CMOS 工艺 ePDK 及开源标准单元库的物理版图。该设计实现了约 <strong>427.5 万逻辑门</strong>的集成规模，包含 <strong>212.7 万个标准单元</strong>和 <strong>184 块存储宏单元</strong>（含存储宏在内的总等效门数达 <strong>740.6 万</strong>），芯片版图面积 <strong>12.05 mm²</strong>、利用率 <strong>72.35%</strong>，在 1.2 V、100 MHz 条件下功耗为 <strong>308 mW</strong>。</p>
+<p>MSA 加速器设计展示</p>
+<p>硬件验证在两类 FPGA 平台（包括新禹思 VeriTiger-QV19P 等）上完成：100 MHz 主频下通过 <strong>4,920 万组</strong>测试激励且输出逐位一致，32K 上下文单层运算耗时 <strong>136 微秒</strong>。</p>
+<p>除了验证加速器本身的计算性能，我们进一步测试这款加速器的落地应用能力，让它真正参与一款大模型的推理。在这一阶段，我们选择了 MiniMax H3 进行验证，由 FPGA 上的加速器原型承担部分注意力计算，其余计算由 GPU 完成，成功生成了分辨率为 960×544、时长约 5.17 秒、包含双声道音频的真实视频。项目组评估显示，在 32K 上下文、相同延迟上限下，MSA 加速器方案的能效可达 NVIDIA RTX PRO 6000 Blackwell GPU 上所测 CUDA 实现的 7.86 倍。</p>
+<p><img src="https://filecdn.minimax.chat/public/minimax-eda-fpga-02-1797914438386-1797916562513.png?x-oss-process=image/format,webp" alt="FPGA 原型系统"></p>
+<p>FPGA 原型系统</p>
+<p>目前，Analog Design Bench 基于开源 130 nm 工艺库，仅评测电路网表的版图前仿真结果，尚未完全覆盖先进工艺下的复杂器件效应、物理版图设计及寄生参数提取后的仿真与签核。我们仍在完善评测体系，建立防污染私有测试集以降低数据污染风险，并逐步将评测拓展至商用 EDA 全流程。未来我们会把更多可以 Scaling 的成套方法，开源并放在 Chip First Exam 中。</p>
+<p>在工程侧，上述加速器的能效评估和硬件实测结果也有一定的适用范围。我们针对特定的稀疏注意力计算任务，在 32K 上下文和给定的延迟上限下进行评估，结果受工艺库和硬件原型配置的影响，不能直接推及其他场景。目前，我们在模拟和数字电路设计上的进展主要集中在前端及约束明确的任务上。如何处理先进工艺下复杂的寄生效应、完成全芯片物理实现并通过最终流片签核，是我们下一步探索的方向。</p>
+<h2><strong>国模、国芯与国产 EDA 协同</strong></h2>
+<p>行业常问“大模型变强后，会不会替代 EDA”？经过几个月的闭环实践，我们认为，生成越廉价，验证越值钱。大模型擅长理解意图、写脚本和在庞大方案空间里高速试错，但在百万到上亿门规模下，电路是否准确、时序是否收敛、规则签核等必须依靠工业级 EDA 的确定性计算把关。</p>
+<p>把国产商用 EDA 深度接进训练环境，正在形成清晰的双向协同：一方面，商用 EDA 的约束体系与运行日志，让模型在真实工程约束下持续收敛；另一方面，细粒度、开放可编程的底层接口支撑智能体以无头（headless）方式高频调用与自动化迭代，共同推动国产 EDA 加速走向 AI-Native。</p>
+<p>基于这些探索，我们与四家国产 EDA 企业达成战略合作：与华大九天共同研发芯片设计智能体，与概伦电子合作开展模拟芯片设计，与鸿芯微纳推进数字芯片设计，以及与芯和半导体探索芯片封装方案，共同推动大模型与工业软件的双向协同迭代。</p>
+<p><img src="https://filecdn.minimax.chat/public/minimax-eda-primarius-03-1797914438386-1797916568358.jpg?x-oss-process=image/format,webp" alt="MiniMax 与概伦电子战略合作签约仪式"><img src="https://filecdn.minimax.chat/public/minimax-eda-signing-04-1797914438386-1797916569005.jpg?x-oss-process=image/format,webp" alt="MiniMax 与鸿芯微纳战略合作签约仪式"></p>
+<p><img src="https://filecdn.minimax.chat/public/minimax-eda-empyrean-05-1797919982124.jpg?x-oss-process=image/format,webp" alt="MiniMax 与华大九天战略合作签约仪式"><img src="https://filecdn.minimax.chat/public/minimax-eda-xpeedic-06-1797914438386-1797916570355.jpg?x-oss-process=image/format,webp" alt="MiniMax 与芯和半导体战略合作签约仪式"></p>
+<p>（概伦电子高级副总裁但胜钊、华大九天副总经理吾立峰、鸿芯微纳高级副总裁兼 CTO 王宇成、芯和半导体总裁代文亮参加签约仪式）</p>
+<p>在真实的芯片研发流程里，顶层架构定义、任务边界划分、验收标准制定与最终流片签核依然由工程师主导；智能体扩大的是团队的试错带宽，让工程师在同样研发周期内验证更多架构设想，也让前沿算法更快沉淀为高能效专用硬件，推动国模、国芯与国产 EDA 形成正向循环。</p>
+<p>如果你是一线芯片设计专家，或有志于让 AI 赋能芯片设计，欢迎加入 MiniMax 10x Team（联系邮箱：<a href="mailto:10x@minimaxi.com">10x@minimaxi.com</a>）。期待与更多专业人士同行，共建芯片设计智能化的评测与工具底座，持续拓宽它的能力边界。</p>
+<p>Intelligence with Everyone.</p>
+<p><img src="https://filecdn.minimax.chat/public/minimax-eda-minimax-07-1797914438386-1797916564652.webp" alt="MiniMax 品牌动画"></p>]]></content:encoded>
     </item>
     <item>
       <title>MiniMax Research：重新思考软件保护的新范式</title>
@@ -2150,16 +2199,6 @@
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/db989fe6a80a&amp;lang=zh">中文</a></p>
 <h3>2025 年 08 月 28 日</h3>
 <ul><li>视频生成接口，MiniMax-Hailuo-02 首尾帧生成功能上线</li><li>新增参数“<strong>last_frame_image</strong>” string 类型，来控制视频结束帧画面</li><li>支持 768P（6s，10s），1080P（6s）</li></ul>]]></content:encoded>
-    </item>
-    <item>
-      <title>Speech-2.5</title>
-      <link>https://platform.minimax.cn/docs/release-notes/models#2025-%E5%B9%B4-8-%E6%9C%88-6-%E6%97%A5</link>
-      <guid isPermaLink="true">https://platform.minimax.cn/docs/release-notes/models#2025-%E5%B9%B4-8-%E6%9C%88-6-%E6%97%A5</guid>
-      <pubDate>Wed, 06 Aug 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=minimax/01ccd06a01b7&amp;lang=zh">中文</a></p>
-<h2>2025 年 8 月 6 日</h2>
-<h2>Speech-2.5</h2>
-<p>最新一代语音生成模型，支持更多语种，具备极高相似度声音表现</p>]]></content:encoded>
     </item>
   </channel>
 </rss>

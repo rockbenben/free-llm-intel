@@ -9,6 +9,82 @@
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-together_ai.en.xml" rel="self" type="application/rss+xml"/>
     <lastBuildDate>Mon, 21 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
+      <title>Together AI adds native SkyPilot support for GPU Clusters</title>
+      <link>https://www.together.ai/blog/skypilot-gpu-clusters</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/skypilot-gpu-clusters?li=1</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/63fead2cdcbe&amp;lang=en">English</a></p>
+<p>GPU Clusters</p>
+<p>Published 12/21/2026</p>
+<h1>Together AI adds native SkyPilot support for GPU Clusters</h1>
+<p>Connect a Together GPU Cluster to SkyPilot with one command and run training, RL, batch inference, and serving on it in minutes.</p>
+<ul><li>AuthorsVinamra Jain (Together AI), Romil Bhardwaj (SkyPilot), Hope Wang (SkyPilot)</li><li>Links in this article<a href="https://www.together.ai/gpu-clusters">Together GPU Clusters</a><a href="https://docs.together.ai/docs/skypilot-on-gpu-clusters">Together AI: SkyPilot Integration</a><a href="https://docs.skypilot.ai/en/latest/getting-started/installation.html#together-ai">SkyPilot: installation guide, Together AI</a><a href="https://docs.skypilot.ai/en/latest/examples/index.html">SkyPilot: examples library</a></li></ul>
+<p>Summary</p>
+<ul><li><strong>One command to connect.</strong> The Together CLI writes your cluster's kubeconfig context with one command, and SkyPilot schedules pods against it.</li><li><strong>InfiniBand in one line.</strong> Setting network_tier: best in a SkyPilot task gives multi-node jobs the InfiniBand devices and matching NCCL settings.</li><li><strong>gpt-oss fine-tuning recipes.</strong> SkyPilot's four recipes run on a Together cluster as is, from LoRA on two H100s to a full fine-tune on four 8×H200 nodes.</li><li><strong>Batch inference with SkyPilot Pools.</strong> A pool keeps workers ready, with libraries installed and the model downloaded, and hands them jobs from a queue.</li></ul>
+<p>We're excited to announce native <a href="https://skypilot.ai/">SkyPilot</a> support on Together GPU Clusters. Frontier AI teams can now connect a Together cluster to SkyPilot with one command and run training, RL, batch inference, and serving on it in minutes.</p>
+<p><a href="https://skypilot.ai/">SkyPilot</a> is the AI platform that brings fragmented compute together into one unified resource pool with advanced scheduling, observability and governance. It is used by top AI teams to manage their training and serving infrastructure, with deployments scaling past 10,000 GPUs.</p>
+<p>Together AI is the AI Native Cloud: a full-stack platform for inference, model shaping, and pre-training, built by the research team behind FlashAttention and the Together Kernel Collection. Together GPU Clusters provide managed and self-serve frontier GPU compute, offering NVIDIA H100 through B300 with InfiniBand, managed Kubernetes or Slurm, and on-demand, reserved, or preemptible capacity from 8 to 4,000+ GPUs.</p>
+<p>Together AI and SkyPilot give frontier AI teams GPU capacity that provisions in minutes and one interface to run it across every cluster and cloud they use.</p>
+<h2>Why SkyPilot + Together AI</h2>
+<p>AI teams take capacity wherever they can get it: many clusters, across hyperscalers and neoclouds, each with its own setup. Researchers lose time to per-cluster setup, and reserved GPUs sit idle between jobs.</p>
+<h3>Why SkyPilot users run on Together AI</h3>
+<p>Together GPU Clusters are self-serve from the console, CLI, API, or Terraform, and give SkyPilot workloads:</p>
+<ul><li><strong>Validated, frontier GPUs.</strong> Every node passes acceptance tests before the cluster is handed over, so the first SkyPilot job lands on validated hardware. Together GPU clusters offer NVIDIA H100 through B300 with InfiniBand and shared storage. Continuous health checks catch failing nodes, and automatic node remediation repairs or replaces them, keeping multi-day training on track.</li><li><strong>Managed orchestration and add-ons.</strong> Each cluster comes with managed Kubernetes or Slurm, with GPU and InfiniBand drivers already installed. You can turn on add-ons as needed: autoscaling, ingress for serving endpoints, Together Storage Accelerator (TSA) for cached models and datasets, built-in Grafana dashboards for observability, and OIDC sign-in with your identity provider.</li><li><strong>Flexible capacity in one cluster.</strong> Mix standard and preemptible nodes (preemptible at a 50% discount) in the same cluster, or reserve capacity for up to 90 days at a lower price for steady work.</li></ul>
+<h3>Why Together AI customers use SkyPilot</h3>
+<ul><li><strong>Higher GPU utilization.</strong> Team quotas, queueing and priorities keep reserved GPUs busy, and autostop returns idle GPUs to the next job in the queue. You can also share one cluster across teams and across training and inference. Interruption-tolerant jobs such as sweeps, evals, and batch inference can run on Together's preemptible nodes at half the standard rate, while critical work stays on standard nodes.</li><li><strong>Faster time-to-value, with no Kubernetes or Slurm learning curve.</strong> A new Together cluster runs its first job minutes after it is provisioned. The same SkyPilot YAML scales from one GPU to multi-node InfiniBand training, with no Kubernetes manifests to write.</li><li><strong>One platform for all your compute.</strong> Teams with Together clusters in several regions use them as one pool. SkyPilot sends each job to a cluster with free GPUs and falls back to another region when one is full. Together clusters are also managed alongside every other cluster and cloud your organization holds, through one interface. SkyPilot is BYOC: workloads, code, and data stay in your own clusters.</li></ul>
+<h2>How it works</h2>
+<p>SkyPilot reaches a Together GPU Cluster through its kubeconfig context. Together's CLI writes that context into <code>~/.kube/config</code>, and SkyPilot schedules pods against it.</p>
+<pre><code>uv pip install &quot;skypilot[kubernetes]&quot;
+tg clusters get-credentials [CLUSTER_ID] --set-default-context
+sky check k8s</code></pre>
+<p>From there, a task's <code>infra</code> field decides where it runs: <code>k8s</code> uses the current kubeconfig context, and <code>k8s/my-together-context</code> pins a specific cluster. Nothing else in the task changes between providers, which is what makes the <a href="https://docs.skypilot.ai/en/latest/examples/index.html">examples library</a> portable across them. A team already using SkyPilot elsewhere can move a workload to Together without changing it.</p>
+<h3>Example 1: InfiniBand in one line</h3>
+<p>Together clusters come with InfiniBand ready for Kubernetes: the NVIDIA network operator and RDMA device plugin are preinstalled, and the fabric is validated before the cluster is handed over. SkyPilot exposes it through the same field it uses on every provider:</p>
+<pre><code>resources:
+  accelerators: H100:8
+  image_id: docker:nvcr.io/nvidia/pytorch:24.07-py3
+  network_tier: best
+
+num_nodes: 2</code></pre>
+<p>‍<code>network_tier: best</code> asks each provider for its high-performance network. On Together, that means the InfiniBand devices and matching NCCL settings, so the same task file gets the right network on any cluster. The full example is in <a href="https://docs.skypilot.ai/en/latest/examples/performance/together_infiniband.html">Using InfiniBand in Together AI with SkyPilot</a>.</p>
+<pre><code>sky launch -c infiniband nccl_network_tier.yaml</code></pre>
+<p>NCCL all-reduce across two nodes of 8×H100 (as of 17th Dec 2026):</p>
+<table><thead><tr><th>Size (B)</th><th>Time (us)</th><th>algbw (GB/s)</th><th>busbw (GB/s)</th></tr></thead><tbody><tr><td>536870912</td><td>2407.5</td><td>222.99</td><td>418.12</td></tr><tr><td>1073741824</td><td>4524.3</td><td>237.33</td><td>444.99</td></tr><tr><td>2147483648</td><td>8787.5</td><td>244.38</td><td>458.21</td></tr><tr><td>4294967296</td><td>17327</td><td>247.88</td><td>464.77</td></tr><tr><td>8589934592</td><td>34462</td><td>249.26</td><td>467.36</td></tr></tbody></table>
+<p>Average bus bandwidth is 451 GB/s. The example also includes <code>nccl_no_ib.yaml</code>, which runs the same test over Ethernet for comparison.</p>
+<h3>Example 2: Fine-tune gpt-oss</h3>
+<p>The <a href="https://docs.skypilot.ai/en/latest/examples/training/gpt-oss-finetuning.html">gpt-oss fine-tuning recipes</a> run on a Together cluster as is:</p>
+<pre><code>git clone https://github.com/skypilot-org/skypilot.git
+cd skypilot/llm/gpt-oss-finetuning</code></pre>
+<p>LoRA on gpt-oss-20b is the smallest configuration, on two H100s:</p>
+<pre><code>sky launch -c gpt-oss-20b-lora gpt-oss-20b-lora.yaml --infra k8s</code></pre>
+<p>The same directory scales to a full fine-tune of gpt-oss-120b across four 8×H200 nodes:</p>
+<pre><code>sky launch -c gpt-oss-120b-sft gpt-oss-120b-sft.yaml --infra k8s</code></pre>
+<p>Four configurations ship in the recipe:</p>
+<ul><li><code>gpt-oss-20b-lora.yaml</code> (1 node, 2× H100)</li><li><code>gpt-oss-20b-sft.yaml</code> (1 node, 8× H100)</li><li><code>gpt-oss-120b-lora.yaml</code> (1 node, 8× H100)</li><li><code>gpt-oss-120b-sft.yaml</code> (4 nodes, 8× H200)</li></ul>
+<p>These recipes download weights from Hugging Face on every node. On Together GPU Clusters, Together Storage Accelerator (TSA) can cache model downloads inside the cluster, so repeat downloads don't go back to Hugging Face. See the <a href="https://docs.together.ai/docs/storage-accelerator">TSA docs</a> for setup.</p>
+<p>Each recipe writes checkpoints to <code>/checkpoints</code> and resumes from them. To keep checkpoints after the cluster is gone, mount a bucket or a Together shared volume at that path, as described in the <a href="https://docs.skypilot.ai/en/latest/reference/volumes.html">SkyPilot volumes docs</a>.</p>
+<p>Monitor a run with <code>sky status</code> and <code>sky logs &lt;cluster-name&gt;</code>, and release the GPUs with <code>sky down &lt;cluster-name&gt;</code>.</p>
+<h3>Example 3: Batch inference with SkyPilot Pools</h3>
+<p>Batch jobs such as offline inference, evals, and data processing often spend as much time setting up as computing. A <a href="https://docs.skypilot.ai/en/latest/examples/pools.html">SkyPilot Pool</a> keeps a set of workers ready, with libraries installed and the model downloaded, and hands them jobs from a queue. There is no container image to build, and no setup to repeat for every job.</p>
+<p><a href="https://github.com/skypilot-org/skypilot/tree/master/examples/pools_batch_inference">This example</a> classifies IMDB movie reviews with gpt-oss-20b on vLLM. Create a pool of two H100 workers:</p>
+<pre><code>cd skypilot/examples/pools_batch_inference
+sky jobs pool apply -p text-classify pool.yaml</code></pre>
+<p>Then split the dataset into 10 jobs. SkyPilot runs them on the warm workers two at a time and queues the rest:</p>
+<pre><code>sky jobs launch -p text-classify --num-jobs 10 classify.yaml
+sky jobs queue</code></pre>
+<p>Note that the example saves results to a cloud bucket by default. To keep them on the workers instead, follow the &quot;no bucket&quot; steps in its README. The same pool definition runs on any other cluster, and <code>sky jobs queue</code> shows jobs from all of them in one place. On Together GPU Clusters, Together Storage Accelerator (TSA) can cache model downloads inside the cluster, so new workers don’t download it from Hugging Face again.</p>
+<p>Release the GPUs with <code>sky jobs pool down text-classify</code>.</p>
+<h2>Get started in minutes</h2>
+<p>For teams running large GPU fleets, <a href="https://skypilot.ai/platform">SkyPilot Platform</a> adds a managed control plane with team and quota management, SSO and RBAC, and high availability.</p>
+<h2>Documentation</h2>
+<ul><li><a href="https://docs.together.ai/docs/skypilot-on-gpu-clusters">Together AI: SkyPilot Integration</a></li><li><a href="https://docs.skypilot.ai/en/latest/getting-started/installation.html#together-ai">SkyPilot: installation guide, Together AI</a></li><li><a href="https://docs.skypilot.ai/en/latest/examples/index.html">SkyPilot: examples library</a></li></ul>
+<p>Together GPU Clusters</p>
+<p>Run SkyPilot on Together GPU Clusters</p>
+<p>Connect a cluster to SkyPilot with one command and run training, RL, batch inference, and serving on it.</p>
+<p>Explore GPU Clusters</p>
+<h2>Related articles</h2>]]></content:encoded>
+    </item>
+    <item>
       <title>How we manage the lifecycle of ZDR prompts</title>
       <link>https://www.together.ai/blog/zero-data-retention</link>
       <guid isPermaLink="true">https://www.together.ai/blog/zero-data-retention?li=1</guid>
@@ -4790,32 +4866,6 @@ together beta endpoints get $ENDPOINT_ID
 <p>The biggest improvement came from giving Kimi visual inspiration through a custom MCP server. Once it could work from screenshots and design references, the pages became more readable, more structured, and more visually intentional.</p>
 <p>Combined with the lower cost, that makes open-source models a practical choice for this kind of workflow. If you can give the model stronger inputs and iterate cheaply, you can get surprisingly far.</p>
 <p>You can try open-source models like Kimi K2.7 Code in the <a href="https://api.together.ai/playground/moonshotai/Kimi-K2.7-Code">Together AI Playground</a>.</p>
-<h2>Related articles</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>Building trust in enterprise AI: Together AI earns ISO 27001…</title>
-      <link>https://www.together.ai/blog/iso-27001-2022-certification</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/iso-27001-2022-certification?li=1</guid>
-      <pubDate>Wed, 10 Jun 2026 00:00:00 +0000</pubDate>
-      <description>Full title: Building trust in enterprise AI: Together AI earns ISO 27001:2022 certification</description>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/31d067cccd3a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/31d067cccd3a&amp;lang=en">English</a></p>
-<p>Company</p>
-<p>Published 6/10/2026</p>
-<h1>Building trust in enterprise AI: Together AI earns ISO 27001:2022 certification</h1>
-<p>ISO 27001:2022 builds on our existing compliance program and reinforces our commitment to helping customers run production-grade AI workloads on secure, well-governed infrastructure.</p>
-<ul><li>AuthorsLisa Ruggiero, Derek Chamorro</li><li>Links in this article<a href="http://trust.together.ai">Trust Center</a></li></ul>
-<p>Summary</p>
-<p>Together AI has received an ISO 27001:2022 certification from A-LIGN Compliance and Security, Inc., an <a href="https://anab.ansi.org/">ANAB-accredited</a> certification body, confirming that our Information Security Management System (ISMS) meets the latest international standard for information security management. This milestone builds on our existing compliance program and reinforces our commitment to helping customers run production-grade AI workloads on secure, well-governed infrastructure.</p>
-<p>The certification reflects a comprehensive, multi-month assessment of how we manage risk, secure data, and continuously improve security across our organization and platform.</p>
-<h2>Scope of the certification</h2>
-<p>The ISO 27001:2022 certification is scoped to the ISMS supporting Together AI’s global platform, including the systems, processes, and controls that protect customer data and platform operations. This scope covers our corporate headquarters as well as the security of third‑party data centers that provide hosting and colocation services for Together AI’s infrastructure.</p>
-<h2>What ISO means for customers</h2>
-<p>ISO 27001:2022 is the leading international standard for establishing, implementing, maintaining, and continually improving an ISMS. By certifying our ISMS to this standard, an independent auditor has validated that Together AI systematically identifies information security risks, applies appropriate technical and organizational controls, and regularly reviews those controls for effectiveness.</p>
-<p>For customers running AI workloads on Together AI, the certification means stronger assurances around governance of sensitive information, access control, asset management, secure development practices, and incident response processes that protect the confidentiality, integrity, and availability of data processed on our platform. It also provides a widely recognized benchmark that your security, risk, and procurement teams can use when evaluating Together AI as a critical AI infrastructure provider.</p>
-<h2>Our approach to security and compliance</h2>
-<p>Achieving ISO certification is one part of a broader, defense‑in‑depth security program at Together AI. We combine secure-by-design infrastructure, rigorous access management, continuous monitoring, and formal policies and procedures so that security is embedded into how we design, build, and operate our AI platform.</p>
-<p>This certification complements our existing controls aligned with other industry frameworks such as SOC 2, which help customers in regulated industries adopt AI while meeting their compliance obligations. We will continue to evolve our ISMS and related programs to address emerging risks in AI systems, scaling our controls and governance as customers bring more sensitive and business-critical workloads to Together AI.</p>
-<p>Customers and partners can request additional security and compliance documentation, including a copy of the certificate and information about our ISO 27001 control environment, at <a href="http://trust.together.ai/">trust.together.ai</a>.</p>
 <h2>Related articles</h2>]]></content:encoded>
     </item>
   </channel>

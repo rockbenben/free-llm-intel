@@ -1,6 +1,6 @@
 # Google Gemini (Google AI Studio) 文章归档
 
-> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2026-12-20**（标题自动汉化、附发布日期与原文链接）。
+> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2026-12-23**（标题自动汉化、附发布日期与原文链接）。
 > 厂商：Google Gemini (Google AI Studio)（`google_gemini`） ｜ [返回订阅源总览](../llm-news-feeds.md)
 
 ## 订阅入口
@@ -118,7 +118,7 @@
 107. [发布了 Gemini 3.1 Pro Preview，这是我们新的 Gemini 3 系列家族的最新版本。](https://aistudio.google.com/docs/changelog#02-19-2026)（2026-02-19） <!--orig:Released Gemini 3.1 Pro Preview, our latest iteration in the new Gemini 3 series family.-->
 108. [弃用公告：以下型号将于 2026 年 6 月 1 日关闭：](https://aistudio.google.com/docs/changelog#02-18-2026)（2026-02-18） <!--orig:Deprecation announcement: The following models will be shut down June 1, 2026:-->
 109. [以下型号已被关闭：](https://aistudio.google.com/docs/changelog#02-17-2026)（2026-02-17） <!--orig:The following models are shut down:-->
-110. [在 gemini-3-pro-preview 和 gemini-3-flash-preview 中推出了对计算机使用工具的支持。](https://aistudio.google.com/docs/changelog#01-29-2026)（2026-01-29） <!--orig:Launched support for the Computer Use tool in gemini-3-pro-preview and gemini-3-flash-preview.-->
+110. [在 gemini-3-pro-preview 和 gemini-3-flash-preview 中推出了对计算机使用工具的支持。](https://aistudio.google.com/docs/changelog#01-29-2026)（2026-01-29） <!--orig:Launched support for the Computer Use tool in-->
 111. [更改了最新的别名：](https://aistudio.google.com/docs/changelog#01-21-2026)（2026-01-21） <!--orig:Changed the latest aliases:-->
 112. [弃用公告：以下型号将于 2026 年 2 月 17 日关闭：](https://aistudio.google.com/docs/changelog#01-15-2026)（2026-01-15） <!--orig:Deprecation announcement: The following models will be shut down February 17, 2026:-->
 113. [text-embedding-004 模型已被关闭。](https://aistudio.google.com/docs/changelog#01-14-2026)（2026-01-14） <!--orig:The text-embedding-004 model has been shut down.-->

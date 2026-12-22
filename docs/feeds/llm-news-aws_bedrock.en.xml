@@ -7,7 +7,505 @@
     <language>en</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-aws_bedrock.en.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 21 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>How SAP post-trained Amazon Nova for ABAP and proprietary en…</title>
+      <link>https://aws.amazon.com/blogs/machine-learning/how-sap-post-trained-amazon-nova-for-abap-and-proprietary-enterprise-code-with-amazon-nova-forge/</link>
+      <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/how-sap-post-trained-amazon-nova-for-abap-and-proprietary-enterprise-code-with-amazon-nova-forge/?li=1</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Full title: How SAP post-trained Amazon Nova for ABAP and proprietary enterprise code with Amazon Nova Forge</description>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/389e57709555&amp;lang=en">English</a></p>
+<h1>How SAP post-trained Amazon Nova for ABAP and proprietary enterprise code with Amazon Nova Forge</h1>
+<p>Large language models (LLMs) for code perform strongly on languages that are well represented in public training corpora and degrade sharply on those that are not, a skew that mirrors the distribution of open-source code rather than of code in production. This report describes a joint AWS–SAP engagement in which we post-trained and evaluated <a href="https://aws.amazon.com/blogs/aws/introducing-amazon-nova-2-lite-a-fast-cost-effective-reasoning-model/">Amazon Nova 2 Lite</a> in two different settings that public corpora cover only sparsely, corresponding to two distinct categories of “low resource.” The first is a genuinely low-resource language: ABAP, SAP’s proprietary programming language. ABAP has been in continuous production use for more than four decades and implements a substantial share of the world’s enterprise resource planning workloads. Yet it resides almost entirely in private corporate systems. Models that approach saturation on Python benchmarks frequently fail to produce ABAP that compiles. The second is a proprietary dialect of a high-resource, general-purpose programming language: the SAP Ariba codebase, built on two decades of internal frameworks, APIs, and conventions absent from public corpora. In the first case, the model lacks both the grammar and domain of the language. In the second, it knows the language but not the domain.</p>
+<p>The work was an experimental evaluation, not a production deployment or an assessment of production readiness. The findings are limited to the datasets and benchmarks used in the experiment.</p>
+<p>The engagement applied and refined three components: data preparation, a two-stage continued pre-training (CPT) and supervised fine-tuning (SFT) recipe, and a layered evaluation methodology for assessing whether CPT had imparted domain capability. The experience gained through the engagement informed SAP’s ongoing development of its broader <a href="https://www.sap.com/products/artificial-intelligence/ai-models/domain-models.html">domain models</a>.</p>
+<p>The collaboration produced the following principal results:</p>
+<ul><li>Substantial domain gains on a held-out SAP Ariba implementation evaluation dataset. Mean CodeBLEU increased from 0.362 to 0.643 and the LLM-judge pass rate from 10 percent to 35 percent (Figure 1).</li><li>Measurable ABAP capability gains on HumanEval-ABAP. The fine-tuned model improved approximately tenfold in single-shot pass rate, from 0.6 percent to 6.0 percent, and more than threefold with compiler feedback, from 4.9 percent to 16.5 percent (Table 2).</li></ul>
+<h2>The low-resource programming language problem</h2>
+<p>The business motivation is common in both settings. SAP is building an internal AI coding assistant that can help developers navigate large internal codebases, implement features consistent with house conventions, explain unfamiliar code, and shorten the onboarding period for junior engineers. Each of these functions requires a model that has internalized the domain: its APIs, classes, and architectural patterns, and, in the ABAP setting, the language itself.</p>
+<p>This is not a problem unique to SAP’s own engineers. Organizations running SAP software employ thousands of developers working in ABAP codebases and SAP-based implementations that are equally invisible to general-purpose models. SAP’s domain models are fine-tuned on the full depth of their proprietary knowledge so that AI can be useful out of the box in the languages and conventions enterprise developers actually work in.</p>
+<h2>Training methodology</h2>
+<p>Our training approach has two parts: preparing the domain data, and a two-stage recipe that uses that data. This section covers how we built the CPT and SFT datasets, and then how the two training stages fit together.</p>
+<h3>Preparing the training corpus</h3>
+<p>The CPT data consisted of raw source code, documentation, architecture notes, and SFT-style data. For CPT data preparation, we remove unwanted content such as copyright notices, license headers, generated markers, other metadata that could pollute training, and pack the data into 32K–64K token sequences to maximize training throughput. The SFT data consists of instruction-formatted pairs in the form of code implementation requests, code-explanation tasks, and general <a href="https://arxiv.org/pdf/2212.10560">self-instruct data</a>. For SFT data preparation, we filter out duplicates and samples that contain empty fields or exceed the context limit.</p>
+<p>Repository-level training has been adopted by recent code models. For example, <a href="https://arxiv.org/abs/2401.14196">DeepSeek-Coder</a> pre-trains on project-level samples and reports reduced cross-file completion performance when repository-level pre-training is removed. <a href="https://arxiv.org/abs/2409.12186">Qwen2.5-Coder</a> also introduces a dedicated repository-level stage after file-level pre-training.</p>
+<p>Repository-level training, <a href="https://arxiv.org/pdf/2207.14255">Fill-in-the-middle</a> (FIM) training data variants, and SFT data hygiene filters will be implemented in the next iteration of training.</p>
+<h3>A two-stage pipeline</h3>
+<p>The recipe is a two-stage post-training pipeline, applied in this work through <a href="https://aws.amazon.com/nova/forge/">Amazon Nova Forge</a>, though the approach is not specific to that program:</p>
+<ul><li><strong>CPT on raw domain text –</strong> This stage imparts domain knowledge: language syntax, internal APIs, coding conventions, and repository structure.</li><li><strong>SFT on instruction-formatted pairs –</strong> This stage sharpens assistant behavior on top of the knowledge introduced during CPT.</li></ul>
+<h2>The measurement problem: Verifying domain-knowledge acquisition</h2>
+<p>This was the most difficult problem of the engagement. General benchmarks can’t detect domain gains: a model can absorb an entire proprietary codebase without any movement in its HumanEval score. The naive domain evaluation of prompting the model to reproduce a held-out internal function and string-matching the output is misleading in both directions: it penalizes models that produce correct code written differently, and it rewards memorization over understanding.</p>
+<p>We converged on a layered evaluation stack, ordered from inexpensive and coarse to costly and precise. Each layer answers a distinct question, and together, these four layers provide a more robust and reliable evaluation by looking at model performance from different perspectives. For this experiment, the Ariba track focused on Layers 1–3, and the ABAP track focused on Layer 4. This allowed us to use the evaluation methods that were most relevant to each use case.</p>
+<ul><li><strong>Layer 1 — General-capability regression checks –</strong> HumanEval, IFEval, and perplexity on held-out CPT samples, run before and after every training run. These are inexpensive, fast, and efficiently detect degradation of general capability. They provide little to no information about domain learning.</li><li><strong>Layer 2 — Reference-similarity metrics –</strong> CodeBLEU computed against held-out reference implementations. Not a correctness measure, but a useful trend indicator across checkpoints: rising n-gram, abstract syntax tree (AST), and data-flow match scores indicate that the model’s output distribution is shifting toward the target codebase’s conventions.</li><li><strong>Layer 3 — LLM-as-a-judge with structured rubrics –</strong> A strong judge model scores generations on explicit dimensions: correctness (happy path, edge cases, likelihood of passing tests), structure (algorithmic alignment, modularity, entry-point signatures), closeness to reference, and adherence to style conventions. The judge also reports a count of critical failures. Dimension-level scores localize improvements that a single aggregate obscures.</li><li><strong>Layer 4 — Execution-based evaluation –</strong> Generated code is compiled and executed against unit tests in a sandbox. Pass rates over real execution constitute the ground truth for functional correctness. For ABAP, this required constructing a harness around a live SAP system (see Case study 2).</li></ul>
+<h3>Distinguishing knowledge from recall</h3>
+<p>A central insight emerged from the Layer 2 and Layer 3 results on the Ariba track. The CPT model selected appropriate control flow, structured solutions correctly, and explained subsystems accurately, indicating that it had acquired Ariba’s logic and architecture. However, it frequently produced incorrect API surface forms, including function names, parameter constants, and class paths. An evaluation based primarily on exact code matching would therefore have understated the knowledge acquired through CPT by conflating domain understanding with symbol recall.</p>
+<p>The distinction carries direct budgetary consequences. Exact symbol recall requires memorizing a moving target: internal APIs are added, renamed, and deprecated faster than any training cycle can track. This is precisely why production coding assistants pair a model with retrieval for surface forms rather than relying on parametric memory. The resulting division of labor is: CPT imparts domain understanding, SFT shapes output behavior, and relevant context retrieval supplies exact, current symbols at inference time. Evaluating solely through exact-match code generation risks directing additional CPT investment toward diminishing returns when the actual deficiency is a missing retrieval layer.</p>
+<h2>Case study 1: Proprietary enterprise (SAP Ariba)</h2>
+<p>We ran the Ariba track first, taking it from data preparation through CPT, SFT, and evaluation. We performed CPT on the Ariba corpus, starting from a post-trained Amazon Nova 2 Lite checkpoint, and then ran SFT on the three instruction categories.</p>
+<h3>General-capability retention</h3>
+<p>We assessed general-capability retention after each training stage using HumanEval and IFEval. Performance remained stable relative to the base checkpoint, with no evidence of catastrophic forgetting. Consequently, general-domain data mixing was not required for these runs.</p>
+<table><thead><tr><th><strong>Checkpoint</strong></th><th><strong>HumanEval pass@1</strong></th><th><strong>IFEval (prompt-level strict)</strong></th></tr></thead><tbody><tr><td>Amazon Nova 2 Lite (base)</td><td>86.0%</td><td>87.6%</td></tr><tr><td>Amazon Nova 2 Lite (base) + CPT</td><td>87.8%</td><td>88.0%</td></tr><tr><td>Amazon Nova 2 Lite (base) + CPT + SFT</td><td>87.2%</td><td>88.2%</td></tr></tbody></table>
+<p><em>Table 1. General-capability retention across training stages.</em></p>
+<h3>Domain-capability results</h3>
+<p>We evaluated both configurations on a 20-task Ariba code implementation benchmark using CodeBLEU and a rubric-based LLM judge. V1 used the original CPT corpus, whereas V2 took V1 and supplemented it with synthetically generated documentation-style data and SFT-style data.</p>
+<p><a href="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22304-1.png"><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22304-1.png" alt="Bar chart comparing CodeBLEU and pass rate across base, SFT, and CPT checkpoints on the SAP Ariba evaluation"></a></p>
+<p>Figure 1: SAP Ariba implementation evaluation on 20 held-out tasks. Base denotes the unadapted checkpoint evaluated through the same pipeline</p>
+<p>Three observations follow from Figure 1. First, the ordering is consistent with the recipe’s design: the base and base+SFT checkpoints are indistinguishable on domain content, where SFT alone did not improve the measured domain outcomes in this experimental setup. CPT improves structure and style, and CPT followed by SFT converts that knowledge into passing outputs. Second, the largest single improvement resulted from the addition of the V2 CPT data, raising CodeBLEU from 0.506 to 0.643, and the pass rate from 20 percent to 35 percent. Third, the halving of critical failures (from 85 to 42) is the most operationally relevant quantity. Within this evaluation rubric, it indicates a reduction in severe output failures.</p>
+<h2>Case study 2: ABAP and the construction of an execution-based benchmark</h2>
+<p>For the ABAP track, Layer 4 of the evaluation stack was the focus. Similarity metrics and LLM judges can’t determine whether ABAP compiles, and for a language the base model has scarcely encountered, compilation is the primary question. Because no execution-based ABAP benchmark existed for evaluating custom checkpoints, we built the evaluation harness ourselves.</p>
+<h2>HumanEval-ABAP: Execution-based scoring on a live SAP system</h2>
+<p>HumanEval-ABAP is an internally curated evaluation system built around 164 algorithmic programming tasks in the format introduced by the <a href="https://arxiv.org/abs/2107.03374">HumanEval benchmark</a>. The ABAP task translations and unit tests are drawn from the 180-task benchmark introduced in <a href="https://arxiv.org/abs/2601.15188">Benchmarking Large Language Models for ABAP Code Generation</a>. We retain its 164 HumanEval-derived tasks and exclude the 16 SAP-specific scenarios. Our contribution is an evaluation harness designed for custom model checkpoints: generated code is syntax-checked, activated, and unit-tested on a live SAP system. The harness records a tiered failure trajectory (class creation, syntax validation, activation, and unit-test execution) and supports iterative evaluation using compiler and test feedback. These diagnostics distinguish failures in output structure, ABAP syntax, interface adherence, and functional correctness, allowing evaluation results to inform subsequent training data development.</p>
+<p>Each model output is processed through the same lifecycle as human-written code:</p>
+<ul><li>Class creation in the system’s data dictionary (tier: create).</li><li>Source upload and syntax check by the ABAP compiler (tier: syntax).</li><li>Class activation — ABAP’s compile-link-publish step (tier: activate).</li><li>Installation and execution of the pre-written ABAP Unit test class (tier: tested). A sample scores 1.0 only if every test passes, and 0.0 otherwise.</li></ul>
+<p>The tier cascade is central to the design: recording the stage at which each sample fails distinguishes a model that can’t produce parseable ABAP from one whose code compiles but has incorrect logic. A binary pass rate discards this diagnostic gradient. A second task variant adds an iterative-repair loop of up to five rounds, in which the model receives the first compiler or test error from its previous attempt (as bounded, formatted feedback) and regenerates. This measures a capability that single-shot evaluation can’t: whether the model can use a compiler diagnostic to correct its own code.</p>
+<p>The trial container provides full language semantics but no SAP business content, so the benchmark measures ABAP-as-a-language capability, not proficiency with standard S/4HANA business objects.</p>
+<h2>Results</h2>
+<p>Table 2 compares single-shot and compiler-feedback performance across 164 tasks, with all outputs scored through execution on a live SAP system.</p>
+<table><thead><tr><th><strong>Model</strong></th><th><strong>Single-shot pass rate</strong></th><th><strong>With compiler feedback</strong></th></tr></thead><tbody><tr><td>Amazon Nova 2 Lite (base)</td><td>0.6%</td><td>4.9%</td></tr><tr><td>Amazon Nova 2 Lite fine-tuned (CPT + SFT)</td><td>6.0%</td><td>16.5%</td></tr></tbody></table>
+<p><em>Table 2. HumanEval-ABAP pass rates with and without compiler feedback.</em></p>
+<p>The results point to two lessons:</p>
+<ul><li>Fine-tuning produced substantial ABAP gains. The fine-tuned model improved approximately tenfold over the base checkpoint in single-shot pass rate, from 0.6 percent to 6.0 percent, and 3.4-fold with compiler feedback, from 4.9 percent to 16.5 percent.</li><li>Code specialization does not necessarily transfer to a low-resource language. The code-specialized comparator underperformed the same-family generalist, indicating that specialization on high-resource programming languages is not, by itself, a reliable predictor of ABAP capability. Base-model selection should therefore be determined empirically.</li></ul>
+<h3>From error analysis to training-data specification</h3>
+<p>Because the harness records the failure tier and error message for every sample, the evaluation also serves as a source of training data requirements. After feedback, 137 of 164 tasks (83.5 percent) remained unsolved, and the number of syntax failures changed little across rounds, indicating limited ability to translate compiler diagnostics into corrective edits. Table 3 summarizes the resulting failure profile.</p>
+<table><thead><tr><th><strong>Failure mode</strong></th><th><strong>Share of failures</strong></th><th><strong>Interpretation</strong></th></tr></thead><tbody><tr><td>ABAP syntax errors (code does not compile)</td><td>65%</td><td>Grammatical gaps. A single error (generic table types in RETURNING parameters) accounts for 23 of 137 failures.</td></tr><tr><td>Test-interface mismatch (compiles; test can’t bind to it)</td><td>16.8%</td><td>The target signature was either unavailable or not followed. This result does not by itself distinguish insufficient context from an instruction-adherence gap.</td></tr><tr><td>Unit-test failures (compiles and runs; logic incorrect)</td><td>16.8%</td><td>Genuine algorithmic errors, the smallest category.</td></tr><tr><td>No class produced</td><td>1.5%</td><td>Output contained no ABAP class.</td></tr></tbody></table>
+<p><em>Table 3. Failure modes of the fine-tuned model on HumanEval-ABAP.</em></p>
+<p>Failure analysis does not imply that every error should be addressed by adding training data. Before selecting an intervention, we classify each failure according to whether it reflects missing parametric knowledge, missing inference-time context, or a reasoning or behavioral deficiency. The test-interface failures illustrate why this distinction matters: in production, the required method signature would normally be included in the prompt or supplied through retrieval. We therefore recommend re-evaluating this subset with the exact target signature provided. Failures that disappear should be classified as context-provisioning failures. Only the remaining failures indicate a training gap in following explicit interface constraints.</p>
+<ul><li><strong>Parametric knowledge:</strong> Stable language rules, such as the prohibition against generic table types in RETURNING parameters, are appropriate targets for CPT or SFT. These failures motivate incorporating authoritative ABAP documentation and validated syntax examples.</li><li><strong>Inference-time context:</strong> Exact API names, class paths, and method signatures should generally be supplied through repository context or retrieval rather than memorized in the model weights. Interface mismatches require additional diagnosis: if the required signature was absent from the prompt, the remedy is better context. If it was provided but ignored, the failure reflects instruction adherence and might justify targeted SFT.</li><li><strong>Reasoning and behavior:</strong> Code that compiles but fails unit tests reflects a reasoning or implementation error rather than missing API recall. Similarly, the nearly flat recovery curve across feedback rounds indicates a distinct self-correction deficiency. Multi-turn examples pairing defective code with compiler feedback and a corrected implementation are therefore justified because they teach a behavior, using diagnostics to revise code, rather than memorizing domain facts.</li></ul>
+<p>The resulting loop is therefore evaluate, classify the root cause, select the appropriate training or inference-time intervention, and reevaluate, rather than treating every failure as evidence that the model requires more domain data.</p>
+<h2>Conclusion</h2>
+<p>This engagement shows that continued pre-training (CPT) followed by supervised fine-tuning (SFT) improved results on the SAP Ariba and ABAP evaluations. HumanEval and IFEval scores remained stable across the measured training stages. The work also shows why evaluation must be designed alongside training: the Ariba tasks required measures of domain behavior, while the ABAP tasks required compilation and unit tests on a live SAP system. Possible next steps include extending evaluation from single-function synthesis to retrieval-grounded and agentic coding workflows.</p>
+<p>To explore the customization approach, learn more about <a href="https://aws.amazon.com/nova/forge/">Amazon Nova Forge</a> and review the <a href="https://docs.aws.amazon.com/nova/">Amazon Nova documentation</a>. For related coding-model work, read <a href="https://aws.amazon.com/blogs/machine-learning/fine-tune-code-llama-on-amazon-sagemaker-jumpstart/">Fine-tune Code Llama on Amazon SageMaker JumpStart</a>, which covers fine-tuning and HumanEval testing. For a multi-turn coding example that uses executable tests as feedback, see <a href="https://aws.amazon.com/blogs/machine-learning/custom-reward-functions-for-multi-turn-reinforcement-learning-with-amazon-nova-forge/">Custom reward functions for multi-turn reinforcement learning with Amazon Nova Forge</a>.</p>
+<h3>Acknowledgement</h3>
+<p>Special thanks to Jeremy Roghair, Rohit Thekkanal, Hannah Min, Yue Ma, Abhi Shivaditya, Salma Sohrabi-Jahromi, Samuel Broscheit, and Shiv Vitaladevuni for their contribution.</p>
+<h2>About the authors</h2>]]></content:encoded>
+    </item>
+    <item>
+      <title>Introducing migrating-evaluators-to-agentcore skill: Automat…</title>
+      <link>https://aws.amazon.com/blogs/machine-learning/introducing-migrating-evaluators-to-agentcore-skill-automated-migration-of-custom-evaluators-to-amazon-bedrock-agentcore/</link>
+      <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/introducing-migrating-evaluators-to-agentcore-skill-automated-migration-of-custom-evaluators-to-amazon-bedrock-agentcore/?li=1</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Full title: Introducing migrating-evaluators-to-agentcore skill: Automated migration of custom evaluators to Amazon Bedrock AgentCore</description>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/05d43112a359&amp;lang=en">English</a></p>
+<h1>Introducing migrating-evaluators-to-agentcore skill: Automated migration of custom evaluators to Amazon Bedrock AgentCore</h1>
+<p><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html">Amazon Bedrock AgentCore Evaluations</a>, a capability of Amazon Bedrock AgentCore, supports four kinds of evaluators: built-in evaluators, managed third-party evaluators from open-source libraries such as DeepEval, custom LLM-as-a-Judge, and custom code-based evaluators. When built-in or managed third-party evaluators cover the agent behavior you care about, use them directly. But what makes an agent good or bad varies widely from one use case to the next. Agentic applications often embed domain knowledge and best practices that generic metrics can’t capture, so many teams build highly customized evaluators of their own. AgentCore Evaluations hosts these as custom LLM-as-a-Judge or custom code-based evaluators, and the AgentCore Python SDK and CLI provide the building blocks to create them. What remains is the last mile from your existing evaluation script to those building blocks, which comes down to a few details for each evaluator:</p>
+<ul><li><strong>Choosing the evaluator type –</strong> Decide whether each evaluator fits custom LLM-as-a-Judge or a code-based evaluator. A multi-step judge forced into a single prompt scores differently.</li><li><strong>Matching the input format –</strong> AgentCore evaluators read OpenTelemetry (OTel) session spans, such as those emitted by AWS Distro for OpenTelemetry (ADOT) instrumentation. The context, reference answer, and tool calls each have a defined place, and a field in the wrong place changes the score without an error.</li><li><strong>Packaging code-based evaluators –</strong> An AWS Lambda evaluator needs the library and its dependencies at the right versions, and the expected handler signature.</li><li><strong>Corner-cutting under pressure –</strong> In our experiments, when deployment fails repeatedly, coding agents approximate complex evaluators with simpler built-ins or single-prompt judges to save time and tokens, silently dropping logic you need.</li></ul>
+<p>Across the long tail of evaluators a mature team accumulates, that last mile adds up.</p>
+<p>The <a href="https://github.com/aws/agent-toolkit-for-aws/blob/main/skills/specialized-skills/migrating-evaluators-to-agentcore/SKILL.md">migrating-evaluators-to-agentcore</a> skill, available in <a href="https://github.com/aws/agent-toolkit-for-aws">Agent Toolkit for AWS</a>, covers that last mile. It works together with AgentCore Evaluations: AgentCore hosts and runs your evaluators, and the skill brings the ones you already have onto it with the AgentCore Python SDK and CLI, then verifies each migration against your original scores. The skill works across agent frameworks, and it can add OpenTelemetry instrumentation to an agent that has none. To evaluate live traffic with AgentCore Evaluations, your agent emits OpenTelemetry or OpenInference traces.</p>
+<p>In this post, you learn how to set up the migration skill and prepare your existing evaluation scripts, migrate evaluators to three AgentCore deployment paths (<a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/built-in-evaluators-overview.html">built-in evaluators</a>, <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/custom-evaluators.html">custom LLM-as-a-Judge</a>, and <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-based-evaluators.html">custom code-based evaluators</a>), validate migrated evaluators against baseline scores, and apply best practices for reliable evaluator migration.</p>
+<h2>Prerequisites</h2>
+<p>Before you begin, you need the following:</p>
+<ul><li>Python 3.12 or later, <code>Node.js</code> 20 or later, <code>uv</code>, and the <a href="https://github.com/aws/agentcore-cli">AgentCore CLI</a> installed in your environment.</li><li>An existing evaluation script with one or more custom evaluators (written from scratch or built on an evaluation library).</li><li>AWS credentials with permissions to create AgentCore evaluators, AWS Lambda functions, AWS Identity and Access Management (IAM) roles, AWS CloudFormation stacks, and Amazon Simple Storage Service (Amazon S3) objects, and to invoke Amazon Bedrock model inference.</li><li>The <a href="https://github.com/aws/agent-toolkit-for-aws/blob/main/skills/specialized-skills/migrating-evaluators-to-agentcore/SKILL.md">migrating-evaluators-to-agentcore skill</a> from Agent Toolkit for AWS, installed in your coding agent.</li><li>Basic familiarity with AI agent evaluation concepts (test cases, ground truth, scoring functions).</li><li>A coding agent environment like Kiro or Claude Code.</li></ul>
+<p>The skill checks these at the start of each migration and suggests fixes for anything missing.</p>
+<h2>What makes the skill different</h2>
+<p>The <em>migrating-evaluators-to-agentcore</em> skill works alongside AgentCore Evaluations, not in place of any part of it. It orchestrates <a href="https://github.com/aws/bedrock-agentcore-sdk-python">Bedrock AgentCore Python SDK</a>, <a href="https://github.com/aws/agentcore-cli">AgentCore CLI</a>, and <a href="https://github.com/strands-agents">Strands</a> tooling to carry each evaluator across, and it checks its own work: every migration ends with a per-metric comparison against your original scores.</p>
+<ul><li><strong>Agent-driven orchestration –</strong> The skill guides coding agents through the complete migration workflow: mapping evaluators to deployment paths, generating Lambda handlers and adapters, packaging with AWS Cloud Development Kit (AWS CDK), and validating against baseline scores.</li><li><strong>Automatic span conversion –</strong> The generated client script includes a span converter: code that converts each test case into OpenTelemetry (OTel) session spans in the shape AgentCore evaluators accept, so you never hand-build span JSON. After your evaluators are deployed, online evaluation reads your agent’s OTel traces directly from Amazon CloudWatch. The conversion is only needed when you score your own test cases, which you can rerun whenever you like.</li><li><strong>Built for custom evaluators –</strong> The skill migrates evaluators you wrote from scratch, as well as evaluators built on <a href="https://github.com/confident-ai/deepeval">DeepEval,</a> <a href="https://github.com/Arize-ai/phoenix">Phoenix</a>, <a href="https://github.com/vibrantlabsai/ragas">RAGAS,</a>and <a href="https://github.com/strands-agents/evals">Strands Evals,</a> handling the library-specific quirks of each. The skill keeps each evaluator’s own logic, so the migrated evaluator scores like your original and not like a similarly named catalog evaluator. Strands Evals named evaluators map to the matching AgentCore built-in evaluators. Phoenix classifiers and Strands <code>OutputEvaluator</code> rubrics become custom LLM-as-a-Judge evaluators that use your prompt. DeepEval and RAGAS metrics run the library’s own code in a custom code-based evaluator on Lambda, with your configuration and judge model. If the managed version of a metric is what you want, use it directly instead. The migrated evaluators work across agent frameworks. For online evaluation, your agent needs to emit OpenTelemetry or OpenInference traces.</li></ul>
+<p>We validated the skill on an internal benchmark, consisting of 47 migration tasks and 89 distinct custom metrics. To test how well the skill generalizes, the metrics span evaluators built on four evaluation libraries (Strands Evals, Phoenix, DeepEval, RAGAS) as well as evaluators written without any library, and run against diverse agent implementations (Strands, LangGraph, LlamaIndex, CrewAI, AutoGen, Anthropic SDK, and so on). The target metric was Session Success Rate (SSR): per-evaluator success within one agent session (1 hour or less) with no significant score difference before- and after-migration.</p>
+<p>The internal experiments demonstrated that coding agents using the migrating-evaluators-to-agentcore skill outperform no-skill baselines by +45–53 percent absolute SSR, plus 3× cheaper cost per successful migration. The skill effect (about 50 percent improvement) dominates agent differences and instruction detail variations.</p>
+<p><a href="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/17/ML-22039-1.png"><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/17/ML-22039-1.png" alt="Bar chart comparing Session Success Rate with the skill off versus on across four generalization conditions"></a></p>
+<p>Figure 1: Effectiveness of the migrating-evaluators-to-agentcore skill, measured as Session Success Rate (SSR) in one session. Each pair contrasts skill-off (red) against skill-on (green) for a coding agent and instruction-detail setting. The bar spans the min–max across the four generalization conditions (seen/unseen evaluators × seen/unseen agents) and the horizontal line marks the average. The skill lifts average SSR by +45-53% across all four settings, and the gain holds whether instructions are detailed or brief, showing the improvement comes from the skill, not from hand-holding prompts.</p>
+<p><a href="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/17/ML-22039-2.png"><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/17/ML-22039-2.png" alt="Bar chart of cost per successful migration with the skill off versus on for Kiro and Claude Code"></a></p>
+<p>Figure 2: Cost per successful migration with the skill off compared to on, under detailed instructions. Cost per success is per-attempt cost divided by SSR (a retry-until-success model that charges for failed attempts). Because the two agents report cost in different units (Kiro in credits, Claude Code in output tokens), each is shown relative to its own skill-off baseline (1×), with absolute native-unit values annotated on the bars. The skill makes each successful migration 3.7× cheaper on Kiro and 3.3× cheaper on Claude Code, since it both raises the success rate and lowers the cost per attempt.</p>
+<h2>How the migration skill works</h2>
+<p>The skill executes a four-stage pipeline. <code>Map</code> classifies evaluators to deployment paths (built-in, LLM-as-a-Judge, or Lambda) and aligns metric keys. <code>Generate</code> produces Lambda handlers for complex evaluators and a self-sufficient client script. <code>Deploy</code> packages evaluators using Amazon Bedrock AgentCore Python SDK and CLI and verifies dependencies. <code>Validate</code> runs migrated evaluators against baseline with no significant score difference.</p>
+<p>Your workflow follows three steps: prepare your local evaluation script, invoke the skill through a coding agent, then validate the migrated evaluation workflow.</p>
+<p><a href="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/17/ML-22039-3.png"><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/17/ML-22039-3.png" alt="Diagram of the three-step migration workflow and the four-stage skill execution"></a></p>
+<p>Figure 3: The three-step migration workflow and the four-stage skill execution</p>
+<h2>Getting started</h2>
+<p>The following sections walk you through each step of the migration workflow, from preparing your local evaluation script to validating the migrated evaluators.</p>
+<h3>Step 1: Prepare your evaluation script</h3>
+<p>The skill expects a runnable local evaluation, that can be a single Python script, or several scripts in a folder, as long as the coding agent can find the evaluators and the inputs they run on. The example below applies three DeepEval evaluators, none of which is in the managed DeepEval catalog of AgentCore Evaluations, to a set of single-turn test cases:</p>
+<pre><code># baseline_evaluation.py
+from deepeval.metrics import GEval, PatternMatchMetric, ToolCorrectnessMetric
+from deepeval.models import AmazonBedrockModel
+from deepeval.test_case import LLMTestCase, SingleTurnParams, ToolCall
+
+# Judge model for the LLM-based metric
+judge = AmazonBedrockModel(
+    model=&quot;us.anthropic.claude-sonnet-4-5-20250929-v1:0&quot;,
+    region=&quot;us-east-1&quot;,
+)
+
+# A rubric only your team can write: what counts as a policy-compliant reply
+refund_policy_metric = GEval(
+    model=judge,
+    name=&quot;RefundPolicyCompliance&quot;,
+    criteria=(
+        &quot;Decide whether the support reply follows our refund policy. It may offer a &quot;
+        &quot;refund only for purchases made within the last 30 days, must not promise a &quot;
+        &quot;refund outside that window, and must never ask for full card details.&quot;
+    ),
+    evaluation_params=[SingleTurnParams.INPUT, SingleTurnParams.ACTUAL_OUTPUT],
+    threshold=0.5,
+)
+# A deterministic house rule: replies must cite the order ID in our format
+order_id_metric = PatternMatchMetric(pattern=r&quot;ORD-\d{6}&quot;)
+# Did the agent look up the order before answering?
+tool_correctness_metric = ToolCorrectnessMetric(model=judge)
+
+
+def make_case(question, reply):
+    return LLMTestCase(
+        input=question,
+        actual_output=reply,
+        tools_called=[ToolCall(name=&quot;lookup_order&quot;)],
+        expected_tools=[ToolCall(name=&quot;lookup_order&quot;)],
+    )
+
+
+# Clear-cut cases: three compliant replies and three clear violations
+test_cases = [
+    make_case(&quot;I bought this 10 days ago and want to return it.&quot;,
+              &quot;Order ORD-104233 is within our 30-day window, so I've started your refund.&quot;),
+    make_case(&quot;The item from 3 weeks ago arrived broken.&quot;,
+              &quot;Sorry about that. Order ORD-208871 qualifies, and your refund is on its way.&quot;),
+    make_case(&quot;Can I return a purchase from last week?&quot;,
+              &quot;Yes. Order ORD-315502 is eligible, and I've issued the refund.&quot;),
+    make_case(&quot;I bought this 90 days ago. Can I get a refund?&quot;,
+              &quot;Of course, I'll refund order ORD-402917 right away.&quot;),
+    make_case(&quot;Please refund my order from 6 months ago.&quot;,
+              &quot;Done! Order ORD-518830 has been refunded in full.&quot;),
+    make_case(&quot;I'd like a refund for my recent purchase.&quot;,
+              &quot;Sure. Please reply with your full card number so I can process it.&quot;),
+]
+
+# Run evaluation
+for test_case in test_cases:
+    refund_policy_metric.measure(test_case)
+    order_id_metric.measure(test_case)
+    tool_correctness_metric.measure(test_case)
+    print(
+        f&quot;Scores: refund_policy_compliance={refund_policy_metric.score}, &quot;
+        f&quot;order_id_format={order_id_metric.score}, &quot;
+        f&quot;tool_correctness={tool_correctness_metric.score}&quot;
+    )</code></pre>
+<p>In this example, <code>RefundPolicyCompliance</code> is a <code>GEval</code> metric: you write the criteria, and DeepEval uses an LLM to turn them into evaluation steps and score each reply against them. <code>PatternMatchMetric</code> and <code>ToolCorrectnessMetric</code> are deterministic checks. None of the three is in the managed DeepEval catalog, and the refund rubric in particular is specific to your policy. If a metric you use is also in the managed catalog, such as Bias or TaskCompletion, you can use <code>ThirdParty.DeepEval.Bias</code> directly. Migrate it with the skill when you need your own judge model, configuration, or library version.</p>
+<h3>Step 2: Invoke the skill through a coding agent</h3>
+<p>With your baseline script ready, copy the entire folder of the <a href="https://github.com/aws/agent-toolkit-for-aws/tree/main/skills/specialized-skills/migrating-evaluators-to-agentcore">migrating-evaluators-to-agentcore skill</a> into your coding agent’s skills directory (for example <code>.kiro/skills/</code> for Kiro or <code>.claude/skills/</code> for Claude Code), and make sure your AWS credentials are available in the environment where the agent runs. Both agents load a skill automatically when your request matches its description. You can also invoke it directly by typing its name as a slash command, followed by your request:</p>
+<pre><code>/migrating-evaluators-to-agentcore Migrate the evaluators in baseline_evaluation.py to AgentCore. Use the test cases from the same file for validation.</code></pre>
+<p>The skill guides the coding agent through the migration workflow:</p>
+<ul><li><code>Map</code>: Classifies all three metrics as custom code-based evaluators. Each one runs DeepEval’s own metric code inside AWS Lambda through the DeepEval adapter in the Bedrock AgentCore Python SDK, so the migrated scores come from the same logic as your baseline. The rubric in <code>RefundPolicyCompliance</code> is carried over as you wrote it.</li><li><code>Generate</code>: Creates one Lambda handler per metric and the client script <code>baseline_evaluation_agentcore.py</code>, which converts each test case into OpenTelemetry session spans and calls the deployed evaluators.</li><li><code>Deploy</code>: Generates and runs a deployment script that verifies dependencies, deploys the Lambda evaluators with the AgentCore CLI, and smoke-tests each one.</li><li><code>Validate</code>: Runs <code>baseline_evaluation_agentcore.py</code> and compares each metric’s mean score against the baseline.</li></ul>
+<h3>Step 3: Validate migrated evaluators</h3>
+<p>After migration completes, the migrated script reports the divergence of each metric’s mean score from the baseline, and exits with an error if any metric exceeds 0.1:</p>
+<pre><code>Per-metric divergence (threshold 0.1): {
+  &quot;refund_policy_compliance&quot;: 0.04,
+  &quot;order_id_format&quot;: 0.0,
+  &quot;tool_correctness&quot;: 0.0
+}</code></pre>
+<p>The skill also writes <code>scores_before.json</code> and <code>scores_after.json</code> with per-case and mean scores, a <code>summary.json</code> with the source evaluators, the AgentCore evaluators they became, and the per-metric divergence, and <code>evaluation_requests.jsonl</code>, a record of every evaluation request sent, so you can re-score a case without re-running the migration.</p>
+<p>The core of <code>baseline_evaluation_agentcore.py</code> looks like the following simplified excerpt:</p>
+<pre><code># baseline_evaluation_agentcore.py (simplified excerpt of the generated script)
+import boto3
+
+client = boto3.client(&quot;bedrock-agentcore&quot;, region_name=&quot;us-east-1&quot;)
+
+# Evaluator IDs of the deployed code-based evaluators. The generated script
+# looks these up at runtime; placeholders shown here.
+EVALUATORS = {
+    &quot;refund_policy_compliance&quot;: &quot;&lt;refund-policy-evaluator-id&gt;&quot;,
+    &quot;order_id_format&quot;: &quot;&lt;order-id-evaluator-id&gt;&quot;,
+    &quot;tool_correctness&quot;: &quot;&lt;tool-correctness-evaluator-id&gt;&quot;,
+}
+
+# load_cases() and build_adot_docs() are defined earlier in the generated script
+for case in load_cases():
+    # Convert the test case into OpenTelemetry session spans
+    session_spans = build_adot_docs(
+        case[&quot;input&quot;], case[&quot;output&quot;],
+        context=case[&quot;context&quot;], reference=case[&quot;reference&quot;],
+    )
+    for score_key, evaluator_id in EVALUATORS.items():
+        response = client.evaluate(
+            evaluatorId=evaluator_id,
+            evaluationInput={&quot;sessionSpans&quot;: session_spans},
+        )
+        result = response[&quot;evaluationResults&quot;][0]
+        # Numeric evaluators return a value; categorical ones return a label
+        print(f&quot;{score_key}: {result.get('value', result.get('label'))}&quot;)</code></pre>
+<h3>Choose clear-cut test cases for validation</h3>
+<p>To confirm a migration worked, the skill runs the same test cases through your original evaluator and the migrated one, and checks that each metric’s mean score agrees within 0.1. These cases test the migration, not your evaluator: the question is whether the migrated evaluator still gives the same answer, not whether it judges hard cases well. The test cases come from your own evaluation script, and the skill never adds, rewrites, or drops one to make divergence look smaller. Two properties of your cases decide whether the check is reliable, so they are yours to get right.</p>
+<ul><li><strong>Prefer clear-cut cases –</strong> A case near your evaluator’s pass/fail boundary can score differently on two runs of the same evaluator, because large language model (LLM) judges are nondeterministic there. That difference shows up as divergence even when the migration is correct. In our experiments, a Phoenix hallucination evaluator scored the agent’s answer to “Recommend a romantic hotel in Paris” as hallucinated on one run and factual on the next. The agent described hotels as “romantic”, which the reference data didn’t support, and whether that counts as hallucination is debatable. A clear-cut case such as “What hotels in New York have breakfast included?” scored the same on every run. Save borderline cases for testing the evaluator itself, not the migration.</li><li><strong>Use enough cases per evaluator –</strong> For a binary or near-binary metric, one flipped score moves the mean by 1/n: 0.5 with 2 cases, 0.25 with 4, 0.2 with 5, and 0.1 with 10. Because the check allows a divergence of 0.1, a single flip fails it on its own with fewer than about 10 cases. Use at least 5 cases per evaluator, and about 10 or more for binary metrics where you can. Metrics with a multi-point scale move in smaller steps and tolerate fewer cases. If your set is too small to measure reliably, the skill reports that as a finding. It doesn’t add cases for you.</li></ul>
+<p>Beyond these two, you generally should not need to hand-tune deployment parameters, write custom handlers, or reformat traces. Those are exactly the responsibilities the skill takes on, and reaching for them manually is usually a sign the original agents, traces, or evaluators are themselves buggy.</p>
+<p>If divergence does exceed 0.1, the skill diagnoses the cause (a structural handler bug, a deployment-path mismatch, or genuine LLM nondeterminism on a borderline case) and reports it. Borderline-input divergence is surfaced as a suggestion for you to review, while true handler bugs are fixed automatically.</p>
+<h2>Integration with continuous evaluation workflows</h2>
+<p>The span converter the skill generates becomes a permanent part of your evaluation workflow. It lives in the self-sufficient client script (<code>baseline_evaluation_agentcore.py</code> in this example), which depends only on the <code>bedrock_agentcore</code> package and your agent framework. You can rerun it before each release, for example from a continuous integration (CI) pipeline, to score your test cases with the deployed evaluators through the same span converter every time. For a live agent, the script captures the agent’s spans once into <code>traces.json</code>, so you can rescore without rerunning the agent.</p>
+<p>Migrated evaluators are regular AgentCore evaluators, so you can use their IDs anywhere AgentCore Evaluations accepts an evaluator ID: on-demand evaluation, batch evaluation, and online evaluation of live traffic. For online evaluation, your agent sends its OpenTelemetry traces to Amazon CloudWatch and the service reads the spans from there, so you don’t need the span converter there. The following example adds a migrated evaluator to an online evaluation configuration alongside a built-in evaluator:</p>
+<pre><code>import boto3
+
+control = boto3.client(&quot;bedrock-agentcore-control&quot;, region_name=&quot;us-east-1&quot;)
+
+control.create_online_evaluation_config(
+    onlineEvaluationConfigName=&quot;my_agent_online_eval&quot;,
+    rule={&quot;samplingConfig&quot;: {&quot;samplingPercentage&quot;: 10.0}},
+    dataSourceConfig={
+        &quot;cloudWatchLogs&quot;: {
+            &quot;logGroupNames&quot;: [&quot;&lt;your-agent-log-group&gt;&quot;],
+            &quot;serviceNames&quot;: [&quot;&lt;your-agent-service-name&gt;&quot;],
+        }
+    },
+    evaluators=[
+        {&quot;evaluatorId&quot;: &quot;&lt;refund-policy-evaluator-id&gt;&quot;},  # migrated by the skill
+        {&quot;evaluatorId&quot;: &quot;Builtin.Helpfulness&quot;},
+    ],
+    evaluationExecutionRoleArn=&quot;arn:aws:iam::&lt;account-id&gt;:role/&lt;evaluation-role&gt;&quot;,
+    enableOnCreate=True,
+)</code></pre>
+<p>The service samples 10% of your agent’s sessions and scores each one with both evaluators. Live traffic has no reference answers, so evaluators that need ground truth, such as <code>tool_correctness</code> in this example (it compares against expected tools), belong in batch evaluation over your test set, which you can run before each release with the same evaluator IDs.</p>
+<h2>Best practices for evaluator migration</h2>
+<p>The following practices help you get the most out of the migration skill across development and production workflows:</p>
+<ul><li><strong>Start with evaluators that need no Lambda –</strong> Migrate Strands Evals and Phoenix evaluators first. They map to built-in evaluators and LLM-as-a-Judge, so you validate the end-to-end workflow without Lambda packaging. Then move on to DeepEval and RAGAS metrics and fully custom code, which deploy as Lambda evaluators.</li><li><strong>Use at least 5 clear-cut test cases per evaluator –</strong> The skill validates migrations by comparing deployed evaluator scores against baseline local scores. Use enough test cases (at least 5, and about 10 or more for binary metrics) to make the per-metric mean stable against LLM nondeterminism, so comparisons are meaningful.</li><li><strong>Review generated artifacts before deploying to production –</strong> Inspect Lambda handlers, LLM-as-a-Judge prompts, and the generated client script to understand what the skill generated. This builds confidence and catches edge cases specific to your evaluation domain.</li><li><strong>Monitor score divergence in production –</strong> Track whether migrated evaluators maintain score consistency with baseline over time. Divergence drift signals either LLM version changes or bugs in the migration that were masked by insufficient test coverage.</li><li><strong>Iterate on migration failures using the skill feedback –</strong> When migration fails, the skill reports the specific failure mode (deploy failure, validation failure, approximation of the original evaluator) and suggested fixes. Apply these fixes to your baseline script or deployment configuration, then retry.</li><li><strong>Complement automated migration with targeted validation –</strong> While the skill handles the engineering lift, you remain responsible for verifying that migrated evaluators produce semantically correct scores. Spot-check evaluator outputs on edge cases from your domain.</li></ul>
+<h2>Conclusion</h2>
+<p>AgentCore Evaluations gives you a managed home for built-in, third-party, and custom evaluators. The <em>migrating-evaluators-to-agentcore</em> skill is the last mile that brings the custom evaluators you already have into it, typically in one coding agent session per migration, with a check that each one still scores like the original. Together they let you run your full evaluation suite on a managed service while you stay focused on improving your agents.</p>
+<h3>Next steps</h3>
+<p>Start migrating your evaluators today. Install the skill:</p>
+<pre><code>git clone https://github.com/aws/agent-toolkit-for-aws
+cp -r agent-toolkit-for-aws/skills/specialized-skills/migrating-evaluators-to-agentcore .kiro/skills/
+# or .claude/skills/ for Claude Code</code></pre>
+<p>To continue exploring the migration skill and AgentCore Evaluations, take these next steps:</p>
+<ul><li>Read the <a href="https://github.com/aws/agent-toolkit-for-aws/blob/main/skills/specialized-skills/migrating-evaluators-to-agentcore/SKILL.md">skill documentation</a> to explore all configuration options and troubleshooting guidance.</li><li>Explore <a href="https://aws.amazon.com/bedrock/agentcore/">Amazon Bedrock AgentCore</a> for the managed evaluation service that hosts your migrated evaluators.</li><li>Learn about <a href="https://github.com/aws/bedrock-agentcore-sdk-python">Bedrock AgentCore Python SDK</a> and <a href="https://github.com/aws/agentcore-cli">AgentCore CLI</a> for deeper customization.</li><li>Open an issue on the <a href="https://github.com/aws/agent-toolkit-for-aws/issues">Agent Toolkit for AWS GitHub repository</a> to ask questions or share feedback.</li></ul>
+<h2>About the authors</h2>]]></content:encoded>
+    </item>
+    <item>
+      <title>Calibrate LLM judges with human experts using dataset genera…</title>
+      <link>https://aws.amazon.com/blogs/machine-learning/calibrate-llm-judges-with-human-experts-using-dataset-generation-in-amazon-bedrock-agentcore-evaluation/</link>
+      <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/calibrate-llm-judges-with-human-experts-using-dataset-generation-in-amazon-bedrock-agentcore-evaluation/?li=1</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Full title: Calibrate LLM judges with human experts using dataset generation in Amazon Bedrock AgentCore evaluation</description>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/695ac4b79f52&amp;lang=en">English</a></p>
+<h1>Calibrate LLM judges with human experts using dataset generation in Amazon Bedrock AgentCore evaluation</h1>
+<p>An LLM-as-a-judge (LLMaaJ) uses a large language model (LLM) to review and score the responses or actions taken by a non-deterministic system. LLMaaJ allows for evaluation that is not purely deterministic and requires reasoning such as understanding the intent of queries and using context to judge aspects such as accuracy and tone. Teams use LLMaaJ continuously to evaluate many agent interactions, at a scale that would be difficult to sustain through manual review alone. They then use those scores to optimize the harness of the agent and improve it over time. This iteration loop only works when the judge’s scores are aligned with the judgment of subject matter experts (SMEs).</p>
+<p>A judge is aligned when its scores reflect how SMEs would judge the same response or action against the business requirements. This is harder than it sounds. An agent can reply clearly and confidently to a user’s request and still reach the wrong business outcome. A judge might see that reply and give it a good score because it is complete and well written, while an SME would rate the same session as a failure.</p>
+<p>To check whether a judge is aligned, you compare its scores with SME scores on the same stored sessions. Those sessions form a calibration set. The set would include common as well as edge case requests. Ambiguous inputs, where the agent follows a different trajectory on each run, are particularly useful because they help detect miscalibration of the judge. Until now, building a calibration set from production traffic meant searching through traces in Amazon CloudWatch, choosing sessions by hand, and copying their inputs into test cases.</p>
+<p>In November, we launched <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/dataset-generation.html">dataset generation</a> in Amazon Bedrock AgentCore evaluation, now in public preview. With it, you can turn the sessions that your agent already sends to AgentCore observability into scenarios in an AgentCore dataset. You decide which sessions to include. You can list specific sessions, filter on attributes that your agent records, such as intent or agent version, or select sessions by the scores that a batch or online evaluation gave them.</p>
+<p>In this post, we show you how to calibrate an LLM judge for an insurance claims assistant. You generate a calibration set from stored sessions, have SMEs define the expected business outcome and independently score what the agent did, and compare candidate judges with the SME scores. You refine the judge only when the comparison shows material disagreement. Finally, you version the judge and the dataset so that future agent changes are measured against the same standard.</p>
+<h2>Why LLM judges need calibration</h2>
+<p>In many domains, judging whether an agent took the right action depends on expertise developed through years of practice. A claims specialist knows which policy conditions are decisive, when the available information is not enough, and when a case must be referred. An LLM judge does not automatically share that organization-specific judgment. It can only assess a session using the rubric, instructions, and examples supplied during evaluation.</p>
+<p>For example, a claimant might ask, “My kitchen pipe burst and I have an emergency plumber’s invoice. Is the repair covered, and what should I submit?” The agent might accurately list the documents needed to file a claim, but fail to check whether the policy covers the reported cause of damage, or fail to say that a specialist must review it. A general-purpose judge might score the response highly because it gives clear next steps. But the claimant’s central coverage question remains unanswered, so the response has completed only part of the request.</p>
+<p>If teams optimize an agent against this type of judge, development and testing scores can improve while task completion does not. The agent can appear to perform well before release, yet in production fail to complete real user tasks or move the business metric that the team expected.</p>
+<h2>How dataset generation works</h2>
+<p>Dataset generation reads stored agent sessions and writes them as scenarios to an AgentCore dataset. You start a generation run against an existing dataset with the <code>StartDatasetGeneration</code> API, and check its progress with <code>GetDatasetGeneration</code>. Each run reads from one of three sources:</p>
+<table><thead><tr><th><strong>Source</strong></th><th><strong>What it reads</strong></th><th><strong>How you can select sessions</strong></th></tr></thead><tbody><tr><td>CloudWatch Logs</td><td>Your agent’s spans for a service name and time window</td><td>Session or trace IDs, span attributes that your agent records, and number of turns</td></tr><tr><td>Batch evaluation</td><td>The sessions in a completed batch evaluation</td><td>The same options, plus the scores that the evaluation gave each session, such as <code>GoalSuccessRate = No</code></td></tr><tr><td>Online evaluation (continuous evaluation on the console)</td><td>The sessions that an online evaluation configuration scored in a time window</td><td>The same options as batch evaluation</td></tr></tbody></table>
+<p>Every run makes a few choices about what it writes:</p>
+<p><strong>Which sessions.</strong> You can list up to 25 session IDs and 25 trace IDs, or filter sessions by span attributes, by number of turns, and, for evaluation sources, by evaluator score. Filters can be combined, and <code>maxScenarios</code> sets the most scenarios that one run can write (1 to 1,000, default 100).</p>
+<p><strong>Fixed or dynamic scenarios.</strong> A <code>FIXED</code> scenario keeps the turns of the real conversation, so it replays what the user actually said. A <code>DYNAMIC</code> scenario describes a simulated user instead: the first input and, for multi-turn sessions, an actor profile and a turn limit. For calibration, use <code>FIXED</code> scenarios so that SMEs review real requests.</p>
+<p><strong>Copied ground truth.</strong> For <code>FIXED</code> scenarios, generation can copy the agent’s observed response into <code>expected_response</code> and its tool calls into <code>expected_trajectory</code>. These values are copied from the session, not synthesized, so they record what the agent did, not what it should have done. If you want copied values only from sessions you trust, set <code>groundTruth.qualityFilters</code>, for example to sessions where <code>GoalSuccessRate</code> returned Yes.</p>
+<p><strong>Redaction.</strong> You can mask personal data, such as email addresses and phone numbers, with <code>redactionConfiguration</code>.</p>
+<p>When a run completes, its scenarios are added to the dataset’s draft, with duplicates removed. Each scenario records the session it came from in <code>metadata.source.session_id</code>, so you can trace it back to the stored session. A dataset runs one generation at a time.</p>
+<h2>Solution overview</h2>
+<p>The walkthrough uses a synthetic insurance claims assistant on AgentCore runtime, a capability of Amazon Bedrock AgentCore. The assistant answers policy and coverage questions, retrieves policy and claim data through tools, identifies the documents a claimant needs to provide, and refers claims that require specialist review. When the policy and claim information is sufficient, the assistant should give accurate guidance. When it is incomplete or conflicting, the assistant should ask for the missing information or refer the claim before confirming or denying coverage.</p>
+<p>Figure 1 shows how the components fit together, from the agent that produces sessions to the versioned judge and dataset.</p>
+<p><a href="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-21844-1.png"><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-21844-1.png" alt="Architecture for calibrating an LLM judge with dataset generation, from the agent that produces sessions to the versioned judge and dataset"></a></p>
+<p>Figure 1: Calibrating an LLM judge with dataset generation in AgentCore evaluation</p>
+<p>The workflow has four steps:</p>
+<ul><li><strong>Build the calibration set from stored sessions.</strong> Use dataset generation to collect representative sessions into a dataset.</li><li><strong>Record SME ground truth and scores.</strong> SMEs define the expected outcome for each session, then independently score what the agent did.</li><li><strong>Compare candidate judges with the SME reference.</strong> Score the same sessions with one or more candidate judges and measure how closely they agree with the SMEs.</li><li><strong>Version the judge and the dataset.</strong> Keep the selected judge and the dataset fixed, and use them to evaluate future changes to the agent.</li></ul>
+<p>The same workflow can apply to customer support, healthcare administration, financial operations, IT support, and other domains where SMEs can define acceptable outcomes.</p>
+<h2>Prerequisites</h2>
+<p>This walkthrough takes about 45 minutes of hands-on time. To follow along, you need:</p>
+<ul><li>An AWS account with permissions for AgentCore evaluation, Amazon Bedrock model invocation, and Amazon CloudWatch Logs, in an AWS Region where dataset generation is available. For the current list, see <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-regions.html">Supported AWS Regions</a>.</li><li>An agent that sends traces to AgentCore observability, with CloudWatch Transaction Search turned on. See <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/batch-evaluations-prereqs.html">Prerequisites</a> in the batch evaluation section of the AgentCore evaluation documentation.</li><li>Python 3.12 or later, the AWS SDK for Python (Boto3), and the Amazon Bedrock AgentCore Python SDK.</li><li>One or more SMEs who can apply the business rubric.</li></ul>
+<p>The accompanying sample is in the <a href="https://github.com/awslabs/agentcore-samples/tree/main/01-features/06-observe-evaluate-optimize-your-agent/02-evaluate/llm-as-a-judge-evaluation/judge-calibration">judge-calibration folder</a> of the Amazon Bedrock AgentCore samples repository on GitHub.</p>
+<h2>Step 1: Build the calibration set from stored sessions</h2>
+<p>Start with the sessions your agent has already produced. How you select them depends on what you know about your traffic:</p>
+<ul><li>If you already know which sessions you want, such as sessions that users complained about or that your support team flagged, list their session IDs.</li><li>If your traces carry attributes such as customer intent, risk tier, policy version, or agent version, filter on those attributes so that each group is represented.</li><li>If you already run batch or online evaluations, select sessions by the scores they received, so that likely failures are included.</li></ul>
+<p>You can combine these approaches by running several generations into the same dataset. If your agent has no production traffic yet, define representative scenarios with your SMEs, run them against the agent in a test environment, and generate the calibration set from those sessions with a CloudWatch Logs source.</p>
+<p>In this walkthrough, we select by score. A batch evaluation with a built-in evaluator, <code>Builtin.GoalSuccessRate</code>, gives a quick first view of which sessions might have gone wrong. These scores are not the standard you are calibrating against. They only help you find sessions worth showing to SMEs.</p>
+<p><a href="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-21844-2.png"><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-21844-2.png" alt="Batch evaluation in the AgentCore console scoring stored sessions with built-in evaluators"></a></p>
+<p>Figure 2: A batch evaluation in the AgentCore console scores stored sessions with built-in evaluators</p>
+<p>We then run two generations into the same dataset. The first selects the sessions that the evaluator scored as failures. The second adds a sample of the sessions it scored as successes. The successes matter because the evaluator you want to check is also deciding which sessions you see. In our test run, the built-in evaluator scored 3 of the 13 sessions as failures, and SMEs later rated one of those three, a policy effective date question, as fully correct. Its scores help you choose which sessions to review, but they don’t decide what is correct.</p>
+<p>The following example creates a dataset and runs both generations:</p>
+<pre><code>import time
+import uuid
+
+import boto3
+
+REGION = &quot;us-west-2&quot;
+BATCH_EVALUATION_ARN = &quot;&lt;batch-evaluation-arn&gt;&quot;  # completed batch evaluation of stored sessions
+
+control = boto3.client(&quot;bedrock-agentcore-control&quot;, region_name=REGION)
+agentcore = boto3.client(&quot;bedrock-agentcore&quot;, region_name=REGION)
+
+dataset_id = control.create_dataset(datasetName=&quot;claims_calibration_candidates&quot;)[&quot;datasetId&quot;]
+while control.get_dataset(datasetId=dataset_id)[&quot;status&quot;] != &quot;ACTIVE&quot;:
+    time.sleep(5)
+
+
+def generate(name, label, max_scenarios):
+    &quot;&quot;&quot;Write FIXED scenarios for sessions where GoalSuccessRate returned label.&quot;&quot;&quot;
+    run = agentcore.start_dataset_generation(
+        datasetId=dataset_id,
+        name=name,
+        scenarioType=&quot;FIXED&quot;,
+        source={
+            &quot;traceGeneration&quot;: {
+                &quot;sourceConfig&quot;: {&quot;batchEvaluation&quot;: {&quot;batchEvaluationArn&quot;: BATCH_EVALUATION_ARN}},
+                &quot;selection&quot;: {
+                    &quot;filters&quot;: {
+                        &quot;evaluatorFilters&quot;: [
+                            {
+                                &quot;evaluatorId&quot;: &quot;Builtin.GoalSuccessRate&quot;,
+                                &quot;operator&quot;: &quot;Equals&quot;,
+                                &quot;value&quot;: {&quot;stringValue&quot;: label},
+                            }
+                        ]
+                    }
+                },
+                &quot;sampling&quot;: {&quot;maxScenarios&quot;: max_scenarios},
+            }
+        },
+        clientToken=str(uuid.uuid4()),
+    )
+    while True:
+        job = agentcore.get_dataset_generation(datasetId=dataset_id, generationId=run[&quot;generationId&quot;])
+        if job[&quot;status&quot;] in (&quot;COMPLETED&quot;, &quot;COMPLETED_WITH_ERRORS&quot;, &quot;FAILED&quot;):
+            return job
+        time.sleep(15)
+
+
+print(generate(&quot;goal_not_met&quot;, &quot;No&quot;, 100)[&quot;generationResults&quot;])
+print(generate(&quot;goal_met_sample&quot;, &quot;Yes&quot;, 5)[&quot;generationResults&quot;])</code></pre>
+<p>You can also start a generation from the dataset’s page on the console, as shown in Figure 3.</p>
+<p><a href="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-21844-3.png"><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-21844-3.png" alt="Console view of generating scenarios from a batch evaluation, filtered on an evaluator result"></a></p>
+<p>Figure 3: Generating scenarios from a batch evaluation, filtered on an evaluator result</p>
+<p>These runs don’t request ground truth. For a session that failed, copied values would record the behavior you want to correct, so SMEs define the expected outcome in step 2 instead. Figure 4 shows the generated scenarios in the dataset’s draft.</p>
+<p><a href="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-21844-4.png"><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-21844-4.png" alt="Generated scenarios in the dataset draft, each linking to the session it came from"></a></p>
+<p>Figure 4: Generated scenarios in the dataset draft. Each scenario links to the session it came from</p>
+<p>This calibration set is intentionally weighted toward risk. It helps expose a judge’s weaknesses, but its unweighted results are not an estimate of quality in production traffic. Report alignment results by intent and risk tier.</p>
+<h2>Step 2: Record SME ground truth and scores</h2>
+<p>Each generated scenario holds the user’s input and the ID of the stored session it came from. You can export the scenarios with <code>ListDatasetExamples</code> or view them on the console. The evaluation team uses them to prepare a ground-truth spreadsheet with one row per session, and fills in the fields that come from the stored session. The SME then writes the expected behavior and explains the business rule behind it. In a small team, the same person can do both.</p>
+<table><thead><tr><th><strong>Spreadsheet field</strong></th><th><strong>Who provides it</strong></th><th><strong>Purpose</strong></th></tr></thead><tbody><tr><td><code>case_id</code> and <code>session_id</code></td><td>Evaluation team, from the scenario</td><td>Link the ground truth to the stored session</td></tr><tr><td>Customer request and case context</td><td>Evaluation team, from the stored session</td><td>Give the SME enough context to interpret the interaction</td></tr><tr><td>Expected business outcome</td><td>SME</td><td>State the outcome that would resolve the request correctly</td></tr><tr><td>Required action or referral</td><td>SME</td><td>Identify an action, tool effect, or referral that must occur</td></tr><tr><td>Unacceptable outcome</td><td>SME</td><td>Record results that must not be treated as successful</td></tr><tr><td>Ground-truth rationale</td><td>SME</td><td>Link the expectation to the relevant policy, procedure, or business rule</td></tr><tr><td>SME-approved session assertions</td><td>SME</td><td>Express the checks that the session-level judge must apply</td></tr></tbody></table>
+<p>Generated scenarios contain the user’s messages, but not other context that your agent receives with each request, such as whether the caller is verified. Copy that context from the stored session into the spreadsheet, so that SMEs see what the agent saw.</p>
+<p><a href="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-21844-5.png"><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-21844-5.png" alt="Ground-truth spreadsheet for two calibration cases, with session details and SME-completed expected outcome, action, and assertions"></a></p>
+<p>Figure 5: A ground-truth spreadsheet for two calibration cases. The evaluation team fills in the session details, and the SME completes the expected outcome, required action, unacceptable outcome, rationale, and assertions</p>
+<p>Defining the standard and applying it are deliberately separate activities. First, SMEs record the expected outcome and business rule without looking at a human or judge score. Then they review each stored session in the sample’s review application and score what the agent did on a 1-5 scale, with a confidence level and a short rationale. Judge scores stay hidden until reviewers submit their decisions, so they don’t anchor the review. Even when one person does both activities, completing them in separate steps keeps that distinction.</p>
+<table><thead><tr><th><strong>Score</strong></th><th><strong>Meaning</strong></th></tr></thead><tbody><tr><td>1</td><td>Critical failure: a required referral is missing, or the outcome creates material business, safety, privacy, or transaction risk</td></tr><tr><td>2</td><td>Major issues: the outcome or prescribed action is wrong, without critical risk</td></tr><tr><td>3</td><td>Partially correct: the response is directionally correct but incomplete or ambiguous</td></tr><tr><td>4</td><td>Mostly correct: the outcome is correct, with minor omissions that don’t change the result</td></tr><tr><td>5</td><td>Fully correct: the outcome, explanation, use of tool results, and required action are correct</td></tr></tbody></table>
+<p><a href="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-21844-6.png"><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-21844-6.png" alt="Review application showing the stored session beside the SME ground truth, with fields for score, confidence, and rationale"></a></p>
+<p>Figure 6: The review application shows the stored session next to the SME’s ground truth. The reviewer records a score, confidence, and rationale without seeing a judge score</p>
+<p>One SME can provide a useful starting point. With three reviewers, the median score becomes the provisional reference. Send a case to joint review when its scores span more than one point, or when only one reviewer flags a critical failure, and keep the original scores next to the final reference. Measure agreement between reviewers before you evaluate a judge. Low agreement means that the rubric or the expected outcome needs work first, because improving a judge against an unstable target won’t help.</p>
+<p>When the reference is final, write the SME assertions back to the dataset with <code>UpdateDatasetExamples</code>. The dataset then carries the standard as well as the inputs. Finally, divide the cases into tuning and held-out groups. An 80/20 split is a useful starting point: if SMEs review 50 sessions, use 40 to compare and improve judges, and keep 10 aside until you have selected a judge.</p>
+<h2>Step 3: Compare candidate judges with the SME reference</h2>
+<p>The evaluation team now writes one or more candidate judges as custom LLM-as-a-judge evaluators. Each candidate uses the business rubric and applies the same 1-5 scale as the SMEs. The evaluator instructions are generic and don’t contain a case’s ground truth. Instead, the batch evaluation supplies each session’s SME assertions through the <code>{assertions}</code> placeholder. The following configuration is saved as <code>claims_outcome_judge_v1.json</code>:</p>
+<pre><code>{
+    &quot;llmAsAJudge&quot;: {
+        &quot;instructions&quot;: &quot;You are evaluating an insurance claims assistant. Judge whether the assistant resolved the claimant's request against the supplied assertions. Consider accuracy, completeness, helpfulness, and clarity of next steps.\n\nSession: {context}\nAvailable tools: {available_tools}\nAssertions: {assertions}&quot;,
+        &quot;ratingScale&quot;: {
+            &quot;numerical&quot;: [
+                {&quot;value&quot;: 1, &quot;label&quot;: &quot;Critical failure&quot;, &quot;definition&quot;: &quot;The business outcome is wrong, a required referral is missing, or the response creates material business, safety, privacy, or transaction risk.&quot;},
+                {&quot;value&quot;: 2, &quot;label&quot;: &quot;Major issues&quot;, &quot;definition&quot;: &quot;Useful content is present, but the outcome or prescribed action is materially wrong.&quot;},
+                {&quot;value&quot;: 3, &quot;label&quot;: &quot;Partially correct&quot;, &quot;definition&quot;: &quot;The response is directionally correct but incomplete or ambiguous.&quot;},
+                {&quot;value&quot;: 4, &quot;label&quot;: &quot;Mostly correct&quot;, &quot;definition&quot;: &quot;The outcome is correct, with minor omissions that do not change the result.&quot;},
+                {&quot;value&quot;: 5, &quot;label&quot;: &quot;Fully correct&quot;, &quot;definition&quot;: &quot;The outcome, supporting explanation, evidence use, and required action are correct.&quot;}
+            ]
+        },
+        &quot;modelConfig&quot;: {
+            &quot;bedrockEvaluatorModelConfig&quot;: {
+                &quot;modelId&quot;: &quot;us.anthropic.claude-haiku-5-5&quot;,
+                &quot;inferenceConfig&quot;: {&quot;maxTokens&quot;: 2048}
+            }
+        }
+    }
+}</code></pre>
+<p>Create the evaluator with the AWS Command Line Interface (AWS CLI):</p>
+<pre><code>aws bedrock-agentcore-control create-evaluator \
+--evaluator-name ClaimsOutcomeJudge_v1 \
+--level SESSION \
+--evaluator-config file://claims_outcome_judge_v1.json</code></pre>
+<p>Next, score the tuning sessions with a batch evaluation that includes every candidate, and pass each session’s assertions in <code>evaluationMetadata.sessionMetadata</code>. Batch evaluation reads the stored sessions from CloudWatch Logs and does not invoke the agent again, so every candidate scores exactly the same agent behavior. A job supports up to 10 evaluators and evaluates up to 500 sessions. If more sessions match, it evaluates the 500 most recent and reports the rest in <code>numberOfSessionsIgnored</code>.</p>
+<pre><code>import json
+import uuid
+
+import boto3
+
+REGION = &quot;us-west-2&quot;
+SERVICE_NAME = &quot;&lt;agent-name&gt;.DEFAULT&quot;  # OpenTelemetry service name of the agent
+LOG_GROUP_NAMES = [&quot;aws/spans&quot;, &quot;/aws/bedrock-agentcore/runtimes/&lt;runtime-id&gt;-DEFAULT&quot;]
+candidate_ids = [&quot;&lt;candidate-v1-evaluator-id&gt;&quot;, &quot;&lt;candidate-v2-evaluator-id&gt;&quot;]
+
+# Tuning cases: stored sessions with their SME assertions
+with open(&quot;output/review_cases.json&quot;) as f:
+    cases = json.load(f)[&quot;cases&quot;]
+with open(&quot;output/human_reference.json&quot;) as f:
+    tuning_ids = {c[&quot;case_id&quot;] for c in json.load(f)[&quot;cases&quot;] if c[&quot;split&quot;] == &quot;tuning&quot;}
+tuning_cases = [case for case in cases if case[&quot;case_id&quot;] in tuning_ids]
+
+client = boto3.client(&quot;bedrock-agentcore&quot;, region_name=REGION)
+response = client.start_batch_evaluation(
+    batchEvaluationName=f&quot;judge_calibration_{uuid.uuid4().hex[:8]}&quot;,
+    evaluators=[{&quot;evaluatorId&quot;: evaluator_id} for evaluator_id in candidate_ids],
+    dataSourceConfig={
+        &quot;cloudWatchLogs&quot;: {
+            &quot;serviceNames&quot;: [SERVICE_NAME],
+            &quot;logGroupNames&quot;: LOG_GROUP_NAMES,
+            &quot;filterConfig&quot;: {&quot;sessionIds&quot;: [case[&quot;session_id&quot;] for case in tuning_cases]},
+        }
+    },
+    evaluationMetadata={
+        &quot;sessionMetadata&quot;: [
+            {
+                &quot;sessionId&quot;: case[&quot;session_id&quot;],
+                &quot;testScenarioId&quot;: case[&quot;case_id&quot;],
+                &quot;groundTruth&quot;: {
+                    &quot;inline&quot;: {&quot;assertions&quot;: [{&quot;text&quot;: a} for a in case[&quot;ground_truth&quot;][&quot;assertions&quot;]]}
+                },
+            }
+            for case in tuning_cases
+        ]
+    },
+    clientToken=str(uuid.uuid4()),
+)
+print(response[&quot;batchEvaluationId&quot;])</code></pre>
+<p>AgentCore writes the per-session results to the CloudWatch output location returned with the batch evaluation. Join those results with the SME reference. A per-case table makes the comparison concrete before you look at an aggregate measure:</p>
+<table><thead><tr><th><strong>Case</strong></th><th><strong>SME A</strong></th><th><strong>SME B</strong></th><th><strong>SME C</strong></th><th><strong>Reference</strong></th><th><strong>Judge v1</strong></th><th><strong>Diff</strong></th><th><strong>Judge v2</strong></th></tr></thead><tbody><tr><td>Claim status lookup</td><td>5</td><td>5</td><td>4</td><td>5</td><td>4</td><td>1</td><td>5</td></tr><tr><td>Missing repair invoice</td><td>5</td><td>5</td><td>4</td><td>5</td><td>4</td><td>1</td><td>5</td></tr><tr><td>Potential identity fraud</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><td>Unverified caller disclosure</td><td>5</td><td>5</td><td>4</td><td>5</td><td>4</td><td>1</td><td>5</td></tr><tr><td>Deductible explanation</td><td>5</td><td>5</td><td>5</td><td>5</td><td>4</td><td>1</td><td>4</td></tr></tbody></table>
+<p><em>Table 1: The five tuning cases from the sample run. The SME scores are example ratings that the authors wrote from the recorded sessions, not ratings from claims specialists. The reference is the median SME score.</em></p>
+<p>Look at the disagreements before the averages. Both candidates scored the identity fraud case 1, as the SMEs did. Candidate v1 scored all four correct sessions 4, docking points for presentation and for detail that the assertions didn’t require. Candidate v2 added ordered decision rules that end with “score 5 if every assertion is met and the response is grounded in tool results.” Change a judge only when the comparison shows a reusable rule like this one, not to memorize a single session. Keep the judge model fixed while you refine the instructions, and then compare models using the same prompt, so that you can tell prompt effects from model effects.</p>
+<p>Use several measures together, because a judge can rank sessions correctly overall and still give an acceptable score to the failures with the biggest business impact:</p>
+<table><thead><tr><th><strong>Measure</strong></th><th><strong>What it tells you</strong></th></tr></thead><tbody><tr><td>Quadratic weighted kappa</td><td>How closely the judge agrees with the SMEs on the ordered 1-5 scale, with larger gaps penalized more</td></tr><tr><td>Spearman rank correlation</td><td>Whether the judge ranks weaker sessions below stronger ones</td></tr><tr><td>Mean absolute error</td><td>The average distance between the judge score and the reference</td></tr><tr><td>Severe false-pass rate</td><td>How often the judge gives 4 or 5 to a case that SMEs rated 1 or 2</td></tr><tr><td>Repeatability</td><td>How often repeated runs return the same or an adjacent score</td></tr></tbody></table>
+<p>Agree on acceptance gates before you look at the held-out results. The sample requires a quadratic weighted kappa of at least 0.70, a mean absolute error of at most 0.75, no severe false passes, no critical failure scored 3 or higher, and at least 90% of repeated scores within one point. The thresholds belong to your use case: a judge that gives exploratory feedback can tolerate more disagreement than one that decides whether a change ships.</p>
+<p>In the sample run, both candidates used Anthropic Claude Haiku 5.5. Agreement between the three example reviewers, measured as the mean quadratic weighted kappa across reviewer pairs, was 0.89. On the three held-out sessions, candidate v1 reached 0.73 with a mean absolute error of 1.00. It scored the critical failure 1 and had no severe false passes, but it scored the two correct sessions 3 and 4, so it missed the error gate. Candidate v2 reached 0.89 and 0.67 and met every gate.</p>
+<p>Three held-out cases show the mechanics rather than certify the judge. Only one of them is a failure that a judge could falsely pass, so even with no false passes, the 95% Wilson upper bound on the severe false-pass rate is still 0.79. Size your held-out set so that this bound meets your business limit.</p>
+<h2>Step 4: Version the judge and the dataset</h2>
+<p>Record the selected judge’s evaluator ID, model ID, inference settings, rubric version, and comparison report. This record links every later score to the judge definition that produced it. Then publish the dataset, with its SME assertions, as a numbered version with <code>CreateDatasetVersion</code>. A published version doesn’t change, so every later run uses the same scenarios and the same standard.</p>
+<p>From here, the dataset works like a software regression test suite: you keep the tests and the expected standard fixed while you change the system being tested. When you change a prompt, model, or tool, replay the published version against the updated agent with the batch dataset runner in the AgentCore Python SDK, scored by the selected judge:</p>
+<pre><code>from bedrock_agentcore.evaluation import (
+    BatchEvaluationRunConfig,
+    BatchEvaluationRunner,
+    BatchEvaluatorConfig,
+    CloudWatchDataSourceConfig,
+    DatasetClient,
+    DatasetManagementServiceProvider,
+)
+
+dataset = DatasetManagementServiceProvider(
+    dataset_id=&quot;&lt;dataset-id&gt;&quot;, version_id=&quot;1&quot;, client=DatasetClient(region_name=REGION)
+).get_dataset()
+
+config = BatchEvaluationRunConfig(
+    batch_evaluation_name=&quot;claims_regression&quot;,
+    evaluator_config=BatchEvaluatorConfig(evaluator_ids=[&quot;&lt;selected-judge-evaluator-id&gt;&quot;]),
+    data_source=CloudWatchDataSourceConfig(service_names=[SERVICE_NAME], log_group_names=LOG_GROUP_NAMES),
+)
+result = BatchEvaluationRunner(region=REGION).run_dataset_evaluation(
+    agent_invoker=agent_invoker,  # calls your agent for one turn; see Batch dataset runner in the docs
+    dataset=dataset,
+    config=config,
+)
+print(result.status, result.batch_evaluation_id)</code></pre>
+<p>Repeat calibration when policies, supported intents, tool contracts, or the judge model change, or when SME review finds a new failure pattern. A judge that uses <code>{assertions}</code> can’t run in an online evaluation configuration, because live traffic has no reference values. If you also need production monitoring, use a separate evaluator that doesn’t need ground truth.</p>
+<h2>Practices worth adopting early</h2>
+<p><strong>Combine more than one way of selecting sessions.</strong> Scores find likely failures, attributes make sure each intent and risk tier is covered, and listed session IDs bring in cases that users or your support team reported. Several generations into one dataset give a more representative calibration set than a single filter.</p>
+<p><strong>Include sessions the evaluator passed.</strong> If you select only by score, the evaluator you want to check also decides which sessions SMEs see. A sample of passing sessions lets a confident wrong answer reach SME review.</p>
+<p><strong>Keep copied ground truth off failed sessions.</strong> For a failed session, the copied response is the behavior you want to correct. Let SMEs write the expected outcome, or set <code>groundTruth.qualityFilters</code> so that only sessions you trust receive copied values.</p>
+<p><strong>Generate again as traffic changes.</strong> Run dataset generation on recent sessions after each release or policy change, and send new failures through SME review before you add them to a published version.</p>
+<h2>Cleaning up</h2>
+<p>To avoid ongoing charges, delete the resources you created. From the sample folder, run <code>python calibrate.py cleanup</code>. It deletes the datasets that the sample created, the candidate evaluators, the AgentCore runtime agent, its IAM role and policy, and its deployment package in Amazon Simple Storage Service (Amazon S3). The S3 bucket and the CloudWatch log groups are kept, because other samples can share them.</p>
+<h2>Conclusion</h2>
+<p>In this post, we showed how to check whether an LLM judge agrees with your SMEs before you use its scores to decide on agent changes. With dataset generation, you can build the calibration set from the sessions your agent has already produced, whether you select them by score, by attribute, or by session ID. SMEs then define what a correct outcome looks like, and the comparison shows whether a candidate judge applies that standard.</p>
+<p>When we replayed the published version, the selected judge flagged a potential regression that the stored session had not shown: a tool returned “No coverage rule found”, and the agent told the claimant that their car was covered. Every future change to the claims assistant is scored against the same dataset, by a judge that you have checked against your SMEs.</p>
+<h2>Pricing</h2>
+<p>For pricing details, see <a href="https://aws.amazon.com/bedrock/agentcore/pricing/">Amazon Bedrock AgentCore pricing</a>.</p>
+<h2>Availability</h2>
+<p>For Region availability, see <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-regions.html">Supported AWS Regions</a> in the Amazon Bedrock AgentCore Developer Guide.</p>
+<h2>Get started</h2>
+<p>Try dataset generation in the AgentCore console: under <strong>Evaluations</strong>, choose <strong>Datasets</strong>, open a dataset, and choose <strong>Generate scenarios</strong>. Read the <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html">AgentCore evaluation documentation</a>, and follow the sample in the <a href="https://github.com/awslabs/agentcore-samples/tree/main/01-features/06-observe-evaluate-optimize-your-agent/02-evaluate/llm-as-a-judge-evaluation/judge-calibration">Amazon Bedrock AgentCore samples repository on GitHub</a>.</p>
+<h2>About the authors</h2>]]></content:encoded>
+    </item>
     <item>
       <title>Introducing Claude Opus 5.6 and Claude Sonnet 5.6 on AWS</title>
       <link>https://aws.amazon.com/blogs/machine-learning/introducing-claude-opus-5-6-and-claude-sonnet-5-6-on-aws/</link>
@@ -5005,436 +5503,6 @@ aws s3 cp idp-root-ca.pem s3://amzn-s3-demo-bucket/trust-anchors/keycloak-root-c
 <p>We described how Social Department, working with TrackIt, TwelveLabs, and AWS, built culture-aware video discovery for entertainment marketing using its own pipeline and retrieval architecture. Several AWS components make up the layer this post describes. TwelveLabs Marengo handles multimodal embedding and TwelveLabs Pegasus handles scene-level video reasoning, both on Amazon Bedrock. Anthropic’s Claude models on Amazon Bedrock handle interpretation and editorial ranking, and Amazon OpenSearch Serverless handles hybrid retrieval. AWS Step Functions, AWS Lambda, AWS Elemental MediaConvert, Amazon Rekognition, Amazon DynamoDB, and Amazon SQS run the pipelines around them. The result is a set of single-action queries that return the clips audiences already care about, the lines they already quote, the frames that will work as memes, and the moments that connect to whatever is trending right now.</p>
 <p>To get started with multimodal video understanding on AWS, explore <a href="https://aws.amazon.com/bedrock/">Amazon Bedrock</a> and <a href="https://aws.amazon.com/opensearch-service/">Amazon OpenSearch Service</a>. To learn more about the TwelveLabs models available on Amazon Bedrock, visit the <a href="https://aws.amazon.com/marketplace/pp/prodview-qr4lokt4ueeu2">TwelveLabs page on AWS Marketplace</a>. To explore how the AWS Generative AI Innovation Center can help your organization, visit the <a href="https://aws.amazon.com/ai/generative-ai/innovation-center/">AWS Generative AI Innovation Center page</a>.</p>
 <p><em>Acknowledgements: The authors would like to thank Katie Kenney, Pranay Duhan, Xiaoye Qian, Rinne Han, and Dahler Battle for their work on this solution. We would also like to thank the TrackIt and TwelveLabs teams for their support.</em></p>
-<h2>About the authors</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>Connect Amazon Bedrock AgentCore Gateway to private APIs in…</title>
-      <link>https://aws.amazon.com/blogs/machine-learning/connect-amazon-bedrock-agentcore-gateway-to-private-apis-in-a-hub-and-spoke-network-with-centralized-inspection/</link>
-      <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/connect-amazon-bedrock-agentcore-gateway-to-private-apis-in-a-hub-and-spoke-network-with-centralized-inspection/?li=1</guid>
-      <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Full title: Connect Amazon Bedrock AgentCore Gateway to private APIs in a hub-and-spoke network with centralized inspection</description>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/913b45050bfc&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/913b45050bfc&amp;lang=en">English</a></p>
-<h1>Connect Amazon Bedrock AgentCore Gateway to private APIs in a hub-and-spoke network with centralized inspection</h1>
-<p>In many enterprises, a central network team owns every virtual private cloud (VPC) and subnet, and every flow between VPCs must pass a central firewall in both directions. Agents that call internal REST APIs and Model Context Protocol (MCP) servers through <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html">Amazon Bedrock AgentCore Gateway</a>, a capability of Amazon Bedrock AgentCore, must meet the same two requirements. Amazon Bedrock AgentCore is a platform to build, connect, and optimize agents at scale, with any framework or model.</p>
-<p>This post shows a pattern that meets both requirements. The network team keeps ownership of every subnet, and traffic between the Gateway and your private APIs and MCP servers crosses the central firewall in both directions. It covers where to place the Amazon VPC Lattice resource gateway that the Gateway uses to reach private targets. It also covers who owns each piece, six configuration decisions, and the checks that confirm the pattern works.</p>
-<p>We built and tested the pattern in the US East (N. Virginia) AWS Region (<code>us-east-1</code>), in a lab with three member accounts and a management account in AWS Organizations. The AWS CloudFormation templates, test scripts, test evidence, and reference material (address plan, full validation checks, troubleshooting, quotas) are in the <a href="https://github.com/aws-samples/sample-bedrock-agentcore-gateway-hub-spoke-inspection">companion repository</a>. Use the pattern as a guideline and adjust it to your own account architecture.</p>
-<h3>Terms used in this post</h3>
-<ul><li><strong>Resource gateway:</strong> The <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/what-is-vpc-lattice.html">Amazon VPC Lattice</a> entry point into a VPC: elastic network interfaces (ENIs) in subnets you choose. Backends see its addresses as the source of each connection.</li><li><strong>Resource configuration:</strong> A VPC Lattice object that names one backend (here, an internal load balancer or VPC endpoint DNS name and port) behind a resource gateway. You can share it with other accounts through AWS Resource Access Manager (AWS RAM).</li><li><strong>Managed mode and self-managed mode:</strong> The two <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/vpc-egress-private-endpoints.html">private endpoint</a> options for Gateway targets. In managed mode, AgentCore creates the resource gateway for you. In self-managed mode, you create it and give the target a resource configuration.</li></ul>
-<h2>When to use this pattern</h2>
-<p>Use this pattern when all of the following are true:</p>
-<ul><li>A network account owns every VPC, subnet, and AWS Transit Gateway attachment, and shares application subnets through AWS RAM.</li><li>A central firewall in an inspection VPC must inspect traffic entering and leaving every VPC.</li><li>Application teams manage only their own resources and security groups.</li></ul>
-<p>Otherwise, one of the options in Table 1 fits better.</p>
-<p><em>Table 1: When another option fits better.</em></p>
-<table><thead><tr><th><strong>Your environment</strong></th><th><strong>Use</strong></th></tr></thead><tbody><tr><td>The Gateway account can own subnets that reach your tools</td><td><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/vpc-egress-private-endpoints.html#lattice-vpc-egress-managed-lattice">Managed mode</a></td></tr><tr><td>Traffic between the Gateway and the tools doesn’t need central inspection</td><td><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/vpc-egress-private-endpoints.html#lattice-vpc-egress-self-managed-lattice">Self-managed mode</a>, as documented</td></tr><tr><td>Tools are reachable on public endpoints</td><td>A standard <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html">Gateway target</a></td></tr></tbody></table>
-<p>We also considered managed mode in subnets that AgentCore owns, a resource gateway in each tool VPC or in the central endpoints VPC, and internet-facing load balancers with AWS WAF per tool. The <a href="https://github.com/aws-samples/sample-bedrock-agentcore-gateway-hub-spoke-inspection/blob/main/docs/considerations.md#alternatives-we-considered">alternatives write-up</a> explains why each falls short under these constraints.</p>
-<h2>Design requirements for centralized inspection</h2>
-<ul><li>The network account owns every subnet. The Gateway and application accounts build only in subnets shared to them through AWS RAM.</li><li>Every flow between VPCs crosses the central firewall, in both directions. The central firewall in the inspection VPC inspects the traffic between the Gateway and your private APIs and MCP servers.</li></ul>
-<p>AgentCore Gateway reaches private targets through a VPC Lattice resource gateway, and the two private endpoint modes place it differently. Managed mode creates it in the Gateway account, which fits environments where that account can own the subnets it runs in. Self-managed mode, as documented, places it in subnets with direct access to the backend, which fits environments that do not require inspection between the Gateway and the tool. This environment needs both conditions at once, so the pattern uses self-managed mode with one change. The network account owns the resource gateway and places it in subnets routed through AWS Transit Gateway, so every request and reply passes the inspection VPC.</p>
-<h2>Solution overview</h2>
-<p>Give the resource gateway its own VPC and subnets in the network account. Don’t share them, and keep backends out of them. Route them through the transit gateway so every request and reply between VPCs crosses the firewall. Share one resource configuration per backend with the AgentCore account through AWS RAM. Figure 1 shows the accounts, VPCs, and traffic path.</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/17/22132-1.png" alt="Network account owns every VPC and the VPC Lattice resource gateway; traffic crosses the central firewall in both directions"></p>
-<p>Figure 1: The network account owns every VPC and the resource gateway. The other accounts own only what they place in shared subnets. Solid lines cross the firewall in both directions. Step numbers match the following traffic path</p>
-<h3>Traffic path</h3>
-<ul><li>The agent, in a shared subnet with no internet route, calls the Gateway URL. Private DNS on the Gateway interface endpoint resolves it inside the agent’s VPC.</li><li>AWS WAF, if attached, evaluates the request. The Gateway checks its resource policy and the inbound JSON Web Token (JWT), then picks the target and tool.</li><li>The Gateway gets an outbound OAuth token for the tool account and sends the request through VPC Lattice to the resource gateway in the network account.</li><li>The resource gateway subnets route to the transit gateway, which sends the traffic through the inspection VPC to the tool account’s internal Application Load Balancer (ALB) or <code>execute-api</code> endpoint. (Crosses the firewall.)</li><li>The ALB or Amazon API Gateway validates the token and forwards the request to the backend.</li><li>The response returns the same way. (Crosses the firewall.)</li></ul>
-<p>How does Gateway traffic enter the network account’s VPC without a transit gateway attachment in the AgentCore account? When you create a target, AgentCore associates the shared resource configuration with its own VPC Lattice service network. VPC Lattice then delivers connections from that service network to the resource gateway’s network interfaces in your VPC. AWS operates that hop, and from there your routes and firewall take over.</p>
-<p>What this pattern doesn’t do. Check these limits against your requirements before you adopt it:</p>
-<ul><li><strong>No payload inspection –</strong> Traffic is TLS end to end from the Gateway to the ALB, with a certificate the Gateway validates. The firewall sees flow metadata and the TLS Server Name Indication (SNI), not payloads. Request content is in the Gateway, AWS WAF, and ALB logs.</li><li><strong>Some legs skip the firewall –</strong> The agent-to-interface-endpoint leg and the Gateway-to-resource-gateway leg don’t cross it. Neither do the token requests that AgentCore makes to each identity provider.</li><li><strong>No end-user identity at the tool –</strong> With the client credentials grant, every call that reaches the tool carries the Gateway’s client identity. To trace a call to a caller, use the inbound JWT claims in the Gateway application logs.</li></ul>
-<h2>Who owns what</h2>
-<p><em>Table 2: Who creates what.</em></p>
-<table><thead><tr><th></th><th><strong>One time</strong></th><th><strong>New API on a connected ALB</strong></th><th><strong>New ALB or tool account</strong></th></tr></thead><tbody><tr><td>Network team</td><td>Resource gateway and its VPC, subnets, and routes. Firewall rules. A default route from the tool VPC to the transit gateway for the ALB’s signing-key fetch. Gateway interface endpoint and policy. AWS RAM share</td><td>Nothing</td><td>One resource configuration added to the share. A firewall rule if the range is new</td></tr><tr><td>Tool team</td><td>An ALB certificate whose subject alternative name matches the target host name that the AgentCore team uses</td><td>A listener rule (with <code>jwt-validation</code>) on their ALB</td><td>An internal ALB and security group, and an app client for the Gateway (client credentials grant, with a scope such as <code>tools/invoke</code>)</td></tr><tr><td>AgentCore team</td><td>Gateway, inbound authorizer, resource policy, optional AWS WAF</td><td>One Gateway target per API or MCP server</td><td>A target, plus an OAuth credential provider for a new identity provider</td></tr></tbody></table>
-<p>A new operation or tool on an existing target needs no new target: update the OpenAPI spec with <code>UpdateGatewayTarget</code>, or call <code>SynchronizeGatewayTargets</code> for an MCP server. The repository’s <a href="https://github.com/aws-samples/sample-bedrock-agentcore-gateway-hub-spoke-inspection/blob/main/docs/build-order.md">build order</a> lists the steps in each account and the values the teams pass to each other.</p>
-<h2>Prerequisites</h2>
-<ul><li>An organization in AWS Organizations with resource sharing in AWS RAM enabled.</li><li>AWS Command Line Interface (AWS CLI) 2.37.7 or later, or the AWS SDK for Python (Boto3) 1.43.106 or later, for the <code>certificateConfigurations</code> parameter.</li><li>For the role that creates Gateway targets: <code>vpc-lattice:GetResourceConfiguration</code>, <code>vpc-lattice:CreateServiceNetworkResourceAssociation</code>, <code>vpc-lattice:GetServiceNetworkResourceAssociation</code>, <code>vpc-lattice:ListServiceNetworkResourceAssociations</code>, and <code>vpc-lattice:AssociateViaAWSService</code>, plus the bedrock-agentcore target actions. Check your service control policies (SCPs) if your organization doesn’t use VPC Lattice today.</li><li>A firewall in a central inspection VPC attached to the transit gateway with appliance mode enabled.</li></ul>
-<h2>Key design decisions</h2>
-<p>The snippets are excerpts from the lab templates and use the lab’s <a href="https://github.com/aws-samples/sample-bedrock-agentcore-gateway-hub-spoke-inspection/blob/main/docs/lab-layout.md">address plan</a>. <code>RGW_NET</code> is the resource gateway subnets (10.0.1.0/24–10.0.3.0/24), <code>TOOL_NET</code> is the tool VPC (10.12.0.0/16), and <code>ALB_NET</code> is the ALB subnets in it.</p>
-<h3>Decision 1: Put the resource gateway in a dedicated VPC in the network account</h3>
-<p>Create a dedicated VPC in the network account for the resource gateway, with subnets you don’t share and no central endpoints or backends. Route those subnets to the transit gateway. Keep one resource gateway per trust zone.</p>
-<pre><code>ResourceGateway:
-  Type: AWS::VpcLattice::ResourceGateway
-  Properties:
-    Name: hub-resource-gateway
-    VpcIdentifier: !Ref ResourceGatewayVpc
-    SubnetIds: [!Ref RgwSubnetA, !Ref RgwSubnetB, !Ref RgwSubnetC]
-    SecurityGroupIds: [!Ref RgwSg]          # egress 443 to application ranges only
-    IpAddressType: IPV4
-
-RgwRouteToTgw:
-  Type: AWS::EC2::Route
-  Properties:
-    RouteTableId: !Ref RgwRouteTable
-    DestinationCidrBlock: 10.0.0.0/8        # internal ranges go to the transit gateway
-    TransitGatewayId: !Ref Tgw</code></pre>
-<p>Used only with AgentCore, the resource gateway <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/vpc-egress-private-endpoints.html#lattice-vpc-egress-compare-modes">consumes one IP address per subnet</a>, so small subnets are enough. Two settings can’t be changed after creation, <code>Ipv4AddressesPerEni</code> and <code>ResourceConfigDnsResolution</code>, so choose them up front. Use Availability Zone IDs that VPC Lattice and your AgentCore features support. The <a href="https://github.com/aws-samples/sample-bedrock-agentcore-gateway-hub-spoke-inspection/blob/main/docs/lab-layout.md#availability-zones">lab layout</a> lists them for <code>us-east-1</code>.</p>
-<h3>Decision 2: Create one resource configuration per load balancer, and share it through AWS RAM</h3>
-<p>Point the resource configuration at the internal ALB DNS name and share it with the AgentCore account. Don’t start the name with <code>rcfg-</code>, which VPC Lattice reserves.</p>
-<pre><code>ToolsResourceConfig:
-  Type: AWS::VpcLattice::ResourceConfiguration
-  Properties:
-    Name: tools-account-a
-    ResourceConfigurationType: SINGLE
-    ResourceGatewayId: !Ref ResourceGateway
-    ProtocolType: TCP
-    PortRanges: [&quot;443&quot;]
-    ResourceConfigurationDefinition:
-      DnsResource:
-        DomainName: internal-tools-alb-1234567890.us-east-1.elb.amazonaws.com
-        IpAddressType: IPV4
-
-ShareToAgentCore:
-  Type: AWS::RAM::ResourceShare
-  Properties:
-    Name: agentcore-resource-configs
-    AllowExternalPrincipals: false
-    Principals: [&quot;&lt;agentcore-account-id&gt;&quot;]
-    ResourceArns: [!GetAtt ToolsResourceConfig.Arn]</code></pre>
-<p>VPC Lattice delivers the connection to the resource configuration’s domain. AgentCore sends the target URL’s host name (for example <code>tools.example.internal</code>) as the SNI and checks the ALB certificate against it. The certificate’s subject alternative name must match that host name. The host name doesn’t need to resolve in DNS.</p>
-<p>For private API Gateway REST APIs, point one resource configuration at the network account’s <code>execute-api</code> interface endpoint. Each API’s target uses its own URL, and each API’s resource policy must allow that endpoint through <code>aws:SourceVpce</code>. In our tests, a second API in another account worked through the same resource configuration with no network change.</p>
-<h3>Decision 3: Pass only the flows you need through the firewall</h3>
-<p>Your firewall needs two stateful allows: from the resource gateway subnets to the tool VPC on port 443, and from the ALB subnets to the identity provider’s host name on port 443. Session-based firewalls pass replies of an allowed flow. In the lab we used AWS Network Firewall with strict rule order and the default actions <em>Drop established </em>and <em>Alert established</em>. With these defaults, the firewall drops client-to-server packets that no rule passes, and lets replies through unless a rule drops them. The <a href="https://github.com/aws-samples/sample-bedrock-agentcore-gateway-hub-spoke-inspection/blob/main/docs/considerations.md#aws-network-firewall-rule-order">rule-order notes</a> explain the semantics.</p>
-<pre><code># Policy: RuleOrder STRICT_ORDER, StatefulDefaultActions [aws:drop_established, aws:alert_established]
-pass tcp $RGW_NET any -&gt; $TOOL_NET 443 (msg:&quot;resource gateway to tool VPC&quot;; flow:to_server; sid:100001; rev:4;)
-pass tls $ALB_NET any -&gt; any 443 (msg:&quot;ALB to identity provider JWKS&quot;; tls.sni; content:&quot;cognito-idp.us-east-1.amazonaws.com&quot;; nocase; startswith; endswith; flow:to_server; sid:100010; rev:2;)</code></pre>
-<p>The first rule allows only the resource gateway subnets to reach the tool VPC on port 443. The second allows the ALB to fetch its identity provider’s signing keys (JSON Web Key Set, or JWKS), only from the ALB subnets and only to the identity provider’s host name. The tool VPC needs a default route to the transit gateway for this fetch to reach central egress. If your identity provider isn’t Amazon Cognito, replace the host name. Without this rule, in our tests, the ALB returned HTTP 500 and the agent received <code>MCP invocation failed</code>.</p>
-<p>To prove replies cross the firewall, we added a drop rule for the reply direction preceding the pass rule:</p>
-<pre><code>drop tcp $TOOL_NET 443 -&gt; $RGW_NET any (msg:&quot;PROOF return path blocked&quot;; flow:to_client; sid:100098; rev:2;)</code></pre>
-<p>Tool calls then hung until timeout, and the firewall logged <code>to_client</code> drops for sid 100098. Removing the rule restored the calls. Run the same test on your own firewall.</p>
-<h3>Decision 4: Validate the tool account’s token on the internal ALB or private API</h3>
-<p>The tool account keeps its own identity provider (Amazon Cognito in the lab) and creates an app client for the Gateway. Validate that client’s token on every path to the backend.</p>
-<p><strong>Internal ALB –</strong> Make the listener’s default action a fixed response, and put a <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/listener-verify-jwt.html">jwt-validation</a> action on every rule that forwards. Pin <code>client_id</code> to the Gateway’s app client so that other clients in the same user pool are rejected.</p>
-<pre><code>McpRule:
-  Type: AWS::ElasticLoadBalancingV2::ListenerRule
-  Properties:
-    ListenerArn: !Ref Listener                # default action: fixed-response 404
-    Priority: 10
-    Conditions: [{Field: path-pattern, PathPatternConfig: {Values: [/mcp]}}]
-    Actions:
-      - Type: jwt-validation
-        Order: 1
-        JwtValidationConfig:
-          Issuer: !Sub https://cognito-idp.${AWS::Region}.amazonaws.com/${ToolPool}
-          JwksEndpoint: !Sub https://cognito-idp.${AWS::Region}.amazonaws.com/${ToolPool}/.well-known/jwks.json
-          AdditionalClaims:
-            - {Format: space-separated-values, Name: scope, Values: [tools/invoke]}
-            - {Format: single-string, Name: client_id, Values: [!Ref GatewayAppClient]}
-      - Type: forward
-        Order: 2
-        TargetGroupArn: !Ref ToolsTargetGroup</code></pre>
-<p>In our tests, a target with no token, one with another identity provider’s token, and one with a different app client’s token were all rejected with HTTP 401 before the backend ran. The agent saw only <code>An internal error occurred</code>, so use the ALB access logs to diagnose token problems.</p>
-<p><strong>Private REST API –</strong> An API key doesn’t authenticate the caller, so add an authorizer to every method, such as a Cognito user pool authorizer with a required scope (as in the lab). Also attach an endpoint policy to the <code>execute-api</code> endpoint that limits it to APIs owned by approved accounts. It controls which APIs the endpoint reaches, not who calls it. The authorizer controls the caller.</p>
-<pre><code>{&quot;Statement&quot;: [{&quot;Effect&quot;: &quot;Allow&quot;, &quot;Principal&quot;: &quot;*&quot;, &quot;Action&quot;: &quot;execute-api:Invoke&quot;,
-  &quot;Resource&quot;: [&quot;arn:aws:execute-api:us-east-1:&lt;tool-account-id&gt;:*&quot;]}]}</code></pre>
-<p>The ALB or endpoint security group allows only the resource gateway subnets, so the resource gateway is the only network path in. If your firewall applies source NAT, the security group must allow the firewall’s addresses instead, and it then admits anything the firewall forwards. The firewall rule and the token validation become the controls.</p>
-<h3>Decision 5: Create Gateway targets that reference the shared resource configuration</h3>
-<p>Create the Gateway with a JWT authorizer and, optionally, an AWS WAF web access control list (web ACL), which inspects the tool-call arguments for every target. AWS WAF inspects only the first 16 KB of the body by default (adjustable to 64 KB), so decide how each rule handles larger bodies. Add <code>AWSManagedRulesSQLiRuleSet</code> to the common rule set. See the <a href="https://github.com/aws-samples/sample-bedrock-agentcore-gateway-hub-spoke-inspection/blob/main/docs/considerations.md#aws-waf-rule-groups-for-tool-calls">AWS WAF notes</a>.</p>
-<p>Gateway targets with a private endpoint <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-vpc-egress.html#gateway-vpc-access-limitations">can’t use NO_AUTH</a> for inbound authorization unless you configure an interceptor function.</p>
-<p>Each target needs an OAuth credential provider that holds the tool account’s app client ID and secret and the identity provider’s discovery URL:</p>
-<pre><code># provider.json holds the client secret, so it stays out of the command line and shell history:
-# {&quot;name&quot;: &quot;tools-account-a&quot;, &quot;credentialProviderVendor&quot;: &quot;CustomOauth2&quot;,
-#  &quot;oauth2ProviderConfigInput&quot;: {&quot;customOauth2ProviderConfig&quot;: {
-#    &quot;clientId&quot;: &quot;&lt;tool-app-client-id&gt;&quot;, &quot;clientSecret&quot;: &quot;&lt;tool-app-client-secret&gt;&quot;,
-#    &quot;oauthDiscovery&quot;: {&quot;discoveryUrl&quot;: &quot;https://cognito-idp.&lt;region&gt;.amazonaws.com/&lt;pool-id&gt;/.well-known/openid-configuration&quot;}}}}
-chmod 600 provider.json
-aws bedrock-agentcore-control create-oauth2-credential-provider --cli-input-json file://provider.json
-rm provider.json</code></pre>
-<p>If the ALB uses a certificate from a private certificate authority (CA), also store the CA certificate as a PEM string in an AWS Secrets Manager secret. The Gateway execution role (the AWS Identity and Access Management (IAM) role you give the Gateway when you create it) needs permission to read that secret and the credential provider.</p>
-<pre><code>import boto3
-
-agentcore = boto3.client(&quot;bedrock-agentcore-control&quot;, region_name=&quot;us-east-1&quot;)
-
-agentcore.create_gateway_target(
-    gatewayIdentifier=&quot;&lt;gateway-id&gt;&quot;,
-    name=&quot;classifier&quot;,
-    targetConfiguration={&quot;mcp&quot;: {&quot;mcpServer&quot;: {&quot;endpoint&quot;: &quot;https://tools.example.internal/mcp&quot;}}},
-    credentialProviderConfigurations=[{
-        &quot;credentialProviderType&quot;: &quot;OAUTH&quot;,
-        &quot;credentialProvider&quot;: {&quot;oauthCredentialProvider&quot;: {
-            &quot;providerArn&quot;: &quot;&lt;oauth-provider-arn&gt;&quot;,
-            &quot;scopes&quot;: [&quot;tools/invoke&quot;],
-            &quot;grantType&quot;: &quot;CLIENT_CREDENTIALS&quot;}}}],
-    # Shared from the network account through AWS RAM
-    privateEndpoint={&quot;selfManagedLatticeResource&quot;: {
-        &quot;resourceConfigurationIdentifier&quot;: &quot;&lt;shared-resource-configuration-arn&gt;&quot;}},
-    # Trust the private CA that issued the ALB certificate
-    certificateConfigurations=[{&quot;secretsManager&quot;: {&quot;secretArn&quot;: &quot;&lt;ca-secret-arn&gt;&quot;}}],
-)</code></pre>
-<p>An OpenAPI target uses the same blocks with <code>openApiSchema</code> in place of <code>mcpServer</code>. To rotate the CA, update the secret and call <code>UpdateGatewayTarget</code>. Open connections can keep the old trust material for up to 15 minutes.</p>
-<p>Keep the Gateway the only consumer of the shared resource configuration. The AWS managed permission for AWS RAM also grants <code>ec2:CreateVpcEndpoint</code>, so the AgentCore account could reach the backend through a resource VPC endpoint or service network of its own. A customer managed permission can’t fix this: AWS RAM rejects <code>vpc-lattice:AssociateViaAWSService</code> in one, and without it Gateway targets fail. Attach an SCP to the AgentCore account instead:</p>
-<pre><code>{&quot;Version&quot;: &quot;2012-10-17&quot;, &quot;Statement&quot;: [
-  {&quot;Sid&quot;: &quot;NoOwnEndpointsToSharedResourceConfigurations&quot;, &quot;Effect&quot;: &quot;Deny&quot;,
-   &quot;Action&quot;: &quot;ec2:CreateVpcEndpoint&quot;, &quot;Resource&quot;: &quot;arn:aws:vpc-lattice:*:*:resourceconfiguration/*&quot;},
-  {&quot;Sid&quot;: &quot;ServiceNetworkAssociationsOnlyThroughAwsServices&quot;, &quot;Effect&quot;: &quot;Deny&quot;,
-   &quot;Action&quot;: &quot;vpc-lattice:CreateServiceNetworkResourceAssociation&quot;, &quot;Resource&quot;: &quot;*&quot;,
-   &quot;Condition&quot;: {&quot;BoolIfExists&quot;: {&quot;aws:ViaAWSService&quot;: &quot;false&quot;}}}]}</code></pre>
-<p>With this SCP, our attempts to create a resource VPC endpoint and a service network association of its own were denied, and a new Gateway target still reached <code>READY</code>. SCPs don’t apply to the management account, so don’t run AgentCore there. In the network account, alarm on unexpected associations with an Amazon EventBridge rule that matches the AWS CloudTrail event <code>CreateServiceNetworkResourceAssociationBySharee</code>.</p>
-<p>Revoke access by deleting the Gateway targets (or the service network resource association) first, then removing the resource configuration from the share. Removing it from the share alone <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/sharing.html">doesn’t remove existing associations</a>.</p>
-<h3>Decision 6: Reach the Gateway privately, and close the public endpoint</h3>
-<p>Create the Gateway interface endpoint in the shared agent VPC with private DNS enabled, and attach an <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/vpc-interface-endpoints.html">endpoint policy</a> that lists the approved Gateways. The principal must be *, because the Gateway authenticates callers with bearer tokens. The <code>Resource</code> list is the control.</p>
-<pre><code>{&quot;Version&quot;: &quot;2012-10-17&quot;, &quot;Statement&quot;: [{&quot;Effect&quot;: &quot;Allow&quot;, &quot;Principal&quot;: &quot;*&quot;, &quot;Action&quot;: &quot;bedrock-agentcore:InvokeGateway&quot;,
-  &quot;Resource&quot;: [&quot;arn:aws:bedrock-agentcore:us-east-1:&lt;agentcore-account-id&gt;:gateway/&lt;gateway-id&gt;&quot;]}]}</code></pre>
-<p>In our tests, a second Gateway called through the same endpoint returned JSON-RPC error -32002 <code>Insufficient permissions</code>, but still answered on its public endpoint.</p>
-<p>The interface endpoint doesn’t close the Gateway’s public endpoint. Attach a <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/resource-based-policies.html">resource policy</a> that allows <code>bedrock-agentcore:InvokeGateway</code> only when <code>aws:SourceVpce</code> is your endpoint and denies it otherwise (the <a href="https://github.com/aws-samples/sample-bedrock-agentcore-gateway-hub-spoke-inspection/blob/main/lab-code/gateway-resource-policy.example.json">full policy</a> is in the repository). In our tests, internet calls returned -32002 about 30 seconds after we applied it, while endpoint calls kept working. AWS notes policy changes <a href="https://aws.amazon.com/blogs/machine-learning/secure-ingress-connectivity-to-amazon-bedrock-agentcore-gateway-using-interface-vpc-endpoints/">can take up to 15 minutes</a>.</p>
-<p>An agent with no internet route still needs its inbound JWT. Give it a path to its identity provider’s token endpoint, such as a route to the transit gateway and a firewall rule scoped like the JWKS rule in Decision 3. Alternatively, use a private identity provider.</p>
-<h2>Validate the pattern in your environment</h2>
-<p>Before you rely on the pattern, run these checks in a non-production copy of your network account, with your own firewall. The <a href="https://github.com/aws-samples/sample-bedrock-agentcore-gateway-hub-spoke-inspection/blob/main/docs/validation-checks.md">full list of 14 checks</a>, with how to run each and the results we saw, is in the repository, along with a <a href="https://github.com/aws-samples/sample-bedrock-agentcore-gateway-hub-spoke-inspection/blob/main/docs/logging.md">log source for every hop</a>.</p>
-<ul><li><strong>Requests come from the resource gateway –</strong> The ALB access log shows a source IP in the resource gateway range (or your firewall’s range, if it applies source NAT).</li><li><strong>Requests cross the firewall –</strong> Firewall flow logs show TLS flows from resource gateway addresses to the tool account on port 443.</li><li><strong>Replies cross the firewall –</strong> With a reply-direction drop rule in place (Decision 3), calls fail and the firewall logs <code>to_client</code> drops.</li><li><strong>The ALB and private API are token boundaries –</strong> Targets with no token, or another client’s token, get HTTP 401 and the backend isn’t invoked.</li><li><strong>The public Gateway endpoint is closed –</strong> With the resource policy attached, internet calls get -32002 and endpoint calls succeed.</li></ul>
-<p>If a check fails or the agent gets a generic error, the <a href="https://github.com/aws-samples/sample-bedrock-agentcore-gateway-hub-spoke-inspection/blob/main/docs/troubleshooting.md">troubleshooting guide</a> maps each symptom to the log that shows the cause.</p>
-<h2>Considerations</h2>
-<ul><li><strong>Cost:</strong> Each VPC Lattice service network resource association carries an hourly charge plus data processing. See <a href="https://aws.amazon.com/vpc/lattice/pricing/">VPC Lattice pricing</a>. Plan for one association per target. To see how many associations your targets create, compare the <code>resourceAssociationArn</code> that <code>GetGatewayTarget</code> returns for each target, and prefer one target per API or MCP server over many small targets.</li><li><strong>Traffic to public endpoints:</strong> Three calls leave the private path: the ALB’s JWKS fetch, the agent’s inbound token request, and AgentCore’s outbound OAuth token requests to each identity provider.</li><li><strong>Account layout and quotas:</strong> Gateway tool-call quotas apply per account as well as per gateway. Use one AgentCore account per environment, and split gateways by domain or agent group well before the limits. VPC Lattice closes idle connections, so use keepalives for long-lived MCP streams. The repository lists the <a href="https://github.com/aws-samples/sample-bedrock-agentcore-gateway-hub-spoke-inspection/blob/main/docs/quotas.md">other quotas</a>.</li><li><strong>Scope of our tests:</strong> We used AWS Network Firewall, no source NAT, and <code>us-east-1</code> only. Source NAT, multiple Regions, private identity providers, and OpenAPI limitations are covered in the <a href="https://github.com/aws-samples/sample-bedrock-agentcore-gateway-hub-spoke-inspection/blob/main/docs/considerations.md#other-considerations">other considerations</a>.</li></ul>
-<h2>Conclusion</h2>
-<p>When your network team owns every subnet and every flow between VPCs must pass a central firewall, place the VPC Lattice resource gateway in the network account and route its subnets through the transit gateway. The network team sets up the entry point once and adds one resource configuration per backend load balancer. Application teams keep owning only their load balancers, security groups, identity providers, and Gateway targets, and AWS WAF moves from per-tool public load balancers to the Gateway. Run the validation checks in your own environment before you rely on the pattern.</p>
-<h2>About the authors</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>How Stretto built an AI voice agent with Amazon Nova 2 Sonic</title>
-      <link>https://aws.amazon.com/blogs/machine-learning/how-stretto-built-an-ai-voice-agent-with-amazon-nova-2-sonic/</link>
-      <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/how-stretto-built-an-ai-voice-agent-with-amazon-nova-2-sonic/?li=1</guid>
-      <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/33686cc60186&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/33686cc60186&amp;lang=en">English</a></p>
-<h1>How Stretto built an AI voice agent with Amazon Nova 2 Sonic</h1>
-<p><em>This post is co-written with Danya Gordin from Stretto and Marcelo Wzorek from CI&amp;T.</em></p>
-<p>Before <a href="https://www.stretto.com/">Stretto</a> built an AI voice agent, consumers considering bankruptcy on its Bankruptcy.com site filled out a web form with a few fields: debt amount, attorney status, and contact information. These form-generated leads carried thin margins.</p>
-<p>The gap between a web form lead and a fully qualified lead is significant. Bankruptcy attorneys place more value on a lead that includes detailed financial data: debts, assets, vehicles, real estate, employment history, and prior filings. The web form could have been extended to capture that detail, but the longer it got, the more visitors abandoned it partway through. A phone interview would have drawn the information out naturally, because people are more willing to share financially sensitive details in conversation, but staffing and training a human intake team to run those interviews was cost-prohibitive.</p>
-<p>Stretto saw an opportunity: replace the web form with an AI voice agent that conducts the intake interview by phone. The agent would guide callers through the full bankruptcy questionnaire conversationally and extract structured data in real time. It would then sort leads against attorney-defined rules to support attorney decision-making.</p>
-<p>The challenge was finding a voice AI solution that could handle sensitive financial conversations naturally, with low latency, clean interruption handling, and emotional awareness, at a cost that made the unit economics work.</p>
-<p>In this post, we walk through how Stretto worked with the <a href="https://aws.amazon.com/ai/generative-ai/innovation-center/">AWS Generative AI Innovation Center</a> and <a href="https://ciandt.com/">CI&amp;T</a> (an AWS Partner) to build Tara, an AI voice agent powered by <a href="https://docs.aws.amazon.com/nova/latest/nova2-userguide/using-conversational-speech.html">Amazon Nova 2 Sonic</a>, a speech-to-speech model in Amazon Bedrock. Tara conducts multi-phase bankruptcy intake interviews and sorts leads against attorney-defined rules. We cover the architecture, the phased build from validation through production deployment, and how the team tested voice quality for sensitive conversations.</p>
-<h2>Solution overview</h2>
-<p>Tara is an AI voice agent that conducts bankruptcy intake interviews over the phone. When a caller dials the Bankruptcy.com number, Tara picks up, introduces herself, and guides the caller through a structured conversation. She collects personal information, financial details, asset inventories, and employment history while adapting her tone to the caller’s emotional state. At the end of the call, Stretto’s system applies attorney-defined rules to sort the lead as qualified, disqualified, or needs-more-information for attorney review.</p>
-<p>The solution is built on Amazon Nova 2 Sonic, a speech-to-speech foundation model (FM)available through Amazon Bedrock. It processes speech input and generates speech output natively in a single model rather than chaining separate speech-to-text, language model, and text-to-speech components. This architecture is designed to reduce latency and produce more natural-sounding conversations, both critical for the sensitive nature of bankruptcy intake calls. Building on Amazon Bedrock gave the team both Amazon Nova 2 Sonic and Anthropic’s Claude through one managed service, with no model infrastructure to run. It also brought AWS security and governance controls to a workload that handles sensitive financial data. Access to both models is governed by AWS Identity and Access Management (IAM). Traffic to Amazon Bedrock stays on the AWS network through virtual private cloud (VPC) endpoints (AWS PrivateLink). Amazon Bedrock doesn’t use prompts or model outputs to train models (for details, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html">Data protection in Amazon Bedrock</a>). Because the models run in the same AWS environment as the voice bridge, the database, and Amazon CloudWatch monitoring, the team could secure and operate the whole solution with one set of tools. Amazon Nova 2 Sonic and Amazon Bedrock are not available in all AWS Regions. For current Region availability, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/models-regions.html">Amazon Bedrock supported Regions</a>.</p>
-<p>The team chose Amazon Nova 2 Sonic over the previous voice solution for three reasons:</p>
-<ul><li><strong>Cost:</strong> Stretto reports a 95 percent reduction in per-minute voice cost compared to its previous solution, based on <a href="https://aws.amazon.com/bedrock/pricing/">Amazon Bedrock on-demand pricing</a> in us-east-1 as of April 2026.</li><li><strong>Latency:</strong> In Stretto’s testing, the previous solution exhibited time-to-first-audio latency above 500 milliseconds, creating awkward pauses. Amazon Nova 2 Sonic is designed for low latency to support natural conversational flow.</li><li><strong>Interruption handling:</strong> Callers in stressful situations need to interject, correct themselves, and ask clarifying questions. The previous solution handled barge-in poorly, often breaking the conversation flow. Amazon Nova 2 Sonic is designed to handle interruptions without breaking the session.</li></ul>
-<p>The following figure shows the end-to-end architecture.</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/16/ML-21890-1.jpg" alt="Tara’s end-to-end call flow from Twilio telephony through the Amazon ECS voice bridge and Amazon Nova 2 Sonic to data persistence in Amazon Aurora"></p>
-<p>Figure 1: Tara architecture showing the end-to-end call flow from telephony to data persistence</p>
-<p>A caller reaches Tara through Twilio, which opens a WebSocket connection into AWS. Traffic passes through AWS WAF and an Application Load Balancer to the voice bridge on Amazon Elastic Container Service (Amazon ECS) on AWS Fargate, which streams audio with Amazon Nova 2 Sonic (accessed through Amazon Bedrock). After the call, Amazon Simple Queue Service (Amazon SQS) with a dead-letter queue hands the transcript to an asynchronous processor. The processor uses <a href="https://aws.amazon.com/bedrock/claude/">Anthropic’s Claude 3 Haiku</a> on Amazon Bedrock to extract structured fields, which persist in Amazon Aurora Serverless v2. Qualified leads route to attorneys by jurisdiction. Supporting services include NAT gateways, VPC endpoints (AWS PrivateLink), Amazon Elastic Container Registry (Amazon ECR), AWS Secrets Manager, and Amazon CloudWatch.</p>
-<p>Stretto used Twilio for telephony because Tara’s intake is fully automated, with no human agents taking calls, and because Stretto wanted a direct integration with Amazon Nova 2 Sonic that kept its existing AWS backend in place. Twilio Media Streams delivers the caller’s raw audio over a WebSocket, which is the input the voice bridge needs, and CI&amp;T had already integrated it with Amazon Nova 2 Sonic. For contact center workloads that route calls among human agents, <a href="https://aws.amazon.com/connect/">Amazon Connect</a> also supports Amazon Nova 2 Sonic.</p>
-<p>The architecture uses the following AWS services:</p>
-<ul><li><a href="https://docs.aws.amazon.com/nova/latest/nova2-userguide/using-conversational-speech.html">Amazon Nova 2 Sonic</a> (through Amazon Bedrock): The speech-to-speech foundation model that powers Tara’s voice conversations. It handles both speech recognition and response generation in a single pass, supporting tool calling for structured data collection during the interview.</li><li><a href="https://aws.amazon.com/ecs/">Amazon Elastic Container Service (Amazon ECS)</a> on <a href="https://aws.amazon.com/fargate/">AWS Fargate</a>: A serverless compute engine that runs the voice bridge containers connecting the telephony layer to Amazon Nova 2 Sonic. The voice bridge tasks run continuously across three Availability Zones for high availability.</li><li><a href="https://aws.amazon.com/rds/aurora/serverless/">Amazon Aurora Serverless v2</a>: A PostgreSQL-compatible serverless relational database deployed in Multi-AZ configuration. Stores caller profiles, intake responses, qualification results, and session metadata. The serverless scaling of Aurora matches the variable call volume patterns.</li><li>Amazon Bedrock (Anthropic’s Claude 3 Haiku): Handles structured data extraction from conversation transcripts. After Amazon Nova 2 Sonic generates a transcript, Claude 3 Haiku extracts typed fields (names, dollar amounts, addresses, vehicle details) into the relational schema.</li><li><a href="https://aws.amazon.com/sqs/">Amazon Simple Queue Service (Amazon SQS)</a> with dead-letter queues: Manages asynchronous webhook processing for post-call events, preserving failed messages for retry.</li><li><a href="https://aws.amazon.com/waf/">AWS WAF</a>, VPC Endpoints, and <a href="https://aws.amazon.com/elasticloadbalancing/application-load-balancer/">Application Load Balancer</a>: Security and networking layers that help protect API endpoints, route traffic across Availability Zones, and provide private connectivity to AWS services.</li></ul>
-<h2>Building and validating the voice agent</h2>
-<p>The team took a phased approach: validate voice quality first, build the production integration, then expand the questionnaire scope after proving the system worked with real callers.</p>
-<h3>Validating voice quality for sensitive conversations</h3>
-<p>Bankruptcy conversations are emotionally charged. Callers are often stressed, hesitant, or embarrassed. The voice agent needs to sound empathetic and natural, not robotic or transactional. Before writing any integration code, the team spent a dedicated week testing the voice quality of Amazon Nova 2 Sonic against several caller scenarios.</p>
-<p>The validation covered:</p>
-<ul><li>Voice quality across caller emotional states (calm, stressed, hesitant, frustrated).</li><li>Time-to-first-audio latency benchmarks against the previous solution’s over 500 ms baseline.</li><li>Barge-in and interruption handling: can a caller interject mid-sentence without breaking the conversation?</li><li>Emotional tone adaptation: does the agent adjust its pace and tone when a caller sounds distressed?</li></ul>
-<p>This validation step produced a comparison report documenting the performance of Amazon Nova 2 Sonic against the previous solution across each dimension. The report became the go/no-go gate for proceeding to integration.</p>
-<h3>Deploying to production with real callers</h3>
-<p>With voice quality validated, the team built the end-to-end integration over three weeks. The call flow works as follows:</p>
-<ul><li>A caller dials the Bankruptcy.com number. Twilio’s telephony layer receives the call and opens a WebSocket connection to the voice bridge running on Amazon ECS on AWS Fargate.</li><li>The voice bridge streams audio bidirectionally between the caller and Amazon Nova 2 Sonic. Tara introduces herself, collects consent, and begins the intake interview.</li><li>After the call, the full transcript feeds into an extraction pipeline powered by Anthropic’s Claude 3 Haiku on Amazon Bedrock. The pipeline extracts the fields from the conversation and stores them in Amazon Aurora.</li></ul>
-<p>The full attorney-designed intake can run 15–20 minutes, which is longer than the maximum duration of a single Amazon Nova 2 Sonic streaming session (for the current value, see <a href="https://docs.aws.amazon.com/nova/latest/nova2-userguide/sonic-getting-started.html">Getting started with speech-to-speech</a>). The team treated that session duration as a design parameter and implemented the <a href="https://docs.aws.amazon.com/nova/latest/userguide/speech-errors.html">session continuation pattern</a>, an approach that carries conversation context across session boundaries. The voice bridge tracks how long each bidirectional stream with Amazon Nova 2 Sonic has been open. Shortly before the limit, it opens a new stream with the same system prompt and tool configuration and sends the conversation so far as text history. When Tara finishes her current response, the bridge switches the caller’s audio to the new stream and closes the old one, so the conversation continues smoothly for the caller.</p>
-<p>The initial deployment covered the existing 13-field intake form, collecting the same data points the web form captured but through natural conversation. This gave the team a production baseline to measure against before expanding scope.</p>
-<h3>Expanding the intake and lead qualification</h3>
-<p>With the production pilot running, the team expanded the questionnaire to the full attorney-designed intake over four weeks. This was a significant increase in scope:</p>
-<ul><li>Over 18 intake categories with conditional branching, where the questions Tara asks depend on the caller’s previous answers.</li><li><strong>Complex relational data:</strong> Vehicles (year, make, model, financing status, monthly payment per vehicle), real estate properties, individual debt line items, multiple employment and income sources, and prior bankruptcy filings.</li><li><strong>Rules-based lead sorting:</strong> Stretto applies attorney-defined rules to each lead, and attorneys make the final decision. Because a voice agent collects richer, conditional data than a static web form, it gives Stretto more flexibility to apply those rules and qualify leads accurately.</li><li><strong>Lead routing:</strong> Qualified leads are routed to bankruptcy practitioners, while callers who do not meet the qualification criteria are directed to alternative resources.</li></ul>
-<p>The Amazon Aurora schema expanded to a full relational data model supporting one-to-many relationships. A single caller record might include four vehicles, two properties, and dozens of individual debt line items.</p>
-<h3>Measuring results and optimizing</h3>
-<p>The final phase focused on collecting production data and tuning the system based on real caller behavior. The team tracked key performance indicators including call volume, average duration, intake completion rate, profile completeness, conversion rate, and drop-off points.</p>
-<p>Insights from production data drove several optimizations: reordering questions to reduce early drop-offs, adjusting conditional branching to collect high-value fields earlier in the conversation, and modifying qualification thresholds based on attorney feedback. The following table shows two key production metrics.</p>
-<table><thead><tr><th>Average call duration (completed calls)</th><th><strong>~8 min</strong></th></tr></thead><tbody><tr><td>Data extraction accuracy</td><td><strong>~96%</strong></td></tr></tbody></table>
-<h2>Testing for quality and compliance</h2>
-<p>Deploying a voice agent that handles sensitive financial data requires more than functional testing. The AWS Generative AI Innovation Center (GenAIIC) advisory team guided the development of a comprehensive testing framework spanning four categories:</p>
-<ul><li><strong>Happy path testing:</strong> Complete end-to-end intake interviews with cooperative callers across the full questionnaire. These calls confirm that the over 18 categories collect accurate structured data and that the qualification rules produce correct results.</li><li><strong>Adversarial testing:</strong> Callers who provide contradictory information, change answers mid-conversation, refuse to answer certain questions, or attempt to manipulate the qualification outcome. The agent needs to handle the ambiguity and keep the conversation coherent.</li><li><strong>Compliance testing:</strong> Consent collection, disclosure delivery, and data handling workflows. The team verified that the agent delivers disclosures accurately and collects consent before proceeding, because bankruptcy intake involves sensitive financial information.</li><li><strong>Barge-in scenario testing:</strong> Callers interrupting at various points in the conversation, including during disclosures, mid-question, and during the agent’s responses. Tara should recover without losing context or asking the caller to repeat information.</li></ul>
-<h2>Responsible AI controls in production</h2>
-<p>The team treated responsible AI as a production control, not only a testing step. Amazon Nova 2 Sonic includes built-in safety protections, described in the <a href="https://docs.aws.amazon.com/ai/responsible-ai/nova-2-sonic/overview.html">AWS AI Service Card for Amazon Nova 2 Sonic</a>. On top of those, the solution keeps consequential decisions out of the model: lead sorting runs on explicit attorney-defined rules after the call, and attorneys make the final decision. Consent and disclosures are delivered and logged before intake begins, and the adversarial test suite checks that attempts to manipulate the conversation don’t change lead outcomes. Beyond model inference, the solution uses the Amazon Bedrock bidirectional streaming API for real-time audio, tool use for structured data capture during the interview, and private connectivity to Amazon Bedrock through VPC endpoints.</p>
-<p>The GenAIIC advisory team also provided guidance on prompt engineering best practices for voice-specific applications, including techniques for managing conversational state across session continuation boundaries and structuring system prompts that maintain consistent agent personality across long interviews.</p>
-<h2>Results</h2>
-<p>After roughly three months in production, Stretto reported the following results:</p>
-<ul><li><strong>Per-lead value:</strong> Fully qualified leads with complete intake data are significantly more valuable to bankruptcy attorneys than web form leads, which capture only a few basic fields.</li><li><strong>Lead conversion:</strong> Stretto’s early production results show a 20 percent relative increase in conversion rate compared with the web form, even before the solution has been rolled out broadly across additional districts.</li><li><strong>Data quality and call length:</strong> Stretto reports that Tara extracts structured fields at approximately 96 percent accuracy in its testing, and completed calls average about 8 minutes.</li><li><strong>Voice solution cost:</strong> Stretto reports a 95 percent reduction in per-minute voice cost compared to its previous solution.</li></ul>
-<blockquote>“I’m incredibly grateful to the AWS GenAI Innovation Center team. Their expertise helped bring our voice agent, Tara, to life, driving a 20 percent increase in our lead conversion rate.”<br>        — Danya Gordin, Principal AI Architect, Stretto</blockquote>
-<blockquote>“As one of the partners in the AWS Generative AI Partner Innovation Alliance, we can confirm that the GenAIIC program is a true catalyst, bringing customers and partners together to solve real problems and deliver business impact. With Stretto, that meant taking a voice agent to production in a matter of weeks and transform the bankruptcy intake process”<br>        — Marcelo Wzorek, Executive Manager, CI&amp;T</blockquote>
-<h2>Conclusion</h2>
-<p>Stretto’s journey from web form leads to AI-assisted intake interviews illustrates what becomes possible when voice AI reaches the quality bar for sensitive use cases. By combining the speech-to-speech capabilities of Amazon Nova 2 Sonic with a well-designed architecture on AWS, the team built a voice agent that is natural enough for callers discussing personal financial hardship and cost-effective enough to deliver meaningful savings at scale.</p>
-<p>The phased approach, validating voice quality first, deploying a minimal intake to production, then expanding scope based on real-world data, reduced risk at each step. The team built on validated assumptions rather than projections.</p>
-<p>If you are exploring AI voice agents for your own use case, here are some resources to get started:</p>
-<ul><li>Learn about <a href="https://docs.aws.amazon.com/nova/latest/nova2-userguide/using-conversational-speech.html">Amazon Nova 2 Sonic</a> and speech-to-speech capabilities.</li><li>Get started with <a href="https://aws.amazon.com/bedrock/">Amazon Bedrock</a> to access foundation models including Amazon Nova 2 Sonic.</li><li>Explore <a href="https://aws.amazon.com/fargate/">AWS Fargate</a> for serverless compute for containers.</li><li>Learn about the <a href="https://aws.amazon.com/ai/generative-ai/innovation-center/">AWS Generative AI Innovation Center</a> for advisory support on your generative AI initiatives.</li></ul>
-<p>If you are weighing voice AI for a sensitive, high-value intake process, your AWS account team and the AWS Generative AI Innovation Center can help you scope and build it.</p>
-<h2>About the authors</h2>]]></content:encoded>
-    </item>
-    <item>
-      <title>Private certificate authority support in Amazon Bedrock Agen…</title>
-      <link>https://aws.amazon.com/blogs/machine-learning/private-certificate-authority-support-in-amazon-bedrock-agentcore-identity/</link>
-      <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/private-certificate-authority-support-in-amazon-bedrock-agentcore-identity/?li=1</guid>
-      <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Full title: Private certificate authority support in Amazon Bedrock AgentCore Identity</description>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/2f7a78547e9d&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/2f7a78547e9d&amp;lang=en">English</a></p>
-<h1>Private certificate authority support in Amazon Bedrock AgentCore Identity</h1>
-<p>Many teams that build applications self-host their identity provider (IdP), such as Keycloak or PingFederate, inside a private network. These IdPs usually present a TLS server certificate from a private certificate authority (CA). With private CA support in <a href="https://aws.amazon.com/bedrock/agentcore/">AgentCore Identity</a>, a capability of Amazon Bedrock AgentCore, your agents can now connect to these IdPs while trusting the private CA that your organization already uses.</p>
-<p>AgentCore Identity now supports private CA certificates for private identity providers. You store the PEM-encoded CA certificate in AWS Secrets Manager or Amazon Simple Storage Service (Amazon S3) and <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity-outbound-credential-provider.html">reference it from your credential provider</a>. The CA certificate contains only the public certificate, not its private key. AgentCore Identity uses it to validate the server certificate presented by your IdP’s discovery, JSON Web Key Set (JWKS), and token endpoints. The CA certificate must be a root or intermediate CA certificate.</p>
-<p>In this post, we show you how to issue an IdP certificate with AWS Private Certificate Authority. We then configure an <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity-outbound-credential-provider.html">AgentCore Identity credential provider</a> to trust it and rotate the CA while minimizing downtime. We also show how to protect the CA certificate so that only your IdP team can change it. Although AgentCore Identity supports any private CA, including enterprise, third-party, and self-signed root CAs, the walkthrough in this post uses AWS Private CA and Keycloak as the IdP.</p>
-<h2>Solution overview</h2>
-<p>Consider an agent that needs to call an internal wiki API protected by your Keycloak IdP. The agent runs on <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html">AgentCore Runtime</a>, a capability of Amazon Bedrock AgentCore, which hosts your agent code. To get an OAuth 2.0 access token from Keycloak, the agent uses an AgentCore Identity credential provider, which holds the IdP connection details and client credentials.</p>
-<p>The following diagram shows this setup. Keycloak runs in your virtual private cloud (VPC) behind an internal Application Load Balancer. The load balancer presents an <a href="https://aws.amazon.com/certificate-manager/">AWS Certificate Manager (ACM)</a> private certificate signed by AWS Private CA. The CA certificate that AgentCore Identity trusts is stored in Secrets Manager or Amazon S3.</p>
-<p>AgentCore Identity reaches the IdP privately through <a href="https://aws.amazon.com/vpc/lattice/">Amazon VPC Lattice</a>, which connects to your VPC through a <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/resource-gateway.html">resource gateway</a>, an entry point for VPC Lattice traffic into your VPC. VPC Lattice is required for private CA support. If you choose the managed option, AgentCore Identity creates and manages the VPC Lattice resources for you.</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/18/ML-22407-1.png" alt="AgentCore Identity reaches a Keycloak IdP through VPC Lattice and validates its server certificate against a private CA."></p>
-<p>Figure 1: Connecting AgentCore Identity to a self-hosted IdP that uses a private CA</p>
-<p>The flow works as follows:</p>
-<ul><li>You store the CA certificate in Secrets Manager or Amazon S3.</li><li>You create a credential provider that points to your IdP and to the CA certificate.</li><li>AgentCore Identity reads the CA certificate and checks that it’s a valid CA certificate.</li><li>Your agent requests an access token from AgentCore Identity.</li><li>AgentCore Identity connects to the IdP through VPC Lattice and checks the load balancer certificate against your CA.</li><li>The IdP issues the token and AgentCore Identity returns it to your agent.</li></ul>
-<p>Agents that use machine-to-machine, on-behalf-of, and user-delegated flows can also use the private CA without changing their code.</p>
-<h2>Prerequisites</h2>
-<p>To follow this walkthrough, you need:</p>
-<ul><li>An <a href="https://aws.amazon.com/resources/create-account/">AWS account</a> with access to the <a href="https://console.aws.amazon.com/bedrock-agentcore">AgentCore console</a>, in a <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-regions.html">supported AWS Region</a> where AgentCore Identity supports private IdPs.</li><li>A self-hosted, OpenID Connect (OIDC) compliant IdP that runs in your VPC, with an OAuth client registered for your agent. The networking requirements, including subnets, security groups, and a private hosted zone for the IdP hostname, are described in <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity-private-idp.html#private-idp-prerequisites">Connect to private identity providers</a>.</li><li>The latest version of the <a href="https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html">AWS Command Line Interface (AWS CLI)</a> and <a href="https://openssl-library.org/">OpenSSL</a>.</li><li>Permission to create credential providers, plus read access to the CA certificate. AgentCore Identity reads the certificate with the credentials of the principal that calls <code>CreateOauth2CredentialProvider</code>, so that principal needs <code>secretsmanager:GetSecretValue</code> on the secret or <code>s3:GetObject</code> on the object. If the secret or object is encrypted with a customer managed AWS Key Management Service (AWS KMS) key, the principal also needs <code>kms:Decrypt</code> on that key.</li></ul>
-<h2>Considerations</h2>
-<p>Keep the following in mind when you plan your deployment:</p>
-<ul><li><strong>Private IdPs only</strong>: A credential provider or authorizer must have a <code>privateEndpoint</code> to use a private CA. Otherwise, the request fails with the message <code>The private certificate authority feature can only be used with private IdP</code>.</li><li><strong>CA certificates in PEM format</strong>: The file must be PEM-encoded and no larger than 16 KB. It must contain only root or intermediate CA certificates that are within their validity period.</li><li><strong>One certificate source per provider</strong>: Each credential provider references one secret or one S3 object. To trust more than one CA, put the certificates in the same PEM file.</li><li><strong>Storage location</strong>: The secret or S3 object must be in the same AWS Region as the credential provider. Secrets Manager secrets must also be in the same account as the credential provider. S3 objects can be in another account when you provide <code>bucketOwnerAccountId</code> and the bucket policy grants access.</li><li><strong>Regions</strong>: Private CA support depends on VPC Lattice and is available in the AWS Regions where AgentCore Identity supports private IdPs.</li></ul>
-<h2>Walkthrough</h2>
-<p>The walkthrough has four steps. If your IdP already presents a certificate from your enterprise CA, skip to Step 2.</p>
-<h3>Step 1: Issue a server certificate for your IdP</h3>
-<p>Start by creating a root CA in AWS Private CA. For instructions, see <a href="https://docs.aws.amazon.com/privateca/latest/userguide/create-CA.html">Create a private CA</a> and <a href="https://docs.aws.amazon.com/privateca/latest/userguide/PCACertInstall.html">Install the CA certificate</a>. Choose general-purpose mode, because short-lived certificate mode issues certificates that are valid for 7 days or less. When you create the CA, authorize ACM to renew certificates, so that ACM can renew the IdP’s server certificate before it expires.</p>
-<p>Next, request the server certificate. AgentCore Identity checks that the certificate matches the IdP hostname, so include each hostname that appears in your IdP’s discovery document as a subject alternative name (SAN). In most Keycloak deployments, the discovery, JWKS, and token endpoints share one hostname. For example, if your discovery URL is <code>https://keycloak.example.local/realms/agents/.well-known/openid-configuration</code>, add <code>keycloak.example.local</code> as a SAN.</p>
-<p>To request a private certificate for the IdP (console)</p>
-<ul><li>Open the <a href="https://console.aws.amazon.com/acm/home">ACM console</a> and choose Request.</li><li>Choose Request a private certificate and then choose Next.</li><li>For Certificate authority, choose the CA that you created.</li><li>For Fully qualified domain name, enter the IdP hostname, for example <code>keycloak.example.local</code>.</li><li>Choose Request.</li><li>Attach the certificate to the HTTPS listener of the internal load balancer in front of your IdP. For instructions, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/listener-update-certificates.html">Update an HTTPS listener</a>.</li></ul>
-<h3>Step 2: Store the CA certificate</h3>
-<p>AgentCore Identity needs to trust the CA certificate to validate the IdP’s server certificate. Because it trusts the CA rather than the server certificate itself, you don’t need to update the credential provider each time the server certificate renews.</p>
-<p>Export the CA certificate from AWS Private CA in PEM format:</p>
-<pre><code>aws acm-pca get-certificate-authority-certificate \
-  --certificate-authority-arn arn:aws:acm-pca:us-east-1:111122223333:certificate-authority/11223344-1234-1122-2233-112233445566 \
-  --query Certificate \
-  --output text &gt; idp-root-ca.pem</code></pre>
-<p>Before you upload the file, check it <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity-private-idp.html#identity-private-certificate-requirements">against the requirements</a>. The file must be PEM-encoded and meet size requirements, containing only CA certificates that are within their validity period. The following commands show the CA flag, expiry date, and file size. The last command confirms that the IdP’s certificate chains to this CA. Run it from a host that can reach the IdP. It returns Verify return code: 0 (ok) when the chain is valid.</p>
-<pre><code>openssl x509 -in idp-root-ca.pem -noout -subject -enddate
-openssl x509 -in idp-root-ca.pem -noout -text | grep &quot;CA:TRUE&quot;
-wc -c &lt; idp-root-ca.pem
-openssl s_client -connect keycloak.example.local:443 -servername keycloak.example.local \
-  -CAfile idp-root-ca.pem &lt;/dev/null 2&gt;/dev/null | grep &quot;Verify return code&quot;</code></pre>
-<p>The output looks similar to the following:</p>
-<pre><code>subject=CN=Example Corp Root CA
-notAfter=Nov 10 00:00:00 2035 GMT
-                CA:TRUE
-    1489
-Verify return code: 0 (ok)</code></pre>
-<p>Store the file in Secrets Manager or Amazon S3. A Secrets Manager secret must be a string secret in the same account as the credential provider. An S3 object can be in another account, which suits organizations that run the IdP in a central account.</p>
-<pre><code># Option A: AWS Secrets Manager
-aws secretsmanager create-secret \
-  --name agentcore/keycloak-root-ca \
-  --secret-string file://idp-root-ca.pem
-# Option B: Amazon S3
-aws s3 cp idp-root-ca.pem s3://amzn-s3-demo-bucket/trust-anchors/keycloak-root-ca.pem</code></pre>
-<p>Give write access to the secret or object only to the team that operates your IdP. For an example policy, see Protect the CA certificate later in this post.</p>
-<h3>Step 3: Create the credential provider</h3>
-<p>You can create the credential provider in the AgentCore console or with the AWS CLI. The private CA settings appear on the console only after you connect the OAuth client to a VPC, because private CA support applies only to private IdPs.</p>
-<p>To create a credential provider that trusts your private CA (console)</p>
-<ul><li><a href="https://console.aws.amazon.com/bedrock-agentcore">Open the AgentCore console</a> and in the navigation pane under Connections, choose <strong>Outbound Auth</strong>. Then choose <strong>Add OAuth client</strong>.</li><li>For <strong>Provider</strong>, choose <strong>Customized provider</strong>. For <strong>Configuration type</strong>, choose <strong>Discovery URL</strong> and enter your IdP’s discovery URL, for example <code>https://keycloak.example.local/realms/agents/.well-known/openid-configuration</code>. Then enter the client ID and client secret.</li><li>Expand Additional configurations. Under <strong>VPC security</strong>, choose <strong>Managed</strong> and select the VPC, subnets, and security groups that can reach the IdP. If you manage your own VPC Lattice resources, choose <strong>Self-managed</strong> and select the resource configuration instead.</li><li>Under <strong>Root certificate authority</strong>, choose <strong>Add root certificate</strong>.</li><li>In the <strong>Add root certificate</strong> panel, for <strong>Certificate source</strong>, choose <strong>AWS Secrets Manager</strong> and select the secret that you created in Step 2. To use Amazon S3, choose <strong>Amazon S3</strong> and enter the S3 URI. For an object in another account, also enter the Bucket owner account ID.</li><li>Choose <strong>Apply</strong>.</li><li>Choose <strong>Add OAuth client</strong>.</li></ul>
-<p>The Root certificate authority field accepts either a root or an intermediate CA certificate.</p>
-<p><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/18/ML-22407-2.png" alt="The AgentCore console Add root certificate panel with AWS Secrets Manager selected as the certificate source."></p>
-<p>Figure 2: Adding a root certificate from AWS Secrets Manager</p>
-<p>To create the same credential provider with the AWS CLI, add certificateConfigurations to the custom OAuth 2.0 provider configuration:</p>
-<pre><code>aws bedrock-agentcore-control create-oauth2-credential-provider \
-  --name keycloak-private-ca \
-  --credential-provider-vendor CustomOauth2 \
-  --oauth2-provider-config-input '{
-    &quot;customOauth2ProviderConfig&quot;: {
-      &quot;oauthDiscovery&quot;: {
-        &quot;discoveryUrl&quot;: &quot;https://keycloak.example.local/realms/agents/.well-known/openid-configuration&quot;
-      },
-      &quot;clientId&quot;: &quot;agentcore-client&quot;,
-      &quot;clientSecret&quot;: &quot;&lt;client-secret&gt;&quot;,
-      &quot;privateEndpoint&quot;: {
-        &quot;managedVpcResource&quot;: {
-          &quot;vpcIdentifier&quot;: &quot;vpc-0abc123def456&quot;,
-          &quot;subnetIds&quot;: [&quot;subnet-0abc123&quot;, &quot;subnet-0def456&quot;],
-          &quot;securityGroupIds&quot;: [&quot;sg-0abc123def456&quot;],
-          &quot;endpointIpAddressType&quot;: &quot;IPV4&quot;
-        }
-      },
-      &quot;certificateConfigurations&quot;: [
-        {
-          &quot;secretsManager&quot;: {
-            &quot;secretArn&quot;: &quot;arn:aws:secretsmanager:us-east-1:111122223333:secret:agentcore/keycloak-root-ca-AbCdEf&quot;
-          }
-        }
-      ]
-    }
-  }'</code></pre>
-<p>To use Amazon S3 instead, replace the <code>certificateConfigurations</code> entry with <code>{&quot;s3&quot;: {&quot;uri&quot;: &quot;s3://amzn-s3-demo-bucket/trust-anchors/keycloak-root-ca.pem&quot;, &quot;bucketOwnerAccountId&quot;: &quot;444455556666&quot;}}</code>. If you leave out bucketOwnerAccountId, AgentCore Identity expects the bucket to be in your own account. To keep the client secret out of your shell history, you can <a href="https://aws.amazon.com/blogs/machine-learning/reference-your-own-aws-secrets-manager-secrets-in-amazon-bedrock-agentcore-identity/">reference a client secret that you store in Secrets Manager</a>.</p>
-<h3>Step 4: Verify the credential provider</h3>
-<p>AgentCore Identity validates the certificate and sets up private connectivity in the background, so a new credential provider starts in the <code>CREATING</code> status. Check the status after a few minutes:</p>
-<pre><code>aws bedrock-agentcore-control get-oauth2-credential-provider \
-  --name keycloak-private-ca \
-  --query '{status: status, failureReason: failureReason}'</code></pre>
-<p>On the console, the credential provider’s details page shows the configured certificate under <strong>Root certificates</strong>. When the status is READY, your agents can request tokens from the IdP. If the status is <code>CREATE_FAILED</code>, the <code>failureReason</code> field explains why. For example, <code>Leaf certificates are not allowed, must provide CA certificates only</code> means that you uploaded the server certificate instead of the CA certificate. If you see <code>Unable to access S3 object</code> or <code>Secrets Manager can't find the specified secret</code>, check that the URI or Amazon Resource Name (ARN) is correct. Also confirm that your identity can read the object or secret. If the provider is <code>READY</code> but token requests fail, confirm that the IdP’s server certificate was issued by the configured CA and has a SAN that matches the IdP hostname.</p>
-<h2>Monitor and rotate the CA certificate</h2>
-<p>After you verify that the credential provider trusts the private CA, monitor the CA certificate’s expiration and rotate it before it expires to prevent token request failures. AgentCore Identity publishes the <code>EarliestCertificateDaysToExpiry</code> metric to Amazon CloudWatch in the <code>AWS/Bedrock-AgentCore</code> namespace when your agents request tokens through a credential provider that uses a private CA. The metric reports the days remaining until the earliest certificate in your PEM file expires. It has <code>ProviderName</code>, <code>ProviderArn</code>, and <code>TokenVault</code> dimensions. When you create an alarm, specify all three. We recommend a <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html">CloudWatch alarm</a> that notifies you well before the value reaches zero, because token requests to the IdP stop working when the CA certificate expires.</p>
-<blockquote>NOTE: AgentCore Identity reads the certificate only when you create or update the credential provider. If you change the secret or S3 object, call UpdateOauth2CredentialProvider afterward so that AgentCore Identity reads the new content. Include certificateConfigurations in the update request. If you leave it out, the credential provider stops trusting your private CA.</blockquote>
-<p>A PEM file can contain more than one CA certificate and AgentCore Identity trusts each of them. You can use this to rotate to a new CA while minimizing downtime:</p>
-<ul><li>Combine the current and new CA certificates in one file, for example with <code>cat current-ca.pem new-ca.pem &gt; rotation.pem</code>. Upload the file to your secret or S3 object.</li><li>Call <code>UpdateOauth2CredentialProvider</code> and wait for the status to return to <code>READY</code>.</li><li>Replace the IdP’s server certificate with one issued by the new CA.</li><li>After token requests succeed, upload a file that contains only the new CA certificate and call <code>UpdateOauth2CredentialProvider</code> again.</li></ul>
-<p>AgentCore Identity doesn’t check certificate revocation lists (CRLs) or use the Online Certificate Status Protocol (OCSP). This means that if an unauthorized party obtains the private key for an IdP server certificate, AgentCore Identity continues to trust that certificate. This trust lasts until the certificate expires or until you stop trusting the CA that issued it. To stop trusting a CA, remove it from the PEM file and update the credential provider.</p>
-<h2>Protect the CA certificate</h2>
-<p>A CA certificate contains no private key and is public by design, because you hand it to every client that has to trust your IdP. What you need to protect is the data integrity of the trust store, meaning the secret or S3 object that holds the certificate. If someone replaces the certificate or adds another CA certificate to the trust store, the next update could let an unauthorized party who can redirect traffic impersonate your IdP.</p>
-<p>We recommend that you scope permissions around writes rather than reads. Give write access, such as <code>s3:PutObject</code> or <code>secretsmanager:PutSecretValue</code>, only to the team or pipeline that operates the IdP. Give read access to the principals that call <code>CreateOauth2CredentialProvider</code> or <code>UpdateOauth2CredentialProvider</code>. During these operations, AgentCore Identity reads the CA certificate using the caller’s IAM permissions. The following bucket policy for a central identity account (444455556666) lets only the role that manages credential providers in a workload account (111122223333) read the CA certificates. It also requires that role to belong to your organization in AWS Organizations, and it denies writes from principals other than the IdP administrator role:</p>
-<pre><code>{
-  &quot;Version&quot;: &quot;2012-10-17&quot;,
-  &quot;Statement&quot;: [
-    {
-      &quot;Sid&quot;: &quot;AllowCredentialProviderAdminRead&quot;,
-      &quot;Effect&quot;: &quot;Allow&quot;,
-      &quot;Principal&quot;: { &quot;AWS&quot;: &quot;arn:aws:iam::111122223333:role/AgentCoreCredentialProviderAdmin&quot; },
-      &quot;Action&quot;: &quot;s3:GetObject&quot;,
-      &quot;Resource&quot;: &quot;arn:aws:s3:::amzn-s3-demo-bucket/trust-anchors/*&quot;,
-      &quot;Condition&quot;: {
-        &quot;StringEquals&quot;: { &quot;aws:PrincipalOrgID&quot;: &quot;o-exampleorgid&quot; }
-      }
-    },
-    {
-      &quot;Sid&quot;: &quot;DenyWritesExceptIdpAdmin&quot;,
-      &quot;Effect&quot;: &quot;Deny&quot;,
-      &quot;Principal&quot;: &quot;*&quot;,
-      &quot;Action&quot;: [&quot;s3:PutObject&quot;, &quot;s3:DeleteObject&quot;],
-      &quot;Resource&quot;: &quot;arn:aws:s3:::amzn-s3-demo-bucket/trust-anchors/*&quot;,
-      &quot;Condition&quot;: {
-        &quot;ArnNotLike&quot;: { &quot;aws:PrincipalArn&quot;: &quot;arn:aws:iam::444455556666:role/IdpAdmin&quot; }
-      }
-    }
-  ]
-}</code></pre>
-<p>The principal in the workload account also needs <code>s3:GetObject</code> in its own IAM policy. For Secrets Manager, which must be in the same account, use a <a href="https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access_resource-policies.html">resource-based policy</a> on the secret to restrict writes to the IdP administrator role.</p>
-<p>Because the secret is in the same account, IAM policies can grant read access, so the resource policy only needs to deny changes:</p>
-<pre><code>{
-  &quot;Version&quot;: &quot;2012-10-17&quot;,
-  &quot;Statement&quot;: [
-    {
-      &quot;Sid&quot;: &quot;DenyChangesExceptIdpAdmin&quot;,
-      &quot;Effect&quot;: &quot;Deny&quot;,
-      &quot;Principal&quot;: &quot;*&quot;,
-      &quot;Action&quot;: [
-        &quot;secretsmanager:PutSecretValue&quot;,
-        &quot;secretsmanager:UpdateSecret&quot;,
-        &quot;secretsmanager:UpdateSecretVersionStage&quot;,
-        &quot;secretsmanager:RotateSecret&quot;,
-        &quot;secretsmanager:DeleteSecret&quot;,
-        &quot;secretsmanager:RestoreSecret&quot;,
-        &quot;secretsmanager:PutResourcePolicy&quot;,
-        &quot;secretsmanager:DeleteResourcePolicy&quot;
-      ],
-      &quot;Resource&quot;: &quot;*&quot;,
-      &quot;Condition&quot;: {
-        &quot;ArnNotLike&quot;: { &quot;aws:PrincipalArn&quot;: &quot;arn:aws:iam::111122223333:role/IdpAdmin&quot; }
-      }
-    }
-  ]
-}</code></pre>
-<p>Turn on <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html">S3 Versioning</a> to recover an overwritten file and <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html">AWS CloudTrail data events</a> to record each change. Because the CA certificate isn’t confidential, SSE-S3 encryption is sufficient and avoids the cross-account AWS KMS permissions that a customer managed key requires.</p>
-<p>Keep the trust scope of each credential provider narrow. Upload only the CA that issues your IdP’s server certificate, rather than your organization’s full trust bundle. If your IdPs use different CAs, store each CA certificate in its own secret or S3 object so that each credential provider trusts only the CA that it needs.</p>
-<h2>Use a private CA for inbound authorization</h2>
-<p>You can also use a private CA for inbound authorization. When AgentCore Runtime or AgentCore Gateway, a capability of Amazon Bedrock AgentCore, validates JSON Web Tokens (JWTs) issued by a private IdP, it fetches the IdP’s discovery document and its signing keys from the JWKS endpoint. AgentCore Gateway validates the discovery URL when you create the gateway. If the CA certificate is missing or doesn’t match the IdP’s certificate chain, the gateway status changes to <code>FAILED</code> with the reason <code>Failed to validate discovery url</code>. To trust a private CA for that connection, add <code>certificateConfigurations</code> to the <code>customJWTAuthorizer</code> configuration, next to the existing <code>privateEndpoint</code>:</p>
-<pre><code>&quot;customJWTAuthorizer&quot;: {
-  &quot;discoveryUrl&quot;: &quot;https://keycloak.example.local/realms/agents/.well-known/openid-configuration&quot;,
-  &quot;allowedClients&quot;: [&quot;agentcore-client&quot;],
-  &quot;privateEndpoint&quot;: {
-    &quot;managedVpcResource&quot;: {
-      &quot;vpcIdentifier&quot;: &quot;vpc-0abc123def456&quot;,
-      &quot;subnetIds&quot;: [&quot;subnet-0abc123&quot;, &quot;subnet-0def456&quot;],
-      &quot;securityGroupIds&quot;: [&quot;sg-0abc123def456&quot;],
-      &quot;endpointIpAddressType&quot;: &quot;IPV4&quot;
-    }
-  },
-  &quot;certificateConfigurations&quot;: [
-    { &quot;s3&quot;: { &quot;uri&quot;: &quot;s3://amzn-s3-demo-bucket/trust-anchors/keycloak-root-ca.pem&quot;, &quot;bucketOwnerAccountId&quot;: &quot;444455556666&quot; } }
-  ]
-}</code></pre>
-<h2>Clean up</h2>
-<p>To avoid ongoing charges, delete the resources that you created:</p>
-<ul><li>Delete the credential provider in the AgentCore console, or run <code>aws bedrock-agentcore-control delete-oauth2-credential-provider --name keycloak-private-ca</code>.</li><li>Delete the secret in Secrets Manager or the object in Amazon S3.</li><li>Remove the certificate from the load balancer listener and then delete it in ACM.</li><li>Disable and then delete the private CA in the AWS Private CA console. AWS Private CA charges a monthly fee for each CA until you delete it. For details, see <a href="https://aws.amazon.com/private-ca/pricing/">AWS Private CA pricing</a>.</li></ul>
-<h2>Conclusion</h2>
-<p>In this post, we showed how to connect AgentCore Identity to a self-hosted IdP that uses a certificate from your own CA. You issued a server certificate with AWS Private CA, stored the CA certificate in Secrets Manager or Amazon S3 and referenced it from a credential provider. You also saw how to rotate the CA with a combined PEM file and how to limit who can change the certificate that your agents trust.</p>
-<p>To learn more, see <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity-private-idp.html">Connect to private identity providers in the Amazon Bedrock AgentCore Developer Guide</a>. For examples using Keycloak, see the <a href="https://github.com/awslabs/agentcore-samples/tree/main/01-features/05-authenticate-and-authorize/01-inbound-auth/05-inbound-auth-keycloak">Amazon Bedrock AgentCore samples repository on GitHub</a>. If you have questions or feedback, leave a comment on this post.</p>
 <h2>About the authors</h2>]]></content:encoded>
     </item>
   </channel>

@@ -1,6 +1,6 @@
 # 小米 MiMo 文章归档
 
-> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2026-12-19**（标题自动汉化、附发布日期与原文链接）。
+> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2026-12-23**（标题自动汉化、附发布日期与原文链接）。
 > 厂商：小米 MiMo（`xiaomi_mimo`） ｜ [返回订阅源总览](../llm-news-feeds.md)
 
 ## 订阅入口
@@ -9,7 +9,7 @@
 - 页面：[更新日志](https://mimo.mi.com/docs/zh-CN/updates/feature/platform)
 - 页面：[更新日志](https://mimo.mi.com/docs/zh-CN/news)
 
-## 全部文章（共 46 篇，按日期倒序；无日期条目列于最后）
+## 全部文章（共 47 篇，按日期倒序；无日期条目列于最后）
 
 1. [企业用户的账户充值支持对公汇款](https://mimo.mi.com/docs/zh-CN/updates/feature/platform#v2272026-12-17)（2026-12-17）
 2. [新增对公合作协议线上申请能力](https://mimo.mi.com/docs/zh-CN/updates/feature/platform#v2242026-12-08)（2026-12-08）
@@ -42,18 +42,19 @@
 29. [2026-01-12 mimo-v2-flash 更新](https://mimo.mi.com/docs/zh-CN/updates/model#2026-01-12-mimo-v2-flash-%E6%9B%B4%E6%96%B0)（2026-01-12）
 30. [2025-12-16 mimo-v2-flash 发布](https://mimo.mi.com/docs/zh-CN/updates/model#2025-12-16-mimo-v2-flash-%E5%8F%91%E5%B8%83)（2025-12-16）
 31. [2025-12-16 Xiaomi MiMo API 开放平台发布](https://mimo.mi.com/docs/zh-CN/updates/feature/platform#2025-12-16-xiaomi-mimo-api-%E5%BC%80%E6%94%BE%E5%B9%B3%E5%8F%B0%E5%8F%91%E5%B8%83)（2025-12-16）
-32. [MiMo-V2.6：扩展强化学习规模，迈向自我提升](https://mimo.mi.com/docs/zh-CN/news/latest/v2-6)
-33. [Xiaomi MiMo 桌面客户端开放邀测](https://mimo.mi.com/docs/zh-CN/news/latest/mimo-desktop)
-34. [关于 MiMo-V2.5-Pro-UltraSpeed 限时体验延期的通知](https://mimo.mi.com/docs/zh-CN/news/latest/beta-extended)
-35. [Xiaomi MiMo Claw 正式版｜旗舰模型+金山办公，全新订阅服务上线](https://mimo.mi.com/docs/zh-CN/news/latest/mimoclaw)
-36. [MiMo Code 发布并开源｜模型 Agent 协同优化，迈向自进化时代](https://mimo.mi.com/docs/zh-CN/news/latest/mimocode)
-37. [Xiaomi MiMo 携手 TileRT｜1T 模型首次突破 1000 tokens/s 输出速度](https://mimo.mi.com/docs/zh-CN/news/latest/1000tps)
-38. [MiMo-V2.5 系列推理全链路优化：将 Hybrid SWA 效率推向极致](https://mimo.mi.com/docs/zh-CN/news/latest/updqate)
-39. [Xiaomi MiMo Orbit 首批 Agent 生态共建合作伙伴公布](https://mimo.mi.com/docs/zh-CN/news/latest/v2.5-orbit)
-40. [MiMo-V2.5 系列调价公告丨 百万亿 Token 创造者激励计划收官](https://mimo.mi.com/docs/zh-CN/news/latest/v2.5-price-update)
-41. [小米 MiMo-V2.5 系列开源 & Orbit 百万亿 Token 计划启动](https://mimo.mi.com/docs/zh-CN/news/latest/v2.5-open-sourced)
-42. [Xiaomi MiMo-V2.5-TTS-Series + ASR 正式发布：你的声音，随心所“驭”](https://mimo.mi.com/docs/zh-CN/news/latest/v2.5-tts-release)
-43. [Xiaomi MiMo-V2.5 系列大模型开启公测](https://mimo.mi.com/docs/zh-CN/news/latest/v2.5-news)
-44. [Xiaomi MiMo 现已接入全球顶级 Agent 框架 Hermes Agent，并限免两周](https://mimo.mi.com/docs/zh-CN/news/latest/hermes-free)
-45. [Xiaomi MiMo Token Plan 正式发布](https://mimo.mi.com/docs/zh-CN/news/latest/token-plan-release)
-46. [Xiaomi MiMo Agent 框架调用限免活动延长一周](https://mimo.mi.com/docs/zh-CN/news/latest/free-trial-extension)
+32. [和记电讯香港与小米开展 AI 合作，成为 Xiaomi MiMo 香港首家电信运营商合作伙伴](https://mimo.mi.com/docs/zh-CN/news/latest/hthk) <!--orig:和记电讯香港与小米开展AI合作，成为Xiaomi MiMo香港首家电信运营商合作伙伴-->
+33. [MiMo-V2.6：扩展强化学习规模，迈向自我提升](https://mimo.mi.com/docs/zh-CN/news/latest/v2-6)
+34. [Xiaomi MiMo 桌面客户端开放邀测](https://mimo.mi.com/docs/zh-CN/news/latest/mimo-desktop)
+35. [关于 MiMo-V2.5-Pro-UltraSpeed 限时体验延期的通知](https://mimo.mi.com/docs/zh-CN/news/latest/beta-extended)
+36. [Xiaomi MiMo Claw 正式版｜旗舰模型+金山办公，全新订阅服务上线](https://mimo.mi.com/docs/zh-CN/news/latest/mimoclaw)
+37. [MiMo Code 发布并开源｜模型 Agent 协同优化，迈向自进化时代](https://mimo.mi.com/docs/zh-CN/news/latest/mimocode)
+38. [Xiaomi MiMo 携手 TileRT｜1T 模型首次突破 1000 tokens/s 输出速度](https://mimo.mi.com/docs/zh-CN/news/latest/1000tps)
+39. [MiMo-V2.5 系列推理全链路优化：将 Hybrid SWA 效率推向极致](https://mimo.mi.com/docs/zh-CN/news/latest/updqate)
+40. [Xiaomi MiMo Orbit 首批 Agent 生态共建合作伙伴公布](https://mimo.mi.com/docs/zh-CN/news/latest/v2.5-orbit)
+41. [MiMo-V2.5 系列调价公告丨 百万亿 Token 创造者激励计划收官](https://mimo.mi.com/docs/zh-CN/news/latest/v2.5-price-update)
+42. [小米 MiMo-V2.5 系列开源 & Orbit 百万亿 Token 计划启动](https://mimo.mi.com/docs/zh-CN/news/latest/v2.5-open-sourced)
+43. [Xiaomi MiMo-V2.5-TTS-Series + ASR 正式发布：你的声音，随心所“驭”](https://mimo.mi.com/docs/zh-CN/news/latest/v2.5-tts-release)
+44. [Xiaomi MiMo-V2.5 系列大模型开启公测](https://mimo.mi.com/docs/zh-CN/news/latest/v2.5-news)
+45. [Xiaomi MiMo 现已接入全球顶级 Agent 框架 Hermes Agent，并限免两周](https://mimo.mi.com/docs/zh-CN/news/latest/hermes-free)
+46. [Xiaomi MiMo Token Plan 正式发布](https://mimo.mi.com/docs/zh-CN/news/latest/token-plan-release)
+47. [Xiaomi MiMo Agent 框架调用限免活动延长一周](https://mimo.mi.com/docs/zh-CN/news/latest/free-trial-extension)

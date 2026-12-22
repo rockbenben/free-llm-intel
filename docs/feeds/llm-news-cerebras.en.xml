@@ -25,6 +25,63 @@
 <p>Read more about the production deployment on the <a href="https://gimletlabs.ai/blog/gpus-to-wafers">Gimlet Labs’ blog</a>.</p>]]></content:encoded>
     </item>
     <item>
+      <title>Inkling 2 Small: Unique Attention, Optimized on Cerebras</title>
+      <link>https://www.cerebras.ai/blog/inkling-2-small-unique-attention-optimized-on-cerebras</link>
+      <guid isPermaLink="true">https://www.cerebras.ai/blog/inkling-2-small-unique-attention-optimized-on-cerebras?li=1</guid>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=cerebras/5d258ea0d852&amp;lang=en">English</a></p>
+<p>Dec 14 2026</p>
+<h1>Inkling 2 Small: Unique Attention, Optimized on Cerebras</h1>
+<p><a href="https://www.cerebras.ai/author/solar-rezaei">Solar Rezaei</a></p>
+<p>Last week, Cerebras released support for Thinking Machines’ <a href="https://thinkingmachines.ai/news/inkling-2-small/">Inkling 2 Small model</a>, a top US model that excels at long-horizon autonomous work and creative tasks. You can <a href="https://inference-docs.cerebras.ai/models/inkling-2-small">test it out</a> at up to 2,000 tokens per second interactivity. In this blog we’ll walk through technical details on the model’s unique architecture and how we optimized it on Cerebras wafer scale.</p>
+<p><img src="https://image.mux.com/543MX7htAGLEJijabC02jSInQg5Bw5rchPaIPTLNDueg/thumbnail.jpg?width=1280&amp;time=0" alt=""></p>
+<p>Inkling 2 Small punches above its weight class. At only 594B with 17B active parameters, the model scores 31 on the <a href="https://artificialanalysis.ai/models/inkling-2-small#artificial-analysis-intelligence-index-chart">Artificial Analysis Intelligence Index.</a> At the time of release, it was the <a href="https://x.com/Intelligence_ai/status/2118490433420685380">#1 open-weight model on Design Arena</a> and the <a href="https://x.com/arena/status/2121018024610455580">#1 US open model on Arena's WebDev leaderboard</a>.</p>
+<p><img src="https://cdn.sanity.io/images/e4qjo92p/production/22732d41ba8161e083fff05c54920c51f7c09588-1132x502.png?auto=format&amp;fit=max&amp;q=75&amp;w=1132" alt=""></p>
+<p>Source: Artificial Analysis Intelligence Index, December 2026 (https://artificialanalysis.ai/models/inkling-2-small)</p>
+<p><em>Inkling 2 Small excels at:</em></p>
+<p><img src="https://cdn.sanity.io/images/e4qjo92p/production/c07abca69a1584c1d3c096261f601f3c80b40611-1600x920.png?auto=format&amp;fit=max&amp;q=75&amp;w=1600" alt=""></p>
+<ul><li>Image understanding</li><li>Agentic coding and research</li><li>Long horizon tasks</li><li>Checking work visually</li><li>Adapting to different <a href="https://www.cerebras.ai/glossary/what-is-an-ai-agent-harness">harnesses</a> and environments</li><li>Finance and quantitative reasoning over spreadsheets, filings and documents</li></ul>
+<p>Inkling 2 Small also leverages some unique architectural features, for quality and efficiency. For an overview of the Inkling 2 Small model architecture, you can reference <a href="https://sebastianraschka.com/llm-architecture-gallery/models/inkling-2-small/">Sebastian Raschka’s diagram below.</a> We’ll walk through the key differentiating features, their advantages, and how we optimized them at Cerebras wafer scale.</p>
+<p>Key features include:</p>
+<ul><li>Sliding window attention</li><li>Attention residuals</li><li>Learned relative positions</li><li>Short convolutions</li></ul>
+<p><img src="https://cdn.sanity.io/images/e4qjo92p/production/addd7d1870f911ad370da2ff9758ba6388bc56f0-3200x2680.png?auto=format&amp;fit=max&amp;q=75&amp;w=2000" alt=""></p>
+<h3><strong>Sliding Window Attention Optimizes KV Cache</strong></h3>
+<p>Inkling 2 Small uses a repeating sequence of five sliding window attention (SWA) layers + one global layer, to balance efficiency and long context. Global layers attend to the full context, whereas SWA layers focus on the most recent subset (window) of tokens in a sequence for increased efficiency. You can see this on the model's <a href="https://huggingface.co/thinkingmachines/Inkling-2-Small/blob/main/config.json">config.json,</a> where:</p>
+<ul><li><strong>num_hidden_layers</strong> = 48 # 48 is the total number of layers</li><li><strong>local_layer_ids</strong> lists the SWA layers # totals to 40, skipping the 8 interspersed global layers</li><li><strong>sliding_window_size</strong> = 1024 # the number of tokens that each SWA layer attends to</li></ul>
+<p><img src="https://cdn.sanity.io/images/e4qjo92p/production/058a90eccc252f744575a1d02d889617e0ed8c01-3200x1800.png?auto=format&amp;fit=max&amp;q=75&amp;w=2000" alt=""></p>
+<p>In long context workloads, the KV cache context grows and can be quite expensive. With a full (global) attention layer, the KV cache grows proportionally with every token. However, with a sliding window layer, you can focus on a portion of the overall context for efficiency. And by mixing global + sliding window layers, you can balance efficiency and quality for the model.</p>
+<p>Let’s do the math. At a context length of 262k tokens:</p>
+<ul><li>8 global layers x 262 000 tokens = 2.1M cached tokens</li><li>40 window layers x 1024 tokens = 41,000 cached tokens</li><li>Total of 2.14M tokens attended to</li></ul>
+<p>However, if all 48 layers were global:</p>
+<ul><li>48 global layers x 262,000 tokens = 12.6M cached tokens</li></ul>
+<p>With SWA layers, Inkling 2 Small only needs 1/6 of the total KV cache.</p>
+<p><img src="https://cdn.sanity.io/images/e4qjo92p/production/0b3f29736ed46d031da118613a66abc48789af01-1600x880.png?auto=format&amp;fit=max&amp;q=75&amp;w=1600" alt=""></p>
+<p>On Cerebras, we overcome the memory bandwidth bottleneck and achieve multi-thousand tokens per second by laying a model directly across multiple wafers’ SRAM.</p>
+<p><img src="https://cdn.sanity.io/images/e4qjo92p/production/5f60ec61ff926193e3b7829be223115cfd4a742e-1600x980.png?auto=format&amp;fit=max&amp;q=75&amp;w=1600" alt=""></p>
+<p>Each Cerebras chip has 44GB of SRAM, and part of the KV cache lives on-chip alongside the model, so SRAM can limit concurrency at high batch sizes and long context. Each attention type has its own trade-offs. Sliding window attention needs less wafer space for the KV cache, so we can fit more simultaneous requests and achieve higher concurrency at long context.</p>
+<p><img src="https://cdn.sanity.io/images/e4qjo92p/production/32ce77edc5fff5fc5e696412e894aa8732300e79-3200x840.png?auto=format&amp;fit=max&amp;q=75&amp;w=2000" alt=""></p>
+<h3>Attention Residuals Increase Quality at Long Context</h3>
+<p>In most traditional transformers, the residual stream consists of each layer adding its output onto one running total. By the last layer, everything from earlier layers is consolidated with the same weights.</p>
+<p>Attention residuals replace that running total with a depth-attention step at each layer. This allows each layer to look back at the earlier layers and choose how much of each to give importance to.</p>
+<p>Inkling 2 Small uses a blocked version of attention residuals. Its 48 layers are grouped into 8 blocks of six. Each layer doesn’t read one running sum. Instead, it attends over the hidden states from the earlier blocks and learns how much weight to give each one. That way, information from early layers stays available deeper in the network instead of getting blended into one total. We see the model’s strengths, such as long-context agentic reasoning, as the result of all these features working together.</p>
+<p><img src="https://cdn.sanity.io/images/e4qjo92p/production/572694e11bd0cb29982e7f3f8ddcd17214ec3e6d-1600x1000.png?auto=format&amp;fit=max&amp;q=75&amp;w=1600" alt=""></p>
+<h3>Learned Relative Positions for Long Context Quality</h3>
+<p>RoPE (rotary position embeddings) is the traditional way to keep track of each token’s positions, for tracking word order. In Inkling 2 Small, replaces RoPE with learned relative positions. The attention layers add a learned bias to the attention scores based on how far apart two tokens are (up to 1,024 tokens). Thinking Machines first introduced relative position encoding in Inkling 1, explaining that it &quot;performs better and extrapolates better to longer sequences&quot;, compared to RoPE. Since the bias is learned and also depends on the query, the model gets more freedom in where to look and how much, which ultimately yields higher quality.</p>
+<p><img src="https://cdn.sanity.io/images/e4qjo92p/production/198c3019c08e9573395e547c67aeecc45fb9b9bd-3200x1160.png?auto=format&amp;fit=max&amp;q=75&amp;w=2000" alt=""></p>
+<p>Because the distance between each cache’s tokens from the new current query changes every time the model sees a new token, the position bias we maintain for every cached token also moves over each step. On the wafer, the KV cache tens to spread across many smaller cores, and each core has a share of the attention work.</p>
+<p>Cerebras engineers found a way to store the distance weights right next to where we keep the K cache. The copies are lined up for every row, and every cached token picks up the weight that matches its current distance from the new query. In this way, the position part of each attention score is computed in the same query-key dot product as the content part! Each core computes the partial products on its share of the cache, and our existing reduction combines them into the final attention scores. This math is exactly the same math that the model was trained with, we only change how we layout those matrices on the wafer itself.</p>
+<p><img src="https://cdn.sanity.io/images/e4qjo92p/production/cd1b0609caf55ec9fde18e8b26e3a687267bbe19-1600x1000.png?auto=format&amp;fit=max&amp;q=75&amp;w=1600" alt=""></p>
+<h3>Short Convolutions Enhance Pattern Discovery</h3>
+<p>In the original <a href="https://thinkingmachines.ai/news/introducing-inkling/#architecture">Inkling model</a>, Thinking Machines applies short convolutions in two places: right after the key and value projections in each attention layer, and on the attention and MLP outputs before they rejoin the residual stream. A short convolution blends each position with the few tokens right before it, so every key and value carries a bit of its local neighbors instead of a singel token.</p>
+<p>In Inkling 2, Small, the kernel of those convolutions are four tokens long, meaning each key and value also considers the three tokens before it. In the 8 global layers, there are static kernels and input-based kernels, meaning the local blending allows the model to sport short recurring patterns, for high-quality financial reasoning and quantitative assessments.</p>
+<h3>Attention Architectures on Cerebras</h3>
+<p>As mentioned before, each Cerebras CS-3 wafer has 44 GB of SRAM on the chip. For larger models, we spread the layers as well as space for KV-cache across multiple wafers, and pass activations from one wafer to the next. At long context, the concurrency can be limited by the kv space allocated, influencing how many requests we can serve at the same time. You can learn more detail on “<a href="https://www.cerebras.ai/blog/how-we-deploy-trillion-parameter-frontier-models-on-cerebras">How we deploy trillion-parameter frontier models on Cerebras</a>”.</p>
+<p>Thanks to optimizations like sliding window attention, each request only needs 1/6 of the baseline KV cache per request. This enables us to set higher batch sizes on the pipeline and run more long context queries in parallel!</p>
+<h3>Test Inkling 2 Small at Up to 2000 tok/sec on Cerebras</h3>
+<p>You can now try Inkling 2 Small on <a href="https://cloud.cerebras.ai/">Cerebras Inference Cloud</a>. It already works with our OpenAI-compatible API, so all you need to do is set the model to inkling-2-small, like the sample code below:</p>
+<p>Usage tips:</p>
+<ul><li>The reasoning parameter is on by default at high effort. For simple tasks, we suggest using a lower reasoning_effort which gets you answers sooner.</li><li>If your requests happen to share a long prefix, (this could be like a system prompt or a document), set prompt_cache_key so it gets cached for later requests.</li></ul>]]></content:encoded>
+    </item>
+    <item>
       <title>Inkling 2 Small launches on Cerebras at up to 2,000 tokens p…</title>
       <link>https://www.cerebras.ai/blog/inkling-2</link>
       <guid isPermaLink="true">https://www.cerebras.ai/blog/inkling-2?li=1</guid>
@@ -3110,42 +3167,6 @@
 <p>For those who are ready to stop waiting on AI? <em>You can experience the Cerebras inference API for free <a href="https://cloud.cerebras.ai/?utm_source=latencydebt">here</a> :)</em></p>
 <p>Note:</p>
 <p>A thank you to Emma Call, James Wang, Alycia Cary, Zhenwei Gao, Swyx, and Bill Chen for their feedback and contributions.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>StackAI × Cerebras: enabling the fastest inference for enter…</title>
-      <link>https://www.cerebras.ai/blog/stackai-cerebras-enabling-the-fastest-inference-for-enterprise-ai-agents</link>
-      <guid isPermaLink="true">https://www.cerebras.ai/blog/stackai-cerebras-enabling-the-fastest-inference-for-enterprise-ai-agents?li=1</guid>
-      <description>Full title: StackAI × Cerebras: enabling the fastest inference for enterprise AI agents</description>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=cerebras/f55efa0129d9&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=cerebras/f55efa0129d9&amp;lang=en">English</a></p>
-<p>Jan 28 2026</p>
-<h1>StackAI × Cerebras: enabling the fastest inference for enterprise AI agents</h1>
-<p>StackAI is a low-code enterprise platform for building and deploying AI agents in regulated industries, powering workflows like compliance reviews, underwriting, and claims automation. As customers moved from simple copilots to complex, multi-step agentic workflows, StackAI needed an inference layer that could deliver sub-second latency across diverse model sizes and use cases. By integrating Cerebras, StackAI gives enterprises fast, flexible, production-grade inference—so high-stakes workflows like claims triage, compliance checks, and credit decisioning feel instantaneous. Together, StackAI and Cerebras enable real-time, scalable agentic automation across finance, healthcare, and the public sector.</p>
-<blockquote>&quot;Cerebras gives our agents a performance gear we simply couldn’t reach with GPUs. We get sub-second latency on complex, multi-step workflows without sacrificing quality or flexibility.&quot;</blockquote>
-<p>Bernard Aceituno</p>
-<p>Co-Founder &amp; President @ StackAI</p>
-<h2><strong>The Challenge</strong></h2>
-<p>StackAI supports hundreds of use cases, from document-heavy processes to real-time operational decision-making, all on one secure platform, and each is built on structured retrieval, multi-step reasoning, and integrations across dozens of enterprise systems. As demand grew and customers shifted from simple assistants to fully automated workflows, speed and responsiveness became essential to product adoption.</p>
-<p>Enterprise agents behave more like distributed systems than chatbots. A single workflow may involve multiple rounds of RAG, tool use, planning, verification, and summarization. Some workloads require deep, multi-hop reasoning over long documents. Others like front-line service chatbots and dashboard-driven insights, require near-instant responses.</p>
-<p>As StackAI expanded into more regulated sectors, two requirements stood out:</p>
-<ul><li><strong>Responsiveness</strong></li></ul>
-<p>If an agent is embedded inside claims systems, compliance dashboards, or underwriting tools, even small delays break flow and erode trust.</p>
-<ul><li><strong>Flexibility</strong></li></ul>
-<p>Different workflows require different model families: small models for routing and classification, mid-size models for day-to-day operations, and larger models for difficult reasoning tasks.</p>
-<p>To support the breadth of these workloads, StackAI needed a fast, flexible inference foundation that could scale—without forcing their team to manage GPU clusters or compromise on latency or model choice.</p>
-<h3><strong>The Solution: Fast where it counts, flexible everywhere else</strong></h3>
-<p>StackAI is designed around enterprise choice. Instead of enforcing a single inference provider or an opaque routing layer, the platform gives enterprises full control over which model and provider power each step of an agent’s workflow. Customers can select from a broad range of open-source models (small models for routing or classification, mid-size models for operational tasks, and larger models for complex reasoning) depending on their cost, performance, and governance requirements.</p>
-<p>Cerebras became the clear answer to the speed challenge. Inside StackAI’s flexible, bring-your-own-model framework, Cerebras is the default choice whenever humans are in the loop and waiting—claims triage, compliance checks, credit decisions, exception handling, quality verification, and other latency-sensitive steps. Its ultra-low-latency inference (up to 15x faster than GPU) keeps multi-step, RAG-heavy agent chains feeling instant, so even deep reasoning over long documents lands like a normal UI interaction, not a long-running workflow.</p>
-<p>By highlighting Cerebras where it delivers the most user value, StackAI helps enterprises balance speed, cost efficiency, and reasoning depth without locking them into a single inference strategy. StackAI users particularly benefit from Cerebras in:</p>
-<ul><li><strong>Document-heavy reasoning loops</strong> where sub-second responses compound across multiple turns</li><li><strong>Planning and orchestration steps</strong> that block subsequent actions</li><li><strong>Quality checks, quick classifications, verifications, and routing decisions</strong></li><li><strong>Real-time agent interfaces</strong> embedded in dashboards, forms, and operational tools</li></ul>
-<p>For workflows where responsiveness drives adoption, Cerebras ensures that StackAI’s agents behave like high-speed operational systems rather than slow, sequential scripts.</p>
-<h3><strong>The Experience: Feeling the speed</strong></h3>
-<p>For end customers, having access to the fastest inference on the planet changes how agents are used, and how often. Enterprises building on StackAI report that when response times drop into “instant” territory, engagement increases across both operational and knowledge-worker teams. Compliance staff run more reviews in real time. Claims teams get immediate synthesis instead of waiting for long-running workflows. Underwriters receive instant policy checks and exception memos. Legal teams can trigger iterative redline reviews without losing momentum. Internally, StackAI observed:</p>
-<ul><li><strong>Up to 50% reductions in latency</strong> across multi-step workflows</li><li><strong>Up to 10x improvements in throughput stability</strong> during surge periods</li><li><strong>Up to 20–35% lower workflow-level inference costs</strong> through flexible routing</li><li><strong>Faster task completion</strong> across customer-facing automations</li></ul>
-<p>Loading player...</p>
-<h3><strong>Scaling fast inference across enterprises</strong></h3>
-<p>As StackAI expands across industries with strict security and procurement requirements, the ability to deploy Cerebras inference in flexible, enterprise-ready environments has become essential. Cerebras’ support for private deployments, hybrid setups, and secure API integration allows StackAI to serve customers in finance, healthcare, and government without requiring new procurement paths or GPU infrastructure.</p>
-<p>With Cerebras, any enterprise using StackAI can access real-time, production-grade inference performance, whether embedded in complex multi-agent orchestrations or powering interactive, user-facing workflows.</p>
-<p>See how StackAI fits in <a href="https://www.cerebras.ai/blog/ecosystem">Cerebras’ fast growing ecosystem</a>.</p>]]></content:encoded>
     </item>
   </channel>
 </rss>
