@@ -1112,6 +1112,7 @@ class _TreeBuilder(HTMLParser):
         self.title_parts = []
         self._in_title = False
         self.github_payload = ""
+        self.jsonld_payloads = []
 
     def handle_starttag(self, tag, attrs):
         skip = self.stack[-1].skip or tag in _DROP_TAGS
@@ -1145,6 +1146,8 @@ class _TreeBuilder(HTMLParser):
         if (node.tag == "script" and node.attrs.get("type") == "application/json"
                 and node.attrs.get("data-target") == "react-app.embeddedData"):
             self.github_payload += data
+        if node.tag == "script" and node.attrs.get("type") == "application/ld+json":
+            self.jsonld_payloads.append(data)
         if not self.stack[-1].skip and data:
             self.stack[-1].children.append(data)
 
@@ -1609,7 +1612,56 @@ def _blocks(node, out: list, *, block_render=None, table_inline=None) -> None:
             _blocks(ch, out, block_render=block_render, table_inline=table_inline)
 
 
-def _extract_meta(root, tree) -> Tuple[str, str, str]:
+def _publication_day(value: str, *, display=False) -> str:
+    value = " ".join(value.split())
+    try:
+        if m := re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})(?:T[^ ]+)?", value):
+            return datetime(*(int(x) for x in m.groups())).date().isoformat()
+        if display and (m := re.fullmatch(r"(\d{4})年(\d{1,2})月(\d{1,2})日", value)):
+            return datetime(*(int(x) for x in m.groups())).date().isoformat()
+        if display and re.fullmatch(r"[A-Za-z]{3,9} \d{1,2}, \d{4}", value):
+            return datetime.strptime(value, "%B %d, %Y").date().isoformat()
+    except ValueError:
+        pass
+    return ""
+
+
+def _matching_publication_days(tree, base_url: str) -> set[str]:
+    """Only structured publication dates whose article explicitly identifies this page."""
+    types = {"Article", "NewsArticle", "BlogPosting", "TechArticle", "SocialMediaPosting"}
+    page = urlsplit(base_url)
+    identity = normalize_url(page._replace(query="", fragment="").geturl())
+    dates = set()
+    for raw in tree.jsonld_payloads:
+        try:
+            objects = json.loads(raw)
+        except (ValueError, RecursionError):
+            continue
+        pending = list(objects) if isinstance(objects, list) else [objects]
+        while pending:
+            item = pending.pop()
+            if not isinstance(item, dict):
+                continue
+            if isinstance(item.get("@graph"), list):
+                pending.extend(item["@graph"])
+            kind = item.get("@type")
+            kinds = kind if isinstance(kind, list) else [kind]
+            if not any(isinstance(k, str) and k.rsplit("/", 1)[-1] in types for k in kinds):
+                continue
+            entity = item.get("mainEntityOfPage")
+            if isinstance(entity, dict):
+                entity = entity.get("@id") or entity.get("url")
+            identifiers = (item.get("url"), entity, item.get("@id"))
+            explicit = next((v for v in identifiers if isinstance(v, str) and v.strip()), "")
+            if not explicit or normalize_url(urljoin(base_url, explicit)) != identity:
+                continue
+            value = item.get("datePublished")
+            if isinstance(value, str) and (day := _publication_day(value)):
+                dates.add(day)
+    return dates
+
+
+def _extract_meta(root, tree, base_url: str) -> Tuple[str, str, str]:
     title = ""
     for n in _iter_nodes(root):
         if n.tag == "h1" and not n.skip:
@@ -1617,11 +1669,15 @@ def _extract_meta(root, tree) -> Tuple[str, str, str]:
             break
     if not title:
         title = "".join(tree.title_parts).strip()
-    date = ""
-    for n in _iter_nodes(root):
-        if n.tag == "time" and n.attrs.get("datetime"):
-            date = n.attrs["datetime"][:10]
-            break
+    dates = _matching_publication_days(tree, base_url)
+    date = next(iter(dates)) if len(dates) == 1 else ""
+    if not dates:
+        for n in _iter_nodes(root):
+            if (n.tag == "time" and not n.skip and n.attrs.get("datetime")
+                    and "datePublished" in (n.attrs.get("itemprop") or "").split()):
+                if day := _publication_day(n.attrs["datetime"]):
+                    dates.add(day)
+        date = next(iter(dates)) if len(dates) == 1 else ""
     byline = ""
     return title, byline, date
 
@@ -1942,21 +1998,15 @@ def _openai_article_hero(root) -> str | None:
         if node.attrs.get("data-article-hero-copy-region") != "meta" or node.skip:
             continue
         for p in node.children:
-            if (not isinstance(p, _Node) or p.tag != "p" or p.skip
-                    or not {"text-meta", "text-primary-100"} <= set((p.attrs.get("class") or "").split())):
+            if not isinstance(p, _Node) or p.skip:
+                continue
+            classes = set((p.attrs.get("class") or "").split())
+            if not ((p.tag == "p" and {"text-meta", "text-primary-100"} <= classes)
+                    or (p.tag == "span" and {"text-meta", "text-primary-60"} <= classes)):
                 continue
             found_publication_label = True
-            text = " ".join(_text_of(p).split())
-            try:
-                if m := re.fullmatch(r"(\d{4})年(\d{1,2})月(\d{1,2})日", text):
-                    value = datetime(*(int(x) for x in m.groups()))
-                elif re.fullmatch(r"[A-Za-z]{3,9} \d{1,2}, \d{4}", text):
-                    value = datetime.strptime(text, "%B %d, %Y")
-                else:
-                    continue
-            except ValueError:
-                continue
-            dates.add(value.date().isoformat())
+            if day := _publication_day(_text_of(p), display=True):
+                dates.add(day)
     return (dates.pop() if len(dates) == 1 else "") if found_publication_label else None
 
 
@@ -2005,8 +2055,26 @@ def extract_article_markdown(html: str, base_url: str) -> dict:
         from ops.openai_article_media import normalize_openai_media
         normalize_openai_media(root, base_url, iter_nodes=_iter_nodes, text_of=_text_of, node_type=_Node)
     hero_date = None
-    if page.hostname == "openai.com" and _strip_path_locale("openai.com", page.path).startswith("/index/"):
+    if page.hostname == "openai.com":
         hero_date = _openai_article_hero(root)
+    if page.hostname == "openai.com" and _strip_path_locale("openai.com", page.path).startswith("/index/"):
+        if hero_date is None:
+            # The older article template puts the publication label immediately
+            # before the headline. Card times elsewhere cannot date this page.
+            article = next((n for n in _iter_nodes(root) if n.tag == "article" and not n.skip), None)
+            if article is not None:
+                headline = next((n for n in _iter_nodes(article) if n.tag == "h1" and not n.skip), None)
+                for parent in _iter_nodes(article):
+                    if "wrap-break-word" not in (parent.attrs.get("class") or "").split():
+                        continue
+                    siblings = [n for n in parent.children if isinstance(n, _Node) and not n.skip]
+                    if headline not in siblings or siblings.index(headline) == 0:
+                        continue
+                    label = siblings[siblings.index(headline) - 1]
+                    classes = set((label.attrs.get("class") or "").split())
+                    if label.tag == "p" and {"mb-6", "text-meta", "text-primary-60"} <= classes:
+                        hero_date = _publication_day(_text_of(label), display=True)
+                    break
         # Decorative language badges/sprites inside the official headline are
         # distinct from both the headline text and real figures further down.
         for heading in _iter_nodes(root):
@@ -2018,7 +2086,7 @@ def extract_article_markdown(html: str, base_url: str) -> dict:
                         child.skip = True
     if page.hostname in {"www.anthropic.com", "anthropic.com"} and page.path.startswith("/features/"):
         _anthropic_feature_hero(root)
-    title, byline, date = _extract_meta(root, tree)
+    title, byline, date = _extract_meta(root, tree, base_url)
     if hero_date is not None:
         date = hero_date
     title, date = _openai_intelligent_ui(root, page, title, date)
@@ -3371,6 +3439,7 @@ def fetch_bodies(root: Path, rows: list, bodies: dict, *, fetch: Callable,
         if en_status == "ok" and detect_index_page(ex["markdown"]):
             en_status = "index_page"
         norm = normalize_url(url)
+        publication_day = (r.get("date") or "") if frag else (ex["date"] or r.get("date") or "")
         body = strip_page_furniture(ex["markdown"], norm) if en_status == "ok" else ""
         if en_status == "ok" and not body.strip():
             en_status = "fetch_failed"
@@ -3400,7 +3469,7 @@ def fetch_bodies(root: Path, rows: list, bodies: dict, *, fetch: Callable,
             cap = _kept_captured(prev.get("zh_path") or "", ex["markdown"])
             zh_md = body.strip()
             fm = {"vendor": vendor, "title": r.get("title") or ex["title"],
-                  "original_title": "", "url": norm, "date": ex["date"] or r.get("date", ""),
+                  "original_title": "", "url": norm, "date": publication_day,
                   "lang": "zh", "captured": cap, "extractor": "readability-v1",
                   "translator": "native", "status": "translated",
                   "body_sha": body_sha_of(zh_md)}
@@ -3434,7 +3503,7 @@ def fetch_bodies(root: Path, rows: list, bodies: dict, *, fetch: Callable,
                     original_title = _title_text(prior.get("original_title"))
         fm = {"vendor": vendor, "title": original_title or ex["title"] or r.get("title", ""),
               "original_title": original_title, "url": norm,
-              "date": ex["date"] or r.get("date", ""), "lang": "en", "captured": cap,
+              "date": publication_day, "lang": "en", "captured": cap,
               "extractor": "readability-v1", "status": en_status,
               "body_sha": body_sha_of(body)}
         write_body_doc(root / en_rel, fm, body)

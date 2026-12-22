@@ -1865,6 +1865,33 @@ class TestFulltextExtractor(unittest.TestCase):
         self.assertIn("![Missing chart]()", md)
         self.assertNotIn("![]()", md)
 
+    def test_article_publication_date_rejects_related_cards_and_thread_dates(self):
+        url = "https://huggingface.co/blog/vendor/actual"
+        body = ('<aside><a href="/blog/vendor/related"><time dateTime="2026-12-18">Related</time></a></aside>'
+                '<article><h1>Actual article</h1><p>' + "Real content. " * 30 + '</p></article>')
+        def structured(target, day):
+            data = {"@type": "SocialMediaPosting", "url": target, "datePublished": day,
+                    "dateCreated": "2026-12-12", "dateModified": "2026-12-22"}
+            return '<script type="application/ld+json">' + json.dumps(data) + '</script>'
+        unrelated = structured(url + "-another", "2026-12-19")
+        actual = structured(url, "2026-12-21T18:12:39.347Z")
+        self.assertEqual(ft.extract_article_markdown(unrelated + body, url)["date"], "")
+        self.assertEqual(ft.extract_article_markdown(unrelated + actual + body, url)["date"], "2026-12-21")
+        self.assertEqual(ft.extract_article_markdown(actual + structured(url, "2026-12-20") + body, url)["date"], "")
+        self.assertEqual(ft.extract_article_markdown(body.replace("dateTime=", 'itemprop="dateModified" dateTime='), url)["date"], "")
+
+    def test_openai_publication_date_uses_plain_article_heading_and_business_hero(self):
+        related = '<a href="/index/another"><time class="text-nowrap" dateTime="2026-11-19">Related</time></a>'
+        prose = '<p>' + "Real content. " * 30 + '</p>'
+        older = ('<article><div class="wrap-break-word"><p class="mb-6 text-meta text-primary-60">December 21, 2026</p>'
+                 '<h1>Article</h1></div>' + prose + related + '</article>')
+        self.assertEqual(ft.extract_article_markdown(related + older, "https://openai.com/index/story/")["date"], "2026-12-21")
+        business = ('<article><div data-article-hero-copy-region="meta"><span class="text-meta text-primary-60">December 10, 2026</span></div>'
+                    '<h1 data-article-hero-copy-region="headline">Article</h1>' + prose + related + '</article>')
+        self.assertEqual(ft.extract_article_markdown(related + business, "https://openai.com/business/learn/story/")["date"], "2026-12-10")
+        self.assertEqual(ft.extract_article_markdown(related + business.replace("December 10, 2026", "Case study"),
+                                                     "https://openai.com/business/learn/story/")["date"], "")
+
     def test_openai_article_hero_uses_visible_canonical_title_and_publication_date(self):
         html = ('<main><article><div data-article-hero-copy-region="meta">'
                 '<p class="text-meta text-primary-100">2026年9月8日</p></div><h1 data-article-hero-copy-region="headline"><span>'

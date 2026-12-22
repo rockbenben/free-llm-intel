@@ -74,7 +74,8 @@ class TestOpenAIIntelligentUIExtraction(unittest.TestCase):
             result = ft.extract_article_markdown(self.HTML, url)
             self.assertIn("Response source", result["markdown"])
             self.assertIn("Hidden duplicate answer", result["markdown"])
-            self.assertEqual("2026-08-03", result["date"])
+            # The only <time> is explicitly about a related item.
+            self.assertEqual("", result["date"])
 
 
 class TestPageFurnitureStrip(unittest.TestCase):

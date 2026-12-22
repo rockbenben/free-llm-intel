@@ -903,6 +903,402 @@ for model_id in MODEL_IDS:
 <h2>About the authors</h2>]]></content:encoded>
     </item>
     <item>
+      <title>[Fireworks AI] Reusing document KV caches through selective recomputation</title>
+      <link>https://fireworks.ai/research/reusing-document-kv-caches/</link>
+      <guid isPermaLink="true">https://fireworks.ai/research/reusing-document-kv-caches/?li=1</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Fireworks AI</category>
+      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-fireworks_ai.en.xml">Fireworks AI</source>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=fireworks_ai/f89c46a91ffa&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=fireworks_ai/f89c46a91ffa&amp;lang=en">English</a></p>
+<p>Agents often answer questions about the same documents in different combinations. Reusing each document’s key-value (KV) cache could reduce the time spent processing those documents for each request.</p>
+<p>With full prefill, the model processes the documents in order. Each document can attend to the ones before it. When the model processes documents independently, joining their caches leaves those connections missing.</p>
+<p>We tested a hybrid approach on the <a href="https://api-docs.deepseek.com/updates/">December 14, 2026 checkpoint</a> of DeepSeek V4.1 Flash (1214). For each document after the first, we recompute its first 128 tokens and additional passages selected by the question.</p>
+<ul><li><strong>Accuracy.</strong> On 4,000 held-out questions, the hybrid retained 98% of full-prefill accuracy while recomputing an average of 12.5% of cache rows in later documents. With exact matching and blinded AI review of nonexact answers, the hybrid scored <strong>83.8% versus 85.5%</strong> for full prefill. The 1.7 percentage point gap missed our target of less than one point. Questions requiring evidence from multiple documents accounted for 64 of the 69 net losses.</li><li><strong>Fine-tuning.</strong> On the 2,000 cross-document questions from that evaluation, hybrid accuracy rose from <strong>70.4% to 78.0%</strong> in an exploratory BF16 experiment. Full prefill also improved, leaving a gap of 2.1 percentage points. We have yet to test whether the gap narrows consistently across training runs or on new questions.</li><li><strong>Latency.</strong> In a synthetic benchmark with one million document tokens and caches already on the GPUs, median time to first token fell from <strong>183.8 seconds to 9.1 seconds</strong>, a 20.2× speedup. We timed full prefill twice at this length. We did not measure accuracy at one million tokens.</li></ul>
+<p><img src="https://fireworks.ai/_next/image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Fpv37i0yn%2Fhorizon%2Fd5eaa001946478f0f8316fafb41d1aca8caba650-1920x1080.jpg%3Fauto%3Dformat&amp;w=3840&amp;q=75" alt="Selective recomputation in a three-document attention diagram"></p>
+<h2>Selective recomputation</h2>
+<p>Figure 1. Each line represents the context available to a block. In documents B and C, the model recomputes the first 128 tokens and additional passages selected by the question.</p>
+<ul><li><strong>Probe.</strong> Run the question against the independent caches to measure how much attention it assigns to each passage.</li><li><strong>Select.</strong> Reserve the first 128 tokens of each document after the first. Rank the remaining 16-token blocks by attention. Select whole blocks using an additional budget of 5% of all rows in the later documents.</li><li><strong>Repair.</strong> Recompute the selected rows with their preceding context, reuse the remaining cached rows and process the question again.</li></ul>
+<p>We refer to this rule as <strong>Boundary 128 + attention 5%</strong>. In this example, each row represents one token position. <strong>At 100K document tokens (10 × 10K), the hybrid repairs 6.3% of later-document rows.</strong> The first document already has its full context. Across the remaining 90,000 rows, we repair 1,152 boundary rows (9 × 128) and 4,496 attention-selected rows (281 × 16), for a total of 5,648. This excludes the query. With ten documents, the share rises to 17.8% at 1K tokens per document and falls to 5.1% at 100K per document.</p>
+<h2>Screening repair strategies on 220 questions</h2>
+<p>We used an exploratory set of 220 questions to identify a method that recovered most of the accuracy lost when joining independent caches while limiting recomputation. We then evaluated the selected method on a larger, held-out set.</p>
+<p><strong>Dataset selection.</strong> We began with 300 questions from HotpotQA, 2WikiMultiHopQA and MuSiQue. After reviewing earlier outputs, we excluded 80 questions with ambiguous wording, unreliable references or insufficient evidence. We fixed the remaining set of 130 lookup and 90 cross-document questions before comparing methods on the 1214 checkpoint.</p>
+<p><strong>Method selection.</strong> The hybrid and full prefill each answered 208 of 220 questions correctly, two more than attention alone at 5%. Attention at 23% answered one more question correctly than the hybrid but would recompute 3.7 times as many rows in later documents at 10 × 10K (23.0% versus 6.3%).</p>
+<p>At a 5% budget, ranking blocks by attention yielded 206 correct answers, compared with 203 using the model’s indexer, which scores candidate blocks for the question. CacheBlend-style KV deviation yielded 187 correct answers and our CARVE adaptation yielded 171. Disabling value scaling in CARVE increased its score to 195.</p>
+<p>Figure 2. Accuracy was measured on 220 screening questions with prompts averaging 34K tokens. The repair column shows a separate example with ten documents of 10K tokens each.</p>
+<p>Although their aggregate scores were identical, the hybrid and full prefill differed on eight questions. Each answered four correctly that the other missed. Relative to attention alone at 5%, the hybrid gained four correct answers and lost two. The screening set contained only 90 cross-document questions, limiting the conclusions we could draw about this category.</p>
+<h2>Accuracy on 4,000 held-out questions</h2>
+<p><strong>The hybrid scored 83.8% versus 85.5% for full prefill.</strong> It answered five fewer lookup questions and 64 fewer cross-document questions correctly. Cross-document questions require evidence from more than one document.</p>
+<p>We fixed the questions and scoring rules before inference. For all 4,000 questions, we used a quantized model with FP4 expert weights in the mixture-of-experts (MoE) layers. Both methods received identical prompts averaging 34K tokens (range 8K–42K). The hybrid answered 55 questions correctly that full prefill missed. Full prefill answered 124 correctly that the hybrid missed.</p>
+<p>We accepted normalized exact matches automatically. An AI reviewer assessed the remaining answers without seeing which method produced them. We used the reviewed scores to evaluate our accuracy target. The appendix reports exact-match scores separately.</p>
+<p>The prompts averaged 20 documents. The 128 rows at each document boundary account for a larger share of shorter documents, which explains why the average repair budget here was 12.5% versus 6.3% for ten 10K-token documents. Both percentages exclude the first document and the query.</p>
+<p>Figure 3. Hybrid accuracy minus full-prefill accuracy on 4,000 held-out questions, in percentage points. Bars show paired 95% confidence intervals.</p>
+<p>Question type</p>
+<p>Full prefill</p>
+<p>Hybrid</p>
+<p>Hybrid − full prefill (pp)</p>
+<p>Paired 95% CI (pp)</p>
+<p>Lookup (2,000)</p>
+<p>97.3%</p>
+<p>97.1%</p>
+<p>−0.3</p>
+<p>−0.6 to 0.0</p>
+<p>Cross-document (2,000)</p>
+<p>73.7%</p>
+<p>70.5%</p>
+<p>−3.2</p>
+<p>−4.5 to −1.9</p>
+<p>Overall (4,000)</p>
+<p>85.5%</p>
+<p>83.8%</p>
+<p>−1.7</p>
+<p>−2.4 to −1.1</p>
+<p>Differences use unrounded scores. Five fewer correct answers out of 2,000 correspond to −0.25 percentage points, shown as −0.3.</p>
+<p>Before evaluation, we set a target of losing less than one percentage point overall. The lower bound of the paired 95% confidence interval for hybrid accuracy minus full-prefill accuracy had to exceed −1 percentage point. The entire interval (−2.4 to −1.1 percentage points) fell below that threshold.</p>
+<p>We used validation examples from 2WikiMultiHopQA (2,000), HotpotQA (1,600) and MuSiQue (400), split evenly by question type within each dataset. The lookup questions were templated, including 800 HotpotQA year questions. This limits how broadly we can generalize the lookup result.</p>
+<p>On 67 of the 124 questions that full prefill answered correctly and the hybrid missed, the hybrid abstained, citing insufficient evidence. We investigated whether fine-tuning could help the model combine evidence across documents.</p>
+<h2>Fine-tuning for cross-document reasoning</h2>
+<p>For this experiment, we evaluated both the <strong>original</strong> and fine-tuned models in BF16. On the original model, full prefill scored 74.4% and the hybrid scored 70.4%. We use these BF16 scores as the baselines for fine-tuning. On the same questions, the quantized model scored 73.7% and 70.5%, respectively. Numerical precision may explain part of this variation.</p>
+<p>We reused the 2,000 cross-document questions to compare several training and selection strategies. We did not repeat the lookup evaluation, so these results cover cross-document questions only.</p>
+<h3>Effect of fine-tuning with a fixed repair rule</h3>
+<p>With the repair rule fixed at Boundary 128 + attention 5%, fine-tuning improved hybrid accuracy by 7.6 percentage points (152 additional correct answers). Full prefill improved by 5.8 points (115 additional correct answers).</p>
+<p>Figure 4. The exploratory BF16 test covered 2,000 cross-document questions. Gains in percentage points use unrounded scores.</p>
+<p>Policy</p>
+<p>Original BF16</p>
+<p>Fine-tuned BF16</p>
+<p>Gain (pp)</p>
+<p>Paired 95% CI (pp)</p>
+<p>Full prefill</p>
+<p>74.4%</p>
+<p>80.1%</p>
+<p>+5.8</p>
+<p>+4.6 to +7.0</p>
+<p>Boundary 128 + attention 5%</p>
+<p>70.4%</p>
+<p>78.0%</p>
+<p>+7.6</p>
+<p>+6.3 to +9.0</p>
+<p>Gains use unrounded scores. For full prefill, 115 additional correct answers out of 2,000 correspond to 5.75 percentage points.</p>
+<p>The gap between full prefill and the hybrid narrowed by 1.9 percentage points (95% CI 0.5 to 3.3). On the fine-tuned model, full prefill still answered 42 more questions correctly than the hybrid, a difference of 2.1 percentage points (95% CI 1.0 to 3.2).</p>
+<p>These intervals reflect variation across questions only. In two runs with the same 408 prompts repeated three times, hybrid accuracy was 72.4% and 75.7%, a spread of 3.3 percentage points. We conducted only one run on 1,224 prompts, so we cannot establish whether the narrower gap would persist across training runs.</p>
+<p><strong>Backbone training.</strong> We adapted <a href="https://arxiv.org/html/2611.01735v1#S4.SS2">CacheWeave’s first training stage</a>. The original model generated answers with full context. We fine-tuned a BF16 copy to predict those answers while each document could see only the shared prefix and itself. The question and answer could attend to every document. We applied loss only to answer tokens and used no repair during training. This run used one pass over 1,224 separate training prompts.</p>
+<h3>Learned block selection</h3>
+<p><strong>We found no clear advantage from learned block selection.</strong> At a 5% budget, replacing attention with our multi-round <a href="https://arxiv.org/abs/2611.01735">CacheWeave</a> selector yielded 164 fewer correct answers. Adding the learned scores to the hybrid corrected 31 errors and introduced 30.</p>
+<p>On the same trained backbone</p>
+<p>Attention ranking</p>
+<p>Learned ranking</p>
+<p>Attention adjusted by learned scores</p>
+<p>5% only</p>
+<p>74.8%</p>
+<p>66.6%</p>
+<p>74.4%</p>
+<p>Boundary 128 + 5%</p>
+<p>78.0%</p>
+<p>70.3%</p>
+<p>78.1%</p>
+<p>We retained Boundary 128 + attention 5%. Adding the learned scores yielded one additional correct answer across 2,000 questions (paired 95% CI −0.7 to +0.8 percentage points). This finding applies to our adaptation, which used compressed features from four layers and kept parts of the backbone frozen.</p>
+<p><strong>Backbone fine-tuning remains exploratory.</strong> Before recommending it for deployment, we need to evaluate lookup accuracy, generalization to other datasets and performance at serving precision.</p>
+<h2>Time to first token</h2>
+<p>We benchmarked the original checkpoint before fine-tuning. We used ten equal-length documents built from repeated text, a synthetic 1K-token query and four GB300 GPUs. The document caches were already on the GPUs. These timings exclude the fine-tuned model and learned selectors.</p>
+<p>Figure 5. Median time to first token on ten synthetic documents with caches already on four GB300 GPUs. Speedups use unrounded medians. Accuracy at these lengths remains untested.</p>
+<p>Documents + query</p>
+<p>Full prefill</p>
+<p>Attention 5%</p>
+<p>Boundary 128 + attention 5%</p>
+<p>Added total time vs. attention</p>
+<p>Hybrid speedup vs. full prefill</p>
+<p>10 × 1K + 1K</p>
+<p>1.3 s</p>
+<p>0.7 s</p>
+<p>0.8 s</p>
+<p>+104.9 ms (+15.6%)</p>
+<p>1.7×</p>
+<p>10 × 10K + 1K</p>
+<p>15.5 s</p>
+<p>1.4 s</p>
+<p>1.6 s</p>
+<p>+175.4 ms (+12.4%)</p>
+<p>9.8×</p>
+<p>10 × 100K + 1K</p>
+<p>183.8 s</p>
+<p>8.9 s</p>
+<p>9.1 s</p>
+<p>+205.8 ms (+2.3%)</p>
+<p>20.2×</p>
+<p>Speedups and differences use unrounded medians. The added time column compares total time to first token for the hybrid and attention alone. Adding document boundaries increased this time by approximately 105 ms at 1K tokens per document and 206 ms at 100K. Relative overhead declined from 15.6% to 2.3%.</p>
+<h3>Benchmark setup and correctness checks</h3>
+<p><strong>Measurement conditions.</strong> We used DeepSeek V4.1 Flash 1214, all 40 layers, four GB300 GPUs with tensor parallelism, FP8 dense weights and FP4 experts. We used identical repeated text and a synthetic 1K-token query across methods at each length, with 16K-row chunks. We discarded one warmup per method and length. Medians use five runs per cached method, alternating their order. Full prefill uses five runs at 11K and two at each larger size.</p>
+<p>Batch-one time to first token (TTFT) measures the slowest rank through first-token selection. Cached timings include the probe, selection, backup, repair and final query, with document caches already resident on the GPUs. We exclude cache construction, restoration between trials, tokenization, queueing and networking. The benchmark does not measure the cost of loading caches from storage or serving concurrent requests. Performance on real documents may differ from results on repeated text.</p>
+<p>At each length, both optimized cached paths matched their respective reference implementations on selected blocks, final logits and first token.</p>
+<h3>Latency breakdown</h3>
+<p>Figure 6. Median GPU times for ten documents as each grows from 1K to 100K tokens. Ratios are approximate.</p>
+<p>Most of the additional latency came from processing the extra rows. At 1K tokens per document, both policies spent approximately 327 ms on the probe and 1.2 ms on selection and backup. Repair and the final query together increased from 345 to 450 ms. At 10K and 100K tokens per document, this phase increased by 173 ms and 206 ms, respectively. The table above reports the change across all phases.</p>
+<p>At 1M document tokens, the hybrid processed 4.8% of the rows, counting both query passes, and took 5.0% of full prefill time. At 11K total tokens, it processed 32.7% of the rows but took 57.7% of the time. The two query passes account for 2,000 of the 3,600 rows at that size.</p>
+<h3>Optimizing the probe and repair pass</h3>
+<p>We timed full prefill, Attention-selected 5% and Boundary 128 + attention 5% on DeepSeek V4.1 Flash 1214. All three use the same optimized model kernels. Each cached policy runs the question once against the cached documents to score blocks. We optimized this probe in two steps.</p>
+<ul><li><strong>Collect attention scores.</strong> We added an option to the Triton sparse attention kernel to save the query–key scores and softmax normalization it already computes. This avoids calculating the scores a second time.</li><li><strong>Accumulate attention by token.</strong> A separate Triton kernel uses those saved values to sum attention across local heads and map each compressed entry back to its document position.</li></ul>
+<p>Both policies select 16-token blocks on the GPU. The hybrid reserves the first eight blocks in each of documents 2–10, then spends the full 5% attention budget outside those boundaries. We merge and sort the selected positions before a single backup and repair pass. Adding boundaries requires no extra probe.</p>
+<h2>Limitations and future research</h2>
+<p><strong>Independent validation.</strong> To test whether the gains persist, we would fix the model choice and scoring rules in advance, then evaluate both models with full prefill and the hybrid on new questions. We would report lookup accuracy separately to identify regressions.</p>
+<p><strong>Generalization.</strong> We need to evaluate both models beyond HotpotQA, MuSiQue and 2WikiMultiHopQA. Broader reasoning and instruction-following tasks would help reveal any loss of general capability.</p>
+<p><strong>Serving precision.</strong> We evaluated fine-tuning in BF16 and measured latency on the original quantized model. To compare both models at serving precision, we would quantize the fine-tuned model using FP8 for dense weights and FP4 for experts, then measure accuracy and time to first token for both.</p>
+<p><strong>Longer contexts.</strong> We need to measure accuracy and latency together. We would compare attention alone, the hybrid and full prefill on the same checkpoint and questions at 34K, 100K and 1M tokens. We would vary the position of the supporting evidence and add unrelated documents while keeping the evidence itself fixed. Timings would include the probe and repair.</p>
+<h2>Appendix</h2>
+<h3>Held-out evaluation protocol</h3>
+<p>We fixed the 4,000 prompts, answer aliases, scoring rules and comparison before inference. We screened questions and supporting passages for exact and near matches against prior project inputs, including the original 300 questions and the initial 408 training prompts. We separately checked the expanded set of 1,224 training prompts for overlap with the held-out cohort. MuSiQue had fewer eligible multi-hop examples than planned, so we increased the 2WikiMultiHopQA share before finalizing the set. No questions were dropped after generation.</p>
+<p>Both methods used greedy decoding capped at 256 tokens in the 1214 quality evaluation. With normalized exact matching alone, full prefill scored 71.10% and the hybrid scored 70.15%, a difference of 0.95 percentage points. Exact matching alone was not the basis for the accuracy target. An AI reviewer assessed nonexact answers with method names hidden. The reviewer made a second blinded pass over all 302 pairs with different outputs. Some references were ambiguous or contradicted the passages. The reviewed scores involve judgment. The intervals reflect question sampling only, using 50,000 paired bootstrap draws stratified by dataset and question type.</p>
+<h3>Training controls for the 2,000 cross-document questions</h3>
+<p><strong>Training data.</strong> We took three groups of 408 prompts from the training splits of HotpotQA (155 per group), MuSiQue (130) and 2WikiMultiHopQA (123). The 1,224 prompts contained 1,222 normalized questions because two original questions appeared with different documents. We checked for overlap against the held-out cohort. The 16 prompts used to check the selector were separate.</p>
+<p><strong>Backbone updates.</strong> We used answer-token cross-entropy, a learning rate of 3 × 10⁻⁶, zero weight decay and gradient clipping at 1. Each group took 25 batches of 16 and one of eight, for 78 updates in total. We updated attention, KV compression and experts. Routing, Engram tables, indexer-only projections and hyperconnection coefficients stayed frozen. CacheWeave fine-tunes the full backbone.</p>
+<p><strong>Fresh prompts versus repeats.</strong> The hybrid scored 78.0% after one pass over 1,224 prompts and 72.4% after three passes over 408 prompts. The observed difference was 5.6 percentage points (paired 95% CI 4.4 to 6.9, question sampling only). An earlier run of the same three-pass recipe scored 75.7%. The larger set also had 3.9% fewer input tokens and 173 teacher abstentions versus 210. We cannot isolate the effect of prompt diversity from training variability and these differences in the data.</p>
+<p><strong>Selector training.</strong> We froze the adapted weights. For 96 training prompts we used the adapted model’s full-context answer to estimate which 16-token blocks would most improve its likelihood. We recomputed the gradients after each round of repairs, spending 5% over four rounds. We used four layers of compressed features to keep the comparison with earlier selectors consistent. The selector sees no target answer at test time.</p>
+<p>Before fitting, we checked whether the top-ranked block beat a random block on 16 development prompts. We required a positive mean advantage and more wins than losses. The model trained on 1,224 prompts passed (12 wins, four losses). The repeated-data model tied (six wins, six losses, four ties), so we skipped multi-round fitting on that model.</p>
+<p><strong>Other controls.</strong> The earlier sampled adjustment gained three correct answers over attention alone (95% CI −0.6 to +0.9 percentage points). We stopped the sampled adjustment with boundaries after 983 answers and excluded that run. All reported comparisons use the full 2,000 questions.</p>
+<p><strong>Scoring.</strong> We reused judgments for identical answers to the same question and reviewed new nonexact answers and disagreements with method names hidden. Exact match also improved after training, from 52.8% to 58.5% for the hybrid and from 55.9% to 60.0% for full prefill. We resampled the same questions across methods and models in 50,000 paired bootstrap draws stratified by source. Intervals capture question sampling only. They exclude training variability, reviewer uncertainty and adjustments for multiple comparisons.</p>
+<h3>Screening set exclusions and answer review</h3>
+<p>We started with 300 questions from HotpotQA, 2WikiMultiHopQA and MuSiQue, including lookup variants. After reviewing earlier model outputs, we set aside 35 questions with questionable reference answers or supporting evidence. Two more reviews excluded 24 and then 21 questions because the wording was ambiguous or the documents did not establish the answer. On 10 of the final 21 exclusions, full prefill had matched the reference answer in the earlier evaluation.</p>
+<p>We fixed the remaining 220 questions before the 1214 comparison. They included 130 lookups and 90 questions that required combining evidence across documents. We applied the same exclusions to every method. Some questions informed development, so we treat the comparison as exploratory.</p>
+<p>We accepted exact aliases automatically and reused prior judgments for identical answers to the same question. We checked 62 new responses in the initial comparison against the sources with method names hidden. The later CARVE and CacheWeave runs used the same procedure for 43 additional distinct responses. Both controls reproduced all 220 earlier completions token for token. The KV-deviation and CARVE no-scaling runs added four distinct responses for source review.</p>
+<h3>Accuracy by prompt length on the 220-question screening set</h3>
+<p>Each prompt contained 8–32 documents, averaging about 1,700 tokens per document including padding. Different questions appear in each group, so this comparison cannot isolate the effect of adding tokens.</p>
+<p>Input tokens</p>
+<p>Questions</p>
+<p>Plain splice</p>
+<p>Attention-selected 5%</p>
+<p>Boundary 128 + attention 5%</p>
+<p>Full prefill</p>
+<p>Under 20K</p>
+<p>21</p>
+<p>18/21 (85.7%)</p>
+<p>19/21 (90.5%)</p>
+<p>20/21 (95.2%)</p>
+<p>19/21 (90.5%)</p>
+<p>20K–30K</p>
+<p>34</p>
+<p>25/34 (73.5%)</p>
+<p>31/34 (91.2%)</p>
+<p>31/34 (91.2%)</p>
+<p>32/34 (94.1%)</p>
+<p>30K–40K</p>
+<p>125</p>
+<p>104/125 (83.2%)</p>
+<p>120/125 (96.0%)</p>
+<p>120/125 (96.0%)</p>
+<p>121/125 (96.8%)</p>
+<p>40K–42K</p>
+<p>40</p>
+<p>31/40 (77.5%)</p>
+<p>36/40 (90.0%)</p>
+<p>37/40 (92.5%)</p>
+<p>36/40 (90.0%)</p>
+<p>Prompts averaged 34K tokens and ranged from 8K to 42K. The hybrid stayed within one correct answer of full prefill in each length group. On the 40 longest prompts, it scored 37/40 versus 36/40 for full prefill.</p>
+<h3>All training-free methods and repair budgets</h3>
+<p>Method</p>
+<p>Correct answers</p>
+<p>Accuracy</p>
+<p>Later rows repaired at 10 × 10K</p>
+<p>Full prefill</p>
+<p>208 / 220</p>
+<p>94.5%</p>
+<p>100%</p>
+<p>Plain cache splice</p>
+<p>178 / 220</p>
+<p>80.9%</p>
+<p>0%</p>
+<p>EPIC-style Boundary 128</p>
+<p>199 / 220</p>
+<p>90.5%</p>
+<p>1.3%</p>
+<p>CacheBlend-style KV deviation</p>
+<p>187 / 220</p>
+<p>85.0%</p>
+<p>5%</p>
+<p>Indexer-selected 5%</p>
+<p>203 / 220</p>
+<p>92.3%</p>
+<p>5%</p>
+<p>CARVE, fixed budget</p>
+<p>171 / 220</p>
+<p>77.7%</p>
+<p>5%</p>
+<p>CARVE, same repairs without value scaling</p>
+<p>195 / 220</p>
+<p>88.6%</p>
+<p>5%</p>
+<p>CARVE, whole target documents</p>
+<p>177 / 220</p>
+<p>80.5%</p>
+<p>11.1% or 22.2%</p>
+<p>Attention-selected 2.5%</p>
+<p>201 / 220</p>
+<p>91.4%</p>
+<p>2.5%</p>
+<p>Attention-selected 5%</p>
+<p>206 / 220</p>
+<p>93.6%</p>
+<p>5%</p>
+<p>Attention-selected 10%</p>
+<p>206 / 220</p>
+<p>93.6%</p>
+<p>10%</p>
+<p>Boundary 128 + attention 5%</p>
+<p>208 / 220</p>
+<p>94.5%</p>
+<p>6.3%</p>
+<p>Short documents + boundary 128 + attention 5%</p>
+<p>206 / 220</p>
+<p>93.6%</p>
+<p>6.3%</p>
+<p>Attention-selected 23%</p>
+<p>209 / 220</p>
+<p>95.0%</p>
+<p>23%</p>
+<p>Accuracy comes from the 220 screening questions. The last column applies each rule to ten 10K-token documents, using the 90,000 rows in documents 2–10 as the denominator. These percentages exclude query passes and other overhead. The 5% attention budget rounds to 281 blocks of 16 rows.</p>
+<p>At this length, no document is shorter than 1K, so the short-document variant has the same 6.3% budget as the hybrid. CARVE’s two document pairs can share a target or select two different targets, so whole-document repair covers one or two of the nine later documents.</p>
+<ul><li><strong>Full prefill</strong> processes all documents together in prompt order.</li><li><strong>Plain cache splice</strong> joins independently built caches without repairing any rows.</li><li><strong>EPIC-style Boundary 128</strong> follows the <a href="https://arxiv.org/html/2410.15332v1">AttnLink strategy in EPIC</a>. We recompute the first 128 tokens of each later document without a query probe.</li><li><strong>CacheBlend-style KV deviation</strong> ranks two-token pairs by the larger of their two KV changes (L2 distance between isolated and full-context caches at the third layer). We repair the top 5% through all layers. <a href="https://arxiv.org/html/2405.16444v1">CacheBlend</a> progressively filters tokens across layers. Our single ranking adds early-layer computation outside the 5% repair budget.</li><li><strong>Indexer-selected 5%</strong> uses the model’s indexer to score candidate blocks for the question and ranks them by that score.</li><li><strong><a href="https://arxiv.org/abs/2612.01288">CARVE</a>, fixed budget</strong> uses BM25 and shared entities to link document pairs, preserves prompt order and downweights values from documents outside the selected pairs. It repairs 5% of later-document rows within the target documents. The no-scaling control keeps the exact same pairs and repair positions on all 220 questions.</li><li><strong>CARVE, whole target documents</strong> repairs every row of the selected targets. This raised cross-document accuracy from 54/90 to 59/90, compared with 78/90 for attention at 5%.</li><li><strong>Attention-selected 2.5%, 5%, 10% and 23%</strong> rank 16-token blocks by the attention assigned to them by the question. The budget determines how many blocks to repair.</li><li><strong>Boundary 128 + attention 5%</strong> repairs document starts first, then selects additional blocks by attention.</li><li><strong>Short documents + boundary 128 + attention 5%</strong> also recomputes every document shorter than 1K tokens.</li></ul>
+<p><strong>Halving the attention budget from 5% to 2.5% cost five correct answers (2.3 percentage points).</strong> We verified that the ranking of the top 5% of blocks was unchanged across all 220 prompts and retained only the top 2.5%. The smaller budget yielded no additional correct answers. Cross-document scores fell from 78 to 74 out of 90 and lookup scores from 128 to 127 out of 130.</p>
+<p>Attention at 5% and 10% tied overall, with two wins each. Against full prefill, 5% won three questions and lost five. The paired 95% interval for the accuracy difference was <strong>−3.3 to +1.4 percentage points</strong>. The results are exploratory because we selected questions after the initial run, used some during development and reused some unblinded judgments.</p>
+<h3>Effect of value scaling in the CARVE adaptation</h3>
+<p>In our 5% CARVE adaptation, disabling value scaling increased the score from 171/220 to 195/220, compared with 178/220 for plain splicing and 187/220 for KV deviation. The change corrected 30 errors and introduced six, a net gain of 24. In 24 of the 30 corrected cases, the model had abstained with scaling enabled.</p>
+<p>On 59 questions, the planner left at least one supporting document outside the selected pairs and reduced its contribution. CARVE scored 26/59 with scaling and 45/59 without it. Plain splicing scored 43/59. These cases account for 19 of the 24 net gains. We used the supporting documents only to diagnose the results.</p>
+<p>The <a href="https://arxiv.org/html/2612.01288v1">CARVE paper</a> reports answer F1 against CacheBlend at 10% and 15% on ten retrieved chunks. We measured reviewed accuracy on 8–32 supplied documents and used BM25, fixed prompt order and a 5% row budget. The result identifies a failure mode of this adaptation. It does not establish how the published systems compare under the paper’s settings.</p>
+<h3>Predicting corrections to cached entries</h3>
+<p>We also tested <strong>learned KV repair networks for DeepSeek</strong>. These auxiliary networks predict corrections to independently cached KV and indexer entries while the base model stays frozen.</p>
+<p>We trained two networks using targets regenerated from DeepSeek V4.1 Flash 1214. One corrects the spliced cache directly. The other corrects only entries left untouched by Attention-selected 5%. We kept the original training documents, losses, network sizes and schedule. On the same 220 questions, plain splice and Attention-selected 5% reproduced their earlier completions exactly.</p>
+<p>DeepSeek method</p>
+<p>Correct / 220</p>
+<p>Accuracy</p>
+<p>Later rows repaired at 10 × 10K</p>
+<p>Full prefill</p>
+<p>208 / 220</p>
+<p>94.5%</p>
+<p>100%</p>
+<p>Plain cache splice</p>
+<p>178 / 220</p>
+<p>80.9%</p>
+<p>0%</p>
+<p>Attention-selected 5%</p>
+<p>206 / 220</p>
+<p>93.6%</p>
+<p>5%</p>
+<p>Learned repair alone</p>
+<p>162 / 220</p>
+<p>73.6%</p>
+<p>0%</p>
+<p>Learned repair + attention-selected 5%</p>
+<p>202 / 220</p>
+<p>91.8%</p>
+<p>5%</p>
+<p>Learned repair alone yielded 16 fewer correct answers than plain splicing (eight wins and 24 losses). With the same blocks selected at 5%, adding learned repair resulted in four losses and no wins. Two responses were incorrect and two were abstentions despite available evidence. Three of the four questions required cross-document reasoning. We reviewed new nonexact answers against the sources with method labels hidden.</p>
+<h3>Training a block selector with the backbone frozen</h3>
+<p>We first kept the original DeepSeek V4.1 Flash 1214 weights frozen and trained only the block selector from <a href="https://arxiv.org/abs/2611.01735">CacheWeave</a>. It ranks 16-token blocks using cached document features and question states from four layers. We tested it on its own and as an adjustment to the query’s attention scores.</p>
+<p>We built 408 CacheWeave training prompts from the training splits of HotpotQA (155), MuSiQue (130) and 2WikiMultiHopQA (123). After normalizing case, punctuation and whitespace, we found no matching questions or complete documents between training and the 220 evaluation prompts. We assembled documents from multiple passages, some of which recur across splits. For 14 of the 220 evaluation questions, at least one supporting passage also appeared in training.</p>
+<p>We used two training signals. <strong>Full-context attention</strong> taught the selector to predict which blocks the question attended to after full prefill on all 408 prompts. <strong>Repair utility</strong> measured how much recomputing one block brought the model’s answer distribution closer to full prefill. We tested 12 candidate blocks per prompt on a subset of 96 training prompts.</p>
+<p>Block selection on 1214</p>
+<p>Later rows repaired at 10 × 10K</p>
+<p>Correct / 220</p>
+<p>Accuracy</p>
+<p>Wins / losses vs. attention 5%</p>
+<p>Attention alone</p>
+<p>5%</p>
+<p>206 / 220</p>
+<p>93.6%</p>
+<p>—</p>
+<p>Full-context attention selector alone</p>
+<p>5%</p>
+<p>185 / 220</p>
+<p>84.1%</p>
+<p>2 / 23</p>
+<p>Repair utility selector alone</p>
+<p>5%</p>
+<p>176 / 220</p>
+<p>80.0%</p>
+<p>1 / 31</p>
+<p>Attention adjusted by full-context attention selector</p>
+<p>5%</p>
+<p>205 / 220</p>
+<p>93.2%</p>
+<p>1 / 2</p>
+<p>Attention adjusted by repair utility selector</p>
+<p>5%</p>
+<p>206 / 220</p>
+<p>93.6%</p>
+<p>1 / 1</p>
+<p>Attention alone</p>
+<p>2.5%</p>
+<p>201 / 220</p>
+<p>91.4%</p>
+<p>0 / 5</p>
+<p>Attention adjusted by full-context attention selector</p>
+<p>2.5%</p>
+<p>200 / 220</p>
+<p>90.9%</p>
+<p>0 / 6</p>
+<p>Attention adjusted by repair utility selector</p>
+<p>2.5%</p>
+<p>199 / 220</p>
+<p>90.5%</p>
+<p>0 / 7</p>
+<p><strong>We use attention alone to rank blocks outside the boundaries.</strong> The best learned adjustment tied it at 206/220, with one win and one loss. At 2.5%, attention alone scored 201/220, one answer ahead of the attention-trained adjustment and two ahead of the utility-trained adjustment.</p>
+<h3>Pilot fine-tuning on 220 questions</h3>
+<p>For the BF16 pilot, we adapted <a href="https://arxiv.org/abs/2611.01735">CacheWeave</a> using the 408 training prompts described above. No normalized question or complete document matched the evaluation set, though supporting passages for 14 of the 220 evaluation questions appeared in training.</p>
+<p>We tested a two-stage adaptation of <a href="https://arxiv.org/html/2611.01735v1">CacheWeave</a>. First, the original model generated answers with full context on all 408 training prompts. We fine-tuned a copy for one epoch (26 optimizer steps) to predict those answers with documents encoded independently. We updated attention, KV compression, experts and the output head. We kept the router, Engram lookup tables, indexer-only projections and hyperconnection coefficients frozen.</p>
+<p>Next, we froze each backbone and trained separate selectors from its own attention and repair-utility measurements. Both used the same 408 prompts for attention and the same 96-prompt subset for sampled utility.</p>
+<p>Both columns report results for all 220 questions using the BF16 training runtime. Scores can differ from those in the quantized evaluation, where attention at 5% scored 206/220. Within each row, wins and losses compare the fine-tuned model with the original BF16 model.</p>
+<p>Policy</p>
+<p>Original BF16</p>
+<p>Fine-tuned BF16</p>
+<p>Wins / losses vs. original within policy</p>
+<p>Full prefill</p>
+<p>209/220</p>
+<p>209/220</p>
+<p>1 / 1</p>
+<p>Plain splice</p>
+<p>180/220</p>
+<p>186/220</p>
+<p>10 / 4</p>
+<p>Attention 5%</p>
+<p>205/220</p>
+<p>206/220</p>
+<p>3 / 2</p>
+<p>Attention + attention-trained adjustment 5%</p>
+<p>205/220</p>
+<p>203/220</p>
+<p>3 / 5</p>
+<p>Attention + utility-trained adjustment 5%</p>
+<p>205/220</p>
+<p>206/220</p>
+<p>3 / 2</p>
+<p>Attention 2.5%</p>
+<p>203/220</p>
+<p>203/220</p>
+<p>2 / 2</p>
+<p>Attention + attention-trained adjustment 2.5%</p>
+<p>202/220</p>
+<p>205/220</p>
+<p>4 / 1</p>
+<p>Attention + utility-trained adjustment 2.5%</p>
+<p>200/220</p>
+<p>205/220</p>
+<p>7 / 2</p>
+<p>Attention-trained selector alone 5%</p>
+<p>187/220</p>
+<p>190/220</p>
+<p>7 / 4</p>
+<p>Utility-trained selector alone 5%</p>
+<p>189/220</p>
+<p>192/220</p>
+<p>9 / 6</p>
+<p>Both fine-tuned adjustments at 2.5% matched the original BF16 model’s 5% attention score of 205/220. The table compares each policy before and after fine-tuning. At 2.5%, the attention-trained adjustment recorded four wins and one loss, and the utility-trained adjustment recorded seven wins and two losses. We did not test the 2.5% budget on the larger set.</p>
+<h2>References</h2>
+<h3>Cache reuse and repair</h3>
+<ul><li>Yao et al., <a href="https://arxiv.org/abs/2405.16444"><em>CacheBlend: Fast Large Language Model Serving for RAG with Cached Knowledge Fusion</em></a>, 2024, revised 2025 — non-prefix cache reuse with selective recomputation.</li><li>Hu et al., <a href="https://arxiv.org/abs/2410.15332"><em>EPIC: Efficient Position-Independent Caching for Serving Large Language Models</em></a>, 2024, revised 2025 — position-independent caching and efficient linking.</li><li>Wang et al., <a href="https://arxiv.org/abs/2602.02579"><em>ProphetKV: User-Query-Driven Selective Recomputation for Efficient KV Cache Reuse in Retrieval-Augmented Generation</em></a>, 2026 — query-guided importance and selective repair. Our attention ranking adapts this idea.</li><li>Pan et al., <a href="https://arxiv.org/abs/2611.01735"><em>CacheWeave: Learning to Recompute for Efficient Position-Independent KV Caching</em></a>, 2026 — learned block selection. We tested the selector on both the original and fine-tuned backbones.</li><li>Chen et al., <a href="https://arxiv.org/abs/2612.01288"><em>CARVE: Efficient Cache-Fused RAG with Task-Aware Recomputation and KV-Scaling</em></a>, 2026 — document pairing, selective recomputation and KV scaling. Our adaptation uses BM25 and shared entities to plan repairs.</li></ul>
+<h3>Datasets</h3>
+<ul><li>Yang et al., <a href="https://aclanthology.org/D18-1259/"><em>HotpotQA: A Dataset for Diverse, Explainable Multi-hop Question Answering</em></a>, EMNLP 2018.</li><li>Ho et al., <a href="https://aclanthology.org/2020.coling-main.580/"><em>Constructing A Multi-hop QA Dataset for Comprehensive Evaluation of Reasoning Steps</em></a>, COLING 2020 — 2WikiMultiHopQA.</li><li>Trivedi et al., <a href="https://aclanthology.org/2022.tacl-1.31/"><em>MuSiQue: Multihop Questions via Single-hop Question Composition</em></a>, TACL 2022.</li></ul>
+<h2>Authors</h2>
+<ul><li><img src="https://fireworks.ai/_next/image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Fpv37i0yn%2Fhorizon%2Fdf79280cdb816b4e4069a2489632352efa85ec35-512x512.png%3Fauto%3Dformat&amp;w=3840&amp;q=75" alt="Dmytro Ivchenko">Dmytro IvchenkoCo-Founder | Fireworks</li></ul>
+<ul><li><a href="https://fireworks.ai/research?topics=Inference">Inference</a></li></ul>]]></content:encoded>
+    </item>
+    <item>
       <title>[Together AI] How we manage the lifecycle of ZDR prompts</title>
       <link>https://www.together.ai/blog/zero-data-retention</link>
       <guid isPermaLink="true">https://www.together.ai/blog/zero-data-retention?li=1</guid>
@@ -8386,238 +8782,6 @@ print(response.choices[0].message.content)copy</code></pre>
 <p><a href="https://deepinfra.com/blog/voice-assistant"><img src="https://deepinfra.com/blog/voice-assistant.png" alt="Building a Voice Assistant with Whisper, LLM, and TTS"></a><a href="https://deepinfra.com/blog/voice-assistant">Building a Voice Assistant with Whisper, LLM, and TTS</a>Learn how to create a voice assistant using Whisper for speech recognition, LLM for conversation, and TTS for text-to-speech.</p>
 <p><a href="https://deepinfra.com/blog/best-sandboxes-for-ai-agents"><img src="https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/12/best-sandboxes-for-ai-agents-header.png" alt="Best Sandboxes for AI Agents in 2026: Pricing and Isolation Compared"></a><a href="https://deepinfra.com/blog/best-sandboxes-for-ai-agents">Best Sandboxes for AI Agents in 2026: Pricing and Isolation Compared</a>&lt;p&gt;Most of what an AI agent does is not GPU work. It browses a site for a price quote, runs a script, reshapes a CSV, calls a SaaS API or updates a CRM deal. All of that needs ordinary CPU and memory. And because the agent writes or picks the code itself, it needs somewhere [&amp;hellip;]&lt;/p&gt;</p>
 <p><a href="https://deepinfra.com/blog">View all</a></p>]]></content:encoded>
-    </item>
-    <item>
-      <title>[Modular] Modular: Modular Community Grant Program: Ergonomic Data Ser…</title>
-      <link>https://www.modular.com/blog/modular-community-grant-program-ergonomic-data-serialization-in-mojo</link>
-      <guid isPermaLink="true">https://www.modular.com/blog/modular-community-grant-program-ergonomic-data-serialization-in-mojo?li=1</guid>
-      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
-      <category>Modular</category>
-      <source url="https://free-llm-intel.aishort.top/feeds/llm-news-modular_cloud.en.xml">Modular</source>
-      <description>Full title: Modular: Modular Community Grant Program: Ergonomic Data Serialization in Mojo</description>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=modular_cloud/a141fc8443a0&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=modular_cloud/a141fc8443a0&amp;lang=en">English</a></p>
-<p>December 14, 2026</p>
-<h1>Modular Community Grant Program: Ergonomic Data Serialization in Mojo</h1>
-<p>Brian Grenier</p>
-<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/6b2055dfdea430907d5739a3_Blog-Series-CommunityGrantProgram-V2_%25281%2529.jpeg" alt=""></p>
-<p>Community</p>
-<h1>Ergonomic Data Serialization in Mojo</h1>
-<p><em>This post was written by Brian Grenier, a member of the Mojo community whose project, EmberJSON, was sponsored by </em><a href="https://forum.modular.com/t/introducing-the-modular-community-grant-program/2941"><em>the Modular Community Grant Program</em></a><em>. We love hiring from our community, and Brian has since joined us as an Open Source Community Engineer. The views and implementation details below come from his work on the project as a community contributor.</em></p>
-<p>Data serialization is one of the most ubiquitous tasks in any programming language. Of course we want to make it easy, this is far from novel, but Mojo’s flourishing metaprogramming capabilities open the door to some interesting improvements on the prior art.</p>
-<h2>What inspired this?</h2>
-<p>I have been working on <a href="https://github.com/bgreni/EmberJson">EmberJSON</a> since October 2024. JSON parsing was low-hanging fruit at the time, and building a parser sounded fun! The project started with simple unstructured parsing, but I knew I wanted to build something more powerful.</p>
-<p><code><em>serde</em></code>is a hugely popular Rust library whose abstractions let any type that conforms to its high-level framework be serialized to, and deserialized from, any data format with a conforming implementation, with no extra effort.</p>
-<p>At the time, Mojo didn’t have the language plumbing to make building something like serde possible. I had to bide my time.</p>
-<h3>The birth of <code><em>EmberSerde</em></code></h3>
-<p><em>EmberSerde</em> avoids the need to write serialization and deserialization logic on every type</p>
-<p>Then along came the powerful <code>std.reflection</code> API in Janurary 2026, which allows compile-time inspection of field names and types, and lets users build logic that applies dynamically to any struct you give it.</p>
-<p>I won’t go into much detail about compile-time metaprogramming here. If you’re new to it, you can refer to an article I wrote previously, <a href="https://www.modular.com/blog/metaprogramming">Modular: Exploring Metaprogramming in Mojo</a> (note: some of the syntax is out of date). For our purposes, we can start by convincing ourselves that these two code snippets are roughly equivalent after evaluation.</p>
-<p>mojo</p>
-<pre><code>struct Point:
-    var x: Int
-    var y: Float64
-
-def print_fields[T: AnyType]():
-    comptime names = reflect[T].field_names()
-    comptime for name in names:
-				print(name)
-
-def main():
-    print_fields[Point]()  # Prints: x, y</code></pre>
-<p>mojo</p>
-<pre><code># pseudocode
-def print_fields[T=Point]():
-    print('x')
-    print('y')</code></pre>
-<p>The ability to build functions that operate generically not only on trait conformance, but also on the <em>shape</em> of the data, is what unlocks a generic serialization framework. This leap forward in Mojo’s metaprogrammability led to the birth of <a href="https://github.com/bgreni/EmberSerde"><code><em>EmberSerde</em></code></a>that accomplishes much of what <code>serde</code> does, but <em>without</em> requiring us to mark every type with <code>#[derive(Serialize)]</code> style annotations. It even lets us automatically serialize types we don’t own, such as those from an external library without any additional effort.</p>
-<h2>A journey down the rabbit hole</h2>
-<p>So how does EmberSerde work under the hood? Let’s start with the serialization entry point. The <code>serialize</code> function takes an arbitrary value and a <code>Serializer</code> implementation that defines the format-specific serialization strategies.</p>
-<p>mojo</p>
-<pre><code>def serialize[
-    T: AnyType, //
-](value: T, mut s: Some[Serializer]) raises SerializationError:
-    comptime if conforms_to(T, Serializable):
-        value.serialize(s)
-    else:
-        s.serialize_struct(value)</code></pre>
-<p>Here we have another piece of compile-time logic, which checks whether the value’s type conforms to <code>Serializable</code>. All other plain structs fall through to the default <code>serialize_struct</code> implementation, which is where our reflection strategy starts to shine.</p>
-<p>mojo</p>
-<pre><code>def serialize_struct[T: AnyType](mut self, v: T) raises SerializationError:
-    comptime r = reflect[T]
-    comptime names = r.field_names()
-
-    # Tell the format a struct is starting and how many fields it has.
-    var state = self.begin_struct[T](r.field_count())
-
-    # Unrolled at compile time: one serialize_field call per field.
-    comptime for i in range(r.field_count()):
-        state.serialize_field[T, i](materialize[names[i]](), r.field_ref[i](v))
-
-    state.end()</code></pre>
-<p>We open a new struct, which in a format like JSON means pushing a <code>{</code> token into the stream. Next, we reflect on the input struct’s fields and serialize each member, which recurses back into <code>serialize</code>. Finally, we mark the end of the struct, which for JSON means pushing a <code>}</code> token. For the <code>Point</code> struct from earlier, the unrolled logic is roughly equivalent to this.</p>
-<p>mojo</p>
-<pre><code>var state = self.begin_struct[Point](2)
-state.serialize_field[Point, 0](&quot;x&quot;, v.x)
-state.serialize_field[Point, 1](&quot;y&quot;, v.y)
-state.end()</code></pre>
-<p>Mojo recently added an <code>@annotation</code> feature that allows attaching pieces of metadata to fields. These can be reflected on at compile time by libraries, and we can use them to allow users to control serialization behaviour in various ways.</p>
-<p>This features is currently spelled <code>@__annotation</code> since it hasn’t been stabilized quite yet, but you can use it like this:</p>
-<p>mojo</p>
-<pre><code>from emberserde import Rename, Range
-
-@fieldwise_init
-struct Point(Movable):
-    @__annotation(Rename(&quot;pos_x&quot;))
-    var x: Int
-
-    @__annotation(Range(-90.0, 90.0, msg=&quot;y out of bounds&quot;))
-    var y: Float64
-
-def main() raises:
-    print(to_json(Point(1, 2.5)))  # {&quot;pos_x&quot;:1,&quot;y&quot;:2.5}
-
-    # Raises: at .y: y out of bounds
-    var p = from_json[Point]('{&quot;pos_x&quot;: 1, &quot;y&quot;: 120.0}')</code></pre>
-<p>Here you can see we’ve given the <code>x</code> field a new name to use during serialization, and added validation logic to the value of <code>y</code>.</p>
-<h2>Implementing a format</h2>
-<p>So where does JSON come in? A data format is just a struct that conforms to the <code>Serializer</code> trait. The trait provides a small set of hooks for primitive values (bools, numbers, strings, null), plus a <code>begin_<em></code> method for each kind of container (sequences, maps, structs, tuples, enums). Each <code>begin_</em></code> returns a small state object that the framework then drives element by element. This way, the format only has to decide what each piece looks like on the wire, never how to walk the data.</p>
-<p>Here is a trimmed-down JSON writer showing just the pieces needed to serialize our <code>Point</code>:</p>
-<p>mojo</p>
-<pre><code>struct JsonSerializer[origin: MutOrigin](Serializer):
-    var out: Pointer[String, Self.origin]
-
-    comptime StructType = JsonStruct[Self.origin]
-    # ... SeqType, MapType, TupleType, EnumType
-
-    def serialize_bool(mut self, v: Bool) raises SerializationError:
-        self.out[] += &quot;true&quot; if v else &quot;false&quot;
-
-    def serialize_number[dt: DType, //](mut self, v: Scalar[dt]) raises SerializationError:
-        self.out[] += String(v)
-
-    def serialize_string(mut self, v: StringSlice) raises SerializationError:
-        self.out[] += '&quot;'
-        self.out[] += v  # a real implementation escapes here
-        self.out[] += '&quot;'
-
-    def begin_struct[T: AnyType](
-        mut self, field_count: Int
-    ) raises SerializationError -&gt; Self.StructType:
-        self.out[] += &quot;{&quot;
-        return JsonStruct(out=self.out, first=True)
-
-
-struct JsonStruct[origin: MutOrigin](StructSerState):
-    var out: Pointer[String, Self.origin]
-    var first: Bool
-
-    def serialize_field[T: AnyType, idx: Int](
-        mut self, field_name: StringSlice, v: Some[AnyType]
-    ) raises SerializationError:
-        if not self.first:
-            self.out[] += &quot;,&quot;
-        self.first = False
-        self.out[] += '&quot;'
-        self.out[] += field_name
-        self.out[] += '&quot;:'
-        # Recurse: the field's value goes back through `serialize`.
-        var s = JsonSerializer(out=self.out)
-        serialize(v, s)
-
-    def end(mut self) raises SerializationError:
-        self.out[] += &quot;}&quot;</code></pre>
-<p>Pair this with the unrolled <code>serialize_struct</code> from earlier and you can trace <code>Point(1, 2.5)</code> all the way through. <code>begin_struct</code> writes <code>{</code>, each <code>serialize_field</code> writes a key and recurses into <code>serialize_number</code>, and <code>end</code> closes things off, producing <code>{&quot;x&quot;:1,&quot;y&quot;:2.5}</code>.</p>
-<h2>Opt-in capabilities</h2>
-<p>We won’t cover the read side in detail here. It’s generally similar to the write side, and it also includes a couple of opt-in features for handling things that may not make sense for every data format.</p>
-<h3>SelfDescribingDeserializer</h3>
-<p>Normally, deserialization is driven by the target type: the framework knows it wants a <code>Point</code>, so it asks the format for a struct with an <code>x</code> and a <code>y</code>. Sometimes, though, you don’t know the shape of the input ahead of time. Formats like JSON carry enough type information on the wire (a <code>{</code> starts an object, a <code>&quot;</code> starts a string) to parse anything without a hint. A compact binary format that relies on the reader already knowing the schema cannot.</p>
-<p>Formats that can do this conform to <code>SelfDescribingDeserializer</code>, which adds a single method that returns a format-defined dynamic value type:</p>
-<p>mojo</p>
-<pre><code>trait SelfDescribingDeserializer(Deserializer):
-    comptime Value: Deserializable
-
-    def deserialize_any(mut self) raises DeserializationError -&gt; Self.Value:
-        ...</code></pre>
-<p>EmberJSON’s <code>Value</code> type (its “any JSON” type) relies on this. It simply asserts the capability and delegates:</p>
-<p>mojo</p>
-<pre><code>@staticmethod
-def deserialize(mut d: Some[Deserializer]) raises DeserializationError -&gt; Self:
-    comptime assert conforms_to(
-        type_of(d), SelfDescribingDeserializer
-    ), &quot;Value requires a self-describing deserializer&quot;
-    return rebind_var[Self](d.deserialize_any())</code></pre>
-<h3>BorrowingDeserializer</h3>
-<p>The second capability enables zero-copy deserialization. <code>BorrowingDeserializer</code> defines a set of methods for consuming the raw bytes of different data types without copying them into the target type, so they can be evaluated lazily on request.</p>
-<p>mojo</p>
-<pre><code>trait BorrowingDeserializer(Deserializer):
-    def raw_bytes[
-        kind: RawKind
-    ](mut self) raises DeserializationError -&gt; Span[Byte, ImmUntrackedOrigin]:
-        ...</code></pre>
-<p>EmberJSON uses it for its <code>Lazy</code> wrappers. A field declared as <code>Lazy</code> just records the span of its value during <code>from_json</code>, and only parses it when you call <code>.get()</code>. That lets you pull a couple of fields out of a large document without paying to parse the parts you don’t need:</p>
-<p>mojo</p>
-<pre><code>from emberjson import from_json, LazyValue, LazyString
-
-struct Event[origin: ImmOrigin](Movable):
-    var id: Int64                        # parsed eagerly
-    var payload: LazyValue[Self.origin]  # span captured, parsed on demand
-    var note: LazyString[Self.origin]
-
-var e = from_json[Event[origin_of(data)]](data)
-print(e.id)              # already materialized
-print(e.payload.get())   # parses just this subtree, now</code></pre>
-<h2>Challenges</h2>
-<p>Building this framework took some patience, largely because I was constantly pushing at the boundaries of what Mojo’s metaprogramming could do. As each feature I needed became available in Mojo, it unlocked a new piece of the design. Mojo 1.0 and the stabilization work behind it mean the ground I'm building on is no longer shifting under me. The ergonomics of metaprogramming continue to improve, and as long as I'm not actively doing battle at the bleeding edge, Mojo is a joy to write.</p>
-<h2>Try it yourself</h2>
-<p>EmberJSON now fully implements the EmberSerde framework, and you can install it directly as a pixi project GitHub dependency.</p>
-<p>bash</p>
-<pre><code>pixi init ember-demo -c https://conda.modular.com/max -c conda-forge
-cd ember-demo</code></pre>
-<p>Then enable pixi’s source-build support and add Mojo and EmberJSON to the generated <code>pixi.toml</code>:</p>
-<p>bash</p>
-<pre><code>[workspace]
-# ...keep the generated fields, and add:
-preview = [&quot;pixi-build&quot;]
-
-[dependencies]
-mojo = &quot;*&quot;
-emberjson = { git = &quot;https://github.com/bgreni/EmberJson.git&quot;, branch = &quot;main&quot; }</code></pre>
-<p>EmberSerde comes along automatically as a dependency, and its annotations are re-exported from <code>emberjson</code>. Drop the following into <code>main.mojo</code>:</p>
-<p>mojo</p>
-<pre><code>from emberjson import from_json, to_json, Rename
-
-
-@fieldwise_init
-struct Point(Movable):
-    @__annotation(Rename(&quot;pos_x&quot;))
-    var x: Int
-    var y: Float64
-
-
-def main() raises:
-    var p = from_json[Point]('{&quot;pos_x&quot;: 1, &quot;y&quot;: 2.5}')
-    print(p.x, p.y)   # 1 2.5
-    print(to_json(p)) # {&quot;pos_x&quot;:1,&quot;y&quot;:2.5}</code></pre>
-<p>And run it:</p>
-<p>bash</p>
-<pre><code>pixi run mojo main.mojo</code></pre>
-<h2>What’s next</h2>
-<p>I will continue to maintain and improve EmberJson. If you use it and have any feedback or feature requests, <a href="https://github.com/bgreni/EmberJson/issues">please let me know</a>! Now that I have joined Modular, I now look at this project through the eyes of a Mojo maintainer. Data serialization is important for all programming languages, and learnings from this project will inform a standardized serialization API in the future. I would invite anyone who would like to be a part of that process to give us your feedback, and help shape these features.</p>
-<h2>Where you can find me</h2>
-<p>Thank you to the grant program, and Nate Ward in particular, for providing input and guidance throughout this project. <a href="https://github.com/bgreni">You can find me on GitHub</a>, where I’ll be working to improve the open source contribution process and experience for everyone!</p>
-<h2>Read more from Modular</h2>
-<p>View all blogs</p>
-<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/6aeb932a7c8fed75ff9caae5_LLVM-CoverImg.jpeg" alt=""></p>
-<p>Modular at LLVM Developers' Meeting 2026</p>
-<p>November 16, 2026</p>
-<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/6aeb932a7c8fed75ff9caae5_LLVM-CoverImg.jpeg" alt=""></p>
-<p>LLVM Dev Meeting 2026: Durable Infrastructure in the Agentic Era</p>
-<p>November 4, 2026</p>
-<p><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/6aa8a1beed382b82d8230724_communitybp.jpeg" alt=""></p>
-<p>Nurturing the Modular ecosystem: the Modular Community Grant Program</p>
-<p>October 9, 2026</p>
-<p>Build the future of AI with Modular</p>
-<ul><li><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/68cc733ff9050921bab7782c_emoji-dev.png" alt="Person with blonde hair using a laptop with an Apple logo.">Sign up todaySignup to our Cloud Platform today to get started easily.<a href="https://docs.modular.com/max/get-started">Sign Up</a></li><li><img src="https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/68cc733fb111718bbd49ca31_emoji-zoom.png" alt="Magnifying glass emoji with black handle and round clear lens.">Browse open modelsBrowse our model catalog, or deploy your own custom model<a href="https://www.modular.com/models">Browse models</a></li></ul>]]></content:encoded>
     </item>
   </channel>
 </rss>

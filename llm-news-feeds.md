@@ -4,7 +4,7 @@
 
 ## 厂商博客 / 更新动态订阅源
 
-> 由 `crawler_llm_intel.py` 自动整理，最近更新：**2026-12-22 06:39:29**。
+> 由 `crawler_llm_intel.py` 自动整理，最近更新：**2026-12-22 08:01:20**。
 >
 > 各厂商的官方博客、工程文章、更新日志**单独维护在此**，不混入 README 的免费额度情报；
 > 每个厂商下方列出从官方 RSS / 博客页**实际抓取的最新文章**（标题自动汉化、附发布日期与原文链接）。
@@ -328,11 +328,11 @@
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-fireworks_ai.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-fireworks_ai.xml)
 - 📰 **最新文章**（官方源抓取于 2026-12-22，标题自动汉化）：
-  1. [数据保留控制、推理与专用训练地点](https://fireworks.ai/blog/data-retention-controls-and-inference-and-dedicated-training-location/)（2026-12-18）
-  2. [MiniMax M4 为 Fireworks 带来专业工作的高性价比](https://fireworks.ai/blog/minimax-m4-fireworks/)（2026-12-16）
-  3. [对 API 访问的更强保护：IP 允许列表和工作负载联合身份验证](https://fireworks.ai/blog/stronger-protection-for-api-access-ip-allowlist-and-workload-identity-federation/)（2026-12-15）
-  4. [零数据保留对于 Fireworks 意味着什么](https://fireworks.ai/blog/what-zero-data-retention-means-at-fireworks)（2026-12-11）
-  5. [Hy4 flash 在规格明确的 agent 工作上追平闭源模型，成本仅为其零头](https://fireworks.ai/blog/hy4-flash-keeps-pace-with-closed-models/)（2026-12-10）
+  1. [通过选择性重新计算重用文档 KV 缓存](https://fireworks.ai/research/reusing-document-kv-caches/)（2026-12-21）
+  2. [数据保留控制、推理与专用训练地点](https://fireworks.ai/blog/data-retention-controls-and-inference-and-dedicated-training-location/)（2026-12-18）
+  3. [MiniMax M4 为 Fireworks 带来专业工作的高性价比](https://fireworks.ai/blog/minimax-m4-fireworks/)（2026-12-16）
+  4. [对 API 访问的更强保护：IP 允许列表和工作负载联合身份验证](https://fireworks.ai/blog/stronger-protection-for-api-access-ip-allowlist-and-workload-identity-federation/)（2026-12-15）
+  5. [零数据保留对于 Fireworks 意味着什么](https://fireworks.ai/blog/what-zero-data-retention-means-at-fireworks)（2026-12-11）
   - 📄 完整文章归档（共 47 篇）：[fireworks_ai.md](llm-news/fireworks_ai.md)
 
 ### DeepInfra (deepinfra)
