@@ -13,6 +13,42 @@
       <link>https://www.kimi.com/blog/kimi-k3-2-flash</link>
       <guid isPermaLink="true">https://www.kimi.com/blog/kimi-k3-2-flash</guid>
       <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=moonshot_kimi/22e7a25faa10&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=moonshot_kimi/22e7a25faa10&amp;lang=en">English</a></p>
+<p>﻿<img src="https://kimi-img.kimi.ai/pub/slides/kimi-fs/weaver/assets/496167aa6b2bc81fac120fc21e80c173.webp" alt=""><a href="https://www.kimi.com/en/blog/kimi-k3-2-flash#flash-article">向下滚动探索</a></p>
+<h1>Kimi K3.2 Flash</h1>
+<p>自 Kimi K3 发布以来，许多用户希望有一款更快、更经济的模型用于日常任务。</p>
+<p>今天，我们推出 <strong>Kimi K3.2 Flash</strong>，这是我们首次尝试构建一款以速度和成本效益为重点的小型模型。</p>
+<p>凭借 <strong>100 万 token 上下文窗口</strong>和对<strong>图像及视频输入</strong>的原生支持，Kimi K3.2 Flash 在编程、推理及 agent 任务中展现出强劲表现。不过，在 Kimi 模型家族中，K3.1 Pro 在要求更高的任务上仍然更强，K3.2 Flash 与其他前沿模型之间也依然存在性能差距。</p>
+<p>Kimi K3.2 Flash 今日已在 <strong><a href="https://www.kimi.com/en/products/kimi-work">Kimi Work</a></strong>、<strong><a href="https://www.kimi.com/code/en">Kimi Code</a></strong>、<strong><a href="https://www.kimi.com/en">Kimi.com</a></strong> 和 <strong>Kimi App</strong> 中上线（面向所有用户的推送可能需要最多 12 小时）。未来几周，我们将开放 <a href="https://platform.kimi.com/">API 访问</a>，并开放模型权重。此外，Kimi K3.2 Flash 已适配并优化多种芯片（包括华为昇腾 950DT 和平头哥真武 M890），充分利用其算力，在模型质量不受损失的情况下高效生成 token。</p>
+<h2>性能</h2>
+<p>我们从编程、agent、知识和推理等方面评估了 K3.2 Flash：</p>
+<p><img src="https://kimi-img.kimi.ai/pub/slides/kimi-fs/managed-assets/83d3cb46-f214-4f02-9a2a-1e798fa53f31.webp" alt="Kimi K3.2 Flash 与 DeepSeek-V4.1-Flash-1214、MiniMax M4、GPT 6.2 Sol 和 Claude Opus 5.5 在编程、agent、推理、知识和多模态任务上的基准测试结果对比。"></p>
+<h2>强化学习训练过程中的能力提升</h2>
+<p>为了观察模型能力在强化学习过程中的发展，我们比较了训练不同阶段的检查点在同一组任务上的输出。</p>
+<p>在下面的视觉编程示例中，我们让三个检查点使用相同的提示词，在 Godot 4 中构建一个可交互的微型花园，其中所有视觉素材均由程序生成。</p>
+<p>随着训练推进，我们观察到场景几何、空间构图和材质渲染均有所改善，包括更逼真的玻璃折射，以及随游戏状态切换同步变化的动态光照和粒子效果。</p>
+<h2>定价</h2>
+<p>Kimi K3.2 Flash 将通过 <a href="https://platform.kimi.com/">Kimi API</a> 提供，价格为<strong>每百万输入 token 0.30 美元</strong>，<strong>每百万输出 token 1.20 美元</strong>。缓存输入价格为<strong>每百万 token 0.006 美元</strong>，较未缓存输入低 98%：</p>
+<p><img src="https://kimi-img.kimi.ai/pub/slides/kimi-fs/managed-assets/8732454a-2fb2-4495-ad95-64cd40ce03cc.webp" alt="Kimi K3.2 Flash 每百万 token 定价：输入 0.30 美元，输出 1.20 美元，缓存输入 0.006 美元，5 分钟缓存写入 0.30 美元，1 小时缓存写入 0.60 美元。"></p>
+<h2>日常使用场景</h2>
+<p>Kimi K3.2 Flash 适合文档处理、信息抽取、分类等高吞吐量任务，也适合实时助手和浏览器操作等对延迟敏感的应用。它还适合与 K3.1 Pro 搭配，作为子 agent 并行执行代码库探索、测试和验证等任务。</p>
+<h3>Agent 编程：K3.1 Pro 负责协调，K3.2 Flash 负责执行</h3>
+<p>K3.2 Flash 非常适合并行执行，由 K3.1 Pro 负责协调和任务分解。例如在软件工程中，Flash 子 agent 可以并行探索代码库、实现改动和运行测试，而 Pro 则专注于规划和代码审查。</p>
+<h3>日常研究：扩大科学和投资研究规模</h3>
+<p>K3.2 Flash 适合日常研究工作流，从文献综述、数据清洗、科学可视化，到财务数据提取及市场梳理。</p>
+<p>在科学研究中，K3.2 Flash 可以帮助研究者快速浏览论文、清洗数据集、生成达到发表质量的图表，并整理待投稿文稿的格式；在投资研究中，K3.2 Flash 可以从披露文件中提取财务指标，辅助寻找初创企业和梳理市场。</p>
+<h3>浏览器操作：自动化重复的企业工作流</h3>
+<p>浏览器操作通常涉及数百次连续交互，即使推理延迟只略微降低，也能显著缩短总执行时间。K3.2 Flash 可为财务、法律和销售等多种企业工作流自动执行重复的浏览器任务。</p>
+<h3>视频编辑：自动化分镜和动态图形制作</h3>
+<p>K3.2 Flash 的多模态理解能力和推理速度，使其适合素材分析、镜头规划、动态图形等视频编辑任务。我们的营销团队一直在尝试使用自定义 skill 自动化视频教程制作中的部分工作。</p>
+<h2>已知局限</h2>
+<p>我们在日常使用中注意到 K3.2 Flash 存在一些局限：</p>
+<ul><li><strong>解释过多。</strong> K3.2 Flash 往往解释过多。有时你只要求一句话，却收到一篇文章。在提示词中指定期望的长度或格式，有助于控制回答篇幅。</li><li><strong>思考过度。</strong> K3.2 Flash 在 <strong>Max</strong> 思考强度下往往思考过度。我们建议日常使用选择 <strong>Low</strong> 或 <strong>High</strong>，难度最高的任务使用 <strong>Max</strong>。Max 是通过推理时扩展来突破小型模型能力上限的早期尝试。我们仍在努力平衡推理长度与峰值性能。</li><li><strong>超出任务范围。</strong> K3.2 Flash 偶尔可能探索任务范围之外的文件或目录。我们建议在提示词或 <code>AGENTS.md</code> 中明确限制范围，同时使用沙箱、目录权限或审批控制。</li></ul>
+<h2>可用性</h2>
+<p>Kimi K3.2 Flash 今日开始在 Kimi 产品家族中上线，包括 <a href="https://www.kimi.com/en">Kimi.com</a>、Kimi 移动应用、<a href="https://www.kimi.com/en/products/kimi-work">Kimi Work</a> 和 <a href="https://www.kimi.com/code/en">Kimi Code</a>。</p>
+<p>它很快将通过 <a href="https://platform.kimi.com/">Kimi API 平台</a> 提供。我们也将于近期开放模型权重。</p>
+<ul><li><strong>与 Kimi K3.2 Flash 聊天。</strong> 访问 <a href="https://www.kimi.com/en">Kimi.com</a>，或下载适用于 iOS、Android 或 HarmonyOS 的最新版 Kimi App。</li><li><strong>使用 Kimi K3.2 Flash 工作。</strong> 下载或更新 Windows 或 macOS 上的 <a href="https://www.kimi.com/en/products/kimi-work">Kimi Work 桌面应用</a>。</li><li><strong>使用 Kimi K3.2 Flash 编程。</strong> 在 <a href="https://www.kimi.com/code/en">Kimi Code</a> 中通过 <code>/model</code> 命令选择 Kimi K3.2 Flash。</li><li><strong>使用 Kimi K3.2 Flash 构建应用。</strong> API 访问将通过 <a href="https://platform.kimi.com/">Kimi API 平台</a> 提供。</li></ul>
+<p><a href="https://www.kimi.com/en/">试用 K3.2 Flash</a></p>]]></content:encoded>
     </item>
     <item>
       <title>Kimi K3.1 Pro</title>
