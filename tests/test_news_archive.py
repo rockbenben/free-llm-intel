@@ -584,17 +584,18 @@ class TestDateBackfill(unittest.TestCase):
         self.temp_dir.cleanup()
 
     def test_resolver_priority_and_noise(self):
-        self.assertEqual(
-            crawler_llm_intel.resolve_article_date(
-                '<script>{"datePublished":"2026-09-24T00:00:00Z"}</script>'), "2026-09-24")
-        self.assertEqual(
-            crawler_llm_intel.resolve_article_date(
-                '<meta property="article:published_time" content="Sep 15, 2026">'), "2026-09-15")
-        self.assertEqual(
-            crawler_llm_intel.resolve_article_date('<time datetime="2026-08-01">x</time>'), "2026-08-01")
+        url = "https://example.com/article"
+        def structured(date):
+            return ('<script type="application/ld+json">{"@type":"Article","url":"' +
+                    url + '","datePublished":"' + date + '"}</script>')
+        self.assertEqual(crawler_llm_intel.resolve_article_date(structured("2026-09-24T00:00:00Z"), url), "2026-09-24")
         self.assertEqual(crawler_llm_intel.resolve_article_date(
-            '{"datePublished":"0001-01-01"}'), "", "占位年份视为噪声")
-        self.assertEqual(crawler_llm_intel.resolve_article_date("<p>无日期</p>"), "")
+            '<head><link rel="canonical" href="' + url + '"><meta property="article:published_time" content="2026-09-15"></head>', url), "2026-09-15")
+        self.assertEqual(crawler_llm_intel.resolve_article_date('<time datetime="2026-08-01">x</time>', url), "",
+                         "无文章发布语义的独立时间不作为发布日期")
+        self.assertEqual(crawler_llm_intel.resolve_article_date(structured("0001-01-01"), url), "")
+        self.assertEqual(crawler_llm_intel.resolve_article_date("<p>无日期</p>", url), "")
+
 
     def test_backfill_fills_only_missing_and_rewrites_suffix(self):
         (self.news / "v.md").write_text(
@@ -605,7 +606,7 @@ class TestDateBackfill(unittest.TestCase):
 
         def fetch(url):
             calls.append(url)
-            return '{"datePublished":"2026-07-19T08:00:00Z"}'
+            return '<script type="application/ld+json">{"@type":"Article","url":"' + url + '","datePublished":"2026-07-19T08:00:00Z"}</script>'
 
         visited, filled = crawler_llm_intel.backfill_archive_dates(
             self.news, fetch, delay=0)
@@ -624,7 +625,7 @@ class TestDateBackfill(unittest.TestCase):
         def fetch(url):
             if url.endswith("1"):
                 raise RuntimeError("网络炸了")
-            return '<time datetime="2026-05-05">'
+            return '<script type="application/ld+json">{"@type":"Article","url":"' + url + '","datePublished":"2026-05-05"}</script>'
 
         visited, filled = crawler_llm_intel.backfill_archive_dates(
             self.news, fetch, limit=3, delay=0)
@@ -645,7 +646,7 @@ class TestDateBackfill(unittest.TestCase):
 
         def fetch(url):
             calls.append(url)
-            return '{"datePublished":"2026-11-04T00:00:00Z"}'
+            return '<script type="application/ld+json">{"@type":"Article","url":"' + url + '","datePublished":"2026-11-04T00:00:00Z"}</script>'
 
         visited, filled = crawler_llm_intel.backfill_archive_dates(
             self.news, fetch, delay=0)
@@ -665,7 +666,7 @@ class TestDateBackfill(unittest.TestCase):
 
         def fetch(url):
             calls.append(url)
-            return '{"datePublished":"2026-11-04"}'
+            return '<script type="application/ld+json">{"@type":"Article","url":"' + url + '","datePublished":"2026-11-04"}</script>'
 
         visited, filled = crawler_llm_intel.backfill_archive_dates(
             self.news, fetch, delay=0)
@@ -985,6 +986,9 @@ Some text.
         self.assertEqual(got["MiniMax M2.5 and Qwen3-VL 32B Instruct (Enterprise)"].date,
                          "2026-04-18")
         self.assertEqual(got["MCP Connectors (Beta)"].date, "2025-12-01")
+        later = crawler_llm_intel.extract_md_changelog(
+            self.MD, "https://console.groq.com/docs/changelog.md", today="2027-09-26")
+        self.assertEqual(next(a.date for a in later if a.url.endswith("#minimax-m25")), "2026-04-18")
         self.assertTrue(got["MCP Connectors (Beta)"].url.endswith("#mcp-connectors-beta"))
         # 分类前缀（Added/Changed）不得留在标题里
         self.assertTrue(all(not t.startswith(("Added", "Changed")) for t in titles))
@@ -1398,14 +1402,21 @@ class TestCardAnchorTitleExtraction(unittest.TestCase):
         self.assertEqual(got.get("another-dated-item"), "2026-08-01", "独立日期元素里的日期也要认")
         self.assertEqual(got.get("undated-item"), "", "附近确实没有日期时保持空，不得张冠李戴")
 
-    def test_context_dates_abandoned_when_anchor_count_mismatches(self):
-        """`<a>` 数量与 links 对不上时**整体放弃**，不得错位。
-
-        错位会把上一条的日期安到这一条上，而且完全静默 —— 宁可少修几条。
-        """
-        html = '<a href="/x">one long enough</a><a href="/y">two long enough</a>'
-        self.assertEqual(crawler_llm_intel._link_context_dates(html, 3), ["", "", ""])
-        self.assertEqual(crawler_llm_intel._link_context_dates("", 2), ["", ""])
+    def test_context_dates_never_borrow_neighbor_or_script_dates(self):
+        html = ('<script>const x = "<a href=/news/a>2026-12-03</a>"</script>'
+                '<time datetime="2026-12-04"></time>'
+                '<a href="/news/undated"><h3>Undated article title</h3></a>'
+                '<a href="/news/dated"><h3>Dated article title</h3>'
+                '<footer><time datetime="2026-12-22T04:11:34.000Z">2026-12-22</time></footer></a>'
+                '<a href="/news/other"><h3>Other dated article title</h3><span>22 DEC, 2026</span></a>'
+                '<a href="/news/conflict"><h3>Two conflicting dates</h3>'
+                '<time datetime="2026-12-18"></time><time datetime="2026-12-19"></time></a>')
+        got = crawler_llm_intel._scoped_link_dates(html, "https://example.com/news")
+        self.assertNotIn("https://example.com/news/undated", got)
+        self.assertEqual(got["https://example.com/news/dated"], {"2026-12-22"})
+        self.assertEqual(got["https://example.com/news/other"], {"2026-12-22"})
+        self.assertEqual(got["https://example.com/news/conflict"], {"2026-12-18", "2026-12-19"})
+        self.assertEqual(crawler_llm_intel._scoped_link_dates("", "https://example.com"), {})
 
 
 class TestTableAndAdjacentHeadingExtraction(unittest.TestCase):
@@ -2260,7 +2271,7 @@ class TestDateOnlyTitleIsNotATitle(unittest.TestCase):
         titles = [a.title for a in arts]
         self.assertNotIn("2026年9月", titles, "月份名不得当标题")
         self.assertTrue(any("Kimi 托管智能体" in t for t in titles), titles)
-        self.assertEqual([a.date for a in arts], ["2026-09-01", "2026-08-01", "2026-07-01"])
+        self.assertEqual([a.date for a in arts], ["", "", ""])
 
 
     def test_date_section_with_child_headings(self):
@@ -2282,7 +2293,7 @@ class TestDateOnlyTitleIsNotATitle(unittest.TestCase):
                          ["条目 A：新模型上线", "条目 B：计费调整", "条目 C：SDK 更新",
                           "条目 D：更早的一条"])
         self.assertEqual([a.date for a in arts],
-                         ["2026-09-01", "2026-09-01", "2026-09-01", "2026-08-01"])
+                         ["", "", "", ""])
 
 
     def test_date_section_with_list_items(self):
@@ -2477,7 +2488,7 @@ class TestArchivePollutionGuards(unittest.TestCase):
         self.assertEqual([a.title for a in arts],
                          ["条目 A：新模型上线", "条目 B：计费调整", "条目 C：SDK 更新"],
                          "无日期分节下的子标题不得带着上一分节的日期混进归档")
-        self.assertTrue(all(a.date == "2026-09-01" for a in arts))
+        self.assertTrue(all(a.date == "" for a in arts))
 
     def test_index_orig_recovers_from_previous_for_archive_titles(self):
         """纯归档来源的文章（内存里标题已是汉化归档标题，orig == t）：

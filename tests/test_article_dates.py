@@ -221,3 +221,85 @@ class TestArticleDates(TestCase):
             self.assertEqual(intel.all_news_articles[0].date, "2026-12-18")
             self.assertIn("（2026-12-18）", archive.read_text(encoding="utf-8"))
             self.assertNotIn("（2026-12-22）", archive.read_text(encoding="utf-8"))
+
+
+    def test_publication_fields_and_equivalent_timezone_days(self):
+        import fulltext as ft
+        url = "https://example.com/blog/story"
+        html = ('<head><link rel="canonical" href="' + url + '">'
+                '<meta property="og:url" content="' + url + '">'
+                '<meta property="article:published_time" content="2026-09-29T17:13:14-08:00">'
+                '<meta property="article:modified_time" content="2026-12-20"></head>'
+                '<article><header><h1>Article</h1>'
+                '<time property="datePublished" datetime="2026-09-29T17:13:14-08:00">Sep 29</time>'
+                '</header><p>' + "Real article text. " * 30 + '</p>'
+                '<a href="/another"><time itemprop="datePublished" datetime="2026-12-22">Related</time></a></article>')
+        actual = ft.extract_article_markdown(html, url)
+        self.assertEqual(actual["date"], "2026-09-29")
+        self.assertEqual(set(actual["date_aliases"]), {"2026-09-29", "2026-09-30"})
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            row = {"vendor": "demo", "url": url, "title": "Article", "date": "2026-09-30"}
+            bodies, collected = {}, {}
+            ft.fetch_bodies(root, [row], bodies, fetch=lambda _: (html, True, 200, url),
+                            today="2026-12-23", on_publication_date=collected.__setitem__)
+            entry = next(iter(bodies.values()))
+            self.assertEqual(ft.read_body_doc(root / entry["en_path"])[0]["date"], "2026-09-30")
+            self.assertEqual(next(iter(collected.values())), "2026-09-30")
+        self.assertEqual(ft._publication_day("2026-12-22Tgarbage"), "")
+        self.assertEqual(ft._publication_day("22 DEC, 2026", display=True), "2026-12-22")
+        self.assertEqual(ft._publication_day("14 Dec 2026", display=True), "2026-12-14")
+        self.assertEqual(ft._publication_day("December 14, 2026", display=True), "2026-12-14")
+        self.assertEqual(ft._publication_evidence({"2026-12-22", "2026-12-21"}, url), ("", ()))
+
+    def test_publication_head_identity_and_unique_unidentified_article(self):
+        import fulltext as ft
+        url = "https://example.com/blog/story"
+        head = ('<head><link rel="canonical" href="' + url + '">'
+                '<meta property="og:url" content="' + url + '">'
+                '<script type="application/ld+json">'
+                '{"@type":"NewsArticle","headline":"True article","datePublished":"2026-12-22",'
+                '"dateModified":"2026-12-23"}</script></head>')
+        body = '<article><header><h1>True article</h1></header><p>' + "Real article text. " * 30 + '</p></article>'
+        self.assertEqual(ft.extract_article_markdown(head + body, url)["date"], "2026-12-22")
+        self.assertEqual(ft.extract_article_markdown(head + body, url + "-other")["date"], "")
+        self.assertEqual(ft.extract_article_markdown(head + body.replace("True article", "Other"), url)["date"], "")
+        conflict = head.replace("</head>", '<script type="application/ld+json">'
+              '{"@type":"NewsArticle","headline":"Other","datePublished":"2026-12-21"}</script></head>')
+        self.assertEqual(ft.extract_article_markdown(conflict + body, url)["date"], "")
+
+    def test_china_site_timezone_scoped_not_global(self):
+        import fulltext as ft
+        stamp = {"2026-11-16T16:00:00.000Z"}
+        self.assertEqual(ft._publication_evidence(stamp, "https://www.sensetime.com/cn/news/story")[0], "2026-11-17")
+        self.assertEqual(ft._publication_evidence(stamp, "https://example.com/news/story")[0], "2026-11-16")
+
+
+    def test_identity_guard_rejects_crossed_translation_and_explicit_anchor(self):
+        import fulltext as ft
+        url = "https://example.com/blog/article"
+        self.assertTrue(ft._body_identity_matches("demo\t" + url + "#a", {"url": url}))
+        self.assertFalse(ft._body_identity_matches("demo\t" + url + "#a", {"url": url + "#b"}))
+        self.assertFalse(ft._body_identity_matches("demo\t" + url, {"url": "https://example.com/another"}))
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            key = ft.bodies_key("demo", url)
+            slug = ft.url_hash(url)
+            en = f"docs/articles/demo/{slug}.en.md"
+            zh = f"docs/articles/demo/{slug}.md"
+            ft.write_body_doc(root / en, {"status":"ok","url":url}, "Real article. " * 50)
+            ft.write_body_doc(root / zh, {"url":"https://example.com/another","translator":"agent"}, "其他文章。" * 30)
+            row = {"slug":slug,"en_path":en,"en_status":"ok","zh_path":zh,"zh_status":"translated","translator":"agent"}
+            self.assertTrue(any("文章身份不一致" in e for e in ft.validate_bodies(root, {key:row})))
+            row["zh_status"] = ""
+            self.assertEqual(ft.reconcile_translations(root, {key:row}), 0)
+
+    def test_pubdate_in_unique_article_hero_and_modified_rejected(self):
+        import fulltext as ft
+        url = "https://poolside.ai/blog/story"
+        head = '<head><link rel="canonical" href="' + url + '"></head>'
+        body = ('<header class="article-hero"><h1>Article</h1>'
+                '<time pubdate="true" datetime="2026-07-28">Jul 28</time></header>'
+                '<main><article><p>' + "Actual body. " * 40 + '</p></article></main>')
+        self.assertEqual(ft.extract_article_markdown(head + body, url)["date"], "2026-07-28")
+        self.assertEqual(ft.extract_article_markdown(head + body.replace('pubdate="true"', 'itemprop="dateModified"'), url)["date"], "")

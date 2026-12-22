@@ -4781,7 +4781,7 @@ class TestTranslationQc(unittest.TestCase):
             rel = "docs/articles/v/a.md"
             self._pair(root, rel, "Intro.", "介绍。")
             ledger = root / "docs/feeds/bodies.json"
-            rows = {"v\tu": dict(en_status="ok", en_path=rel[:-3] + ".en.md",
+            rows = {"v\thttps://v.example/a": dict(en_status="ok", en_path=rel[:-3] + ".en.md",
                                   zh_status="translated", zh_path=rel, translator="agent"),
                     "w\tfail": dict(en_status="fetch_failed"),
                     "w\tpending": dict(en_status="ok", en_path=rel[:-3] + ".en.md")}
@@ -4816,14 +4816,14 @@ class TestTranslationQc(unittest.TestCase):
             self._pair(root, rel, "Intro.", "介绍。")
             row = dict(en_status="ok", en_path=rel[:-3] + ".en.md", zh_status="translated",
                        zh_path=rel, translator="agent")
-            self.assertEqual(ft.validate_bodies(root, {"v\tu": row}), [])
+            self.assertEqual(ft.validate_bodies(root, {"v\thttps://v.example/a": row}), [])
             for field in ("en_status", "zh_status", "translator"):
                 with self.subTest(field=field):
-                    errors = ft.validate_bodies(root, {"v\tu": dict(row, **{field: "typo"})})
+                    errors = ft.validate_bodies(root, {"v\thttps://v.example/a": dict(row, **{field: "typo"})})
                     self.assertTrue(any(field in error for error in errors), errors)
             for metadata in ({}, {"status": "index_page"}):
                 ft.write_body_doc(root / row["en_path"], metadata, "Intro.")
-                self.assertTrue(any("frontmatter" in e for e in ft.validate_bodies(root, {"v\tu": row})))
+                self.assertTrue(any("frontmatter" in e for e in ft.validate_bodies(root, {"v\thttps://v.example/a": row})))
 
     def test_good_pair_has_no_issues(self):
         res = self._run(

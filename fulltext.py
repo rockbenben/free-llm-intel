@@ -17,7 +17,7 @@ import time
 from collections import Counter
 from contextlib import contextmanager
 from contextvars import ContextVar
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Callable, Iterable, Sequence, Tuple
@@ -1113,12 +1113,18 @@ class _TreeBuilder(HTMLParser):
         self._in_title = False
         self.github_payload = ""
         self.jsonld_payloads = []
+        self.h1_parts = []
+        self.hero_date_parts = []
 
     def handle_starttag(self, tag, attrs):
         skip = self.stack[-1].skip or tag in _DROP_TAGS
         node = _Node(tag, attrs, skip)
         if tag == "title":
             self._in_title = True
+        if tag == "h1":
+            self.h1_parts.append([])
+        if tag == "p" and "hero-date" in (node.attrs.get("class") or "").split():
+            self.hero_date_parts.append([])
         if tag in self._VOID:
             self.stack[-1].children.append(node)
             return
@@ -1142,6 +1148,13 @@ class _TreeBuilder(HTMLParser):
     def handle_data(self, data):
         if self._in_title:
             self.title_parts.append(data)
+        # Metadata-only text: header is removed from the body, but its H1
+        # and explicit date label must remain available for identity checks.
+        if not any(n.tag in {"script", "style", "svg"} or n.attrs.get("aria-hidden") == "true" for n in self.stack):
+            if self.h1_parts and any(n.tag == "h1" for n in self.stack):
+                self.h1_parts[-1].append(data)
+            if self.hero_date_parts and any(n.tag == "p" and "hero-date" in (n.attrs.get("class") or "").split() for n in self.stack):
+                self.hero_date_parts[-1].append(data)
         node = self.stack[-1]
         if (node.tag == "script" and node.attrs.get("type") == "application/json"
                 and node.attrs.get("data-target") == "react-app.embeddedData"):
@@ -1613,25 +1626,54 @@ def _blocks(node, out: list, *, block_render=None, table_inline=None) -> None:
 
 
 def _publication_day(value: str, *, display=False) -> str:
+    """Strict calendar-day parsing; never find a date inside arbitrary prose."""
     value = " ".join(value.split())
     try:
-        if m := re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})(?:T[^ ]+)?", value):
-            return datetime(*(int(x) for x in m.groups())).date().isoformat()
-        if display and (m := re.fullmatch(r"(\d{4})年(\d{1,2})月(\d{1,2})日", value)):
-            return datetime(*(int(x) for x in m.groups())).date().isoformat()
-        if display and re.fullmatch(r"[A-Za-z]{3,9} \d{1,2}, \d{4}", value):
-            return datetime.strptime(value, "%B %d, %Y").date().isoformat()
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+            return datetime.fromisoformat(value).date().isoformat()
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?", value):
+            return datetime.fromisoformat(value.replace("Z", "+00:00")).date().isoformat()
+        if display:
+            if m := re.fullmatch(r"(\d{4})\s*[年./-]\s*(\d{1,2})\s*[月./-]\s*(\d{1,2})日?", value):
+                return datetime(*(int(x) for x in m.groups())).date().isoformat()
+            for fmt in ("%B %d, %Y", "%b %d, %Y", "%B %d %Y", "%b %d %Y",
+                        "%d %B, %Y", "%d %b, %Y", "%d %B %Y", "%d %b %Y"):
+                try:
+                    return datetime.strptime(value, fmt).date().isoformat()
+                except ValueError:
+                    pass
     except ValueError:
         pass
     return ""
 
 
-def _matching_publication_days(tree, base_url: str) -> set[str]:
-    """Only structured publication dates whose article explicitly identifies this page."""
+def _head_publication_meta(tree, base_url: str) -> tuple[bool, bool, set[str]]:
+    identity = normalize_url(base_url)
+    canonical, og, dates = set(), set(), set()
+    for head in (n for n in _iter_nodes(tree.root) if n.tag == "head"):
+        for n in _iter_nodes(head):
+            if n.tag == "link" and "canonical" in (n.attrs.get("rel") or "").lower().split():
+                if n.attrs.get("href"):
+                    canonical.add(normalize_url(urljoin(base_url, n.attrs["href"])))
+            if n.tag != "meta":
+                continue
+            prop = (n.attrs.get("property") or n.attrs.get("name") or "").lower()
+            if prop == "og:url" and n.attrs.get("content"):
+                og.add(normalize_url(urljoin(base_url, n.attrs["content"])))
+            if prop in {"article:published_time", "og:article_published_time"}:
+                if _publication_day(n.attrs.get("content") or ""):
+                    dates.add(n.attrs["content"])
+    matched = canonical | og == {identity}
+    return matched, canonical == og == {identity}, dates if matched else set()
+
+
+def _matching_publication_values(tree, base_url: str) -> set[str]:
+    """Explicit publication metadata of this canonical article, never modified dates."""
     types = {"Article", "NewsArticle", "BlogPosting", "TechArticle", "SocialMediaPosting"}
-    page = urlsplit(base_url)
-    identity = normalize_url(page._replace(query="", fragment="").geturl())
-    dates = set()
+    identity = normalize_url(base_url)
+    _, double_match, values = _head_publication_meta(tree, base_url)
+    unidentified = []
+    article_count = 0
     for raw in tree.jsonld_payloads:
         try:
             objects = json.loads(raw)
@@ -1648,20 +1690,92 @@ def _matching_publication_days(tree, base_url: str) -> set[str]:
             kinds = kind if isinstance(kind, list) else [kind]
             if not any(isinstance(k, str) and k.rsplit("/", 1)[-1] in types for k in kinds):
                 continue
+            article_count += 1
             entity = item.get("mainEntityOfPage")
             if isinstance(entity, dict):
                 entity = entity.get("@id") or entity.get("url")
             identifiers = (item.get("url"), entity, item.get("@id"))
             explicit = next((v for v in identifiers if isinstance(v, str) and v.strip()), "")
-            if not explicit or normalize_url(urljoin(base_url, explicit)) != identity:
-                continue
             value = item.get("datePublished")
-            if isinstance(value, str) and (day := _publication_day(value)):
-                dates.add(day)
-    return dates
+            if not isinstance(value, str) or not _publication_day(value):
+                continue
+            if explicit and normalize_url(urljoin(base_url, explicit)) == identity:
+                values.add(value)
+            elif not explicit:
+                unidentified.append((item.get("headline"), value))
+    # Grok and other article templates may omit URL in the typed object. Only
+    # accept a unique object with exact canonical + OG identity and matching H1.
+    if double_match and article_count == 1 and len(unidentified) == 1:
+        heading = unidentified[0][0]
+        h1s = {" ".join("".join(parts).split()) for parts in tree.h1_parts}
+        if isinstance(heading, str) and heading.strip() and h1s == {" ".join(heading.split())}:
+            values.add(unidentified[0][1])
+    return values
 
 
-def _extract_meta(root, tree, base_url: str) -> Tuple[str, str, str]:
+def _article_publication_times(root, base_url: str) -> set[str]:
+    """Explicit time semantics within the primary article only."""
+    primary = _find_main(root)
+    identity = normalize_url(base_url)
+    values = set()
+    def walk(node):
+        if node.tag in {"nav", "aside", "footer", "script", "style", "form", "template"}:
+            return
+        if node is not primary and node.tag == "article":
+            return
+        if node.tag == "a" and node.attrs.get("href") and normalize_url(
+                urljoin(base_url, node.attrs["href"])) != identity:
+            return
+        if node.tag == "time":
+            props = set((node.attrs.get("itemprop") or "").split()) | set((node.attrs.get("property") or "").split())
+            semantic = "datePublished" in props or "pubdate" in node.attrs
+            if semantic and "dateModified" not in props:
+                if _publication_day(node.attrs.get("datetime") or ""):
+                    values.add(node.attrs["datetime"])
+        for child in node.children:
+            if isinstance(child, _Node):
+                walk(child)
+    walk(primary)
+    return values
+
+
+def _publication_evidence(values: set[str], base_url: str) -> tuple[str, tuple[str, ...]]:
+    """Return a single consistent day and equivalent days proven by timezones."""
+    days, equivalents, instants = set(), [], set()
+    page = urlsplit(base_url)
+    for value in values:
+        day = _publication_day(value)
+        if not day:
+            continue
+        aliases = {day}
+        try:
+            dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
+            if dt.tzinfo is not None:
+                utc = dt.astimezone(timezone.utc)
+                aliases.add(utc.date().isoformat())
+                instants.add(utc)
+                # SenseTime Chinese news API and its visible date use UTC+08;
+                # its JSON-LD serializes the same instant in UTC.
+                if page.hostname in {"sensetime.com", "www.sensetime.com"} and page.path.startswith("/cn/news/"):
+                    day = dt.astimezone(timezone(timedelta(hours=8))).date().isoformat()
+                    aliases.add(day)
+        except ValueError:
+            pass
+        days.add(day)
+        equivalents.append(aliases)
+    if not equivalents:
+        return "", ()
+    common = set.intersection(*equivalents)
+    if not common or (len(days) > 1 and len(instants) > 1):
+        return "", ()
+    if len(days) == 1:
+        return next(iter(days)), tuple(sorted(common))
+    if len(common) == 1:
+        return next(iter(common)), tuple(common)
+    return "", ()
+
+
+def _extract_meta(root, tree, base_url: str) -> tuple[str, str, str, tuple[str, ...]]:
     title = ""
     for n in _iter_nodes(root):
         if n.tag == "h1" and not n.skip:
@@ -1669,17 +1783,29 @@ def _extract_meta(root, tree, base_url: str) -> Tuple[str, str, str]:
             break
     if not title:
         title = "".join(tree.title_parts).strip()
-    dates = _matching_publication_days(tree, base_url)
-    date = next(iter(dates)) if len(dates) == 1 else ""
-    if not dates:
-        for n in _iter_nodes(root):
-            if (n.tag == "time" and not n.skip and n.attrs.get("datetime")
-                    and "datePublished" in (n.attrs.get("itemprop") or "").split()):
-                if day := _publication_day(n.attrs["datetime"]):
-                    dates.add(day)
-        date = next(iter(dates)) if len(dates) == 1 else ""
-    byline = ""
-    return title, byline, date
+    values = _matching_publication_values(tree, base_url)
+    values.update(_article_publication_times(root, base_url))
+    # A page can place its article hero before the primary content container.
+    # Only the unique headline header of a canonical article may supply a
+    # time explicitly marked pubdate/datePublished.
+    matched, _, _ = _head_publication_meta(tree, base_url)
+    headers = [n for n in _iter_nodes(root) if n.tag == "header"
+               and any(child.tag == "h1" for child in _iter_nodes(n))]
+    if matched and len(headers) == 1 and len(tree.h1_parts) == 1:
+        for node in _iter_nodes(headers[0]):
+            if node.tag != "time":
+                continue
+            props = set((node.attrs.get("itemprop") or "").split()) | set((node.attrs.get("property") or "").split())
+            if ("datePublished" in props or "pubdate" in node.attrs) and "dateModified" not in props:
+                if _publication_day(node.attrs.get("datetime") or ""):
+                    values.add(node.attrs["datetime"])
+    page = urlsplit(base_url)
+    if not values and page.hostname in {"longcat.ai", "www.longcat.ai"} and page.path.startswith("/blog/"):
+        labels = {_publication_day("".join(parts), display=True) for parts in tree.hero_date_parts}
+        if len(labels) == 1 and "" not in labels:
+            values.update(labels)
+    date, aliases = _publication_evidence(values, base_url)
+    return title, "", date, aliases
 
 
 def _iter_nodes(node):
@@ -2086,10 +2212,13 @@ def extract_article_markdown(html: str, base_url: str) -> dict:
                         child.skip = True
     if page.hostname in {"www.anthropic.com", "anthropic.com"} and page.path.startswith("/features/"):
         _anthropic_feature_hero(root)
-    title, byline, date = _extract_meta(root, tree, base_url)
+    title, byline, date, date_aliases = _extract_meta(root, tree, base_url)
     if hero_date is not None:
-        date = hero_date
+        date, date_aliases = hero_date, (hero_date,) if hero_date else ()
+    previous_day = date
     title, date = _openai_intelligent_ui(root, page, title, date)
+    if date != previous_day:
+        date_aliases = (date,) if date else ()
     if page.hostname == "jina.ai" and page.path.startswith("/news/"):
         for node in _iter_nodes(root):
             classes = set((node.attrs.get("class") or "").split())
@@ -2109,7 +2238,9 @@ def extract_article_markdown(html: str, base_url: str) -> dict:
         markdown = _groq_commit_markdown(tree.github_payload, f"https://github.com{page.path}")
         if not markdown:
             return _fail("blocked" if _BLOCKED_RE.search(title) else "empty")
-        return {"title": title, "byline": byline, "date": date, "markdown": markdown, "reason": ""}
+        return {"title": title, "byline": byline, "date": date,
+            "date_aliases": date_aliases or ((date,) if date else ()),
+            "markdown": markdown, "reason": ""}
 
     main = _find_main(root)
     blocks: list = []
@@ -2151,7 +2282,9 @@ def extract_article_markdown(html: str, base_url: str) -> dict:
         if _SPA_SHELL_RE.search(html):
             return _fail("scaffold")
         return _fail("empty")
-    return {"title": title, "byline": byline, "date": date, "markdown": markdown, "reason": ""}
+    return {"title": title, "byline": byline, "date": date,
+            "date_aliases": date_aliases or ((date,) if date else ()),
+            "markdown": markdown, "reason": ""}
 
 
 def status_for_reason(reason: str) -> str:
@@ -3101,6 +3234,16 @@ def save_bodies(path: Path, bodies: dict, *, batch=None) -> None:
         pending.commit()
 
 
+def _body_identity_matches(key: str, fm: dict) -> bool:
+    """Legacy base-only metadata is accepted for historical slices; never cross pages."""
+    vendor, sep, url = key.partition("\t")
+    actual = fm.get("url") or ""
+    if not sep or not actual:
+        return True  # old minimal documents without identity evidence
+    return (normalize_url(url) == normalize_url(actual)
+            and (not anchor_fragment(actual) or bodies_key(vendor, actual) == key))
+
+
 def validate_bodies(root: Path, bodies: dict) -> list:
     """检查台账状态、正文文件和译者标记，返回违规描述列表。"""
     errs = []
@@ -3119,6 +3262,8 @@ def validate_bodies(root: Path, bodies: dict) -> list:
             errs.append(f"{key}: en_status=ok 但缺正文文件 {e.get('en_path')!r}")
         elif enp.is_file():
             en_fm, body = read_body_doc(enp)
+            if not _body_identity_matches(key, en_fm):
+                errs.append(f"{e['en_path']}: 英文正文 URL 与台账文章身份不一致")
             if en_fm.get("status") != en:
                 errs.append(f"{key}: 英文 frontmatter status 与 en_status 不一致")
             if en == "ok" and not body.strip():
@@ -3131,6 +3276,8 @@ def validate_bodies(root: Path, bodies: dict) -> list:
             else:
                 zh_path = root / e["zh_path"]
                 fm, body = read_body_doc(zh_path)
+                if not _body_identity_matches(key, fm):
+                    errs.append(f"{e['zh_path']}: 中文正文 URL 与台账文章身份不一致")
                 if not body.strip():
                     errs.append(f"{key}: zh=translated 但正文为空")
                 elif e.get("translator") == "native" and not _CJK.search(body):
@@ -3451,7 +3598,12 @@ def fetch_bodies(root: Path, rows: list, bodies: dict, *, fetch: Callable,
         if en_status == "ok" and detect_index_page(ex["markdown"]):
             en_status = "index_page"
         norm = normalize_url(url)
-        publication_day = (r.get("date") or "") if frag else (ex["date"] or r.get("date") or "")
+        listed_day = r.get("date") or ""
+        # Only an explicitly offset timestamp proves that two calendar days
+        # refer to the same publication. Never equate dates just because they
+        # are one day apart.
+        official_day = listed_day if listed_day in ex.get("date_aliases", ()) else ex["date"]
+        publication_day = listed_day if frag else (official_day or listed_day)
         body = strip_page_furniture(ex["markdown"], norm) if en_status == "ok" else ""
         if en_status == "ok" and not body.strip():
             en_status = "fetch_failed"
@@ -3462,8 +3614,8 @@ def fetch_bodies(root: Path, rows: list, bodies: dict, *, fetch: Callable,
         # for the unpublished archive date. Changelog slices and redirects
         # may contain a different publication date; never promote those.
         if (on_publication_date is not None and en_status == "ok" and not frag
-                and ex["date"] and normalize_url(final or url) == norm):
-            on_publication_date(key, ex["date"])
+                and official_day and normalize_url(final or url) == norm):
+            on_publication_date(key, official_day)
         slug = url_hash(url)
         date = today
         # 中文判定**先看整页、再看切片**，但**切片自己必须真的有汉字**才算数。
@@ -3487,7 +3639,7 @@ def fetch_bodies(root: Path, rows: list, bodies: dict, *, fetch: Callable,
             cap = _kept_captured(prev.get("zh_path") or "", ex["markdown"])
             zh_md = body.strip()
             fm = {"vendor": vendor, "title": r.get("title") or ex["title"],
-                  "original_title": "", "url": norm, "date": publication_day,
+                  "original_title": "", "url": _identity_url(url), "date": publication_day,
                   "lang": "zh", "captured": cap, "extractor": "readability-v1",
                   "translator": "native", "status": "translated",
                   "body_sha": body_sha_of(zh_md)}
@@ -3520,7 +3672,7 @@ def fetch_bodies(root: Path, rows: list, bodies: dict, *, fetch: Callable,
                 if prior.get("url") and bodies_key(vendor, prior["url"]) == key:
                     original_title = _title_text(prior.get("original_title"))
         fm = {"vendor": vendor, "title": original_title or ex["title"] or r.get("title", ""),
-              "original_title": original_title, "url": norm,
+              "original_title": original_title, "url": _identity_url(url),
               "date": publication_day, "lang": "en", "captured": cap,
               "extractor": "readability-v1", "status": en_status,
               "body_sha": body_sha_of(body)}
@@ -3815,6 +3967,8 @@ def reconcile_translations(root: Path, bodies: dict) -> int:
         try:
             fm, body = read_body_doc(p)
         except (ValueError, OSError):
+            continue
+        if not _body_identity_matches(key, fm):
             continue
         if body.strip() and strip_page_furniture(body, fm.get("url") or key.split("\t", 1)[1]).strip():
             if fm.get("translator") != "native":

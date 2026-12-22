@@ -1567,6 +1567,9 @@ def normalize_feed_date(raw: str) -> str:
     if not raw:
         return ""
     raw = raw.strip()
+    import fulltext
+    if day := fulltext._publication_day(raw, display=True):
+        return day if day >= "2000-01-01" else ""
     # RSS pubDate（RFC822）："Tue, 08 Sep 2026 12:00:00 GMT"
     try:
         dt = parsedate_to_datetime(raw)
@@ -2383,7 +2386,7 @@ def extract_changelog_sections(page: PageResult, max_items: int = 100) -> list[A
         for hid, content in matches:
             dm = re.search(r"(\d{4})" + _DATE_SEP_YM + r"(\d{1,2})(?:" + _DATE_SEP_MD + r"(\d{1,2}))?", hid)
             norm_date = _drop_future_date(
-                f"{dm.group(1)}-{int(dm.group(2)):02d}-{int(dm.group(3) or 1):02d}" if dm else "")
+                f"{dm.group(1)}-{int(dm.group(2)):02d}-{int(dm.group(3)):02d}" if dm and dm.group(3) else "")
             lines = _clean_html_text(content)
             title = lines[0] if lines else hid
             # 第一行是日期分节标题（`2026年9月` 这类**只写年月**的也算 —— 原先的判据
@@ -2420,7 +2423,7 @@ def extract_changelog_sections(page: PageResult, max_items: int = 100) -> list[A
                 r"(20[2-3]\d)\s*[-/年.]\s*(\d{1,2})(?:\s*[-/月.]\s*(\d{1,2}))?", text)
             if dm4 and _is_date_only_title(text):
                 sec_date = _drop_future_date(
-                    f"{dm4.group(1)}-{int(dm4.group(2)):02d}-{int(dm4.group(3) or 1):02d}")
+                    f"{dm4.group(1)}-{int(dm4.group(2)):02d}-{int(dm4.group(3)):02d}" if dm4.group(3) else "")
                 sec_level = level
                 continue
             if level <= sec_level:
@@ -2429,7 +2432,7 @@ def extract_changelog_sections(page: PageResult, max_items: int = 100) -> list[A
                 # 这类日期与内容错配的条目）。
                 sec_date, sec_level = "", 9
                 continue
-            if not sec_date:
+            if sec_level == 9:
                 continue
             url4 = f"{base_url.split('#')[0]}#{quote(hm.group(2))}"
             if url4 in seen4:
@@ -2458,7 +2461,7 @@ def extract_changelog_sections(page: PageResult, max_items: int = 100) -> list[A
             if not (dm5 and _is_date_only_title(text5)):
                 continue
             sec_date5 = _drop_future_date(
-                f"{dm5.group(1)}-{int(dm5.group(2)):02d}-{int(dm5.group(3) or 1):02d}")
+                f"{dm5.group(1)}-{int(dm5.group(2)):02d}-{int(dm5.group(3)):02d}" if dm5.group(3) else "")
             nxt = heads5[idx5 + 1].start() if idx5 + 1 < len(heads5) else len(raw)
             section = raw[hm5.end():nxt]
             for li_idx, li in enumerate(re.findall(r"<li[^>]*>(.*?)</li>", section, re.S | re.I)):
@@ -2520,7 +2523,7 @@ def extract_changelog_sections(page: PageResult, max_items: int = 100) -> list[A
         norm_date = ""
         if dm:
             norm_date = _drop_future_date(
-                f"{dm.group(1)}-{int(dm.group(2)):02d}-{int(dm.group(3) or 1):02d}")
+                f"{dm.group(1)}-{int(dm.group(2)):02d}-{int(dm.group(3)):02d}" if dm.group(3) else "")
         else:
             dm2 = re.search(r"(?<!\d)(\d{1,2})\D{1,3}(\d{1,2})\D{1,3}(20[2-3]\d)(?!\d)", hid)
             if dm2 and 1 <= int(dm2.group(1)) <= 12 and 1 <= int(dm2.group(2)) <= 31:
@@ -2560,7 +2563,7 @@ def extract_changelog_sections(page: PageResult, max_items: int = 100) -> list[A
         url = f"{base_url.split('#')[0]}#{quote(hid)}"
         # id 中年份可能只是版本号片段（如 model-2025-rc1）：解析不出完整
         # 年月的标题不是日期锚点，跳过
-        if not norm_date:
+        if not norm_date and not (dm and not dm.group(3) and _is_date_only_title(head_text)):
             continue
         if url not in seen and len(title) >= 3:
             seen.add(url)
@@ -2732,60 +2735,72 @@ def extract_changelog_sections(page: PageResult, max_items: int = 100) -> list[A
     return articles[:max_items]
 
 
-#: 对齐 `PageParser.links` 的收录口径：**带 href 的** `<a>` 才会被 parser 记录。
-#: 旧写法 `<a\s` 会把脚本字符串里的 `<a ` 字面量也数进去（实测 claude.com/blog
-#: 多 1 个 → 严格计数守卫整体放弃上下文日期，357 条链接的日期全丢）。
-_ANCHOR_OPEN_RE = re.compile(r"<a(?=[\s/>])[^>]*\bhref\s*=", re.I)
+def _scoped_link_dates(raw_html: str, base: str) -> dict[str, set[str]]:
+    """Bind dates to their own anchor or a single-article card, never a neighbor.
 
-
-def _link_context_dates(raw_html: str, links_count: int, window: int = 700) -> list[str]:
-    """取每个链接「上下文里的日期」—— 该链接**之前**最近的日期（YYYY-MM-DD）。
-
-    卡片式列表页常把日期放在独立元素里：`x.ai/news` 是
-    `<time dateTime="2026-09-22">Sep 22, 2026</time>`、poolside 是
-    `<time datetime="2026-05-11">`、cohere 是 `<p>Sep 10, 2026</p>` ——
-    锚文本与锚内标题元素里**都没有**日期。只从标题找日期的旧逻辑在这些页面
-    8 条里 0 条带日期，于是条目进不了合并流（无日期只进单厂商源，见 write_rss_feeds）。
-
-    对齐方式：按 HTML 里 `<a>` 的出现顺序与 `page.links` 一一对应
-    （HTMLParser 是流式的，两者顺序一致）。**数量对不上就整体返回空** ——
-    宁可少修几条，也不要错位把上一条的日期安到这一条上。
-
-    ⚠️ 每个日期**只能被一个链接消费**：卡片列表里「有日期的卡」与「没日期的卡」
-    交替出现时，不做消费标记会让后者继承前者的日期（实测：一条没有日期的条目
-    被安上了上一条的 2026-08-01）。宁可留空，也不要张冠李戴 —— 空日期只是不进
-    合并流，错日期则是**静默的错误情报**。
+    Strict date-only labels and time[datetime] are accepted. Reading-time
+    suffixes are allowed, prose and modified-date labels are not. Duplicate
+    cards contribute evidence for the same normalized URL.
     """
-    if not raw_html or links_count <= 0:
-        return [""] * max(links_count, 0)
-    anchors = [m.start() for m in _ANCHOR_OPEN_RE.finditer(raw_html)]
-    if len(anchors) != links_count:
-        return [""] * links_count
-    spans = [(m.start(), m.group(0)) for m in _INLINE_DATE_RE.finditer(raw_html)]
-    used: set[int] = set()
-    out: list[str] = []
-    for pos in anchors:
-        best_idx = -1
-        best_text = ""
-        for i, (dpos, dtext) in enumerate(spans):
-            if dpos > pos:
-                break
-            if i in used or pos - dpos > window:
-                continue
-            best_idx, best_text = i, dtext
-        if best_idx >= 0:
-            # 同一处日期常被匹配**两次**（`<time datetime>` + 内层文本各命中一次，
-            # 完整例子见结构 6 的注释）。这里只标记命中的那一个，邻近的那份会被
-            # 下一条没有日期的链接捡走（实测就是它让空日期条目拿到上一条的日期），
-            # 所以把同一区域（60 字符内）的日期一并标记为已用。
-            anchor_pos = spans[best_idx][0]
-            for j, (dpos, _dt) in enumerate(spans):
-                if abs(dpos - anchor_pos) <= 60:
-                    used.add(j)
-            out.append(normalize_feed_date(best_text))
-        else:
-            out.append("")
-    return out
+    import fulltext as ft
+    tree = ft._TreeBuilder()
+    try:
+        tree.feed(raw_html or "")
+    except Exception:
+        return {}
+    dates_by_key = {}
+
+    def article_key(node):
+        if node.tag != "a" or not node.attrs.get("href"):
+            return ""
+        url = urljoin(base, node.attrs["href"])
+        path = urlparse(url).path or "/"
+        if (not _same_site(url, base) or _BAD_ARTICLE_PATH.search(path)
+                or _SECTION_ROOT.fullmatch(path) or _CATEGORY_PAGE.fullmatch(path)
+                or not _ARTICLE_PATH_HINTS.search(path)):
+            return ""
+        return _article_key(url)
+
+    def date_label(node):
+        classes = (node.attrs.get("class") or "").lower()
+        props = (node.attrs.get("itemprop") or "") + " " + (node.attrs.get("property") or "")
+        if "dateModified" in props or re.search(r"(?:^|[\s_-])(?:updated|modified)(?:$|[\s_-])", classes):
+            return ""
+        if node.tag == "time":
+            day = ft._publication_day(node.attrs.get("datetime") or "")
+            if day:
+                return day
+        if node.tag not in {"time", "p", "span", "small", "div"}:
+            return ""
+        value = ft._text_of(node, include_skip=True).strip()
+        if len(value) > 80:
+            return ""
+        value = re.sub(r"\s*[•·|]\s*\d+\s*(?:min(?:ute)?s?)?\s*read$", "", value, flags=re.I)
+        return ft._publication_day(value, display=True)
+
+    def walk(node):
+        if (node.tag in {"nav", "aside", "script", "style", "template", "noscript", "svg"}
+                or node.attrs.get("aria-hidden") == "true"):
+            return set(), set()
+        keys, days = set(), set()
+        if key := article_key(node):
+            keys.add(key)
+        if day := date_label(node):
+            days.add(day)
+        for child in node.children:
+            if isinstance(child, ft._Node):
+                other_keys, other_days = walk(child)
+                keys.update(other_keys)
+                days.update(other_days)
+        classes = (node.attrs.get("class") or "").lower()
+        card = (node.tag in {"article", "li"}
+                or (node.tag in {"div", "section"} and re.search(r"(?:\bcard\b|[_-]card|card[_-])", classes)))
+        if len(keys) == 1 and (article_key(node) or card) and days:
+            dates_by_key.setdefault(next(iter(keys)), set()).update(days)
+        return keys, days
+    walk(tree.root)
+    return dates_by_key
+
 
 
 _MD_HEAD_RE = re.compile(r"^(#{2,6})\s+(.*?)\s*#*\s*$")
@@ -2804,30 +2819,47 @@ def extract_md_changelog(raw: str, base_url: str, stype: str = "changelog",
     """纯 Markdown 变更日志（Mintlify 文档站 `.md` 端点，实测 groq console changelog.md）。
 
     页面形态：`---` 分隔 + 日期行 + 多条 `### 分类[标题](#锚点)`。最新分节的日期行
-    **省略年份**（`Apr 18`）——变更日志按新→旧排列，未标年份的必是最近一段：按今年解、
-    落在未来则回退一年。条目不足 3 条不认（规则宽，防普通 md 文档误报）。
+    **省略年份**（`Apr 18`）——仅根据倒序相邻明确年份分节推导，不依赖巡检当天年份；
+    缺失证据保留条目、日期留空。条目不足 3 条不认（规则宽，防普通 md 文档误报）。
     """
     today = today or datetime.now().strftime("%Y-%m-%d")
     rows: list[Article] = []
     seen: set[str] = set()
     cur = ""
 
-    def _yearless_date(month_txt: str, day: int) -> str:
-        mon = _MONTHS.get(month_txt[:3].lower())
-        if not mon:
-            return ""
-        for year in (int(today[:4]), int(today[:4]) - 1):
-            cand = _ymd_or_empty(year, mon, day)
-            if cand and cand <= today:
-                return cand
-        return ""
+    # The source lists sections newest first. Infer the year of a shorthand
+    # date only from the next older explicit or already anchored section.
+    # Otherwise retain the entry with an unknown date.
+    lines = raw.splitlines()
+    dated_sections = {}
+    older_day = ""
+    for i in range(len(lines) - 1, -1, -1):
+        text = lines[i].strip()
+        if _MD_DATE_DATED.match(text):
+            older_day = _drop_future_date(normalize_feed_date(text))
+            dated_sections[i] = older_day
+        elif ym := _MD_DATE_YEARLESS.match(text):
+            month_txt, day = (ym.group(1), int(ym.group(2))) if ym.group(1) else (text.split()[1], int(text.split()[0]))
+            month = _MONTHS.get(month_txt[:3].lower())
+            resolved = ""
+            if older_day and month:
+                year = int(older_day[:4])
+                if (month, day) < (int(older_day[5:7]), int(older_day[8:10])):
+                    year += 1
+                candidate = _ymd_or_empty(year, month, day)
+                if candidate and candidate <= today:
+                    resolved = candidate
+            dated_sections[i] = resolved
+            older_day = resolved
+    have_section = False
 
-    for line in raw.splitlines():
+    for i, line in enumerate(lines):
         s = line.strip()
         if not s:
             continue
-        if _MD_DATE_DATED.match(s):
-            cur = _drop_future_date(normalize_feed_date(s))
+        if i in dated_sections:
+            cur = dated_sections[i]
+            have_section = True
             continue
         if s.startswith("#"):
             hm = _MD_HEAD_RE.match(s)
@@ -2840,7 +2872,7 @@ def extract_md_changelog(raw: str, base_url: str, stype: str = "changelog",
             if not em:
                 continue
             title, anchor = em.group(1).strip(), em.group(2)
-            if not cur or len(title) < 3:
+            if not have_section or len(title) < 3:
                 continue
             url = f"{base_url.split('#')[0]}#{quote(anchor or title)}"
             if url in seen:
@@ -2850,44 +2882,16 @@ def extract_md_changelog(raw: str, base_url: str, stype: str = "changelog",
                                 date=cur, source="官方更新日志", stype=stype))
             if len(rows) >= max_items:
                 break
-        else:
-            ym = _MD_DATE_YEARLESS.match(s)
-            if ym:
-                month_txt, day = (ym.group(1), int(ym.group(2))) if ym.group(1) else (s.split()[1], int(s.split()[0]))
-                cur = _yearless_date(month_txt, day)
     return rows if len(rows) >= 3 else []
 
 
-class _DatedArticleCards(PageParser):
-    """日期只归属包住它的链接，不借下一张或上一张卡片的日期。"""
-
-    def __init__(self, url: str):
-        super().__init__(url)
-        self._dates: set[str] = set()
-        self.card_dates: dict[str, set[str]] = {}
-
-    def handle_starttag(self, tag, attrs):
-        super().handle_starttag(tag, attrs)
-        if tag == "a":
-            self._dates = set()
-        if tag == "time" and self._a_href and not self._skip_depth:
-            raw = dict(attrs).get("datetime") or ""
-            if re.fullmatch(r"20\d{2}-\d{2}-\d{2}", raw):
-                if (day := normalize_feed_date(raw)):
-                    self._dates.add(day)
-
-    def handle_endtag(self, tag):
-        if tag == "a" and self._a_href and not self._skip_depth:
-            self.card_dates.setdefault(self._a_href, set()).update(self._dates)
-        super().handle_endtag(tag)
-
 
 def _poolside_articles(raw: str, base: str, stype: str, max_items: int) -> list[Article]:
-    parser = _DatedArticleCards(base)
+    parser = PageParser(base)
     parser.feed(raw)
     parser.close()
     cards = {}
-    dates_by_key: dict[str, set[str]] = {}
+    dates_by_key = _scoped_link_dates(raw, base)
     for (url, _), heading in zip(parser.links, parser.link_headings):
         parsed = urlparse(url)
         if (not heading or not _same_site(url, base) or parsed.fragment
@@ -2895,10 +2899,9 @@ def _poolside_articles(raw: str, base: str, stype: str, max_items: int) -> list[
             continue
         key = _article_key(url)
         cards.setdefault(key, (heading, url))
-        dates_by_key.setdefault(key, set()).update(parser.card_dates.get(url, set()))
     articles = []
     for key, (title, url) in cards.items():
-        days = dates_by_key[key]
+        days = dates_by_key.get(key, set())
         day = _drop_future_date(next(iter(days))) if len(days) == 1 else ""
         articles.append(Article(title=title, url=url, date=day,
                                 source="官方页面文章列表", stype=stype))
@@ -2926,10 +2929,14 @@ def extract_articles_from_page(page: PageResult, max_items: int = 8) -> list[Art
         return extract_md_changelog(raw, page.final_url or page.url,
                                     stype=page.stype, max_items=100)[:max_items] \
             if (page.stype or "") in NEWS_TYPES else []
-    # 1) 单页结构式变更日志解析（Kimi / MiniMax / BigModel 等）
-    sections = extract_changelog_sections(page, max_items=max_items)
-    if len(sections) >= 2:
-        return sections
+    card_dates = _scoped_link_dates(page.raw or "", base)
+    # Actual dated article cards are stronger evidence than a page-wide
+    # heading pattern (e.g. the Hugging Face blog index). Real changelogs
+    # still use their anchored section structure.
+    if not card_dates or page.stype in STRUCTURED_NEWS_TYPES:
+        sections = extract_changelog_sections(page, max_items=max_items)
+        if len(sections) >= 2:
+            return sections
 
     if not page.links:
         return []
@@ -2941,8 +2948,6 @@ def extract_articles_from_page(page: PageResult, max_items: int = 8) -> list[Art
     # 长度不一致说明两个列表失配（未来若有人只改一处赋值就会这样）。此时**整体不用**
     # 标题列表、退回原来的锚文本逻辑 —— 宁可少修几条，也不要错位取到别人的标题。
     headings_aligned = page.link_headings if len(page.link_headings) == len(page.links) else []
-    # 锚文本与标题元素里都没有日期时，退回「链接上下文里的日期」（<time datetime> 等）
-    context_dates = _link_context_dates(page.raw or "", len(page.links))
     for link_idx, (url, anchor) in enumerate(page.links):
         if not url or not url.startswith("http") or not _same_site(url, base):
             continue
@@ -2970,12 +2975,14 @@ def extract_articles_from_page(page: PageResult, max_items: int = 8) -> list[Art
         slug_m = re.search(r"/news/news(\d{2})(\d{2})(\d{2})", path, re.I)
         if slug_m:
             date = f"20{slug_m.group(1)}-{slug_m.group(2)}-{slug_m.group(3)}"
+        scoped = card_dates.get(_article_key(url), set())
+        if not date and len(scoped) == 1:
+            date = next(iter(scoped))
         dm = _INLINE_DATE_RE.search(title)
         if dm:
-            date = date or normalize_feed_date(dm.group(1))
+            if not scoped:
+                date = date or normalize_feed_date(dm.group(1))
             title = (title[:dm.start()] + " " + title[dm.end():]).strip(" -–|·•\t")
-        if not date:
-            date = context_dates[link_idx]
         date = _drop_future_date(date)
         # 剥掉粘连的栏目名 / 作者名（"PartnershipGroq Among..." -> "Groq Among..."）
         title = _strip_glued_label(title)
@@ -5411,29 +5418,13 @@ _ARCHIVE_DATE_LINE_RE = re.compile(
     r"(?P<tail>\s*(?:<!--.*?-->\s*)*)$")
 
 
-def resolve_article_date(html: str) -> str:
-    """从文章页 HTML 里解发布日期：JSON-LD datePublished / OG 时间戳 / <time>。
-
-    各家格式不同但都遵循其中一两个公开约定；解不出返回空串（维持无日期，
-    绝不猜）。年份 <2000 视为噪声（部分页 datePublished 写成占位 0001-01-01）。
-    """
-    if not html:
+def resolve_article_date(html: str, url: str) -> str:
+    """Use the same article-identity-aware date resolver for manual backfill."""
+    import fulltext
+    if not html or not url or fulltext.anchor_fragment(url):
         return ""
-    cands: list[str] = []
-    m = re.search(r'"datePublished"\s*:\s*"([^"]+)"', html)
-    if m:
-        cands.append(m.group(1))
-    m = re.search(r'property="article:published_time"\s+content="([^"]+)"', html)
-    if m:
-        cands.append(m.group(1))
-    m = re.search(r"<time[^>]*datetime=\"([^\"]+)\"", html)
-    if m:
-        cands.append(m.group(1))
-    for raw in cands:
-        day = normalize_feed_date(raw)
-        if day and day >= "2000-01-01":
-            return day
-    return ""
+    day = fulltext.extract_article_markdown(html, url).get("date", "")
+    return _drop_future_date(day) if day >= "2000-01-01" else ""
 
 
 def reconcile_unpublished_article_dates(root: Path, bodies: dict, dates: dict[str, str],
@@ -5558,7 +5549,7 @@ def backfill_archive_dates(news_dir: Path, fetch,
             except Exception:
                 html = ""
             visited += 1
-            day = resolve_article_date(html or "")
+            day = resolve_article_date(html or "", url)
             if not day:
                 continue
             # 只重建「链接 + 日期」不够：整行重写会把 <!--orig:--> 一起抹掉，注释丢了
