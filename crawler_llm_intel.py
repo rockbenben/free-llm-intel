@@ -5436,6 +5436,97 @@ def resolve_article_date(html: str) -> str:
     return ""
 
 
+def reconcile_unpublished_article_dates(root: Path, bodies: dict, dates: dict[str, str],
+                                       *, published_archive=None) -> int:
+    """Synchronize a verified body publication date before first publishing it.
+
+    The committed archive is the historical boundary, not the body ledger:
+    an old article may have its first body capture today. Only current direct
+    article identities absent from HEAD can be updated automatically. Fulltext
+    supplies dates from successful same-identity captures; no extra fetches.
+    """
+    import fulltext
+
+    def read_published(path):
+        rel = path.relative_to(root).as_posix()
+        # Missing files in a valid HEAD mean a genuinely new vendor. Any git
+        # access failure is not evidence that the article is unpublished.
+        listing = _qc_git(root, "ls-tree", "HEAD", "--", rel)
+        return _qc_git(root, "show", f"HEAD:{rel}") if listing.strip() else ""
+
+    published_archive = published_archive or read_published
+    by_vendor = {}
+    for key, day in dates.items():
+        entry = bodies.get(key)
+        vendor, sep, url = key.partition("\t")
+        if (not sep or not re.fullmatch(r"[\w.-]+", vendor) or fulltext.anchor_fragment(url)
+                or not entry or day == entry.get("date", "") or not _drop_future_date(day)
+                or day < "2000-01-01"):
+            continue
+        rel = entry.get("en_path") if entry.get("en_status") == "ok" else (
+            entry.get("zh_path") if entry.get("translator") == "native" else "")
+        if not rel:
+            continue
+        fm, _ = fulltext.read_body_doc(root / rel)
+        if (fm.get("date") != day or not fm.get("url")
+                or fulltext.bodies_key(vendor, fm["url"]) != key):
+            continue
+        by_vendor.setdefault(vendor, {})[key] = day
+    batch = Batch(root, "article-dates")
+    updated = {}
+    for vendor, candidates in by_vendor.items():
+        path = root / "llm-news" / f"{vendor}.md"
+        if not path.is_file():
+            continue
+        try:
+            history = {fulltext.bodies_key(vendor, a.url)
+                       for a in _parse_archive_text(published_archive(path))}
+        except (OSError, subprocess.SubprocessError, ValueError):
+            continue
+        lines = path.read_text(encoding="utf-8").splitlines(keepends=True)
+        rows = []
+        keys = {}
+        for i, line in enumerate(lines):
+            m = _ARCHIVE_ARTICLE_RE.match(line.rstrip("\r\n"))
+            if not m:
+                continue
+            ident = html_mod.unescape((m.group(5) or "").strip()) or m.group(2)
+            key = fulltext.bodies_key(vendor, ident)
+            keys[key] = keys.get(key, 0) + 1
+            rows.append((i, key, m))
+        revised = []
+        dirty = False
+        for i, key, m in rows:
+            line = lines[i]
+            day = m.group(3) or ""
+            if (key in candidates and key not in history and keys[key] == 1
+                    and day == (bodies[key].get("date") or "")):
+                new_day = candidates[key]
+                if m.group(3):
+                    line = line[:m.start(3)] + new_day + line[m.end(3):]
+                else:
+                    pos = m.end(2) + 1
+                    line = line[:pos] + f"（{new_day}）" + line[pos:]
+                updated[key] = new_day
+                day = new_day
+                dirty = True
+            revised.append((day, line))
+        if not dirty:
+            continue
+        # Match the existing stable date ordering and preserve titles, links,
+        # comments, non-article lines and all other vendors.
+        revised.sort(key=lambda row: row[0], reverse=True)
+        for number, ((i, _, _), (_, line)) in enumerate(zip(rows, revised), 1):
+            lines[i] = re.sub(r"^\d+(?=\.)", str(number), line, count=1)
+        batch.put(path, "".join(lines))
+    if updated:
+        revised_bodies = {k: dict(v, date=updated[k]) if k in updated else v for k, v in bodies.items()}
+        fulltext.save_bodies(root / "docs/feeds/bodies.json", revised_bodies, batch=batch)
+        batch.commit()
+        bodies.update({k: revised_bodies[k] for k in updated})
+    return len(updated)
+
+
 def backfill_archive_dates(news_dir: Path, fetch,
                            limit: int = DATE_BACKFETCH_LIMIT,
                            delay: float = 0.5) -> tuple[int, int]:
@@ -6067,6 +6158,10 @@ def write_news_archives(out_dir: Path, intel_list: list[VendorIntel],
     files = 0
     files_changed = 0
     total_articles = 0
+    # A previously archived date that agrees with the body ledger must not
+    # silently drift when a listing exposes a modified/recommended-card date.
+    import fulltext
+    body_dates = fulltext.load_bodies(out_dir.parent / "docs/feeds/bodies.json")
     for intel in intel_list:
         arch_path = out_dir / f"{intel.vendor_id}.md"
         # 1) 增量合并既有归档：新抓取排前，历史已有且本次未抓到的条目追加在后
@@ -6089,6 +6184,11 @@ def write_news_archives(out_dir: Path, intel_list: list[VendorIntel],
                 by_url[u_norm] = old_art
                 merged_arts.append(old_art)
                 continue
+            body_entry = body_dates.get(fulltext.bodies_key(intel.vendor_id, old_art.url), {})
+            if (old_art.date and fresh.date != old_art.date
+                    and body_entry.get("date") == old_art.date
+                    and (body_entry.get("en_status") == "ok" or body_entry.get("translator") == "native")):
+                fresh.date = old_art.date
             if not fresh.date and old_art.date:
                 # 本次抓取没拿到日期（页面卡片改版、标题被截断等），沿用归档里已有的：
                 # 日期一旦丢失就永久丢失（归档排序、RSS pubDate、README 展示都依赖它），
@@ -11051,18 +11151,23 @@ def _cmd_fetch_bodies(args, root) -> int:
     if skipped:
         print(f"  [body-retry] {skipped} 篇在退避窗口内（连续抓不到，隔几天再试）；"
               f"要立刻重试用 --ignore-body-retry。")
+    publication_dates: dict[str, str] = {}
     with BrowserSession(enabled=args.allow_browser and not args.no_browser) as browser:
         written = fulltext.fetch_bodies(root, articles, bodies, fetch=_fetch_body,
                                         today=today, only_missing=not args.refresh,
                                         retry_unreadable=args.retry_unreadable,
                                         limit=args.fetch_limit, save=_flush,
                                         refetch=_refetch_body,
-                                        skip=_skip_row, on_result=_on_result)
+                                        skip=_skip_row, on_result=_on_result,
+                                        on_publication_date=publication_dates.__setitem__)
     # 吸收子代理/人工写到磁盘的中文译文（单点写 ledger）
     rec = fulltext.reconcile_translations(root, bodies)
     if rec:
         print(f"  [reconcile] {rec} 篇磁盘上已有中文译文，标记 translated。")
     fulltext.save_bodies(root / "docs/feeds/bodies.json", bodies)
+    synced = reconcile_unpublished_article_dates(root, bodies, publication_dates)
+    if synced:
+        print(f"  [article-date] 首次发布前统一 {synced} 篇官方正文发布日期。")
     _save_body_retry_ledger(retry_path, retry_state)
     errs = fulltext.validate_bodies(root, bodies)
     for e in errs:

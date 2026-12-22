@@ -125,3 +125,99 @@ class TestArticleDates(TestCase):
         self.assertEqual([(a.title, a.date) for a in cards], [
             ("Release One", "2026-12-17"), ("Release Two", "2026-12-16"),
             ("Release Three", ""), ("Our Purpose", "")])
+
+
+    def test_unpublished_dates_sync_body_ledger_archive_and_keep_historical(self):
+        import fulltext as ft
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            archive = root / "llm-news/demo.md"
+            archive.parent.mkdir()
+            previous = "1. [历史](https://example.com/old)（2026-12-04） <!--orig:Old-->\n"
+            archive.write_text(
+                previous + "2. [新文章](https://example.com/new) <!--orig:New-->\n"
+                "3. [列表日期冲突](https://example.com/conflict)（2026-12-03）\n"
+                "4. [带锚点](https://example.com/news#one)（2026-12-02）\n",
+                encoding="utf-8")
+            rows = [
+                {"vendor": "demo", "url": "https://example.com/old", "title": "历史", "date": "2026-12-04"},
+                {"vendor": "demo", "url": "https://example.com/new", "title": "新文章", "date": ""},
+                {"vendor": "demo", "url": "https://example.com/conflict", "title": "列表日期冲突", "date": "2026-12-03"},
+            ]
+            def fetch(url):
+                page = ('<script type="application/ld+json">' +
+                        '{"@type":"BlogPosting","url":"' + url + '","datePublished":"2026-12-22"}'
+                        '</script><article><h1>Article</h1><p>' + ("Actual article " + url + ". ") * 40 + '</p></article>')
+                return page, True, 200, url
+            dates, bodies = {}, {}
+            ft.fetch_bodies(root, rows, bodies, fetch=fetch, today="2026-12-23",
+                            on_publication_date=dates.__setitem__)
+            ft.save_bodies(root / "docs/feeds/bodies.json", bodies)
+            self.assertEqual(len(dates), 3)
+            count = crawler.reconcile_unpublished_article_dates(
+                root, bodies, dates, published_archive=lambda _: previous)
+            self.assertEqual(count, 2)
+            text = archive.read_text(encoding="utf-8")
+            self.assertIn("1. [新文章](https://example.com/new)（2026-12-22） <!--orig:New-->", text)
+            self.assertIn("[列表日期冲突](https://example.com/conflict)（2026-12-22）", text)
+            self.assertIn("[历史](https://example.com/old)（2026-12-04） <!--orig:Old-->", text)
+            self.assertIn("[带锚点](https://example.com/news#one)（2026-12-02）", text)
+            for slug in ("new", "conflict"):
+                key = ft.bodies_key("demo", "https://example.com/" + slug)
+                entry = bodies[key]
+                self.assertEqual(entry["date"], "2026-12-22")
+                ft.mark_translated(root, bodies, key=key, translator="agent", today="2026-12-23",
+                                   zh_body_md="正文内容。" * 50)
+                self.assertEqual(ft.read_body_doc(root / entry["zh_path"])[0]["date"], "2026-12-22")
+            self.assertEqual(bodies[ft.bodies_key("demo", "https://example.com/old")]["date"], "2026-12-04")
+            self.assertEqual(crawler.reconcile_unpublished_article_dates(root, bodies, dates,
+                            published_archive=lambda _: previous), 0)
+
+    def test_body_date_callback_does_not_promote_unrelated_redirect(self):
+        import fulltext as ft
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            url = "https://example.com/story"
+            final = "https://example.com/different"
+            html = ('<script type="application/ld+json">'
+                    '{"@type":"BlogPosting","url":"https://example.com/different","datePublished":"2026-12-22"}'
+                    '</script><article><h1>Other article</h1><p>' + "Real content. " * 40 + '</p></article>')
+            dates = {}
+            ft.fetch_bodies(root, [{"vendor": "demo", "url": url, "title": "Article"}], {},
+                            fetch=lambda _: (html, True, 200, final), today="2026-12-23",
+                            on_publication_date=dates.__setitem__)
+            self.assertEqual(dates, {})
+
+    def test_mimo_news_press_release_dateline_not_later_event_date(self):
+        import fulltext as ft
+        url = "https://mimo.mi.com/docs/zh-CN/news/latest/announcement"
+        text = ("<article><h1>和记电讯香港与小米开展 AI 合作</h1>"
+                "<p><strong>官方新闻稿副标题</strong></p>"
+                "<p><strong>2026 年 12 月 18 日，</strong> 和记电讯香港宣布合作。" +
+                "正文内容说明该合作。 " * 30 + "</p>"
+                "<p>后续活动日期：2026 年 12 月 23 日。</p></article>")
+        self.assertEqual(ft.extract_article_markdown(text, url)["date"], "2026-12-18")
+        self.assertEqual(ft.extract_article_markdown(text, "https://example.com/news/announcement")["date"], "")
+        self.assertEqual(ft.extract_article_markdown(text.replace("宣布合作", "回顾合作"), url)["date"], "")
+        self.assertEqual(ft.extract_article_markdown(text.replace("12 月 18 日", "02 月 31 日"), url)["date"], "")
+
+
+    def test_subsequent_listing_cannot_overwrite_aligned_body_archive_date(self):
+        import fulltext as ft
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            archive = root / "llm-news/demo.md"
+            archive.parent.mkdir()
+            url = "https://example.com/news/article"
+            archive.write_text("1. [已发布](https://example.com/news/article)（2026-12-18）\n",
+                               encoding="utf-8")
+            key = ft.bodies_key("demo", url)
+            ft.save_bodies(root / "docs/feeds/bodies.json",
+                           {key: {"en_status": "ok", "date": "2026-12-18"}})
+            intel = crawler.VendorIntel(vendor_id="demo", brand="Demo", homepage="https://example.com",
+                                       products=[], all_news_articles=[
+                                           crawler.Article(title="已发布", url=url, date="2026-12-22")])
+            crawler.write_news_archives(archive.parent, [intel])
+            self.assertEqual(intel.all_news_articles[0].date, "2026-12-18")
+            self.assertIn("（2026-12-18）", archive.read_text(encoding="utf-8"))
+            self.assertNotIn("（2026-12-22）", archive.read_text(encoding="utf-8"))

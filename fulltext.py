@@ -2121,6 +2121,17 @@ def extract_article_markdown(html: str, base_url: str) -> dict:
         block_render = _modular_code_widget
     _blocks(main, blocks, block_render=block_render, table_inline=table_inline)
     markdown = "\n\n".join(blocks).strip()
+    if (not date and page.hostname == "mimo.mi.com"
+            and page.path.startswith("/docs/zh-CN/news/latest/")):
+        # Chinese press-release template: title, optional bold subtitle,
+        # then an explicit leading announcement dateline. A later event date
+        # or a date in a heading is not a publication date.
+        prose = next((b.strip() for b in blocks if b.strip()
+                      and not b.strip().startswith("#")
+                      and not re.fullmatch(r"\*\*[^\n]+\*\*", b.strip())), "")
+        if m := re.match(r"^\*\*(20\d{2})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日[，,]\*\*[^\n]{0,150}宣布", prose):
+            y, month, day = (int(x) for x in m.groups())
+            date = _publication_day(f"{y:04d}-{month:02d}-{day:02d}")
     if page.hostname == "cohere.com" and page.path.startswith("/blog/"):
         from ops.cohere_archive_cards import compact_footer
         if footer := compact_footer(markdown, lang="en"):
@@ -3256,6 +3267,7 @@ def fetch_bodies(root: Path, rows: list, bodies: dict, *, fetch: Callable,
                  refetch: Callable | None = None,
                  skip: Callable[[str], bool] | None = None,
                  on_result: Callable[[str, str], None] | None = None,
+                 on_publication_date: Callable[[str, str], None] | None = None,
                  limit: int = 0) -> int:
     """逐行抓正文写 `.en.md` 并 upsert `bodies`。`fetch(url)->(html,ok,status,final)` 注入。
 
@@ -3446,6 +3458,12 @@ def fetch_bodies(root: Path, rows: list, bodies: dict, *, fetch: Callable,
             body = ""
         if on_result is not None:
             on_result(url, en_status)
+        # Only a successful, same-identity direct article can provide evidence
+        # for the unpublished archive date. Changelog slices and redirects
+        # may contain a different publication date; never promote those.
+        if (on_publication_date is not None and en_status == "ok" and not frag
+                and ex["date"] and normalize_url(final or url) == norm):
+            on_publication_date(key, ex["date"])
         slug = url_hash(url)
         date = today
         # 中文判定**先看整页、再看切片**，但**切片自己必须真的有汉字**才算数。
