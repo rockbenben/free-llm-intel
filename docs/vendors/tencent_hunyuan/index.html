@@ -143,6 +143,7 @@
 }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 64px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
   margin: 0;
   background: var(--bg);
@@ -382,11 +383,13 @@ table.data td code {
   padding-top: env(safe-area-inset-top, 0px);
 }
 .topbar-inner {
+  position: relative;
   display: flex; align-items: center; gap: var(--sp-12);
   min-height: 52px; padding-block: var(--sp-6);
 }
 .brand-link {
-  display: inline-flex; align-items: center; gap: var(--sp-8);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-8);
+  min-width: 34px; min-height: 34px;
   color: var(--fg); font-weight: 700; font-size: var(--fs-base);
   letter-spacing: -0.015em; white-space: nowrap; flex: 0 0 auto;
   touch-action: manipulation; transition: color 140ms ease;
@@ -477,6 +480,12 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
   .nav-links a { padding: var(--sp-4) var(--sp-6); font-size: var(--fs-sm); min-height: 36px; }
   .topbar-tools { gap: var(--sp-2); }
   .icon-btn { min-width: 30px; min-height: 36px; padding: var(--sp-4); }
+  .nav-rss { position: static; }
+  .nav-rss-panel {
+    inset-inline: max(var(--sp-12), env(safe-area-inset-left)) max(var(--sp-12), env(safe-area-inset-right));
+    top: calc(100% + var(--sp-4));
+    width: auto;
+  }
   .footer-links a { display: inline-flex; align-items: center; min-height: 34px; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -594,7 +603,7 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
     <span>最近核查：2026-11-29</span>
   </div>
   <p><strong>账户额度：</strong>TokenHub 新人免费体验包活动截至 2026-12-31；每个主账号一次，语言模型与多模态理解模型均列有 100 万 Tokens 免费体验额度，主账号共享。</p>
-  <p><strong>官方证据：</strong><a href="https://cloud.tencent.com/document/product/1823/130053">本次档案更新证据</a> · <a href="https://cloud.tencent.com/document/product/1823/130058">TokenHub 快速入门</a> · <a href="https://cloud.tencent.com/document/product/1823/130054">计费方式</a></p>
+  <p><strong>官方证据：</strong><a href="https://cloud.tencent.com/document/product/1823/130053">新人免费体验包官方文档</a> · <a href="https://cloud.tencent.com/document/product/1823/130058">TokenHub 快速入门</a> · <a href="https://cloud.tencent.com/document/product/1823/130054">计费方式</a></p>
   <p><strong>有效期：</strong>语言和多模态理解模型额度自领取起 1 年；领取活动截至 2026-12-31。</p>
   <p><strong>前置条件：</strong>腾讯云注册、实名认证并开通 TokenHub；具体付款方式要求以账户为准。</p>
   <h3>免费模型与限速</h3><ul><li>全部语言模型 100 万 Tokens 免费体验额度，有效期 1 年；主账号共享，以控制台为准。</li><li>全部多模态理解模型 100 万 Tokens 免费体验额度，有效期 1 年；视觉生成另见分项额度。</li></ul>

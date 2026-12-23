@@ -143,6 +143,7 @@
 }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 64px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
   margin: 0;
   background: var(--bg);
@@ -382,11 +383,13 @@ table.data td code {
   padding-top: env(safe-area-inset-top, 0px);
 }
 .topbar-inner {
+  position: relative;
   display: flex; align-items: center; gap: var(--sp-12);
   min-height: 52px; padding-block: var(--sp-6);
 }
 .brand-link {
-  display: inline-flex; align-items: center; gap: var(--sp-8);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-8);
+  min-width: 34px; min-height: 34px;
   color: var(--fg); font-weight: 700; font-size: var(--fs-base);
   letter-spacing: -0.015em; white-space: nowrap; flex: 0 0 auto;
   touch-action: manipulation; transition: color 140ms ease;
@@ -477,6 +480,12 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
   .nav-links a { padding: var(--sp-4) var(--sp-6); font-size: var(--fs-sm); min-height: 36px; }
   .topbar-tools { gap: var(--sp-2); }
   .icon-btn { min-width: 30px; min-height: 36px; padding: var(--sp-4); }
+  .nav-rss { position: static; }
+  .nav-rss-panel {
+    inset-inline: max(var(--sp-12), env(safe-area-inset-left)) max(var(--sp-12), env(safe-area-inset-right));
+    top: calc(100% + var(--sp-4));
+    width: auto;
+  }
   .footer-links a { display: inline-flex; align-items: center; min-height: 34px; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -594,7 +603,7 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
     <span>最近核查：2026-12-16</span>
   </div>
   <p><strong>账户额度：</strong><strong>无公开赠送政策</strong>：现行官方定价页与更新日志均无新用户赠送 token 政策（历史“500 万 tokens/30 天”无法复核，不予采信）；账户扣费顺序中存在“赠送余额”项，实际以注册后账户到账为准</p>
-  <p><strong>官方证据：</strong><a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing/">本次档案更新证据</a> · <a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing">定价文档（人民币峰谷价）</a> · <a href="https://platform.deepseek.com/api_keys">API Key 管理</a> · <a href="https://api-docs.deepseek.com/zh-cn/updates/">更新日志</a> · <a href="https://platform.deepseek.com/">API 平台</a></p>
+  <p><strong>官方证据：</strong><a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing">定价文档（人民币峰谷价）</a> · <a href="https://platform.deepseek.com/api_keys">API Key 管理</a> · <a href="https://api-docs.deepseek.com/zh-cn/updates/">更新日志</a> · <a href="https://platform.deepseek.com/">API 平台</a> · <a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing/">本次档案更新证据</a></p>
   <p><strong>有效期：</strong>以账户内余额标注为准</p>
   <p><strong>前置条件：</strong>注册平台账号；按量计费，并发限制随账户充值等级（Tier）提升</p>
   <h3>免费模型与限速</h3><ul><li><strong>无免费模型层</strong>，全量模型按量计费：<code>deepseek-flash</code>（DeepSeek-V4.1-Flash-1214，支持图像理解与思考模式）、<code>deepseek-v4-pro</code>（DeepSeek-V4-Pro-0813）；上下文 1M（最大输出 384K）</li><li>峰谷定价（元/百万 tokens，高峰为工作日 9:00–12:00、14:00–18:00，空闲半价）：deepseek-flash 输出 8 高峰/4 空闲、缓存命中输入 0.04/0.02；deepseek-v4-pro 输出 27.0/13.5、缓存命中输入 0.30/0.15</li><li>旧模型名 <code>deepseek-v4-flash</code>、<code>deepseek-v4-flash-vision-exp</code> 仍可调用，但对应模型已下线，请求由 DeepSeek-V4.1-Flash-1214 提供服务并按 Flash 计费</li></ul>

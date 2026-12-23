@@ -143,6 +143,7 @@
 }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 64px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
   margin: 0;
   background: var(--bg);
@@ -382,11 +383,13 @@ table.data td code {
   padding-top: env(safe-area-inset-top, 0px);
 }
 .topbar-inner {
+  position: relative;
   display: flex; align-items: center; gap: var(--sp-12);
   min-height: 52px; padding-block: var(--sp-6);
 }
 .brand-link {
-  display: inline-flex; align-items: center; gap: var(--sp-8);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-8);
+  min-width: 34px; min-height: 34px;
   color: var(--fg); font-weight: 700; font-size: var(--fs-base);
   letter-spacing: -0.015em; white-space: nowrap; flex: 0 0 auto;
   touch-action: manipulation; transition: color 140ms ease;
@@ -477,6 +480,12 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
   .nav-links a { padding: var(--sp-4) var(--sp-6); font-size: var(--fs-sm); min-height: 36px; }
   .topbar-tools { gap: var(--sp-2); }
   .icon-btn { min-width: 30px; min-height: 36px; padding: var(--sp-4); }
+  .nav-rss { position: static; }
+  .nav-rss-panel {
+    inset-inline: max(var(--sp-12), env(safe-area-inset-left)) max(var(--sp-12), env(safe-area-inset-right));
+    top: calc(100% + var(--sp-4));
+    width: auto;
+  }
   .footer-links a { display: inline-flex; align-items: center; min-height: 34px; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -594,7 +603,7 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
     <span>最近核查：2026-12-18</span>
   </div>
   <p><strong>账户额度：</strong>Sandbox 免费：<strong>200 AI credits total（basic models，一次性）</strong>、<strong>500 app runs / month</strong>、5 Apps、1 Member、50 知识库文档、50 MB 知识库向量存储、1,000 次总量触发事件（不重置）</p>
-  <p><strong>官方证据：</strong><a href="https://dify.ai/pricing">本次档案更新证据</a> · <a href="https://cloud.dify.ai/">云版控制台</a></p>
+  <p><strong>官方证据：</strong><a href="https://dify.ai/pricing">定价页</a> · <a href="https://cloud.dify.ai/">云版控制台</a></p>
   <p><strong>有效期：</strong><strong>Sandbox 的 200 条不带「/ month」</strong>（同页 Professional 写 5,000 message credits / month、Team 写 10,000 / month）——按官方措辞是一次性体验额度，不是月度额度</p>
   <p><strong>前置条件：</strong>注册 cloud.dify.ai 账号即可</p>
   <h3>免费模型与限速</h3><ul><li>基础模型 —— 200 AI credits 一次性额度；按模型类型消耗（用量因模型而异）；用尽后可使用自己的 API Key，按提供商费率计费</li></ul>

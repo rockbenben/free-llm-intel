@@ -143,6 +143,7 @@
 }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 64px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
   margin: 0;
   background: var(--bg);
@@ -382,11 +383,13 @@ table.data td code {
   padding-top: env(safe-area-inset-top, 0px);
 }
 .topbar-inner {
+  position: relative;
   display: flex; align-items: center; gap: var(--sp-12);
   min-height: 52px; padding-block: var(--sp-6);
 }
 .brand-link {
-  display: inline-flex; align-items: center; gap: var(--sp-8);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-8);
+  min-width: 34px; min-height: 34px;
   color: var(--fg); font-weight: 700; font-size: var(--fs-base);
   letter-spacing: -0.015em; white-space: nowrap; flex: 0 0 auto;
   touch-action: manipulation; transition: color 140ms ease;
@@ -477,6 +480,12 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
   .nav-links a { padding: var(--sp-4) var(--sp-6); font-size: var(--fs-sm); min-height: 36px; }
   .topbar-tools { gap: var(--sp-2); }
   .icon-btn { min-width: 30px; min-height: 36px; padding: var(--sp-4); }
+  .nav-rss { position: static; }
+  .nav-rss-panel {
+    inset-inline: max(var(--sp-12), env(safe-area-inset-left)) max(var(--sp-12), env(safe-area-inset-right));
+    top: calc(100% + var(--sp-4));
+    width: auto;
+  }
   .footer-links a { display: inline-flex; align-items: center; min-height: 34px; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -594,7 +603,7 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
     <span>最近核查：2026-12-05</span>
   </div>
   <p><strong>账户额度：</strong><strong>Trial Key 免费</strong>：官方定价页原文 “API calls made from a Trial API key are free”，邮箱注册、免信用卡；但<strong>禁止用于生产或商业用途</strong>（“not permitted to be used for production or commercial purposes”），生产 key 按量计费</p>
-  <p><strong>官方证据：</strong><a href="https://docs.cohere.com/docs/rate-limits">本次档案更新证据</a> · <a href="https://cohere.com/pricing">本次档案更新证据</a> · <a href="https://dashboard.cohere.com/api-keys">API Key 控制台直达</a> · <a href="https://cohere.com/">官方主页</a></p>
+  <p><strong>官方证据：</strong><a href="https://dashboard.cohere.com/api-keys">API Key 控制台直达</a> · <a href="https://cohere.com/">官方主页</a> · <a href="https://cohere.com/pricing">定价页</a> · <a href="https://docs.cohere.com/docs/rate-limits">速率限制文档</a></p>
   <p><strong>有效期：</strong>每月 1 日重置 1,000 次</p>
   <p><strong>前置条件：</strong>邮箱注册即可，免信用卡；Trial Key 仅限非商用开发测试</p>
   <h3>免费模型与限速</h3><ul><li><code>Command A+</code>、<code>Command A Reasoning</code>、<code>Command A Translate</code>、<code>Command A Vision</code>、<code>Command A</code>、<code>Command R+</code>、<code>Command R</code>、<code>Command R7B</code>、<code>North Mini Code</code> —— Trial Key <strong>每月 1,000 次调用免费</strong>，Chat 端点 Trial 速率 <strong>20 req/min</strong></li><li><code>Embed</code> —— 文本 Trial 速率 <strong>2,000 inputs/min</strong>，图像 <code>Embed (Images)</code> Trial 速率 <strong>5 inputs/min</strong>，<code>EmbedJob</code> <strong>5 req/min</strong></li><li><code>Rerank</code> —— Trial 速率 <strong>10 req/min</strong></li><li><code>Audio Transcriptions</code> —— Trial 速率 <strong>5 req/min</strong></li><li><code>Parse</code> / <code>Default</code> —— Trial 速率 <strong>500 req/min</strong>；<code>Tokenize</code> —— Trial 速率 <strong>100 req/min</strong></li></ul>

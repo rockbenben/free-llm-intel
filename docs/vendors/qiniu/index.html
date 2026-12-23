@@ -143,6 +143,7 @@
 }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 64px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
   margin: 0;
   background: var(--bg);
@@ -382,11 +383,13 @@ table.data td code {
   padding-top: env(safe-area-inset-top, 0px);
 }
 .topbar-inner {
+  position: relative;
   display: flex; align-items: center; gap: var(--sp-12);
   min-height: 52px; padding-block: var(--sp-6);
 }
 .brand-link {
-  display: inline-flex; align-items: center; gap: var(--sp-8);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-8);
+  min-width: 34px; min-height: 34px;
   color: var(--fg); font-weight: 700; font-size: var(--fs-base);
   letter-spacing: -0.015em; white-space: nowrap; flex: 0 0 auto;
   touch-action: manipulation; transition: color 140ms ease;
@@ -477,6 +480,12 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
   .nav-links a { padding: var(--sp-4) var(--sp-6); font-size: var(--fs-sm); min-height: 36px; }
   .topbar-tools { gap: var(--sp-2); }
   .icon-btn { min-width: 30px; min-height: 36px; padding: var(--sp-4); }
+  .nav-rss { position: static; }
+  .nav-rss-panel {
+    inset-inline: max(var(--sp-12), env(safe-area-inset-left)) max(var(--sp-12), env(safe-area-inset-right));
+    top: calc(100% + var(--sp-4));
+    width: auto;
+  }
   .footer-links a { display: inline-flex; align-items: center; min-height: 34px; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -594,7 +603,7 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
     <span>最近核查：2026-12-17</span>
   </div>
   <p><strong>账户额度：</strong>活动期每日免费 Token 额度：已实名认证用户每日 <strong>1 亿 Token</strong>；任意一笔大于 100 元且已到账的充值（多笔不累计）后提升至每日 <strong>10 亿 Token</strong>；每日 00:00 重置、当日未用不结转；按输入+输出 Token 计量（缓存命中输入也计入）；不扣减账户余额、资源包、订阅额度或积分</p>
-  <p><strong>官方证据：</strong><a href="https://www.qiniu.com/ai/free-models/conatus-2026">本次档案更新证据</a> · <a href="https://www.qiniu.com/ai">七牛云 AI 大模型页</a> · <a href="https://portal.qiniu.com/">控制台（额度查询 / API Key）</a></p>
+  <p><strong>官方证据：</strong><a href="https://www.qiniu.com/ai/free-models/conatus-2026">Conatus Free 活动页（额度与规则全文）</a> · <a href="https://www.qiniu.com/ai">七牛云 AI 大模型页</a> · <a href="https://portal.qiniu.com/">控制台（额度查询 / API Key）</a></p>
   <p><strong>有效期：</strong>2026-10-24 00:00 至 2026-12-31 23:59（北京时间）；结束后停止调用，不自动转付费、不自动切换其他模型</p>
   <p><strong>前置条件：</strong>七牛云账号登录 + 实名认证；每日 10 亿档另需任意一笔大于 100 元已到账充值（多笔不累计）</p>
   <h3>免费模型与限速</h3><ul><li><strong>qiniu/conatus-free</strong> —— 聚合多种顶级模型的统一入口（活动期对外只展示这一模型标识）；1M 上下文 / 128K 最大输出；支持工具调用、深度思考、图像理解、结构化输出</li></ul>

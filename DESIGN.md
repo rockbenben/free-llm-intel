@@ -48,44 +48,44 @@ colors:
 typography:
   display-xl:
     fontFamily: 'system-ui + PingFang SC / Microsoft YaHei 兜底'
-    fontSize: 24px
+    fontSize: 1.5rem
     fontWeight: 700
     lineHeight: 1.3
     letterSpacing: -0.2px
   heading-xl:
     fontFamily: '同上'
-    fontSize: 22px
+    fontSize: 1.375rem
     fontWeight: 700
     lineHeight: 1.25
     letterSpacing: -0.3px
   heading-lg:
     fontFamily: '同上'
-    fontSize: 17px
+    fontSize: 1.0625rem
     fontWeight: 700
     lineHeight: 1.4
   body-base:
     fontFamily: '同上'
-    fontSize: 15px
+    fontSize: 0.9375rem
     fontWeight: 400
     lineHeight: 1.6
   body-md:
     fontFamily: '同上'
-    fontSize: 14px
+    fontSize: 0.875rem
     fontWeight: 400
     lineHeight: 1.6
   label-sm:
     fontFamily: '同上'
-    fontSize: 13px
+    fontSize: 0.8125rem
     fontWeight: 400
     lineHeight: 1.5
   caption-xs:
     fontFamily: '同上'
-    fontSize: 12px
+    fontSize: 0.75rem
     fontWeight: 400
     lineHeight: 1.5
   code-sm:
     fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'
-    fontSize: 12px
+    fontSize: 0.75rem
     fontWeight: 400
     lineHeight: 1.5
 spacing:

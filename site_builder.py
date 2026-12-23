@@ -326,11 +326,13 @@ _FRAME_CSS = """
   padding-top: env(safe-area-inset-top, 0px);
 }
 .topbar-inner {
+  position: relative;
   display: flex; align-items: center; gap: var(--sp-12);
   min-height: 52px; padding-block: var(--sp-6);
 }
 .brand-link {
-  display: inline-flex; align-items: center; gap: var(--sp-8);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-8);
+  min-width: 34px; min-height: 34px;
   color: var(--fg); font-weight: 700; font-size: var(--fs-base);
   letter-spacing: -0.015em; white-space: nowrap; flex: 0 0 auto;
   touch-action: manipulation; transition: color 140ms ease;
@@ -421,6 +423,12 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
   .nav-links a { padding: var(--sp-4) var(--sp-6); font-size: var(--fs-sm); min-height: 36px; }
   .topbar-tools { gap: var(--sp-2); }
   .icon-btn { min-width: 30px; min-height: 36px; padding: var(--sp-4); }
+  .nav-rss { position: static; }
+  .nav-rss-panel {
+    inset-inline: max(var(--sp-12), env(safe-area-inset-left)) max(var(--sp-12), env(safe-area-inset-right));
+    top: calc(100% + var(--sp-4));
+    width: auto;
+  }
   .footer-links a { display: inline-flex; align-items: center; min-height: 34px; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -559,6 +567,7 @@ _SHARED_CSS = """
 }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 64px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
   margin: 0;
   background: var(--bg);
@@ -2147,14 +2156,23 @@ _TIER_LABELS = {
 
 
 def _official_links(row: dict) -> list[tuple[str, str]]:
-    result = []
-    for pair in [("本次档案更新证据", url) for url in row.get("evidence_urls") or []] + list(row.get("links") or []):
+    result: list[tuple[str, str]] = []
+    seen_urls: set[str] = set()
+    for pair in list(row.get("links") or []):
         if not isinstance(pair, (tuple, list)) or len(pair) != 2:
             continue
         label, url = pair
-        if isinstance(url, str) and re.match(r"^https?://[^/\s]+", url, re.I):
-            if not any(u == url for _, u in result):
-                result.append((str(label), url))
+        if isinstance(url, str) and re.match(r"^https?://[^/\s]+", url, re.I) and url not in seen_urls:
+            seen_urls.add(url)
+            result.append((str(label), url))
+    extra_evidence = [
+        url for url in (row.get("evidence_urls") or [])
+        if isinstance(url, str) and re.match(r"^https?://[^/\s]+", url, re.I) and url not in seen_urls
+    ]
+    for idx, url in enumerate(extra_evidence, 1):
+        seen_urls.add(url)
+        label = "本次档案更新证据" if len(extra_evidence) == 1 else f"本次档案更新证据 {idx}"
+        result.append((label, url))
     return result
 
 

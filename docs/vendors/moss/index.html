@@ -143,6 +143,7 @@
 }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 64px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
   margin: 0;
   background: var(--bg);
@@ -382,11 +383,13 @@ table.data td code {
   padding-top: env(safe-area-inset-top, 0px);
 }
 .topbar-inner {
+  position: relative;
   display: flex; align-items: center; gap: var(--sp-12);
   min-height: 52px; padding-block: var(--sp-6);
 }
 .brand-link {
-  display: inline-flex; align-items: center; gap: var(--sp-8);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-8);
+  min-width: 34px; min-height: 34px;
   color: var(--fg); font-weight: 700; font-size: var(--fs-base);
   letter-spacing: -0.015em; white-space: nowrap; flex: 0 0 auto;
   touch-action: manipulation; transition: color 140ms ease;
@@ -477,6 +480,12 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
   .nav-links a { padding: var(--sp-4) var(--sp-6); font-size: var(--fs-sm); min-height: 36px; }
   .topbar-tools { gap: var(--sp-2); }
   .icon-btn { min-width: 30px; min-height: 36px; padding: var(--sp-4); }
+  .nav-rss { position: static; }
+  .nav-rss-panel {
+    inset-inline: max(var(--sp-12), env(safe-area-inset-left)) max(var(--sp-12), env(safe-area-inset-right));
+    top: calc(100% + var(--sp-4));
+    width: auto;
+  }
   .footer-links a { display: inline-flex; align-items: center; min-height: 34px; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -594,7 +603,7 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
     <span>最近核查：2026-12-20</span>
   </div>
   <p><strong>账户额度：</strong>官方公开文档未见账户级注册赠金说明；模型限免见「免费模型与额度」</p>
-  <p><strong>官方证据：</strong><a href="https://platform.moss.cn/docs/models">本次档案更新证据</a> · <a href="https://platform.moss.cn/docs/errors-and-limits/limits">本次档案更新证据</a> · <a href="https://platform.moss.cn/docs/models/nex-n2.6">Nex-N2.6 计费公告与价格</a> · <a href="https://platform.mosi.cn/">MOSS 开放平台</a> · <a href="https://platform.moss.cn/docs/getting-started/quickstart">快速开始（API Key 与接入示例）</a></p>
+  <p><strong>官方证据：</strong><a href="https://platform.moss.cn/docs/models">模型列表（官方全文，含计费标准）</a> · <a href="https://platform.moss.cn/docs/models/nex-n2.6">Nex-N2.6 计费公告与价格</a> · <a href="https://platform.mosi.cn/">MOSS 开放平台</a> · <a href="https://platform.moss.cn/docs/getting-started/quickstart">快速开始（API Key 与接入示例）</a> · <a href="https://platform.moss.cn/docs/errors-and-limits/limits">请求限制</a></p>
   <p><strong>有效期：</strong>MOSS-VL 系列模型将于 12 月 21 日 15:00 恢复计费；MOSS-MOVA-1.1 于 12 月 22 日 15:00 上线并限时免费；MOSS-Live 1.1 预计限免至 12 月 21 日 15:00。</p>
   <p><strong>前置条件：</strong>注册 MOSS 开放平台账号并创建 API Key（<code>sk-</code> 开头），控制台获取；调用带 <code>Authorization: Bearer &lt;key&gt;</code></p>
   <h3>免费模型与限速</h3><ul><li><strong>限时免费 0 积分</strong>：<code>moss-live-1.1</code>（实时音视频对话模型，支持边听边说、主动视觉与待机唤醒，WebSocket <code>/v1/realtime</code> 或 WebRTC，¥0 / 分钟＝0 积分 / 分钟；预计限免至 12 月 21 日 15:00）、<code>moss-vl-1.0</code>（Beta，限时免费 0 积分，预计于 12 月 21 日 15:00 恢复计费；文本指令和图片／视频转为文本，<code>POST /v1/responses</code>）、<code>moss-vl-realtime-1.0</code>（Beta，限时免费 0 积分，预计于 12 月 21 日 15:00 恢复计费；连续图片帧和文本转为增量文本，WebSocket <code>/v1/realtime</code>）、<code>MOSS-MOVA-1.1</code>（文生与首尾帧音视频同步生成，限时免费）</li></ul>

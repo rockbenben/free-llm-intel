@@ -160,15 +160,6 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     max-width: 1120px; margin: 0 auto;
     padding: var(--sp-16) max(var(--sp-20), env(safe-area-inset-right, 0px)) max(var(--sp-48), env(safe-area-inset-bottom, 0px)) max(var(--sp-20), env(safe-area-inset-left, 0px));
   }
-  .top { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--sp-16); flex-wrap: wrap; }
-  h1 {
-    margin: 0 0 var(--sp-6); font-size: var(--fs-2xl); line-height: 1.25;
-    letter-spacing: -0.2px; text-wrap: balance;
-  }
-  .lede {
-    margin: 0; color: var(--muted); max-width: 760px;
-    font-size: var(--fs-md); line-height: 1.55; text-wrap: pretty;
-  }
   .btn {
     appearance: none; display: inline-flex; align-items: center; justify-content: center;
     gap: var(--sp-6); padding: var(--sp-6) var(--sp-12);
@@ -329,22 +320,16 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     h1 { font-size: var(--fs-xl); }
   }
   @media (max-width: 640px) {
-    .tools-inner { padding: var(--sp-8) var(--sp-12); }
     .wrap { padding: var(--sp-12) var(--sp-12) var(--sp-32); }
-    .lede { font-size: var(--fs-sm); line-height: 1.5; }
     .content { padding: var(--sp-16); }
     .content-head { padding-bottom: var(--sp-12); margin-bottom: var(--sp-16); }
     .content-head h2 { font-size: var(--fs-lg); }
-  }
-  @media (max-width: 440px) {
-    .back-detail { display: none; }
-    .tools-actions .btn { padding: var(--sp-6) var(--sp-8); }
   }
   @media (pointer: coarse) {
     .btn, .seg button { min-height: 36px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .btn, .back-link, .issue { transition: none; }
+    .btn, .issue { transition: none; }
   }
   @media (forced-colors: active) {
     .issue[aria-current="true"] { border: 2px solid Highlight; }
@@ -380,11 +365,13 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   padding-top: env(safe-area-inset-top, 0px);
 }
 .topbar-inner {
+  position: relative;
   display: flex; align-items: center; gap: var(--sp-12);
   min-height: 52px; padding-block: var(--sp-6);
 }
 .brand-link {
-  display: inline-flex; align-items: center; gap: var(--sp-8);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-8);
+  min-width: 34px; min-height: 34px;
   color: var(--fg); font-weight: 700; font-size: var(--fs-base);
   letter-spacing: -0.015em; white-space: nowrap; flex: 0 0 auto;
   touch-action: manipulation; transition: color 140ms ease;
@@ -475,6 +462,12 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
   .nav-links a { padding: var(--sp-4) var(--sp-6); font-size: var(--fs-sm); min-height: 36px; }
   .topbar-tools { gap: var(--sp-2); }
   .icon-btn { min-width: 30px; min-height: 36px; padding: var(--sp-4); }
+  .nav-rss { position: static; }
+  .nav-rss-panel {
+    inset-inline: max(var(--sp-12), env(safe-area-inset-left)) max(var(--sp-12), env(safe-area-inset-right));
+    top: calc(100% + var(--sp-4));
+    width: auto;
+  }
   .footer-links a { display: inline-flex; align-items: center; min-height: 34px; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -571,7 +564,7 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
 })();
 </script>
 <!-- FRAME-HEADER:END -->
-<span class="sr-only" id="copy-status" role="status"></span>
+<span class="sr-only" id="copy-status" role="status" aria-live="polite"></span>
 <div class="wrap">
   <h1 class="sr-only">LLM 情报周报与月报</h1>
   <main class="layout" id="main-content" tabindex="-1">
@@ -635,9 +628,10 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
     body: document.getElementById('issue-body'),
     raw: document.getElementById('raw-link'),
     copy: document.getElementById('copy-md'),
+    rssCopy: document.getElementById('copy-btn'),
+    rssUrl: document.getElementById('feed-url'),
     themeBtn: document.getElementById('theme-btn'),
-    themeIcon: document.getElementById('theme-icon'),
-    themeLabel: document.getElementById('theme-label')
+    themeIcon: document.getElementById('theme-icon')
   };
 
   var themeMedia = window.matchMedia('(prefers-color-scheme: dark)');
@@ -839,6 +833,10 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
       frag.appendChild(li);
     });
     els.list.replaceChildren(frag);
+    var activeBtn = els.list.querySelector('.issue[aria-current="true"]');
+    if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
+      activeBtn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
   }
 
   function setUrl(kind, period, push) {
@@ -861,6 +859,7 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
     renderList();
     setUrl(kind, period, push);
     els.title.textContent = row.title;
+    document.title = row.title + ' · free-llm-intel';
     els.raw.href = row.path;
     setBodyStatus('正在加载报告…', false);
     fetch(row.path, { cache: 'no-cache' }).then(function (response) {
@@ -884,36 +883,27 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
     select(kind, rows[0].period, true);
   });
 
-  var copyTimer = null;
+  var copyTimers = new WeakMap();
   var lastCopyMsg = '';
-  els.copy.addEventListener('click', function () {
-    if (!state.raw) return;
-    // 复制给外发用的正文：frontmatter 是站点元数据，粘进公众号 / Markdown 编辑器只会添乱。
-    var body = state.raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '');
+  function copyTextWithFeedback(text, btn, defaultLabel, announce) {
     var status = document.getElementById('copy-status');
     var done = function () {
-      clearTimeout(copyTimer);
-      els.copy.textContent = '已复制';
+      clearTimeout(copyTimers.get(btn));
+      btn.textContent = '已复制';
       if (status) {
-        var msg = 'Markdown 正文已复制到剪贴板';
-        if (msg === lastCopyMsg) msg += '\u00A0';
+        var msg = announce === lastCopyMsg ? announce + '\u00A0' : announce;
         lastCopyMsg = msg;
         status.textContent = msg;
       }
-      copyTimer = setTimeout(function () {
-        els.copy.textContent = '复制 Markdown';
+      copyTimers.set(btn, setTimeout(function () {
+        btn.textContent = defaultLabel;
         if (status) status.textContent = '';
-      }, 1500);
+      }, 1500));
     };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(body).then(done, fallback);
-    } else {
-      fallback();
-    }
     function fallback() {
       var prev = document.activeElement;
       var area = document.createElement('textarea');
-      area.value = body;
+      area.value = text;
       area.setAttribute('readonly', '');
       area.style.cssText = 'position:fixed;inset-block-start:0;opacity:0';
       document.body.append(area);
@@ -922,7 +912,24 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
       area.remove();
       if (prev && typeof prev.focus === 'function') prev.focus({ preventScroll: true });
     }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+  }
+  els.copy.addEventListener('click', function () {
+    if (!state.raw) return;
+    // 复制给外发用的正文：frontmatter 是站点元数据，粘进公众号 / Markdown 编辑器只会添乱。
+    var body = state.raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '');
+    copyTextWithFeedback(body, els.copy, '复制 Markdown', 'Markdown 正文已复制到剪贴板');
   });
+  if (els.rssCopy && els.rssUrl) {
+    els.rssCopy.addEventListener('click', function () {
+      var text = (els.rssUrl.textContent || '').trim();
+      if (text) copyTextWithFeedback(text, els.rssCopy, '复制地址', '订阅地址已复制到剪贴板');
+    });
+  }
 
   window.addEventListener('popstate', function () {
     var params = new URLSearchParams(location.search);

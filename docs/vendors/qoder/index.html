@@ -143,6 +143,7 @@
 }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 64px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
   margin: 0;
   background: var(--bg);
@@ -382,11 +383,13 @@ table.data td code {
   padding-top: env(safe-area-inset-top, 0px);
 }
 .topbar-inner {
+  position: relative;
   display: flex; align-items: center; gap: var(--sp-12);
   min-height: 52px; padding-block: var(--sp-6);
 }
 .brand-link {
-  display: inline-flex; align-items: center; gap: var(--sp-8);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-8);
+  min-width: 34px; min-height: 34px;
   color: var(--fg); font-weight: 700; font-size: var(--fs-base);
   letter-spacing: -0.015em; white-space: nowrap; flex: 0 0 auto;
   touch-action: manipulation; transition: color 140ms ease;
@@ -477,6 +480,12 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
   .nav-links a { padding: var(--sp-4) var(--sp-6); font-size: var(--fs-sm); min-height: 36px; }
   .topbar-tools { gap: var(--sp-2); }
   .icon-btn { min-width: 30px; min-height: 36px; padding: var(--sp-4); }
+  .nav-rss { position: static; }
+  .nav-rss-panel {
+    inset-inline: max(var(--sp-12), env(safe-area-inset-left)) max(var(--sp-12), env(safe-area-inset-right));
+    top: calc(100% + var(--sp-4));
+    width: auto;
+  }
   .footer-links a { display: inline-flex; align-items: center; min-height: 34px; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -594,7 +603,7 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
     <span>最近核查：2026-12-03</span>
   </div>
   <p><strong>账户额度：</strong>符合资格的新用户可领取一次 <strong>14 天 Pro 试用，含 300 Credits</strong>。自 2026-11-19 起，<strong>每日 100 Credits 活动仅向 Pro 试用和个人付费用户开放</strong>，每天 10:00 开窗，需手动领取，每份奖励自领取起 30 天内有效。</p>
-  <p><strong>官方证据：</strong><a href="https://docs.qoder.com/events/100credits.md">本次档案更新证据</a> · <a href="https://docs.qoder.com/account/pricing.md">本次档案更新证据</a> · <a href="https://docs.qoder.com/account/pricing">定价与额度文档（含免费层表）</a> · <a href="https://docs.qoder.com/events/100credits">每日 100 Credits 活动页</a> · <a href="https://qoder.com/">官网</a></p>
+  <p><strong>官方证据：</strong><a href="https://docs.qoder.com/account/pricing">定价与额度文档（含免费层表）</a> · <a href="https://docs.qoder.com/events/100credits">每日 100 Credits 活动页</a> · <a href="https://qoder.com/">官网</a> · <a href="https://docs.qoder.com/events/100credits.md">本次档案更新证据 1</a> · <a href="https://docs.qoder.com/account/pricing.md">本次档案更新证据 2</a></p>
   <p><strong>有效期：</strong>Pro 试用期 14 天（赠 300 Credits）；试用期内领取的每日 100 Credits 自领取日 30 天内有效（未过期结转后续天，试用到期后已领取的仍可继续使用至 30 天期满）；订阅方案的 Credits 仅当前订阅周期有效</p>
   <p><strong>前置条件：</strong>注册 Qoder 账号（GitHub / Google 等 OAuth）；14 天 Pro 试用资格需审核（桌面端/IDE/CLI 等首次登录自动发放，移动端需在首登弹窗领取）</p>
   <h3>免费模型与限速</h3><ul><li>基础模型 —— Free 档受每日及每月消息条数限制，含有限补全与 NES，也支持 BYOK</li><li>高级（premium）模型 —— 需消耗 Credits；符合资格的新用户可试用 Pro 14 天，含 300 Credits</li></ul>

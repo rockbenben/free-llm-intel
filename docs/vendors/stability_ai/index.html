@@ -143,6 +143,7 @@
 }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 64px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
   margin: 0;
   background: var(--bg);
@@ -382,11 +383,13 @@ table.data td code {
   padding-top: env(safe-area-inset-top, 0px);
 }
 .topbar-inner {
+  position: relative;
   display: flex; align-items: center; gap: var(--sp-12);
   min-height: 52px; padding-block: var(--sp-6);
 }
 .brand-link {
-  display: inline-flex; align-items: center; gap: var(--sp-8);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-8);
+  min-width: 34px; min-height: 34px;
   color: var(--fg); font-weight: 700; font-size: var(--fs-base);
   letter-spacing: -0.015em; white-space: nowrap; flex: 0 0 auto;
   touch-action: manipulation; transition: color 140ms ease;
@@ -477,6 +480,12 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
   .nav-links a { padding: var(--sp-4) var(--sp-6); font-size: var(--fs-sm); min-height: 36px; }
   .topbar-tools { gap: var(--sp-2); }
   .icon-btn { min-width: 30px; min-height: 36px; padding: var(--sp-4); }
+  .nav-rss { position: static; }
+  .nav-rss-panel {
+    inset-inline: max(var(--sp-12), env(safe-area-inset-left)) max(var(--sp-12), env(safe-area-inset-right));
+    top: calc(100% + var(--sp-4));
+    width: auto;
+  }
   .footer-links a { display: inline-flex; align-items: center; min-height: 34px; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -594,7 +603,7 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
     <span>最近核查：2026-12-17</span>
   </div>
   <p><strong>账户额度：</strong>新账号赠送 <strong>25 积分</strong>（官方 API 定价页原文：<strong>“Get started with 25 free credits”</strong>，可在账户页查看余额，用完即止）；开源权重自托管为零成本长期路径</p>
-  <p><strong>官方证据：</strong><a href="https://docs.stability.ai/pricing">本次档案更新证据</a> · <a href="https://stability.ai/license">本次档案更新证据</a> · <a href="https://stability.ai/stable-image">Stable Image 模型页</a></p>
+  <p><strong>官方证据：</strong><a href="https://docs.stability.ai/pricing">API 定价（25 free credits 说明）</a> · <a href="https://stability.ai/license">社区许可协议</a> · <a href="https://stability.ai/stable-image">Stable Image 模型页</a></p>
   <p><strong>有效期：</strong>赠送积分用完即止（以账户页显示为准）</p>
   <p><strong>前置条件：</strong>API 需注册平台账号；开源权重自行下载部署</p>
   <h3>免费模型与限速</h3><ul><li><code>Stable Audio 3.0</code> —— 8 积分，使用 fine_tunes 中的每个 Signature Model 另加 2 积分</li><li>Signature Models 数据集 profiling 与 checkpoint finalizing —— 免费</li></ul>

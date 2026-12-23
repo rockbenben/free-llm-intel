@@ -143,6 +143,7 @@
 }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 64px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
   margin: 0;
   background: var(--bg);
@@ -382,11 +383,13 @@ table.data td code {
   padding-top: env(safe-area-inset-top, 0px);
 }
 .topbar-inner {
+  position: relative;
   display: flex; align-items: center; gap: var(--sp-12);
   min-height: 52px; padding-block: var(--sp-6);
 }
 .brand-link {
-  display: inline-flex; align-items: center; gap: var(--sp-8);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-8);
+  min-width: 34px; min-height: 34px;
   color: var(--fg); font-weight: 700; font-size: var(--fs-base);
   letter-spacing: -0.015em; white-space: nowrap; flex: 0 0 auto;
   touch-action: manipulation; transition: color 140ms ease;
@@ -477,6 +480,12 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
   .nav-links a { padding: var(--sp-4) var(--sp-6); font-size: var(--fs-sm); min-height: 36px; }
   .topbar-tools { gap: var(--sp-2); }
   .icon-btn { min-width: 30px; min-height: 36px; padding: var(--sp-4); }
+  .nav-rss { position: static; }
+  .nav-rss-panel {
+    inset-inline: max(var(--sp-12), env(safe-area-inset-left)) max(var(--sp-12), env(safe-area-inset-right));
+    top: calc(100% + var(--sp-4));
+    width: auto;
+  }
   .footer-links a { display: inline-flex; align-items: center; min-height: 34px; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -594,7 +603,7 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
     <span>最近核查：2026-12-20</span>
   </div>
   <p><strong>账户额度：</strong>免费层 <strong>每月 200 次请求</strong>（官方定价页 “200 req free every month”），邮箱注册取 Key、按月重置；付费为按量充值 <strong>$10 起</strong>（From $10），新用户 <strong>首次充值额外送 $5</strong>（First top-up +$5 free）——并无随工具附带的每月 $10 免费算力额度</p>
-  <p><strong>官方证据：</strong><a href="https://www.morphllm.com/pricing">本次档案更新证据</a> · <a href="https://www.morphllm.com/">本次档案更新证据</a></p>
+  <p><strong>官方证据：</strong><a href="https://www.morphllm.com/pricing">定价页（免费层说明）</a> · <a href="https://www.morphllm.com/">官方主页</a></p>
   <p><strong>有效期：</strong>免费层<strong>按月重置</strong></p>
   <p><strong>前置条件：</strong>邮箱注册获取 API Key</p>
   <h3>免费模型与限速</h3><ul><li>托管开源模型（OpenAI 兼容）：<code>morph-ergo</code>（Amazon Ergo，1.1T MoE、55B 激活、1M 上下文，推理不可关闭；$1.00 输入 / $0.03 缓存 / $3.00 输出每 1M）、<code>morph-ergo-abliterated</code>（Amazon Ergo Abliterated，共享 B300 集群上的 rank-2 LoRA；$2.00 输入 / $0.06 缓存 / $6.00 输出每 1M，Abliterated 需审批）、<code>morph-kimik31</code>（Kimi K3.1 Pro，1M 上下文）、<code>morph-kimik3-abliterated</code>（Kimi K3.1 Pro Abliterated，1M，标注 Gated 需申请）、<code>morph-glm53-744b</code>（GLM-5.3 744B，1M）、<code>morph-glm53flash</code>（GLM-5.3-Flash，1M）、<code>morph-dsv41flash</code>、<code>morph-dsv41flash-1017</code>、<code>morph-dsv41flash-abliterated</code>（DeepSeek V4.1 Flash，1M，其中 Abliterated 标注 Gated 需申请） —— 免费层 <strong>每月 200 次请求</strong>（200 req free every month，按月重置）；另有 Ultra 订阅 <strong>$200/月不限量</strong>（“Unlimited. $200/mo.”）</li><li>专用 API：Fast Apply <code>morph-v3-fast</code>（$0.80 输入 / $1.20 输出每 1M，262K）、<code>morph-v3-large</code>（$0.90 输入 / $1.90 输出每 1M，262K）、WarpGrep <code>morph-warp-grep-v2</code>（$0.80/100K，Pro 1M）、Compact <code>morph-compact</code>（$0.20 输入 / $0.50 输出每 1M，1M）、System One <code>reflex</code>（$0.042 输入 / $0.002 cached 每 1M，64K）、Router <code>morph-router</code>（$0.005/次）、语音转文字 <code>morph-transcribe</code>（$4.00 输入 / $0.00 输出每 1M，1 小时音频；音频按输入 token 计费，每音频小时 45,000 token，输出免费）、实时流式 <code>morph-transcribe-live</code>（$4.40 输入 / $0.00 输出每 1M，实时；音频按输入 token 计费，每音频小时 45,000 token） —— 均按量单独计价，无独立的每月免费算力额度</li></ul>

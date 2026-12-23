@@ -143,6 +143,7 @@
 }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 64px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
   margin: 0;
   background: var(--bg);
@@ -382,11 +383,13 @@ table.data td code {
   padding-top: env(safe-area-inset-top, 0px);
 }
 .topbar-inner {
+  position: relative;
   display: flex; align-items: center; gap: var(--sp-12);
   min-height: 52px; padding-block: var(--sp-6);
 }
 .brand-link {
-  display: inline-flex; align-items: center; gap: var(--sp-8);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-8);
+  min-width: 34px; min-height: 34px;
   color: var(--fg); font-weight: 700; font-size: var(--fs-base);
   letter-spacing: -0.015em; white-space: nowrap; flex: 0 0 auto;
   touch-action: manipulation; transition: color 140ms ease;
@@ -477,6 +480,12 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
   .nav-links a { padding: var(--sp-4) var(--sp-6); font-size: var(--fs-sm); min-height: 36px; }
   .topbar-tools { gap: var(--sp-2); }
   .icon-btn { min-width: 30px; min-height: 36px; padding: var(--sp-4); }
+  .nav-rss { position: static; }
+  .nav-rss-panel {
+    inset-inline: max(var(--sp-12), env(safe-area-inset-left)) max(var(--sp-12), env(safe-area-inset-right));
+    top: calc(100% + var(--sp-4));
+    width: auto;
+  }
   .footer-links a { display: inline-flex; align-items: center; min-height: 34px; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -594,7 +603,7 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
     <span>最近核查：2026-12-12</span>
   </div>
   <p><strong>账户额度：</strong>Developer Program 开放 NIM 端点用于原型开发、测试、研究和评估；NVIDIA AI Enterprise 90 天评估属于独立试用。</p>
-  <p><strong>官方证据：</strong><a href="https://build.nvidia.com/">本次档案更新证据</a> · <a href="https://build.nvidia.com/models?filters=nimType%3Anim_type_preview">免费端点目录（Free Endpoint 筛选）</a> · <a href="https://docs.api.nvidia.com/nim/reference/llm-apis">API 模型目录</a> · <a href="https://docs.api.nvidia.com/nim/docs/product">开发者与 Enterprise 评估区别</a> · <a href="https://developer.nvidia.com/legal/terms">开发者条款</a></p>
+  <p><strong>官方证据：</strong><a href="https://build.nvidia.com/">体验中心</a> · <a href="https://build.nvidia.com/models?filters=nimType%3Anim_type_preview">免费端点目录（Free Endpoint 筛选）</a> · <a href="https://docs.api.nvidia.com/nim/reference/llm-apis">API 模型目录</a> · <a href="https://docs.api.nvidia.com/nim/docs/product">开发者与 Enterprise 评估区别</a> · <a href="https://developer.nvidia.com/legal/terms">开发者条款</a></p>
   <p><strong>有效期：</strong>按免费开发者计划及端点条款使用；Enterprise 评估另有 90 天期限</p>
   <p><strong>前置条件：</strong>注册 NVIDIA 开发者账号</p>
   <h3>免费模型与限速</h3><ul><li>免费端点目录（官方 <code>Free Endpoint</code> 筛选，实测 <strong>45 个</strong>）：<a href="https://build.nvidia.com/models?filters=nimType%3Anim_type_preview" target="_blank" rel="noopener noreferrer">build.nvidia.com/models（Free Endpoint 筛选）</a> —— 含 <code>nvidia/nemotron-3-ultra-550b-a55b</code>、<code>nemotron-3.5-super-vl-120b-a12b</code>、<code>nemotron-3.5-lightning-30b-a3b</code>、<code>deepseek-ai/deepseek-v4.1-flash</code>、<code>mistralai/mistral-large-4</code>、Step 5 Preview 等；单模型限速最高约 <strong>40 RPM</strong>，不按 token 计费</li><li><strong>免费端点按用户量共享容量</strong>：高峰期排队、响应明显变慢（官方未承诺可用性），适合试用与轻量调用，不建议压生产流量</li></ul>

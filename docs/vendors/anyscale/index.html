@@ -143,6 +143,7 @@
 }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 64px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
   margin: 0;
   background: var(--bg);
@@ -382,11 +383,13 @@ table.data td code {
   padding-top: env(safe-area-inset-top, 0px);
 }
 .topbar-inner {
+  position: relative;
   display: flex; align-items: center; gap: var(--sp-12);
   min-height: 52px; padding-block: var(--sp-6);
 }
 .brand-link {
-  display: inline-flex; align-items: center; gap: var(--sp-8);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-8);
+  min-width: 34px; min-height: 34px;
   color: var(--fg); font-weight: 700; font-size: var(--fs-base);
   letter-spacing: -0.015em; white-space: nowrap; flex: 0 0 auto;
   touch-action: manipulation; transition: color 140ms ease;
@@ -477,6 +480,12 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
   .nav-links a { padding: var(--sp-4) var(--sp-6); font-size: var(--fs-sm); min-height: 36px; }
   .topbar-tools { gap: var(--sp-2); }
   .icon-btn { min-width: 30px; min-height: 36px; padding: var(--sp-4); }
+  .nav-rss { position: static; }
+  .nav-rss-panel {
+    inset-inline: max(var(--sp-12), env(safe-area-inset-left)) max(var(--sp-12), env(safe-area-inset-right));
+    top: calc(100% + var(--sp-4));
+    width: auto;
+  }
   .footer-links a { display: inline-flex; align-items: center; min-height: 34px; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -594,7 +603,7 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
     <span>最近核查：2026-12-10</span>
   </div>
   <p><strong>账户额度：</strong>主页标示最高可获 <strong>$500 Credits</strong>（原文：&quot;Get started with up to $500 credit&quot;）；定价页注册即送 <strong>$100 Anyscale Credits</strong>（原文：&quot;Get started with $100 credit&quot;）；另有 <strong>KubeRay 专项 $500 Credits</strong>（原文：&quot;$500 in Credits for KubeRay&quot;）；项目模板一键启动额度分别为 <strong>Multimodal AI 工作流 $3、LLM 训练与推理 $5、微调 PI0.5 VLA $5</strong>（原文：&quot;Launch project with $3&quot;、&quot;Launch project with $5&quot;）</p>
-  <p><strong>官方证据：</strong><a href="https://www.anyscale.com/pricing">本次档案更新证据</a> · <a href="https://www.anyscale.com/">本次档案更新证据</a></p>
+  <p><strong>官方证据：</strong><a href="https://www.anyscale.com/pricing">Pricing（$100 额度说明）</a> · <a href="https://www.anyscale.com/">官方主页</a></p>
   <p><strong>有效期：</strong>官方 pricing 页<strong>未载明</strong> $100 额度的有效期</p>
   <p><strong>前置条件：</strong>注册 Anyscale 账号，<strong>需工作邮箱（work email）</strong>；pricing 页未公示绑卡要求</p>
   <h3>免费模型与限速</h3><ul><li><strong>无独立免费模型层</strong>：额度用于抵扣 Ray on Anyscale 的 GPU / CPU 算力消耗（VM / K8s 部署），按量计费</li></ul>

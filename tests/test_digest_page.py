@@ -133,4 +133,24 @@ class TestDigestPage(unittest.TestCase):
         expect(self.page.locator("#issue-body")).to_contain_text("月度汇总")
         self.assertIn("kind=monthly", self.page.url)
         self.assertIn("period=2026-11", self.page.url)
+        self.assertIn("2026 年 11 月 LLM 情报月报", self.page.title())
         expect(self.page.locator("#issues .issue")).to_have_count(1)
+
+    def test_rss_popover_copy_button_gives_feedback(self):
+        self.page.add_init_script("""
+            window.__copied = [];
+            Object.defineProperty(navigator, 'clipboard', {
+                value: { writeText: (t) => { window.__copied.push(t); return Promise.resolve(); } },
+                configurable: true,
+            });
+        """)
+        self.page.goto(ORIGIN + "/digest.html")
+        expect(self.page.locator("#issue-title")).to_have_text("2026 年第 50 周 LLM 情报周报")
+        self.page.locator("#rss-toggle").click()
+        copy_btn = self.page.locator("#copy-btn")
+        copy_btn.click()
+        expect(copy_btn).to_have_text("已复制")
+        self.assertTrue(
+            any("llm-news-all.xml" in s for s in self.page.evaluate("window.__copied")),
+            "RSS popover copy button should copy feed URL",
+        )

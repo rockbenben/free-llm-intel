@@ -143,6 +143,7 @@
 }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 64px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
   margin: 0;
   background: var(--bg);
@@ -382,11 +383,13 @@ table.data td code {
   padding-top: env(safe-area-inset-top, 0px);
 }
 .topbar-inner {
+  position: relative;
   display: flex; align-items: center; gap: var(--sp-12);
   min-height: 52px; padding-block: var(--sp-6);
 }
 .brand-link {
-  display: inline-flex; align-items: center; gap: var(--sp-8);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-8);
+  min-width: 34px; min-height: 34px;
   color: var(--fg); font-weight: 700; font-size: var(--fs-base);
   letter-spacing: -0.015em; white-space: nowrap; flex: 0 0 auto;
   touch-action: manipulation; transition: color 140ms ease;
@@ -477,6 +480,12 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
   .nav-links a { padding: var(--sp-4) var(--sp-6); font-size: var(--fs-sm); min-height: 36px; }
   .topbar-tools { gap: var(--sp-2); }
   .icon-btn { min-width: 30px; min-height: 36px; padding: var(--sp-4); }
+  .nav-rss { position: static; }
+  .nav-rss-panel {
+    inset-inline: max(var(--sp-12), env(safe-area-inset-left)) max(var(--sp-12), env(safe-area-inset-right));
+    top: calc(100% + var(--sp-4));
+    width: auto;
+  }
   .footer-links a { display: inline-flex; align-items: center; min-height: 34px; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -594,7 +603,7 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
     <span>最近核查：2026-11-28</span>
   </div>
   <p><strong>账户额度：</strong><strong>Free Plan 免费层长期存在</strong>（官方速率文档），邮箱注册即得 API Key、免信用卡；更高限额 / Batch / Flex 需升级付费 Developer plan</p>
-  <p><strong>官方证据：</strong><a href="https://console.groq.com/docs/rate-limits">本次档案更新证据</a> · <a href="https://console.groq.com/keys">API Key 控制台直达</a> · <a href="https://console.groq.com/docs/quickstart">快速开始文档</a> · <a href="https://groq.com/">官方主页</a> · <a href="https://console.groq.com/docs/models">模型清单</a> · <a href="https://console.groq.com/settings/limits">控制台限额页（登录后可见本组织额度）</a></p>
+  <p><strong>官方证据：</strong><a href="https://console.groq.com/keys">API Key 控制台直达</a> · <a href="https://console.groq.com/docs/quickstart">快速开始文档</a> · <a href="https://groq.com/">官方主页</a> · <a href="https://console.groq.com/docs/rate-limits">速率限制文档</a> · <a href="https://console.groq.com/docs/models">模型清单</a> · <a href="https://console.groq.com/settings/limits">控制台限额页（登录后可见本组织额度）</a></p>
   <p><strong>有效期：</strong>限额按分钟与按天滚动重置</p>
   <p><strong>前置条件：</strong>邮箱注册即可获取 API Key，免信用卡</p>
   <h3>免费模型与限速</h3><ul><li><code>openai/gpt-oss-120b</code>、<code>openai/gpt-oss-20b</code> —— 免费层 <strong>10 RPM / 100 RPD / 8K TPM / 200K TPD</strong></li><li><code>qwen/qwen3.8-27b</code> —— 免费层 <strong>10 RPM / 100 RPD / 8K TPM / 200K TPD</strong></li><li><code>openai/gpt-oss-safeguard-20b</code> —— 免费层 <strong>3 RPM / 100 RPD / 2K TPM / 200K TPD</strong>（限额明显更低）</li><li><code>meta-llama/llama-prompt-guard-2-22m</code>、<code>meta-llama/llama-prompt-guard-2-86m</code> —— 免费层 <strong>10 RPM / 100 RPD / 15K TPM / 500K TPD</strong></li><li><code>canopylabs/orpheus-v1-english</code>、<code>canopylabs/orpheus-arabic-saudi</code>（TTS） —— 免费层 <strong>10 RPM / 100 RPD / 1.2K TPM / 3.6K TPD</strong></li><li><code>whisper-large-v3</code>、<code>whisper-large-v3-turbo</code>（STT） —— 免费层 <strong>10 RPM / 100 RPD / 1.8K ASH / 7.2K ASD</strong></li><li>免费层为组织级计量、缓存命中 token 不计入限速；更高限额 / Batch / Flex 需升级 Developer plan；旧 Llama-3.1-8b / Llama-3.3-70b 未出现在免费层速率表中</li></ul>

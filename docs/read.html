@@ -149,6 +149,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   }
   * { box-sizing: border-box; }
   html { scroll-padding-top: 64px; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
   body {
     margin: 0;
     background: var(--bg);
@@ -206,7 +207,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   }
   .orig-link {
     flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
-    border: 1px solid var(--line-strong); background: var(--card); color: var(--accent);
+    min-height: 34px; border: 1px solid var(--line-strong); background: var(--card); color: var(--accent);
     border-radius: var(--rd-control); padding: var(--sp-6) var(--sp-12);
     font-size: var(--fs-sm); font-weight: 500; line-height: 1.25;
     text-decoration: none; white-space: nowrap; touch-action: manipulation;
@@ -224,7 +225,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   }
   .reader-lang button {
     appearance: none; cursor: pointer; font-family: inherit;
-    min-height: 24px; white-space: nowrap;
+    min-height: 32px; white-space: nowrap;
     padding: var(--sp-4) var(--sp-10);
     font-size: var(--fs-sm); font-weight: 500; line-height: 1.4;
     background: transparent; color: var(--muted); border: 0;
@@ -517,11 +518,13 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   padding-top: env(safe-area-inset-top, 0px);
 }
 .topbar-inner {
+  position: relative;
   display: flex; align-items: center; gap: var(--sp-12);
   min-height: 52px; padding-block: var(--sp-6);
 }
 .brand-link {
-  display: inline-flex; align-items: center; gap: var(--sp-8);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-8);
+  min-width: 34px; min-height: 34px;
   color: var(--fg); font-weight: 700; font-size: var(--fs-base);
   letter-spacing: -0.015em; white-space: nowrap; flex: 0 0 auto;
   touch-action: manipulation; transition: color 140ms ease;
@@ -612,6 +615,12 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
   .nav-links a { padding: var(--sp-4) var(--sp-6); font-size: var(--fs-sm); min-height: 36px; }
   .topbar-tools { gap: var(--sp-2); }
   .icon-btn { min-width: 30px; min-height: 36px; padding: var(--sp-4); }
+  .nav-rss { position: static; }
+  .nav-rss-panel {
+    inset-inline: max(var(--sp-12), env(safe-area-inset-left)) max(var(--sp-12), env(safe-area-inset-right));
+    top: calc(100% + var(--sp-4));
+    width: auto;
+  }
   .footer-links a { display: inline-flex; align-items: center; min-height: 34px; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -1080,8 +1089,7 @@ var FLI_READ = (function () {
     toc: document.getElementById('article-toc'),
     tocList: document.getElementById('toc-list'),
     themeBtn: document.getElementById('theme-btn'),
-    themeIcon: document.getElementById('theme-icon'),
-    themeLabel: document.getElementById('theme-label')
+    themeIcon: document.getElementById('theme-icon')
   };
 
   // ---- 主题切换（与主站共用 fli-theme）----

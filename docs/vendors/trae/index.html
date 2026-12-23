@@ -143,6 +143,7 @@
 }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 64px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
   margin: 0;
   background: var(--bg);
@@ -382,11 +383,13 @@ table.data td code {
   padding-top: env(safe-area-inset-top, 0px);
 }
 .topbar-inner {
+  position: relative;
   display: flex; align-items: center; gap: var(--sp-12);
   min-height: 52px; padding-block: var(--sp-6);
 }
 .brand-link {
-  display: inline-flex; align-items: center; gap: var(--sp-8);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-8);
+  min-width: 34px; min-height: 34px;
   color: var(--fg); font-weight: 700; font-size: var(--fs-base);
   letter-spacing: -0.015em; white-space: nowrap; flex: 0 0 auto;
   touch-action: manipulation; transition: color 140ms ease;
@@ -477,6 +480,12 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
   .nav-links a { padding: var(--sp-4) var(--sp-6); font-size: var(--fs-sm); min-height: 36px; }
   .topbar-tools { gap: var(--sp-2); }
   .icon-btn { min-width: 30px; min-height: 36px; padding: var(--sp-4); }
+  .nav-rss { position: static; }
+  .nav-rss-panel {
+    inset-inline: max(var(--sp-12), env(safe-area-inset-left)) max(var(--sp-12), env(safe-area-inset-right));
+    top: calc(100% + var(--sp-4));
+    width: auto;
+  }
   .footer-links a { display: inline-flex; align-items: center; min-height: 34px; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -594,7 +603,7 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
     <span>最近核查：2026-11-22</span>
   </div>
   <p><strong>账户额度：</strong>国际版 Free 档 $0：<strong>仅支持 Auto 模式（Auto mode only）</strong>，包含<strong>有限的一次性使用额度</strong>（one-time allowance，不按月重置）以及<strong>每月 5,000 次代码补全</strong>（5000 / month Autocompletion），支持 <strong>2 个云端任务并发执行</strong>（Standard 队列）。付费档为 Pro（$20/月，$20 额度/月 + 无限补全）、Pro+（$60/月）、Ultra（$200/月）。中国版仍为每月 500 积分体系</p>
-  <p><strong>官方证据：</strong><a href="https://www.trae.ai/pricing">本次档案更新证据</a> · <a href="https://www.trae.cn/pricing">中国版定价页（免费版 500 积分/月）</a> · <a href="https://www.trae.cn/">中国版官网</a></p>
+  <p><strong>官方证据：</strong><a href="https://www.trae.cn/pricing">中国版定价页（免费版 500 积分/月）</a> · <a href="https://www.trae.ai/pricing">国际版定价页（巡检源）</a> · <a href="https://www.trae.cn/">中国版官网</a></p>
   <p><strong>有效期：</strong>国际版 Free 档的基本 AI 用量是一次性额度，用完不按月刷新（doesn&#x27;t reset monthly）；代码补全额度为 5,000 次/月；付费档额度在每个订阅周期开始时刷新</p>
   <p><strong>前置条件：</strong>中国版手机号 / 抖音等国内账号注册；企业版选型走火山引擎</p>
   <h3>免费模型与限速</h3><ul><li>Auto mode —— 仅支持 Auto 模式调度，含有限一次性用量（one-time allowance）及 5,000 次/月代码补全，并发云端任务 2 个</li></ul>

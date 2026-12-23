@@ -143,6 +143,7 @@
 }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 64px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
   margin: 0;
   background: var(--bg);
@@ -382,11 +383,13 @@ table.data td code {
   padding-top: env(safe-area-inset-top, 0px);
 }
 .topbar-inner {
+  position: relative;
   display: flex; align-items: center; gap: var(--sp-12);
   min-height: 52px; padding-block: var(--sp-6);
 }
 .brand-link {
-  display: inline-flex; align-items: center; gap: var(--sp-8);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-8);
+  min-width: 34px; min-height: 34px;
   color: var(--fg); font-weight: 700; font-size: var(--fs-base);
   letter-spacing: -0.015em; white-space: nowrap; flex: 0 0 auto;
   touch-action: manipulation; transition: color 140ms ease;
@@ -477,6 +480,12 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
   .nav-links a { padding: var(--sp-4) var(--sp-6); font-size: var(--fs-sm); min-height: 36px; }
   .topbar-tools { gap: var(--sp-2); }
   .icon-btn { min-width: 30px; min-height: 36px; padding: var(--sp-4); }
+  .nav-rss { position: static; }
+  .nav-rss-panel {
+    inset-inline: max(var(--sp-12), env(safe-area-inset-left)) max(var(--sp-12), env(safe-area-inset-right));
+    top: calc(100% + var(--sp-4));
+    width: auto;
+  }
   .footer-links a { display: inline-flex; align-items: center; min-height: 34px; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -594,7 +603,7 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
     <span>最近核查：2026-12-01</span>
   </div>
   <p><strong>账户额度：</strong>新用户注册专享：赠送 <strong>2000 万免费 Tokens 资源包</strong>与 <strong>120 次图像和视频资源包</strong>（定价页及特惠区已恢复官方公示）；<code>glm-4.7-flash</code> 与 <code>glm-4.6v-flash</code> 等基础模型本身长期 0 元免费调用，无需消耗资源包</p>
-  <p><strong>官方证据：</strong><a href="https://bigmodel.cn/pricing">本次档案更新证据</a> · <a href="https://www.bigmodel.cn/special_area">本次档案更新证据</a> · <a href="https://www.bigmodel.cn/login?from=invite&amp;redirect=%2F">本次档案更新证据</a> · <a href="https://bigmodel.cn/">官方主页</a> · <a href="https://bigmodel.cn/usercenter/apikeys">API Key 申请直达</a> · <a href="https://docs.bigmodel.cn/cn/guide/models/free/glm-4.7-flash">免费模型 GLM-4.7-Flash 文档</a> · <a href="https://docs.bigmodel.cn/cn/guide/models/free/glm-4v-flash">免费模型 GLM-4V-Flash 文档</a> · <a href="https://docs.bigmodel.cn/cn/api/rate-limit">速率限制说明（1302/1305 错误码）</a></p>
+  <p><strong>官方证据：</strong><a href="https://bigmodel.cn/">官方主页</a> · <a href="https://bigmodel.cn/pricing">定价中心（新用户资源包与免费模型标注）</a> · <a href="https://bigmodel.cn/usercenter/apikeys">API Key 申请直达</a> · <a href="https://docs.bigmodel.cn/cn/guide/models/free/glm-4.7-flash">免费模型 GLM-4.7-Flash 文档</a> · <a href="https://docs.bigmodel.cn/cn/guide/models/free/glm-4v-flash">免费模型 GLM-4V-Flash 文档</a> · <a href="https://docs.bigmodel.cn/cn/api/rate-limit">速率限制说明（1302/1305 错误码）</a> · <a href="https://www.bigmodel.cn/special_area">本次档案更新证据 1</a> · <a href="https://www.bigmodel.cn/login?from=invite&amp;redirect=%2F">本次档案更新证据 2</a></p>
   <p><strong>有效期：</strong>免费模型长期 0 元但<strong>会换代</strong>：旧版下线后请求自动路由到新版（如 GLM-4.5-Flash 2026-01-30 下线后自动路由至 GLM-4.7-Flash），旧 model id 可能失效</p>
   <p><strong>前置条件：</strong>注册并完成实名认证</p>
   <h3>免费模型与限速</h3><ul><li><strong>免费的是 4.x 代 Flash，不含 5.x 新旗舰</strong>：<code>glm-4.7-flash</code>（30B 级、200K 上下文、Agentic Coding 强化；GLM-4.5-Flash 下线后自动路由至此）、<code>glm-4-flash-250414</code>（智谱首个免费大模型 API）、<code>glm-z1-flash</code>（推理）—— 0 元</li><li>视觉（4.x 代）：<code>glm-4v-flash</code>（首个免费图像理解模型）、<code>glm-4.6v-flash</code>、<code>glm-4.1v-thinking-flash</code> —— 0 元</li><li>多模态生成：<code>CogView-3-Flash</code>（图像）、<code>CogVideoX-Flash</code>（视频）—— 0 元</li><li><strong>当前旗舰 <code>glm-5.3-flash</code>（1M 上下文、原生多模态）是付费模型</strong>，定价为 GLM-5.3 的 1/10，免费层不覆盖；<code>glm-5.3</code> / <code>glm-5.2</code> 同为付费（资源包抵扣以控制台券面为准）</li></ul>

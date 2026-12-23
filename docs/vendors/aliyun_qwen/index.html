@@ -143,6 +143,7 @@
 }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 64px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
   margin: 0;
   background: var(--bg);
@@ -382,11 +383,13 @@ table.data td code {
   padding-top: env(safe-area-inset-top, 0px);
 }
 .topbar-inner {
+  position: relative;
   display: flex; align-items: center; gap: var(--sp-12);
   min-height: 52px; padding-block: var(--sp-6);
 }
 .brand-link {
-  display: inline-flex; align-items: center; gap: var(--sp-8);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-8);
+  min-width: 34px; min-height: 34px;
   color: var(--fg); font-weight: 700; font-size: var(--fs-base);
   letter-spacing: -0.015em; white-space: nowrap; flex: 0 0 auto;
   touch-action: manipulation; transition: color 140ms ease;
@@ -477,6 +480,12 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
   .nav-links a { padding: var(--sp-4) var(--sp-6); font-size: var(--fs-sm); min-height: 36px; }
   .topbar-tools { gap: var(--sp-2); }
   .icon-btn { min-width: 30px; min-height: 36px; padding: var(--sp-4); }
+  .nav-rss { position: static; }
+  .nav-rss-panel {
+    inset-inline: max(var(--sp-12), env(safe-area-inset-left)) max(var(--sp-12), env(safe-area-inset-right));
+    top: calc(100% + var(--sp-4));
+    width: auto;
+  }
   .footer-links a { display: inline-flex; align-items: center; min-height: 34px; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -594,7 +603,7 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
     <span>最近核查：2026-12-19</span>
   </div>
   <p><strong>账户额度：</strong>新用户完成实名认证并首次开通千问AI平台后，仅北京地域的部分模型会自动获得独立免费额度；其他地域调用按目标地域价格计费。</p>
-  <p><strong>官方证据：</strong><a href="https://platform.qianwenai.com/docs/resources/free-quota">本次档案更新证据</a> · <a href="https://help.aliyun.com/zh/model-studio/new-free-quota">免费额度官方文档</a> · <a href="https://bailian.console.aliyun.com/?apiKey=1">API Key 申请直达</a> · <a href="https://bailian.console.aliyun.com/">模型服务控制台</a> · <a href="https://qianwen.aliyun.com/">通义千问官网</a></p>
+  <p><strong>官方证据：</strong><a href="https://help.aliyun.com/zh/model-studio/new-free-quota">免费额度官方文档</a> · <a href="https://bailian.console.aliyun.com/?apiKey=1">API Key 申请直达</a> · <a href="https://bailian.console.aliyun.com/">模型服务控制台</a> · <a href="https://qianwen.aliyun.com/">通义千问官网</a> · <a href="https://platform.qianwenai.com/docs/resources/free-quota">本次档案更新证据</a></p>
   <p><strong>有效期：</strong><strong>90 天</strong>（开通时已有模型自账号开通起算；新上线模型自发布起算）</p>
   <p><strong>前置条件：</strong>新用户需先完成实名认证才能开通千问AI平台并获得免费额度；此前已开通但未完成实名认证的用户可继续使用已有免费额度</p>
   <h3>免费模型与限速</h3><ul><li><code>qwen3.8-max</code> 等文本与代码、多模态、图像、视频、音频、向量、重排模型 —— 大部分模型<strong>独立享有 100 万 Token</strong> 免费额度，有效期 <strong>90 天</strong>（开通时已发布的模型自账号开通日起算，开通后新上线的模型自发布日起算），快照版本与不带日期的最新版本额度独立计算，仅抵扣实时推理</li><li><code>qwen-max</code>、<code>qwen3.7-max</code>、<code>qwen-plus</code> 等已下架免费额度的模型 —— 新用户<strong>不再获得</strong>该模型免费额度，已发放给老用户的额度仍可继续使用至到期或耗尽，具体以权益页面显示为准</li></ul>

@@ -143,6 +143,7 @@
 }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 64px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
   margin: 0;
   background: var(--bg);
@@ -382,11 +383,13 @@ table.data td code {
   padding-top: env(safe-area-inset-top, 0px);
 }
 .topbar-inner {
+  position: relative;
   display: flex; align-items: center; gap: var(--sp-12);
   min-height: 52px; padding-block: var(--sp-6);
 }
 .brand-link {
-  display: inline-flex; align-items: center; gap: var(--sp-8);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-8);
+  min-width: 34px; min-height: 34px;
   color: var(--fg); font-weight: 700; font-size: var(--fs-base);
   letter-spacing: -0.015em; white-space: nowrap; flex: 0 0 auto;
   touch-action: manipulation; transition: color 140ms ease;
@@ -477,6 +480,12 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
   .nav-links a { padding: var(--sp-4) var(--sp-6); font-size: var(--fs-sm); min-height: 36px; }
   .topbar-tools { gap: var(--sp-2); }
   .icon-btn { min-width: 30px; min-height: 36px; padding: var(--sp-4); }
+  .nav-rss { position: static; }
+  .nav-rss-panel {
+    inset-inline: max(var(--sp-12), env(safe-area-inset-left)) max(var(--sp-12), env(safe-area-inset-right));
+    top: calc(100% + var(--sp-4));
+    width: auto;
+  }
   .footer-links a { display: inline-flex; align-items: center; min-height: 34px; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -594,7 +603,7 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
     <span>最近核查：2026-12-19</span>
   </div>
   <p><strong>账户额度：</strong><strong>API 无公开固定赠送额度</strong>：官方快速开始文档仅提供一次免费测试请求（原文 “Congrats on running a free test API request!”），随后引导充值（“Add credits to keep building”）；旧“$5 测试积分”在现行文档已不再出现。网页端 ChatGPT 提供免费版（可用模型以官方说明为准）</p>
-  <p><strong>官方证据：</strong><a href="https://developers.openai.com/api/docs/pricing">本次档案更新证据</a> · <a href="https://learn.chatgpt.com/docs/pricing">本次档案更新证据</a> · <a href="https://openai.com/">官方主页</a> · <a href="https://developers.openai.com/api/docs/models">模型列表</a> · <a href="https://developers.openai.com/api/docs/quickstart">快速开始</a> · <a href="https://developers.openai.com/api/docs/guides/chatgpt-api-credits">ChatGPT 订阅附送 API 额度</a></p>
+  <p><strong>官方证据：</strong><a href="https://openai.com/">官方主页</a> · <a href="https://developers.openai.com/api/docs/pricing">API 定价</a> · <a href="https://developers.openai.com/api/docs/models">模型列表</a> · <a href="https://developers.openai.com/api/docs/quickstart">快速开始</a> · <a href="https://developers.openai.com/api/docs/guides/chatgpt-api-credits">ChatGPT 订阅附送 API 额度</a> · <a href="https://learn.chatgpt.com/docs/pricing">本次档案更新证据</a></p>
   <p><strong>有效期：</strong>免费测试请求为注册后一次性体验；额度政策以官方定价页为准</p>
   <p><strong>前置条件：</strong>注册 OpenAI 账号并绑定海外付款方式；按组织层级划分 RPM / TPM 配额</p>
   <h3>免费模型与限速</h3><ul><li><strong>API 无免费模型层</strong>，当前代际均按量付费：最新代际 <code>gpt-6.2-astra</code>（$8.00/$40.00 每百万 token）、<code>gpt-6.2-sol</code>（$2.00/$10.00）；上一代 <code>gpt-6-astra</code>（$10.00/$50.00）、<code>gpt-6.1-sol</code>（$2.00/$10.00）；Flex 模式含 <code>gpt-6.1-terra</code>（$0.50/$2.50）及 <code>gpt-6-luna</code>（$0.05/$0.25）</li></ul>

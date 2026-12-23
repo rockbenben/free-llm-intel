@@ -143,6 +143,7 @@
 }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 64px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
   margin: 0;
   background: var(--bg);
@@ -382,11 +383,13 @@ table.data td code {
   padding-top: env(safe-area-inset-top, 0px);
 }
 .topbar-inner {
+  position: relative;
   display: flex; align-items: center; gap: var(--sp-12);
   min-height: 52px; padding-block: var(--sp-6);
 }
 .brand-link {
-  display: inline-flex; align-items: center; gap: var(--sp-8);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-8);
+  min-width: 34px; min-height: 34px;
   color: var(--fg); font-weight: 700; font-size: var(--fs-base);
   letter-spacing: -0.015em; white-space: nowrap; flex: 0 0 auto;
   touch-action: manipulation; transition: color 140ms ease;
@@ -477,6 +480,12 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
   .nav-links a { padding: var(--sp-4) var(--sp-6); font-size: var(--fs-sm); min-height: 36px; }
   .topbar-tools { gap: var(--sp-2); }
   .icon-btn { min-width: 30px; min-height: 36px; padding: var(--sp-4); }
+  .nav-rss { position: static; }
+  .nav-rss-panel {
+    inset-inline: max(var(--sp-12), env(safe-area-inset-left)) max(var(--sp-12), env(safe-area-inset-right));
+    top: calc(100% + var(--sp-4));
+    width: auto;
+  }
   .footer-links a { display: inline-flex; align-items: center; min-height: 34px; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -594,7 +603,7 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
     <span>最近核查：2026-12-10</span>
   </div>
   <p><strong>账户额度：</strong>中国大陆尚未领过注册赠金的用户，注册并首次完成实名认证后自动到账 <strong>¥5 API 体验金</strong>。每账号限一次，自到账起 <strong>40 天</strong>有效，可抵扣按量计费模型 API。</p>
-  <p><strong>官方证据：</strong><a href="https://mimo.mi.com/docs/zh-CN/price/pay-as-you-go">本次档案更新证据</a> · <a href="https://mimo.xiaomi.com/">官方主页</a> · <a href="https://platform.xiaomimimo.com/">开放平台 / 控制台</a> · <a href="https://mimo.mi.com/docs/zh-CN/quick-start/promotions/new%20user">新客注册专享</a> · <a href="https://mimo.mi.com/">模型与定价总览</a> · <a href="https://mimo.mi.com/docs/zh-CN/price/token-plan">Token Plan 订阅定价</a> · <a href="https://mimo.mi.com/docs/welcome">API 文档中心</a> · <a href="https://github.com/XiaomiMiMo">开源权重 GitHub</a></p>
+  <p><strong>官方证据：</strong><a href="https://mimo.xiaomi.com/">官方主页</a> · <a href="https://platform.xiaomimimo.com/">开放平台 / 控制台</a> · <a href="https://mimo.mi.com/docs/zh-CN/quick-start/promotions/new%20user">新客注册专享</a> · <a href="https://mimo.mi.com/">模型与定价总览</a> · <a href="https://mimo.mi.com/docs/zh-CN/price/pay-as-you-go">按量计费定价（中文）</a> · <a href="https://mimo.mi.com/docs/zh-CN/price/token-plan">Token Plan 订阅定价</a> · <a href="https://mimo.mi.com/docs/welcome">API 文档中心</a> · <a href="https://github.com/XiaomiMiMo">开源权重 GitHub</a></p>
   <p><strong>有效期：</strong>注册赠金 <strong>40 天</strong>有效（自到账日起、先到期先扣）；TTS 系列与缓存写入为「<strong>限时免费</strong>」，官方未公布截止日</p>
   <p><strong>前置条件：</strong>¥5 注册权益仅限中国大陆账号，须首次完成实名认证。仅注册不发放。充值及购买套餐按平台认证规则。</p>
   <h3>免费模型与限速</h3><ul><li><strong>语音合成 TTS 系列 —— 限时免费</strong>：<code>mimo-v2.5-tts</code>、<code>mimo-v2.5-tts-voiceclone</code>（音色克隆）、<code>mimo-v2.5-tts-voicedesign</code>（音色设计）—— 官方定价页原文「限时免费」，且不消耗 Token Plan 套餐额度</li><li><strong>缓存写入（Cache Write）—— 限时免费</strong>（官方定价页原文）</li><li><strong>语言模型与 ASR 均按量计费、无免费层</strong>：<code>mimo-v2.6-pro</code> ¥0.025（缓存命中）/ ¥3.00 / ¥6.00 每百万 tokens；<code>mimo-v2.6-flash</code> ¥0.02 / ¥1.00 / ¥2.00；<code>mimo-v2.6-pro-ultraspeed</code> ¥0.25 / ¥30 / ¥60；<code>mimo-v2.5-asr</code> ¥0.5 / 小时</li><li><strong>开源权重可自托管</strong>：<code>MiMo-V2-Flash</code> 以 MIT 许可开源（GitHub / HuggingFace），支持 sglang 本地部署，不受 API 额度限制</li><li>网页体验：Xiaomi MiMo Studio（<code>aistudio.xiaomimimo.com</code>）可直接对话体验，无需 API Key</li></ul>

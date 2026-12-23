@@ -323,6 +323,25 @@ class TestSiteBuilderIsolated(unittest.TestCase):
         self.assertEqual([r["id"] for r in site_builder._free_api_rows(quotas, "no-card")], ["alpha", "onetime"])
         self.assertEqual([r["id"] for r in site_builder._free_api_rows(quotas, "recurring")], ["alpha", "unknown-card"])
 
+    def test_official_links_prefer_descriptive_labels_and_disambiguate_evidence(self):
+        row = {
+            "links": [("定价页", "https://alpha.test/pricing"), ("文档", "https://alpha.test/docs")],
+            "evidence_urls": [
+                "https://alpha.test/pricing",
+                "https://alpha.test/changelog-1",
+                "https://alpha.test/changelog-2",
+            ],
+        }
+        self.assertEqual(
+            site_builder._official_links(row),
+            [
+                ("定价页", "https://alpha.test/pricing"),
+                ("文档", "https://alpha.test/docs"),
+                ("本次档案更新证据 1", "https://alpha.test/changelog-1"),
+                ("本次档案更新证据 2", "https://alpha.test/changelog-2"),
+            ],
+        )
+
     def test_recurring_view_does_not_leak_unrelated_offers(self):
         row = {"id": "alpha", "name": "Alpha", "model_api": True, "no_card": True,
                "tiers": ["permanent", "onetime"], "reviewed": "2026-12-01",

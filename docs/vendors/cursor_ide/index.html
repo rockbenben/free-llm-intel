@@ -143,6 +143,7 @@
 }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 64px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
   margin: 0;
   background: var(--bg);
@@ -382,11 +383,13 @@ table.data td code {
   padding-top: env(safe-area-inset-top, 0px);
 }
 .topbar-inner {
+  position: relative;
   display: flex; align-items: center; gap: var(--sp-12);
   min-height: 52px; padding-block: var(--sp-6);
 }
 .brand-link {
-  display: inline-flex; align-items: center; gap: var(--sp-8);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-8);
+  min-width: 34px; min-height: 34px;
   color: var(--fg); font-weight: 700; font-size: var(--fs-base);
   letter-spacing: -0.015em; white-space: nowrap; flex: 0 0 auto;
   touch-action: manipulation; transition: color 140ms ease;
@@ -477,6 +480,12 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
   .nav-links a { padding: var(--sp-4) var(--sp-6); font-size: var(--fs-sm); min-height: 36px; }
   .topbar-tools { gap: var(--sp-2); }
   .icon-btn { min-width: 30px; min-height: 36px; padding: var(--sp-4); }
+  .nav-rss { position: static; }
+  .nav-rss-panel {
+    inset-inline: max(var(--sp-12), env(safe-area-inset-left)) max(var(--sp-12), env(safe-area-inset-right));
+    top: calc(100% + var(--sp-4));
+    width: auto;
+  }
   .footer-links a { display: inline-flex; align-items: center; min-height: 34px; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -594,7 +603,7 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
     <span>最近核查：2026-12-10</span>
   </div>
   <p><strong>账户额度：</strong>Free 档提供有限的 Agent 和 Chat 用量；官方把按周重置的 Cursor 模型用量池列在付费计划。</p>
-  <p><strong>官方证据：</strong><a href="https://cursor.com/pricing">本次档案更新证据</a> · <a href="https://cursor.com/">官网</a></p>
+  <p><strong>官方证据：</strong><a href="https://cursor.com/pricing">定价页（Hobby Free 卡）</a> · <a href="https://cursor.com/">官网</a></p>
   <p><strong>有效期：</strong>Free 档的具体刷新周期未由所核对的官方文档明确；付费计划的共享用量池每周刷新</p>
   <p><strong>前置条件：</strong>邮箱 / GitHub / Google 登录，无需付款方式</p>
   <h3>免费模型与限速</h3><ul><li>Cursor Free —— Agent 和 Chat 用量有限；第三方模型不在 Free 档可用范围</li></ul>

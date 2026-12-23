@@ -143,6 +143,7 @@
 }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 64px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
   margin: 0;
   background: var(--bg);
@@ -382,11 +383,13 @@ table.data td code {
   padding-top: env(safe-area-inset-top, 0px);
 }
 .topbar-inner {
+  position: relative;
   display: flex; align-items: center; gap: var(--sp-12);
   min-height: 52px; padding-block: var(--sp-6);
 }
 .brand-link {
-  display: inline-flex; align-items: center; gap: var(--sp-8);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-8);
+  min-width: 34px; min-height: 34px;
   color: var(--fg); font-weight: 700; font-size: var(--fs-base);
   letter-spacing: -0.015em; white-space: nowrap; flex: 0 0 auto;
   touch-action: manipulation; transition: color 140ms ease;
@@ -477,6 +480,12 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
   .nav-links a { padding: var(--sp-4) var(--sp-6); font-size: var(--fs-sm); min-height: 36px; }
   .topbar-tools { gap: var(--sp-2); }
   .icon-btn { min-width: 30px; min-height: 36px; padding: var(--sp-4); }
+  .nav-rss { position: static; }
+  .nav-rss-panel {
+    inset-inline: max(var(--sp-12), env(safe-area-inset-left)) max(var(--sp-12), env(safe-area-inset-right));
+    top: calc(100% + var(--sp-4));
+    width: auto;
+  }
   .footer-links a { display: inline-flex; align-items: center; min-height: 34px; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -594,7 +603,7 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
     <span>最近核查：2026-12-16</span>
   </div>
   <p><strong>账户额度：</strong>免费模型<strong>无需充值</strong>即可调用，邮箱或 GitHub 登录创建 API Key、免信用卡；免费模型 <strong>20 RPM、每日 50 次</strong>，累计购买满 10 credits（表格阈值）后日限升至 1,000 次；官方说明为吸收凑整与充值手续费，实际自阈值下浮 1 credit（即 9 credits）起就按更高日限计</p>
-  <p><strong>官方证据：</strong><a href="https://openrouter.ai/pricing">本次档案更新证据</a> · <a href="https://openrouter.ai/docs/api_reference/limits">本次档案更新证据</a> · <a href="https://openrouter.ai/keys">API Key 申请直达</a> · <a href="https://openrouter.ai/">官方主页</a> · <a href="https://openrouter.ai/openrouter/free">Free Models Router</a> · <a href="https://openrouter.ai/models?max_price=0">免费模型列表</a></p>
+  <p><strong>官方证据：</strong><a href="https://openrouter.ai/keys">API Key 申请直达</a> · <a href="https://openrouter.ai/">官方主页</a> · <a href="https://openrouter.ai/docs/api_reference/limits">速率限制文档</a> · <a href="https://openrouter.ai/openrouter/free">Free Models Router</a> · <a href="https://openrouter.ai/models?max_price=0">免费模型列表</a> · <a href="https://openrouter.ai/pricing">本次档案更新证据</a></p>
   <p><strong>有效期：</strong>免费请求额度按日刷新，具体模型随上游供给调整</p>
   <p><strong>前置条件：</strong>邮箱或 GitHub 登录创建 API Key，免信用卡</p>
   <h3>免费模型与限速</h3><ul><li>免费推理可用 <strong><code>openrouter/free</code> 或目录内的 <code>:free</code> 模型</strong>。平台免费模型限速 <strong>20 RPM</strong>；每日 <strong>50 次</strong>（累计购买不足 $10 credits）或 <strong>1,000 次</strong>（累计购买达 $10 credits 阈值；官方称实际从阈值下浮 1 credit、即 9 credits 起即按 1,000 次档计）。失败请求同样计入每日上限。</li><li><code>openrouter/free</code> 从符合请求能力要求的可用免费模型中随机选择。需要指定模型时，从当前目录选独立的 <code>:free</code> 条目。</li></ul>

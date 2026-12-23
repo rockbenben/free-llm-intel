@@ -280,6 +280,20 @@ class TestResponsiveStyles(unittest.TestCase):
         reader_bar_h = page.locator("header.reader-topbar").bounding_box()["height"]
         self.assertLessEqual(reader_bar_h, 56, f"Reader topbar too tall: {reader_bar_h}px")
 
+    def test_mobile_rss_popover_stays_within_viewport(self):
+        page = self.browser.new_page(viewport={"width": 360, "height": 740})
+        self.addCleanup(page.close)
+        page.set_default_timeout(5000)
+        for route in ("/", "/digest.html", "/rss/"):
+            with self.subTest(route=route):
+                self._goto(page, route)
+                page.locator("#rss-toggle").click()
+                panel = page.locator("#subscribe-panel")
+                panel.wait_for(state="visible")
+                box = panel.bounding_box()
+                self.assertGreaterEqual(box["x"], 0, f"RSS popover clipped on left at {route}: {box}")
+                self.assertLessEqual(box["x"] + box["width"], 360, f"RSS popover clipped on right at {route}: {box}")
+
     def test_flagship_simplification_metrics(self):
         page = self.browser.new_page(viewport={"width": 1440, "height": 900})
         self.addCleanup(page.close)

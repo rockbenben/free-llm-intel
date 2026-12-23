@@ -143,6 +143,7 @@
 }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 64px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
   margin: 0;
   background: var(--bg);
@@ -382,11 +383,13 @@ table.data td code {
   padding-top: env(safe-area-inset-top, 0px);
 }
 .topbar-inner {
+  position: relative;
   display: flex; align-items: center; gap: var(--sp-12);
   min-height: 52px; padding-block: var(--sp-6);
 }
 .brand-link {
-  display: inline-flex; align-items: center; gap: var(--sp-8);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-8);
+  min-width: 34px; min-height: 34px;
   color: var(--fg); font-weight: 700; font-size: var(--fs-base);
   letter-spacing: -0.015em; white-space: nowrap; flex: 0 0 auto;
   touch-action: manipulation; transition: color 140ms ease;
@@ -477,6 +480,12 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
   .nav-links a { padding: var(--sp-4) var(--sp-6); font-size: var(--fs-sm); min-height: 36px; }
   .topbar-tools { gap: var(--sp-2); }
   .icon-btn { min-width: 30px; min-height: 36px; padding: var(--sp-4); }
+  .nav-rss { position: static; }
+  .nav-rss-panel {
+    inset-inline: max(var(--sp-12), env(safe-area-inset-left)) max(var(--sp-12), env(safe-area-inset-right));
+    top: calc(100% + var(--sp-4));
+    width: auto;
+  }
   .footer-links a { display: inline-flex; align-items: center; min-height: 34px; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -594,7 +603,7 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
     <span>最近核查：2026-12-19</span>
   </div>
   <p><strong>账户额度：</strong><strong>Free Trial 赠金制</strong>：注册后得 <strong>$5 免费额度</strong>（添加验证付款方式后发放），<strong>30 天有效</strong>（官方定价页 “Get started with $5 in free credits”）</p>
-  <p><strong>官方证据：</strong><a href="https://inference-docs.cerebras.ai/support/rate-limits">本次档案更新证据</a> · <a href="https://www.cerebras.ai/pricing">本次档案更新证据</a> · <a href="https://www.cerebras.ai/">官方主页</a> · <a href="https://inference-docs.cerebras.ai/models/overview">模型清单</a></p>
+  <p><strong>官方证据：</strong><a href="https://www.cerebras.ai/">官方主页</a> · <a href="https://inference-docs.cerebras.ai/support/rate-limits">速率限制文档</a> · <a href="https://inference-docs.cerebras.ai/models/overview">模型清单</a> · <a href="https://www.cerebras.ai/pricing">定价中心</a></p>
   <p><strong>有效期：</strong><strong>30 天</strong></p>
   <p><strong>前置条件：</strong>注册账号；$5 赠金需添加验证付款方式</p>
   <h3>免费模型与限速</h3><ul><li><strong><code>inkling-2-small</code></strong> —— Free Trial 层限额 <strong>15 RPM / 30K uncached TPM（150K total TPM）/ 1M TPH / 1M TPD</strong>；单请求限 2 张图片、10 MiB 请求载荷（评估可用至 2027 年 1 月 13 日）</li><li><strong><code>gpt-oss-120b</code></strong> —— Free Trial 层限额 <strong>5 RPM / 30K uncached TPM（90K total TPM）/ 1M TPH / 1M TPD</strong></li><li><strong><code>qwen-3.8-27b</code></strong> —— Free Trial 层限额 <strong>300 RPM / 150K uncached TPM（临时提升至 750K total TPM）/ 无小时与每日限制</strong>；单请求限 2 张图片、10 MiB 请求载荷</li><li>Llama 模型已不在公共目录（旧“永久免费 Developer Tier / 30 RPM / 60K TPM”说法均已过时）</li></ul>
