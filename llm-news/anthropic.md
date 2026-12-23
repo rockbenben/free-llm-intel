@@ -1,6 +1,6 @@
 # Anthropic Claude 文章归档
 
-> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2026-12-23**（标题自动汉化、附发布日期与原文链接）。
+> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2026-12-24**（标题自动汉化、附发布日期与原文链接）。
 > 厂商：Anthropic Claude（`anthropic`） ｜ [返回订阅源总览](../llm-news-feeds.md)
 
 ## 订阅入口
@@ -11,10 +11,10 @@
 ## 全部文章（共 203 篇，按日期倒序；无日期条目列于最后）
 
 1. [Turn ideas into physical objects with Claude 3D Builds](https://claude.com/resources/articles/claude-3d-builds)（2026-12-21）
-2. [Claude Opus 5.6 和 Claude Sonnet 5.6 简介](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)（2026-12-21） <!--orig:Introducing Claude Opus 5.6 and Claude Sonnet 5.6-->
-3. [分享我们目前调整 Claude 的方法](https://www.anthropic.com/research/aligning-claude)（2026-12-21） <!--orig:Sharing our current approach to aligning Claude-->
-4. [更新 Claude 的宪法](https://www.anthropic.com/news/updating-claudes-constitution)（2026-12-21） <!--orig:Updating Claude’s constitution-->
-5. [试行人工智能自我提升速度限制](https://www.anthropic.com/news/piloting-a-speed-limit)（2026-12-21） <!--orig:Piloting a speed limit on AI self-improvement-->
+2. [分享我们目前调整 Claude 的方法](https://www.anthropic.com/research/aligning-claude)（2026-12-21） <!--orig:Sharing our current approach to aligning Claude-->
+3. [更新 Claude 的宪法](https://www.anthropic.com/news/updating-claudes-constitution)（2026-12-21） <!--orig:Updating Claude’s constitution-->
+4. [试行人工智能自我提升速度限制](https://www.anthropic.com/news/piloting-a-speed-limit)（2026-12-21） <!--orig:Piloting a speed limit on AI self-improvement-->
+5. [Claude Opus 5.6 和 Claude Sonnet 5.6 简介](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)（2026-12-21） <!--orig:Introducing Claude Opus 5.6 and Claude Sonnet 5.6-->
 6. [防御者现在可以着手开展的七个安全项目](https://claude.com/resources/articles/seven-security-projects-defenders-start-now)（2026-12-18） <!--orig:Seven security projects for defenders to start now-->
 7. [Salesforce 的 Meir Amiel 谈为什么保障措施应纳入架构](https://claude.com/resources/articles/salesforce-meir-amiel-on-why-safeguards-belong-in-architecture)（2026-12-18） <!--orig:Salesforce’s Meir Amiel on why safeguards belong in architecture-->
 8. [Morgan Stanley 与 Claude 合作调查财务差异并协助基金管理](https://claude.com/resources/articles/morgan-stanley-works-with-claude)（2026-12-18） <!--orig:Morgan Stanley works with Claude to investigate financial differences and help fund administration-->

@@ -1,6 +1,6 @@
 # Groq Cloud (LPU 推理) 文章归档
 
-> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2026-11-17**（标题自动汉化、附发布日期与原文链接）。
+> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2026-12-24**（标题自动汉化、附发布日期与原文链接）。
 > 厂商：Groq Cloud (LPU 推理)（`groq`） ｜ [返回订阅源总览](../llm-news-feeds.md)
 
 ## 订阅入口
@@ -9,18 +9,18 @@
 
 ## 全部文章（共 79 篇，按日期倒序；无日期条目列于最后）
 
-1. [Qwen 3.6 27B 弃用](https://console.groq.com/docs/changelog.md#qwen-36-27b)（2026-09-21） <!--orig:Deprecated Qwen 3.6 27B-->
-2. [Compound 与 Compound Mini 下线](https://console.groq.com/docs/changelog.md#compound-and-compound-mini)（2026-09-21） <!--orig:Removed Compound and Compound Mini-->
+1. [Qwen 3.6 27B 弃用](https://console.groq.com/docs/changelog.md#qwen-36-27b)（2026-09-21） <!--orig:Qwen 3.6 27B-->
+2. [Compound 与 Compound Mini 下线](https://console.groq.com/docs/changelog.md#compound-and-compound-mini)（2026-09-21） <!--orig:Compound and Compound Mini-->
 3. [Batch API 在验证时检查模型访问权限](https://console.groq.com/docs/changelog.md#batch-api-checks-model-access-at-validation)（2026-09-21） <!--orig:Batch API Checks Model Access at Validation-->
 4. [Python SDK v1.7.0 与 TypeScript SDK v1.6.0](https://console.groq.com/docs/changelog.md#python-sdk-v170-and-typescript-sdk-v160)（2026-09-21） <!--orig:Python SDK v1.7.0 and TypeScript SDK v1.6.0-->
 5. [Groq 率先将 NVIDIA Groq 3 LPX 与 Vera Rubin NVL72 推向市场](https://groq.com/blog/groq-among-the-first-to-bring-nvidia-groq-3-lpx-and-vera-rubin-nvl72-to-market)（2026-08-24） <!--orig:Groq Among the First to Bring NVIDIA Groq 3 LPX and Vera Rubin NVL72 to Market-->
 6. [MiniMax M2.7（企业版）](https://console.groq.com/docs/changelog.md#minimax-m27-enterprise)（2026-08-10） <!--orig:MiniMax M2.7 (Enterprise)-->
-7. [Qwen 3.6 27B 上线 GroqCloud](https://github.com/groq/groq-changelog/blob/44b96be206f3004cb8fc18787f11ccab14e769df/CHANGELOG.md#added-qwen-36-27b)（2026-08-10） <!--orig:[ADDED] Qwen 3.6 27B-->
-8. [输入与输出 Token 速率限制（ITPM / OTPM）](https://console.groq.com/docs/changelog.md#input-and-output-token-rate-limits-itpm--otpm)（2026-08-10） <!--orig:Input and Output Token Rate Limits (ITPM / OTPM)-->
-9. [Llama 3.1 8B Instant 与 Llama 3.3 70B Versatile 弃用](https://console.groq.com/docs/changelog.md#llama-31-8b-instant-and-llama-33-70b-versatile)（2026-08-10） <!--orig:Deprecated Llama 3.1 8B Instant and Llama 3.3 70B Versatile-->
-10. [Qwen 3 32B 与 Llama 4 Scout 17B 下线](https://console.groq.com/docs/changelog.md#qwen-3-32b-and-llama-4-scout-17b)（2026-08-10） <!--orig:Removed Qwen 3 32B and Llama 4 Scout 17B-->
-11. [Compound browser_automation 工具 下线](https://console.groq.com/docs/changelog.md#compound-browserautomation-tool)（2026-08-10） <!--orig:Removed Compound browser_automation Tool-->
-12. [Python SDK v1.6.0 与 TypeScript SDK v1.5.0](https://console.groq.com/docs/changelog.md#python-sdk-v160-and-typescript-sdk-v150)（2026-08-10） <!--orig:Python SDK v1.6.0 and TypeScript SDK v1.5.0-->
+7. [输入与输出 Token 速率限制（ITPM / OTPM）](https://console.groq.com/docs/changelog.md#input-and-output-token-rate-limits-itpm--otpm)（2026-08-10） <!--orig:Input and Output Token Rate Limits (ITPM / OTPM)-->
+8. [Llama 3.1 8B Instant 与 Llama 3.3 70B Versatile 弃用](https://console.groq.com/docs/changelog.md#llama-31-8b-instant-and-llama-33-70b-versatile)（2026-08-10） <!--orig:Llama 3.1 8B Instant and Llama 3.3 70B Versatile-->
+9. [Qwen 3 32B 与 Llama 4 Scout 17B 下线](https://console.groq.com/docs/changelog.md#qwen-3-32b-and-llama-4-scout-17b)（2026-08-10） <!--orig:Qwen 3 32B and Llama 4 Scout 17B-->
+10. [Compound browser_automation 工具 下线](https://console.groq.com/docs/changelog.md#compound-browserautomation-tool)（2026-08-10） <!--orig:Compound browser\_automation Tool-->
+11. [Python SDK v1.6.0 与 TypeScript SDK v1.5.0](https://console.groq.com/docs/changelog.md#python-sdk-v160-and-typescript-sdk-v150)（2026-08-10） <!--orig:Python SDK v1.6.0 and TypeScript SDK v1.5.0-->
+12. [Qwen 3.6 27B 上线 GroqCloud](https://github.com/groq/groq-changelog/blob/44b96be206f3004cb8fc18787f11ccab14e769df/CHANGELOG.md#added-qwen-36-27b)（2026-08-10） <!--orig:[ADDED] Qwen 3.6 27B-->
 13. [2026 年第一季度变更日志条目](https://github.com/groq/groq-changelog/commit/abaa8395286b622a837adb5d6b44709845d1edba)（2026-05-06） <!--orig:Q1 2026 changelog entries (#19) · groq/groq-changelog@abaa839 · GitHub-->
 14. [MiniMax M2.5 与 Qwen3-VL 32B Instruct（企业版）](https://console.groq.com/docs/changelog.md#minimax-m25-and-qwen3vl-32b-instruct-enterprise)（2026-04-18） <!--orig:MiniMax M2.5 and Qwen3-VL 32B Instruct (Enterprise)-->
 15. [Orpheus Arabic Saudi 新增语音](https://console.groq.com/docs/changelog.md#new-voices-for-orpheus-arabic-saudi)（2026-04-18） <!--orig:New Voices for Orpheus Arabic Saudi-->

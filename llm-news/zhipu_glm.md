@@ -1,6 +1,6 @@
 # 智谱 GLM 文章归档
 
-> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2026-12-08**（标题自动汉化、附发布日期与原文链接）。
+> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2026-12-24**（标题自动汉化、附发布日期与原文链接）。
 > 厂商：智谱 GLM（`zhipu_glm`） ｜ [返回订阅源总览](../llm-news-feeds.md)
 
 ## 订阅入口
@@ -10,8 +10,8 @@
 ## 全部文章（共 29 篇，按日期倒序；无日期条目列于最后）
 
 1. [GLM-5.4 模型 API 上线](https://docs.bigmodel.cn/cn/update/new-releases#2026-12-02)（2026-12-02）
-2. [GLM-5.4 新一代旗舰模型上线](https://docs.bigmodel.cn/cn/update/new-releases#2026-11-23-2)（2026-11-23） <!--url:https://docs.bigmodel.cn/cn/update/new-releases#2026-11-23-->
-3. [Managed Agents 运行中引导](https://docs.bigmodel.cn/cn/update/new-releases#2026-11-23)（2026-11-23） <!--url:https://docs.bigmodel.cn/cn/update/new-releases#2026-11-23-item-aa8d4188aaa3-->
+2. [Managed Agents 运行中引导](https://docs.bigmodel.cn/cn/update/new-releases#2026-11-23)（2026-11-23） <!--url:https://docs.bigmodel.cn/cn/update/new-releases#2026-11-23-item-aa8d4188aaa3-->
+3. [GLM-5.4 新一代旗舰模型上线](https://docs.bigmodel.cn/cn/update/new-releases#2026-11-23-2)（2026-11-23） <!--url:https://docs.bigmodel.cn/cn/update/new-releases#2026-11-23-->
 4. [GLM-5.3-Flash 原生多模态模型上线](https://docs.bigmodel.cn/cn/update/new-releases#2026-08-26)（2026-08-26）
 5. [GLM-5.3 新一代旗舰模型上线](https://docs.bigmodel.cn/cn/update/new-releases#2026-08-19)（2026-08-19） <!--url:https://docs.bigmodel.cn/cn/update/new-releases#2026-8-19-->
 6. [GLM-5.2 新一代旗舰模型上线](https://docs.bigmodel.cn/cn/update/new-releases#2026-06-16)（2026-06-16）

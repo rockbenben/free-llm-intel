@@ -15,12 +15,12 @@
 4. [为金融科技选择 AI 推理方案：各团队应提出哪些要求](https://deepinfra.com/blog/choosing-ai-inference-fintech)（2026-12-17） <!--orig:Choosing AI Inference for Fintech: What Each Team Should Require-->
 5. [什么样的 AI 基础设施才足以满足金融科技的安全要求？](https://deepinfra.com/blog/secure-ai-infrastructure-fintech)（2026-12-17） <!--orig:What Makes AI Infrastructure Secure Enough for Fintech?-->
 6. [并非每个决策都需要生成式 LLM：DeepInfra 上的 NVIDIA Nemotron 3.5 Decision](https://deepinfra.com/blog/nvidia-nemotron-3-5-decision-release)（2026-12-15） <!--orig:Not Every Decision Needs a Generative LLM: NVIDIA Nemotron 3.5 Decision on DeepInfra-->
-7. [腾讯 Hy4：模型概览与 API 指南（Hy4 与 Hy4 Flash）](https://deepinfra.com/blog/hy4-model-overview)（2026-12-14）
-8. [Hy4 与 Hy4 Flash 登陆 DeepInfra：定价、基准和 API](https://deepinfra.com/blog/hy4-deepinfra)（2026-12-14）
-9. [2026 年最佳 Qwen4 API 提供商：Qwen4-Max 与 Qwen4-35B-A3B](https://deepinfra.com/blog/best-qwen4-api-providers)（2026-12-14）
-10. [Qwen4-35B-A3B：模型概览与 API 指南（含 Qwen4-Max）](https://deepinfra.com/blog/qwen4-model-overview)（2026-12-14）
-11. [Qwen4 登陆 DeepInfra：Qwen4-Max 与 Qwen4-35B-A3B API 定价](https://deepinfra.com/blog/qwen4-deepinfra)（2026-12-14）
-12. [Qwen4 API 定价：Max 与 35B-A3B 成本对比（2026）](https://deepinfra.com/blog/qwen4-api-pricing)（2026-12-14）
+7. [腾讯 Hy4：模型概览与 API 指南（Hy4 与 Hy4 Flash）](https://deepinfra.com/blog/hy4-model-overview)（2026-12-14） <!--orig:Tencent Hy4: Model Overview & API Guide (Hy4 and Hy4 Flash)-->
+8. [Hy4 与 Hy4 Flash 登陆 DeepInfra：定价、基准和 API](https://deepinfra.com/blog/hy4-deepinfra)（2026-12-14） <!--orig:Hy4 and Hy4 Flash on DeepInfra: Pricing, Benchmarks & API-->
+9. [2026 年最佳 Qwen4 API 提供商：Qwen4-Max 与 Qwen4-35B-A3B](https://deepinfra.com/blog/best-qwen4-api-providers)（2026-12-14） <!--orig:Best Qwen4 API Providers (2026): Qwen4-Max and Qwen4-35B-A3B-->
+10. [Qwen4-35B-A3B：模型概览与 API 指南（含 Qwen4-Max）](https://deepinfra.com/blog/qwen4-model-overview)（2026-12-14） <!--orig:Qwen4-35B-A3B: Model Overview & API Guide (plus Qwen4-Max)-->
+11. [Qwen4 登陆 DeepInfra：Qwen4-Max 与 Qwen4-35B-A3B API 定价](https://deepinfra.com/blog/qwen4-deepinfra)（2026-12-14） <!--orig:Qwen4 on DeepInfra: Qwen4-Max and Qwen4-35B-A3B API Pricing-->
+12. [Qwen4 API 定价：Max 与 35B-A3B 成本对比（2026）](https://deepinfra.com/blog/qwen4-api-pricing)（2026-12-14） <!--orig:Qwen4 API Pricing: Qwen4-Max and 35B-A3B Costs (2026)-->
 13. [FP8 与专用推理端点：服务商与定价（2026）](https://deepinfra.com/blog/fp8-dedicated-inference-endpoints)（2026-12-10） <!--orig:FP8 and Dedicated Inference Endpoints: Providers and Pricing (2026)-->
 14. [谁在回答你的提示词？ZDR 与 LLM 供应链](https://deepinfra.com/blog/zdr-llm-inference-supply-chain)（2026-12-10） <!--orig:Who Answers Your Prompt? ZDR and the LLM Supply Chain-->
 15. [什么是 AI 智能体沙箱？成本构成与降本方法](https://deepinfra.com/blog/what-is-an-ai-agent-sandbox)（2026-12-10） <!--orig:What Is an AI Agent Sandbox? Costs and How to Cut Them-->

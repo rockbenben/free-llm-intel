@@ -4,7 +4,7 @@
 
 ## 厂商博客 / 更新动态订阅源
 
-> 由 `crawler_llm_intel.py` 自动整理，最近整理：**2026-12-24 04:05:27**。
+> 由 `crawler_llm_intel.py` 自动整理，最近整理：**2026-12-24 06:20:15**。
 >
 > 各厂商的官方博客、工程文章、更新日志**单独维护在此**，不混入 README 的免费额度情报；
 > 每个厂商下方列出从官方 RSS / 博客页**实际抓取的最新文章**（标题自动汉化、附发布日期与原文链接）。
@@ -28,10 +28,10 @@
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📰 **最新归档文章**（标题汉化，按发布日期排序）：
   1. [Turn ideas into physical objects with Claude 3D Builds](https://claude.com/resources/articles/claude-3d-builds)（2026-12-21）
-  2. [Claude Opus 5.6 和 Claude Sonnet 5.6 简介](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)（2026-12-21）
-  3. [分享我们目前调整 Claude 的方法](https://www.anthropic.com/research/aligning-claude)（2026-12-21）
-  4. [更新 Claude 的宪法](https://www.anthropic.com/news/updating-claudes-constitution)（2026-12-21）
-  5. [试行人工智能自我提升速度限制](https://www.anthropic.com/news/piloting-a-speed-limit)（2026-12-21）
+  2. [分享我们目前调整 Claude 的方法](https://www.anthropic.com/research/aligning-claude)（2026-12-21）
+  3. [更新 Claude 的宪法](https://www.anthropic.com/news/updating-claudes-constitution)（2026-12-21）
+  4. [试行人工智能自我提升速度限制](https://www.anthropic.com/news/piloting-a-speed-limit)（2026-12-21）
+  5. [Claude Opus 5.6 和 Claude Sonnet 5.6 简介](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)（2026-12-21）
   - 📄 完整文章归档（共 203 篇）：[anthropic.md](llm-news/anthropic.md)
 
 ### OpenAI (openai)
@@ -41,12 +41,12 @@
   - 📡 RSS/Atom：https://openai.com/news/rss.xml
 - 📡 [官方 RSS](https://openai.com/news/rss.xml)：`https://openai.com/news/rss.xml`
 - 📰 **最新归档文章**（标题汉化，按发布日期排序）：
-  1. [借助 GPT-6.3 Astra，新的金融服务 ChatGPT 变得更加智能](https://openai.com/index/chatgpt-financial-services-updates)（2026-12-22）
-  2. [OpenAI 安全案例方法的更新](https://openai.com/index/openai-safety-cases-update)（2026-12-22）
-  3. [在加拿大开设 OpenAI 办事处](https://openai.com/index/opening-an-openai-office-in-canada)（2026-12-22）
-  4. [OpenAI Voyager 简介](https://openai.com/index/voyager)（2026-12-21）
-  5. [GPT-Ada 帮助物理学家在数十年历史的问题上取得进展](https://openai.com/index/gpt-ada-physics)（2026-12-21）
-  - 📄 完整文章归档（共 1487 篇）：[openai.md](llm-news/openai.md)
+  1. [动画世界](https://openai.com/index/animating-worlds)（2026-12-23）
+  2. [借助 GPT-6.3 Astra，新的金融服务 ChatGPT 变得更加智能](https://openai.com/index/chatgpt-financial-services-updates)（2026-12-22）
+  3. [OpenAI 安全案例方法的更新](https://openai.com/index/openai-safety-cases-update)（2026-12-22）
+  4. [在加拿大开设 OpenAI 办事处](https://openai.com/index/opening-an-openai-office-in-canada)（2026-12-22）
+  5. [OpenAI Voyager 简介](https://openai.com/index/voyager)（2026-12-21）
+  - 📄 完整文章归档（共 1488 篇）：[openai.md](llm-news/openai.md)
 
 ### Google Gemini (google_gemini)
 - 页面：[变更日志](https://aistudio.google.com/docs/changelog)
@@ -72,7 +72,7 @@
   3. [DeepSeek 全家桶应用 API 发布](https://api-docs.deepseek.com/zh-cn/news/news261113/)（2026-11-13）
   4. [开放自研搜索 API](https://api-docs.deepseek.com/zh-cn/updates/#%E6%97%B6%E9%97%B4-2026-10-17)（2026-10-17）
   5. [DeepSeek-V4.1-Flash-1017 发布](https://api-docs.deepseek.com/zh-cn/news/news261017/)（2026-10-17）
-  - 📄 完整文章归档（共 47 篇）：[deepseek.md](llm-news/deepseek.md)
+  - 📄 完整文章归档（共 46 篇）：[deepseek.md](llm-news/deepseek.md)
 
 ### 通义千问 (aliyun_qwen)
 - 页面：[研究页](https://qwen.ai/research)
@@ -92,8 +92,8 @@
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-zhipu_glm.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-zhipu_glm.xml)
 - 📰 **最新归档文章**（标题汉化，按发布日期排序）：
   1. [GLM-5.4 模型 API 上线](https://docs.bigmodel.cn/cn/update/new-releases#2026-12-02)（2026-12-02）
-  2. [GLM-5.4 新一代旗舰模型上线](https://docs.bigmodel.cn/cn/update/new-releases#2026-11-23-2)（2026-11-23）
-  3. [Managed Agents 运行中引导](https://docs.bigmodel.cn/cn/update/new-releases#2026-11-23)（2026-11-23）
+  2. [Managed Agents 运行中引导](https://docs.bigmodel.cn/cn/update/new-releases#2026-11-23)（2026-11-23）
+  3. [GLM-5.4 新一代旗舰模型上线](https://docs.bigmodel.cn/cn/update/new-releases#2026-11-23-2)（2026-11-23）
   4. [GLM-5.3-Flash 原生多模态模型上线](https://docs.bigmodel.cn/cn/update/new-releases#2026-08-26)（2026-08-26）
   5. [GLM-5.3 新一代旗舰模型上线](https://docs.bigmodel.cn/cn/update/new-releases#2026-08-19)（2026-08-19）
   - 📄 完整文章归档（共 29 篇）：[zhipu_glm.md](llm-news/zhipu_glm.md)
@@ -119,8 +119,8 @@
   2. [推出 Grok Bot 1.0](https://x.ai/news/grok-bot-1-0)（2026-11-11）
   3. [用 Grok Bot 给每个团队配一位数据科学家](https://x.ai/news/data-bot)（2026-11-02）
   4. [您的下一个销售团队成员应该是 Grok Bot](https://x.ai/news/grok-bot-sales)（2026-10-27）
-  5. [SpaceX Super Intelligence 合作伙伴网络正式推出](https://x.ai/news/partnernetworkannouncement)（2026-10-22）
-  - 📄 完整文章归档（共 119 篇）：[xai_grok.md](llm-news/xai_grok.md)
+  5. [阅读文章：SpaceX 超级智能合作伙伴网络简介](https://spacexsi.com/news/partnernetworkannouncement)（2026-10-22）
+  - 📄 完整文章归档（共 156 篇）：[xai_grok.md](llm-news/xai_grok.md)
 
 ### MiniMax (minimax)
 - 页面：[更新日志](https://platform.minimax.cn/docs/release-notes/models)
@@ -136,7 +136,7 @@
   3. [我们在哥德巴赫猜想中让 M4 成为国模最高分](https://www.minimax.cn/blog/m4-goldbach)（2026-12-16）
   4. [MiniMax-Internal-Model](https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-12-%E6%9C%88-11-%E6%97%A5)（2026-12-11）
   5. [MiniMax 开源 MFlashKV：用国产 SSD 将 KV Cache 成本降低约 99%](https://www.minimax.cn/blog/mflashkv-open)（2026-12-07）
-  - 📄 完整文章归档（共 64 篇）：[minimax.md](llm-news/minimax.md)
+  - 📄 完整文章归档（共 62 篇）：[minimax.md](llm-news/minimax.md)
 
 ### Mistral AI (mistral)
 - 页面：[新闻 / 更新](https://mistral.ai/news/)
@@ -227,12 +227,12 @@
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-cohere.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-cohere.xml)
 - 📰 **最新归档文章**（标题汉化，按发布日期排序）：
-  1. [从 AI 智能体到人的自主性：2027 年值得关注的四大趋势](https://cohere.com/blog/from-ai-agents-to-human-agency)（2026-12-22）
-  2. [推出 North Code：为企业管控打造的主权 AI 编码平台](https://cohere.com/blog/introducing-north-code)（2026-12-17）
-  3. [AI 如何放大我们独特之处](https://cohere.com/blog/how-ai-amplifies-what-makes-us-unique)（2026-12-17）
-  4. [视频访谈：AMD 为何与 Cohere 合作](https://cohere.com/blog/video-interview-amd-cohere)（2026-12-17）
-  5. [Parse 5.1——支持 80 种语言的更快速、更智能的企业级解析](https://cohere.com/blog/parse-5-1)（2026-12-16）
-  - 📄 完整文章归档（共 73 篇）：[cohere.md](llm-news/cohere.md)
+  1. [Cohere 与 Aleph Alpha 完成业务合并，打造全球主权 AI 强国](https://cohere.com/blog/cohere-and-aleph-alpha-complete-business-combination)（2026-12-23）
+  2. [从 AI 智能体到人的自主性：2027 年值得关注的四大趋势](https://cohere.com/blog/from-ai-agents-to-human-agency)（2026-12-22）
+  3. [推出 North Code：为企业管控打造的主权 AI 编码平台](https://cohere.com/blog/introducing-north-code)（2026-12-17）
+  4. [AI 如何放大我们独特之处](https://cohere.com/blog/how-ai-amplifies-what-makes-us-unique)（2026-12-17）
+  5. [视频访谈：AMD 为何与 Cohere 合作](https://cohere.com/blog/video-interview-amd-cohere)（2026-12-17）
+  - 📄 完整文章归档（共 74 篇）：[cohere.md](llm-news/cohere.md)
 
 ### 商汤 日日新 (sensetime_sensenova)
 - 页面：[新闻 / 更新](https://www.sensetime.com/cn/news)
@@ -294,12 +294,12 @@
 ### Amazon Bedrock (aws_bedrock)
 - 📡 [官方 RSS](https://aws.amazon.com/blogs/machine-learning/category/artificial-intelligence/amazon-machine-learning/amazon-bedrock/feed/)：`https://aws.amazon.com/cn/blogs/machine-learning/category/artificial-intelligence/amazon-machine-learning/amazon-bedrock/feed/`
 - 📰 **最新归档文章**（标题汉化，按发布日期排序）：
-  1. [SAP 如何使用 Amazon Nova Forge 对 Amazon Nova 进行 ABAP 和专有企业代码的后训练](https://aws.amazon.com/blogs/machine-learning/how-sap-post-trained-amazon-nova-for-abap-and-proprietary-enterprise-code-with-amazon-nova-forge/)（2026-12-22）
-  2. [介绍将评估器迁移到 AgentCore 技能：将自定义评估器自动迁移到 Amazon Bedrock AgentCore](https://aws.amazon.com/blogs/machine-learning/introducing-migrating-evaluators-to-agentcore-skill-automated-migration-of-custom-evaluators-to-amazon-bedrock-agentcore/)（2026-12-22）
-  3. [使用 Amazon Bedrock AgentCore 评估中的数据集生成与人类专家一起校准 LLM 法官](https://aws.amazon.com/blogs/machine-learning/calibrate-llm-judges-with-human-experts-using-dataset-generation-in-amazon-bedrock-agentcore-evaluation/)（2026-12-21）
-  4. [在 AWS 上推出 Claude Opus 5.6 和 Claude Sonnet 5.6](https://aws.amazon.com/blogs/machine-learning/introducing-claude-opus-5-6-and-claude-sonnet-5-6-on-aws/)（2026-12-21）
-  5. [使用 SnapLogic 和 Amazon Bedrock AgentCore 进行旧版 ETL 迁移](https://aws.amazon.com/blogs/machine-learning/legacy-etl-migration-with-snaplogic-and-amazon-bedrock-agentcore/)（2026-12-21）
-  - 📄 完整文章归档（共 913 篇）：[aws_bedrock.md](llm-news/aws_bedrock.md)
+  1. [Zuora 关闭了代理优化循环：使用 Amazon Bedrock AgentCore 和 Amazon SageMaker AI 转变代理 RL 的生产跟踪](https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/)（2026-12-22）
+  2. [从关键词到意图：Nice One 如何在 Amazon Bedrock 上构建人工智能驱动的阿拉伯语产品搜索](https://aws.amazon.com/blogs/machine-learning/from-keywords-to-intent-how-nice-one-built-ai-powered-arabic-product-search-on-amazon-bedrock/)（2026-12-22）
+  3. [在 Amazon Bedrock 上构建具有语义缓存的自我纠正文本到 SQL 代理](https://aws.amazon.com/blogs/machine-learning/build-a-self-correcting-text-to-sql-agent-with-semantic-caching-on-amazon-bedrock/)（2026-12-22）
+  4. [在 Amazon Bedrock AgentCore 的编码代理中编写 Dogwood 策略](https://aws.amazon.com/blogs/machine-learning/author-dogwood-policies-in-your-coding-agent-for-amazon-bedrock-agentcore/)（2026-12-22）
+  5. [SAP 如何使用 Amazon Nova Forge 对 Amazon Nova 进行 ABAP 和专有企业代码的后训练](https://aws.amazon.com/blogs/machine-learning/how-sap-post-trained-amazon-nova-for-abap-and-proprietary-enterprise-code-with-amazon-nova-forge/)（2026-12-22）
+  - 📄 完整文章归档（共 917 篇）：[aws_bedrock.md](llm-news/aws_bedrock.md)
 
 ### Cerebras Inference (cerebras)
 - 页面：[官方博客](https://www.cerebras.ai/blog)
@@ -328,12 +328,12 @@
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-fireworks_ai.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-fireworks_ai.xml)
 - 📰 **最新归档文章**（标题汉化，按发布日期排序）：
-  1. [Flex 和 Spot 推理现已全面上市，让始终在线的智能变得经济实惠](https://fireworks.ai/blog/flex-spot-generally-available/)（2026-12-22）
-  2. [通过选择性重新计算重用文档 KV 缓存](https://fireworks.ai/research/reusing-document-kv-caches/)（2026-12-21）
-  3. [MiniMax M4 follows through on tasks other models leave unfinished](https://fireworks.ai/blog/minimax-m4-agent-performance-and-cost/)（2026-12-21）
-  4. [数据保留控制、推理与专用训练地点](https://fireworks.ai/blog/data-retention-controls-and-inference-and-dedicated-training-location/)（2026-12-18）
-  5. [MiniMax M4 为 Fireworks 带来专业工作的高性价比](https://fireworks.ai/blog/minimax-m4-fireworks/)（2026-12-16）
-  - 📄 完整文章归档（共 49 篇）：[fireworks_ai.md](llm-news/fireworks_ai.md)
+  1. [开放模型正在迅速改变构建人工智能代理的经济性](https://fireworks.ai/blog/open-models-are-rapidly-changing-the-economics-of-building-ai-agents/)（2026-12-23）
+  2. [隐私设计：Fireworks 应对上下文损坏危险的方法](https://fireworks.ai/research/privacy-by-design-fireworks-approach-to-the-dangers-of-context-corruption/)（2026-12-22）
+  3. [Flex 和 Spot 推理现已全面上市，让始终在线的智能变得经济实惠](https://fireworks.ai/blog/flex-spot-generally-available/)（2026-12-22）
+  4. [MiniMax M4 follows through on tasks other models leave unfinished](https://fireworks.ai/blog/minimax-m4-agent-performance-and-cost/)（2026-12-21）
+  5. [通过选择性重新计算重用文档 KV 缓存](https://fireworks.ai/research/reusing-document-kv-caches/)（2026-12-21）
+  - 📄 完整文章归档（共 51 篇）：[fireworks_ai.md](llm-news/fireworks_ai.md)
 
 ### DeepInfra (deepinfra)
 - 页面：[官方博客](https://deepinfra.com/blog)
@@ -375,10 +375,10 @@
 - 📰 **最新归档文章**（标题汉化，按发布日期排序）：
   1. [jina-embeddings-v5.1-omni：保持模型规模，提升图像、音频和视频嵌入表现](https://jina.ai/news/jina-embeddings-v5-1-omni-stronger-image-audio-and-video-embeddings-at-the-same-size/)（2026-12-19）
   2. [jina-decision-v1：在安全性上领先的通用决策模型](https://jina.ai/news/jina-decision-v1-a-general-decision-model-that-leads-on-security/)（2026-12-15）
-  3. [jina-embeddings-v5-omni：面向文本、图像、音频与视频的嵌入模型](https://jina.ai/news/jina-embeddings-v5-omni-multimodal-embeddings-for-text-image-audio-and-video/)（2026-05-12）
-  4. [从多模态 LLM 自举音频嵌入](https://jina.ai/news/bootstrapping-audio-embeddings-from-multimodal-llms/)（2026-03-11）
-  5. [从原始数值识别嵌入模型](https://jina.ai/news/identifying-embedding-models-from-raw-numerical-values/)（2026-03-06）
-  - 📄 完整文章归档（共 10 篇）：[jina_ai.md](llm-news/jina_ai.md)
+  3. [EMNLP 2026 BoF 关于嵌入、重排序和小型 LM 以实现更好的搜索](https://jina.ai/news/emnlp2026-bof-embeddings-rerankers-smalllm-for-better-search/)（2026-10-11）
+  4. [jina-ocr-v1: Faster Document Parsing on Low-Budget GPUs](https://jina.ai/news/jina-ocr-v1-faster-document-parsing-on-low-budget-gpus/)（2026-09-14）
+  5. [jina-reranker-v3.5: Faster Listwise Reranking with Hybrid Attention and Self-Distillation](https://jina.ai/news/jina-reranker-v3-5-faster-listwise-reranking-hybrid-attention-self-distillation/)（2026-08-03）
+  - 📄 完整文章归档（共 50 篇）：[jina_ai.md](llm-news/jina_ai.md)
 
 ### Poolside (poolside)
 - 页面：[官方博客](https://poolside.ai/blog)
