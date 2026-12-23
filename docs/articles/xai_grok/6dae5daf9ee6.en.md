@@ -8,13 +8,8 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 0632e8d06f09
+body_sha: 2bd31258b330
 ---
-
-
-May 19, 2026
-
-# Use Grok in OpenClaw
 
 Use your SuperGrok or X Premium subscription inside OpenClaw, an open-source, local-first agent and personal assistant.
 
@@ -26,31 +21,25 @@ OpenClaw connects to WhatsApp, Telegram, Slack, Discord, Signal, iMessage, and m
 
 If you already have a Grok or X Premium subscription, you can now use Grok models inside OpenClaw. Connecting Grok to your OpenClaw agent is available on every tier.
 
-## [Setup](https://x.ai/news/grok-openclaw#setup)
+## [Setup](https://grok.com/news/grok-openclaw#setup)
 
 Install OpenClaw:
 
-```
+```bash
 curl -fsSL https://openclaw.ai/install.sh | bash
 ```
 
-bash
-
 Run the guided onboarding:
 
-```
+```bash
 openclaw onboard --install-daemon
 ```
 
-bash
-
 On a VPS or over SSH, use device-code. OpenClaw prints a short code and URL you can open in any browser to finish sign-in:
 
-```
+```bash
 openclaw onboard --auth-choice xai-device-code
 ```
-
-bash
 
 Or connect a messaging app — Telegram, WhatsApp, Slack, Discord, Signal, iMessage, and more — and talk to your agent there.
 

@@ -9,7 +9,7 @@ captured: 2026-11-14
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: 7943ab09d864
+body_sha: 1180ffc42c82
 ---
 
 2026年11月9日
@@ -90,4 +90,8 @@ CodeRabbit 也将 Codex 用于工程开发以外的工作，包括通过代码�
 
 ## OpenAI 全方位赋能初创企业
 
-[加入社区](https://openai.com/leads/startup/)[开始构建](https://openai.com/startups)
+[加入社区](https://openai.com/leads/startup/) · [开始构建](https://openai.com/startups)
+
+## 原文视频
+
+[专访 CodeRabbit 联合创始人兼首席执行官 Harjot Gill](https://player.vimeo.com/video/1245204408?h=e665f4c47c)

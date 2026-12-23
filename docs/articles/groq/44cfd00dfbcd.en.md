@@ -2,16 +2,14 @@
 vendor: groq
 title: Python SDK v1.6.0 and TypeScript SDK v1.5.0
 original_title: Python SDK v1.6.0 and TypeScript SDK v1.5.0
-url: https://console.groq.com/docs/changelog.md
+url: https://console.groq.com/docs/changelog.md#python-sdk-v160-and-typescript-sdk-v150
 date: 2026-08-10
 lang: en
 captured: 2026-11-17
 extractor: readability-v1
 status: ok
-body_sha: adc1f146a60e
+body_sha: 625bb85be825
 ---
-
-### Changed[Python SDK v1.6.0 and TypeScript SDK v1.5.0](#python-sdk-v160-and-typescript-sdk-v150)
 
 Both SDKs received a series of updates over Q2.
 
@@ -29,6 +27,3 @@ Both SDKs received a series of updates over Q2.
 * **v1.3.0** — API spec updates; send content-type header for requests with an omitted optional body.
 * **v1.4.0 / v1.4.1** — CI workflows run on Node 24; dependency updates.
 * **v1.5.0** — API spec updates.
-  
-  
----

@@ -9,9 +9,8 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: 67af6bcb12ed
+body_sha: 7c63e313b302
 ---
-
 
 2026年8月18日
 
@@ -19,34 +18,19 @@ body_sha: 67af6bcb12ed
 
 NVIDIA 团队使用 ChatGPT 工作减少手动任务、连接快速变化的信号，并在全球推广成功的工作流。
 
+[联系销售团队](https://openai.com/zh-Hans-CN/contact-sales/)
 
-公司规模:
+![深色纹理背景上的 NVIDIA 标志。](https://images.ctfassets.net/kftzwdyauwt9/V9MQmG5c479ZrgoiOSq4S/606fe86ef0325f861c508a5f5726bed6/oai_NVIDIA_1x1_v3.png?w=3840&q=90&fm=webp)
 
-大型企业
+公司规模: 大型企业
 
-区域:
+区域: 北美
 
-北美
+行业: 科技
 
-行业:
-
-科技
-
-产品:
-
-ChatGPT
+产品: ChatGPT
 
 16
-
-
-
-
-
-
-
-
-
-
 
 在 GTC 规划周期内使用 ChatGPT 工作每周节省的小时数
 
@@ -57,7 +41,6 @@ ChatGPT
 5–8
 
 ChatGPT 工作每周从 25–40 条外部 AI 动态中提炼出的可行动信号
-
 
 在 NVIDIA，ChatGPT 工作正在帮助知识工作者减少整理信息的时间，助其投入更多时间处理信息。
 
@@ -99,6 +82,14 @@ Rachita Jain 任职于 NVIDIA 市场部门的 AI 运营团队，负责构建 AI 
 
 Will 的经历已经展现出这种潜力。他说：“对我个人而言，ChatGPT 确实发挥了倍增器般的作用。感觉就像有一支团队在为我工作。它帮助我摆脱琐事，把更多精力放在真正重要的工作上。”
 
-## 开启办公新时代
+## 迈入工作新时代
 
-全球逾百万家企业正通过 OpenAI 获得切实收益。
+全球已有超过 100 万家企业借助 OpenAI 取得切实成果。
+
+[联系销售团队](https://openai.com/zh-Hans-CN/contact-sales/)
+
+## 原文视频
+
+[Will Daney 在视频中介绍 NVIDIA 的 ChatGPT 工作的工作流。](https://player.vimeo.com/video/1216239389?h=5fee359ecb)
+
+[Rachita Jain 在视频中介绍 NVIDIA 如何使用 ChatGPT 工作管理瞬息万变的 AI 信号。](https://player.vimeo.com/video/1216239387?h=ee7ca35724)

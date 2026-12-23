@@ -9,7 +9,7 @@ captured: 2026-12-06
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: b7f7df7b8ce1
+body_sha: bbc66f02d528
 ---
 
 # VisionPsy2：推进端侧 VLM 的十亿参数以下能力前沿
@@ -267,27 +267,16 @@ VisionPsy2 模型面向高效边缘视觉语言系统的研究与教学探索而
 - ² Galaxy S26+，所有模型均使用 llama.cpp Q4_0 GGUF，输入为一张 512×512 图像。作答耗时 = 首个 token 耗时 + 128 / 解码吞吐量。内存为峰值驻留集大小。“准确率相当”指平均分高于 66 的模型（Qwen3.5-2B、LFM3-VL-2B、LFM2.5-VL-3B、MiniCPM-V-4.7-1B）。
 - ³ AlignEval 是我们的内部对齐 benchmark：包含 3,262 道题，涵盖语气、拒绝不可行请求、错误前提、谄媚、多轮对话及格式遵循，由 LLM 评判模型 Qwen3.6-27B 评分。
 
-## 本文提及的模型 7
 
-## 本文提及的数据集 3
 
-该作者的更多文章
 
-## BotPsy：采用十亿参数以下 Agentic Language Model 的端侧个人助手
 
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/68d540a9b913fd49b5e41e0b/ooEaWBPmchmGPmfjyAXEr.png)
 
-34
 
-2026 年 11 月 11 日
 
-## QVAC TranscribePsy：先进的端侧多语言语音识别
 
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/68d540a9b913fd49b5e41e0b/ooEaWBPmchmGPmfjyAXEr.png)
 
-8
 
-2026 年 10 月 14 日
 
 ### 社区
 
@@ -306,7 +295,3 @@ taniyahunter
 VisionPsy2 最引人关注的方面之一，是 VisionPsy2-850M 和 VisionPsy2-490M 这两个紧凑的模型版本……两个模型都以边缘执行为设计目标，适合计算资源有限的环境。根据公告，开发流程包括改进的后训练与失败分析流水线，以及几何深度剪枝和词表剪枝技术……这些改进旨在让模型更有能力，同时将参数量保持在十亿以下。这种方法对于希望构建既能理解图像又能理解文本、却不需要强大硬件的应用的开发者来说，可能尤其实用。
 
 VisionPsy2 值得关注之处，在于它致力于让先进多模态技术更易获取、更为实用……该项目并非仅通过扩大模型来提升性能，而是探索如何借助精细优化和模型压缩，以更少资源取得更好结果。这可能为移动应用、离线 AI 助手、图像理解及其他端侧体验带来新的可能……VisionPsy2-850M 和 VisionPsy2-490M 在真实测试中的表现值得期待，尤其是准确率、响应速度、内存占用和电量消耗方面。总体而言，VisionPsy2 是将强大的视觉语言模型带到小型设备上的一次有意思的进展。
-
-## 本文提及的模型 7
-
-## 本文提及的数据集 3

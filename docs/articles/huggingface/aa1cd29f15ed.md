@@ -8,37 +8,23 @@ lang: zh
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 5dab4da1e145
+body_sha: ba8c50d8d6cf
 translator: agent
 ---
 
 # 面向文档图像的多模态 TextImage 增强登场
 
-发布于
-					2024 年 8 月 6 日
-
-
-
-
-
-
-
-
-
-
-
-
 在这篇博文中，我们提供一份教程，讲解如何使用一种与 Albumentations AI 合作开发的、面向文档图像的新数据增强技术。
 
 ## 动机
 
-视觉语言模型（VLM，Vision Language Models）有极其广泛的应用，但它们往往需要针对具体用例做微调，尤其是包含文档图像（即文字内容很多的图片）的数据集。在这些场景下，文本和图像在模型训练的所有阶段都需要相互作用，而对两个模态同时做增强正是为了保证这种交互。说白了，我们想让模型学会正确“阅读”，而在数据最常見的缺失情况下，这非常有挑战性。
+视觉语言模型（VLM，Vision Language Models）有极其广泛的应用，但它们往往需要针对具体用例做微调，尤其是包含文档图像（即文字内容很多的图片）的数据集。在这些场景下，文本和图像在模型训练的所有阶段都需要相互作用，而对两个模态同时做增强正是为了保证这种交互。说白了，我们想让模型学会正确“阅读”，而在数据不足的情况下，这很有挑战性。
 
-因此，在面对小数据集微调模型的挑战时，对文档图像进行**有效数据增强**的需求就变得很明确。一个常见的顾虑是：缩放、模糊、改背景色这类常规图像变换会 negatively 影响文字提取的准确率。
+因此，在面对小数据集微调模型的挑战时，对文档图像进行**有效数据增强**的需求就变得很明确。一个常见的顾虑是：缩放、模糊、改背景色这类常规图像变换可能降低文字提取的准确率。
 
 [![image/png](https://cdn-uploads.huggingface.co/production/uploads/640e21ef3c82bd463ee5a76d/po85g2Nu4-d2eHqJ0PMt4.png)](https://cdn-uploads.huggingface.co/production/uploads/640e21ef3c82bd463ee5a76d/po85g2Nu4-d2eHqJ0PMt4.png)
 
-我们意识到需要一种既能扩充数据集、又保持文本完整性的数据增强技术。这样的增强可以促进新文档的生成或现有文档的修改，同时保住文本质量。
+我们意识到需要一种既能扩充数据集、又保持文本完整性的数据增强技术。这样的增强可以促进新文档的生成或现有文档的修改，同时保持文本质量。
 
 ## 简介
 
@@ -48,22 +34,22 @@ translator: agent
 
 ## 方法
 
-对文档图像做增强时，我们先在文档中随机选行。超参数 `fraction_range` 控制被修改的 bounding box（边界框）所占的比例。
+对文档图像做增强时，我们先在文档中随机选择文本行。超参数 `fraction_range` 控制被修改的 边界框所占的比例。
 
-接下来，对相应的文本行应用若干种文本增强方法之一——这些方法常用于文本生成任务，包括 Random Insertion（随机插入）、Deletion（删除）、Swap（交换）和 Stopword Replacement（停用词替换）。
+接下来，对相应文本行采用若干种文本增强方法之一——这些方法常用于文本生成任务，包括 Random Insertion（随机插入）、Deletion（删除）、Swap（交换）和 Stopword Replacement（停用词替换）。
 
-修改文本之后，我们把图像中插入文字的位置涂黑，再做修补（inpaint），并沿用原始 bounding box 的尺寸作为新文字字号的近似。字号可以通过参数 `font_size_fraction_range` 指定，它决定按 bounding box 高度的比例来选择字号的范围。注意，被修改的文本及其对应的 bounding box 都可以取出来用于训练。这一流程产出的数据集，文本内容语义相近，图像则被视觉上扭曲。
+修改文本之后，我们把图像中插入文字的位置涂黑，再做修补（inpaint），并沿用原始 边界框 的尺寸作为新文字字号的近似。字号可以通过参数 `font_size_fraction_range` 指定，它决定按 边界框 高度的比例来选择字号的范围。注意，被修改的文本及其对应的 边界框 都可以取出来用于训练。这一流程产出的数据集，文本内容语义相近，图像则产生视觉变化。
 
 ## TextImage 增强的主要特性
 
-这个库主要有两种用法：
+该库主要有两种使用方式：
 
-- **在图像上插入任意文本**：这个功能允许你把文字叠加到文档图像上， effectively 生成合成数据。用任意随机图像做背景、渲染全新的文本，就能构造多样的训练样本。类似的技术 SynthDOG 出自 [OCR-free document understanding transformer](https://arxiv.org/pdf/2111.15664) 一文。
+- **在图像上插入任意文本**：这个功能允许你把文字叠加到文档图像上， 有效生成合成数据。用任意随机图像做背景、渲染全新的文本，就能构造多样的训练样本。类似的技术 SynthDOG 出自 [OCR-free document understanding transformer](https://arxiv.org/pdf/2111.15664) 一文。
 - **在图像上插入增强后的文本**：包括以下几种文本增强：  **Random deletion（随机删除）**：从文本中随机删词。**Random swapping（随机交换）**：交换文本中的词。**Stop words insertion（停用词插入）**：把常见停用词插入文本。
 
 把这些增强与 Albumentations 的其他图像变换组合起来，就能同时修改图像和文本。你同样可以取到增强后的文本。
 
-*注*：在 [这个 repo](https://github.com/danaaubakirova/doc-augmentation) 里展示的数据增强流水线初版包含同义词替换。这一版把它去掉了，因为它带来很大的时间开销。
+*注*：在 [这个仓库](https://github.com/danaaubakirova/doc-augmentation) 里展示的数据增强流水线初版包含同义词替换。这一版把它去掉了，因为它带来很大的时间开销。
 
 ## 安装
 
@@ -95,7 +81,7 @@ def visualize(image):
 
 ## 加载数据
 
-注意，这类增强可以使用 [IDL](https://huggingface.co/datasets/pixparse/idl-wds) 和 [PDFA](https://huggingface.co/datasets/pixparse/pdfa-eng-wds) 数据集，它们提供了你想修改的文本行的 bounding box。本教程以 IDL 数据集的一条样本为例。
+注意，这类增强可以使用 [IDL](https://huggingface.co/datasets/pixparse/idl-wds) 和 [PDFA](https://huggingface.co/datasets/pixparse/pdfa-eng-wds) 数据集，它们提供了你想修改的文本行的 边界框。本教程以 IDL 数据集的一条样本为例。
 
 ```
 bgr_image = cv2.imread("examples/original/fkhy0236.tif")
@@ -111,7 +97,7 @@ visualize(image)
 
 [![image/png](https://cdn-uploads.huggingface.co/production/uploads/640e21ef3c82bd463ee5a76d/g3lYRSdMBazALttw7wDJ2.png)](https://cdn-uploads.huggingface.co/production/uploads/640e21ef3c82bd463ee5a76d/g3lYRSdMBazALttw7wDJ2.png)
 
-我们需要正确地预处理数据，因为 bounding box 的输入格式是归一化的 Pascal VOC。因此元数据按如下方式构造：
+我们需要正确地预处理数据，因为 边界框 的输入格式是归一化的 Pascal VOC。因此元数据按以下方式构建：
 
 ```
 page = labels['pages'][0]
@@ -126,7 +112,7 @@ def prepare_metadata(page: dict, image_height: int, image_width: int) -> list:
             "bbox": [left, top, left + width_norm, top + height_norm],
             "text": text
         })
-    
+
     return metadata
 
 image_height, image_width = image.shape[:2]
@@ -181,9 +167,9 @@ visualize(transformed["image"])
 
 [![image/png](https://cdn-uploads.huggingface.co/production/uploads/640e21ef3c82bd463ee5a76d/-mDto1DdKHJXmzG2j9RzR.png)](https://cdn-uploads.huggingface.co/production/uploads/640e21ef3c82bd463ee5a76d/-mDto1DdKHJXmzG2j9RzR.png)
 
-# 如何获取被改动的文本？
+## 如何获取被修改的文本？
 
-要提取文本被改动的 bounding box 索引以及对应的变换后文本数据，运行下面这个 cell。这些数据可以很好地用于训练模型识别和处理图像中的文字变化。
+要提取文本被改动的 边界框 索引以及对应的变换后文本数据，运行下面这个代码单元。这些数据可以很好地用于训练模型识别和处理图像中的文字变化。
 
 ```
 transformed['overlay_data']
@@ -205,12 +191,12 @@ transformed['overlay_data']
   'original_text': 'Brands recognize the importance of a generics ADF guidance to ensure',
   'bbox_index': 23,
   'font_color': 'red'}]
-  
+
 ```
 
-## 合成数据生成
+## 生成合成数据
 
-这种增强方法可以扩展到合成数据生成，因为它能在任意背景或模板上渲染文本。
+这种增强方法可以扩展到生成合成数据，因为它能在任意背景或模板上渲染文本。
 
 ```
 template = cv2.imread('template.png')
@@ -235,7 +221,7 @@ visualize(transformed['image'])
 
 我们与 Albumentations AI 合作推出了 TextImage Augmentation——一种同时修改文档图像和其中文本的多模态技术。把 Random Insertion、Deletion、Swap、Stopword Replacement 等文本增强与图像修改结合起来，这条流水线可以生成多样的训练样本。
 
-详细参数和使用场景示例请参阅 [Albumentations AI 文档](https://albumentations.ai/docs/examples/example_textimage/?h=textimage)。希望这些增强能帮助你提升文档图像处理的 Workflow。
+详细参数和使用场景示例请参阅 [Albumentations AI 文档](https://albumentations.ai/docs/examples/example_textimage/?h=textimage)。希望这些增强能帮助你提升文档图像处理的 工作流程。
 
 ## 参考文献
 
@@ -249,36 +235,3 @@ visualize(transformed['image'])
   organization={Springer}
 }
 ```
-
-## 本文提到的 Datasets 2
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-### 社区
-
-将图片、音频和视频拖到输入框、粘贴，或
-
-点击这里
-
-上传。
-
-点击或粘贴到这里上传图片
-
-
-
-
-
-## 本文提到的 Datasets 2

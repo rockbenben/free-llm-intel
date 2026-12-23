@@ -9,11 +9,14 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 18317b973b06
+body_sha: 80235e652f93
 ---
 
 # 用时间分段模型进行预测与控制
 
+[阅读论文](https://arxiv.org/abs/1703.04070)
+
+![用时间分段模型进行预测与控制](https://images.ctfassets.net/kftzwdyauwt9/5348ee30-00af-44d3-f59fdee55813/35c58aa3ae6a48446bd6b5041cd01a58/image-3.webp?w=3840&q=90&fm=webp)
 
 ## 摘要
 

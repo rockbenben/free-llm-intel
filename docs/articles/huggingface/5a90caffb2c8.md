@@ -9,7 +9,7 @@ captured: 2026-11-07
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 784eecd5074b
+body_sha: b70ecf7dfaf6
 ---
 
 # ToyBlocks：用于机器人学习与评估的受控世界
@@ -167,29 +167,17 @@ ToyBlocks 的其他拓展方向包括配备力和触觉传感器的双臂操作�
 
 通过 ToyBlocks，我们希望推动机器人学习科学向前发展，迈向机器人能够可靠地将所学知识应用到陌生任务和环境的未来。我们鼓励研究界探索 ToyBlocks 用于自己的科学研究，甚至以此为基础构建属于自己的 FoundationWorlds。
 
-## 本文提及的模型 2
 
-## 本文提及的数据集 1
 
-## 本文提及的集合 1
 
-该作者的更多文章
 
-## StateBench: Testing how language models track state changes over long documents
 
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png)
 
-18
 
-2026 年 11 月 3 日
 
-## Can we trust LLMs to judge whether a research idea is novel?
 
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png)
 
-18
 
-2026 年 10 月 27 日
 
 ### 社区讨论
 
@@ -210,14 +198,3 @@ wookute221
 selona 我很喜欢这个概念，我很想看看实际应用，我们如何将 AI 整合到 PLC 和 OBD 系统中，改造现有应用以获得利基收益
 
 通过拖拽到文本输入框、粘贴或点击此处上传图像、音频和视频。
-
-
-
-
-
-
-## 本文提及的模型 2
-
-## 本文提及的数据集 1
-
-## 本文提及的集合 1

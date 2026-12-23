@@ -161,11 +161,12 @@ class TestReadPage(unittest.TestCase):
                     styles = "\n".join(re.findall(r"<style[^>]*>([\s\S]*?)</style>", source))
                     page.set_content("<style>" + styles + "</style><div class='reader-body'>"
                                      "<img alt='Partner Logo'><img alt='Partners logos'>"
-                                     "<img alt='合作伙伴标志'><img alt='Performance chart'></div>")
+                                     "<img alt='合作伙伴标志'><img alt='Vault diagram' src='/step.svg'>"
+                                     "<img alt='流程示意图' src='/step2.svg'><img alt='Performance chart'></div>")
                     colors = page.locator(".reader-body img").evaluate_all(
                         "(imgs) => imgs.map(i => getComputedStyle(i).backgroundColor)")
-                    self.assertEqual(colors[:3], ["rgb(118, 118, 118)"] * 3)
-                    self.assertEqual(colors[3], "rgba(0, 0, 0, 0)")
+                    self.assertEqual(colors[:5], ["rgb(118, 118, 118)"] * 5)
+                    self.assertEqual(colors[5], "rgba(0, 0, 0, 0)")
                 finally:
                     page.close()
 

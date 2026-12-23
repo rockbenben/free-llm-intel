@@ -9,15 +9,14 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: 426887eddd9f
+body_sha: 30f7d3f54865
 ---
 
 2026年9月8日
 
-公司
+[公司](https://openai.com/news/company-announcements/)
 
 # OpenAI 扩大相关计划，从课堂到新闻编辑部全面支持新闻业
-
 
 OpenAI 正启动一项大规模、多层面的计划，通过工具、培训、合作、经验共享和实践支持，助力新闻专业学生、教育工作者、新闻从业者和新闻机构，推动新闻生态发展。
 
@@ -72,11 +71,6 @@ Newmark 新闻学院和 Medill 新闻学院新设的 Tow-Knight 中心与 Knight
 
 这些教育合作、专业伙伴关系和行业大会共同推动 OpenAI 新闻业工作的下一阶段发展，确保 AI 的部署与应用立足于新闻业未来建设者的真实需求和亲身经验。
 
-- [2026 年](https://openai.com/news/?tags=2026)
-
-
-
-
 ## 脚注
 
-- 1ChatGPT Edu 提供企业级隐私保护、权限设置和管理控制；Edu 工作区中的数据不会用于训练 OpenAI 的模型。
+1. 1ChatGPT Edu 提供企业级隐私保护、权限设置和管理控制；Edu 工作区中的数据不会用于训练 OpenAI 的模型。

@@ -8,16 +8,10 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 7ec1f5cadf64
+body_sha: 6ae613bcb462
 ---
 
-Jul 22 2026
-
-# How Faster Inference Gives Cybersecurity Companies an Edge
-
-Eric Gardner
-
-Naor Penso
+[Eric Gardner](https://www.cerebras.ai/author/eric-gardner) · [Naor Penso](https://www.cerebras.ai/author/naor-penso)
 
 ### Why inference speed matters
 
@@ -55,22 +49,6 @@ In a crowded cybersecurity market, many vendors will claim to use AI. The differ
 
 Across both AI for Security and Security for AI, the same basic loop appears: gather context, reason, validate, recommend or enforce, and verify. Faster inference improves each step by reducing delay and increasing the amount of reasoning the system can complete before the decision point.
 
-### A practical architecture: classify fast, escalate intelligently
-
-The common thread across these use cases is that every signal, transaction, alert, code change, or agent action does not need the same level of reasoning. In production, cybersecurity platforms need architectures that keep everyday workflows responsive while preserving deeper analysis for the moments that deserve it.
-
-A practical pattern is tiered. Rules, classical models, and small language models handle the first pass: filtering, classifying, deduplicating, and routing. Stronger reasoning models are then used as an escalation point for the smaller share of cases that deserve deeper analysis: suspicious events, high-risk findings, critical code paths, sensitive tool calls, and policy exceptions.
-
-Latency and output speed matter at both levels. The first pass has to stay fast enough for the product experience. The escalation path has to be fast enough that deeper reasoning does not become another queue. In that architecture, faster inference is not only a rapid-response lever. It is a way to fit higher-quality thinking into the moments where quality matters most.
-
-### Fast inference as a competitive advantage
-
-In a crowded cybersecurity market, many vendors will claim to use AI. The difference will be whether that AI can operate inside real security workflows without slowing them down. Faster inference lets cybersecurity companies inspect more context, reason through more hypotheses, validate more recommendations, and explain more decisions before the user experience breaks.
-
-### How faster inference transforms the security workflow
-
-Across both AI for Security and Security for AI, the same basic loop appears: gather context, reason, validate, recommend or enforce, and verify. Faster inference improves each step by reducing delay and increasing the amount of reasoning the system can complete before the decision point.
-
 ### **Where Cerebras helps cybersecurity builders compete**
 
 Cerebras helps cybersecurity companies build products where latency and output speed are becoming product constraints. Our wafer-scale architecture reduces much of the data movement and distributed-system overhead that slows conventional GPU-based inference. That can make more reasoning, validation, and tool use practical within the time budget of a real security workflow.
@@ -87,9 +65,13 @@ Daniel Bernard
 
 Chief Business Officer, CrowdStrike
 
+![Security review workflow](https://cdn.sanity.io/images/e4qjo92p/production/1831dc2c72b2f4934182f89da4da6e72a29cecdd-1487x212.png?auto=format&fit=max&q=75&w=1487)
+
 ### **Cybersecurity companies are building with Cerebras**
 
 This pattern is already visible in the Cerebras ecosystem. The examples are different, but they point to the same larger trend: security AI is moving toward workflows where quality, validation, deployment model, and latency all matter.
+
+![CrowdStrike logo](https://cdn.sanity.io/images/e4qjo92p/production/5668c0c0fcc1601bf204d82f05682e84dbd0ead6-500x500.png?auto=format&fit=max&q=75&w=500)
 
 ### CrowdStrike: Real-Time Security Observation and AIDR at Machine Speed
 
@@ -97,11 +79,15 @@ CrowdStrike and Cerebras are partnering to power Falcon AIDR on Cerebras inferen
 
 **Learn more: CrowdStrike x Cerebras partnership**
 
+![Armis logo](https://cdn.sanity.io/images/e4qjo92p/production/8b54cc841621602816e1fbb2ac85b8841c4cc110-450x450.png?auto=format&fit=max&q=75&w=450)
+
 ### Armis: AI for Security in application security
 
 Armis applies AI to help security and development teams find, prioritize, and remediate risk across the software lifecycle. Fast inference helps make that workflow more responsive, with more code and dependency reasoning, clearer explanations, prioritization, and remediation guidance while developers are still in flow.
 
 **Learn more: [Armis + Cerebras partner spotlight](https://www.cerebras.ai/blog/partner-spotlight-armis)**
+
+![Operant AI logo](https://cdn.sanity.io/images/e4qjo92p/production/f4c5ddf212665107786761c4e5c09b98548d05ad-450x450.png?auto=format&fit=max&q=75&w=450)
 
 ### Operant AI: Security for AI applications and agents
 

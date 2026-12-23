@@ -8,12 +8,8 @@ lang: en
 captured: 2026-11-18
 extractor: readability-v1
 status: ok
-body_sha: fb101359f42d
+body_sha: 65e17cace9ef
 ---
-
-# DeepInfra Partners with Opper AI: 100+ Models on the Opper Gateway
-
-Published on 2026.11.17 by DeepInfra
 
 ![DeepInfra Partners with Opper AI: 100+ Models on the Opper Gateway](https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/11/deepinfra-opper-partnership-header.png)
 
@@ -56,7 +52,7 @@ completion = client.chat.completions.create(
     model="deepinfra/MiniMaxAI/MiniMax-M3",  # or "deepinfra:flex/MiniMaxAI/MiniMax-M3" for background work
     messages=[{"role": "user", "content": "Hello"}],
 )
-print(completion.choices[0].message.content)copy
+print(completion.choices[0].message.content)
 ```
 
 ## Why Opper: Rules for every call
@@ -98,13 +94,3 @@ DeepInfra is an inference cloud founded in 2022 and based in Palo Alto, Californ
 ## About Opper AI
 
 Opper AI is the European AI gateway for agents, based in Stockholm. It gives developers access to 700+ leading AI models through one EU-hosted, GDPR-compliant API, pay-as-you-go, with spend caps, model allowlists, zero data retention and full OpenAI SDK compatibility.
-
-Related articles
-
-[![GLM-5.3 Is Now Available on DeepInfra](https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/09/glm-5.3-deepinfra.png)](https://deepinfra.com/blog/glm-5-3-deepinfra)[GLM-5.3 Is Now Available on DeepInfra](https://deepinfra.com/blog/glm-5-3-deepinfra)<p>GLM-5.3 shares its base model with GLM-5.2, so every performance gain comes from post-training. Z.ai scaled the reinforcement learning stack it already had and released the result on August 14, 2026. GLM-5.3 is a reasoning model built for complex software engineering and long-horizon agentic tasks. On Z.ai&#8217;s internal Code Bench, it improves 50% over GLM-5.2, [&hellip;]</p>
-
-[![Introducing GPU Instances: On-Demand GPU Compute for AI Workloads](https://deepinfra.com/blog/gpu-instances.jpg)](https://deepinfra.com/blog/gpu-instances)[Introducing GPU Instances: On-Demand GPU Compute for AI Workloads](https://deepinfra.com/blog/gpu-instances)Launch dedicated GPU containers in minutes with our new GPU Instances feature, designed for machine learning training, inference, and compute-intensive workloads.
-
-[![DeepInfra Launches Access to NVIDIA Nemotron Models for Vision, Retrieval, and AI Safety](https://deepinfra.com/blog/nvidia-deepinfra-logos.png)](https://deepinfra.com/blog/nvidia-nemotron-release)[DeepInfra Launches Access to NVIDIA Nemotron Models for Vision, Retrieval, and AI Safety](https://deepinfra.com/blog/nvidia-nemotron-release)DeepInfra is serving the new, open NVIDIA Nemotron vision language and OCR AI models from day zero of their release. As a leading inference provider committed to performance and cost-efficiency, we're making these cutting-edge models available at the industry's best prices, empowering developers to build specialized AI agents without compromising on budget or performance.
-
-[View all](https://deepinfra.com/blog)

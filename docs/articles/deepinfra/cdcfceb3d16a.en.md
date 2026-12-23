@@ -8,12 +8,8 @@ lang: en
 captured: 2026-11-17
 extractor: readability-v1
 status: ok
-body_sha: c4c087cbd572
+body_sha: 60dc06d29b2c
 ---
-
-# 9 Best Open-Source Models for Coding (November 2026)
-
-Published on 2026.11.17 by DeepInfra
 
 ![9 Best Open-Source Models for Coding (November 2026)](https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/11/best-open-source-models-for-coding-header.png)
 
@@ -68,7 +64,7 @@ It is also the cheapest serious coding model in this guide. On DeepInfra it is p
 
 On LiveBench 2.0 it scores 79.4 in coding, one point behind DeepSeek V4.1 Flash-1017 and well clear of the rest of the open-weight field. Its long-horizon agentic score is 24.7, which puts it mid-table on unattended work. (LiveBench lists two Mistral Large 4 entries; these figures are for the October 29 entry, which matches the open-weight release. The earlier entry scores 44.4 in coding.)
 
-The Mistral Ecosystem Open-Weight License is a modified MIT license that allows commercial and internal use, with one condition: a company operating a model-as-a-service business needs a separate commercial license from Mistral. DeepInfra does not serve Mistral Large 4 at the time of writing, so the routes are Mistral’s own API or self-hosting, which at this size means a multi-GPU cluster.
+The Mistral Ecosystem Open-Weight License is a modified MIT license that allows commercial and internal use, with one condition: a company operating a model-as-a-service business needs a separate commercial license from Mistral. DeepInfra does not serve Mistral Large 4 at the time of writing, so the routes are Mistral’s own API or self-hosting, which at this size means a multi-GPU cluster. For how licensing shapes the case for [Western open-weight models such as Beam and Le Chonk](https://deepinfra.com/blog/western-open-weight-models-beam-le-chonk), see our analysis.
 
 ### 3. GLM-5.3
 
@@ -116,7 +112,7 @@ On DeepInfra it costs $0.387 input and $0.783 output per million tokens (10% off
 
 DeepSeek’s card shows how far it moved from the preview: Terminal-Bench 2.1 from 72.1 to 87.9, DeepSWE from 12.8 to 62.7, and NL2Repo from 38.5 to 61.5. Note that the newer and much cheaper V4.1 Flash-1017 reports a higher DeepSWE v1.1 score (77.0). Choose V4 Pro when you want the larger model’s reasoning on hard, single-shot problems, and V4.1 Flash for agent loops.
 
-On DeepInfra it costs $1.30 input, $0.10 cached input, and $2.60 output per million tokens, with Flex at $1.04 and $2.08. The cached-input rate is worth attention for coding agents, which resend the same repository context on every step.
+On DeepInfra it costs $1.30 input, $0.10 cached input, and $2.60 output per million tokens, with Flex at $1.04 and $2.08. The cached-input rate is worth attention for coding agents, which resend the same repository context on every step. Our [DeepSeek Harness review](https://deepinfra.com/blog/deepseek-harness-review) shows one such agent pointed at DeepInfra.
 
 ### 9. Muse Glimmer 30B
 
@@ -138,6 +134,8 @@ Here are the [LiveBench 2.0](https://livebench.ai/) results for the open-weight 
 
 ### LiveBench 2.0 Coding
 
+![Bar chart of LiveBench 2.0 coding scores for ten open-weight models, from DeepSeek V4.1 Flash-1017 at 80.4 to Kimi K3 at 53.1, with the top proprietary model, Gemini 4 Carbon, at 91.0 as a reference line; models available on DeepInfra are highlighted](https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/11/livebench-2-coding.png)
+
 | Model | Organization | Type | Coding |
 | --- | --- | --- | --- |
 | Gemini 4 Carbon (reference) | Google | Proprietary | 91.0 |
@@ -153,6 +151,8 @@ Here are the [LiveBench 2.0](https://livebench.ai/) results for the open-weight 
 | **Kimi K3** | Moonshot AI | Open weights | 53.1 |
 
 ### LiveBench 2.0 Long-Horizon Agentic
+
+![Bar chart of LiveBench 2.0 long-horizon agentic scores for ten open-weight models, from DeepSeek V4.1 Flash-1017 at 38.8 to Nemotron 3.5 Super VL at 12.0, against the top proprietary model, Claude Fable 5.2, at 82.9; models available on DeepInfra are highlighted](https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/11/livebench-2-agentic.png)
 
 | Model | Organization | Type | Long-horizon agentic |
 | --- | --- | --- | --- |
@@ -256,7 +256,7 @@ response = client.chat.completions.create(
     temperature=0.2,
 )
 
-print(response.choices[0].message.content)copy
+print(response.choices[0].message.content)
 ```
 
 To try a different model, change the model name.
@@ -270,13 +270,3 @@ For most teams, start with DeepSeek V4.1 Flash-1017: it has the highest independ
 Whichever you shortlist, measure it on your own repositories before you commit. Vendor benchmarks use different harnesses, and the independent leaderboard does not yet cover every model here.
 
 Visit the [DeepInfra models page](https://deepinfra.com/models) to compare open-source models across context window and pricing. For any questions or feedback, reach out to us at [feedback@deepinfra.com](mailto:feedback@deepinfra.com). You can also join the community on [Discord](https://discord.gg/deepinfra), or find us on X at [@DeepInfra](https://x.com/DeepInfra).
-
-Related articles
-
-[![Best API for Kimi K2.5: Why DeepInfra Leads in Speed, TTFT, and Scalability](https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/02/Best-API-for-Kimi_sized.jpg)](https://deepinfra.com/blog/best-api-for-kimi-k2-5-deepinfra)[Best API for Kimi K2.5: Why DeepInfra Leads in Speed, TTFT, and Scalability](https://deepinfra.com/blog/best-api-for-kimi-k2-5-deepinfra)<p>Updated November 2026. Kimi K2.5 is positioned as Moonshot AI’s “do-it-all” model for modern product workflows: native multimodality (text + vision/video), Instant vs. Thinking modes, and support for agentic / multi-agent (“swarm”) execution patterns. In real applications, though, model capability is only half the story. The provider’s inference stack determines the things your users actually [&hellip;]</p>
-
-[![From Search Results to Evidence: NVIDIA Nemotron 3.5 Embed and Rerank on DeepInfra](https://deepinfra.com/blog/nvidia-nemotron-3.5-embed-rerank-release.png)](https://deepinfra.com/blog/nvidia-nemotron-3.5-embed-rerank-release)[From Search Results to Evidence: NVIDIA Nemotron 3.5 Embed and Rerank on DeepInfra](https://deepinfra.com/blog/nvidia-nemotron-3.5-embed-rerank-release)NVIDIA Nemotron 3.5 Embed and Rerank are available on DeepInfra from day zero. Call Embed 1B, Embed 8B, and Rerank 8B through the DeepInfra API with no deployment setup and pay-per-token pricing.
-
-[![Introducing Prompt Cache Retention: Keep Your Context Warm for 5 Minutes or an Hour](https://deepinfra.com/blog/prompt-cache-retention.jpg)](https://deepinfra.com/blog/prompt-cache-retention)[Introducing Prompt Cache Retention: Keep Your Context Warm for 5 Minutes or an Hour](https://deepinfra.com/blog/prompt-cache-retention)Retain a prompt's KV cache for 5 minutes or an hour — reuse skips prefill for a faster time to first token and bills at the discounted cache-read rate. One field on the request.
-
-[View all](https://deepinfra.com/blog)

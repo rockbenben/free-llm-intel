@@ -8,17 +8,14 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 710d6beea2dc
+body_sha: 51ba6b27ad7c
 ---
-
-August 20, 2024
-
-Company
 
 # OpenAI partners with Condé Nast
 
 We’re enhancing AI-driven news discovery and delivery.
 
+![The image shows the logos of OpenAI and Condé Nast side by side. OpenAI’s logo consists of its symbol and name in white text, while Condé Nast’s name is written in a serif font. Both logos are set against a black background, separated by a vertical line.](https://images.ctfassets.net/kftzwdyauwt9/3fDXkrQpiu3XBAPU97cBde/2fe75f541e3f80608411504b52ebc2c3/Conde__Nast.jpg?w=3840&q=90&fm=webp)
 
 We’re announcing a partnership with Condé Nast to display content from top brands like Vogue, The New Yorker, Condé Nast Traveler, GQ, Architectural Digest, Vanity Fair, Wired, Bon Appétit, and more, within our products, including ChatGPT and our SearchGPT prototype.
 

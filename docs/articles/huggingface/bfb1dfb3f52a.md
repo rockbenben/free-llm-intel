@@ -9,7 +9,7 @@ captured: 2026-12-19
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 0e4f7867c52b
+body_sha: 39ed750d952b
 ---
 
 # 使用 NVIDIA Nemotron 3.5 Transcribe 进行阿拉伯语 ASR：提示词语言为何重要
@@ -211,30 +211,15 @@ Nemotron 3.5 Transcribe 是一款可在 Hugging Face 上获取的开放权重模
 - 通过 [Fine-Tuning NVIDIA Nemotron for Saudi Arabic Dialects](https://developer.nvidia.com/blog/fine-tuning-nvidia-nemotron-for-saudi-arabic-dialects-with-a-path-to-other-languages/)将模型适配沙特方言。这是一套面向 Nemotron 3.5 ASR、使用 SADA 的 NeMo 工作流。
 - 通过 [How to Fine-Tune Nemotron 3.5 ASR for Your Language, Domain, or Accent](https://huggingface.co/blog/nvidia/fine-tuning-nemotron-35-asr)，将同样的方法用于其他方言和领域。
 
-## 本文提及的模型 1
 
-## 本文提及的 Spaces 1
 
-来自这位作者的更多内容
 
-## 微调 NVIDIA Nemotron 3.5 Decision：用于 Agent 中的模型交接
 
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png)
 
-16
 
-2026 年 12 月 17 日
 
-## NVIDIA Kumo-Labs 表格语言预测模型将表格上下文学习带入 LLM
 
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png)
 
-50
 
-2026 年 12 月 15 日
 
 ### 社区
-
-## 本文提及的模型 1
-
-## 本文提及的 Spaces 1

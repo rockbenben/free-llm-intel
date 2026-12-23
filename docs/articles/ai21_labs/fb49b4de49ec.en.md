@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: bdeec8a8334b
+body_sha: ca8ceea4d479
 ---
 
 Today, we’re introducing Jamba 1.6, the best open model family on the market for enterprise deployment, offering:
@@ -19,11 +19,9 @@ Today, we’re introducing Jamba 1.6, the best open model family on the market f
 
 Jamba outperforms Mistral, Meta, and Cohere, and rivals leading closed models in quality, while allowing enterprises to deploy it entirely on-premise or in a VPC—ensuring that sensitive data stays within the organization, never exposed to a model vendor. With Jamba 1.6, enterprises no longer have to choose between the rigorous data security of open models and the leading quality of closed models.
 
-Speed scores are as reported by
+![Jamba Large 1.6 model quality vs speed](https://www.ai21.com/wp-content/uploads/2025/03/Web-Jamba-Large-1.6-Model-Quality-vs-Speed-1024x575.webp)
 
-Artificial Analysis
-
-. Arena Hard scores are from official leaderboards for applicable models.
+*Speed scores are as reported by [Artificial Analysis](https://artificialanalysis.ai/). Arena Hard scores are from official leaderboards for applicable models.*
 
 LongBench and ArenaHard scores are from official leaderboards for applicable models. Examples that couldn’t fit models’ context windows were scored accordingly. Due to a 32K context limit in its vLLM deployment, Mistral Large was evaluated through its official API.
 
@@ -36,6 +34,10 @@ Industry analysts are taking note, too. [In research released just last month](h
 This pattern opens up new potential for enterprise AI adoption, [which has previously been blocked by concerns over data security and privacy](https://www2.deloitte.com/content/dam/Deloitte/us/Documents/consulting/us-state-of-gen-ai-q4.pdf) when working with closed models, especially among industries handling personally identifiable information (PII), proprietary research, or highly regulated data.
 
 Not only does Jamba 1.6 now lead the open model enterprise market in quality, it does so while maintaining superior speed. Just as data privacy and quality shouldn’t be a tradeoff for the enterprise, neither should quality and latency.
+
+![Jamba Large 1.6](https://www.ai21.com/wp-content/uploads/2025/03/Jamba-Large-1.6-1024x391.webp)
+
+![Jamba Mini 1.6](https://www.ai21.com/wp-content/uploads/2025/03/Jamba-mini-1.6-1024x391.webp)
 
 LongBench and Arena Hard scores are from official leaderboards for applicable models. Examples that couldn’t fit models’ context windows were scored accordingly. Due to a 32K context limit in its vLLM deployment, Mistral models were evaluated through Mistral’s official API.
 
@@ -59,9 +61,9 @@ Built for the real workflows our enterprise customers care about most—processi
 
 And in text generation, Jamba is transforming e-commerce inventory databases into **structured, high-quality product descriptions**, reducing manual workload and improving consistency at scale.
 
-All scores are as reported by
+![Jamba Mini 1.6 Speed](https://www.ai21.com/wp-content/uploads/2025/03/Jamba-Mini-1.6-Speed-1024x403.webp)
 
-Artificial Analysis.
+*All scores are as reported by [Artificial Analysis](https://artificialanalysis.ai/).*
 
 ## Scale More Enterprise Workflows with Jamba
 

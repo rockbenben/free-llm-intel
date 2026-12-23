@@ -1,17 +1,17 @@
 ---
 vendor: poolside
 title: Tools of the Trade: C2C Activation Offloading on Grace Blackwell
-original_title: 
+original_title:
 url: https://poolside.ai/blog/tools-of-the-trade-c2c-activation-offloading-on-grace-blackwell
 date: 2026-03-18
 lang: en
 captured: 2026-10-08
 extractor: readability-v1
 status: ok
-body_sha: 5c63fc2fbe53
+body_sha: 46d49c1fdff2
 ---
 
-**TL;DR: **We show that NVIDIA's Grace Blackwell NVLink C2C link can be used to offload MLP activations to host memory during training, replacing activation checkpointing with a faster alternative. On Qwen3-30B-3A, this yields a 6–13% end-to-end throughput improvement at roughly 0.5% additional peak memory. For models with very large MLP blocks, a selective variant recovers most of the benefit. We share our ablations, profiles, and the general principle behind the technique.
+**TL;DR:** We show that NVIDIA's Grace Blackwell NVLink C2C link can be used to offload MLP activations to host memory during training, replacing activation checkpointing with a faster alternative. On Qwen3-30B-3A, this yields a 6–13% end-to-end throughput improvement at roughly 0.5% additional peak memory. For models with very large MLP blocks, a selective variant recovers most of the benefit. We share our ablations, profiles, and the general principle behind the technique.
 
 ## Introduction
 
@@ -27,7 +27,7 @@ Because we like these techniques so much, we've decided to speak about them to t
 
 Every large training run eventually runs into the same problem: you run out of HBM. As a model's forward pass progresses through its layers, it leaves behind a trail of intermediate activations, which are typically stored for gradient computations during the backwards pass. These activations pile up, layer after layer, until they're used and ultimately released during the backwards pass. And, unlike weights and optimizer states—which shard quite well across devices—there's not really much you can do about the size of activations on a per-device basis. We stress that, although well-known techniques like Tensor Parallelism and Context Parallelism can be used for activations, they're typically pretty inflexible and they naturally introduce communication overheads, so they certainly don't represent a silver bullet. This means that the space needed for activations eventually ends up dominating device memory, presenting a real pain point.
 
-To get a sense of scale, let's consider a single SwiGLU-based MoE layer in a model like Qwen3-30B-3A. As a recap, SwiGLU computes y=Wdown (SiLU(Wgatex)∘Wupx)y = W_{down}\,(\text{SiLU}(W_{gate} x) \circ W_{up} x)y=Wdown​(SiLU(Wgate​x)∘Wup​x), and the MLP block alone produces three large activation tensors needed for the backward pass: the gate projection output (WgatexW_{gate} xWgate​x, the input to SiLU), the up projection output (WupxW_{up} xWup​x), and the SwiGLU intermediate (SiLU(Wgatex)∘Wupx\text{SiLU}(W_{gate} x) \circ W_{up} xSiLU(Wgate​x)∘Wup​x, the input to WdownW_{down}Wdown​)—each scaling with batch size, sequence length, and the intermediate dimension (for MoE models, this is the number of active experts kkk multiplied by the per-expert intermediate dimension, since each token's activations are materialized across all kkk routed experts). For context, this is already a huge amount of memory: at a reasonable microbatch size, we measure roughly 3.7GB of MLP activations per layer (we derive this figure in "Offloading the MLP block"). Across all 48 layers, that's nearly 180 GB of activation memory on top of the model weights, optimizer states, and gradient buffers that already compete for the same HBM. At frontier scale, coping with this constraint often dictates your parallelism strategy, your microbatch size, and ultimately the achieved training throughput.
+To get a sense of scale, let's consider a single SwiGLU-based MoE layer in a model like Qwen3-30B-3A. As a recap, SwiGLU computes $y = W_{down}\,(\text{SiLU}(W_{gate} x) \circ W_{up} x)$, and the MLP block alone produces three large activation tensors needed for the backward pass: the gate projection output ($W_{gate} x$, the input to SiLU), the up projection output ($W_{up} x$), and the SwiGLU intermediate ($\text{SiLU}(W_{gate} x) \circ W_{up} x$, the input to $W_{down}$)—each scaling with batch size, sequence length, and the intermediate dimension (for MoE models, this is the number of active experts $k$ multiplied by the per-expert intermediate dimension, since each token's activations are materialized across all $k$ routed experts). For context, this is already a huge amount of memory: at a reasonable microbatch size, we measure roughly 3.7GB of MLP activations per layer (we derive this figure in "Offloading the MLP block"). Across all 48 layers, that's nearly 180 GB of activation memory on top of the model weights, optimizer states, and gradient buffers that already compete for the same HBM. At frontier scale, coping with this constraint often dictates your parallelism strategy, your microbatch size, and ultimately the achieved training throughput.
 
 Of course, this is too big a problem to have been left unsolved for long, and the field of AI has a standard answer in the form of activation checkpointing. Instead of storing these large intermediates during the forward pass, activation checkpointing works by re-computing the intermediates on-the-fly during the backwards pass, allowing us to trade compute for memory savings. At this point, activation checkpointing is a standard technique, and we would expect that almost every large-scale training run uses it in some form. But activation checkpointing isn't free; every recomputed activation costs us FLOPs, which are expensive in terms of both time and energy. And this situation is even worse in the context of large MoE models; we're essentially re-running the MLP projection GEMMs (gate, up, and down projections across all active experts) for each layer twice.
 
@@ -43,228 +43,43 @@ Before we continue, it's worth highlighting why activation offloading hasn't bee
 
 The main issue is that activations are generated and consumed within a single training step. This means that we have to offload our intermediate activations incredibly quickly: the D2H transfer from one layer must complete before the next-next layer needs that buffer space. In practice, the offload overlaps with the following layer's forward compute, so the link must keep up with layer-by-layer compute, which PCIe Gen5 simply isn't capable of. For example, let's consider a typical H200 setup. The path to host memory in these settings is PCIe Gen5 16x, which provides roughly 64GB/s of unidirectional bandwidth. With several gigabytes of activation data per layer, the transfer time matches the forward compute time. There's just no margin.
 
-The result is a snowball effect: each layer adds activations to the transfer queue before the previous layer's transfer has finished. The backlog grows with every layer, and training throughput collapses. We saw this firsthand in 2024 with our [  Monster codebase](https://poolside.ai/blog/titan-the-model-factory-s-furnace), where we used NVIDIA's Unified Memory to automatically offload activations to host memory via page migration and pre-emptively fetch them back during the backward pass. It worked in principle, but the profiles told the story: they were littered with device-to-host memcpys, page migrations, and all manner of other issues. Our step time exploded substantially, and we quickly realized it just wasn't viable.
+The result is a snowball effect: each layer adds activations to the transfer queue before the previous layer's transfer has finished. The backlog grows with every layer, and training throughput collapses. We saw this firsthand in 2024 with our [Monster codebase](https://poolside.ai/blog/titan-the-model-factory-s-furnace), where we used NVIDIA's Unified Memory to automatically offload activations to host memory via page migration and pre-emptively fetch them back during the backward pass. It worked in principle, but the profiles told the story: they were littered with device-to-host memcpys, page migrations, and all manner of other issues. Our step time exploded substantially, and we quickly realized it just wasn't viable.
 
-This insight, it turns out, is all we need to work out when offloading activations is feasible: we simply need a good ratio of host-to-device bandwidth relative to the amount of compute offered by the platform. Concretely, let VℓV_\ellVℓ​ be the activation volume from layer ℓ\ellℓ, BWBWBW the host link bandwidth, and tfwd(ℓ)t_{fwd}^{(\ell)}tfwd(ℓ)​ the next layer's forward compute time. The offloading scheme avoids a snowball if and only if:
+This insight, it turns out, is all we need to work out when offloading activations is feasible: we simply need a good ratio of host-to-device bandwidth relative to the amount of compute offered by the platform. Concretely, let $V_\ell$ be the activation volume from layer $\ell$, $BW$ the host link bandwidth, and $t_{fwd}^{(\ell)}$ the next layer's forward compute time. The offloading scheme avoids a snowball if and only if:
 
-V
+$\frac{V_\ell}{BW} < t_{fwd}^{(\ell+1)}$
 
-ℓ
-
-B
-
-W
-
-<
-
-t
-
-f
-
-w
-
-d
-
-(
-
-ℓ
-
-+
-
-1
-
-)
-
-\frac{V_\ell}{BW} < t_{fwd}^{(\ell+1)}
-
-B
-
-W
-
-V
-
-ℓ
-
-
-
-<
-
-t
-
-f
-
-w
-
-d
-
-(
-
-ℓ
-
-+
-
-1
-
-)
-
-
-With BW≈64BW \approx 64BW≈64 GB/s on PCIe Gen5, this inequality doesn't hold for any model of interest. It's worth noting that we can do certain things to reduce this snowball; for instance, we could block until each transfer completes, but this ultimately sacrifices the main benefit of offloading.
+With $BW \approx 64$ GB/s on PCIe Gen5, this inequality doesn't hold for any model of interest. It's worth noting that we can do certain things to reduce this snowball; for instance, we could block until each transfer completes, but this ultimately sacrifices the main benefit of offloading.
 
 ## What Grace Blackwell brings to the table
 
 So far, we've restricted our analysis to H200s. But the AI industry hasn't stood still, and NVIDIA's GB200 Super Chip is one of the premier accelerators. For the unfamiliar, Grace Blackwell is a system-on-a-chip architecture, pairing two Blackwell GPUs with a Grace CPU. These chips are connected via a chip-to-chip (C2C) NVLink connection. We note that the earlier Grace Hopper (GH) family of chips shares the same NVLink C2C interconnect, so the principles here apply to both families. But, for the sake of this article, we'll only concern ourselves with Grace Blackwell. It turns out that there's three properties that make these architectures interesting for activation offloading.
 
-First, the GB family offers a huge amount of C2C bandwidth. The C2C link is rated at ~900 GB/s bidirectional, but there's a subtlety: NVIDIA quotes this per Blackwell GPU package, and each package contains two GPU dies sharing one HBM stack. So the effective per-die unidirectional bandwidth is ∼225\sim 225∼225 GB/s in theory. In practice, we consistently measure ∼185\sim 185∼185 GB/s—with current optimizations, we measure 82% of theoretical peak, with the rest consumed by overhead. That's still ~3x PCIe Gen5, and it's a stable figure across a range of tensor sizes. (A quick `nvbandwidth` or STREAM-style memcpy test is a good way for cluster teams to verify healthy C2C throughput before deploying offloading.) As an aside, although NVLink-C2C is nominally symmetric, we empirically observe that H2D transfers are consistently faster than D2H—likely due to differences in write-combining and prefetch behavior between the Grace and Blackwell memory controllers. We use the lower D2H figure for our feasibility analysis.
+First, the GB family offers a huge amount of C2C bandwidth. The C2C link is rated at ~900 GB/s bidirectional, but there's a subtlety: NVIDIA quotes this per Blackwell GPU package, and each package contains two GPU dies sharing one HBM stack. So the effective per-die unidirectional bandwidth is $\sim 225$ GB/s in theory. In practice, we consistently measure $\sim 185$ GB/s—with current optimizations, we measure 82% of theoretical peak, with the rest consumed by overhead. That's still ~3x PCIe Gen5, and it's a stable figure across a range of tensor sizes. (A quick `nvbandwidth` or STREAM-style memcpy test is a good way for cluster teams to verify healthy C2C throughput before deploying offloading.) As an aside, although NVLink-C2C is nominally symmetric, we empirically observe that H2D transfers are consistently faster than D2H—likely due to differences in write-combining and prefetch behavior between the Grace and Blackwell memory controllers. We use the lower D2H figure for our feasibility analysis.
 
 Second, C2C transfers consume no SM resources. A dedicated copy engine on the Blackwell die services the link, so data transfers run concurrently with compute kernels without stealing SM cycles. This means that we can overlap offloading with GEMMs without meaningfully dropping our compute throughput, though, as we'll see in what follows, there's a subtlety around HBM contention during memory-bound operations.
 
-Third, Grace features 480 GB of LPDDR5x system memory per CPU, and each board has 1 Grace CPU and 2 Blackwell GPUs with 186 GB of HBM3e memory each. Even for a 48-layer model offloading three MLP activations per layer (∼150–200\sim 150–200∼150–200 GB total), there's ample headroom. Of course, we have other contenders for CPU memory (data pipelining & prefetching etc) but in practice this isn't a constraint worth worrying about.
+Third, Grace features 480 GB of LPDDR5x system memory per CPU, and each board has 1 Grace CPU and 2 Blackwell GPUs with 186 GB of HBM3e memory each. Even for a 48-layer model offloading three MLP activations per layer ($\sim 150–200$ GB total), there's ample headroom. Of course, we have other contenders for CPU memory (data pipelining & prefetching etc) but in practice this isn't a constraint worth worrying about.
 
 If we put all three together, then we can see that we've actually got the makings of something that simply wasn't possible before: overlapping activation offloading with layer-forward compute at sufficient bandwidth without running into the snowball effect.
 
 ## Offloading the MLP block
 
-As we've already mentioned, the natural target for this offloading is the MLP block. In principle, offloading every activation in a layer would yield the largest memory saving. We tried this, but it exceeded the NVLink C2C bandwidth budget for the models we tested, and it also demands more host memory than is practical. Instead, we focus on the MLP alone: when we say "full offload" we mean offloading every MLP activation tensor in the layer. To a certain extent, full MLP offloading is the natural place to start with this sort of optimization. After all, MLP activations are the largest per-layer memory consumer—they scale with dffnd_{ffn}dffn​, the FFN intermediate dimension (i.e., the hidden width of each MLP block)—and the most expensive to recompute. For dense models, dffnd_{ffn}dffn​ is simply the MLP hidden width; for MoE models, it is k⋅dmoek \cdot d_{moe}k⋅dmoe​, where kkk is the number of active experts. We note here that there are some model architectures where full MLP offloading will simply exceed our bandwidth budget, but as we will see in our later analysis of Grok2, a selective offloading variant works equally well.
+As we've already mentioned, the natural target for this offloading is the MLP block. In principle, offloading every activation in a layer would yield the largest memory saving. We tried this, but it exceeded the NVLink C2C bandwidth budget for the models we tested, and it also demands more host memory than is practical. Instead, we focus on the MLP alone: when we say "full offload" we mean offloading every MLP activation tensor in the layer. To a certain extent, full MLP offloading is the natural place to start with this sort of optimization. After all, MLP activations are the largest per-layer memory consumer—they scale with $d_{ffn}$, the FFN intermediate dimension (i.e., the hidden width of each MLP block)—and the most expensive to recompute. For dense models, $d_{ffn}$ is simply the MLP hidden width; for MoE models, it is $k \cdot d_{moe}$, where $k$ is the number of active experts. We note here that there are some model architectures where full MLP offloading will simply exceed our bandwidth budget, but as we will see in our later analysis of Grok2, a selective offloading variant works equally well.
 
 Let's start by offloading the full MLP layer. For a SwiGLU-based MoE layer, the backward pass requires the same three tensors introduced above: the gate projection output, the up projection output, and the SwiGLU intermediate. Together, the MLP activation memory per layer is:
 
-M
+$M_{\text{MLP}}^{(\ell)} = 3 \cdot B \cdot S \cdot d_{ffn} \cdot \beta \text{ bytes}$
 
-MLP
-
-(
-
-ℓ
-
-)
-
-=
-
-3
-
-
-B
-
-
-S
-
-
-d
-
-f
-
-f
-
-n
-
-
-β
-
-bytes
-
-M_{\text{MLP}}^{(\ell)} = 3 \cdot B \cdot S \cdot d_{ffn} \cdot \beta \text{ bytes}
-
-M
-
-MLP
-
-(
-
-ℓ
-
-)
-
-
-=
-
-3
-
-
-B
-
-
-S
-
-
-d
-
-f
-
-f
-
-n
-
-
-
-β
-
-bytes
-
-where β\betaβ is the bytes-per-element (2 for BF16). For Qwen3-30B-3A, dffn=3×2048=6144d_{ffn} = 3 \times 2048 = 6144dffn​=3×2048=6144. We note here that a fused SwiGLU kernel can actually reduce this to only two tensors, as we can get away with only saving WgatexW_{gate} xWgate​x and WupxW_{up} xWup​x and recomputing the rest on-the-fly. This drops the offload volume by around a third. This combination of fusing with offloading actually gives us the best of both worlds, as we transfer less data and also get various memory savings. However, for the sake of this post, we'll focus on the simple case and use the unfused, three-tensor approach.
+where $\beta$ is the bytes-per-element (2 for BF16). For Qwen3-30B-3A, $d_{ffn} = 3 \times 2048 = 6144$. We note here that a fused SwiGLU kernel can actually reduce this to only two tensors, as we can get away with only saving $W_{gate} x$ and $W_{up} x$ and recomputing the rest on-the-fly. This drops the offload volume by around a third. This combination of fusing with offloading actually gives us the best of both worlds, as we transfer less data and also get various memory savings. However, for the sake of this post, we'll focus on the simple case and use the unfused, three-tensor approach.
 
 By contrast, the recomputation cost that checkpointing pays is:
 
-F
+$F_{\text{recomp}} = 2 \cdot k \cdot 3 \cdot d \cdot d_{moe} \text{ FLOPs per token}$
 
-recomp
+where $k$ is the number of active experts per token, d is the model hidden dimension, $d_{moe}$ is the per-expert intermediate dimension (3 SwiGLU projections × 2 FLOPs/parameter). This is the compute that offloading eliminates. Even better for us, those redundant FLOPs consume real energy, so offloading is also the greener option.
 
-=
-
-2
-
-
-k
-
-
-3
-
-
-d
-
-
-d
-
-m
-
-o
-
-e
-
-FLOPs per token
-
-F_{\text{recomp}} = 2 \cdot k \cdot 3 \cdot d \cdot d_{moe} \text{ FLOPs per token}
-
-F
-
-recomp
-
-
-=
-
-2
-
-
-k
-
-
-3
-
-
-d
-
-
-d
-
-m
-
-oe
-
-
-FLOPs per token
-
-where kkk is the number of active experts per token, d is the model hidden dimension, dmoed_{moe}dmoe​ is the per-expert intermediate dimension (3 SwiGLU projections × 2 FLOPs/parameter). This is the compute that offloading eliminates. Even better for us, those redundant FLOPs consume real energy, so offloading is also the greener option.
-
-The backward pass is ∼2×\sim 2\times∼2× heavier than the forward (gradients w.r.t. both activations and weights), which works in our favour: it gives the H2D reload extra time to complete. As an additional optimization, we can also skip offloading the last layer; after all, the backwards pass begins from the final layer, so there's zero overlap window between offloading and reloading the activations.
+The backward pass is $\sim 2\times$ heavier than the forward (gradients w.r.t. both activations and weights), which works in our favour: it gives the H2D reload extra time to complete. As an additional optimization, we can also skip offloading the last layer; after all, the backwards pass begins from the final layer, so there's zero overlap window between offloading and reloading the activations.
 
 ### The experiment
 
@@ -274,75 +89,25 @@ Our experimental implementation hooks into PyTorch's saved-tensor mechanism, iss
 
 Because the copy stream is independent of the compute stream, transfers overlap with GEMMs without contention—provided those GEMMs are compute-bound. When a GEMM is memory-bound, its HBM traffic competes with the C2C copy engine for the same HBM bus, eating into the overlap. This is why we target compute-heavy phases: large matmuls that keep the SMs busy while the copy engine drains activations in the background. The approach is compatible with FSDP (the standard `all_gather` / `reduce_scatter` collectives run normally alongside the offload stream) and with `torch.compile` (compiled `FxGraph` regions are visible in the traces, interleaving cleanly with the asynchronous copies).
 
+![Pipeline timing diagram. SM compute (top lane) runs layer-forward and layer-backward kernels; the C2C copy engine (bottom lane) overlaps D2H offloads with the next layer's forward and H2D reloads with the current layer's backward. Peak HBM holds at most two layers of activations.](https://cdn.sanity.io/images/n259s8jk/production/6f1bef151a5f8172c4ac85d6d0cd38750cbe6614-1488x864.png)
+
 *Pipeline timing diagram. SM compute (top lane) runs layer-forward and layer-backward kernels; the C2C copy engine (bottom lane) overlaps D2H offloads with the next layer's forward and H2D reloads with the current layer's backward. Peak HBM holds at most two layers of activations.*
 
 With all three SwiGLU activations offloaded per layer, the D2H transfer completes within the subsequent layer's forward compute time. The offload volume per layer is:
 
-V
+$V_{\text{offload}} = 3 \cdot B \cdot S \cdot d_{ffn} \cdot \beta$
 
-offload
+We measure the D2H transfer completing in $\sim 20$ ms, implying $V_{\text{offload}} \approx 0.020 \times 185 = 3.7$ GB per layer. The layer forward time is ~22.5 ms, so $t_{D2H} < t_{fwd}$ holds—tight, but feasible.
 
-=
-
-3
-
-
-B
-
-
-S
-
-
-d
-
-f
-
-f
-
-n
-
-
-β
-
-V_{\text{offload}} = 3 \cdot B \cdot S \cdot d_{ffn} \cdot \beta
-
-V
-
-offload
-
-
-=
-
-3
-
-
-B
-
-
-S
-
-
-d
-
-f
-
-f
-
-n
-
-
-
-β
-
-We measure the D2H transfer completing in ∼20\sim 20∼20 ms, implying Voffload≈0.020×185=3.7V_{\text{offload}} \approx 0.020 \times 185 = 3.7Voffload​≈0.020×185=3.7 GB per layer. The layer forward time is ~22.5 ms, so tD2H<tfwdt_{D2H} < t_{fwd}tD2H​<tfwd​ holds—tight, but feasible.
-
-The return trip is even less constrained: the H2D reload transfers the same 3.7 GB at ∼185\sim 185∼185 GB/s (∼20\sim 20∼20 ms), but the backwards provides a wider overlap window. In our traces, H2D completes well before the reloaded activations are consumed. D2H during the forward is the binding constraint. If an H2D transfer were to run long, the backward would stall on a `cudaStreamSynchronize` until the reload completes—correctness is preserved, but the overlap benefit is lost for that layer.
+The return trip is even less constrained: the H2D reload transfers the same 3.7 GB at $\sim 185$ GB/s ($\sim 20$ ms), but the backwards provides a wider overlap window. In our traces, H2D completes well before the reloaded activations are consumed. D2H during the forward is the binding constraint. If an H2D transfer were to run long, the backward would stall on a `cudaStreamSynchronize` until the reload completes—correctness is preserved, but the overlap benefit is lost for that layer.
 
 The profile below confirms this. D2H transfers (red boxes) complete well before the next layer's forward finishes. Peak HBM holds at most two layers of activations: the one being computed and the one being drained.
 
+![](https://cdn.sanity.io/images/n259s8jk/production/1686075cbf233dd41ac3d75689b16ccc71882864-1488x864.png)
+
 *Qwen3-30B-3A MLP offload profile. D2H transfers (red boxes) complete well within each layer's forward compute window. Peak HBM holds at most two layers of activations.*
 
-For architectures with very large dffnd_{ffn}dffn​, the full MLP offload may exceed the layer forward time; we detail the fallback (offloading fewer tensors) in the Grok2 analysis below.
+For architectures with very large $d_{ffn}$, the full MLP offload may exceed the layer forward time; we detail the fallback (offloading fewer tensors) in the Grok2 analysis below.
 
 ## Head-to-head: offloading vs activation checkpointing
 
@@ -360,110 +125,15 @@ It turns out that this +3% difference comes from the in-flight D2H buffer; one l
 
 Crucially, this overhead is constant (i.e. it holds no matter how many layers we're using for offloading). This means that the fractional overhead scales inversely with the number of layers:
 
-Δ
+$\frac{\Delta M}{M_{\text{total}}} = \frac{M_{\text{MLP}}^{(\ell)}}{L \cdot M_{\text{MLP}}^{(\ell)} + M_{\text{other}}} \leq \frac{1}{L}$
 
-M
+where $M_{\text{other}}$ covers weights, optimizer states, gradients, and non-MLP activations. In our 8-layer experiment, $1/L = 12.5\%$, but the actual overhead is only 3% because $M_{\text{other}}$ is large. For the full 48-layer model, $1/L = 2.1\%$ and the actual overhead drops to approximately 0.5%. For a 96-layer model it would be even less. In other words, the deeper the model, the better the deal.
 
-M
-
-total
-
-=
-
-M
-
-MLP
-
-(
-
-ℓ
-
-)
-
-L
-
-
-M
-
-MLP
-
-(
-
-ℓ
-
-)
-
-+
-
-M
-
-other
-
-≤
-
-1
-
-L
-
-\frac{\Delta M}{M_{\text{total}}} = \frac{M_{\text{MLP}}^{(\ell)}}{L \cdot M_{\text{MLP}}^{(\ell)} + M_{\text{other}}} \leq \frac{1}{L}
-
-M
-
-total
-
-
-Δ
-
-M
-
-
-=
-
-L
-
-
-M
-
-MLP
-
-(
-
-ℓ
-
-)
-
-
-+
-
-M
-
-other
-
-
-M
-
-MLP
-
-(
-
-ℓ
-
-)
-
-
-
-≤
-
-L
-
-1
-
-
-where MotherM_{\text{other}}Mother​ covers weights, optimizer states, gradients, and non-MLP activations. In our 8-layer experiment, 1/L=12.5%1/L = 12.5\%1/L=12.5%, but the actual overhead is only 3% because MotherM_{\text{other}}Mother​ is large. For the full 48-layer model, 1/L=2.1%1/L = 2.1\%1/L=2.1% and the actual overhead drops to approximately 0.5%. For a 96-layer model it would be even less. In other words, the deeper the model, the better the deal.
+![](https://cdn.sanity.io/images/n259s8jk/production/4fbccbda24c59fe6e4a70df9fb4eb7fddd77c3f3-1488x864.png)
 
 *Memory timeline over one training step. Both approaches share the same steady-state floor; offloading adds a constant +3.7 GB in-flight buffer (one layer's activations being drained via C2C).*
 
-One caveat is that there can be substantial discrepancies between the *measured* peak memory and the *allocated* peak memory. This discrepancy is primarily due to allocator fragmentation, although PyTorch's CachingAllocator normally does a good job at minimizing this gap. In our experiment, actual memory was 160.86 GB vs 131.45 GB for AC—a 22% gap. This is solvable via pre-allocated fixed buffers for the in-flight data, and in distributed settings with FSDP the smaller per-rank state gives the allocator an easier time. This does not appear to be an issue at scale. This discrepancy is primarily due to allocator fragmentation, although PyTorch's CachingAllocator normally does a good job at minimizing this gap. In our experiment, actual memory was 160.86 GB vs 131.45 GB for AC—a 22% gap. This is solvable via pre-allocated fixed buffers for the in-flight data, and in distributed settings with FSDP the smaller per-rank state gives the allocator an easier time. This does not appear to be an issue at scale.
+One caveat is that there can be substantial discrepancies between the *measured* peak memory and the *allocated* peak memory. This discrepancy is primarily due to allocator fragmentation, although PyTorch's CachingAllocator normally does a good job at minimizing this gap. In our experiment, actual memory was 160.86 GB vs 131.45 GB for AC—a 22% gap. This is solvable via pre-allocated fixed buffers for the in-flight data, and in distributed settings with FSDP the smaller per-rank state gives the allocator an easier time. This does not appear to be an issue at scale.
 
 ### Speed
 
@@ -473,9 +143,13 @@ We tested on 8 layers (out of 48) so that the experiment fits on a single 4-GPU 
 
 For our 8-layer model, the end-to-end step time improves by ~4.3%. The gap between the ~7-8% per-layer gain and the 4.3% end-to-end figure is because the 8-layer model has proportionally large constant overhead (embeddings, unembeddings, loss computation) that dilutes the per-layer gains. For deeper models this constant overhead becomes negligible and the end-to-end speedup converges toward the per-layer gain, giving an expected 6–13% improvement. We derive the scaling properties below.
 
+![](https://cdn.sanity.io/images/n259s8jk/production/a9a028a0adc2f84798c5a226dc153e28775e6396-1488x864.png)
+
 *Head-to-head timing comparison for a representative middle layer. Left: relative per-layer forward (identical) and backward improvement. Right: relative end-to-end step time improvement over 8 layers.*
 
 The profile below shows the per-layer timing in detail. You can see the D2H transfers from each layer completing well within the compute window, with no idle gaps on the SM timeline.
+
+![](https://cdn.sanity.io/images/n259s8jk/production/cb3c9cb13e8bf710984ff1efc5832cd9ae5188dd-1488x864.png)
 
 *Per-layer timing detail showing D2H transfers overlapping with compute kernels. No idle gaps appear on the SM timeline.*
 
@@ -489,229 +163,17 @@ We have validated this technique on GB200 Grace Blackwell hardware. For teams lo
 
 The scheme lives or dies on one constraint: the D2H transfer must finish within one layer's forward time, or the snowball returns. And the budget isn't just the MLP forward—it's the entire layer, including attention and communication. That non-MLP compute is free slack, and how much slack you get depends on the architecture. The D2H transfer time for all three SwiGLU activations is:
 
-t
+$t_{D2H} = \frac{3 \cdot B \cdot S \cdot d_{ffn} \cdot \beta}{BW_{C2C}}$
 
-D
+The layer forward time is the sum of MLP GEMMs ($6k \cdot d \cdot d_{moe}$ FLOPs/token for SwiGLU with $k$ active experts), attention ($F_{\text{attn}}(S)$ FLOPs/token, which depends on the sequence length $S$), and communication overhead. Since $B \cdot S$ appears in both the transfer volume and the compute time, it cancels from the inequality, and the condition depends primarily on model architecture and hardware. Rearranging $t_{D2H} < t_{fwd}$ gives a threshold on $d_{ffn}$:
 
-2
+$d_{ffn} < \frac{(6 \cdot k \cdot d \cdot d_{moe} + F_{\text{attn}}) \cdot BW_{C2C}}{3 \cdot \beta \cdot P_{peak}}$
 
-H
-
-=
-
-3
-
-
-B
-
-
-S
-
-
-d
-
-f
-
-f
-
-n
-
-
-β
-
-B
-
-W
-
-C
-
-2
-
-C
-
-t_{D2H} = \frac{3 \cdot B \cdot S \cdot d_{ffn} \cdot \beta}{BW_{C2C}}
-
-t
-
-D
-
-2
-
-H
-
-
-=
-
-B
-
-W
-
-C
-
-2
-
-C
-
-
-3
-
-
-B
-
-
-S
-
-
-d
-
-f
-
-f
-
-n
-
-
-
-β
-
-
-The layer forward time is the sum of MLP GEMMs (6k⋅d⋅dmoe6k \cdot d \cdot d_{moe}6k⋅d⋅dmoe​ FLOPs/token for SwiGLU with kkk active experts), attention (Fattn(S)F_{\text{attn}}(S)Fattn​(S) FLOPs/token, which depends on the sequence length SSS), and communication overhead. Since B⋅SB \cdot SB⋅S appears in both the transfer volume and the compute time, it cancels from the inequality, and the condition depends primarily on model architecture and hardware. Rearranging tD2H<tfwdt_{D2H} < t_{fwd}tD2H​<tfwd​ gives a threshold on dffnd_{ffn}dffn​:
-
-d
-
-f
-
-f
-
-n
-
-<
-
-(
-
-6
-
-
-k
-
-
-d
-
-
-d
-
-m
-
-o
-
-e
-
-+
-
-F
-
-attn
-
-)
-
-
-B
-
-W
-
-C
-
-2
-
-C
-
-3
-
-
-β
-
-
-P
-
-p
-
-e
-
-a
-
-k
-
-d_{ffn} < \frac{(6 \cdot k \cdot d \cdot d_{moe} + F_{\text{attn}}) \cdot BW_{C2C}}{3 \cdot \beta \cdot P_{peak}}
-
-d
-
-f
-
-f
-
-n
-
-
-<
-
-3
-
-
-β
-
-
-P
-
-p
-
-e
-
-ak
-
-
-(
-
-6
-
-
-k
-
-
-d
-
-
-d
-
-m
-
-oe
-
-
-+
-
-F
-
-attn
-
-
-)
-
-
-B
-
-W
-
-C
-
-2
-
-C
-
-
-
-where PpeakP_{peak}Ppeak​ is the device's peak compute throughput. Note that this formula assumes a compute-bound regime; in general, the GEMM forward time is tgemm=max⁡(tcompute,thbm)t_{gemm} = \max(t_{compute}, t_{hbm})tgemm​=max(tcompute​,thbm​), where thbmt_{hbm}thbm​ is the GEMM memory-traffic time and dominates in the memory-bandwidth-bound regime of the GEMM roofline. We also note that the attention contribution Fattn(S)F_{\text{attn}}(S)Fattn​(S) FLOPs grow quadratically with the sequence length, whilst both MLP FLOPs and the offload volume grow linearly; this potentially gives us more room to absorb the D2H transfer.
+where $P_{peak}$ is the device's peak compute throughput. Note that this formula assumes a compute-bound regime; in general, the GEMM forward time is $t_{gemm} = \max(t_{compute}, t_{hbm})$, where $t_{hbm}$ is the GEMM memory-traffic time and dominates in the memory-bandwidth-bound regime of the GEMM roofline. We also note that the attention contribution $F_{\text{attn}}(S)$ FLOPs grow quadratically with the sequence length, whilst both MLP FLOPs and the offload volume grow linearly; this potentially gives us more room to absorb the D2H transfer.
 
 However, not all models are feasible for MLP offloading. One model—with a disproportionately large MLP—is Grok2.
+
+![](https://cdn.sanity.io/images/n259s8jk/production/9af06e0a8053ddfab9f0aeb58d392978c7cfad65-1488x864.png)
 
 *Feasibility space for C2C offloading. Models above the diagonal (D2H time < layer forward time) can offload without snowballing. Qwen3-30B-3A sits just above the boundary—feasible, but tight without attention slack; Grok2 requires selective offloading to move below the boundary.*
 
@@ -719,17 +181,21 @@ However, not all models are feasible for MLP offloading. One model—with a disp
 
 Grok-2 is a prime example of a model that breaks full MLP offloading. It features a substantially larger MLP where each activation tensor is roughly 1.5 GB; with three per layer, the total reaches approximately 4.5 GB. At a transfer speed of 180 GB/s, the Device-to-Host (D2H) transfer takes ~25 ms, which exceeds the layer's forward pass time. This "snowball effect" is immediately visible in the profile:
 
+![](https://cdn.sanity.io/images/n259s8jk/production/09b3a1d2ee990a57a6c2283ab5b317005832ac74-1488x864.png)
+
 *Grok2 full MLP offload showing the snowball effect. D2H transfers from each layer spill into the next layer's forward window, creating a growing backlog.*
 
 To address this, we can employ a different selective offloading strategy. Instead of offloading every intermediate tensor within the MLP, we offload only a subset of activations across the entire layer. By overlapping these smaller transfers with ongoing computations, we prevent the backlog from forming.
 
 One effective solution is to offload specific activations from the attention block. There are several candidates for offloading, so the optimal choice depends on the specific hardware setup. In our case, we chose to offload:
 
-- The transformer layer input.
-- The attention output projection layer activations.
-- Only one activation from the MLP (for the WupW_{up}Wup​, to overlap with computation more).
+1. The transformer layer input.
+2. The attention output projection layer activations.
+3. Only one activation from the MLP (for the $W_{up}$, to overlap with computation more).
 
 By distributing the D2H transfers throughout the forward pass, we eliminated the primary MLP bottleneck.
+
+![](https://cdn.sanity.io/images/n259s8jk/production/087fa04e7ae399ffd5f92cee953eaef2308c7a11-1488x864.png)
 
 *Selective offloading ensures D2H transfers stay within the layer's forward pass time.*
 
@@ -750,71 +216,15 @@ We can now look at our full results.
 
 **Note:** We did not profile an AC baseline for Grok2, so the Grok2 columns compare full offloading against selective offloading rather than against AC. The 12% improvement is full-vs-partial; the partial-vs-AC comparison remains future work, because it requires a more granular AC implementation.
 
-We can make several observations from this table. First, we can see that the in-flight buffer does, indeed, add one layer's worth of activations leading to a fractional overhead of at most 1/L1/L1/L fractional overhead (~2% for 48 layers, ~1% for 96).
+We can make several observations from this table. First, we can see that the in-flight buffer does, indeed, add one layer's worth of activations leading to a fractional overhead of at most $1/L$ fractional overhead (~2% for 48 layers, ~1% for 96).
 
-Equally, we can see that there's a strong improvement in step time for this technique. Specifically, let δ\deltaδ be the per-layer recompute time eliminated. The recompute saving gives a lower bound on the fractional speedup:
+Equally, we can see that there's a strong improvement in step time for this technique. Specifically, let $\delta$ be the per-layer recompute time eliminated. The recompute saving gives a lower bound on the fractional speedup:
 
-speedup
-
-≥
-
-1
-
-1
-
-−
-
-δ
-
-t
-
-f
-
-+
-
-t
-
-b
-
-A
-
-C
-
-\text{speedup} \geq \frac{1}{1 - \frac{\delta}{t_f + t_b^{AC}}}
-
-speedup
-
-≥
-
-1
-
-−
-
-t
-
-f
-
-
-+
-
-t
-
-b
-
-A
-
-C
-
-
-δ
-
-
-1
-
+$\text{speedup} \geq \frac{1}{1 - \frac{\delta}{t_f + t_b^{AC}}}$
 
 Averaging across all layers, the backward gain is ~7–8%. For a sufficiently deep model, the end-to-end improvement converges toward this per-layer average as the constant overhead (embeddings, loss) is amortized. This is why our 8-layer experiment shows only 4.3% e2e despite the larger per-layer gain.
 
-Lastly we note that, for a sufficiently deep model, LLL cancels out; the speedup is depth-independent, while memory cost scales as 1/L1/L1/L. The deeper the model, the better the saving. For Qwen3-30B-3A at 48 layers, ΔT≈48×δˉ\Delta T \approx 48 \times \bar{\delta}ΔT≈48×δˉ ms saved per step (where δˉ\bar{\delta}δˉ is the average per-layer saving) at a constant 3.7 GB memory cost. This makes C2C offloading particularly attractive for the deep, narrow MoE architectures that are popular in frontier open-source models today (DeepSeek-V3, Qwen3-MoE, GLM-5). Additionally, we note that C2C offloading applies equally to dense models where the generally smaller dffnd_{ffn}dffn​ makes the feasibility condition easier to satisfy.
+Lastly we note that, for a sufficiently deep model, $L$ cancels out; the speedup is depth-independent, while memory cost scales as $1/L$. The deeper the model, the better the saving. For Qwen3-30B-3A at 48 layers, $\Delta T \approx 48 \times \bar{\delta}$ ms saved per step (where $\bar{\delta}$ is the average per-layer saving) at a constant 3.7 GB memory cost. This makes C2C offloading particularly attractive for the deep, narrow MoE architectures that are popular in frontier open-source models today (DeepSeek-V3, Qwen3-MoE, GLM-5). Additionally, we note that C2C offloading applies equally to dense models where the generally smaller $d_{ffn}$ makes the feasibility condition easier to satisfy.
 
 ### Composability
 
@@ -824,7 +234,7 @@ Gradient accumulation composes naturally too: each microbatch's forward/backward
 
 ## Thank you
 
-Thanks for reading! If you're interested in working on problems like these, we're [  hiring across many teams at Poolside](https://poolside.ai/careers)—we'd love to hear from you.
+Thanks for reading! If you're interested in working on problems like these, we're [hiring across many teams at Poolside](https://poolside.ai/careers)—we'd love to hear from you.
 
 ## Acknowledgements
 

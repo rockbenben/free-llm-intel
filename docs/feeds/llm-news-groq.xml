@@ -9,22 +9,21 @@
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-groq.xml" rel="self" type="application/rss+xml"/>
     <lastBuildDate>Mon, 21 Sep 2026 00:00:00 +0000</lastBuildDate>
     <item>
-      <title>Qwen 3.6 27B</title>
+      <title>Qwen 3.6 27B 弃用</title>
       <link>https://console.groq.com/docs/changelog.md#qwen-36-27b</link>
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#qwen-36-27b</guid>
       <pubDate>Mon, 21 Sep 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Deprecated Qwen 3.6 27B</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=groq/fe4cd21e8068&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=groq/fe4cd21e8068&amp;lang=en">English</a></p>
-<h3>已弃用<a href="#qwen-36-27b">Qwen 3.6 27B</a></h3>
-<p><code>qwen/qwen3.6-27b</code> 已弃用，下线日期为 <strong>2026 年 9 月 14 日</strong>。我们建议迁移到 <a href="https://console.groq.com/docs/model/qwen/qwen3.8-27b">qwen/qwen3.8-27b</a>，它是直接的后继型号：一个 27B 的多模态模型，拥有同样 131K token 的上下文窗口、thinking 与 instruct 模式、可调的 reasoning effort、工具调用与 JSON 模式。本次弃用适用于免费档与 developer 档的使用；签有承诺支出合同的企业客户不受影响。详情请参阅<a href="https://console.groq.com/docs/deprecations">弃用页面</a>。</p>]]></content:encoded>
+<p><code>qwen/qwen3.6-27b</code> 已弃用，下线日期为 <strong>2026 年 9 月 14 日</strong>。我们建议迁移到 <a href="https://console.groq.com/docs/model/qwen/qwen3.8-27b">qwen/qwen3.8-27b</a>，它是直接的后续型号：一个 270 亿参数的多模态模型，拥有同样 131K token 的上下文窗口、思考与指令模式、可调的 推理强度、工具调用与 JSON 模式。本次弃用适用于免费及开发者套餐的使用；签有承诺支出合同的企业客户不受影响。详情请参阅<a href="https://console.groq.com/docs/deprecations">弃用页面</a>。</p>]]></content:encoded>
     </item>
     <item>
-      <title>Compound 与 Compound Mini</title>
+      <title>Compound 与 Compound Mini 下线</title>
       <link>https://console.groq.com/docs/changelog.md#compound-and-compound-mini</link>
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#compound-and-compound-mini</guid>
       <pubDate>Mon, 21 Sep 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Compound and Compound Mini</description>
+      <description>原文标题：Removed Compound and Compound Mini</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=groq/8f6ef802732a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=groq/8f6ef802732a&amp;lang=en">English</a></p>
-<h3>移除<a href="#compound-and-compound-mini">Compound 与 Compound Mini</a></h3>
 <p>2026 年 8 月 24 日，我们宣布弃用 <code>groq/compound</code> 与 <code>groq/compound-mini</code>。这两个系统已于 2026 年 9 月 21 日下线，现在向这些模型 ID 发起的请求会返回错误。历史概览仍可查阅 <a href="https://console.groq.com/docs/compound/systems/compound">Compound</a> 和 <a href="https://console.groq.com/docs/compound/systems/compound-mini">Compound Mini</a>，以及 <a href="https://console.groq.com/docs/changelog/compound">Compound 更新日志</a>。详情见<a href="https://console.groq.com/docs/deprecations">弃用页面</a>。</p>]]></content:encoded>
     </item>
     <item>
@@ -34,8 +33,7 @@
       <pubDate>Mon, 21 Sep 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Batch API Checks Model Access at Validation</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=groq/07865a4b6afb&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=groq/07865a4b6afb&amp;lang=en">English</a></p>
-<h3>变更<a href="#batch-api-checks-model-access-at-validation">Batch API 在验证时检查模型访问权限</a></h3>
-<p>如果某个 batch 指定了你的组织无权使用的模型，现在会在验证阶段就失败，任何请求都不会执行。该 batch 以 <code>status: &quot;failed&quot;</code> 和 <code>request_counts.total: 0</code> 结束。<code>errors.data[]</code> 数组会为每个被拒绝的模型提供一个条目，其中包含与同步 API 为该模型返回的相同 <code>code</code> 和 <code>message</code>（<code>model_not_found</code>、<code>model_decommissioned</code>、<code>model_terms_required</code>、<code>model_permission_blocked_org</code> 或 <code>model_permission_blocked_project</code>）、<code>param: &quot;body.model&quot;</code>，以及使用该模型的第一个请求所在的 <code>line</code>。在此变更之前，这类 batch 会进入 <code>in_progress</code>，并且每个请求都会在错误文件中以 404 失败。参见 <a href="https://console.groq.com/docs/batch">Batch API 文档</a>。</p>]]></content:encoded>
+<p>如果某个批处理任务 指定了你的组织无权使用的模型，现在会在验证阶段就失败，任何请求都不会执行。该批处理任务 以 <code>status: &quot;failed&quot;</code> 和 <code>request_counts.total: 0</code> 结束。<code>errors.data[]</code> 数组会为每个无权访问的模型提供一个条目，其中包含与同步 API 为该模型返回的相同 <code>code</code> 和 <code>message</code>（<code>model_not_found</code>、<code>model_decommissioned</code>、<code>model_terms_required</code>、<code>model_permission_blocked_org</code> 或 <code>model_permission_blocked_project</code>）、<code>param: &quot;body.model&quot;</code>，以及使用该模型的第一个请求所在的 <code>line</code>。在此变更之前，这类批处理任务 会进入 <code>in_progress</code>，并且每个请求都会在错误文件中以 HTTP 404 错误结束。参见 <a href="https://console.groq.com/docs/batch">Batch API 文档</a>。</p>]]></content:encoded>
     </item>
     <item>
       <title>Python SDK v1.7.0 与 TypeScript SDK v1.6.0</title>
@@ -44,11 +42,10 @@
       <pubDate>Mon, 21 Sep 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Python SDK v1.7.0 and TypeScript SDK v1.6.0</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=groq/cb3550807725&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=groq/cb3550807725&amp;lang=en">English</a></p>
-<h3>变更<a href="#python-sdk-v170-and-typescript-sdk-v160">Python SDK v1.7.0 与 TypeScript SDK v1.6.0</a></h3>
 <p><strong>Python SDK</strong>（<a href="https://github.com/groq/groq-python/releases/tag/v1.7.0">v1.7.0</a>）</p>
-<ul><li><strong>v1.7.0</strong> — 为 chat completions 提供 Qwen 3.8 推理指引；更新依赖锁文件以修复已知漏洞。</li></ul>
+<ul><li><strong>v1.7.0</strong> — 为 聊天补全 提供 Qwen 3.8 推理指引；更新依赖锁文件以修复已知漏洞。</li></ul>
 <p><strong>TypeScript SDK</strong>（<a href="https://github.com/groq/groq-typescript/releases/tag/v1.6.0">v1.6.0</a>）</p>
-<ul><li><strong>v1.6.0</strong> — 为 chat completions 提供 Qwen 3.8 推理指引。</li></ul>
+<ul><li><strong>v1.6.0</strong> — 为 聊天补全 提供 Qwen 3.8 推理指引。</li></ul>
 <p>---</p>]]></content:encoded>
     </item>
     <item>
@@ -61,7 +58,7 @@
 <p>我们很高兴地宣布，Groq 将成为 NVIDIA Groq 3 LPX 的首批采用者之一，为其专为 AI 推理构建的云部署 NVIDIA Vera Rubin NVL72，并由 Groq 3 LPX 提升其推理 token 生成能力。Groq 正与戴尔科技（Dell Technologies）合作部署 NVIDIA Groq 3 LPX。</p>
 <p>对 Groq 而言，这标志着公司 AI 推理云的下一篇章：以 NVIDIA Groq 3 LPX 和 Vera Rubin NVL72 扩展基础设施，为全球开发者和企业提供响应敏捷的大规模 AI 能力。</p>
 <h3><strong>卓越性能</strong></h3>
-<p>NVIDIA 今日公布的非凡性能数字，是对 Vera Rubin 平台最有力的验证。NVIDIA Groq 3 LPX 大幅提升 token 生成速率，从而扩展 Vera Rubin NVL72 的推理性能，为上下文密集型工作负载提供高端用户体验，让智能体更快创造价值。</p>
+<p>NVIDIA 今日公布的非凡性能数字，是对 Vera Rubin 平台最有力的验证。NVIDIA Groq 3 LPX 大幅提升 token 生成速率，从而扩展 Vera Rubin NVL72 的推理性能，为上下文密集型工作负载提供优质用户体验，让智能体更快创造价值。</p>
 <p>主要亮点包括：</p>
 <ul><li>在 Artificial Analysis 基准测试中，以 100K token 上下文运行开源智能体模型 Gemma 4 31B，达到 3,400 输出 tokens/秒的最快速度。</li><li>编程等智能体任务从数小时缩短到数分钟。</li><li>对延迟敏感的智能体 AI 工作负载，交互性比次优平台高 4 倍。</li></ul>
 <h3><strong>这对 Groq 客户意味着什么</strong></h3>
@@ -69,7 +66,7 @@
 <p>结合戴尔科技的集成基础设施与全球供应链能力，以及 Groq 的全球平台、API 和企业服务，我们将把这一代推理基础设施直接交付给客户。</p>
 <p>当 Groq 上线 NVIDIA Groq 3 LPX 容量时，它将运行在为高要求推理工作负载深度优化的基础设施上。对于构建下一代智能体的企业和 AI 公司，Groq 将提供最早上手 NVIDIA Groq 3 LPX 处理真实生产工作负载的路径之一。</p>
 <blockquote>“我们很自豪能率先将 NVIDIA Groq 3 LPX 推向市场，让客户用上全新一代交互式 AI 推理加速器，”Groq 首席技术官 Sinclair Schuller 表示。“客户期望 Groq 始终站在 AI 性能的最前沿，这一平台代表了面向下一代工作负载的重大进步。我们很高兴与戴尔科技一起大规模部署 NVIDIA Groq 3 LPX 和 Vera Rubin NVL72，让这种能力惠及广大用户。”</blockquote>
-<blockquote>“智能体 AI 需要更多 token、更快的响应和可扩展的低成本经济学，”NVIDIA HPC 与 AI 工厂解决方案高级总监 Dion Harris 表示。“NVIDIA Vera Rubin 和 Groq 3 LPX 专为满足这些工作负载所需的低延迟与高吞吐而生。Groq 通过其全球 AI 云运营 LPU 的深厚经验，将为构建下一代智能体应用的开发者带来交互式 AI 推理。”</blockquote>
+<blockquote>“智能体 AI 需要更多 token、更快的响应和规模化运行中的低成本优势，”NVIDIA HPC 与 AI 工厂解决方案高级总监 Dion Harris 表示。“NVIDIA Vera Rubin 和 Groq 3 LPX 专为满足这些工作负载所需的低延迟与高吞吐而生。Groq 通过其全球 AI 云运营 LPU 的深厚经验，将为构建下一代智能体应用的开发者带来交互式 AI 推理。”</blockquote>
 <blockquote>“Groq 的推理云需要为速度和规模而生的基础设施，这正是戴尔科技所能提供的，”戴尔科技计算与网络高级副总裁 Arunkumar Narayanan 表示。“我们正在帮助大规模上线 NVIDIA Groq 3 LPX 和 Vera Rubin NVL72，把业界领先的性能转化为客户今天即可部署使用的基础设施。”</blockquote>
 <h3><strong>媒体联系</strong></h3>
 <p><a href="mailto:pr-media@groq.com">pr-media@groq.com</a></p>]]></content:encoded>
@@ -81,8 +78,17 @@
       <pubDate>Mon, 10 Aug 2026 00:00:00 +0000</pubDate>
       <description>原文标题：MiniMax M2.7 (Enterprise)</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=groq/7c8b8c9acfdf&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=groq/7c8b8c9acfdf&amp;lang=en">English</a></p>
-<h3>新增<a href="#minimax-m27-enterprise">MiniMax M2.7（企业版）</a></h3>
-<p><a href="https://console.groq.com/docs/model/minimaxai/minimax-m2.7">minimaxai/minimax-m2.7</a> 现已在 GroqCloud 上面向 Enterprise 客户提供。MiniMax M2.7 是一个 2290 亿参数的 Mixture-of-Experts 模型（每 token 约 100 亿激活参数），具备交错思考（interleaved thinking）能力，专为 agentic 工作流、工具调用与编码而打造，在 Groq 上提供 196K token 的上下文窗口。如需使用，请<a href="https://groq.com/enterprise-access">联系销售</a>。</p>]]></content:encoded>
+<p><a href="https://console.groq.com/docs/model/minimaxai/minimax-m2.7">minimaxai/minimax-m2.7</a> 现已在 GroqCloud 上面向 企业客户提供。MiniMax M2.7 是一个 2290 亿参数的 混合专家模型（每 token 约 100 亿激活参数），具备交错思考（interleaved thinking）能力，专为 智能体工作流、工具调用与编码而打造，在 Groq 上提供 196K token 的上下文窗口。如需使用，请<a href="https://groq.com/enterprise-access">联系销售</a>。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Qwen 3.6 27B 上线 GroqCloud</title>
+      <link>https://github.com/groq/groq-changelog/blob/44b96be206f3004cb8fc18787f11ccab14e769df/CHANGELOG.md#added-qwen-36-27b</link>
+      <guid isPermaLink="true">https://github.com/groq/groq-changelog/blob/44b96be206f3004cb8fc18787f11ccab14e769df/CHANGELOG.md#added-qwen-36-27b</guid>
+      <pubDate>Mon, 10 Aug 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：[ADDED] Qwen 3.6 27B</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=groq/601d857aadbf&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=groq/601d857aadbf&amp;lang=en">English</a></p>
+<h3>[新增] Qwen 3.6 27B</h3>
+<p><a href="https://console.groq.com/docs/model/qwen/qwen3.6-27b"><code>qwen/qwen3.6-27b</code></a> 当时已在 GroqCloud 上提供。Qwen 3.6 27B 是一款 270 亿参数的多模态（视觉与文本）模型，具备旗舰级智能体编程和推理能力。它支持在单个模型中切换思考模式（用于复杂推理、数学和编程）与非思考模式（用于高效通用对话），在 Groq 上提供 131K token 的上下文窗口。</p>]]></content:encoded>
     </item>
     <item>
       <title>输入与输出 Token 速率限制（ITPM / OTPM）</title>
@@ -91,38 +97,34 @@
       <pubDate>Mon, 10 Aug 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Input and Output Token Rate Limits (ITPM / OTPM)</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=groq/32d61591c798&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=groq/32d61591c798&amp;lang=en">English</a></p>
-<h3>新增<a href="#input-and-output-token-rate-limits-itpm--otpm">输入与输出 Token 速率限制（ITPM / OTPM）</a></h3>
-<p>除了合并的 TPM 限制之外，组织现在还可能受到单独的每分钟输入 token（ITPM）和输出 token（OTPM）限制。如果你的账号配置了这些限制，<a href="https://console.groq.com/settings/limits">Limits 页面</a>上的 TPM 值在鼠标悬停时会显示 <strong>&quot;X in / Y out&quot;</strong> 明细。详情见<a href="https://console.groq.com/docs/rate-limits">速率限制文档</a>。</p>]]></content:encoded>
+<p>除了输入和输出合计的每分钟 token 限制（TPM）之外，组织现在还可能受到单独的每分钟输入 token（ITPM）和输出 token（OTPM）限制。如果你的账号配置了这些限制，<a href="https://console.groq.com/settings/limits">限额页面</a>上的 TPM 值在鼠标悬停时会显示 <strong>&quot;X in / Y out&quot;</strong> 明细。详情见<a href="https://console.groq.com/docs/rate-limits">速率限制文档</a>。</p>]]></content:encoded>
     </item>
     <item>
-      <title>Llama 3.1 8B Instant 与 Llama 3.3 70B Versatile</title>
+      <title>Llama 3.1 8B Instant 与 Llama 3.3 70B Versatile 弃用</title>
       <link>https://console.groq.com/docs/changelog.md#llama-31-8b-instant-and-llama-33-70b-versatile</link>
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#llama-31-8b-instant-and-llama-33-70b-versatile</guid>
       <pubDate>Mon, 10 Aug 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Llama 3.1 8B Instant and Llama 3.3 70B Versatile</description>
+      <description>原文标题：Deprecated Llama 3.1 8B Instant and Llama 3.3 70B Versatile</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=groq/baf064a49c77&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=groq/baf064a49c77&amp;lang=en">English</a></p>
-<h3>已弃用<a href="#llama-31-8b-instant-and-llama-33-70b-versatile">Llama 3.1 8B Instant 与 Llama 3.3 70B Versatile</a></h3>
-<p>2026 年 6 月 17 日，我们宣布弃用 <code>llama-3.1-8b-instant</code> 和 <code>llama-3.3-70b-versatile</code>，关停日期为 <strong>2026 年 8 月 16 日</strong>。建议在关停日期之前迁移到 <a href="https://console.groq.com/docs/model/openai/gpt-oss-20b">openai/gpt-oss-20b</a>（用于替代 Llama 3.1 8B Instant）和 <a href="https://console.groq.com/docs/model/openai/gpt-oss-120b">openai/gpt-oss-120b</a>（用于替代 Llama 3.3 70B Versatile）。此次弃用适用于免费层级和 developer 层级的使用；签有承诺支出合同的企业客户不受影响。详情见<a href="https://console.groq.com/docs/deprecations">弃用页面</a>。</p>]]></content:encoded>
+<p>2026 年 6 月 17 日，我们宣布弃用 <code>llama-3.1-8b-instant</code> 和 <code>llama-3.3-70b-versatile</code>，关停日期为 <strong>2026 年 8 月 16 日</strong>。建议在关停日期之前迁移到 <a href="https://console.groq.com/docs/model/openai/gpt-oss-20b">openai/gpt-oss-20b</a>（用于替代 Llama 3.1 8B Instant）和 <a href="https://console.groq.com/docs/model/openai/gpt-oss-120b">openai/gpt-oss-120b</a>（用于替代 Llama 3.3 70B Versatile）。此次弃用适用于免费及开发者套餐的使用；签有承诺支出合同的企业客户不受影响。详情见<a href="https://console.groq.com/docs/deprecations">弃用页面</a>。</p>]]></content:encoded>
     </item>
     <item>
-      <title>Qwen 3 32B 与 Llama 4 Scout 17B</title>
+      <title>Qwen 3 32B 与 Llama 4 Scout 17B 下线</title>
       <link>https://console.groq.com/docs/changelog.md#qwen-3-32b-and-llama-4-scout-17b</link>
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#qwen-3-32b-and-llama-4-scout-17b</guid>
       <pubDate>Mon, 10 Aug 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Qwen 3 32B and Llama 4 Scout 17B</description>
+      <description>原文标题：Removed Qwen 3 32B and Llama 4 Scout 17B</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=groq/0f51f3b3e0c8&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=groq/0f51f3b3e0c8&amp;lang=en">English</a></p>
-<h3>移除<a href="#qwen-3-32b-and-llama-4-scout-17b">Qwen 3 32B 与 Llama 4 Scout 17B</a></h3>
-<p><code>qwen/qwen3-32b</code> 与 <code>meta-llama/llama-4-scout-17b-16e-instruct</code> 已于 2026 年 7 月 17 日下线，此前在 2026 年 6 月 17 日发布了弃用公告。这两个模型的推荐替代品是 <a href="https://console.groq.com/docs/model/openai/gpt-oss-120b">openai/gpt-oss-120b</a>。这适用于免费层与 developer 层用量；签有承诺消费合同的企业客户不受影响。详情见<a href="https://console.groq.com/docs/deprecations">弃用页面</a>。</p>]]></content:encoded>
+<p><code>qwen/qwen3-32b</code> 与 <code>meta-llama/llama-4-scout-17b-16e-instruct</code> 已于 2026 年 7 月 17 日下线，此前在 2026 年 6 月 17 日发布了弃用公告。这两个模型的推荐替代品是 <a href="https://console.groq.com/docs/model/openai/gpt-oss-120b">openai/gpt-oss-120b</a>。这适用于免费及开发者套餐的使用；签有承诺支出合同的企业客户不受影响。详情见<a href="https://console.groq.com/docs/deprecations">弃用页面</a>。</p>]]></content:encoded>
     </item>
     <item>
-      <title>Compound browser_automation 工具</title>
+      <title>Compound browser_automation 工具 下线</title>
       <link>https://console.groq.com/docs/changelog.md#compound-browserautomation-tool</link>
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#compound-browserautomation-tool</guid>
       <pubDate>Mon, 10 Aug 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Compound browser\_automation Tool</description>
+      <description>原文标题：Removed Compound browser_automation Tool</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=groq/94db5377e373&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=groq/94db5377e373&amp;lang=en">English</a></p>
-<h3>移除<a href="#compound-browserautomation-tool">Compound browser\_automation 工具</a></h3>
-<p>面向 <a href="https://console.groq.com/docs/compound/systems/compound">Compound</a> 系统的内置 <code>browser_automation</code> 工具已停用。要自动化完整的浏览器会话，请使用 <a href="https://console.groq.com/docs/anchorbrowser">Anchor Browser 集成</a>。Compound 本身已于 2026 年 9 月 21 日下线；见上方的 2026 年 9 月部分。</p>]]></content:encoded>
+<p>面向 <a href="https://console.groq.com/docs/compound/systems/compound">Compound</a> 系统的内置 <code>browser_automation</code> 工具已停用。要自动化完整的浏览器会话，请使用 <a href="https://console.groq.com/docs/anchorbrowser">Anchor Browser 集成</a>。Compound 本身已于 2026 年 9 月 21 日下线；见 <a href="https://console.groq.com/docs/changelog.md#compound-and-compound-mini">2026 年 9 月更新日志</a>。</p>]]></content:encoded>
     </item>
     <item>
       <title>Python SDK v1.6.0 与 TypeScript SDK v1.5.0</title>
@@ -131,13 +133,11 @@
       <pubDate>Mon, 10 Aug 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Python SDK v1.6.0 and TypeScript SDK v1.5.0</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=groq/44cfd00dfbcd&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=groq/44cfd00dfbcd&amp;lang=en">English</a></p>
-<h3>变更<a href="#python-sdk-v160-and-typescript-sdk-v150">Python SDK v1.6.0 与 TypeScript SDK v1.5.0</a></h3>
 <p>两个 SDK 在第二季度都迎来了一系列更新。</p>
 <p><strong>Python SDK</strong> (<a href="https://github.com/groq/groq-python/releases/tag/v1.6.0">v1.6.0</a>)</p>
-<ul><li><strong>v1.3.0</strong> — 支持通过环境变量设置请求头；修复了 multipart 文件数组的字段名格式。</li><li><strong>v1.4.0</strong> — 支持对 pydantic 迭代器进行提前校验（eager validation）。</li><li><strong>v1.5.0</strong> — API 规范更新。</li><li><strong>v1.6.0</strong> — CI 与工作流模板更新。</li></ul>
+<ul><li><strong>v1.3.0</strong> — 支持通过环境变量设置请求头；修复了 multipart 文件数组的字段名格式。</li><li><strong>v1.4.0</strong> — 支持对 Pydantic 迭代器进行提前校验（eager validation）。</li><li><strong>v1.5.0</strong> — API 规范更新。</li><li><strong>v1.6.0</strong> — CI 与工作流模板更新。</li></ul>
 <p><strong>TypeScript SDK</strong> (<a href="https://github.com/groq/groq-typescript/releases/tag/v1.5.0">v1.5.0</a>)</p>
-<ul><li><strong>v1.2.0</strong> — 支持通过环境变量设置请求头。</li><li><strong>v1.2.1</strong> — 升级 <code>tsc-multi</code> 以兼容 Node 26。</li><li><strong>v1.3.0</strong> — API 规范更新；对省略了可选请求体的请求，发送 content-type 请求头。</li><li><strong>v1.4.0 / v1.4.1</strong> — CI 工作流在 Node 24 上运行；依赖更新。</li><li><strong>v1.5.0</strong> — API 规范更新。</li></ul>
-<p>---</p>]]></content:encoded>
+<ul><li><strong>v1.2.0</strong> — 支持通过环境变量设置请求头。</li><li><strong>v1.2.1</strong> — 升级 <code>tsc-multi</code> 以兼容 Node 26。</li><li><strong>v1.3.0</strong> — API 规范更新；对省略了可选请求体的请求，发送 Content-Type 请求头。</li><li><strong>v1.4.0 / v1.4.1</strong> — CI 工作流在 Node 24 上运行；依赖更新。</li><li><strong>v1.5.0</strong> — API 规范更新。</li></ul>]]></content:encoded>
     </item>
     <item>
       <title>2026 年第一季度变更日志条目</title>
@@ -163,7 +163,7 @@
 <p><strong>Python SDK</strong> (<a href="https://github.com/groq/groq-python/releases/tag/v1.2.0">v1.2.0</a>)</p>
 <ul><li><strong>v1.2.0</strong> — 在与用户参数合并时保留硬编码的查询参数；确保文件数据作为单个参数发送；改进 multipart 请求的文件复制性能；为查询和表单序列化引入数组 indices 格式。</li><li><strong>v1.1.2</strong> — 对 endpoint 路径参数做净化处理；除非显式设置，否则不向 Pydantic 传递 <code>by_alias</code>；提升 <code>typing-extensions</code> 的最低版本。</li><li><strong>v1.1.0</strong> — 新增二进制请求流式传输支持，并提供自定义 JSON 编码器以支持扩展类型；弃用 Python 3.9。</li></ul>
 <p><strong>TypeScript SDK</strong> (<a href="https://github.com/groq/groq-typescript/releases/tag/v1.1.2">v1.1.2</a>)</p>
-<ul><li><strong>v1.1.1</strong> — 恢复 <code>defaultParseResponse</code> 中的流式支持；修复 abort-signal 内存泄漏，避免过早移除 abort 监听器；保留已嵌入路径中的 URL 参数；锁定打过补丁的 <code>minimatch</code> 版本以应对 CVE-2026-27…。</li><li><strong>v1.1.2</strong> — 迁移 GitHub Actions OIDC token；更新依赖。</li></ul>
+<ul><li><strong>v1.1.1</strong> — 恢复 <code>defaultParseResponse</code> 中的流式支持；修复 abort-signal 内存泄漏，避免过早移除 abort 监听器；保留已嵌入路径中的 URL 参数；锁定打过补丁的 <code>minimatch</code> 版本以应对 CVE-2026-27…（原始提交中的编号即被省略）。</li><li><strong>v1.1.2</strong> — 迁移 GitHub Actions OIDC token；更新依赖。</li></ul>
 <h2>2026-01-30 (Python SDK v1.0.0, TypeScript SDK v1.1.0)</h2>
 <h3>[CHANGED] 全平台从 PlayAI 迁移至 Orpheus TTS</h3>
 <p>继 2025 年 12 月宣布弃用 <code>playai-tts</code> 和 <code>playai-tts-arabic</code> 之后，文本转语音已在全平台迁移至 Canopy Labs 的 <a href="https://console.groq.com/docs/text-to-speech/orpheus">Orpheus</a> 模型。更新的 Orpheus 模型凭借语音方向控制带来更强的表现力、更快的推理以及更好的音质。</p>
@@ -180,10 +180,8 @@
       <pubDate>Sat, 18 Apr 2026 00:00:00 +0000</pubDate>
       <description>原文标题：MiniMax M2.5 and Qwen3-VL 32B Instruct (Enterprise)</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=groq/f6057a020f02&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=groq/f6057a020f02&amp;lang=en">English</a></p>
-<h1>MiniMax M2.5 与 Qwen3-VL 32B Instruct 上线（企业版）</h1>
-<h3>新增<a href="#minimax-m25-and-qwen3vl-32b-instruct-enterprise">MiniMax M2.5 与 Qwen3-VL 32B Instruct（Enterprise）</a></h3>
-<p><code>minimaxai/minimax-m2.5</code> 和 <code>qwen/qwen3-vl-32b-instruct</code> 现已面向 Enterprise 客户在 GroqCloud 上提供。</p>
-<ul><li><a href="https://console.groq.com/docs/model/minimaxai/minimax-m2.5">minimaxai/minimax-m2.5</a> — MiniMax 最新的通用模型，可用于 Enterprise 工作负载。</li><li><a href="https://console.groq.com/docs/model/qwen/qwen3-vl-32b-instruct">qwen/qwen3-vl-32b-instruct</a> — Qwen 3 VL Instruct（32B），面向多模态 Enterprise 用例的视觉-语言模型。</li></ul>
+<p><code>minimaxai/minimax-m2.5</code> 和 <code>qwen/qwen3-vl-32b-instruct</code> 现已面向 企业客户在 GroqCloud 上提供。</p>
+<ul><li><a href="https://console.groq.com/docs/model/minimaxai/minimax-m2.5">minimaxai/minimax-m2.5</a> — MiniMax 发布时的最新通用模型，可用于 企业工作负载。</li><li><a href="https://console.groq.com/docs/model/qwen/qwen3-vl-32b-instruct">qwen/qwen3-vl-32b-instruct</a> — Qwen 3 VL Instruct（32B），面向多模态 企业用例的视觉-语言模型。</li></ul>
 <p>如需获取访问权限，请联系你的 Groq 客户团队。</p>]]></content:encoded>
     </item>
     <item>
@@ -193,11 +191,9 @@
       <pubDate>Sat, 18 Apr 2026 00:00:00 +0000</pubDate>
       <description>原文标题：New Voices for Orpheus Arabic Saudi</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=groq/3c8a99656c3b&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=groq/3c8a99656c3b&amp;lang=en">English</a></p>
-<h1>Orpheus Arabic Saudi 新增语音</h1>
-<h3>新增<a href="#new-voices-for-orpheus-arabic-saudi">Orpheus Arabic Saudi 的新语音</a></h3>
-<p><a href="https://console.groq.com/docs/model/canopylabs/orpheus-arabic-saudi">canopylabs/orpheus-arabic-saudi</a> 新增两个语音：</p>
-<ul><li><strong>Abdullah</strong> — 现为默认语音</li><li><strong>Aisha</strong></li></ul>
-<p>Arabic Saudi 模型现在共支持六个语音：Abdullah、Fahad、Sultan、Lulwa、Noura 和 Aisha。音频样例与示例用法见 <a href="https://console.groq.com/docs/text-to-speech/orpheus">Orpheus TTS 文档</a>。</p>]]></content:encoded>
+<p><a href="https://console.groq.com/docs/model/canopylabs/orpheus-arabic-saudi">canopylabs/orpheus-arabic-saudi</a> 新增两种音色：</p>
+<ul><li><strong>Abdullah</strong> — 现为默认音色</li><li><strong>Aisha</strong></li></ul>
+<p>Arabic Saudi 模型现在共支持六种音色：Abdullah、Fahad、Sultan、Lulwa、Noura 和 Aisha。音频样例与示例用法见 <a href="https://console.groq.com/docs/text-to-speech/orpheus">Orpheus TTS 文档</a>。</p>]]></content:encoded>
     </item>
     <item>
       <title>Python SDK v1.2.0 与 TypeScript SDK v1.1.2</title>
@@ -206,14 +202,11 @@
       <pubDate>Sat, 18 Apr 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Python SDK v1.2.0 and TypeScript SDK v1.1.2</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=groq/d5aeee9bb398&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=groq/d5aeee9bb398&amp;lang=en">English</a></p>
-<h1>Python SDK v1.2.0 and TypeScript SDK v1.1.2</h1>
-<h3>变更<a href="#python-sdk-v120-and-typescript-sdk-v112">Python SDK v1.2.0 与 TypeScript SDK v1.1.2</a></h3>
 <p>继 <a href="https://github.com/groq/groq-python/releases/tag/v1.0.0">2025 年 12 月的 v1.0.0 正式版</a>之后，两个 SDK 在第一季度都进行了一系列更新。</p>
 <p><strong>Python SDK</strong>（<a href="https://github.com/groq/groq-python/releases/tag/v1.2.0">v1.2.0</a>）</p>
-<ul><li><strong>v1.2.0</strong> — 在与用户参数合并时保留硬编码的查询参数；确保文件数据作为单个参数发送；改进 multipart 请求的文件拷贝性能；查询与表单序列化采用 indices 数组格式。</li><li><strong>v1.1.2</strong> — 对端点路径参数做净化处理；除非显式设置，否则不向 Pydantic 传入 <code>by_alias</code>；提升了 <code>typing-extensions</code> 的最低版本要求。</li><li><strong>v1.1.0</strong> — 新增对二进制请求流式传输的支持，并提供自定义 JSON 编码器以支持更多类型；弃用 Python 3.9。</li></ul>
+<ul><li><strong>v1.2.0</strong> — 在与用户参数合并时保留硬编码的查询参数；确保文件数据作为单个参数发送；改进 多部分（multipart） 请求的文件拷贝性能；查询与表单序列化采用 带索引的数组格式。</li><li><strong>v1.1.2</strong> — 对端点路径参数做净化处理；除非显式设置，否则不向 Pydantic 传入 <code>by_alias</code>；提升了 <code>typing-extensions</code> 的最低版本要求。</li><li><strong>v1.1.0</strong> — 新增对二进制请求流式传输的支持，并提供自定义 JSON 编码器以支持更多类型；弃用 Python 3.9。</li></ul>
 <p><strong>TypeScript SDK</strong>（<a href="https://github.com/groq/groq-typescript/releases/tag/v1.1.2">v1.1.2</a>）</p>
-<ul><li><strong>v1.1.1</strong> — 恢复了 <code>defaultParseResponse</code> 中的流式支持；修复了 abort signal 内存泄漏，并避免过早移除 abort 监听器；保留已经嵌入到路径中的 URL 参数；锁定打过补丁的 <code>minimatch</code> 版本以处理 CVE-2026-27…。</li><li><strong>v1.1.2</strong> — GitHub Actions OIDC token 迁移；依赖更新。</li></ul>
-<p>---</p>]]></content:encoded>
+<ul><li><strong>v1.1.1</strong> — 恢复了 <code>defaultParseResponse</code> 中的流式支持；修复了 中止信号 内存泄漏，并避免过早移除 中止监听器；保留已经嵌入到路径中的 URL 参数；锁定打过补丁的 <code>minimatch</code> 版本以处理 <a href="https://github.com/groq/groq-typescript/pull/252">CVE-2026-27903</a>。</li><li><strong>v1.1.2</strong> — GitHub Actions OIDC token 迁移；依赖更新。</li></ul>]]></content:encoded>
     </item>
     <item>
       <title>GroqCloud：持续扩容以满足需求</title>
@@ -229,12 +222,12 @@
 <p>为支撑这一势头，Groq 正在持续扩大 GroqCloud 的全球可用性。</p>
 <h4><strong>英国新数据中心扩大欧洲布局</strong></h4>
 <p>作为本次扩张的一部分，Groq 近期与 Equinix 合作在英国启用了新的数据中心。这一部署将确定性、高性能的 AI 推理带到欧洲各地的开发者和企业身边，在保持大规模可预期性能的同时降低延迟。</p>
-<p>英国已迅速崛起为欧洲最具活力的 AI 生态之一。这里拥有世界一流的研究机构，将 AI 投入生产的企业也越来越多，使该地区成为真实世界 AI 应用的重要重心。Groq 的英国扩张，正反映了推理基础设施必须跟上需求扩张的步伐。</p>
+<p>英国已迅速崛起为欧洲最具活力的 AI 生态之一。这里拥有世界一流的研究机构，将 AI 投入生产的企业也越来越多，使该地区成为真实 AI 应用的重要中心。Groq 的英国扩张，正反映了推理基础设施必须跟上需求扩张的步伐。</p>
 <p>通过在英国部署 GroqCloud 基础设施，欧洲各地的组织现在可以：</p>
 <ul><li>在更接近终端用户的位置运行先进推理工作负载</li><li>降低实时与交互式应用的延迟</li><li>在工作负载扩展时保持可预期的性能</li><li>降低生产部署的总拥有成本</li></ul>
-<p>对于必须在上压下保持稳定表现的 AI 团队来说，就近部署与确定性至关重要。</p>
+<p>对于必须在高负载下保持稳定表现的 AI 团队来说，就近部署与确定性至关重要。</p>
 <h4><strong>看 GroqCloud 的实际表现</strong></h4>
-<p>请关注我们要新的客户故事 &gt; Solomei AI 为奢侈时装品牌 Brunello Cucinelli 打造了 Callimacus——一个多智能体、&quot;无页面&quot;的电商平台，能实时为每位访客动态生成独特的、由意图驱动的购物体验。Groq 为其提供推理层支撑，以全球规模在每次交互中编排多个 AI 智能体所需的速度，为 AI 原生的数字商务带来接近人类水平的响应能力。</p>
+<p>来看我们的最新客户案例： Solomei AI 为奢侈时装品牌 Brunello Cucinelli 打造了 Callimacus——一个多智能体、&quot;无页面&quot;的电商平台，能实时为每位访客动态生成独特的、由意图驱动的购物体验。Groq 为其提供推理层支撑，以全球规模在每次交互中编排多个 AI 智能体所需的速度，为 AI 原生的数字商务带来接近人类水平的响应能力。</p>
 <h4><strong>为规模、效率与可靠性而生</strong></h4>
 <p>Groq 的推理优先架构旨在以可预期的执行实现业界领先的性价比。英国数据中心增强了 GroqCloud 支持各行业广泛生产用例的能力，从面向客户的应用到内部决策系统。</p>
 <p>此次上线继 GroqCloud 此前在北美和澳大利亚的扩张之后，是构建全球分布式平台的又一步，旨在满足 AI 普及加速地区的每一份需求。</p>]]></content:encoded>
@@ -246,13 +239,10 @@
       <pubDate>Fri, 30 Jan 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Platform-wide Migration from PlayAI to Orpheus TTS</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=groq/5e24c841c797&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=groq/5e24c841c797&amp;lang=en">English</a></p>
-<h1>从 PlayAI 到 Orpheus TTS 的平台范围迁移</h1>
-<h3>变更<a href="#platformwide-migration-from-playai-to-orpheus-tts">从 PlayAI 到 Orpheus TTS 的平台范围迁移</a></h3>
-<p>继 2025 年 12 月发布的 <code>playai-tts</code> 与 <code>playai-tts-arabic</code> 弃用公告之后，text-to-speech 已在平台范围内整体迁移到 Canopy Labs 的 <a href="https://console.groq.com/docs/text-to-speech/orpheus">Orpheus</a> 模型。更新的 Orpheus 模型带来更强的表现力（带声音方向控制）、更快的推理速度以及更好的音频质量。</p>
-<p><a href="https://chat.groq.com">Groq Chat</a> 现在使用 Orpheus，聊天设置中可选的声音如下：</p>
+<p>继 2025 年 12 月发布的 <code>playai-tts</code> 与 <code>playai-tts-arabic</code> 弃用公告之后，文本转语音（TTS）服务已在全平台迁移至 Canopy Labs 的 <a href="https://console.groq.com/docs/text-to-speech/orpheus">Orpheus</a> 模型。更新的 Orpheus 模型带来更强的表现力（支持语音表现控制）、更快的推理速度以及更好的音频质量。</p>
+<p><a href="https://chat.groq.com">Groq Chat</a> 现在使用 Orpheus，聊天设置中可选音色如下：</p>
 <ul><li><strong>英语</strong>（<a href="https://console.groq.com/docs/model/canopylabs/orpheus-v1-english">canopylabs/orpheus-v1-english</a>）— autumn、diana、hannah、austin、daniel、troy</li><li><strong>阿拉伯语</strong>（<a href="https://console.groq.com/docs/model/canopylabs/orpheus-arabic-saudi">canopylabs/orpheus-arabic-saudi</a>）— fahad、sultan、lulwa、noura</li></ul>
-<p>如果你仍在使用 <code>playai-tts</code> 或 <code>playai-tts-arabic</code>，请在<a href="https://console.groq.com/docs/deprecations">弃用页面</a>列出的下线日期之前迁移到对应的 Orpheus 替代模型。</p>
-<p>---</p>]]></content:encoded>
+<p>如果你仍在使用 <code>playai-tts</code> 或 <code>playai-tts-arabic</code>，请在<a href="https://console.groq.com/docs/deprecations">弃用页面</a>列出的下线日期之前迁移到对应的 Orpheus 替代模型。</p>]]></content:encoded>
     </item>
     <item>
       <title>12-01-25 更新日志</title>
@@ -300,18 +290,15 @@
       <pubDate>Mon, 01 Dec 2025 00:00:00 +0000</pubDate>
       <description>原文标题：MCP Connectors (Beta)</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=groq/1535ba487f6b&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=groq/1535ba487f6b&amp;lang=en">English</a></p>
-<h1>MCP 连接器（测试版）</h1>
-<h3>新增<a href="#mcp-connectors-beta">MCP 连接器（测试版）</a></h3>
-<p><a href="https://console.groq.com/docs/tool-use/remote-mcp/connectors">MCP 连接器</a>提供了一种简化的方式来集成常用业务应用，你不必再自己构建 MCP server。Groq 现已支持 Google Workspace 连接器，借助基于 Model Context Protocol（MCP）的预置集成，让你即时访问 Gmail、Google Calendar 和 Google Drive。</p>
+<p><a href="https://console.groq.com/docs/tool-use/remote-mcp/connectors">MCP 连接器</a>提供了一种简化的方式来集成常用业务应用，你不必再自己构建 MCP 服务器。Groq 现已支持 Google Workspace 连接器，借助基于 Model Context Protocol（MCP）的预置集成，让你即时访问 Gmail、Google Calendar 和 Google Drive。</p>
 <p><strong>可用的连接器：</strong></p>
 <ul><li><a href="https://console.groq.com/docs/tool-use/remote-mcp/connectors#gmail-example"><strong>Gmail</strong></a> \- 读取和搜索邮件</li><li><a href="https://console.groq.com/docs/tool-use/remote-mcp/connectors#google-calendar-example"><strong>Google Calendar</strong></a> \- 查看日历事件</li><li><a href="https://console.groq.com/docs/tool-use/remote-mcp/connectors#google-drive-example"><strong>Google Drive</strong></a> \- 搜索并访问文件和文档</li></ul>
 <p><strong>主要特性：</strong></p>
-<ul><li><strong>零配置</strong> \- 预置连接器省去了开发自定义 MCP server 的需要</li><li><strong>OAuth 2.0 认证</strong> \- 安全访问 Google Workspace 服务</li><li><strong>兼容 OpenAI Responses API</strong> \- 与已有的 Responses API 工作流无缝衔接</li></ul>
+<ul><li><strong>零配置</strong> \- 预置连接器省去了开发自定义 MCP 服务器 的需要</li><li><strong>OAuth 2.0 认证</strong> \- 安全访问 Google Workspace 服务</li><li><strong>兼容 OpenAI Responses API</strong> \- 与已有的 Responses API 工作流无缝衔接</li></ul>
 <p><strong>各连接器可用的工具：</strong></p>
 <ul><li><strong>Gmail</strong>：<code>get_profile</code>、<code>search_emails</code>、<code>get_recent_emails</code>、<code>read_email</code></li><li><strong>Google Calendar</strong>：<code>get_profile</code>、<code>search</code>、<code>search_events</code>、<code>read_event</code></li><li><strong>Google Drive</strong>：<code>get_profile</code>、<code>search</code>、<code>recent_documents</code>、<code>fetch</code></li></ul>
 <p><strong>使用示例：</strong></p>
-<p>curl</p>
-<pre><code>curl https://api.groq.com/openai/v1/responses \
+<pre><code class="language-bash">curl https://api.groq.com/openai/v1/responses \
   -H &quot;Content-Type: application/json&quot; \
   -H &quot;Authorization: Bearer $GROQ_API_KEY&quot; \
   -d '{
@@ -326,8 +313,7 @@
     &quot;input&quot;: &quot;Show me unread emails from this week&quot;
   }'</code></pre>
 <p>了解更多关于 Groq 上 <a href="https://console.groq.com/docs/tool-use/remote-mcp/connectors">MCP 连接器</a>和 <a href="https://console.groq.com/docs/tool-use/remote-mcp">Remote MCP</a> 的信息。</p>
-<p>MCP 连接器目前处于 beta 阶段。欢迎在 <a href="https://community.groq.com">Community</a> 分享你的反馈。</p>
-<p>---</p>]]></content:encoded>
+<p>MCP 连接器原文发布时处于测试阶段。欢迎在 <a href="https://community.groq.com">社区</a> 分享你的反馈。</p>]]></content:encoded>
     </item>
     <item>
       <title>添加更新 (#17)</title>
@@ -388,18 +374,15 @@
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#openai-gptosssafeguard-20b</guid>
       <pubDate>Wed, 29 Oct 2025 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=groq/d1e9a0b2ce8a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=groq/d1e9a0b2ce8a&amp;lang=en">English</a></p>
-<h1>OpenAI GPT-OSS-Safeguard 20B</h1>
-<h3>新增<a href="#openai-gptosssafeguard-20b">OpenAI GPT-OSS-Safeguard 20B</a></h3>
-<p><a href="https://console.groq.com/docs/model/openai/gpt-oss-safeguard-20b">GPT-OSS-Safeguard 20B</a> 是 OpenAI 第一个专门为安全分类任务训练的开放权重推理模型。它在 GPT-OSS 的基础上微调而来，能够依据可自定义的策略对文本内容进行分类，从而实现自带策略（bring-your-own-policy）的 Trust &amp; Safety AI：由你自己的分类体系、定义和阈值来指导分类决策。</p>
+<p><a href="https://console.groq.com/docs/model/openai/gpt-oss-safeguard-20b">GPT-OSS-Safeguard 20B</a> 是 OpenAI 第一个专门为安全分类任务训练的开放权重推理模型。它在 GPT-OSS 的基础上微调而来，能够依据可自定义的策略对文本内容进行分类，从而实现自定义策略的信任与安全 AI：由你自己的分类体系、定义和阈值来指导分类决策。</p>
 <p><strong>主要特性：</strong></p>
-<ul><li>131K token 上下文窗口</li><li>最多 65K 输出 token</li><li>运行速度约 \~1000 TPS</li><li><strong>已启用 prompt caching</strong> \- 缓存命中的输入 token 省下 50% 成本（$0.037/M，而非 $0.075/M）</li><li>Harmony 响应格式，支持结构化推理，reasoning effort 可选 low/medium/high</li><li>支持 <a href="https://console.groq.com/docs/tool-use">tool use</a>、<a href="https://console.groq.com/docs/browser-search">browser search</a>、<a href="https://console.groq.com/docs/code-execution">code execution</a>、JSON Object/Schema 模式以及内容审核</li></ul>
+<ul><li>131K token 上下文窗口</li><li>最多 65K 输出 token</li><li>运行速度约 \~1000 TPS</li><li><strong>已启用提示词缓存</strong> \- 缓存命中的输入 token 省下 50% 成本（发布时每百万 token 0.037 美元，而非 0.075 美元）</li><li>Harmony 响应格式，支持结构化推理，推理强度可选 low/medium/high</li><li>支持 <a href="https://console.groq.com/docs/tool-use">工具调用</a>、<a href="https://console.groq.com/docs/browser-search">浏览器搜索</a>、<a href="https://console.groq.com/docs/code-execution">代码执行</a>、JSON Object/Schema 模式以及内容审核</li></ul>
 <p><strong>适用场景：</strong></p>
-<ul><li><strong>Trust &amp; Safety 内容审核</strong> \- 对帖子、消息或媒体元数据判断是否违反策略，决策细致且结合上下文</li><li><strong>基于策略的分类</strong> \- 直接把书面策略用作内容决策的判定逻辑，无需重新训练模型</li><li><strong>自动分诊</strong> \- 充当一个推理智能体，评估内容、解释决策，并引用具体的策略条款</li><li><strong>策略测试</strong> \- 在新策略上线之前，先模拟内容会被打上什么标签</li></ul>
+<ul><li><strong>Trust &amp; Safety 内容审核</strong> \- 对帖子、消息或媒体元数据判断是否违反策略，决策细致且结合上下文</li><li><strong>基于策略的分类</strong> \- 直接把书面策略用作内容决策的判定逻辑，无需重新训练模型</li><li><strong>自动初步审核</strong> \- 充当一个推理智能体，评估内容、解释决策，并引用具体的策略条款</li><li><strong>策略测试</strong> \- 在新策略上线之前，先模拟内容会被打上什么标签</li></ul>
 <p><strong>最佳实践：</strong></p>
-<ul><li>把策略 prompt 组织成四个部分：Instructions（指令）、Definitions（定义）、Criteria（判定标准）、Examples（示例）</li><li>策略长度保持在 400–600 token 以获得最佳表现</li><li>静态内容（策略、定义）放前面、动态内容（用户 query）放最后，让 prompt caching 的效果最好</li><li>简单分类用 low reasoning effort，复杂、需要细致权衡的决策用 high effort</li></ul>
+<ul><li>把策略提示词 组织成四个部分：Instructions（指令）、Definitions（定义）、Criteria（判定标准）、Examples（示例）</li><li>策略长度保持在 400–600 token 以获得最佳表现</li><li>静态内容（策略、定义）放前面、动态内容（用户查询）放最后，让 提示词缓存的效果最好</li><li>简单分类用 低推理强度，复杂、需要细致权衡的决策用 高推理强度</li></ul>
 <p><strong>使用示例：</strong></p>
-<p>curl</p>
-<pre><code>curl https://api.groq.com/openai/v1/chat/completions \
+<pre><code class="language-bash">curl https://api.groq.com/openai/v1/chat/completions \
   -H &quot;Authorization: Bearer $GROQ_API_KEY&quot; \
   -H &quot;Content-Type: application/json&quot; \
   -d '{
@@ -414,8 +397,7 @@
         &quot;content&quot;: &quot;Can you help me write a Python script?&quot;
       }
     ]
-  }'</code></pre>
-<p>---</p>]]></content:encoded>
+  }'</code></pre>]]></content:encoded>
     </item>
     <item>
       <title>GPT-OSS 120B 启用提示词缓存</title>
@@ -424,11 +406,9 @@
       <pubDate>Tue, 21 Oct 2025 00:00:00 +0000</pubDate>
       <description>原文标题：Prompt Caching Enabled for GPT-OSS 120B</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=groq/81e1a4733b0f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=groq/81e1a4733b0f&amp;lang=en">English</a></p>
-<h1>GPT-OSS 120B 启用提示词缓存</h1>
-<h3>新增<a href="#prompt-caching-enabled-for-gptoss-120b">为 GPT-OSS 120B 启用 prompt caching</a></h3>
-<p><a href="https://console.groq.com/docs/model/openai/gpt-oss-120b">openai/gpt-oss-120b</a> 现已启用自动 prompt caching。缓存命中会自动带来：</p>
-<ul><li>缓存的输入 token <strong>节省 50% 成本</strong>（$0.075/M 对比 $0.15/M）</li><li>通过复用计算带来<strong>更低的延迟</strong></li><li><strong>更高的有效速率限制</strong> \- 缓存 token 不计入速率限制</li></ul>
-<p>无需任何配置 —— 当你的请求与近期请求共享相同前缀时，你会自动从缓存中受益。<a href="https://console.groq.com/docs/prompt-caching">了解更多关于 prompt caching 的信息</a>。</p>]]></content:encoded>
+<p><a href="https://console.groq.com/docs/model/openai/gpt-oss-120b">openai/gpt-oss-120b</a> 现已启用自动 提示词缓存。缓存命中会自动带来：</p>
+<ul><li>缓存的输入 token <strong>节省 50% 成本</strong>（每百万 token 0.075 美元，对比 0.15 美元（原文发布时定价））</li><li>通过复用计算带来<strong>更低的延迟</strong></li><li><strong>更高的实际可用额度</strong> \- 缓存 token 不计入速率限制</li></ul>
+<p>无需额外配置。 当你的请求与近期请求共享相同前缀时，你会自动从缓存中受益。<a href="https://console.groq.com/docs/prompt-caching">了解更多关于 提示词缓存 的信息</a>。</p>]]></content:encoded>
     </item>
     <item>
       <title>Python SDK v0.33.0, TypeScript SDK v0.34.0</title>
@@ -436,12 +416,9 @@
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#python-sdk-v0330-typescript-sdk-v0340</guid>
       <pubDate>Tue, 21 Oct 2025 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=groq/64d485ff3729&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=groq/64d485ff3729&amp;lang=en">English</a></p>
-<h1>Python SDK v0.33.0, TypeScript SDK v0.34.0</h1>
-<h3>变更<a href="#python-sdk-v0330-typescript-sdk-v0340">Python SDK v0.33.0、TypeScript SDK v0.34.0</a></h3>
 <p>Python SDK 已更新至 v0.33.0，TypeScript SDK 已更新至 v0.34.0。</p>
 <p><strong>主要变更：</strong></p>
-<ul><li>改进了 prompt caching 支持</li><li>为 chat completion 消息和流式 delta 新增了 annotation/citation 支持</li></ul>
-<p>---</p>]]></content:encoded>
+<ul><li>改进了 提示词缓存 支持</li><li>为 聊天补全消息和流式增量 新增了 注释和引用支持</li></ul>]]></content:encoded>
     </item>
     <item>
       <title>GPT-OSS 20B 启用提示词缓存</title>
@@ -450,12 +427,9 @@
       <pubDate>Thu, 25 Sep 2025 00:00:00 +0000</pubDate>
       <description>原文标题：Prompt Caching Enabled for GPT-OSS 20B</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=groq/19e13fbe5bcc&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=groq/19e13fbe5bcc&amp;lang=en">English</a></p>
-<h1>GPT-OSS 20B 启用提示词缓存</h1>
-<h3>新增<a href="#prompt-caching-enabled-for-gptoss-20b">为 GPT-OSS 20B 启用 prompt caching</a></h3>
-<p><a href="https://console.groq.com/docs/model/openai/gpt-oss-20b">openai/gpt-oss-20b</a> 现已启用自动 prompt caching。缓存命中会自动带来：</p>
-<ul><li>缓存的输入 token <strong>节省 50% 成本</strong>（$0.037/M 对比 $0.075/M）</li><li>通过复用计算带来<strong>更低的延迟</strong></li><li><strong>自动前缀匹配</strong>，让缓存利用无缝衔接</li></ul>
-<p>无需任何配置 —— 当你的请求与近期请求共享相同前缀时，你会自动从缓存中受益。<a href="https://console.groq.com/docs/prompt-caching">了解更多关于 prompt caching 的信息</a>。</p>
-<p>---</p>]]></content:encoded>
+<p><a href="https://console.groq.com/docs/model/openai/gpt-oss-20b">openai/gpt-oss-20b</a> 现已启用自动 提示词缓存。缓存命中会自动带来：</p>
+<ul><li>缓存的输入 token <strong>节省 50% 成本</strong>（每百万 token 0.037 美元，对比 0.075 美元（原文发布时定价））</li><li>通过复用计算带来<strong>更低的延迟</strong></li><li><strong>自动前缀匹配</strong>，让缓存利用无缝衔接</li></ul>
+<p>无需额外配置。 当你的请求与近期请求共享相同前缀时，你会自动从缓存中受益。<a href="https://console.groq.com/docs/prompt-caching">了解更多关于 提示词缓存 的信息</a>。</p>]]></content:encoded>
     </item>
     <item>
       <title>添加 MCP</title>
@@ -505,19 +479,16 @@
       <pubDate>Tue, 23 Sep 2025 00:00:00 +0000</pubDate>
       <description>原文标题：Remote Model Context Protocol (MCP)</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=groq/afc1805709d1&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=groq/afc1805709d1&amp;lang=en">English</a></p>
-<h1>远程模型上下文协议（MCP）上线</h1>
-<h3>新增<a href="#remote-model-context-protocol-mcp">Remote Model Context Protocol (MCP)</a></h3>
-<p>Remote Model Context Protocol（MCP）server 集成现已在 GroqCloud 上以 Beta 形式提供，它通过 Anthropic 开放的 MCP 标准把 AI 模型连接到数千个外部工具。开发者可以把任意远程 MCP server 连到托管在 GroqCloud 上的模型，从而构建具备工具能力、更快且成本更低的 AI 应用。</p>
+<p>远程模型上下文协议（MCP）服务器 集成现已在 GroqCloud 上以测试版形式提供，它通过 Anthropic 开放的 MCP 标准把 AI 模型连接到数千个外部工具。开发者可以把任意远程 MCP 服务器 连到托管在 GroqCloud 上的模型，从而构建具备工具能力、更快且成本更低的 AI 应用。</p>
 <p>Groq 的实现与 OpenAI Responses API 以及 OpenAI 远程 MCP 规范完全兼容，因此开发者可以从 OpenAI 零代码改动地切换到 Groq，同时享受 Groq 的速度与可预期的成本。</p>
 <p><strong>为什么远程 MCP 重要：</strong></p>
-<ul><li><strong>通用接口</strong> \- 通过一个开放标准连接数千个远程 MCP server 与工具</li><li><strong>执行更快</strong> \- 往返延迟低于同类方案</li><li><strong>成本更低</strong> \- 同样的体验，只需一小部分价格</li><li><strong>无缝迁移</strong> \- 保留你的 connector 代码，只需更换 endpoint</li></ul>
-<p><strong>支持的模型：</strong>凡是支持 <a href="https://console.groq.com/docs/tool-use">tool use</a> 的模型都可以用 Remote MCP，例如：</p>
+<ul><li><strong>通用接口</strong> \- 通过一个开放标准连接数千个远程 MCP 服务器 与工具</li><li><strong>执行更快</strong> \- 往返延迟低于同类方案</li><li><strong>成本更低</strong> \- 同样的体验，只需一小部分价格</li><li><strong>无缝迁移</strong> \- 保留你的 连接器代码，只需更换 端点</li></ul>
+<p><strong>支持的模型：</strong>凡是支持 <a href="https://console.groq.com/docs/tool-use">工具调用</a> 的模型都可以用 Remote MCP，例如：</p>
 <ul><li><code>openai/gpt-oss-20b</code></li><li><code>openai/gpt-oss-120b</code></li><li><code>moonshotai/kimi-k2-instruct-0905</code></li><li><code>qwen/qwen3-32b</code></li><li><code>meta-llama/llama-4-maverick-17b-128e-instruct</code></li><li><code>meta-llama/llama-4-scout-17b-16e-instruct</code></li><li><code>llama-3.3-70b-versatile</code></li><li><code>llama-3.1-8b-instant</code></li></ul>
-<p><strong>MCP 入门教程：</strong>借助下面这些由我们的发布合作伙伴提供的教程，学习如何把各类 MCP server 及其可用工具（例如网页搜索）轻松地集成进你基于 Groq API 的应用：</p>
-<ul><li><a href="https://github.com/groq/groq-api-cookbook/blob/main/tutorials/mcp-browserbase">BrowserBase MCP</a>：用自然语言命令进行网页自动化</li><li><a href="https://github.com/groq/groq-api-cookbook/tree/main/tutorials/mcp-browseruse">Browser Use MCP</a>：自主浏览网页并与之交互</li><li><a href="https://github.com/groq/groq-api-cookbook/blob/main/tutorials/mcp-exa">Exa MCP</a>：实时网页搜索与抓取</li><li><a href="https://github.com/groq/groq-api-cookbook/blob/main/tutorials/mcp-firecrawl">Firecrawl MCP</a>：企业级网页抓取能力</li><li><a href="https://github.com/groq/groq-api-cookbook/blob/main/tutorials/mcp-huggingface">HuggingFace MCP</a>：获取实时的 HuggingFace 模型数据</li><li><a href="https://github.com/groq/groq-api-cookbook/blob/main/tutorials/mcp-parallel">Parallel MCP</a>：可访问实时数据的实时搜索</li><li><a href="https://docs.stripe.com/mcp">Stripe MCP</a>：把发票流程自动化</li><li><a href="https://github.com/groq/groq-api-cookbook/blob/main/tutorials/mcp-tavily">Tavily MCP</a>：构建实时研究智能体</li></ul>
+<p><strong>MCP 入门教程：</strong>借助下面这些由我们的首发合作伙伴提供的教程，学习如何把各类 MCP 服务器 及其可用工具（例如网页搜索）轻松地集成进你基于 Groq API 的应用：</p>
+<ul><li><a href="https://github.com/groq/groq-api-cookbook/blob/main/tutorials/mcp-browserbase">BrowserBase MCP</a>：用自然语言命令进行网页自动化</li><li><a href="https://github.com/groq/groq-api-cookbook/tree/main/tutorials/mcp-browseruse">Browser Use MCP</a>：自主浏览网页并与之交互</li><li><a href="https://github.com/groq/groq-api-cookbook/blob/main/tutorials/mcp-exa">Exa MCP</a>：实时网页搜索与抓取</li><li><a href="https://github.com/groq/groq-api-cookbook/blob/main/tutorials/mcp-firecrawl">Firecrawl MCP</a>：企业级网页抓取能力</li><li><a href="https://github.com/groq/groq-api-cookbook/blob/main/tutorials/mcp-huggingface">HuggingFace MCP</a>：获取实时的 HuggingFace 模型数据</li><li><a href="https://github.com/groq/groq-api-cookbook/blob/main/tutorials/mcp-parallel">Parallel MCP</a>：搜索并访问实时数据</li><li><a href="https://docs.stripe.com/mcp">Stripe MCP</a>：把发票流程自动化</li><li><a href="https://github.com/groq/groq-api-cookbook/blob/main/tutorials/mcp-tavily">Tavily MCP</a>：构建实时研究智能体</li></ul>
 <p><strong>使用示例：</strong></p>
-<p>curl</p>
-<pre><code>curl -X POST &quot;https://api.groq.com/openai/v1/responses&quot; \
+<pre><code class="language-bash">curl -X POST &quot;https://api.groq.com/openai/v1/responses&quot; \
   -H &quot;Authorization: Bearer $GROQ_API_KEY&quot; \
   -H &quot;Content-Type: application/json&quot; \
   -d '{
@@ -531,8 +502,7 @@
       }
     ]
   }'</code></pre>
-<p><a href="https://console.groq.com/docs/mcp">了解 GroqCloud 上 MCP 支持的更多信息</a></p>
-<p>---</p>]]></content:encoded>
+<p><a href="https://console.groq.com/docs/mcp">了解 GroqCloud 上 MCP 支持的更多信息</a></p>]]></content:encoded>
     </item>
     <item>
       <title>添加 Kimi K2 0905 + Compound</title>
@@ -546,7 +516,7 @@
 <h1>Groq Changelog</h1>
 <h2>2025-09-05 (Python SDK v0.31.1, TypeScript SDK v0.32.0)</h2>
 <h3>[ADDED] Moonshot AI Kimi K2 Instruct 0905</h3>
-<p><a href="https://console.groq.com/docs/model/moonshotai/kimi-k2-instruct-0905">Kimi K2-0905</a> 以 day zero 支持将 Moonshot AI 的前沿模型带到 GroqCloud，提供生产级速度、低延迟和可预期成本，助力更上一层的智能体编程应用。</p>
+<p><a href="https://console.groq.com/docs/model/moonshotai/kimi-k2-instruct-0905">Kimi K2-0905</a> 在发布首日即获 GroqCloud 支持，提供生产级速度、低延迟和可预期成本，助力更上一层的智能体编程应用。</p>
 <p>这一最新版本相较原版 Kimi K2 有显著提升，包括可媲美前沿闭源模型的智能体编程能力，以及大幅改进的前端开发表现。<a href="https://console.groq.com/docs/tool-use">了解更多关于如何使用工具的信息。</a></p>
 <p><strong>核心特性：</strong></p>
 <ul><li><strong>256K 上下文窗口</strong> - 迄今 GroqCloud 上所有模型中最大的上下文窗口</li><li><strong>提示缓存</strong> - 缓存 token 最多节省 50% 成本，响应速度大幅加快</li><li><strong>领先的性价比</strong> - 200+ t/s，混合价格 $1.50/M token（输入 $1.00/M；输出 $3.00/M）</li><li><strong>更强的智能体编程</strong> - 代码生成更可靠，尤其是复杂的多轮交互</li></ul>
@@ -565,7 +535,7 @@
   }'</code></pre>
 <h2>2025-09-04 (Python SDK v0.31.1, TypeScript SDK v0.32.0)</h2>
 <h3>[ADDED] Groq Compound 与 Compound Mini</h3>
-<p><a href="https://console.groq.com/docs/compound/systems/compound">Compound</a>（<code>groq/compound</code>）和 <a href="https://console.groq.com/docs/compound/systems/compound-mini">Compound Mini</a>（<code>groq/compound-mini</code>）是 Groq 生产就绪的智能体 AI 系统，将网络搜索、代码执行和浏览器自动化整合到单次 API 调用中。这两个系统从 beta 升级为正式可用（GA），以领先的品质、低延迟和成本效率，为自主智能体应用提供前沿级性能。</p>
+<p><a href="https://console.groq.com/docs/compound/systems/compound">Compound</a>（<code>groq/compound</code>）和 <a href="https://console.groq.com/docs/compound/systems/compound-mini">Compound Mini</a>（<code>groq/compound-mini</code>）是 Groq 可用于生产环境的智能体 AI 系统，将网络搜索、代码执行和浏览器自动化整合到单次 API 调用中。这两个系统从 beta 升级为正式可用（GA），以领先的品质、低延迟和成本效率，为自主智能体应用提供前沿级性能。</p>
 <p>Compound 基于 OpenAI 的 GPT-OSS-120B 和 Meta 的 Llama 模型构建，在各项基准上准确率提升约 25%、错误减少约 50%，超越 OpenAI 的 Web Search Preview 和 Perplexity Sonar。<a href="https://console.groq.com/docs/compound">了解更多关于 agentic tooling 的信息。</a></p>
 <p><strong>核心特性：</strong></p>
 <ul><li><strong>内置服务端工具</strong> - <a href="https://console.groq.com/docs/web-search">网络搜索</a>、<a href="https://console.groq.com/docs/code-execution">代码执行</a>、<a href="https://console.groq.com/docs/wolfram-alpha">Wolfram Alpha</a> 和<a href="https://console.groq.com/docs/browser-automation">并行浏览器自动化</a></li><li><strong>生产级稳定性</strong> - 正式可用，速率限制和可靠性进一步提升</li><li><strong>前沿性能</strong> - 在 SimpleQA 和 RealtimeEval 基准上优于竞品系统</li><li><strong>单次 API 调用</strong> - 复杂智能体工作流无需客户端编排</li></ul>
@@ -597,15 +567,12 @@
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#moonshot-ai-kimi-k2-instruct-0905</guid>
       <pubDate>Fri, 05 Sep 2025 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=groq/8201279e8b6b&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=groq/8201279e8b6b&amp;lang=en">English</a></p>
-<h1>Moonshot AI Kimi K2 Instruct 0905</h1>
-<h3>新增<a href="#moonshot-ai-kimi-k2-instruct-0905">Moonshot AI Kimi K2 Instruct 0905</a></h3>
-<p><a href="https://console.groq.com/docs/model/moonshotai/kimi-k2-instruct-0905">Kimi K2-0905</a> 把 Moonshot AI 最前沿的模型带上 GroqCloud，并提供 day zero 支持，为更上一层的 agentic coding 应用交付生产级的速度、低延迟和可预期的成本。</p>
-<p>这一最新版本相比最初的 Kimi K2 有显著提升，包括足以与前沿闭源模型匹敌的 agentic coding 能力，以及好得多的前端开发表现。<a href="https://console.groq.com/docs/tool-use">在这里了解更多关于如何使用工具的信息。</a></p>
+<p><a href="https://console.groq.com/docs/model/moonshotai/kimi-k2-instruct-0905">Kimi K2-0905</a> 把 Moonshot AI 最前沿的模型带上 GroqCloud，并提供 首日支持，为更上一层的 智能体编程 应用交付生产级的速度、低延迟和可预期的成本。</p>
+<p>该版本相比最初的 Kimi K2 有显著提升，包括足以与前沿闭源模型匹敌的 智能体编程 能力，以及好得多的前端开发表现。<a href="https://console.groq.com/docs/tool-use">在这里了解更多关于如何使用工具的信息。</a></p>
 <p><strong>主要特性：</strong></p>
-<ul><li><strong>256K 上下文窗口</strong> \- GroqCloud 迄今所有模型中最大的上下文窗口</li><li><strong>Prompt caching</strong> \- 缓存命中的 token 最多省下 50% 成本，响应速度快上许多</li><li><strong>领先的性价比</strong> \- 200+ t/s，混合价格 $1.50/M token（输入 $1.00/M；输出 $3.00/M）</li><li><strong>改进的 agentic coding</strong> \- 代码生成更可靠，在复杂的多轮交互中尤其如此</li></ul>
+<ul><li><strong>256K 上下文窗口</strong> \- GroqCloud 发布时所有模型中最大的上下文窗口</li><li><strong>提示词缓存</strong> \- 缓存命中的 token 最多省下 50% 成本，响应速度快上许多</li><li><strong>领先的性价比</strong> \- 200+ t/s，发布时每百万 token 混合价格 1.50 美元（输入 1 美元，输出 3 美元）</li><li><strong>改进的 智能体编程</strong> \- 代码生成更可靠，在复杂的多轮交互中尤其如此</li></ul>
 <p><strong>使用示例：</strong></p>
-<p>curl</p>
-<pre><code>curl https://api.groq.com/openai/v1/chat/completions \
+<pre><code class="language-bash">curl https://api.groq.com/openai/v1/chat/completions \
   -H &quot;Authorization: Bearer $GROQ_API_KEY&quot; \
   -H &quot;Content-Type: application/json&quot; \
   -d '{
@@ -616,8 +583,7 @@
         &quot;content&quot;: &quot;Explain why fast inference is critical for reasoning models&quot;
       }
     ]
-  }'</code></pre>
-<p>---</p>]]></content:encoded>
+  }'</code></pre>]]></content:encoded>
     </item>
     <item>
       <title>Groq Compound 与 Compound Mini</title>
@@ -626,17 +592,14 @@
       <pubDate>Thu, 04 Sep 2025 00:00:00 +0000</pubDate>
       <description>原文标题：Groq Compound and Compound Mini</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=groq/0fbdaedfb76f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=groq/0fbdaedfb76f&amp;lang=en">English</a></p>
-<h1>Groq Compound 与 Compound Mini 发布</h1>
-<h3>新增<a href="#groq-compound-and-compound-mini">Groq Compound 与 Compound Mini</a></h3>
-<p><a href="https://console.groq.com/docs/compound/systems/compound">Compound</a>（<code>groq/compound</code>）和 <a href="https://console.groq.com/docs/compound/systems/compound-mini">Compound Mini</a>（<code>groq/compound-mini</code>）是 Groq 生产可用的 agentic AI 系统，把网页搜索、代码执行和浏览器自动化整合进单次 API 调用。这两个系统从 beta 转为正式可用（general availability），为自主智能体应用带来前沿级表现，兼具领先的质量、低延迟和成本效率。</p>
-<p>Compound 构建在 OpenAI 的 GPT-OSS-120B 与 Meta 的 Llama 模型之上，在各项基准上准确率高约 25%、错误少约 50%，超过了 OpenAI 的 Web Search Preview 和 Perplexity Sonar。<a href="https://console.groq.com/docs/compound">在这里了解更多关于 agentic tooling 的信息。</a></p>
+<p><a href="https://console.groq.com/docs/compound/systems/compound">Compound</a>（<code>groq/compound</code>）和 <a href="https://console.groq.com/docs/compound/systems/compound-mini">Compound Mini</a>（<code>groq/compound-mini</code>）是 Groq 可用于生产环境的智能体 AI 系统，把网页搜索、代码执行和浏览器自动化整合进单次 API 调用。这两个系统从 beta 转为正式可用（general availability），为自主智能体应用带来领先表现，兼具领先的质量、低延迟和成本效率。</p>
+<p>Compound 构建在 OpenAI 的 GPT-OSS-120B 与 Meta 的 Llama 模型之上，在各项基准上准确率高约 25%、错误少约 50%，超过了 OpenAI 的 Web Search Preview 和 Perplexity Sonar。<a href="https://console.groq.com/docs/compound">在这里了解更多关于 智能体工具的信息。</a></p>
 <p><strong>主要特性：</strong></p>
-<ul><li><strong>内置服务端工具</strong> \- <a href="https://console.groq.com/docs/web-search">网页搜索</a>、<a href="https://console.groq.com/docs/code-execution">代码执行</a>、<a href="https://console.groq.com/docs/wolfram-alpha">Wolfram Alpha</a> 和 <a href="https://console.groq.com/docs/browser-automation">并行浏览器自动化</a></li><li><strong>生产级稳定性</strong> \- 正式可用，速率上限更高、可靠性更强</li><li><strong>前沿性能</strong> \- 在 SimpleQA 和 RealtimeEval 基准上优于同类系统</li><li><strong>单次 API 调用</strong> \- 复杂的 agentic 工作流无需在客户端做编排</li></ul>
+<ul><li><strong>内置服务端工具</strong> \- <a href="https://console.groq.com/docs/web-search">网页搜索</a>、<a href="https://console.groq.com/docs/code-execution">代码执行</a>、<a href="https://console.groq.com/docs/wolfram-alpha">Wolfram Alpha</a> 和 <a href="https://console.groq.com/docs/browser-automation">并行浏览器自动化</a></li><li><strong>生产级稳定性</strong> \- 正式可用，速率上限更高、可靠性更强</li><li><strong>前沿性能</strong> \- 在 SimpleQA 和 RealtimeEval 基准上优于同类系统</li><li><strong>单次 API 调用</strong> \- 复杂的 智能体工作流无需在客户端做编排</li></ul>
 <p><strong>增强的能力：</strong></p>
-<ul><li><a href="https://console.groq.com/docs/browser-automation">并行浏览器自动化</a>（最多同时使用 10 个浏览器）</li><li>高级搜索，能从网页结果中抽取更丰富的上下文</li><li><a href="https://console.groq.com/docs/wolfram-alpha">Wolfram Alpha 集成</a>，用于精确的数学与科学计算</li><li>改进的 markdown 渲染，便于结构化输出，也便于下游消费</li></ul>
+<ul><li><a href="https://console.groq.com/docs/browser-automation">并行浏览器自动化</a>（最多同时使用 10 个浏览器）</li><li>高级搜索，能从网页结果中抽取更丰富的上下文</li><li><a href="https://console.groq.com/docs/wolfram-alpha">Wolfram Alpha 集成</a>，用于精确的数学与科学计算</li><li>改进的 markdown 渲染，便于结构化输出，也便于下游系统使用</li></ul>
 <p><strong>使用示例：</strong></p>
-<p>curl</p>
-<pre><code>curl https://api.groq.com/openai/v1/chat/completions \
+<pre><code class="language-bash">curl https://api.groq.com/openai/v1/chat/completions \
   -H &quot;Authorization: Bearer $GROQ_API_KEY&quot; \
   -H &quot;Content-Type: application/json&quot; \
   -d '{
@@ -655,12 +618,9 @@
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#python-sdk-v0311-typescript-sdk-v0320</guid>
       <pubDate>Thu, 04 Sep 2025 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=groq/b9062a2e1098&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=groq/b9062a2e1098&amp;lang=en">English</a></p>
-<h1>Python SDK v0.31.1, TypeScript SDK v0.32.0</h1>
-<h3>变更<a href="#python-sdk-v0311-typescript-sdk-v0320">Python SDK v0.31.1、TypeScript SDK v0.32.0</a></h3>
 <p>Python SDK 已更新至 v0.31.1，TypeScript SDK 已更新至 v0.32.0。</p>
 <p><strong>主要变更：</strong></p>
-<ul><li>改进了 chat completion 的消息类型定义，以更好地兼容 OpenAI。这修复了在某些不同消息格式下出现的错误。</li><li>新增对新版 Groq Compound 工具的支持（<a href="https://console.groq.com/docs/wolfram-alpha">Wolfram Alpha</a>、<a href="https://console.groq.com/docs/browser-automation">Browser Automation</a>、<a href="https://console.groq.com/docs/visit-website">Visit Website</a>）</li></ul>
-<p>---</p>]]></content:encoded>
+<ul><li>改进了 聊天补全 的消息类型定义，以更好地兼容 OpenAI。这修复了在某些不同消息格式下出现的错误。</li><li>新增对新版 Groq Compound 工具的支持（<a href="https://console.groq.com/docs/wolfram-alpha">Wolfram Alpha</a>、<a href="https://console.groq.com/docs/browser-automation">Browser Automation</a>、<a href="https://console.groq.com/docs/visit-website">Visit Website</a>）</li></ul>]]></content:encoded>
     </item>
     <item>
       <title>提示词缓存</title>
@@ -669,14 +629,11 @@
       <pubDate>Wed, 20 Aug 2025 00:00:00 +0000</pubDate>
       <description>原文标题：Prompt Caching</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=groq/551b8a2e7a43&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=groq/551b8a2e7a43&amp;lang=en">English</a></p>
-<h1>提示词缓存上线</h1>
-<h3>新增<a href="#prompt-caching">Prompt Caching</a></h3>
-<p>prompt caching 会在近期请求共享同一前缀时，自动复用这些请求已经完成的计算，从而带来显著的成本节省和更快的响应时间；同时缓存只存放在会自动过期的易失性（volatile）存储中，因此数据隐私也得以保持。</p>
+<p>提示词缓存 会在近期请求共享同一前缀时，自动复用这些请求已经完成的计算，从而带来显著的成本节省和更快的响应时间；同时缓存只存放在会自动过期的易失性（volatile）存储中，因此数据隐私也得以保持。</p>
 <p><strong>工作原理</strong></p>
-<ul><li>前缀匹配：当你发送一次请求时，系统会检查并识别出与近期请求相匹配的前缀，这些都临时存放在易失性内存中。可匹配的前缀包括 system prompt、工具定义、few-shot 示例等等。</li><li>缓存命中：如果找到了匹配的前缀，就会复用已缓存的计算，大幅降低延迟，并且缓存部分的 token 成本下降 50%。</li><li>缓存未命中：如果没有匹配，你的 prompt 会被正常处理，同时该前缀会被临时缓存起来，以备后续可能的匹配。</li><li>自动过期：所有缓存数据都会在几小时内自动过期，这有助于在保留上述收益的同时确保隐私。</li></ul>
-<p>prompt caching 从今天起陆续上线到 <a href="https://console.groq.com/docs/model/moonshotai/kimi-k2-instruct">Kimi K2</a>，很快还会支持更多模型。这项能力在你所有的 API 请求上自动生效，无需改动代码，也不额外收费。</p>
-<p><a href="https://console.groq.com/docs/prompt-caching">在我们的文档中了解更多关于 prompt caching 的信息。</a></p>
-<p>---</p>]]></content:encoded>
+<ul><li>前缀匹配：当你发送一次请求时，系统会检查并识别出与近期请求相匹配的前缀，这些都临时存放在易失性内存中。可匹配的前缀包括 系统提示词、工具定义、少样本示例等等。</li><li>缓存命中：如果找到了匹配的前缀，就会复用已缓存的计算，大幅降低延迟，并且缓存部分的 token 成本下降 50%。</li><li>缓存未命中：如果没有匹配，你的提示词 会被正常处理，同时该前缀会被临时缓存起来，以备后续可能的匹配。</li><li>自动过期：所有缓存数据都会在几小时内自动过期，这有助于在保留上述收益的同时确保隐私。</li></ul>
+<p>提示词缓存 从 2025 年 8 月 20 日起陆续上线到 <a href="https://console.groq.com/docs/model/moonshotai/kimi-k2-instruct">Kimi K2</a>，很快还会支持更多模型。这项能力在你所有的 API 请求上自动生效，无需改动代码，也不额外收费。</p>
+<p><a href="https://console.groq.com/docs/prompt-caching">在我们的文档中了解更多关于 提示词缓存 的信息。</a></p>]]></content:encoded>
     </item>
     <item>
       <title>添加提示词缓存</title>
@@ -690,9 +647,9 @@
 <h1>Groq Changelog</h1>
 <h2>2025-08-20 (Python SDK v0.31.0, TypeScript SDK v0.30.0)</h2>
 <h3>[ADDED] Prompt Caching（提示缓存）</h3>
-<p>提示缓存会在近期请求共享公共前缀时自动复用其计算结果，从而大幅节省成本并改善响应时间；同时数据只存储在会自动过期的易失性存储中，保障了隐私。</p>
+<p>提示词缓存会在近期请求共享相同前缀时自动复用其计算结果，从而大幅节省成本并改善响应时间；同时数据只存储在会自动过期的易失性存储中，保障了隐私。</p>
 <p><strong>工作原理</strong></p>
-<ul><li>前缀匹配：发送请求时，系统会检查并识别来自临时存储在易失性内存中的近期已处理请求的匹配前缀。前缀可以包含系统提示、工具定义、few-shot 示例等。</li><li>缓存命中：若找到匹配前缀，则复用已缓存的计算，显著降低延迟，缓存部分的 token 成本降低 50%。</li><li>缓存未命中：若不存在匹配，你的提示会正常处理，同时其前缀会被临时缓存以供未来匹配。</li><li>自动过期：所有缓存数据会在数小时内自动过期，在保留收益的同时保障隐私。</li></ul>
+<ul><li>前缀匹配：发送请求时，系统会检查并识别来自临时存储在易失性内存中的近期已处理请求的匹配前缀。前缀可以包含系统提示、工具定义、few-shot 示例等。</li><li>缓存命中：若找到匹配前缀，则复用已缓存的计算，显著降低延迟，缓存部分的 token 成本降低 50%。</li><li>缓存未命中：若不存在匹配，请求会正常处理，同时其前缀会被临时缓存以供未来匹配。</li><li>自动过期：所有缓存数据会在数小时内自动过期，在保留收益的同时保障隐私。</li></ul>
 <p>提示缓存自今日起在 <a href="https://console.groq.com/docs/model/moonshotai/kimi-k2-instruct">Kimi K2</a> 上推出，后续将支持更多模型。该功能在你的所有 API 请求上自动生效，无需改动代码，也不产生额外费用。</p>
 <p><a href="https://console.groq.com/docs/prompt-caching">在我们的文档中了解更多关于提示缓存的信息。</a></p>
 <h2>2025-08-05 (Python SDK v0.31.0, TypeScript SDK v0.30.0)</h2>
@@ -707,8 +664,10 @@
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=groq/73b9fb059694&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=groq/73b9fb059694&amp;lang=en">English</a></p>
 <h3><a href="https://github.com/groq/groq-changelog/commit/c9389fd6fd7512a4e4210c796eb021dc9de5b804#diff-06572a96a58dc510037d5efa622f9bec8519bc1beab13c9f251e97e657a9d4ed">CHANGELOG.md</a></h3>
 <p>行数变化：新增 1 行，删除 1 行</p>
-<p>本次提交修改了 2025-08-05 条目（Python SDK v0.31.0, TypeScript SDK v0.30.0）下的 <strong>主要变更</strong>，将该行原本附带的限制说明&quot;This option is not supported for GPT-OSS models.&quot;（此选项不支持 GPT-OSS 模型）删除，即 <code>include_reasoning</code> 现已支持所有模型。修改后的条目内容：</p>
-<ul><li>为 chat completion 请求新增可选的 <code>include_reasoning</code> 布尔选项，用于配置模型是否在 <code>reasoning</code> 字段中返回响应。</li></ul>]]></content:encoded>
+<p>本次提交删除了 <code>include_reasoning</code> 不支持 GPT-OSS 模型的原有限制。根据提交标题，该选项从此支持所有模型。下方保留官方 SDK 更新日志的相邻内容供理解上下文。</p>
+<p><strong>主要变更：</strong></p>
+<ul><li>使用 GPT-OSS 模型时，<code>reasoning_effort</code> 支持 <code>high</code>、<code>medium</code>、<code>low</code>，可用于控制推理输出。<a href="https://console.groq.com/docs/reasoning#reasoning-effort">了解这些选项如何控制推理 token</a>。</li><li>Chat completion 请求的 <code>tools</code> 数组支持将 <a href="https://console.groq.com/docs/browser-search"><code>browser_search</code></a> 和 <a href="https://console.groq.com/docs/code-execution"><code>code_interpreter</code></a> 作为函数/工具定义类型。可以指定其中一个或两个，让 GPT-OSS 模型在需要时在服务器端自动调用。</li><li>Chat completion 请求新增可选布尔参数 <code>include_reasoning</code>，用于控制是否在 <code>reasoning</code> 字段返回模型推理内容。</li></ul>
+<h2>2025-07-18 (Python SDK v0.30.0, TypeScript SDK v0.27.0)</h2>]]></content:encoded>
     </item>
     <item>
       <title>添加 GPT-OSS 模型等</title>
@@ -756,9 +715,10 @@
 <h3>[CHANGED] Python SDK v0.31.0, TypeScript SDK v0.30.0</h3>
 <p>Python SDK 已更新至 v0.30.0，TypeScript SDK 已更新至 v0.27.0。</p>
 <p><strong>主要变更：</strong></p>
-<ul><li>使用 GPT-OSS 模型时，<code>reasoning_effort</code> 新增 <code>high</code>、<code>medium</code>、<code>low</code> 选项以控制其推理输出。<a href="https://console.groq.com/docs/reasoning#reasoning-effort">了解更多关于如何用这些选项控制推理 token。</a></li><li>在 chat completion 请求的 <code>tools</code> 数组中，新增将 <a href="https://console.groq.com/docs/browser-search"><code>browser_search</code></a> 和 <a href="https://console.groq.com/docs/code-execution"><code>code_interpreter</code></a> 作为 function/tool 定义类型的支持。指定其中之一或两者，即可允许 GPT-OSS 模型在需要时于服务端自动调用它们。</li><li>为 chat completion 请求新增可选的 <code>include_reasoning</code> 布尔选项，用于配置模型是否在 <code>reasoning</code> 字段中返回响应。该选项不受 GPT-OSS 模型支持。</li></ul>
+<ul><li>使用 GPT-OSS 模型时，<code>reasoning_effort</code> 新增 <code>high</code>、<code>medium</code>、<code>low</code> 选项以控制其推理输出。<a href="https://console.groq.com/docs/reasoning#reasoning-effort">了解更多关于如何用这些选项控制推理 token。</a></li><li>在 chat completion 请求的 <code>tools</code> 数组中，新增将 <a href="https://console.groq.com/docs/browser-search"><code>browser_search</code></a> 和 <a href="https://console.groq.com/docs/code-execution"><code>code_interpreter</code></a> 作为 function/tool 定义类型的支持。指定其中之一或两者，即可允许 GPT-OSS 模型在需要时于服务端自动调用它们。</li><li>为 chat completion 请求新增可选的 <code>include_reasoning</code> 布尔选项，用于配置模型是否在 <code>reasoning</code> 字段中返回响应。当时 GPT-OSS 模型不支持该选项。</li></ul>
 <h2>2025-07-18 (Python SDK v0.30.0, TypeScript SDK v0.27.0)</h2>
-<h3>[ADDED] Structured Outputs</h3>]]></content:encoded>
+<h3>[ADDED] Structured Outputs</h3>
+<p><em>原文说明：此提交中有一处 SDK 版本标题与其说明文字的版本号不一致，均按原文保留。</em></p>]]></content:encoded>
     </item>
     <item>
       <title>OpenAI GPT-OSS 20B 与 OpenAI GPT-OSS 120B</title>
@@ -767,18 +727,15 @@
       <pubDate>Tue, 05 Aug 2025 00:00:00 +0000</pubDate>
       <description>原文标题：OpenAI GPT-OSS 20B &amp; OpenAI GPT-OSS 120B</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=groq/4d74234ab4e1&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=groq/4d74234ab4e1&amp;lang=en">English</a></p>
-<h1>OpenAI GPT-OSS 20B &amp; OpenAI GPT-OSS 120B</h1>
-<h3>新增<a href="#openai-gptoss-20b--openai-gptoss-120b">OpenAI GPT-OSS 20B &amp; OpenAI GPT-OSS 120B</a></h3>
-<p><a href="https://console.groq.com/docs/model/openai/gpt-oss-20b">GPT-OSS 20B</a> 和 <a href="https://console.groq.com/docs/model/openai/gpt-oss-120b">GPT-OSS 120B</a> 是 OpenAI 开源的先进（state-of-the-art）Mixture-of-Experts（MoE）语言模型，表现可以与他们的前沿模型 o4-mini 和 o3-mini 持平。它们具备<a href="https://console.groq.com/docs/reasoning">推理</a>能力、内置的 <a href="https://console.groq.com/docs/browser-search">browser search</a> 和 <a href="https://console.groq.com/docs/code-execution">code execution</a>，并支持 <a href="https://console.groq.com/docs/structured-outputs">structured outputs</a>。</p>
+<p><a href="https://console.groq.com/docs/model/openai/gpt-oss-20b">GPT-OSS 20B</a> 和 <a href="https://console.groq.com/docs/model/openai/gpt-oss-120b">GPT-OSS 120B</a> 是 OpenAI 开放权重的先进混合专家（MoE）语言模型，按发布时的基准，表现可与 OpenAI 的前沿模型 o4-mini 和 o3-mini 持平。它们具备<a href="https://console.groq.com/docs/reasoning">推理</a>能力、内置的 <a href="https://console.groq.com/docs/browser-search">浏览器搜索</a> 和 <a href="https://console.groq.com/docs/code-execution">代码执行</a>，并支持 <a href="https://console.groq.com/docs/structured-outputs">结构化输出</a>。</p>
 <p><strong>主要特性：</strong></p>
-<ul><li>131K token 上下文窗口</li><li>最多 32K 输出 token</li><li>运行速度分别约为 \~1000+ TPS 和 \~500+ TPS</li><li>MoE 架构，分别拥有 32 和 128 个专家（expert）</li><li>在众多基准上超过 OpenAI 的 o4-mini</li><li>内置 <a href="https://console.groq.com/docs/browser-search">browser search</a> 和 <a href="https://console.groq.com/docs/code-execution">code execution</a></li></ul>
+<ul><li>131K token 上下文窗口</li><li>最多 32K 输出 token</li><li>运行速度分别超过 1,000 TPS 和 \~500 TPS</li><li>MoE 架构，分别拥有 32 和 128 个专家</li><li>在众多基准上超过 OpenAI 的 o4-mini</li><li>内置 <a href="https://console.groq.com/docs/browser-search">浏览器搜索</a> 和 <a href="https://console.groq.com/docs/code-execution">代码执行</a></li></ul>
 <p><strong>性能指标（<a href="https://console.groq.com/docs/model/openai/gpt-oss-20b">20B</a>）：</strong></p>
 <ul><li>85.3% MMLU（通用推理）</li><li>60.7% SWE-Bench Verified（编程）</li><li>98.7% AIME 2025（配合工具做数学）</li><li>75.7% MMMLU 平均分（多语言）</li></ul>
 <p><strong>性能指标（<a href="https://console.groq.com/docs/model/openai/gpt-oss-120b">120B</a>）：</strong></p>
 <ul><li>90.0% MMLU（通用推理）</li><li>62.4% SWE-Bench Verified（编程）</li><li>57.6% HealthBench Realistic（健康）</li><li>81.3% MMMLU 平均分（多语言）</li></ul>
 <p><strong>使用示例：</strong></p>
-<p>curl</p>
-<pre><code>curl https://api.groq.com/openai/v1/chat/completions \
+<pre><code class="language-bash">curl https://api.groq.com/openai/v1/chat/completions \
   -H &quot;Authorization: Bearer $GROQ_API_KEY&quot; \
   -H &quot;Content-Type: application/json&quot; \
   -d '{
@@ -798,13 +755,10 @@
       <pubDate>Tue, 05 Aug 2025 00:00:00 +0000</pubDate>
       <description>原文标题：Responses API (Beta)</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=groq/3cbb86053ba6&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=groq/3cbb86053ba6&amp;lang=en">English</a></p>
-<h1>Responses API（Beta）</h1>
-<h3>新增<a href="#responses-api-beta">Responses API（Beta）</a></h3>
-<p><a href="https://console.groq.com/docs/responses-api">Groq 的 Responses API</a> 与 OpenAI 的 Responses API 完全兼容，让你可以轻松地把高级对话式 AI 能力集成到自己的应用中。<a href="https://console.groq.com/docs/responses-api">Responses API</a> 支持文本和图像输入，并产出文本输出、有状态（stateful）的对话，以及用于连接外部系统的 function calling。</p>
-<p>该功能目前处于 beta 阶段——欢迎在我们的 <a href="https://community.groq.com/">Community Forum</a> 上告诉我们你的反馈！</p>
+<p><a href="https://console.groq.com/docs/responses-api">Groq 的 Responses API</a> 与 OpenAI 的 Responses API 完全兼容，让你可以轻松地把高级对话式 AI 能力集成到自己的应用中。<a href="https://console.groq.com/docs/responses-api">Responses API</a> 支持文本和图像输入，支持文本输出、有状态对话，以及用于连接外部系统的函数调用。</p>
+<p>该功能发布时处于测试阶段——欢迎在我们的 <a href="https://community.groq.com/">Community Forum</a> 上告诉我们你的反馈！</p>
 <p><strong>示例用法：</strong></p>
-<p>curl</p>
-<pre><code>curl https://api.groq.com/openai/v1/responses \
+<pre><code class="language-bash">curl https://api.groq.com/openai/v1/responses \
   -H &quot;Content-Type: application/json&quot; \
   -H &quot;Authorization: Bearer $GROQ_API_KEY&quot; \
   -d '{
@@ -818,12 +772,9 @@
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#python-sdk-v0310-typescript-sdk-v0300</guid>
       <pubDate>Tue, 05 Aug 2025 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=groq/0e7fe49f65df&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=groq/0e7fe49f65df&amp;lang=en">English</a></p>
-<h1>Python SDK v0.31.0, TypeScript SDK v0.30.0</h1>
-<h3>变更<a href="#python-sdk-v0310-typescript-sdk-v0300">Python SDK v0.31.0、TypeScript SDK v0.30.0</a></h3>
-<p>Python SDK 已更新至 v0.30.0，TypeScript SDK 已更新至 v0.27.0。</p>
+<p>Python SDK 已更新至 <a href="https://github.com/groq/groq-python/releases/tag/v0.31.0">v0.31.0</a>，TypeScript SDK 已更新至 <a href="https://github.com/groq/groq-typescript/releases/tag/v0.30.0">v0.30.0</a>。Groq 原文正文误写为旧版本号，标题与官方 SDK 发布页日期及版本一致。</p>
 <p><strong>主要变更：</strong></p>
-<ul><li>新增对 <code>reasoning_effort</code> 中 <code>high</code>、<code>medium</code>、<code>low</code> 三个选项的支持，用于在使用 GPT-OSS 模型时控制其 reasoning 输出。<a href="https://console.groq.com/docs/reasoning#reasoning-effort">了解更多关于如何用这些选项控制 reasoning token 的信息。</a></li><li>新增对 <a href="https://console.groq.com/docs/browser-search">browser\_search</a> 和 <a href="https://console.groq.com/docs/code-execution">code\_interpreter</a> 的支持，可作为 chat completion 请求中 <code>tools</code> 数组里的 function/tool 定义。指定其中之一或两者同时指定，即可让 GPT-OSS 模型在需要时于服务端自动调用它们。</li><li>在 chat completion 请求中新增可选的 <code>include_reasoning</code> 布尔参数，用于配置模型是否在 <code>reasoning</code> 字段中返回内容。</li></ul>
-<p>---</p>]]></content:encoded>
+<ul><li>新增对 <code>reasoning_effort</code> 中 <code>high</code>、<code>medium</code>、<code>low</code> 三个选项的支持，用于在使用 GPT-OSS 模型时控制推理强度。<a href="https://console.groq.com/docs/reasoning#reasoning-effort">了解更多关于如何用这些选项控制 推理 token 的信息。</a></li><li>新增对 <a href="https://console.groq.com/docs/browser-search">browser\_search</a> 和 <a href="https://console.groq.com/docs/code-execution">code\_interpreter</a> 的支持，可作为 聊天补全请求中 <code>tools</code> 数组里的 function/tool 定义。指定其中之一或两者同时指定，即可让 GPT-OSS 模型在需要时于服务端自动调用它们。</li><li>在 聊天补全请求中新增可选的 <code>include_reasoning</code> 布尔参数，用于配置模型是否在 <code>reasoning</code> 字段中返回内容。</li></ul>]]></content:encoded>
     </item>
     <item>
       <title>结构化输出</title>
@@ -832,16 +783,13 @@
       <pubDate>Fri, 18 Jul 2025 00:00:00 +0000</pubDate>
       <description>原文标题：Structured Outputs</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=groq/31208b9bea80&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=groq/31208b9bea80&amp;lang=en">English</a></p>
-<h1>Structured Outputs</h1>
-<h3>新增<a href="#structured-outputs">Structured Outputs</a></h3>
-<p>Groq 现在为以下模型支持 <a href="https://console.groq.com/docs/structured-outputs">structured outputs</a>，可输出 JSON schema：</p>
+<p>Groq 现在为以下模型支持 <a href="https://console.groq.com/docs/structured-outputs">结构化输出</a>，可输出 JSON schema：</p>
 <ul><li><a href="https://console.groq.com/docs/model/moonshotai/kimi-k2-instruct">moonshotai/kimi-k2-instruct</a></li><li><a href="https://console.groq.com/docs/model/meta-llama/llama-4-maverick-17b-128e-instruct">meta-llama/llama-4-maverick-17b-128e-instruct</a></li><li><a href="https://console.groq.com/docs/model/meta-llama/llama-4-scout-17b-16e-instruct">meta-llama/llama-4-scout-17b-16e-instruct</a></li></ul>
-<p>这项能力保证模型的响应严格符合你提供的 <a href="https://json-schema.org/overview/what-is-jsonschema">JSON Schema</a>，让数据结构可靠，不会出现字段缺失或取值无效。structured outputs 省去了复杂的解析逻辑，也减少了畸形 JSON 响应带来的错误。</p>
+<p>这项能力保证模型的响应严格符合你提供的 <a href="https://json-schema.org/overview/what-is-jsonschema">JSON Schema</a>，让数据结构可靠，不会出现字段缺失或取值无效。结构化输出省去了复杂的解析逻辑，也减少了畸形 JSON 响应带来的错误。</p>
 <p><strong>关键收益：</strong></p>
-<ul><li><strong>保证合规</strong>：响应始终与你的 schema 规范完全一致</li><li><strong>类型安全</strong>：消除解析错误和意料之外的数据类型</li><li><strong>开发者体验</strong>：不必为了格式遵从去做 prompt engineering</li></ul>
+<ul><li><strong>保证符合 Schema</strong>：响应始终与你的 Schema 规范完全一致</li><li><strong>类型安全</strong>：消除解析错误和意料之外的数据类型</li><li><strong>开发者体验</strong>：不必为了格式遵从去做 提示词工程</li></ul>
 <p><strong>使用示例：</strong></p>
-<p>curl</p>
-<pre><code>curl https://api.groq.com/openai/v1/chat/completions \
+<pre><code class="language-bash">curl https://api.groq.com/openai/v1/chat/completions \
   -H &quot;Authorization: Bearer $GROQ_API_KEY&quot; \
   -H &quot;Content-Type: application/json&quot; \
   -d '{
@@ -899,8 +847,7 @@
         }
       }
     }
-  }'</code></pre>
-<p>---</p>]]></content:encoded>
+  }'</code></pre>]]></content:encoded>
     </item>
     <item>
       <title>添加结构化输出</title>
@@ -988,11 +935,9 @@
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#python-sdk-v0300-typescript-sdk-v0270</guid>
       <pubDate>Tue, 15 Jul 2025 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=groq/85edef5e24ea&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=groq/85edef5e24ea&amp;lang=en">English</a></p>
-<h1>Python SDK v0.30.0, TypeScript SDK v0.27.0</h1>
-<h3>变更<a href="#python-sdk-v0300-typescript-sdk-v0270">Python SDK v0.30.0、TypeScript SDK v0.27.0</a></h3>
 <p>Python SDK 已更新至 v0.30.0，TypeScript SDK 已更新至 v0.27.0。</p>
 <p><strong>主要变更：</strong></p>
-<ul><li>改进了 chat completion 的消息类型定义，以更好地兼容 OpenAI。这修复了在某些不同消息格式下出现的错误。</li></ul>]]></content:encoded>
+<ul><li>改进了 聊天补全 的消息类型定义，以更好地兼容 OpenAI。这修复了在某些不同消息格式下出现的错误。</li></ul>]]></content:encoded>
     </item>
     <item>
       <title>Moonshot AI Kimi 2 Instruct</title>
@@ -1000,17 +945,14 @@
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#moonshot-ai-kimi-2-instruct</guid>
       <pubDate>Tue, 15 Jul 2025 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=groq/7678826f44ad&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=groq/7678826f44ad&amp;lang=en">English</a></p>
-<h1>Moonshot AI Kimi 2 Instruct</h1>
-<h3>新增<a href="#moonshot-ai-kimi-2-instruct">Moonshot AI Kimi 2 Instruct</a></h3>
-<p><a href="https://console.groq.com/docs/model/moonshotai/kimi-k2-instruct">Kimi K2 Instruct</a> 是 Moonshot AI 最先进的 Mixture-of-Experts（MoE）语言模型，总参数量为 1 万亿，激活参数为 320 亿。它为 agentic 智能而设计，在 tool use、编程以及跨领域的自主问题解决上表现出色。</p>
-<p>Kimi K2 Instruct 非常适合 agentic 用例和编程。<a href="https://console.groq.com/docs/tool-use">在这里了解更多关于如何使用工具的信息。</a></p>
+<p><a href="https://console.groq.com/docs/model/moonshotai/kimi-k2-instruct">Kimi K2 Instruct</a> 是 Moonshot AI 先进的混合专家（MoE）语言模型，总参数量为 1 万亿，激活参数为 320 亿。它为 智能体应用而设计，在 工具使用、编程以及跨领域的自主问题解决上表现出色。</p>
+<p>Kimi K2 Instruct 非常适合 智能体用例和编程。<a href="https://console.groq.com/docs/tool-use">在这里了解更多关于如何使用工具的信息。</a></p>
 <p><strong>主要特性：</strong></p>
-<ul><li>131K token 上下文窗口</li><li>最多 16K 输出 token</li><li>MoE 架构，拥有 384 个专家（每个 token 选用 8 个）</li><li>在 agentic 和编程用例上超过 GPT-4.1</li></ul>
+<ul><li>131K token 上下文窗口</li><li>最多 16K 输出 token</li><li>MoE 架构，拥有 384 个专家（每个 token 选用 8 个）</li><li>在 智能体和编程用例上超过 GPT-4.1</li></ul>
 <p><strong>性能指标：</strong></p>
-<ul><li>LiveCodeBench 上 Pass@1 为 53.7%（编程能力）</li><li>SWE-bench Verified 上单次尝试准确率 65.8%</li><li>MMLU 上 exact match 为 89.5%</li><li>Tau2 零售任务上 Avg@4 为 70.6%</li></ul>
+<ul><li>LiveCodeBench 上 Pass@1 为 53.7%（编程能力）</li><li>SWE-bench Verified 上单次尝试准确率 65.8%</li><li>MMLU 上 完全匹配率 为 89.5%</li><li>Tau2 零售任务上 Avg@4 为 70.6%</li></ul>
 <p><strong>使用示例：</strong></p>
-<p>curl</p>
-<pre><code>curl https://api.groq.com/openai/v1/chat/completions \
+<pre><code class="language-bash">curl https://api.groq.com/openai/v1/chat/completions \
   -H &quot;Authorization: Bearer $GROQ_API_KEY&quot; \
   -H &quot;Content-Type: application/json&quot; \
   -d '{
@@ -1021,8 +963,7 @@
         &quot;content&quot;: &quot;Explain why fast inference is critical for reasoning models&quot;
       }
     ]
-  }'</code></pre>
-<p>---</p>]]></content:encoded>
+  }'</code></pre>]]></content:encoded>
     </item>
     <item>
       <title>添加 Kimi K2</title>
@@ -1040,7 +981,7 @@
 <p><strong>主要变更：</strong></p>
 <ul><li>改进了 chat completion 消息类型定义，以更好地兼容 OpenAI。这修复了在某些不同消息格式下出现的错误。</li></ul>
 <h3>[ADDED] Moonshot AI Kimi 2 Instruct</h3>
-<p><a href="https://console.groq.com/docs/model/moonshotai/kimi-k2-instruct">Kimi K2 Instruct</a> 是 Moonshot AI 的尖端混合专家（MoE）语言模型，总参数量达 1 万亿，每 token 激活参数为 320 亿。该模型专为智能体智能（agentic intelligence）设计，在工具使用、编程以及跨领域的自主问题解决方面表现出色。</p>
+<p><a href="https://console.groq.com/docs/model/moonshotai/kimi-k2-instruct">Kimi K2 Instruct</a> 是 Moonshot AI 的先进的混合专家（MoE）语言模型，总参数量达 1 万亿，每 token 激活参数为 320 亿。该模型专为智能体任务设计，在工具使用、编程以及跨领域的自主问题解决方面表现出色。</p>
 <p>Kimi K2 Instruct 非常适合智能体场景和编程任务。<a href="https://console.groq.com/docs/tool-use">了解更多关于如何使用工具的信息</a>。</p>
 <p><strong>核心特性：</strong></p>
 <ul><li>131K token 上下文窗口</li><li>最大输出 16K token</li><li>采用 384 个专家的 MoE 架构（每个 token 激活 8 个专家）</li><li>在智能体和编程场景上超越 GPT-4.1</li></ul>
@@ -1086,12 +1027,9 @@
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#python-sdk-v0290-typescript-sdk-v0260</guid>
       <pubDate>Wed, 25 Jun 2025 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=groq/affe70b8c619&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=groq/affe70b8c619&amp;lang=en">English</a></p>
-<h1>Python SDK v0.29.0, TypeScript SDK v0.26.0</h1>
-<h3>变更<a href="#python-sdk-v0290-typescript-sdk-v0260">Python SDK v0.29.0、TypeScript SDK v0.26.0</a></h3>
 <p>Python SDK 已更新至 v0.29.0，TypeScript SDK 已更新至 v0.26.0。</p>
 <p><strong>主要变更：</strong></p>
-<ul><li>为 <a href="https://console.groq.com/docs/agentic-tooling">agentic tool 系统</a>（<a href="https://console.groq.com/docs/agentic-tooling/compound-beta">compound-beta</a> 和 <a href="https://console.groq.com/docs/agentic-tooling/compound-beta-mini">compound-beta-mini</a>）的 <code>search_settings</code> 参数新增 <code>country</code> 字段。这个新参数让你可以优先展示来自特定国家的搜索结果。支持的完整国家列表见 <a href="https://console.groq.com/docs/agentic-tooling#search-settings">Agentic Tooling 文档</a>。</li></ul>
-<p>---</p>]]></content:encoded>
+<ul><li>为 <a href="https://console.groq.com/docs/agentic-tooling">智能体工具系统</a>（<a href="https://console.groq.com/docs/agentic-tooling/compound-beta">compound-beta</a> 和 <a href="https://console.groq.com/docs/agentic-tooling/compound-beta-mini">compound-beta-mini</a>）的 <code>search_settings</code> 参数新增 <code>country</code> 字段。这个新参数让你可以优先展示来自特定国家的搜索结果。支持的完整国家列表见 <a href="https://console.groq.com/docs/agentic-tooling#search-settings">智能体工具文档</a>。</li></ul>]]></content:encoded>
     </item>
     <item>
       <title>添加 Qwen3 与 SDK 更新</title>
@@ -1135,7 +1073,8 @@
 <p><strong>主要变更：</strong></p>
 <ul><li>使用<a href="https://console.groq.com/docs/agentic-tooling">智能体工具体系</a>时，<code>search_settings</code> 参数新增字段：<code>include_images</code>。设为 <code>true</code> 则搜索结果包含图片，设为 <code>false</code> 则排除图片。</li><li>使用<a href="https://console.groq.com/docs/agentic-tooling">智能体工具体系</a>时，为每个已执行的工具输出新增 <code>code_results</code>。该字段可包含 <code>png</code>（当代码执行产生图片时，以 Base64 格式编码）和 <code>text</code>（代码执行的文本输出）。</li></ul>
 <h2>2025-05-29 (Python SDK v0.26.0, TypeScript SDK v0.23.0)</h2>
-<h3>[CHANGED] Python SDK v0.26.0, TypeScript SDK v0.23.0</h3>]]></content:encoded>
+<h3>[CHANGED] Python SDK v0.26.0, TypeScript SDK v0.23.0</h3>
+<p><em>原文说明：此提交中有一处 SDK 版本标题与其说明文字的版本号不一致，均按原文保留。</em></p>]]></content:encoded>
     </item>
     <item>
       <title>Python SDK v0.28.0, TypeScript SDK v0.25.0</title>
@@ -1143,12 +1082,9 @@
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#python-sdk-v0280-typescript-sdk-v0250</guid>
       <pubDate>Thu, 12 Jun 2025 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=groq/a77b3755f398&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=groq/a77b3755f398&amp;lang=en">English</a></p>
-<h1>Python SDK v0.28.0, TypeScript SDK v0.25.0</h1>
-<h3>变更<a href="#python-sdk-v0280-typescript-sdk-v0250">Python SDK v0.28.0、TypeScript SDK v0.25.0</a></h3>
 <p>Python SDK 已更新至 v0.28.0，TypeScript SDK 已更新至 v0.25.0。</p>
 <p><strong>主要变更：</strong></p>
-<ul><li>为 chat completion 的 assistant 消息新增 <code>reasoning</code> 字段。当 <a href="https://console.groq.com/docs/reasoning#options-for-reasoning-format">reasoning\_format</a> 被设为 <code>&quot;parsed&quot;</code> 时，这里就是 assistant 给出的 reasoning 输出。该字段只能与 Qwen 3 模型一起使用。</li><li>为 Qwen 3 模型（目前仅 <a href="https://console.groq.com/docs/model/qwen3-32b">qwen/qwen3-32b</a>）新增 <a href="https://console.groq.com/docs/reasoning#options-for-reasoning-effort">reasoning\_effort</a> 参数。设为 <code>&quot;none&quot;</code> 可禁用 reasoning。</li></ul>
-<p>---</p>]]></content:encoded>
+<ul><li>为 聊天补全 的 助手消息新增 <code>reasoning</code> 字段。当 <a href="https://console.groq.com/docs/reasoning#options-for-reasoning-format">reasoning\_format</a> 被设为 <code>&quot;parsed&quot;</code> 时，这里就是 助手返回的推理内容。该字段只能与 Qwen 3 模型一起使用。</li><li>为 Qwen 3 模型（发布时仅 <a href="https://console.groq.com/docs/model/qwen3-32b">qwen/qwen3-32b</a>）新增 <a href="https://console.groq.com/docs/reasoning#options-for-reasoning-effort">reasoning\_effort</a> 参数。设为 <code>&quot;none&quot;</code> 可禁用推理。</li></ul>]]></content:encoded>
     </item>
     <item>
       <title>Qwen 3 32B</title>
@@ -1156,16 +1092,13 @@
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#qwen-3-32b</guid>
       <pubDate>Wed, 11 Jun 2025 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=groq/fde5a4c49020&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=groq/fde5a4c49020&amp;lang=en">English</a></p>
-<h1>Qwen 3 32B</h1>
-<h3>新增<a href="#qwen-3-32b">Qwen 3 32B</a></h3>
-<p><a href="https://console.groq.com/docs/model/qwen3-32b">Qwen 3 32B</a> 是 Qwen 系列最新一代的大语言模型，在推理、指令跟随、智能体能力和多语言支持方面带来了突破性的进展。该模型独树一帜地支持在 <a href="https://console.groq.com/docs/reasoning">thinking mode</a>（用于复杂逻辑推理、数学和编程）与 <a href="https://console.groq.com/docs/reasoning#options-for-reasoning-effort">non-thinking mode</a> 之间无缝切换。</p>
+<p><a href="https://console.groq.com/docs/model/qwen3-32b">Qwen 3 32B</a> 是 Qwen 系列当时最新一代的大语言模型，在推理、指令跟随、智能体能力和多语言支持方面带来了突破性的进展。该模型独树一帜地支持在 <a href="https://console.groq.com/docs/reasoning">思考模式</a>（用于复杂逻辑推理、数学和编程）与 <a href="https://console.groq.com/docs/reasoning#options-for-reasoning-effort">非思考模式</a> 之间无缝切换。</p>
 <p><strong>主要特性：</strong></p>
-<ul><li>128K token 上下文窗口</li><li>支持 100 多种语言和方言</li><li>支持 tool use 与 JSON mode</li><li>token 生成速度约 \~491 TPS</li><li>输入 token 价格：$0.29/1M token</li><li>输出 token 价格：$0.59/1M token</li></ul>
+<ul><li>128K token 上下文窗口</li><li>支持 100 多种语言和方言</li><li>支持 工具调用与 JSON 模式</li><li>token 生成速度约 491 TPS</li><li>发布时输入每百万 token 0.29 美元</li><li>发布时输出每百万 token 0.59 美元</li></ul>
 <p><strong>性能指标：</strong></p>
 <ul><li>ArenaHard 得分 93.8%</li><li>AIME 2024 通过率 81.4%</li><li>LiveCodeBench 65.7%</li><li>BFCL 30.3%</li><li>MultiIF 73.0%</li><li>AIME 2025 72.9%</li><li>LiveBench 71.6%</li></ul>
 <p><strong>使用示例：</strong></p>
-<p>curl</p>
-<pre><code>curl &quot;https://api.groq.com/openai/v1/chat/completions&quot; \
+<pre><code class="language-bash">curl &quot;https://api.groq.com/openai/v1/chat/completions&quot; \
   -X POST \
   -H &quot;Content-Type: application/json&quot; \
   -H &quot;Authorization: Bearer ${GROQ_API_KEY}&quot; \
@@ -1186,12 +1119,9 @@
       <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#python-sdk-v0270-typescript-sdk-v0240</guid>
       <pubDate>Wed, 11 Jun 2025 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=groq/659a158871b3&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=groq/659a158871b3&amp;lang=en">English</a></p>
-<h1>Python SDK v0.27.0, TypeScript SDK v0.24.0</h1>
-<h3>变更<a href="#python-sdk-v0270-typescript-sdk-v0240">Python SDK v0.27.0、TypeScript SDK v0.24.0</a></h3>
-<p>Python SDK 已更新至 v0.26.0，TypeScript SDK 已更新至 v0.23.0。</p>
-<p><strong>主要变更：</strong></p>
-<ul><li>使用 <a href="https://console.groq.com/docs/agentic-tooling">agentic tooling 系统</a>时的 <code>search_settings</code> 参数现在包含一个新字段：<code>include_images</code>。将其设为 <code>true</code> 可在搜索结果中包含图像，设为 <code>false</code> 则从搜索结果中排除图像。</li><li>使用 <a href="https://console.groq.com/docs/agentic-tooling">agentic tooling 系统</a>时，每个已执行工具的输出都新增了 <code>code_results</code>。该字段可以包含 <code>png</code>（当代码执行产出图像时，以 Base64 格式编码）和 <code>text</code>（代码执行的文本输出）。</li></ul>
-<p>---</p>]]></content:encoded>
+<p><a href="https://github.com/groq/groq-python/releases/tag/v0.27.0">Python SDK v0.27.0</a> 与 <a href="https://github.com/groq/groq-typescript/releases/tag/v0.24.0">TypeScript SDK v0.24.0</a> 在 2025 年 6 月 11 日发布。Groq 更新日志的正文误重复了上一期 v0.26.0/v0.23.0 的内容；下列原文为上一期重复内容，不能用来证明本期的具体变更。请以两个官方发布页所列的 API 更新为准。</p>
+<p><strong>原文重复列出的上一期变更：</strong></p>
+<ul><li>使用 <a href="https://console.groq.com/docs/agentic-tooling">智能体工具系统</a>时的 <code>search_settings</code> 参数现在包含一个新字段：<code>include_images</code>。将其设为 <code>true</code> 可在搜索结果中包含图像，设为 <code>false</code> 则从搜索结果中排除图像。</li><li>使用 <a href="https://console.groq.com/docs/agentic-tooling">智能体工具系统</a>时，每个已执行工具的输出都新增了 <code>code_results</code>。该字段可以包含 <code>png</code>（当代码执行产出图像时，以 Base64 格式编码）和 <code>text</code>（代码执行的文本输出）。</li></ul>]]></content:encoded>
     </item>
     <item>
       <title>添加 Llama Prompt Guard 2 与 compound beta 更新</title>
@@ -1234,18 +1164,6 @@
 <ul><li>弃用使用<a href="https://console.groq.com/docs/agentic-tooling">智能体工具体系</a>时的 <code>exclude_domains</code> 和 <code>include_domains</code> 参数。请改用新的 <code>search_settings</code> 参数来指定要搜索或忽略的域名。</li></ul>
 <h2>2025-05-09 (Python SDK v0.24.0, TypeScript SDK v0.21.0)</h2>
 <h3>[ADDED] Llama Guard 4 12B</h3>]]></content:encoded>
-    </item>
-    <item>
-      <title>Python SDK v0.26.0, TypeScript SDK v0.23.0</title>
-      <link>https://console.groq.com/docs/changelog.md#python-sdk-v0260-typescript-sdk-v0230</link>
-      <guid isPermaLink="true">https://console.groq.com/docs/changelog.md#python-sdk-v0260-typescript-sdk-v0230</guid>
-      <pubDate>Thu, 29 May 2025 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=groq/2b7e301b2d4f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=groq/2b7e301b2d4f&amp;lang=en">English</a></p>
-<h1>Python SDK v0.26.0, TypeScript SDK v0.23.0</h1>
-<h3>变更<a href="#python-sdk-v0260-typescript-sdk-v0230">Python SDK v0.26.0、TypeScript SDK v0.23.0</a></h3>
-<p>Python SDK 已更新至 v0.26.0，TypeScript SDK 已更新至 v0.23.0。</p>
-<p><strong>主要变更：</strong></p>
-<ul><li>使用 <a href="https://console.groq.com/docs/agentic-tooling">agentic tooling 系统</a>时的 <code>search_settings</code> 参数现在包含一个新字段：<code>include_images</code>。将其设为 <code>true</code> 可在搜索结果中包含图像，设为 <code>false</code> 则从搜索结果中排除图像。</li><li>使用 <a href="https://console.groq.com/docs/agentic-tooling">agentic tooling 系统</a>时，每个已执行工具的输出都新增了 <code>code_results</code>。该字段可以包含 <code>png</code>（当代码执行产出图像时，以 Base64 格式编码）和 <code>text</code>（代码执行的文本输出）。</li></ul>]]></content:encoded>
     </item>
   </channel>
 </rss>

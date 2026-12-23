@@ -8,17 +8,12 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: f80e9b8f5808
+body_sha: 0d2e83db62dd
 ---
 
 # T. Rowe Price brings more of Claude to its investment process
 
 T. Rowe Price's portfolio managers and analysts are working with Claude and Claude Cowork on fundamental research, and its developers are building investment tools with Claude Code.
-
-- CategoryNo items found.
-- ProductClaude apps[Claude Code](https://claude.com/product/claude-code)[Claude Cowork](https://claude.com/product/cowork)
-- DateSeptember 10, 2026
-- Reading time5min
 
 T. Rowe Price, a global investment management firm, and Anthropic today [announced the expansion](https://www.prnewswire.com/news-releases/t-rowe-price-works-with-anthropic-to-bring-claude-to-more-of-its-investment-process-302875582.html) of Claude across the firm’s investment organization. Portfolio managers and analysts at the global investment management firm are working with Claude and Claude Cowork on their research, and its developers are building investment tools with Claude Code.
 
@@ -30,7 +25,7 @@ The firm is using Claude for three areas of the investment process:
 
 - **Research.** Investment professionals ask Cowork to synthesize complex information, which leaves more time for analysis and debate.
 - **Multi-step processes.** Teams work with Cowork on knowledge-intensive tasks where consistency and oversight matter.
-- **Tool building.** Developers work with Claude Code to build and improve build and improve tools that support investment and operating teams.
+- **Tool building.** Developers work with Claude Code to build and improve tools that support investment and operating teams.
 
 All of this runs under the AI leadership model T. Rowe Price announced in August, which places AI leaders inside Investments and Global Distribution and charges T. Rowe Price Labs, the firm’s enterprise AI and data innovation hub, with evaluating and scaling AI across the firm. Each application is owned by the business, governed by the firm's standards for responsible use, and built so that human judgment and accountability stay at the center of client outcomes.
 
@@ -40,31 +35,6 @@ Eric Veiel, President, Co-head of Global Investments, and Chief Investment Offic
 
 ## **What's next**
 
-This work fits into T. Rowe Price’s broader AI efforts, which include training, talent development, and responsible-use guidance to help associates build confidence using AI while keeping human judgment and client focus front and center.The firm's stated ambition is to lead the investment management industry in how AI is applied to investing, to running the firm, and to serving clients.
+This work fits into T. Rowe Price’s broader AI efforts, which include training, talent development, and responsible-use guidance to help associates build confidence using AI while keeping human judgment and client focus front and center. The firm's stated ambition is to lead the investment management industry in how AI is applied to investing, to running the firm, and to serving clients.
 
-***Get started with ***[***Claude Enterprise***](https://support.claude.com/en/articles/9797531-what-is-the-enterprise-plan)*** today. ***
-
-No items found.
-
-Prev
-
-0
-
-
-5
-
-Next
-
-eBook
-
-FAQ
-
-No items found.
-
-## Related posts
-
-Explore more product news and best practices for teams building with Claude.
-
-No items found.
-
-## Transform how your organization operates with Claude
+***Get started with [Claude Enterprise](https://support.claude.com/en/articles/9797531-what-is-the-enterprise-plan) today.***

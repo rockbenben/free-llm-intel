@@ -9,7 +9,7 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: 96bbf4c55e38
+body_sha: 845e3066b4cb
 ---
 
 2025年8月5日
@@ -18,6 +18,7 @@ body_sha: 96bbf4c55e38
 
 # 开放权重与 AI，惠及所有人
 
+![""](https://images.ctfassets.net/kftzwdyauwt9/7iCDadFeG1I488ziuTVJfo/a13d95cc7a404fe2d6837b58369245db/oai_GA_Stories_16.9__11_.png?w=3840&q=90&fm=webp)
 
 AI 的下一个前沿不仅仅关乎技术能力，更关乎谁能使用它。我们的使命是让尽可能多的人能够使用 AI，这正是驱动我们前进的动力。今日发布的我们最强大的开放权重模型，这一重大进展让全球都能更开放、灵活地获取先进 AI 技术。这是我们更广泛工作的一部分，旨在确保 AI 惠及大众，而非集中在少数人手中。正因如此，我们将这些模型整合到我们的“OpenAI 国家合作项目”计划以及非营利组织对社区前线团体支持的各项工作中。
 
@@ -38,5 +39,3 @@ AI 的下一个前沿不仅仅关乎技术能力，更关乎谁能使用它。�
 开放模型也为那些有严格数据驻留或安全要求的政府和机构创造了新机遇。在数据不能离开本国且无法使用第三方云服务的地方，开放权重模型可以提供一种安全且灵活的方式来利用先进的 AI，同时保持敏感信息在本地控制之下。
 
 此次发布延续了 OpenAI 开放模型的历史，包括 [Whisper⁠](https://openai.com/research/whisper/)、[GPT‑2⁠](https://openai.com/index/gpt-2-1-5b-release/?utm_source=chatgpt.com) 和[ CLIP⁠](https://openai.com/research/clip/)。它将基于民主原则构建下一代 AI 基础设施——以开放性、思想自由和广泛访问为根基的模型。通过“OpenAI 国家合作项目”和我们的非营利组织，这些模型将使我们更接近一个世界：AI 的益处惠及更多人，各国无论大小均能参与 AI 经济，而任何地方的创新都能提升全球各地的社区。
-
-- [2025 年](https://openai.com/news/?tags=2025)

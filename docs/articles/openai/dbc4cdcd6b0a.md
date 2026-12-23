@@ -9,7 +9,7 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: 2813902d9d09
+body_sha: a5b3c2d4f1a8
 ---
 
 2026年2月9日
@@ -17,7 +17,6 @@ body_sha: 2813902d9d09
 全球事务
 
 # 将 ChatGPT 引入 GenAI.mil
-
 
 今天，[OpenAI for Government⁠](https://openai.com/global-affairs/introducing-openai-for-government/) 宣布其国家安全相关工作的下一阶段：将 ChatGPT 引入 GenAI.mil — 这是国防部使用的安全企业级 AI 平台，服务对象包括约 300 万名文职和军职人员。
 

@@ -9,14 +9,10 @@ captured: 2026-10-15
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: a2fa8e500b0c
+body_sha: 64d48007dec8
 ---
 
-Oct 06 2026
-
-# MoE 规模化：让稀疏模型在真实硬件上跑得快
-
-[Daria Soboleva](https://www.cerebras.ai/author/dariasoboleva)[Quentin Anthony](https://www.cerebras.ai/author/quentin-anthony)
+[Daria Soboleva](https://www.cerebras.ai/author/dariasoboleva) · [Quentin Anthony](https://www.cerebras.ai/author/quentin-anthony)
 
 [MoE 基础](https://www.cerebras.ai/blog/moe-guide-why-moe) | [Router 之争](https://www.cerebras.ai/blog/moe-guide-router) | [调试死掉的 MoE 模型](https://www.cerebras.ai/blog/moe-guide-debug) | [MoE 大规模化 ](https://www.cerebras.ai/blog/moe-guide-scale)| [MoE 数学解密](https://www.cerebras.ai/blog/moe-guide-calculator)
 
@@ -27,6 +23,31 @@ Mixture-of-Experts（MoE）模型让你在计算量不成比例增长的前提�
 我们来弄清这是为什么。还记得第 3 篇里我们在图 1 展示的那段代码吗？当时我们就提醒过，那段代码并不高效，只是用于教学。为什么？从图 1 可以看到，那里对所有 expert 做了串行循环，而我们其实只需要给定 token 被选中的那些 expert。你可能会问，为什么这么浪费？你已经知道，业界通行的 routing 并不是确定性的（Soboleva, 2025b），因此无法提前预测给定 token 会激活哪个 expert。这就意味着我们不得不把所有 expert 都载入内存，以防后面要用到它们（在内存带宽与延迟的限制下，为每个 token 实时把 expert 权重搬进 GPU 内存会太慢）。因此，随着你增加 expert 数量，内存需求线性增长，很快就无法在单张 GPU 上训练（用我们之前那版实现，十几个 expert 都装不下）。
 
 本指南余下的部分介绍应对这一规模化难题的方案。首先我们讨论 GPU 方案及其局限，其次介绍 Cerebras Wafer Scale Engine（WSE）如何解决这个问题，最后说明如何把两者结合以最大化收益。
+
+```
+def expert_mixing(x, experts, expert_ids, gate):
+    # x: input tokens [B,T,C], experts: list of expert networks
+    # expert_ids: selected experts per token [B,T,top_k],
+    # gate: experts' mixing weights [B,T,top_k]
+    # B is batch size, T is sequence length, and C is embedding dimension
+    B, T, C = x.shape
+    x = x.reshape(B * T, C)
+    gate = gate.reshape(B * T, -1)
+    expert_ids = expert_ids.reshape(B * T, -1)
+    output = torch.zeros_like(x)
+
+    for i in range(len(experts)):
+        mask = (expert_ids == i)
+        rows, cols = torch.nonzero(mask, as_tuple=True)
+        if len(rows) == 0:
+            continue
+        tokens = x[rows]
+        expert_out = experts[i](tokens)
+        weights = gate[rows, cols].unsqueeze(1)
+        output.index_add_(0, rows, expert_out * weights)
+
+    return output.reshape(B, T, C)
+```
 
 图 1：面向批处理的 expert 混合（见 train [train_gpt moe.pyL208-L225](https://github.com/cat-state/modded-nanogpt-moe/blob/blogpost-version/train_gpt_moe.py##L208-L225)）。
 
@@ -52,6 +73,8 @@ Mixture-of-Experts（MoE）模型让你在计算量不成比例增长的前提�
 
 为解决这个问题，在 Cerebras WSE 上我们把 attention 与 expert 网络对 batch size 的需求解耦。这项技术我们称为 Batch Tiling on Attention（BTA）。用 BTA 时，我们把 attention 的输入 batch size 切成 G 个大小为 B 的 tile，每个 tile 独立处理，再把结果拼接回去，得到 G × B 的大 batch 送进 expert 网络（图 2）。
 
+![BTA 批次分块注意力架构](https://cdn.sanity.io/images/e4qjo92p/production/a4af02346cfc30d5e684550feaacb0df34b5049e-1200x450.svg)
+
 图 2：Batch Tiling on Attention（BTA）架构。输入 batch 被切成 G 个 tile，每个 tile 以小 batch size B 通过 attention；输出被拼接成 G × B 的大 batch 供 expert 处理，从而解耦 attention 层与 expert 层对 batch size 的约束。
 
 与 FlashAttention（Dao et al., 2022）沿序列维度切 tile 以降低内存占用的思路类似，BTA 沿 batch 维度切 tile，用来改善 expert 网络与 attention 网络之间失衡的利用率。BTA 的双 batch 策略直接对准 MoE 的计算需求：我们在 attention 层使用更小的 batch 以减少其激活内存，在 expert 网络使用更大的 batch 以提升其计算利用率。
@@ -59,6 +82,8 @@ Mixture-of-Experts（MoE）模型让你在计算量不成比例增长的前提�
 我们来给 BTA 做一次压力测试：在单台 CS-3 机器上运行近期一个名为 Qwen3-30B-A3B、含 3B 激活参数的 MoE 模型（Yang et al., 2025）。该模型原本使用 learned routing，共 128 个 expert，每个 token 激活 *top_k* = 8 个。我们将改变 *top_k* 和 expert 数量，从而改变模型的稀疏度，并观察在有无 BTA 两种情况下稀疏度对吞吐量的影响。
 
 首先，我们把 *top_k* 固定在 8，让 expert 数量从 16 变到 128，测量相比激活参数量相同的 dense 模型，吞吐量退化到什么程度。图 3a 显示，「red」线（不用 BTA 的传统 batching）退化严重，在 128 个 expert 时最高达到 53%（相当于慢 2 倍）。「blue」线（使用 BTA，并把 G 值调到能取得最快速度）显示吞吐量始终保持高位、接近 dense 模型，在所有 expert 数量下都是如此。第二个实验里，我们把 expert 数量固定为 128，让被激活的 expert 数量 *top_k* 从 1 变到 8。这个实验中，我们还通过相应调整 expert 网络的规模来维持固定的激活参数量。图 3b 显示，随着我们提高网络的稀疏程度（更低的 *top_k*），传统 batching 的吞吐量退化甚至更大，最坏时比我们的 dense 模型慢 86%（相当于慢 7 倍）。而 BTA 无论我们取哪个 *top_k*，都维持高吞吐量。
+
+![不同专家数量和激活数量下 BTA 的吞吐量比较](https://cdn.sanity.io/images/e4qjo92p/production/1952eaca3cd480dc68aa672a1602a3c112404e48-2308x974.png)
 
 图 3：BTA 阻止吞吐量随 MoE 模型变得更稀疏而退化。传统 batching（「red」线）出现严重的吞吐量下降（expert 增多时最高 53%，*top_k* 变小时最高 86%），而 BTA（「blue」线）在所有配置下都保持稳定且高位的吞吐量，与 dense 模型相当。
 
@@ -68,30 +93,41 @@ Mixture-of-Experts（MoE）模型让你在计算量不成比例增长的前提�
 
 现在我们再深入一层：建立一套数学模型，用模型把这些主张形式化，并从中推导出效率预测。我们的工作建立在（Anthony et al.; Korthikanti et al., 2022）所确立的计算框架之上，把它们的分析扩展到我们的 MoE 场景。若无特别说明，我们假设使用混合精度训练（低精度参数副本用 fp16/bf16，高精度参数副本与优化器状态用 fp32）。以下公式中我们略去 bias 项，因为它们可以忽略。下面是本次分析需要的符号记法：
 
-- : 序列长度
-- : batch size
-- : hidden size
-- : attention 中 query head 的数量
-- : tile 的数量（在 BTA 中指对 batch 切 tile）
-- : 每个 token 被激活的 expert 数量
-- : FFN multiplier（在 MoE 层中为 filter size / hidden size）
-- : 层数
-- : expert 数量
-- : 每个模型参数的存储需求（以字节计）
+- $s$: 序列长度
+- $b$: batch size
+- $h$: hidden size
+- $a$: attention 中 query head 的数量
+- $G$: tile 的数量（在 BTA 中指对 batch 切 tile）
+- $top\_k$: 每个 token 被激活的 expert 数量
+- $f_{mult}$: FFN multiplier（在 MoE 层中为 filter size / hidden size）
+- $l$: 层数
+- $N$: expert 数量
+- $k$: 每个模型参数的存储需求（以字节计）
 
 ### GPU
 
-我们在上面实验部分用到的 Qwen3-30B-A3B 模型（, , , , ,  带 SwiGLU 非线性）上做分析。首先要弄清楚的是，这个模型能不能装进单张 GPU。假设我们有一张 80GB 内存的 H100 GPU。我们来算一算，仅单个 MoE 层的权重需要多少存储：
+我们在上面实验部分用到的 Qwen3-30B-A3B 模型（$s = 4096$, $h = 2048$, $top\_k=8$, $f_{mult}=0.375$, $l = 48$, $N=128$，带 SwiGLU 非线性）上做分析。首先要弄清楚的是，这个模型能不能装进单张 GPU。假设我们有一张 80GB 内存的 H100 GPU。我们来算一算，仅单个 MoE 层的权重需要多少存储：
 
-在混合精度下，每个参数需要  字节存储。把模型权重及其梯度计入所有  层，就需要大约 116GB 的内存，这还只是最低限度。因此我们无法把这个模型装进单张 H100 GPU，必须启用某种形式的模型并行。虽然存在好几种并行方案，我们的分析聚焦在 EP 上。
+$$\text{MoE Layer Weights (B)} = 3 \cdot k \cdot N \cdot f_{mult} \cdot h^2 \qquad (1)$$
 
-在 GPU 上训练 MoE 模型时，某一层所需的内存包括权重、梯度、优化器状态和激活值。权重、梯度与优化器状态合计，每个权重需要  字节存储。把网络里所有 MoE 层都算上，得到需要 464GB 存储。按 Korthikanti et al. (2022)，每个 MoE 层的激活内存量可以这样计算：
+在混合精度下，每个参数需要 $k = 2$ 字节存储。把模型权重及其梯度计入所有 $l = 48$ 层，就需要大约 116GB 的内存，这还只是最低限度。因此我们无法把这个模型装进单张 H100 GPU，必须启用某种形式的模型并行。虽然存在好几种并行方案，我们的分析聚焦在 EP 上。
 
-对我们这个 batch size 为  、使用  字节存储的 Qwen3-30B-A3B 配置，所有层  加总得到约 8GB 激活内存，于是内存需求升到约 472GB。现在可以看出，训练这个模型我们至少需要 8 张 H100 GPU，并且用 EP 可以在每张 GPU 上放  个 expert。其余所有层，例如 attention 层（K、Q、V 矩阵）、router 以及其他非 MoE 组件，都在每张 GPU 上各存一份副本。
+在 GPU 上训练 MoE 模型时，某一层所需的内存包括权重、梯度、优化器状态和激活值。权重、梯度与优化器状态合计，每个权重需要 $k = 16$ 字节存储。把网络里所有 MoE 层都算上，得到需要 464GB 存储。按 Korthikanti et al. (2022)，每个 MoE 层的激活内存量可以这样计算：
+
+$$\text{MoE Layer Activations (B)} = (9\cdot k + 1) \cdot b \cdot s \cdot h \qquad (2)$$
+
+对我们这个 batch size 为 $b = 1$ 、使用 $k = 2$ 字节存储的 Qwen3-30B-A3B 配置，所有层 $l = 48$ 加总得到约 8GB 激活内存，于是内存需求升到约 472GB。现在可以看出，训练这个模型我们至少需要 8 张 H100 GPU，并且用 EP 可以在每张 GPU 上放 $N/8=128/8=16$ 个 expert。其余所有层，例如 attention 层（K、Q、V 矩阵）、router 以及其他非 MoE 组件，都在每张 GPU 上各存一份副本。
 
 在上面的章节里我们主张 EP 受通信开销拖累。我们来量化一下，在我们这套配置下它到底有多糟。为此，我们计算 MoE 层中计算时间与通信时间之比，看谁占主导。
 
+$$\begin{aligned}
+&\text{MoE Layer Compute (FLOPs)} = 6 \cdot b \cdot top\_k \cdot \\
+&s \cdot f_{\text{mult}} \cdot h \cdot (h + 1) \qquad (3)
+\end{aligned}$$
+
 8 张 H100 GPU，每张提供约 800 peak TFLOPs/s（Bekman, 2023-2024）。假设在 expert MLP 的 GEMM 期间每张 GPU 达到约 500 TFLOPs/s（我们认为这能代表当下常见 MoE 模型中真实的 GEMM 形态），expert 网络会在 **0.08 ms** 内处理完数据。通信成本方面，我们计入 2 个阶段的 all-to-all 操作调用：
+
+$$\text{MoE Layer Communication (B)} = 2 \cdot k \cdot b \cdot s \cdot h \cdot {top\_k} \qquad (4)$$
 
 按 NVLink 的 350GB/s 带宽（测量细节见附录），并假设每个 token 占用 2 字节存储，这些数据搬运约耗时 **0.77 ms**。换个说法，通信吃掉了 MoE 层总处理时间的 91%。随着我们增加被激活的 expert 数量（带来额外的通信开销）、同时把每个 expert 做得更小（削弱有用的计算并行度），情况还会更糟。
 
@@ -101,13 +137,17 @@ Mixture-of-Experts（MoE）模型让你在计算量不成比例增长的前提�
 
 但我们撞上的是另一个问题。前面已经表明，随着网络引入更多稀疏性，MoE 模型的吞吐量会退化。这是因为稀疏 MoE 模型把 batch size 切分，使每个 expert 上的有效计算变少，而权重仍要全部载入内存。为了量化这一效应，我们来计算 Qwen3-30B-A3B 模型在不同稀疏度下的算术强度（arithmetic intensity，AI）：
 
+$$\text{AI}_{\text{MoE}} = \frac{\text{MoE Layer Compute (FLOPs)}}{(\text{MoE Layer Activations (B)} + \text{MoE Layer Weights (B)})} \qquad (5)$$
+
 算术强度衡量我们每搬运一字节内存能换来多少次浮点运算。算术强度越低，计算单元就有越多时间在空等内存传输。
 
-把 Qwen3-30B-A3B 的模型配置代入并化简，我们得到 。每个 expert 都会切分 batch size，平均处理  条序列。当引入最低程度的稀疏性（ ，相当于 dense 网络的计算）时，每个 expert 处理的 batch size 同样是 ，其中  是网络其余部分使用的 batch size。然而，当使用最高程度的稀疏性（ ，即每个给定 token 只激活 1 个 expert）时，每个 expert 平均只处理  条序列，仅是原始 batch 的一小部分。在以  条序列这样一个合理的 batch size 下，最高稀疏度相比最低稀疏度会让算术强度几乎低 **88%**。这意味着更稀疏的 MoE 网络变得更受 I/O 制约，严重浪费分配给它们的资源。这就解释了为什么在 Cerebras 硬件上训练时，MoE 模型相比 dense 网络会出现如此大的吞吐量退化（图 3 中的「red」曲线）。BTA 修好了这个问题。我们只需把 expert 的 batch size 做成 expert 数量的函数： 。考虑我们最稀疏的情形 ，在那里观察到算术强度退化最严重。原先每个 expert 只处理  条序列，现在每个 expert 处理  条序列。在  且  的情况下，每个 expert 会处理整个 batch ，这就把 MoE 层的算术强度完全恢复到与最低稀疏度相当的水平。
+代入 Qwen3-30B-A3B 的模型配置并化简，得到 $\text{AI}_{\text{MoE}} = (18441 \cdot b \cdot top\_k) / (76 \cdot b + 576)$。批次被各个专家分摊，每个专家平均处理 $b \cdot top\_k / N$ 条序列。当稀疏程度最低时（$top\_k=N$，相当于稠密网络处理），每个专家处理的批次大小都是 $b \cdot N / N= b$，其中 $b$ 是网络其他部分的批次大小。而当稀疏程度最高时（$top\_k=1$，每个 token 仅激活一个专家），每个专家平均只处理 $b \cdot 1 / N = b / 128$ 条序列，仅占原批次的一小部分。对于 $b = 128$ 条序列这一合理批次大小，最高稀疏度的算术强度比最低稀疏度低近 **88%**。这意味着更稀疏的 MoE 网络更受 I/O 制约，分配到的计算资源利用率严重不足。这也解释了为何在 Cerebras 硬件上训练时，MoE 模型相较稠密网络的吞吐量退化如此明显（图 3 红线）。BTA 解决了这个问题：只需让专家批次大小成为专家数量的函数 $b(G(N))$。在最稀疏的 $top\_k=1$ 情况下，算术强度下降最严重。原本每个专家仅处理 $b / N$ 条序列，现在每个专家处理 $b(G(N)) / N$ 条序列。当 $b(G(N)) = G(N) \cdot b$ 且 $G(N) = N$ 时，每个专家将处理完整批次 $b \cdot N / N= b$，从而将 MoE 层的算术强度恢复到最低稀疏度的水平。
 
-对不同稀疏度，我们都能找到最合适的  ，确保稀疏性对算术强度、进而对 MoE 层与整个网络的吞吐量影响最小。不过还有一项考量值得讨论。如果我们为了让稀疏 MoE 层受益就持续把 batch size 乘以 G，会给那些受激活内存限制的 attention 层带来麻烦 [2]。按 Korthikanti et al. (2022)，每个 attention 层的激活内存可以这样计算：
+对不同稀疏度，我们都能找到最合适的 $G$ ，确保稀疏性对算术强度、进而对 MoE 层与整个网络的吞吐量影响最小。不过还有一项考量值得讨论。如果我们为了让稀疏 MoE 层受益就持续把 batch size 乘以 G，会给那些受激活内存限制的 attention 层带来麻烦 [2]。按 Korthikanti et al. (2022)，每个 attention 层的激活内存可以这样计算：
 
-其中的二次项  [3] 意味着，把 batch size 乘以  会很快耗尽可用内存。用 BTA，这一点我们也一并处理了。当我们扩大 expert 网络的 batch size 以提升其算术强度时，同时也把 attention 网络的 batch size 按  个分组切 tile。attention 在这  个分组上从不同时产生激活内存，因此降低了它们的存储需求，让它们不那么受激活内存约束。
+$$\text{Attention Activations (B)} = (5 \cdot k + 1)\cdot b \cdot s \cdot h + (2 \cdot k + 1) \cdot a \cdot s^2 \cdot b \qquad (6)$$
+
+其中的二次项 $s^2$ [3] 意味着，把 batch size 乘以 $G$ 会很快耗尽可用内存。用 BTA，这一点我们也一并处理了。当我们扩大 expert 网络的 batch size 以提升其算术强度时，同时也把 attention 网络的 batch size 按 $G$ 个分组切 tile。attention 在这 $G$ 个分组上从不同时产生激活内存，因此降低了它们的存储需求，让它们不那么受激活内存约束。
 
 总结一下，我们的分析正好印证了前面的主张。GPU 上的 EP 造成严重的通信开销，把实际计算比了下去。在 Cerebras WSE 上我们完全绕开了模型并行，但面对另一类挑战：随着稀疏度上升，expert 拿到的 batch size 被切分，导致资源严重利用不足，变成 I/O bound。用 BTA，我们在 Cerebras WSE 上通过解耦 expert 层与 attention 层各自的 batch size 需求解决了这个问题，命中它们各自独特的计算瓶颈。正如图 3（「blue」曲线）所示，BTA 让我们能在 Cerebras 硬件上以 dense 网络的速度训练 MoE 模型。
 
@@ -121,15 +161,25 @@ MoE 模型很难高效训练，尤其当我们走向更高的稀疏度时。高�
 
 ### 引用
 
+```
+@misc{soboleva2025scalemoe,
+author = {Daria Soboleva and Quentin Anthony},
+title = {MoE at Scale: Making Sparse Models Fast on Real Hardware},
+year = 2025,
+url = {https://www.cerebras.ai/blog/moe-guide-scale},
+publisher = {Cerebras Blog}
+}
+```
+
 有问题？可以在这里找到我：[https://soboleva-daria.github.io/](https://soboleva-daria.github.io/)
 
 ### 脚注
 
 [1] 在 Cerebras 硬件上，我们不使用 FlashAttention，而是在激活张量不再被用到时把它们卸载到内存单元。
 
-[2] 通常网络中所有层都使用  的 batch size，只有 MoE 层会把它切分。
+[2] 通常网络中所有层都使用 $b$ 的 batch size，只有 MoE 层会把它切分。
 
-[3] Qwen3-30B-A3B 使用 grouped-query attention（GQA），在多组 query head 之间共享 key 与 value 投影。为简便起见，公式 (6) 保留 multi-head 形式，因为 GQA 并不改变我们在分析中所用的、对  的二次依赖。
+[3] Qwen3-30B-A3B 使用 grouped-query attention（GQA），在多组 query head 之间共享 key 与 value 投影。为简便起见，公式 (6) 保留 multi-head 形式，因为 GQA 并不改变我们在分析中所用的、对 $s$ 的二次依赖。
 
 ### 参考文献
 
@@ -161,24 +211,8 @@ Soboleva, D. (2025). Router wars: Which MoE routing strategy actually works. *Ce
 
 ### 附录
 
+![8 张 H100 的 NCCL all-to-all 总线带宽结果](https://cdn.sanity.io/images/e4qjo92p/production/20a67739be0555a6c37f983f74542beee7ad0099-674x693.png)
+
 表 1：8×H100 SXM5 节点上的 NCCL all-to-all 总线带宽结果。结果显示带宽在较大消息尺寸下收敛到 350 GB/s。软件环境使用 [nvcr.io/nvidia/pytorch:24.10-py3](https://docs.nvidia.com/deeplearning/frameworks/pytorch-release-notes/rel-24-10.html) docker 容器，被测基准是 nccl-tests 的 all-to-all 带宽。
 
-### MoE 101 指南
-
-页面
-
-### MoE 基础：稀疏模型才是未来
-
-博客
-
-### Router 之争：哪种 MoE routing 策略真正管用
-
-博客
-
-### 调试死掉的 MoE 模型：分步指南
-
-博客
-
-### MoE 数学解密：8x7B 到底意味着什么？
-
-博客
+[MoE 101 系列指南](https://www.cerebras.ai/moe-guide)

@@ -9,7 +9,7 @@ captured: 2026-11-21
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: 58524d054b87
+body_sha: 252542ddce3b
 ---
 
 今天，我们正式发布并全面开源**日日新 SenseNova-Vision理解生成统一视觉大模型**，这是商汤日日新大模型体系的重要视觉能力升级。
@@ -143,9 +143,3 @@ https://github.com/OpenSenseNova/SenseNova-Vision
 https://modelscope.cn/models/SenseNova/SenseNova-Vision-7B-MoT
 
 ![单纯直播二维码.jpg](https://oss.sensetime.com/557756ae8beb15fbe261ac44066c079a/%E5%8D%95%E7%BA%AF%E7%9B%B4%E6%92%AD%E4%BA%8C%E7%BB%B4%E7%A0%81.jpg)
-
-#新闻#SenseTime
-
-## 更多资讯
-
-[**从大国外交现场到城市公共空间，商汤科技亮相APEC领导人会议周**2026/11/20](https://www.sensetime.com/cn/news/sensetime-apec-leaders-week-20261120-1525)[**商汤小浣熊·金融版正式推出，深化AI在金融行业的场景化应用**2026/11/19](https://www.sensetime.com/cn/news/sensetime-raccoon-finance-20261119-1522)[**SenseNova U1 Pro 获 Design Arena 双榜中国第一、全球第六**2026/11/19](https://www.sensetime.com/cn/news/sensenova-u1-pro-design-arena-20261119-1414)

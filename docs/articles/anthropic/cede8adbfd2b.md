@@ -9,17 +9,12 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: a6333d6ee134
+body_sha: 2a8fc0690424
 ---
 
 # T. Rowe Price 把更多 Claude 引入其投资流程
 
 T. Rowe Price 的投资组合经理和分析师正借助 Claude 和 Claude Cowork 开展基本面研究，其开发人员则用 Claude Code 构建投资工具。
-
-- 类别：未发现相关条目
-- 产品：Claude 应用、[Claude Code](https://claude.com/product/claude-code)、[Claude Cowork](https://claude.com/product/cowork)
-- 日期：2026 年 9 月 10 日
-- 阅读时长：5 分钟
 
 全球投资管理公司 T. Rowe Price 与 Anthropic 今日 [宣布扩大](https://www.prnewswire.com/news-releases/t-rowe-price-works-with-anthropic-to-bring-claude-to-more-of-its-investment-process-302875582.html) Claude 在该投资公司业务中的应用范围。这家全球投资管理公司的投资组合经理和分析师正借助 Claude 和 Claude Cowork 开展研究工作，其开发人员则用 Claude Code 构建投资工具。
 
@@ -43,4 +38,4 @@ T. Rowe Price 总裁、全球投资联席负责人兼首席投资官 Eric Veiel 
 
 这项工作契合 T. Rowe Price 更广泛的 AI 努力，包括培训、人才培养和负责任使用指南，以帮助员工在使用 AI 时建立信心，同时把人类判断和客户关注置于核心位置。该公司公开表达的雄心，是在 AI 如何应用于投资、如何运营公司、如何服务客户方面引领投资管理行业。
 
-***立即 ***[***Claude Enterprise***](https://support.claude.com/en/articles/9797531-what-is-the-enterprise-plan)*** 上手。***
+***立即开始使用 [Claude Enterprise](https://support.claude.com/en/articles/9797531-what-is-the-enterprise-plan)。***

@@ -9,7 +9,7 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 574b22cf92de
+body_sha: 886749ecddf0
 ---
 
 ## 一种解析从右向左（RTL）书写的 PDF 文档及低资源语言的新技术
@@ -18,7 +18,7 @@ body_sha: 574b22cf92de
 
 ## 挑战：低资源语言的解析鸿沟
 
-在 [RAG](https://www.ai21.com/blog/structured-rag-enterprise-accuracy/) 架构中，文档解析是基础的摄取层。如果解析过程无法准确捕捉文档的结构与语义细微之处，就会向流水线引入大量噪声。这往往造成「垃圾进、垃圾出」的困境，很难靠下游优化或精巧的提示词彻底解决。
+在 [RAG](https://www.ai21.com/blog/structured-rag-enterprise-accuracy/) 架构中，文档解析是基础数据摄取层。如果解析过程无法准确捕捉文档的结构与语义细微之处，就会向流水线引入大量噪声。这往往造成「垃圾进、垃圾出」的困境，很难靠下游优化或精巧的提示词彻底解决。
 
 在一次系统性的解析器评估中，我们用一个包含文本与表格的合成文档数据集测试了语言对解析质量的影响。结果触目惊心：以从右向左（RTL）语言书写的文档，其解析质量相比 LTR 文档大幅下降，并且充斥着格式错误和明目张胆的幻觉。
 
@@ -75,6 +75,8 @@ body_sha: 574b22cf92de
 
 最后，我们把替换和镜像后的元素渲染成一份新的 PDF。这个「看起来像英语」的文件保持了原文档精确的图形结构，同时与标准英语解析器完全兼容。
 
+![希伯来语编码与渲染](https://www.ai21.com/wp-content/uploads/2026/01/Heb-Encoding-1024x318.webp)
+
 - **文档解析**：处理后的 PDF 现在看起来就是标准英语，任何 LTR 模型无需修改即可处理。为了检验这种通用性，我们以 PDF 转 Markdown（MD）为基准，在多种不同模型架构上进行了实验（详见下文）。
 - **解码：** 给定 Markdown 输出与原始映射表，我们可以把每个矩形块翻译回原先编码的单词，把原始语义重新带回文本。我们使用 Levenshtein 距离寻找最佳匹配的原始单词，而不是精确匹配。因为一些解析器本质上是统计式的，我们发现它们即使对我们编码后的英文单词也可能产生细微偏差。例如下面这个案例：
 
@@ -101,25 +103,33 @@ body_sha: 574b22cf92de
 
 #### 结果
 
-结果显示，在不同模型上都相对当前 SOTA 有显著提升，表格方面尤为突出。主要的例外是 Gemini：它在希伯来语解析上整体表现很差，而对我们方法则是只能用「过敏反应」来形容的糟糕结果。
+结果显示，在不同模型上都相对当前 SOTA 有显著提升，表格方面尤为突出。主要的例外是 Gemini：它在希伯来语解析上整体表现很差，而对我们方法则是只能用明显的效果下降。
+
+![整体解析准确率](https://www.ai21.com/wp-content/uploads/2026/01/Overall-Parsing-Accuracy-Text-Tables-1-1024x538.webp)
+
+![表格解析准确率](https://www.ai21.com/wp-content/uploads/2026/01/Table-Parsing-Accuracy-converted-from-png-1024x538.webp)
+
+![文本解析准确率](https://www.ai21.com/wp-content/uploads/2026/01/Text-Parsing-Accuracy-1-1024x538.webp)
 
 ## 把 Word Shape Encoding 用在其他 RTL 语言上
 
 虽然我们的方法对希伯来语始终能改进结果，阿拉伯语的表现则更微妙。以 [**Kitab-Bench**](https://github.com/mbzuai-oryx/KITAB-Bench) 为评估框架，我们观察到性能分化：我们的编码方法提升了 **GPT-4o-mini** 的解析质量，却让 **GPT-4.1** 的质量下降。
 
-我们推断：对 RTL 格式的处理并非解析质量的唯一决定因素，模型对特定语言的曝光度非常重要。对阿拉伯语这样的广泛使用语言，尽管其书写体系复杂，解析质量依然很高，原因很可能是可用的训练数据量极其庞大。
+我们推断：对 RTL 格式的处理并非解析质量的唯一决定因素，模型对特定语言的接触该语言的程度非常重要。对阿拉伯语这样的广泛使用语言，尽管其书写体系复杂，解析质量依然很高，原因很可能是可用的训练数据量极其庞大。
 
 为了验证这一理论，我们需要一个量化指标来评估模型对阿拉伯语 OCR 的理解程度——以缺乏「困惑（confusion）」来表达。我们假设：如果模型「困惑」，那么对同一提示多次提问会得到差异显著的回答。我们把这定义为 **自洽性（self-consistency）**：同一输入下独立输出之间的一致程度。
 
 计算方法：对我们的测试集解析 $n$ 次，计算所有输出之间的平均两两相似度。数学表达为：
 
+$$
 \text{Self-Consistency} = \frac{1}{n(n-1)/2} \sum_{i=1}^{n-1} \sum_{j=i+1}^n S(G_i, G_j)
+$$
 
 其中：
 
-- n 是独立解析的次数。
-- G_i 和 G_j 是各次生成的解析结果。
-- S 是由 **OmniDocBench** 指标定义的相似度函数。
+- $n$ 是独立解析的次数。
+- $G_i$ 和 $G_j$ 是各次生成的解析结果。
+- $S$ 是由 **OmniDocBench** 指标定义的相似度函数。
 
 我们的自洽性分析揭示了一个清晰的模式：
 
@@ -131,7 +141,11 @@ body_sha: 574b22cf92de
 
 ### 阿拉伯语自置信度：
 
+![阿拉伯语 OCR 自洽性](https://www.ai21.com/wp-content/uploads/2026/01/Self-Confidence-in-Arabic-OCR-Parsing-1-1024x538.webp)
+
 ### 希伯来语自置信度：
+
+![希伯来语解析自洽性](https://www.ai21.com/wp-content/uploads/2026/01/Self-Confidence-in-Hebrew-Parsing-1-1024x538.webp)
 
 ## 训练我们自己的模型
 
@@ -160,6 +174,8 @@ body_sha: 574b22cf92de
 
 - **数据不足：** 我们的训练集可能不够大，未能覆盖这些边缘情况。
 - **微调深度：** 模型可能对这些模式的学习尤其困难，需要更有针对性的数据和更深入微调过程。
+
+![AI21 解析模型与 GPT-5.2 对比](https://www.ai21.com/wp-content/uploads/2026/01/AI21-Parsing-model-vs-GPT-5.2-comparison-across-metric-1-1024x478.webp)
 
 ## 结论
 

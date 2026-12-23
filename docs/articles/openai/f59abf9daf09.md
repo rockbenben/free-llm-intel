@@ -1,28 +1,20 @@
 ---
 vendor: openai
 title: GPT‑5.4 Thinking 系统卡
-original_title: GPT-5.4 Thinking System Card
+original_title: GPT‑5.4 Thinking System Card
 url: https://openai.com/index/gpt-5-4-thinking-system-card
 date: 2026-03-05
 lang: zh
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: f8e95c7653d5
+body_sha: f3d11b5d7cf1
 translator: agent
 ---
 
-March 5, 2026
-
-Publication
-
-Safety
-
 # GPT‑5.4 Thinking 系统卡
 
-Read the System Card
-
-
+[阅读完整系统卡](https://deploymentsafety.openai.com/gpt-5-4-thinking)
 
 ## 引言
 

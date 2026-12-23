@@ -8,14 +8,8 @@ lang: en
 captured: 2026-11-24
 extractor: readability-v1
 status: ok
-body_sha: b97eeb7d040a
+body_sha: 1a1434ccc1a5
 ---
-
-Nov 23, 2026
-
-10 minute read
-
-# AI readiness assessment: Is your enterprise prepared?
 
 ![AI readiness assessment: Is your enterprise ready?](https://cdn.sanity.io/images/rjtqmwfu/web3-prod/2fe8f3315b7d7b2dde0fec7473be95dd5249460f-3840x2160.png?auto=format&fit=max&q=80&w=1130)
 
@@ -39,13 +33,13 @@ Our recent [IDC InfoBrief on sovereign AI adoption](https://cohere.com/blog/stat
 
 An organization can be strong in some areas of AI readiness and weak in others, with the weakest dimension usually being the bottleneck or risk to moving forward. The effective AI readiness assessment can be broken down into seven distinct areas:
 
-- Strategy and leadership alignment
-- AI technical expertise resources
-- Technology and infrastructure
-- Governance, risk, and compliance
-- Data readiness for AI
-- Organizational change
-- Use case discovery, prioritization, and value
+1. Strategy and leadership alignment
+2. AI technical expertise resources
+3. Technology and infrastructure
+4. Governance, risk, and compliance
+5. Data readiness for AI
+6. Organizational change
+7. Use case discovery, prioritization, and value
 
 ### Strategy and leadership alignment
 
@@ -127,7 +121,49 @@ This is exactly why starting with an AI readiness assessment is a wise move. It 
 
 This checklist can help enterprise leaders to evaluate and self-score the state of their organization, identifying gaps and misalignments to inform their readiness action plan. Scoring: 0 (not started), 1 (preliminary readiness), 2 (basic readiness), 3 (moderate readiness), 4 (strong readiness), 5 (advanced readiness).
 
-![AI readiness checklist](https://cdn.sanity.io/images/rjtqmwfu/web3-prod/ee93e7aa97dce4ddb44e240b2e599e8297c5434a-1750x1938.jpg?auto=format&fit=max&q=80&w=800)
+### Strategy and leadership alignment
+
+- **Ready：** Executive sponsors champion AI; executive ownership is clear and communicated; business outcomes, ROI and KPIs are defined and documented; funding model is in place.
+- **Common gaps：** Adoption treated as purely technical; leadership not aligned on strategy, vision and ownership; proceeding without clear ROI and KPIs.
+- **Self-score：** ___ / 5
+
+### AI technical expertise resources
+
+- **Ready：** Technical and developer skills hired or brought in as FDEs; technical experts embedded in business units; AI collaboration frameworks available to non-technical employees.
+- **Common gaps：** Legacy skills do not translate to AI; shortage of technical talent; key non-technical employees lack AI skills.
+- **Self-score：** ___ / 5
+
+### Technology and infrastructure
+
+- **Ready：** AI infrastructure objectives and budget defined; platform chosen to meet strategic goals; public cloud, private cloud or on-premises deployment determined and documented; sovereignty, residency and compliance needs met.
+- **Common gaps：** Outdated legacy infrastructure; limited deployment options; unmitigated security and compliance risks.
+- **Self-score：** ___ / 5
+
+### Governance, risk and compliance
+
+- **Ready：** Policies and guidelines defined and documented; clear top-down business and technical ownership of compliance and risk; plans aligned with market-specific regulations (e.g. EU AI Act) and global standards; AI risk management team and process in place.
+- **Common gaps：** Governance a checkbox rather than embedded in operations; missing leadership buy-in; ownership and accountability lacking; compliance gaps; AI risks and potential impacts not assessed, measured or mitigated.
+- **Self-score：** ___ / 5
+
+### Data readiness for AI
+
+- **Ready：** High-quality, well-governed data; clear data access permissions; transparent, tracked data lineage.
+- **Common gaps：** Data sourced and stored in fragmented systems; access not defined or managed; poor data quality.
+- **Self-score：** ___ / 5
+
+### Organizational change
+
+- **Ready：** Roles and responsibilities realigned for AI; technical talent (internal or FDEs) in place; defined employee upskilling; organization-wide change management plan to build trust.
+- **Common gaps：** Talent shortage weakens planning; employee readiness an afterthought; inadequate education and communication create resistance.
+- **Self-score：** ___ / 5
+
+### Use case discovery, prioritization and value
+
+- **Ready：** Cross-functional and team-based use case discovery completed; prioritized workflow and organization-level use cases identified; tied to measurable outcomes; sequenced rollout defined and ready.
+- **Common gaps：** Lack of strategic vision misses transformational uses; focus only on existing workflow automation; use cases not prioritized or roadmapped.
+- **Self-score：** ___ / 5
+
+[View the original checklist image](https://cdn.sanity.io/images/rjtqmwfu/web3-prod/ee93e7aa97dce4ddb44e240b2e599e8297c5434a-1750x1938.jpg?auto=format&fit=max&q=80&w=800)
 
 [Download the checklist](https://cohere.com/ai-readiness-assessment-checklist)
 
@@ -154,9 +190,3 @@ Data readiness for AI means having clean, accessible, well‑governed data with 
 ### What is an AI readiness framework?
 
 An AI readiness framework is a structured set of dimensions, such as strategy, technology, governance, talent, and data, that organizations use to diagnose gaps before launching AI initiatives. It provides a common language and roadmap for moving from assessment to production to full organizational transformation. Learn more about how [AI readiness leads to the AI‑native enterprise](https://cohere.com/blog/enterprise-ai-maturity-model-pt2).
-
-## Read this next
-
-- [![Crunchbase in North: Intelligence and predictive market signals for growth-stage and startup companies](https://cdn.sanity.io/images/rjtqmwfu/web3-prod/dd6f09e12e0c0a4d3b76043b893998f2470aac8c-3840x2160.png?auto=format&fit=max&q=80&w=440)](https://cohere.com/blog/crunchbase-in-north)[Enterprise AI](https://cohere.com/blog/tag/enterprise-ai)[Company News](https://cohere.com/blog/tag/company-news)[Crunchbase in North: Private market signals for growth-stage companiesNov 17, 20262 min read](https://cohere.com/blog/crunchbase-in-north)
-- [![White Compass Video Intelligence logo centred on a vibrant abstract background featuring flowing shapes in orange, red, blue and purple.](https://cdn.sanity.io/images/rjtqmwfu/web3-prod/5b9ff3a7e2f137ce76f765d1bde012815b35b350-3840x2160.jpg?auto=format&fit=max&q=80&w=440)](https://cohere.com/blog/video-intelligence-preview)[Product Launch](https://cohere.com/blog/tag/product-launch)[Enterprise AI](https://cohere.com/blog/tag/enterprise-ai)[Video intelligence: Make every moment in your video library searchableNov 16, 20264 min read](https://cohere.com/blog/video-intelligence-preview)
-- [![](https://cdn.sanity.io/images/rjtqmwfu/web3-prod/7a06e826c9fb34189fdd3344a3de747cc99d53a6-7680x4320.png?auto=format&fit=max&q=80&w=440)](https://cohere.com/blog/cohere-expands-its-sovereign-ai-platform-with-aisle-and-cubic)[Company News](https://cohere.com/blog/tag/company-news)[Sovereign AI](https://cohere.com/blog/tag/sovereign-ai)[Cohere Expands Its Sovereign AI Platform with AISLE and cubicNov 13, 20264 min read](https://cohere.com/blog/cohere-expands-its-sovereign-ai-platform-with-aisle-and-cubic)

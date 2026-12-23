@@ -9,18 +9,16 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: 0e91b9968bf8
+body_sha: a897f6022e50
 ---
 
 2025年12月18日
 
-
-安全
+安全与对齐
 
 # GPT‑5.2 系统卡附录：GPT‑5.2 Codex
 
-阅读系统卡
-
+[阅读系统卡](https://deploymentsafety.openai.com/gpt-5-2-codex)
 
 ## 介绍
 

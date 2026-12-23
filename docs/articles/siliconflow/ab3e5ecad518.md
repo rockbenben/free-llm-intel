@@ -9,10 +9,8 @@ captured: 2026-11-05
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: f1460d90efad
+body_sha: c048c2b84949
 ---
-
-### [【模型服务调整】Kimi-K2、GLM-4.6 等多款模型停止服务](https://docs.siliconflow.cn/docs/release-notes/overview#模型服务调整kimi-k2glm-46-等多款模型停止服务)
 
 为了进一步优化资源配置，提供更先进和优质的技术服务，平台将于 2026-05-15 对下列模型进行下线处理：
 
@@ -29,3 +27,5 @@ body_sha: f1460d90efad
 - Qwen/Qwen3-235B-A22B-Instruct-2507
 
 若您正在使用上述任一模型，建议您尽快切换到其他模型，以免服务受到影响。
+
+[原始公告](https://docs.siliconflow.cn/docs/release-notes/overview#模型服务调整kimi-k2glm-46-等多款模型停止服务)

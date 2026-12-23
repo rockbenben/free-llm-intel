@@ -9,20 +9,18 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: 749da5cc0a8f
+body_sha: 8147e96f136f
 ---
-
 
 2026年1月21日
 
-全球事务
+[全球事务](https://openai.com/news/global-affairs/)
 
 # 各国可如何应对 AI 能力积压问题
 
 作者：George Osborne，OpenAI for Countries 负责人
 
-
-
+[阅读报告](https://cdn.openai.com/pdf/openai-ending-the-capability-overhang.pdf)
 
 AI 正以惊人的速度发展，但许多国家尚未充分利用其潜力来造福人民、推动经济增长。在能够驾驭这些工具的国家与尚未采取行动的国家之间，正形成显著的[能力积压 (Capability Overhang)](https://openai.com/index/ai-for-self-empowerment/) 差距。如果这一差距持续扩大，少数国家将在经济和技术领域进一步领跑，而其他国家则面临落后的风险。这种差距一旦形成，将难以逆转。
 
@@ -44,7 +42,28 @@ AI 正以惊人的速度发展，但许多国家尚未充分利用其潜力来�
 
 关于 OpenAI for Countries 扩展计划的更多内容，可查阅[《弥合能力鸿沟》报告](https://cdn.openai.com/pdf/openai-ending-the-capability-overhang.pdf)。
 
-
 ## 作者
 
 George Osborne
+
+## 引语
+
+```
+1
+2
+3
+4
+5
+6
+7
+8
+9@techreport{openaiecon2026capabilityoverhang,
+  author = {{OpenAI Economic Research Team}},
+  title = {Ending the Capability Overhang: {AI} is advancing fast and countries must better use today's capabilities to close the gap},
+  date = {2026-01},
+  year = {2026},
+  institution = {OpenAI},
+  type = {Report},
+  url = {https://cdn.openai.com/pdf/openai-ending-the-capability-overhang.pdf},
+}
+```

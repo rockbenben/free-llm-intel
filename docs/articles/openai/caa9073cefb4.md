@@ -9,11 +9,10 @@ captured: 2026-11-14
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: 384a3ec6a866
+body_sha: b184192ee40f
 ---
 
 2026年11月9日
-
 
 # ChatGPT Enterprise 现已在 AWS Marketplace 上线
 
@@ -25,7 +24,7 @@ body_sha: 384a3ec6a866
 
 这些 OpenAI 产品[与 Amazon Bedrock 中提供的 OpenAI 模型相辅相成](https://openai.com/index/openai-on-aws/)。开发者可以使用 Amazon Bedrock 中的 OpenAI 模型构建 AI 应用和智能体，企业各部门的团队则可在日常工作中使用 ChatGPT Enterprise。组织可以根据自身的工作负载和治理要求，选择合适的使用方式。
 
-1 条/ 共 3 条
+1/3
 
 > “企业希望让各个团队都能用上 AI，同时不增加采购环节。ChatGPT Enterprise 上架 AWS Marketplace 后，客户可以通过自己的 AWS 账户购买，将其与其他软件支出统一管理，并更快地从评估阶段推进到部署阶段。通过与 OpenAI 合作，我们正将全球使用最广泛的 AI 产品之一带给 AWS 客户。”
 
@@ -46,6 +45,3 @@ body_sha: 384a3ec6a866
 符合条件的客户还可以通过 AWS Marketplace 获取 ChatGPT 医疗保健版和 ChatGPT 金融服务版。
 
 请联系你的 OpenAI 或 AWS 客户团队，确认是否符合条件，并[点击此处](https://aws.amazon.com/marketplace/pp/prodview-sscra4m7iracg)通过 AWS Marketplace 开始使用 ChatGPT Enterprise。
-
-
-## 作者

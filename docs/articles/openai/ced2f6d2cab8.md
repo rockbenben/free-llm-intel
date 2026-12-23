@@ -9,7 +9,7 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: 3c511c6d7957
+body_sha: 4982429fb85d
 ---
 
 2026年2月27日
@@ -17,7 +17,6 @@ body_sha: 3c511c6d7957
 公司
 
 # OpenAI 与亚马逊宣布建立战略合作伙伴关系
-
 
 **最新消息：**
 

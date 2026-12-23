@@ -9,19 +9,16 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: a44f9e497914
+body_sha: 4cc0824aa82b
 ---
-
 
 # Canva
 
 Canva’s AI-powered Magic Studio used 5 billion times and counting.
 
-立即试用
+[立即试用](https://chatgpt.com/team-sign-up) · [咨询我们团队](https://openai.com/zh-Hans-CN/contact-sales/)
 
-
-咨询我们团队
-
+![白色 Canva 标志置于鲜艳的紫色背景上。](https://images.ctfassets.net/kftzwdyauwt9/7lqBnA8Gaz7fvmABCmlQ4x/6ce679925b23e96d410c8b5509480806/Canva.png?w=3840&q=90&fm=webp)
 
 Canva 作为视觉沟通平台，每月吸引超过 1.75 亿用户制作演示文稿、视频、文档、网站、社交媒体图稿等内容。全球多数知识工作者缺乏设计训练，但 Canva 凭借简易界面、海量素材库和高效工具，让任何人都能创作视觉震撼的内容。
 
@@ -43,7 +40,11 @@ Magic Studio 必须确保文本、图片、视频等多模态元素高效协同�
 - [Magic Design](https://www.canva.com/magic-design/) 作为 Canva 的设计生成工具，融合了 OpenAI 的 API 与 Canva 自主研发的 AI 设计引擎，以及超过 1 亿件素材和模板的资源库。用户只需输入创作提示，即可生成演示文稿、社交媒体帖子和视频内容。
 - [Magic Switch](https://www.canva.com/pro/magic-switch/) 能一键将单一设计转换为无数格式。Canva 借助 OpenAI 的 API 和视觉技术解析理解各类设计内容，从白板到演示文稿皆可处理。Magic Switch 可实现内容摘要、翻译、重组，甚至转换为电子邮件、歌词等其他格式。用户只需描述需求，例如“将此海报转换为法语演示文稿”或“将此文档调整为横向排版”。OpenAI 的 GPT‑4 模型支持 100 多种语言的即时翻译。
 
+![Canva Magic Studio 主页叠加在蓝粉色调的抽象表现主义数字画作上。](https://images.ctfassets.net/kftzwdyauwt9/bcyEWNucFNbUsrKs9mTHf/28f330217e84323f4804a1380ffa59d2/3.jpg?w=3840&q=90&fm=webp)
+
 Magic Design 将 OpenAI 的 API 与 Canva 自主研发的 AI 设计引擎及超过 1 亿件素材模板库相结合。
+
+![Canva Magic Switch UI 叠加于蓝紫色调的抽象表现主义数字画作之上。](https://images.ctfassets.net/kftzwdyauwt9/4kIYX3HZ6hfA79G83SmNau/d6926e1bcd2616058bbcd553dac3f510/1.jpg?w=3840&q=90&fm=webp)
 
 Magic Switch 功能只需点击按钮，即可将单一设计转换为无数其他格式。
 
@@ -63,4 +64,4 @@ Canva 与 OpenAI 的紧密合作不仅限于 Magic Studio。原生 [DALL-E 应�
 
 ## 想深入了解面向企业的 ChatGPT？
 
-联系我们的团队
+[联系我们的团队](https://openai.com/zh-Hans-CN/contact-sales/)

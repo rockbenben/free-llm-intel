@@ -9,19 +9,18 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: cb86781099f0
+body_sha: f1b0c1cb32de
 ---
 
 2026年1月20日
 
-安全
+安全与对齐
 
 公司
 
 # 我们的年龄预测方法
 
 在既有工作的基础上，进一步加强青少年安全保障。
-
 
 *2026 年 8 月 25 日更新：**年龄预测已开始在欧盟推出，帮助我们为全球更多青少年提供适龄体验。*
 

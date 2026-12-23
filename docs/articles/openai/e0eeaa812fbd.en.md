@@ -8,22 +8,14 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 02fe52ca5e3a
+body_sha: c921dbecbd7a
 ---
-
-
-May 18, 2023
-
-Product
 
 # Introducing the ChatGPT app for iOS
 
 The ChatGPT app syncs your conversations, supports voice input, and brings our latest model improvements to your fingertips.
 
-Download on the App Store
-
-
-
+![An abstract digital painting of angled pastel and dark brushstrokes blending lavender, peach, blue, and violet tones with a bright central highlight.](https://images.ctfassets.net/kftzwdyauwt9/1rvUTM2fQXpsgrVn3v71tm/93cc06810670a52d2c3ccfe40b8e0ddd/Introducing_the_ChatGPT_app_for_iOS.png?w=3840&q=90&fm=webp)
 
 Since the release of ChatGPT, we’ve heard from users that they love using ChatGPT on the go. Today, we’re launching the ChatGPT app for iOS.
 
@@ -43,4 +35,4 @@ With the ChatGPT app for iOS, we’re taking another step towards [our mission�
 
 P.S. Android users, you’re next! ChatGPT will be coming to your devices soon.
 
-- [Download on the App Store](https://apps.apple.com/app/openai-chatgpt/id6448311069)
+- [Download on the App Store(opens in a new window)](https://apps.apple.com/app/openai-chatgpt/id6448311069)

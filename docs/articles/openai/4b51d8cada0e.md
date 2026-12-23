@@ -9,15 +9,14 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: 2f15a67ce4e6
+body_sha: 7ba07bb5c446
 ---
 
 2026年2月26日
 
-全球事务
+[全球事务](https://openai.com/news/global-affairs/)
 
 # OpenAI Codex 联动 Figma：实现代码与设计的无缝衔接
-
 
 要点：
 

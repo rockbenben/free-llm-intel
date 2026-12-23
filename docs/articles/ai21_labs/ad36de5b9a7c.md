@@ -9,7 +9,7 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 7f94f3cfcb46
+body_sha: 29384a4daebc
 ---
 
 今年早些时候，我们[发布了 Maestro](https://www.ai21.com/blog/maestro-ai-planning-orchestration/)：一种全新的 agentic AI 系统，旨在以精准方式应对复杂、数据密集型的任务。自那以来，我们见证了企业各团队——从法务到财务——日益增长的兴趣，他们准备超越原型聊天机器人，迈入真正的自动化。
@@ -47,6 +47,8 @@ AI21 Maestro 不是框架，也不是工具箱。它是一个内建智能、理�
 - **让你对结果有完全的可见性**——通过可视化执行图和置信分数——你可以追溯每个决策是如何做出的。
 - **针对你的数据和用例定制性能**——通过离线仿真优化准确性、速度和资源效率——在生产环境运行任何东西之前完成。
 
+![AI21 Maestro 智能体](https://www.ai21.com/wp-content/uploads/2025/07/AI-Built-for-Enterprise-Knowledge-Work_Inner_Image-1024x576.webp)
+
 这一切都自主发生，无需数月的研发工作——不必手工硬编码决策逻辑或错误处理流程。
 
 ## 你能用 Maestro 做什么
@@ -62,6 +64,8 @@ AI21 Maestro 专为企业级知识工作打造——那种需要跨多数据源�
 市场团队可以问 Maestro："第二季度欧洲客户最关注的问题是什么？"它从 CRM 笔记、支持工单和反馈表中提取信息——然后把最高频的问题、区域模式和产品缺口提炼为一份结构化的管理层摘要。不需要仪表盘，不需要打标规则，不需要等待。
 
 这只是两个例子。只要你的团队深陷混乱、多源、数据密集的工作流——Maestro 就能进场。在下方视频中，你可以看到 Maestro 在一个合规用例中的应用。
+
+[观看视频](https://player.vimeo.com/video/1099369187?dnt=1)
 
 ## 为什么 Maestro 能在别人失手处交付
 

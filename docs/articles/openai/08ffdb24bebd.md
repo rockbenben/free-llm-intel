@@ -9,7 +9,7 @@ captured: 2026-10-10
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: 67cedc67aa2a
+body_sha: 9a250d900838
 ---
 
 2026年9月21日
@@ -17,7 +17,6 @@ body_sha: 67cedc67aa2a
 公司
 
 # 数学与人工智能咨询小组
-
 
 8月28日，我们开始训练一个新的内部模型。除了[解决纳维–斯托克斯千禧年大奖难题⁠](https://openai.com/index/navier-stokes-solution/)外，该模型目前还解决了数学大多数领域中100多个长期悬而未决的开放问题。该模型在数学领域的[进展速度⁠](https://openai.com/index/navier-stokes-solution/#astra-internal-model-open-math-problems)令OpenAI内部的数学家感到惊讶。为帮助数学界做好准备并适应变化，我们开始在内部探讨如何以最佳方式向学界通报这一迅速进展。
 
@@ -44,5 +43,3 @@ body_sha: 67cedc67aa2a
 - Ravi Vakil（斯坦福大学）
 - Edward Witten（IAS）
 - Melanie Matchett Wood（哈佛大学）
-
-- [2026 年](https://openai.com/news/?tags=2026)

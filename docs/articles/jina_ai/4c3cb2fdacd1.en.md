@@ -8,36 +8,24 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 010f9fbaa85c
+body_sha: 11ced4f98e5d
 ---
-
-Press release
-
-September 04, 2025
 
 # Jina Code Embeddings: SOTA Code Retrieval at 0.5B and 1.5B
 
 Code generation LLMs → code embeddings: 0.5B/1.5B models achieve SOTA performance across 25 code retrieval benchmarks.
 
-Jina AI • 6 minutes read
+Author: Jina AI
 
-Efficient Code Embeddings from Code Generation Models
+[Efficient Code Embeddings from Code Generation Models](https://arxiv.org/abs/2508.21290v1)
 
 jina-code-embeddings is a novel code embedding model suite designed to retrieve code from natural language queries, perform technical question-answering, and identify semantically similar code snippets across programming languages. It makes innovative use of an autoregressive backbone pre-trained on both text and code, generating embeddings via last-token pooling. We outline the training recipe and demonstrate state-of-the-art performance despite the relatively small size of the models, validating this approach to code embedding model construction.
 
-arXiv.org
-
-Daria Kryvosheieva
-
-jina-code-embeddings-1.5b - Search Foundation Models
+[jina-code-embeddings-1.5b - Search Foundation Models](https://jina.ai/models/jina-code-embeddings-1.5b/)
 
 Efficient code embeddings from code generation models
 
-Search Foundation Models
-
-Jina AI
-
-jinaai/jina-code-embeddings-1.5b · Hugging Face
+[jinaai/jina-code-embeddings-1.5b · Hugging Face](https://huggingface.co/jinaai/jina-code-embeddings-1.5b)
 
 We’re on a journey to advance and democratize artificial intelligence through open source and open science.
 
@@ -47,14 +35,16 @@ Today we're releasing `jina-code-embeddings`, a new suite of code embedding mode
 
 | Model | Parameters | Overall AVG | MTEB Code AVG |
 | --- | --- | --- | --- |
-| [jina-code-embeddings-1.5b](https://jina.ai/?sui&model=jina-code-embeddings-1.5b) | **1.54B** | **79.04%** | **78.94%** |
-| [jina-code-embeddings-0.5b](https://jina.ai/?sui&model=jina-code-embeddings-0.5b) | **494M** | **78.41%** | **78.72%** |
+| [jina-code-embeddings-1.5b](https://jina.ai/api-dashboard/embedding/?model=jina-code-embeddings-1.5b) | **1.54B** | **79.04%** | **78.94%** |
+| [jina-code-embeddings-0.5b](https://jina.ai/api-dashboard/embedding/?model=jina-code-embeddings-0.5b) | **494M** | **78.41%** | **78.72%** |
 | voyage-code-3 | Unknown* | 79.23% | 79.84% |
 | gemini-embedding-001 | Unknown* | 77.38% | 76.48% |
-| [jina-embeddings-v4](https://jina.ai/?sui&model=jina-embeddings-v4) | 3.8B | 74.11% | 74.87% |
+| [jina-embeddings-v4](https://jina.ai/api-dashboard/embedding/?model=jina-embeddings-v4) | 3.8B | 74.11% | 74.87% |
 | Qwen3-Embedding-0.6B | 600M | 73.49% | 74.69% |
 
 > *Closed-source models with undisclosed architecture
+
+![Dark green chart comparing performance of multiple embeddings on code retrieval tasks, with x-axis labeled "Performance Score](https://cms.jina.ai/content/images/2025/09/code_retrieval_boxplot_improved-1.png)
 
 The models support cross-lingual retrieval across 29 natural languages and over 15 programming languages. Natural languages include English, Chinese, French, Spanish, Portuguese, German, Italian, Russian, Japanese, Korean, Vietnamese, Thai, and Arabic, while programming languages span Python, JavaScript, Java, C++, C#, Go, Rust, TypeScript, SQL, MATLAB, R, Swift, Kotlin, HTML/CSS, PHP, Ruby, Scala, Perl, and Shell. jina-code-embeddings enables searching from any natural language to find code in any programming language, as well as cross-language code search between programming languages. As a specialized code retrieval model, it's not optimized for natural language to natural language search.
 
@@ -68,11 +58,11 @@ Both models were trained with [five task-specific instruction prefixes for diffe
 | `code2nl` | Code to documentation | "Find the most relevant comment given the following code snippet:\n" |
 | `code2completion` | Autocomplete scenarios | "Find the most relevant completion given the following start of code snippet:\n" |
 
-## [*tag*](https://jina.ai/news/jina-code-embeddings-sota-code-retrieval-at-0-5b-and-1-5b/#training-recipe)Training Recipe
+## Training Recipe
 
 We use pre-trained code generation models as embedding backbones. Built on `Qwen2.5-Coder-0.5B` and `1.5B`, our models feature:
 
-| Feature | [jina-code-embeddings-0.5b](https://jina.ai/?sui&model=jina-code-embeddings-0.5b) | [jina-code-embeddings-1.5b](https://jina.ai/?sui&model=jina-code-embeddings-1.5b) |
+| Feature | [jina-code-embeddings-0.5b](https://jina.ai/api-dashboard/embedding/?model=jina-code-embeddings-0.5b) | [jina-code-embeddings-1.5b](https://jina.ai/api-dashboard/embedding/?model=jina-code-embeddings-1.5b) |
 | --- | --- | --- |
 | **Base Model** | Qwen2.5-Coder-0.5B | Qwen2.5-Coder-1.5B |
 | **Embedding Dimensions** | 896 | 1536 |
@@ -86,17 +76,17 @@ Traditional code embedding models face a fundamental bottleneck: there simply ar
 
 For underrepresented tasks like cross-framework code translations, we generated synthetic data using LLMs, with every synthetic example manually validated for quality. Our training data combined existing MTEB code task training splits with adapted public datasets including CommitPackFT, SWE-Bench, Spider, MBPP, and CodeSearchNet.
 
-Unlike [jina-embeddings-v3](https://jina.ai/?sui&model=jina-embeddings-v3) and `v4`, we didn't use LoRA and went straight to full post-training. For small models like ours (494M and 1.54B parameters), LoRA's parameter efficiency becomes less compelling—the adapter overhead can actually hurt performance when you have limited capacity. We needed every parameter working on the embedding task. Even for multi-task scenarios, task-specific instruction prefixes proved cleaner than multiple LoRA adapters. Instead of switching weight configurations, we simply prepend different instructions—much leaner and more aligned with how LLMs naturally process conditional information.
+Unlike [jina-embeddings-v3](https://jina.ai/api-dashboard/embedding/?model=jina-embeddings-v3) and `v4`, we didn't use LoRA and went straight to full post-training. For small models like ours (494M and 1.54B parameters), LoRA's parameter efficiency becomes less compelling—the adapter overhead can actually hurt performance when you have limited capacity. We needed every parameter working on the embedding task. Even for multi-task scenarios, task-specific instruction prefixes proved cleaner than multiple LoRA adapters. Instead of switching weight configurations, we simply prepend different instructions—much leaner and more aligned with how LLMs naturally process conditional information.
 
 Training was remarkably efficient: both models were trained using contrastive learning with InfoNCE loss on 4x A100 80GB GPUs, completing in just 8.3 hours for the 0.5B model and 12 hours for the 1.5B variant.
 
 Finally, we benchmarked different pooling strategies. Last-token pooling achieved 78.41% overall average, consistently outperforming mean pooling (77.20%) and latent attention pooling (78.27%) across all benchmark categories. This 1.2 percentage point advantage led us to break from the mean pooling tradition we established in `jina-embeddings-v2`, `v3`, and `v4`. As more retrieval models build on decoder-only LLMs, last-token pooling becomes the natural choice—mean pooling simply doesn't align well with unidirectional attention mechanisms. While mean pooling can work and often trains more easily in early steps (likely due to its convex optimization landscape), our experiments consistently show it plateaus below the performance ceiling that last-token pooling achieves.
 
-## [*tag*](https://jina.ai/news/jina-code-embeddings-sota-code-retrieval-at-0-5b-and-1-5b/#getting-started)Getting Started
+## Getting Started
 
 Both models work seamlessly via our Search Foundation API and with popular frameworks including `sentence-transformers`, `transformers` and `llama.cpp`
 
-### [*tag*](https://jina.ai/news/jina-code-embeddings-sota-code-retrieval-at-0-5b-and-1-5b/#via-api)Via API
+### Via API
 
 ```
 curl http://api.jina.ai/v1/embeddings \
@@ -111,7 +101,7 @@ curl http://api.jina.ai/v1/embeddings \
 EOFEOF
 ```
 
-### [*tag*](https://jina.ai/news/jina-code-embeddings-sota-code-retrieval-at-0-5b-and-1-5b/#via-sentence-transformers)Via `sentence-transformers`
+### Via `sentence-transformers`
 
 ```
 from sentence_transformers import SentenceTransformer
@@ -135,7 +125,7 @@ document_embeddings = model.encode(documents, prompt_name="nl2code_document")
 similarity = model.similarity(query_embeddings, document_embeddings)
 ```
 
-### [*tag*](https://jina.ai/news/jina-code-embeddings-sota-code-retrieval-at-0-5b-and-1-5b/#via-transformers)Via `transformers`
+### Via `transformers`
 
 ```
 from transformers import AutoModel, AutoTokenizer
@@ -163,7 +153,7 @@ outputs = model(**batch_dict)
 embeddings = last_token_pool(outputs.last_hidden_state, batch_dict['attention_mask'])
 ```
 
-### [*tag*](https://jina.ai/news/jina-code-embeddings-sota-code-retrieval-at-0-5b-and-1-5b/#matryoshka-embeddings-cut-off)Matryoshka Embeddings Cut-Off
+### Matryoshka Embeddings Cut-Off
 
 Both models was trained with Matryoshka representation learning for dimensions `[64, 128, 256, 512, 896]`, allowing you to truncate embeddings without recomputing:
 
@@ -178,33 +168,10 @@ tiny_embedding = full_embedding[:128]   # 0.5B supports down to 64d
 
 This flexibility enables trading off between performance and efficiency based on your requirements.
 
-## [*tag*](https://jina.ai/news/jina-code-embeddings-sota-code-retrieval-at-0-5b-and-1-5b/#conclusion)Conclusion
+## Conclusion
 
 `jina-code-embeddings` demonstrates that effective code embeddings *don't* require massive scale. By building on code generation models and applying targeted fine-tuning, we achieve state-of-the-art performance with models under 1.5B parameters.
 
 The strong results from such compact models (0.5B/1.5B) validate our thesis: **the right foundation matters more than parameter count.** Generation models understand code semantics—that understanding transfers directly to representation tasks.
 
 This aligns with our broader vision at Jina AI: unified architectures where embedding and generation emerge from the same foundation, pushing the boundaries of what's possible with search foundation models.
-
-Categories:
-
-star
-
-Featured
-
-Press release
-
-rss_feed
-
-
-September 14, 2026 • 9 minutes read
-
-jina-ocr-v1: Faster Document Parsing on Low-Budget GPUs
-
-August 03, 2026 • 11 minutes read
-
-jina-reranker-v3.5: Faster Listwise Reranking with Hybrid Attention and Self-Distillation
-
-May 12, 2026 • 7 minutes read
-
-jina-embeddings-v5-omni: Embeddings for Text, Image, Audio and Video

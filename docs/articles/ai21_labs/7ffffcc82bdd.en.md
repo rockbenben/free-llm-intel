@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: b07ee2ae2271
+body_sha: 81cd922a4484
 ---
 
 If you look at LinkedIn posts and keynote titles from 2024, you might think it was *the* year of [AI agents](https://www.ai21.com/ai-agents/). Social networks are flooded with videos of agents taking on all sorts of complex tasks, from ordering pizza to writing production-level code. The conceptual leap came when Anthropic released their “[Computer use](https://www.anthropic.com/news/3-5-models-and-computer-use)” in October, followed by OpenAI’s “[Operator](https://openai.com/index/introducing-operator/),” which took it even further—agents that connect to a computer and gain access to the keyboard and mouse. Just like a real human. Although these are still early-stage technologies, the very fact they are presented so naturally is both exciting and unsettling.
@@ -43,6 +43,8 @@ Building a production-ready AI agent demands a deep skill set. You need expertis
 
 ## So, If These Aren’t Really “Agents,” What Are They?
 
+![Meme](https://www.ai21.com/wp-content/uploads/2025/02/image.png)
+
 At this point, most commercial “AI Agent” solutions typically fall into one of the following categories:
 
 ### Tool Use and Function Calling
@@ -59,7 +61,9 @@ Here, too, we’re talking about a *system*, not a pure agent. At its core sits 
 First [introduced in 2023](https://arxiv.org/pdf/2210.03629), this approach combines two essentials for any agent: the ability to reason about instructions and states, and the capacity to take actions. It utilizes techniques like [Chain of Thought](https://arxiv.org/pdf/2201.11903) for deep logical processes (think about word problems you need to solve step by step), plus the ability to connect to external tools. At each step, the model makes an *observation* based on the data it has, decides on an *action*, executes it, and then moves to the next observation stage. It continues until the final decision is to return a response to the user.
 There are significant constraints here: the process runs sequentially, which complicates runtime optimization. Also, end users don’t control the decision-making sequence; it all happens autonomously. That might be convenient, but the results aren’t always great, and debugging can be downright impossible.
 
-ReAct framework, REACT: SYNERGIZING REASONING AND ACTING IN LANGUAGE MODELS, 2023
+![ReAct – Reasoning and Acting](https://www.ai21.com/wp-content/uploads/2025/02/image-1.png)
+
+*ReAct framework, REACT: SYNERGIZING REASONING AND ACTING IN LANGUAGE MODELS, 2023*
 
 ## But It’s Not Just Hype
 

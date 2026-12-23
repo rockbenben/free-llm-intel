@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 0d3208b7a35a
+body_sha: f07d4b223459
 ---
 
 # Rethinking LLM Evaluation with 3C3H: AraGen Benchmark and Leaderboard
@@ -352,54 +352,20 @@ We believe that the **AraGen Leaderboard** represents an important step in LLM e
 
 Looking ahead, we plan to expand the AraGen leaderboard in the next three months by introducing new tasks, while semi-automating dataset creation to enhance scalability without compromising quality through human verification. Additionally, we are exploring more complex questions and tasks to continually challenge and refine model performance, ensuring that the leaderboard remains dynamic and adaptive. Finally, we aim to extend this framework to other languages that are under-resourced or under-represented in this space. We are committed to the success of these initiatives and invite collaboration from the community.
 
-## Spaces mentioned in this article 2
 
-More Articles from our Blog
 
-leaderboard
 
-evaluation
 
-nlp
 
-## Arabic Leaderboards: Introducing Arabic Instruction Following, Updating AraGen, and More
 
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/626237d9bbcbd1c34f1bb231/EJrOjvAL-68qMCYdnvOrq.png)
-- ![](https://huggingface.co/avatars/c71a54d7c9824d17ab4ad3deaf33afd1.svg)
-- ![](https://huggingface.co/avatars/c12168cdda7085eb8d649e63115a82b5.svg)
-- ![](https://huggingface.co/avatars/9b3b2d12ad3e1959aacfefbb931986dd.svg)
-- +2
 
-20
 
-April 8, 2025
 
-nlp
 
-research
 
-leaderboard
 
-## The Open Arabic LLM Leaderboard 2
 
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/626237d9bbcbd1c34f1bb231/EJrOjvAL-68qMCYdnvOrq.png)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1658510827196-5fc52718fa6eef7667a4d68e.jpeg)
-- ![](https://huggingface.co/avatars/66b0d4461fe6ae8b24494e1461231e02.svg)
-- ![](https://huggingface.co/avatars/874c3eac1d738f805fa9b42d19bf4472.svg)
-- +4
 
-39
 
-February 10, 2025
 
 ### Community
-
-
-
-
-
-
-
-
-
-## Spaces mentioned in this article 2

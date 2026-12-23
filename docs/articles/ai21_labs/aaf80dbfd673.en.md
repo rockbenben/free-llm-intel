@@ -8,10 +8,12 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 88edaa0d4158
+body_sha: 262b39f29da1
 ---
 
 **Can AI predict the unpredictable, transform medical diagnosis, and still honor the art of healing?**Hear from Dr. Avi Tsur, Director of the High-Risk Pregnancy Unit at Sheba Medical Center, as he explores how AI is reshaping the future of medicine. In this rapid-fire Q&A, Dr. Tsur dives into the breakthroughs, challenges, and real-world impact of artificial intelligence in healthcare — revealing both the promise and the limits of technology in the clinic.
+
+[Watch video](https://player.vimeo.com/video/1129121457?dnt=1)
 
 ## 1. How are doctors and healthcare professionals using AI today?
 

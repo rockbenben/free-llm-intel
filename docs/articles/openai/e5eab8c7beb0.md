@@ -9,10 +9,12 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 79c0504fca47
+body_sha: 23f69a05c29f
 ---
 
 # OpenAI 与康泰纳仕达成合作
+
+![OpenAI 与康泰纳仕达成合作](https://images.ctfassets.net/kftzwdyauwt9/3fDXkrQpiu3XBAPU97cBde/2fe75f541e3f80608411504b52ebc2c3/Conde__Nast.jpg?w=3840&q=90&fm=webp)
 
 我们将增强由 AI 驱动的新闻发现与分发。
 

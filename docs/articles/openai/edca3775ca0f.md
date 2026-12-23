@@ -9,7 +9,7 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: 971980ab40f0
+body_sha: 01ca9428a5f9
 ---
 
 2025年7月22日
@@ -20,12 +20,15 @@ body_sha: 971980ab40f0
 
 新的数据中心容量将推动就业、经济增长以及惠及更多人群的人工智能的发展。
 
+[![原文图片](https://images.ctfassets.net/kftzwdyauwt9/4xr6uwep8z7k2zV7SBBP4A/89f640504c1b915691b6fa9edeb7fa25/IMG_1628.jpg?w=3840&q=90&fm=webp)](https://cdn.openai.com/stargate-advances-with-partnership-with-oracle/stargate-advances-with-partnership-with-oracle-1.jpg)
 
 甲骨文与 OpenAI 已达成协议，将在美国增加 4.5GW 的 Stargate 数据中心容量。此项投资将创造新的就业机会，加速美国的再工业化进程，并助力推动美国在人工智能领域的领导地位。这标志着 [Stargate⁠](https://openai.com/zh-Hans-CN/index/announcing-the-stargate-project/)——OpenAI 的人工智能基础设施平台及其长期愿景——在将人工智能的益处带给每个人方面迈出了重要一步。
 
 与我们在得克萨斯州阿比林的 Stargate I 站点合作，此次与甲骨文的额外合作将使我们正在开发的 Stargate 人工智能数据中心容量超过 5GW，这将运行超过 200 万个芯片。这将显著推动我们实现今年 1 月在白宫宣布的承诺，即在未来四年内向美国投资 5,000 亿美元，用于建设 10GW 的人工智能基础设施。我们现在预计将超越最初的承诺，这得益于与甲骨文和软银等合作伙伴的强劲合作势头。
 
 这也将推动未来几年通过 Stargate 项目预计创造的数十万个就业岗位中的相当一部分。我们估计，建设、开发和运营今天宣布的额外 4.5GW 数据中心容量，将在美国创造超过十万个就业岗位，涵盖施工和运营等多个岗位。该估算包括运营 Stargate 数据中心所需的直接全职岗位，短期施工岗位（如得克萨斯州阿比林市 Stargate I 站点中众多高技能电工），以及间接岗位（如制造和本地服务岗位）。
+
+[![数据中心内排列整齐的黑色服务器机架，配有黄色和红色网络电缆，上方可见电缆托盘及安全摄像头。](https://images.ctfassets.net/kftzwdyauwt9/7tqf0nmUJOje0efmlacsmK/6264f7bed387439556cb3f4cc3484f9b/IMG_1492.jpg?w=3840&q=90&fm=webp)](https://cdn.openai.com/stargate-advances-with-partnership-with-oracle/stargate-advances-with-partnership-with-oracle-2.jpg)
 
 与此同时，阿比林市 Stargate I 的建设工作正在推进，部分设施已投入运行。甲骨文公司上月已开始交付首批 Nvidia GB200 机架，我们近期已启动早期训练和推理工作负载，利用这一算力推动 OpenAI 下一代前沿研究的边界。Stargate I 项目已创造了数千个就业岗位，随着运营规模的扩大，预计还将创造更多岗位，其中包括来自 20 多个州的电工、设备操作员和技术人员等专业岗位。
 

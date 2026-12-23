@@ -9,15 +9,14 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: 375d9acd12a3
+body_sha: 3bce69b08f85
 ---
 
 2026年2月27日
 
-安全
+安全与对齐
 
 # 心理健康安全工作进展通报
-
 
 每周有超过 9 亿人使用 ChatGPT，通过学习新技能、应对复杂的医疗体系等方式改善日常生活。我们持续开展的安全工作，在为大众带来这些益处的同时，也在支持科学研究与探索方面发挥着重要作用。
 
@@ -49,11 +48,5 @@ body_sha: 375d9acd12a3
 - [家长控制功能介绍](https://openai.com/index/introducing-parental-controls/)
 - [在模型规范中更新青少年保护措施](https://openai.com/index/updating-model-spec-with-teen-protections/)
 - [我们的年龄预测方法](https://openai.com/index/our-approach-to-age-prediction/)
-
-
-## 作者
-
-OpenAI
-
 
 **按照标准程序，我们预计这些案件将并入现有的合并审理程序；届时，法院将指定原告方的首席律师。*

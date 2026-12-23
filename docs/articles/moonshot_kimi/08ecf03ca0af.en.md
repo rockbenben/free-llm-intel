@@ -1,14 +1,14 @@
 ---
 vendor: moonshot_kimi
 title: Kimi Introduces Agent Swarm: Let 100 AI Agents Work for You
-original_title: 
+original_title:
 url: https://www.kimi.com/blog/agent-swarm
 date: 2026-02-09
 lang: en
 captured: 2026-11-21
 extractor: readability-v1
 status: ok
-body_sha: 70f3302d55dc
+body_sha: e20be88e7fbd
 ---
 
 # Kimi Introduces Agent Swarm: Let 100 AI Agents Work for You
@@ -77,7 +77,7 @@ Say you need the top 3 creators in 100 niche YouTube domains. K2.5 Agent Swarm f
 
 Or you want to collect all 200+ Paul Graham essays, scattered across personal sites, old blogs, transcribed talks. K2.5 Agent Swarm can assign specialized sub-agents to search for, download, categorize, summarize, and compile Paul Graham's essays. They collectively organize over **200 original essays** into **6 topic-based folders** and produces a comprehensive summary report.
 
-![100 Sub-agents Hunting for Creators](https://kimi-file.kimi.ai/prod-chat-kimi/kfs/4/2/2026-02-09/1d64nsivf2ena627qcitg?x-tos-process=image%2Fauto-orient%2C1%2Fstrip%2Fignore-error%2C1)
+![100 Sub-agents Hunting for Creators](https://kimi-img.kimi.ai/pub/slides/kimi-fs/weaver/assets/6d9109ed81e13ada477dcc60935f12d6.webp)
 
 > 100 Sub-agents Hunting for Creators: https://www.kimi.ai/share/19c40eea-b272-8ef2-8000-0000af5e0baa
 
@@ -87,7 +87,7 @@ Beyond gathering scattered information, you can task Agent Swarm with **consumin
 
 For example, let it generate a 100-page literature review from forty social psychology PDFs. K2.5 Agent Swarm decomposes the task across the document set, deploying multiple writing-focused sub-agents. Each claims responsibility for specific sections, and their outputs are synthesized into a **100-page, two-column** academic document with fully formatted citations and references.
 
-![Generate 100-Page Literature Review from 40 PDFs](https://kimi-file.kimi.ai/prod-chat-kimi/kfs/4/2/2026-02-09/1d64nuepl51jas5bh88fg?x-tos-process=image%2Fauto-orient%2C1%2Fstrip%2Fignore-error%2C1)
+![Generate 100-Page Literature Review from 40 PDFs](https://kimi-img.kimi.ai/pub/slides/kimi-fs/weaver/assets/598f07b775a5aac1ad34b631f6e5e74f.webp)
 
 > Generate 100-Page Literature Review from 40 PDFs: https://www.kimi.ai/share/19c4106b-89b2-8361-8000-0000d07b8235
 
@@ -97,13 +97,13 @@ The most interesting use case is when you need the disagreement itself—when yo
 
 **Facing a complex product launch?** Deploy a team of experts: the skeptical VC questions unit economics, the veteran PM worries about technical debt, the ethicist probes dark patterns, customer success lead champions edge cases.
 
-![Get your product plan reviewed by a team of experts](https://kimi-file.kimi.ai/prod-chat-kimi/kfs/4/2/2026-02-09/1d64nu0d3v89kkema91ag?x-tos-process=image%2Fauto-orient%2C1%2Fstrip%2Fignore-error%2C1)
+![Get your product plan reviewed by a team of experts](https://kimi-img.kimi.ai/pub/slides/kimi-fs/weaver/assets/fc0914adabb74f21736b05af5013c709.webp)
 
 > Get your product plan reviewed by a team of experts: https://www.kimi.ai/share/19c40bc9-31a2-8533-8000-0000bad59b7a
 
 **Or explore different story directions.** You can have 20 writers from different literary styles to continue Liu Cixin's *The Three-Body Problem*: from Virginia Woolf–style inner monologues to Borges-like idea mazes, Kafkaesque absurd worlds, and Gabriel García Márquez–style stories shaped by repeating fate.
 
-![Let 20 writers create alternative endings for The Three-Body Problem](https://kimi-file.kimi.ai/prod-chat-kimi/kfs/4/2/2026-02-09/1d64nvf7f2ena627qcve0?x-tos-process=image%2Fauto-orient%2C1%2Fstrip%2Fignore-error%2C1)
+![Let 20 writers create alternative endings for The Three-Body Problem](https://kimi-img.kimi.ai/pub/slides/kimi-fs/weaver/assets/c1bf250c2ebaff78ed4f1e730b125ea9.webp)
 
 > Let 20 writers create alternative endings for The Three-Body Problem: https://www.kimi.ai/share/19c409c8-8692-821a-8000-0000070ad369
 

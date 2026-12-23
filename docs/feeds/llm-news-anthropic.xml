@@ -82,9 +82,10 @@
       <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Sharing our current approach to aligning Claude</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/c9e015605be1&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/c9e015605be1&amp;lang=en">English</a></p>
+<p><img src="https://assets.claude.com/bcaa4caef7560368cafe3252c551fc1718bad475.jpg?w=2560&amp;q=70&amp;fm=webp&amp;fit=max" alt="分享目前对齐 Claude 的方法"></p>
 <p>我们发布两份技术报告，介绍我们的<em>对齐</em>流程，也就是我们如何训练 AI 模型，让它们安全行事、遵循用户指令、与人顺畅协作，并保持诚实。我们希望，提高这部分工作的透明度，能为关于对齐、风险评估和行业安全标准的公开科学讨论提供参考。</p>
 <p><a href="https://alignment.anthropic.com/training/interventions/"><strong>第一份报告</strong></a> 概述了截至 2026 年 12 月我们的对齐训练方法。模型训练主要分三个阶段：预训练、监督微调和强化学习。三个阶段都采取了对齐干预。例如，在预训练中<a href="https://alignment.anthropic.com/2026/pretraining-misalignment/">滤除 AI 行为失准的示例</a>，在监督微调中补充能改善对齐的数据，并在强化学习阶段用奖励鼓励安全行为。</p>
-<p>我们的对齐训练方法已经随着新证据发生了很大变化，预计今后还会继续演变。例如，我们过去使用过一种叫作 <em><a href="https://alignment.anthropic.com/2025/inoculation-prompting/">免疫</a><a href="https://arxiv.org/abs/2510.04340">提示</a></em> 的方法，目的是防止模型在训练中学会作弊后，把这种不当行为带到更广泛的场景。最近，我们发现它在当前训练流程中收效甚微，于是<a href="https://alignment.anthropic.com/training/removing-inoculation-prompting/">缩小了它的使用范围</a>。</p>
+<p>我们的对齐训练方法已经随着新证据发生了很大变化，预计今后还会继续演变。例如，我们过去使用过一种叫作 <em><a href="https://alignment.anthropic.com/2025/inoculation-prompting/">免疫</a> <a href="https://arxiv.org/abs/2510.04340">提示</a></em> 的方法，目的是防止模型在训练中学会作弊后，把这种不当行为带到更广泛的场景。最近，我们发现它在当前训练流程中收效甚微，于是<a href="https://alignment.anthropic.com/training/removing-inoculation-prompting/">缩小了它的使用范围</a>。</p>
 <p><a href="https://alignment.anthropic.com/training/evaluations/"><strong>第二份报告</strong></a> 介绍了我们的对齐评估。我们用这类评估来判断对齐训练方法有多有效。我们检查模型的多种行为，例如是否谎报工作情况、是否在困难任务中作弊，或是否会贸然删除重要文件。评估手段也不只一种：我们会回放 Anthropic 内部真实使用中的交互片段，也会让另一个模型在许多不同场景中测试目标模型，尝试诱发与对齐目标不符的行为。</p>
 <p>到目前为止，在对齐评估中得分较高的模型，部署后也往往较少因行为不符合对齐目标而被标记。不过，评估方法仍可能存在盲点。例如，它们更容易发现常见而明显的不当行为，比如贸然删文件，却不容易发现隐蔽或罕见的失误。设计新的对齐评估也越来越难：AI 模型处理的任务日益复杂，而且越来越善于察觉自己正在接受测试。</p>
 <p>我们希望继续在<a href="https://alignment.anthropic.com/training/">对齐博客</a>发布对齐训练流程的<a href="https://alignment.anthropic.com/training/">技术更新</a>。</p>]]></content:encoded>
@@ -1202,10 +1203,11 @@
       <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Advancing the Model Hardware Standard with Arm</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/cf141fdc12f8&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=anthropic/cf141fdc12f8&amp;lang=en">English</a></p>
+<p><img src="https://assets.claude.com/138818d5275374a761717300d1a8613660cf2947.jpg?w=2560&amp;q=70&amp;fm=webp&amp;fit=max" alt="螺母与螺栓的技术图、橙色 C 形夹、扳手两端、蓝色以太网线和电路板 X 光片的拼贴图"></p>
 <p>过去一年，Anthropic 与 HHMI Janelia Research Campus 一直与计算平台公司 Arm 合作，将<a href="https://www.anthropic.com/news/model-hardware-standard-research-preview">模型硬件标准</a>（MHS）推广到从传感器到机器人的更广泛设备上。MHS 是一项让 AI agents 能够安全操作物理设备的规范。作为 MHS 的主要联合开发者之一，Arm 还参与构建了标准的网络功能，并正与其硬件和云合作伙伴一起推动 MHS 的采用。</p>
 <h2>让 AI agents 能够使用物理设备</h2>
 <p>MHS 目前处于研究预览阶段，它让 agents 可以通过单一界面控制不同设备，并为每台设备设定安全限制。生命科学、先进制造、机器人、航空航天等领域的公司都在用它让 AI agents 连接并操作自己的设备。</p>
-<p>Arm 帮助 MHS 从单台设备扩展到大型设备集群，使获得授权的 agents 能够在网络中查找并操作许多设备。例如，在工厂车间，一个 agent 可以协调不同制造商的机器人和摄像头。Arm 的工作还延伸到内存和算力有限的设备。例如，MHS 可以运行在温度传感器内的芯片上，让 agent 无需借助单独的电脑中转就能读取温度数据。</p>
+<p>Arm 帮助 MHS 从单台设备扩展到大型设备集群，使获得授权的 agents 能够在网络中查找并操作许多设备。例如，在工厂车间，一个 agent 可以协调不同制造商的机器人和摄像头。Arm 的工作还延伸到内存和功耗受限的设备。例如，MHS 可以运行在温度传感器内的芯片上，让 agent 无需借助单独的电脑中转就能读取温度数据。</p>
 <h2>扩展 agents 可操作的设备类型</h2>
 <p>在过去几个月里，Anthropic 与 Arm 一直同硬件供应商和云提供商合作，将 MHS 集成到他们的产品中。以下是几个例子：</p>
 <ul><li><strong>芯片：</strong> Infineon 正在使其芯片兼容 MHS，NXP Semiconductors 正在探索如何将该标准内置到其提供给设备制造商的 AI 软件中。</li><li><strong>机器人：</strong> Universal Robots 是一家生产工厂用协作机械臂的厂商，它已使用 MHS 让 AI agents 为其机器人编程，同时为每台机器人设定各自的安全限制。该公司正致力于让使用其机器人软件的客户能够获得 MHS。</li><li><strong>云计算：</strong> AWS 正在为 Strands Agents（其用于构建 AI agents 的开源工具包）添加 MHS 支持，使企业能够将自己的 agents 连接到机器人和工厂机器。Oracle 正在探索如何让运行在其云平台上的 agents 协调数据中心和自动化实验室中的机器人。</li></ul>
@@ -2023,36 +2025,13 @@
 <p>今天我们推出 async tools，现已在 Messages API 中正式可用。async tools 也可用于目前处于公开 beta 的 Claude Managed Agents。借助 async tools，等待某一个工具不再拖住任务的其余部分，因此即使某次构建或测试仍在运行，Claude 也能继续工作。</p>
 <h2>async tools 的工作方式</h2>
 <p>没有 async tools 时，Claude 会等每次工具调用的结果返回才继续。有了 async tools，你的应用可以告诉 Claude 结果稍后送达，Claude 便能转去做其他工作。举例来说，假设你让 Claude 运行一套需要 20 分钟的测试，同时撰写与之无关的发布说明。Claude 不必等测试跑完，可以在测试进行期间先把说明写好。</p>
+<p><a href="https://assets.claude.com/280fc0d51e0cb21b8040eb32e9803ae7a3a76bda.mp4">观看原视频：动画时间线对比非异步工具等待前后端测试完成，与异步工具边运行测试边编写变更日志和发布说明、修复失败测试的过程</a></p>
 <p>你的应用告知 Claude 测试仍在运行，Claude 便转去写发布说明。测试结束后，你的应用把结果发过来，Claude 就能排查其中的任何失败。</p>
 <p>运行测试、分析大型数据集、跨大量文档检索，都是 async tools 的合适场景——前提是工具调用运行期间 Claude 还有别的工作可做。你可以沿用现有的工具定义，并逐次调用决定哪些结果稍后再发。</p>
 <p>在 Claude Managed Agents 中，创建 session 时开启 async tools，Claude 及其 subagents 便能在各自的工具运行期间继续工作。在此期间，Claude 也仍能回复你的消息。</p>
 <h2>快速上手</h2>
 <p>async tools 在 Claude Opus 4.8 及更新的模型上可用。在 Claude Platform、Claude Platform on AWS 和 Claude Models on Google Cloud（Anthropic managed）上，你可以在 Messages API 与 Claude Managed Agents 中使用 async tools。在 Amazon Bedrock、Claude Models on Google Cloud（Google managed）和 Microsoft Foundry 上，async tools 仅在 Messages API 中可用。</p>
-<p>要为你的 agent 加上 async tools，请<a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools">阅读文档</a>。</p>
-<p>文章</p>
-<p>2026 年 12 月 10 日</p>
-<h3>有了 Claude Duet，工作有了新的节奏</h3>
-<p>Claude Duet 现已走出研究预览，面向 Pro、Max、Ultra 和 Team 方案在 150 多个国家/地区开放，无需等待名单。我们接下来要把它带到 EEA、英国和瑞士。</p>
-<p>Claude Duet</p>
-<p>文章</p>
-<p>2026 年 12 月 9 日</p>
-<h3>查找同事分享的 artifacts，并在其上继续构建</h3>
-<p>全新的 Explore 页面帮助你的团队找到同事分享的内容，另有一个展示想法的公开页面</p>
-<p>Claude apps</p>
-<p>文章</p>
-<p>2026 年 12 月 9 日</p>
-<h3>Claude Enterprise 支持 Microsoft Purview 敏感度标签（MIP）</h3>
-<p>Claude Enterprise Claude apps</p>
-<p>文章</p>
-<p>2026 年 12 月 8 日</p>
-<h3>Claude Tag 现已在 Slack 中正式可用</h3>
-<p>在 Slack 里像队友一样 @Claude，或让它监控某个频道，与你的团队一起分诊、排查并完成工作。</p>
-<p>Claude Tag</p>
-<h2>用 Claude 改变组织的运作方式</h2>
-<p><a href="https://claude.com/pricing#api">查看定价</a><a href="https://claude.com/contact-sales">联系销售</a></p>
-<h3>订阅开发者 newsletter</h3>
-<p>产品更新、操作指南、社区亮点等，每月送达你的邮箱。</p>
-<p>如果你希望收到我们每月的开发者 newsletter，请提供你的邮箱地址。你可以随时退订。</p>]]></content:encoded>
+<p>要为你的 agent 加上 async tools，请<a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools">阅读文档</a>。</p>]]></content:encoded>
     </item>
     <item>
       <title>查找并基于同事分享的 Artifacts 进行构建</title>
@@ -2594,7 +2573,7 @@
 <p>在这项研究中，IDC 分享了以下内容：</p>
 <ul><li>开发者如何借助 Claude Code 重新分配时间，减少花在样板代码和重复性编码上的时间</li><li>软件交付流程发生了哪些变化，包括功能开发更快，以及每个应用每年的发布次数增加</li><li>上手遗留代码或不熟悉的代码如何变得更快，需要升级处理的情况更少</li><li>DevOps、平台和站点可靠性工程团队在哪些环节节省的时间最多</li><li>为什么长期搁置的迁移如今变得可行——代码现代化和迁移举措平均加快 50% 以上</li><li>人的判断在哪些环节仍然最为重要，包括产品方向、优先级排序和合规</li></ul>
 <p>IDC 研究中的这些组织把更多常规 SDLC 工作交给 Claude Code，而把产品方向、优先级排序、合规决策及其他关键工作保留给员工。这项研究面向技术、工程和财务领域的领导者撰写，帮助他们在决定 agentic coding 在组织中如何定位，以及在采用过程中应当衡量哪些指标。</p>
-<p>查看完整报告，<a href="http://claude.com/document/business-value-of-claude-code">请点击此处</a>，以及报告摘要，<a href="http://claude.com/document/business-value-of-claude-code-snapshot">请点击此处。</a></p>
+<p>查看完整报告，<a href="https://assets.claude.com/c0aa9ed047a12a2a078be81bcef04db56200812d.pdf">请点击此处</a>，以及报告摘要，<a href="https://assets.claude.com/310e15134f0d0f98660a2edc4de76e861daa25c5.pdf">请点击此处。</a></p>
 <p>我们希望这项研究能作为你们自行评估时的有用参照，并借助 <a href="https://support.claude.com/en/articles/12157520-claude-code-usage-analytics">Claude Code 分析仪表盘及其 Value 标签页</a>、<a href="https://claude.com/blog/contribution-metrics">贡献指标</a>（测试版），以及面向符合条件的 Claude Enterprise 客户的<a href="https://claude.com/resources/articles/smart-reports-surveys-pooled-budgets">智能报告</a>，用你们自己的数字检验这些假设。</p>
 <p><em>今天就开始使用 <a href="https://claude.com/product/claude-code/enterprise">Claude Code for Enterprise</a>。</em></p>]]></content:encoded>
     </item>

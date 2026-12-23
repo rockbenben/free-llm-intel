@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-10
 extractor: readability-v1
 status: ok
-body_sha: 6a84e2a658e9
+body_sha: 3a917d5bc27d
 ---
 
 # Getting the Source Right, Not Just the Fact: Source-Aware Verification for MCP Agents
@@ -98,27 +98,16 @@ ProvenanceGuard was also [presented as a poster at the Agentic AI Summit 2026 at
 
 Want the full technical details, including the routing and NLI derivations, the calibration ablations, the multi-source stress slices, and the complete results tables? Read the full paper on [Hugging Face](https://huggingface.co/papers/2606.18037), or get in touch with our team to talk about applying source-aware verification to your own agents.
 
-## Models mentioned in this article 2
 
-## Papers mentioned in this article 1
 
-More from this author
 
-## Pruning LLMs Like a Physicist: Block Removal as an Ising Optimization Problem
 
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6835694d56d5a69517655698/C3QUBARPGF4kbzJzZaT29.png)
 
-34
 
-September 21, 2026
 
-## Safety for Whom? Refusing the Right Subset of a Topic, Not the Whole Topic
 
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6835694d56d5a69517655698/C3QUBARPGF4kbzJzZaT29.png)
 
-31
 
-September 8, 2026
 
 ### Community
 
@@ -173,15 +162,3 @@ Article author
 Hi, fair question. A source-aware LLM judge could do these checks, and we don’t report a direct comparison with a cheaper one in the paper.
 
 However, part of our motivation is that introducing an LLM judge can itself give inconsistent verdicts or confuse sources (the same kinds of errors we’re trying to catch). A second LLM call can therefore introduce new errors of its own. ProvenanceGuard uses explicit source tracking and calibrated support checks to reduce reliance on another generative judgment. The comparison you suggest would indeed be a useful further study to quantify the benefit in accuracy, latency and cost.
-
-
-
-
-
-
-
-
-
-## Models mentioned in this article 2
-
-## Papers mentioned in this article 1

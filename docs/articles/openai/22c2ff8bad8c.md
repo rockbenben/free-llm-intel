@@ -9,11 +9,10 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: 590f068d4c40
+body_sha: 4e1ff488218e
 ---
 
 2026年4月2日
-
 
 # Codex 现已面向团队推出即用即付模式
 

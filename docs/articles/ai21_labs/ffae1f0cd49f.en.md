@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 9580c762fdc5
+body_sha: 2679537ce049
 ---
 
 TL;DR
@@ -39,7 +39,9 @@ Other, orchestrator-based designs, introduce higher modularity. For example, in 
 
 This separation addresses a failure mode common in less structured agentic systems: *context drift*, where a system that must reason, plan, and act within a single undifferentiated process may lose track of the original intent as the context window grows and intermediate results accumulate. By preserving the communicative intention as an explicit plan, Maestro’s architecture ensures that the goal set at the reasoning stage remains recoverable and auditable at the execution stage.
 
-The modularity also enables a form of external self-monitoring that parallels Levelt’s human perceptual loop. It suggests that in human language production, speakers monitor their own output using the comprehension system, the same cognitive machinery used to understand others, allowing them to detect and repair errors as they occur. *In Maestro, *rather than relying on the model’s internal assessment of whether an action succeeded, discrete verifiers check the result of each action against objective criteria. This externalizes monitoring, making the detect-and-repair loop less dependent on the model’s self-evaluation and more grounded in observable outcomes.
+The modularity also enables a form of external self-monitoring that parallels Levelt’s human perceptual loop. It suggests that in human language production, speakers monitor their own output using the comprehension system, the same cognitive machinery used to understand others, allowing them to detect and repair errors as they occur. *In Maestro,* rather than relying on the model’s internal assessment of whether an action succeeded, discrete verifiers check the result of each action against objective criteria. This externalizes monitoring, making the detect-and-repair loop less dependent on the model’s self-evaluation and more grounded in observable outcomes.
+
+![Human Language Production](https://www.ai21.com/wp-content/uploads/2026/02/Human-Language-Production-1-1024x424.webp)
 
 ## Modularity as a prerequisite for meaningful evaluation
 
@@ -48,6 +50,8 @@ The architectural properties described above have direct consequences for human 
 Consider an agentic system designed to serve both conversational and investigatory functions within an enterprise setting. Such a system must determine whether an incoming request calls for dialogue or for retrieval and synthesis, then execute accordingly. It might not distinguish between requests as different as *“I’m exhausted today, can you cheer me up?”* and *“Was the policy on bringing pets to the office changed, and if so, what changed?”*, while, in fact, these two requests require entirely different processing paths.
 
 In a modular setup, these responsibilities are made explicit and traceable. A routing component determines the nature of the request. For investigatory queries, a retrieval component fetches relevant documents, and can be evaluated on **grounding**: did it retrieve the actual current and historical HR policies on the relevant topic, rather than semantically close office guidelines? A synthesis component integrates the retrieved evidence into a coherent response, and can be evaluated on **faithfulness and coverage**: does the response accurately reflect what the retrieved documents contain, and does it address all relevant aspects of the query?
+
+![Conversational vs investigatory requests](https://www.ai21.com/wp-content/uploads/2026/02/conversational_vs_investigatory_2x-1024x474.webp)
 
 This structure makes it possible to identify where a failure occurred. A fluent but unfaithful synthesis response can be traced to the synthesis component, independently of retrieval quality. An incorrect routing decision can be identified and corrected without modifying the retrieval or synthesis components. Each component owns a sub-goal with an explicit quality standard, and can be configured and evaluated independently with respect to model choice, policy constraints, latency requirements, and evaluation metrics.
 

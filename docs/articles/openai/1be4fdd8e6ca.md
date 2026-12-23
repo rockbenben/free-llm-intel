@@ -9,7 +9,7 @@ captured: 2026-11-14
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: 9b452844725a
+body_sha: d6faaa4cacb0
 ---
 
 2026年11月4日
@@ -37,6 +37,3 @@ Pierre 打造了深受开发者喜爱的工具。未来，我们将携手推出�
 Pierre 的开源项目将继续保持开源状态，我们也将继续为这些项目贡献力量。收购完成后，客户可以继续使用 Code Storage，同时我们将着手把它的各项功能整合到 Codex 中。
 
 *本次收购的交割须满足惯常交割条件，包括获得监管批准。在交割完成之前，OpenAI 和 Pierre 将继续作为两家独立公司运营。*
-
-
-## 作者

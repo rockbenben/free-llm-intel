@@ -8,14 +8,8 @@ lang: en
 captured: 2026-12-05
 extractor: readability-v1
 status: ok
-body_sha: 91b18a1917cf
+body_sha: 99ee4586c3a2
 ---
-
-Nov 17, 2026
-
-2 minute read
-
-# Crunchbase in North: Private market signals for growth-stage companies
 
 Connect Crunchbase to North and access market data on over seven million company profiles, funding and M&A history, competitors, and growth signals across your North workflows.
 
@@ -56,9 +50,3 @@ Every figure North pulls from Crunchbase comes with citations for quick human-in
 The Crunchbase connector is available starting November 17, 2026 for North customers with an active Crunchbase license and single sign-on (SSO) enabled. Admins can enable it from their organization's connector settings.
 
 To learn more, contact your Cohere account team, or [talk to sales](https://cohere.com/contact-sales) if you're new to North. Don't have a Crunchbase license? [Learn more about Crunchbase Pro](https://www.crunchbase.com/buy/cb-pro).
-
-## Read this next
-
-- [![](https://cdn.sanity.io/images/rjtqmwfu/web3-prod/3a5488bf4317da6cbf6ab2e4de69593b7430a488-3840x2160.png?auto=format&fit=max&q=80&w=440)](https://cohere.com/blog/the-cohere-effect)[Research](https://cohere.com/blog/tag/research)[The Cohere effect: researchers shape AI's understanding of humanityDec 04, 20264 min read](https://cohere.com/blog/the-cohere-effect)
-- [![Sovereign AI in Germany](https://cdn.sanity.io/images/rjtqmwfu/web3-prod/a08b18d89194fae23d98328e10a4114990f7dfa5-3840x2160.png?auto=format&fit=max&q=80&w=440)](https://cohere.com/blog/sovereign-ai-in-germany)[Enterprise AI](https://cohere.com/blog/tag/enterprise-ai)[Secure AI](https://cohere.com/blog/tag/secure-ai)[Sovereign AI](https://cohere.com/blog/tag/sovereign-ai)[Sovereign AI in GermanyDec 04, 20268 min read](https://cohere.com/blog/sovereign-ai-in-germany)
-- [![AI agent harness](https://cdn.sanity.io/images/rjtqmwfu/web3-prod/07a4be4ca9d9992abfcd7c9d3e56abf395c789c9-3840x2160.png?auto=format&fit=max&q=80&w=440)](https://cohere.com/blog/what-is-an-agent-harness)[Enterprise AI](https://cohere.com/blog/tag/enterprise-ai)[What is an agent harness and why does it matter?Nov 30, 20267 min read](https://cohere.com/blog/what-is-an-agent-harness)

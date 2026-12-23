@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 53c958867046
+body_sha: 1ac6d55122e0
 ---
 
 ### [CHANGELOG.md](https://github.com/groq/groq-changelog/commit/edee777a205934fcd2ddef6cc045099ddf4c129a#diff-06572a96a58dc510037d5efa622f9bec8519bc1beab13c9f251e97e657a9d4ed)
@@ -81,3 +81,5 @@ The Python SDK has been updated to v0.26.0 and the Typescript SDK has been updat
 ## 2025-05-29 (Python SDK v0.26.0, TypeScript SDK v0.23.0)
 
 ### [CHANGED] Python SDK v0.26.0, TypeScript SDK v0.23.0
+
+*Source note: one SDK version heading and its explanatory sentence differ in the original commit. Both are retained as published.*

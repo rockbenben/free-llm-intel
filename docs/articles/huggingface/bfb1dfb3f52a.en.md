@@ -8,7 +8,7 @@ lang: en
 captured: 2026-12-19
 extractor: readability-v1
 status: ok
-body_sha: 83d386daa7c5
+body_sha: dcb5aff09d2c
 ---
 
 # Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters
@@ -210,26 +210,15 @@ Nemotron 3.5 Transcribe is available as an open-weight model on Hugging Face. To
 - Adapt a model to Saudi dialects with [Fine-Tuning NVIDIA Nemotron for Saudi Arabic Dialects](https://developer.nvidia.com/blog/fine-tuning-nvidia-nemotron-for-saudi-arabic-dialects-with-a-path-to-other-languages/), a NeMo workflow for Nemotron 3.5 ASR that uses SADA.
 - Apply the same approach to other dialects and domains with [How to Fine-Tune Nemotron 3.5 ASR for Your Language, Domain, or Accent](https://huggingface.co/blog/nvidia/fine-tuning-nemotron-35-asr).
 
-## Models mentioned in this article 1
 
-## Spaces mentioned in this article 1
 
-More from this author
 
-## Fine-Tuning NVIDIA Nemotron 3.5 Decision for Model Handoff in Agents
 
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png)
 
-16
 
-December 17, 2026
 
-## NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs
 
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png)
 
-50
 
-December 15, 2026
 
 ### Community

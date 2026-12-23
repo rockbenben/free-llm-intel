@@ -1,280 +1,321 @@
 ---
 vendor: deepinfra
-title: DeepSeek-V4.1-Flash Pricing Guide for Developers
-original_title: 
+title: DeepSeek V4.1 Flash 1017 Pricing: API Costs & Providers 2026
+original_title: DeepSeek V4.1 Flash 1017 Pricing: API Costs & Providers 2026
 url: https://deepinfra.com/blog/deepseek-v4-1-flash-pricing-guide
 date: 2026-09-29
 lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 07f0eb6c60f3
+body_sha: 599ab84aa7fe
 ---
 
-DeepSeek-V4.1-Flash Pricing Guide for Developers
+![DeepSeek V4.1 Flash 1017 Pricing: API Costs & Providers 2026](https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/11/deepseek-v4-1-flash-pricing-guide-1017-header.png)
 
-Published on 2026.09.29 by DeepInfra
+*Updated November 2026 for DeepSeek-V4.1-Flash-1017.*
 
-If you’re evaluating long-context reasoning models in late 2026,[ DeepSeek-V4.1-Flash](https://deepinfra.com/deepseek-ai/DeepSeek-V4.1-Flash) is hard to ignore because the pricing is aggressive, the weights are open, and the provider market around it is already competitive. This is the rare model that shows up in both cost-sensitive buying conversations and serious agentic workloads: posted API pricing starts as low as $0.15 per million input tokens and $0.60 per million output tokens on some providers, while DeepInfra lists standard pricing at $0.20 input and $0.60 output with lower Flex pricing for teams optimizing harder on cost.
+If you’re evaluating long-context reasoning models in late 2026, DeepSeek-V4.1-Flash-1017 is hard to ignore. The weights are open, the provider market is crowded, and DeepInfra’s promotional price undercuts DeepSeek’s own off-peak rate. DeepInfra now serves the 1017 release at $0.098 per million input tokens, $0.294 per million output tokens and $0.003 per million cached input tokens. That’s 51% off a $0.20 / $0.60 / $0.006 list price, and Flex goes lower still.
 
-DeepSeek-V4.1-Flash is a multimodal Mixture-of-Experts model from DeepSeek, released on September 10, 2026. It sits in the V4.1 family with a 552B-parameter backbone, activates 8B parameters on input and 16B on output, supports text-and-image input with text output, and ships with a 1M-token context window. It is also MIT licensed and available as open weights, which matters if you want optionality beyond a single hosted API. In the research sources, it is profiled both as a general public API model and as the reasoning variant at maximum effort, which is the context for many of the benchmark and pricing comparisons.
+DeepSeek-V4.1-Flash-1017 is the [October 17, 2026](https://api-docs.deepseek.com/news/news261017) update to DeepSeek-V4.1-Flash. DeepSeek calls it “a Pareto improvement in performance and cost”: better scores on reasoning, coding, agentic and visual benchmarks, with shorter task execution and output. The architecture is unchanged. It is a multimodal Mixture-of-Experts model with a 552B-parameter backbone that activates 8B parameters during prefill and 16B during decode. It takes text and images in, returns text, has a 1,048,576-token context window, and ships under the MIT license as open weights. On DeepSeek’s own API, the `deepseek-flash` model name now serves 1017.
 
-What makes it stand out is the combination of scale, openness, and deployment flexibility without obviously giving up on performance. Artificial Analysis scores it at 40 on its Intelligence Index, well above the reported median of 18, while OpenRouter cites a closely aligned 39.5 score and reports that it performs better than 82% of models compared. The model is also notably fast in third-party measurements: Artificial Analysis reports 211.5 output tokens per second and a 1.19s time to first token on DeepSeek’s API, while OpenRouter shows best-provider latency down to 0.42s and best throughput at 160 tokens per second across routed providers. For production teams, that combination matters more than abstract model positioning: you get a 1M-token window, reasoning support, tool calling, structured outputs, image understanding, and broad provider availability instead of being boxed into one deployment path.
+On [Artificial Analysis](https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017), 1017 scores 33 on Intelligence Index v5.0.1, second of 29 open-weight models of similar size (class median: 23). Artificial Analysis calls it “amongst the leading models in intelligence and well priced”, and also “very verbose”: it wrote 174M output tokens to run the index, against a 104M median. DeepSeek’s vendor-reported numbers show the biggest gain on Terminal-Bench 4.0, up from 31.2 to 42.3, and 1017 leads DeepSeek’s comparison table on DeepSWE v1.1 (77.0).
 
-For developers, ML engineers, and technical decision-makers, the real question is not whether the model is interesting. It is whether the economics hold up for your workload. DeepSeek-V4.1-Flash looks especially strong when you care about long prompts, caching, agent loops, or private deployment options. DeepInfra is particularly relevant there because it offers public access, private endpoints, zero data retention, JSON output, function calling, multimodal input, and three pricing tiers that make the tradeoff between cost and priority explicit. At the same time, the wider market matters too: OpenRouter exposes 19 providers with automatic failover, and some providers lead on throughput, latency, or tool-call reliability. That makes this a pricing guide worth reading closely rather than a model you price from a single vendor page.
+For developers, ML engineers and technical decision-makers, the question is whether the economics hold up for your workload. On the 23 endpoints Artificial Analysis benchmarks for 1017, DeepInfra has the lowest input, output and blended price at current promotional pricing, the lowest cost per Index task, and a 0% error rate. It is not the fastest endpoint, and the price lead depends on the promotion. Both are covered below.
 
-## **DeepSeek-V4.1-Flash Executive Summary**
+## DeepSeek-V4.1-Flash-1017 Executive Summary
 
-DeepSeek-V4.1-Flash is best for teams that want an open-weight, 1M-context reasoning model without paying premium frontier-model rates. Pricing is fragmented in a useful way: DeepInfra starts at $0.16/$0.48 per million input/output tokens on Flex and $0.20/$0.60 on Standard, while OpenRouter shows provider pricing from $0.15/$0.60 up to $0.375/$1.50 across 19 providers; that makes provider choice part of the optimization, alongside competitors and alternatives surfaced in the research such as DeepSeek direct, OpenRouter routing, Baseten, SiliconFlow, Fireworks, NovitaAI, Together, Wafer, DigitalOcean, AtlasCloud, Morph, GMICloud, and benchmarked model peers including Opus-5.0, GPT-5.6 Sol, K3, GLM-5.3,[ DeepSeek-V4-Pro](https://deepinfra.com/deepseek-ai/DeepSeek-V4-Pro-0813), and[ DeepSeek-V4-Flash](https://deepinfra.com/deepseek-ai/DeepSeek-V4-Flash).
+DeepSeek-V4.1-Flash-1017 is best for teams that want an open-weight, 1M-context reasoning model at a fraction of frontier-model prices. DeepInfra lists it at $0.098 / $0.294 on Standard and $0.0784 / $0.2352 on Flex. DeepSeek’s own API charges $0.30 / $1.20 at peak and $0.15 / $0.60 off-peak. Most other benchmarked endpoints charge $0.30 / $1.20, and fast tiers reach $0.60 / $2.40.
 
-| **Best For** | **Provider Recommendation** | **Why** |
+**Pricing as of 2026-11-17.** DeepInfra’s Standard, Flex and Priority prices include a 51% promotion with no published end date. List price is $0.20 / $0.60 / $0.006.
+
+| Best For | Provider Recommendation | Why |
 | --- | --- | --- |
-| Lowest price / cost-sensitive workloads | **DeepInfra Flex** | Flex lists $0.16/M input, $0.48/M output, and $0.0048/M cached input, which is cheaper than DeepInfra Standard and competitive with the lowest posted market rates. |
-| Proprietary or managed model access | **DeepInfra Standard or Priority** | DeepInfra offers public API access, private endpoint deployment, zero data retention, function calling, JSON output, multimodal input, and an explicit Priority tier for teams that want more managed delivery options. |
-| Easiest onboarding / fastest time-to-first-call | **DeepInfra Standard** | DeepInfra exposes the model directly at deepseek-ai/DeepSeek-V4.1-Flash with standard hosted features, which is a simpler starting point than comparing nearly twenty routed providers. |
-| RAG, document-heavy, or high-throughput use cases | **DeepInfra Standard** | The model supports a 1,048,576-token context window and DeepInfra pricing includes very cheap cached input at $0.006/M on Standard, which fits retrieval-heavy and repeated-context workloads well. |
-| Lowest latency | **Baseten via OpenRouter** | OpenRouter reports Baseten at roughly 0.41s average latency and 1.16s end-to-end latency, making it the strongest choice when responsiveness matters most. |
-| Highest throughput | **SiliconFlow via OpenRouter** | OpenRouter lists SiliconFlow as the top throughput provider at about 130 tokens per second on average, ahead of NovitaAI and DeepSeek. |
-| Tool-calling reliability | **Fireworks via OpenRouter** | Fireworks shows the lowest average tool-call error rate in the provider table at 0.09%, which is valuable for agent workflows. |
-| Structured output reliability | **Morph via OpenRouter** | Morph has the lowest reported structured output error rate at 3.05%, making it the cleanest pick for schema-constrained responses. |
-| Maximum provider redundancy | **OpenRouter auto-routing** | OpenRouter serves the model through 19 providers and supports automatic failover, with 99.92% 24-hour availability reported with routing versus 93.22% without routing. |
+| Lowest price / cost-sensitive workloads | DeepInfra Standard | $0.098 input / $0.294 output / $0.003 cached per 1M: the lowest input, output and blended price ($0.05 on a 7:2:1 mix) on Artificial Analysis at current promotional pricing. |
+| Batch jobs, evals and backfills | DeepInfra Flex | $0.0784 / $0.2352 / $0.0024, 20% below Standard, for requests that can wait up to 10 minutes for capacity. |
+| Agent loops and cost per task | DeepInfra Standard | $0.19 per Artificial Analysis Index task, the lowest of the benchmarked endpoints, with a 98.6% cache hit rate and a 0% error rate. |
+| RAG, document-heavy or repeated-context use | DeepInfra Standard | Cached input at $0.003 per 1M (97% off the input rate) and a 1,048,576-token context window. |
+| First-party access | DeepSeek API | $0.30 / $1.20 at peak, $0.15 / $0.60 off-peak. DeepInfra’s promotional rate is lower on input and output at any hour. |
+| Fastest responses | DigitalOcean, Parasail or Bitdeer AI | 271.2 and 232.4 t/s at $0.30 / $1.20, or 352.8 t/s at $0.144 / $0.576 (Bitdeer AI). |
+| Maximum provider redundancy | OpenRouter | Routes 1017 across more than 35 providers with automatic failover, each at its own price. |
 
-## **Understanding Tokens and How You’re Charged**
+## Understanding Tokens and How You’re Charged
 
-DeepSeek-V4.1-Flash is cheap enough to look simple on a pricing page and expensive enough to punish lazy accounting in production. With a 1M-token context window, token categories matter more than usual.
+DeepSeek-V4.1-Flash-1017 is cheap enough to look simple on a pricing page and verbose enough to punish lazy accounting in production. With a 1M-token context window, token categories matter more than usual.
 
-- **A token is a chunk of text or data, not a word.**  English averages roughly 3–4 characters per token. Code, JSON, tables, OCR text, and long documents often tokenize less efficiently than plain prose. Image inputs also turn into billable input tokens after preprocessing.
-- **You are usually billed separately for input and output.**  Input tokens are what you send. Output tokens are what the model generates back. For DeepSeek-V4.1-Flash, output is usually the more expensive side of the bill on a per-token basis.
-- **Cached input is the category people forget until they finally have a good month.**  If the provider supports prompt caching, repeated prompt prefixes can be billed at a much lower rate. This matters a lot for agent loops, long system prompts, repeated retrieval headers, and document-heavy sessions.
-- **Reasoning models can quietly increase token usage even when posted rates look low.**  DeepSeek-V4.1-Flash supports reasoning effort control. More reasoning generally means more generated tokens and longer runs. If you only compare headline input price, you can underprice the workload badly.
+- A token is a chunk of text or data, not a word.
+- English averages roughly 3–4 characters per token.
+- Code, JSON, tables, OCR text and long documents often tokenize less efficiently than plain prose.
+- Image inputs also turn into billable input tokens after preprocessing.
+- You are billed separately for input and output.
+- Input tokens are what you send.
+- Output tokens are what the model generates back, reasoning included.
+- On DeepInfra, output costs 3× input per token.
+- Cached input is the category people forget until they finally have a good month.
+- Repeated prompt prefixes bill at a much lower rate: $0.003 per 1M on DeepInfra, against $0.098 uncached.
+- This matters most for agent loops, long system prompts, repeated retrieval headers and document-heavy sessions.
+- Reasoning models can quietly increase token usage even when posted rates look low.
+- Artificial Analysis rates 1017 “very verbose”: 174M output tokens to run its index, against a 104M median.
+- On DeepInfra, `reasoning_effort` takes `none`, `minimal`, `low`, `medium`, `high`, `xhigh` or `max`, and `none` turns thinking off. DeepSeek’s native 1–100 integer control is not part of DeepInfra’s API.
+- If you only compare headline input price, you can underprice the workload badly.
 
-### **Token types**
+### Token types
 
-| **Token type** | **What it is** | **Why it matters** |
+| Token type | What it is | Why it matters |
 | --- | --- | --- |
-| Input tokens | Tokens in the prompt you send to the model, including system messages, user messages, tool definitions, schemas, documents, and image-derived tokens | This is the base cost of every request. With a 1M-token context window, long prompts can dominate spend fast. |
-| Output tokens | Tokens the model returns, including final answers and usually any verbose reasoning-style responses you ask it to produce | Output is priced higher than input on most providers for this model. Verbose answers, tool traces, and over-generous max token limits can spike cost. |
-| Cached input tokens | Reused prompt tokens that the provider can serve from cache instead of recomputing from scratch | This is where long-context apps get cheaper. Good cache hit rates can materially change effective cost. |
-| Reasoning tokens | Tokens consumed during the model’s internal reasoning workflow or exposed through provider-specific reasoning controls | These can increase total usage even if the visible answer is short. Agent and coding workflows feel this first. |
-| Completion max tokens | Your configured upper bound for generated output | Not a separate billing category, but a dangerous one. Set it too high and the model has room to burn money. |
-| Tool / schema overhead tokens | Tokens added by function definitions, JSON schemas, tool results, and structured-output wrappers | Small in toy examples, annoying at scale. Tool-heavy agent systems pay this tax on nearly every turn. |
+| Input tokens | Tokens in the prompt you send to the model, including system messages, user messages, tool definitions, schemas, documents and image-derived tokens | The base cost of every request. A full 1M-token prompt costs about $0.10 uncached on DeepInfra. |
+| Output tokens | Tokens the model returns, including final answers and reasoning | Priced at 3× input on DeepInfra. Verbose answers, tool traces and generous token limits can spike cost. |
+| Cached input tokens | Reused prompt tokens served from cache instead of recomputed | $0.003 per 1M on DeepInfra, 97% off. Good cache hit rates change effective cost materially. |
+| Reasoning tokens | Tokens generated during the model’s reasoning before the final answer | They bill as output even when the visible answer is short. Agent and coding workflows feel this first. |
+| Completion max tokens | Your configured upper bound for generated output | DeepInfra allows up to 393,216 output tokens. If you don’t set `max_tokens`, the default is 65,536. Set it to what the task needs. |
+| Tool / schema overhead tokens | Tokens added by function definitions, JSON schemas, tool results and structured-output wrappers | Small in toy examples, annoying at scale. Tool-heavy agent systems pay this on nearly every turn, so keep it in the cached prefix. |
 
-### **Practical token math for this model**
+### Practical token math for this model
 
-- **DeepInfra Standard**  Input: **$0.20/M** Output: **$0.60/M** Cached input: **$0.006/M**
-- **DeepInfra Flex**  Input: **$0.16/M** Output: **$0.48/M** Cached input: **$0.0048/M**
-- **DeepInfra Priority**  Input: **$0.30/M** Output: **$0.90/M** Cached input: **$0.009/M**
-- **Lowest posted OpenRouter provider pricing**  Input: **$0.15/M** Output: **$0.60/M** Cache read: **$0.015/M**
-- **Higher-end OpenRouter provider pricing**  Up to **$0.375/M input** Up to **$1.50/M output** Cache read can range up to **$0.03/M**
+- DeepInfra Standard (promotional, 51% off)
+- Input: $0.098/M
+- Output: $0.294/M
+- Cached input: $0.003/M (exactly $0.00294)
+- DeepInfra Flex
+- Input: $0.0784/M
+- Output: $0.2352/M
+- Cached input: $0.0024/M
+- DeepInfra Priority
+- Input: $0.147/M
+- Output: $0.441/M
+- Cached input: $0.0044/M
+- DeepInfra list price (if the promotion ends)
+- Input: $0.20/M
+- Output: $0.60/M
+- Cached input: $0.006/M
+- DeepSeek API
+- Peak: $0.30/M input, $1.20/M output, $0.006/M cache hit
+- Off-peak: $0.15/M input, $0.60/M output, $0.003/M cache hit
+- Most other benchmarked endpoints
+- $0.30/M input, $1.20/M output, about $0.006/M cache hit
+- Fast tiers up to $0.60/M input and $2.40/M output
 
 A few cost patterns show up immediately:
 
-- **DeepInfra Flex is the cleanest low-cost option if you can tolerate Flex-tier tradeoffs.**  It beats DeepInfra Standard on all three token categories. It is also cheaper than the common $0.15/$0.60 OpenRouter floor once output and cache are included.
-- **OpenRouter’s cheapest headline input price is not automatically the cheapest real workload.**  $0.15/M input looks great. But if that provider charges $0.60/M output and $0.015/M cache read, DeepInfra Standard can win on repeated-context workloads because cached input is much cheaper at $0.006/M. DeepInfra Flex widens that gap further at $0.0048/M cached input.
-- **Output price is the budget killer for verbose or reasoning-heavy use cases.**  DeepSeek-V4.1-Flash is fast and often verbose in benchmark settings. If your agents produce long traces, code patches, or big JSON blobs, output pricing matters more than shaving a few cents off input.
-- **Long-context RAG gets mispriced all the time.**  Teams focus on initial document stuffing cost. In production, repeated prefixes and repeated retrieval wrappers often make cache economics more important than base input price.
+- DeepInfra’s promotional Standard rate is below DeepSeek’s off-peak rate on input and output, at every hour.
+- $0.098 vs $0.15 input and $0.294 vs $0.60 output.
+- DeepInfra’s cache price matches DeepSeek’s off-peak cache price ($0.003).
+- Flex is the cleanest low-cost option if your jobs can wait.
+- It takes 20% off every token type, including cached input.
+- At list price, DeepInfra would not be the cheapest benchmarked endpoint.
+- Wafer ($0.13 / $0.50) and Bitdeer AI ($0.144 / $0.576) list lower than $0.20 / $0.60 on both input and output.
+- Budget against list if you’re planning past the promotion.
+- Output price is the budget killer for verbose or reasoning-heavy use cases.
+- 1017 is a verbose model in benchmark settings.
+- If your agents produce long traces, code patches or big JSON blobs, output pricing matters more than shaving fractions of a cent off input.
+- Long-context RAG gets mispriced all the time.
+- Teams focus on initial document stuffing cost.
+- In production, repeated prefixes and retrieval wrappers often make cache economics more important than base input price.
 
-## **Provider-specific token cost tradeoffs**
+## Provider-specific token cost tradeoffs
 
-Provider choice changes more than the sticker price. For this model, the main token-cost tradeoff is simple: some providers are better for low baseline cost, others are better when caching, routing, or reliability changes effective spend.
+Provider choice changes more than the sticker price. Artificial Analysis benchmarks 1017 on 23 endpoints from 19 providers. The table covers the routes most buyers will compare. Prices are per 1M tokens: input / output / cached.
 
-| **Provider / route** | **Token cost advantage** | **Token cost disadvantage** | **Best fit** |
+| Provider / route | Token cost advantage | Token cost disadvantage | Best fit |
 | --- | --- | --- | --- |
-| **DeepInfra Flex** | Lowest DeepInfra rates: $0.16/M input, $0.48/M output, $0.0048/M cached input. Very strong for repeated-context apps. | Flex tiers usually exist for a reason. If your workload is latency-sensitive or needs stricter priority handling, the cheaper token price may come with operational tradeoffs. | Batch jobs, async agents, large-scale RAG, cost-sensitive evaluation runs |
-| **DeepInfra Standard** | Balanced pricing at $0.20/M input and $0.60/M output, plus very cheap cached input at $0.006/M. Easier to model than routed multi-provider setups. | Not the absolute lowest posted input price in market comparisons. If you only care about raw prompt cost on fresh requests, some OpenRouter providers list lower entry pricing. | Default production choice, especially for long prompts and reusable context |
-| **DeepInfra Priority** | Predictable managed pricing and same token model as Standard, just with higher service priority. Useful when uptime and queue behavior matter more than shaving pennies. | Straight 1.5× premium: $0.30/M input, $0.90/M output, $0.009/M cached input. You feel that quickly on verbose agent workloads. | Business-critical flows where response priority matters more than lowest token cost |
-| **OpenRouter lowest-cost providers** | Lowest posted input floor at $0.15/M and common output floor at $0.60/M. Good when you want market competition and don’t mind provider variation. | Cache read is often worse than DeepInfra’s rates. Also, the cheapest listed provider is not always the best end-to-end value once failover behavior, output verbosity, and tool retries show up. | Teams optimizing fresh-request cost and willing to benchmark providers |
-| **OpenRouter auto-routing** | Can reduce the operational cost of outages and provider failures. Failed runs, retries, and fallback logic have token costs too, and routing can avoid some of that waste. | You lose some pricing determinism. Actual spend can reflect routed provider mix, and weighted average prices may differ from the lowest posted rates. | High-availability systems where reliability is part of cost control |
-| **High-priced OpenRouter providers** | Sometimes justified by better latency, throughput, or tool-call reliability, which can lower total workflow cost in agent systems. | Up to $0.375/M input and $1.50/M output is a big jump. If your workload is mostly straightforward generation, you may just be paying extra for speed you do not need. | Interactive agents, time-sensitive tooling, workflows where retries are expensive |
+| DeepInfra Flex | Lowest DeepInfra rates: $0.0784 / $0.2352 / $0.0024. Same model, features and API. | Requests wait up to 10 minutes for capacity and return HTTP 429 if none is found (rejected Flex requests are not charged). | Batch jobs, async agents, large-scale RAG, evaluation runs |
+| DeepInfra Standard | $0.098 / $0.294 / $0.003: the lowest input, output and blended price on Artificial Analysis at promotional pricing, and the lowest cost per Index task ($0.19). 0% error rate. | Promotional rate (list $0.20 / $0.60 / $0.006). Not among the fastest endpoints. | Default production choice, especially for long prompts and reusable context |
+| DeepInfra Priority | Same model and integration as Standard with higher service priority. | 1.5× Standard: $0.147 / $0.441 / $0.0044. | Business-critical flows where priority handling matters more than token cost |
+| DeepSeek API | First-party access; off-peak $0.15 / $0.60 / $0.003, peak $0.30 / $1.20 / $0.006. | Price depends on the clock: peak runs 01:00–04:00 and 06:00–10:00 UTC on weekdays. | Teams already on DeepSeek’s platform |
+| Wafer | $0.13 / $0.50 / $0.008. Below DeepInfra’s list price on input and output. | 4.1% error rate on Artificial Analysis. | Price-focused workloads if the DeepInfra promotion ends |
+| Bitdeer AI | $0.144 / $0.576 / $0.003, with 352.8 t/s output speed. Below DeepInfra’s list price on input and output. | 80.7% measured cache hit rate, so $1.03 per Index task. | Speed at a budget price |
+| $0.30 / $1.20 tier (DigitalOcean, Parasail, Novita, Baseten and others) | Many choices at one price; DigitalOcean (271.2 t/s) and Parasail (232.4 t/s) are among the fastest at this tier. | About 3× DeepInfra’s promotional input rate and 4× its output rate. | Interactive products where speed is the requirement |
+| Fast tiers (Baseten FAST, LithosAI ULTRA CHAT, Inco FAST) | Up to 877.2 t/s output speed. | $0.35–$0.60 input and $1.40–$2.40 output. | Latency at almost any price |
+| OpenRouter routing | One key and automatic failover across many providers. A few hosts outside Artificial Analysis’s benchmark list lower prices there. | The routed provider sets the price, speed and cache behavior. | High-availability systems where reliability is part of cost control |
 
-### **Where token cost usually goes sideways**
+**Sources:** [Artificial Analysis providers page](https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017/providers), [DeepSeek Models & Pricing](https://api-docs.deepseek.com/quick_start/pricing), [OpenRouter](https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017) and the [DeepInfra model page](https://deepinfra.com/deepseek-ai/DeepSeek-V4.1-Flash-1017), accessed 2026-11-17.
 
-- **Long system prompts**  This model supports 1M context, which encourages people to stuff everything into the prompt. You still pay for those tokens. If the prefix repeats, choose a provider with cheap cached input or you are volunteering for avoidable spend.
-- **Reasoning-heavy settings**  DeepSeek-V4.1-Flash supports controllable reasoning effort. Higher effort can improve results, but it can also increase generated token volume. Test multiple effort settings before locking in cost assumptions.
-- **Tool-heavy agents**  Function specs, tool results, JSON schemas, and retries all add tokens. The cheapest per-token provider can lose if tool calling is flaky and the agent has to repeat steps.
-- **Structured output**  Large schemas and verbose JSON responses inflate both input and output. If the task only needs five fields, do not ask for fifty. The invoice will not admire your ambition.
-- **Provider switching without re-benchmarking**  With this model, provider prices and cache economics vary enough that “same model” does not mean “same effective cost.” Re-test on your actual prompt mix: short chat, long-context RAG, agent loops, and multimodal requests can each favor a different provider.
+On speed: DeepInfra’s endpoint measured 122.4 tokens per second and 60.00 seconds to the first answer token at max effort. If response speed is your product, test DigitalOcean, Parasail or Bitdeer AI; for batch, agents and cost-sensitive work, the per-token gap compounds.
 
-## **DeepInfra: the power user’s choice for DeepSeek-V4.1-Flash**
+### Where token cost usually goes sideways
 
-If you want to run DeepSeek-V4.1-Flash hard without paying premium-provider tax, DeepInfra is the provider to look at first. Its bare-metal infrastructure matters because it cuts out a lot of the virtualization overhead that can drag on both performance and cost, which is exactly what power users care about when requests get large and frequent. DeepInfra is also typically **50–80% cheaper than major cloud competitors**, so the value proposition is straightforward: more throughput headroom, lower unit economics, and less friction when you scale. That makes it an especially strong fit for developers, high-volume API users, and cost-conscious teams that want serious model access without bloated infrastructure pricing. If you want to size it up against the previous generation,[ our benchmark comparison of V4 Flash against Qwen3.6 and GLM-4.6](https://deepinfra.com/blog/deepseek-v4-flash-vs-qwen3-6-vs-glm-4-6) is a useful reference for how this family of models actually performs on reasoning tasks.
+- Long system prompts
+- This model supports 1M context, which encourages people to stuff everything into the prompt.
+- You still pay for those tokens.
+- If the prefix repeats, keep it identical and at the front so it bills at the cached rate.
+- Reasoning-heavy settings
+- Higher `reasoning_effort` can improve results, but it also increases generated token volume, and 1017 is already verbose.
+- Test `low`, `medium` and `high` on your own tasks before locking in cost assumptions.
+- Tool-heavy agents
+- Function specs, tool results, JSON schemas and retries all add tokens.
+- The cheapest per-token provider can lose if requests fail and the agent has to repeat steps. Check error rates, not just prices.
+- Structured output
+- Large schemas and verbose JSON responses inflate both input and output.
+- If the task only needs five fields, do not ask for fifty. The invoice will not admire your ambition.
+- Provider switching without re-benchmarking
+- With this model, provider prices and cache hit rates vary enough that “same model” does not mean “same effective cost”.
+- Re-test on your actual prompt mix: short chat, long-context RAG, agent loops and multimodal requests can each favor a different provider.
 
-| **Model Name** | **Best Use Case** | **Context Window** | **Input Price (per 1M tokens)** | **Output Price (per 1M tokens)** |
+## DeepInfra: the power user’s choice for DeepSeek-V4.1-Flash-1017
+
+If you want to run DeepSeek-V4.1-Flash-1017 hard without paying a premium-provider tax, DeepInfra is the provider to look at first. It owns its GPU infrastructure, and it serves 1017 behind an OpenAI-compatible API (`https://api.deepinfra.com/v1/openai/chat/completions`, model ID `deepseek-ai/DeepSeek-V4.1-Flash-1017`, `Authorization: Bearer $DEEPINFRA_API_KEY`). The endpoint supports JSON output, structured output, function calling, image input, reasoning control and zero data retention, and the same account can deploy a private endpoint. If you want to size it up against the previous generation, our [benchmark comparison of V4 Flash against Qwen3.6 and GLM-4.6](https://deepinfra.com/blog/deepseek-v4-flash-vs-qwen3-6-vs-glm-4-6) is a useful reference.
+
+| Model Name | Best Use Case | Context Window | Input Price (per 1M tokens) | Output Price (per 1M tokens) |
 | --- | --- | --- | --- | --- |
-| DeepSeek-V4.1-Flash (Flex) | Lowest-cost production and batch workloads | 1,048,576 tokens | $0.16 | $0.48 |
-| DeepSeek-V4.1-Flash (Standard) | General production use with balanced cost and features | 1,048,576 tokens | $0.20 | $0.60 |
-| DeepSeek-V4.1-Flash (Priority) | Latency- and priority-sensitive workloads | 1,048,576 tokens | $0.30 | $0.90 |
-| DeepSeek V4.1 Flash (Reasoning, Max Effort) | Maximum-effort reasoning evaluation and advanced agent tasks | 1M tokens | $0.30 | $1.20 |
-| DeepSeek V4.1 Flash via OpenRouter floor pricing | Lowest posted routed-provider entry pricing | 1,048,576 tokens | $0.15 | $0.60 |
+| DeepSeek-V4.1-Flash-1017 (Flex) | Lowest-cost batch and async workloads | 1,048,576 tokens | $0.0784 | $0.2352 |
+| DeepSeek-V4.1-Flash-1017 (Standard, promotional) | General production use | 1,048,576 tokens | $0.098 | $0.294 |
+| DeepSeek-V4.1-Flash-1017 (Standard, list) | Budget baseline if the promotion ends | 1,048,576 tokens | $0.20 | $0.60 |
+| DeepSeek-V4.1-Flash-1017 (Priority) | Priority-sensitive workloads | 1,048,576 tokens | $0.147 | $0.441 |
 
-**Why This Matters:** On DeepInfra, DeepSeek-V4.1-Flash starts at **$0.16 per 1M input tokens** and **$0.48 per 1M output tokens** on Flex, or **$0.20/$0.60** on Standard. Even against the broader market reference points in the research, that keeps it near the floor on input cost while undercutting higher posted rates like **$0.30/$1.20** for the max-effort reasoning pricing profile. If you expect large prompt volumes or lots of repeated calls, those per-million differences add up fast.
+Why This Matters: on DeepInfra, DeepSeek-V4.1-Flash-1017 costs $0.098 per 1M input tokens and $0.294 per 1M output tokens at promotional pricing, or $0.0784 / $0.2352 on Flex. That is less than a third of the $0.30 / $1.20 most benchmarked endpoints charge, and below DeepSeek’s own off-peak rate. On Artificial Analysis’s agentic Index workload, DeepInfra also had the lowest cost per task ($0.19, next lowest $0.30), because cheap tokens met a 98.6% cache hit rate. If you expect large prompt volumes or lots of repeated calls, those differences add up fast.
 
-For teams planning real volume rather than one-off experiments, DeepInfra is the kind of provider that can materially improve the economics. If cost control is part of the architecture decision, it deserves a serious benchmark in your stack.
+For teams planning real volume rather than one-off experiments, DeepInfra is the kind of provider that can materially improve the economics. If cost control is part of the architecture decision, benchmark it in your stack.
 
-## **Real-world cost scenarios for developers**
+## Real-world cost scenarios for developers
 
-Below are practical developer scenarios where DeepInfra is a particularly strong way to run DeepSeek-V4.1-Flash: low token rates, very cheap cached input, and feature support like JSON output, function calling, multimodal input, zero retention, and private endpoints all map cleanly to real production patterns.
+Below are practical developer scenarios where DeepInfra is a strong way to run DeepSeek-V4.1-Flash-1017: low token rates, very cheap cached input, and support for JSON output, function calling, multimodal input, zero retention and private endpoints all map cleanly to real production patterns. All DeepInfra figures use promotional pricing; each scenario also gives the list-price total so you can budget past the promotion.
 
-### **Scenario 1: Long-context RAG support copilot**
+### Scenario 1: Long-context RAG support copilot
 
-A developer team is building an internal support copilot that repeatedly sends the same system prompt, retrieval wrapper, and policy instructions, plus fresh user questions and retrieved passages. This is exactly the kind of workload where DeepInfra’s cached input pricing helps.
+A developer team is building an internal support copilot that sends a system prompt, retrieval wrapper and policy instructions, plus fresh user questions and retrieved passages. The totals below price all input at the uncached rate; caching the repeated wrapper only lowers them.
 
-- **Why DeepInfra fits:** DeepInfra Standard and Flex both have much cheaper cached input than the common OpenRouter floor pricing. For repeated-context apps, that changes the real bill, not just the headline rate.
+- Why DeepInfra fits: the lowest input and output rates among Artificial Analysis’s benchmarked endpoints at promotional pricing, plus a $0.003 cache rate for the repeated part of every prompt.
 
-| **Metric** | **Value** |
+| Metric | Value |
 | --- | --- |
-| **Volume** | 50M input tokens + 10M output tokens per month |
-| **Model** | DeepSeek-V4.1-Flash |
-| **Provider** | DeepInfra Standard |
-| **Input Tokens** | 50M |
-| **Output Tokens** | 10M |
-| **Monthly Cost** | **$16.00** |
+| Volume | 50M input tokens + 10M output tokens per month |
+| Model | DeepSeek-V4.1-Flash-1017 |
+| Provider | DeepInfra Standard |
+| Input Tokens | 50M |
+| Output Tokens | 10M |
+| Monthly Cost | $7.84 |
 
 Cost math:
 
-- Input: 50M × $0.20/M = **$10.00**
-- Output: 10M × $0.60/M = **$6.00**
-- Total: **$16.00**
+- Input: 50M × $0.098/M = $4.90
+- Output: 10M × $0.294/M = $2.94
+- Total: $7.84
 
-**Comparison:** The same workload on a higher-priced provider at **$0.30/M input** and **$1.20/M output** would cost **$27.00**, so DeepInfra Standard is **$11.00 less per month** on this usage.
+Comparison: the same workload at $0.30/M input and $1.20/M output (DeepSeek’s peak rate and the common endpoint price) would cost $27.00, so DeepInfra Standard is $19.16 less per month. At DeepInfra’s list price it would cost $16.00.
 
-### **Scenario 2: Batch code review and patch generation**
+### Scenario 2: Batch code review and patch generation
 
-A platform team runs nightly code review jobs across repositories, generating structured findings and suggested fixes. This is a classic cost-sensitive async workflow: lots of requests, plenty of output, and no need to pay a premium for priority handling.
+A platform team runs nightly code review jobs across repositories, generating structured findings and suggested fixes. This is a classic cost-sensitive async workflow: lots of requests, plenty of output, and no need to pay for priority handling.
 
-- **Why DeepInfra fits:** DeepInfra Flex is the cleanest option for high-volume batch work because it lowers both input and output cost while still keeping native support for function calling and JSON output.
+- Why DeepInfra fits: DeepInfra Flex lowers every token type by 20% for work that can wait, while keeping function calling and JSON output.
 
-| **Metric** | **Value** |
+| Metric | Value |
 | --- | --- |
-| **Volume** | 200M input tokens + 80M output tokens per month |
-| **Model** | DeepSeek-V4.1-Flash |
-| **Provider** | DeepInfra Flex |
-| **Input Tokens** | 200M |
-| **Output Tokens** | 80M |
-| **Monthly Cost** | **$70.40** |
+| Volume | 200M input tokens + 80M output tokens per month |
+| Model | DeepSeek-V4.1-Flash-1017 |
+| Provider | DeepInfra Flex |
+| Input Tokens | 200M |
+| Output Tokens | 80M |
+| Monthly Cost | $34.50 |
 
 Cost math:
 
-- Input: 200M × $0.16/M = **$32.00**
-- Output: 80M × $0.48/M = **$38.40**
-- Total: **$70.40**
+- Input: 200M × $0.0784/M = $15.68
+- Output: 80M × $0.2352/M = $18.82
+- Total: $34.50
 
-**Comparison:** The same workload on a higher-priced provider at **$0.375/M input** and **$1.50/M output** would cost **$195.00**, so DeepInfra Flex is **$124.60 less per month**.
+Comparison: overnight is often DeepSeek’s off-peak window, and the same workload there ($0.15/M input, $0.60/M output) would cost $78.00, so DeepInfra Flex is $43.50 less per month. On DeepInfra Standard it would cost $43.12, and at Flex’s list-based rate ($0.16 / $0.48) $70.40.
 
-### **Scenario 3: Tool-calling engineering agent**
+### Scenario 3: Tool-calling engineering agent
 
-A developer builds an agent that reads issue tickets, calls internal tools, writes JSON summaries, and proposes code changes. These systems usually accumulate token overhead from tool definitions, schemas, and multi-turn loops, so stable pricing and full API feature support matter as much as raw model quality. If agentic capability is central to your use case, the[ DeepSeek-V4-Flash-0731 release](https://deepinfra.com/deepseek-ai/DeepSeek-V4-Flash-0731) is worth reviewing too, since it substantially enhanced agentic behavior over the preview version in the V4 line.
+A developer builds an agent that reads issue tickets, calls internal tools, writes JSON summaries and proposes code changes. These systems accumulate token overhead from tool definitions, schemas and multi-turn loops, so stable pricing and full API feature support matter as much as raw model quality. DeepSeek reports 1017 at 77.0 on DeepSWE v1.1 and 35.4 on Agents’ Last Exam (vendor-reported), both up from the September release.
 
-- **Why DeepInfra fits:** DeepInfra gives you function calling, JSON output, and zero data retention in one place, without forcing you into a more expensive priority tier unless you actually need it.
+- Why DeepInfra fits: function calling, JSON output and zero data retention in one place, a 0% error rate on Artificial Analysis, and no need for the Priority tier unless you actually need it.
 
-| **Metric** | **Value** |
+| Metric | Value |
 | --- | --- |
-| **Volume** | 120M input tokens + 40M output tokens per month |
-| **Model** | DeepSeek-V4.1-Flash |
-| **Provider** | DeepInfra Standard |
-| **Input Tokens** | 120M |
-| **Output Tokens** | 40M |
-| **Monthly Cost** | **$48.00** |
+| Volume | 120M input tokens + 40M output tokens per month |
+| Model | DeepSeek-V4.1-Flash-1017 |
+| Provider | DeepInfra Standard |
+| Input Tokens | 120M |
+| Output Tokens | 40M |
+| Monthly Cost | $23.52 |
 
 Cost math:
 
-- Input: 120M × $0.20/M = **$24.00**
-- Output: 40M × $0.60/M = **$24.00**
-- Total: **$48.00**
+- Input: 120M × $0.098/M = $11.76
+- Output: 40M × $0.294/M = $11.76
+- Total: $23.52
 
-**Comparison:** The same workload on DeepInfra Priority at **$0.30/M input** and **$0.90/M output** would cost **$72.00**, so Standard saves **$24.00 per month** if you do not need priority handling.
+Comparison: the same workload on DeepInfra Priority ($0.147/M input, $0.441/M output) would cost $35.28, so Standard saves $11.76 per month if you don’t need priority handling. At list price it would cost $48.00.
 
-### **Scenario 4: Multimodal document extraction pipeline**
+### Scenario 4: Multimodal document extraction pipeline
 
-A product team is processing screenshots, PDFs, and form images, then converting them into structured text output for downstream systems. Since DeepSeek-V4.1-Flash natively supports text-and-image input, this is a natural fit. Teams comparing multimodal options can also look at the experimental[ DeepSeek-V4-Flash-Vision-Exp model](https://deepinfra.com/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp), which extends the V4-Flash architecture specifically for visual understanding.
+A product team processes screenshots, PDFs and form images, then converts them into structured text for downstream systems. DeepSeek-V4.1-Flash-1017 takes text and image input natively, so one model covers the whole pipeline.
 
-- **Why DeepInfra fits:** You get multimodal input, structured output support, and optional private deployment paths on a provider with straightforward production pricing.
+- Why DeepInfra fits: multimodal input, structured output and optional private deployment on a provider with straightforward production pricing.
 
-| **Metric** | **Value** |
+| Metric | Value |
 | --- | --- |
-| **Volume** | 75M input tokens + 25M output tokens per month |
-| **Model** | DeepSeek-V4.1-Flash |
-| **Provider** | DeepInfra Standard |
-| **Input Tokens** | 75M |
-| **Output Tokens** | 25M |
-| **Monthly Cost** | **$30.00** |
+| Volume | 75M input tokens + 25M output tokens per month |
+| Model | DeepSeek-V4.1-Flash-1017 |
+| Provider | DeepInfra Standard |
+| Input Tokens | 75M |
+| Output Tokens | 25M |
+| Monthly Cost | $14.70 |
 
 Cost math:
 
-- Input: 75M × $0.20/M = **$15.00**
-- Output: 25M × $0.60/M = **$15.00**
-- Total: **$30.00**
+- Input: 75M × $0.098/M = $7.35
+- Output: 25M × $0.294/M = $7.35
+- Total: $14.70
 
-**Comparison:** The same workload on a higher-priced provider at **$0.30/M input** and **$1.20/M output** would cost **$52.50**, making DeepInfra Standard **$22.50 less per month**.
+Comparison: the same workload at $0.30/M input and $1.20/M output would cost $52.50, making DeepInfra Standard $37.80 less per month. At list price it would cost $30.00.
 
-### **Scenario 5: Repeated-context agent loops with cached prefixes**
+### Scenario 5: Repeated-context agent loops with cached prefixes
 
-A team has an agent framework that reuses a large shared prompt prefix across many turns: system instructions, tool specs, schemas, and persistent workspace context. This is one of the clearest cases for DeepInfra because cached input is priced very aggressively.
+A team has an agent framework that reuses a large shared prompt prefix across many turns: system instructions, tool specs, schemas and persistent workspace context. This is one of the clearest cases for DeepInfra, because cached input is priced very aggressively.
 
-- **Why DeepInfra fits:** Cheap cached input is where DeepInfra can beat providers that look competitive on fresh input tokens alone.
+- Why DeepInfra fits: cached input at $0.00294 per 1M, and on Artificial Analysis’s agentic workload DeepInfra hit the cache 98.6% of the time, the main reason its cost per task was the lowest measured.
 
-| **Metric** | **Value** |
+| Metric | Value |
 | --- | --- |
-| **Volume** | 100M cached input tokens + 20M output tokens per month |
-| **Model** | DeepSeek-V4.1-Flash |
-| **Provider** | DeepInfra Standard |
-| **Input Tokens** | 100M cached input |
-| **Output Tokens** | 20M |
-| **Monthly Cost** | **$12.60** |
+| Volume | 100M cached input tokens + 20M output tokens per month |
+| Model | DeepSeek-V4.1-Flash-1017 |
+| Provider | DeepInfra Standard |
+| Input Tokens | 100M cached input |
+| Output Tokens | 20M |
+| Monthly Cost | $6.17 |
 
 Cost math:
 
-- Cached input: 100M × $0.006/M = **$0.60**
-- Output: 20M × $0.60/M = **$12.00**
-- Total: **$12.60**
+- Cached input: 100M × $0.00294/M = $0.29
+- Output: 20M × $0.294/M = $5.88
+- Total: $6.17
 
-**Comparison:** The same workload at an OpenRouter floor cache-read rate of **$0.015/M** and output rate of **$0.60/M** would cost **$13.50**, so DeepInfra Standard is cheaper by **$0.90 per month** before you factor in any other provider differences.
+Comparison: the same workload at DeepSeek’s off-peak rates ($0.003/M cache hit, $0.60/M output) would cost $12.30, so DeepInfra Standard is $6.13 less per month. At list price it would cost $12.60.
 
-### **Scenario 6: Privacy-sensitive internal developer assistant**
+### Scenario 6: Privacy-sensitive internal developer assistant
 
-An enterprise engineering org wants an internal coding and docs assistant with zero data retention and the option to move to a private endpoint later, but it still wants to start on a public API first.
+An enterprise engineering org wants an internal coding and docs assistant with zero data retention and the option to move to a private endpoint later, but it wants to start on a public API first.
 
-- **Why DeepInfra fits:** This is less about the absolute lowest token price and more about matching developer ergonomics with governance requirements while keeping cost predictable. If you want to spin up hosted models quickly with production defaults,[ DeepStart](https://deepinfra.com/deepstart) is a useful entry point for standing up production-ready endpoints without hand-building the deployment stack.
+- Why DeepInfra fits: this is less about the absolute lowest token price and more about matching developer ergonomics with governance requirements while keeping cost predictable. Zero retention applies on the public API, and a private endpoint is available on the same account when you need dedicated capacity.
 
-| **Metric** | **Value** |
+| Metric | Value |
 | --- | --- |
-| **Volume** | 30M input tokens + 15M output tokens per month |
-| **Model** | DeepSeek-V4.1-Flash |
-| **Provider** | DeepInfra Standard |
-| **Input Tokens** | 30M |
-| **Output Tokens** | 15M |
-| **Monthly Cost** | **$15.00** |
+| Volume | 30M input tokens + 15M output tokens per month |
+| Model | DeepSeek-V4.1-Flash-1017 |
+| Provider | DeepInfra Standard |
+| Input Tokens | 30M |
+| Output Tokens | 15M |
+| Monthly Cost | $7.35 |
 
 Cost math:
 
-- Input: 30M × $0.20/M = **$6.00**
-- Output: 15M × $0.60/M = **$9.00**
-- Total: **$15.00**
+- Input: 30M × $0.098/M = $2.94
+- Output: 15M × $0.294/M = $4.41
+- Total: $7.35
 
-**Comparison:** The same workload on a higher-priced provider at **$0.375/M input** and **$1.50/M output** would cost **$33.75**, so DeepInfra Standard is **$18.75 less per month**.
+Comparison: the same workload at $0.30/M input and $1.20/M output would cost $27.00, so DeepInfra Standard is $19.65 less per month. At list price it would cost $15.00.
 
-For developers, the pattern across these scenarios is consistent: if you want DeepSeek-V4.1-Flash as a real production building block rather than a benchmark curiosity, DeepInfra is strongest when your workload includes repeated context, structured outputs, tool calls, multimodal input, or governance requirements like zero retention and private deployment options.
+Across these scenarios the pattern is consistent. If you want DeepSeek-V4.1-Flash-1017 as a production building block rather than a benchmark curiosity, DeepInfra is strongest when your workload includes repeated context, structured outputs, tool calls, multimodal input, or governance requirements like zero retention and private deployment.
 
-## **Conclusion**
+## Conclusion
 
-Choosing a provider for DeepSeek-V4.1-Flash is less about picking a winner and more about matching your workload’s actual cost drivers to the right pricing structure. The model is capable and broadly available — that part is settled. What changes your bill is whether your prompts are fresh or cached, whether your agents are verbose, and whether you need features like zero data retention or private endpoints baked into the same deployment.
+Choosing a provider for DeepSeek-V4.1-Flash-1017 is less about picking a winner and more about matching your workload’s cost drivers to the right pricing structure. The model is capable and broadly available. What changes your bill is whether your prompts are fresh or cached, how verbose your agents are, and whether you need zero data retention or private endpoints in the same deployment.
 
-The clearest decision criteria are token economics and feature coverage. If your workload involves repeated context — shared system prompts, retrieval wrappers, persistent agent state — DeepInfra’s cached input pricing at $0.006/M on Standard and $0.0048/M on Flex is a material advantage over providers that look cheaper on fresh input alone. If you need structured outputs, function calling, and multimodal support without stitching together multiple providers, DeepInfra covers all of it under one API surface. And if you are running high-volume batch jobs where priority handling is not a concern,[ DeepInfra’s Flex tier](https://deepinfra.com/models/flex/) gives you the lowest posted rates without giving up production feature support.
+The clearest decision criteria are token economics and reliability. At current promotional pricing, DeepInfra has the lowest input, output and blended price among the endpoints Artificial Analysis benchmarks, the lowest cost per Index task, and a 0% error rate. Its cached input at $0.003 per 1M makes repeated-context workloads cheap. If you run high-volume batch jobs, [DeepInfra’s Flex tier](https://deepinfra.com/blog/flex-service-tier) takes another 20% off without giving up production features. Keep the list price in your budget: at $0.20 / $0.60, Wafer and Bitdeer AI would list lower on both input and output.
 
-For teams that want to evaluate the broader DeepSeek model family alongside V4.1-Flash,[ DeepInfra’s DeepSeek model catalog](https://deepinfra.com/deepseek) surfaces the full lineup — useful if you are benchmarking V4.1-Flash against V4-Flash or V4-Pro for a specific task before committing to one architecture. You can also browse[ the full DeepInfra model library](https://deepinfra.com/models) if you want to compare against non-DeepSeek options in the same pricing framework. The pricing differences across that family are real, and running a quick cost projection on your actual prompt mix takes less time than it sounds.
+For teams that want to evaluate the broader DeepSeek family alongside 1017, [DeepInfra’s DeepSeek model catalog](https://deepinfra.com/deepseek) lists the full lineup, including [DeepSeek-V4-Flash](https://deepinfra.com/deepseek-ai/DeepSeek-V4-Flash) and [DeepSeek-V4-Pro](https://deepinfra.com/deepseek-ai/DeepSeek-V4-Pro-0813). You can also browse [the full DeepInfra model library](https://deepinfra.com/models) to compare non-DeepSeek options in the same pricing framework. Startups can apply for free credits through [DeepStart](https://deepinfra.com/deepstart).
 
-If you are ready to run the model, the[ DeepSeek-V4.1-Flash API page on DeepInfra](https://deepinfra.com/deepseek-ai/DeepSeek-V4.1-Flash) is the fastest place to start — you can test it in the demo, check the endpoint details, and move to a production integration without needing to talk to anyone first.
-
-Related articles
-
-Kimi K3: 2.8T Open-Weight Multimodal Model
-
-<p>Kimi K3, developed by Moonshot AI, represents a landmark achievement in open-source artificial intelligence. As a 2.8-trillion-parameter native multimodal Mixture-of-Experts (MoE) model, Kimi K3 is engineered to handle demanding computational tasks, from complex software engineering and long-horizon agentic workflows to deep scientific research. By combining a one-million-token context window with its architectural innovations, Kimi K3 [&hellip;]</p>
-
-Design Your Next Website With AI: A Prompting Guide for Ming-Image
-
-Learn how to prompt Ming-Image, an open-weight model tuned for UI design, to turn a one-line brief into a real website mockup.
-
-GLM-5.3 API Providers: Speed, Latency & Cost
-
-<p>GLM-5.3 API Review Summary GLM-5.3 is Z AI’s flagship coding and agentic reasoning model, released on August 14, 2026, and available on DeepInfra since launch. The model is built on the same ~753-billion parameter Mixture of Experts (MoE) base architecture as GLM-5.2, with all performance gains derived entirely from scaled post-training rather than architectural changes. [&hellip;]</p>
+If you are ready to run the model, the [DeepSeek-V4.1-Flash-1017 model page on DeepInfra](https://deepinfra.com/deepseek-ai/DeepSeek-V4.1-Flash-1017) is the fastest place to start: test it in the demo, check the [API reference](https://deepinfra.com/deepseek-ai/DeepSeek-V4.1-Flash-1017/api), and move to a production integration without talking to anyone first.

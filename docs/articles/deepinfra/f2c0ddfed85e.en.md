@@ -8,12 +8,10 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 7ddc9cfcfa5e
+body_sha: 7de81ea82426
 ---
 
-GLM-5.3 API Providers: Speed, Latency & Cost
-
-Published on 2026.10.02 by DeepInfra
+![GLM-5.3 API Providers: Speed, Latency & Cost](https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/09/provider-benchmark.png)
 
 ## GLM-5.3 API Review Summary
 
@@ -34,66 +32,15 @@ GLM-5.3 (max) activates 40 billion parameters per token during inference. It fea
 
 ## GLM-5.3 (max) Provider Comparison Data
 
-Provider
+| **Provider** | **Blended Price (1M Tokens)** | **Output Speed (t/s)** | **Latency (TTFT)** | **Best Use Case** |
+| --- | --- | --- | --- | --- |
+| DeepInfra | $0.45 | Varies | Varies | Cost-efficiency at scale |
+| Inco (FAST) | Varies | 409.5 | Varies | Real-time generation |
+| Databricks | Varies | 230.4 | 9.38s | Latency-sensitive RAG |
+| Fireworks | Varies | 231.2 | 9.51s | Massive context windows |
+| Z AI (Native) | $0.90 | 63.4 | 3.43s | Baseline testing |
 
-Blended Price (1M Tokens)
-
-Output Speed (t/s)
-
-Latency (TTFT)
-
-Best Use Case
-
-
-$0.72
-
-Varies
-
-Varies
-
-Cost-efficiency at scale
-
-Inco (FAST)
-
-Varies
-
-409.5
-
-Varies
-
-Real-time generation
-
-Databricks
-
-Varies
-
-230.4
-
-9.38s
-
-Latency-sensitive RAG
-
-Fireworks
-
-Varies
-
-231.2
-
-9.51s
-
-Massive context windows
-
-Z AI (Native)
-
-$0.90
-
-63.4
-
-3.43s
-
-Baseline testing
-
-Provider figures are from Artificial Analysis, which benchmarks a 10,000-token input workload by default and computes blended price on a 7:2:1 cache hit, input, output ratio. Speed and latency figures are re-measured over time, so re-check them against the live provider table before publication. Note also that the blended prices are calculated from list rates; DeepInfra’s current [promotional pricing](https://deepinfra.com/pricing) runs below the list figures used in this comparison.
+Provider figures are from Artificial Analysis, which benchmarks a 10,000-token input workload by default and computes blended price on a 7:2:1 cache hit, input, output ratio. Speed and latency figures are re-measured over time, so re-check them against the live provider table before publication. DeepInfra’s blended price reflects its current [promotional rates. Pricing](https://deepinfra.com/pricing) as of 2026-11-16.
 
 ## Which API Provider Offers the Lowest Cost for GLM-5.3 (max)?
 
@@ -101,11 +48,11 @@ Provider figures are from Artificial Analysis, which benchmarks a 10,000-token i
 
 Deploying a verbose, always-on reasoning model at scale makes output cost the primary bottleneck for enterprise adoption. DeepInfra solves this exact constraint, making it the superior overall choice for GLM-5.3 (max) deployments.
 
-DeepInfra achieves the lowest blended price across all 14 evaluated providers at just $0.72 per 1 million tokens, ahead of Baseten at $0.82 and Makora at $0.87. When factoring in the model’s heavy output generation and the standard 7:2:1 cache-input-output blended ratio, DeepInfra’s pricing structure drastically reduces the financial overhead of long-horizon agent tasks. Running the full Artificial Analysis Intelligence Index natively costs $2,503.48 at baseline rates; serving the same workload on DeepInfra’s [Flex tier](https://docs.deepinfra.com/chat/overview#flex) cuts that further, at the cost of best-effort scheduling.
+Artificial Analysis lists DeepInfra at a blended $0.45 per 1 million tokens, half Z AI’s first-party $0.90 and the lowest of the providers in the table above. Five of the 30 endpoints Artificial Analysis now tracks list a lower blended price: Multiverse Computing, Systalyze, Bitdeer AI, Wafer and Supernova (FP4). When factoring in the model’s heavy output generation and the standard 7:2:1 cache-input-output blended ratio, DeepInfra’s pricing structure drastically reduces the financial overhead of long-horizon agent tasks. Running the full Artificial Analysis Intelligence Index natively costs $2,503.48 at baseline rates; serving the same workload on DeepInfra’s [Flex tier](https://docs.deepinfra.com/chat/overview#flex) cuts that further, at the cost of best-effort scheduling.
 
 DeepInfra provides managed inference for open-weights models directly rather than routing to third parties, offering developer-friendly APIs designed for performance and cost-efficiency. The platform supports GLM-5.3 with its full 1M-token context window and provides competitive pricing tiers including promotional discounts. The same account also reaches the rest of its [text generation catalogue](https://deepinfra.com/models/text-generation), which matters if your agent stack mixes model sizes across steps.
 
-- Blended Price: $0.72 / 1M tokens
+- Blended Price: $0.45 / 1M tokens
 - Output Speed: Provider dependent
 - Latency (TTFT): Provider dependent
 - Optimal Workload: High-volume agentic workflows, long-context reasoning, and large-scale code generation
@@ -166,18 +113,4 @@ The primary drawback of the native API is its cost and throughput. Z AI charges 
 
 GLM-5.3 (max) represents a significant advancement in open-weights reasoning models, scoring 45 on the Artificial Analysis Intelligence Index against a median of 18. The model’s 753B MoE architecture, 1M token context window, and always-on reasoning engine demand careful provider selection based on workload requirements.
 
-For cost-sensitive production deployments, DeepInfra offers the lowest blended pricing at $0.72/M tokens. For real-time applications requiring maximum throughput, Inco (FAST) delivers 409.5 t/s, a 546% improvement over the baseline. For latency-critical enterprise workloads, Databricks achieves the lowest third-party TTFT at 9.38 seconds. Teams requiring official support and baseline benchmarking should start with Z AI’s native API before optimizing through third-party providers. For workloads with guaranteed capacity requirements rather than shared-pool serving, a [dedicated GPU instance](https://deepinfra.com/gpu-instances) changes the cost model entirely and is worth pricing against per-token rates at high volume.
-
-Related articles
-
-OpenCode: Open-Source Claude Code Alternative
-
-<p>Open your cloud bill after a month of heavy agent use and the number stops being abstract. Teams report coding-assistant costs in the hundreds of dollars per developer, and some now set token budgets the way they once rationed cloud compute. Then in June 2026 the US government barred non-Americans from Anthropic&#8217;s Fable 5, and [&hellip;]</p>
-
-Model Deprecation: Build LLM Apps That Last
-
-<p>Your model ID is the shortest-lived dependency in your stack and odds are it doesn’t have a maintenance schedule. On June 15, 2026, claude-sonnet-4-20250514 and claude-opus-4-20250514 stopped answering requests. Anthropic had posted the notice 62 days earlier. Teams with either string in a call site learned about it from an error rate, not an email. [&hellip;]</p>
-
-DeepSeek V4.1 Flash API: Speed, Latency & Cost
-
-<p>DeepSeek V4.1 Flash (Reasoning, Max Effort) API Review Summary Metric Value Context Intelligence 40 (Artificial Analysis Intelligence Index) Well above median for comparable open-weight models (median: 18) Speed 211.5-545.6 output tokens/sec Notably fast; median: 68.9 t/s Latency (TTFT) 1.19s-5.28s (varies by provider) Competitive; median: 2.32s Price (DeepSeek API) $0.30/1M input, $1.20/1M output (peak) Cache discount: [&hellip;]</p>
+For cost-sensitive production deployments, DeepInfra offers a blended price of $0.45/M tokens, half Z AI’s first-party rate. For real-time applications requiring maximum throughput, Inco (FAST) delivers 409.5 t/s, a 546% improvement over the baseline. For latency-critical enterprise workloads, Databricks achieves the lowest third-party TTFT at 9.38 seconds. Teams requiring official support and baseline benchmarking should start with Z AI’s native API before optimizing through third-party providers. For workloads with guaranteed capacity requirements rather than shared-pool serving, a [dedicated GPU instance](https://deepinfra.com/gpu-instances) changes the cost model entirely and is worth pricing against per-token rates at high volume.

@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 8574362f2af7
+body_sha: fa81c000c075
 ---
 
 ## A novel method for parsing PDF documents written in right-to-left (RTL) and underrepresented languages
@@ -75,6 +75,8 @@ Having identified shape-based mapping as our most promising path, we implemented
 
 Finally, we render the substituted and mirrored elements into a new PDF. This “English-looking” file maintains the precise graphical structure of the original while becoming fully compatible with standard English parsers.
 
+![Rendered Hebrew encoding](https://www.ai21.com/wp-content/uploads/2026/01/Heb-Encoding-1024x318.webp)
+
 - **Document parsing**: The processed PDF now looks like standard English, and can be handled by any LTR model without modification. To test this versatility, we ran our experiments across several different model architectures using a PDF-to-Markdown (MD) conversion as our benchmark (detailed below).
 - **Decoding: **Given the markdown output and original mapping, we are then able to take each rectangle block and translate it back to the originally encoded word to reintroduce the original semantic meaning back into the text. We use Levenshtein distance to find the best matching original word, rather than exact matching. As some parsers are statistical in nature, we found they may produce slight deviations even from our encoded English word. For example, as seen in the case below:
 
@@ -103,6 +105,12 @@ We measured success by comparing the performance of these models with and withou
 
 The results showed a significant improvement over current SOTA across different models, especially on tables. The major exception was Gemini, which showed poor results in Hebrew parsing in general, and what can only be described as an allergic reaction to our method.
 
+![Overall parsing accuracy](https://www.ai21.com/wp-content/uploads/2026/01/Overall-Parsing-Accuracy-Text-Tables-1-1024x538.webp)
+
+![Table parsing accuracy](https://www.ai21.com/wp-content/uploads/2026/01/Table-Parsing-Accuracy-converted-from-png-1024x538.webp)
+
+![Text parsing accuracy](https://www.ai21.com/wp-content/uploads/2026/01/Text-Parsing-Accuracy-1-1024x538.webp)
+
 ## Using Word Shape Encoding on other RTL languages
 
 While our method consistently improved results for Hebrew, the outcomes for Arabic were more nuanced. Using [**Kitab-Bench**](https://github.com/mbzuai-oryx/KITAB-Bench) as our evaluation framework, we observed a performance split: our encoding method improved parsing quality for **GPT-4o-mini**, yet led to a decrease in quality for **GPT-4.1**.
@@ -113,80 +121,17 @@ To test this theory, we needed a quantitative metric to assess how well a model 
 
 To calculate this, we parsed our test sets $n$ times and calculated the average pairwise similarity between all resulting outputs. Mathematically, this is expressed as:
 
-Self-Consistency
-
-=
-
-1
-
-n
-
-(
-
-n
-
-−
-
-1
-
-)
-
-
-2
-
-∑
-
-i
-
-=
-
-1
-
-n
-
-−
-
-1
-
-∑
-
-j
-
-=
-
-i
-
-+
-
-1
-
-n
-
-S
-
-(
-
-G
-
-i
-
-,
-
-G
-
-j
-
-)
-
+$$
 \text{Self-Consistency} = \frac{1}{n(n-1)/2} \sum_{i=1}^{n-1} \sum_{j=i+1}^n S(G_i, G_j)
+$$
 
 Where:
 
-- nn is the number of independent parses.
+- $n$ is the number of independent parses.
 
-- GiG_i and GiG_i are individual generated parses.
+- $G_i$ and $G_j$ are individual generated parses.
 
-- SS is the similarity function defined by the **OmniDocBench** metric.
+- $S$ is the similarity function defined by the **OmniDocBench** metric.
 
 Our self-consistency analysis revealed a clear pattern:
 
@@ -198,7 +143,11 @@ In short, our approach delivers the greatest gains where the model is least conf
 
 ### Arabic self-confidence:
 
+![Arabic OCR self-consistency](https://www.ai21.com/wp-content/uploads/2026/01/Self-Confidence-in-Arabic-OCR-Parsing-1-1024x538.webp)
+
 ### Hebrew self-confidence:
+
+![Hebrew parsing self-consistency](https://www.ai21.com/wp-content/uploads/2026/01/Self-Confidence-in-Hebrew-Parsing-1-1024x538.webp)
 
 ## Training our own model
 
@@ -227,6 +176,8 @@ That said, we did see a dip in quality regarding tables. After analyzing the err
 
 - **Insufficient data:** Our training set might not be large enough to represent these edge cases.
 - **Fine-tuning depth:** The model might be particularly resistant to learning these patterns, requiring more targeted data and a deeper fine-tuning process.
+
+![Comparison with GPT-5.2](https://www.ai21.com/wp-content/uploads/2026/01/AI21-Parsing-model-vs-GPT-5.2-comparison-across-metric-1-1024x478.webp)
 
 ## Conclusion
 

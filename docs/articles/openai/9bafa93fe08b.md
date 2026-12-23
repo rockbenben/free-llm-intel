@@ -9,9 +9,8 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: d047d3c18989
+body_sha: 3b12119dcf02
 ---
-
 
 2026年8月12日
 
@@ -19,31 +18,17 @@ body_sha: d047d3c18989
 
 借助 ChatGPT 工作和 Codex，RingCentral 加快 AI 产品功能开发，并集中整合运营智能。
 
+[联系销售团队](https://openai.com/zh-Hans-CN/contact-sales/)
 
-公司规模:
+![橙色渐变背景上的 RingCentral 徽标。](https://images.ctfassets.net/kftzwdyauwt9/6WzF4VutJu2invSV6RybO2/6961cdf4099a44909ba58c02969369b1/ringcentral-drive-card.png?w=3840&q=90&fm=webp)
 
-大型企业
+公司规模: 大型企业
 
-区域:
+区域: 北美
 
-北美
+行业: 科技
 
-行业:
-
-科技
-
-产品:
-
-
-
-
-
-
-
-
-
-ChatGPT, Codex
-
+产品: ChatGPT, Codex
 
 凭借近三十年的企业通信创新经验，RingCentral 已成长为一家年营收超过 26 亿美元、在全球拥有数千名员工的跨国公司。如今，公司正通过采用 AI 原生工作方式延续其创新传统。RingCentral 鼓励每位员工探索 ChatGPT 工作和 Codex，确保公司所有人无论是否具备工程经验，都能打造带来变革的产品和基础设施。
 
@@ -77,6 +62,12 @@ ChatGPT, Codex
 
 从工程到运营，同样的规律始终适用：让员工自由探索 AI，不仅能培养个人技能，还能构建支撑公司运转的基础设施。
 
-## 开启办公新时代
+## 迈入工作新时代
 
-全球逾百万家企业正通过 OpenAI 获得切实收益。
+全球已有超过 100 万家企业借助 OpenAI 取得切实成果。
+
+[联系销售团队](https://openai.com/zh-Hans-CN/contact-sales/)
+
+## 原文视频
+
+[Vaneet Seth 讲述如何在 RingCentral 使用 ChatGPT 工作的视频访谈。](https://player.vimeo.com/video/1212167859?h=19e0a5838e)

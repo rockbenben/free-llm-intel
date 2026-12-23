@@ -1,7 +1,7 @@
 ---
 vendor: deepinfra
-title: DeepSeek V4.1 Flash API：速度、延迟与成本
-original_title: DeepSeek V4.1 Flash API: Speed, Latency & Cost
+title: DeepSeek V4.1 Flash 1017 API 基准测试：速度、延迟与成本
+original_title: DeepSeek V4.1 Flash 1017 API Benchmarks: Speed, Latency & Cost
 url: https://deepinfra.com/blog/deepseek-v4-1-flash-api-benchmarks
 date: 2026-09-30
 lang: zh
@@ -9,289 +9,274 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: e0342c0cd26a
+body_sha: 8c7253524461
 ---
 
-# DeepSeek V4.1 Flash API：速度、延迟与成本
+![DeepSeek V4.1 Flash 1017 API 基准测试：速度、延迟与成本](https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/11/deepseek-v4-1-flash-api-benchmarks-1017-header.png)
 
-## **DeepSeek V4.1 Flash（Reasoning, Max Effort）API 评测摘要**
+*2026 年 11 月更新，适用于 DeepSeek-V4.1-Flash-1017。*
 
-| 指标 | 数值 | 背景 |
+## DeepSeek V4.1 Flash 1017（推理，最高强度）API 评测摘要
+
+| 指标 | 数值 | 说明 |
 | --- | --- | --- |
-| 智能 | 40（Artificial Analysis Intelligence Index） | 远高于同规模开放权重模型中位数（18） |
-| 速度 | 211.5–545.6 输出 tokens/秒 | 明显很快；中位数：68.9 t/s |
-| 延迟（TTFT） | 1.19s–5.28s（因提供方而异） | 有竞争力；中位数：2.32s |
-| 价格（DeepSeek API） | 峰值输入 $0.30/1M、输出 $1.20/1M | 缓存折扣：98% |
-| 每个 Intelligence Index 任务的成本 | $0.27 | |
-| 冗长度 | 评测期间输出 2.5 亿 token | 偏高；中位数：1.4 亿 |
-| 上下文窗口 | 1M tokens | 约 1,500 页 A4 |
-| 模态 | 文本 + 图像输入；文本输出 | |
-| 开放权重 / 许可证 | 开放权重，MIT 许可证 | 允许商用 |
-| 模型规模 | 总参数 552B，激活 8–16B（MoE） | |
-| 发布 | 2026 年 9 月 10 日 | |
-| 跑完 Intelligence Index 评测的总成本 | $476.89 | |
+| DeepInfra 价格 | $0.098 输入 / $0.294 输出 / $0.003 缓存输入，每百万 token (优惠 51%；标价 $0.20 / $0.60 / $0.006) | 当时促销价下，Artificial Analysis 实测最低的输入、输出及混合价格 |
+| DeepInfra 混合价格 (7:2:1) | $0.05 每百万 token | 次低: Wafer $0.08 |
+| 每个 Intelligence Index 任务成本 | $0.19（DeepInfra） | Artificial Analysis 实测最低；DeepSeek 官方 API 为 $0.60 |
+| 错误率（DeepInfra） | 0.0% | Artificial Analysis 测量窗口内 |
+| 智能水平 | 33 (Artificial Analysis Intelligence Index v5.0.1) | 同规模 29 个开放权重模型中第 2；同类中位数 23 |
+| 输出速度 | 87.4–877.2 t/s 各端点 | 122.4 t/s（DeepInfra） |
+| 首个答案 token 耗时 | 7.92–91.49 s 各端点 | 60.00 s（DeepInfra） |
+| 输出长度 | 完整运行 Intelligence Index 使用 1.74 亿输出 token | 同类中位数 1.04 亿 |
+| 上下文窗口 | 1,048,576 tokens | 约 1500 页 A4；DeepInfra 最大输出 393,216 token |
+| 模态 | 文本和图像输入；文本输出 |  |
+| 开放权重 / 许可证 | MIT | 允许商业使用 |
+| 模型规模 | 5520 亿参数 MoE 主干；预填充激活 80 亿，解码激活 160 亿 | 与 9 月版相同 |
+| 发布时间 | 2026 年 10 月 17 日（1017 更新） | 原 V4.1 Flash：2026 年 9 月 10 日 |
+| 测试的 API 提供商 | 19 家提供商的 23 个端点 | Artificial Analysis, 采集于 2026-11-17 |
 
-开放权重 AI 版图在 2026 年 9 月 10 日迎来新的里程碑：DeepSeek 发布了 V4.1 Flash——一款挑战"前沿级智能必须依赖专有基础设施"这一假设的模型。这家中国 AI 公司在 2025 年初凭其低成本推理模型一鸣惊人，如今又发布了 DeepSeek-V4.1 Flash，自称更聪明、更快、更高效。
+*价格截至 2026-11-17。Artificial Analysis 的 DeepSeek V4.1 Flash 1017（Max）数据采集于 2026-11-17。*
 
-多方的测试都显示 V4.1-Flash 在性能、成本、速度与总运行时间上领先 V4-Pro。DeepSeek 正在逐步下线 V4-Pro。本指南为开发者和企业架构师拆解需要了解的一切：从架构与基准分数，到 API 提供方对比与部署考量。
+DeepSeek-V4.1-Flash-1017 是 DeepSeek 在 10 月对 V4.1 Flash 的更新。DeepSeek 称这是一次小版本更新，在推理、编程、智能体任务和视觉基准方面带来显著改善，同时缩短任务执行时间和输出长度，是性能与成本的帕累托改进。架构及权重布局没有改变，提升来自训练。DeepSeek 自身的 API 已用 `deepseek-flash` 模型名提供 1017，旧的 V4-Flash 名称也会路由至该版本。
 
-## **模型概览**
+DeepInfra 已提供 1017 版本。本指南介绍此次改动、模型的独立基准分数，以及 23 个受测端点在价格、单任务成本、速度与延迟上的差异。
 
-[DeepSeek-V4.1-Flash](https://deepinfra.com/deepseek-ai/DeepSeek-V4.1-Flash) 是一款多模态 Mixture-of-Experts（MoE）模型，骨干参数 552B，支持最高一百万 token 的上下文。模型原生处理图像与文本，并以自回归方式生成文本。
+## 模型概览
 
-DeepSeek-V4.1-Flash 采用 Causal Encoder-Decoder（CED）架构：一个 40 层 Transformer，由 20 层因果编码器加 20 层解码器组成。这一架构创新让模型在处理输入时激活的参数少于生成输出时，大幅提升效率。
+[DeepSeek-V4.1-Flash-1017](https://deepinfra.com/deepseek-ai/DeepSeek-V4.1-Flash-1017) 是多模态混合专家模型，拥有 5520 亿参数主干和 100 万 token 上下文窗口。支持文本与图像输入，输出文本。
 
-### **亮点**
+它采用 DeepSeek 的因果编码器-解码器设计：20 层因果编码器后接 20 层解码器，处理输入时激活 80 亿参数，生成输出时激活 160 亿参数。
 
-- **前沿级智能，Flash 档定价：** DeepSeek V4.1 Flash（Reasoning, Max Effort）在智能维度属于领先模型之列，与同规模其他开放权重模型相比定价合理。
-- **巨量上下文窗口：** 与前代相同的 [1M token 上下文](https://getdeploying.com/llms/deepseek-v4.1-flash)，可处理整个代码库或超长文档。
-- **原生多模态支持：** 该模型是其新架构家族中最小的一员，而该家族现已[原生支持视觉理解](https://www.neowin.net/news/deepseek-launches-v41-flash-multimodal-reasoning-model/)。
-- **MIT 许可的开放权重：** 允许完整商用。
-- **卓越的效率：** DeepSeek-V4.1-Flash 相对 DeepSeek-V4-Flash 和 DeepSeek-V1 分别实现约 4 倍和 437 倍的 KV cache 体积缩减。
+### 主要特点
 
-## **技术规格**
+- **当时促销价下，Artificial Analysis 实测最低价格：** DeepInfra 每百万 token 输入 $0.098、输出 $0.294；每个 Intelligence Index 任务成本最低（$0.19）。
+- **低于 DeepSeek 自身的非高峰价：** DeepInfra 的促销输入及输出价格全天低于 DeepSeek 非高峰价（$0.15 / $0.60）。
+- **较高的独立评测得分：** Artificial Analysis Intelligence Index v5.0.1 上得分 33，同规模 29 个开放权重模型中排名第二。
+- **100 万 token 上下文，** DeepInfra 上最大输出 393,216 token。
+- **原生多模态输入：** 通过 DeepSeek 的 ViT 视觉编码器实现。
+- **高效的内存使用：** 稀疏 CSA2 注意力结合 FP4 KV 缓存，将全局 KV 缓存降至每 token 约 890 字节，约为 DeepSeek V4 Flash 的四分之一。
+- **开放权重采用 MIT 许可证。**
 
-### **总参数**
+## 1017 有哪些改进
 
-它是一个采用全新 encoder-decoder 架构的 [552B 参数 MoE 模型](https://www.yottalabs.ai/post/deepseek-v4-1-flash-pricing-specs-v4-pro-routing-2026)。
+DeepSeek 的 1017 模型卡将其与 9 月版和其他前沿模型比较。下表数据均由厂商报告，并使用最高推理强度。
 
-### **激活参数**
+| 基准测试 | V4.1 Flash 1017 | V4.1 Flash（9 月版） | Kimi K3 | GLM-5.3 | GPT-5.6 Sol | Opus 5 |
+| --- | --- | --- | --- | --- | --- | --- |
+| HLE （无工具） | 42.6 | 36.8 | 43.5 | 42.0† | 44.5 | 56.3 |
+| Terminal-Bench 4.0 | 42.3 | 31.2 | 12.6 | 37.9 | 39.9 | 51.8 |
+| DeepSWE v1.1 | **77.0** | 74.2 | 67.5 | 66.9 | 73.0 | 74.0 |
+| ProgramBench | 29.1 | 20.3 | 17.5 | 19.0 | 23.0 | 37.0 |
+| NL2Repo-Bench | 68.2 | 65.4 | 58.0 | 58.0 | 56.8 | 75.3 |
+| Automation-Bench v1.0.6 | **60.5** | 54.8 | 46.7 | 48.8 | 45.8 | 50.3 |
+| Agents’ Last Exam | **35.4** | 31.8 | 27.6 | 28.5 | 26.7 | 28.6 |
+| Apex Bench v1.1 | **72.1** | 64.6 | 47.8 | 56.6 | 54.3 | 65.8 |
+| Chartography （有工具） | 83.0 | 78.9 | 68.1 | — | 79.9 | 84.0 |
+| BabyVision （有工具） | 92.5 | 89.6 | 85.7 | — | 88.9 | 94.1 |
+| ZeroBench-main （有工具） | 51.0 | 49.0 | 41.0 | — | 53.0 | 52.0 |
 
-DeepSeek-V4.1 Flash 采用 5,520 亿参数的 Mixture of Experts 设计，以低成本提供更多智能。它还使用了新的 Causal Encoder-Decoder 架构，这意味着该模型处理输入只激活 80 亿参数，生成输出激活 160 亿参数。
+*† HLE 仅文本子集。来源：[DeepSeek-V4.1-Flash-1017 模型卡](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017)。*
 
-### **模型体积**
+1017 在每一项指标上均高于 9 月版。最大提升来自 Terminal-Bench 4.0（+11.1，31.2 → 42.3），其次是 ProgramBench（+8.8）和 Apex Bench（+7.5）；最小提升为 ZeroBench（+2.0）。它在 DeepSWE、Automation-Bench、Agents’ Last Exam 和 Apex Bench 上取得表中最高分。Opus 5 在 HLE、Terminal-Bench 4.0、ProgramBench、NL2Repo、Chartography 和 BabyVision 领先，GPT-5.6 Sol 则在 ZeroBench 领先。
 
-DeepSeek V4.1 Flash [在磁盘上占 510 GB](https://www.yottalabs.ai/post/deepseek-v4-1-flash-hardware-requirements-gpu-memory-2026)。checkpoint 共 510 GB，分为 48 个 shard。
+## 推理能力
 
-DeepSeek V4 Flash 原本是 166.9 GB、两张 H200 就能跑；它的继任者体积是原来的三倍。
+### 推理强度
 
-### **模型权重**
+DeepSeek 原生提供 1 至 100 的连续推理强度，公布的结果使用最高强度。DeepInfra 的 `reasoning_effort` 是字符串：`none`、`minimal`、`low`、`medium`、`high`、`xhigh` 或 `max`；`"none"` 关闭推理。Artificial Analysis 在最高强度下测试该模型。
 
-权重已按 MIT 许可发布在 [Hugging Face](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash) 上，公开可下载，开发者可以在自有硬件上托管、微调和部署该模型。
+### 智能水平
 
-### **许可证**
+DeepSeek V4.1 Flash 1017（Max）在 [Artificial Analysis Intelligence Index v5.0.1](https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017) 上得分 33，在同规模 29 个开放权重模型中排名第二（同类中位数 23），仅 Kimi K3.1 Pro（46）领先。早期指数版本采用不同量表，其分数不能直接比较。
 
-权重采用 MIT 许可。这一宽松许可证允许商用、修改、分发与私有使用，不受限制。
+在 LiveBench 2.0（2026 年 11 月 6 日的榜单）上，1017 在编程得分 80.4，长周期智能体任务 38.8，推理能力 89.1，数据分析 79.5。
 
-### **输入模态**
+## 性能指标
 
-模型原生处理图像与文本。这种多模态能力无需独立的视觉编码器即可完成视觉-语言任务。
+### 速度
 
-### **输出模态**
+23 个端点的输出速度为每秒 87.4 至 877.2 token。最快的是高级档：Baseten（FAST）为 877.2 t/s，LithosAI（ULTRA CHAT）为 855.4 t/s。常见 $0.30 / $1.20 价位中，DigitalOcean（271.2 t/s）及 Parasail（232.4 t/s）领先；在较低价位，Bitdeer AI 以 $0.144 / $0.576 达到 352.8 t/s。
 
-输出模态严格为文本。模型基于文本和/或图像输入以自回归方式生成文本。
+### 延迟
 
-### **上下文窗口**
+由于模型在回答前先推理，首个答案 token 耗时比首 token 耗时更重要。各端点的首 token 耗时范围为 0.40 至 2.54 秒，而首个答案 token 耗时为 7.92 秒（LithosAI ULTRA CHAT）至 91.49 秒。
 
-1M 上下文，约合 1,500 页 A4 或 750,000 个单词。可以在单个 prompt 中处理整个代码库、冗长法律文档或大量研究论文。
+### Token 用量
 
-## **推理能力**
+模型的输出较长：Artificial Analysis 完整运行 Intelligence Index 共使用 1.74 亿输出 token，同类中位数为 1.04 亿。DeepSeek 称 1017 相比 9 月版缩短了输出，但未给出具体幅度。推理 token 按输出计费，因此输出价格决定了大部分成本。
 
-### **Reasoning**
+## 成本
 
-DeepSeek-V4.1-Flash 支持从 1 到 100 连续可调的 reasoning effort。下文所有 instruct 结果均使用最大档位（reasoning_effort=100）。
+### DeepInfra 定价
 
-这个连续的"推理旋钮"相比以往的离散模式（Non-think、Think High、Think Max）是显著进步，允许对计算-精度权衡进行细粒度控制。
-
-### **智能**
-
-DeepSeek V4.1 Flash（Reasoning, Max Effort）在 [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/models/deepseek-v4-1-flash) 上得分 40。这一综合基准从推理、知识、数学和编程四个维度评估模型。
-
-### **Intelligence Index 对比**
-
-DeepSeek V4.1 Flash（Reasoning, Max Effort）在 Artificial Analysis Intelligence Index 上得分 40，在可比模型中远高于平均水平（中位数：18）。
-
-DeepSeek 还采用了新的预训练方法和更大规模的强化学习后训练，取得超越 Kimi-K3、GLM-5.3、Claude Opus 5、GPT 5.6-Sol 和 DeepSeek-V4-Pro 等旗舰模型的基准成绩。
-
-### **能力指标**
-
-| 基准 | 得分 |
-| --- | --- |
-| MMLU | 91% |
-| MMLU-Pro | 81.2% |
-| HLE（High-Level Expertise） | 36.8% |
-| IFEval | 89.5% |
-| SimpleQA | 49% |
-| AIME 2025 | 87.5% |
-| Deep SWE | 74.2% |
-
-DeepSeek V4.1 Flash [在 MMLU 上得分 91%](https://automatio.ai/models/deepseek-v4-1-flash)，在 MMLU Pro 上得分 81.2%。
-
-### **智能构成**
-
-- **语言智能：** 英文与多语言任务掌握出色，指令遵循得分 89.5%。
-- **数学智能：** 在 AIME 2025 竞赛级题目上取得 87.5%，表现强劲。
-- **编程智能：** DeepSeek V4.1 Flash 在 Deep SWE 上得 74.2 分，与 [GPT-6 Astra、Gemini 3.8 Flash 和 Opus 5 处于同一区间](https://www.mindstudio.ai/blog/deepseek-v4-1-flash-benchmarks)。
-- **视觉智能：** 面向视觉-语言任务的原生图像理解。
-
-## **性能指标**
-
-### **速度**
-
-DeepSeek V4.1 Flash（Reasoning, Max Effort）以每秒 214 token 的输出速度表现明显很快。[各提供方速度差异很大](https://artificialanalysis.ai/models/deepseek-v4-1-flash/providers)：输出速度排名靠前的有 Inco (FAST)（545.6 t/s）、LithosAI（402.5 t/s）和 Databricks（338.2 t/s）。
-
-### **延迟**
-
-速度在各提供方之间差异显著，最快与最慢相差 344%。延迟方面，Inco (FAST)（5.28s）、LithosAI（6.00s）和 Databricks（7.17s）提供了最低的首个回答 token 时间。
-
-### **端到端响应时间**
-
-对标准工作负载，端到端响应时间通常在 5–15 秒之间，具体取决于提供方和 reasoning effort 设置。模型较高的输出速度（优质提供方 200+ t/s）意味着一旦开始生成，即使很长的回复也能很快完成。
-
-### **Token 用量**
-
-在评测 Intelligence Index 时，它生成了 2.5 亿 token，相比 1.4 亿的中位数非常啰嗦。
-
-这种冗长度是成本规划时必须考虑的因素：该模型倾向于生成全面、详细的回复，消耗的输出 token 高于平均水平。
-
-## **成本**
-
-### **定价结构**
-
-模型名为 deepseek-flash，非峰谷时段每百万输入 token $0.15、每百万输出 token $0.60，峰值时段价格翻倍，缓存命中为 $0.003。
-
-| 定价档位 | 输入（每 1M tokens） | 输出（每 1M tokens） | 缓存命中 |
+| 档位 | 输入 / 百万 token | 输出 / 百万 token | 缓存输入 / 百万 token |
 | --- | --- | --- | --- |
-| 非峰值 | $0.15 | $0.60 | $0.003 |
-| 峰值 | $0.30 | $1.20 | $0.006 |
+| 标准档，促销价（优惠 51%） | **$0.098** | **$0.294** | **$0.003** |
+| 标准档，标价 | $0.20 | $0.60 | $0.006 |
+| [Flex](https://deepinfra.com/blog/flex-service-tier) (0.8×, 基于促销价) | $0.0784 | $0.2352 | $0.0024 |
+| Priority (1.5×, 基于促销价) | $0.147 | $0.441 | $0.0044 |
 
-[峰值时段为 UTC 时间 01:00–04:00 与 06:00–10:00](https://techjacksolutions.com/ai-tools/deepseek/deepseek-v4-1-flash/)，周一至周五；其余时段均为非峰值，按峰值费率的一半计费。
+*价格截至 2026-11-17。促销未公布结束日；长期预算请按标价计算。*
 
-### **缓存经济学**
+Flex 需要通过 `"service_tier": "flex"` 主动选择：请求最多等待容量 10 分钟，之后返回 HTTP 429，被拒绝的请求不计费。按 Artificial Analysis 7:2:1 的权重计算，Flex 混合价约每百万 token $0.04（作者计算）。
 
-缓存命中折扣极高，按 token 计约为未命中费率的 98% 折扣（峰值时 $0.006 对 $0.30）。
+### DeepSeek 官方 API
 
-在大量请求间复用的 system prompt 或 tool schema，成本只占同等长度全新 prompt 的一小部分——这对每一步都重发相同脚手架的智能体工作流尤为重要。
+DeepSeek 的 `deepseek-flash`（已升级至 1017）按时段定价：
 
-### **成本对比**
-
-DeepSeek V4.1 Flash（Reasoning, Max Effort）定价为输入每 1M token $0.30（属于中等价位，中位数：$0.30），输出每 1M token $1.20（略偏贵，中位数：$1.15）。
-
-总计，让 DeepSeek V4.1 Flash（Reasoning, Max Effort）跑完 Intelligence Index 评测花费了 $476.89。
-
-### **开放性**
-
-[于 2026 年 4 月 24 日以 MIT 许可证开源发布](https://apxml.com/models/deepseek-v4-1-flash)。
-
-DeepSeek V4.1 Flash 代表了开放权重 AI 的高水位。MIT 许可证对商用、修改和再分发不设任何限制。开发者可完全获取：
-
-- 模型权重（510 GB checkpoint）
-- 架构文档
-- 训练方法论细节
-- 评测脚本与基准
-
-这种开放性让企业可以本地部署、面向特定领域微调，并放心集成而不必担心供应商锁定。
-
-## **API 提供方**
-
-### **可用提供方**
-
-DeepSeek V4.1 Flash 在 [OpenRouter 上有 19 个提供方](https://openrouter.ai/deepseek/deepseek-v4.1-flash)：Alibaba Cloud Int.、Relace、DeepSeek、Morph、DeepInfra、Fireworks、GMICloud、AtlasCloud 以及另外 11 家。
-
-DeepSeek V4.1 Flash（Reasoning, Max Effort）可通过 8 个 API 提供方获取：DeepSeek、Novita、Fireworks、Parasail、Baseten、Databricks、Inco (FAST) 和 LithosAI。
-
-### **API 提供方基准**
-
-| 提供方 | 输出速度 | TTFT | 混合价格（每 1M） |
+|  | DeepInfra（促销价） | DeepSeek 高峰价 | DeepSeek 非高峰价 |
 | --- | --- | --- | --- |
-| Inco (FAST) | 545.6 t/s | 5.28s | N/A |
-| LithosAI | 402.5 t/s | 6.00s | $0.09 |
-| Databricks | 338.2 t/s | 7.17s | $0.08 |
-| Fireworks | ~250 t/s | N/A | $0.11 |
-| DeepSeek | 211.5 t/s | 1.19s | $0.06–0.30 |
+| 输入 | **$0.098** | $0.30 | $0.15 |
+| 缓存输入 | $0.003 | $0.006 | $0.003 |
+| 输出 | **$0.294** | $1.20 | $0.60 |
 
-Inco (FAST) 性能最佳，同时拥有最高速度与最低延迟。
+高峰时段为周一至周五 UTC 01:00–04:00、06:00–10:00，中国公共节假日除外（[DeepSeek 定价](https://api-docs.deepseek.com/quick_start/pricing)）。DeepInfra 当时的促销输出单价比 DeepSeek 非高峰价低 51%，比高峰价低 75.5%。生成 1 亿输出 token，在 DeepInfra 上需 $29.40，在 DeepSeek 非高峰需 $60、高峰需 $120。
 
-价格方面，Databricks（$0.08）、LithosAI（$0.09）和 Fireworks（$0.11）提供每 1M token 最低的混合价格。各提供方价格差距最高达 4.9 倍。
+### 缓存成本
 
-### **提供方对比表**
+DeepInfra 每百万缓存输入 token 收费 $0.003，比输入单价低 97%。跨智能体步骤复用系统提示词或工具定义，费用仅为等长度全新提示词的一小部分，这也是 Artificial Analysis 缓存密集型智能体负载的单任务成本较低的原因。
 
-| 特性 | DeepSeek（一方） | DeepInfra | Fireworks | Databricks |
-| --- | --- | --- | --- | --- |
-| 输出速度 | 211.5 t/s | 高 | ~250 t/s | 338.2 t/s |
-| TTFT | 1.19s | ~1.11s | N/A | 7.17s |
-| 输入成本 | $0.30（峰值） | 有竞争力 | $0.11 混合 | $0.08 混合 |
-| 输出成本 | $1.20（峰值） | 有竞争力 | N/A | N/A |
-| 缓存折扣 | 98% | 视情况 | N/A | N/A |
-| 1M 上下文 | ✓ | ✓ | ✓ | ✓ |
-| 图像输入 | ✓ | ✓ | ✓ | ✓ |
+### 单任务成本
 
-对多数生产规模部署而言，DeepInfra 提供了最强的综合组合：低延迟、[两个 V4 变体上均有竞争力的定价](https://deepinfra.com/blog/best-api-providers-for-deepseek-v4)，以及功能完整的 OpenAI 兼容 API。
+Artificial Analysis 的 Intelligence Index 工作负载上，DeepInfra **每任务 $0.19**，为 23 个端点中最低。其后是 GMI（$0.30）、Wafer（$0.38）及 LithosAI（$0.39）；DeepSeek 官方 API 为 $0.60。
 
-## **自托管要求**
+## 开放性
 
-### **硬件要求**
+DeepSeek 于 2026 年 9 月 10 日发布 V4.1 Flash，10 月 17 日发布 1017 更新，两者均采用 MIT 许可证。权重已发布至 [Hugging Face](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017)，允许商业使用、修改和再分发（适用许可证条款）。
 
-DeepSeek V4.1 Flash 大约需要 614 GB GPU 显存。
+## API 提供商
 
-DeepSeek V4.1 Flash 是第一个需要整整一台节点的 Flash 模型。
+### 可用的提供商
 
-vLLM、SGLang 和 NVIDIA 的 day-one 服务方案全部从四张 Blackwell 级 GPU 或八张 H200 起步。
+Artificial Analysis 对 19 家提供商的 23 个端点进行 1017 基准测试。OpenRouter 列出超过 35 家提供商。
 
-### **量化选项**
+### API 提供商基准测试
 
-DeepSeek V4.1 Flash 在 4-bit 量化、32K 上下文下约需 306 GB GPU 显存。
+价格按每百万 token 计。混合价格采用 Artificial Analysis 缓存命中、输入及输出的 7:2:1 权重。
 
-能装下的最便宜租用方案是 8× RTX A6000，约每月 $3,168。这与在 DeepSeek API 上每月消耗约 70 亿 token 的费用相当。低于这个量级，自托管反而更贵。
+| 提供商（端点） | 输入 | 输出 | 混合价（7:2:1） | 每个 Index 任务成本 | 错误率 | 输出速度（t/s） | 首个答案 token 耗时（秒） |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **DeepInfra** | **$0.098** | **$0.294** | **$0.05** | **$0.19** | **0.0%** | 122.4 | 60.00 |
+| Wafer | $0.13 | $0.50 | $0.08 | $0.38 | 4.1% | 167.7 | 44.21 |
+| Bitdeer AI | $0.144 | $0.576 | $0.09 | $1.03 | 0.0% | 352.8 | 22.55 |
+| LithosAI | $0.15 | $0.60 | $0.09 | $0.39 | 0.0% | 205.5 | 32.47 |
+| SiliconFlow | $0.15 | $0.60 | $0.09 | $0.83 | 0.0% | 87.4 | 91.49 |
+| GMI | $0.18 | $0.72 | $0.11 | $0.30 | 17.6% | 197.4 | 31.73 |
+| PrimaLabs | $0.24 | $0.96 | $0.15 | $0.56 | 4.5% | 207.2 | 36.09 |
+| Makora | $0.15 | $1.20 | $0.15 | $1.24 | 0.0% | 258.7 | 33.08 |
+| LithosAI (FAST) | $0.25 | $1.00 | $0.15 | $0.65 | 0.0% | 303.0 | 21.91 |
+| Modal | $0.25 | $1.00 | $0.15 | $0.57 | 0.0% | 185.1 | 41.75 |
+| Modular | $0.17 | $1.20 | $0.17 | $0.84 | 0.0% | 305.6 | 22.86 |
+| DigitalOcean | $0.30 | $1.20 | $0.18 | $0.45 | 0.0% | 271.2 | 31.26 |
+| Parasail | $0.30 | $1.20 | $0.18 | $0.52 | 0.0% | 232.4 | 34.48 |
+| Novita | $0.30 | $1.20 | $0.18 | $0.52 | 0.0% | 146.8 | 51.63 |
+| DeepSeek (第一方，高峰价) | $0.30 | $1.20 | $0.18 | $0.60 | 0.0% | 178.1 | 40.43 |
+| CoreWeave | $0.30 | $1.20 | $0.18 | $2.37 | 2.0% | 253.1 | 30.26 |
+| Baseten | $0.30 | $1.20 | $0.18 | $1.98 | 1.0% | 168.0 | 40.85 |
+| Nebius | $0.30 | $1.20 | $0.18 | $3.27 | 0.0% | 113.9 | 67.75 |
+| LithosAI (ULTRA CHAT) | $0.35 | $1.40 | $0.21 | $0.90 | 0.0% | 855.4 | 7.92 |
+| LithosAI (ULTRA) | $0.35 | $1.40 | $0.21 | $0.90 | 0.0% | 345.8 | 22.29 |
+| Inco (FAST) | $0.60 | $2.40 | $0.37 | $6.36 | 0.0% | 489.4 | 17.19 |
+| Baseten (FAST) | $0.60 | $2.40 | $0.37 | $2.32 | 0.0% | 877.2 | 8.12 |
+| Scaleway | $0.70 | $2.09 | $0.45 | $14.54 | 3.7% | 215.5 | 47.08 |
 
-### **软件支持**
+*来源：[Artificial Analysis 提供商页面](https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017/providers)，DeepSeek V4.1 Flash 1017（Max），采集于 2026-11-17。Artificial Analysis 的 Performance v3 方法对单请求及多轮智能体工作负载取平均；单任务成本反映各端点实测缓存命中率及价格。DeepInfra 的数字采用当时促销价，数字会随时间变化。*
 
-vLLM 0.30.0 及以上，NVIDIA 侧使用打了 deepseekv41-flash-0909 标签的镜像，AMD 侧使用 ROCm nightly。SGLang 的 day-zero 构建已支持，并能从 checkpoint 自动选择 attention 与 MoE 后端。
+在当时促销价下，DeepInfra 的输入、输出及混合价格为 23 个端点中最低，单任务成本最低，实测错误率 0%。若产品重视响应速度，可测试常见 $0.30 / $1.20 价位的 DigitalOcean 或 Parasail，或 $0.144 / $0.576 的 Bitdeer AI；批处理、智能体及对成本敏感的任务会受益于 DeepInfra 更低的 token 单价。
 
-## **总体建议**
+### 提供商对照表
 
-对于追求前沿级智能、又不愿被专有锁定绑住的团队，DeepSeek V4.1 Flash 提供了出色的价值主张。DeepSeek 的宣称是 V4.1 Flash 在"性能、成本、速度和任务完成时间"上全面击败 V4 Pro。
+| 特性 | DeepInfra | DeepSeek (第一方) | DigitalOcean | Parasail | Bitdeer AI |
+| --- | --- | --- | --- | --- | --- |
+| 输入 / 输出（每百万 token） | $0.098 / $0.294 （促销价） | $0.30 / $1.20 高峰价; $0.15 / $0.60 非高峰价 | $0.30 / $1.20 | $0.30 / $1.20 | $0.144 / $0.576 |
+| 缓存输入（每百万 token） | $0.003 | $0.006 高峰价; $0.003 非高峰价 | $0.006 | $0.006 | $0.003 |
+| 每个 Index 任务成本 | $0.19 | $0.60 | $0.45 | $0.52 | $1.03 |
+| 错误率 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| 输出速度 | 122.4 t/s | 178.1 t/s | 271.2 t/s | 232.4 t/s | 352.8 t/s |
+| 首 token 耗时 | 0.97 s | 1.27 s | 0.67 s | 0.90 s | 1.17 s |
+| 首个答案 token 耗时 | 60.00 s | 40.43 s | 31.26 s | 34.48 s | 22.55 s |
 
-**最适合：**
+DeepInfra 以 FP8 精度提供模型，支持完整的 1,048,576 token 上下文及最大 393,216 token 输出；若未设置 `max_tokens`，默认值为剩余上下文与 65,536 中的较小值。DeepSeek 建议困难任务的生成预算至少为 256K token，因此应显式设置 `max_tokens`。DeepInfra 支持 JSON 模式、结构化输出、工具调用、图像输入及零数据保留，接口兼容 OpenAI：
 
-- 长上下文的智能体与编程工作负载
-- 需要处理海量文档的 RAG 流水线
-- 图像与文本混合的多模态应用
-- token 量大但成本敏感的部署
-- 善用缓存折扣的智能体工作流
+```
+import os
+from openai import OpenAI
 
-**如有以下需求请考虑其他方案：**
+client = OpenAI(
+    api_key=os.environ["DEEPINFRA_API_KEY"],
+    base_url="https://api.deepinfra.com/v1/openai",
+)
 
-- 需要消费级硬件的自托管选项
-- 用例要求极简的回复长度
-- 需要基准与生产表现严格一致（一些实测显示存在差距）
+response = client.chat.completions.create(
+    model="deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    messages=[{"role": "user", "content": "Refactor this function and explain the change."}],
+    temperature=1.0,
+    top_p=0.95,
+    max_tokens=65536,
+    extra_body={
+        "reasoning_effort": "high",
+        "service_tier": "flex",  # remove for standard tier
+    },
+)
+print(response.choices[0].message.content)
+```
 
-DeepSeek V4.1 Flash 纸面上与 Opus 5 和 GPT-5.6 相当，但实测编程任务暴露出基准分数与真实输出之间的差距。请针对你的具体用例充分评估。
+端点为 `https://api.deepinfra.com/v1/openai/chat/completions`，认证头为 `Authorization: Bearer $DEEPINFRA_API_KEY`。完整参数见 [API 页面](https://deepinfra.com/deepseek-ai/DeepSeek-V4.1-Flash-1017/api)。
 
-API 访问方面，DeepInfra（deepinfra.com）在性能、定价与开发者体验之间提供了出色平衡——考虑到该模型的冗长输出，这一点尤为重要：提供方层面吞吐与缓存经济学的差异会实质性影响总成本。
+## 自托管要求
 
-## **结论**
+Hugging Face 上的 1017 检查点约有 7630 亿参数，包括 1960 亿参数的 Engram 记忆。每参数按 8 位估算，仅权重就需要约 760 GB，尚未计入 KV 缓存及激活值（作者估算），因此自托管需要多 GPU 服务器。
 
-DeepSeek V4.1 Flash 是开放权重 AI 发展的重要里程碑。DeepSeek 表示，该模型为更强的能力、更快的推理、更高的吞吐以及向更大规模模型扩展而设计。
+## 综合建议
 
-凭借 552B 总参数、8–16B 激活参数、1M token 上下文窗口、原生多模态支持与 MIT 许可，它以专有模型成本的一小部分交付前沿级能力。98% 的缓存折扣让它在智能体工作流中格外有吸引力。
+DeepSeek V4.1 Flash 1017 的 Intelligence Index 同类排名第二，同时 token 单价较低。按当时促销价格，DeepInfra 是 Artificial Analysis 所测提供商中运行该模型成本最低的方式。
 
-V4.1-Flash 让 DeepSeek 能以更低成本服务更多用户，并且他们[把节省让利给用户](https://deepseek.com/en/news/deepseek-v4-1-flash/)。
+适合：
 
-无论你是在构建生产级 AI 应用、开展研究，还是探索语言模型能力的前沿，DeepSeek V4.1 Flash 都值得认真考虑——可通过 DeepInfra 及众多其他提供方访问，也可依据宽松的 MIT 许可自行托管。
+- 长上下文智能体和编程工作负载
+- 批处理及评测，特别是 Flex 档
+- 复用大量缓存提示词的 RAG 流程
+- 混合图像与文本的多模态应用
+- 对成本敏感且输出量大的部署
 
-## **常见问题**
+以下情况可考虑其他方案：
 
-### **我能在消费级硬件上运行 DeepSeek V4.1 Flash 吗？**
+- 首个答案的等待时间决定产品体验（见上述速度选项）。
+- 需要尽可能短的输出：模型在最高强度下输出较长，可以适当降低 `reasoning_effort`。
+- 希望基准表现与生产表现一致：采用前，应使用自己的真实提示词组合实测。
 
-不能。DeepSeek V4.1 Flash 磁盘占用 510 GB，约需 614 GB GPU 显存。即使量化，你也需要企业级 GPU 基础设施。
+## 结论
 
-### **DeepSeek V4.1 Flash 支持图像输入吗？**
+DeepSeek-V4.1-Flash-1017 在架构不变的前提下改善了 DeepSeek 基准表中的每一项指标，并在 Artificial Analysis 同规模开放权重模型中排名第二。DeepInfra 当时输入 $0.098、输出 $0.294，为 Artificial Analysis 测试的 23 个端点中最低价格和最低单任务成本，甚至低于 DeepSeek 官方非高峰价。
 
-支持。模型原生处理图像与文本。
+更多模型信息见 [DeepSeek V4.1 Flash 模型概览](https://deepinfra.com/blog/deepseek-v4-1-flash-model-overview-integration)，成本场景见[定价指南](https://deepinfra.com/blog/deepseek-v4-1-flash-pricing-guide)，还可查阅[最佳 API 提供商](https://deepinfra.com/blog/best-deepseek-v4-1-flash-api-providers)汇总。作者的[最佳开源编程模型](https://deepinfra.com/blog/best-open-source-models-for-coding)盘点将其与其他开放权重模型对照。开始使用可前往 [DeepInfra 的 DeepSeek V4.1 Flash 1017 页面](https://deepinfra.com/deepseek-ai/DeepSeek-V4.1-Flash-1017)。
 
-### **商用免费吗？**
+## 常见问题
 
-是的。权重采用 MIT 许可。
+### DeepSeek-V4.1-Flash-1017 有哪些改动？
 
-### **DeepSeek V4 Pro 怎么样了？**
+变化来自训练而非架构。DeepSeek 报告其基准表每项指标均有提升，其中 Terminal-Bench 4.0 提升最明显（31.2 → 42.3），同时任务执行时间及输出长度减少。这些均为厂商报告的数据。
 
-自 2026 年 9 月 14 日 UTC 04:00 起，所有 deepseek-v4-pro 请求都将按 V4.1-Flash 的费率路由到 V4.1-Flash。
+### 哪个 DeepSeek V4.1 Flash 1017 API 最便宜？
 
-### **reasoning effort 旋钮如何工作？**
+Artificial Analysis 所测 23 个端点中，DeepInfra 当时的促销输入（$0.098）、输出（$0.294）、混合价（$0.05）及单任务成本（$0.19）最低；Flex 可进一步降低至 $0.0784 / $0.2352。
 
-模型支持连续可调的 reasoning effort 设置（整数 1–100），在推理成本与准确率之间做权衡。
+### 消费级硬件可以运行 DeepSeek V4.1 Flash 1017 吗？
 
-### **为什么模型这么啰嗦？**
+完整检查点包含约 7630 亿参数，需要多 GPU 服务器。
 
-它速度很快，但确实非常啰嗦。模型倾向于提供全面、详细的回复。做预算时请按更高的输出 token 消耗来规划。
+### 支持图像输入吗？
+
+支持。可输入文本和图像，返回文本。
+
+### 可以免费商用吗？
+
+模型权重采用 MIT 许可证，允许商业使用；托管 API 与计算成本另计。
+
+### DeepInfra 的推理强度如何设置？
+
+将 `reasoning_effort` 设为 `none`、`minimal`、`low`、`medium`、`high`、`xhigh` 或 `max` 之一。`"none"` 关闭推理。DeepSeek 自身的 API 则使用 1–100 的整数档位。
+
+### 为什么这个模型输出较长？
+
+最高强度下模型会在回答前进行较长时间的推理：Artificial Analysis 的指数测试共生成 1.74 亿输出 token，同类中位数为 1.04 亿。较简单的任务可降低推理强度，并按输出价格比较各提供商。

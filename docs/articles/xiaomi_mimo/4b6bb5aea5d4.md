@@ -9,10 +9,8 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: dbc777bce558
+body_sha: ddec6c88fbc2
 ---
-
-# MiMo-V2.5 系列推理全链路优化：将 Hybrid SWA 效率推向极致
 
 MiMo V2.5 系列模型（包含 MiMo-V2.5、MiMo-V2.5-Pro等）融合了多个架构特点：Hybrid Sliding Window Attention（Hybrid SWA）通过混合窗口注意力将 KVCache 存储降至 Full Attention 的约 1/7；MoE 以稀疏激活在保持模型容量的同时降低单 token 计算成本；多模态 Encoder 支持视觉、音频、视频等跨模态理解。三者叠加，赋予 MiMo-V2.5 系列模型在长上下文与多模态场景下显著的效果与效率潜力。
 
@@ -34,7 +32,15 @@ MiMo V2.5 系列模型（包含 MiMo-V2.5、MiMo-V2.5-Pro等）融合了多个�
 
 由于 SWA 层仅需保留滑动窗口内 KV，无需存储全序列，因此 KVCache 占用同样下降至接近 1/7。Decode 阶段近似 memory-bandwidth-bound，其延迟正比于模型参数加 KVCache 的读取量。在长序列下，KVCache 的体积可能远超模型参数，因此 KVCache 存储的减少几乎直接等价于长序列场景下 decode 成本的降低。
 
+![图片](https://aistudio-cdn.xiaomimimo.com/xiaomimimo-static/mimo-docs-figures/display/LeYPbPuLboVvrbx1Yi2cD3VEnib.png)
+
+![图片](https://aistudio-cdn.xiaomimimo.com/xiaomimimo-static/mimo-docs-figures/display/ZfhNbLYiXoXqZIxJiC5cZN6PnTf.png)
+
 不同模型架构的 KVCache 存储有很大差距，访存模式也存在差异，以下是对各个国产模型估算的 KVCache 大小，可以看出 MiMo-V2.5-Pro 和 MiMo-V2.5 在 KVCache 上位列国产模型第二，仅次于DeepSeek-V4-Pro 和 Flash。
+
+![图片](https://aistudio-cdn.xiaomimimo.com/xiaomimimo-static/mimo-docs-figures/display/BHEybsLiKoAunlxWrDCcZcM1nkd.png)
+
+![图片](https://aistudio-cdn.xiaomimimo.com/xiaomimimo-static/mimo-docs-figures/display/SxU7bMMyxoNNFyxrDZdcLGt3nPd.png)
 
 需要注意，实际成本差异并不严格等价于 KVCache 规模比例，因为还存在与序列长度无关的固定计算与访存开销。但在长上下文场景下，整体趋势保持一致：**短文性价比接近，序列越长推理成本优势越大**。
 
@@ -61,6 +67,8 @@ Hybrid SWA 带来一个核心存储矛盾：Full Attention 层需要保留全序
 
 在 SWA KVCache 存储优化实现后，SWA 层只需要 prefetch 极少量的 KVCache，这使得从 Host prefetch KVCache 到 Device 的过程通过 layerwise 粒度的调度就能实现完美的 overlap。从而在推理过程中对 Cache 读取的成本接近于0。
 
+![图片](https://aistudio-cdn.xiaomimimo.com/xiaomimimo-static/mimo-docs-figures/display/ZjB4bSjm8okaqcxZj48c2dyLn2d.png)
+
 #### SWA-aware 前缀缓存树
 
 传统 RadixAttention 的命中规则建立在一条朴素假设上：**token 序列相等 → KV 也相等**。这条假设在 Full Attention 模式下成立——只要两条请求共享同一段 token id，它们对应的 KV 就一定还在 pool 里，可以直接复用。
@@ -69,11 +77,13 @@ Hybrid SWA 带来一个核心存储矛盾：Full Attention 层需要保留全序
 
 要让前缀复用在 SWA 模式下保持正确且高效，需要从三处改造前缀树的语义：
 
-- **匹配规则升级为"窗口安全长度"** ：除了 token 相等，还要保证尾部至少 W 个 token 在 SWA 池里仍有有效 slot。匹配长度被裁剪到这条新边界——越过它的部分按 miss 处理。这样保证命中段拿出来的 KV 一定都有效。
-- **淘汰路径与请求生命周期绑定**：长 prefill 的每个 chunk 完成、请求结束、decode 每生成一定数量 token，都触发一次窗口外 SWA 释放。这保证 SWA 池在长上下文 / 长输出任务中占用恒定在 W 或 chunk 量级，而不是随序列长度增长。
-- **节点同时承载两套索引**：每个前缀树节点要记录两份信息—— Full Attention 段索引（决定逻辑顺序、参与 Full Attention 层计算）和 SWA 段映射（决定窗口安全性）。淘汰时也要分别管理：可以单独淘汰窗口外的 SWA 段而保留 Full Attention 段（让前缀仍可被全 Full Attention 层复用），也可以整段淘汰。
+1. **匹配规则升级为"窗口安全长度"** ：除了 token 相等，还要保证尾部至少 W 个 token 在 SWA 池里仍有有效 slot。匹配长度被裁剪到这条新边界——越过它的部分按 miss 处理。这样保证命中段拿出来的 KV 一定都有效。
+2. **淘汰路径与请求生命周期绑定**：长 prefill 的每个 chunk 完成、请求结束、decode 每生成一定数量 token，都触发一次窗口外 SWA 释放。这保证 SWA 池在长上下文 / 长输出任务中占用恒定在 W 或 chunk 量级，而不是随序列长度增长。
+3. **节点同时承载两套索引**：每个前缀树节点要记录两份信息—— Full Attention 段索引（决定逻辑顺序、参与 Full Attention 层计算）和 SWA 段映射（决定窗口安全性）。淘汰时也要分别管理：可以单独淘汰窗口外的 SWA 段而保留 Full Attention 段（让前缀仍可被全 Full Attention 层复用），也可以整段淘汰。
 
 SWA 把 KV 体积压到 1/7 是**容量层面**的收益，命中率则是**复用层面**的收益。两者乘起来才是 prefill 阶段实际计算成本的曲线。引入"窗口安全长度"匹配规则后，同样 token 容量的 KVCache 命中率理论上是小幅度下降的，但同样存储容量下的 token 数量达到数倍，实际命中率大幅度提升。
+
+![图片](https://aistudio-cdn.xiaomimimo.com/xiaomimimo-static/mimo-docs-figures/display/GMD6bc1zxoNLnjx3GhwclZQtn0c.png)
 
 #### KVCache 命中率提升优化
 
@@ -94,11 +104,20 @@ GCache 同时支持文件和 KV 语义、支持 内存 / 磁盘 / 远程 的多�
 
 #### 架构设计
 
+![图片](https://aistudio-cdn.xiaomimimo.com/xiaomimimo-static/mimo-docs-figures/display/Pi2abrFaRoQ2xxxqZvVcc6gqnWd.png)
+
 GCache 具备几个特点：
 
-- **非中心化的元数据管理方式，使得集群规模可以不受限制扩展：**   对 key 计算一致性哈希，确定存储位置。   Master 采用 Raft 高可用部署。但 Master 只负责管理心跳和服务发现，IO 路径不经过 Master。
-- **服务端同时支持内存和磁盘缓存：**   内存的冷数据会淘汰到磁盘，磁盘的热数据会提升到内存。该模式对推理场景十分友好，自动保证了活跃session的性能，也降低了长时间未启动session的成本。   内存支持持久化到 shm，重启服务不丢缓存。   支持平滑扩容或缩容机器，期间不丢缓存。
-- **提供多语言 SDK，启动专属线程，将用户请求进行切片和派发：**   不占用用户线程的资源；切片提高并发，将 IO 大小控制在对 RDMA 友好的范围内。   线程以异步模式回调，可灵活控制回调粒度，如单个 kv 级、batch 级、或者 CUDA stream 级。
+1. **非中心化的元数据管理方式，使得集群规模可以不受限制扩展：**
+    - 对 key 计算一致性哈希，确定存储位置。
+    - Master 采用 Raft 高可用部署。但 Master 只负责管理心跳和服务发现，IO 路径不经过 Master。
+2. **服务端同时支持内存和磁盘缓存：**
+    - 内存的冷数据会淘汰到磁盘，磁盘的热数据会提升到内存。该模式对推理场景十分友好，自动保证了活跃session的性能，也降低了长时间未启动session的成本。
+    - 内存支持持久化到 shm，重启服务不丢缓存。
+    - 支持平滑扩容或缩容机器，期间不丢缓存。
+3. **提供多语言 SDK，启动专属线程，将用户请求进行切片和派发：**
+    - 不占用用户线程的资源；切片提高并发，将 IO 大小控制在对 RDMA 友好的范围内。
+    - 线程以异步模式回调，可灵活控制回调粒度，如单个 kv 级、batch 级、或者 CUDA stream 级。
 
 #### 网络优化
 
@@ -142,6 +161,8 @@ Router 中通过将分发过的请求维护在 Radix 前缀树中，实现了 KV
 
 为了解决这个问题，在 waiting 队列选择优先执行 prefill 服务时，Router 侧优先调度真实计算 token 数更少的请求，避免这些原本计算时间很短的请求被阻塞而导致 P99 过度劣化的问题。同时，这种策略会导致某些请求长期得不到调度的饥饿现象，所以我们还增加了等待时间的惩罚机制来平衡这一现象。结果表明，该策略对于较短的请求并不会降低服务质量，而对于较长的请求，该策略最高可以将 TTFT 的 P90 指标降低**30%** 。
 
+![图片](https://aistudio-cdn.xiaomimimo.com/xiaomimimo-static/mimo-docs-figures/display/CuaVbTsm8owcJaxl0FncMtZCnMX.png)
+
 ## 四、Prefill 优化
 
 ### 4.1 分布式配置
@@ -152,16 +173,20 @@ Router 中通过将分发过的请求维护在 Radix 前缀树中，实现了 KV
 
 MiMo-V2.5 系列的 Hybrid 架构相比纯 GQA 结构计算效率显著提升，但吞吐仍随序列长度增加而明显下降。下图展示了 Chunked Prefill 中，固定计算 16K token、搭配不同长度前缀时的吞吐：
 
+![图片](https://aistudio-cdn.xiaomimimo.com/xiaomimimo-static/mimo-docs-figures/display/EUFqbNylQo97dKxtA0UcChOTn2g.png)
+
 Agentic 场景下，超长请求大多来自于多轮 agent 交互，一般带有大量前缀缓存。当长度差异显著的请求被调度至同一模型实例时，短请求会被长请求拖累、降低整体吞吐，主要体现在两种场景：
 
-- **DP-Attention 同步**：多 DP 在每层 attention 计算后需集合通信以同步进入 MoE 阶段的计算，同一 EP 组内的多个 DP 上若同时存在长请求与短请求，短请求将被长请求的计算拖慢；
-- **Chunked Prefill 干扰**：不同前缀长度的请求编入同一 chunk 推理时，短前缀请求被长前缀请求的计算拖慢。
+1. **DP-Attention 同步**：多 DP 在每层 attention 计算后需集合通信以同步进入 MoE 阶段的计算，同一 EP 组内的多个 DP 上若同时存在长请求与短请求，短请求将被长请求的计算拖慢；
+2. **Chunked Prefill 干扰**：不同前缀长度的请求编入同一 chunk 推理时，短前缀请求被长前缀请求的计算拖慢。
 
 为缓解上述负载不均衡问题，我们采用**三级长度分桶策略**（0–64K / 64K–256K / 256K–1M），将负载特征相近的请求聚合至同一桶内做计算，**显著提升了线上 prefill 的平均吞吐**。在此基础上，我们当前也正在探索更细粒度、更灵活的分桶机制，以适应线上负载的动态变化。
 
 ### 4.3 MoE 负载均衡
 
 MiMo-V2.5 系列模型均采用 MoE 架构，需要考虑 prefill 阶段的专家负载均衡问题。由于预训练阶段引入了负载均衡的训练目标、且训练较为稳定，模型在训练时已学习到较为均匀的专家分配策略。推理阶段，在未启用任何专家负载均衡策略的条件下，**各层平均专家负载度（一层中所有 rank 的平均 token 数与该层 rank 最大 token 数之比）约为 0.85，已处于较优分布水平**。因此，我们目前并未引入任何专家负载均衡策略。后续我们将持续监控该指标，根据线上负载模式的动态演进按需引入相关优化。
+
+![图片](https://aistudio-cdn.xiaomimimo.com/xiaomimimo-static/mimo-docs-figures/display/QfAnbFD0joo0Tvx9OWzcecT9nlb.png)
 
 ### 4.4 解决 NUMA 冲突
 
@@ -173,9 +198,9 @@ MiMo-V2.5 系列模型均采用 MoE 架构，需要考虑 prefill 阶段的专�
 
 Agentic 场景下，多轮对话使上下文持续增长，KVCache 显存占用成为 decode 的主要瓶颈——显存被 KVCache 占满后 batch size 无法扩展，使计算打不满、 decode 吞吐受限，只能增加节点承载并发，推高推理成本。为了增大单节点并发，我们做了多个显存优化措施：
 
-- **Decode KVCache 完整支持 SWA**：KVCache 有效容量**提升近 5 倍**。
-- **PD 分离中 KVCache 预分配优化**：将尚未启动的请求的 prealloc 过程从 GPU 显存迁移至 CPU 内存，decode 实际启动时才搬入显存，消除资源预占造成的浪费。
-- **CUDA Graph 显存调优**：优化 CUDA Graph 参数减少空间浪费，可用显存提升。
+1. **Decode KVCache 完整支持 SWA**：KVCache 有效容量**提升近 5 倍**。
+2. **PD 分离中 KVCache 预分配优化**：将尚未启动的请求的 prealloc 过程从 GPU 显存迁移至 CPU 内存，decode 实际启动时才搬入显存，消除资源预占造成的浪费。
+3. **CUDA Graph 显存调优**：优化 CUDA Graph 参数减少空间浪费，可用显存提升。
 
 ### 5.2 MTP 优化
 
@@ -185,8 +210,10 @@ MiMo-V2.5 系列模型原生支持 3 层 MTP 加速 decode 输出，但 prefill 
 
 基于 SGLang 社区 v0.5.7 EPD 方案，我们围绕 MiMo-V2.5 做了**大量EPD 分离方面的工程优化与稳定性修复**，在延时保持不变的情况下，将 Encoder 吞吐提升至 **2 倍**，目前正在将工作成果回馈 SGLang 社区（issues#24945）。优化前后的Encoder性能差异如下表所示：
 
-|  |
-| --- |
+|  | QPS | Avg 延迟 | P90 延迟 |
+| --- | --- | --- | --- |
+| 优化前 | 15 | 78.39ms | 100.76ms |
+| 优化后 | 30 | 80.28ms | 82.94ms |
 
 **6.1 架构优化**
 
@@ -211,11 +238,3 @@ MiMo-V2.5 系列模型原生支持 3 层 MTP 加速 decode 输出，但 prefill 
 回顾整项工作，MiMo-V2.5 系列模型的推理效率并非来自某一环节的单点突破，而是多维度协同优化的结果。Hybrid SWA 让 prefill 与 decode 同时受益，但未经充分优化的 KVCache 实现反而会在各环节抬高成本。围绕这一目标，我们系统性重构了 KVCache 管理、分级缓存、前缀缓存树，攻克 SWA KVCache 核心问题，优化了调度策略及 Prefill / Decode 链路，并经线上真实场景检验，最终将其理论效率优势真正兑现到生产环境。至此，Hybrid SWA 才发挥出在**长文推理上兼具强度与效率的架构优势**。再组合 MoE 配置和多模态推理的各种优化，极大程度提高了线上推理服务的性能。
 
 我们在此呈现首篇全面覆盖 Hybrid SWA + MoE + 多模态组合架构的大规模工程落地方案，并将由此节省的成本通过 API 降价回馈用户。同时，我们已将部分优化以 PR 形式回馈 SGLang 开源社区，并将持续推进更多开源计划，希望尽早让工程优化不再成为门槛，使这类兼具强度与效率的复合架构得到更广泛的探索与应用。
-
-更新时间
-
-2026 年 06 月 29 日
-
-Xiaomi MiMo 携手 TileRT｜1T 模型首次突破 1000 tokens/s 输出速度
-
-Xiaomi MiMo Orbit 首批 Agent 生态共建合作伙伴公布

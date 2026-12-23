@@ -9,7 +9,7 @@ captured: 2026-11-21
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 3237e4e94fd3
+body_sha: 1026e923cce2
 ---
 
 # 180B 参数，32GB 内存：用 Transformers 把 MoE 推理逼到极限
@@ -181,37 +181,18 @@ Transformers 没能击败 Strata。要追掉最后约 6%，得在栈上做更深
 
 最后，感谢 Niko Veit 带来 [Strata](https://github.com/niko1221/strata)。Strata 树立了消费级硬件上专家流式推理的标杆，有这些数字可追，这项工作才走到这一步。
 
-## 本文提到的模型 6
 
-## 本文提到的 Space 1
 
-博客更多文章
 
-transformersmistralvllm
 
-## 欢迎 Le Chonk：Hugging Face 上的 Mistral Large 4
 
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6141a88b3a0ec78603c9e784/DJsxSmWV39M33JFheLobC.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/60f0608166e5701b80ed3f02/H9LNnlf0W4fiOJhQMxnbW.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6123945a0ed258ebc83f3d56/8wMHFQHEV24G_ljl4kPxQ.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/649a943906690b959319d192/k8ZlmJWF3GNpYLHrdpejY.jpeg)
-- +7
 
-91
 
-2026 年 10 月 29 日
 
-open-source-collabllmtransformers
 
-## 欢迎 Beam：一个你可以拥有、定制并扩展的 501B 开放模型
 
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/62d648291fa3e4e7ae3fa6e8/oatOwf8Xqe5eDbCSuYqCd.png)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6141a88b3a0ec78603c9e784/DJsxSmWV39M33JFheLobC.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1617264212503-603d25b75f9d390ab190b777.jpeg)
 
-82
 
-2026 年 10 月 16 日
 
 ### 社区
 
@@ -222,29 +203,3 @@ jdjsjsj28828
 1 天前
 
 s7327-owner-blog-comment
-
-把图片、音频和视频拖进输入框、粘贴或点击这里即可上传。
-
-点击或粘贴此处上传图片
-
-· [注册](https://huggingface.co/join?next=%2Fblog%2Fmoe-expert-streaming) 或 [登录](https://huggingface.co/login?next=%2Fblog%2Fmoe-expert-streaming) 后发表评论
-
-
-14
-
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/65baa31607366d903890bcf4/6M9WaawnvJ-2h5wSUic1I.jpeg)](https://huggingface.co/badaoui)
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/1617264212503-603d25b75f9d390ab190b777.jpeg)](https://huggingface.co/pcuenq)
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/6a5dfb8ac450460a466bd07c/huiG-tO1nldQRFCUjXvO5.jpeg)](https://huggingface.co/aisyndicate)
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/qz3OXCjrQi0KZZ5OJkEgq.png)](https://huggingface.co/bigmikeq92)
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/7sTK8Q_gZRoOz0uaKnVNJ.png)](https://huggingface.co/luke-loan-atlas)
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/FZm4zYHMsgadLGM1bIAJq.png)](https://huggingface.co/dboglou)
-- [![](https://huggingface.co/avatars/2fa431d2f7fda60021dae107f3138e90.svg)](https://huggingface.co/syl0390)
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/yu32gPCVLqnpeQd_MMZ74.png)](https://huggingface.co/darrowoflykos)
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/67e199e97f6b4386bad07cc7/fxCC9xs9m8_Qw2IHl1y2j.jpeg)](https://huggingface.co/AdrianLepers)
-- [![](https://huggingface.co/avatars/4dd5862915dc3443a05cd19076cb643f.svg)](https://huggingface.co/zaz2026)
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/_t5ifHICcVJNBHoUvJ5VQ.png)](https://huggingface.co/AsTrO963)
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/64fdfaeb01aedd0e86014de9/UliF1du7InfuCs7RHLiA5.png)](https://huggingface.co/eramax)
-
-## 本文提到的模型 6
-
-## 本文提到的 Space 1

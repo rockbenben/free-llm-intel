@@ -9,7 +9,7 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: 66a90656f86d
+body_sha: 6cd87b12e18d
 ---
 
 2025年2月20日
@@ -18,6 +18,7 @@ body_sha: 66a90656f86d
 
 对话 Uber 人工智能与产品、客户体验总监 Jai Malkani。
 
+![一张艺术化呈现的波形图，顶部标有“第 03 集”。](https://images.ctfassets.net/kftzwdyauwt9/130lqn7hvZXAUu1nK1kDWD/4ca08a9c10866ea9f99e7cb3a1580a72/EF_Uber_Website_Card_16.9.png?w=3840&q=90&fm=webp)
 
 ***我们的全新专栏《高管职能》系列呈现来自引领人工智能转型的管理者洞见。***
 

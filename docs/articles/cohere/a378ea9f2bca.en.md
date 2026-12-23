@@ -8,14 +8,8 @@ lang: en
 captured: 2026-12-17
 extractor: readability-v1
 status: ok
-body_sha: db4e5c86455e
+body_sha: d46d15beba6d
 ---
-
-Dec 16, 2026
-
-4 minute read
-
-# Improving AI productivity: How exceptions reveal opportunities to save more time
 
 ![AI workflow exceptions hero image](https://cdn.sanity.io/images/rjtqmwfu/web3-prod/23db1aa77c89deab03a0cdeaa35378eb7da99342-3840x2160.png?auto=format&fit=max&q=80&w=1130)
 
@@ -49,7 +43,7 @@ Enterprises can then compare total handling time for comparable workloads with a
 
 Total handling time alone doesn’t show which exceptions account for the remaining work, nor where further improvements could release even more human capacity.
 
-For that, enterprises should measure the *average handling time per exception *and *exception frequency* — how often each type of case occurs. Cases that take less time to resolve on average can still account for more staff hours overall if employees handle them much more frequently.
+For that, enterprises should measure the *average handling time per exception*and *exception frequency* — how often each type of case occurs. Cases that take less time to resolve on average can still account for more staff hours overall if employees handle them much more frequently.
 
 Let’s look again at our customer support workflow example. Suppose that comparing the average handling time across case types shows that missing delivery cases take the most time to resolve. These cases occur often enough to account for much of the remaining human workload.
 
@@ -68,9 +62,3 @@ Once you identify which exceptions consume the most staff time for a given workf
 Discover how [North Automations](https://cohere.com/north/automations) can help your teams orchestrate intelligent workflows at scale.
 
 [Request a demo](https://cohere.com/contact-sales)
-
-## Read this next
-
-- [Introducing North Code: The sovereign AI coding platform, built for enterprise control](https://cohere.com/blog/introducing-north-code)
-- [Air-gapped AI: How it works, security benefits, and limitations](https://cohere.com/blog/air-gapped-ai)
-- [Parse 5.1 — faster, smarter enterprise parsing in 80 languages.](https://cohere.com/blog/parse-5-1)

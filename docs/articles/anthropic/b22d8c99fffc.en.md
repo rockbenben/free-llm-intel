@@ -8,7 +8,7 @@ lang: en
 captured: 2026-11-03
 extractor: readability-v1
 status: ok
-body_sha: db4458b1876e
+body_sha: de459c06b238
 ---
 
 Message threads is now available in public beta on the Claude Platform. With message threads, agents no longer need to resend the full conversation history on every turn, reducing latency for long-running sessions.
@@ -31,60 +31,4 @@ The more context an agent carries, the more message threads can reduce time to f
 
 ### Getting started
 
-Message threads is available now in public beta on the native Claude Platform, and on Claude Platform on AWS, Claude in Microsoft Foundry, and on Claude Models on Google Cloud (Anthropic managed). Standard Claude token rates and existing rate limits apply. See the [documentation](http://platform.claude.com/docs/en/build-with-claude/message-threads) to get started.
-
-Article
-
-Oct 28, 2026
-
-### Smart reports, surveys, and pooled group budgets for Claude Enterprise
-
-In many organizations, members have identified the unique work that Claude can unlock. The next step is expanding that work to every team.
-
-Claude Enterprise
-
-Article
-
-Oct 28, 2026
-
-### IDC brings Quanta into Claude and adopts Claude across the company
-
-IDC integrated Claude as part of its Quanta platform, and it has rolled Claude out across its own business
-
-Claude Cowork
-
-Claude Code
-
-1 more
-
-: Claude Enterprise
-
-Claude Enterprise
-
-Article
-
-Oct 28, 2026
-
-### Introducing artifacts for legal work
-
-Claude for Legal now includes ready-to-use artifacts for legal work that teams can adapt with their own data and connectors, and share across the business.
-
-Claude Enterprise
-
-Article
-
-Oct 27, 2026
-
-### Claude for Financial Advisors
-
-Financial advisors can now connect Claude to the custodians, portfolio platforms, CRMs, and planning tools they depend on, along with new skills tailored to the daily work of a financial advisor.
-
-## Transform how your organization operates with Claude
-
-[See pricing](https://claude.com/pricing#api)[Contact sales](https://claude.com/contact-sales)
-
-### Get the developer newsletter
-
-Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.
-
-Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.
+Message threads is available now in public beta on the native Claude Platform, and on Claude Platform on AWS, Claude in Microsoft Foundry, and on [Claude Models on Google Cloud (Anthropic managed)](https://claude.com/resources/articles/claude-models-on-google-cloud-anthropic-managed). Standard Claude token rates and existing rate limits apply. See the [documentation](https://platform.claude.com/docs/en/build-with-claude/message-threads) to get started.

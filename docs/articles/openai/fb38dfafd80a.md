@@ -9,12 +9,12 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: f842d4fb8b49
+body_sha: 31ff756d09f3
 ---
 
 2026年3月25日
 
-安全
+安全与对齐
 
 安全防护
 

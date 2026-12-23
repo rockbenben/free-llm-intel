@@ -9,15 +9,16 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: 057c6696f442
+body_sha: 42907f9e1b5a
 ---
 
 2025年7月11日
 
-全球事务
+[全球事务](https://openai.com/news/global-affairs/)
 
 # 欧盟《行为准则》与人工智能在欧洲的未来
 
+![柔和黄白渐变漩涡与朦胧光带构成的抽象背景。](https://images.ctfassets.net/kftzwdyauwt9/6tA71Vrns9xEJD5OG264M1/2fcf34558800c8e6d8f1a16f467f3118/oai_GA_Stories_16.9.png?w=3840&q=90&fm=webp)
 
 今天，我们宣布有意签署欧盟《通用人工智能行为准则》，前提是人工智能委员会在即将进行的充分性评估中正式批准当前版本。该准则是一套帮助人工智能开发者遵守《欧盟人工智能法案》的框架。如需进一步了解该法案及其规定的义务，请参阅我们的[入门指南⁠](https://openai.com/global-affairs/a-primer-on-the-eu-ai-act/)。
 
@@ -90,5 +91,3 @@ OpenAI 致力于为实现欧洲大陆的人工智能目标贡献力量；从今�
 - [模型规范](https://model-spec.openai.com/2025-04-11.html)让外界得以了解我们如何塑造模型行为，使其体现人类价值观和民主规范。
 
 这些工作共同推动了行业安全标准的制定，也为形成切实可行的《行为准则》提供了重要参考。我们将继续迭代改进安全方法，确保无论身处世界何地，每个人都能以负责任的方式使用我们的技术并从中受益。
-
-- [2025 年](https://openai.com/news/?tags=2025)

@@ -9,18 +9,16 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: d89055d5ba54
+body_sha: 82006590b809
 ---
-
 
 2026年8月25日
 
-公司
+[公司](https://openai.com/news/company-announcements/)
 
 # 充裕智能背后的全栈体系
 
 作者：Sarah Friar
-
 
 只有整个系统协同改进，AI 的进步才能以最快速度累积。这正是我理解 OpenAI 算力战略的方式：打造一个覆盖数据中心与芯片、前沿模型、开发者平台、消费级和企业级产品以及 AI 原生设备的一体化系统，让每一层都为下一层赋能。
 
@@ -29,6 +27,10 @@ body_sha: d89055d5ba54
 今天，[我们公布了](https://openai.com/index/jalapeno-first-results/) OpenAI 首款自研推理芯片 Jalapeño 的首批实测性能结果。在采用 GPT‑OSS 120B 的公开基准测试 InferenceX 中，Jalapeño 的每千瓦峰值吞吐量高于对比的商用系统，Token 延迟也更低。它在 DeepSeek R1 和 Kimi K2 上同样表现强劲，表明其性能提升适用于不同模型系列。
 
 ## 在此前最佳 TBT 水平下，Jalapeño 进一步扩大领先优势
+
+#### 按现有加速器的最高解码速度匹配的混合 Token 吞吐量
+
+[查看原文交互图表](https://openai.com/zh-Hans-CN/index/the-full-stack-behind-abundant-intelligence/#chart-3koVhBSOS6bMAhdH1hmD05)
 
 Jalapeño 让我们能更自主地控制模型的运行方式及其服务成本。通过协同开发模型、服务软件、芯片、内存和网络，我们可以从系统整体出发，提升吞吐量、降低延迟、提高能效并优化成本。除了采用其他合作伙伴的加速器外，它还为我们提供了一条可靠的自研路径，使我们更有能力为每种工作负载匹配性能最强且经济性最优的系统。如今，我们已经拥有经实测验证、可正常运行的自研芯片，后续代际产品也已在开发中。
 
@@ -57,8 +59,6 @@ Jalapeño 让我们能更自主地控制模型的运行方式及其服务成本�
 ## 持续累积的优势
 
 更高效的算力和更具竞争力的供应体系有助于我们以更低成本服务更多客户，并将这些效率收益传递给用户。增长为持续投资研究、基础设施和安全提供资金。这就是 OpenAI 持续累积的优势：更好的技术带来更优的经济效益，更优的经济效益为下一轮进步提供资金，而每一次提升都会让整个系统更加强大。
-
-- [2026 年](https://openai.com/news/?tags=2026)
 
 ## 作者
 

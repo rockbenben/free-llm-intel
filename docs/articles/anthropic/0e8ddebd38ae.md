@@ -9,7 +9,7 @@ captured: 2026-12-06
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 0bf002b472a5
+body_sha: b67b5294a8c1
 ---
 
 # 理解 Claude Code 的业务价值
@@ -35,7 +35,7 @@ IDC 发现，这些企业持续面临压力：要更快交付软件、现代化�
 
 IDC 研究中的这些组织把更多常规 SDLC 工作交给 Claude Code，而把产品方向、优先级排序、合规决策及其他关键工作保留给员工。这项研究面向技术、工程和财务领域的领导者撰写，帮助他们在决定 agentic coding 在组织中如何定位，以及在采用过程中应当衡量哪些指标。
 
-查看完整报告，[请点击此处](http://claude.com/document/business-value-of-claude-code)，以及报告摘要，[请点击此处。](http://claude.com/document/business-value-of-claude-code-snapshot)
+查看完整报告，[请点击此处](https://assets.claude.com/c0aa9ed047a12a2a078be81bcef04db56200812d.pdf)，以及报告摘要，[请点击此处。](https://assets.claude.com/310e15134f0d0f98660a2edc4de76e861daa25c5.pdf)
 
 我们希望这项研究能作为你们自行评估时的有用参照，并借助 [Claude Code 分析仪表盘及其 Value 标签页](https://support.claude.com/en/articles/12157520-claude-code-usage-analytics)、[贡献指标](https://claude.com/blog/contribution-metrics)（测试版），以及面向符合条件的 Claude Enterprise 客户的[智能报告](https://claude.com/resources/articles/smart-reports-surveys-pooled-budgets)，用你们自己的数字检验这些假设。
 

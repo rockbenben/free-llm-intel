@@ -9,9 +9,8 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: c643fb1cc6cb
+body_sha: 35aae7e1a6c0
 ---
-
 
 2026年7月7日
 
@@ -19,27 +18,17 @@ body_sha: c643fb1cc6cb
 
 借助 ChatGPT Enterprise 和 Codex，AP+ 团队节省时间、提升工作质量，并更快调查复杂支付问题。
 
+[联系销售团队](https://openai.com/zh-Hans-CN/contact-sales/)
 
-公司规模:
+![带纹理的绿色背景上的 Australian Payments Plus 标志。](https://images.ctfassets.net/kftzwdyauwt9/4dOzo0MCH8IYZpHDieNgbg/8c27d9ee088b65ed45bef5a097c800e6/oai_Australian_Payments_Plus_1x1.png?w=3840&q=90&fm=webp)
 
-大型企业
+公司规模: 大型企业
 
-区域:
+区域: 亚太地区与大洋洲
 
-亚太地区与大洋洲
+行业: 金融, 科技
 
-行业:
-
-
-
-
-
-
-
-金融, 科技
-
-
-ChatGPT, Codex
+产品: ChatGPT, Codex
 
 2+
 
@@ -57,7 +46,6 @@ ChatGPT, Codex
 
 使用 Codex 处理复杂对账问题的调查时间，较此前 4 小时大幅缩短
 
-
 [Australian Payments Plus](https://www.auspayplus.com.au/)（简称 AP+）在澳大利亚运营支付和身份基础设施。它位于支付生态系统的中心，支撑着每天被数百万人使用的产品和服务。
 
 其团队的工作涵盖支付网络规则、技术规范、成员义务、运营流程、网络安全与韧性以及监管预期。在这些工作中，速度很重要，但准确性和责任担当更重要。
@@ -67,6 +55,8 @@ ChatGPT, Codex
 > “使用 AI 的目标不只是提升效率，也是帮助我们的员工发挥最佳水平。”
 
 —Steve Reid，Australian Payments Plus 首席人力与文化官
+
+![](https://images.ctfassets.net/kftzwdyauwt9/6sFq6pAd8z0jI3kh2f4uLr/dc2dcb29aab6eac42fc307715ee79097/AP_office-214__1___1_.jpg?w=3840&q=90&fm=webp)
 
 ## 加速技术调查
 
@@ -102,6 +92,8 @@ ChatGPT 并不是自动完成工作，而是充当陪练伙伴，帮助团队打
 
 —Jo Pforr，Australian Payments Plus AI 负责人
 
+![](https://images.ctfassets.net/kftzwdyauwt9/7Fh0STQf4kmrFF3hkl2olQ/1b568b59dc280b77d1b9c62646ffdb78/AP_office-375__1___1_.jpg?w=3840&q=90&fm=webp)
+
 ## 用 ChatGPT 和 Codex 更早测试想法
 
 在产品开发中，团队正在使用 ChatGPT Enterprise 和 Codex，从静态原型更快推进到功能性更强的产品概念。过去，早期产品测试通常依赖可点击的界面，展示体验可能是什么样子，但无法展示它会如何运行。
@@ -133,6 +125,8 @@ AP+ 的经验为希望在日常工作中负责任地规模化应用 AI 的受监
 
 借助 OpenAI 的解决方案，AP+ 正在帮助员工更快应对复杂性，同时始终把负责任采用置于核心位置。
 
-## 开启办公新时代
+## 迈入工作新时代
 
-全球逾百万家企业正通过 OpenAI 获得切实收益。
+全球已有超过 100 万家企业借助 OpenAI 取得切实成果。
+
+[联系销售团队](https://openai.com/zh-Hans-CN/contact-sales/)

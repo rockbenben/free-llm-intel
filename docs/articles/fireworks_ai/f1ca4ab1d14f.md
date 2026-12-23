@@ -9,7 +9,7 @@ captured: 2026-11-21
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 7bae0b793ec8
+body_sha: cd171cbb3bc9
 ---
 
 [Kimi K3.1 Pro](https://fireworks.ai/models/fireworks/kimi-k3p1-pro) 应该取代你 agent 背后的模型，还是与它并肩工作？我们用从业者构建的基准，在 [Specialized Intelligence Index](https://fireworks.ai/specialized-intelligence-index/)（SII）中把它与 [Kimi K3](https://fireworks.ai/models/fireworks/kimi-k3) 以及其他领先方案做了对比，考察任务表现、模型成本和执行时间。
@@ -54,25 +54,25 @@ body_sha: 7bae0b793ec8
 
 [Parallel Search Capability Leaderboard](https://fireworks.ai/specialized-intelligence-index/benchmarks/web-search/parallel-search-capability-leaderboard) 用需要联网搜索的难题考察模型。K3.1 Pro 的成本比 Claude Opus 5.5 低 72%（每题 $0.27 对 $0.95），得分低 1.2 分（74.2 对 75.4）。对于在高并发网络研究上使用 Opus 的团队，这让 K3.1 Pro 成为降低模型支出的候选。
 
-![Kimi K3.1 Pro 比 Claude Opus 5.5 低 1.2 分，模型成本低 72%](https://fireworks.ai/_next/image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Fpv37i0yn%2Fhorizon%2F6a279665afa405867c32b580da23fbea84b66a33-1412x1158.png%3Fauto%3Dformat&w=3840&q=75)
+![Kimi K3.1 Pro 比 Claude Opus 5.5 低 1.2 分，模型成本低 72%](https://cdn.sanity.io/images/pv37i0yn/horizon/6a279665afa405867c32b580da23fbea84b66a33-1412x1158.png?auto=format)
 
 ### 金融研究：GPT-6.1 Sol 比 K3.1 Pro 得分更高、成本更低
 
 Rogo 的 Big Finance Benchmark 衡量模型借助 Rogo 的研究工具回答金融分析师问题时有多准确。K3.1 Pro 以低 81% 的模型成本（每题 $0.17 对 $0.91）达到与 Claude Opus 5.5 相同的 48.2%。GPT-6.1 Sol 得分 52.0%，每题约 $0.05，得分更高，成本还比 K3.1 Pro 低约 69%。在这些模型里，Sol 为这项负载提供了更好的得分与成本组合。
 
-![GPT-6.1 Sol 得分高于 Kimi K3.1 Pro，模型成本低 69%](https://fireworks.ai/_next/image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Fpv37i0yn%2Fhorizon%2F5a9b93f6efc1809d71afe8d03b213fa6070965a6-1412x1080.png%3Fauto%3Dformat&w=3840&q=75)
+![GPT-6.1 Sol 得分高于 Kimi K3.1 Pro，模型成本低 69%](https://cdn.sanity.io/images/pv37i0yn/horizon/5a9b93f6efc1809d71afe8d03b213fa6070965a6-1412x1080.png?auto=format)
 
 ### 企业研究：得分高于 Opus 5.5，模型成本低 83%
 
 Epiq 的 CorporateBench 考察 agent 能否从四家合成公司的邮件档案中还原公司活动。任务包括判断员工的汇报关系、按主题给文档分类，以及回答需要跨多封邮件串联事实的问题。答案对照已知的公司记录核对，总榜得分中每家公司、每项能力等权。
 
-![Kimi K3.1 Pro 在得分和成本上优于 Claude Opus 5.5；GPT-6.1 Sol 优于两者](https://fireworks.ai/_next/image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Fpv37i0yn%2Fhorizon%2Fb73ca6a7e6b521cc246e740757c02fa4a2ae5270-1412x1118.png%3Fauto%3Dformat&w=3840&q=75)
+![Kimi K3.1 Pro 在得分和成本上优于 Claude Opus 5.5；GPT-6.1 Sol 优于两者](https://cdn.sanity.io/images/pv37i0yn/horizon/b73ca6a7e6b521cc246e740757c02fa4a2ae5270-1412x1118.png?auto=format)
 
 K3.1 Pro 的平均分高于 Claude Opus 5.5，为 78.4 对 75.4，模型成本低 83%（每项任务 $0.47 对 $2.80）。GPT-6.1 Sol 得分更高，为 82.2，每项任务成本 $0.41。
 
 **员工履历是明显短板。** 在 16 项要求模型还原员工汇报关系与入职日期的任务上，K3.1 Pro 平均 78 分（满分 100），GPT-6 Astra 为 96，Sol 为 93。查看日志可见，K3.1 Pro 有时因为没有文档明确写出上级，就断定该员工没有上级。Astra 则会从证据推断关系，比如这名员工向谁请示工作。
 
-![Kimi K3.1 Pro 在还原员工履历上落后于 GPT-6 Astra 与 GPT-6.1 Sol](https://fireworks.ai/_next/image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Fpv37i0yn%2Fhorizon%2F607200e06f697b303a654160520bf8e5d6d4dae8-1412x1104.png%3Fauto%3Dformat&w=3840&q=75)
+![Kimi K3.1 Pro 在还原员工履历上落后于 GPT-6 Astra 与 GPT-6.1 Sol](https://cdn.sanity.io/images/pv37i0yn/horizon/607200e06f697b303a654160520bf8e5d6d4dae8-1412x1104.png?auto=format)
 
 ### 银行业客户支持：K3.1 Pro 解决的请求多于 Opus 5.5，但成本更高、延迟更长
 
@@ -80,7 +80,7 @@ Sierra 的 τ³-Banking 考察 agent 能否借助银行政策与账户管理工�
 
 **难题上的完成率更高。** 该基准中有 12 段对话，是 20 个受评模型中至少有 15 个在任何一次运行里都没能解决的。在多次重复评测中，K3.1 Pro 平均解决了这 12 段中的 5 段，而其他模型平均都不超过 2 段。
 
-![Kimi K3.1 Pro 解决的银行请求多于 Claude Opus 5.5，但每次成功解决的成本高 89%](https://fireworks.ai/_next/image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Fpv37i0yn%2Fhorizon%2F45836c38fda3dc17e9b41e25933fd4a668e6c4b8-1412x1148.png%3Fauto%3Dformat&w=3840&q=75)
+![Kimi K3.1 Pro 解决的银行请求多于 Claude Opus 5.5，但每次成功解决的成本高 89%](https://cdn.sanity.io/images/pv37i0yn/horizon/45836c38fda3dc17e9b41e25933fd4a668e6c4b8-1412x1148.png?auto=format)
 
 查看日志可见，K3.1 Pro 查阅银行政策的次数明显更多，平均每段对话查询知识库 22 次，而本次分析中的其他模型为 10-17 次。这或许能解释它在复杂请求上的表现，但日志并不能证明是额外的查询带来了完成率优势。
 
@@ -94,7 +94,7 @@ Sierra 的 τ³-Banking 考察 agent 能否借助银行政策与账户管理工�
 
 Surge AI 能查看 K3.1 Pro 的完整推理过程，而用于对比的模型只暴露了书面的工作笔记。因此，未上报风险的频率在不同模型之间不能直接比较。
 
-Surge AI 另一项 [sudo L7 benchmark](https://fireworks.ai/specialized-intelligence-index/benchmarks/code-generation/sudo-l7) 评测对生产代码库的改动，包括 agent 事后向用户交代了什么。K3.1 Pro 的通过率比 K3 高 37%，但仍明显落后于 Claude Opus 5.5 和 Claude Sonnet 5.5：16.7% 对 45.6% 和 50.6%。更宏观的行为分析并不能确定未上报的风险对这个结果贡献了多少。
+Surge AI 另一项 [sudo L7 基准测试](https://fireworks.ai/specialized-intelligence-index/benchmarks/code-generation/sudo-l7) 评测对生产代码库的改动，包括 agent 事后向用户交代了什么。K3.1 Pro 的通过率比 K3 高 37%，但仍明显落后于 Claude Opus 5.5 和 Claude Sonnet 5.5：16.7% 对 45.6% 和 50.6%。更宏观的行为分析并不能确定未上报的风险对这个结果贡献了多少。
 
 对评估编码 agent 的团队来说，最终回复值得和代码一起审视。审查者需要 agent 报告它注意到但没有修的重要问题，才能判断这次改动是否可以上线。
 
@@ -116,11 +116,11 @@ Surge AI 另一项 [sudo L7 benchmark](https://fireworks.ai/specialized-intellig
 
 路由器在基准表现与模型支出之间做权衡：它给每个得分点赋予 $20 的假定价值。这样当预期的得分提升足以抵过多花的钱时，它就会选择更贵的模型。$20 只是模拟中的一个假设，既不是支出上限，也不是实测的业务价值。
 
-### 各组合带来的变化
+### 各模型组合的结果
 
 对每一组搭配，我们比较了两种做法：461 项任务全部用原有模型，以及把每项任务分给该模型或 K3.1 Pro。
 
-![路由表：Kimi K3.1 Pro 分别与 Claude Opus 5.5、GPT-6 Astra 或 GPT-6.1 Sol 搭配时的综合得分、模型成本，以及相对单模型的变化](https://fireworks.ai/_next/image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Fpv37i0yn%2Fhorizon%2F43791d8101108bed863b0348bd0396b06a196275-1412x764.png%3Fauto%3Dformat&w=3840&q=75)
+![路由表：Kimi K3.1 Pro 分别与 Claude Opus 5.5、GPT-6 Astra 或 GPT-6.1 Sol 搭配时的综合得分、模型成本，以及相对单模型的变化](https://cdn.sanity.io/images/pv37i0yn/horizon/43791d8101108bed863b0348bd0396b06a196275-1412x764.png?auto=format)
 
 Astra 与 Sol 的搭配综合得分高于任一模型单独使用。我们对任务集重采样 2,000 次并重新计算路由决策，以检验这个结果在多大程度上依赖所选任务。Astra 的组合在 98% 的重采样中保持优势，Sol 为 89%，因此 Astra 搭配的提升有更强的支撑。Opus 的搭配在 99% 的重采样中优于 Opus 单独使用，而且在所有重采样里成本都更低，但只有 55% 的情况优于 K3.1 Pro 单独使用。
 
@@ -171,7 +171,3 @@ K3.1 Pro 运行在 Fireworks 上；对比模型在不同日期通过各自厂商
 GPT-6 Astra 与 GPT-6.1 Sol 的搭配，分别在 98% 和 89% 的重采样中优于各自两个组成模型单独使用。对 Claude Opus 5.5 的搭配，90% 区间从比 K3.1 Pro 单独使用低 7 分到高 8 分。它相对 Opus 单独使用的成本节省则一直可靠。
 
 每项任务的得分取其多次运行的均值，因此这项检查衡量的是任务样本的波动，而不是逐次运行的差异。综合得分四舍五入为整数。这项检查并不能验证生产流量上的请求分类或路由是否成立。
-
-- [模型发布](https://fireworks.ai/blog?blogTypes=Model%20release)
-- [路由](https://fireworks.ai/blog?topics=Routing)
-- [基准](https://fireworks.ai/blog?topics=Benchmarks)

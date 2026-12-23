@@ -8,9 +8,8 @@ lang: en
 captured: 2026-10-21
 extractor: readability-v1
 status: ok
-body_sha: 633165c2889d
+body_sha: cf3579b2e12f
 ---
-
 
 # FairStress: A deeper evaluation of fairness in LLM decision-making
 
@@ -121,32 +120,14 @@ A model can select the candidate best supported by the evidence in two versions 
 
 More broadly, this work reflects our goal of building evaluations that better capture how models behave in real-world settings. By releasing FairStress, we hope researchers and model builders can use it to diagnose hidden asymmetries, test proposed fixes, and develop training approaches that produce more consistent and trustworthy results. Open, rigorous evaluation is central to our broader work at Ai2, and we hope FairStress gives the community another useful tool for understanding where models fall short and how to improve them.
 
-## Datasets mentioned in this article 1
 
-More from this author
 
-## HiRO-ACEv2: Simulating extreme weather at 3 km resolution for a fraction of the cost
 
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png)
 
-14
 
-October 14, 2026
 
-## Impactful scheduling for GPU clusters
 
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png)
 
-54
 
-October 9, 2026
 
 ### Community
-
-
-
-
-
-
-
-## Datasets mentioned in this article 1

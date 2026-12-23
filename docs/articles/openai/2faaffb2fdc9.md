@@ -9,18 +9,14 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: 6e13cf60f8b2
+body_sha: 9ba16c22f341
 ---
-
 
 # Booking.com and OpenAI personalize travel at scale
 
 By integrating its data systems with OpenAI’s LLMs, Booking.com delivers smarter search, faster support, and intent-driven travel experiences.
 
-立即试用
-
-
-
+[立即试用](https://chatgpt.com/team-sign-up) · [联系销售团队](https://openai.com/zh-Hans-CN/contact-sales/)
 
 作为全球最大的旅游市场平台之一，Booking.com 让数百万旅行者能够更轻松地体验世界，一站式无缝整合航班、住宿及活动预订服务。
 
@@ -30,15 +26,19 @@ Booking.com 产品市场高级总监 Adrienne Enggist 表示：“2022 年 ChatG
 
 迄今为止，Booking.com 已与 OpenAI 合作推出了多个 AI 技术支持的解决方案，让旅行规划变得更轻松、更直观。
 
+![Booking.com 员工照片](https://images.ctfassets.net/kftzwdyauwt9/1fseNBJ0OOGP3kdmI2DlAd/f94910d4d6cf17c9fe2990a154baf2f7/Booking.com_layout_1.png?w=3840&q=90&fm=webp)
+
 ## 发现与意图识别解决方案可行性研究
 
 Booking.com 使用机器学习已有十多年，但传统模型和基于规则的系统难以捕捉用户意图的细微差别，尤其是在早期发现阶段。
 
 Booking.com 首席技术官 Rob Francis 表示：“用户可能想要一场浪漫旅行，但要求带点俗套元素。没有用来查找心形床或猫王模仿者的筛选条件。传统搜索根本无法解析此类意图。”
 
-尽管该平台提供了数百个筛选条件，但只有旅行者明确知道查找目标时，这些筛选条件才起作用。大型语言模型的兴起为转向更具对话性、以发现为驱动的体验提供了新机遇。 
- 
+尽管该平台提供了数百个筛选条件，但只有旅行者明确知道查找目标时，这些筛选条件才起作用。大型语言模型的兴起为转向更具对话性、以发现为驱动的体验提供了新机遇。
+
 Enggist 表示：“我们一直擅长‘最后一公里'的转化，即引导用户从搜索到完成预订。但发现阶段有所不同。我们需要一种方式在流程的早期与客户接触，也就是在他们仍在摸索自己想要什么的时候。”
+
+![Booking.com 员工工作照片](https://images.ctfassets.net/kftzwdyauwt9/5XGoYgv3SguDgudM4zqeXq/8d7db38244558456d5ce0810ca54c4eb/Booking.com_layout_2.png?w=3840&q=90&fm=webp)
 
 ## 数周内构建 AI 旅行规划器
 
@@ -96,6 +96,14 @@ Booking.com 将此视为打造更沉浸式智能代理体验的契机。“我�
 
 Rob Francis，Booking.com 高级副总裁兼首席技术官
 
+![Rob Francis，Booking.com 高级副总裁兼首席技术官](https://images.ctfassets.net/kftzwdyauwt9/2JqcyYDwwoFoLlYk1Zj9YU/504740b0b0ac46316cc69d2f626729e5/Booking.com_layout_3.png?w=3840&q=90&fm=webp)
+
 ## 想深入了解面向企业的 ChatGPT？
 
-联系我们的团队
+[联系我们的团队](https://openai.com/zh-Hans-CN/contact-sales/)
+
+## 原文视频
+
+[Booking.com 展示了一款利用 OpenAI 构建的 AI 旅行规划器，帮助用户通过自然语言提示规划个性化的旅行体验。](https://player.vimeo.com/video/1067383071?h=8c8a4131a9)
+
+[Booking.com AI 旅行规划器运行的屏幕录像，显示用户通过对话界面规划旅行，该界面实时建议目的地、日期和住宿。](https://player.vimeo.com/video/1067384058?h=0463850032)

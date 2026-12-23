@@ -1,25 +1,19 @@
 ---
 vendor: cohere
 title: Can AI understand culture?
-original_title: 
+original_title:
 url: https://cohere.com/blog/can-ai-understand-culture
 date: 2026-10-22
 lang: en
 captured: 2026-10-22
 extractor: readability-v1
 status: ok
-body_sha: 48e4264106d3
+body_sha: b79d4b9bd216
 ---
-
-Oct 22, 2026
-
-5 minute read
-
-# Can AI understand culture?
 
 A retired teacher and high schooler put AI to the test
 
-![](https://cdn.sanity.io/images/rjtqmwfu/web3-prod/24b8abec4b5cf28df9a82d105fb39fc45881c2cf-3840x2160.png?auto=format&fit=max&q=80&w=1130)
+![Cultural riddles research artwork](https://cdn.sanity.io/images/rjtqmwfu/web3-prod/24b8abec4b5cf28df9a82d105fb39fc45881c2cf-3840x2160.png?auto=format&fit=max&q=80&w=1130)
 
 Consider this age-old riddle: “What kind of house do you enter blind and leave seeing?” While English speakers may instantly recognize the answer as “a school,” AI models can struggle with the same riddle if asked in another language. A Cohere Labs [open science project](https://cohere.com/research/papers/culturalriddles-2026-10-22) revealed the complex nature of interpretation, and the results were surprising.
 
@@ -31,9 +25,9 @@ Hungarian diplomat Boczka Károly was actively exploring opportunities in AI res
 
 Participation in the project did not require expertise beyond identification with a culture and a commitment to writing and evaluating riddles, which opened the door for research participants of any age and background. An open call on social media and within the [Cohere Labs existing research communities](https://cohere.com/research/open-science) invited people to join the project with no entry criteria, deliberately removing barriers that typically restrict participation. The community gathered on Discord and built its own benchmarks across cultural segments like sports, history, and politics, with each question designed as a riddle.
 
-![](https://cdn.sanity.io/images/rjtqmwfu/web3-prod/6649183f3a280f2ee323dde028a0a60da216a63c-932x1146.png?auto=format&fit=max&q=80&w=468)
+![Public call for cultural riddles contributors](https://cdn.sanity.io/images/rjtqmwfu/web3-prod/6649183f3a280f2ee323dde028a0a60da216a63c-932x1146.png?auto=format&fit=max&q=80&w=468)
 
-Mr. Boczka's idea quickly grew into an international initiative. “We could not believe our eyes,” he says. “We had more than 100 contributors from more than 50 countries. It is not “just” research anymore, it IS a movement.” He continues, “Our collective was so dedicated, independent, and cooperative that the whole project grew like a well-planted plant.” Two contributing members within that well-rooted community were 15-year-old American Henry Gagnier and Canadian retired schoolteacher Jane Smith.
+Mr. Boczka's idea quickly grew into an international initiative. “We could not believe our eyes,” he says. “We had more than 100 contributors from more than 50 countries. It is not “just” research anymore, it IS a movement.” He continues, “Our collective was so dedicated, independent, and cooperative that the whole project grew like a well-planted plant.” Two contributing members within that well-rooted community were 16-year-old American Henry Gagnier and Canadian retired schoolteacher Jane Smith.
 
 While most teenagers might be hesitant to join a global research team of this magnitude, Henry Gagnier’s infectious enthusiasm outweighed any preconceived notion of what a “typical” research team member should be. “I'd say that AI research is for everybody. There are so many different aspects of AI research. We needed people from many different cultures, and it's not ‘AI skills’ that are helpful for building this benchmark, it is real cultural knowledge.” When asked if he was intimidated or surprised by the group, he says, “What surprised me most was their inclusivity and openness, because I was always kind of intimidated as a high school student, joining this project and saying I want to be a lead for this team. But everyone was so nice. It was an amazing experience.”
 
@@ -43,7 +37,7 @@ As a retired teacher, Jane Smith took what she calls a “teacher approach” to
 
 Each solved riddle or generated puzzle became a data point that refined the project’s understanding of language and logic. What made the riddles project particularly meaningful was that it wasn’t just about entertainment, but it demonstrated interpretive capabilities that define both riddles and AI.
 
-![](https://cdn.sanity.io/images/rjtqmwfu/web3-prod/27bc21d714e6bd39c667a3ffdd00fc3b240d6b73-3840x2160.png?auto=format&fit=max&q=80&w=800)
+![Cultural Riddles Benchmark across languages and regions](https://cdn.sanity.io/images/rjtqmwfu/web3-prod/27bc21d714e6bd39c667a3ffdd00fc3b240d6b73-3840x2160.png?auto=format&fit=max&q=80&w=800)
 
 AI’s struggle with cultural riddles across different languages and contexts is potentially one of the most significant challenges in developing models. “I was kind of surprised because it wasn't just a lack of cultural understanding,” Gagnier says. “These models don't know this language at all, and I think Buginese is a fairly frequently spoken language. I'm surprised that these models still had virtually zero knowledge of the language, and that translated to zero knowledge of the culture as well with how we were evaluating it.”
 
@@ -56,9 +50,3 @@ What the team found unsettling were finite conclusions from models that sounded 
 In an age where some worry that the human elements of daily life are quickly disappearing, the riddles research pushes for a rethink surrounding any resolution that lacks a human touch. In her wisdom, Mrs. Smith poses what may seem like an amusing play on words, but what just might be *the* decisive outlook on an AI cultural conundrum: “To err is AI. To critically think is human.”
 
 There is an interesting space between human cognition and AI’s thinking. Cohere Labs is working on better contextual understanding by delving into [confidence in today’s models](https://cohere.com/blog/rethinking-confidence-in-reasoning-models). The riddles demonstrate that as AI grows more confident in its answers, we must remember that critical thinking keeps us human.
-
-## Read this next
-
-- [Introducing Rerank 5: precise, efficient enterprise document retrieval](https://cohere.com/blog/rerank-5)
-- [Rethinking confidence in reasoning models](https://cohere.com/blog/rethinking-confidence-in-reasoning-models)
-- [AI for utilities requires capability and control](https://cohere.com/blog/ai-for-utilities-requires-capability-and-control)

@@ -9,142 +9,105 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 8575a13aad69
+body_sha: 9cf0d6e5fe1b
 ---
 
-# 介绍 Grok Business 与 Grok Enterprise
+Grok 现已支持企业使用场景。
 
-世界上最好的助手，现在已为企业做好准备。
+![Grok Business 官方产品页](https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/grok_business_landing_page-b400fc23.webp)
 
-## [把 Grok 交给你的团队，安全又顺滑](https://x.ai/news/grok-business#bring-grok-to-your-team-with-seamless-security-and-speed)
+## [兼顾安全与使用效率的团队 AI](https://grok.com/news/grok-business#bring-grok-to-your-team-with-seamless-security-and-speed)
 
-我们要把 Grok 交到全世界的员工手中，企业级安全与隐私从底层内建。**你的数据永远属于你：我们绝不使用它训练模型**。你能获得我们最强模型的最高速率限制，全部集成在一个团队可共享的平台里。
+我们将 Grok 带给企业员工，从基础架构内置企业级安全和隐私保护。**官方承诺，客户数据始终归客户所有，不用于模型训练。** 用户可在团队共同使用的平台中获得当时最强模型的较高使用额度。
 
-面向中小团队，我们提供自助开通的 **Grok Business**。为支持更大的组织，我们同时提供 **Grok Enterprise**：包含 Grok Business 的一切，并加上自定义 SSO、目录同步（SCIM）等，实现无缝的组织管理。
+中小团队可以通过自助流程开通 **Grok Business**。对于较大的组织，**Grok Enterprise** 除了包含 Business 的全部功能，还提供自定义 SSO、目录同步（SCIM）等，以便统一管理组织成员。
 
-## [真实的业务成果，共同打磨](https://x.ai/news/grok-business#real-business-outcomes-built-together)
+## [共同完成实际业务工作](https://grok.com/news/grok-business#real-business-outcomes-built-together)
 
-对最终用户而言，Grok Business 让安全的 AI 工作毫不费力。你可以从 Google Drive 等公司工具中拉取数据，并安全地与队友分享洞见。链接只有你分享的人才能访问。
+Grok Business 让终端用户可以安全使用 AI，从 Google Drive 等公司工具获取数据，并与同事分享见解。共享链接仅对指定接收人开放。
 
+官方演示包括共享对话以及项目协作。
 
+### [运用企业知识](https://grok.com/news/grok-business#leverage-your-company-knowledge-with-grok)
 
+Grok 通过 **Apps** 直接访问公司知识和工具。首批 Google Drive 集成提供：
 
+- **尊重现有访问权限。** 如果某个文件未在 Google Drive 中分享给用户，该用户也不能在 Grok 中查看此文件。
+- **可追溯的引用。** 答案包含直接跳转源文档的引用，并提供引文预览和相关段落的高亮。
 
+Grok 还可以使用 **Projects** 中的 [Collections API](https://grok.com/news/grok-collections-api) 执行智能体搜索，适合将大型文档库作为主要信息源的任务，如通过资料库分析法律文档或创建财务模型。
 
+官方演示包含 Apps 及 Collections 搜索，从搜索已有 Google Drive 文档开始，将公司工具接入 Grok。
 
-与队友安全分享对话。链接只有你指定的人可以访问。
+## [统一平台简化管理](https://grok.com/news/grok-business#streamline-administration-with-a-single-unified-platform)
 
-### [用 Grok 撬动公司知识](https://x.ai/news/grok-business#leverage-your-company-knowledge-with-grok)
+直接在 xAI 控制台管理 Grok Business 团队，集中邀请用户、设置访问权限和监控用量。官方演示涵盖用量分析、统一账单和用户管理，可实时查看团队使用情况，了解平台成效。
 
-Grok 能通过 **Apps** 直接访问你的公司知识与工具。从 Google Drive 开始，你的团队将获得以下保证：
+## [扩大使用规模](https://grok.com/news/grok-business#scaling-up)
 
-- **设计上即权限感知。** Grok 尊重你现有的 Google Drive 权限。如果某个文件在 Drive 里没共享给你，你在 Grok 里也看不到它。
-- **值得信赖的引用。** 每个回答都附带直接链接到源文档的引用，含引文预览和高亮的相关段落。
+### [Enterprise 套餐](https://grok.com/news/grok-business#enterprise-tier)
 
-Grok 还能通过 **Projects** 使用我们行业领先的 [Collections API](https://x.ai/news/grok-collections-api) 执行智能体式搜索。当 Grok 需要把大型文档库作为主要信息源时，这一点非常有用，例如用 data room 分析法律文件或构建财务模型。
-
-
-
-
-
-
-
-把你的公司工具接入 Grok 来完成智能体任务，首先从检索你的 Google Drive 文档开始
-
-## [统一平台，管理省心](https://x.ai/news/grok-business#streamline-administration-with-a-single-unified-platform)
-
-直接在 xAI console 中管理你的 Grok Business 团队，轻松完成管理。邀请用户、管理访问控制、监控用量——全在一个地方。
-
-
-
-
-
-
-
-
-
-
-实时监控团队用量，验证平台成效。
-
-## [规模化](https://x.ai/news/grok-business#scaling-up)
-
-### [Enterprise 层级](https://x.ai/news/grok-business#enterprise-tier)
-
-Grok Business 的设计从最小企业一路支撑到最大集团。在 Enterprise 层级，客户可获得：
+Grok Business 面向不同规模的企业；Enterprise 客户可获得：
 
 - 自定义单点登录（SSO）
 - 目录同步（SCIM）
-- 高级审计与安全控制
-- *[以及更多](https://x.ai/grok/business)*
+- 高级审计及安全控制
+- [其他企业功能](https://grok.com/enterprise)
 
-### [Enterprise Vault 的极致隐私](https://x.ai/news/grok-business#ultimate-privacy-with-enterprise-vault)
+### [Enterprise Vault 数据隐私保护](https://grok.com/news/grok-business#ultimate-privacy-with-enterprise-vault)
 
-Vault 让我们安全性要求最高的 Enterprise 客户可以把 grok.com 用于所有关键业务应用。数据不仅在传输和静态时加密，而且是用*你自己的 key* 加密、由你掌控，并与其他所有客户隔离。Vault 支持：
+Vault 让安全要求最高的 Enterprise 客户可以将 grok.com 用于关键业务应用。数据在传输和静态存储过程中均加密，并且使用客户自行控制的密钥，与其他客户隔离。Vault 提供：
 
-- 专属数据平面
+- 专用数据平面
 - 应用层加密
-- 客户自管加密密钥（CMEK）
+- 客户管理的加密密钥（CMEK）
 
-What is our financial forecast for Q1 2026?
+官方财务预测演示仅用于说明数据处理流程，并非真实公司财务预测。
 
-Sure, give me moment...
+![用户输入处理示意图](https://grok.com/grok-marketing-site/_next/static/media/step-1.3fmqs9zvn140q.svg?dpl=11cc9f272dbd5e5ac5add5f56373a91871d1a90e)
 
-Processing your request...
+**处理用户输入：** 助手分析请求并确定下一步操作。
 
-Accessing secure data...
+![默认多租户流程示意图](https://grok.com/grok-marketing-site/_next/static/media/step-2.3uo3zy8ii8ijq.svg?dpl=11cc9f272dbd5e5ac5add5f56373a91871d1a90e)
 
-Our company's annual financial projections indicate a robust growth trajectory for the upcoming fiscal year, with expected revenue increases driven by expanded market share in emerging sectors. Analysts predict a 15% rise in Q1 2026, bolstered by strategic investments in technology and supply chain optimization. Key metrics such as EBITDA and net profit margins are forecasted to improve, reflecting efficient cost management and favorable economic conditions.
+**默认多租户流程：** 在未使用 Enterprise Vault 的情况下，助手通过共享的消费级技术栈访问数据。
 
-Processing user input
+![独立 Vault 流程示意图](https://grok.com/grok-marketing-site/_next/static/media/step-3.0m2axx0_kxtof.svg?dpl=11cc9f272dbd5e5ac5add5f56373a91871d1a90e)
 
-The assistant is processing the user's input and determining the next step.
+**隔离的 Vault 流程：** 使用 Enterprise Vault 时，数据在独立数据平面中存储和访问，与共享消费级技术栈隔离。
 
-Default multi-tenant flow
+## [Grok Business 和 Enterprise 已上线](https://grok.com/news/grok-business#grok-business-and-enterprise-are-available-today-with-much-more-coming-soon)
 
-Without enterprise vault, the assistant will use the shared consumer stack to access data.
+可通过自助门户为组织部署 Grok Business。Enterprise 和 Enterprise Vault 套餐则由团队协助启用。
 
-Isolated vault flow
+官方计划在未来几个月继续推出：
 
-When using enterprise vault, you will have an isolated data plane where all data as stored and accessed independently of the shared consumer stack.
+- 更多企业应用连接器，扩展 Grok 的知识库。
+- 适应企业业务需求的高级可定制智能体。
+- 改进分享和协作功能。
 
-## [Grok Business 与 Enterprise 今日可用，更多功能在路上](https://x.ai/news/grok-business#grok-business-and-enterprise-are-available-today-with-much-more-coming-soon)
-
-今天就可以通过我们便捷的自助门户在你的组织内推广 Grok Business。对于 Enterprise 和 Enterprise Vault 层级，我们的团队期待帮你完成上线。
-
-未来几个月，团队将发布大量改进：
-
-- **更多连接**到你的公司应用，深化 Grok 的知识库
-- 为你的业务量身定制的**高级且可定制的 agent**
-- **改进的分享与协作**能力
-
-感谢我们珍贵的客户，他们的反馈塑造了我们的路线图，让 Grok 持续成为市场上最好的助手。有意参与塑造 Grok 未来的现有及潜在客户，请立即联系我们的团队。
+欢迎已有及潜在企业客户通过反馈参与 Grok 的后续发展。
 
 ### Grok Business
 
-面向小团队与企业
+适用于小型团队与企业。
 
-$30/ 月 / 每用户
+公告发布时定价：每位用户每月 30 美元。
 
-Create Team
+[创建团队](https://console.x.ai/create-team?utm_source=website&utm_medium=referral&utm_campaign=grok-business-blog&utm_content=tiers-create-team)
 
 - 团队管理
-- 统一账单
-- 用户分析
+- 合并账单
+- 用户用量分析
 
 ### Grok Enterprise
 
-面向大型集团
+适用于大型企业，定价需咨询。
 
-Let's talk
-
-Contact us
+[联系销售](https://grok.com/contact-sales)
 
 - 自定义 SSO
 - 目录同步
-- 企业级控制
+- 企业控制
 
-附加组件：Vault
-
-- 专属数据平面
-- 应用层加密
-- 客户自管加密密钥（CMEK）
+可选附加功能：Vault，包含专用数据平面、应用层加密及客户管理的加密密钥（CMEK）。

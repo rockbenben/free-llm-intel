@@ -8,15 +8,12 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: ed2fc257bbf9
+body_sha: 2d6ddd61ccd1
 ---
-
-November 17, 2023
-
-Company
 
 # OpenAI announces leadership transition
 
+![OpenAI logo](https://images.ctfassets.net/kftzwdyauwt9/9eb94b23-a383-4771-5160aae3f6ed/7c49247763c7d0979a60ea69aaf19556/OpenAI-black-wordmark.svg?w=3840&q=90)
 
 *Chief technology officer Mira Murati appointed interim CEO to lead OpenAI; Sam Altman departs the company.*
 

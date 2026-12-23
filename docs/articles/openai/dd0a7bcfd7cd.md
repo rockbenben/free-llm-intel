@@ -9,16 +9,16 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: 6b0341a22eed
+body_sha: d6305605e54d
 ---
 
 2025年8月26日
 
-安全
+[安全与对齐](https://openai.com/news/safety-alignment/)
 
+[产品](https://openai.com/news/product-releases/)
 
 # 在人们最需要的时刻施以援手
-
 
 随着 ChatGPT 在全球范围的普及，我们发现人们不仅将其用于搜索、编程和写作，更开始寻求它在[人生建议](https://www.reddit.com/r/ChatGPT/comments/1k1dxpp/chatgpt_has_helped_me_more_than_15_years_of/)、[指导](https://www.reddit.com/r/ChatGPT/comments/1h5y9nq/how_i_turned_chatgpt_into_my_personal/)和[支持](https://www.reddit.com/r/ChatGPT/comments/1kqwte8/chatgpt_is_actually_amazing_for_mental_health/)等深度个人决策方面的帮助。
 

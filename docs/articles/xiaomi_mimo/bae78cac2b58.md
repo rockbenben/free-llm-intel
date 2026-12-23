@@ -9,10 +9,8 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: ac9bdc4a1ac5
+body_sha: 3ebbbb57b7ee
 ---
-
-# Xiaomi MiMo 现已接入全球顶级 Agent 框架 Hermes Agent，并限免两周
 
 Xiaomi MiMo-V2 系列现已正式支持 Hermes Agent！
 
@@ -33,12 +31,6 @@ mimo‑v2‑omni 则进一步拓展感知边界，融合图像、视频、音频
 - **限免周期：** 4 月 8 日 - 4 月 22 日 12:00（北京时间，UTC+8），共两周。
 - **使用方式：** 更新 Hermes Agent 至最新版，通过 Nous Portal 即可免费调用 Xiaomi mimo‑v2-pro、omni、flash 模型。
 
+![图片](https://aistudio-cdn.xiaomimimo.com/xiaomimimo-static/mimo-docs-figures/display/TwzxbgL7ZoHw0rxfFKVcF3BlnEt.webp)
+
 从「执行任务」到「自我进化」，MiMo 携手 Hermes Agent，让你的 AI Agent 实现“越用越聪明”。
-
-更新时间
-
-2026 年 06 月 29 日
-
-Xiaomi MiMo-V2.5 系列大模型开启公测
-
-Xiaomi MiMo Token Plan 正式发布

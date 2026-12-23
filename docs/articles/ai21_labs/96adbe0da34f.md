@@ -9,7 +9,7 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 47064e898963
+body_sha: 01e03aa3acfd
 ---
 
 Andrej Karpathy 近日提醒道，我们对完全自主的 AI agent"兴奋过头了"——并敦促开发者"把 AI 拴在绳子上"。[1](https://www.ai21.com/blog/karpathys-leash/#d3c1bdbe-2c5d-4883-a520-559005551989)他的观点直白而真实：先进 AI 的挑战不在于让它行动，而在于确保它可靠地、在边界内行动。
@@ -21,6 +21,8 @@ Andrej Karpathy 近日提醒道，我们对完全自主的 AI agent"兴奋过头
 这正是传统的"prompt-and-pray"做法——把复杂请求丢进 AI 模型然后祈祷好运——在现实应用中失灵的原因。步骤越多，出错的概率越大。对于处理财务分析、尽职调查或研究综合等多步流程的企业来说，这种不可预测性是一票否决项。如果我们不能信任 AI 在复杂工作流中保持专注，就不能把它用于业务关键工作。
 
 关键在于——正如 Karpathy 所主张的——约束 AI 的行为，本质上就是给我们的 AI agent 系上一条由逻辑、监督和护栏编成的牵绳。
+
+![乐高：牵着机器人的人](https://www.ai21.com/wp-content/uploads/2025/07/lego-1024x781.webp)
 
 ## 超越黑箱 AI：论"受约束的自主"
 
@@ -51,4 +53,4 @@ Andrej Karpathy 近日提醒道，我们对完全自主的 AI agent"兴奋过头
 Karpathy 的牵绳，最终关乎的是可问责性，而非束缚。这正是 AI 成为业务关键工作中可靠伙伴所需要的。未来不属于无边界的 AI，而属于在边界内可靠行动的 AI。
 
 - [https://www.businessinsider.com/openai-cofounder-andrej-karpathy-keep-ai-on-the-leash-2025-6](https://www.businessinsider.com/openai-cofounder-andrej-karpathy-keep-ai-on-the-leash-2025-6#:~:text=Andrej%20Karpathy%20thinks%20we%27re%20getting,agents%20that%20act%20without%20supervision) [↩︎](https://www.ai21.com/blog/karpathys-leash/#d3c1bdbe-2c5d-4883-a520-559005551989-link)
-- ibid [↩︎](https://www.ai21.com/blog/karpathys-leash/#be075f60-a5fe-4113-a329-2e43e1a5fc49-link)
+- 同上 [↩︎](https://www.ai21.com/blog/karpathys-leash/#be075f60-a5fe-4113-a329-2e43e1a5fc49-link)

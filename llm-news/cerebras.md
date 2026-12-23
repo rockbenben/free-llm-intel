@@ -10,7 +10,7 @@
 ## 全部文章（共 63 篇，按日期倒序；无日期条目列于最后）
 
 1. [Gimlet Labs 将由 NVIDIA 和 Cerebras 驱动的超高速推理集群部署到生产环境](https://www.cerebras.ai/blog/gimlet-labs-deploys-ultrafast-inference-cluster-powered-by-nvidia-and-cerebras-into-production)（2026-12-16） <!--orig:Gimlet Labs Deploys Ultrafast Inference Cluster Powered by NVIDIA and Cerebras into Production-->
-2. [Inkling 2 Small：独特的关注，在 Cerebras 上进行了优化](https://www.cerebras.ai/blog/inkling-2-small-unique-attention-optimized-on-cerebras)（2026-12-14） <!--orig:Inkling 2 Small: Unique Attention, Optimized on Cerebras-->
+2. [Inkling 2 Small：独特的注意力机制及 Cerebras 上的优化](https://www.cerebras.ai/blog/inkling-2-small-unique-attention-optimized-on-cerebras)（2026-12-14） <!--orig:Inkling 2 Small: Unique Attention, Optimized on Cerebras-->
 3. [Thinking Machines Lab 的 Inkling 2 Small 在 Cerebras 上线，最高每秒 2,000 个 token](https://www.cerebras.ai/blog/inkling-2)（2026-12-11） <!--orig:Inkling 2 Small launches on Cerebras at up to 2,000 tokens per second-->
 4. [Cerebras 推出解耦式推理](https://www.cerebras.ai/blog/cerebras-launches-disaggregated-inference)（2026-11-17） <!--orig:Cerebras launches disaggregated inference-->
 5. [高级代码，晶圆级性能](https://www.cerebras.ai/blog/high-level-code-wafer-scale-performance)（2026-11-16） <!--orig:High-level code, wafer-scale performance-->

@@ -8,7 +8,7 @@ lang: en
 captured: 2026-11-14
 extractor: readability-v1
 status: ok
-body_sha: ab3aad9d7b46
+body_sha: 2466aa1e7224
 ---
 
 # Build a Robot Pick-and-Place Simulation with SimReady Assets
@@ -196,26 +196,15 @@ What will you build? Share your scene and results in the Hugging Face comments, 
 
 Happy building!
 
-## Datasets mentioned in this article 3
 
-## Spaces mentioned in this article 1
 
-More from this author
 
-## *Evaluating Privacy Protection and Practical AI Applications with 100,000 Synthetic Business Documents Across Eight Domains*
 
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png)
 
-5
 
-November 9, 2026
 
-## Nemotron-Personas-Finance-Japan: A Synthetic Dataset Capturing Japan's Demographics and Financial Context
 
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png)
 
-19
 
-November 9, 2026
 
 ### Community

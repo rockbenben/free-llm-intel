@@ -9,7 +9,7 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: f359b6c42a18
+body_sha: ffa51b21970c
 ---
 
 *以下是 Yoav 为 Google Cloud《AI 的未来：创业公司视角 2025》（'Future of AI: Perspectives for Startups 2025'）报告撰稿内容的节选。*
@@ -34,4 +34,4 @@ body_sha: f359b6c42a18
 
 但当你把这些 AI 系统应用到现实问题时，应当明智行事。我给 AI 创业公司领导者的常见建议是追求"product-algo fit"（产品-算法契合）。我的意思是：尽管 AI 系统在可靠性和效率上会比裸 LLM 有戏剧性的提升，它们仍会是不完美的；LLM 调用、搜索和检索所固有的不确定性不会彻底消失。所以，作为打造新产品的创业者，你要理解这项技术的长处与短板，并据此塑造你的产品——利用其长处，弥补其不完美。这就是我所说的"产品-算法契合"。
 
-**要阅读 Yoav 及其他 AI 领袖的更多观点，请在此下载 Google Cloud 的《AI 的未来：创业公司视角 2025》报告：[goo](https://goo.gle/42NrjVo)*[*.gle/42NrjVo*](https://goo.gle/42NrjVo)*
+**要阅读 Yoav 及其他 AI 领袖的更多观点，请在此下载 Google Cloud 的《AI 的未来：创业公司视角 2025》报告：[goo.gle/42NrjVo](https://goo.gle/42NrjVo)**

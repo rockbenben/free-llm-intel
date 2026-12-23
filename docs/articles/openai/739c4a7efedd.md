@@ -9,7 +9,7 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: 65c78aae3467
+body_sha: f1404592b7fa
 ---
 
 2023年3月14日
@@ -18,22 +18,17 @@ body_sha: 65c78aae3467
 
 Stripe 利用 GPT‑4 提升开发者支持效率，更快速地洞察用户的业务模式，并全面增强其平台与社区工作流中的欺诈检测能力
 
+[联系销售团队](https://openai.com/zh-Hans-CN/contact-sales/)
 
-公司规模:
+![Stripe 文档](https://images.ctfassets.net/kftzwdyauwt9/6c20363e-30c0-486d-2e9bfa611583/b15f2e43a5a525763c966ab4562a31b2/stripe.jpg?w=3840&q=90&fm=webp)
 
-大型企业
+公司规模: 大型企业
 
-区域:
+区域: 欧洲和英国
 
-欧洲和英国
+行业: 科技
 
-行业:
-
-科技
-
-产品:
-
-API
+产品: API
 
 成效
 
@@ -45,26 +40,11 @@ API
 
 50
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 已识别的 AI 应用场景数
 
 成效
 
 GPT-4 在业务分类任务中的表现超越了人工审核员
-
 
 今年早些时候，Stripe 要求 100 名员工做了一件极不寻常的事：放下手头的日常工作，转而利用 OpenAI 最新一代语言模型 GPT‑4，为这家支付平台构思全新的功能与特性。来自支持、商户入驻、风控及文档等多个团队的工程师们共同探讨，在哪些场景下可以利用这种能够理解自由文本和图像并生成类人回答的 AI，来改进甚至重塑现有的功能或工作流。
 
@@ -73,6 +53,8 @@ GPT-4 在业务分类任务中的表现超越了人工审核员
 Stripe 为互联网上大大小小的企业提供支付动力。虽然 Stripe 构建的生态系统涵盖了支付流程的方方面面，但其核心用户群依然是开发者 — 即那些使用并集成 Stripe 软件的人。开发者部署 Stripe 的效率越高，Stripe 在数字支付领域的影响力就越广，进而提升互联网 GDP。
 
 此前，Stripe 已经在使用 GPT‑3 来支持团队，通过工单分发和用户问题摘要等任务，为用户提供更好的服务。
+
+![Stripe 用户界面图像](https://images.ctfassets.net/kftzwdyauwt9/1NJq12pjtk0ITDc1QoSkhy/6aedaadd18c634c37e5df06fd8bf1e0e/stripedocs-coverimage.png?w=3840&q=90&fm=webp)
 
 > “GPT-4 改变了游戏规则。它为我们打开了许多全新的领域。”
 
@@ -116,6 +98,10 @@ Mann 表示，他和他的团队现在就像是每天都在一张全新的画布
 
 ## 了解更多
 
-## 开启办公新时代
+[Stripe 文档](https://player.vimeo.com/video/807966500?h=cb77661c61)
 
-全球逾百万家企业正通过 OpenAI 获得切实收益。
+## 迈入工作新时代
+
+全球已有超过 100 万家企业借助 OpenAI 取得切实成果。
+
+[联系销售团队](https://openai.com/zh-Hans-CN/contact-sales/)

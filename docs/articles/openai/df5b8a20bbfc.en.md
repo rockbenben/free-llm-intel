@@ -8,19 +8,16 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: cc73d8427980
+body_sha: 2cd030c9e658
 ---
-
-April 22, 2025
-
-Global Affairs
 
 # The Washington Post partners with OpenAI on search content
 
 The Post’s essential journalism is now featured in ChatGPT search responses.
 
+![Logos of OpenAI and The Washington Post on a soft purple and blue gradient background, separated by a vertical line.](https://images.ctfassets.net/kftzwdyauwt9/39Q8gX8OPDRxQuar6qt8Ii/1a561f447b57a058152e52113cad3b5c/WP_hero_card.png?w=3840&q=90&fm=webp)
 
-***Editor’s note: This news was originally shared by The Washington Post and can be read ***[***here***](https://www.washingtonpost.com/pr/2025/04/22/washington-post-partners-with-openai-search-content/)***. ***
+Editor’s note: This news was originally shared by The Washington Post and can be read [here](https://www.washingtonpost.com/pr/2025/04/22/washington-post-partners-with-openai-search-content/).
 
 The Washington Post announced today a strategic partnership with OpenAI to make high-quality news more accessible in ChatGPT. As part of this partnership, ChatGPT will display summaries, quotes, and links to original reporting from The Post in response to relevant questions.
 

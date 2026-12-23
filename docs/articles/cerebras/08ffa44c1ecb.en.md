@@ -8,12 +8,8 @@ lang: en
 captured: 2026-11-06
 extractor: readability-v1
 status: ok
-body_sha: 779a12f085b9
+body_sha: 70c143a4e027
 ---
-
-Nov 05 2026
-
-# What It Took to Build Wafer-Scale, and Why It Lasts
 
 [Andrew Feldman](https://www.cerebras.ai/author/andrewcerebras-net)
 

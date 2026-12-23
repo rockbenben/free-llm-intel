@@ -9,92 +9,67 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 427e63bcdd0f
+body_sha: a48116808d30
 ---
 
-# 介绍 Voice Agent Builder
+无需编写任何代码，即可在两分钟内创建个性化语音智能体。
 
-不写一行代码，两分钟内创建个性化的语音智能体。
+今天，我们发布 Voice Agent Builder 测试版。这是一个无代码平台，用于在 [Grok Voice](https://x.ai/news/grok-voice-think-fast-1) 上配置面向实际业务的语音智能体。
 
-Try It Free
+它面向需要大规模部署语音智能体，但不希望从头搭建周边技术栈的运营者和开发者。平台集中提供电话接入、知识检索、工具、安全限制、MCP 和可观测性。使用者也可以保留独立的现有基础设施，通过 SIP 接入已有号码，连接自己的 API 和 MCP 服务器，或使用 WebSocket 接入自有客户端。
 
-Explore Voice Agents
+多数语音系统由语音转文字、语言模型及文本转语音三个 API 串联组成，常常由不同供应商托管。每一次中转都会增加成本、延迟和潜在故障。Voice Agent Builder 则为 Grok Voice 的端到端语音系统提供统一界面，与模型紧密集成，而非将三个组件拼接在一起。
 
-今天，我们宣布 Voice Agent Builder 进入 beta：一个无代码平台，用于在 [Grok Voice](https://x.ai/news/grok-voice-think-fast-1) 上配置生产级语音智能体。
+[完整语音智能体创建演示](https://data.x.ai/releases/voice/agent-builder/builder-demo.mp4)
 
-它面向需要高并发生产语音智能体、又不想从零搭建周边技术栈的运营者与开发者。开箱即得电话接入、知识检索、工具、护栏、MCP 和可观测性，全在一个地方。你也可以保留已有的东西：通过 SIP 带入现有号码，把工具接到你的 APIs 和 MCP 服务器，或通过 WebSocket 连接你自己的客户端。
+## [使用高难度真实通话训练](https://grok.com/news/grok-voice-agent-builder#trained-on-the-hardest-calls-we-could-find)
 
-多数语音技术栈是把三个 API 缝合起来的——speech-to-text、语言模型、text-to-speech——而且每一段常常由不同供应商托管。每一次跳转都增加成本、延迟和新的故障模式。Voice Agent Builder 是一个统一界面，背后是为 Grok Voice 专门构建的 speech-to-speech 通路——与模型紧耦合，而不是三段拼装。
+真实电话会遇到低质量通话音频、背景噪音、浓重口音、打断及中途改变主意的来电者。相关工作流程可能包含不明确的请求、几十个工具以及 25 种以上语言中的任意一种。
 
+我们基于这些通话训练 [Grok Voice](https://x.ai/news/grok-voice-think-fast-1)。τ-voice Bench 在相同条件下评估智能体。
 
+| 模型 | τ-voice Bench 全领域得分 |
+| --- | ---: |
+| Grok Voice 1.0 | 67.3% |
+| Gemini 3.1 Flash Live | 43.8% |
+| GPT Realtime 1.5 | 35.3% |
 
+## [两分钟创建智能体](https://grok.com/news/grok-voice-agent-builder#two-minutes-to-an-agent)
 
-## [用我们能找到的最难的通话来训练](https://x.ai/news/grok-voice-agent-builder#trained-on-the-hardest-calls-we-could-find)
+配置十分简单：用自然语言描述通话流程，附加业务文档、工具及安全限制，约两分钟便可创建可运行的智能体。
 
-真实通话伴随着低质量电话音频、背景噪音、重口音、插话，以及说话说到一半改主意的来电者。其背后的工作流含糊不清、横跨数十个工具，并可能发生在 25+ 种语言中的任一种里。
+### [学习你的业务知识](https://grok.com/news/grok-voice-agent-builder#teach-it-your-business)
 
-我们就是在这些真实通话上训练 [Grok Voice](https://x.ai/news/grok-voice-think-fast-1) 的。τ-voice Bench 在同样条件下衡量智能体。
+首先为智能体编写描述通话流程的提示词。模型可以实时推理，因此能够遵循较长指令并处理含糊的请求。
 
-τ-voice Bench Leaderboard
+智能体所需的知识来自**知识库**。用户可以上传纯文本、Markdown、Word、PowerPoint、Excel、HTML、JSON 等常见格式的文档，智能体会在通话中检索相关内容。文档通过集合（Collections）组织，可以在多个智能体间共享，避免将业务政策、产品规格及操作手册重复写入每条提示词。
 
-Grok Voice Think Fast 1.0
+### [执行实际操作](https://grok.com/news/grok-voice-agent-builder#take-action)
 
-67.3
+理解业务只完成了客服或销售通话的一半，智能体还需要执行操作，例如查询信息、修改记录、转接电话或在通话后跟进。
 
-%
+借助**工具和连接器**，预约智能体可以在 Google Calendar 或 Outlook Calendar 中预约，并通过邮件服务商发送确认；客服智能体可以通过 API 查询订单状态或在业务系统内申请退款。如果答案不在文档中，还可以搜索网页或 X 获取最新公开信息。工单可以在 Linear 或 Notion 中管理，文件可来自 Google Drive 或 OneDrive。
 
-Gemini 3.1 Flash Live
+如果来电者需要人工帮助，智能体可将电话转接至团队。任务完成后可以自然结束通话。通话期间，还会实时发出通知，让团队了解操作并在需要时介入。
 
-43.8
+官方展示的工具示例包括 `search_help_center`（查找帮助中心）和 `transfer_to_human`（转接人工）。
 
-%
+### [设置音色和电话号码](https://grok.com/news/grok-voice-agent-builder#give-it-a-voice-and-a-number)
 
-GPT Realtime 1.5
+智能体可以使用任意内置音色，或通过约两分钟的授权录音克隆品牌声音。每个账户包含一个免费电话号码，可用于首次测试及实际业务接入；直接 SIP 支持从主流电话服务商接入已有号码。也可以不使用电话，直接在浏览器中测试修改。
 
-35.3
+### [查看通话记录](https://grok.com/news/grok-voice-agent-builder#review-the-calls)
 
-%
+每通电话都会录音及转录，用户可以回放音频、阅读转录文本，并查看智能体调用了哪些工具。安全限制可禁止特定行为，例如复述支付卡号码或讨论提示词设定之外的话题。
 
-## [两分钟，一个智能体](https://x.ai/news/grok-voice-agent-builder#two-minutes-to-an-agent)
+## [费用](https://grok.com/news/grok-voice-agent-builder#what-it-costs)
 
-设置很简单：用平实语言描述通话应如何流转，然后附上你的文档、工具和护栏。大约两分钟，从零到一个可工作的智能体。
+xAI 主张定价简单透明。智能体按照 API 费率计费（公告发布时为[每分钟音频 0.08 美元](https://docs.grok.com/developers/pricing#voice-api-pricing)），已包含语音音色且不收取单独平台费。使用免费分配的电话号码通话，另收每分钟 0.01 美元。
 
-### [教会它你的业务](https://x.ai/news/grok-voice-agent-builder#teach-it-your-business)
+其他语音技术栈通常为识别、推理、合成及平台分别计费，每个组件拥有独立计量和价格。该平台旨在将计量方式简化，直接按通话量计算。
 
-智能体始于一条描述通话应该如何进行的提示词。模型实时推理，因此能遵循冗长的指令、处理含糊的请求。
+## [立即体验](https://grok.com/news/grok-voice-agent-builder#try-it)
 
-它*知道*的内容来自**知识库**。你上传常见格式的文档（纯文本、Markdown、Word、PowerPoint、Excel、HTML、JSON 等），智能体在通话中从中检索。文档按 **collections** 组织，你可以把它们挂到一个或多个智能体上并跨智能体共享——让政策、产品规格和 runbook 集中在一处，而不是贴进每一条提示词。
+与其看基准分数，语音智能体更适合通过实际听感判断。可以创建一个智能体，为其配置复杂工作流程，然后拨打电话体验。
 
-### [付诸行动](https://x.ai/news/grok-voice-agent-builder#take-action)
-
-懂业务只是客服或销售通话的一半。智能体还需要**行动**：查询、改记录、转接，或在对话结束后闭环。
-
-**Tools** 和 **connectors** 就是实现方式。在预约线路上，智能体可以在 Google Calendar 或 Outlook Calendar 里排预约，然后通过你的邮件服务商发送确认。在客服场景，API 请求可以查询订单状态，或在你的系统里发起退款。当答案不只在你的文档里时，网页搜索或 X 搜索可以拉取最新的公开信息。工单可以在 Linear 或 Notion 中管理，文件可以来自 Google Drive 或 OneDrive。
-
-如果来电者需要真人，智能体可以把通话转给你的团队。任务完成后，它能利落地结束通话。全程它还会发送实时通知，让你的团队看到智能体做了什么、必要时随时介入。
-
-search_help_center
-
-transfer_to_human
-
-### [给它一个声音和一个号码](https://x.ai/news/grok-voice-agent-builder#give-it-a-voice-and-a-number)
-
-智能体可以使用任意内建声音，或用约两分钟音频制作的你品牌声音的克隆。每个账户包含一个免费号码——从第一次测试通话到生产流量皆可用的号码——直接 SIP 则可从任何主流 telephony 服务商接入现有号码。你也可以不用电话，直接在浏览器里测试改动。
-
-### [复盘通话](https://x.ai/news/grok-voice-agent-builder#review-the-calls)
-
-每通电话都会录制并转录。你可以回放音频、阅读转录文本、查看智能体用了哪些工具。护栏为智能体不该做的事设定限制，比如复述卡号或谈论剧本之外的话题。
-
-## [成本几何](https://x.ai/news/grok-voice-agent-builder#what-it-costs)
-
-我们相信定价应当简单透明。智能体按我们的 API 费率计费（目前为[$0.08/分钟音频](https://docs.x.ai/developers/pricing#voice-api-pricing)），声音包含在内，不收单独的平台费。用免费分配的号码打电话，另加 $0.01/分钟。
-
-其他语音技术栈通常对每个组件单独计费（识别、推理、合成、平台），各有各的计量与价格。我们想要的，是少数几个可以乘上通话量的计量表，就这么简单。
-
-## [试一试](https://x.ai/news/grok-voice-agent-builder#try-it)
-
-语音智能体用耳朵判断比看基准更靠谱。搭一个，把你最难的工作流交给它，然后打个电话。
-
-Try It Free
-
-Explore Voice Agents
+[免费试用](https://console.x.ai/team/default/voice/agents?campaign=agent-builder-blog&builder=1&utm_source=website&utm_medium=referral&utm_campaign=agent-builder-blog) · [了解语音智能体](https://grok.com/product/voice)

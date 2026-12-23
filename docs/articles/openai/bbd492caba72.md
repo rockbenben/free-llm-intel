@@ -9,7 +9,7 @@ captured: 2026-11-14
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: f802953fcc32
+body_sha: 9bc5eb0d4447
 ---
 
 2026年11月5日
@@ -22,7 +22,7 @@ Cult.fit 正利用 Codex 帮助各职能团队开发工具、加快工作进度�
 
 ![炭灰色健身房橡胶纹理上的白色 Cult.fit 标志](https://images.ctfassets.net/kftzwdyauwt9/6qijtPjALtx93NzSitNuk5/6dda1b2310399c1bf47ad53a94479203/cultfit-hero-cover.png?w=3840&q=90&fm=webp)
 
-公司规模: 企业
+公司规模: 大型企业
 
 区域: 亚太地区与大洋洲
 

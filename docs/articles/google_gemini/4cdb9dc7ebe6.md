@@ -9,8 +9,10 @@ captured: 2026-10-10
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: 50b5a600ec35
+body_sha: e022f648058b
 ---
 
 **分辨率控制**：`video_config` 中的新 `resolution` 参数支持 `360p`、`720p`（默认）、`1080p` 和 `4k` 输出。
-1080p 和 4K 输出是通过纵向扩容生成的。
+1080p 和 4K 输出是通过画面超分辨率放大生成的。
+
+[官方变更记录（对应日期）](https://aistudio.google.com/docs/changelog#08-27-2026)

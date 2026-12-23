@@ -9,9 +9,8 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: c6333b1291ea
+body_sha: fd8ef035627e
 ---
-
 
 2024年9月12日
 
@@ -24,3 +23,7 @@ ChatGPT
 > “编写能够稳定运行且表现优异的代码需要付出巨大努力。而我认为现在真正令人兴奋的是，每个人都将能够编写出更多这样的代码。”
 
 Scott Wu，Cognition 首席执行官兼联合创始人
+
+## 原文视频
+
+[视频展示使用 OpenAI o1 进行编码的情况](https://player.vimeo.com/video/1008674191?h=3ba8b52246)

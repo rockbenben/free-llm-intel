@@ -9,16 +9,16 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: 409fc62c51b8
+body_sha: dbbd0eee6b31
 ---
 
 2026年8月26日
 
+[产品](https://openai.com/news/product-releases/)
 
 # 将 ChatGPT 教师版推广至更多美国学区
 
 与学区建立的新合作关系，让 10 多万名教育工作者和教职员工用上 ChatGPT 教师版
-
 
 2025 年，我们向近 15 万名教师和教职员工推出 ChatGPT 教师版，旨在为教育工作者提供一个安全的空间，让他们探索 AI、了解其适用场景，并参与塑造 AI 在教育中的应用方式。今天，我们将这项工作扩展至 20 个州的另外 55 个学校系统，让超过 10 万名教育工作者和教职员工用上 [ChatGPT 教师版](https://openai.com/index/chatgpt-for-teachers/)。
 
@@ -27,6 +27,8 @@ body_sha: 409fc62c51b8
 与此同时，我们还宣布了一项覆盖 16 个州、开行业先河的数据隐私协议。该协议为各学区提供统一框架，便于其根据学生数据隐私要求评估 ChatGPT 教师版，从而让学校系统更轻松、更一致地负责任采用 AI。
 
 我们始终秉持这样的理念：AI 应促进学习，而非让人走捷径；教育工作者应继续掌握 AI 如何影响课堂体验的主导权。本着这一原则，ChatGPT 教师版仍然仅面向管理人员、教职人员和教育工作者提供。ChatGPT 教师版将继续免费提供给经认证的美国 K–12 教育工作者，直至 2028 年 6 月。
+
+![标有合作机构所在地和编号区域集群的美国地图](https://images.ctfassets.net/kftzwdyauwt9/7cK7fq6SjESVybJQjvCY4o/969e1b178e52bb32b702fae157dfd180/image2.png?w=3840&q=90&fm=webp)
 
 *在全国范围负责任地采用：遍布美国的 ChatGPT 教师版学区合作伙伴*
 
@@ -52,7 +54,7 @@ OpenAI 教育副总裁 Leah Belsky 表示：“教育一直在帮助年轻人为
 
 Lynwood Unified 学区是首批加入 OpenAI 首个 K–12 合作群体的学区之一。他们的愿景十分明确：将 AI 视为公平议题，优先保护隐私，并为教育工作者提供负责任探索 AI 所需的支持。通过初期培训以及持续与同行交流学习的空间，教职人员正变得更有信心，并开始用 AI 改进教学。这些经验也有助于教育工作者形成有充分依据的观点，以便在学生提出 AI 相关问题时给予指导。
 
-1 条/ 共 5 条
+1/5
 
 > “与 OpenAI 合作，让我们能够将每一位教职员工纳入同一个受保护的环境。我们为所有人提供了培训 — 从图书管理员和维护人员，到总机接线员和校长秘书 — 不仅教他们如何在工作中使用 ChatGPT，也让他们帮助学生思考如何确保人员始终参与决策过程。”
 
@@ -88,6 +90,8 @@ Rob Dickson，Wichita Public Schools 首席信息官
 
 我们还通过 OpenAI Academy、与各学区的合作，以及同美国教师联合会 (American Federation of Teachers) 共同开展的全国 AI 教学学院项目持续提供培训。后者是一项为期五年的计划，旨在帮助 40 万名 K–12 教育工作者掌握实用的 AI 技能。
 
+![教育工作者参加 AI 技能交流活动，在研讨桌旁举手](https://images.ctfassets.net/kftzwdyauwt9/2VJXzaOyi5V0CyxRaIDvqx/bbae8fddf5c4347c91475b4103130fc2/image1.jpg?w=3840&q=90&fm=webp)
+
 教育工作者参加 AI 技能交流活动。
 
 今年夏天，超过 1,600 名教师、管理人员和学区负责人参加了由 OpenAI Academy 主办、并与沃尔顿家族基金会 (Walton Family Foundation) 合作开展的实操型 [AI 技能交流活动](https://openai.com/index/k-12-educators-practical-skills/)。教师与其同行及 OpenAI 导师一道解决他们熟悉的挑战，从针对不同学员调整课程、家校沟通，到理解学区指南和减少行政工作。
@@ -99,3 +103,7 @@ Rob Dickson，Wichita Public Schools 首席信息官
 只有由教师引领，AI 才能在教育中发挥最佳作用。我们的目标正是为他们提供所需的工具、信任、培训和话语权。
 
 新加入的学区合作伙伴包括：Abilene Independent School District (TX)、Adlai E. Stevenson High School District 125 (IL)、Baltimore City Public Schools (MD)、Boise School District (ID)、Clarkstown Central School District (NY)、El Dorado County Office of Education (CA)、Epic Charter Schools (OK)、Flagler Schools (FL)、Fort Worth Independent School District (TX)、Frisco Independent School District (TX)、Humble Independent School District (TX)、Kern High School District (CA)、Killeen Independent School District (TX)、Laramie County School District 1 (WY)、Lewisville Independent School District (TX)、Los Angeles County Office of Education (CA)、Needham Public Schools (MA)、New Trier Township High School District 203 (IL)、Northside Independent School District (TX)、Oakland Schools (MI)、Orange County Department of Education (CA)、Orange County Public Schools (FL)、Pocantico Hills Central School District (NY)、Rye Country Day School (NY)、Santa Cruz County Office of Education (CA)、Sarasota County Schools (FL)、St. Vrain Valley Schools (CO)、Township High School District 211 (IL)、Ventura Unified School District (CA)、Virginia Beach City Public Schools (VA)、Westminster Public Schools (CO)
+
+## 原文视频
+
+[Lynwood Unified 学区的教育工作者讨论如何使用 ChatGPT 教师版。](https://player.vimeo.com/video/1221302223?h=18b4bc322a)

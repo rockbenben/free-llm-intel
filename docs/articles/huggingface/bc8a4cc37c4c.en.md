@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 5adda2b51d49
+body_sha: 2f7c020499d4
 ---
 
 # The Reformer - Pushing the limits of language modeling
@@ -645,41 +645,21 @@ Reformer-Axial-Pos-Embeddings        8              512             447
 
 It can be seen that using axial positional embeddings reduces the memory requirement to approximately half in the case of `google/reformer-crime-and-punishment`.
 
-## Models mentioned in this article 1
 
-More Articles from our Blog
 
-nlp
 
-community
 
-research
 
-## Introducing the Ettin Reranker Family
 
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6317233cc92fd6fee317e030/cJHSvvimr1kqgQfHOjO5n.png)
 
-58
 
-May 19, 2026
 
-nlp
 
-evaluation
 
-retrieval
 
-## Introducing RTEB: A New Standard for Retrieval Evaluation
 
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/61f33092a92c9a858b654991/jFRUSeZ6DnI27dlCAQRHq.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/5ff5943752c26e9bc240bada/Exyzf3C_gJ2KdsL4K5_cq.png)
-- ![](https://huggingface.co/avatars/7a4067accdd1005f78c3c4adad3ee0a5.svg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/64cc0e80a257a3212c0c4b24/wqs6WZN8-3OQthcnQXgN7.png)
-- +2
 
-149
 
-October 1, 2025
 
 ### Community
 
@@ -696,13 +676,3 @@ Jan 22
 
 
 This comment has been hidden (marked as Spam)
-
-
-
-
-
-
-
-
-
-## Models mentioned in this article 1

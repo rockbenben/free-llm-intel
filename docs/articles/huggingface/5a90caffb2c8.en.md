@@ -8,9 +8,8 @@ lang: en
 captured: 2026-11-07
 extractor: readability-v1
 status: ok
-body_sha: 1d4b9b5a5554
+body_sha: 2c9a9c9ade85
 ---
-
 
 # ToyBlocks: A controlled world for robot learning and evaluation
 
@@ -167,29 +166,17 @@ Other directions for ToyBlocks include bimanual (two-arm) manipulation and dexte
 
 With ToyBlocks, we want to advance the science of robot learning toward a future where robots can reliably apply what they've learned to unfamiliar tasks and environments. We encourage the research community to explore ToyBlocks for their own investigations and even as a basis to build their own FoundationWorlds.
 
-## Models mentioned in this article 2
 
-## Datasets mentioned in this article 1
 
-## Collections mentioned in this article 1
 
-More from this author
 
-## StateBench: Testing how language models track state changes over long documents
 
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png)
 
-18
 
-November 3, 2026
 
-## Can we trust LLMs to judge whether a research idea is novel?
 
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png)
 
-18
 
-October 27, 2026
 
 ### Community
 
@@ -208,15 +195,3 @@ wookute221
 about 7 hours ago
 
 selona I love the concept, id like to see practical applications how can we encorporate AI into PLCs and OBD systems retrofit extant applications niche revenue
-
-
-
-
-
-
-
-## Models mentioned in this article 2
-
-## Datasets mentioned in this article 1
-
-## Collections mentioned in this article 1

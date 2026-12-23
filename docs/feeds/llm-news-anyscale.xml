@@ -4745,7 +4745,7 @@ def train_loop_per_worker(config: dict):
 10    max_retries=5,
 11    failed_task_queue_name=&quot;failed_tasks&quot;,
 12)</code></pre>
-<ol><li>定义你的任务处理逻辑——在这里编写业务逻辑，也可组合动态推理图。</li></ol>
+<ol start="2"><li>定义你的任务处理逻辑——在这里编写业务逻辑，也可组合动态推理图。</li></ol>
 <pre><code>1from ray import serve
 2from ray.serve.task_consumer import task_consumer
 3
@@ -4755,7 +4755,7 @@ def train_loop_per_worker(config: dict):
 7    @task_handler(name=&quot;process_request&quot;)
 8    def process_request(self, data): 
 9        return f&quot;processed: {data}&quot;</code></pre>
-<ol><li>定义一个 ingress deployment 用于提交任务与获取状态</li></ol>
+<ol start="3"><li>定义一个 ingress deployment 用于提交任务与获取状态</li></ol>
 <pre><code>1from fastapi import FastAPI
 2from ray import serve
 3from ray.serve.task_consumer import instantiate_adapter_from_config
@@ -4795,7 +4795,7 @@ def train_loop_per_worker(config: dict):
 4class MyDeployment:
 5    def record_routing_stats(self) -&gt; Dict[str, float]:
 6        return {&quot;throughput&quot;: 100}</code></pre>
-<ol><li>实现你自己的 RequestRouter 子类并重写 choose_replicas()。</li></ol>
+<ol start="2"><li>实现你自己的 RequestRouter 子类并重写 choose_replicas()。</li></ol>
 <pre><code>1from ray.serve.request_router import (
 2    PendingRequest,
 3    RequestRouter,
@@ -4814,7 +4814,7 @@ def train_loop_per_worker(config: dict):
 16
 17    def on_request_routed(...):
 18        print(&quot;on_request_routed callback is called!!&quot;)</code></pre>
-<ol><li>把自定义路由器挂到你的 Serve deployment 上</li></ol>
+<ol start="3"><li>把自定义路由器挂到你的 Serve deployment 上</li></ol>
 <pre><code>1from ray import serve
 2from ray.serve.config import RequestRouterConfig
 3
@@ -4843,7 +4843,7 @@ def train_loop_per_worker(config: dict):
 4class MyDeployment:
 5    def record_autoscaling_stats(self) -&gt; Dict[str, float]:
 6        return {&quot;custom_metric&quot;: 100}</code></pre>
-<ol><li>用来自 deployment、Prometheus 指标或外部来源的数据编写你的自定义扩缩策略</li></ol>
+<ol start="2"><li>用来自 deployment、Prometheus 指标或外部来源的数据编写你的自定义扩缩策略</li></ol>
 <pre><code>1from ray.serve.config import AutoscalingContext
 2from ray.serve._private.common import DeploymentID
 3
@@ -4851,7 +4851,7 @@ def train_loop_per_worker(config: dict):
 5    ctxs: Dict[DeploymentId, AutoscalingContext]
 6) -&gt; Tuple[Dict[DeploymentId, int], Dict]:
 7    pass</code></pre>
-<ol><li>把自定义策略加入 serve YAML</li></ol>
+<ol start="3"><li>把自定义策略加入 serve YAML</li></ol>
 <pre><code>1applications:
 2  - name: MyApp
 3    import_path: app:api

@@ -8,22 +8,10 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: cf8c20abc48c
+body_sha: e7bf793ab5d2
 ---
 
 # Case Study: Millisecond Latency using Hugging Face Infinity and modern CPUs
-
-					January 13, 2022
-
-
-
-
-
-
-
-
-
-
 
 December 2022 Update: Infinity is no longer offered by Hugging Face as a commercial inference solution. To deploy and accelerate your models, we recommend the following new solutions:
 
@@ -130,6 +118,8 @@ Figure 3. Throughput: Infinity vs Transformers
 | 384 | 17 req/sec | 5 req/sec | +340% |
 | 512 | 12 req/sec | 4 req/sec | +300% |
 
+*Archive note: the original table labels the throughput ratio with a plus sign. For example, 248/49 is about 506% of the baseline (about 406% higher). The published values are retained.*
+
 ### Latency
 
 Below, you can find the latency results for an experiment running Hugging Face Infinity on 2 Physical Cores with Batch Size 1. It is remarkable to see how robust and constant Infinity is, with minimal deviation for p95, p99, or p100 (max latency). This result is confirmed for other experiments as well in the benchmark.
@@ -157,5 +147,3 @@ If you are interested in trying out Hugging Face Infinity sign up for your trial
 - [DistilBERT paper](https://arxiv.org/abs/1910.01108)
 - [DistilBERT model](https://huggingface.co/bhadresh-savani/distilbert-base-uncased-emotion)
 - [🤗 Infinity: CPU Ice-Lake Benchmark](https://docs.google.com/spreadsheets/d/1GWFb7L967vZtAS1yHhyTOZK1y-ZhdWUFqovv7-73Plg/edit?usp=sharing)
-
-### Community

@@ -9,16 +9,14 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: 13b2c96c010a
+body_sha: 440112988d53
 ---
 
 2026年8月10日
 
-
 # ChatGPT Business 即将推出高级席位
 
 获得 5 倍用量，不受五小时用量限制，并可灵活地为每位团队成员配置适合其工作的席位。
-
 
 *2026 年 8 月 25 日更新：高级席位现已在 ChatGPT Business 上线。首次添加高级席位可获得工作空间额度的优惠活动已结束。*[*了解更多*](https://help.openai.com/articles/8792536)*关于 ChatGPT Business 高级席位的信息，或者*[*开始使用*](https://chatgpt.com/pricing/?type=team)*。*
 

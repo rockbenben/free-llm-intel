@@ -8,22 +8,10 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: d06b0834ed2f
+body_sha: d6955c3420ca
 ---
 
 # Exploring Quantization Backends in Diffusers
-
-					May 21, 2025
-
-
-
-
-
-
-
-
-
-
 
 Large diffusion models like Flux (a flow-based text-to-image generation model) can create stunning images, but their size can be a hurdle, demanding significant memory and compute resources. Quantization offers a powerful solution, shrinking these models to make them more accessible without drastically compromising performance. But the big question always is: can you actually tell the difference in the final image?
 
@@ -64,6 +52,7 @@ prompts = [
 
 | BF16 | BnB 4-bit | BnB 8-bit |
 | --- | --- | --- |
+| [![Flux-dev output with BF16: Baroque, Futurist, Noir styles](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/quantization-backends-diffusers/combined_flux-dev_bf16_combined.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/quantization-backends-diffusers/combined_flux-dev_bf16_combined.png) | [![Flux-dev output with BnB 4-bit: Baroque, Futurist, Noir styles](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/quantization-backends-diffusers/combined_flux-dev_bnb_4bit_combined.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/quantization-backends-diffusers/combined_flux-dev_bnb_4bit_combined.png) | [![Flux-dev output with BnB 8-bit: Baroque, Futurist, Noir styles](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/quantization-backends-diffusers/combined_flux-dev_bnb_8bit_combined.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/quantization-backends-diffusers/combined_flux-dev_bnb_8bit_combined.png) |
 | *Visual comparison of Flux-dev model outputs using BF16 (left), BnB 4-bit (center), and BnB 8-bit (right) quantization. (Click on an image to zoom) * |  |  |
 
 | Precision | Memory after loading | Peak memory | Inference time |
@@ -131,6 +120,7 @@ For more information check out the [bitsandbytes docs](https://huggingface.co/do
 
 | int4_weight_only | int8_weight_only | float8_weight_only |
 | --- | --- | --- |
+| [![torchao int4_weight_only Output](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/quantization-backends-diffusers/combined_flux-dev_torchao_4bit_combined.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/quantization-backends-diffusers/combined_flux-dev_torchao_4bit_combined.png) | [![torchao int8_weight_only Output](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/quantization-backends-diffusers/combined_flux-dev_torchao_8bit_combined.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/quantization-backends-diffusers/combined_flux-dev_torchao_8bit_combined.png) | [![torchao float8_weight_only Output](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/quantization-backends-diffusers/combined_flux-dev_torchao_fp8_combined.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/quantization-backends-diffusers/combined_flux-dev_torchao_fp8_combined.png) |
 | *Visual comparison of Flux-dev model outputs using torchao int4_weight_only (left), int8_weight_only (center), and float8_weight_only (right) quantization. (Click on an image to zoom)* |  |  |
 
 | torchao Precision | Memory after loading | Peak memory | Inference time |
@@ -195,6 +185,7 @@ For more information check out the [torchao docs](https://huggingface.co/docs/di
 
 | INT4 | INT8 | FP8 |
 | --- | --- | --- |
+| [![Quanto INT4 Output](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/quantization-backends-diffusers/combined_flux-dev_quanto_int4_combined.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/quantization-backends-diffusers/combined_flux-dev_quanto_int4_combined.png) | [![Quanto INT8 Output](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/quantization-backends-diffusers/combined_flux-dev_quanto_int8_combined.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/quantization-backends-diffusers/combined_flux-dev_quanto_int8_combined.png) | [![Quanto fp8 Output](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/quantization-backends-diffusers/combined_flux-dev_quanto_fp8_combined.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/quantization-backends-diffusers/combined_flux-dev_quanto_fp8_combined.png) |
 | *Visual comparison of Flux-dev model outputs using Quanto INT4 (left), INT8 (center), and FP8 (right) quantization. (Click on an image to zoom)* |  |  |
 
 | quanto Precision | Memory after loading | Peak memory | Inference time |
@@ -269,6 +260,7 @@ GGUF is a file format popular in the llama.cpp community for storing quantized m
 
 | Q2_k | Q4_1 | Q8_0 |
 | --- | --- | --- |
+| [![GGUF Q2_k Output](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/quantization-backends-diffusers/combined_flux-dev_gguf_Q2_k_combined.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/quantization-backends-diffusers/combined_flux-dev_gguf_Q2_k_combined.png) | [![GGUF Q4_1 Output](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/quantization-backends-diffusers/combined_flux-dev_gguf_Q4_1_combined.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/quantization-backends-diffusers/combined_flux-dev_gguf_Q4_1_combined.png) | [![GGUF Q8_0 Output](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/quantization-backends-diffusers/combined_flux-dev_gguf_Q8_0_combined.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/quantization-backends-diffusers/combined_flux-dev_gguf_Q8_0_combined.png) |
 | *Visual comparison of Flux-dev model outputs using GGUF Q2_k (left), Q4_1 (center), and Q8_0 (right) quantization. (Click on an image to zoom)* |  |  |
 
 | GGUF Precision | Memory after loading | Peak memory | Inference time |
@@ -310,6 +302,7 @@ FP8 Layerwise Casting is a memory optimization technique. It works by storing th
 
 | FP8 (e4m3) |
 | --- |
+| [![FP8 Layerwise Casting Output](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/quantization-backends-diffusers/combined_flux-dev_fp8_layerwise_casting_combined.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/quantization-backends-diffusers/combined_flux-dev_fp8_layerwise_casting_combined.png) |
 | *Visual output of Flux-dev model using FP8 Layerwise Casting (e4m3) quantization.* |
 
 | precision | Memory after loading | Peak memory | Inference time |
@@ -449,7 +442,7 @@ pipe = FluxPipeline.from_pretrained(
 | int8_weight_only | 17.020 GB | 22.473 GB | 8 seconds | ~851 seconds |
 | float8_weight_only | 17.016 GB | 22.115 GB | 8 seconds | ~545 seconds |
 
-Explore some benchmarking results here:
+Explore some benchmarking results here: [View the original benchmark dataset](https://huggingface.co/datasets/derekl35/diffusers-quantization-benchmarks/viewer/default/train)
 
 ## Ready to use quantized checkpoints
 
@@ -476,19 +469,4 @@ tolgacangoz
 
 Oct 25, 2025
 
-
 This comment has been hidden (marked as Resolved)
-
-
-
-
-
-
-
-
-
-## Models mentioned in this article 1
-
-## Spaces mentioned in this article 1
-
-## Collections mentioned in this article 1

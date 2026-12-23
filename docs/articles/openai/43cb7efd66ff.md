@@ -9,16 +9,16 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: 5b4a56fc62c7
+body_sha: b7be67f3830a
 ---
 
 2025年11月19日
 
+[研究](https://openai.com/news/research/)
 
 # 评估框架如何推动企业进入 AI 新篇章
 
 本指南旨在帮助企业领导者了解，评估框架 (eval) 如何将业务目标转化为稳定一致的成果。
-
 
 全球已有超过[一百万家企业⁠](https://openai.com/index/1-million-businesses-putting-ai-to-work/)正在利用人工智能提升效率并创造价值。但也有一些组织发现，结果并未达到预期。那么，差距究竟来自哪里？
 
@@ -31,6 +31,8 @@ OpenAI 也在内部应用人工智能来实现雄心勃勃的目标。其中一�
 本入门指南专为希望在组织中应用评估框架的企业领导者而准备。针对特定组织的工作流程或产品量身定制的情境评估框架，目前仍处于积极发展阶段，尚未形成统一的流程。因此，本文提供了一个在多种情境下都被证明有效的通用框架。我们预计这一领域将不断演进，并会出现更多针对特定业务场景和目标的框架。例如，一个面向消费者的前沿 AI 产品所需的评估框架，可能与基于标准操作流程的内部自动化评估框架完全不同。我们相信，本文所介绍的框架能够在这两种情况下都作为最佳实践的集合，并为你在构建符合组织需求的评估框架时提供有价值的参考。
 
 ## 评估框架的运作方式：界定 → 衡量 → 改进
+
+![图表标题为“评估框架博客”，展示了评估组件和流程的流向。背景为浅色，彩色方块和箭头用来表示模型评估逻辑。](https://images.ctfassets.net/kftzwdyauwt9/5NnfoyNbQcCkWHbaqG8bMS/d0a168d37e76d73168878675a4d20b1e/Eval_Blog_Diagram_Desktop_Light.svg?w=3840&q=90)
 
 ### 1. 界定：确定“优秀”的标准
 
@@ -78,11 +80,6 @@ OpenAI 也在内部应用人工智能来实现雄心勃勃的目标。其中一�
 
 不要只是期待“优秀”。要界定它，衡量它，并不断改进以实现它。
 
-- [2025 年](https://openai.com/news/?tags=2025)
-
-
-
-
 ## 脚注
 
-- 1 如果你希望支持我们构建下一代 AI 模型的工作，我们诚邀你参与 [GDPVal⁠](https://openai.com/index/gdpval/)，这是我们最新的基准，用于衡量 AI 模型在实际任务中的表现。如果你是行业专家并有兴趣参与 GDPVal，请 [在此处提交意向⁠](https://openai.com/form/real-world-knowledge-work/)。如果你是与 OpenAI 合作的客户，并希望在未来的 GDPVal 轮次中参与，请[在此表达意向⁠](https://openai.com/form/gdpval-customer-contribution/)。
+1. 1 如果你希望支持我们构建下一代 AI 模型的工作，我们诚邀你参与 [GDPVal⁠](https://openai.com/index/gdpval/)，这是我们最新的基准，用于衡量 AI 模型在实际任务中的表现。如果你是行业专家并有兴趣参与 GDPVal，请 [在此处提交意向⁠](https://openai.com/form/real-world-knowledge-work/)。如果你是与 OpenAI 合作的客户，并希望在未来的 GDPVal 轮次中参与，请[在此表达意向⁠](https://openai.com/form/gdpval-customer-contribution/)。

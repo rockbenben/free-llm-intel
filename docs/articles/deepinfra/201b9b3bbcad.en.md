@@ -1,19 +1,15 @@
 ---
 vendor: deepinfra
 title: Tencent Hy4: Model Overview & API Guide (Hy4 and Hy4 Flash)
-original_title: 
+original_title: Tencent Hy4: Model Overview & API Guide (Hy4 and Hy4 Flash)
 url: https://deepinfra.com/blog/hy4-model-overview
 date: 2026-12-14
 lang: en
 captured: 2026-12-16
 extractor: readability-v1
 status: ok
-body_sha: 9dcf954a923f
+body_sha: 1fa5a5b331a8
 ---
-
-# Tencent Hy4: Model Overview & API Guide (Hy4 and Hy4 Flash)
-
-Published on 2026.12.14 by DeepInfra
 
 ![Tencent Hy4: Model Overview & API Guide (Hy4 and Hy4 Flash)](https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/12/hy4-model-overview-header.png)
 
@@ -139,7 +135,7 @@ response = client.chat.completions.create(
 )
 
 for call in response.choices[0].message.tool_calls or []:
-    print(call.function.name, json.loads(call.function.arguments))  # run the tool, then send back a "tool" messagecopy
+    print(call.function.name, json.loads(call.function.arguments))  # run the tool, then send back a "tool" message
 ```
 
 ### Python: image input with Hy4
@@ -160,7 +156,7 @@ chart = client.chat.completions.create(
     max_tokens=8192,
 )
 
-print(chart.choices[0].message.content)copy
+print(chart.choices[0].message.content)
 ```
 
 Send one image per request; for several charts, split them across requests or combine them into one image.
@@ -179,7 +175,7 @@ extraction = client.chat.completions.create(
 )
 
 print(extraction.choices[0].message.content)
-print(extraction.usage)copy
+print(extraction.usage)
 ```
 
 Switching between the two models is a one-line change to `model`, which makes it easy to test whether Flash is good enough for a given step.
@@ -202,13 +198,3 @@ On DeepInfra both run at fp8 with zero data retention and up to 131,072 output t
 - **Route by difficulty.** Use Flash with reasoning off for extraction and formatting, and Hy4 with reasoning on for long-horizon coding and analysis.
 - **Compare precision options.** Both run at FP8 on DeepInfra; see how providers compare in our guide to [FP8 and dedicated inference endpoints](https://deepinfra.com/blog/fp8-dedicated-inference-endpoints).
 - **More on Hy4:** [Hy4 and Hy4 Flash on DeepInfra](https://deepinfra.com/blog/hy4-deepinfra)
-
-Related articles
-
-[![Best Models for OpenClaw: Top Picks for Agentic Workloads](https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/04/best-models.png)](https://deepinfra.com/blog/best-models-openclaw-agentic-workloads)[Best Models for OpenClaw: Top Picks for Agentic Workloads](https://deepinfra.com/blog/best-models-openclaw-agentic-workloads)<p>When you configure OpenClaw for the first time, the model picker looks like a minor config detail. It isn&#8217;t. The model you connect decides whether your agents complete tasks reliably or fall apart halfway through a multi-step workflow. It sets what you pay per completed job, not just per token. And it determines whether your [&hellip;]</p>
-
-[![GLM-4.7-Flash API Benchmarks: Latency, Throughput & Cost](https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/04/API-performance-benchmarking-in-action_resized.webp)](https://deepinfra.com/blog/glm-4-7-flash-api-benchmarks)[GLM-4.7-Flash API Benchmarks: Latency, Throughput & Cost](https://deepinfra.com/blog/glm-4-7-flash-api-benchmarks)<p>About GLM-4.7-Flash GLM-4.7-Flash is Z.AI&#8217;s open-weights reasoning model released in January 2026. Built on a Mixture-of-Experts (MoE) Transformer architecture, it features 30 billion total parameters with only ~3 billion active per inference — making it exceptionally efficient for its capability class. The model is designed as a lightweight, cost-effective alternative to Z.AI&#8217;s flagship GLM-4.7, optimized [&hellip;]</p>
-
-[![Build a RAG App With DeepInfra and LangChain](https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/07/rag-app.png)](https://deepinfra.com/blog/building-a-rag-application)[Build a RAG App With DeepInfra and LangChain](https://deepinfra.com/blog/building-a-rag-application)<p>Ask a base language model about your company&#8217;s refund policy and it will answer with confidence, fluency, and no idea what your policy actually says. The facts live in your PDFs, your internal wiki, and your ticket history, none of which the model has ever seen during training. Retrieval-augmented generation closes that gap by fetching [&hellip;]</p>
-
-[View all](https://deepinfra.com/blog)

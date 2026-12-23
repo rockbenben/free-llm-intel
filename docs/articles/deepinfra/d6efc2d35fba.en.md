@@ -1,21 +1,19 @@
 ---
 vendor: deepinfra
 title: MiMo-V2.6-Pro: Model Documentation & Integration Guide
-original_title: 
+original_title: MiMo-V2.6-Pro: Model Documentation & Integration Guide
 url: https://deepinfra.com/blog/mimo-v2-6-pro-model-documentation-integration-guide
 date: 2026-11-04
 lang: en
 captured: 2026-11-05
 extractor: readability-v1
 status: ok
-body_sha: 662f720a6849
+body_sha: f9d7d223aff2
 ---
 
-# MiMo-V2.6-Pro: Model Documentation & Integration Guide
-
-Published on 2026.11.04 by DeepInfra
-
 ![MiMo-V2.6-Pro: Model Documentation & Integration Guide](https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/10/MiMo-V2.6-Pro-Integration-Guide.png)
+
+*Updated November 2026.*
 
 [MiMo-V2.6-Pro](https://deepinfra.com/XiaomiMiMo/MiMo-V2.6-Pro) is a flagship sparse Mixture-of-Experts (MoE) model built for omnimodal intelligence and autonomous agentic workflows. It has 1.02 trillion total parameters, with 42 billion activated during inference, and is natively built to process text, image, video, and audio within a single, unified architecture.
 
@@ -68,6 +66,22 @@ To keep inference fast despite its scale, MiMo-V2.6-Pro uses several architectur
 - Multi-Token Prediction (MTP): A 5-layer speculative decoder predicts up to 7 tokens per forward pass, improving throughput.
 - Speculative decoding: An EAGLE-style algorithm verifies multiple tokens in parallel to reduce latency.
 
+## MiMo-V2.6-Flash: The Lighter Option
+
+[MiMo-V2.6-Flash](https://deepinfra.com/XiaomiMiMo/MiMo-V2.6-Flash) is the efficiency-balanced model in the same V2.6 series. It is a sparse MoE with 309 billion total parameters and 15 billion active, trained with the same mixed reinforcement learning recipe, and it keeps the 1,048,576-token context window and the text, image, video and audio inputs. On DeepInfra it costs $0.14 per 1M input tokens and $0.28 per 1M output tokens, about 64% less than MiMo-V2.6-Pro and the same as Xiaomi’s own API.
+
+Xiaomi’s vendor-reported results put Flash within a few points of Pro on most coding and agent benchmarks:
+
+| **Benchmark (Category)** | **MiMo-V2.6-Pro** | **MiMo-V2.6-Flash** |
+| --- | --- | --- |
+| DeepSWE v1.1 (Coding) | 71.9 | 67.9 |
+| AutomationBench v1.0.6 (General Agent) | 53.1 | 52.3 |
+| Terminal Bench 2.1 (Terminal/OS) | 89.9 | 87.6 |
+| CyberGym (Cybersecurity) | 94.0 | 95.1 |
+| ExploitBench (Cybersecurity) | 47.9 | 25.3 |
+
+The gap is widest on offensive-security work such as ExploitBench, so keep Pro for exploit analysis and the hardest long-horizon runs, and use Flash for high-volume agent steps where cost matters most. Independently, [Artificial Analysis](https://artificialanalysis.ai/models/mimo-v2-6-flash/providers) scores Flash 27 on its Intelligence Index against 30 for Pro, and measured a 0.0% error rate on DeepInfra’s Flash endpoint. To switch, change the model string in the examples below to `XiaomiMiMo/MiMo-V2.6-Flash`.
+
 ## Getting Started with the API
 
 The MiMo-V2.6-Pro API uses standard [OpenAI-compatible HTTP POST endpoints](https://docs.deepinfra.com/quickstart), so it integrates easily into existing workflows.
@@ -76,13 +90,14 @@ The MiMo-V2.6-Pro API uses standard [OpenAI-compatible HTTP POST endpoints](http
 
 Requests require an API key passed via the standard HTTP Authorization header.
 
-| Authorization: Bearer <YOUR_API_KEY>Content-Type: application/json |
-| --- |
+`Authorization: Bearer <YOUR_API_KEY>`
+
+`Content-Type: application/json`
 
 ### API Endpoints
 
 - Hosted (DeepInfra): https://api.deepinfra.com/v1/openai/chat/completions
-- Self-hosted (SGLang/vLLM): http://<host>:<port>/v1/chat/completions
+- Self-hosted (SGLang/vLLM): `http://<host>:<port>/v1/chat/completions`
 - Model identifiers: XiaomiMiMo/MiMo-V2.6-Pro or XiaomiMiMo/MiMo-V2.6-Pro-RL, listed alongside every other hosted model in the [DeepInfra model catalog](https://docs.deepinfra.com/models)
 
 ### Implementation Example (Python)
@@ -90,19 +105,19 @@ Requests require an API key passed via the standard HTTP Authorization header.
 ```
 import os
 import requests
- 
+
 api_key = os.environ.get("DEEPINFRA_API_KEY")
 url = "https://api.deepinfra.com/v1/openai/chat/completions"
- 
+
 payload = {
     "model": "XiaomiMiMo/MiMo-V2.6-Pro",
     "messages": [{"role": "user", "content": "Explain the role of sparse MoE in LLMs."}],
     "temperature": 1.0,
     "top_p": 0.95
 }
- 
+
 response = requests.post(url, headers={"Authorization": f"Bearer {api_key}"}, json=payload)
-print(response.json())copy
+print(response.json())
 ```
 
 ### Common Parameters
@@ -116,28 +131,18 @@ print(response.json())copy
 
 ## Pricing and Usage
 
-Pricing scales with consumption and is billed per 1 million tokens, with a substantial [discount on cached input tokens](https://docs.deepinfra.com/chat/prompt-caching). Full current rates for MiMo-V2.6-Pro and every other hosted model are on the [DeepInfra pricing page](https://deepinfra.com/pricing).
+Pricing scales with consumption and is billed per 1 million tokens, with a substantial [discount on cached input tokens](https://docs.deepinfra.com/chat/prompt-caching). Full current rates for MiMo-V2.6-Pro and every other hosted model are on the [DeepInfra pricing page](https://deepinfra.com/pricing). For other hosts and platforms, see our guide to the [best MiMo-V2.6-Pro API providers](https://deepinfra.com/blog/best-mimo-v2-6-pro-api-providers).
 
 | **Model Variant** | **Input (cache miss)** | **Input (cache hit)** | **Output** |
 | --- | --- | --- | --- |
-| MiMo-V2.6-Pro | $0.435 / 1M tokens | $0.0036 / 1M tokens | $0.87 / 1M tokens |
-| Pro-UltraSpeed | $4.35 / 1M tokens | $0.036 / 1M tokens | $8.70 / 1M tokens |
+| MiMo-V2.6-Pro | $0.387 / 1M tokens (10% off $0.43) | $0.0032 / 1M tokens | $0.783 / 1M tokens (10% off $0.87) |
+| MiMo-V2.6-Flash | $0.14 / 1M tokens | $0.0028 / 1M tokens | $0.28 / 1M tokens |
 
 - Usage-based billing: Pricing scales directly with consumption, billed per 1 million tokens.
-- UltraSpeed mode: Available via MiMo Desktop and API, offering substantially faster output speed for real-time interactions. Confirm current throughput figures for your workload, as serving-mode performance can vary by provider.
+- UltraSpeed mode: Xiaomi offers a faster Pro-UltraSpeed serving mode through MiMo Desktop and Xiaomi’s own API, priced separately. It is not available on DeepInfra.
 
 ## Conclusion
 
 MiMo-V2.6-Pro combines a trillion-parameter MoE architecture with native omnimodal support and a 1M-token context window, giving developers the building blocks for long-horizon agentic applications and security tooling. Whether the workload is complex software engineering or advanced scientific research, MiMo-V2.6-Pro is built for reasoning depth and throughput at production scale.
 
 For a deeper look at how it compares to other recent releases on cost and benchmarks, see our coverage of [DeepSeek V4 Pro’s pricing and providers](https://deepinfra.com/blog/deepseek-v4-pro-pricing-guide-2026-providers-cost-analysis). For further technical detail, refer to the MiMo-V2.6 technical report or the developer community on Discord and Telegram.
-
-Related articles
-
-[![GLM-5.3-Flash Documentation & Integration Guide](https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/09/glm-5.3-flash-docs.png)](https://deepinfra.com/blog/glm-5-3-flash-documentation-integration-guide)[GLM-5.3-Flash Documentation & Integration Guide](https://deepinfra.com/blog/glm-5-3-flash-documentation-integration-guide)<p>GLM-5.3-Flash is a frontier-class, natively multimodal model developed by Z.ai and hosted on DeepInfra. It uses a Mixture-of-Experts (MoE) architecture with 320 billion total parameters, of which only 18 billion are active during inference. The model is built for complex, long-horizon tasks — advanced software engineering, agentic workflows, and multimodal reasoning — with a context [&hellip;]</p>
-
-[![GLM-5.1 API Benchmarks: Latency, Throughput & Cost](https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/05/glm-5.1-cost.png)](https://deepinfra.com/blog/glm-5-1-api-benchmarks-latency-throughput-cost)[GLM-5.1 API Benchmarks: Latency, Throughput & Cost](https://deepinfra.com/blog/glm-5-1-api-benchmarks-latency-throughput-cost)<p>Z.ai&#8217;s GLM-5.1 is an April 2026 open-weight reasoning model built for long-horizon agentic engineering — and accessing it effectively means navigating a real spread of provider options. Across 10 benchmarked API providers, blended pricing ranges from $0.74 to $1.70 per 1M tokens, output speed from 33.8 to 175.2 t/s, and the fastest provider is 5.2x [&hellip;]</p>
-
-[![Compare Llama2 vs OpenAI models for FREE.](https://deepinfra.com/blog/llama-boxer.webp)](https://deepinfra.com/blog/compare-models)[Compare Llama2 vs OpenAI models for FREE.](https://deepinfra.com/blog/compare-models)At DeepInfra we host the best open source LLM models. We are always working hard to make our APIs simple and easy to use. Today we are excited to announce a very easy way to quickly try our models like Llama2 70b and [Mistral 7b](/mistralai/Mistral-7B-Instruc...
-
-[View all](https://deepinfra.com/blog)

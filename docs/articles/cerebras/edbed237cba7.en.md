@@ -8,16 +8,12 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: beb25bfb063a
+body_sha: c30565af1af7
 ---
 
-Sep 30 2026
+[Alec McLean](https://www.cerebras.ai/author/alec-mclean) · [Griffin Marge](https://www.cerebras.ai/author/griffin-marge)
 
-# How AlphaSense Uses Fast Inference to Make Agentic Research Interactive
-
-Alec McLean
-
-Griffin Marge
+![Cerebras and AlphaSense cover](https://cdn.sanity.io/images/e4qjo92p/production/83e174eb82ab5f6dd685a8f2e2c131997b7d96ff-1310x737.png)
 
 **Cerebras:** Alec McLean and Griffin Marge
 
@@ -85,6 +81,8 @@ Cerebras accelerates the parts of this workflow that depend on many fast, repeat
 
 ### **Illustrative research workflow**
 
+![Illustrative research workflow](https://cdn.sanity.io/images/e4qjo92p/production/737a99398e3c39c21c14e6024dbc7735232826d7-1110x1389.png?auto=format&fit=max&q=75&w=1110)
+
 This is not intended to describe AlphaSense’s exact implementation. It illustrates the architectural pattern; use fast inference for repeated, latency-sensitive decisions in the orchestration and evidence layers, then reserve deeper reasoning for planning-heavy or synthesis-heavy steps where it creates the most user-visible value.
 
 ### **How latency shapes application architecture**
@@ -94,6 +92,8 @@ As the AlphaSense Generative Search team evaluated different architectures, it w
 Every interactive AI application operates within a finite response-time budget. For Generative Search, that budget must accommodate retrieval, orchestration, evidence evaluation, synthesis, networking, and every intermediate model call.
 
 The faster each individual model call becomes, the more architectural options fit within that same user experience.
+
+![Inference latency and architecture trade-offs](https://cdn.sanity.io/images/e4qjo92p/production/836eab859f307fa513d0c0efd105942449f69b36-1074x721.png?auto=format&fit=max&q=75&w=1074)
 
 For AlphaSense, this meant the architecture no longer had to treat every model call as an expensive resource. Instead, Generative Search could use fast, specialized model calls throughout the workflow, for intent classification, query generation, evidence scoring, and context selection, before reserving deeper reasoning for the final synthesis stage.
 

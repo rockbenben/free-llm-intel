@@ -1,19 +1,15 @@
 ---
 vendor: deepinfra
 title: Wan 3.0 API Benchmarks: Speed, Latency & Cost
-original_title: 
+original_title: Wan 3.0 API Benchmarks: Speed, Latency & Cost
 url: https://deepinfra.com/blog/wan-3-0-api-benchmarks
 date: 2026-10-21
 lang: en
 captured: 2026-10-22
 extractor: readability-v1
 status: ok
-body_sha: f9958bdb047d
+body_sha: bce3fd1eb7a7
 ---
-
-# Wan 3.0 API Benchmarks: Speed, Latency & Cost
-
-Published on 2026.10.21 by DeepInfra
 
 ![Wan 3.0 API Benchmarks: Speed, Latency & Cost](https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/10/api.png)
 
@@ -159,7 +155,7 @@ Yes, with Wan2.2. The Wan2.2 T2V A14B and TI2V 5B weights are on Hugging Face un
 
 ## **Conclusion**
 
-Choosing a Wan API provider means comparing price at your working resolution, the inputs you need, and how much operational data the provider publishes. Quality is set by the model, so the decision rests on those practical factors.
+Choosing a Wan API provider means comparing price at your working resolution, the inputs you need, and how much operational data the provider publishes. Quality is set by the model, so the decision rests on those practical factors. Our [guide to the best Wan 3.0 API providers](https://deepinfra.com/blog/best-api-providers-wan-3-0-integration) applies them provider by provider.
 
 - Choose DeepInfra for one API across Wan generations, 1080P final renders, and zero-retention data handling.
 - Choose Alibaba Cloud for first-party access, regional pricing, and a Prime tier.
@@ -167,13 +163,3 @@ Choosing a Wan API provider means comparing price at your working resolution, th
 - Choose fal or Atlas Cloud for a typed client or compliance listings.
 
 A similar comparison for language models covers [GLM-5.3 API providers](https://deepinfra.com/blog/best-glm-5-3-api-providers).
-
-Related articles
-
-[![MCP Servers Explained: A Practical Guide for Developers](https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/09/MCP-servers.png)](https://deepinfra.com/blog/mcp-servers-explained)[MCP Servers Explained: A Practical Guide for Developers](https://deepinfra.com/blog/mcp-servers-explained)<p>Giving an AI application access to a database, API, file system, or internal service sounds simple until you have to maintain the integration. You need to define what the model can access, describe operations, execute requests safely, return structured results, and handle authentication. You may need to repeat much of that work when another AI [&hellip;]</p>
-
-[![Kimi K3 vs Claude Opus 4.8 vs GPT-5.6 Sol: Practical AI Model Comparison](https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/07/kimi-closed-source.png)](https://deepinfra.com/blog/kimi-k3-vs-claude-opus-4-8-vs-gpt-5-6-sol)[Kimi K3 vs Claude Opus 4.8 vs GPT-5.6 Sol: Practical AI Model Comparison](https://deepinfra.com/blog/kimi-k3-vs-claude-opus-4-8-vs-gpt-5-6-sol)<p>What&#8217;s changed since this comparison first ran Two of the three models compared here have since been succeeded, and GPT-5.6 Sol&#8217;s pricing has changed materially. Three of the strongest models available on DeepInfra right now don’t separate cleanly by capability tier. Kimi K3 (available via DeepInfra), Claude Opus 4.8, and GPT-5.6 Sol all score within [&hellip;]</p>
-
-[![Best Qwen3.8-27B Inference Providers (2026)](https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/10/qwen3.8-27b-best-providers.png)](https://deepinfra.com/blog/best-qwen3-8-27b-inference-providers)[Best Qwen3.8-27B Inference Providers (2026)](https://deepinfra.com/blog/best-qwen3-8-27b-inference-providers)<p>Qwen3.8-27B has shifted the landscape of open-weight models. It strikes an exceptional balance between parameter count and reasoning capability: a 27-billion parameter model that is highly capable yet compact. It runs on a single 24GB card at 4-bit quantization, or a single 80GB card at full precision. Finding the right infrastructure to host, scale, or [&hellip;]</p>
-
-[View all](https://deepinfra.com/blog)

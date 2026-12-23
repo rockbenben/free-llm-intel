@@ -1,23 +1,21 @@
 ---
 vendor: deepinfra
 title: Why Open Models Get Faster Weeks After Launch
-original_title: 
+original_title: Why Open Models Get Faster Weeks After Launch
 url: https://deepinfra.com/blog/why-open-models-get-faster
 date: 2026-10-31
 lang: en
 captured: 2026-11-01
 extractor: readability-v1
 status: ok
-body_sha: 570cabed5996
+body_sha: d0e8b0403fcf
 ---
-
-# Why Open Models Get Faster Weeks After Launch
-
-Published on 2026.10.31 by Niklas
 
 ![Why Open Models Get Faster Weeks After Launch](https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/10/Why-New-Models-Get-Faster.png)
 
-[Qwen3.8-Flash-Next](https://deepinfra.com/Qwen/Qwen3.8-Flash) was released on August 26, 2026. The same day, SGLang announced day-0 support, built with the Qwen, NVIDIA and AMD teams, and shipped a dedicated container image. vLLM served the model from its own dedicated image while the architecture-support work was still being merged. llama.cpp, the engine most people use to run models on their own hardware, picked up initial support in version 0.4.0 with a release note saying optimization improvements were still pending.
+*Updated December 2026: Qwen4 has shipped. The first open Qwen4 model, Qwen4-35B-A3B, uses the architecture this article walks through, so the Qwen4 references below are now current.*
+
+Qwen3.8-Flash-Next was released on August 26, 2026. The same day, SGLang announced day-0 support, built with the Qwen, NVIDIA and AMD teams, and shipped a dedicated container image. vLLM served the model from its own dedicated image while the architecture-support work was still being merged. llama.cpp, the engine most people use to run models on their own hardware, picked up initial support in version 0.4.0 with a release note saying optimization improvements were still pending.
 
 Three engines, three different answers to the question “can it run this model?”, all given within the first week. Every one of them said yes. None of them was saying the model would run fast, or cheaply, or at the context lengths the model was designed for. That second part took longer, and by early September community builds were already reporting double-digit gains from patches that touched nothing but the new attention indexer.
 
@@ -41,7 +39,9 @@ Correctness comes first for good reason. A fast engine that returns subtly wrong
 
 Inference engines are built around assumptions about what a transformer looks like. A model that changes those assumptions needs engine changes, not just a new config file. Qwen3.8-Flash-Next is a good illustration because its changes touch nearly every part of the serving stack.
 
-The model has 125 billion parameters in its main body plus 51 billion in an n-gram embedding table, with only 6 billion parameters active per token. It uses 48 layers: 36 Gated DeltaNet layers that compress history into a fixed-size state, and 12 Qwen Sparse Attention layers that do precise retrieval over the full context. The [MoE layers](https://deepinfra.com/blog/mixture-of-experts-llm-economics-price-drop) route each token to 10 of 512 experts. Qwen describes it as an early preview of the architecture that will underpin Qwen4, much as Qwen3-Next previewed Qwen3.5.
+The model has 125 billion parameters in its main body plus 51 billion in an n-gram embedding table, with only 6 billion parameters active per token. It uses 48 layers: 36 Gated DeltaNet layers that compress history into a fixed-size state, and 12 Qwen Sparse Attention layers that do precise retrieval over the full context. The [MoE layers](https://deepinfra.com/blog/mixture-of-experts-llm-economics-price-drop) route each token to 10 of 512 experts. Qwen described it as an early preview of the architecture that would underpin Qwen4, much as Qwen3-Next previewed Qwen3.5.
+
+That architecture has since shipped. [Qwen4-35B-A3B](https://deepinfra.com/Qwen/Qwen4-35B-A3B), released in early December 2026 under Apache 2.0, is the first open Qwen4 model: 35 billion parameters with 3 billion active per token, plus a 20-billion-parameter n-gram embedding table and a 2-billion-parameter multi-token prediction module. It keeps the same three-to-one layout at a smaller scale (40 layers, three Gated DeltaNet layers for every Qwen Sparse Attention layer), routes each token to 8 of 256 experts plus one shared expert, and keeps the four-branch gated residual. For what that means for running it, see our [Qwen4 model overview](https://deepinfra.com/blog/qwen4-model-overview).
 
 ### A Hybrid Layout the Engine Has Never Scheduled
 
@@ -80,6 +80,8 @@ A normal decode step produces one token per pass through the full model. Specula
 Qwen3.8-Flash-Next ships with its own draft module (about 4 billion MTP parameters), but using it well requires engine support. SGLang’s team added a feature called IndexShare MTP: because the sparse indexer is expensive at long context, and the draft steps only move a few positions, the indexer selection from the first step is reused by the later ones. On four B200 GPUs with the NVFP4 checkpoint, they report 540 tokens per second at batch size one, with an average accept length of 3.3 tokens per verification step.
 
 The same story played out with [Google’s Gemma 4](https://deepinfra.com/blog/gemma-4-pricing-benchmarks-cost-scenarios). The family launched on April 2, 2026 with no speculative decoding assets, and Google released multi-token prediction drafters on May 5, reporting up to a 3x speedup with no change to outputs. That is a month, from the model’s own authors, for a technique the field already understood well.
+
+Qwen4-35B-A3B repeated the pattern within days. Its [Hugging Face card](https://huggingface.co/Qwen/Qwen4-35B-A3B) carries an update dated December 7, 2026, four days after the repository was created, saying the multi-token prediction module was updated to improve generation speed while the main model weights stayed unchanged.
 
 ### Lower-Precision Checkpoints
 
@@ -138,22 +140,12 @@ For teams running their own inference, the same logic applies to engine versions
 
 Faster is not guaranteed for every model or every user. Speculative decoding gains depend on how predictable the output is, and the 3.3 accept length above is a single benchmark configuration on specific hardware. The NVFP4 numbers apply only to Blackwell GPUs. The community fork numbers come from one person’s setup, measured on consumer-class hardware.
 
-Qwen3.8-Flash-Next is also an experimental preview. It is released under the Qwen Community License 1.0, not MIT, and Qwen’s own framing is that it previews the Qwen4 architecture. Previews can change, and engines sometimes deprioritize a design that does not become a mainstream family. The production Qwen3.8 Flash API, which carries the same family name, is the version most teams will actually build on.
+Qwen3.8-Flash-Next was an experimental preview, released under the Qwen Community License 1.0, not MIT. Previews can change, and engines sometimes deprioritize a design that does not become a mainstream family. This one did become one: Qwen4-35B-A3B carries the same architecture under plain Apache 2.0, and DeepInfra serves it at FP4 for $0.06 in and $0.36 out per million tokens as of December 14, 2026. The measurements in this article were still taken on the preview, which is a larger model with different layer and expert counts, so don’t read the specific numbers across to Qwen4.
 
 Finally, some of the early performance data comes from the engine teams themselves, who have every reason to show their work in a good light. Independent measurements, as they appear, are worth more.
 
 ## The Bottom Line
 
-A model’s launch day is the beginning of its serving story. New architectures arrive faster than inference engines can optimize for them, so the first version of support is built to be correct, and the fast version follows. Qwen3.8-Flash-Next shows how much sits in that gap: custom kernels for a sparse attention indexer, new memory management for a hybrid layout, fused operators for wider residual streams, an offload path for a table the size of a small language model, and a speculative decoding scheme that reuses index work across draft steps.
+A model’s launch day is the beginning of its serving story. New architectures arrive faster than inference engines can optimize for them, so the first version of support is built to be correct, and the fast version follows. Qwen3.8-Flash-Next shows how much sits in that gap: custom kernels for a sparse attention indexer, new memory management for a hybrid layout, fused operators for wider residual streams, an offload path for a table the size of a small language model, and a speculative decoding scheme that reuses index work across draft steps. Qwen4-35B-A3B, the first open model on that architecture, is now at the start of the same curve.
 
 For buyers, the practical conclusion is simple. Judge a new model on what it can do, and judge its speed and price on a schedule rather than a single day. The teams that re-measure at 30 days, test at their own context lengths and keep their routing flexible will capture the improvements as they arrive, and will not write off a good model because week one looked slow.
-
-Related articles
-
-[![Best API Providers for Wan 3.0 Integration](https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/10/integration.png)](https://deepinfra.com/blog/best-api-providers-wan-3-0-integration)[Best API Providers for Wan 3.0 Integration](https://deepinfra.com/blog/best-api-providers-wan-3-0-integration)<p>Wan3.0 is Alibaba&#8217;s all-in-one video generation model. It accepts text, images, video, audio, documents, and web pages, and it produces up to 30 seconds of 1080P video with synchronized audio. Production use raises practical questions. Video jobs run asynchronously, reference inputs can be large, and each provider exposes a different slice of the model&#8217;s features [&hellip;]</p>
-
-[![Kimi K2.6 API Benchmarks: Latency, TPS & Cost Analysis (2026)](https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/04/kimi-2.6-api-benchmark.webp)](https://deepinfra.com/blog/kimi-k2-6-api-benchmarks-latency-throughput-cost)[Kimi K2.6 API Benchmarks: Latency, TPS & Cost Analysis (2026)](https://deepinfra.com/blog/kimi-k2-6-api-benchmarks-latency-throughput-cost)<p>About Kimi K2.6 Kimi K2.6 is an open-source frontier model from Moonshot AI, released on April 20, 2026. It is a native multimodal agentic model built for long-horizon coding, autonomous execution, and swarm-based task orchestration. The model uses a Mixture-of-Experts (MoE) architecture with 1 trillion total parameters and 32 billion activated parameters per token, using [&hellip;]</p>
-
-[![GLM-5.1 Pricing Guide: API Cost Comparison & Analysis](https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/05/GLM-5.1-provider.png)](https://deepinfra.com/blog/glm-5-1-pricing-guide-provider-comparison)[GLM-5.1 Pricing Guide: API Cost Comparison & Analysis](https://deepinfra.com/blog/glm-5-1-pricing-guide-provider-comparison)<p>Provider choice for GLM-5.1 is a real economic decision. Across 10 benchmarked API providers, blended pricing runs from $0.74 to $1.70 per 1M tokens, output speed from 33.8 to 175.2 t/s, and the fastest provider is 5.2x quicker than the slowest. For teams deploying at scale, that spread determines whether this model fits a production [&hellip;]</p>
-
-[View all](https://deepinfra.com/blog)

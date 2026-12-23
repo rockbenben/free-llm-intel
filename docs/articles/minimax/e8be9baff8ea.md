@@ -9,11 +9,11 @@ captured: 2026-10-08
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: 4d39aa3c7e61
+body_sha: 593c680758a2
 ---
 
-## 2026 年 7 月 16 日
+即刻体验全新音乐生成能力。
 
-## Music-3.0
+[模型发布详情](https://platform.minimax.cn/docs/guides/music-generation)
 
-即刻体验全新音乐生成能力
+[官方更新记录](https://platform.minimax.cn/docs/release-notes/models#2026-年-7-月-16-日)

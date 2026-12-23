@@ -14,30 +14,55 @@
       <guid isPermaLink="true">https://longcat.ai/blog/longcat-2.5</guid>
       <pubDate>Sun, 01 Nov 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=longcat_meituan/327e862bb29c&amp;lang=zh">中文</a></p>
-<p><img src="https://s3.meituan.net/static-prod01/com.sankuai.friday.longcat.next2p/assets/longcat_logo-X5K_hpNA.svg" alt="LongCat"></p>
 <h1>LongCat-2.5面向智能体任务的原生多模态模型</h1>
 <p>2026-11-1</p>
-<p>[ GitHub 敬请期待]()<a href="https://huggingface.co/meituan-longcat/LongCat-2.5"> HuggingFace</a><a href="https://longcat.ai/chat"> 在线体验</a><a href="https://longcat.ai/platform/docs/"> API 接入</a></p>
+<p><a href="https://huggingface.co/meituan-longcat/LongCat-2.5">HuggingFace</a><a href="https://longcat.ai/chat"> 在线体验</a><a href="https://longcat.ai/platform/docs/"> API 接入</a></p>
 <p>今天，我们正式发布 LongCat-2.5，这是一个面向长程智能体任务的原生多模态模型。模型总参数量为 1.6 万亿，每个 token 激活约 480 亿参数，在 LongCat-2.0 的基础上进一步强化了原生视觉理解与智能体编程能力。</p>
 <p>LongCat-2.5 在长程智能体任务中有明显效果提升，这源于我们在长序列训练中加入了更多长程轨迹数据，并通过<strong>大规模长程强化学习</strong>，提升模型在复杂代码库开发、完整项目构建等任务中的端到端工程能力。围绕数据合成、环境构建与跨 Harness 混合训练，我们持续扩展这条训练链路。此外，我们也将真实 Agent 的失败轨迹转化为可复现、可验证的训练任务，针对模型能力短板持续补充训练数据。</p>
 <p>与此同时，LongCat-2.5 在 Visual Coding 上表现出色，并支持创意设计和 3D 等任务。它具备原生视觉理解能力，可将视觉信号表示为多层级离散 token，使主干模型以统一的 token 形式处理视觉与文本输入。</p>
 <p>这些升级背后，是持续演进的基础设施：我们优化了国产算力上的长上下文训练与 W4A4 推理，并通过训推数值一致性和长上下文 rollout 优化，支撑大规模长程 RL 的高效运行。</p>
 <h2>指标看板</h2>
 <p>为直观呈现 LongCat-2.5 当前的能力水平，我们在下图中选取了部分有代表性的模型进行对比，涵盖更多模型的详细评测结果见后文表格。</p>
+<p><img src="https://s3.meituan.net/static-prod01/com.sankuai.friday.longcat.next2p/assets/chat-image-D95MTdam.png" alt="指标看板"></p>
 <h2>能力演示</h2>
 <p>以下案例均为 LongCat-2.5 端到端生成的真实演示，覆盖软件开发与专业办公两大场景——从实时流体模拟、3D 数字展览、城市沙盘，到经营分析、反馈报告与活动运营。点击任意案例均可查看完整演示视频。</p>
-<p>软件开发 · 网页视觉DEMO 01 / 08</p>
 <h3>实时流体模拟</h3>
 <p>使用 LongCat-2.5 开发实时流体模拟与视觉特效生成工具，生成包含实时流体动态模拟的高帧率动态交互网页，帮助开发者、设计师与科普创作者完成复杂物理现象的交互式可视化与美学展示。</p>
+<p><a href="https://s3.meituan.net/static-prod01/com.sankuai.friday.longcat.next2p/assets/video1n-Caq3kHmR.mov">观看原视频</a></p>
+<h3>商业经营分析</h3>
+<p>整合多渠道经营数据、厘清数据口径、算清真实利润；结合业务目标拆解经营表现与投入产出，识别关键驱动因素，转化为营销、供货、库存与预算配置建议。</p>
+<p><a href="https://s3plus-bj02.meituan.net/xiaomei-execute-result/0blogvideo/video5nt.mp4">观看原视频</a></p>
+<h3>3D 文物交互展示</h3>
+<p>使用 LongCat-2.5 开发 3D 文物交互式展示页面生成工具，结合 WebGL 渲染与前端交互技术，生成包含 3D 模型（如三星堆青铜神树）、交互控制（支持拖拽旋转、滚轮缩放、双击聚焦、线框模式切换）以及历史文化信息面板的动态网页，可用于线上 3D 数字展览与文化科普页面的制作。</p>
+<p><a href="https://s3.meituan.net/static-prod01/com.sankuai.friday.longcat.next2p/assets/video2n-B6KVKw3k.mp4">观看原视频</a></p>
+<h3>客户反馈分析报告</h3>
+<p>分析客户反馈，识别重复信息与后续更新，按问题严重程度、紧迫性和业务目标给出处理优先级；生成可交互 HTML 报告，支持点击查看原始反馈。</p>
+<p><a href="https://s3.meituan.net/static-prod01/com.sankuai.friday.longcat.next2p/assets/video6-KKQ7qcaM.mp4">观看原视频</a></p>
+<h3>城市沙盘</h3>
+<p>使用 LongCat-2.5 构建城市沙盘，构建错综复杂的道路网格与错落有致的建筑群落，整合等距视角下的 3D 视口交互以及全局统一且干净利落的低多边形光影氛围。</p>
+<p><a href="https://s3.meituan.net/static-prod01/com.sankuai.friday.longcat.next2p/assets/video3n-Bf11Frmk.mov">观看原视频</a></p>
+<h3>中国风色彩美学页</h3>
+<p>使用 LongCat-2.5 开发传统中国风色彩与美学动态演示网页，生成内容包含主题图形色卡组件及科普文案，打通从色彩灵感提取到内容排版与视觉呈现的工作流，帮助设计师与文化创作者完成色彩科普与美学展示的页面制作。</p>
+<p><a href="https://s3.meituan.net/static-prod01/com.sankuai.friday.longcat.next2p/assets/video8n-tsaf2X97.mov">观看原视频</a></p>
+<h3>微缩场景资产</h3>
+<p>使用 LongCat-2.5 生成微缩场景展示网页，还原旋转木马的复杂多层结构与多重复元素，展现低多边形风格下的跨材质表现与全局光影氛围。结合 3D 视口的交互，展示模型在生成游戏级 3D 资产与场景时的稳定性和可用性。</p>
+<p><a href="https://s3.meituan.net/static-prod01/com.sankuai.friday.longcat.next2p/assets/video4n-BhofVUgM.mov">观看原视频</a></p>
+<h3>活动邀请函生成器</h3>
+<p>可复用的活动邀请工具：上传场地照片、输入自然语言需求，结合照片色彩与氛围生成邀请及报名网页，打通真实报名、名单查看与表格导出全流程。</p>
+<p><a href="https://s3.meituan.net/static-prod01/com.sankuai.friday.longcat.next2p/assets/video7-hYS6Lwt9.mp4">观看原视频</a></p>
+<p><a href="https://longcat.ai/blog/longcat-2.5#showcases">查看原文全部演示</a></p>
 <h2>视觉表征建模</h2>
 <p>LongCat-2.5 将视觉信号表示为多层级离散 token，使主干模型以统一的 token 形式处理视觉与文本输入。这一设计融合了原生分辨率视觉离散化、离线视觉预处理，以及与主干模型联合学习的视觉 embedding，既能支持原生多模态融合，也简化了训练中的视觉计算与负载管理。</p>
 <p><strong>离散原生分辨率视觉 Transformer</strong>：为了让视觉基本单元的建模具备类似语言建模的 token 级抽象能力，LongCat-2.5 将视觉信号表示为多层级词表 token。沿用 LongCat-Next 的方法，模型对语义对齐编码器（Semantic-and-Aligned Encoder，SAE）产生的原生分辨率特征应用残差向量量化（Residual Vector Quantization，RVQ），以缓解视觉离散化的信息瓶颈。</p>
+<p><img src="https://s3.meituan.net/static-prod01/com.sankuai.friday.longcat.next2p/assets/visual-tokenization-BRhrbOE4.png" alt="图 1：原生分辨率视觉离散化：将不同分辨率的图像编码为离散 token 序列，并通过视觉解码器重建图像。"></p>
 <p>图 1：原生分辨率视觉离散化：将不同分辨率的图像编码为离散 token 序列，并通过视觉解码器重建图像。</p>
 <p><strong>离线视觉 token 预处理</strong>：为减少在线视觉计算量、降低工作负载的异构性，固定的 tokenizer 允许模型离线预计算并缓存视觉 token ID。这样，主干模型可以直接处理预先分词的序列，简化长序列打包与切分，并改善分布式训练的负载均衡。</p>
 <p><strong>原生视觉表示</strong>：视觉码本 embedding 与主干模型联合学习。在平均激活参数约为 3B 的较小规模 MoE 模型上，初步验证显示，视觉与文本 embedding 在 t-SNE 可视化中呈交织分布，说明二者已在共享语义空间中实现融合。</p>
+<p><img src="https://s3.meituan.net/static-prod01/com.sankuai.friday.longcat.next2p/assets/visual-embeddings-C5PO9NV7.png" alt="图 2：视觉与文本 embedding 的 t-SNE 对比。右图为平均激活参数约 3B 的 MoE 模型上的验证结果。"></p>
 <p>图 2：视觉与文本 embedding 的 t-SNE 对比。右图为平均激活参数约 3B 的 MoE 模型上的验证结果。</p>
 <h2>大规模智能体强化学习</h2>
 <p>强化学习扩展（RL scaling）是提升模型智能的关键环节。我们为 LongCat-2.5 搭建了全面的 Agentic RL 训练链路，从数据、环境、算法和 Harness 等方面对长程任务进行大规模扩展。</p>
+<p><img src="https://s3.meituan.net/static-prod01/com.sankuai.friday.longcat.next2p/assets/rl-overview-ccaWblqd.gif" alt="图 3：面向长程任务的 Agentic RL 训练链路，涵盖数据与环境、异步训练、奖励设计和混合训练。"></p>
 <p>图 3：面向长程任务的 Agentic RL 训练链路，涵盖数据与环境、异步训练、奖励设计和混合训练。</p>
 <p><strong>大规模数据合成与环境构建</strong>：我们构建了一条可扩展的数据合成流水线，自动生成训练任务、可交互环境和可验证的测试用例，数据来源涵盖 GitHub 公开仓库和内部真实场景的代码任务。筛选出 PR 和关联 issue 后，Agent 会自动打标签、搭好可交互环境，并进行 fail-to-pass（F2P）和 pass-to-pass（P2P）测试。在 RL 训练过程中，模型实际 rollout 产生的轨迹和通过率会反过来帮助二次打标和筛选数据。同时我们还会分析假阴性、假阳性等误判，持续修正和扩充 F2P 测试用例，让测试覆盖更多任务功能，也让验证信号更加准确。</p>
 <p><strong>异步强化学习与稳定性优化</strong>：我们采用部分采样（partial rollout）的异步训练策略，解决长尾任务拖慢整体效率的问题：每个 RL step 会多采样一些任务，凑够一批后先中断，并且把没跑完的轨迹存下来，在下一轮接着跑。具体多采样多少，会根据任务通过率进行动态调整；全对或全错的零梯度样本组会被过滤掉，以保证有效梯度。在 partial rollout 中，同一轨迹的 token 可能来自不同历史 checkpoint，从而带来样本陈旧性。为保障训练稳定性，我们裁剪采样阶段与当前训练阶段的 logprob 差异，并基于历史累计差异调整每个 token 的梯度贡献，以限制陈旧性带来的梯度偏差；此外，我们也从 infra 视角提供了训推一致性的优化方案。</p>
@@ -46,6 +71,7 @@
 <h2>多专家在线教学</h2>
 <p>为让主线模型同时具备各领域能力，我们沿用 LongCat-2.0 的专家组机制，分别优化 Agent 能力、推理能力和交互体验，涵盖多轮任务执行、单轮推理、细粒度指令遵循，以及不牺牲有用性的安全防御。在 MOPD 中，学生模型在各领域任务中在线采样，领域专家通过采样结果上的全词表 KL 散度训练学生。也就是说，学生先按自己的方式答题，专家再纠正它在整个词表上的概率分布。</p>
 <p>样本既要反映学生的实际任务行为，也要让教师给出可信的学习信号。为减少分布偏移，先前工作将教师在 SFT 或 RL 阶段见过的轨迹拆为 per-turn prefix，作为学生采样的上下文。我们进一步将每轮教师回复按固定长度拆为 per-cut prefix，并将学生自采样的最大长度限制为该值，以处理单轮长回复中的分布偏移。</p>
+<p><img src="https://s3.meituan.net/static-prod01/com.sankuai.friday.longcat.next2p/assets/mopd-prefix-C1iWl2N0.png" alt="图 4：用于学生在线采样的 per-cut prefix。"></p>
 <p>图 4：用于学生在线采样的 per-cut prefix。</p>
 <p>为控制计算与存储成本，我们将同一教师轨迹的 prefix 归为一组，送至同一个推理引擎，共享 prefill 计算与 KV cache。训练时，以教师轨迹为树干、学生采样为分支构建树，结合 Tree Attention，通过单次前传与反传就完成同组所有样本的 OPD 训练，避免教师轨迹上的冗余计算与存储。</p>
 <h2>国产算力上的长上下文训练</h2>
@@ -61,6 +87,7 @@
 <p>系统采用零拷贝 AllGather/ReduceScatter，消除默认通信算法引入的中间拷贝。EP 将 token 与路由概率打包传输，并采用基于 AIV 的通信实现，缓解 AICPU 任务展开瓶颈。参数预取使 AllGather 与计算重叠执行，同时控制与 CP 的资源竞争；ScMoE 则使 EP 通信与稠密分支计算重叠执行。</p>
 <p>此外，系统通过批量执行梯度操作、合并指标归约、CPU 绑核和 NUMA 感知调度，降低主机侧开销。</p>
 <p>综合上述优化，该 FSDP 配置在<strong>长序列 SFT 任务</strong>中的<strong>单卡吞吐量较 DDP 基线提升 86%</strong>。</p>
+<p><img src="https://s3.meituan.net/static-prod01/com.sankuai.friday.longcat.next2p/assets/long-context-training-8LL_oyCn.gif" alt="图 5：国产 AI 加速器上的长上下文训练。"></p>
 <p>图 5：国产 AI 加速器上的长上下文训练。</p>
 <h2>智能体强化学习基础设施</h2>
 <h3>训推精度一致性</h3>
@@ -70,6 +97,7 @@
 <h3>长上下文 rollout 优化</h3>
 <p>针对负载可控的长上下文多轮 rollout，我们采用 PD 分离，也就是把 Prefill 和 Decode 拆开，分别选择合适的并行策略，并从缓存存储、跨层卸载和请求调度三个方面协同优化：</p>
 <ul><li><strong>扩大有效缓存容量</strong>：Prefill 阶段采用 QCP 按 token 分配计算、KVP 按页分散存储，避免 MLA 下 TP 切分带来的 KV 冗余。HiCache 在 KV 回迁显存后，会释放主存里没有其他读取引用的副本，减少显存和主存这两级缓存的重复占用；同时，我们基于 Mooncake 重构了权重管理与 Actor offload 方案，为 HiCache 释放更多内存。</li><li><strong>通过跨层预取隐藏搬运开销</strong>：利用 <a href="https://arxiv.org/abs/2608.01662">LSA</a> 奇数层复用前一偶数层 top-k 索引的特点，我们将奇数层完整 KV 卸载至主存，显存里只保留小容量工作缓存。等偶数层产生索引后，提前加载下一奇数层所需 KV，并让它与当前层后续计算重叠执行，在 TPOT 无损的情况下，Decode 阶段的 KV 缓存容量接近翻倍。</li><li><strong>通过容量感知调度避免重算雪崩</strong>：多条长轨迹交替推进时，缓存不够可能导致互相淘汰对方的前缀，引发大规模重算。为此，Router 会根据 L1+L2 缓存容量和请求 token 总量控制请求放行，并优先推进完成度较高的 Group，尽早凑齐训练批次、释放缓存，避免反复淘汰和重算。</li></ul>
+<p><img src="https://s3.meituan.net/static-prod01/com.sankuai.friday.longcat.next2p/assets/pd-strategy-BT_l2p58.gif" alt="图 6：所测长上下文负载的 Prefill/Decode 配置；在该场景下，P/D 实例配比 3:2 性能最优。"></p>
 <p>图 6：所测长上下文负载的 Prefill/Decode 配置；在该场景下，P/D 实例配比 3:2 性能最优。</p>
 <h2>W4A4 高效推理</h2>
 <p>针对 1.6T 级 MoE 模型，我们结合模型结构与国产 AI 加速器的硬件特性，围绕量化精度、底层算子与推理流水开展协同优化，构建 W4A4 高效推理方案。</p>
@@ -96,40 +124,30 @@
       <title>LongCat-2.0：万亿参数 MoE 大语言模型</title>
       <link>https://longcat.ai/blog/longcat-2.0</link>
       <guid isPermaLink="true">https://longcat.ai/blog/longcat-2.0</guid>
-      <pubDate>Mon, 29 Jun 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 30 Jun 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=longcat_meituan/c7c9e0934cb0&amp;lang=zh">中文</a></p>
-<p><img src="https://s3.meituan.net/static-prod01/com.sankuai.friday.longcat.next2/assets/longcat_logo-X5K_hpNA.svg" alt="LongCat"></p>
 <h1>LongCat-2.0 正式发布</h1>
 <p>2026-06-30</p>
-<p><a href="https://github.com/meituan-longcat/LongCat-2.0"> GitHub</a><a href="https://huggingface.co/meituan-longcat/LongCat-2.0"> HuggingFace</a><a href="https://longcat.ai/chat"> 在线体验</a><a href="https://longcat.ai/platform/docs/"> API 接入</a></p>
+<p><a href="https://github.com/meituan-longcat/LongCat-2.0"> GitHub</a><a href="https://huggingface.co/meituan-longcat/LongCat-2.0"> HuggingFace</a><a href="https://longcat.chat"> 在线体验</a><a href="https://longcat.chat/platform/docs/"> API 接入</a></p>
 <p>我们正式发布并开源 LongCat-2.0，它是一个总参数量达 <strong>1.6 万亿</strong>、每个 token 激活约 480 亿参数的 MoE 语言模型。LongCat-2.0 相比此前的 LongCat 系列引入了多项架构改进，实现了模型能力的显著跃升。</p>
 <p>LongCat-2.0的完整训练流程与大规模部署均全部使用<strong>国产算力集群</strong>。预训练在5万余国产算力芯片上耗时月余完成，消费了超过 35 万亿 tokens，全程无回滚、无不可恢复的 loss 突刺。这一结果验证了我们有能力在国产算力平台上进行前沿级大规模模型训练。</p>
 <p>为强化模型在长程任务上的能力，我们引入 LongCat 稀疏注意力机制，并在数千亿 tokens 的<strong>百万上下文长度</strong>数据上训练 LongCat-2.0。结合专门的后训练，LongCat-2.0 在编程与智能体任务上表现强劲。</p>
 <p>LongCat-2.0 深度适配 Claude Code、OpenClaw、Hermes 等主流 Harness，在代码理解、仓库级修改、自动化任务执行及 Agentic Workflow 等多元场景中表现出色，能够为开发者带来更稳定、更高效的智能协作体验。</p>
-<p>Terminal-Bench 2.1</p>
-<p>SWE-bench Pro</p>
-<p>SWE-bench Multilingual</p>
-<p>FORTE</p>
-<p>RWSearch</p>
-<p>BrowseComp</p>
-<p><img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20width='60'%20height='60'%20viewBox='0%200%2060%2060'%3e%3cpath%20fill-rule='evenodd'%20fill='%2321B443'%20d='M2.7756775414520263,49.199714136901854C1.9830409014520263,49.199714136901854,1.4081580014520263,48.44486513690185,1.6188458504520264,47.68074313690185L11.739575941452026,10.974834436901855C12.172216941452026,9.405727506901856,14.008175941452027,8.713243486901856,15.369297941452027,9.605781106901855L28.686237941452028,18.338191936901858C29.484213941452026,18.861454936901858,30.516376941452027,18.862270336901858,31.315180941452027,18.340269136901856L44.68860094145202,9.600991036901856C46.05092894145203,8.710731536901855,47.885538941452026,9.405774696901856,48.31600494145203,10.975238336901855L58.383844941452026,47.68230313690186C58.59331794145203,48.446063136901856,58.01854994145203,49.199714136901854,57.22657994145202,49.199714136901854L44.37263794145203,49.199714136901854C46.71254594145203,46.49043213690186,48.00002894145203,43.029975136901854,48.00002894145203,39.45011813690186L48.00002894145203,39.03232813690185C48.00002894145203,35.53063713690186,46.726274941452026,32.148499136901854,44.41634594145203,29.516759136901854L42.76674894145203,21.236575136901855C42.669828941452025,20.750059136901854,42.242800941452025,20.399711136901857,41.74672194145202,20.399711136901857C41.521677941452026,20.399711136901857,41.30270694145203,20.472702136901855,41.12267594145202,20.607726136901853L34.90312794145203,25.272387136901855C34.46019594145203,25.604588136901857,33.88733594145203,25.710372136901857,33.354975941452025,25.558268136901855C31.162218941452025,24.931765136901856,28.837843941452025,24.931765136901856,26.645084941452026,25.558268136901855C26.112724941452026,25.710372136901857,25.539861941452028,25.604588136901857,25.096931941452027,25.272387136901855L18.874630941452025,20.605663136901853C18.696384941452028,20.471978136901853,18.479585941452026,20.399711136901857,18.256775941452027,20.399711136901857C17.760292941452025,20.399711136901857,17.334501941452025,20.753966136901855,17.244195941452027,21.242167136901855L15.643734941452026,29.894450136901856C13.308616941452026,32.26901713690185,12.000028941452026,35.46603713690186,12.000028941452026,38.79640313690186L12.000028941452026,39.58785513690185C12.000028941452026,43.08011513690185,13.249285941452026,46.45717913690186,15.522020941452027,49.108699136901855L15.600027941452026,49.199714136901854L2.7756775414520263,49.199714136901854Z'/%3e%3cpath%20fill='%2321B443'%20d='M23.39998435974121,41.999998074121095L26.99998425974121,41.999998074121095L26.99998425974121,33.599998474121094L23.94543891974121,33.599998474121094L23.39998435974121,41.999998074121095ZM36.59998535974121,41.999998074121095L32.99998475974121,41.999998074121095L32.99998475974121,33.599998474121094L36.05453135974121,33.599998474121094L36.59998535974121,41.999998074121095Z'/%3e%3c/svg%3e" alt="LongCat-2.0">LongCat-2.0</p>
-<p><img src="data:image/png;base64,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" alt="Gemini 3.1 Pro">Gemini 3.1 Pro</p>
-<p><img src="https://s3.meituan.net/static-prod01/com.sankuai.friday.longcat.next2/assets/openai-D47DLl8Z.png" alt="GPT-5.5">GPT-5.5</p>
-<p><img src="https://s3.meituan.net/static-prod01/com.sankuai.friday.longcat.next2/assets/claude-DCCvR6e9.png" alt="Opus 4.6">Opus 4.6</p>
-<p><img src="https://s3.meituan.net/static-prod01/com.sankuai.friday.longcat.next2/assets/claude-DCCvR6e9.png" alt="Opus 4.7">Opus 4.7</p>
-<p><img src="https://s3.meituan.net/static-prod01/com.sankuai.friday.longcat.next2/assets/claude-DCCvR6e9.png" alt="Opus 4.8">Opus 4.8</p>
+<p><strong>交互式指标对比</strong>：Terminal-Bench 2.1、SWE-bench Pro、SWE-bench Multilingual、FORTE、RWSearch、BrowseComp；对比模型：LongCat-2.0、Gemini 3.1 Pro、GPT-5.5、Opus 4.6、Opus 4.7、Opus 4.8。完整数值见后文评测表，<a href="https://longcat.ai/blog/longcat-2.0">查看原文交互图</a>。</p>
 <h2>架构升级</h2>
 <p>LongCat-2.0的模型架构设计继承自 <a href="https://arxiv.org/abs/2509.01322">LongCat-Flash</a> ，在参数效率以及长上下文训练与推理速度上更进一步。在注意力机制方面，我们提出 LongCat 稀疏注意力 (LSA)：该机制由 DeepSeek 稀疏注意力 (DSA) 演进而来，通过引入更轻量化的索引器（Indexer），在无损模型质量的前提下显著加速长上下文处理。同时，为了让每个参数发挥更大价值，我们加入 N-gram Embedding 模块，通过 N-gram token 组合将 embedding 空间扩展超过 100 倍，以更充分地建模局部上下文信息，并提升 token 级表示能力。</p>
 <h2>LongCat 稀疏注意力</h2>
 <p>智能体应用的兴起对大语言模型的高效长输入处理能力提出了极高要求。尽管 <a href="https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Exp">DSA</a> 通过细粒度稀疏注意力缓解了这一压力，但我们的性能分析表明，受限于不连续的索引输出形式和二次方的索引评分开销，DSA中的轻量索引器 (Lightning Indexer) 成为制约端到端延迟的核心瓶颈。为此，LongCat 稀疏注意力（LSA）针对索引器引入了三项相互正交的效率优化策略：</p>
 <ul><li><strong>流感知索引（Streaming-aware Indexing, SI）</strong>：重塑了索引器选择 Token 的预算分配，将硬件对齐的连续访问与动态随机选择相结合。该策略将部分原本碎片化的显存访问转化为可预知的顺序读取，从而实现合并的 HBM 访问并最大化有效带宽。</li><li><strong>跨层索引（Cross-Layer Indexing, CLI）</strong>：利用注意力中重要 Token 在相邻层间分布的高度一致性来摊薄索引开销。得益于训练阶段引入的跨层蒸馏，推理时单次索引计算可由多个连续的注意力层复用。</li><li><strong>层级化索引（Hierarchical Indexing, HI）</strong>：采用由粗到细的两阶段打分机制，先通过 block 级近似打分进行粗召回，再在召回的候选中进行细粒度 token 选择，从而缩小索引器每次检索需处理的候选空间。在 LongCat-2.0 中，层级化索引（HI）以可插拔的组件形式在部分超长上下文任务上按需启用。</li></ul>
 <p>这三个组件在设计上相互正交，支持独立开启或关闭。系统的整体架构如以下总览图所示：</p>
+<p><img src="https://s3.meituan.net/static-prod01/com.sankuai.friday.longcat.next2/assets/lsaimage-CCkXmBaN.svg" alt="LongCat 稀疏注意力设计总览"></p>
 <p>LongCat 稀疏注意力设计总览。（为清晰起见省略了 Sink tokens。）</p>
 <p>我们将上述三项策略扩展至用于加速投机解码（Speculative Decoding）的 3-step MTP 模块。跨层索引（CLI）在 Target 模型与 Draft 模型中的应用方式略有不同：在 Target 模型中，每两个连续层共享一次索引结果；而在多步 MTP中，全部三个 Draft 步的计算共用一次索引——具体而言，Step 2 与 Step 3 完全复用 Step 1 所生成的索引结果。</p>
 <h2>N-gram Embedding</h2>
 <p>LongCat-2.0 继承了 <a href="https://arxiv.org/abs/2601.21204">LongCat-Flash-Lite</a> 的 N-gram Embedding，在同 MoE 正交的稀疏维度上扩展参数，从而提升参数利用效率。为适配 LongCat-2.0 的庞大规模，n-gram size 被设为 5；模型中包含 135B N-gram Embedding 参数，并遵循以下扩展原则：</p>
 <ul><li><strong>MoE 的稀疏度已越过甜点区。</strong> 即便不考虑 N-gram Embedding，LongCat-2.0 的稀疏度就接近 97%，此时再增加 135B 专家参数所带来的性能收益较少。相比之下，增加同等参数量的 N-gram Embedding 所带来的收益远超标准MoE。</li><li><strong>N-gram Embedding 的占比被约束在最优区间。</strong> 实验表明，当 N-gram Embedding 参数在总参中占比过高（超过 50%）时，其相对于扩增专家的优势会消失。在 LongCat-2.0 中，该占比被控制在 10% 以内，处于安全比例内。</li></ul>
 <p>这两条原则保证了 N-gram Embedding 相较同等规模的纯 MoE 模型的稳健优势。除此之外，在推理阶段，将参数从专家转移到 N-gram Embedding 可降低大 batch 解码时的显存 I/O，从而加速解码过程。</p>
+<p><img src="https://s3.meituan.net/static-prod01/com.sankuai.friday.longcat.next2/assets/ngram-emb-new.drawio-DtU8Umnl.svg" alt="N-gram Embedding 总览"></p>
 <p>N-gram Embedding 总览。</p>
 <h2>大规模国产算力基建</h2>
 <p>LongCat-2.0 的训练与部署构建在数万张国产算力芯片组成的大规模集群之上。与成熟的 Nvidia GPU 生态相比，其配套的软件社区仍欠发达。为此，我们投入了大量精力来打造稳定、安全且可扩展的基础设施。</p>
@@ -157,14 +175,32 @@
 <p>为了全面提升模型的综合表现与应用边界，我们在后训练架构上引入了高度专业化的专家组机制，将其系统性划分为三大核心阵列：Agent能力专家组、推理能力专家组以及交互体验专家组。</p>
 <ul><li>Agent能力专家组致力于在复杂真实场景下深化模型的自主执行能力。该组专家在代码、办公以及检索等细分垂直领域均已达到业界 SOTA 水平。在训练目标上，我们不仅关注端到端的任务成功率，更深度优化了决定系统鲁棒性的关键“原子能力”——例如复杂工具调用的精准度、多轮API交互中的参数解析能力，以及有效规避死循环或重复调用的自我纠错机制。</li><li>推理能力专家组的核心愿景是拓展模型的逻辑演进深度，并实现基于问题难度的自适应推理计算。我们的推理专家模型在数学、STEM学科复杂问题求解，以及多跳知识推理任务上，均稳居行业第一梯队。</li><li>交互体验专家组则聚焦于人机对齐与底层用户感知的优化。交互专家主要负责攻克模型在多变应用场景下的细粒度指令遵循难题，通过先进的对齐技术显著抑制事实性幻觉，并构建了在不牺牲有用性的前提下、边界清晰的安全防御机制。</li></ul>
 <p>最后，我们采用 MOPD 架构方案，在数万卡的国产算力集群上将上述三大维度的顶尖能力进行无缝融合，使得最终产出的模型不仅具备了极强的智能体思维能力，更能够精准解构并洞察用户的复杂需求，在各种极具挑战的真实场景中稳定、高效地执行并交付结果。</p>
+<p><img src="https://s3.meituan.net/static-prod01/com.sankuai.friday.longcat.next2/assets/mopd-CIX9ZFo9.svg" alt="MOPD 架构总览"></p>
 <p>基于 MOPD 的多专家后训练架构总览。</p>
 <h2>模型能力演示</h2>
 <p>上述架构与基础设施的改进转化为实打实的能力。凭借长上下文推理增强与精细的后训练，LongCat-2.0 在完成真实任务上表现出色。下方的演示覆盖了多种场景，点击标签即可观看每个演示。</p>
-<p>软件工程</p>
-<p>智能体任务</p>
-<p>内容生成</p>
 <h3>代码库迁移</h3>
 <p>LongCat-2.0 同时读取你的完整代码库与迁移文档，梳理出整体架构，并将整个插件重写到新的 SDK——既保留全部既有功能，又能发现潜藏的 bug，且首次构建即编译通过。</p>
+<p><a href="https://s3.meituan.net/static-prod01/com.sankuai.friday.longcat.next2/assets/codebase-migration-DoQu36uY.mp4">观看原视频</a></p>
+<h3>Web 应用开发</h3>
+<p>优秀的 Web 应用由意图塑造。LongCat-2.0 读懂你的 prompt，逐步生成架构、游戏逻辑与视觉细节。从 prompt 到可玩的应用，全程不丢失任何信息。</p>
+<p><a href="https://s3.meituan.net/static-prod01/com.sankuai.friday.longcat.next2/assets/web-app-BIaCX4R6.mp4">观看原视频</a></p>
+<h3>数据分析</h3>
+<p>LongCat-2.0 弥合了你的问题与数据之间的鸿沟——理解意图、规划步骤，并从一句自然语言查询中给出业务洞察。</p>
+<p><a href="https://s3.meituan.net/static-prod01/com.sankuai.friday.longcat.next2/assets/data-analysis-CfT1F2e7.mp4">观看原视频</a></p>
+<h3>Agentic 研究</h3>
+<p>给 LongCat-2.0 一个研究主题，它便会自主接管——自行搜索、阅读与精炼，直到掌握足够素材产出一份结构化的文献综述。一句 prompt，无需手动检索。</p>
+<p><a href="https://s3.meituan.net/static-prod01/com.sankuai.friday.longcat.next2/assets/agentic-research-4gAfFxUB.mp4">观看原视频</a></p>
+<h3>知识库搭建</h3>
+<p>让 LongCat-2.0 面向一个空白工作区，描述你所需的结构。它会规划层级、创建每一个页面并填充内容——从一句任务描述交付一个完整的知识库。</p>
+<p><a href="https://s3.meituan.net/static-prod01/com.sankuai.friday.longcat.next2/assets/knowledge-base-CBCY8bDg.mp4">观看原视频</a></p>
+<h3>演示文稿生成</h3>
+<p>以你的提纲与模板为输入，LongCat-2.0 会整合内容、分析设计并自动生成结构化的演示文稿。云端与本地协同——无需来回切换标签页。</p>
+<p><a href="https://s3.meituan.net/static-prod01/com.sankuai.friday.longcat.next2/assets/presentation-B_9JpdbY.mp4">观看原视频</a></p>
+<h3>创意写作</h3>
+<p>把你的故事设定交给 LongCat-2.0，它会交付一整部小说——每条线索、每段时间线、每个人物细节都在各章节间保持一致，即便从头重写主角也是如此。</p>
+<p><a href="https://s3.meituan.net/static-prod01/com.sankuai.friday.longcat.next2/assets/creative-writing-lFj4ZZEo.mp4">观看原视频</a></p>
+<p><a href="https://longcat.ai/blog/longcat-2.0#method">查看原文全部演示</a></p>
 <h2>评测</h2>
 <p>我们在代码、通用 Agent 与基础能力等维度上，将 LongCat-2.0 与领先的闭源模型进行对比。除标注 * 者外，所有分数均在统一的评测框架下由内部测得。</p>
 <table><thead><tr><th></th><th>LongCat-2.0</th><th>Gemini 3.1 Pro</th><th>GPT-5.5</th><th>Claude Opus 4.6</th><th>Claude Opus 4.7</th><th>Claude Opus 4.8</th></tr></thead><tbody><tr><td>Code Agent</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Terminal-Bench 2.1</td><td>70.8</td><td>70.7*</td><td>73.8*</td><td>-</td><td>71.7*</td><td>78.9*</td></tr><tr><td>SWE-bench Pro</td><td>59.5</td><td>54.2*</td><td>58.6*</td><td>57.3*</td><td>64.3*</td><td>69.2*</td></tr><tr><td>SWE-bench Multilingual</td><td>77.3</td><td>76.9*</td><td>-</td><td>77.8*</td><td>80.5*</td><td>84.8*</td></tr><tr><td>General Agent</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>FORTE †</td><td>73.2</td><td>70.3</td><td>77.8</td><td>73.2</td><td>77.6</td><td>77.2</td></tr><tr><td>BrowseComp</td><td>79.9</td><td>85.9*</td><td>84.4*</td><td>84.0*</td><td>79.3*</td><td>84.3*</td></tr><tr><td>RWSearch</td><td>78.8</td><td>76.3</td><td>85.3</td><td>81.3</td><td>79.3</td><td>77.3</td></tr><tr><td>Foundational</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>IFEval</td><td>90.0</td><td>96.1</td><td>95.0</td><td>92.2</td><td>88.7</td><td>86.0</td></tr><tr><td>Writing Bench</td><td>83.8</td><td>83.7</td><td>84.7</td><td>-</td><td>85.3</td><td>85.2</td></tr><tr><td>IMO-AnswerBench</td><td>81.8</td><td>90.0</td><td>79.5</td><td>75.3*</td><td>81.8</td><td>75.3</td></tr><tr><td>GPQA-diamond</td><td>88.9</td><td>94.3*</td><td>93.6*</td><td>91.3*</td><td>94.2*</td><td>92.4</td></tr></tbody></table>
@@ -178,63 +214,28 @@
       <pubDate>Tue, 26 May 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Learning to Act under Noise：通过噪声环境增强 Agent 鲁棒性</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=longcat_meituan/8655befa0485&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=longcat_meituan/8655befa0485&amp;lang=en">English</a></p>
-<p>论文</p>
-<p>arxiv:2605.27209</p>
 <h1>在噪声中学习行动：用噪声环境增强 agent 鲁棒性</h1>
-<p>发布于 5 月 26 日</p>
-<p>提交者</p>
-<p><img src="https://huggingface.co/avatars/c2b0429e1de130d4b65d1f461f759e2a.svg" alt=""></p>
-<p>Yuxin Chen</p>
-<p>于 5 月 27 日</p>
-<p>· <a href="https://huggingface.co/meituan-longcat"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/68a2a29ab9d4c5698e02c747/CDCAx7X7rXDt7xjI-DoxG.png" alt="meituan-longcat"> LongCat</a></p>
-<p>作者：</p>
-<p>,</p>
-<p>,</p>
-<p>,</p>
-<p>,</p>
-<p>,</p>
-<p><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1676530369930-noauth.png" alt=""> <a href="https://huggingface.co/yrshi">Yaorui Shi</a>  ,</p>
-<p>,</p>
-<p>,</p>
-<p>,</p>
-<p>,</p>
-<p>,</p>
+<p>arXiv: 2605.27209</p>
+<p>发布于 2026 年 5 月 26 日。由 Yuxin Chen 于 5 月 27 日提交 · <a href="https://huggingface.co/meituan-longcat">LongCat</a></p>
+<p>作者：Yuxin Chen, Xiaodong Cai, Junfeng Fang, Zhuowen Han, Yu Wang, <a href="https://huggingface.co/yrshi">Yaorui Shi</a>, Yi Zhang, Qi Gu, Xunliang Cai, Xiang Wang, An Zhang, Tat-Seng Chua</p>
 <h2>摘要</h2>
 <p>NoisyAgent 是一个 agentic 训练框架，它把环境的种种不完美纳入 agent 学习过程，以提升 agent 在真实世界随机环境中的鲁棒性。</p>
 <p>由 <a href="https://huggingface.co/Qwen/Qwen2.5-Coder-32B-Instruct">Qwen/Qwen2.5-Coder-32B-Instruct</a> 生成</p>
 <p><a href="https://huggingface.co/papers?q=large%20language%20models">大语言模型</a>（LLM）的近期进展，推动了 LLM 作为<a href="https://huggingface.co/papers?q=interactive%20agents">交互式 agent</a> 的广泛部署——这类 agent 能够<a href="https://huggingface.co/papers?q=reasoning">推理</a>、<a href="https://huggingface.co/papers?q=planning">规划</a>并使用<a href="https://huggingface.co/papers?q=tool%20use">工具</a>。尽管在现有基准上表现强劲，这类 agent 一旦部署到真实环境，往往出现明显退化，因为真实环境本质上是随机且不完美的。我们认为，这种落差源于理想化训练设置与真实交互动态之间的根本错配：当前范式依赖精心整理的任务指令，以及稳定、受控良好的环境。为填补这一空白，我们提出 NoisyAgent，一个把<a href="https://huggingface.co/papers?q=environmental%20imperfections">环境不完美</a>显式纳入 <a href="https://huggingface.co/papers?q=agent%20learning">agent 学习</a>过程的 <a href="https://huggingface.co/papers?q=agentic%20training%20framework">agentic 训练框架</a>。我们识别出真实场景中交互噪声的两大来源：<a href="https://huggingface.co/papers?q=user%20noise">用户噪声</a>，刻画用户交互中的模糊与多变；<a href="https://huggingface.co/papers?q=tool%20noise">工具噪声</a>，反映工具执行中的失败与异常。我们通过在训练环境中修改用户交互模式、模拟工具执行结果，把这类扰动引入<a href="https://huggingface.co/papers?q=training%20pipeline">训练流程</a>。为了在稳定训练的同时促使 agent 应对越来越难的缺陷，噪声只施加于一部分 <a href="https://huggingface.co/papers?q=rollout">rollout</a>，并在模型逐步适应当前噪声水平的过程中提高难度。大量实验表明，我们的方法在噪声与动态环境下都能持续提升 agent 鲁棒性。我们的分析还发现，在噪声条件下训练，在理想化基准上同样带来性能提升，这说明受控地暴露于环境噪声，有助于促成更具<a href="https://huggingface.co/papers?q=generalizable%20reasoning">泛化性的推理</a>与<a href="https://huggingface.co/papers?q=decision-making%20behaviors">决策行为</a>。这些发现凸显了建模交互不完美对于弥合 agent 训练与<a href="https://huggingface.co/papers?q=real-world%20deployment">真实世界部署</a>之间差距的重要性。</p>
-<p><a href="https://arxiv.org/abs/2605.27209">查看 arXiv 页面</a> <a href="https://arxiv.org/pdf/2605.27209">查看 PDF</a>    <a href="https://huggingface.co/login?next=%2Fpapers%2F2605.27209"> 添加到收藏</a></p>
+<p><a href="https://arxiv.org/abs/2605.27209">查看 arXiv 页面</a> · <a href="https://arxiv.org/pdf/2605.27209">查看 PDF</a></p>
 <h3>社区</h3>
-<p><img src="https://huggingface.co/avatars/c2b0429e1de130d4b65d1f461f759e2a.svg" alt=""></p>
 <p>Chen1999</p>
 <p>论文提交者</p>
 <p>5 月 27 日</p>
 <p>欢迎讨论</p>
-<p><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1674830754237-63d3e0e8ff1384ce6c5dd17d.jpeg" alt=""></p>
 <p>librarian-bot</p>
 <p>5 月 28 日</p>
 <p>这是来自 <a href="https://huggingface.co/librarian-bots">Librarian Bot</a> 的自动消息。我找到了以下与本文相似的论文。</p>
 <p>以下论文由 Semantic Scholar API 推荐</p>
-<ul><li><a href="https://huggingface.co/papers/2604.18292">Agent-World: Scaling Real-World Environment Synthesis for Evolving General Agent Intelligence</a> (2026)</li><li><a href="https://huggingface.co/papers/2605.16143">Look Before You Leap: Autonomous Exploration for LLM Agents</a> (2026)</li><li><a href="https://huggingface.co/papers/2605.18703">EnvFactory: Scaling Tool-Use Agents via Executable Environments Synthesis and Robust RL</a> (2026)</li><li><a href="https://huggingface.co/papers/2604.15840">CoEvolve: Training LLM Agents via Agent-Data Mutual Evolution</a> (2026)</li><li><a href="https://huggingface.co/papers/2605.20061">Rewarding Beliefs, Not Actions: Consistency-Guided Credit Assignment for Long-Horizon Agents</a> (2026)</li><li><a href="https://huggingface.co/papers/2604.21590">AgenticQwen: Training Small Agentic Language Models with Dual Data Flywheels for Industrial-Scale Tool Use</a> (2026)</li><li><a href="https://huggingface.co/papers/2604.05336">TRACE: Capability-Targeted Agentic Training</a> (2026)</li></ul>
+<ul><li><a href="https://huggingface.co/papers/2604.18292">Agent-World：扩展真实世界环境合成，推动通用智能体能力演化</a> (2026)</li><li><a href="https://huggingface.co/papers/2605.16143">三思而后行：面向大语言模型智能体的自主探索</a> (2026)</li><li><a href="https://huggingface.co/papers/2605.18703">EnvFactory：通过可执行环境合成与鲁棒强化学习规模化训练工具使用智能体</a> (2026)</li><li><a href="https://huggingface.co/papers/2604.15840">CoEvolve：通过智能体与数据的共同演化训练 LLM 智能体</a> (2026)</li><li><a href="https://huggingface.co/papers/2605.20061">奖励信念而非行动：面向长程智能体的一致性引导信用分配</a> (2026)</li><li><a href="https://huggingface.co/papers/2604.21590">AgenticQwen：通过双数据飞轮训练小型智能体语言模型，实现工业规模工具使用</a> (2026)</li><li><a href="https://huggingface.co/papers/2604.05336">TRACE：面向特定能力的智能体训练</a> (2026)</li></ul>
 <p>如果你觉得这条评论有帮助，请点赞！</p>
 <p>如果你想获得 Hugging Face 上任意论文的推荐，请看<a href="https://huggingface.co/spaces/librarian-bots/recommend_similar_papers">这个</a> Space</p>
-<p>你可以在评论中 @ Librarian Bot 直接向它索取论文推荐：<code>@librarian-bot recommend</code></p>
-<p>在你的 agent 中获取这篇论文：</p>
-<p>hf papers read 2605.27209</p>
-<p>还没有最新的 CLI？</p>
-<p>curl -LsSf https://hf.co/cli/install.sh | bash</p>
-<h2>引用本文的模型 0</h2>
-<p>暂无链接本文的模型</p>
-<p>在模型 README.md 中引用 arxiv.org/abs/2605.27209，即可从此页面链接。</p>
-<h2>引用本文的数据集 0</h2>
-<p>暂无链接本文的数据集</p>
-<p>在数据集 README.md 中引用 arxiv.org/abs/2605.27209，即可从此页面链接。</p>
-<h3>引用本文的 Spaces 0</h3>
-<p>暂无链接本文的 Space</p>
-<p>在 Space README.md 中引用 arxiv.org/abs/2605.27209，即可从此页面链接。</p>
-<h2>包含本文的收藏集 0</h2>
-<p>暂无包含本文的收藏集</p>
-<p>将本文加入<a href="https://huggingface.co/new-collection">收藏集</a>，即可从此页面链接。</p>]]></content:encoded>
+<p>你可以在评论中 @ Librarian Bot 直接向它索取论文推荐：<code>@librarian-bot recommend</code></p>]]></content:encoded>
     </item>
   </channel>
 </rss>

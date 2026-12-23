@@ -9,13 +9,12 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: 3a2d49bf22ac
+body_sha: 2f884f00c355
 ---
-
 
 2026年3月24日
 
-公司
+[公司](https://openai.com/news/company-announcements/)
 
 # OpenAI Foundation 最新动态
 
@@ -94,8 +93,6 @@ OpenAI Foundation 董事会目前正在寻找执行总监的人选。在接下�
 我们的目标，是帮助更多人解决最具挑战性的难题，更好地照顾所爱之人，并去创造那些此前触不可及的充实生活。
 
 我们对未来的工作充满期待，并将在接下来的几个月中分享更多进展。
-
-- [2026 年](https://openai.com/news/?tags=2026)
 
 ## 作者
 

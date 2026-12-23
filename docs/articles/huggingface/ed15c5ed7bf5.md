@@ -9,7 +9,7 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: f00250b1b1dc
+body_sha: fa89a4c1f4eb
 ---
 
 # 案例研究：用 Hugging Face Infinity 与现代 CPU 实现毫秒级延迟
@@ -22,28 +22,28 @@ body_sha: f00250b1b1dc
 
 ## 引言
 
-迁移学习改变了机器学习——从自然语言处理（NLP）到音频和计算机视觉任务，准确率达到了新的高度。在 Hugging Face，我们努力让这些复杂的新模型和大型 checkpoint 尽可能易于获取和使用。但尽管研究者和数据科学家已经转入 Transformer 新世界，很少有公司能够把这些庞大的复杂模型规模化地部署到生产环境。
+迁移学习改变了机器学习——从自然语言处理（NLP）到音频和计算机视觉任务，准确率达到了新的高度。在 Hugging Face，我们努力让这些复杂的新模型和大型模型检查点 尽可能易于获取和使用。但尽管研究者和数据科学家已开始广泛采用 Transformer，很少有公司能够把这些庞大的复杂模型规模化地部署到生产环境。
 
-主要瓶颈是预测延迟——它让大规模部署运行昂贵、让实时用例无法落地。解决这一难题对任何机器学习工程团队都是艰苦的工程挑战，需要使用先进技术把模型一路优化到硬件层。
+主要瓶颈是预测延迟——它使大规模部署成本高昂，也让实时场景难以实现。解决这一难题对任何机器学习工程团队都是艰苦的工程挑战，需要使用先进技术从模型一直优化到硬件层。
 
-通过 [Hugging Face Infinity](https://huggingface.co/infinity)，我们提供一个容器化方案，让最受欢迎的 Transformer 模型可以轻松地部署为低延迟、高吞吐、硬件加速的推理管道。企业既能获得 Transformer 的精度，也能获得大批量部署所需的效率，而一切都在一个易用的包里。在这篇博客中，我们想分享 Infinity 运行在最新一代 Intel Xeon CPU 上的详细性能结果，帮你的 Transformer 部署达到成本、效率与延迟的最优。
+通过 [Hugging Face Infinity](https://huggingface.co/infinity)，我们提供一个容器化方案，让最受欢迎的 Transformer 模型可以轻松地部署为低延迟、高吞吐、硬件加速的推理流水线。企业既能获得 Transformer 的精度，也能获得大批量部署所需的效率，而一切都在一个易用的包里。在这篇博客中，我们想分享 Infinity 运行在最新一代 Intel Xeon CPU 上的详细性能结果，帮你的 Transformer 部署达到成本、效率与延迟的最佳平衡。
 
 ## 什么是 Hugging Face Infinity
 
-Hugging Face Infinity 是一个面向客户的容器化方案，可在任意基础设施上为最先进 Transformer 模型部署端到端优化的推理管道。
+Hugging Face Infinity 是一个面向客户的容器化方案，可在不同基础设施上为最先进 Transformer 模型部署端到端优化的推理流水线。
 
-Hugging Face Infinity 由 2 个主要服务组成：
+Hugging Face Infinity 由两项主要服务组成：
 
 - Infinity Container 是一个硬件优化的推理方案，以 Docker 容器交付。
 - Infinity Multiverse 是一个模型优化服务，把 Hugging Face Transformer 模型针对目标硬件进行优化。Infinity Multiverse 与 Infinity Container 兼容。
 
-Infinity Container 专为在目标硬件架构上运行而构建，并暴露一个 HTTP /predict 端点用于推理。
+Infinity Container 专为在目标硬件架构上运行而构建，并提供一个 HTTP /predict 端点用于推理。
 
 ![Infinity Overview](https://huggingface.co/blog/assets/46_infinity_cpu_performance/overview.png)
 
-Figure 1. Infinity Overview
+图 1：Infinity 概览
 
-一个 Infinity Container 被设计为服务 1 个模型和 1 个任务。任务对应 [Transformers Pipelines 文档](https://huggingface.co/docs/transformers/master/en/main_classes/pipelines)中定义的机器学习任务。撰写本文时，支持的任务包括特征提取/文档嵌入、排序、序列分类和 token 分类。
+一个 Infinity Container 用于服务一个模型和一项任务。任务对应 [Transformers Pipelines 文档](https://huggingface.co/docs/transformers/master/en/main_classes/pipelines)中定义的机器学习任务。撰写本文时，支持的任务包括特征提取/文档嵌入、排序、序列分类和 token 分类。
 
 关于 Hugging Face Infinity 的更多信息见 [hf.co/infinity](https://huggingface.co/infinity)；如果你有兴趣亲自测试，可以在 [hf.co/infinity-trial](https://huggingface.co/infinity-trial) 注册免费试用。
 
@@ -53,11 +53,11 @@ Figure 1. Infinity Overview
 
 ![Infinity End-to-End Pipeline](https://huggingface.co/blog/assets/46_infinity_cpu_performance/pipeline.png)
 
-Figure 2. Infinity End-to-End Pipeline
+图 2：Infinity 端到端推理流程
 
 ### 环境
 
-基准环境使用 [Amazon EC2 C6i 实例](https://aws.amazon.com/ec2/instance-types/c6i)——由第三代 Intel Xeon Scalable 处理器驱动的算力优化实例。这些新的 Intel 实例采用 ice-lake 制程技术，支持 Intel AVX-512、Intel Turbo Boost 和 Intel Deep Learning Boost。
+基准环境使用 [Amazon EC2 C6i 实例](https://aws.amazon.com/ec2/instance-types/c6i)——由第三代 Intel Xeon Scalable 处理器驱动的计算优化型实例。这些新的 Intel 实例采用 Ice Lake 微架构，支持 Intel AVX-512、Intel Turbo Boost 和 Intel Deep Learning Boost。
 
 除了对机器学习负载的卓越性能，Intel Ice Lake C6i 实例还提供了出色的性价比，是我们在 Amazon Web Services 上部署 Infinity 的推荐选择。更多内容请访问 [EC2 C6i instance](https://aws.amazon.com/ec2/instance-types/c6i) 页面。
 
@@ -66,32 +66,32 @@ Figure 2. Infinity End-to-End Pipeline
 对 BERT 类模型做基准时，最常被采用的指标有两个：
 
 - **延迟（Latency）**：模型单次预测（预处理、预测、后处理）所花时间
-- **吞吐（Throughput）**：在固定时间内、遵循物理 CPU 核心数、序列长度和 Batch Size 的某一基准配置下完成的执行次数
+- **吞吐（Throughput）**：在固定时间内、遵循物理 CPU 核心数、序列长度和 批大小 的某一基准配置下完成的执行次数
 
 本博客将用这两个指标在多种配置下对 Hugging Face Infinity 做基准，以理解各项收益与取舍。
 
 ## 结果
 
-为运行基准，我们为 [EC2 C6i 实例](https://aws.amazon.com/ec2/instance-types/c6i)（Ice-lake）构建了 infinity 容器，并使用 Infinity Multiverse 对用于序列分类的 [DistilBERT](https://huggingface.co/docs/transformers/model_doc/distilbert) 模型做了优化。
+为运行基准，我们为 [EC2 C6i 实例](https://aws.amazon.com/ec2/instance-types/c6i)（Ice-lake）构建了 Infinity 容器，并使用 Infinity Multiverse 对用于序列分类的 [DistilBERT](https://huggingface.co/docs/transformers/model_doc/distilbert) 模型做了优化。
 
-这个针对 ice-lake 优化的 Infinity Container，相比现有的 cascade-lake 实例可实现最高 34% 的延迟与吞吐改善，相比运行在 ice-lake 上的原版 transformers 可实现最高 800% 的延迟与吞吐改善。
+这个针对 Ice Lake 优化的 Infinity Container，相比现有的 Cascade Lake 实例可实现最高 34% 的延迟与吞吐表现改善，相比运行在 Ice Lake 上的原版 transformers 可实现最高 800% 的延迟与吞吐表现改善。
 
 我们创建的基准由 192 个不同实验与配置组成。实验覆盖了：
 
 - 物理 CPU 核心数：1、2、4、8
 - 序列长度：8、16、32、64、128、256、384、512
-- Batch_size：1、2、4、8、16、32
+- 批大小：1、2、4、8、16、32
 
 每个实验中，我们收集以下数据：
 
 - 吞吐（每秒请求数）
 - 延迟（min、max、avg、p90、p95、p99）
 
-基准的完整数据见这个 google spreadsheet：[🤗 Infinity: CPU Ice-Lake Benchmark](https://docs.google.com/spreadsheets/d/1GWFb7L967vZtAS1yHhyTOZK1y-ZhdWUFqovv7-73Plg/edit?usp=sharing)。
+基准的完整数据见这个 Google 电子表格：[🤗 Infinity: CPU Ice-Lake Benchmark](https://docs.google.com/spreadsheets/d/1GWFb7L967vZtAS1yHhyTOZK1y-ZhdWUFqovv7-73Plg/edit?usp=sharing)。
 
 本文挑选展示部分基准结果，包括最佳延迟和最佳吞吐配置。
 
-此外，我们把基准所用的 [DistilBERT](https://huggingface.co/bhadresh-savani/distilbert-base-uncased-emotion) 模型以 API endpoint 形式部署在 2 个物理核心上。你可以亲自测试，感受 Infinity 的性能。下面是向该托管端点发送请求的 `curl` 命令。API 会返回一个 `x-compute-time` HTTP 头，包含端到端管道的耗时。
+此外，我们把基准所用的 [DistilBERT](https://huggingface.co/bhadresh-savani/distilbert-base-uncased-emotion) 模型以 API 端点 形式部署在 2 个物理核心上。你可以亲自测试，感受 Infinity 的性能。下面是向该托管端点发送请求的 `curl` 命令。API 会返回一个 `x-compute-time` HTTP 头，包含端到端管道的耗时。
 
 ```
 curl --request POST `-i` \
@@ -102,30 +102,32 @@ curl --request POST `-i` \
 
 ### 吞吐
 
-下面是 infinity 以 batch size 1 运行在 2 个物理核心上的吞吐对比，对照组为原版 transformers。
+下面是 infinity 以 批大小 1 运行在 2 个物理核心上的吞吐对比，对照组为原版 transformers。
 
 ![Throughput: Infinity vs Transformers](https://huggingface.co/blog/assets/46_infinity_cpu_performance/throughput.png)
 
-Figure 3. Throughput: Infinity vs Transformers
+图 3：Infinity 与 Transformers 的吞吐量对比
 
-| Sequence Length | Infinity | Transformers | improvement |
+| 序列长度 | Infinity | Transformers | 原文 improvement |
 | --- | --- | --- | --- |
-| 8 | 248 req/sec | 49 req/sec | +506% |
-| 16 | 212 req/sec | 50 req/sec | +424% |
-| 32 | 150 req/sec | 40 req/sec | +375% |
-| 64 | 97 req/sec | 28 req/sec | +346% |
-| 128 | 55 req/sec | 18 req/sec | +305% |
-| 256 | 27 req/sec | 9 req/sec | +300% |
-| 384 | 17 req/sec | 5 req/sec | +340% |
-| 512 | 12 req/sec | 4 req/sec | +300% |
+| 8 | 248 请求/秒 | 49 请求/秒 | +506% |
+| 16 | 212 请求/秒 | 50 请求/秒 | +424% |
+| 32 | 150 请求/秒 | 40 请求/秒 | +375% |
+| 64 | 97 请求/秒 | 28 请求/秒 | +346% |
+| 128 | 55 请求/秒 | 18 请求/秒 | +305% |
+| 256 | 27 请求/秒 | 9 请求/秒 | +300% |
+| 384 | 17 请求/秒 | 5 请求/秒 | +340% |
+| 512 | 12 请求/秒 | 4 请求/秒 | +300% |
+
+*归档说明：原表将吞吐比值标为带加号的 improvement，例如 248/49 约为基准的 506%，即实际增加约 406%。此处保留原表数据。*
 
 ### 延迟
 
-下面是 Hugging Face Infinity 在 2 个物理核心、Batch Size 1 下某次实验的延迟结果。值得注意的是 Infinity 的稳健与恒定——p95、p99 或 p100（最大延迟）的偏离极小。基准中的其他实验也印证了这一结果。
+下面是 Hugging Face Infinity 在 2 个物理核心、批大小 1 下某次实验的延迟结果。值得注意的是 Infinity 的稳定性和一致性——p95、p99 或 p100（最大延迟）的偏离极小。基准中的其他实验也印证了这一结果。
 
 ![Latency (Batch=1, Physical Cores=2)](https://huggingface.co/blog/assets/46_infinity_cpu_performance/latency.png)
 
-Figure 4. Latency (Batch=1, Physical Cores=2)
+图 4：延迟（批大小为 1，物理核心数为 2）
 
 ## 结论
 

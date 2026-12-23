@@ -1,17 +1,15 @@
 ---
 vendor: groq
 title: OpenAI GPT-OSS-Safeguard 20B
-original_title: 
-url: https://console.groq.com/docs/changelog.md
+original_title:
+url: https://console.groq.com/docs/changelog.md#openai-gptosssafeguard-20b
 date: 2025-10-29
 lang: en
 captured: 2026-10-08
 extractor: readability-v1
 status: ok
-body_sha: 9890643f3fe6
+body_sha: ddabac840dae
 ---
-
-### Added[OpenAI GPT-OSS-Safeguard 20B](#openai-gptosssafeguard-20b)
 
 [GPT-OSS-Safeguard 20B](https://console.groq.com/docs/model/openai/gpt-oss-safeguard-20b) is OpenAI's first open weight reasoning model specifically trained for safety classification tasks. Fine-tuned from GPT-OSS, this model helps classify text content based on customizable policies, enabling bring-your-own-policy Trust & Safety AI where your own taxonomy, definitions, and thresholds guide classification decisions.
 
@@ -40,9 +38,7 @@ body_sha: 9890643f3fe6
 
 **Example Usage:**
 
-curl
-
-```
+```bash
 curl https://api.groq.com/openai/v1/chat/completions \
   -H "Authorization: Bearer $GROQ_API_KEY" \
   -H "Content-Type: application/json" \
@@ -60,6 +56,3 @@ curl https://api.groq.com/openai/v1/chat/completions \
     ]
   }'
 ```
-  
-  
----

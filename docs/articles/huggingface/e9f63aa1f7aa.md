@@ -9,7 +9,7 @@ captured: 2026-10-10
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 83e4720026c1
+body_sha: 6adabdb7bb29
 ---
 
 # UK AISI 与 EvalEval 如何让基准测试结果可复现
@@ -106,43 +106,20 @@ EvalEval Coalition 是一个研究社区，为评测生态发展与科学立足�
 - [Every Eval Ever](https://evalevalai.com/projects/every-eval-ever/)
 - [Evaluation Cards](https://evalcards.evalevalai.com/)
 
-我们博客的其他文章
 
-evaluation
 
-community
 
-leaderboard
 
-## 在 Hugging Face 的 Model Pages 上展示 Every Eval Ever 的结果
 
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6238f87f35384c2bcccb3889/vvQDZb934B36xPt_Gokjh.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6413251362e6057cbb6259bd/k8UMg_tnorG_uCXidybZ7.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1678663263366-63e0eea7af523c37e5a77966.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/67c7276e0c51bafa5ee8e033/yBl9QsWcQp4XtqUj4Ni_0.jpeg)
-- +3
 
-54
 
-2026 年 6 月 30 日
 
-nlp
 
-evaluation
 
-retrieval
 
-## 推出 RTEB：检索评测的新标准
 
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/61f33092a92c9a858b654991/jFRUSeZ6DnI27dlCAQRHq.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/5ff5943752c26e9bc240bada/Exyzf3C_gJ2KdsL4K5_cq.png)
-- ![](https://huggingface.co/avatars/7a4067accdd1005f78c3c4adad3ee0a5.svg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/64cc0e80a257a3212c0c4b24/wqs6WZN8-3OQthcnQXgN7.png)
-- +2
 
-149
 
-2025 年 10 月 1 日
 
 ### 社区
 
@@ -163,22 +140,3 @@ Nomad-link-id
 点击这里
 
 。
-
-在此轻点或粘贴以上传图片
-
-· [注册](https://huggingface.co/join?next=%2Fblog%2Fevaleval-aisi) 或 [登录](https://huggingface.co/login?next=%2Fblog%2Fevaleval-aisi) 即可评论
-
-
-
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/6413251362e6057cbb6259bd/k8UMg_tnorG_uCXidybZ7.jpeg)](https://huggingface.co/evijit)
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/vnmbzcTMfdqnuzbONym__.png)](https://huggingface.co/dariocava)
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/1583857146757-5e67bdd61009063689407479.jpeg)](https://huggingface.co/clem)
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/1594144055859-5ee3a7cd2a3eae3cbdad1305.jpeg)](https://huggingface.co/yjernite)
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/66e691d778f2c37966d1d614/1MJg4zMGny3kmC5TPdjN3.png)](https://huggingface.co/DVRRK)
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/69d94b034b0d592e906bc968/8HDc1xHMRnIlqJDI6CG_4.jpeg)](https://huggingface.co/vzn2auto)
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/01iAmRqyak7mlJT6EDgxJ.png)](https://huggingface.co/MikeEliteLLM)
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/62543749b777cd32720675c2/EF_KRZO4hTo8TWXOtvc-n.png)](https://huggingface.co/irenesolaiman)
-- [![](https://huggingface.co/avatars/89ddd33671ed6f23c8b9c33f0674033b.svg)](https://huggingface.co/Jureko11)
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/IWp7GmKqFXZxE8LB2nADg.png)](https://huggingface.co/birkanoge)
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/64a99fe3e831371424f583b9/dhKFIea8_zxhLnc2DVQuU.png)](https://huggingface.co/enixmeng)
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/7sTK8Q_gZRoOz0uaKnVNJ.png)](https://huggingface.co/luke-loan-atlas)

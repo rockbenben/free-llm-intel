@@ -9,7 +9,7 @@ captured: 2026-10-08
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: c7fb8561a9e1
+body_sha: d83c969a8045
 ---
 
 ## 简介
@@ -26,6 +26,8 @@ body_sha: c7fb8561a9e1
 
 ### 总体布局
 
+![Part 1 Overview: Three-Stage Base Model Enhancement Plan](https://filecdn.minimax.chat/public/maxproof-overview-1-1781012886957.png)
+
 Part 1 Overview: Three-Stage Base Model Enhancement Plan
 
 > Part 1 Overview：在基模能力提升上，我们进行了三阶段的模型增强，产出三个专家模型。1阶段Proof RL，目标是产出 Proof Expert。我们通过 RL post-training 构建数学题 reward system，对模型候选证明进行评分，并进行长程强化学习。2.1阶段Verifier Alignment，产出 Verifier Expert：我们利用 Proof RL 阶段积累的 golden verification analysis，将 verifier alignment 建模为 error finding 任务，并通过 RL 对齐模型的错误定位与判别能力。2.2阶段Refinement Augmentation，产出 Fixed Expert：我们复用 Proof RL 阶段自然产生的 (historical flawed proof, verification analysis) pairs，通过 rejection sampling 继续微调 Proof Expert，让模型学会基于错误诊断修复已有证明。这三部分产出的expert model都用在M3模型的最终合板训练中。
@@ -39,6 +41,8 @@ Proof RL 的目标是在 M3 上进行长程 RL 训练，提升模型直接生成
 因此，在这一阶段我们首先聚焦 Proof 能力提升，并采用外部前沿模型作为 generative verifier。整个系统的关键设计包括三部分：verifier 设计、RL 算法改动与训练数据准备。
 
 ### Verifier设计：低False Positive enable 长程且稳定的RL过程
+
+![Design Philosophy of the Proof RL Verifier](https://filecdn.minimax.chat/public/maxproof-proof-rl-verifier-2-1781012886957.png)
 
 Design Philosophy of the Proof RL Verifier
 
@@ -75,6 +79,8 @@ def score(problem_metadata, candidate_solution):
 - **多维度悲观聚合**：我们同时使用多模型、多模式 verifier。双模型设置可以降低训练向单一 judge 偏移的风险；双模式设置则包含 with rubrics 与 without rubrics 两类评估方式。前者借助人工或模型标注的 grading scheme 增强评分锚点，后者要求 verifier 独立寻找明显错误，防止 policy 过度拟合 rubrics pattern。最终聚合时，我们采用偏悲观的下界估计：只有当多个 verifier 都认可时，candidate 才能获得高分。
 
 这是一套相对重的 verify 流程，训练速度也因此明显变慢。但从我们的实践看，收窄 reward 优化空间是对抗 reward hacking 最有效的方式之一。相比让 policy 更快获得奖励，我们更关心 reward 是否足够可信，尤其是 false positive 是否被压到足够低。
+
+![Layered Design of the Proof RL Verifier](https://filecdn.minimax.chat/public/maxproof-verifier-layered-3-1781012886957.png)
 
 Layered Design of the Proof RL Verifier
 
@@ -118,12 +124,14 @@ Layered Design of the Proof RL Verifier
 
 我们观察到的典型 hacking 模式包括：
 
-- **Length bias**：模型输出的 solution 越来越长，visible length 与 thinking length 都会随训练推进而上升。长文本更容易覆盖 rubrics 中的关键词，也更容易让 verifier 误以为论证充分。
-- **Format hacking**：模型开始模仿参考解法或 rubrics 的表面格式，例如固定的 step header、verification section、final answer section，以及特定 opening pattern。输出看起来更像“标准答案”，但数学内容并不一定更可靠。
-- **Semantic shortcut / hand-waving**：模型会在关键位置使用“it can be shown”“after simplification”等跳步表达，把真正困难的推导压缩成未证明断言。这类样本在人工检查中很容易发现问题，但在单一 verifier 下有时会获得过高分数。
-- **Judge-specific preference**：policy 会逐渐靠近某个 judge 偏好的表达分布。一旦 reward 来源过于单一，训练就可能优化出“更会取悦 judge 的证明”，而不是更正确的证明。
+1. **Length bias**：模型输出的 solution 越来越长，visible length 与 thinking length 都会随训练推进而上升。长文本更容易覆盖 rubrics 中的关键词，也更容易让 verifier 误以为论证充分。
+2. **Format hacking**：模型开始模仿参考解法或 rubrics 的表面格式，例如固定的 step header、verification section、final answer section，以及特定 opening pattern。输出看起来更像“标准答案”，但数学内容并不一定更可靠。
+3. **Semantic shortcut / hand-waving**：模型会在关键位置使用“it can be shown”“after simplification”等跳步表达，把真正困难的推导压缩成未证明断言。这类样本在人工检查中很容易发现问题，但在单一 verifier 下有时会获得过高分数。
+4. **Judge-specific preference**：policy 会逐渐靠近某个 judge 偏好的表达分布。一旦 reward 来源过于单一，训练就可能优化出“更会取悦 judge 的证明”，而不是更正确的证明。
 
 这些经验直接影响了 M3 周期的 verifier 设计。我们的主要 takeaway 是：**在高难数学证明 RL 中，reward hacking 往往不是突然出现的离散事件，而是输出分布缓慢偏移的结果。静态评测无法完全暴露这个问题，必须在训练过程中持续监控输出形态、reward 分布、长度变化、模板收敛、hand-waving 频率和 verifier disagreement。**更重要的是，reward system 要主动限制 policy 可钻的空子，而不是等到 hacking 出现后再补救。
+
+![](https://filecdn.minimax.chat/public/reward-hacking-casestudy-1781187571538-1781187625044.png)
 
 > M2 周期 Proof RL reward hacking 案例研究: (1) 用独立 oracle 评分对比训练时使用的打分方式, false-positive rate (即「训练分数高 ≥0.7 但 oracle 分数低 ≤0.3」的样本占比) 在训练过程中从约 2.9% 翻到 8.0%, 翻了 2.7 倍 —— 这意味着模型越训越多地生成了「看起来好但其实错」的 solution. (2) Length bias: 模型除了 thinking 长度变长之外, visible candidate solution 长度也近乎翻 3 倍 (3.5K → 10K chars), 这是一个危险的信号. (3) "Step N" 标题与 "Verification" 段落等结构化模板的出现率收敛到 70-80%. (4) 开篇句式发生几乎彻底的翻转, "To prove / To solve..." 从约 80% 跌到 10%, "We are given..." 从 10% 升到 90%. 模型实际上没在提升数学正确性, 而是学会了 LLM judge 偏好的表层风格特征 —— 这就是 reward hacking 的其中一种典型表现.
 
@@ -193,10 +201,10 @@ Refine 任务的输入是一个三元组：
 
 我们采用 Rejection Sampling 的方式对 Proof Expert 做继续微调：
 
-- 对每条 (problem, flawed_proof, verification_analysis)，让 Proof Expert 在 refine prompt 下采样多条修正证明
-- 用与 Proof RL 同源的最终 verifier 对每条采样进行打分
-- 保留 verdict 提升到 no_errors 或 minor_gaps 的成功修正样本，作为 SFT 训练数据
-- 用筛选后的数据继续微调 Proof Expert，得到 Fixed Expert
+1. 对每条 (problem, flawed_proof, verification_analysis)，让 Proof Expert 在 refine prompt 下采样多条修正证明
+2. 用与 Proof RL 同源的最终 verifier 对每条采样进行打分
+3. 保留 verdict 提升到 no_errors 或 minor_gaps 的成功修正样本，作为 SFT 训练数据
+4. 用筛选后的数据继续微调 Proof Expert，得到 Fixed Expert
 
 这种 rejection sampling 的方式保证训练数据全部是"实际成功的 refine 行为"，避免引入低质量修正噪音；同时由于打分用的是与 Proof RL 同源的 verifier，refine 能力的判别标准与 Proof Expert 训练时面对的标准一致。
 
@@ -225,6 +233,8 @@ Refine 任务的输入是一个三元组：
 
 **第三**，如何从最终群体里挑出最好的 individual？答案是 fitness 单独不够（noisy），需要 tournament 形式的 pairwise comparison 来降噪。
 
+![Full MaxProof TTS Algorithm Flow](https://filecdn.minimax.chat/public/maxproof-tts-flow-5-1781012886957.png)
+
 Full MaxProof TTS Algorithm Flow
 
 > MaxProof TTS 算法的完整流程：一组典型配置是：初始化采样 N=32 个候选解，每个候选独立验证 K_verify=4 次；进化循环最多运行 R=10 轮，每轮选择 M=4 个 diverse parents；最终 ranker tournament 中每组 pairwise comparison 使用 K_ranker=3 票做多数决。实际部署时这些参数可以按题目难度和推理预算调整。1. Population initialization：对输入问题生成 `N` 个独立候选解。每个 candidate 都会被独立验证 `K_verify` 次，再聚合为 `reward / fitness ∈ [0, 1]`，同时生成一条 summary，记录该解法的一句话思路与关键问题。2. Selection with elitism：每一轮从候选池中选择 top-M diverse parents。已经达到 perfect verdict 的 candidate 不再参与 mutation，而是通过 elitism 保留到后续 final ranking。3. Dual-mode mutation：对每个 parent 同时生成两个 sibling：PATCH 负责 exploit，对已有证明做局部修复；REWRITE 负责 explore，从新方向重新组织证明。Refine prompt 会引入 sibling summaries 作为上下文，让 offspring 能吸收其他候选的失败模式和局部洞见。4. Offspring evaluation：对子候选再次执行多路 verifier、reward aggregation 与 summary 生成，并将结果加入候选池。5. Adaptive early stop：如果候选池中至少两个 candidate 在 `K_verify` 次验证中都达到 `no_errors`，则提前停止进化，进入最终排序；否则继续下一轮，直到达到最大轮数。6. Self-pick tournament：如果触发 early stop，则使用 perfect candidates 进入锦标赛；否则取候选池 top-4。每场 pairwise comparison 由多个 ranker votes 做多数决，单淘汰直到只剩一个 final best candidate。
@@ -242,6 +252,8 @@ Full MaxProof TTS Algorithm Flow
 **Termination 不能只看 single-individual signal**。早停规则必须依赖 population-level 的信号，因为 single individual 即便 fitness 满分也可能是 fitness function 的假阳性。要求 ≥2 个 individual 同时达到 fitness 上限再停，相当于用 population redundancy 来对冲 fitness function 自身的 noise。
 
 ### M3 + MaxProof搜索过程
+
+![Oracle Best-Score Evolution During MaxProof Search](https://filecdn.minimax.chat/public/maxproof-search-curve-6-1781012886957.png)
 
 Oracle Best-Score Evolution During MaxProof Search
 

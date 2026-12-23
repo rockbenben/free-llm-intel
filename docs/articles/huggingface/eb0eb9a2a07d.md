@@ -8,24 +8,11 @@ lang: zh
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 7db591b96920
+body_sha: b22efc62bb93
 translator: agent
 ---
 
 # 探索 Diffusers 中的量化后端
-
-发布于
-					2025 年 5 月 21 日
-
-
-
-
-
-
-
-
-
-
 
 像 Flux（一种基于 flow 的文本生成图像模型）这样的大型扩散模型能生成令人惊艳的图像，但体量可能成为门槛——需要大量显存和算力。量化提供了一个有力的解法：把这些模型压缩，让它们在不过多牺牲性能的前提下更易使用。但灵魂拷问永远是：你真的能看出最终图像的差别吗？
 
@@ -45,7 +32,7 @@ translator: agent
 
 在此前的文章《[Memory-efficient Diffusion Transformers with Quanto and Diffusers](https://huggingface.co/blog/quanto-diffusers)》基础上，这篇博客探索直接集成进 Hugging Face Diffusers 的多种量化后端。我们会看看 bitsandbytes、GGUF、torchao、Quanto 以及原生 FP8 支持如何让大而强的模型更易用，并以 Flux 为例演示用法。
 
-在深入各量化后端之前，先介绍 FluxPipeline（使用 [black-forest-labs/FLUX.1-dev](https://huggingface.co/black-forest-labs/FLUX.1-dev) checkpoint）及其各组件——它们正是我们要量化的对象。以 BF16 精度加载完整的 `FLUX.1-dev` 模型约需 31.447 GB 显存。主要组件如下：
+在深入各量化后端之前，先介绍 FluxPipeline（使用 [black-forest-labs/FLUX.1-dev](https://huggingface.co/black-forest-labs/FLUX.1-dev) 检查点）及其各组件——它们正是我们要量化的对象。以 BF16 精度加载完整的 `FLUX.1-dev` 模型约需 31.447 GB 显存。主要组件如下：
 
 - **文本编码器（CLIP 和 T5）：** **作用：** 处理输入的文本提示词。FLUX-dev 用 CLIP 做初步理解，用更大的 T5 做细致理解并改善文字渲染。 **显存：** T5 - 9.52 GB；CLIP - 246 MB（BF16 下）
 - **Transformer（主模型 - MMDiT）：** **作用：** 核心生成部分（Multimodal Diffusion Transformer，多模态扩散 Transformer）。根据文本嵌入在潜空间生成图像。  **显存：** 23.8 GB（BF16 下）
@@ -62,10 +49,11 @@ prompts = [
 
 ### bitsandbytes (BnB)
 
-[`bitsandbytes`](https://github.com/bitsandbytes-foundation/bitsandbytes) 是一个流行且易用的 8-bit / 4-bit 量化库，被广泛用于 LLM 和 QLoRA 微调。它同样适用于基于 transformer 的扩散与 flow 模型。
+[`bitsandbytes`](https://github.com/bitsandbytes-foundation/bitsandbytes) 是一个流行且易用的 8-bit / 4-bit 量化库，被广泛用于 LLM 和 QLoRA 微调。它同样适用于基于 Transformer 的扩散模型与流匹配模型。
 
 | BF16 | BnB 4-bit | BnB 8-bit |
 | --- | --- | --- |
+| [![BF16 输出：巴洛克、未来主义、黑色电影风格](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/quantization-backends-diffusers/combined_flux-dev_bf16_combined.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/quantization-backends-diffusers/combined_flux-dev_bf16_combined.png) | [![BnB 4 位输出：巴洛克、未来主义、黑色电影风格](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/quantization-backends-diffusers/combined_flux-dev_bnb_4bit_combined.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/quantization-backends-diffusers/combined_flux-dev_bnb_4bit_combined.png) | [![BnB 8 位输出：巴洛克、未来主义、黑色电影风格](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/quantization-backends-diffusers/combined_flux-dev_bnb_8bit_combined.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/quantization-backends-diffusers/combined_flux-dev_bnb_8bit_combined.png) |
 | *Flux-dev 模型输出在 BF16（左）、BnB 4-bit（中）、BnB 8-bit（右）量化下的视觉对比。（点击图片放大）* |  |  |
 
 | 精度 | 加载后显存 | 峰值显存 | 推理耗时 |
@@ -74,7 +62,7 @@ prompts = [
 | 4-bit | 12.584 GB | 17.281 GB | 12 秒 |
 | 8-bit | 19.273 GB | 24.432 GB | 27 秒 |
 
-所有基准测试在 1x NVIDIA H100 80GB GPU 上进行
+所有基准测试均在一张 NVIDIA H100 80 GB GPU 上进行
 
 示例（Flux-dev + BnB 4-bit）：
 
@@ -129,10 +117,11 @@ image.save("flux-dev_bnb_4bit.png")
 
 ### torchao
 
-[`torchao`](https://github.com/pytorch/ao) 是 PyTorch 原生的架构优化库，提供量化、稀疏化和自定义数据类型，设计上兼容 `torch.compile` 和 FSDP。Diffusers 支持 `torchao` 的多种特殊数据类型，可以对模型优化做细粒度控制。
+[`torchao`](https://github.com/pytorch/ao) 是 PyTorch 原生的模型优化库，提供量化、稀疏化和自定义数据类型，设计上兼容 `torch.compile` 和 FSDP。Diffusers 支持 `torchao` 的多种特殊数据类型，可以对模型优化做细粒度控制。
 
 | int4_weight_only | int8_weight_only | float8_weight_only |
 | --- | --- | --- |
+| [![torchao INT4 输出](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/quantization-backends-diffusers/combined_flux-dev_torchao_4bit_combined.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/quantization-backends-diffusers/combined_flux-dev_torchao_4bit_combined.png) | [![torchao INT8 输出](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/quantization-backends-diffusers/combined_flux-dev_torchao_8bit_combined.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/quantization-backends-diffusers/combined_flux-dev_torchao_8bit_combined.png) | [![torchao FP8 输出](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/quantization-backends-diffusers/combined_flux-dev_torchao_fp8_combined.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/quantization-backends-diffusers/combined_flux-dev_torchao_fp8_combined.png) |
 | *Flux-dev 模型输出在 torchao int4_weight_only（左）、int8_weight_only（中）、float8_weight_only（右）量化下的视觉对比。（点击图片放大）* |  |  |
 
 | torchao 精度 | 加载后显存 | 峰值显存 | 推理耗时 |
@@ -197,6 +186,7 @@ pipe = FluxPipeline.from_pretrained(
 
 | INT4 | INT8 | FP8 |
 | --- | --- | --- |
+| [![Quanto INT4 输出](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/quantization-backends-diffusers/combined_flux-dev_quanto_int4_combined.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/quantization-backends-diffusers/combined_flux-dev_quanto_int4_combined.png) | [![Quanto INT8 输出](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/quantization-backends-diffusers/combined_flux-dev_quanto_int8_combined.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/quantization-backends-diffusers/combined_flux-dev_quanto_int8_combined.png) | [![Quanto FP8 输出](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/quantization-backends-diffusers/combined_flux-dev_quanto_fp8_combined.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/quantization-backends-diffusers/combined_flux-dev_quanto_fp8_combined.png) |
 | *Flux-dev 模型输出在 Quanto INT4（左）、INT8（中）、FP8（右）量化下的视觉对比。（点击图片放大）* |  |  |
 
 | quanto 精度 | 加载后显存 | 峰值显存 | 推理耗时 |
@@ -271,6 +261,7 @@ GGUF 是在 llama.cpp 社区中流行的一种用于存放量化模型的文件�
 
 | Q2_k | Q4_1 | Q8_0 |
 | --- | --- | --- |
+| [![GGUF Q2_k 输出](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/quantization-backends-diffusers/combined_flux-dev_gguf_Q2_k_combined.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/quantization-backends-diffusers/combined_flux-dev_gguf_Q2_k_combined.png) | [![GGUF Q4_1 输出](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/quantization-backends-diffusers/combined_flux-dev_gguf_Q4_1_combined.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/quantization-backends-diffusers/combined_flux-dev_gguf_Q4_1_combined.png) | [![GGUF Q8_0 输出](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/quantization-backends-diffusers/combined_flux-dev_gguf_Q8_0_combined.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/quantization-backends-diffusers/combined_flux-dev_gguf_Q8_0_combined.png) |
 | *Flux-dev 模型输出在 GGUF Q2_k（左）、Q4_1（中）、Q8_0（右）量化下的视觉对比。（点击图片放大）* |  |  |
 
 | GGUF 精度 | 加载后显存 | 峰值显存 | 推理耗时 |
@@ -312,6 +303,7 @@ FP8 Layerwise Casting（逐层精度转换）是一种显存优化技术。原�
 
 | FP8 (e4m3) |
 | --- |
+| [![FP8 逐层转换输出](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/quantization-backends-diffusers/combined_flux-dev_fp8_layerwise_casting_combined.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/quantization-backends-diffusers/combined_flux-dev_fp8_layerwise_casting_combined.png) |
 | *Flux-dev 模型使用 FP8 Layerwise Casting（e4m3）量化的视觉输出。* |
 
 | 精度 | 加载后显存 | 峰值显存 | 推理耗时 |
@@ -441,7 +433,7 @@ pipe = FluxPipeline.from_pretrained(
 
 > 注意：torch.compile 会引入细微的数值差异，可能导致输出图像发生变化
 
-**torch.compile**：另一个互补的加速手段是用 PyTorch 2.x 的 torch.compile() 加速模型执行。编译不会直接降低内存占用，但可以显著提升推理速度。PyTorch 2.0 的 compile（Torch Dynamo）通过提前（ahead-of-time）追踪并优化模型计算图来实现加速。
+**torch.compile**：另一个互补的加速手段是用 PyTorch 2.x 的 torch.compile() 加速模型执行。编译不会直接降低内存占用，但可以显著提升推理速度。PyTorch 2.0 的 compile（Torch Dynamo）通过提前追踪（ahead-of-time）并优化模型计算图来实现加速。
 
 **torchao + `torch.compile`**：
 
@@ -451,9 +443,9 @@ pipe = FluxPipeline.from_pretrained(
 | int8_weight_only | 17.020 GB | 22.473 GB | 8 秒 | ~851 秒 |
 | float8_weight_only | 17.016 GB | 22.115 GB | 8 秒 | ~545 秒 |
 
-部分基准测试结果可在这里查看：
+部分基准测试结果：[查看原始评测数据集](https://huggingface.co/datasets/derekl35/diffusers-quantization-benchmarks/viewer/default/train)
 
-## 开箱即用的量化 checkpoint
+## 可直接使用的量化 检查点
 
 本博客中用到的 `bitsandbytes` 和 `torchao` 量化模型都在我们的 Hugging Face 集合里：[集合链接](https://huggingface.co/collections/diffusers/flux-quantized-checkpoints-682c951aebd378a2462984a0)。
 
@@ -464,32 +456,15 @@ pipe = FluxPipeline.from_pretrained(
 - **最省事的显存节省（NVIDIA）：** 从 `bitsandbytes` 4/8-bit 开始。它还可以与 `torch.compile()` 组合以加速推理。
 - **优先追求推理速度：** `torchao`、`GGUF`、`bitsandbytes` 都可以搭配 `torch.compile()`，有机会提升推理速度。
 - **硬件灵活性（CPU/MPS）、FP8 精度：** `Quanto` 是个不错的选择。
-- **图简单（Hopper/Ada）：** 试试 FP8 逐层转换（`enable_layerwise_casting`）。
+- **希望简化计算图（Hopper/Ada）：** 试试 FP8 逐层转换（`enable_layerwise_casting`）。
 - **要用现成的 GGUF 模型：** 用 GGUF 加载（`from_single_file`）。
-- **好奇量化下的训练？** 敬请期待后续博客！更新（2025 年 6 月 19 日）：[它来了](https://huggingface.co/blog/flux-qlora)！
+- **想了解量化条件下的训练？** 敬请期待后续博客！更新（2025 年 6 月 19 日）：[它来了](https://huggingface.co/blog/flux-qlora)！
 
 量化大大降低了使用大型扩散模型的门槛。多试试这些后端，找到最适合你需求的显存、速度与质量平衡点。
 
 *致谢：感谢 [Chunte](https://huggingface.co/Chunte) 为本文提供缩略图。*
 
 ## 文中提到的模型 1
-
-## 文中提到的 Spaces 1
-
-## 文中提到的 Collections 1
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -499,19 +474,6 @@ tolgacangoz
 
 2025 年 10 月 25 日
 
-
 此评论已被隐藏（标记为已解决）
 
-
-
-
-
-
-
-
-
 ## 文中提到的模型 1
-
-## 文中提到的 Spaces 1
-
-## 文中提到的 Collections 1

@@ -9,7 +9,7 @@ captured: 2026-11-21
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: f9bd3d049619
+body_sha: 5c58ef7c334f
 ---
 
 今天，商汤日日新全新多模态智能体模型**SenseNova 6.8 Flash Lite Preview预览版**正式上线SenseNova Token Plan。
@@ -32,6 +32,8 @@ body_sha: f9bd3d049619
 
 在这个演示中，模型突破了传统“信息获取”的方式，能够自主查阅分析新闻、政策、市场数据及各类多模态信号，识别关键变量，进行深度理解和推理，针对诸如市场动态、体育赛事与事件演化等构建面向未来情景，输出深度分析和预测报告。
 
+[观看原文视频 1](https://oss.sensetime.com/strapi/uploads/6_8preview_8_10_9a51a098fc.mp4)
+
 此外，新模型还有更多功能、用法等你来体验和解锁。它能帮你轻松制作动态PPT，完成内容撰写、图表制作与版式设计，支持原生 HTML 动态演示，打破传统静态排版的局限；能原生理解网页多模态信息、应用界面与本地文件，直接替你操作浏览器及应用，自主完成各项办公工作，脚本编写与自动化运行。
 
 ### 抢先体验
@@ -40,7 +42,3 @@ SenseNova 6.8 Flash Lite Preview 已正式开放体验，用户可享受每5小�
 
 - SenseNova Token Plan体验平台：[https://www.sensenova.cn/token-plan ](https://www.sensenova.cn/token-plan)
 - GitHub仓库：[https://github.com/OpenSenseNova/SenseNova6.8](https://github.com/OpenSenseNova/SenseNova6.8)
-
-## 更多资讯
-
-[**从大国外交现场到城市公共空间，商汤科技亮相APEC领导人会议周**2026/11/20](https://www.sensetime.com/cn/news/sensetime-apec-leaders-week-20261120-1525)[**商汤小浣熊·金融版正式推出，深化AI在金融行业的场景化应用**2026/11/19](https://www.sensetime.com/cn/news/sensetime-raccoon-finance-20261119-1522)[**SenseNova U1 Pro 获 Design Arena 双榜中国第一、全球第六**2026/11/19](https://www.sensetime.com/cn/news/sensenova-u1-pro-design-arena-20261119-1414)

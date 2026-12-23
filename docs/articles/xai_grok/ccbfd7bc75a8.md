@@ -9,150 +9,228 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 6f5fad44bf52
+body_sha: 526da59e935a
 ---
 
-# Imagine Image 2.0
+为真实创作工作打造的精准图像生成和编辑模型。
 
-精准的图片生成与编辑，为真实创作工作而生。
+Imagine Image 2.0 已正式开放，作为 [grok.com/imagine](https://grok.com/imagine?referrer=website&campaign=imagine-image-2-blog)、[iOS](https://apps.apple.com/app/grok-ai-chat-video/id6670324846) 和 [Android](https://play.google.com/store/apps/details?id=ai.x.grok) 应用中的新 **质量模式（Quality Mode）**。
 
-Open Grok.com
+Image 2.0 的目标很简单：**生成能在实际工作中使用的图像**。它更精确地遵从指令，包括细节；类似设计师一样规划字体和版式，让信息密集、多元素的视觉设计保持协调，小字号也清晰可辨。多轮生成及编辑过程中能够保持输入内容的连贯性。
 
-Try on API
+![黑底上由细小白点组成的高对比度青年肖像](https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/hero-41-5666ab76.jpg)
 
-Imagine Image 2.0 现已正式全面可用，作为 [grok.com/imagine](https://grok.com/imagine?referrer=website&campaign=imagine-image-2-blog) 以及我们的 [iOS](https://apps.apple.com/app/grok-ai-chat-video/id6670324846) 和 [Android](https://play.google.com/store/apps/details?id=ai.x.grok) 应用上全新的 **Quality Mode**。
+![披风剑客站在悬崖寺庙平台，注视飞过爱琴海海湾的巨龙](https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/hero-42-9ff3b58b.jpg)
 
-我们围绕一个简单的目标打造 Image 2.0：**生成你能用在真实工作里的图**。2.0 对指令的遵循细致入微。它像设计师一样规划字体排印与版式，让信息密集、多部件的画面保持整体协调，小字号也清晰锐利。而且在你的输入跨多次生成与编辑时被完整保留。
+![像素画风格的 SpaceX 信息图：Falcon 9、Dragon 和 Starship](https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/hero-34-905ef0a9.jpg)
 
-## [精准编辑](https://x.ai/news/grok-imagine-image-2#precise-editing)
+![烛光舞厅中回头凝望的金发女子电影特写](https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/hero-43-47ce60a1.jpg)
 
-真实工作是迭代式的。第一次生成很少就是最终素材，所以 Image 2.0 增添了只改你所指、其余不动的工具。
+![披着斗篷的人穿越带虹彩光泽的沙丘](https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/hero-22-276a18f8.jpg)
 
-魔法棒只编辑你指向的区域，其他部分保持原样。分割（Segmentation）可选中画面中精确的区域进行修改。背景移除能以透明背景导出任何主体，可直接放入其他作品。多参考编辑支持单次生成最多 5 张输入图，免去手动合成。
+![意大利里维埃拉海滨小镇复古旅游海报](https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/hero-37-00c13e6c.jpg)
 
-### [智能改尺寸](https://x.ai/news/grok-imagine-image-2#smart-resize)
+![铅笔绘制马匹的分步教学图](https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/hero-31-cc06baef.jpg)
 
-一张图，任意尺寸：选择一个比例，模型自动补足画面。
+![第十三次 Starship 飞行试验主题照片书：发射照片与印刷文字](https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/hero-44-63d3b611.jpg)
 
-1:2
+![暮色中松林和远山的像素画山谷](https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/hero-35-bd43dc8b.jpg)
 
-## [真实世界性能](https://x.ai/news/grok-imagine-image-2#real-world-performance)
+![超现实旅行海报：帽子里有船只和城市的女子](https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/hero-10-5a5fd4bc.jpg)
 
-Image 2.0 为摄影、设计、插画上的高保真而训练，并把编辑当作一等公民能力。它在文生图与图像编辑两项均排名全球第二。
+![橙黑色冲刺运动员励志海报](https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/hero-36-1ab5285f.jpg)
 
-### Image Edit Arena
+![覆雪石座上的符文鹿角王冠](https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/hero-47-02d0b44d.jpg)
 
-### Text-to-Image Arena
+![木桌上叠放的手工织物产品照片](https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/hero-20-e0a782fb.jpg)
 
-Overall Elo. Source: Arena Image Edit and Text-to-Image leaderboards (as of Aug 7, 2026). xAI models are listed on Arena under SpaceXAI.
+![《奥德赛》六站归途插画信息图](https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/hero-40-234b33e3.jpg)
 
-## [模板](https://x.ai/news/grok-imagine-image-2#templates)
+![苏州三日旅行行程信息图、旅行提示和运河照片](https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/hero-39-56b306a3.jpg)
 
-我们还引入新模板，把常见图像工作流打包成现成的起点。每个模板覆盖一项具体任务——照片编辑、产品图、头像、图标、游戏资产等——工作流已预先配置好，你只需提供输入，即得成品。
+![雪崖山尖上被雾笼罩的石砌城堡](https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/hero-48-a23b6cd9.jpg)
 
-Photo Tools
+![带城堡和冒险者的复古像素 RPG 标题画面](https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/hero-33-654c590b.jpg)
 
-Photo Edit
+![从活字印刷至数字字体的排印史信息图](https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/hero-38-9cd177e5.jpg)
 
-Product
+![深色卷发和浓眉映衬下的灰蓝色眼睛特写](https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/hero-49-b4144ff4.jpg)
 
-Product Color Change
+![手写《奥德赛》日志：水彩古希腊战士及神庙](https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/hero-45-f7ee6f30.jpg)
 
-Marketing
+![身着长袍的人物和瀑布的中国古典水墨画](https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/hero-26-30f35285.jpg)
 
-Editorial Product Poster
+![黄昏樱花飘落中的少女，柔和漫画画风](https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/hero-32-c79fc1da.jpg)
 
-Photo Tools
+## [精准编辑](https://grok.com/news/grok-imagine-image-2#precise-editing)
 
-Reimagine
+实际创作通常需要迭代，首次生成的图像很少就是最终素材。Image 2.0 因此提供只修改指定部分、保留其他内容的工具。
 
-Photo Tools
+魔法棒只编辑指定区域，其他部分保持原样。分割功能可精准选择图像区域进行修改。背景移除支持将主体导出为透明背景，方便用在其他作品中。多图参考编辑一次最多支持 5 张输入图，无需手动合成。
 
-Photo Collage
+[Image 2.0 发布演示视频](https://media.x.ai/v1/website/image-2.0-product-updates-85fbd962.mp4)
 
-Design Tools
+### [智能调整尺寸](https://grok.com/news/grok-imagine-image-2#smart-resize)
 
-Mascot Maker
+同一张图像可以适配任意尺寸：选择宽高比，模型自动补充画面。
 
-Photo Tools
+![相同场景重新构图：1:2 竖版横幅](https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/smart-resize_1x2-a845c06b.jpg)
 
-BG Removal & Change
+![相同场景重新构图：9:16 竖屏](https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/smart-resize_9x16-2670f47f.jpg)
 
-Marketing
+![相同场景重新构图：2:3 竖版](https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/smart-resize_2x3-77ccf010.jpg)
 
-E-Commerce Photos
+![相同场景重新构图：3:4 竖版](https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/smart-resize_3x4-75f18baf.jpg)
 
-Marketing
+![相同场景重新构图：1:1 正方形](https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/smart-resize_1x1-cbd45e6d.jpg)
 
-UGC Photos
+![相同场景重新构图：4:3 横版](https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/smart-resize_4x3-be7d8976.jpg)
 
-Photo Tools
+![相同场景重新构图：3:2 横版](https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/smart-resize_3x2-f1f70bf6.jpg)
 
-Professional Headshot
+![相同场景重新构图：16:9 宽屏](https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/smart-resize_16x9-9cde5cf2.jpg)
 
-Design Tools
+![相同场景重新构图：2:1 横幅](https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/smart-resize_2x1-f5dac009.jpg)
 
-Icon Maker
+## [实际性能表现](https://grok.com/news/grok-imagine-image-2#real-world-performance)
 
-Design Tools
+Image 2.0 旨在提高摄影、设计和插画的保真度，并将编辑能力作为核心能力之一。根据公告发布时的排行榜，它在文生图和图像编辑两项中均排名第二。
 
-Character Sprite
+### 图像编辑 Arena
 
-Game Assets
+| 排名 | 模型 | 厂商 | Elo |
+| --- | --- | --- | --- |
+| 1 | gpt-image-2 | OpenAI | 1463 |
+| 2 | grok-imagine-image-2 (low) | xAI | 1439 |
+| 3 | muse-image | Meta | 1407 |
+| 4 | mai-image-2.5 | Microsoft AI | 1400 |
+| 5 | grok-imagine-image-quality | xAI | 1390 |
+| 6 | gemini-3-pro-image-2k | Google | 1389 |
+| 7 | chatgpt-image-high-fidelity | OpenAI | 1389 |
+| 8 | seedream-5.0-pro | ByteDance | 1385 |
 
-Props & UI Kit
+### 文生图 Arena
 
-Streaming
+| 排名 | 模型 | 厂商 | Elo |
+| --- | --- | --- | --- |
+| 1 | gpt-image-2 | OpenAI | 1380 |
+| 2 | grok-imagine-image-2 (low) | xAI | 1320 |
+| 3 | reve-2.1 | Reve | 1301 |
+| 4 | muse-image | Meta | 1282 |
+| 5 | qwen-image-3.0-pro | Alibaba | 1263 |
+| 6 | gemini-3.1-flash-image | Google | 1262 |
+| 7 | seedream-5.0-pro | ByteDance | 1257 |
+| 8 | grok-imagine-image-quality | xAI | 1228 |
 
-Emoji Creator
+以上为 Elo 综合得分。原图还显示每项分数的置信区间。来源：2026 年 8 月 7 日 Arena 图像编辑和文生图排行榜，xAI 模型在 Arena 上使用 SpaceXAI 名称。
 
-Marketing
+## [模板](https://grok.com/news/grok-imagine-image-2#templates)
 
-Merch Maker
+我们还推出了模板，将常见的图像工作流预先配置为可直接使用的起点。每个模板面向一项任务，例如照片编辑、产品图、头像、图标及游戏资产等。提供所需输入即可生成成品。
 
-### [为视频构建一个世界](https://x.ai/news/grok-imagine-image-2#build-a-world-for-video)
+![照片工具 · 照片编辑模板](https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/imagine-photo-edit-cb975bb5.jpg)
 
-用几条提示构建一个世界：一个角色、她的场景、她携带的道具——分别生成，从一张图到另一张图保持同一种风格。
+**照片工具 · 照片编辑**
 
-One world
+![产品 · 产品换色模板](https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/imagine-product-color-change-1198bcaa.jpg)
 
-### Built image by image
+**产品 · 产品换色**
 
-A character, her locations, and the props she carries — generated separately, holding one look.
+![营销 · 产品主题海报模板](https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/imagine-editorial-poster-4ca724c6.jpg)
 
-Character
+**营销 · 产品主题海报**
 
-Location
+![照片工具 · 重新设计模板](https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/imagine-restyle-c7641a1c.jpg)
 
-Location
+**照片工具 · 重新设计**
 
-Prop
+![照片工具 · 照片拼贴模板](https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/imagine-collage-72ead2df.jpg)
 
-Prop
+**照片工具 · 照片拼贴**
 
-Character
+![设计工具 · 吉祥物制作模板](https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/imagine-mascot-maker-11b9f202.jpg)
 
-Location
+**设计工具 · 吉祥物制作**
 
-## [今天就在消费级产品中体验](https://x.ai/news/grok-imagine-image-2#try-it-today-on-our-consumer-products)
+![照片工具 · 背景移除与替换模板](https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/imagine-background-removal-02258dca.jpg)
 
-Open
+**照片工具 · 背景移除与替换**
 
-Grok.com
+![营销 · 电商照片模板](https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/imagine-ecommerce-listing-4b5fc2d1.jpg)
 
-Open
+**营销 · 电商照片**
 
-Grok on iOS
+![营销 · UGC 照片模板](https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/imagine-ugc-photos-5606ee1f.jpg)
 
-Open
+**营销 · UGC 照片**
 
-Grok on Android
+![照片工具 · 职业头像模板](https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/imagine-professional-headshot-40502d23.jpg)
 
-## [API 中可用](https://x.ai/news/grok-imagine-image-2#in-the-api)
+**照片工具 · 职业头像**
 
-Image 2.0 以 `grok-imagine-image-2.0` 在 API 中提供。
+![设计工具 · 图标制作模板](https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/imagine-icon-maker-fcde35f8.jpg)
 
-```
+**设计工具 · 图标制作**
+
+![设计工具 · 角色精灵图模板](https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/imagine-living-sprite-74b0d9be.jpg)
+
+**设计工具 · 角色精灵图**
+
+![游戏资产 · 道具及 UI 素材模板](https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/game-props-ui-kit-299e357a.jpg)
+
+**游戏资产 · 道具及 UI 素材**
+
+![直播 · 表情制作模板](https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/imagine-emoji-creator-b2e48686.jpg)
+
+**直播 · 表情制作**
+
+![营销 · 周边商品设计模板](https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/imagine-merch-maker-e73533a7.jpg)
+
+**营销 · 周边商品设计**
+
+### [为视频构建完整世界](https://grok.com/news/grok-imagine-image-2#build-a-world-for-video)
+
+使用少量提示词建立一个世界：分别生成角色、活动地点及携带的道具，同时让不同图像保持统一风格。
+
+![角色：辫子和面颊疤痕的弓箭手，雪中城堡庭院](https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/image-2-world-character-65e8ed11.jpg)
+
+角色：辫子和面颊疤痕的弓箭手，雪中城堡庭院
+
+![地点：冰封港口中的长船](https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/image-2-world-location-1-ec43aa5e.jpg)
+
+地点：冰封港口中的长船
+
+![地点：雪中的营地及瞭望塔](https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/image-2-world-location-2-3889e220.jpg)
+
+地点：雪中的营地及瞭望塔
+
+![道具：落雪的符文刻纹小刀与皮袋](https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/image-2-world-prop-1-f9a844de.jpg)
+
+道具：落雪的符文刻纹小刀与皮袋
+
+![道具：石座上的符文鹿角王冠](https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/image-2-world-prop-2-5bbf0afd.jpg)
+
+道具：石座上的符文鹿角王冠
+
+![角色：暴风雪中的同一位弓箭手，呵气暖手](https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/image-2-world-character-2-9b749b9c.jpg)
+
+角色：暴风雪中的同一位弓箭手，呵气暖手
+
+![地点：冰川壁上雾气弥漫的隧道入口](https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/image-2-world-location-3-e2f808cc.jpg)
+
+地点：冰川壁上雾气弥漫的隧道入口
+
+## [在消费级产品中体验](https://grok.com/news/grok-imagine-image-2#try-it-today-on-our-consumer-products)
+
+- [Grok 网页版](https://grok.com/imagine?referrer=website&campaign=imagine-image-2-blog)
+- [Grok iOS](https://apps.apple.com/us/app/grok/id6670324846)
+- [Grok Android](https://play.google.com/store/apps/details?id=ai.x.grok)
+
+## [API 支持](https://grok.com/news/grok-imagine-image-2#in-the-api)
+
+Image 2.0 以 `grok-imagine-image-2.0` 模型名称在 API 中提供。
+
+```python
 import xai_sdk
 
 client = xai_sdk.Client()
@@ -165,10 +243,6 @@ response = client.image.sample(
 print(response.url)
 ```
 
-python
+完整说明参见[官方文档](https://docs.grok.com/developers/model-capabilities/images/generation#quick-start)，或直接在 Playground 中体验。
 
-完整文档请访问我们的[文档页](https://docs.x.ai/developers/model-capabilities/images/generation#quick-start)，或在 playground 中直接开始生成。
-
-## 开始生成
-
-Open Playground
+[打开 Playground](https://console.x.ai/team/default/image?model=grok-imagine-image-2.0&flow=explore&utm_source=website&utm_medium=referral&utm_campaign=imagine-image-2-0-blog-post)

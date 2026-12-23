@@ -8,14 +8,10 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 5fc8192e7599
+body_sha: 4c0c4bb356fb
 ---
 
-Jan 08 2026
-
-# GLM-4.7: Frontier intelligence at record speed — now available on Cerebras
-
-Eric Gardner
+[Eric Gardner](https://www.cerebras.ai/author/eric-gardner)
 
 Today, we’re announcing GLM-4.7, the latest GLM family model released from Z.ai, now available on Cerebras Inference Cloud. This model combines speed with frontier intelligence, for coding, tool-driven agents, multi-turn reasoning, and more.
 

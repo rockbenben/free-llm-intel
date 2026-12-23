@@ -11,7 +11,7 @@
     <item>
       <title>Together AI adds native SkyPilot support for GPU Clusters</title>
       <link>https://www.together.ai/blog/skypilot-gpu-clusters</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/skypilot-gpu-clusters?li=1</guid>
+      <guid isPermaLink="false">https://www.together.ai/blog/skypilot-gpu-clusters?li=1</guid>
       <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/63fead2cdcbe&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/63fead2cdcbe&amp;lang=en">English</a></p>
 <p>GPU Clusters</p>
@@ -87,7 +87,7 @@ sky jobs queue</code></pre>
     <item>
       <title>How we manage the lifecycle of ZDR prompts</title>
       <link>https://www.together.ai/blog/zero-data-retention</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/zero-data-retention?li=1</guid>
+      <guid isPermaLink="false">https://www.together.ai/blog/zero-data-retention?li=1</guid>
       <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/84023ad888d5&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/84023ad888d5&amp;lang=en">English</a></p>
 <p>Company</p>
@@ -128,7 +128,7 @@ sky jobs queue</code></pre>
     <item>
       <title>Multi-cluster is where you start, not where you end up</title>
       <link>https://www.together.ai/blog/multi-cluster-fine-tuning</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/multi-cluster-fine-tuning?li=1</guid>
+      <guid isPermaLink="false">https://www.together.ai/blog/multi-cluster-fine-tuning?li=1</guid>
       <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/2a5db315a1e1&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/2a5db315a1e1&amp;lang=en">English</a></p>
 <p>Model Shaping</p>
@@ -193,7 +193,7 @@ sky jobs queue</code></pre>
     <item>
       <title>Multi-teacher on-policy distillation (MOPD)</title>
       <link>https://www.together.ai/blog/multi-teacher-on-policy-distillation</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/multi-teacher-on-policy-distillation?li=1</guid>
+      <guid isPermaLink="false">https://www.together.ai/blog/multi-teacher-on-policy-distillation?li=1</guid>
       <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/093d42b7f3af&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/093d42b7f3af&amp;lang=en">English</a></p>
 <p>Model Shaping</p>
@@ -227,23 +227,23 @@ sky jobs queue</code></pre>
 <h2>Implementation</h2>
 <p>The code and implementation can be accessed in the cookbook's <code>post_training_cookbook.mopd</code> package. This section walks through the loss, how it runs on a Together post-training resource, and the training loop.</p>
 <h3>Loss function: reverse KL to the routed teacher</h3>
-<p>Write $\pi_\theta$ for the student and $\pi_{T(d)}$ for the teacher of domain $d$. For a prompt $x$ from domain $d$, the student samples an answer $y = (y_1, \dots, y_n)$. Fusion minimizes the reverse KL divergence from the routed teacher, summed over the answer's tokens:</p>
-<p>$$\mathcal{L}(\theta) = \mathbb{E}_{x,\; y \sim \pi_\theta}\left[\sum_{t=1}^{n} \left(\log \pi_\theta(y_t \mid x, y_{&lt;t}) - \log \pi_{T(d)}(y_t \mid x, y_{&lt;t})\right)\right]$$</p>
-<p>Each term in the sum is a one-sample estimate of the KL between the two models at position $t$. It is positive when the student is more confident in its token than the teacher is, and negative when the teacher likes the token more. When the student behaves exactly like the teacher, every term is zero.</p>
+<p>Write <span class="math-source" data-math="inline">$\pi_\theta$</span> for the student and <span class="math-source" data-math="inline">$\pi_{T(d)}$</span> for the teacher of domain <span class="math-source" data-math="inline">$d$</span>. For a prompt <span class="math-source" data-math="inline">$x$</span> from domain <span class="math-source" data-math="inline">$d$</span>, the student samples an answer <span class="math-source" data-math="inline">$y = (y_1, \dots, y_n)$</span>. Fusion minimizes the reverse KL divergence from the routed teacher, summed over the answer's tokens:</p>
+<span class="math-source math-display" data-math="display">$$\mathcal{L}(\theta) = \mathbb{E}_{x,\; y \sim \pi_\theta}\left[\sum_{t=1}^{n} \left(\log \pi_\theta(y_t \mid x, y_{&lt;t}) - \log \pi_{T(d)}(y_t \mid x, y_{&lt;t})\right)\right]$$</span>
+<p>Each term in the sum is a one-sample estimate of the KL between the two models at position <span class="math-source" data-math="inline">$t$</span>. It is positive when the student is more confident in its token than the teacher is, and negative when the teacher likes the token more. When the student behaves exactly like the teacher, every term is zero.</p>
 <p>Negating each term gives a per-token advantage:</p>
-<p>$$A_t = \log \pi_{T(d)}(y_t \mid x, y_{&lt;t}) - \log \pi_\theta(y_t \mid x, y_{&lt;t})$$</p>
-<p>This has the same shape as a policy-gradient update with a reward on every token. The student pushes up the probability of tokens with positive advantage, $A_t &gt; 0$, and pushes down tokens with negative advantage, $A_t &lt; 0$. Wherever the two models agree, $A_t$ is close to zero and the token barely moves. The figure below walks through the computation for one short answer.</p>
+<span class="math-source math-display" data-math="display">$$A_t = \log \pi_{T(d)}(y_t \mid x, y_{&lt;t}) - \log \pi_\theta(y_t \mid x, y_{&lt;t})$$</span>
+<p>This has the same shape as a policy-gradient update with a reward on every token. The student pushes up the probability of tokens with positive advantage, <span class="math-source" data-math="inline">$A_t &gt; 0$</span>, and pushes down tokens with negative advantage, <span class="math-source" data-math="inline">$A_t &lt; 0$</span>. Wherever the two models agree, <span class="math-source" data-math="inline">$A_t$</span> is close to zero and the token barely moves. The figure below walks through the computation for one short answer.</p>
 <p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6b21b00a3c12389a5b99a136_04-signal.png" alt="Worked example of the per-token advantage for one short answer, where the token the teacher finds unlikely gets a large negative advantage."></p>
 <p>The student can't game this objective the way it can game a reward function, because the KL is low only when the student writes text the teacher itself would likely write. The flip side is that the student copies whatever the teacher does, including the teacher's own reward hacks.</p>
 <h3>Only the sampled token is scored</h3>
 <p>The teacher's opinion of each token comes from its log-probability for the token the student actually wrote, not from its full distribution over the vocabulary. Ma et al. also describe a top-k variant that compares the teacher's 64 most likely tokens at each position. In their experiments it scored slightly below the sampled-token form (0.909 against 0.937 on their normalized score). Together post-training losses see one log-probability per position, so this recipe uses the sampled-token estimate.</p>
 <h3>The loss is importance-sampled and summed</h3>
-<p>The student's log-probabilities in $A_t$ come from its generator at sampling time. The update runs on the trainer, which holds the same weights but computes slightly different log-probabilities (we measured 0.008 nats per token on average), and in asynchronous setups the generator can lag the trainer by a step. The built-in <code>LOSS_TYPE_IMPORTANCE_SAMPLING</code> loss corrects for the gap with the ratio of the two probabilities:</p>
-<p>$$\mathcal{L}_{\text{IS}} = -\sum_{\text{samples}} \sum_{t} \frac{\pi_\theta^{\text{trainer}}(y_t)}{\pi_\theta^{\text{sampler}}(y_t)} \, A_t$$</p>
+<p>The student's log-probabilities in <span class="math-source" data-math="inline">$A_t$</span> come from its generator at sampling time. The update runs on the trainer, which holds the same weights but computes slightly different log-probabilities (we measured 0.008 nats per token on average), and in asynchronous setups the generator can lag the trainer by a step. The built-in <code>LOSS_TYPE_IMPORTANCE_SAMPLING</code> loss corrects for the gap with the ratio of the two probabilities:</p>
+<span class="math-source math-display" data-math="display">$$\mathcal{L}_{\text{IS}} = -\sum_{\text{samples}} \sum_{t} \frac{\pi_\theta^{\text{trainer}}(y_t)}{\pi_\theta^{\text{sampler}}(y_t)} \, A_t$$</span>
 <p>We checked two things against the live service before relying on this. First, the loss honors a different advantage at every position. We sent advantages that were random per token, nonzero only on the first token, and nonzero only on the last token, and the reported loss matched this formula to six digits each time. Second, the loss is a <strong>sum</strong> over tokens, not an average.</p>
 <p>The sum means long answers count more. Each token contributes equally, so a domain's share of each update equals its share of the batch's tokens, and a domain with short answers moves the student less. In our run instruction following made up under a tenth of the tokens and still learned from its teacher, as the fusion results show.</p>
 <h3>Clipping the advantage</h3>
-<p>A token the teacher finds very unlikely can carry a large negative advantage, and a few such tokens can dominate a step. Following Ma et al., the cookbook clips every $A_t$ to $[-5, 5]$ (<code>MOPDConfig.advantage_clip</code>, set to <code>None</code> to turn it off), and logs the share of clipped tokens as <code>advantage/clipped_frac</code>.</p>
+<p>A token the teacher finds very unlikely can carry a large negative advantage, and a few such tokens can dominate a step. Following Ma et al., the cookbook clips every <span class="math-source" data-math="inline">$A_t$</span> to <span class="math-source" data-math="inline">$[-5, 5]$</span> (<code>MOPDConfig.advantage_clip</code>, set to <code>None</code> to turn it off), and logs the share of clipped tokens as <code>advantage/clipped_frac</code>.</p>
 <p>The run in this post was made before the clip was added, so it trained unclipped. The most negative advantage in a step ranged from -1.3 to -20.7, but in every step 99% of tokens had an advantage above -1.45. Of the 1,200 answers we saved for inspection, 127 had at least one token below -5, 103 of them Game of 24 answers. The clip would have touched only a small share of tokens.</p>
 <h3>Parallelization of runs and resources in Together Post-training</h3>
 <p>A Together post-training <strong>model resource</strong> is a set of GPUs with a base model loaded on them. It has a <strong>trainer</strong>, which runs <code>forward_backward</code> and <code>optim_step</code>, and <strong>generator</strong> replicas, which sample text. A <strong>session</strong> is one LoRA adapter on that resource, with its own weights, optimizer and checkpoints. A LoRA resource for Qwen3.8-27B holds up to five sessions at once, and they all share the base weights, the trainer and the generators. You pay only for the resource, not the sessions.</p>
@@ -255,7 +255,7 @@ sky jobs queue</code></pre>
 <p>The five session slots of the one resource across the three phases. Colors match the plots: blue math, orange instruction following, green Game of 24, violet the student.</p>
 <h3>Pseudocode</h3>
 <p>The training loop is the same importance-sampling update an RL step uses. The only change from RL is where the advantages come from.</p>
-<ul><li>Open the teachers. Each teacher is a new session started from its expert's training checkpoint, with the expert's LoRA rank and alpha and without its optimizer state.</li><li>Sample. The student's generator answers every prompt and returns each token's log-probability, which the importance-sampling loss needs anyway.</li><li>Score with the routed teacher. Answers are grouped by domain, and each group goes to its teacher as a teacher-forced pass: prompt plus answer sent as one prompt with <code>prompt_logprobs=True</code> and <code>max_tokens=1</code>, keeping the log-probabilities at the answer's positions. The teachers score at the same time.</li><li>Train. Every answer token gets $A_t$, clipped to $[-5, 5]$, as its advantage, with the prompt masked out. One <code>forward_backward</code> with the importance-sampling loss, then <code>optim_step</code> and <code>weights_sync</code>, so the next batch samples the updated student.</li></ul>
+<ul><li>Open the teachers. Each teacher is a new session started from its expert's training checkpoint, with the expert's LoRA rank and alpha and without its optimizer state.</li><li>Sample. The student's generator answers every prompt and returns each token's log-probability, which the importance-sampling loss needs anyway.</li><li>Score with the routed teacher. Answers are grouped by domain, and each group goes to its teacher as a teacher-forced pass: prompt plus answer sent as one prompt with <code>prompt_logprobs=True</code> and <code>max_tokens=1</code>, keeping the log-probabilities at the answer's positions. The teachers score at the same time.</li><li>Train. Every answer token gets <span class="math-source" data-math="inline">$A_t$</span>, clipped to <span class="math-source" data-math="inline">$[-5, 5]$</span>, as its advantage, with the prompt masked out. One <code>forward_backward</code> with the importance-sampling loss, then <code>optim_step</code> and <code>weights_sync</code>, so the next batch samples the updated student.</li></ul>
 <pre><code># Open the teachers (teacher_sessions):
 teachers = {
     name: open_teacher(resources, name=name, training_checkpoint_id=checkpoint, lora_config=teacher_lora)
@@ -306,7 +306,7 @@ student.trainer.weights_sync()</code></pre>
 <p>On the monitoring prompts, math went from 52.0% to 82.0%, instruction following from 83.5% to 95.6%, and Game of 24 from 73.0% to 90.0%. Much of the math and Game of 24 gain comes from finishing within the token budget: on the test set the math expert cut off 2.2% of its answers, down from 41.0% for the base model.</p>
 <h2>Fusing the experts into one student</h2>
 <p>The student started as a fresh LoRA adapter on the base model, and the three teachers were sessions started from the experts' final training checkpoints. Each fusion step:</p>
-<ul><li>Draws 16 training prompts from each domain.</li><li>Samples 4 answers per prompt from the student at temperature 1.0, keeping each token's log-probability (192 answers).</li><li>Sends each answer to its domain's teacher. The three teachers score their answers at the same time.</li><li>Builds one sample per answer: the prompt masked out, and every answer token carrying $A_t$ = teacher log-probability minus student log-probability.</li><li>Runs one <code>forward_backward</code> with the importance-sampling loss, then <code>optim_step</code> and <code>weights_sync</code>.</li></ul>
+<ul><li>Draws 16 training prompts from each domain.</li><li>Samples 4 answers per prompt from the student at temperature 1.0, keeping each token's log-probability (192 answers).</li><li>Sends each answer to its domain's teacher. The three teachers score their answers at the same time.</li><li>Builds one sample per answer: the prompt masked out, and every answer token carrying <span class="math-source" data-math="inline">$A_t$</span> = teacher log-probability minus student log-probability.</li><li>Runs one <code>forward_backward</code> with the importance-sampling loss, then <code>optim_step</code> and <code>weights_sync</code>.</li></ul>
 <p>The three teachers and the student use four of the resource's five session slots. A fusion step took a median of 62 seconds: about 23 of sampling, 7 of teacher scoring, 27 of <code>forward_backward</code> and 2 of optimizer step and weight sync. Another training job shared the trainer while we measured this, so a step on its own should be somewhat faster.</p>
 <p>We see the student move toward all three teachers at once. Per-token reverse KL to each routed teacher fell from 0.039 to 0.0008 nats for math, from 0.047 to 0.0058 for instruction following, and from 0.071 to 0.0012 for Game of 24 (first step against the mean of the last five). The experts are a small LoRA update away from the base model, so the KL starts small.</p>
 <p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6b21b1d581fcc184fbe34027_09-fusion-token-signal.png" alt="Line charts of the student's per-token reverse KL to each teacher and each domain's share of completion tokens over 50 fusion steps."></p>
@@ -373,7 +373,7 @@ result = train(
     <item>
       <title>Moonshot Kimi K3.1 Pro API: pricing, fine-tuning and code</title>
       <link>https://www.together.ai/blog/kimi-k3-1-pro-api</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/kimi-k3-1-pro-api?li=1</guid>
+      <guid isPermaLink="false">https://www.together.ai/blog/kimi-k3-1-pro-api?li=1</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/428d8dfc95fc&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/428d8dfc95fc&amp;lang=en">English</a></p>
 <p>Model Library</p>
@@ -653,7 +653,7 @@ print(f&quot;{estimate.price_per_hour:.2f} {estimate.currency}/hour&quot;)</code
     <item>
       <title>StepFun Step 5 API: pricing, context window and code</title>
       <link>https://www.together.ai/blog/step-5-api</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/step-5-api?li=1</guid>
+      <guid isPermaLink="false">https://www.together.ai/blog/step-5-api?li=1</guid>
       <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/45584c001d9b&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/45584c001d9b&amp;lang=en">English</a></p>
 <p>Model Library</p>
@@ -841,7 +841,7 @@ else:
     <item>
       <title>Distilling Kimi-K3.1-Pro into Qwen3.8-27B: Teaching a model…</title>
       <link>https://www.together.ai/blog/distilling-kimi-into-qwen</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/distilling-kimi-into-qwen?li=1</guid>
+      <guid isPermaLink="false">https://www.together.ai/blog/distilling-kimi-into-qwen?li=1</guid>
       <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
       <description>Full title: Distilling Kimi-K3.1-Pro into Qwen3.8-27B: Teaching a model a new language</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/c2d2cc7b7eda&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/c2d2cc7b7eda&amp;lang=en">English</a></p>
@@ -899,7 +899,7 @@ else:
 <h2>Results</h2>
 <table><thead><tr><th>Run</th><th>Training data</th><th>Lao chrF++</th><th>Lao script</th><th>Thai chrF++</th></tr></thead><tbody><tr><td>Base student</td><td>none</td><td>5.5</td><td>11%</td><td>46.7</td></tr><tr><td>SFT on human references</td><td>945 human Lao translations</td><td>44.7</td><td>100%</td><td>5.3</td></tr><tr><td>Distilled, Lao only</td><td>965 Kimi-K3.1-Pro Lao translations</td><td>41.8</td><td>100%</td><td>44.3</td></tr><tr><td>Distilled, Lao + Thai</td><td>965 Lao + 989 Thai, from Kimi-K3.1-Pro</td><td>41.9</td><td>100%</td><td>47.4</td></tr><tr><td>Distilled, Lao + Thai, 4× Lao data</td><td>3,834 Lao + 989 Thai, from Kimi-K3.1-Pro</td><td>44.3</td><td>100%</td><td>47.8</td></tr><tr><td>Kimi-K3.1-Pro teacher</td><td>-</td><td>47.5</td><td>100%</td><td>49.9</td></tr></tbody></table>
 <p>Lao numbers use all 1,012 test sentences and Thai uses 300. The best run reaches 93% of the teacher's score. Measured from where the base model started, it closed 92% of the base-to-teacher gap on Lao:</p>
-<p>$$\text{gap closed} = \frac{s_{\text{student}} - s_{\text{base}}}{s_{\text{teacher}} - s_{\text{base}}} = \frac{44.3 - 5.5}{47.5 - 5.5} = 0.92$$</p>
+<span class="math-source math-display" data-math="display">$$\text{gap closed} = \frac{s_{\text{student}} - s_{\text{base}}}{s_{\text{teacher}} - s_{\text{base}}} = \frac{44.3 - 5.5}{47.5 - 5.5} = 0.92$$</span>
 <p><strong>The base model mostly had the meaning; it just wrote the wrong language.</strong> Remember the mice example. On round-trip adequacy, the base model's Thai output scored 64.6, slightly above human Lao references (64.0). The distilled student scored 65.7 and wrote Lao on 100% of the test sentences. So the main gap was language identity, which is why every run had fixed the script by its first evaluation, 25 or 50 steps in.</p>
 <p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6b0766acfba479086057a0a8_kimi-qwen-distillation-lao-script.png" alt="Line chart of the share of Lao answers written in Lao script against training step."></p>
 <p>Share of Lao answers written in Lao script. Every run fixes the script by its first evaluation.</p>
@@ -1012,7 +1012,7 @@ checkpoint = session.create_inference_checkpoint()  # registers the adapter (ml_
     <item>
       <title>Introducing Hurdle: Run agent evals on your API, skills, and…</title>
       <link>https://www.together.ai/blog/introducing-hurdle-run-agent-evals-on-your-api-skills-and-docs</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/introducing-hurdle-run-agent-evals-on-your-api-skills-and-docs?li=1</guid>
+      <guid isPermaLink="false">https://www.together.ai/blog/introducing-hurdle-run-agent-evals-on-your-api-skills-and-docs?li=1</guid>
       <pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate>
       <description>Full title: Introducing Hurdle: Run agent evals on your API, skills, and docs</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/823791a70272&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/823791a70272&amp;lang=en">English</a></p>
@@ -1186,7 +1186,7 @@ export default defineSuite({
     <item>
       <title>Introducing preemptible compute: the same compute, half the…</title>
       <link>https://www.together.ai/blog/introducing-preemptible-compute-the-same-compute-half-the-price</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/introducing-preemptible-compute-the-same-compute-half-the-price?li=1</guid>
+      <guid isPermaLink="false">https://www.together.ai/blog/introducing-preemptible-compute-the-same-compute-half-the-price?li=1</guid>
       <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
       <description>Full title: Introducing preemptible compute: the same compute, half the price</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/d8384d24ae18&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/d8384d24ae18&amp;lang=en">English</a></p>
@@ -1240,7 +1240,7 @@ export default defineSuite({
     <item>
       <title>Security event: Prompt leakage for requests in June and July…</title>
       <link>https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026?li=1</guid>
+      <guid isPermaLink="false">https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026?li=1</guid>
       <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
       <description>Full title: Security event: Prompt leakage for requests in June and July of 2026</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/31dbae397b46&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/31dbae397b46&amp;lang=en">English</a></p>
@@ -1271,7 +1271,7 @@ export default defineSuite({
     <item>
       <title>Qwen4 Max is live on Together AI</title>
       <link>https://www.together.ai/blog/qwen4-max</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/qwen4-max?li=1</guid>
+      <guid isPermaLink="false">https://www.together.ai/blog/qwen4-max?li=1</guid>
       <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/bbdb3bcfb5cf&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/bbdb3bcfb5cf&amp;lang=en">English</a></p>
 <p>Model Library</p>
@@ -1391,7 +1391,7 @@ for chunk in stream:
     <item>
       <title>Qwen3 TTS is now available on Together AI</title>
       <link>https://www.together.ai/blog/qwen3-tts</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/qwen3-tts?li=1</guid>
+      <guid isPermaLink="false">https://www.together.ai/blog/qwen3-tts?li=1</guid>
       <pubDate>Fri, 20 Nov 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/decd1ad45e29&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/decd1ad45e29&amp;lang=en">English</a></p>
 <p>Model Library</p>
@@ -1551,7 +1551,7 @@ asyncio.run(main())</code></pre>
     <item>
       <title>Tencent Hy4 is live on Together AI</title>
       <link>https://www.together.ai/blog/tencent-hy4</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/tencent-hy4?li=1</guid>
+      <guid isPermaLink="false">https://www.together.ai/blog/tencent-hy4?li=1</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/808db1b734d5&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/808db1b734d5&amp;lang=en">English</a></p>
 <p>Model Library</p>
@@ -1648,7 +1648,7 @@ print(response.choices[0].message.content)</code></pre>
     <item>
       <title>Introducing Together Storage Accelerator: fast, free data ca…</title>
       <link>https://www.together.ai/blog/introducing-together-storage-accelerator</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/introducing-together-storage-accelerator?li=1</guid>
+      <guid isPermaLink="false">https://www.together.ai/blog/introducing-together-storage-accelerator?li=1</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 +0000</pubDate>
       <description>Full title: Introducing Together Storage Accelerator: fast, free data caching for your GPU cluster</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/986211426f5e&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/986211426f5e&amp;lang=en">English</a></p>
@@ -1693,7 +1693,7 @@ export HF_ENDPOINT=http://tsa.tsa.svc.cluster.local:18080</code></pre>
     <item>
       <title>Last year we built megakernels. This year we deleted them: T…</title>
       <link>https://www.together.ai/blog/road-to-together-compiler</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/road-to-together-compiler?li=1</guid>
+      <guid isPermaLink="false">https://www.together.ai/blog/road-to-together-compiler?li=1</guid>
       <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
       <description>Full title: Last year we built megakernels. This year we deleted them: The road to Together Compiler</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/cfa1a627bd09&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/cfa1a627bd09&amp;lang=en">English</a></p>
@@ -1903,7 +1903,7 @@ launches:
     <item>
       <title>Making open models work for long-horizon agentic workloads</title>
       <link>https://www.together.ai/blog/making-open-models-work-for-long-horizon-agentic-workloads</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/making-open-models-work-for-long-horizon-agentic-workloads?li=1</guid>
+      <guid isPermaLink="false">https://www.together.ai/blog/making-open-models-work-for-long-horizon-agentic-workloads?li=1</guid>
       <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/13253073fa31&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/13253073fa31&amp;lang=en">English</a></p>
 <p>Inference</p>
@@ -1987,7 +1987,7 @@ launches:
     <item>
       <title>How we make Together AI easy for coding agents to use</title>
       <link>https://www.together.ai/blog/how-we-do-agent-evals-at-together-ai</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/how-we-do-agent-evals-at-together-ai?li=1</guid>
+      <guid isPermaLink="false">https://www.together.ai/blog/how-we-do-agent-evals-at-together-ai?li=1</guid>
       <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/2080b0164fa6&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/2080b0164fa6&amp;lang=en">English</a></p>
 <p>Company</p>
@@ -2075,7 +2075,7 @@ launches:
     <item>
       <title>Together Compiler: Continual Compilation for AI inference</title>
       <link>https://www.together.ai/blog/together-compiler-continual-compilation-for-ai-inference</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/together-compiler-continual-compilation-for-ai-inference?li=1</guid>
+      <guid isPermaLink="false">https://www.together.ai/blog/together-compiler-continual-compilation-for-ai-inference?li=1</guid>
       <pubDate>Wed, 04 Nov 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/30689b894f03&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/30689b894f03&amp;lang=en">English</a></p>
 <p>Published 11/4/2026</p>
@@ -2138,7 +2138,7 @@ launches:
     <item>
       <title>Polymorphic Inference: self-tuning inference for open models</title>
       <link>https://www.together.ai/blog/polymorphic-inference</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/polymorphic-inference?li=1</guid>
+      <guid isPermaLink="false">https://www.together.ai/blog/polymorphic-inference?li=1</guid>
       <pubDate>Wed, 04 Nov 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/3e89035fdd0e&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/3e89035fdd0e&amp;lang=en">English</a></p>
 <p>Company</p>
@@ -2196,7 +2196,7 @@ launches:
     <item>
       <title>Auto repair for Together GPU Clusters: from GPU fault to hea…</title>
       <link>https://www.together.ai/blog/auto-repair-for-together-gpu-clusters</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/auto-repair-for-together-gpu-clusters?li=1</guid>
+      <guid isPermaLink="false">https://www.together.ai/blog/auto-repair-for-together-gpu-clusters?li=1</guid>
       <pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate>
       <description>Full title: Auto repair for Together GPU Clusters: from GPU fault to healthy node</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/5f3a6e7942f4&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/5f3a6e7942f4&amp;lang=en">English</a></p>
@@ -2270,7 +2270,7 @@ launches:
     <item>
       <title>Together Post-Training: frontier-grade model shaping, the wa…</title>
       <link>https://www.together.ai/blog/together-post-training</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/together-post-training?li=1</guid>
+      <guid isPermaLink="false">https://www.together.ai/blog/together-post-training?li=1</guid>
       <pubDate>Mon, 19 Oct 2026 00:00:00 +0000</pubDate>
       <description>Full title: Together Post-Training: frontier-grade model shaping, the way that fits you</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/749c72ec6fc3&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/749c72ec6fc3&amp;lang=en">English</a></p>
@@ -2326,7 +2326,7 @@ launches:
     <item>
       <title>Meta Muse Spark Open is live on Together AI</title>
       <link>https://www.together.ai/blog/meta-muse-spark-open</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/meta-muse-spark-open?li=1</guid>
+      <guid isPermaLink="false">https://www.together.ai/blog/meta-muse-spark-open?li=1</guid>
       <pubDate>Thu, 15 Oct 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/bed122782e16&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/bed122782e16&amp;lang=en">English</a></p>
 <p>Model Library</p>
@@ -2365,7 +2365,7 @@ print(response.choices[0].message.content)</code></pre>
     <item>
       <title>Expanding our enterprise inference capacity with IBM Cloud a…</title>
       <link>https://www.together.ai/blog/expanding-our-enterprise-inference-capacity-with-ibm-cloud-and-nvidia</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/expanding-our-enterprise-inference-capacity-with-ibm-cloud-and-nvidia?li=1</guid>
+      <guid isPermaLink="false">https://www.together.ai/blog/expanding-our-enterprise-inference-capacity-with-ibm-cloud-and-nvidia?li=1</guid>
       <pubDate>Tue, 06 Oct 2026 00:00:00 +0000</pubDate>
       <description>Full title: Expanding our enterprise inference capacity with IBM Cloud and NVIDIA</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/c5695ee051ae&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/c5695ee051ae&amp;lang=en">English</a></p>
@@ -2388,7 +2388,7 @@ print(response.choices[0].message.content)</code></pre>
     <item>
       <title>Together Link: open models in the harness you already use. S…</title>
       <link>https://www.together.ai/blog/together-link-frontier-quality-open-models-in-the-harness-you-already-use</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/together-link-frontier-quality-open-models-in-the-harness-you-already-use?li=1</guid>
+      <guid isPermaLink="false">https://www.together.ai/blog/together-link-frontier-quality-open-models-in-the-harness-you-already-use?li=1</guid>
       <pubDate>Mon, 05 Oct 2026 00:00:00 +0000</pubDate>
       <description>Full title: Together Link: open models in the harness you already use. Start with one command today.</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/9cf448ffb95a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/9cf448ffb95a&amp;lang=en">English</a></p>
@@ -2418,7 +2418,7 @@ print(response.choices[0].message.content)</code></pre>
     <item>
       <title>How to train your own Jev for $17</title>
       <link>https://www.together.ai/blog/how-to-train-your-own-jev</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/how-to-train-your-own-jev?li=1</guid>
+      <guid isPermaLink="false">https://www.together.ai/blog/how-to-train-your-own-jev?li=1</guid>
       <pubDate>Wed, 23 Sep 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/e71412d1c91c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/e71412d1c91c&amp;lang=en">English</a></p>
 <p>Fine-Tuning</p>
@@ -2596,7 +2596,7 @@ tg endpoints stop ENDPOINT_ID
     <item>
       <title>Canary rollouts: upgrade models in production without downti…</title>
       <link>https://www.together.ai/blog/canary-rollouts-upgrade-models-in-production-without-downtime</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/canary-rollouts-upgrade-models-in-production-without-downtime?li=1</guid>
+      <guid isPermaLink="false">https://www.together.ai/blog/canary-rollouts-upgrade-models-in-production-without-downtime?li=1</guid>
       <pubDate>Tue, 22 Sep 2026 00:00:00 +0000</pubDate>
       <description>Full title: Canary rollouts: upgrade models in production without downtime</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/f7259be819f3&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/f7259be819f3&amp;lang=en">English</a></p>
@@ -2887,7 +2887,7 @@ tg beta endpoints rollout $TARGET_DEPLOYMENT_ID --canary \
     <item>
       <title>How a global fintech scaled coding agent traffic with Dedica…</title>
       <link>https://www.together.ai/blog/global-fintech-scales-coding-agent-traffic-with-dedicated-model-inference</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/global-fintech-scales-coding-agent-traffic-with-dedicated-model-inference?li=1</guid>
+      <guid isPermaLink="false">https://www.together.ai/blog/global-fintech-scales-coding-agent-traffic-with-dedicated-model-inference?li=1</guid>
       <pubDate>Fri, 18 Sep 2026 00:00:00 +0000</pubDate>
       <description>Full title: How a global fintech scaled coding agent traffic with Dedicated Model Inference</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/f5fd6d5f46fb&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/f5fd6d5f46fb&amp;lang=en">English</a></p>
@@ -2933,7 +2933,7 @@ tg beta endpoints rollout $TARGET_DEPLOYMENT_ID --canary \
     <item>
       <title>Migrating from closed to open source models, Together</title>
       <link>https://www.together.ai/blog/migrating-from-closed-to-open-source-models</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/migrating-from-closed-to-open-source-models?li=1</guid>
+      <guid isPermaLink="false">https://www.together.ai/blog/migrating-from-closed-to-open-source-models?li=1</guid>
       <pubDate>Wed, 16 Sep 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/3acb38fc0a9d&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/3acb38fc0a9d&amp;lang=en">English</a></p>
 <p>Inference</p>
@@ -2992,7 +2992,7 @@ tg beta endpoints rollout $TARGET_DEPLOYMENT_ID --canary \
     <item>
       <title>Together AI expands fine-tuning service with more models, li…</title>
       <link>https://www.together.ai/blog/together-ai-expands-fine-tuning-service-with-more-models-live-metrics-and-finer-controls</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/together-ai-expands-fine-tuning-service-with-more-models-live-metrics-and-finer-controls?li=1</guid>
+      <guid isPermaLink="false">https://www.together.ai/blog/together-ai-expands-fine-tuning-service-with-more-models-live-metrics-and-finer-controls?li=1</guid>
       <pubDate>Fri, 11 Sep 2026 00:00:00 +0000</pubDate>
       <description>Full title: Together AI expands fine-tuning service with more models, live metrics, and finer controls</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/cbc5828756e2&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/cbc5828756e2&amp;lang=en">English</a></p>
@@ -3074,7 +3074,7 @@ tg beta endpoints rollout $TARGET_DEPLOYMENT_ID --canary \
     <item>
       <title>To Infinity and Beyond: ThunderKittens Now on NVIDIA Vera Ru…</title>
       <link>https://www.together.ai/blog/to-infinity-and-beyond-thunderkittens-now-on-nvidia-vera-rubin-nvl72</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/to-infinity-and-beyond-thunderkittens-now-on-nvidia-vera-rubin-nvl72?li=1</guid>
+      <guid isPermaLink="false">https://www.together.ai/blog/to-infinity-and-beyond-thunderkittens-now-on-nvidia-vera-rubin-nvl72?li=1</guid>
       <pubDate>Thu, 10 Sep 2026 00:00:00 +0000</pubDate>
       <description>Full title: To Infinity and Beyond: ThunderKittens Now on NVIDIA Vera Rubin NVL72!</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/a1a9248ceae1&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/a1a9248ceae1&amp;lang=en">English</a></p>
@@ -3162,7 +3162,7 @@ tensor_aread_commit&lt;2&gt;(A_finished[slot], mask); // arrives when MMA finish
     <item>
       <title>The Open Source AI Stack</title>
       <link>https://www.together.ai/blog/the-open-source-ai-stack</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/the-open-source-ai-stack?li=1</guid>
+      <guid isPermaLink="false">https://www.together.ai/blog/the-open-source-ai-stack?li=1</guid>
       <pubDate>Wed, 09 Sep 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/2ab45f3fec06&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/2ab45f3fec06&amp;lang=en">English</a></p>
 <p>Inference</p>
@@ -3284,7 +3284,7 @@ tensor_aread_commit&lt;2&gt;(A_finished[slot], mask); // arrives when MMA finish
     <item>
       <title>GLM-5.3 vs. GPT-5.6 Sol on DeepSWE: Cost, Coding, and Routin…</title>
       <link>https://www.together.ai/blog/glm-5-3-vs-gpt-5-6-sol-on-deepswe-cost-coding-and-routing</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/glm-5-3-vs-gpt-5-6-sol-on-deepswe-cost-coding-and-routing?li=1</guid>
+      <guid isPermaLink="false">https://www.together.ai/blog/glm-5-3-vs-gpt-5-6-sol-on-deepswe-cost-coding-and-routing?li=1</guid>
       <pubDate>Fri, 21 Aug 2026 00:00:00 +0000</pubDate>
       <description>Full title: GLM-5.3 vs. GPT-5.6 Sol on DeepSWE: Cost, Coding, and Routing</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/767b1876e97d&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/767b1876e97d&amp;lang=en">English</a></p>
@@ -3341,7 +3341,7 @@ tensor_aread_commit&lt;2&gt;(A_finished[slot], mask); // arrives when MMA finish
     <item>
       <title>GLM-5.3 vs. Claude Fable 5 on DeepSWE: Cost, Coding, and Rou…</title>
       <link>https://www.together.ai/blog/glm-5-3-vs-claude-fable-5-on-deepswe-cost-coding-and-routing</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/glm-5-3-vs-claude-fable-5-on-deepswe-cost-coding-and-routing?li=1</guid>
+      <guid isPermaLink="false">https://www.together.ai/blog/glm-5-3-vs-claude-fable-5-on-deepswe-cost-coding-and-routing?li=1</guid>
       <pubDate>Fri, 21 Aug 2026 00:00:00 +0000</pubDate>
       <description>Full title: GLM-5.3 vs. Claude Fable 5 on DeepSWE: Cost, Coding, and Routing</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/f5fcd5096bdf&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/f5fcd5096bdf&amp;lang=en">English</a></p>
@@ -3409,7 +3409,7 @@ tensor_aread_commit&lt;2&gt;(A_finished[slot], mask); // arrives when MMA finish
     <item>
       <title>A/B test models in production</title>
       <link>https://www.together.ai/blog/a-b-test-models-in-production</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/a-b-test-models-in-production?li=1</guid>
+      <guid isPermaLink="false">https://www.together.ai/blog/a-b-test-models-in-production?li=1</guid>
       <pubDate>Mon, 17 Aug 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/f4ddb8c16d28&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/f4ddb8c16d28&amp;lang=en">English</a></p>
 <p>Inference</p>
@@ -3494,7 +3494,7 @@ tg beta endpoints rm dep_variant123    # or delete the variant — auto-unwinds 
     <item>
       <title>DeepSeek V4 Pro 0813 vs Claude Fable 5 on DeepSWE: Cost, Cod…</title>
       <link>https://www.together.ai/blog/deepseek-v4-pro-0813-vs-claude-fable-5-on-deepswe-cost-coding-and-routing</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/deepseek-v4-pro-0813-vs-claude-fable-5-on-deepswe-cost-coding-and-routing?li=1</guid>
+      <guid isPermaLink="false">https://www.together.ai/blog/deepseek-v4-pro-0813-vs-claude-fable-5-on-deepswe-cost-coding-and-routing?li=1</guid>
       <pubDate>Mon, 17 Aug 2026 00:00:00 +0000</pubDate>
       <description>Full title: DeepSeek V4 Pro 0813 vs Claude Fable 5 on DeepSWE: Cost, Coding, and Routing</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/c9ecaaf8fd2c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/c9ecaaf8fd2c&amp;lang=en">English</a></p>
@@ -3555,7 +3555,7 @@ tg beta endpoints rm dep_variant123    # or delete the variant — auto-unwinds 
     <item>
       <title>DeepSeek-V4 Flash 0731 vs GPT-5.6 Luna on DeepSWE: Cost and…</title>
       <link>https://www.together.ai/blog/deepseek-v4-flash-0731-vs-gpt-5-6-luna-on-deepswe-cost-and-coding</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/deepseek-v4-flash-0731-vs-gpt-5-6-luna-on-deepswe-cost-and-coding?li=1</guid>
+      <guid isPermaLink="false">https://www.together.ai/blog/deepseek-v4-flash-0731-vs-gpt-5-6-luna-on-deepswe-cost-and-coding?li=1</guid>
       <pubDate>Thu, 06 Aug 2026 00:00:00 +0000</pubDate>
       <description>Full title: DeepSeek-V4 Flash 0731 vs GPT-5.6 Luna on DeepSWE: Cost and Coding</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/d656bdaac72c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/d656bdaac72c&amp;lang=en">English</a></p>
@@ -3630,7 +3630,7 @@ tg beta endpoints rm dep_variant123    # or delete the variant — auto-unwinds 
     <item>
       <title>Kimi K3: the complete developer guide</title>
       <link>https://www.together.ai/blog/kimi-k3-guide</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/kimi-k3-guide?li=1</guid>
+      <guid isPermaLink="false">https://www.together.ai/blog/kimi-k3-guide?li=1</guid>
       <pubDate>Sat, 01 Aug 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/0e9ac5bce6f0&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/0e9ac5bce6f0&amp;lang=en">English</a></p>
 <p>Model Library</p>
@@ -3977,7 +3977,7 @@ print(second.choices[0].message.content)</code></pre>
     <item>
       <title>Autoscaling endpoints for LLM inference</title>
       <link>https://www.together.ai/blog/autoscaling-endpoints-for-llm-inference</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/autoscaling-endpoints-for-llm-inference?li=1</guid>
+      <guid isPermaLink="false">https://www.together.ai/blog/autoscaling-endpoints-for-llm-inference?li=1</guid>
       <pubDate>Fri, 31 Jul 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/010aa2a72914&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/010aa2a72914&amp;lang=en">English</a></p>
 <p>Inference</p>
@@ -4056,7 +4056,7 @@ tg beta endpoints update &quot;&quot;$DEPLOYMENT_ID&quot; \
     <item>
       <title>Together AI announces strategic partnership with Moonshot AI…</title>
       <link>https://www.together.ai/blog/together-ai-announces-strategic-partnership-with-moonshot-ai-to-natively-serve-kimi-models</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/together-ai-announces-strategic-partnership-with-moonshot-ai-to-natively-serve-kimi-models?li=1</guid>
+      <guid isPermaLink="false">https://www.together.ai/blog/together-ai-announces-strategic-partnership-with-moonshot-ai-to-natively-serve-kimi-models?li=1</guid>
       <pubDate>Wed, 29 Jul 2026 00:00:00 +0000</pubDate>
       <description>Full title: Together AI announces strategic partnership with Moonshot AI to natively serve Kimi models</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/42bec8d10696&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/42bec8d10696&amp;lang=en">English</a></p>
@@ -4086,7 +4086,7 @@ tg beta endpoints update &quot;&quot;$DEPLOYMENT_ID&quot; \
     <item>
       <title>Configuring Dedicated Model Inference</title>
       <link>https://www.together.ai/blog/configuring-dedicated-model-inference</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/configuring-dedicated-model-inference?li=1</guid>
+      <guid isPermaLink="false">https://www.together.ai/blog/configuring-dedicated-model-inference?li=1</guid>
       <pubDate>Wed, 29 Jul 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/4f79d1d276a7&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/4f79d1d276a7&amp;lang=en">English</a></p>
 <p>Inference</p>
@@ -4201,7 +4201,7 @@ together beta endpoints get $ENDPOINT_ID
     <item>
       <title>ThunderAgent: 2x Faster Agentic Inference for Synthetic Data…</title>
       <link>https://www.together.ai/blog/thunderagent</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/thunderagent?li=1</guid>
+      <guid isPermaLink="false">https://www.together.ai/blog/thunderagent?li=1</guid>
       <pubDate>Wed, 29 Jul 2026 00:00:00 +0000</pubDate>
       <description>Full title: ThunderAgent: 2x Faster Agentic Inference for Synthetic Data Generation at Scale</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/e3be1bdd3825&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/e3be1bdd3825&amp;lang=en">English</a></p>
@@ -4248,7 +4248,7 @@ together beta endpoints get $ENDPOINT_ID
     <item>
       <title>The production platform for open-weight AI inference</title>
       <link>https://www.together.ai/blog/the-production-platform-for-open-weight-ai-inference</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/the-production-platform-for-open-weight-ai-inference?li=1</guid>
+      <guid isPermaLink="false">https://www.together.ai/blog/the-production-platform-for-open-weight-ai-inference?li=1</guid>
       <pubDate>Thu, 23 Jul 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/d9e3b4db045b&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/d9e3b4db045b&amp;lang=en">English</a></p>
 <p>Inference</p>
@@ -4311,7 +4311,7 @@ together beta endpoints get $ENDPOINT_ID
     <item>
       <title>Together AI and Y Combinator partner to launch the first ded…</title>
       <link>https://www.together.ai/blog/together-yc-gpu-cluster</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/together-yc-gpu-cluster?li=1</guid>
+      <guid isPermaLink="false">https://www.together.ai/blog/together-yc-gpu-cluster?li=1</guid>
       <pubDate>Mon, 20 Jul 2026 00:00:00 +0000</pubDate>
       <description>Full title: Together AI and Y Combinator partner to launch the first dedicated GPU cluster for the YC community</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/0c779611c409&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/0c779611c409&amp;lang=en">English</a></p>
@@ -4343,7 +4343,7 @@ together beta endpoints get $ENDPOINT_ID
     <item>
       <title>What does 99.9% uptime mean for inference?</title>
       <link>https://www.together.ai/blog/99-9-uptime-for-inference</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/99-9-uptime-for-inference?li=1</guid>
+      <guid isPermaLink="false">https://www.together.ai/blog/99-9-uptime-for-inference?li=1</guid>
       <pubDate>Thu, 16 Jul 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/4eceec3f112a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/4eceec3f112a&amp;lang=en">English</a></p>
 <p>Inference</p>
@@ -4394,7 +4394,7 @@ together beta endpoints get $ENDPOINT_ID
     <item>
       <title>Together AI brings Thinking Machines Lab’s new model Inkling…</title>
       <link>https://www.together.ai/blog/together-ai-brings-thinking-machines-labs-new-model-inkling-on-day-0</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/together-ai-brings-thinking-machines-labs-new-model-inkling-on-day-0?li=1</guid>
+      <guid isPermaLink="false">https://www.together.ai/blog/together-ai-brings-thinking-machines-labs-new-model-inkling-on-day-0?li=1</guid>
       <pubDate>Wed, 15 Jul 2026 00:00:00 +0000</pubDate>
       <description>Full title: Together AI brings Thinking Machines Lab’s new model Inkling on day 0</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/70074ab93bb7&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/70074ab93bb7&amp;lang=en">English</a></p>
@@ -4443,7 +4443,7 @@ together beta endpoints get $ENDPOINT_ID
     <item>
       <title>New in Together GPU Clusters: Reliability and control for pr…</title>
       <link>https://www.together.ai/blog/new-in-together-gpu-clusters-reliability-and-control-for-production-gpu-clusters</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/new-in-together-gpu-clusters-reliability-and-control-for-production-gpu-clusters?li=1</guid>
+      <guid isPermaLink="false">https://www.together.ai/blog/new-in-together-gpu-clusters-reliability-and-control-for-production-gpu-clusters?li=1</guid>
       <pubDate>Wed, 15 Jul 2026 00:00:00 +0000</pubDate>
       <description>Full title: New in Together GPU Clusters: Reliability and control for production GPU clusters</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/4ef49bb651c3&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/4ef49bb651c3&amp;lang=en">English</a></p>
@@ -4514,7 +4514,7 @@ together beta endpoints get $ENDPOINT_ID
     <item>
       <title>Announcing our $800M Series C to accelerate the shift to ope…</title>
       <link>https://www.together.ai/blog/announcing-our-series-c</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/announcing-our-series-c?li=1</guid>
+      <guid isPermaLink="false">https://www.together.ai/blog/announcing-our-series-c?li=1</guid>
       <pubDate>Wed, 01 Jul 2026 00:00:00 +0000</pubDate>
       <description>Full title: Announcing our $800M Series C to accelerate the shift to open-source AI</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/c76c0a4ea6ad&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/c76c0a4ea6ad&amp;lang=en">English</a></p>
@@ -4539,7 +4539,7 @@ together beta endpoints get $ENDPOINT_ID
     <item>
       <title>Together AI at ICML 2026: frontier research across the full…</title>
       <link>https://www.together.ai/blog/icml-2026</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/icml-2026?li=1</guid>
+      <guid isPermaLink="false">https://www.together.ai/blog/icml-2026?li=1</guid>
       <pubDate>Tue, 30 Jun 2026 00:00:00 +0000</pubDate>
       <description>Full title: Together AI at ICML 2026: frontier research across the full stack</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/4c3ac510f9bc&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/4c3ac510f9bc&amp;lang=en">English</a></p>
@@ -4740,7 +4740,7 @@ together beta endpoints get $ENDPOINT_ID
     <item>
       <title>ParallelKernelBench: Frontier LLMs can&apos;t write fast multi-GP…</title>
       <link>https://www.together.ai/blog/parallelkernelbench</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/parallelkernelbench?li=1</guid>
+      <guid isPermaLink="false">https://www.together.ai/blog/parallelkernelbench?li=1</guid>
       <pubDate>Tue, 23 Jun 2026 00:00:00 +0000</pubDate>
       <description>Full title: ParallelKernelBench: Frontier LLMs can&apos;t write fast multi-GPU kernels (yet)</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/1cd489431105&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/1cd489431105&amp;lang=en">English</a></p>
@@ -4820,7 +4820,7 @@ together beta endpoints get $ENDPOINT_ID
     <item>
       <title>Kimi K2.7 Code vs Claude Fable 5: Landing pages that cost 94…</title>
       <link>https://www.together.ai/blog/kimi-k2-7-code-vs-claude-fable-5</link>
-      <guid isPermaLink="true">https://www.together.ai/blog/kimi-k2-7-code-vs-claude-fable-5?li=1</guid>
+      <guid isPermaLink="false">https://www.together.ai/blog/kimi-k2-7-code-vs-claude-fable-5?li=1</guid>
       <pubDate>Wed, 17 Jun 2026 00:00:00 +0000</pubDate>
       <description>Full title: Kimi K2.7 Code vs Claude Fable 5: Landing pages that cost 94% less</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/762cfb378a5e&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/762cfb378a5e&amp;lang=en">English</a></p>

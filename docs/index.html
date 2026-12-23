@@ -831,7 +831,8 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   .reader-body img { max-width: 100%; height: auto; border-radius: var(--rd-control); }
   /* Publisher logos can be transparent white or black. A neutral matte
      maintains contrast in either reader theme without modifying the image. */
-  .reader-body img:is([alt$=" logo" i], [alt$=" logos" i], [alt$="标志"]) {
+  .reader-body img:is([alt$=" logo" i], [alt$=" logos" i], [alt$="标志"]),
+  .reader-body img[src*=".svg"]:is([alt$=" diagram" i], [alt$="示意图"]) {
     background: #767676; padding: 0.375rem; box-sizing: border-box;
   }
   .reader-body ul.logo-row, .reader-body ul.media-grid { list-style: none; padding-left: 0; }

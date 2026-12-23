@@ -11,7 +11,7 @@
     <item>
       <title>Up to 4.5x faster LFM3 on laptops and phones with DFlash2 dr…</title>
       <link>https://huggingface.co/blog/LiquidAI/lfm3-dflash2</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/LiquidAI/lfm3-dflash2?li=1</guid>
+      <guid isPermaLink="false">https://huggingface.co/blog/LiquidAI/lfm3-dflash2?li=1</guid>
       <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
       <description>Full title: Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/67626c11204e&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/67626c11204e&amp;lang=en">English</a></p>
@@ -80,7 +80,7 @@ uv run chat.py --vision   # LFM3-VL-2B; /image PATH attaches a picture</code></p
     <item>
       <title>From Prompt to Action: Agentic Control of Microduck in Isaac…</title>
       <link>https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck?li=1</guid>
+      <guid isPermaLink="false">https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck?li=1</guid>
       <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
       <description>Full title: From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/52890464b930&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/52890464b930&amp;lang=en">English</a></p>
@@ -177,7 +177,7 @@ bash scripts/setup_jetson.sh</code></pre>
     <item>
       <title>The finest Qwen4 harness adapters: a single LoRA adapter for…</title>
       <link>https://huggingface.co/blog/qwen4-harness-adapters</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/qwen4-harness-adapters?li=1</guid>
+      <guid isPermaLink="false">https://huggingface.co/blog/qwen4-harness-adapters?li=1</guid>
       <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
       <description>Full title: The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/69748ed58227&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/69748ed58227&amp;lang=en">English</a></p>
@@ -279,32 +279,12 @@ bash scripts/setup_jetson.sh</code></pre>
 <p>To train one Qwen4 adapter for all three reasoning levels, we ran the same RL tasks at each effort, computed the GRPO losses separately and averaged them.</p>
 <p>With our task mix and roughly 150 optimization steps, the simplest recipe gave us the best balance of accuracy and token savings. We suspect that consistently reducing output length required a strong enough length penalty. Keeping solved tasks in the mix, retaining the default GRPO normalization and applying the penalty from the first token all helped preserve that signal.</p>
 <p>Start with a simple baseline and test each change on end-to-end benchmarks. In our case, the training curves alone couldn’t tell us whether the model was still solving the same tasks. Comparing checkpoints at each reasoning level is how we chose <a href="https://huggingface.co/harness-hub/Qwen4-35B-A3B-pi-adapted">step 140</a>.</p>
-<h2>Models mentioned in this article 3</h2>
-<h2>Datasets mentioned in this article 1</h2>
-<h2>Papers mentioned in this article 10</h2>
-<h2>Collections mentioned in this article 1</h2>
-<p>More Articles from our Blog</p>
-<p>rltrlagents</p>
-<h2>Harness Adapters for All, Now!</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/62d648291fa3e4e7ae3fa6e8/oatOwf8Xqe5eDbCSuYqCd.png" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1648631057413-noauth.png" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/63e0eea7af523c37e5a77966/B6Qs5bgr8wXcy2tPl6CVQ.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/5e3aec01f55e2b62848a5217/PMKS0NNB4MJQlTSFzh918.jpeg" alt=""></li></ul>
-<p>110</p>
-<p>December 7, 2026</p>
-<p>rltrlagents</p>
-<p>Hot</p>
-<h2>Introducing harness adapters: adapt your favorite model to your harness to improve performance and cost</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1648631057413-noauth.png" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/62d648291fa3e4e7ae3fa6e8/oatOwf8Xqe5eDbCSuYqCd.png" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/63e0eea7af523c37e5a77966/B6Qs5bgr8wXcy2tPl6CVQ.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/5e3aec01f55e2b62848a5217/PMKS0NNB4MJQlTSFzh918.jpeg" alt=""></li><li>+6</li></ul>
-<p>236</p>
-<p>November 20, 2026</p>
-<h3>Community</h3>
-<h2>Models mentioned in this article 3</h2>
-<h2>Datasets mentioned in this article 1</h2>
-<h2>Papers mentioned in this article 10</h2>
-<h2>Collections mentioned in this article 1</h2>]]></content:encoded>
+<h3>Community</h3>]]></content:encoded>
     </item>
     <item>
       <title>Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prom…</title>
       <link>https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts?li=1</guid>
+      <guid isPermaLink="false">https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts?li=1</guid>
       <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
       <description>Full title: Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/bfb1dfb3f52a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/bfb1dfb3f52a&amp;lang=en">English</a></p>
@@ -389,23 +369,12 @@ bash scripts/setup_jetson.sh</code></pre>
 <h2>Get started</h2>
 <p>Nemotron 3.5 Transcribe is available as an open-weight model on Hugging Face. To test an Arabic instruction on your own audio, and to go further on a specific dialect, start with these resources:</p>
 <ul><li>Download the weights from the <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B">NVIDIA Nemotron 3.5 Transcribe model card</a>, which also documents the generation-loop guardrail used in these experiments.</li><li>Read the <a href="https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Transcribe-Technical-Report.pdf">Nemotron 3.5 Transcribe technical report</a> for architecture and evaluation details.</li><li>See the model's other instruction modes, including translation and speaker-attributed transcription, in the <a href="https://huggingface.co/blog/nvidia/nemotron-transcribe-granary">NVIDIA Nemotron 3.5 Transcribe and Granary v2 launch blog</a>.</li><li>Score your own runs with the leaderboard's <a href="https://github.com/Natural-Language-Processing-Elm/open_universal_arabic_asr_leaderboard/blob/main/eval.py"><code>eval.py</code></a> and compare models on the <a href="https://huggingface.co/spaces/elmresearchcenter/open_universal_arabic_asr_leaderboard">Open Universal Arabic ASR Leaderboard</a>.</li><li>Adapt a model to Saudi dialects with <a href="https://developer.nvidia.com/blog/fine-tuning-nvidia-nemotron-for-saudi-arabic-dialects-with-a-path-to-other-languages/">Fine-Tuning NVIDIA Nemotron for Saudi Arabic Dialects</a>, a NeMo workflow for Nemotron 3.5 ASR that uses SADA.</li><li>Apply the same approach to other dialects and domains with <a href="https://huggingface.co/blog/nvidia/fine-tuning-nemotron-35-asr">How to Fine-Tune Nemotron 3.5 ASR for Your Language, Domain, or Accent</a>.</li></ul>
-<h2>Models mentioned in this article 1</h2>
-<h2>Spaces mentioned in this article 1</h2>
-<p>More from this author</p>
-<h2>Fine-Tuning NVIDIA Nemotron 3.5 Decision for Model Handoff in Agents</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt=""></li></ul>
-<p>16</p>
-<p>December 17, 2026</p>
-<h2>NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt=""></li></ul>
-<p>50</p>
-<p>December 15, 2026</p>
 <h3>Community</h3>]]></content:encoded>
     </item>
     <item>
       <title>Adding segmentation and text-free pointing to vLLM for Molmo…</title>
       <link>https://huggingface.co/blog/allenai/molmo3-vllm</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/allenai/molmo3-vllm?li=1</guid>
+      <guid isPermaLink="false">https://huggingface.co/blog/allenai/molmo3-vllm?li=1</guid>
       <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
       <description>Full title: Adding segmentation and text-free pointing to vLLM for Molmo 3</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/26040c66e29c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/26040c66e29c&amp;lang=en">English</a></p>
@@ -481,23 +450,12 @@ bash scripts/setup_jetson.sh</code></pre>
 <p>The amount of effort involved in this makes me reflect on what you could call infrastructure lock-in: where software infrastructure gets so optimized for certain kinds of models it becomes a disincentive to work on anything else. It's understandable why this happens—heavy performance optimizing, and/or wanting to have simpler APIs, naturally pushes infrastructure to make assumptions about what models they are supporting, and those assumptions often pay off in practice.</p>
 <p>However, as a researcher, it’s hard not to wince at how this puts pressure on the space of solutions we are willing to consider. Even very academic projects are well aware that fitting cleanly into the existing software ecosystem is a significant asset to the project, and projects that aim to be deployed or widely adopted see that incentive increased.</p>
 <p>This is not a knock on vLLM. It has made a real effort to support a wide range of architectures, including SSMs and hybrid models, and it's to its credit that Molmo 3 could be supported as a plugin without forking at all. Still, I think we should be wary of this effect nudging us towards a local minimum for what models can look like, albeit a very good local minimum. The research community can avoid this by not over-indexing on short-term deployability, and infrastructure maintainers keeping as much flexibility as possible in their model APIs would be a big asset as well.</p>
-<h2>Collections mentioned in this article 1</h2>
-<p>More from this author</p>
-<h2>Training the next Olmo with Google Cloud TPUs</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
-<p>24</p>
-<p>December 10, 2026</p>
-<h2>SPECTER3: Embeddings for scientific search and patent retrieval</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
-<p>20</p>
-<p>December 8, 2026</p>
-<h3>Community</h3>
-<h2>Collections mentioned in this article 1</h2>]]></content:encoded>
+<h3>Community</h3>]]></content:encoded>
     </item>
     <item>
       <title>Granite Switch 4.1.2: Augmenting Frontier Models with Granit…</title>
       <link>https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2?li=1</guid>
+      <guid isPermaLink="false">https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2?li=1</guid>
       <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
       <description>Full title: Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/ee706ac25855&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/ee706ac25855&amp;lang=en">English</a></p>
@@ -528,23 +486,12 @@ bash scripts/setup_jetson.sh</code></pre>
 <h3>Get started</h3>
 <p>Granite Switch was built so you could add new skills to a model without retraining it. With 4.1.2, those skills aren't limited to Granite. Any agent with tool calling can hand off focused tasks like routing, clarification, or fact-checking to Granite Switch while the frontier model handles the rest. Give it a try today:</p>
 <ul><li>Read the <a href="https://huggingface.co/ibm-granite/granitelib-core-r1.0/blob/main/decision/README.md">Decision adapter model card</a> for the updated 4.1.2 results and usage.</li><li>Explore <a href="https://github.com/generative-computing/granite-switch">Granite Switch on GitHub</a> to build and compose your own adapters into a single checkpoint.</li><li>Connect the agent adapter functions to your own agent through the <a href="https://github.ibm.com/kndtran/granite-switch-mcp-external">Granite Switch MCP server</a>.</li></ul>
-<h2>Models mentioned in this article 4</h2>
-<h2>Spaces mentioned in this article 1</h2>
-<p>More from this author</p>
-<h2>Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/639bcaa2445b133a4e942436/CEW-OjXkRkDNmTxSu8Egh.png" alt=""></li></ul>
-<p>51</p>
-<p>November 30, 2026</p>
-<h2>Granite Embedding Vision R2: Fast, Flexible Visual Document Search</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/639bcaa2445b133a4e942436/CEW-OjXkRkDNmTxSu8Egh.png" alt=""></li></ul>
-<p>16</p>
-<p>November 30, 2026</p>
 <h3>Community</h3>]]></content:encoded>
     </item>
     <item>
       <title>Mapping the AI Evaluation Ecosystem: Expertise, Access and O…</title>
       <link>https://huggingface.co/blog/mapping-evaluation-ecosystem</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/mapping-evaluation-ecosystem?li=1</guid>
+      <guid isPermaLink="false">https://huggingface.co/blog/mapping-evaluation-ecosystem?li=1</guid>
       <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
       <description>Full title: Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/995fb32450b5&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/995fb32450b5&amp;lang=en">English</a></p>
@@ -619,7 +566,7 @@ bash scripts/setup_jetson.sh</code></pre>
     <item>
       <title>SmolSwarm: learning to collaborate through self-distillation</title>
       <link>https://huggingface.co/blog/smolswarm</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/smolswarm?li=1</guid>
+      <guid isPermaLink="false">https://huggingface.co/blog/smolswarm?li=1</guid>
       <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/41ca1e71c1d1&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/41ca1e71c1d1&amp;lang=en">English</a></p>
 <h1>SmolSwarm: learning to collaborate through self-distillation</h1>
@@ -726,7 +673,7 @@ bash scripts/setup_jetson.sh</code></pre>
     <item>
       <title>Fine-Tuning NVIDIA Nemotron 3.5 Decision for Model Handoff i…</title>
       <link>https://huggingface.co/blog/nvidia/nemotron-decide-handoff</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/nvidia/nemotron-decide-handoff?li=1</guid>
+      <guid isPermaLink="false">https://huggingface.co/blog/nvidia/nemotron-decide-handoff?li=1</guid>
       <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
       <description>Full title: Fine-Tuning NVIDIA Nemotron 3.5 Decision for Model Handoff in Agents</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/2a314de7e867&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/2a314de7e867&amp;lang=en">English</a></p>
@@ -786,22 +733,12 @@ bash scripts/setup_jetson.sh</code></pre>
 <p>We’re exploring how reinforcement learning can help Nemotron learn when to hand off a task based on actual execution outcomes. By varying the handoff point across runs of the same task, we can measure how timing affects task success and API cost. The goal is to learn a policy that favors successful runs at lower cost.</p>
 <h2>Get started</h2>
 <ul><li>Explore the <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16">NVIDIA Nemotron 3.5 Decision 8B model card</a>.</li><li>Follow the <a href="https://docs.nvidia.com/nemo/automodel/recipes-e2e-examples/nemotron-3-5-decision">NVIDIA NeMo AutoModel fine-tuning recipe</a> to adapt Nemotron Decision to your own dataset.</li><li>Explore <a href="https://github.com/NVIDIA-NeMo/Switchyard">NVIDIA NeMo Switchyard</a> to learn more about routing between models in coding agents.</li><li>Read the <a href="https://arxiv.org/abs/2610.35959">AgentBaton paper</a> for the research behind single-handoff routing.</li></ul>
-<h2>Models mentioned in this article 1</h2>
-<p>More from this author</p>
-<h2>NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt=""></li></ul>
-<p>50</p>
-<p>December 15, 2026</p>
-<h2>The Open Data Behind Nemotron Models</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt=""></li></ul>
-<p>52</p>
-<p>December 10, 2026</p>
 <h3>Community</h3>]]></content:encoded>
     </item>
     <item>
       <title>Hugging Face Memo Series</title>
       <link>https://huggingface.co/blog/huggingface/hugging-face-memo-series-security</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/huggingface/hugging-face-memo-series-security?li=1</guid>
+      <guid isPermaLink="false">https://huggingface.co/blog/huggingface/hugging-face-memo-series-security?li=1</guid>
       <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/b274f631b750&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/b274f631b750&amp;lang=en">English</a></p>
 <h1>Hugging Face Memo Series</h1>
@@ -824,27 +761,15 @@ bash scripts/setup_jetson.sh</code></pre>
 <p>The memo is also available for .pdf download <a href="https://huggingface.co/datasets/hfpolicy/memos/resolve/main/Benefits%20and%20Risks%20Across%20Open%20and%20Closed%20Models%20for%20Security.pdf">here</a>.</p>
 <p>We will publish memos starting at a monthly cadence based on pertinent topics in the AI and Hugging Face community ecosystem.</p>
 <p>Do you have a topic or contribution? Comment on topics you’d like to see covered.</p>
-<h2>Datasets mentioned in this article 1</h2>
-<h2>Spaces mentioned in this article 1</h2>
-<p>More from this author</p>
-<h2>Forecasting weather with 🤗 Transformers</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1583856921041-5dd96eb166059660ed1ee413.png" alt=""></li></ul>
-<p>32</p>
-<p>December 14, 2026</p>
-<h2>Is your GPU hungry? Finding idle time in Transformers using noiseless VMs</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1583856921041-5dd96eb166059660ed1ee413.png" alt=""></li></ul>
-<p>3</p>
-<p>December 13, 2026</p>
 <h3>Community</h3>]]></content:encoded>
     </item>
     <item>
       <title>tokenizers v1.0.0: Faster. Correct. Everywhere.</title>
       <link>https://huggingface.co/blog/tokenizers-v1-release</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/tokenizers-v1-release?li=1</guid>
+      <guid isPermaLink="false">https://huggingface.co/blog/tokenizers-v1-release?li=1</guid>
       <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/21f8014500f7&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/21f8014500f7&amp;lang=en">English</a></p>
 <h1>tokenizers v1.0.0: Faster. Correct. Everywhere.</h1>
-<p>Published December 16, 2026</p>
 <blockquote>This post looks best in dark mode: switch the theme at the bottom of the page.</blockquote>
 <p>Three months after the first release candidate, we're excited to announce we have released version <code>1.0.0</code> of the tokenizers library: <strong>up to 50× faster than 0.23</strong>, with the same token ids in 99.99% of encodes.</p>
 <p>Our pledge: making huggingface tokenizers the open reference for tokenization, fast enough for production and most flexible for research. We are committed to pushing the boundaries of performance for both inference and training of tokenizers.</p>
@@ -874,6 +799,7 @@ bash scripts/setup_jetson.sh</code></pre>
 <h3>On every device</h3>
 <p><code>tokenizers</code> should run everywhere your model does. v1 includes WebAssembly bindings and reduces the library size and memory use, to make it easier to run <code>tokenizers</code> in the browser and on edge devices.</p>
 <p>The demo below runs entirely in your browser, with tokenizers compiled to WebAssembly. Give it a spin with any tokenizer from the Hub and your own text!</p>
+<p><a href="https://tokenizers-community-tokenizers-wasm-embed.static.hf.space?theme=light">Open original WebAssembly demo</a></p>
 <p>Beyond this demo, <code>tokenizers</code> ships precompiled for every major target:</p>
 <ul><li><strong>Python</strong> wheels, precompiled for Linux, macOS and Windows and all major hardware architectures, 16 platforms overall.</li><li><strong>Node.js</strong> bindings (<a href="https://www.npmjs.com/package/tokenizers"><code>tokenizers</code></a> on npm) for servers, on Linux, macOS, Windows and Android;</li><li><strong>new: WebAssembly</strong> bindings (<a href="https://www.npmjs.com/package/tokenizers-wasm"><code>tokenizers-wasm</code></a> on npm) for browsers and edge runtimes, under 2 MB unpacked.</li></ul>
 <h3>Smaller footprint</h3>
@@ -906,6 +832,7 @@ bash scripts/setup_jetson.sh</code></pre>
 <p>While a regex engine reads the text one character at a time updating its state at each step, our pre-tokenizer, <code>bitcannon</code>, works on 64 bytes at a time instead:</p>
 <ul><li><strong>Classify.</strong> A SIMD pass sorts every byte into a class: letter, space, punctuation, ...</li><li><strong>Build bitstreams.</strong> Each class becomes a stream of bits, one bit per byte, so a single machine word covers 64 bytes.</li><li><strong>Apply the regex rules.</strong> The splitting rules are written as boolean algebra on those streams (AND, NOT, shifts). Each instruction operates on 64 bytes at once, without branching on each character.</li><li><strong>Read the result.</strong> The output is a single bitmap with a 1 wherever a new word starts.</li></ul>
 <p>The approach builds on <a href="https://doi.org/10.1109/HPCA.2012.6169041">Parabix</a>, which parses text with bitstreams, and on the <a href="https://doi.org/10.1145/3725843.3756052">MICRO'25 paper on interleaved bitstream execution</a>, which fuses all of a pattern's operations into one loop over the input instead of one pass per operation.</p>
+<p><a href="https://huggingface.co/buckets/tokenizers-community/blog-assets/resolve/v1-announcement/annex/simd-pipeline-light.mp4">Watch original animation</a></p>
 <p><em>Figure 5 (animated): <code>bitcannon</code> splitting a line of text into pre-tokens.</em></p>
 <h4>Impact on runtime dependencies</h4>
 <p>To match <code>\p{L}</code> pattern (any letter) or <code>\p{N}</code> pattern (any number), a regex engine needs to know the Unicode class of every possible character. In v0.23, that knowledge came from the Oniguruma C library, plus <code>unicode-categories</code>, <code>regex-syntax</code> and <code>regex-automata</code>. Oniguruma also meant compiling C on every platform we ship to.</p>
@@ -926,6 +853,7 @@ bash scripts/setup_jetson.sh</code></pre>
 <p><em>Figure 7: Looking up four words in the GPT-2 vocabulary. The index is rebuilt at every load, so the slot numbers change from one run to the next. The token ids don't.</em></p>
 <p>In numbers, for Llama 3:</p>
 <ul><li><strong>Tiny index:</strong> the 128,000 base tokens need a <strong>41.7 KiB</strong> index (<strong>2.67 bits per token</strong>). Llama 3's 4 perfect hash tables (<code>393,846</code> keys in all) take <strong>128.2 KiB</strong> of index together.</li><li><strong>One flat 16-byte entry:</strong> <code>[ 8-byte key | 4-byte (31-bit id + 1 fold bit) | 4-byte padding ]</code>.</li></ul>
+<p><a href="https://huggingface.co/buckets/tokenizers-community/blog-assets/resolve/v1-announcement/annex/vocab-store-light.mp4">Watch original animation</a></p>
 <p><em>Figure 8 (animated): Two lookups in GPT-2's vocabulary. PtrHash turns the word into a slot, and one comparison with the word kept there decides: <code> the</code> is a hit, <code> tokenizers</code> lands on the slot of <code> rigid</code> and misses.</em></p>
 <p><img src="https://huggingface.co/buckets/tokenizers-community/blog-assets/resolve/v1-announcement/annex/memory-light.webp" alt="Memory a loaded Llama 3 tokenizer keeps in the Rust API, 0.23.2 against v1.0.0-rc.6, with v1 split by component."></p>
 <p><em>Figure 9: Memory a loaded Llama 3 tokenizer keeps in the Rust API, 0.23.2 against v1.0.0-rc.6, with v1 split by component.</em></p>
@@ -935,19 +863,23 @@ bash scripts/setup_jetson.sh</code></pre>
 <p>Added tokens (like Llama 3's 256 special tokens <code>&lt;|begin_of_text|&gt;</code>, <code>&lt;|eot_id|&gt;</code>, <code>&lt;|start_header_id|&gt;</code>, ...) rarely appear in plain text, yet Aho-Corasick forced a state-machine transition on <strong>every single byte</strong> of input.</p>
 <p><code>BucketAddedVocab</code> groups added tokens <strong>by their first byte</strong>, one bucket per first byte that actually occurs:</p>
 <ul><li>When the added tokens start with <strong>several different bytes</strong> (ModernBERT: <code>&lt;</code> and <code>[</code>), a <strong>SIMD nibble scan</strong> (NEON on ARM64, SSSE3 on x86_64) goes across <strong>16 bytes at a time</strong>, rejecting chunks with no possible first byte in one instruction.</li><li>When they all start with <strong>the same byte</strong>, there is a single bucket and no scan: for Llama 3, every special token starts with <code>'&lt;'</code> (<code>0x3C</code>), so v1 searches the text for their shared start <code>&lt;|</code> directly.</li><li>Only when <code>'&lt;'</code> appears does it jump to bucket <code>'&lt;'</code> and verify candidate lengths (longest-first) in a tiny <code>PtrHash</code> store. Total memory for Llama 3's 256 added tokens: <strong>18.7 KiB</strong>.</li></ul>
+<p><a href="https://huggingface.co/buckets/tokenizers-community/blog-assets/resolve/v1-announcement/annex/added-token-scan-light.mp4">Watch original animation</a></p>
 <p><em>Figure 10 (animated): Finding ModernBERT's added tokens in Pride and Prejudice (<code>[SEP]</code> put in by hand). At load, a first-byte table points <code>&lt;</code> and <code>[</code> to two buckets; each keeps the prefix its tokens share and, for the byte after it, the possible token lengths. The text is read 16 bytes at a time and windows with neither byte are skipped. A <code>[</code> is then walked through the structure: prefix, next byte <code>S</code>, length 5, and <code>[SEP]</code> is confirmed in the hash store, id 50282.</em></p>
 <p><strong>PRs:</strong> <a href="https://github.com/huggingface/tokenizers/pull/2612">#2612</a> (<code>BucketAddedVocab</code>) · <a href="https://github.com/huggingface/tokenizers/pull/2727">#2727</a>, <a href="https://github.com/huggingface/tokenizers/pull/2726">#2726</a> (SSSE3 nibble scan) · <a href="https://github.com/huggingface/tokenizers/pull/2772">#2772</a> (overlapping false start fix).</p>
 <h3>4. Caching in front of the BPE merge</h3>
 <p>BPE merges are expensive. Good news: you can skip them most of the time. In v1, three things stand between a pre-token and the merge loop, tried in this order: fold tables for whole tokens, fold tables for UTF-8 characters, and a word cache.</p>
 <p><strong>Fold tables for whole tokens.</strong> When a tokenizer loads, we run the merge loop once on the text of every token of the vocabulary. If the token's text tokenizes to the token itself, the token is marked as &quot;foldable&quot;. At encode time, a pre-token that matches a foldable token's text will deterministically encode to that token's id: the BPE merges can be skipped and the token id emitted immediately.</p>
 <p>For GPT-2, 49,912 of its 50,257 tokens are foldable. For Llama 3 and gpt-oss, all of them are (for Llama 3 thanks to its <code>ignore_merges</code> setting; the proof alone passes 98.48% of them).</p>
+<p><a href="https://huggingface.co/buckets/tokenizers-community/blog-assets/resolve/v1-announcement/annex/fold-word-light.mp4">Watch original animation</a></p>
 <p><em>Figure 11 (animated): At load, each vocabulary entry that merges back into itself gets marked as foldable. At encode, foldable pre-tokens skip the rest of the pipeline.</em></p>
 <p><strong>Fold tables for characters.</strong> A pre-token that is not a whole token goes through the merge loop, which starts from one symbol per byte. In UTF-8, every non-ASCII character takes 2 to 4 bytes, and the first merges usually just glue those bytes back together. So at load, v1 also checks every character: if its bytes always merge into one token before any of them can merge with a neighbouring character (<a href="https://github.com/huggingface/tokenizers/pull/2775">#2775</a>), the character enters the merge loop as a single symbol. A pre-token then starts up to 2 to 3 times shorter. In Figure 12, 一个人 starts as 3 symbols instead of 9 bytes, but 附 stays as bytes, because one of them can merge with 件 first.</p>
 <p>For GPT-2, this table is a bitmap of the first 65,536 code points plus a short list of other symbols: 13 KB, instead of 256 KB for a flat table.</p>
+<p><a href="https://huggingface.co/buckets/tokenizers-community/blog-assets/resolve/v1-announcement/annex/fold-char-light.mp4">Watch original animation</a></p>
 <p><em>Figure 12 (animated): Character folding with Llama 3: 一个人 starts the merge loop as 3 symbols instead of 9 bytes. 附 stays as bytes, because 件 takes one of them.</em></p>
 <p><strong>A word cache.</strong> Each thread keeps a cache of the last 65,536 pre-tokens it merged, with their tokens. It is organized like a Swiss table: a lookup scans 16 tag bytes with one SIMD compare, and short results sit in the slot itself. Folds are checked before the cache.</p>
 <p><strong>The merge loop</strong>, for everything else.</p>
 <p>An encode takes the fastest path first: fold, then cache, then merge. Here is one real line through GPT-2, twice.</p>
+<p><a href="https://huggingface.co/buckets/tokenizers-community/blog-assets/resolve/v1-announcement/annex/word-flow-light.mp4">Watch original animation</a></p>
 <p><em>Figure 13 (animated): Five pre-tokens of Carroll's Jabberwocky line through GPT-2, twice in the same process.</em></p>
 <p>On English text, 9 pre-tokens in 10 fold, and only 3% reach the merge loop. Chinese and Russian have far fewer whole-token pre-tokens: 16% to 54% of them need the merge loop.</p>
 <p><img src="https://huggingface.co/buckets/tokenizers-community/blog-assets/resolve/v1-announcement/annex/word-paths-light.webp" alt="Share of the pre-tokens that get answered per cache level."></p>
@@ -960,15 +892,19 @@ bash scripts/setup_jetson.sh</code></pre>
 <p>Whenever both symbols in a pair are <code>&lt; 512</code>, BPE skips hashing completely and indexes a direct <strong>512×512 lookup grid</strong> (<code>O(1)</code>, zero collisions). The table gets a compact memory layout:</p>
 <ul><li><code>top_index</code>: <code>512 × 512</code> <code>u16</code> indices (<strong>512 KiB</strong>)</li><li><code>top_values</code>: only the live merges (<code>14,813</code> entries for Llama 3 = <strong>115.7 KiB</strong>)</li></ul>
 <p>Total hot-grid size: <strong>627.7 KiB</strong> (<strong>1.37 MiB saved</strong> vs a flat grid), fitting comfortably in most L2 caches. Only the cold tail (<code>265,334</code> remaining merges on Llama 3) hits a compact perfect-hash table (<strong>4.17 MiB</strong>), bringing all of Llama 3's <code>BpeTables</code> to <strong>5.29 MiB</strong>.</p>
+<p><a href="https://huggingface.co/buckets/tokenizers-community/blog-assets/resolve/v1-announcement/annex/grid-light.mp4">Watch original animation</a></p>
 <p><em>Figure 15 (animated): BPE pair lookups.</em></p>
 <h4>B. Two merge engines</h4>
 <p>BPE can be implemented in two ways:</p>
 <ul><li>A simple loop that rescans the word for the lowest-ranked pair after each merge. The work grows quadratically with the word's length.</li><li>A priority queue that never rescans, but each of its steps costs more.</li></ul>
 <p>v1 uses both: words of up to 24 bytes go to the loop, longer ones to the queue.</p>
+<p><a href="https://huggingface.co/buckets/tokenizers-community/blog-assets/resolve/v1-announcement/annex/gate-light.mp4">Watch original animation</a></p>
 <p><em>Figure 16 (animated): The length gate on five real words with Llama 3. The bars are the time each engine takes on that word, in a microbenchmark of v1's own merge code (not tokbench): <a href="https://huggingface.co/spaces/tokenizers-community/tokenizers-v1-merge-microbench">rerun it from this Space</a>.</em></p>
 <p><strong>The loop.</strong> Start with one symbol per byte, find the lowest-ranked pair of neighbours, merge it, and repeat until no pair can merge. Each pass is a linear scan of a tiny array that stays in the CPU cache.</p>
+<p><a href="https://huggingface.co/buckets/tokenizers-community/blog-assets/resolve/v1-announcement/annex/multipass-light.mp4">Watch original animation</a></p>
 <p><em>Figure 17 (animated): The loop merges the lowest-ranked pair of <code> tokenizer</code> at each step, until <code> token</code> and <code>izer</code> are left.</em></p>
 <p><strong>The queue.</strong> It keeps the pairs ordered by rank, takes the lowest, merges it, and queues the new pairs the merge creates. In v1, the pairs a word starts with sit in a list sorted once; only the pairs created by merges go into a small heap.</p>
+<p><a href="https://huggingface.co/buckets/tokenizers-community/blog-assets/resolve/v1-announcement/annex/queue-light.mp4">Watch original animation</a></p>
 <p><em>Figure 18 (animated): The priority queue gets to the same two tokens, taking the lowest pair off a heap at each step (simplified: v1 keeps the starting pairs in a sorted list).</em></p>
 <p><strong>Why the loop wins on short words.</strong> The queue is the asymptotically better algorithm: as words get longer, it does far less work than the loop.</p>
 <p><img src="https://huggingface.co/buckets/tokenizers-community/blog-assets/resolve/v1-announcement/annex/merge-work-light.webp" alt="Work per word of the loop and the queue, by word length."></p>
@@ -981,6 +917,7 @@ bash scripts/setup_jetson.sh</code></pre>
 <p>In v0.23, those buffers were created, grown, and freed on every single <code>encode()</code> call.</p>
 <p>Tokenizers v1 turns that inside out. Every temporary buffer lives inside one struct (<code>EncodeScratch</code>) parked in a <strong>64-shard <code>ScratchPool</code></strong> attached to the tokenizer:</p>
 <ul><li><strong>First call (cold):</strong> the pool is empty, so the call builds an <code>EncodeScratch</code> (for Llama 3, mostly its 2 MiB word cache) and puts it back in the pool when done.</li><li><strong>Every call after that (warm):</strong> the thread takes a warm scratch from its own shard of the pool, skipping any busy shard instead of waiting on a lock, runs the pipeline, resets vector lengths back to <code>0</code> (<code>clear()</code> keeps the allocated capacity), and returns the tray. With <code>encode_into</code>, steady-state encoding does <strong>0 heap allocations and 0 bytes allocated</strong>.</li></ul>
+<p><a href="https://huggingface.co/buckets/tokenizers-community/blog-assets/resolve/v1-announcement/annex/zero-alloc-light.mp4">Watch original animation</a></p>
 <p><em>Figure 20 (animated): Reusing one warm <code>EncodeScratch</code> per thread removes the heap allocations that 0.23 made on every call.</em></p>
 <p><strong>PRs:</strong> <a href="https://github.com/huggingface/tokenizers/pull/2173">#2173</a>, <a href="https://github.com/huggingface/tokenizers/pull/2175">#2175</a> (no-alloc model interface) · <a href="https://github.com/huggingface/tokenizers/pull/2261">#2261</a>, <a href="https://github.com/huggingface/tokenizers/pull/2284">#2284</a> (scratch reuse) · <a href="https://github.com/huggingface/tokenizers/pull/2365">#2365</a> (64-shard pool) · <a href="https://github.com/huggingface/tokenizers/pull/2268">#2268</a>, <a href="https://github.com/huggingface/tokenizers/pull/2656">#2656</a>, <a href="https://github.com/huggingface/tokenizers/pull/2776">#2776</a> (fork-safe pooling).</p>
 <h3>7. Multi-threading model</h3>
@@ -1006,13 +943,12 @@ bash scripts/setup_jetson.sh</code></pre>
 <ul><li><strong>Figure 1:</strong> one tokbench binary per library release, 5 runs each in shuffled order on one core, median shown. <a href="https://huggingface.co/spaces/tokenizers-community/tokenizers-v1-benchmarks/blob/main/README.md#figure-1-throughput-of-each-librarys-releases">Command</a>, <a href="https://huggingface.co/datasets/tokenizers-community/tokenizers-v1-benchmarks/tree/main/race">results</a>. The Apple M3 Ultra view ran the same binaries on our own Mac Studio.</li><li><strong>Figure 3:</strong> tokenizers 1.0.0-rc.6 against 0.23.1 on 14 languages and 5 multilingual tokenizers, median of 7 runs. The command is the one above; <a href="https://huggingface.co/datasets/tokenizers-community/tokenizers-v1-benchmarks/tree/main/languages">results</a>.</li><li>The pinned tokbench trees: <a href="https://github.com/huggingface/tokbench/tree/76d9f254678d52fb7bd8765b7a3af9eb4b91699e"><code>76d9f254</code></a> for figure 1, and <a href="https://github.com/SBrandeis/tokbench/tree/096f06bfe1f367131e241017c10af45d13470c36"><code>096f06bf</code></a>, which pins tokenizers 1.0.0-rc.6, for figure 3.</li></ul>
 <h3>Parity check</h3>
 <p>Run on 10 December 2026: tokenizers 0.23.3 against 1.0.0-rc.6.dev.0 (main at <code>1fcc90c8</code>), with the 50,000 most downloaded Hub models as of 26 November 2026.</p>
-<ul><li><strong>Inputs:</strong> 4,047,185 FineWeb documents, each encoded by the 143 most used tokenizers (578,747,455 encodes), and 120,677 conversations encoded by every tokenizer with a chat template (9,150,779 encodes). An encode differs when a single id differs anywhere in the document.</li><li><a href="https://huggingface.co/datasets/tokenizers-community/tokenizers-parity-pool">The tokenizer pool</a>: the 50,000 models, their download counts and the 3,611 distinct tokenizer files.</li><li><a href="https://huggingface.co/datasets/tokenizers-community/tokenizers-parity-corpora">The corpora</a>: the FineWeb sample, the Unicode probes and the chat and agent traces, each row pointing back to its source.</li><li><a href="https://huggingface.co/datasets/tokenizers-community/tokenizers-parity-results">The results</a>: per-tokenizer and per-language summaries, every differing input, and the exact wheels compared.</li><li><a href="https://huggingface.co/spaces/tokenizers-community/tokenizers-parity">The harness</a>: the scripts that ran it on HF Jobs.</li></ul>
-<h3>Community</h3>]]></content:encoded>
+<ul><li><strong>Inputs:</strong> 4,047,185 FineWeb documents, each encoded by the 143 most used tokenizers (578,747,455 encodes), and 120,677 conversations encoded by every tokenizer with a chat template (9,150,779 encodes). An encode differs when a single id differs anywhere in the document.</li><li><a href="https://huggingface.co/datasets/tokenizers-community/tokenizers-parity-pool">The tokenizer pool</a>: the 50,000 models, their download counts and the 3,611 distinct tokenizer files.</li><li><a href="https://huggingface.co/datasets/tokenizers-community/tokenizers-parity-corpora">The corpora</a>: the FineWeb sample, the Unicode probes and the chat and agent traces, each row pointing back to its source.</li><li><a href="https://huggingface.co/datasets/tokenizers-community/tokenizers-parity-results">The results</a>: per-tokenizer and per-language summaries, every differing input, and the exact wheels compared.</li><li><a href="https://huggingface.co/spaces/tokenizers-community/tokenizers-parity">The harness</a>: the scripts that ran it on HF Jobs.</li></ul>]]></content:encoded>
     </item>
     <item>
       <title>Ash drives a real robot arm from an 8 GB Jetson, with skills…</title>
       <link>https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm?li=1</guid>
+      <guid isPermaLink="false">https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm?li=1</guid>
       <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
       <description>Full title: Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/b0322f4778df&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/b0322f4778df&amp;lang=en">English</a></p>
@@ -1046,22 +982,12 @@ bash scripts/setup_jetson.sh</code></pre>
 <p>Want to know more? Write to <a href="mailto:business@multiversecomputing.com">business@multiversecomputing.com</a>.</p>
 <h2>References</h2>
 <ul><li>Physical Intelligence et al., <em>π0.5: a Vision-Language-Action Model with Open-World Generalization</em>, arXiv:2504.16054, and the <a href="https://github.com/Physical-Intelligence/openpi">openpi repository</a>.</li><li><a href="https://github.com/TheRobotStudio/SO-ARM100">SO-ARM100 / SO-101</a>, open-source robot arm.</li><li>NVIDIA Cosmos-Transfer, for photorealistic re-rendering of simulated video.</li><li>MuJoCo physics simulator.</li><li>Our first post: <a href="https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model">Ash: a leading Physical AI model built for the edge</a>.</li></ul>
-<h2>Models mentioned in this article 2</h2>
-<p>More from this author</p>
-<h2>Ash: a leading Physical AI model built for the edge</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6835694d56d5a69517655698/C3QUBARPGF4kbzJzZaT29.png" alt=""></li></ul>
-<p>41</p>
-<p>December 4, 2026</p>
-<h2>Getting the Source Right, Not Just the Fact: Source-Aware Verification for MCP Agents</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6835694d56d5a69517655698/C3QUBARPGF4kbzJzZaT29.png" alt=""></li></ul>
-<p>26</p>
-<p>September 29, 2026</p>
 <h3>Community</h3>]]></content:encoded>
     </item>
     <item>
       <title>Building Robust and Domain-Adapted Tabular Foundation Models</title>
       <link>https://huggingface.co/blog/ibm-research/rad-tfm</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/ibm-research/rad-tfm?li=1</guid>
+      <guid isPermaLink="false">https://huggingface.co/blog/ibm-research/rad-tfm?li=1</guid>
       <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/a83e276b86e0&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/a83e276b86e0&amp;lang=en">English</a></p>
 <h1>Building Robust and Domain-Adapted Tabular Foundation Models</h1>
@@ -1099,9 +1025,9 @@ bash scripts/setup_jetson.sh</code></pre>
 <h3>Balancing robustness and domain relevance</h3>
 <p>Simply training on the most challenging generator configuration is not necessarily desirable either. It could over-specialize the foundation model or produce learning tasks that have little relevance to the intended application. We therefore formulate the adversarial training problem using distributionally robust optimization (DRO). The adversary can shift a distribution over synthetic generators toward configurations with larger optimality gaps, but it must remain close to a reference distribution that represents the types of datasets we care about.</p>
 <p>This reference distribution can itself be learned. Given a corpus of real-world datasets, we use <em>meta-features</em> to encode the schema, geometry, and learnability of each dataset in a shared representation space. We then use Bayesian optimization and optimal transport to construct a mixture of synthetic generators whose dataset embeddings collectively resemble those of the real datasets.</p>
-<p>The two ideas come together in a particularly intuitive form. If $p_i$ is the reference probability of an SCM configuration and $\widehat{\delta}_i$ is its estimated optimality gap, the optimal adversarial sampling distribution satisfies</p>
+<p>The two ideas come together in a particularly intuitive form. If <span class="math-source" data-math="inline">$p_i$</span> is the reference probability of an SCM configuration and <span class="math-source" data-math="inline">$\widehat{\delta}_i$</span> is its estimated optimality gap, the optimal adversarial sampling distribution satisfies</p>
 <p><a href="https://cdn-uploads.huggingface.co/production/uploads/6b19bd9b9cdf7926bd6b22ab/VIqfiVBU7bNU7M-E7QpIC.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6b19bd9b9cdf7926bd6b22ab/VIqfiVBU7bNU7M-E7QpIC.png" alt="Optimal sampling probability is proportional to domain relevance times opportunity for improvement."></a></p>
-<p>The parameter $\eta$ controls the strength of the adversarial reweighting. Domain alignment determines the reference distribution, while the optimality gap directs training toward the relevant learning tasks on which the model has the most room to improve.</p>
+<p>The parameter <span class="math-source" data-math="inline">$\eta$</span> controls the strength of the adversarial reweighting. Domain alignment determines the reference distribution, while the optimality gap directs training toward the relevant learning tasks on which the model has the most room to improve.</p>
 <p>Starting from a pretrained TFM, RAD-TFM alternates between searching for configurations with large optimality gaps and training on fresh synthetic datasets sampled from the resulting adversarial distribution. As the model improves, the distribution evolves with it. No changes to the underlying TFM architecture or inference procedure are required.</p>
 <p><a href="https://cdn-uploads.huggingface.co/production/uploads/6b19bd9b9cdf7926bd6b22ab/gmdfEbJ1Hc2n3oLOoP8bD.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6b19bd9b9cdf7926bd6b22ab/gmdfEbJ1Hc2n3oLOoP8bD.png" alt="Figure 4: RAD-TFM overview"></a></p>
 <p><em>Figure 4. RAD-TFM overview: domain alignment (top), adversarial parameter search (bottom left), and robust continued training (right).</em></p>
@@ -1136,27 +1062,18 @@ bash scripts/setup_jetson.sh</code></pre>
 <h3>From research to real-world applications</h3>
 <p>The ability to identify and address model weaknesses while adapting foundation models to the characteristics of particular domains has significant implications for industry. In healthcare, we have demonstrated how targeted synthetic training can improve predictions on challenging clinical datasets, where incomplete observations and complex relationships between variables are commonplace. Beyond healthcare, we have also validated our approach on real-world customer use cases in the financial services industry, demonstrating its potential to improve predictive performance on enterprise data.</p>
 <p>For organizations that rely on predictive machine learning across numerous business applications, RAD-TFM offers an alternative to the costly process of developing, tuning, and maintaining individual models for each task. By adapting a general-purpose foundation model to the characteristics of an organization's data and prediction problems, we can move toward a unified predictive AI solution that combines the flexibility of foundation models with the performance and reliability required for specialized applications. We look forward to sharing more about how RAD-TFM drives impact for our partners in future publications.</p>
-<p>More from this author</p>
-<h2>Programmatic Inference: Compiling Requests into Self-Verifying Programs</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/637bfdf60dc13843b468ac20/npxapKcW-cXX3J2JBl2vY.png" alt=""></li></ul>
-<p>21</p>
-<p>December 14, 2026</p>
-<h2>Agents That Wake Up: How CUGA Listens, Acts and Reports Back</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/637bfdf60dc13843b468ac20/npxapKcW-cXX3J2JBl2vY.png" alt=""></li></ul>
-<p>12</p>
-<p>December 9, 2026</p>
 <h3>Community</h3>]]></content:encoded>
     </item>
     <item>
       <title>Introducing Diffusers.js: local image, video and music gener…</title>
       <link>https://huggingface.co/blog/diffusersjs</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/diffusersjs?li=1</guid>
+      <guid isPermaLink="false">https://huggingface.co/blog/diffusersjs?li=1</guid>
       <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
       <description>Full title: Introducing Diffusers.js: local image, video and music generation in your browser</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/1e8315f87eba&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/1e8315f87eba&amp;lang=en">English</a></p>
 <h1>Introducing Diffusers.js: local image, video and music generation in your browser</h1>
-<p>Published December 15, 2026</p>
 <p>Today we're releasing <strong><a href="https://www.npmjs.com/package/@huggingface/diffusers">Diffusers.js</a></strong>, a JavaScript library that runs state-of-the-art diffusion models locally, in your browser. You can generate, edit, and upscale images, make short videos and even compose songs, all on your own GPU powered by custom WebGPU kernels. There's no server and no API key, meaning none of your prompts or generations leave your device.</p>
+<p><a href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/diffusersjs/diffusersjs-launch-video-small.mp4">Watch the original launch video</a></p>
 <h2>TL;DR</h2>
 <ul><li><strong>Eight model families, running locally:</strong> images with Qwen-Image 2.1, FLUX.3 Klein, Ideogram 4.6, DreamLite, Bonsai Image and Kandinsky ImageSR 2.0; video with Wan 2.1; music with ACE-Step 1.5.</li><li><strong>The Diffusers API in JavaScript:</strong> <code>from_pretrained</code>, LoRAs, schedulers, CPU offload, and seeded generators that match PyTorch's.</li><li><strong>No conversion step:</strong> models load straight from the Hugging Face Hub, in the formats their authors published (safetensors, GGUF, MLX and even bitsandbytes NF4).</li><li><strong>Fast:</strong> it runs on <a href="https://huggingface.co/blog/webgpu-kernels"><code>@huggingface/kernels</code></a>, our optimized WebGPU kernels. See <a href="https://huggingface.co/blog/diffusersjs#performance">how fast</a>.</li><li><strong>Open source:</strong> the code is at <a href="https://github.com/huggingface/diffusers.js">huggingface/diffusers.js</a>. Building with a coding agent? Point it at the repository's <a href="https://github.com/huggingface/diffusers.js/blob/main/AGENTS.md">AGENTS.md</a>, which also ships in the npm package.</li><li><strong>Try it:</strong> the <a href="https://huggingface.co/spaces/webgpu-kernels/diffusers.js">demo</a> generates images, videos and songs in your browser.</li></ul>
 <h2>From Transformers.js to Diffusers.js</h2>
@@ -1193,6 +1110,7 @@ const { images } = await pipe({
 
 // Show the result, or download it with `await images[0].save(&quot;icy-bonsai.png&quot;)`.
 document.querySelector(&quot;img&quot;).src = URL.createObjectURL(await images[0].toBlob());</code></pre>
+<p><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/diffusersjs/icy-bonsai.png" alt="Bonsai example output"></p>
 <p>The image this example makes.</p>
 <p>A few things to know:</p>
 <ul><li>Each pipeline runs one generation at a time, so <code>await</code> each call before starting the next.</li><li><code>await pipe.dispose()</code> frees the GPU memory when you're done.</li><li><code>DiffusionPipeline</code> picks the right pipeline class for the checkpoint. Importing that class directly instead, such as <code>Flux2KleinPipeline</code>, lets your bundler leave the others out.</li></ul>
@@ -1206,6 +1124,7 @@ document.querySelector(&quot;img&quot;).src = URL.createObjectURL(await images[0
 <p><code>SUPPORTED_MODELS</code>, exported by the library, lists every supported repository, including other versions of these models (such as Qwen-Image 2.1 base and Bonsai Image 1-bit), their LoRAs, and a tiny autoencoder for fast Qwen-Image previews. Every example below is seeded, so it makes the image, video or song shown.</p>
 <h3>Qwen-Image 2.1</h3>
 <p><a href="https://huggingface.co/Qwen/Qwen-Image-2.1">Qwen-Image 2.1</a> generates images from a prompt, and edits or combines pictures you give it: refer to them as &quot;Picture 1&quot;, &quot;Picture 2&quot; and so on in the prompt. Turbo is its 8-step version.</p>
+<p><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/diffusersjs/qwen-poster.png" alt="Qwen-Image chemistry study poster"></p>
 <p>The poster the example below makes, from the prompt in the <a href="https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo">Qwen-Image 2.1 Turbo model card</a>.</p>
 <p>Code</p>
 <pre><code>import { Generator, QwenImage21Pipeline } from &quot;@huggingface/diffusers&quot;;
@@ -1310,6 +1229,7 @@ const { images } = await pipe({
 });</code></pre>
 <h3>FLUX.3 Klein</h3>
 <p><a href="https://huggingface.co/black-forest-labs/flux-3-image-klein">FLUX.3 Klein</a> from Black Forest Labs is a distilled text-to-image model. It loads through <code>ModularPipeline</code>, as it does in Diffusers.</p>
+<p><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/diffusersjs/flux-kyoto.png" alt="FLUX.3 Klein image of Kyoto"></p>
 <p>&quot;A quiet street in Kyoto in autumn, red maple leaves, wooden houses, soft evening light, film photo&quot;</p>
 <p>Code</p>
 <pre><code>import { Generator, ModularPipeline } from &quot;@huggingface/diffusers&quot;;
@@ -1355,6 +1275,7 @@ const { images } = await pipe({
 });</code></pre>
 <h3>Kandinsky ImageSR 2.0</h3>
 <p><a href="https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0-GGUF">Kandinsky ImageSR 2.0</a> upscales a picture 2× or 4× in a single step, or cleans one up at its own size. <code>creativity</code>, from 0 to 8, sets how much new detail it may add.</p>
+<p><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/diffusersjs/upscaling.gif" alt="Original versus upscaled comparison"></p>
 <p>Before and after Kandinsky ImageSR 2.0.</p>
 <p>Code</p>
 <pre><code>import { ModularPipeline } from &quot;@huggingface/diffusers&quot;;
@@ -1365,6 +1286,7 @@ await pipe.load_components({ dtype: &quot;bfloat16&quot; }); // as in Diffusers;
 const [upscaled] = await pipe({ image: picture, upscale_factor: 4, creativity: 4 });</code></pre>
 <h3>Wan 2.1</h3>
 <p><a href="https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B-Diffusers">Wan 2.1</a> turns a prompt into a video of up to 5 seconds, at 16 frames per second. The <a href="https://huggingface.co/Kijai/WanVideo_comfy">CausVid LoRA</a> brings it down to 4 steps, which makes browser generation practical. Note that the LoRA is licensed for non-commercial use only. Without it, use around 30 steps with <code>guidance_scale: 5</code>.</p>
+<p><a href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/diffusersjs/wan-fox.mp4">Watch red fox video</a></p>
 <p>A red fox trotting through a snowy birch forest, made by the example below.</p>
 <p>Code</p>
 <pre><code>import { Generator, WanPipeline, export_to_video } from &quot;@huggingface/diffusers&quot;;
@@ -1389,10 +1311,15 @@ const { frames } = await pipe({
 
 const video = await export_to_video(frames[0], undefined, 16); // an MP4 Blob
 document.querySelector(&quot;video&quot;).src = URL.createObjectURL(video);</code></pre>
+<p><a href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/diffusersjs/wan-espresso.mp4">Espresso pours into a cup</a></p>
+<p><a href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/diffusersjs/wan-cat.mp4">Cat walking through grass</a></p>
+<p><a href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/diffusersjs/wan-moon-jelly.mp4">Moon jellyfish in green water</a></p>
 <p>More clips from Wan 2.1, in landscape and portrait.</p>
 <h3>ACE-Step 1.5</h3>
 <p><a href="https://huggingface.co/ACE-Music/acestep-v15-xl-turbo-diffusers">ACE-Step 1.5 XL Turbo</a> writes a song from a description and lyrics, as 48 kHz stereo audio. Section tags such as <code>[Verse]</code> and <code>[Chorus]</code> structure the lyrics, and <code>vocal_language</code> sets the language they're sung in.</p>
+<p><a href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/diffusersjs/ace-porch-light.mp3">Listen to the original indie folk example</a></p>
 <p>&quot;Intimate indie folk ballad, fingerpicked acoustic guitar, warm male vocals, gentle waltz feel&quot;, at 76 BPM in D major.</p>
+<p><a href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/diffusersjs/ace-city-lights.mp3">Listen to the original synth-pop example</a></p>
 <p>&quot;Upbeat synth-pop, punchy drums, bright female vocals, catchy hook&quot;, at 118 BPM in A minor, with the lyrics &quot;City lights are humming low / Every window starts to glow / We run until the morning comes&quot;.</p>
 <p>Code</p>
 <pre><code>import { AceStepPipeline, Generator } from &quot;@huggingface/diffusers&quot;;
@@ -1468,6 +1395,8 @@ const { images } = await pipe({
 
 pipe.set_adapters(&quot;dmd2&quot;, 0.8); // change its strength
 pipe.unload_lora_weights();      // or remove it</code></pre>
+<p><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/diffusersjs/qwen-yacht-sketch.png" alt="Original pencil yacht sketch"></p>
+<p><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/diffusersjs/qwen-yacht.png" alt="Generated yacht sailing at sunset"></p>
 <p>The sketch, and the photo this example makes from it in two steps.</p>
 <p>Example: CPU offload</p>
 <p>A browser can't tell you how much GPU memory it has, and these models are large. With offloading, each component is freed after its stage and loaded again from the browser's cache on the next call:</p>
@@ -1477,13 +1406,12 @@ pipe._exclude_from_cpu_offload = [&quot;text_encoder&quot;]; // keep the text en
 <h2>Limitations and future work</h2>
 <p>This is a first preview, so there are a few things to keep in mind:</p>
 <ul><li><strong>Curated models only.</strong> <code>from_pretrained</code> loads only the repositories listed in <code>SUPPORTED_MODELS</code>, each checked against Python Diffusers. Other checkpoints, even of the same architectures, aren't accepted yet.</li><li><strong>Large downloads.</strong> The first run downloads several gigabytes of weights. Later visits read them from the browser's cache.</li><li><strong>GPU memory.</strong> Browsers don't report how much GPU memory there is, and the largest models need a high-end GPU. <code>checkAvailability</code> and CPU offload help.</li><li><strong>One output per call.</strong> Each call takes one prompt and makes one image, video or song, and a pipeline runs one call at a time.</li></ul>
-<p>More models and tasks are on the way. Try the <a href="https://huggingface.co/spaces/webgpu-kernels/diffusers.js">demo</a>, and build something amazing with <a href="https://www.npmjs.com/package/@huggingface/diffusers">the library</a>. Diffusers.js is open source, and we encourage you to post feature requests on <a href="https://github.com/huggingface/diffusers.js/issues">GitHub</a>. Also, if you're a company that makes models and would like yours to run in the browser, for example as a launch demo, we'd love to work with you, so please reach out!</p>
-<h3>Community</h3>]]></content:encoded>
+<p>More models and tasks are on the way. Try the <a href="https://huggingface.co/spaces/webgpu-kernels/diffusers.js">demo</a>, and build something amazing with <a href="https://www.npmjs.com/package/@huggingface/diffusers">the library</a>. Diffusers.js is open source, and we encourage you to post feature requests on <a href="https://github.com/huggingface/diffusers.js/issues">GitHub</a>. Also, if you're a company that makes models and would like yours to run in the browser, for example as a launch demo, we'd love to work with you, so please reach out!</p>]]></content:encoded>
     </item>
     <item>
       <title>Phonon gets smaller: open-sourcing three Text-to-Speech mode…</title>
       <link>https://huggingface.co/blog/phonon-small</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/phonon-small?li=1</guid>
+      <guid isPermaLink="false">https://huggingface.co/blog/phonon-small?li=1</guid>
       <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
       <description>Full title: Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/b8d15c129b89&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/b8d15c129b89&amp;lang=en">English</a></p>
@@ -1544,7 +1472,7 @@ Then follow the README to integrate Phonon into my stack and report the model si
     <item>
       <title>NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Ta…</title>
       <link>https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model?li=1</guid>
+      <guid isPermaLink="false">https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model?li=1</guid>
       <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
       <description>Full title: NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/470c3da240f3&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/470c3da240f3&amp;lang=en">English</a></p>
@@ -1610,28 +1538,16 @@ probs = model(
 )</code></pre>
 <h2>Acknowledgements</h2>
 <p>This work was co-authored in collaboration with Vignesh Kothapalli and Rishabh Ranjan from Stanford InfoLab. We would like to thank them for their contribution.</p>
-<h2>Models mentioned in this article 1</h2>
-<h2>Collections mentioned in this article 1</h2>
-<p>More from this author</p>
-<h2>The Open Data Behind Nemotron Models</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt=""></li></ul>
-<p>50</p>
-<p>December 10, 2026</p>
-<h2>Why Open Models Matter, and When Should Teams Customize Them</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt=""></li></ul>
-<p>December 10, 2026</p>
 <h3>Community</h3>
 <p><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6b21cdcba1d3c045c8db8c4c/regXcZHxIhJgark8tUoBc.png" alt=""></p>
 <p>spirit25</p>
 <p>about 1 hour ago</p>
-<p>Wow</p>
-<h2>Models mentioned in this article 1</h2>
-<h2>Collections mentioned in this article 1</h2>]]></content:encoded>
+<p>Wow</p>]]></content:encoded>
     </item>
     <item>
       <title>Swarms, Solos, Messageboards, and Artifactory: When does it…</title>
       <link>https://huggingface.co/blog/training-swarms-part-2</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/training-swarms-part-2?li=1</guid>
+      <guid isPermaLink="false">https://huggingface.co/blog/training-swarms-part-2?li=1</guid>
       <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
       <description>Full title: Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/3b891474f1ec&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/3b891474f1ec&amp;lang=en">English</a></p>
@@ -1718,7 +1634,7 @@ cd swarm-evaluation</code></pre>
     <item>
       <title>Petabyte-scale streaming copy from Amazon S3 to Hugging Face…</title>
       <link>https://huggingface.co/blog/hf-s3ream</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/hf-s3ream?li=1</guid>
+      <guid isPermaLink="false">https://huggingface.co/blog/hf-s3ream?li=1</guid>
       <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
       <description>Full title: Petabyte-scale streaming copy from Amazon S3 to Hugging Face Buckets</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/5232e4b68b58&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/5232e4b68b58&amp;lang=en">English</a></p>
@@ -1830,7 +1746,7 @@ hf s3ream s3://my-bucket/my/prefix/ hf://buckets/my-org/my-bucket/some/path</cod
     <item>
       <title>QVAC TranscribePsy2: More Accurate Multilingual Speech Recog…</title>
       <link>https://huggingface.co/blog/qvac/transcribepsy2</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/qvac/transcribepsy2?li=1</guid>
+      <guid isPermaLink="false">https://huggingface.co/blog/qvac/transcribepsy2?li=1</guid>
       <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
       <description>Full title: QVAC TranscribePsy2: More Accurate Multilingual Speech Recognition, from Phone to GPU</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/83f53d7fcbd4&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/83f53d7fcbd4&amp;lang=en">English</a></p>
@@ -1908,24 +1824,12 @@ clean = transcribepsy2.load(&quot;qvac/TranscribePsy2-0.6B&quot;, clean_mode=Tru
 <p>Technical report: coming soon.</p>
 <h2>References</h2>
 <ul><li>Parakeet-TDT-0.6B-v3. NVIDIA. <a href="https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3">https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3</a></li><li>NVIDIA-Nemotron-3.5-Transcribe-30B-A4B. NVIDIA. <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B">https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B</a></li><li>thewhisper-large-v3-turbo. TheStage AI. <a href="https://huggingface.co/TheStageAI/thewhisper-large-v3-turbo">https://huggingface.co/TheStageAI/thewhisper-large-v3-turbo</a></li><li>Fluid Speech Pro. FluidVoice. <a href="https://huggingface.co/FluidVoice-Labs/fluid-speech-pro">https://huggingface.co/FluidVoice-Labs/fluid-speech-pro</a></li><li>fast-gpu-asr. SoundsGood AI. <a href="https://github.com/SoundsGoodAI/fast-gpu-asr">https://github.com/SoundsGoodAI/fast-gpu-asr</a></li><li>Open ASR Leaderboard. Hugging Face. <a href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard">https://huggingface.co/spaces/hf-audio/open_asr_leaderboard</a></li><li>TranscribePsy (first generation). <a href="https://huggingface.co/blog/qvac/transcribepsy-250m">https://huggingface.co/blog/qvac/transcribepsy-250m</a></li><li>TranscribePsy-250M. Liu, T. et al. TranscribePsy-250M: Pareto-Optimal Multilingual Speech Recognition for On-Device Use. arXiv, 2026. <a href="https://arxiv.org/abs/2612.01891">https://arxiv.org/abs/2612.01891</a></li><li>CAFE. Liu, T. et al. Confining Feature Distillation to Language-Routed Adapters for Compact Multilingual Automatic Speech Recognition. arXiv, 2026. <a href="https://arxiv.org/abs/2610.19134">https://arxiv.org/abs/2610.19134</a></li></ul>
-<h2>Models mentioned in this article 9</h2>
-<h2>Datasets mentioned in this article 3</h2>
-<h2>Spaces mentioned in this article 1</h2>
-<p>More from this author</p>
-<h2>VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/68d540a9b913fd49b5e41e0b/ooEaWBPmchmGPmfjyAXEr.png" alt=""></li></ul>
-<p>33</p>
-<p>December 3, 2026</p>
-<h2>BotPsy: On-Device Personal Assistant with a Sub-Billion-Parameter Agentic Language Model</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/68d540a9b913fd49b5e41e0b/ooEaWBPmchmGPmfjyAXEr.png" alt=""></li></ul>
-<p>34</p>
-<p>November 11, 2026</p>
 <h3>Community</h3>]]></content:encoded>
     </item>
     <item>
       <title>Phonon TTS now speaks 15 languages</title>
       <link>https://huggingface.co/blog/phonon-15-languages</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/phonon-15-languages?li=1</guid>
+      <guid isPermaLink="false">https://huggingface.co/blog/phonon-15-languages?li=1</guid>
       <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/cfa192dac0f2&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/cfa192dac0f2&amp;lang=en">English</a></p>
 <h1>Phonon TTS now speaks 15 languages</h1>
@@ -2005,7 +1909,7 @@ tts.save(&quot;annyeong.wav&quot;, &quot;안녕하세요, 저는 포논이에요
     <item>
       <title>Accelerating Color’s beta development with open models</title>
       <link>https://huggingface.co/blog/color-speech</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/color-speech?li=1</guid>
+      <guid isPermaLink="false">https://huggingface.co/blog/color-speech?li=1</guid>
       <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/e139230d88f7&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/e139230d88f7&amp;lang=en">English</a></p>
 <h1>Accelerating Color’s beta development with open models</h1>
@@ -2036,7 +1940,7 @@ tts.save(&quot;annyeong.wav&quot;, &quot;안녕하세요, 저는 포논이에요
     <item>
       <title>Open, Standardized Reporting for the EU AI Office’s Harmful…</title>
       <link>https://huggingface.co/blog/evaleval-eu-ai-office</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/evaleval-eu-ai-office?li=1</guid>
+      <guid isPermaLink="false">https://huggingface.co/blog/evaleval-eu-ai-office?li=1</guid>
       <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
       <description>Full title: Open, Standardized Reporting for the EU AI Office’s Harmful Manipulation Evaluations</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/361e2de483d0&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/361e2de483d0&amp;lang=en">English</a></p>
@@ -2085,7 +1989,7 @@ tts.save(&quot;annyeong.wav&quot;, &quot;안녕하세요, 저는 포논이에요
     <item>
       <title>Training the next Olmo with Google Cloud TPUs</title>
       <link>https://huggingface.co/blog/allenai/google-cloud-neurips</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/allenai/google-cloud-neurips?li=1</guid>
+      <guid isPermaLink="false">https://huggingface.co/blog/allenai/google-cloud-neurips?li=1</guid>
       <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/33270ab39ee3&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/33270ab39ee3&amp;lang=en">English</a></p>
 <h1>Training the next Olmo with Google Cloud TPUs</h1>
@@ -2119,21 +2023,12 @@ tts.save(&quot;annyeong.wav&quot;, &quot;안녕하세요, 저는 포논이에요
 <p>On Thursday, December 10, at NeurIPS in Atlanta, Ai2 researchers will present the methods and findings from training Ai2’s next Olmo model at the Google booth (#316) at 10:00am ET (with Q&amp;A), followed by an interactive demo at 11:15am ET.</p>
 <p>In the meantime, explore our previously released models, training data, and code <a href="https://allenai.org/olmo">here</a>. If you’d like to use checkpoints from the next version of Olmo for noncommercial research, <a href="https://allenai.org/OlmoResearchPreview">request early access</a>.</p>
 <p><em>This research was supported by Google Cloud, which provided Cloud TPU v4 compute and engineering support. Thank you to the Google Cloud team for their close collaboration throughout this effort.</em></p>
-<p>More from this author</p>
-<h2>SPECTER3: Embeddings for scientific search and patent retrieval</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
-<p>15</p>
-<p>December 8, 2026</p>
-<h2>Molmo 3: Bringing 3D understanding and grounding to an open vision-language model</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
-<p>36</p>
-<p>December 3, 2026</p>
 <h3>Community</h3>]]></content:encoded>
     </item>
     <item>
       <title>The Open Data Behind Nemotron Models</title>
       <link>https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models?li=1</guid>
+      <guid isPermaLink="false">https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models?li=1</guid>
       <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/413991a54afc&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/413991a54afc&amp;lang=en">English</a></p>
 <h1>The Open Data Behind Nemotron Models</h1>
@@ -2173,30 +2068,18 @@ tts.save(&quot;annyeong.wav&quot;, &quot;안녕하세요, 저는 포논이에요
 <p>Explore the open Nemotron models, <a href="https://huggingface.co/collections/nvidia/nemotron-pre-training-datasets">pretraining</a> and <a href="https://huggingface.co/collections/nvidia/nemotron-post-training-datasets">post-training</a> datasets, and training recipes on Hugging Face. Each NVIDIA dataset card identifies the Nemotron models it helped train, alongside information about its creation and license.</p>
 <p>Use NVIDIA <a href="https://github.com/NVIDIA-NeMo/DataDesigner">NeMo Data Designer</a> to generate your own synthetic training data and <a href="https://huggingface.co/collections/nvidia/nemo-gym">NeMo Gym</a> to build reinforcement learning environments.</p>
 <p>Visit the <a href="https://developer.nvidia.com/topics/ai/nemotron">Nemotron developer page</a> for technical resources and connect with the developer community on the <a href="https://forums.developer.nvidia.com/">NVIDIA Developer Forum</a> and <a href="https://discord.com/invite/nvidia">Discord</a>.</p>
-<h2>Datasets mentioned in this article 2</h2>
-<h2>Collections mentioned in this article 3</h2>
-<p>More from this author</p>
-<h2>Why Open Models Matter, and When Should Teams Customize Them</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt=""></li></ul>
-<p>December 10, 2026</p>
-<h2>AutoFA: Towards Targeted AI Improvement</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" alt=""></li></ul>
-<p>30</p>
-<p>November 30, 2026</p>
 <h3>Community</h3>
 <p><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/64b6afa756f1af7b46f1b513/f6BYi1OjTTsq0FsX4TDOI.png" alt=""></p>
 <p>BarraHome</p>
 <p>about 16 hours ago</p>
 <p>Naming the teacher models doesn't solve provenance, it just pushes it one step back. gpt-oss, phi-4, Mistral, Qwen, DeepSeek, Kimi, and NVIDIA's own earlier Nemotron models were all trained on data that was never fully disclosed, so this &quot;open&quot; synthetic data inherits an opaque origin. It's derivative output of others' data, not clean or original data.</p>
 <p>The post also says nothing about copyright clearance or legal review, and by its own words it's only a subset of what was used in training. With NVIDIA already facing Nazemian v. NVIDIA over Books3 in NeMo ( <a href="https://fiund.com/lawsuits/nazemian-v-nvidia">https://fiund.com/lawsuits/nazemian-v-nvidia</a> ), &quot;check the dataset card&quot; isn't a provenance guarantee.</p>
-<p>Releasing data is better than not releasing it, but calling this &quot;open data&quot; without a verifiable chain of origin is mostly marketing: generate it through third-party models and wash your hands of where it came from. So nice try on what looks more marketing than anything.</p>
-<h2>Datasets mentioned in this article 2</h2>
-<h2>Collections mentioned in this article 3</h2>]]></content:encoded>
+<p>Releasing data is better than not releasing it, but calling this &quot;open data&quot; without a verifiable chain of origin is mostly marketing: generate it through third-party models and wash your hands of where it came from. So nice try on what looks more marketing than anything.</p>]]></content:encoded>
     </item>
     <item>
       <title>What You Can Build in 24 Hours with Small Language Models on…</title>
       <link>https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx?li=1</guid>
+      <guid isPermaLink="false">https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx?li=1</guid>
       <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
       <description>Full title: What You Can Build in 24 Hours with Small Language Models on a Lenovo ThinkStation PGX (NVIDIA GB10)</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/28093f77227e&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/28093f77227e&amp;lang=en">English</a></p>
@@ -2320,23 +2203,12 @@ out:   &quot;Pague a [PESSOA_hash], CPF [CPF_hash]&quot;</code></pre>
 <h2>Sources</h2>
 <ul><li>Gartner, &quot;Gartner Identifies Critical GenAI Blind Spots That CIOs Must Urgently Address&quot;, <a href="https://www.gartner.com/en/newsroom/press-releases/2025-11-19-gartner-identifies-critical-genai-blind-spots-that-cios-must-urgently-address0">press release</a>, November 19, 2025.</li><li>Lenovo, <a href="https://psref.lenovo.com/syspool/Sys/PDF/ThinkStation/ThinkStation_PGX/ThinkStation_PGX_Spec.html">ThinkStation PGX product specifications</a>.</li><li>Cardoso, Gabriel Pimenta de Freitas, et al. &quot;DharmaOCR: Specialized Small Language Models for Structured OCR that outperform Open-Source and Commercial Baselines.&quot; <a href="https://arxiv.org/abs/2604.14314">arXiv:2604.14314</a> (2026).</li></ul>
 <p><em>Explore <a href="https://huggingface.co/Dharma-AI">Dharma AI on Hugging Face</a> to <a href="https://huggingface.co/spaces/Dharma-AI/DharmaOCR-demo">try our interactive demos</a>, <a href="https://huggingface.co/Dharma-AI/Dharma-OCR-LITE">download our open-source models</a>, and see how specialized AI systems perform in real enterprise applications.</em></p>
-<h2>Models mentioned in this article 1</h2>
-<h2>Spaces mentioned in this article 1</h2>
-<p>More from this author</p>
-<h2>Why your fine-tuning job takes longer than the FLOPs say</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/67b22efa9b36260fe286e99f/5XWR_0JJv0gy6PRN9WDMF.png" alt=""></li></ul>
-<p>25</p>
-<p>November 18, 2026</p>
-<h2>Dharma Field Extractor: Any Document In, Structured Fields in JSON Out</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/67b22efa9b36260fe286e99f/5XWR_0JJv0gy6PRN9WDMF.png" alt=""></li></ul>
-<p>36</p>
-<p>November 4, 2026</p>
 <h3>Community</h3>]]></content:encoded>
     </item>
     <item>
       <title>Can Your Agent&apos;s Memory Find the Answer? Introducing recall-…</title>
       <link>https://huggingface.co/blog/recall-eval</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/recall-eval?li=1</guid>
+      <guid isPermaLink="false">https://huggingface.co/blog/recall-eval?li=1</guid>
       <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
       <description>Full title: Can Your Agent&apos;s Memory Find the Answer? Introducing recall-eval</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/39b148bd8d8c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/39b148bd8d8c&amp;lang=en">English</a></p>
@@ -2418,7 +2290,7 @@ reply size: median 15,656 chars</code></pre>
     <item>
       <title>Agents That Wake Up: How CUGA Listens, Acts and Reports Back</title>
       <link>https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up?li=1</guid>
+      <guid isPermaLink="false">https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up?li=1</guid>
       <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/43db9794c554&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/43db9794c554&amp;lang=en">English</a></p>
 <h1>Agents That Wake Up: How CUGA Listens, Acts and Reports Back</h1>
@@ -2475,23 +2347,12 @@ reply size: median 15,656 chars</code></pre>
 <h2>Learn more</h2>
 <ul><li><strong>Code:</strong> <a href="https://github.com/cuga-project/cuga-agent">cuga-agent</a> (harness, events and channels) and <a href="https://github.com/cuga-project/cuga-apps">cuga-apps</a> (tools, sample apps, this demo)</li><li><strong>Docs:</strong> <a href="https://cuga.dev">cuga.dev</a></li><li><strong>Install:</strong> <code>pip install cuga</code></li><li><strong>On Hugging Face:</strong> <a href="https://huggingface.co/blog/ibm-research/cuga-on-hugging-face">CUGA on Hugging Face: Democratizing Configurable AI Agents</a> · <a href="https://huggingface.co/blog/ibm-research/cuga-harness">Same Model, Different Harness: CUGA, Hermes, and Deep Agents</a> · <a href="https://huggingface.co/blog/ibm-research/cuga-apps">Build real agentic apps using CUGA</a> · the <a href="https://huggingface.co/spaces/ibm-research/cuga-agent">cuga-agent</a>, <a href="https://huggingface.co/spaces/ibm-research/cuga-apps">cuga-apps</a> and <a href="https://huggingface.co/spaces/ibm-research/cuga-policy-playground">cuga-policy-playground</a> Spaces · <a href="https://huggingface.co/ibm-research">huggingface.co/ibm-research</a></li></ul>
 <p><strong>Let your agents sleep on the job. They wake up when it matters.</strong> 🦉</p>
-<h2>Models mentioned in this article 1</h2>
-<h2>Spaces mentioned in this article 3</h2>
-<p>More from this author</p>
-<h2>Harness Engineering Through Configuration: What VAKRA Taught CUGA</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/637bfdf60dc13843b468ac20/npxapKcW-cXX3J2JBl2vY.png" alt=""></li></ul>
-<p>16</p>
-<p>December 1, 2026</p>
-<h2>An Indic Voice Agent with CUGA</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/637bfdf60dc13843b468ac20/npxapKcW-cXX3J2JBl2vY.png" alt=""></li></ul>
-<p>17</p>
-<p>November 25, 2026</p>
 <h3>Community</h3>]]></content:encoded>
     </item>
     <item>
       <title>Post-quantum SSH on the Hub</title>
       <link>https://huggingface.co/blog/ssh-post-quantum</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/ssh-post-quantum?li=1</guid>
+      <guid isPermaLink="false">https://huggingface.co/blog/ssh-post-quantum?li=1</guid>
       <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/21baa3a3dd6f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/21baa3a3dd6f&amp;lang=en">English</a></p>
 <h1>Post-quantum SSH on the Hub</h1>
@@ -2596,7 +2457,7 @@ ssh.hf.jobs ssh-mldsa44-ed25519 AAAAE3NzaC1tbGRzYTQ0LWVkMjU1MTkAAAVAXZD9Pc3wUos1
     <item>
       <title>SPECTER3: Embeddings for scientific search and patent retrie…</title>
       <link>https://huggingface.co/blog/allenai/specter3</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/allenai/specter3?li=1</guid>
+      <guid isPermaLink="false">https://huggingface.co/blog/allenai/specter3?li=1</guid>
       <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
       <description>Full title: SPECTER3: Embeddings for scientific search and patent retrieval</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/4816f202c85e&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/4816f202c85e&amp;lang=en">English</a></p>
@@ -2645,27 +2506,12 @@ ssh.hf.jobs ssh-mldsa44-ed25519 AAAAE3NzaC1tbGRzYTQ0LWVkMjU1MTkAAAVAXZD9Pc3wUos1
 <p>There’s still room to improve. Retrieval performance varies across tasks, and on tasks excluded from training, SPECTER3-large still trails the reranker it learned from. Shorter embeddings can also reduce storage requirements at the cost of some retrieval quality. These tradeoffs make it important to test models on the kinds of queries and documents they’ll encounter in practice.</p>
 <p>We encourage you to try SPECTER3 on your own collections, whether you’re building a research assistant, exploring connections across scientific fields, or developing new approaches to patent retrieval. SPECTER-Bench’s datasets and evaluation code provide a starting point for comparing models, testing new methods, and identifying where existing approaches fall short. If you’ve been using SciRepEval for scientific retrieval, we recommend switching to SPECTER-Bench. For SPECTER-Bench datasets we can’t redistribute, we’re providing scripts to reconstruct them from their original sources.</p>
 <p>Explore the <a href="https://huggingface.co/collections/allenai/specter3">models</a>, <a href="https://huggingface.co/datasets/allenai/specter-bench">datasets</a>, and <a href="https://github.com/allenai/specter3">evaluation code</a>, and see the <a href="https://allenai.org/papers/specter3">technical report</a> for more details on how we built and tested SPECTER3. We hope these releases help the community build on our work and push scientific search further.</p>
-<h2>Datasets mentioned in this article 1</h2>
-<h2>Spaces mentioned in this article 1</h2>
-<h2>Collections mentioned in this article 1</h2>
-<p>More from this author</p>
-<h2>Molmo 3: Bringing 3D understanding and grounding to an open vision-language model</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
-<p>34</p>
-<p>December 3, 2026</p>
-<h2>Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
-<p>21</p>
-<p>December 2, 2026</p>
-<h3>Community</h3>
-<h2>Datasets mentioned in this article 1</h2>
-<h2>Spaces mentioned in this article 1</h2>
-<h2>Collections mentioned in this article 1</h2>]]></content:encoded>
+<h3>Community</h3>]]></content:encoded>
     </item>
     <item>
       <title>Harness Adapters for All, Now!</title>
       <link>https://huggingface.co/blog/harness-adapters-for-all</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/harness-adapters-for-all?li=1</guid>
+      <guid isPermaLink="false">https://huggingface.co/blog/harness-adapters-for-all?li=1</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/d46886757902&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/d46886757902&amp;lang=en">English</a></p>
 <h1>Harness Adapters for All, Now!</h1>
@@ -2784,32 +2630,12 @@ RECIPE=&quot;$(hf download trl-lib/trl-recipes --repo-type space --revision ba85
 <p><a href="https://huggingface.co/buckets/huggingface/harness-adapters-blog-assets/resolve/harness-adapters-for-all/hub-harness-adapter-models.png"><img src="https://huggingface.co/buckets/huggingface/harness-adapters-blog-assets/resolve/harness-adapters-for-all/hub-harness-adapter-models.png" alt="Hugging Face Hub model search filtered by the harness-adapter tag, showing 200 published adapters."></a></p>
 <h1>Next Steps</h1>
 <p>To train your own Harness Adapter, go to <a href="https://trl-lib-trl-recipes.static.hf.space/recipes/harness-adapters/index.html">the TRL recipes</a>. To get latest release of our Harness Adapters, follow the <a href="https://huggingface.co/harness-hub">Harness Hub org</a>.</p>
-<h2>Models mentioned in this article 9</h2>
-<h2>Datasets mentioned in this article 1</h2>
-<h2>Spaces mentioned in this article 2</h2>
-<h2>Collections mentioned in this article 1</h2>
-<p>More Articles from our Blog</p>
-<p>rltrlagents</p>
-<p>Hot</p>
-<h2>Introducing harness adapters: adapt your favorite model to your harness to improve performance and cost</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1648631057413-noauth.png" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/62d648291fa3e4e7ae3fa6e8/oatOwf8Xqe5eDbCSuYqCd.png" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/63e0eea7af523c37e5a77966/B6Qs5bgr8wXcy2tPl6CVQ.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/5e3aec01f55e2b62848a5217/PMKS0NNB4MJQlTSFzh918.jpeg" alt=""></li><li>+6</li></ul>
-<p>223</p>
-<p>November 20, 2026</p>
-<p>rlgrpotrl</p>
-<h2>Training a coding model to paint watercolours with TRL and OpenEnv</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/61929226ded356549e20c5da/ONUjP2S5fUWd07BiFXm0i.jpeg" alt=""></li></ul>
-<p>85</p>
-<p>September 3, 2026</p>
-<h3>Community</h3>
-<h2>Models mentioned in this article 9</h2>
-<h2>Datasets mentioned in this article 1</h2>
-<h2>Spaces mentioned in this article 2</h2>
-<h2>Collections mentioned in this article 1</h2>]]></content:encoded>
+<h3>Community</h3>]]></content:encoded>
     </item>
     <item>
       <title>Welcome Qwen 4: Cutting-edge intelligence on-device</title>
       <link>https://huggingface.co/blog/qwen4</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/qwen4?li=1</guid>
+      <guid isPermaLink="false">https://huggingface.co/blog/qwen4?li=1</guid>
       <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/5eca8860eaeb&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/5eca8860eaeb&amp;lang=en">English</a></p>
 <h1>Welcome Qwen 4: Cutting-edge intelligence on-device</h1>
@@ -3045,7 +2871,7 @@ llama cli -hf ggml-org/Qwen4-35B-A3B-GGUF:Q6_K</code></pre>
     <item>
       <title>Ash: a leading Physical AI model built for the edge</title>
       <link>https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model?li=1</guid>
+      <guid isPermaLink="false">https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model?li=1</guid>
       <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/4d233fcb8e86&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/4d233fcb8e86&amp;lang=en">English</a></p>
 <h1>Ash: a leading Physical AI model built for the edge</h1>
@@ -3118,7 +2944,7 @@ llama cli -hf ggml-org/Qwen4-35B-A3B-GGUF:Q6_K</code></pre>
     <item>
       <title>VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs</title>
       <link>https://huggingface.co/blog/qvac/visionpsy2-blog</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/qvac/visionpsy2-blog?li=1</guid>
+      <guid isPermaLink="false">https://huggingface.co/blog/qvac/visionpsy2-blog?li=1</guid>
       <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/cbe7fe7c43bf&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/cbe7fe7c43bf&amp;lang=en">English</a></p>
 <h1>VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs</h1>
@@ -3238,17 +3064,6 @@ print(processor.decode(out[0, inputs[&quot;input_ids&quot;].shape[1]:], skip_spe
 <p>[5] Rafailov, R., Sharma, A., Mitchell, E., Ermon, S., Manning, C. D., and Finn, C. &quot;Direct Preference Optimization: Your Language Model Is Secretly a Reward Model.&quot; Advances in Neural Information Processing Systems 36 (NeurIPS 2023), 2023. <a href="https://arxiv.org/abs/2305.18290">https://arxiv.org/abs/2305.18290</a></p>
 <h2>Evaluation Footnotes</h2>
 <ul><li>¹ All models evaluated in-house with the same harness, prompts and settings, in non-thinking mode. In-class comparisons use the latest release of each model family. The overall average weights MME-Perception and MME-Cognition at half each.</li><li>² Galaxy S26+, llama.cpp Q4_0 GGUF for all models, single 512×512 image. Time to answer = time to first token + 128 / decode throughput. Memory is the peak resident set size. &quot;Comparable accuracy&quot; = models averaging above 66 (Qwen3.5-2B, LFM3-VL-2B, LFM2.5-VL-3B, MiniCPM-V-4.7-1B).</li><li>³ AlignEval, our in-house alignment benchmark: 3,262 items covering tone, refusal of infeasible requests, false premises, sycophancy, multi-turn and format following, scored by an LLM judge (Qwen3.6-27B).</li></ul>
-<h2>Models mentioned in this article 7</h2>
-<h2>Datasets mentioned in this article 3</h2>
-<p>More from this author</p>
-<h2>BotPsy: On-Device Personal Assistant with a Sub-Billion-Parameter Agentic Language Model</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/68d540a9b913fd49b5e41e0b/ooEaWBPmchmGPmfjyAXEr.png" alt=""></li></ul>
-<p>34</p>
-<p>November 11, 2026</p>
-<h2>QVAC TranscribePsy: State-of-the-Art On-Device Multilingual Speech Recognition</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/68d540a9b913fd49b5e41e0b/ooEaWBPmchmGPmfjyAXEr.png" alt=""></li></ul>
-<p>8</p>
-<p>October 14, 2026</p>
 <h3>Community</h3>
 <p><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/-VRlbP5P8UmkFVNsSAJlu.jpeg" alt=""></p>
 <p>taniyahunter</p>
@@ -3262,7 +3077,7 @@ print(processor.decode(out[0, inputs[&quot;input_ids&quot;].shape[1]:], skip_spe
     <item>
       <title>Molmo 3: Bringing 3D understanding and grounding to an open…</title>
       <link>https://huggingface.co/blog/allenai/molmo3</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/allenai/molmo3?li=1</guid>
+      <guid isPermaLink="false">https://huggingface.co/blog/allenai/molmo3?li=1</guid>
       <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
       <description>Full title: Molmo 3: Bringing 3D understanding and grounding to an open vision-language model</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/c86dc9c84cf7&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/c86dc9c84cf7&amp;lang=en">English</a></p>
@@ -3339,23 +3154,12 @@ print(processor.decode(out[0, inputs[&quot;input_ids&quot;].shape[1]:], skip_spe
 <p>Molmo 3 brings geometric perception, visual grounding, and spatial and embodied reasoning together in a model with open weights, data, and code that researchers can inspect, adapt, and build on.</p>
 <p>Alongside the 4B and 8B model weights, we're releasing training data and code, including a vLLM implementation that supports Molmo 3's pointing and segmentation heads. The 11 new datasets and 11 evaluation benchmarks provide additional resources for studying spatial understanding and measuring future progress.</p>
 <p>Looking ahead, we're interested in further improving Molmo 3’s pointing and segmentation architecture and exploring post-training to better integrate Molmo 3's 3D and grounding abilities with reasoning.</p>
-<h2>Collections mentioned in this article 1</h2>
-<p>More from this author</p>
-<h2>Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
-<p>17</p>
-<p>December 2, 2026</p>
-<h2>Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/652db071b62cf1f8463221e2/CxxwFiaomTa1MCX_B7-pT.png" alt=""></li></ul>
-<p>13</p>
-<p>December 1, 2026</p>
-<h3>Community</h3>
-<h2>Collections mentioned in this article 1</h2>]]></content:encoded>
+<h3>Community</h3>]]></content:encoded>
     </item>
     <item>
       <title>EVA-Bench Goes Multilingual: What English Scores Don&apos;t Tell…</title>
       <link>https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual?li=1</guid>
+      <guid isPermaLink="false">https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual?li=1</guid>
       <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
       <description>Full title: EVA-Bench Goes Multilingual: What English Scores Don&apos;t Tell You</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/8d911eb36001&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/8d911eb36001&amp;lang=en">English</a></p>
@@ -3425,7 +3229,7 @@ print(processor.decode(out[0, inputs[&quot;input_ids&quot;].shape[1]:], skip_spe
     <item>
       <title>Voice Code Bench joins the Open ASR Leaderboard</title>
       <link>https://huggingface.co/blog/voice-code-bench</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/voice-code-bench?li=1</guid>
+      <guid isPermaLink="false">https://huggingface.co/blog/voice-code-bench?li=1</guid>
       <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/8fe571ad384e&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/8fe571ad384e&amp;lang=en">English</a></p>
 <h1>Voice Code Bench joins the Open ASR Leaderboard</h1>
@@ -3437,26 +3241,12 @@ print(processor.decode(out[0, inputs[&quot;input_ids&quot;].shape[1]:], skip_spe
 <p>To score an Entity Match, we use a pinned checkpoint of the open-weight <a href="https://huggingface.co/Qwen/Qwen3.8-27B"><strong>Qwen3.8-27B</strong></a> as a judge. A value gets credit when it can be recovered from the transcript, whether it’s written as <code>--dry-run</code> or spelled out unambiguously. The model weights, dataset revision, and scoring code are <a href="https://github.com/huggingface/open_asr_leaderboard/blob/main/voice_code_bench.md">public</a>, so anyone can inspect the rubric, rerun the evaluation, or suggest improvements.</p>
 <p>If your voice application acts on what people say, test the exact values it needs to get right. You can start by sorting the English short-form results by <strong>VoiceCodeBench Entity Match</strong>.</p>
 <p><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/open_asr_leaderboard/voicecodebench.png" alt="English short-form results sorted by VoiceCodeBench Entity Match"></p>
-<h2>Models mentioned in this article 3</h2>
-<h2>Datasets mentioned in this article 1</h2>
-<h2>Spaces mentioned in this article 1</h2>
-<p>More Articles from our Blog</p>
-<p>audiospeechleaderboard</p>
-<h2>Egyptian and Nigerian English join the Open ASR Leaderboard</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6384db7fb2906edaf835a91d/MOTXxaOmjlTZ8wONYifnD.jpeg" alt=""></li><li><img src="https://huggingface.co/avatars/d380b48d9b44431a5376b465daf057fb.svg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/64d5eff05900b6d111c9e1ad/hGnt9yx6LyQP5a2MBpXGg.jpeg" alt=""></li></ul>
-<p>12</p>
-<p>November 6, 2026</p>
-<p>audiospeechleaderboard</p>
-<h2>Open TTS Leaderboard: Scalable Evaluation for Multilingual Text-to-Speech and Voice Cloning</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6384db7fb2906edaf835a91d/MOTXxaOmjlTZ8wONYifnD.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/654bcb6fae75d15300d48205/T4L1RZUgCZgdik4ZhEWCq.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/660bc459d81d6112496f30f8/jMrpAckFyg-_iHMI7sn2h.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/62e54f0eae9d3f10acb95cb9/VAyk05hqB3OZWXEZW-B0q.png" alt=""></li></ul>
-<p>81</p>
-<p>September 30, 2026</p>
 <h3>Community</h3>]]></content:encoded>
     </item>
     <item>
       <title>Introducing MolmoWeb 2: Advancing open visual web agents wit…</title>
       <link>https://huggingface.co/blog/allenai/molmoweb2</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/allenai/molmoweb2?li=1</guid>
+      <guid isPermaLink="false">https://huggingface.co/blog/allenai/molmoweb2?li=1</guid>
       <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
       <description>Full title: Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/b63be8ae138d&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/b63be8ae138d&amp;lang=en">English</a></p>
@@ -3516,7 +3306,7 @@ print(processor.decode(out[0, inputs[&quot;input_ids&quot;].shape[1]:], skip_spe
     <item>
       <title>Harness Engineering Through Configuration: What VAKRA Taught…</title>
       <link>https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra?li=1</guid>
+      <guid isPermaLink="false">https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra?li=1</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
       <description>Full title: Harness Engineering Through Configuration: What VAKRA Taught CUGA</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/167cc122864d&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/167cc122864d&amp;lang=en">English</a></p>
@@ -3589,7 +3379,7 @@ function = &quot;my_package.clean_answer&quot;          # your function that cle
     <item>
       <title>State of Open Source on Hugging Face: Fall 2026</title>
       <link>https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026?li=1</guid>
+      <guid isPermaLink="false">https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026?li=1</guid>
       <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/10d2162787d2&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/10d2162787d2&amp;lang=en">English</a></p>
 <h1>State of Open Source on Hugging Face: Fall 2026</h1>
@@ -3724,7 +3514,7 @@ function = &quot;my_package.clean_answer&quot;          # your function that cle
     <item>
       <title>Granite Docling V2: Compact Vision-Language Models for End-t…</title>
       <link>https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models?li=1</guid>
+      <guid isPermaLink="false">https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models?li=1</guid>
       <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
       <description>Full title: Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/d8ce1ccdf4ac&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/d8ce1ccdf4ac&amp;lang=en">English</a></p>
@@ -3745,7 +3535,7 @@ function = &quot;my_package.clean_answer&quot;          # your function that cle
     <item>
       <title>Edge AI in wonderland</title>
       <link>https://huggingface.co/blog/Arm/edge-ai-in-wonderland</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/Arm/edge-ai-in-wonderland?li=1</guid>
+      <guid isPermaLink="false">https://huggingface.co/blog/Arm/edge-ai-in-wonderland?li=1</guid>
       <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/6852b0c2f676&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/6852b0c2f676&amp;lang=en">English</a></p>
 <h1>Edge AI in wonderland</h1>
@@ -3825,7 +3615,7 @@ function = &quot;my_package.clean_answer&quot;          # your function that cle
     <item>
       <title>AutoFA: Towards Targeted AI Improvement</title>
       <link>https://huggingface.co/blog/nvidia/autofa</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/nvidia/autofa?li=1</guid>
+      <guid isPermaLink="false">https://huggingface.co/blog/nvidia/autofa?li=1</guid>
       <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/08fba4038b5b&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/08fba4038b5b&amp;lang=en">English</a></p>
 <h1>AutoFA: Towards Targeted AI Improvement</h1>
@@ -3897,7 +3687,7 @@ function = &quot;my_package.clean_answer&quot;          # your function that cle
     <item>
       <title>Introducing Olmicro: Small, efficient hybrid models built in…</title>
       <link>https://huggingface.co/blog/allenai/olmicro</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/allenai/olmicro?li=1</guid>
+      <guid isPermaLink="false">https://huggingface.co/blog/allenai/olmicro?li=1</guid>
       <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
       <description>Full title: Introducing Olmicro: Small, efficient hybrid models built in the open</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/b0781d4fb6cf&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/b0781d4fb6cf&amp;lang=en">English</a></p>
@@ -3959,7 +3749,7 @@ function = &quot;my_package.clean_answer&quot;          # your function that cle
     <item>
       <title>Evaluating agents entirely on the Hub</title>
       <link>https://huggingface.co/blog/agent-evals-on-the-hub</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/agent-evals-on-the-hub?li=1</guid>
+      <guid isPermaLink="false">https://huggingface.co/blog/agent-evals-on-the-hub?li=1</guid>
       <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/edaed740a369&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/edaed740a369&amp;lang=en">English</a></p>
 <h1>Evaluating agents on the Hub: a benchmark run with no machine of your own</h1>
@@ -4057,33 +3847,16 @@ AGENT=Codex TASKS=&lt;task ids&gt; N_ATTEMPTS=3 N_CONCURRENT=29 scripts/launch_j
 <p>Related:</p>
 <ul><li><a href="https://huggingface.co/blog/harness-adapters-at-scale">Introducing harness adapters</a>, the companion post on training per-harness adapters</li></ul>
 <p>All scores in this post come from our own runs (private traces and run archives in the evaluating org) and are reproducible from them with the scoring script in the code release.</p>
-<h2>Models mentioned in this article 6</h2>
-<h2>Datasets mentioned in this article 4</h2>
-<h2>Papers mentioned in this article 1</h2>
-<p>More Articles from our Blog</p>
-<p>evaluationagentsbenchmark</p>
-<h2>How to build and maintain an agentic evaluation</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6413251362e6057cbb6259bd/k8UMg_tnorG_uCXidybZ7.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/62d648291fa3e4e7ae3fa6e8/oatOwf8Xqe5eDbCSuYqCd.png" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/62543749b777cd32720675c2/EF_KRZO4hTo8TWXOtvc-n.png" alt=""></li></ul>
-<p>86</p>
-<p>November 23, 2026</p>
-<p>securityevaluationbenchmark</p>
-<h2>CWE-bench v2: More coverage, quality, and transparency</h2>
-<ul><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6421d2972143035270db37b9/ftAOTf3AWZE6D8YIykRSJ.png" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/68326ccd34c7a88de8af8e0d/6DI4HDusIFJRcB64tE8fh.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1648508910554-noauth.jpeg" alt=""></li><li><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/63e0eea7af523c37e5a77966/B6Qs5bgr8wXcy2tPl6CVQ.jpeg" alt=""></li></ul>
-<p>16</p>
-<p>November 3, 2026</p>
 <h3>Community</h3>
 <p><img src="https://huggingface.co/avatars/dc70082accd92a6cd6618569911aef7e.svg" alt=""></p>
 <p>rishad0x01</p>
 <p>about 7 hours ago</p>
-<p>This comment has been hidden (marked as Off-Topic)</p>
-<h2>Models mentioned in this article 6</h2>
-<h2>Datasets mentioned in this article 4</h2>
-<h2>Papers mentioned in this article 1</h2>]]></content:encoded>
+<p>This comment has been hidden (marked as Off-Topic)</p>]]></content:encoded>
     </item>
     <item>
       <title>Taking Trainium3 to the Track: Generating Videos with LTX-2.…</title>
       <link>https://huggingface.co/blog/video-trainium3</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/video-trainium3?li=1</guid>
+      <guid isPermaLink="false">https://huggingface.co/blog/video-trainium3?li=1</guid>
       <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
       <description>Full title: Taking Trainium3 to the Track: Generating Videos with LTX-2.5</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/c2bd79531046&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/c2bd79531046&amp;lang=en">English</a></p>
@@ -4152,7 +3925,7 @@ AGENT=Codex TASKS=&lt;task ids&gt; N_ATTEMPTS=3 N_CONCURRENT=29 scripts/launch_j
     <item>
       <title>Introducing the llama.cpp benchmark dashboard for AMD Ryzen…</title>
       <link>https://huggingface.co/blog/ggml-org/llamacpp-amd-bench</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/ggml-org/llamacpp-amd-bench?li=1</guid>
+      <guid isPermaLink="false">https://huggingface.co/blog/ggml-org/llamacpp-amd-bench?li=1</guid>
       <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
       <description>Full title: Introducing the llama.cpp benchmark dashboard for AMD Ryzen and Radeon</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/a734da9d3a1d&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/a734da9d3a1d&amp;lang=en">English</a></p>
@@ -4182,7 +3955,7 @@ AGENT=Codex TASKS=&lt;task ids&gt; N_ATTEMPTS=3 N_CONCURRENT=29 scripts/launch_j
     <item>
       <title>Swarms, Flocks, Gangs: How to build, train, and evaluate mul…</title>
       <link>https://huggingface.co/blog/training-swarms</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/training-swarms?li=1</guid>
+      <guid isPermaLink="false">https://huggingface.co/blog/training-swarms?li=1</guid>
       <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
       <description>Full title: Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent systems</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/819f2bb8e324&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/819f2bb8e324&amp;lang=en">English</a></p>
@@ -4316,7 +4089,7 @@ TRACKIO_DIR=&quot;$PWD/swarm-results/trackio&quot; uvx trackio show</code></pre>
     <item>
       <title>Building on Nemotron 3.5 Parse: Open Data, Fine-Tuning, and…</title>
       <link>https://huggingface.co/blog/nvidia/building-on-nemotron-35-parse-open-data-fine-tunin</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/nvidia/building-on-nemotron-35-parse-open-data-fine-tunin?li=1</guid>
+      <guid isPermaLink="false">https://huggingface.co/blog/nvidia/building-on-nemotron-35-parse-open-data-fine-tunin?li=1</guid>
       <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
       <description>Full title: Building on Nemotron 3.5 Parse: Open Data, Fine-Tuning, and Faster Inference</description>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/3d2697b636d7&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/3d2697b636d7&amp;lang=en">English</a></p>
@@ -4371,7 +4144,7 @@ TRACKIO_DIR=&quot;$PWD/swarm-results/trackio&quot; uvx trackio show</code></pre>
     <item>
       <title>Hill-climbing Inkling 2 Mini inference on one RTX PRO 6000</title>
       <link>https://huggingface.co/blog/inkling-2-mini-inference-hillclimb</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/inkling-2-mini-inference-hillclimb?li=1</guid>
+      <guid isPermaLink="false">https://huggingface.co/blog/inkling-2-mini-inference-hillclimb?li=1</guid>
       <pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/df3be113c8ae&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/df3be113c8ae&amp;lang=en">English</a></p>
 <h1>Hill-climbing Inkling 2 Mini inference on one RTX PRO 6000</h1>
@@ -4433,7 +4206,7 @@ TRACKIO_DIR=&quot;$PWD/swarm-results/trackio&quot; uvx trackio show</code></pre>
     <item>
       <title>An Indic Voice Agent with CUGA</title>
       <link>https://huggingface.co/blog/ibm-research/an-indic-voice-agent-with-cuga</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/ibm-research/an-indic-voice-agent-with-cuga?li=1</guid>
+      <guid isPermaLink="false">https://huggingface.co/blog/ibm-research/an-indic-voice-agent-with-cuga?li=1</guid>
       <pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/0077e07924e4&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/0077e07924e4&amp;lang=en">English</a></p>
 <h1>An Indic Voice Agent with CUGA</h1>

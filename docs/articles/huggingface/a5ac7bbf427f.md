@@ -8,10 +8,9 @@ lang: zh
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: f7704c1307aa
+body_sha: b4e684b01f70
 translator: agent
 ---
-
 
 # Hugging Face Accelerate 的多后端故事：FSDP 与 DeepSpeed
 
@@ -144,68 +143,29 @@ FSDP 的这两种新模式总结在表 2 中，并与 DeepSpeed 做了对比。
 
 ## 本文提到的 Models 1
 
-我们博客的更多文章
 
-research
 
-nlp
 
-open-source
 
-## 用 Self-Speculative Decoding 加速文本生成
 
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/608aabf24955d2bfc3cd99c6/-YxmtpzEmf3NKOTktODRP.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/63c9725ebedad7e2bf160bdc/wzPuyhOXCYBNGwZDshbnL.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1617264212503-603d25b75f9d390ab190b777.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1655385361868-61b85ce86eb1f2c5e6233736.jpeg)
 
-67
 
-2024 年 11 月 20 日
 
-research
 
-nlp
 
-open-source
 
-## Universal Assisted Generation：用任意助手模型加速解码
 
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6055ae5d25cd24537dd59dc5/eswozkCirLrnyhufN8_-f.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1664643955283-60570320cbe9c7542f3501e3.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/63e0c8875c6964861ebb0c49/yzkhPSxgXtJCM62iMBOOK.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/606d6349f1259f30578520ad/72_XrFfgQ6p9tgJj5Bc5U.png)
-- +4
 
-62
 
-2024 年 10 月 29 日
 
 ### 社区
 
-将图片、音频和视频拖到输入框、粘贴，或
-
-点击这里
-
-上传。
-
-点击或粘贴到这里上传图片
-
-· [注册](https://huggingface.co/join?next=%2Fblog%2Fdeepspeed-to-fsdp-and-back)或[登录](https://huggingface.co/login?next=%2Fblog%2Fdeepspeed-to-fsdp-and-back)即可评论
 
 
 
-- [![](https://huggingface.co/avatars/611a96669ddcd187c298a67ec24a509a.svg)](https://huggingface.co/HammerW)
-- [![](https://huggingface.co/avatars/c2b45478a6cd0e614191ab8f73c0173e.svg)](https://huggingface.co/geshijoker)
-- [![](https://huggingface.co/avatars/47f09e5d4236a1281b904fcae220ca43.svg)](https://huggingface.co/RobotSail)
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/6459fa0f5b3111fbe83286e1/E6Buqu8Wd9WmIHKOCZXCc.jpeg)](https://huggingface.co/louisbrulenaudet)
-- [![](https://huggingface.co/avatars/5353fa05db1e2f5f4b209f6216dde553.svg)](https://huggingface.co/llm2big)
-- [![](https://huggingface.co/avatars/0a6dbfe8a09dc050d4acbd01c2dbd663.svg)](https://huggingface.co/gogo8232)
-- [![](https://huggingface.co/avatars/4faff084ae3495a28dd1ae26b7608386.svg)](https://huggingface.co/aldopareja)
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/1594311341799-5f07383b19cb630495b812cd.jpeg)](https://huggingface.co/stas)
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/62f47c093561a52aa5a67c90/d4sFnllrLH5BWbZDRNvMn.jpeg)](https://huggingface.co/rootacess)
-- [![](https://huggingface.co/avatars/c32741e7fc57c9a08722fab3877a7b81.svg)](https://huggingface.co/tjruwase)
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/1639773384591-5f353bb37e58354338621655.jpeg)](https://huggingface.co/nbroad)
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/651e93137b2a2e027f9e55df/5oXWJeEDCrMJLA4s_0I93.png)](https://huggingface.co/Aurelien-Morgan)
+
+
+
+
 
 ## 本文提到的 Models 1

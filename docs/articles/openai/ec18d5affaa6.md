@@ -9,15 +9,16 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: c7a48802be0e
+body_sha: 00c1549c525b
 ---
-
 
 2026年1月26日
 
 # Indeed 如何利用 AI 改进求职搜索功能
 
 Indeed 首席营收官 Maggie Hulce 专题访谈。
+
+![蓝色和青绿色的抽象渐变背景，其中包含柔和、模糊的图形。左侧呈现“执行功能”白色字样，右侧呈现“第 16 集”白色字样。](https://images.ctfassets.net/kftzwdyauwt9/4iZPZt4VauGVqCSRLHNNvs/8ebf4e10714d9157fe428efcff39a4e1/EF_Ep18_16.9.png?w=3840&q=90&fm=webp)
 
 Indeed 是一个帮助用户寻找工作并助力雇主发掘人才的平台。求职者使用 Indeed 来寻找工作机会、上传简历和调查目标企业，雇主则利用该平台更高效地吸引、筛选和录用候选人。
 
@@ -107,4 +108,4 @@ AI 几乎已融入我们所有的求职者和雇主专用产品，并且我们�
 
 全球超过一百万家企业借助 OpenAI 取得显著成效。
 
-联系我们的团队
+[联系我们的团队](https://openai.com/zh-Hans-CN/contact-sales/)

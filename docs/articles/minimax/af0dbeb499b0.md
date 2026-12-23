@@ -9,7 +9,7 @@ captured: 2026-10-08
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: 72e48c9640f9
+body_sha: 4878fafc60b3
 ---
 
 MiniMax M3 今日正式发布。
@@ -17,6 +17,8 @@ MiniMax M3 今日正式发布。
 MiniMax M3 在编程和智能体等专业任务上达到了前沿的能力。它使用了我们提出的全新注意力架构 MSA （MiniMax Sparse Attention ），最高支持 1M 超长上下文。 如外界所期待的那样，它也是一个原生多模态模型，支持图片和视频的输入，并能操作电脑桌面。
 
 这三种能力是海外闭源前沿模型所必须拥有的。M3 是国内第一个齐备这些要素的模型，也是目前唯一的开源模型。
+
+![](https://filecdn.minimax.chat/public/20260619-222405-1781879125997.png)
 
 在 Coding 能力方面，M3 相比 M2 显著增强，在 bugfix、前后端、性能优化等方面均接近海外闭源模型。
 在 Agentic 能力方面，M3 在办公常用的搜索、Office 能力上表现突出，并在金融领域变得初步可用。
@@ -32,6 +34,8 @@ MSA 是一个简洁且易于扩展的全新稀疏注意力架构，它给 M3 带
 稀疏注意力机制普遍通过增加一个初筛阶段来避免复杂度爆炸问题。与 DSA 和 MoBA 等方案相比，MSA 可以更精确为 KV 分块，实现更高的有效上下文覆盖。
 
 同时，我们还在算子层直接优化，采用以 KV 块为外层来聚合命中 query 的 KV outer gather Q。每块只读一次、访存连续，在 M3 的 head 配比下计算访存比显著优于通行方法，比开源的 Flash-Sparse-Attention、flash-moba 快 4 倍以上。
+
+![](https://filecdn.minimax.chat/public/m3-msa-arch.png)
 
 简洁可扩展、易于实现且硬件友好的特点，使它的理论收益能真正落地：在 100 万上下文下，M3 每 token 计算量仅为上代模型的 1/20。在 prefilling 阶段，我们实现了超过 9 倍的加速倍率，在 decoding 阶段有超过 15 倍的加速优势。而且在多个对照实验中，MSA 的绝大部分能力与全注意力打平。
 
@@ -73,6 +77,8 @@ M3 是一个从 Step 0 开始进行多模态混合训练的模型。这种原生
 
 不仅成功吻合了 SFT 阶段的预测概率变化趋势，清晰观测到 DPO 实验重点讨论的 squeezing 效应，还顺利验证了原论文提出的 Extend 缓解方法。
 
+![](https://filecdn.minimax.chat/public/m3-paper-repro.png)
+
 这个过程里，需要多模态能力来看懂论文里的曲线图、数据、公式，而长上下文保证了论文 + 代码 + 实验日志可以一次性进窗口，编程 + agent 的能力足够强，才能长线程甚至并发地完成复现。
 
 M3 都做到了。
@@ -87,6 +93,8 @@ FP8 矩阵乘（GEMM）是大模型推理中计算量最集中的环节之一，
 
 最终 M3 经过 6 轮标志性优化，将 Hopper FP8 硬件峰值利用率从首版 7.6% 推进至 71.3%，实现相较于原始版本的 9.4× 加速。
 
+![](https://filecdn.minimax.chat/public/m3-cuda-perf.gif)
+
 数字之外，模型的执行过程同样也值得关注。除 Opus 4.7 和 M3 外，其余模型大多在前 30 次提交内不再取得新进展并主动退出。而 M3 的最优解出现在第 145 次提交，在此之前，模型经历了多个性能不再提升的平台期，但仍在继续尝试不同的优化方向。
 
 这背后对模型能力的要求超过了常规的代码生成，多次工具调用产生的上下文是高密度、高度结构化的，MSA 的长上下文注意力分配机制在这类场景下起到了重要作用。
@@ -98,6 +106,8 @@ FP8 矩阵乘（GEMM）是大模型推理中计算量最集中的环节之一，
 我们想知道 M3 在需要自主判断的场景下表现如何，于是我们在 PostTrainBench 上做了实测。任务是：给 M3 四个只完成了预训练、还不具备任何下游能力的 Base 模型，让它在 12 小时内自主完成数据合成、训练、评测、迭代的全部流程，最终让这些模型在数学推理 （AIME2025）、工具调用 （BFCL）、科学知识推理 （GPQA Main）、基础算术推理 （GSM8K）、代码生成（HumanEval） 任务上具备基本能力。
 
 整个「数据合成 → 训练 → 评测 → 迭代」流程全程无人干预，Agent 需要自己决定合成什么样的数据、选择什么训练策略、如何根据评测结果调整下一轮方案。M3 最终得分 0.37，略低于 Opus 4.7（0.42）和 GPT-5.5（0.39），但明显领先其余模型。
+
+![](https://filecdn.minimax.chat/public/m3-posttrain-bench.gif)
 
 ## **MiniMax Code**
 
@@ -127,6 +137,8 @@ MiniMax M3 是一款 Frontier Model，同时也是要服务更多用户的一款
 
 订阅链接：platform.minimaxi.com/subscribe/token-plan
 
+![](https://filecdn.minimax.chat/public/m3-token-plan-1.png)
+
 ## API
 
 M3 API 现已开放使用，按不同的上下文长度分两档计价。
@@ -137,8 +149,12 @@ M3 同时支持两种思考模式：thinking 模式适合复杂推理、Agentic 
 
 API 调用指南：platform.minimaxi.com/docs/api-reference/api-overview
 
+![](https://filecdn.minimax.chat/public/20260601-101351-1780280055505.jpeg)
+
 我们会持续提高模型线上的稳定性，优化吞吐。接下来 10 天内我们会更新模型的技术报告、以及开源对应的模型权重。
 
 今天的模型更新速度之快，很容易让人忘记这依然是一件日拱一卒的事情。它有自身客观规律，也会奖赏循着规律扎实前进的团队。如成立之初我们所相信的那样，我们会尽最大努力持续提升模型的智能水平，并让更多的用户使用到。感谢大家的信任、建议或者批评。
 
 Intelligence with Everyone!
+
+![](https://filecdn.minimax.chat/public/20260601-093757-1780278333102.jpeg)

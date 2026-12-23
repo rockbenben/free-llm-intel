@@ -9,15 +9,16 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: dc8a3d0853a9
+body_sha: 42fe3b51ff70
 ---
 
 2025年9月5日
 
-全球事务
+[全球事务](https://openai.com/news/global-affairs/)
 
 # OpenAI 和希腊政府联手推出“OpenAI for Greece”
 
+![OpenAI 标志与希腊共和国国徽并列，居中置于具有明暗条纹的平滑蓝色渐变背景之上。](https://images.ctfassets.net/kftzwdyauwt9/4qTh1T0davtHMj3Zm3Tq0Q/feb650e9b75c8813f8e649861054e40b/Greek_hero_card_A.png?w=3840&q=90&fm=webp)
 
 今日我们隆重推出“OpenAI for Greece”，这是 OpenAI、希腊共和国政府、Onassis Foundation 及 Endeavor Greece 之间的一项新合作，旨在扩大高质量人工智能工具在中学教育中的应用，并加速希腊初创企业生态系统的创新。
 

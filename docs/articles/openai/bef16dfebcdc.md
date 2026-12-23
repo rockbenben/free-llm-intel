@@ -9,16 +9,14 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: 3e4b2f00834c
+body_sha: 4259fa267c85
 ---
-
 
 2026年2月18日
 
-全球事务
+[全球事务](https://openai.com/news/global-affairs/)
 
 # OpenAI 印度计划正式发布
-
 
 今天，在德里举行的 2026 年印度人工智能影响力峰会上，我们正式启动“OpenAI 印度计划”。这项覆盖印度全国的计划将携手印度领先合作伙伴，扩大人工智能的普及，让这一全球最大民主国家充分释放人工智能带来的经济和社会效益。
 

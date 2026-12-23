@@ -8,17 +8,14 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: a32eff988bbd
+body_sha: 2590471434b1
 ---
-
-June 5, 2025
-
-Global Affairs
 
 # Disrupting malicious uses of AI: June 2025
 
 Our latest report featuring case studies of how we’re detecting and preventing malicious uses of AI.
 
+![Soft pastel abstract background with blended shades of pink, purple, and blue.](https://images.ctfassets.net/kftzwdyauwt9/2oBsxrIQx8AyX80a0AFuDX/4646c7c929b849fdac9d40903628668b/Wallpaper.png?w=3840&q=90&fm=webp)
 
 Our mission is to ensure that artificial general intelligence benefits all of humanity. We advance this mission by deploying our innovations to build AI tools that help people solve really hard problems.
 
@@ -26,4 +23,4 @@ As we laid out in [our submission⁠](https://openai.com/global-affairs/openai-p
 
 It also includes *using *AI to develop groundbreaking new tools for those who defend against such abuses. By using AI as a force multiplier for our expert investigative teams, in the three months since our last report we’ve been able to detect, disrupt, and expose abusive activity including social engineering, cyber espionage, deceptive employment schemes, covert influence operations and scams.
 
-- [Read the full report](https://cdn.openai.com/threat-intelligence-reports/5f73af09-a3a3-4a55-992e-069237681620/disrupting-malicious-uses-of-ai-june-2025.pdf)
+- [Read the full report(opens in a new window)](https://cdn.openai.com/threat-intelligence-reports/5f73af09-a3a3-4a55-992e-069237681620/disrupting-malicious-uses-of-ai-june-2025.pdf)

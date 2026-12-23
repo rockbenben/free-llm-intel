@@ -3,7 +3,7 @@ vendor: minimax
 title: MiniMax H3-Image 开源：让 4K 图像生成进入 10 秒时代
 original_title: 
 url: https://www.minimax.cn/blog/minimax-h3-image
-date: 2026-11-20
+date: 2026-11-10
 lang: zh
 captured: 2026-12-22
 extractor: readability-v1

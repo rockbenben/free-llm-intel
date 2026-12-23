@@ -9,7 +9,7 @@ captured: 2026-11-21
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: e843acfaba5e
+body_sha: 6aad90f4d71e
 ---
 
 得益于广大开发者与用户的信任与支持，商汤日日新 Token Plan 日均 Token 调用量已强劲突破 5,000 亿大关，生态繁荣再创新高度！
@@ -159,12 +159,6 @@ API Key：你的日日新 API Key
 - 图像功能正确请求 /images/generations 或 /images/edits 接口，而非 /chat/completions 对话接口
 - 参考图编辑接口传入的图片 URL 可公网访问
 
-无限创意，即刻开启！立即前往商汤科技日日新官网 [https://platform.sensenova.cn ](https://platform.sensenova.cn )注册并领取免费配额，用日日新 U1.5 Lite 打造你的下一个惊艳作品！
+无限创意，即刻开启！立即前往商汤科技日日新官网 [https://platform.sensenova.cn ](https://platform.sensenova.cn)注册并领取免费配额，用日日新 U1.5 Lite 打造你的下一个惊艳作品！
 
 **原文来源：**[https://mp.weixin.qq.com/s/AK1iTp91Q2SU8JRU8TyHbQ](https://mp.weixin.qq.com/s/AK1iTp91Q2SU8JRU8TyHbQ)
-
-#新闻
-
-## 更多资讯
-
-[**从大国外交现场到城市公共空间，商汤科技亮相APEC领导人会议周**2026/11/20](https://www.sensetime.com/cn/news/sensetime-apec-leaders-week-20261120-1525)[**商汤小浣熊·金融版正式推出，深化AI在金融行业的场景化应用**2026/11/19](https://www.sensetime.com/cn/news/sensetime-raccoon-finance-20261119-1522)[**SenseNova U1 Pro 获 Design Arena 双榜中国第一、全球第六**2026/11/19](https://www.sensetime.com/cn/news/sensenova-u1-pro-design-arena-20261119-1414)

@@ -182,7 +182,7 @@
 169. [快速扩展在线存储，服务超过 10 亿 ChatGPT 用户（第二部分）](https://openai.com/index/scaling-storage-one-billion-users-part-two)（2026-10-23） <!--orig:Rapidly scaling online storage to serve over 1 billion ChatGPT users (Part II)-->
 170. [保护我们的前沿模型训练环境](https://openai.com/index/securing-our-frontier-model-training-environment)（2026-10-23） <!--orig:Securing our frontier model training environment-->
 171. [Anima 借助 GPT-6 和 GPT-Live 帮助诊所将呼叫等待时间减少 75%](https://openai.com/index/anima)（2026-10-23） <!--orig:Anima helps clinics cut call waits by 75% with GPT-6 and GPT-Live-->
-172. [OpenAI 与波兰 NSK 合作推进人工智能安全](https://openai.com/index/openai-nask-ai-safety-security-partnership)（2026-10-23） <!--orig:OpenAI and Poland’s NASK partner to advance AI safety and security-->
+172. [OpenAI 与波兰 NASK 合作推进人工智能安全](https://openai.com/index/openai-nask-ai-safety-security-partnership)（2026-10-23） <!--orig:OpenAI and Poland’s NASK partner to advance AI safety and security-->
 173. [用 Decisions API 构建响应更快的应用](https://openai.com/index/decisions-api)（2026-10-22） <!--orig:Build more responsive apps with the Decisions API-->
 174. [在 OpenAI，FDE 意味着什么](https://openai.com/index/forward-deployed-engineering-means)（2026-10-22） <!--orig:What FDE means at OpenAI-->
 175. [Uber 通过 OpenAI 为所有员工带来 ChatGPT Work](https://openai.com/index/uber-chatgpt-work-rollout)（2026-10-22） <!--orig:Uber brings ChatGPT Work to all employees with OpenAI-->
@@ -568,7 +568,7 @@
 555. [负责任且安全地使用 AI](https://openai.com/academy/responsible-and-safe-use)（2026-04-10） <!--orig:Responsible and safe use of AI-->
 556. [在 ChatGPT 中处理文件](https://openai.com/academy/working-with-files)（2026-04-10） <!--orig:Working with files in ChatGPT-->
 557. [金融服务](https://openai.com/academy/financial-services)（2026-04-10） <!--orig:Financial services-->
-558. [使用自定义 GPT](https://openai.com/academy/custom-gpts)（2026-04-10） <!--orig:OpenAI Academy-->
+558. [使用自定义 GPT](https://openai.com/academy/custom-gpts)（2026-04-10）
 559. [CyberAgent 用 ChatGPT Enterprise 与 Codex 提速](https://openai.com/index/cyberagent)（2026-04-09） <!--orig:CyberAgent moves faster with ChatGPT Enterprise and Codex-->
 560. [企业 AI 的下一阶段](https://openai.com/index/next-phase-of-enterprise-ai)（2026-04-08） <!--orig:The next phase of enterprise AI-->
 561. [儿童安全蓝图正式发布](https://openai.com/index/introducing-child-safety-blueprint)（2026-04-08） <!--orig:Introducing the Child Safety Blueprint-->

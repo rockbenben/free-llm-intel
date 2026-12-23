@@ -9,11 +9,9 @@ captured: 2026-10-08
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 39cc5b2c8984
+body_sha: 9762c30f2afb
 ---
 
-# 想找更早的更新日志？
-
-### [想找更早的更新日志？](#looking-for-older-changelogs)
+**早期更新日志索引**
 
 请查看[旧版更新日志](https://console.groq.com/docs/legacy-changelog)，其中涵盖 2025 年 4 月 14 日之前的更新。

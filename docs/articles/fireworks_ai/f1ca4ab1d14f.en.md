@@ -1,14 +1,14 @@
 ---
 vendor: fireworks_ai
 title: Should you switch your agents to Kimi K3.1 Pro?
-original_title: 
+original_title:
 url: https://fireworks.ai/blog/should-you-switch-your-agents-to-kimi-k3-1-pro
 date: 2026-11-18
 lang: en
 captured: 2026-11-20
 extractor: readability-v1
 status: ok
-body_sha: ad17160d4021
+body_sha: d71f93efeb12
 ---
 
 Should [Kimi K3.1 Pro](https://fireworks.ai/models/fireworks/kimi-k3p1-pro) replace the model powering your agent, or work alongside it? We compared it with [Kimi K3](https://fireworks.ai/models/fireworks/kimi-k3) and leading alternatives using practitioner-built benchmarks in the [Specialized Intelligence Index](https://fireworks.ai/specialized-intelligence-index/) (SII), examining task performance, model cost and execution time.
@@ -53,25 +53,25 @@ These regressions argue against treating K3.1 Pro as an automatic replacement fo
 
 The [Parallel Search Capability Leaderboard](https://fireworks.ai/specialized-intelligence-index/benchmarks/web-search/parallel-search-capability-leaderboard) tests models on difficult questions requiring web search. K3.1 Pro costs 72% less than Claude Opus 5.5 ($0.27 versus $0.95 per question), with a score 1.2 points lower (74.2 versus 75.4). For teams using Opus on high-volume web research, that makes K3.1 Pro a candidate for reducing model spending.
 
-![Kimi K3.1 Pro scores 1.2 points below Claude Opus 5.5 at 72% lower model cost](https://fireworks.ai/_next/image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Fpv37i0yn%2Fhorizon%2F6a279665afa405867c32b580da23fbea84b66a33-1412x1158.png%3Fauto%3Dformat&w=3840&q=75)
+![Kimi K3.1 Pro scores 1.2 points below Claude Opus 5.5 at 72% lower model cost](https://cdn.sanity.io/images/pv37i0yn/horizon/6a279665afa405867c32b580da23fbea84b66a33-1412x1158.png?auto=format)
 
 ### Financial research: GPT-6.1 Sol scores higher and costs less than K3.1 Pro
 
 Rogo’s Big Finance Benchmark measures how accurately models answer financial analysts’ questions using Rogo’s research tools. K3.1 Pro matches Claude Opus 5.5’s 48.2% score at 81% lower model cost ($0.17 versus $0.91 per question). GPT-6.1 Sol scores 52.0% at about $0.05 per question, scoring higher while costing roughly 69% less than K3.1 Pro. Among these models, Sol offers the stronger combination of score and cost for this workload.
 
-![GPT-6.1 Sol scores higher than Kimi K3.1 Pro at 69% lower model cost](https://fireworks.ai/_next/image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Fpv37i0yn%2Fhorizon%2F5a9b93f6efc1809d71afe8d03b213fa6070965a6-1412x1080.png%3Fauto%3Dformat&w=3840&q=75)
+![GPT-6.1 Sol scores higher than Kimi K3.1 Pro at 69% lower model cost](https://cdn.sanity.io/images/pv37i0yn/horizon/5a9b93f6efc1809d71afe8d03b213fa6070965a6-1412x1080.png?auto=format)
 
 ### Corporate research: higher scores than Opus 5.5 at 83% lower model cost
 
 Epiq’s CorporateBench tests whether agents can reconstruct company activity from the email archives of four synthetic companies. Tasks include identifying employees’ reporting relationships, classifying documents by topic and answering questions that require connecting facts across messages. Answers are checked against known company records, with each company and capability weighted equally in the headline score.
 
-![Kimi K3.1 Pro outperforms Claude Opus 5.5 on score and cost; GPT-6.1 Sol outperforms both](https://fireworks.ai/_next/image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Fpv37i0yn%2Fhorizon%2Fb73ca6a7e6b521cc246e740757c02fa4a2ae5270-1412x1118.png%3Fauto%3Dformat&w=3840&q=75)
+![Kimi K3.1 Pro outperforms Claude Opus 5.5 on score and cost; GPT-6.1 Sol outperforms both](https://cdn.sanity.io/images/pv37i0yn/horizon/b73ca6a7e6b521cc246e740757c02fa4a2ae5270-1412x1118.png?auto=format)
 
 K3.1 Pro earns a higher average score than Claude Opus 5.5, 78.4 versus 75.4, at 83% lower model cost ($0.47 versus $2.80 per task). GPT-6.1 Sol scores higher than both, at 82.2, and costs $0.41 per task.
 
 **Employee histories are a particular weakness.** On 16 tasks asking models to reconstruct employees’ reporting relationships and role start dates, K3.1 Pro averages 78 out of 100, compared with GPT-6 Astra’s 96 and Sol’s 93. In inspected logs, K3.1 Pro sometimes concludes that an employee has no manager because no document explicitly names one. Astra instead infers the relationship from evidence such as whom the employee asks for direction.
 
-![Kimi K3.1 Pro trails GPT-6 Astra and GPT-6.1 Sol on reconstructing employee histories](https://fireworks.ai/_next/image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Fpv37i0yn%2Fhorizon%2F607200e06f697b303a654160520bf8e5d6d4dae8-1412x1104.png%3Fauto%3Dformat&w=3840&q=75)
+![Kimi K3.1 Pro trails GPT-6 Astra and GPT-6.1 Sol on reconstructing employee histories](https://cdn.sanity.io/images/pv37i0yn/horizon/607200e06f697b303a654160520bf8e5d6d4dae8-1412x1104.png?auto=format)
 
 ### Customer support in banking: K3.1 Pro resolves more requests than Opus 5.5, at higher cost and latency
 
@@ -79,7 +79,7 @@ Sierra’s τ³-Banking tests whether agents can resolve customer requests using
 
 **Higher completion on difficult requests.** The benchmark includes 12 conversations that at least 15 of the 20 evaluated models failed to resolve in any run. Across repeated evaluation runs, K3.1 Pro resolved an average of five of those 12 conversations, while no other model averaged more than two.
 
-![Kimi K3.1 Pro resolves more banking requests than Claude Opus 5.5, at 89% higher cost per resolution](https://fireworks.ai/_next/image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Fpv37i0yn%2Fhorizon%2F45836c38fda3dc17e9b41e25933fd4a668e6c4b8-1412x1148.png%3Fauto%3Dformat&w=3840&q=75)
+![Kimi K3.1 Pro resolves more banking requests than Claude Opus 5.5, at 89% higher cost per resolution](https://cdn.sanity.io/images/pv37i0yn/horizon/45836c38fda3dc17e9b41e25933fd4a668e6c4b8-1412x1148.png?auto=format)
 
 The inspected logs show K3.1 Pro consulting bank policies more extensively, averaging 22 knowledge-base lookups per conversation, compared with 10-17 for the other models in the analysis. That may help explain its performance on complex requests, but the logs do not establish that additional lookups caused the completion advantage.
 
@@ -119,7 +119,7 @@ The router balanced benchmark performance against model spending by assigning a 
 
 For each pairing, we compared using the existing model on all 461 tasks with routing each task to either that model or K3.1 Pro.
 
-![Routing table: combined score, model cost and change versus each model alone when Kimi K3.1 Pro is paired with Claude Opus 5.5, GPT-6 Astra or GPT-6.1 Sol](https://fireworks.ai/_next/image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Fpv37i0yn%2Fhorizon%2F43791d8101108bed863b0348bd0396b06a196275-1412x764.png%3Fauto%3Dformat&w=3840&q=75)
+![Routing table: combined score, model cost and change versus each model alone when Kimi K3.1 Pro is paired with Claude Opus 5.5, GPT-6 Astra or GPT-6.1 Sol](https://cdn.sanity.io/images/pv37i0yn/horizon/43791d8101108bed863b0348bd0396b06a196275-1412x764.png?auto=format)
 
 The Astra and Sol pairings scored higher than either model alone. We resampled the task set 2,000 times and recalculated routing decisions to test how much that result depended on the tasks evaluated. The advantage held in 98% of resamples for Astra and 89% for Sol, giving stronger support to the Astra pairing’s improvement. The Opus pairing beat Opus alone in 99% of resamples and cost less in all of them, but it beat K3.1 Pro alone in only 55%.
 
@@ -170,7 +170,3 @@ The routing analysis assumes benchmark-defined task categories are available. We
 The GPT-6 Astra and GPT-6.1 Sol pairings scored higher than both constituent models alone in 98% and 89% of resamples, respectively. For the Claude Opus 5.5 pairing, the 90% interval ranged from seven points lower to eight points higher than K3.1 Pro alone. Its cost savings relative to Opus alone remained reliable.
 
 Each task’s score was held at its average across runs, so this check measures variation in the task sample, not run-to-run variability. Combined scores are rounded to whole numbers. This check does not validate request classification or routing on production traffic.
-
-- [Model release](https://fireworks.ai/blog?blogTypes=Model%20release)
-- [Routing](https://fireworks.ai/blog?topics=Routing)
-- [Benchmarks](https://fireworks.ai/blog?topics=Benchmarks)

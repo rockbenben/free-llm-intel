@@ -8,22 +8,17 @@ lang: zh
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 11161bfe29de
+body_sha: 0dda91b0a008
 translator: agent
 ---
 
-
-2020 年 7 月 9 日
-
-公司动态
-
 # OpenAI Scholars 2020：期末项目
 
-第三期 OpenAI Scholars 学员在云端的 Demo Day（演示日）上展示了自己的期末项目，呈现了过去五个月的研究成果。
+![OpenAI Scholars 2020：期末项目](https://images.ctfassets.net/kftzwdyauwt9/fd1ae4ad-5cad-47bc-1f005d174d9a/bca7104cc9c94f69029a6662be25a81d/openai-scholars-2020-final-projects.jpg?w=3840&q=90&fm=webp)
+
+第三期 OpenAI Scholars 学员在线上 Demo Day（演示日）上展示了自己的期末项目，呈现了过去五个月的研究成果。
 
 摄影：Blake Tucker
-
-加载中……
 
 这些项目研究的问题包括：分析 GPT-2 如何表示语法、衡量在 Coinrun 上训练的模型的可解释性、用脑部记录预测癫痫发作。关于下一期 Scholars 学员及如何申请的更多信息，将于今秋公布。
 
@@ -35,10 +30,14 @@ translator: agent
 
 ## 期末项目
 
-加载中……
+[在原文中查看项目](https://openai.com/index/openai-scholars-2020-final-projects/#final-projects)
 
 多元性是 AI 对世界产生积极影响的核心——它是确保未来的先进 AI 系统为[造福每个人⁠](https://openai.com/charter/)而构建的必要条件。
 
 如果你已经迫不及待想开始自己的 ML 之旅，来看看我们的部分[教育资料⁠](https://openai.com/resources/)。关于下一期学员及如何申请的更多信息将于今秋公布。敬请期待！
 
-*衷心感谢 Microsoft 为学员提供 Azure 算力抵扣，感谢我们的导师付出的时间和心血，也感谢所有让这个计划成为可能的支持者。*
+*衷心感谢 Microsoft 为学员提供 Azure 算力额度，感谢我们的导师付出的时间和心血，也感谢所有让这个计划成为可能的支持者。*
+
+## 原文视频
+
+[观看原文视频](https://player.vimeo.com/video/747054846?h=bea940ecaf)

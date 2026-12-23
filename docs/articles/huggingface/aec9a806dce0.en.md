@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 3aa893f3ba52
+body_sha: d0a83b018219
 ---
 
 # A Gentle Introduction to 8-bit Matrix Multiplication for transformers at scale using Hugging Face Transformers, Accelerate and bitsandbytes
@@ -432,38 +432,19 @@ Currently, language models dominate very large models. Leveraging this method on
 
 Huge thanks to the following who contributed to improve the readability of the article as well as contributed in the integration procedure in `transformers` (listed in alphabetic order): JustHeuristic (Yozh), Michael Benayoun, Stas Bekman, Steven Liu, Sylvain Gugger, Tim Dettmers
 
-More Articles from our Blog
 
-llm
 
-nlp
 
-inference
 
-## Smaller is better: Q8-Chat, an efficient generative AI experience on Xeon
 
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/615ad80355a0d1b0f2f15666/fJ0p0s2DmDkw2o8EoNURW.jpeg)
 
-2
 
-May 16, 2023
 
-llm
 
-intel
 
-nlp
 
-## Accelerating Qwen3-8B Agent on Intel® Core™ Ultra with Depth-Pruned Draft Models
 
-- ![](https://huggingface.co/avatars/a09cbec3bcd29b5093ce30b3c47e27f6.svg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1616423186722-5f8907c65d083370c711f284.jpeg)
-- ![](https://huggingface.co/avatars/d5adafb8958f422f363d2b1ecde12ba4.svg)
-- ![](https://huggingface.co/avatars/06df4ead5a2014480c128103b9862f98.svg)
-- +1
 
-25
 
-September 29, 2025
 
 ### Community

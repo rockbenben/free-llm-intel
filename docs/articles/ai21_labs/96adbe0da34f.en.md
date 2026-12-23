@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: c43f82e59534
+body_sha: 86ccbb5cca59
 ---
 
 Andrej Karpathy recently cautioned that we’re getting “way too excited” about fully autonomous AI agents – reminding developers to “keep AI on the leash.”[1](https://www.ai21.com/blog/karpathys-leash/#d3c1bdbe-2c5d-4883-a520-559005551989) His point is blunt and true: The challenge with advanced AI isn’t making it act; it’s making sure it acts reliably and within bounds.
@@ -20,6 +20,8 @@ Today’s large language models can appear superhuman one moment and then make m
 This is why the traditional “prompt-and-pray” approach – tossing a complex request into an AI model and hoping for the best – breaks down in real-world applications. The more steps involved, the more likely something will go wrong. For enterprises handling multi-step processes like financial analysis, due diligence, or research synthesis, this unpredictability is a deal-breaker. If we can’t trust an AI to stay on task across a complex workflow, we can’t rely on it for business-critical work.
 
 The key, as Karpathy argues, is constraining AI behavior – essentially putting our AI agents on a leash of logic, oversight, and guardrails.
+
+![Lego: a man walking a robot](https://www.ai21.com/wp-content/uploads/2025/07/lego-1024x781.webp)
 
 ## Beyond Black Box AI: The Case for Constrained Autonomy
 

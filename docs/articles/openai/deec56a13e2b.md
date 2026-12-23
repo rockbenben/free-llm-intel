@@ -9,20 +9,18 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: 13d930004376
+body_sha: a8ce7af35ec2
 ---
-
 
 2026年8月3日
 
-工程
+[工程](https://openai.com/news/engineering/)
 
-公司
+[公司](https://openai.com/news/company-announcements/)
 
 # 我们如何在六个月内构建快速响应的实时语音 AI 系统
 
 作者：技术团队成员 Justin Uberti 和 Zahan Malkani
-
 
 对语音 AI 来说，判断何时开口比听起来更难。人类说话者能在不到一秒的时间内自然地交接发言，但以往的语音 AI 系统跟不上这种节奏。它们的轮次制架构依赖称为轮次检测器的小型模型，而检测器面临一项棘手任务：判断得太早会打断用户，太晚则会让响应显得迟缓。只有检测器做出判断后，体量大得多的 LLM 才能开始工作。
 
@@ -41,6 +39,8 @@ body_sha: 13d930004376
 语音到语音模型通过直接处理音频改进了这种方式。通过训练模型原生理解和生成语音，它既能保留转写过程中丢失的细节，也能更快响应。但系统仍依赖轮次检测器来决定何时可以开始推理。模型承担了更多交互工作，但交互仍采用轮次制。
 
 GPT‑Live 让语音模型主导对话：音频持续流入和流出模型，更深入的推理和工具使用则异步进行。系统的首要任务是维持不间断的媒体循环。调用前沿模型、持久化对话等其他工作则在实时路径之外进行。
+
+![示意图展示了 GPT-Live 的实时前端语音模型、向后端推理模型异步委派任务、工具使用，以及与用户之间的双向音频传输。](https://images.ctfassets.net/kftzwdyauwt9/6ZqaUVoYOfbzniRehoTwtC/8cea9f9574fbf18fd91ecdf4ae2c3368/gpt-live-system-architecture-light-desktop.svg?w=3840&q=90)
 
 ## 实现持续推理
 
@@ -72,23 +72,19 @@ WebRTC 提供了传输基础。它专为低延迟媒体而设计，即使出现�
 
 因此，我们将压缩视为另一种受控切换。原模型实例继续对话的同时，系统会压缩上下文，并使用新上下文准备替代模型实例。该实例就绪后，我们便可切换过去，媒体流不会中断。这样，系统便能支持长时间通话，并在必要时进行压缩。
 
+![示意图展示了一个压缩快照从推理服务器 A 移至推理服务器 B，并在交接前完成预取和状态追赶。](https://images.ctfassets.net/kftzwdyauwt9/7ktQBfBZjbGzRAF0dQBnH7/b671b0c40b22f7a52241121d3c827469/live-context-compaction-light-desktop.svg?w=3840&q=90)
+
 繁重工作不会进入实时路径，因此即使在交接期间，对话也始终流畅无间断。
 
 ## 委派任务，不阻塞对话
 
 GPT‑Live 能调用现有前沿模型，因此能力十分强大，实际上将“说话”与更深入的“思考”解耦开来。但要让这种双模型架构呈现为一个统一系统，需要解决两个相关的工程问题。
 
-User
-
-GPT-Live-1
-
-GPT-5.5
-
-Search + reason
-
 转录文字稿
 
 使用 GPT-5.5 Instant 的 GPT-Live-1 对话示例
+
+[播放原文音频](https://cdn.openai.com/ctf-cdn/bidi/live-search-mixed.wav)
 
 首先，结果必须足够快地返回，才能在正在进行的对话中发挥作用。因此，从路由、提示处理到推理和工具调用，我们必须最大限度降低整条委派路径的延迟。与此同时，产品中的其他系统仍需要离散消息，因此我们必须将持续对话表示为它们能够理解的形式。
 
@@ -120,9 +116,11 @@ Search + reason
 
 如上所述，WebRTC 提供了强大的实时基础，但启动标准 WebRTC 会话需要执行数量惊人的协议握手和网络往返。WebRTC 出现得较早，并未受到后来塑造 QUIC 等协议的“尽量减少往返”理念影响。因此，其底层协议结合使用时，有时会重复执行相同工作。例如，每个协议都有自己的抗 DoS 机制，即使在完整 WebRTC 栈中并不需要。
 
-我们分析了该协议栈，并开发出 WebRTC 精简往返协议（[WARP](https://datatracker.ietf.org/doc/draft-uberti-tsvwg-warp/)），将媒体和数据的启动过程从六次网络往返减少到一次。WARP 通过一组向后兼容的协议改进实现这一点：在 ICE 上捎带 DTLS 握手（[SPED](https://datatracker.ietf.org/doc/draft-hancke-webrtc-sped/)）、使用更快的 [DTLS 1.3](https://www.rfc-editor.org/rfc/rfc9147.html) 握手、预协商 SCTP 握手（[SNAP](https://datatracker.ietf.org/doc/draft-hancke-tsvwg-snap/)），以及预协商数据通道而非使用 [DCEP](https://www.rfc-editor.org/rfc/rfc8832.html)。
+我们分析了该协议栈，并开发出 WebRTC 精简往返协议（[WARP⁠（在新窗口中打开）](https://datatracker.ietf.org/doc/draft-uberti-tsvwg-warp/)），将媒体和数据的启动过程从六次网络往返减少到一次。WARP 通过一组向后兼容的协议改进实现这一点：在 ICE 上捎带 DTLS 握手（[SPED⁠（在新窗口中打开）](https://datatracker.ietf.org/doc/draft-hancke-webrtc-sped/)）、使用更快的 [DTLS 1.3⁠（在新窗口中打开）](https://www.rfc-editor.org/rfc/rfc9147.html) 握手、预协商 SCTP 握手（[SNAP⁠（在新窗口中打开）](https://datatracker.ietf.org/doc/draft-hancke-tsvwg-snap/)），以及预协商数据通道而非使用 [DCEP⁠（在新窗口中打开）](https://www.rfc-editor.org/rfc/rfc8832.html)。
 
 我们与 WebRTC 社区的合作者共同将 WARP 设计为一组开放规范，使更广泛的生态系统也能从中受益。我们正通过 IETF 的 TSVWG 工作组推进这些提案；libwebrtc 和 Pion 均已加入 WARP 支持，其他 WebRTC 实现也在推进相关工作。
+
+![标准 WebRTC 握手与搭配 WARP 的 WebRTC 对比图，显示 WARP 只需更少的网络往返即可让媒体和数据就绪。](https://images.ctfassets.net/kftzwdyauwt9/39gBMWVTSoXzUMpD7iiGLu/6eb0133fa1db25456a397b30410220fb/warp-handshake-light-desktop-v2.svg?w=3840&q=90)
 
 优化媒体握手后，还有一项延迟格外突出：WebRTC 建立连接前，用于共享 SDP 参数的信令交换。为了将这项交换移出关键路径，我们开发了名为 Instant Connect 的机制。它会提前协商这些参数，无需预留服务器容量，也无需改动现有 WebRTC 实现。
 
@@ -149,7 +147,6 @@ Instant Connect 与 WARP 相结合，大幅缩短了从用户产生意图到实�
 GPT‑Live 背后的架构已开始发展为更广泛的实时交互平台。随着 ChatGPT 语音从对话扩展到智能体协同，该架构为其提供支持，也将成为即将推出的 GPT‑Live API 的基础。随着时间推移，它将使语音体验覆盖更多设备、应用和模态，同时保留让语音对话如同实时交流般自然的即时性。
 
 如果你也想解决这类工程问题，欢迎[加入我们⁠](https://openai.com/careers/search/?c=3b1f84fe-9b58-41c9-8de3-08a361f157cc%2Cff20ae8e-377a-4905-baf7-217536ce5b0c%2Ce1e973fe-6f0a-475f-9361-a9b6c095d869%2Cf002fe09-4cec-46b0-8add-8bf9ff438a62%2Cab2b9da4-24a4-47df-8bed-1ed5a39c7036%2C29457f80-62c5-4420-b64b-53037e8dc25e%2C97c2487e-7ec1-446a-a664-58e7c12fb0e9)。
-
 
 ## 作者
 

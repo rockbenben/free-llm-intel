@@ -9,14 +9,10 @@ captured: 2026-10-09
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: 8a31f18e4e1c
+body_sha: cb9db6a5584b
 ---
 
-接入两个 Vidu 热门视频生成模型
-
-📺
-
-Vidu Q1
+📺 [**Vidu Q1**](https://docs.bigmodel.cn/cn/guide/models/video-generation/viduq1)
 
 - 聚焦高质量视频创作
 - 固定输出 5 秒、24 帧、1080P 规格内容
@@ -25,9 +21,7 @@ Vidu Q1
 - 首尾帧转场更加丝滑
 - 适用于影视、广告、动漫短剧等高要求创作场景
 
-📺
-
-Vidu 2
+📺 [**Vidu 2**](https://docs.bigmodel.cn/cn/guide/models/video-generation/vidu2)
 
 - 平衡速度、质量与成本
 - 主攻图生视频、首尾帧功能
@@ -35,3 +29,5 @@ Vidu 2
 - 画面稳定可控适配电商等场景
 - 首尾帧语义理解与多参考图一致性增强
 - 是泛娱乐、互联网、动漫短剧、广告量产的高效工具
+
+[官方更新记录](https://docs.bigmodel.cn/cn/update/new-releases#2025-06-18)

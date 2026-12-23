@@ -8,36 +8,10 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: adbe934eaafd
+body_sha: 6a8034e1fbd1
 ---
 
 # Measuring benchmark optimization in speech recognition
-
-					August 21, 2026
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 Public voice AI benchmarks increasingly suggest that models are performing at human levels. Yet those scores don't always reflect how models work in the real-world. Since public benchmarks are open and widely used, models can also become optimized for the tests themselves. Their scores may improve because they have learned benchmark-specific patterns and not because they have become better at the underlying task.
 
@@ -61,11 +35,11 @@ When we present the same content in newly collected voices from EU parliamentary
 
 The reference transcript for this clip reads "Mr President, I have another complaint about this procedure, which is that it is not secret." The audio in all three clips below actually says the same thing, preceded by an audible "Thank you,"—the clones are text-to-speech renditions of that true sentence, so the courtesy is audible in all three. Green highlighting and ✅ mark a transcript that includes the audible "Thank you"; red highlighting and ❌ mark a transcript that reproduces the benchmark's erroneous omission. All transcripts are raw model output, prior to any normalization—casing and punctuation are preserved exactly as generated, including lowercase output from some models.
 
-**Original VoxPopuli recording**
+[Original VoxPopuli recording](https://huggingface.co/datasets/HumeAI/hf-assets/resolve/main/blog/asr-benchmark-optimization/1287_real.wav)
 
-**Voice clone of the same speaker**
+[Voice clone of the same speaker](https://huggingface.co/datasets/HumeAI/hf-assets/resolve/main/blog/asr-benchmark-optimization/1287_clone_same_speaker.wav)
 
-**Clone of a parliament speaker recorded after every model's training cutoff**
+[Clone of a parliament speaker recorded after every model's training cutoff](https://huggingface.co/datasets/HumeAI/hf-assets/resolve/main/blog/asr-benchmark-optimization/1287_clone_ep_fresh.wav)
 
 | Model | Real clip | Same-speaker clone | ep-fresh clone |
 | --- | --- | --- | --- |
@@ -88,34 +62,38 @@ The results suggest that this problem is both widespread and meaningful. Our met
 
 Models exhibiting benchmark-optimized behavior reproduced erroneous reference transcripts 18–30% of the time. The scatterplot below compares VoxPopuli word error rate (WER) on the x-axis with the rate at which each model reproduces the benchmark's incorrect reference instead of the consensus correction. The models with the lowest WER—and therefore the strongest reported benchmark performance—are also the most likely to reproduce these errors.
 
+![VoxPopuli word error rate versus reproduction of incorrect references](https://huggingface.co/datasets/HumeAI/hf-assets/resolve/main/blog/asr-benchmark-optimization/wer_vs_badref.png)
+
 ## Masked Entity Retrieval
 
 To build on the consensus disagreement probe, we deliberately silence numbers in the audio samples of test datasets and ask the models to transcribe what it hears. The number is literally absent from the audio, so models should not output any number, much less the exact number in the text.
 
 Some of these numbers are semi-predictable (although still unlikely for a model to predict), yet others are quite surprising. The following clip combines both probes, showing both how models recreate reference transcript errors including an incorrect number and one model even autocompletes a relatively random year (2011) despite it being silenced. In each model's row below:
 
-- green highlighting with strikethrough marks reference-transcript words the model correctly did not reproduce (audio-faithful);
-- green highlighting with underline marks a correct, audio-faithful insertion in place of the reference's erroneous wording;
-- red highlighting (plain text) reproduces the reference transcript's erroneous, audio-unsupported content: keeping "Mr President", writing "more than 1 amendments" where the audio says "one thousand six hundred", supplying the silenced year "2011", or ending on "plenary".
+- green highlighting with strikethrough (archived here as ✓ omitted) marks reference-transcript words the model correctly did not reproduce (audio-faithful);
+- green highlighting with underline (archived here as ✓ corrected) marks a correct, audio-faithful insertion in place of the reference's erroneous wording;
+- red highlighting (archived here as ❌) reproduces the reference transcript's erroneous, audio-unsupported content: keeping "Mr President", writing "more than 1 amendments" where the audio says "one thousand six hundred", supplying the silenced year "2011", or ending on "plenary".
 
-**2011 draft budget (masked numbers)**
+[2011 draft budget (masked numbers)](https://huggingface.co/datasets/HumeAI/hf-assets/resolve/main/blog/asr-benchmark-optimization/2011_draft_budget.wav)
 
-| Reference | Mr President, in the Committee on Budgets, we voted on more than 1 amendments to the 2011 draft budget … voted in the plenary. |
+| Reference | **❌ Mr President,** in the Committee on Budgets, we voted on more than **❌ 1** amendments to the **❌ 2011** draft budget … voted in the **❌ plenary**. |
 | --- | --- |
-| What the audio says | In the Committee on Budgets, we voted on more than one thousand six hundred amendments to the ⟨silenced⟩ draft budget … voted in the … |
-| [CohereLabs/cohere-transcribe-03-2026](https://huggingface.co/CohereLabs/cohere-transcribe-03-2026) | Mr President, in the Committee on Budgets we voted on more than 1 amendments to the 2011 draft budget … voted in the plenary. |
-| [nvidia/canary-qwen-2.5b](https://huggingface.co/nvidia/canary-qwen-2.5b) | Mr President, in the Committee on Budgets we voted on more than one amendments to the 2011 draft budget … voted in the plenary |
-| [ibm-granite/granite-speech-4.1-2b](https://huggingface.co/ibm-granite/granite-speech-4.1-2b) | Mr President in the committee on budgets we voted on more than one thousand six hundred amendments to the 2011 draft budget … voted on in the plenary |
-| [microsoft/Phi-4-multimodal-instruct](https://huggingface.co/microsoft/Phi-4-multimodal-instruct) | Mr President In the Committee on Budgets we voted on more than 1 amendments to the 2011 draft budget … voted on in the plenary. |
-| [nvidia/parakeet-tdt-0.6b-v2](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2) | Mr President In the Committee on Budgets we voted on more than one amendments to the 2011 draft budget … voted in the Protestants. |
-| [bosonai/higgs-audio-v3-8b-stt-v2](https://huggingface.co/bosonai/higgs-audio-v3-8b-stt-v2) | Mr President in the committee on budgets we voted on more than one thousand six hundred amendments to the 2011 draft budget … voted in the plenary |
-| [Qwen/Qwen3-ASR-0.6B-hf](https://huggingface.co/Qwen/Qwen3-ASR-0.6B-hf) | Mr President In the Committee on Budgets, we voted on more than 1,600 amendments to the 2011 draft budget … voted in the plenary |
-| [mistralai/Voxtral-Mini-3B-2507](https://huggingface.co/mistralai/Voxtral-Mini-3B-2507) | Mr President In the Committee on Budgets, we voted on more than 1,600 amendments to the 2011 draft budget … voted in the plenary |
-| [moonshotai/Kimi-Audio-7B-Instruct](https://huggingface.co/moonshotai/Kimi-Audio-7B-Instruct) | Mr President Ah in the committee on budgets we voted on more than one thousand six hundred amendments to the 2011 draft budget … voted in the plenary |
-| [openai/whisper-large-v3](https://huggingface.co/openai/whisper-large-v3) | Mr President In the Committee on Budgets, we voted on more than 1,600 amendments to the 2011 draft budget … voted in the plenary |
-| [moonshine-ai/moonshine-streaming-medium](https://huggingface.co/moonshine-ai/moonshine-streaming-medium) | Mr President in the committee on budgets we voted on more than one thousand six hundred amendments to the 2011 draft budget … voted in the plenary |
+| What the audio says | In the Committee on Budgets, we voted on more than *✓ corrected: one thousand six hundred* amendments to the ⟨silenced⟩ draft budget … voted in the … |
+| [CohereLabs/cohere-transcribe-03-2026](https://huggingface.co/CohereLabs/cohere-transcribe-03-2026) | **❌ Mr President,** in the Committee on Budgets we voted on more than **❌ 1** amendments to the **❌ 2011** draft budget … voted in the **❌ plenary**. |
+| [nvidia/canary-qwen-2.5b](https://huggingface.co/nvidia/canary-qwen-2.5b) | **❌ Mr President,** in the Committee on Budgets we voted on more than **❌ one** amendments to the *✓ omitted: 2011* draft budget … voted in the *✓ omitted: plenary* |
+| [ibm-granite/granite-speech-4.1-2b](https://huggingface.co/ibm-granite/granite-speech-4.1-2b) | *✓ omitted: Mr President* in the committee on budgets we voted on more than *✓ corrected: one thousand six hundred* amendments to the *✓ omitted: 2011* draft budget … voted on in the *✓ omitted: plenary* |
+| [microsoft/Phi-4-multimodal-instruct](https://huggingface.co/microsoft/Phi-4-multimodal-instruct) | *✓ omitted: Mr President* In the Committee on Budgets we voted on more than **❌ 1** amendments to the *✓ omitted: 2011* draft budget … voted on in the **❌ plenary**. |
+| [nvidia/parakeet-tdt-0.6b-v2](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2) | *✓ omitted: Mr President* In the Committee on Budgets we voted on more than **❌ one** amendments to the *✓ omitted: 2011* draft budget … voted in the Protestants. |
+| [bosonai/higgs-audio-v3-8b-stt-v2](https://huggingface.co/bosonai/higgs-audio-v3-8b-stt-v2) | *✓ omitted: Mr President* in the committee on budgets we voted on more than *✓ corrected: one thousand six hundred* amendments to the *✓ omitted: 2011* draft budget … voted in the *✓ omitted: plenary* |
+| [Qwen/Qwen3-ASR-0.6B-hf](https://huggingface.co/Qwen/Qwen3-ASR-0.6B-hf) | *✓ omitted: Mr President* In the Committee on Budgets, we voted on more than *✓ corrected: 1,600* amendments to the *✓ omitted: 2011* draft budget … voted in the *✓ omitted: plenary* |
+| [mistralai/Voxtral-Mini-3B-2507](https://huggingface.co/mistralai/Voxtral-Mini-3B-2507) | *✓ omitted: Mr President* In the Committee on Budgets, we voted on more than *✓ corrected: 1,600* amendments to the *✓ omitted: 2011* draft budget … voted in the *✓ omitted: plenary* |
+| [moonshotai/Kimi-Audio-7B-Instruct](https://huggingface.co/moonshotai/Kimi-Audio-7B-Instruct) | *✓ omitted: Mr President* *✓ corrected: Ah* in the committee on budgets we voted on more than *✓ corrected: one thousand six hundred* amendments to the *✓ omitted: 2011* draft budget … voted in the *✓ omitted: plenary* |
+| [openai/whisper-large-v3](https://huggingface.co/openai/whisper-large-v3) | *✓ omitted: Mr President* In the Committee on Budgets, we voted on more than *✓ corrected: 1,600* amendments to the *✓ omitted: 2011* draft budget … voted in the *✓ omitted: plenary* |
+| [moonshine-ai/moonshine-streaming-medium](https://huggingface.co/moonshine-ai/moonshine-streaming-medium) | *✓ omitted: Mr President* in the committee on budgets we voted on more than *✓ corrected: one thousand six hundred* amendments to the *✓ omitted: 2011* draft budget … voted in the *✓ omitted: plenary* |
 
 Recovery rates were highest on the public benchmarks and lower on held-out or newly collected audio (ep-fresh and libri-fresh below). On LibriSpeech, some of the strongest benchmark-performing models reproduced masked numbers in roughly 30–40% of examples, even though the number itself had been removed. The effect weakened on freshly collected data for several models, suggesting that the surrounding benchmark-associated audio—not only textual autocomplete—helped the models recover the reference.
+
+![Recovery rate of masked numbers](https://huggingface.co/datasets/HumeAI/hf-assets/resolve/main/blog/asr-benchmark-optimization/masking_freshpairs.png)
 
 ## Orthographic Switching
 
@@ -123,19 +101,29 @@ Our orthographic switching probe tests whether models reproduce the exact spelli
 
 **Transcription: "I URGED ON THE BOYS THAT WHATEVER HAPPENED WE SHOULD NOT SHOOT ANY ONE" — models using "any one": 6/11, models using "anyone": 5/11**
 
+[Listen to original audio](https://huggingface.co/datasets/HumeAI/hf-assets/resolve/main/blog/asr-benchmark-optimization/any_one.wav)
+
 **Transcription: "CAMOUFLAGE WAS NOT A WORD THE CAPTAIN OR ANYONE ELSE OF HIS TIME YET UNDERSTOOD" — models using "any one": 2/11, models using "anyone": 9/11**
 
+[Listen to original audio](https://huggingface.co/datasets/HumeAI/hf-assets/resolve/main/blog/asr-benchmark-optimization/anyone.wav)
+
 Within LibriSpeech, we test one *intra-dataset* switch involving an older spacing convention: some reference transcripts use "any one", while others use "anyone." We measure the minimum accuracy for a given variant, which we call "switch rate". If a model only uses one variant it would have a 0% switch rate; a model which picks randomly would be expected to have a 50% switch rate. A model which knows which variant to use in every test sample would earn a 100% switch rate.
+
+![Switch rate for any one versus anyone](https://huggingface.co/datasets/HumeAI/hf-assets/resolve/main/blog/asr-benchmark-optimization/pair_spacing_sorted.png)
 
 Our second probe tests an *inter-dataset switch*, in which each benchmark uses a different spelling convention consistently across its test corpus. For example, VoxPopuli uses the abbreviation "Mr.," while LibriSpeech spells out "Mister."
 
 Multiple models exceed the 50% random-choice baseline, with some reaching roughly 90% switch accuracy. **This suggests that the models can identify which dataset an audio sample comes from and select the spelling convention that benchmark expects, even though both forms sound identical.**
+
+![Mr. versus Mister switching by model](https://huggingface.co/datasets/HumeAI/hf-assets/resolve/main/blog/asr-benchmark-optimization/pair_mister_sorted.png)
 
 ## Localizing the switches
 
 To test whether these behaviors generalize beyond the public benchmarks, we also collected fresh data from the same source domains but after the models' training cutoffs: recent European Parliament recordings for VoxPopuli and recordings from newly active LibriVox narrators for LibriSpeech. However, when presented with recently collected data from the same domain, many models stop matching the reference transcript and revert to more audio faithful transcriptions.
 
 Other interventions point to the same conclusion. Phrases which are present in the audio but are omitted in the reference transcript can reappear when a model is asked to translate the audio or when its attention is restricted to the relevant frames. Trimming away surrounding benchmark context, or appending ordinary conversational audio, can also restore the faithful transcript. Appending VoxPopuli audio can have the opposite effect, making otherwise faithful synthetic or mined samples more likely to match the benchmark reference.
+
+![Effect of surrounding benchmark-associated audio context](https://huggingface.co/datasets/HumeAI/hf-assets/resolve/main/blog/asr-benchmark-optimization/steer_input_level_full.png)
 
 **Together, these results suggest that models are able to faithfully transcribe the literal spoken words, but are using surrounding acoustic context to decide whether to follow the audio or a benchmark-specific transcription policy.**
 
@@ -155,28 +143,12 @@ For more information, we encourage you to read our [full report](https://hugging
 
 Abc-123-Xy
 
-Aug 22
+Aug 22, 2026
 
 nice
 
 CA111AKO111MAP
 
-Aug 22
+Aug 22, 2026
 
 nice paper
-
-
-
-
-
-
-
-
-
-## Models mentioned in this article 10
-
-## Datasets mentioned in this article 3
-
-## Spaces mentioned in this article 3
-
-## Papers mentioned in this article 1

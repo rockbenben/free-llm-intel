@@ -39,13 +39,13 @@
 28. [综合评分登顶八大榜单！商汤开源 SenseNova-SI-1.3，空间智能尺度效应突破](https://www.sensetime.com/cn/news/51170521)（2026-02-07） <!--orig:综合评分登顶八大榜单！商汤开源SenseNova-SI-1.3，空间智能尺度效应突破-->
 29. [商汤开源 SenseNova-MARS，突破多模态搜索推理天花板](https://www.sensetime.com/cn/news/51170505)（2026-01-30） <!--orig:商汤开源SenseNova-MARS，突破多模态搜索推理天花板-->
 30. [从“数据融合”迈向“原生架构”：商汤发布 NEO 架构，重新定义多模态模型效能边界](https://www.sensetime.com/cn/news/51170250)（2025-12-02）
-31. [空间智能再突破！联合创新研究，迈向机器深度认知新阶段](https://www.sensetime.com/cn/news/51170214)（2025-11-20）
+31. [空间智能再突破！联合创新研究，迈向机器深度认知新阶段](https://www.sensetime.com/cn/news/51170214)（2025-11-21）
 32. [商汤日日新开源模型实现空间智能性能突破，多项评测领先 GPT-5](https://www.sensetime.com/cn/news/51170186)（2025-11-11）
 33. [商汤日日新为 Claude API 用户提供“搬家”大礼包](https://www.sensetime.com/cn/news/51169920)（2025-09-12） <!--orig:商汤日日新为Claude API用户提供“搬家”大礼包-->
 34. [商汤「日日新 6.5」全新升级，让 AI 完成从“工具”到“人”的跃迁](https://www.sensetime.com/cn/news/51169859)（2025-07-30）
 35. [商汤「日日新 V6」发布，最强多模态推理融入“百姓之日用”](https://www.sensetime.com/cn/news/51169469)（2025-04-11）
 36. [商汤日日新上线声网云市场，与四十家企业开启合作](https://www.sensetime.com/cn/news/51169448)（2025-04-09）
-37. [双擎升级！商汤大装置 DeepSeek 企业版上线+免费版扩容](https://www.sensetime.com/cn/news/51169377)（2025-02-24）
-38. [商汤大装置上架 DeepSeek 系列模型，限免体验、服务升级！](https://www.sensetime.com/cn/news/51169337)（2025-02-10）
+37. [双擎升级！商汤大装置 DeepSeek 企业版上线+免费版扩容](https://www.sensetime.com/cn/news/51169377)（2025-02-25）
+38. [商汤大装置上架 DeepSeek 系列模型，限免体验、服务升级！](https://www.sensetime.com/cn/news/51169337)（2025-02-11）
 39. [商汤「日日新融合大模型交互版」开放商用，限时免费！](https://www.sensetime.com/cn/news/51169319)（2025-01-21）
 40. [商汤推出日日新融合大模型，勇夺“双冠王”](https://www.sensetime.com/cn/news/51169309)（2025-01-15）

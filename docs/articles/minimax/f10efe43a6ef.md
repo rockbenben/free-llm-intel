@@ -9,7 +9,7 @@ captured: 2026-10-08
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: 773f223815af
+body_sha: 1b4c5cb52562
 ---
 
 MiniMax一直在用更AI原生的方式改造自己。这个过程的核心驱动力是模型、Agent脚手架和组织。在探索过程中，我们对上述三点也有了越来越深刻的认知。今天我们开放模型部分的更新，也就是MiniMax M2.1，希望有机会能帮助到更多的企业和个人早日找到更AI原生的工作方式。
@@ -29,9 +29,19 @@ MiniMax M2.1 具体模型亮点如下:
 
 在软件工程相关场景的核心榜单上，MiniMax-M2.1 相比于 M2 有了显著的提升，尤其是在多语言场景上，超过 Claude Sonnet 4.5 和 Gemini 3 Pro，并接近 Claude Opus 4.5。
 
+![](https://filecdn.minimax.chat/public/f0d35ee7-c17f-4515-a8b6-b78eccbb7603.png)
+
 我们在不同 coding agent 框架上测试了 SWE-bench Verified，结果表明 MiniMax-M2.1 具有良好的框架泛化性和稳定的表现。
 
+![](https://filecdn.minimax.chat/public/8b79e8e7-355a-4644-b06c-a627057ba3ec.png)
+
 为了衡量模型从零到一构建完整应用程序的全栈能力，我们构建并开源了全新基准 VIBE 测试集。MiniMax-M2.1 以平均 88.6 分展现了接近 Claude Opus 4.5 的全栈构建能力。
+
+![](https://filecdn.minimax.chat/public/30022d7b-722a-41f4-ba5c-af5d0642170e.png)
+
+![](https://filecdn.minimax.chat/public/543151ab-1d79-4ebf-93a1-191c4f982437.png)
+
+![](https://filecdn.minimax.chat/public/97a7e3fd-0590-4af7-8b3a-f793d2f254fb.png)
 
 ### 使用者评价
 

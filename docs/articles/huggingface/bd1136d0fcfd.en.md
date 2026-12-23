@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-10
 extractor: readability-v1
 status: ok
-body_sha: 78e47f708aba
+body_sha: 2242e8aea748
 ---
 
 # The Agent Said It Was Done. The Database Disagreed.
@@ -339,27 +339,16 @@ Disclaimer: every task in the public benchmark is a synthetic reconstruction. Th
 
 + OpenRouter cost snapshot taken on Sept 20th 2026; Opus 5.5 pricing as per the Anthropic site.
 
-## Datasets mentioned in this article 1
 
-## Papers mentioned in this article 1
 
-More from this author
 
-## Hugging Face Models on Foundry Managed Compute
 
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1583646260758-5e64858c87403103f9f1055d.png)
 
-21
 
-July 7, 2026
 
-## Differential Transformer V2
 
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1583646260758-5e64858c87403103f9f1055d.png)
 
-53
 
-January 20, 2026
 
 ### Community
 
@@ -382,15 +371,3 @@ The useful cut is agent-reported "done" versus backend terminal state.
 A green success from the same process that acted is a claim, not a grade. I'd want the eval to score durable side effects (ticket status, refund state, policy-cited fields) against a frozen oracle — and fail when the narrative is green while the database disagrees.
 
 Practical check: can a run be marked done when the terminal-state fixture is red?
-
-
-
-
-
-
-
-
-
-## Datasets mentioned in this article 1
-
-## Papers mentioned in this article 1

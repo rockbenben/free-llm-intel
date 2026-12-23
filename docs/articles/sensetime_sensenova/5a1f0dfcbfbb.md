@@ -9,7 +9,7 @@ captured: 2026-11-21
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: 3e1a86d431a9
+body_sha: 35827115d8a2
 ---
 
 **2025年4月10日，**商汤科技在上海、深圳等地同步重磅推出全新升级的“日日新SenseNova V6”（以下简称：日日新V6）大模型体系，通过多模态长思维链训练、全局记忆、强化学习的技术突破，形成领先的多模态推理能力，并突破成本边界。
@@ -53,7 +53,7 @@ body_sha: 3e1a86d431a9
 
 ![企业微信截图_20250411091228.png](https://oss.sensetime.com/9537afc3f3331ba2c19a1a032d164188/%E4%BC%81%E4%B8%9A%E5%BE%AE%E4%BF%A1%E6%88%AA%E5%9B%BE_20250411091228.png)
 
-您的浏览器不支持 video 标签。
+[观看原文视频 1](https://oss.sensetime.com/5b0d94b6cb712572c31139baf7a64e69/%E4%BF%9D%E9%99%A9%E7%90%86%E8%B5%94.mp4)
 
 小额理赔虽然金额小但往往耗费时间长（3-7天），而交给「日日新 V6」，它能自己检测到风险提示，自己交叉验证，最后再给到用户非常细节、多维的结论，完成模型到客户使用的最后一公里
 
@@ -65,7 +65,7 @@ body_sha: 3e1a86d431a9
 
 基于强大的理解能力，「日日新 V6」还可以对视频的精彩内容进行智能剪辑输出，帮助用户保留珍贵瞬间。
 
-您的浏览器不支持 video 标签。
+[观看原文视频 2](https://oss.sensetime.com/7e39ddb2b8b5f4fd77eca82bfe018206/%E6%B8%B8%E6%88%8F%E5%89%AA%E8%BE%91.mov)
 
 针对一段《黑神话》游戏录屏，游戏玩家们日常积累的游戏录制、实况，输入「日日新 V6」理解精彩内容和值得记录的时间，剪辑出高光时刻，同时可自定义生成解说文案，帮助分享游玩经验和游戏内的精彩操作
 
@@ -77,7 +77,7 @@ body_sha: 3e1a86d431a9
 
 以翻译点读场景为例，「SenseNova V6 Omni」让用户通过手指就能实现精准位置的空间交互，并精准理解局部信息与全局信息的关系，带来更符合人类自然直观的指读交互体验。
 
-您的浏览器不支持 video 标签。
+[观看原文视频 3](https://oss.sensetime.com/a91813b4e6bf472748dc14ae76ff221e/%E6%89%8B%E6%8C%87%E7%82%B9%E8%AF%BB.mp4)
 
 「SenseNova V6 Omni」拥有更像人的感知和表达能力、情感理解能力，并已在具身智能等领域实现多行业、多场景落地，成为国内首个商业化的全模态实时交互模型。
 
@@ -86,9 +86,3 @@ body_sha: 3e1a86d431a9
 整合日日新SenseNova V6全部能力，商汤商量也迎来全面升级，并推出全新商量APP。用户通过一个入口，即可体验文字、图像、视频等多种模态流式交互体验。
 
 商量APP已启动内测，目前「日日新 V6」的能力可在商量Web端体验：[商量 - AI生活小帮手](https://chat.sensetime.com/)。
-
-#新闻#SenseTime
-
-## 更多资讯
-
-[**从大国外交现场到城市公共空间，商汤科技亮相APEC领导人会议周**2026/11/20](https://www.sensetime.com/cn/news/sensetime-apec-leaders-week-20261120-1525)[**商汤小浣熊·金融版正式推出，深化AI在金融行业的场景化应用**2026/11/19](https://www.sensetime.com/cn/news/sensetime-raccoon-finance-20261119-1522)[**SenseNova U1 Pro 获 Design Arena 双榜中国第一、全球第六**2026/11/19](https://www.sensetime.com/cn/news/sensenova-u1-pro-design-arena-20261119-1414)

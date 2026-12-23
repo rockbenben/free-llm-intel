@@ -8,9 +8,8 @@ lang: en
 captured: 2026-11-11
 extractor: readability-v1
 status: ok
-body_sha: ffdf2fb8b618
+body_sha: edc518d8a7d1
 ---
-
 
 # BotPsy: On-Device Personal Assistant with a Sub-Billion-Parameter Agentic Language Model
 
@@ -246,20 +245,12 @@ BotPsy has been primarily trained and tested in English, which is the recommende
 - ⁹ IFEval, IFBench: prompt-level strict accuracy.
 - ¹⁰ Multi-IF: average of 3 runs.
 
-More from this author
 
-## QVAC TranscribePsy: State-of-the-Art On-Device Multilingual Speech Recognition
 
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/68d540a9b913fd49b5e41e0b/ooEaWBPmchmGPmfjyAXEr.png)
 
-8
 
-October 14, 2026
 
-## QVAC Genesis III: A Large-Scale, High-Quality Open Synthetic STEM Corpus for Efficient Language Model Pre-Training
 
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/68d540a9b913fd49b5e41e0b/ooEaWBPmchmGPmfjyAXEr.png)
 
-September 23, 2026
 
 ### Community

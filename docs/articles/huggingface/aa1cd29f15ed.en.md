@@ -8,23 +8,10 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 6a920304f29e
+body_sha: e1ee10f57064
 ---
 
 # Introducing Multimodal TextImage Augmentation for Document Images
-
-					August 6, 2024
-
-
-
-
-
-
-
-
-
-
-
 
 In this blog post, we provide a tutorial on how to use a new data augmentation technique for document images, developed in collaboration with Albumentations AI.
 
@@ -124,7 +111,7 @@ def prepare_metadata(page: dict, image_height: int, image_width: int) -> list:
             "bbox": [left, top, left + width_norm, top + height_norm],
             "text": text
         })
-    
+
     return metadata
 
 image_height, image_width = image.shape[:2]
@@ -179,7 +166,7 @@ visualize(transformed["image"])
 
 [![image/png](https://cdn-uploads.huggingface.co/production/uploads/640e21ef3c82bd463ee5a76d/-mDto1DdKHJXmzG2j9RzR.png)](https://cdn-uploads.huggingface.co/production/uploads/640e21ef3c82bd463ee5a76d/-mDto1DdKHJXmzG2j9RzR.png)
 
-# How to get the altered text?
+## How to get the altered text?
 
 To extract the information on the bounding box indices where text was altered, along with the corresponding transformed text data run the following cell. This data can be used effectively for training models to recognize and process text changes in images.
 
@@ -203,7 +190,7 @@ transformed['overlay_data']
   'original_text': 'Brands recognize the importance of a generics ADF guidance to ensure',
   'bbox_index': 23,
   'font_color': 'red'}]
-  
+
 ```
 
 ## Synthetic Data Generation
@@ -249,13 +236,3 @@ For detailed parameters and use case illustrations, refer to the [Albumentations
 ```
 
 ### Community
-
-
-
-
-
-
-
-
-
-## Datasets mentioned in this article 2

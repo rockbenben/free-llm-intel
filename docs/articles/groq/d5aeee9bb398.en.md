@@ -1,17 +1,15 @@
 ---
 vendor: groq
 title: Python SDK v1.2.0 and TypeScript SDK v1.1.2
-original_title: 
-url: https://console.groq.com/docs/changelog.md
+original_title:
+url: https://console.groq.com/docs/changelog.md#python-sdk-v120-and-typescript-sdk-v112
 date: 2026-04-18
 lang: en
 captured: 2026-10-08
 extractor: readability-v1
 status: ok
-body_sha: fd0f2c271468
+body_sha: 8df5ec3925c9
 ---
-
-### Changed[Python SDK v1.2.0 and TypeScript SDK v1.1.2](#python-sdk-v120-and-typescript-sdk-v112)
 
 Following the [v1.0.0 GA in December 2025](https://github.com/groq/groq-python/releases/tag/v1.0.0), both SDKs received a series of updates over Q1.
 
@@ -23,8 +21,5 @@ Following the [v1.0.0 GA in December 2025](https://github.com/groq/groq-python/r
 
 **TypeScript SDK** ([v1.1.2](https://github.com/groq/groq-typescript/releases/tag/v1.1.2))
 
-* **v1.1.1** — Restored streaming support in `defaultParseResponse`; fixed an abort-signal memory leak and avoided removing abort listeners too early; preserve URL params already embedded in path; pinned patched `minimatch` versions to address CVE-2026-27….
+* **v1.1.1** — Restored streaming support in `defaultParseResponse`; fixed an abort-signal memory leak and avoided removing abort listeners too early; preserve URL params already embedded in path; pinned patched `minimatch` versions to address [CVE-2026-27903](https://github.com/groq/groq-typescript/pull/252).
 * **v1.1.2** — GitHub Actions OIDC token migration; dependency updates.
-  
-  
----

@@ -9,7 +9,7 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: d572767be0be
+body_sha: 6ba986a2de4e
 ---
 
 ### [CHANGELOG.md](https://github.com/groq/groq-changelog/commit/edee777a205934fcd2ddef6cc045099ddf4c129a#diff-06572a96a58dc510037d5efa622f9bec8519bc1beab13c9f251e97e657a9d4ed)
@@ -85,3 +85,5 @@ Python SDK 已更新至 v0.26.0，TypeScript SDK 已更新至 v0.23.0。
 ## 2025-05-29 (Python SDK v0.26.0, TypeScript SDK v0.23.0)
 
 ### [CHANGED] Python SDK v0.26.0, TypeScript SDK v0.23.0
+
+*原文说明：此提交中有一处 SDK 版本标题与其说明文字的版本号不一致，均按原文保留。*

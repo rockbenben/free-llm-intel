@@ -9,7 +9,7 @@ captured: 2026-11-03
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 36f3f7adb78b
+body_sha: 7fa4b40cad9b
 ---
 
 Message threads 现已在 Claude Platform 上开放 public beta。有了 message threads，agents 不再需要在每一轮重新发送完整的对话历史，从而降低了长时间运行会话的延迟。
@@ -32,60 +32,4 @@ message threads 最适合那些在意延迟的活跃会话，包括：
 
 ### 开始使用
 
-message threads 现已在原生 Claude Platform 上开放 public beta，同时也支持 Claude Platform on AWS、Claude in Microsoft Foundry，以及 Claude Models on Google Cloud（Anthropic 托管）。适用标准的 Claude token 费率和现有的限流。请查阅[文档](http://platform.claude.com/docs/en/build-with-claude/message-threads)开始使用。
-
-文章
-
-2026 年 10 月 28 日
-
-### Claude Enterprise 的智能报告、调研与群组预算池化
-
-在许多组织里，成员们已经找到了 Claude 能够释放出来的独特工作。下一步是把这种工作扩展到每一个团队。
-
-Claude Enterprise
-
-文章
-
-2026 年 10 月 28 日
-
-### IDC 把 Quanta 接入 Claude，并在全公司采用 Claude
-
-IDC 已把 Claude 集成进自己的 Quanta 平台，并在自身业务中全面铺开了 Claude
-
-Claude Cowork
-
-Claude Code
-
-还有 1 个
-
-：Claude Enterprise
-
-Claude Enterprise
-
-文章
-
-2026 年 10 月 28 日
-
-### 推出面向法律工作的 artifacts
-
-Claude for Legal 如今加入了开箱即用的法律工作 artifacts，团队可以结合自己的数据和连接器加以调整，并在整个业务中共享。
-
-Claude Enterprise
-
-文章
-
-2026 年 10 月 27 日
-
-### Claude for Financial Advisors
-
-理财顾问如今可以把 Claude 连到他们依赖的托管机构、投资组合平台、CRM 和规划工具上，此外还有针对理财顾问日常工作定制的新 skills。
-
-## 用 Claude 变革你的组织运作方式
-
-[查看定价](https://claude.com/pricing#api)[联系销售](https://claude.com/contact-sales)
-
-### 订阅开发者通讯
-
-产品更新、操作指南、社区亮点，以及更多内容。每月送达你的收件箱。
-
-如果你希望接收我们每月的开发者通讯，请提供你的电子邮箱地址。你可以随时退订。
+message threads 现已在原生 Claude Platform 上开放 public beta，同时也支持 Claude Platform on AWS、Claude in Microsoft Foundry，以及 [Claude Models on Google Cloud（Anthropic 托管）](https://claude.com/resources/articles/claude-models-on-google-cloud-anthropic-managed)。适用标准的 Claude token 费率和现有的限流。请查阅[文档](https://platform.claude.com/docs/en/build-with-claude/message-threads)开始使用。

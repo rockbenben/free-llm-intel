@@ -1,21 +1,15 @@
 ---
 vendor: cohere
-title: Video intelligence: Make every moment in your video library searchableIntroducing precise, timestamped video retrieval for enterprise search and AI agents.
-original_title: Video intelligence: Make every moment in your video library searchableIntroducing precise, timestamped video retrieval for enterprise search and AI agents.
+title: Video intelligence: Make every moment in your video library searchable
+original_title: Video intelligence: Make every moment in your video library searchable
 url: https://cohere.com/blog/video-intelligence-preview
 date: 2026-11-16
 lang: en
 captured: 2026-11-17
 extractor: readability-v1
 status: ok
-body_sha: d49da4f67776
+body_sha: 931a20fa8c06
 ---
-
-Nov 16, 2026
-
-4 minute read
-
-# Video intelligence: Make every moment in your video library searchable
 
 Introducing precise, timestamped video retrieval for enterprise search and AI agents.
 
@@ -28,6 +22,8 @@ Today, we're introducing Video Intelligence in [Compass](https://www.cohere.com/
 Compass understands both what's said and what's shown on screen. Instead of returning an hour-long recording, it retrieves the exact moment that answers a question, with a timestamped clip, transcript and visual description.
 
 **We're now recruiting design partners. [Register your interest](https://cohere.com/blog/video-intelligence-preview#form).**
+
+[Watch the original video demo](https://player.mux.com/watch/grMzLab3VucvV7mcar02aTfltt8b75EirfENV4UbExDw)
 
 ### Search for moments, not just files
 
@@ -45,6 +41,8 @@ Compass makes video searchable by **meaning**, **context** and **precise moments
 
 ### From raw footage to discoverable intelligence
 
+![Diagram showing how Compass indexes and searches video alongside documents, connecting multiple file types to a unified, permission-governed search experience.](https://cdn.sanity.io/images/rjtqmwfu/web3-prod/0172105b9bdb3830348fadce53ec99b5549d2612-5760x3240.png?auto=format&fit=max&q=80&w=800)
+
 *A single search returns the exact moment in a recording alongside the matching page, slide and sheet from related documents, all drawn from one index that respects what each user is allowed to see.*
 
 Finding the right moment in a video is only part of the challenge. AI applications also need to retrieve that information, verify its source and use it alongside other enterprise knowledge.
@@ -55,6 +53,8 @@ Compass brings video into the same retrieval system as documents, with the preci
 - **Video and documents in one search**: Applications and AI agents can retrieve relevant footage alongside documents, bringing video into enterprise search, RAG and agentic workflows.
 - **Evidence you can verify**: Every result links back to the original footage, with timestamps, transcripts and visual descriptions so users can check the source.
 - **Built for enterprise requirements**: Permission-aware retrieval ensures users only access authorized content, while configurable fields, model choices and deployment options let organizations adapt the solution to their needs.
+
+[Watch the original video demo](https://player.mux.com/watch/7CyUqXaqvheRIqK5m3Y1pJZuv1GoY7n962QiajJFYPA)
 
 *Connect your agent to the Compass MCP server so it can reason over what's shown on screen, such as slides, charts and demonstrations, not just what's said.*
 
@@ -70,6 +70,8 @@ Compass makes video accessible to AI applications, including retrieval-augmented
 
 **Legal and compliance**: Find statements, disclosures and other relevant moments across recorded footage. Retrieve timestamped clips with supporting transcripts and visual context, enabling reviewers to locate and verify information against the original source.
 
+[Watch the original video demo](https://player.mux.com/watch/gU01z2fXx4UTXQZOeAUs25iIHrX5erxGiKIptrtkeGdQ)
+
 *Video Intelligence turns recorded meetings into a searchable record of decisions, returning just the minute where something was agreed so anyone can check it against the source.*
 
 ### Strong retrieval performance across enterprise video
@@ -81,6 +83,8 @@ Compass ranks first on average, with an nDCG@10 (how accurately the top ten sear
 - **Public benchmarks**: 2.4 points ahead of Amazon Nova Multimodal Embeddings, averaged across six widely used open-source moment and video retrieval benchmarks.
 - **Sports**: 5.1 points ahead of Gemini Embedding 2 on soccer broadcast footage, where queries look for specific players, teams, and plays.
 - **Enterprise knowledge**: 2.0 points ahead of Qwen3-VL-Embedding-8B on business meetings, lectures, and workplace-safety training.
+
+![Comparison table showing Cohere Video Intelligence leading video retrieval accuracy across 11 benchmarks, with an average score of 0.69 against seven competing models.](https://cdn.sanity.io/images/rjtqmwfu/web3-prod/3aec1ed940c70ff606df0b058aba7279dab15173-7680x6720.png?auto=format&fit=max&q=80&w=800)
 
 *Cohere Video Intelligence ranks first across our evaluation suite. Scores are nDCG@10 over 11,133 queries across 11 datasets, including open-source public benchmarks (six datasets), enterprise knowledge (meetings, lectures and safety training; three datasets) and sports (two soccer broadcast datasets).*
 
@@ -99,9 +103,3 @@ By [Luke Ross](https://cohere.com/blog/authors/luke-ross), [Dennis Zhao](https:/
 - **Test it on your video library.** Evaluate performance using your own content, queries, and use cases.
 - **Work directly with our experts.** Get hands-on support from Cohere’s AI search team.
 - **Shape the product roadmap.** Influence future capabilities based on your organization’s needs and experience.
-
-## Read this next
-
-- [Cohere Expands Its Sovereign AI Platform with AISLE and cubic](https://cohere.com/blog/cohere-expands-its-sovereign-ai-platform-with-aisle-and-cubic)
-- [Welcoming Jaya Baloo as Cohere's First CISO](https://cohere.com/blog/cohere-welcomes-jaya-baloo-as-first-ciso)
-- [Embed 5 and Rerank 5 now on OpenRouter](https://cohere.com/blog/embed-rerank-5-openrouter)

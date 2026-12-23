@@ -9,7 +9,7 @@ captured: 2026-10-10
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: be548b46e926
+body_sha: fb134a002813
 ---
 
 # 把来源弄对，而不只是把事实弄对：面向 MCP Agent 的 source-aware 校验
@@ -100,27 +100,16 @@ ProvenanceGuard 还以海报形式在 [UC Berkeley 举办的 Agentic AI Summit 2
 
 想要完整的技术细节吗——包括路由与 NLI 的推导、校准的消融实验、多来源的压力切片，以及完整的结果表格？请在 [Hugging Face](https://huggingface.co/papers/2606.18037) 上阅读完整论文，或者联系我们团队，聊聊把 source-aware 校验用到你自己的 agent 上。
 
-## 本文提及的模型 2
 
-## 本文提及的论文 1
 
-该作者的更多内容
 
-## 像物理学家一样剪枝 LLM：把 Block 移除当作 Ising 优化问题
 
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6835694d56d5a69517655698/C3QUBARPGF4kbzJzZaT29.png)
 
-34
 
-September 21, 2026
 
-## 为谁做安全？拒绝某个主题中恰当的那部分，而不是整个主题
 
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6835694d56d5a69517655698/C3QUBARPGF4kbzJzZaT29.png)
 
-31
 
-September 8, 2026
 
 ### 社区
 
@@ -183,11 +172,3 @@ ander-alvarez
 .
 
 在此轻点或粘贴即可上传图片
-
-
-
-
-
-## 本文提及的模型 2
-
-## 本文提及的论文 1

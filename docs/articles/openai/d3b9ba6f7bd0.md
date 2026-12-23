@@ -9,7 +9,7 @@ captured: 2026-10-28
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: 398569696123
+body_sha: 97420d1695b4
 ---
 
 2026年10月16日
@@ -20,14 +20,13 @@ body_sha: 398569696123
 
 [联系销售团队](https://openai.com/zh-Hans-CN/contact-sales/)
 
-公司规模: 企业
+公司规模: 大型企业
 
 区域: 拉丁美洲
 
 行业: 旅行
 
 产品: ChatGPT, API, Codex
-
 
 ## 一种全新的计算方式，而不只是新工具
 
@@ -143,3 +142,7 @@ Localiza 希望将 AI 置于未来体验和流程的核心，无论是完成工�
 全球已有超过 100 万家企业借助 OpenAI 取得切实成果。
 
 [联系销售团队](https://openai.com/zh-Hans-CN/contact-sales/)
+
+## 原文视频
+
+[Localiza 客户案例视频。](https://player.vimeo.com/video/1236654479?h=e7d1fefdfa)

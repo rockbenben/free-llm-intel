@@ -9,18 +9,18 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: 6ba302cc432e
+body_sha: c58e6a462d2f
 ---
 
 2025年11月26日
 
-公司
+[公司](https://openai.com/news/company-announcements/)
 
-安全防护
+[安全防护](https://openai.com/news/security/)
 
 # 关于最近 Mixpanel 安全事件的必知事项
 
-***2025 年 12 月 19 日澄清：****我们将更新博客，进一步说明受影响用户的范围。原博客称受影响的是“API 用户”，现补充说明：“这也影响到少量提交过帮助中心工单，或曾登录 *[*platform.openai.com*](http://platform.openai.com)* 的 ChatGPT 用户。”这些受影响的用户已在最初联系用户时同步完成识别并通知。除上述澄清外，我们对本次事件的认知（包括涉及的信息类型）没有变化。*
+**2025 年 12 月 19 日澄清：** 我们将更新博客，进一步说明受影响用户的范围。原博客称受影响的是“API 用户”，现补充说明：“这也影响到少量提交过帮助中心工单，或曾登录 [platform.openai.com](http://platform.openai.com) 的 ChatGPT 用户。”这些受影响的用户已在最初联系用户时同步完成识别并通知。除上述澄清外，我们对本次事件的认知（包括涉及的信息类型）没有变化。
 
 透明度对我们至关重要，因此我们想向你告知数据分析提供商 Mixpanel 近期发生的一起安全事件。该公司曾是 OpenAI 的合作伙伴，为我们的 API 产品 ([platform.openai.com](https://platform.openai.com)) 前端界面提供网络分析服务。
 
@@ -64,6 +64,7 @@ body_sha: 6ba302cc432e
 
 我们产品的安全与隐私至关重要，我们始终致力于保护你的信息，并在问题出现时透明沟通。感谢你一直以来对我们的信任。
 
+OpenAI
 
 **常见问题解答**
 
@@ -114,5 +115,3 @@ body_sha: 6ba302cc432e
 **如果我有问题，可以找谁联系？**
 
 - 如果你有任何问题、疑虑或安全问题，可通过 [mixpanelincident@openai.com⁠](mailto:mixpanelincident@openai.com) 联系我们的支持团队。
-
-- [2025 年](https://openai.com/news/?tags=2025)

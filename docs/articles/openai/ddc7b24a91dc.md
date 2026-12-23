@@ -9,9 +9,8 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: 9b0ba4ddbc04
+body_sha: 06632ca2edd0
 ---
-
 
 2026年6月12日
 
@@ -19,26 +18,15 @@ body_sha: 9b0ba4ddbc04
 
 Preply 使用 OpenAI 推出 AI 生成的课程摘要，提供个性化反馈和语言学习练习。
 
+[联系销售团队](https://openai.com/zh-Hans-CN/contact-sales/)
 
+产品: ChatGPT, API, Codex
 
-ChatGPT, API, Codex
+公司规模: 中型企业
 
-公司规模:
+区域: 全球
 
-中型企业
-
-区域:
-
-全球
-
-行业:
-
-
-
-
-
-
-科技, 教育
+行业: 科技, 教育
 
 成果
 
@@ -63,7 +51,6 @@ Preply 员工中的 ChatGPT 周活跃使用率
 4.7/5
 
 Lesson Insights 的满意度评分
-
 
 [Preply](https://preply.com/) 是全球最大的在线语言学习市场，将超过 100,000 名专业导师与 180 多个国家/地区的学习者连接起来。通过覆盖 90 多种语言的个性化一对一教学，Preply 的使命是让任何人在任何地方都能获得高质量的语言教育。
 
@@ -184,6 +171,14 @@ AI 也正在改变 Preply 内部构建产品的方式。随着智能体式开发
 
 Preply 相信，未来不是人类或 AI 二选一。而是由人类主导、由 AI 赋能。
 
-## 开启办公新时代
+## 迈入工作新时代
 
-全球逾百万家企业正通过 OpenAI 获得切实收益。
+全球已有超过 100 万家企业借助 OpenAI 取得切实成果。
+
+[联系销售团队](https://openai.com/zh-Hans-CN/contact-sales/)
+
+## 原文视频
+
+[介绍 Preply 如何结合 AI 与真人导师，大规模实现个性化语言学习的视频。](https://player.vimeo.com/video/1200070944?h=fa8432df7e)
+
+[演示视频展示桌面端的 Preply Lesson Insights。](https://player.vimeo.com/video/1200298370?h=54d1dac5f8)

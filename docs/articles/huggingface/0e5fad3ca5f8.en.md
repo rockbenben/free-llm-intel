@@ -8,9 +8,8 @@ lang: en
 captured: 2026-10-23
 extractor: readability-v1
 status: ok
-body_sha: 53d4dbbd51b8
+body_sha: 8e82e6324302
 ---
-
 
 # Ensemble forecasting with IBM Granite time-series models
 
@@ -223,36 +222,15 @@ Load the default recipe to get median and quantile forecasts from all four Grani
 - [Forecast combinations: an over 50-year review](https://arxiv.org/abs/2205.04216)
 - [Smith and Wallis (2009), A Simple Explanation of the Forecast Combination Puzzle](https://doi.org/10.1111/j.1468-0084.2008.00541.x)
 
-## Models mentioned in this article 5
 
-## Spaces mentioned in this article 1
 
-More from this author
 
-## ALTK-Evolve: How learned memory tops the τ²-bench leaderboard on customer service tasks without a frontier model
 
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/637bfdf60dc13843b468ac20/npxapKcW-cXX3J2JBl2vY.png)
 
-25
 
-October 20, 2026
 
-## Your Agent Aced the Task. Will It Do It Again?
 
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/637bfdf60dc13843b468ac20/npxapKcW-cXX3J2JBl2vY.png)
 
-122
 
-September 15, 2026
 
 ### Community
-
-
-
-
-
-
-
-## Models mentioned in this article 5
-
-## Spaces mentioned in this article 1

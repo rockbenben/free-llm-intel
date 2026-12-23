@@ -8,19 +8,14 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 4426e3bb9b80
+body_sha: b1f1285b4339
 ---
 
+SpaceXSI has signed an agreement with Anthropic to provide access to Colossus I.
 
-May 6, 2026
+SpaceXSI has signed an agreement with Anthropic to provide access to Colossus I, one of the world’s largest and fastest-deployed AI supercomputers.
 
-# New Compute Partnership with Anthropic
-
-SpaceXAI has signed an agreement with Anthropic to provide access to Colossus 1.
-
-SpaceXAI has signed an agreement with Anthropic to provide access to Colossus 1, one of the world’s largest and fastest-deployed AI supercomputers.
-
-Built from the ground up in record time, Colossus delivers unprecedented scale for AI training, fine-tuning, inference, and high-performance computing workloads. Colossus 1 features over 220,000 NVIDIA GPUs, including dense deployments of H100, H200, and next-generation GB200 accelerators. The cluster delivers extreme parallel performance for large language models, multimodal systems, scientific simulations, and generative AI at frontier scale.
+Built from the ground up in record time, Colossus delivers unprecedented scale for AI training, fine-tuning, inference, and high-performance computing workloads. Colossus I features over 220,000 NVIDIA GPUs, including dense deployments of H100, H200, and next-generation GB200 accelerators. The cluster delivers extreme parallel performance for large language models, multimodal systems, scientific simulations, and generative AI at frontier scale.
 
 Anthropic plans to use this additional compute to directly improve capacity for Claude Pro and Claude Max subscribers.
 

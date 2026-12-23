@@ -9,17 +9,16 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: 7191b24e97a6
+body_sha: f0f87c9f2d8e
 ---
 
 2026年8月28日
 
-公司
+[公司](https://openai.com/news/company-announcements/)
 
 # 助力泰国新一代 AI 初创企业
 
 OpenAI 与泰国高等教育、科学、研究与创新部推出为期八周的加速计划，帮助初创企业将前景可期的创意转化为可投入实际应用的产品。
-
 
 今天，OpenAI 与泰国高等教育、科学、研究与创新部（MHESI）在曼谷宣布推出一项新的加速计划，帮助泰国初创企业将前景可期的原型转化为可投入实际应用并实现增长的产品。
 
@@ -42,6 +41,8 @@ OpenAI x MHESI AI 加速计划汇聚了十家深耕医疗、健康管理和教�
 这两个领域都是泰国长期发展的核心，也非常适合采用融合 AI 与深厚本地知识的解决方案。人口老龄化正在推高对医疗保健、疾病预防和独立生活新方案的需求。与此同时，提升学习成效，并为日益数字化的经济做好准备，将是泰国保持未来竞争力的关键。
 
 参与计划的十家初创企业分别是 CARIVA、Wello Food、Dietz、Precisionize、FitSloth、Curico、insKru、Floaino、EasyKids Robotics 和 Globish。这批企业由 NIA、泰国教育部和 MHESI 创新网络共同选出，其中包括今年早些时候参加 AIAT × OpenAI Codex 曼谷黑客松的团队。
+
+![参与 OpenAI x MHESI AI 加速计划的十家初创企业标志：CARIVA、Wello Food、Dietz、Precisionize、FitSloth、Curico、insKru、Floaino、EasyKids Robotics 和 Globish。](https://images.ctfassets.net/kftzwdyauwt9/3JzjypmfXlDy9BEZ00B13M/25c1348c7b64f90f54034e4053aebcd5/Codex_Image_Aug_27__2026__09_24_45_PM.png?w=3840&q=90&fm=webp)
 
 每家公司都专注于解决一个具体问题。加速计划将帮助各团队把自身领域知识与前沿 AI 能力相结合，打造立足于泰国各地民众和组织实际需求的产品。
 
@@ -88,5 +89,3 @@ Curico 计划在成果展示日之前，于曼谷市政府下属的托育中心�
 此次活动将汇聚投资者、政府机构、高校、医院、学校、潜在客户及其他组织，帮助成功的原型转化为可持续实施的产品。
 
 首批成员的加入，是一项长期行动的开端。我们希望通过汇聚政府、高校、初创企业、投资者和技术合作伙伴，建立一套可复制的模式，帮助泰国创始人打造可信赖的 AI 产品，并将泰国开发的解决方案推向世界。
-
-- [2026 年](https://openai.com/news/?tags=2026)

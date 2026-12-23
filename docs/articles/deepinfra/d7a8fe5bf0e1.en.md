@@ -1,515 +1,281 @@
 ---
 vendor: deepinfra
-title: DeepSeek V4.1 Flash API: Speed, Latency & Cost
-original_title: 
+title: DeepSeek V4.1 Flash 1017 API Benchmarks: Speed, Latency & Cost
+original_title: DeepSeek V4.1 Flash 1017 API Benchmarks: Speed, Latency & Cost
 url: https://deepinfra.com/blog/deepseek-v4-1-flash-api-benchmarks
 date: 2026-09-30
 lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 1c55e4e1d3b8
+body_sha: 9bee5c0e580e
 ---
 
-DeepSeek V4.1 Flash API: Speed, Latency & Cost
+![DeepSeek V4.1 Flash 1017 API Benchmarks: Speed, Latency & Cost](https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/11/deepseek-v4-1-flash-api-benchmarks-1017-header.png)
 
-Published on 2026.09.30 by DeepInfra
+*Updated November 2026 for DeepSeek-V4.1-Flash-1017.*
 
-## **DeepSeek V4.1 Flash (Reasoning, Max Effort) API Review Summary**
+## DeepSeek V4.1 Flash 1017 (Reasoning, Max Effort) API Review Summary
 
-Metric
+| Metric | Value | Context |
+| --- | --- | --- |
+| Price on DeepInfra | $0.098 input / $0.294 output / $0.003 cached per 1M (51% promo; list $0.20 / $0.60 / $0.006) | Lowest input, output and blended price on Artificial Analysis at current promotional pricing |
+| Blended price on DeepInfra (7:2:1) | $0.05 per 1M | Next lowest: Wafer $0.08 |
+| Cost per Intelligence Index task | $0.19 on DeepInfra | Lowest on Artificial Analysis; $0.60 on DeepSeek’s own API |
+| Error rate on DeepInfra | 0.0% | Over Artificial Analysis’s measurement window |
+| Intelligence | 33 (Artificial Analysis Intelligence Index v5.0.1) | #2 of 29 open-weights models of similar size; class median 23 |
+| Output speed | 87.4–877.2 t/s across endpoints | 122.4 t/s on DeepInfra |
+| Time to first answer token | 7.92–91.49 s across endpoints | 60.00 s on DeepInfra |
+| Verbosity | 174M output tokens to run the Intelligence Index | Class median 104M |
+| Context window | 1,048,576 tokens | About 1,500 A4 pages; up to 393,216 output tokens on DeepInfra |
+| Modalities | Text + image input; text output |  |
+| Open weights / license | MIT | Commercial use allowed |
+| Model size | 552B MoE backbone; 8B active in prefill, 16B in decode | Unchanged from the September release |
+| Release | October 17, 2026 (1017 update) | Original V4.1 Flash: September 10, 2026 |
+| API providers benchmarked | 23 endpoints from 19 providers | Artificial Analysis, pulled 2026-11-17 |
 
-Value
+*Pricing as of 2026-11-17. Artificial Analysis data pulled 2026-11-17 for “DeepSeek V4.1 Flash 1017 (Max)”.*
 
-Context
+DeepSeek-V4.1-Flash-1017 is DeepSeek’s October update to V4.1 Flash. DeepSeek calls it “a minor update … delivering substantial improvements across reasoning, coding, agentic tasks, and visual benchmarks”, with shorter task execution and output, and describes it as “a Pareto improvement in performance and cost”. The architecture and weight layout are unchanged; the gains come from training. DeepSeek’s own API now serves 1017 under the `deepseek-flash` model name, and its legacy V4-Flash names route to it as well.
 
-Intelligence
+DeepInfra is now serving the 1017 release. This guide covers what changed, how the model scores on independent benchmarks, and how the 23 benchmarked API endpoints compare on price, cost per task, speed and latency.
 
-40 (Artificial Analysis Intelligence Index)
+## Model Summary
 
-Well above median for comparable open-weight models (median: 18)
+[DeepSeek-V4.1-Flash-1017](https://deepinfra.com/deepseek-ai/DeepSeek-V4.1-Flash-1017) is a multimodal Mixture-of-Experts model with a 552B-parameter backbone and a 1M-token context window. It reads text and images and writes text.
 
-Speed
+It uses DeepSeek’s Causal Encoder-Decoder design: a 20-layer causal encoder followed by a 20-layer decoder, which lets the model activate 8B parameters while processing input and 16B while generating output.
 
-211.5-545.6 output tokens/sec
+### Highlights
 
-Notably fast; median: 68.9 t/s
+- **Lowest price on Artificial Analysis at current promotional pricing:** $0.098 input and $0.294 output per 1M tokens on DeepInfra, and the lowest cost per Intelligence Index task ($0.19).
+- **Below DeepSeek’s own off-peak rate:** DeepInfra’s promotional input and output prices are under DeepSeek’s off-peak prices ($0.15 / $0.60) at every hour of the day.
+- **Strong independent score:** 33 on the Artificial Analysis Intelligence Index v5.0.1, #2 of 29 open-weights models of its size.
+- **1M-token context** with up to 393,216 output tokens on DeepInfra.
+- **Native multimodal input** through DeepSeek’s ViT vision encoder.
+- **Efficient memory use:** sparse CSA2 attention with an FP4 KV cache takes the global KV cache to about 890 bytes per token, roughly a quarter of DeepSeek V4 Flash’s.
+- **MIT-licensed open weights.**
 
-Latency (TTFT)
+## What Changed in 1017
 
-1.19s-5.28s (varies by provider)
+DeepSeek’s 1017 model card compares the update with the September release and with other frontier models. All figures are vendor-reported, run at maximum reasoning effort.
 
-Competitive; median: 2.32s
+| Benchmark | V4.1 Flash 1017 | V4.1 Flash (Sept) | Kimi K3 | GLM-5.3 | GPT-5.6 Sol | Opus 5 |
+| --- | --- | --- | --- | --- | --- | --- |
+| HLE (no tools) | 42.6 | 36.8 | 43.5 | 42.0† | 44.5 | 56.3 |
+| Terminal-Bench 4.0 | 42.3 | 31.2 | 12.6 | 37.9 | 39.9 | 51.8 |
+| DeepSWE v1.1 | **77.0** | 74.2 | 67.5 | 66.9 | 73.0 | 74.0 |
+| ProgramBench | 29.1 | 20.3 | 17.5 | 19.0 | 23.0 | 37.0 |
+| NL2Repo-Bench | 68.2 | 65.4 | 58.0 | 58.0 | 56.8 | 75.3 |
+| Automation-Bench v1.0.6 | **60.5** | 54.8 | 46.7 | 48.8 | 45.8 | 50.3 |
+| Agents’ Last Exam | **35.4** | 31.8 | 27.6 | 28.5 | 26.7 | 28.6 |
+| Apex Bench v1.1 | **72.1** | 64.6 | 47.8 | 56.6 | 54.3 | 65.8 |
+| Chartography (with tools) | 83.0 | 78.9 | 68.1 | — | 79.9 | 84.0 |
+| BabyVision (with tools) | 92.5 | 89.6 | 85.7 | — | 88.9 | 94.1 |
+| ZeroBench-main (with tools) | 51.0 | 49.0 | 41.0 | — | 53.0 | 52.0 |
 
-Price (DeepSeek API)
+*† text-only HLE subset. Source: [DeepSeek-V4.1-Flash-1017 model card](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017).*
 
-$0.30/1M input, $1.20/1M output (peak)
+1017 improves on the September release on every row. The biggest gain is Terminal-Bench 4.0 (+11.1 points, 31.2 → 42.3), followed by ProgramBench (+8.8) and Apex Bench (+7.5); the smallest is ZeroBench (+2.0). It has the top score in the table on DeepSWE, Automation-Bench, Agents’ Last Exam and Apex Bench. Opus 5 leads on HLE, Terminal-Bench 4.0, ProgramBench, NL2Repo, Chartography and BabyVision, and GPT-5.6 Sol leads on ZeroBench.
 
-Cache discount: 98%
+## Reasoning Capabilities
 
-Cost per Intelligence Index task
+### Reasoning Effort
 
-$0.27
+DeepSeek’s native control is a continuous reasoning effort from 1 to 100, and its published results use the maximum. On DeepInfra, `reasoning_effort` is a string: `none`, `minimal`, `low`, `medium`, `high`, `xhigh` or `max`. `"none"` turns thinking off. Artificial Analysis benchmarks the model at max effort.
 
-Verbosity
+### Intelligence
 
-250M output tokens during eval
+DeepSeek V4.1 Flash 1017 (Max) scores 33 on the [Artificial Analysis Intelligence Index v5.0.1](https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017), #2 of 29 open-weights models of similar size (class median 23). Only Kimi K3.1 Pro (46) scores higher in that group. Scores from earlier index versions use a different scale and aren’t comparable.
 
-High vs median: 140M
+On LiveBench 2.0 (November 6, 2026 table), 1017 scores 80.4 on coding and 38.8 on long-horizon agentic tasks, with 89.1 on reasoning and 79.5 on data analysis.
 
-Context window
+## Performance Metrics
 
-1M tokens
+### Speed
 
-~1,500 A4 pages
+Output speed ranges from 87.4 to 877.2 tokens per second across the 23 endpoints. The fastest are premium tiers: Baseten (FAST) at 877.2 t/s and LithosAI (ULTRA CHAT) at 855.4 t/s. At the common $0.30 / $1.20 price, DigitalOcean (271.2 t/s) and Parasail (232.4 t/s) lead; at a budget price, Bitdeer AI reaches 352.8 t/s at $0.144 / $0.576.
 
-Modalities
+### Latency
 
-Text + image input; text output
+Because the model reasons before it answers, time to first answer token matters more than time to first token. Time to first token ranges from 0.40 to 2.54 seconds across endpoints, while time to first answer token ranges from 7.92 seconds (LithosAI ULTRA CHAT) to 91.49 seconds.
 
-Open weights / License
+### Token Use
 
-Open weights, MIT license
+The model is verbose: Artificial Analysis counted 174M output tokens to run its Intelligence Index, against a class median of 104M. DeepSeek says 1017 shortens output relative to the September release but doesn’t quantify it. Reasoning tokens bill as output, so the output price drives most of the cost.
 
-Commercial use allowed
+## Cost
 
-Model size
+### Pricing on DeepInfra
 
-552B total parameters, 8-16B active (MoE)
+| Tier | Input / 1M | Output / 1M | Cached input / 1M |
+| --- | --- | --- | --- |
+| Standard, promotional (51% off) | **$0.098** | **$0.294** | **$0.003** |
+| Standard, list | $0.20 | $0.60 | $0.006 |
+| [Flex](https://deepinfra.com/blog/flex-service-tier) (0.8×, on promo) | $0.0784 | $0.2352 | $0.0024 |
+| Priority (1.5×, on promo) | $0.147 | $0.441 | $0.0044 |
 
-Release
+*Pricing as of 2026-11-17. The promotion has no published end date; budget against list price if you plan far ahead.*
+
+Flex is opt-in with `"service_tier": "flex"`: a request waits up to 10 minutes for capacity, then returns HTTP 429, and a rejected request isn’t charged. At Artificial Analysis’s 7:2:1 weighting, Flex works out to about $0.04 per 1M blended (our calculation).
+
+### DeepSeek’s Own API
+
+DeepSeek prices `deepseek-flash` (now 1017) by time of day:
 
-September 10, 2026
+|  | DeepInfra (promo) | DeepSeek peak | DeepSeek off-peak |
+| --- | --- | --- | --- |
+| Input | **$0.098** | $0.30 | $0.15 |
+| Cached input | $0.003 | $0.006 | $0.003 |
+| Output | **$0.294** | $1.20 | $0.60 |
 
-Total cost to run Intelligence Index eval
+Peak hours are 01:00–04:00 and 06:00–10:00 UTC, Monday through Friday, excluding Chinese public holidays ([DeepSeek pricing](https://api-docs.deepseek.com/quick_start/pricing)). DeepInfra’s promotional output price is 51% below DeepSeek’s off-peak rate and 75.5% below its peak rate. For 100M output tokens, that is $29.40 on DeepInfra, $60 off-peak and $120 at peak on DeepSeek.
 
-$476.89
+### Cache Economics
 
-The open-weights AI landscape reached a new milestone on September 10, 2026, when DeepSeek released V4.1 Flash, a model that challenges the assumption that frontier-class intelligence requires proprietary infrastructure. The Chinese AI company that made waves at the start of 2025 with its low cost reasoning model has just released DeepSeek-V4.1 Flash, a model it calls smarter, faster, and more efficient.
+Cached input costs $0.003 per 1M on DeepInfra, 97% below the input rate. A system prompt or tool schema reused across agent steps costs a small fraction of a fresh prompt of the same length, which is why Artificial Analysis’s cache-heavy agentic workload produces such low per-task costs on this model.
 
-Tests by multiple parties put V4.1-Flash ahead of V4-Pro on performance, cost, speed & total runtime. DeepSeek is phasing out V4-Pro. This comprehensive guide breaks down everything developers and enterprise architects need to know: from architecture and benchmark scores to API provider comparisons and deployment considerations.
+### Cost per Task
 
-## **Model Summary**
+On Artificial Analysis’s Intelligence Index workload, DeepInfra costs **$0.19 per task**, the lowest of the 23 endpoints. The next lowest are GMI ($0.30), Wafer ($0.38) and LithosAI ($0.39); DeepSeek’s own API costs $0.60.
 
-[DeepSeek-V4.1-Flash](https://deepinfra.com/deepseek-ai/DeepSeek-V4.1-Flash) is a multimodal Mixture-of-Experts (MoE) model with 552B backbone parameters and support for contexts of up to one million tokens. The model natively processes images and text, and generates text autoregressively.
+## Openness
 
-DeepSeek-V4.1-Flash adopts a Causal Encoder-Decoder (CED) architecture: a 40-layer Transformer organized as a 20-layer causal encoder followed by a 20-layer decoder. This architectural innovation enables the model to activate fewer parameters during input processing than during output generation, dramatically improving efficiency.
+DeepSeek released V4.1 Flash on September 10, 2026 and the 1017 update on October 17, 2026, both under the MIT license. The weights are on [Hugging Face](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017), with no restrictions on commercial use, modification or redistribution.
 
-### **Highlights**
+## API Providers
 
-- **Frontier-class intelligence at Flash-tier pricing: **DeepSeek V4.1 Flash (Reasoning, Max Effort) is amongst the leading models in intelligence and reasonably priced when comparing to other open weight models of similar size.
-- **Massive context window: **Same [1M-token context](https://getdeploying.com/llms/deepseek-v4.1-flash) as its predecessor, enabling processing of entire codebases or lengthy documents
-- **Native multimodal support: **This model is the smallest in its new architecture family, which now [natively supports visual understanding](https://www.neowin.net/news/deepseek-launches-v41-flash-multimodal-reasoning-model/).
-- **MIT-licensed open weights: **Full commercial use permitted
-- **Exceptional efficiency: **DeepSeek-V4.1-Flash achieves approximately 4-fold and 437-fold reductions in KV cache size relative to DeepSeek-V4-Flash and DeepSeek-V1, respectively.
+### Available Providers
 
-## **Technical Specifications**
+Artificial Analysis benchmarks the 1017 release on 23 endpoints from 19 providers. OpenRouter lists it from more than 35 providers.
 
-### **Total Parameters**
+### API Provider Benchmarks
 
-It’s a [552B-parameter mixture-of-experts model](https://www.yottalabs.ai/post/deepseek-v4-1-flash-pricing-specs-v4-pro-routing-2026) with a new encoder-decoder architecture.
+Prices are per 1M tokens. Blended price uses Artificial Analysis’s 7:2:1 weighting of cache-hit, input and output tokens.
 
-### **Active Parameters**
+| Provider (endpoint) | Input | Output | Blended (7:2:1) | Cost per Index task | Error rate | Output speed (t/s) | Time to first answer token (s) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **DeepInfra** | **$0.098** | **$0.294** | **$0.05** | **$0.19** | **0.0%** | 122.4 | 60.00 |
+| Wafer | $0.13 | $0.50 | $0.08 | $0.38 | 4.1% | 167.7 | 44.21 |
+| Bitdeer AI | $0.144 | $0.576 | $0.09 | $1.03 | 0.0% | 352.8 | 22.55 |
+| LithosAI | $0.15 | $0.60 | $0.09 | $0.39 | 0.0% | 205.5 | 32.47 |
+| SiliconFlow | $0.15 | $0.60 | $0.09 | $0.83 | 0.0% | 87.4 | 91.49 |
+| GMI | $0.18 | $0.72 | $0.11 | $0.30 | 17.6% | 197.4 | 31.73 |
+| PrimaLabs | $0.24 | $0.96 | $0.15 | $0.56 | 4.5% | 207.2 | 36.09 |
+| Makora | $0.15 | $1.20 | $0.15 | $1.24 | 0.0% | 258.7 | 33.08 |
+| LithosAI (FAST) | $0.25 | $1.00 | $0.15 | $0.65 | 0.0% | 303.0 | 21.91 |
+| Modal | $0.25 | $1.00 | $0.15 | $0.57 | 0.0% | 185.1 | 41.75 |
+| Modular | $0.17 | $1.20 | $0.17 | $0.84 | 0.0% | 305.6 | 22.86 |
+| DigitalOcean | $0.30 | $1.20 | $0.18 | $0.45 | 0.0% | 271.2 | 31.26 |
+| Parasail | $0.30 | $1.20 | $0.18 | $0.52 | 0.0% | 232.4 | 34.48 |
+| Novita | $0.30 | $1.20 | $0.18 | $0.52 | 0.0% | 146.8 | 51.63 |
+| DeepSeek (first-party, peak) | $0.30 | $1.20 | $0.18 | $0.60 | 0.0% | 178.1 | 40.43 |
+| CoreWeave | $0.30 | $1.20 | $0.18 | $2.37 | 2.0% | 253.1 | 30.26 |
+| Baseten | $0.30 | $1.20 | $0.18 | $1.98 | 1.0% | 168.0 | 40.85 |
+| Nebius | $0.30 | $1.20 | $0.18 | $3.27 | 0.0% | 113.9 | 67.75 |
+| LithosAI (ULTRA CHAT) | $0.35 | $1.40 | $0.21 | $0.90 | 0.0% | 855.4 | 7.92 |
+| LithosAI (ULTRA) | $0.35 | $1.40 | $0.21 | $0.90 | 0.0% | 345.8 | 22.29 |
+| Inco (FAST) | $0.60 | $2.40 | $0.37 | $6.36 | 0.0% | 489.4 | 17.19 |
+| Baseten (FAST) | $0.60 | $2.40 | $0.37 | $2.32 | 0.0% | 877.2 | 8.12 |
+| Scaleway | $0.70 | $2.09 | $0.45 | $14.54 | 3.7% | 215.5 | 47.08 |
 
-DeepSeek-V4.1 Flash boasts a 552 billion parameter Mixture of Experts design that delivers more intelligence at a low cost. It also uses a new Causal Encoder-Decoder architecture which means this model uses just eight billion active parameters for input and 16 billion for output.
+*Source: [Artificial Analysis providers page](https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017/providers), DeepSeek V4.1 Flash 1017 (Max), pulled 2026-11-17. Artificial Analysis’s “Performance v3” method averages single-request and multi-turn agentic workloads; cost per task reflects each endpoint’s measured cache hit rate as well as its prices. DeepInfra’s figures use its current promotional price. Figures change over time.*
 
-### **Model Size**
+At current promotional pricing, DeepInfra has the lowest input, output and blended price and the lowest cost per task of the 23 endpoints, with a 0% error rate. If response speed is your product, test DigitalOcean or Parasail at the common $0.30 / $1.20 price, or Bitdeer AI at $0.144 / $0.576; for batch, agents and cost-sensitive work, DeepInfra’s per-token gap compounds.
 
-DeepSeek V4.1 Flash is [510 GB on disk](https://www.yottalabs.ai/post/deepseek-v4-1-flash-hardware-requirements-gpu-memory-2026). The checkpoint is 510 GB across 48 shards.
+### Provider Comparison Table
 
-DeepSeek V4 Flash was 166.9 GB and ran on two H200s; its replacement is three times the size.
+| Feature | DeepInfra | DeepSeek (first-party) | DigitalOcean | Parasail | Bitdeer AI |
+| --- | --- | --- | --- | --- | --- |
+| Input / output (per 1M) | $0.098 / $0.294 (promo) | $0.30 / $1.20 peak; $0.15 / $0.60 off-peak | $0.30 / $1.20 | $0.30 / $1.20 | $0.144 / $0.576 |
+| Cached input (per 1M) | $0.003 | $0.006 peak; $0.003 off-peak | $0.006 | $0.006 | $0.003 |
+| Cost per Index task | $0.19 | $0.60 | $0.45 | $0.52 | $1.03 |
+| Error rate | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| Output speed | 122.4 t/s | 178.1 t/s | 271.2 t/s | 232.4 t/s | 352.8 t/s |
+| Time to first token | 0.97 s | 1.27 s | 0.67 s | 0.90 s | 1.17 s |
+| Time to first answer token | 60.00 s | 40.43 s | 31.26 s | 34.48 s | 22.55 s |
 
-### **Model Weights**
+DeepInfra serves the model in fp8 with the full 1,048,576-token context and up to 393,216 output tokens; if `max_tokens` is unset, it defaults to the smaller of the remaining context and 65,536. DeepSeek recommends a generation budget of at least 256K tokens for hard tasks, so set `max_tokens` explicitly. JSON mode, structured output, tool calling, image input and zero data retention are supported, and the API is OpenAI-compatible:
 
-The weights are on [Hugging Face](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash) under MIT. The weights are publicly available for download, allowing developers to host, fine-tune, and deploy the model on their own hardware.
+```
+import os
+from openai import OpenAI
 
-### **License**
+client = OpenAI(
+    api_key=os.environ["DEEPINFRA_API_KEY"],
+    base_url="https://api.deepinfra.com/v1/openai",
+)
 
-The weights are MIT licensed. This permissive license allows for commercial use, modification, distribution, and private use without restrictions.
+response = client.chat.completions.create(
+    model="deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    messages=[{"role": "user", "content": "Refactor this function and explain the change."}],
+    temperature=1.0,
+    top_p=0.95,
+    max_tokens=65536,
+    extra_body={
+        "reasoning_effort": "high",
+        "service_tier": "flex",  # remove for standard tier
+    },
+)
+print(response.choices[0].message.content)
+```
 
-### **Input Modality**
+The endpoint is `https://api.deepinfra.com/v1/openai/chat/completions` with `Authorization: Bearer $DEEPINFRA_API_KEY`. Full parameters are on the [API page](https://deepinfra.com/deepseek-ai/DeepSeek-V4.1-Flash-1017/api).
 
-The model natively processes images and text. This multimodal capability enables vision-language tasks without requiring separate vision encoders.
+## Self-Hosting Requirements
 
-### **Output Modality**
+The 1017 checkpoint on Hugging Face holds about 763B parameters, including the 196B-parameter Engram memory. At 8 bits per parameter, the weights alone come to roughly 760 GB before KV cache and activations (our estimate), so self-hosting means a multi-GPU server.
 
-The output modality is strictly Text. The model generates text autoregressively based on text and/or image inputs.
+## Overall Recommendation
 
-### **Context Window**
+DeepSeek V4.1 Flash 1017 pairs a #2-in-class Intelligence Index score with very low per-token prices. On DeepInfra it is the lowest-cost way to run it among the providers Artificial Analysis benchmarks, at current promotional pricing.
 
-1M context, equivalent to approximately 1,500 A4 pages or 750,000 words. This enables processing of entire codebases, lengthy legal documents, or extensive research papers in a single prompt.
-
-## **Reasoning Capabilities**
-
-### **Reasoning**
-
-DeepSeek-V4.1-Flash supports a continuously controllable reasoning effort from 1 to 100. All instruct results below use the maximum effort setting (reasoning_effort=100).
-
-This continuous reasoning dial represents a significant advancement over previous discrete modes (Non-think, Think High, Think Max), allowing fine-grained control over the compute-accuracy tradeoff.
-
-### **Intelligence**
-
-DeepSeek V4.1 Flash (Reasoning, Max Effort) achieves a score of 40 on the [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/models/deepseek-v4-1-flash). This composite benchmark evaluates models across reasoning, knowledge, mathematics, and coding.
-
-### **Intelligence Index Comparisons**
-
-DeepSeek V4.1 Flash (Reasoning, Max Effort) scores 40 on the Artificial Analysis Intelligence Index, placing it well above average among comparable models (median: 18).
-
-DeepSeek also used new pre-training methods and larger-scale reinforcement learning post-training to deliver benchmark results that outdo flagship models such as Kimi-K3, GLM-5.3, Claude Opus 5, GPT 5.6-Sol, and DeepSeek-V4-Pro.
-
-### **Capability Indices**
-
-Benchmark
-
-Score
-
-MMLU
-
-91%
-
-MMLU-Pro
-
-81.2%
-
-HLE (High-Level Expertise)
-
-36.8%
-
-IFEval
-
-89.5%
-
-SimpleQA
-
-49%
-
-AIME 2025
-
-87.5%
-
-Deep SWE
-
-74.2%
-
-DeepSeek V4.1 Flash [scored 91% on MMLU](https://automatio.ai/models/deepseek-v4-1-flash). DeepSeek V4.1 Flash scored 81.2% on MMLU Pro.
-
-### **Intelligence Breakdown**
-
-- **Linguistic Intelligence: **Excellent command of English and multilingual tasks with 89.5% on instruction following
-- **Mathematical Intelligence: **Strong performance with 87.5% on AIME 2025 competition-level problems
-- **Coding Intelligence: **DeepSeek V4.1 Flash scores 74.2 on Deep SWE, putting it in the [same range as GPT-6 Astra, Gemini 3.8 Flash, and Opus 5](https://www.mindstudio.ai/blog/deepseek-v4-1-flash-benchmarks).
-- **Visual Intelligence: **Native image understanding for vision-language tasks
-
-## **Performance Metrics**
-
-### **Speed**
-
-At 214 tokens per second, DeepSeek V4.1 Flash (Reasoning, Max Effort) is notably fast. [Provider speeds vary significantly](https://artificialanalysis.ai/models/deepseek-v4-1-flash/providers): For output speed, the top providers are Inco (FAST) (545.6 t/s), LithosAI (402.5 t/s), and Databricks (338.2 t/s).
-
-### **Latency**
-
-Speed varies significantly across providers, with a 344% difference between the fastest and slowest. For latency, Inco (FAST) (5.28s), LithosAI (6.00s), and Databricks (7.17s) offer the lowest time to first answer token.
-
-### **End-to-End Response Time**
-
-For standard workloads, end-to-end response time typically ranges from 5-15 seconds depending on provider and reasoning effort setting. The model’s high output speed (200+ t/s on premium providers) means that even lengthy responses complete quickly once generation begins.
-
-### **Token Use**
-
-When evaluating the Intelligence Index, it generated 250M tokens, which is very verbose in comparison to the median of 140M.
-
-This verbosity is an important consideration for cost planning: the model tends to generate comprehensive, detailed responses that consume more output tokens than average.
-
-## **Cost**
-
-### **Pricing Structure**
-
-The model name is deepseek-flash, the price is $0.15 per million input tokens and $0.60 per million output off-peak, double that at peak, and cache hits are $0.003.
-
-Pricing Tier
-
-Input (per 1M tokens)
-
-Output (per 1M tokens)
-
-Cache Hits
-
-Off-Peak
-
-$0.15
-
-$0.60
-
-$0.003
-
-Peak
-
-$0.30
-
-$1.20
-
-$0.006
-
-[Peak hours are 01:00 – 04:00 and 06:00 – 10:00 UTC](https://techjacksolutions.com/ai-tools/deepseek/deepseek-v4-1-flash/), Monday through Friday; all other hours are off-peak and billed at half the peak rate.
-
-### **Cache Economics**
-
-Cache hits carry a steep discount, about 98 percent off the cache-miss rate per token ($0.006 against $0.30 at peak).
-
-A system prompt or tool schema reused across many requests costs a small fraction of a fresh prompt of the same length, which matters most for agentic workflows that resend the same scaffolding on every step.
-
-### **Cost Comparison**
-
-Pricing for DeepSeek V4.1 Flash (Reasoning, Max Effort) is $0.30 per 1M input tokens (moderately priced, median: $0.30) and $1.20 per 1M output tokens (somewhat expensive, median: $1.15).
-
-In total, it cost $476.89 to evaluate DeepSeek V4.1 Flash (Reasoning, Max Effort) on the Intelligence Index.
-
-### **Openness**
-
-[Released open-source under MIT license](https://apxml.com/models/deepseek-v4-1-flash) on April 24, 2026.
-
-DeepSeek V4.1 Flash represents a high-water mark for open-weights AI. The MIT license places no restrictions on commercial use, modification, or redistribution. Developers have full access to:
-
-- Model weights (510 GB checkpoint)
-- Architecture documentation
-- Training methodology details
-- Evaluation scripts and benchmarks
-
-This openness enables enterprises to deploy on-premises, fine-tune for specific domains, and integrate without vendor lock-in concerns.
-
-## **API Providers**
-
-### **Available Providers**
-
-DeepSeek V4.1 Flash is served by [19 providers on OpenRouter](https://openrouter.ai/deepseek/deepseek-v4.1-flash): Alibaba Cloud Int., Relace, DeepSeek, Morph, DeepInfra, Fireworks, GMICloud, AtlasCloud and 11 more.
-
-DeepSeek V4.1 Flash (Reasoning, Max Effort) is available through 8 API providers: DeepSeek, Novita, Fireworks, Parasail, Baseten, Databricks, Inco (FAST), and LithosAI.
-
-### **API Provider Benchmarks**
-
-Provider
-
-Output Speed
-
-TTFT
-
-Blended Price (per 1M)
-
-Inco (FAST)
-
-545.6 t/s
-
-5.28s
-
-N/A
-
-LithosAI
-
-402.5 t/s
-
-6.00s
-
-$0.09
-
-Databricks
-
-338.2 t/s
-
-7.17s
-
-$0.08
-
-Fireworks
-
-~250 t/s
-
-N/A
-
-$0.11
-
-DeepSeek
-
-211.5 t/s
-
-1.19s
-
-$0.06-0.30
-
-Inco (FAST) offers the best performance with both the highest speed and lowest latency.
-
-For pricing, Databricks (0.08), LithosAI (0.09), and Fireworks (0.11) offer the lowest blended prices per 1M tokens. Prices vary up to 4.9x across providers.
-
-### **Provider Comparison Table**
-
-Feature
-
-DeepSeek (First-Party)
-
-
-Fireworks
-
-Databricks
-
-Output Speed
-
-211.5 t/s
-
-High
-
-~250 t/s
-
-338.2 t/s
-
-TTFT
-
-1.19s
-
-~1.11s
-
-N/A
-
-7.17s
-
-Input Cost
-
-$0.30 (peak)
-
-Competitive
-
-$0.11 blended
-
-$0.08 blended
-
-Output Cost
-
-$1.20 (peak)
-
-Competitive
-
-N/A
-
-N/A
-
-Cache Discount
-
-98%
-
-Varies
-
-N/A
-
-N/A
-
-1M Context
-
-✓
-
-✓
-
-✓
-
-✓
-
-Image Input
-
-✓
-
-✓
-
-✓
-
-✓
-
-For most production-scale deployments, DeepInfra offers the strongest combination of low latency, [competitive pricing on both V4 variants](https://deepinfra.com/blog/best-api-providers-for-deepseek-v4), and a full-featured OpenAI-compatible API.
-
-## **Self-Hosting Requirements**
-
-### **Hardware Requirements**
-
-DeepSeek V4.1 Flash needs about 614 GB of GPU memory.
-
-DeepSeek V4.1 Flash is the first Flash model that needs a whole node.
-
-The day-one serving recipes from vLLM, SGLang, and NVIDIA all start at four Blackwell-class GPUs or eight H200s.
-
-### **Quantization Options**
-
-DeepSeek V4.1 Flash needs about 306 GB of GPU memory at 4-bit with 32K context.
-
-The cheapest rental that fits is 8× RTX A6000 at about $3,168 a month. That costs the same as roughly 7B tokens a month on DeepSeek’s API. Self-hosting is more expensive below that volume.
-
-### **Software Support**
-
-vLLM 0.30.0 or later, with the deepseekv41-flash-0909 tagged image on NVIDIA and the ROCm nightly on AMD. SGLang’s day-zero build supports it with attention and MoE backends auto-selected from the checkpoint.
-
-## **Overall Recommendation**
-
-DeepSeek V4.1 Flash represents an exceptional value proposition for teams seeking frontier-class intelligence without proprietary lock-in. DeepSeek’s claim is that V4.1 Flash beats V4 Pro on “performance, cost, speed, and task completion time.”
-
-**Best for:**
+Best for:
 
 - Long-context agent and coding workloads
-- RAG pipelines requiring extensive document processing
-- Multimodal applications mixing images with text
-- Cost-sensitive deployments with high token volumes
-- Agentic workflows leveraging cache discounts
+- Batch jobs and evaluations, especially on Flex
+- RAG pipelines that reuse large cached prompts
+- Multimodal applications that mix images and text
+- Cost-sensitive deployments with high output volumes
 
-**Consider alternatives if:**
+Consider alternatives if:
 
-- You need consumer-grade self-hosting options
-- Your use case requires minimal verbosity
-- You need guaranteed benchmark-to-production parity (some hands-on tests show gaps)
+- Time to first answer drives your product experience (see the speed options above)
+- You need the shortest possible outputs: the model is verbose at max effort; lower `reasoning_effort` where you can
+- You need benchmark-to-production parity: run your own prompt mix before committing
 
-DeepSeek V4.1 Flash matches Opus 5 and GPT-5.6 on paper, but hands-on coding tests expose a gap between benchmark scores and real output. Evaluate thoroughly for your specific use case.
+## Conclusion
 
-For API access, DeepInfra (deepinfra.com) offers an excellent balance of performance, pricing, and developer experience, particularly important given the model’s verbosity, where provider-level differences in throughput and caching economics materially impact total cost.
+DeepSeek-V4.1-Flash-1017 improves on the September release across DeepSeek’s benchmark table without changing the architecture, and it ranks #2 among similar-size open-weights models on Artificial Analysis’s index. On DeepInfra, at $0.098 input and $0.294 output, it has the lowest price and the lowest cost per task among the 23 endpoints Artificial Analysis benchmarks, below even DeepSeek’s off-peak rate.
 
-## **Conclusion**
+For more on the model, see the [DeepSeek V4.1 Flash model overview](https://deepinfra.com/blog/deepseek-v4-1-flash-model-overview-integration), the [pricing guide](https://deepinfra.com/blog/deepseek-v4-1-flash-pricing-guide) for cost scenarios, and the [best API providers](https://deepinfra.com/blog/best-deepseek-v4-1-flash-api-providers) roundup. Our [best open-source models for coding](https://deepinfra.com/blog/best-open-source-models-for-coding) puts it next to its open-weights peers. To start, [call DeepSeek V4.1 Flash 1017 on DeepInfra](https://deepinfra.com/deepseek-ai/DeepSeek-V4.1-Flash-1017).
 
-DeepSeek V4.1 Flash marks a significant milestone in open-weights AI development. The firm said that this model is designed for greater capability, faster inference, higher throughput, and scaling to larger models.
+## Frequently Asked Questions
 
-With 552B total parameters, 8-16B active parameters, a 1M-token context window, native multimodal support, and MIT licensing, it delivers frontier-class capabilities at a fraction of proprietary model costs. The 98% cache discount makes it particularly compelling for agentic workflows.
+### What changed in DeepSeek-V4.1-Flash-1017?
 
-V4.1-Flash lets DeepSeek serve more users at a lower cost. They’re [passing the savings on to users](https://deepseek.com/en/news/deepseek-v4-1-flash/).
+Training, not architecture. DeepSeek reports gains on every benchmark in its table, led by Terminal-Bench 4.0 (31.2 → 42.3), with shorter task execution and output. All of those figures are vendor-reported.
 
-Whether you’re building production AI applications, conducting research, or exploring the cutting edge of language model capabilities, DeepSeek V4.1 Flash deserves serious consideration, accessible via DeepInfra and numerous other providers, or self-hosted under the permissive MIT license.
+### What is the cheapest DeepSeek V4.1 Flash 1017 API?
 
-## **Frequently Asked Questions**
+Among the 23 endpoints Artificial Analysis benchmarks, DeepInfra has the lowest input ($0.098), output ($0.294) and blended ($0.05) price and the lowest cost per task ($0.19), at current promotional pricing. Flex lowers that to $0.0784 / $0.2352.
 
-### **Can I run DeepSeek V4.1 Flash on consumer hardware?**
+### Can I run DeepSeek V4.1 Flash 1017 on consumer hardware?
 
-No. DeepSeek V4.1 Flash is 510 GB on disk and needs about 614 GB of GPU memory. Even with quantization, you need enterprise-grade GPU infrastructure.
+No. The checkpoint holds about 763B parameters, so it needs a multi-GPU server.
 
-### **Does DeepSeek V4.1 Flash support image inputs?**
+### Does it support image inputs?
 
-Yes. The model natively processes images and text.
+Yes. It takes text and images as input and returns text.
 
-### **Is it free for commercial use?**
+### Is it free for commercial use?
 
 Yes. The weights are MIT licensed.
 
-### **What happened to DeepSeek V4 Pro?**
+### How does the reasoning effort setting work on DeepInfra?
 
-From 04:00 UTC on Sept 14, 2026, all deepseek-v4-pro requests will route to V4.1-Flash at V4.1-Flash rates.
+Pass `reasoning_effort` as one of `none`, `minimal`, `low`, `medium`, `high`, `xhigh` or `max`. `"none"` turns thinking off. DeepSeek’s own API uses a 1–100 integer scale instead.
 
-### **How does the reasoning effort dial work?**
+### Why is the model so verbose?
 
-The model supports a continuously controllable reasoning effort setting (integer 1-100) that trades inference cost for accuracy.
-
-### **Why is the model so verbose?**
-
-It’s also notably fast, however very verbose. The model tends to provide comprehensive, detailed responses. Plan for higher output token consumption when budgeting.
-
-Related articles
-
-Introducing NVIDIA Nemotron 3 Nano Omni on DeepInfra
-
-DeepInfra is an official launch partner for NVIDIA Nemotron 3 Nano Omni, the first multimodal model in the Nemotron 3 family — a single open model that understands images, video, audio, documents, and text in one unified inference pass.
-
-Best SaaS Tools and API Providers for GLM-5.2
-
-<p>GLM-5.2 represents a significant leap forward in open-weight models, particularly for complex reasoning, long-context processing, and agentic coding tasks. Deploying a model of this scale — especially with its massive 1-million token context window and Mixture-of-Experts (MoE) architecture — presents real infrastructure challenges. Managing memory bandwidth, optimizing time to first token (TTFT), and handling quantization [&hellip;]</p>
-
-GLM 5.2 vs Claude Opus 4.8: Pricing the Task, Not the Token
-
-<p>Every GLM 5.2 vs Claude Opus 4.8 comparison lands in the same place. Opus wins most coding benchmarks, GLM costs a fraction as much, pick according to your budget. That framing takes the price cards at face value, but it’s misleading. Price a finished unit of work instead of a million tokens and the gap [&hellip;]</p>
+At max effort it reasons at length before answering: 174M output tokens on Artificial Analysis’s index against a 104M class median. Lower the reasoning effort for simpler tasks, and compare providers on output price.

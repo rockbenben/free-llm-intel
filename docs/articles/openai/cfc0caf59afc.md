@@ -9,18 +9,18 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: 7722de9ce549
+body_sha: 507d28db078d
 ---
-
 
 2025年7月21日
 
-公司
+[公司](https://openai.com/news/company-announcements/)
+
+![""](https://images.ctfassets.net/kftzwdyauwt9/7CqekFe9SNFLc9GaHmqJdQ/7da0fef5bd8527cc28fab9411d03f0be/oai_Fidji_Simo_Wallpaper.png?w=3840&q=90&fm=webp)
 
 # 人工智能成为全民赋能的最强力量
 
 ## Fidji Simo
-
 
 几周后，我将加入 OpenAI 担任应用业务首席执行官，致力于将 OpenAI 的技术带给全球更多的人。
 
@@ -95,8 +95,6 @@ Fidji。
 同时，这并非要取代人际交往，而是要填补一个常常被忽视的空白。许多人不愿向家人或朋友倾诉，大多数人无法定期联系心理治疗师或教练。即使是那些能够获得专业帮助的人，每周与这些专业人士的接触时间也往往不超过一小时。
 
 另一方面，人工智能教练可以全天候为您提供支持，利用其对您生活各个方面的全面理解来帮助您，并将您的潜意识行为模式转化为清晰认知。哲学和宗教的核心理念是自我认知：要成为我们想要成为的人，我们必须先了解自己是谁。如果人工智能能帮助人们真正了解自己，这可能是我们能获得的最大礼物之一。
-
-- [2025 年](https://openai.com/news/?tags=2025)
 
 ## 作者
 

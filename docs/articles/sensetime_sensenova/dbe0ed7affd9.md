@@ -9,7 +9,7 @@ captured: 2026-11-21
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: 81d524ac74fd
+body_sha: 01a017c4406b
 ---
 
 商汤日日新SenseNova U1信息图增强版上线后，得到很多创作者和开发者的积极反馈。
@@ -77,11 +77,11 @@ V2版本将复杂密集排版与整体美观度作为核心升级方向。通过
 
 **通用生成能力保持稳定：**综合测评指标 OneIG（EN/ZH）得分为 55.4 / 53.5，与上一版基本持平，这表明V2在信息图专项能力显著提升的同时，并未明显牺牲通用生成能力。
 
-![图片](https://mmbiz.qpic.cn/mmbiz_png/WdyVrOG9iattfcMLo9NnUugdCRD2VcQVS6jJJ6I00Mt0ibAp0fuVn3jcMh4wnTwNQ0Vlq1pcVnGBpicROlIG2z7bv9IS6897qsjDqPU6yobzHY/640?wx_fmt=png&amp;from=appmsg&amp;tp=wxpic&amp;wxfrom=5&amp;wx_lazy=1#imgIndex=10)
+![图片](https://mmbiz.qpic.cn/mmbiz_png/WdyVrOG9iattfcMLo9NnUugdCRD2VcQVS6jJJ6I00Mt0ibAp0fuVn3jcMh4wnTwNQ0Vlq1pcVnGBpicROlIG2z7bv9IS6897qsjDqPU6yobzHY/640?wx_fmt=png&from=appmsg&tp=wxpic&wxfrom=5&wx_lazy=1#imgIndex=10)
 
 V2在OneIG (EN, ZH), LongText (EN, ZH), BizGenEval (Easy, Hard), CVTG and IGenBench 的综合能力表现
 
-![图片](https://mmbiz.qpic.cn/mmbiz_png/WdyVrOG9iattXafich852IViaA4m2mUZ17n2mH6ia7ibUiaRn3FFiaDL88hbvd2gdSLJGOtd4sG7ee7I3xjN0oQgM8kc0pUwVtcdaia8TBzEqRicLicjk/640?wx_fmt=png&amp;from=appmsg&amp;tp=wxpic&amp;wxfrom=5&amp;wx_lazy=1#imgIndex=11)
+![图片](https://mmbiz.qpic.cn/mmbiz_png/WdyVrOG9iattXafich852IViaA4m2mUZ17n2mH6ia7ibUiaRn3FFiaDL88hbvd2gdSLJGOtd4sG7ee7I3xjN0oQgM8kc0pUwVtcdaia8TBzEqRicLicjk/640?wx_fmt=png&from=appmsg&tp=wxpic&wxfrom=5&wx_lazy=1#imgIndex=11)
 
 信息图基准表现
 
@@ -98,9 +98,3 @@ V2在OneIG (EN, ZH), LongText (EN, ZH), BizGenEval (Easy, Hard), CVTG and IGenBe
 魔搭社区下载：
 
 [https://modelscope.cn/models/SenseNova/SenseNova-U1-8B-MoT-Infographic-V2](https://modelscope.cn/models/SenseNova/SenseNova-U1-8B-MoT-Infographic-V2)
-
-#新闻#SenseTime
-
-## 更多资讯
-
-[**从大国外交现场到城市公共空间，商汤科技亮相APEC领导人会议周**2026/11/20](https://www.sensetime.com/cn/news/sensetime-apec-leaders-week-20261120-1525)[**商汤小浣熊·金融版正式推出，深化AI在金融行业的场景化应用**2026/11/19](https://www.sensetime.com/cn/news/sensetime-raccoon-finance-20261119-1522)[**SenseNova U1 Pro 获 Design Arena 双榜中国第一、全球第六**2026/11/19](https://www.sensetime.com/cn/news/sensenova-u1-pro-design-arena-20261119-1414)

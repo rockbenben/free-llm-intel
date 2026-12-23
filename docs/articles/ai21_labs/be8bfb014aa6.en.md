@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: b35fef14e765
+body_sha: 2ea60ca08614
 ---
 
 *Below is an excerpt from Yoav’s contribution to Google Cloud’s ‘Future of AI: Perspectives for Startups 2025’ report.*
@@ -33,4 +33,4 @@ AI systems that combine multiple LLMs and other tools offer a compelling solutio
 
 But as you apply these AI systems to real-world problems, you should approach this wisely. My common advice to AI startup leaders is to strive for “product-algo” fit. What I mean by that is while AI systems will be a dramatic improvement over barebones LLMs in terms of reliability and efficiency, they will still be imperfect; the underlying uncertainty involved in LLM calls, search and retrieval will not completely go away. So as an entrepreneur creating a new product, understand the strengths and weaknesses of the technology, and craft that product in a way that leverages their strengths and compensates for their imperfections. This is what I call “product-algo fit”.
 
-**To read more from Yoav and other AI leaders, download the ‘Future of AI: Perspectives for Startups 2025’ report from Google Cloud here: [goo](https://goo.gle/42NrjVo)*[*.gle/42NrjVo*](https://goo.gle/42NrjVo)*
+**To read more from Yoav and other AI leaders, download the ‘Future of AI: Perspectives for Startups 2025’ report from Google Cloud here: [goo.gle/42NrjVo](https://goo.gle/42NrjVo)**

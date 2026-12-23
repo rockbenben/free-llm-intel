@@ -8,7 +8,7 @@ lang: en
 captured: 2026-12-04
 extractor: readability-v1
 status: ok
-body_sha: 2486e048b396
+body_sha: 98629f5cd26f
 ---
 
 # VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs
@@ -266,27 +266,16 @@ VisionPsy2 models are released for research and educational exploration into eff
 - ² Galaxy S26+, llama.cpp Q4_0 GGUF for all models, single 512×512 image. Time to answer = time to first token + 128 / decode throughput. Memory is the peak resident set size. "Comparable accuracy" = models averaging above 66 (Qwen3.5-2B, LFM3-VL-2B, LFM2.5-VL-3B, MiniCPM-V-4.7-1B).
 - ³ AlignEval, our in-house alignment benchmark: 3,262 items covering tone, refusal of infeasible requests, false premises, sycophancy, multi-turn and format following, scored by an LLM judge (Qwen3.6-27B).
 
-## Models mentioned in this article 7
 
-## Datasets mentioned in this article 3
 
-More from this author
 
-## BotPsy: On-Device Personal Assistant with a Sub-Billion-Parameter Agentic Language Model
 
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/68d540a9b913fd49b5e41e0b/ooEaWBPmchmGPmfjyAXEr.png)
 
-34
 
-November 11, 2026
 
-## QVAC TranscribePsy: State-of-the-Art On-Device Multilingual Speech Recognition
 
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/68d540a9b913fd49b5e41e0b/ooEaWBPmchmGPmfjyAXEr.png)
 
-8
 
-October 14, 2026
 
 ### Community
 

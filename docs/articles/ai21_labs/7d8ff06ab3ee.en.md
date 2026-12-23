@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 417b15ca2b3b
+body_sha: d08a0f48ec6f
 ---
 
 TL;DR
@@ -21,7 +21,11 @@ During the final training stage of our [Jamba model family](https://www.ai21.com
 
 In a classic online RL setting, JLMs are used only during the reward phase and sit idle for the rest of each GRPO training step, leading to GPU underutilization. One way to mitigate this is a fully async approach, which maximizes GPU utilization per training job but introduces other complexities and constraints. Another solution is to share JLM deployments across multiple training jobs – when one job is busy with a policy update, others can use the otherwise-idle JLMs.
 
+![Shared judge deployment](https://www.ai21.com/wp-content/uploads/2026/02/Diagram-of-a-multi-train-setup-1-1024x387.webp)
+
 This improved GPU utilization, but also exposed the JLMs to unpredictable bursts of traffic from multiple sources. We needed to make the JLM deployments robust enough to handle multiple concurrent training jobs without buckling under load. In this post, we share the process we went through and the lessons we learned.
+
+![Multi-training architecture](https://www.ai21.com/wp-content/uploads/2026/02/Diagram-1-1024x602.webp)
 
 While our use case focused on JLM serving for GRPO training, these principles apply to any high-throughput vLLM deployment facing variable load, whether you’re serving chat applications with traffic spikes, running batch inference, or supporting ML training pipelines like ours.
 
@@ -47,6 +51,8 @@ Before running Auto-Tune, we needed to make decisions about several key paramete
 
 Since our JLM’s clients are our own training runs, we could answer these questions by examining our evaluation patterns:
 
+![Workload evaluation patterns](https://www.ai21.com/wp-content/uploads/2026/02/evaluation-patterns-1024x512.webp)
+
 ### Step 2: Configuring the parameters for the optimization run
 
 With our workload characterized, we configured the optimization run. We used Auto-Tune vLLM with NSGA-II strategy, a multi-objective genetic algorithm, to explore the parameter space and find Pareto-optimal configurations.
@@ -54,6 +60,8 @@ With our workload characterized, we configured the optimization run. We used Aut
 #### *Search space*
 
 This is the search space we defined for the algorithm – vLLM engine arguments we wanted to optimize and the range of values to be tested for each:
+
+![Optimization search space](https://www.ai21.com/wp-content/uploads/2026/02/evaluation-patterns2-1024x607.webp)
 
 #### *Benchmark configuration*
 
@@ -86,6 +94,8 @@ This is the resulting vLLM config:
 
 **Model:** 32B dense attention model
 **Hardware:** H100 SXM 80GB
+
+![Winning vLLM configuration](https://www.ai21.com/wp-content/uploads/2026/02/evaluation-patterns_2x-1024x521.webp)
 
 Looking at the results, you might think – of course the tuned config produced better throughput than the old one – it used 4 times more GPU resources!
 
@@ -143,15 +153,21 @@ With that isolation established, we could finally take a look at our benchmarks 
 
 ### Throughput results (4 GPUs total)
 
+![Throughput results](https://www.ai21.com/wp-content/uploads/2026/02/Throughput-results-4-GPUs-total__2x-1024x478.webp)
+
 If we also take a look at latency, another key metric, we see that, once again, the tuned config on the new vLLM version performed best.
 
 ### Latency results
+
+![Latency results](https://www.ai21.com/wp-content/uploads/2026/02/Latency-results__2x-1024x503.webp)
 
 So, what could be behind this improvement?
 
 Upgrading vLLM from v0.8.5 to v0.11.0 with identical configuration gave us modest gains: ~15% better throughput and ~5% lower latency. Respectable, but we could do much better.
 
 The real wins came from configuration tuning. Returning again to our core metrics, let’s compare the performance of the old config versus the tuned config, both running on vLLM v0.11.0:
+
+![Tuned configuration comparison](https://www.ai21.com/wp-content/uploads/2026/02/new-vLLM_2x-1024x495.webp)
 
 Combined, we achieved roughly **2× throughput and 2× lower latency** from the same 4 GPUs.
 
@@ -175,14 +191,14 @@ So perhaps we should look at the backlog itself?
 Let’s recap quickly how vLLM handles incoming requests:
 
 - **Incoming requests are queued** before being scheduled for processing.
-- **The continuous batching mechanism** schedules requests from the queue up to the limits defined by `–max-num-batched-tokens` and `–max-num-seqs`.
+- **The continuous batching mechanism** schedules requests from the queue up to the limits defined by `--max-num-batched-tokens` and `--max-num-seqs`.
 - **Remaining requests wait in the queue** (in CPU memory) until GPU space becomes available.
 
 With that in mind, we can see that a good indication of an overloaded instance might be what the client actually experiences: requests taking longer and longer to get a response because the queue keeps growing. We can describe this as **client-perceived latency**.
 
 vLLM exposes two Prometheus metrics that capture this:
 
-- `**vllm:num_requests_waiting**`: The number of requests currently queued, waiting to be scheduled.
+- **`vllm:num_requests_waiting`**: The number of requests currently queued, waiting to be scheduled.
 - **`vllm:request_queue_time_seconds`**: How long requests spend waiting in the queue before processing begins.
 
 Both reflect the same underlying signal: when the instance can’t keep up with incoming load, the queue grows and wait times increase. While these metrics aren’t perfect because they’re influenced by sequence length, they still provide a good indication of client-perceived latency.

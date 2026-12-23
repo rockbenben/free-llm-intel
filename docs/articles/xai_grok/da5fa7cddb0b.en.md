@@ -8,16 +8,10 @@ lang: en
 captured: 2026-10-23
 extractor: readability-v1
 status: ok
-body_sha: 14989f91bbcc
+body_sha: edfdb6526a10
 ---
 
-[Back to news](https://x.ai/news)Oct 22, 2026
-
-# Introducing the SpaceX Super Intelligence Partner Network
-
 Our official program for companies building products, solutions, and services with Grok for our joint prospects and customers.
-
-[Learn more and apply](https://x.ai/partners)
 
 Today, we’re introducing the SpaceX Super Intelligence Partner Network, our official program for companies building products, solutions, and services with Grok for our joint prospects and customers.
 
@@ -28,15 +22,15 @@ The network brings together two types of partners:
 
 Through the partner program, partners get access to the training, tools, and support they need in their engagements with our joint customers.
 
-## [Building the Partner Network](https://x.ai/news/partnernetworkannouncement#building-the-partner-network)
+## [Building the Partner Network](https://spacexsi.com/news/partnernetworkannouncement#building-the-partner-network)
 
 More than 130 companies participated in the program’s early-access phase. Transformation Partners are building capacity through our Forward Deployed Engineer accreditation program, with engineers trained at more than 30 organizations. Marketplace Partners are seeing growing adoption of their products alongside Grok.
 
 Across the network, partners are already helping customers in every industry and around the world, from startups to Fortune 20 companies.
 
-Learn more and apply at [x.ai/partners](https://x.ai/partners).
+Learn more and apply at [spacexsi.com/partners](https://spacexsi.com/partners).
 
-## [Hear directly from some of our key Launch Partners](https://x.ai/news/partnernetworkannouncement#hear-directly-from-some-of-our-key-launch-partners)
+## [Hear directly from some of our key Launch Partners](https://spacexsi.com/news/partnernetworkannouncement#hear-directly-from-some-of-our-key-launch-partners)
 
 ### Bain & Company
 
@@ -44,7 +38,7 @@ Learn more and apply at [x.ai/partners](https://x.ai/partners).
 
 Chuck Whitten, Global Head of Bain's Applied Technology & AI Practice
 
-[Learn More](https://x.ai/partners/ecosystem)
+[Learn More](https://spacexsi.com/partners/ecosystem)
 
 ### Databricks
 
@@ -52,7 +46,7 @@ Chuck Whitten, Global Head of Bain's Applied Technology & AI Practice
 
 Ron Gabrisko, Chief Revenue Officer
 
-[Learn More](https://x.ai/partners/ecosystem)
+[Learn More](https://spacexsi.com/partners/ecosystem)
 
 ### NVIDIA
 
@@ -60,7 +54,7 @@ Ron Gabrisko, Chief Revenue Officer
 
 Pat Lee, Vice President, Strategic Enterprise Partnerships
 
-[Learn More](https://x.ai/partners/ecosystem)
+[Learn More](https://spacexsi.com/partners/ecosystem)
 
 ### Snowflake
 
@@ -68,7 +62,7 @@ Pat Lee, Vice President, Strategic Enterprise Partnerships
 
 Vivek Raghunathan, SVP of Engineering, Snowflake
 
-[Learn More](https://x.ai/partners/ecosystem)
+[Learn More](https://spacexsi.com/partners/ecosystem)
 
 ### Galatiq
 
@@ -215,6 +209,14 @@ Karol Przystalski, Chief AI Officer
 Laurent Behan, CEO, Fabric Group
 
 [Learn more from Fabric](https://www.fabricgroup.com.au/blog/spacexai-partnership)
+
+### Infosys
+
+> “Enterprises are moving beyond AI experimentation and focusing on how to scale AI responsibly to deliver measurable business outcomes. By bringing together SpaceXSI's advanced agentic development capabilities with Infosys Topaz and our deep expertise in enterprise transformation, we are helping organizations accelerate software development and modernize technology estates. This will enable enterprises to convert AI ambition into tangible business value.”
+
+Mitrankur Majumdar, EVP and Global Head, Services Utilities Resources and Energy, Infosys
+
+[Learn more from Infosys](https://www.infosys.com/about/alliances/cursor.html)
 
 ### Liatrio
 
@@ -400,6 +402,6 @@ Dhawal Sharma, EVP, AI and Data Security, Zscaler
 
 [Learn more from Zscaler](https://www.zscaler.com/blogs/partner/zscaler-cursor-secure-ai-assisted-development-at-endpoint)
 
-## Join the Partner Network
+### [Join the Partner Network](https://spacexsi.com/partners)
 
-[Learn more and apply](https://x.ai/partners)
+[Learn more and apply](https://spacexsi.com/partners)

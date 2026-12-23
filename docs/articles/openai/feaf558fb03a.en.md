@@ -8,21 +8,16 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: c0750f069c4d
+body_sha: 36f1124c3bc6
 ---
-
-October 30, 2025
-
-Company
-
-Global Affairs
 
 # Expanding Stargate to Michigan
 
 More than one gigawatt campus to help build America’s AI infrastructure and support economic growth in the Midwest.
 
+![Abstract background with smooth gradients of blue, lavender, and soft turquoise blending together.](https://images.ctfassets.net/kftzwdyauwt9/3t4wPHSkKFZK7YeAqIiuh3/8de018c4f752cedb5c0d2e8d2f32b096/oai_GA_Stories_16.9.png?w=3840&q=90&fm=webp)
 
-Today, we’re announcing a new Stargate campus in Saline Township, Michigan, as part of our 4.5GW [partnership⁠](https://openai.com/index/stargate-advances-with-partnership-with-oracle/) with Oracle. Combined with capacity from our six [previously announced⁠](https://openai.com/index/five-new-stargate-sites/) U.S. Stargate sites with Oracle and SoftBank, this project brings Stargate to over 8 gigawatts of planned capacity and more than $450 billion in investment over the next three years—accelerating our progress and keeping us ahead of schedule to meet the $500 billion, 10-gigawatt commitment we announced in January.
+Today, we’re announcing a new Stargate campus in Saline Township, Michigan, as part of our 4.5GW [partnership](https://openai.com/index/stargate-advances-with-partnership-with-oracle/) with Oracle. Combined with capacity from our six [previously announced](https://openai.com/index/five-new-stargate-sites/) U.S. Stargate sites with Oracle and SoftBank, this project brings Stargate to over 8 gigawatts of planned capacity and more than $450 billion in investment over the next three years—accelerating our progress and keeping us ahead of schedule to meet the $500 billion, 10-gigawatt commitment we announced in January.
 
 The infrastructure and manufacturing needed to advance AI give us a real chance to [reindustrialize](https://cdn.openai.com/pdf/21b88bb5-10a3-4566-919d-f9a6b9c3e632/openai-ostp-rfi-oct-27-2025.pdf) the country, and it should happen in places like Michigan. AI will unlock major benefits—from better healthcare to improved public services—and the buildout required to get there will generate significant opportunities along the way. We’re investing through Stargate to help ensure communities across the country benefit both from building AI infrastructure and from all of the progress that AI itself makes possible.
 

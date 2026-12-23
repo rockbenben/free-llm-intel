@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 6bea319e20ff
+body_sha: d991a94019e9
 ---
 
 ## The fastest reasoning LLM, powered by diffusion
@@ -35,6 +35,10 @@ Mercury 2 shifts the quality-speed curve for production deployments:
 - **Price:** $0.25/1M input tokens · $0.75/1M output tokens
 - **Quality**: competitive with leading speed-optimized models
 - **Features**: tunable reasoning · 128K context · native tool use · schema-aligned JSON output
+
+![Mercury 2 benchmark 1](https://framerusercontent.com/images/KUQ2ijMteh6pTFCieisdOx9s.png)
+
+![Mercury 2 benchmark 2](https://framerusercontent.com/images/vUhManfsMjNnhb8We1IfhRGbfr8.png)
 
 We optimize for speed users actually feel: responsiveness in the moments users experience - p95 latency under high concurrency, consistent turn-to-turn behavior, and stable throughput when systems get busy.
 

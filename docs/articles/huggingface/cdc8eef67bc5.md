@@ -9,7 +9,7 @@ captured: 2026-11-14
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 6119aa430db6
+body_sha: f4ddaae986b8
 ---
 
 # 使用 SimReady Assets 构建机器人拾放仿真
@@ -197,37 +197,17 @@ the accuracy/placement error for the pick and place as well.
 
 祝搭建愉快！
 
-## 本文提到的数据集 3
 
-## 本文提到的 Spaces 1
 
-该作者的更多内容
 
-## *用覆盖八个领域的 10 万份合成商业文档评估隐私保护与实用 AI 应用*
 
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png)
 
-5
 
-2026 年 11 月 9 日
 
-## Nemotron-Personas-Finance-Japan：捕捉日本人口结构与金融背景的合成数据集
 
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png)
 
-19
 
-2026 年 11 月 9 日
 
 ### 社区
 
 通过拖入文本输入、粘贴或单击此处来上传图像、音频和视频。
-
-
-
-
-
-
-## 本文提到的数据集 3
-
-## 本文提到的 Spaces 1

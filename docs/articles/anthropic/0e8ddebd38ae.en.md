@@ -8,7 +8,7 @@ lang: en
 captured: 2026-12-04
 extractor: readability-v1
 status: ok
-body_sha: d10545fc9505
+body_sha: 3848830f3c59
 ---
 
 As software engineering organizations increasingly adopt coding agents like Claude Code to accelerate and modernize the software development life cycle, leaders need to understand where these tools add value and how to measure it.
@@ -32,56 +32,8 @@ In this study, IDC shares:
 
 The organizations in the IDC study gave Claude Code more of the routine SDLC work and kept product direction, prioritization, compliance decisions, and other critical work with their employees. This study was written for technology, engineering, and finance leaders deciding where agentic coding fits in their organization and what to measure as they adopt it.
 
-Check out the full report, [here (opens in new tab)](http://claude.com/document/business-value-of-claude-code), and a report snapshot, [here. (opens in new tab)](http://claude.com/document/business-value-of-claude-code-snapshot)
+Check out the full report, [here (opens in new tab)](https://assets.claude.com/c0aa9ed047a12a2a078be81bcef04db56200812d.pdf), and a report snapshot, [here. (opens in new tab)](https://assets.claude.com/310e15134f0d0f98660a2edc4de76e861daa25c5.pdf)
 
 We hope you find this study useful as a reference point for your own evaluations, and test these assumptions against your own numbers via the [Claude Code analytics dashboard and its Value tab (opens in new tab)](https://support.claude.com/en/articles/12157520-claude-code-usage-analytics), [contribution metrics (opens in new tab)](https://claude.com/blog/contribution-metrics) (in beta), and, for eligible Claude Enterprise customers, [smart reports (opens in new tab)](https://claude.com/resources/articles/smart-reports-surveys-pooled-budgets).
 
 *Get started with [Claude Code for Enterprise (opens in new tab)](https://claude.com/product/claude-code/enterprise) today. *
-
-Article
-
-Dec 2, 2026
-
-### New ways to build with Claude on AWS
-
-Claude Managed Agents for Amazon Bedrock and Claude via AWS AI Factories give customers more choice in how they build agents and where they deploy Claude.
-
-Claude Managed Agents
-
-Article
-
-Dec 2, 2026
-
-### Claude Managed Agents for Amazon Bedrock is now available in public preview
-
-Build and deploy agents with Claude under the AWS governance controls you already use on Bedrock.
-
-Claude Managed Agents
-
-Article
-
-Dec 2, 2026
-
-### Run Claude on premises via AWS AI Factories
-
-Access Claude’s family of models in your own data center, on infrastructure built and operated by AWS.
-
-Claude Platform
-
-Article
-
-Nov 30, 2026
-
-### Claude projects are now in beta on Team and Enterprise plans
-
-Start one conversation, and Claude runs the work in parallel threads.
-
-## Transform how your organization operates with Claude
-
-[See pricing](https://claude.com/pricing#api)[Contact sales](https://claude.com/contact-sales)
-
-### Get the developer newsletter
-
-Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.
-
-Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.

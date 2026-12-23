@@ -9,14 +9,10 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: ec6f6aeaeab6
+body_sha: 9fc6d9f5dc6e
 ---
 
-Jan 08 2026
-
-# GLM-4.7：前沿智能，纪录速度——现已登陆 Cerebras
-
-Eric Gardner
+[Eric Gardner](https://www.cerebras.ai/author/eric-gardner)
 
 今天，我们宣布 GLM-4.7——Z.ai 发布的最新 GLM 家族模型——现已在 Cerebras Inference Cloud 上可用。这款模型把速度与前沿智能融为一体，服务于编码、工具驱动的 agent、多轮推理等场景。
 

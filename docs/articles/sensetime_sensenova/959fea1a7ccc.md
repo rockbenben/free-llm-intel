@@ -9,18 +9,22 @@ captured: 2026-12-11
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: c8b4248f4bf1
+body_sha: 4f6df5e615ac
 ---
 
 面对视频生成向实时互动演进的行业浪潮，**商汤开源实时交互数字人生成模型 SenseNova Realita，并同步发布面向企业的实时视频交互 API。**
 
 以开源模型为底座，商汤构建了一套从用户输入到角色回应的实时视频交互框架。在 Agent 版 API 中，语音识别、大模型和流式音视频生成被串联起来。用户开口后，数字人既能用语言回答，也能用动作配合回应。**同一套链路可以接入直播、互动教学等场景。**
 
+[观看原文视频 1](https://oss.sensetime.com/strapi/uploads/guanwangshipin_b62cc290fb.mp4)
+
 区别于传统“先拼凑文本脚本、再漫长离线渲染”的视频生成模型，SenseNova Realita 将实时交互能力直接内生于底层音视频生成模型之中，只需输入一张参考图与一段提示词，模型即可按时间块自回归输出音画同步的数字人视频，并在生成过程中随时响应新的语音或文本动作指令。SenseNova Realita有3个突出特点：
 
 - **交互可控**：动作提示词最快可每** 0.71秒**切换一次（帧率24 fps）。
 - **长时生成**：只需在开始时设定一次人物，**模型最高可连续生成 24 小时**，角色的面容、衣着和背景仍保持高度一致。
 - **实时推理**：在LightX2V推理框架助力下，基于 8 张消费级显卡在 768p 分辨率下实现 **25 fps **的生成速度。
+
+[观看原文视频 2](https://oss.sensetime.com/strapi/uploads/external_f704dff421b57afbc0092888_001_wechat_video_wxv_4821159531072389123_7255b51a25.mp4)
 
 在此开源模型底座之上，商汤进一步通过 [SenseNova Realita 实时视频交互 API](https://www.sensetime.com/cn/products/realita) 与开源推理引擎 LightX2V，将底层生成能力与上层业务交互解耦，构建起可复用的实时交互框架：上层交互链路负责串联语音识别、大语言模型与低延迟推流，统一协调对话逻辑与视觉指令；底层 SenseNova Realita 与 LightX2V 则专注高质量、低延迟的流式音画输出，从而形成从“用户开口”到“视频回应”的完整实时交互闭环。
 
@@ -44,19 +48,27 @@ SenseNova Realita 框架示意
 
 依托这一机制，SenseNova Realita 支持语音或文本实时驱动，动作提示词最快可**每 17 帧切换一次**（24 fps 下约 0.71 秒），多数动作指令可在单个生成块内得到响应，带来“随问随动”的交互体验。
 
+[观看原文视频 3](https://oss.sensetime.com/strapi/uploads/external_f704dff421b57afbc0092888_004_wechat_video_wxv_4821160298143399937_00c4d8bddd.mp4)
+
 ｜每0.7秒流畅切换动作
 
 在实际互动中，直播里的真实感往往藏在细小的动作里——一个手势怎么收住，下一秒的表情怎么接上，拿在手里的物品又怎样随动作移动，都影响观众看得是否自然。在覆盖连续手势、口播和道具展示的直播互动评测中，SenseNova Realita 展现了三个关键表现：
 
 - **动作衔接自然。**人物在不同姿态、手势和表情之间切换时，动作的起止和过渡更为连贯。
 
+[观看原文视频 4](https://oss.sensetime.com/strapi/uploads/external_f704dff421b57afbc0092888_005_wechat_video_wxv_4819709214568972297_a78e2e8953.mp4)
+
 ｜根据不同情绪、语气，姿态、手势、表情的切换连贯自然
 
 - **基础动作中的音画表现稳定。**在执行基础动作及连续切换姿态的过程中，人物能够维持稳定的音画表现。
 
+[观看原文视频 5](https://oss.sensetime.com/strapi/uploads/external_f704dff421b57afbc0092888_006_wechat_video_wxv_4821265546987438081_82dd311de2.mp4)
+
 ｜讲话过程中，持续与相机互动，音画始终保持稳定
 
 - **道具互动符合日常物理直觉。**在相关胜出轮次中，人物与道具的接触关系清楚，道具的移动与人物动作相符，互动过程连贯。
+
+[观看原文视频 6](https://oss.sensetime.com/strapi/uploads/external_f704dff421b57afbc0092888_007_wechat_video_wxv_4821265978414186500_8e5244815b.mp4)
 
 ｜人物与花束之间的互动过程连贯自然，两者的接触关系也清晰真实
 
@@ -65,6 +77,8 @@ SenseNova Realita 框架示意
 **单次连续生成****24****小时，超长时序稳定不漂移**
 
 长时序生成中的画面漂移与身份崩坏，一直是流式数字人迈向实用化的核心瓶颈。在超过 24 小时的连续生成测试中，SenseNova Realita 仅需在开场时对主体进行一次初始化，即可在整场连播中始终保持画面稳定不漂移，角色的面容、衣着细节与背景环境高度一致。
+
+[观看原文视频 7](https://oss.sensetime.com/strapi/uploads/external_f704dff421b57afbc0092888_009_wechat_video_wxv_4819710913245233152_7e098ab61c.mp4)
 
 ｜24小时连续生成，画面始终稳定
 
@@ -101,9 +115,13 @@ SenseNova Realita 框架示意
 
 - **教育：**互动角色在讲解知识与倾听回答之间自然切换状态，跟随学习者的回答展开沉浸式对话。
 
+[观看原文视频 8](https://oss.sensetime.com/strapi/uploads/external_f704dff421b57afbc0092888_013_wechat_video_wxv_4819906876278784004_3474c7327a.mp4)
+
 ｜通过实时互动的方式，和专属英文教师学习、对话
 
 - **直播：**将弹幕或礼物事件接入动作控制，让观众的参与实时体现在角色表现与场景变化中。
+
+[观看原文视频 9](https://oss.sensetime.com/strapi/uploads/external_f704dff421b57afbc0092888_014_wechat_video_wxv_4820156585576415240_7b0d954e01.mp4)
 
 ｜主播动作、直播场景可根据弹幕和礼物实时变化
 
@@ -117,7 +135,11 @@ SenseNova Realita 框架示意
 
 - **基础版****专注流式视频生成：**直接释放底层 SenseNova Realita 模型的流式呈现能力。客户可以继续沿用自有的语音合成与大语言模型系统，保留原有的品牌音色与台词逻辑，由 SenseNova Realita 实时视频交互 API 精准生成并驱动角色画面。这一形态非常适合已经拥有成熟内容系统的企业。
 
+[观看原文视频 10](https://oss.sensetime.com/strapi/uploads/external_f704dff421b57afbc0092888_016_wechat_video_wxv_4819949688109875200_79f4b379da.mp4)
+
 - **Agent 版****整合完整交互框架链路：**在 SenseNova Realita 模型之上构建完整的交互编排系统，内置语音交互与大语言模型链路，通过会话编排层统一管理上下文记忆与随时打断流程，支持配置专属人设、接入企业知识库，并按需联网检索或调用外部工具。大语言模型直接参与视觉表达决策，在组织口头回应的同时，通过工具调用向视频引擎下发动作与画面指令，让语义交流与肢体语言自然同步。用户可以直接开口对话、随时插话或打断，适合希望零门槛快速搭建完整互动数字人的团队。
+
+[观看原文视频 11](https://oss.sensetime.com/strapi/uploads/external_f704dff421b57afbc0092888_017_wechat_video_wxv_4820159767643963395_e15bdf2c86.mp4)
 
 **| 持续演进****｜**
 
@@ -153,7 +175,3 @@ https://github.com/OpenSenseNova/SenseNova-Realita
 **产品官网：**https://nia.sensetime.com/
 
 **企业试用申请邮箱：**nia@sensetime.com
-
-## 更多资讯
-
-[**大晓开悟世界模型3.2开源：首个为物理智能体原生设计的世界动作模型**2026/12/11](https://www.sensetime.com/cn/news/daxiao-kaiwu-world-action-model-3-20261211-1402)[**打造万P国产智算集群！商汤大装置与昆明市呈贡区正式签约**2026/12/09](https://www.sensetime.com/cn/news/sensecore-kunming-computing-cluster-20261209-1036)[**多家头部客户实证！商汤小浣熊金融版落地啦**2026/12/07](https://www.sensetime.com/cn/news/sensetime-raccoon-finance-20261207-1617)

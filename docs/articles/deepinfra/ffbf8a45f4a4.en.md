@@ -8,12 +8,10 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 0f0b841c3c60
+body_sha: 31f035c5faab
 ---
 
-GLM-5.3-Flash API Providers: Speed & Cost
-
-Published on 2026.09.29 by DeepInfra
+![GLM-5.3-Flash API Providers: Speed & Cost](https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/09/glm-5.3-flash-provider-analysis.png)
 
 ## **API Review Summary**
 
@@ -78,7 +76,7 @@ GLM-5.3-Flash is available across roughly 20 API providers, so picking the right
 
 - **Input price:** $0.15 per 1M tokens
 - **Output price:** $0.50 per 1M tokens
-- **Cached input price:** $0.03 per 1M tokens (~83% cache discount)
+- **Cached input price:** $0.03 per 1M tokens (~83% cache discount, as stated in the original; the listed input and cache prices imply 80%)
 - **Context window support:** full 1.0M tokens
 
 Why it’s a good fit: GLM-5.3-Flash leans on its 1M context window for complex reasoning and agentic tasks, and DeepInfra fully supports that plus the cache discount. Because the model is verbose, DeepInfra’s flat $0.50/1M output price keeps long-horizon workflows predictable, and it offers a stable OpenAI-compatible endpoint for easy migration. Its real-world throughput varies across benchmarking sources and isn’t consistently the fastest of the providers here — the case for DeepInfra rests on price, context support, and API stability rather than raw speed.
@@ -136,7 +134,7 @@ Inco reports the highest raw throughput for this model, in the 500–700 tokens/
 
 **How much does GLM-5.3-Flash cost to run?**
 
-Cost varies by provider. The first-party Z.ai API blends to roughly 0.10per1Mtokens(0.25 per Intelligence Index task). Compare providers on your actual workload — blended-rate estimates can mislead if your traffic mix of cached/input/output tokens differs from the benchmark ratio.
+Cost varies by provider. The first-party Z.ai API blends to roughly $0.10 per 1M tokens ($0.25 per Intelligence Index task). Compare providers on your actual workload — blended-rate estimates can mislead if your traffic mix of cached/input/output tokens differs from the benchmark ratio.
 
 **Why is GLM-5.3-Flash called “Flash” if it’s not a distilled model?**
 
@@ -144,21 +142,4 @@ Unlike model families where “Flash” indicates a distilled or trimmed flagshi
 
 **What makes GLM-5.3-Flash different from GLM-5.3?**
 
-GLM-5.3-Flash is the multimodal, high-efficiency variant priced at 0.15/0.50 per million tokens. The flagship[ GLM-5.3](https://artificialanalysis.ai/models/glm-5-3) is a text-only coding and cyber-focused model priced at roughly $1.40 input / $4.40 output per million — about ten times the price. For most non-coding workloads (chat, extraction, vision, summarization), GLM-5.3-Flash is the more practical choice.
-
-Related articles
-
-Lzlv model for roleplaying and creative work
-
-Recently an interesting new model got released. 
-It is called Lzlv, and it is basically
-a merge of few existing models. This model is using the Vicuna prompt format, so keep this 
-in mind if you are using our raw [API](/lizpreciatior/lzlv_70b...
-
-Gemma 4 Pricing, Benchmarks & Real-World Cost Analysis
-
-<p>Gemma 4 puts a serious open-weight reasoning model into a genuinely competitive provider market. The same Gemma 4 26B A4B model is available across seven API providers, with blended pricing ranging from $0.10 to $0.70 per 1M tokens — real variation that changes production economics. Released April 3, 2026 by Google DeepMind under Apache 2.0, [&hellip;]</p>
-
-Best AI Inference Platforms for Speed & Cost in 2026
-
-<p>TL;DR: Best Inference Models and Platforms by Workload The best inference models for most production work are open-weight, and once you have picked one, the platform serving it moves your bill more than the model does. Llama 3.3 70B costs anywhere from $0.18 to $1.14 per 1,000 identical requests across seven providers. Here is the [&hellip;]</p>
+GLM-5.3-Flash is the multimodal, high-efficiency variant priced at $0.15/$0.50 per million tokens. The flagship[ GLM-5.3](https://artificialanalysis.ai/models/glm-5-3) is a text-only coding and cyber-focused model priced at roughly $1.40 input / $4.40 output per million — about ten times the price. For most non-coding workloads (chat, extraction, vision, summarization), GLM-5.3-Flash is the more practical choice.

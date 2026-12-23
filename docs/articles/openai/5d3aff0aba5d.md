@@ -9,14 +9,12 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: 638c8b74080d
+body_sha: 68102910362e
 ---
 
 2026年8月11日
 
-
 # Daybreak 模型现已在 AWS 上线
-
 
 今年早些时候，OpenAI 前沿模型和 Codex 已在 AWS 正式上线，为企业将先进 AI 投入生产环境提供了新途径。今天，我们将介绍与 AWS 合作的下一步：通过 Amazon Bedrock 提供 Daybreak 能力。
 

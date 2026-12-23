@@ -9,14 +9,10 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 9ff37645437b
+body_sha: 3bc8d09e2ecc
 ---
 
-Feb 19 2026
-
-# 为什么速度制胜：更快的推理不只是答案更快——它是通往准确率的新路径
-
-Eric Gardner
+[Eric Gardner](https://www.cerebras.ai/author/eric-gardner)
 
 过去两周，观看优秀运动员在米兰-科尔蒂纳冬奥会上角逐，是一种提醒：世界级表现要求在多个战线同时做到卓越——而且难以无限期维持。
 

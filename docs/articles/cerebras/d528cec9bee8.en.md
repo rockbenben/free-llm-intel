@@ -8,18 +8,10 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 5bef68098ae6
+body_sha: ade84801adc1
 ---
 
-Dec 09 2025
-
-# Jais 2: A Blueprint for Sovereign AI
-
-James Wang
-
-Natalia Vassilieva
-
-Avraham Sheinin
+[James Wang](https://www.cerebras.ai/author/jameswang) · [Natalia Vassilieva](https://www.cerebras.ai/author/nataliacerebras-net) · [Avraham Sheinin](https://www.cerebras.ai/author/avraham-sheinin)
 
 Arabic is spoken by more than 400 million people, yet Arabic-centric Large Language Models (LLMs)still lag behind English-optimized frontier models. Building on the experience gained with the original Jais models, G42’s Inception, the Institute of Foundation Models at MBZUAI and Cerebras Systems introduce Jais-2—a new family of Arabic-centric LLMs, that represent the most capable and culturally aligned Arabic LLMs to date. Jais 2 models were trained end-to-end and deployed for production grade inference on Cerebras wafer-scale clusters, bringing frontier-level capability to models purpose-built for Arabic speaking nations. The Jais 2 chat application runs at 2,000 tokens per second, making it one of the fastest LLMs in the world. Jais 2 serves as a blueprint for sovereign AI, showing how nations can develop highly capable, culturally aligned models at lower cost, higher speed, and without the complexity of large GPU clusters.
 
@@ -39,10 +31,10 @@ Systematic experimentation at small and medium scales is essential for building 
 
 Following this approach and to ensure the most efficient model architecture and training recipe, the team ran a comprehensive suite of low-cost experiments to validate model depth/width ratios, FFN expansion, ReLU² stability, high RoPE base frequency, learning-rate schedules, and tokenizer behavior at low cost. Running these experiments quickly on Cerebras systems—without designing parallelism strategies—made it possible to test many architectural and hyperparameter configurations and verify scaling-law behavior cleanly. Maximal Update Parameterization (µP) ensured that learning rates and optimization settings identified at small scale can be transferred reliably to the 8B and 70B models in a zero-shot manner. This experimentation and architecture search defined the model blueprint and laid the foundation for stable pretraining and efficient fine-tuning.
 
-- Pretraining –Jais-2 was pretrained from scratch on 2.6 trillion curated Arabic, English, and code tokens - about one-seventh the dataset size used for Llama-3 70B - establishing the model’s core linguistic and reasoning capabilities. Despite significantly lower token training budget, the resulting model achieves state-of-the-art performance in Arabic and is competitive in English with similar-sized models. Jais-2 followed a two-stage pretraining regimen: Stage-1 broad pretraining, which consumed over 90% of the total compute, followed by Stage-2 targeted refinement using the remaining 5–10% to strengthen domain-specific and Arabic-specific performance.
-- Supervised Fine-Tuning (SFT) - More than twenty million instruction–response pairs were used to teach bilingual instruction following, structured reasoning, and controllable conversational behavior. Arabic SFT included MSA, dialects, poetry, religious reasoning, sentiment analysis, and domain-specific tasks.
-- Direct Preference Optimization (DPO) - DPO used large batches of human preference comparisons across Arabic and English to refine helpfulness, safety, tone, politeness, refusals, and cultural appropriateness.
-- GRPO - A final GRPO phase improved multi-turn coherence, reduced conversational drift, and stabilized step-by-step reasoning, completing the alignment stack.
+1. Pretraining –Jais-2 was pretrained from scratch on 2.6 trillion curated Arabic, English, and code tokens - about one-seventh the dataset size used for Llama-3 70B - establishing the model’s core linguistic and reasoning capabilities. Despite significantly lower token training budget, the resulting model achieves state-of-the-art performance in Arabic and is competitive in English with similar-sized models. Jais-2 followed a two-stage pretraining regimen: Stage-1 broad pretraining, which consumed over 90% of the total compute, followed by Stage-2 targeted refinement using the remaining 5–10% to strengthen domain-specific and Arabic-specific performance.
+2. Supervised Fine-Tuning (SFT) - More than twenty million instruction–response pairs were used to teach bilingual instruction following, structured reasoning, and controllable conversational behavior. Arabic SFT included MSA, dialects, poetry, religious reasoning, sentiment analysis, and domain-specific tasks.
+3. Direct Preference Optimization (DPO) - DPO used large batches of human preference comparisons across Arabic and English to refine helpfulness, safety, tone, politeness, refusals, and cultural appropriateness.
+4. GRPO - A final GRPO phase improved multi-turn coherence, reduced conversational drift, and stabilized step-by-step reasoning, completing the alignment stack.
 
 ### Training on Condor Galaxy: Unified Memory for Efficient Training
 

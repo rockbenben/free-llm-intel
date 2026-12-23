@@ -9,9 +9,8 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: c6d18db79662
+body_sha: 4cace1af9161
 ---
-
 
 2026年6月9日
 
@@ -19,32 +18,17 @@ body_sha: c6d18db79662
 
 在 Nextdoor 的核心平台团队中，Codex 负责调查问题，并让产品工程师掌握主导权。
 
+[联系销售团队](https://openai.com/zh-Hans-CN/contact-sales/)
 
-公司规模:
+![Nextdoor 客户故事主视觉插图。](https://images.ctfassets.net/kftzwdyauwt9/2VQiKydNUVAutnHRuCIV4S/3262cc8deff3fe49c6b512f854e14dcf/oai_Nextdoor_1x1.png?w=3840&q=90&fm=webp)
 
-大型企业
+公司规模: 大型企业
 
-区域:
+区域: 北美
 
-北美
+行业: 科技
 
-行业:
-
-科技
-
-产品:
-
-Codex
-
-
-
-
-
-
-
-
-
-
+产品: Codex
 
 像 Nextdoor 这样服务于 11 个国家/地区超过 1.1 亿用户的产品，会对平台团队提出许多要求。对工程负责人 Cory Dolphin 来说，Codex 代表着一种关键转变：“从反复提示智能体，转向成果工程；工程师开始思考自己希望看到的结果，并与智能体协作来实现该结果。”
 
@@ -76,6 +60,12 @@ Nextdoor 最近发布了 Opportunity Alerts，让人们能够找到附近的服�
 
 工程工作变得如此之快，以至于 Dolphin 已经看到组织不同部分所承受的压力发生了变化。“我们的推进速度快了很多，瓶颈已经不在工程环节。现在真正的问题是，我们如何识别出正确的构建对象和正确的战略——而不是我们实际如何构建它。”
 
-## 开启办公新时代
+## 迈入工作新时代
 
-全球逾百万家企业正通过 OpenAI 获得切实收益。
+全球已有超过 100 万家企业借助 OpenAI 取得切实成果。
+
+[联系销售团队](https://openai.com/zh-Hans-CN/contact-sales/)
+
+## 原文视频
+
+[Cory Dolphin，Nextdoor 工程负责人，表示 Codex 让团队能够在所有平台上同时将想法从概念一路推进到生产环境。](https://player.vimeo.com/video/1199867157?h=aafe1d4100)

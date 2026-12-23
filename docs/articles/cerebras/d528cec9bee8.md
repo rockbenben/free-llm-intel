@@ -9,18 +9,10 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 9865cc65692c
+body_sha: d9f64e2b67ca
 ---
 
-Dec 09 2025
-
-# Jais 2：主权 AI 的蓝图
-
-James Wang
-
-Natalia Vassilieva
-
-Avraham Sheinin
+[James Wang](https://www.cerebras.ai/author/jameswang) · [Natalia Vassilieva](https://www.cerebras.ai/author/nataliacerebras-net) · [Avraham Sheinin](https://www.cerebras.ai/author/avraham-sheinin)
 
 阿拉伯语使用者超过 4 亿人，但以阿拉伯语为中心的大语言模型（LLM）仍落后于英语优化的前沿模型。基于初代 Jais 模型积累的经验，G42 旗下 Inception、MBZUAI 基础模型研究所与 Cerebras Systems 联合推出 Jais-2——一个全新的以阿拉伯语为中心的 LLM 家族，代表迄今能力最强、文化对齐度最高的阿拉伯语 LLM。Jais 2 模型端到端训练，并部署在 Cerebras 晶圆级集群上提供生产级推理，为专为阿拉伯语国家量身打造的模型带来前沿级能力。Jais 2 聊天应用以 2,000 tokens/秒 运行，是全球最快的 LLM 之一。Jais 2 为主权 AI 提供了蓝图：展示一个国家如何以更低成本、更高速度、且不依赖庞大 GPU 集群的复杂性，开发能力强大、文化对齐的模型。
 

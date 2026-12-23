@@ -8,9 +8,8 @@ lang: en
 captured: 2026-11-20
 extractor: readability-v1
 status: ok
-body_sha: dd8bfd4a6338
+body_sha: 307212b36d0c
 ---
-
 
 # 180B Parameters, 32GB of RAM: Pushing MoE Inference to the Limit with Transformers
 
@@ -181,37 +180,18 @@ Thanks to Pedro, Lysandre and Arthur for their excellent feedback, and to Harry 
 
 Finally, thanks to Niko Veit for [Strata](https://github.com/niko1221/strata). Strata set the bar for what's possible with expert streaming on consumer hardware, and having those numbers to chase is what pushed this work as far as it went.
 
-## Models mentioned in this article 6
 
-## Spaces mentioned in this article 1
 
-More Articles from our Blog
 
-transformersmistralvllm
 
-## Welcome Le Chonk: Mistral Large 4 on Hugging Face
 
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6141a88b3a0ec78603c9e784/DJsxSmWV39M33JFheLobC.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/60f0608166e5701b80ed3f02/H9LNnlf0W4fiOJhQMxnbW.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6123945a0ed258ebc83f3d56/8wMHFQHEV24G_ljl4kPxQ.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/649a943906690b959319d192/k8ZlmJWF3GNpYLHrdpejY.jpeg)
-- +7
 
-91
 
-October 29, 2026
 
-open-source-collabllmtransformers
 
-## Welcome Beam: a 501B open model you can own, customize, and scale
 
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/62d648291fa3e4e7ae3fa6e8/oatOwf8Xqe5eDbCSuYqCd.png)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6141a88b3a0ec78603c9e784/DJsxSmWV39M33JFheLobC.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1617264212503-603d25b75f9d390ab190b777.jpeg)
 
-82
 
-October 16, 2026
 
 ### Community
 
@@ -222,13 +202,3 @@ jdjsjsj28828
 1 day ago
 
 s7327-owner-blog-comment
-
-
-
-
-
-
-
-## Models mentioned in this article 6
-
-## Spaces mentioned in this article 1

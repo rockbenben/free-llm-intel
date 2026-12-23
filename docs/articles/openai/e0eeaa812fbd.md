@@ -8,21 +8,17 @@ lang: zh
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 4d42b359add2
+body_sha: e9226556b276
 translator: agent
 ---
 
-
-2023 年 5 月 18 日
-
-
 # 推出 iOS 版 ChatGPT 应用
 
-ChatGPT 应用会同步你的对话、支持语音输入，并把我们的最新模型改进带到你的指尖。
+![推出 iOS 版 ChatGPT 应用](https://images.ctfassets.net/kftzwdyauwt9/1rvUTM2fQXpsgrVn3v71tm/93cc06810670a52d2c3ccfe40b8e0ddd/Introducing_the_ChatGPT_app_for_iOS.png?w=3840&q=90&fm=webp)
 
-在 App Store 下载
+ChatGPT 应用会同步你的对话、支持语音输入，并让你直接体验最新模型改进。
 
-自 ChatGPT 发布以来，我们从用户那里听说他们喜欢在移动场景下使用 ChatGPT。今天，我们推出 iOS 版 ChatGPT 应用。
+自 ChatGPT 发布以来，我们从用户那里听说他们喜欢在移动设备上使用 ChatGPT。今天，我们推出 iOS 版 ChatGPT 应用。
 
 ChatGPT 应用免费使用，并在各设备之间同步你的历史记录。它还集成了我们的开源语音识别系统 [Whisper⁠](https://openai.com/index/whisper/)，从而实现语音输入。[ChatGPT Plus 订阅用户⁠](https://openai.com/index/chatgpt-plus/) 可以在 iOS 上独家使用 [GPT‑4 的能力⁠](https://openai.com/product/gpt-4/)、抢先体验新功能并获得更快的响应时间。
 

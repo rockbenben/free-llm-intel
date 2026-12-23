@@ -9,10 +9,8 @@ captured: 2026-12-23
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: bdc03fdd9ea1
+body_sha: 0f87b0ab65f0
 ---
-
-# 和记电讯香港与小米开展AI合作，成为Xiaomi MiMo香港首家电信运营商合作伙伴
 
 **和记电讯香港成为 Xiaomi MiMo 在香港的首家电信运营商合作伙伴，共同拓展个人及企业市场 AI 应用**
 
@@ -54,8 +52,4 @@ Xiaomi MiMo-V2.6 系列支持原生全模态输入，可处理文本、图像、
 
 和记电讯（香港）有限公司（“和记电讯香港”）为本港领先的流动通讯服务营办商，于消费者市场以 **3** 香港、**3SUPREME**、**SoSIM** 及 **MO+** 品牌，提供多元化及先进的流动通讯服务，并于企业市场以 **3Business** 品牌发展企业及商业解决方案，涵盖流动商务、资讯科技、智慧城市、物联网和大数据等范畴。和记电讯香港致力缔造市场潮流，领导业界发展。
 
-和记电讯香港是和记电讯香港控股有限公司（股份代号：215）的流动通讯业务，和记电讯香港控股则为长江和记实业（股份代号：1）集团成员，有关和记电讯香港的详情，请浏览 **[www.hthkh.com⁠。](http://www.hthkh.com%E2%81%A0%E3%80%82)**
-
-更新时间 2026 年 12 月 22 日
-
-[Cline 配置](https://mimo.mi.com/docs/zh-CN/integration/cline)[MiMo-V2.6：扩展强化学习规模，迈向自我提升](https://mimo.mi.com/docs/zh-CN/news/latest/v2-6)
+和记电讯香港是和记电讯香港控股有限公司（股份代号：215）的流动通讯业务，和记电讯香港控股则为长江和记实业（股份代号：1）集团成员，有关和记电讯香港的详情，请浏览 **[www.hthkh.com](http://www.hthkh.com/)。**

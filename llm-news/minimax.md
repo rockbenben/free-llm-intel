@@ -14,15 +14,15 @@
 1. [迈向芯片设计智能化，MiniMax 与四家 EDA 龙头企业达成战略合作](https://www.minimax.cn/blog/eda-chip-design)（2026-12-22）
 2. [MiniMax-M4 的 RL 与 MOPD 背后：3T 规模下大道至简的算法配方](https://www.minimax.cn/blog/m4-rl-mopd)（2026-12-16）
 3. [我们在哥德巴赫猜想中让 M4 成为国模最高分](https://www.minimax.cn/blog/m4-goldbach)（2026-12-16）
-4. [MiniMax 开源 MFlashKV：用国产 SSD 将 KV Cache 成本降低约 99%](https://www.minimax.cn/blog/mflashkv-open)（2026-12-16）
-5. [MiniMax-Internal-Model](https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-12-%E6%9C%88-11-%E6%97%A5)（2026-12-11） <!--orig:MiniMax-Internal-Model-->
-6. [MiniMax Research: Finance Last Exam —— 当金融 AI 面对真实的 MD 终审](https://www.minimax.cn/blog/finance-last-exam)（2026-12-07）
-7. [Forge V2.0：支撑 MiniMax M4 的万卡 Agent RL 系统与算法](https://www.minimax.cn/blog/forge-v2)（2026-12-05） <!--orig:Forge V2.0：支撑MiniMax M4的万卡Agent RL系统与算法-->
-8. [MiniMax Research：重新思考软件保护的新范式](https://www.minimax.cn/blog/minimax-internal-model-reverse-engineering-evaluation)（2026-12-04）
-9. [MiniMax M4](https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-12-%E6%9C%88-3-%E6%97%A5)（2026-12-03） <!--orig:MiniMax M4-->
-10. [一个起点，无限创造：从 H3 到 H3 Family，1472 个模型，1.48 亿次下载](https://www.minimax.cn/blog/minimax-h3-family)（2026-11-28）
-11. [评估 MiniMax 内部模型的密码分析能力](https://www.minimax.cn/blog/practical-cryptanalysis-with-minimaxs-latest-internal-model)（2026-11-24）
-12. [MiniMax H3-Image 开源：让 4K 图像生成进入 10 秒时代](https://www.minimax.cn/blog/minimax-h3-image)（2026-11-20）
+4. [MiniMax-Internal-Model](https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-12-%E6%9C%88-11-%E6%97%A5)（2026-12-11） <!--orig:MiniMax-Internal-Model-->
+5. [MiniMax 开源 MFlashKV：用国产 SSD 将 KV Cache 成本降低约 99%](https://www.minimax.cn/blog/mflashkv-open)（2026-12-07）
+6. [MiniMax Research: Finance Last Exam —— 当金融 AI 面对真实的 MD 终审](https://www.minimax.cn/blog/finance-last-exam)（2026-12-05）
+7. [Forge V2.0：支撑 MiniMax M4 的万卡 Agent RL 系统与算法](https://www.minimax.cn/blog/forge-v2)（2026-12-04） <!--orig:Forge V2.0：支撑MiniMax M4的万卡Agent RL系统与算法-->
+8. [MiniMax M4](https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-12-%E6%9C%88-3-%E6%97%A5)（2026-12-03） <!--orig:MiniMax M4-->
+9. [MiniMax Research：重新思考软件保护的新范式](https://www.minimax.cn/blog/minimax-internal-model-reverse-engineering-evaluation)（2026-11-28）
+10. [一个起点，无限创造：从 H3 到 H3 Family，1472 个模型，1.48 亿次下载](https://www.minimax.cn/blog/minimax-h3-family)（2026-11-24）
+11. [评估 MiniMax 内部模型的密码分析能力](https://www.minimax.cn/blog/practical-cryptanalysis-with-minimaxs-latest-internal-model)（2026-11-20）
+12. [MiniMax H3-Image 开源：让 4K 图像生成进入 10 秒时代](https://www.minimax.cn/blog/minimax-h3-image)（2026-11-10）
 13. [MiniMax H3 Image](https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-11-%E6%9C%88-10-%E6%97%A5)（2026-11-10） <!--orig:MiniMax H3 Image-->
 14. [插件即应用：MiniMax Code Mini App 正式发布](https://www.minimax.cn/blog/minimax-code-mini-app-1792650729)（2026-10-22）
 15. [MiniMax M3.1 Flash：重新定义 Agent 的性能与成本](https://www.minimax.cn/blog/minimax-m31f)（2026-10-19）
@@ -36,13 +36,13 @@
 23. [MiniMax M3](https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-6-%E6%9C%88-1-%E6%97%A5)（2026-06-01） <!--orig:MiniMax M3-->
 24. [MiniMax Agent Team: 为长程任务，持续进化而生](https://www.minimax.cn/blog/minimax-agent-team-long-running-1779893521)（2026-05-27）
 25. [为什么 MiniMax 大模型不认识"马嘉祺"？Minimax 内部排查稀疏 Token 遗忘问题的记录](https://www.minimax.cn/blog/sparse-token-forgetting-investigation)（2026-05-25） <!--orig:为什么MiniMax大模型不认识"马嘉祺"？MiniMax内部排查稀疏 Token 遗忘问题的记录-->
-26. [Music-2.6](https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-4-%E6%9C%88)（2026-04-01） <!--orig:Music-2.6-->
+26. [Music-2.6](https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-4-%E6%9C%88)（2026-04-10） <!--orig:Music-2.6-->
 27. [MiniMax M2.7: 开启模型的自我进化](https://www.minimax.cn/blog/minimax-m27)（2026-03-18）
 28. [MiniMax M2.7](https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-3-%E6%9C%88-18-%E6%97%A5)（2026-03-18） <!--orig:MiniMax M2.7-->
-29. [Music-2.5+](https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-3-%E6%9C%88)（2026-03-01） <!--orig:Music-2.5+-->
+29. [Music-2.5+](https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-3-%E6%9C%88)（2026-03-04） <!--orig:Music-2.5+-->
 30. [Forge: 可扩展的 Agent 强化学习框架与算法](https://www.minimax.cn/blog/forge-scalable-agent-rl)（2026-02-12）
 31. [MiniMax M2.5: 更快更强更智能，为真实世界生产力而生](https://www.minimax.cn/blog/minimax-m25)（2026-02-12）
-32. [MiniMax M2.5](https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-2-%E6%9C%88)（2026-02-01） <!--orig:MiniMax M2.5-->
+32. [MiniMax M2.5](https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-2-%E6%9C%88)（2026-02-12） <!--orig:MiniMax M2.5-->
 33. [MiniMax-M2-her 技术深度解析](https://www.minimax.cn/blog/minimax-m2-her)（2026-01-28）
 34. [Speech-2.8](https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-1-%E6%9C%88-23-%E6%97%A5)（2026-01-23） <!--orig:Speech-2.8-->
 35. [Music-2.5](https://platform.minimax.cn/docs/release-notes/models#2026-%E5%B9%B4-1-%E6%9C%88-16-%E6%97%A5)（2026-01-16） <!--orig:Music-2.5-->

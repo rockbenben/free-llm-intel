@@ -2,16 +2,14 @@
 vendor: groq
 title: Groq Compound and Compound Mini
 original_title: Groq Compound and Compound Mini
-url: https://console.groq.com/docs/changelog.md
+url: https://console.groq.com/docs/changelog.md#groq-compound-and-compound-mini
 date: 2025-09-04
 lang: en
 captured: 2026-10-08
 extractor: readability-v1
 status: ok
-body_sha: 71a40dc4b03b
+body_sha: 16984ce397d1
 ---
-
-### Added[Groq Compound and Compound Mini](#groq-compound-and-compound-mini)
 
 [Compound](https://console.groq.com/docs/compound/systems/compound) (`groq/compound`) and [Compound Mini](https://console.groq.com/docs/compound/systems/compound-mini) (`groq/compound-mini`) are Groq's production-ready agentic AI systems that integrate web search, code execution, and browser automation into a single API call. Moving from beta to general availability, these systems deliver frontier-level performance with leading quality, low latency, and cost efficiency for autonomous agent applications.
 
@@ -33,9 +31,7 @@ Built on OpenAI's GPT-OSS-120B and Meta's Llama models, Compound delivers \~25% 
 
 **Example Usage:**
 
-curl
-
-```
+```bash
 curl https://api.groq.com/openai/v1/chat/completions \
   -H "Authorization: Bearer $GROQ_API_KEY" \
   -H "Content-Type: application/json" \

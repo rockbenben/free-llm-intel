@@ -9,9 +9,8 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: 6f1ed7cc6ff9
+body_sha: 5626b3f90120
 ---
-
 
 2025年9月11日
 
@@ -21,6 +20,7 @@ body_sha: 6f1ed7cc6ff9
 
 作者：Bret Taylor
 
+![一幅抽象图，其中蓝色、淡蓝绿色与柔和桃色自然交融，勾勒出灵动流畅的曲线，传递出一种和谐与平衡之美。](https://images.ctfassets.net/kftzwdyauwt9/4Ig4haVPVMpkITgbthGWbG/8026d41c9e2b4682f4e4f2d7ce1f109a/nonprofit-and-pbc-noTitle-16x9.png?w=3840&q=90&fm=webp)
 
 OpenAI 计划进行架构调整，现有 OpenAI 非营利组织将控制一家公共利益公司 (PBC)，并直接共享其发展成果。自诞生之初，OpenAI 便以非营利组织的身份立足，至今初心未改，未来亦将坚守此道 — 坚持非营利组织的领导，以指引企业未来发展。
 
@@ -33,8 +33,6 @@ OpenAI 计划进行架构调整，现有 OpenAI 非营利组织将控制一家�
 我们满怀期待，倾听各方声音、汲取智慧，携手共绘新篇章：让慈善的力量、创新的火花与社区的领导力交相辉映，不仅塑造 AI 的未来应用图景，更定义“智能时代”的崭新风貌。
 
 *另请参阅 *[*OpenAI 与 Microsoft 的联合声明*](https://openai.com/index/joint-statement-from-openai-and-microsoft/)。
-
-- [2025 年](https://openai.com/news/?tags=2025)
 
 ## 作者
 

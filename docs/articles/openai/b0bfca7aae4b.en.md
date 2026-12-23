@@ -8,15 +8,12 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: b9fd9dce8c60
+body_sha: 33884132ad2c
 ---
-
-December 9, 2025
-
-Global Affairs
 
 # Bringing powerful AI to millions across Europe with Deutsche Telekom
 
+![OpenAI and Deutsche Telekom logos displayed side by side against a soft gradient background of blue, pink, and purple tones.](https://images.ctfassets.net/kftzwdyauwt9/7AOhPqzxL8exFZNXJmkRpZ/c28c6bac28a37a055072f269dca6f800/openai-deutsche-telekom-partnership-blog-16-9.png?w=3840&q=90&fm=webp)
 
 Today, we’re announcing a new collaboration with Deutsche Telekom to bring advanced AI capabilities to millions of people across Europe and to support their teams with the most capable tools from OpenAI.
 

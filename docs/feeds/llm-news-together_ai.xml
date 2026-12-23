@@ -231,23 +231,23 @@ sky jobs queue</code></pre>
 <h2>实现</h2>
 <p>代码和实现位于 cookbook 的 <code>post_training_cookbook.mopd</code> 包中。本节将介绍损失函数、它如何在 Together 后训练资源上运行，以及训练循环。</p>
 <h3>损失函数：对路由教师的反向 KL</h3>
-<p>记 $\pi_\theta$ 为学生，$\pi_{T(d)}$ 为领域 $d$ 的教师。对于来自领域 $d$ 的提示 $x$，学生采样一个答案 $y = (y_1, \dots, y_n)$。融合最小化相对于路由教师的反向 KL 散度，并对答案的各个 token 求和：</p>
-<p>$$\mathcal{L}(\theta) = \mathbb{E}_{x,\; y \sim \pi_\theta}\left[\sum_{t=1}^{n} \left(\log \pi_\theta(y_t \mid x, y_{&lt;t}) - \log \pi_{T(d)}(y_t \mid x, y_{&lt;t})\right)\right]$$</p>
-<p>求和中的每一项都是在位置 $t$ 处两个模型之间 KL 的单样本估计。当学生对其 token 的信心高于教师时该项为正，当教师更喜欢该 token 时为负。当学生的行为与教师完全一致时，每一项都为零。</p>
+<p>记 <span class="math-source" data-math="inline">$\pi_\theta$</span> 为学生，<span class="math-source" data-math="inline">$\pi_{T(d)}$</span> 为领域 <span class="math-source" data-math="inline">$d$</span> 的教师。对于来自领域 <span class="math-source" data-math="inline">$d$</span> 的提示 <span class="math-source" data-math="inline">$x$</span>，学生采样一个答案 <span class="math-source" data-math="inline">$y = (y_1, \dots, y_n)$</span>。融合最小化相对于路由教师的反向 KL 散度，并对答案的各个 token 求和：</p>
+<span class="math-source math-display" data-math="display">$$\mathcal{L}(\theta) = \mathbb{E}_{x,\; y \sim \pi_\theta}\left[\sum_{t=1}^{n} \left(\log \pi_\theta(y_t \mid x, y_{&lt;t}) - \log \pi_{T(d)}(y_t \mid x, y_{&lt;t})\right)\right]$$</span>
+<p>求和中的每一项都是在位置 <span class="math-source" data-math="inline">$t$</span> 处两个模型之间 KL 的单样本估计。当学生对其 token 的信心高于教师时该项为正，当教师更喜欢该 token 时为负。当学生的行为与教师完全一致时，每一项都为零。</p>
 <p>对每一项取负即可得到逐 token 的优势：</p>
-<p>$$A_t = \log \pi_{T(d)}(y_t \mid x, y_{&lt;t}) - \log \pi_\theta(y_t \mid x, y_{&lt;t})$$</p>
-<p>这与每个 token 都带奖励的策略梯度更新形式相同。学生提高具有正优势（$A_t &gt; 0$）的 token 的概率，降低具有负优势（$A_t &lt; 0$）的 token 的概率。在两模型一致的地方，$A_t$ 接近零，token 几乎不动。下图演示了针对一个简短答案的计算过程。</p>
+<span class="math-source math-display" data-math="display">$$A_t = \log \pi_{T(d)}(y_t \mid x, y_{&lt;t}) - \log \pi_\theta(y_t \mid x, y_{&lt;t})$$</span>
+<p>这与每个 token 都带奖励的策略梯度更新形式相同。学生提高具有正优势（<span class="math-source" data-math="inline">$A_t &gt; 0$</span>）的 token 的概率，降低具有负优势（<span class="math-source" data-math="inline">$A_t &lt; 0$</span>）的 token 的概率。在两模型一致的地方，<span class="math-source" data-math="inline">$A_t$</span> 接近零，token 几乎不动。下图演示了针对一个简短答案的计算过程。</p>
 <p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6b21b00a3c12389a5b99a136_04-signal.png" alt="一个简短答案的逐 token 优势计算示例，教师认为不太可能的 token 得到很大的负优势。"></p>
 <p>学生无法像利用奖励函数那样利用这个目标，因为只有当学生写出的文本是教师本身也可能写出的文本时，KL 才会低。另一面是学生会照搬教师所做的一切，包括教师自身的奖励作弊。</p>
 <h3>只对采样到的 token 评分</h3>
 <p>教师对每个 token 的看法来自它对学生实际写出的那个 token 的对数概率，而不是它在整个词表上的完整分布。Ma 等人还描述了一种 top-k 变体，比较教师在每个位置上最可能的 64 个 token。在他们的实验中，该变体得分略低于采样 token 形式（归一化得分 0.909 对 0.937）。Together 后训练的损失函数在每个位置只看一个对数概率，因此本方案采用采样 token 估计。</p>
 <h3>损失经过重要性采样并按求和计算</h3>
-<p>$A_t$ 中学生的对数概率来自采样时的生成器。更新则运行在训练器上，它持有相同的权重但计算出的对数概率略有差异（我们测得平均每个 token 相差 0.008 nats），而且在异步设置中生成器可能比训练器滞后一步。内置的 <code>LOSS_TYPE_IMPORTANCE_SAMPLING</code> 损失用两个概率的比值来校正这一差距：</p>
-<p>$$\mathcal{L}_{\text{IS}} = -\sum_{\text{samples}} \sum_{t} \frac{\pi_\theta^{\text{trainer}}(y_t)}{\pi_\theta^{\text{sampler}}(y_t)} \, A_t$$</p>
+<p><span class="math-source" data-math="inline">$A_t$</span> 中学生的对数概率来自采样时的生成器。更新则运行在训练器上，它持有相同的权重但计算出的对数概率略有差异（我们测得平均每个 token 相差 0.008 nats），而且在异步设置中生成器可能比训练器滞后一步。内置的 <code>LOSS_TYPE_IMPORTANCE_SAMPLING</code> 损失用两个概率的比值来校正这一差距：</p>
+<span class="math-source math-display" data-math="display">$$\mathcal{L}_{\text{IS}} = -\sum_{\text{samples}} \sum_{t} \frac{\pi_\theta^{\text{trainer}}(y_t)}{\pi_\theta^{\text{sampler}}(y_t)} \, A_t$$</span>
 <p>在依赖它之前，我们针对线上服务核验了两件事。第一，损失确实会在每个位置采用不同的优势。我们发送了逐 token 随机、仅在第一个 token 非零、以及仅在最后一个 token 非零的优势，每次上报的损失都与这个公式吻合到六位有效数字。第二，损失是对 token 求<strong>和</strong>，而不是求平均。</p>
 <p>求和意味着长答案权重更大。每个 token 贡献相同，因此某个领域在每次更新中所占的份额等于它在批次 token 中所占的份额，答案较短的领域对学生的推动较小。在我们的运行中，指令遵循只占不到十分之一的 token，但仍从其教师那里学到了东西，融合结果也说明了这一点。</p>
 <h3>裁剪优势</h3>
-<p>教师认为极不可能的 token 可能带有很大的负优势，少数这样的 token 就能主导一步更新。遵循 Ma 等人的做法，cookbook 将每个 $A_t$ 裁剪到 $[-5, 5]$（<code>MOPDConfig.advantage_clip</code>，设为 <code>None</code> 可关闭），并把被裁剪 token 的比例记录为 <code>advantage/clipped_frac</code>。</p>
+<p>教师认为极不可能的 token 可能带有很大的负优势，少数这样的 token 就能主导一步更新。遵循 Ma 等人的做法，cookbook 将每个 <span class="math-source" data-math="inline">$A_t$</span> 裁剪到 <span class="math-source" data-math="inline">$[-5, 5]$</span>（<code>MOPDConfig.advantage_clip</code>，设为 <code>None</code> 可关闭），并把被裁剪 token 的比例记录为 <code>advantage/clipped_frac</code>。</p>
 <p>本文中的运行是在加入裁剪之前完成的，因此训练时未做裁剪。一步中最负的优势在 -1.3 到 -20.7 之间，但在每一步中都有 99% 的 token 优势高于 -1.45。在我们保存用于检查的 1,200 个答案中，有 127 个至少包含一个低于 -5 的 token，其中 103 个是 24 点游戏的答案。裁剪只会触及很小一部分 token。</p>
 <h3>Together Post-training 中运行与资源的并行化</h3>
 <p>Together 后训练的<strong>模型资源</strong>是一组加载了基础模型的 GPU。它包含一个<strong>训练器</strong>（运行 <code>forward_backward</code> 和 <code>optim_step</code>）以及若干<strong>生成器</strong>副本（负责采样文本）。一个<strong>会话</strong>是该资源上的一个 LoRA 适配器，拥有自己的权重、优化器和检查点。一个用于 Qwen3.8-27B 的 LoRA 资源最多同时容纳五个会话，它们共享基础权重、训练器和生成器。你只需为资源付费，而不是为会话付费。</p>
@@ -259,7 +259,7 @@ sky jobs queue</code></pre>
 <p>三个阶段的同一台资源的五个会话槽位。颜色与图表一致：蓝色为数学，橙色为指令遵循，绿色为 24 点游戏，紫色为学生。</p>
 <h3>伪代码</h3>
 <p>训练循环与 RL 步骤使用的重要性采样更新相同。与 RL 唯一的不同在于优势的来源。</p>
-<ul><li>打开教师。每位教师都是从其专家的训练检查点启动的新会话，沿用专家的 LoRA rank 和 alpha，但不带优化器状态。</li><li>采样。学生的生成器回答每个提示，并返回每个 token 的对数概率，重要性采样损失本来就需要它。</li><li>由路由教师评分。答案按领域分组，每组以教师强制（teacher-forced）的方式交给其教师：把提示加答案作为一个提示发送，设置 <code>prompt_logprobs=True</code> 和 <code>max_tokens=1</code>，保留答案位置上的对数概率。各位教师同时评分。</li><li>训练。每个答案 token 都以获得裁剪到 $[-5, 5]$ 的 $A_t$ 作为优势，提示部分被屏蔽。执行一次带重要性采样损失的 <code>forward_backward</code>，然后 <code>optim_step</code> 和 <code>weights_sync</code>，这样下一批采样的就是更新后的学生。</li></ul>
+<ul><li>打开教师。每位教师都是从其专家的训练检查点启动的新会话，沿用专家的 LoRA rank 和 alpha，但不带优化器状态。</li><li>采样。学生的生成器回答每个提示，并返回每个 token 的对数概率，重要性采样损失本来就需要它。</li><li>由路由教师评分。答案按领域分组，每组以教师强制（teacher-forced）的方式交给其教师：把提示加答案作为一个提示发送，设置 <code>prompt_logprobs=True</code> 和 <code>max_tokens=1</code>，保留答案位置上的对数概率。各位教师同时评分。</li><li>训练。每个答案 token 都以获得裁剪到 <span class="math-source" data-math="inline">$[-5, 5]$</span> 的 <span class="math-source" data-math="inline">$A_t$</span> 作为优势，提示部分被屏蔽。执行一次带重要性采样损失的 <code>forward_backward</code>，然后 <code>optim_step</code> 和 <code>weights_sync</code>，这样下一批采样的就是更新后的学生。</li></ul>
 <pre><code># Open the teachers (teacher_sessions):
 teachers = {
     name: open_teacher(resources, name=name, training_checkpoint_id=checkpoint, lora_config=teacher_lora)
@@ -310,7 +310,7 @@ student.trainer.weights_sync()</code></pre>
 <p>在监控提示上，数学从 52.0% 升到 82.0%，指令遵循从 83.5% 升到 95.6%，24 点游戏从 73.0% 升到 90.0%。数学和 24 点游戏的大部分提升来自能在 token 预算内完成：在测试集上，数学专家的答案截断率为 2.2%，而基础模型为 41.0%。</p>
 <h2>将专家融合成一个学生</h2>
 <p>学生从基础模型上一个全新的 LoRA 适配器开始，三位教师则是从专家最终训练检查点启动的会话。每一次融合步骤：</p>
-<ul><li>从每个领域抽取 16 个训练提示。</li><li>以温度 1.0 从学生为每个提示采样 4 个答案，保留每个 token 的对数概率（共 192 个答案）。</li><li>把每个答案交给其领域的教师。三位教师同时为自己的答案评分。</li><li>为每个答案构建一个样本：屏蔽提示部分，每个答案 token 携带 $A_t$ = 教师对数概率减去学生对数概率。</li><li>执行一次带重要性采样损失的 <code>forward_backward</code>，然后 <code>optim_step</code> 和 <code>weights_sync</code>。</li></ul>
+<ul><li>从每个领域抽取 16 个训练提示。</li><li>以温度 1.0 从学生为每个提示采样 4 个答案，保留每个 token 的对数概率（共 192 个答案）。</li><li>把每个答案交给其领域的教师。三位教师同时为自己的答案评分。</li><li>为每个答案构建一个样本：屏蔽提示部分，每个答案 token 携带 <span class="math-source" data-math="inline">$A_t$</span> = 教师对数概率减去学生对数概率。</li><li>执行一次带重要性采样损失的 <code>forward_backward</code>，然后 <code>optim_step</code> 和 <code>weights_sync</code>。</li></ul>
 <p>三位教师和学生占用了该资源五个会话槽位中的四个。一次融合步骤的中位耗时为 62 秒：采样约 23 秒，教师评分 7 秒，<code>forward_backward</code> 27 秒，优化器步进和权重同步 2 秒。测量期间有另一个训练任务共享训练器，因此单独运行时一步应该会稍快一些。</p>
 <p>我们看到学生同时向三位教师靠拢。对每个路由教师的逐 token 反向 KL，数学从 0.039 降到 0.0008 nats，指令遵循从 0.047 降到 0.0058，24 点游戏从 0.071 降到 0.0012（第一步与最后五步的均值相比）。专家相对基础模型只是很小的 LoRA 更新，因此 KL 起点就很低。</p>
 <p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6b21b1d581fcc184fbe34027_09-fusion-token-signal.png" alt="50 步融合中学生相对每位教师的逐 token 反向 KL，以及各领域在补全 token 中所占份额的折线图。"></p>
@@ -903,7 +903,7 @@ else:
 <h2>结果</h2>
 <table><thead><tr><th>实验</th><th>训练数据</th><th>Lao chrF++</th><th>Lao 文字占比</th><th>Thai chrF++</th></tr></thead><tbody><tr><td>基础 student</td><td>无</td><td>5.5</td><td>11%</td><td>46.7</td></tr><tr><td>用人工参考做 SFT</td><td>945 条人工 Lao 译文</td><td>44.7</td><td>100%</td><td>5.3</td></tr><tr><td>蒸馏，仅 Lao</td><td>965 条 Kimi-K3.1-Pro 的 Lao 译文</td><td>41.8</td><td>100%</td><td>44.3</td></tr><tr><td>蒸馏，Lao + Thai</td><td>来自 Kimi-K3.1-Pro 的 965 条 Lao + 989 条 Thai</td><td>41.9</td><td>100%</td><td>47.4</td></tr><tr><td>蒸馏，Lao + Thai，Lao 数据 4×</td><td>来自 Kimi-K3.1-Pro 的 3,834 条 Lao + 989 条 Thai</td><td>44.3</td><td>100%</td><td>47.8</td></tr><tr><td>Kimi-K3.1-Pro teacher</td><td>-</td><td>47.5</td><td>100%</td><td>49.9</td></tr></tbody></table>
 <p>Lao 的数字用全部 1,012 句测试句，Thai 用 300 句。最好的一次 run 达到 teacher 得分的 93%。如果以基础模型的起点来量，它在 Lao 上补上了 base 到 teacher 之间 92% 的差距：</p>
-<p>$$\text{gap closed} = \frac{s_{\text{student}} - s_{\text{base}}}{s_{\text{teacher}} - s_{\text{base}}} = \frac{44.3 - 5.5}{47.5 - 5.5} = 0.92$$</p>
+<span class="math-source math-display" data-math="display">$$\text{gap closed} = \frac{s_{\text{student}} - s_{\text{base}}}{s_{\text{teacher}} - s_{\text{base}}} = \frac{44.3 - 5.5}{47.5 - 5.5} = 0.92$$</span>
 <p><strong>基础模型大体上是抓到了意思的，只是写错了语言。</strong> 回想一下那个老鼠的例子。在往返充分性上，基础模型那段 Thai 输出得分 64.6，略高于人工 Lao 参考译文（64.0）。蒸馏后的 student 得分 65.7，并且在 100% 的测试句上写出 Lao。所以主要的差距是“语言身份”，这也是为什么每一次 run 在第一次评估（第 25 或第 50 个 step）时就已经把文字修好了。</p>
 <p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6b0766acfba479086057a0a8_kimi-qwen-distillation-lao-script.png" alt="Lao 回答中写成 Lao 文字的比例随训练 step 变化的折线图。"></p>
 <p>Lao 回答中写成 Lao 文字的比例。每一次 run 在第一次评估时就已经把文字修好了。</p>

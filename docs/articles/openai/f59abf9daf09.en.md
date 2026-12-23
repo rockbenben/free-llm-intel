@@ -1,27 +1,19 @@
 ---
 vendor: openai
-title: GPT-5.4 Thinking System Card
-original_title: GPT-5.4 Thinking System Card
+title: GPT‑5.4 Thinking System Card
+original_title: GPT‑5.4 Thinking System Card
 url: https://openai.com/index/gpt-5-4-thinking-system-card
 date: 2026-03-05
 lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 4cad03fee2d7
+body_sha: 11ef42d7adee
 ---
-
-March 5, 2026
-
-Publication
-
-Safety
 
 # GPT‑5.4 Thinking System Card
 
-Read the System Card
-
-
+[Read the System Card(opens in a new window)](https://deploymentsafety.openai.com/gpt-5-4-thinking)
 
 ## Introduction
 

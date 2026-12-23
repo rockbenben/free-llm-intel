@@ -8,14 +8,10 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: fd0d1fe7ce4b
+body_sha: 89c5221947b0
 ---
 
-Feb 19 2026
-
-# Why speed wins: faster inference is about more than just quicker answers–it’s the new path to accuracy
-
-Eric Gardner
+[Eric Gardner](https://www.cerebras.ai/author/eric-gardner)
 
 Watching extraordinary athletes compete at the Winter Olympic games in Milano-Cortina these last two weeks, is a reminder that world-class performance demands excellence across many fronts—and is hard to sustain indefinitely.
 
@@ -92,10 +88,10 @@ Thankfully for you—unlike those journeys—it is easy for you to build applica
 
 †[https://commons.wikimedia.org/wiki/File:2023-02-12_BMW_IBU_World_Championships_Biathlon_Oberhof_2023_%E2%80%93_Men_12.5_km_Pursuit_by_Sandro_Halank%E2%80%93046.jpg](https://commons.wikimedia.org/wiki/File:2023-02-12_BMW_IBU_World_Championships_Biathlon_Oberhof_2023_%E2%80%93_Men_12.5_km_Pursuit_by_Sandro_Halank%E2%80%93046.jpg) (License: [https://creativecommons.org/licenses/by-sa/4.0/](https://creativecommons.org/licenses/by-sa/4.0/))
 
-- [https://openai.com/index/learning-to-reason-with-llms/](https://openai.com/index/learning-to-reason-with-llms/)
-- [https://www.langchain.com/state-of-agent-engineering](https://www.langchain.com/state-of-agent-engineering)
-- [https://openrouter.ai/state-of-ai](https://openrouter.ai/state-of-ai)
-- [https://www.cerebras.ai/blog/openai-gpt-oss-120b-runs-fastest-on-cerebras?utm_source=chatgpt.com](https://www.cerebras.ai/blog/openai-gpt-oss-120b-runs-fastest-on-cerebras)
-- [https://www.cerebras.ai/blog/building-real-time-digital-twin-with-cerebras-at-tavus](https://www.cerebras.ai/blog/building-real-time-digital-twin-with-cerebras-at-tavus)
-- [https://www.cerebras.ai/blog/case-study-cognition-x-cerebras](https://www.cerebras.ai/blog/case-study-cognition-x-cerebras)
-- [https://www.cerebras.ai/customer-spotlights/alphasense](https://www.cerebras.ai/customer-spotlights/alphasense)
+1. [https://openai.com/index/learning-to-reason-with-llms/](https://openai.com/index/learning-to-reason-with-llms/)
+2. [https://www.langchain.com/state-of-agent-engineering](https://www.langchain.com/state-of-agent-engineering)
+3. [https://openrouter.ai/state-of-ai](https://openrouter.ai/state-of-ai)
+4. [https://www.cerebras.ai/blog/openai-gpt-oss-120b-runs-fastest-on-cerebras?utm_source=chatgpt.com](https://www.cerebras.ai/blog/openai-gpt-oss-120b-runs-fastest-on-cerebras)
+5. [https://www.cerebras.ai/blog/building-real-time-digital-twin-with-cerebras-at-tavus](https://www.cerebras.ai/blog/building-real-time-digital-twin-with-cerebras-at-tavus)
+6. [https://www.cerebras.ai/blog/case-study-cognition-x-cerebras](https://www.cerebras.ai/blog/case-study-cognition-x-cerebras)
+7. [https://www.cerebras.ai/customer-spotlights/alphasense](https://www.cerebras.ai/customer-spotlights/alphasense)

@@ -9,9 +9,8 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: dc0e40d43eb2
+body_sha: e396ee88603b
 ---
-
 
 2025年10月28日
 
@@ -19,37 +18,21 @@ body_sha: dc0e40d43eb2
 
 DNP 利用 ChatGPT Enterprise 优化多个部门的工作流程并提升效率
 
+[联系销售团队](https://openai.com/zh-Hans-CN/contact-sales/)
 
-公司规模:
+![DNP 徽标及日文文字置于深色背景中央，背景中呈现亮泽的蓝黑色金属线圈。](https://images.ctfassets.net/kftzwdyauwt9/WgsZ0jezZqUShdCCAZmll/f1da4660fc27d9e3d2c9a4e975a40c1b/oai_DNP_hero.png?w=3840&q=90&fm=webp)
 
-大型企业
+公司规模: 大型企业
 
-区域:
+区域: 亚太地区与大洋洲
 
-亚太地区与大洋洲
+行业: 制造业
 
-行业:
-
-制造业
-
-产品:
-
-ChatGPT
+产品: ChatGPT
 
 成效
 
 90%
-
-
-
-
-
-
-
-
-
-
-
 
 的 ChatGPT Enterprise 应用案例取得了可衡量的成效
 
@@ -71,7 +54,6 @@ ChatGPT
 
 业务处理量提升倍数
 
-
 大日本印刷株式会社 (DNP) 成立于 1876 年，是全球规模最大的印刷企业之一，拥有超过 3.7 万名员工。DNP 的业务版图横跨智能传播、生活与医疗保健以及电子产品三大领域。在“构建未来标准”这一品牌宣言的指引下，公司致力于在推动可持续发展的同时，实现人与社会的深度链接。
 
 作为这一承诺的核心，DNP 长期以来始终积极拥抱前沿技术。2023 年 4 月，公司做出战略决策，在全集团范围内推广人工智能应用。同年 5 月，DNP 便已搭建起覆盖整个企业的安全应用环境。2025 年 2 月，公司正式在十大核心部门全面上线 ChatGPT Enterprise。在短短三个月内，他们便取得了显著成效：
@@ -91,6 +73,8 @@ ChatGPT
 — 大竹博行 (Hiroyuki Otake)，研发与工程管理部、ICT 控管办公室总经理
 
 得益于这一战略，个人的提效成果通过定制 GPT 和共享案例迅速在团队间传播开来，并最终演变为推动业务转型的主流模式。
+
+![在晴朗蓝天下，带有 DNP 徽标的现代玻璃办公楼矗立于城市中，周围环绕着树木与城市建筑。](https://images.ctfassets.net/kftzwdyauwt9/1dGUQOMg1YfLMk2eOrbuzE/68049b35c4571eca6dcfccc8a57f5f46/DNP_%C3%A3__%C3%A3__%C3%A3__.jpg?w=3840&q=90&fm=webp)
 
 ### 专利调研耗时缩短 95%
 
@@ -159,6 +143,8 @@ DNP 正利用 ChatGPT Enterprise 推动 IT 治理的现代化转型。信息创�
 
 秉持“构建未来标准”这一品牌愿景，DNP 正致力于发挥在印刷与信息技术领域的优势，加速向“AI 原生企业”转型，为社会打造全新的标准。
 
-## 开启办公新时代
+## 迈入工作新时代
 
-全球逾百万家企业正通过 OpenAI 获得切实收益。
+全球已有超过 100 万家企业借助 OpenAI 取得切实成果。
+
+[联系销售团队](https://openai.com/zh-Hans-CN/contact-sales/)

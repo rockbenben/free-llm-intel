@@ -8,16 +8,14 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 4956bd65596f
+body_sha: 314baa5bc012
 ---
 
-AI Model Calibration: The Benchmark Nobody Optimizes
-
-Published on 2026.09.25 by Niklas
+![AI Model Calibration: The Benchmark Nobody Optimizes](https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/09/calibration.png)
 
 [DeepSeek V4 Pro](https://deepinfra.com/deepseek-ai/DeepSeek-V4-Pro) scores 42 on the [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/#artificial-analysis-intelligence-index). On the AA-Omniscience benchmark, which asks models hard factual questions and measures whether they answer or admit uncertainty, it has a 95% hallucination rate. That means when V4 Pro does not have the answer, it guesses anyway roughly 95 times out of 100. GPT-5.6 Sol, the composite intelligence leader at index 59, has a 92.2% hallucination rate on the same benchmark ([https://artificialanalysis.ai/evaluations/omniscience](https://artificialanalysis.ai/evaluations/omniscience)). A smarter model, almost equally prone to making things up when it does not know.
 
-These numbers get noted in model reviews and then largely ignored in the model selection process. The standard AI evaluation infrastructure rewards being right, not knowing when not to answer. A model that answers every question and is correct 60% of the time scores higher than a model that only answers the questions it is confident about and is correct 80% of the time, because abstentions count as wrong on most benchmarks.
+These numbers get noted in model reviews and then largely ignored in the model selection process. The standard AI evaluation infrastructure rewards being right, not knowing when not to answer. A model that answers every question and is correct 60% of the time can score higher than a model that only answers the questions it is confident about and is correct 80% of the time on those answers, depending on coverage, because abstentions count as wrong on most benchmarks.
 
 The benchmark infrastructure is optimized for capability at its ceiling. For a large class of real production use cases, that is the wrong thing to measure.
 
@@ -52,6 +50,8 @@ AA-Omniscience is one of the few systematic attempts to measure this failure mod
 | DeepSeek V4 Pro | 44 | 94% | Not published | Near-total overconfidence; answers regardless of knowledge |
 | DeepSeek V4 Flash | n/a | 96% | Not published | Higher hallucination rate than V4 Pro |
 | Command A+ | n/a | 14.2% | Not published | Leads the AA-Omniscience leaderboard; built for grounded enterprise use |
+
+*Archive note: the introduction and table report different DeepSeek V4 Pro values (42/95% versus 44/94%). The original does not specify enough measurement-date/version details to reconcile them; both are retained.*
 
 The table above shows a pattern that appears consistently across calibration research: there is no reliable correlation between a model’s intelligence index score and its calibration. Claude Fable 5, the highest-scoring model on the AA Intelligence Index, has a higher hallucination rate on AA-Omniscience than Claude Opus 4.8, which scores 7 index points lower. GPT-5.6 Sol, at index 59, has a 92.2% hallucination rate. Opus 4.8, at 56, admits uncertainty more than 2.5 times as often when it does not know the answer.
 
@@ -116,17 +116,3 @@ Calibration is the benchmark nobody’s optimising for. It is not the benchmark 
 DeepInfra serves both ends of the calibration spectrum. [Claude Opus 4.8](https://deepinfra.com/anthropic/claude-opus-4-8) for applications where confident wrong answers are the primary failure mode. DeepSeek V4 Pro for high-volume workloads where output is verifiable, and cost efficiency dominates. All models are accessible via a single OpenAI-compatible endpoint, so testing calibration differences on your specific task distribution is a model parameter change, not an integration change.
 
 Browse all models: [deepinfra.com/models](https://deepinfra.com/models)
-
-Related articles
-
-Kimi K3 vs DeepSeek V4 Pro vs GLM-5.2: Open-Weight AI Model Comparison
-
-<p>In the span of three months, three Chinese AI labs shipped open-weight models that individually would have rewritten the frontier story. Together, they signal something more structural: the open-weight tier is no longer a budget alternative to closed models. Kimi K3 (Moonshot AI, July 2026 — now also available through DeepInfra), DeepSeek V4 Pro (DeepSeek, [&hellip;]</p>
-
-MCP Servers Explained: A Practical Guide for Developers
-
-<p>Giving an AI application access to a database, API, file system, or internal service sounds simple until you have to maintain the integration. You need to define what the model can access, describe operations, execute requests safely, return structured results, and handle authentication. You may need to repeat much of that work when another AI [&hellip;]</p>
-
-Model Deprecation: Build LLM Apps That Last
-
-<p>Your model ID is the shortest-lived dependency in your stack and odds are it doesn’t have a maintenance schedule. On June 15, 2026, claude-sonnet-4-20250514 and claude-opus-4-20250514 stopped answering requests. Anthropic had posted the notice 62 days earlier. Teams with either string in a call site learned about it from an error rate, not an email. [&hellip;]</p>

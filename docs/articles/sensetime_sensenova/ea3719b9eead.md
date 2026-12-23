@@ -3,13 +3,13 @@ vendor: sensetime_sensenova
 title: 双擎升级！商汤大装置 DeepSeek 企业版上线+免费版扩容
 original_title: 
 url: https://www.sensetime.com/cn/news/51169377
-date: 2025-02-24
+date: 2025-02-25
 lang: zh
 captured: 2026-11-21
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: b263f2516721
+body_sha: 51db78bab7c2
 ---
 
 今年2月，商汤大装置万象平台正式上线了DeepSeek-R1、DeepSeek-V3等模型，并为免费版提供3个月内千万Token额度，受到客户的热烈响应。
@@ -53,9 +53,3 @@ l **算力扩容：**全面切换国产算力，支持高并发，多人同时�
 ![大装置-DS.jpg](https://oss.sensetime.com/1733df5ce40cd7b1e30b2a973c6ee5db/%E5%A4%A7%E8%A3%85%E7%BD%AE-DS.jpg)
 
 商汤大装置始终致力于为企业和开发者提供高效率、低成本、规模化的新型人工智能基础设施，可支持商汤“日日新”融合大模型 SenseNova、DeepSeek、Qwen、Llama等大模型。未来，商汤还将继续提供强大的技术支持和全方位的服务保障，持续为行业输出高效、易用、普惠的AI云服务，帮助客户实现业务场景的提智增效。
-
-#新闻#SenseTime
-
-## 更多资讯
-
-[**从大国外交现场到城市公共空间，商汤科技亮相APEC领导人会议周**2026/11/20](https://www.sensetime.com/cn/news/sensetime-apec-leaders-week-20261120-1525)[**商汤小浣熊·金融版正式推出，深化AI在金融行业的场景化应用**2026/11/19](https://www.sensetime.com/cn/news/sensetime-raccoon-finance-20261119-1522)[**SenseNova U1 Pro 获 Design Arena 双榜中国第一、全球第六**2026/11/19](https://www.sensetime.com/cn/news/sensenova-u1-pro-design-arena-20261119-1414)

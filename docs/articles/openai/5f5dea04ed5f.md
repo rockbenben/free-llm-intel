@@ -9,9 +9,8 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: b6819aec264e
+body_sha: a830fac9d2c8
 ---
-
 
 2025年11月25日
 
@@ -19,31 +18,15 @@ body_sha: b6819aec264e
 
 通过将 OpenAI 模型集成到其工具和工作流程中，JetBrains 正在重新定义开发人员借助 AI 进行设计、推理与软件构建的方式
 
+[联系销售团队](https://openai.com/zh-Hans-CN/contact-sales/)
 
-公司规模:
+公司规模: 中型企业
 
-中型企业
+区域: 欧洲和英国
 
-区域:
+行业: 金融
 
-欧洲和英国
-
-行业:
-
-金融
-
-产品:
-
-
-
-
-
-
-
-
-
-ChatGPT, API
-
+产品: ChatGPT, API
 
 如果你不编写软件，你可能从未听说过 JetBrains。
 
@@ -114,6 +97,12 @@ Kris Kang，JetBrains 产品负责人
 
 Kris Kang，JetBrains 产品负责人
 
-## 开启办公新时代
+## 迈入工作新时代
 
-全球逾百万家企业正通过 OpenAI 获得切实收益。
+全球已有超过 100 万家企业借助 OpenAI 取得切实成果。
+
+[联系销售团队](https://openai.com/zh-Hans-CN/contact-sales/)
+
+## 原文视频
+
+[这段视频展示了 JetBrains 如何运用 OpenAI 工具加速软件开发、提升生产力。视频开篇呈现了 JetBrains 的办公场景与开发人员编写代码的画面，穿插着团队成员讨论如何将 AI 融入工作流的访谈片段。视觉呈现聚焦于协作空间、产品演示，以及集成了 ChatGPT 与代码编写辅助工具的界面。影片着重凸显创新、开发人员赋能以及 OpenAI 技术的实际应用。视频配有振奋人心的现代配乐，并提供字幕以保障信息可达性。](https://player.vimeo.com/video/1137858142?h=12955cc6db)

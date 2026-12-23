@@ -9,7 +9,7 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 93db0a984a06
+body_sha: ee5aeac50eae
 ---
 
 ### [CHANGELOG.md](https://github.com/groq/groq-changelog/commit/3e0d86955b531ee3a8076d0f3a1bc63260daaf72#diff-06572a96a58dc510037d5efa622f9bec8519bc1beab13c9f251e97e657a9d4ed)
@@ -30,7 +30,7 @@ Python SDK 已更新至 v0.30.0，TypeScript SDK 已更新至 v0.27.0。
 
 ### [ADDED] Moonshot AI Kimi 2 Instruct
 
-[Kimi K2 Instruct](https://console.groq.com/docs/model/moonshotai/kimi-k2-instruct) 是 Moonshot AI 的尖端混合专家（MoE）语言模型，总参数量达 1 万亿，每 token 激活参数为 320 亿。该模型专为智能体智能（agentic intelligence）设计，在工具使用、编程以及跨领域的自主问题解决方面表现出色。
+[Kimi K2 Instruct](https://console.groq.com/docs/model/moonshotai/kimi-k2-instruct) 是 Moonshot AI 的先进的混合专家（MoE）语言模型，总参数量达 1 万亿，每 token 激活参数为 320 亿。该模型专为智能体任务设计，在工具使用、编程以及跨领域的自主问题解决方面表现出色。
 
 Kimi K2 Instruct 非常适合智能体场景和编程任务。[了解更多关于如何使用工具的信息](https://console.groq.com/docs/tool-use)。
 

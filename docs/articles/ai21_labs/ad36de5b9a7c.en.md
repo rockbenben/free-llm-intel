@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: ba15b6034b3b
+body_sha: 5199f38258e9
 ---
 
 Earlier this year, we [introduced Maestro](https://www.ai21.com/blog/maestro-ai-planning-orchestration/): a new kind of agentic AI system designed to tackle complex, data-intensive tasks with precision. Since then, we’ve seen growing interest from teams across the enterprise—from legal to finance—who are ready to move beyond prototype chatbots and into real-world automation.
@@ -46,6 +46,8 @@ AI21 Maestro is not a framework or a toolkit. It’s an AI system with built-in 
 - **Give you full visibility into results** with a visual execution graph and confidence scores—so you can trace how every decision was made.
 - **Customize performance to your data and use case** through offline simulations that optimize for accuracy, speed, and resource efficiency—before anything runs in production.
 
+![AI21 Maestro Agent](https://www.ai21.com/wp-content/uploads/2025/07/AI-Built-for-Enterprise-Knowledge-Work_Inner_Image-1024x576.webp)
+
 All this happens autonomously, without the months of R&D work—manually hard-coding decision logic or error handling flows.
 
 ## What You Can Do with Maestro
@@ -61,6 +63,8 @@ Compliance teams can feed Maestro a mix of new regulations, historical filings, 
 Go-to-market teams can ask Maestro: “What are the top customer concerns in Q2 across Europe?” It pulls from CRM notes, support tickets, and feedback forms—then distills the most frequent issues, regional patterns, and product gaps into a structured executive summary. No dashboards. No tagging rules. No delays.
 
 These are just two examples. Anywhere your team is buried in messy, multi-source, data-intensive workflows—Maestro can step in. In the video below you can see how Maestro is used on a compliance use case.
+
+[Watch video](https://player.vimeo.com/video/1099369187?dnt=1)
 
 ## Why Maestro Delivers When Others Don’t
 

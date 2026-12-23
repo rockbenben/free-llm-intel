@@ -8,20 +8,14 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: f15cac112d3d
+body_sha: 216da56088d2
 ---
-
-
-November 15, 2016
-
-Company
 
 # OpenAI and Microsoft
 
-We’re working with Microsoft to start running most of our large-scale experiments on Azure.
+![OpenAI And Microsoft](https://images.ctfassets.net/kftzwdyauwt9/cbeae218-21e3-4368-2d90bbba1494/d045c17c3c7e83b5c7ac86382b955c87/openai-and-microsoft.png?w=3840&q=90&fm=webp)
 
 Illustration: Justin Jay Wang
-
 
 We’re working with Microsoft to start running most of our large-scale experiments on Azure. This will make Azure the primary cloud platform that OpenAI is using for deep learning and AI, and will let us conduct more research and share the results with the world.
 
@@ -31,8 +25,7 @@ In the coming months we will use thousands to tens of thousands of these machine
 
 We’ll share the results of this partnership with everyone: along with publishing our research results, we’ll continue releasing open-source software making it easier for people to run large-scale AI workloads on the cloud. We’ll also be giving feedback to the Microsoft team so that Azure’s capabilities keep pace with our understanding of AI.
 
-It’s great to work with another organization that believes in the importance of [democratizing access to AI](https://news.microsoft.com/features/democratizing-ai/). We’re looking forward to accelerating the AI community through this partnership.
-
+It’s great to work with another organization that believes in the importance of [democratizing access to AI⁠(opens in a new window)](https://news.microsoft.com/features/democratizing-ai/). We’re looking forward to accelerating the AI community through this partnership.
 
 ## Authors
 

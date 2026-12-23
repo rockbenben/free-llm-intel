@@ -9,10 +9,10 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: b573e0c6a5eb
+body_sha: 9a0685c3f178
 ---
 
-如果你看看 2024 年的 LinkedIn 帖子和主题演讲标题，你可能会以为那是 AI agent 的*元*年。社交网络上充斥着各种 agent 处理复杂任务的视频，从点披萨到写生产级代码。概念上的飞跃出现在 Anthropic 于 10 月发布"[Computer use](https://www.anthropic.com/news/3-5-models-and-computer-use)"之后，紧接着 OpenAI 的"[Operator](https://openai.com/index/introducing-operator/)"更进一步——agent 连接到计算机，获得键盘和鼠标的访问权限，就像真正的人类一样。尽管这些仍是早期技术，但它们被如此自然地呈现出来这一事实本身，既令人兴奋又令人不安。
+如果你看看 2024 年的 LinkedIn 帖子和主题演讲标题，你可能会以为那是 [AI agent](https://www.ai21.com/ai-agents/) 的*元*年。社交网络上充斥着各种 agent 处理复杂任务的视频，从点披萨到写生产级代码。概念上的飞跃出现在 Anthropic 于 10 月发布"[Computer use](https://www.anthropic.com/news/3-5-models-and-computer-use)"之后，紧接着 OpenAI 的"[Operator](https://openai.com/index/introducing-operator/)"更进一步——agent 连接到计算机，获得键盘和鼠标的访问权限，就像真正的人类一样。尽管这些仍是早期技术，但它们被如此自然地呈现出来这一事实本身，既令人兴奋又令人不安。
 
 许多公司承诺用单个 AI agent 取代整个开发团队的解决方案，但现实描绘的是另一番景象。不仅实际生产环境中几乎没有 AI agent，而且大多数自称 AI agent 的产品*缺乏真正的"自主性（agency）"*。承诺与现实之间的差距并不令人意外——这是科技界屡见不鲜的模式。尽管如此，理解这个差距*为什么*如此之大仍然至关重要，尤其是在我们面对一项旨在改变我们开发和运行软件系统方式的技术时。
 
@@ -26,7 +26,7 @@ body_sha: b573e0c6a5eb
 
 ### 1. 质量
 
-我们交给 AI agent 的任务，往往对人类自己来说都很困难。以项目管理为例——你需要同时把握业务和技术层面，与不同的人有效沟通，并做出艰难决策。虽然我们看到模型推理能力取得了令人瞩目的突破（例如 [OpenAI 的 o3](https://www.youtube.com/watch?v=SKBG1sqdyIU)），但它们还不够成熟到可以独立担当。而且语言模型常见的所有责任和可靠性问题在这里同样适用。诚然，AI agent 包含大量护栏层，但总体而言我们对 agent 的期望*高于*对标准语言模型的期望。可靠性问题的一个生动例子是针对 [Air Canada](https://www.forbes.com/sites/marisagarcia/2024-02-19/what-air-canada-lost-in-remarkable-lying-ai-chatbot-case/) 的诉讼——该案最终以该公司为其聊天机器人的错误信息赔付告终。有这样的判例在先，任何公司在把 AI agent 驱动的功能推向生产环境之前都会三思。
+我们交给 AI agent 的任务，往往对人类自己来说都很困难。以项目管理为例——你需要同时把握业务和技术层面，与不同的人有效沟通，并做出艰难决策。虽然我们看到模型推理能力取得了令人瞩目的突破（例如 [OpenAI 的 o3](https://www.youtube.com/watch?v=SKBG1sqdyIU)），但它们还不够成熟到可以独立担当。而且语言模型常见的所有责任和可靠性问题在这里同样适用。诚然，AI agent 包含大量护栏层，但总体而言我们对 agent 的期望*高于*对标准语言模型的期望。可靠性问题的一个生动例子是针对 [Air Canada](https://www.forbes.com/sites/marisagarcia/2024/02/19/what-air-canada-lost-in-remarkable-lying-ai-chatbot-case/) 的诉讼——该案最终以该公司为其聊天机器人的错误信息赔付告终。有这样的判例在先，任何公司在把 AI agent 驱动的功能推向生产环境之前都会三思。
 
 ### 2. 资源
 
@@ -44,6 +44,8 @@ body_sha: b573e0c6a5eb
 
 ## 那么，如果这些不是真正的"Agent"，它们是什么？
 
+![梗图](https://www.ai21.com/wp-content/uploads/2025/02/image.png)
+
 在现阶段，大多数商业"AI Agent"解决方案通常属于以下几类之一：
 
 ### 工具使用与 Function Calling
@@ -60,7 +62,9 @@ body_sha: b573e0c6a5eb
 该方法最早于 [2023 年被提出](https://arxiv.org/pdf/2210.03629)，结合了任何 agent 的两项基本能力：对指令和状态进行推理的能力，以及采取行动的能力。它使用[思维链（Chain of Thought）](https://arxiv.org/pdf/2201.11903)等技术来处理深度逻辑过程（想象需要一步步求解的应用题），再加上连接外部工具的能力。在每一步，模型基于已有数据做出*观察*，决定一个*行动*，执行它，然后进入下一个观察阶段。如此循环，直到最终决定向用户返回响应。
 这里存在明显的限制：过程是顺序运行的，这使运行时优化变得困难。此外，最终用户无法控制决策序列，一切都以自主方式进行。这也许方便，但结果并不总是理想，而且调试几乎不可能。
 
-ReAct 框架图，REACT: SYNERGIZING REASONING AND ACTING IN LANGUAGE MODELS, 2023
+![ReAct：推理与行动](https://www.ai21.com/wp-content/uploads/2025/02/image-1.png)
+
+*ReAct 框架图，REACT: SYNERGIZING REASONING AND ACTING IN LANGUAGE MODELS, 2023*
 
 ## 但这不仅仅是炒作
 

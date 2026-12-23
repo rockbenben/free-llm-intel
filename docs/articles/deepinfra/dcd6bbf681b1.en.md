@@ -8,12 +8,8 @@ lang: en
 captured: 2026-10-24
 extractor: readability-v1
 status: ok
-body_sha: c03e7c0d2a7f
+body_sha: f303a5f8fb7e
 ---
-
-# Best API Providers for Wan 3.0 Integration
-
-Published on 2026.10.23 by DeepInfra
 
 ![Best API Providers for Wan 3.0 Integration](https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/10/integration.png)
 
@@ -21,7 +17,7 @@ Wan3.0 is Alibaba’s all-in-one video generation model. It accepts text, images
 
 Production use raises practical questions. Video jobs run asynchronously, reference inputs can be large, and each provider exposes a different slice of the model’s features and bills it differently.
 
-This guide compares the main API providers and SaaS platforms for Wan3.0, with what each one actually charges. Match one to your integration, compliance needs, and budget.
+This guide compares the main API providers and SaaS platforms for Wan3.0, with what each one actually charges. Match one to your integration, compliance needs, and budget. For measured speed and latency, see our [Wan 3.0 API benchmarks](https://deepinfra.com/blog/wan-3-0-api-benchmarks).
 
 ## **Summary of the Best Wan3.0 Providers**
 
@@ -177,7 +173,7 @@ MuAPI gives backend teams a choice between polling and webhook delivery, which m
 
 #### Pricing
 
-Prime is billed by resolution and duration, from $0.136 per generation at 720p and 2 seconds up to $8.40 at 1080p and 30 seconds. The per-second math matches fal and Atlas Cloud Prime: $0.068, $0.14, and $0.28. Standard and Spicy are pay-per-second, with the exact rate shown in the completed task response.
+Prime is billed by resolution and duration, from $0.136 per generation at 720p and 2 seconds (the original’s example conflicts with its stated $0.14/s 720p rate, which would give $0.28; verify the actual rate) up to $8.40 at 1080p and 30 seconds. The per-second math matches fal and Atlas Cloud Prime: $0.068, $0.14, and $0.28. Standard and Spicy are pay-per-second, with the exact rate shown in the completed task response.
 
 ## **Conclusion and Recommendations**
 
@@ -189,13 +185,3 @@ Integrating Wan3.0 means weighing your infrastructure, compliance needs, and dev
 - **Budgeting and delivery options:** PoYo’s credits simplify spend tracking before each call. MuAPI supports polling or webhooks, with Standard, Prime, and Spicy variants at matching per-second Prime rates.
 
 DeepInfra is a strong default when you want one API across Wan generations, zero data retention, and a single listed rate for 1080P renders. A similar guide covers the [SaaS tools and API platforms for Kimi K3](https://deepinfra.com/blog/best-kimi-k3-saas-tools-api-platforms).
-
-Related articles
-
-[![GLM-5.1 on DeepInfra: Z.AI’s Agentic Engineering Model](https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/05/GLM-5.1.png)](https://deepinfra.com/blog/glm-5-1-deepinfra-agentic-engineering-model)[GLM-5.1 on DeepInfra: Z.AI’s Agentic Engineering Model](https://deepinfra.com/blog/glm-5-1-deepinfra-agentic-engineering-model)<p>Z.AI&#8217;s GLM-5.1 scores 58.4 on SWE-Bench Pro — ahead of both Claude Opus 4.6 (57.3) and GPT-5.4 (57.7) on real-world software engineering tasks. It&#8217;s the direct successor to GLM-5, designed for agentic engineering: long-horizon coding tasks, terminal operations, and repository-level work. The core design premise is that previous models, including GLM-5, tend to plateau after [&hellip;]</p>
-
-[![Wan 3.0 API Benchmarks: Speed, Latency & Cost](https://deepinfrabldev.wpenginepowered.com/wp-content/uploads/2026/10/api.png)](https://deepinfra.com/blog/wan-3-0-api-benchmarks)[Wan 3.0 API Benchmarks: Speed, Latency & Cost](https://deepinfra.com/blog/wan-3-0-api-benchmarks)<p>Key Takeaways Wan is Alibaba&#8217;s family of video generation models. The earlier Wan2.2 models ship as open weights under Apache 2.0, while later releases such as Wan2.6, Wan2.7, and Wan3.0 are delivered through hosted APIs. Wan 3.0 is the first Wan model to accept documents and web pages as input. It also doubles the maximum [&hellip;]</p>
-
-[![From Screenshots to Tool Calls: NVIDIA Nemotron 3.5 Super VL on DeepInfra](https://deepinfra.com/blog/nvidia-nemotron-3-5-super-vl-release.png)](https://deepinfra.com/blog/nvidia-nemotron-3-5-super-vl-release)[From Screenshots to Tool Calls: NVIDIA Nemotron 3.5 Super VL on DeepInfra](https://deepinfra.com/blog/nvidia-nemotron-3-5-super-vl-release)NVIDIA Nemotron 3.5 Super VL, the new open multimodal model in the Nemotron family, is available on DeepInfra from day zero. It brings visual understanding, reasoning, and tool calling together in one model, through an OpenAI-compatible API with pay-per-token pricing.
-
-[View all](https://deepinfra.com/blog)

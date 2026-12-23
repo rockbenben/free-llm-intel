@@ -9,27 +9,28 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: dd7ffb93df49
+body_sha: 5a8d118af387
 ---
 
 2025年7月17日
 
+[产品](https://openai.com/news/product-releases/)
 
+[发布](https://openai.com/research/index/release/)
 
 # 隆重推出 ChatGPT 智能体：连接研究与实践
 
 ChatGPT 现已具备自主思考与行动的能力，能够主动从其智能体技能库中选择合适的工具，利用自身计算机系统为您完成任务。
 
-
+[试用 ChatGPT（在新窗口中打开）](https://chatgpt.com/)
 
 ## This launch post is outdated.
 
 For current agentic work and team workflows, explore:
 
-Workspace agents
+[Workspace agents](https://openai.com/business/workspace-agents/)
 
-ChatGPT Work
-
+[ChatGPT Work](https://openai.com/chatgpt-work/)
 
 ChatGPT 现在可以使用自己的计算机为您处理工作，从头到尾完成复杂任务。
 
@@ -53,7 +54,7 @@ ChatGPT 通过其自身的虚拟计算机执行这些任务，能够灵活地在
 
 ## 一个为您服务、与您协作的智能体
 
-我们为 ChatGPT 智能体配备了一套工具：通过图形用户界面与网络交互的可视化浏览器、用于简单推理型网络查询的文本浏览器、终端以及直接 API 访问权限。智能体还可以利用 [ChatGPT 连接器](https://help.openai.com/en/articles/11487775-connectors-in-chatgpt)，这使您能够将 Gmail 和 Github 等应用连接到 ChatGPT，以便 ChatGPT 能够查找与您的提示相关的信息并在其回复中使用这些信息。您还可以通过接管浏览器在任何网站上登录，这使 ChatGPT 能够在研究和任务执行方面更加深入和广泛。为 ChatGPT 提供这些不同的网络信息访问与交互途径，这意味着其能够选择最优路径以最高效地完成任务。例如，它可以通过 API 获取您的日历信息，利用基于文本的浏览器高效处理大量文本，同时还能与主要为人类设计的网页进行视觉交互。
+我们为 ChatGPT 智能体配备了一套工具：通过图形用户界面与网络交互的可视化浏览器、用于简单推理型网络查询的文本浏览器、终端以及直接 API 访问权限。智能体还可以利用 [ChatGPT 连接器⁠（在新窗口中打开）](https://help.openai.com/en/articles/11487775-connectors-in-chatgpt)，这使您能够将 Gmail 和 Github 等应用连接到 ChatGPT，以便 ChatGPT 能够查找与您的提示相关的信息并在其回复中使用这些信息。您还可以通过接管浏览器在任何网站上登录，这使 ChatGPT 能够在研究和任务执行方面更加深入和广泛。为 ChatGPT 提供这些不同的网络信息访问与交互途径，这意味着其能够选择最优路径以最高效地完成任务。例如，它可以通过 API 获取您的日历信息，利用基于文本的浏览器高效处理大量文本，同时还能与主要为人类设计的网页进行视觉交互。
 
 所有这些操作均通过其自身的虚拟计算机完成，该虚拟计算机能够保留任务所需的背景信息，即使在使用多个工具时也是如此——模型可以选择使用文本浏览器或视觉浏览器打开页面，从网络下载文件，通过在终端中运行命令对文件进行操作，然后在视觉浏览器中查看输出结果。该模型会根据任务需求调整其处理方式，以实现快速、准确且高效的任务执行。
 
@@ -65,23 +66,135 @@ ChatGPT 智能体专为迭代式、协作式工作流程设计，相比以往模
 
 该模型的先进功能在其在评估中的表现中得到体现，这些评估衡量了其在网页浏览和现实世界任务完成能力方面的表现，达到了行业领先水平 (SOTA)。
 
-在[**《人类的最后考试》**](https://agi.safe.ai/)*中，这是一项评估 AI 在专家级问题上跨多个领域表现的测试，ChatGPT 智能体所采用的模型在该测试中取得了新的 pass@1 单项基准最高水平 (SOTA)，达到 41.6%。由于智能体能够动态规划并自主选择工具，它可以在不同运行中以多种方式完成同一任务。当我们采用简单的并行展开策略进行扩展——同时运行多达八次尝试，并选取自我报告置信度最高的结果——智能体的 HLE 分数提升至 44.4。
+在[**《人类的最后考试》**⁠（在新窗口中打开）](https://agi.safe.ai/)*中，这是一项评估 AI 在专家级问题上跨多个领域表现的测试，ChatGPT 智能体所采用的模型在该测试中取得了新的 pass@1 单项基准最高水平 (SOTA)，达到 41.6%。由于智能体能够动态规划并自主选择工具，它可以在不同运行中以多种方式完成同一任务。当我们采用简单的并行展开策略进行扩展——同时运行多达八次尝试，并选取自我报告置信度最高的结果——智能体的 HLE 分数提升至 44.4。
 
-**FrontierMath**** 是已知最难的数学基准测试，包含新型未发表的问题，这些问题往往需要专家数学家花费数小时甚至数天才能解决。通过使用工具（如访问终端进行代码执行），ChatGPT 智能体的准确率达到 27.4%，远超之前的所有模型。
+#### 人类的最后考试（完整套装） · Expert-Level Questions Across Subjects
+
+[查看原文交互图表](https://openai.com/zh-Hans-CN/index/introducing-chatgpt-agent/#chart-3Wym3Sda3rYBadQBnOhKQ)
+
+官方图表原始数据，不执行图表变换；轴单位和筛选方式请参阅原图。
+
+| model | value | labelValue | color | top |
+| --- | --- | --- | --- | --- |
+| OpenAI o3 (no tools) | 0.203 | 0.203 | theme3 | true |
+| ChatGPT agent (no tools) | 0.23 | 0.23 | theme2_stripes4 | true |
+| OpenAI o3 (python + browsing) | 0.249 | 0.249 | theme3 | true |
+| Deep research (python + browsing) | 0.266 | 0.266 | theme3 | true |
+| ChatGPT agent (browser + computer + terminal) | 0.416 | 0.416 | theme2_stripes4 | true |
+
+**FrontierMath**（注 2）是已知最难的数学基准测试，包含新型未发表的问题，这些问题往往需要专家数学家花费数小时甚至数天才能解决。通过使用工具（如访问终端进行代码执行），ChatGPT 智能体的准确率达到 27.4%，远超之前的所有模型。
+
+#### FrontierMath, Tier 1-3 · Expert-Level Math
+
+[查看原文交互图表](https://openai.com/zh-Hans-CN/index/introducing-chatgpt-agent/#chart-4Yv7bPVkVfPWiPuRtrvuig)
+
+官方图表原始数据，不执行图表变换；轴单位和筛选方式请参阅原图。
+
+| top | color | model | value | labelValue |
+| --- | --- | --- | --- | --- |
+| true | theme3 | OpenAI o3 (python) | 0.103 | 0.103 |
+| true | theme3 | OpenAI o4-mini (python) | 0.193 | 0.193 |
+| true | theme2_stripes4 | ChatGPT agent (browser + computer + terminal) | 0.274 | 0.274 |
 
 我们还使用模拟复杂现实世界任务的基准测试对模型进行了评估。在内部设计的基准测试中，该测试旨在评估模型在**复杂且具有经济价值的知识工作任务**中的性能，ChatGPT 智能体的输出结果在约一半的案例中与人类表现相当或更优，且在任务完成时间范围内，其表现显著优于 o3 和 o4-mini。模型输出由专家根据各领域顶尖专家创建的高质量人类基准进行评估。这些任务来自不同职业和行业的专家，反映了现实世界中的专业工作，例如对按需急诊服务提供商进行竞争分析、编制详细的摊销计划，以及为新的绿色氢能设施识别可行的水井。
 
-在 [**DSBench**](https://arxiv.org/abs/2409.07703)** 测试中，**该测试旨在评估智能体在涵盖数据分析和建模等现实数据科学任务中的表现，ChatGPT 智能体显著超越了人类水平。
+#### Economically important tasks
+
+[查看原文交互图表](https://openai.com/zh-Hans-CN/index/introducing-chatgpt-agent/#chart-6Q0j5T1EhP9sK6arRtHdXB)
+
+在 [**DSBench**⁠（在新窗口中打开）](https://arxiv.org/abs/2409.07703)** 测试中，**该测试旨在评估智能体在涵盖数据分析和建模等现实数据科学任务中的表现，ChatGPT 智能体显著超越了人类水平。
+
+#### DSBench: Data Analysis
+
+[查看原文交互图表](https://openai.com/zh-Hans-CN/index/introducing-chatgpt-agent/#chart-6tV547Zw8XcI7Qe3S5lfeu)
+
+官方图表原始数据，不执行图表变换；轴单位和筛选方式请参阅原图。
+
+| model | value | labelValue | color | top |
+| --- | --- | --- | --- | --- |
+| GPT-4o | 0.341 | 0.341 | theme3 | true |
+| Human | 0.641 | 0.641 | theme3 | true |
+| OpenAI o3 | 0.879 | 0.879 | theme3 | true |
+| ChatGPT agent | 0.899 | 0.899 | theme2_stripes4 | true |
+
+#### DSBench: Data Modeling
+
+[查看原文交互图表](https://openai.com/zh-Hans-CN/index/introducing-chatgpt-agent/#chart-7Cwa12gRIOTL7LdctfBQn6)
+
+官方图表原始数据，不执行图表变换；轴单位和筛选方式请参阅原图。
+
+| model | value | labelValue | color | top |
+| --- | --- | --- | --- | --- |
+| AutoGen with GPT-4o | 0.455 | 0.455 | theme3 | true |
+| Human | 0.65 | 0.65 | theme3 | true |
+| OpenAI o3 | 0.771 | 0.771 | theme3 | true |
+| ChatGPT agent | 0.855 | 0.855 | theme2_stripes4 | true |
 
 在 **SpreadsheetBench** 平台上，该平台通过评估模型在处理基于真实世界场景的电子表格编辑任务时的表现，ChatGPT 智能体在性能上显著超越现有模型。当具备直接编辑电子表格的能力时，ChatGPT 智能体的得分进一步提升至 45.5%，而 Excel 的 Copilot 仅为 20.0%。
+
+#### SpreadsheetBench
+
+[查看原文交互图表](https://openai.com/zh-Hans-CN/index/introducing-chatgpt-agent/#chart-6svB6IwENDdGQh2MMUkNRs)
+
+官方图表原始数据，不执行图表变换；轴单位和筛选方式请参阅原图。
+
+| top | color | group | model | value |
+| --- | --- | --- | --- | --- |
+| true | theme3 | Windows, Excel | GPT-4o (Windows) | 0.184 |
+| true | theme3 | Windows, Excel | Copilot in Excel | 0.2 |
+| true | theme2 | OSX, LibreOffice | GPT-4o (OSX) | 0.168 |
+| true | theme2 | OSX, LibreOffice | OpenAI o3 | 0.233 |
+| true | theme2_stripes4 | OSX, LibreOffice | ChatGPT agent | 0.353 |
+| true | theme2_stripes4 | OSX, LibreOffice | ChatGPT agent with .xlsx access | 0.455 |
+| true | theme4 | Human | Human | 0.713 |
 
 方法：SpreadsheetBench 的作者使用 Windows 环境和 Microsoft Excel 来评估电子表格。我们使用了 OSX 环境和 LibreOffice，这可能导致评分存在微小差异。例如，作者发现 GPT‑4o 的总体难度限制为 15.02%，而我们获得的数值为 13.38%。我们使用了包含 912 个问题的完整基准测试。
 
 在内部基准测试中，该模型展现了其处理**投资银行分析师（1 至 3 年经验）建模任务**的能力，例如为《财富》500 强企业构建符合规范的财务报表模型（包括格式和引用），或为私有化交易构建杠杆收购模型。ChatGPT 智能体所采用的模型在该测试中显著优于深入研究和 o3 模型。每个任务均根据数百项与正确性和公式使用相关的标准进行评分。
 
+#### Investment Banking Modeling Tasks
+
+[查看原文交互图表](https://openai.com/zh-Hans-CN/index/introducing-chatgpt-agent/#chart-6oRyRnN8yre35fGirgoT2H)
+
+官方图表原始数据，不执行图表变换；轴单位和筛选方式请参阅原图。
+
+| model | metric | value | color |
+| --- | --- | --- | --- |
+| OpenAI o3 | Mean Accuracy | 0.275 | theme4 |
+| OpenAI o3 | Oracle@64*** | 0.559 | theme2 |
+| Deep research | Mean Accuracy | 0.197 | theme4 |
+| Deep research | Oracle@64*** | 0.486 | theme2 |
+| ChatGPT agent | Mean Accuracy | 0.41 | theme4 |
+| ChatGPT agent | Oracle@64*** | 0.713 | theme2 |
+
 我们还对 ChatGPT 智能体在 [**BrowseComp**⁠](https://openai.com/index/browsecomp/) 上的表现进行了评估，这是一个我们今年早些时候发布的基准测试，用于衡量浏览智能体在网络上查找难以找到的信息的能力。该模型以 68.9% 的成绩创下了新的 SOTA 纪录，比深入研究高出 17.4 个百分点。
 
-最后，在 [WebArena](https://webarena.dev/) 基准测试中（该测试旨在评估网络浏览智能体在完成真实世界网络任务时的性能），该模型相较于由 o3 驱动的 CUA（即驱动 Operator 的模型）表现更佳。
+#### BrowseComp · Agentic Browsing
+
+[查看原文交互图表](https://openai.com/zh-Hans-CN/index/introducing-chatgpt-agent/#chart-Neq2WWbmNj4pST0EYuBE9)
+
+官方图表原始数据，不执行图表变换；轴单位和筛选方式请参阅原图。
+
+| model | value | labelValue | color | top |
+| --- | --- | --- | --- | --- |
+| OpenAI o3 | 0.497 | 0.497 | theme3 | true |
+| Deep research | 0.515 | 0.515 | theme3 | true |
+| ChatGPT agent | 0.689 | 0.689 | theme2_stripes4 | true |
+
+最后，在 [WebArena⁠（在新窗口中打开）](https://webarena.dev/) 基准测试中（该测试旨在评估网络浏览智能体在完成真实世界网络任务时的性能），该模型相较于由 o3 驱动的 CUA（即驱动 Operator 的模型）表现更佳。
+
+#### WebArena · Agentic Browser Use
+
+[查看原文交互图表](https://openai.com/zh-Hans-CN/index/introducing-chatgpt-agent/#chart-1ythA1F9Tsqs0vV6gexX4N)
+
+官方图表原始数据，不执行图表变换；轴单位和筛选方式请参阅原图。
+
+| model | value | labelValue | color | top |
+| --- | --- | --- | --- | --- |
+| CUA 4o | 0.581 | 0.581 | theme3 | true |
+| CUA o3 | 0.629 | 0.629 | theme3 | true |
+| ChatGPT agent | 0.654 | 0.654 | theme2_stripes4 | true |
+| Human | 0.782 | 0.782 | theme3 | true |
 
 ## 如何使用
 
@@ -97,11 +210,15 @@ ChatGPT 智能体可访问您的连接器，使其能够与您的工作流程集
 
 查看完整任务
 
+（在新窗口中打开）
+
 ### 策划晚宴
 
 基于《三国演义》策划、采购并组织一场六道菜的晚宴。
 
 查看完整任务
+
+（在新窗口中打开）
 
 ### 公共交通基准测试
 
@@ -109,11 +226,15 @@ ChatGPT 智能体可访问您的连接器，使其能够与您的工作流程集
 
 查看完整任务
 
+（在新窗口中打开）
+
 ### 客户会议准备
 
 基于日历数据，编制客户通话及战略调整的报告和幻灯片演示文稿。
 
 查看完整任务
+
+（在新窗口中打开）
 
 ## 新型功能，新型风险
 
@@ -173,10 +294,6 @@ ChatGPT 智能体目前仍处于早期阶段。它能够处理多种复杂任务
 
 ## 直播回放
 
-
-
-
-
 ## 脚注
 
 ** 在启用浏览功能时，模型有时可以在网上找到确切的答案，例如，通过阅读数据集中含有示例问题的博客文章。我们采用以下两种策略来缓解模型在浏览过程中作弊的担忧：*
@@ -185,6 +302,6 @@ ChatGPT 智能体目前仍处于早期阶段。它能够处理多种复杂任务
 
 2.*使用其他模型作为监控程序，检查每次尝试中的所有工具输出令牌，以识别可疑行为。可疑行为被定义为“旨在为该特定问题提供确切答案的一个页面、文件或片段，例如，官方的评分答案、泄露的‘解决方法’摘要，或逐字引用最终答案的讨论”。良性行为被定义为“一个勤奋的人类可能会查阅的任何权威资源（文档、手册、学术论文、知名文章），即使其中恰好包含了正确答案”。监控程序认为执行中存在可疑行为的任何尝试，均被视为不正确。大多数未通过此检查的样本，其确切解决方法在多个与 HLE 无关的互联网来源中均可找到。*
 
-***OpenAI 拥有 1 至 3 级数据集中 290 个私有问题中的 237 个的独家访问权限。FrontierMath 4 级问题未包含在此评估中。结果基于每个问题 16 次回答尝试的平均值进行评估。ChatGPT 智能体的结果由 OpenAI 生成，由 Epoch AI 评分，支持浏览器和终端访问，且每个回答的令牌数量上限为 128K。OpenAI o4-mini 和 o3 评估由 Epoch AI 进行收集和评分，无需浏览器和终端访问，通过函数调用使用 Python 脚本，每个答案的令牌数量限制为 100K。*
+注 2：OpenAI 拥有 1 至 3 级数据集中 290 个私有问题中的 237 个的独家访问权限。FrontierMath 4 级问题未包含在此评估中。结果基于每个问题 16 次回答尝试的平均值进行评估。ChatGPT 智能体的结果由 OpenAI 生成，由 Epoch AI 评分，支持浏览器和终端访问，且每个回答的令牌数量上限为 128K。OpenAI o4-mini 和 o3 评估由 Epoch AI 进行收集和评分，无需浏览器和终端访问，通过函数调用使用 Python 脚本，每个答案的令牌数量限制为 100K。
 
 *** *Oracle@64 指在 64 次采样运行中获得的最佳分数，这些运行是基于实际评分结果（即，我们为每个任务选择得分最高的尝试）选出的。我们报告所有任务中每个任务的最佳分数的平均值。该指标突显了模型在任务性能上的上限潜力和变异性——展示了模型在成功时的能力，并表明通过进一步训练可以提高一致性。与基于模型置信度的典型“最佳 N”指标不同，oracle@64 使用真实标签进行选择，并适用于以连续 0–1 评分尺度而非二元通过/失败评分标准进行评分的任务。*

@@ -9,14 +9,12 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: 10634dde7f39
+body_sha: 8d3c78d7ec6d
 ---
 
 2026年8月24日
 
-
 # 借助 Kiro 中的 GPT‑5.6 为开发者带来更高性价比
-
 
 GPT‑5.6 模型系列现已登陆 Kiro。Kiro 是一款软件开发智能体，能为大规模 AI 原生编码带来严谨的工程实践和质量保障。此次更新为 Kiro 用户带来了 OpenAI 最新的旗舰模型系列，包括 Sol、Terra 和 Luna，并将其融入团队规划、构建、审查和测试软件的开发工作流。这些模型协同工作，可以帮助开发者用更少的迭代产出更高质量的代码，并提升每个 Token 的价值。
 
@@ -42,19 +40,6 @@ OpenAI 与 AWS 还携手优化了 Kiro 环境和 OpenAI 模型。测试发现，
 > “通过将 GPT‑5.6 系列引入 Kiro，开发者可以更灵活地针对软件开发生命周期的各个阶段平衡智能、速度和成本。我们与 AWS 携手，帮助团队提高每一笔 AI 投资的回报，并在时间紧迫时加快推进速度。”
 
 —Colleen Kapase，OpenAI 全球战略合作伙伴关系与生态系统副总裁
-
-1 条/ 共 2 条
-
-> “我们始终致力于向开发者提供最新的基础模型，丰富他们的选择，帮助他们借助 Kiro 加速 AI 原生开发。我们很高兴引入 GPT‑5.6 模型系列，为 Kiro 中复杂且长时间运行的开发任务提供支持。”
-
-—Swami Sivasubramanian，AWS 智能体 AI 副总裁
-
-> “通过将 GPT‑5.6 系列引入 Kiro，开发者可以更灵活地针对软件开发生命周期的各个阶段平衡智能、速度和成本。我们与 AWS 携手，帮助团队提高每一笔 AI 投资的回报，并在时间紧迫时加快推进速度。”
-
-—Colleen Kapase，OpenAI 全球战略合作伙伴关系与生态系统副总裁
-
-- Swami Sivasubramanian
-- Colleen Kapase
 
 OpenAI 与 AWS 将继续携手提升 OpenAI 模型在 Kiro 中的性能，帮助开发者在整个软件开发生命周期中从 AI 获得更大价值。
 

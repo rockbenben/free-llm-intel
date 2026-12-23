@@ -2836,31 +2836,31 @@ def calls_my_kernel():
 <p>本文以 <a href="https://arxiv.org/abs/1706.03762">Attention</a> 作为驱动示例。具体说，我们研究 Flash Attention（<a href="https://arxiv.org/abs/2205.14135">Dao et al. 2022</a>、<a href="https://arxiv.org/abs/2307.08691">Dao 2023</a>、<a href="https://arxiv.org/abs/2407.08608">Shah et al. 2024</a>、<a href="https://arxiv.org/abs/2603.05451">Zadouri et al. 2026</a>）算法来展示 GPU 流水线问题。选 attention 做案例研究，是因为算法简单，但要拉满硬件利用率却需要复杂的流水线方案。后文统称 FA；FA3 指适用于 Hopper 的算法，FA4 指适用于 Blackwell 的版本。</p>
 <h3>什么是 attention</h3>
 <p>多头注意力计算：</p>
-<p>$$O = \operatorname{softmax}(QK^T)\, V$$</p>
-<p>其中 $Q \in \mathbb{R}^{M \times d}$，$K, V \in \mathbb{R}^{N \times d}$，输出 $O \in \mathbb{R}^{M \times d}$。这里 $M$ 是查询长度（prefill 时为整个序列，decode 时为 1），$N$ 是 KV-cache 长度，$d$ 是 head 维度。</p>
-<p>一个具体例子：Qwen3-8B 的 $d = 128$，32 个 Q head 通过分组查询注意力（GQA，Q 与 KV 的比例为 4:1）共享 8 个 KV head，上下文最长可达 $N = 32,768$。GQA 意味着每 4 个 Q head 共用 1 个 KV head，在同样的 Q 计算量下把 KV-cache 读取量降为 1/4。</p>
-<p>整个计算分三步：$S = QK^T$（matmul 1）、$P = \operatorname{softmax}(S)$（逐行归一化）、$O = PV$（matmul 2）。完整分数矩阵 $S$ 是 $M \times N$。取最长上下文时，每个 head 就是一张 32768×32768 的矩阵。这非常大——但注意，它只是计算过程中的一个中间矩阵。Flash Attention 算法用循环融合（loop fusion）和循环分块（loop tiling）解决了这个问题。</p>
+<span class="math-source math-display" data-math="display">$$O = \operatorname{softmax}(QK^T)\, V$$</span>
+<p>其中 <span class="math-source" data-math="inline">$Q \in \mathbb{R}^{M \times d}$</span>，<span class="math-source" data-math="inline">$K, V \in \mathbb{R}^{N \times d}$</span>，输出 <span class="math-source" data-math="inline">$O \in \mathbb{R}^{M \times d}$</span>。这里 <span class="math-source" data-math="inline">$M$</span> 是查询长度（prefill 时为整个序列，decode 时为 1），<span class="math-source" data-math="inline">$N$</span> 是 KV-cache 长度，<span class="math-source" data-math="inline">$d$</span> 是 head 维度。</p>
+<p>一个具体例子：Qwen3-8B 的 <span class="math-source" data-math="inline">$d = 128$</span>，32 个 Q head 通过分组查询注意力（GQA，Q 与 KV 的比例为 4:1）共享 8 个 KV head，上下文最长可达 <span class="math-source" data-math="inline">$N = 32,768$</span>。GQA 意味着每 4 个 Q head 共用 1 个 KV head，在同样的 Q 计算量下把 KV-cache 读取量降为 1/4。</p>
+<p>整个计算分三步：<span class="math-source" data-math="inline">$S = QK^T$</span>（matmul 1）、<span class="math-source" data-math="inline">$P = \operatorname{softmax}(S)$</span>（逐行归一化）、<span class="math-source" data-math="inline">$O = PV$</span>（matmul 2）。完整分数矩阵 <span class="math-source" data-math="inline">$S$</span> 是 <span class="math-source" data-math="inline">$M \times N$</span>。取最长上下文时，每个 head 就是一张 32768×32768 的矩阵。这非常大——但注意，它只是计算过程中的一个中间矩阵。Flash Attention 算法用循环融合（loop fusion）和循环分块（loop tiling）解决了这个问题。</p>
 <h3>背靠背 matmul：为什么分块至关重要</h3>
-<p>解决&quot;中间矩阵太大&quot;的问题可以用分块。要理解分块策略，先把 softmax 放到一边，把 attention 简化为两次背靠背 matmul：$O = QK^T V$。逐元素展开：</p>
-<p>$$O_{i,l} = \sum_j \underbrace{\sum_k Q_{i,k}\, K_{j,k}}_{S_{i,j}} V_{j,l}$$</p>
-<p><strong>朴素做法</strong>（不落盘中间矩阵 $S$，对每个输出 $(i,l)$ 从头重算内层求和）的代价是 $O(2MNd^2)$ FLOPs。<strong>先把 $S$ 物化</strong>再算 $O = SV$，代价是 $\underbrace{2MNd}_{S=QK^T} + \underbrace{2MNd}_{O=SV} = O(4MNd)$，FLOPs 少了 $d/2 = 64$ 倍——但 $S$ 是 $M \times N$，寄存器或共享内存都装不下。</p>
-<p>关键在于观察 $d$<strong>很小</strong>。一个 $B_M \times d$ 的 Q 块是 128×128×2B = 32KB，在单个 SM 的 228KB 共享内存里绰绰有余。所以我们不分 $d$ 维，只分序列维度 $M$ 和 $N$：</p>
+<p>解决&quot;中间矩阵太大&quot;的问题可以用分块。要理解分块策略，先把 softmax 放到一边，把 attention 简化为两次背靠背 matmul：<span class="math-source" data-math="inline">$O = QK^T V$</span>。逐元素展开：</p>
+<span class="math-source math-display" data-math="display">$$O_{i,l} = \sum_j \underbrace{\sum_k Q_{i,k}\, K_{j,k}}_{S_{i,j}} V_{j,l}$$</span>
+<p><strong>朴素做法</strong>（不落盘中间矩阵 <span class="math-source" data-math="inline">$S$</span>，对每个输出 <span class="math-source" data-math="inline">$(i,l)$</span> 从头重算内层求和）的代价是 <span class="math-source" data-math="inline">$O(2MNd^2)$</span> FLOPs。<strong>先把 <span class="math-source" data-math="inline">$S$</span> 物化</strong>再算 <span class="math-source" data-math="inline">$O = SV$</span>，代价是 <span class="math-source" data-math="inline">$\underbrace{2MNd}_{S=QK^T} + \underbrace{2MNd}_{O=SV} = O(4MNd)$</span>，FLOPs 少了 <span class="math-source" data-math="inline">$d/2 = 64$</span> 倍——但 <span class="math-source" data-math="inline">$S$</span> 是 <span class="math-source" data-math="inline">$M \times N$</span>，寄存器或共享内存都装不下。</p>
+<p>关键在于观察 <span class="math-source" data-math="inline">$d$</span><strong>很小</strong>。一个 <span class="math-source" data-math="inline">$B_M \times d$</span> 的 Q 块是 128×128×2B = 32KB，在单个 SM 的 228KB 共享内存里绰绰有余。所以我们不分 <span class="math-source" data-math="inline">$d$</span> 维，只分序列维度 <span class="math-source" data-math="inline">$M$</span> 和 <span class="math-source" data-math="inline">$N$</span>：</p>
 <p>python</p>
 <pre><code>for bm in range(M // B_M):      # grid of CTAs (one per query block)
   for bn in range(N // B_N):    # sequential inner loop
     S_j = Q[bm] @ K[bn].T      # B_M × B_N, in registers
     O[bm] += S_j @ V[bn]        # accumulate</code></pre>
-<p>两个目标同时达成：$O(4MNd)$ 的 FLOPs，且 $S_j$ 只有 $B_M \times B_N$，从产生到消费全程留在寄存器里。完整的 $M \times N$ 分数矩阵永远不会被物化。Q 只加载进共享内存一次，每次内层迭代复用；K、V 的 tile 则流水式穿过。</p>
+<p>两个目标同时达成：<span class="math-source" data-math="inline">$O(4MNd)$</span> 的 FLOPs，且 <span class="math-source" data-math="inline">$S_j$</span> 只有 <span class="math-source" data-math="inline">$B_M \times B_N$</span>，从产生到消费全程留在寄存器里。完整的 <span class="math-source" data-math="inline">$M \times N$</span> 分数矩阵永远不会被物化。Q 只加载进共享内存一次，每次内层迭代复用；K、V 的 tile 则流水式穿过。</p>
 <blockquote>图 3：分块 attention——Q 驻留共享内存，K 与 V 的 tile 流水穿过。</blockquote>
 <h3>softmax 如何破坏分块 attention</h3>
-<p>上面的分块策略解决了两次 matmul。但 attention 计算在两次 matmul 之间夹了一个 softmax，我们得直面它。问题是：softmax 要在 $S$ 的整行上归一化：</p>
-<p>$$\operatorname{softmax}(S)_{i,j} = \frac{e^{S_{i,j} - m_i}}{\sum_{k=1}^{N} e^{S_{i,k} - m_i}}, \qquad m_i = \max_k S_{i,k}$$</p>
-<p>有了分块，我们每次只能看到 $S$ 的一个 $B_N$ 宽的切片。我们既没有整行的最大值 $m_i$（数值稳定性所需），也没有完整的分母。朴素做法得对 KV tile 扫两遍：一遍算全局 max 和 sum，一遍归一化并乘 $V$。</p>
+<p>上面的分块策略解决了两次 matmul。但 attention 计算在两次 matmul 之间夹了一个 softmax，我们得直面它。问题是：softmax 要在 <span class="math-source" data-math="inline">$S$</span> 的整行上归一化：</p>
+<span class="math-source math-display" data-math="display">$$\operatorname{softmax}(S)_{i,j} = \frac{e^{S_{i,j} - m_i}}{\sum_{k=1}^{N} e^{S_{i,k} - m_i}}, \qquad m_i = \max_k S_{i,k}$$</span>
+<p>有了分块，我们每次只能看到 <span class="math-source" data-math="inline">$S$</span> 的一个 <span class="math-source" data-math="inline">$B_N$</span> 宽的切片。我们既没有整行的最大值 <span class="math-source" data-math="inline">$m_i$</span>（数值稳定性所需），也没有完整的分母。朴素做法得对 KV tile 扫两遍：一遍算全局 max 和 sum，一遍归一化并乘 <span class="math-source" data-math="inline">$V$</span>。</p>
 <h3>在线 softmax 实现单遍 attention</h3>
-<p>解法是在线 softmax（Milakov 与 Gimelshein，&quot;Online normalizer calculation for softmax&quot;（2018），<a href="https://arxiv.org/abs/1805.02867">arXiv:1805.02867</a>）。Flash Attention 不扫两遍，而是维护运行最大值 $m$、运行和 $\ell$，并随时修正输出累加器。设 $\alpha_j = e^{m_{j-1} - m_j}$。处理完第 $j$ 个 KV tile 后：</p>
-<p>$$\begin{align<em>} m_j &amp;= \max(m_{j-1},\; \max S_j) \\ \ell_j &amp;= \operatorname{diag}(\alpha_j)\,\ell_{j-1} + e^{S_j - m_j}\, \mathbf{1} \\ O_j &amp;= \operatorname{diag}(\alpha_j)\,O_{j-1} + e^{S_j - m_j}\, V_j \end{align</em>}$$</p>
-<p>修正因子 $\alpha_j$ 把所有历史项从 $e^{-m_{j-1}}$ 重新缩放到 $e^{-m_j}$，维持不变式：每个 tile 处理后 $O_j = \sum_{t \leq j} e^{S_t - m_j} V_t$、$\ell_j = \sum_{t \leq j} e^{S_t - m_j}\,\mathbf{1}$。最后一个 tile 结束，$O/\ell = \operatorname{softmax}(S)\, V$ 精确成立。</p>
-<p>当 $m_j = m_{j-1}$（头几个 tile 之后的常见情况），$\alpha_j = 1$，重缩放是无操作。更一般地，当 $m$ 的变化小到不会引起数值问题时，重缩放可以整个跳过。FA4 就用了这个优化，更新规则形如 <code>m = new_max if new_max &gt; m + 8 else m</code>。这样 softmax 后的最大值被限制在 $2^8$ 以内，后续运算也不会溢出。</p>
+<p>解法是在线 softmax（Milakov 与 Gimelshein，&quot;Online normalizer calculation for softmax&quot;（2018），<a href="https://arxiv.org/abs/1805.02867">arXiv:1805.02867</a>）。Flash Attention 不扫两遍，而是维护运行最大值 <span class="math-source" data-math="inline">$m$</span>、运行和 <span class="math-source" data-math="inline">$\ell$</span>，并随时修正输出累加器。设 <span class="math-source" data-math="inline">$\alpha_j = e^{m_{j-1} - m_j}$</span>。处理完第 <span class="math-source" data-math="inline">$j$</span> 个 KV tile 后：</p>
+<span class="math-source math-display" data-math="display">$$\begin{align*} m_j &amp;= \max(m_{j-1},\; \max S_j) \\ \ell_j &amp;= \operatorname{diag}(\alpha_j)\,\ell_{j-1} + e^{S_j - m_j}\, \mathbf{1} \\ O_j &amp;= \operatorname{diag}(\alpha_j)\,O_{j-1} + e^{S_j - m_j}\, V_j \end{align*}$$</span>
+<p>修正因子 <span class="math-source" data-math="inline">$\alpha_j$</span> 把所有历史项从 <span class="math-source" data-math="inline">$e^{-m_{j-1}}$</span> 重新缩放到 <span class="math-source" data-math="inline">$e^{-m_j}$</span>，维持不变式：每个 tile 处理后 <span class="math-source" data-math="inline">$O_j = \sum_{t \leq j} e^{S_t - m_j} V_t$</span>、<span class="math-source" data-math="inline">$\ell_j = \sum_{t \leq j} e^{S_t - m_j}\,\mathbf{1}$</span>。最后一个 tile 结束，<span class="math-source" data-math="inline">$O/\ell = \operatorname{softmax}(S)\, V$</span> 精确成立。</p>
+<p>当 <span class="math-source" data-math="inline">$m_j = m_{j-1}$</span>（头几个 tile 之后的常见情况），<span class="math-source" data-math="inline">$\alpha_j = 1$</span>，重缩放是无操作。更一般地，当 <span class="math-source" data-math="inline">$m$</span> 的变化小到不会引起数值问题时，重缩放可以整个跳过。FA4 就用了这个优化，更新规则形如 <code>m = new_max if new_max &gt; m + 8 else m</code>。这样 softmax 后的最大值被限制在 <span class="math-source" data-math="inline">$2^8$</span> 以内，后续运算也不会溢出。</p>
 <blockquote>图 4：跨 tile 的在线 softmax 修正。</blockquote>
 <p>伪代码如下（我们加了硬件标注，指明各部分用的是哪块硬件）：</p>
 <p>python</p>
@@ -2877,7 +2877,7 @@ for j in range(N // B_N):
     O     = O + P_j @ V_j                # @mma  (tensor cores)
     m     = m_new
 O = O / l</code></pre>
-<p>这是对 K 和 V 的单遍扫描，工作量 $O(4MNd)$。代价是每次迭代有一个依赖上一次迭代结果的修正步骤（<code>rescale</code>），形成一条循环携带依赖。</p>
+<p>这是对 K 和 V 的单遍扫描，工作量 <span class="math-source" data-math="inline">$O(4MNd)$</span>。代价是每次迭代有一个依赖上一次迭代结果的修正步骤（<code>rescale</code>），形成一条循环携带依赖。</p>
 <h3>未流水线的 FA3 内层循环</h3>
 <p>把一切拼起来，FA3 内核（SM90，Hopper）把在线 softmax attention 算法凝练为 <strong>3 个功能单元</strong>上的 <strong>8 个操作</strong>。两个 warp group：<code>@tma</code>（producer，负责 TMA 加载）和 <code>@consumer</code>（负责其余一切）。三个用于调度的硬件单元：<code>tma</code>、<code>tc</code>（Tensor Core）、<code>cuda</code>（CUDA core）。</p>
 <p>python</p>
@@ -3988,7 +3988,7 @@ if WarpRole.is_mma():
 <ul><li><a href="https://arxiv.org/pdf/2503.18292">vLLM / Jenga – Huge Pages + LCM Sizing</a>：使用<strong>大页（huge pages）</strong>，页大小取较小页格式的<strong>最小公倍数</strong>，让不同 KV 形状高效共存。统一的 Prefix Caching 设计同时考虑多种 KV cache，改善均衡与命中率。</li></ul>
 <p>Jenga</p>
 <p>Jenga</p>
-<ol><li><a href="https://pytorch.org/blog/hybrid-models-meet-sglang-more-than-full-attention/">SGLang – CUDA Virtual Memory</a></li></ol>
+<ol start="2"><li><a href="https://pytorch.org/blog/hybrid-models-meet-sglang-more-than-full-attention/">SGLang – CUDA Virtual Memory</a></li></ol>
 <ul><li>SGLang 使用 <strong>CUDA 虚拟内存 API</strong> 动态重映射设备内存、统一不同 KV 区域。</li><li>这使 KV 页“虚拟连续、物理分散”成为可能</li></ul>
 <p>https://pytorch.org/blog/hybrid-models-meet-sglang-more-than-full-attention/</p>
 <ul><li>大量精力也投入在特性可组合性上。事实上这是 <a href="https://github.com/sgl-project/sglang/issues/12780">2025Q4 SGLang 路线图</a>的关键信条之一。例如，应当能在分离式部署下跨多节点运行带投机解码的 VLM 模型。这需要长期软件投入并重构推理引擎的核心组件。</li></ul>

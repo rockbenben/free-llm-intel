@@ -9,9 +9,8 @@ captured: 2026-10-05
 extractor: readability-v1
 translator: native
 status: translated
-body_sha: 56a2cf2176f6
+body_sha: 518212aaa9b1
 ---
-
 
 2026年5月27日
 
@@ -19,24 +18,17 @@ body_sha: 56a2cf2176f6
 
 通过广泛部署 Codex，Cisco 让 AI 原生开发成为企业软件构建方式的核心组成部分。
 
+[联系销售团队](https://openai.com/zh-Hans-CN/contact-sales/)
 
-公司规模:
+![蓝色背景上的 Cisco 标志。](https://images.ctfassets.net/kftzwdyauwt9/34uiao4dZziOAyyKO40gSJ/cb6842aa761bc32b495d19976ced17bd/oai_Cisco_1x1.png?w=3840&q=90&fm=webp)
 
-大型企业
+公司规模: 大型企业
 
-区域:
+区域: 全球, 北美
 
+行业: 科技, 服务
 
-
-
-
-全球, 北美
-
-
-科技, 服务
-
-
-API, Codex
+产品: API, Codex
 
 成效
 
@@ -55,7 +47,6 @@ API, Codex
 1,500+
 
 每月节省的工程工时
-
 
 数十年来，Cisco 始终致力于构建并运营全球最复杂的任务关键型软件系统。随着生成式 AI 逐步突破实验阶段并掌握真正的运营能力，Cisco 开始专注于自身最擅长的领域：**在要求严苛的真实环境中扩展先进技术**。
 
@@ -120,6 +111,12 @@ Cisco 从真实生产使用中持续提供反馈，帮助 OpenAI 加快 Codex �
 
 — Brad Murphy，Cisco Splunk 工程团队副总裁
 
-## 开启办公新时代
+## 迈入工作新时代
 
-全球逾百万家企业正通过 OpenAI 获得切实收益。
+全球已有超过 100 万家企业借助 OpenAI 取得切实成果。
+
+[联系销售团队](https://openai.com/zh-Hans-CN/contact-sales/)
+
+## 原文视频
+
+[DJ Sampath 介绍 Cisco 如何使用 Codex。](https://player.vimeo.com/video/1194517627?h=e3f2938a39)
