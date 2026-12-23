@@ -22,6 +22,25 @@ import fulltext as ft
 ROOT = Path(__file__).resolve().parent.parent
 
 
+class TestBigModelUpdateIdentity(unittest.TestCase):
+    def test_same_date_anchor_shift_preserves_old_article_and_new_notice(self):
+        base = "https://docs.bigmodel.cn/cn/update/new-releases"
+        Article = crawler_llm_intel.Article
+        old = Article(title="旧模型上线", url=base+"#2026-11-23", date="2026-11-23")
+        def fresh():
+            return [Article(title="新增智能体", url=base+"#2026-11-23", date="2026-11-23"),
+                    Article(title="旧模型上线", url=base+"#2026-11-23-2", date="2026-11-23")]
+        rows = fresh()
+        crawler_llm_intel._reconcile_bigmodel_update_ids(rows, [old])
+        self.assertEqual(rows[1].url, old.url)
+        self.assertEqual(rows[1].link, base+"#2026-11-23-2")
+        self.assertNotEqual(rows[0].url, old.url)
+        self.assertEqual(rows[0].link, old.url)
+        next_rows = fresh()
+        crawler_llm_intel._reconcile_bigmodel_update_ids(next_rows, rows)
+        self.assertEqual([a.url for a in rows], [a.url for a in next_rows])
+
+
 class TestArchiveTitleRetention(unittest.TestCase):
     """重抓回来的英文标题必须沿用归档里已有的中文标题。
 
@@ -992,6 +1011,92 @@ Some text.
         self.assertTrue(got["MCP Connectors (Beta)"].url.endswith("#mcp-connectors-beta"))
         # 分类前缀（Added/Changed）不得留在标题里
         self.assertTrue(all(not t.startswith(("Added", "Changed")) for t in titles))
+
+    def test_md_duplicate_anchor_distinct_events_report_conflict(self):
+        import io
+        from contextlib import redirect_stdout
+        md = """# Changelog
+
+Sep 21
+
+### Deprecated[Model A](#same)
+
+### Added[Other model](#other)
+
+Aug 10
+
+### Added[Model A](#same)
+
+Dec 1, 2025
+
+### Added[Old model](#old)
+"""
+        log = io.StringIO()
+        with redirect_stdout(log):
+            rows = crawler_llm_intel.extract_md_changelog(md, "https://console.groq.com/docs/changelog.md", today="2026-12-23")
+        same = [a for a in rows if a.url.endswith("#same")]
+        self.assertEqual(len(same), 1)
+        self.assertEqual(same[0].date, "2026-09-21")
+        self.assertIn("[source-anchor-conflict]", log.getvalue())
+        self.assertIn("2026-08-10", log.getvalue())
+
+    def test_md_section_identity_and_fences(self):
+        import fulltext as ft
+        base = "https://console.groq.com/docs/changelog.md"
+        source = """# Changelog
+
+Sep 21
+
+### Deprecated[Model A](#same)
+
+Retired model.
+
+```text
+Jan 01, 2020
+### Added[Fake](#fake)
+```
+
+---
+
+Aug 10
+
+### Added[Model A](#same)
+
+Introduced model.
+
+---
+
+Dec 1, 2025
+
+### Added[Earlier model](#old)
+
+Earlier entry.
+"""
+        end = ft._groq_console_changelog(source, base + "#same", base, "2026-09-21", "2027-01-01")
+        start = ft._groq_console_changelog(source, base + "#same", base, "2026-08-10", "2027-01-01")
+        self.assertIn("Retired model", end)
+        self.assertIn("### Added[Fake]", end)
+        self.assertNotIn("Introduced model", end)
+        self.assertEqual(start, "Introduced model.")
+        self.assertEqual(ft._groq_console_changelog(source, base + "#fake", base, "2020-01-01"), "")
+        self.assertEqual(ft._groq_console_changelog(source, base + "#same", base, ""), "")
+        self.assertEqual(ft._groq_console_changelog(source, base + "#same", base, "2026-07-01"), "")
+        self.assertEqual(ft._groq_console_changelog(source, base + "#same", "https://groq.com/", "2026-09-21"), "")
+        duplicated = source.replace("Retired model.", "Retired model.\n\n### Deprecated[Other](#same)\n\nDuplicate.")
+        self.assertEqual(ft._groq_console_changelog(duplicated, base + "#same", base, "2026-09-21"), "")
+
+    def test_archived_official_source_language_does_not_expand_collection(self):
+        source = {"vendor_id": "groq", "type": "changelog", "lang": "en",
+                  "url": "https://console.groq.com/docs/changelog.md",
+                  "archive_lang_urls": ["https://github.com/groq/groq-changelog"]}
+        table = crawler_llm_intel.news_source_langs([source])
+        for url in ["https://github.com/groq/groq-changelog/commit/abc",
+                    "https://github.com/groq/groq-changelog/blob/abc/CHANGELOG.md#added",
+                    source["url"]]:
+            self.assertEqual(crawler_llm_intel.declared_source_lang(url, table), "en")
+        for url in ["https://github.com/another/repo", "https://github.com/groq/other",
+                    "https://github.com/groq/groq-changelog-copy"]:
+            self.assertEqual(crawler_llm_intel.declared_source_lang(url, table), "")
 
     def test_too_few_entries_not_trusted(self):
         md = "# Changelog\n\n---\n\nApr 18\n\n### Added[Solo Item](#solo)\n"

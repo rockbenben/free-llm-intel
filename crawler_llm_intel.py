@@ -545,6 +545,9 @@ class PageParser(HTMLParser):
         self.base_url = base_url
         base = urlparse(base_url)
         self._jina_news_cards = base.hostname == "jina.ai" and base.path.rstrip("/") == "/news"
+        self._cohere_blog_cards = base.hostname == "cohere.com" and base.path.rstrip("/") == "/blog"
+        self._a_card_title_p_depth = 0
+        self._a_declared_title = ""
         self._a_card_title_div_depth = 0
         self._chunks: list[str] = []
         self._skip_depth = 0
@@ -577,6 +580,13 @@ class PageParser(HTMLParser):
             self._a_heading = []
             self._a_heading_depth = 0
             self._a_card_title_div_depth = 0
+            self._a_card_title_p_depth = 0
+            self._a_declared_title = ""
+            if self._cohere_blog_cards and self._a_href:
+                label = attr.get("aria-label", "")
+                classes = set(attr.get("class", "").split())
+                if "group/article-card" in classes and label.startswith("Read full article: "):
+                    self._a_declared_title = label.removeprefix("Read full article: ").strip()
         if tag == "link":
             rel = attr.get("rel", "").lower()
             ltype = attr.get("type", "").lower()
@@ -608,6 +618,10 @@ class PageParser(HTMLParser):
                 and "q-item__label--caption" not in classes
             ):
                 self._a_card_title_div_depth += 1
+        if self._cohere_blog_cards and tag == "p" and self._a_href is not None:
+            classes = set(attr.get("class", "").split())
+            if {"text-balance", "font-body"} <= classes and any(c.startswith("text-web3-") for c in classes):
+                self._a_card_title_p_depth += 1
 
     def handle_endtag(self, tag: str):
         tag = tag.lower()
@@ -620,9 +634,11 @@ class PageParser(HTMLParser):
             self._a_heading_depth -= 1
         if tag == "div" and self._a_card_title_div_depth:
             self._a_card_title_div_depth -= 1
+        if tag == "p" and self._a_card_title_p_depth:
+            self._a_card_title_p_depth -= 1
         if tag == "a" and self._a_href is not None:
             text = re.sub(r"\s+", " ", "".join(self._a_text)).strip()
-            heading = re.sub(r"\s+", " ", "".join(self._a_heading)).strip()
+            heading = re.sub(r"\s+", " ", "".join(self._a_heading)).strip() or self._a_declared_title
             self.links.append((self._a_href, text))
             self.link_headings.append(heading)
             self._a_href = None
@@ -630,6 +646,8 @@ class PageParser(HTMLParser):
             self._a_heading = []
             self._a_heading_depth = 0
             self._a_card_title_div_depth = 0
+            self._a_card_title_p_depth = 0
+            self._a_declared_title = ""
         if tag in BLOCK_TAGS:
             self._chunks.append("\n")
 
@@ -640,7 +658,7 @@ class PageParser(HTMLParser):
             self._title_parts.append(data)
         if self._a_href is not None:
             self._a_text.append(data)
-            if self._a_heading_depth or self._a_card_title_div_depth:
+            if self._a_heading_depth or self._a_card_title_div_depth or self._a_card_title_p_depth:
                 self._a_heading.append(data)
         self._chunks.append(data)
 
@@ -751,6 +769,14 @@ def news_source_langs(sources: list[dict]) -> dict[str, str]:
             key = _lang_match_key(candidate)
             if key:
                 out[key] = lang
+        # Historical official URLs can have a different host without adding a
+        # second crawler source. Keep the complete path to avoid teaching the
+        # resolver that every repository on a shared host has this language.
+        for alias in s.get("archive_lang_urls") or []:
+            parsed = urlparse(alias)
+            key = _lang_match_key(alias).split("/", 1)[0] + parsed.path.rstrip("/")
+            if parsed.scheme in {"http", "https"} and key.count("/") >= 2:
+                out[key] = lang
     return out
 
 
@@ -769,7 +795,14 @@ def _lang_match_key(url: str) -> str:
 
 def declared_source_lang(url: str, langs: dict[str, str]) -> str:
     """这一条属于哪个源、那个源声明什么语言。命中不了返回空串。"""
-    return _declared_by_host(url, langs)
+    parsed = urlparse(url)
+    host = _lang_match_key(url).split("/", 1)[0]
+    exact = host + parsed.path.rstrip("/")
+    for key in sorted((k for k in langs if k.count("/") >= 2), key=len, reverse=True):
+        if exact == key or exact.startswith(key + "/"):
+            return langs[key]
+    # Narrow archive prefixes are not evidence for the rest of a shared host.
+    return _declared_by_host(url, {k: v for k, v in langs.items() if k.count("/") <= 1})
 
 
 def _declared_by_host(url: str, table: dict[str, str]) -> str:
@@ -1879,21 +1912,9 @@ def extract_articles_from_wordpress(page: PageResult,
 #: Next.js App Router 把页面数据塞进 `self.__next_f.push([1,"…"])` 的 RSC 分片，
 #: 每个参数是一个「转义过的 JSON 字符串」，**拼起来**才是完整负载。只认这一种调用形状：
 #: 老式 `__NEXT_DATA__` / Nuxt `__NUXT__` 不走这里。
-_NEXT_FLIGHT_PUSH = re.compile(r'self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)')
-
-
 def _next_flight_text(html: str) -> str:
-    """把 Next.js App Router 的 RSC 分片拼回一段文本；不是这种站返回空串。"""
-    chunks = _NEXT_FLIGHT_PUSH.findall(html or "")
-    if not chunks:
-        return ""
-    parts = []
-    for chunk in chunks:
-        try:
-            parts.append(json.loads(chunk))
-        except ValueError:
-            continue
-    return "".join(parts)
+    from fulltext import _next_flight_text as decode
+    return decode(html)
 
 
 def _json_object_at(text: str, start: int) -> str:
@@ -2814,26 +2835,24 @@ _MD_DATE_YEARLESS = re.compile(rf"^({_MD_MONTH})\s+(\d{{1,2}})(?:st|nd|rd|th)?$|
                                re.I)
 
 
-def extract_md_changelog(raw: str, base_url: str, stype: str = "changelog",
-                         max_items: int = 100, today: str | None = None) -> list[Article]:
-    """纯 Markdown 变更日志（Mintlify 文档站 `.md` 端点，实测 groq console changelog.md）。
+def _md_changelog_sections(raw: str, today: str | None = None):
+    """Parse individual Markdown entries with an exact dated section and anchor.
 
-    页面形态：`---` 分隔 + 日期行 + 多条 `### 分类[标题](#锚点)`。最新分节的日期行
-    **省略年份**（`Apr 18`）——仅根据倒序相邻明确年份分节推导，不依赖巡检当天年份；
-    缺失证据保留条目、日期留空。条目不足 3 条不认（规则宽，防普通 md 文档误报）。
+    Shared by the index crawler and full-text reader; fenced examples never
+    supply dates or headings, and duplicate anchors remain visible to callers.
     """
+    from fulltext import _visible_lines
     today = today or datetime.now().strftime("%Y-%m-%d")
-    rows: list[Article] = []
-    seen: set[str] = set()
-    cur = ""
-
+    lines = raw.splitlines()
+    visible = _visible_lines(lines)
     # The source lists sections newest first. Infer the year of a shorthand
     # date only from the next older explicit or already anchored section.
     # Otherwise retain the entry with an unknown date.
-    lines = raw.splitlines()
     dated_sections = {}
     older_day = ""
     for i in range(len(lines) - 1, -1, -1):
+        if not visible[i]:
+            continue
         text = lines[i].strip()
         if _MD_DATE_DATED.match(text):
             older_day = _drop_future_date(normalize_feed_date(text))
@@ -2851,37 +2870,54 @@ def extract_md_changelog(raw: str, base_url: str, stype: str = "changelog",
                     resolved = candidate
             dated_sections[i] = resolved
             older_day = resolved
+    entries = []
+    cur = ""
     have_section = False
-
     for i, line in enumerate(lines):
-        s = line.strip()
-        if not s:
+        if not visible[i]:
             continue
         if i in dated_sections:
             cur = dated_sections[i]
             have_section = True
             continue
-        if s.startswith("#"):
-            hm = _MD_HEAD_RE.match(s)
-            if not hm:
-                continue
-            text = hm.group(2).strip()
-            if _is_date_only_title(text) or _MD_DATE_DATED.match(text):
-                continue
-            em = _MD_ENTRY_RE.match(text)
-            if not em:
-                continue
-            title, anchor = em.group(1).strip(), em.group(2)
-            if not have_section or len(title) < 3:
-                continue
-            url = f"{base_url.split('#')[0]}#{quote(anchor or title)}"
-            if url in seen:
-                continue
-            seen.add(url)
-            rows.append(Article(title=_cap_changelog_title(title), url=url,
-                                date=cur, source="官方更新日志", stype=stype))
-            if len(rows) >= max_items:
-                break
+        hm = _MD_HEAD_RE.match(line.strip())
+        if not hm:
+            continue
+        em = _MD_ENTRY_RE.match(hm.group(2).strip())
+        if em and have_section and len(em.group(1).strip()) >= 3:
+            entries.append((i, cur, em.group(1).strip(), em.group(2)))
+    boundaries = sorted(set(dated_sections) | {entry[0] for entry in entries})
+    ends = {i: j for i, j in zip(boundaries, boundaries[1:] + [len(lines)])}
+    for begin, day, title, anchor in entries:
+        body = "\n".join(lines[begin + 1:ends[begin]]).strip()
+        body = re.sub(r"\n(?:[ \t]*\n)*---[ \t]*$", "", body).strip()
+        yield day, title, anchor, body
+
+
+def extract_md_changelog(raw: str, base_url: str, stype: str = "changelog",
+                         max_items: int = 100, today: str | None = None) -> list[Article]:
+    """纯 Markdown 变更日志（Mintlify 文档站 `.md` 端点，实测 groq console changelog.md）。
+
+    页面形态：`---` 分隔 + 日期行 + 多条 `### 分类[标题](#锚点)`。最新分节的日期行
+    **省略年份**（`Apr 18`）——仅根据倒序相邻明确年份分节推导，不依赖巡检当天年份；
+    缺失证据保留条目、日期留空。条目不足 3 条不认（规则宽，防普通 md 文档误报）。
+    """
+    today = today or datetime.now().strftime("%Y-%m-%d")
+    rows: list[Article] = []
+    seen: dict[str, tuple[str, str]] = {}
+
+    for cur, title, anchor, _body in _md_changelog_sections(raw, today):
+        url = f"{base_url.split('#')[0]}#{quote(anchor or title)}"
+        if url in seen:
+            if seen[url] != (cur, title):
+                previous_day, previous_title = seen[url]
+                print(f"  [source-anchor-conflict] {url}: {previous_day or '?'} {previous_title} vs {cur or '?'} {title}; keep the established first URL, require distinct official source evidence for the other event.")
+            continue
+        seen[url] = (cur, title)
+        rows.append(Article(title=_cap_changelog_title(title), url=url,
+                            date=cur, source="官方更新日志", stype=stype))
+        if len(rows) >= max_items:
+            break
     return rows if len(rows) >= 3 else []
 
 
@@ -3123,7 +3159,12 @@ _CLAUDE_ARTICLE_INDEX_URL = re.compile(
 def _is_retired_news_url(url: str) -> bool:
     """URL 是否属于已废弃的新闻源或已确认的非文章入口。"""
     value = url or ""
-    return (bool(_CLAUDE_ARTICLE_INDEX_URL.fullmatch(value))
+    parsed = urlparse(value)
+    # DeepSeek exposes a raw Markdown representation of every news page.
+    # It is a format alternate, not a second news article.
+    deepseek_markdown = (parsed.hostname == "api-docs.deepseek.com"
+                         and bool(re.fullmatch(r"/(?:zh-cn/)?news/news[0-9]+\.md", parsed.path)))
+    return (deepseek_markdown or bool(_CLAUDE_ARTICLE_INDEX_URL.fullmatch(value))
             or any(value.startswith(p) for p in RETIRED_NEWS_URL_PREFIXES))
 
 
@@ -4694,7 +4735,7 @@ def render_news_section(intel_list: list[VendorIntel], feeds_base: str = "",
     lines.append("")
     lines.append("## 厂商博客 / 更新动态订阅源")
     lines.append("")
-    lines.append(f"> 由 `crawler_llm_intel.py` 自动整理，最近更新：**{now_str}**。")
+    lines.append(f"> 由 `crawler_llm_intel.py` 自动整理，最近整理：**{now_str}**。")
     lines.append(">")
     lines.append("> 各厂商的官方博客、工程文章、更新日志**单独维护在此**，不混入 README 的免费额度情报；")
     lines.append("> 每个厂商下方列出从官方 RSS / 博客页**实际抓取的最新文章**（标题自动汉化、附发布日期与原文链接）。")
@@ -4782,7 +4823,7 @@ def render_news_section(intel_list: list[VendorIntel], feeds_base: str = "",
                          f"({feeds_base}/llm-news-{intel.vendor_id}.xml)")
         if intel.news_articles:
             vendors_with_articles += 1
-            lines.append(f"- 📰 **最新文章**（官方源抓取于 {today}，标题自动汉化）：")
+            lines.append("- 📰 **最新归档文章**（标题汉化，按发布日期排序）：")
             for idx, art in enumerate(intel.news_articles, 1):
                 title_zh = article_title_zh(art)
                 date_part = f"（{art.date}）" if art.date else ""
@@ -6135,6 +6176,38 @@ def load_original_titles(articles_json_path: Path) -> dict[tuple[str, str], str]
     return out
 
 
+def _reconcile_bigmodel_update_ids(fresh: list[Article], existing: list[Article]) -> None:
+    """Separate a Mintlify update's archive identity from its mutable date anchor.
+
+    Inserting a new notice on a date changes the suffixes of later notices.
+    Reuse a uniquely matching historical title/date; a new notice that would
+    steal an occupied identity receives a deterministic synthetic identity.
+    """
+    import fulltext
+    base = "https://docs.bigmodel.cn/cn/update/new-releases"
+    def on_page(a):
+        return a.url.split("#", 1)[0].rstrip("/") == base and "#" in a.url
+    def signature(a):
+        return (a.date, " ".join((a.zh_title or a.title).split()))
+    prior = {}
+    occupied = set()
+    for art in existing:
+        if on_page(art):
+            occupied.add(_article_key(art.url))
+            prior.setdefault(signature(art), []).append(art)
+    for art in fresh:
+        if not on_page(art) or not art.date or not art.title:
+            continue
+        actual = art.link or art.url
+        matches = prior.get(signature(art), [])
+        if len(matches) == 1:
+            art.url = matches[0].url
+        elif _article_key(art.url) in occupied:
+            art.url = base + "#" + art.date + "-item-" + fulltext.url_hash(
+                base + "#" + art.date + ":" + art.title)
+        art.link = actual
+
+
 def write_news_archives(out_dir: Path, intel_list: list[VendorIntel],
                        clean_removed: bool = True, title_polish=None) -> tuple[int, int, int]:
     """把每个厂商的全量文章写到 llm-news/<vendor_id>.md 子文档。
@@ -6166,6 +6239,8 @@ def write_news_archives(out_dir: Path, intel_list: list[VendorIntel],
         merged_arts: list[Article] = [
             a for a in intel.all_news_articles
             if not _drops_news_article(intel.vendor_id, a.url, title=a.title, in_archive=True)]
+        if intel.vendor_id == "zhipu_glm":
+            _reconcile_bigmodel_update_ids(merged_arts, existing)
         by_url = {_article_key(a.url): a for a in merged_arts}
         old_urls = {_article_key(o.url) for o in existing}
         for old_art in existing:
@@ -6437,9 +6512,75 @@ def _md_url_safe(url: str, *, image: bool = False) -> bool:
     return bool(_MD_URL_SAFE_RE.match(url)) or not _MD_URL_SCHEME_RE.match(url)
 
 
+# Math source stays readable in RSS; the local web reader upgrades it to MathML.
+_MD_MATH_PROTECTED_RE = re.compile(r"(`[^`\n]+`|!?\[[^\]\n]*\]\([^\n)]*\)|https?://[^\s<>]+)")
+_MD_MATH_RE = re.compile(
+    r"(?<![\\$])\$\$(?!\$)([\s\S]+?)(?<!\\)\$\$(?!\$)|"
+    r"(?<![\\$])\$(?![$\s])([^$\n]+?)(?<![\\\s])\$(?![$\d])"
+)
+
+
+def _md_math_span(raw: str, display: bool) -> str:
+    cls = "math-source math-display" if display else "math-source"
+    kind = "display" if display else "inline"
+    return f'<span class="{cls}" data-math="{kind}">{_html_escape(raw)}</span>'
+
+
+def _md_protect_math(text: str):
+    """Match reader protectMath; ignore links, code, ordinary prices and attributes."""
+    prefix = "\uE000FLIMATH"
+    while prefix in text:
+        prefix += "X"
+    values: list[tuple[str, bool]] = []
+    token = re.compile(re.escape(prefix) + r"(\d+)\uE001")
+
+    def mask(m):
+        display, inline = m.groups()
+        tex = display if display is not None else inline
+        if tex is None or len(tex) > 4096 or not tex.strip():
+            return m.group()
+        if display is None and re.search(r"\s", tex) and not re.search(r"[\\_^=+*/<>|{}()[\],'-]", tex):
+            return m.group()
+        values.append((m.group(), display is not None))
+        return prefix + str(len(values) - 1) + "\uE001"
+
+    def restore(rendered):
+        parts = re.split(r"(<[^>]*>)", rendered)
+        for i, part in enumerate(parts):
+            is_tag = part.startswith("<")
+            def replace(m):
+                raw, display = values[int(m[1])]
+                return _html_escape(raw) if is_tag else _md_math_span(raw, display)
+            parts[i] = token.sub(replace, part)
+        return "".join(parts)
+
+    parts = _MD_MATH_PROTECTED_RE.split(text)
+    return "".join(part if i % 2 else _MD_MATH_RE.sub(mask, part) for i, part in enumerate(parts)), restore
+
+
+def _md_display_math(lines: list[str], i: int):
+    first = lines[i].strip()
+    if not re.match(r"^\$\$(?!\$)", first):
+        return None
+    if re.fullmatch(r"\$\$[^$]+\$\$", first):
+        return (first, i + 1) if len(first) <= 4096 else None
+    if "$$" in first[2:]:
+        return None
+    parts, size = [first], len(first)
+    for j in range(i + 1, len(lines)):
+        if size > 4096 or re.match(r"^(?:```|~~~|#{1,6}\s)", lines[j].strip()):
+            return None
+        parts.append(lines[j])
+        size += len(lines[j]) + 1
+        if re.search(r"\$\$\s*$", lines[j]) and size <= 4096:
+            return "\n".join(parts), j + 1
+    return None
+
+
 def _md_inline(text: str) -> str:
     """一段不含块级标记的 markdown 行 → HTML（先转义，再套 inline 标记）。"""
     # 先转义 —— 之后插入的 HTML 标签由我们自己控制、不会被 escape 掉
+    text, restore_math = _md_protect_math(text)
     out = _html_escape(text)
     # images ![alt](src) —— 先处理，避免被 link 规则吞掉
     out = re.sub(r"!\[([^\]]*)\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)",
@@ -6460,7 +6601,7 @@ def _md_inline(text: str) -> str:
     out = re.sub(r"\*\*([^*\n]+)\*\*", lambda m: f"<strong>{m.group(1)}</strong>", out)
     # italic *x*
     out = re.sub(r"(?<![\*])\*([^*\n]+)\*(?!\*)", lambda m: f"<em>{m.group(1)}</em>", out)
-    return out
+    return restore_math(out)
 
 
 def _md_to_html(md: str) -> str:
@@ -6508,6 +6649,10 @@ def _md_to_html(md: str) -> str:
                    if re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_+.#-]*", lang) else "")
             out.append(f"<pre><code{cls}>{code_body}</code></pre>")
             continue
+        if equation := _md_display_math(lines, i):
+            raw_math, i = equation
+            out.append(_md_math_span(raw_math, True))
+            continue
         # ATX heading
         hm = re.match(r"^(#{1,6})\s+(.+?)\s*#*\s*$", stripped)
         if hm:
@@ -6551,12 +6696,14 @@ def _md_to_html(md: str) -> str:
             continue
         # 有序列表
         if re.match(r"^\d+\.\s+", stripped):
+            start = re.match(r"^\d+", stripped).group().lstrip("0") or "0"
             oitems: list[str] = []
             while i < n and re.match(r"^\d+\.\s+", lines[i].strip()):
                 oitems.append(re.sub(r"^\d+\.\s+", "", lines[i].strip()))
                 i += 1
             ols = "".join(f"<li>{_md_inline(x)}</li>" for x in oitems)
-            out.append(f"<ol>{ols}</ol>")
+            start_attr = "" if start == "1" else f' start="{start}"'
+            out.append(f"<ol{start_attr}>{ols}</ol>")
             continue
         # 段落：连续非空、非其他块级标记的行合并
         para: list[str] = []
@@ -6566,7 +6713,7 @@ def _md_to_html(md: str) -> str:
                 break
             if (cur.startswith("#") or cur.startswith(">") or _opening_fence(cur)
                     or re.match(r"^[-*+]\s+", cur) or re.match(r"^\d+\.\s+", cur)
-                    or cur.startswith("|")):
+                    or cur.startswith("|") or _md_display_math(lines, i)):
                 break
             para.append(cur)
             i += 1
@@ -6675,7 +6822,7 @@ def _rss_item(art: Article, title_zh: str, brand: str = "",
         "    <item>",
         f"      <title>{_rss_esc(short)}</title>",
         f"      <link>{_rss_esc(art.link or art.url)}</link>",
-        f'      <guid isPermaLink="true">{_rss_esc(guid_url)}</guid>',
+        f'      <guid isPermaLink="{str(lang != "en").lower()}">{_rss_esc(guid_url)}</guid>',
     ]
     pub = _rss_pubdate(art.date)
     if pub:

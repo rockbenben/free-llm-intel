@@ -1006,6 +1006,9 @@ class TestOpmlAndNewsDocCoverage(unittest.TestCase):
 
     def test_news_doc_points_to_self_hosted_feed_for_vendors_without_native_rss(self):
         md = crawler_llm_intel.render_news_section(self._intel_list(), self.BASE)
+        self.assertIn("最近整理", md)
+        self.assertNotIn("官方源抓取于", md)
+        self.assertIn("最新归档文章", md)
         # 逐厂商那条自建源指引（文首的总述另有「本仓库自建 RSS」，故按整行匹配）
         marker = "- 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）："
         self.assertIn(marker, md)
@@ -3072,6 +3075,13 @@ class TestIndexCoverageIndependent(unittest.TestCase):
                 continue
             if day and day > today:
                 continue                      # 归档保留未来日期，索引等到发布日期才收录
+            # Independently verify that the raw Markdown format alternate has
+            # its corresponding official HTML article in the index. Missing
+            # both is still an unexplained gap, not a permissible suppression.
+            if (vid == "deepseek" and re.fullmatch(
+                    r"https://api-docs\.deepseek\.com/(?:zh-cn/)?news/news[0-9]+\.md", url)
+                    and crawler_llm_intel._article_key(url[:-3]) in have):
+                continue
             if "#" in url and vid in crawler_llm_intel.NEWS_CANONICAL_ONLY_VENDORS:
                 continue                      # 这几家只收规范直链（源码里明写的口径）
             if (vid, alias(disp)) in indexed_disp or (en and (vid, alias(en)) in indexed_en):
@@ -3092,6 +3102,24 @@ class TestIndexCoverageIndependent(unittest.TestCase):
         self.assertGreater(n_arch, n_index,
                            "形状证人：归档必须比索引多，否则本闸是空转")
         self.assertGreater(n_index, 3000, "形状证人：索引必须真有规模")
+
+    def test_deepseek_format_alternate_requires_canonical_article_in_index(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "llm-news").mkdir()
+            (root / "docs/feeds").mkdir(parents=True)
+            canonical = "https://api-docs.deepseek.com/zh-cn/news/news260424"
+            (root / "llm-news/deepseek.md").write_text(
+                f"## 全部文章（共 2 篇）\n\n1. [打开 Markdown]({canonical}.md)\n"
+                f"2. [正式新闻]({canonical})\n", encoding="utf-8")
+            index = {"fields": ["title", "url"], "articles": [["正式新闻", canonical + "/"]]}
+            path = root / "docs/feeds/articles.json"
+            path.write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")
+            self.assertEqual(self._missing_without_explanation(root)[0], [])
+            index["articles"] = []
+            path.write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")
+            bad, _, _ = self._missing_without_explanation(root)
+            self.assertEqual(len(bad), 2)
 
     def test_bites_when_a_legit_row_disappears_from_index(self):
         """破坏验证：把一条无锚点、标题唯一的归档行从索引里删掉，必须报出来。"""

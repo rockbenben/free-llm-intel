@@ -12,6 +12,22 @@ import crawler_llm_intel
 ROOT = Path(__file__).resolve().parent.parent
 
 
+class TestCohereCardTitle(unittest.TestCase):
+    def test_cohere_card_title_is_not_concatenated_with_standfirst(self):
+        raw = """<a class="group/article-card" aria-label="Read full article: Actual article title" href="/blog/actual"></a>
+        <a href="/blog/actual"><p class="text-web3-20 font-body text-balance">Actual article title</p>
+        <p class="text-web3-16 font-body">A long standfirst that is not the title.</p>
+        <p>Dec 22, 2026</p></a>
+        <a href="/blog/another"><p>Another legitimate article title.</p></a>"""
+        p = crawler_llm_intel.PageParser("https://cohere.com/blog")
+        p.feed(raw)
+        self.assertEqual(p.link_headings[:2], ["Actual article title", "Actual article title"])
+        self.assertEqual(p.link_headings[2], "")
+        other = crawler_llm_intel.PageParser("https://example.test/blog")
+        other.feed(raw)
+        self.assertEqual(other.link_headings[0], "")
+
+
 class TestRetiredNewsSource(unittest.TestCase):
     """已废弃新闻源的历史条目要收口。
 
@@ -20,6 +36,14 @@ class TestRetiredNewsSource(unittest.TestCase):
     （Google Cloud 通用 AI 博客：Gartner 魔力象限、印度板球转播、I/O 大会速览）
     于 2026-09-18 从 yaml 移除，当时归档里仍有 11 条残留（收口过滤器装上后已清零），故需本过滤器。
     """
+
+    def test_deepseek_raw_markdown_is_article_alternate_not_news(self):
+        r = crawler_llm_intel._is_retired_news_url
+        self.assertTrue(r("https://api-docs.deepseek.com/zh-cn/news/news260424.md"))
+        self.assertTrue(r("https://api-docs.deepseek.com/news/news0802.md"))
+        self.assertFalse(r("https://api-docs.deepseek.com/zh-cn/news/news260424"))
+        self.assertFalse(r("https://api-docs.deepseek.com/zh-cn/updates.md"))
+        self.assertFalse(r("https://example.test/zh-cn/news/news260424.md"))
 
     def test_retired_url_recognised(self):
         self.assertTrue(crawler_llm_intel._is_retired_news_url(
