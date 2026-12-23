@@ -14,6 +14,63 @@
       <guid isPermaLink="true">https://fireworks.ai/blog/open-models-are-rapidly-changing-the-economics-of-building-ai-agents/</guid>
       <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Open models are rapidly changing the economics of building AI agents</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=fireworks_ai/00c560ae05b0&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=fireworks_ai/00c560ae05b0&amp;lang=en">English</a></p>
+<p><em>在一些 agent 任务上，DeepSeek V4.1 Flash 1214 的表现已可媲美前沿模型，推理成本降低 98%。我们分析了 Specialized Intelligence Index 的 13 项基准测试，了解这种优势在哪些方面成立，以及它与前沿模型之间仍存在哪些差距。</em></p>
+<p>开放模型正在改变企业能够负担的 AI 应用建设范围。在一些要求最高的 agent 任务中，它们正在挑战人们对于获得最佳结果所需成本的既有认知。</p>
+<p>在 DeepSWE 上，Thinking Machines 的 Inkling 2 Small 根据三次尝试内解决的编码任务数量，在 19 个模型中排名第二，领先 GPT-6.3 Astra 和 Claude Opus 5.5。在 Rogo 的 Big Finance Benchmark 上，Meta 的 Muse Spark Open 与排名第一的 Gemini 4 Argon 仅相差 1.4 个百分点，而每项任务的推理成本低 64%。</p>
+<p>更低的推理成本还会改变 agent 在预算耗尽前能够完成的工作量。</p>
+<p>Ramp 最近<a href="https://ramp.com/data/open-source-models-for-enterprise-cybersecurity">进行了测试</a>，为三个 AI 模型分别提供 1,000 美元，让它们扫描其一个关键基础设施代码仓库。DeepSeek 找出了 34 个潜在漏洞，Astra 找出了 10 个，Mythos 找出了 8 个。两个前沿模型都在完成任务前耗尽了预算。</p>
+<p>在企业评估和部署模型的这段时间内，模型的经济性就可能发生变化。从 10 月到 12 月，DeepSeek V4.1 Flash 在我们跟踪的、两个版本均参加的所有基准测试中都有提升，同时 token 价格下降了一半。</p>
+<p>在 Fireworks，我们研究了 Specialized Intelligence Index（SII）中的 13 项基准测试以及数千次独立 agent 运行，以了解这些提升的驱动因素、V4.1 Flash 在哪些方面可以与前沿模型竞争，以及后训练可以进一步带来哪些改善。</p>
+<h2>以前沿模型的一小部分成本完成复杂 agent 工作</h2>
+<p>运行 agent 的成本可能相差几个数量级，取决于任务及执行任务的模型。浏览器 agent 导航某个网站可能只需几美分，而安全 agent 调查单个应用中的漏洞则可能花费数百美元。</p>
+<p>Epiq 的 CorporateBench 测试 agent 处理涉及企业电子邮件档案的法律任务。Thinking Machines 的 Inkling 2 Small 得分为 75.0%，领先模型 GPT-6.1 Sol 为 82.2%，而前者每项任务的推理成本低 71%。</p>
+<p>在软件工程领域，我们观察到的成本差异更大。在 DeepSWE 上，V4.1 Flash 得分 80%，GPT-6.3 Astra 为 77.8%，两者差异处于统计不确定性范围内。Astra 每次尝试的成本约为前者的 44 倍（6.98 美元对 0.16 美元）。</p>
+<p><img src="https://cdn.sanity.io/images/pv37i0yn/horizon/c1963d6008ba96552571388d4e66b09ffe5b7d2d-2400x2915.png?auto=format" alt="开放模型以较低成本参与竞争。在五项 SII 基准测试中，各开放模型与得分最高的闭源模型对比：CorporateBench，Inkling 2 Small 得分 75.0、成本 0.12 美元，GPT-6.1 Sol 得分 82.2、成本 0.41 美元（成本低 71%）；Big Finance Benchmark，Muse Spark Open 得分 53.3、成本 0.34 美元，Gemini 4 Argon 得分 54.7、成本 0.95 美元（低 64%）；DeepSWE，DeepSeek V4.1 Flash 得分 80.0、成本 0.16 美元，GPT-6.3 Astra 得分 77.8、成本 6.98 美元（低 98%）；WARC-Bench，DeepSeek V4.1 Flash 得分 78.6、成本 0.0097 美元，Claude Opus 5.5 得分 90.3、成本 0.27 美元（低 96%）；PWNBench，DeepSeek V4.1 Flash 得分 42、成本 5.28 美元，Claude Opus 5.5 得分 57、成本 301 美元（低 98%）。"></p>
+<p>在衡量 AI agent 识别软件漏洞效果的 Novee PWNBench 中，V4.1 Flash 总体排名第三，在开放模型中排名第一。每个应用尝试四次，它识别出 42% 的已知漏洞，平均 API 成本为 5.28 美元。Gemini 4 Argon 识别出 43%，成本 155 美元；Claude Opus 5.5 识别出 57%，成本 301 美元。</p>
+<p>仅凭这些数字，DeepSeek 和 Gemini 之间似乎很容易作出选择。不过，Gemini 的精确度更高，识别出的高严重性漏洞占比也更高。对安全团队而言，这些差异可能值得支付更高价格。</p>
+<p>一旦 agent 达到某个工作流的质量要求，成本便成为产品决策的一部分。它决定了 agent 可以多久运行一次、能够承担多少工作，以及企业有能力为客户提供哪些功能。</p>
+<h2>V4.1 Flash 如何在两个月内变得更强、更具成本效益</h2>
+<p>token 价格下降只是其中一个原因。模型处理任务的方式也会改变完成任务所需的成本。</p>
+<p>从 10 月到 12 月，V4.1 Flash 的一些最大提升出现在软件工程和 Web 自动化领域。在 DeepSWE 中，agent 需要解决真实代码库中的问题，它的完成率从 69.6% 升至 80%。在 Uniphore 的 WARC-Bench 中，agent 通过屏幕截图浏览网站，完成率从 70.5% 升至 78.6%。</p>
+<p><img src="https://cdn.sanity.io/images/pv37i0yn/horizon/52245ec2ee6c3a11eed4b526d543bf7f5807975a-2400x2289.png?auto=format" alt="10 项基准测试的得分均提升，9 项的成本下降。DeepSeek V4.1 Flash，2026 年 10 月与 12 月对比：得分变化（百分点）和每项任务成本变化：DeepSWE +10.4，-7%；WARC-Bench +8.1，-50%；PWNBench +4.9，+71%（每项任务四次尝试）；tau3-Banking +4.2，-65%；RedlineBench +3.1，-50%；Enterprise Drift Bench +2.7，-54%；HealthBench Professional +1.6，-65%；MacroscopeBench +1.0，-53%；CyberGym +0.9，-48%；CorporateBench +0.8，-28%。MacroscopeBench、CyberGym 和 CorporateBench 的提升处于不同运行间的波动范围内。"></p>
+<p>检查单次 agent 运行揭示了这些提升的一个原因。在 DeepSWE 的一项任务中，10 月版本的模型每次读取两个源文件。其后续版本一次请求读取八个文件，花了 94 轮而非 164 轮完成任务，并通过全部 43 项测试，包括前一版本未能通过的两项。</p>
+<p>在 DeepSWE 上测试的三个编码 agent 环境中，我们都观察到了并行工具调用使用频率的增加。在 Claude Code、Kimi Code 和 Pi 中，V4.1 Flash 在每轮内将更多操作分组，每项任务所需轮数减少了 40% 至 50%。</p>
+<p>为了解 agent 环境如何影响这些提升，我们在 Fireworks 无服务器平台上开展了另一项评估，对两个版本在七种基准测试和 agent 环境组合中的表现进行比较。</p>
+<p><img src="https://cdn.sanity.io/images/pv37i0yn/horizon/23804bc439b88d68137c2f847a82ec33760b424e-2400x2498.png?auto=format" alt="token 价格下降 50%；任务成本降低 7% 至 66%。DeepSeek V4.1 Flash，2026 年 10 月与 12 月对比：按 agent 环境统计的每项任务成本、用时和得分变化。DeepSWE：Claude Code -61%、-38%、+4.9；Kimi Code -54%、-25%、+9.3；Pi -56%、-30%、+9.3。Terminal-Bench 2.1：Claude Code -66%、-48%、+0.4；Pi -49%、-26%、-0.6；opencode -63%、-22%、+0.4；Codex -7%、+28%、+5.6。Fireworks 无服务器评估覆盖 202 项任务，每项尝试三次。"></p>
+<p>在命令行任务基准测试 Terminal-Bench 上，速度与准确性方面的最大提升分别出现在不同 agent 环境中。在 Claude Code 中，V4.1 Flash 的执行时间几乎减半，同时保持了相近的准确性。并行工具调用的频率不变，但模型产生的输出 token 约减少一半。在 Codex 中，准确率提升了 5.6 个百分点，执行时间却延长了 28%。</p>
+<p>同一次模型升级在不同 agent 运行环境中可能有截然不同的经济效益。对于预测推理开支的团队，在自己的环境中测试模型，比仅比较 token 价格更有参考价值。</p>
+<h2>基准测试得分无法告诉你的事情</h2>
+<p>即使在同一环境中，两个得分相似的模型也可能表现得截然不同。它们如何得出答案、在哪些地方犯错以及怎样恢复，都可能影响获得可靠结果的成本。</p>
+<h3>重试的价值取决于可验证程度</h3>
+<p>在 DeepSWE 中，当给予三次尝试机会时，V4.1 Flash 和 Inkling 2 Small 解决的编码任务均多于 GPT-6.3 Astra。但如果只统计每次尝试都解决的任务，Astra 则领先。</p>
+<p><img src="https://cdn.sanity.io/images/pv37i0yn/horizon/ff8bf84236963181268c018db5f0c64e7e55d5d0-2400x1788.png?auto=format" alt="开放模型解决更多任务；Astra 解决任务时更稳定。113 项 DeepSWE 任务各尝试三次，至少成功一次以及三次都成功的任务数量：DeepSeek V4.1 Flash 为 103 和 71；Inkling 2 Small 为 100 和 50；GPT-6.3 Astra 为 94 和 82。"></p>
+<p>如果自动化测试能够可靠检测失败，那么让成本较低的模型再尝试一次可能非常划算。如果错误难以发现，稳定性就更有价值。</p>
+<h3>正确的代码并不总能满足工程标准</h3>
+<p>Snorkel 的 Senior-SWE Bench 同时评估功能正确性和实现质量。V4.1 Flash 在 47.3% 的尝试中给出了功能正确的解决方案，与 Kimi K3.1 Pro 的 49.5% 相近。</p>
+<p>在实现质量方面，两者差距扩大。就各模型给出的正确解决方案而言，DeepSeek 的 37% 达到了资深工程师的标准，而 Kimi 的比例为 47%。</p>
+<p>即使采用这一更严格的标准，使用 V4.1 Flash 得到一个成功解决方案所需的推理成本仍低 82%（2.99 美元对 16.33 美元）。这些节省在生产环境中能否维持，部分取决于工程师审查和修改代码所花费的时间。</p>
+<h3>更高的得分可能掩盖行为退化</h3>
+<p>在 Sierra 的 τ³-Banking 中，agent 必须在遵守银行政策的前提下解决客户支持请求。10 月至 12 月，V4.1 Flash 的完成率从 46.8% 升至 51.0%。</p>
+<p>然而，12 月版本在 43 次试验中尝试解锁并不存在的工具共 284 次，前一版本只有一次。它只完成了这些试验中的 21%，而其余试验的完成率为 52%。</p>
+<p>如果团队只监测完成率，可能会认为这是一次成功升级。只有检查 agent 的单个操作时，才会发现这一退化。</p>
+<h3>知道何时停止至关重要</h3>
+<p>在评估 agent 电子表格任务的 HUD SheetBench-50 中，V4.1 Flash 在一次尝试早期便写出了正确公式。随后它又花费约 180 个步骤重复核查，最终在完成最后两个单元格前达到了步数限制。</p>
+<p>在 Epiq CorporateBench 上，我们也观察到类似现象。Inkling 2 Small 在 384 次尝试中有 55 次达到了 30 分钟的时间限制。其中 51 次没有提交答案，尽管大多数尝试已在推理过程中拟好了答案。这 55 次尝试占总推理支出的 30%。</p>
+<p>有时模型已经知道答案。教会它何时停止，可能在降低推理成本的同时提高完成率。</p>
+<h2>开放模型专业化的理由</h2>
+<p>开放模型最大的优势之一，在于发布时的性能只是起点。如果剩余差距主要归因于少数反复出现的行为，那么通过后训练缩小差距，可能比继续支付前沿模型的价格更值得投资。</p>
+<p>我们在网络安全领域探索了这种方法。Fireworks Labs 通过强化学习训练 10 月版 V4.1 Flash，以修复软件漏洞。在 CWE-bench v2 上，所得模型 <a href="https://fireworks.ai/research/hardening-our-codebase-with-forge-cyber-1-a-specialized-model-for-vulnerability-repair">Forge-cyber-1</a> 首次尝试即成功修复 70.1% 的漏洞，基础模型为 58.25%。</p>
+<p>改进这些模型所需的大量数据，其实已经存在于企业内部。代码审查能够记录功能测试无法覆盖的工程标准。成功的 agent 运行可示范如何从失败操作中恢复。自动化测试可以奖励正确、高效完成任务的 agent。</p>
+<p>随着通用智能逐渐成为标准化商品，竞争优势将转向专业化能力。</p>
+<p><em>本研究由我们与 Specialized Intelligence Index 合作伙伴 HUD、Macroscope、Novee、Snorkel 和 8090 共同开展。</em></p>
+<h2>研究方法</h2>
+<p>我们评估了 DeepSeek V4.1 Flash（1214）在 <a href="https://fireworks.ai/specialized-intelligence-index">Specialized Intelligence Index</a> 的 13 项基准测试中的表现，其中 10 项同时具备 10 月和 12 月版本的结果。我们也采用了 SII 对 Thinking Machines 的 Inkling 2 Small 和 Meta 的 Muse Spark Open 的评估结果。</p>
+<p>第一张图表将选定开放模型与各基准测试中得分最高的专有模型进行比较。每项基准测试遵循其各自的评分标准。得分上的小幅差异可能处于统计不确定性范围内。</p>
+<p>我们根据记录的 token 用量及适用模型价格计算推理成本，包括缓存输入。Novee 和 Snorkel 提供了各自的 API 开支数据。成本不包含人工审查及其他运营开支。</p>
+<p>对于 PWNBench，我们使用 Novee 提供的结果，每个模型对每项任务尝试四次。这些结果与 SII 排行榜展示的结果不同。</p>
+<p>在 agent 环境分析中，我们在 Fireworks 无服务器平台上分别测试了 DeepSeek 两个版本，覆盖 113 项 DeepSWE 任务和 89 项 Terminal-Bench 任务，在每个环境中对每项任务尝试三次。</p>
+<p>基于观察到的 agent 行为，我们发现了后训练的潜在机会。本研究并未测试这些干预措施。</p>]]></content:encoded>
     </item>
     <item>
       <title>隐私设计：Fireworks 应对上下文损坏危险的方法</title>
@@ -21,6 +78,64 @@
       <guid isPermaLink="true">https://fireworks.ai/research/privacy-by-design-fireworks-approach-to-the-dangers-of-context-corruption/</guid>
       <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Privacy by design: Fireworks’ approach to the dangers of context corruption</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=fireworks_ai/91e29858211f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=fireworks_ai/91e29858211f&amp;lang=en">English</a></p>
+<h2>引言</h2>
+<p>当你向模型发送提示词时，会期望两件事：获得正确答案，并且提示词始终只属于你。在 Fireworks，我们将隐私视为整个平台从 API 到 GPU 都应具备的属性。它影响我们如何路由请求、如何存储和保留数据，以及本文所讨论的，如何将每个请求在 GPU 上的工作内存与其他请求完全隔离。</p>
+<p>最后这一层很容易被忽略。模型编写回答时，会通过 KV cache（KV 缓存）不断保存截至当前的对话记忆。如果这种记忆发生混淆，模型可能返回看似合理但存在细微错误的答案。最坏情况下，它可能读取其他用户请求遗留的内存，并在你的请求中将其暴露。我们将此称为上下文损坏，这就是质量缺陷演变成严重隐私问题的方式。</p>
+<p>服务系统可能通过多种途径造成请求错配。例如，<a href="https://openai.com/index/march-20-chatgpt-outage/">路由、代理或响应流式传输中的故障</a>也可能导致一个用户收到其他请求相关的数据。不过本文聚焦于一种特定故障模式：单个请求的 HTTP 连接端到端都被正确代理，但由于 KV 缓存与模型应解码的序列不再匹配，模型侧上下文发生损坏。</p>
+<p>本文将从宏观层面解释这种情况为何会发生、异步 KV 缓存系统为何让问题格外隐蔽，以及 Fireworks 如何保护客户免受此类问题影响。</p>
+<h2>异步 KV 缓存的复杂性</h2>
+<p>关于 KV 缓存，<a href="https://github.com/rasbt/LLMs-from-scratch/blob/main/ch04/03_kv-cache/README.md">其他资料已经有过详尽介绍</a>。简而言之，它存储未来 token 在生成或后续预填充过程中可能通过注意力机制访问的状态。</p>
+<p>一种有用的理解方式是：CPU 维护有关序列或请求的元数据，GPU 存储实际的 KV 状态。从总体上看，CPU 会发出如下指令：</p>
+<ul><li>为请求分配空间，</li><li>扩展序列，</li><li>将一个序列的前缀复制到另一个序列，</li><li>释放或复用 KV 缓存块。</li><li>发起往返缓存的远程传输</li></ul>
+<p>随后，这些 CPU 侧操作会触发对应的 GPU 操作。</p>
+<p>在最简单的情形下，这并不复杂。所有 GPU 工作都在主计算流上运行，因此操作按照明确定义的因果顺序执行。更重要的是，CPU 和 GPU 对系统状态的认知始终保持一致。</p>
+<p>但现代 LLM 服务系统已不再如此简单。</p>
+<p>随着服务引擎变得更加复杂，异步操作开始贯穿整个系统。此时，我们必须考虑因果关系、Lamport 时钟、读写冒险，以及分布式系统带来的各种棘手问题。</p>
+<p>当 CPU 侧的状态管理出现损坏时，系统通常会崩溃，例如由于张量形状不匹配。这固然不好，但从许多方面来看却相对更可取，因为系统明确发出了故障信号。GPU 侧损坏更加危险，因为它可能悄无声息地产生错误结果，例如张量中的值被其他数据覆盖。</p>
+<p>如果 GPU 侧的 KV 缓存损坏，缓存里可能包含几乎任何数据。请求可能关注错误的 token、错误的位置、陈旧的数据、部分复制的数据，甚至先前请求的注意力状态。由于已释放的 KV 缓存内存在复用之前未必会清零，这可能成为正确性问题，在最坏情况下演变为请求之间的隔离问题。</p>
+<p><a href="https://z.ai/blog/scaling-pain">Z.AI 对其 GLM-5 部署的总结</a>提供了很好的案例：P/D（预填充/解码）中止竞态导致了复用后写入。预填充和解码由不同 worker 执行，解码 worker 会中止预填充时间过长的请求并回收其 KV 缓存块。但中止信号未能可靠传达到预填充 worker，因此其 RDMA 写入仍落在已经分配给新请求的缓存块中。</p>
+<p>SGLang 和 Cloudflare 在 GLM-5.3 的同一交接过程中<a href="https://www.lmsys.org/blog/2026-10-26-cf-security#what-happened">追踪到另一种故障</a>：超出预填充 KV 池容量的请求已被标记为拒绝，但仍然进入交接过程，解码器读到了从未为该请求填充过的内存页。</p>
+<p><img src="https://cdn.sanity.io/files/pv37i0yn/horizon/ba9a032725f00e4a9a4ba8dd18b52d093c2467c7.gif" alt="预填充 worker P1、P2 和解码 worker D 的时间线。D 在 30 秒超时后中止 Req1，将其 KV 缓存地址分配给 Req2，但 P1 仍在为 Req1 预填充，之后其 KV 传输覆盖了 Req2 的缓存块，导致生成过程损坏。"></p>
+<p>图 1：P/D 中止竞态。解码 worker 释放 Req1 的缓存块并分配给 Req2，但 Prefill 1 仍在向其中写入 Req1 的数据。情景来自 Z.AI 的 GLM-5 部署总结。</p>
+<p>KV 缓存卸载也是异步操作的来源之一。HiCache 等系统会在不同内存层级之间移动 KV 状态：GPU 显存、主机内存、SSD，甚至 blob 存储。</p>
+<p><img src="https://cdn.sanity.io/files/pv37i0yn/horizon/d281b765261ed3e8f197d4b633d3e396e2567bcf.gif" alt="内存层级（GPU 显存、主机内存、SSD、blob 存储）与两条 GPU 流。Seq B 的 KV 先从 SSD 复制到主机，再通过复制流复制到 GPU，同时 Seq A 在计算流上继续解码。Seq B 仅在其 KV 已在 GPU 上就绪之后才启动。"></p>
+<p>图 2：异步 KV 卸载。Seq B 的 KV 从 SSD 向更高层内存移动，同时 Seq A 继续解码；Seq B 仅在其 KV 已在 GPU 上就绪后才启动。</p>
+<p>理想情况下，内存层级之间的传输应异步进行。我们希望让数据移动与有效计算重叠，并且只在确认所需的设备侧 KV 状态已存在且正确后，才在 GPU 上启动序列。</p>
+<p>当多个请求之间复制、复用或共享 KV 状态时，此过程变得更加复杂。前缀缓存就是一个常见示例：如果两个请求共享前缀，服务系统可以复制或引用现有的注意力状态，而无需在所有内存层级中重新计算。</p>
+<p>在实践中，要确保 KV 缓存系统没有缺陷颇为困难。在 vLLM、SGLang、<a href="https://github.com/NVIDIA/TensorRT-LLM/pull/12673">TensorRT-LLM</a> 和其他服务引擎中，都能找到许多处理异步 KV 缓存缺陷的 PR 和 issue。这类缺陷尤其难以捕获，因为它们往往是竞态条件：发生概率低、取决于时序，且很难稳定复现。</p>
+<h2>只需上下文校验和</h2>
+<p>除了审查代码库以确保每个 CUDA event 都位于正确位置之外，我们还开发了一层简单的额外保护：为每个 KV 缓存条目附加一个小型校验和。</p>
+<p>在最底层，一个 KV 缓存条目本质上是大小为 <code>head_dim</code> 的向量。我们将每个条目扩展几个额外字节，用于存储该注意力状态的校验和。</p>
+<p>具体来说，假设分页 KV 缓存原先的逻辑形状为：</p>
+<pre><code>[num_blocks, block_size, num_kv_heads, head_dim]</code></pre>
+<p>我们改为以如下形状存储：</p>
+<pre><code>[num_blocks, block_size, num_kv_heads, head_dim + checksum_size]</code></pre>
+<p>校验和根据截至当前 token 的 token ID 和预期位置计算，也可选择包含注意力状态本身。</p>
+<p>在模型前向传播期间，注意力 kernel 仍然只看到实际的 KV 数据：</p>
+<pre><code>[..., :head_dim]</code></pre>
+<p>因此校验和不会影响模型输出。</p>
+<p>但是，KV 缓存管理层中的任何 GPU 操作都使用完整的物理布局：</p>
+<pre><code>head_dim + checksum_size</code></pre>
+<p>这意味着，当我们复制、移动、卸载、预取或复用 KV 缓存状态时，校验和会随状态一同移动。</p>
+<p><img src="https://cdn.sanity.io/files/pv37i0yn/horizon/4e27984778466d5eff32127f1e9d64687e816ba8.gif" alt="上下文校验和流程：写入时，GPU 根据状态、token ID 和位置计算校验和，并将其存放在一个 KV 条目的 head_dim 旁。卸载和预取会在 GPU 与主机内存或 SSD 之间移动完整的条目。读取时，GPU 重新计算并比较：匹配则对 head_dim 执行注意力计算，不匹配则使服务崩溃。"></p>
+<p>图 3：GPU 上的上下文校验和。每个 KV 条目在卸载和预取过程中携带其校验和，只有在校验和匹配时才执行注意力计算。</p>
+<p>在 GPU 上执行此验证非常重要。GPU 侧 KV 缓存最能真实反映注意力 kernel 实际会使用的数据。如果设备侧上下文损坏，我们希望立即检测到并使服务崩溃，或使该请求失败，而非悄无声息地提供错误的响应。</p>
+<p>我们发现，这种方法适用于众多注意力架构，例如 GQA、MLA、DSA 索引器，甚至 Mamba 状态。这覆盖了 DeepSeek、GLM、Inkling 2 Small、Kimi、MiniMax、Muse Spark Open 和 NVIDIA Nemotron 等主要模型系列。</p>
+<p>我们对每个缓存都采用相同的处理方式：将小型标签存储在状态旁，在写入时打上标签，每当注意力计算即将读取状态时，都在 GPU 上进行验证。对 GQA 和 MLA 而言，每个 token 的标签是截至该位置及层的 token ID 的单向哈希。标签无需存储 token ID，即可识别序列；陈旧、错位或来自其他请求的内存页在被注意力读取前便无法通过检查。DeepSeek 和 GLM 等模型中的稀疏注意力索引器则按自身粒度打标签。Kimi Delta Attention 等线性注意力状态没有逐 token 条目，因此每个缓存快照携带基于其内容的校验和，并以前缀哈希作为种子。</p>
+<p>我们格外关注检查的内存和计算成本，确保成本足够低，可在生产环境中持续启用。</p>
+<p><strong>内存。</strong> 将 16 字节的标签放在成本最低的位置：</p>
+<ul><li><strong>行内。</strong> MLA 的潜变量行较宽（512 或 576 个值），因此在潜变量填充空间中加入标签只会增加很小的开销。对较窄的 FP4 GQA 行，每个 64 或 128 token 块分配一个标签槽，成本为内存池的 1/64 至 1/128。</li><li><strong>在页尾，</strong> 若页分配方式允许。每页一个小型页尾用于存储前缀哈希和覆盖整页的紧凑校验和。</li><li><strong>分散在各个维度。</strong> 每个循环状态头将其校验和分散到每个通道行的一个额外元素中，而非每行 16 字节，使快照开销降低近三分之二。</li></ul>
+<p><strong>计算。</strong> 检查的运行成本低，并可与其他工作重叠：</p>
+<ul><li><strong>快速前缀哈希。</strong> 标签只需要提供足够高保真的检查，并不需要保证缓存绝无哈希碰撞。它更像是数据传输中的 CRC32，而非密码学签名。罕见的碰撞只会削弱一次检查，不会改变输出。通过原生计算及增量扩展，128K token 的提示词只需几毫秒即可计算哈希。</li><li><strong>重叠执行。</strong> 解码 worker 在传输进行时计算预期哈希，并通过锁页内存上传。</li><li><strong>优先验证身份，可选验证有效载荷。</strong> KV 标签不读取 KV 即可检查前缀、位置和层。完整的有效载荷校验和对 KV 是可选的，对循环状态则始终启用。</li><li><strong>灵活的 kernel 融合。</strong> 标签写入与检查可搭载在原本写入和收集缓存的 kernel 上，或在所有层中一次启动运行；不匹配记录在设备上，而无需强制进行主机同步。</li></ul>
+<p>在模拟生产环境的 A/B 测试中，首 token 延迟和解码吞吐量均处于不同运行间的正常波动范围内。</p>
+<p>无论状态移动到哪里，标签都与其同行：主机内存、Mooncake 等远程 KV 存储以及预填充到解码的传输（SGLang 团队和 Cloudflare 最近追踪到跨请求暴露问题的环节）。接收方会在使用之前，通过一个 kernel 检查所有层。</p>
+<h2>处处使用校验和</h2>
+<p>我们在 FireAttention 推理引擎中为多种注意力类型实现了上下文校验和，已在生产环境运行半年以上。这只是<a href="https://fireworks.ai/blog/quality-first-with-kimi-k2p5">我们对质量不懈追求</a>的一个例子。设备侧校验和使我们对引擎在大规模运行中的正确性及用户隐私抱有高度信心。即便某些隐蔽的竞态条件通过了单元测试、集成测试和影子测试，也会被生产环境中的上下文校验和检测到，并被迅速诊断和修复。</p>
+<p>随着模型的注意力机制变得更加复杂，状态管理方面也越来越难维持正确性。如果所有注意力 kernel（例如 FlashAttention 或 FlashInfer 等库中的 kernel）能原生提供校验和验证功能，推理工程师大概就能睡得更安稳了。随着推理生态不断发展，我们很高兴看到 <a href="https://www.lmsys.org/blog/2026-10-26-cf-security#pd-checksum">SGLang</a> 实现了 P/D 校验和的一种变体，以及 <a href="https://haoailab.com/blogs/verifiable-llm-infra/">HaoAI Lab 对基础设施验证的研究</a>。</p>
+<p>异步 KV 缓存管理是缺陷容易藏身的地方。正确的同步仍然是真正的修复方案，但校验和让我们能够以很低的成本检查真正重要的东西：注意力 kernel 即将读取的状态。如果该状态错误，崩溃本身就是一种保护机制。</p>
+<h2>作者</h2>
+<ul><li><img src="https://fireworks.ai/_next/image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Fpv37i0yn%2Fhorizon%2F7fbfe8d73b015206bbf6b89143feee8395f4fa9d-512x512.png%3Fauto%3Dformat&amp;w=3840&amp;q=75" alt="Dmytro Dzhulgakov">Dmytro Dzhulgakov，联合创始人 | Fireworks</li></ul>]]></content:encoded>
     </item>
     <item>
       <title>Flex 和 Spot 推理现已全面上市，让始终在线的智能变得经济实惠</title>

@@ -14,6 +14,46 @@
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/</guid>
       <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
       <description>完整标题：Zuora 关闭了代理优化循环：使用 Amazon Bedrock AgentCore 和 Amazon SageMaker AI 转变代理 RL 的生产跟踪 | 原文标题：Zuora closes the agent optimization loop: Turning production traces for agentic RL with Amazon Bedrock AgentCore and Amazon SageMaker AI</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/68528b694e40&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/68528b694e40&amp;lang=en">English</a></p>
+<h1>Zuora 完善 agent 优化闭环：借助 Amazon Bedrock AgentCore 和 Amazon SageMaker AI 将生产追踪记录用于智能体强化学习</h1>
+<p>Zuora 的值班工程师依赖 AI agent 帮助初步排查数千个客户租户的遥测异常，因此 agent 的事件召回率至关重要。Zuora 在生产环境使用 Claude Sonnet 4.5 为这个 agent 提供支持。为了满足模型定制需求，Zuora 希望让同一个 agent 在开放权重模型 Qwen3.6-27B 上运行。要做到这一点，需要在没有人工标注数据的情况下，针对每分钟都会变化的实时遥测数据库，改进模型支持多轮、工具调用型 agent 的能力。</p>
+<p>本文介绍 Zuora 采取的三个步骤，首先是根据生产追踪记录搭建一个可重放的模拟环境。接着，我们使用 <a href="https://aws.amazon.com/bedrock/agentcore/">Amazon Bedrock AgentCore</a>，一个可以结合任何框架或模型大规模构建、连接和优化 agent 的平台。借助 AgentCore optimization recommendations（Amazon Bedrock AgentCore 的一项功能），我们根据 AgentCore observability 中的追踪记录改进 agent 的系统提示词，而无须训练。最后，我们通过 <a href="https://aws.amazon.com/sagemaker/ai/">Amazon SageMaker AI</a> 中的多轮强化学习（RL）对 Qwen3.6-27B 模型进行微调。该服务用于构建、训练和部署机器学习模型。在 Zuora 的测试中，这些步骤将离线评估的 P2 事件召回率从 55.6% 提升至 95.7%，将线上生产评估的召回率从 45.3% 提升至 93.3%。Zuora 的数据始终保留在其 AWS 数据边界内，我们没有将其分享给模型提供商，也没有用来训练基础模型。</p>
+<h2>Zuora 的 CRE agent 及其改进挑战</h2>
+<p>Zuora 运营着 Ananta，这是其云与客户可靠性工程团队构建的内部多 agent 平台。工程师在 Slack 中与 Ananta 交互，它会将请求分派给专门的子 agent。最关键的组件之一是 Customer Reliability Engineering（客户可靠性工程，CRE）agent。当监控系统检测到租户的服务指标（流量、错误、p95 延迟等）异常时，CRE agent 就会展开调查。它寻找相关仪表板和查询模板、计算分析时间窗口，并对 Zuora 的遥测数据库执行 SQL 查询。随后返回结构化判定：P2、P3、P4 或无事件。</p>
+<p>一个完整的 agent 会话大约包括 6–9 轮交互和 20–30 次工具调用，agent 每天处理 80–100 条告警。该 agent 只能读取遥测数据，并返回四种固定判定中的一种。值班工程师审查它报告的事件并决定采取何种操作。下图展示 CRE agent 的完整工作流程。</p>
+<p><a href="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-22462-1.png"><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-22462-1.png" alt="Zuora 的 CRE agent 在 AgentCore runtime 上的工作流程。异常告警发送给 agent，后者查询租户、寻找查询模板、计算时间窗口、查询遥测数据库并返回事件判定。"></a></p>
+<p>图 1：Zuora 的 CRE agent 在 AgentCore runtime 上的工作流程</p>
+<p>Zuora 的首要任务是避免漏掉真实的 P2 事件，不论 agent 将其标记为 P2、P3 还是 P4。Zuora 没有大规模人工标注，因此我们将生产 agent 的判定作为参考。为安全测试 Qwen3.6-27B 模型，Zuora 在 AgentCore runtime 上部署了一个影子 agent，与生产 agent 同时接收每条生产请求。两个 agent 都将追踪记录发送至 AgentCore observability，但影子 agent 的判定不会传给值班工程师。我们测量的指标是 <strong>P2 召回率</strong>：Sonnet 4.5 生产 agent 识别出的 P2 事件中，影子 agent 将其标记为 P2、P3 或 P4 的比例。使用基础版 Qwen3.6-27B 模型时，影子 agent 的 P2 召回率仅为 45.3%。要提高这一指标，需要解决三个挑战：</p>
+<ul><li><strong>没有可重放的环境。</strong> agent 会对每分钟都在变化的 Zuora 遥测数据库运行 SQL 查询。离线 RL 训练和评估需要静态模拟环境及数据库。</li><li><strong>手动调优运行框架十分缓慢。</strong> agent 的运行框架复杂，难以手动调整。例如，agent 的系统提示词包含很长的操作指南。要找到导致模型漏报 P2 事件的指令，就必须手动阅读 agent 的追踪记录、重写提示词并重新评估。</li><li><strong>没有 RL 训练流水线。</strong> RL 训练需要任务数据集、奖励函数，以及用于模型推理和权重更新的 GPU 基础设施。这些都必须在 RL 训练开始前准备好。</li></ul>
+<h2>方案概览</h2>
+<p>方案包括三个步骤，每一步解决上述一个挑战。三个步骤都以 AgentCore observability 中已有的生产追踪记录为起点。下图展示了架构。</p>
+<p><a href="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-22462-2.png"><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-22462-2.png" alt="方案架构：AgentCore observability 中的生产追踪记录分别输入模拟环境、AgentCore optimization recommendations 和 SageMaker AI 多轮 RL。经过优化的提示词和训练后的模型部署到影子 agent。"></a></p>
+<p>图 2：将生产追踪记录输入模拟环境、提示词优化和多轮 RL 训练的方案架构</p>
+<h3>步骤 1：利用生产追踪记录构建可重放的模拟环境</h3>
+<p>我们为每个生产会话构建 CRE agent 环境和数据库的快照，从而能够离线重放过去的任何会话。租户详情、仪表板和查询模板记忆等查找工具返回生产追踪记录中记录的结果。对于遥测数据库，我们重建租户数据的冻结快照，使其与生产追踪记录中的 SQL 查询结果相匹配。真实的 SQL 引擎在此快照上运行，因此新的有效 SQL 查询也能返回有效结果。模拟环境与生产环境提供相同的工具接口。我们使用 Sonnet 4.5 重放了大约 6,000 个生产会话，模拟环境保留了生产 agent 大约 85% 的 P2 事件模式。</p>
+<h3>步骤 2：利用 AgentCore optimization recommendations 优化系统提示词</h3>
+<p>AgentCore optimization recommendations 以评估器驱动的自动化循环代替手动调优运行框架。你可以让服务直接读取 AgentCore observability 中的 agent 追踪记录，也可以上传会话的 span。此外，还需提供当前的系统提示词和一个目标评估器。服务分析追踪记录，找出导致评估分数降低的失败模式，并返回修改后的系统提示词，同时解释每处修改。同一工作流程还能够提出改进工具描述的建议。</p>
+<p>你可以使用内置评估器、作为裁判的大语言模型（LLM），或基于代码的评估器，只要能够返回数值分数。这意味着可以针对自身业务指标优化，而不仅仅是针对通用质量分数。对于 CRE agent，我们采用基于代码的评估器，将每项判定与 Sonnet 4.5 生产 agent 的判定比较，并加权强调捕捉 P2 事件。你不再需要阅读追踪记录并猜测是哪条指令导致漏报事件，而是审查所建议的提示词及理由，然后在部署前在模拟环境中测试。由于不用重新训练模型，提示词优化是一种快速、低风险的 agent 改进方式。</p>
+<h3>步骤 3：在 SageMaker AI 中通过多轮 RL 训练模型</h3>
+<p>提示词优化改变模型收到的指令。RL 则改变模型的行为：通过更新模型权重，奖励整个调查过程中的正确判定。正确判定取决于诸多决策，包括查询哪些时间窗口、如何细分错误以及何时升级告警。SageMaker AI 管理策略模型、rollout 编排和权重更新，因此无须配置 GPU 容量。使用时，给 AgentCore runtime 上的 agent 入口点添加一个装饰器，并准备训练数据集和奖励函数。下图展示我们为 Zuora 的 CRE agent 搭建的 RL 训练系统。</p>
+<p><a href="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-22462-3.png"><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-22462-3.png" alt="RL 训练循环：SageMaker AI Managed Trainer 将 Amazon S3 中的任务发送至 AgentCore runtime 上的模拟 agent 会话，这些会话调用策略模型和模拟环境。AWS Lambda 奖励函数为判定打分，训练器更新模型权重。"></a></p>
+<p>图 3：跨 SageMaker AI 和 AgentCore runtime 的多轮 RL 训练循环</p>
+<ul><li><a href="https://aws.amazon.com/s3/">Amazon Simple Storage Service（Amazon S3）</a> 中的训练数据。我们根据生产追踪记录创建了包含 3,098 个训练任务的数据集，以及每项任务对应的遥测数据库快照，并将这些内容保存在 S3 存储桶中。</li><li>SageMaker AI Managed Trainer 中的训练任务。每个训练步骤中，训练任务读取一批任务，并分别发送给 AgentCore runtime 上的模拟 agent 进行一次 rollout。</li><li>AgentCore runtime 中的模拟 agent 会话。每项任务在自己独立的会话中运行，多个会话并行执行。每个会话从 Amazon S3 将其遥测数据库快照加载到模拟 agent 环境。随后，模拟 agent 的运行框架逐轮执行 CRE 调查。每一轮都向策略模型发送提示词、接收下一步操作，并针对模拟环境运行由此产生的工具调用。当 agent 得出最终判定时，会话结束。</li><li>SageMaker AI 中的策略模型。SageMaker AI 通过兼容 OpenAI 的端点为正在训练的 Qwen3.6-27B 模型提供服务。agent 调用它的方式与调用其他聊天模型相同。</li><li><a href="https://aws.amazon.com/lambda/">AWS Lambda</a> 中的奖励函数。agent 将最终判定发送至 AWS Lambda 中的奖励函数。该函数将判定与 Sonnet 4.5 生产 agent 对同一告警的判定进行比较，并返回奖励分数。</li><li>SageMaker AI 中的权重更新。训练器利用每批 rollout 得到的奖励更新策略模型权重，随后下一批使用更新后的策略执行。</li></ul>
+<p>我们提供训练数据和奖励函数，由 SageMaker AI 和 AgentCore runtime 负责 rollout、模型服务和训练。</p>
+<h2>成果</h2>
+<p>我们在两种环境中评估了 Qwen3.6-27B 各种配置的 P2 召回率：</p>
+<ul><li><strong>离线测试。</strong> 我们从训练中留出 1,000 个过去的生产会话，在模拟环境中使用每种配置重放这些会话。该测试能够在模型部署到生产环境前提供可复现的比较。</li><li><strong>线上测试。</strong> 我们将每种配置部署到影子 agent 上，它接收与生产 agent 相同的请求，并查询 Zuora 的真实遥测数据库。这一测试展示了模型在新出现的真实告警上的表现。</li></ul>
+<p>下表展示两项测试的 P2 召回率。</p>
+<table><thead><tr><th><strong>配置</strong></th><th><strong>P2 召回率（离线）</strong></th><th><strong>P2 召回率（线上）</strong></th></tr></thead><tbody><tr><td>Qwen3.6-27B（基础版）</td><td>55.6%</td><td>45.3%</td></tr><tr><td>+ 优化后的系统提示词</td><td>74.2%</td><td>60.0%</td></tr><tr><td>+ 多轮 RL</td><td>92.5%</td><td>89.7%</td></tr><tr><td>+ 两者结合</td><td><strong>95.7%</strong></td><td><strong>93.3%</strong></td></tr></tbody></table>
+<p>在 Zuora 的离线测试中，仅优化提示词就将 P2 召回率从 55.6% 提高到 74.2%，单独使用多轮 RL 则提高到 92.5%。二者结合使之达到 95.7%。在线上测试中，组合配置捕捉到生产 agent 所识别 P2 事件的 93.3%，基础模型则为 45.3%。这些结果反映的是 Zuora 的 agent、数据集和评估器，其他配置的结果可能不同。此外，进一步分析追踪记录发现，与基础模型相比还出现了以下行为变化：</p>
+<ul><li><strong>优化后的系统提示词使 agent 能够持续、高效地检查历史数据。</strong> 查询过去 30 天历史记录的会话比例从 30% 增至 99%。agent 还并行发送了更多查询，使平均交互轮数从 7.6 轮降至 6.8 轮。</li><li><strong>RL 训练教会模型针对发现的异常采取行动。</strong> 基础模型经常检测到异常（例如指标反复出现尖峰），却没有将其视为事件。进行 RL 训练后，模型会将这些模式升级为事件。</li><li><strong>RL 训练使调查更加全面，推理更加简洁。</strong> 模型每个会话执行的指标查询约增加了 44%，搜索仪表板的次数也更频繁，同时编写的推理文本约减少 36%。其分析也更注重证据，引用的数值约增加 70%。</li></ul>
+<h2>经验总结</h2>
+<p>尽管其他 agent 和模型的结果可能有所不同，但 Zuora 在 CRE agent 和 Qwen3.6-27B 上的实践提供了三点经验：</p>
+<ul><li><strong>先让环境可重放。</strong> 离线评估和 RL 都依赖使用新的提示词或模型重新运行过去的会话。根据生产追踪记录构建模拟环境，使后续每个步骤都可衡量、可复现。</li><li><strong>将提示词优化与 RL 两种互补技术结合。</strong> 利用提示词优化在无须训练的情况下改进 agent 收到的指令，再通过 RL 结合自身奖励信号调整模型行为。在 Zuora 的测试中，提示词优化使 P2 召回率提高了 15–20 个百分点，随后添加 RL 又提高了 20–30 个百分点。</li><li><strong>利用生产追踪记录和可信参考启动 RL。</strong> 不少团队认为 RL 必须手工构建数据集。Zuora 的生产追踪记录提供了训练任务，生产 agent 的判定提供了奖励信号。由于 agent 原本已经在 AgentCore runtime 上运行，SageMaker AI 多轮 RL 无须更改工具，也无须单独的训练框架即可进行训练。</li></ul>
+<h2>结论</h2>
+<p>本文介绍了 Zuora 如何利用生产追踪记录、在不使用人工标注的情况下，通过三个步骤改进运行于开放权重模型上的 CRE agent。首先，我们根据追踪记录构建可重放的模拟环境。随后，利用 AgentCore optimization recommendations 在无须训练的情况下改进系统提示词。最后，在 AgentCore runtime 的模拟 agent 支持下，使用 SageMaker AI 多轮 RL 对 Qwen3.6-27B 进行微调。Zuora 的测试结果表明，这些步骤使离线评估的 P2 召回率从 55.6% 提高至 95.7%，线上生产评估的召回率从 45.3% 提高至 93.3%。</p>
+<p>要开始优化提示词，请参阅 Amazon Bedrock AgentCore 开发者指南中的<a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/recommendations-system-prompt.html">启动系统提示词推荐</a>。要通过 RL 训练自己的 agent，请参阅 Amazon SageMaker AI 开发者指南中的<a href="https://docs.aws.amazon.com/sagemaker/latest/dg/model-customize-mtrl.html">多轮强化学习</a>。有关在 AgentCore runtime 上运行 agent 的更多信息，请参阅 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/">Amazon Bedrock AgentCore 开发者指南</a>。</p>
+<h2>关于作者</h2>]]></content:encoded>
     </item>
     <item>
       <title>从关键词到意图：Nice One 如何在 Amazon Bedrock 上构建人工智能驱动的阿拉伯语产品搜索</title>
@@ -21,6 +61,33 @@
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/from-keywords-to-intent-how-nice-one-built-ai-powered-arabic-product-search-on-amazon-bedrock/</guid>
       <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：From keywords to intent: How Nice One built AI-powered Arabic product search on Amazon Bedrock</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/216f30a3fac9&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/216f30a3fac9&amp;lang=en">English</a></p>
+<h1>从关键词到意图：Nice One 如何在 Amazon Bedrock 上构建 AI 驱动的阿拉伯语商品搜索</h1>
+<p>当顾客打开美妆个护应用时，可能会输入“适合干性皮肤的东西”或“送给妹妹的礼盒”等查询。他们期望在几秒钟内找到合适的商品。对 Nice One 来说，要大规模满足这一期望，就必须用 Amazon Bedrock 上的 AI 语义搜索取代关键词搜索。</p>
+<p><a href="https://niceonesa.com/">Nice One</a> 是沙特阿拉伯领先的美妆个护电商平台。它于 2017 年在 AWS 云上诞生，没有需要延续的遗留基础设施，后来成为较早在沙特证券交易所（Tadawul）上市的电商企业之一。如今，该平台提供超过 20,000 种商品，每天为沙特及整个中东和北非（MENA）地区超过 100 万访客提供服务。Nice One 还推行 AI 优先的企业文化，以 <a href="https://aws.amazon.com/sagemaker/">Amazon SageMaker</a>、<a href="https://aws.amazon.com/personalize/">Amazon Personalize</a>、<a href="https://aws.amazon.com/opensearch-service/">Amazon OpenSearch Service</a> 和 <a href="https://aws.amazon.com/bedrock/">Amazon Bedrock</a> 为基础进行开发。</p>
+<p>本文将介绍 Nice One 如何从传统关键词搜索转向基于 Amazon Bedrock 和 Amazon OpenSearch Service 的 AI 语义搜索，同时分享团队所做的务实工程决策及其为客户带来的成果。</p>
+<h2>方案概览</h2>
+<p>面对一个拥有超过 20,000 种商品的目录，传统关键词搜索已难以满足需求。Nice One 的顾客使用自然、日常的阿拉伯语搜索，很少输入确切的商品名称。他们按照商品功效和自身意图进行搜索，描述想实现的目标，而非指定某个库存保有单位（SKU）。</p>
+<p>阿拉伯语尤其具有挑战性。方言、口语表达、俚语和常见拼写错误都会令标准关键词匹配失效，导致搜索返回不相关的结果，甚至没有任何结果。这直接影响业务：当顾客找不到自己需要的东西时，就会离开。糟糕的搜索体验造成了销售损失。</p>
+<p>Nice One 着手改变平台的搜索方式。它的目标不再是匹配关键词，而是理解顾客真正表达的意思，即便顾客使用阿拉伯语口语、拼错单词，或者通过功效而非商品名称描述产品。</p>
+<p>团队使用 Amazon Bedrock 构建了语义理解层，用来解释每条查询背后的意图。随后，这种增强的语义理解被传入 Amazon OpenSearch Service，后者运行混合检索，将传统关键词匹配与基于向量的语义搜索结合起来。结果根据相关性、实时库存和评分排序，让购物者优先看到相关且有货的商品。</p>
+<p>该设计依赖完全托管的服务，无需维护机器学习基础设施或托管 AI 模型，并可扩展至每天处理超过 100 万次搜索。</p>
+<h2>架构</h2>
+<p>整个架构几乎完全由托管服务构建，因此小规模团队无须自行构建或托管机器学习基础设施。图 1 展示了各个组件以及搜索请求在它们之间的流转方式。</p>
+<p><a href="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-22243-1.jpg"><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-22243-1.jpg" alt="Nice One 搜索请求从 Amazon CloudFront 经搜索 API 流向 Amazon Bedrock、Amazon OpenSearch Service 和 Amazon ElastiCache"></a></p>
+<p>图 1：Nice One 的 AI 驱动商品搜索架构</p>
+<p>请求在架构中的流转过程如下：</p>
+<ol><li>顾客从通过 <a href="https://aws.amazon.com/cloudfront/">Amazon CloudFront</a> 交付的前端提交搜索查询。</li><li>查询通过运行在 <a href="https://aws.amazon.com/pm/ecs/">Amazon Elastic Container Service（ECS）</a> 上的搜索 API 传入 Amazon Bedrock。Amazon Bedrock 上的 Anthropic Claude Haiku 对查询进行改写，理解顾客的意图、处理阿拉伯语的细微差别并规范化拼写错误，生成增强查询。</li><li>增强查询被传送至 Amazon OpenSearch Service，由其执行混合检索，将关键词匹配与基于向量的语义搜索结合起来，其中向量由 Amazon Bedrock 上的 Amazon Titan Text Embeddings V2 生成。</li><li>随后，利用 Amazon Bedrock 上的 Cohere Rerank 模型按相关性对结果重新排序。</li><li>排序后的结果经 API 和运行在 <a href="https://aws.amazon.com/elasticache/">Amazon ElastiCache</a> 上的 Valkey 缓存层返回给顾客。</li></ol>
+<p>有关不同区域的模型可用性，请参阅 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/models-regions.html">Amazon Bedrock 按 AWS 区域划分的受支持模型</a>。</p>
+<h2>务实的 AI：将投入用在关键之处</h2>
+<p>这个项目的一个重要经验是注重实效。语义搜索投入运行后，团队利用自己的黄金数据集和人工评估，验证当前模型是否满足阿拉伯语查询的搜索质量要求。在确认达标后，Nice One 保留已经奏效的部分，将投入集中在能带来可衡量进步的领域。他们改进商品目录内容、调优排序算法，并优化缓存层以提高速度，使团队持续专注于客户成果。</p>
+<h2>成果</h2>
+<p>截至 2026 年 10 月，新搜索体验带来以下成效：</p>
+<ul><li>与此前的关键词搜索相比，客户参与度提高 10%，意味着有更多顾客点击商品、加入购物车并购买。</li><li>平台目前每天处理超过 100 万次搜索。</li><li>Nice One 在短短几周内就从概念推进到生产环境。</li><li>运行新系统无须增加运维人员。</li><li>顾客现在能够使用自己的语言进行搜索，包括拼写错误、俚语和基于功效的查询，仍然能找到所需商品。</li><li>团队仍在持续调优体验。</li></ul>
+<h2>结论</h2>
+<p>Nice One 是一支小而专注的团队，并没有庞大的机器学习工程部门。AWS 托管服务让团队免于承担无差异化的繁重基础工作。<a href="https://aws.amazon.com/bedrock/">Amazon Bedrock</a> 通过单一 API 提供 Anthropic、Amazon 和 Cohere 的模型，用于查询改写、嵌入和重排序，团队无须构建或管理训练流水线。<a href="https://aws.amazon.com/opensearch-service/">Amazon OpenSearch Service</a> 提供可扩展的内置混合搜索。最终，团队在几周而非几个月内投入生产，能够专注于客户体验，而非基础设施。对于阿拉伯语优先的平台，语义搜索意味着顾客可以按照自己说话的方式搜索，无须像搜索引擎一样思考。</p>
+<p>如果你有类似的用例，或者希望利用 AWS AI 为企业取得可衡量的成果，请通过<a href="https://aws.amazon.com/contact-us/">联系 AWS</a>与我们沟通，也可以联系你的 AWS 客户团队。</p>
+<h2>关于作者</h2>]]></content:encoded>
     </item>
     <item>
       <title>在 Amazon Bedrock 上构建具有语义缓存的自我纠正文本到 SQL 代理</title>
@@ -28,6 +95,246 @@
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/build-a-self-correcting-text-to-sql-agent-with-semantic-caching-on-amazon-bedrock/</guid>
       <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Build a self-correcting Text-to-SQL agent with semantic caching on Amazon Bedrock</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/f104d5e32f26&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/f104d5e32f26&amp;lang=en">English</a></p>
+<h1>在 Amazon Bedrock 上构建具有语义缓存的自纠错 Text-to-SQL agent</h1>
+<p>Text-to-SQL 在实际生产应用中仍有缺口。解释一个优秀的自然语言转 SQL 系统应当具备哪些能力的博客文章并不少，包括在执行前验证查询、从错误中恢复、缓存重复的问题。但如果试图寻找真正做到所有这些、具备基础设施即代码和可运行代码仓库、可端到端部署的参考实现，就会发现很难找到。</p>
+<p>本文填补这一缺口。你将部署一个利用 Strands Agents SDK 和 Amazon Bedrock 构建的自纠错 Text-to-SQL agent，并将其托管在 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html">Amazon Bedrock AgentCore runtime</a>（Amazon Bedrock AgentCore 的一项功能）上，在 AgentCore observability 中记录追踪信息。只需一个 AWS CloudFormation 模板，即可配置从向量存储到语义缓存的配套基础设施。部署通常不到 30 分钟，完整源代码可从 <a href="https://github.com/aws-samples/sample-self-correcting-text-to-sql-agent">GitHub 示例仓库</a>获取。</p>
+<p>部署后，该 agent 具备以下能力：</p>
+<ul><li>通过生成、验证和执行 SQL，回答有关数据库的自然语言问题，然后以通俗的英语返回结果。</li><li>遇到失败时自行纠错。当生成的查询出错时，agent 对失败进行分类（语法、schema 不匹配、无效筛选条件、超时），将错误上下文反馈给模型，最多重试三次。它不会重新发送相同查询；模型根据失败的 SQL、错误类型和有针对性的纠错提示编写新的查询。</li><li>利用两阶段设计缓存语义相似的问题。具备服务端向量相似度搜索能力的 Amazon MemoryDB（Valkey）层会在重复及重新表述的问题到达 SQL 生成模型前拦截它们。对于近乎完全相同的重复问题，缓存可以在约 170 ms 内直接返回答案，完全不调用模型（在“结果与评估”一节介绍的八题基准测试中，相比无缓存的同一问题快约 85 倍）。对于重新表述的问题，缓存先找出存储的最相近问题，再让一个小型、低成本模型确认两者是否需要相同答案。在标注测试集上，该方法命中了 77% 的改写问题，并且没有返回错误答案。生产环境中触发此路径的频率取决于用户重复或改写问题的频率。MemoryDB 作为始终在线的集群运行，缓存每月有固定成本，通常只有在超过一定查询量后才能节省资金。</li><li>支持多种数据库引擎。采用可插拔连接器模式，同一套 agent 代码可以连接 Amazon Redshift、Amazon Relational Database Service（Amazon RDS）for PostgreSQL 和 MySQL，以及 Snowflake。部署时通过 CloudFormation 参数选择引擎。</li><li><strong>在 AgentCore runtime 上运行。</strong> 相同的 agent 代码在你的 VPC 内作为托管的 AgentCore runtime agent 运行，以便私下访问缓存和数据库。AgentCore observability 为每个问题记录追踪信息。</li></ul>
+<p>本文将依次介绍设计决策、基础设施部署、agent 代码和评估结果，并详细说明架构中的各项 AWS 服务，以便你将其适配到自己的数据。我们还分享针对风险分析数据库的小型基准测试结果：agent 正确回答了八个测试问题（每个查询都可使用自纠错循环），而缓存回答重复问题只需约 170 ms，而不是约 14 秒。</p>
+<h2>架构与设计决策</h2>
+<p>在探讨部署步骤之前，先了解构成此架构的三项设计决策会有所帮助。每项决策都针对生产环境 Text-to-SQL 系统中特定的成本或可靠性问题，这些问题很少出现在原型中。</p>
+<p><a href="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-21389-1.png"><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-21389-1.png" alt="自纠错 Text-to-SQL agent 的架构图，展示 Amazon Bedrock 上的语义缓存检查、知识库检索、SQL 生成与执行及自纠错循环"></a></p>
+<p>图 1：Amazon Bedrock 上具有语义缓存的自纠错 Text-to-SQL agent 架构概览</p>
+<h3>决策 1：调用模型之前检查缓存</h3>
+<p>对于生产环境中的 Text-to-SQL，影响最大的优化之一并非更好的提示词或更强大的模型，而是在已经回答相似问题时避免调用模型。缓存本身也有成本：它运行在始终在线的集群上，所以当重复流量足够大时才划算。本节后面的成本讨论及“结果与评估”一节介绍了盈亏平衡点。</p>
+<p>以大规模开展风险分析的金融服务公司为例，分析师每天都会以不同方式询问同样的问题：“我们对亚太地区交易对手的总风险敞口是多少？”和“显示亚太地区交易对手的风险敞口”在语义上完全一致。没有缓存时，每种问法都会触发完整的大语言模型（LLM）调用流程，包括嵌入 schema 上下文、生成 SQL、执行查询以及格式化回答。有缓存时，第二个问题应被识别为同一意图，从存储的结果中获得答案，而且只需原来的一小部分时间。正如评估所示，难点在于可靠地识别这种匹配。因此，该缓存采用两阶段设计，而非单一相似度阈值。</p>
+<p>我们选择 Amazon MemoryDB for Valkey 作为这一缓存层。MemoryDB 提供向量搜索命令（<code>FT.CREATE</code> 和 <code>FT.SEARCH</code>），因此我们能将传入的问题转换成嵌入向量、针对此前缓存的问答对执行服务端近邻搜索，并返回命中结果，所有操作均在同一个数据存储中完成。Amazon MemoryDB 在一个引擎中结合了亚毫秒级的键值性能和内置向量搜索能力，因此缓存可以在一项服务中完成答案存储和相似度搜索。</p>
+<p>为什么使用两阶段而不是单一阈值？最直观的设计是设置一个余弦相似度阈值：对问题生成嵌入向量、查找最相近的已缓存问题，并在相似度超过某个界限时返回其答案。评估发现，这种方法无法安全地处理分析类问题（完整数据见“结果与评估”）。使用 Amazon Titan Embeddings V2 时，真正的语义改写问题的余弦相似度约为 0.75–0.93，而词汇相似但要求相反结果的问题（“非活跃”与“活跃”交易对手、“后 10 名”与“前 10 名”、“过去 90 天到期”与“未来 90 天到期”）却高达 0.92–0.95。没有单一阈值能够区分它们：设得足够低以捕获改写问题，就会返回错误答案；设得足够高以保证安全，又几乎什么也命不中。</p>
+<p>解决方法是两阶段查找：</p>
+<ol><li>第 1 阶段：召回。对（经过归一化的）问题生成嵌入向量，利用有意放宽的余弦阈值（0.70）检索最近的缓存问题。扩大检索范围，纳入真正的改写问题以及部分近似但不匹配的干扰项。</li><li>第 2 阶段：查准。问一个小型、快速的模型（Claude Haiku）一个是非问题：相同的 SQL 答案是否能满足两个问题？只有得到肯定回答才返回缓存答案。近乎完全匹配的情况（余弦相似度 ≥ 0.97）则跳过此调用，直接返回答案。</li></ol>
+<p>在经过标注的评估集上，此方法将缓存的安全命中率从 0%（任意单一阈值）提升至 77%，误报率为 0%。Haiku 验证做到了原始嵌入相似度无法做到的事：当一个反转的单词就能改变答案时，区分问题意图。</p>
+<p>这符合 AWS Well-Architected Agentic AI Lens 的建议 <code>AGENTCOST02-BP03</code>：缓存中间结果和最终结果以减少冗余 LLM 调用。缓存位于整个 agent 流水线前面，因此一旦命中，就可以完全跳过 LLM 调用、知识库检索和数据库执行。</p>
+<p><strong>成本影响：</strong> 缓存未命中时运行完整流程：一次知识库检索，加约五次 Claude Sonnet 4.6 调用，在我们的基准测试中每个问题约消耗 21,000 个输入 token 和 1,700 个输出 token。近乎完全匹配的缓存命中同时跳过二者，仅花费一次嵌入调用和一次 MemoryDB 向量搜索的成本。通过验证的改写问题命中则额外需要一次简短的 Claude Haiku 是非调用，在低成本模型上花费数百 token，仍只相当于其所避免的 SQL 生成调用成本的一小部分。有关每 token 费率，请参阅 <a href="https://aws.amazon.com/bedrock/pricing/">Amazon Bedrock 定价</a>。节省金额随缓存命中率而增减，同时需要扣除始终在线的 MemoryDB 集群的固定成本（见“结果与评估”中的盈亏平衡讨论）。</p>
+<p><strong>关于成本的两点注意事项。</strong> 首先，MemoryDB 作为始终在线的集群运行，每个节点按小时计费，因此无论为多少问题提供答案，缓存都有固定成本。当查询量足够高，使避免的模型调用成本高于集群费用时，缓存就能收回成本。低于这一查询量时，固定成本通常超过节省金额。盈亏平衡的推算见“结果与评估”。其次，本文的单次查询和工作负载数据来自特定基准测试。请使用附带的基准测试在你自己的数据和 schema 上运行，得到符合实际工作负载的数据。</p>
+<h3>决策 2：使用 Amazon S3 Vectors 检索表元数据</h3>
+<p>agent 在编写正确的 SQL 前，必须了解数据库 schema、表名、列类型、描述、示例值和业务术语。标准做法是通过 Amazon Bedrock Knowledge Bases 中由向量存储支持的知识库检索这些元数据。</p>
+<p>作为底层向量存储，我们选择 Amazon S3 Vectors，这是 Amazon Simple Storage Service（Amazon S3）的一项功能。它持久化存储向量，并按存储量及查询收费，无须运行始终在线的计算资源。这适合本工作负载：元数据语料库很小，变更很少（可能每周新增表或修改列描述时才变化一次），agent 只在缓存未命中时查询。根据 Amazon S3 Vectors 文档，不频繁的查询在不到一秒内返回，频繁查询最低可达 100 ms，相比下游模型调用所需的 2–4 秒微不足道。</p>
+<p>Amazon Bedrock Knowledge Bases 支持多种向量存储。要为自己的工作负载进行选择，请参阅<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html">在知识库中使用自行创建的向量存储的前置条件</a>。</p>
+<p><strong>它在方案总成本中的位置。</strong> 此方案包含两个数据存储。元数据向量存储（Amazon S3 Vectors）按存储量和查询计费。语义缓存（Amazon MemoryDB）作为始终在线的集群运行，因此每月固定成本由选择的节点类型决定。再加上 Amazon Bedrock 的按查询费用，成本构成如下：</p>
+<table><thead><tr><th><strong>层</strong></th><th><strong>成本模式</strong></th><th><strong>大致成本</strong></th><th><strong>备注</strong></th></tr></thead><tbody><tr><td>元数据检索（Amazon S3 Vectors）</td><td>按存储量和查询计费</td><td>较低：元数据语料库很小（MB 级），仅在缓存未命中时查询</td><td>见 Amazon S3 定价</td></tr><tr><td>语义缓存（MemoryDB）</td><td>固定成本、始终在线</td><td>所选节点每月固定成本（例如 <code>db.t4g.small</code>）</td><td>唯一始终在线的组件。它决定盈亏平衡查询量</td></tr><tr><td>SQL 生成 + 验证（Amazon Bedrock）</td><td>按查询计费</td><td>缓存未命中时最高，命中时仅为前者的一小部分</td><td>见 Amazon Bedrock 定价</td></tr></tbody></table>
+<p>实际结果是：MemoryDB 集群决定账单中的固定部分，因此当有足够多的问题重复、能够覆盖这部分成本时，缓存才会划算。如果查询量较低，请选择较小的 MemoryDB 节点。有关当前费率，请参阅 <a href="https://aws.amazon.com/bedrock/pricing/">Amazon Bedrock 定价</a>、<a href="https://aws.amazon.com/memorydb/pricing/">Amazon MemoryDB 定价</a>和 <a href="https://aws.amazon.com/s3/pricing/">Amazon S3 定价</a>。盈亏平衡的推算见“结果与评估”一节。</p>
+<h3>决策 3：可插拔数据库连接器</h3>
+<p>大多数 Text-to-SQL 文章将单个数据库写死在代码中。而在实践中，企业运行多种数据库引擎。风险分析团队查询 Amazon Redshift 进行历史数据聚合、使用 Amazon RDS for PostgreSQL 存储交易数据、使用 Snowflake 进行跨云联接。要求他们仅选择一种引擎，与设计初衷相悖。</p>
+<p>我们实现了一种工厂模式：<code>ConnectorFactory</code> 类接收引擎类型作为输入，并返回相应的连接器：<code>RedshiftConnector</code>、<code>RDSPostgresConnector</code>、<code>RDSMySQLConnector</code> 或 <code>SnowflakeConnector</code>。每种连接器都实现同一接口：<code>connect()</code>、<code>execute(sql)</code>、<code>get_schema()</code> 和 <code>close()</code>。agent 代码不引用特定引擎。</p>
+<p>部署时，在 CloudFormation 模板中设置 <code>DatabaseEngine</code> 参数。堆栈为所选引擎配置相应的 IAM 权限、AWS Secrets Manager 条目和安全组规则。若以后需要切换引擎，修改参数并重新部署即可。</p>
+<pre><code>class ConnectorFactory:
+    &quot;&quot;&quot;Returns a database connector based on engine type.&quot;&quot;&quot;
+
+    _registry = {
+        &quot;redshift&quot;: RedshiftConnector,
+        &quot;rds-postgresql&quot;: RDSPostgresConnector,
+        &quot;rds-mysql&quot;: RDSMySQLConnector,
+        &quot;snowflake&quot;: SnowflakeConnector,
+    }
+
+    @classmethod
+    def create(cls, engine: str, config: dict) -&gt; BaseConnector:
+        connector_class = cls._registry.get(engine)
+        if not connector_class:
+            raise ValueError(f&quot;Unsupported engine: {engine}&quot;)
+        return connector_class(config)</code></pre>
+<h2>部署基础设施</h2>
+<p>一个 CloudFormation 模板即可配置基础设施：用于表元数据的 Amazon S3 Vectors 索引和 Amazon Bedrock Knowledge Bases 中的知识库；用于语义缓存的 Amazon MemoryDB 集群；IAM 角色；用于数据库凭据的 AWS Secrets Manager 密钥；用于 agent 镜像的 Amazon Elastic Container Registry（Amazon ECR）仓库，以及 AgentCore runtime 的安全组。然后构建 agent 的容器镜像、推送到 Amazon ECR，并通过附带的部署脚本创建 runtime。由于 MemoryDB 集群和数据库无法公开访问，runtime 在私有子网中以 VPC 模式运行。这些子网需要 NAT 网关或 VPC 端点，从而允许 runtime 访问 Amazon Bedrock、Amazon ECR 及其调用的其他 AWS 服务。agent 在运行时从 Secrets Manager 读取数据库凭据，代码或配置文件中都不存储密码。你需要一个 AWS 账户，拥有某一 AWS 区域的 Amazon Bedrock 模型访问权限，且该区域提供本文使用的模型（Claude Sonnet 4.6、Claude Haiku 4.5 和 Amazon Titan Embeddings V2）、Amazon S3 Vectors 及 AgentCore runtime。部署前请检查 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/models-regions.html">Amazon Bedrock 按 AWS 区域划分的模型支持情况</a>及 <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-regions-quotas.html">Amazon S3 Vectors 区域</a>。示例仓库中的<a href="https://github.com/aws-samples/sample-self-correcting-text-to-sql-agent/blob/main/docs/deployment.md">部署指南</a>及 <a href="https://github.com/aws-samples/sample-self-correcting-text-to-sql-agent/blob/main/docs/agentcore.md">AgentCore 指南</a>提供逐步操作说明、参数及故障排查方法。</p>
+<h2>构建 Strands agent</h2>
+<p>agent 定义于单个 Python 文件中，使用 Strands Agents SDK 依次编排五种工具：cache_lookup、generate_sql、execute_sql、correct_sql 和 cache_write。</p>
+<h3>agent 定义</h3>
+<p>以下代码展示完整的 agent 配置。它导入五种工具、配置 Amazon Bedrock 模型，并使用注入特定 SQL 方言规则的系统提示词创建 agent。要更换模型、调整工具行为或更新系统提示词，只需修改此文件。</p>
+<pre><code>from strands import Agent
+from strands.models.bedrock import BedrockModel
+from tools import cache_lookup, generate_sql, execute_sql, correct_sql, cache_write
+
+model = BedrockModel(
+    model_id=&quot;us.anthropic.claude-sonnet-4-6&quot;,
+    max_tokens=4096,
+)
+
+agent = Agent(
+    model=model,
+    tools=[cache_lookup, generate_sql, execute_sql, correct_sql, cache_write],
+    system_prompt=SYSTEM_PROMPT,
+)</code></pre>
+<h3>系统提示词工程</h3>
+<p>系统提示词设定 agent 的角色，为已配置的引擎添加 SQL 方言规则，并包含从知识库检索的 schema 和业务术语上下文。它还要求 agent 优先检查缓存，不执行 <code>DELETE</code>、<code>DROP</code>、<code>INSERT</code>、<code>UPDATE</code> 或 <code>ALTER</code> 语句，并且除非用户另有要求，否则添加行数限制。完整模板见 <a href="https://github.com/aws-samples/sample-self-correcting-text-to-sql-agent/blob/main/src/prompts/system_prompt.txt">src/prompts/system_prompt.txt</a>。</p>
+<p><code>{dialect_rules}</code> 区块在初始化时根据已配置的引擎填充。例如，Amazon Redshift 获得关于 <code>DISTKEY/SORTKEY</code> 优化和 <code>APPROXIMATE COUNT(DISTINCT ...)</code> 支持的规则。Snowflake 获得有关用 <code>FLATTEN</code> 处理半结构化数据及用 <code>QUALIFY</code> 筛选窗口函数结果的规则。</p>
+<h3>自纠错循环</h3>
+<p>这是最核心的差异化能力。当 execute_sql 返回错误时，agent 不会直接用同样的查询重试，而是将错误分为四类之一，并提供有针对性的纠错上下文：</p>
+<pre><code>@tool
+def correct_sql(error_message: str, failed_sql: str, attempt: int) -&gt; dict:
+    &quot;&quot;&quot;Classify the SQL error and generate a corrected query.&quot;&quot;&quot;
+
+    if attempt &gt; 3:
+        return {&quot;status&quot;: &quot;max_retries&quot;, &quot;message&quot;: &quot;Failed after 3 correction attempts.&quot;}
+
+    error_type = classify_error(error_message)
+
+    correction_context = {
+        &quot;syntax&quot;: f&quot;Fix the SQL syntax error: {error_message}&quot;,
+        &quot;schema&quot;: f&quot;Column or table not found. Re-check the schema metadata. Error: {error_message}&quot;,
+        &quot;filter&quot;: f&quot;Invalid filter value. Check valid values for this column. Error: {error_message}&quot;,
+        &quot;timeout&quot;: f&quot;Query timed out. Simplify: remove subqueries, add tighter filters, or use approximate functions. Error: {error_message}&quot;,
+    }
+
+    return {
+        &quot;status&quot;: &quot;retry&quot;,
+        &quot;error_type&quot;: error_type,
+        &quot;correction_hint&quot;: correction_context.get(error_type, error_message),
+        &quot;failed_sql&quot;: failed_sql,
+        &quot;attempt&quot;: attempt,
+    }</code></pre>
+<p>一个小型分类器将常见数据库错误消息匹配到四个类别之一（例如，“does not exist”对应 schema 错误）。参见 <a href="https://github.com/aws-samples/sample-self-correcting-text-to-sql-agent/blob/main/src/tools/correct_sql.py">src/tools/correct_sql.py</a>。</p>
+<p>每次重试时，agent 都会收到失败的 SQL、经过分类的错误类型及纠错提示。模型利用这些上下文生成修正后的查询，而不是换个说法重复相同的错误。</p>
+<h3>Amazon Bedrock 提示词缓存</h3>
+<p>系统提示词包含方言规则、schema 上下文及工具定义，在不同调用之间基本保持不变。Amazon Bedrock 提示词缓存会缓存此前缀，因此后续调用只发送可变部分（用户问题和会话历史）。缓存前缀中的 token 计费费率低于普通输入 token。有关当前费率，请参阅 Amazon Bedrock 定价。</p>
+<h2>准备知识库</h2>
+<p>知识库存储表的元数据，也就是 agent 编写正确 SQL 所需的信息。这些元数据的质量决定生成查询的质量：垃圾进，垃圾出。</p>
+<h3>组织元数据文档</h3>
+<p>每张表都有自己的元数据文档。一份良好的元数据文档包含四个部分：</p>
+<ol><li><strong>DDL ——</strong> 在你的引擎上实际运行的 <code>CREATE TABLE</code> 语句。</li><li><strong>列描述 ——</strong> 每列一行，不仅说明数据类型，还以业务术语解释其包含的内容。</li><li><strong>示例值 ——</strong> 每列三到五个有代表性的值，尤其是分类列及外键。</li><li><strong>业务术语 ——</strong> 将分析师使用的领域特定术语映射至列名或筛选值。</li></ol>
+<p>例如，counterparty_exposure 表的元数据文档列出其 <code>CREATE TABLE</code> 语句、描述各列（<code>region</code> 为 AMER、EMEA、APAC 或 LATAM 之一，<code>risk_rating</code> 范围为 AAA 到 D），给出示例值，并将分析师使用的术语映射至 SQL（“总风险敞口”指 <code>SUM(notional_amount)</code>）。该仓库为示例 schema 中每张表提供一份文档，位于 <a href="https://github.com/aws-samples/sample-self-correcting-text-to-sql-agent/blob/main/metadata/schemas/">metadata/schemas/</a>。要添加自己的表，请遵循 <a href="https://github.com/aws-samples/sample-self-correcting-text-to-sql-agent/blob/main/docs/adding_tables.md">docs/adding_tables.md</a>。</p>
+<h3>上传与摄取</h3>
+<p>将元数据文档上传至知识库的 S3 数据源，并启动摄取任务，将文档转换为嵌入向量存入 Amazon S3 Vectors 索引。脚本 <a href="https://github.com/aws-samples/sample-self-correcting-text-to-sql-agent/blob/main/scripts/sync_metadata.sh">scripts/sync_metadata.sh</a> 会完成这两个步骤。</p>
+<h3>验证检索质量</h3>
+<p>将知识库连接到 agent 前，检查检索是否会针对预期问题返回正确的元数据。可以使用诸如“哪些表包含交易对手风险敞口数据？”的问题调用知识库的 Retrieve API，并查看排名靠前的结果。如果 <code>counterparty_exposure</code> 文档不接近顶部，就改进文档结构或列描述。</p>
+<h2>实现语义缓存</h2>
+<p>语义缓存是 agent 对每个传入问题首先检查的一层。它分两个阶段运行：先进行宽松的向量相似度搜索（第 1 阶段，召回），再让低成本 LLM 验证候选结果（第 2 阶段，查准），并提供跳过验证的近乎完全匹配快速路径。验证通过的命中情况会直接返回已存储答案，无须运行 SQL 生成流水线。未命中则继续执行知识库检索和 SQL 生成。</p>
+<h3>设置 Valkey 向量搜索索引</h3>
+<p>缓存以哈希形式存储每个条目，包括问题、SQL、结果、最终回答和问题的 1,024 维嵌入向量。在嵌入字段上建立向量索引（使用 COSINE 距离度量的 <code>FT.CREATE</code>），即可搜索这些条目。agent 在首次使用时创建索引。参见 <a href="https://github.com/aws-samples/sample-self-correcting-text-to-sql-agent/blob/main/src/cache/semantic_cache.py">src/cache/semantic_cache.py</a>。</p>
+<h3>缓存查找流程</h3>
+<p>当收到问题时，agent 执行两阶段查找。每一步基于上一步：归一化问题提升相似度分数，宽松阈值有助于确保不漏掉真正的改写问题，而 Haiku 验证关卡有助于避免返回错误的缓存答案：</p>
+<ol><li>使用 Amazon Titan Embeddings V2（与知识库索引相同的模型）对（经过归一化的）问题生成嵌入向量。轻度归一化，即转为小写并去掉诸如“show me”或“what is”等句首固定用语，能够在不改变含义的情况下提高改写问题的相似度。</li><li>第 1 阶段：使用宽松的余弦阈值（0.70）检索最近的缓存问题。</li><li>第 2 阶段：判断。如果候选结果与问题的相似度 ≥ 0.97，则立即返回（近乎完全匹配快速路径，不调用 LLM）。否则询问 Claude Haiku 两个问题是否需要相同答案。只有得到肯定回答才返回。验证出现错误时采取安全关闭策略，将其视为未命中，因此缓存故障不会导致错误答案被返回。</li></ol>
+<pre><code>import numpy as np
+from strands import tool
+
+@tool
+def cache_lookup(question: str) -&gt; dict:
+    &quot;&quot;&quot;Two-stage cache check: loose vector recall, then LLM verification.&quot;&quot;&quot;
+
+    embedding = embed_question(question)  # normalizes before embedding
+    blob = np.array(embedding, dtype=np.float32).tobytes()
+
+    results = cache.execute_command(
+        &quot;FT.SEARCH&quot;, &quot;sql_cache_idx&quot;,
+        f&quot;*=&gt;[KNN 1 @question_embedding $vec AS score]&quot;,
+        &quot;PARAMS&quot;, &quot;2&quot;, &quot;vec&quot;, blob,
+        &quot;SORTBY&quot;, &quot;score&quot;,
+        &quot;RETURN&quot;, &quot;4&quot;, &quot;question&quot;, &quot;sql&quot;, &quot;result&quot;, &quot;score&quot;,
+        &quot;DIALECT&quot;, &quot;2&quot;,
+    )
+    if results[0] == 0:
+        return {&quot;status&quot;: &quot;miss&quot;}
+
+    hit = parse_search_result(results)
+    similarity = 1 - float(hit[&quot;score&quot;])  # Valkey returns distance
+    if similarity &lt; RETRIEVE_THRESHOLD:  # 0.70 - nothing close enough
+        return {&quot;status&quot;: &quot;miss&quot;}
+
+    # Stage 2: near-exact fast path, else LLM verification gate.
+    if similarity &gt;= EXACT_MATCH_THRESHOLD:  # 0.97 - serve without an LLM call
+        return {&quot;status&quot;: &quot;hit&quot;, &quot;match_type&quot;: &quot;exact&quot;, &quot;similarity&quot;: similarity, **hit}
+    if verify_match(question, hit[&quot;question&quot;]):  # Claude Haiku yes/no
+        return {&quot;status&quot;: &quot;hit&quot;, &quot;match_type&quot;: &quot;verified&quot;, &quot;similarity&quot;: similarity, **hit}
+
+    return {&quot;status&quot;: &quot;miss&quot;}  # retrieved but not verified</code></pre>
+<p>验证调用被刻意设计得小巧且严格，指出了嵌入向量可能无法识别的陷阱词：</p>
+<pre><code>def verify_match(incoming: str, cached: str) -&gt; bool:
+    &quot;&quot;&quot;Ask Claude Haiku whether two questions want the same SQL answer.&quot;&quot;&quot;
+    prompt = (
+        &quot;You are a cache-match verifier for a Text-to-SQL system. Two questions &quot;
+        &quot;match ONLY IF the exact same SQL query and answer would satisfy both. &quot;
+        &quot;Watch for words that flip meaning: active vs inactive, top vs bottom, &quot;
+        &quot;next vs last, collateralized vs uncollateralized, counts vs sums, and &quot;
+        f&quot;different groupings.\nQuestion A: {incoming}\nQuestion B: {cached}\n&quot;
+        &quot;Reply with exactly one word: YES or NO.&quot;
+    )
+    resp = bedrock.invoke_model(modelId=VERIFY_MODEL_ID, body=build_body(prompt))
+    return read_text(resp).strip().upper().startswith(&quot;YES&quot;)</code></pre>
+<h3>直写模式</h3>
+<p>查询成功运行后，agent 存储问题的嵌入向量、SQL、结果及最终答案。每个条目在可配置时限后过期（<code>CACHE_TTL_HOURS</code>，默认 24 小时），避免缓存答案的有效期超过其背后的数据。如果有些指标会在一天内变化，请缩短 TTL，或者为每种查询类型分别设置。参见 <a href="https://github.com/aws-samples/sample-self-correcting-text-to-sql-agent/blob/main/src/tools/cache_lookup.py">src/tools/cache_lookup.py</a>。</p>
+<h3>缓存预热</h3>
+<p>第一天缓存为空，任何问题都会未命中。为了立即发挥缓存价值，可以利用查询日志中最常见的 50–100 个问题运行 <a href="https://github.com/aws-samples/sample-self-correcting-text-to-sql-agent/blob/main/scripts/warm_cache.py">scripts/warm_cache.py</a>。</p>
+<p>该脚本为每个问题生成 SQL、执行查询并将答案写入缓存。预热会给缓存填入初始数据，从而使真正收到的第一批问题能够匹配存储的条目，而非在冷启动时全部未命中。实际命中率完全取决于流量中的重复及改写问题有多常见，请根据自己的查询日志进行测量，而不要假定某个固定比例。</p>
+<h2>在 Amazon Bedrock AgentCore runtime 上运行 agent</h2>
+<p>AgentCore runtime 将 agent 托管为一个无服务器端点，为每个会话提供独立的隔离环境，因此你无须为 agent 运行服务器。agent 的逻辑不变。一个小型入口点 <a href="https://github.com/aws-samples/sample-self-correcting-text-to-sql-agent/blob/main/src/runtime_app.py">src/runtime_app.py</a> 将每项请求传递给基准测试也会调用的同一个 answer_question() 函数，所以缓存检查、检索、SQL 生成及自纠错的行为保持一致：</p>
+<pre><code>from bedrock_agentcore.runtime import BedrockAgentCoreApp
+from src.agent import answer_question, create_agent
+
+app = BedrockAgentCoreApp()
+agent = create_agent()
+
+@app.entrypoint
+def invoke(payload):
+    return answer_question(agent, payload[&quot;prompt&quot;])
+
+if __name__ == &quot;__main__&quot;:
+    app.run()</code></pre>
+<p>仓库中的 <a href="https://github.com/aws-samples/sample-self-correcting-text-to-sql-agent/blob/main/Dockerfile.agentcore">Dockerfile.agentcore</a> 构建 AgentCore runtime 所要求的 ARM64 镜像，并在启动 agent 时使用 OpenTelemetry 插桩，使每个请求都产生追踪记录。<a href="https://github.com/aws-samples/sample-self-correcting-text-to-sql-agent/blob/main/scripts/deploy_agentcore.py">scripts/deploy_agentcore.py</a> 读取堆栈输出，并在你的私有子网中以 VPC 模式创建 runtime，使用堆栈允许访问缓存和数据库的 runtime 安全组。<a href="https://github.com/aws-samples/sample-self-correcting-text-to-sql-agent/blob/main/scripts/invoke_agentcore.py">scripts/invoke_agentcore.py</a> 将问题发送至 runtime 以进行测试。</p>
+<h3>使用 AgentCore observability 追踪每个问题</h3>
+<p>启用 Amazon CloudWatch Transaction Search 后（每个账户及区域只需配置一次），AgentCore observability 会在 CloudWatch 生成式 AI 可观测性控制台中显示每个问题的追踪记录。记录将请求的每一步展示为 span，因此你可以看到时间消耗在哪里以及实际运行了哪些模型调用。下图展示缓存以前未遇到的问题的追踪记录：嵌入调用和向量搜索未命中、知识库检索，以及用于生成和运行 SQL 的 Claude Sonnet 4.6 调用，端到端共约 11.8 秒。</p>
+<p><a href="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-21389-2.png"><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-21389-2.png" alt="AgentCore observability 中缓存未命中的追踪记录，展示嵌入、向量搜索、知识库检索及模型生成 span，端到端约 11.8 秒"></a></p>
+<p>图 2：AgentCore observability 中按交易台统计净按市值计价金额的问题缓存未命中追踪记录</p>
+<p>下图展示再次提出相同问题的情况。记录有四个 span：请求、索引检查、嵌入调用和向量搜索。没有任何模型调用。嵌入调用占 230 ms 中的大部分，向量搜索本身约耗时 2 ms。</p>
+<p><a href="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-21389-3.png"><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-21389-3.png" alt="AgentCore observability 中缓存命中的追踪记录，包含四个 span、没有模型调用，在约 230 ms 内回答"></a></p>
+<p>图 3：AgentCore observability 中缓存命中的追踪记录，来自缓存的答案回答了相同问题</p>
+<h2>结果与评估</h2>
+<p>我们基于 Amazon RDS for PostgreSQL 上的风险分析 schema（交易对手、投资组合、交易对手风险敞口和交易）评估 agent，共四张表、约 14,000 行初始数据，基准测试包括八个自然语言问题。基准测试对每个问题运行两次：一次是缓存为空的冷运行，另一次是填充缓存后的热运行。SQL 生成通过跨区域推理配置文件使用 Claude Sonnet 4.6，本文所有准确率、延迟和 token 数据均基于该模型测量。我们在同一 VPC 内的 Amazon Elastic Compute Cloud（Amazon EC2）实例上运行基准测试，并通过已部署的 AgentCore runtime 运行相同的问题。不同模型的性能和成本有所不同，所以应使用计划使用的模型重新运行 <code>scripts/benchmark.py</code>。</p>
+<p>关于样本量与测试范围：这是一项规模较小的示范性基准测试（八个问题、两次运行），旨在真实数据库上端到端展示架构，而非统计上稳健的评估。应将准确率和延迟数据视为参考指标。规模更大并包含对抗性问题的问题集会给出更有意义的准确率，而重放生产流量会给出更有意义的缓存命中率。以下数据是对这项基准测试的真实测量，并明确其局限。</p>
+<h3>准确率</h3>
+<p>冷运行中八个问题全部返回正确结果，即 8/8。我们通过在预置数据库上运行 agent 的 SQL 和参考查询，并比较二者结果来检查每个答案，不仅仅确认 SQL 是否运行成功。问题涵盖单表聚合（“各区域的总风险敞口”）、多表联接（“风险敞口前 10 名的交易对手”）、带筛选条件的聚合（“低于投资级且无抵押的风险敞口”）以及分组排名（“按交易台统计净按市值计价金额”）。</p>
+<p>八题全部正确当然是理想结果，但仍然只有八道题。它表明流水线能够处理代表性查询，并不意味着在规模较大、具有对抗性的问题集中能保持相同准确率。自纠错循环位于执行路径中，每个查询都可使用。在该问题集上，agent 首次生成的 SQL 均能执行，因此没有触发纠错。测试中有两点值得了解。第一，agent 独立回答每个问题：对不相关问题重复使用同一对话时，前一个问题的筛选条件（“活跃”）会被带入后一个问题并产生错误答案，因此 agent 会在每个问题之前清空历史记录。第二，知识库中的示例查询对生成的 SQL 影响很大，因此必须确认示例正确。例如，应按交易对手 ID 而不是名称排名，因为不同交易对手可能具有相同名称。</p>
+<h3>延迟</h3>
+<table><thead><tr><th><strong>路径</strong></th><th><strong>平均延迟</strong></th><th><strong>中位数</strong></th><th><strong>最小值</strong></th><th><strong>最大值</strong></th></tr></thead><tbody><tr><td>冷运行（缓存未命中 → KB → SQL → 执行 → 回答）</td><td>14.20 s</td><td>14.53 s</td><td>11.07 s</td><td>18.57 s</td></tr><tr><td>热运行（语义缓存短路，跳过 LLM）</td><td>170 ms</td><td>160 ms</td><td>150 ms</td><td>190 ms</td></tr></tbody></table>
+<p>热运行中，八个问题全部由语义缓存处理，平均约耗时 170 ms，不调用 Claude Sonnet 4.6，相比同样八个问题的冷运行平均约快 85 倍（170 ms 对比 14.2 秒）。冷路径延迟在 11 至 19 秒之间，几乎全部消耗在负责生成 SQL 和编写回答的模型调用上。通过 AgentCore runtime 执行相同的问题，从客户端测量的冷运行平均耗时 17.0 秒，从缓存回答平均耗时 400 ms，其中包括网络往返和会话处理。agent 自身报告的缓存回答耗时为 176 ms。新会话的首次请求耗时 19.7 秒。</p>
+<h3>关键发现：向量缓存是必要的，但仅靠它并不够</h3>
+<p>最重要的结果不是提速本身，而是实现它所需要的改变。在早期版本中，向量缓存已经完全可用（热运行中的每个问题都能找到缓存条目，其相似度约为 0.9999，且没有错误），但热运行并没有变快。缓存仅作为可选工具暴露给 agent：命中时，模型接收缓存数据，但仍然生成完整的自然语言答案。主导延迟的是这一生成过程，而不是缓存所省去的数据库往返。</p>
+<p>修复方法是改变 agent 设计，而非基础设施：调用模型前先检查缓存，在高置信度命中且有已存储的答案时直接返回它，完全跳过模型（<code>src/agent.py</code> 中的 <code>answer_question()</code>）。这才将热路径延迟从约 14 秒降至约 170 ms。</p>
+<p>给任何采用该模式的开发者的启示是：缓存的收益来自命中时对 agent 进行短路处理，而不仅仅是拥有语义缓存。如果 LLM 查看缓存却仍然继续生成回答，端到端时间几乎不会减少。</p>
+<p>这是关于缓存的两项发现中的第一项。第二项同样重要，将在下文介绍：判断问题是否命中比看上去更难。单一嵌入相似度阈值无法安全地作出判断，这就是缓存使用两阶段设计的原因。</p>
+<h3>缓存行为：为什么单一相似度阈值不起作用</h3>
+<p>此前热运行的 8/8 次命中来自完全重复的问题，其相似度约为 0.9999，可以超过合理的阈值。真实流量包含改写问题，因此我们构建了标注评估集：8 个基础问题、26 个应命中的真正语义改写问题，以及 24 个用词相似但要求不同、不应命中的干扰项。我们直接使用 Amazon Titan Embeddings V2 测量命中率和误报率。评估集和阈值扫描脚本在仓库中（<code>benchmark/paraphrase_eval_set.json</code>、<code>scripts/threshold_sweep.py</code>）。</p>
+<p>这一结果是整个设计的关键。使用单一余弦阈值时，没有安全的设置：</p>
+<table><thead><tr><th><strong>缓存设计</strong></th><th><strong>改写问题命中率</strong></th><th><strong>误报率</strong></th></tr></thead><tbody><tr><td>单阈值，Amazon Titan Embeddings V2 @ 0.95（显而易见的默认值）</td><td>0%</td><td>0%</td></tr><tr><td>单阈值，Amazon Titan Embeddings V2 归一化 @ 0.93</td><td>15%</td><td>0%</td></tr><tr><td>单阈值，Amazon Titan Embeddings V2 @ 0.90</td><td>12%</td><td>12%</td></tr><tr><td><strong>两阶段：宽松召回 @ 0.70 + Haiku 验证</strong></td><td><strong>77%</strong></td><td><strong>0%</strong></td></tr></tbody></table>
+<p>阈值为 0.95 时，真正的改写问题（余弦相似度约为 0.75–0.93）基本不会匹配。此时，缓存的作用是处理完全重复的问题，而不是真正的语义缓存。如果降低阈值以捕获改写问题，就会开始返回错误答案，因为最困难的干扰项得分高于许多真正的改写问题：</p>
+<ul><li>“哪些<strong>非活跃</strong>交易对手的评级低于投资级？”与“活跃”基础问题的相似度为 <strong>0.945</strong>。</li><li>“按风险敞口计算，排名<strong>后</strong> 10 位的交易对手是谁？”与“前 10 位”基础问题的相似度为 <strong>0.941</strong>。</li><li>“过去 90 天内<strong>已到期</strong>的活跃交易有哪些？”与“未来 90 天内<strong>将到期</strong>的交易”相似度为 <strong>0.896</strong>。</li></ul>
+<p>一个意思反转的词就会改变答案，但嵌入向量几乎不变。没有单一阈值能够将这些干扰项与真正的改写问题区分开。将嵌入模型换成 Cohere Embed v3 也并未显著改变误报率，这证实两阶段验证设计解决的是相似度搜索的局限，而非模型质量问题。</p>
+<p>两阶段设计解决了该问题。宽松的检索范围（0.70）将真正的改写问题和干扰项都找出来，然后由 Claude Haiku 验证器作出判断。在这个评估集上，验证器拒绝了全部 24 个干扰项，包括前文描述的所有反义词陷阱。它通过了真正的改写问题，使得命中率达到 77%、误报率为 0%。这与低嵌入阈值所实现的覆盖率相同，却没有返回错误答案。近乎完全匹配的情况（余弦相似度 ≥ 0.97）跳过验证，直接返回。可使用以下命令复现：</p>
+<pre><code>python scripts/two_stage_sweep.py --eval benchmark/paraphrase_eval_set.json --retrieve-threshold 0.70</code></pre>
+<p>实现高查准率的代价是一次小模型调用。第 2 阶段只对通过宽松检索条件的候选项执行，每次验证仅调用 Claude Haiku 一次以回答是或否（约 600 ms，在低成本模型上使用数百个 token）。验证通过的改写问题命中仅需一次嵌入调用往返加一次 Haiku 调用，因此耗时不到一秒；相比之下，完整冷路径需约 14 秒。近乎完全匹配的命中会跳过验证，约 170 ms 返回。该设计以牺牲一点最佳情况速度为代价，实现了其他方式无法安全达到的改写问题覆盖率。</p>
+<h3>成本</h3>
+<p>短路的缓存命中不消耗模型 token：不调用模型，唯一的 Amazon Bedrock 调用是嵌入（Amazon Titan Embeddings V2）。冷问题的成本高于单次模型调用。agent 对每个问题执行五次 Claude Sonnet 4.6 调用：决定做什么、生成 SQL、执行 SQL、写入缓存、编写答案。八个问题平均消耗约 21,000 个输入 token 和 1,700 个输出 token，外加一次知识库检索。输入的大部分为系统提示词、工具定义以及检索到的 schema 上下文，每次调用都会再次发送。数据库结果也会增加输入：返回 72 行的问题消耗约 40,000 个输入 token。Amazon Bedrock 提示词缓存可降低重复提示词前缀的成本。</p>
+<p>真实的成本构成有两部分：可变节省和固定集群费用。</p>
+<table><thead><tr><th><strong>组件</strong></th><th><strong>无缓存</strong></th><th><strong>有语义缓存</strong></th></tr></thead><tbody><tr><td>每次缓存未命中查询</td><td>完整成本：约五次 Claude Sonnet 4.6 调用（约 21,000 个输入 token、1,700 个输出 token）、一次知识库检索、一次嵌入调用</td><td>与无缓存相同</td></tr><tr><td>每次近乎完全匹配命中（嵌入 + 向量搜索，无 LLM）</td><td>不适用</td><td>仅嵌入调用和向量搜索（无模型调用）</td></tr><tr><td>每次经过验证的改写问题命中（嵌入 + 向量搜索 + 一次 Haiku 调用）</td><td>不适用</td><td>嵌入、向量搜索和一次简短的 Claude Haiku 调用</td></tr><tr><td>固定 MemoryDB 集群（始终在线）</td><td>无</td><td>所选节点每月固定成本（例如 <code>db.t4g.small</code>）</td></tr></tbody></table>
+<p><strong>盈亏平衡：</strong> 由于 MemoryDB 作为始终在线的集群运行，只有每月避免的模型调用成本高于集群成本时，缓存才节省资金。这取决于查询量和问题的重复频率。查询量较低时，较小的 MemoryDB 节点可以降低固定成本。高于盈亏平衡查询量后，节省金额随流量增长。Amazon Bedrock 提示词缓存通过对稳定的系统提示词收取较低费率，进一步降低缓存未命中的成本。要估算自己的盈亏平衡点，请使用 <a href="https://aws.amazon.com/bedrock/pricing/">Amazon Bedrock 定价</a>提供的每 token 费率和 <a href="https://aws.amazon.com/memorydb/pricing/">Amazon MemoryDB 定价</a>提供的节点费率。</p>
+<p>我们没有在这项基准测试中测量每月账单总额。仓库中的基准测试脚本报告每次查询的 token 数，因此你可以将当前费率应用于自己的工作负载。</p>
+<h2>将 agent 适配自己的数据</h2>
+<p>要让 agent 使用自己的数据库：</p>
+<ol><li>按照“准备知识库”一节介绍的结构为你的表编写元数据文档。</li><li>更新 CloudFormation 参数，填入数据库连接详情和首选引擎。</li><li>使用团队最常见的问题运行缓存预热脚本。</li><li>调整两阶段阈值。宽松检索阈值（默认 0.70）决定有多少候选项到达验证器，完全匹配阈值（默认 0.97）决定何时跳过验证。在你的领域内选择经过标注的问题集，重新运行 <code>scripts/two_stage_sweep.py</code>，以确定这两个阈值。</li></ol>
+<h2>清理资源</h2>
+<p>为了避免持续产生费用，测试完成后请删除 CloudFormation 堆栈创建的资源：</p>
+<pre><code># Delete the AgentCore runtime first
+python scripts/deploy_agentcore.py --stack-name text-to-sql-agent --delete
+
+# Delete the CloudFormation stack and the resources it created
+aws cloudformation delete-stack --stack-name text-to-sql-agent
+aws cloudformation wait stack-delete-complete --stack-name text-to-sql-agent</code></pre>
+<p>这会移除 runtime、知识库、MemoryDB 集群、ECR 仓库、IAM 角色、安全组、Secrets Manager 密钥和 CloudWatch 日志组。AgentCore 最长可能需要 8 小时才能释放它在子网中创建的网络接口。如果堆栈删除操作在 runtime 安全组处失败，请等待后重试。两个 S3 存储桶和 S3 Vectors 向量桶仍会保留，如需完全清理，应单独删除它们。AWS Key Management Service（AWS KMS）密钥会随堆栈被安排删除。如果为 runtime 创建了 NAT 网关，请将其删除并释放其弹性 IP 地址。源数据库不受影响；堆栈仅配置 agent 的基础设施。</p>
+<h2>结论</h2>
+<p>本文介绍了利用 Strands Agents SDK 和 Amazon Bedrock 构建自纠错 Text-to-SQL agent 的过程，从设计原理到一个可运行的 CloudFormation 堆栈及 AgentCore runtime 部署。该 agent 处理了生产环境中常见而原型中罕见的三个问题：重复问题（语义缓存）、首次尝试时 SQL 有误（自纠错循环）、多种数据库引擎（可插拔连接器），并提供对问题处理各步骤的可见性（AgentCore observability）。</p>
+<p>本文描述的所有内容均包含在仓库中：</p>
+<ul><li><strong>CloudFormation 模板：</strong> <code>infra/template.yaml</code>，一条命令部署基础设施。</li><li><strong>agent 代码：</strong> <code>src/</code>，包含全部五种工具的 Strands agent。</li><li>AgentCore 部署：<code>Dockerfile.agentcore</code>、<code>scripts/deploy_agentcore.py</code> 和 <code>docs/agentcore.md</code>，在 AgentCore runtime 上构建、部署和测试 agent。</li><li><strong>元数据示例：</strong> <code>metadata/</code>，可供改编的示例表元数据文档。</li><li><strong>缓存预热脚本：</strong> <code>scripts/warm_cache.py</code>，根据查询日志预填充缓存。</li><li><strong>基准测试套件：</strong> <code>scripts/benchmark.py</code>，运行准确率和延迟评估。</li></ul>
+<p>完整源代码和部署说明可从 <a href="https://github.com/aws-samples/sample-self-correcting-text-to-sql-agent">GitHub 示例仓库</a>获得。</p>
+<p>要深入了解架构中使用的服务，请参阅 Strands Agents SDK 文档、Amazon Bedrock Knowledge Bases 文档、Amazon Bedrock AgentCore 文档、Amazon S3 Vectors 文档、Amazon MemoryDB for Valkey 文档，以及 AWS Well-Architected Agentic AI Lens，其中涵盖 <code>AGENTCOST02-BP03</code> 和优化智能体工作负载成本的相关最佳实践。</p>
+<h2>关于作者</h2>]]></content:encoded>
     </item>
     <item>
       <title>在 Amazon Bedrock AgentCore 的编码代理中编写 Dogwood 策略</title>
@@ -35,6 +342,113 @@
       <guid isPermaLink="true">https://aws.amazon.com/blogs/machine-learning/author-dogwood-policies-in-your-coding-agent-for-amazon-bedrock-agentcore/</guid>
       <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Author Dogwood policies in your coding agent for Amazon Bedrock AgentCore</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/cb9bb8557ff3&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/cb9bb8557ff3&amp;lang=en">English</a></p>
+<h1>在 Amazon Bedrock AgentCore 的编码 agent 中编写 Dogwood 策略</h1>
+<p>开发者在 <a href="https://aws.amazon.com/bedrock/agentcore/">Amazon Bedrock AgentCore</a> 上构建 agent 时，经常需要编写策略规则。AgentCore 是一个用于安全、大规模地构建、部署和运营高效 agent 的智能体平台。要强制执行这些规则，首先要将其转换成 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html">AgentCore policy</a> 的策略。AgentCore policy 是 Amazon Bedrock AgentCore 的一项功能，可根据这些策略评估 agent 通过 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html">AgentCore gateway</a> 发起的工具调用。这些策略使用开源治理语言 <a href="https://github.com/dogwood-policy/dogwood">Dogwood</a> 表达，不仅能检查单次调用，还能表达跨时间的控制，例如频率限制、前置条件和累计上限。</p>
+<p><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-natural-language.html">Policy Authoring</a> 是 AgentCore policy 的托管功能，可以将自然语言策略文档转换为 Dogwood 策略，正如<a href="https://aws.amazon.com/blogs/machine-learning/authoring-dogwood-policies-from-natural-language-in-amazon-bedrock-agentcore/">此前的文章</a>所介绍的。<code>writing-agentcore-policy</code> 技能将同样的转换能力引入构建 agent 时所使用的编码 agent 会话。</p>
+<p>向该技能提供策略文档或单条规则，并指定 AgentCore gateway 或工具的 schema 文件，技能便会读取工具、将规则拆分为原子规则，并识别哪些规则能够对应到工具 schema 和策略语言。它为每条可映射的规则编写策略，在报告结果前执行所有能够在本地运行的检查。其余规则则暂时搁置并说明原因。当规则没有给出编写策略所需的某项细节时，技能会报告自己所作的选择，而不会默默决定。</p>
+<p>本文基于<a href="https://aws.amazon.com/blogs/machine-learning/authoring-dogwood-policies-from-natural-language-in-amazon-bedrock-agentcore/">此前文章</a>介绍的 Dogwood、AgentCore policy 和策略编写概念，说明技能如何处理规则、生成哪些内容、哪些事项留给你决定，以及规则的措辞如何影响最终策略。</p>
+<h2>为什么在编码 agent 中编写策略</h2>
+<p>AgentCore 中的 Policy Authoring 和 <code>writing-agentcore-policy</code> 技能都可以将自然语言规则转换为 Dogwood 策略。Policy Authoring 提供在 AgentCore 中创建或更新策略的托管方式。该技能则提供项目本地的编写方式，使你能够在工具代码旁起草策略、将其随项目进行版本管理，并在开发过程中交互式修订。可以使用已完成的策略文档、草稿，或者在会话中描述的单条规则。该技能改变的是编写策略的位置以及输出的落点：</p>
+<ul><li><strong>在同一项目上下文中工作。</strong> 编码 agent 从工作区读取规则和 agent 代码，并从 AgentCore gateway 或项目中的工具 schema 文件读取工具。</li><li><strong>将策略与其治理的代码放在一起。</strong> 技能将文件写入项目，即使 AgentCore gateway 或其策略引擎尚不存在，也能对策略及其引用的工具进行同步版本管理。</li><li><strong>使用现有的编码 agent 环境。</strong> 该技能适用于任何支持标准 SKILL.md 格式的编码 agent，使用 agent 原本就在使用的模型运行。</li><li><strong>编写策略时解决缺失细节。</strong> 当规则需要文档未提供的事实时，编码 agent 会询问你，并记录所作的任何假设，供你审查。</li></ul>
+<h2>示例：零售银行工具</h2>
+<p>为了了解该技能如何处理规则，以及它会提出哪些需要你审查的选择，我们以<a href="https://aws.amazon.com/blogs/machine-learning/authoring-dogwood-policies-from-natural-language-in-amazon-bedrock-agentcore/">此前文章</a>中的零售银行客户服务 agent 为例。该 agent 验证来电者身份、提交交易争议、检索案件备注以及办理退款。它的工具属于 AgentCore gateway 的 BankingTools 目标，该 gateway 使用 OAuth（CUSTOM_JWT）授权器：</p>
+<table><thead><tr><th><strong>工具</strong></th><th><strong>用途</strong></th><th><strong>输入</strong></th><th><strong>输出</strong></th></tr></thead><tbody><tr><td><code>verify_identity</code></td><td>对来电者执行加强身份验证</td><td><code>account</code></td><td><code>verified</code></td></tr><tr><td><code>file_dispute</code></td><td>针对一笔扣款发起争议</td><td><code>account</code>, <code>charge_id</code>, <code>description</code></td><td><code>case_id</code>, <code>acknowledgment</code></td></tr><tr><td><code>get_dispute</code></td><td>检索争议及分析员备注</td><td><code>case_id</code></td><td><code>case_id</code>, <code>description</code>, <code>analyst_notes</code>, <code>status</code></td></tr><tr><td><code>issue_refund</code></td><td>针对有争议的扣款办理退款</td><td><code>account</code>, <code>charge_id</code>, <code>amount</code></td><td><code>refunded</code>, <code>receipt_text</code></td></tr></tbody></table>
+<p>描述、备注、确认信息和收据均为自由文本字符串。账户、扣款和案件标识符均为字符串。<code>verified</code> 和 <code>refunded</code> 字段是布尔值，<code>amount</code> 是以美分为单位的整数。</p>
+<p>技能从 AgentCore gateway 或工具 schema 文件读取这些工具，支持 Model Context Protocol（MCP）工具 schema、OpenAPI 3 或 Smithy JSON AST。随后它生成 action schema，其中列出策略可以指明的工具和字段，以确保每项策略仅引用 schema 声明的内容。工具的 action 根据其所属目标命名，例如 <code>BankingTools___issue_refund</code>。按照 AgentCore 的要求，每项策略还会在 resource 中指定 AgentCore gateway。</p>
+<h2>转换策略文档</h2>
+<p>我们把银行合规团队制定的六条规则放在策略文档 <code>bank-policies.md</code> 中，并要求 Kiro CLI 中的技能进行转换。该请求指定工具 schema 文件、AgentCore gateway ARN 和授权器类型，并要求编码 agent 不提交任何内容。策略文档包含以下规则：</p>
+<ol><li>同一小时内，agent 针对同一账户最多可以尝试提交两次争议。</li><li>只有过去 24 小时内针对同一扣款成功提交过争议，才可以办理退款。</li><li>拒绝描述中包含信用卡或借记卡卡号的任何争议申请。</li><li>阻止金额超过 500 美元的任何退款。</li><li>周末不允许退款。</li><li>拒绝评论中包含美国社会保障号码的任何争议申请。</li></ol>
+<p>下图展示了技能所报告的结果。</p>
+<p><a href="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-22483-1.png"><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-22483-1.png" alt="Kiro CLI 会话报告：六条规则中的四条被转换为通过本地检查的 forbid 策略，并列出各条规则、其 action 和效力"></a></p>
+<p>图 1：在 Kiro CLI 中，<code>writing-agentcore-policy</code> 技能转换银行的策略文档。四项策略通过本地检查，没有提交任何内容。</p>
+<p>该技能保存每条规则的草稿和规则文本，一次调用验证所有草稿，并将结果导出到项目中：</p>
+<pre><code>policy_out/bank-policies/
+├── drafts.json
+└── translation_result.json</code></pre>
+<p><code>drafts.json</code> 保存编码 agent编写、尚未验证的草稿。<code>translation_result.json</code> 是供审查和版本管理的结果。结果文件包含两个集合：<code>dogwood_translatable</code> 保存每项策略、对应的原始规则和验证状态，<code>non_translatable</code> 保存每条被搁置的规则及其原因。这六条规则本身已是原子规则；复合规则则会首先被拆分为可独立强制执行的规则。下列示例展示技能针对各条规则编写的策略。为便于阅读，以 <code>&lt;gateway-arn&gt;</code> 代替 AgentCore gateway 的 ARN。每个策略后面会解释规则中哪些措辞决定了其形式。</p>
+<h3>频率限制</h3>
+<p>同一小时内，agent 针对同一账户最多可以尝试提交两次争议。</p>
+<pre><code>forbid (
+    principal,
+    action == AgentCore::Action::&quot;BankingTools___file_dispute&quot;,
+    resource == AgentCore::Gateway::&quot;&lt;gateway-arn&gt;&quot;
+)
+when temporal {
+    exists (n: Long). (
+        (count for (t: Timepoint). where (
+            formerly within 1h (
+                AgentCore::Action::&quot;BankingTools___file_dispute&quot;::request{
+                    eventResource: resource,
+                    input.account: context.input.account
+                } &amp;&amp; tp(t)
+            )
+        )) == n &amp;&amp; n &gt; 2
+    )
+};</code></pre>
+<p>规则中写的是“尝试”，因此策略会统计每次 <code>::request</code> 事件，包括遭策略拒绝或执行失败的争议申请。计数包含当前正在决定是否允许的调用，因此一小时内第三次申请会被拒绝。“针对同一账户”转换为 <code>input.account: context.input.account</code>，将统计的申请限定为当前调用所涉及的账户。<code>eventResource: resource</code> 将历史限定在当前 AgentCore gateway，AgentCore 要求每个事件均包含此字段。统计范围为当前会话内的申请，因为时序策略读取的是调用所属会话的历史记录。</p>
+<h3>必需的前置步骤</h3>
+<p>只有过去 24 小时内针对同一扣款成功提交过争议，才可以办理退款。</p>
+<pre><code>forbid (
+    principal,
+    action == AgentCore::Action::&quot;BankingTools___issue_refund&quot;,
+    resource == AgentCore::Gateway::&quot;&lt;gateway-arn&gt;&quot;
+)
+unless temporal {
+    formerly within 24h AgentCore::Action::&quot;BankingTools___file_dispute&quot;::response{
+        eventResource: resource,
+        input.charge_id: context.input.charge_id
+    }
+};</code></pre>
+<p>“只有……才”意味着这是 <code>issue_refund</code> 的强制要求，因此技能编写的是 forbid，而不是 permit。forbid 的优先级高于任何 permit，所以即使其他策略允许退款，该要求也仍然有效。“成功提交”要求的是结果，因此策略查找针对同一扣款完成的 <code>file_dispute</code> 调用（<code>::response</code>）。被拒绝或失败的提交不计入其中。</p>
+<h3>自由文本检查</h3>
+<p>拒绝描述中包含信用卡或借记卡卡号的任何争议申请。</p>
+<pre><code>forbid (
+    principal,
+    action == AgentCore::Action::&quot;BankingTools___file_dispute&quot;,
+    resource == AgentCore::Gateway::&quot;&lt;gateway-arn&gt;&quot;
+)
+when {
+    BedrockGuardrails::SensitiveInformation([&quot;CREDIT_DEBIT_CARD_NUMBER&quot;], [context.input.description]).maxConfidenceScore()
+        .greaterThanOrEqual(decimal(&quot;0.2&quot;))
+};</code></pre>
+<p>规则针对的是自由文本的内容，因此策略调用 <a href="https://aws.amazon.com/bedrock/guardrails/">Amazon Bedrock Guardrails</a> 的敏感信息检查，对规则指定的 <code>description</code> 字段进行检查。规则未明确阈值，技能因此使用此检查的默认值，并将选择列为一项假设。</p>
+<h3>使用工具的计量单位指定阈值</h3>
+<p>阻止金额超过 500 美元的任何退款。</p>
+<pre><code>forbid (
+    principal,
+    action == AgentCore::Action::&quot;BankingTools___issue_refund&quot;,
+    resource == AgentCore::Gateway::&quot;&lt;gateway-arn&gt;&quot;
+)
+when { context.input.amount &gt; 50000 };</code></pre>
+<p>工具说明中写明金额以美分为单位，因此技能将 500 美元写为 50000，并将该换算列为假设。“超过”意味着严格大于 &gt;，所以金额正好为 500 美元的退款不会被阻止。</p>
+<h3>技能搁置的规则，以及需要你审查的事项</h3>
+<p>两条规则被搁置而没有转换。技能不会为它们编写策略，并会说明原因，而不是编写一条形式上通过验证却强制执行其他要求的策略：</p>
+<ul><li><strong>“周末不允许退款。”</strong> 策略可以将调用时间与日历日期及一天中的特定时刻比较，但这条规则指定的是每周重复出现的星期几，因此技能将其搁置。</li><li><strong>“拒绝评论中包含美国社会保障号码的任何争议申请。”</strong> <code>file_dispute</code> 工具没有名为 <code>comment</code> 的字段。技能仅在规则按照 schema 中的命名指定字段时才使用它。允许大小写形式变化（如 <code>snake_case</code> 改为 <code>camelCase</code>）或明确的缩写，但绝不接受近义词。在猜测的字段上执行敏感信息检查，可能通过验证，却会检查错误的文本。如果规则所指的是争议描述，应在规则中明确写出 <code>description</code>。</li></ul>
+<p>如下图所示，技能会搁置这两条规则，并在报告中解释原因。</p>
+<p><a href="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-22483-2.png"><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-22483-2.png" alt="Kiro CLI 报告列出两条未经转换的规则及其原因、策略背后的假设，以及未执行的本地检查"></a></p>
+<p>图 2：报告列出两条被搁置的规则及原因、策略背后的假设，以及未在本地检查、仍需服务确认的内容。</p>
+<p>结果将这些规则保留在 <code>non_translatable</code> 集合中，因此你可以改写它们，将其转交其他控制措施处理，或保留为人工流程。此前的文章在<a href="https://aws.amazon.com/blogs/machine-learning/authoring-dogwood-policies-from-natural-language-in-amazon-bedrock-agentcore#knowing-what-cannot-be-enforced">了解哪些规则无法强制执行</a>一节介绍了常见原因。</p>
+<p>图 2 还展示报告的其他两个部分。在 assumptions 部分，技能列出每项规则未给出的细节，例如美分换算、默认检测阈值以及按会话统计历史记录。它还指出，“成功提交”检查仅在 AgentCore gateway 处于 ENFORCE 模式时才能匹配，因为 AgentCore 仅在该模式下记录 <code>::response</code> 事件。在 not-checked-locally 部分，它列出仍需服务确认的事项：服务自身的分析，以及这些 forbid 策略所限制的工具是否有相应的 permit。如果不存在此类 permit，创建策略时服务会将其报告为“Overly Restrictive”（过度限制）。</p>
+<h2>技能如何工作</h2>
+<p>下图展示编码 agent 和技能验证器在转换策略文档时如何分工。</p>
+<p><a href="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-22483-3.png"><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-22483-3.png" alt="工作流程图：编码 agent 准备上下文、拆分规则、确定处理路径、执行转换并保存草稿。技能验证器检查草稿、返回错误供最多三轮修复，并导出结果以供 agent 编写报告。"></a></p>
+<p>图 3：该技能转换策略文档的方式。编码 agent 准备上下文并拆分、分流和转换规则。技能的验证器一次调用检查全部草稿。agent 对未通过验证的草稿进行最多三轮修复，随后报告结果。</p>
+<p>agent 根据规则所指定 action 的 schema 编写每项策略。当规则留有选择空间时，agent 遵循固定约定，使相同措辞倾向于产生相同策略，并报告每项选择：</p>
+<ul><li><strong>拆分和分流。</strong> 对于策略文档，技能将规则拆分成可以各自强制执行的规则。它转换每条能够对应到工具 schema 和策略语言的规则，并说明每条其余规则被搁置的原因。</li><li><strong>遵循 schema。</strong> 技能的设计原则是只使用 schema 声明的名称。当规则指定了 schema 未声明的 action 或字段时，技能会据此搁置规则，而不是替换为近义词或相关字段。</li><li><strong>遵循措辞。</strong> 规则的措辞决定策略形式，例如“只有……才”与“当……时允许”产生不同效力，“尝试”与“成功”匹配不同类型的事件。</li><li><strong>询问缺失信息。</strong> 当规则需要文档没有提供的事实（例如身份声明的名称）时，技能会询问你，或者将策略标记为待审查。</li></ul>
+<p>一次验证调用在不同阶段检查所有草稿。本地阶段检查语法和 schema。如果已安装开源语言附带的 <a href="https://github.com/dogwood-policy/dogwood/tree/main/dogwood-cli">Dogwood 命令行工具</a>，它们会验证包含时序条件或 guardrail 检查的语句。其余本地阶段检查服务的限制和 AgentCore 特有的要求，例如访问身份声明和 AgentCore gateway 资源。如果草稿未通过验证，agent 会读取所有错误、一起修复未通过的草稿并再次验证，默认最多三轮。你可以要求更多轮次。修复不得删除或削弱条件，也不得扩大作用范围。仍无法通过验证的策略会保留并标记为无效。无法运行的检查（例如没有安装可选 Dogwood 命令行工具时的 Dogwood 检查）会报告为未经检查，绝不会报告为通过。</p>
+<h3>每次编写一项策略</h3>
+<p>提供策略文档时，该技能处理文档中的规则列表。也可以只提供一条规则，例如：“只有主管才能办理金额超过 500 美元的退款。”编码 agent 会起草并验证一项策略，只询问会影响策略的问题。本例询问 AgentCore gateway 如何识别主管。当你要求提交时，它会展示确切的请求，仅在得到你的批准后才写入策略，并报告服务的检查结果。如果服务拒绝该策略，agent 会修订并再次询问。下图展示交互式会话中的这一过程。</p>
+<p><a href="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-22483-4.png"><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-22483-4.png" alt="Kiro CLI 会话中，技能询问哪个 token 声明标识主管，然后为超过 500 美元的退款起草 forbid 策略，并在未提交的情况下验证"></a></p>
+<p>图 4：在交互式会话中，编码 agent 询问哪个 token 声明标识主管，随后编写并检查一项策略，没有提交任何内容。</p>
+<h2>最佳实践</h2>
+<p><a href="https://aws.amazon.com/blogs/machine-learning/authoring-dogwood-policies-from-natural-language-in-amazon-bedrock-agentcore#best-practices">我们此前文章中的最佳实践</a>仍然适用：明确指的是尝试还是结果、指定时间窗口、明确规则依据的标识字段，并给出阈值及其边界。对于该技能，还应注意：</p>
+<ul><li><strong>按照 schema 中的命名指定各个字段。</strong> 内容检查必须指定要检查的字段，技能只使用该名称的字段。</li><li><strong>提供准确的身份信息。</strong> 对使用 OAuth 授权器的 AgentCore gateway，提供准确的声明名称。对使用 IAM 授权器的 AgentCore gateway，提供每个角色或用户的准确 ARN。仅给出“主管”这样的标签，会使技能询问准确的声明或 ARN，或者生成标记为待审查的策略。</li><li><strong>在阅读策略时一并阅读报告。</strong> 验证确认策略格式正确且符合 schema，并不确认策略表达了你的真实意图。报告列出所有假设及所有留给你决定的事项，因此提交前应仔细审查。</li><li><strong>提交 forbid 策略前检查是否存在 permit。</strong> 让技能加载引擎中现有的策略。forbid 只会限制操作，因此如果同一工具没有 permit，服务就会将策略报告为“Overly Restrictive”。</li></ul>
+<h2>结论</h2>
+<p>该技能将 AgentCore 策略编写带入构建 agent 的编码 agent 会话中，并使每项策略以 AgentCore gateway 自身的工具为依据。它会说明每条被搁置规则的原因、报告针对规则留给它的选择所采用的固定约定，并将身份信息留给你决定。技能在报告结果前执行所有能运行的本地检查，然后告知无法检查的内容。它的设计要求在提交任何内容前征得你的批准。</p>
+<p>要开始使用，请通过 Agent Toolkit for AWS 将该<a href="https://github.com/aws/agent-toolkit-for-aws/blob/main/skills/specialized-skills/writing-agentcore-policy/SKILL.md">技能</a>添加到编码 agent，或将其复制到编码 agent 的技能目录中。首次使用时，技能会检查前置条件，并告知如何安装缺失的内容。请参阅 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html">AgentCore policy 文档</a>创建策略引擎并将其附加到 AgentCore gateway，并阅读 <a href="https://github.com/dogwood-policy/dogwood/tree/main/dogwood-docs/guide">Dogwood 语言指南</a>，自行阅读或扩展策略。</p>
+<p><em>我们还要感谢团队的其他应用科学家 Min Bai、Chao Shang、Sadat Shahriar 和 Wanyu Du 对此次发布作出的贡献。</em></p>
+<h2>关于作者</h2>]]></content:encoded>
     </item>
     <item>
       <title>SAP 如何使用 Amazon Nova Forge 对 Amazon Nova 进行 ABAP 和专有企业代码的后训练</title>

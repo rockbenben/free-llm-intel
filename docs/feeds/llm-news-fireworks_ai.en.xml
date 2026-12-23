@@ -14,7 +14,7 @@
       <guid isPermaLink="false">https://fireworks.ai/blog/open-models-are-rapidly-changing-the-economics-of-building-ai-agents/?li=1</guid>
       <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
       <description>Full title: Open models are rapidly changing the economics of building AI agents</description>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=fireworks_ai/00c560ae05b0&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=fireworks_ai/00c560ae05b0&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=fireworks_ai/00c560ae05b0&amp;lang=en">English</a></p>
 <p><em>On some agentic tasks, DeepSeek V4.1 Flash 1214 now rivals frontier models at 98% lower inference cost. We examined 13 Specialized Intelligence Index benchmarks to understand where that advantage holds and what still separates it from the frontier.</em></p>
 <p>Open models are changing what companies can afford to build with AI. On some of the most demanding agentic tasks, they’re challenging assumptions about how much it costs to get the best results.</p>
 <p>On DeepSWE, Thinking Machines’ Inkling 2 Small ranked second among 19 models by the number of coding tasks it solved within three attempts, ahead of GPT-6.3 Astra and Claude Opus 5.5. On Rogo’s Big Finance Benchmark, Meta’s Muse Spark Open came within 1.4 percentage points of the leading model, Gemini 4 Argon, at 64% lower inference cost per task.</p>
@@ -78,7 +78,7 @@
       <guid isPermaLink="false">https://fireworks.ai/research/privacy-by-design-fireworks-approach-to-the-dangers-of-context-corruption/?li=1</guid>
       <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
       <description>Full title: Privacy by design: Fireworks’ approach to the dangers of context corruption</description>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=fireworks_ai/91e29858211f&amp;lang=en">English</a></p>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=fireworks_ai/91e29858211f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=fireworks_ai/91e29858211f&amp;lang=en">English</a></p>
 <h2>Introduction</h2>
 <p>When you send a prompt to a model, you expect two things: a correct answer, and a prompt that stays yours. At Fireworks, we treat privacy as a property of the whole platform, from the API to the GPU. It shapes how we route requests, how we store and retain data, and, as this post covers, how each request’s working memory on the GPU is kept apart from every other request’s.</p>
 <p>That last layer is easy to overlook. While a model writes its response, it keeps a running memory of the conversation so far in KV cache. If that memory gets mixed up, the model can return an answer that is subtly wrong. In the worst case, it can read memory left behind by another user’s request and expose it in yours. We call this context corruption, and it is how a quality bug becomes a severe privacy issue.</p>
