@@ -9,7 +9,7 @@ captured: 2026-12-06
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 9137380552d6
+body_sha: 28f1239e17f5
 ---
 
 # 欢迎 Qwen 4：端侧前沿智能
@@ -328,30 +328,6 @@ Qwen 采用了 frontend-slides skill，并进一步询问信息密度与受众�
 ## **结语**
 
 我们很高兴与 Qwen 团队合作推出 Qwen4-35B-A3B：一款适合本地部署的高质量中等规模模型。期待看到你能用它做些什么，欢迎试用，并在评论区告诉我们你的想法！
-
-## 本文提到的模型 2
-
-更多博客文章
-
-multimodalnlpcommunity
-
-## 使用 Sentence Transformers 训练和微调多模态 Embedding 与 Reranker 模型
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6317233cc92fd6fee317e030/cJHSvvimr1kqgQfHOjO5n.png)
-
-84
-
-2026 年 4 月 16 日
-
-multimodalnlpcommunity
-
-## 基于 Sentence Transformers 的多模态 Embedding 与 Reranker 模型
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6317233cc92fd6fee317e030/cJHSvvimr1kqgQfHOjO5n.png)
-
-75
-
-2026 年 4 月 9 日
 
 ### 社区
 

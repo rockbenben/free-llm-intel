@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: be16230d16b7
+body_sha: e468ea23d440
 ---
 
 # 🧨 Diffusers welcomes Stable Diffusion 3
@@ -288,43 +288,5 @@ accelerate launch train_dreambooth_lora_sd3.py \
 ## Acknowledgements
 
 Thanks to the Stability AI team for making Stable Diffusion 3 happen and providing us with its early access. Thanks to [Linoy](https://huggingface.co/linoyts) for helping us with the blogpost thumbnail.
-
-## Models mentioned in this article 4
-
-## Datasets mentioned in this article 1
-
-More Articles from our Blog
-
-guide
-
-diffusers
-
-quantization
-
-## Bringing Nunchaku 4-bit Diffusion Inference to Diffusers
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/655647bf2f76548766fce60f/mZhWuhJb-bzlzp-C3VoO_.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1649681653581-5f7fbd813e94f16a85448745.jpeg)
-
-69
-
-July 23, 2026
-
-peft
-
-lora
-
-guide
-
-## Beyond LoRA: Can you beat the most popular fine-tuning technique?
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1656685953025-62bf03d1e80cec527083cd66.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1649681653581-5f7fbd813e94f16a85448745.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/upIyVlEpqWqoeFTvNzTf5.png)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1669189789447-629f3b18ee05727ce328ccbe.jpeg)
-
-103
-
-June 18, 2026
 
 ### Community

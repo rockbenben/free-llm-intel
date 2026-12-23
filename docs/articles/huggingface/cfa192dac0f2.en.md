@@ -8,9 +8,8 @@ lang: en
 captured: 2026-12-11
 extractor: readability-v1
 status: ok
-body_sha: 1850ea34ef19
+body_sha: d843d88e6644
 ---
-
 
 # Phonon TTS now speaks 15 languages
 
@@ -125,37 +124,6 @@ tts.save("annyeong.wav", "안녕하세요, 저는 포논이에요. 이제 한국
 `ptts` also has packages for web apps (`phonon-tts` on npm), iPhone and Mac apps (Swift), Android, Rust and C, a Docker image with an OpenAI-compatible API, and a Home Assistant app that gives its voice assistant a local voice. The [README](https://github.com/gradium-ai/xn-ptts) has a quickstart for each.
 
 It's been amazing to see the reaction and community projects with the first set of Phonon models, and we're excited to see what you build next 🚀
-
-## Models mentioned in this article 10
-
-## Spaces mentioned in this article 2
-
-## Collections mentioned in this article 1
-
-More Articles from our Blog
-
-audiospeechleaderboard
-
-## Voice Code Bench joins the Open ASR Leaderboard
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/L3yfatfMr91H6Bw8G16Kl.png)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6384db7fb2906edaf835a91d/MOTXxaOmjlTZ8wONYifnD.jpeg)
-
-10
-
-December 2, 2026
-
-audiospeechleaderboard
-
-## Egyptian and Nigerian English join the Open ASR Leaderboard
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6384db7fb2906edaf835a91d/MOTXxaOmjlTZ8wONYifnD.jpeg)
-- ![](https://huggingface.co/avatars/d380b48d9b44431a5376b465daf057fb.svg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/64d5eff05900b6d111c9e1ad/hGnt9yx6LyQP5a2MBpXGg.jpeg)
-
-12
-
-November 6, 2026
 
 ### Community
 

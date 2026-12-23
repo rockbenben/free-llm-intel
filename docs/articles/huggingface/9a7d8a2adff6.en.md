@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 80cc6213abce
+body_sha: 41182f39ef8d
 ---
 
 # SetFitABSA: Few-Shot Aspect Based Sentiment Analysis using SetFit
@@ -264,41 +264,5 @@ For more details on training options, saving and loading models, and inference s
 - Siddharth Varia, Shuai Wang, Kishaloy Halder, Robert Vacareanu, Miguel Ballesteros, Yassine Benajiba, Neha Anna John, Rishita Anubhai, Smaranda Muresan, Dan Roth, 2023 "Instruction Tuning for Few-Shot Aspect-Based Sentiment Analysis". [https://arxiv.org/abs/2210.06629](https://arxiv.org/abs/2210.06629)
 - Ehsan Hosseini-Asl, Wenhao Liu, Caiming Xiong, 2022. "A Generative Language Model for Few-shot Aspect-Based Sentiment Analysis". [https://arxiv.org/abs/2204.05356](https://arxiv.org/abs/2204.05356)
 - Lewis Tunstall, Nils Reimers, Unso Eun Seo Jo, Luke Bates, Daniel Korat, Moshe Wasserblat, Oren Pereg, 2022. "Efficient Few-Shot Learning Without Prompts". [https://arxiv.org/abs/2209.11055](https://arxiv.org/abs/2209.11055)
-
-## Datasets mentioned in this article 1
-
-More Articles from our Blog
-
-nlp
-
-community
-
-research
-
-## Introducing the Ettin Reranker Family
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6317233cc92fd6fee317e030/cJHSvvimr1kqgQfHOjO5n.png)
-
-58
-
-May 19, 2026
-
-nlp
-
-evaluation
-
-retrieval
-
-## Introducing RTEB: A New Standard for Retrieval Evaluation
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/61f33092a92c9a858b654991/jFRUSeZ6DnI27dlCAQRHq.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/5ff5943752c26e9bc240bada/Exyzf3C_gJ2KdsL4K5_cq.png)
-- ![](https://huggingface.co/avatars/7a4067accdd1005f78c3c4adad3ee0a5.svg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/64cc0e80a257a3212c0c4b24/wqs6WZN8-3OQthcnQXgN7.png)
-- +2
-
-149
-
-October 1, 2025
 
 ### Community

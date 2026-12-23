@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 0eb8694665e3
+body_sha: 9e9f0335871f
 ---
 
 # Granite 4.0 Nano: Just how small can you go?
@@ -49,26 +49,6 @@ In addition to more general benchmarks, Granite Nano models outperformed several
 Full details of the Granite 4.0 Nano can be found on the [Hugging Face model cards](https://huggingface.co/collections/ibm-granite/granite-40-nano-language-models). Moving forward, expect to see more releases from IBM as we continue to grow the Granite 4.0 family and work to make AI a more efficient and effective tool for developers.
 
 *Appendix I. Breakdown of General Performance Benchmarks* [![granite-4-nano-chart3](https://cdn-uploads.huggingface.co/production/uploads/65c1173865086cabf46fe1b9/8fdBK5XHiGvsaEkvqzLq4.png)](https://cdn-uploads.huggingface.co/production/uploads/65c1173865086cabf46fe1b9/8fdBK5XHiGvsaEkvqzLq4.png)
-
-## Collections mentioned in this article 2
-
-More from this author
-
-## Granite 4.2 LLMs: How They're Built
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/639bcaa2445b133a4e942436/CEW-OjXkRkDNmTxSu8Egh.png)
-
-128
-
-August 25, 2026
-
-## Extremely Fast and Accurate Transcription with Granite Speech 5.0 Turbo CTC
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/639bcaa2445b133a4e942436/CEW-OjXkRkDNmTxSu8Egh.png)
-
-36
-
-August 25, 2026
 
 ### Community
 

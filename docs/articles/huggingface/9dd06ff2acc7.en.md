@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 0ff2abcfabf6
+body_sha: 25887ea2608a
 ---
 
 # Profiling in PyTorch (Part 3): Attention is all you profile
@@ -400,46 +400,6 @@ Thanks for reading the **Profiling in PyTorch** series. Now go profile something
 Thanks to [Noe Flandre](https://huggingface.co/NoeFlandre) for their reviews on the early draft of the post!
 
 > The blog post was polished using an LLM. This in no way means that we have let an agent run in the background and let it generate the blog. Some of us in the team are non-english speakers and think LLMs (which are mostly trained in the English Language) can rectify silly grammar mistakes or rephrase sentences that sound less intimidating and cleaner. Hope this helps with the idea of "why should I read, if this was LLM generated". 🤗
-
-## Datasets mentioned in this article 1
-
-More Articles from our Blog
-
-torch
-
-profile
-
-CUDA
-
-## Profiling in PyTorch (Part 2): From nn.Linear to a Fused MLP
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/608aabf24955d2bfc3cd99c6/-YxmtpzEmf3NKOTktODRP.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6123945a0ed258ebc83f3d56/8wMHFQHEV24G_ljl4kPxQ.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/61929226ded356549e20c5da/ONUjP2S5fUWd07BiFXm0i.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1617264212503-603d25b75f9d390ab190b777.jpeg)
-- +1
-
-64
-
-June 11, 2026
-
-torch
-
-profile
-
-CUDA
-
-## Profiling in PyTorch (Part 1): A Beginner's Guide to torch.profiler
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/608aabf24955d2bfc3cd99c6/-YxmtpzEmf3NKOTktODRP.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1649681653581-5f7fbd813e94f16a85448745.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/61929226ded356549e20c5da/ONUjP2S5fUWd07BiFXm0i.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6123945a0ed258ebc83f3d56/8wMHFQHEV24G_ljl4kPxQ.jpeg)
-- +1
-
-173
-
-May 29, 2026
 
 ### Community
 

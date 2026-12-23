@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 1407ca03d62c
+body_sha: e3cc53a66931
 ---
 
 # Five Big Improvements to Gradio MCP Servers
@@ -137,40 +137,5 @@ Read more in the [guide](https://www.gradio.app/guides/building-mcp-server-with-
 ## Conclusion
 
 Want us to add a new MCP-related feature to Gradio? Let us know in the comments of the blog or on [GitHub](https://github.com/gradio-app/gradio/issues). Also if you've built a cool MCP server or Gradio app let us know in the comments and we'll amplify it!
-
-## Datasets mentioned in this article 1
-
-More Articles from our Blog
-
-gradio
-
-mcp
-
-community
-
-## Implementing MCP Servers in Python: An AI Shopping Assistant with Gradio
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1654278567459-626a9bfa03e2e2796f24ca11.jpeg)
-
-60
-
-July 31, 2025
-
-community
-
-open-source
-
-mcp
-
-## Building the Hugging Face MCP Server
-
-- ![](https://huggingface.co/avatars/909635453bf62a2a7118a01dd51b811c.svg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/5dd96eb166059660ed1ee413/NQtzmrDdbG0H8qkZvRyGk.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/61d2f90c3c2083e1c08af22d/jn21aKijwBnopk7aUJUkq.png)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1621947938344-noauth.png)
-
-68
-
-July 10, 2025
 
 ### Community

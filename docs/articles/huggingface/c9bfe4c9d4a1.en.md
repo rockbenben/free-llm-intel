@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 27bb96fc08f8
+body_sha: 30bc6b7e5ba8
 ---
 
 # Open R1: Update #2
@@ -209,30 +209,6 @@ Similarly, [Demystifying Long Chain-of-Thought Reasoning in LLMs](https://arxiv.
 Now that GRPO is humming in TRL, we are running an extensive set of experiments to understand which hyperparameters and reward functions have the greatest impact on training. You can follow our progress in the [community tab](https://huggingface.co/spaces/open-r1/README/discussions/15) and will write up our findings in the next update!
 
 If you want to contribute check out the [**open-r1 repository on GitHub**](https://github.com/huggingface/open-r1) or follow the [**Hugging Face open-r1 org**](https://huggingface.co/open-r1).
-
-## Models mentioned in this article 8
-
-## Datasets mentioned in this article 7
-
-More from this author
-
-## Open R1: Update #4
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/651e96991b97c9f33d26bde6/QG_uzb2VV3OeKO0c61ynh.png)
-
-50
-
-March 26, 2025
-
-Hot
-
-## Open R1: Update #3
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/651e96991b97c9f33d26bde6/QG_uzb2VV3OeKO0c61ynh.png)
-
-297
-
-March 11, 2025
 
 ### Community
 

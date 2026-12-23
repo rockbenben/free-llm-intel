@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 116313094283
+body_sha: 1a60f3ec18be
 ---
 
 # The Open Arabic LLM Leaderboard 2
@@ -253,50 +253,6 @@ The authors would like to thank Mohamed bin Zayed University of Artificial Intel
 - [7] [Jais and jais-chat: Arabic-centric foundation and instruction-tuned open generative large language models](https://arxiv.org/abs/2308.16149) (Sengupta et al., 2023)
 - [8] [AraTrust: An Evaluation of Trustworthiness for LLMs in Arabic](https://arxiv.org/abs/2403.09017) (Alghamdi et al., 2024)
 - [9] [LightEval: A lightweight framework for LLM evaluation](https://github.com/huggingface/lighteval) (Fourrier et al., 2023)
-
-## Models mentioned in this article 2
-
-## Datasets mentioned in this article 5
-
-## Spaces mentioned in this article 1
-
-More Articles from our Blog
-
-leaderboard
-
-evaluation
-
-nlp
-
-## Arabic Leaderboards: Introducing Arabic Instruction Following, Updating AraGen, and More
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/626237d9bbcbd1c34f1bb231/EJrOjvAL-68qMCYdnvOrq.png)
-- ![](https://huggingface.co/avatars/c71a54d7c9824d17ab4ad3deaf33afd1.svg)
-- ![](https://huggingface.co/avatars/c12168cdda7085eb8d649e63115a82b5.svg)
-- ![](https://huggingface.co/avatars/9b3b2d12ad3e1959aacfefbb931986dd.svg)
-- +2
-
-20
-
-April 8, 2025
-
-leaderboard
-
-evaluation
-
-nlp
-
-## Rethinking LLM Evaluation with 3C3H: AraGen Benchmark and Leaderboard
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/626237d9bbcbd1c34f1bb231/EJrOjvAL-68qMCYdnvOrq.png)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6429100588215cee63b9334e/L5-CPVDsIC_1mI_izizyX.jpeg)
-- ![](https://huggingface.co/avatars/c12168cdda7085eb8d649e63115a82b5.svg)
-- ![](https://huggingface.co/avatars/cc9c6210fdc822d8a106937e747dff41.svg)
-- +1
-
-39
-
-December 4, 2024
 
 ### Community
 

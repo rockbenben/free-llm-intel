@@ -8,10 +8,9 @@ lang: zh
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 0d89b61e2118
+body_sha: 834146ec9bb3
 translator: agent
 ---
-
 
 # 介绍 SynthID Text
 
@@ -135,40 +134,6 @@ SynthID Text 并不是为直接阻止蓄意作恶者而设计的。但它能让�
 作者们感谢 Robert Stanforth 和 Tatiana Matejovicova 对这项工作的贡献。
 
 ## 文中提到的 Spaces 1
-
-我们博客的更多文章
-
-announcement
-
-mlx
-
-llm
-
-## The PR you would have opened yourself
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1617264212503-603d25b75f9d390ab190b777.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/623c830997ddced06d78699b/ucB8joTPONCnc_Gj0mssR.jpeg)
-
-74
-
-2026 年 4 月 16 日
-
-announcement
-
-cohere
-
-llm
-
-## A Deepdive into Aya Expanse: Advancing the Frontier of Multilinguality
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/65c581dfc3fa039f843991f6/O4ywGgQQrzps5JYeR3o0y.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1677753847837-62c2175d756039dd0dd20509.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6658011eaba105a066e37e1b/VPwyTv1bnVMQbVMoMQzcf.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/661b21f8ea926e8f86729e61/gM59piqaqjEu2IPbDvCbZ.jpeg)
-
-66
-
-2024 年 10 月 24 日
 
 ### 社区
 

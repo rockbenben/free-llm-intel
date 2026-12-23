@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: b83ef20e6eb5
+body_sha: 13841105ba33
 ---
 
 # Make LLM Fine-tuning 2x faster with Unsloth and 🤗 TRL
@@ -156,45 +156,5 @@ Mistral 7b Free Tesla T4 colab example [here](https://huggingface.co/datasets/un
 CodeLlama 34b A100 colab example [here](https://huggingface.co/datasets/unsloth/notebooks/blob/main/Alpaca_%2B_Codellama_34b_full_example.ipynb)
 
 Zephyr DPO replication T4 colab example [here](https://huggingface.co/datasets/unsloth/notebooks/blob/main/DPO_Zephyr_Unsloth_Example.ipynb)
-
-## Datasets mentioned in this article 1
-
-More Articles from our Blog
-
-llm
-
-optimization
-
-quantization
-
-## Overview of natively supported quantization schemes in 🤗 Transformers
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1648631057413-noauth.png)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/63ce875d199b36f7552d4f07/bpUrvhXDagzRqZ3vxTcSF.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1642598610696-noauth.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1644340617257-noauth.png)
-- +1
-
-13
-
-September 12, 2023
-
-llm
-
-optimization
-
-quantization
-
-## Making LLMs lighter with AutoGPTQ and transformers
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/63ce875d199b36f7552d4f07/bpUrvhXDagzRqZ3vxTcSF.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1651743336129-624c60cba8ec93a7ac188b56.png)
-- ![](https://huggingface.co/avatars/ad2b3f618031a1ea695728053a714fc2.svg)
-- ![](https://huggingface.co/avatars/1bcbc93e7343b8dde06601abf6e32f4e.svg)
-- +2
-
-65
-
-August 23, 2023
 
 ### Community

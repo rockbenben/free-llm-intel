@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 2cd73e4508ac
+body_sha: 1eff05dfe7e9
 ---
 
 # ScreenEnv: Deploy your full stack Desktop Agent
@@ -299,43 +299,6 @@ ScreenEnv aims to expand beyond Linux to support **Android, macOS, and Windows**
 These advancements pave the way for creating **reproducible, sandboxed environments** ideal for benchmarking and evaluation.
 
 Repository: [https://github.com/huggingface/screenenv](https://github.com/huggingface/screenenv)
-
-More Articles from our Blog
-
-open-responses
-
-responses
-
-open-source
-
-## Open Responses: What you need to know
-
-- ![](https://huggingface.co/avatars/909635453bf62a2a7118a01dd51b811c.svg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/62d648291fa3e4e7ae3fa6e8/oatOwf8Xqe5eDbCSuYqCd.png)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6141a88b3a0ec78603c9e784/DJsxSmWV39M33JFheLobC.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1617264212503-603d25b75f9d390ab190b777.jpeg)
-
-114
-
-January 15, 2026
-
-agents
-
-gui
-
-vlm
-
-## Smol2Operator: Post-Training GUI Agents for Computer Use
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/67f2f500e329a81a62a05d44/DOlzc8GFQzrnfVrsOdtbN.png)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6141a88b3a0ec78603c9e784/DJsxSmWV39M33JFheLobC.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/61929226ded356549e20c5da/ONUjP2S5fUWd07BiFXm0i.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1655385361868-61b85ce86eb1f2c5e6233736.jpeg)
-- +1
-
-139
-
-September 23, 2025
 
 ### Community
 

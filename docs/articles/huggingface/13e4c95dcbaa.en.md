@@ -8,7 +8,7 @@ lang: en
 captured: 2026-11-07
 extractor: readability-v1
 status: ok
-body_sha: fd41383d7d98
+body_sha: 4f6850676753
 ---
 
 # Egyptian and Nigerian English join the Open ASR Leaderboard
@@ -55,37 +55,6 @@ As more accents join, we’ll split the Outer and Expanding Circles.
 ## About Liva AI
 
 Liva AI collects multimodal interaction data through consumer products used by real people. Because Liva owns both the collection environment and distribution, it can design products around specific model gaps across domains, industries, languages, modalities, and interaction types. This gives it access to natural, high-context behavior that emerges through real product use, rather than artificially elicited or task-based interactions.
-
-## Spaces mentioned in this article 2
-
-More Articles from our Blog
-
-audiospeechleaderboard
-
-## Open TTS Leaderboard: Scalable Evaluation for Multilingual Text-to-Speech and Voice Cloning
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6384db7fb2906edaf835a91d/MOTXxaOmjlTZ8wONYifnD.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/654bcb6fae75d15300d48205/T4L1RZUgCZgdik4ZhEWCq.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/660bc459d81d6112496f30f8/jMrpAckFyg-_iHMI7sn2h.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/62e54f0eae9d3f10acb95cb9/VAyk05hqB3OZWXEZW-B0q.png)
-
-80
-
-September 30, 2026
-
-audiospeechleaderboard
-
-## The Open ASR Leaderboard Adds Its First Global South Language
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6384db7fb2906edaf835a91d/MOTXxaOmjlTZ8wONYifnD.jpeg)
-- ![](https://huggingface.co/avatars/56ce7e0fea0166a14997e7876fb23621.svg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/67bc3e2f4b9d3615a6e2c982/8x33LQ0fwbnUtIn9CAwv2.png)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6673251287330d7378e6b5e3/VVvuAsOUMiAPNgsdoRZjM.png)
-- +6
-
-61
-
-August 28, 2026
 
 ### Community
 

@@ -541,6 +541,7 @@ _HF_RELATED_LABELS = {
     "本博客的更多文章", "博客上的更多文章", "我们博客中的更多文章",
     "来自我们博客的其他文章", "我们博客的其他文章", "更多来自我们博客的文章",
 }
+_HF_AUTHOR_RELATED_LABELS = {"More from this author"}
 _HF_COMMUNITY_LABELS = {"### Community", "### 社区"}
 _HF_RELATED_TAG = re.compile(r"[a-z0-9]+(?:[-_.][a-z0-9]+)*|研究|指南|音频", re.I)
 _HF_RELATED_DATE = re.compile(
@@ -561,10 +562,12 @@ def _hf_related_card_drops(text: Sequence[str], visible: list[int]) -> dict[int,
     overflow count, reaction count, and date. If any tail content cannot
     be classified, leave the whole block unchanged.
     """
-    labels = [j for j, line in enumerate(text) if line in _HF_RELATED_LABELS]
+    labels = [j for j, line in enumerate(text)
+              if line in _HF_RELATED_LABELS or line in _HF_AUTHOR_RELATED_LABELS]
     if len(labels) != 1:
         return {}
     start = labels[0]
+    author_cards = text[start] in _HF_AUTHOR_RELATED_LABELS
     end = next((i for i in range(start + 1, len(text))
                 if text[i] in _HF_COMMUNITY_LABELS), len(text))
     i, cards = start + 1, 0
@@ -572,7 +575,7 @@ def _hf_related_card_drops(text: Sequence[str], visible: list[int]) -> dict[int,
         tag = i
         while i < end and _HF_RELATED_TAG.fullmatch(text[i]) and i - tag < 12:
             i += 1
-        if i == tag or i >= end or not re.fullmatch(r"## [^#].*", text[i]):
+        if (i == tag and not author_cards) or i >= end or not re.fullmatch(r"## [^#].*", text[i]):
             return {}
         i += 1
         first = i
@@ -582,10 +585,13 @@ def _hf_related_card_drops(text: Sequence[str], visible: list[int]) -> dict[int,
             return {}
         if i < end and re.fullmatch(r"- \+[1-9][0-9]*", text[i]):
             i += 1
-        if (i + 1 >= end or not re.fullmatch(r"[0-9]{1,6}", text[i])
-                or not _HF_RELATED_DATE.fullmatch(text[i + 1])):
+        # Author cards may have no tags, and a card with no reactions may
+        # omit the reaction count. A date and avatar are still mandatory.
+        if i < end and re.fullmatch(r"[0-9]{1,6}", text[i]):
+            i += 1
+        if i >= end or not _HF_RELATED_DATE.fullmatch(text[i]):
             return {}
-        i += 2
+        i += 1
         cards += 1
     if cards < 2:
         return {}

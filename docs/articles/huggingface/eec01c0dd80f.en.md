@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 5aa229fa188c
+body_sha: bbc145249045
 ---
 
 # Introducing Daggr: Chain apps programmatically, inspect visually
@@ -303,44 +303,6 @@ You can find the complete example running in [this Space](https://huggingface.co
 ## Next Steps
 
 Daggr is in beta and intentionally lightweight. APIs may change between versions, and while we persist workflow state locally, data loss is possible during updates. If you have feature requests or find bugs, please open an issue [here](https://github.com/gradio-app/daggr/issues). We’re looking forward to your feedback! Share your daggr workflows on socials with Gradio for a chance to be featured. Check out all the featured works [here](https://huggingface.co/collections/ysharma/daggr-hf-spaces).
-
-## Models mentioned in this article 1
-
-## Spaces mentioned in this article 4
-
-## Collections mentioned in this article 1
-
-More Articles from our Blog
-
-gradio
-
-workflows
-
-automatic1111
-
-## Rebuilding AUTOMATIC1111 with Gradio Workflow
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1624431552569-noauth.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1621947938344-noauth.png)
-
-71
-
-September 10, 2026
-
-gradio
-
-workflows
-
-tutorial
-
-## Wire It, Run It, Deploy It: AI Workflows in Gradio
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1624431552569-noauth.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1621947938344-noauth.png)
-
-49
-
-August 25, 2026
 
 ### Community
 

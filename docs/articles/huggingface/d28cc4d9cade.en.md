@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 6e3350fd4439
+body_sha: 9de32f1c15ce
 ---
 
 # Exploring the Daily Papers Page on Hugging Face
@@ -104,44 +104,6 @@ To use the arXiv to HF Paper Pages feature, you'll need to install an extention,
 On arXiv, you can also check if a paper has a demo hosted on Hugging Face Spaces. If the author has added a link, you can click it to jump directly to the Space and try out the demo yourself!
 
 We hope this guide helps you make the most of [Daily Papers](https://huggingface.co/docs/hub/paper-pages) on Hugging Face. By utilizing all these features, you can stay up-to-date with the latest research, engage with authors, and contribute to the growing AI community. Whether you're a researcher, developer or curious beginner, Daily Papers is here to help you connect with the top AI research!
-
-More Articles from our Blog
-
-evaluation
-
-research
-
-community
-
-## How UK AISI and EvalEval Are Making Benchmark Results Reproducible
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6413251362e6057cbb6259bd/k8UMg_tnorG_uCXidybZ7.jpeg)
-- ![](https://huggingface.co/avatars/d913dff9380e711aa4ecf368e3070f88.svg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/682434234254a325ecf16a29/PBoBR5WX9PA7IZqjcMOS8.png)
-- ![](https://huggingface.co/avatars/70e55e861656a52ae535182db17d3789.svg)
-- +5
-
-27
-
-September 22, 2026
-
-research
-
-community
-
-hub
-
-Hot
-
-## State of Open Models: Summer 2026 Observations
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/63a369d98c0c89dcae3b8329/AiH2zjy1cnt9OADAAZMLD.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1649143001781-624bebf604abc7ebb01789af.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/62543749b777cd32720675c2/EF_KRZO4hTo8TWXOtvc-n.png)
-
-217
-
-August 14, 2026
 
 ### Community
 

@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 4e5504f541d7
+body_sha: 346ea1a0b452
 ---
 
 # Illustrating Reinforcement Learning from Human Feedback (RLHF)
@@ -177,41 +177,6 @@ BibTeX citation:
 ```
 
 *Thanks to [Robert Kirk](https://robertkirk.github.io/) for fixing some factual errors regarding specific implementations of RLHF. Thanks to Stas Bekman for fixing some typos or confusing phrases Thanks to [Peter Stone](https://www.cs.utexas.edu/~pstone/), [Khanh X. Nguyen](https://machineslearner.com/) and [Yoav Artzi](https://yoavartzi.com/) for helping expand the related works further into history. Thanks to [Igor Kotenkov](https://www.linkedin.com/in/seeall/) for pointing out a technical error in the KL-penalty term of the RLHF procedure, its diagram, and textual description.*
-
-## Datasets mentioned in this article 1
-
-More Articles from our Blog
-
-guide
-
-diffusers
-
-rl
-
-## Finetune Stable Diffusion Models with DDPO via TRL
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/644e05b6d6001776ed73f50c/z7wx4ItNyisCaOttiI5vv.png)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1649681653581-5f7fbd813e94f16a85448745.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1669189789447-629f3b18ee05727ce328ccbe.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/5e48005437cb5b49818287a5/4uCXGGui-9QifAT4qelxU.png)
-
-20
-
-September 29, 2023
-
-rl
-
-grpo
-
-trl
-
-## Training a coding model to paint watercolours with TRL and OpenEnv
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/61929226ded356549e20c5da/ONUjP2S5fUWd07BiFXm0i.jpeg)
-
-76
-
-September 3, 2026
 
 ### Community
 

@@ -8,10 +8,9 @@ lang: zh
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 9004229487d1
+body_sha: 5e3fcd7bd444
 translator: agent
 ---
-
 
 # 推出 Daggr：以编程方式串联应用，以可视化方式检查
 
@@ -312,38 +311,6 @@ Daggr 目前处于 beta 阶段，刻意保持轻量。API 在不同版本间可�
 ## 文中提到的 Spaces 4
 
 ## 文中提到的 Collections 1
-
-我们博客的更多文章
-
-gradio
-
-workflows
-
-automatic1111
-
-## Rebuilding AUTOMATIC1111 with Gradio Workflow
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1624431552569-noauth.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1621947938344-noauth.png)
-
-71
-
-2026 年 9 月 10 日
-
-gradio
-
-workflows
-
-tutorial
-
-## Wire It, Run It, Deploy It: AI Workflows in Gradio
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1624431552569-noauth.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1621947938344-noauth.png)
-
-49
-
-2026 年 8 月 25 日
 
 ### 社区
 

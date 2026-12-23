@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 0ccb88fbf6d8
+body_sha: fe47b5d6c3c0
 ---
 
 # Open-sourcing Knowledge Distillation Code and Weights of SD-Small and SD-Tiny
@@ -106,43 +106,5 @@ One of the advantages of LoRA training on a distilled model is faster training. 
 ## Conclusion
 
 We invite the open-source community to help us improve and achieve wider adoption of these distilled SD models. Users can join our [Discord](https://discord.gg/s6E6eHJk) server, where we will be announcing the latest updates to these models, releasing more checkpoints and some exciting new LoRAs. And if you like our work, please give us a star on our [Github](https://github.com/segmind/distill-sd).
-
-## Models mentioned in this article 1
-
-More Articles from our Blog
-
-peft
-
-lora
-
-guide
-
-## Beyond LoRA: Can you beat the most popular fine-tuning technique?
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1656685953025-62bf03d1e80cec527083cd66.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1649681653581-5f7fbd813e94f16a85448745.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/upIyVlEpqWqoeFTvNzTf5.png)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1669189789447-629f3b18ee05727ce328ccbe.jpeg)
-
-103
-
-June 18, 2026
-
-guide
-
-vision
-
-research
-
-## Welcome aMUSEd: Efficient Text-to-Image Generation
-
-- ![](https://huggingface.co/avatars/06b905545d18fffdecb6247d0740a759.svg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1600014820272-5ec0135ded25d76864d553f1.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1668468846504-63407fadb78ed99eab00203d.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1649681653581-5f7fbd813e94f16a85448745.jpeg)
-
-13
-
-January 4, 2024
 
 ### Community

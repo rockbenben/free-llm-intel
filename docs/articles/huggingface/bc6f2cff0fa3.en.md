@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: e530757af8e7
+body_sha: 08b8c427914b
 ---
 
 # The Technology Behind BLOOM Training
@@ -370,45 +370,5 @@ BitsNBytes:
 Huge thanks to the following kind folks who asked good questions and helped improve the readability of the article (listed in alphabetical order): Britney Muller, Douwe Kiela, Jared Casper, Jeff Rasley, Julien Launay, Leandro von Werra, Omar Sanseviero, Stefan Schweter and Thomas Wang.
 
 The main graphics was created by Chunte Lee.
-
-## Models mentioned in this article 2
-
-More Articles from our Blog
-
-llm
-
-intel
-
-nlp
-
-## Accelerating Qwen3-8B Agent on Intel® Core™ Ultra with Depth-Pruned Draft Models
-
-- ![](https://huggingface.co/avatars/a09cbec3bcd29b5093ce30b3c47e27f6.svg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1616423186722-5f8907c65d083370c711f284.jpeg)
-- ![](https://huggingface.co/avatars/d5adafb8958f422f363d2b1ecde12ba4.svg)
-- ![](https://huggingface.co/avatars/06df4ead5a2014480c128103b9862f98.svg)
-- +1
-
-25
-
-September 29, 2025
-
-llm
-
-nlp
-
-community
-
-## mmBERT: ModernBERT goes Multilingual
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/63e410e88083f19a218be964/8gqsYilSTSCt8E3JmajP-.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6362d9712691058b19de1ba4/Hdqj5aGrFJJbF7oUSzoIh.jpeg)
-- ![](https://huggingface.co/avatars/f73424b8fc72073cb0916e2d2cf9ca56.svg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1671479459688-63a0c07a3c8841cfe2cd1e70.jpeg)
-- +2
-
-156
-
-September 9, 2025
 
 ### Community

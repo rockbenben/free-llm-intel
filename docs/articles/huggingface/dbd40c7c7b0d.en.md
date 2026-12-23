@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 81dda253a397
+body_sha: c3915ff33c92
 ---
 
 # Open LLM Leaderboard: DROP deep dive
@@ -101,43 +101,6 @@ One take away of this investiguation is the value in having the many eyes of the
 We hope that interested members of the community will join forces with academics working on DROP evaluation to fix both its scoring and its normalization. We'd love it becomes usable again, as the dataset itself is really quite interesting and cool. We encourage you to provide feedback on how we should evaluate DROP [on this issue](https://github.com/EleutherAI/lm-evaluation-harness/issues/1050).
 
 Thanks to the many community members who pointed out issues on DROP scores, and many thanks to the EleutherAI Harness and Zeno teams for their great help on this issue.
-
-More Articles from our Blog
-
-community
-
-research
-
-nlp
-
-## What's going on with the Open LLM Leaderboard?
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1644340617257-noauth.png)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1678663263366-63e0eea7af523c37e5a77966.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1620282175694-noauth.png)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1583857746553-5df7e9e5da6d0311fd3d53f9.jpeg)
-
-52
-
-June 23, 2023
-
-community
-
-research
-
-nlp
-
-## Letting Large Models Debate: The First Multilingual LLM Debate Competition
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/62fcd91b03f866462204b591/BkAVmJRKzBX_zRimf_yXY.png)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/662f4fed259fa63f77da1f72/JOPCmhNeKE0d01tx-le5c.jpeg)
-- ![](https://huggingface.co/avatars/bb8db04ea1444eac0820fee3acd652c1.svg)
-- ![](https://huggingface.co/avatars/cf2d4a9295b5da9e2e4d2278bbb36040.svg)
-- +8
-
-33
-
-November 20, 2024
 
 ### Community
 

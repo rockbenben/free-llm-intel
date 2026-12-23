@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-06
 extractor: readability-v1
 status: ok
-body_sha: cc2e81097ea3
+body_sha: a489ab70ea87
 ---
 
 # Accelerate BERT inference with Hugging Face Transformers and AWS Inferentia
@@ -305,33 +305,5 @@ We are planning to do a more detailed case study on cost-performance of transfor
 Also if you want to learn more about accelerating transformers you should also check out Hugging Face [optimum](https://github.com/huggingface/optimum).
 
 Thanks for reading! If you have any questions, feel free to contact me, through [Github](https://github.com/huggingface/transformers), or on the [forum](https://discuss.huggingface.co/c/sagemaker/17). You can also connect with me on [Twitter](https://twitter.com/_philschmid) or [LinkedIn](https://www.linkedin.com/in/philipp-schmid-a6a2bb196/).
-
-More Articles from our Blog
-
-partnerships
-
-aws
-
-guide
-
-## Deploy GPT-J 6B for inference using Hugging Face Transformers and Amazon SageMaker
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1624629516652-5ff5d596f244529b3ec0fb89.png)
-
-January 11, 2022
-
-guide
-
-partnerships
-
-aws
-
-## Distributed Training: Train BART/T5 for Summarization using 🤗 Transformers and Amazon SageMaker
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1624629516652-5ff5d596f244529b3ec0fb89.png)
-
-2
-
-April 8, 2021
 
 ### Community

@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: ce4c4f5975e6
+body_sha: 5aae72d29e8b
 ---
 
 # **Deploy Hugging Face models easily with Amazon SageMaker 🏎**
@@ -290,38 +290,5 @@ A: AWS Technical Support tiers are available from AWS and cover development and 
 If you have questions which the Hugging Face community can help answer and/or benefit from, please **[post them in the Hugging Face forum](https://discuss.huggingface.co/c/sagemaker/17)**.
 
 If you need premium support from the Hugging Face team to accelerate your NLP roadmap, our[ Expert Acceleration Program](https://huggingface.co/support) offers direct guidance from our open-source, science, and ML Engineering teams.
-
-More Articles from our Blog
-
-guide
-
-announcement
-
-partnerships
-
-## Subscribe to Enterprise Hub with your AWS Account
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1638698875017-noauth.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1608146735109-5fcfb7c407408029ba3577e2.png)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1605114051380-noauth.jpeg)
-
-9
-
-May 9, 2024
-
-guide
-
-partnerships
-
-aws
-
-## Hugging Face Text Generation Inference available for AWS Inferentia2
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1624629516652-5ff5d596f244529b3ec0fb89.png)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/647995564be04c76ce4547b3/-tlmMQgr-CTm5TCIjGApB.jpeg)
-
-5
-
-February 1, 2024
 
 ### Community

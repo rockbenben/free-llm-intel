@@ -8,7 +8,7 @@ lang: en
 captured: 2026-12-01
 extractor: readability-v1
 status: ok
-body_sha: 1822d6cb1914
+body_sha: f3e81bc46c86
 ---
 
 # Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion
@@ -35,27 +35,5 @@ Granite Docling V2 sets the accuracy–speed frontier across ten document conver
 Both models are open under the Apache 2.0 license and run with [Hugging Face Transformers](https://github.com/huggingface/transformers), [vLLM](https://github.com/vllm-project/vllm) for fast serving, [MLX-VLM](https://github.com/Blaizzy/mlx-vlm) on Apple silicon, and [Docling](https://github.com/docling-project/docling).
 
 **Get started:** try them in the [Granite Docling V2 Playground](https://huggingface.co/spaces/ibm-granite/granite-docling-v2-playground), see how they compare in the [Docling Benchmark Explorer](https://docling.ai/benchmarks/), and read the [technical report](https://arxiv.org/pdf/2611.37727) to learn how they were built. More at [docling.ai](https://docling.ai).
-
-## Models mentioned in this article 3
-
-## Spaces mentioned in this article 1
-
-More from this author
-
-## Granite Embedding Vision R2: Fast, Flexible Visual Document Search
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/639bcaa2445b133a4e942436/CEW-OjXkRkDNmTxSu8Egh.png)
-
-11
-
-November 30, 2026
-
-## LLMON: An LLM-Native Markup Language, now in Granite 4.1 3B and 8B
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/639bcaa2445b133a4e942436/CEW-OjXkRkDNmTxSu8Egh.png)
-
-38
-
-November 12, 2026
 
 ### Community

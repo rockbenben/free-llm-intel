@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 990832c0984b
+body_sha: e451199b82ed
 ---
 
 # Granite 4.1 LLMs: How They’re Built
@@ -426,28 +426,6 @@ For each tool call, return a json object with function name and arguments within
 - [Granite Community Resources](https://github.com/ibm-granite-community/)
 
 *Granite 4.1 marks a significant step forward for high‑quality, open‑source language models. By prioritizing data quality and rigor at every stage—from pre‑training curation to supervised fine‑tuning and multi‑stage reinforcement learning—we deliver a substantially improved post‑training pipeline. The result is stronger instruction following, tool use, and conversational performance, showing that carefully trained dense 8B models can rival much larger MoE architectures. We’re excited to see how the community adopts and builds on these models.*
-
-## Papers mentioned in this article 1
-
-## Collections mentioned in this article 1
-
-More from this author
-
-## Granite 4.2 LLMs: How They're Built
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/639bcaa2445b133a4e942436/CEW-OjXkRkDNmTxSu8Egh.png)
-
-128
-
-August 25, 2026
-
-## Extremely Fast and Accurate Transcription with Granite Speech 5.0 Turbo CTC
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/639bcaa2445b133a4e942436/CEW-OjXkRkDNmTxSu8Egh.png)
-
-36
-
-August 25, 2026
 
 ### Community
 

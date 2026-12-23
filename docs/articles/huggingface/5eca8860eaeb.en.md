@@ -8,7 +8,7 @@ lang: en
 captured: 2026-12-04
 extractor: readability-v1
 status: ok
-body_sha: c9b34c66e8c8
+body_sha: baaeff6fcbe9
 ---
 
 # Welcome Qwen 4: Cutting-edge intelligence on-device
@@ -327,30 +327,6 @@ We asked Qwen4-35B-A3B to generate a scenery of a cinematic flight over mountain
 ## **Wrapping Up**
 
 We are very glad to partner with the Qwen team to ship Qwen4-35B-A3B, a high-quality mid-sized model for local setups. We are excited to see what you can do with it, give it a try and let us know what you think in the comments!
-
-## Models mentioned in this article 2
-
-More Articles from our Blog
-
-multimodalnlpcommunity
-
-## Training and Finetuning Multimodal Embedding & Reranker Models with Sentence Transformers
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6317233cc92fd6fee317e030/cJHSvvimr1kqgQfHOjO5n.png)
-
-84
-
-April 16, 2026
-
-multimodalnlpcommunity
-
-## Multimodal Embedding & Reranker Models with Sentence Transformers
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6317233cc92fd6fee317e030/cJHSvvimr1kqgQfHOjO5n.png)
-
-75
-
-April 9, 2026
 
 ### Community
 

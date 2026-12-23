@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 184559db9f1c
+body_sha: c64eddd05439
 ---
 
 # Apriel-H1: The Surprising Key to Distilling Efficient Reasoning Models
@@ -201,28 +201,6 @@ Found something broken? File an issue. Discovered a better layer placement heuri
 **Core contributors:** Oleksiy Ostapenko, Luke Kumar, Raymond Li, Denis Kocetkov, Joel Lamy-Poirier, Torsten Scholak
 **Contributors:** Shruthan Radhakrishna, Soham Parikh, Shambhavi Mishra
 **Technical co-leads:** Torsten Scholak, Sathwik Tejaswi Madhusudhan
-
-## Models mentioned in this article 2
-
-## Collections mentioned in this article 1
-
-More from this author
-
-## AutoSynthData: Generating Training Data for Enterprise Agents
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/63d3095c2727d7888cbb54e2/Uv-Lx8PVGviqokfOyYlCN.png)
-
-37
-
-October 2, 2026
-
-## Can Voice Agents Handle Bilingual Customers? Benchmarking Frontier ASR on Code-Switched Speech
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/63d3095c2727d7888cbb54e2/Uv-Lx8PVGviqokfOyYlCN.png)
-
-46
-
-June 9, 2026
 
 ### Community
 

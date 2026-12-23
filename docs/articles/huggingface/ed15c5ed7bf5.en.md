@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: e9afa0037782
+body_sha: cf8c20abc48c
 ---
 
 # Case Study: Millisecond Latency using Hugging Face Infinity and modern CPUs
@@ -157,39 +157,5 @@ If you are interested in trying out Hugging Face Infinity sign up for your trial
 - [DistilBERT paper](https://arxiv.org/abs/1910.01108)
 - [DistilBERT model](https://huggingface.co/bhadresh-savani/distilbert-base-uncased-emotion)
 - [🤗 Infinity: CPU Ice-Lake Benchmark](https://docs.google.com/spreadsheets/d/1GWFb7L967vZtAS1yHhyTOZK1y-ZhdWUFqovv7-73Plg/edit?usp=sharing)
-
-## Models mentioned in this article 1
-
-More Articles from our Blog
-
-llm
-
-analysis
-
-rl
-
-## Keep the Tokens Flowing: Lessons from 16 Open-Source RL Libraries
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/69a5684704dd904ad8fdf1c6/_AC_1juch3FyFgy7mHCYa.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1677431596830-631ce4b244503b72277fc89f.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1669189789447-629f3b18ee05727ce328ccbe.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1594651707950-noauth.jpeg)
-- +5
-
-190
-
-March 10, 2026
-
-analysis
-
-nlp
-
-## Large Language Models: A New Moore's Law?
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/615ad80355a0d1b0f2f15666/fJ0p0s2DmDkw2o8EoNURW.jpeg)
-
-9
-
-October 26, 2021
 
 ### Community

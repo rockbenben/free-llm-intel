@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 948418549fab
+body_sha: aafb4f0f060b
 ---
 
 # Patch Time Series Transformer in Hugging Face - Getting Started
@@ -613,44 +613,6 @@ finetune_forecast_trainer.save_model(save_dir)
 ## Summary
 
 In this blog, we presented a step-by-step guide on training PatchTST for tasks related to forecasting and transfer learning, demonstrating various approaches for fine-tuning. We intend to facilitate easy integration of the PatchTST HF model for your forecasting use cases, and we hope that this content serves as a useful resource to expedite the adoption of PatchTST. Thank you for tuning in to our blog, and we hope you find this information beneficial for your projects.
-
-## Papers mentioned in this article 1
-
-More Articles from our Blog
-
-guide
-
-research
-
-time-series
-
-## PatchTSMixer in HuggingFace
-
-- ![](https://huggingface.co/avatars/910e7b583672613ce3c9042eec947c0b.svg)
-- ![](https://huggingface.co/avatars/18330ad9834f1ff7eec3c7f545e94e6b.svg)
-- ![](https://huggingface.co/avatars/63cebb0eb33c147567962963889ce928.svg)
-- ![](https://huggingface.co/avatars/8833ff37c5ccc477f1593cd8ad5a1208.svg)
-- +2
-
-10
-
-January 19, 2024
-
-guide
-
-research
-
-time-series
-
-## Yes, Transformers are Effective for Time Series Forecasting (+ Autoformer)
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/627cefc84918f2e0b4310eff/EwqCndNip5RhO7d0i9eSP.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1669189789447-629f3b18ee05727ce328ccbe.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1608042047613-5f1158120c833276f61f1a84.jpeg)
-
-46
-
-June 16, 2023
 
 ### Community
 

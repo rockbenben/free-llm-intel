@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 1772a3d68e20
+body_sha: 1b39b85d514b
 ---
 
 # DeepMath: A lightweight math reasoning Agent with smolagents
@@ -136,42 +136,6 @@ If you use DeepMath in your research, please cite:
 [2] Liu, Mingjie, Shizhe Diao, Ximing Lu, et al. 2025. “ProRL: Prolonged Reinforcement Learning Expands Reasoning Boundaries in Large Language Models.” arXiv:2505.24864. Preprint, arXiv, May 30. [https://doi.org/10.48550/arXiv.2505.24864](https://doi.org/10.48550/arXiv.2505.24864)
 
 [3] Moshkov, Ivan, Darragh Hanley, Ivan Sorokin, et al. 2025. “AIMO-2 Winning Solution: Building State-of-the-Art Mathematical Reasoning Models with OpenMathReasoning Dataset.” arXiv:2504.16891. Preprint, arXiv, April 23. [https://doi.org/10.48550/arXiv.2504.16891](https://doi.org/10.48550/arXiv.2504.16891)
-
-## Models mentioned in this article 2
-
-## Datasets mentioned in this article 5
-
-More Articles from our Blog
-
-llm
-
-moe
-
-long-context
-
-## DeepSeek-V4: a million-token context that agents can actually use
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/62d648291fa3e4e7ae3fa6e8/oatOwf8Xqe5eDbCSuYqCd.png)
-
-60
-
-April 24, 2026
-
-cybersecurity
-
-open-source
-
-community
-
-## AI and the Future of Cybersecurity: Why Openness Matters
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1626214544196-60c757ea5f9a76ab3f844f12.png)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1594144055859-5ee3a7cd2a3eae3cbdad1305.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1583857146757-5e67bdd61009063689407479.jpeg)
-
-52
-
-April 21, 2026
 
 ### Community
 

@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: c7f978a7eea7
+body_sha: 0dbea6a2bc87
 ---
 
 # Supercharged Customer Service with Machine Learning
@@ -653,39 +653,5 @@ At Hugging Face, we have been working a lot to facilitate the optimization of mo
 If you're looking for **highly optimized** solutions which don't require any technical knowledge, you might be interested in the [Inference API](https://huggingface.co/inference-api), a plug & play solution to serve in production a wide variety of machine learning tasks, including sentiment analysis.
 
 Moreover, if you are searching for **support for your custom use cases**, Hugging Face's team of experts can help accelerate your ML projects! Our team answer questions and find solutions as needed in your machine learning journey from research to production. Visit [hf.co/support](https://huggingface.co/support) to learn more and request a quote.
-
-## Models mentioned in this article 3
-
-More Articles from our Blog
-
-nlp
-
-guide
-
-community
-
-## Fine-tuning a 350M Model for Better Structured Outputs in 100 GRPO Steps
-
-- ![](https://huggingface.co/avatars/33af1a607a8bf7780b98d6f70ea19999.svg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/62d648291fa3e4e7ae3fa6e8/oatOwf8Xqe5eDbCSuYqCd.png)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/61929226ded356549e20c5da/ONUjP2S5fUWd07BiFXm0i.jpeg)
-
-147
-
-September 3, 2026
-
-nlp
-
-guide
-
-community
-
-## Training and Finetuning Multi-Vector Embedding Models with Sentence Transformers
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6317233cc92fd6fee317e030/cJHSvvimr1kqgQfHOjO5n.png)
-
-144
-
-August 26, 2026
 
 ### Community

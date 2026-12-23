@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 9774767598e9
+body_sha: 5712236985b4
 ---
 
 # Prefill and Decode for Concurrent Requests - Optimizing LLM Performance
@@ -112,24 +112,6 @@ The biggest advantage of this strategy is, however, that **chunked prefill maxim
 In a standard vLLM deployment and for evenly sized requests, we observed that **chunked prefill increased the total token throughput by +50%**. It is now enabled for every vLLM deployment of self-hosted LLMs at TNG. Overall, chunked prefill is a good default strategy for most use cases. Optimizing the chunk size, however, is quite difficult in environments with unpredictable load patterns (like TNG with its many diverse applications); typically, you stick with the defaults.
 
 Regardless of the exact chunk size configuration, concurrent processing with chunked prefill comes with two challenges that we will address in [the next article](https://huggingface.co/blog/tngtech/llm-performance-blocked-by-long-prompts).
-
-More from this author
-
-## Sleeper Agents and How to Tame Them
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6633a97f48350281a60069c1/3GO_f_ovY6JJWEgn0OE2r.png)
-
-28
-
-August 13, 2026
-
-## Exploring NVIDIA Nemotron 3.5 Lightning: Making it see with little resources
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6633a97f48350281a60069c1/3GO_f_ovY6JJWEgn0OE2r.png)
-
-19
-
-August 11, 2026
 
 ### Community
 

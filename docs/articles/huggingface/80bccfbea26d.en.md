@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 6208abe6b8cd
+body_sha: 1d8c7d3b13cd
 ---
 
 # Asynchronous Robot Inference: Decoupling Action Prediction and Execution
@@ -189,48 +189,6 @@ To run your policy using async inference, you just need to follow our [tutorial]
 We have introduced async inference, a simple yet effective way to improve the performance of robotic policies. In our experiments using SmolVLA, async inference results in a ~2x speedup in task completion time with comparable task success rate, and more adaptive control coming from a tighter loop.
 
 We are excited to share this work with the community, and to see how it can be used to improve the performance of robotic policies. We welcome PRs to improve and extend the async inference framework at [`huggingface/lerobot`](https://huggingface.co/lerobot), and are available to discuss this further in our [Discord community](https://discord.com/invite/ttk5CV6tUw), 🤗.
-
-## Papers mentioned in this article 4
-
-More Articles from our Blog
-
-smolvla
-
-lerobot
-
-robotics
-
-Hot
-
-## SmolVLA: Efficient Vision-Language-Action Model trained on Lerobot Community Data
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/640e21ef3c82bd463ee5a76d/nVR1DFPAsiLw6Boys28Rb.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/65d66b494bbd0d92b641cdbb/6-7dm7B-JxcoS1QlCPdMN.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6141a88b3a0ec78603c9e784/DJsxSmWV39M33JFheLobC.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/608aabf24955d2bfc3cd99c6/-YxmtpzEmf3NKOTktODRP.jpeg)
-- +5
-
-376
-
-June 3, 2025
-
-robotics
-
-ai
-
-community
-
-## Grabette: an open system to record robot-manipulation data
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/62f62a29d278a8f3e781e28a/5avng3ahybi8q3PatO2zv.png)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/aoooGNZNHaCqBi_oyHtli.png)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/gfokTsHI5Qe_l-8cObh90.png)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/65af8030317cc62a3a255197/pyM6dRZ235g1TiwM_9uQr.png)
-- +2
-
-64
-
-July 21, 2026
 
 ### Community
 

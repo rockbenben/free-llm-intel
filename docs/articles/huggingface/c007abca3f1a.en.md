@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: e00db7014f95
+body_sha: 33f84a784e73
 ---
 
 # HuggingFace, IISc partner to supercharge model building on India's diverse languages
@@ -88,45 +88,6 @@ The most meaningful contribution you can make is to use the Vaani dataset. Wheth
 We would be delighted to hear from you if you have feedback or insights from using the dataset. Please reach out to [vaanicontact@gmail.com](mailto:vaanicontact@gmail.com) to share your experiences/inquire about collaboration opportunities or please do fill out this [feedback form](https://docs.google.com/forms/d/e/1FAIpQLSdJ_oMoafkVabj0vgfbTsmECyFFQmbVy3b18NOsxUhYVJKeDQ/viewform).
 
 Made with ❤️ for India's linguistic diversity
-
-## Datasets mentioned in this article 1
-
-More Articles from our Blog
-
-evaluation
-
-research
-
-community
-
-## How UK AISI and EvalEval Are Making Benchmark Results Reproducible
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6413251362e6057cbb6259bd/k8UMg_tnorG_uCXidybZ7.jpeg)
-- ![](https://huggingface.co/avatars/d913dff9380e711aa4ecf368e3070f88.svg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/682434234254a325ecf16a29/PBoBR5WX9PA7IZqjcMOS8.png)
-- ![](https://huggingface.co/avatars/70e55e861656a52ae535182db17d3789.svg)
-- +5
-
-27
-
-September 22, 2026
-
-partnerships
-
-audio
-
-open-source-collab
-
-## Hugging Face and Cerebras bring Gemma 4 to real-time voice AI
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/67f2f500e329a81a62a05d44/DOlzc8GFQzrnfVrsOdtbN.png)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/65d66b494bbd0d92b641cdbb/6-7dm7B-JxcoS1QlCPdMN.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/5e48005437cb5b49818287a5/4uCXGGui-9QifAT4qelxU.png)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/qbWPAosFCnSgPJ-SRNZeG.png)
-
-107
-
-July 1, 2026
 
 ### Community
 

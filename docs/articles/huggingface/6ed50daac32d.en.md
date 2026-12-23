@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: d9962bb8769e
+body_sha: 73fadc2a20b9
 ---
 
 # Tricks from OpenAI gpt-oss YOU 🫵 can use with transformers
@@ -472,50 +472,6 @@ If you want to go further into particular topics, here is a list of links that o
 - [Transformers PR #36335: Update from_pretrained for Tensor Parallelism](https://github.com/huggingface/transformers/pull/36335)
 - [Transformers PR #40039: New Dynamic Sliding Window Layer and Cache](https://github.com/huggingface/transformers/pull/40039)
 - [HAN Lab Blog: How Attention Sinks Keep Language Models Stable](https://hanlab.mit.edu/blog/streamingllm)
-
-## Models mentioned in this article 3
-
-## Datasets mentioned in this article 2
-
-## Spaces mentioned in this article 1
-
-## Collections mentioned in this article 1
-
-More Articles from our Blog
-
-transformers
-
-pytorch
-
-optimization
-
-## Unlocking asynchronicity in continuous batching
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6123945a0ed258ebc83f3d56/8wMHFQHEV24G_ljl4kPxQ.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1617264212503-603d25b75f9d390ab190b777.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/608aabf24955d2bfc3cd99c6/-YxmtpzEmf3NKOTktODRP.jpeg)
-
-68
-
-May 14, 2026
-
-transformers
-
-pytorch
-
-optimization
-
-Hot
-
-## Continuous batching from first principles
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6123945a0ed258ebc83f3d56/8wMHFQHEV24G_ljl4kPxQ.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1674683851722-62441cb7456803e95009a08f.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1666977434736-617bc8d1000dbbbf7c225eed.png)
-
-447
-
-November 25, 2025
 
 ### Community
 

@@ -9,7 +9,7 @@ captured: 2026-12-13
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: a15cbc8cbebb
+body_sha: b1dd2b55dc2d
 ---
 
 # Phonon TTS 现已支持 15 种语言
@@ -130,31 +130,6 @@ tts.save("annyeong.wav", "안녕하세요, 저는 포논이에요. 이제 한국
 ## 本文提到的 Space 2
 
 ## 本文提到的 Collection 1
-
-博客更多文章
-
-audiospeechleaderboard
-
-## Voice Code Bench 加入 Open ASR 排行榜
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/no-auth/L3yfatfMr91H6Bw8G16Kl.png)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6384db7fb2906edaf835a91d/MOTXxaOmjlTZ8wONYifnD.jpeg)
-
-10
-
-2026 年 12 月 2 日
-
-audiospeechleaderboard
-
-## 埃及英语与尼日利亚英语加入 Open ASR 排行榜
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6384db7fb2906edaf835a91d/MOTXxaOmjlTZ8wONYifnD.jpeg)
-- ![](https://huggingface.co/avatars/d380b48d9b44431a5376b465daf057fb.svg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/64d5eff05900b6d111c9e1ad/hGnt9yx6LyQP5a2MBpXGg.jpeg)
-
-12
-
-2026 年 11 月 6 日
 
 ### 社区
 

@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 96380098f258
+body_sha: d3e8dd532409
 ---
 
 # Introducing Storage Regions on the Hub
@@ -86,39 +86,5 @@ This makes a big difference considering model weights and dataset files are usua
 [![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/storage-regions/upload-speed.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/storage-regions/upload-speed.png)
 
 As an example, if you are located in Europe and store your repositories in the EU region, you can expect to see ~4-5x faster upload and download speeds vs. if they were stored in the US.
-
-More Articles from our Blog
-
-announcement
-
-enterprise
-
-hub
-
-## XetHub is joining Hugging Face!
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/66ac094a8fc00b5c160d7da4/1-DnsQ0zlyTA-18bncHbt.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/5dd96eb166059660ed1ee413/NQtzmrDdbG0H8qkZvRyGk.jpeg)
-
-119
-
-August 8, 2024
-
-announcement
-
-enterprise
-
-hub
-
-## Build AI on premise with Dell Enterprise Hub
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1605114051380-noauth.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1624629516652-5ff5d596f244529b3ec0fb89.png)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/662add9816435ebd17d9138a/AHEBGUtxkp1bDGAS95Niq.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/65d5fd89e775c38b6fc515e2/CaHLWJXJ6zcQuLkZeZ6ja.jpeg)
-
-27
-
-May 21, 2024
 
 ### Community

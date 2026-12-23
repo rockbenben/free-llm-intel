@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 5d61f6c150ea
+body_sha: 63991b3bb1e0
 ---
 
 # Powerful ASR + diarization + speculative decoding with Hugging Face Inference Endpoints
@@ -255,47 +255,6 @@ In this blog, we discussed how to set up a modularized ASR + diarization + specu
 - The [Insanely Fast Whisper repository](https://github.com/Vaibhavs10/insanely-fast-whisper/tree/main), which was the main source of inspiration
 
 There is a [repo](https://github.com/plaggy/fast-whisper-server) that implements the same pipeline along with the server part (FastAPI+Uvicorn). It may come in handy if you'd like to customize it even further or host somewhere else.
-
-## Models mentioned in this article 3
-
-## Spaces mentioned in this article 1
-
-More Articles from our Blog
-
-guide
-
-cloud
-
-inference
-
-## Blazingly fast whisper transcriptions with Inference Endpoints
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1583858935715-5e67c47c100906368940747e.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1654278567459-626a9bfa03e2e2796f24ca11.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/654bcb6fae75d15300d48205/T4L1RZUgCZgdik4ZhEWCq.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1655385361868-61b85ce86eb1f2c5e6233736.jpeg)
-- +2
-
-83
-
-May 13, 2025
-
-audio
-
-speech-to-speech
-
-inference
-
-## Deploying Speech-to-Speech on Hugging Face
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/65d66b494bbd0d92b641cdbb/6-7dm7B-JxcoS1QlCPdMN.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/638eb5f949de7ae552dd6211/mJkQJGpn9tXV37N2VLFCh.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/YARBj-PT4QW3Mys2UzGco.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/660bc459d81d6112496f30f8/jMrpAckFyg-_iHMI7sn2h.jpeg)
-
-46
-
-October 22, 2024
 
 ### Community
 

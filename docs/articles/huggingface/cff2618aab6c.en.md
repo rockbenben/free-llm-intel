@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 297c2c705f6d
+body_sha: 5ecc54a6fa7f
 ---
 
 # My Journey to a serverless transformers pipeline on 
@@ -173,37 +173,5 @@ Nevertheless, it's important to stress that you will pay the storage for each Gi
 ## Conclusion
 
 By using Transformers' sentiment analysis pipeline, I saved a non-negligible amount of time. Instead of training/fine-tuning a model, I could find one ready to be used in production and start the deployment in my system. I might fine-tune it in the future, but as shown on my test, the accuracy is already amazing! I would have liked a "pure TensorFlow" model, or at least a way to load it in TensorFlow without Transformers dependencies to use the AI platform. It would also be great to have a lite version.
-
-More Articles from our Blog
-
-nlp
-
-guide
-
-community
-
-## Fine-tuning a 350M Model for Better Structured Outputs in 100 GRPO Steps
-
-- ![](https://huggingface.co/avatars/33af1a607a8bf7780b98d6f70ea19999.svg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/62d648291fa3e4e7ae3fa6e8/oatOwf8Xqe5eDbCSuYqCd.png)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/61929226ded356549e20c5da/ONUjP2S5fUWd07BiFXm0i.jpeg)
-
-147
-
-September 3, 2026
-
-agents
-
-open-source
-
-datasets
-
-## Give Your Coding Agents a Memory You Own
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/647995564be04c76ce4547b3/-tlmMQgr-CTm5TCIjGApB.jpeg)
-
-152
-
-September 3, 2026
 
 ### Community

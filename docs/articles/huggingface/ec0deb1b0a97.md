@@ -8,10 +8,9 @@ lang: zh
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 800987a721cd
+body_sha: 477e557df3b2
 translator: agent
 ---
-
 
 # DeepMath：基于 smolagents 的轻量级数学推理智能体
 
@@ -143,38 +142,6 @@ DeepMath 展示了一条务实而轻量的路径：把小型执行器与 LLM 结
 ## 文中提到的模型 2
 
 ## 文中提到的数据集 5
-
-我们博客的更多文章
-
-llm
-
-moe
-
-long-context
-
-## DeepSeek-V4: a million-token context that agents can actually use
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/62d648291fa3e4e7ae3fa6e8/oatOwf8Xqe5eDbCSuYqCd.png)
-
-60
-
-2026 年 4 月 24 日
-
-cybersecurity
-
-open-source
-
-community
-
-## AI and the Future of Cybersecurity: Why Openness Matters
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1626214544196-60c757ea5f9a76ab3f844f12.png)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1594144055859-5ee3a7cd2a3eae3cbdad1305.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1583857146757-5e67bdd61009063689407479.jpeg)
-
-52
-
-2026 年 4 月 21 日
 
 ### 社区
 

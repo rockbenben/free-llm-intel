@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 957b41a8d4a3
+body_sha: 1484c33317c8
 ---
 
 # Faster Training and Inference: Habana Gaudi®-2 vs Nvidia A100 80GB
@@ -113,37 +113,5 @@ If you are interested in accelerating your Machine Learning training and inferen
 - [Accelerate Transformer Model Training with Hugging Face and Habana Labs](https://developer.habana.ai/events/accelerate-transformer-model-training-with-hugging-face-and-habana-labs/)
 
 Thanks for reading! If you have any questions, feel free to contact me, either through [Github](https://github.com/huggingface/optimum-habana) or on the [forum](https://discuss.huggingface.co/c/optimum/59). You can also connect with me on [LinkedIn](https://www.linkedin.com/in/regispierrard/).
-
-## Models mentioned in this article 5
-
-More Articles from our Blog
-
-habana
-
-partnerships
-
-hardware
-
-## Text-Generation Pipeline on Intel® Gaudi® 2 AI Accelerator
-
-- ![](https://huggingface.co/avatars/bae1951271cabaa1f57ab5bb6b7679fb.svg)
-
-2
-
-February 29, 2024
-
-habana
-
-partnerships
-
-hardware
-
-## Fast Inference on Large Language Models: BLOOMZ on Habana Gaudi2 Accelerator
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/620b7c408f5871b8a1a168a7/49M2lucv3I24rOMJFnhVd.jpeg)
-
-2
-
-March 28, 2023
 
 ### Community

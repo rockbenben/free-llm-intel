@@ -8,10 +8,9 @@ lang: zh
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: dee08f7e76e9
+body_sha: 5cef5d716260
 translator: agent
 ---
-
 
 # Ecom-RLVE：面向电商对话智能体的自适应可验证环境
 
@@ -266,40 +265,6 @@ print(f"{len(catalog)} products loaded")
 ## 文中提到的 Spaces 1
 
 ## 文中提到的 Collections 1
-
-我们博客的更多文章
-
-llm
-
-moe
-
-long-context
-
-## DeepSeek-V4: a million-token context that agents can actually use
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/62d648291fa3e4e7ae3fa6e8/oatOwf8Xqe5eDbCSuYqCd.png)
-
-60
-
-2026 年 4 月 24 日
-
-llm
-
-fine-tuning
-
-training
-
-## Train AI models with Unsloth and Hugging Face Jobs for FREE
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/62d648291fa3e4e7ae3fa6e8/oatOwf8Xqe5eDbCSuYqCd.png)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/62ecdc18b72a69615d6bd857/qAHhWJbSsmoezFHiErBUT.png)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/65fd82a0493ef28bc303a7eb/43bSoH0evputdQ2YDf3Qr.png)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/61b8e2ba285851687028d395/Rq3xWG7mJ3aCRoBsq340h.jpeg)
-- +2
-
-112
-
-2026 年 2 月 20 日
 
 ### 社区
 

@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 9753138c8972
+body_sha: 195135ef7ea4
 ---
 
 # mmBERT: ModernBERT goes Multilingual
@@ -647,52 +647,6 @@ if __name__ == "__main__":
 - [🗂️ Training Data](https://huggingface.co/datasets/jhu-clsp/mmbert-pretrain-p1-fineweb2-langs) (3T+ tokens, fully open)
 - [💻 GitHub Repository](https://github.com/jhu-clsp/mmBERT)
 - [📊 Training Checkpoints](https://huggingface.co/jhu-clsp/mmBERT-checkpoints) for studying training or continued pre-training
-
-## Models mentioned in this article 3
-
-## Datasets mentioned in this article 4
-
-## Collections mentioned in this article 1
-
-More Articles from our Blog
-
-llm
-
-nlp
-
-community
-
-## Ettin Suite: SoTA Paired Encoders and Decoders
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6362d9712691058b19de1ba4/Hdqj5aGrFJJbF7oUSzoIh.jpeg)
-- ![](https://huggingface.co/avatars/253dcce19a22cb745038a879f480baaf.svg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/63e410e88083f19a218be964/8gqsYilSTSCt8E3JmajP-.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1620819560688-609bbe2f4932693ca2009d6a.jpeg)
-- +2
-
-83
-
-July 16, 2025
-
-llm
-
-nlp
-
-reasoning
-
-Hot
-
-## SmolLM3: smol, multilingual, long-context reasoner
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/651e96991b97c9f33d26bde6/-Bqs6qrmz0yCfwtB2e-6q.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6375a7603eabfeba1a28f03f/7pN7IWqhD8GbDu6wLDoE8.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1613655355830-noauth.png)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1644220542819-noauth.jpeg)
-- +19
-
-799
-
-July 8, 2025
 
 ### Community
 

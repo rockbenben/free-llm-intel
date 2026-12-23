@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: aca6ffe829b5
+body_sha: 3624bcbb4b63
 ---
 
 # NeoMME: an efficient Multimodal-native and Multilingual Encoder
@@ -286,32 +286,6 @@ We release all *NeoMME* model checkpoints and a day-zero Hugging Face Transforme
       url={https://arxiv.org/abs/2609.01657},
 }
 ```
-
-## Models mentioned in this article 7
-
-## Spaces mentioned in this article 1
-
-## Papers mentioned in this article 1
-
-## Collections mentioned in this article 1
-
-More from this author
-
-## Holo4: powering generalist computer-use agents
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/677d3f355f847864bb644112/OQyAJ33sssiTDIQEQ7oH_.png)
-
-76
-
-September 28, 2026
-
-## Holo3.1: Fast & Local Computer Use Agents
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/677d3f355f847864bb644112/OQyAJ33sssiTDIQEQ7oH_.png)
-
-51
-
-June 2, 2026
 
 ### Community
 

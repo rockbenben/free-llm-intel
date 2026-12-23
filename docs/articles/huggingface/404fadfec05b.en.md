@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 2c9eeb23168f
+body_sha: 6c48976b2121
 ---
 
 # Generating Human-level Text with Contrastive Search in Transformers 🤗
@@ -558,39 +558,5 @@ For more details of contrastive search, please check our papers and code as
 ## Acknowledgements:
 
 We would like to thank Joao Gante ([@joaogante](https://huggingface.co/joaogante)), Patrick von Platen ([@patrickvonplaten](https://huggingface.co/patrickvonplaten)), and Sylvain Gugger ([@sgugger](https://github.com/sgugger)) for their help and guidance in adding contrastive search mentioned in this blog post into the `transformers` library.
-
-More Articles from our Blog
-
-nlp
-
-community
-
-research
-
-## Introducing the Ettin Reranker Family
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6317233cc92fd6fee317e030/cJHSvvimr1kqgQfHOjO5n.png)
-
-58
-
-May 19, 2026
-
-nlp
-
-evaluation
-
-retrieval
-
-## Introducing RTEB: A New Standard for Retrieval Evaluation
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/61f33092a92c9a858b654991/jFRUSeZ6DnI27dlCAQRHq.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/5ff5943752c26e9bc240bada/Exyzf3C_gJ2KdsL4K5_cq.png)
-- ![](https://huggingface.co/avatars/7a4067accdd1005f78c3c4adad3ee0a5.svg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/64cc0e80a257a3212c0c4b24/wqs6WZN8-3OQthcnQXgN7.png)
-- +2
-
-149
-
-October 1, 2025
 
 ### Community

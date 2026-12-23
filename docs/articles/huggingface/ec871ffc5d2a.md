@@ -8,10 +8,9 @@ lang: zh
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 94598bf99435
+body_sha: 78e5574c9447
 translator: agent
 ---
-
 
 # mmBERT：ModernBERT 迈向多语言
 
@@ -656,46 +655,6 @@ if __name__ == "__main__":
 ## 文中提到的数据集 4
 
 ## 文中提到的 Collections 1
-
-我们博客的更多文章
-
-llm
-
-nlp
-
-community
-
-## Ettin Suite: SoTA Paired Encoders and Decoders
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6362d9712691058b19de1ba4/Hdqj5aGrFJJbF7oUSzoIh.jpeg)
-- ![](https://huggingface.co/avatars/253dcce19a22cb745038a879f480baaf.svg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/63e410e88083f19a218be964/8gqsYilSTSCt8E3JmajP-.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1620819560688-609bbe2f4932693ca2009d6a.jpeg)
-- +2
-
-83
-
-2025 年 7 月 16 日
-
-llm
-
-nlp
-
-reasoning
-
-Hot
-
-## SmolLM3: smol, multilingual, long-context reasoner
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/651e96991b97c9f33d26bde6/-Bqs6qrmz0yCfwtB2e-6q.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6375a7603eabfeba1a28f03f/7pN7IWqhD8GbDu6wLDoE8.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1613655355830-noauth.png)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1644220542819-noauth.jpeg)
-- +19
-
-799
-
-2025 年 7 月 8 日
 
 ### 社区
 

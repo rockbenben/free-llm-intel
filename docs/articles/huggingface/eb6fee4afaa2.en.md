@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: ea9b037348e0
+body_sha: aa19eca3579c
 ---
 
 # Introducing SynthID Text
@@ -117,42 +117,6 @@ SynthID Text is not built to directly stop motivated adversaries from causing ha
 ## Acknowledgements
 
 The authors would like to thank Robert Stanforth and Tatiana Matejovicova for their contributions to this work.
-
-## Spaces mentioned in this article 1
-
-More Articles from our Blog
-
-announcement
-
-mlx
-
-llm
-
-## The PR you would have opened yourself
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1617264212503-603d25b75f9d390ab190b777.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/623c830997ddced06d78699b/ucB8joTPONCnc_Gj0mssR.jpeg)
-
-74
-
-April 16, 2026
-
-announcement
-
-cohere
-
-llm
-
-## A Deepdive into Aya Expanse: Advancing the Frontier of Multilinguality
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/65c581dfc3fa039f843991f6/O4ywGgQQrzps5JYeR3o0y.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1677753847837-62c2175d756039dd0dd20509.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6658011eaba105a066e37e1b/VPwyTv1bnVMQbVMoMQzcf.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/661b21f8ea926e8f86729e61/gM59piqaqjEu2IPbDvCbZ.jpeg)
-
-66
-
-October 24, 2024
 
 ### Community
 

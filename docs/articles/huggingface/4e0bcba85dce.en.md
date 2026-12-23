@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 97c516d71b76
+body_sha: 9f8c0ec13f23
 ---
 
 # IBM and UC Berkeley Diagnose Why Enterprise Agents Fail Using IT-Bench and MAST
@@ -183,27 +183,5 @@ MAST is a tool that inspects the agentic system traces to identify fine-grain fa
 - **MAST** **Paper:** [https://arxiv.org/abs/2503.13657](https://arxiv.org/abs/2503.13657)
 - **MAST** **Code:** [https://github.com/multi-agent-systems-failure-taxonomy/MAST](https://github.com/multi-agent-systems-failure-taxonomy/MAST)
 - **MAST-Data**: [🤗 MAST-Data (1600+ Traces)](https://huggingface.co/datasets/mcemri/MAST-Data)
-
-## Datasets mentioned in this article 2
-
-## Spaces mentioned in this article 1
-
-More from this author
-
-## Your Agent Aced the Task. Will It Do It Again?
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/637bfdf60dc13843b468ac20/npxapKcW-cXX3J2JBl2vY.png)
-
-119
-
-September 15, 2026
-
-## IBM releases SOTA Granite Time Series PatchTST-FM-r2 model with commercial-friendly license
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/637bfdf60dc13843b468ac20/npxapKcW-cXX3J2JBl2vY.png)
-
-60
-
-September 9, 2026
 
 ### Community

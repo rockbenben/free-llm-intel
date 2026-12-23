@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 88cf9ad0a386
+body_sha: e458bab72430
 ---
 
 # Up to 3.2x Faster Inference with LFM2.5-DSpark
@@ -168,28 +168,6 @@ Liquid AI, "LFM2.5-DSpark: Up to 3.2x Faster Inference from H100 to MacBook", Li
   note = {www.liquid.ai/blog/lfm2.5-dspark},
 }
 ```
-
-## Models mentioned in this article 6
-
-## Papers mentioned in this article 3
-
-More from this author
-
-## Accelerating vision-language models with LFM2.5-VL-DSpark
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/61b8e2ba285851687028d395/EsTgVtnM2IqVRKgPdfqcB.png)
-
-49
-
-September 24, 2026
-
-## LFM2.5 Q4\_0 Checkpoints from Quantization-Aware Distillation
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/61b8e2ba285851687028d395/EsTgVtnM2IqVRKgPdfqcB.png)
-
-37
-
-August 19, 2026
 
 ### Community
 

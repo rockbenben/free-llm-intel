@@ -8,7 +8,7 @@ lang: en
 captured: 2026-11-26
 extractor: readability-v1
 status: ok
-body_sha: 528b6d0cd805
+body_sha: 6cb16ee34534
 ---
 
 # Hill-climbing Inkling 2 Mini inference on one RTX PRO 6000
@@ -145,31 +145,5 @@ hf endpoints deploy inkling2mini-tuned-dspark --namespace <your-org> \
 Running `bench.py` against the live endpoint gave 194.9 tok/s single-user, matching the Job runs once network latency is accounted for.
 
 Everything from this run (`PLAN.md`, `THEORY.md`, `jobs/driver.py`, `submit.sh`, `deploy.sh`, and the raw `ledger-*.jsonl` files) is in [`NielsRogge/inkling-2-mini-hillclimb`](https://github.com/NielsRogge/inkling-2-mini-hillclimb). To reuse the loop on another model, put your candidate and control server commands into a `configs/plan-*.json` file and submit it to whichever HF Jobs GPU flavor matches your target endpoint.
-
-More Articles from our Blog
-
-guidevllminference
-
-## Run a vLLM Server on HF Jobs in One Command
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1677431596830-631ce4b244503b72277fc89f.jpeg)
-
-14
-
-June 26, 2026
-
-transformersmistralvllm
-
-## Welcome Le Chonk: Mistral Large 4 on Hugging Face
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6141a88b3a0ec78603c9e784/DJsxSmWV39M33JFheLobC.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/60f0608166e5701b80ed3f02/H9LNnlf0W4fiOJhQMxnbW.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/6123945a0ed258ebc83f3d56/8wMHFQHEV24G_ljl4kPxQ.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/649a943906690b959319d192/k8ZlmJWF3GNpYLHrdpejY.jpeg)
-- +7
-
-93
-
-October 29, 2026
 
 ### Community

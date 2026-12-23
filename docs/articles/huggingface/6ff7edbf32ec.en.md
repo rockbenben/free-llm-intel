@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 46e0427e8720
+body_sha: af8396790681
 ---
 
 # Docmatix - A huge dataset for Document Visual Question Answering
@@ -67,46 +67,5 @@ In this post, we presented Docmatix, a gigantic dataset for DocVQA. We showed th
 - [Vision Language Models Explained](https://huggingface.co/blog/vlms)
 
 We would like to thank merve and leo for their reviews and thumbnails for this blog.
-
-## Models mentioned in this article 1
-
-## Datasets mentioned in this article 3
-
-## Spaces mentioned in this article 1
-
-More Articles from our Blog
-
-community
-
-evaluation
-
-synthetic-data
-
-## LAVE: Zero-shot VQA Evaluation on Docmatix with LLMs - Do We Still Need Fine-Tuning?
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/640e21ef3c82bd463ee5a76d/nVR1DFPAsiLw6Boys28Rb.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/65d66b494bbd0d92b641cdbb/6-7dm7B-JxcoS1QlCPdMN.jpeg)
-
-17
-
-July 25, 2024
-
-llm
-
-nlp
-
-synthetic-data
-
-Hot
-
-## SmolLM - blazingly fast and remarkably powerful
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/61c141342aac764ce1654e43/81AwoT5IQ_Xdw0OVw7TKu.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1613655355830-noauth.png)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/651e96991b97c9f33d26bde6/-Bqs6qrmz0yCfwtB2e-6q.jpeg)
-
-470
-
-July 16, 2024
 
 ### Community

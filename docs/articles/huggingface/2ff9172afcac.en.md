@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 9ced8c3c65ac
+body_sha: 1a8c68b28bbd
 ---
 
 # FastRTC: The Real-Time Communication Library for Python
@@ -123,42 +123,6 @@ You can then call the number and it will connect you to your stream!
 - Follow the [FastRTC Org](https://huggingface.co/fastrtc) on HuggingFace for updates and check out deployed examples!
 
 Thank you for checking out `FastRTC`!
-
-## Models mentioned in this article 3
-
-More Articles from our Blog
-
-real-time
-
-audio
-
-video
-
-## Hugging Face and Cloudflare Partner to Make Real-Time Speech and Video Seamless with FastRTC
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1654278567459-626a9bfa03e2e2796f24ca11.jpeg)
-
-30
-
-April 9, 2025
-
-audio
-
-vision
-
-llm
-
-## Gemma 3n fully available in the open-source ecosystem!
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/608aabf24955d2bfc3cd99c6/-YxmtpzEmf3NKOTktODRP.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1617264212503-603d25b75f9d390ab190b777.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/61929226ded356549e20c5da/ONUjP2S5fUWd07BiFXm0i.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1655385361868-61b85ce86eb1f2c5e6233736.jpeg)
-- +4
-
-123
-
-June 26, 2025
 
 ### Community
 

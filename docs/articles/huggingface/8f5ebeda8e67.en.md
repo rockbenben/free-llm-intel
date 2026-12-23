@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: c0a70723aa4e
+body_sha: c1921a840a1c
 ---
 
 # Mixture of Experts Explained
@@ -344,46 +344,6 @@ So, TL;DR, some interesting areas to explore:
 ```
 Sanseviero, et al., "Mixture of Experts Explained", Hugging Face Blog, 2023.
 ```
-
-## Models mentioned in this article 4
-
-## Collections mentioned in this article 1
-
-More Articles from our Blog
-
-llm
-
-intel
-
-nlp
-
-## Accelerating Qwen3-8B Agent on Intel® Core™ Ultra with Depth-Pruned Draft Models
-
-- ![](https://huggingface.co/avatars/a09cbec3bcd29b5093ce30b3c47e27f6.svg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1616423186722-5f8907c65d083370c711f284.jpeg)
-- ![](https://huggingface.co/avatars/d5adafb8958f422f363d2b1ecde12ba4.svg)
-- ![](https://huggingface.co/avatars/06df4ead5a2014480c128103b9862f98.svg)
-- +1
-
-25
-
-September 29, 2025
-
-guide
-
-nlp
-
-synthetic-data
-
-## Cosmopedia: how to create large-scale synthetic data for pre-training Large Language Models
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/61c141342aac764ce1654e43/81AwoT5IQ_Xdw0OVw7TKu.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1613655355830-noauth.png)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1627505688463-60107b385ac3e86b3ea4fc34.jpeg)
-
-116
-
-March 20, 2024
 
 ### Community
 

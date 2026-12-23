@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 05f2cad64904
+body_sha: 52566fe6c1b7
 ---
 
 # Launching the Artificial Analysis Text to Image Leaderboard & Arena
@@ -67,42 +67,5 @@ Check out the following for other great initiatives:
 - [imgsys Arena](https://huggingface.co/spaces/fal-ai/imgsys)
 - [GenAI-Arena](https://huggingface.co/spaces/TIGER-Lab/GenAI-Arena)
 - [Vision Arena](https://huggingface.co/spaces/WildVision/vision-arena)
-
-## Spaces mentioned in this article 4
-
-More Articles from our Blog
-
-leaderboard
-
-research
-
-collaboration
-
-## Evaluating Audio Reasoning with Big Bench Audio
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/662f2349d9b837e4b9afcc4b/kgebZafkGF2fRzRelZP0y.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/65ff2f9fcc7a4f35567b9098/oilyj1kmz11ifVoCLrK-H.png)
-
-31
-
-December 20, 2024
-
-community
-
-research
-
-nlp
-
-## Letting Large Models Debate: The First Multilingual LLM Debate Competition
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/62fcd91b03f866462204b591/BkAVmJRKzBX_zRimf_yXY.png)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/662f4fed259fa63f77da1f72/JOPCmhNeKE0d01tx-le5c.jpeg)
-- ![](https://huggingface.co/avatars/bb8db04ea1444eac0820fee3acd652c1.svg)
-- ![](https://huggingface.co/avatars/cf2d4a9295b5da9e2e4d2278bbb36040.svg)
-- +8
-
-33
-
-November 20, 2024
 
 ### Community

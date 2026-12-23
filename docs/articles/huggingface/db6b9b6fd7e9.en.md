@@ -8,7 +8,7 @@ lang: en
 captured: 2026-10-05
 extractor: readability-v1
 status: ok
-body_sha: 970720ffe8d6
+body_sha: 6970fb16e342
 ---
 
 # Fetch Consolidates AI Tools and Saves 30% Development Time with Hugging Face on AWS
@@ -53,41 +53,5 @@ The company can now train a model in hours instead of the days or weeks it used 
 Fetch is continuing to improve the service to customers and gain a better understanding of customer behavior now that it is an AI-first company, rather than a company that uses a third-party AI ‘brain’. “Hugging Face and AWS gave us the infrastructure and the resources to do what we need,” says Kogan. “Hugging Face has democratized transformer models, models that were nearly impossible to train, and made them available to anyone. We couldn’t have done this without them.”
 
 *This article is a cross-post from an originally published post on February 2024 [on AWS's website](https://aws.amazon.com/fr/partners/success/fetch-hugging-face/).*
-
-More Articles from our Blog
-
-llm
-
-expert-support-program
-
-expert-support
-
-## Investing in Performance: Fine-tune small models with LLM insights - a CFM case study
-
-- ![](https://huggingface.co/avatars/158bebc1907631d3eeaa97876f5bdf9e.svg)
-- ![](https://huggingface.co/avatars/f6e5bd058309d491781021f04d9d7014.svg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/64ca65df8769a4019f77d468/CDbRpUNPpUzTNxEhENelU.png)
-- ![](https://huggingface.co/avatars/67af88670e98a55e7614c598b803b75c.svg)
-- +2
-
-43
-
-December 3, 2024
-
-RAG
-
-llm
-
-expert-support-program
-
-## Expert Support case study: Bolstering a RAG app with LLM-as-a-Judge
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/64f708c57a4a5902e2ece8e9/18N5A8pl8x93Ix2Xcf_No.jpeg)
-- ![](https://huggingface.co/avatars/3e3dafe68eaf0fb6d31cf5a9eb2a018e.svg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/63d10d4e8eaa4831005e92b5/7p7-OmWM6PqqCs7ZStPGD.jpeg)
-
-30
-
-October 28, 2024
 
 ### Community

@@ -5206,6 +5206,26 @@ class TestExactCaptionGalleries(unittest.TestCase):
             self.assertNotIn("R25", furniture_drops(unchanged, url).values())
         self.assertNotIn("R25", furniture_drops(combined, "https://example.test/blog/post").values())
 
+    def test_hf_author_cards_without_tags_and_unrated_blog_cards(self):
+        from fulltext import furniture_drops, strip_page_furniture
+        url = "https://huggingface.co/blog/Arm/neural-super-sampling"
+        avatar = "- ![](https://cdn-avatars.huggingface.co/a.png)"
+        card = ["## A recommendation", avatar, "2", "October 10, 2025"]
+        no_count = ["## B recommendation", avatar, "August 13, 2025"]
+        before = ["# Article", "Author prose."]
+        after = ["### Community", "Reader comment."]
+        for header, cards in (
+            ("More from this author", card + no_count),
+            ("More Articles from our Blog", ["robotics"] + card + ["nlp"] + no_count),
+        ):
+            lines = before + [header] + cards + after
+            drops = furniture_drops(lines, url)
+            self.assertEqual([v for i, v in enumerate(lines) if drops.get(i) != "R25"], before + after)
+            self.assertEqual(strip_page_furniture("\n".join(lines), url), "\n".join(before + after))
+            for invalid in (cards[:-1], cards + ["An author note"], ["## A real heading", "Article text"]):
+                lines = before + [header] + invalid + after
+                self.assertNotIn("R25", furniture_drops(lines, url).values())
+
     def test_caption_only_table_restores_verified_images_in_column_order(self):
         from ops.corpus_audit import restore_caption_table_images
 
