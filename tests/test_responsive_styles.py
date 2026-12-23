@@ -204,26 +204,56 @@ class TestResponsiveStyles(unittest.TestCase):
 
     def test_dark_mode_primary_button_wcag_contrast(self):
         page = self.browser.new_page(
-            viewport={"width": 360, "height": 740},
+            viewport={"width": 1280, "height": 800},
             color_scheme="dark",
         )
         self.addCleanup(page.close)
         page.set_default_timeout(5000)
-        for route in ("/", "/digest.html", "/releases/", "/digests/", "/rss/"):
+        for route in ("/", "/digest.html", "/releases/", "/digests/", "/rss/", "/free-api/"):
             with self.subTest(route=route):
                 self._goto(page, route)
-                colors = page.evaluate("""() => {
-                    const btn = document.querySelector('.btn.primary');
-                    if (!btn) return null;
-                    const cs = getComputedStyle(btn);
-                    return { fg: cs.color, bg: cs.backgroundColor };
+                btn = page.locator(".btn.primary").first
+                if route == "/":
+                    page.locator("#rss-toggle").click()
+                btn.wait_for(state="visible")
+                for state in ("rest", "hover"):
+                    if state == "hover":
+                        btn.hover()
+                        page.wait_for_timeout(180)
+                    colors = btn.evaluate("""el => {
+                        const cs = getComputedStyle(el);
+                        return { fg: cs.color, bg: cs.backgroundColor };
+                    }""")
+                    ratio = _contrast_ratio(colors["fg"], colors["bg"])
+                    self.assertGreaterEqual(
+                        ratio, 4.5,
+                        f"Low dark-mode {state} contrast on {route}: {ratio:.2f} ({colors})",
+                    )
+
+    def test_skip_link_and_free_api_table_alignment(self):
+        page = self.browser.new_page(viewport={"width": 1280, "height": 800})
+        self.addCleanup(page.close)
+        page.set_default_timeout(5000)
+        for route in ("/", "/read.html?read=" + self.sample_article + "&lang=zh", "/digest.html", "/free-api/"):
+            with self.subTest(route=route):
+                self._goto(page, route)
+                has_skip = page.evaluate("""() => {
+                    const link = document.querySelector('a.skip-link[href="#main-content"]');
+                    const target = document.getElementById('main-content');
+                    return Boolean(link && target);
                 }""")
-                self.assertIsNotNone(colors, f"Missing .btn.primary on {route}")
-                ratio = _contrast_ratio(colors["fg"], colors["bg"])
-                self.assertGreaterEqual(
-                    ratio, 4.5,
-                    f"Low dark-mode contrast on {route}: {ratio:.2f} ({colors})",
-                )
+                self.assertTrue(has_skip, f"Missing skip link or #main-content on {route}")
+
+        self._goto(page, "/free-api/")
+        delta = page.evaluate("""() => {
+            const cells = document.querySelectorAll('table.data tbody tr:first-child td');
+            if (cells.length < 3) return 999;
+            const firstTop = cells[0].firstElementChild.getBoundingClientRect().top;
+            const secondTop = cells[1].firstElementChild.getBoundingClientRect().top;
+            const thirdTop = cells[2].firstElementChild.getBoundingClientRect().top;
+            return Math.max(Math.abs(firstTop - secondTop), Math.abs(firstTop - thirdTop));
+        }""")
+        self.assertLessEqual(delta, 4, f"Table columns vertically misaligned by {delta}px")
 
     def test_mobile_above_the_fold_reachability(self):
         page = self.browser.new_page(viewport={"width": 360, "height": 740})

@@ -313,6 +313,26 @@ class TestReadPage(unittest.TestCase):
         self.assertIn("第一篇文章", self.page.title())
         self.assertIn("Demo AI", self.page.title())
 
+    def test_duplicate_h1_after_leading_date_line_is_removed(self):
+        from playwright.sync_api import expect
+
+        self.bodies["/articles/demo/dated_h1.md"] = (
+            "---\n"
+            "vendor: demo\n"
+            "title: 新模型发布说明\n"
+            "url: https://demo.test/dated\n"
+            "date: 2026-12-22\n"
+            "lang: zh\n"
+            "---\n\n"
+            "2026 年 12 月 22 日\n\n"
+            "# 新模型发布说明\n\n"
+            "正文第一段。\n"
+        )
+        self.page.goto(ORIGIN + "/read.html?read=demo/dated_h1&lang=zh")
+        expect(self.page.locator("#article-title")).to_have_text("新模型发布说明")
+        expect(self.page.locator(".reader-prose")).to_contain_text("正文第一段。")
+        self.assertEqual(self.page.locator(".reader-prose h1").count(), 0, "日期短行之后的同名 H1 也应去重")
+
     def test_language_toggle_and_out_of_order_race_guard(self):
         from playwright.sync_api import expect
 

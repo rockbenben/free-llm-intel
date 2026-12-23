@@ -73,6 +73,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     --chip-bg: #eef2f6;
     --chip-fg: #364152;
     --chip-active-bg: #0f766e;
+    --chip-active-hover-bg: #115e59;
     --chip-active-fg: #ffffff;
     --ok-bg: #ecfdf5;
     --ok-fg: #065f46;
@@ -84,6 +85,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     --warn-fg: #92400e;
     --warn-line: #f59e0b;
     --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(15, 23, 42, 0.04);
+    --shadow-popover: 0 10px 28px rgba(15, 23, 42, 0.14);
     --shadow-drawer: -8px 0 28px rgba(15, 23, 42, 0.14);
     --backdrop: rgba(15, 23, 42, 0.42);
     /* 字号标度：整数档，中文最小可读档 12px 起 */
@@ -130,6 +132,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
       --chip-bg: #1c2530;
       --chip-fg: #cbd5e1;
       --chip-active-bg: #0f766e;
+      --chip-active-hover-bg: #137f76;
       --chip-active-fg: #ffffff;
       --ok-bg: #102a25;
       --ok-fg: #6ee7b7;
@@ -141,6 +144,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
       --warn-fg: #fcd34d;
       --warn-line: #a16207;
       --shadow-card: none;
+      --shadow-popover: 0 12px 32px rgba(0, 0, 0, 0.56);
       --shadow-drawer: -8px 0 32px rgba(0, 0, 0, 0.48);
       --backdrop: rgba(0, 0, 0, 0.62);
     }
@@ -163,6 +167,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     --chip-bg: #1c2530;
     --chip-fg: #cbd5e1;
     --chip-active-bg: #0f766e;
+    --chip-active-hover-bg: #137f76;
     --chip-active-fg: #ffffff;
     --ok-bg: #102a25;
     --ok-fg: #6ee7b7;
@@ -174,6 +179,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     --warn-fg: #fcd34d;
     --warn-line: #a16207;
     --shadow-card: none;
+    --shadow-popover: 0 12px 32px rgba(0, 0, 0, 0.56);
     --shadow-drawer: -8px 0 32px rgba(0, 0, 0, 0.48);
     --backdrop: rgba(0, 0, 0, 0.62);
   }
@@ -189,7 +195,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   }
   a { color: var(--accent); text-decoration: none; }
   a:hover { color: var(--accent-hover); text-decoration: underline; }
-  .lede a, .hint a, .subscriptions p a, .qtitle, .qlinks a, .diff-more summary { text-decoration: underline; }
+  .lede a, .hint a, .subscriptions p a, .qtitle, .qlinks a { text-decoration: underline; }
   .wrap { max-width: 1160px; margin: 0 auto; padding: 0 var(--sp-20); }
   .sr-only {
     position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -229,7 +235,8 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     color: var(--fg); border-radius: var(--rd-control);
     padding: var(--sp-6) var(--sp-12); font-size: var(--fs-sm); font-weight: 500;
     font-family: inherit; line-height: 1.25; cursor: pointer; white-space: nowrap;
-    text-decoration: none;
+    text-decoration: none; touch-action: manipulation;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
   }
   .btn:hover { background: var(--card-hover); border-color: var(--accent); text-decoration: none; color: var(--fg); }
   .btn[aria-expanded="true"] {
@@ -238,7 +245,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   .btn.primary {
     background: var(--chip-active-bg); color: var(--chip-active-fg); border-color: transparent;
   }
-  .btn.primary:hover { background: var(--accent-hover); color: var(--chip-active-fg); border-color: transparent; }
+  .btn.primary:hover { background: var(--chip-active-hover-bg); color: var(--chip-active-fg); border-color: transparent; }
 
   /* 可展开的 RSS 订阅面板 */
   .subscribe {
@@ -274,7 +281,8 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     line-height: 1.2; padding: var(--sp-10) var(--sp-12);
     border: 0; background: transparent; color: var(--muted);
     border-radius: var(--rd-control) var(--rd-control) 0 0;
-    white-space: nowrap; flex: 0 0 auto;
+    white-space: nowrap; flex: 0 0 auto; touch-action: manipulation;
+    transition: background-color 140ms ease, color 140ms ease;
   }
   .tab:hover:not([aria-selected=true]) { color: var(--fg); background: var(--surface-subtle); }
   .tab[aria-selected=true] {
@@ -326,6 +334,8 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     font-size: var(--fs-sm); font-weight: 500; line-height: 1.2;
     padding: var(--sp-8) var(--sp-12); border: 0;
     background: transparent; color: var(--chip-fg); white-space: nowrap;
+    touch-action: manipulation;
+    transition: background-color 140ms ease, color 140ms ease;
   }
   .segbtn + .segbtn { border-left: 1px solid var(--line); }
   .segbtn:hover:not([aria-pressed=true]) { background: var(--card-hover); }
@@ -336,6 +346,8 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     appearance: none; cursor: pointer; font-family: inherit;
     font-size: var(--fs-sm); line-height: 1.2;
     padding: var(--sp-6) var(--sp-10); white-space: nowrap;
+    touch-action: manipulation;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
   }
   .chip:hover { border-color: var(--accent); color: var(--fg); }
   .chip[aria-pressed=true] {
@@ -379,8 +391,12 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     flex: 1 1 0; min-width: 0; overflow: hidden;
     text-overflow: ellipsis; white-space: nowrap;
   }
-  .vendor { padding: var(--sp-2) var(--sp-8); font-size: var(--fs-xs); font-weight: 500; }
-  button.vendor { appearance: none; cursor: pointer; font-family: inherit; line-height: 1.4; }
+  .vendor { padding: var(--sp-2) var(--sp-10); min-height: 26px; font-size: var(--fs-xs); font-weight: 500; }
+  button.vendor {
+    appearance: none; cursor: pointer; font-family: inherit; line-height: 1.4;
+    touch-action: manipulation;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+  }
   button.vendor:hover { border-color: var(--accent); color: var(--fg); }
   button.vendor[aria-pressed="true"] {
     background: var(--chip-active-bg); color: var(--chip-active-fg); border-color: transparent;
@@ -405,10 +421,12 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   .read-btn {
     margin-left: auto;
     appearance: none; cursor: pointer; font-family: inherit;
-    padding: var(--sp-2) var(--sp-10);
+    min-height: 26px; padding: var(--sp-2) var(--sp-10);
     font-size: var(--fs-xs); font-weight: 500; line-height: 1.5;
     background: var(--accent-soft); color: var(--accent);
     border-color: var(--accent-line); white-space: nowrap;
+    touch-action: manipulation;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
   }
   .read-btn:hover {
     background: var(--chip-active-bg); color: var(--chip-active-fg);
@@ -448,8 +466,10 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   .diff-context { color: var(--muted); }
   .diff-more { margin-top: var(--sp-4); font-size: var(--fs-sm); }
   .diff-more summary {
-    cursor: pointer; color: var(--accent); padding: var(--sp-4) 0;
+    cursor: pointer; color: var(--accent); font-weight: 500; padding: var(--sp-4) 0;
+    touch-action: manipulation;
   }
+  .diff-more summary:hover { color: var(--accent-hover); text-decoration: underline; }
   .diff-more-body {
     margin-top: var(--sp-6); display: flex; flex-direction: column; gap: var(--sp-8);
   }
@@ -585,7 +605,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
 
   .subscriptions {
     margin-top: var(--sp-24); border-top: 1px solid var(--line);
-    padding: var(--sp-20) 0 var(--sp-48); color: var(--muted); font-size: var(--fs-sm);
+    padding: var(--sp-20) 0 var(--sp-16); color: var(--muted); font-size: var(--fs-sm);
   }
   .subscriptions h2 {
     font-size: var(--fs-xs); font-weight: 600; color: var(--muted);
@@ -653,7 +673,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   }
   .reader-close:hover { color: var(--fg); border-color: var(--accent); }
   .reader-body {
-    flex: 1 1 auto; overflow-y: auto;
+    flex: 1 1 auto; overflow-y: auto; overscroll-behavior: contain;
     padding: var(--sp-24) var(--sp-32) max(var(--sp-32), env(safe-area-inset-bottom, 0px));
   }
   .reader-prose { max-width: 780px; margin: 0 auto; font-size: var(--fs-base); line-height: 1.85; }
@@ -797,6 +817,9 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   @media (max-width: 720px) {
     .reader-drawer { width: 100%; border-left: 0; }
   }
+  @media (prefers-reduced-motion: reduce) {
+    .btn, .tab, .segbtn, .chip, button.vendor, .read-btn { transition: none; }
+  }
   @media (forced-colors: active) {
     .reader-drawer { border-left: 2px solid CanvasText; box-shadow: none; }
     .reader-close, .reader-lang button, .read-btn { border-color: ButtonText; }
@@ -808,6 +831,19 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   max-width: 1160px; margin-inline: auto;
   padding-inline: max(var(--sp-20), env(safe-area-inset-left)) max(var(--sp-20), env(safe-area-inset-right));
 }
+.skip-link {
+  position: fixed; inset-block-start: var(--sp-8); inset-inline-start: var(--sp-8); z-index: 100;
+  padding: var(--sp-8) var(--sp-12); border-radius: var(--rd-control);
+  background: var(--chip-active-bg); color: var(--chip-active-fg);
+  font-size: var(--fs-sm); font-weight: 600; text-decoration: none;
+  box-shadow: var(--shadow-popover, 0 8px 24px rgba(15, 23, 42, 0.16));
+}
+.skip-link:not(:focus):not(:focus-visible) {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; box-shadow: none;
+}
+.skip-link:hover { color: var(--chip-active-fg); text-decoration: none; }
+#main-content:focus:not(:focus-visible) { outline: none; }
 .topbar, .site-footer { line-height: 1.6; }
 .topbar a, .footer-links a { text-decoration: none; }
 .footer-links a:hover { text-decoration: underline; }
@@ -825,12 +861,14 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
 .brand-link {
   display: inline-flex; align-items: center; gap: var(--sp-8);
   color: var(--fg); font-weight: 700; font-size: var(--fs-base);
-  white-space: nowrap;
+  white-space: nowrap; touch-action: manipulation;
+  transition: color 140ms ease;
 }
 .brand-link:hover { text-decoration: none; color: var(--accent); }
 .topbar .theme-btn {
-  order: 2; min-height: 38px; padding: var(--sp-6) var(--sp-10);
-  font-size: var(--fs-sm); line-height: 1.5; gap: var(--sp-6);
+  order: 2; min-height: 36px; padding: var(--sp-6) var(--sp-10);
+  font-size: var(--fs-sm); line-height: 1.4; gap: var(--sp-6);
+  touch-action: manipulation;
 }
 .nav-links {
   order: 1; margin-left: auto;
@@ -840,10 +878,13 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
 .nav-links a {
   padding: var(--sp-6) var(--sp-8); border-radius: var(--rd-control);
   font-size: var(--fs-sm); color: var(--muted); font-weight: 500;
+  touch-action: manipulation;
+  transition: background-color 140ms ease, color 140ms ease;
 }
 .nav-links a:hover { background: var(--surface-subtle); color: var(--fg); text-decoration: none; }
 .nav-links a[aria-current="page"] {
   background: var(--accent-soft); color: var(--accent); font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--accent-line);
 }
 footer.site-footer {
   margin-top: var(--sp-24); border-top: 1px solid var(--line);
@@ -853,27 +894,43 @@ footer.site-footer .footer-links {
   display: flex; flex-wrap: wrap; gap: var(--sp-8) var(--sp-16); margin-top: var(--sp-8);
 }
 @media (max-width: 1120px) {
-  .topbar-inner { gap: var(--sp-6); padding-block: var(--sp-6); }
+  .topbar-inner { gap: var(--sp-6); padding-block: var(--sp-6) var(--sp-4); }
   .topbar-head {
     display: flex; align-items: center; justify-content: space-between;
     gap: var(--sp-8); width: 100%;
   }
+  .topbar .theme-btn { min-height: 34px; padding: var(--sp-4) var(--sp-10); }
   .nav-desktop { display: none; }
-  .nav-mobile { order: 2; margin: 0; width: 100%; display: flex; align-items: center; }
+  .nav-mobile {
+    order: 2; margin: 0; width: 100%; display: flex; align-items: center; gap: var(--sp-4);
+    border-top: 1px solid var(--line); padding-top: var(--sp-4);
+  }
   .nav-mobile > a, .nav-more > summary {
-    display: inline-flex; align-items: center; min-height: 42px; padding: var(--sp-6) var(--sp-10);
+    display: inline-flex; align-items: center; min-height: 36px; padding: var(--sp-4) var(--sp-10);
+    border-radius: var(--rd-control); font-size: var(--fs-sm); touch-action: manipulation;
   }
   .nav-more { position: relative; margin-left: auto; }
-  .nav-more > summary { cursor: pointer; color: var(--fg); gap: var(--sp-4); }
+  .nav-more > summary {
+    list-style: none; cursor: pointer; color: var(--fg); font-weight: 500; gap: var(--sp-4);
+    transition: background-color 140ms ease, color 140ms ease;
+  }
   .nav-more > summary::-webkit-details-marker { display: none; }
+  .nav-more > summary:hover, .nav-more[open] > summary {
+    background: var(--surface-subtle); color: var(--fg);
+  }
+  .nav-more[open] > summary { color: var(--accent); }
+  .nav-more-caret { display: inline-block; transition: transform 150ms ease; }
+  .nav-more[open] .nav-more-caret { transform: rotate(180deg); }
   .nav-more-panel {
-    position: absolute; inset-inline-end: 0; top: 100%; display: grid;
-    min-width: 10rem; max-width: calc(100vw - 24px); max-height: 55vh; overflow: auto;
-    background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--rd-control);
-    padding: var(--sp-4); box-shadow: var(--shadow-card);
+    position: absolute; inset-inline-end: 0; top: calc(100% + var(--sp-4)); display: grid; gap: 2px;
+    min-width: 11rem; max-width: calc(100vw - 24px); max-height: 55dvh; overflow: auto;
+    overscroll-behavior: contain;
+    background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--rd-surface);
+    padding: var(--sp-6);
+    box-shadow: var(--shadow-popover, 0 10px 28px rgba(15, 23, 42, 0.14));
   }
   .nav-more:not([open]) .nav-more-panel { display: none; }
-  .nav-more-panel a { display: flex; min-height: 42px; align-items: center; }
+  .nav-more-panel a { display: flex; min-height: 40px; align-items: center; padding-inline: var(--sp-10); }
 }
 @media (max-width: 640px) {
   .site-width {
@@ -881,11 +938,19 @@ footer.site-footer .footer-links {
   }
   .footer-links a { display: inline-flex; align-items: center; min-height: 36px; }
 }
+@media (prefers-reduced-motion: reduce) {
+  .brand-link, .nav-links a, .nav-more > summary, .nav-more-caret { transition: none; }
+}
+@media (forced-colors: active) {
+  .nav-links a[aria-current="page"] { outline: 2px solid Highlight; outline-offset: -2px; }
+  .nav-more-panel { border: 2px solid CanvasText; }
+}
 </style>
 <!-- FRAME-STYLE:END -->
 </head>
 <body>
 <!-- FRAME-HEADER:BEGIN -->
+<a class="skip-link" href="#main-content">跳到正文</a>
 <header class="topbar">
   <div class="site-width topbar-inner">
     <div class="topbar-head">
@@ -904,7 +969,7 @@ footer.site-footer .footer-links {
     <nav class="nav-links nav-mobile" aria-label="站点导航">
       <a href="./" aria-current="page">动态台</a><a href="./free-api/">免费 API</a>
       <details class="nav-more">
-        <summary>更多<span aria-hidden="true">▾</span></summary>
+        <summary>更多<span class="nav-more-caret" aria-hidden="true">▾</span></summary>
         <div class="nav-more-panel"><a href="./releases/">模型发布</a><a href="./digests/">周报·月报</a><a href="./changes/">政策异动</a><a href="./vendors/">厂商情报</a><a href="./rss/">RSS 中心</a><a href="./methodology/">核查方法</a><a href="./en/">English</a><a href="https://github.com/rockbenben/free-llm-intel" target="_blank" rel="noopener noreferrer">GitHub</a></div>
       </details>
     </nav>
@@ -913,8 +978,12 @@ footer.site-footer .footer-links {
 <script>
 (function () {
   var menu = document.querySelector('.nav-more');
+  if (!menu) return;
   document.addEventListener('click', function (event) {
     if (!menu.contains(event.target)) menu.open = false;
+  });
+  menu.addEventListener('focusout', function (event) {
+    if (menu.open && event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open = false;
   });
   document.addEventListener('keydown', function (event) {
     if (menu.open && event.key === 'Escape') {
@@ -964,7 +1033,7 @@ footer.site-footer .footer-links {
             aria-controls="pane-quotas" tabindex="-1">免费额度与活动 <span class="pill tab-n" id="tab-n-quotas" hidden></span></button>
   </nav>
 
-  <main>
+  <main id="main-content" tabindex="-1">
   <div class="pane" id="pane-news" role="tabpanel" aria-labelledby="tab-news" tabindex="0">
     <div class="controls">
       <div class="row">

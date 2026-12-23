@@ -79,6 +79,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     --rd-surface: 12px;
     --rd-pill: 999px;
     --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.04);
+    --shadow-popover: 0 10px 28px rgba(15, 23, 42, 0.14);
   }
   :root[data-theme="light"] { color-scheme: light; }
   @media (prefers-color-scheme: dark) {
@@ -110,6 +111,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
       --warn-fg: #fcd34d;
       --warn-line: #a16207;
       --shadow-card: none;
+      --shadow-popover: 0 12px 32px rgba(0, 0, 0, 0.56);
     }
   }
   :root[data-theme="dark"] {
@@ -141,9 +143,10 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     --warn-fg: #fcd34d;
     --warn-line: #a16207;
     --shadow-card: none;
+    --shadow-popover: 0 12px 32px rgba(0, 0, 0, 0.56);
   }
   * { box-sizing: border-box; }
-  html { scroll-padding-top: 76px; }
+  html { scroll-padding-top: 64px; }
   body {
     margin: 0;
     background: var(--bg);
@@ -170,25 +173,27 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     color: var(--fg); border-radius: var(--rd-control);
     padding: var(--sp-6) var(--sp-12); font-size: var(--fs-sm); font-weight: 500;
     font-family: inherit; line-height: 1.25; cursor: pointer; white-space: nowrap;
-    text-decoration: none;
+    text-decoration: none; touch-action: manipulation;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
   }
   .btn:hover { background: var(--card-hover); border-color: var(--accent); text-decoration: none; color: var(--fg); }
   .icon { width: 15px; height: 15px; flex: 0 0 auto; }
 
-  /* 顶部精简导航条：单行贴顶，总高远小于 12% 视口 */
+  /* 顶部精简工具条：次级底色区分全站顶栏，滚过顶栏后吸顶 */
   .page-tools {
     position: sticky; top: 0; z-index: 9;
-    background: var(--surface); border-bottom: 1px solid var(--line);
+    background: var(--surface-subtle); border-bottom: 1px solid var(--line);
   }
   .tools-inner {
     max-width: 1160px; margin: 0 auto;
-    padding: var(--sp-10) max(var(--sp-20), env(safe-area-inset-right, 0px)) var(--sp-10) max(var(--sp-20), env(safe-area-inset-left, 0px));
+    padding: var(--sp-8) max(var(--sp-20), env(safe-area-inset-right, 0px)) var(--sp-8) max(var(--sp-20), env(safe-area-inset-left, 0px));
     display: flex; align-items: center; justify-content: space-between; gap: var(--sp-8);
   }
   .back-link {
     display: inline-flex; align-items: center; gap: var(--sp-6);
     color: var(--muted); font-size: var(--fs-sm); font-weight: 500;
     white-space: nowrap; flex: 0 0 auto; padding: var(--sp-4) 0;
+    touch-action: manipulation; transition: color 140ms ease;
   }
   .back-link:hover { color: var(--accent); text-decoration: none; }
   .tools-actions {
@@ -199,7 +204,8 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     border: 1px solid var(--line-strong); background: var(--card); color: var(--accent);
     border-radius: var(--rd-control); padding: var(--sp-6) var(--sp-12);
     font-size: var(--fs-sm); font-weight: 500; line-height: 1.25;
-    text-decoration: none; white-space: nowrap;
+    text-decoration: none; white-space: nowrap; touch-action: manipulation;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
   }
   .orig-link:hover {
     background: var(--card-hover); border-color: var(--accent);
@@ -239,7 +245,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     padding: var(--sp-40) var(--sp-48) var(--sp-48);
   }
   .article-toc {
-    position: sticky; top: 76px; max-height: calc(100dvh - 104px);
+    position: sticky; top: 68px; max-height: calc(100dvh - 96px);
     overflow-y: auto; overscroll-behavior: contain;
     padding: var(--sp-16); background: var(--surface);
     border: 1px solid var(--line); border-radius: var(--rd-surface);
@@ -468,6 +474,9 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     .orig-link { min-height: 36px; padding: var(--sp-6) var(--sp-10); }
     .vendor-pill { min-height: 30px; padding: var(--sp-4) var(--sp-10); }
   }
+  @media (prefers-reduced-motion: reduce) {
+    .btn, .back-link, .orig-link { transition: none; }
+  }
   @media (forced-colors: active) {
     .article-card { border: 2px solid CanvasText; }
     .reader-lang button, .btn { border-color: ButtonText; }
@@ -479,6 +488,19 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   max-width: 1160px; margin-inline: auto;
   padding-inline: max(var(--sp-20), env(safe-area-inset-left)) max(var(--sp-20), env(safe-area-inset-right));
 }
+.skip-link {
+  position: fixed; inset-block-start: var(--sp-8); inset-inline-start: var(--sp-8); z-index: 100;
+  padding: var(--sp-8) var(--sp-12); border-radius: var(--rd-control);
+  background: var(--chip-active-bg); color: var(--chip-active-fg);
+  font-size: var(--fs-sm); font-weight: 600; text-decoration: none;
+  box-shadow: var(--shadow-popover, 0 8px 24px rgba(15, 23, 42, 0.16));
+}
+.skip-link:not(:focus):not(:focus-visible) {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; box-shadow: none;
+}
+.skip-link:hover { color: var(--chip-active-fg); text-decoration: none; }
+#main-content:focus:not(:focus-visible) { outline: none; }
 .topbar, .site-footer { line-height: 1.6; }
 .topbar a, .footer-links a { text-decoration: none; }
 .footer-links a:hover { text-decoration: underline; }
@@ -496,12 +518,14 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
 .brand-link {
   display: inline-flex; align-items: center; gap: var(--sp-8);
   color: var(--fg); font-weight: 700; font-size: var(--fs-base);
-  white-space: nowrap;
+  white-space: nowrap; touch-action: manipulation;
+  transition: color 140ms ease;
 }
 .brand-link:hover { text-decoration: none; color: var(--accent); }
 .topbar .theme-btn {
-  order: 2; min-height: 38px; padding: var(--sp-6) var(--sp-10);
-  font-size: var(--fs-sm); line-height: 1.5; gap: var(--sp-6);
+  order: 2; min-height: 36px; padding: var(--sp-6) var(--sp-10);
+  font-size: var(--fs-sm); line-height: 1.4; gap: var(--sp-6);
+  touch-action: manipulation;
 }
 .nav-links {
   order: 1; margin-left: auto;
@@ -511,10 +535,13 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
 .nav-links a {
   padding: var(--sp-6) var(--sp-8); border-radius: var(--rd-control);
   font-size: var(--fs-sm); color: var(--muted); font-weight: 500;
+  touch-action: manipulation;
+  transition: background-color 140ms ease, color 140ms ease;
 }
 .nav-links a:hover { background: var(--surface-subtle); color: var(--fg); text-decoration: none; }
 .nav-links a[aria-current="page"] {
   background: var(--accent-soft); color: var(--accent); font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--accent-line);
 }
 footer.site-footer {
   margin-top: var(--sp-24); border-top: 1px solid var(--line);
@@ -524,27 +551,43 @@ footer.site-footer .footer-links {
   display: flex; flex-wrap: wrap; gap: var(--sp-8) var(--sp-16); margin-top: var(--sp-8);
 }
 @media (max-width: 1120px) {
-  .topbar-inner { gap: var(--sp-6); padding-block: var(--sp-6); }
+  .topbar-inner { gap: var(--sp-6); padding-block: var(--sp-6) var(--sp-4); }
   .topbar-head {
     display: flex; align-items: center; justify-content: space-between;
     gap: var(--sp-8); width: 100%;
   }
+  .topbar .theme-btn { min-height: 34px; padding: var(--sp-4) var(--sp-10); }
   .nav-desktop { display: none; }
-  .nav-mobile { order: 2; margin: 0; width: 100%; display: flex; align-items: center; }
+  .nav-mobile {
+    order: 2; margin: 0; width: 100%; display: flex; align-items: center; gap: var(--sp-4);
+    border-top: 1px solid var(--line); padding-top: var(--sp-4);
+  }
   .nav-mobile > a, .nav-more > summary {
-    display: inline-flex; align-items: center; min-height: 42px; padding: var(--sp-6) var(--sp-10);
+    display: inline-flex; align-items: center; min-height: 36px; padding: var(--sp-4) var(--sp-10);
+    border-radius: var(--rd-control); font-size: var(--fs-sm); touch-action: manipulation;
   }
   .nav-more { position: relative; margin-left: auto; }
-  .nav-more > summary { cursor: pointer; color: var(--fg); gap: var(--sp-4); }
+  .nav-more > summary {
+    list-style: none; cursor: pointer; color: var(--fg); font-weight: 500; gap: var(--sp-4);
+    transition: background-color 140ms ease, color 140ms ease;
+  }
   .nav-more > summary::-webkit-details-marker { display: none; }
+  .nav-more > summary:hover, .nav-more[open] > summary {
+    background: var(--surface-subtle); color: var(--fg);
+  }
+  .nav-more[open] > summary { color: var(--accent); }
+  .nav-more-caret { display: inline-block; transition: transform 150ms ease; }
+  .nav-more[open] .nav-more-caret { transform: rotate(180deg); }
   .nav-more-panel {
-    position: absolute; inset-inline-end: 0; top: 100%; display: grid;
-    min-width: 10rem; max-width: calc(100vw - 24px); max-height: 55vh; overflow: auto;
-    background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--rd-control);
-    padding: var(--sp-4); box-shadow: var(--shadow-card);
+    position: absolute; inset-inline-end: 0; top: calc(100% + var(--sp-4)); display: grid; gap: 2px;
+    min-width: 11rem; max-width: calc(100vw - 24px); max-height: 55dvh; overflow: auto;
+    overscroll-behavior: contain;
+    background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--rd-surface);
+    padding: var(--sp-6);
+    box-shadow: var(--shadow-popover, 0 10px 28px rgba(15, 23, 42, 0.14));
   }
   .nav-more:not([open]) .nav-more-panel { display: none; }
-  .nav-more-panel a { display: flex; min-height: 42px; align-items: center; }
+  .nav-more-panel a { display: flex; min-height: 40px; align-items: center; padding-inline: var(--sp-10); }
 }
 @media (max-width: 640px) {
   .site-width {
@@ -552,11 +595,19 @@ footer.site-footer .footer-links {
   }
   .footer-links a { display: inline-flex; align-items: center; min-height: 36px; }
 }
+@media (prefers-reduced-motion: reduce) {
+  .brand-link, .nav-links a, .nav-more > summary, .nav-more-caret { transition: none; }
+}
+@media (forced-colors: active) {
+  .nav-links a[aria-current="page"] { outline: 2px solid Highlight; outline-offset: -2px; }
+  .nav-more-panel { border: 2px solid CanvasText; }
+}
 </style>
 <!-- FRAME-STYLE:END -->
 </head>
 <body>
 <!-- FRAME-HEADER:BEGIN -->
+<a class="skip-link" href="#main-content">跳到正文</a>
 <header class="topbar">
   <div class="site-width topbar-inner">
     <div class="topbar-head">
@@ -575,7 +626,7 @@ footer.site-footer .footer-links {
     <nav class="nav-links nav-mobile" aria-label="站点导航">
       <a href="./" aria-current="page">动态台</a><a href="./free-api/">免费 API</a>
       <details class="nav-more">
-        <summary>更多<span aria-hidden="true">▾</span></summary>
+        <summary>更多<span class="nav-more-caret" aria-hidden="true">▾</span></summary>
         <div class="nav-more-panel"><a href="./releases/">模型发布</a><a href="./digests/">周报·月报</a><a href="./changes/">政策异动</a><a href="./vendors/">厂商情报</a><a href="./rss/">RSS 中心</a><a href="./methodology/">核查方法</a><a href="./en/">English</a><a href="https://github.com/rockbenben/free-llm-intel" target="_blank" rel="noopener noreferrer">GitHub</a></div>
       </details>
     </nav>
@@ -584,8 +635,12 @@ footer.site-footer .footer-links {
 <script>
 (function () {
   var menu = document.querySelector('.nav-more');
+  if (!menu) return;
   document.addEventListener('click', function (event) {
     if (!menu.contains(event.target)) menu.open = false;
+  });
+  menu.addEventListener('focusout', function (event) {
+    if (menu.open && event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open = false;
   });
   document.addEventListener('keydown', function (event) {
     if (menu.open && event.key === 'Escape') {
@@ -610,7 +665,7 @@ footer.site-footer .footer-links {
   </div>
 </div>
 
-<main class="wrap">
+<main class="wrap" id="main-content" tabindex="-1">
   <div class="reader-layout" id="reader-layout">
     <article class="article-card" aria-labelledby="article-title">
       <header class="article-head">
@@ -1326,11 +1381,20 @@ var FLI_READ = (function () {
     }
     if (!titleText) titleText = '文章全文';
 
-    // 页头已有独立 H1，去掉正文首行同名重复 H1
-    var firstEl = wrap.firstElementChild;
-    if (firstEl && firstEl.tagName === 'H1' &&
-        firstEl.textContent.trim().toLowerCase() === titleText.toLowerCase()) {
-      firstEl.remove();
+    // 页头已有独立 H1，去掉正文顶部同名重复 H1（含前面有日期/栏目短行时）
+    function normTitle(s) {
+      return String(s || '').toLowerCase().replace(/[\s\u200b-\u200d\ufeff.,:;!?，。：；！？·\-—–'"“”‘’()（）[\]【】]+/g, '');
+    }
+    var targetNorm = normTitle(titleText);
+    var child = wrap.firstElementChild;
+    for (var depth = 0; child && depth < 4; depth++) {
+      var next = child.nextElementSibling;
+      if (child.tagName === 'H1') {
+        if (normTitle(child.textContent) === targetNorm) child.remove();
+        break;
+      }
+      if (child.tagName !== 'P' || (child.textContent || '').trim().length > 120) break;
+      child = next;
     }
 
     state.currentTitle = titleText;
