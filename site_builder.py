@@ -1420,6 +1420,11 @@ def _render_digests_pages(
             canonical = _abs_url(site_base, rel_path)
             raw_md = _FRONTMATTER_RE.sub("", issue.get("markdown") or "", count=1).lstrip()
             body_rendered = _markdown_to_html(issue.get("markdown") or "", skip_first_h1=True)
+            if kind == "monthly":
+                body_rendered = re.sub(
+                    r"<h2>(附录：[^<]+)</h2>([\s\S]*?)(?=<h2>|<p>订阅：|$)",
+                    r'<details class="digest-appendix"><summary>\1</summary>\2</details>',
+                    body_rendered)
 
             prev_issue = group[idx + 1] if idx + 1 < len(group) else None
             next_issue = group[idx - 1] if idx > 0 else None

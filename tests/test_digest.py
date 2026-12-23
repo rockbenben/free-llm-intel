@@ -434,6 +434,9 @@ class TestWeeklyMonthlyDigest(unittest.TestCase):
         entries = [dict(kind=kind, period=period, curator="agent", model="agent",
                         summary=summary, selected=[pick])
                    for kind, period in (("weekly", "2026-W50"), ("monthly", "2026-12"))]
+        entries[1]["monthly_analysis"] = [
+            {"topic": "下月关注", "insight": "下月继续关注实际商用授权的变化，并检查各版本的再分发许可证与上线流程。",
+             "refs": [url]}]
         for entry in entries:
             _, errors = c.apply_digest_curations(self.root, entry, intel, "", [], today=today)
             self.assertEqual(errors, [])
@@ -548,6 +551,36 @@ class TestWeeklyMonthlyDigest(unittest.TestCase):
                 kind=kind, period="2026-12" if kind == "monthly" else "2026-W50",
                 limit=packet["limit"], per_vendor=packet["per_vendor"])
             self.assertTrue(any("单厂商上限" in error for error in errors), errors)
+
+    def test_monthly_evidence_and_continuous_net_change(self):
+        c = crawler_llm_intel
+        rows = [{"vendor_id": "demo", "brand": "Demo", "date": "2026-11-01",
+                 "diffs": [("free_quota", "10 → 20"), ("validity", "A → B")],
+                 "ref": "change:demo:2026-11-01"},
+                {"vendor_id": "demo", "brand": "Demo", "date": "2026-11-27",
+                 "diffs": [("free_quota", "20 → 30"), ("validity", "C → D")],
+                 "ref": "change:demo:2026-11-27"}]
+        group, = c._digest_monthly_changes(rows)
+        self.assertEqual(group["net"]["free_quota"], {"before": "10", "after": "30", "unchanged": False})
+        self.assertNotIn("validity", group["net"])
+        data = {"summary": "本月两条额度记录明确说明免费用量发生变化，下月应继续检验实际账户中的额度和消费情况。",
+                "selected": [], "monthly_analysis": [
+                    {"topic": "额度与成本", "insight": "本月同一字段连续调整，月初前值为十、月末后值为三十，不把中间额度继续当作现行权益。",
+                     "refs": [rows[0]["ref"], rows[1]["ref"]]},
+                    {"topic": "下月关注", "insight": "使用实际账户核对额度变化何时生效，不从台账记录推断未明确的领取条件。",
+                     "refs": [rows[1]["ref"]]}]}
+        kwargs = dict(kind="monthly", period="2026-11", limit=8, per_vendor=2,
+                      require_monthly_analysis=True)
+        self.assertFalse(c.validate_digest_curation(data, rows, [], [], **kwargs)[1])
+        url = "https://demo.test/releases#same-anchor"
+        facts = c._digest_monthly_evidence(rows, [{"url": url, "title": "Official release"}],
+                                           [{"url": url, "title": "Different candidate"}])
+        self.assertEqual(facts[url][1]["title"], "Official release")
+
+        data["monthly_analysis"][0]["refs"].append("change:fake:2026-11-01")
+        self.assertTrue(c.validate_digest_curation(data, rows, [], [], **kwargs)[1])
+        same_day = [rows[0], dict(rows[1], date=rows[0]["date"])]
+        self.assertNotIn("free_quota", c._digest_monthly_changes(same_day)[0]["net"])
 
     def test_curation_length_boundaries(self):
         candidate = {"url": "https://demo.test/tool", "vendor_id": "demo"}
@@ -875,6 +908,9 @@ class TestDigestTagConsistency(unittest.TestCase):
                                   "reason": "在相同任务下对照端点的耗时与完成率，作为选型依据。"}]}
         w = edition("weekly", "2026-W50", "实测")
         m = edition("monthly", "2026-12", "工具")
+        m["monthly_analysis"] = [
+            {"topic": "下月关注", "insight": "下月继续用同一任务衡量端点的延迟和质量，并在实际迁移前核对稳定性。",
+             "refs": [url]}]
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             self.assertEqual(c.apply_digest_curations(root, w, intel, "", [], today=day),

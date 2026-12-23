@@ -8680,6 +8680,11 @@ def _digest_changes_for(changelog_text: str, start: str, end: str,
         item["brand"] = _digest_vendor_name(vid, e.get("brand", ""), intel_by_id)
         item["ref"] = f"change:{vid}:{day}"
         rows.append(item)
+    ref_counts = Counter(e["ref"] for e in rows)
+    for e in rows:
+        if ref_counts[e["ref"]] > 1:
+            key = json.dumps([e["summary"], e.get("diffs") or []], ensure_ascii=False, sort_keys=True)
+            e["ref"] += ":" + fulltext.url_hash(key)
     rows.sort(key=lambda e: (e["date"], _digest_change_priority(e), e.get("vendor_id", "")),
               reverse=True)
     return rows
@@ -8702,6 +8707,40 @@ def _digest_changes_preview(rows: list[dict], *, limit: int = DIGEST_CHANGES_LIM
 
     # 较旧的同厂商变化放完整记录，避免读者把被替换的价格或政策当作两种现行选项。
     return sorted(latest, key=priority, reverse=True)[:limit]
+
+
+def _digest_monthly_changes(rows: list[dict]) -> list[dict]:
+    """Group each vendor's history; derive net endpoints only for continuous field chains."""
+    groups: dict[str, list[dict]] = {}
+    for row in sorted(rows, key=lambda e: e["date"]):
+        groups.setdefault(row["vendor_id"], []).append(row)
+    result = []
+    for vendor, events in groups.items():
+        fields: dict[str, list[tuple[str, str, str] | None]] = {}
+        for event in events:
+            for field, diff in event.get("diffs") or []:
+                parts = diff.split(" → ", 1)
+                fields.setdefault(field, []).append((event["date"], *parts) if len(parts) == 2 else None)
+        net = {}
+        for field, steps in fields.items():
+            if (len(steps) >= 2 and all(steps)
+                    and len({step[0] for step in steps}) == len(steps)
+                    and all(a[2].strip() == b[1].strip() for a, b in zip(steps, steps[1:]))):
+                net[field] = {"before": steps[0][1], "after": steps[-1][2],
+                              "unchanged": steps[0][1].strip() == steps[-1][2].strip()}
+        result.append({"vendor_id": vendor, "brand": events[-1]["brand"],
+                       "events": events, "net": net})
+    return sorted(result, key=lambda g: (-len(g["events"]), g["vendor_id"]))
+
+
+def _digest_monthly_evidence(changes, releases, candidates):
+    """Only period-local, known facts are eligible evidence."""
+    result = {e["ref"]: ("change", e) for e in changes}
+    for kind, rows in (("article", candidates), ("release", releases)):
+        for row in rows:
+            if row.get("url"):
+                result[row["url"]] = (kind, row)
+    return result
 
 
 def _digest_site_url(site_base: str, path: str) -> str:
@@ -9003,6 +9042,7 @@ def validate_digest_curation(
     default_model: str = "agent",
     today_str: str = "",
     allow_legacy: bool = False,
+    require_monthly_analysis: bool = False,
 ) -> tuple[dict | None, list[str]]:
     """严格校验周报/月报策展输出，拦截幻觉引用、越权 URL、非法标签与超限选文。"""
     errors: list[str] = []
@@ -9128,6 +9168,34 @@ def validate_digest_curation(
         vendor_counts[cand["vendor_id"]] += 1
         clean_selected.append({"tag": tag, "url": cand["url"], "reason": reason})
 
+    monthly_analysis = []
+    if kind == "monthly" and (require_monthly_analysis or data.get("monthly_analysis") is not None):
+        evidence = _digest_monthly_evidence(changes, releases, candidates)
+        raw = data.get("monthly_analysis")
+        if not isinstance(raw, list) or (has_content and not raw) or len(raw) > 4:
+            errors.append("月报 monthly_analysis 必须是 1~4 个有证据的独立主题")
+        else:
+            topics = set()
+            for item in raw:
+                if not isinstance(item, dict):
+                    errors.append("月报主题必须是对象")
+                    continue
+                topic = str(item.get("topic") or "").strip()
+                insight = re.sub(r"\\s+", " ", str(item.get("insight") or "")).strip()
+                refs = item.get("refs")
+                if (topic not in {"额度与成本", "模型与能力", "工程趋势", "下月关注"}
+                        or topic in topics or not 25 <= len(insight) <= 240
+                        or not isinstance(refs, list) or not 1 <= len(refs) <= 6
+                        or any(not isinstance(ref, str) or ref not in evidence for ref in refs)):
+                    errors.append(f"月报主题 {topic!r} 内容或证据不合规")
+                    continue
+                topics.add(topic)
+                monthly_analysis.append({"topic": topic, "insight": insight, "refs": list(dict.fromkeys(refs))})
+            if has_content and "下月关注" not in topics:
+                errors.append("月报缺少基于本月证据的下月关注")
+    elif kind == "weekly" and data.get("monthly_analysis"):
+        errors.append("周报不得使用月度分析结构")
+
     if errors:
         return None, errors
 
@@ -9145,6 +9213,7 @@ def validate_digest_curation(
         "curated_at": curated_at,
         "summary": summary,
         "selected": clean_selected,
+        **({"monthly_analysis": monthly_analysis} if monthly_analysis else {}),
     }, []
 
 
@@ -9197,46 +9266,64 @@ def _digest_render_md(issue: dict, site_base: str) -> str:
     if curated and summary_text:
         lines += ["## 本周要点" if kind == "weekly" else "## 本月要点", "", summary_text, ""]
 
-    if issue["changes"]:
+    def change_md(e):
+        vid = e.get("vendor_id", "")
+        anchor = (issue.get("anchors") or {}).get(vid, "")
+        if site_base and vid:
+            link = _digest_site_url(site_base, f"vendors/{vid}/")
+        elif anchor:
+            link = f"{REPO_URL}#{anchor}"
+        else:
+            link = _digest_site_url(site_base, "?tab=quotas")
+        summary = _digest_policy_copy(e.get("summary") or "")
+        return (f"- **{e['date']} · {e.get('brand', '')}**：{summary}"
+                f" [厂商档案]({_digest_url(link)})")
+
+    def release_md(r):
+        # 公告标题已写明的型号不再抄一遍。
+        title_lower = r["title"].casefold()
+        models = " / ".join(m for m in r["models"] if m.casefold() not in title_lower)
+        suffix = f"（{_digest_link_text(models)}）" if models else ""
+        row = (f"- **{r['date']} · {r['brand']}**："
+               f"{_digest_md_link(r['title'], _digest_url(r['url']))}{suffix}")
+        reader = _digest_reader_links(issue["root"], r["vendor_id"], r["url"], site_base)
+        if reader:
+            row += f" · {' · '.join(reader)}"
+        return row
+
+    if kind == "monthly" and issue.get("monthly_analysis"):
+        lines += ["## 月度趋势与决策", ""]
+        evidence = _digest_monthly_evidence(issue["changes"], issue["releases"], issue.get("candidates", []))
+        for item in issue["monthly_analysis"]:
+            refs = []
+            for ref in item["refs"]:
+                source = evidence.get(ref)
+                if not source:
+                    continue
+                source_kind, row = source
+                if source_kind == "change":
+                    label = f"{row['date']} {row['brand']}"
+                    url = f"{REPO_URL}/blob/main/{CHANGELOG_MD}#{row['date']}"
+                else:
+                    label, url = row["title"], row["url"]
+                refs.append(_digest_md_link(label, _digest_url(url)))
+            lines += [f"### {item['topic']}", "", item["insight"], "",
+                      "依据：" + " · ".join(refs), ""]
+    if issue["changes"] and kind == "weekly":
         heading = "## 额度与政策变化"
         if counts["shown_changes"] < counts["changes"]:
             heading += f"（{counts['shown_changes']} / {counts['changes']} 条）"
         lines += [heading, ""]
 
-        def change_md(e):
-            vid = e.get("vendor_id", "")
-            anchor = (issue.get("anchors") or {}).get(vid, "")
-            if site_base and vid:
-                link = _digest_site_url(site_base, f"vendors/{vid}/")
-            elif anchor:
-                link = f"{REPO_URL}#{anchor}"
-            else:
-                link = _digest_site_url(site_base, "?tab=quotas")
-            summary = _digest_policy_copy(e.get("summary") or "")
-            return (f"- **{e['date']} · {e.get('brand', '')}**：{summary}"
-                    f" [厂商档案]({_digest_url(link)})")
-
         shown_changes = issue["shown_changes"]
         lines.extend(change_md(e) for e in shown_changes)
         lines.append("")
 
-    if issue["releases"]:
+    if issue["releases"] and kind == "weekly":
         heading = "## 原厂新模型发布"
         if counts["shown_releases"] < counts["releases"]:
             heading += f"（{counts['shown_releases']} / {counts['releases']} 条）"
         lines += [heading, ""]
-
-        def release_md(r):
-            # 公告标题已写明的型号不再抄一遍。
-            title_lower = r["title"].casefold()
-            models = " / ".join(m for m in r["models"] if m.casefold() not in title_lower)
-            suffix = f"（{_digest_link_text(models)}）" if models else ""
-            row = (f"- **{r['date']} · {r['brand']}**："
-                   f"{_digest_md_link(r['title'], _digest_url(r['url']))}{suffix}")
-            reader = _digest_reader_links(issue["root"], r["vendor_id"], r["url"], site_base)
-            if reader:
-                row += f" · {' · '.join(reader)}"
-            return row
 
         lines.extend(release_md(r) for r in issue["shown_releases"])
         lines.append("")
@@ -9256,17 +9343,30 @@ def _digest_render_md(issue: dict, site_base: str) -> str:
             lines.append(row)
         lines.append("")
 
-    shown_ids = {id(e) for e in issue["shown_changes"]}
-    remaining_changes = [e for e in issue["changes"] if id(e) not in shown_ids]
-    if remaining_changes:
-        lines += ["## 其他额度与政策记录", "", "部分方案后来已有调整。", ""]
-        lines.extend(change_md(e) for e in remaining_changes)
-        lines.append("")
-    remaining_releases = issue["releases"][len(issue["shown_releases"]):]
-    if remaining_releases:
-        lines += ["## 其他原厂发布公告", ""]
-        lines.extend(release_md(r) for r in remaining_releases)
-        lines.append("")
+    if kind == "monthly":
+        if issue["changes"]:
+            lines += ["## 附录：月内额度与政策记录（按厂商）", "",
+                      "保留公告顺序与原始变化；同一字段有后续调整时，不把旧值当作期末状态。", ""]
+            for group in _digest_monthly_changes(issue["changes"]):
+                lines += [f"### {group['brand']}（{len(group['events'])} 条）", ""]
+                lines.extend(change_md(e) for e in group["events"])
+                lines.append("")
+        if issue["releases"]:
+            lines += ["## 附录：原厂模型发布记录", ""]
+            lines.extend(release_md(r) for r in issue["releases"])
+            lines.append("")
+    else:
+        shown_ids = {id(e) for e in issue["shown_changes"]}
+        remaining_changes = [e for e in issue["changes"] if id(e) not in shown_ids]
+        if remaining_changes:
+            lines += ["## 其他额度与政策记录", "", "部分方案后来已有调整。", ""]
+            lines.extend(change_md(e) for e in remaining_changes)
+            lines.append("")
+        remaining_releases = issue["releases"][len(issue["shown_releases"]):]
+        if remaining_releases:
+            lines += ["## 其他原厂发布公告", ""]
+            lines.extend(release_md(r) for r in remaining_releases)
+            lines.append("")
 
     lines += [
         f"订阅：[周报 RSS]({_digest_url(_digest_site_url(site_base, 'feeds/llm-weekly.xml'))})"
@@ -9402,7 +9502,11 @@ def write_digests(root: Path, intel_list: list[VendorIntel], changelog_text: str
         raw_cur = curations.get(ckey)
         is_legacy = raw_cur is not None and not _is_v2_curation(raw_cur)
         picks = raw_cur.get("selected") if raw_cur and not is_legacy else None
-        frozen_keys = frozenset(_article_key(str(item.get("url") or "")) for item in picks or [])
+        evidence_refs = [ref for theme in (raw_cur or {}).get("monthly_analysis", []) or []
+                         if isinstance(theme, dict) for ref in theme.get("refs", []) or []
+                         if isinstance(ref, str) and ref.startswith(("http://", "https://"))]
+        frozen_keys = frozenset([_article_key(str(item.get("url") or "")) for item in picks or []]
+                                + [_article_key(ref) for ref in evidence_refs])
         bundle = _digest_collect_period_inputs(
             root, intel_list, changelog_text, releases, p,
             site_base=site_base, today_s=today_s,
@@ -9466,8 +9570,8 @@ def write_digests(root: Path, intel_list: list[VendorIntel], changelog_text: str
         title = (f"{period.split('-')[0]} 年第 {int(period.split('-W')[1])} 周 LLM 情报周报"
                  if p["kind"] == "weekly" else
                  f"{period.split('-')[0]} 年 {int(period.split('-')[1])} 月 LLM 情报月报")
-        shown_changes = _digest_changes_preview(changes)
-        shown_releases = rel[:DIGEST_RELEASES_LIMIT]
+        shown_changes = _digest_changes_preview(changes) if p["kind"] == "weekly" else []
+        shown_releases = rel[:DIGEST_RELEASES_LIMIT] if p["kind"] == "weekly" else []
         counts = {"changes": len(changes), "releases": len(rel),
                   "shown_changes": len(shown_changes), "shown_releases": len(shown_releases),
                   "articles": total, "selected": len(selected)}
@@ -9476,6 +9580,8 @@ def write_digests(root: Path, intel_list: list[VendorIntel], changelog_text: str
             "start": p["start"], "end": p["end"], "updated": updated,
             "status": status, "curator": curator, "curated_model": curated_model,
             "summary_text": summary_text, "legacy_curation": is_legacy,
+            "monthly_analysis": (validated_cur or {}).get("monthly_analysis", []),
+            "candidates": candidates,
             "changes": changes, "releases": rel,
             "shown_changes": shown_changes,
             "shown_releases": shown_releases,
@@ -9645,6 +9751,14 @@ def build_digest_packet(root: Path, intel_list: list[VendorIntel], changelog_tex
     published = _digest_published_tags(load_digest_curations(root / DIGEST_CURATIONS_FILE),
                                       except_period=ckey)
     packet_cands: list[dict] = []
+    weekly_picks = set()
+    if period_spec["kind"] == "monthly":
+        for key, edition in load_digest_curations(root / DIGEST_CURATIONS_FILE).items():
+            if not key.startswith("weekly:"):
+                continue
+            week = _parse_period_spec("weekly", edition.get("period", ""))
+            if week and week["start"] <= period_spec["end"] and week["end"] >= period_spec["start"]:
+                weekly_picks.update(_article_key(item["url"]) for item in edition.get("selected", []) if item.get("url"))
     for a in _digest_packet_candidates(bundle["candidates"]):
         row = {
             "date": a["date"],
@@ -9660,6 +9774,8 @@ def build_digest_packet(root: Path, intel_list: list[VendorIntel], changelog_tex
             row["published_tag"] = next(iter(prior))
         if "decision" in a:
             row["decision"] = a["decision"]
+        if period_spec["kind"] == "monthly":
+            row["already_in_weekly"] = _article_key(row["url"]) in weekly_picks
         packet_cands.append(row)
     return {
         "kind": period_spec["kind"],
@@ -9693,6 +9809,13 @@ def build_digest_packet(root: Path, intel_list: list[VendorIntel], changelog_tex
             for r in bundle["releases"]
         ],
         "candidates": packet_cands,
+        **({"monthly_change_groups": [
+            {"vendor_id": g["vendor_id"], "brand": g["brand"],
+             "refs": [e["ref"] for e in g["events"]],
+             "net": {field: values for field, values in g["net"].items()
+                     if len(values["before"]) + len(values["after"]) <= 1200}}
+            for g in _digest_monthly_changes(bundle["changes"])]}
+           if period_spec["kind"] == "monthly" else {}),
         "_bundle": bundle,
     }
 
@@ -9730,8 +9853,13 @@ def apply_digest_curations(root: Path, payload: dict, intel_list: list[VendorInt
             continue
         # 编辑旧报时只为同一期已有选文保留评分豁免；日期与发布去重仍照常校验。
         old_picks = (curations.get(f"{kind}:{period}", {}).get("selected") or []) if keep_frozen else []
-        frozen_keys = frozenset(_article_key(x["url"]) for x in old_picks
-                                if isinstance(x, dict) and isinstance(x.get("url"), str) and x["url"])
+        prior = curations.get(f"{kind}:{period}", {}) if keep_frozen else {}
+        old_refs = [ref for theme in prior.get("monthly_analysis", []) or []
+                    if isinstance(theme, dict) for ref in theme.get("refs", []) or []
+                    if isinstance(ref, str) and ref.startswith(("http://", "https://"))]
+        frozen_keys = frozenset([_article_key(x["url"]) for x in old_picks
+                                if isinstance(x, dict) and isinstance(x.get("url"), str) and x["url"]]
+                                + [_article_key(ref) for ref in old_refs])
         bundle = _digest_collect_period_inputs(
             root, intel_list, changelog_text, releases, spec, today_s=today_s,
             frozen_keys=frozen_keys)
@@ -9741,7 +9869,7 @@ def apply_digest_curations(root: Path, payload: dict, intel_list: list[VendorInt
             limit=bundle["limit"], per_vendor=bundle["per_vendor"],
             default_curator=str(item.get("curator") or "agent"),
             default_model=str(item.get("model") or "agent"),
-            today_str=today_s)
+            today_str=today_s, require_monthly_analysis=kind == "monthly")
         if errs or cleaned is None:
             errors.extend(f"{kind}:{period}: {e}" for e in errs)
             continue
@@ -9774,7 +9902,8 @@ def curate_digests_with_llm(root: Path, intel_list: list[VendorIntel],
     todo: list[dict] = []
     for p in digest_periods(today):
         ckey = f"{p['kind']}:{p['period']}"
-        if ckey in curations and ckey not in force and p["period"] not in force:
+        if (ckey in curations and ckey not in force and p["period"] not in force
+                and (p["kind"] == "weekly" or curations[ckey].get("monthly_analysis"))):
             continue
         todo.append(p)
     if not todo:
@@ -9828,7 +9957,8 @@ def curate_digests_with_llm(root: Path, intel_list: list[VendorIntel],
             parsed, bundle["changes"], bundle["releases"], bundle["candidates"],
             kind=p["kind"], period=p["period"],
             limit=bundle["limit"], per_vendor=bundle["per_vendor"],
-            default_curator="llm", default_model=model or backend, today_str=today_s)
+            default_curator="llm", default_model=model or backend, today_str=today_s,
+            require_monthly_analysis=p["kind"] == "monthly")
         if errs or cleaned is None:
             failed += 1
             print(f"  [ai-digests] {ckey} 校验未通过：{'; '.join(errs)}", file=sys.stderr)
@@ -10933,7 +11063,7 @@ def _cmd_digest_packet(args, root) -> int:
         pending_rows = []
         for p in _digest_target_periods(root, today_d, curations):
             ckey = f"{p['kind']}:{p['period']}"
-            if _is_v2_curation(curations.get(ckey)):
+            if _is_v2_curation(curations.get(ckey)) and (p["kind"] == "weekly" or curations[ckey].get("monthly_analysis")):
                 continue
             pkt = build_digest_packet(root, intel_list, changelog_text, releases, p, today=today_d)
             pkt.pop("_bundle", None)

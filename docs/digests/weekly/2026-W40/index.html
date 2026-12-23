@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0e1319" media="(prefers-color-scheme: dark)">
 <title>2026 年第 40 周 LLM 情报周报 · free-llm-intel</title>
-<meta name="description" content="Together 的 Tev1 4B 输出免费，但输入仍计费，平台也有充值门槛。Anthropic 把 Sonnet 5 移到旧版列表；用固定模型 ID 的应用，可以先试 Sonnet 5.5 是否兼容。检索和语音需求再分别看 Embed 5 与 Mercury Voice。">
+<meta name="description" content="固定 Anthropic Sonnet 5 型号的应用应准备兼容性测试；Together 的 Tev1 4B 仅输出免费，输入及充值条件仍影响账单。近期要接入检索或语音的项目可分别评估 Embed 5、Mercury Voice。">
 <link rel="canonical" href="https://free-llm-intel.aishort.top/digests/weekly/2026-W40/">
 
 <link rel="icon" href="../../../favicon.ico" sizes="any">
@@ -18,17 +18,17 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="LLM 情报聚合台 · free-llm-intel">
 <meta property="og:title" content="2026 年第 40 周 LLM 情报周报 · free-llm-intel">
-<meta property="og:description" content="Together 的 Tev1 4B 输出免费，但输入仍计费，平台也有充值门槛。Anthropic 把 Sonnet 5 移到旧版列表；用固定模型 ID 的应用，可以先试 Sonnet 5.5 是否兼容。检索和语音需求再分别看 Embed 5 与 Mercury Voice。">
+<meta property="og:description" content="固定 Anthropic Sonnet 5 型号的应用应准备兼容性测试；Together 的 Tev1 4B 仅输出免费，输入及充值条件仍影响账单。近期要接入检索或语音的项目可分别评估 Embed 5、Mercury Voice。">
 <meta property="og:url" content="https://free-llm-intel.aishort.top/digests/weekly/2026-W40/">
 <meta property="og:image" content="https://free-llm-intel.aishort.top/images/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="2026 年第 40 周 LLM 情报周报 · free-llm-intel">
-<meta name="twitter:description" content="Together 的 Tev1 4B 输出免费，但输入仍计费，平台也有充值门槛。Anthropic 把 Sonnet 5 移到旧版列表；用固定模型 ID 的应用，可以先试 Sonnet 5.5 是否兼容。检索和语音需求再分别看 Embed 5 与 Mercury Voice。">
+<meta name="twitter:description" content="固定 Anthropic Sonnet 5 型号的应用应准备兼容性测试；Together 的 Tev1 4B 仅输出免费，输入及充值条件仍影响账单。近期要接入检索或语音的项目可分别评估 Embed 5、Mercury Voice。">
 <meta name="twitter:image" content="https://free-llm-intel.aishort.top/images/social-preview.png">
 <link rel="alternate" type="application/rss+xml" title="LLM 厂商动态（合并流）" href="../../../feeds/llm-news-all.xml">
 <link rel="alternate" type="application/rss+xml" title="LLM 情报周报" href="../../../feeds/llm-weekly.xml">
 <link rel="alternate" type="application/rss+xml" title="LLM 免费额度 · 政策变化" href="../../../feeds/llm-intel-changes.xml">
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"2026 年第 40 周 LLM 情报周报","description":"Together 的 Tev1 4B 输出免费，但输入仍计费，平台也有充值门槛。Anthropic 把 Sonnet 5 移到旧版列表；用固定模型 ID 的应用，可以先试 Sonnet 5.5 是否兼容。检索和语音需求再分别看 Embed 5 与 Mercury Voice。","url":"https://free-llm-intel.aishort.top/digests/weekly/2026-W40/","inLanguage":"zh-CN","datePublished":"2026-10-04","dateModified":"2026-10-04","author":{"@type":"Organization","name":"free-llm-intel"},"publisher":{"@type":"Organization","name":"LLM 情报聚合台 · free-llm-intel","url":"https://free-llm-intel.aishort.top/"},"mainEntityOfPage":"https://free-llm-intel.aishort.top/digests/weekly/2026-W40/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://free-llm-intel.aishort.top/"},{"@type":"ListItem","position":2,"name":"周报与月报","item":"https://free-llm-intel.aishort.top/digests/"},{"@type":"ListItem","position":3,"name":"2026 年第 40 周 LLM 情报周报","item":"https://free-llm-intel.aishort.top/digests/weekly/2026-W40/"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"2026 年第 40 周 LLM 情报周报","description":"固定 Anthropic Sonnet 5 型号的应用应准备兼容性测试；Together 的 Tev1 4B 仅输出免费，输入及充值条件仍影响账单。近期要接入检索或语音的项目可分别评估 Embed 5、Mercury Voice。","url":"https://free-llm-intel.aishort.top/digests/weekly/2026-W40/","inLanguage":"zh-CN","datePublished":"2026-10-04","dateModified":"2026-10-04","author":{"@type":"Organization","name":"free-llm-intel"},"publisher":{"@type":"Organization","name":"LLM 情报聚合台 · free-llm-intel","url":"https://free-llm-intel.aishort.top/"},"mainEntityOfPage":"https://free-llm-intel.aishort.top/digests/weekly/2026-W40/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://free-llm-intel.aishort.top/"},{"@type":"ListItem","position":2,"name":"周报与月报","item":"https://free-llm-intel.aishort.top/digests/"},{"@type":"ListItem","position":3,"name":"2026 年第 40 周 LLM 情报周报","item":"https://free-llm-intel.aishort.top/digests/weekly/2026-W40/"}]}]</script>
 <style>
 :root {
   color-scheme: light dark;
@@ -596,7 +596,7 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
   <div class="prose">
     <blockquote><p>2026-09-28 至 2026-10-04：84 篇厂商动态、2 条额度与政策变化、4 条模型发布公告。</p></blockquote>
 <h2>本周要点</h2>
-<p>Together 的 Tev1 4B 输出免费，但输入仍计费，平台也有充值门槛。Anthropic 把 Sonnet 5 移到旧版列表；用固定模型 ID 的应用，可以先试 Sonnet 5.5 是否兼容。检索和语音需求再分别看 Embed 5 与 Mercury Voice。</p>
+<p>固定 Anthropic Sonnet 5 型号的应用应准备兼容性测试；Together 的 Tev1 4B 仅输出免费，输入及充值条件仍影响账单。近期要接入检索或语音的项目可分别评估 Embed 5、Mercury Voice。</p>
 <h2>额度与政策变化</h2>
 <ul><li><strong>2026-10-04 · Together AI</strong>：官方价目表新增 Tev1 4B Experimental 模型，其输出 token 标为 Free（输入仍收取 $0.04/1M tokens），平台仍需最低充值 $5 方可调用。 <a href="https://free-llm-intel.aishort.top/vendors/together_ai/" target="_blank" rel="noopener noreferrer">厂商档案</a></li><li><strong>2026-09-28 · Anthropic Claude</strong>：最新模型更新为 Sonnet 5.5，Sonnet 5 已移入 Legacy models；网页端免费版明确支持 Sonnet 与 Haiku（不支持 Opus 与 Fable）。 <a href="https://free-llm-intel.aishort.top/vendors/anthropic/" target="_blank" rel="noopener noreferrer">厂商档案</a></li></ul>
 <h2>原厂新模型发布</h2>

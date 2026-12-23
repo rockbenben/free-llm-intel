@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0e1319" media="(prefers-color-scheme: dark)">
 <title>2026 年第 48 周 LLM 情报周报 · free-llm-intel</title>
-<meta name="description" content="MOSS 的 Nex-N2.6 已转入计费，MOSS-Live 的计费另有生效时间；Groq 也更新了免费模型和限速。能断点续跑的训练可试可抢占算力，不宜照搬到需要持续在线的推理服务。">
+<meta name="description" content="MOSS Nex-N2.6 已开始计费，MOSS-Live 应按公告生效日期准备预算；检查 Groq 免费模型 ID 与速率限制。需要持续在线的服务不要直接切换为可抢占算力，离线训练可先验证断点恢复。">
 <link rel="canonical" href="https://free-llm-intel.aishort.top/digests/weekly/2026-W48/">
 
 <link rel="icon" href="../../../favicon.ico" sizes="any">
@@ -18,17 +18,17 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="LLM 情报聚合台 · free-llm-intel">
 <meta property="og:title" content="2026 年第 48 周 LLM 情报周报 · free-llm-intel">
-<meta property="og:description" content="MOSS 的 Nex-N2.6 已转入计费，MOSS-Live 的计费另有生效时间；Groq 也更新了免费模型和限速。能断点续跑的训练可试可抢占算力，不宜照搬到需要持续在线的推理服务。">
+<meta property="og:description" content="MOSS Nex-N2.6 已开始计费，MOSS-Live 应按公告生效日期准备预算；检查 Groq 免费模型 ID 与速率限制。需要持续在线的服务不要直接切换为可抢占算力，离线训练可先验证断点恢复。">
 <meta property="og:url" content="https://free-llm-intel.aishort.top/digests/weekly/2026-W48/">
 <meta property="og:image" content="https://free-llm-intel.aishort.top/images/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="2026 年第 48 周 LLM 情报周报 · free-llm-intel">
-<meta name="twitter:description" content="MOSS 的 Nex-N2.6 已转入计费，MOSS-Live 的计费另有生效时间；Groq 也更新了免费模型和限速。能断点续跑的训练可试可抢占算力，不宜照搬到需要持续在线的推理服务。">
+<meta name="twitter:description" content="MOSS Nex-N2.6 已开始计费，MOSS-Live 应按公告生效日期准备预算；检查 Groq 免费模型 ID 与速率限制。需要持续在线的服务不要直接切换为可抢占算力，离线训练可先验证断点恢复。">
 <meta name="twitter:image" content="https://free-llm-intel.aishort.top/images/social-preview.png">
 <link rel="alternate" type="application/rss+xml" title="LLM 厂商动态（合并流）" href="../../../feeds/llm-news-all.xml">
 <link rel="alternate" type="application/rss+xml" title="LLM 情报周报" href="../../../feeds/llm-weekly.xml">
 <link rel="alternate" type="application/rss+xml" title="LLM 免费额度 · 政策变化" href="../../../feeds/llm-intel-changes.xml">
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"2026 年第 48 周 LLM 情报周报","description":"MOSS 的 Nex-N2.6 已转入计费，MOSS-Live 的计费另有生效时间；Groq 也更新了免费模型和限速。能断点续跑的训练可试可抢占算力，不宜照搬到需要持续在线的推理服务。","url":"https://free-llm-intel.aishort.top/digests/weekly/2026-W48/","inLanguage":"zh-CN","datePublished":"2026-11-29","dateModified":"2026-11-29","author":{"@type":"Organization","name":"free-llm-intel"},"publisher":{"@type":"Organization","name":"LLM 情报聚合台 · free-llm-intel","url":"https://free-llm-intel.aishort.top/"},"mainEntityOfPage":"https://free-llm-intel.aishort.top/digests/weekly/2026-W48/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://free-llm-intel.aishort.top/"},{"@type":"ListItem","position":2,"name":"周报与月报","item":"https://free-llm-intel.aishort.top/digests/"},{"@type":"ListItem","position":3,"name":"2026 年第 48 周 LLM 情报周报","item":"https://free-llm-intel.aishort.top/digests/weekly/2026-W48/"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"2026 年第 48 周 LLM 情报周报","description":"MOSS Nex-N2.6 已开始计费，MOSS-Live 应按公告生效日期准备预算；检查 Groq 免费模型 ID 与速率限制。需要持续在线的服务不要直接切换为可抢占算力，离线训练可先验证断点恢复。","url":"https://free-llm-intel.aishort.top/digests/weekly/2026-W48/","inLanguage":"zh-CN","datePublished":"2026-11-29","dateModified":"2026-11-29","author":{"@type":"Organization","name":"free-llm-intel"},"publisher":{"@type":"Organization","name":"LLM 情报聚合台 · free-llm-intel","url":"https://free-llm-intel.aishort.top/"},"mainEntityOfPage":"https://free-llm-intel.aishort.top/digests/weekly/2026-W48/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://free-llm-intel.aishort.top/"},{"@type":"ListItem","position":2,"name":"周报与月报","item":"https://free-llm-intel.aishort.top/digests/"},{"@type":"ListItem","position":3,"name":"2026 年第 48 周 LLM 情报周报","item":"https://free-llm-intel.aishort.top/digests/weekly/2026-W48/"}]}]</script>
 <style>
 :root {
   color-scheme: light dark;
@@ -596,7 +596,7 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
   <div class="prose">
     <blockquote><p>2026-11-23 至 2026-11-29：43 篇厂商动态、10 条额度与政策变化、3 条模型发布公告。</p></blockquote>
 <h2>本周要点</h2>
-<p>MOSS 的 Nex-N2.6 已转入计费，MOSS-Live 的计费另有生效时间；Groq 也更新了免费模型和限速。能断点续跑的训练可试可抢占算力，不宜照搬到需要持续在线的推理服务。</p>
+<p>MOSS Nex-N2.6 已开始计费，MOSS-Live 应按公告生效日期准备预算；检查 Groq 免费模型 ID 与速率限制。需要持续在线的服务不要直接切换为可抢占算力，离线训练可先验证断点恢复。</p>
 <h2>额度与政策变化（9 / 10 条）</h2>
 <ul><li><strong>2026-11-27 · 七牛云 Conatus</strong>：Conatus 限免活动截止时间延长至 2026 年 12 月 31 日 23:59。 <a href="https://free-llm-intel.aishort.top/vendors/qiniu/" target="_blank" rel="noopener noreferrer">厂商档案</a></li><li><strong>2026-11-28 · Kernel</strong>：代理不再笼统包含在用量费率中，改为按套餐给免费代理额度：hobbyist 含 5GB 免费代理，start-up 含 20GB 免费代理；free 计划包含 stealth mode 代理；并且 free 档明确写出 session replays 保留 1 天、vaults &amp; payments 最多 3 个 vault、支持文件上传下载。 <a href="https://free-llm-intel.aishort.top/vendors/onkernel/" target="_blank" rel="noopener noreferrer">厂商档案</a></li><li><strong>2026-11-29 · Cerebras Inference</strong>：更新 Free Trial 和 PAYG 层的模型限速详情，区分 gpt-oss-120b 与 qwen-3.8-27b 的具体速率与图片限制。 <a href="https://free-llm-intel.aishort.top/vendors/cerebras/" target="_blank" rel="noopener noreferrer">厂商档案</a></li><li><strong>2026-11-28 · 复旦 MOSS</strong>：官方公告横幅由 Nex-N2.6 计费改为「MOSS-Live API 于 12 月 4 日 12:00（北京时间）起区分语音／视频计费」，实时交互模型的计费口径将有变化；两款 MOSS-VL 视觉模型仍标注限时免费 0 积分。 <a href="https://free-llm-intel.aishort.top/vendors/moss/" target="_blank" rel="noopener noreferrer">厂商档案</a></li><li><strong>2026-11-28 · Groq Cloud</strong>：免费层速率表模型清单变化：qwen3.6-27b 与 groq/compound(-mini) 已不在表中，Qwen 仅剩 qwen/qwen3.8-27b；新增 openai/gpt-oss-safeguard-20b，并为各模型补全 TPD（如 gpt-oss 系列 200K TPD）、Orpheus 与 Whisper 分项额度。 <a href="https://free-llm-intel.aishort.top/vendors/groq/" target="_blank" rel="noopener noreferrer">厂商档案</a></li><li><strong>2026-11-27 · Morph Labs</strong>：开源模型列表新增 Kimi K3.1 Pro Abliterated（需申请审批），纳入统一的每月 200 次免费请求池。 <a href="https://free-llm-intel.aishort.top/vendors/morph_labs/" target="_blank" rel="noopener noreferrer">厂商档案</a></li><li><strong>2026-11-26 · OpenAI</strong>：API 定价页更新 GPT-6.2 系列模型（gpt-6.2-astra 与 gpt-6.2-sol），API 仍无免费模型层并全量按需付费。 <a href="https://free-llm-intel.aishort.top/vendors/openai/" target="_blank" rel="noopener noreferrer">厂商档案</a></li><li><strong>2026-11-24 · 硅基流动</strong>：定价页新增一款免费对话模型 GLM-Z1-9B-0414（0 元），其余免费模型与 14 元注册额度不变。 <a href="https://free-llm-intel.aishort.top/vendors/siliconflow/" target="_blank" rel="noopener noreferrer">厂商档案</a></li><li><strong>2026-11-24 · 通义千问</strong>：关于 Token Plan 专属 API Key 的计费说明有更新：原来说是用它调用模型会「直接按量付费」，现在改为「消耗 Token Plan 的 Credits 额度、不消耗免费额度、也不会转为按量付费」。 <a href="https://free-llm-intel.aishort.top/vendors/aliyun_qwen/" target="_blank" rel="noopener noreferrer">厂商档案</a></li></ul>
 <h2>原厂新模型发布</h2>

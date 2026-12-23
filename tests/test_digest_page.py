@@ -52,6 +52,18 @@ title: 2026 年 11 月 LLM 情报月报
 ## 本期精选
 
 - **2026-11-20 · Demo AI**：月报精选
+
+## 附录：月内额度与政策记录（按厂商）
+
+### Demo AI（1 条）
+
+- **2026-11-30 · Demo AI**：历史变化原文
+
+## 附录：原厂模型发布记录
+
+- **2026-11-30 · Demo AI**：历史发布公告
+
+订阅：周报 RSS
 """
 
 INDEX = {
@@ -135,6 +147,17 @@ class TestDigestPage(unittest.TestCase):
         self.assertIn("period=2026-11", self.page.url)
         self.assertIn("2026 年 11 月 LLM 情报月报", self.page.title())
         expect(self.page.locator("#issues .issue")).to_have_count(1)
+
+    def test_monthly_appendices_are_collapsed_and_individually_expandable(self):
+        self.page.set_viewport_size({"width": 390, "height": 844})
+        self.page.goto(ORIGIN + "/digest.html?kind=monthly&period=2026-11")
+        details = self.page.locator("#issue-body details.digest-appendix")
+        expect(details).to_have_count(2)
+        expect(details.first.locator("li")).to_be_hidden()
+        details.first.locator("summary").click()
+        expect(details.first.locator("li")).to_be_visible()
+        expect(details.last.locator("li")).to_be_hidden()
+        expect(self.page.locator("#issue-body > p", has_text="订阅：")).to_be_visible()
 
     def test_rss_popover_copy_button_gives_feedback(self):
         self.page.add_init_script("""

@@ -1,268 +1,383 @@
 {
   "curations": {
     "monthly:2026-06": {
-      "curated_at": "2026-12-19",
+      "curated_at": "2026-12-24",
       "curator": "agent",
       "kind": "monthly",
       "model": "agent",
+      "monthly_analysis": [
+        {
+          "insight": "LongCat-2.0、GLM-5.2 与 MiniMax M3 提供通用及编码任务的新对照组；Mistral OCR 4、MiMo ASR 和 Grok Imagine 则适合单独评价文档、语音和视频任务，不宜汇总成一个万能模型排名。",
+          "refs": [
+            "https://longcat.ai/blog/longcat-2.0",
+            "https://docs.bigmodel.cn/cn/update/new-releases#2026-06-16",
+            "https://mistral.ai/news/ocr-4/",
+            "https://x.ai/news/grok-imagine-video-1-5"
+          ],
+          "topic": "模型与能力"
+        },
+        {
+          "insight": "智能体上线更依赖工具接口的稳定性、执行记录与可回放样本，而不是只换一个模型。应同时测工具调用的上下文开销、失败定位和实际任务完成质量。",
+          "refs": [
+            "https://huggingface.co/blog/hf-cli-for-agents",
+            "https://huggingface.co/blog/is-it-agentic-enough",
+            "https://aws.amazon.com/blogs/machine-learning/ai-agent-failure-detection-and-root-cause-analysis-with-strands-evals/"
+          ],
+          "topic": "工程趋势"
+        },
+        {
+          "insight": "继续建立免费 API 的账户资格、限速、数据条款和成本基线；当月台账没有变化记录，不能把未知当作免费额度稳定。",
+          "refs": [
+            "https://openrouter.ai/blog/tutorials/free-llm-apis-compared/"
+          ],
+          "topic": "下月关注"
+        }
+      ],
       "period": "2026-06",
       "schema_version": 2,
       "selected": [
         {
-          "reason": "把免费额度、限速和数据使用条款放在一起比，先排除不适合生产的接口。",
+          "reason": "以统一的额度、限速和数据条款字段建立跨厂商基线，避免把试用与长期免费混为一谈。",
           "tag": "省钱",
           "url": "https://openrouter.ai/blog/tutorials/free-llm-apis-compared/"
         },
         {
-          "reason": "Hugging Face 对比了 CLI、curl 和 Python SDK 的上下文开销，适合给多步任务选工具。",
-          "tag": "工具",
-          "url": "https://huggingface.co/blog/hf-cli-for-agents"
-        },
-        {
-          "reason": "用自己的工具调用记录测开放模型，比只看通用榜单更容易发现接口问题。",
+          "reason": "保留工具调用日志作为长期回归测试集，评估模型是否能稳定完成真实智能体任务。",
           "tag": "工程",
           "url": "https://huggingface.co/blog/is-it-agentic-enough"
         },
         {
-          "reason": "自建智能体时，可以参考 SDK 如何组织工具调用、子任务和运行记录。",
-          "tag": "工程",
-          "url": "https://inference.net/content/claude-agent-sdk-production-guide/"
-        },
-        {
-          "reason": "可以按执行记录定位智能体在哪一步出错，再判断是工具、输入还是模型的问题。",
+          "reason": "把失败追踪和根因分析纳入上线标准，后续更换框架或模型时仍能复用。",
           "tag": "工程",
           "url": "https://aws.amazon.com/blogs/machine-learning/ai-agent-failure-detection-and-root-cause-analysis-with-strands-evals/"
         }
       ],
-      "summary": "6 月的发布覆盖了通用、OCR 和视频模型。LongCat-2.0、GLM-5.2 适合加入通用任务对照；评估 Mistral OCR 4，可以先用真实扫描件。本站本月未记录额度变化。选免费接口时，仍要同时查限速、数据条款和实际调用成本。"
+      "summary": "六月已记录的原厂动向呈现两条线：通用模型升级和专用多模态任务拓展。由于当月没有额度台账记录，不能由发布数量判断免费政策放宽；选型宜从可复现实测与具体接口限制出发。"
     },
     "monthly:2026-07": {
-      "curated_at": "2026-12-19",
+      "curated_at": "2026-12-24",
       "curator": "agent",
       "kind": "monthly",
       "model": "agent",
+      "monthly_analysis": [
+        {
+          "insight": "Claude Opus 5、Grok 4.5、Kimi K3 和 GPT-5.6 为复杂任务提供不同选择；Gemini 两款 Flash 转为正式版，说明部署选型还需区分预览与正式服务，而非仅按发布时间换模型。",
+          "refs": [
+            "https://www.anthropic.com/news/claude-opus-5",
+            "https://x.ai/news/grok-4-5",
+            "https://www.kimi.com/blog/kimi-k3",
+            "https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#07-21-2026-1"
+          ],
+          "topic": "模型与能力"
+        },
+        {
+          "insight": "长会话中的固定前缀、路由行为与任务拆分能够改变总账单；并行对照不同端点的速度和可用性，可以把模型能力与服务商实现差异分开评估。",
+          "refs": [
+            "https://openrouter.ai/blog/tutorials/prompt-caching-sticky-routing/",
+            "https://www.ai21.com/blog/better-and-cheaper-together-open-models-explore-frontier-models-patch/",
+            "https://openrouter.ai/blog/insights/evaluate-llm-provider-performance/"
+          ],
+          "topic": "工程趋势"
+        },
+        {
+          "insight": "继续观察新模型在固定长任务中的缓存命中、失败重试和端点可用性。如果八月出现额度记录，应以独立计费条件核实变化，而不是从七月的发布公告推断。",
+          "refs": [
+            "https://openrouter.ai/blog/tutorials/prompt-caching-sticky-routing/",
+            "https://openrouter.ai/blog/insights/evaluate-llm-provider-performance/"
+          ],
+          "topic": "下月关注"
+        }
+      ],
       "period": "2026-07",
       "schema_version": 2,
       "selected": [
         {
-          "reason": "长会话反复发送同一段提示词时，可对比缓存命中率和路由变化对账单的影响。",
+          "reason": "建立长期会话缓存命中与路由稳定性的成本对照指标，避免只比较 token 标价。",
           "tag": "省钱",
           "url": "https://openrouter.ai/blog/tutorials/prompt-caching-sticky-routing/"
         },
         {
-          "reason": "先用低价模型找相关代码，再把实现交给更强的模型，适合拆分大型修改任务。",
+          "reason": "把低成本检索与高能力代码实现分成可独立评估的环节，长期衡量分工收益。",
           "tag": "省钱",
           "url": "https://www.ai21.com/blog/better-and-cheaper-together-open-models-explore-frontier-models-patch/"
         },
         {
-          "reason": "想做自己的编码 CLI，可以参考 Grok Build 如何组织终端交互和工具调用。",
-          "tag": "工具",
-          "url": "https://x.ai/news/grok-build-open-source"
-        },
-        {
-          "reason": "按工单类型、时间等字段检索历史记录，避免把无关内容带进当前会话。",
-          "tag": "工程",
-          "url": "https://aws.amazon.com/blogs/machine-learning/structured-memory-filtering-with-metadata-in-agentcore-memory/"
-        },
-        {
-          "reason": "同一模型只改两项设置，成绩就明显变化。对比结果时记下配置，再跑一次默认值。",
-          "tag": "实测",
-          "url": "https://openai.com/index/how-two-settings-tripled-our-arc-agi-3-scores"
-        },
-        {
-          "reason": "同一模型换个端点，速度和可用性也可能不同。选主备端点时可以按文中的指标实测。",
+          "reason": "为主备端点建立统一的速度、可靠性和任务完成率评估标准。",
           "tag": "工程",
           "url": "https://openrouter.ai/blog/insights/evaluate-llm-provider-performance/"
         }
       ],
-      "summary": "Claude Opus 5 和 Grok 4.5 发布，Gemini 两款 Flash 转为正式版。长时间运行的应用不宜只比模型分数：用同一批任务测缓存命中、路由稳定性和完整账单。本站本月未记录额度变化。"
+      "summary": "七月的模型发布更强调通用推理、代码和多模态能力，同时多项 Flash 版本转为正式版。月内暂无额度变化台账，重点应从单次跑分转向真实工作负载中的可靠性与成本。"
     },
     "monthly:2026-08": {
-      "curated_at": "2026-12-19",
+      "curated_at": "2026-12-24",
       "curator": "agent",
       "kind": "monthly",
       "model": "agent",
+      "monthly_analysis": [
+        {
+          "insight": "Qwen3.8-Flash-Next、GLM-5.3-Flash 与 DeepSeek V4 Flash Vision 扩充快速和多模态候选；Gemini 的转写及视频版本进一步提供独立模型入口。实际选择需按任务样本、响应时间和输出质量分别测。",
+          "refs": [
+            "https://qwen.ai/blog?id=qwen3.8-flash-next",
+            "https://docs.bigmodel.cn/cn/update/new-releases#2026-08-26",
+            "https://api-docs.deepseek.com/zh-cn/news/news260821/",
+            "https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#08-26-2026-1"
+          ],
+          "topic": "模型与能力"
+        },
+        {
+          "insight": "量化、检索器与搜索策略都可能改变端到端质量；建立小规模的同数据对照，比单看模型排行榜更能识别部署中的性能损失与额外开销。",
+          "refs": [
+            "https://huggingface.co/blog/MultiverseComputingCAI/quantization-aware-healing",
+            "https://huggingface.co/blog/train-multi-vector-encoder",
+            "https://openrouter.ai/blog/announcements/web-search-benchmark/"
+          ],
+          "topic": "工程趋势"
+        },
+        {
+          "insight": "后续应记录语音、图像和工具调用是否单独计费，同时核对云端智能体的权限边界。未记录免费条款变化时，暂不为新模型估计免费使用量。",
+          "refs": [
+            "https://aws.amazon.com/blogs/machine-learning/how-we-built-an-mcp-bridge-to-give-our-agentcore-hosted-ai-agent-access-to-local-mcp-tools/",
+            "https://aws.amazon.com/blogs/machine-learning/amazon-bedrock-agentcore-payments-is-now-generally-available-enabling-agents-to-transact-safely-and-autonomously-at-scale/"
+          ],
+          "topic": "下月关注"
+        }
+      ],
       "period": "2026-08",
       "schema_version": 2,
       "selected": [
         {
-          "reason": "先测哪些任务在 4 位量化后掉分，再看补训练能挽回多少；效果不能从单个模型外推。",
+          "reason": "量化是部署长期决策，先记录各任务的性能损失再看补训练能否弥补。",
           "tag": "实测",
           "url": "https://huggingface.co/blog/MultiverseComputingCAI/quantization-aware-healing"
         },
         {
-          "reason": "文中走完多向量检索的安装和微调流程，适合与现有检索器做同数据对照。",
+          "reason": "用同一检索语料建立多向量检索与现有方案的可复用对照实验。",
           "tag": "工程",
           "url": "https://huggingface.co/blog/train-multi-vector-encoder"
         },
         {
-          "reason": "云上智能体要访问本地文件时，可参考桥接流程如何限制可调用的工具。",
-          "tag": "工程",
-          "url": "https://aws.amazon.com/blogs/machine-learning/how-we-built-an-mcp-bridge-to-give-our-agentcore-hosted-ai-agent-access-to-local-mcp-tools/"
-        },
-        {
-          "reason": "接入按次收费的工具前，先看 AgentCore 如何设置付款约束和查看记录。",
-          "tag": "工具",
-          "url": "https://aws.amazon.com/blogs/machine-learning/amazon-bedrock-agentcore-payments-is-now-generally-available-enabling-agents-to-transact-safely-and-autonomously-at-scale/"
-        },
-        {
-          "reason": "比较原生搜索和第三方搜索，也要算增加搜索轮次带来的质量提升和成本。",
+          "reason": "把搜索轮次、质量和追加费用同时纳入横向评测模型的固定指标。",
           "tag": "实测",
           "url": "https://openrouter.ai/blog/announcements/web-search-benchmark/"
         },
         {
-          "reason": "选图像模型时，用同一组任务比较能力；榜单偏好和精选样张不能替代实测。",
+          "reason": "图像生成建立独立任务集，避免把样张或偏好榜单当成全部质量依据。",
           "tag": "实测",
           "url": "https://openrouter.ai/blog/announcements/image-benchmarks/"
         }
       ],
-      "summary": "文字任务可用 Qwen3.8-Flash-Next 做成本对照；Gemini 的转写和视频更新则适合用实际音视频测延迟。本站本月未记录额度变化。部署前仍要核对限速、输入输出计费和授权。"
+      "summary": "八月的主要差异是低成本快速模型与原生多模态接口同时发展。文字、搜索、视觉和转写的测试方法应分开；当月无额度变化记录，不足以推断免费调用机会增加。"
     },
     "monthly:2026-09": {
-      "curated_at": "2026-12-19",
+      "curated_at": "2026-12-24",
       "curator": "agent",
       "kind": "monthly",
       "model": "agent",
+      "monthly_analysis": [
+        {
+          "insight": "通义说明累计额度及新品独立额度，Morph 明确每月 200 次请求与充值赠额不是同一种权益，AWS 是具有期限的抵扣金；Cloudflare 部分模型不属于每日免费 Neurons。不同计量单位不宜加总为行业免费总量。",
+          "refs": [
+            "change:aliyun_qwen:2026-09-27",
+            "change:morph_labs:2026-09-27",
+            "change:aws_bedrock:2026-09-27",
+            "change:cloudflare_workers_ai:2026-09-27"
+          ],
+          "topic": "额度与成本"
+        },
+        {
+          "insight": "GPT-6.1 Sol、Claude Opus 5.5 和 DeepSeek V4.1 Flash 形成新的通用任务对照；Cohere Embed 5 与 Mercury Voice 需要独立评估检索和语音能力。不能凭发布条数证明某家模型总体领先。",
+          "refs": [
+            "https://openai.com/index/introducing-gpt-6-1-sol",
+            "https://www.anthropic.com/claude-opus-5-5",
+            "https://api-docs.deepseek.com/zh-cn/news/news260910/",
+            "https://cohere.com/blog/embed-5"
+          ],
+          "topic": "模型与能力"
+        },
+        {
+          "insight": "批处理适合无需实时返回的任务，单位成功任务成本比 token 标价更有意义；把重试、吞吐、时间和弃答率纳入同一评估集。",
+          "refs": [
+            "https://openrouter.ai/blog/announcements/batch-api/",
+            "https://deepinfra.com/blog/ai-model-calibration-benchmark",
+            "https://aws.amazon.com/blogs/machine-learning/beyond-the-price-per-token-choosing-the-right-openai-model-on-amazon-bedrock-for-your-workload/"
+          ],
+          "topic": "工程趋势"
+        },
+        {
+          "insight": "进一步检查充值、实名和付费模型的边界；Nebius 当月已有 10 月 1 日生效的调价列，不能把月末价格与下月生效价混为一谈。",
+          "refs": [
+            "change:nebius:2026-09-27",
+            "change:together_ai:2026-09-27"
+          ],
+          "topic": "下月关注"
+        }
+      ],
       "period": "2026-09",
       "schema_version": 2,
       "selected": [
         {
-          "reason": "评测、标注和回归测试不急着返回，适合先比较批处理折扣与等待时间。",
-          "tag": "省钱",
-          "url": "https://openrouter.ai/blog/announcements/batch-api/"
-        },
-        {
-          "reason": "用少量样本改善小模型的结构化输出，可先复跑文中的实验再决定是否扩大训练。",
-          "tag": "工程",
-          "url": "https://huggingface.co/blog/grpo-with-trl-ifstruct"
-        },
-        {
-          "reason": "调批大小时同时看生成吞吐、样本成本和达到目标的时间，不只看单次速度。",
-          "tag": "实测",
-          "url": "https://hunyuan.tencent.com/research/100116"
-        },
-        {
-          "reason": "把模型退役公告接入监控，提前准备可切换的模型，别等错误率上升才发现。",
+          "reason": "把模型退役公告、替换模型和回归测试绑定到长期运维流程。",
           "tag": "避坑",
           "url": "https://deepinfra.com/blog/model-deprecation-llm-apps"
         },
         {
-          "reason": "综合分高不代表会在不确定时拒答。用带未知项的样本单独测幻觉和弃答。",
+          "reason": "独立衡量幻觉与拒答校准，避免用综合能力分数代替可靠性。",
           "tag": "实测",
           "url": "https://deepinfra.com/blog/ai-model-calibration-benchmark"
         },
         {
-          "reason": "可以用 Transformers 加载已有的 GGUF 权重，方便在同一套脚本里比较量化模型。",
-          "tag": "工具",
-          "url": "https://huggingface.co/blog/transformers-llama-cpp-quants"
-        },
-        {
-          "reason": "除了每百万 token 单价，还要把正确率、重试和调用轮次算进单位任务成本。",
+          "reason": "用单位成功任务的成本作为长期端点选型口径，包含重试和调用轮次。",
           "tag": "省钱",
           "url": "https://aws.amazon.com/blogs/machine-learning/beyond-the-price-per-token-choosing-the-right-openai-model-on-amazon-bedrock-for-your-workload/"
         },
         {
-          "reason": "小米 MiMo 的异步批量接口兼容 OpenAI，可用一个离线评测任务试迁移。",
+          "reason": "建立异步离线处理的兼容性与总成本基线，适合评测和归档处理。",
           "tag": "工具",
           "url": "https://mimo.mi.com/docs/zh-CN/updates/feature/platform#2026-9-22--%E6%89%B9%E9%87%8F%E6%8E%A8%E7%90%86batch-api%E5%8A%9F%E8%83%BD%E4%B8%8A%E7%BA%BF"
         }
       ],
-      "summary": "通义、Morph Labs 和 AWS 的多条记录是在澄清免费额度覆盖哪些模型、账户和调用方式，不都是新增优惠。比较 GPT-6.1 Sol 和 Claude Opus 5.5 时，先跑同一批任务，再单独核算缓存和批量调用费用。"
+      "summary": "九月开始出现较完整的额度政策记录，变化重点并非普遍新增优惠，而是免费资源的归属、模型覆盖、充值门槛和账户资格。通用模型升级与异步批处理等工程选项同时增加。"
     },
     "monthly:2026-10": {
-      "curated_at": "2026-12-19",
+      "curated_at": "2026-12-24",
       "curator": "agent",
       "kind": "monthly",
       "model": "agent",
+      "monthly_analysis": [
+        {
+          "insight": "Hugging Face 免费用户每月推理赠额被取消，Fireworks 限时微调活动延长，腾讯混元的共享及独立额度得到澄清；通义在月末移除累计额度表述。四者性质不同，应分开处理常驻权益、活动和文档纠正。",
+          "refs": [
+            "change:huggingface:2026-10-17",
+            "change:fireworks_ai:2026-10-17",
+            "change:tencent_hunyuan:2026-10-11",
+            "change:aliyun_qwen:2026-10-30"
+          ],
+          "topic": "额度与成本"
+        },
+        {
+          "insight": "MiniMax 订阅改为 M Plan且免费档无 API Key 接入，Kimi K3.1 Pro 的赠券资格与旧版 K2 退役安排并存。模型新旧、应用订阅和 API 可用性不能混为一项选型指标。",
+          "refs": [
+            "change:minimax:2026-10-14",
+            "change:moonshot_kimi:2026-10-24"
+          ],
+          "topic": "模型与能力"
+        },
+        {
+          "insight": "缓存与路由选择可以降低实际任务成本，但只有固定测试样本和一致评估标准才有可比性；开放权重的商用条件也需要独立检查。",
+          "refs": [
+            "https://aws.amazon.com/blogs/machine-learning/groundhog-day-for-ai-agents-prompt-caching-patterns-for-using-openai-models-on-amazon-bedrock/",
+            "https://deepinfra.com/blog/open-weight-model-licenses",
+            "https://openrouter.ai/blog/announcements/model-router-benchmarks/",
+            "https://aws.amazon.com/blogs/machine-learning/fix-evaluation-bias-to-unlock-better-models-on-amazon-bedrock/"
+          ],
+          "topic": "工程趋势"
+        },
+        {
+          "insight": "Kimi K2 已公告停向新户开放及后续退役安排，Fireworks 活动当时延至十一月底；下月重点确认这些截止日期与迁移条件实际执行情况。",
+          "refs": [
+            "change:moonshot_kimi:2026-10-24",
+            "change:fireworks_ai:2026-10-17"
+          ],
+          "topic": "下月关注"
+        }
+      ],
       "period": "2026-10",
       "schema_version": 2,
       "selected": [
         {
-          "reason": "区分 Claude Code 订阅用量和自备 API Key 的按量账单，切换前确认计费账户和预算。",
-          "tag": "避坑",
-          "url": "https://openrouter.ai/blog/tutorials/claude-code-usage-limit/"
-        },
-        {
-          "reason": "对照 Bedrock 的几种缓存方式，看看哪些固定前缀在多轮会话里反复计费。",
-          "tag": "省钱",
-          "url": "https://aws.amazon.com/blogs/machine-learning/groundhog-day-for-ai-agents-prompt-caching-patterns-for-using-openai-models-on-amazon-bedrock/"
-        },
-        {
-          "reason": "上线前核对权重许可证的商用、再分发和署名条件，不把开放权重等同于自由使用。",
+          "reason": "建立模型许可证清单，长期区分公开权重、商用、再分发和署名限制。",
           "tag": "避坑",
           "url": "https://deepinfra.com/blog/open-weight-model-licenses"
         },
         {
-          "reason": "Gemini API CLI 当时仍在测试阶段；适合先用脚本试接，不急着替换现有流程。",
-          "tag": "工具",
-          "url": "https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#10-27-2026"
-        },
-        {
-          "reason": "在同一组任务里比较路由的质量、速度和成本，避免用不同测试结果做选型。",
+          "reason": "把路由质量、延迟和价格放在同一固定任务集评估，便于长期迭代。",
           "tag": "实测",
           "url": "https://openrouter.ai/blog/announcements/model-router-benchmarks/"
         },
         {
-          "reason": "先查评估标签怎么来的。若大多沿用某个模型的答案，其他模型可能被系统性低估。",
+          "reason": "把评估标签来源及其偏差纳入评测流程，避免系统性低估其他模型。",
           "tag": "工程",
           "url": "https://aws.amazon.com/blogs/machine-learning/fix-evaluation-bias-to-unlock-better-models-on-amazon-bedrock/"
-        },
-        {
-          "reason": "算法题和数学证明需要的能力不同，可分开设计训练数据和评估集。",
-          "tag": "工程",
-          "url": "https://huggingface.co/blog/nvidia/nemotron-ioi-and-imo-2026"
         }
       ],
-      "summary": "10 月，Hugging Face 和 Fireworks 的变化涉及免费额度或新账号赠额，Together 则调整了充值门槛。比较报价之前，先确定账号能调用哪些模型、输入输出分别怎么收费。评估 GPT-6.1 Terra 或 Gemini 4 Argon 时，保留原任务做对照。"
+      "summary": "十月同时出现免费资源收缩、限时活动延长与细分免费模型扩充，不能简单归纳为全面收紧或放宽。新模型与订阅套餐并行更新，重点在区分账户权益和调用成本。"
     },
     "monthly:2026-11": {
-      "curated_at": "2026-12-19",
+      "curated_at": "2026-12-24",
       "curator": "agent",
       "kind": "monthly",
       "model": "agent",
+      "monthly_analysis": [
+        {
+          "insight": "Qoder 每日积分不再面向 Free 用户，Relace 转向按 token 计费，Mistral Vibe 移除随附 API credits 的旧表述；MOSS Nex-N2.6 转入计费，而七牛 Conatus 限免延至月底后。月内既有收缩也有临时延长，不能相抵为长期免费增长。",
+          "refs": [
+            "change:qoder:2026-11-20",
+            "change:relace:2026-11-17",
+            "change:mistral:2026-11-21",
+            "change:moss:2026-11-24",
+            "change:qiniu:2026-11-27"
+          ],
+          "topic": "额度与成本"
+        },
+        {
+          "insight": "GPT-6.2 Astra/Sol、Qwen4-Max、GLM-5.4 和 Hy4 Flash 分别为旗舰与快速路线提供新候选；Mistral Multimodal Embed 单独扩展嵌入选项。应以真实任务划分候选组，不按发布日期替换生产默认模型。",
+          "refs": [
+            "https://openai.com/index/introducing-gpt-6-2-astra-sol",
+            "https://qwen.ai/blog?id=qwen4-max",
+            "https://docs.bigmodel.cn/cn/update/new-releases#2026-11-23",
+            "https://hunyuan.tencent.com/research/hy4-flash",
+            "https://mistral.ai/news/mistral-multimodal-embed/"
+          ],
+          "topic": "模型与能力"
+        },
+        {
+          "insight": "MCP、CLI 和技能的上下文开销，以及智能体评估中的任务完成、长会话与隐私问题，适合纳入跨月复用的评测标准。评估工具本身的成本和条件仍须验证。",
+          "refs": [
+            "https://openrouter.ai/blog/insights/mcp-vs-cli-vs-skills/",
+            "https://aws.amazon.com/blogs/machine-learning/the-agent-evaluation-playbook-built-in-deepeval-and-autoeval-on-agentcore/",
+            "https://huggingface.co/blog/harness-adapters-at-scale"
+          ],
+          "topic": "工程趋势"
+        },
+        {
+          "insight": "按十一月公告，MOSS-Live 将在 12 月 4 日区分语音和视频计费，七牛 Conatus 限免至 12 月 31 日；这些日期应以实际生效记录复核。通义 Token Plan Key 的期末口径改为消耗 Credits，不用通用免费额度。",
+          "refs": [
+            "change:moss:2026-11-28",
+            "change:qiniu:2026-11-27",
+            "change:aliyun_qwen:2026-11-24"
+          ],
+          "topic": "下月关注"
+        }
+      ],
       "period": "2026-11",
       "schema_version": 2,
       "selected": [
         {
-          "reason": "对照 MCP、CLI 和技能在一次任务中占用的上下文，找出可以按需加载的部分。",
+          "reason": "将 MCP、CLI 和技能的上下文占用纳入跨月工具选型标准，而非单次演示。",
           "tag": "实测",
           "url": "https://openrouter.ai/blog/insights/mcp-vs-cli-vs-skills/"
         },
         {
-          "reason": "可抢占 GPU 适合可中断的训练；要把保存检查点和恢复时间也算进费用。",
-          "tag": "省钱",
-          "url": "https://www.together.ai/blog/introducing-preemptible-compute-the-same-compute-half-the-price"
-        },
-        {
-          "reason": "检查重试上限、停止条件和账单告警，避免工具一直失败却仍在烧额度。",
-          "tag": "避坑",
-          "url": "https://openrouter.ai/blog/tutorials/ai-agent-infinite-loop/"
-        },
-        {
-          "reason": "先按文中的端点对照缩小范围，再用自己的请求测延迟、稳定性和单次任务费用。",
-          "tag": "实测",
-          "url": "https://deepinfra.com/blog/kimi-k3-1-pro-api-benchmarks"
-        },
-        {
-          "reason": "Hurdle 可以在自己的环境运行智能体评估，比较不同模型通过同一组任务的比例。",
+          "reason": "固定智能体评估任务和通过标准，再比较不同模型及技能的长期变化。",
           "tag": "工具",
           "url": "https://www.together.ai/blog/introducing-hurdle-run-agent-evals-on-your-api-skills-and-docs"
         },
         {
-          "reason": "用同一批样本对照 AgentCore 的评估方式，分别检查任务完成、长会话跑题和隐私问题。",
+          "reason": "将任务完成、长会话稳定性和隐私约束转化为可复用的回归评估维度。",
           "tag": "工程",
           "url": "https://aws.amazon.com/blogs/machine-learning/the-agent-evaluation-playbook-built-in-deepeval-and-autoeval-on-agentcore/"
         },
         {
-          "reason": "用自己的任务验证适配后的模型是否更准确、是否省成本，不只比较通用评测分数。",
+          "reason": "对适配模型持续用真实任务评测准确率与总成本，识别通用跑分之外的变化。",
           "tag": "工程",
           "url": "https://huggingface.co/blog/harness-adapters-at-scale"
         }
       ],
-      "summary": "MOSS 的部分接口开始计费，Qoder 的每日积分不再面向免费用户，Relace 改为按 token 计费。把试用、常驻免费和按量收费分开记账；评估 GLM-5.4、Qwen4-Max 或 GPT-6.2 Astra 时，再看完成同一任务需要花多少。"
+      "summary": "十一月的额度变化较多，重点是活动到期、订阅权益与真实 API 计费的重新划分。通用旗舰、低成本模型和实时多模态接口并行更新，需以期末条件和实际任务成本作决策，而非简单追最新版。"
     },
     "weekly:2026-W38": {
-      "curated_at": "2026-12-19",
+      "curated_at": "2026-12-24",
       "curator": "agent",
       "kind": "weekly",
       "model": "agent",
@@ -295,10 +410,10 @@
           "url": "https://openrouter.ai/blog/tutorials/build-tool-calling-agent-loop/"
         }
       ],
-      "summary": "通义更新了图像、全模态和实时翻译模型，Gemini 3.8 Live 转为正式版。想控制开销，可以用重复请求实测 Bedrock 缓存，再拿同一组提示词比较图像模型的扣费。本周未记录额度变化。"
+      "summary": "使用图像、实时语音或翻译接口的项目，本周值得检查通义新模型与 Gemini 3.8 Live 的兼容性。复测固定提示词的实际扣费和 Bedrock 缓存命中，不把能力升级当作额度增加；本周台账没有新增额度变化。"
     },
     "weekly:2026-W39": {
-      "curated_at": "2026-12-19",
+      "curated_at": "2026-12-24",
       "curator": "agent",
       "kind": "weekly",
       "model": "agent",
@@ -331,10 +446,10 @@
           "url": "https://huggingface.co/blog/transformers-llama-cpp-quants"
         }
       ],
-      "summary": "通义的累计额度和新模型独立额度要分开算，Morph Labs 的免费请求数也不能当作现金额度。试用 Claude Opus 5.5 或 GPT-6 Sol 前，先拿少量生产流量做对照；不急着返回的任务可以试批处理。"
+      "summary": "通义累计赠额与新品独立额度必须分别计算，Morph Labs 每月请求次数也不是现金余额。准备接入 Claude Opus 5.5 或 GPT-6 系列时先做小流量对照；批量评测可以另外测异步处理的等待时间和费用。"
     },
     "weekly:2026-W40": {
-      "curated_at": "2026-12-19",
+      "curated_at": "2026-12-24",
       "curator": "agent",
       "kind": "weekly",
       "model": "agent",
@@ -367,10 +482,10 @@
           "url": "https://openrouter.ai/blog/announcements/model-router-benchmarks/"
         }
       ],
-      "summary": "Together 的 Tev1 4B 输出免费，但输入仍计费，平台也有充值门槛。Anthropic 把 Sonnet 5 移到旧版列表；用固定模型 ID 的应用，可以先试 Sonnet 5.5 是否兼容。检索和语音需求再分别看 Embed 5 与 Mercury Voice。"
+      "summary": "固定 Anthropic Sonnet 5 型号的应用应准备兼容性测试；Together 的 Tev1 4B 仅输出免费，输入及充值条件仍影响账单。近期要接入检索或语音的项目可分别评估 Embed 5、Mercury Voice。"
     },
     "weekly:2026-W41": {
-      "curated_at": "2026-12-19",
+      "curated_at": "2026-12-24",
       "curator": "agent",
       "kind": "weekly",
       "model": "agent",
@@ -403,10 +518,10 @@
           "url": "https://cohere.com/blog/shared-or-dedicated-inference-for-embed-rerank"
         }
       ],
-      "summary": "Anthropic 增加的是付费订阅附带的 API 额度，不是普遍增加免费用量；Together 也调整了首充门槛。要换 Claude Haiku 5.5 或 Mistral Large 4，先用一组固定样本比较，不靠单个榜单决定。"
+      "summary": "不要把 Anthropic 付费订阅附带的 API 金额算入免费账户预算；Together 的充值门槛也要单独记录。准备更换 Claude Haiku 5.5 或 Mistral Large 4 时，用现有任务核对质量、速度和费用。"
     },
     "weekly:2026-W42": {
-      "curated_at": "2026-12-19",
+      "curated_at": "2026-12-24",
       "curator": "agent",
       "kind": "weekly",
       "model": "agent",
@@ -439,10 +554,10 @@
           "url": "https://openrouter.ai/blog/announcements/private-endpoints/"
         }
       ],
-      "summary": "先检查会影响账单的几项变化：Hugging Face 的免费推理额度、Fireworks 的新账号赠额，以及 DeepSeek 搜索和抓取的收费安排。升级 DeepSeek Flash 或 Gemini 4 Argon 前，分别核对模型费、工具费和许可证。"
+      "summary": "检查 Hugging Face 免费推理、Fireworks 新户赠额及 DeepSeek 搜索抓取的收费说明，更新预算和备用接口。试 DeepSeek Flash、Gemini 4 Argon 时，模型成本、工具调用和许可证分别核算。"
     },
     "weekly:2026-W43": {
-      "curated_at": "2026-12-19",
+      "curated_at": "2026-12-24",
       "curator": "agent",
       "kind": "weekly",
       "model": "agent",
@@ -475,10 +590,10 @@
           "url": "https://www.together.ai/blog/together-post-training"
         }
       ],
-      "summary": "仍在用 Kimi K2 的项目，先检查用到的模型 ID 和备用方案。本周记录了 K2 停止向新用户开放及后续下线安排，K3.1 Pro 能否用代金券则要另查。Together 限免结束后，也要按新价格重算。"
+      "summary": "在 Kimi K2 停止面向新用户开放前，检查项目的模型 ID、已有账户权限和备选方案。K3.1 Pro 的代金券资格与 K2 不应混用；Together 的限免结束后须按实际价格重算。"
     },
     "weekly:2026-W44": {
-      "curated_at": "2026-12-19",
+      "curated_at": "2026-12-24",
       "curator": "agent",
       "kind": "weekly",
       "model": "agent",
@@ -511,10 +626,10 @@
           "url": "https://www.sensetime.com/cn/news/sensenova-loop-9b-preview-20261117-1750"
         }
       ],
-      "summary": "通义删掉了累计额度的表述，也调整了欠费后停哪些服务。Anthropic 新增的是付费档权益。先核对账号账单和默认配置，再决定是否试用 LongCat-2.5、Mercury 3 或 GPT-6.1 Terra。"
+      "summary": "通义删除累计免费额度的描述并调整欠费停服说明，Anthropic 新增权益属于付费档。已有应用先核对账户是否会超额扣费，再安排 LongCat-2.5、Mercury 3 或 GPT-6.1 Terra 的替换测试。"
     },
     "weekly:2026-W45": {
-      "curated_at": "2026-12-19",
+      "curated_at": "2026-12-24",
       "curator": "agent",
       "kind": "weekly",
       "model": "agent",
@@ -547,10 +662,10 @@
           "url": "https://huggingface.co/blog/Dharma-AI/dharma-field-extractor"
         }
       ],
-      "summary": "用到 DeepSeek Search 或 Fetch 的项目，先重算免费期结束后的费用。通义新账号要留意实名和「免费额度用尽即停」。Gemini Omni 1.2 Flash 上线不等于免费版可调用，选端点时别漏查配额。"
+      "summary": "使用 DeepSeek Search 或 Fetch 的项目先识别已经结束的免费期及适用调用方式。通义新户要完成实名认证，并手动核对用尽即停设置；Gemini Omni 1.2 Flash 上线不表示免费档可用。"
     },
     "weekly:2026-W46": {
-      "curated_at": "2026-12-19",
+      "curated_at": "2026-12-24",
       "curator": "agent",
       "kind": "weekly",
       "model": "agent",
@@ -583,10 +698,10 @@
           "url": "https://aws.amazon.com/blogs/machine-learning/optimizing-cost-per-task-and-proving-agent-roi-on-amazon-bedrock/"
         }
       ],
-      "summary": "Copilot 免费档不再写固定聊天次数，Morph Labs 下调了初创额度上限。DeepSeek 新增文件解析与 OCR 计费，语音则有限时折扣。评估智能体的开销时，可以先测 MCP、CLI 和技能各自加入了多少上下文。"
+      "summary": "Copilot 免费档聊天额度的表述变化、Morph Labs 初创赠额收紧都需要更新预算。DeepSeek 文件解析和 OCR 涉及独立计费，语音折扣有期限；智能体项目可先测工具描述、技能及 CLI 各自带来的上下文成本。"
     },
     "weekly:2026-W47": {
-      "curated_at": "2026-12-19",
+      "curated_at": "2026-12-24",
       "curator": "agent",
       "kind": "weekly",
       "model": "agent",
@@ -619,10 +734,10 @@
           "url": "https://aws.amazon.com/blogs/machine-learning/use-prompt-caching-with-open-weight-models-on-amazon-bedrock/"
         }
       ],
-      "summary": "先核对订阅还附带哪些额度：Qoder 的每日积分和 Mistral Vibe 的 API 额度都有调整。部分 MOSS 接口开始计费或公布了下线安排，七牛 Conatus 的限免则延长。做预算时，把活动价和常规价分开记。"
+      "summary": "核对 Qoder 每日积分资格和 Mistral Vibe 套餐后的额外费用；MOSS 接口计费与下线是待迁移事项，七牛限免延长应单独标记截止日。不要将活动价格当作长期预算。"
     },
     "weekly:2026-W48": {
-      "curated_at": "2026-12-19",
+      "curated_at": "2026-12-24",
       "curator": "agent",
       "kind": "weekly",
       "model": "agent",
@@ -655,10 +770,10 @@
           "url": "https://anyscale.com/blog/mid-epoch-resumption-ray-train"
         }
       ],
-      "summary": "MOSS 的 Nex-N2.6 已转入计费，MOSS-Live 的计费另有生效时间；Groq 也更新了免费模型和限速。能断点续跑的训练可试可抢占算力，不宜照搬到需要持续在线的推理服务。"
+      "summary": "MOSS Nex-N2.6 已开始计费，MOSS-Live 应按公告生效日期准备预算；检查 Groq 免费模型 ID 与速率限制。需要持续在线的服务不要直接切换为可抢占算力，离线训练可先验证断点恢复。"
     },
     "weekly:2026-W49": {
-      "curated_at": "2026-12-19",
+      "curated_at": "2026-12-24",
       "curator": "agent",
       "kind": "weekly",
       "model": "agent",
@@ -691,10 +806,10 @@
           "url": "https://openrouter.ai/blog/tutorials/context-rot/"
         }
       ],
-      "summary": "用 Zed 编辑预测或 Cohere 免费端点的读者，先核对档位和密钥类型：免费编辑器不含付费编辑预测，Trial 和 Evaluation Key 也有不同条件。要换 MiniMax M4、Gemini 4 Live 或 Mistral Embed，可以先跑原来的测试样本。"
+      "summary": "Zed 编辑预测的收费档位及 Cohere 两类试用密钥容易混淆，先核对账号权限再接入。MiniMax M4、Gemini 4 Live 和 Mistral 嵌入模型可分别用原有任务样本对比，不急于全量切换。"
     },
     "weekly:2026-W50": {
-      "curated_at": "2026-12-19",
+      "curated_at": "2026-12-24",
       "curator": "agent",
       "kind": "weekly",
       "model": "agent",
@@ -727,7 +842,43 @@
           "url": "https://anyscale.com/blog/migrating-claude-code-traffic"
         }
       ],
-      "summary": "按当周公告，Mercury API 用户应在 12 月 28 日前准备迁移。Inference.net 已在周内换成 Inference Pass，用期末方案重算预算。Fireworks 的免费训练资格需查当时的官方条款；选语音模型可用自己的录音试 Gemini Transcribe 1。"
+      "summary": "Mercury API 用户按当周公告在 12 月 28 日前准备迁移；Inference.net 已改为 Inference Pass，预算以当期期末方案为准。Fireworks 免费训练资格要看账户条款，语音模型可用自己的录音试测。"
+    },
+    "weekly:2026-W51": {
+      "curated_at": "2026-12-24",
+      "curator": "agent",
+      "kind": "weekly",
+      "model": "agent",
+      "period": "2026-W51",
+      "schema_version": 2,
+      "selected": [
+        {
+          "reason": "升级分词库前用自己的多语言文本和聊天模板做 token ID 对等测试，避免少数有意变更影响现有模型。",
+          "tag": "避坑",
+          "url": "https://huggingface.co/blog/tokenizers-v1-release"
+        },
+        {
+          "reason": "浏览器可直接试用 WebGPU 本地图像和视频生成，锁定预览版依赖并先测设备是否支持。",
+          "tag": "工具",
+          "url": "https://huggingface.co/blog/diffusersjs"
+        },
+        {
+          "reason": "检查旧生图请求的 guidance_scale 和 cfg 是否仍生效，避免参数被静默忽略。",
+          "tag": "避坑",
+          "url": "https://docs.siliconflow.cn/docs/release-notes/overview#%E6%8E%A5%E5%8F%A3%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4%E7%94%9F%E5%9B%BE-api-%E4%B8%8B%E7%BA%BF-guidance_scalecfg-%E4%B8%8E-imageimage2image3-%E5%8F%82%E6%95%B0"
+        },
+        {
+          "reason": "生产接口可先核对出口 IP，再配置允许列表；工作负载身份联合可减少长期 API 密钥存储。",
+          "tag": "避坑",
+          "url": "https://fireworks.ai/blog/stronger-protection-for-api-access-ip-allowlist-and-workload-identity-federation/"
+        },
+        {
+          "reason": "用留出集同时比较智能体准确率、延迟与成本，厂商六组案例可帮助设计自己的回归实验。",
+          "tag": "实测",
+          "url": "https://www.ai21.com/blog/real-world-use-cases-harness-optimizer/"
+        }
+      ],
+      "summary": "优先核对通义仅华北 2 可用的新户免费额度、Kimi 首充赠券和 Modal 模型 API 从首个请求计费的规则。MOSS-VL 限免于 12 月 21 日结束；使用硅基流动旧生图参数的项目应按接口通知验证兼容性。"
     }
   },
   "version": 1
