@@ -166,6 +166,6 @@ Fork 后从 `main` 的 `docs/` 发布 GitHub Pages，检查 `docs/CNAME`。订�
 
 ### 搜索与引用入口
 
-静态免费 API 对比页由同一份厂商档案生成，要求明确的 model_api、免费 tier、核查日期及官方证据链接；免绑卡需要 no_card 明确为真，常设视图只包含 permanent/recurring。付费订阅附带额度、仅自托管或非推理权益不计入精选，证据不足留在完整档案。英文页共享分类和官方链接；free_api_summaries_en.json 仅保存 Dot 精译的短摘要与精确中文源，原文改变时自动隐藏旧英译、保留中文事实与官方链接，待复核后同步刷新。
+静态免费 API 对比页由同一份厂商档案生成，要求明确的 model_api、免费 tier、核查日期及官方证据链接；免绑卡需要 no_card 明确为真，常设视图只包含 permanent/recurring。付费订阅附带额度、仅自托管或非推理权益不计入精选，证据不足留在完整档案。英文页共享分类和官方链接；free_api_summaries_en.json 保存 Dot 精译的短摘要与精确中文源；原文改变时隐藏旧译。常设视图及 llms-full.txt 使用同文件内单独的 recurring 中英摘要，以 recurring_source_sha 绑定实际权益字段；不可复用混合厂商摘要，源字段变化时只显示待复核提示及厂商档案/官方链接，核对后更新源指纹和双语摘要。
 
 维护 canonical、互惠 hreflang、sitemap 和可直接抓取的 HTML，保留全文阅读器 noindex 与原始 articles 抓取限制。机器人搜索与训练权限分开，不以训练开放换取搜索排名。IndexNow 工作流以 main GitHub Pages 成功部署事件为触发，比较前后发布提交的 canonical 页面变化，并等待真实 EdgeOne 自定义域名 sitemap 内容指纹匹配；配置 INDEXNOW_KEY 与站点根目录公开验证文件后启用。无变化或未配置时跳过。

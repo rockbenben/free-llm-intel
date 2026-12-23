@@ -1969,7 +1969,8 @@ def _comparison_body(rows: list[dict], view: str, language: str, root_rel: str) 
     cells = []
     for row in rows:
         vid, name, date = row["id"], row.get("name") or row["id"], row["reviewed"]
-        tiers = [tier for tier in _TIER_LABELS if tier in (row.get("tiers") or ())]
+        tiers = [tier for tier in _TIER_LABELS if tier in (row.get("tiers") or ())
+                 and (view != "recurring" or tier in {"permanent", "recurring"})]
         badges = "".join(f'<span class="pill ok">{_esc(_TIER_LABELS[tier][int(en)])}</span>' for tier in tiers)
         payment = (tr("确认免绑卡", "No payment method required") if row.get("no_card") is True else
                    tr("需绑卡 / 付款方式", "Payment method required") if row.get("signup") == "card" else
@@ -2003,11 +2004,21 @@ def _comparison_body(rows: list[dict], view: str, language: str, root_rel: str) 
         summary = (f'<p{summary_lang} class="item-title">{_inline_html(summary_value)}</p>'
                    if summary_value and summary_value != row["free_quota"] else "")
         compat = f'<p>{tr("OpenAI 兼容端点", "OpenAI-compatible endpoint")}: <code>{_esc(endpoint)}</code></p>' if endpoint else ""
+        if view == "recurring":
+            # A provider may have several kinds of offers. Never copy the full
+            # profile into a view that promises only standing/recurring access.
+            scoped = (row.get("recurring_summary") or {}).get("en" if en else "zh")
+            offer = (f'<p class="item-title">{_inline_html(scoped)}</p>' if scoped else
+                     f'<p>{tr("常设权益细节待复核，见官方来源。", "Standing offer details await verification; see official sources.")}</p>')
+            details_html = (f'{offer}<p><a href="{_esc(root_rel)}vendors/{_esc(vid)}/">'
+                            f'{tr("完整厂商档案与其他权益", "Full provider profile and other offers")}</a></p>{compat}')
+        else:
+            details_html = f'{summary}<p{notes_lang}>{_inline_html(row["free_quota"])}</p>{notes}{compat}'
         cells.append(f"""
 <tr data-provider="{_esc(vid)}">
 <td><strong><a href="{_esc(root_rel)}vendors/{_esc(vid)}/">{_esc(name)}</a></strong><div class="meta-row">{badges}</div></td>
 <td><p>{payment}</p><p>{tr("最近核查", "Verified")}: <time datetime="{_esc(date)}">{_esc(date)}</time></p>{updated_note}{sources}</td>
-<td>{summary}<p{notes_lang}>{_inline_html(row["free_quota"])}</p>{notes}{compat}</td></tr>""")
+<td>{details_html}</td></tr>""")
     note = tr("模型、地区、账户与用途可能有不同条件。免费不等于永久免费或无限量，不代表实际调用实测；使用前查看官方定价及账户限额。",
               "Limits depend on model, region, account and use case. Free does not mean unlimited or guaranteed forever. These are documented terms, not live inference tests. Check the provider pricing and account limits before use.")
     if en:
@@ -2208,13 +2219,17 @@ def _render_geo_files(
 
     full_lines += ["## 四、常设免费模型 API 摘要（不含一次性赠额与付费订阅）", ""]
     for row in _free_api_rows(quotas, "recurring"):
-        tiers = set(row.get("tiers") or [])
         vid = row["id"]
         compat = (row.get("openai_compat") or {}).get("base_url") or ""
         compat_note = f" | OpenAI兼容: {compat}" if compat else ""
+        summary = (row.get("recurring_summary") or {}).get("zh") or "常设权益细节待复核，见官方来源。"
+        date_note = f"最近核查 {row['reviewed']}"
+        updated = row.get("profile_updated", "")
+        if _is_iso_date(updated) and updated > row["reviewed"]:
+            date_note += f" | 档案事实更新 {updated}"
         full_lines.append(
             f"- {row['name']}（{SIGNUP_LABELS.get(row.get('signup', ''), '')}）："
-            f"{_truncate(_plain(row.get('summary') or row.get('free_quota') or ''), 180)}{compat_note} | 核查 {row['reviewed']} | {base}vendors/{vid}/"
+            f"{_plain(summary)}{compat_note} | {date_note} | {base}vendors/{vid}/"
         )
     full_lines.append("")
 

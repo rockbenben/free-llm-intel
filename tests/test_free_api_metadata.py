@@ -2,7 +2,8 @@
 import unittest
 from unittest.mock import patch
 import provider_profiles
-from crawler_llm_intel import build_quotas_payload, verified_english_summary
+from crawler_llm_intel import (build_quotas_payload, verified_english_summary,
+                               recurring_source_sha, verified_recurring_summary)
 
 class FreeApiMetadataTests(unittest.TestCase):
     def test_projection_requires_explicit_flags(self):
@@ -58,3 +59,14 @@ class FreeApiMetadataTests(unittest.TestCase):
         self.assertEqual(verified_english_summary(data, "alpha", "免费 10 次"), "10 free requests")
         self.assertEqual(verified_english_summary(data, "alpha", "免费 5 次"), "")
         self.assertEqual(verified_english_summary(data, "unknown", "免费 10 次"), "")
+
+    def test_recurring_summary_is_source_bound_and_fails_closed(self):
+        row = {"id": "alpha", "tiers": ["permanent", "onetime"], "summary": "Mixed",
+               "free_quota": "Standing 10/day; registration 100 one time"}
+        data = {"alpha": {"recurring": {"source_sha256": recurring_source_sha(row),
+                                       "zh": "每天10次", "en": "10/day"}}}
+        self.assertEqual(verified_recurring_summary(data, row), {"zh": "每天10次", "en": "10/day"})
+        self.assertEqual(verified_recurring_summary(data, dict(row, free_quota="Changed")), {})
+        self.assertEqual(verified_recurring_summary(data, dict(row, tiers=["onetime"])), {})
+        self.assertEqual(verified_recurring_summary({"alpha": None}, row), {})
+        self.assertEqual(verified_recurring_summary(data, dict(row, reviewed="2026-12-24"))["en"], "10/day")

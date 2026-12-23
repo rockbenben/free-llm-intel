@@ -7798,6 +7798,27 @@ def verified_english_summary(translations: dict, vendor_id: str, source: str) ->
     return en.strip() if isinstance(en, str) else ""
 
 
+def recurring_source_sha(row: dict) -> str:
+    """Bind scoped recurring summaries to the currently effective offer facts."""
+    import hashlib
+    fields = ("tiers", "summary", "free_quota", "validity", "preconditions",
+              "free_models", "tier_caveats", "promotions", "no_card", "signup", "openai_compat")
+    raw = json.dumps({key: row.get(key) for key in fields}, ensure_ascii=False,
+                     sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+
+def verified_recurring_summary(translations: dict, row: dict) -> dict:
+    saved = translations.get(row["id"])
+    entry = saved.get("recurring", {}) if isinstance(saved, dict) else {}
+    if (not set(row.get("tiers") or ()) & {"permanent", "recurring"}
+            or not isinstance(entry, dict) or entry.get("source_sha256") != recurring_source_sha(row)):
+        return {}
+    if all(isinstance(entry.get(k), str) and entry[k].strip() for k in ("zh", "en")):
+        return {k: entry[k].strip() for k in ("zh", "en")}
+    return {}
+
+
 def build_quotas_payload(vendors: list[dict], reviews: dict[str, str]) -> dict:
     """「免费额度与活动一览」的机读版（quotas.json）：README Part 1–4 的结构化镜像。
 
@@ -7847,6 +7868,10 @@ def build_quotas_payload(vendors: list[dict], reviews: dict[str, str]) -> dict:
             "profile_updated": profile_updated,
             "evidence_urls": evidence_urls,
         })
+    for row in rows:
+        scoped = verified_recurring_summary(english_summaries, row)
+        if scoped:
+            row["recurring_summary"] = scoped
     return {"count": len(rows), "vendors": rows}
 
 

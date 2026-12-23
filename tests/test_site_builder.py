@@ -299,6 +299,28 @@ class TestSiteBuilderIsolated(unittest.TestCase):
         self.assertEqual([r["id"] for r in site_builder._free_api_rows(quotas, "no-card")], ["alpha", "onetime"])
         self.assertEqual([r["id"] for r in site_builder._free_api_rows(quotas, "recurring")], ["alpha", "unknown-card"])
 
+    def test_recurring_view_does_not_leak_unrelated_offers(self):
+        row = {"id": "alpha", "name": "Alpha", "model_api": True, "no_card": True,
+               "tiers": ["permanent", "onetime"], "reviewed": "2026-12-01",
+               "profile_updated": "2026-12-23", "links": [("Pricing", "https://alpha.test/pricing")],
+               "summary": "standing + signup bonus", "summary_en": "standing + signup bonus",
+               "free_quota": "signup bonus 100", "validity": "signup bonus expires",
+               "free_models": ["signup bonus model"], "tier_caveats": ["signup bonus only"],
+               "recurring_summary": {"zh": "每天10次", "en": "10/day"}}
+        for lang, expected in (("zh-CN", "每天10次"), ("en", "10/day")):
+            recurring = site_builder._comparison_body([row], "recurring", lang, "../../")
+            self.assertIn(expected, recurring)
+            self.assertNotIn("signup bonus", recurring)
+            self.assertNotIn("One-time trial", recurring)
+            self.assertNotIn("一次性试用", recurring)
+            self.assertIn("2026-12-23", recurring)
+            all_offers = site_builder._comparison_body([row], "all", lang, "../")
+            self.assertIn("signup bonus", all_offers)
+            stale = site_builder._comparison_body([dict(row, recurring_summary={})], "recurring", lang, "../../")
+            self.assertNotIn("signup bonus", stale)
+            self.assertNotIn(expected, stale)
+
+
     def test_discovery_pages_have_reciprocal_language_and_visible_evidence(self):
         self._run_build()
         zh = (self.docs / "free-api/no-card/index.html").read_text(encoding="utf-8")
