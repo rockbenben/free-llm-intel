@@ -3710,6 +3710,7 @@ def crawl_vendor(vendor: dict, sources: list[dict], session: requests.Session,
 
 from provider_profiles import (
     get_provider_profile,
+    get_profile_evidence,
     render_freellm_table,
     translate_to_zh,
     _restore_brand_names,
@@ -3908,10 +3909,11 @@ def render_guide_section(records: list[tuple[int, VendorIntel, dict]]) -> list[s
         L.append(f"### 0. 懒人首选：不知道选谁，先注册这 {len(picks)} 个")
         L.append("")
         L.append(f"> 这 {len(picks)} 家都提供**常设免费 API**，权益来自官方免费模型或定期刷新的免费档。"
-                 "按用途挑选，接入前核对免费模型和限额。需要绑卡的平台会单独标注。")
+                 "按用途挑选，接入前核对免费模型和限额。已核实免绑卡或明确需绑卡的平台会单独标注，其他按官方说明核实。")
         L.append("")
         for n, (idx, intel, prof, reason) in enumerate(picks, 1):
-            card_label = "（需绑卡）" if get_guide_meta(intel.vendor_id).get("signup") == "card" else ""
+            meta = get_guide_meta(intel.vendor_id)
+            card_label = "（需绑卡）" if meta.get("signup") == "card" else ("（免绑卡）" if meta.get("no_card") is True else "")
             L.append(f"{n}. {link(idx, prof)}{card_label} —— {reason}")
         L.append("")
 
@@ -3929,11 +3931,11 @@ def render_guide_section(records: list[tuple[int, VendorIntel, dict]]) -> list[s
     L.append("|---|---|---|")
     tier_defs = [
         ("A. 常设免费权益",
-         "现行方案提供常设免费用量，**无需付款方式**；适用模型、额度和用途以官方规则为准",
+         "现行方案提供常设免费用量，未标注需验证付款方式；具体领取条件和适用范围以官方规则为准",
          lambda m, _p: m.get("signup") != "card"
                        and bool({"permanent", "recurring"} & set(m.get("tiers") or []))),
         ("B. 一次性赠额或试用",
-         "**无需付款方式**；核对领取资格、有效期和适用范围",
+         "未标注需验证付款方式；核对领取资格、有效期和适用范围",
          lambda m, _p: m.get("signup") != "card"
                        and "onetime" in (m.get("tiers") or [])
                        and not ({"permanent", "recurring"} & set(m.get("tiers") or []))),
@@ -3974,7 +3976,7 @@ def render_guide_section(records: list[tuple[int, VendorIntel, dict]]) -> list[s
     L.append(f"- 已标注 **{len(card)} 家需验证付款方式**。账号验证、试用资格和额度领取条件见各家档案。")
     L.append("- ⚠️ **需绑卡**（可能有验证扣款或最低首付，赠金到账后也请立即设预算告警）："
              + "、".join(card) + "。")
-    L.append("- 国内平台未完成实名时可能被限速（如 PPIO），但这是注册流程的一部分，不是额外门槛。")
+    L.append("- 邮箱、手机号或实名仅表示注册渠道或身份要求，不代表已确认免绑卡。具体付款方式与免费额度领取条件请核对官方说明。")
     L.append("")
 
     L.append("### 3. 按场景选")
@@ -7787,6 +7789,15 @@ def vendor_anchor(idx: int, prof: dict) -> str:
 _PART_BY_CATEGORY = {"domestic": 1, "international": 2, "cloud": 3, "tools": 4}
 
 
+def verified_english_summary(translations: dict, vendor_id: str, source: str) -> str:
+    """Use a local precision translation only while its exact source still matches."""
+    entry = translations.get(vendor_id)
+    if not isinstance(entry, dict) or not source or entry.get("source") != source:
+        return ""
+    en = entry.get("en")
+    return en.strip() if isinstance(en, str) else ""
+
+
 def build_quotas_payload(vendors: list[dict], reviews: dict[str, str]) -> dict:
     """「免费额度与活动一览」的机读版（quotas.json）：README Part 1–4 的结构化镜像。
 
@@ -7798,6 +7809,8 @@ def build_quotas_payload(vendors: list[dict], reviews: dict[str, str]) -> dict:
     `reviewed` 取例行复查日期，让机器读者也能判断「这条情报多久没核过了」。
     确定性：无时间戳、键序固定。
     """
+    summary_path = Path(__file__).with_name("free_api_summaries_en.json")
+    english_summaries = json.loads(summary_path.read_text(encoding="utf-8")) if summary_path.is_file() else {}
     pairs = [(vendor, sanitize_profile_view(
                        get_provider_profile(vendor.get("id", "unknown"),
                                            vendor.get("brand", ""),
@@ -7807,6 +7820,7 @@ def build_quotas_payload(vendors: list[dict], reviews: dict[str, str]) -> dict:
     for idx, (vendor, prof) in enumerate(bucket_by_readme_order(pairs), 1):
         vid = vendor.get("id", "unknown")
         meta = get_guide_meta(vid)
+        profile_updated, evidence_urls = get_profile_evidence(vid)
         rows.append({
             "rank": idx,
             "id": vid,
@@ -7816,7 +7830,11 @@ def build_quotas_payload(vendors: list[dict], reviews: dict[str, str]) -> dict:
             "anchor": vendor_anchor(idx, prof),
             "signup": meta.get("signup", ""),
             "tiers": meta.get("tiers", []),
-            "in_guide": bool(meta),
+            "model_api": meta.get("model_api") is True,
+            "summary": meta.get("short", ""),
+            "summary_en": verified_english_summary(english_summaries, vid, meta.get("short", "")),
+            "no_card": meta.get("no_card") is True,
+            "in_guide": bool(meta.get("tiers")),
             "free_quota": prof.get("free_quota", ""),
             "validity": prof.get("validity", ""),
             "free_models": prof.get("free_models", []),
@@ -7826,6 +7844,8 @@ def build_quotas_payload(vendors: list[dict], reviews: dict[str, str]) -> dict:
             "openai_compat": prof.get("openai_compat"),
             "links": prof.get("links", []),
             "reviewed": reviews.get(vid, ""),
+            "profile_updated": profile_updated,
+            "evidence_urls": evidence_urls,
         })
     return {"count": len(rows), "vendors": rows}
 

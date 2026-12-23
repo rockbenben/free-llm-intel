@@ -1,0 +1,60 @@
+name: IndexNow
+
+# Branch-based GitHub Pages success is the trigger; the live EdgeOne site's
+# sitemap must additionally match the deployed version before submission.
+"on":
+  deployment_status:
+  workflow_dispatch:
+    inputs:
+      deployment_sha:
+        description: "Full SHA of the successful main GitHub Pages deployment to retry"
+        required: true
+        type: string
+
+permissions:
+  actions: read
+  contents: read
+  deployments: read
+
+jobs:
+  notify:
+    if: (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'github-pages' && github.event.deployment.ref == 'main')
+    # Serialize eligible jobs only; unrelated deployment status events do not
+    # occupy the concurrency group or cancel a pending successful deployment.
+    concurrency:
+      group: indexnow-notify
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.deployment.sha || 'main' }}
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      # Configure INDEXNOW_KEY as a repository Actions secret and deploy
+      # docs/<key>.txt containing that key (public, required by IndexNow).
+      # Without the secret this step safely does nothing.
+      - name: Notify IndexNow of deployed canonical URL changes
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          RETRY_SHA: ${{ inputs.deployment_sha }}
+        run: |
+          checkpoint="$RUNNER_TEMP/indexnow-checkpoint.json"
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
+            python -m ops.indexnow --deployment-sha "$RETRY_SHA" --checkpoint "$checkpoint"
+          else
+            python -m ops.indexnow --deployment-event "$GITHUB_EVENT_PATH" --checkpoint "$checkpoint"
+          fi
+      - name: Save successful checkpoint
+        uses: actions/upload-artifact@v7
+        with:
+          name: indexnow-checkpoint
+          path: ${{ runner.temp }}/indexnow-checkpoint.json
+          if-no-files-found: ignore
+          overwrite: true
+          retention-days: 90

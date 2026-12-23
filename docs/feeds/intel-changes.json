@@ -1,5 +1,5 @@
 {
-  "count": 129,
+  "count": 134,
   "fields": [
     "date",
     "kind",
@@ -10,6 +10,51 @@
     "url"
   ],
   "items": [
+    [
+      "2026-12-23",
+      "quota",
+      "tencent_hunyuan",
+      "腾讯混元 (TokenHub)",
+      "额度变化 · 腾讯混元 (TokenHub)：本次核查：TokenHub 官方新人体验包迁移，语言与多模态理解主账号共享 100 万 Tokens，领取活动截止 2026-12-31。",
+      "free_quota：首次开通免费赠送生文/多模态 **共 100 万 tokens**（8 款模型共享消耗）+ 文本嵌入模型 **100 万 tokens**，有效期均 **1 年**；默认资源包耗尽后不自动转入后付费 → TokenHub 新人免费体验包活动截至 2026-12-31；每个主账号一次，语言模型与多模态理解模型均列有 100 万 Tokens 免费体验额度，主账号共享。\nvalidity：免费资源包有效期 **1 年**（官方文档原文） → 语言和多模态理解模型额度自领取起 1 年；领取活动截至 2026-12-31。\nfree_models：`Hunyuan-a13b` / `Hunyuan-role-latest` / `Hunyuan-translation` / `Hunyuan-translation-lite` / `Tencent HY Vision 1.5 Instruct` / `Hunyuan-turbos-vision` / `Hunyuan-t1-vision` / `Hunyuan-turbos-vision-video` —— 首次开通赠送 **共 100 万 tokens，共享消耗，有效期 1 年**；接口默认限制 **5 并发**、`Hunyuan-embedding` —— 赠送 **100 万 tokens，有效期 1 年**、旗舰/其他模型：`Hy4 preview`、`Hy3` 等或额度耗尽后按 token 后付费 → 全部语言模型 100 万 Tokens 免费体验额度，有效期 1 年；主账号共享，以控制台为准。、全部多模态理解模型 100 万 Tokens 免费体验额度，有效期 1 年；视觉生成另见分项额度。\ntier_caveats：免费额度分两类：8 款生文/视觉/翻译模型**合并共享** 100 万 tokens，以及 `Hunyuan-embedding` 独立 100 万 tokens，有效期均为 1 年、默认情况下，免费资源包耗尽或到期后**不会自动转入后付费**，未主动开通后付费将报错中断、混元生文接口默认限制 **5 个并发**，由主子账号共享 → 主账号共享额度，每个模型仅可领取一次。、默认未开后付费时额度耗尽停止调用。\npreconditions：腾讯云注册并完成实名认证 → 腾讯云注册、实名认证并开通 TokenHub；具体付款方式要求以账户为准。\npromotions：兼容 OpenAI 格式 API；模型接入统一在 TokenHub 调度台管理。 → 活动截至 2026-12-31，支持模型广场、开通管理领取或首次调用自动领取。",
+      "https://github.com/rockbenben/free-llm-intel#8-腾讯混元-tokenhub"
+    ],
+    [
+      "2026-12-23",
+      "quota",
+      "anthropic",
+      "Anthropic Claude",
+      "额度变化 · Anthropic Claude：本次核查：现行 Claude API 定价 FAQ 明确无免费档、自助试用或新用户免费 credits。",
+      "free_quota：官方 API 定价 FAQ 确认新用户有测试赠额，公开页未标金额和期限；网页端 Claude Free 与订阅附送权益分别适用。 → Claude API 没有免费档、自助试用或新用户免费额度；起步需购买 $5 Credits，合格付费订阅附送 API credits，企业评估联系销售。网页端 Claude Free 不等于 API 免费。\nvalidity：网页免费版额度受每 5 小时与每周双重限制（Limited usage every 5 hours and every week）；API 测试额度以账户到账为准 → 网页免费版有用量限制；API 无新用户赠额。\nfree_models：**API 无免费模型层**：当前代际 `Claude Fable 5.1`、`Claude Opus 5.5`、`Claude Sonnet 5.5`、`Claude Haiku 4.5`（上下文最高 1M，随模型而异）均按量付费，`Sonnet 5`/`Opus 5`/`Fable 5` 等已移入 legacy models；新用户少量测试 credits 可抵扣、网页端 Claude 免费版（Free plan）—— 支持 `Sonnet` 与 `Haiku`（不支持 `Opus` 与 `Fable`），额度按 **5 小时滚动窗口**重置，上下文最高可达 1M（因模型而异）；**不含 Claude Code**（官方原文 “Claude Code is included in all paid plans”） → **API 无免费模型层**；Claude 模型 API 按量付费。、网页端 Claude 免费版不提供免费 API，也不等同 Claude Code 免费使用。\ntier_caveats：API 赠额供新用户测试；Claude 网页 Free 的刷新周期与 API 账户额度分开。 → API 没有自助免费试用；Claude 网页 Free 与付费订阅 API credits 分开。",
+      "https://github.com/rockbenben/free-llm-intel#26-anthropic-claude"
+    ],
+    [
+      "2026-12-23",
+      "quota",
+      "groq",
+      "Groq Cloud (LPU 推理)",
+      "额度变化 · Groq Cloud (LPU 推理)：本次核查：Groq 官方免费速率表已调整，GPT-OSS/Qwen 主力模型降至 10 RPM / 100 RPD（实际组织限额以控制台为准）。",
+      "free_models：`openai/gpt-oss-120b`、`openai/gpt-oss-20b` —— 免费层 **30 RPM / 1,000 RPD / 8K TPM / 200K TPD**、`qwen/qwen3.8-27b` —— 免费层 **30 RPM / 1,000 RPD / 8K TPM / 200K TPD**、`openai/gpt-oss-safeguard-20b` —— 免费层 **3 RPM / 1,000 RPD / 2K TPM / 200K TPD**（限额明显更低）、`meta-llama/llama-prompt-guard-2-22m`、`meta-llama/llama-prompt-guard-2-86m` —— 免费层 **30 RPM / 14.4K RPD / 15K TPM / 500K TPD**、`canopylabs/orpheus-v1-english`、`canopylabs/orpheus-arabic-saudi`（TTS） —— 免费层 **10 RPM / 100 RPD / 1.2K TPM / 3.6K TPD**、`whisper-large-v3`、`whisper-large-v3-turbo`（STT） —— 免费层 **20 RPM / 2,000 RPD / 7.2K ASH / 28.8K ASD**、免费层为组织级计量、缓存命中 token 不计入限速；更高限额 / Batch / Flex 需升级 Developer plan；旧 Llama-3.1-8b / Llama-3.3-70b 未出现在免费层速率表中 → `openai/gpt-oss-120b`、`openai/gpt-oss-20b` —— 免费层 **10 RPM / 100 RPD / 8K TPM / 200K TPD**、`qwen/qwen3.8-27b` —— 免费层 **10 RPM / 100 RPD / 8K TPM / 200K TPD**、`openai/gpt-oss-safeguard-20b` —— 免费层 **3 RPM / 100 RPD / 2K TPM / 200K TPD**（限额明显更低）、`meta-llama/llama-prompt-guard-2-22m`、`meta-llama/llama-prompt-guard-2-86m` —— 免费层 **10 RPM / 100 RPD / 15K TPM / 500K TPD**、`canopylabs/orpheus-v1-english`、`canopylabs/orpheus-arabic-saudi`（TTS） —— 免费层 **10 RPM / 100 RPD / 1.2K TPM / 3.6K TPD**、`whisper-large-v3`、`whisper-large-v3-turbo`（STT） —— 免费层 **10 RPM / 100 RPD / 1.8K ASH / 7.2K ASD**、免费层为组织级计量、缓存命中 token 不计入限速；更高限额 / Batch / Flex 需升级 Developer plan；旧 Llama-3.1-8b / Llama-3.3-70b 未出现在免费层速率表中\ntier_caveats：免费层只覆盖 gpt-oss / Qwen / 部分工具模型（gpt-oss 为 30 RPM / 1,000 RPD / 8K TPM，组织级计量）；**旧 Llama-3.1-8b、Llama-3.3-70b 已转 Enterprise 付费**，按旧清单调用会扣费、Batch、Flex、更高限额需付费 Developer plan；缓存命中的 token 不计入限速 → 免费层只覆盖 gpt-oss / Qwen / 部分工具模型（gpt-oss 为 10 RPM / 100 RPD / 8K TPM，组织级计量）；**旧 Llama-3.1-8b、Llama-3.3-70b 已转 Enterprise 付费**，按旧清单调用会扣费、Batch、Flex、更高限额需付费 Developer plan；缓存命中的 token 不计入限速",
+      "https://github.com/rockbenben/free-llm-intel#31-groq-cloud-lpu-推理"
+    ],
+    [
+      "2026-12-23",
+      "quota",
+      "ai21_labs",
+      "AI21 Labs",
+      "额度变化 · AI21 Labs：本次核查：旧 Jamba API 已于 2026-08-09 下线；旧定价页试用宣传不能证明新平台可调用免费 API。",
+      "free_quota：$10 免费试用额度 → 旧定价页仍显示 $10/7 天试用，但对应 Jamba API 已下线；新平台免费额度未核实。\nvalidity：7 天有效 → 旧 Jamba API 2026-08-09 下线；新平台权益待核。\nfree_models：`Jamba Mini` —— $10 试用额度（7 天有效），标准费率 $0.2/1M 输入、$0.4/1M 输出、`Jamba Large` —— $10 试用额度（7 天有效），标准费率 $2/1M 输入、$8/1M 输出 → **无可核实的 Studio 免费推理端点**；Jamba API 已下线。",
+      "https://github.com/rockbenben/free-llm-intel#44-ai21-labs"
+    ],
+    [
+      "2026-12-23",
+      "quota",
+      "inference_net",
+      "Inference.net",
+      "额度变化 · Inference.net：本次核查：Inference Pass 属付费订阅，当前官方 DeepSeek V4.1 Flash 1214 使用量预估下调，未核实无需付款的免费权益。",
+      "free_quota：新增按月订阅 Inference Pass：Starter $20/月，约 12,000 次 DeepSeek V4.1 Flash 1214 turns/月；Pro $100/月，约 14,000 次/周；Fleet $200/月，约 28,000 次/周。Starter 每月重置，Pro 和 Fleet 每周重置。页面未证明存在无需付费即可领取的免费额度。 → 未核实无需付费即可领取的免费推理额度。首次符合资格的付款赠 $5，属于付费优惠。\nvalidity：100 万请求为档内包含额度（是否按月重置官方页未载明） → 不适用；付费 Starter 按月重置，Pro/Fleet 按周重置。\nfree_models：**Starter（$20/月）** —— DeepSeek V4.1 Flash 1214 约 12,000 次/月；GLM-5.3 约 1,400 次/月；Kimi K3.1 Pro 约 910 次/月；Kimi K3.1 Pro Cyber 约 310 次/月；Claude Opus 5.5 约 250 次/月；GPT-6.3 Astra 约 120 次/月、**Pro（$100/月）** —— DeepSeek V4.1 Flash 1214 约 14,000 次/周；GLM-5.3 约 1,600 次/周；Kimi K3.1 Pro 约 1,000 次/周；Kimi K3.1 Pro Cyber 约 350 次/周；Claude Opus 5.5 约 290 次/周；GPT-6.3 Astra 约 140 次/周、**Fleet（$200/月）** —— DeepSeek V4.1 Flash 1214 约 28,000 次/周；GLM-5.3 约 3,200 次/周；Kimi K3.1 Pro 约 2,100 次/周；Kimi K3.1 Pro Cyber 约 710 次/周；Claude Opus 5.5 约 590 次/周；GPT-6.3 Astra 约 290 次/周 → 未核实无需付费的免费推理模型；Inference Pass 是付费订阅。\npreconditions：注册账号，**仅支持 GitHub / Google OAuth**（`inference.net/register`） → 注册账号并按量付费或购买订阅；具体付款方式以官网为准。\npromotions：首充活动：首次符合资格的付款可获赠 $5 迎新赠金（Get $5 welcome credit on your first eligible payment）；无免费档额外活动。 → 首次符合资格的付款赠 $5；Inference Pass Starter $20/月、Pro $100/月、Fleet $200/月，均为付费订阅。",
+      "https://github.com/rockbenben/free-llm-intel#52-inferencenet"
+    ],
     [
       "2026-12-20",
       "quota",

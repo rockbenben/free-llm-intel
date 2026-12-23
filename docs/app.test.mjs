@@ -280,6 +280,7 @@ test('mapRow: langs 取第 8 列，老索引缺列退回空串', () => {
 test('matchQuotaFilters: 按分区、有免费额度、免绑卡、长期/周期与 OpenAI 兼容筛选', () => {
   const base = {
     part: 1,
+    no_card: true,
     in_guide: true,
     signup: 'phone',
     tiers: ['permanent'],
@@ -291,8 +292,8 @@ test('matchQuotaFilters: 按分区、有免费额度、免绑卡、长期/周期
   assert.equal(FLI.matchQuotaFilters({ ...base, tiers: [] }, { onlyGuide: true }), false);
   assert.equal(FLI.matchQuotaFilters({ ...base, tiers: ['selfhost'] }, { onlyGuide: true }), false);
   assert.equal(FLI.matchQuotaFilters({ ...base, tiers: ['evaluation'] }, { onlyGuide: true }), true);
-  assert.equal(FLI.matchQuotaFilters({ ...base, signup: 'card' }, { noCard: true }), false);
-  assert.equal(FLI.matchQuotaFilters({ ...base, signup: 'phone' }, { noCard: true }), true);
+  assert.equal(FLI.matchQuotaFilters({ ...base, signup: 'card', no_card: false }, { noCard: true }), false);
+  assert.equal(FLI.matchQuotaFilters({ ...base, signup: 'phone', no_card: undefined }, { noCard: true }), false);
   assert.equal(FLI.matchQuotaFilters({ ...base, tiers: ['onetime'] }, { longTerm: true }), false);
   assert.equal(FLI.matchQuotaFilters({ ...base, tiers: ['limited', 'selfhost'] }, { longTerm: true }), false);
   assert.equal(FLI.matchQuotaFilters({ ...base, tiers: ['evaluation'] }, { longTerm: true }), false);

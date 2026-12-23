@@ -184,7 +184,7 @@ SYSTEM_PROMPT = """你是「免费 LLM API 情报」核查员，服务于一个�
 4. evidence 给出 1-6 条页面原文逐字摘录（不要翻译、不要改写、不要省略号拼接），\
    url 必须使用该引文所在页面的来源地址，按来源栏逐字填写。\
 每条必须能在给定页面文本中连续找到；所有数字、模型名必须与原文一致。
-5. 攻略归类 guide_meta 仅在归类确实需要变化时给出：tiers 取值 permanent（当前常设的免费用量）、onetime（一次性赠额或试用）、recurring（常设免费额度按周期刷新）、limited（限时免费或公测）、evaluation（专供非生产评估或研究的额度）、selfhost（开源权重自托管）。按已证实的具体权益归类，short 写清适用产品、档位和门槛。限时活动、试用、仅存量用户可用或非生产评估的额度即使周期发放，也不能归入 permanent 或 recurring。付费订阅、首充、申请制扶持的福利写入 promotions，不算普遍可领的额度。自带 API Key 免费、费率表写 0 元、套餐名为 Free 均不足以证明新用户能免费使用托管模型；需核实账号能否调用及是否要先付费。\
+5. 攻略归类 guide_meta 仅在归类确实需要变化时给出：tiers 取值 permanent（当前常设的免费用量）、onetime（一次性赠额或试用）、recurring（常设免费额度按周期刷新）、limited（限时免费或公测）、evaluation（专供非生产评估或研究的额度）、selfhost（开源权重自托管）。按已证实的具体权益归类，short 写清适用产品、档位和门槛。限时活动、试用、仅存量用户可用或非生产评估的额度即使周期发放，也不能归入 permanent 或 recurring。付费订阅、首充、申请制扶持的福利写入 promotions，不算普遍可领的额度。 已明确提供托管文本模型推理 API 才设置 model_api=true，只有经官方证据确认免费模型 API 无需付款方式时才设置 no_card=true；付费订阅、BYOK、自托管、网页聊天、工具调用、嵌入/语音专用 API 不能证明免费文本模型 API。未知不填，官方明确取消或不适用时设 false。自带 API Key 免费、费率表写 0 元、套餐名为 Free 均不足以证明新用户能免费使用托管模型；需核实账号能否调用及是否要先付费。\
 signup 取值 email/phone/card（email=邮箱或 OAuth、或邮箱与手机号并列可选；phone=中国大陆账号以手机号为必需/主注册通道（+86 短信验证码、常伴随实名），邮箱仅为可选绑定或海外入口；card=需绑卡），scenarios 取值 code/flagship/longctx/multimodal/image/embed/deploy/credit/referral/student，\
 short 是一句话额度摘要，tip 是一句话防扣费提示；注册页 / 官方文档证明手机号是必需或主注册通道时 signup 取 phone，邮箱与手机号真正并列可选时仍取 email。
 6. 输出只能是一个 JSON 对象，不要输出解释、Markdown 代码块或多余文字。"""
@@ -727,6 +727,11 @@ def validate_patch(data: dict, evidence_by_url: dict[str, list[str]]) -> dict:
                     isinstance(scenario, str) and scenario in ALLOWED_SCENARIOS for scenario in sc):
                 raise AiReviewError("guide_meta.scenarios 非法")
             guide_meta["scenarios"] = sc
+        for key in ("model_api", "no_card"):
+            if key in gm:
+                if not isinstance(gm[key], bool):
+                    raise AiReviewError(f"guide_meta.{key} 非布尔值")
+                guide_meta[key] = gm[key]
         for key in ("short", "tip"):
             if key in gm:
                 if not isinstance(gm[key], str) or not gm[key].strip():

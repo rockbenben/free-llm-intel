@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta id="theme-color-override" name="theme-color" content="#f6f7f9" media="not all">
+<script>function applyTheme(theme){var o=theme==='light'||theme==='dark';var m=document.querySelector('meta[name="color-scheme"]');if(m)m.content=o?theme:'light dark';var tc=document.getElementById('theme-color-override');if(tc){tc.content=theme==='dark'?'#0e1319':'#f6f7f9';tc.media=o?'all':'not all';}if(o)document.documentElement.setAttribute('data-theme',theme);else document.documentElement.removeAttribute('data-theme');}try{applyTheme(localStorage.getItem('fli-theme'));}catch(e){}</script>
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1319" media="(prefers-color-scheme: dark)">
+<title>免费大模型 API 对比：额度、限速与官方证据 · Free LLM Intel</title>
+<meta name="description" content="免费大模型 API 对比：额度、限速与官方证据。28 家符合条件；附核查日期、适用条件及可复核的官方来源。">
+<link rel="canonical" href="https://free-llm-intel.aishort.top/free-api/">
+ <link rel="alternate" hreflang="zh-CN" href="https://free-llm-intel.aishort.top/free-api/">
+ <link rel="alternate" hreflang="en" href="https://free-llm-intel.aishort.top/en/free-api/">
+ <link rel="alternate" hreflang="x-default" href="https://free-llm-intel.aishort.top/free-api/">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LLM 情报聚合台 · free-llm-intel">
+<meta property="og:title" content="免费大模型 API 对比：额度、限速与官方证据 · Free LLM Intel">
+<meta property="og:description" content="免费大模型 API 对比：额度、限速与官方证据。28 家符合条件；附核查日期、适用条件及可复核的官方来源。">
+<meta property="og:url" content="https://free-llm-intel.aishort.top/free-api/">
+<meta property="og:image" content="https://free-llm-intel.aishort.top/images/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="免费大模型 API 对比：额度、限速与官方证据 · Free LLM Intel">
+<meta name="twitter:description" content="免费大模型 API 对比：额度、限速与官方证据。28 家符合条件；附核查日期、适用条件及可复核的官方来源。">
+<meta name="twitter:image" content="https://free-llm-intel.aishort.top/images/social-preview.png">
+<link rel="alternate" type="application/rss+xml" title="LLM 厂商动态（合并流）" href="../feeds/llm-news-all.xml">
+<link rel="alternate" type="application/rss+xml" title="LLM 情报周报" href="../feeds/llm-weekly.xml">
+<link rel="alternate" type="application/rss+xml" title="LLM 免费额度 · 政策变化" href="../feeds/llm-intel-changes.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"免费大模型 API 对比：额度、限速与官方证据","description":"免费大模型 API 对比：额度、限速与官方证据。28 家符合条件；附核查日期、适用条件及可复核的官方来源。","url":"https://free-llm-intel.aishort.top/free-api/","inLanguage":"zh-CN","dateModified":"2026-12-23"}</script>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-subtle: #f1f4f7;
+  --fg: #18212b;
+  --muted: #556270;
+  --line: #e2e7ee;
+  --line-strong: #cdd5df;
+  --card: #ffffff;
+  --card-hover: #f3f6f9;
+  --accent: #0f766e;
+  --accent-hover: #115e59;
+  --accent-soft: #ecfdf5;
+  --accent-line: #99d5cc;
+  --chip-bg: #eef2f6;
+  --chip-fg: #364152;
+  --chip-active-bg: #0f766e;
+  --chip-active-fg: #ffffff;
+  --ok-bg: #ecfdf5;
+  --ok-fg: #065f46;
+  --ok-line: #a7f3d0;
+  --warn-bg: #fffbeb;
+  --warn-fg: #92400e;
+  --warn-line: #f59e0b;
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-md: 14px;
+  --fs-base: 15px;
+  --fs-lg: 17px;
+  --fs-xl: 22px;
+  --fs-2xl: 26px;
+  --sp-4: 4px;
+  --sp-6: 6px;
+  --sp-8: 8px;
+  --sp-10: 10px;
+  --sp-12: 12px;
+  --sp-16: 16px;
+  --sp-20: 20px;
+  --sp-24: 24px;
+  --sp-32: 32px;
+  --rd-control: 8px;
+  --rd-surface: 12px;
+  --rd-pill: 999px;
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(15, 23, 42, 0.04);
+}
+:root[data-theme="light"] { color-scheme: light; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1319;
+    --surface: #151c24;
+    --surface-subtle: #1b242f;
+    --fg: #e7edf4;
+    --muted: #93a1b2;
+    --line: #25303e;
+    --line-strong: #334154;
+    --card: #151c24;
+    --card-hover: #1d2733;
+    --accent: #2dd4bf;
+    --accent-hover: #5eead4;
+    --accent-soft: #122b2b;
+    --accent-line: #1f5c58;
+    --chip-bg: #1c2530;
+    --chip-fg: #cbd5e1;
+    --chip-active-bg: #0f766e;
+    --chip-active-fg: #ffffff;
+    --ok-bg: #102a25;
+    --ok-fg: #6ee7b7;
+    --ok-line: #1f5c4d;
+    --warn-bg: #2b2110;
+    --warn-fg: #fcd34d;
+    --warn-line: #a16207;
+    --shadow-card: none;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e1319;
+  --surface: #151c24;
+  --surface-subtle: #1b242f;
+  --fg: #e7edf4;
+  --muted: #93a1b2;
+  --line: #25303e;
+  --line-strong: #334154;
+  --card: #151c24;
+  --card-hover: #1d2733;
+  --accent: #2dd4bf;
+  --accent-hover: #5eead4;
+  --accent-soft: #122b2b;
+  --accent-line: #1f5c58;
+  --chip-bg: #1c2530;
+  --chip-fg: #cbd5e1;
+  --chip-active-bg: #0f766e;
+  --chip-active-fg: #ffffff;
+  --ok-bg: #102a25;
+  --ok-fg: #6ee7b7;
+  --ok-line: #1f5c4d;
+  --warn-bg: #2b2110;
+  --warn-fg: #fcd34d;
+  --warn-line: #a16207;
+  --shadow-card: none;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 72px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: var(--fs-base)/1.68 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-hover); text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 var(--sp-20); }
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+@supports (backdrop-filter: blur(10px)) {
+  .topbar {
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    backdrop-filter: blur(10px);
+  }
+}
+.topbar-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--sp-12); flex-wrap: wrap; padding: var(--sp-10) 0;
+}
+.topbar-head { display: contents; }
+.brand-link {
+  display: inline-flex; align-items: center; gap: var(--sp-8);
+  color: var(--fg); font-weight: 700; font-size: var(--fs-base);
+  white-space: nowrap;
+}
+.brand-link:hover { text-decoration: none; color: var(--accent); }
+.theme-btn { order: 2; }
+.icon { width: 15px; height: 15px; flex: 0 0 auto; }
+.nav-links {
+  order: 1; margin-left: auto;
+  display: flex; align-items: center; gap: var(--sp-4); flex-wrap: wrap;
+}
+.nav-mobile, .rss-address-mobile { display: none; }
+.nav-links a {
+  padding: var(--sp-4) var(--sp-10); border-radius: var(--rd-control);
+  font-size: var(--fs-sm); color: var(--muted); font-weight: 500;
+}
+.nav-links a:hover { background: var(--surface-subtle); color: var(--fg); text-decoration: none; }
+.nav-links a[aria-current="page"] {
+  background: var(--accent-soft); color: var(--accent); font-weight: 600;
+}
+.breadcrumb {
+  margin: var(--sp-16) 0 var(--sp-8);
+  font-size: var(--fs-xs); color: var(--muted);
+  display: flex; flex-wrap: wrap; gap: var(--sp-6); align-items: center;
+}
+.hero {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--rd-surface); box-shadow: var(--shadow-card);
+  padding: var(--sp-24) var(--sp-32); margin: var(--sp-16) 0;
+}
+.hero h1 { margin: 0 0 var(--sp-8); font-size: var(--fs-2xl); line-height: 1.28; letter-spacing: -0.2px; text-wrap: balance; }
+.hero .lede { margin: 0; color: var(--muted); font-size: var(--fs-md); text-wrap: pretty; }
+.meta-row {
+  margin-top: var(--sp-12); display: flex; flex-wrap: wrap;
+  gap: var(--sp-8); align-items: center; font-size: var(--fs-xs); color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.actions-row {
+  margin-top: var(--sp-12); display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center;
+}
+.btn {
+  appearance: none; display: inline-flex; align-items: center; justify-content: center;
+  gap: var(--sp-6); padding: var(--sp-6) var(--sp-12);
+  border: 1px solid var(--line-strong); border-radius: var(--rd-control);
+  background: var(--card); color: var(--fg); font: inherit; font-size: var(--fs-sm);
+  font-weight: 500; cursor: pointer; text-decoration: none; white-space: nowrap;
+}
+.btn:hover { background: var(--card-hover); border-color: var(--accent); text-decoration: none; color: var(--fg); }
+.btn.primary { background: var(--chip-active-bg); border-color: transparent; color: var(--chip-active-fg); }
+.btn.primary:hover { background: var(--accent-hover); border-color: transparent; color: var(--chip-active-fg); }
+.pill {
+  display: inline-flex; align-items: center; gap: var(--sp-4);
+  padding: 1px var(--sp-8); border-radius: var(--rd-pill);
+  border: 1px solid var(--line); background: var(--chip-bg); color: var(--chip-fg);
+  font-size: var(--fs-xs);
+}
+.pill.ok { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-fg); }
+.pill.warn { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn-fg); }
+.card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--rd-surface); box-shadow: var(--shadow-card);
+  padding: var(--sp-24) var(--sp-32); margin: var(--sp-16) 0;
+}
+.card h2 { margin: 0 0 var(--sp-12); font-size: var(--fs-lg); line-height: 1.35; text-wrap: balance; }
+.card h3 { margin: var(--sp-16) 0 var(--sp-8); font-size: var(--fs-base); }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: var(--sp-16); }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: var(--sp-16); }
+.item-list { list-style: none; margin: 0; padding: 0; }
+.item-list li {
+  padding: var(--sp-10) 0; border-bottom: 1px solid var(--line);
+}
+.item-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.item-title { font-weight: 600; font-size: var(--fs-base); overflow-wrap: anywhere; }
+.item-sub { font-size: var(--fs-sm); color: var(--muted); margin-top: var(--sp-4); display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.prose { font-size: 1rem; line-height: 1.85; }
+.prose, .card p, .card li { overflow-wrap: anywhere; }
+.prose h2 { margin: var(--sp-24) 0 var(--sp-12); padding-bottom: var(--sp-8); border-bottom: 1px solid var(--line); font-size: var(--fs-lg); text-wrap: balance; }
+.prose h3 { margin: var(--sp-16) 0 var(--sp-8); font-size: var(--fs-base); }
+.prose p { margin: 0 0 var(--sp-16); text-wrap: pretty; }
+.prose ul, .prose ol { margin: 0 0 var(--sp-16); padding-left: var(--sp-20); }
+.prose li { margin: var(--sp-6) 0; text-wrap: pretty; }
+.prose blockquote {
+  margin: 0 0 var(--sp-16); padding: var(--sp-12) var(--sp-20);
+  border-left: 3px solid var(--accent); background: var(--surface-subtle);
+  color: var(--fg); border-radius: 0 var(--rd-control) var(--rd-control) 0;
+}
+.prose a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.prose blockquote p { margin: 0; }
+.prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--fs-xs); background: var(--surface-subtle);
+  border: 1px solid var(--line); border-radius: 4px; padding: 1px var(--sp-6);
+}
+.prose li > code:first-child {
+  background: var(--accent-soft); border-color: var(--accent-line);
+  color: var(--accent); font-weight: 600;
+}
+.code-box {
+  display: flex; align-items: center; gap: var(--sp-8); flex-wrap: wrap;
+  background: var(--surface-subtle); border: 1px solid var(--line);
+  border-radius: var(--rd-control); padding: var(--sp-8) var(--sp-12);
+  margin: var(--sp-8) 0;
+}
+.code-box code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--fs-xs); word-break: break-all; flex: 1 1 220px;
+}
+.table-wrap { overflow-x: auto; }
+.rss-filters:not([hidden]) { display: flex; flex-wrap: wrap; gap: var(--sp-12); align-items: end; margin-bottom: var(--sp-12); }
+.rss-filters label { display: grid; gap: var(--sp-4); min-width: 0; }
+.rss-filters label:first-child { flex: 1 1 14rem; }
+.rss-filters input, .rss-filters select {
+  max-width: 100%; min-width: 0; min-height: 38px; padding: var(--sp-6) var(--sp-10);
+  color: var(--fg); background: var(--surface); border: 1px solid var(--line-strong);
+  border-radius: var(--rd-control); font: inherit;
+}
+.rss-results { color: var(--muted); font-size: var(--fs-sm); margin: 0 0 var(--sp-8); }
+#rss-vendor-rows tr[hidden] { display: none; }
+.cell-actions { display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center; }
+.btn.compact { padding: var(--sp-4) var(--sp-8); font-size: var(--fs-xs); }
+table.data { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
+table.data th, table.data td {
+  border-bottom: 1px solid var(--line); padding: var(--sp-10) var(--sp-12);
+  text-align: left; vertical-align: top;
+}
+table.data th { font-weight: 600; color: var(--muted); background: var(--surface-subtle); }
+.cta-strip {
+  background: var(--accent-soft); border: 1px solid var(--accent-line);
+  border-radius: var(--rd-surface); padding: var(--sp-16) var(--sp-20);
+  margin: var(--sp-24) 0; display: flex; align-items: center;
+  justify-content: space-between; gap: var(--sp-12); flex-wrap: wrap;
+}
+.cta-strip strong { display: block; font-size: var(--fs-base); }
+.cta-strip span { font-size: var(--fs-sm); color: var(--muted); }
+footer.site-footer {
+  margin-top: var(--sp-24); border-top: 1px solid var(--line);
+  padding: var(--sp-20) 0 var(--sp-32); font-size: var(--fs-xs); color: var(--muted);
+}
+footer.site-footer .footer-links {
+  display: flex; flex-wrap: wrap; gap: var(--sp-8) var(--sp-16); margin-top: var(--sp-8);
+}
+.jump-pills { display: flex; flex-wrap: wrap; gap: var(--sp-6); margin-top: var(--sp-12); }
+.jump-pills a {
+  padding: var(--sp-4) var(--sp-10); border-radius: var(--rd-pill);
+  border: 1px solid var(--line); background: var(--surface-subtle);
+  color: var(--fg); font-size: var(--fs-xs);
+}
+.jump-pills a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.diff-list { margin: var(--sp-6) 0 0; padding-left: var(--sp-16); font-size: var(--fs-sm); color: var(--muted); overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  html { scroll-padding-top: 108px; }
+  .wrap { padding: 0 var(--sp-12); }
+  .topbar-inner { gap: var(--sp-6); padding: var(--sp-8) 0; }
+  .topbar-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: var(--sp-8); width: 100%;
+  }
+  .nav-desktop { display: none; }
+  .nav-mobile { order: 2; margin: 0; width: 100%; display: flex; align-items: center; }
+  .nav-mobile > a, .nav-more > summary {
+    display: inline-flex; align-items: center; min-height: 38px; padding: var(--sp-6) var(--sp-10);
+  }
+  .nav-more { position: relative; margin-left: auto; }
+  .nav-more > summary { cursor: pointer; color: var(--fg); gap: var(--sp-4); }
+  .nav-more > summary::-webkit-details-marker { display: none; }
+  .nav-more-panel {
+    position: absolute; inset-inline-end: 0; top: 100%; display: grid;
+    min-width: 10rem; max-width: calc(100vw - 24px); max-height: 55vh; overflow: auto;
+    background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--rd-control);
+    padding: var(--sp-4); box-shadow: var(--shadow-card);
+  }
+  .nav-more:not([open]) .nav-more-panel { display: none; }
+  .nav-more-panel a { display: flex; min-height: 38px; align-items: center; }
+  table.data .rss-address-wide { display: none; }
+  .rss-address-mobile { display: block; color: var(--muted); }
+  .rss-address-mobile summary { cursor: pointer; }
+  .hero, .card { padding: var(--sp-16); box-shadow: none; }
+  .hero h1 { font-size: var(--fs-xl); }
+  .cta-strip { padding: var(--sp-16); }
+  .code-box code { flex: 1 0 100%; }
+  .jump-pills {
+    flex-wrap: nowrap; overflow-x: auto;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 2px;
+  }
+  .jump-pills::-webkit-scrollbar { display: none; }
+  .jump-pills a { white-space: nowrap; flex: 0 0 auto; padding: var(--sp-6) var(--sp-10); }
+  table.data thead { display: none; }
+  table.data, table.data tbody, table.data tr, table.data td { display: block; width: 100%; }
+  table.data tr {
+    border: 1px solid var(--line); border-radius: var(--rd-control);
+    padding: var(--sp-12); margin-bottom: var(--sp-10); background: var(--surface-subtle);
+  }
+  table.data td { border: 0; padding: var(--sp-4) 0; }
+  table.data td code { display: block; word-break: break-all; font-size: var(--fs-xs); }
+}
+@media (pointer: coarse) {
+  .btn { padding: var(--sp-8) var(--sp-12); min-height: 38px; }
+  .nav-links a { padding: var(--sp-8) var(--sp-10); min-height: 36px; display: inline-flex; align-items: center; }
+  .jump-pills a { padding: var(--sp-6) var(--sp-10); min-height: 34px; display: inline-flex; align-items: center; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="topbar-head">
+      <a class="brand-link" href="../">
+        <img src="../favicon.svg" width="22" height="22" alt="" aria-hidden="true">
+        <span>LLM 情报聚合台</span>
+      </a>
+      <button type="button" class="btn theme-btn" id="theme-btn" aria-label="切换浅色或深色主题">
+        <svg class="icon" id="theme-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <path d="M13.5 10.2A5.5 5.5 0 0 1 5.8 2.5a5.5 5.5 0 1 0 7.7 7.7Z" stroke-linejoin="round"/>
+        </svg>
+        <span id="theme-label">深色</span>
+      </button>
+    </div>
+    <nav class="nav-links nav-desktop" aria-label="站点导航"><a href="../">动态台</a><a href="../free-api/" aria-current="page">免费 API</a><a href="../releases/">模型发布</a><a href="../digests/">周报·月报</a><a href="../changes/">政策异动</a><a href="../vendors/">厂商情报</a><a href="../rss/">RSS 中心</a><a href="https://free-llm-intel.aishort.top/en/free-api/">English</a><a href="https://github.com/rockbenben/free-llm-intel" target="_blank" rel="noopener noreferrer">GitHub ⭐</a></nav>
+    <nav class="nav-links nav-mobile" aria-label="站点导航">
+      <a href="../">动态台</a><a href="../free-api/" aria-current="page">免费 API</a>
+      <details class="nav-more">
+        <summary>更多<span aria-hidden="true">▾</span></summary>
+        <div class="nav-more-panel"><a href="../releases/">模型发布</a><a href="../digests/">周报·月报</a><a href="../changes/">政策异动</a><a href="../vendors/">厂商情报</a><a href="../rss/">RSS 中心</a><a href="https://free-llm-intel.aishort.top/en/free-api/">English</a><a href="https://github.com/rockbenben/free-llm-intel" target="_blank" rel="noopener noreferrer">GitHub ⭐</a></div>
+      </details>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="breadcrumb" aria-label="面包屑"><a href="../">首页</a><span aria-hidden="true">/</span><span>免费大模型 API 对比：额度、限速与官方证据</span></nav>
+
+<section class="hero"><h1>免费大模型 API 对比</h1><p class="lede">仅比较已核实的托管模型推理 API 免费权益，包含常设、周期、试用、限免和非生产评估。</p>
+<div class="meta-row"><span class="pill ok">28 家符合条件</span></div>
+<div class="actions-row"><a class="btn primary" href="../free-api/">全部免费 API</a><a class="btn" href="../free-api/no-card/">免绑卡</a><a class="btn" href="../free-api/recurring/">常设免费</a></div></section>
+<section class="card"><h2>当前可核实权益</h2>
+<p>模型、地区、账户与用途可能有不同条件。免费不等于永久免费或无限量，不代表实际调用实测；使用前查看官方定价及账户限额。 <a href="../methodology/">核查方法</a></p>
+<div class="table-wrap"><table class="data"><thead><tr>
+<th scope="col">平台与免费类型</th>
+<th scope="col">付款条件与证据</th>
+<th scope="col">权益、限额与适用条件</th>
+</tr></thead><tbody>
+<tr data-provider="aliyun_qwen">
+<td><strong><a href="../vendors/aliyun_qwen/">通义千问 (阿里云)</a></strong><div class="meta-row"><span class="pill ok">一次性试用</span></div></td>
+<td><p>绑卡条件见官方说明</p><p>最近核查: <time datetime="2026-12-19">2026-12-19</time></p><a href="https://platform.qianwenai.com/docs/resources/free-quota" rel="noopener noreferrer">本次档案更新证据</a> · <a href="https://help.aliyun.com/zh/model-studio/new-free-quota" rel="noopener noreferrer">免费额度官方文档</a> · <a href="https://bailian.console.aliyun.com/?apiKey=1" rel="noopener noreferrer">API Key 申请直达</a> · <a href="https://bailian.console.aliyun.com/" rel="noopener noreferrer">模型服务控制台</a> · <a href="https://qianwen.aliyun.com/" rel="noopener noreferrer">通义千问官网</a></td>
+<td><p class="item-title">北京地域部分模型各有独立免费额度，通常为 100 万 Token、有效期通常 90 天；其他地域不适用。</p><p>新用户完成实名认证并首次开通千问AI平台后，仅北京地域的部分模型会自动获得独立免费额度；其他地域调用按目标地域价格计费。</p><p><strong>有效期:</strong> <span><strong>90 天</strong>（开通时已有模型自账号开通起算；新上线模型自发布起算）</span></p><p><strong>前置条件:</strong> <span>新用户需先完成实名认证才能开通千问AI平台并获得免费额度；此前已开通但未完成实名认证的用户可继续使用已有免费额度</span></p><details><summary>展开模型、限速与计费说明</summary><p><strong>模型与限速说明</strong></p><ul><li><code>qwen3.8-max</code> 等文本与代码、多模态、图像、视频、音频、向量、重排模型 —— 大部分模型<strong>独立享有 100 万 Token</strong> 免费额度，有效期 <strong>90 天</strong>（开通时已发布的模型自账号开通日起算，开通后新上线的模型自发布日起算），快照版本与不带日期的最新版本额度独立计算，仅抵扣实时推理</li><li><code>qwen-max</code>、<code>qwen3.7-max</code>、<code>qwen-plus</code> 等已下架免费额度的模型 —— 新用户<strong>不再获得</strong>该模型免费额度，已发放给老用户的额度仍可继续使用至到期或耗尽，具体以权益页面显示为准</li></ul><p><strong>计费与使用边界</strong></p><ul><li><strong>额度按模型独立计算，不可合并或跨模型转移</strong>：用完后系统不会自动切换模型，需手动修改 model 参数</li><li><strong>快照版本独立</strong>：带日期后缀版本（如 <code>qwen-max-2026-05-17</code>）与主版本独立享有额度</li><li><strong>适用范围受限</strong>：仅抵扣模型实时推理，不可抵扣批量调用、内置工具（联网搜索/图片搜索等）、微调与部署</li><li><strong>扣费风险</strong>：免费额度用尽即停（安心模式）在开通千问AI平台后默认关闭，需自行前往权益页面开启以防超额按量扣费</li><li><strong>Key 类型限制</strong>：Token Plan 专属 API Key 不消耗免费额度，用它调用模型会直接消耗 Token Plan 的 Credits 额度，也不会转为按量付费；如需使用免费额度，请改用 API Keys 页面按量付费区域中的 API Key</li></ul></details><p>OpenAI 兼容端点: <code>https://dashscope.aliyuncs.com/compatible-mode/v1</code></p></td></tr>
+<tr data-provider="zhipu_glm">
+<td><strong><a href="../vendors/zhipu_glm/">智谱 GLM</a></strong><div class="meta-row"><span class="pill ok">常设免费层</span><span class="pill ok">一次性试用</span></div></td>
+<td><p>绑卡条件见官方说明</p><p>最近核查: <time datetime="2026-12-01">2026-12-01</time></p><a href="https://bigmodel.cn/pricing" rel="noopener noreferrer">本次档案更新证据</a> · <a href="https://www.bigmodel.cn/special_area" rel="noopener noreferrer">本次档案更新证据</a> · <a href="https://www.bigmodel.cn/login?from=invite&amp;redirect=%2F" rel="noopener noreferrer">本次档案更新证据</a> · <a href="https://bigmodel.cn/" rel="noopener noreferrer">官方主页</a> · <a href="https://bigmodel.cn/usercenter/apikeys" rel="noopener noreferrer">API Key 申请直达</a> · <a href="https://docs.bigmodel.cn/cn/guide/models/free/glm-4.7-flash" rel="noopener noreferrer">免费模型 GLM-4.7-Flash 文档</a> · <a href="https://docs.bigmodel.cn/cn/guide/models/free/glm-4v-flash" rel="noopener noreferrer">免费模型 GLM-4V-Flash 文档</a> · <a href="https://docs.bigmodel.cn/cn/api/rate-limit" rel="noopener noreferrer">速率限制说明（1302/1305 错误码）</a></td>
+<td><p class="item-title">4.x 代 Flash 0 元 + 注册赠 2000 万 Tokens 及 120 次图视包</p><p>新用户注册专享：赠送 <strong>2000 万免费 Tokens 资源包</strong>与 <strong>120 次图像和视频资源包</strong>（定价页及特惠区已恢复官方公示）；<code>glm-4.7-flash</code> 与 <code>glm-4.6v-flash</code> 等基础模型本身长期 0 元免费调用，无需消耗资源包</p><p><strong>有效期:</strong> <span>免费模型长期 0 元但<strong>会换代</strong>：旧版下线后请求自动路由到新版（如 GLM-4.5-Flash 2026-01-30 下线后自动路由至 GLM-4.7-Flash），旧 model id 可能失效</span></p><p><strong>前置条件:</strong> <span>注册并完成实名认证</span></p><details><summary>展开模型、限速与计费说明</summary><p><strong>模型与限速说明</strong></p><ul><li><strong>免费的是 4.x 代 Flash，不含 5.x 新旗舰</strong>：<code>glm-4.7-flash</code>（30B 级、200K 上下文、Agentic Coding 强化；GLM-4.5-Flash 下线后自动路由至此）、<code>glm-4-flash-250414</code>（智谱首个免费大模型 API）、<code>glm-z1-flash</code>（推理）—— 0 元</li><li>视觉（4.x 代）：<code>glm-4v-flash</code>（首个免费图像理解模型）、<code>glm-4.6v-flash</code>、<code>glm-4.1v-thinking-flash</code> —— 0 元</li><li>多模态生成：<code>CogView-3-Flash</code>（图像）、<code>CogVideoX-Flash</code>（视频）—— 0 元</li><li><strong>当前旗舰 <code>glm-5.3-flash</code>（1M 上下文、原生多模态）是付费模型</strong>，定价为 GLM-5.3 的 1/10，免费层不覆盖；<code>glm-5.3</code> / <code>glm-5.2</code> 同为付费（资源包抵扣以控制台券面为准）</li></ul><p><strong>计费与使用边界</strong></p><ul><li><strong>版本代差</strong>：0 元只覆盖 4.x 代，最新一代 5.x（GLM-5.3 / GLM-5.3-Flash）全部收费；想要最新模型只能付费或使用新用户赠额</li><li><strong>限速按模型独立设置且数值不公开</strong>：官方速率限制文档未给统一 RPM/TPM 数值，需登录控制台「速率限制」页查看本账户额度；触发限流返回错误码 1302、平台过载返回 1305；可申请提并发</li><li><strong>旧模型会下线</strong>：GLM-4.5-Flash 已于 2026-01-30 下线（自动路由至 4.7-Flash）；调用方不应把免费 model id 写死，需关注官方下线公告</li><li>新用户注册专享赠送 2000 万 Tokens + 120 次图像和视频资源包；免费模型本身为永久 0 元，不消耗资源包</li></ul></details><p>OpenAI 兼容端点: <code>https://open.bigmodel.cn/api/paas/v4</code></p></td></tr>
+<tr data-provider="volcengine_doubao">
+<td><strong><a href="../vendors/volcengine_doubao/">火山引擎 (火山方舟 / 豆包)</a></strong><div class="meta-row"><span class="pill ok">一次性试用</span></div></td>
+<td><p>确认免绑卡</p><p>最近核查: <time datetime="2026-12-19">2026-12-19</time></p><a href="https://www.volcengine.com/pricing?product=ark&amp;tab=2" rel="noopener noreferrer">本次档案更新证据</a> · <a href="https://www.volcengine.com/product/ark" rel="noopener noreferrer">火山方舟产品页</a> · <a href="https://console.volcengine.com/ark/region:cn-beijing/overview" rel="noopener noreferrer">火山方舟控制台直达</a> · <a href="https://docs.volcengine.com/docs/ark/free-inference-quota?lang=zh" rel="noopener noreferrer">新用户免费推理试用</a> · <a href="https://docs.volcengine.com/docs/ark/product-overview?lang=zh" rel="noopener noreferrer">计费说明文档</a></td>
+<td><p class="item-title">方舟新用户可试用部分模型，各模型额度以开通管理页为准</p><p>豆包模型分别提供 <strong>50 万 tokens</strong> 免费推理额度；另提供 Managed Agents 免费运行时长包</p><p><strong>有效期:</strong> <span>Agent 免费额度有效期 <strong>2 年</strong>；文本模型以开通页展示为准</span></p><p><strong>前置条件:</strong> <span>注册火山引擎账号并完成实名认证</span></p><details><summary>展开模型、限速与计费说明</summary><p><strong>模型与限速说明</strong></p><ul><li><strong>豆包系列大语言模型（Doubao-Seed 等）</strong> —— 分别提供 <strong>50 万 tokens</strong> 免费推理额度</li><li><strong>Managed Agents（Agent 编排）</strong> —— 赠送 <strong>30 小时运行时长 + 500 次 web_search 工具调用，有效期 2 年</strong></li></ul><p><strong>计费与使用边界</strong></p><ul><li>免费推理试用按模型分开，仅抵扣符合条件的在线推理；批量推理、插件和缓存存储等费用另计。</li></ul></details></td></tr>
+<tr data-provider="tencent_hunyuan">
+<td><strong><a href="../vendors/tencent_hunyuan/">腾讯混元 (TokenHub)</a></strong><div class="meta-row"><span class="pill ok">一次性试用</span><span class="pill ok">限时免费</span></div></td>
+<td><p>绑卡条件见官方说明</p><p>最近核查: <time datetime="2026-11-29">2026-11-29</time></p><p>档案事实更新: <time datetime="2026-12-23">2026-12-23</time></p><a href="https://cloud.tencent.com/document/product/1823/130053" rel="noopener noreferrer">本次档案更新证据</a> · <a href="https://cloud.tencent.com/document/product/1823/130058" rel="noopener noreferrer">TokenHub 快速入门</a> · <a href="https://cloud.tencent.com/document/product/1823/130054" rel="noopener noreferrer">计费方式</a></td>
+<td><p class="item-title">TokenHub 新客语言和多模态理解 100 万 Tokens，主账号共享；活动至 12 月 31 日，额度有效 1 年</p><p>TokenHub 新人免费体验包活动截至 2026-12-31；每个主账号一次，语言模型与多模态理解模型均列有 100 万 Tokens 免费体验额度，主账号共享。</p><p><strong>有效期:</strong> <span>语言和多模态理解模型额度自领取起 1 年；领取活动截至 2026-12-31。</span></p><p><strong>前置条件:</strong> <span>腾讯云注册、实名认证并开通 TokenHub；具体付款方式要求以账户为准。</span></p><details><summary>展开模型、限速与计费说明</summary><p><strong>模型与限速说明</strong></p><ul><li>全部语言模型 100 万 Tokens 免费体验额度，有效期 1 年；主账号共享，以控制台为准。</li><li>全部多模态理解模型 100 万 Tokens 免费体验额度，有效期 1 年；视觉生成另见分项额度。</li></ul><p><strong>计费与使用边界</strong></p><ul><li>主账号共享额度，每个模型仅可领取一次。</li><li>默认未开后付费时额度耗尽停止调用。</li></ul></details></td></tr>
+<tr data-provider="baidu_qianfan">
+<td><strong><a href="../vendors/baidu_qianfan/">文心 ERNIE (百度千帆)</a></strong><div class="meta-row"><span class="pill ok">一次性试用</span></div></td>
+<td><p>绑卡条件见官方说明</p><p>最近核查: <time datetime="2026-12-19">2026-12-19</time></p><a href="https://cloud.baidu.com/doc/qianfan/s/Imi2rpirg" rel="noopener noreferrer">本次档案更新证据</a> · <a href="https://console.bce.baidu.com/qianfan/overview" rel="noopener noreferrer">API Key / 控制台直达</a> · <a href="https://cloud.baidu.com/product/qianfan.html" rel="noopener noreferrer">千帆产品页</a> · <a href="https://console.bce.baidu.com/qianfan/" rel="noopener noreferrer">千帆控制台</a></td>
+<td><p class="item-title">17 个模型各 100 万 / 3 个月 + 20 元券</p><p>完成实名认证另送 <strong>20 元代金券</strong>（有效期 1 个月）；模型免费 tokens 见左栏（官方免费额度文档 cloud.baidu.com/doc/qianfan/s/Imi2rpirg）</p><p><strong>有效期:</strong> <span>模型免费额度 <strong>3 个月</strong>；代金券 <strong>1 个月</strong></span></p><p><strong>前置条件:</strong> <span>百度智能云注册并完成实名认证</span></p><details><summary>展开模型、限速与计费说明</summary><p><strong>模型与限速说明</strong></p><ul><li><strong>17 个指定预置模型</strong>（含 <code>ERNIE-4.5-Turbo</code> 系列、<code>ERNIE-X1-Turbo-32K</code>、<code>DeepSeek-R1/V3/V3.1</code>、<code>Kimi-K2-Instruct</code>、<code>Qwen3/Qwen3-Coder</code>、<code>bge-large</code> 等） —— 首次开通自动发放，<strong>每个模型赠送 100 万 tokens，有效期 3 个月</strong>（仅限在线推理，不支持批量推理）</li><li>旧 ERNIE-Speed/Lite/Tiny 永久免费模型<strong>已下架</strong>，平台当前无永久免费模型</li></ul><p><strong>计费与使用边界</strong></p><ul><li><strong>17 个模型各 100 万 tokens / 3 个月</strong>，额度按模型独立计算；仅支持抵扣预置模型服务在线推理，不支持批量推理</li><li>旧 ERNIE-Speed / Lite / Tiny <strong>永久免费模型已下架</strong>，平台当前无永久免费层，额度用尽需开通付费</li></ul></details><p>OpenAI 兼容端点: <code>https://qianfan.baidubce.com/v2</code></p></td></tr>
+<tr data-provider="sensetime_sensenova">
+<td><strong><a href="../vendors/sensetime_sensenova/">商汤 日日新 (SenseNova)</a></strong><div class="meta-row"><span class="pill ok">限时免费</span></div></td>
+<td><p>绑卡条件见官方说明</p><p>最近核查: <time datetime="2026-12-06">2026-12-06</time></p><a href="https://www.sensenova.cn/token-plan" rel="noopener noreferrer">Token Plan 官方页</a> · <a href="https://platform.sensenova.cn/docs" rel="noopener noreferrer">API 文档（积分规则 / 模型总览）</a> · <a href="https://www.sensenova.cn/" rel="noopener noreferrer">官方主页</a> · <a href="https://console.sensecore.cn/" rel="noopener noreferrer">大装置控制台</a></td>
+<td><p class="item-title">Token Plan 公测免费：5 小时 12 万 + 每周 120 万积分</p><p><strong>Token Plan 公测期免费（¥0/月，限时放量）</strong>：通用积分池滚动 <strong>5 小时 120,000 积分 + 每周 1,200,000 积分</strong>；Flash-Lite 专属池 5 小时 60,000 + 每周 600,000（官方文档 2026-10-27 调整原文）；无独立注册赠金</p><p><strong>有效期:</strong> <span>公测期滚动有效（5 小时 / 周双层窗口）；公测结束后付费档位上线，规则以官方公告为准</span></p><p><strong>前置条件:</strong> <span>注册并完成手机号验证，控制台创建 API Key（<code>sk-</code> 开头）</span></p><details><summary>展开模型、限速与计费说明</summary><p><strong>模型与限速说明</strong></p><ul><li><strong>公测期用量免费抵扣，覆盖自研 + 第三方旗舰</strong>（均按积分扣减）：<code>sensenova-6.8-flash</code>、<code>sensenova-6.8-flash-lite</code>、<code>sensenova-u1.5-lite</code> / <code>u1.5-fast</code>（图像创作）、<code>deepseek-v4-flash</code>（0731）、<code>deepseek-flash</code>（V4.1 Flash 1017）、<code>glm-5.2</code>、<code>kimi-k3</code> —— 单账号最多 <strong>20 个 API Key</strong></li><li>接入方式：OpenAI 兼容，Base URL <code>https://token.sensenova.cn/v1</code>；控制台创建 <code>sk-</code> 开头密钥</li></ul><p><strong>计费与使用边界</strong></p><ul><li>免费仅限 <strong>Token Plan 公测期</strong>：通用池 5 小时 120,000 / 周 1,200,000 积分，官方明确「当前额度和活动规则属于公测期权益」，后续调整会提前通知——<strong>公测结束后可能取消或改价</strong></li><li>按积分而非 token 计量，不同模型积分单价不同；5 小时 + 周双层窗口，余额/扣减记录在 TokenPlan 账户页查看</li><li>单账号最多 20 个 API Key；需完成手机号验证</li><li><strong>第三方模型实测容易 429</strong>：官方把 429 定义为 <code>quota_exceeded_error</code>（速率 / 额度超限，建议指数退避重试），但未公布各模型 RPM；实际使用中非 <code>sensenova-6.8-flash</code> 的模型（DeepSeek / GLM / Kimi）更容易触发——批量与高并发优先用自研模型，并自建退避重试</li></ul></details></td></tr>
+<tr data-provider="iflytek_spark">
+<td><strong><a href="../vendors/iflytek_spark/">科大讯飞星火 (Spark API)</a></strong><div class="meta-row"><span class="pill ok">常设免费层</span><span class="pill ok">限时免费</span></div></td>
+<td><p>绑卡条件见官方说明</p><p>最近核查: <time datetime="2026-12-12">2026-12-12</time></p><a href="https://xinghuo.xfyun.cn/sparkapi" rel="noopener noreferrer">本次档案更新证据</a> · <a href="https://www.xfyun.cn/doc/spark/HTTP%E8%B0%83%E7%94%A8%E6%96%87%E6%A1%A3.html" rel="noopener noreferrer">HTTP 调用文档（模型版本说明）</a> · <a href="https://console.xfyun.cn/" rel="noopener noreferrer">控制台</a></td>
+<td><p class="item-title">Spark-X2.5-1.7B 标免费，Spark-X2.6-4B 标限时免费；按产品页面领取</p><p><strong>无独立注册赠金</strong>；Spark-X2.5-1.7B 标明“免费”，Spark-X2.6-4B 标明“限时免费”，产品页支持“免费领取”</p><p><strong>有效期:</strong> <span>Lite 免费额度以产品页领取规则为准（官方文档无“永久”字样）</span></p><p><strong>前置条件:</strong> <span>讯飞开放平台注册并实名认证</span></p><details><summary>展开模型、限速与计费说明</summary><p><strong>模型与限速说明</strong></p><ul><li><strong>Spark-X2.5-1.7B</strong> —— 官方定价标明“免费”，1.7B级端侧通用语言Dense模型（1M上下文），需在产品页点击“免费领取”</li><li><strong>Spark-X2.6-4B</strong> —— 官方定价标明“限时免费”，4B级端侧通用语言Dense模型（1M上下文），需在产品页点击“免费领取”</li></ul><p><strong>计费与使用边界</strong></p><ul><li>免费额度需在产品页手动点击“免费领取”后使用，非注册自动到账</li><li>Spark-X2.6-4B 标注为“限时免费”，存在活动到期转收费风险</li><li>旗舰模型 Spark-X2.6、Spark-X2.5 及 Spark-X2-Flash 为付费调用</li></ul></details></td></tr>
+<tr data-provider="iflytek_maas">
+<td><strong><a href="../vendors/iflytek_maas/">讯飞星辰</a></strong><div class="meta-row"><span class="pill ok">限时免费</span></div></td>
+<td><p>绑卡条件见官方说明</p><p>最近核查: <time datetime="2026-12-18">2026-12-18</time></p><a href="https://static.xfyun.cn/activities/promotion#promotion-register" rel="noopener noreferrer">官方活动注册权益</a> · <a href="https://maas.xfyun.cn/overview" rel="noopener noreferrer">MaaS 活动领取入口</a> · <a href="https://maas.xfyun.cn/modelSquare" rel="noopener noreferrer">模型广场</a> · <a href="https://www.xfyun.cn/doc/spark/TokenPlan.html" rel="noopener noreferrer">Token Plan 使用文档（付费套餐积分规则 / 计费公式）</a></td>
+<td><p class="item-title">官方活动列出注册后手动领取 Spark-X2.6 的 10 亿 tokens</p><p>官方活动列有注册后领取的 Spark-X2.6 专项 10 亿 Tokens。公开规则未确认通用注册余额或周期刷新。</p><p><strong>有效期:</strong> <span>官方注册权益区未公示领取截止日或到账后有效期。传闻中的 31 天尚未核实，以登录后所领权益的条款为准。</span></p><p><strong>前置条件:</strong> <span>讯飞账号（手机号/微信）注册 + 个人实名认证</span></p><details><summary>展开模型、限速与计费说明</summary><p><strong>模型与限速说明</strong></p><ul><li>Spark-X2.6 —— 官方年终活动「注册即享」列出 <strong>10 亿 Tokens</strong>，由 MaaS 入口手动领取。</li></ul><p><strong>计费与使用边界</strong></p><ul><li>公开活动页和 MaaS 首页都列出 10 亿 Tokens。领取到账、个人资格与有效期未在未登录页面显示。</li><li>官方 Token Plan 文档只覆盖<strong>付费订阅套餐</strong>：按积分统一计量、不同模型消耗不同积分，且按时段系数浮动（工作日 08:00-22:00 为 1.0 倍，其余时段 0.8 倍）；不能据此推断免费权益</li></ul></details></td></tr>
+<tr data-provider="siliconflow">
+<td><strong><a href="../vendors/siliconflow/">硅基流动 (SiliconFlow)</a></strong><div class="meta-row"><span class="pill ok">常设免费层</span><span class="pill ok">一次性试用</span></div></td>
+<td><p>确认免绑卡</p><p>最近核查: <time datetime="2026-12-14">2026-12-14</time></p><a href="https://www.siliconflow.cn/pricing" rel="noopener noreferrer">本次档案更新证据</a> · <a href="https://docs.siliconflow.com/cn/faqs/billing-rules" rel="noopener noreferrer">本次档案更新证据</a> · <a href="https://www.siliconflow.cn/" rel="noopener noreferrer">官方主页</a> · <a href="https://cloud.siliconflow.cn/account/ak" rel="noopener noreferrer">API Key 申请直达</a></td>
+<td><p class="item-title">bge/OCR/画图等 0 元模型 + 注册送 14 元券</p><p>注册即送 <strong>14 元</strong> 通用代金券（官方计费 FAQ 原文：“注册即送 14 元额度”），可抵扣付费模型 token 费用；有效期以账户内券面标注为准</p><p><strong>有效期:</strong> <span>0 元模型长期免费；代金券有效期以账户标注为准</span></p><p><strong>前置条件:</strong> <span>手机号注册（免费模型无需付费即可调用）</span></p><details><summary>展开模型、限速与计费说明</summary><p><strong>模型与限速说明</strong></p><ul><li>对话 <code>Xing4.1-Preview</code>、<code>Xing4.0-29B</code>、<code>PaddleOCR-VL-1.5</code>、<code>Hunyuan-MT-7B</code>、<code>GLM-Z1-9B-0414</code> —— 定价页标注「免费」，<strong>0 元调用</strong></li><li>向量 <code>bge-m3</code>、<code>bge-large-zh-v1.5</code>、<code>bge-large-en-v1.5</code> 与重排 <code>bge-reranker-v2-m3</code> —— <strong>0 元免费</strong>（Pro 版标价 ¥0.07/M tokens）</li><li>图像 <code>Kolors</code> —— 生成图片每图片免费；语音 <code>SenseVoiceSmall</code>、<code>XingChenGSR V1.0</code> —— <strong>0 元免费</strong>（<code>XingChenASR V3.2</code>、<code>XingChenASR V3.2-Ultra</code>、<code>XingChenASR-Diarize-V3.0</code> 为 ¥0.000168/秒收费，<code>Xing-Audio4.0-ASR-Preview</code>、<code>Qwen3-ASR-1.7B</code>、<code>CosyVoice2-0.5B</code> 等按量收费）</li><li>付费旗舰（可用 14 元代金券抵扣）：DeepSeek-V4/V4.1 系列、GLM-5.3/5.2、Kimi-K2.7-Code、LongCat-2.0、Qwen3.x 等</li></ul><p><strong>计费与使用边界</strong></p><ul><li><strong>0 元只覆盖指定开源模型 / 向量 / 重排 / 画图 / 识别语音</strong>（Xing4.1-Preview、PaddleOCR-VL、Hunyuan-MT、bge 系列、Kolors、SenseVoiceSmall、XingChenGSR V1.0 等）；XingChenASR 系列大部转为收费，DeepSeek-V4、GLM-5.x、Kimi-K2.7 等旗舰全部按量计费，需使用 14 元代金券抵扣</li><li>免费模型清单随定价页「免费」标签调整，接入前以 pricing 页实时标注为准；免费模型有平台固定限速指标</li></ul></details><p>OpenAI 兼容端点: <code>https://api.siliconflow.cn/v1</code></p></td></tr>
+<tr data-provider="streamlake">
+<td><strong><a href="../vendors/streamlake/">StreamLake (快手万擎)</a></strong><div class="meta-row"><span class="pill ok">一次性试用</span></div></td>
+<td><p>绑卡条件见官方说明</p><p>最近核查: <time datetime="2026-11-29">2026-11-29</time></p><a href="https://www.streamlake.com/" rel="noopener noreferrer">官方主页</a> · <a href="https://www.streamlake.com/document/WANQING/mdsor5767ob7s796sp6" rel="noopener noreferrer">免费资源包说明</a> · <a href="https://www.streamlake.com/document/WANQING/mdrax1ixkgpgh1ms1na" rel="noopener noreferrer">模型列表文档</a></td>
+<td><p class="item-title">注册开通后分批送免费调用次数（仅基础模型推理）</p><p>免费资源包<strong>分批发放</strong>（初识礼包/探索礼包/首金礼包）：官方免费资源包文档原文“注册并开通服务，即可分批获得一定额度的免费调用模型推理服务的次数”“免费额度仅限基础模型推理使用”“具体发放额度以活动说明为准”</p><p><strong>有效期:</strong> <span>各资源包有效期以活动说明为准（官方文档无“永久免费”表述）</span></p><p><strong>前置条件:</strong> <span>注册 StreamLake 账号并开通服务</span></p><details><summary>展开模型、限速与计费说明</summary><p><strong>模型与限速说明</strong></p><ul><li><strong>基础模型推理</strong> —— 注册开通后分批获得免费调用次数（不可抵扣 Batch 批量推理；具体次数以活动说明为准）</li><li>在架模型：自研 <code>KAT-Coder-Pro-V2.5</code>/<code>KAT-Coder-Air-V2.5</code>（均为 256K 上下文/80K 输出）及托管 DeepSeek-V4-Flash/Pro、GLM-5.x、MiniMax-M2.x、Kimi-K2.x、MiMo-V2-Pro、Qwen3、Keye-VL 等；KAT-Coder V1 已下线，“快意 KwaiYii”已不在模型列表</li></ul><p><strong>计费与使用边界</strong></p><ul><li>免费额度<strong>分批发放</strong>（初识礼包 / 探索礼包 / 首金礼包），各资源包有效期以活动说明为准 —— 官方文档<strong>无「永久免费」表述</strong></li><li>免费额度<strong>仅限基础模型推理</strong>，且<strong>不可抵扣 Batch 批量推理</strong>调用</li><li>具体发放额度官方文档未写明（原文「以活动说明为准」）；「Air 永久免费」「Pro 送 2000 万 tokens / 30 天」无官方依据，不予采信</li></ul></details></td></tr>
+<tr data-provider="unisound_shanhai">
+<td><strong><a href="../vendors/unisound_shanhai/">云知声 Token Hub</a></strong><div class="meta-row"><span class="pill ok">周期免费额度</span></div></td>
+<td><p>绑卡条件见官方说明</p><p>最近核查: <time datetime="2026-11-21">2026-11-21</time></p><a href="https://maas.unisound.com/docs/guide/quickstart" rel="noopener noreferrer">本次档案更新证据</a> · <a href="https://maas.unisound.com/docs/guide/overview" rel="noopener noreferrer">平台文档总览</a> · <a href="https://maas.unisound.com/" rel="noopener noreferrer">Token Hub 主页</a></td>
+<td><p class="item-title">U Plan Free 档免费领：含 U2-Flash、U2-Med、ASR、TTS、OCR 权益，需专属 Key</p><p>原实名认证资源包礼包明细已下线，现变更为「U Plan」订阅体系：提供 Free 档免费领取，赠送 U2-Flash、U2-Med 及 ASR、TTS、OCR 模型权益；具体额度与有效期需查阅 U Plan 订阅概要</p><p><strong>有效期:</strong> <span>以账户内资源包标注为准（官方文档未标注有效期）</span></p><p><strong>前置条件:</strong> <span>注册并完成实名认证（无需企业审核）</span></p><details><summary>展开模型、限速与计费说明</summary><p><strong>模型与限速说明</strong></p><ul><li><code>U2-Flash</code>、<code>U2-Med</code> —— U Plan Free 档免费领取（套餐权益）</li><li>ASR（语音识别）、TTS（语音合成）、OCR（视觉理解）模型 —— U Plan Free 档免费送模型权益</li></ul><p><strong>计费与使用边界</strong></p><ul><li>U Plan 领取或订阅成功后，需通过「控制台 &gt; 订阅管理 &gt; U Plan」获取套餐专属 API Key（随套餐自动分配，每账户唯一一把）</li><li>套餐专属 Key 用于套餐额度，与按量计费 API Key 不可互换，且仅在套餐有效期内可用</li></ul></details></td></tr>
+<tr data-provider="qiniu">
+<td><strong><a href="../vendors/qiniu/">七牛云 Conatus</a></strong><div class="meta-row"><span class="pill ok">限时免费</span></div></td>
+<td><p>确认免绑卡</p><p>最近核查: <time datetime="2026-12-17">2026-12-17</time></p><a href="https://www.qiniu.com/ai/free-models/conatus-2026" rel="noopener noreferrer">本次档案更新证据</a> · <a href="https://www.qiniu.com/ai" rel="noopener noreferrer">七牛云 AI 大模型页</a> · <a href="https://portal.qiniu.com/" rel="noopener noreferrer">控制台（额度查询 / API Key）</a></td>
+<td><p class="item-title">Conatus 限免延长至 12 月 31 日；实名用户活动期每日 1 亿 Token</p><p>活动期每日免费 Token 额度：已实名认证用户每日 <strong>1 亿 Token</strong>；任意一笔大于 100 元且已到账的充值（多笔不累计）后提升至每日 <strong>10 亿 Token</strong>；每日 00:00 重置、当日未用不结转；按输入+输出 Token 计量（缓存命中输入也计入）；不扣减账户余额、资源包、订阅额度或积分</p><p><strong>有效期:</strong> <span>2026-10-24 00:00 至 2026-12-31 23:59（北京时间）；结束后停止调用，不自动转付费、不自动切换其他模型</span></p><p><strong>前置条件:</strong> <span>七牛云账号登录 + 实名认证；每日 10 亿档另需任意一笔大于 100 元已到账充值（多笔不累计）</span></p><details><summary>展开模型、限速与计费说明</summary><p><strong>模型与限速说明</strong></p><ul><li><strong>qiniu/conatus-free</strong> —— 聚合多种顶级模型的统一入口（活动期对外只展示这一模型标识）；1M 上下文 / 128K 最大输出；支持工具调用、深度思考、图像理解、结构化输出</li></ul><p><strong>计费与使用边界</strong></p><ul><li>免费额度按账号发放，同一账号下所有 API Key 共享；每日 00:00 重置、当日未用额度不结转</li><li>额度用尽后请求被直接拒绝：不扣余额/资源包/订阅/积分，也不自动切换其他收费模型</li><li>未登录/未实名认证不可调用（0 Token）；每日 10 亿档需满足单笔 &gt;100 元充值门槛</li><li>活动结束后即使仍有剩余额度也不能继续调用</li></ul></details><p>OpenAI 兼容端点: <code>https://api.qnaigc.com/v1</code></p></td></tr>
+<tr data-provider="google_gemini">
+<td><strong><a href="../vendors/google_gemini/">Google Gemini (Google AI Studio)</a></strong><div class="meta-row"><span class="pill ok">常设免费层</span></div></td>
+<td><p>确认免绑卡</p><p>最近核查: <time datetime="2026-12-19">2026-12-19</time></p><a href="https://aistudio.google.com/docs/rate-limits.md" rel="noopener noreferrer">本次档案更新证据</a> · <a href="https://aistudio.google.com/docs/pricing.md" rel="noopener noreferrer">本次档案更新证据</a> · <a href="https://aistudio.google.com/apikey" rel="noopener noreferrer">API Key 申请直达 (AI Studio)</a> · <a href="https://aistudio.google.com/docs/openai" rel="noopener noreferrer">OpenAI 兼容端点快速入门</a> · <a href="https://ai.google.dev/" rel="noopener noreferrer">AI Studio 官网</a> · <a href="https://aistudio.google.com/docs/pricing" rel="noopener noreferrer">API 定价文档</a> · <a href="https://aistudio.google.com/docs/billing" rel="noopener noreferrer">计费与免费层说明</a> · <a href="https://aistudio.google.com/docs/rate-limits" rel="noopener noreferrer">速率限制说明</a> · <a href="https://aistudio.google.com/docs/whats-new-gemini-3.6#migrate-to-gemini-3-5-flash-lite" rel="noopener noreferrer">Gemini 2.5 Flash 迁移</a></td>
+<td><p class="item-title">AI Studio：Gemini 3.x Flash 免费层</p><p><strong>AI Studio 免费层（Free Tier）长期存在</strong>（官方计费文档原文 “New accounts begin on the Free Tier”），仅需 Google 账号、免绑信用卡；注意：<strong>2026 年 3 月起 $300 Google Cloud 试用金不能用于支付 Gemini API / AI Studio 费用</strong>；付费层需关联结算账户并预付最低 <strong>$5</strong></p><p><strong>有效期:</strong> <span>每日请求额度（RPD）按项目在太平洋时间午夜重置（12 月为北京时间 16:00）</span></p><p><strong>前置条件:</strong> <span>仅需 Google 账号即可生成 API Key，免绑信用卡；免费层数据可能用于产品改进</span></p><details><summary>展开模型、限速与计费说明</summary><p><strong>模型与限速说明</strong></p><ul><li><code>Gemini 3.x Flash</code>、<code>Gemma 4</code>、Gemini Embedding 系列 —— <strong>免费层可用</strong>，多数模型官方不公开逐模型限额，调用前以 AI Studio 的 Rate Limit 页为准</li><li><code>Gemini Decision 1</code> —— <strong>免费层可用</strong>：200 RPM / 50,000 TPM / 10,000 RPD（Decisions API；不支持 Batch API）</li><li><code>gemini-4-live</code> —— <strong>免费层可用</strong>（Gemini Live API）：<strong>TPM 65,000</strong>，RPM / RPD 官方标注 Not set</li><li><code>gemini-4-live-translate</code> —— <strong>免费层可用</strong>（Gemini Live API / Live Translate）：<strong>TPM 20,000</strong>，RPM / RPD 官方标注 Not set</li><li><code>gemini-transcribe-1</code> —— <strong>免费层可用</strong>（Interactions API 与 <code>generateContent</code>）：30 RPM / 100,000 TPM / 300 RPD；不支持 Batch、Flex、Priority</li><li><code>gemini-transcribe-live-1</code> —— <strong>免费层可用</strong>（Gemini Live API / Live Transcribe）：<strong>TPM 50,000</strong>，RPM / RPD 官方标注 Not set</li><li><code>Gemini 4 Carbon</code>、<code>Gemini 4 Neon</code>、<code>Gemini 4 Argon</code>、<code>Genie 4</code>、<code>Gemini 3.1 Pro Preview</code>、<code>Gemini Omni Flash</code> (<code>gemini-omni-1.2-flash</code>) 与 Nano Banana 图像系列 —— <strong>无免费层</strong>（Free tier 明确标注 Not available / Not supported）</li><li><code>Lyria 4</code>（<code>lyria-4</code>）—— <strong>无免费层</strong>（rate-limits 页 Free 档 RPM / TPM / RPD 均为 Not supported）</li></ul><p><strong>计费与使用边界</strong></p><ul><li><strong>不是所有模型都有免费层</strong>：Flash 级部分模型 / Gemma 4 / Embedding 系列可用，但官方不再逐一公示；<code>Gemini 4 Carbon/Argon/Neon</code>、<code>Genie 4</code>、<code>Gemini 3.1 Pro Preview</code>、<code>Gemini Omni Flash</code>、Nano Banana 图像系列<strong>无免费层</strong>，调错模型会直接付费或报错</li><li><strong>隐私代价</strong>：免费层输入/输出数据可能被用于改进 Google 产品；敏感数据不要走免费层</li><li>免费层限速官方已不再公开固定数值，以 AI Studio 内 Rate Limit 页为准；RPD 按太平洋时间午夜重置</li><li>$300 Google Cloud 试用金<strong>不能</strong>用于 Gemini API / AI Studio（2026 年 3 月起）；付费层需关联结算账户并预付最低 $5</li></ul></details><p>OpenAI 兼容端点: <code>https://generativelanguage.googleapis.com/v1beta/openai/</code></p></td></tr>
+<tr data-provider="groq">
+<td><strong><a href="../vendors/groq/">Groq Cloud (LPU 推理)</a></strong><div class="meta-row"><span class="pill ok">常设免费层</span></div></td>
+<td><p>确认免绑卡</p><p>最近核查: <time datetime="2026-11-28">2026-11-28</time></p><p>档案事实更新: <time datetime="2026-12-23">2026-12-23</time></p><a href="https://console.groq.com/docs/rate-limits" rel="noopener noreferrer">本次档案更新证据</a> · <a href="https://console.groq.com/keys" rel="noopener noreferrer">API Key 控制台直达</a> · <a href="https://console.groq.com/docs/quickstart" rel="noopener noreferrer">快速开始文档</a> · <a href="https://groq.com/" rel="noopener noreferrer">官方主页</a> · <a href="https://console.groq.com/docs/models" rel="noopener noreferrer">模型清单</a> · <a href="https://console.groq.com/settings/limits" rel="noopener noreferrer">控制台限额页（登录后可见本组织额度）</a></td>
+<td><p class="item-title">gpt-oss 免费层 10 RPM / 100 RPD</p><p><strong>Free Plan 免费层长期存在</strong>（官方速率文档），邮箱注册即得 API Key、免信用卡；更高限额 / Batch / Flex 需升级付费 Developer plan</p><p><strong>有效期:</strong> <span>限额按分钟与按天滚动重置</span></p><p><strong>前置条件:</strong> <span>邮箱注册即可获取 API Key，免信用卡</span></p><details><summary>展开模型、限速与计费说明</summary><p><strong>模型与限速说明</strong></p><ul><li><code>openai/gpt-oss-120b</code>、<code>openai/gpt-oss-20b</code> —— 免费层 <strong>10 RPM / 100 RPD / 8K TPM / 200K TPD</strong></li><li><code>qwen/qwen3.8-27b</code> —— 免费层 <strong>10 RPM / 100 RPD / 8K TPM / 200K TPD</strong></li><li><code>openai/gpt-oss-safeguard-20b</code> —— 免费层 <strong>3 RPM / 100 RPD / 2K TPM / 200K TPD</strong>（限额明显更低）</li><li><code>meta-llama/llama-prompt-guard-2-22m</code>、<code>meta-llama/llama-prompt-guard-2-86m</code> —— 免费层 <strong>10 RPM / 100 RPD / 15K TPM / 500K TPD</strong></li><li><code>canopylabs/orpheus-v1-english</code>、<code>canopylabs/orpheus-arabic-saudi</code>（TTS） —— 免费层 <strong>10 RPM / 100 RPD / 1.2K TPM / 3.6K TPD</strong></li><li><code>whisper-large-v3</code>、<code>whisper-large-v3-turbo</code>（STT） —— 免费层 <strong>10 RPM / 100 RPD / 1.8K ASH / 7.2K ASD</strong></li><li>免费层为组织级计量、缓存命中 token 不计入限速；更高限额 / Batch / Flex 需升级 Developer plan；旧 Llama-3.1-8b / Llama-3.3-70b 未出现在免费层速率表中</li></ul><p><strong>计费与使用边界</strong></p><ul><li>免费层只覆盖 gpt-oss / Qwen / 部分工具模型（gpt-oss 为 10 RPM / 100 RPD / 8K TPM，组织级计量）；<strong>旧 Llama-3.1-8b、Llama-3.3-70b 已转 Enterprise 付费</strong>，按旧清单调用会扣费</li><li>Batch、Flex、更高限额需付费 Developer plan；缓存命中的 token 不计入限速</li></ul></details><p>OpenAI 兼容端点: <code>https://api.groq.com/openai/v1</code></p></td></tr>
+<tr data-provider="openrouter">
+<td><strong><a href="../vendors/openrouter/">OpenRouter (模型统一网关)</a></strong><div class="meta-row"><span class="pill ok">常设免费层</span></div></td>
+<td><p>确认免绑卡</p><p>最近核查: <time datetime="2026-12-16">2026-12-16</time></p><a href="https://openrouter.ai/pricing" rel="noopener noreferrer">本次档案更新证据</a> · <a href="https://openrouter.ai/docs/api_reference/limits" rel="noopener noreferrer">本次档案更新证据</a> · <a href="https://openrouter.ai/keys" rel="noopener noreferrer">API Key 申请直达</a> · <a href="https://openrouter.ai/" rel="noopener noreferrer">官方主页</a> · <a href="https://openrouter.ai/openrouter/free" rel="noopener noreferrer">Free Models Router</a> · <a href="https://openrouter.ai/models?max_price=0" rel="noopener noreferrer">免费模型列表</a></td>
+<td><p class="item-title">免费路由与 :free 模型，免费档 20 RPM / 50 RPD</p><p>免费模型<strong>无需充值</strong>即可调用，邮箱或 GitHub 登录创建 API Key、免信用卡；免费模型 <strong>20 RPM、每日 50 次</strong>，累计购买满 10 credits（表格阈值）后日限升至 1,000 次；官方说明为吸收凑整与充值手续费，实际自阈值下浮 1 credit（即 9 credits）起就按更高日限计</p><p><strong>有效期:</strong> <span>免费请求额度按日刷新，具体模型随上游供给调整</span></p><p><strong>前置条件:</strong> <span>邮箱或 GitHub 登录创建 API Key，免信用卡</span></p><details><summary>展开模型、限速与计费说明</summary><p><strong>模型与限速说明</strong></p><ul><li>免费推理可用 <strong><code>openrouter/free</code> 或目录内的 <code>:free</code> 模型</strong>。平台免费模型限速 <strong>20 RPM</strong>；每日 <strong>50 次</strong>（累计购买不足 $10 credits）或 <strong>1,000 次</strong>（累计购买达 $10 credits 阈值；官方称实际从阈值下浮 1 credit、即 9 credits 起即按 1,000 次档计）。失败请求同样计入每日上限。</li><li><code>openrouter/free</code> 从符合请求能力要求的可用免费模型中随机选择。需要指定模型时，从当前目录选独立的 <code>:free</code> 条目。</li></ul><p><strong>计费与使用边界</strong></p><ul><li>免费路由的实际模型随请求和上游供给变化，上游限流或容量不足时可能返回 429。</li><li>自行配置付费模型作为回退时，实际命中付费模型会按量计费。</li><li>账户余额为负时，免费模型调用也会被限制。</li></ul></details><p>OpenAI 兼容端点: <code>https://openrouter.ai/api/v1</code></p></td></tr>
+<tr data-provider="cloudflare_workers_ai">
+<td><strong><a href="../vendors/cloudflare_workers_ai/">Cloudflare Workers AI</a></strong><div class="meta-row"><span class="pill ok">常设免费层</span><span class="pill ok">周期免费额度</span></div></td>
+<td><p>确认免绑卡</p><p>最近核查: <time datetime="2026-12-16">2026-12-16</time></p><a href="https://developers.cloudflare.com/changelog/post/2026-11-05-planned-model-deprecations/" rel="noopener noreferrer">本次档案更新证据</a> · <a href="https://developers.cloudflare.com/changelog/post/2026-08-17-qwen-3.8-27b-workers-ai/" rel="noopener noreferrer">本次档案更新证据</a> · <a href="https://developers.cloudflare.com/workers-ai/platform/pricing/" rel="noopener noreferrer">本次档案更新证据</a> · <a href="https://developers.cloudflare.com/workers-ai/platform/limits/" rel="noopener noreferrer">本次档案更新证据</a> · <a href="https://developers.cloudflare.com/workers-ai/models/glm-5.3/" rel="noopener noreferrer">本次档案更新证据</a> · <a href="https://developers.cloudflare.com/workers-ai/models/deepseek-v4.1-flash-1017/" rel="noopener noreferrer">本次档案更新证据</a> · <a href="https://developers.cloudflare.com/workers-ai/" rel="noopener noreferrer">Workers AI 文档</a> · <a href="https://developers.cloudflare.com/workers-ai/models/" rel="noopener noreferrer">模型目录</a></td>
+<td><p class="item-title">每日 1 万 Neurons（kimi / GLM-5 / DeepSeek-V4 等前沿模型需付费）</p><p>注册 Cloudflare 账号即可使用、免绑卡；超额后开通 Workers Paid 按 <strong>$0.011 / 1,000 Neurons</strong> 计费（官方定价页原文）</p><p><strong>有效期:</strong> <span><strong>每日 UTC 0 点重置</strong></span></p><p><strong>前置条件:</strong> <span>注册 Cloudflare 账号即可使用，免绑卡</span></p><details><summary>展开模型、限速与计费说明</summary><p><strong>模型与限速说明</strong></p><ul><li>目录内可免费使用的模型共享 <strong>每日 10,000 Neurons 免费额度</strong>（官方定价页原文 “use a total of 10,000 Neurons per day at no charge”），UTC 0 点刷新；代表模型 <code>@cf/meta/llama-4-scout-17b</code>、<code>llama-3.3-70b-fp8</code>、<code>@cf/openai/gpt-oss-120b/20b</code>、<code>@cf/qwen/qwen3.8-27b</code> 等；部分模型（例如 <code>@cf/zai-org/glm-5.3</code>、<code>@cf/deepseek-ai/deepseek-v4.1-flash-1017</code>）<strong>需 Workers Paid 或预付 AI Gateway credits</strong></li></ul><p><strong>计费与使用边界</strong></p><ul><li>免费额度是账号级 <strong>每日 10,000 Neurons 共享总额度</strong>（不是每模型各 1 万），所有限额每日 00:00 UTC 重置；超额按 $0.011 / 1,000 Neurons 计费，需开通 Workers Paid</li><li>限速按任务类型划分：Text Generation 模型默认限速 300 请求/分钟；System One 模型（clef、clairic 系列）限速 500 请求/分钟；要求付费计费方式的模型按账户、按模型限速，Workers Paid 为 20 请求/分钟，预付 AI Gateway credits 为 50 请求/分钟</li><li>免费层主要面向 Workers 平台内调用；Neurons 换算随模型不同</li></ul></details></td></tr>
+<tr data-provider="cohere">
+<td><strong><a href="../vendors/cohere/">Cohere</a></strong><div class="meta-row"><span class="pill ok">非生产评估</span></div></td>
+<td><p>确认免绑卡</p><p>最近核查: <time datetime="2026-12-05">2026-12-05</time></p><a href="https://docs.cohere.com/docs/rate-limits" rel="noopener noreferrer">本次档案更新证据</a> · <a href="https://cohere.com/pricing" rel="noopener noreferrer">本次档案更新证据</a> · <a href="https://dashboard.cohere.com/api-keys" rel="noopener noreferrer">API Key 控制台直达</a> · <a href="https://cohere.com/" rel="noopener noreferrer">官方主页</a></td>
+<td><p class="item-title">Trial Key 每月最多 1,000 次，仅限评估</p><p><strong>Trial Key 免费</strong>：官方定价页原文 “API calls made from a Trial API key are free”，邮箱注册、免信用卡；但<strong>禁止用于生产或商业用途</strong>（“not permitted to be used for production or commercial purposes”），生产 key 按量计费</p><p><strong>有效期:</strong> <span>每月 1 日重置 1,000 次</span></p><p><strong>前置条件:</strong> <span>邮箱注册即可，免信用卡；Trial Key 仅限非商用开发测试</span></p><details><summary>展开模型、限速与计费说明</summary><p><strong>模型与限速说明</strong></p><ul><li><code>Command A+</code>、<code>Command A Reasoning</code>、<code>Command A Translate</code>、<code>Command A Vision</code>、<code>Command A</code>、<code>Command R+</code>、<code>Command R</code>、<code>Command R7B</code>、<code>North Mini Code</code> —— Trial Key <strong>每月 1,000 次调用免费</strong>，Chat 端点 Trial 速率 <strong>20 req/min</strong></li><li><code>Embed</code> —— 文本 Trial 速率 <strong>2,000 inputs/min</strong>，图像 <code>Embed (Images)</code> Trial 速率 <strong>5 inputs/min</strong>，<code>EmbedJob</code> <strong>5 req/min</strong></li><li><code>Rerank</code> —— Trial 速率 <strong>10 req/min</strong></li><li><code>Audio Transcriptions</code> —— Trial 速率 <strong>5 req/min</strong></li><li><code>Parse</code> / <code>Default</code> —— Trial 速率 <strong>500 req/min</strong>；<code>Tokenize</code> —— Trial 速率 <strong>100 req/min</strong></li></ul><p><strong>计费与使用边界</strong></p><ul><li><strong>Trial Key 明令禁止生产 / 商业用途</strong>（官方原文 “not permitted to be used for production or commercial purposes”）；商用需升级生产 key（按量计费）</li><li>Trial Key（以及新 Chat 模型变体的 Prod key）每月总计限制 <strong>1,000 次 API 调用</strong></li><li>Trial 速率限制：Chat 各模型 20 req/min，Rerank 10 req/min，Embed 2,000 inputs/min（图像 5 inputs/min），Audio Transcriptions 5 req/min</li><li>官方另外提供免费的 <strong>Evaluation Key</strong>，具备与 Production Key 相同的速率限制，但需联系 sales@cohere.com 申请由官方授予</li></ul></details></td></tr>
+<tr data-provider="nvidia_nim">
+<td><strong><a href="../vendors/nvidia_nim/">NVIDIA NIM (API Catalog)</a></strong><div class="meta-row"><span class="pill ok">非生产评估</span></div></td>
+<td><p>绑卡条件见官方说明</p><p>最近核查: <time datetime="2026-12-12">2026-12-12</time></p><a href="https://build.nvidia.com/" rel="noopener noreferrer">本次档案更新证据</a> · <a href="https://build.nvidia.com/models?filters=nimType%3Anim_type_preview" rel="noopener noreferrer">免费端点目录（Free Endpoint 筛选）</a> · <a href="https://docs.api.nvidia.com/nim/reference/llm-apis" rel="noopener noreferrer">API 模型目录</a> · <a href="https://docs.api.nvidia.com/nim/docs/product" rel="noopener noreferrer">开发者与 Enterprise 评估区别</a> · <a href="https://developer.nvidia.com/legal/terms" rel="noopener noreferrer">开发者条款</a></td>
+<td><p class="item-title">Developer Program 的 NIM 端点仅供开发、测试和评估</p><p>Developer Program 开放 NIM 端点用于原型开发、测试、研究和评估；NVIDIA AI Enterprise 90 天评估属于独立试用。</p><p><strong>有效期:</strong> <span>按免费开发者计划及端点条款使用；Enterprise 评估另有 90 天期限</span></p><p><strong>前置条件:</strong> <span>注册 NVIDIA 开发者账号</span></p><details><summary>展开模型、限速与计费说明</summary><p><strong>模型与限速说明</strong></p><ul><li>免费端点目录（官方 <code>Free Endpoint</code> 筛选，实测 <strong>45 个</strong>）：<a href="https://build.nvidia.com/models?filters=nimType%3Anim_type_preview" target="_blank" rel="noopener noreferrer">build.nvidia.com/models（Free Endpoint 筛选）</a> —— 含 <code>nvidia/nemotron-3-ultra-550b-a55b</code>、<code>nemotron-3.5-super-vl-120b-a12b</code>、<code>nemotron-3.5-lightning-30b-a3b</code>、<code>deepseek-ai/deepseek-v4.1-flash</code>、<code>mistralai/mistral-large-4</code>、Step 5 Preview 等；单模型限速最高约 <strong>40 RPM</strong>，不按 token 计费</li><li><strong>免费端点按用户量共享容量</strong>：高峰期排队、响应明显变慢（官方未承诺可用性），适合试用与轻量调用，不建议压生产流量</li></ul><p><strong>计费与使用边界</strong></p><ul><li>多数模型限速约 <strong>40 RPM、不按 token 计费</strong>；仅供<strong>开发评估</strong>，官方 Trial Terms 不允许生产环境使用</li><li>模型目录变动频繁（旧 nemotron-4-340b、llama-3.1-405b 已撤出）；生产用量需走各模型厂商或 NIM 自建</li></ul></details></td></tr>
+<tr data-provider="cerebras">
+<td><strong><a href="../vendors/cerebras/">Cerebras Inference (晶圆级推理)</a></strong><div class="meta-row"><span class="pill ok">一次性试用</span></div></td>
+<td><p>需绑卡 / 付款方式</p><p>最近核查: <time datetime="2026-12-19">2026-12-19</time></p><a href="https://inference-docs.cerebras.ai/support/rate-limits" rel="noopener noreferrer">本次档案更新证据</a> · <a href="https://www.cerebras.ai/pricing" rel="noopener noreferrer">本次档案更新证据</a> · <a href="https://www.cerebras.ai/" rel="noopener noreferrer">官方主页</a> · <a href="https://inference-docs.cerebras.ai/models/overview" rel="noopener noreferrer">模型清单</a></td>
+<td><p class="item-title">$5 赠金 / 30 天（需添加付款方式后发放）</p><p><strong>Free Trial 赠金制</strong>：注册后得 <strong>$5 免费额度</strong>（添加验证付款方式后发放），<strong>30 天有效</strong>（官方定价页 “Get started with $5 in free credits”）</p><p><strong>有效期:</strong> <span><strong>30 天</strong></span></p><p><strong>前置条件:</strong> <span>注册账号；$5 赠金需添加验证付款方式</span></p><details><summary>展开模型、限速与计费说明</summary><p><strong>模型与限速说明</strong></p><ul><li><strong><code>inkling-2-small</code></strong> —— Free Trial 层限额 <strong>15 RPM / 30K uncached TPM（150K total TPM）/ 1M TPH / 1M TPD</strong>；单请求限 2 张图片、10 MiB 请求载荷（评估可用至 2027 年 1 月 13 日）</li><li><strong><code>gpt-oss-120b</code></strong> —— Free Trial 层限额 <strong>5 RPM / 30K uncached TPM（90K total TPM）/ 1M TPH / 1M TPD</strong></li><li><strong><code>qwen-3.8-27b</code></strong> —— Free Trial 层限额 <strong>300 RPM / 150K uncached TPM（临时提升至 750K total TPM）/ 无小时与每日限制</strong>；单请求限 2 张图片、10 MiB 请求载荷</li><li>Llama 模型已不在公共目录（旧“永久免费 Developer Tier / 30 RPM / 60K TPM”说法均已过时）</li></ul></details></td></tr>
+<tr data-provider="morph_labs">
+<td><strong><a href="../vendors/morph_labs/">Morph Labs</a></strong><div class="meta-row"><span class="pill ok">常设免费层</span><span class="pill ok">周期免费额度</span></div></td>
+<td><p>绑卡条件见官方说明</p><p>最近核查: <time datetime="2026-12-20">2026-12-20</time></p><a href="https://www.morphllm.com/pricing" rel="noopener noreferrer">本次档案更新证据</a> · <a href="https://www.morphllm.com/" rel="noopener noreferrer">本次档案更新证据</a></td>
+<td><p class="item-title">每月 200 次请求免费（按月重置），充值 $10 起、首充再送 $5</p><p>免费层 <strong>每月 200 次请求</strong>（官方定价页 “200 req free every month”），邮箱注册取 Key、按月重置；付费为按量充值 <strong>$10 起</strong>（From $10），新用户 <strong>首次充值额外送 $5</strong>（First top-up +$5 free）——并无随工具附带的每月 $10 免费算力额度</p><p><strong>有效期:</strong> <span>免费层<strong>按月重置</strong></span></p><p><strong>前置条件:</strong> <span>邮箱注册获取 API Key</span></p><details><summary>展开模型、限速与计费说明</summary><p><strong>模型与限速说明</strong></p><ul><li>托管开源模型（OpenAI 兼容）：<code>morph-ergo</code>（Amazon Ergo，1.1T MoE、55B 激活、1M 上下文，推理不可关闭；$1.00 输入 / $0.03 缓存 / $3.00 输出每 1M）、<code>morph-ergo-abliterated</code>（Amazon Ergo Abliterated，共享 B300 集群上的 rank-2 LoRA；$2.00 输入 / $0.06 缓存 / $6.00 输出每 1M，Abliterated 需审批）、<code>morph-kimik31</code>（Kimi K3.1 Pro，1M 上下文）、<code>morph-kimik3-abliterated</code>（Kimi K3.1 Pro Abliterated，1M，标注 Gated 需申请）、<code>morph-glm53-744b</code>（GLM-5.3 744B，1M）、<code>morph-glm53flash</code>（GLM-5.3-Flash，1M）、<code>morph-dsv41flash</code>、<code>morph-dsv41flash-1017</code>、<code>morph-dsv41flash-abliterated</code>（DeepSeek V4.1 Flash，1M，其中 Abliterated 标注 Gated 需申请） —— 免费层 <strong>每月 200 次请求</strong>（200 req free every month，按月重置）；另有 Ultra 订阅 <strong>$200/月不限量</strong>（“Unlimited. $200/mo.”）</li><li>专用 API：Fast Apply <code>morph-v3-fast</code>（$0.80 输入 / $1.20 输出每 1M，262K）、<code>morph-v3-large</code>（$0.90 输入 / $1.90 输出每 1M，262K）、WarpGrep <code>morph-warp-grep-v2</code>（$0.80/100K，Pro 1M）、Compact <code>morph-compact</code>（$0.20 输入 / $0.50 输出每 1M，1M）、System One <code>reflex</code>（$0.042 输入 / $0.002 cached 每 1M，64K）、Router <code>morph-router</code>（$0.005/次）、语音转文字 <code>morph-transcribe</code>（$4.00 输入 / $0.00 输出每 1M，1 小时音频；音频按输入 token 计费，每音频小时 45,000 token，输出免费）、实时流式 <code>morph-transcribe-live</code>（$4.40 输入 / $0.00 输出每 1M，实时；音频按输入 token 计费，每音频小时 45,000 token） —— 均按量单独计价，无独立的每月免费算力额度</li></ul><p><strong>计费与使用边界</strong></p><ul><li>免费层 <strong>每月仅 200 次请求</strong>（按月重置），批量 / 高频使用不够</li><li>$10 是<strong>付费充值的起步价</strong>（From $10），仅新用户<strong>首次充值额外送 $5</strong>（First top-up +$5 free）；旧“随 WarpGrep/Glance 工具附带每月 $10 免费算力额度”的说法与官方定价页不符</li></ul></details></td></tr>
+<tr data-provider="poolside">
+<td><strong><a href="../vendors/poolside/">Poolside</a></strong><div class="meta-row"><span class="pill ok">限时免费</span></div></td>
+<td><p>绑卡条件见官方说明</p><p>最近核查: <time datetime="2026-12-10">2026-12-10</time></p><a href="https://poolside.ai/models" rel="noopener noreferrer">模型页</a> · <a href="https://poolside.ai/" rel="noopener noreferrer">官方主页</a></td>
+<td><p class="item-title">代码模型限时免费（官方未公布截止日）</p><p>已从申请制转为<strong>开放注册</strong>，官方标注 <strong>“Free to use for a limited time”</strong>（限时免费，截止时间未公布，以官方后续公告为准）</p><p><strong>有效期:</strong> <span>限时免费期内有效（以官方后续公告为准）</span></p><p><strong>前置条件:</strong> <span>官网注册获取 API Key</span></p><details><summary>展开模型、限速与计费说明</summary><p><strong>模型与限速说明</strong></p><ul><li>代码模型 <strong><code>Laguna S 2.1</code></strong>（118B 总参/8B 激活，1M 上下文）、<strong><code>Laguna XS 2.1</code></strong>（33B/3B 激活，256K）—— <strong>限时免费调用</strong>；端点 inference.poolside.ai/v1（OpenAI 兼容），权重在 Hugging Face 发布</li></ul><p><strong>计费与使用边界</strong></p><ul><li><strong>限时免费且官方未公布截止日</strong>（原文 “Free to use for a limited time”）——随时可能转收费，接入前先看官方公告</li><li>免费的是 Laguna S 2.1 / XS 2.1 两款代码模型；也可经 OpenRouter 的 :free 实例调用</li></ul></details></td></tr>
+<tr data-provider="mancer">
+<td><strong><a href="../vendors/mancer/">Mancer</a></strong><div class="meta-row"><span class="pill ok">常设免费层</span></div></td>
+<td><p>绑卡条件见官方说明</p><p>最近核查: <time datetime="2026-11-27">2026-11-27</time></p><a href="https://mancer.tech/models" rel="noopener noreferrer">本次档案更新证据</a> · <a href="https://mancer.tech/pricing" rel="noopener noreferrer">本次档案更新证据</a> · <a href="https://mancer.tech/docs-api/" rel="noopener noreferrer">API 开发者文档</a> · <a href="https://mancer.tech/" rel="noopener noreferrer">官方主页</a></td>
+<td><p class="item-title">页面标 FREE 的角色扮演向模型 0 元调用</p><p>注册赠金数额未在官方页公示（历史“$1”说法无法复核，不予采信）；免费模型长期可用，付费额度以账户标注为准</p><p><strong>有效期:</strong> <span>免费模型长期可用；付费额度以账户标注为准</span></p><p><strong>前置条件:</strong> <span>邮箱注册；按 token 消耗计费</span></p><details><summary>展开模型、限速与计费说明</summary><p><strong>模型与限速说明</strong></p><ul><li><code>MythoLite</code> (LLaMA 2 13B) —— <strong>0 元免费调用</strong>（上下文 2560 tokens，单次输出上限 150 tokens）</li><li>其余模型按 Token 计费 —— 包括 <code>MythoMax</code>、<code>Magnum 72B v4</code>、<code>Qwen3.8 27B</code>、<code>DeepSeek V4 Flash</code>、<code>GLM 4.7</code>、<code>GPT OSS 120B</code> 等</li></ul><p><strong>计费与使用边界</strong></p><ul><li>当前模型列表中仅 <code>MythoLite</code> 标注为 <strong>FREE</strong>，其余角色扮演及通用模型（如 MythoMax、Magnum 72B 等）均需消耗积分计费</li><li>若退款导致账户积分变为负数，官方明确仍可继续调用免费模型</li></ul></details></td></tr>
+<tr data-provider="inception_labs">
+<td><strong><a href="../vendors/inception_labs/">InceptionLabs</a></strong><div class="meta-row"><span class="pill ok">一次性试用</span></div></td>
+<td><p>确认免绑卡</p><p>最近核查: <time datetime="2026-12-12">2026-12-12</time></p><a href="https://www.inceptionlabs.ai/" rel="noopener noreferrer">本次档案更新证据</a> · <a href="https://docs.inceptionlabs.ai/get-started" rel="noopener noreferrer">本次档案更新证据</a></td>
+<td><p class="item-title">新号 1 亿 free tokens，免信用卡（API 可用至 2026-12-28）</p><p>新账号送 <strong>1 亿 free tokens</strong>（官方文档原文：&quot;Every new account includes <strong>100 million free tokens</strong> — <strong>no payment details required</strong>&quot;），超出后再到 Billing 添加付款方式</p><p><strong>有效期:</strong> <span>Mercury API 正在逐步关停下线，服务保持完全可用至 2026 年 12 月 28 日，该日期后将无法访问服务及数据</span></p><p><strong>前置条件:</strong> <span>注册 Inception Platform 账号；<strong>免费额度阶段无需信用卡</strong></span></p><details><summary>展开模型、限速与计费说明</summary><p><strong>模型与限速说明</strong></p><ul><li><code>mercury-3</code> —— 官方文档 Quick Start 具名调用的最新 diffusion LLM 模型，共享新用户 <strong>1 亿 free tokens</strong></li><li><code>Mercury Voice</code>、<code>Mercury Decide</code> —— 官方产品线模型（超出免费额度后适用 Launch 50% 优惠价：Mercury 3 输入 $0.10 / 输出 $0.35 每百万 tokens；Mercury Voice 输入 $0.20 / 输出 $0.75；Mercury Decide 输入 $0.02 / 输出 $0）</li></ul><p><strong>计费与使用边界</strong></p><ul><li>Mercury API 正在逐步关停（wind-down），服务保持完全可用至 2026 年 12 月 28 日，之后将无法再访问服务或平台数据</li><li>1 亿 tokens 未说明是否按月重置，按一次性到账规划用量</li><li>免费额度对应 Mercury 系列模型；超出后需到 Billing 添加付款方式按量计费（Mercury 3 优惠价：输入 $0.10 / 输出 $0.35 每百万 tokens）</li></ul></details><p>OpenAI 兼容端点: <code>https://api.inceptionlabs.ai/v1</code></p></td></tr>
+<tr data-provider="regolo_ai">
+<td><strong><a href="../vendors/regolo_ai/">Regolo.ai (欧盟托管推理)</a></strong><div class="meta-row"><span class="pill ok">一次性试用</span></div></td>
+<td><p>确认免绑卡</p><p>最近核查: <time datetime="2026-12-01">2026-12-01</time></p><a href="https://regolo.ai/pricing" rel="noopener noreferrer">定价与试用页</a></td>
+<td><p class="item-title">30 天试用：每日 100 万 tokens，全部 Core Chat 模型</p><p><strong>30 天免费试用：每日 100 万 tokens 上限，可用全部 Core Chat 模型</strong>；官方明确 No credit card required、no commitment</p><p><strong>有效期:</strong> <span>试用期 <strong>30 天自开通起算</strong>；每日 100 万 tokens 按日重置；官方未公布报名截止日，不能视为长期免费档</span></p><p><strong>前置条件:</strong> <span>注册账号即开试用，免信用卡；是否需要企业邮箱、有无地区限制官方页面未说明</span></p><details><summary>展开模型、限速与计费说明</summary><p><strong>模型与限速说明</strong></p><ul><li>Core Chat 全模型 —— 试用期内 <code>glm5.2</code>、<code>qwen3.8-27b</code>、<code>qwen3.5-122b</code>、<code>qwen3.5-9b</code>、<code>mistral-small-4-119b</code> 等（价表 Subscription 列均标 Included），<strong>每日 100 万 tokens</strong></li></ul><p><strong>计费与使用边界</strong></p><ul><li>30 天后若不订阅则无法继续以试用条件调用；Core 档 €39.00/月（前 3 个月 70% 折扣），另有 0 月费按量 Pay-as-you-go</li><li>试用档带 Stricter rate limits 与 Fair usage throttling——「每日 100 万 tokens」不等于可高速跑满</li><li>站方自述 European AI Inference API Provider、zero-retention（GDPR 口径）；属供应商自述，未经独立核实</li></ul></details><p>OpenAI 兼容端点: <code>https://api.regolo.ai/v1</code></p></td></tr>
+<tr data-provider="typhoon">
+<td><strong><a href="../vendors/typhoon/">Typhoon (OpenTyphoon)</a></strong><div class="meta-row"><span class="pill ok">非生产评估</span></div></td>
+<td><p>绑卡条件见官方说明</p><p>最近核查: <time datetime="2026-11-28">2026-11-28</time></p><a href="https://docs.opentyphoon.ai/en/" rel="noopener noreferrer">官方文档</a> · <a href="https://docs.opentyphoon.ai/en/faq/" rel="noopener noreferrer">免费政策与数据使用</a> · <a href="https://docs.opentyphoon.ai/en/rate-limits/" rel="noopener noreferrer">模型限速</a></td>
+<td><p class="item-title">research showcase 免费：文本 5 RPS / 200 RPM，OCR 20 RPM，ASR 100 RPM</p><p>官方提供免费的 research showcase API，非账户级注册赠金。</p><p><strong>有效期:</strong> <span>research showcase 当前免费；beta 服务，官方未承诺永久可用或 SLA。</span></p><p><strong>前置条件:</strong> <span>在 Typhoon Playground 注册并创建 API Key</span></p><details><summary>展开模型、限速与计费说明</summary><p><strong>模型与限速说明</strong></p><ul><li><code>typhoon-v2.5-30b-a3b-instruct</code>、<code>typhoon-v2.1-12b-instruct</code> —— 免费，各 5 RPS / 200 RPM</li><li><code>typhoon-ocr</code> —— 免费，2 RPS / 20 RPM</li><li><code>typhoon-asr-realtime</code> —— 免费，100 RPM（官方未列 RPS 数值）</li></ul><p><strong>计费与使用边界</strong></p><ul><li>免费 research showcase，由 SCB 10X 开发维护；处于 beta，按现状提供，无正式支持或 SLA</li><li>官方收集 API 使用数据以改进模型和 API，并称不向第三方分享；发送敏感内容前请先核对数据使用条款</li><li>按模型执行 RPS / RPM 限流，超限返回 429；生产级服务建议使用官方合作的付费推理平台</li></ul></details><p>OpenAI 兼容端点: <code>https://api.opentyphoon.ai/v1</code></p></td></tr>
+<tr data-provider="aws_bedrock">
+<td><strong><a href="../vendors/aws_bedrock/">Amazon Bedrock (AWS Free Tier)</a></strong><div class="meta-row"><span class="pill ok">一次性试用</span></div></td>
+<td><p>需绑卡 / 付款方式</p><p>最近核查: <time datetime="2026-12-17">2026-12-17</time></p><a href="https://aws.amazon.com/cn/free/" rel="noopener noreferrer">本次档案更新证据</a> · <a href="https://aws.amazon.com/free/" rel="noopener noreferrer">AWS Free Tier 官方页</a> · <a href="https://aws.amazon.com/bedrock/pricing/" rel="noopener noreferrer">Bedrock 定价</a> · <a href="https://docs.aws.amazon.com/bedrock/" rel="noopener noreferrer">Bedrock 文档</a></td>
+<td><p class="item-title">开户立得 $100，6 个月内最高合计 $200 抵扣金（需信用卡）</p><p>新 AWS 免费套餐账户开户即得 <strong>$100</strong> 服务抵扣金，探索关键服务最多再得 <strong>$100</strong>，6 个月内合计最高 <strong>$200</strong>（需绑信用卡；账户在开户 6 个月后或抵扣金用完时自行关闭，以先到者为准）；<strong>AWS Activate</strong> 初创计划最高可申请 <strong>$200,000</strong> 抵扣</p><p><strong>有效期:</strong> <span>探索额度 <strong>6 个月</strong>；Always Free 永久</span></p><p><strong>前置条件:</strong> <span>注册 AWS 账号并绑定信用卡；控制台开通 Model Access</span></p><details><summary>展开模型、限速与计费说明</summary><p><strong>模型与限速说明</strong></p><ul><li>Bedrock 托管 GPT-5.6 系列、Anthropic Claude 最新代、Llama 4、Amazon Nova、Qwen3 等 —— 调用可使用账户额度抵扣，<strong>各模型具体免费额度以 Bedrock 定价页标注为准</strong>；另含 <strong>90 款服务 6 个月免费 + 30+ 款永久免费（Always Free）</strong></li></ul></details></td></tr>
+<tr data-provider="azure_openai">
+<td><strong><a href="../vendors/azure_openai/">Azure OpenAI / Azure AI Foundry</a></strong><div class="meta-row"><span class="pill ok">一次性试用</span></div></td>
+<td><p>需绑卡 / 付款方式</p><p>最近核查: <time datetime="2026-12-18">2026-12-18</time></p><a href="https://azure.microsoft.com/en-us/pricing/purchase-options/azure-account" rel="noopener noreferrer">Azure 免费账号页</a> · <a href="https://azure.microsoft.com/en-us/products/ai/" rel="noopener noreferrer">Azure AI 产品页</a> · <a href="https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure" rel="noopener noreferrer">Foundry 模型文档</a></td>
+<td><p class="item-title">$200 / 30 天（需信用卡或身份验证）</p><p>注册送 <strong>$200 额度（30 天有效）</strong>（官方免费账号页，需信用卡/身份验证）；<strong>Microsoft for Startups Founders Hub</strong> 最高 <strong>$150,000</strong> Azure 额度</p><p><strong>有效期:</strong> <span>$200 赠金 <strong>30 天</strong>；12 个月免费层按服务规则</span></p><p><strong>前置条件:</strong> <span>注册 Azure 账号（需信用卡/身份验证）；OpenAI 服务需在 Foundry 中申请接入</span></p><details><summary>展开模型、限速与计费说明</summary><p><strong>模型与限速说明</strong></p><ul><li>AI Foundry 托管 GPT-5.6 Sol/Terra/Luna 等 OpenAI 最新模型及开源模型 —— 可用 <strong>$200 赠金</strong>抵扣调用（模型清单以 Foundry 模型页为准）；另含 <strong>20+ 款服务 12 个月免费 + 65+ 款永久免费</strong>服务</li></ul></details></td></tr>
+<tr data-provider="digitalocean_genai">
+<td><strong><a href="../vendors/digitalocean_genai/">DigitalOcean Inference Engine</a></strong><div class="meta-row"><span class="pill ok">一次性试用</span></div></td>
+<td><p>需绑卡 / 付款方式</p><p>最近核查: <time datetime="2026-11-27">2026-11-27</time></p><a href="https://docs.digitalocean.com/platform/billing/signup-credit/" rel="noopener noreferrer">Signup Credit 文档（$5 / 90 天）</a> · <a href="https://www.digitalocean.com/pricing" rel="noopener noreferrer">Pricing</a> · <a href="https://www.digitalocean.com/products/inference-engine" rel="noopener noreferrer">Inference Engine 产品页</a></td>
+<td><p class="item-title">$5 / 90 天通用试用金（非 LLM 免费层，需绑卡）</p><p>新账号 <strong>$5 试用金 / 90 天有效</strong>（官方文档原文：$5 credit，&quot;expire 90 days after signup&quot;）——<strong>全站通用额度，非 LLM 专属</strong></p><p><strong>有效期:</strong> <span><strong>90 天</strong>（自注册起）</span></p><p><strong>前置条件:</strong> <span>注册账号并<strong>必须添加有效付款方式</strong>后才能创建 Droplets 等资源（官方文档原文：&quot;must add a valid payment method&quot;）</span></p><details><summary>展开模型、限速与计费说明</summary><p><strong>模型与限速说明</strong></p><ul><li><strong>无 LLM 免费层</strong>：$5 为通用云试用金，可抵扣 Droplets / GPU / Inference Engine 等任意服务</li><li>产品名已由 <strong>GenAI Inference 改为 Inference Engine</strong>（旧路径 <code>/products/genai-inference</code> 全线 404）</li></ul></details></td></tr></tbody></table></div>
+<p><a href="../?tab=quotas">查看全部平台与交互筛选</a></p></section>
+  <section class="cta-strip" aria-label="订阅与支持">
+    <div>
+      <strong>持续追踪大模型官方一手情报</strong>
+      <span>支持自建单厂商 RSS / OPML 订阅、周报外发与 AI 检索直读。</span>
+    </div>
+    <div class="actions-row" style="margin-top:0">
+      <a class="btn primary" href="../rss/">📡 订阅 RSS / OPML</a>
+      <a class="btn" href="../digests/">🗓 周报 · 月报</a>
+      <a class="btn" href="https://github.com/rockbenben/free-llm-intel" target="_blank" rel="noopener noreferrer">⭐ Star GitHub</a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>free-llm-intel · 每日自动巡检官方页的中文 LLM 情报站（官方来源可复核，不提供或分发 API Key）</div>
+    <div class="footer-links">
+      <a href="../">动态台与筛选器</a>
+      <a href="../free-api/">免费 API 对比</a>
+      <a href="../methodology/">数据与核查方法</a>
+      <a href="../releases/">模型发布雷达</a>
+      <a href="../digests/">周报与月报</a>
+      <a href="../changes/">政策与额度异动</a>
+      <a href="../vendors/">厂商情报档案</a>
+      <a href="../rss/">RSS 订阅中心</a>
+      <a href="../llms.txt">llms.txt</a>
+      <a href="../llms-full.txt">llms-full.txt</a>
+      <a href="../sitemap.xml">sitemap.xml</a>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  var btn=document.getElementById('theme-btn');
+  var icon=document.getElementById('theme-icon');
+  var label=document.getElementById('theme-label');
+  var media=window.matchMedia('(prefers-color-scheme: dark)');
+  function sys(){return media.matches?'dark':'light';}
+  function eff(){return document.documentElement.getAttribute('data-theme')||sys();}
+  function paint(){
+    if(!btn||!icon||!label)return;
+    var toDark=eff()==='light';
+    label.textContent=toDark?'深色':'浅色';
+    btn.setAttribute('aria-label',toDark?'当前浅色主题，点击切换深色':'当前深色主题，点击切换浅色');
+    icon.innerHTML=toDark
+      ?'<path d="M13.5 10.2A5.5 5.5 0 0 1 5.8 2.5a5.5 5.5 0 1 0 7.7 7.7Z" stroke-linejoin="round"/>'
+      :'<circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" stroke-linecap="round"/>';
+  }
+  paint();
+  if(btn){
+    btn.addEventListener('click',function(){
+      var next=eff()==='light'?'dark':'light';
+      var ov=next===sys()?null:next;
+      applyTheme(ov);
+      try{if(ov)localStorage.setItem('fli-theme',ov);else localStorage.removeItem('fli-theme');}catch(e){}
+      paint();
+    });
+  }
+  media.addEventListener('change',paint);
+  window.addEventListener('storage',function(e){
+    if(e.storageArea!==localStorage||(e.key!=='fli-theme'&&e.key!==null))return;
+    applyTheme(e.newValue);paint();
+  });
+})();
+document.addEventListener('click', function (e) {
+  var btn = e.target.closest('[data-copy-target],[data-copy-text],[data-copy-md]');
+  if (!btn) return;
+  var mdUrl = btn.getAttribute('data-copy-md');
+  if (mdUrl) {
+    var origLabel = btn.textContent;
+    fetch(mdUrl, { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    }).then(function (raw) {
+      var body = raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '');
+      copyText(body, function () {
+        btn.textContent = '已复制';
+        setTimeout(function () { btn.textContent = origLabel; }, 1500);
+      });
+    }).catch(function () {});
+    return;
+  }
+  var text = btn.getAttribute('data-copy-text') || '';
+  if (!text) {
+    var id = btn.getAttribute('data-copy-target');
+    var el = id && document.getElementById(id);
+    if (el) text = ('value' in el ? el.value : el.textContent) || '';
+  }
+  if (!text) return;
+  var orig = btn.textContent;
+  copyText(text, function () {
+    btn.textContent = '已复制';
+    setTimeout(function () { btn.textContent = orig; }, 1500);
+  });
+  function copyText(value, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(value).then(done, function () { fallback(value, done); });
+    } else {
+      fallback(value, done);
+    }
+  }
+  function fallback(value, done) {
+    var a = document.createElement('textarea');
+    a.value = value; a.style.position = 'fixed'; a.style.opacity = '0';
+    document.body.appendChild(a); a.select();
+    try { document.execCommand('copy'); done(); } catch (err) {}
+    document.body.removeChild(a);
+  }
+});
+</script>
+
+</body>
+</html>

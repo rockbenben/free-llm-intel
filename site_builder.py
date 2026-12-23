@@ -11,6 +11,7 @@ never touching source-layer files (G6).
 
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import re
@@ -37,7 +38,7 @@ PART_NAMES = {
 SIGNUP_LABELS = {
     "card": "需绑卡 / 付款方式",
     "phone": "需手机号 / 实名",
-    "email": "邮箱注册即可",
+    "email": "邮箱 / OAuth 注册",
     "": "见官方说明",
 }
 
@@ -226,8 +227,9 @@ def _compute_site_updated(
         if _is_iso_date(c.get("date")):
             dates.append(c["date"])
     for v in quotas.get("vendors") or []:
-        if _is_iso_date(v.get("reviewed")):
-            dates.append(v["reviewed"])
+        for field in ("reviewed", "profile_updated"):
+            if _is_iso_date(v.get(field)):
+                dates.append(v[field])
     for intel in intel_list:
         for art in getattr(intel, "all_news_articles", []) or []:
             if _is_iso_date(getattr(art, "date", "")):
@@ -743,15 +745,24 @@ def _render_shell(
     og_type: str = "website",
     site_base: str = "",
     extra_scripts: str = "",
+    language: str = "zh-CN",
+    alternates: dict[str, str] | None = None,
 ) -> str:
     og_image = _abs_url(site_base, OG_IMAGE_PATH)
+    en = language == "en"
+    def tr(zh, english):
+        return english if en else zh
+    home = f"{root_rel}en/" if en else root_rel
+    free_api = f"{home}free-api/"
     nav_items = [
-        ("news", "动态台", f"{root_rel}"),
-        ("releases", "模型发布", f"{root_rel}releases/"),
-        ("digests", "周报·月报", f"{root_rel}digests/"),
-        ("changes", "政策异动", f"{root_rel}changes/"),
-        ("vendors", "厂商情报", f"{root_rel}vendors/"),
-        ("rss", "RSS 中心", f"{root_rel}rss/"),
+        ("news", tr("动态台", "Home"), home),
+        ("free-api", tr("免费 API", "Free APIs"), free_api),
+        ("releases", tr("模型发布", "Releases (中文)"), f"{root_rel}releases/"),
+        ("digests", tr("周报·月报", "Digests (中文)"), f"{root_rel}digests/"),
+        ("changes", tr("政策异动", "Changes (中文)"), f"{root_rel}changes/"),
+        ("vendors", tr("厂商情报", "Providers (中文)"), f"{root_rel}vendors/"),
+        ("rss", tr("RSS 中心", "RSS"), f"{root_rel}rss/"),
+        ("language", tr("English", "中文"), (alternates or {}).get("zh-CN" if en else "en", root_rel if en else f"{root_rel}en/")),
     ]
     nav_links = {
         key: f'<a href="{_esc(href)}"'
@@ -774,8 +785,17 @@ def _render_shell(
         else:
             crumb_parts.append(f"<span>{_esc(label)}</span>")
 
+    alternate_tags = "\n".join(
+        f' <link rel="alternate" hreflang="{_esc(lang)}" href="{_esc(url)}">'
+        for lang, url in (alternates or {}).items()
+    )
+    copy_script = _COPY_SCRIPT
+    if en:
+        for zh, english in (("深色", "Dark"), ("浅色", "Light"), ("已复制", "Copied")):
+            copy_script = copy_script.replace(zh, english)
+        copy_script = copy_script.replace("当前Light主题，点击切换Dark", "Light theme; switch to dark").replace("当前Dark主题，点击切换Light", "Dark theme; switch to light")
     return f"""<!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="{_esc(language)}">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -787,10 +807,11 @@ def _render_shell(
 <title>{_esc(title)}</title>
 <meta name="description" content="{_esc(description)}">
 <link rel="canonical" href="{_esc(canonical_url)}">
+{alternate_tags}
 <link rel="icon" href="{_esc(root_rel)}favicon.ico" sizes="any">
 <link rel="icon" href="{_esc(root_rel)}favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="{_esc(og_type)}">
-<meta property="og:site_name" content="{_esc(SITE_NAME)}">
+<meta property="og:site_name" content="{_esc("Free LLM Intel" if en else SITE_NAME)}">
 <meta property="og:title" content="{_esc(title)}">
 <meta property="og:description" content="{_esc(description)}">
 <meta property="og:url" content="{_esc(canonical_url)}">
@@ -811,59 +832,61 @@ def _render_shell(
 <header class="topbar">
   <div class="wrap topbar-inner">
     <div class="topbar-head">
-      <a class="brand-link" href="{_esc(root_rel)}">
+      <a class="brand-link" href="{_esc(home)}">
         <img src="{_esc(root_rel)}favicon.svg" width="22" height="22" alt="" aria-hidden="true">
-        <span>LLM 情报聚合台</span>
+        <span>{tr("LLM 情报聚合台", "Free LLM Intel")}</span>
       </a>
-      <button type="button" class="btn theme-btn" id="theme-btn" aria-label="切换浅色或深色主题">
+      <button type="button" class="btn theme-btn" id="theme-btn" aria-label="{tr("切换浅色或深色主题", "Switch theme")}">
         <svg class="icon" id="theme-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
           <path d="M13.5 10.2A5.5 5.5 0 0 1 5.8 2.5a5.5 5.5 0 1 0 7.7 7.7Z" stroke-linejoin="round"/>
         </svg>
-        <span id="theme-label">深色</span>
+        <span id="theme-label">{tr("深色", "Dark")}</span>
       </button>
     </div>
-    <nav class="nav-links nav-desktop" aria-label="站点导航">{nav_html}</nav>
-    <nav class="nav-links nav-mobile" aria-label="站点导航">
+    <nav class="nav-links nav-desktop" aria-label="{tr("站点导航", "Navigation")}">{nav_html}</nav>
+    <nav class="nav-links nav-mobile" aria-label="{tr("站点导航", "Navigation")}">
       {mobile_primary}
       <details class="nav-more">
-        <summary>更多<span aria-hidden="true">▾</span></summary>
+        <summary>{tr("更多", "More")}<span aria-hidden="true">▾</span></summary>
         <div class="nav-more-panel">{mobile_more}</div>
       </details>
     </nav>
   </div>
 </header>
 <main class="wrap">
-  <nav class="breadcrumb" aria-label="面包屑">{"".join(crumb_parts)}</nav>
-  {body_html}
-  <section class="cta-strip" aria-label="订阅与支持">
+  <nav class="breadcrumb" aria-label="{tr("面包屑", "Breadcrumb")}">{"".join(crumb_parts)}</nav>
+{body_html}
+  <section class="cta-strip" aria-label="{tr("订阅与支持", "Subscribe and support")}">
     <div>
-      <strong>持续追踪大模型官方一手情报</strong>
-      <span>支持自建单厂商 RSS / OPML 订阅、周报外发与 AI 检索直读。</span>
+      <strong>{tr("持续追踪大模型官方一手情报", "Track official LLM updates")}</strong>
+      <span>{tr("支持自建单厂商 RSS / OPML 订阅、周报外发与 AI 检索直读。", "Subscribe to source-linked news in English or Chinese via RSS and OPML.")}</span>
     </div>
     <div class="actions-row" style="margin-top:0">
-      <a class="btn primary" href="{_esc(root_rel)}rss/">📡 订阅 RSS / OPML</a>
-      <a class="btn" href="{_esc(root_rel)}digests/">🗓 周报 · 月报</a>
+      <a class="btn primary" href="{_esc(root_rel)}rss/">📡 {tr("订阅 RSS / OPML", "RSS / OPML")}</a>
+      <a class="btn" href="{_esc(root_rel)}digests/">🗓 {tr("周报 · 月报", "Digests (中文)")}</a>
       <a class="btn" href="{REPO_URL}" target="_blank" rel="noopener noreferrer">⭐ Star GitHub</a>
     </div>
   </section>
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <div>free-llm-intel · 每日自动巡检官方页的中文 LLM 情报站（官方来源可复核，不提供或分发 API Key）</div>
+    <div>{tr("free-llm-intel · 每日自动巡检官方页的中文 LLM 情报站（官方来源可复核，不提供或分发 API Key）", "Free LLM Intel · daily monitoring of official provider sources; no API keys distributed.")}</div>
     <div class="footer-links">
-      <a href="{_esc(root_rel)}">动态台与筛选器</a>
-      <a href="{_esc(root_rel)}releases/">模型发布雷达</a>
-      <a href="{_esc(root_rel)}digests/">周报与月报</a>
-      <a href="{_esc(root_rel)}changes/">政策与额度异动</a>
-      <a href="{_esc(root_rel)}vendors/">厂商情报档案</a>
-      <a href="{_esc(root_rel)}rss/">RSS 订阅中心</a>
+      <a href="{_esc(home)}">{tr("动态台与筛选器", "Home")}</a>
+      <a href="{_esc(free_api)}">{tr("免费 API 对比", "Free API comparison")}</a>
+      <a href="{_esc(home)}methodology/">{tr("数据与核查方法", "Methodology")}</a>
+      <a href="{_esc(root_rel)}releases/">{tr("模型发布雷达", "Model releases (中文)")}</a>
+      <a href="{_esc(root_rel)}digests/">{tr("周报与月报", "Digests (中文)")}</a>
+      <a href="{_esc(root_rel)}changes/">{tr("政策与额度异动", "Policy changes (中文)")}</a>
+      <a href="{_esc(root_rel)}vendors/">{tr("厂商情报档案", "Provider profiles (中文)")}</a>
+      <a href="{_esc(root_rel)}rss/">{tr("RSS 订阅中心", "RSS feeds")}</a>
       <a href="{_esc(root_rel)}llms.txt">llms.txt</a>
       <a href="{_esc(root_rel)}llms-full.txt">llms-full.txt</a>
       <a href="{_esc(root_rel)}sitemap.xml">sitemap.xml</a>
     </div>
   </div>
 </footer>
-{_COPY_SCRIPT}
+{copy_script}
 {extra_scripts}
 </body>
 </html>
@@ -1465,7 +1488,7 @@ def _render_vendor_pages(
         },
     ]
     idx_html = _render_shell(
-        title="LLM 厂商情报与官方更新日志档案（88 家平台）· free-llm-intel",
+        title=f"LLM 厂商情报与官方更新日志档案（{len(all_ids)} 家平台）· free-llm-intel",
         description=idx_desc,
         canonical_url=idx_canonical,
         root_rel="../",
@@ -1503,6 +1526,7 @@ def _render_vendor_pages(
 
         dates_for_v = [d for d in (
             qrow.get("reviewed", ""),
+            qrow.get("profile_updated", ""),
             dated_arts[0].date if dated_arts else "",
             v_releases[0]["date"] if v_releases else "",
             v_changes[0]["date"] if v_changes else "",
@@ -1620,14 +1644,18 @@ def _render_vendor_pages(
                     f'<button type="button" class="btn" data-copy-target="compat-{_esc(vid)}">复制端点</button></div>'
                     + (f'<p style="font-size:var(--fs-sm);color:var(--muted)">推荐模型：<code>{_esc(compat.get("models", ""))}</code></p>' if compat.get("models") else "")
                 )
+            quota_evidence = " · ".join(f'<a href="{_esc(url)}">{_esc(label)}</a>' for label, url in _official_links(qrow))
             quota_block = f"""
 <section class="card">
   <h2>当前官方免费额度与计费快照</h2>
   <div class="meta-row" style="margin-top:0;margin-bottom:var(--sp-12)">
     <span class="pill">{_esc(SIGNUP_LABELS.get(qrow.get("signup", ""), "见官方说明"))}</span>
+{'<span class="pill ok">已确认免绑卡</span>' if qrow.get("no_card") is True else ""}
+{f'<span>档案事实更新：{_esc(qrow["profile_updated"])}</span>' if qrow.get("profile_updated") and qrow["profile_updated"] > qrow.get("reviewed", "") else ""}
     {f'<span>最近核查：{_esc(qrow["reviewed"])}</span>' if qrow.get("reviewed") else ''}
   </div>
   <p><strong>账户额度：</strong>{_inline_html(qrow.get("free_quota") or "见官方页面")}</p>
+  {f'<p><strong>官方证据：</strong>{quota_evidence}</p>' if _official_links(qrow) else ""}
   {f'<p><strong>有效期：</strong>{_inline_html(qrow["validity"])}</p>' if qrow.get("validity") else ''}
   {f'<p><strong>前置条件：</strong>{_inline_html(qrow["preconditions"])}</p>' if qrow.get("preconditions") else ''}
   {f'<h3>免费模型与限速</h3><ul>{"".join(f"<li>{_inline_html(m)}</li>" for m in fm_list)}</ul>' if fm_list else ''}
@@ -1644,7 +1672,7 @@ def _render_vendor_pages(
             sibling_html = f'<section class="card"><h2>同分区厂商情报（{_esc(part_name)}）</h2><div class="jump-pills">{sib_links}</div></section>'
 
         v_canonical = _abs_url(site_base, f"vendors/{vid}/")
-        v_desc_bits = [f"{name} 官方情报页："]
+        v_desc_bits = [f"{name} 官方情报页"]
         if dated_arts:
             v_desc_bits.append(f"追踪 {len(dated_arts)} 篇官方动态与更新日志")
         if v_releases:
@@ -1665,11 +1693,11 @@ def _render_vendor_pages(
   </div>
   <div class="actions-row">{"".join(hero_links)}</div>
 </section>
+{quota_block}
 {rss_block}
 {news_block}
 {rel_block}
 {chg_block}
-{quota_block}
 {sibling_html}
 """
         v_json_ld = [
@@ -1875,6 +1903,218 @@ def _render_rss_page(
     }
 
 
+
+_FREE_TIERS = frozenset({"permanent", "recurring", "onetime", "limited", "evaluation"})
+_TIER_LABELS = {
+    "permanent": ("常设免费层", "Standing free tier"),
+    "recurring": ("周期免费额度", "Recurring free allowance"),
+    "onetime": ("一次性试用", "One-time trial"),
+    "limited": ("限时免费", "Limited-time offer"),
+    "evaluation": ("非生产评估", "Evaluation only"),
+}
+
+
+def _official_links(row: dict) -> list[tuple[str, str]]:
+    result = []
+    for pair in [("本次档案更新证据", url) for url in row.get("evidence_urls") or []] + list(row.get("links") or []):
+        if not isinstance(pair, (tuple, list)) or len(pair) != 2:
+            continue
+        label, url = pair
+        if isinstance(url, str) and re.match(r"^https?://[^/\s]+", url, re.I):
+            if not any(u == url for _, u in result):
+                result.append((str(label), url))
+    return result
+
+
+def _free_api_rows(quotas: dict, view: str = "all") -> list[dict]:
+    """Fail closed: hosted model capability, free offer and source must all be verified."""
+    result = []
+    for row in quotas.get("vendors") or []:
+        tiers = frozenset(row.get("tiers") or ()) & _FREE_TIERS
+        if (row.get("model_api") is not True or not tiers
+                or not _is_iso_date(row.get("reviewed"))
+                or not row.get("free_quota") or not _official_links(row)):
+            continue
+        if view == "no-card" and row.get("no_card") is not True:
+            continue
+        if view == "recurring" and not tiers.intersection({"permanent", "recurring"}):
+            continue
+        result.append(row)
+    return result
+
+
+def _comparison_body(rows: list[dict], view: str, language: str, root_rel: str) -> str:
+    en = language == "en"
+    def tr(zh, english):
+        return english if en else zh
+    labels = {
+        "all": tr("免费大模型 API 对比", "Free LLM API comparison"),
+        "no-card": tr("免绑卡免费大模型 API", "Free LLM APIs without a credit card"),
+        "recurring": tr("常设免费大模型 API", "LLM APIs with standing or recurring free tiers"),
+    }
+    prefix = f"{root_rel}en/" if en else root_rel
+    tab_labels = {"all": tr("全部免费 API", "All free APIs"), "no-card": tr("免绑卡", "No credit card"), "recurring": tr("常设免费", "Recurring free tiers")}
+    tabs = "".join(
+        f'<a class="btn{" primary" if key == view else ""}" href="{_esc(prefix)}free-api/{suffix}">{_esc(tab_labels[key])}</a>'
+        for key, suffix in (("all", ""), ("no-card", "no-card/"), ("recurring", "recurring/"))
+    )
+    descriptions = {
+        "all": tr("仅比较已核实的托管模型推理 API 免费权益，包含常设、周期、试用、限免和非生产评估。",
+                  "Compare hosted model inference APIs with documented free access: standing and recurring allowances, trials, limited-time offers and evaluation-only access."),
+        "no-card": tr("仅列经官方证据明确不要求绑定付款方式的免费权益；仍可能需要账号、手机号或实名。",
+                      "Only documented free access that does not require a payment method. An account, phone number or identity verification may still be required."),
+        "recurring": tr("仅列常设免费层和真正免费的周期额度；不将一次性赠金、限时活动或付费订阅附带额度算作常设免费。",
+                        "Only standing free tiers or genuinely free recurring allowances. Excludes one-time credits, short promotions and paid subscription allowances."),
+    }
+    cells = []
+    for row in rows:
+        vid, name, date = row["id"], row.get("name") or row["id"], row["reviewed"]
+        tiers = [tier for tier in _TIER_LABELS if tier in (row.get("tiers") or ())]
+        badges = "".join(f'<span class="pill ok">{_esc(_TIER_LABELS[tier][int(en)])}</span>' for tier in tiers)
+        payment = (tr("确认免绑卡", "No payment method required") if row.get("no_card") is True else
+                   tr("需绑卡 / 付款方式", "Payment method required") if row.get("signup") == "card" else
+                   tr("绑卡条件见官方说明", "Payment method: check provider"))
+        sources = " · ".join(
+            f'<a href="{_esc(url)}" rel="noopener noreferrer">{_esc(tr(label, f"Official source {i}"))}</a>'
+            for i, (label, url) in enumerate(_official_links(row), 1)
+        )
+        updated = row.get("profile_updated", "")
+        updated_note = (f'<p>{tr("档案事实更新", "Profile facts updated")}: <time datetime="{_esc(updated)}">{_esc(updated)}</time></p>'
+                        if _is_iso_date(updated) and updated > date else "")
+        notes_lang = ' lang="zh-CN"' if en else ''
+        notes = ""
+        for field, label in (("validity", tr("有效期", "Validity")), ("preconditions", tr("前置条件", "Conditions"))):
+            if row.get(field):
+                notes += f'<p><strong>{label}:</strong> <span{notes_lang}>{_inline_html(row[field])}</span></p>'
+        details = []
+        for field, title in (("free_models", tr("模型与限速说明", "Model and rate-limit notes")),
+                             ("tier_caveats", tr("计费与使用边界", "Billing and usage constraints"))):
+            values = row.get(field) or []
+            if isinstance(values, str):
+                values = [values]
+            if values:
+                details.append(f'<p><strong>{title}</strong></p><ul{notes_lang}>' +
+                               "".join(f"<li>{_inline_html(v)}</li>" for v in values) + "</ul>")
+        if details:
+            notes += f'<details><summary>{tr("展开模型、限速与计费说明", "Model, rate and billing details")}</summary>{"".join(details)}</details>'
+        endpoint = (row.get("openai_compat") or {}).get("base_url")
+        summary_value = row.get("summary_en") if en and row.get("summary_en") else row.get("summary")
+        summary_lang = "" if en and row.get("summary_en") else notes_lang
+        summary = (f'<p{summary_lang} class="item-title">{_inline_html(summary_value)}</p>'
+                   if summary_value and summary_value != row["free_quota"] else "")
+        compat = f'<p>{tr("OpenAI 兼容端点", "OpenAI-compatible endpoint")}: <code>{_esc(endpoint)}</code></p>' if endpoint else ""
+        cells.append(f"""
+<tr data-provider="{_esc(vid)}">
+<td><strong><a href="{_esc(root_rel)}vendors/{_esc(vid)}/">{_esc(name)}</a></strong><div class="meta-row">{badges}</div></td>
+<td><p>{payment}</p><p>{tr("最近核查", "Verified")}: <time datetime="{_esc(date)}">{_esc(date)}</time></p>{updated_note}{sources}</td>
+<td>{summary}<p{notes_lang}>{_inline_html(row["free_quota"])}</p>{notes}{compat}</td></tr>""")
+    note = tr("模型、地区、账户与用途可能有不同条件。免费不等于永久免费或无限量，不代表实际调用实测；使用前查看官方定价及账户限额。",
+              "Limits depend on model, region, account and use case. Free does not mean unlimited or guaranteed forever. These are documented terms, not live inference tests. Check the provider pricing and account limits before use.")
+    if en:
+        note += " English summaries are source-matched; detailed notes are maintained in Chinese. If a source changes before its summary is retranslated, the original Chinese note is shown rather than stale English."
+    empty = tr("暂无满足条件且证据充分的记录。", "No records currently meet the evidence and eligibility requirements.")
+    table = "".join(cells) or f'<tr><td colspan="3">{empty}</td></tr>'
+    return f"""
+<section class="hero"><h1>{labels[view]}</h1><p class="lede">{descriptions[view]}</p>
+<div class="meta-row"><span class="pill ok">{len(rows)} {tr("家符合条件", "eligible providers")}</span></div>
+<div class="actions-row">{tabs}</div></section>
+<section class="card"><h2>{tr("当前可核实权益", "Documented free access")}</h2>
+<p>{note} <a href="{_esc(prefix)}methodology/">{tr("核查方法", "Methodology")}</a></p>
+<div class="table-wrap"><table class="data"><thead><tr>
+<th scope="col">{tr("平台与免费类型", "Provider and offer type")}</th>
+<th scope="col">{tr("付款条件与证据", "Payment and evidence")}</th>
+<th scope="col">{tr("权益、限额与适用条件", "Allowance, limits and conditions")}</th>
+</tr></thead><tbody>{table}</tbody></table></div>
+<p><a href="{_esc(root_rel)}?tab=quotas">{tr("查看全部平台与交互筛选", "Full provider catalogue and filters (中文)")}</a></p></section>"""
+
+
+def _render_discovery_pages(
+    docs_dir: Path, *, site_base: str, quotas: dict, intel_list: list,
+    releases: list[dict], changes: list[dict], all_issues: list[dict],
+) -> dict:
+    """Source-linked entry points, not query-string SEO pages."""
+    entries = []
+    changed = 0
+    def emit(rel, title, description, body, language, pair, lastmod="", active="free-api"):
+        nonlocal changed
+        canonical = _abs_url(site_base, rel)
+        other = _abs_url(site_base, pair)
+        lang_urls = {"zh-CN": other if language == "en" else canonical,
+                     "en": canonical if language == "en" else other}
+        lang_urls["x-default"] = lang_urls["zh-CN"]
+        root_rel = "../" * rel.count("/")
+        heading = title.split(" · ")[0]
+        crumb = [("Home" if language == "en" else "首页", f"{root_rel}en/" if language == "en" else root_rel), (heading, "")]
+        schema = {
+            "@context": "https://schema.org", "@type": "CollectionPage" if active != "method" else "WebPage",
+            "name": heading, "description": description, "url": canonical, "inLanguage": language,
+            **({"dateModified": lastmod} if _is_iso_date(lastmod) else {}),
+        }
+        text = _render_shell(title=title, description=description, canonical_url=canonical,
+            root_rel=root_rel, active_nav=active, breadcrumbs=crumb, body_html=body, json_ld=schema,
+            site_base=site_base, language=language, alternates=lang_urls)
+        changed += int(_write_if_changed(docs_dir / rel / "index.html", text))
+        entries.append({"loc": canonical, "lastmod": lastmod})
+    titles = {
+        "all": ("免费大模型 API 对比：额度、限速与官方证据", "Free LLM API comparison: limits, trials and official sources"),
+        "no-card": ("免绑卡免费大模型 API", "Free LLM APIs without a credit card"),
+        "recurring": ("常设免费大模型 API 与周期额度", "LLM APIs with standing and recurring free tiers"),
+    }
+    for view, suffix in (("all", ""), ("no-card", "no-card/"), ("recurring", "recurring/")):
+        rows = _free_api_rows(quotas, view)
+        lastmod = max((max(r["reviewed"], r.get("profile_updated") or "") for r in rows), default="")
+        zh_rel = f"free-api/{suffix}"
+        en_rel = f"en/{zh_rel}"
+        for language, rel, pair, title in (("zh-CN", zh_rel, en_rel, titles[view][0]),
+                                            ("en", en_rel, zh_rel, titles[view][1])):
+            desc = (f"{title}。{len(rows)} 家符合条件；附核查日期、适用条件及可复核的官方来源。"
+                    if language == "zh-CN" else
+                    f"{title}. {len(rows)} eligible providers, verification dates, conditions and official documentation.")
+            emit(rel, f"{title} · Free LLM Intel", desc,
+                 _comparison_body(rows, view, language, "../" * rel.count("/")), language, pair, lastmod)
+    method_zh = """
+<section class="hero"><h1>数据来源与核查方法</h1><p class="lede">Free LLM Intel 是独立开源情报项目，不是模型厂商或 API 转售商。</p></section>
+<section class="card"><h2>如何巡检和核验</h2><ul class="item-list">
+<li>每日巡检厂商官方博客、更新日志、产品与定价文档。官方 RSS 优先，无 RSS 的来源提供自建订阅。</li>
+<li>免费额度依据官方公布的权益、期限、付款条件和适用模型；最近核查日和局部事实更新日分别记录。最近核查日不等于文章发布日期，也不代表实际模型调用测试。</li>
+<li>仅列可核实的托管模型 API 权益。付费订阅的额度不属于免费；自托管权重、开发工具订阅和非模型服务另在厂商档案展示。</li>
+<li>免绑卡和模型 API 能力使用明确确认的字段；缺证据不作肯定推断。未知期限不视为永久，账户和地区差异以官方控制台为准。</li>
+<li>发布雷达区分原厂模型首发与第三方托管；历史政策变更保留原始时间和前后值。来源冲突或改版时保留不确定性，不用当日信息覆盖旧版本。</li>
+</ul><h2>使用、纠错和来源</h2><p>中文精译和精选报告以官方原文为据，翻译可能存在误差。发现错漏请附官方链接通过 <a href="https://github.com/rockbenben/free-llm-intel/issues">GitHub Issues</a> 报告；源代码、数据和变更记录见 <a href="https://github.com/rockbenben/free-llm-intel">项目仓库</a>。项目不发行 API Key，不保证厂商免费权益持续存在。</p></section>"""
+    method_en = """
+<section class="hero"><h1>Sources and verification methodology</h1><p class="lede">Free LLM Intel is an independent open-source monitoring project, not an API provider or reseller.</p></section>
+<section class="card"><h2>How we check the data</h2><ul class="item-list">
+<li>Daily monitoring of official provider blogs, changelogs, product pages and pricing documentation. Prefer official RSS; supply a feed when a source has none.</li>
+<li>Free-access records reflect documented allowance terms, expiry, payment conditions and model eligibility. A full review date and a factual patch date are tracked separately. A verification date is not the publication date or proof of a live inference test.</li>
+<li>Compare documented hosted model inference API access. Paid subscription allowances are not free. Self-hosted weights, developer tools and non-model services remain in provider profiles.</li>
+<li>No-card and hosted-model API eligibility require affirmative evidence; unknown is not yes. Unknown expiry is not permanent. Check your account for geographic and account-specific limits.</li>
+<li>The release radar distinguishes first-party announcements from third-party hosting; historical policy changes keep their original dates and before/after values. Conflicting or revised sources are not silently retroactively rewritten.</li>
+</ul><h2>Corrections and attribution</h2><p>Chinese translations and digests refer to linked original sources. Report errors with a source URL through <a href="https://github.com/rockbenben/free-llm-intel/issues">GitHub Issues</a>. Source code, data and change history are in the <a href="https://github.com/rockbenben/free-llm-intel">repository</a>. No API keys are distributed and free access is not guaranteed to continue.</p></section>"""
+    emit("methodology/", "数据来源与核查方法 · Free LLM Intel", "官方来源、免费额度分类、时间核验与纠错方法。", method_zh, "zh-CN", "en/methodology/", active="method")
+    emit("en/methodology/", "Sources and verification methodology · Free LLM Intel", "Official sources, free-tier eligibility, date verification and corrections.", method_en, "en", "methodology/", active="method")
+    tracked = sum(bool(_dated_articles(i)) for i in intel_list)
+    eligible = len(_free_api_rows(quotas))
+    en_body = f"""
+<section class="hero"><h1>Free LLM Intel: official AI news, model releases and free APIs</h1>
+<p class="lede">An open-source project monitoring official provider sources daily. Find documented free model API access, follow first-party releases and policy changes, and subscribe to English RSS.</p>
+<div class="meta-row"><span class="pill ok">{eligible} eligible free API providers</span><span class="pill">{tracked} monitored news sources</span><span class="pill">{len(releases)} first-party releases</span><span class="pill">{len(changes)} policy changes</span></div>
+<div class="actions-row"><a class="btn primary" href="free-api/">Compare free APIs</a><a class="btn" href="../feeds/llm-news-all.en.xml">Subscribe to English RSS</a></div></section>
+<section class="card"><h2>Find the right API or follow the ecosystem</h2><ul class="item-list">
+<li><a href="free-api/">Free LLM APIs</a>: model inference access with verification dates, offer types and source links.</li>
+<li><a href="free-api/no-card/">No-credit-card APIs</a>: only offers explicitly documented as not requiring payment details.</li>
+<li><a href="free-api/recurring/">Standing and recurring free tiers</a>: excludes paid subscriptions and one-time trials.</li>
+<li><a href="../releases/">First-party release timeline (中文)</a>: original announcement links.</li>
+<li><a href="../changes/">Policy, rate and pricing changes (中文)</a>: historical before/after records.</li>
+<li><a href="../digests/">{len(all_issues)} weekly and monthly digests (中文)</a> · <a href="../rss/">RSS subscription directory</a></li>
+<li><a href="methodology/">Sources and verification methodology</a> · <a href="{REPO_URL}">GitHub repository</a> · <a href="../">中文站点</a></li></ul></section>
+<section class="card"><h2>Data for developers and research tools</h2>
+<p><a href="../feeds/quotas.json">Provider quota JSON</a> · <a href="../feeds/model-releases.json">Model release JSON</a> · <a href="../feeds/intel-changes.json">Policy changes JSON</a> · <a href="../llms.txt">Machine-readable navigation</a></p>
+<p>Data is source-linked; detailed Chinese notes retain verification and caveats. We do not distribute API keys or claim that free tiers guarantee unlimited access.</p></section>"""
+    emit("en/", "Free LLM Intel · Official AI news, model releases and free APIs", "Daily official LLM provider news, source-linked free API comparison, model release and policy history, English RSS.", en_body, "en", "", active="news")
+    return {"files": len(entries), "changed": changed, "sitemap": entries}
+
+
+
 def _render_geo_files(
     docs_dir: Path,
     *,
@@ -1895,6 +2135,10 @@ def _render_geo_files(
 
 ## 核心情报入口
 
+- [免费大模型 API 对比]({base}free-api/): 仅收录有证据的托管模型 API 免费权益，区分常设、试用、评估和限免。
+- [免绑卡 API]({base}free-api/no-card/): 仅收录明确不要求付款方式的免费权益。
+- [常设免费 API]({base}free-api/recurring/): 排除付费订阅、一次性试用和限时活动。
+- [核查方法与数据边界]({base}methodology/) · [English]({base}en/)
 - [第一方原厂模型发布雷达]({base}releases/): 共 {len(releases)} 条原厂首发模型发布记录（严格排除第三方托管与下线公告）。
 - [LLM 情报周报 / 月报]({base}digests/): 共 {len(all_issues)} 期，按 ISO 周与自然月收口的趋势总结、发布与工程精选。
 - [政策与免费额度异动日志]({base}changes/): 共 {len(changes)} 条官方页核实的涨跌价、限速与免费层变化（改前 → 改后）。
@@ -1962,17 +2206,15 @@ def _render_geo_files(
         )
     full_lines.append("")
 
-    full_lines += ["## 四、免费额度常设权益厂商摘要（免绑卡或常设免费层）", ""]
-    for row in quotas.get("vendors") or []:
+    full_lines += ["## 四、常设免费模型 API 摘要（不含一次性赠额与付费订阅）", ""]
+    for row in _free_api_rows(quotas, "recurring"):
         tiers = set(row.get("tiers") or [])
-        if not (tiers & {"permanent", "recurring"}):
-            continue
         vid = row["id"]
         compat = (row.get("openai_compat") or {}).get("base_url") or ""
         compat_note = f" | OpenAI兼容: {compat}" if compat else ""
         full_lines.append(
             f"- {row['name']}（{SIGNUP_LABELS.get(row.get('signup', ''), '')}）："
-            f"{_truncate(_plain(row.get('free_quota') or ''), 120)}{compat_note} | {base}vendors/{vid}/"
+            f"{_truncate(_plain(row.get('summary') or row.get('free_quota') or ''), 180)}{compat_note} | 核查 {row['reviewed']} | {base}vendors/{vid}/"
         )
     full_lines.append("")
 
@@ -2020,7 +2262,19 @@ def _render_robots_and_sitemap(
         "Allow: /",
         "Disallow: /articles/",
         "",
+        "User-agent: Claude-SearchBot",
+        "Allow: /",
+        "Disallow: /articles/",
+        "",
         "User-agent: ClaudeBot",
+        "Allow: /",
+        "Disallow: /articles/",
+        "",
+        "User-agent: ChatGPT-User",
+        "Allow: /",
+        "Disallow: /articles/",
+        "",
+        "User-agent: Claude-User",
         "Allow: /",
         "Disallow: /articles/",
         "",
@@ -2046,7 +2300,26 @@ def _render_robots_and_sitemap(
         if entry.get("priority"):
             ET.SubElement(url_el, "priority").text = entry["priority"]
     ET.indent(urlset, space="  ")
-    sitemap_xml = '<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(urlset, encoding="unicode") + "\n"
+    # The custom hostname is served by a separate EdgeOne deployment. Bind
+    # the sitemap to the exact static pages and home view data, so a notifier
+    # can prove the live origin has caught up even on same-day edits.
+    from urllib.parse import urlsplit
+    base_path = urlsplit(_abs_url(site_base, "")).path
+    proof_paths = set()
+    for loc in seen_locs:
+        path = urlsplit(loc).path
+        if path.startswith(base_path):
+            rel = path[len(base_path):].strip("/")
+            proof_paths.add(f"{rel}/index.html" if rel else "index.html")
+    proof_paths.update(f"feeds/{name}" for name in ("articles.json", "vendors.json", "intel-changes.json", "quotas.json"))
+    digest = hashlib.sha256()
+    for rel in sorted(proof_paths):
+        file = docs_dir / rel
+        if file.is_file():
+            digest.update(rel.encode("utf-8") + b"\0" + file.read_text(encoding="utf-8").encode("utf-8") + b"\0")
+    sitemap_xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+                   + f'<!-- content-sha256: {digest.hexdigest()} -->\n'
+                   + ET.tostring(urlset, encoding="unicode") + "\n")
 
     c1 = _write_if_changed(docs_dir / "robots.txt", robots_txt)
     c2 = _write_if_changed(docs_dir / "sitemap.xml", sitemap_xml)
@@ -2131,6 +2404,7 @@ def _update_index_html_markers(
         '<a href="changes/">政策异动</a> · '
         '<a href="vendors/">厂商档案</a> · '
         '<a href="rss/">RSS 中心</a> · '
+        '<a href="free-api/">免费 API 对比</a> · <a href="methodology/">核查方法</a> · <a href="en/" lang="en">English</a> · '
         '<a href="llms.txt">llms.txt</a></p>\n'
         "  </section>\n"
         "</noscript>"
@@ -2193,6 +2467,10 @@ def build_static_site(
         native_feed_vendors=native_set, site_updated=site_updated,
     )
 
+    comparison_res = _render_discovery_pages(
+        docs_dir, site_base=site_base, quotas=quotas, intel_list=intel_list,
+        releases=releases, changes=changes, all_issues=dig_res["all_issues"],
+    )
     sitemap_entries = (
         [{"loc": _abs_url(site_base, ""), "lastmod": site_updated, "priority": "1.0"}]
         + rel_res["sitemap"]
@@ -2200,23 +2478,24 @@ def build_static_site(
         + chg_res["sitemap"]
         + ven_res["sitemap"]
         + rss_res["sitemap"]
-    )
-    crawl_res = _render_robots_and_sitemap(
-        docs_dir, site_base=site_base, sitemap_entries=sitemap_entries,
+        + comparison_res["sitemap"]
     )
     idx_changed = _update_index_html_markers(
         docs_dir, site_base=site_base, intel_list=intel_list, quotas=quotas,
         releases=releases, changes=changes, all_issues=dig_res["all_issues"],
         site_updated=site_updated,
     )
+    crawl_res = _render_robots_and_sitemap(
+        docs_dir, site_base=site_base, sitemap_entries=sitemap_entries,
+    )
 
     total_files = (
         rel_res["files"] + dig_res["files"] + chg_res["files"]
-        + ven_res["files"] + rss_res["files"] + geo_res["files"] + crawl_res["files"]
+        + ven_res["files"] + rss_res["files"] + geo_res["files"] + crawl_res["files"] + comparison_res["files"]
     )
     total_changed = (
         rel_res["changed"] + dig_res["changed"] + chg_res["changed"]
-        + ven_res["changed"] + rss_res["changed"] + geo_res["changed"]
+        + ven_res["changed"] + rss_res["changed"] + geo_res["changed"] + comparison_res["changed"]
         + crawl_res["changed"] + int(idx_changed)
     )
     return {

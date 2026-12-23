@@ -80,7 +80,8 @@ class TestSiteBuilderIsolated(unittest.TestCase):
                 {
                     "id": "alpha", "name": "Alpha AI", "part": 2,
                     "homepage": "https://alpha.test", "signup": "email",
-                    "tiers": ["permanent"], "free_quota": "每日 1000 次免费调用",
+                    "tiers": ["permanent"], "model_api": True, "no_card": True, "free_quota": "每日 1000 次免费调用",
+                    "summary": "每日一千次", "summary_en": "1,000 requests per day",
                     "validity": "永久有效", "free_models": ["alpha-2-mini"],
                     "tier_caveats": ["限速 30 RPM"], "preconditions": "邮箱注册",
                     "promotions": "", "openai_compat": {"base_url": "https://api.alpha.test/v1", "models": "alpha-2-mini"},
@@ -205,7 +206,9 @@ class TestSiteBuilderIsolated(unittest.TestCase):
             desktop = browser.new_page(viewport={"width": 1440, "height": 900})
             desktop.goto(rss.as_uri())
             expect(desktop.locator(".nav-mobile")).to_be_hidden()
-            expect(desktop.locator(".nav-desktop a")).to_have_count(7)
+            expect(desktop.locator(".nav-desktop").get_by_role("link", name="免费 API")).to_be_visible()
+            expect(desktop.locator(".nav-desktop").get_by_role("link", name="English")).to_be_visible()
+            self.assertTrue(desktop.evaluate("document.documentElement.scrollWidth === innerWidth"))
             expect(desktop.locator(".rss-address-wide code").first).to_be_visible()
 
             fallback = browser.new_page(viewport={"width": 360, "height": 740}, java_script_enabled=False)
@@ -214,6 +217,9 @@ class TestSiteBuilderIsolated(unittest.TestCase):
             expect(fallback.get_by_role("link", name="Alpha AI")).to_be_visible()
             fallback.locator(".nav-more summary").click()
             expect(fallback.locator(".nav-mobile").get_by_role("link", name="厂商情报")).to_be_visible()
+            fallback.goto((self.docs / "en/free-api/no-card/index.html").as_uri())
+            expect(fallback.locator('tr[data-provider="alpha"]')).to_be_visible()
+            self.assertTrue(fallback.evaluate("document.documentElement.scrollWidth === innerWidth"))
 
     def test_generates_seo_and_geo_artifacts_cleanly(self):
         stats = self._run_build()
@@ -224,6 +230,7 @@ class TestSiteBuilderIsolated(unittest.TestCase):
         self.assertIn("Disallow: /articles/", robots)
         self.assertIn("Sitemap: https://example.test/sitemap.xml", robots)
         self.assertIn("OAI-SearchBot", robots)
+        self.assertIn("Claude-SearchBot", robots)
 
         sitemap_text = (self.docs / "sitemap.xml").read_text(encoding="utf-8")
         root = ET.fromstring(sitemap_text)
@@ -236,6 +243,9 @@ class TestSiteBuilderIsolated(unittest.TestCase):
         self.assertIn("https://example.test/changes/", locs)
         self.assertIn("https://example.test/vendors/alpha/", locs)
         self.assertIn("https://example.test/rss/", locs)
+        self.assertIn("https://example.test/free-api/no-card/", locs)
+        self.assertIn("https://example.test/en/free-api/recurring/", locs)
+        self.assertIn("https://example.test/methodology/", locs)
         self.assertFalse(any("/articles/" in u or "?" in u for u in locs))
 
         llms = (self.docs / "llms.txt").read_text(encoding="utf-8")
@@ -274,6 +284,46 @@ class TestSiteBuilderIsolated(unittest.TestCase):
         self.assertIn(">阅读全文</a>", ven_html)
         self.assertNotIn("站内全文", rel_html)
         self.assertNotIn("站内全文", ven_html)
+
+
+    def test_free_api_views_require_verified_data(self):
+        base = {"id": "alpha", "model_api": True, "no_card": True, "tiers": ["permanent"],
+                "reviewed": "2026-12-01", "links": [("Pricing", "https://alpha.test/pricing")],
+                "free_quota": "Verified offer", "signup": "email"}
+        rows = [base, dict(base, id="unknown", model_api=None), dict(base, id="paid", tiers=[]),
+                dict(base, id="selfhost", tiers=["selfhost"]), dict(base, id="no-proof", links=[]),
+                dict(base, id="no-date", reviewed=""), dict(base, id="unknown-card", no_card=None),
+                dict(base, id="onetime", tiers=["onetime"]), dict(base, id="invalid-url", links=[("unsafe", "javascript:bad")])]
+        quotas = {"vendors": rows}
+        self.assertEqual([r["id"] for r in site_builder._free_api_rows(quotas)], ["alpha", "unknown-card", "onetime"])
+        self.assertEqual([r["id"] for r in site_builder._free_api_rows(quotas, "no-card")], ["alpha", "onetime"])
+        self.assertEqual([r["id"] for r in site_builder._free_api_rows(quotas, "recurring")], ["alpha", "unknown-card"])
+
+    def test_discovery_pages_have_reciprocal_language_and_visible_evidence(self):
+        self._run_build()
+        zh = (self.docs / "free-api/no-card/index.html").read_text(encoding="utf-8")
+        en = (self.docs / "en/free-api/no-card/index.html").read_text(encoding="utf-8")
+        self.assertIn('data-provider="alpha"', zh)
+        self.assertNotIn('data-provider="beta"', zh)
+        self.assertIn('href="https://alpha.test/pricing"', zh)
+        self.assertIn('datetime="2026-12-06"', zh)
+        self.assertIn('hreflang="en" href="https://example.test/en/free-api/no-card/"', zh)
+        self.assertIn('hreflang="zh-CN" href="https://example.test/free-api/no-card/"', en)
+        self.assertIn('<html lang="en">', en)
+        self.assertIn('lang="zh-CN"', en)
+        self.assertIn('1,000 requests per day', en)
+        self.assertNotIn('noindex', en)
+        self.assertIn('https://example.test/free-api/', (self.docs / "llms.txt").read_text(encoding="utf-8"))
+
+    def test_sitemap_proof_tracks_same_day_surface_changes(self):
+        self._run_build()
+        p = self.docs / "sitemap.xml"
+        before = p.read_text(encoding="utf-8")
+        self.assertRegex(before, r"content-sha256: [0-9a-f]{64}")
+        f = self.docs / "feeds/quotas.json"
+        f.write_text('{"updated":"same day"}', encoding="utf-8")
+        self._run_build()
+        self.assertNotEqual(before, p.read_text(encoding="utf-8"))
 
     def test_second_run_is_idempotent_and_cleans_stale_vendors(self):
         stale_vendor = self.docs / "vendors" / "removed_vendor"
