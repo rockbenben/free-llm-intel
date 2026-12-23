@@ -15,6 +15,60 @@ ORIGIN = "https://fixture.test"
 class TestReadPagePureLogic(unittest.TestCase):
     """Node-based pure logic & mdToHtml parity tests for docs/read.html."""
 
+    @unittest.skipUnless(shutil.which("node"), "Node required")
+    def test_quoted_list_is_structural_in_both_readers(self):
+        script = """
+const fs = require('fs'), assert = require('assert');
+for (const [path,id,name] of [['docs/index.html','fli-core','FLI'],['docs/read.html','fli-read-core','FLI_READ']]) {
+ const source = fs.readFileSync(path,'utf8');
+ const code = source.split('<script id="' + id + '">')[1].split('</script>')[0];
+ const api = new Function(code + ';return ' + name + ';')();
+ const html = api.mdToHtml('> Rules:\\n>\\n> - First\\n>     2. Nested\\n> - Return `null`.\\n>\\n> End.');
+ assert(html.includes('<blockquote><p>Rules:</p><ul><li>First<ol start="2"><li>Nested</li></ol></li><li>Return <code>null</code>.</li></ul><p>End.</p></blockquote>'), html);
+ assert(api.mdToHtml('> plain\\n> quote').includes('<blockquote>plain<br>quote</blockquote>'));
+}
+"""
+        proc = subprocess.run(["node", "-e", script], capture_output=True, text=True, encoding="utf-8", cwd=str(ROOT))
+        self.assertEqual(proc.returncode, 0, proc.stderr or proc.stdout)
+
+    @unittest.skipUnless(shutil.which("node"), "需要 node 验证嵌套列表")
+    def test_nested_lists_preserve_parent_numbering_in_both_readers(self):
+        script = """
+const fs = require('fs'), assert = require('assert');
+for (const [path,id,name] of [['docs/index.html','fli-core','FLI'],['docs/read.html','fli-read-core','FLI_READ']]) {
+ const source = fs.readFileSync(path,'utf8');
+ const code = source.split('<script id="' + id + '">')[1].split('</script>')[0];
+ const api = new Function(code + ';return ' + name + ';')();
+ const html = api.mdToHtml('3. Checks\\n    - Unit\\n    - Integration\\n        2. Case A\\n4. Ship\\n\\n- Independent');
+ assert(html.includes('<ol start="3"><li>Checks<ul><li>Unit</li><li>Integration<ol start="2"><li>Case A</li></ol></li></ul></li><li>Ship</li></ol>'), html);
+ assert(html.includes('<ul><li>Independent</li></ul>'), html);
+}
+"""
+        proc = subprocess.run(["node", "-e", script], capture_output=True, text=True, encoding="utf-8", cwd=str(ROOT))
+        self.assertEqual(proc.returncode, 0, proc.stderr or proc.stdout)
+
+    @unittest.skipUnless(shutil.which("node"), "需要 node 验证阅读页下划线")
+    def test_underline_only_in_text_not_code_links_or_image_attributes(self):
+        script = """
+const fs = require('fs'), assert = require('assert');
+for (const [path,id,name] of [['docs/index.html','fli-core','FLI'],['docs/read.html','fli-read-core','FLI_READ']]) {
+ const source = fs.readFileSync(path,'utf8');
+ const code = source.split('<script id="' + id + '">')[1].split('</script>')[0];
+ const api = new Function(code + ';return ' + name + ';')();
+ const md = '| A | B |\\n| --- | --- |\\n| Old | <u>New</u> |\\n\\n'
+ + '`<u>literal</u>` [link](https://x.test/<u>path</u>) ![<u>alt</u>](https://x.test/a.png) <u onclick="alert(1)">bad</u> &lt;u&gt;literal&lt;/u&gt;';
+ const html = api.mdToHtml(md);
+ assert(html.includes('<td><u>New</u></td>'), html);
+ assert(html.includes('<code>&lt;u&gt;literal&lt;/u&gt;</code>'), html);
+ assert(html.includes('href="https://x.test/&lt;u&gt;path&lt;/u&gt;"'), html);
+ assert(html.includes('alt="&lt;u&gt;alt&lt;/u&gt;"'), html);
+ assert(!html.includes('<u onclick'), html);
+ assert.strictEqual((html.match(/<u>/g)||[]).length,1,html);
+}
+"""
+        proc = subprocess.run(["node", "-e", script], capture_output=True, text=True, encoding="utf-8", cwd=str(ROOT))
+        self.assertEqual(proc.returncode, 0, proc.stderr or proc.stdout)
+
     @unittest.skipUnless(shutil.which("node"), "需要 node 才能运行独立阅读页核心逻辑测试")
     def test_md_to_html_matches_index_page(self):
         fixtures = [
@@ -47,6 +101,15 @@ class TestReadPagePureLogic(unittest.TestCase):
             "  }"
             "}"
             "const fixtures = JSON.parse(fs.readFileSync(0, 'utf8'));"
+            "const longTable = '| A | B |\\n| --- | --- |\\n' + Array.from({length: 41},(_,i)=>'| '+i+' | 1 |').join('\\n');"
+            "for (const lang of ['zh','en']) {"
+            " const output=FLI_READ.mdToHtml(longTable,lang);"
+            " assert.strictEqual(output,FLI.mdToHtml(longTable,lang));"
+            " assert(output.includes('<details class=\"reader-data-table\">'));"
+            " assert(output.includes(lang==='en'?'41 rows':'41 行'));"
+            " assert.strictEqual((output.match(/<tr>/g)||[]).length,42);"
+            "}"
+            "assert(!FLI_READ.mdToHtml('| A |\\n| --- |\\n| 1 |','zh').includes('<details'));"
             "for (const md of fixtures) {"
             "  assert.strictEqual(FLI_READ.mdToHtml(md), FLI.mdToHtml(md));"
             "}"
@@ -88,6 +151,23 @@ class TestReadPage(unittest.TestCase):
         cls.addClassCleanup(cls.browser.close)
         cls.read_html = READ_HTML.read_text(encoding="utf-8")
         cls.index_html = INDEX_HTML.read_text(encoding="utf-8")
+
+    def test_logo_matte_keeps_white_and_black_logos_visible_in_both_readers(self):
+        import re
+        for source in (self.read_html, self.index_html):
+            with self.subTest(reader="standalone" if source == self.read_html else "embedded"):
+                page = self.browser.new_page()
+                try:
+                    styles = "\n".join(re.findall(r"<style[^>]*>([\s\S]*?)</style>", source))
+                    page.set_content("<style>" + styles + "</style><div class='reader-body'>"
+                                     "<img alt='Partner Logo'><img alt='Partners logos'>"
+                                     "<img alt='合作伙伴标志'><img alt='Performance chart'></div>")
+                    colors = page.locator(".reader-body img").evaluate_all(
+                        "(imgs) => imgs.map(i => getComputedStyle(i).backgroundColor)")
+                    self.assertEqual(colors[:3], ["rgb(118, 118, 118)"] * 3)
+                    self.assertEqual(colors[3], "rgba(0, 0, 0, 0)")
+                finally:
+                    page.close()
 
     def setUp(self):
         self.page = self.browser.new_page()
@@ -197,6 +277,9 @@ class TestReadPage(unittest.TestCase):
                 route.fulfill(content_type="application/json; charset=utf-8",
                               body=json.dumps(self.articles_payload, ensure_ascii=False))
                 return
+            if path in ("/assets/math-render.js", "/assets/katex-0.19.1.min.js"):
+                route.fulfill(content_type="application/javascript", body=(ROOT / "docs" / path.lstrip("/")).read_bytes())
+                return
             if path in self.bodies:
                 if req.method == "HEAD":
                     route.fulfill(status=200, content_type="text/markdown; charset=utf-8", body="")
@@ -232,6 +315,46 @@ class TestReadPage(unittest.TestCase):
             "Array.from(document.querySelectorAll('.media-grid img')).every(img => img.naturalWidth > 0)"
         )
         self.assertTrue(self.page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+
+    def test_math_loads_locally_on_demand_and_rejects_untrusted_tex(self):
+        from playwright.sync_api import expect
+        requests = []
+        self.page.on("request", lambda req: requests.append(req.url))
+        url = ORIGIN + "/read.html?read=demo/first&lang=zh"
+        self.page.set_viewport_size({"width": 360, "height": 740})
+        self.page.goto(url)
+        expect(self.page.locator("#reader-body")).to_contain_text("这是中文正文内容")
+        self.assertFalse(any("/assets/" in u for u in requests))
+        self.bodies["/articles/demo/first.md"] += (
+            "\n\n公式 $x^2$，价格 $5 和 $10。\n\n$$\n" + r"\frac{a}{b}" + "\n$$\n\n"
+            + r"`$x$` $\href{javascript:alert(1)}{click}$ $\notACommandZ$" + "\n\n3. 第三\n4. 第四"
+        )
+        self.page.reload()
+        expect(self.page.locator("#reader-body math")).to_have_count(3)
+        expect(self.page.locator("#reader-body .math-source[data-rendered='fallback']")).to_have_count(1)
+        self.assertEqual(self.page.locator("#reader-body math annotation").all_text_contents(), ["x^2", r"\frac{a}{b}", r"\href{javascript:alert(1)}{click}"])
+        expect(self.page.locator("#reader-body a[href^='javascript:']")).to_have_count(0)
+        expect(self.page.locator("#reader-body ol")).to_have_attribute("start", "3")
+        expect(self.page.locator("#reader-body code")).to_have_text("$x$")
+        expect(self.page.locator("#reader-body")).to_contain_text("价格 $5 和 $10")
+        self.assertTrue(self.page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+        self.assertEqual([u for u in requests if "/assets/" in u], [ORIGIN + "/assets/math-render.js", ORIGIN + "/assets/katex-0.19.1.min.js"])
+
+    def test_long_inline_math_scrolls_locally_in_both_reader_views(self):
+        from playwright.sync_api import expect
+        # A long unbreakable MathML expression must not increase the viewport width.
+        formula = r"\sum_{i=1}^{G}\sum_{t=1}^{|y_i|}\operatorname{sg}\left[\min(r_{i,t}(\theta),c)\right] A_{i,t}\log\pi_\theta(y_{i,t}\mid x,y_{i,<t})"
+        self.bodies["/articles/demo/first.md"] += "\n\n公式 $" + formula + "+" + formula + "$，正文继续。"
+        self.page.set_viewport_size({"width": 360, "height": 740})
+        for path in ("/read.html?read=demo/first&lang=zh", "/?read=demo/first&lang=zh"):
+            with self.subTest(path=path):
+                self.page.goto(ORIGIN + path)
+                math = self.page.locator("#reader-body .math-source[data-rendered='1']")
+                expect(math).to_have_count(1)
+                self.assertTrue(math.evaluate("el => el.scrollWidth > el.clientWidth"))
+                self.assertTrue(self.page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+                self.assertTrue(self.page.locator("#reader-body").evaluate("el => el.scrollWidth <= el.clientWidth + 1"))
+
 
     def test_adjacent_figures_missing_images_and_literal_table_pipes(self):
         from playwright.sync_api import expect
@@ -482,3 +605,21 @@ class TestReadPage(unittest.TestCase):
             innerWidth: window.innerWidth,
         })""")
         self.assertLessEqual(mobile["scrollWidth"], mobile["innerWidth"])
+    def test_large_data_tables_collapse_and_expand_on_mobile_and_desktop(self):
+        from playwright.sync_api import expect
+        self.bodies["/articles/demo/structured.md"] += ("\n| Model | Score |\n| --- | --- |\n"
+            + "\n".join(f"| row {i} | {i} |" for i in range(80)))
+        for width in (390,1280):
+            self.page.set_viewport_size({"width":width,"height":850})
+            self.page.goto(ORIGIN+"/read.html?read=demo/structured&lang=zh")
+            details=self.page.locator(".reader-data-table")
+            expect(details).to_be_visible()
+            expect(details.locator("summary")).to_contain_text("80 行")
+            expect(details.locator("table")).not_to_be_visible()
+            details.locator("summary").click()
+            expect(details.locator("table")).to_be_visible()
+            self.assertEqual(details.locator("tr").count(),81)
+            self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"),
+                                 self.page.evaluate("window.innerWidth"))
+            details.locator("summary").click()
+            expect(details.locator("table")).not_to_be_visible()

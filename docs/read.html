@@ -325,6 +325,11 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   }
 
   .reader-body { min-width: 0; }
+  .math-source { overflow-wrap: anywhere; }
+  /* Long inline formulae are atomic; contain their natural MathML width locally. */
+  .math-source[data-rendered="1"]:not(.math-display) { display: inline-block; max-width: 100%; overflow-x: auto; vertical-align: middle; }
+  .math-display { display: block; max-width: 100%; overflow-x: auto; padding: .4em 0; text-align: center; white-space: pre-wrap; }
+  .math-display math { margin: .3em auto; }
   .reader-prose { font-size: var(--fs-base); line-height: 1.85; }
   .reader-prose p, .reader-prose li, .reader-prose h1, .reader-prose h2,
   .reader-prose h3, .reader-prose h4, .reader-prose blockquote,
@@ -373,6 +378,19 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     border-radius: 5px; padding: 2px var(--sp-6); font-size: 0.875em;
   }
   .reader-body hr { border: 0; border-top: 1px solid var(--line); margin: var(--sp-24) 0; }
+  .reader-body .reader-data-table {
+    min-width: 0; max-width: 100%; margin: var(--sp-16) 0;
+    border: 1px solid var(--line); border-radius: var(--rd-control);
+    background: var(--surface-subtle);
+  }
+  .reader-body .reader-data-table > summary {
+    min-height: 44px; padding: var(--sp-12); cursor: pointer;
+    font-weight: 600; color: var(--fg); overflow-wrap: anywhere;
+  }
+  .reader-body .reader-data-table > summary:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: -2px;
+  }
+  .reader-body .reader-data-table > table { margin: 0; }
   .reader-body table {
     border-collapse: collapse; margin: var(--sp-16) 0; width: 100%; max-width: 100%;
     font-size: var(--fs-sm); line-height: 1.55; display: block; overflow-x: auto; -webkit-overflow-scrolling: touch;
@@ -387,6 +405,11 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     display: block; max-width: 100%; height: auto;
     margin: var(--sp-20) auto; border-radius: var(--rd-control);
     border: 1px solid var(--line);
+  }
+  /* Publisher logos can be transparent white or black. A neutral matte
+     maintains contrast in either reader theme without modifying the image. */
+  .reader-body img:is([alt$=" logo" i], [alt$=" logos" i], [alt$="标志"]) {
+    background: #767676; padding: 0.375rem; box-sizing: border-box;
   }
   .reader-body ul.logo-row, .reader-body ul.media-grid { list-style: none; padding-left: 0; }
   .reader-body ul.logo-row {
@@ -743,8 +766,54 @@ var FLI_READ = (function () {
     if (isImg && DATA_IMG.test(u)) return true;
     return URL_SAFE.test(u) || !URL_SCHEME.test(u);
   }
+  // Protect TeX from Markdown emphasis/link processing. Never substitute markup inside attributes.
+  function mathSpan(raw, display) {
+    return '<span class="math-source' + (display ? ' math-display' : '') + '" data-math="' + (display ? 'display' : 'inline') + '">' + htmlEsc(raw) + '</span>';
+  }
+  function protectMath(text) {
+    var values = [], prefix = '\uE000FLIMATH';
+    while (text.indexOf(prefix) !== -1) prefix += 'X';
+    var token = new RegExp(prefix + '(\\d+)\\uE001', 'g');
+    var protectedParts = /(`[^`\n]+`|!?\[[^\]\n]*\]\([^\n)]*\)|https?:\/\/[^\s<>]+)/g;
+    var pattern = /(?<![\\$])\$\$(?!\$)([\s\S]+?)(?<!\\)\$\$(?!\$)|(?<![\\$])\$(?![$\s])([^$\n]+?)(?<![\\\s])\$(?![$\d])/g;
+    var masked = text.split(protectedParts).map(function (part, index) {
+      if (index % 2) return part;
+      return part.replace(pattern, function (raw, display, inline) {
+      var tex = display === undefined ? inline : display;
+      if (tex === undefined || tex.length > 4096 || !tex.trim()) return raw;
+      if (display === undefined && /\s/.test(tex) && !/[\\_^=+*/<>|{}()[\],'-]/.test(tex)) return raw;
+      var idx = values.length;
+      values.push({ raw: raw, display: display !== undefined });
+      return prefix + idx + '\uE001';
+      });
+    }).join('');
+    return { text: masked, restore: function (rendered) {
+      return rendered.split(/(<[^>]*>)/g).map(function (part) {
+        var isTag = part.charAt(0) === '<';
+        return part.replace(token, function (_, idx) {
+          var item = values[Number(idx)];
+          return isTag ? htmlEsc(item.raw) : mathSpan(item.raw, item.display);
+        });
+      }).join('');
+    } };
+  }
+  function displayMath(lines, i) {
+    var first = lines[i].trim();
+    if (!/^\$\$(?!\$)/.test(first)) return null;
+    if (/^\$\$[^$]+\$\$$/.test(first)) return first.length <= 4096 ? { raw: first, next: i + 1 } : null;
+    if (first.slice(2).indexOf('$$') !== -1) return null;
+    var parts = [first], size = first.length;
+    for (var j = i + 1; j < lines.length && size <= 4096; j++) {
+      var line = lines[j];
+      if (/^(?:```|~~~|#{1,6}\s)/.test(line.trim())) return null;
+      parts.push(line); size += line.length + 1;
+      if (/\$\$\s*$/.test(line) && size <= 4096) return { raw: parts.join('\n'), next: j + 1 };
+    }
+    return null;
+  }
   function mdInline(t) {
-    var s = htmlEsc(t);
+    var math = protectMath(t);
+    var s = htmlEsc(math.text);
     s = s.replace(/!\[([^\]]*)\]\(([^)\s]*)(?:\s+&quot;.*?&quot;)?\)/g,
                   function (_m, alt, src) {
                     if (!src) return '<span class="media-unavailable" data-alt="' + alt + '"></span>';
@@ -760,7 +829,12 @@ var FLI_READ = (function () {
     s = s.replace(/`([^`\n]+)`/g, function (_m, c) { return '<code>' + c + '</code>'; });
     s = s.replace(/\*\*([^*\n]+)\*\*/g, function (_m, c) { return '<strong>' + c + '</strong>'; });
     s = s.replace(/(?<![\*])\*([^*\n]+)\*(?!\*)/g, function (_m, c) { return '<em>' + c + '</em>'; });
-    return s;
+    // Recover only exact, attribute-free underline tags in rendered text.
+    // Never reinterpret code samples, image alt text or link destinations.
+    s = s.split(/(<code>[\s\S]*?<\/code>|<[^>]*>)/g).map(function (part, i) {
+      return i % 2 ? part : part.replace(/&lt;u&gt;((?:(?!&lt;|&gt;)[^\n])+?)&lt;\/u&gt;/g, '<u>$1</u>');
+    }).join('');
+    return math.restore(s);
   }
 
   var LOGO_ITEM = /^(?:\[!\[[^\]]*\]\([^)\s]+\)\]\([^)\s]+\)|!\[[^\]]*\]\([^)\s]+\))$/;
@@ -863,7 +937,35 @@ var FLI_READ = (function () {
     return cells;
   }
 
-  function mdToHtml(md) {
+  function listMarker(line) {
+    var m = /^([ \t]*)([-*+]|\d+\.)[ \t]+(.+)$/.exec(line || '');
+    return m && { indent: m[1].replace(/\t/g, '    ').length, ordered: /\d+\./.test(m[2]),
+                  start: m[2].replace(/\.$/, '').replace(/^0+(?=\d)/, ''), text: m[3].trim() };
+  }
+  function parseList(lines, first, depth) {
+    var head = listMarker(lines[first]), i = first, items = [];
+    if (!head || depth > 20) return null;
+    while (i < lines.length) {
+      var item = listMarker(lines[i]);
+      if (!item || item.indent !== head.indent || item.ordered !== head.ordered) break;
+      var body = mdInline(item.text), children = '';
+      i++;
+      while (i < lines.length) {
+        var next = listMarker(lines[i]);
+        if (!next || next.indent <= head.indent) break;
+        var sub = parseList(lines, i, depth + 1);
+        if (!sub) break;
+        children += sub.html;
+        i = sub.next;
+      }
+      items.push({ text: item.text, html: '<li>' + body + children + '</li>', nested: !!children });
+    }
+    var tag = head.ordered ? 'ol' : 'ul';
+    var attrs = head.ordered ? (head.start === '1' ? '' : ' start="' + head.start + '"')
+      : (items.some(function (item) { return item.nested; }) ? '' : listClass(items.map(function (item) { return item.text; })));
+    return { html: '<' + tag + attrs + '>' + items.map(function (item) { return item.html; }).join('') + '</' + tag + '>', next: i };
+  }
+  function mdToHtml(md, lang) {
     if (!md) return '';
     function openingFence(line) {
       var marker = /^(`{3,}|~{3,})(.*)$/.exec(line);
@@ -891,6 +993,8 @@ var FLI_READ = (function () {
         out.push('<pre><code' + cls + '>' + codeBody + '</code></pre>');
         continue;
       }
+      var equation = displayMath(lines, i);
+      if (equation) { out.push(mathSpan(equation.raw, true)); i = equation.next; continue; }
       var hm = stripped.match(/^(#{1,6})\s+(.+?)\s*#*\s*$/);
       if (hm) {
         var lv = hm[1].length;
@@ -910,44 +1014,60 @@ var FLI_READ = (function () {
         var trs = rows.map(function (r) {
           return '<tr>' + r.map(function (c) { return '<td>' + mdInline(c) + '</td>'; }).join('') + '</tr>';
         }).join('');
-        out.push('<table><thead><tr>' + ths + '</tr></thead><tbody>' + trs + '</tbody></table>');
+        var table = '<table><thead><tr>' + ths + '</tr></thead><tbody>' + trs + '</tbody></table>';
+        if (rows.length > 40) {
+          var label = lang === 'en' ? 'Data table (' + rows.length + ' rows)' : '数据表（' + rows.length + ' 行）';
+          table = '<details class="reader-data-table"><summary>' + htmlEsc(label) + '</summary>' + table + '</details>';
+        }
+        out.push(table);
         continue;
       }
       if (stripped.charAt(0) === '>') {
         var quotes = [];
         while (i < n && (lines[i] || '').trim().charAt(0) === '>') {
-          quotes.push((lines[i] || '').trim().replace(/^>\s?/, ''));
+          quotes.push((lines[i] || '').replace(/^\s*>[ \t]?/, ''));
           i++;
         }
-        var inner = quotes.filter(function (q) { return q; })
-                          .map(function (q) { return mdInline(q); }).join('<br>');
+        var inner;
+        if (quotes.some(listMarker)) {
+          // A quoted prompt can contain actual ordered/unordered lists.
+          // Reuse the existing list parser, preserving nesting and safe markup.
+          var quotedParts = [], quotedText = [], qi = 0;
+          function flushQuotedText() {
+            if (quotedText.length) {
+              quotedParts.push('<p>' + quotedText.map(mdInline).join('<br>') + '</p>');
+              quotedText = [];
+            }
+          }
+          while (qi < quotes.length) {
+            var quotedList = parseList(quotes, qi, 0);
+            if (quotedList) {
+              flushQuotedText();
+              quotedParts.push(quotedList.html);
+              qi = quotedList.next;
+            } else {
+              var qline = quotes[qi++].trim();
+              if (qline) quotedText.push(qline);
+              else flushQuotedText();
+            }
+          }
+          flushQuotedText();
+          inner = quotedParts.join('');
+        } else {
+          inner = quotes.filter(function (q) { return q.trim(); })
+                        .map(function (q) { return mdInline(q.trim()); }).join('<br>');
+        }
         out.push('<blockquote>' + inner + '</blockquote>');
         continue;
       }
-      if (/^[-*+]\s+/.test(stripped)) {
-        var items = [];
-        while (i < n && /^[-*+]\s+/.test((lines[i] || '').trim())) {
-          items.push((lines[i] || '').trim().replace(/^[-*+]\s+/, ''));
-          i++;
-        }
-        out.push('<ul' + listClass(items) + '>' + items.map(function (x) { return '<li>' + mdInline(x) + '</li>'; }).join('') + '</ul>');
-        continue;
-      }
-      if (/^\d+\.\s+/.test(stripped)) {
-        var oitems = [];
-        while (i < n && /^\d+\.\s+/.test((lines[i] || '').trim())) {
-          oitems.push((lines[i] || '').trim().replace(/^\d+\.\s+/, ''));
-          i++;
-        }
-        out.push('<ol>' + oitems.map(function (x) { return '<li>' + mdInline(x) + '</li>'; }).join('') + '</ol>');
-        continue;
-      }
+      var list = parseList(lines, i, 0);
+      if (list) { out.push(list.html); i = list.next; continue; }
       var para = [];
       while (i < n) {
         var cur = (lines[i] || '').trim();
         if (!cur) break;
         if (cur.charAt(0) === '#' || cur.charAt(0) === '>' || openingFence(cur)
-            || /^[-*+]\s+/.test(cur) || /^\d+\.\s+/.test(cur) || cur.charAt(0) === '|') break;
+            || /^[-*+]\s+/.test(cur) || /^\d+\.\s+/.test(cur) || cur.charAt(0) === '|' || displayMath(lines, i)) break;
         para.push(cur); i++;
       }
       if (para.length) {
@@ -1394,9 +1514,17 @@ var FLI_READ = (function () {
     var wrap = document.createElement('div');
     wrap.className = 'reader-prose';
     wrap.lang = lang === 'en' ? 'en' : 'zh-CN';
-    wrap.innerHTML = FLI_READ.mdToHtml(parsed.body);
+    wrap.innerHTML = FLI_READ.mdToHtml(parsed.body, lang);
     FLI_READ.prepareMedia(wrap, lang, meta.url || state.fallbackLink);
     wrap.querySelectorAll('pre').forEach(function (pre) { pre.tabIndex = 0; });
+    if (wrap.querySelector('.math-source')) {
+      if (window.FLI_MATH_RENDER) window.FLI_MATH_RENDER(wrap);
+      else {
+        var loader = document.querySelector('script[data-fli-math-loader]');
+        if (!loader) { loader = document.createElement('script'); loader.src = 'assets/math-render.js'; loader.dataset.fliMathLoader = '1'; document.head.appendChild(loader); }
+        loader.addEventListener('load', function () { if (window.FLI_MATH_RENDER && wrap.isConnected) window.FLI_MATH_RENDER(wrap); }, { once: true });
+      }
+    }
 
     var titleText = (meta.title || '').trim();
     if (!titleText) {

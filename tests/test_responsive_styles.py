@@ -10,6 +10,7 @@ from contextlib import closing
 from http.client import HTTPConnection
 from pathlib import Path
 from unittest import mock
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
@@ -167,6 +168,25 @@ class TestResponsiveStyles(unittest.TestCase):
         cls.addClassCleanup(cls.browser.close)
         cls.sample_article = _sample_article_ref()
 
+    def _new_page(self, **options):
+        page = self.browser.new_page(**options)
+        local = urlsplit(self.base)
+
+        def offline_route(route):
+            remote = urlsplit(route.request.url)
+            if (remote.scheme, remote.netloc) == (local.scheme, local.netloc):
+                return route.continue_()
+            # External media availability is checked separately. Layout tests must
+            # not depend on an arbitrary CDN loading within Playwright's timeout.
+            if route.request.resource_type == "image":
+                return route.fulfill(content_type="image/svg+xml", body=(
+                    '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480">'
+                    '<rect width="640" height="480" fill="gray"/></svg>'))
+            return route.abort()
+
+        page.route("**/*", offline_route)
+        return page
+
     def _goto(self, page, path: str):
         page.goto(self.base + path, wait_until="networkidle")
 
@@ -184,7 +204,7 @@ class TestResponsiveStyles(unittest.TestCase):
         ]
         for label, vp in (("desktop", {"width": 1280, "height": 800}),
                           ("mobile360", {"width": 360, "height": 740})):
-            page = self.browser.new_page(viewport=vp)
+            page = self._new_page(viewport=vp)
             try:
                 page.set_default_timeout(5000)
                 for route in routes:
@@ -203,7 +223,7 @@ class TestResponsiveStyles(unittest.TestCase):
                 page.close()
 
     def test_dark_mode_primary_button_wcag_contrast(self):
-        page = self.browser.new_page(
+        page = self._new_page(
             viewport={"width": 1280, "height": 800},
             color_scheme="dark",
         )
@@ -233,7 +253,7 @@ class TestResponsiveStyles(unittest.TestCase):
                     )
 
     def test_skip_link_and_free_api_table_alignment(self):
-        page = self.browser.new_page(viewport={"width": 1280, "height": 800})
+        page = self._new_page(viewport={"width": 1280, "height": 800})
         self.addCleanup(page.close)
         page.set_default_timeout(5000)
         for route in ("/", "/read.html?read=" + self.sample_article + "&lang=zh", "/digest.html", "/free-api/"):
@@ -258,7 +278,7 @@ class TestResponsiveStyles(unittest.TestCase):
         self.assertLessEqual(delta, 4, f"Table columns vertically misaligned by {delta}px")
 
     def test_mobile_above_the_fold_reachability(self):
-        page = self.browser.new_page(viewport={"width": 360, "height": 740})
+        page = self._new_page(viewport={"width": 360, "height": 740})
         self.addCleanup(page.close)
         page.set_default_timeout(5000)
 
@@ -281,7 +301,7 @@ class TestResponsiveStyles(unittest.TestCase):
         self.assertLessEqual(reader_bar_h, 56, f"Reader topbar too tall: {reader_bar_h}px")
 
     def test_mobile_rss_popover_stays_within_viewport(self):
-        page = self.browser.new_page(viewport={"width": 360, "height": 740})
+        page = self._new_page(viewport={"width": 360, "height": 740})
         self.addCleanup(page.close)
         page.set_default_timeout(5000)
         for route in ("/", "/digest.html", "/rss/"):
@@ -295,7 +315,7 @@ class TestResponsiveStyles(unittest.TestCase):
                 self.assertLessEqual(box["x"] + box["width"], 360, f"RSS popover clipped on right at {route}: {box}")
 
     def test_flagship_simplification_metrics(self):
-        page = self.browser.new_page(viewport={"width": 1440, "height": 900})
+        page = self._new_page(viewport={"width": 1440, "height": 900})
         self.addCleanup(page.close)
         page.set_default_timeout(5000)
 
@@ -328,7 +348,7 @@ class TestResponsiveStyles(unittest.TestCase):
 
         for route in ("/digest.html", f"/read.html?read={self.sample_article}&lang=zh", "/releases/"):
             with self.subTest(route=route):
-                page = self.browser.new_page(
+                page = self._new_page(
                     viewport={"width": 360, "height": 740},
                     color_scheme="light",
                 )
