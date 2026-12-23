@@ -423,3 +423,36 @@ test('mdToHtml: 只有一组「图 + 数字 + 说明」不认数据卡（别把�
 test('mdToHtml: 图片带懒加载属性', () => {
   assert.match(FLI.mdToHtml('![](https://x/a.png)\n'), /loading="lazy"/);
 });
+
+test('groupByDateAndBurst: 按日期分组，非筛选态自动折叠同日同厂商超 3 篇刷屏', () => {
+  const mk = (date, vid, title) => ({ date, vendorId: vid, vendor: vid.toUpperCase(), title });
+  const rows = [
+    mk('2026-12-22', 'a', '1'),
+    mk('2026-12-22', 'a', '2'),
+    mk('2026-12-22', 'a', '3'),
+    mk('2026-12-22', 'a', '4'),
+    mk('2026-12-22', 'a', '5'),
+    mk('2026-12-22', 'b', 'b1'),
+    mk('2026-12-21', 'a', 'old'),
+  ];
+  const folded = FLI.groupByDateAndBurst(rows, { foldBursts: true, burstLimit: 3 });
+  assert.equal(folded.length, 2);
+  assert.equal(folded[0].date, '2026-12-22');
+  const bursts = folded[0].entries.filter((e) => e.type === 'burst');
+  assert.equal(bursts.length, 1);
+  assert.equal(bursts[0].items.length, 2, '第 4、5 篇收进折叠桶');
+
+  const unfolded = FLI.groupByDateAndBurst(rows, { foldBursts: false });
+  assert.equal(unfolded[0].entries.length, 6, '筛选态不折叠');
+});
+
+test('rankQuotas: 常设免费 + 免绑卡 + OpenAI 兼容排最前，无免费层排最后', () => {
+  const rows = [
+    { id: 'paid', tiers: [] },
+    { id: 'trial', tiers: ['onetime'], no_card: false },
+    { id: 'free_best', tiers: ['permanent'], no_card: true, openai_compat: { base_url: 'https://x/v1' } },
+    { id: 'free_nocard', tiers: ['recurring'], no_card: true },
+  ];
+  assert.deepEqual(FLI.rankQuotas(rows).map((r) => r.id),
+    ['free_best', 'free_nocard', 'trial', 'paid']);
+});

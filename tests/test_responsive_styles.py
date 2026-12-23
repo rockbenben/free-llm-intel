@@ -212,9 +212,11 @@ class TestResponsiveStyles(unittest.TestCase):
         for route in ("/", "/digest.html", "/releases/", "/digests/", "/rss/", "/free-api/"):
             with self.subTest(route=route):
                 self._goto(page, route)
-                btn = page.locator(".btn.primary").first
                 if route == "/":
                     page.locator("#rss-toggle").click()
+                    btn = page.locator("#rss-menu .btn.primary").first
+                else:
+                    btn = page.locator("main .btn.primary").first
                 btn.wait_for(state="visible")
                 for state in ("rest", "hover"):
                     if state == "hover":
@@ -265,12 +267,47 @@ class TestResponsiveStyles(unittest.TestCase):
             "() => !document.getElementById('issue-title').textContent.includes('加载中')"
         )
         issue_top = page.locator("#issue-title").bounding_box()["y"]
-        self.assertLess(issue_top, 560, f"#issue-title buried at y={issue_top}")
+        self.assertLess(issue_top, 360, f"#issue-title buried at y={issue_top}")
 
         self._goto(page, "/")
         page.locator("#items .item").first.wait_for(state="visible")
         item_top = page.locator("#items .item").first.bounding_box()["y"]
-        self.assertLess(item_top, 430, f"First news item buried at y={item_top}")
+        self.assertLess(item_top, 220, f"First news item buried at y={item_top}")
+        topbar_h = page.locator("header.topbar").bounding_box()["height"]
+        self.assertLessEqual(topbar_h, 56, f"Mobile topbar too tall: {topbar_h}px")
+
+        self._goto(page, f"/read.html?read={self.sample_article}&lang=zh")
+        reader_bar_h = page.locator("header.reader-topbar").bounding_box()["height"]
+        self.assertLessEqual(reader_bar_h, 56, f"Reader topbar too tall: {reader_bar_h}px")
+
+    def test_flagship_simplification_metrics(self):
+        page = self.browser.new_page(viewport={"width": 1440, "height": 900})
+        self.addCleanup(page.close)
+        page.set_default_timeout(5000)
+
+        self._goto(page, "/")
+        page.locator("#items .item").first.wait_for(state="visible")
+        metrics = page.evaluate("""() => {
+            const topbarControls = document.querySelectorAll('.topbar a, .topbar button, .topbar summary').length;
+            const firstItemY = document.querySelector('#items .item').getBoundingClientRect().top;
+            const visibleControlsAbove = Array.from(document.querySelectorAll('a, button, summary, input')).filter(el => {
+                if (!el.offsetParent) return false;
+                if (el.closest('.nav-rss-panel, .vendor-panel, .skip-link')) return false;
+                return el.getBoundingClientRect().bottom <= firstItemY;
+            }).length;
+            return { topbarControls, firstItemY, visibleControlsAbove };
+        }""")
+        # Topbar has brand + 3 primary navs + 3 utility controls (RSS, EN, Theme) = 7 top-level triggers
+        self.assertLessEqual(metrics["topbarControls"], 14)
+        self.assertLessEqual(metrics["visibleControlsAbove"], 14, f"Too many controls above content: {metrics}")
+        self.assertLess(metrics["firstItemY"], 180, f"Desktop first item pushed down to y={metrics['firstItemY']}")
+
+        # Quotas view defaults to verified free offers first (never paid-only at #1)
+        self._goto(page, "/?tab=quotas")
+        page.locator("#quotas-list .qrow").first.wait_for(state="visible")
+        first_row = page.locator("#quotas-list .qrow").first.inner_text()
+        self.assertNotIn("无公开赠送政策", first_row)
+        self.assertIn("常设免费", first_row)
 
     def test_theme_toggle_persists_across_pages(self):
         from playwright.sync_api import expect

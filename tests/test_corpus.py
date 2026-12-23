@@ -1507,8 +1507,8 @@ class TestReadFullButtonHonesty(unittest.TestCase):
                         "有行宽度对不上 readable 列，页面按位置取列会整体错位")
 
     def test_button_is_hidden_only_when_known_unreadable(self):
-        row = self.page[self.page.index("function rowNode"):]
-        row = row[:row.index("function appendRows")]
+        row = self.page[self.page.index("function isReadable"):
+                        self.page.index("function renderNews")]
         self.assertIn("it.slug && it.readable !== '0'", row,
                       "按钮判据必须是 slug 且非「已判定抓不到」")
         self.assertNotIn("if (it.slug) {", row,

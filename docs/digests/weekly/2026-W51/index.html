@@ -62,6 +62,7 @@
   --fs-lg: 17px;
   --fs-xl: 22px;
   --fs-2xl: 26px;
+  --sp-2: 2px;
   --sp-4: 4px;
   --sp-6: 6px;
   --sp-8: 8px;
@@ -138,9 +139,7 @@
   --shadow-popover: 0 12px 32px rgba(0, 0, 0, 0.56);
 }
 * { box-sizing: border-box; }
-html { scroll-padding-top: 72px; }
-body > .topbar { position: sticky; top: 0; }
-@media (max-width: 1120px) { html { scroll-padding-top: 96px; } }
+html { scroll-padding-top: 64px; }
 body {
   margin: 0;
   background: var(--bg);
@@ -152,7 +151,7 @@ body {
 a { color: var(--accent); text-decoration: none; }
 a:hover { color: var(--accent-hover); text-decoration: underline; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.wrap { max-width: 1160px; margin: 0 auto; padding: 0 var(--sp-20); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--sp-20); }
 .icon { width: 15px; height: 15px; flex: 0 0 auto; }
 .rss-address-mobile { display: none; }
 .breadcrumb {
@@ -336,7 +335,7 @@ table.data td code {
   .btn, .card, .hero { border-color: CanvasText; }
 }
 .site-width {
-  max-width: 1160px; margin-inline: auto;
+  max-width: 1120px; margin-inline: auto;
   padding-inline: max(var(--sp-20), env(safe-area-inset-left)) max(var(--sp-20), env(safe-area-inset-right));
 }
 .skip-link {
@@ -344,7 +343,7 @@ table.data td code {
   padding: var(--sp-8) var(--sp-12); border-radius: var(--rd-control);
   background: var(--chip-active-bg); color: var(--chip-active-fg);
   font-size: var(--fs-sm); font-weight: 600; text-decoration: none;
-  box-shadow: var(--shadow-popover, 0 8px 24px rgba(15, 23, 42, 0.16));
+  box-shadow: var(--shadow-popover, 0 10px 28px rgba(15, 23, 42, 0.14));
 }
 .skip-link:not(:focus):not(:focus-visible) {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -352,41 +351,35 @@ table.data td code {
 }
 .skip-link:hover { color: var(--chip-active-fg); text-decoration: none; }
 #main-content:focus:not(:focus-visible) { outline: none; }
-.topbar, .site-footer { line-height: 1.6; }
+.topbar, .site-footer { line-height: 1.5; }
 .topbar a, .footer-links a { text-decoration: none; }
 .footer-links a:hover { text-decoration: underline; }
 .topbar {
-  position: relative; z-index: 10;
+  position: sticky; top: 0; z-index: 20;
   border-bottom: 1px solid var(--line);
   background: var(--surface);
   padding-top: env(safe-area-inset-top, 0px);
 }
 .topbar-inner {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: var(--sp-12); flex-wrap: wrap; padding-block: var(--sp-10);
+  display: flex; align-items: center; gap: var(--sp-12);
+  min-height: 52px; padding-block: var(--sp-6);
 }
-.topbar-head { display: contents; }
 .brand-link {
   display: inline-flex; align-items: center; gap: var(--sp-8);
   color: var(--fg); font-weight: 700; font-size: var(--fs-base);
-  white-space: nowrap; touch-action: manipulation;
-  transition: color 140ms ease;
+  letter-spacing: -0.015em; white-space: nowrap; flex: 0 0 auto;
+  touch-action: manipulation; transition: color 140ms ease;
 }
 .brand-link:hover { text-decoration: none; color: var(--accent); }
-.topbar .theme-btn {
-  order: 2; min-height: 36px; padding: var(--sp-6) var(--sp-10);
-  font-size: var(--fs-sm); line-height: 1.4; gap: var(--sp-6);
-  touch-action: manipulation;
-}
 .nav-links {
-  order: 1; margin-left: auto;
-  display: flex; align-items: center; gap: var(--sp-4); flex-wrap: wrap;
+  display: flex; align-items: center; gap: var(--sp-4);
+  min-width: 0; flex: 1 1 auto;
 }
-.nav-mobile { display: none; }
 .nav-links a {
-  padding: var(--sp-6) var(--sp-8); border-radius: var(--rd-control);
-  font-size: var(--fs-sm); color: var(--muted); font-weight: 500;
-  touch-action: manipulation;
+  display: inline-flex; align-items: center; min-height: 34px;
+  padding: var(--sp-4) var(--sp-10); border-radius: var(--rd-control);
+  font-size: var(--fs-md); color: var(--muted); font-weight: 500;
+  white-space: nowrap; touch-action: manipulation;
   transition: background-color 140ms ease, color 140ms ease;
 }
 .nav-links a:hover { background: var(--surface-subtle); color: var(--fg); text-decoration: none; }
@@ -394,64 +387,76 @@ table.data td code {
   background: var(--accent-soft); color: var(--accent); font-weight: 600;
   box-shadow: inset 0 0 0 1px var(--accent-line);
 }
+.topbar-tools {
+  display: flex; align-items: center; gap: var(--sp-4);
+  margin-left: auto; flex: 0 0 auto;
+}
+.icon-btn {
+  appearance: none; display: inline-flex; align-items: center; justify-content: center;
+  min-width: 34px; min-height: 34px; padding: var(--sp-6);
+  border: 1px solid transparent; border-radius: var(--rd-control);
+  background: transparent; color: var(--muted); font: inherit; font-size: var(--fs-xs);
+  font-weight: 600; cursor: pointer; text-decoration: none; white-space: nowrap;
+  touch-action: manipulation;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+.icon-btn:hover { background: var(--surface-subtle); color: var(--fg); text-decoration: none; }
+.nav-rss { position: relative; }
+.nav-rss > summary { list-style: none; }
+.nav-rss > summary::-webkit-details-marker { display: none; }
+.nav-rss[open] > summary { background: var(--accent-soft); color: var(--accent); }
+.nav-rss-panel {
+  position: absolute; inset-inline-end: 0; top: calc(100% + var(--sp-6)); z-index: 30;
+  width: min(21rem, calc(100vw - 24px));
+  display: grid; gap: var(--sp-8);
+  background: var(--surface); border: 1px solid var(--line-strong);
+  border-radius: var(--rd-surface); padding: var(--sp-12);
+  box-shadow: var(--shadow-popover, 0 10px 28px rgba(15, 23, 42, 0.14));
+  overscroll-behavior: contain;
+}
+.nav-rss:not([open]) .nav-rss-panel { display: none; }
+.nav-rss-title { font-size: var(--fs-xs); font-weight: 600; color: var(--muted); }
+.nav-rss-url {
+  display: block; font: var(--fs-xs)/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: var(--surface-subtle); color: var(--fg);
+  border: 1px solid var(--line); border-radius: var(--rd-control);
+  padding: var(--sp-6) var(--sp-8); word-break: break-all;
+}
+.nav-rss-actions { display: flex; flex-wrap: wrap; gap: var(--sp-6); }
+.nav-rss-links {
+  display: flex; flex-wrap: wrap; gap: var(--sp-6) var(--sp-12);
+  padding-top: var(--sp-8); border-top: 1px solid var(--line);
+  font-size: var(--fs-xs);
+}
+.nav-rss-links a { color: var(--muted); }
+.nav-rss-links a:hover { color: var(--accent); text-decoration: underline; }
 footer.site-footer {
-  margin-top: var(--sp-24); border-top: 1px solid var(--line);
+  margin-top: var(--sp-32); border-top: 1px solid var(--line);
   padding: var(--sp-20) 0 var(--sp-32); font-size: var(--fs-xs); color: var(--muted);
 }
 footer.site-footer .footer-links {
-  display: flex; flex-wrap: wrap; gap: var(--sp-8) var(--sp-16); margin-top: var(--sp-8);
+  display: flex; flex-wrap: wrap; gap: var(--sp-6) var(--sp-16); margin-top: var(--sp-8);
 }
-@media (max-width: 1120px) {
-  .topbar-inner { gap: var(--sp-6); padding-block: var(--sp-6) var(--sp-4); }
-  .topbar-head {
-    display: flex; align-items: center; justify-content: space-between;
-    gap: var(--sp-8); width: 100%;
-  }
-  .topbar .theme-btn { min-height: 34px; padding: var(--sp-4) var(--sp-10); }
-  .nav-desktop { display: none; }
-  .nav-mobile {
-    order: 2; margin: 0; width: 100%; display: flex; align-items: center; gap: var(--sp-4);
-    border-top: 1px solid var(--line); padding-top: var(--sp-4);
-  }
-  .nav-mobile > a, .nav-more > summary {
-    display: inline-flex; align-items: center; min-height: 36px; padding: var(--sp-4) var(--sp-10);
-    border-radius: var(--rd-control); font-size: var(--fs-sm); touch-action: manipulation;
-  }
-  .nav-more { position: relative; margin-left: auto; }
-  .nav-more > summary {
-    list-style: none; cursor: pointer; color: var(--fg); font-weight: 500; gap: var(--sp-4);
-    transition: background-color 140ms ease, color 140ms ease;
-  }
-  .nav-more > summary::-webkit-details-marker { display: none; }
-  .nav-more > summary:hover, .nav-more[open] > summary {
-    background: var(--surface-subtle); color: var(--fg);
-  }
-  .nav-more[open] > summary { color: var(--accent); }
-  .nav-more-caret { display: inline-block; transition: transform 150ms ease; }
-  .nav-more[open] .nav-more-caret { transform: rotate(180deg); }
-  .nav-more-panel {
-    position: absolute; inset-inline-end: 0; top: calc(100% + var(--sp-4)); display: grid; gap: 2px;
-    min-width: 11rem; max-width: calc(100vw - 24px); max-height: 55dvh; overflow: auto;
-    overscroll-behavior: contain;
-    background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--rd-surface);
-    padding: var(--sp-6);
-    box-shadow: var(--shadow-popover, 0 10px 28px rgba(15, 23, 42, 0.14));
-  }
-  .nav-more:not([open]) .nav-more-panel { display: none; }
-  .nav-more-panel a { display: flex; min-height: 40px; align-items: center; padding-inline: var(--sp-10); }
-}
+footer.site-footer .footer-links a { color: var(--muted); }
+footer.site-footer .footer-links a:hover { color: var(--accent); }
 @media (max-width: 640px) {
   .site-width {
     padding-inline: max(var(--sp-12), env(safe-area-inset-left)) max(var(--sp-12), env(safe-area-inset-right));
   }
-  .footer-links a { display: inline-flex; align-items: center; min-height: 36px; }
+  .topbar-inner { gap: var(--sp-6); min-height: 48px; padding-block: var(--sp-4); }
+  .brand-name { display: none; }
+  .nav-links { gap: var(--sp-2); }
+  .nav-links a { padding: var(--sp-4) var(--sp-6); font-size: var(--fs-sm); min-height: 36px; }
+  .topbar-tools { gap: var(--sp-2); }
+  .icon-btn { min-width: 30px; min-height: 36px; padding: var(--sp-4); }
+  .footer-links a { display: inline-flex; align-items: center; min-height: 34px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .brand-link, .nav-links a, .nav-more > summary, .nav-more-caret { transition: none; }
+  .brand-link, .nav-links a, .icon-btn { transition: none; }
 }
 @media (forced-colors: active) {
   .nav-links a[aria-current="page"] { outline: 2px solid Highlight; outline-offset: -2px; }
-  .nav-more-panel { border: 2px solid CanvasText; }
+  .nav-rss-panel { border: 2px solid CanvasText; }
 }
 </style>
 </head>
@@ -459,32 +464,56 @@ footer.site-footer .footer-links {
 <a class="skip-link" href="#main-content">跳到正文</a>
 <header class="topbar">
   <div class="site-width topbar-inner">
-    <div class="topbar-head">
-      <a class="brand-link" href="../../../">
-        <img src="../../../favicon.svg" width="22" height="22" alt="" aria-hidden="true">
-        <span>LLM 情报聚合台</span>
+    <a class="brand-link" href="../../../" aria-label="LLM 情报聚合台首页">
+      <img src="../../../favicon.svg" width="22" height="22" alt="" aria-hidden="true">
+      <span class="brand-name">LLM 情报</span>
+    </a>
+    <nav class="nav-links" aria-label="主导航"><a href="../../../" data-nav-view="news">动态</a><a href="../../../free-api/" data-nav-view="quotas">免费额度</a><a href="../../../digest.html" aria-current="page">周报</a></nav>
+    <div class="topbar-tools">
+      <details class="nav-rss" id="rss-menu">
+        <summary class="icon-btn" id="rss-toggle" aria-label="RSS 订阅" title="RSS 订阅">
+          <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M3 11a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z" fill="currentColor" stroke="none"/>
+            <path d="M2 7a7 7 0 0 1 7 7" stroke-linecap="round"/>
+            <path d="M2 3a11 11 0 0 1 11 11" stroke-linecap="round"/>
+          </svg>
+        </summary>
+        <div class="nav-rss-panel" id="subscribe-panel">
+          <div class="nav-rss-title" id="sub-label">全厂商合并流</div>
+          <code class="nav-rss-url" id="feed-url">../../../feeds/llm-news-all.xml</code>
+          <div class="nav-rss-actions">
+            <button type="button" class="btn primary" id="copy-btn" data-copy-target="feed-url">复制地址</button>
+            <a class="btn" id="subscribe-link" href="../../../feeds/llm-news-all.xml">打开 RSS</a>
+          </div>
+          <div class="nav-rss-links">
+            <a href="../../../rss/">全部 34 家 RSS</a>
+            <a href="https://github.com/rockbenben/free-llm-intel/blob/main/llm-news-feeds.opml" target="_blank" rel="noopener noreferrer">OPML</a>
+            <a href="../../../feeds/llm-weekly.xml">周报 RSS</a>
+          </div>
+        </div>
+      </details>
+      <a class="icon-btn" href="../../../en/" lang="en" aria-label="Switch to English" title="Switch to English">EN</a>
+      <a class="icon-btn" href="https://github.com/rockbenben/free-llm-intel" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+        <svg class="icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+        </svg>
       </a>
-      <button type="button" class="btn theme-btn" id="theme-btn" aria-label="切换浅色或深色主题">
+      <button type="button" class="icon-btn theme-btn" id="theme-btn" aria-label="切换浅色或深色主题" title="切换浅色或深色主题">
         <svg class="icon" id="theme-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
           <path d="M13.5 10.2A5.5 5.5 0 0 1 5.8 2.5a5.5 5.5 0 1 0 7.7 7.7Z" stroke-linejoin="round"/>
         </svg>
-        <span id="theme-label">深色</span>
       </button>
     </div>
-    <nav class="nav-links nav-desktop" aria-label="站点导航"><a href="../../../">动态台</a><a href="../../../free-api/">免费 API</a><a href="../../../releases/">模型发布</a><a href="../../../digests/" aria-current="page">周报·月报</a><a href="../../../changes/">政策异动</a><a href="../../../vendors/">厂商情报</a><a href="../../../rss/">RSS 中心</a><a href="../../../methodology/">核查方法</a><a href="../../../en/">English</a><a href="https://github.com/rockbenben/free-llm-intel" target="_blank" rel="noopener noreferrer">GitHub</a></nav>
-    <nav class="nav-links nav-mobile" aria-label="站点导航">
-      <a href="../../../">动态台</a><a href="../../../digests/" aria-current="page">周报·月报</a>
-      <details class="nav-more">
-        <summary>更多<span class="nav-more-caret" aria-hidden="true">▾</span></summary>
-        <div class="nav-more-panel"><a href="../../../free-api/">免费 API</a><a href="../../../releases/">模型发布</a><a href="../../../changes/">政策异动</a><a href="../../../vendors/">厂商情报</a><a href="../../../rss/">RSS 中心</a><a href="../../../methodology/">核查方法</a><a href="../../../en/">English</a><a href="https://github.com/rockbenben/free-llm-intel" target="_blank" rel="noopener noreferrer">GitHub</a></div>
-      </details>
-    </nav>
   </div>
 </header>
 <script>
 (function () {
-  var menu = document.querySelector('.nav-more');
+  var menu = document.getElementById('rss-menu');
   if (!menu) return;
+  var fu = document.getElementById('feed-url');
+  if (fu && !/^https?:\/\//i.test(fu.textContent)) {
+    try { fu.textContent = new URL(fu.textContent, location.href).href; } catch (e) {}
+  }
   document.addEventListener('click', function (event) {
     if (!menu.contains(event.target)) menu.open = false;
   });
@@ -548,14 +577,14 @@ footer.site-footer .footer-links {
   <div class="site-width">
     <div>free-llm-intel · 每日自动巡检官方页的中文 LLM 情报站（官方来源可复核，不提供或分发 API Key）</div>
     <div class="footer-links">
-      <a href="../../../">动态台与筛选器</a>
+      <a href="../../../">动态</a>
       <a href="../../../free-api/">免费 API 对比</a>
-      <a href="../../../methodology/">数据与核查方法</a>
       <a href="../../../releases/">模型发布雷达</a>
       <a href="../../../digests/">周报与月报</a>
       <a href="../../../changes/">政策与额度异动</a>
       <a href="../../../vendors/">厂商情报档案</a>
       <a href="../../../rss/">RSS 订阅中心</a>
+      <a href="../../../methodology/">数据与核查方法</a>
       <a href="https://github.com/rockbenben/free-llm-intel" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a href="../../../llms.txt">llms.txt</a>
       <a href="../../../llms-full.txt">llms-full.txt</a>
@@ -572,10 +601,10 @@ footer.site-footer .footer-links {
   function sys(){return media.matches?'dark':'light';}
   function eff(){return document.documentElement.getAttribute('data-theme')||sys();}
   function paint(){
-    if(!btn||!icon||!label)return;
+    if(!btn||!icon)return;
     var toDark=eff()==='light';
-    label.textContent=toDark?'深色':'浅色';
     btn.setAttribute('aria-label',toDark?'当前浅色主题，点击切换深色':'当前深色主题，点击切换浅色');
+    btn.title=toDark?'切换深色主题':'切换浅色主题';
     icon.innerHTML=toDark
       ?'<path d="M13.5 10.2A5.5 5.5 0 0 1 5.8 2.5a5.5 5.5 0 1 0 7.7 7.7Z" stroke-linejoin="round"/>'
       :'<circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" stroke-linecap="round"/>';

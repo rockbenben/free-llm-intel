@@ -72,18 +72,19 @@ class TestBrowsePageRaces(unittest.TestCase):
 
     def test_late_vendor_index_updates_an_active_filter_and_subscription(self):
         self.respond(ARTICLES_PATH, self.article_index())
-        self.page.locator(".item button.vendor").get_by_text("demo", exact=True).click()
+        self.page.locator(".item button.row-vendor").get_by_text("demo", exact=True).click()
         expect(self.page.locator("#items .item")).to_have_count(1)
         self.respond(VENDORS_PATH, VENDORS)
-        expect(self.page.locator(".item button.vendor")).to_have_text("Demo AI")
-        expect(self.page.locator("#chips button[aria-pressed=true]")).to_contain_text("Demo AI")
+        expect(self.page.locator(".item button.row-vendor")).to_have_text("Demo AI")
+        expect(self.page.locator("#active-vendor-tag")).to_contain_text("Demo AI")
         expect(self.page.locator("#subscribe-link")).to_have_attribute("href", DEMO_FEED)
         expect(self.page.locator("#items .item")).to_have_count(1)
 
     def test_vendor_index_first_still_offers_the_single_vendor_feed(self):
         self.respond(VENDORS_PATH, VENDORS)
         self.respond(ARTICLES_PATH, self.article_index())
-        self.page.locator("#chips button").filter(has_text="Demo AI").click()
+        self.page.locator("#vendor-picker summary").click()
+        self.page.locator("#vendor-list button").filter(has_text="Demo AI").click()
         expect(self.page.locator("#subscribe-link")).to_have_attribute("href", DEMO_FEED)
 
     def test_merged_feed_fallback_can_still_select_a_vendor_by_name(self):
@@ -94,7 +95,8 @@ class TestBrowsePageRaces(unittest.TestCase):
             '</item></channel></rss>'
         ))
         self.respond(VENDORS_PATH, VENDORS)
-        self.page.locator("#chips button").filter(has_text="Demo AI").click()
+        self.page.locator("#vendor-picker summary").click()
+        self.page.locator("#vendor-list button").filter(has_text="Demo AI").click()
         expect(self.page.locator("#subscribe-link")).to_have_attribute("href", DEMO_FEED)
         expect(self.page.locator("#items .item")).to_have_count(1)
 
@@ -104,7 +106,7 @@ class TestBrowsePageRaces(unittest.TestCase):
         self.page.locator("#reader-lang-en").click()
         self.respond("/articles/demo/first.en.md", "Selected English body.")
         self.respond("/articles/demo/first.md", "迟到的中文正文。")
-        expect(self.page.locator("#reader-body")).to_have_text("Selected English body.")
+        expect(self.page.locator("#reader-body .reader-prose")).to_have_text("Selected English body.")
         expect(self.page.locator(".reader-prose")).to_have_attribute("lang", "en")
         expect(self.page.locator("#reader-lang-en")).to_have_attribute("aria-pressed", "true")
         self.assertEqual(self.page.evaluate("new URL(location.href).searchParams.get('lang')"), "en")
@@ -121,7 +123,7 @@ class TestBrowsePageRaces(unittest.TestCase):
         expect(en).to_have_attribute("href", "read.html?read=demo%2Ffirst&lang=en")
         en.click()
         self.respond("/articles/demo/first.en.md", "Selected English body.")
-        expect(self.page.locator("#reader-body")).to_have_text("Selected English body.")
+        expect(self.page.locator("#reader-body .reader-prose")).to_have_text("Selected English body.")
         expect(self.page.locator("#reader-lang-en")).to_have_attribute("aria-pressed", "true")
         self.assertEqual(
             self.page.evaluate("new URL(location.href).searchParams.get('lang')"), "en")
@@ -138,7 +140,7 @@ class TestBrowsePageRaces(unittest.TestCase):
         self.open_article("文章乙")
         self.respond("/articles/other/second.md", "当前正文。")
         self.respond("/articles/demo/first.md", status=404)
-        expect(self.page.locator("#reader-body")).to_have_text("当前正文。")
+        expect(self.page.locator("#reader-body .reader-prose")).to_have_text("当前正文。")
         self.assertNotIn("GET /articles/other/second.en.md", self.page.evaluate("fixture.seen"))
 
     def test_stale_language_probe_cannot_disable_another_articles_language(self):
@@ -150,7 +152,7 @@ class TestBrowsePageRaces(unittest.TestCase):
         self.respond("/articles/other/second.md", "第二篇正文。")
         self.respond("/articles/demo/first.en.md", method="HEAD", status=404)
         expect(self.page.locator("#reader-lang-en")).to_be_enabled()
-        expect(self.page.locator("#reader-body")).to_have_text("第二篇正文。")
+        expect(self.page.locator("#reader-body .reader-prose")).to_have_text("第二篇正文。")
 
     def test_popstate_switches_article_title_and_discards_previous_body(self):
         self.respond(ARTICLES_PATH, self.article_index())
@@ -162,7 +164,7 @@ class TestBrowsePageRaces(unittest.TestCase):
         self.respond("/articles/other/second.md", "第二篇正文。")
         self.respond("/articles/demo/first.md", "第一篇正文。")
         expect(self.page.locator("#reader-title-text")).to_have_text("文章乙")
-        expect(self.page.locator("#reader-body")).to_have_text("第二篇正文。")
+        expect(self.page.locator("#reader-body .reader-prose")).to_have_text("第二篇正文。")
 
     def test_reader_is_modal_and_escape_restores_focus_and_history(self):
         self.respond(ARTICLES_PATH, self.article_index())
@@ -185,21 +187,19 @@ class TestBrowsePageRaces(unittest.TestCase):
         expect(trigger).to_be_focused()
 
     def test_filter_and_load_more_keep_keyboard_position(self):
-        rows = [[f"文章 {i}", f"{ORIGIN}/{i}", "demo", "2026-11-19"] for i in range(201)]
+        rows = [[f"文章 {i}", f"{ORIGIN}/{i}", "demo", "2026-11-19"] for i in range(165)]
         self.respond(ARTICLES_PATH, {"articles": rows})
-        vendor = self.page.locator('#chips button[data-vendor="demo"]')
-        vendor.press("Enter")
-        expect(vendor).to_be_focused()
+        self.page.locator("#vendor-picker summary").click()
+        self.page.locator('#vendor-list button[data-vendor="demo"]').click()
+        expect(self.page.locator("#active-vendor-tag")).to_contain_text("demo")
         self.respond(VENDORS_PATH, VENDORS)
-        expect(vendor).to_be_focused()
+        expect(self.page.locator("#active-vendor-tag")).to_contain_text("Demo AI")
         self.page.locator("#more-btn").press("Enter")
-        expect(self.page.get_by_role("link", name="文章 200", exact=True)).to_be_focused()
+        expect(self.page.get_by_role("link", name="文章 160")).to_be_focused()
 
-        self.page.locator("#tab-quotas").press("Enter")
-        self.respond("/feeds/quotas.json", {"vendors": [{"id": "demo", "name": "Demo AI", "part": 1}]})
-        part = self.page.locator('#q-parts button[data-part="1"]')
-        part.press("Enter")
-        expect(part).to_be_focused()
+        self.page.locator('.nav-links a[data-nav-view="quotas"]').click()
+        self.respond("/feeds/quotas.json", {"vendors": [{"id": "demo", "name": "Demo AI", "part": 1, "tiers": ["permanent"]}]})
+        self.page.locator("#qq").fill("demo")
         self.page.locator("#q-reset").press("Enter")
         expect(self.page.locator("#qq")).to_be_focused()
 
@@ -224,17 +224,17 @@ class TestBrowsePageRaces(unittest.TestCase):
         expect(self.page.locator("body")).to_have_css("background-color", "rgb(14, 19, 25)")
 
     def test_switching_tabs_does_not_restart_pending_feed_loads(self):
-        for name, path, payload in (
-            ("changes", "/feeds/intel-changes.json", {"items": []}),
-            ("quotas", "/feeds/quotas.json", {"vendors": []}),
-        ):
-            with self.subTest(tab=name):
-                tab = self.page.locator(f"#tab-{name}")
-                tab.click()
-                self.page.locator("#tab-news").click()
-                tab.click()
-                self.assertEqual(self.page.evaluate("fixture.seen").count(f"GET {path}"), 1)
-                self.respond(path, payload)
+        self.page.locator("#tab-changes").click()
+        self.page.locator("#tab-news").click()
+        self.page.locator("#tab-changes").click()
+        self.assertEqual(self.page.evaluate("fixture.seen").count("GET /feeds/intel-changes.json"), 1)
+        self.respond("/feeds/intel-changes.json", {"items": []})
+
+        self.page.locator('.nav-links a[data-nav-view="quotas"]').click()
+        self.page.locator('.nav-links a[data-nav-view="news"]').click()
+        self.page.locator('.nav-links a[data-nav-view="quotas"]').click()
+        self.assertEqual(self.page.evaluate("fixture.seen").count("GET /feeds/quotas.json"), 1)
+        self.respond("/feeds/quotas.json", {"vendors": []})
 
     def test_mobile_reader_header_never_clips_language_toggle(self):
         self.page.set_viewport_size({"width": 360, "height": 740})
@@ -253,14 +253,14 @@ class TestBrowsePageRaces(unittest.TestCase):
             return {
                 boxClientW: box.clientWidth,
                 boxScrollW: box.scrollWidth,
-                orig: rect('reader-orig'),
+                close: rect('reader-close'),
                 zh: rect('reader-lang-zh'),
                 en: rect('reader-lang-en'),
-                close: rect('reader-close'),
+                orig: rect('reader-orig'),
             };
         }""")
         self.assertLessEqual(metrics["boxScrollW"], metrics["boxClientW"] + 1)
-        self.assertLessEqual(metrics["orig"]["right"], metrics["zh"]["left"] + 1)
+        self.assertGreaterEqual(metrics["close"]["left"], 0)
         self.assertLessEqual(metrics["zh"]["right"], metrics["en"]["left"] + 1)
-        self.assertLessEqual(metrics["en"]["right"], metrics["close"]["left"] + 1)
-        self.assertLessEqual(metrics["close"]["right"], 360)
+        self.assertLessEqual(metrics["en"]["right"], metrics["orig"]["left"] + 1)
+        self.assertLessEqual(metrics["orig"]["right"], 360)

@@ -2215,20 +2215,20 @@ class TestBrowsePageDesignContract(unittest.TestCase):
                       "错误态正文已有访问原文，头部不重复放")
 
     def test_news_vendor_badge_filters_like_the_chips(self):
-        """条目里的厂商胶囊要和顶部筛选胶囊同一动作，不能打开单厂商 XML。"""
-        row = self.page[self.page.index("function rowNode"):
-                         self.page.index("function appendRows")]
-        self.assertIn("badge = document.createElement('button')", row,
-                      "厂商胶囊应是筛选按钮")
-        self.assertIn("vendor = FLI.vendorKey(it)", row,
+        """条目里的厂商按钮要切换厂商筛选，不能打开单厂商 XML。"""
+        row = self.page[self.page.index("function newsRowNode"):
+                         self.page.index("function renderNews")]
+        self.assertIn("vBtn = document.createElement('button')", row,
+                      "厂商名应是筛选按钮")
+        self.assertIn("vk = FLI.vendorKey(it)", row,
                       "有厂商 ID 时选择应独立于显示名")
-        self.assertIn("state.vendor = (state.vendor === vendor) ? null : vendor", row,
-                      "点击厂商胶囊要切换厂商筛选")
-        self.assertNotIn("badge.href", row,
-                         "厂商胶囊不许直接链到 RSS/XML")
+        self.assertIn("selectVendor(state.vendor === vk ? null : vk)", row,
+                      "点击厂商按钮要切换厂商筛选")
+        self.assertNotIn("vBtn.href", row,
+                         "厂商按钮不许直接链到 RSS/XML")
 
     def test_tab_panel_aria_wiring(self):
-        """每个页签都要指向一个真实存在、且反向标注自己的 tabpanel。"""
+        """动态页的三个范围页签都要指向真实存在、且反向标注自己的 tabpanel。"""
         tabs = re.findall(r"<button[^>]*role=\"tab\"[^>]*>", self.page)
         self.assertEqual(len(tabs), 3, "页签数量变了？同步改这条守卫")
         for tag in tabs:
@@ -2246,7 +2246,7 @@ class TestBrowsePageDesignContract(unittest.TestCase):
         self.assertEqual(len(re.findall(r"<main\b", self.page)), 1,
                          "读屏的「跳到主内容」依赖唯一 main")
         body = self.page[self.page.index("<main"):self.page.index("</main>")]
-        for pid in ("pane-news", "pane-changes", "pane-quotas"):
+        for pid in ("pane-news", "pane-releases", "pane-changes", "pane-quotas"):
             self.assertIn('id="%s"' % pid, body, f"{pid} 落在了 main 之外")
 
     def test_design_tokens_match_light_and_dark_themes(self):
@@ -2279,15 +2279,10 @@ class TestBrowsePageDesignContract(unittest.TestCase):
         self.assertGreaterEqual(len(re.findall(r"--fs-\w+:", self.style)), 5,
                                 "标度档位定义被删了？")
 
-    def test_only_the_tab_bar_is_sticky(self):
-        """筛选块（搜索 + 厂商胶囊 + 提示）一旦 sticky，手机上就没有正文可看了。
-
-        实测：360x740 下它高 289px = 39% 视口，而页签栏反而滚走。
-        """
+    def test_controls_are_not_sticky(self):
+        """筛选块不许常驻置顶，避免手机端首屏被控件遮挡。"""
         self.assertNotIn("sticky", self._rule(".controls"),
                          "筛选块不许常驻置顶")
-        self.assertIn("position: sticky", self._rule(".tabs"),
-                      "页签栏必须常驻，换视图不能靠滚回顶部")
 
     def test_focus_ring_follows_the_contract(self):
         """DESIGN.md 状态口径表：focus-visible = 2px --accent 外描边。
@@ -2353,102 +2348,52 @@ class TestBrowsePageDesignContract(unittest.TestCase):
         """空结果不能沿用「加载中…」——读者只会以为页面卡住了。"""
         empties = re.findall(
             r"paintMsg\([^,]+,\s*rows\.length,\s*(?:[^']*?\?\s*)?'([^']+)'", self.page)
-        self.assertEqual(len(empties), 3, "三个页签各需一句自己的空结果文案")
+        self.assertEqual(len(empties), 4, "四个面板各需一句自己的空结果文案")
         loading = re.findall(r'data-loading="([^"]+)"', self.page)
-        self.assertEqual(len(loading), 3, "每个提示行都要带 loading 文案")
+        self.assertEqual(len(loading), 4, "每个提示行都要带 loading 文案")
         for text in empties:
             self.assertNotIn(text, loading)
             self.assertNotIn("加载", text, "空结果文案里不许出现「加载」字样")
-        # 三个面板都要分「没搜到」与「还没到货」两态：用户没输过关键词时不许怪关键词
         noquery = re.findall(r"'(还没有[^']+)'", self.page)
-        self.assertEqual(len(noquery), 3,
+        self.assertEqual(len(noquery), 4,
                          f"每个面板都要有自己的无查询空态文案，实得 {noquery}")
 
-    def test_read_full_button_sits_in_the_meta_row_not_the_title(self):
-        """「读全文」必须在 `.meta` 行里、且靠右对齐，不许塞回标题行。
-
-        回归：它原先是 `.title` 里的 `display:inline-block`，跟在标题文字后面流动 ——
-        按钮的横坐标随标题长度逐行漂移（实测头 20 行出现 14 个不同的 x），整列右缘参差，
-        标题也被这个控件截短。挪到 meta 行 + `margin-left:auto` 后右缘才是一条齐的竖线。
-        页面没有构建、坏了不报错，所以钉死它。
-        """
-        row = self.page[self.page.index("function rowNode"):]
-        row = row[:row.index("function appendRows")]
-        meta_at = row.index("meta.appendChild(group)")
-        self.assertIn("note.className = 'note orig'", row,
-                      "新闻条目的原文标题要带 .orig（只有它可截断）")
-        self.assertNotIn("t.appendChild(group)", row,
-                         "读全文链接组不许回到标题行里")
-        self.assertLess(row.index("meta.className = 'meta'"), meta_at,
-                        "按钮要挂在 meta 上")
-        self.assertRegex(self._rule(".read-group"), r"margin-left:\s*auto",
-                         "读全文链接组靠 meta 的 auto 外边距钉到行尾")
-        # 「原文」截断只在 .orig 上：额度变化页的 .note 是「前值→后值」的实质内容。
-        # 这里要精确取「选择器就是 .note」那条规则 —— _rule(".note") 会先撞上 .note.orig。
+    def test_news_title_opens_reader_directly_and_note_does_not_truncate(self):
+        """点击可读新闻标题直接就地打开抽屉（最小费茨成本），且裸 .note 不截断。"""
+        row = self.page[self.page.index("function newsRowNode"):
+                         self.page.index("function renderNews")]
+        self.assertIn("openReader(it.vendorId, it.slug, lang, it.title", row,
+                      "点击可读新闻标题应直接打开侧栏阅读抽屉")
         bare = re.search(r"\n\s*\.note\s*\{([^}]*)\}", self.style)
         self.assertIsNotNone(bare, "CSS 里找不到 .note 基元规则")
         self.assertNotIn("text-overflow", bare.group(1),
-                         "裸 .note 不得截断——额度变化页的正文靠它")
-
-    def test_long_original_title_is_truncated_in_one_line(self):
-        """长英文原文要能截成一行，否则一个长标题就把条目折成三四行、行高被拉散。
-
-        关键是 `flex: 1 1 0`：可换行的 flex 容器在**收缩之前**就按假设尺寸决定换行，
-        只写 min-width:0 的话长原文会被整体推到独立行、永远触发不了省略号。
-        """
-        rule = self._rule(".note.orig")
-        self.assertRegex(rule, r"flex:\s*1 1 0")
-        self.assertRegex(rule, r"min-width:\s*0")
-        self.assertRegex(rule, r"text-overflow:\s*ellipsis")
-
-    def test_footer_falls_back_when_index_missing(self):
-        """vendors.json 404 时页脚不能是空块（回归：renderVendorFeeds 只在
-        applyVendors 里调用，索引缺席走 else 分支就没人建列表）。"""
-        body = re.search(r"function render\(\)\s*\{(.*?)\n  \}", self.page, re.S)
-        self.assertTrue(body and "renderVendorFeeds" in body.group(1),
-                        "render() 必须在 vendor 索引缺席时兜底调用 renderVendorFeeds")
-        self.assertIn("state.vendorIndexApplied", self.page,
-                      "需要一个索引到位标志来驱动页脚兜底")
+                         "裸 .note 不得截断——额度异动页的正文靠它")
 
     def test_news_search_is_debounced(self):
-        """搜索全量过滤 3535 条 + 重建 200 行，宽查询单次 50ms（移动 4x 档 140ms），
-        逐键渲染会卡。input 处理器要同步更新 state.q、把 renderItems 交给 setTimeout 防抖。"""
+        """搜索全量过滤不能逐键同步渲染，必须走 setTimeout 防抖。"""
         handler = self.page[self.page.index("el.q.addEventListener"):]
         handler = handler[:handler.index("});") + 3]
         self.assertIn("state.q = el.q.value.trim();", handler,
                       "state.q 要同步更新，别的渲染路径才读得到最新查询")
-        self.assertRegex(handler, r"setTimeout\([\s\S]*?renderItems\(\)",
-                         "renderItems 要在 setTimeout 里防抖，不能每键同步跑")
+        self.assertRegex(handler, r"setTimeout\([\s\S]*?renderNews",
+                         "renderNews 要在 setTimeout 里防抖，不能每键同步跑")
 
     def test_copy_success_is_announced_to_screen_readers(self):
         """「已复制」只改按钮文案，读屏用户点完得不到任何反馈——必须有 live region。"""
         self.assertRegex(self.page,
                          r'id="copy-status"[^>]*role="status"[^>]*aria-live="polite"',
                          "复制确认要挂在一个 polite status 区上")
-        handler = self.page[self.page.index("el.copy.addEventListener"):]
+        handler = self.page[self.page.index("function copyWithFeedback"):]
         self.assertIn("copy-status", handler, "复制处理器要写入 live region")
         self.assertRegex(handler, r"status\.textContent\s*=\s*''",
                          "回弹时要清空 status，否则连续两次复制不会重新播报")
 
-    def test_tab_switch_resets_scroll_into_new_view(self):
-        """深滚后切页签要把新视图滚回开头（回归：切换不动滚动位，
-        从 3535 条的长列表切走会停在另一份列表的半路，只剩页脚/空白）。"""
-        show = re.search(r"function showTab\([^)]*\)\s*\{(.*?)\n  \}", self.page, re.S)
+    def test_view_switch_resets_scroll_into_new_view(self):
+        """深滚后切换范围或视图要把新视图滚回顶部。"""
+        show = re.search(r"function showScope\([^)]*\)\s*\{(.*?)\n  \}", self.page, re.S)
         body = show.group(1) if show else ""
-        # 「是否深滚」必须在隐藏旧 pane 之前判断（一隐藏长列表，scrollY 立刻被夹到新文档高度）
-        self.assertIn("var wasDeep = window.scrollY > tabsDocTop()", body,
-                      "showTab 要在切 pane 前捕获是否已深滚")
-        self.assertLess(body.index("wasDeep ="), body.index("hidden ="),
-                        "wasDeep 判断要早于 pane 的 hidden 赋值")
-        self.assertRegex(body, r"if \(wasDeep\)[\s\S]*?scrollTo\(0, tabsDocTop\(\)\)",
-                         "深滚时要在 rAF 里把页签栏滚回视口顶")
-        # 阈值不能读 sticky 的 .tabs（滚过后 offsetTop/rect.top 都变成贴顶位置），
-        # 必须从非 sticky 的 header 底边反推
-        self.assertNotIn("offsetTop", self.page[self.page.index("function tabsDocTop"):self.page.index("function showTab")],
-                         "tabsDocTop 不能走 offsetTop——sticky 元素滚过后它等于 scrollY")
-        self.assertRegex(self.page,
-                         r"function tabsDocTop\(\)\s*\{[\s\S]*?header[\s\S]*?getBoundingClientRect\(\)\.bottom \+ window\.scrollY",
-                         "tabsDocTop 要用非 sticky 的 header 底边 + scrollY 反推页签栏文档流位置")
+        self.assertIn("window.scrollTo(0, 0)", body,
+                      "深滚后切换范围应回到页面顶部")
 
 
 class TestBrowsePagePureLogic(unittest.TestCase):

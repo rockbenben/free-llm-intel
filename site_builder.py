@@ -300,7 +300,7 @@ def _reader_href(
 
 _FRAME_CSS = """
 .site-width {
-  max-width: 1160px; margin-inline: auto;
+  max-width: 1120px; margin-inline: auto;
   padding-inline: max(var(--sp-20), env(safe-area-inset-left)) max(var(--sp-20), env(safe-area-inset-right));
 }
 .skip-link {
@@ -308,7 +308,7 @@ _FRAME_CSS = """
   padding: var(--sp-8) var(--sp-12); border-radius: var(--rd-control);
   background: var(--chip-active-bg); color: var(--chip-active-fg);
   font-size: var(--fs-sm); font-weight: 600; text-decoration: none;
-  box-shadow: var(--shadow-popover, 0 8px 24px rgba(15, 23, 42, 0.16));
+  box-shadow: var(--shadow-popover, 0 10px 28px rgba(15, 23, 42, 0.14));
 }
 .skip-link:not(:focus):not(:focus-visible) {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -316,41 +316,35 @@ _FRAME_CSS = """
 }
 .skip-link:hover { color: var(--chip-active-fg); text-decoration: none; }
 #main-content:focus:not(:focus-visible) { outline: none; }
-.topbar, .site-footer { line-height: 1.6; }
+.topbar, .site-footer { line-height: 1.5; }
 .topbar a, .footer-links a { text-decoration: none; }
 .footer-links a:hover { text-decoration: underline; }
 .topbar {
-  position: relative; z-index: 10;
+  position: sticky; top: 0; z-index: 20;
   border-bottom: 1px solid var(--line);
   background: var(--surface);
   padding-top: env(safe-area-inset-top, 0px);
 }
 .topbar-inner {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: var(--sp-12); flex-wrap: wrap; padding-block: var(--sp-10);
+  display: flex; align-items: center; gap: var(--sp-12);
+  min-height: 52px; padding-block: var(--sp-6);
 }
-.topbar-head { display: contents; }
 .brand-link {
   display: inline-flex; align-items: center; gap: var(--sp-8);
   color: var(--fg); font-weight: 700; font-size: var(--fs-base);
-  white-space: nowrap; touch-action: manipulation;
-  transition: color 140ms ease;
+  letter-spacing: -0.015em; white-space: nowrap; flex: 0 0 auto;
+  touch-action: manipulation; transition: color 140ms ease;
 }
 .brand-link:hover { text-decoration: none; color: var(--accent); }
-.topbar .theme-btn {
-  order: 2; min-height: 36px; padding: var(--sp-6) var(--sp-10);
-  font-size: var(--fs-sm); line-height: 1.4; gap: var(--sp-6);
-  touch-action: manipulation;
-}
 .nav-links {
-  order: 1; margin-left: auto;
-  display: flex; align-items: center; gap: var(--sp-4); flex-wrap: wrap;
+  display: flex; align-items: center; gap: var(--sp-4);
+  min-width: 0; flex: 1 1 auto;
 }
-.nav-mobile { display: none; }
 .nav-links a {
-  padding: var(--sp-6) var(--sp-8); border-radius: var(--rd-control);
-  font-size: var(--fs-sm); color: var(--muted); font-weight: 500;
-  touch-action: manipulation;
+  display: inline-flex; align-items: center; min-height: 34px;
+  padding: var(--sp-4) var(--sp-10); border-radius: var(--rd-control);
+  font-size: var(--fs-md); color: var(--muted); font-weight: 500;
+  white-space: nowrap; touch-action: manipulation;
   transition: background-color 140ms ease, color 140ms ease;
 }
 .nav-links a:hover { background: var(--surface-subtle); color: var(--fg); text-decoration: none; }
@@ -358,64 +352,76 @@ _FRAME_CSS = """
   background: var(--accent-soft); color: var(--accent); font-weight: 600;
   box-shadow: inset 0 0 0 1px var(--accent-line);
 }
+.topbar-tools {
+  display: flex; align-items: center; gap: var(--sp-4);
+  margin-left: auto; flex: 0 0 auto;
+}
+.icon-btn {
+  appearance: none; display: inline-flex; align-items: center; justify-content: center;
+  min-width: 34px; min-height: 34px; padding: var(--sp-6);
+  border: 1px solid transparent; border-radius: var(--rd-control);
+  background: transparent; color: var(--muted); font: inherit; font-size: var(--fs-xs);
+  font-weight: 600; cursor: pointer; text-decoration: none; white-space: nowrap;
+  touch-action: manipulation;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+.icon-btn:hover { background: var(--surface-subtle); color: var(--fg); text-decoration: none; }
+.nav-rss { position: relative; }
+.nav-rss > summary { list-style: none; }
+.nav-rss > summary::-webkit-details-marker { display: none; }
+.nav-rss[open] > summary { background: var(--accent-soft); color: var(--accent); }
+.nav-rss-panel {
+  position: absolute; inset-inline-end: 0; top: calc(100% + var(--sp-6)); z-index: 30;
+  width: min(21rem, calc(100vw - 24px));
+  display: grid; gap: var(--sp-8);
+  background: var(--surface); border: 1px solid var(--line-strong);
+  border-radius: var(--rd-surface); padding: var(--sp-12);
+  box-shadow: var(--shadow-popover, 0 10px 28px rgba(15, 23, 42, 0.14));
+  overscroll-behavior: contain;
+}
+.nav-rss:not([open]) .nav-rss-panel { display: none; }
+.nav-rss-title { font-size: var(--fs-xs); font-weight: 600; color: var(--muted); }
+.nav-rss-url {
+  display: block; font: var(--fs-xs)/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: var(--surface-subtle); color: var(--fg);
+  border: 1px solid var(--line); border-radius: var(--rd-control);
+  padding: var(--sp-6) var(--sp-8); word-break: break-all;
+}
+.nav-rss-actions { display: flex; flex-wrap: wrap; gap: var(--sp-6); }
+.nav-rss-links {
+  display: flex; flex-wrap: wrap; gap: var(--sp-6) var(--sp-12);
+  padding-top: var(--sp-8); border-top: 1px solid var(--line);
+  font-size: var(--fs-xs);
+}
+.nav-rss-links a { color: var(--muted); }
+.nav-rss-links a:hover { color: var(--accent); text-decoration: underline; }
 footer.site-footer {
-  margin-top: var(--sp-24); border-top: 1px solid var(--line);
+  margin-top: var(--sp-32); border-top: 1px solid var(--line);
   padding: var(--sp-20) 0 var(--sp-32); font-size: var(--fs-xs); color: var(--muted);
 }
 footer.site-footer .footer-links {
-  display: flex; flex-wrap: wrap; gap: var(--sp-8) var(--sp-16); margin-top: var(--sp-8);
+  display: flex; flex-wrap: wrap; gap: var(--sp-6) var(--sp-16); margin-top: var(--sp-8);
 }
-@media (max-width: 1120px) {
-  .topbar-inner { gap: var(--sp-6); padding-block: var(--sp-6) var(--sp-4); }
-  .topbar-head {
-    display: flex; align-items: center; justify-content: space-between;
-    gap: var(--sp-8); width: 100%;
-  }
-  .topbar .theme-btn { min-height: 34px; padding: var(--sp-4) var(--sp-10); }
-  .nav-desktop { display: none; }
-  .nav-mobile {
-    order: 2; margin: 0; width: 100%; display: flex; align-items: center; gap: var(--sp-4);
-    border-top: 1px solid var(--line); padding-top: var(--sp-4);
-  }
-  .nav-mobile > a, .nav-more > summary {
-    display: inline-flex; align-items: center; min-height: 36px; padding: var(--sp-4) var(--sp-10);
-    border-radius: var(--rd-control); font-size: var(--fs-sm); touch-action: manipulation;
-  }
-  .nav-more { position: relative; margin-left: auto; }
-  .nav-more > summary {
-    list-style: none; cursor: pointer; color: var(--fg); font-weight: 500; gap: var(--sp-4);
-    transition: background-color 140ms ease, color 140ms ease;
-  }
-  .nav-more > summary::-webkit-details-marker { display: none; }
-  .nav-more > summary:hover, .nav-more[open] > summary {
-    background: var(--surface-subtle); color: var(--fg);
-  }
-  .nav-more[open] > summary { color: var(--accent); }
-  .nav-more-caret { display: inline-block; transition: transform 150ms ease; }
-  .nav-more[open] .nav-more-caret { transform: rotate(180deg); }
-  .nav-more-panel {
-    position: absolute; inset-inline-end: 0; top: calc(100% + var(--sp-4)); display: grid; gap: 2px;
-    min-width: 11rem; max-width: calc(100vw - 24px); max-height: 55dvh; overflow: auto;
-    overscroll-behavior: contain;
-    background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--rd-surface);
-    padding: var(--sp-6);
-    box-shadow: var(--shadow-popover, 0 10px 28px rgba(15, 23, 42, 0.14));
-  }
-  .nav-more:not([open]) .nav-more-panel { display: none; }
-  .nav-more-panel a { display: flex; min-height: 40px; align-items: center; padding-inline: var(--sp-10); }
-}
+footer.site-footer .footer-links a { color: var(--muted); }
+footer.site-footer .footer-links a:hover { color: var(--accent); }
 @media (max-width: 640px) {
   .site-width {
     padding-inline: max(var(--sp-12), env(safe-area-inset-left)) max(var(--sp-12), env(safe-area-inset-right));
   }
-  .footer-links a { display: inline-flex; align-items: center; min-height: 36px; }
+  .topbar-inner { gap: var(--sp-6); min-height: 48px; padding-block: var(--sp-4); }
+  .brand-name { display: none; }
+  .nav-links { gap: var(--sp-2); }
+  .nav-links a { padding: var(--sp-4) var(--sp-6); font-size: var(--fs-sm); min-height: 36px; }
+  .topbar-tools { gap: var(--sp-2); }
+  .icon-btn { min-width: 30px; min-height: 36px; padding: var(--sp-4); }
+  .footer-links a { display: inline-flex; align-items: center; min-height: 34px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .brand-link, .nav-links a, .nav-more > summary, .nav-more-caret { transition: none; }
+  .brand-link, .nav-links a, .icon-btn { transition: none; }
 }
 @media (forced-colors: active) {
   .nav-links a[aria-current="page"] { outline: 2px solid Highlight; outline-offset: -2px; }
-  .nav-more-panel { border: 2px solid CanvasText; }
+  .nav-rss-panel { border: 2px solid CanvasText; }
 }
 """.strip()
 
@@ -454,6 +460,7 @@ _SHARED_CSS = """
   --fs-lg: 17px;
   --fs-xl: 22px;
   --fs-2xl: 26px;
+  --sp-2: 2px;
   --sp-4: 4px;
   --sp-6: 6px;
   --sp-8: 8px;
@@ -530,9 +537,7 @@ _SHARED_CSS = """
   --shadow-popover: 0 12px 32px rgba(0, 0, 0, 0.56);
 }
 * { box-sizing: border-box; }
-html { scroll-padding-top: 72px; }
-body > .topbar { position: sticky; top: 0; }
-@media (max-width: 1120px) { html { scroll-padding-top: 96px; } }
+html { scroll-padding-top: 64px; }
 body {
   margin: 0;
   background: var(--bg);
@@ -544,7 +549,7 @@ body {
 a { color: var(--accent); text-decoration: none; }
 a:hover { color: var(--accent-hover); text-decoration: underline; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.wrap { max-width: 1160px; margin: 0 auto; padding: 0 var(--sp-20); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--sp-20); }
 .icon { width: 15px; height: 15px; flex: 0 0 auto; }
 .rss-address-mobile { display: none; }
 .breadcrumb {
@@ -753,10 +758,10 @@ _COPY_SCRIPT = """
   function sys(){return media.matches?'dark':'light';}
   function eff(){return document.documentElement.getAttribute('data-theme')||sys();}
   function paint(){
-    if(!btn||!icon||!label)return;
+    if(!btn||!icon)return;
     var toDark=eff()==='light';
-    label.textContent=toDark?'深色':'浅色';
     btn.setAttribute('aria-label',toDark?'当前浅色主题，点击切换深色':'当前深色主题，点击切换浅色');
+    btn.title=toDark?'切换深色主题':'切换浅色主题';
     icon.innerHTML=toDark
       ?'<path d="M13.5 10.2A5.5 5.5 0 0 1 5.8 2.5a5.5 5.5 0 1 0 7.7 7.7Z" stroke-linejoin="round"/>'
       :'<circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" stroke-linecap="round"/>';
@@ -837,58 +842,85 @@ def _site_frame(
 
     home = f"{root_rel}en/" if en else root_rel
     free_api = f"{home}free-api/"
+    digests_href = f"{root_rel}digests/" if en else f"{root_rel}digest.html"
+    # Map legacy secondary active_nav keys onto the 3 primary user mental models.
+    primary_active = (
+        "news" if active_nav in ("news", "releases", "changes", "vendors")
+        else "free-api" if active_nav == "free-api"
+        else "digests" if active_nav == "digests"
+        else ""
+    )
     nav_items = [
-        ("news", tr("动态台", "Home"), home),
-        ("free-api", tr("免费 API", "Free APIs"), free_api),
-        ("releases", tr("模型发布", "Releases (中文)"), f"{root_rel}releases/"),
-        ("digests", tr("周报·月报", "Digests (中文)"), f"{root_rel}digests/"),
-        ("changes", tr("政策异动", "Changes (中文)"), f"{root_rel}changes/"),
-        ("vendors", tr("厂商情报", "Providers (中文)"), f"{root_rel}vendors/"),
-        ("rss", tr("RSS 中心", "RSS"), f"{root_rel}rss/"),
-        ("method", tr("核查方法", "Methodology"), f"{home}methodology/"),
-        ("language", tr("English", "中文"), (alternates or {}).get("zh-CN" if en else "en", root_rel if en else f"{root_rel}en/")),
+        ("news", tr("动态", "News"), home, "news"),
+        ("free-api", tr("免费额度", "Free APIs"), free_api, "quotas"),
+        ("digests", tr("周报", "Digests"), digests_href, ""),
     ]
-    nav_links = {
-        key: f'<a href="{_esc(href)}"'
-        + (' aria-current="page"' if key == active_nav else "")
+    nav_html = "".join(
+        f'<a href="{_esc(href)}"'
+        + (f' data-nav-view="{view}"' if view and not en else "")
+        + (' aria-current="page"' if key == primary_active else "")
         + f">{_esc(label)}</a>"
-        for key, label, href in nav_items
-    }
-    github = f'<a href="{REPO_URL}" target="_blank" rel="noopener noreferrer">GitHub</a>'
-    nav_html = "".join(nav_links.values()) + github
-    mobile_keys = ("news", active_nav if active_nav in nav_links and active_nav != "news" else "free-api")
-    mobile_primary = "".join(nav_links[key] for key in mobile_keys)
-    mobile_more = "".join(link for key, link in nav_links.items() if key not in mobile_keys) + github
+        for key, label, href, view in nav_items
+    )
+    lang_href = (alternates or {}).get("zh-CN" if en else "en", root_rel if en else f"{root_rel}en/")
+    lang_label = "中文" if en else "EN"
+    lang_aria = "切换到中文版" if en else "Switch to English"
+    feed_href = f"{root_rel}feeds/llm-news-all.en.xml" if en else f"{root_rel}feeds/llm-news-all.xml"
+    opml_href = f"{REPO_URL}/blob/main/llm-news-feeds.opml"
 
     header = f"""<a class="skip-link" href="#main-content">{tr("跳到正文", "Skip to main content")}</a>
 <header class="topbar">
   <div class="site-width topbar-inner">
-    <div class="topbar-head">
-      <a class="brand-link" href="{_esc(home)}">
-        <img src="{_esc(root_rel)}favicon.svg" width="22" height="22" alt="" aria-hidden="true">
-        <span>{tr("LLM 情报聚合台", "Free LLM Intel")}</span>
+    <a class="brand-link" href="{_esc(home)}" aria-label="{tr("LLM 情报聚合台首页", "Free LLM Intel Home")}">
+      <img src="{_esc(root_rel)}favicon.svg" width="22" height="22" alt="" aria-hidden="true">
+      <span class="brand-name">{tr("LLM 情报", "Free LLM Intel")}</span>
+    </a>
+    <nav class="nav-links" aria-label="{tr("主导航", "Primary")}">{nav_html}</nav>
+    <div class="topbar-tools">
+      <details class="nav-rss" id="rss-menu">
+        <summary class="icon-btn" id="rss-toggle" aria-label="{tr("RSS 订阅", "RSS feeds")}" title="{tr("RSS 订阅", "RSS feeds")}">
+          <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M3 11a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z" fill="currentColor" stroke="none"/>
+            <path d="M2 7a7 7 0 0 1 7 7" stroke-linecap="round"/>
+            <path d="M2 3a11 11 0 0 1 11 11" stroke-linecap="round"/>
+          </svg>
+        </summary>
+        <div class="nav-rss-panel" id="subscribe-panel">
+          <div class="nav-rss-title" id="sub-label">{tr("全厂商合并流", "Merged English RSS")}</div>
+          <code class="nav-rss-url" id="feed-url">{_esc(feed_href)}</code>
+          <div class="nav-rss-actions">
+            <button type="button" class="btn primary" id="copy-btn" data-copy-target="feed-url">{tr("复制地址", "Copy URL")}</button>
+            <a class="btn" id="subscribe-link" href="{_esc(feed_href)}">{tr("打开 RSS", "Open RSS")}</a>
+          </div>
+          <div class="nav-rss-links">
+            <a href="{_esc(root_rel)}rss/">{tr("全部 34 家 RSS", "All RSS feeds")}</a>
+            <a href="{_esc(opml_href)}" target="_blank" rel="noopener noreferrer">OPML</a>
+            <a href="{_esc(root_rel)}feeds/llm-weekly.xml">{tr("周报 RSS", "Weekly RSS")}</a>
+          </div>
+        </div>
+      </details>
+      <a class="icon-btn" href="{_esc(lang_href)}" lang="{("zh-CN" if en else "en")}" aria-label="{_esc(lang_aria)}" title="{_esc(lang_aria)}">{lang_label}</a>
+      <a class="icon-btn" href="{REPO_URL}" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+        <svg class="icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+        </svg>
       </a>
-      <button type="button" class="btn theme-btn" id="theme-btn" aria-label="{tr("切换浅色或深色主题", "Switch theme")}">
+      <button type="button" class="icon-btn theme-btn" id="theme-btn" aria-label="{tr("切换浅色或深色主题", "Switch theme")}" title="{tr("切换浅色或深色主题", "Switch theme")}">
         <svg class="icon" id="theme-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
           <path d="M13.5 10.2A5.5 5.5 0 0 1 5.8 2.5a5.5 5.5 0 1 0 7.7 7.7Z" stroke-linejoin="round"/>
         </svg>
-        <span id="theme-label">{tr("深色", "Dark")}</span>
       </button>
     </div>
-    <nav class="nav-links nav-desktop" aria-label="{tr("站点导航", "Navigation")}">{nav_html}</nav>
-    <nav class="nav-links nav-mobile" aria-label="{tr("站点导航", "Navigation")}">
-      {mobile_primary}
-      <details class="nav-more">
-        <summary>{tr("更多", "More")}<span class="nav-more-caret" aria-hidden="true">▾</span></summary>
-        <div class="nav-more-panel">{mobile_more}</div>
-      </details>
-    </nav>
   </div>
 </header>
 <script>
 (function () {{
-  var menu = document.querySelector('.nav-more');
+  var menu = document.getElementById('rss-menu');
   if (!menu) return;
+  var fu = document.getElementById('feed-url');
+  if (fu && !/^https?:\\/\\//i.test(fu.textContent)) {{
+    try {{ fu.textContent = new URL(fu.textContent, location.href).href; }} catch (e) {{}}
+  }}
   document.addEventListener('click', function (event) {{
     if (!menu.contains(event.target)) menu.open = false;
   }});
@@ -908,14 +940,14 @@ def _site_frame(
   <div class="site-width">
     <div>{tr("free-llm-intel · 每日自动巡检官方页的中文 LLM 情报站（官方来源可复核，不提供或分发 API Key）", "Free LLM Intel · daily monitoring of official provider sources; no API keys distributed.")}</div>
     <div class="footer-links">
-      <a href="{_esc(home)}">{tr("动态台与筛选器", "Home")}</a>
+      <a href="{_esc(home)}">{tr("动态", "News")}</a>
       <a href="{_esc(free_api)}">{tr("免费 API 对比", "Free API comparison")}</a>
-      <a href="{_esc(home)}methodology/">{tr("数据与核查方法", "Methodology")}</a>
       <a href="{_esc(root_rel)}releases/">{tr("模型发布雷达", "Model releases (中文)")}</a>
       <a href="{_esc(root_rel)}digests/">{tr("周报与月报", "Digests (中文)")}</a>
       <a href="{_esc(root_rel)}changes/">{tr("政策与额度异动", "Policy changes (中文)")}</a>
       <a href="{_esc(root_rel)}vendors/">{tr("厂商情报档案", "Provider profiles (中文)")}</a>
       <a href="{_esc(root_rel)}rss/">{tr("RSS 订阅中心", "RSS feeds")}</a>
+      <a href="{_esc(home)}methodology/">{tr("数据与核查方法", "Methodology")}</a>
       <a href="{REPO_URL}" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a href="{_esc(root_rel)}llms.txt">llms.txt</a>
       <a href="{_esc(root_rel)}llms-full.txt">llms-full.txt</a>
@@ -929,13 +961,19 @@ def _site_frame(
 def _sync_interactive_frames(docs_dir: Path) -> int:
     """Keep the standalone apps navigable without client-side includes."""
     changed = 0
-    for name, active in (("index.html", "news"), ("read.html", "news"), ("digest.html", "digests")):
+    for name, active, sync_header in (
+        ("index.html", "news", True),
+        ("read.html", "news", False),
+        ("digest.html", "digests", True),
+    ):
         path = docs_dir / name
         if not path.exists():
             continue
         header, footer = _site_frame("./", active)
         text = path.read_text(encoding="utf-8")
-        blocks = (("STYLE", f"<style>\n{_FRAME_CSS}\n</style>"), ("HEADER", header), ("FOOTER", footer))
+        blocks = [("STYLE", f"<style>\n{_FRAME_CSS}\n</style>"), ("FOOTER", footer)]
+        if sync_header:
+            blocks.append(("HEADER", header))
         for key, block in blocks:
             text = _replace_marker_block(text, f"<!-- FRAME-{key}:BEGIN -->", f"<!-- FRAME-{key}:END -->", block)
         changed += int(_write_if_changed(path, text))
@@ -979,9 +1017,13 @@ def _render_shell(
     )
     copy_script = _COPY_SCRIPT
     if en:
-        for zh, english in (("深色", "Dark"), ("浅色", "Light"), ("已复制", "Copied")):
-            copy_script = copy_script.replace(zh, english)
-        copy_script = copy_script.replace("当前Light主题，点击切换Dark", "Light theme; switch to dark").replace("当前Dark主题，点击切换Light", "Dark theme; switch to light")
+        copy_script = (
+            copy_script.replace("已复制", "Copied")
+            .replace("当前浅色主题，点击切换深色", "Light theme; switch to dark")
+            .replace("当前深色主题，点击切换浅色", "Dark theme; switch to light")
+            .replace("切换深色主题", "Switch to dark theme")
+            .replace("切换浅色主题", "Switch to light theme")
+        )
     return f"""<!DOCTYPE html>
 <html lang="{_esc(language)}">
 <head>

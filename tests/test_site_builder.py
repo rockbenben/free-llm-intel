@@ -150,15 +150,22 @@ class TestSiteBuilderIsolated(unittest.TestCase):
 
     def test_interactive_pages_share_static_navigation(self):
         source = Path(site_builder.__file__).parent / "docs"
-        for name, active in (("index.html", "news"), ("read.html", "news"), ("digest.html", "digests")):
+        for name, active, has_header in (
+            ("index.html", "news", True),
+            ("read.html", "news", False),
+            ("digest.html", "digests", True),
+        ):
             with self.subTest(page=name):
                 page = (source / name).read_text(encoding="utf-8")
                 header, footer = site_builder._site_frame("./", active)
-                self.assertIn(header, page)
+                if has_header:
+                    self.assertIn(header, page)
+                else:
+                    self.assertIn('<header class="reader-topbar">', page)
                 self.assertIn(footer, page)
                 self.assertIn(site_builder._FRAME_CSS, page)
                 self.assertEqual(page.count('id="theme-btn"'), 1)
-                (self.docs / name).write_text(page.replace(header, "stale"), encoding="utf-8")
+                (self.docs / name).write_text(page.replace(footer, "stale"), encoding="utf-8")
         self.assertEqual(site_builder._sync_interactive_frames(self.docs), 3)
         self.assertEqual(site_builder._sync_interactive_frames(self.docs), 0)
         for name in ("index.html", "read.html", "digest.html"):
@@ -180,21 +187,17 @@ class TestSiteBuilderIsolated(unittest.TestCase):
 
             mobile = browser.new_page(viewport={"width": 360, "height": 740})
             mobile.goto(rss.as_uri())
-            expect(mobile.locator(".nav-desktop")).to_be_hidden()
-            nav = mobile.locator(".nav-mobile")
-            expect(nav.get_by_role("link", name="动态台")).to_be_visible()
-            expect(nav.get_by_role("link", name="RSS 中心")).to_have_attribute("aria-current", "page")
-            summary = nav.locator("summary")
-            summary.focus()
+            nav = mobile.locator(".nav-links")
+            expect(nav.get_by_role("link", name="动态")).to_be_visible()
+            expect(nav.get_by_role("link", name="免费额度")).to_be_visible()
+            expect(nav.get_by_role("link", name="周报")).to_be_visible()
+            rss_summary = mobile.locator("#rss-menu summary")
+            rss_summary.focus()
             mobile.keyboard.press("Enter")
-            expect(nav.get_by_role("link", name="厂商情报")).to_be_visible()
-            expect(nav.get_by_role("link", name="GitHub")).to_be_visible()
-            mobile.keyboard.press("Space")
-            expect(nav.get_by_role("link", name="厂商情报")).to_be_hidden()
-            summary.click()
+            expect(mobile.locator("#rss-menu").get_by_role("link", name="全部 34 家 RSS")).to_be_visible()
             mobile.keyboard.press("Escape")
-            expect(summary).to_be_focused()
-            expect(nav.get_by_role("link", name="厂商情报")).to_be_hidden()
+            expect(rss_summary).to_be_focused()
+            expect(mobile.locator("#rss-menu").get_by_role("link", name="全部 34 家 RSS")).to_be_hidden()
 
             core = mobile.locator("table.data").first
             expect(core.locator(".rss-address-wide").first).to_be_hidden()
@@ -226,9 +229,9 @@ class TestSiteBuilderIsolated(unittest.TestCase):
 
             desktop = browser.new_page(viewport={"width": 1440, "height": 900})
             desktop.goto(rss.as_uri())
-            expect(desktop.locator(".nav-mobile")).to_be_hidden()
-            expect(desktop.locator(".nav-desktop").get_by_role("link", name="免费 API")).to_be_visible()
-            expect(desktop.locator(".nav-desktop").get_by_role("link", name="English")).to_be_visible()
+            expect(desktop.locator(".nav-links").get_by_role("link", name="免费额度")).to_be_visible()
+            expect(desktop.locator(".topbar-tools").get_by_role("link", name="EN")).to_be_visible()
+            expect(desktop.locator(".topbar-tools").get_by_role("link", name="GitHub")).to_be_visible()
             self.assertTrue(desktop.evaluate("document.documentElement.scrollWidth === innerWidth"))
             expect(desktop.locator(".rss-address-wide code").first).to_be_visible()
 
@@ -236,8 +239,8 @@ class TestSiteBuilderIsolated(unittest.TestCase):
             fallback.goto(rss.as_uri())
             expect(fallback.get_by_role("searchbox", name="搜索厂商")).to_be_hidden()
             expect(fallback.get_by_role("link", name="Alpha AI")).to_be_visible()
-            fallback.locator(".nav-more summary").click()
-            expect(fallback.locator(".nav-mobile").get_by_role("link", name="厂商情报")).to_be_visible()
+            fallback.locator("#rss-menu summary").click()
+            expect(fallback.locator("#rss-menu").get_by_role("link", name="OPML")).to_be_visible()
             fallback.goto((self.docs / "en/free-api/no-card/index.html").as_uri())
             expect(fallback.locator('tr[data-provider="alpha"]')).to_be_visible()
             self.assertTrue(fallback.evaluate("document.documentElement.scrollWidth === innerWidth"))
