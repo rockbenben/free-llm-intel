@@ -10577,8 +10577,40 @@ def _corpus_changes(root: Path, base: str) -> tuple[str, set[str]]:
     return revision, set((changed + untracked).split("\0")) - {""}
 
 
+def _translation_content_changes(root: Path, revision: str, changed: set[str]) -> set[str]:
+    """Publication-date edits do not modify translations; keep every other change."""
+    from ops.corpus_audit import read_baseline_articles
+
+    articles = sorted(path for path in changed if path.startswith("docs/articles/")
+                      and path.endswith(".md") and (root / path).is_file())
+    baseline = read_baseline_articles(root, revision, [root / path for path in articles])
+
+    def without_publication_date(text: str) -> str | None:
+        # Remove only the single date field in the opening frontmatter, never a
+        # similarly named line in the article or any other metadata.
+        text = text.replace("\r\n", "\n")
+        if not text.startswith("---\n"):
+            return None
+        parts = text.split("---\n", 2)
+        if len(parts) != 3:
+            return None
+        meta, count = re.subn(r"(?m)^date:[^\n]*\n", "", parts[1])
+        return meta + "---\n" + parts[2] if count == 1 else None
+
+    relevant = set(changed)
+    for path in articles:
+        if path not in baseline:
+            continue
+        prior = without_publication_date(baseline[path])
+        current = without_publication_date((root / path).read_text(encoding="utf-8"))
+        if prior is not None and current is not None and prior == current:
+            relevant.discard(path)
+    return relevant
+
+
 def _changed_corpus_paths(root: Path, base: str = "HEAD") -> list[str]:
-    return _translation_paths(root, _corpus_changes(root, base)[1])
+    revision, changed = _corpus_changes(root, base)
+    return _translation_paths(root, _translation_content_changes(root, revision, changed))
 
 
 def _translation_paths(root: Path, changed: set[str]) -> list[str]:
@@ -11072,7 +11104,7 @@ def _cmd_translation_qc(args, root) -> int:
             revision, changed = _corpus_changes(root, args.qc_base)
             drift, recheck = _ledger_delta(root, revision, changed)
             issues.extend(drift)
-            paths = _translation_paths(root, changed | recheck)
+            paths = _translation_paths(root, _translation_content_changes(root, revision, changed) | recheck)
             date_warnings = _article_date_warnings(root, revision=revision, changed=changed)
         else:
             date_warnings = _article_date_warnings(root, paths=paths)

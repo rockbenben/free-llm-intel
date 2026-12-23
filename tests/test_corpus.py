@@ -4762,11 +4762,11 @@ class TestTranslationQc(unittest.TestCase):
             q = root / "docs/articles/v/new.md"
             ft.write_body_doc(p, {}, fence + "python\nx = 1")
             ft.write_body_doc(q, {}, "暂缺配图：![alt]()")
-            with mock.patch("ops.corpus_audit._baseline",
+            with mock.patch("ops.corpus_audit.read_baseline_articles",
                             return_value={p.relative_to(root).as_posix(): p.read_text(encoding="utf-8")}):
                 self.assertEqual(corpus_report(root, [p, q], base="before")["hard"], [])
             ft.write_body_doc(q, {}, "![bad]([https://example.test/p.png])")
-            with mock.patch("ops.corpus_audit._baseline", return_value={}):
+            with mock.patch("ops.corpus_audit.read_baseline_articles", return_value={}):
                 self.assertEqual(corpus_report(root, [q], base="before")["hard"][0]["rule"],
                                  "image-nested-address")
 
@@ -5005,6 +5005,37 @@ class TestTranslationQc(unittest.TestCase):
                              ["docs/articles/v/committed.md", "docs/articles/v/untracked space.md"])
             with self.assertRaises(subprocess.CalledProcessError):
                 crawler_llm_intel._changed_corpus_paths(root, "missing-base")
+
+    def test_date_only_qc_does_not_reopen_old_translation_defects(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            rel = "docs/articles/v/a.md"
+            self._pair(root, rel, "Intro.", "介绍。[旧链接](https://v.example/old)")
+            subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+            subprocess.run(["git", "add", "docs/articles"], cwd=root, check=True)
+            subprocess.run(["git", "-c", "user.name=Test", "-c", "user.email=test@example.test",
+                            "-c", "commit.gpgsign=false", "commit", "-qm", "baseline"], cwd=root, check=True)
+            zh = root / rel
+            en = zh.with_suffix(".en.md")
+            for path in (zh, en):
+                fm, body = ft.read_body_doc(path)
+                ft.write_body_doc(path, dict(fm, date="2026-12-23"), body)
+            with mock.patch.object(crawler_llm_intel, "_repo_root", return_value=root), \
+                    contextlib.redirect_stdout(io.StringIO()) as out:
+                self.assertEqual(crawler_llm_intel.main(["--translation-qc"]), 0)
+                self.assertEqual(crawler_llm_intel.main(["--translation-qc", "--qc-path", rel]), 1)
+            self.assertEqual(crawler_llm_intel._changed_corpus_paths(root), [])
+            fm, body = ft.read_body_doc(en)
+            ft.write_body_doc(en, dict(fm, original_title="New"), body)
+            self.assertEqual(crawler_llm_intel._changed_corpus_paths(root), [rel])
+            ft.write_body_doc(en, dict(fm), body + "\n\ndate: this is article text")
+            self.assertEqual(crawler_llm_intel._changed_corpus_paths(root), [rel])
+            ft.write_body_doc(en, fm, body)
+            self.assertEqual(crawler_llm_intel._changed_corpus_paths(root), [])
+            fm, body = ft.read_body_doc(zh)
+            ft.write_body_doc(zh, fm, body + "\n\n新正文。")
+            self.assertEqual(crawler_llm_intel._changed_corpus_paths(root), [rel])
+
 
     def test_incremental_qc_checks_translation_when_only_english_changes(self):
         with tempfile.TemporaryDirectory() as d:

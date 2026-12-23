@@ -315,7 +315,7 @@ def _changes(root: Path, base: str) -> set[str]:
     return {p for p in (changed + new).decode().split("\0") if p.endswith(".md")}
 
 
-def _baseline(root: Path, revision: str, paths: list[Path]) -> dict[str, str]:
+def read_baseline_articles(root: Path, revision: str, paths: list[Path]) -> dict[str, str]:
     """Read all changed baseline files in a single Git process."""
     if not paths:
         return {}
@@ -323,7 +323,7 @@ def _baseline(root: Path, revision: str, paths: list[Path]) -> dict[str, str]:
     relative = [p.relative_to(root).as_posix() for p in paths]
     batch = "".join(f"{rev}:{name}\n" for name in relative).encode()
     raw = subprocess.run(("git", "cat-file", "--batch"), cwd=root, input=batch,
-                         capture_output=True, check=True).stdout
+                         capture_output=True, check=True, timeout=60).stdout
     offset = 0
     bodies = {}
     for name in relative:
@@ -346,7 +346,7 @@ def corpus_report(root: Path, paths: list[Path], *, base: str = "") -> dict:
     """Pair each bilingual snapshot, but expose image parity only as advisory."""
     summaries, image_sets, hard = {}, {}, []
     checked = 0
-    baseline = _baseline(root, base, paths) if base else {}
+    baseline = read_baseline_articles(root, base, paths) if base else {}
     for path in paths:
         rel = path.relative_to(root).as_posix()
         if not path.is_file():
