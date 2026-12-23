@@ -186,6 +186,38 @@ class TestBrowsePageRaces(unittest.TestCase):
         self.page.wait_for_function("!new URL(location.href).searchParams.has('read')")
         expect(trigger).to_be_focused()
 
+    def test_delayed_close_event_does_not_close_reopened_reader(self):
+        self.respond(ARTICLES_PATH, self.article_index())
+        trigger = self.page.get_by_role("link", name="读中文全文：文章甲", exact=True)
+        trigger.press("Enter")
+        dialog = self.page.locator("#reader-drawer:modal")
+        expect(dialog).to_be_visible()
+        self.respond("/articles/demo/first.md", "第一篇正文。")
+        # A native close event is queued separately from the history traversal.
+        # Hold the first event until Forward has reopened the same dialog.
+        self.page.evaluate("""() => {
+            const drawer = document.getElementById('reader-drawer');
+            drawer.addEventListener('close', event => {
+                event.stopImmediatePropagation();
+                window.heldReaderClose = event;
+            }, {capture: true, once: true});
+        }""")
+        self.page.keyboard.press("Escape")
+        self.page.wait_for_function("!new URL(location.href).searchParams.has('read')")
+        self.page.wait_for_function("!!window.heldReaderClose")
+        expect(trigger).to_be_focused()
+        self.page.go_forward()
+        expect(dialog).to_be_visible()
+        self.page.evaluate("document.getElementById('reader-drawer').dispatchEvent(window.heldReaderClose)")
+        expect(dialog).to_be_visible()
+        expect(self.page.locator("#reader-close")).to_be_focused()
+        self.assertEqual(self.page.evaluate("new URL(location.href).searchParams.get('read')"), "demo/first")
+        # A genuine native close is still reconciled with history and focus.
+        self.page.evaluate("document.getElementById('reader-drawer').close()")
+        self.page.wait_for_function("!new URL(location.href).searchParams.has('read')")
+        expect(dialog).to_have_count(0)
+        expect(trigger).to_be_focused()
+
     def test_filter_and_load_more_keep_keyboard_position(self):
         rows = [[f"文章 {i}", f"{ORIGIN}/{i}", "demo", "2026-11-19"] for i in range(165)]
         self.respond(ARTICLES_PATH, {"articles": rows})

@@ -3623,7 +3623,11 @@ var FLI = (function () {
     rdHead.dataset.scrolled = rdBody.scrollTop > 56 ? 'true' : 'false';
   }, { passive: true });
   rdDrawer.addEventListener('cancel', function (e) { e.preventDefault(); closeReader(true); });
-  rdDrawer.addEventListener('close', function () { if (reader.open) closeReader(true); });
+  rdDrawer.addEventListener('close', function () {
+    // A queued close event from an earlier dialog session can arrive after
+    // browser Forward has reopened it. Reconcile only a dialog actually closed.
+    if (reader.open && !rdDrawer.open) closeReader(true);
+  });
   if (!('closedBy' in HTMLDialogElement.prototype)) {
     var rdPressedOutside = false;
     var rdOutside = function (e) {
