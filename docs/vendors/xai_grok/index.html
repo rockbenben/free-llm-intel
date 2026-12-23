@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<meta name="text-scale" content="scale">
 <meta id="theme-color-override" name="theme-color" content="#f6f7f9" media="not all">
 <script>function applyTheme(theme){var o=theme==='light'||theme==='dark';var m=document.querySelector('meta[name="color-scheme"]');if(m)m.content=o?theme:'light dark';var tc=document.getElementById('theme-color-override');if(tc){tc.content=theme==='dark'?'#0e1319':'#f6f7f9';tc.media=o?'all':'not all';}if(o)document.documentElement.setAttribute('data-theme',theme);else document.documentElement.removeAttribute('data-theme');}try{applyTheme(localStorage.getItem('fli-theme'));}catch(e){}</script>
 <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
@@ -31,6 +32,8 @@
 <style>
 :root {
   color-scheme: light dark;
+  accent-color: var(--accent);
+  interpolate-size: allow-keywords;
   --bg: #f6f7f9;
   --surface: #ffffff;
   --surface-subtle: #f1f4f7;
@@ -55,13 +58,13 @@
   --warn-bg: #fffbeb;
   --warn-fg: #92400e;
   --warn-line: #f59e0b;
-  --fs-xs: 12px;
-  --fs-sm: 13px;
-  --fs-md: 14px;
-  --fs-base: 15px;
-  --fs-lg: 17px;
-  --fs-xl: 22px;
-  --fs-2xl: 26px;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.8125rem;
+  --fs-md: 0.875rem;
+  --fs-base: 0.9375rem;
+  --fs-lg: 1.0625rem;
+  --fs-xl: 1.375rem;
+  --fs-2xl: 1.625rem;
   --sp-2: 2px;
   --sp-4: 4px;
   --sp-6: 6px;
@@ -150,6 +153,7 @@ body {
 }
 a { color: var(--accent); text-decoration: none; }
 a:hover { color: var(--accent-hover); text-decoration: underline; }
+::selection { background: var(--accent-soft); color: var(--fg); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--sp-20); }
 .icon { width: 15px; height: 15px; flex: 0 0 auto; }
@@ -199,15 +203,20 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
   border-radius: var(--rd-surface); box-shadow: var(--shadow-card);
   padding: var(--sp-24) var(--sp-32); margin: var(--sp-16) 0;
 }
+main > section.card:nth-of-type(n + 4) {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 20rem;
+}
 .card h2 { margin: 0 0 var(--sp-12); font-size: var(--fs-lg); line-height: 1.35; text-wrap: balance; }
 .card h3 { margin: var(--sp-16) 0 var(--sp-8); font-size: var(--fs-base); }
 .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: var(--sp-16); }
 .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: var(--sp-16); }
 .item-list { list-style: none; margin: 0; padding: 0; }
 .item-list li {
-  padding: var(--sp-10) 0; border-bottom: 1px solid var(--line);
+  padding: var(--sp-10) 0;
 }
-.item-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.item-list li:not(:last-child) { border-bottom: 1px solid var(--line); }
+.item-list li:last-child { padding-bottom: 0; }
 .item-title { font-weight: 600; font-size: var(--fs-base); overflow-wrap: anywhere; }
 .item-sub { font-size: var(--fs-sm); color: var(--muted); margin-top: var(--sp-4); display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
 .prose { font-size: 1rem; line-height: 1.85; }
@@ -263,7 +272,7 @@ table.data th, table.data td {
   border-bottom: 1px solid var(--line); padding: var(--sp-12);
   text-align: left; vertical-align: top;
 }
-table.data th { font-weight: 600; color: var(--muted); background: var(--surface-subtle); }
+table.data th { font-weight: 600; color: var(--muted); background: var(--surface-subtle); text-wrap: balance; }
 table.data td p { margin: 0 0 var(--sp-6); line-height: 1.6; }
 table.data td p:last-child { margin-bottom: 0; }
 table.data td .meta-row { margin-top: var(--sp-6); }
@@ -327,6 +336,18 @@ table.data td code {
 @media (pointer: coarse) {
   .btn { padding: var(--sp-8) var(--sp-12); min-height: 38px; }
   .jump-pills a { padding: var(--sp-6) var(--sp-10); min-height: 34px; display: inline-flex; align-items: center; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  table.data td details::details-content, .rss-address-mobile::details-content {
+    block-size: 0; overflow: clip;
+    transition-property: block-size, content-visibility;
+    transition-duration: 180ms;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+  table.data td details[open]::details-content, .rss-address-mobile[open]::details-content {
+    block-size: auto;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .btn { transition: none; }
@@ -401,6 +422,13 @@ table.data td code {
   transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
 }
 .icon-btn:hover { background: var(--surface-subtle); color: var(--fg); text-decoration: none; }
+.theme-icon-sun { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-icon-moon { display: none; }
+  :root:not([data-theme="light"]) .theme-icon-sun { display: inline; }
+}
+:root[data-theme="dark"] .theme-icon-moon { display: none; }
+:root[data-theme="dark"] .theme-icon-sun { display: inline; }
 .nav-rss { position: relative; }
 .nav-rss > summary { list-style: none; }
 .nav-rss > summary::-webkit-details-marker { display: none; }
@@ -451,6 +479,18 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
   .icon-btn { min-width: 30px; min-height: 36px; padding: var(--sp-4); }
   .footer-links a { display: inline-flex; align-items: center; min-height: 34px; }
 }
+@media (prefers-reduced-motion: no-preference) {
+  table.data td details::details-content, .rss-address-mobile::details-content {
+    block-size: 0; overflow: clip;
+    transition-property: block-size, content-visibility;
+    transition-duration: 180ms;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+  table.data td details[open]::details-content, .rss-address-mobile[open]::details-content {
+    block-size: auto;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .brand-link, .nav-links a, .icon-btn { transition: none; }
 }
@@ -500,7 +540,8 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
       </a>
       <button type="button" class="icon-btn theme-btn" id="theme-btn" aria-label="切换浅色或深色主题" title="切换浅色或深色主题">
         <svg class="icon" id="theme-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-          <path d="M13.5 10.2A5.5 5.5 0 0 1 5.8 2.5a5.5 5.5 0 1 0 7.7 7.7Z" stroke-linejoin="round"/>
+          <g class="theme-icon-moon"><path d="M13.5 10.2A5.5 5.5 0 0 1 5.8 2.5a5.5 5.5 0 1 0 7.7 7.7Z" stroke-linejoin="round"/></g>
+          <g class="theme-icon-sun"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" stroke-linecap="round"/></g>
         </svg>
       </button>
     </div>
@@ -563,9 +604,9 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
 </section>
 
 <section class="card"><h2>官方动态 RSS 订阅</h2><p style="margin:0 0 var(--sp-8);color:var(--muted);font-size:var(--fs-sm)">官网未提供 RSS，本站每日自动抓取并自建中英双语 RSS</p><div class="code-box"><span>中文 RSS</span><code id="rss-zh-xai_grok">https://free-llm-intel.aishort.top/feeds/llm-news-xai_grok.xml</code><button type="button" class="btn" data-copy-target="rss-zh-xai_grok">复制地址</button><a class="btn" href="../../feeds/llm-news-xai_grok.xml">打开 XML</a></div><div class="code-box"><span>英文 RSS</span><code id="rss-en-xai_grok">https://free-llm-intel.aishort.top/feeds/llm-news-xai_grok.en.xml</code><button type="button" class="btn" data-copy-target="rss-en-xai_grok">复制地址</button><a class="btn" href="../../feeds/llm-news-xai_grok.en.xml">打开 XML</a></div></section>
-<section class="card"><h2>最新官方动态与更新日志（共 119 篇，展示最近 30 篇）</h2><ul class="item-list"><li><div class="item-title"><a href="https://x.ai/news/grok-bot-accounting" target="_blank" rel="noopener noreferrer">使用 Grok Bot 建立会计团队</a></div><div class="item-sub"><span>2026-11-16</span> <span>Building an accounting team with Grok Bot</span> <a href="../../read.html?read=xai_grok/1475c8137851&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-bot-1-0" target="_blank" rel="noopener noreferrer">推出 Grok Bot 1.0</a></div><div class="item-sub"><span>2026-11-11</span> <span>Introducing Grok Bot 1.0</span> <a href="../../read.html?read=xai_grok/e31c17dbbe3f&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://x.ai/news/data-bot" target="_blank" rel="noopener noreferrer">用 Grok Bot 给每个团队配一位数据科学家</a></div><div class="item-sub"><span>2026-11-02</span> <span>Giving every team a data scientist with Grok Bot</span> <a href="../../read.html?read=xai_grok/de0a5e46e19e&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-bot-sales" target="_blank" rel="noopener noreferrer">您的下一个销售团队成员应该是 Grok Bot</a></div><div class="item-sub"><span>2026-10-27</span> <span>Your next sales teammate should be a Grok Bot</span> <a href="../../read.html?read=xai_grok/2cf69418651c&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://x.ai/news/partnernetworkannouncement" target="_blank" rel="noopener noreferrer">SpaceX Super Intelligence 合作伙伴网络正式推出</a></div><div class="item-sub"><span>2026-10-22</span> <span>Introducing the SpaceX Super Intelligence Partner Network</span> <a href="../../read.html?read=xai_grok/da5fa7cddb0b&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://x.ai/news/incident-sweep" target="_blank" rel="noopener noreferrer">用 Grok Bot 检测并响应线上事故</a></div><div class="item-sub"><span>2026-10-20</span> <span>Using Grok Bot to detect and respond to incidents</span> <a href="../../read.html?read=xai_grok/0de9428d3548&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-voice-3" target="_blank" rel="noopener noreferrer">推出 Grok Voice 3.0</a></div><div class="item-sub"><span>2026-10-14</span> <span>Introducing Grok Voice 3.0</span> <a href="../../read.html?read=xai_grok/12251940b3b4&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://x.ai/news/x-subscription" target="_blank" rel="noopener noreferrer">X 订阅简介</a></div><div class="item-sub"><span>2026-10-12</span> <span>Introducing The X Subscription</span> <a href="../../read.html?read=xai_grok/ec0714e7c8ff&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://x.ai/news/team-bots" target="_blank" rel="noopener noreferrer">团队机器人：共享人工智能队友，边工作边学习</a></div><div class="item-sub"><span>2026-09-28</span> <span>Team Bots: shared AI teammates that learn as they work</span> <a href="../../read.html?read=xai_grok/52b14ec01b86&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-bot-customer-support" target="_blank" rel="noopener noreferrer">SpaceXAI 如何用 Grok Bot 扩展客户支持</a></div><div class="item-sub"><span>2026-09-22</span> <span>How SpaceXSI is using Grok Bot to scale customer support</span> <a href="../../read.html?read=xai_grok/03d2992c5a1b&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-4-7" target="_blank" rel="noopener noreferrer">介绍 Grok 4.7</a></div><div class="item-sub"><span>2026-09-21</span> <span>Introducing Grok 4.7</span> <a href="../../read.html?read=xai_grok/39b901174b54&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://spacexsi.com/news#news-previous-title" target="_blank" rel="noopener noreferrer">以前的帖子。</a></div><div class="item-sub"><span>2026-09-21</span> <span>Previous posts.</span></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-voice-transcribe-2" target="_blank" rel="noopener noreferrer">介绍 Grok Voice Transcribe 2.0</a></div><div class="item-sub"><span>2026-09-18</span> <span>Introducing Grok Voice Transcribe 2.0</span> <a href="../../read.html?read=xai_grok/ce5508c16c0a&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://x.ai/news#d-2026-09-18-2" target="_blank" rel="noopener noreferrer">Grok 语音转录 2.0 简介</a></div><div class="item-sub"><span>2026-09-18</span></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-build-memory" target="_blank" rel="noopener noreferrer">Grok Build 的记忆功能</a></div><div class="item-sub"><span>2026-09-16</span> <span>Memory in Grok Build</span> <a href="../../read.html?read=xai_grok/e3779e8809a6&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-bot-procurement" target="_blank" rel="noopener noreferrer">放手让 Grok Bot 去做采购</a></div><div class="item-sub"><span>2026-09-04</span> <span>Setting Grok Bot loose on procurement</span> <a href="../../read.html?read=xai_grok/b0f85a5b0723&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://x.ai/news#d-2026-09-04-4" target="_blank" rel="noopener noreferrer">让 Grok Bot 放松采购</a></div><div class="item-sub"><span>2026-09-04</span></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-bot-for-enterprise" target="_blank" rel="noopener noreferrer">面向企业的 Grok Bot</a></div><div class="item-sub"><span>2026-09-03</span> <span>Grok Bot for Enterprise</span> <a href="../../read.html?read=xai_grok/eef9c9e362bd&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://x.ai/news/designing-grok-bot" target="_blank" rel="noopener noreferrer">为持久化智能体的世界设计 Grok Bot</a></div><div class="item-sub"><span>2026-09-03</span> <span>Designing Grok Bot for a world of persistent agents</span> <a href="../../read.html?read=xai_grok/c3a0d443767e&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://x.ai/news#d-2026-09-03-5" target="_blank" rel="noopener noreferrer">企业版 Grok 机器人</a></div><div class="item-sub"><span>2026-09-03</span></div></li><li><div class="item-title"><a href="https://x.ai/news/biosafety-at-the-frontier" target="_blank" rel="noopener noreferrer">前沿之下的生物安全</a></div><div class="item-sub"><span>2026-09-01</span> <span>Biosecurity at the frontier</span> <a href="../../read.html?read=xai_grok/d4276b2db901&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-bot-and-x" target="_blank" rel="noopener noreferrer">Grok Bot 现已打通 X</a></div><div class="item-sub"><span>2026-08-29</span> <span>Grok Bot now works with X</span> <a href="../../read.html?read=xai_grok/a39ebb9cbdf1&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-bot-more-plans" target="_blank" rel="noopener noreferrer">Grok Bot 现已纳入更多套餐</a></div><div class="item-sub"><span>2026-08-26</span> <span>Grok Bot is now included with more plans</span> <a href="../../read.html?read=xai_grok/a68f4a2bcd37&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-4-6-microsoft-foundry" target="_blank" rel="noopener noreferrer">Microsoft Foundry 上的 Grok 4.6</a></div><div class="item-sub"><span>2026-08-26</span> <span>Grok 4.6 on Microsoft Foundry</span> <a href="../../read.html?read=xai_grok/f13ed961c414&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://x.ai/news#d-2026-08-26-9" target="_blank" rel="noopener noreferrer">Grok Bot 现已包含在更多计划中</a></div><div class="item-sub"><span>2026-08-26</span></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-4-6-vertex-ai" target="_blank" rel="noopener noreferrer">Gemini Enterprise Agent Platform 上的 Grok 4.6</a></div><div class="item-sub"><span>2026-08-21</span> <span>Grok 4.6 on Gemini Enterprise Agent Platform</span> <a href="../../read.html?read=xai_grok/f2610a1bfd1f&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://x.ai/news#d-2026-08-21-11" target="_blank" rel="noopener noreferrer">亚马逊 Bedrock 上的 Grok 4.6</a></div><div class="item-sub"><span>2026-08-21</span></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-build-for-everyone" target="_blank" rel="noopener noreferrer">Grok Build 登陆网页与移动端</a></div><div class="item-sub"><span>2026-08-19</span> <span>Grok Build on web and mobile</span> <a href="../../read.html?read=xai_grok/3355d4417267&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-4-6-amazon-bedrock" target="_blank" rel="noopener noreferrer">Amazon Bedrock 上的 Grok 4.6</a></div><div class="item-sub"><span>2026-08-19</span> <span>Grok 4.6 on Amazon Bedrock</span> <a href="../../read.html?read=xai_grok/aacd3776a4d3&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://x.ai/news#d-2026-08-19-12" target="_blank" rel="noopener noreferrer">Grok 在网络和移动设备上构建</a></div><div class="item-sub"><span>2026-08-19</span></div></li></ul></section>
-<section class="card"><h2>第一方原厂模型发布记录（20 条）</h2><ul class="item-list"><li><div class="item-title"><a href="https://x.ai/news/grok-bot-1-0" target="_blank" rel="noopener noreferrer">推出 Grok Bot 1.0</a></div><div class="item-sub"><span>2026-11-11</span><span class="pill ok">Grok Bot 1.0</span></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-voice-3" target="_blank" rel="noopener noreferrer">推出 Grok Voice 3.0</a></div><div class="item-sub"><span>2026-10-14</span><span class="pill ok">Grok Voice 3.0</span></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-4-7" target="_blank" rel="noopener noreferrer">介绍 Grok 4.7</a></div><div class="item-sub"><span>2026-09-21</span><span class="pill ok">Grok 4.7</span></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-voice-transcribe-2" target="_blank" rel="noopener noreferrer">介绍 Grok Voice Transcribe 2.0</a></div><div class="item-sub"><span>2026-09-18</span><span class="pill ok">Grok Voice Transcribe 2.0</span></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-4-6" target="_blank" rel="noopener noreferrer">介绍 Grok 4.6</a></div><div class="item-sub"><span>2026-08-12</span><span class="pill ok">Grok 4.6</span></div></li><li><div class="item-title"><a href="https://x.ai/news#d-2026-07-31-18" target="_blank" rel="noopener noreferrer">隆重推出 Grok Voice Think Fast 2.0</a></div><div class="item-sub"><span>2026-07-31</span><span class="pill ok">Grok Voice</span></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-voice-think-fast-2" target="_blank" rel="noopener noreferrer">介绍 Grok Voice Think Fast 2.0</a></div><div class="item-sub"><span>2026-07-29</span><span class="pill ok">Grok Voice 2.0</span></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-4-5" target="_blank" rel="noopener noreferrer">介绍 Grok 4.5</a></div><div class="item-sub"><span>2026-07-16</span><span class="pill ok">Grok 4.5</span></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-imagine-video-1-5" target="_blank" rel="noopener noreferrer">Grok Imagine 视频 1.5</a></div><div class="item-sub"><span>2026-06-16</span><span class="pill ok">Grok Imagine Video 1.5</span></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-imagine-1-5" target="_blank" rel="noopener noreferrer">Grok Imagine 1.5 预览版</a></div><div class="item-sub"><span>2026-06-03</span><span class="pill ok">Grok Imagine 1.5 Preview</span></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-build-0-1" target="_blank" rel="noopener noreferrer">Grok Build 0.1 上线 API</a></div><div class="item-sub"><span>2026-05-29</span><span class="pill ok">Grok Build 0.1</span></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-voice-think-fast-1" target="_blank" rel="noopener noreferrer">推出 Grok Voice Think Fast 1.0</a></div><div class="item-sub"><span>2026-04-23</span><span class="pill ok">Grok Voice 1.0</span></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-4-1-fast" target="_blank" rel="noopener noreferrer">Grok 4.1 Fast 与 Agent Tools API</a></div><div class="item-sub"><span>2025-11-19</span><span class="pill ok">Grok 4.1 Fast</span></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-4-1" target="_blank" rel="noopener noreferrer">Grok 4.1</a></div><div class="item-sub"><span>2025-11-17</span><span class="pill ok">Grok 4.1</span></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-4-fast" target="_blank" rel="noopener noreferrer">Grok 4 Fast 推动高性价比智能的前沿</a></div><div class="item-sub"><span>2025-09-19</span><span class="pill ok">Grok 4 Fast</span></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-code-fast-1" target="_blank" rel="noopener noreferrer">推出 Grok Code Fast 1</a></div><div class="item-sub"><span>2025-08-28</span><span class="pill ok">Grok Code Fast 1</span></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-2" target="_blank" rel="noopener noreferrer">Grok-2 Beta 发布</a></div><div class="item-sub"><span>2024-08-13</span><span class="pill ok">Grok-2</span></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-1.5v" target="_blank" rel="noopener noreferrer">Grok-1.5 Vision 预览版</a></div><div class="item-sub"><span>2024-04-12</span><span class="pill ok">Grok-1.5 Vision Preview</span></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-1.5" target="_blank" rel="noopener noreferrer">发布 Grok-1.5</a></div><div class="item-sub"><span>2024-03-28</span><span class="pill ok">Grok-1.5</span></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-os" target="_blank" rel="noopener noreferrer">Grok-1 开放发布</a></div><div class="item-sub"><span>2024-03-17</span><span class="pill ok">Grok-1</span></div></li></ul></section>
-<section class="card"><h2>政策与免费额度历史异动（1 条）</h2><ul class="item-list"><li><div class="item-title">2026-10-17 · 新增最新旗舰模型 grok-4.7 及 grok-build-0.1，API 全线模型依然需充值使用，无免费层</div><ul class="diff-list"><li><code>free_models</code>：API 无免费模型层：grok-4.6（编码模型 Grok Build）、grok-4.5、grok-4.3、grok-4.20 系列（reasoning / non-reasoning / multi-agent，上下文最高 1M）均需充值；旧 grok-2/grok-beta 已退役 → API 无免费模型层：最新旗舰 grok-4.7（支持 Grok Build 智能体编码）、grok-build-0.1、grok-4.6、grok-4.5、grok-4.3、grok-4.20 系列（上下文最高 1M）均按 Token 计费需充值；旧 grok-2/grok-b…</li></ul></li></ul></section>
+<section class="card"><h2>最新官方动态与更新日志（共 119 篇，展示最近 30 篇）</h2><ul class="item-list" role="list"><li><div class="item-title"><a href="https://x.ai/news/grok-bot-accounting" target="_blank" rel="noopener noreferrer">使用 Grok Bot 建立会计团队</a></div><div class="item-sub"><span>2026-11-16</span> <span>Building an accounting team with Grok Bot</span> <a href="../../read.html?read=xai_grok/1475c8137851&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-bot-1-0" target="_blank" rel="noopener noreferrer">推出 Grok Bot 1.0</a></div><div class="item-sub"><span>2026-11-11</span> <span>Introducing Grok Bot 1.0</span> <a href="../../read.html?read=xai_grok/e31c17dbbe3f&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://x.ai/news/data-bot" target="_blank" rel="noopener noreferrer">用 Grok Bot 给每个团队配一位数据科学家</a></div><div class="item-sub"><span>2026-11-02</span> <span>Giving every team a data scientist with Grok Bot</span> <a href="../../read.html?read=xai_grok/de0a5e46e19e&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-bot-sales" target="_blank" rel="noopener noreferrer">您的下一个销售团队成员应该是 Grok Bot</a></div><div class="item-sub"><span>2026-10-27</span> <span>Your next sales teammate should be a Grok Bot</span> <a href="../../read.html?read=xai_grok/2cf69418651c&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://x.ai/news/partnernetworkannouncement" target="_blank" rel="noopener noreferrer">SpaceX Super Intelligence 合作伙伴网络正式推出</a></div><div class="item-sub"><span>2026-10-22</span> <span>Introducing the SpaceX Super Intelligence Partner Network</span> <a href="../../read.html?read=xai_grok/da5fa7cddb0b&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://x.ai/news/incident-sweep" target="_blank" rel="noopener noreferrer">用 Grok Bot 检测并响应线上事故</a></div><div class="item-sub"><span>2026-10-20</span> <span>Using Grok Bot to detect and respond to incidents</span> <a href="../../read.html?read=xai_grok/0de9428d3548&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-voice-3" target="_blank" rel="noopener noreferrer">推出 Grok Voice 3.0</a></div><div class="item-sub"><span>2026-10-14</span> <span>Introducing Grok Voice 3.0</span> <a href="../../read.html?read=xai_grok/12251940b3b4&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://x.ai/news/x-subscription" target="_blank" rel="noopener noreferrer">X 订阅简介</a></div><div class="item-sub"><span>2026-10-12</span> <span>Introducing The X Subscription</span> <a href="../../read.html?read=xai_grok/ec0714e7c8ff&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://x.ai/news/team-bots" target="_blank" rel="noopener noreferrer">团队机器人：共享人工智能队友，边工作边学习</a></div><div class="item-sub"><span>2026-09-28</span> <span>Team Bots: shared AI teammates that learn as they work</span> <a href="../../read.html?read=xai_grok/52b14ec01b86&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-bot-customer-support" target="_blank" rel="noopener noreferrer">SpaceXAI 如何用 Grok Bot 扩展客户支持</a></div><div class="item-sub"><span>2026-09-22</span> <span>How SpaceXSI is using Grok Bot to scale customer support</span> <a href="../../read.html?read=xai_grok/03d2992c5a1b&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-4-7" target="_blank" rel="noopener noreferrer">介绍 Grok 4.7</a></div><div class="item-sub"><span>2026-09-21</span> <span>Introducing Grok 4.7</span> <a href="../../read.html?read=xai_grok/39b901174b54&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://spacexsi.com/news#news-previous-title" target="_blank" rel="noopener noreferrer">以前的帖子。</a></div><div class="item-sub"><span>2026-09-21</span> <span>Previous posts.</span></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-voice-transcribe-2" target="_blank" rel="noopener noreferrer">介绍 Grok Voice Transcribe 2.0</a></div><div class="item-sub"><span>2026-09-18</span> <span>Introducing Grok Voice Transcribe 2.0</span> <a href="../../read.html?read=xai_grok/ce5508c16c0a&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://x.ai/news#d-2026-09-18-2" target="_blank" rel="noopener noreferrer">Grok 语音转录 2.0 简介</a></div><div class="item-sub"><span>2026-09-18</span></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-build-memory" target="_blank" rel="noopener noreferrer">Grok Build 的记忆功能</a></div><div class="item-sub"><span>2026-09-16</span> <span>Memory in Grok Build</span> <a href="../../read.html?read=xai_grok/e3779e8809a6&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-bot-procurement" target="_blank" rel="noopener noreferrer">放手让 Grok Bot 去做采购</a></div><div class="item-sub"><span>2026-09-04</span> <span>Setting Grok Bot loose on procurement</span> <a href="../../read.html?read=xai_grok/b0f85a5b0723&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://x.ai/news#d-2026-09-04-4" target="_blank" rel="noopener noreferrer">让 Grok Bot 放松采购</a></div><div class="item-sub"><span>2026-09-04</span></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-bot-for-enterprise" target="_blank" rel="noopener noreferrer">面向企业的 Grok Bot</a></div><div class="item-sub"><span>2026-09-03</span> <span>Grok Bot for Enterprise</span> <a href="../../read.html?read=xai_grok/eef9c9e362bd&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://x.ai/news/designing-grok-bot" target="_blank" rel="noopener noreferrer">为持久化智能体的世界设计 Grok Bot</a></div><div class="item-sub"><span>2026-09-03</span> <span>Designing Grok Bot for a world of persistent agents</span> <a href="../../read.html?read=xai_grok/c3a0d443767e&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://x.ai/news#d-2026-09-03-5" target="_blank" rel="noopener noreferrer">企业版 Grok 机器人</a></div><div class="item-sub"><span>2026-09-03</span></div></li><li><div class="item-title"><a href="https://x.ai/news/biosafety-at-the-frontier" target="_blank" rel="noopener noreferrer">前沿之下的生物安全</a></div><div class="item-sub"><span>2026-09-01</span> <span>Biosecurity at the frontier</span> <a href="../../read.html?read=xai_grok/d4276b2db901&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-bot-and-x" target="_blank" rel="noopener noreferrer">Grok Bot 现已打通 X</a></div><div class="item-sub"><span>2026-08-29</span> <span>Grok Bot now works with X</span> <a href="../../read.html?read=xai_grok/a39ebb9cbdf1&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-bot-more-plans" target="_blank" rel="noopener noreferrer">Grok Bot 现已纳入更多套餐</a></div><div class="item-sub"><span>2026-08-26</span> <span>Grok Bot is now included with more plans</span> <a href="../../read.html?read=xai_grok/a68f4a2bcd37&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-4-6-microsoft-foundry" target="_blank" rel="noopener noreferrer">Microsoft Foundry 上的 Grok 4.6</a></div><div class="item-sub"><span>2026-08-26</span> <span>Grok 4.6 on Microsoft Foundry</span> <a href="../../read.html?read=xai_grok/f13ed961c414&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://x.ai/news#d-2026-08-26-9" target="_blank" rel="noopener noreferrer">Grok Bot 现已包含在更多计划中</a></div><div class="item-sub"><span>2026-08-26</span></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-4-6-vertex-ai" target="_blank" rel="noopener noreferrer">Gemini Enterprise Agent Platform 上的 Grok 4.6</a></div><div class="item-sub"><span>2026-08-21</span> <span>Grok 4.6 on Gemini Enterprise Agent Platform</span> <a href="../../read.html?read=xai_grok/f2610a1bfd1f&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://x.ai/news#d-2026-08-21-11" target="_blank" rel="noopener noreferrer">亚马逊 Bedrock 上的 Grok 4.6</a></div><div class="item-sub"><span>2026-08-21</span></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-build-for-everyone" target="_blank" rel="noopener noreferrer">Grok Build 登陆网页与移动端</a></div><div class="item-sub"><span>2026-08-19</span> <span>Grok Build on web and mobile</span> <a href="../../read.html?read=xai_grok/3355d4417267&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-4-6-amazon-bedrock" target="_blank" rel="noopener noreferrer">Amazon Bedrock 上的 Grok 4.6</a></div><div class="item-sub"><span>2026-08-19</span> <span>Grok 4.6 on Amazon Bedrock</span> <a href="../../read.html?read=xai_grok/aacd3776a4d3&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://x.ai/news#d-2026-08-19-12" target="_blank" rel="noopener noreferrer">Grok 在网络和移动设备上构建</a></div><div class="item-sub"><span>2026-08-19</span></div></li></ul></section>
+<section class="card"><h2>第一方原厂模型发布记录（20 条）</h2><ul class="item-list" role="list"><li><div class="item-title"><a href="https://x.ai/news/grok-bot-1-0" target="_blank" rel="noopener noreferrer">推出 Grok Bot 1.0</a></div><div class="item-sub"><span>2026-11-11</span><span class="pill ok">Grok Bot 1.0</span></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-voice-3" target="_blank" rel="noopener noreferrer">推出 Grok Voice 3.0</a></div><div class="item-sub"><span>2026-10-14</span><span class="pill ok">Grok Voice 3.0</span></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-4-7" target="_blank" rel="noopener noreferrer">介绍 Grok 4.7</a></div><div class="item-sub"><span>2026-09-21</span><span class="pill ok">Grok 4.7</span></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-voice-transcribe-2" target="_blank" rel="noopener noreferrer">介绍 Grok Voice Transcribe 2.0</a></div><div class="item-sub"><span>2026-09-18</span><span class="pill ok">Grok Voice Transcribe 2.0</span></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-4-6" target="_blank" rel="noopener noreferrer">介绍 Grok 4.6</a></div><div class="item-sub"><span>2026-08-12</span><span class="pill ok">Grok 4.6</span></div></li><li><div class="item-title"><a href="https://x.ai/news#d-2026-07-31-18" target="_blank" rel="noopener noreferrer">隆重推出 Grok Voice Think Fast 2.0</a></div><div class="item-sub"><span>2026-07-31</span><span class="pill ok">Grok Voice</span></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-voice-think-fast-2" target="_blank" rel="noopener noreferrer">介绍 Grok Voice Think Fast 2.0</a></div><div class="item-sub"><span>2026-07-29</span><span class="pill ok">Grok Voice 2.0</span></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-4-5" target="_blank" rel="noopener noreferrer">介绍 Grok 4.5</a></div><div class="item-sub"><span>2026-07-16</span><span class="pill ok">Grok 4.5</span></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-imagine-video-1-5" target="_blank" rel="noopener noreferrer">Grok Imagine 视频 1.5</a></div><div class="item-sub"><span>2026-06-16</span><span class="pill ok">Grok Imagine Video 1.5</span></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-imagine-1-5" target="_blank" rel="noopener noreferrer">Grok Imagine 1.5 预览版</a></div><div class="item-sub"><span>2026-06-03</span><span class="pill ok">Grok Imagine 1.5 Preview</span></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-build-0-1" target="_blank" rel="noopener noreferrer">Grok Build 0.1 上线 API</a></div><div class="item-sub"><span>2026-05-29</span><span class="pill ok">Grok Build 0.1</span></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-voice-think-fast-1" target="_blank" rel="noopener noreferrer">推出 Grok Voice Think Fast 1.0</a></div><div class="item-sub"><span>2026-04-23</span><span class="pill ok">Grok Voice 1.0</span></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-4-1-fast" target="_blank" rel="noopener noreferrer">Grok 4.1 Fast 与 Agent Tools API</a></div><div class="item-sub"><span>2025-11-19</span><span class="pill ok">Grok 4.1 Fast</span></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-4-1" target="_blank" rel="noopener noreferrer">Grok 4.1</a></div><div class="item-sub"><span>2025-11-17</span><span class="pill ok">Grok 4.1</span></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-4-fast" target="_blank" rel="noopener noreferrer">Grok 4 Fast 推动高性价比智能的前沿</a></div><div class="item-sub"><span>2025-09-19</span><span class="pill ok">Grok 4 Fast</span></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-code-fast-1" target="_blank" rel="noopener noreferrer">推出 Grok Code Fast 1</a></div><div class="item-sub"><span>2025-08-28</span><span class="pill ok">Grok Code Fast 1</span></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-2" target="_blank" rel="noopener noreferrer">Grok-2 Beta 发布</a></div><div class="item-sub"><span>2024-08-13</span><span class="pill ok">Grok-2</span></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-1.5v" target="_blank" rel="noopener noreferrer">Grok-1.5 Vision 预览版</a></div><div class="item-sub"><span>2024-04-12</span><span class="pill ok">Grok-1.5 Vision Preview</span></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-1.5" target="_blank" rel="noopener noreferrer">发布 Grok-1.5</a></div><div class="item-sub"><span>2024-03-28</span><span class="pill ok">Grok-1.5</span></div></li><li><div class="item-title"><a href="https://x.ai/news/grok-os" target="_blank" rel="noopener noreferrer">Grok-1 开放发布</a></div><div class="item-sub"><span>2024-03-17</span><span class="pill ok">Grok-1</span></div></li></ul></section>
+<section class="card"><h2>政策与免费额度历史异动（1 条）</h2><ul class="item-list" role="list"><li><div class="item-title">2026-10-17 · 新增最新旗舰模型 grok-4.7 及 grok-build-0.1，API 全线模型依然需充值使用，无免费层</div><ul class="diff-list"><li><code>free_models</code>：API 无免费模型层：grok-4.6（编码模型 Grok Build）、grok-4.5、grok-4.3、grok-4.20 系列（reasoning / non-reasoning / multi-agent，上下文最高 1M）均需充值；旧 grok-2/grok-beta 已退役 → API 无免费模型层：最新旗舰 grok-4.7（支持 Grok Build 智能体编码）、grok-build-0.1、grok-4.6、grok-4.5、grok-4.3、grok-4.20 系列（上下文最高 1M）均按 Token 计费需充值；旧 grok-2/grok-b…</li></ul></li></ul></section>
 <section class="card"><h2>同分区厂商情报（国际大模型与推理平台）</h2><div class="jump-pills"><a href="../anthropic/">Anthropic Claude</a><a href="../openai/">OpenAI</a><a href="../google_gemini/">Google Gemini (Google AI Studio)</a><a href="../mistral/">Mistral AI</a><a href="../groq/">Groq Cloud (LPU 推理)</a><a href="../huggingface/">Hugging Face (Inference Providers)</a><a href="../openrouter/">OpenRouter (模型统一网关)</a><a href="../cloudflare_workers_ai/">Cloudflare Workers AI</a></div></section>
 
   <section class="cta-strip" aria-label="订阅与支持">
@@ -602,19 +643,14 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
 <script>
 (function(){
   var btn=document.getElementById('theme-btn');
-  var icon=document.getElementById('theme-icon');
-  var label=document.getElementById('theme-label');
   var media=window.matchMedia('(prefers-color-scheme: dark)');
   function sys(){return media.matches?'dark':'light';}
   function eff(){return document.documentElement.getAttribute('data-theme')||sys();}
   function paint(){
-    if(!btn||!icon)return;
+    if(!btn)return;
     var toDark=eff()==='light';
     btn.setAttribute('aria-label',toDark?'当前浅色主题，点击切换深色':'当前深色主题，点击切换浅色');
     btn.title=toDark?'切换深色主题':'切换浅色主题';
-    icon.innerHTML=toDark
-      ?'<path d="M13.5 10.2A5.5 5.5 0 0 1 5.8 2.5a5.5 5.5 0 1 0 7.7 7.7Z" stroke-linejoin="round"/>'
-      :'<circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" stroke-linecap="round"/>';
   }
   paint();
   if(btn){
@@ -632,51 +668,56 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
     applyTheme(e.newValue);paint();
   });
 })();
-document.addEventListener('click', function (e) {
-  var btn = e.target.closest('[data-copy-target],[data-copy-text],[data-copy-md]');
-  if (!btn) return;
-  var mdUrl = btn.getAttribute('data-copy-md');
-  if (mdUrl) {
-    var origLabel = btn.textContent;
-    fetch(mdUrl, { cache: 'no-cache' }).then(function (r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.text();
-    }).then(function (raw) {
-      var body = raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '');
-      copyText(body, function () {
-        btn.textContent = '已复制';
-        setTimeout(function () { btn.textContent = origLabel; }, 1500);
-      });
-    }).catch(function () {});
-    return;
+(function(){
+  var copyTimers=new WeakMap();
+  function flashCopied(btn,origLabel){
+    clearTimeout(copyTimers.get(btn));
+    btn.textContent='已复制';
+    copyTimers.set(btn,setTimeout(function(){btn.textContent=origLabel;},1500));
   }
-  var text = btn.getAttribute('data-copy-text') || '';
-  if (!text) {
-    var id = btn.getAttribute('data-copy-target');
-    var el = id && document.getElementById(id);
-    if (el) text = ('value' in el ? el.value : el.textContent) || '';
-  }
-  if (!text) return;
-  var orig = btn.textContent;
-  copyText(text, function () {
-    btn.textContent = '已复制';
-    setTimeout(function () { btn.textContent = orig; }, 1500);
-  });
-  function copyText(value, done) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(value).then(done, function () { fallback(value, done); });
-    } else {
-      fallback(value, done);
+  function copyText(value,done){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(value).then(done,function(){fallback(value,done);});
+    }else{
+      fallback(value,done);
     }
   }
-  function fallback(value, done) {
-    var a = document.createElement('textarea');
-    a.value = value; a.style.position = 'fixed'; a.style.opacity = '0';
-    document.body.appendChild(a); a.select();
-    try { document.execCommand('copy'); done(); } catch (err) {}
-    document.body.removeChild(a);
+  function fallback(value,done){
+    var prev=document.activeElement;
+    var a=document.createElement('textarea');
+    a.value=value;a.setAttribute('readonly','');
+    a.style.cssText='position:fixed;inset-block-start:0;opacity:0';
+    document.body.append(a);a.select();
+    try{if(document.execCommand('copy'))done();}catch(err){}
+    a.remove();
+    if(prev&&typeof prev.focus==='function')prev.focus({preventScroll:true});
   }
-});
+  document.addEventListener('click',function(e){
+    var btn=e.target.closest('[data-copy-target],[data-copy-text],[data-copy-md]');
+    if(!btn)return;
+    if(!btn.dataset.copyDefault)btn.dataset.copyDefault=btn.textContent;
+    var origLabel=btn.dataset.copyDefault;
+    var mdUrl=btn.getAttribute('data-copy-md');
+    if(mdUrl){
+      fetch(mdUrl,{cache:'no-cache'}).then(function(r){
+        if(!r.ok)throw new Error('HTTP '+r.status);
+        return r.text();
+      }).then(function(raw){
+        var body=raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/,'');
+        copyText(body,function(){flashCopied(btn,origLabel);});
+      }).catch(function(){});
+      return;
+    }
+    var text=btn.getAttribute('data-copy-text')||'';
+    if(!text){
+      var id=btn.getAttribute('data-copy-target');
+      var el=id&&document.getElementById(id);
+      if(el)text=('value' in el?el.value:el.textContent)||'';
+    }
+    if(!text)return;
+    copyText(text,function(){flashCopied(btn,origLabel);});
+  });
+})();
 </script>
 
 </body>

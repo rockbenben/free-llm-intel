@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<meta name="text-scale" content="scale">
 <meta id="theme-color-override" name="theme-color" content="#f6f7f9" media="not all">
 <script>function applyTheme(theme){var o=theme==='light'||theme==='dark';var m=document.querySelector('meta[name="color-scheme"]');if(m)m.content=o?theme:'light dark';var tc=document.getElementById('theme-color-override');if(tc){tc.content=theme==='dark'?'#0e1319':'#f6f7f9';tc.media=o?'all':'not all';}if(o)document.documentElement.setAttribute('data-theme',theme);else document.documentElement.removeAttribute('data-theme');}try{applyTheme(localStorage.getItem('fli-theme'));}catch(e){}</script>
 <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
@@ -31,6 +32,8 @@
 <style>
 :root {
   color-scheme: light dark;
+  accent-color: var(--accent);
+  interpolate-size: allow-keywords;
   --bg: #f6f7f9;
   --surface: #ffffff;
   --surface-subtle: #f1f4f7;
@@ -55,13 +58,13 @@
   --warn-bg: #fffbeb;
   --warn-fg: #92400e;
   --warn-line: #f59e0b;
-  --fs-xs: 12px;
-  --fs-sm: 13px;
-  --fs-md: 14px;
-  --fs-base: 15px;
-  --fs-lg: 17px;
-  --fs-xl: 22px;
-  --fs-2xl: 26px;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.8125rem;
+  --fs-md: 0.875rem;
+  --fs-base: 0.9375rem;
+  --fs-lg: 1.0625rem;
+  --fs-xl: 1.375rem;
+  --fs-2xl: 1.625rem;
   --sp-2: 2px;
   --sp-4: 4px;
   --sp-6: 6px;
@@ -150,6 +153,7 @@ body {
 }
 a { color: var(--accent); text-decoration: none; }
 a:hover { color: var(--accent-hover); text-decoration: underline; }
+::selection { background: var(--accent-soft); color: var(--fg); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--sp-20); }
 .icon { width: 15px; height: 15px; flex: 0 0 auto; }
@@ -199,15 +203,20 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
   border-radius: var(--rd-surface); box-shadow: var(--shadow-card);
   padding: var(--sp-24) var(--sp-32); margin: var(--sp-16) 0;
 }
+main > section.card:nth-of-type(n + 4) {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 20rem;
+}
 .card h2 { margin: 0 0 var(--sp-12); font-size: var(--fs-lg); line-height: 1.35; text-wrap: balance; }
 .card h3 { margin: var(--sp-16) 0 var(--sp-8); font-size: var(--fs-base); }
 .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: var(--sp-16); }
 .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: var(--sp-16); }
 .item-list { list-style: none; margin: 0; padding: 0; }
 .item-list li {
-  padding: var(--sp-10) 0; border-bottom: 1px solid var(--line);
+  padding: var(--sp-10) 0;
 }
-.item-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.item-list li:not(:last-child) { border-bottom: 1px solid var(--line); }
+.item-list li:last-child { padding-bottom: 0; }
 .item-title { font-weight: 600; font-size: var(--fs-base); overflow-wrap: anywhere; }
 .item-sub { font-size: var(--fs-sm); color: var(--muted); margin-top: var(--sp-4); display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
 .prose { font-size: 1rem; line-height: 1.85; }
@@ -263,7 +272,7 @@ table.data th, table.data td {
   border-bottom: 1px solid var(--line); padding: var(--sp-12);
   text-align: left; vertical-align: top;
 }
-table.data th { font-weight: 600; color: var(--muted); background: var(--surface-subtle); }
+table.data th { font-weight: 600; color: var(--muted); background: var(--surface-subtle); text-wrap: balance; }
 table.data td p { margin: 0 0 var(--sp-6); line-height: 1.6; }
 table.data td p:last-child { margin-bottom: 0; }
 table.data td .meta-row { margin-top: var(--sp-6); }
@@ -327,6 +336,18 @@ table.data td code {
 @media (pointer: coarse) {
   .btn { padding: var(--sp-8) var(--sp-12); min-height: 38px; }
   .jump-pills a { padding: var(--sp-6) var(--sp-10); min-height: 34px; display: inline-flex; align-items: center; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  table.data td details::details-content, .rss-address-mobile::details-content {
+    block-size: 0; overflow: clip;
+    transition-property: block-size, content-visibility;
+    transition-duration: 180ms;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+  table.data td details[open]::details-content, .rss-address-mobile[open]::details-content {
+    block-size: auto;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .btn { transition: none; }
@@ -401,6 +422,13 @@ table.data td code {
   transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
 }
 .icon-btn:hover { background: var(--surface-subtle); color: var(--fg); text-decoration: none; }
+.theme-icon-sun { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-icon-moon { display: none; }
+  :root:not([data-theme="light"]) .theme-icon-sun { display: inline; }
+}
+:root[data-theme="dark"] .theme-icon-moon { display: none; }
+:root[data-theme="dark"] .theme-icon-sun { display: inline; }
 .nav-rss { position: relative; }
 .nav-rss > summary { list-style: none; }
 .nav-rss > summary::-webkit-details-marker { display: none; }
@@ -451,6 +479,18 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
   .icon-btn { min-width: 30px; min-height: 36px; padding: var(--sp-4); }
   .footer-links a { display: inline-flex; align-items: center; min-height: 34px; }
 }
+@media (prefers-reduced-motion: no-preference) {
+  table.data td details::details-content, .rss-address-mobile::details-content {
+    block-size: 0; overflow: clip;
+    transition-property: block-size, content-visibility;
+    transition-duration: 180ms;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+  table.data td details[open]::details-content, .rss-address-mobile[open]::details-content {
+    block-size: auto;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .brand-link, .nav-links a, .icon-btn { transition: none; }
 }
@@ -500,7 +540,8 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
       </a>
       <button type="button" class="icon-btn theme-btn" id="theme-btn" aria-label="切换浅色或深色主题" title="切换浅色或深色主题">
         <svg class="icon" id="theme-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-          <path d="M13.5 10.2A5.5 5.5 0 0 1 5.8 2.5a5.5 5.5 0 1 0 7.7 7.7Z" stroke-linejoin="round"/>
+          <g class="theme-icon-moon"><path d="M13.5 10.2A5.5 5.5 0 0 1 5.8 2.5a5.5 5.5 0 1 0 7.7 7.7Z" stroke-linejoin="round"/></g>
+          <g class="theme-icon-sun"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" stroke-linecap="round"/></g>
         </svg>
       </button>
     </div>
@@ -563,9 +604,9 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
 </section>
 
 <section class="card"><h2>官方动态 RSS 订阅</h2><p style="margin:0 0 var(--sp-8);color:var(--muted);font-size:var(--fs-sm)">官网未提供 RSS，本站每日自动抓取并自建中英双语 RSS</p><div class="code-box"><span>中文 RSS</span><code id="rss-zh-ai21_labs">https://free-llm-intel.aishort.top/feeds/llm-news-ai21_labs.xml</code><button type="button" class="btn" data-copy-target="rss-zh-ai21_labs">复制地址</button><a class="btn" href="../../feeds/llm-news-ai21_labs.xml">打开 XML</a></div><div class="code-box"><span>英文 RSS</span><code id="rss-en-ai21_labs">https://free-llm-intel.aishort.top/feeds/llm-news-ai21_labs.en.xml</code><button type="button" class="btn" data-copy-target="rss-en-ai21_labs">复制地址</button><a class="btn" href="../../feeds/llm-news-ai21_labs.en.xml">打开 XML</a></div></section>
-<section class="card"><h2>最新官方动态与更新日志（共 80 篇，展示最近 30 篇）</h2><ul class="item-list"><li><div class="item-title"><a href="https://www.ai21.com/blog/frozen-dither-faster-rl-training/" target="_blank" rel="noopener noreferrer">初始化时的一个小推动即可恢复隐藏的 RL 更新</a></div><div class="item-sub"><span>2026-12-22</span> <span>One small nudge at initialization brings hidden RL updates back</span> <a href="../../read.html?read=ai21_labs/02e4c43838e8&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/stop-tuning-agents-by-hand-harness-optimizer/" target="_blank" rel="noopener noreferrer">2026 年，我们不再手动调优智能体，转而构建 Harness Optimizer</a></div><div class="item-sub"><span>2026-12-17</span> <span>2026 was the year we stopped hand-tuning agents and built a Harness Optimizer instead</span> <a href="../../read.html?read=ai21_labs/7d3f2f9589c3&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/real-world-use-cases-harness-optimizer/" target="_blank" rel="noopener noreferrer">Harness Optimizer 实战：六个真实场景</a></div><div class="item-sub"><span>2026-12-17</span> <span>The Harness Optimizer at work: Six real-world use cases</span> <a href="../../read.html?read=ai21_labs/ba5121e96b11&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/ai21-post-training-platform/" target="_blank" rel="noopener noreferrer">推出 AI21 Platform：面向前沿级专业智能的 AI21 Platform</a></div><div class="item-sub"><span>2026-12-16</span> <span>Announcing the AI21 Platform for frontier-level specialized intelligence</span> <a href="../../read.html?read=ai21_labs/bbca9f6ec523&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/hardening-nvidia-nemotron-against-over-reliance-risks/" target="_blank" rel="noopener noreferrer">加固 NVIDIA Nemotron，抵御过度依赖风险</a></div><div class="item-sub"><span>2026-12-01</span> <span>Hardening NVIDIA Nemotron Against Over-Reliance Risks</span> <a href="../../read.html?read=ai21_labs/95c00c97f876&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/teel-turbo-efficient-execution-library/" target="_blank" rel="noopener noreferrer">隆重推出 Teel – 面向 agent 的涡轮高效执行库（但不仅仅是）</a></div><div class="item-sub"><span>2026-11-05</span> <span>Introducing Teel – Turbo-Efficient Execution Library for Agents (but not only)</span> <a href="../../read.html?read=ai21_labs/d5d0e015992a&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/ai21-deel-case-study/" target="_blank" rel="noopener noreferrer">后训练案例研究：与 Deel 一起把全球薪资情报做到前沿级</a></div><div class="item-sub"><span>2026-11-04</span> <span>Post-training case study: Reaching frontier-level intelligence on global payroll with Deel</span> <a href="../../read.html?read=ai21_labs/bfbf4a3e2682&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/ai21-alice-case-study/" target="_blank" rel="noopener noreferrer">后训练案例研究：与 Alice 一起达到前沿级攻击韧性</a></div><div class="item-sub"><span>2026-11-02</span> <span>Post-training case study: Reaching frontier-level attack resilience with Alice</span> <a href="../../read.html?read=ai21_labs/0908dc5ad798&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/lift-bench-blog/" target="_blank" rel="noopener noreferrer">为什么我们在训练前先构建指令遵循基准</a></div><div class="item-sub"><span>2026-10-25</span> <span>Why we built a benchmark before training for instruction following</span> <a href="../../read.html?read=ai21_labs/af693a227995&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/gitlab-case-study/" target="_blank" rel="noopener noreferrer">我们如何将 GitLab Duo Code Review 的成本降低 98%</a></div><div class="item-sub"><span>2026-10-22</span> <span>How we cut GitLab Duo Code Review’s cost by 98%</span> <a href="../../read.html?read=ai21_labs/f75aae3f97b4&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/ai21-post-trains-nvidia-nemotron-35-super-vl/" target="_blank" rel="noopener noreferrer">与 NVIDIA、Gong、Deel 和 Alice 合作，后训练 Nemotron 3.5 Super</a></div><div class="item-sub"><span>2026-10-15</span> <span>AI21 Partners with Gong, Deel and Alice to Post-Train Specialized Models on NVIDIA Nemotron 3.5 Super VL</span> <a href="../../read.html?read=ai21_labs/7ffc57ec6213&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/evaluating-coding-agents-on-the-work-developers-actually-do/" target="_blank" rel="noopener noreferrer">隐藏的错配：在开发者真正做的工作上评估 coding agent</a></div><div class="item-sub"><span>2026-10-14</span> <span>The hidden mismatch: Evaluating coding agents on the work developers actually do</span> <a href="../../read.html?read=ai21_labs/f1ba608dd0b7&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/the-verifiability-litmus-test-for-agent-design/" target="_blank" rel="noopener noreferrer">智能体设计的可验证性试金石</a></div><div class="item-sub"><span>2026-10-06</span> <span>The verifiability litmus test for agent design</span> <a href="../../read.html?read=ai21_labs/143915e03be4&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/how-ai21-manages-its-gpu-fleet-with-kueue/" target="_blank" rel="noopener noreferrer">从人工协商到自动调度：AI21 如何用 Kueue 管理其 GPU 集群</a></div><div class="item-sub"><span>2026-10-04</span> <span>From manual negotiation to automated scheduling: How AI21 manages its GPU fleet with Kueue</span> <a href="../../read.html?read=ai21_labs/0dc8d5af333f&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/you-need-a-verifier/" target="_blank" rel="noopener noreferrer">你不需要前沿模型，你需要一个校验器</a></div><div class="item-sub"><span>2026-08-19</span> <span>You don’t need a frontier model. You need a verifier.</span> <a href="../../read.html?read=ai21_labs/2e0e01537270&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/better-and-cheaper-together-open-models-explore-frontier-models-patch/" target="_blank" rel="noopener noreferrer">更强也更省：开源模型探索，前沿模型收尾</a></div><div class="item-sub"><span>2026-07-15</span> <span>Better and cheaper together: Open models explore, frontier models patch</span> <a href="../../read.html?read=ai21_labs/d724599cbc4f&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/improving-best-of-n-with-budget-aware-execution-for-swe-agents/" target="_blank" rel="noopener noreferrer">用预算感知的执行策略改进 SWE Agent 的 Best-of-N</a></div><div class="item-sub"><span>2026-07-07</span> <span>Improving Best-of-N with Budget-Aware Execution for SWE Agents</span> <a href="../../read.html?read=ai21_labs/1f00b63e97e1&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/lp/blog/token-spend-isnt-going-down-you-need-more-than-naive-routing-to-manage-it-gated/" target="_blank" rel="noopener noreferrer">支出并没有下降。那现在怎么办？</a></div><div class="item-sub"><span>2026-06-30</span> <span>Token spend isn’t going down. You need more than naive routing to manage it</span> <a href="../../read.html?read=ai21_labs/2b9733c36944&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/spend-isnt-going-down-what-now/" target="_blank" rel="noopener noreferrer">token 开销降不下来？光靠简单路由管不住它</a></div><div class="item-sub"><span>2026-06-25</span> <span>Token spend isn’t going down. You need more than naive routing to manage it</span></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/merging-weak-agents-into-a-state-of-the-art-deep-researcher/" target="_blank" rel="noopener noreferrer">以小博大：把弱 agent 合并成最先进的 deep researcher</a></div><div class="item-sub"><span>2026-06-24</span> <span>Tipping the scales: Merging weak agents into a state-of-the-art deep researcher</span> <a href="../../read.html?read=ai21_labs/cdfbde121447&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/first-scale-then-enrich-how-the-right-execution-strategy-helped-us-reach-state-of-the-art-on-swe-rebench/" target="_blank" rel="noopener noreferrer">先扩展、后富化：正确的执行策略如何帮助我们在 SWE-rebench 上达到最先进水平</a></div><div class="item-sub"><span>2026-06-04</span> <span>First scale, then enrich: How the right execution strategy helped us reach state-of-the-art on SWE-rebench</span> <a href="../../read.html?read=ai21_labs/fa8d1f33af68&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/caching-in-agentic-llm-pipelines/" target="_blank" rel="noopener noreferrer">复现方差：Agentic LLM 管道中的缓存</a></div><div class="item-sub"><span>2026-05-13</span> <span>Reproducing Variance: Caching in Agentic LLM Pipelines</span> <a href="../../read.html?read=ai21_labs/9d4a2076e967&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/maestro-deep-research-agents/" target="_blank" rel="noopener noreferrer">AI21 如何借助 Maestro 在深度研究基准上达到 SOTA 而不超预算</a></div><div class="item-sub"><span>2026-04-28</span> <span>Reaching SOTA Performance Without Breaking the Bank</span> <a href="../../read.html?read=ai21_labs/d430b9e8c712&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/gold-like-answers-benchmarks/" target="_blank" rel="noopener noreferrer">「金样」答案暴露了编码基准中 LLM 评审的偏差</a></div><div class="item-sub"><span>2026-04-14</span> <span>All that glitters: When “gold-like” answers mask functional failures on coding agent benchmarks</span> <a href="../../read.html?read=ai21_labs/9b8c626fe1af&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/ai-system-requirements/" target="_blank" rel="noopener noreferrer">Claude Code 不足以构建 AI 系统：工程化&quot;潜意识&quot;</a></div><div class="item-sub"><span>2026-04-05</span> <span>Engineering the subconscious: Why Claude Code isn’t enough to build AI systems</span> <a href="../../read.html?read=ai21_labs/51576461d429&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/vllm-cuda-integer-overflow/" target="_blank" rel="noopener noreferrer">一次 32 位溢出如何腐蚀了 vLLM 的 CUDA kernel</a></div><div class="item-sub"><span>2026-03-25</span> <span>Stride and prejudice: How a 32-bit overflow corrupted a CUDA kernel (and stayed hidden for weeks)</span> <a href="../../read.html?read=ai21_labs/b6821af41245&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/mind-the-gap/" target="_blank" rel="noopener noreferrer">注意差距：区分 demo agent 与生产系统</a></div><div class="item-sub"><span>2026-03-17</span> <span>Mind the gap: What separates demo agents from production systems</span> <a href="../../read.html?read=ai21_labs/212764ae5dee&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/enterprise-ai-deployments/" target="_blank" rel="noopener noreferrer">企业 AI 部署到底卡在哪里</a></div><div class="item-sub"><span>2026-03-10</span> <span>Where enterprise AI deployments actually get stuck</span> <a href="../../read.html?read=ai21_labs/66b9a827d7a0&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/modular-intelligence-agent-orchestration/" target="_blank" rel="noopener noreferrer">Modular 智能：一种面向 agent 编排的类人模型</a></div><div class="item-sub"><span>2026-02-26</span> <span>Modular intelligence: a human-like model for agent orchestration</span> <a href="../../read.html?read=ai21_labs/ffae1f0cd49f&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/padding-minimization-efficiency/" target="_blank" rel="noopener noreferrer">与模型无关的 padding 最小化：减少 LLM 训练浪费</a></div><div class="item-sub"><span>2026-02-11</span> <span>Reducing LLM training waste with model-agnostic padding minimization</span> <a href="../../read.html?read=ai21_labs/3aa379ed4302&amp;lang=zh">阅读全文</a></div></li></ul></section>
-<section class="card"><h2>第一方原厂模型发布记录（2 条）</h2><ul class="item-list"><li><div class="item-title"><a href="https://www.ai21.com/blog/introducing-jamba2/" target="_blank" rel="noopener noreferrer">推出 Jamba2：面向企业可靠性与效率的开源模型家族</a></div><div class="item-sub"><span>2026-01-08</span><span class="pill ok">Jamba2</span></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/introducing-jamba-reasoning-3b/" target="_blank" rel="noopener noreferrer">推出 Jamba Reasoning 3B：小模型，大可能</a></div><div class="item-sub"><span>2025-10-08</span><span class="pill ok">Jamba Reasoning 3B</span></div></li></ul></section>
-<section class="card"><h2>政策与免费额度历史异动（2 条）</h2><ul class="item-list"><li><div class="item-title">2026-12-23 · 本次核查：旧 Jamba API 已于 2026-08-09 下线；旧定价页试用宣传不能证明新平台可调用免费 API。</div><ul class="diff-list"><li><code>free_quota</code>：$10 免费试用额度 → 旧定价页仍显示 $10/7 天试用，但对应 Jamba API 已下线；新平台免费额度未核实。</li><li><code>validity</code>：7 天有效 → 旧 Jamba API 2026-08-09 下线；新平台权益待核。</li><li><code>free_models</code>：Jamba Mini —— $10 试用额度（7 天有效），标准费率 $0.2/1M 输入、$0.4/1M 输出、Jamba Large —— $10 试用额度（7 天有效），标准费率 $2/1M 输入、$8/1M 输出 → 无可核实的 Studio 免费推理端点；Jamba API 已下线。</li></ul></li><li><div class="item-title">2026-12-10 · 官方定价页显示提供 7 天内有效的 $10 免费试用额度，无需信用卡，可用于 Jamba Mini 与 Jamba Large 模型。</div><ul class="diff-list"><li><code>free_quota</code>：原 AI21 Studio 的 $10／7 天 Jamba API 试用已失效。 → $10 免费试用额度</li><li><code>validity</code>：对应的 Jamba API 已于 2026 年 8 月 9 日下线 → 7 天有效</li><li><code>free_models</code>：无可核实的 Studio 免费模型层。AI21 已下线其托管的 Jamba API。 → Jamba Mini —— $10 试用额度（7 天有效），标准费率 $0.2/1M 输入、$0.4/1M 输出、Jamba Large —— $10 试用额度（7 天有效），标准费率 $2/1M 输入、$8/1M 输出</li><li><code>notes</code>：AI21 Maestro API 和 File Library 同日下线。官方定价页仍提到免卡试用，但未说明可用端点及额度。 → 注册无需绑定信用卡。</li></ul></li></ul></section>
+<section class="card"><h2>最新官方动态与更新日志（共 80 篇，展示最近 30 篇）</h2><ul class="item-list" role="list"><li><div class="item-title"><a href="https://www.ai21.com/blog/frozen-dither-faster-rl-training/" target="_blank" rel="noopener noreferrer">初始化时的一个小推动即可恢复隐藏的 RL 更新</a></div><div class="item-sub"><span>2026-12-22</span> <span>One small nudge at initialization brings hidden RL updates back</span> <a href="../../read.html?read=ai21_labs/02e4c43838e8&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/stop-tuning-agents-by-hand-harness-optimizer/" target="_blank" rel="noopener noreferrer">2026 年，我们不再手动调优智能体，转而构建 Harness Optimizer</a></div><div class="item-sub"><span>2026-12-17</span> <span>2026 was the year we stopped hand-tuning agents and built a Harness Optimizer instead</span> <a href="../../read.html?read=ai21_labs/7d3f2f9589c3&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/real-world-use-cases-harness-optimizer/" target="_blank" rel="noopener noreferrer">Harness Optimizer 实战：六个真实场景</a></div><div class="item-sub"><span>2026-12-17</span> <span>The Harness Optimizer at work: Six real-world use cases</span> <a href="../../read.html?read=ai21_labs/ba5121e96b11&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/ai21-post-training-platform/" target="_blank" rel="noopener noreferrer">推出 AI21 Platform：面向前沿级专业智能的 AI21 Platform</a></div><div class="item-sub"><span>2026-12-16</span> <span>Announcing the AI21 Platform for frontier-level specialized intelligence</span> <a href="../../read.html?read=ai21_labs/bbca9f6ec523&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/hardening-nvidia-nemotron-against-over-reliance-risks/" target="_blank" rel="noopener noreferrer">加固 NVIDIA Nemotron，抵御过度依赖风险</a></div><div class="item-sub"><span>2026-12-01</span> <span>Hardening NVIDIA Nemotron Against Over-Reliance Risks</span> <a href="../../read.html?read=ai21_labs/95c00c97f876&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/teel-turbo-efficient-execution-library/" target="_blank" rel="noopener noreferrer">隆重推出 Teel – 面向 agent 的涡轮高效执行库（但不仅仅是）</a></div><div class="item-sub"><span>2026-11-05</span> <span>Introducing Teel – Turbo-Efficient Execution Library for Agents (but not only)</span> <a href="../../read.html?read=ai21_labs/d5d0e015992a&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/ai21-deel-case-study/" target="_blank" rel="noopener noreferrer">后训练案例研究：与 Deel 一起把全球薪资情报做到前沿级</a></div><div class="item-sub"><span>2026-11-04</span> <span>Post-training case study: Reaching frontier-level intelligence on global payroll with Deel</span> <a href="../../read.html?read=ai21_labs/bfbf4a3e2682&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/ai21-alice-case-study/" target="_blank" rel="noopener noreferrer">后训练案例研究：与 Alice 一起达到前沿级攻击韧性</a></div><div class="item-sub"><span>2026-11-02</span> <span>Post-training case study: Reaching frontier-level attack resilience with Alice</span> <a href="../../read.html?read=ai21_labs/0908dc5ad798&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/lift-bench-blog/" target="_blank" rel="noopener noreferrer">为什么我们在训练前先构建指令遵循基准</a></div><div class="item-sub"><span>2026-10-25</span> <span>Why we built a benchmark before training for instruction following</span> <a href="../../read.html?read=ai21_labs/af693a227995&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/gitlab-case-study/" target="_blank" rel="noopener noreferrer">我们如何将 GitLab Duo Code Review 的成本降低 98%</a></div><div class="item-sub"><span>2026-10-22</span> <span>How we cut GitLab Duo Code Review’s cost by 98%</span> <a href="../../read.html?read=ai21_labs/f75aae3f97b4&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/ai21-post-trains-nvidia-nemotron-35-super-vl/" target="_blank" rel="noopener noreferrer">与 NVIDIA、Gong、Deel 和 Alice 合作，后训练 Nemotron 3.5 Super</a></div><div class="item-sub"><span>2026-10-15</span> <span>AI21 Partners with Gong, Deel and Alice to Post-Train Specialized Models on NVIDIA Nemotron 3.5 Super VL</span> <a href="../../read.html?read=ai21_labs/7ffc57ec6213&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/evaluating-coding-agents-on-the-work-developers-actually-do/" target="_blank" rel="noopener noreferrer">隐藏的错配：在开发者真正做的工作上评估 coding agent</a></div><div class="item-sub"><span>2026-10-14</span> <span>The hidden mismatch: Evaluating coding agents on the work developers actually do</span> <a href="../../read.html?read=ai21_labs/f1ba608dd0b7&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/the-verifiability-litmus-test-for-agent-design/" target="_blank" rel="noopener noreferrer">智能体设计的可验证性试金石</a></div><div class="item-sub"><span>2026-10-06</span> <span>The verifiability litmus test for agent design</span> <a href="../../read.html?read=ai21_labs/143915e03be4&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/how-ai21-manages-its-gpu-fleet-with-kueue/" target="_blank" rel="noopener noreferrer">从人工协商到自动调度：AI21 如何用 Kueue 管理其 GPU 集群</a></div><div class="item-sub"><span>2026-10-04</span> <span>From manual negotiation to automated scheduling: How AI21 manages its GPU fleet with Kueue</span> <a href="../../read.html?read=ai21_labs/0dc8d5af333f&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/you-need-a-verifier/" target="_blank" rel="noopener noreferrer">你不需要前沿模型，你需要一个校验器</a></div><div class="item-sub"><span>2026-08-19</span> <span>You don’t need a frontier model. You need a verifier.</span> <a href="../../read.html?read=ai21_labs/2e0e01537270&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/better-and-cheaper-together-open-models-explore-frontier-models-patch/" target="_blank" rel="noopener noreferrer">更强也更省：开源模型探索，前沿模型收尾</a></div><div class="item-sub"><span>2026-07-15</span> <span>Better and cheaper together: Open models explore, frontier models patch</span> <a href="../../read.html?read=ai21_labs/d724599cbc4f&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/improving-best-of-n-with-budget-aware-execution-for-swe-agents/" target="_blank" rel="noopener noreferrer">用预算感知的执行策略改进 SWE Agent 的 Best-of-N</a></div><div class="item-sub"><span>2026-07-07</span> <span>Improving Best-of-N with Budget-Aware Execution for SWE Agents</span> <a href="../../read.html?read=ai21_labs/1f00b63e97e1&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/lp/blog/token-spend-isnt-going-down-you-need-more-than-naive-routing-to-manage-it-gated/" target="_blank" rel="noopener noreferrer">支出并没有下降。那现在怎么办？</a></div><div class="item-sub"><span>2026-06-30</span> <span>Token spend isn’t going down. You need more than naive routing to manage it</span> <a href="../../read.html?read=ai21_labs/2b9733c36944&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/spend-isnt-going-down-what-now/" target="_blank" rel="noopener noreferrer">token 开销降不下来？光靠简单路由管不住它</a></div><div class="item-sub"><span>2026-06-25</span> <span>Token spend isn’t going down. You need more than naive routing to manage it</span></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/merging-weak-agents-into-a-state-of-the-art-deep-researcher/" target="_blank" rel="noopener noreferrer">以小博大：把弱 agent 合并成最先进的 deep researcher</a></div><div class="item-sub"><span>2026-06-24</span> <span>Tipping the scales: Merging weak agents into a state-of-the-art deep researcher</span> <a href="../../read.html?read=ai21_labs/cdfbde121447&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/first-scale-then-enrich-how-the-right-execution-strategy-helped-us-reach-state-of-the-art-on-swe-rebench/" target="_blank" rel="noopener noreferrer">先扩展、后富化：正确的执行策略如何帮助我们在 SWE-rebench 上达到最先进水平</a></div><div class="item-sub"><span>2026-06-04</span> <span>First scale, then enrich: How the right execution strategy helped us reach state-of-the-art on SWE-rebench</span> <a href="../../read.html?read=ai21_labs/fa8d1f33af68&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/caching-in-agentic-llm-pipelines/" target="_blank" rel="noopener noreferrer">复现方差：Agentic LLM 管道中的缓存</a></div><div class="item-sub"><span>2026-05-13</span> <span>Reproducing Variance: Caching in Agentic LLM Pipelines</span> <a href="../../read.html?read=ai21_labs/9d4a2076e967&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/maestro-deep-research-agents/" target="_blank" rel="noopener noreferrer">AI21 如何借助 Maestro 在深度研究基准上达到 SOTA 而不超预算</a></div><div class="item-sub"><span>2026-04-28</span> <span>Reaching SOTA Performance Without Breaking the Bank</span> <a href="../../read.html?read=ai21_labs/d430b9e8c712&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/gold-like-answers-benchmarks/" target="_blank" rel="noopener noreferrer">「金样」答案暴露了编码基准中 LLM 评审的偏差</a></div><div class="item-sub"><span>2026-04-14</span> <span>All that glitters: When “gold-like” answers mask functional failures on coding agent benchmarks</span> <a href="../../read.html?read=ai21_labs/9b8c626fe1af&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/ai-system-requirements/" target="_blank" rel="noopener noreferrer">Claude Code 不足以构建 AI 系统：工程化&quot;潜意识&quot;</a></div><div class="item-sub"><span>2026-04-05</span> <span>Engineering the subconscious: Why Claude Code isn’t enough to build AI systems</span> <a href="../../read.html?read=ai21_labs/51576461d429&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/vllm-cuda-integer-overflow/" target="_blank" rel="noopener noreferrer">一次 32 位溢出如何腐蚀了 vLLM 的 CUDA kernel</a></div><div class="item-sub"><span>2026-03-25</span> <span>Stride and prejudice: How a 32-bit overflow corrupted a CUDA kernel (and stayed hidden for weeks)</span> <a href="../../read.html?read=ai21_labs/b6821af41245&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/mind-the-gap/" target="_blank" rel="noopener noreferrer">注意差距：区分 demo agent 与生产系统</a></div><div class="item-sub"><span>2026-03-17</span> <span>Mind the gap: What separates demo agents from production systems</span> <a href="../../read.html?read=ai21_labs/212764ae5dee&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/enterprise-ai-deployments/" target="_blank" rel="noopener noreferrer">企业 AI 部署到底卡在哪里</a></div><div class="item-sub"><span>2026-03-10</span> <span>Where enterprise AI deployments actually get stuck</span> <a href="../../read.html?read=ai21_labs/66b9a827d7a0&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/modular-intelligence-agent-orchestration/" target="_blank" rel="noopener noreferrer">Modular 智能：一种面向 agent 编排的类人模型</a></div><div class="item-sub"><span>2026-02-26</span> <span>Modular intelligence: a human-like model for agent orchestration</span> <a href="../../read.html?read=ai21_labs/ffae1f0cd49f&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/padding-minimization-efficiency/" target="_blank" rel="noopener noreferrer">与模型无关的 padding 最小化：减少 LLM 训练浪费</a></div><div class="item-sub"><span>2026-02-11</span> <span>Reducing LLM training waste with model-agnostic padding minimization</span> <a href="../../read.html?read=ai21_labs/3aa379ed4302&amp;lang=zh">阅读全文</a></div></li></ul></section>
+<section class="card"><h2>第一方原厂模型发布记录（2 条）</h2><ul class="item-list" role="list"><li><div class="item-title"><a href="https://www.ai21.com/blog/introducing-jamba2/" target="_blank" rel="noopener noreferrer">推出 Jamba2：面向企业可靠性与效率的开源模型家族</a></div><div class="item-sub"><span>2026-01-08</span><span class="pill ok">Jamba2</span></div></li><li><div class="item-title"><a href="https://www.ai21.com/blog/introducing-jamba-reasoning-3b/" target="_blank" rel="noopener noreferrer">推出 Jamba Reasoning 3B：小模型，大可能</a></div><div class="item-sub"><span>2025-10-08</span><span class="pill ok">Jamba Reasoning 3B</span></div></li></ul></section>
+<section class="card"><h2>政策与免费额度历史异动（2 条）</h2><ul class="item-list" role="list"><li><div class="item-title">2026-12-23 · 本次核查：旧 Jamba API 已于 2026-08-09 下线；旧定价页试用宣传不能证明新平台可调用免费 API。</div><ul class="diff-list"><li><code>free_quota</code>：$10 免费试用额度 → 旧定价页仍显示 $10/7 天试用，但对应 Jamba API 已下线；新平台免费额度未核实。</li><li><code>validity</code>：7 天有效 → 旧 Jamba API 2026-08-09 下线；新平台权益待核。</li><li><code>free_models</code>：Jamba Mini —— $10 试用额度（7 天有效），标准费率 $0.2/1M 输入、$0.4/1M 输出、Jamba Large —— $10 试用额度（7 天有效），标准费率 $2/1M 输入、$8/1M 输出 → 无可核实的 Studio 免费推理端点；Jamba API 已下线。</li></ul></li><li><div class="item-title">2026-12-10 · 官方定价页显示提供 7 天内有效的 $10 免费试用额度，无需信用卡，可用于 Jamba Mini 与 Jamba Large 模型。</div><ul class="diff-list"><li><code>free_quota</code>：原 AI21 Studio 的 $10／7 天 Jamba API 试用已失效。 → $10 免费试用额度</li><li><code>validity</code>：对应的 Jamba API 已于 2026 年 8 月 9 日下线 → 7 天有效</li><li><code>free_models</code>：无可核实的 Studio 免费模型层。AI21 已下线其托管的 Jamba API。 → Jamba Mini —— $10 试用额度（7 天有效），标准费率 $0.2/1M 输入、$0.4/1M 输出、Jamba Large —— $10 试用额度（7 天有效），标准费率 $2/1M 输入、$8/1M 输出</li><li><code>notes</code>：AI21 Maestro API 和 File Library 同日下线。官方定价页仍提到免卡试用，但未说明可用端点及额度。 → 注册无需绑定信用卡。</li></ul></li></ul></section>
 <section class="card"><h2>同分区厂商情报（国际大模型与推理平台）</h2><div class="jump-pills"><a href="../anthropic/">Anthropic Claude</a><a href="../openai/">OpenAI</a><a href="../google_gemini/">Google Gemini (Google AI Studio)</a><a href="../xai_grok/">xAI Grok</a><a href="../mistral/">Mistral AI</a><a href="../groq/">Groq Cloud (LPU 推理)</a><a href="../huggingface/">Hugging Face (Inference Providers)</a><a href="../openrouter/">OpenRouter (模型统一网关)</a></div></section>
 
   <section class="cta-strip" aria-label="订阅与支持">
@@ -602,19 +643,14 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
 <script>
 (function(){
   var btn=document.getElementById('theme-btn');
-  var icon=document.getElementById('theme-icon');
-  var label=document.getElementById('theme-label');
   var media=window.matchMedia('(prefers-color-scheme: dark)');
   function sys(){return media.matches?'dark':'light';}
   function eff(){return document.documentElement.getAttribute('data-theme')||sys();}
   function paint(){
-    if(!btn||!icon)return;
+    if(!btn)return;
     var toDark=eff()==='light';
     btn.setAttribute('aria-label',toDark?'当前浅色主题，点击切换深色':'当前深色主题，点击切换浅色');
     btn.title=toDark?'切换深色主题':'切换浅色主题';
-    icon.innerHTML=toDark
-      ?'<path d="M13.5 10.2A5.5 5.5 0 0 1 5.8 2.5a5.5 5.5 0 1 0 7.7 7.7Z" stroke-linejoin="round"/>'
-      :'<circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" stroke-linecap="round"/>';
   }
   paint();
   if(btn){
@@ -632,51 +668,56 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
     applyTheme(e.newValue);paint();
   });
 })();
-document.addEventListener('click', function (e) {
-  var btn = e.target.closest('[data-copy-target],[data-copy-text],[data-copy-md]');
-  if (!btn) return;
-  var mdUrl = btn.getAttribute('data-copy-md');
-  if (mdUrl) {
-    var origLabel = btn.textContent;
-    fetch(mdUrl, { cache: 'no-cache' }).then(function (r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.text();
-    }).then(function (raw) {
-      var body = raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '');
-      copyText(body, function () {
-        btn.textContent = '已复制';
-        setTimeout(function () { btn.textContent = origLabel; }, 1500);
-      });
-    }).catch(function () {});
-    return;
+(function(){
+  var copyTimers=new WeakMap();
+  function flashCopied(btn,origLabel){
+    clearTimeout(copyTimers.get(btn));
+    btn.textContent='已复制';
+    copyTimers.set(btn,setTimeout(function(){btn.textContent=origLabel;},1500));
   }
-  var text = btn.getAttribute('data-copy-text') || '';
-  if (!text) {
-    var id = btn.getAttribute('data-copy-target');
-    var el = id && document.getElementById(id);
-    if (el) text = ('value' in el ? el.value : el.textContent) || '';
-  }
-  if (!text) return;
-  var orig = btn.textContent;
-  copyText(text, function () {
-    btn.textContent = '已复制';
-    setTimeout(function () { btn.textContent = orig; }, 1500);
-  });
-  function copyText(value, done) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(value).then(done, function () { fallback(value, done); });
-    } else {
-      fallback(value, done);
+  function copyText(value,done){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(value).then(done,function(){fallback(value,done);});
+    }else{
+      fallback(value,done);
     }
   }
-  function fallback(value, done) {
-    var a = document.createElement('textarea');
-    a.value = value; a.style.position = 'fixed'; a.style.opacity = '0';
-    document.body.appendChild(a); a.select();
-    try { document.execCommand('copy'); done(); } catch (err) {}
-    document.body.removeChild(a);
+  function fallback(value,done){
+    var prev=document.activeElement;
+    var a=document.createElement('textarea');
+    a.value=value;a.setAttribute('readonly','');
+    a.style.cssText='position:fixed;inset-block-start:0;opacity:0';
+    document.body.append(a);a.select();
+    try{if(document.execCommand('copy'))done();}catch(err){}
+    a.remove();
+    if(prev&&typeof prev.focus==='function')prev.focus({preventScroll:true});
   }
-});
+  document.addEventListener('click',function(e){
+    var btn=e.target.closest('[data-copy-target],[data-copy-text],[data-copy-md]');
+    if(!btn)return;
+    if(!btn.dataset.copyDefault)btn.dataset.copyDefault=btn.textContent;
+    var origLabel=btn.dataset.copyDefault;
+    var mdUrl=btn.getAttribute('data-copy-md');
+    if(mdUrl){
+      fetch(mdUrl,{cache:'no-cache'}).then(function(r){
+        if(!r.ok)throw new Error('HTTP '+r.status);
+        return r.text();
+      }).then(function(raw){
+        var body=raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/,'');
+        copyText(body,function(){flashCopied(btn,origLabel);});
+      }).catch(function(){});
+      return;
+    }
+    var text=btn.getAttribute('data-copy-text')||'';
+    if(!text){
+      var id=btn.getAttribute('data-copy-target');
+      var el=id&&document.getElementById(id);
+      if(el)text=('value' in el?el.value:el.textContent)||'';
+    }
+    if(!text)return;
+    copyText(text,function(){flashCopied(btn,origLabel);});
+  });
+})();
 </script>
 
 </body>

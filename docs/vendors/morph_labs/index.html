@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<meta name="text-scale" content="scale">
 <meta id="theme-color-override" name="theme-color" content="#f6f7f9" media="not all">
 <script>function applyTheme(theme){var o=theme==='light'||theme==='dark';var m=document.querySelector('meta[name="color-scheme"]');if(m)m.content=o?theme:'light dark';var tc=document.getElementById('theme-color-override');if(tc){tc.content=theme==='dark'?'#0e1319':'#f6f7f9';tc.media=o?'all':'not all';}if(o)document.documentElement.setAttribute('data-theme',theme);else document.documentElement.removeAttribute('data-theme');}try{applyTheme(localStorage.getItem('fli-theme'));}catch(e){}</script>
 <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
@@ -31,6 +32,8 @@
 <style>
 :root {
   color-scheme: light dark;
+  accent-color: var(--accent);
+  interpolate-size: allow-keywords;
   --bg: #f6f7f9;
   --surface: #ffffff;
   --surface-subtle: #f1f4f7;
@@ -55,13 +58,13 @@
   --warn-bg: #fffbeb;
   --warn-fg: #92400e;
   --warn-line: #f59e0b;
-  --fs-xs: 12px;
-  --fs-sm: 13px;
-  --fs-md: 14px;
-  --fs-base: 15px;
-  --fs-lg: 17px;
-  --fs-xl: 22px;
-  --fs-2xl: 26px;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.8125rem;
+  --fs-md: 0.875rem;
+  --fs-base: 0.9375rem;
+  --fs-lg: 1.0625rem;
+  --fs-xl: 1.375rem;
+  --fs-2xl: 1.625rem;
   --sp-2: 2px;
   --sp-4: 4px;
   --sp-6: 6px;
@@ -150,6 +153,7 @@ body {
 }
 a { color: var(--accent); text-decoration: none; }
 a:hover { color: var(--accent-hover); text-decoration: underline; }
+::selection { background: var(--accent-soft); color: var(--fg); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--sp-20); }
 .icon { width: 15px; height: 15px; flex: 0 0 auto; }
@@ -199,15 +203,20 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
   border-radius: var(--rd-surface); box-shadow: var(--shadow-card);
   padding: var(--sp-24) var(--sp-32); margin: var(--sp-16) 0;
 }
+main > section.card:nth-of-type(n + 4) {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 20rem;
+}
 .card h2 { margin: 0 0 var(--sp-12); font-size: var(--fs-lg); line-height: 1.35; text-wrap: balance; }
 .card h3 { margin: var(--sp-16) 0 var(--sp-8); font-size: var(--fs-base); }
 .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: var(--sp-16); }
 .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: var(--sp-16); }
 .item-list { list-style: none; margin: 0; padding: 0; }
 .item-list li {
-  padding: var(--sp-10) 0; border-bottom: 1px solid var(--line);
+  padding: var(--sp-10) 0;
 }
-.item-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.item-list li:not(:last-child) { border-bottom: 1px solid var(--line); }
+.item-list li:last-child { padding-bottom: 0; }
 .item-title { font-weight: 600; font-size: var(--fs-base); overflow-wrap: anywhere; }
 .item-sub { font-size: var(--fs-sm); color: var(--muted); margin-top: var(--sp-4); display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
 .prose { font-size: 1rem; line-height: 1.85; }
@@ -263,7 +272,7 @@ table.data th, table.data td {
   border-bottom: 1px solid var(--line); padding: var(--sp-12);
   text-align: left; vertical-align: top;
 }
-table.data th { font-weight: 600; color: var(--muted); background: var(--surface-subtle); }
+table.data th { font-weight: 600; color: var(--muted); background: var(--surface-subtle); text-wrap: balance; }
 table.data td p { margin: 0 0 var(--sp-6); line-height: 1.6; }
 table.data td p:last-child { margin-bottom: 0; }
 table.data td .meta-row { margin-top: var(--sp-6); }
@@ -327,6 +336,18 @@ table.data td code {
 @media (pointer: coarse) {
   .btn { padding: var(--sp-8) var(--sp-12); min-height: 38px; }
   .jump-pills a { padding: var(--sp-6) var(--sp-10); min-height: 34px; display: inline-flex; align-items: center; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  table.data td details::details-content, .rss-address-mobile::details-content {
+    block-size: 0; overflow: clip;
+    transition-property: block-size, content-visibility;
+    transition-duration: 180ms;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+  table.data td details[open]::details-content, .rss-address-mobile[open]::details-content {
+    block-size: auto;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .btn { transition: none; }
@@ -401,6 +422,13 @@ table.data td code {
   transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
 }
 .icon-btn:hover { background: var(--surface-subtle); color: var(--fg); text-decoration: none; }
+.theme-icon-sun { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-icon-moon { display: none; }
+  :root:not([data-theme="light"]) .theme-icon-sun { display: inline; }
+}
+:root[data-theme="dark"] .theme-icon-moon { display: none; }
+:root[data-theme="dark"] .theme-icon-sun { display: inline; }
 .nav-rss { position: relative; }
 .nav-rss > summary { list-style: none; }
 .nav-rss > summary::-webkit-details-marker { display: none; }
@@ -451,6 +479,18 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
   .icon-btn { min-width: 30px; min-height: 36px; padding: var(--sp-4); }
   .footer-links a { display: inline-flex; align-items: center; min-height: 34px; }
 }
+@media (prefers-reduced-motion: no-preference) {
+  table.data td details::details-content, .rss-address-mobile::details-content {
+    block-size: 0; overflow: clip;
+    transition-property: block-size, content-visibility;
+    transition-duration: 180ms;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+  table.data td details[open]::details-content, .rss-address-mobile[open]::details-content {
+    block-size: auto;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .brand-link, .nav-links a, .icon-btn { transition: none; }
 }
@@ -500,7 +540,8 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
       </a>
       <button type="button" class="icon-btn theme-btn" id="theme-btn" aria-label="切换浅色或深色主题" title="切换浅色或深色主题">
         <svg class="icon" id="theme-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-          <path d="M13.5 10.2A5.5 5.5 0 0 1 5.8 2.5a5.5 5.5 0 1 0 7.7 7.7Z" stroke-linejoin="round"/>
+          <g class="theme-icon-moon"><path d="M13.5 10.2A5.5 5.5 0 0 1 5.8 2.5a5.5 5.5 0 1 0 7.7 7.7Z" stroke-linejoin="round"/></g>
+          <g class="theme-icon-sun"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" stroke-linecap="round"/></g>
         </svg>
       </button>
     </div>
@@ -565,7 +606,7 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
 
 
 
-<section class="card"><h2>政策与免费额度历史异动（7 条）</h2><ul class="item-list"><li><div class="item-title">2026-12-06 · 首页新增 Amazon Ergo Abliterated 托管模型 morph-ergo-abliterated（$2.00 输入 / $0.06 缓存 / $6.00 输出每 1M，需审批），并在首页下线了 DeepSeek V4.1 Flash 的详细说明；免费额度与限速的定价页本次被 Vercel 安全校验拦截，无法核实，因此未改动。</div><ul class="diff-list"><li><code>free_models</code>：托管开源模型（OpenAI 兼容）：morph-ergo（Amazon Ergo，1.1T MoE、55B 激活、1M 上下文，推理不可关闭；$1.00 输入 / $0.03 缓存 / $3.00 输出每 1M）、morph-kimik31（Kimi K3.1 Pro，1M 上下文）、morph-kimik3-abliterated（Kimi K3.1 Pro Abliterated，1M，标注 Gated 需申请）、morph-glm53-744b（GLM-5.3 744B，1M）、morph-glm53flash（GLM-5.3-Flash，1M）、morph-dsv41flash、morph-dsv41flash-1017、morph-dsv41flash-abliterated（DeepSeek V4.1 Flash，1M，其中 Abliterated 标注 Gated 需申请） —— 免费层 每月 200 次请求（200 req free every month，按月重置）；另有 Ultra 订阅 $200/月不限量 Kimi K3.1 与 DeepSeek V4.1 Flash、专用 API：Fast Apply morph-v3-fast（$0.80 输入 / $1.20 输出每 1M，262K）、morph-v3-large（$0.90 输入 / $1.90 输出每 1M，262K）、WarpGrep morph-warp-grep-v2（$0.80/100K，Pro 1M）、Compact morph-compact（$0.20 输入 / $0.50 输出每 1M，1M）、System One reflex（$0.042 输入 / $0.002 cached 每 1M，64K）、Router morph-router（$0.005/次）、语音转文字 morph-transcribe（$4.00 输入 / $0.00 输出每 1M，1 小时音频；音频按输入 token 计费，每音频小时 45,000 token，输出免费）、实时流式 morph-transcribe-live（$4.40 输入 / $0.00 输出每 1M，实时；音频按输入 token 计费，每音频小时 45,000 token） —— 均按量单独计价，无独立的每月免费算力额度 → 托管开源模型（OpenAI 兼容）：morph-ergo（Amazon Ergo，1.1T MoE、55B 激活、1M 上下文，推理不可关闭；$1.00 输入 / $0.03 缓存 / $3.00 输出每 1M）、morph-ergo-abliterated（Amazon Ergo Abliterated，共享 B300 集群上的 rank-2 LoRA；$2.00 输入 / $0.06 缓存 / $6.00 输出每 1M，Abliterated 需审批）、morph-kimik31（Kimi K3.1 Pro，1M 上下文）、morph-kimik3-abliterated（Kimi K3.1 Pro Abliterated，1M，标注 Gated 需申请）、morph-glm53-744b（GLM-5.3 744B，1M）、morph-glm53flash（GLM-5.3-Flash，1M）、morph-dsv41flash、morph-dsv41flash-1017、morph-dsv41flash-abliterated（DeepSeek V4.1 Flash，1M，其中 Abliterated 标注 Gated 需申请） —— 免费层 每月 200 次请求（200 req free every month，按月重置）；另有 Ultra 订阅 $200/月不限量（“Unlimited. $200/mo.”）、专用 API：Fast Apply morph-v3-fast（$0.80 输入 / $1.20 输出每 1M，262K）、morph-v3-large（$0.90 输入 / $1.90 输出每 1M，262K）、WarpGrep morph-warp-grep-v2（$0.80/100K，Pro 1M）、Compact morph-compact（$0.20 输入 / $0.50 输出每 1M，1M）、System One reflex（$0.042 输入 / $0.002 cached 每 1M，64K）、Router morph-router（$0.005/次）、语音转文字 morph-transcribe（$4.00 输入 / $0.00 输出每 1M，1 小时音频；音频按输入 token 计费，每音频小时 45,000 token，输出免费）、实时流式 morph-transcribe-live（$4.40 输入 / $0.00 输出每 1M，实时；音频按输入 token 计费，每音频小时 45,000 token） —— 均按量单独计价，无独立的每月免费算力额度</li></ul></li><li><div class="item-title">2026-12-03 · 官网首页新增托管开源模型 Amazon Ergo（`morph-ergo`，1.1T MoE / 55B 激活 / 1M 上下文，$1.00 输入、$0.03 缓存、$3.00 输出每 1M）；免费层 200 次/月与充值规则本次未能从定价页核实，维持原档案。</div><ul class="diff-list"><li><code>free_models</code>：托管开源模型（OpenAI 兼容）：morph-kimik31（Kimi K3.1 Pro，1M 上下文）、morph-kimik3-abliterated（Kimi K3.1 Pro Abliterated，1M，标注 Gated 需申请）、morph-glm53-744b（GLM-5.3 744B，1M）、morph-glm53flash（GLM-5.3-Flash，1M）、morph-dsv41flash、morph-dsv41flash-1017、morph-dsv41flash-abliterated（DeepSeek V4.1 Flash，1M，其中 Abliterated 标注 Gated 需申请） —— 免费层 每月 200 次请求（200 req free every month，按月重置）；另有 Ultra 订阅 $200/月不限量 Kimi K3.1 与 DeepSeek V4.1 Flash、专用 API：Fast Apply morph-v3-fast（$0.80 输入 / $1.20 输出每 1M，262K）、morph-v3-large（$0.90 输入 / $1.90 输出每 1M，262K）、WarpGrep morph-warp-grep-v2（$0.80/100K，Pro 1M）、Compact morph-compact（$0.20 输入 / $0.50 输出每 1M，1M）、System One reflex（$0.042 输入 / $0.002 cached 每 1M，64K）、Router morph-router（$0.005/次）、语音转文字 morph-transcribe（$4.00 输入 / $0.00 输出每 1M，1 小时音频；音频按输入 token 计费，每音频小时 45,000 token，输出免费）、实时流式 morph-transcribe-live（$4.40 输入 / $0.00 输出每 1M，实时；音频按输入 token 计费，每音频小时 45,000 token） —— 均按量单独计价，无独立的每月免费算力额度 → 托管开源模型（OpenAI 兼容）：morph-ergo（Amazon Ergo，1.1T MoE、55B 激活、1M 上下文，推理不可关闭；$1.00 输入 / $0.03 缓存 / $3.00 输出每 1M）、morph-kimik31（Kimi K3.1 Pro，1M 上下文）、morph-kimik3-abliterated（Kimi K3.1 Pro Abliterated，1M，标注 Gated 需申请）、morph-glm53-744b（GLM-5.3 744B，1M）、morph-glm53flash（GLM-5.3-Flash，1M）、morph-dsv41flash、morph-dsv41flash-1017、morph-dsv41flash-abliterated（DeepSeek V4.1 Flash，1M，其中 Abliterated 标注 Gated 需申请） —— 免费层 每月 200 次请求（200 req free every month，按月重置）；另有 Ultra 订阅 $200/月不限量 Kimi K3.1 与 DeepSeek V4.1 Flash、专用 API：Fast Apply morph-v3-fast（$0.80 输入 / $1.20 输出每 1M，262K）、morph-v3-large（$0.90 输入 / $1.90 输出每 1M，262K）、WarpGrep morph-warp-grep-v2（$0.80/100K，Pro 1M）、Compact morph-compact（$0.20 输入 / $0.50 输出每 1M，1M）、System One reflex（$0.042 输入 / $0.002 cached 每 1M，64K）、Router morph-router（$0.005/次）、语音转文字 morph-transcribe（$4.00 输入 / $0.00 输出每 1M，1 小时音频；音频按输入 token 计费，每音频小时 45,000 token，输出免费）、实时流式 morph-transcribe-live（$4.40 输入 / $0.00 输出每 1M，实时；音频按输入 token 计费，每音频小时 45,000 token） —— 均按量单独计价，无独立的每月免费算力额度</li></ul></li><li><div class="item-title">2026-11-30 · 官方定价页新增语音转文字专用 API：`morph-transcribe` 与 `morph-transcribe-live`（按音频小时折算 45,000 输入 token 计费、输出免费）；免费层每月 200 次请求、$10 起充值和首充送 $5 均未变。</div><ul class="diff-list"><li><code>free_models</code>：托管开源模型（OpenAI 兼容）：morph-kimik31（Kimi K3.1 Pro，1M 上下文）、morph-kimik3-abliterated（Kimi K3.1 Pro Abliterated，1M，标注 Gated 需申请）、morph-glm53-744b（GLM-5.3 744B，1M）、morph-glm53flash（GLM-5.3-Flash，1M）、morph-dsv41flash / morph-dsv41flash-1017 / morph-dsv41flash-abliterated（DeepSeek V4.1 Flash，1M，其中 Abliterated 标注 Gated 需申请） —— 免费层 每月 200 次请求（200 req free every month，按月重置）；另有 Ultra 订阅 $200/月不限量 Kimi K3.1 与 DeepSeek V4.1 Flash、专用 API：Fast Apply morph-v3-fast（$0.80 输入 / $1.20 输出每 1M，262K）、morph-v3-large（$0.90/$1.90 每 1M，262K）、WarpGrep morph-warp-grep-v2（$0.80/100K，Pro 1M）、Compact morph-compact（$0.20/$0.50 每 1M，1M）、System One reflex（$0.042 输入 / $0.002 cached 每 1M，64K）、Router morph-router（$0.005/次） —— 均按量单独计价，无独立的每月免费算力额度 → 托管开源模型（OpenAI 兼容）：morph-kimik31（Kimi K3.1 Pro，1M 上下文）、morph-kimik3-abliterated（Kimi K3.1 Pro Abliterated，1M，标注 Gated 需申请）、morph-glm53-744b（GLM-5.3 744B，1M）、morph-glm53flash（GLM-5.3-Flash，1M）、morph-dsv41flash、morph-dsv41flash-1017、morph-dsv41flash-abliterated（DeepSeek V4.1 Flash，1M，其中 Abliterated 标注 Gated 需申请） —— 免费层 每月 200 次请求（200 req free every month，按月重置）；另有 Ultra 订阅 $200/月不限量 Kimi K3.1 与 DeepSeek V4.1 Flash、专用 API：Fast Apply morph-v3-fast（$0.80 输入 / $1.20 输出每 1M，262K）、morph-v3-large（$0.90 输入 / $1.90 输出每 1M，262K）、WarpGrep morph-warp-grep-v2（$0.80/100K，Pro 1M）、Compact morph-compact（$0.20 输入 / $0.50 输出每 1M，1M）、System One reflex（$0.042 输入 / $0.002 cached 每 1M，64K）、Router morph-router（$0.005/次）、语音转文字 morph-transcribe（$4.00 输入 / $0.00 输出每 1M，1 小时音频；音频按输入 token 计费，每音频小时 45,000 token，输出免费）、实时流式 morph-transcribe-live（$4.40 输入 / $0.00 输出每 1M，实时；音频按输入 token 计费，每音频小时 45,000 token） —— 均按量单独计价，无独立的每月免费算力额度</li></ul></li><li><div class="item-title">2026-11-27 · 开源模型列表新增 Kimi K3.1 Pro Abliterated（需申请审批），纳入统一的每月 200 次免费请求池。</div><ul class="diff-list"><li><code>free_models</code>：托管开源模型（OpenAI 兼容）：morph-kimik31（Kimi K3.1 Pro，1M 上下文）、morph-glm53-744b（GLM-5.3 744B，1M）、morph-glm53flash（GLM-5.3-Flash，1M）、morph-dsv41flash / morph-dsv41flash-1017 / morph-dsv41flash-abliterated（DeepSeek V4.1 Flash，1M，其中 Abliterated 标注 Gated 需申请） —— 免费层 每月 200 次请求（200 req free every month，按月重置）；另有 Ultra 订阅 $200/月不限量 Kimi K3.1 与 DeepSeek V4.1 Flash、专用 API：Fast Apply morph-v3-fast（$0.80 输入 / $1.20 输出每 1M，262K）、morph-v3-large（$0.90/$1.90 每 1M，262K）、WarpGrep morph-warp-grep-v2（$0.80/100K，Pro 1M）、Compact morph-compact（$0.20/$0.50 每 1M，1M）、System One reflex（$0.042 输入 / $0.002 cached 每 1M，64K）、Router morph-router（$0.005/次） —— 均按量单独计价，无独立的每月免费算力额度 → 托管开源模型（OpenAI 兼容）：morph-kimik31（Kimi K3.1 Pro，1M 上下文）、morph-kimik3-abliterated（Kimi K3.1 Pro Abliterated，1M，标注 Gated 需申请）、morph-glm53-744b（GLM-5.3 744B，1M）、morph-glm53flash（GLM-5.3-Flash，1M）、morph-dsv41flash / morph-dsv41flash-1017 / morph-dsv41flash-abliterated（DeepSeek V4.1 Flash，1M，其中 Abliterated 标注 Gated 需申请） —— 免费层 每月 200 次请求（200 req free every month，按月重置）；另有 Ultra 订阅 $200/月不限量 Kimi K3.1 与 DeepSeek V4.1 Flash、专用 API：Fast Apply morph-v3-fast（$0.80 输入 / $1.20 输出每 1M，262K）、morph-v3-large（$0.90/$1.90 每 1M，262K）、WarpGrep morph-warp-grep-v2（$0.80/100K，Pro 1M）、Compact morph-compact（$0.20/$0.50 每 1M，1M）、System One reflex（$0.042 输入 / $0.002 cached 每 1M，64K）、Router morph-router（$0.005/次） —— 均按量单独计价，无独立的每月免费算力额度</li></ul></li><li><div class="item-title">2026-11-17 · 免费层「每月 200 次请求」与首充送 $5 未变，但托管模型阵容已更新（Kimi K3 → Kimi K3.1、新增 GLM-5.3-Flash 与多个 DeepSeek V4.1 Flash 变体，页面不再列出 Qwen/MiniMax），并新增 $200/月不限量 Kimi K3.1 与 DeepSeek V4.1 Flash 的 Ultra 订阅。</div><ul class="diff-list"><li><code>free_models</code>：OpenAI 兼容端点（api.morphllm.com/v1）：morph-v3-fast、morph-v3-large 及托管 Kimi K3、GLM-5.3、DeepSeek V4/V4.1 Flash、Qwen、MiniMax 等开源模型 —— 免费层 每月 200 次请求（200 req f… → 托管开源模型（OpenAI 兼容）：morph-kimik31（Kimi K3.1 Pro，1M 上下文）、morph-glm53-744b（GLM-5.3 744B，1M）、morph-glm53flash（GLM-5.3-Flash，1M）、morph-dsv41flash / morph-ds…</li></ul></li><li><div class="item-title">2026-11-09 · 初创企业扶持额度（Startup Credits）由最高 $5K 调整为最高 $1K</div><ul class="diff-list"><li><code>promotions</code>：面向 AI 编程与智能体场景优化推理延迟，兼容 OpenAI SDK；新用户首次充值送 $5（First top-up +$5 free）；另有面向初创公司的 Startup Credits（Up to $5K in API credits for startups）。 → 面向 AI 编程与智能体场景优化推理延迟，兼容 OpenAI SDK；新用户首次充值送 $5（First top-up +$5 free）；另有面向初创公司的 Startup Credits（Up to $1K in API credits for startups）。</li></ul></li><li><div class="item-title">2026-09-27 · 官方定价页显示免费层仅为“每月 200 次请求”，$10 是付费充值起步价、新用户首次充值额外送 $5，并无随 WarpGrep/Glance 工具附带的“每月 $10 免费算力额度”。</div><ul class="diff-list"><li><code>free_quota</code>：免费层 每月 200 次请求 + WarpGrep/Glance 等工具附带 每月 $10 算力额度（官方定价页），邮箱注册取 Key，按月重置 → 免费层 每月 200 次请求（官方定价页 “200 req free every month”），邮箱注册取 Key、按月重置；付费为按量充值 $10 起（From $10），新用户 首次充值额外送 $5（First top-up +$5 free）——并无随工具附带的每月 $10 免费算力额度</li><li><code>free_models</code>：OpenAI 兼容端点（api.morphllm.com/v1）：morph-v3-fast、morph-v3-large 及托管 Qwen 3.5 397B、MiniMax M2.7、DeepSeek V4 Flash 等 —— 免费层 每月 200 次请求、WarpGrep/Glance 等工具 … → OpenAI 兼容端点（api.morphllm.com/v1）：morph-v3-fast、morph-v3-large 及托管 Kimi K3、GLM-5.3、DeepSeek V4/V4.1 Flash、Qwen、MiniMax 等开源模型 —— 免费层 每月 200 次请求（200 req f…</li><li><code>tier_caveats</code>：免费层 每月仅 200 次请求（按月重置），批量 / 高频使用不够；另有随 WarpGrep / Glance 等工具附带的 $10/月算力额度，不开工具拿不到 → 免费层 每月仅 200 次请求（按月重置），批量 / 高频使用不够、$10 是付费充值的起步价（From $10），仅新用户首次充值额外送 $5（First top-up +$5 free）；旧“随 WarpGrep/Glance 工具附带每月 $10 免费算力额度”的说法与官方定价页不符</li><li><code>promotions</code>：面向 AI 编程与智能体场景优化推理延迟；兼容 OpenAI SDK。 → 面向 AI 编程与智能体场景优化推理延迟，兼容 OpenAI SDK；新用户首次充值送 $5（First top-up +$5 free）；另有面向初创公司的 Startup Credits（Up to $5K in API credits for startups）。</li></ul></li></ul></section>
+<section class="card"><h2>政策与免费额度历史异动（7 条）</h2><ul class="item-list" role="list"><li><div class="item-title">2026-12-06 · 首页新增 Amazon Ergo Abliterated 托管模型 morph-ergo-abliterated（$2.00 输入 / $0.06 缓存 / $6.00 输出每 1M，需审批），并在首页下线了 DeepSeek V4.1 Flash 的详细说明；免费额度与限速的定价页本次被 Vercel 安全校验拦截，无法核实，因此未改动。</div><ul class="diff-list"><li><code>free_models</code>：托管开源模型（OpenAI 兼容）：morph-ergo（Amazon Ergo，1.1T MoE、55B 激活、1M 上下文，推理不可关闭；$1.00 输入 / $0.03 缓存 / $3.00 输出每 1M）、morph-kimik31（Kimi K3.1 Pro，1M 上下文）、morph-kimik3-abliterated（Kimi K3.1 Pro Abliterated，1M，标注 Gated 需申请）、morph-glm53-744b（GLM-5.3 744B，1M）、morph-glm53flash（GLM-5.3-Flash，1M）、morph-dsv41flash、morph-dsv41flash-1017、morph-dsv41flash-abliterated（DeepSeek V4.1 Flash，1M，其中 Abliterated 标注 Gated 需申请） —— 免费层 每月 200 次请求（200 req free every month，按月重置）；另有 Ultra 订阅 $200/月不限量 Kimi K3.1 与 DeepSeek V4.1 Flash、专用 API：Fast Apply morph-v3-fast（$0.80 输入 / $1.20 输出每 1M，262K）、morph-v3-large（$0.90 输入 / $1.90 输出每 1M，262K）、WarpGrep morph-warp-grep-v2（$0.80/100K，Pro 1M）、Compact morph-compact（$0.20 输入 / $0.50 输出每 1M，1M）、System One reflex（$0.042 输入 / $0.002 cached 每 1M，64K）、Router morph-router（$0.005/次）、语音转文字 morph-transcribe（$4.00 输入 / $0.00 输出每 1M，1 小时音频；音频按输入 token 计费，每音频小时 45,000 token，输出免费）、实时流式 morph-transcribe-live（$4.40 输入 / $0.00 输出每 1M，实时；音频按输入 token 计费，每音频小时 45,000 token） —— 均按量单独计价，无独立的每月免费算力额度 → 托管开源模型（OpenAI 兼容）：morph-ergo（Amazon Ergo，1.1T MoE、55B 激活、1M 上下文，推理不可关闭；$1.00 输入 / $0.03 缓存 / $3.00 输出每 1M）、morph-ergo-abliterated（Amazon Ergo Abliterated，共享 B300 集群上的 rank-2 LoRA；$2.00 输入 / $0.06 缓存 / $6.00 输出每 1M，Abliterated 需审批）、morph-kimik31（Kimi K3.1 Pro，1M 上下文）、morph-kimik3-abliterated（Kimi K3.1 Pro Abliterated，1M，标注 Gated 需申请）、morph-glm53-744b（GLM-5.3 744B，1M）、morph-glm53flash（GLM-5.3-Flash，1M）、morph-dsv41flash、morph-dsv41flash-1017、morph-dsv41flash-abliterated（DeepSeek V4.1 Flash，1M，其中 Abliterated 标注 Gated 需申请） —— 免费层 每月 200 次请求（200 req free every month，按月重置）；另有 Ultra 订阅 $200/月不限量（“Unlimited. $200/mo.”）、专用 API：Fast Apply morph-v3-fast（$0.80 输入 / $1.20 输出每 1M，262K）、morph-v3-large（$0.90 输入 / $1.90 输出每 1M，262K）、WarpGrep morph-warp-grep-v2（$0.80/100K，Pro 1M）、Compact morph-compact（$0.20 输入 / $0.50 输出每 1M，1M）、System One reflex（$0.042 输入 / $0.002 cached 每 1M，64K）、Router morph-router（$0.005/次）、语音转文字 morph-transcribe（$4.00 输入 / $0.00 输出每 1M，1 小时音频；音频按输入 token 计费，每音频小时 45,000 token，输出免费）、实时流式 morph-transcribe-live（$4.40 输入 / $0.00 输出每 1M，实时；音频按输入 token 计费，每音频小时 45,000 token） —— 均按量单独计价，无独立的每月免费算力额度</li></ul></li><li><div class="item-title">2026-12-03 · 官网首页新增托管开源模型 Amazon Ergo（`morph-ergo`，1.1T MoE / 55B 激活 / 1M 上下文，$1.00 输入、$0.03 缓存、$3.00 输出每 1M）；免费层 200 次/月与充值规则本次未能从定价页核实，维持原档案。</div><ul class="diff-list"><li><code>free_models</code>：托管开源模型（OpenAI 兼容）：morph-kimik31（Kimi K3.1 Pro，1M 上下文）、morph-kimik3-abliterated（Kimi K3.1 Pro Abliterated，1M，标注 Gated 需申请）、morph-glm53-744b（GLM-5.3 744B，1M）、morph-glm53flash（GLM-5.3-Flash，1M）、morph-dsv41flash、morph-dsv41flash-1017、morph-dsv41flash-abliterated（DeepSeek V4.1 Flash，1M，其中 Abliterated 标注 Gated 需申请） —— 免费层 每月 200 次请求（200 req free every month，按月重置）；另有 Ultra 订阅 $200/月不限量 Kimi K3.1 与 DeepSeek V4.1 Flash、专用 API：Fast Apply morph-v3-fast（$0.80 输入 / $1.20 输出每 1M，262K）、morph-v3-large（$0.90 输入 / $1.90 输出每 1M，262K）、WarpGrep morph-warp-grep-v2（$0.80/100K，Pro 1M）、Compact morph-compact（$0.20 输入 / $0.50 输出每 1M，1M）、System One reflex（$0.042 输入 / $0.002 cached 每 1M，64K）、Router morph-router（$0.005/次）、语音转文字 morph-transcribe（$4.00 输入 / $0.00 输出每 1M，1 小时音频；音频按输入 token 计费，每音频小时 45,000 token，输出免费）、实时流式 morph-transcribe-live（$4.40 输入 / $0.00 输出每 1M，实时；音频按输入 token 计费，每音频小时 45,000 token） —— 均按量单独计价，无独立的每月免费算力额度 → 托管开源模型（OpenAI 兼容）：morph-ergo（Amazon Ergo，1.1T MoE、55B 激活、1M 上下文，推理不可关闭；$1.00 输入 / $0.03 缓存 / $3.00 输出每 1M）、morph-kimik31（Kimi K3.1 Pro，1M 上下文）、morph-kimik3-abliterated（Kimi K3.1 Pro Abliterated，1M，标注 Gated 需申请）、morph-glm53-744b（GLM-5.3 744B，1M）、morph-glm53flash（GLM-5.3-Flash，1M）、morph-dsv41flash、morph-dsv41flash-1017、morph-dsv41flash-abliterated（DeepSeek V4.1 Flash，1M，其中 Abliterated 标注 Gated 需申请） —— 免费层 每月 200 次请求（200 req free every month，按月重置）；另有 Ultra 订阅 $200/月不限量 Kimi K3.1 与 DeepSeek V4.1 Flash、专用 API：Fast Apply morph-v3-fast（$0.80 输入 / $1.20 输出每 1M，262K）、morph-v3-large（$0.90 输入 / $1.90 输出每 1M，262K）、WarpGrep morph-warp-grep-v2（$0.80/100K，Pro 1M）、Compact morph-compact（$0.20 输入 / $0.50 输出每 1M，1M）、System One reflex（$0.042 输入 / $0.002 cached 每 1M，64K）、Router morph-router（$0.005/次）、语音转文字 morph-transcribe（$4.00 输入 / $0.00 输出每 1M，1 小时音频；音频按输入 token 计费，每音频小时 45,000 token，输出免费）、实时流式 morph-transcribe-live（$4.40 输入 / $0.00 输出每 1M，实时；音频按输入 token 计费，每音频小时 45,000 token） —— 均按量单独计价，无独立的每月免费算力额度</li></ul></li><li><div class="item-title">2026-11-30 · 官方定价页新增语音转文字专用 API：`morph-transcribe` 与 `morph-transcribe-live`（按音频小时折算 45,000 输入 token 计费、输出免费）；免费层每月 200 次请求、$10 起充值和首充送 $5 均未变。</div><ul class="diff-list"><li><code>free_models</code>：托管开源模型（OpenAI 兼容）：morph-kimik31（Kimi K3.1 Pro，1M 上下文）、morph-kimik3-abliterated（Kimi K3.1 Pro Abliterated，1M，标注 Gated 需申请）、morph-glm53-744b（GLM-5.3 744B，1M）、morph-glm53flash（GLM-5.3-Flash，1M）、morph-dsv41flash / morph-dsv41flash-1017 / morph-dsv41flash-abliterated（DeepSeek V4.1 Flash，1M，其中 Abliterated 标注 Gated 需申请） —— 免费层 每月 200 次请求（200 req free every month，按月重置）；另有 Ultra 订阅 $200/月不限量 Kimi K3.1 与 DeepSeek V4.1 Flash、专用 API：Fast Apply morph-v3-fast（$0.80 输入 / $1.20 输出每 1M，262K）、morph-v3-large（$0.90/$1.90 每 1M，262K）、WarpGrep morph-warp-grep-v2（$0.80/100K，Pro 1M）、Compact morph-compact（$0.20/$0.50 每 1M，1M）、System One reflex（$0.042 输入 / $0.002 cached 每 1M，64K）、Router morph-router（$0.005/次） —— 均按量单独计价，无独立的每月免费算力额度 → 托管开源模型（OpenAI 兼容）：morph-kimik31（Kimi K3.1 Pro，1M 上下文）、morph-kimik3-abliterated（Kimi K3.1 Pro Abliterated，1M，标注 Gated 需申请）、morph-glm53-744b（GLM-5.3 744B，1M）、morph-glm53flash（GLM-5.3-Flash，1M）、morph-dsv41flash、morph-dsv41flash-1017、morph-dsv41flash-abliterated（DeepSeek V4.1 Flash，1M，其中 Abliterated 标注 Gated 需申请） —— 免费层 每月 200 次请求（200 req free every month，按月重置）；另有 Ultra 订阅 $200/月不限量 Kimi K3.1 与 DeepSeek V4.1 Flash、专用 API：Fast Apply morph-v3-fast（$0.80 输入 / $1.20 输出每 1M，262K）、morph-v3-large（$0.90 输入 / $1.90 输出每 1M，262K）、WarpGrep morph-warp-grep-v2（$0.80/100K，Pro 1M）、Compact morph-compact（$0.20 输入 / $0.50 输出每 1M，1M）、System One reflex（$0.042 输入 / $0.002 cached 每 1M，64K）、Router morph-router（$0.005/次）、语音转文字 morph-transcribe（$4.00 输入 / $0.00 输出每 1M，1 小时音频；音频按输入 token 计费，每音频小时 45,000 token，输出免费）、实时流式 morph-transcribe-live（$4.40 输入 / $0.00 输出每 1M，实时；音频按输入 token 计费，每音频小时 45,000 token） —— 均按量单独计价，无独立的每月免费算力额度</li></ul></li><li><div class="item-title">2026-11-27 · 开源模型列表新增 Kimi K3.1 Pro Abliterated（需申请审批），纳入统一的每月 200 次免费请求池。</div><ul class="diff-list"><li><code>free_models</code>：托管开源模型（OpenAI 兼容）：morph-kimik31（Kimi K3.1 Pro，1M 上下文）、morph-glm53-744b（GLM-5.3 744B，1M）、morph-glm53flash（GLM-5.3-Flash，1M）、morph-dsv41flash / morph-dsv41flash-1017 / morph-dsv41flash-abliterated（DeepSeek V4.1 Flash，1M，其中 Abliterated 标注 Gated 需申请） —— 免费层 每月 200 次请求（200 req free every month，按月重置）；另有 Ultra 订阅 $200/月不限量 Kimi K3.1 与 DeepSeek V4.1 Flash、专用 API：Fast Apply morph-v3-fast（$0.80 输入 / $1.20 输出每 1M，262K）、morph-v3-large（$0.90/$1.90 每 1M，262K）、WarpGrep morph-warp-grep-v2（$0.80/100K，Pro 1M）、Compact morph-compact（$0.20/$0.50 每 1M，1M）、System One reflex（$0.042 输入 / $0.002 cached 每 1M，64K）、Router morph-router（$0.005/次） —— 均按量单独计价，无独立的每月免费算力额度 → 托管开源模型（OpenAI 兼容）：morph-kimik31（Kimi K3.1 Pro，1M 上下文）、morph-kimik3-abliterated（Kimi K3.1 Pro Abliterated，1M，标注 Gated 需申请）、morph-glm53-744b（GLM-5.3 744B，1M）、morph-glm53flash（GLM-5.3-Flash，1M）、morph-dsv41flash / morph-dsv41flash-1017 / morph-dsv41flash-abliterated（DeepSeek V4.1 Flash，1M，其中 Abliterated 标注 Gated 需申请） —— 免费层 每月 200 次请求（200 req free every month，按月重置）；另有 Ultra 订阅 $200/月不限量 Kimi K3.1 与 DeepSeek V4.1 Flash、专用 API：Fast Apply morph-v3-fast（$0.80 输入 / $1.20 输出每 1M，262K）、morph-v3-large（$0.90/$1.90 每 1M，262K）、WarpGrep morph-warp-grep-v2（$0.80/100K，Pro 1M）、Compact morph-compact（$0.20/$0.50 每 1M，1M）、System One reflex（$0.042 输入 / $0.002 cached 每 1M，64K）、Router morph-router（$0.005/次） —— 均按量单独计价，无独立的每月免费算力额度</li></ul></li><li><div class="item-title">2026-11-17 · 免费层「每月 200 次请求」与首充送 $5 未变，但托管模型阵容已更新（Kimi K3 → Kimi K3.1、新增 GLM-5.3-Flash 与多个 DeepSeek V4.1 Flash 变体，页面不再列出 Qwen/MiniMax），并新增 $200/月不限量 Kimi K3.1 与 DeepSeek V4.1 Flash 的 Ultra 订阅。</div><ul class="diff-list"><li><code>free_models</code>：OpenAI 兼容端点（api.morphllm.com/v1）：morph-v3-fast、morph-v3-large 及托管 Kimi K3、GLM-5.3、DeepSeek V4/V4.1 Flash、Qwen、MiniMax 等开源模型 —— 免费层 每月 200 次请求（200 req f… → 托管开源模型（OpenAI 兼容）：morph-kimik31（Kimi K3.1 Pro，1M 上下文）、morph-glm53-744b（GLM-5.3 744B，1M）、morph-glm53flash（GLM-5.3-Flash，1M）、morph-dsv41flash / morph-ds…</li></ul></li><li><div class="item-title">2026-11-09 · 初创企业扶持额度（Startup Credits）由最高 $5K 调整为最高 $1K</div><ul class="diff-list"><li><code>promotions</code>：面向 AI 编程与智能体场景优化推理延迟，兼容 OpenAI SDK；新用户首次充值送 $5（First top-up +$5 free）；另有面向初创公司的 Startup Credits（Up to $5K in API credits for startups）。 → 面向 AI 编程与智能体场景优化推理延迟，兼容 OpenAI SDK；新用户首次充值送 $5（First top-up +$5 free）；另有面向初创公司的 Startup Credits（Up to $1K in API credits for startups）。</li></ul></li><li><div class="item-title">2026-09-27 · 官方定价页显示免费层仅为“每月 200 次请求”，$10 是付费充值起步价、新用户首次充值额外送 $5，并无随 WarpGrep/Glance 工具附带的“每月 $10 免费算力额度”。</div><ul class="diff-list"><li><code>free_quota</code>：免费层 每月 200 次请求 + WarpGrep/Glance 等工具附带 每月 $10 算力额度（官方定价页），邮箱注册取 Key，按月重置 → 免费层 每月 200 次请求（官方定价页 “200 req free every month”），邮箱注册取 Key、按月重置；付费为按量充值 $10 起（From $10），新用户 首次充值额外送 $5（First top-up +$5 free）——并无随工具附带的每月 $10 免费算力额度</li><li><code>free_models</code>：OpenAI 兼容端点（api.morphllm.com/v1）：morph-v3-fast、morph-v3-large 及托管 Qwen 3.5 397B、MiniMax M2.7、DeepSeek V4 Flash 等 —— 免费层 每月 200 次请求、WarpGrep/Glance 等工具 … → OpenAI 兼容端点（api.morphllm.com/v1）：morph-v3-fast、morph-v3-large 及托管 Kimi K3、GLM-5.3、DeepSeek V4/V4.1 Flash、Qwen、MiniMax 等开源模型 —— 免费层 每月 200 次请求（200 req f…</li><li><code>tier_caveats</code>：免费层 每月仅 200 次请求（按月重置），批量 / 高频使用不够；另有随 WarpGrep / Glance 等工具附带的 $10/月算力额度，不开工具拿不到 → 免费层 每月仅 200 次请求（按月重置），批量 / 高频使用不够、$10 是付费充值的起步价（From $10），仅新用户首次充值额外送 $5（First top-up +$5 free）；旧“随 WarpGrep/Glance 工具附带每月 $10 免费算力额度”的说法与官方定价页不符</li><li><code>promotions</code>：面向 AI 编程与智能体场景优化推理延迟；兼容 OpenAI SDK。 → 面向 AI 编程与智能体场景优化推理延迟，兼容 OpenAI SDK；新用户首次充值送 $5（First top-up +$5 free）；另有面向初创公司的 Startup Credits（Up to $5K in API credits for startups）。</li></ul></li></ul></section>
 <section class="card"><h2>同分区厂商情报（国际大模型与推理平台）</h2><div class="jump-pills"><a href="../anthropic/">Anthropic Claude</a><a href="../openai/">OpenAI</a><a href="../google_gemini/">Google Gemini (Google AI Studio)</a><a href="../xai_grok/">xAI Grok</a><a href="../mistral/">Mistral AI</a><a href="../groq/">Groq Cloud (LPU 推理)</a><a href="../huggingface/">Hugging Face (Inference Providers)</a><a href="../openrouter/">OpenRouter (模型统一网关)</a></div></section>
 
   <section class="cta-strip" aria-label="订阅与支持">
@@ -602,19 +643,14 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
 <script>
 (function(){
   var btn=document.getElementById('theme-btn');
-  var icon=document.getElementById('theme-icon');
-  var label=document.getElementById('theme-label');
   var media=window.matchMedia('(prefers-color-scheme: dark)');
   function sys(){return media.matches?'dark':'light';}
   function eff(){return document.documentElement.getAttribute('data-theme')||sys();}
   function paint(){
-    if(!btn||!icon)return;
+    if(!btn)return;
     var toDark=eff()==='light';
     btn.setAttribute('aria-label',toDark?'当前浅色主题，点击切换深色':'当前深色主题，点击切换浅色');
     btn.title=toDark?'切换深色主题':'切换浅色主题';
-    icon.innerHTML=toDark
-      ?'<path d="M13.5 10.2A5.5 5.5 0 0 1 5.8 2.5a5.5 5.5 0 1 0 7.7 7.7Z" stroke-linejoin="round"/>'
-      :'<circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" stroke-linecap="round"/>';
   }
   paint();
   if(btn){
@@ -632,51 +668,56 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
     applyTheme(e.newValue);paint();
   });
 })();
-document.addEventListener('click', function (e) {
-  var btn = e.target.closest('[data-copy-target],[data-copy-text],[data-copy-md]');
-  if (!btn) return;
-  var mdUrl = btn.getAttribute('data-copy-md');
-  if (mdUrl) {
-    var origLabel = btn.textContent;
-    fetch(mdUrl, { cache: 'no-cache' }).then(function (r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.text();
-    }).then(function (raw) {
-      var body = raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '');
-      copyText(body, function () {
-        btn.textContent = '已复制';
-        setTimeout(function () { btn.textContent = origLabel; }, 1500);
-      });
-    }).catch(function () {});
-    return;
+(function(){
+  var copyTimers=new WeakMap();
+  function flashCopied(btn,origLabel){
+    clearTimeout(copyTimers.get(btn));
+    btn.textContent='已复制';
+    copyTimers.set(btn,setTimeout(function(){btn.textContent=origLabel;},1500));
   }
-  var text = btn.getAttribute('data-copy-text') || '';
-  if (!text) {
-    var id = btn.getAttribute('data-copy-target');
-    var el = id && document.getElementById(id);
-    if (el) text = ('value' in el ? el.value : el.textContent) || '';
-  }
-  if (!text) return;
-  var orig = btn.textContent;
-  copyText(text, function () {
-    btn.textContent = '已复制';
-    setTimeout(function () { btn.textContent = orig; }, 1500);
-  });
-  function copyText(value, done) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(value).then(done, function () { fallback(value, done); });
-    } else {
-      fallback(value, done);
+  function copyText(value,done){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(value).then(done,function(){fallback(value,done);});
+    }else{
+      fallback(value,done);
     }
   }
-  function fallback(value, done) {
-    var a = document.createElement('textarea');
-    a.value = value; a.style.position = 'fixed'; a.style.opacity = '0';
-    document.body.appendChild(a); a.select();
-    try { document.execCommand('copy'); done(); } catch (err) {}
-    document.body.removeChild(a);
+  function fallback(value,done){
+    var prev=document.activeElement;
+    var a=document.createElement('textarea');
+    a.value=value;a.setAttribute('readonly','');
+    a.style.cssText='position:fixed;inset-block-start:0;opacity:0';
+    document.body.append(a);a.select();
+    try{if(document.execCommand('copy'))done();}catch(err){}
+    a.remove();
+    if(prev&&typeof prev.focus==='function')prev.focus({preventScroll:true});
   }
-});
+  document.addEventListener('click',function(e){
+    var btn=e.target.closest('[data-copy-target],[data-copy-text],[data-copy-md]');
+    if(!btn)return;
+    if(!btn.dataset.copyDefault)btn.dataset.copyDefault=btn.textContent;
+    var origLabel=btn.dataset.copyDefault;
+    var mdUrl=btn.getAttribute('data-copy-md');
+    if(mdUrl){
+      fetch(mdUrl,{cache:'no-cache'}).then(function(r){
+        if(!r.ok)throw new Error('HTTP '+r.status);
+        return r.text();
+      }).then(function(raw){
+        var body=raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/,'');
+        copyText(body,function(){flashCopied(btn,origLabel);});
+      }).catch(function(){});
+      return;
+    }
+    var text=btn.getAttribute('data-copy-text')||'';
+    if(!text){
+      var id=btn.getAttribute('data-copy-target');
+      var el=id&&document.getElementById(id);
+      if(el)text=('value' in el?el.value:el.textContent)||'';
+    }
+    if(!text)return;
+    copyText(text,function(){flashCopied(btn,origLabel);});
+  });
+})();
 </script>
 
 </body>

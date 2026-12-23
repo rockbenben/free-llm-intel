@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<meta name="text-scale" content="scale">
 <meta id="theme-color-override" name="theme-color" content="#f6f7f9" media="not all">
 <script>function applyTheme(theme){var o=theme==='light'||theme==='dark';var m=document.querySelector('meta[name="color-scheme"]');if(m)m.content=o?theme:'light dark';var tc=document.getElementById('theme-color-override');if(tc){tc.content=theme==='dark'?'#0e1319':'#f6f7f9';tc.media=o?'all':'not all';}if(o)document.documentElement.setAttribute('data-theme',theme);else document.documentElement.removeAttribute('data-theme');}try{applyTheme(localStorage.getItem('fli-theme'));}catch(e){}</script>
 <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
@@ -31,6 +32,8 @@
 <style>
 :root {
   color-scheme: light dark;
+  accent-color: var(--accent);
+  interpolate-size: allow-keywords;
   --bg: #f6f7f9;
   --surface: #ffffff;
   --surface-subtle: #f1f4f7;
@@ -55,13 +58,13 @@
   --warn-bg: #fffbeb;
   --warn-fg: #92400e;
   --warn-line: #f59e0b;
-  --fs-xs: 12px;
-  --fs-sm: 13px;
-  --fs-md: 14px;
-  --fs-base: 15px;
-  --fs-lg: 17px;
-  --fs-xl: 22px;
-  --fs-2xl: 26px;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.8125rem;
+  --fs-md: 0.875rem;
+  --fs-base: 0.9375rem;
+  --fs-lg: 1.0625rem;
+  --fs-xl: 1.375rem;
+  --fs-2xl: 1.625rem;
   --sp-2: 2px;
   --sp-4: 4px;
   --sp-6: 6px;
@@ -150,6 +153,7 @@ body {
 }
 a { color: var(--accent); text-decoration: none; }
 a:hover { color: var(--accent-hover); text-decoration: underline; }
+::selection { background: var(--accent-soft); color: var(--fg); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--sp-20); }
 .icon { width: 15px; height: 15px; flex: 0 0 auto; }
@@ -199,15 +203,20 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
   border-radius: var(--rd-surface); box-shadow: var(--shadow-card);
   padding: var(--sp-24) var(--sp-32); margin: var(--sp-16) 0;
 }
+main > section.card:nth-of-type(n + 4) {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 20rem;
+}
 .card h2 { margin: 0 0 var(--sp-12); font-size: var(--fs-lg); line-height: 1.35; text-wrap: balance; }
 .card h3 { margin: var(--sp-16) 0 var(--sp-8); font-size: var(--fs-base); }
 .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: var(--sp-16); }
 .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: var(--sp-16); }
 .item-list { list-style: none; margin: 0; padding: 0; }
 .item-list li {
-  padding: var(--sp-10) 0; border-bottom: 1px solid var(--line);
+  padding: var(--sp-10) 0;
 }
-.item-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.item-list li:not(:last-child) { border-bottom: 1px solid var(--line); }
+.item-list li:last-child { padding-bottom: 0; }
 .item-title { font-weight: 600; font-size: var(--fs-base); overflow-wrap: anywhere; }
 .item-sub { font-size: var(--fs-sm); color: var(--muted); margin-top: var(--sp-4); display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
 .prose { font-size: 1rem; line-height: 1.85; }
@@ -263,7 +272,7 @@ table.data th, table.data td {
   border-bottom: 1px solid var(--line); padding: var(--sp-12);
   text-align: left; vertical-align: top;
 }
-table.data th { font-weight: 600; color: var(--muted); background: var(--surface-subtle); }
+table.data th { font-weight: 600; color: var(--muted); background: var(--surface-subtle); text-wrap: balance; }
 table.data td p { margin: 0 0 var(--sp-6); line-height: 1.6; }
 table.data td p:last-child { margin-bottom: 0; }
 table.data td .meta-row { margin-top: var(--sp-6); }
@@ -327,6 +336,18 @@ table.data td code {
 @media (pointer: coarse) {
   .btn { padding: var(--sp-8) var(--sp-12); min-height: 38px; }
   .jump-pills a { padding: var(--sp-6) var(--sp-10); min-height: 34px; display: inline-flex; align-items: center; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  table.data td details::details-content, .rss-address-mobile::details-content {
+    block-size: 0; overflow: clip;
+    transition-property: block-size, content-visibility;
+    transition-duration: 180ms;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+  table.data td details[open]::details-content, .rss-address-mobile[open]::details-content {
+    block-size: auto;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .btn { transition: none; }
@@ -401,6 +422,13 @@ table.data td code {
   transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
 }
 .icon-btn:hover { background: var(--surface-subtle); color: var(--fg); text-decoration: none; }
+.theme-icon-sun { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-icon-moon { display: none; }
+  :root:not([data-theme="light"]) .theme-icon-sun { display: inline; }
+}
+:root[data-theme="dark"] .theme-icon-moon { display: none; }
+:root[data-theme="dark"] .theme-icon-sun { display: inline; }
 .nav-rss { position: relative; }
 .nav-rss > summary { list-style: none; }
 .nav-rss > summary::-webkit-details-marker { display: none; }
@@ -451,6 +479,18 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
   .icon-btn { min-width: 30px; min-height: 36px; padding: var(--sp-4); }
   .footer-links a { display: inline-flex; align-items: center; min-height: 34px; }
 }
+@media (prefers-reduced-motion: no-preference) {
+  table.data td details::details-content, .rss-address-mobile::details-content {
+    block-size: 0; overflow: clip;
+    transition-property: block-size, content-visibility;
+    transition-duration: 180ms;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+  table.data td details[open]::details-content, .rss-address-mobile[open]::details-content {
+    block-size: auto;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .brand-link, .nav-links a, .icon-btn { transition: none; }
 }
@@ -500,7 +540,8 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
       </a>
       <button type="button" class="icon-btn theme-btn" id="theme-btn" aria-label="切换浅色或深色主题" title="切换浅色或深色主题">
         <svg class="icon" id="theme-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-          <path d="M13.5 10.2A5.5 5.5 0 0 1 5.8 2.5a5.5 5.5 0 1 0 7.7 7.7Z" stroke-linejoin="round"/>
+          <g class="theme-icon-moon"><path d="M13.5 10.2A5.5 5.5 0 0 1 5.8 2.5a5.5 5.5 0 1 0 7.7 7.7Z" stroke-linejoin="round"/></g>
+          <g class="theme-icon-sun"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" stroke-linecap="round"/></g>
         </svg>
       </button>
     </div>
@@ -563,9 +604,9 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
 </section>
 
 <section class="card"><h2>官方动态 RSS 订阅</h2><p style="margin:0 0 var(--sp-8);color:var(--muted);font-size:var(--fs-sm)">官网提供原生 RSS，本站同步提供标题汉化与全文镜像</p><div class="code-box"><span>中文 RSS</span><code id="rss-zh-anyscale">https://free-llm-intel.aishort.top/feeds/llm-news-anyscale.xml</code><button type="button" class="btn" data-copy-target="rss-zh-anyscale">复制地址</button><a class="btn" href="../../feeds/llm-news-anyscale.xml">打开 XML</a></div><div class="code-box"><span>英文 RSS</span><code id="rss-en-anyscale">https://free-llm-intel.aishort.top/feeds/llm-news-anyscale.en.xml</code><button type="button" class="btn" data-copy-target="rss-en-anyscale">复制地址</button><a class="btn" href="../../feeds/llm-news-anyscale.en.xml">打开 XML</a></div></section>
-<section class="card"><h2>最新官方动态与更新日志（共 125 篇，展示最近 30 篇）</h2><ul class="item-list"><li><div class="item-title"><a href="https://anyscale.com/blog/physical-ai-robot-rollouts" target="_blank" rel="noopener noreferrer">使用 Ray 编排机器人 rollout</a></div><div class="item-sub"><span>2026-12-17</span> <span>Orchestrating Robot Rollouts with Ray</span> <a href="../../read.html?read=anyscale/3276c083d432&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/migrating-claude-code-traffic" target="_blank" rel="noopener noreferrer">将我们的 Claude Code 流量从 Opus 迁移至自托管 GLM</a></div><div class="item-sub"><span>2026-12-10</span> <span>Migrating our Claude Code traffic from Opus to self-hosted GLM</span> <a href="../../read.html?read=anyscale/c5507b610c62&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/building-a-multi-cloud-full-stack-ai-platform" target="_blank" rel="noopener noreferrer">我们保持独立，打造全栈 AI 云</a></div><div class="item-sub"><span>2026-12-09</span> <span>We’re staying independent to build a full-stack AI cloud</span> <a href="../../read.html?read=anyscale/85c5ccd76f0a&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/mid-epoch-resumption-ray-train" target="_blank" rel="noopener noreferrer">使用 Ray Train 在 epoch 中途恢复训练</a></div><div class="item-sub"><span>2026-11-24</span> <span>Enabling Mid-Epoch Training Resumption with Ray Train</span> <a href="../../read.html?read=anyscale/7d52146d33d3&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/diagnosing-gpu-starvation-with-ray-train" target="_blank" rel="noopener noreferrer">Ray Train：通过数据摄取可观测性诊断模型训练中的 GPU 饥饿</a></div><div class="item-sub"><span>2026-11-17</span> <span>Ray Train: Diagnosing GPU Starvation in Model Training with Data Ingest Observability</span> <a href="../../read.html?read=anyscale/be71bc7cf018&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/real-time-inference-for-jepa-world-models-ray-anyscale" target="_blank" rel="noopener noreferrer">用 Ray 实现 JEPA 世界模型架构的实时推理</a></div><div class="item-sub"><span>2026-11-12</span> <span>Real-time inference for JEPA world model architectures with Ray</span> <a href="../../read.html?read=anyscale/a29bbd6a85a1&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/donate-kuberay-cncf" target="_blank" rel="noopener noreferrer">向 CNCF 捐赠 KubeRay</a></div><div class="item-sub"><span>2026-11-09</span> <span>Donating KubeRay to the CNCF</span> <a href="../../read.html?read=anyscale/5f212d52de03&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/lila-sciences-anyscale-glm-training-one-million-tokens" target="_blank" rel="noopener noreferrer">Lila Sciences 与 Anyscale 如何把 GLM-5.3-Flash 训练扩展到 100 万 token</a></div><div class="item-sub"><span>2026-11-05</span> <span>How Lila Sciences and Anyscale Scaled GLM-5.3-Flash Training to 1M tokens</span> <a href="../../read.html?read=anyscale/55c43c84065d&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/kuberay-best-practices" target="_blank" rel="noopener noreferrer">KubeRay 生产实践：来自一线的最佳实践</a></div><div class="item-sub"><span>2026-10-26</span> <span>KubeRay in production: best practices from the field</span> <a href="../../read.html?read=anyscale/21cd1c359474&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/announcing-special-interest-group-sig-ray-nvidia-amd-tpu" target="_blank" rel="noopener noreferrer">宣布成立 Ray on Accelerators 特别兴趣小组（SIG）</a></div><div class="item-sub"><span>2026-10-20</span> <span>Announcing the Special Interest Group (SIG) for Ray on Accelerators</span> <a href="../../read.html?read=anyscale/4bcf377d65d2&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/announcing-ray-support-native-pytorch-google-tpu" target="_blank" rel="noopener noreferrer">宣布 Ray 支持 Google TPU 上的 PyTorch</a></div><div class="item-sub"><span>2026-10-20</span> <span>Announcing Ray support for PyTorch on Google TPUs</span> <a href="../../read.html?read=anyscale/94441634555e&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/kuberay" target="_blank" rel="noopener noreferrer">用 KubeRay 在 Kubernetes 上大规模运行 Ray</a></div><div class="item-sub"><span>2026-10-15</span> <span>Running Ray at scale on Kubernetes with KubeRay</span> <a href="../../read.html?read=anyscale/3550d1f0965d&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/science-of-robot-decisions-ray-anyscale" target="_blank" rel="noopener noreferrer">在 Anyscale 上用 Ray 扩展机器人决策研究的规模</a></div><div class="item-sub"><span>2026-10-09</span> <span>Scaling the Science of Robot Decisions with Ray on Anyscale</span> <a href="../../read.html?read=anyscale/6a9c3e8a6945&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/run-coding-agents-on-your-own-gpus" target="_blank" rel="noopener noreferrer">编码智能体成本降低 90%：在 Anyscale 上用 Ray + vLLM 安全地提供 LLM 服务</a></div><div class="item-sub"><span>2026-10-08</span> <span>Cut coding agent costs by 90%: Secure LLM serving with Ray + vLLM on Anyscale</span> <a href="../../read.html?read=anyscale/ca7ca05ec933&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/anyscale-on-azure-general-availability-enterprise-ai" target="_blank" rel="noopener noreferrer">Anyscale on Azure 正式可用：让企业掌握完整的 AI 闭环，而不只是推理</a></div><div class="item-sub"><span>2026-10-07</span> <span>Anyscale on Azure is Generally Available: Enabling Enterprises to Own the Full AI Loop, Not Just Inference</span> <a href="../../read.html?read=anyscale/f2b61f938d12&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/ray-summit-2026-recap" target="_blank" rel="noopener noreferrer">Ray Summit 2026：物理 AI、RL，以及承载它们的一切基础设施</a></div><div class="item-sub"><span>2026-09-08</span> <span>Ray Summit 2026: Physical AI, RL, and the infrastructure that runs them all</span> <a href="../../read.html?read=anyscale/c5e2d3c5ff84&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/ray-history-server" target="_blank" rel="noopener noreferrer">推出 Ray History Server：Ray on Kubernetes 的事后可观测性</a></div><div class="item-sub"><span>2026-08-25</span> <span>Introducing Ray History Server: Post-Mortem Observability for Ray on Kubernetes</span> <a href="../../read.html?read=anyscale/dee11a3c349f&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/ray-data-shuffle-v2" target="_blank" rel="noopener noreferrer">Ray Data 中的 Shuffle V2：更快且容错的 Join 与聚合</a></div><div class="item-sub"><span>2026-08-25</span> <span>Shuffle V2 in Ray Data: Faster, Fault-Tolerant Joins and Aggregations</span> <a href="../../read.html?read=anyscale/4bedc3900956&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/llm-kv-token-aware-routing" target="_blank" rel="noopener noreferrer">优化 LLM 服务效率：用 Ray Serve LLM 从 KV Cache 复用走向 Token 负载感知</a></div><div class="item-sub"><span>2026-08-25</span> <span>Optimizing LLM Serving Efficiency: Moving Beyond KV Cache Reuse to Token-Load Awareness with Ray Serve LLM</span> <a href="../../read.html?read=anyscale/fce9fe881f73&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/learning-loops" target="_blank" rel="noopener noreferrer">学习闭环：拥有你自己的智能之路</a></div><div class="item-sub"><span>2026-08-25</span> <span>Learning Loops: The Path to Owning Your Intelligence</span> <a href="../../read.html?read=anyscale/1b0d9827f5d7&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/kuberay-v1-7" target="_blank" rel="noopener noreferrer">推出 KubeRay v1.6 与 v1.7</a></div><div class="item-sub"><span>2026-08-25</span> <span>Introducing KubeRay v1.6 and v1.7</span> <a href="../../read.html?read=anyscale/6a6855b25180&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/how-we-scaled-ray-from-batch-inference-to-10000-node-training-clusters" target="_blank" rel="noopener noreferrer">将 Ray 的 AI 工作负载扩展至 10k 节点集群</a></div><div class="item-sub"><span>2026-08-25</span> <span>Scaling Ray for AI workloads to 10k node clusters</span> <a href="../../read.html?read=anyscale/40fe48a1a8b7&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/gpu-native-operators-in-ray-data" target="_blank" rel="noopener noreferrer">Ray Data 中的 GPU 原生算子</a></div><div class="item-sub"><span>2026-08-25</span> <span>GPU-Native Operators in Ray Data</span> <a href="../../read.html?read=anyscale/21ed27fc9d54&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/fp8-reinfinforcement-learning-in-skyrl" target="_blank" rel="noopener noreferrer">SkyRL 中的 FP8 强化学习：保持训练与 rollout 之间的策略一致性</a></div><div class="item-sub"><span>2026-08-25</span> <span>FP8 Reinforcement Learning in SkyRL: Preserving Policy Consistency Across Training and Rollout</span> <a href="../../read.html?read=anyscale/d1584145d08d&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/anyscale-gpu-health-observability" target="_blank" rel="noopener noreferrer">推出 Anyscale GPU 健康可观测性：从应用一直看到硬件</a></div><div class="item-sub"><span>2026-08-25</span> <span>Introducing Anyscale GPU Health Observability: From app to hardware</span> <a href="../../read.html?read=anyscale/6a907f6d82c9&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/announcing-native-sandboxing-in-ray" target="_blank" rel="noopener noreferrer">宣布 Ray 原生沙箱能力</a></div><div class="item-sub"><span>2026-08-25</span> <span>Announcing Native Sandboxing in Ray</span> <a href="../../read.html?read=anyscale/aecab8d8c2e2&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/announcing-anyscale-connect-for-kuberay" target="_blank" rel="noopener noreferrer">推出 Anyscale KubeRay Connect：全力押注 Kubernetes</a></div><div class="item-sub"><span>2026-08-25</span> <span>Introducing Anyscale KubeRay Connect: Doubling down on Kubernetes</span> <a href="../../read.html?read=anyscale/36a9c4aa04a9&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/ray-cve-2025-62593-kev-what-you-need-to-know" target="_blank" rel="noopener noreferrer">CVE-2025-62593 与 CISA KEV 收录：Ray 用户需要知道的事</a></div><div class="item-sub"><span>2026-08-19</span> <span>CVE-2025-62593 and the CISA KEV listing: what Ray users need to know</span> <a href="../../read.html?read=anyscale/bc58091a1d8f&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/rdt-ray-direct-transport-fast-easy-weight-syncing-for-rl-reinforcement-learning" target="_blank" rel="noopener noreferrer">用 Ray Direct Transport 实现快速简易的强化学习权重同步（下篇）</a></div><div class="item-sub"><span>2026-08-18</span> <span>Using Ray Direct Transport for Fast and Easy Weight Syncing in Reinforcement Learning (Part 2)</span> <a href="../../read.html?read=anyscale/6ea222e0c5a9&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/ray-serve-async-inf-in-practice" target="_blank" rel="noopener noreferrer">异步推理实战：基于 Ray Serve 的视频索引服务</a></div><div class="item-sub"><span>2026-08-18</span> <span>Async inference in practice: a video-indexing service on Ray Serve</span> <a href="../../read.html?read=anyscale/8905bc3594af&amp;lang=zh">阅读全文</a></div></li></ul></section>
+<section class="card"><h2>最新官方动态与更新日志（共 125 篇，展示最近 30 篇）</h2><ul class="item-list" role="list"><li><div class="item-title"><a href="https://anyscale.com/blog/physical-ai-robot-rollouts" target="_blank" rel="noopener noreferrer">使用 Ray 编排机器人 rollout</a></div><div class="item-sub"><span>2026-12-17</span> <span>Orchestrating Robot Rollouts with Ray</span> <a href="../../read.html?read=anyscale/3276c083d432&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/migrating-claude-code-traffic" target="_blank" rel="noopener noreferrer">将我们的 Claude Code 流量从 Opus 迁移至自托管 GLM</a></div><div class="item-sub"><span>2026-12-10</span> <span>Migrating our Claude Code traffic from Opus to self-hosted GLM</span> <a href="../../read.html?read=anyscale/c5507b610c62&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/building-a-multi-cloud-full-stack-ai-platform" target="_blank" rel="noopener noreferrer">我们保持独立，打造全栈 AI 云</a></div><div class="item-sub"><span>2026-12-09</span> <span>We’re staying independent to build a full-stack AI cloud</span> <a href="../../read.html?read=anyscale/85c5ccd76f0a&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/mid-epoch-resumption-ray-train" target="_blank" rel="noopener noreferrer">使用 Ray Train 在 epoch 中途恢复训练</a></div><div class="item-sub"><span>2026-11-24</span> <span>Enabling Mid-Epoch Training Resumption with Ray Train</span> <a href="../../read.html?read=anyscale/7d52146d33d3&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/diagnosing-gpu-starvation-with-ray-train" target="_blank" rel="noopener noreferrer">Ray Train：通过数据摄取可观测性诊断模型训练中的 GPU 饥饿</a></div><div class="item-sub"><span>2026-11-17</span> <span>Ray Train: Diagnosing GPU Starvation in Model Training with Data Ingest Observability</span> <a href="../../read.html?read=anyscale/be71bc7cf018&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/real-time-inference-for-jepa-world-models-ray-anyscale" target="_blank" rel="noopener noreferrer">用 Ray 实现 JEPA 世界模型架构的实时推理</a></div><div class="item-sub"><span>2026-11-12</span> <span>Real-time inference for JEPA world model architectures with Ray</span> <a href="../../read.html?read=anyscale/a29bbd6a85a1&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/donate-kuberay-cncf" target="_blank" rel="noopener noreferrer">向 CNCF 捐赠 KubeRay</a></div><div class="item-sub"><span>2026-11-09</span> <span>Donating KubeRay to the CNCF</span> <a href="../../read.html?read=anyscale/5f212d52de03&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/lila-sciences-anyscale-glm-training-one-million-tokens" target="_blank" rel="noopener noreferrer">Lila Sciences 与 Anyscale 如何把 GLM-5.3-Flash 训练扩展到 100 万 token</a></div><div class="item-sub"><span>2026-11-05</span> <span>How Lila Sciences and Anyscale Scaled GLM-5.3-Flash Training to 1M tokens</span> <a href="../../read.html?read=anyscale/55c43c84065d&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/kuberay-best-practices" target="_blank" rel="noopener noreferrer">KubeRay 生产实践：来自一线的最佳实践</a></div><div class="item-sub"><span>2026-10-26</span> <span>KubeRay in production: best practices from the field</span> <a href="../../read.html?read=anyscale/21cd1c359474&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/announcing-special-interest-group-sig-ray-nvidia-amd-tpu" target="_blank" rel="noopener noreferrer">宣布成立 Ray on Accelerators 特别兴趣小组（SIG）</a></div><div class="item-sub"><span>2026-10-20</span> <span>Announcing the Special Interest Group (SIG) for Ray on Accelerators</span> <a href="../../read.html?read=anyscale/4bcf377d65d2&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/announcing-ray-support-native-pytorch-google-tpu" target="_blank" rel="noopener noreferrer">宣布 Ray 支持 Google TPU 上的 PyTorch</a></div><div class="item-sub"><span>2026-10-20</span> <span>Announcing Ray support for PyTorch on Google TPUs</span> <a href="../../read.html?read=anyscale/94441634555e&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/kuberay" target="_blank" rel="noopener noreferrer">用 KubeRay 在 Kubernetes 上大规模运行 Ray</a></div><div class="item-sub"><span>2026-10-15</span> <span>Running Ray at scale on Kubernetes with KubeRay</span> <a href="../../read.html?read=anyscale/3550d1f0965d&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/science-of-robot-decisions-ray-anyscale" target="_blank" rel="noopener noreferrer">在 Anyscale 上用 Ray 扩展机器人决策研究的规模</a></div><div class="item-sub"><span>2026-10-09</span> <span>Scaling the Science of Robot Decisions with Ray on Anyscale</span> <a href="../../read.html?read=anyscale/6a9c3e8a6945&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/run-coding-agents-on-your-own-gpus" target="_blank" rel="noopener noreferrer">编码智能体成本降低 90%：在 Anyscale 上用 Ray + vLLM 安全地提供 LLM 服务</a></div><div class="item-sub"><span>2026-10-08</span> <span>Cut coding agent costs by 90%: Secure LLM serving with Ray + vLLM on Anyscale</span> <a href="../../read.html?read=anyscale/ca7ca05ec933&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/anyscale-on-azure-general-availability-enterprise-ai" target="_blank" rel="noopener noreferrer">Anyscale on Azure 正式可用：让企业掌握完整的 AI 闭环，而不只是推理</a></div><div class="item-sub"><span>2026-10-07</span> <span>Anyscale on Azure is Generally Available: Enabling Enterprises to Own the Full AI Loop, Not Just Inference</span> <a href="../../read.html?read=anyscale/f2b61f938d12&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/ray-summit-2026-recap" target="_blank" rel="noopener noreferrer">Ray Summit 2026：物理 AI、RL，以及承载它们的一切基础设施</a></div><div class="item-sub"><span>2026-09-08</span> <span>Ray Summit 2026: Physical AI, RL, and the infrastructure that runs them all</span> <a href="../../read.html?read=anyscale/c5e2d3c5ff84&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/ray-history-server" target="_blank" rel="noopener noreferrer">推出 Ray History Server：Ray on Kubernetes 的事后可观测性</a></div><div class="item-sub"><span>2026-08-25</span> <span>Introducing Ray History Server: Post-Mortem Observability for Ray on Kubernetes</span> <a href="../../read.html?read=anyscale/dee11a3c349f&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/ray-data-shuffle-v2" target="_blank" rel="noopener noreferrer">Ray Data 中的 Shuffle V2：更快且容错的 Join 与聚合</a></div><div class="item-sub"><span>2026-08-25</span> <span>Shuffle V2 in Ray Data: Faster, Fault-Tolerant Joins and Aggregations</span> <a href="../../read.html?read=anyscale/4bedc3900956&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/llm-kv-token-aware-routing" target="_blank" rel="noopener noreferrer">优化 LLM 服务效率：用 Ray Serve LLM 从 KV Cache 复用走向 Token 负载感知</a></div><div class="item-sub"><span>2026-08-25</span> <span>Optimizing LLM Serving Efficiency: Moving Beyond KV Cache Reuse to Token-Load Awareness with Ray Serve LLM</span> <a href="../../read.html?read=anyscale/fce9fe881f73&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/learning-loops" target="_blank" rel="noopener noreferrer">学习闭环：拥有你自己的智能之路</a></div><div class="item-sub"><span>2026-08-25</span> <span>Learning Loops: The Path to Owning Your Intelligence</span> <a href="../../read.html?read=anyscale/1b0d9827f5d7&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/kuberay-v1-7" target="_blank" rel="noopener noreferrer">推出 KubeRay v1.6 与 v1.7</a></div><div class="item-sub"><span>2026-08-25</span> <span>Introducing KubeRay v1.6 and v1.7</span> <a href="../../read.html?read=anyscale/6a6855b25180&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/how-we-scaled-ray-from-batch-inference-to-10000-node-training-clusters" target="_blank" rel="noopener noreferrer">将 Ray 的 AI 工作负载扩展至 10k 节点集群</a></div><div class="item-sub"><span>2026-08-25</span> <span>Scaling Ray for AI workloads to 10k node clusters</span> <a href="../../read.html?read=anyscale/40fe48a1a8b7&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/gpu-native-operators-in-ray-data" target="_blank" rel="noopener noreferrer">Ray Data 中的 GPU 原生算子</a></div><div class="item-sub"><span>2026-08-25</span> <span>GPU-Native Operators in Ray Data</span> <a href="../../read.html?read=anyscale/21ed27fc9d54&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/fp8-reinfinforcement-learning-in-skyrl" target="_blank" rel="noopener noreferrer">SkyRL 中的 FP8 强化学习：保持训练与 rollout 之间的策略一致性</a></div><div class="item-sub"><span>2026-08-25</span> <span>FP8 Reinforcement Learning in SkyRL: Preserving Policy Consistency Across Training and Rollout</span> <a href="../../read.html?read=anyscale/d1584145d08d&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/anyscale-gpu-health-observability" target="_blank" rel="noopener noreferrer">推出 Anyscale GPU 健康可观测性：从应用一直看到硬件</a></div><div class="item-sub"><span>2026-08-25</span> <span>Introducing Anyscale GPU Health Observability: From app to hardware</span> <a href="../../read.html?read=anyscale/6a907f6d82c9&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/announcing-native-sandboxing-in-ray" target="_blank" rel="noopener noreferrer">宣布 Ray 原生沙箱能力</a></div><div class="item-sub"><span>2026-08-25</span> <span>Announcing Native Sandboxing in Ray</span> <a href="../../read.html?read=anyscale/aecab8d8c2e2&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/announcing-anyscale-connect-for-kuberay" target="_blank" rel="noopener noreferrer">推出 Anyscale KubeRay Connect：全力押注 Kubernetes</a></div><div class="item-sub"><span>2026-08-25</span> <span>Introducing Anyscale KubeRay Connect: Doubling down on Kubernetes</span> <a href="../../read.html?read=anyscale/36a9c4aa04a9&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/ray-cve-2025-62593-kev-what-you-need-to-know" target="_blank" rel="noopener noreferrer">CVE-2025-62593 与 CISA KEV 收录：Ray 用户需要知道的事</a></div><div class="item-sub"><span>2026-08-19</span> <span>CVE-2025-62593 and the CISA KEV listing: what Ray users need to know</span> <a href="../../read.html?read=anyscale/bc58091a1d8f&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/rdt-ray-direct-transport-fast-easy-weight-syncing-for-rl-reinforcement-learning" target="_blank" rel="noopener noreferrer">用 Ray Direct Transport 实现快速简易的强化学习权重同步（下篇）</a></div><div class="item-sub"><span>2026-08-18</span> <span>Using Ray Direct Transport for Fast and Easy Weight Syncing in Reinforcement Learning (Part 2)</span> <a href="../../read.html?read=anyscale/6ea222e0c5a9&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://anyscale.com/blog/ray-serve-async-inf-in-practice" target="_blank" rel="noopener noreferrer">异步推理实战：基于 Ray Serve 的视频索引服务</a></div><div class="item-sub"><span>2026-08-18</span> <span>Async inference in practice: a video-indexing service on Ray Serve</span> <a href="../../read.html?read=anyscale/8905bc3594af&amp;lang=zh">阅读全文</a></div></li></ul></section>
 
-<section class="card"><h2>政策与免费额度历史异动（2 条）</h2><ul class="item-list"><li><div class="item-title">2026-12-10 · 官网首页注册赠额宣传调整为最高 $500 Credits（对应 KubeRay 专项额度），原 pricing 页的 KubeRay Connect 免费试用横幅已下线。</div><ul class="diff-list"><li><code>free_quota</code>：注册即送 $100 Anyscale Credits（官方 pricing 页原文：&quot;Get started with $100 credit&quot;）；另有 KubeRay 专项 $500 Credits（原文：&quot;$500 in Credits for KubeRay&quot;）；项目模板一键启动附带额度分别为 Multimodal AI 工作流 $3、LLM 训练与推理 $5、微调 PI0.5 VLA $5（原文：&quot;Launch project with $3&quot;、&quot;Launch project with $5&quot;） → 主页标示最高可获 $500 Credits（原文：&quot;Get started with up to $500 credit&quot;）；定价页注册即送 $100 Anyscale Credits（原文：&quot;Get started with $100 credit&quot;）；另有 KubeRay 专项 $500 Credits（原文：&quot;$500 in Credits for KubeRay&quot;）；项目模板一键启动额度分别为 Multimodal AI 工作流 $3、LLM 训练与推理 $5、微调 PI0.5 VLA $5（原文：&quot;Launch project with $3&quot;、&quot;Launch project with $5&quot;）</li><li><code>promotions</code>：KubeRay Connect 免费试用（原文：&quot;KubeRay Connect now available with free trial&quot;），并配套 $500 Credits for KubeRay；另有初创企业扶持计划及 Committed contracts 批量折扣（需商务接触）。 → 提供 KubeRay 专项 $500 Credits（原文：&quot;$500 in Credits for KubeRay&quot;）；Committed contracts 批量折扣需商务接触；此前页面的 KubeRay Connect 试用横幅已撤下。</li></ul></li><li><div class="item-title">2026-11-17 · Anyscale pricing 页新增 KubeRay 专项 $500 Credits 与 KubeRay Connect 免费试用，并把项目模板额度细化为 $3 / $5 / $5，原有 $100 注册额度仍在。</div><ul class="diff-list"><li><code>free_quota</code>：注册即送 $100 Anyscale Credits（官方 pricing 页原文：&quot;Get started with $100 credit&quot;）；项目模板一键启动另含 $5 额度（原文：&quot;Launch project with $5&quot;） → 注册即送 $100 Anyscale Credits（官方 pricing 页原文：&quot;Get started with $100 credit&quot;）；另有 KubeRay 专项 $500 Credits（原文：&quot;$500 in Credits for KubeRay&quot;）；项目模板一键启动附带额度分别为 …</li><li><code>promotions</code>：另有初创企业扶持计划；Committed contracts 提供批量折扣（需商务接触）。 → KubeRay Connect 免费试用（原文：&quot;KubeRay Connect now available with free trial&quot;），并配套 $500 Credits for KubeRay；另有初创企业扶持计划及 Committed contracts 批量折扣（需商务接触）。</li></ul></li></ul></section>
+<section class="card"><h2>政策与免费额度历史异动（2 条）</h2><ul class="item-list" role="list"><li><div class="item-title">2026-12-10 · 官网首页注册赠额宣传调整为最高 $500 Credits（对应 KubeRay 专项额度），原 pricing 页的 KubeRay Connect 免费试用横幅已下线。</div><ul class="diff-list"><li><code>free_quota</code>：注册即送 $100 Anyscale Credits（官方 pricing 页原文：&quot;Get started with $100 credit&quot;）；另有 KubeRay 专项 $500 Credits（原文：&quot;$500 in Credits for KubeRay&quot;）；项目模板一键启动附带额度分别为 Multimodal AI 工作流 $3、LLM 训练与推理 $5、微调 PI0.5 VLA $5（原文：&quot;Launch project with $3&quot;、&quot;Launch project with $5&quot;） → 主页标示最高可获 $500 Credits（原文：&quot;Get started with up to $500 credit&quot;）；定价页注册即送 $100 Anyscale Credits（原文：&quot;Get started with $100 credit&quot;）；另有 KubeRay 专项 $500 Credits（原文：&quot;$500 in Credits for KubeRay&quot;）；项目模板一键启动额度分别为 Multimodal AI 工作流 $3、LLM 训练与推理 $5、微调 PI0.5 VLA $5（原文：&quot;Launch project with $3&quot;、&quot;Launch project with $5&quot;）</li><li><code>promotions</code>：KubeRay Connect 免费试用（原文：&quot;KubeRay Connect now available with free trial&quot;），并配套 $500 Credits for KubeRay；另有初创企业扶持计划及 Committed contracts 批量折扣（需商务接触）。 → 提供 KubeRay 专项 $500 Credits（原文：&quot;$500 in Credits for KubeRay&quot;）；Committed contracts 批量折扣需商务接触；此前页面的 KubeRay Connect 试用横幅已撤下。</li></ul></li><li><div class="item-title">2026-11-17 · Anyscale pricing 页新增 KubeRay 专项 $500 Credits 与 KubeRay Connect 免费试用，并把项目模板额度细化为 $3 / $5 / $5，原有 $100 注册额度仍在。</div><ul class="diff-list"><li><code>free_quota</code>：注册即送 $100 Anyscale Credits（官方 pricing 页原文：&quot;Get started with $100 credit&quot;）；项目模板一键启动另含 $5 额度（原文：&quot;Launch project with $5&quot;） → 注册即送 $100 Anyscale Credits（官方 pricing 页原文：&quot;Get started with $100 credit&quot;）；另有 KubeRay 专项 $500 Credits（原文：&quot;$500 in Credits for KubeRay&quot;）；项目模板一键启动附带额度分别为 …</li><li><code>promotions</code>：另有初创企业扶持计划；Committed contracts 提供批量折扣（需商务接触）。 → KubeRay Connect 免费试用（原文：&quot;KubeRay Connect now available with free trial&quot;），并配套 $500 Credits for KubeRay；另有初创企业扶持计划及 Committed contracts 批量折扣（需商务接触）。</li></ul></li></ul></section>
 <section class="card"><h2>同分区厂商情报（国际大模型与推理平台）</h2><div class="jump-pills"><a href="../anthropic/">Anthropic Claude</a><a href="../openai/">OpenAI</a><a href="../google_gemini/">Google Gemini (Google AI Studio)</a><a href="../xai_grok/">xAI Grok</a><a href="../mistral/">Mistral AI</a><a href="../groq/">Groq Cloud (LPU 推理)</a><a href="../huggingface/">Hugging Face (Inference Providers)</a><a href="../openrouter/">OpenRouter (模型统一网关)</a></div></section>
 
   <section class="cta-strip" aria-label="订阅与支持">
@@ -602,19 +643,14 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
 <script>
 (function(){
   var btn=document.getElementById('theme-btn');
-  var icon=document.getElementById('theme-icon');
-  var label=document.getElementById('theme-label');
   var media=window.matchMedia('(prefers-color-scheme: dark)');
   function sys(){return media.matches?'dark':'light';}
   function eff(){return document.documentElement.getAttribute('data-theme')||sys();}
   function paint(){
-    if(!btn||!icon)return;
+    if(!btn)return;
     var toDark=eff()==='light';
     btn.setAttribute('aria-label',toDark?'当前浅色主题，点击切换深色':'当前深色主题，点击切换浅色');
     btn.title=toDark?'切换深色主题':'切换浅色主题';
-    icon.innerHTML=toDark
-      ?'<path d="M13.5 10.2A5.5 5.5 0 0 1 5.8 2.5a5.5 5.5 0 1 0 7.7 7.7Z" stroke-linejoin="round"/>'
-      :'<circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" stroke-linecap="round"/>';
   }
   paint();
   if(btn){
@@ -632,51 +668,56 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
     applyTheme(e.newValue);paint();
   });
 })();
-document.addEventListener('click', function (e) {
-  var btn = e.target.closest('[data-copy-target],[data-copy-text],[data-copy-md]');
-  if (!btn) return;
-  var mdUrl = btn.getAttribute('data-copy-md');
-  if (mdUrl) {
-    var origLabel = btn.textContent;
-    fetch(mdUrl, { cache: 'no-cache' }).then(function (r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.text();
-    }).then(function (raw) {
-      var body = raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '');
-      copyText(body, function () {
-        btn.textContent = '已复制';
-        setTimeout(function () { btn.textContent = origLabel; }, 1500);
-      });
-    }).catch(function () {});
-    return;
+(function(){
+  var copyTimers=new WeakMap();
+  function flashCopied(btn,origLabel){
+    clearTimeout(copyTimers.get(btn));
+    btn.textContent='已复制';
+    copyTimers.set(btn,setTimeout(function(){btn.textContent=origLabel;},1500));
   }
-  var text = btn.getAttribute('data-copy-text') || '';
-  if (!text) {
-    var id = btn.getAttribute('data-copy-target');
-    var el = id && document.getElementById(id);
-    if (el) text = ('value' in el ? el.value : el.textContent) || '';
-  }
-  if (!text) return;
-  var orig = btn.textContent;
-  copyText(text, function () {
-    btn.textContent = '已复制';
-    setTimeout(function () { btn.textContent = orig; }, 1500);
-  });
-  function copyText(value, done) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(value).then(done, function () { fallback(value, done); });
-    } else {
-      fallback(value, done);
+  function copyText(value,done){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(value).then(done,function(){fallback(value,done);});
+    }else{
+      fallback(value,done);
     }
   }
-  function fallback(value, done) {
-    var a = document.createElement('textarea');
-    a.value = value; a.style.position = 'fixed'; a.style.opacity = '0';
-    document.body.appendChild(a); a.select();
-    try { document.execCommand('copy'); done(); } catch (err) {}
-    document.body.removeChild(a);
+  function fallback(value,done){
+    var prev=document.activeElement;
+    var a=document.createElement('textarea');
+    a.value=value;a.setAttribute('readonly','');
+    a.style.cssText='position:fixed;inset-block-start:0;opacity:0';
+    document.body.append(a);a.select();
+    try{if(document.execCommand('copy'))done();}catch(err){}
+    a.remove();
+    if(prev&&typeof prev.focus==='function')prev.focus({preventScroll:true});
   }
-});
+  document.addEventListener('click',function(e){
+    var btn=e.target.closest('[data-copy-target],[data-copy-text],[data-copy-md]');
+    if(!btn)return;
+    if(!btn.dataset.copyDefault)btn.dataset.copyDefault=btn.textContent;
+    var origLabel=btn.dataset.copyDefault;
+    var mdUrl=btn.getAttribute('data-copy-md');
+    if(mdUrl){
+      fetch(mdUrl,{cache:'no-cache'}).then(function(r){
+        if(!r.ok)throw new Error('HTTP '+r.status);
+        return r.text();
+      }).then(function(raw){
+        var body=raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/,'');
+        copyText(body,function(){flashCopied(btn,origLabel);});
+      }).catch(function(){});
+      return;
+    }
+    var text=btn.getAttribute('data-copy-text')||'';
+    if(!text){
+      var id=btn.getAttribute('data-copy-target');
+      var el=id&&document.getElementById(id);
+      if(el)text=('value' in el?el.value:el.textContent)||'';
+    }
+    if(!text)return;
+    copyText(text,function(){flashCopied(btn,origLabel);});
+  });
+})();
 </script>
 
 </body>

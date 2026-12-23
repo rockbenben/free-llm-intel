@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<meta name="text-scale" content="scale">
 <meta id="theme-color-override" name="theme-color" content="#f6f7f9" media="not all">
 <script>function applyTheme(theme){var o=theme==='light'||theme==='dark';var m=document.querySelector('meta[name="color-scheme"]');if(m)m.content=o?theme:'light dark';var tc=document.getElementById('theme-color-override');if(tc){tc.content=theme==='dark'?'#0e1319':'#f6f7f9';tc.media=o?'all':'not all';}if(o)document.documentElement.setAttribute('data-theme',theme);else document.documentElement.removeAttribute('data-theme');}try{applyTheme(localStorage.getItem('fli-theme'));}catch(e){}</script>
 <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
@@ -31,6 +32,8 @@
 <style>
 :root {
   color-scheme: light dark;
+  accent-color: var(--accent);
+  interpolate-size: allow-keywords;
   --bg: #f6f7f9;
   --surface: #ffffff;
   --surface-subtle: #f1f4f7;
@@ -55,13 +58,13 @@
   --warn-bg: #fffbeb;
   --warn-fg: #92400e;
   --warn-line: #f59e0b;
-  --fs-xs: 12px;
-  --fs-sm: 13px;
-  --fs-md: 14px;
-  --fs-base: 15px;
-  --fs-lg: 17px;
-  --fs-xl: 22px;
-  --fs-2xl: 26px;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.8125rem;
+  --fs-md: 0.875rem;
+  --fs-base: 0.9375rem;
+  --fs-lg: 1.0625rem;
+  --fs-xl: 1.375rem;
+  --fs-2xl: 1.625rem;
   --sp-2: 2px;
   --sp-4: 4px;
   --sp-6: 6px;
@@ -150,6 +153,7 @@ body {
 }
 a { color: var(--accent); text-decoration: none; }
 a:hover { color: var(--accent-hover); text-decoration: underline; }
+::selection { background: var(--accent-soft); color: var(--fg); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--sp-20); }
 .icon { width: 15px; height: 15px; flex: 0 0 auto; }
@@ -199,15 +203,20 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
   border-radius: var(--rd-surface); box-shadow: var(--shadow-card);
   padding: var(--sp-24) var(--sp-32); margin: var(--sp-16) 0;
 }
+main > section.card:nth-of-type(n + 4) {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 20rem;
+}
 .card h2 { margin: 0 0 var(--sp-12); font-size: var(--fs-lg); line-height: 1.35; text-wrap: balance; }
 .card h3 { margin: var(--sp-16) 0 var(--sp-8); font-size: var(--fs-base); }
 .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: var(--sp-16); }
 .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: var(--sp-16); }
 .item-list { list-style: none; margin: 0; padding: 0; }
 .item-list li {
-  padding: var(--sp-10) 0; border-bottom: 1px solid var(--line);
+  padding: var(--sp-10) 0;
 }
-.item-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.item-list li:not(:last-child) { border-bottom: 1px solid var(--line); }
+.item-list li:last-child { padding-bottom: 0; }
 .item-title { font-weight: 600; font-size: var(--fs-base); overflow-wrap: anywhere; }
 .item-sub { font-size: var(--fs-sm); color: var(--muted); margin-top: var(--sp-4); display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
 .prose { font-size: 1rem; line-height: 1.85; }
@@ -263,7 +272,7 @@ table.data th, table.data td {
   border-bottom: 1px solid var(--line); padding: var(--sp-12);
   text-align: left; vertical-align: top;
 }
-table.data th { font-weight: 600; color: var(--muted); background: var(--surface-subtle); }
+table.data th { font-weight: 600; color: var(--muted); background: var(--surface-subtle); text-wrap: balance; }
 table.data td p { margin: 0 0 var(--sp-6); line-height: 1.6; }
 table.data td p:last-child { margin-bottom: 0; }
 table.data td .meta-row { margin-top: var(--sp-6); }
@@ -327,6 +336,18 @@ table.data td code {
 @media (pointer: coarse) {
   .btn { padding: var(--sp-8) var(--sp-12); min-height: 38px; }
   .jump-pills a { padding: var(--sp-6) var(--sp-10); min-height: 34px; display: inline-flex; align-items: center; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  table.data td details::details-content, .rss-address-mobile::details-content {
+    block-size: 0; overflow: clip;
+    transition-property: block-size, content-visibility;
+    transition-duration: 180ms;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+  table.data td details[open]::details-content, .rss-address-mobile[open]::details-content {
+    block-size: auto;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .btn { transition: none; }
@@ -401,6 +422,13 @@ table.data td code {
   transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
 }
 .icon-btn:hover { background: var(--surface-subtle); color: var(--fg); text-decoration: none; }
+.theme-icon-sun { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-icon-moon { display: none; }
+  :root:not([data-theme="light"]) .theme-icon-sun { display: inline; }
+}
+:root[data-theme="dark"] .theme-icon-moon { display: none; }
+:root[data-theme="dark"] .theme-icon-sun { display: inline; }
 .nav-rss { position: relative; }
 .nav-rss > summary { list-style: none; }
 .nav-rss > summary::-webkit-details-marker { display: none; }
@@ -451,6 +479,18 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
   .icon-btn { min-width: 30px; min-height: 36px; padding: var(--sp-4); }
   .footer-links a { display: inline-flex; align-items: center; min-height: 34px; }
 }
+@media (prefers-reduced-motion: no-preference) {
+  table.data td details::details-content, .rss-address-mobile::details-content {
+    block-size: 0; overflow: clip;
+    transition-property: block-size, content-visibility;
+    transition-duration: 180ms;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+  table.data td details[open]::details-content, .rss-address-mobile[open]::details-content {
+    block-size: auto;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .brand-link, .nav-links a, .icon-btn { transition: none; }
 }
@@ -500,7 +540,8 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
       </a>
       <button type="button" class="icon-btn theme-btn" id="theme-btn" aria-label="切换浅色或深色主题" title="切换浅色或深色主题">
         <svg class="icon" id="theme-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-          <path d="M13.5 10.2A5.5 5.5 0 0 1 5.8 2.5a5.5 5.5 0 1 0 7.7 7.7Z" stroke-linejoin="round"/>
+          <g class="theme-icon-moon"><path d="M13.5 10.2A5.5 5.5 0 0 1 5.8 2.5a5.5 5.5 0 1 0 7.7 7.7Z" stroke-linejoin="round"/></g>
+          <g class="theme-icon-sun"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" stroke-linecap="round"/></g>
         </svg>
       </button>
     </div>
@@ -565,7 +606,7 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
 
 
 
-<section class="card"><h2>政策与免费额度历史异动（1 条）</h2><ul class="item-list"><li><div class="item-title">2026-11-17 · 官方定价页已改为全部模型按 token 计费（无订阅、无最低消费），不再出现免费套餐（free tier）与 compact/apply/rank/search 免费编程模型，模型阵容换成 DeepSeek V4、Kimi K3、GLM 5.3 等通用模型。</div><ul class="diff-list"><li><code>free_quota</code>：官方定价页原文：提供在线 Playground 并可“从免费套餐（free tier）开始在您的应用中测试 Relace 模型”（Sign Up for Free）；具体免费额度未公开数字，以注册后控制台为准 → 官方定价页原文：“All models are billed per token, pay as you go, with no subscription or minimum.” 页面已不再出现免费套餐（free tier）、Playground 免费测试或任何免费额度表述，全部模型按每百万 token 计…</li><li><code>free_models</code>：面向编程智能体的推理模型 relace-compact、relace-apply-3、relace-rank、relace-search（代码改写/检索/排序）—— 免费套餐（free tier）可用，具体配额注册后查看 → DeepSeek V4 Pro —— 无免费额度，按 token 计费：输入 $0.50 / 缓存输入 $0.05 / 输出 $2.00（每百万 token）、DeepSeek V4 Flash —— 无免费额度，按 token 计费：输入 $0.07 / 缓存输入 $0.014 / 输出 $0.14…</li><li><code>validity</code>：以注册后控制台显示为准 → 不适用（无免费额度，按每次请求的 token 用量实时计费）</li><li><code>tier_caveats</code>：免费套餐配额不公开数字，官方定价页只写可从 free tier 开始测试，具体限额要注册后在控制台查看、免费模型是编程 Agent 专用模型（compact/apply/rank/search），不是通用对话模型 → 定价页已无 free tier 表述，明确为“按 token 付费、无订阅或最低消费”、页面所列模型为 DeepSeek V4、Kimi K3、GLM 5.3 等通用模型，不再是 compact/apply/rank/search 编程专用模型、官方称会频繁调价，以请求时 API 返回的价格为准、同一批模型也可通过 …</li><li><code>preconditions</code>：官网注册（免费套餐入口）；企业部署可预约 guided onboarding → 在 app.relace.ai 注册并获取 API Key（按 token 付费）；大批量可邮件联系 volume pricing。</li><li><code>notes</code>：免费套餐具体配额需注册后查看；定价页主打 token 计费的基础设施套餐。 → 免费套餐在本页已无任何痕迹，疑似取消；当前为纯按 token 计费的基础设施定价，另提供 OpenRouter 作为接入渠道。</li></ul></li></ul></section>
+<section class="card"><h2>政策与免费额度历史异动（1 条）</h2><ul class="item-list" role="list"><li><div class="item-title">2026-11-17 · 官方定价页已改为全部模型按 token 计费（无订阅、无最低消费），不再出现免费套餐（free tier）与 compact/apply/rank/search 免费编程模型，模型阵容换成 DeepSeek V4、Kimi K3、GLM 5.3 等通用模型。</div><ul class="diff-list"><li><code>free_quota</code>：官方定价页原文：提供在线 Playground 并可“从免费套餐（free tier）开始在您的应用中测试 Relace 模型”（Sign Up for Free）；具体免费额度未公开数字，以注册后控制台为准 → 官方定价页原文：“All models are billed per token, pay as you go, with no subscription or minimum.” 页面已不再出现免费套餐（free tier）、Playground 免费测试或任何免费额度表述，全部模型按每百万 token 计…</li><li><code>free_models</code>：面向编程智能体的推理模型 relace-compact、relace-apply-3、relace-rank、relace-search（代码改写/检索/排序）—— 免费套餐（free tier）可用，具体配额注册后查看 → DeepSeek V4 Pro —— 无免费额度，按 token 计费：输入 $0.50 / 缓存输入 $0.05 / 输出 $2.00（每百万 token）、DeepSeek V4 Flash —— 无免费额度，按 token 计费：输入 $0.07 / 缓存输入 $0.014 / 输出 $0.14…</li><li><code>validity</code>：以注册后控制台显示为准 → 不适用（无免费额度，按每次请求的 token 用量实时计费）</li><li><code>tier_caveats</code>：免费套餐配额不公开数字，官方定价页只写可从 free tier 开始测试，具体限额要注册后在控制台查看、免费模型是编程 Agent 专用模型（compact/apply/rank/search），不是通用对话模型 → 定价页已无 free tier 表述，明确为“按 token 付费、无订阅或最低消费”、页面所列模型为 DeepSeek V4、Kimi K3、GLM 5.3 等通用模型，不再是 compact/apply/rank/search 编程专用模型、官方称会频繁调价，以请求时 API 返回的价格为准、同一批模型也可通过 …</li><li><code>preconditions</code>：官网注册（免费套餐入口）；企业部署可预约 guided onboarding → 在 app.relace.ai 注册并获取 API Key（按 token 付费）；大批量可邮件联系 volume pricing。</li><li><code>notes</code>：免费套餐具体配额需注册后查看；定价页主打 token 计费的基础设施套餐。 → 免费套餐在本页已无任何痕迹，疑似取消；当前为纯按 token 计费的基础设施定价，另提供 OpenRouter 作为接入渠道。</li></ul></li></ul></section>
 <section class="card"><h2>同分区厂商情报（国际大模型与推理平台）</h2><div class="jump-pills"><a href="../anthropic/">Anthropic Claude</a><a href="../openai/">OpenAI</a><a href="../google_gemini/">Google Gemini (Google AI Studio)</a><a href="../xai_grok/">xAI Grok</a><a href="../mistral/">Mistral AI</a><a href="../groq/">Groq Cloud (LPU 推理)</a><a href="../huggingface/">Hugging Face (Inference Providers)</a><a href="../openrouter/">OpenRouter (模型统一网关)</a></div></section>
 
   <section class="cta-strip" aria-label="订阅与支持">
@@ -602,19 +643,14 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
 <script>
 (function(){
   var btn=document.getElementById('theme-btn');
-  var icon=document.getElementById('theme-icon');
-  var label=document.getElementById('theme-label');
   var media=window.matchMedia('(prefers-color-scheme: dark)');
   function sys(){return media.matches?'dark':'light';}
   function eff(){return document.documentElement.getAttribute('data-theme')||sys();}
   function paint(){
-    if(!btn||!icon)return;
+    if(!btn)return;
     var toDark=eff()==='light';
     btn.setAttribute('aria-label',toDark?'当前浅色主题，点击切换深色':'当前深色主题，点击切换浅色');
     btn.title=toDark?'切换深色主题':'切换浅色主题';
-    icon.innerHTML=toDark
-      ?'<path d="M13.5 10.2A5.5 5.5 0 0 1 5.8 2.5a5.5 5.5 0 1 0 7.7 7.7Z" stroke-linejoin="round"/>'
-      :'<circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" stroke-linecap="round"/>';
   }
   paint();
   if(btn){
@@ -632,51 +668,56 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
     applyTheme(e.newValue);paint();
   });
 })();
-document.addEventListener('click', function (e) {
-  var btn = e.target.closest('[data-copy-target],[data-copy-text],[data-copy-md]');
-  if (!btn) return;
-  var mdUrl = btn.getAttribute('data-copy-md');
-  if (mdUrl) {
-    var origLabel = btn.textContent;
-    fetch(mdUrl, { cache: 'no-cache' }).then(function (r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.text();
-    }).then(function (raw) {
-      var body = raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '');
-      copyText(body, function () {
-        btn.textContent = '已复制';
-        setTimeout(function () { btn.textContent = origLabel; }, 1500);
-      });
-    }).catch(function () {});
-    return;
+(function(){
+  var copyTimers=new WeakMap();
+  function flashCopied(btn,origLabel){
+    clearTimeout(copyTimers.get(btn));
+    btn.textContent='已复制';
+    copyTimers.set(btn,setTimeout(function(){btn.textContent=origLabel;},1500));
   }
-  var text = btn.getAttribute('data-copy-text') || '';
-  if (!text) {
-    var id = btn.getAttribute('data-copy-target');
-    var el = id && document.getElementById(id);
-    if (el) text = ('value' in el ? el.value : el.textContent) || '';
-  }
-  if (!text) return;
-  var orig = btn.textContent;
-  copyText(text, function () {
-    btn.textContent = '已复制';
-    setTimeout(function () { btn.textContent = orig; }, 1500);
-  });
-  function copyText(value, done) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(value).then(done, function () { fallback(value, done); });
-    } else {
-      fallback(value, done);
+  function copyText(value,done){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(value).then(done,function(){fallback(value,done);});
+    }else{
+      fallback(value,done);
     }
   }
-  function fallback(value, done) {
-    var a = document.createElement('textarea');
-    a.value = value; a.style.position = 'fixed'; a.style.opacity = '0';
-    document.body.appendChild(a); a.select();
-    try { document.execCommand('copy'); done(); } catch (err) {}
-    document.body.removeChild(a);
+  function fallback(value,done){
+    var prev=document.activeElement;
+    var a=document.createElement('textarea');
+    a.value=value;a.setAttribute('readonly','');
+    a.style.cssText='position:fixed;inset-block-start:0;opacity:0';
+    document.body.append(a);a.select();
+    try{if(document.execCommand('copy'))done();}catch(err){}
+    a.remove();
+    if(prev&&typeof prev.focus==='function')prev.focus({preventScroll:true});
   }
-});
+  document.addEventListener('click',function(e){
+    var btn=e.target.closest('[data-copy-target],[data-copy-text],[data-copy-md]');
+    if(!btn)return;
+    if(!btn.dataset.copyDefault)btn.dataset.copyDefault=btn.textContent;
+    var origLabel=btn.dataset.copyDefault;
+    var mdUrl=btn.getAttribute('data-copy-md');
+    if(mdUrl){
+      fetch(mdUrl,{cache:'no-cache'}).then(function(r){
+        if(!r.ok)throw new Error('HTTP '+r.status);
+        return r.text();
+      }).then(function(raw){
+        var body=raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/,'');
+        copyText(body,function(){flashCopied(btn,origLabel);});
+      }).catch(function(){});
+      return;
+    }
+    var text=btn.getAttribute('data-copy-text')||'';
+    if(!text){
+      var id=btn.getAttribute('data-copy-target');
+      var el=id&&document.getElementById(id);
+      if(el)text=('value' in el?el.value:el.textContent)||'';
+    }
+    if(!text)return;
+    copyText(text,function(){flashCopied(btn,origLabel);});
+  });
+})();
 </script>
 
 </body>

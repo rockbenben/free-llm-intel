@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<meta name="text-scale" content="scale">
 <meta id="theme-color-override" name="theme-color" content="#f6f7f9" media="not all">
 <title>LLM 情报周报 / 月报 · free-llm-intel</title>
 <meta name="description" content="LLM 周报与月报：额度与政策变化、模型发布和实用文章。">
@@ -32,6 +33,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
 <style>
   :root {
     color-scheme: light dark;
+    accent-color: var(--accent);
     --bg: #f6f7f9;
     --surface: #ffffff;
     --surface-subtle: #f1f4f7;
@@ -53,13 +55,13 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     --warn-bg: #fffbeb;
     --warn-fg: #92400e;
     --warn-line: #f59e0b;
-    --fs-xs: 12px;
-    --fs-sm: 13px;
-    --fs-md: 14px;
-    --fs-base: 15px;
-    --fs-lg: 17px;
-    --fs-xl: 22px;
-    --fs-2xl: 24px;
+    --fs-xs: 0.75rem;
+    --fs-sm: 0.8125rem;
+    --fs-md: 0.875rem;
+    --fs-base: 0.9375rem;
+    --fs-lg: 1.0625rem;
+    --fs-xl: 1.375rem;
+    --fs-2xl: 1.5rem;
     --sp-2: 2px;
     --sp-4: 4px;
     --sp-6: 6px;
@@ -145,6 +147,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   }
   a { color: var(--accent); text-decoration: none; text-underline-offset: 2px; }
   a:hover { color: var(--accent-hover); text-decoration: underline; }
+  ::selection { background: var(--accent-soft); color: var(--fg); }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: var(--sp-2); }
 
   .icon { width: 15px; height: 15px; flex: 0 0 auto; }
@@ -296,7 +299,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     border: 1px solid var(--line); padding: var(--sp-6) var(--sp-10);
     text-align: left; vertical-align: top;
   }
-  .prose th { background: var(--surface-subtle); font-weight: 600; }
+  .prose th { background: var(--surface-subtle); font-weight: 600; text-wrap: balance; }
   .prose a {
     text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px;
     text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
@@ -417,6 +420,13 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
 }
 .icon-btn:hover { background: var(--surface-subtle); color: var(--fg); text-decoration: none; }
+.theme-icon-sun { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-icon-moon { display: none; }
+  :root:not([data-theme="light"]) .theme-icon-sun { display: inline; }
+}
+:root[data-theme="dark"] .theme-icon-moon { display: none; }
+:root[data-theme="dark"] .theme-icon-sun { display: inline; }
 .nav-rss { position: relative; }
 .nav-rss > summary { list-style: none; }
 .nav-rss > summary::-webkit-details-marker { display: none; }
@@ -466,6 +476,18 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
   .topbar-tools { gap: var(--sp-2); }
   .icon-btn { min-width: 30px; min-height: 36px; padding: var(--sp-4); }
   .footer-links a { display: inline-flex; align-items: center; min-height: 34px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  table.data td details::details-content, .rss-address-mobile::details-content {
+    block-size: 0; overflow: clip;
+    transition-property: block-size, content-visibility;
+    transition-duration: 180ms;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+  table.data td details[open]::details-content, .rss-address-mobile[open]::details-content {
+    block-size: auto;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .brand-link, .nav-links a, .icon-btn { transition: none; }
@@ -518,7 +540,8 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
       </a>
       <button type="button" class="icon-btn theme-btn" id="theme-btn" aria-label="切换浅色或深色主题" title="切换浅色或深色主题">
         <svg class="icon" id="theme-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-          <path d="M13.5 10.2A5.5 5.5 0 0 1 5.8 2.5a5.5 5.5 0 1 0 7.7 7.7Z" stroke-linejoin="round"/>
+          <g class="theme-icon-moon"><path d="M13.5 10.2A5.5 5.5 0 0 1 5.8 2.5a5.5 5.5 0 1 0 7.7 7.7Z" stroke-linejoin="round"/></g>
+          <g class="theme-icon-sun"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" stroke-linecap="round"/></g>
         </svg>
       </button>
     </div>
@@ -548,6 +571,7 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
 })();
 </script>
 <!-- FRAME-HEADER:END -->
+<span class="sr-only" id="copy-status" role="status"></span>
 <div class="wrap">
   <h1 class="sr-only">LLM 情报周报与月报</h1>
   <main class="layout" id="main-content" tabindex="-1">
@@ -557,7 +581,7 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
         <button type="button" data-kind="monthly" aria-pressed="false">月报</button>
       </div>
       <p class="side-note" id="side-note">正在加载往期…</p>
-      <ul class="issues" id="issues"></ul>
+      <ul class="issues" id="issues" role="list"></ul>
     </aside>
 
     <article class="content">
@@ -622,14 +646,11 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
     return document.documentElement.getAttribute('data-theme') || systemTheme();
   }
   function paintThemeBtn() {
-    if (!els.themeBtn || !els.themeIcon) return;
+    if (!els.themeBtn) return;
     var cur = effectiveTheme();
     var toDark = cur === 'light';
     els.themeBtn.setAttribute('aria-label', toDark ? '当前浅色主题，点击切换深色' : '当前深色主题，点击切换浅色');
     els.themeBtn.title = toDark ? '切换深色主题' : '切换浅色主题';
-    els.themeIcon.innerHTML = toDark
-      ? '<path d="M13.5 10.2A5.5 5.5 0 0 1 5.8 2.5a5.5 5.5 0 1 0 7.7 7.7Z" stroke-linejoin="round"/>'
-      : '<circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" stroke-linecap="round"/>';
   }
   paintThemeBtn();
   els.themeBtn.addEventListener('click', function () {
@@ -777,9 +798,23 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
     els.note.textContent = '周报 ' + weekly + ' 期 · 月报 ' + monthly + ' 期';
   }
 
+  function setBodyStatus(text, isError, linkHref, linkLabel) {
+    var p = document.createElement('p');
+    p.className = isError ? 'status error' : 'status';
+    p.textContent = text;
+    if (linkHref) {
+      var a = document.createElement('a');
+      a.href = safeHref(linkHref);
+      a.textContent = linkLabel || linkHref;
+      p.appendChild(a);
+      p.appendChild(document.createTextNode('。'));
+    }
+    els.body.replaceChildren(p);
+  }
+
   function renderList() {
     var rows = rowsFor(state.kind);
-    els.list.innerHTML = '';
+    var frag = document.createDocumentFragment();
     rows.forEach(function (row) {
       var li = document.createElement('li');
       var button = document.createElement('button');
@@ -801,8 +836,9 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
         select(row.kind, row.period, true);
       });
       li.appendChild(button);
-      els.list.appendChild(li);
+      frag.appendChild(li);
     });
+    els.list.replaceChildren(frag);
   }
 
   function setUrl(kind, period, push) {
@@ -826,17 +862,16 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
     setUrl(kind, period, push);
     els.title.textContent = row.title;
     els.raw.href = row.path;
-    els.body.innerHTML = '<p class="status">正在加载报告…</p>';
+    setBodyStatus('正在加载报告…', false);
     fetch(row.path, { cache: 'no-cache' }).then(function (response) {
       if (!response.ok) throw new Error('HTTP ' + response.status);
       return response.text();
     }).then(function (text) {
       state.raw = text;
       els.body.innerHTML = mdToHtml(text);
+      els.body.querySelectorAll('pre').forEach(function (pre) { pre.tabIndex = 0; });
     }).catch(function (error) {
-      els.body.innerHTML = '<p class="status error">报告加载失败（' +
-        escHtml(error.message) + '）。可直接打开 <a href="' + escAttr(row.path) +
-        '">' + escHtml(row.path) + '</a>。</p>';
+      setBodyStatus('报告加载失败（' + error.message + '）。可直接打开 ', true, row.path, row.path);
     });
   }
 
@@ -849,13 +884,26 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
     select(kind, rows[0].period, true);
   });
 
+  var copyTimer = null;
+  var lastCopyMsg = '';
   els.copy.addEventListener('click', function () {
     if (!state.raw) return;
     // 复制给外发用的正文：frontmatter 是站点元数据，粘进公众号 / Markdown 编辑器只会添乱。
     var body = state.raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '');
+    var status = document.getElementById('copy-status');
     var done = function () {
+      clearTimeout(copyTimer);
       els.copy.textContent = '已复制';
-      setTimeout(function () { els.copy.textContent = '复制 Markdown'; }, 1500);
+      if (status) {
+        var msg = 'Markdown 正文已复制到剪贴板';
+        if (msg === lastCopyMsg) msg += '\u00A0';
+        lastCopyMsg = msg;
+        status.textContent = msg;
+      }
+      copyTimer = setTimeout(function () {
+        els.copy.textContent = '复制 Markdown';
+        if (status) status.textContent = '';
+      }, 1500);
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(body).then(done, fallback);
@@ -863,14 +911,16 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
       fallback();
     }
     function fallback() {
+      var prev = document.activeElement;
       var area = document.createElement('textarea');
       area.value = body;
-      area.style.position = 'fixed';
-      area.style.opacity = '0';
-      document.body.appendChild(area);
+      area.setAttribute('readonly', '');
+      area.style.cssText = 'position:fixed;inset-block-start:0;opacity:0';
+      document.body.append(area);
       area.select();
-      try { document.execCommand('copy'); done(); } catch (e) {}
-      document.body.removeChild(area);
+      try { if (document.execCommand('copy')) done(); } catch (e) {}
+      area.remove();
+      if (prev && typeof prev.focus === 'function') prev.focus({ preventScroll: true });
     }
   });
 
@@ -887,7 +937,7 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
   }).then(function (data) {
     state.rows = data.digests || [];
     if (!state.rows.length) {
-      els.body.innerHTML = '<p class="status">还没有周报 / 月报。等下一次巡检生成后再来看。</p>';
+      setBodyStatus('还没有周报 / 月报。等下一次巡检生成后再来看。', false);
       els.note.textContent = '暂无期数';
       return;
     }
@@ -903,8 +953,7 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
     select(kind, period, false);
   }).catch(function (error) {
     els.note.textContent = '索引读取失败';
-    els.body.innerHTML = '<p class="status error">周报索引读取失败（' +
-      escHtml(error.message) + '）。若这是本地文件，请通过 http 访问。</p>';
+    setBodyStatus('周报索引读取失败（' + error.message + '）。若这是本地文件，请通过 http 访问。', true);
   });
 })();
 </script>

@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<meta name="text-scale" content="scale">
 <meta id="theme-color-override" name="theme-color" content="#f6f7f9" media="not all">
 <script>function applyTheme(theme){var o=theme==='light'||theme==='dark';var m=document.querySelector('meta[name="color-scheme"]');if(m)m.content=o?theme:'light dark';var tc=document.getElementById('theme-color-override');if(tc){tc.content=theme==='dark'?'#0e1319':'#f6f7f9';tc.media=o?'all':'not all';}if(o)document.documentElement.setAttribute('data-theme',theme);else document.documentElement.removeAttribute('data-theme');}try{applyTheme(localStorage.getItem('fli-theme'));}catch(e){}</script>
 <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
@@ -31,6 +32,8 @@
 <style>
 :root {
   color-scheme: light dark;
+  accent-color: var(--accent);
+  interpolate-size: allow-keywords;
   --bg: #f6f7f9;
   --surface: #ffffff;
   --surface-subtle: #f1f4f7;
@@ -55,13 +58,13 @@
   --warn-bg: #fffbeb;
   --warn-fg: #92400e;
   --warn-line: #f59e0b;
-  --fs-xs: 12px;
-  --fs-sm: 13px;
-  --fs-md: 14px;
-  --fs-base: 15px;
-  --fs-lg: 17px;
-  --fs-xl: 22px;
-  --fs-2xl: 26px;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.8125rem;
+  --fs-md: 0.875rem;
+  --fs-base: 0.9375rem;
+  --fs-lg: 1.0625rem;
+  --fs-xl: 1.375rem;
+  --fs-2xl: 1.625rem;
   --sp-2: 2px;
   --sp-4: 4px;
   --sp-6: 6px;
@@ -150,6 +153,7 @@ body {
 }
 a { color: var(--accent); text-decoration: none; }
 a:hover { color: var(--accent-hover); text-decoration: underline; }
+::selection { background: var(--accent-soft); color: var(--fg); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--sp-20); }
 .icon { width: 15px; height: 15px; flex: 0 0 auto; }
@@ -199,15 +203,20 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
   border-radius: var(--rd-surface); box-shadow: var(--shadow-card);
   padding: var(--sp-24) var(--sp-32); margin: var(--sp-16) 0;
 }
+main > section.card:nth-of-type(n + 4) {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 20rem;
+}
 .card h2 { margin: 0 0 var(--sp-12); font-size: var(--fs-lg); line-height: 1.35; text-wrap: balance; }
 .card h3 { margin: var(--sp-16) 0 var(--sp-8); font-size: var(--fs-base); }
 .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: var(--sp-16); }
 .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: var(--sp-16); }
 .item-list { list-style: none; margin: 0; padding: 0; }
 .item-list li {
-  padding: var(--sp-10) 0; border-bottom: 1px solid var(--line);
+  padding: var(--sp-10) 0;
 }
-.item-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.item-list li:not(:last-child) { border-bottom: 1px solid var(--line); }
+.item-list li:last-child { padding-bottom: 0; }
 .item-title { font-weight: 600; font-size: var(--fs-base); overflow-wrap: anywhere; }
 .item-sub { font-size: var(--fs-sm); color: var(--muted); margin-top: var(--sp-4); display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
 .prose { font-size: 1rem; line-height: 1.85; }
@@ -263,7 +272,7 @@ table.data th, table.data td {
   border-bottom: 1px solid var(--line); padding: var(--sp-12);
   text-align: left; vertical-align: top;
 }
-table.data th { font-weight: 600; color: var(--muted); background: var(--surface-subtle); }
+table.data th { font-weight: 600; color: var(--muted); background: var(--surface-subtle); text-wrap: balance; }
 table.data td p { margin: 0 0 var(--sp-6); line-height: 1.6; }
 table.data td p:last-child { margin-bottom: 0; }
 table.data td .meta-row { margin-top: var(--sp-6); }
@@ -327,6 +336,18 @@ table.data td code {
 @media (pointer: coarse) {
   .btn { padding: var(--sp-8) var(--sp-12); min-height: 38px; }
   .jump-pills a { padding: var(--sp-6) var(--sp-10); min-height: 34px; display: inline-flex; align-items: center; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  table.data td details::details-content, .rss-address-mobile::details-content {
+    block-size: 0; overflow: clip;
+    transition-property: block-size, content-visibility;
+    transition-duration: 180ms;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+  table.data td details[open]::details-content, .rss-address-mobile[open]::details-content {
+    block-size: auto;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .btn { transition: none; }
@@ -401,6 +422,13 @@ table.data td code {
   transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
 }
 .icon-btn:hover { background: var(--surface-subtle); color: var(--fg); text-decoration: none; }
+.theme-icon-sun { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-icon-moon { display: none; }
+  :root:not([data-theme="light"]) .theme-icon-sun { display: inline; }
+}
+:root[data-theme="dark"] .theme-icon-moon { display: none; }
+:root[data-theme="dark"] .theme-icon-sun { display: inline; }
 .nav-rss { position: relative; }
 .nav-rss > summary { list-style: none; }
 .nav-rss > summary::-webkit-details-marker { display: none; }
@@ -451,6 +479,18 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
   .icon-btn { min-width: 30px; min-height: 36px; padding: var(--sp-4); }
   .footer-links a { display: inline-flex; align-items: center; min-height: 34px; }
 }
+@media (prefers-reduced-motion: no-preference) {
+  table.data td details::details-content, .rss-address-mobile::details-content {
+    block-size: 0; overflow: clip;
+    transition-property: block-size, content-visibility;
+    transition-duration: 180ms;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+  table.data td details[open]::details-content, .rss-address-mobile[open]::details-content {
+    block-size: auto;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .brand-link, .nav-links a, .icon-btn { transition: none; }
 }
@@ -500,7 +540,8 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
       </a>
       <button type="button" class="icon-btn theme-btn" id="theme-btn" aria-label="切换浅色或深色主题" title="切换浅色或深色主题">
         <svg class="icon" id="theme-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-          <path d="M13.5 10.2A5.5 5.5 0 0 1 5.8 2.5a5.5 5.5 0 1 0 7.7 7.7Z" stroke-linejoin="round"/>
+          <g class="theme-icon-moon"><path d="M13.5 10.2A5.5 5.5 0 0 1 5.8 2.5a5.5 5.5 0 1 0 7.7 7.7Z" stroke-linejoin="round"/></g>
+          <g class="theme-icon-sun"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" stroke-linecap="round"/></g>
         </svg>
       </button>
     </div>
@@ -563,9 +604,9 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
 </section>
 
 <section class="card"><h2>官方动态 RSS 订阅</h2><p style="margin:0 0 var(--sp-8);color:var(--muted);font-size:var(--fs-sm)">官网提供原生 RSS，本站同步提供标题汉化与全文镜像</p><div class="code-box"><span>中文 RSS</span><code id="rss-zh-aws_bedrock">https://free-llm-intel.aishort.top/feeds/llm-news-aws_bedrock.xml</code><button type="button" class="btn" data-copy-target="rss-zh-aws_bedrock">复制地址</button><a class="btn" href="../../feeds/llm-news-aws_bedrock.xml">打开 XML</a></div><div class="code-box"><span>英文 RSS</span><code id="rss-en-aws_bedrock">https://free-llm-intel.aishort.top/feeds/llm-news-aws_bedrock.en.xml</code><button type="button" class="btn" data-copy-target="rss-en-aws_bedrock">复制地址</button><a class="btn" href="../../feeds/llm-news-aws_bedrock.en.xml">打开 XML</a></div></section>
-<section class="card"><h2>最新官方动态与更新日志（共 913 篇，展示最近 30 篇）</h2><ul class="item-list"><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/introducing-migrating-evaluators-to-agentcore-skill-automated-migration-of-custom-evaluators-to-amazon-bedrock-agentcore/" target="_blank" rel="noopener noreferrer">介绍将评估器迁移到 AgentCore 技能：将自定义评估器自动迁移到 Amazon Bedrock AgentCore</a></div><div class="item-sub"><span>2026-12-22</span> <span>Introducing migrating-evaluators-to-agentcore skill: Automated migration of custom evaluators to Amazon Bedrock AgentCore</span> <a href="../../read.html?read=aws_bedrock/05d43112a359&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/how-sap-post-trained-amazon-nova-for-abap-and-proprietary-enterprise-code-with-amazon-nova-forge/" target="_blank" rel="noopener noreferrer">SAP 如何使用 Amazon Nova Forge 对 Amazon Nova 进行 ABAP 和专有企业代码的后训练</a></div><div class="item-sub"><span>2026-12-22</span> <span>How SAP post-trained Amazon Nova for ABAP and proprietary enterprise code with Amazon Nova Forge</span> <a href="../../read.html?read=aws_bedrock/389e57709555&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/legacy-etl-migration-with-snaplogic-and-amazon-bedrock-agentcore/" target="_blank" rel="noopener noreferrer">使用 SnapLogic 和 Amazon Bedrock AgentCore 进行旧版 ETL 迁移</a></div><div class="item-sub"><span>2026-12-21</span> <span>Legacy ETL migration with SnapLogic and Amazon Bedrock AgentCore</span> <a href="../../read.html?read=aws_bedrock/0cad844ca666&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/introducing-claude-opus-5-6-and-claude-sonnet-5-6-on-aws/" target="_blank" rel="noopener noreferrer">在 AWS 上推出 Claude Opus 5.6 和 Claude Sonnet 5.6</a></div><div class="item-sub"><span>2026-12-21</span> <span>Introducing Claude Opus 5.6 and Claude Sonnet 5.6 on AWS</span> <a href="../../read.html?read=aws_bedrock/df07f0946063&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/encoding-ai-discovered-document-linkage-rules-with-amazon-bedrock-and-amazon-redshift/" target="_blank" rel="noopener noreferrer">使用 Amazon Bedrock 和 Amazon Redshift 对 AI 发现的文档链接规则进行编码</a></div><div class="item-sub"><span>2026-12-21</span> <span>Encoding AI-discovered document linkage rules with Amazon Bedrock and Amazon Redshift</span> <a href="../../read.html?read=aws_bedrock/d2096e0d2523&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/calibrate-llm-judges-with-human-experts-using-dataset-generation-in-amazon-bedrock-agentcore-evaluation/" target="_blank" rel="noopener noreferrer">使用 Amazon Bedrock AgentCore 评估中的数据集生成与人类专家一起校准 LLM 法官</a></div><div class="item-sub"><span>2026-12-21</span> <span>Calibrate LLM judges with human experts using dataset generation in Amazon Bedrock AgentCore evaluation</span> <a href="../../read.html?read=aws_bedrock/695ac4b79f52&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/understanding-ai-agent-costs-agent-level-cost-visibility-with-amazon-bedrock-agentcore/" target="_blank" rel="noopener noreferrer">了解 AI agent 成本：通过 Amazon Bedrock AgentCore 查看 agent 级别的成本</a></div><div class="item-sub"><span>2026-12-18</span> <span>Understanding AI agent costs: Agent-level cost visibility with Amazon Bedrock AgentCore</span> <a href="../../read.html?read=aws_bedrock/70a519cc995f&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock/" target="_blank" rel="noopener noreferrer">在 Amazon Bedrock 上推出 GLM 5.4</a></div><div class="item-sub"><span>2026-12-18</span> <span>Introducing GLM 5.4 on Amazon Bedrock</span> <a href="../../read.html?read=aws_bedrock/8e3588543d08&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/how-sevii-builds-autonomous-cyber-defense-agents-with-amazon-bedrock/" target="_blank" rel="noopener noreferrer">Sevii 如何利用 Amazon Bedrock 构建自主网络防御智能体</a></div><div class="item-sub"><span>2026-12-16</span> <span>How Sevii builds autonomous cyber defense agents with Amazon Bedrock</span> <a href="../../read.html?read=aws_bedrock/e3010c50a3fa&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in-sagemaker-ai-optimizer/" target="_blank" rel="noopener noreferrer">通过 SageMaker AI 优化器中的生成式 AI 在线模型监控来监控、比较和改进模型</a></div><div class="item-sub"><span>2026-12-15</span> <span>Monitor, compare, and improve models with generative AI online model monitoring in SageMaker AI optimizer</span> <a href="../../read.html?read=aws_bedrock/f4a6c4cb88ef&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/introducing-support-for-new-effects-with-amazon-bedrock-guardrails-in-amazon-bedrock-agentcore-policy-authoring/" target="_blank" rel="noopener noreferrer">在 Amazon Bedrock AgentCore 策略创作中引入了对 Amazon Bedrock Guardrails 新效果的支持</a></div><div class="item-sub"><span>2026-12-15</span> <span>Introducing support for new effects with Amazon Bedrock Guardrails in Amazon Bedrock AgentCore Policy authoring</span> <a href="../../read.html?read=aws_bedrock/90a6e61d9c12&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/how-churchill-downs-prepared-paddock-pro-for-derby-scale-on-amazon-bedrock/" target="_blank" rel="noopener noreferrer">Churchill Downs 如何在 Amazon Bedrock 上为 Derby 规模准备 Paddock PRO</a></div><div class="item-sub"><span>2026-12-15</span> <span>How Churchill Downs prepared Paddock PRO for Derby scale on Amazon Bedrock</span> <a href="../../read.html?read=aws_bedrock/c937b1d1e967&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/harness-engineering-in-practice-moving-deep-insight-from-development-to-production/" target="_blank" rel="noopener noreferrer">实践中的线束工程：将 Deep Insight 从开发转向生产</a></div><div class="item-sub"><span>2026-12-15</span> <span>Harness engineering in practice: moving Deep Insight from development to production</span> <a href="../../read.html?read=aws_bedrock/9ec102d0819d&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/build-human-in-the-loop-multi-agent-workflows-with-amazon-bedrock-agentcore/" target="_blank" rel="noopener noreferrer">使用 Amazon Bedrock AgentCore 构建人机循环多代理工作流程</a></div><div class="item-sub"><span>2026-12-15</span> <span>Build human-in-the-loop multi-agent workflows with Amazon Bedrock AgentCore</span> <a href="../../read.html?read=aws_bedrock/ffc12d7c8745&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/reinvent-2026-recap-control-ai-costs-and-govern-agent-fleets-with-amazon-bedrock-agentcore-and-strands/" target="_blank" rel="noopener noreferrer">re:Invent 2026 回顾：使用 Amazon Bedrock、AgentCore 和 Strands 控制 AI 成本并管理代理车队</a></div><div class="item-sub"><span>2026-12-14</span> <span>re:Invent 2026 recap: control AI costs and govern agent fleets with Amazon Bedrock, AgentCore and Strands</span> <a href="../../read.html?read=aws_bedrock/2d7364aee2f8&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/" target="_blank" rel="noopener noreferrer">推出适用于 Amazon Bedrock 的 Claude Managed Agents（预览版）</a></div><div class="item-sub"><span>2026-12-11</span> <span>Introducing Claude Managed Agents for Amazon Bedrock (preview)</span> <a href="../../read.html?read=aws_bedrock/e27a1dbbe2b6&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/track-agent-failures-with-continuous-insights-in-amazon-bedrock-agentcore/" target="_blank" rel="noopener noreferrer">利用 Amazon Bedrock AgentCore 中的持续洞察追踪 Agent 故障</a></div><div class="item-sub"><span>2026-12-10</span> <span>Track agent failures with continuous insights in Amazon Bedrock AgentCore</span> <a href="../../read.html?read=aws_bedrock/9ba5e1c52923&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/how-jamf-built-an-agentic-ai-assistant-with-amazon-bedrock-agentcore/" target="_blank" rel="noopener noreferrer">Jamf 如何利用 Amazon Bedrock AgentCore 构建智能体 AI 助手</a></div><div class="item-sub"><span>2026-12-10</span> <span>How Jamf built an agentic AI assistant with Amazon Bedrock AgentCore</span> <a href="../../read.html?read=aws_bedrock/f1ced45513c8&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/how-guess-builds-shoppable-looks-with-amazon-bedrock/" target="_blank" rel="noopener noreferrer">GUESS 如何利用 Amazon Bedrock 打造可直接购买的时尚穿搭造型</a></div><div class="item-sub"><span>2026-12-10</span> <span>How GUESS builds shoppable looks with Amazon Bedrock</span> <a href="../../read.html?read=aws_bedrock/adb9ea4239c5&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/how-databox-built-personalization-into-genie-with-amazon-bedrock-agentcore-memory/" target="_blank" rel="noopener noreferrer">Databox 如何利用 Amazon Bedrock AgentCore Memory 为 Genie 构建个性化功能</a></div><div class="item-sub"><span>2026-12-10</span> <span>How Databox built personalization into Genie with Amazon Bedrock AgentCore Memory</span> <a href="../../read.html?read=aws_bedrock/9e85afc27f69&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/from-approval-to-enforcement-how-hyland-and-aws-built-ai-agent-governance-with-agentcore/" target="_blank" rel="noopener noreferrer">从审批到执行：Hyland 与 AWS 如何利用 AgentCore 构建 AI Agent 治理</a></div><div class="item-sub"><span>2026-12-10</span> <span>From approval to enforcement: How Hyland and AWS built AI agent governance with AgentCore</span> <a href="../../read.html?read=aws_bedrock/4012272751c6&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/enable-safe-agentic-payments-through-your-agent-with-agentcore-payments/" target="_blank" rel="noopener noreferrer">通过 AgentCore payments 让您的智能体实现安全的智能体支付</a></div><div class="item-sub"><span>2026-12-09</span> <span>Enable safe agentic payments through your agent with AgentCore payments</span> <a href="../../read.html?read=aws_bedrock/165bd755a4e2&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay/" target="_blank" rel="noopener noreferrer">AgentCore payments 现已支持智能体商务，接入 Stripe、PayPal 和 Amazon Pay</a></div><div class="item-sub"><span>2026-12-09</span> <span>AgentCore payments now supports agentic commerce, with Stripe, PayPal and Amazon Pay</span> <a href="../../read.html?read=aws_bedrock/afce53640cc5&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/how-centralsquare-builds-and-tests-software-with-ai-driven-development/" target="_blank" rel="noopener noreferrer">CentralSquare 如何用 AI 驱动的开发来构建和测试软件</a></div><div class="item-sub"><span>2026-12-08</span> <span>How CentralSquare builds and tests software with AI-driven development</span> <a href="../../read.html?read=aws_bedrock/87c407d6c862&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime/" target="_blank" rel="noopener noreferrer">在 Amazon Bedrock AgentCore runtime 上用 Strands Box 部署分层、由策略治理的隔离 AI agent</a></div><div class="item-sub"><span>2026-12-08</span> <span>Deploy AI agents with layered, policy-governed isolation using Strands Box on Amazon Bedrock AgentCore runtime</span> <a href="../../read.html?read=aws_bedrock/25cabf7b0ce6&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/unify-multi-service-authentication-for-ai-agents-with-agentcore-gateway/" target="_blank" rel="noopener noreferrer">用 AgentCore Gateway 统一 AI agent 的多服务身份验证</a></div><div class="item-sub"><span>2026-12-07</span> <span>Unify multi-service authentication for AI agents with AgentCore Gateway</span> <a href="../../read.html?read=aws_bedrock/cae403aa88f4&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/scale-your-existing-agent-cli-with-aws-batch-and-amazon-bedrock/" target="_blank" rel="noopener noreferrer">用 AWS Batch 和 Amazon Bedrock 扩展现有的 agent CLI</a></div><div class="item-sub"><span>2026-12-07</span> <span>Scale your existing agent CLI with AWS Batch and Amazon Bedrock</span> <a href="../../read.html?read=aws_bedrock/4cf4f83ddade&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/policy-documents-to-reliable-logic-with-amazon-bedrock-automated-reasoning-checks/" target="_blank" rel="noopener noreferrer">用 Amazon Bedrock Automated Reasoning checks 把政策文档变成可靠的逻辑</a></div><div class="item-sub"><span>2026-12-07</span> <span>Policy documents to reliable logic with Amazon Bedrock Automated Reasoning checks</span> <a href="../../read.html?read=aws_bedrock/fb6468c44eee&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/optimize-biomedical-database-agents-on-agentcore-with-reinforcement-learning/" target="_blank" rel="noopener noreferrer">在 AgentCore 上用强化学习优化生物医学数据库 agent</a></div><div class="item-sub"><span>2026-12-07</span> <span>Optimize biomedical database agents on AgentCore with reinforcement learning</span> <a href="../../read.html?read=aws_bedrock/4716c340cf6c&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/how-telia-scales-team-owned-ai-agents-on-amazon-bedrock-agentcore/" target="_blank" rel="noopener noreferrer">Telia 如何在 Amazon Bedrock AgentCore 上规模化团队自有的 AI agent</a></div><div class="item-sub"><span>2026-12-07</span> <span>How Telia scales team-owned AI agents on Amazon Bedrock AgentCore</span> <a href="../../read.html?read=aws_bedrock/b86d47733225&amp;lang=zh">阅读全文</a></div></li></ul></section>
-<section class="card"><h2>第一方原厂模型发布记录（1 条）</h2><ul class="item-list"><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/object-detection-with-amazon-nova-2-lite/" target="_blank" rel="noopener noreferrer">使用 Amazon Nova 2 Lite 进行物体检测</a></div><div class="item-sub"><span>2026-06-02</span><span class="pill ok">Nova 2 Lite</span></div></li></ul></section>
-<section class="card"><h2>政策与免费额度历史异动（1 条）</h2><ul class="item-list"><li><div class="item-title">2026-09-27 · AWS 免费套餐抵扣金为开户立得 $100、最高再得 $100，6 个月内合计最高 $200，档案与攻略中“$100+最高 $200/合计 $300”的数字与官方页不符</div><ul class="diff-list"><li><code>free_quota</code>：注册即得 $100 额度 + 最高 $200（6 个月内分期）探索额度（官方免费套餐页，需绑信用卡）；AWS Activate 初创计划最高可申请 $200,000 抵扣 → 新 AWS 免费套餐账户开户即得 $100 服务抵扣金，探索关键服务最多再得 $100，6 个月内合计最高 $200（需绑信用卡；账户在开户 6 个月后或抵扣金用完时自行关闭，以先到者为准）；AWS Activate 初创计划最高可申请 $200,000 抵扣</li></ul></li></ul></section>
+<section class="card"><h2>最新官方动态与更新日志（共 913 篇，展示最近 30 篇）</h2><ul class="item-list" role="list"><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/introducing-migrating-evaluators-to-agentcore-skill-automated-migration-of-custom-evaluators-to-amazon-bedrock-agentcore/" target="_blank" rel="noopener noreferrer">介绍将评估器迁移到 AgentCore 技能：将自定义评估器自动迁移到 Amazon Bedrock AgentCore</a></div><div class="item-sub"><span>2026-12-22</span> <span>Introducing migrating-evaluators-to-agentcore skill: Automated migration of custom evaluators to Amazon Bedrock AgentCore</span> <a href="../../read.html?read=aws_bedrock/05d43112a359&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/how-sap-post-trained-amazon-nova-for-abap-and-proprietary-enterprise-code-with-amazon-nova-forge/" target="_blank" rel="noopener noreferrer">SAP 如何使用 Amazon Nova Forge 对 Amazon Nova 进行 ABAP 和专有企业代码的后训练</a></div><div class="item-sub"><span>2026-12-22</span> <span>How SAP post-trained Amazon Nova for ABAP and proprietary enterprise code with Amazon Nova Forge</span> <a href="../../read.html?read=aws_bedrock/389e57709555&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/legacy-etl-migration-with-snaplogic-and-amazon-bedrock-agentcore/" target="_blank" rel="noopener noreferrer">使用 SnapLogic 和 Amazon Bedrock AgentCore 进行旧版 ETL 迁移</a></div><div class="item-sub"><span>2026-12-21</span> <span>Legacy ETL migration with SnapLogic and Amazon Bedrock AgentCore</span> <a href="../../read.html?read=aws_bedrock/0cad844ca666&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/introducing-claude-opus-5-6-and-claude-sonnet-5-6-on-aws/" target="_blank" rel="noopener noreferrer">在 AWS 上推出 Claude Opus 5.6 和 Claude Sonnet 5.6</a></div><div class="item-sub"><span>2026-12-21</span> <span>Introducing Claude Opus 5.6 and Claude Sonnet 5.6 on AWS</span> <a href="../../read.html?read=aws_bedrock/df07f0946063&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/encoding-ai-discovered-document-linkage-rules-with-amazon-bedrock-and-amazon-redshift/" target="_blank" rel="noopener noreferrer">使用 Amazon Bedrock 和 Amazon Redshift 对 AI 发现的文档链接规则进行编码</a></div><div class="item-sub"><span>2026-12-21</span> <span>Encoding AI-discovered document linkage rules with Amazon Bedrock and Amazon Redshift</span> <a href="../../read.html?read=aws_bedrock/d2096e0d2523&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/calibrate-llm-judges-with-human-experts-using-dataset-generation-in-amazon-bedrock-agentcore-evaluation/" target="_blank" rel="noopener noreferrer">使用 Amazon Bedrock AgentCore 评估中的数据集生成与人类专家一起校准 LLM 法官</a></div><div class="item-sub"><span>2026-12-21</span> <span>Calibrate LLM judges with human experts using dataset generation in Amazon Bedrock AgentCore evaluation</span> <a href="../../read.html?read=aws_bedrock/695ac4b79f52&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/understanding-ai-agent-costs-agent-level-cost-visibility-with-amazon-bedrock-agentcore/" target="_blank" rel="noopener noreferrer">了解 AI agent 成本：通过 Amazon Bedrock AgentCore 查看 agent 级别的成本</a></div><div class="item-sub"><span>2026-12-18</span> <span>Understanding AI agent costs: Agent-level cost visibility with Amazon Bedrock AgentCore</span> <a href="../../read.html?read=aws_bedrock/70a519cc995f&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock/" target="_blank" rel="noopener noreferrer">在 Amazon Bedrock 上推出 GLM 5.4</a></div><div class="item-sub"><span>2026-12-18</span> <span>Introducing GLM 5.4 on Amazon Bedrock</span> <a href="../../read.html?read=aws_bedrock/8e3588543d08&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/how-sevii-builds-autonomous-cyber-defense-agents-with-amazon-bedrock/" target="_blank" rel="noopener noreferrer">Sevii 如何利用 Amazon Bedrock 构建自主网络防御智能体</a></div><div class="item-sub"><span>2026-12-16</span> <span>How Sevii builds autonomous cyber defense agents with Amazon Bedrock</span> <a href="../../read.html?read=aws_bedrock/e3010c50a3fa&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in-sagemaker-ai-optimizer/" target="_blank" rel="noopener noreferrer">通过 SageMaker AI 优化器中的生成式 AI 在线模型监控来监控、比较和改进模型</a></div><div class="item-sub"><span>2026-12-15</span> <span>Monitor, compare, and improve models with generative AI online model monitoring in SageMaker AI optimizer</span> <a href="../../read.html?read=aws_bedrock/f4a6c4cb88ef&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/introducing-support-for-new-effects-with-amazon-bedrock-guardrails-in-amazon-bedrock-agentcore-policy-authoring/" target="_blank" rel="noopener noreferrer">在 Amazon Bedrock AgentCore 策略创作中引入了对 Amazon Bedrock Guardrails 新效果的支持</a></div><div class="item-sub"><span>2026-12-15</span> <span>Introducing support for new effects with Amazon Bedrock Guardrails in Amazon Bedrock AgentCore Policy authoring</span> <a href="../../read.html?read=aws_bedrock/90a6e61d9c12&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/how-churchill-downs-prepared-paddock-pro-for-derby-scale-on-amazon-bedrock/" target="_blank" rel="noopener noreferrer">Churchill Downs 如何在 Amazon Bedrock 上为 Derby 规模准备 Paddock PRO</a></div><div class="item-sub"><span>2026-12-15</span> <span>How Churchill Downs prepared Paddock PRO for Derby scale on Amazon Bedrock</span> <a href="../../read.html?read=aws_bedrock/c937b1d1e967&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/harness-engineering-in-practice-moving-deep-insight-from-development-to-production/" target="_blank" rel="noopener noreferrer">实践中的线束工程：将 Deep Insight 从开发转向生产</a></div><div class="item-sub"><span>2026-12-15</span> <span>Harness engineering in practice: moving Deep Insight from development to production</span> <a href="../../read.html?read=aws_bedrock/9ec102d0819d&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/build-human-in-the-loop-multi-agent-workflows-with-amazon-bedrock-agentcore/" target="_blank" rel="noopener noreferrer">使用 Amazon Bedrock AgentCore 构建人机循环多代理工作流程</a></div><div class="item-sub"><span>2026-12-15</span> <span>Build human-in-the-loop multi-agent workflows with Amazon Bedrock AgentCore</span> <a href="../../read.html?read=aws_bedrock/ffc12d7c8745&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/reinvent-2026-recap-control-ai-costs-and-govern-agent-fleets-with-amazon-bedrock-agentcore-and-strands/" target="_blank" rel="noopener noreferrer">re:Invent 2026 回顾：使用 Amazon Bedrock、AgentCore 和 Strands 控制 AI 成本并管理代理车队</a></div><div class="item-sub"><span>2026-12-14</span> <span>re:Invent 2026 recap: control AI costs and govern agent fleets with Amazon Bedrock, AgentCore and Strands</span> <a href="../../read.html?read=aws_bedrock/2d7364aee2f8&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/" target="_blank" rel="noopener noreferrer">推出适用于 Amazon Bedrock 的 Claude Managed Agents（预览版）</a></div><div class="item-sub"><span>2026-12-11</span> <span>Introducing Claude Managed Agents for Amazon Bedrock (preview)</span> <a href="../../read.html?read=aws_bedrock/e27a1dbbe2b6&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/track-agent-failures-with-continuous-insights-in-amazon-bedrock-agentcore/" target="_blank" rel="noopener noreferrer">利用 Amazon Bedrock AgentCore 中的持续洞察追踪 Agent 故障</a></div><div class="item-sub"><span>2026-12-10</span> <span>Track agent failures with continuous insights in Amazon Bedrock AgentCore</span> <a href="../../read.html?read=aws_bedrock/9ba5e1c52923&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/how-jamf-built-an-agentic-ai-assistant-with-amazon-bedrock-agentcore/" target="_blank" rel="noopener noreferrer">Jamf 如何利用 Amazon Bedrock AgentCore 构建智能体 AI 助手</a></div><div class="item-sub"><span>2026-12-10</span> <span>How Jamf built an agentic AI assistant with Amazon Bedrock AgentCore</span> <a href="../../read.html?read=aws_bedrock/f1ced45513c8&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/how-guess-builds-shoppable-looks-with-amazon-bedrock/" target="_blank" rel="noopener noreferrer">GUESS 如何利用 Amazon Bedrock 打造可直接购买的时尚穿搭造型</a></div><div class="item-sub"><span>2026-12-10</span> <span>How GUESS builds shoppable looks with Amazon Bedrock</span> <a href="../../read.html?read=aws_bedrock/adb9ea4239c5&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/how-databox-built-personalization-into-genie-with-amazon-bedrock-agentcore-memory/" target="_blank" rel="noopener noreferrer">Databox 如何利用 Amazon Bedrock AgentCore Memory 为 Genie 构建个性化功能</a></div><div class="item-sub"><span>2026-12-10</span> <span>How Databox built personalization into Genie with Amazon Bedrock AgentCore Memory</span> <a href="../../read.html?read=aws_bedrock/9e85afc27f69&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/from-approval-to-enforcement-how-hyland-and-aws-built-ai-agent-governance-with-agentcore/" target="_blank" rel="noopener noreferrer">从审批到执行：Hyland 与 AWS 如何利用 AgentCore 构建 AI Agent 治理</a></div><div class="item-sub"><span>2026-12-10</span> <span>From approval to enforcement: How Hyland and AWS built AI agent governance with AgentCore</span> <a href="../../read.html?read=aws_bedrock/4012272751c6&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/enable-safe-agentic-payments-through-your-agent-with-agentcore-payments/" target="_blank" rel="noopener noreferrer">通过 AgentCore payments 让您的智能体实现安全的智能体支付</a></div><div class="item-sub"><span>2026-12-09</span> <span>Enable safe agentic payments through your agent with AgentCore payments</span> <a href="../../read.html?read=aws_bedrock/165bd755a4e2&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay/" target="_blank" rel="noopener noreferrer">AgentCore payments 现已支持智能体商务，接入 Stripe、PayPal 和 Amazon Pay</a></div><div class="item-sub"><span>2026-12-09</span> <span>AgentCore payments now supports agentic commerce, with Stripe, PayPal and Amazon Pay</span> <a href="../../read.html?read=aws_bedrock/afce53640cc5&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/how-centralsquare-builds-and-tests-software-with-ai-driven-development/" target="_blank" rel="noopener noreferrer">CentralSquare 如何用 AI 驱动的开发来构建和测试软件</a></div><div class="item-sub"><span>2026-12-08</span> <span>How CentralSquare builds and tests software with AI-driven development</span> <a href="../../read.html?read=aws_bedrock/87c407d6c862&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime/" target="_blank" rel="noopener noreferrer">在 Amazon Bedrock AgentCore runtime 上用 Strands Box 部署分层、由策略治理的隔离 AI agent</a></div><div class="item-sub"><span>2026-12-08</span> <span>Deploy AI agents with layered, policy-governed isolation using Strands Box on Amazon Bedrock AgentCore runtime</span> <a href="../../read.html?read=aws_bedrock/25cabf7b0ce6&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/unify-multi-service-authentication-for-ai-agents-with-agentcore-gateway/" target="_blank" rel="noopener noreferrer">用 AgentCore Gateway 统一 AI agent 的多服务身份验证</a></div><div class="item-sub"><span>2026-12-07</span> <span>Unify multi-service authentication for AI agents with AgentCore Gateway</span> <a href="../../read.html?read=aws_bedrock/cae403aa88f4&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/scale-your-existing-agent-cli-with-aws-batch-and-amazon-bedrock/" target="_blank" rel="noopener noreferrer">用 AWS Batch 和 Amazon Bedrock 扩展现有的 agent CLI</a></div><div class="item-sub"><span>2026-12-07</span> <span>Scale your existing agent CLI with AWS Batch and Amazon Bedrock</span> <a href="../../read.html?read=aws_bedrock/4cf4f83ddade&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/policy-documents-to-reliable-logic-with-amazon-bedrock-automated-reasoning-checks/" target="_blank" rel="noopener noreferrer">用 Amazon Bedrock Automated Reasoning checks 把政策文档变成可靠的逻辑</a></div><div class="item-sub"><span>2026-12-07</span> <span>Policy documents to reliable logic with Amazon Bedrock Automated Reasoning checks</span> <a href="../../read.html?read=aws_bedrock/fb6468c44eee&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/optimize-biomedical-database-agents-on-agentcore-with-reinforcement-learning/" target="_blank" rel="noopener noreferrer">在 AgentCore 上用强化学习优化生物医学数据库 agent</a></div><div class="item-sub"><span>2026-12-07</span> <span>Optimize biomedical database agents on AgentCore with reinforcement learning</span> <a href="../../read.html?read=aws_bedrock/4716c340cf6c&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/how-telia-scales-team-owned-ai-agents-on-amazon-bedrock-agentcore/" target="_blank" rel="noopener noreferrer">Telia 如何在 Amazon Bedrock AgentCore 上规模化团队自有的 AI agent</a></div><div class="item-sub"><span>2026-12-07</span> <span>How Telia scales team-owned AI agents on Amazon Bedrock AgentCore</span> <a href="../../read.html?read=aws_bedrock/b86d47733225&amp;lang=zh">阅读全文</a></div></li></ul></section>
+<section class="card"><h2>第一方原厂模型发布记录（1 条）</h2><ul class="item-list" role="list"><li><div class="item-title"><a href="https://aws.amazon.com/blogs/machine-learning/object-detection-with-amazon-nova-2-lite/" target="_blank" rel="noopener noreferrer">使用 Amazon Nova 2 Lite 进行物体检测</a></div><div class="item-sub"><span>2026-06-02</span><span class="pill ok">Nova 2 Lite</span></div></li></ul></section>
+<section class="card"><h2>政策与免费额度历史异动（1 条）</h2><ul class="item-list" role="list"><li><div class="item-title">2026-09-27 · AWS 免费套餐抵扣金为开户立得 $100、最高再得 $100，6 个月内合计最高 $200，档案与攻略中“$100+最高 $200/合计 $300”的数字与官方页不符</div><ul class="diff-list"><li><code>free_quota</code>：注册即得 $100 额度 + 最高 $200（6 个月内分期）探索额度（官方免费套餐页，需绑信用卡）；AWS Activate 初创计划最高可申请 $200,000 抵扣 → 新 AWS 免费套餐账户开户即得 $100 服务抵扣金，探索关键服务最多再得 $100，6 个月内合计最高 $200（需绑信用卡；账户在开户 6 个月后或抵扣金用完时自行关闭，以先到者为准）；AWS Activate 初创计划最高可申请 $200,000 抵扣</li></ul></li></ul></section>
 <section class="card"><h2>同分区厂商情报（云平台与 AI 算力）</h2><div class="jump-pills"><a href="../infini_ai/">无问芯穹 Infini AI (GenStudio)</a><a href="../azure_openai/">Azure OpenAI / Azure AI Foundry</a><a href="../gcp_vertex_ai/">Google Gemini Enterprise Agent Platform</a><a href="../oracle_oci_ai/">Oracle OCI Generative AI</a><a href="../ibm_watsonx/">IBM watsonx.ai (Free Toolbox)</a><a href="../baseten/">Baseten</a><a href="../modal/">Modal (Serverless AI 云平台)</a><a href="../modular_cloud/">Modular (原 BentoCloud/BentoML)</a></div></section>
 
   <section class="cta-strip" aria-label="订阅与支持">
@@ -602,19 +643,14 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
 <script>
 (function(){
   var btn=document.getElementById('theme-btn');
-  var icon=document.getElementById('theme-icon');
-  var label=document.getElementById('theme-label');
   var media=window.matchMedia('(prefers-color-scheme: dark)');
   function sys(){return media.matches?'dark':'light';}
   function eff(){return document.documentElement.getAttribute('data-theme')||sys();}
   function paint(){
-    if(!btn||!icon)return;
+    if(!btn)return;
     var toDark=eff()==='light';
     btn.setAttribute('aria-label',toDark?'当前浅色主题，点击切换深色':'当前深色主题，点击切换浅色');
     btn.title=toDark?'切换深色主题':'切换浅色主题';
-    icon.innerHTML=toDark
-      ?'<path d="M13.5 10.2A5.5 5.5 0 0 1 5.8 2.5a5.5 5.5 0 1 0 7.7 7.7Z" stroke-linejoin="round"/>'
-      :'<circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" stroke-linecap="round"/>';
   }
   paint();
   if(btn){
@@ -632,51 +668,56 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
     applyTheme(e.newValue);paint();
   });
 })();
-document.addEventListener('click', function (e) {
-  var btn = e.target.closest('[data-copy-target],[data-copy-text],[data-copy-md]');
-  if (!btn) return;
-  var mdUrl = btn.getAttribute('data-copy-md');
-  if (mdUrl) {
-    var origLabel = btn.textContent;
-    fetch(mdUrl, { cache: 'no-cache' }).then(function (r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.text();
-    }).then(function (raw) {
-      var body = raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '');
-      copyText(body, function () {
-        btn.textContent = '已复制';
-        setTimeout(function () { btn.textContent = origLabel; }, 1500);
-      });
-    }).catch(function () {});
-    return;
+(function(){
+  var copyTimers=new WeakMap();
+  function flashCopied(btn,origLabel){
+    clearTimeout(copyTimers.get(btn));
+    btn.textContent='已复制';
+    copyTimers.set(btn,setTimeout(function(){btn.textContent=origLabel;},1500));
   }
-  var text = btn.getAttribute('data-copy-text') || '';
-  if (!text) {
-    var id = btn.getAttribute('data-copy-target');
-    var el = id && document.getElementById(id);
-    if (el) text = ('value' in el ? el.value : el.textContent) || '';
-  }
-  if (!text) return;
-  var orig = btn.textContent;
-  copyText(text, function () {
-    btn.textContent = '已复制';
-    setTimeout(function () { btn.textContent = orig; }, 1500);
-  });
-  function copyText(value, done) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(value).then(done, function () { fallback(value, done); });
-    } else {
-      fallback(value, done);
+  function copyText(value,done){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(value).then(done,function(){fallback(value,done);});
+    }else{
+      fallback(value,done);
     }
   }
-  function fallback(value, done) {
-    var a = document.createElement('textarea');
-    a.value = value; a.style.position = 'fixed'; a.style.opacity = '0';
-    document.body.appendChild(a); a.select();
-    try { document.execCommand('copy'); done(); } catch (err) {}
-    document.body.removeChild(a);
+  function fallback(value,done){
+    var prev=document.activeElement;
+    var a=document.createElement('textarea');
+    a.value=value;a.setAttribute('readonly','');
+    a.style.cssText='position:fixed;inset-block-start:0;opacity:0';
+    document.body.append(a);a.select();
+    try{if(document.execCommand('copy'))done();}catch(err){}
+    a.remove();
+    if(prev&&typeof prev.focus==='function')prev.focus({preventScroll:true});
   }
-});
+  document.addEventListener('click',function(e){
+    var btn=e.target.closest('[data-copy-target],[data-copy-text],[data-copy-md]');
+    if(!btn)return;
+    if(!btn.dataset.copyDefault)btn.dataset.copyDefault=btn.textContent;
+    var origLabel=btn.dataset.copyDefault;
+    var mdUrl=btn.getAttribute('data-copy-md');
+    if(mdUrl){
+      fetch(mdUrl,{cache:'no-cache'}).then(function(r){
+        if(!r.ok)throw new Error('HTTP '+r.status);
+        return r.text();
+      }).then(function(raw){
+        var body=raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/,'');
+        copyText(body,function(){flashCopied(btn,origLabel);});
+      }).catch(function(){});
+      return;
+    }
+    var text=btn.getAttribute('data-copy-text')||'';
+    if(!text){
+      var id=btn.getAttribute('data-copy-target');
+      var el=id&&document.getElementById(id);
+      if(el)text=('value' in el?el.value:el.textContent)||'';
+    }
+    if(!text)return;
+    copyText(text,function(){flashCopied(btn,origLabel);});
+  });
+})();
 </script>
 
 </body>

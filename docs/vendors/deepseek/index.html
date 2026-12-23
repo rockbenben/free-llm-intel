@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<meta name="text-scale" content="scale">
 <meta id="theme-color-override" name="theme-color" content="#f6f7f9" media="not all">
 <script>function applyTheme(theme){var o=theme==='light'||theme==='dark';var m=document.querySelector('meta[name="color-scheme"]');if(m)m.content=o?theme:'light dark';var tc=document.getElementById('theme-color-override');if(tc){tc.content=theme==='dark'?'#0e1319':'#f6f7f9';tc.media=o?'all':'not all';}if(o)document.documentElement.setAttribute('data-theme',theme);else document.documentElement.removeAttribute('data-theme');}try{applyTheme(localStorage.getItem('fli-theme'));}catch(e){}</script>
 <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
@@ -31,6 +32,8 @@
 <style>
 :root {
   color-scheme: light dark;
+  accent-color: var(--accent);
+  interpolate-size: allow-keywords;
   --bg: #f6f7f9;
   --surface: #ffffff;
   --surface-subtle: #f1f4f7;
@@ -55,13 +58,13 @@
   --warn-bg: #fffbeb;
   --warn-fg: #92400e;
   --warn-line: #f59e0b;
-  --fs-xs: 12px;
-  --fs-sm: 13px;
-  --fs-md: 14px;
-  --fs-base: 15px;
-  --fs-lg: 17px;
-  --fs-xl: 22px;
-  --fs-2xl: 26px;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.8125rem;
+  --fs-md: 0.875rem;
+  --fs-base: 0.9375rem;
+  --fs-lg: 1.0625rem;
+  --fs-xl: 1.375rem;
+  --fs-2xl: 1.625rem;
   --sp-2: 2px;
   --sp-4: 4px;
   --sp-6: 6px;
@@ -150,6 +153,7 @@ body {
 }
 a { color: var(--accent); text-decoration: none; }
 a:hover { color: var(--accent-hover); text-decoration: underline; }
+::selection { background: var(--accent-soft); color: var(--fg); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--sp-20); }
 .icon { width: 15px; height: 15px; flex: 0 0 auto; }
@@ -199,15 +203,20 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
   border-radius: var(--rd-surface); box-shadow: var(--shadow-card);
   padding: var(--sp-24) var(--sp-32); margin: var(--sp-16) 0;
 }
+main > section.card:nth-of-type(n + 4) {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 20rem;
+}
 .card h2 { margin: 0 0 var(--sp-12); font-size: var(--fs-lg); line-height: 1.35; text-wrap: balance; }
 .card h3 { margin: var(--sp-16) 0 var(--sp-8); font-size: var(--fs-base); }
 .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: var(--sp-16); }
 .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: var(--sp-16); }
 .item-list { list-style: none; margin: 0; padding: 0; }
 .item-list li {
-  padding: var(--sp-10) 0; border-bottom: 1px solid var(--line);
+  padding: var(--sp-10) 0;
 }
-.item-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.item-list li:not(:last-child) { border-bottom: 1px solid var(--line); }
+.item-list li:last-child { padding-bottom: 0; }
 .item-title { font-weight: 600; font-size: var(--fs-base); overflow-wrap: anywhere; }
 .item-sub { font-size: var(--fs-sm); color: var(--muted); margin-top: var(--sp-4); display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
 .prose { font-size: 1rem; line-height: 1.85; }
@@ -263,7 +272,7 @@ table.data th, table.data td {
   border-bottom: 1px solid var(--line); padding: var(--sp-12);
   text-align: left; vertical-align: top;
 }
-table.data th { font-weight: 600; color: var(--muted); background: var(--surface-subtle); }
+table.data th { font-weight: 600; color: var(--muted); background: var(--surface-subtle); text-wrap: balance; }
 table.data td p { margin: 0 0 var(--sp-6); line-height: 1.6; }
 table.data td p:last-child { margin-bottom: 0; }
 table.data td .meta-row { margin-top: var(--sp-6); }
@@ -327,6 +336,18 @@ table.data td code {
 @media (pointer: coarse) {
   .btn { padding: var(--sp-8) var(--sp-12); min-height: 38px; }
   .jump-pills a { padding: var(--sp-6) var(--sp-10); min-height: 34px; display: inline-flex; align-items: center; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  table.data td details::details-content, .rss-address-mobile::details-content {
+    block-size: 0; overflow: clip;
+    transition-property: block-size, content-visibility;
+    transition-duration: 180ms;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+  table.data td details[open]::details-content, .rss-address-mobile[open]::details-content {
+    block-size: auto;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .btn { transition: none; }
@@ -401,6 +422,13 @@ table.data td code {
   transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
 }
 .icon-btn:hover { background: var(--surface-subtle); color: var(--fg); text-decoration: none; }
+.theme-icon-sun { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-icon-moon { display: none; }
+  :root:not([data-theme="light"]) .theme-icon-sun { display: inline; }
+}
+:root[data-theme="dark"] .theme-icon-moon { display: none; }
+:root[data-theme="dark"] .theme-icon-sun { display: inline; }
 .nav-rss { position: relative; }
 .nav-rss > summary { list-style: none; }
 .nav-rss > summary::-webkit-details-marker { display: none; }
@@ -451,6 +479,18 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
   .icon-btn { min-width: 30px; min-height: 36px; padding: var(--sp-4); }
   .footer-links a { display: inline-flex; align-items: center; min-height: 34px; }
 }
+@media (prefers-reduced-motion: no-preference) {
+  table.data td details::details-content, .rss-address-mobile::details-content {
+    block-size: 0; overflow: clip;
+    transition-property: block-size, content-visibility;
+    transition-duration: 180ms;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+  table.data td details[open]::details-content, .rss-address-mobile[open]::details-content {
+    block-size: auto;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .brand-link, .nav-links a, .icon-btn { transition: none; }
 }
@@ -500,7 +540,8 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
       </a>
       <button type="button" class="icon-btn theme-btn" id="theme-btn" aria-label="切换浅色或深色主题" title="切换浅色或深色主题">
         <svg class="icon" id="theme-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-          <path d="M13.5 10.2A5.5 5.5 0 0 1 5.8 2.5a5.5 5.5 0 1 0 7.7 7.7Z" stroke-linejoin="round"/>
+          <g class="theme-icon-moon"><path d="M13.5 10.2A5.5 5.5 0 0 1 5.8 2.5a5.5 5.5 0 1 0 7.7 7.7Z" stroke-linejoin="round"/></g>
+          <g class="theme-icon-sun"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" stroke-linecap="round"/></g>
         </svg>
       </button>
     </div>
@@ -563,9 +604,9 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
 </section>
 
 <section class="card"><h2>官方动态 RSS 订阅</h2><p style="margin:0 0 var(--sp-8);color:var(--muted);font-size:var(--fs-sm)">官网未提供 RSS，本站每日自动抓取并自建中英双语 RSS</p><div class="code-box"><span>中文 RSS</span><code id="rss-zh-deepseek">https://free-llm-intel.aishort.top/feeds/llm-news-deepseek.xml</code><button type="button" class="btn" data-copy-target="rss-zh-deepseek">复制地址</button><a class="btn" href="../../feeds/llm-news-deepseek.xml">打开 XML</a></div></section>
-<section class="card"><h2>最新官方动态与更新日志（共 47 篇，展示最近 30 篇）</h2><ul class="item-list"><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news261214/" target="_blank" rel="noopener noreferrer">DeepSeek-V4.1-Flash-1214 发布</a></div><div class="item-sub"><span>2026-12-14</span> <a href="../../read.html?read=deepseek/37049d96316e&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/updates/#%E6%97%B6%E9%97%B4-2026-11-13" target="_blank" rel="noopener noreferrer">发布全家桶应用 API</a></div><div class="item-sub"><span>2026-11-13</span> <a href="../../read.html?read=deepseek/2d18dbda0d61&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news261113/" target="_blank" rel="noopener noreferrer">DeepSeek 全家桶应用 API 发布</a></div><div class="item-sub"><span>2026-11-13</span> <a href="../../read.html?read=deepseek/fc8f073e6139&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/updates/#%E6%97%B6%E9%97%B4-2026-10-17" target="_blank" rel="noopener noreferrer">开放自研搜索 API</a></div><div class="item-sub"><span>2026-10-17</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news261017/" target="_blank" rel="noopener noreferrer">DeepSeek-V4.1-Flash-1017 发布</a></div><div class="item-sub"><span>2026-10-17</span> <a href="../../read.html?read=deepseek/1890f0246451&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news260910/" target="_blank" rel="noopener noreferrer">DeepSeek V4.1 Flash：更强、更快、更普惠</a></div><div class="item-sub"><span>2026-09-10</span> <span>DeepSeek-V4.1-Flash 发布</span> <a href="../../read.html?read=deepseek/0d764ef6fccf&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/updates/#%E6%97%B6%E9%97%B4-2026-08-21" target="_blank" rel="noopener noreferrer">DeepSeek-V4-Flash-Vision-Exp 发布</a></div><div class="item-sub"><span>2026-08-21</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news260821/" target="_blank" rel="noopener noreferrer">V4-Flash-Vision-Exp 上线，开启多模态 API 服务</a></div><div class="item-sub"><span>2026-08-21</span> <span>DeepSeek-V4-Flash-Vision-Exp 上线</span> <a href="../../read.html?read=deepseek/4e269396ae26&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/updates/#%E6%97%B6%E9%97%B4-2026-08-13" target="_blank" rel="noopener noreferrer">DeepSeek-V4-Pro 更新</a></div><div class="item-sub"><span>2026-08-13</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news260813/" target="_blank" rel="noopener noreferrer">DeepSeek-V4-Pro 正式版上线</a></div><div class="item-sub"><span>2026-08-13</span> <a href="../../read.html?read=deepseek/d47be002caea&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/updates/#%E6%97%B6%E9%97%B4-2026-07-31" target="_blank" rel="noopener noreferrer">DeepSeek-V4-Flash 更新</a></div><div class="item-sub"><span>2026-07-31</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news260424/#%E5%BC%80%E6%BA%90%E6%9D%83%E9%87%8D%E5%92%8C%E6%9C%AC%E5%9C%B0%E9%83%A8%E7%BD%B2" target="_blank" rel="noopener noreferrer">开源权重和本地部署</a></div><div class="item-sub"><span>2026-07-24</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news260424/#结构创新和超高上下文效率" target="_blank" rel="noopener noreferrer">结构创新和超高上下文效率</a></div><div class="item-sub"><span>2026-04-24</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news260424/#deepseek-v4-pro性能比肩顶级闭源模型" target="_blank" rel="noopener noreferrer">DeepSeek-V4-Pro：性能比肩顶级闭源模型</a></div><div class="item-sub"><span>2026-04-24</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news260424/#deepseek-v4-flash更快捷高效的经济之选" target="_blank" rel="noopener noreferrer">DeepSeek-V4-Flash：更快捷高效的经济之选</a></div><div class="item-sub"><span>2026-04-24</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news260424/#agent-能力专项优化" target="_blank" rel="noopener noreferrer">Agent 能力专项优化</a></div><div class="item-sub"><span>2026-04-24</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news260424/" target="_blank" rel="noopener noreferrer">DeepSeek-V4 预览版：迈入百万上下文普惠时代</a></div><div class="item-sub"><span>2026-04-24</span> <span>DeepSeek-V4 预览版发布</span> <a href="../../read.html?read=deepseek/8d4a4bfc827e&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news260424.md" target="_blank" rel="noopener noreferrer">打开 Markdown</a></div><div class="item-sub"><span>2026-04-24</span> <a href="../../read.html?read=deepseek/dad61434ad88&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/updates/#%E6%97%B6%E9%97%B4-2025-12-01" target="_blank" rel="noopener noreferrer">DeepSeek-V3.2</a></div><div class="item-sub"><span>2025-12-01</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news251201/" target="_blank" rel="noopener noreferrer">DeepSeek V3.2 正式版：强化 Agent 能力，融入思考推理</a></div><div class="item-sub"><span>2025-12-01</span> <span>DeepSeek-V3.2 正式版发布</span> <a href="../../read.html?read=deepseek/14f63bb59221&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/updates/#%E6%97%B6%E9%97%B4-2025-09-29" target="_blank" rel="noopener noreferrer">DeepSeek-V3.2-Exp</a></div><div class="item-sub"><span>2025-09-29</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news250929/" target="_blank" rel="noopener noreferrer">DeepSeek-V3.2-Exp 发布，训练推理提效，API 同步降价</a></div><div class="item-sub"><span>2025-09-29</span> <span>DeepSeek-V3.2-Exp 发布</span> <a href="../../read.html?read=deepseek/e6779388eb7b&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/updates/#%E6%97%B6%E9%97%B4-2025-09-22" target="_blank" rel="noopener noreferrer">DeepSeek-V3.1-Terminus</a></div><div class="item-sub"><span>2025-09-22</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news250922/" target="_blank" rel="noopener noreferrer">DeepSeek-V3.1 版本更新</a></div><div class="item-sub"><span>2025-09-22</span> <span>DeepSeek V3.1 更新</span> <a href="../../read.html?read=deepseek/2d13e5477fda&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/updates/#%E6%97%B6%E9%97%B4-2025-08-21" target="_blank" rel="noopener noreferrer">DeepSeek-V3.1</a></div><div class="item-sub"><span>2025-08-21</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news250821/" target="_blank" rel="noopener noreferrer">DeepSeek-V3.1 发布</a></div><div class="item-sub"><span>2025-08-21</span> <span>DeepSeek V3.1 发布</span> <a href="../../read.html?read=deepseek/c14e262d515d&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/updates/#%E6%97%B6%E9%97%B4-2025-05-28" target="_blank" rel="noopener noreferrer">deepseek-reasoner</a></div><div class="item-sub"><span>2025-05-28</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news250528/" target="_blank" rel="noopener noreferrer">DeepSeek-R1 更新，思考更深，推理更强</a></div><div class="item-sub"><span>2025-05-28</span> <span>DeepSeek-R1-0528 发布</span> <a href="../../read.html?read=deepseek/30d155f7d576&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news250325/" target="_blank" rel="noopener noreferrer">DeepSeek-V3 模型更新，各项能力全面进阶</a></div><div class="item-sub"><span>2025-03-25</span> <span>DeepSeek-V3-0324 发布</span> <a href="../../read.html?read=deepseek/b9289440ed26&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/updates/#%E6%97%B6%E9%97%B4-2025-03-24" target="_blank" rel="noopener noreferrer">deepseek-chat</a></div><div class="item-sub"><span>2025-03-24</span></div></li></ul></section>
-<section class="card"><h2>第一方原厂模型发布记录（18 条）</h2><ul class="item-list"><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news261214/" target="_blank" rel="noopener noreferrer">DeepSeek-V4.1-Flash-1214 发布</a></div><div class="item-sub"><span>2026-12-14</span><span class="pill ok">DeepSeek-V4.1-Flash-1214</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news261017/" target="_blank" rel="noopener noreferrer">DeepSeek-V4.1-Flash-1017 发布</a></div><div class="item-sub"><span>2026-10-17</span><span class="pill ok">DeepSeek-V4.1-Flash-1017</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news260910/" target="_blank" rel="noopener noreferrer">DeepSeek V4.1 Flash：更强、更快、更普惠</a></div><div class="item-sub"><span>2026-09-10</span><span class="pill ok">DeepSeek-V4.1-Flash</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news260821/" target="_blank" rel="noopener noreferrer">V4-Flash-Vision-Exp 上线，开启多模态 API 服务</a></div><div class="item-sub"><span>2026-08-21</span><span class="pill ok">DeepSeek-V4-Flash-Vision-Exp</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news260424/#deepseek-v4-pro性能比肩顶级闭源模型" target="_blank" rel="noopener noreferrer">DeepSeek-V4-Pro：性能比肩顶级闭源模型</a></div><div class="item-sub"><span>2026-04-24</span><span class="pill ok">DeepSeek-V4-Pro</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news260424/#deepseek-v4-flash更快捷高效的经济之选" target="_blank" rel="noopener noreferrer">DeepSeek-V4-Flash：更快捷高效的经济之选</a></div><div class="item-sub"><span>2026-04-24</span><span class="pill ok">DeepSeek-V4-Flash</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news260424/" target="_blank" rel="noopener noreferrer">DeepSeek-V4 预览版：迈入百万上下文普惠时代</a></div><div class="item-sub"><span>2026-04-24</span><span class="pill ok">DeepSeek-V4</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news251201/" target="_blank" rel="noopener noreferrer">DeepSeek V3.2 正式版：强化 Agent 能力，融入思考推理</a></div><div class="item-sub"><span>2025-12-01</span><span class="pill ok">DeepSeek-V3.2</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news250929/" target="_blank" rel="noopener noreferrer">DeepSeek-V3.2-Exp 发布，训练推理提效，API 同步降价</a></div><div class="item-sub"><span>2025-09-29</span><span class="pill ok">DeepSeek-V3.2-Exp</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/updates/#%E6%97%B6%E9%97%B4-2025-09-22" target="_blank" rel="noopener noreferrer">DeepSeek-V3.1-Terminus</a></div><div class="item-sub"><span>2025-09-22</span><span class="pill ok">DeepSeek-V3.1-Terminus</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news250821/" target="_blank" rel="noopener noreferrer">DeepSeek-V3.1 发布</a></div><div class="item-sub"><span>2025-08-21</span><span class="pill ok">DeepSeek V3.1</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news250528/" target="_blank" rel="noopener noreferrer">DeepSeek-R1 更新，思考更深，推理更强</a></div><div class="item-sub"><span>2025-05-28</span><span class="pill ok">DeepSeek-R1-0528</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news250325/" target="_blank" rel="noopener noreferrer">DeepSeek-V3 模型更新，各项能力全面进阶</a></div><div class="item-sub"><span>2025-03-25</span><span class="pill ok">DeepSeek-V3-0324</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news250120/" target="_blank" rel="noopener noreferrer">DeepSeek-R1 发布，性能对标 OpenAI o1 正式版</a></div><div class="item-sub"><span>2025-01-20</span><span class="pill ok">DeepSeek-R1</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news1226/" target="_blank" rel="noopener noreferrer">DeepSeek-V3 正式发布</a></div><div class="item-sub"><span>2024-12-26</span><span class="pill ok">DeepSeek-V3</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news1210/" target="_blank" rel="noopener noreferrer">DeepSeek V2 系列收官，联网搜索上线官网</a></div><div class="item-sub"><span>2024-12-10</span><span class="pill ok">DeepSeek-V2.5-1210</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news1120/" target="_blank" rel="noopener noreferrer">DeepSeek 推理模型预览版上线，解密 o1 推理过程</a></div><div class="item-sub"><span>2024-11-20</span><span class="pill ok">DeepSeek-R1-Lite</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news0905/" target="_blank" rel="noopener noreferrer">DeepSeek-V2.5：融合通用与代码能力的全新开源模型</a></div><div class="item-sub"><span>2024-09-05</span><span class="pill ok">DeepSeek-V2.5</span></div></li></ul></section>
-<section class="card"><h2>政策与免费额度历史异动（6 条）</h2><ul class="item-list"><li><div class="item-title">2026-12-16 · DeepSeek-V4.1-Flash-1017 已升级为 DeepSeek-V4.1-Flash-1214，调用方式保持不变；旧模型名仍可调用，但请求也会由该新版本提供服务，并按 Flash 价格计费。</div><ul class="diff-list"><li><code>free_models</code>：无免费模型层，全量模型按量计费：deepseek-flash（DeepSeek-V4.1-Flash-1017，支持图像理解与思考模式）、deepseek-v4-pro（DeepSeek-V4-Pro-0813）；上下文 1M（最大输出 384K）、峰谷定价（元/百万 tokens，高峰为工作日 9:00–12:00、14:00–18:00，空闲半价）：deepseek-flash 输出 8 高峰/4 空闲、缓存命中输入 0.04/0.02；deepseek-v4-pro 输出 27.0/13.5、缓存命中输入 0.30/0.15、旧模型名 deepseek-v4-flash、deepseek-v4-flash-vision-exp 对应模型已下线，调用自动由 DeepSeek-V4.1-Flash-1017 提供服务并按 Flash 计费 → 无免费模型层，全量模型按量计费：deepseek-flash（DeepSeek-V4.1-Flash-1214，支持图像理解与思考模式）、deepseek-v4-pro（DeepSeek-V4-Pro-0813）；上下文 1M（最大输出 384K）、峰谷定价（元/百万 tokens，高峰为工作日 9:00–12:00、14:00–18:00，空闲半价）：deepseek-flash 输出 8 高峰/4 空闲、缓存命中输入 0.04/0.02；deepseek-v4-pro 输出 27.0/13.5、缓存命中输入 0.30/0.15、旧模型名 deepseek-v4-flash、deepseek-v4-flash-vision-exp 仍可调用，但对应模型已下线，请求由 DeepSeek-V4.1-Flash-1214 提供服务并按 Flash 计费</li></ul></li><li><div class="item-title">2026-11-20 · 更新 Search 与 Fetch API 计费规则：模型调用触发的服务端搜索与网页抓取工具本身免收调用费，改为仅按 Token 计费，API 计费单位改为每 1,000 次成功请求 5 元</div><ul class="diff-list"><li><code>promotions</code>：实行峰谷定价（元/百万 tokens，高峰为工作日 9:00–12:00、14:00–18:00，空闲半价）：deepseek-flash 输出 8.0/4.0、缓存命中 0.04/0.02；deepseek-v4-pro 输出 27.0/13.5、缓存命中 0.30/0.15。周边 API 计费：搜… → 实行峰谷定价（元/百万 tokens，高峰为工作日 9:00–12:00、14:00–18:00，空闲半价）：deepseek-flash 输出 8.0/4.0、缓存命中 0.04/0.02；deepseek-v4-pro 输出 27.0/13.5、缓存命中 0.30/0.15。周边 API 计费：S…</li></ul></li><li><div class="item-title">2026-11-15 · 新增文件解析与 OCR 计费规则，新增语音合成（TTS）与语音识别（ASR）5 折限时折扣，更新联网搜索与抓取适用范围说明。</div><ul class="diff-list"><li><code>promotions</code>：实行峰谷定价（元/百万 tokens，高峰为工作日 9:00–12:00、14:00–18:00，空闲时段半价）：deepseek-flash 输出 8.0（高峰）/4.0（空闲），缓存命中 0.04/0.02；deepseek-v4-pro 输出 27.0/13.5，缓存命中 0.30/0.15。网页搜… → 实行峰谷定价（元/百万 tokens，高峰为工作日 9:00–12:00、14:00–18:00，空闲半价）：deepseek-flash 输出 8.0/4.0、缓存命中 0.04/0.02；deepseek-v4-pro 输出 27.0/13.5、缓存命中 0.30/0.15。周边 API 计费：搜…</li></ul></li><li><div class="item-title">2026-11-04 · 经 DeepSeek Harness/Claude Code/Codex 的 Server 端工具调用访问的 Search/Fetch 接口，官方标注的免费期已于北京时间 2026-11-01 00:00 结束；网页搜索与抓取按次计费，每 1,000 次成功请求 5 元。</div><ul class="diff-list"><li><code>promotions</code>：实行峰谷定价（元/百万 tokens，高峰为工作日 9:00–12:00、14:00–18:00，空闲时段半价）：deepseek-flash 输出 8.0（高峰）/4.0（空闲），缓存命中 0.04/0.02；deepseek-v4-pro 输出 27.0/13.5，缓存命中 0.30/0.15。限时免费活动：用户在 DeepSeek Harness/Claude Code/Codex 中使用 DeepSeek API 时通过 Server 端工具调用访问的 Search/Fetch 接口目前未计费，将于北京时间 2026 年 11 月 1 日 00:00 起按次收取调用费用（标准价格均为每 1,000 次成功请求 5 元）。 → 实行峰谷定价（元/百万 tokens，高峰为工作日 9:00–12:00、14:00–18:00，空闲时段半价）：deepseek-flash 输出 8.0（高峰）/4.0（空闲），缓存命中 0.04/0.02；deepseek-v4-pro 输出 27.0/13.5，缓存命中 0.30/0.15。网页搜索与抓取（Search/Fetch）按次计费：两者是独立 API，每 1,000 次成功请求 5 元；费用直接从充值余额或赠送余额扣减，优先扣赠送余额。</li></ul></li><li><div class="item-title">2026-10-18 · deepseek-flash 底层版本更新为 DeepSeek-V4.1-Flash-1017；DeepSeek Harness/Claude Code/Codex 中访问 Search/Fetch 接口目前未计费，明确将于 2026 年 11 月 1 日起开始收费</div><ul class="diff-list"><li><code>free_models</code>：无免费模型层，全量模型按量计费：deepseek-flash（DeepSeek-V4.1-Flash，支持图像理解与思考模式）、deepseek-v4-pro（DeepSeek-V4-Pro-0813）；上下文 1M（最大输出 384K）、峰谷定价（元/百万 tokens，高峰为工作日 9:00–12… → 无免费模型层，全量模型按量计费：deepseek-flash（DeepSeek-V4.1-Flash-1017，支持图像理解与思考模式）、deepseek-v4-pro（DeepSeek-V4-Pro-0813）；上下文 1M（最大输出 384K）、峰谷定价（元/百万 tokens，高峰为工作日 9:…</li><li><code>promotions</code>：实行峰谷定价（元/百万 tokens，高峰为工作日 9:00–12:00、14:00–18:00，空闲时段半价）：deepseek-flash 输出 8.0（高峰）/4.0（空闲），缓存命中 0.04/0.02；deepseek-v4-pro 输出 27.0/13.5，缓存命中 0.30/0.15。限时活… → 实行峰谷定价（元/百万 tokens，高峰为工作日 9:00–12:00、14:00–18:00，空闲时段半价）：deepseek-flash 输出 8.0（高峰）/4.0（空闲），缓存命中 0.04/0.02；deepseek-v4-pro 输出 27.0/13.5，缓存命中 0.30/0.15。限时免…</li></ul></li><li><div class="item-title">2026-10-17 · 新增网页搜索与抓取（Search &amp; Fetch）API 定价，并上线 Claude Code 与 Codex 网页搜索两周限时免费活动</div><ul class="diff-list"><li><code>promotions</code>：实行峰谷定价（元/百万 tokens，高峰为工作日 9:00–12:00、14:00–18:00，空闲时段半价）：deepseek-flash 输出 8.0（高峰）/4.0（空闲），缓存命中 0.04/0.02；deepseek-v4-pro 输出 27.0/13.5，缓存命中 0.30/0.15。 → 实行峰谷定价（元/百万 tokens，高峰为工作日 9:00–12:00、14:00–18:00，空闲时段半价）：deepseek-flash 输出 8.0（高峰）/4.0（空闲），缓存命中 0.04/0.02；deepseek-v4-pro 输出 27.0/13.5，缓存命中 0.30/0.15。限时活…</li></ul></li></ul></section>
+<section class="card"><h2>最新官方动态与更新日志（共 47 篇，展示最近 30 篇）</h2><ul class="item-list" role="list"><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news261214/" target="_blank" rel="noopener noreferrer">DeepSeek-V4.1-Flash-1214 发布</a></div><div class="item-sub"><span>2026-12-14</span> <a href="../../read.html?read=deepseek/37049d96316e&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/updates/#%E6%97%B6%E9%97%B4-2026-11-13" target="_blank" rel="noopener noreferrer">发布全家桶应用 API</a></div><div class="item-sub"><span>2026-11-13</span> <a href="../../read.html?read=deepseek/2d18dbda0d61&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news261113/" target="_blank" rel="noopener noreferrer">DeepSeek 全家桶应用 API 发布</a></div><div class="item-sub"><span>2026-11-13</span> <a href="../../read.html?read=deepseek/fc8f073e6139&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/updates/#%E6%97%B6%E9%97%B4-2026-10-17" target="_blank" rel="noopener noreferrer">开放自研搜索 API</a></div><div class="item-sub"><span>2026-10-17</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news261017/" target="_blank" rel="noopener noreferrer">DeepSeek-V4.1-Flash-1017 发布</a></div><div class="item-sub"><span>2026-10-17</span> <a href="../../read.html?read=deepseek/1890f0246451&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news260910/" target="_blank" rel="noopener noreferrer">DeepSeek V4.1 Flash：更强、更快、更普惠</a></div><div class="item-sub"><span>2026-09-10</span> <span>DeepSeek-V4.1-Flash 发布</span> <a href="../../read.html?read=deepseek/0d764ef6fccf&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/updates/#%E6%97%B6%E9%97%B4-2026-08-21" target="_blank" rel="noopener noreferrer">DeepSeek-V4-Flash-Vision-Exp 发布</a></div><div class="item-sub"><span>2026-08-21</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news260821/" target="_blank" rel="noopener noreferrer">V4-Flash-Vision-Exp 上线，开启多模态 API 服务</a></div><div class="item-sub"><span>2026-08-21</span> <span>DeepSeek-V4-Flash-Vision-Exp 上线</span> <a href="../../read.html?read=deepseek/4e269396ae26&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/updates/#%E6%97%B6%E9%97%B4-2026-08-13" target="_blank" rel="noopener noreferrer">DeepSeek-V4-Pro 更新</a></div><div class="item-sub"><span>2026-08-13</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news260813/" target="_blank" rel="noopener noreferrer">DeepSeek-V4-Pro 正式版上线</a></div><div class="item-sub"><span>2026-08-13</span> <a href="../../read.html?read=deepseek/d47be002caea&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/updates/#%E6%97%B6%E9%97%B4-2026-07-31" target="_blank" rel="noopener noreferrer">DeepSeek-V4-Flash 更新</a></div><div class="item-sub"><span>2026-07-31</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news260424/#%E5%BC%80%E6%BA%90%E6%9D%83%E9%87%8D%E5%92%8C%E6%9C%AC%E5%9C%B0%E9%83%A8%E7%BD%B2" target="_blank" rel="noopener noreferrer">开源权重和本地部署</a></div><div class="item-sub"><span>2026-07-24</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news260424/#结构创新和超高上下文效率" target="_blank" rel="noopener noreferrer">结构创新和超高上下文效率</a></div><div class="item-sub"><span>2026-04-24</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news260424/#deepseek-v4-pro性能比肩顶级闭源模型" target="_blank" rel="noopener noreferrer">DeepSeek-V4-Pro：性能比肩顶级闭源模型</a></div><div class="item-sub"><span>2026-04-24</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news260424/#deepseek-v4-flash更快捷高效的经济之选" target="_blank" rel="noopener noreferrer">DeepSeek-V4-Flash：更快捷高效的经济之选</a></div><div class="item-sub"><span>2026-04-24</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news260424/#agent-能力专项优化" target="_blank" rel="noopener noreferrer">Agent 能力专项优化</a></div><div class="item-sub"><span>2026-04-24</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news260424/" target="_blank" rel="noopener noreferrer">DeepSeek-V4 预览版：迈入百万上下文普惠时代</a></div><div class="item-sub"><span>2026-04-24</span> <span>DeepSeek-V4 预览版发布</span> <a href="../../read.html?read=deepseek/8d4a4bfc827e&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news260424.md" target="_blank" rel="noopener noreferrer">打开 Markdown</a></div><div class="item-sub"><span>2026-04-24</span> <a href="../../read.html?read=deepseek/dad61434ad88&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/updates/#%E6%97%B6%E9%97%B4-2025-12-01" target="_blank" rel="noopener noreferrer">DeepSeek-V3.2</a></div><div class="item-sub"><span>2025-12-01</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news251201/" target="_blank" rel="noopener noreferrer">DeepSeek V3.2 正式版：强化 Agent 能力，融入思考推理</a></div><div class="item-sub"><span>2025-12-01</span> <span>DeepSeek-V3.2 正式版发布</span> <a href="../../read.html?read=deepseek/14f63bb59221&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/updates/#%E6%97%B6%E9%97%B4-2025-09-29" target="_blank" rel="noopener noreferrer">DeepSeek-V3.2-Exp</a></div><div class="item-sub"><span>2025-09-29</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news250929/" target="_blank" rel="noopener noreferrer">DeepSeek-V3.2-Exp 发布，训练推理提效，API 同步降价</a></div><div class="item-sub"><span>2025-09-29</span> <span>DeepSeek-V3.2-Exp 发布</span> <a href="../../read.html?read=deepseek/e6779388eb7b&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/updates/#%E6%97%B6%E9%97%B4-2025-09-22" target="_blank" rel="noopener noreferrer">DeepSeek-V3.1-Terminus</a></div><div class="item-sub"><span>2025-09-22</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news250922/" target="_blank" rel="noopener noreferrer">DeepSeek-V3.1 版本更新</a></div><div class="item-sub"><span>2025-09-22</span> <span>DeepSeek V3.1 更新</span> <a href="../../read.html?read=deepseek/2d13e5477fda&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/updates/#%E6%97%B6%E9%97%B4-2025-08-21" target="_blank" rel="noopener noreferrer">DeepSeek-V3.1</a></div><div class="item-sub"><span>2025-08-21</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news250821/" target="_blank" rel="noopener noreferrer">DeepSeek-V3.1 发布</a></div><div class="item-sub"><span>2025-08-21</span> <span>DeepSeek V3.1 发布</span> <a href="../../read.html?read=deepseek/c14e262d515d&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/updates/#%E6%97%B6%E9%97%B4-2025-05-28" target="_blank" rel="noopener noreferrer">deepseek-reasoner</a></div><div class="item-sub"><span>2025-05-28</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news250528/" target="_blank" rel="noopener noreferrer">DeepSeek-R1 更新，思考更深，推理更强</a></div><div class="item-sub"><span>2025-05-28</span> <span>DeepSeek-R1-0528 发布</span> <a href="../../read.html?read=deepseek/30d155f7d576&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news250325/" target="_blank" rel="noopener noreferrer">DeepSeek-V3 模型更新，各项能力全面进阶</a></div><div class="item-sub"><span>2025-03-25</span> <span>DeepSeek-V3-0324 发布</span> <a href="../../read.html?read=deepseek/b9289440ed26&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/updates/#%E6%97%B6%E9%97%B4-2025-03-24" target="_blank" rel="noopener noreferrer">deepseek-chat</a></div><div class="item-sub"><span>2025-03-24</span></div></li></ul></section>
+<section class="card"><h2>第一方原厂模型发布记录（18 条）</h2><ul class="item-list" role="list"><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news261214/" target="_blank" rel="noopener noreferrer">DeepSeek-V4.1-Flash-1214 发布</a></div><div class="item-sub"><span>2026-12-14</span><span class="pill ok">DeepSeek-V4.1-Flash-1214</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news261017/" target="_blank" rel="noopener noreferrer">DeepSeek-V4.1-Flash-1017 发布</a></div><div class="item-sub"><span>2026-10-17</span><span class="pill ok">DeepSeek-V4.1-Flash-1017</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news260910/" target="_blank" rel="noopener noreferrer">DeepSeek V4.1 Flash：更强、更快、更普惠</a></div><div class="item-sub"><span>2026-09-10</span><span class="pill ok">DeepSeek-V4.1-Flash</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news260821/" target="_blank" rel="noopener noreferrer">V4-Flash-Vision-Exp 上线，开启多模态 API 服务</a></div><div class="item-sub"><span>2026-08-21</span><span class="pill ok">DeepSeek-V4-Flash-Vision-Exp</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news260424/#deepseek-v4-pro性能比肩顶级闭源模型" target="_blank" rel="noopener noreferrer">DeepSeek-V4-Pro：性能比肩顶级闭源模型</a></div><div class="item-sub"><span>2026-04-24</span><span class="pill ok">DeepSeek-V4-Pro</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news260424/#deepseek-v4-flash更快捷高效的经济之选" target="_blank" rel="noopener noreferrer">DeepSeek-V4-Flash：更快捷高效的经济之选</a></div><div class="item-sub"><span>2026-04-24</span><span class="pill ok">DeepSeek-V4-Flash</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news260424/" target="_blank" rel="noopener noreferrer">DeepSeek-V4 预览版：迈入百万上下文普惠时代</a></div><div class="item-sub"><span>2026-04-24</span><span class="pill ok">DeepSeek-V4</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news251201/" target="_blank" rel="noopener noreferrer">DeepSeek V3.2 正式版：强化 Agent 能力，融入思考推理</a></div><div class="item-sub"><span>2025-12-01</span><span class="pill ok">DeepSeek-V3.2</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news250929/" target="_blank" rel="noopener noreferrer">DeepSeek-V3.2-Exp 发布，训练推理提效，API 同步降价</a></div><div class="item-sub"><span>2025-09-29</span><span class="pill ok">DeepSeek-V3.2-Exp</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/updates/#%E6%97%B6%E9%97%B4-2025-09-22" target="_blank" rel="noopener noreferrer">DeepSeek-V3.1-Terminus</a></div><div class="item-sub"><span>2025-09-22</span><span class="pill ok">DeepSeek-V3.1-Terminus</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news250821/" target="_blank" rel="noopener noreferrer">DeepSeek-V3.1 发布</a></div><div class="item-sub"><span>2025-08-21</span><span class="pill ok">DeepSeek V3.1</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news250528/" target="_blank" rel="noopener noreferrer">DeepSeek-R1 更新，思考更深，推理更强</a></div><div class="item-sub"><span>2025-05-28</span><span class="pill ok">DeepSeek-R1-0528</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news250325/" target="_blank" rel="noopener noreferrer">DeepSeek-V3 模型更新，各项能力全面进阶</a></div><div class="item-sub"><span>2025-03-25</span><span class="pill ok">DeepSeek-V3-0324</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news250120/" target="_blank" rel="noopener noreferrer">DeepSeek-R1 发布，性能对标 OpenAI o1 正式版</a></div><div class="item-sub"><span>2025-01-20</span><span class="pill ok">DeepSeek-R1</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news1226/" target="_blank" rel="noopener noreferrer">DeepSeek-V3 正式发布</a></div><div class="item-sub"><span>2024-12-26</span><span class="pill ok">DeepSeek-V3</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news1210/" target="_blank" rel="noopener noreferrer">DeepSeek V2 系列收官，联网搜索上线官网</a></div><div class="item-sub"><span>2024-12-10</span><span class="pill ok">DeepSeek-V2.5-1210</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news1120/" target="_blank" rel="noopener noreferrer">DeepSeek 推理模型预览版上线，解密 o1 推理过程</a></div><div class="item-sub"><span>2024-11-20</span><span class="pill ok">DeepSeek-R1-Lite</span></div></li><li><div class="item-title"><a href="https://api-docs.deepseek.com/zh-cn/news/news0905/" target="_blank" rel="noopener noreferrer">DeepSeek-V2.5：融合通用与代码能力的全新开源模型</a></div><div class="item-sub"><span>2024-09-05</span><span class="pill ok">DeepSeek-V2.5</span></div></li></ul></section>
+<section class="card"><h2>政策与免费额度历史异动（6 条）</h2><ul class="item-list" role="list"><li><div class="item-title">2026-12-16 · DeepSeek-V4.1-Flash-1017 已升级为 DeepSeek-V4.1-Flash-1214，调用方式保持不变；旧模型名仍可调用，但请求也会由该新版本提供服务，并按 Flash 价格计费。</div><ul class="diff-list"><li><code>free_models</code>：无免费模型层，全量模型按量计费：deepseek-flash（DeepSeek-V4.1-Flash-1017，支持图像理解与思考模式）、deepseek-v4-pro（DeepSeek-V4-Pro-0813）；上下文 1M（最大输出 384K）、峰谷定价（元/百万 tokens，高峰为工作日 9:00–12:00、14:00–18:00，空闲半价）：deepseek-flash 输出 8 高峰/4 空闲、缓存命中输入 0.04/0.02；deepseek-v4-pro 输出 27.0/13.5、缓存命中输入 0.30/0.15、旧模型名 deepseek-v4-flash、deepseek-v4-flash-vision-exp 对应模型已下线，调用自动由 DeepSeek-V4.1-Flash-1017 提供服务并按 Flash 计费 → 无免费模型层，全量模型按量计费：deepseek-flash（DeepSeek-V4.1-Flash-1214，支持图像理解与思考模式）、deepseek-v4-pro（DeepSeek-V4-Pro-0813）；上下文 1M（最大输出 384K）、峰谷定价（元/百万 tokens，高峰为工作日 9:00–12:00、14:00–18:00，空闲半价）：deepseek-flash 输出 8 高峰/4 空闲、缓存命中输入 0.04/0.02；deepseek-v4-pro 输出 27.0/13.5、缓存命中输入 0.30/0.15、旧模型名 deepseek-v4-flash、deepseek-v4-flash-vision-exp 仍可调用，但对应模型已下线，请求由 DeepSeek-V4.1-Flash-1214 提供服务并按 Flash 计费</li></ul></li><li><div class="item-title">2026-11-20 · 更新 Search 与 Fetch API 计费规则：模型调用触发的服务端搜索与网页抓取工具本身免收调用费，改为仅按 Token 计费，API 计费单位改为每 1,000 次成功请求 5 元</div><ul class="diff-list"><li><code>promotions</code>：实行峰谷定价（元/百万 tokens，高峰为工作日 9:00–12:00、14:00–18:00，空闲半价）：deepseek-flash 输出 8.0/4.0、缓存命中 0.04/0.02；deepseek-v4-pro 输出 27.0/13.5、缓存命中 0.30/0.15。周边 API 计费：搜… → 实行峰谷定价（元/百万 tokens，高峰为工作日 9:00–12:00、14:00–18:00，空闲半价）：deepseek-flash 输出 8.0/4.0、缓存命中 0.04/0.02；deepseek-v4-pro 输出 27.0/13.5、缓存命中 0.30/0.15。周边 API 计费：S…</li></ul></li><li><div class="item-title">2026-11-15 · 新增文件解析与 OCR 计费规则，新增语音合成（TTS）与语音识别（ASR）5 折限时折扣，更新联网搜索与抓取适用范围说明。</div><ul class="diff-list"><li><code>promotions</code>：实行峰谷定价（元/百万 tokens，高峰为工作日 9:00–12:00、14:00–18:00，空闲时段半价）：deepseek-flash 输出 8.0（高峰）/4.0（空闲），缓存命中 0.04/0.02；deepseek-v4-pro 输出 27.0/13.5，缓存命中 0.30/0.15。网页搜… → 实行峰谷定价（元/百万 tokens，高峰为工作日 9:00–12:00、14:00–18:00，空闲半价）：deepseek-flash 输出 8.0/4.0、缓存命中 0.04/0.02；deepseek-v4-pro 输出 27.0/13.5、缓存命中 0.30/0.15。周边 API 计费：搜…</li></ul></li><li><div class="item-title">2026-11-04 · 经 DeepSeek Harness/Claude Code/Codex 的 Server 端工具调用访问的 Search/Fetch 接口，官方标注的免费期已于北京时间 2026-11-01 00:00 结束；网页搜索与抓取按次计费，每 1,000 次成功请求 5 元。</div><ul class="diff-list"><li><code>promotions</code>：实行峰谷定价（元/百万 tokens，高峰为工作日 9:00–12:00、14:00–18:00，空闲时段半价）：deepseek-flash 输出 8.0（高峰）/4.0（空闲），缓存命中 0.04/0.02；deepseek-v4-pro 输出 27.0/13.5，缓存命中 0.30/0.15。限时免费活动：用户在 DeepSeek Harness/Claude Code/Codex 中使用 DeepSeek API 时通过 Server 端工具调用访问的 Search/Fetch 接口目前未计费，将于北京时间 2026 年 11 月 1 日 00:00 起按次收取调用费用（标准价格均为每 1,000 次成功请求 5 元）。 → 实行峰谷定价（元/百万 tokens，高峰为工作日 9:00–12:00、14:00–18:00，空闲时段半价）：deepseek-flash 输出 8.0（高峰）/4.0（空闲），缓存命中 0.04/0.02；deepseek-v4-pro 输出 27.0/13.5，缓存命中 0.30/0.15。网页搜索与抓取（Search/Fetch）按次计费：两者是独立 API，每 1,000 次成功请求 5 元；费用直接从充值余额或赠送余额扣减，优先扣赠送余额。</li></ul></li><li><div class="item-title">2026-10-18 · deepseek-flash 底层版本更新为 DeepSeek-V4.1-Flash-1017；DeepSeek Harness/Claude Code/Codex 中访问 Search/Fetch 接口目前未计费，明确将于 2026 年 11 月 1 日起开始收费</div><ul class="diff-list"><li><code>free_models</code>：无免费模型层，全量模型按量计费：deepseek-flash（DeepSeek-V4.1-Flash，支持图像理解与思考模式）、deepseek-v4-pro（DeepSeek-V4-Pro-0813）；上下文 1M（最大输出 384K）、峰谷定价（元/百万 tokens，高峰为工作日 9:00–12… → 无免费模型层，全量模型按量计费：deepseek-flash（DeepSeek-V4.1-Flash-1017，支持图像理解与思考模式）、deepseek-v4-pro（DeepSeek-V4-Pro-0813）；上下文 1M（最大输出 384K）、峰谷定价（元/百万 tokens，高峰为工作日 9:…</li><li><code>promotions</code>：实行峰谷定价（元/百万 tokens，高峰为工作日 9:00–12:00、14:00–18:00，空闲时段半价）：deepseek-flash 输出 8.0（高峰）/4.0（空闲），缓存命中 0.04/0.02；deepseek-v4-pro 输出 27.0/13.5，缓存命中 0.30/0.15。限时活… → 实行峰谷定价（元/百万 tokens，高峰为工作日 9:00–12:00、14:00–18:00，空闲时段半价）：deepseek-flash 输出 8.0（高峰）/4.0（空闲），缓存命中 0.04/0.02；deepseek-v4-pro 输出 27.0/13.5，缓存命中 0.30/0.15。限时免…</li></ul></li><li><div class="item-title">2026-10-17 · 新增网页搜索与抓取（Search &amp; Fetch）API 定价，并上线 Claude Code 与 Codex 网页搜索两周限时免费活动</div><ul class="diff-list"><li><code>promotions</code>：实行峰谷定价（元/百万 tokens，高峰为工作日 9:00–12:00、14:00–18:00，空闲时段半价）：deepseek-flash 输出 8.0（高峰）/4.0（空闲），缓存命中 0.04/0.02；deepseek-v4-pro 输出 27.0/13.5，缓存命中 0.30/0.15。 → 实行峰谷定价（元/百万 tokens，高峰为工作日 9:00–12:00、14:00–18:00，空闲时段半价）：deepseek-flash 输出 8.0（高峰）/4.0（空闲），缓存命中 0.04/0.02；deepseek-v4-pro 输出 27.0/13.5，缓存命中 0.30/0.15。限时活…</li></ul></li></ul></section>
 <section class="card"><h2>同分区厂商情报（国内大模型平台）</h2><div class="jump-pills"><a href="../aliyun_qwen/">通义千问 (阿里云)</a><a href="../zhipu_glm/">智谱 GLM</a><a href="../moonshot_kimi/">Kimi (月之暗面)</a><a href="../minimax/">MiniMax (稀宇科技)</a><a href="../volcengine_doubao/">火山引擎 (火山方舟 / 豆包)</a><a href="../xiaomi_mimo/">小米 MiMo</a><a href="../tencent_hunyuan/">腾讯混元 (TokenHub)</a><a href="../baidu_qianfan/">文心 ERNIE (百度千帆)</a></div></section>
 
   <section class="cta-strip" aria-label="订阅与支持">
@@ -602,19 +643,14 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
 <script>
 (function(){
   var btn=document.getElementById('theme-btn');
-  var icon=document.getElementById('theme-icon');
-  var label=document.getElementById('theme-label');
   var media=window.matchMedia('(prefers-color-scheme: dark)');
   function sys(){return media.matches?'dark':'light';}
   function eff(){return document.documentElement.getAttribute('data-theme')||sys();}
   function paint(){
-    if(!btn||!icon)return;
+    if(!btn)return;
     var toDark=eff()==='light';
     btn.setAttribute('aria-label',toDark?'当前浅色主题，点击切换深色':'当前深色主题，点击切换浅色');
     btn.title=toDark?'切换深色主题':'切换浅色主题';
-    icon.innerHTML=toDark
-      ?'<path d="M13.5 10.2A5.5 5.5 0 0 1 5.8 2.5a5.5 5.5 0 1 0 7.7 7.7Z" stroke-linejoin="round"/>'
-      :'<circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" stroke-linecap="round"/>';
   }
   paint();
   if(btn){
@@ -632,51 +668,56 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
     applyTheme(e.newValue);paint();
   });
 })();
-document.addEventListener('click', function (e) {
-  var btn = e.target.closest('[data-copy-target],[data-copy-text],[data-copy-md]');
-  if (!btn) return;
-  var mdUrl = btn.getAttribute('data-copy-md');
-  if (mdUrl) {
-    var origLabel = btn.textContent;
-    fetch(mdUrl, { cache: 'no-cache' }).then(function (r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.text();
-    }).then(function (raw) {
-      var body = raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '');
-      copyText(body, function () {
-        btn.textContent = '已复制';
-        setTimeout(function () { btn.textContent = origLabel; }, 1500);
-      });
-    }).catch(function () {});
-    return;
+(function(){
+  var copyTimers=new WeakMap();
+  function flashCopied(btn,origLabel){
+    clearTimeout(copyTimers.get(btn));
+    btn.textContent='已复制';
+    copyTimers.set(btn,setTimeout(function(){btn.textContent=origLabel;},1500));
   }
-  var text = btn.getAttribute('data-copy-text') || '';
-  if (!text) {
-    var id = btn.getAttribute('data-copy-target');
-    var el = id && document.getElementById(id);
-    if (el) text = ('value' in el ? el.value : el.textContent) || '';
-  }
-  if (!text) return;
-  var orig = btn.textContent;
-  copyText(text, function () {
-    btn.textContent = '已复制';
-    setTimeout(function () { btn.textContent = orig; }, 1500);
-  });
-  function copyText(value, done) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(value).then(done, function () { fallback(value, done); });
-    } else {
-      fallback(value, done);
+  function copyText(value,done){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(value).then(done,function(){fallback(value,done);});
+    }else{
+      fallback(value,done);
     }
   }
-  function fallback(value, done) {
-    var a = document.createElement('textarea');
-    a.value = value; a.style.position = 'fixed'; a.style.opacity = '0';
-    document.body.appendChild(a); a.select();
-    try { document.execCommand('copy'); done(); } catch (err) {}
-    document.body.removeChild(a);
+  function fallback(value,done){
+    var prev=document.activeElement;
+    var a=document.createElement('textarea');
+    a.value=value;a.setAttribute('readonly','');
+    a.style.cssText='position:fixed;inset-block-start:0;opacity:0';
+    document.body.append(a);a.select();
+    try{if(document.execCommand('copy'))done();}catch(err){}
+    a.remove();
+    if(prev&&typeof prev.focus==='function')prev.focus({preventScroll:true});
   }
-});
+  document.addEventListener('click',function(e){
+    var btn=e.target.closest('[data-copy-target],[data-copy-text],[data-copy-md]');
+    if(!btn)return;
+    if(!btn.dataset.copyDefault)btn.dataset.copyDefault=btn.textContent;
+    var origLabel=btn.dataset.copyDefault;
+    var mdUrl=btn.getAttribute('data-copy-md');
+    if(mdUrl){
+      fetch(mdUrl,{cache:'no-cache'}).then(function(r){
+        if(!r.ok)throw new Error('HTTP '+r.status);
+        return r.text();
+      }).then(function(raw){
+        var body=raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/,'');
+        copyText(body,function(){flashCopied(btn,origLabel);});
+      }).catch(function(){});
+      return;
+    }
+    var text=btn.getAttribute('data-copy-text')||'';
+    if(!text){
+      var id=btn.getAttribute('data-copy-target');
+      var el=id&&document.getElementById(id);
+      if(el)text=('value' in el?el.value:el.textContent)||'';
+    }
+    if(!text)return;
+    copyText(text,function(){flashCopied(btn,origLabel);});
+  });
+})();
 </script>
 
 </body>

@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<meta name="text-scale" content="scale">
 <meta id="theme-color-override" name="theme-color" content="#f6f7f9" media="not all">
 <script>function applyTheme(theme){var o=theme==='light'||theme==='dark';var m=document.querySelector('meta[name="color-scheme"]');if(m)m.content=o?theme:'light dark';var tc=document.getElementById('theme-color-override');if(tc){tc.content=theme==='dark'?'#0e1319':'#f6f7f9';tc.media=o?'all':'not all';}if(o)document.documentElement.setAttribute('data-theme',theme);else document.documentElement.removeAttribute('data-theme');}try{applyTheme(localStorage.getItem('fli-theme'));}catch(e){}</script>
 <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
@@ -31,6 +32,8 @@
 <style>
 :root {
   color-scheme: light dark;
+  accent-color: var(--accent);
+  interpolate-size: allow-keywords;
   --bg: #f6f7f9;
   --surface: #ffffff;
   --surface-subtle: #f1f4f7;
@@ -55,13 +58,13 @@
   --warn-bg: #fffbeb;
   --warn-fg: #92400e;
   --warn-line: #f59e0b;
-  --fs-xs: 12px;
-  --fs-sm: 13px;
-  --fs-md: 14px;
-  --fs-base: 15px;
-  --fs-lg: 17px;
-  --fs-xl: 22px;
-  --fs-2xl: 26px;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.8125rem;
+  --fs-md: 0.875rem;
+  --fs-base: 0.9375rem;
+  --fs-lg: 1.0625rem;
+  --fs-xl: 1.375rem;
+  --fs-2xl: 1.625rem;
   --sp-2: 2px;
   --sp-4: 4px;
   --sp-6: 6px;
@@ -150,6 +153,7 @@ body {
 }
 a { color: var(--accent); text-decoration: none; }
 a:hover { color: var(--accent-hover); text-decoration: underline; }
+::selection { background: var(--accent-soft); color: var(--fg); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--sp-20); }
 .icon { width: 15px; height: 15px; flex: 0 0 auto; }
@@ -199,15 +203,20 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
   border-radius: var(--rd-surface); box-shadow: var(--shadow-card);
   padding: var(--sp-24) var(--sp-32); margin: var(--sp-16) 0;
 }
+main > section.card:nth-of-type(n + 4) {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 20rem;
+}
 .card h2 { margin: 0 0 var(--sp-12); font-size: var(--fs-lg); line-height: 1.35; text-wrap: balance; }
 .card h3 { margin: var(--sp-16) 0 var(--sp-8); font-size: var(--fs-base); }
 .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: var(--sp-16); }
 .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: var(--sp-16); }
 .item-list { list-style: none; margin: 0; padding: 0; }
 .item-list li {
-  padding: var(--sp-10) 0; border-bottom: 1px solid var(--line);
+  padding: var(--sp-10) 0;
 }
-.item-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.item-list li:not(:last-child) { border-bottom: 1px solid var(--line); }
+.item-list li:last-child { padding-bottom: 0; }
 .item-title { font-weight: 600; font-size: var(--fs-base); overflow-wrap: anywhere; }
 .item-sub { font-size: var(--fs-sm); color: var(--muted); margin-top: var(--sp-4); display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
 .prose { font-size: 1rem; line-height: 1.85; }
@@ -263,7 +272,7 @@ table.data th, table.data td {
   border-bottom: 1px solid var(--line); padding: var(--sp-12);
   text-align: left; vertical-align: top;
 }
-table.data th { font-weight: 600; color: var(--muted); background: var(--surface-subtle); }
+table.data th { font-weight: 600; color: var(--muted); background: var(--surface-subtle); text-wrap: balance; }
 table.data td p { margin: 0 0 var(--sp-6); line-height: 1.6; }
 table.data td p:last-child { margin-bottom: 0; }
 table.data td .meta-row { margin-top: var(--sp-6); }
@@ -327,6 +336,18 @@ table.data td code {
 @media (pointer: coarse) {
   .btn { padding: var(--sp-8) var(--sp-12); min-height: 38px; }
   .jump-pills a { padding: var(--sp-6) var(--sp-10); min-height: 34px; display: inline-flex; align-items: center; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  table.data td details::details-content, .rss-address-mobile::details-content {
+    block-size: 0; overflow: clip;
+    transition-property: block-size, content-visibility;
+    transition-duration: 180ms;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+  table.data td details[open]::details-content, .rss-address-mobile[open]::details-content {
+    block-size: auto;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .btn { transition: none; }
@@ -401,6 +422,13 @@ table.data td code {
   transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
 }
 .icon-btn:hover { background: var(--surface-subtle); color: var(--fg); text-decoration: none; }
+.theme-icon-sun { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-icon-moon { display: none; }
+  :root:not([data-theme="light"]) .theme-icon-sun { display: inline; }
+}
+:root[data-theme="dark"] .theme-icon-moon { display: none; }
+:root[data-theme="dark"] .theme-icon-sun { display: inline; }
 .nav-rss { position: relative; }
 .nav-rss > summary { list-style: none; }
 .nav-rss > summary::-webkit-details-marker { display: none; }
@@ -451,6 +479,18 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
   .icon-btn { min-width: 30px; min-height: 36px; padding: var(--sp-4); }
   .footer-links a { display: inline-flex; align-items: center; min-height: 34px; }
 }
+@media (prefers-reduced-motion: no-preference) {
+  table.data td details::details-content, .rss-address-mobile::details-content {
+    block-size: 0; overflow: clip;
+    transition-property: block-size, content-visibility;
+    transition-duration: 180ms;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+  table.data td details[open]::details-content, .rss-address-mobile[open]::details-content {
+    block-size: auto;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .brand-link, .nav-links a, .icon-btn { transition: none; }
 }
@@ -500,7 +540,8 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
       </a>
       <button type="button" class="icon-btn theme-btn" id="theme-btn" aria-label="切换浅色或深色主题" title="切换浅色或深色主题">
         <svg class="icon" id="theme-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-          <path d="M13.5 10.2A5.5 5.5 0 0 1 5.8 2.5a5.5 5.5 0 1 0 7.7 7.7Z" stroke-linejoin="round"/>
+          <g class="theme-icon-moon"><path d="M13.5 10.2A5.5 5.5 0 0 1 5.8 2.5a5.5 5.5 0 1 0 7.7 7.7Z" stroke-linejoin="round"/></g>
+          <g class="theme-icon-sun"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" stroke-linecap="round"/></g>
         </svg>
       </button>
     </div>
@@ -563,9 +604,9 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
 </section>
 
 <section class="card"><h2>官方动态 RSS 订阅</h2><p style="margin:0 0 var(--sp-8);color:var(--muted);font-size:var(--fs-sm)">官网未提供 RSS，本站每日自动抓取并自建中英双语 RSS</p><div class="code-box"><span>中文 RSS</span><code id="rss-zh-fireworks_ai">https://free-llm-intel.aishort.top/feeds/llm-news-fireworks_ai.xml</code><button type="button" class="btn" data-copy-target="rss-zh-fireworks_ai">复制地址</button><a class="btn" href="../../feeds/llm-news-fireworks_ai.xml">打开 XML</a></div><div class="code-box"><span>英文 RSS</span><code id="rss-en-fireworks_ai">https://free-llm-intel.aishort.top/feeds/llm-news-fireworks_ai.en.xml</code><button type="button" class="btn" data-copy-target="rss-en-fireworks_ai">复制地址</button><a class="btn" href="../../feeds/llm-news-fireworks_ai.en.xml">打开 XML</a></div></section>
-<section class="card"><h2>最新官方动态与更新日志（共 48 篇，展示最近 30 篇）</h2><ul class="item-list"><li><div class="item-title"><a href="https://fireworks.ai/blog/flex-spot-generally-available/" target="_blank" rel="noopener noreferrer">Flex 和 Spot 推理现已全面上市，让始终在线的智能变得经济实惠</a></div><div class="item-sub"><span>2026-12-22</span> <span>Making always-on intelligence affordable with Flex and Spot inference, now generally available</span> <a href="../../read.html?read=fireworks_ai/fa0368a63c91&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/research/reusing-document-kv-caches/" target="_blank" rel="noopener noreferrer">通过选择性重新计算重用文档 KV 缓存</a></div><div class="item-sub"><span>2026-12-21</span> <span>Reusing document KV caches through selective recomputation</span> <a href="../../read.html?read=fireworks_ai/f89c46a91ffa&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/blog/minimax-m4-agent-performance-and-cost/" target="_blank" rel="noopener noreferrer">MiniMax M4 follows through on tasks other models leave unfinished</a></div><div class="item-sub"><span>2026-12-21</span> <a href="../../read.html?read=fireworks_ai/c600d93dc088&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/blog/data-retention-controls-and-inference-and-dedicated-training-location/" target="_blank" rel="noopener noreferrer">数据保留控制、推理与专用训练地点</a></div><div class="item-sub"><span>2026-12-18</span> <span>Data Retention Controls &amp; Inference and Dedicated Training Location</span> <a href="../../read.html?read=fireworks_ai/8dbc32865ec0&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/blog/minimax-m4-fireworks/" target="_blank" rel="noopener noreferrer">MiniMax M4 为 Fireworks 带来专业工作的高性价比</a></div><div class="item-sub"><span>2026-12-16</span> <span>MiniMax M4 brings strong price-performance for professional work to Fireworks</span> <a href="../../read.html?read=fireworks_ai/766da4ed1625&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/blog/stronger-protection-for-api-access-ip-allowlist-and-workload-identity-federation/" target="_blank" rel="noopener noreferrer">对 API 访问的更强保护：IP 允许列表和工作负载联合身份验证</a></div><div class="item-sub"><span>2026-12-15</span> <span>Stronger protection for API access: IP Allowlist and Workload Identity Federation</span> <a href="../../read.html?read=fireworks_ai/dba85039297b&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/blog/what-zero-data-retention-means-at-fireworks" target="_blank" rel="noopener noreferrer">零数据保留对于 Fireworks 意味着什么</a></div><div class="item-sub"><span>2026-12-11</span> <span>What Zero Data Retention means at Fireworks</span> <a href="../../read.html?read=fireworks_ai/618f46155888&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/research/hardening-our-codebase-with-forge-cyber-1-a-specialized-model-for-vulnerability-repair/" target="_blank" rel="noopener noreferrer">使用 Forge-cyber-1（一种专门的漏洞修复模型）强化我们的代码库</a></div><div class="item-sub"><span>2026-12-10</span> <span>Hardening our codebase with Forge-cyber-1, a specialized model for vulnerability repair</span> <a href="../../read.html?read=fireworks_ai/a09942e12151&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/blog/inkling-2-small-what-to-target-in-post-training/" target="_blank" rel="noopener noreferrer">Inkling 2 Small：训练后的目标是什么</a></div><div class="item-sub"><span>2026-12-10</span> <span>Inkling 2 Small: what to target in post-training</span> <a href="../../read.html?read=fireworks_ai/51d79510009a&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/blog/hy4-flash-keeps-pace-with-closed-models/" target="_blank" rel="noopener noreferrer">Hy4 flash 在规格明确的 agent 工作上追平闭源模型，成本仅为其零头</a></div><div class="item-sub"><span>2026-12-10</span> <span>Hy4 flash keeps pace with closed models on well-specified agent work, at a fraction of the cost</span> <a href="../../read.html?read=fireworks_ai/0c9891c6aab8&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/blog/no-gpu-train-and-serve-your-own-models" target="_blank" rel="noopener noreferrer">No-GPU：训练并部署自有模型，按 token 付费</a></div><div class="item-sub"><span>2026-12-09</span> <span>No-GPU: Train and serve your own models, pay per token</span> <a href="../../read.html?read=fireworks_ai/4b41faf15a91&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/blog/train-inkling-2-small-and-glm-5.3-flash-for-free" target="_blank" rel="noopener noreferrer">免费训练 Inkling 2 Small 与 GLM-5.3-Flash：大规模个性化你的 LLM</a></div><div class="item-sub"><span>2026-12-07</span> <span>Train Inkling 2 Small and GLM-5.3-Flash for free: Personalize your LLM at scale</span> <a href="../../read.html?read=fireworks_ai/a251e7b47af6&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/blog/practitioners-show-where-open-models-are-closing-the-performance-gap-on-real-work" target="_blank" rel="noopener noreferrer">从业者揭示开放模型正在哪些实际工作中缩小性能差距</a></div><div class="item-sub"><span>2026-12-03</span> <span>Practitioners show where open models are closing the performance gap on real work</span> <a href="../../read.html?read=fireworks_ai/2bed1b9e332c&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/research/pipeline-parallelism-for-looped-transformers/" target="_blank" rel="noopener noreferrer">循环 transformer 的流水线并行</a></div><div class="item-sub"><span>2026-12-02</span> <span>Pipeline parallelism for looped transformers</span> <a href="../../read.html?read=fireworks_ai/37a752afdc26&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/blog/ultra-fast-now-generally-available/" target="_blank" rel="noopener noreferrer">DeepSeek V4.1 Flash 1017 Ultra-fast 现已在 Fireworks 正式上线</a></div><div class="item-sub"><span>2026-12-02</span> <span>DeepSeek V4.1 Flash 1017 Ultra-fast is now generally available on Fireworks</span> <a href="../../read.html?read=fireworks_ai/85cd427160e9&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/blog/hidden-cost-of-one-default-ai-model/" target="_blank" rel="noopener noreferrer">一个默认 AI 模型的隐性成本</a></div><div class="item-sub"><span>2026-11-30</span> <span>The hidden cost of one default AI model</span> <a href="../../read.html?read=fireworks_ai/97ce8ef7c292&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/blog/hy4-flash-on-fireworks/" target="_blank" rel="noopener noreferrer">Hy4 Flash 登陆 Fireworks：腾讯面向高性价比专业工作的开放模型</a></div><div class="item-sub"><span>2026-11-25</span> <span>Hy4 flash on Fireworks: Tencent&#x27;s open model for cost-efficient professional work</span> <a href="../../read.html?read=fireworks_ai/39d32f3c4bc4&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/blog/should-you-switch-your-agents-to-kimi-k3-1-pro/" target="_blank" rel="noopener noreferrer">该不该把你的 agent 换成 Kimi K3.1 Pro？</a></div><div class="item-sub"><span>2026-11-18</span> <span>Should you switch your agents to Kimi K3.1 Pro?</span> <a href="../../read.html?read=fireworks_ai/f1ca4ab1d14f&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/blog/what-minimax-m3-1-flash-reveals-about-choosing-and-combining-models/" target="_blank" rel="noopener noreferrer">从 MiniMax M3.1 Flash 看模型的选择与组合</a></div><div class="item-sub"><span>2026-11-17</span> <span>What MiniMax M3.1 Flash reveals about choosing and combining models</span> <a href="../../read.html?read=fireworks_ai/aabefc313939&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/blog/kimi-k3-1-pro-fireworks/" target="_blank" rel="noopener noreferrer">Kimi K3.1 Pro 上线 Fireworks</a></div><div class="item-sub"><span>2026-11-04</span> <span>Kimi K3.1 Pro is live on Fireworks</span> <a href="../../read.html?read=fireworks_ai/d93f49c26ff4&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/blog/fireworks-unveils-new-products-at-forge-to-help-companies-build-specialized-intelligence/" target="_blank" rel="noopener noreferrer">Fireworks 在 Forge 发布新产品，帮企业构建专用智能</a></div><div class="item-sub"><span>2026-11-03</span> <span>Fireworks unveils new products at Forge to help companies build specialized intelligence</span> <a href="../../read.html?read=fireworks_ai/8fa1d99d3567&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/blog/train-muse-glimmer-for-free/" target="_blank" rel="noopener noreferrer">免费训练 Muse Glimmer：我们如何押赢 Jev</a></div><div class="item-sub"><span>2026-10-20</span> <span>Train Muse Glimmer for free: Our recipe for out-betting Jev</span> <a href="../../read.html?read=fireworks_ai/6f1ca1e57e4b&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/blog/meta-muse-spark-open/" target="_blank" rel="noopener noreferrer">Fireworks 上线 Muse Spark Open：Meta 的开放权重模型，跑在美国 serverless 上</a></div><div class="item-sub"><span>2026-10-20</span> <span>Muse Spark Open on Fireworks: Meta’s open weights model, available on US serverless</span> <a href="../../read.html?read=fireworks_ai/a665745e7350&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/research/kimi-k3-on-fireworks-fast-rl-at-frontier-scale/" target="_blank" rel="noopener noreferrer">Fireworks 上的 Kimi K3：前沿规模的高速 RL</a></div><div class="item-sub"><span>2026-10-12</span> <span>Kimi K3 on Fireworks: Fast RL at frontier scale</span> <a href="../../read.html?read=fireworks_ai/0c9552862d24&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/blog/reinforcement-learning-why-alignment-of-numerics-and-MoE-routing-matter/" target="_blank" rel="noopener noreferrer">强化学习：为什么数值与 MoE 路由的对齐如此重要</a></div><div class="item-sub"><span>2026-09-30</span> <span>Reinforcement learning: Why alignment of numerics and MoE routing matter</span> <a href="../../read.html?read=fireworks_ai/a663bb9794de&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/blog/multi-region-deployment/" target="_blank" rel="noopener noreferrer">深入 Fireworks 多区域部署：一个部署，全球规模</a></div><div class="item-sub"><span>2026-09-28</span> <span>Inside Fireworks multi-region deployments: One deployment, global scale</span> <a href="../../read.html?read=fireworks_ai/891804781393&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/blog/ember-1" target="_blank" rel="noopener noreferrer">Ember-1 发布</a></div><div class="item-sub"><span>2026-09-23</span> <span>Introducing Ember-1</span> <a href="../../read.html?read=fireworks_ai/ee0a4957fb50&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/blog/arcv3-and-the-case-for-cross-region-rl/" target="_blank" rel="noopener noreferrer">每个字节都算数：ARCv3 与跨区域 RL 的必要性</a></div><div class="item-sub"><span>2026-09-23</span> <span>Every byte counts: ARCv3 and the case for cross-region RL</span> <a href="../../read.html?read=fireworks_ai/77c37c5f1da6&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/blog/specialized-intelligence-index-ai-benchmarks/" target="_blank" rel="noopener noreferrer">专业智力指数简介</a></div><div class="item-sub"><span>2026-09-22</span> <span>Introducing the Specialized Intelligence Index</span> <a href="../../read.html?read=fireworks_ai/a59d0899834e&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/blog/llm-model-routing-deepswe" target="_blank" rel="noopener noreferrer">边界不是模型。这是一个路由器。</a></div><div class="item-sub"><span>2026-09-21</span> <span>The frontier isn’t a model. It’s a router.</span> <a href="../../read.html?read=fireworks_ai/e721415a8b0c&amp;lang=zh">阅读全文</a></div></li></ul></section>
+<section class="card"><h2>最新官方动态与更新日志（共 48 篇，展示最近 30 篇）</h2><ul class="item-list" role="list"><li><div class="item-title"><a href="https://fireworks.ai/blog/flex-spot-generally-available/" target="_blank" rel="noopener noreferrer">Flex 和 Spot 推理现已全面上市，让始终在线的智能变得经济实惠</a></div><div class="item-sub"><span>2026-12-22</span> <span>Making always-on intelligence affordable with Flex and Spot inference, now generally available</span> <a href="../../read.html?read=fireworks_ai/fa0368a63c91&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/research/reusing-document-kv-caches/" target="_blank" rel="noopener noreferrer">通过选择性重新计算重用文档 KV 缓存</a></div><div class="item-sub"><span>2026-12-21</span> <span>Reusing document KV caches through selective recomputation</span> <a href="../../read.html?read=fireworks_ai/f89c46a91ffa&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/blog/minimax-m4-agent-performance-and-cost/" target="_blank" rel="noopener noreferrer">MiniMax M4 follows through on tasks other models leave unfinished</a></div><div class="item-sub"><span>2026-12-21</span> <a href="../../read.html?read=fireworks_ai/c600d93dc088&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/blog/data-retention-controls-and-inference-and-dedicated-training-location/" target="_blank" rel="noopener noreferrer">数据保留控制、推理与专用训练地点</a></div><div class="item-sub"><span>2026-12-18</span> <span>Data Retention Controls &amp; Inference and Dedicated Training Location</span> <a href="../../read.html?read=fireworks_ai/8dbc32865ec0&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/blog/minimax-m4-fireworks/" target="_blank" rel="noopener noreferrer">MiniMax M4 为 Fireworks 带来专业工作的高性价比</a></div><div class="item-sub"><span>2026-12-16</span> <span>MiniMax M4 brings strong price-performance for professional work to Fireworks</span> <a href="../../read.html?read=fireworks_ai/766da4ed1625&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/blog/stronger-protection-for-api-access-ip-allowlist-and-workload-identity-federation/" target="_blank" rel="noopener noreferrer">对 API 访问的更强保护：IP 允许列表和工作负载联合身份验证</a></div><div class="item-sub"><span>2026-12-15</span> <span>Stronger protection for API access: IP Allowlist and Workload Identity Federation</span> <a href="../../read.html?read=fireworks_ai/dba85039297b&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/blog/what-zero-data-retention-means-at-fireworks" target="_blank" rel="noopener noreferrer">零数据保留对于 Fireworks 意味着什么</a></div><div class="item-sub"><span>2026-12-11</span> <span>What Zero Data Retention means at Fireworks</span> <a href="../../read.html?read=fireworks_ai/618f46155888&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/research/hardening-our-codebase-with-forge-cyber-1-a-specialized-model-for-vulnerability-repair/" target="_blank" rel="noopener noreferrer">使用 Forge-cyber-1（一种专门的漏洞修复模型）强化我们的代码库</a></div><div class="item-sub"><span>2026-12-10</span> <span>Hardening our codebase with Forge-cyber-1, a specialized model for vulnerability repair</span> <a href="../../read.html?read=fireworks_ai/a09942e12151&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/blog/inkling-2-small-what-to-target-in-post-training/" target="_blank" rel="noopener noreferrer">Inkling 2 Small：训练后的目标是什么</a></div><div class="item-sub"><span>2026-12-10</span> <span>Inkling 2 Small: what to target in post-training</span> <a href="../../read.html?read=fireworks_ai/51d79510009a&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/blog/hy4-flash-keeps-pace-with-closed-models/" target="_blank" rel="noopener noreferrer">Hy4 flash 在规格明确的 agent 工作上追平闭源模型，成本仅为其零头</a></div><div class="item-sub"><span>2026-12-10</span> <span>Hy4 flash keeps pace with closed models on well-specified agent work, at a fraction of the cost</span> <a href="../../read.html?read=fireworks_ai/0c9891c6aab8&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/blog/no-gpu-train-and-serve-your-own-models" target="_blank" rel="noopener noreferrer">No-GPU：训练并部署自有模型，按 token 付费</a></div><div class="item-sub"><span>2026-12-09</span> <span>No-GPU: Train and serve your own models, pay per token</span> <a href="../../read.html?read=fireworks_ai/4b41faf15a91&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/blog/train-inkling-2-small-and-glm-5.3-flash-for-free" target="_blank" rel="noopener noreferrer">免费训练 Inkling 2 Small 与 GLM-5.3-Flash：大规模个性化你的 LLM</a></div><div class="item-sub"><span>2026-12-07</span> <span>Train Inkling 2 Small and GLM-5.3-Flash for free: Personalize your LLM at scale</span> <a href="../../read.html?read=fireworks_ai/a251e7b47af6&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/blog/practitioners-show-where-open-models-are-closing-the-performance-gap-on-real-work" target="_blank" rel="noopener noreferrer">从业者揭示开放模型正在哪些实际工作中缩小性能差距</a></div><div class="item-sub"><span>2026-12-03</span> <span>Practitioners show where open models are closing the performance gap on real work</span> <a href="../../read.html?read=fireworks_ai/2bed1b9e332c&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/research/pipeline-parallelism-for-looped-transformers/" target="_blank" rel="noopener noreferrer">循环 transformer 的流水线并行</a></div><div class="item-sub"><span>2026-12-02</span> <span>Pipeline parallelism for looped transformers</span> <a href="../../read.html?read=fireworks_ai/37a752afdc26&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/blog/ultra-fast-now-generally-available/" target="_blank" rel="noopener noreferrer">DeepSeek V4.1 Flash 1017 Ultra-fast 现已在 Fireworks 正式上线</a></div><div class="item-sub"><span>2026-12-02</span> <span>DeepSeek V4.1 Flash 1017 Ultra-fast is now generally available on Fireworks</span> <a href="../../read.html?read=fireworks_ai/85cd427160e9&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/blog/hidden-cost-of-one-default-ai-model/" target="_blank" rel="noopener noreferrer">一个默认 AI 模型的隐性成本</a></div><div class="item-sub"><span>2026-11-30</span> <span>The hidden cost of one default AI model</span> <a href="../../read.html?read=fireworks_ai/97ce8ef7c292&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/blog/hy4-flash-on-fireworks/" target="_blank" rel="noopener noreferrer">Hy4 Flash 登陆 Fireworks：腾讯面向高性价比专业工作的开放模型</a></div><div class="item-sub"><span>2026-11-25</span> <span>Hy4 flash on Fireworks: Tencent&#x27;s open model for cost-efficient professional work</span> <a href="../../read.html?read=fireworks_ai/39d32f3c4bc4&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/blog/should-you-switch-your-agents-to-kimi-k3-1-pro/" target="_blank" rel="noopener noreferrer">该不该把你的 agent 换成 Kimi K3.1 Pro？</a></div><div class="item-sub"><span>2026-11-18</span> <span>Should you switch your agents to Kimi K3.1 Pro?</span> <a href="../../read.html?read=fireworks_ai/f1ca4ab1d14f&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/blog/what-minimax-m3-1-flash-reveals-about-choosing-and-combining-models/" target="_blank" rel="noopener noreferrer">从 MiniMax M3.1 Flash 看模型的选择与组合</a></div><div class="item-sub"><span>2026-11-17</span> <span>What MiniMax M3.1 Flash reveals about choosing and combining models</span> <a href="../../read.html?read=fireworks_ai/aabefc313939&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/blog/kimi-k3-1-pro-fireworks/" target="_blank" rel="noopener noreferrer">Kimi K3.1 Pro 上线 Fireworks</a></div><div class="item-sub"><span>2026-11-04</span> <span>Kimi K3.1 Pro is live on Fireworks</span> <a href="../../read.html?read=fireworks_ai/d93f49c26ff4&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/blog/fireworks-unveils-new-products-at-forge-to-help-companies-build-specialized-intelligence/" target="_blank" rel="noopener noreferrer">Fireworks 在 Forge 发布新产品，帮企业构建专用智能</a></div><div class="item-sub"><span>2026-11-03</span> <span>Fireworks unveils new products at Forge to help companies build specialized intelligence</span> <a href="../../read.html?read=fireworks_ai/8fa1d99d3567&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/blog/train-muse-glimmer-for-free/" target="_blank" rel="noopener noreferrer">免费训练 Muse Glimmer：我们如何押赢 Jev</a></div><div class="item-sub"><span>2026-10-20</span> <span>Train Muse Glimmer for free: Our recipe for out-betting Jev</span> <a href="../../read.html?read=fireworks_ai/6f1ca1e57e4b&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/blog/meta-muse-spark-open/" target="_blank" rel="noopener noreferrer">Fireworks 上线 Muse Spark Open：Meta 的开放权重模型，跑在美国 serverless 上</a></div><div class="item-sub"><span>2026-10-20</span> <span>Muse Spark Open on Fireworks: Meta’s open weights model, available on US serverless</span> <a href="../../read.html?read=fireworks_ai/a665745e7350&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/research/kimi-k3-on-fireworks-fast-rl-at-frontier-scale/" target="_blank" rel="noopener noreferrer">Fireworks 上的 Kimi K3：前沿规模的高速 RL</a></div><div class="item-sub"><span>2026-10-12</span> <span>Kimi K3 on Fireworks: Fast RL at frontier scale</span> <a href="../../read.html?read=fireworks_ai/0c9552862d24&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/blog/reinforcement-learning-why-alignment-of-numerics-and-MoE-routing-matter/" target="_blank" rel="noopener noreferrer">强化学习：为什么数值与 MoE 路由的对齐如此重要</a></div><div class="item-sub"><span>2026-09-30</span> <span>Reinforcement learning: Why alignment of numerics and MoE routing matter</span> <a href="../../read.html?read=fireworks_ai/a663bb9794de&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/blog/multi-region-deployment/" target="_blank" rel="noopener noreferrer">深入 Fireworks 多区域部署：一个部署，全球规模</a></div><div class="item-sub"><span>2026-09-28</span> <span>Inside Fireworks multi-region deployments: One deployment, global scale</span> <a href="../../read.html?read=fireworks_ai/891804781393&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/blog/ember-1" target="_blank" rel="noopener noreferrer">Ember-1 发布</a></div><div class="item-sub"><span>2026-09-23</span> <span>Introducing Ember-1</span> <a href="../../read.html?read=fireworks_ai/ee0a4957fb50&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/blog/arcv3-and-the-case-for-cross-region-rl/" target="_blank" rel="noopener noreferrer">每个字节都算数：ARCv3 与跨区域 RL 的必要性</a></div><div class="item-sub"><span>2026-09-23</span> <span>Every byte counts: ARCv3 and the case for cross-region RL</span> <a href="../../read.html?read=fireworks_ai/77c37c5f1da6&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/blog/specialized-intelligence-index-ai-benchmarks/" target="_blank" rel="noopener noreferrer">专业智力指数简介</a></div><div class="item-sub"><span>2026-09-22</span> <span>Introducing the Specialized Intelligence Index</span> <a href="../../read.html?read=fireworks_ai/a59d0899834e&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://fireworks.ai/blog/llm-model-routing-deepswe" target="_blank" rel="noopener noreferrer">边界不是模型。这是一个路由器。</a></div><div class="item-sub"><span>2026-09-21</span> <span>The frontier isn’t a model. It’s a router.</span> <a href="../../read.html?read=fireworks_ai/e721415a8b0c&amp;lang=zh">阅读全文</a></div></li></ul></section>
 
-<section class="card"><h2>政策与免费额度历史异动（4 条）</h2><ul class="item-list"><li><div class="item-title">2026-12-10 · 官方定价页移除了免费训练「无需信用卡」的表述，更新计费与前置条件说明</div><ul class="diff-list"><li><code>free_models</code>：Inkling 2 Small —— 训练限时免费，支持通过 Coding Agent 或 Serverless Training API 训练，免绑信用卡、GLM-5.3-Flash —— 训练限时免费，支持通过 Coding Agent 或 Serverless Training API 训练，免绑信用卡 → Inkling 2 Small —— 训练限时免费，支持通过 Coding Agent 或 Serverless Training API 训练、GLM-5.3-Flash —— 训练限时免费，支持通过 Coding Agent 或 Serverless Training API 训练</li><li><code>preconditions</code>：参加免费训练无需绑定信用卡。常规 Serverless 推理需添加付款方式并预充值。 → 常规服务采用预付费积分制，使用时扣减额度。官方定价页已移除免费训练「免信用卡」的说明。</li></ul></li><li><div class="item-title">2026-12-09 · 限时免费训练活动由 Muse Glimmer 30B 变更为 Inkling 2 Small 与 GLM-5.3-Flash，活动截至 1 月 7 日，免绑信用卡。</div><ul class="diff-list"><li><code>validity</code>：Muse Glimmer 30B 免费训练活动截至 2026 年 12 月 7 日 → Inkling 2 Small 与 GLM-5.3-Flash 免费训练活动截至 1 月 7 日</li><li><code>free_models</code>：Muse Glimmer 30B —— SFT（监督微调）、DPO（直接偏好优化）和 RL（强化学习）训练限时免费 → Inkling 2 Small —— 训练限时免费，支持通过 Coding Agent 或 Serverless Training API 训练，免绑信用卡、GLM-5.3-Flash —— 训练限时免费，支持通过 Coding Agent 或 Serverless Training API 训练，免绑信用卡</li><li><code>tier_caveats</code>：活动覆盖 Muse Glimmer 30B 的训练。推理（含评测调用）另计费。 → 活动覆盖 Inkling 2 Small 与 GLM-5.3-Flash 的训练。推理调用按 Serverless 规则另计费。</li></ul></li><li><div class="item-title">2026-10-17 · Muse Glimmer 30B SFT 限时免费微调活动的截止日期从 10/31 延长至 11/30。</div><ul class="diff-list"><li><code>free_quota</code>：官方已下线新号 $1 免费额度表述，全面转向预付费充值（需绑定支付方式购买点数）；当前仅存限时免费项目：Muse Glimmer 30B SFT 微调截至 10/31 完全免费且免绑定信用卡 → 官方已下线新号 $1 免费额度表述，全面转向预付费充值（需绑定支付方式购买点数）；当前仅存限时免费项目：Muse Glimmer 30B SFT 微调截至 11/30 完全免费且免绑定信用卡</li><li><code>validity</code>：限时活动至 10/31 截止 → 限时活动至 11/30 截止</li><li><code>free_models</code>：Muse Glimmer 30B —— SFT 监督微调限时免费，支持 UI 与 Serverless Training API（至 10/31 截止，无需信用卡） → Muse Glimmer 30B —— SFT 监督微调限时免费，支持 UI 与 Serverless Training API（至 11/30 截止，无需信用卡）</li><li><code>tier_caveats</code>：原新用户 $1 试用额度已取消，常规 Serverless 推理需添加支付方式充值购买积分（pre-paid）后方可调用、免费微调活动仅限 Muse Glimmer 30B SFT，且截至 10/31 → 原新用户 $1 试用额度已取消，常规 Serverless 推理需添加支付方式充值购买积分（pre-paid）后方可调用、免费微调活动仅限 Muse Glimmer 30B SFT，且截至 11/30</li><li><code>promotions</code>：Muse Glimmer 30B SFT 限时免费（至 10/31，免信用卡）；Batch 批处理推理按 Serverless 定价的 5 折计费（50% of serverless pricing）。 → Muse Glimmer 30B SFT 限时免费（至 11/30，免信用卡）；Batch 批处理推理按 Serverless 定价的 5 折计费（50% of serverless pricing）。</li></ul></li><li><div class="item-title">2026-10-14 · 官方页面移除了新账号 $1 免费额度并转为预付费充值模式，同时新增 Muse Glimmer 30B SFT 限时免信用卡免费训练活动</div><ul class="diff-list"><li><code>free_quota</code>：新账号送 $1 免费额度（官方定价页原文 “Get started with $1 in free credits.”），邮箱注册自助开通，用完即止 → 官方已下线新号 $1 免费额度表述，全面转向预付费充值（需绑定支付方式购买点数）；当前仅存限时免费项目：Muse Glimmer 30B SFT 微调截至 10/31 完全免费且免绑定信用卡</li><li><code>validity</code>：用完即止 → 限时活动至 10/31 截止</li><li><code>free_models</code>：serverless 模型可用 $1 赠金抵扣：Kimi K3（$3/$15）、Kimi K2.7 Code、DeepSeek V4 Pro 0813（$1.32/$3.96）、DeepSeek V4 Flash 0731（$0.22/$0.66）、Qwen 3.8 Max / 3.7 Plus 等 → Muse Glimmer 30B —— SFT 监督微调限时免费，支持 UI 与 Serverless Training API（至 10/31 截止，无需信用卡）</li><li><code>tier_caveats</code>：$1 额度极小，只够几十次测试调用，用完即止、不重置、现行 serverless 价目已无 Llama 聊天模型单列（未列名模型按尺寸档位计费） → 原新用户 $1 试用额度已取消，常规 Serverless 推理需添加支付方式充值购买积分（pre-paid）后方可调用、免费微调活动仅限 Muse Glimmer 30B SFT，且截至 10/31</li><li><code>preconditions</code>：邮箱注册即可自助开通（self-serve） → 参与限时微调无需信用卡（No credit card required）；常规推理需要绑定支付方式购买积分</li><li><code>promotions</code>：Batch 5 折；支持 Function Calling 与 JSON Schema 结构化输出。 → Muse Glimmer 30B SFT 限时免费（至 10/31，免信用卡）；Batch 批处理推理按 Serverless 定价的 5 折计费（50% of serverless pricing）。</li></ul></li></ul></section>
+<section class="card"><h2>政策与免费额度历史异动（4 条）</h2><ul class="item-list" role="list"><li><div class="item-title">2026-12-10 · 官方定价页移除了免费训练「无需信用卡」的表述，更新计费与前置条件说明</div><ul class="diff-list"><li><code>free_models</code>：Inkling 2 Small —— 训练限时免费，支持通过 Coding Agent 或 Serverless Training API 训练，免绑信用卡、GLM-5.3-Flash —— 训练限时免费，支持通过 Coding Agent 或 Serverless Training API 训练，免绑信用卡 → Inkling 2 Small —— 训练限时免费，支持通过 Coding Agent 或 Serverless Training API 训练、GLM-5.3-Flash —— 训练限时免费，支持通过 Coding Agent 或 Serverless Training API 训练</li><li><code>preconditions</code>：参加免费训练无需绑定信用卡。常规 Serverless 推理需添加付款方式并预充值。 → 常规服务采用预付费积分制，使用时扣减额度。官方定价页已移除免费训练「免信用卡」的说明。</li></ul></li><li><div class="item-title">2026-12-09 · 限时免费训练活动由 Muse Glimmer 30B 变更为 Inkling 2 Small 与 GLM-5.3-Flash，活动截至 1 月 7 日，免绑信用卡。</div><ul class="diff-list"><li><code>validity</code>：Muse Glimmer 30B 免费训练活动截至 2026 年 12 月 7 日 → Inkling 2 Small 与 GLM-5.3-Flash 免费训练活动截至 1 月 7 日</li><li><code>free_models</code>：Muse Glimmer 30B —— SFT（监督微调）、DPO（直接偏好优化）和 RL（强化学习）训练限时免费 → Inkling 2 Small —— 训练限时免费，支持通过 Coding Agent 或 Serverless Training API 训练，免绑信用卡、GLM-5.3-Flash —— 训练限时免费，支持通过 Coding Agent 或 Serverless Training API 训练，免绑信用卡</li><li><code>tier_caveats</code>：活动覆盖 Muse Glimmer 30B 的训练。推理（含评测调用）另计费。 → 活动覆盖 Inkling 2 Small 与 GLM-5.3-Flash 的训练。推理调用按 Serverless 规则另计费。</li></ul></li><li><div class="item-title">2026-10-17 · Muse Glimmer 30B SFT 限时免费微调活动的截止日期从 10/31 延长至 11/30。</div><ul class="diff-list"><li><code>free_quota</code>：官方已下线新号 $1 免费额度表述，全面转向预付费充值（需绑定支付方式购买点数）；当前仅存限时免费项目：Muse Glimmer 30B SFT 微调截至 10/31 完全免费且免绑定信用卡 → 官方已下线新号 $1 免费额度表述，全面转向预付费充值（需绑定支付方式购买点数）；当前仅存限时免费项目：Muse Glimmer 30B SFT 微调截至 11/30 完全免费且免绑定信用卡</li><li><code>validity</code>：限时活动至 10/31 截止 → 限时活动至 11/30 截止</li><li><code>free_models</code>：Muse Glimmer 30B —— SFT 监督微调限时免费，支持 UI 与 Serverless Training API（至 10/31 截止，无需信用卡） → Muse Glimmer 30B —— SFT 监督微调限时免费，支持 UI 与 Serverless Training API（至 11/30 截止，无需信用卡）</li><li><code>tier_caveats</code>：原新用户 $1 试用额度已取消，常规 Serverless 推理需添加支付方式充值购买积分（pre-paid）后方可调用、免费微调活动仅限 Muse Glimmer 30B SFT，且截至 10/31 → 原新用户 $1 试用额度已取消，常规 Serverless 推理需添加支付方式充值购买积分（pre-paid）后方可调用、免费微调活动仅限 Muse Glimmer 30B SFT，且截至 11/30</li><li><code>promotions</code>：Muse Glimmer 30B SFT 限时免费（至 10/31，免信用卡）；Batch 批处理推理按 Serverless 定价的 5 折计费（50% of serverless pricing）。 → Muse Glimmer 30B SFT 限时免费（至 11/30，免信用卡）；Batch 批处理推理按 Serverless 定价的 5 折计费（50% of serverless pricing）。</li></ul></li><li><div class="item-title">2026-10-14 · 官方页面移除了新账号 $1 免费额度并转为预付费充值模式，同时新增 Muse Glimmer 30B SFT 限时免信用卡免费训练活动</div><ul class="diff-list"><li><code>free_quota</code>：新账号送 $1 免费额度（官方定价页原文 “Get started with $1 in free credits.”），邮箱注册自助开通，用完即止 → 官方已下线新号 $1 免费额度表述，全面转向预付费充值（需绑定支付方式购买点数）；当前仅存限时免费项目：Muse Glimmer 30B SFT 微调截至 10/31 完全免费且免绑定信用卡</li><li><code>validity</code>：用完即止 → 限时活动至 10/31 截止</li><li><code>free_models</code>：serverless 模型可用 $1 赠金抵扣：Kimi K3（$3/$15）、Kimi K2.7 Code、DeepSeek V4 Pro 0813（$1.32/$3.96）、DeepSeek V4 Flash 0731（$0.22/$0.66）、Qwen 3.8 Max / 3.7 Plus 等 → Muse Glimmer 30B —— SFT 监督微调限时免费，支持 UI 与 Serverless Training API（至 10/31 截止，无需信用卡）</li><li><code>tier_caveats</code>：$1 额度极小，只够几十次测试调用，用完即止、不重置、现行 serverless 价目已无 Llama 聊天模型单列（未列名模型按尺寸档位计费） → 原新用户 $1 试用额度已取消，常规 Serverless 推理需添加支付方式充值购买积分（pre-paid）后方可调用、免费微调活动仅限 Muse Glimmer 30B SFT，且截至 10/31</li><li><code>preconditions</code>：邮箱注册即可自助开通（self-serve） → 参与限时微调无需信用卡（No credit card required）；常规推理需要绑定支付方式购买积分</li><li><code>promotions</code>：Batch 5 折；支持 Function Calling 与 JSON Schema 结构化输出。 → Muse Glimmer 30B SFT 限时免费（至 10/31，免信用卡）；Batch 批处理推理按 Serverless 定价的 5 折计费（50% of serverless pricing）。</li></ul></li></ul></section>
 <section class="card"><h2>同分区厂商情报（国际大模型与推理平台）</h2><div class="jump-pills"><a href="../anthropic/">Anthropic Claude</a><a href="../openai/">OpenAI</a><a href="../google_gemini/">Google Gemini (Google AI Studio)</a><a href="../xai_grok/">xAI Grok</a><a href="../mistral/">Mistral AI</a><a href="../groq/">Groq Cloud (LPU 推理)</a><a href="../huggingface/">Hugging Face (Inference Providers)</a><a href="../openrouter/">OpenRouter (模型统一网关)</a></div></section>
 
   <section class="cta-strip" aria-label="订阅与支持">
@@ -602,19 +643,14 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
 <script>
 (function(){
   var btn=document.getElementById('theme-btn');
-  var icon=document.getElementById('theme-icon');
-  var label=document.getElementById('theme-label');
   var media=window.matchMedia('(prefers-color-scheme: dark)');
   function sys(){return media.matches?'dark':'light';}
   function eff(){return document.documentElement.getAttribute('data-theme')||sys();}
   function paint(){
-    if(!btn||!icon)return;
+    if(!btn)return;
     var toDark=eff()==='light';
     btn.setAttribute('aria-label',toDark?'当前浅色主题，点击切换深色':'当前深色主题，点击切换浅色');
     btn.title=toDark?'切换深色主题':'切换浅色主题';
-    icon.innerHTML=toDark
-      ?'<path d="M13.5 10.2A5.5 5.5 0 0 1 5.8 2.5a5.5 5.5 0 1 0 7.7 7.7Z" stroke-linejoin="round"/>'
-      :'<circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" stroke-linecap="round"/>';
   }
   paint();
   if(btn){
@@ -632,51 +668,56 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
     applyTheme(e.newValue);paint();
   });
 })();
-document.addEventListener('click', function (e) {
-  var btn = e.target.closest('[data-copy-target],[data-copy-text],[data-copy-md]');
-  if (!btn) return;
-  var mdUrl = btn.getAttribute('data-copy-md');
-  if (mdUrl) {
-    var origLabel = btn.textContent;
-    fetch(mdUrl, { cache: 'no-cache' }).then(function (r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.text();
-    }).then(function (raw) {
-      var body = raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '');
-      copyText(body, function () {
-        btn.textContent = '已复制';
-        setTimeout(function () { btn.textContent = origLabel; }, 1500);
-      });
-    }).catch(function () {});
-    return;
+(function(){
+  var copyTimers=new WeakMap();
+  function flashCopied(btn,origLabel){
+    clearTimeout(copyTimers.get(btn));
+    btn.textContent='已复制';
+    copyTimers.set(btn,setTimeout(function(){btn.textContent=origLabel;},1500));
   }
-  var text = btn.getAttribute('data-copy-text') || '';
-  if (!text) {
-    var id = btn.getAttribute('data-copy-target');
-    var el = id && document.getElementById(id);
-    if (el) text = ('value' in el ? el.value : el.textContent) || '';
-  }
-  if (!text) return;
-  var orig = btn.textContent;
-  copyText(text, function () {
-    btn.textContent = '已复制';
-    setTimeout(function () { btn.textContent = orig; }, 1500);
-  });
-  function copyText(value, done) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(value).then(done, function () { fallback(value, done); });
-    } else {
-      fallback(value, done);
+  function copyText(value,done){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(value).then(done,function(){fallback(value,done);});
+    }else{
+      fallback(value,done);
     }
   }
-  function fallback(value, done) {
-    var a = document.createElement('textarea');
-    a.value = value; a.style.position = 'fixed'; a.style.opacity = '0';
-    document.body.appendChild(a); a.select();
-    try { document.execCommand('copy'); done(); } catch (err) {}
-    document.body.removeChild(a);
+  function fallback(value,done){
+    var prev=document.activeElement;
+    var a=document.createElement('textarea');
+    a.value=value;a.setAttribute('readonly','');
+    a.style.cssText='position:fixed;inset-block-start:0;opacity:0';
+    document.body.append(a);a.select();
+    try{if(document.execCommand('copy'))done();}catch(err){}
+    a.remove();
+    if(prev&&typeof prev.focus==='function')prev.focus({preventScroll:true});
   }
-});
+  document.addEventListener('click',function(e){
+    var btn=e.target.closest('[data-copy-target],[data-copy-text],[data-copy-md]');
+    if(!btn)return;
+    if(!btn.dataset.copyDefault)btn.dataset.copyDefault=btn.textContent;
+    var origLabel=btn.dataset.copyDefault;
+    var mdUrl=btn.getAttribute('data-copy-md');
+    if(mdUrl){
+      fetch(mdUrl,{cache:'no-cache'}).then(function(r){
+        if(!r.ok)throw new Error('HTTP '+r.status);
+        return r.text();
+      }).then(function(raw){
+        var body=raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/,'');
+        copyText(body,function(){flashCopied(btn,origLabel);});
+      }).catch(function(){});
+      return;
+    }
+    var text=btn.getAttribute('data-copy-text')||'';
+    if(!text){
+      var id=btn.getAttribute('data-copy-target');
+      var el=id&&document.getElementById(id);
+      if(el)text=('value' in el?el.value:el.textContent)||'';
+    }
+    if(!text)return;
+    copyText(text,function(){flashCopied(btn,origLabel);});
+  });
+})();
 </script>
 
 </body>

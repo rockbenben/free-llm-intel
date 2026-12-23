@@ -366,6 +366,13 @@ _FRAME_CSS = """
   transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
 }
 .icon-btn:hover { background: var(--surface-subtle); color: var(--fg); text-decoration: none; }
+.theme-icon-sun { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-icon-moon { display: none; }
+  :root:not([data-theme="light"]) .theme-icon-sun { display: inline; }
+}
+:root[data-theme="dark"] .theme-icon-moon { display: none; }
+:root[data-theme="dark"] .theme-icon-sun { display: inline; }
 .nav-rss { position: relative; }
 .nav-rss > summary { list-style: none; }
 .nav-rss > summary::-webkit-details-marker { display: none; }
@@ -416,6 +423,18 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
   .icon-btn { min-width: 30px; min-height: 36px; padding: var(--sp-4); }
   .footer-links a { display: inline-flex; align-items: center; min-height: 34px; }
 }
+@media (prefers-reduced-motion: no-preference) {
+  table.data td details::details-content, .rss-address-mobile::details-content {
+    block-size: 0; overflow: clip;
+    transition-property: block-size, content-visibility;
+    transition-duration: 180ms;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+  table.data td details[open]::details-content, .rss-address-mobile[open]::details-content {
+    block-size: auto;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .brand-link, .nav-links a, .icon-btn { transition: none; }
 }
@@ -429,6 +448,8 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
 _SHARED_CSS = """
 :root {
   color-scheme: light dark;
+  accent-color: var(--accent);
+  interpolate-size: allow-keywords;
   --bg: #f6f7f9;
   --surface: #ffffff;
   --surface-subtle: #f1f4f7;
@@ -453,13 +474,13 @@ _SHARED_CSS = """
   --warn-bg: #fffbeb;
   --warn-fg: #92400e;
   --warn-line: #f59e0b;
-  --fs-xs: 12px;
-  --fs-sm: 13px;
-  --fs-md: 14px;
-  --fs-base: 15px;
-  --fs-lg: 17px;
-  --fs-xl: 22px;
-  --fs-2xl: 26px;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.8125rem;
+  --fs-md: 0.875rem;
+  --fs-base: 0.9375rem;
+  --fs-lg: 1.0625rem;
+  --fs-xl: 1.375rem;
+  --fs-2xl: 1.625rem;
   --sp-2: 2px;
   --sp-4: 4px;
   --sp-6: 6px;
@@ -548,6 +569,7 @@ body {
 }
 a { color: var(--accent); text-decoration: none; }
 a:hover { color: var(--accent-hover); text-decoration: underline; }
+::selection { background: var(--accent-soft); color: var(--fg); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--sp-20); }
 .icon { width: 15px; height: 15px; flex: 0 0 auto; }
@@ -597,15 +619,20 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
   border-radius: var(--rd-surface); box-shadow: var(--shadow-card);
   padding: var(--sp-24) var(--sp-32); margin: var(--sp-16) 0;
 }
+main > section.card:nth-of-type(n + 4) {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 20rem;
+}
 .card h2 { margin: 0 0 var(--sp-12); font-size: var(--fs-lg); line-height: 1.35; text-wrap: balance; }
 .card h3 { margin: var(--sp-16) 0 var(--sp-8); font-size: var(--fs-base); }
 .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: var(--sp-16); }
 .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: var(--sp-16); }
 .item-list { list-style: none; margin: 0; padding: 0; }
 .item-list li {
-  padding: var(--sp-10) 0; border-bottom: 1px solid var(--line);
+  padding: var(--sp-10) 0;
 }
-.item-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.item-list li:not(:last-child) { border-bottom: 1px solid var(--line); }
+.item-list li:last-child { padding-bottom: 0; }
 .item-title { font-weight: 600; font-size: var(--fs-base); overflow-wrap: anywhere; }
 .item-sub { font-size: var(--fs-sm); color: var(--muted); margin-top: var(--sp-4); display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
 .prose { font-size: 1rem; line-height: 1.85; }
@@ -661,7 +688,7 @@ table.data th, table.data td {
   border-bottom: 1px solid var(--line); padding: var(--sp-12);
   text-align: left; vertical-align: top;
 }
-table.data th { font-weight: 600; color: var(--muted); background: var(--surface-subtle); }
+table.data th { font-weight: 600; color: var(--muted); background: var(--surface-subtle); text-wrap: balance; }
 table.data td p { margin: 0 0 var(--sp-6); line-height: 1.6; }
 table.data td p:last-child { margin-bottom: 0; }
 table.data td .meta-row { margin-top: var(--sp-6); }
@@ -726,6 +753,18 @@ table.data td code {
   .btn { padding: var(--sp-8) var(--sp-12); min-height: 38px; }
   .jump-pills a { padding: var(--sp-6) var(--sp-10); min-height: 34px; display: inline-flex; align-items: center; }
 }
+@media (prefers-reduced-motion: no-preference) {
+  table.data td details::details-content, .rss-address-mobile::details-content {
+    block-size: 0; overflow: clip;
+    transition-property: block-size, content-visibility;
+    transition-duration: 180ms;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+  table.data td details[open]::details-content, .rss-address-mobile[open]::details-content {
+    block-size: auto;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .btn { transition: none; }
 }
@@ -752,19 +791,14 @@ _COPY_SCRIPT = """
 <script>
 (function(){
   var btn=document.getElementById('theme-btn');
-  var icon=document.getElementById('theme-icon');
-  var label=document.getElementById('theme-label');
   var media=window.matchMedia('(prefers-color-scheme: dark)');
   function sys(){return media.matches?'dark':'light';}
   function eff(){return document.documentElement.getAttribute('data-theme')||sys();}
   function paint(){
-    if(!btn||!icon)return;
+    if(!btn)return;
     var toDark=eff()==='light';
     btn.setAttribute('aria-label',toDark?'当前浅色主题，点击切换深色':'当前深色主题，点击切换浅色');
     btn.title=toDark?'切换深色主题':'切换浅色主题';
-    icon.innerHTML=toDark
-      ?'<path d="M13.5 10.2A5.5 5.5 0 0 1 5.8 2.5a5.5 5.5 0 1 0 7.7 7.7Z" stroke-linejoin="round"/>'
-      :'<circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" stroke-linecap="round"/>';
   }
   paint();
   if(btn){
@@ -782,51 +816,56 @@ _COPY_SCRIPT = """
     applyTheme(e.newValue);paint();
   });
 })();
-document.addEventListener('click', function (e) {
-  var btn = e.target.closest('[data-copy-target],[data-copy-text],[data-copy-md]');
-  if (!btn) return;
-  var mdUrl = btn.getAttribute('data-copy-md');
-  if (mdUrl) {
-    var origLabel = btn.textContent;
-    fetch(mdUrl, { cache: 'no-cache' }).then(function (r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.text();
-    }).then(function (raw) {
-      var body = raw.replace(/^---\\r?\\n[\\s\\S]*?\\r?\\n---\\r?\\n?/, '');
-      copyText(body, function () {
-        btn.textContent = '已复制';
-        setTimeout(function () { btn.textContent = origLabel; }, 1500);
-      });
-    }).catch(function () {});
-    return;
+(function(){
+  var copyTimers=new WeakMap();
+  function flashCopied(btn,origLabel){
+    clearTimeout(copyTimers.get(btn));
+    btn.textContent='已复制';
+    copyTimers.set(btn,setTimeout(function(){btn.textContent=origLabel;},1500));
   }
-  var text = btn.getAttribute('data-copy-text') || '';
-  if (!text) {
-    var id = btn.getAttribute('data-copy-target');
-    var el = id && document.getElementById(id);
-    if (el) text = ('value' in el ? el.value : el.textContent) || '';
-  }
-  if (!text) return;
-  var orig = btn.textContent;
-  copyText(text, function () {
-    btn.textContent = '已复制';
-    setTimeout(function () { btn.textContent = orig; }, 1500);
-  });
-  function copyText(value, done) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(value).then(done, function () { fallback(value, done); });
-    } else {
-      fallback(value, done);
+  function copyText(value,done){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(value).then(done,function(){fallback(value,done);});
+    }else{
+      fallback(value,done);
     }
   }
-  function fallback(value, done) {
-    var a = document.createElement('textarea');
-    a.value = value; a.style.position = 'fixed'; a.style.opacity = '0';
-    document.body.appendChild(a); a.select();
-    try { document.execCommand('copy'); done(); } catch (err) {}
-    document.body.removeChild(a);
+  function fallback(value,done){
+    var prev=document.activeElement;
+    var a=document.createElement('textarea');
+    a.value=value;a.setAttribute('readonly','');
+    a.style.cssText='position:fixed;inset-block-start:0;opacity:0';
+    document.body.append(a);a.select();
+    try{if(document.execCommand('copy'))done();}catch(err){}
+    a.remove();
+    if(prev&&typeof prev.focus==='function')prev.focus({preventScroll:true});
   }
-});
+  document.addEventListener('click',function(e){
+    var btn=e.target.closest('[data-copy-target],[data-copy-text],[data-copy-md]');
+    if(!btn)return;
+    if(!btn.dataset.copyDefault)btn.dataset.copyDefault=btn.textContent;
+    var origLabel=btn.dataset.copyDefault;
+    var mdUrl=btn.getAttribute('data-copy-md');
+    if(mdUrl){
+      fetch(mdUrl,{cache:'no-cache'}).then(function(r){
+        if(!r.ok)throw new Error('HTTP '+r.status);
+        return r.text();
+      }).then(function(raw){
+        var body=raw.replace(/^---\\r?\\n[\\s\\S]*?\\r?\\n---\\r?\\n?/,'');
+        copyText(body,function(){flashCopied(btn,origLabel);});
+      }).catch(function(){});
+      return;
+    }
+    var text=btn.getAttribute('data-copy-text')||'';
+    if(!text){
+      var id=btn.getAttribute('data-copy-target');
+      var el=id&&document.getElementById(id);
+      if(el)text=('value' in el?el.value:el.textContent)||'';
+    }
+    if(!text)return;
+    copyText(text,function(){flashCopied(btn,origLabel);});
+  });
+})();
 </script>
 """.strip()
 
@@ -907,7 +946,8 @@ def _site_frame(
       </a>
       <button type="button" class="icon-btn theme-btn" id="theme-btn" aria-label="{tr("切换浅色或深色主题", "Switch theme")}" title="{tr("切换浅色或深色主题", "Switch theme")}">
         <svg class="icon" id="theme-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-          <path d="M13.5 10.2A5.5 5.5 0 0 1 5.8 2.5a5.5 5.5 0 1 0 7.7 7.7Z" stroke-linejoin="round"/>
+          <g class="theme-icon-moon"><path d="M13.5 10.2A5.5 5.5 0 0 1 5.8 2.5a5.5 5.5 0 1 0 7.7 7.7Z" stroke-linejoin="round"/></g>
+          <g class="theme-icon-sun"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" stroke-linecap="round"/></g>
         </svg>
       </button>
     </div>
@@ -1030,6 +1070,7 @@ def _render_shell(
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<meta name="text-scale" content="scale">
 <meta id="theme-color-override" name="theme-color" content="#f6f7f9" media="not all">
 {_THEME_SCRIPT}
 <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
@@ -1139,7 +1180,7 @@ def _render_releases_page(
         sections_html.append(
             f'<section class="card" id="m-{_esc(m)}">'
             f'<h2>{_esc(m)}（{len(by_month[m])} 个原厂发布）</h2>'
-            f'<ul class="item-list">{"".join(rows_html)}</ul>'
+            f'<ul class="item-list" role="list">{"".join(rows_html)}</ul>'
             f'</section>'
         )
 
@@ -1301,7 +1342,7 @@ def _render_digests_pages(
                 f'<span class="pill">{_esc(stats)}</span></div>'
                 f'<div class="item-sub">{_esc(summary)}</div></li>'
             )
-        return f'<ul class="item-list">{"".join(items)}</ul>' if items else "<p>暂无归档。</p>"
+        return f'<ul class="item-list" role="list">{"".join(items)}</ul>' if items else "<p>暂无归档。</p>"
 
     idx_canonical = _abs_url(site_base, "digests/")
     idx_desc = (
@@ -1502,7 +1543,7 @@ def _render_changes_page(
 </section>
 <section class="card">
   <h2>完整异动时间线</h2>
-  <ul class="item-list">{"".join(rows_html) or '<li>暂无记录。</li>'}</ul>
+  <ul class="item-list" role="list">{"".join(rows_html) or '<li>暂无记录。</li>'}</ul>
 </section>
 """
     json_ld = [
@@ -1634,7 +1675,7 @@ def _render_vendor_pages(
         part_sections.append(
             f'<section class="card">'
             f'<h2>{PART_NAMES.get(part_no, "其他")}（{len(rows)} 家）</h2>'
-            f'<ul class="item-list">{"".join(items)}</ul>'
+            f'<ul class="item-list" role="list">{"".join(items)}</ul>'
             f'</section>'
         )
 
@@ -1778,7 +1819,7 @@ def _render_vendor_pages(
                 )
             news_block = (
                 f'<section class="card"><h2>最新官方动态与更新日志（共 {len(dated_arts)} 篇，展示最近 {min(len(dated_arts), 30)} 篇）</h2>'
-                f'<ul class="item-list">{"".join(art_items)}</ul></section>'
+                f'<ul class="item-list" role="list">{"".join(art_items)}</ul></section>'
             )
 
         rel_block = ""
@@ -1795,7 +1836,7 @@ def _render_vendor_pages(
                 )
             rel_block = (
                 f'<section class="card"><h2>第一方原厂模型发布记录（{len(v_releases)} 条）</h2>'
-                f'<ul class="item-list">{"".join(rel_items)}</ul></section>'
+                f'<ul class="item-list" role="list">{"".join(rel_items)}</ul></section>'
             )
 
         chg_block = ""
@@ -1814,7 +1855,7 @@ def _render_vendor_pages(
                 )
             chg_block = (
                 f'<section class="card"><h2>政策与免费额度历史异动（{len(v_changes)} 条）</h2>'
-                f'<ul class="item-list">{"".join(chg_items)}</ul></section>'
+                f'<ul class="item-list" role="list">{"".join(chg_items)}</ul></section>'
             )
 
         quota_block = ""
@@ -2039,20 +2080,20 @@ def _render_rss_page(
 </section>
 <section class="card">
   <h2>核心聚合订阅源</h2>
-  <div class="table-wrap"><table class="data"><thead><tr><th>订阅源</th><th>订阅地址</th><th>操作</th></tr></thead><tbody>{core_rows}</tbody></table></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="核心聚合订阅源"><table class="data"><thead><tr><th scope="col">订阅源</th><th scope="col">订阅地址</th><th scope="col">操作</th></tr></thead><tbody>{core_rows}</tbody></table></div>
 </section>
 <section class="card">
   <h2>单厂商官方动态 RSS（{len(vendor_rows)} 家）</h2>
-  <div class="rss-filters" id="rss-filters" hidden>
-    <label>搜索厂商<input id="rss-vendor-query" type="search" aria-controls="rss-vendor-rows" placeholder="输入厂商名称"></label>
-    <label>订阅源来源<select id="rss-source-filter" aria-controls="rss-vendor-rows">
+  <search class="rss-filters" id="rss-filters" hidden>
+    <label for="rss-vendor-query">搜索厂商<input id="rss-vendor-query" type="search" aria-controls="rss-vendor-rows" placeholder="输入厂商名称"></label>
+    <label for="rss-source-filter">订阅源来源<select id="rss-source-filter" aria-controls="rss-vendor-rows">
       <option value="">全部来源</option>
       <option value="native">官网有原生源</option>
       <option value="mirrored">官网无 RSS · 本站自建</option>
     </select></label>
-  </div>
+  </search>
   <p id="rss-results" class="rss-results" role="status" hidden></p>
-  <div class="table-wrap"><table class="data"><thead><tr><th>厂商与来源状态</th><th>归档 / 最新</th><th>订阅</th></tr></thead><tbody id="rss-vendor-rows">{"".join(vendor_rows) or '<tr><td colspan="3">暂无单厂商 RSS。</td></tr>'}</tbody></table></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="单厂商官方动态 RSS"><table class="data"><thead><tr><th scope="col">厂商与来源状态</th><th scope="col">归档 / 最新</th><th scope="col">订阅</th></tr></thead><tbody id="rss-vendor-rows">{"".join(vendor_rows) or '<tr><td colspan="3">暂无单厂商 RSS。</td></tr>'}</tbody></table></div>
 </section>
 """
     json_ld = [
@@ -2224,7 +2265,7 @@ def _comparison_body(rows: list[dict], view: str, language: str, root_rel: str) 
 <div class="actions-row">{tabs}</div></section>
 <section class="card"><h2>{tr("当前可核实权益", "Documented free access")}</h2>
 <p>{note} <a href="{_esc(prefix)}methodology/">{tr("核查方法", "Methodology")}</a></p>
-<div class="table-wrap"><table class="data"><thead><tr>
+<div class="table-wrap" tabindex="0" role="region" aria-label="{_esc(tr("当前可核实权益", "Documented free access"))}"><table class="data"><thead><tr>
 <th scope="col">{tr("平台与免费类型", "Provider and offer type")}</th>
 <th scope="col">{tr("付款条件与证据", "Payment and evidence")}</th>
 <th scope="col">{tr("权益、限额与适用条件", "Allowance, limits and conditions")}</th>
@@ -2278,7 +2319,7 @@ def _render_discovery_pages(
                  _comparison_body(rows, view, language, "../" * rel.count("/")), language, pair, lastmod)
     method_zh = """
 <section class="hero"><h1>数据来源与核查方法</h1><p class="lede">Free LLM Intel 是独立开源情报项目，不是模型厂商或 API 转售商。</p></section>
-<section class="card"><h2>如何巡检和核验</h2><ul class="item-list">
+<section class="card"><h2>如何巡检和核验</h2><ul class="item-list" role="list">
 <li>每日巡检厂商官方博客、更新日志、产品与定价文档。官方 RSS 优先，无 RSS 的来源提供自建订阅。</li>
 <li>免费额度依据官方公布的权益、期限、付款条件和适用模型；最近核查日和局部事实更新日分别记录。最近核查日不等于文章发布日期，也不代表实际模型调用测试。</li>
 <li>仅列可核实的托管模型 API 权益。付费订阅的额度不属于免费；自托管权重、开发工具订阅和非模型服务另在厂商档案展示。</li>
@@ -2287,7 +2328,7 @@ def _render_discovery_pages(
 </ul><h2>使用、纠错和来源</h2><p>中文精译和精选报告以官方原文为据，翻译可能存在误差。发现错漏请附官方链接通过 <a href="https://github.com/rockbenben/free-llm-intel/issues">GitHub Issues</a> 报告；源代码、数据和变更记录见 <a href="https://github.com/rockbenben/free-llm-intel">项目仓库</a>。项目不发行 API Key，不保证厂商免费权益持续存在。</p></section>"""
     method_en = """
 <section class="hero"><h1>Sources and verification methodology</h1><p class="lede">Free LLM Intel is an independent open-source monitoring project, not an API provider or reseller.</p></section>
-<section class="card"><h2>How we check the data</h2><ul class="item-list">
+<section class="card"><h2>How we check the data</h2><ul class="item-list" role="list">
 <li>Daily monitoring of official provider blogs, changelogs, product pages and pricing documentation. Prefer official RSS; supply a feed when a source has none.</li>
 <li>Free-access records reflect documented allowance terms, expiry, payment conditions and model eligibility. A full review date and a factual patch date are tracked separately. A verification date is not the publication date or proof of a live inference test.</li>
 <li>Compare documented hosted model inference API access. Paid subscription allowances are not free. Self-hosted weights, developer tools and non-model services remain in provider profiles.</li>
@@ -2303,7 +2344,7 @@ def _render_discovery_pages(
 <p class="lede">An open-source project monitoring official provider sources daily. Find documented free model API access, follow first-party releases and policy changes, and subscribe to English RSS.</p>
 <div class="meta-row"><span class="pill ok">{eligible} eligible free API providers</span><span class="pill">{tracked} monitored news sources</span><span class="pill">{len(releases)} first-party releases</span><span class="pill">{len(changes)} policy changes</span></div>
 <div class="actions-row"><a class="btn primary" href="free-api/">Compare free APIs</a><a class="btn" href="../feeds/llm-news-all.en.xml">Subscribe to English RSS</a></div></section>
-<section class="card"><h2>Find the right API or follow the ecosystem</h2><ul class="item-list">
+<section class="card"><h2>Find the right API or follow the ecosystem</h2><ul class="item-list" role="list">
 <li><a href="free-api/">Free LLM APIs</a>: model inference access with verification dates, offer types and source links.</li>
 <li><a href="free-api/no-card/">No-credit-card APIs</a>: only offers explicitly documented as not requiring payment details.</li>
 <li><a href="free-api/recurring/">Standing and recurring free tiers</a>: excludes paid subscriptions and one-time trials.</li>

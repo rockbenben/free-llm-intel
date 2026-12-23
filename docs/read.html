@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<meta name="text-scale" content="scale">
 <meta name="robots" content="noindex, follow">
 <meta id="theme-color-override" name="theme-color" content="#f6f7f9" media="not all">
 <script>
@@ -27,6 +28,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
 <style>
   :root {
     color-scheme: light dark;
+    accent-color: var(--accent);
     --bg: #f6f7f9;
     --surface: #ffffff;
     --surface-subtle: #f1f4f7;
@@ -157,6 +159,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   }
   a { color: var(--accent); text-decoration: none; }
   a:hover { color: var(--accent-hover); text-decoration: underline; }
+  ::selection { background: var(--accent-soft); color: var(--fg); }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: var(--sp-2); }
 
   .pill {
@@ -261,6 +264,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   .toc-list {
     list-style: none; margin: 0; padding: 0;
     display: flex; flex-direction: column; gap: var(--sp-4);
+    scroll-target-group: auto;
   }
   .toc-link {
     display: block; padding: var(--sp-4) var(--sp-8);
@@ -271,7 +275,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   }
   .toc-link.is-h3 { padding-left: var(--sp-16); font-size: var(--fs-xs); }
   .toc-link:hover { color: var(--fg); background: var(--surface-subtle); text-decoration: none; }
-  .toc-link[aria-current="true"] {
+  .toc-link:is(:target-current, [aria-current="true"]) {
     color: var(--accent); border-left-color: var(--accent);
     background: var(--accent-soft); font-weight: 600;
   }
@@ -325,7 +329,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   .reader-prose h3, .reader-prose h4, .reader-prose blockquote,
   .reader-prose :not(td):not(th) > a, .reader-body :not(pre):not(td):not(th) > code { overflow-wrap: anywhere; }
   .reader-prose p, .reader-prose li, .reader-prose blockquote { text-wrap: pretty; }
-  .reader-body table th { white-space: nowrap; }
+  .reader-body table th { white-space: nowrap; text-wrap: balance; }
   .reader-prose > :first-child { margin-top: 0; }
   .reader-body h1 {
     font-size: var(--fs-2xl); margin: var(--sp-24) 0 var(--sp-12);
@@ -553,6 +557,13 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
 }
 .icon-btn:hover { background: var(--surface-subtle); color: var(--fg); text-decoration: none; }
+.theme-icon-sun { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-icon-moon { display: none; }
+  :root:not([data-theme="light"]) .theme-icon-sun { display: inline; }
+}
+:root[data-theme="dark"] .theme-icon-moon { display: none; }
+:root[data-theme="dark"] .theme-icon-sun { display: inline; }
 .nav-rss { position: relative; }
 .nav-rss > summary { list-style: none; }
 .nav-rss > summary::-webkit-details-marker { display: none; }
@@ -603,6 +614,18 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
   .icon-btn { min-width: 30px; min-height: 36px; padding: var(--sp-4); }
   .footer-links a { display: inline-flex; align-items: center; min-height: 34px; }
 }
+@media (prefers-reduced-motion: no-preference) {
+  table.data td details::details-content, .rss-address-mobile::details-content {
+    block-size: 0; overflow: clip;
+    transition-property: block-size, content-visibility;
+    transition-duration: 180ms;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+  table.data td details[open]::details-content, .rss-address-mobile[open]::details-content {
+    block-size: auto;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .brand-link, .nav-links a, .icon-btn { transition: none; }
 }
@@ -634,7 +657,8 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
       </a>
       <button type="button" class="icon-btn theme-btn" id="theme-btn" aria-label="切换浅色或深色主题" title="切换浅色或深色主题">
         <svg class="icon" id="theme-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-          <path d="M13.5 10.2A5.5 5.5 0 0 1 5.8 2.5a5.5 5.5 0 1 0 7.7 7.7Z" stroke-linejoin="round"/>
+          <g class="theme-icon-moon"><path d="M13.5 10.2A5.5 5.5 0 0 1 5.8 2.5a5.5 5.5 0 1 0 7.7 7.7Z" stroke-linejoin="round"/></g>
+          <g class="theme-icon-sun"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" stroke-linecap="round"/></g>
         </svg>
       </button>
     </div>
@@ -666,7 +690,7 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
     </article>
     <aside class="article-toc" id="article-toc" aria-label="文章目录" hidden>
       <p class="toc-title">目录</p>
-      <ol class="toc-list" id="toc-list"></ol>
+      <ol class="toc-list" id="toc-list" role="list"></ol>
     </aside>
   </div>
 </main>
@@ -1067,14 +1091,11 @@ var FLI_READ = (function () {
     return document.documentElement.getAttribute('data-theme') || systemTheme();
   }
   function paintThemeBtn() {
-    if (!els.themeBtn || !els.themeIcon) return;
+    if (!els.themeBtn) return;
     var cur = effectiveTheme();
     var toDark = cur === 'light';
     els.themeBtn.setAttribute('aria-label', toDark ? '当前浅色主题，点击切换深色' : '当前深色主题，点击切换浅色');
     els.themeBtn.title = toDark ? '切换深色主题' : '切换浅色主题';
-    els.themeIcon.innerHTML = toDark
-      ? '<path d="M13.5 10.2A5.5 5.5 0 0 1 5.8 2.5a5.5 5.5 0 1 0 7.7 7.7Z" stroke-linejoin="round"/>'
-      : '<circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" stroke-linecap="round"/>';
   }
   paintThemeBtn();
   els.themeBtn.addEventListener('click', function () {
@@ -1165,11 +1186,16 @@ var FLI_READ = (function () {
   }
 
   var tocObserver = null;
+  var tocScrollSync = null;
 
   function clearToc() {
     if (tocObserver) {
       tocObserver.disconnect();
       tocObserver = null;
+    }
+    if (tocScrollSync) {
+      document.removeEventListener('scrollend', tocScrollSync);
+      tocScrollSync = null;
     }
     if (els.tocList) els.tocList.replaceChildren();
     if (els.toc) els.toc.hidden = true;
@@ -1190,6 +1216,7 @@ var FLI_READ = (function () {
       while (usedIds[id]) id += '-x';
       usedIds[id] = true;
       h.id = id;
+      h.tabIndex = -1;
 
       var li = document.createElement('li');
       var a = document.createElement('a');
@@ -1214,7 +1241,18 @@ var FLI_READ = (function () {
       });
     }
 
-    if (typeof IntersectionObserver === 'function') {
+    if (window.CSS && CSS.supports && CSS.supports('scroll-target-group: auto')) {
+      tocScrollSync = function () {
+        var current = els.tocList.querySelector('.toc-link:target-current');
+        if (current) {
+          links.forEach(function (item) {
+            if (item.el === current) item.el.setAttribute('aria-current', 'true');
+            else item.el.removeAttribute('aria-current');
+          });
+        }
+      };
+      document.addEventListener('scrollend', tocScrollSync);
+    } else if (typeof IntersectionObserver === 'function') {
       tocObserver = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) setActive(entry.target.id);
@@ -1350,6 +1388,7 @@ var FLI_READ = (function () {
     wrap.lang = lang === 'en' ? 'en' : 'zh-CN';
     wrap.innerHTML = FLI_READ.mdToHtml(parsed.body);
     FLI_READ.prepareMedia(wrap, lang, meta.url || state.fallbackLink);
+    wrap.querySelectorAll('pre').forEach(function (pre) { pre.tabIndex = 0; });
 
     var titleText = (meta.title || '').trim();
     if (!titleText) {

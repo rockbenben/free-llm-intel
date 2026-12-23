@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<meta name="text-scale" content="scale">
 <meta id="theme-color-override" name="theme-color" content="#f6f7f9" media="not all">
 <script>function applyTheme(theme){var o=theme==='light'||theme==='dark';var m=document.querySelector('meta[name="color-scheme"]');if(m)m.content=o?theme:'light dark';var tc=document.getElementById('theme-color-override');if(tc){tc.content=theme==='dark'?'#0e1319':'#f6f7f9';tc.media=o?'all':'not all';}if(o)document.documentElement.setAttribute('data-theme',theme);else document.documentElement.removeAttribute('data-theme');}try{applyTheme(localStorage.getItem('fli-theme'));}catch(e){}</script>
 <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
@@ -31,6 +32,8 @@
 <style>
 :root {
   color-scheme: light dark;
+  accent-color: var(--accent);
+  interpolate-size: allow-keywords;
   --bg: #f6f7f9;
   --surface: #ffffff;
   --surface-subtle: #f1f4f7;
@@ -55,13 +58,13 @@
   --warn-bg: #fffbeb;
   --warn-fg: #92400e;
   --warn-line: #f59e0b;
-  --fs-xs: 12px;
-  --fs-sm: 13px;
-  --fs-md: 14px;
-  --fs-base: 15px;
-  --fs-lg: 17px;
-  --fs-xl: 22px;
-  --fs-2xl: 26px;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.8125rem;
+  --fs-md: 0.875rem;
+  --fs-base: 0.9375rem;
+  --fs-lg: 1.0625rem;
+  --fs-xl: 1.375rem;
+  --fs-2xl: 1.625rem;
   --sp-2: 2px;
   --sp-4: 4px;
   --sp-6: 6px;
@@ -150,6 +153,7 @@ body {
 }
 a { color: var(--accent); text-decoration: none; }
 a:hover { color: var(--accent-hover); text-decoration: underline; }
+::selection { background: var(--accent-soft); color: var(--fg); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--sp-20); }
 .icon { width: 15px; height: 15px; flex: 0 0 auto; }
@@ -199,15 +203,20 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
   border-radius: var(--rd-surface); box-shadow: var(--shadow-card);
   padding: var(--sp-24) var(--sp-32); margin: var(--sp-16) 0;
 }
+main > section.card:nth-of-type(n + 4) {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 20rem;
+}
 .card h2 { margin: 0 0 var(--sp-12); font-size: var(--fs-lg); line-height: 1.35; text-wrap: balance; }
 .card h3 { margin: var(--sp-16) 0 var(--sp-8); font-size: var(--fs-base); }
 .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: var(--sp-16); }
 .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: var(--sp-16); }
 .item-list { list-style: none; margin: 0; padding: 0; }
 .item-list li {
-  padding: var(--sp-10) 0; border-bottom: 1px solid var(--line);
+  padding: var(--sp-10) 0;
 }
-.item-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.item-list li:not(:last-child) { border-bottom: 1px solid var(--line); }
+.item-list li:last-child { padding-bottom: 0; }
 .item-title { font-weight: 600; font-size: var(--fs-base); overflow-wrap: anywhere; }
 .item-sub { font-size: var(--fs-sm); color: var(--muted); margin-top: var(--sp-4); display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
 .prose { font-size: 1rem; line-height: 1.85; }
@@ -263,7 +272,7 @@ table.data th, table.data td {
   border-bottom: 1px solid var(--line); padding: var(--sp-12);
   text-align: left; vertical-align: top;
 }
-table.data th { font-weight: 600; color: var(--muted); background: var(--surface-subtle); }
+table.data th { font-weight: 600; color: var(--muted); background: var(--surface-subtle); text-wrap: balance; }
 table.data td p { margin: 0 0 var(--sp-6); line-height: 1.6; }
 table.data td p:last-child { margin-bottom: 0; }
 table.data td .meta-row { margin-top: var(--sp-6); }
@@ -327,6 +336,18 @@ table.data td code {
 @media (pointer: coarse) {
   .btn { padding: var(--sp-8) var(--sp-12); min-height: 38px; }
   .jump-pills a { padding: var(--sp-6) var(--sp-10); min-height: 34px; display: inline-flex; align-items: center; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  table.data td details::details-content, .rss-address-mobile::details-content {
+    block-size: 0; overflow: clip;
+    transition-property: block-size, content-visibility;
+    transition-duration: 180ms;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+  table.data td details[open]::details-content, .rss-address-mobile[open]::details-content {
+    block-size: auto;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .btn { transition: none; }
@@ -401,6 +422,13 @@ table.data td code {
   transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
 }
 .icon-btn:hover { background: var(--surface-subtle); color: var(--fg); text-decoration: none; }
+.theme-icon-sun { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-icon-moon { display: none; }
+  :root:not([data-theme="light"]) .theme-icon-sun { display: inline; }
+}
+:root[data-theme="dark"] .theme-icon-moon { display: none; }
+:root[data-theme="dark"] .theme-icon-sun { display: inline; }
 .nav-rss { position: relative; }
 .nav-rss > summary { list-style: none; }
 .nav-rss > summary::-webkit-details-marker { display: none; }
@@ -451,6 +479,18 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
   .icon-btn { min-width: 30px; min-height: 36px; padding: var(--sp-4); }
   .footer-links a { display: inline-flex; align-items: center; min-height: 34px; }
 }
+@media (prefers-reduced-motion: no-preference) {
+  table.data td details::details-content, .rss-address-mobile::details-content {
+    block-size: 0; overflow: clip;
+    transition-property: block-size, content-visibility;
+    transition-duration: 180ms;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+  table.data td details[open]::details-content, .rss-address-mobile[open]::details-content {
+    block-size: auto;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .brand-link, .nav-links a, .icon-btn { transition: none; }
 }
@@ -500,7 +540,8 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
       </a>
       <button type="button" class="icon-btn theme-btn" id="theme-btn" aria-label="切换浅色或深色主题" title="切换浅色或深色主题">
         <svg class="icon" id="theme-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-          <path d="M13.5 10.2A5.5 5.5 0 0 1 5.8 2.5a5.5 5.5 0 1 0 7.7 7.7Z" stroke-linejoin="round"/>
+          <g class="theme-icon-moon"><path d="M13.5 10.2A5.5 5.5 0 0 1 5.8 2.5a5.5 5.5 0 1 0 7.7 7.7Z" stroke-linejoin="round"/></g>
+          <g class="theme-icon-sun"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" stroke-linecap="round"/></g>
         </svg>
       </button>
     </div>
@@ -563,9 +604,9 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
 </section>
 
 <section class="card"><h2>官方动态 RSS 订阅</h2><p style="margin:0 0 var(--sp-8);color:var(--muted);font-size:var(--fs-sm)">官网未提供 RSS，本站每日自动抓取并自建中英双语 RSS</p><div class="code-box"><span>中文 RSS</span><code id="rss-zh-cerebras">https://free-llm-intel.aishort.top/feeds/llm-news-cerebras.xml</code><button type="button" class="btn" data-copy-target="rss-zh-cerebras">复制地址</button><a class="btn" href="../../feeds/llm-news-cerebras.xml">打开 XML</a></div><div class="code-box"><span>英文 RSS</span><code id="rss-en-cerebras">https://free-llm-intel.aishort.top/feeds/llm-news-cerebras.en.xml</code><button type="button" class="btn" data-copy-target="rss-en-cerebras">复制地址</button><a class="btn" href="../../feeds/llm-news-cerebras.en.xml">打开 XML</a></div></section>
-<section class="card"><h2>最新官方动态与更新日志（共 63 篇，展示最近 30 篇）</h2><ul class="item-list"><li><div class="item-title"><a href="https://www.cerebras.ai/blog/gimlet-labs-deploys-ultrafast-inference-cluster-powered-by-nvidia-and-cerebras-into-production" target="_blank" rel="noopener noreferrer">Gimlet Labs 将由 NVIDIA 和 Cerebras 驱动的超高速推理集群部署到生产环境</a></div><div class="item-sub"><span>2026-12-16</span> <span>Gimlet Labs Deploys Ultrafast Inference Cluster Powered by NVIDIA and Cerebras into Production</span> <a href="../../read.html?read=cerebras/c163ff1f8905&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/inkling-2-small-unique-attention-optimized-on-cerebras" target="_blank" rel="noopener noreferrer">Inkling 2 Small：独特的关注，在 Cerebras 上进行了优化</a></div><div class="item-sub"><span>2026-12-14</span> <span>Inkling 2 Small: Unique Attention, Optimized on Cerebras</span> <a href="../../read.html?read=cerebras/5d258ea0d852&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/inkling-2" target="_blank" rel="noopener noreferrer">Thinking Machines Lab 的 Inkling 2 Small 在 Cerebras 上线，最高每秒 2,000 个 token</a></div><div class="item-sub"><span>2026-12-11</span> <span>Inkling 2 Small launches on Cerebras at up to 2,000 tokens per second</span> <a href="../../read.html?read=cerebras/00cba9822e0f&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/cerebras-launches-disaggregated-inference" target="_blank" rel="noopener noreferrer">Cerebras 推出解耦式推理</a></div><div class="item-sub"><span>2026-11-17</span> <span>Cerebras launches disaggregated inference</span> <a href="../../read.html?read=cerebras/3c25963477ac&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/high-level-code-wafer-scale-performance" target="_blank" rel="noopener noreferrer">高级代码，晶圆级性能</a></div><div class="item-sub"><span>2026-11-16</span> <span>High-level code, wafer-scale performance</span> <a href="../../read.html?read=cerebras/7088f35dc40d&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/how-to-yield-at-wafer-scale" target="_blank" rel="noopener noreferrer">如何实现晶圆级良率</a></div><div class="item-sub"><span>2026-11-10</span> <span>How to Yield at Wafer Scale</span> <a href="../../read.html?read=cerebras/f89ab1ea008c&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/what-it-took-to-build-wafer-scale-and-why-it-lasts" target="_blank" rel="noopener noreferrer">来自我们的 CEO：打造晶圆级需要什么，以及它为何能持续下去</a></div><div class="item-sub"><span>2026-11-05</span> <span>What It Took to Build Wafer-Scale, and Why It Lasts</span> <a href="../../read.html?read=cerebras/08ffa44c1ecb&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/moe-guide-scale" target="_blank" rel="noopener noreferrer">MoE 规模化：让稀疏模型在真实硬件上跑得快</a></div><div class="item-sub"><span>2026-10-22</span> <span>MoE at Scale: Making Sparse Models Fast on Real Hardware</span> <a href="../../read.html?read=cerebras/2eaf77dc5f7d&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/how-we-deploy-trillion-parameter-frontier-models-on-cerebras" target="_blank" rel="noopener noreferrer">我们如何在 Cerebras 上部署万亿参数前沿模型</a></div><div class="item-sub"><span>2026-10-22</span> <span>How we deploy Trillion-parameter frontier models on Cerebras</span> <a href="../../read.html?read=cerebras/e1545bcc45f4&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/a-smarter-model-won-t-save-your-bad-harness" target="_blank" rel="noopener noreferrer">模型再聪明，也救不了糟糕的 harness</a></div><div class="item-sub"><span>2026-10-16</span> <span>A Smarter Model Won’t Save Your Bad Harness</span> <a href="../../read.html?read=cerebras/02db09356eb9&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/moe-guide-calculator" target="_blank" rel="noopener noreferrer">MoE 数学揭秘：8x7B 到底是什么意思？</a></div><div class="item-sub"><span>2026-10-06</span> <span>MoE Math Demystified: What Does 8x7B Actually Mean?</span> <a href="../../read.html?read=cerebras/12fa7f852a9b&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/disaggregated-inference-from-the-ground-up" target="_blank" rel="noopener noreferrer">从零开始理解分离式推理</a></div><div class="item-sub"><span>2026-10-01</span> <span>Disaggregated Inference From The Ground Up</span> <a href="../../read.html?read=cerebras/659eaf563929&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/how-alphasense-uses-fast-inference-to-make-agentic-research-interactive" target="_blank" rel="noopener noreferrer">AlphaSense 如何用快速推理让 Agentic 研究变得可交互</a></div><div class="item-sub"><span>2026-09-30</span> <span>How AlphaSense Uses Fast Inference to Make Agentic Research Interactive</span> <a href="../../read.html?read=cerebras/edbed237cba7&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/why-cyber-defense-needs-faster-inference" target="_blank" rel="noopener noreferrer">为什么网络防御需要更快的推理</a></div><div class="item-sub"><span>2026-09-24</span> <span>Why Cyber Defense Needs Faster Inference</span> <a href="../../read.html?read=cerebras/3473b55f10ed&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/the-rise-of-slow-personal-assistants" target="_blank" rel="noopener noreferrer">慢吞吞的个人助理的兴起</a></div><div class="item-sub"><span>2026-09-24</span> <span>The rise of slow personal assistants</span> <a href="../../read.html?read=cerebras/0ea96d21444e&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/we-taught-an-ai-agent-to-qa-our-cloud-console-in-plain-english" target="_blank" rel="noopener noreferrer">我们用大白话教会 AI Agent 给我们的云控制台做 QA</a></div><div class="item-sub"><span>2026-09-08</span> <span>We Taught an AI Agent to QA Our Cloud Console — in Plain English</span> <a href="../../read.html?read=cerebras/38b616423f4a&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/how-cerebras-serves-gpt-5-6-sol-at-up-to-750-tokens-per-second" target="_blank" rel="noopener noreferrer">Cerebras 如何以最高 750 tokens/秒 服务 GPT-5.6 Sol</a></div><div class="item-sub"><span>2026-08-27</span> <span>How Cerebras serves GPT-5.6 Sol at up to 750 tokens per second</span> <a href="../../read.html?read=cerebras/0661f52d726e&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/ultrafast-frontier-inference-cerebras-deep-dive-at-hot-chips-2026" target="_blank" rel="noopener noreferrer">超快前沿推理：Cerebras 在 Hot Chips 2026 的深度解读</a></div><div class="item-sub"><span>2026-08-25</span> <span>Ultrafast Frontier Inference: Cerebras Deep Dive at Hot Chips 2026</span> <a href="../../read.html?read=cerebras/98fbdd589076&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/introducing-cerebras-cs-4" target="_blank" rel="noopener noreferrer">发布 Cerebras CS-4：最快的 AI 再次提速</a></div><div class="item-sub"><span>2026-08-18</span> <span>Introducing Cerebras CS-4: The Fastest AI Just Got Faster</span> <a href="../../read.html?read=cerebras/fbf833868be8&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/accelerating-gpt-5-6-sol-ultrafast-with-openai" target="_blank" rel="noopener noreferrer">为 GPT-5.6 Sol 注入 Ultrafast 极速</a></div><div class="item-sub"><span>2026-08-13</span> <span>Accelerating GPT-5.6 Sol Ultrafast</span> <a href="../../read.html?read=cerebras/3868a8d41a04&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/moe-guide-debug" target="_blank" rel="noopener noreferrer">排查「死掉的 MoE 模型」：一份分步指南</a></div><div class="item-sub"><span>2026-07-28</span> <span>Debugging Dead MoE Models: A Step-by-Step Guide</span> <a href="../../read.html?read=cerebras/3a0c3ed28742&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/getting-the-most-out-of-gpt-5-6-sol-terra-and-luna" target="_blank" rel="noopener noreferrer">用好 GPT-5.6：Sol、Terra 与 Luna</a></div><div class="item-sub"><span>2026-07-27</span> <span>Getting the most out of GPT-5.6: Sol, Terra, and Luna</span> <a href="../../read.html?read=cerebras/f20a72ef4371&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/ai-inference-cybersecurity" target="_blank" rel="noopener noreferrer">更快的推理如何为网络安全公司赢得优势</a></div><div class="item-sub"><span>2026-07-22</span> <span>How Faster Inference Gives Cybersecurity Companies an Edge</span> <a href="../../read.html?read=cerebras/97cbcf1a8ceb&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/how-we-built-our-knowledge-base" target="_blank" rel="noopener noreferrer">我们是如何构建内部知识库的</a></div><div class="item-sub"><span>2026-07-15</span> <span>How We Built Our Knowledge Base</span> <a href="../../read.html?read=cerebras/e986baa0d4f4&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/cerebras-and-upstage-bring-ultra-fast-ai-to-korea" target="_blank" rel="noopener noreferrer">Cerebras 与 Upstage 将超高速 AI 带到韩国</a></div><div class="item-sub"><span>2026-07-10</span> <span>Cerebras and Upstage Bring Ultra-Fast AI to South Korea</span> <a href="../../read.html?read=cerebras/a72bb3d4d204&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/hiring-engineers-for-an-ai-native-world" target="_blank" rel="noopener noreferrer">为 AI 原生的世界招聘工程师</a></div><div class="item-sub"><span>2026-07-09</span> <span>Hiring Engineers for an AI-Native World</span> <a href="../../read.html?read=cerebras/a64c9b899237&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/first-look-gemma-4-on-cerebras-3-fast-multimodal-apps-we-built" target="_blank" rel="noopener noreferrer">Gemma 4 在 Cerebras 上的首秀：我们构建的 3 个快速多模态应用</a></div><div class="item-sub"><span>2026-07-08</span> <span>First Look @ Gemma 4 on Cerebras: 3 Fast Multimodal Apps We Built</span> <a href="../../read.html?read=cerebras/991d43ded94e&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/gemma-4-on-cerebras-the-fastest-inference-is-now-multimodal" target="_blank" rel="noopener noreferrer">Gemma 4 登陆 Cerebras——最快的推理现在支持多模态</a></div><div class="item-sub"><span>2026-06-29</span> <span>Gemma 4 on Cerebras—The Fastest Inference is Now Multimodal</span> <a href="../../read.html?read=cerebras/047e30e74273&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/never-loop-without-verifiers" target="_blank" rel="noopener noreferrer">循环永远不要离开验证器</a></div><div class="item-sub"><span>2026-06-24</span> <span>Never Loop Without Verifiers</span> <a href="../../read.html?read=cerebras/b6c4f10591df&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/the-economics-of-ai-reasoning" target="_blank" rel="noopener noreferrer">AI 推理（Reasoning）的经济学</a></div><div class="item-sub"><span>2026-06-17</span> <span>The Economics of AI Reasoning</span> <a href="../../read.html?read=cerebras/d6e44d94ff96&amp;lang=zh">阅读全文</a></div></li></ul></section>
+<section class="card"><h2>最新官方动态与更新日志（共 63 篇，展示最近 30 篇）</h2><ul class="item-list" role="list"><li><div class="item-title"><a href="https://www.cerebras.ai/blog/gimlet-labs-deploys-ultrafast-inference-cluster-powered-by-nvidia-and-cerebras-into-production" target="_blank" rel="noopener noreferrer">Gimlet Labs 将由 NVIDIA 和 Cerebras 驱动的超高速推理集群部署到生产环境</a></div><div class="item-sub"><span>2026-12-16</span> <span>Gimlet Labs Deploys Ultrafast Inference Cluster Powered by NVIDIA and Cerebras into Production</span> <a href="../../read.html?read=cerebras/c163ff1f8905&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/inkling-2-small-unique-attention-optimized-on-cerebras" target="_blank" rel="noopener noreferrer">Inkling 2 Small：独特的关注，在 Cerebras 上进行了优化</a></div><div class="item-sub"><span>2026-12-14</span> <span>Inkling 2 Small: Unique Attention, Optimized on Cerebras</span> <a href="../../read.html?read=cerebras/5d258ea0d852&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/inkling-2" target="_blank" rel="noopener noreferrer">Thinking Machines Lab 的 Inkling 2 Small 在 Cerebras 上线，最高每秒 2,000 个 token</a></div><div class="item-sub"><span>2026-12-11</span> <span>Inkling 2 Small launches on Cerebras at up to 2,000 tokens per second</span> <a href="../../read.html?read=cerebras/00cba9822e0f&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/cerebras-launches-disaggregated-inference" target="_blank" rel="noopener noreferrer">Cerebras 推出解耦式推理</a></div><div class="item-sub"><span>2026-11-17</span> <span>Cerebras launches disaggregated inference</span> <a href="../../read.html?read=cerebras/3c25963477ac&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/high-level-code-wafer-scale-performance" target="_blank" rel="noopener noreferrer">高级代码，晶圆级性能</a></div><div class="item-sub"><span>2026-11-16</span> <span>High-level code, wafer-scale performance</span> <a href="../../read.html?read=cerebras/7088f35dc40d&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/how-to-yield-at-wafer-scale" target="_blank" rel="noopener noreferrer">如何实现晶圆级良率</a></div><div class="item-sub"><span>2026-11-10</span> <span>How to Yield at Wafer Scale</span> <a href="../../read.html?read=cerebras/f89ab1ea008c&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/what-it-took-to-build-wafer-scale-and-why-it-lasts" target="_blank" rel="noopener noreferrer">来自我们的 CEO：打造晶圆级需要什么，以及它为何能持续下去</a></div><div class="item-sub"><span>2026-11-05</span> <span>What It Took to Build Wafer-Scale, and Why It Lasts</span> <a href="../../read.html?read=cerebras/08ffa44c1ecb&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/moe-guide-scale" target="_blank" rel="noopener noreferrer">MoE 规模化：让稀疏模型在真实硬件上跑得快</a></div><div class="item-sub"><span>2026-10-22</span> <span>MoE at Scale: Making Sparse Models Fast on Real Hardware</span> <a href="../../read.html?read=cerebras/2eaf77dc5f7d&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/how-we-deploy-trillion-parameter-frontier-models-on-cerebras" target="_blank" rel="noopener noreferrer">我们如何在 Cerebras 上部署万亿参数前沿模型</a></div><div class="item-sub"><span>2026-10-22</span> <span>How we deploy Trillion-parameter frontier models on Cerebras</span> <a href="../../read.html?read=cerebras/e1545bcc45f4&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/a-smarter-model-won-t-save-your-bad-harness" target="_blank" rel="noopener noreferrer">模型再聪明，也救不了糟糕的 harness</a></div><div class="item-sub"><span>2026-10-16</span> <span>A Smarter Model Won’t Save Your Bad Harness</span> <a href="../../read.html?read=cerebras/02db09356eb9&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/moe-guide-calculator" target="_blank" rel="noopener noreferrer">MoE 数学揭秘：8x7B 到底是什么意思？</a></div><div class="item-sub"><span>2026-10-06</span> <span>MoE Math Demystified: What Does 8x7B Actually Mean?</span> <a href="../../read.html?read=cerebras/12fa7f852a9b&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/disaggregated-inference-from-the-ground-up" target="_blank" rel="noopener noreferrer">从零开始理解分离式推理</a></div><div class="item-sub"><span>2026-10-01</span> <span>Disaggregated Inference From The Ground Up</span> <a href="../../read.html?read=cerebras/659eaf563929&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/how-alphasense-uses-fast-inference-to-make-agentic-research-interactive" target="_blank" rel="noopener noreferrer">AlphaSense 如何用快速推理让 Agentic 研究变得可交互</a></div><div class="item-sub"><span>2026-09-30</span> <span>How AlphaSense Uses Fast Inference to Make Agentic Research Interactive</span> <a href="../../read.html?read=cerebras/edbed237cba7&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/why-cyber-defense-needs-faster-inference" target="_blank" rel="noopener noreferrer">为什么网络防御需要更快的推理</a></div><div class="item-sub"><span>2026-09-24</span> <span>Why Cyber Defense Needs Faster Inference</span> <a href="../../read.html?read=cerebras/3473b55f10ed&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/the-rise-of-slow-personal-assistants" target="_blank" rel="noopener noreferrer">慢吞吞的个人助理的兴起</a></div><div class="item-sub"><span>2026-09-24</span> <span>The rise of slow personal assistants</span> <a href="../../read.html?read=cerebras/0ea96d21444e&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/we-taught-an-ai-agent-to-qa-our-cloud-console-in-plain-english" target="_blank" rel="noopener noreferrer">我们用大白话教会 AI Agent 给我们的云控制台做 QA</a></div><div class="item-sub"><span>2026-09-08</span> <span>We Taught an AI Agent to QA Our Cloud Console — in Plain English</span> <a href="../../read.html?read=cerebras/38b616423f4a&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/how-cerebras-serves-gpt-5-6-sol-at-up-to-750-tokens-per-second" target="_blank" rel="noopener noreferrer">Cerebras 如何以最高 750 tokens/秒 服务 GPT-5.6 Sol</a></div><div class="item-sub"><span>2026-08-27</span> <span>How Cerebras serves GPT-5.6 Sol at up to 750 tokens per second</span> <a href="../../read.html?read=cerebras/0661f52d726e&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/ultrafast-frontier-inference-cerebras-deep-dive-at-hot-chips-2026" target="_blank" rel="noopener noreferrer">超快前沿推理：Cerebras 在 Hot Chips 2026 的深度解读</a></div><div class="item-sub"><span>2026-08-25</span> <span>Ultrafast Frontier Inference: Cerebras Deep Dive at Hot Chips 2026</span> <a href="../../read.html?read=cerebras/98fbdd589076&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/introducing-cerebras-cs-4" target="_blank" rel="noopener noreferrer">发布 Cerebras CS-4：最快的 AI 再次提速</a></div><div class="item-sub"><span>2026-08-18</span> <span>Introducing Cerebras CS-4: The Fastest AI Just Got Faster</span> <a href="../../read.html?read=cerebras/fbf833868be8&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/accelerating-gpt-5-6-sol-ultrafast-with-openai" target="_blank" rel="noopener noreferrer">为 GPT-5.6 Sol 注入 Ultrafast 极速</a></div><div class="item-sub"><span>2026-08-13</span> <span>Accelerating GPT-5.6 Sol Ultrafast</span> <a href="../../read.html?read=cerebras/3868a8d41a04&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/moe-guide-debug" target="_blank" rel="noopener noreferrer">排查「死掉的 MoE 模型」：一份分步指南</a></div><div class="item-sub"><span>2026-07-28</span> <span>Debugging Dead MoE Models: A Step-by-Step Guide</span> <a href="../../read.html?read=cerebras/3a0c3ed28742&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/getting-the-most-out-of-gpt-5-6-sol-terra-and-luna" target="_blank" rel="noopener noreferrer">用好 GPT-5.6：Sol、Terra 与 Luna</a></div><div class="item-sub"><span>2026-07-27</span> <span>Getting the most out of GPT-5.6: Sol, Terra, and Luna</span> <a href="../../read.html?read=cerebras/f20a72ef4371&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/ai-inference-cybersecurity" target="_blank" rel="noopener noreferrer">更快的推理如何为网络安全公司赢得优势</a></div><div class="item-sub"><span>2026-07-22</span> <span>How Faster Inference Gives Cybersecurity Companies an Edge</span> <a href="../../read.html?read=cerebras/97cbcf1a8ceb&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/how-we-built-our-knowledge-base" target="_blank" rel="noopener noreferrer">我们是如何构建内部知识库的</a></div><div class="item-sub"><span>2026-07-15</span> <span>How We Built Our Knowledge Base</span> <a href="../../read.html?read=cerebras/e986baa0d4f4&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/cerebras-and-upstage-bring-ultra-fast-ai-to-korea" target="_blank" rel="noopener noreferrer">Cerebras 与 Upstage 将超高速 AI 带到韩国</a></div><div class="item-sub"><span>2026-07-10</span> <span>Cerebras and Upstage Bring Ultra-Fast AI to South Korea</span> <a href="../../read.html?read=cerebras/a72bb3d4d204&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/hiring-engineers-for-an-ai-native-world" target="_blank" rel="noopener noreferrer">为 AI 原生的世界招聘工程师</a></div><div class="item-sub"><span>2026-07-09</span> <span>Hiring Engineers for an AI-Native World</span> <a href="../../read.html?read=cerebras/a64c9b899237&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/first-look-gemma-4-on-cerebras-3-fast-multimodal-apps-we-built" target="_blank" rel="noopener noreferrer">Gemma 4 在 Cerebras 上的首秀：我们构建的 3 个快速多模态应用</a></div><div class="item-sub"><span>2026-07-08</span> <span>First Look @ Gemma 4 on Cerebras: 3 Fast Multimodal Apps We Built</span> <a href="../../read.html?read=cerebras/991d43ded94e&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/gemma-4-on-cerebras-the-fastest-inference-is-now-multimodal" target="_blank" rel="noopener noreferrer">Gemma 4 登陆 Cerebras——最快的推理现在支持多模态</a></div><div class="item-sub"><span>2026-06-29</span> <span>Gemma 4 on Cerebras—The Fastest Inference is Now Multimodal</span> <a href="../../read.html?read=cerebras/047e30e74273&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/never-loop-without-verifiers" target="_blank" rel="noopener noreferrer">循环永远不要离开验证器</a></div><div class="item-sub"><span>2026-06-24</span> <span>Never Loop Without Verifiers</span> <a href="../../read.html?read=cerebras/b6c4f10591df&amp;lang=zh">阅读全文</a></div></li><li><div class="item-title"><a href="https://www.cerebras.ai/blog/the-economics-of-ai-reasoning" target="_blank" rel="noopener noreferrer">AI 推理（Reasoning）的经济学</a></div><div class="item-sub"><span>2026-06-17</span> <span>The Economics of AI Reasoning</span> <a href="../../read.html?read=cerebras/d6e44d94ff96&amp;lang=zh">阅读全文</a></div></li></ul></section>
 
-<section class="card"><h2>政策与免费额度历史异动（2 条）</h2><ul class="item-list"><li><div class="item-title">2026-12-12 · 新增上线 Inkling 2 Small 模型（评估可用至 2027 年 1 月 13 日），Free Trial 层支持 15 RPM / 30K uncached TPM，单请求限 2 张图片。</div><ul class="diff-list"><li><code>free_models</code>：gpt-oss-120b —— Free Trial 层限额 5 RPM / 30K uncached TPM（90K total TPM）/ 1M TPH / 1M TPD、qwen-3.8-27b —— Free Trial 层限额 300 RPM / 150K uncached TPM（临时提升至 750K total TPM）/ 无小时与每日限制；单请求限 2 张图片、10 MiB 请求载荷、Llama 模型已不在公共目录（旧“永久免费 Developer Tier / 30 RPM / 60K TPM”说法均已过时） → inkling-2-small —— Free Trial 层限额 15 RPM / 30K uncached TPM（150K total TPM）/ 1M TPH / 1M TPD；单请求限 2 张图片、10 MiB 请求载荷（评估可用至 2027 年 1 月 13 日）、gpt-oss-120b —— Free Trial 层限额 5 RPM / 30K uncached TPM（90K total TPM）/ 1M TPH / 1M TPD、qwen-3.8-27b —— Free Trial 层限额 300 RPM / 150K uncached TPM（临时提升至 750K total TPM）/ 无小时与每日限制；单请求限 2 张图片、10 MiB 请求载荷、Llama 模型已不在公共目录（旧“永久免费 Developer Tier / 30 RPM / 60K TPM”说法均已过时）</li><li><code>promotions</code>：Developer (Pay as You Go) 层：gpt-oss-120b 为 1K RPM / 500K uncached TPM（1.5M total TPM）；qwen-3.8-27b 为 300 RPM / 150K uncached TPM（临时提升至 750K total TPM），无小时与每日 Token 限制。 → Developer (Pay as You Go) 层：inkling-2-small 为 500 RPM / 100K uncached TPM（500K total TPM）；gpt-oss-120b 为 1K RPM / 500K uncached TPM（1.5M total TPM）；qwen-3.8-27b 为 300 RPM / 150K uncached TPM（临时提升至 750K total TPM），无小时与每日 Token 限制。</li></ul></li><li><div class="item-title">2026-11-29 · 更新 Free Trial 和 PAYG 层的模型限速详情，区分 gpt-oss-120b 与 qwen-3.8-27b 的具体速率与图片限制</div><ul class="diff-list"><li><code>free_models</code>：公共端点当前仅 gpt-oss-120b（约 3000 tok/s）与 qwen-3.8-27b —— 免费层限额 5 RPM / 30K uncached TPM（90K total）/ 1M Tokens 每天、Llama 模型已不在公共目录（旧“永久免费 Developer Tier / 30 RPM / 60K TPM”说法均已过时）；Developer (PAYG) 层 gpt-oss-120b 1K RPM / 1M TPM → gpt-oss-120b —— Free Trial 层限额 5 RPM / 30K uncached TPM（90K total TPM）/ 1M TPH / 1M TPD、qwen-3.8-27b —— Free Trial 层限额 300 RPM / 150K uncached TPM（临时提升至 750K total TPM）/ 无小时与每日限制；单请求限 2 张图片、10 MiB 请求载荷、Llama 模型已不在公共目录（旧“永久免费 Developer Tier / 30 RPM / 60K TPM”说法均已过时）</li><li><code>promotions</code>：Developer (PAYG) 层 gpt-oss-120b 1K RPM / 1M TPM，无小时与每日限制。 → Developer (Pay as You Go) 层：gpt-oss-120b 为 1K RPM / 500K uncached TPM（1.5M total TPM）；qwen-3.8-27b 为 300 RPM / 150K uncached TPM（临时提升至 750K total TPM），无小时与每日 Token 限制。</li></ul></li></ul></section>
+<section class="card"><h2>政策与免费额度历史异动（2 条）</h2><ul class="item-list" role="list"><li><div class="item-title">2026-12-12 · 新增上线 Inkling 2 Small 模型（评估可用至 2027 年 1 月 13 日），Free Trial 层支持 15 RPM / 30K uncached TPM，单请求限 2 张图片。</div><ul class="diff-list"><li><code>free_models</code>：gpt-oss-120b —— Free Trial 层限额 5 RPM / 30K uncached TPM（90K total TPM）/ 1M TPH / 1M TPD、qwen-3.8-27b —— Free Trial 层限额 300 RPM / 150K uncached TPM（临时提升至 750K total TPM）/ 无小时与每日限制；单请求限 2 张图片、10 MiB 请求载荷、Llama 模型已不在公共目录（旧“永久免费 Developer Tier / 30 RPM / 60K TPM”说法均已过时） → inkling-2-small —— Free Trial 层限额 15 RPM / 30K uncached TPM（150K total TPM）/ 1M TPH / 1M TPD；单请求限 2 张图片、10 MiB 请求载荷（评估可用至 2027 年 1 月 13 日）、gpt-oss-120b —— Free Trial 层限额 5 RPM / 30K uncached TPM（90K total TPM）/ 1M TPH / 1M TPD、qwen-3.8-27b —— Free Trial 层限额 300 RPM / 150K uncached TPM（临时提升至 750K total TPM）/ 无小时与每日限制；单请求限 2 张图片、10 MiB 请求载荷、Llama 模型已不在公共目录（旧“永久免费 Developer Tier / 30 RPM / 60K TPM”说法均已过时）</li><li><code>promotions</code>：Developer (Pay as You Go) 层：gpt-oss-120b 为 1K RPM / 500K uncached TPM（1.5M total TPM）；qwen-3.8-27b 为 300 RPM / 150K uncached TPM（临时提升至 750K total TPM），无小时与每日 Token 限制。 → Developer (Pay as You Go) 层：inkling-2-small 为 500 RPM / 100K uncached TPM（500K total TPM）；gpt-oss-120b 为 1K RPM / 500K uncached TPM（1.5M total TPM）；qwen-3.8-27b 为 300 RPM / 150K uncached TPM（临时提升至 750K total TPM），无小时与每日 Token 限制。</li></ul></li><li><div class="item-title">2026-11-29 · 更新 Free Trial 和 PAYG 层的模型限速详情，区分 gpt-oss-120b 与 qwen-3.8-27b 的具体速率与图片限制</div><ul class="diff-list"><li><code>free_models</code>：公共端点当前仅 gpt-oss-120b（约 3000 tok/s）与 qwen-3.8-27b —— 免费层限额 5 RPM / 30K uncached TPM（90K total）/ 1M Tokens 每天、Llama 模型已不在公共目录（旧“永久免费 Developer Tier / 30 RPM / 60K TPM”说法均已过时）；Developer (PAYG) 层 gpt-oss-120b 1K RPM / 1M TPM → gpt-oss-120b —— Free Trial 层限额 5 RPM / 30K uncached TPM（90K total TPM）/ 1M TPH / 1M TPD、qwen-3.8-27b —— Free Trial 层限额 300 RPM / 150K uncached TPM（临时提升至 750K total TPM）/ 无小时与每日限制；单请求限 2 张图片、10 MiB 请求载荷、Llama 模型已不在公共目录（旧“永久免费 Developer Tier / 30 RPM / 60K TPM”说法均已过时）</li><li><code>promotions</code>：Developer (PAYG) 层 gpt-oss-120b 1K RPM / 1M TPM，无小时与每日限制。 → Developer (Pay as You Go) 层：gpt-oss-120b 为 1K RPM / 500K uncached TPM（1.5M total TPM）；qwen-3.8-27b 为 300 RPM / 150K uncached TPM（临时提升至 750K total TPM），无小时与每日 Token 限制。</li></ul></li></ul></section>
 <section class="card"><h2>同分区厂商情报（国际大模型与推理平台）</h2><div class="jump-pills"><a href="../anthropic/">Anthropic Claude</a><a href="../openai/">OpenAI</a><a href="../google_gemini/">Google Gemini (Google AI Studio)</a><a href="../xai_grok/">xAI Grok</a><a href="../mistral/">Mistral AI</a><a href="../groq/">Groq Cloud (LPU 推理)</a><a href="../huggingface/">Hugging Face (Inference Providers)</a><a href="../openrouter/">OpenRouter (模型统一网关)</a></div></section>
 
   <section class="cta-strip" aria-label="订阅与支持">
@@ -602,19 +643,14 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
 <script>
 (function(){
   var btn=document.getElementById('theme-btn');
-  var icon=document.getElementById('theme-icon');
-  var label=document.getElementById('theme-label');
   var media=window.matchMedia('(prefers-color-scheme: dark)');
   function sys(){return media.matches?'dark':'light';}
   function eff(){return document.documentElement.getAttribute('data-theme')||sys();}
   function paint(){
-    if(!btn||!icon)return;
+    if(!btn)return;
     var toDark=eff()==='light';
     btn.setAttribute('aria-label',toDark?'当前浅色主题，点击切换深色':'当前深色主题，点击切换浅色');
     btn.title=toDark?'切换深色主题':'切换浅色主题';
-    icon.innerHTML=toDark
-      ?'<path d="M13.5 10.2A5.5 5.5 0 0 1 5.8 2.5a5.5 5.5 0 1 0 7.7 7.7Z" stroke-linejoin="round"/>'
-      :'<circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" stroke-linecap="round"/>';
   }
   paint();
   if(btn){
@@ -632,51 +668,56 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
     applyTheme(e.newValue);paint();
   });
 })();
-document.addEventListener('click', function (e) {
-  var btn = e.target.closest('[data-copy-target],[data-copy-text],[data-copy-md]');
-  if (!btn) return;
-  var mdUrl = btn.getAttribute('data-copy-md');
-  if (mdUrl) {
-    var origLabel = btn.textContent;
-    fetch(mdUrl, { cache: 'no-cache' }).then(function (r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.text();
-    }).then(function (raw) {
-      var body = raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '');
-      copyText(body, function () {
-        btn.textContent = '已复制';
-        setTimeout(function () { btn.textContent = origLabel; }, 1500);
-      });
-    }).catch(function () {});
-    return;
+(function(){
+  var copyTimers=new WeakMap();
+  function flashCopied(btn,origLabel){
+    clearTimeout(copyTimers.get(btn));
+    btn.textContent='已复制';
+    copyTimers.set(btn,setTimeout(function(){btn.textContent=origLabel;},1500));
   }
-  var text = btn.getAttribute('data-copy-text') || '';
-  if (!text) {
-    var id = btn.getAttribute('data-copy-target');
-    var el = id && document.getElementById(id);
-    if (el) text = ('value' in el ? el.value : el.textContent) || '';
-  }
-  if (!text) return;
-  var orig = btn.textContent;
-  copyText(text, function () {
-    btn.textContent = '已复制';
-    setTimeout(function () { btn.textContent = orig; }, 1500);
-  });
-  function copyText(value, done) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(value).then(done, function () { fallback(value, done); });
-    } else {
-      fallback(value, done);
+  function copyText(value,done){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(value).then(done,function(){fallback(value,done);});
+    }else{
+      fallback(value,done);
     }
   }
-  function fallback(value, done) {
-    var a = document.createElement('textarea');
-    a.value = value; a.style.position = 'fixed'; a.style.opacity = '0';
-    document.body.appendChild(a); a.select();
-    try { document.execCommand('copy'); done(); } catch (err) {}
-    document.body.removeChild(a);
+  function fallback(value,done){
+    var prev=document.activeElement;
+    var a=document.createElement('textarea');
+    a.value=value;a.setAttribute('readonly','');
+    a.style.cssText='position:fixed;inset-block-start:0;opacity:0';
+    document.body.append(a);a.select();
+    try{if(document.execCommand('copy'))done();}catch(err){}
+    a.remove();
+    if(prev&&typeof prev.focus==='function')prev.focus({preventScroll:true});
   }
-});
+  document.addEventListener('click',function(e){
+    var btn=e.target.closest('[data-copy-target],[data-copy-text],[data-copy-md]');
+    if(!btn)return;
+    if(!btn.dataset.copyDefault)btn.dataset.copyDefault=btn.textContent;
+    var origLabel=btn.dataset.copyDefault;
+    var mdUrl=btn.getAttribute('data-copy-md');
+    if(mdUrl){
+      fetch(mdUrl,{cache:'no-cache'}).then(function(r){
+        if(!r.ok)throw new Error('HTTP '+r.status);
+        return r.text();
+      }).then(function(raw){
+        var body=raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/,'');
+        copyText(body,function(){flashCopied(btn,origLabel);});
+      }).catch(function(){});
+      return;
+    }
+    var text=btn.getAttribute('data-copy-text')||'';
+    if(!text){
+      var id=btn.getAttribute('data-copy-target');
+      var el=id&&document.getElementById(id);
+      if(el)text=('value' in el?el.value:el.textContent)||'';
+    }
+    if(!text)return;
+    copyText(text,function(){flashCopied(btn,origLabel);});
+  });
+})();
 </script>
 
 </body>
