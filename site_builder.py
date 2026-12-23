@@ -298,6 +298,87 @@ def _reader_href(
     return href, langs
 
 
+_FRAME_CSS = """
+.site-width {
+  max-width: 1160px; margin-inline: auto;
+  padding-inline: max(var(--sp-20), env(safe-area-inset-left)) max(var(--sp-20), env(safe-area-inset-right));
+}
+.topbar, .site-footer { line-height: 1.6; }
+.topbar a, .footer-links a { text-decoration: none; }
+.footer-links a:hover { text-decoration: underline; }
+.topbar {
+  position: relative; z-index: 10;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.topbar-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--sp-12); flex-wrap: wrap; padding-block: var(--sp-10);
+}
+.topbar-head { display: contents; }
+.brand-link {
+  display: inline-flex; align-items: center; gap: var(--sp-8);
+  color: var(--fg); font-weight: 700; font-size: var(--fs-base);
+  white-space: nowrap;
+}
+.brand-link:hover { text-decoration: none; color: var(--accent); }
+.topbar .theme-btn {
+  order: 2; min-height: 38px; padding: var(--sp-6) var(--sp-10);
+  font-size: var(--fs-sm); line-height: 1.5; gap: var(--sp-6);
+}
+.nav-links {
+  order: 1; margin-left: auto;
+  display: flex; align-items: center; gap: var(--sp-4); flex-wrap: wrap;
+}
+.nav-mobile { display: none; }
+.nav-links a {
+  padding: var(--sp-6) var(--sp-8); border-radius: var(--rd-control);
+  font-size: var(--fs-sm); color: var(--muted); font-weight: 500;
+}
+.nav-links a:hover { background: var(--surface-subtle); color: var(--fg); text-decoration: none; }
+.nav-links a[aria-current="page"] {
+  background: var(--accent-soft); color: var(--accent); font-weight: 600;
+}
+footer.site-footer {
+  margin-top: var(--sp-24); border-top: 1px solid var(--line);
+  padding: var(--sp-20) 0 var(--sp-32); font-size: var(--fs-xs); color: var(--muted);
+}
+footer.site-footer .footer-links {
+  display: flex; flex-wrap: wrap; gap: var(--sp-8) var(--sp-16); margin-top: var(--sp-8);
+}
+@media (max-width: 1120px) {
+  .topbar-inner { gap: var(--sp-6); padding-block: var(--sp-6); }
+  .topbar-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: var(--sp-8); width: 100%;
+  }
+  .nav-desktop { display: none; }
+  .nav-mobile { order: 2; margin: 0; width: 100%; display: flex; align-items: center; }
+  .nav-mobile > a, .nav-more > summary {
+    display: inline-flex; align-items: center; min-height: 42px; padding: var(--sp-6) var(--sp-10);
+  }
+  .nav-more { position: relative; margin-left: auto; }
+  .nav-more > summary { cursor: pointer; color: var(--fg); gap: var(--sp-4); }
+  .nav-more > summary::-webkit-details-marker { display: none; }
+  .nav-more-panel {
+    position: absolute; inset-inline-end: 0; top: 100%; display: grid;
+    min-width: 10rem; max-width: calc(100vw - 24px); max-height: 55vh; overflow: auto;
+    background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--rd-control);
+    padding: var(--sp-4); box-shadow: var(--shadow-card);
+  }
+  .nav-more:not([open]) .nav-more-panel { display: none; }
+  .nav-more-panel a { display: flex; min-height: 42px; align-items: center; }
+}
+@media (max-width: 640px) {
+  .site-width {
+    padding-inline: max(var(--sp-12), env(safe-area-inset-left)) max(var(--sp-12), env(safe-area-inset-right));
+  }
+  .footer-links a { display: inline-flex; align-items: center; min-height: 36px; }
+}
+""".strip()
+
+
 _SHARED_CSS = """
 :root {
   color-scheme: light dark;
@@ -403,6 +484,8 @@ _SHARED_CSS = """
 }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 72px; }
+body > .topbar { position: sticky; top: 0; }
+@media (max-width: 1120px) { html { scroll-padding-top: 108px; } }
 body {
   margin: 0;
   background: var(--bg);
@@ -415,44 +498,8 @@ a { color: var(--accent); text-decoration: none; }
 a:hover { color: var(--accent-hover); text-decoration: underline; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .wrap { max-width: 1160px; margin: 0 auto; padding: 0 var(--sp-20); }
-.topbar {
-  position: sticky; top: 0; z-index: 10;
-  border-bottom: 1px solid var(--line);
-  background: var(--surface);
-  padding-top: env(safe-area-inset-top, 0px);
-}
-@supports (backdrop-filter: blur(10px)) {
-  .topbar {
-    background: color-mix(in srgb, var(--surface) 88%, transparent);
-    backdrop-filter: blur(10px);
-  }
-}
-.topbar-inner {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: var(--sp-12); flex-wrap: wrap; padding: var(--sp-10) 0;
-}
-.topbar-head { display: contents; }
-.brand-link {
-  display: inline-flex; align-items: center; gap: var(--sp-8);
-  color: var(--fg); font-weight: 700; font-size: var(--fs-base);
-  white-space: nowrap;
-}
-.brand-link:hover { text-decoration: none; color: var(--accent); }
-.theme-btn { order: 2; }
 .icon { width: 15px; height: 15px; flex: 0 0 auto; }
-.nav-links {
-  order: 1; margin-left: auto;
-  display: flex; align-items: center; gap: var(--sp-4); flex-wrap: wrap;
-}
-.nav-mobile, .rss-address-mobile { display: none; }
-.nav-links a {
-  padding: var(--sp-4) var(--sp-10); border-radius: var(--rd-control);
-  font-size: var(--fs-sm); color: var(--muted); font-weight: 500;
-}
-.nav-links a:hover { background: var(--surface-subtle); color: var(--fg); text-decoration: none; }
-.nav-links a[aria-current="page"] {
-  background: var(--accent-soft); color: var(--accent); font-weight: 600;
-}
+.rss-address-mobile { display: none; }
 .breadcrumb {
   margin: var(--sp-16) 0 var(--sp-8);
   font-size: var(--fs-xs); color: var(--muted);
@@ -552,6 +599,7 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
 .rss-results { color: var(--muted); font-size: var(--fs-sm); margin: 0 0 var(--sp-8); }
 #rss-vendor-rows tr[hidden] { display: none; }
 .cell-actions { display: flex; flex-wrap: wrap; gap: var(--sp-8); align-items: center; }
+.actions-row .btn { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
 .btn.compact { padding: var(--sp-4) var(--sp-8); font-size: var(--fs-xs); }
 table.data { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
 table.data th, table.data td {
@@ -567,13 +615,6 @@ table.data th { font-weight: 600; color: var(--muted); background: var(--surface
 }
 .cta-strip strong { display: block; font-size: var(--fs-base); }
 .cta-strip span { font-size: var(--fs-sm); color: var(--muted); }
-footer.site-footer {
-  margin-top: var(--sp-24); border-top: 1px solid var(--line);
-  padding: var(--sp-20) 0 var(--sp-32); font-size: var(--fs-xs); color: var(--muted);
-}
-footer.site-footer .footer-links {
-  display: flex; flex-wrap: wrap; gap: var(--sp-8) var(--sp-16); margin-top: var(--sp-8);
-}
 .jump-pills { display: flex; flex-wrap: wrap; gap: var(--sp-6); margin-top: var(--sp-12); }
 .jump-pills a {
   padding: var(--sp-4) var(--sp-10); border-radius: var(--rd-pill);
@@ -583,29 +624,7 @@ footer.site-footer .footer-links {
 .jump-pills a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
 .diff-list { margin: var(--sp-6) 0 0; padding-left: var(--sp-16); font-size: var(--fs-sm); color: var(--muted); overflow-wrap: anywhere; }
 @media (max-width: 640px) {
-  html { scroll-padding-top: 108px; }
   .wrap { padding: 0 var(--sp-12); }
-  .topbar-inner { gap: var(--sp-6); padding: var(--sp-8) 0; }
-  .topbar-head {
-    display: flex; align-items: center; justify-content: space-between;
-    gap: var(--sp-8); width: 100%;
-  }
-  .nav-desktop { display: none; }
-  .nav-mobile { order: 2; margin: 0; width: 100%; display: flex; align-items: center; }
-  .nav-mobile > a, .nav-more > summary {
-    display: inline-flex; align-items: center; min-height: 38px; padding: var(--sp-6) var(--sp-10);
-  }
-  .nav-more { position: relative; margin-left: auto; }
-  .nav-more > summary { cursor: pointer; color: var(--fg); gap: var(--sp-4); }
-  .nav-more > summary::-webkit-details-marker { display: none; }
-  .nav-more-panel {
-    position: absolute; inset-inline-end: 0; top: 100%; display: grid;
-    min-width: 10rem; max-width: calc(100vw - 24px); max-height: 55vh; overflow: auto;
-    background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--rd-control);
-    padding: var(--sp-4); box-shadow: var(--shadow-card);
-  }
-  .nav-more:not([open]) .nav-more-panel { display: none; }
-  .nav-more-panel a { display: flex; min-height: 38px; align-items: center; }
   table.data .rss-address-wide { display: none; }
   .rss-address-mobile { display: block; color: var(--muted); }
   .rss-address-mobile summary { cursor: pointer; }
@@ -630,7 +649,6 @@ footer.site-footer .footer-links {
 }
 @media (pointer: coarse) {
   .btn { padding: var(--sp-8) var(--sp-12); min-height: 38px; }
-  .nav-links a { padding: var(--sp-8) var(--sp-10); min-height: 36px; display: inline-flex; align-items: center; }
   .jump-pills a { padding: var(--sp-6) var(--sp-10); min-height: 34px; display: inline-flex; align-items: center; }
 }
 """.strip()
@@ -732,6 +750,117 @@ document.addEventListener('click', function (e) {
 """.strip()
 
 
+def _site_frame(
+    root_rel: str, active_nav: str, language: str = "zh-CN",
+    alternates: dict[str, str] | None = None,
+) -> tuple[str, str]:
+    en = language == "en"
+
+    def tr(zh, english):
+        return english if en else zh
+
+    home = f"{root_rel}en/" if en else root_rel
+    free_api = f"{home}free-api/"
+    nav_items = [
+        ("news", tr("动态台", "Home"), home),
+        ("free-api", tr("免费 API", "Free APIs"), free_api),
+        ("releases", tr("模型发布", "Releases (中文)"), f"{root_rel}releases/"),
+        ("digests", tr("周报·月报", "Digests (中文)"), f"{root_rel}digests/"),
+        ("changes", tr("政策异动", "Changes (中文)"), f"{root_rel}changes/"),
+        ("vendors", tr("厂商情报", "Providers (中文)"), f"{root_rel}vendors/"),
+        ("rss", tr("RSS 中心", "RSS"), f"{root_rel}rss/"),
+        ("method", tr("核查方法", "Methodology"), f"{home}methodology/"),
+        ("language", tr("English", "中文"), (alternates or {}).get("zh-CN" if en else "en", root_rel if en else f"{root_rel}en/")),
+    ]
+    nav_links = {
+        key: f'<a href="{_esc(href)}"'
+        + (' aria-current="page"' if key == active_nav else "")
+        + f">{_esc(label)}</a>"
+        for key, label, href in nav_items
+    }
+    github = f'<a href="{REPO_URL}" target="_blank" rel="noopener noreferrer">GitHub</a>'
+    nav_html = "".join(nav_links.values()) + github
+    mobile_keys = ("news", active_nav if active_nav in nav_links and active_nav != "news" else "free-api")
+    mobile_primary = "".join(nav_links[key] for key in mobile_keys)
+    mobile_more = "".join(link for key, link in nav_links.items() if key not in mobile_keys) + github
+
+    header = f"""<header class="topbar">
+  <div class="site-width topbar-inner">
+    <div class="topbar-head">
+      <a class="brand-link" href="{_esc(home)}">
+        <img src="{_esc(root_rel)}favicon.svg" width="22" height="22" alt="" aria-hidden="true">
+        <span>{tr("LLM 情报聚合台", "Free LLM Intel")}</span>
+      </a>
+      <button type="button" class="btn theme-btn" id="theme-btn" aria-label="{tr("切换浅色或深色主题", "Switch theme")}">
+        <svg class="icon" id="theme-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <path d="M13.5 10.2A5.5 5.5 0 0 1 5.8 2.5a5.5 5.5 0 1 0 7.7 7.7Z" stroke-linejoin="round"/>
+        </svg>
+        <span id="theme-label">{tr("深色", "Dark")}</span>
+      </button>
+    </div>
+    <nav class="nav-links nav-desktop" aria-label="{tr("站点导航", "Navigation")}">{nav_html}</nav>
+    <nav class="nav-links nav-mobile" aria-label="{tr("站点导航", "Navigation")}">
+      {mobile_primary}
+      <details class="nav-more">
+        <summary>{tr("更多", "More")}<span aria-hidden="true">▾</span></summary>
+        <div class="nav-more-panel">{mobile_more}</div>
+      </details>
+    </nav>
+  </div>
+</header>
+<script>
+(function () {{
+  var menu = document.querySelector('.nav-more');
+  document.addEventListener('click', function (event) {{
+    if (!menu.contains(event.target)) menu.open = false;
+  }});
+  document.addEventListener('keydown', function (event) {{
+    if (menu.open && event.key === 'Escape') {{
+      menu.open = false;
+      menu.querySelector('summary').focus();
+      event.stopImmediatePropagation();
+    }}
+  }});
+}})();
+</script>"""
+    footer = f"""<footer class="site-footer">
+  <div class="site-width">
+    <div>{tr("free-llm-intel · 每日自动巡检官方页的中文 LLM 情报站（官方来源可复核，不提供或分发 API Key）", "Free LLM Intel · daily monitoring of official provider sources; no API keys distributed.")}</div>
+    <div class="footer-links">
+      <a href="{_esc(home)}">{tr("动态台与筛选器", "Home")}</a>
+      <a href="{_esc(free_api)}">{tr("免费 API 对比", "Free API comparison")}</a>
+      <a href="{_esc(home)}methodology/">{tr("数据与核查方法", "Methodology")}</a>
+      <a href="{_esc(root_rel)}releases/">{tr("模型发布雷达", "Model releases (中文)")}</a>
+      <a href="{_esc(root_rel)}digests/">{tr("周报与月报", "Digests (中文)")}</a>
+      <a href="{_esc(root_rel)}changes/">{tr("政策与额度异动", "Policy changes (中文)")}</a>
+      <a href="{_esc(root_rel)}vendors/">{tr("厂商情报档案", "Provider profiles (中文)")}</a>
+      <a href="{_esc(root_rel)}rss/">{tr("RSS 订阅中心", "RSS feeds")}</a>
+      <a href="{REPO_URL}" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="{_esc(root_rel)}llms.txt">llms.txt</a>
+      <a href="{_esc(root_rel)}llms-full.txt">llms-full.txt</a>
+      <a href="{_esc(root_rel)}sitemap.xml">sitemap.xml</a>
+    </div>
+  </div>
+</footer>"""
+    return header, footer
+
+
+def _sync_interactive_frames(docs_dir: Path) -> int:
+    """Keep the standalone apps navigable without client-side includes."""
+    changed = 0
+    for name, active in (("index.html", "news"), ("read.html", "news"), ("digest.html", "digests")):
+        path = docs_dir / name
+        if not path.exists():
+            continue
+        header, footer = _site_frame("./", active)
+        text = path.read_text(encoding="utf-8")
+        blocks = (("STYLE", f"<style>\n{_FRAME_CSS}\n</style>"), ("HEADER", header), ("FOOTER", footer))
+        for key, block in blocks:
+            text = _replace_marker_block(text, f"<!-- FRAME-{key}:BEGIN -->", f"<!-- FRAME-{key}:END -->", block)
+        changed += int(_write_if_changed(path, text))
+    return changed
+
+
 def _render_shell(
     *,
     title: str,
@@ -752,30 +881,8 @@ def _render_shell(
     en = language == "en"
     def tr(zh, english):
         return english if en else zh
-    home = f"{root_rel}en/" if en else root_rel
-    free_api = f"{home}free-api/"
-    nav_items = [
-        ("news", tr("动态台", "Home"), home),
-        ("free-api", tr("免费 API", "Free APIs"), free_api),
-        ("releases", tr("模型发布", "Releases (中文)"), f"{root_rel}releases/"),
-        ("digests", tr("周报·月报", "Digests (中文)"), f"{root_rel}digests/"),
-        ("changes", tr("政策异动", "Changes (中文)"), f"{root_rel}changes/"),
-        ("vendors", tr("厂商情报", "Providers (中文)"), f"{root_rel}vendors/"),
-        ("rss", tr("RSS 中心", "RSS"), f"{root_rel}rss/"),
-        ("language", tr("English", "中文"), (alternates or {}).get("zh-CN" if en else "en", root_rel if en else f"{root_rel}en/")),
-    ]
-    nav_links = {
-        key: f'<a href="{_esc(href)}"'
-        + (' aria-current="page"' if key == active_nav else "")
-        + f">{_esc(label)}</a>"
-        for key, label, href in nav_items
-    }
-    github = f'<a href="{REPO_URL}" target="_blank" rel="noopener noreferrer">GitHub ⭐</a>'
-    nav_html = "".join(nav_links.values()) + github
-    mobile_keys = ("news", active_nav if active_nav in nav_links and active_nav != "news" else "releases")
-    mobile_primary = "".join(nav_links[key] for key in mobile_keys)
-    mobile_more = "".join(link for key, link in nav_links.items() if key not in mobile_keys) + github
 
+    header, footer = _site_frame(root_rel, active_nav, language, alternates)
     crumb_parts: list[str] = []
     for idx, (label, href) in enumerate(breadcrumbs):
         if idx > 0:
@@ -826,33 +933,11 @@ def _render_shell(
 {_json_ld_tag(json_ld)}
 <style>
 {_SHARED_CSS}
+{_FRAME_CSS}
 </style>
 </head>
 <body>
-<header class="topbar">
-  <div class="wrap topbar-inner">
-    <div class="topbar-head">
-      <a class="brand-link" href="{_esc(home)}">
-        <img src="{_esc(root_rel)}favicon.svg" width="22" height="22" alt="" aria-hidden="true">
-        <span>{tr("LLM 情报聚合台", "Free LLM Intel")}</span>
-      </a>
-      <button type="button" class="btn theme-btn" id="theme-btn" aria-label="{tr("切换浅色或深色主题", "Switch theme")}">
-        <svg class="icon" id="theme-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-          <path d="M13.5 10.2A5.5 5.5 0 0 1 5.8 2.5a5.5 5.5 0 1 0 7.7 7.7Z" stroke-linejoin="round"/>
-        </svg>
-        <span id="theme-label">{tr("深色", "Dark")}</span>
-      </button>
-    </div>
-    <nav class="nav-links nav-desktop" aria-label="{tr("站点导航", "Navigation")}">{nav_html}</nav>
-    <nav class="nav-links nav-mobile" aria-label="{tr("站点导航", "Navigation")}">
-      {mobile_primary}
-      <details class="nav-more">
-        <summary>{tr("更多", "More")}<span aria-hidden="true">▾</span></summary>
-        <div class="nav-more-panel">{mobile_more}</div>
-      </details>
-    </nav>
-  </div>
-</header>
+{header}
 <main class="wrap">
   <nav class="breadcrumb" aria-label="{tr("面包屑", "Breadcrumb")}">{"".join(crumb_parts)}</nav>
 {body_html}
@@ -868,24 +953,7 @@ def _render_shell(
     </div>
   </section>
 </main>
-<footer class="site-footer">
-  <div class="wrap">
-    <div>{tr("free-llm-intel · 每日自动巡检官方页的中文 LLM 情报站（官方来源可复核，不提供或分发 API Key）", "Free LLM Intel · daily monitoring of official provider sources; no API keys distributed.")}</div>
-    <div class="footer-links">
-      <a href="{_esc(home)}">{tr("动态台与筛选器", "Home")}</a>
-      <a href="{_esc(free_api)}">{tr("免费 API 对比", "Free API comparison")}</a>
-      <a href="{_esc(home)}methodology/">{tr("数据与核查方法", "Methodology")}</a>
-      <a href="{_esc(root_rel)}releases/">{tr("模型发布雷达", "Model releases (中文)")}</a>
-      <a href="{_esc(root_rel)}digests/">{tr("周报与月报", "Digests (中文)")}</a>
-      <a href="{_esc(root_rel)}changes/">{tr("政策与额度异动", "Policy changes (中文)")}</a>
-      <a href="{_esc(root_rel)}vendors/">{tr("厂商情报档案", "Provider profiles (中文)")}</a>
-      <a href="{_esc(root_rel)}rss/">{tr("RSS 订阅中心", "RSS feeds")}</a>
-      <a href="{_esc(root_rel)}llms.txt">llms.txt</a>
-      <a href="{_esc(root_rel)}llms-full.txt">llms-full.txt</a>
-      <a href="{_esc(root_rel)}sitemap.xml">sitemap.xml</a>
-    </div>
-  </div>
-</footer>
+{footer}
 {copy_script}
 {extra_scripts}
 </body>
@@ -2500,6 +2568,7 @@ def build_static_site(
         releases=releases, changes=changes, all_issues=dig_res["all_issues"],
         site_updated=site_updated,
     )
+    frame_changes = _sync_interactive_frames(docs_dir)
     crawl_res = _render_robots_and_sitemap(
         docs_dir, site_base=site_base, sitemap_entries=sitemap_entries,
     )
@@ -2511,7 +2580,7 @@ def build_static_site(
     total_changed = (
         rel_res["changed"] + dig_res["changed"] + chg_res["changed"]
         + ven_res["changed"] + rss_res["changed"] + geo_res["changed"] + comparison_res["changed"]
-        + crawl_res["changed"] + int(idx_changed)
+        + crawl_res["changed"] + int(idx_changed) + frame_changes
     )
     return {
         "static_pages": total_files,

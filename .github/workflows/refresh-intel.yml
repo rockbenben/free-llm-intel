@@ -251,7 +251,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           IS_RETRY: ${{ inputs.retry || false }}
         run: |
-          git add llm-intel-state.json llm-news-feeds.md llm-news-feeds.opml llm-news docs/feeds docs/articles docs/images docs/index.html README.md profile_overrides.json ':(exclude,glob)**/*.tmp'
+          git add llm-intel-state.json llm-news-feeds.md llm-news-feeds.opml llm-news docs/feeds docs/articles docs/images docs/index.html docs/read.html docs/digest.html README.md profile_overrides.json ':(exclude,glob)**/*.tmp'
           for p in docs/digests docs/releases docs/changes docs/vendors docs/rss docs/free-api docs/en docs/methodology docs/robots.txt docs/sitemap.xml docs/llms.txt docs/llms-full.txt; do
             if [ -e "$p" ]; then git add "$p"; fi
           done

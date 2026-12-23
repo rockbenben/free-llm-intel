@@ -189,7 +189,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   }
   a { color: var(--accent); text-decoration: none; }
   a:hover { color: var(--accent-hover); text-decoration: underline; }
-  .lede a, .hint a, footer p a, .qtitle, .qlinks a, .diff-more summary { text-decoration: underline; }
+  .lede a, .hint a, .subscriptions p a, .qtitle, .qlinks a, .diff-more summary { text-decoration: underline; }
   .wrap { max-width: 1160px; margin: 0 auto; padding: 0 var(--sp-20); }
   .sr-only {
     position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -208,16 +208,10 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   .filter-group[hidden], .reader-orig[hidden] { display: none; }
 
   /* 顶部报头：紧凑单行标题 + 收拢动作区，为首屏内容留出最大高度 */
-  header { padding: var(--sp-20) 0 var(--sp-12); }
+  .dashboard-head { padding: var(--sp-20) 0 var(--sp-12); }
   .masthead {
-    display: flex; align-items: flex-start; justify-content: space-between;
+    display: flex; align-items: center; justify-content: space-between;
     gap: var(--sp-12) var(--sp-16); flex-wrap: wrap;
-  }
-  .brand { min-width: 0; flex: 1 1 320px; }
-  .brand-row { display: flex; align-items: center; gap: var(--sp-8); }
-  .brand-logo {
-    width: var(--sp-24); height: var(--sp-24);
-    flex: 0 0 auto; display: block;
   }
   h1 {
     font-size: var(--fs-xl); font-weight: 700; margin: 0;
@@ -226,10 +220,6 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   .lede {
     color: var(--muted); font-size: var(--fs-md);
     margin: var(--sp-4) 0 0; line-height: 1.5; text-wrap: pretty;
-  }
-  .head-actions {
-    display: flex; align-items: center; gap: var(--sp-8); flex-wrap: wrap;
-    flex: 0 0 auto;
   }
   .icon { width: 15px; height: 15px; flex: 0 0 auto; }
 
@@ -249,8 +239,6 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     background: var(--chip-active-bg); color: var(--chip-active-fg); border-color: transparent;
   }
   .btn.primary:hover { background: var(--accent-hover); color: var(--chip-active-fg); border-color: transparent; }
-  .icon-btn { padding: var(--sp-6) var(--sp-8); }
-  .icon-btn .icon { width: 16px; height: 16px; }
 
   /* 可展开的 RSS 订阅面板 */
   .subscribe {
@@ -595,20 +583,20 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   .msg.warn pre { margin: var(--sp-8) 0 0; font-size: var(--fs-sm); overflow-x: auto; }
   .msg.warn summary { cursor: pointer; color: var(--accent); margin-top: var(--sp-8); }
 
-  footer {
+  .subscriptions {
     margin-top: var(--sp-24); border-top: 1px solid var(--line);
     padding: var(--sp-20) 0 var(--sp-48); color: var(--muted); font-size: var(--fs-sm);
   }
-  footer h2 {
+  .subscriptions h2 {
     font-size: var(--fs-xs); font-weight: 600; color: var(--muted);
     margin: 0 0 var(--sp-10);
   }
-  footer ul {
+  .subscriptions ul {
     list-style: none; margin: 0 0 var(--sp-16); padding: 0;
     display: flex; flex-wrap: wrap; gap: var(--sp-6) var(--sp-12);
   }
-  footer ul li { display: inline-flex; align-items: baseline; gap: var(--sp-4); }
-  footer ul li .n { color: var(--muted); font-size: var(--fs-xs); font-variant-numeric: tabular-nums; }
+  .subscriptions ul li { display: inline-flex; align-items: baseline; gap: var(--sp-4); }
+  .subscriptions ul li .n { color: var(--muted); font-size: var(--fs-xs); font-variant-numeric: tabular-nums; }
 
   /* ---- 阅读抽屉（点开条目就地读全文） ---- */
   .reader-drawer {
@@ -771,11 +759,8 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
 
   @media (max-width: 640px) {
     .wrap { padding: 0 var(--sp-12); }
-    header { padding: var(--sp-12) 0 var(--sp-8); }
+    .dashboard-head { padding: var(--sp-12) 0 var(--sp-8); }
     .lede { font-size: var(--fs-sm); }
-    /* 动作区独占一行：320px 宽度下四个按钮挤在半行会把 GitHub 图标顶出视口。 */
-    .head-actions { flex-basis: 100%; gap: var(--sp-6); }
-    .head-actions .btn { padding: var(--sp-6) var(--sp-8); }
     .controls { padding: var(--sp-10) 0; }
     .chips, .filter-group {
       flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
@@ -801,7 +786,6 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   @media (pointer: coarse) {
     .tab { padding-top: var(--sp-12); padding-bottom: var(--sp-12); }
     .btn { padding: var(--sp-10) var(--sp-12); }
-    .icon-btn { padding: var(--sp-10) var(--sp-12); }
     .segbtn { padding: var(--sp-10) var(--sp-12); }
     .chip { padding: var(--sp-8) var(--sp-12); }
     .vendor { padding: var(--sp-6) var(--sp-10); }
@@ -818,48 +802,147 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     .reader-close, .reader-lang button, .read-btn { border-color: ButtonText; }
   }
 </style>
+<!-- FRAME-STYLE:BEGIN -->
+<style>
+.site-width {
+  max-width: 1160px; margin-inline: auto;
+  padding-inline: max(var(--sp-20), env(safe-area-inset-left)) max(var(--sp-20), env(safe-area-inset-right));
+}
+.topbar, .site-footer { line-height: 1.6; }
+.topbar a, .footer-links a { text-decoration: none; }
+.footer-links a:hover { text-decoration: underline; }
+.topbar {
+  position: relative; z-index: 10;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.topbar-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--sp-12); flex-wrap: wrap; padding-block: var(--sp-10);
+}
+.topbar-head { display: contents; }
+.brand-link {
+  display: inline-flex; align-items: center; gap: var(--sp-8);
+  color: var(--fg); font-weight: 700; font-size: var(--fs-base);
+  white-space: nowrap;
+}
+.brand-link:hover { text-decoration: none; color: var(--accent); }
+.topbar .theme-btn {
+  order: 2; min-height: 38px; padding: var(--sp-6) var(--sp-10);
+  font-size: var(--fs-sm); line-height: 1.5; gap: var(--sp-6);
+}
+.nav-links {
+  order: 1; margin-left: auto;
+  display: flex; align-items: center; gap: var(--sp-4); flex-wrap: wrap;
+}
+.nav-mobile { display: none; }
+.nav-links a {
+  padding: var(--sp-6) var(--sp-8); border-radius: var(--rd-control);
+  font-size: var(--fs-sm); color: var(--muted); font-weight: 500;
+}
+.nav-links a:hover { background: var(--surface-subtle); color: var(--fg); text-decoration: none; }
+.nav-links a[aria-current="page"] {
+  background: var(--accent-soft); color: var(--accent); font-weight: 600;
+}
+footer.site-footer {
+  margin-top: var(--sp-24); border-top: 1px solid var(--line);
+  padding: var(--sp-20) 0 var(--sp-32); font-size: var(--fs-xs); color: var(--muted);
+}
+footer.site-footer .footer-links {
+  display: flex; flex-wrap: wrap; gap: var(--sp-8) var(--sp-16); margin-top: var(--sp-8);
+}
+@media (max-width: 1120px) {
+  .topbar-inner { gap: var(--sp-6); padding-block: var(--sp-6); }
+  .topbar-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: var(--sp-8); width: 100%;
+  }
+  .nav-desktop { display: none; }
+  .nav-mobile { order: 2; margin: 0; width: 100%; display: flex; align-items: center; }
+  .nav-mobile > a, .nav-more > summary {
+    display: inline-flex; align-items: center; min-height: 42px; padding: var(--sp-6) var(--sp-10);
+  }
+  .nav-more { position: relative; margin-left: auto; }
+  .nav-more > summary { cursor: pointer; color: var(--fg); gap: var(--sp-4); }
+  .nav-more > summary::-webkit-details-marker { display: none; }
+  .nav-more-panel {
+    position: absolute; inset-inline-end: 0; top: 100%; display: grid;
+    min-width: 10rem; max-width: calc(100vw - 24px); max-height: 55vh; overflow: auto;
+    background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--rd-control);
+    padding: var(--sp-4); box-shadow: var(--shadow-card);
+  }
+  .nav-more:not([open]) .nav-more-panel { display: none; }
+  .nav-more-panel a { display: flex; min-height: 42px; align-items: center; }
+}
+@media (max-width: 640px) {
+  .site-width {
+    padding-inline: max(var(--sp-12), env(safe-area-inset-left)) max(var(--sp-12), env(safe-area-inset-right));
+  }
+  .footer-links a { display: inline-flex; align-items: center; min-height: 36px; }
+}
+</style>
+<!-- FRAME-STYLE:END -->
 </head>
 <body>
+<!-- FRAME-HEADER:BEGIN -->
+<header class="topbar">
+  <div class="site-width topbar-inner">
+    <div class="topbar-head">
+      <a class="brand-link" href="./">
+        <img src="./favicon.svg" width="22" height="22" alt="" aria-hidden="true">
+        <span>LLM 情报聚合台</span>
+      </a>
+      <button type="button" class="btn theme-btn" id="theme-btn" aria-label="切换浅色或深色主题">
+        <svg class="icon" id="theme-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <path d="M13.5 10.2A5.5 5.5 0 0 1 5.8 2.5a5.5 5.5 0 1 0 7.7 7.7Z" stroke-linejoin="round"/>
+        </svg>
+        <span id="theme-label">深色</span>
+      </button>
+    </div>
+    <nav class="nav-links nav-desktop" aria-label="站点导航"><a href="./" aria-current="page">动态台</a><a href="./free-api/">免费 API</a><a href="./releases/">模型发布</a><a href="./digests/">周报·月报</a><a href="./changes/">政策异动</a><a href="./vendors/">厂商情报</a><a href="./rss/">RSS 中心</a><a href="./methodology/">核查方法</a><a href="./en/">English</a><a href="https://github.com/rockbenben/free-llm-intel" target="_blank" rel="noopener noreferrer">GitHub</a></nav>
+    <nav class="nav-links nav-mobile" aria-label="站点导航">
+      <a href="./" aria-current="page">动态台</a><a href="./free-api/">免费 API</a>
+      <details class="nav-more">
+        <summary>更多<span aria-hidden="true">▾</span></summary>
+        <div class="nav-more-panel"><a href="./releases/">模型发布</a><a href="./digests/">周报·月报</a><a href="./changes/">政策异动</a><a href="./vendors/">厂商情报</a><a href="./rss/">RSS 中心</a><a href="./methodology/">核查方法</a><a href="./en/">English</a><a href="https://github.com/rockbenben/free-llm-intel" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+      </details>
+    </nav>
+  </div>
+</header>
+<script>
+(function () {
+  var menu = document.querySelector('.nav-more');
+  document.addEventListener('click', function (event) {
+    if (!menu.contains(event.target)) menu.open = false;
+  });
+  document.addEventListener('keydown', function (event) {
+    if (menu.open && event.key === 'Escape') {
+      menu.open = false;
+      menu.querySelector('summary').focus();
+      event.stopImmediatePropagation();
+    }
+  });
+})();
+</script>
+<!-- FRAME-HEADER:END -->
 <div class="wrap">
 
-  <header>
+  <header class="dashboard-head">
     <div class="masthead">
-      <div class="brand">
-        <div class="brand-row">
-          <img class="brand-logo" src="favicon.svg" width="24" height="24" alt="" aria-hidden="true">
-          <h1>LLM 情报聚合台</h1>
-        </div>
-        <p class="lede">
-          每日自动巡检官方页，聚合汉化动态、额度变更与可核实免费额度；<strong>官方未提供 RSS 的厂商也已收录</strong>。
-        </p>
-      </div>
-      <div class="head-actions">
-        <a class="btn" href="free-api/">免费 API 对比</a>
-        <a class="btn" href="releases/">模型发布</a>
-        <a class="btn" href="en/" lang="en">English</a>
-        <a class="btn" href="digests/">周报 · 月报</a>
-        <a class="btn" href="vendors/">厂商档案</a>
-        <button type="button" class="btn" id="rss-toggle" aria-expanded="false" aria-controls="subscribe-panel">
-          <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <path d="M3 11a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z" fill="currentColor" stroke="none"/>
-            <path d="M2 7a7 7 0 0 1 7 7" stroke-linecap="round"/>
-            <path d="M2 3a11 11 0 0 1 11 11" stroke-linecap="round"/>
-          </svg>
-          <span id="rss-toggle-label">RSS 订阅</span>
-        </button>
-        <button type="button" class="btn" id="theme-btn" aria-label="切换浅色或深色主题">
-          <svg class="icon" id="theme-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-            <path d="M13.5 10.2A5.5 5.5 0 0 1 5.8 2.5a5.5 5.5 0 1 0 7.7 7.7Z" stroke-linejoin="round"/>
-          </svg>
-          <span id="theme-label">深色</span>
-        </button>
-        <a class="btn icon-btn" href="https://github.com/rockbenben/free-llm-intel" target="_blank" rel="noopener noreferrer" aria-label="GitHub 仓库" title="GitHub 仓库">
-          <svg class="icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
-          </svg>
-        </a>
-      </div>
+      <h1>动态台</h1>
+      <button type="button" class="btn" id="rss-toggle" aria-expanded="false" aria-controls="subscribe-panel">
+        <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M3 11a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z" fill="currentColor" stroke="none"/>
+          <path d="M2 7a7 7 0 0 1 7 7" stroke-linecap="round"/>
+          <path d="M2 3a11 11 0 0 1 11 11" stroke-linecap="round"/>
+        </svg>
+        <span id="rss-toggle-label">RSS 订阅</span>
+      </button>
     </div>
+    <p class="lede">
+      每日自动巡检官方页，聚合汉化动态、额度变更与可核实免费额度；<strong>官方未提供 RSS 的厂商也已收录</strong>。
+    </p>
 
     <div class="subscribe" id="subscribe-panel" hidden>
       <span class="sub-label" id="sub-label">当前订阅源</span>
@@ -993,24 +1076,13 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     <div class="reader-body" id="reader-body" tabindex="0"></div>
   </dialog>
 
-  <footer>
+  <section class="subscriptions">
     <h2>按厂商订阅单源</h2>
     <ul id="vendor-feeds"></ul>
     <p id="vendor-index-note" hidden>
       ⚠️ 厂商索引 <code>feeds/vendors.json</code> 没加载出来，下面只列出了聚合流里出现过的厂商。
       文章全无日期、或整家都太旧的厂商不会出现在聚合流里，这里也就看不到；
       完整清单见 llm-news-feeds.md。
-    </p>
-    <p>
-      静态情报导航：<a href="releases/">第一方模型发布雷达</a>
-      ｜ <a href="digests/">周报 · 月报归档</a>
-      ｜ <a href="changes/">政策与额度异动</a>
-      ｜ <a href="vendors/">厂商情报档案</a>
-      ｜ <a href="rss/">RSS 订阅中心</a>
-      ｜ <a href="free-api/">免费 API 对比</a>
-      ｜ <a href="methodology/">核查方法</a>
-      ｜ <a href="en/" lang="en">English</a>
-      ｜ <a href="llms.txt">llms.txt</a>
     </p>
     <p>
       按周 / 按月看重要内容：<a href="digest.html">周报 · 月报（交互版）</a>
@@ -1024,10 +1096,31 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
       ｜ 仓库：
       <a href="https://github.com/rockbenben/free-llm-intel">rockbenben/free-llm-intel</a>
     </p>
-  </footer>
+  </section>
 
 </div>
 
+<!-- FRAME-FOOTER:BEGIN -->
+<footer class="site-footer">
+  <div class="site-width">
+    <div>free-llm-intel · 每日自动巡检官方页的中文 LLM 情报站（官方来源可复核，不提供或分发 API Key）</div>
+    <div class="footer-links">
+      <a href="./">动态台与筛选器</a>
+      <a href="./free-api/">免费 API 对比</a>
+      <a href="./methodology/">数据与核查方法</a>
+      <a href="./releases/">模型发布雷达</a>
+      <a href="./digests/">周报与月报</a>
+      <a href="./changes/">政策与额度异动</a>
+      <a href="./vendors/">厂商情报档案</a>
+      <a href="./rss/">RSS 订阅中心</a>
+      <a href="https://github.com/rockbenben/free-llm-intel" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="./llms.txt">llms.txt</a>
+      <a href="./llms-full.txt">llms-full.txt</a>
+      <a href="./sitemap.xml">sitemap.xml</a>
+    </div>
+  </div>
+</footer>
+<!-- FRAME-FOOTER:END -->
 <!-- 纯数据逻辑：无 DOM/window 依赖，被主脚本当全局 FLI 用，并由 docs/app.test.mjs 抽取做单测 -->
 <script id="fli-core">
 var FLI = (function () {
@@ -2031,7 +2124,7 @@ var FLI = (function () {
   };
   var TAB_ORDER = ['news', 'changes', 'quotas'];
   function tabsDocTop() {
-    var h = document.querySelector('header');
+    var h = document.querySelector('header.dashboard-head');
     return h.getBoundingClientRect().bottom + window.scrollY;
   }
   function showTab(name, keepUrl) {

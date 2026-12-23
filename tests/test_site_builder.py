@@ -148,6 +148,23 @@ class TestSiteBuilderIsolated(unittest.TestCase):
         self.assertTrue(site_builder._update_index_html_markers(self.docs, **kwargs))
         self.assertFalse(site_builder._update_index_html_markers(self.docs, **kwargs))
 
+    def test_interactive_pages_share_static_navigation(self):
+        source = Path(site_builder.__file__).parent / "docs"
+        for name, active in (("index.html", "news"), ("read.html", "news"), ("digest.html", "digests")):
+            with self.subTest(page=name):
+                page = (source / name).read_text(encoding="utf-8")
+                header, footer = site_builder._site_frame("./", active)
+                self.assertIn(header, page)
+                self.assertIn(footer, page)
+                self.assertIn(site_builder._FRAME_CSS, page)
+                self.assertEqual(page.count('id="theme-btn"'), 1)
+                (self.docs / name).write_text(page.replace(header, "stale"), encoding="utf-8")
+        self.assertEqual(site_builder._sync_interactive_frames(self.docs), 3)
+        self.assertEqual(site_builder._sync_interactive_frames(self.docs), 0)
+        for name in ("index.html", "read.html", "digest.html"):
+            self.assertEqual((self.docs / name).read_text(encoding="utf-8"),
+                             (source / name).read_text(encoding="utf-8"))
+
     def test_mobile_navigation_and_rss_filters_in_chromium(self):
         try:
             from playwright.sync_api import expect, sync_playwright
@@ -173,6 +190,10 @@ class TestSiteBuilderIsolated(unittest.TestCase):
             expect(nav.get_by_role("link", name="厂商情报")).to_be_visible()
             expect(nav.get_by_role("link", name="GitHub")).to_be_visible()
             mobile.keyboard.press("Space")
+            expect(nav.get_by_role("link", name="厂商情报")).to_be_hidden()
+            summary.click()
+            mobile.keyboard.press("Escape")
+            expect(summary).to_be_focused()
             expect(nav.get_by_role("link", name="厂商情报")).to_be_hidden()
 
             core = mobile.locator("table.data").first
