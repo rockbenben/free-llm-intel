@@ -1,5 +1,5 @@
 {
-  "count": 134,
+  "count": 140,
   "fields": [
     "date",
     "kind",
@@ -10,6 +10,60 @@
     "url"
   ],
   "items": [
+    [
+      "2026-12-25",
+      "quota",
+      "deepinfra",
+      "DeepInfra",
+      "额度变化 · DeepInfra：修正 DeepSeek-V4-Flash 普通版输入价为 $0.09/百万 tokens（输出 $0.18）；0731 版本仍为 $0.06/$0.18，当前 V4.1 Flash 也按量计费。无免费模型层。",
+      "free_models：**无免费模型层**，代表模型 DeepSeek-V4-Pro（$1.30/$2.60）、DeepSeek-V4-Flash（$0.06/$0.18）、DeepSeek-R1-0528、Qwen3-Max、Qwen3-Coder-480B、Llama-4-Maverick/Scout、Llama-3.3-70B-Turbo、语音 Voxtral 系列均需绑卡或预付后调用 → **无免费模型层**，官方现行价目表中的代表模型（美元/百万 tokens，输入/输出）包括 DeepSeek-V4.1-Flash（$0.14/$0.42）、DeepSeek-V4.1-Flash-1214（$0.098/$0.294）、DeepSeek-V4-Pro（$1.30/$2.60）、DeepSeek-V4-Flash（$0.09/$0.18；0731 版本为 $0.06/$0.18），实际调用需绑卡或预付。",
+      "https://github.com/rockbenben/free-llm-intel#41-deepinfra"
+    ],
+    [
+      "2026-12-25",
+      "quota",
+      "novita_ai",
+      "Novita AI",
+      "额度变化 · Novita AI：现行价表不再列出 Ling 3.0 Flash Fin 旧价格，公开 FAQ 明确 LLM 按使用量收费，试用额度取决于账户资格。",
+      "free_quota：Apodex 1.1 Mini 曾上线限免。现行模型目录未列出，原详情入口返回 404，无法确认仍可免费调用。 → Apodex 1.1 Mini 曾上线限免，现行目录未确认仍可免费调用。LLM API 按使用量计费；符合资格的账号可依活动条款用试用额度抵扣，具体以账号可用额度为准。\nfree_models：Ling 3.0 Flash Fin —— 现行官方价表列有输入 $0.075、缓存读 $0.015、输出 $0.22 / 百万 tokens；旧模型详情地址已失效，未核实免费豁免条款。 → 未核实当前公开可免费调用的模型；Ling 3.0 Flash Fin 的旧模型价表条目已不可在现行公开价表确认。\ntier_caveats：Apodex 的历史零价和 Ling 的限免徽章均不足以证明有可用免费额度。调用前核对实际价格。 → Apodex 的历史零价和 Ling 的限免徽章均不足以证明有可用免费额度。调用前核对现行模型目录及账户额度。、Sandbox 免费额度只适用于 Sandbox，Agent 发出的模型请求另行计费。",
+      "https://github.com/rockbenben/free-llm-intel#56-novita-ai"
+    ],
+    [
+      "2026-12-25",
+      "quota",
+      "openrouter",
+      "OpenRouter",
+      "额度变化 · OpenRouter：明确免费模型请求如使用付费插件（如网页搜索）仍受预算限制，辅助服务可能计费；免费模型限额维持不变。",
+      "tier_caveats：免费路由的实际模型随请求和上游供给变化，上游限流或容量不足时可能返回 429。、自行配置付费模型作为回退时，实际命中付费模型会按量计费。、账户余额为负时，免费模型调用也会被限制。 → 免费路由的实际模型随请求和上游供给变化，上游限流或容量不足时可能返回 429。、自行配置付费模型作为回退时，实际命中付费模型会按量计费。、账户余额为负时，免费模型调用也会被限制。、只有所有候选模型端点均免费且不使用付费插件的请求才跳过预算检查；付费网页搜索等辅助服务可能另计费，即使模型调用失败也不代表工具免费。",
+      "https://github.com/rockbenben/free-llm-intel#33-openrouter-模型统一网关"
+    ],
+    [
+      "2026-12-25",
+      "quota",
+      "parallel_ai",
+      "Parallel Web API",
+      "额度变化 · Parallel Web API：明确 Launch 免费 MCP 无需账号与 Build 绑卡赠额为不同服务入口，维持 API 月赠 $5 条款。",
+      "free_quota：Build（Pay-as-you-go）：符合条件的绑卡组织每月自动获一笔 **$5 免费额度**，按各 API 单价抵扣；注册最高另赠 **$80**，另有最高 **$250 startup credits** → Launch：通过 Parallel MCP 免费使用个人 AI 工具的网页搜索，无需账号，限速随实际使用调整。Build（Pay-as-you-go）：符合条件的绑卡组织每月自动获 $5 免费额度，按各 API 单价抵扣；注册最高另赠 $80，另有最高 $250 startup credits。\nfree_models：Web 数据与搜索 API —— 共享每月 $5 额度。按最低单价计算，最多抵扣 5,000 次 Search 请求或 5,000 个 Extract URL；混用各 API 时按实际单价扣减 → Launch — 免费 MCP 网页搜索，非模型推理；按个人使用的可变限速。、Build Web 数据与搜索 API — 共享每月 $5 额度，最多抵扣 5,000 次 Search 请求或 5,000 个 Extract URL；混用按实际单价扣减。\npreconditions：月度 $5 需绑卡，每张卡仅能为一个组织开通；Marketplace 和后付费组织不符合月度赠额资格 → Launch 免费 MCP 网页搜索无需账号。Build 月度 $5 需绑卡，每张卡仅能为一个组织开通；Marketplace 和后付费组织不符合月度赠额资格。",
+      "https://github.com/rockbenben/free-llm-intel#57-parallel-web-api-数据--搜索-api"
+    ],
+    [
+      "2026-12-25",
+      "quota",
+      "stepfun",
+      "阶跃星辰 StepFun",
+      "额度变化 · 阶跃星辰 StepFun：个人 V0 按量 API 的 TPM 上调到 200 万；公开价表新增 DeepSeek V4.1 Flash 峰谷计价，均非免费权益。",
+      "tier_caveats：原限免只覆盖指定模型，本次生效后的价格按 2026-11-23 中午起的官方价表。、Step 5 Preview 仅缓存命中输入价格：2026-10-14 00:30 前已按量调用该模型的用户保留 0.35 元/百万 tokens；其他用户为 0.70 元，非缓存输入与输出另计费、个人账户 V0（累计现金充值不足 ¥100）：并发 5、100 RPM、500,000 TPM；随充值档位提升，容量不足时官方可能临时调整、收录依据：阶跃星辰自研 Step 系列与 StepAudio 语音模型（自研模型厂商），无转售闭源模型 API 的业务 → 原限免只覆盖指定模型，2026-11-23 中午起的官方新价表计费。、Step 5 Preview 仅缓存命中输入价格：2026-10-14 00:30 前已按量调用该模型的用户保留 0.35 元/百万 tokens；其他用户为 0.70 元，非缓存输入与输出另计费。、个人账户 V0（累计现金充值不足 ¥100）：并发 5、100 RPM、2,000,000 TPM；随充值档位提升，容量不足时官方可能临时调整。、DeepSeek V4.1 Flash 按低谷/高峰时段分别计费；高峰为北京时间工作日 09:00–12:00、14:00–18:00（不含中国法定节假日），其余为低谷。、收录依据：阶跃星辰自研 Step 系列与 StepAudio 语音模型，并提供 DeepSeek V4.1 Flash 的付费托管推理。",
+      "https://github.com/rockbenben/free-llm-intel#25-阶跃星辰-stepfun"
+    ],
+    [
+      "2026-12-25",
+      "quota",
+      "morph_labs",
+      "Morph Labs",
+      "额度变化 · Morph Labs：公开目录更新为 GLM-5.4、DeepSeek V4.1 Flash 1214、Qwen4 及现行需审批变体，新增 Prism 检测；Ultra $200/月不限量范围仅 Kimi K3.1 和 DeepSeek V4.1 Flash。每月 200 次免费请求及 $10 起充、首充赠 $5 保持不变。",
+      "free_quota：免费层 **每月 200 次请求**（官方定价页 “200 req free every month”），邮箱注册取 Key、按月重置；付费为按量充值 **$10 起**（From $10），新用户 **首次充值额外送 $5**（First top-up +$5 free）——并无随工具附带的每月 $10 免费算力额度 → 免费层 **每月 200 次请求**，邮箱注册取 Key、按月重置；付费按量充值 **$10 起**，新用户首次充值额外送 **$5**。并无随工具附带的每月 $10 免费算力额度。\nfree_models：托管开源模型（OpenAI 兼容）：`morph-ergo`（Amazon Ergo，1.1T MoE、55B 激活、1M 上下文，推理不可关闭；$1.00 输入 / $0.03 缓存 / $3.00 输出每 1M）、`morph-ergo-abliterated`（Amazon Ergo Abliterated，共享 B300 集群上的 rank-2 LoRA；$2.00 输入 / $0.06 缓存 / $6.00 输出每 1M，Abliterated 需审批）、`morph-kimik31`（Kimi K3.1 Pro，1M 上下文）、`morph-kimik3-abliterated`（Kimi K3.1 Pro Abliterated，1M，标注 Gated 需申请）、`morph-glm53-744b`（GLM-5.3 744B，1M）、`morph-glm53flash`（GLM-5.3-Flash，1M）、`morph-dsv41flash`、`morph-dsv41flash-1017`、`morph-dsv41flash-abliterated`（DeepSeek V4.1 Flash，1M，其中 Abliterated 标注 Gated 需申请） —— 免费层 **每月 200 次请求**（200 req free every month，按月重置）；另有 Ultra 订阅 **$200/月不限量**（“Unlimited. $200/mo.”）、专用 API：Fast Apply `morph-v3-fast`（$0.80 输入 / $1.20 输出每 1M，262K）、`morph-v3-large`（$0.90 输入 / $1.90 输出每 1M，262K）、WarpGrep `morph-warp-grep-v2`（$0.80/100K，Pro 1M）、Compact `morph-compact`（$0.20 输入 / $0.50 输出每 1M，1M）、System One `reflex`（$0.042 输入 / $0.002 cached 每 1M，64K）、Router `morph-router`（$0.005/次）、语音转文字 `morph-transcribe`（$4.00 输入 / $0.00 输出每 1M，1 小时音频；音频按输入 token 计费，每音频小时 45,000 token，输出免费）、实时流式 `morph-transcribe-live`（$4.40 输入 / $0.00 输出每 1M，实时；音频按输入 token 计费，每音频小时 45,000 token） —— 均按量单独计价，无独立的每月免费算力额度 → 现行公开定价列出的托管开源模型（OpenAI 兼容，均为 1M 上下文）：`morph-kimik31`（Kimi K3.1 Pro）、`morph-glm54`（GLM-5.4）、`morph-glm53flash`（GLM-5.3-Flash）、`morph-dsv41flash-1214`（DeepSeek V4.1 Flash 1214）、`morph-ergo`（Amazon Ergo；$1.00 输入 / $0.03 缓存 / $3.00 输出每 1M）、`morph-qwen4-35b-a3b`（Qwen4 35B A3B）；标注 Gated 的变体须另行申请。定价页另标每月 200 次免费请求，具体适用模型及工具以账户条件为准。付费 Ultra **$200/月** 的不限量范围明确为 Kimi K3.1 和 DeepSeek V4.1 Flash，不代表全模型不限量。、专用 API：Fast Apply `morph-v3-fast`（$0.80 输入 / $1.20 输出每 1M，262K）、`morph-v3-large`（$0.90 输入 / $1.90 输出每 1M，262K）、WarpGrep `morph-warp-grep-v2`（$0.80/100K，100K 上下文，Pro 为 1M）、Compact `morph-compact`（$0.20 输入 / $0.50 输出每 1M，1M）、System One `reflex`（$0.042 输入 / $0.002 cached 每 1M，64K）、Prism `prism-text`（AI 文本检测，$0.042 输入/1M，300 词窗口）、Router `morph-router`（$0.005/次）、语音转文字 `morph-transcribe`（$4.00 输入 / $0.00 输出每 1M，1 小时音频；按每音频小时 45,000 输入 token 计费）、实时流式 `morph-transcribe-live`（$4.40 输入 / $0.00 输出每 1M，实时；同一音频 token 计量规则） —— 均按价目表单独计价，无独立每月免费算力额度。\ntier_caveats：免费层 **每月仅 200 次请求**（按月重置），批量 / 高频使用不够、$10 是**付费充值的起步价**（From $10），仅新用户**首次充值额外送 $5**（First top-up +$5 free）；旧“随 WarpGrep/Glance 工具附带每月 $10 免费算力额度”的说法与官方定价页不符 → 免费层 **每月仅 200 次请求**（按月重置），批量 / 高频使用不够、$10 是付费充值起步价，新用户首次充值额外赠 $5；旧随 WarpGrep/Glance 工具附带每月 $10 免费算力额度的说法与官方定价页不符。、Ultra $200/月不限量只适用于 Kimi K3.1 与 DeepSeek V4.1 Flash，不能视作全模型不限量；受审批限制的变体仍须审核。",
+      "https://github.com/rockbenben/free-llm-intel#46-morph-labs"
+    ],
     [
       "2026-12-23",
       "quota",
