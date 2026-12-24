@@ -1,6 +1,6 @@
 # Google Gemini (Google AI Studio) 文章归档
 
-> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2026-12-24**（标题自动汉化、附发布日期与原文链接）。
+> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2026-12-25**（标题自动汉化、附发布日期与原文链接）。
 > 厂商：Google Gemini (Google AI Studio)（`google_gemini`） ｜ [返回订阅源总览](../llm-news-feeds.md)
 
 ## 订阅入口
@@ -14,7 +14,7 @@
 3. [Gemini 4 Argon deprecation: gemini-4-argon is deprecated and is no longer available to select in Google AI Studio. Effective December 15, 2026, API requests to gemini-4-argon from existing projects a…](https://aistudio.google.com/docs/changelog#12-15-2026)（2026-12-15） <!--orig:Gemini 4 Argon deprecation: gemini-4-argon is deprecated and is no longer available to select in Google AI Studio. Effective December 15, 2026, API requests to gemini-4-argon from existing projects a…-->
 4. [Gemini 4 prompt caching 与定价即将调整（2027 年 1 月 12 日生效）](https://aistudio.google.com/docs/changelog#12-11-2026)（2026-12-11） <!--orig:Upcoming Gemini 4 prompt caching updates and pricing changes (effective January 12, 2027): Starting January 12, 2027, cache writes on all Gemini 4 models cost 1.25x your service tier's base input rat…-->
 5. [Gemini Transcribe 1 (gemini-transcribe-1)：在 Interactions API 和 generateContent API 上发布 Gemini Transcribe 1，作为 gemini-3.5-transcribe 的直接替代升级，支持长达 8 小时的音频……](https://aistudio.google.com/docs/changelog#12-10-2026)（2026-12-10） <!--orig:Gemini Transcribe 1 (gemini-transcribe-1): Released Gemini Transcribe 1 on the Interactions API and generateContent API as a drop-in upgrade from gemini-3.5-transcribe. Supports up to 8 hours of audi…-->
-6. [Google AI Studio 新增 Managed Agents 仪表板](https://aistudio.google.com/docs/changelog#12-08-2026)（2026-12-08） <!--orig:Managed Agents Dashboard in Google AI Studio: Launched the Managed Agents Dashboard (Observe &gt; Agents) to observe, configure, trigger, and debug API-deployed Gemini Managed Agents per Google Cloud…-->
+6. [Google AI Studio 新增 Managed Agents 仪表板](https://aistudio.google.com/docs/changelog#12-08-2026)（2026-12-08） <!--orig:Managed Agents Dashboard in Google AI Studio: Launched the Managed Agents Dashboard (Observe > Agents) to observe, configure, trigger, and debug API-deployed Gemini Managed Agents per Google Cloud…-->
 7. [Gemini 4 模型支持持久化隐式缓存（SSD）](https://aistudio.google.com/docs/changelog#12-04-2026)（2026-12-04） <!--orig:Durable implicit caching (SSD) for Gemini 4 models: Gemini 4 models can now store evicted implicit cache prefixes in encrypted durable storage (SSD) for up to 12 hours to increase cache hit rates, at…-->
 8. [会话中途系统指令（公共预览）](https://aistudio.google.com/docs/changelog#12-03-2026)（2026-12-03） <!--orig:Mid-conversation system instructions (Public Preview): The Interactions API now supports system_input steps (v1beta). Send new system instructions or update function tools (added_tools and removed_to…-->
 9. [Gemini 4 Live（gemini-4-live）发布](https://aistudio.google.com/docs/changelog#12-02-2026)（2026-12-02） <!--orig:Gemini 4 Live (gemini-4-live): Released Gemini 4 Live (gemini-4-live) on the Gemini Live API. It unifies fast default dialogue and deeper background reasoning on one endpoint. Omit thinking_level (or…-->

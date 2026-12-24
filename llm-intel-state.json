@@ -1,5 +1,10 @@
 {
-  "failures": {},
+  "failures": {
+    "zhinao_360|pricing|https://ai.360.com/open/zh/models": {
+      "fails": 1,
+      "next_try": ""
+    }
+  },
   "news_pages": {
     "ai21_labs": [
       {
@@ -133,10 +138,10 @@
       {
         "error": "",
         "feeds": [],
-        "final_url": "https://aistudio.google.com/docs/changelog",
+        "final_url": "https://aistudio.google.com/docs/changelog.md",
         "ok": true,
         "sparse": false,
-        "url": "https://aistudio.google.com/docs/changelog"
+        "url": "https://aistudio.google.com/docs/changelog.md"
       }
     ],
     "groq": [
@@ -173,10 +178,10 @@
       {
         "error": "",
         "feeds": [],
-        "final_url": "https://www.inceptionlabs.ai/",
+        "final_url": "https://www.inceptionlabs.ai/sitemap.xml",
         "ok": true,
         "sparse": false,
-        "url": "https://www.inceptionlabs.ai/blog"
+        "url": "https://www.inceptionlabs.ai/sitemap.xml"
       }
     ],
     "inference_net": [
@@ -428,7 +433,15 @@
         "final_url": "https://spacexsi.com/news",
         "ok": true,
         "sparse": false,
-        "url": "https://x.ai/news"
+        "url": "https://spacexsi.com/news"
+      },
+      {
+        "error": "",
+        "feeds": [],
+        "final_url": "https://grok.com/news",
+        "ok": true,
+        "sparse": false,
+        "url": "https://grok.com/news"
       }
     ],
     "xiaomi_mimo": [
@@ -455,6 +468,14 @@
         "ok": true,
         "sparse": false,
         "url": "https://mimo.mi.com/docs/zh-CN/news"
+      },
+      {
+        "error": "",
+        "feeds": [],
+        "final_url": "https://mimo.mi.com/docs/zh-CN/news/previous-news/first-week-free",
+        "ok": true,
+        "sparse": false,
+        "url": "https://mimo.mi.com/docs/zh-CN/news/previous-news"
       }
     ],
     "zhipu_glm": [
@@ -567,6 +588,10 @@
     "akamai_cloud|pricing|https://www.akamai.com/cloud/pricing": {
       "fact": "Free trials\nTry Akamai Cloud with US$100 in credits*\nSupport your AI, CDN origin, and web apps using an S3-compatible solution, with per-gigabyte pricing and free outbound network transfer every month before overage.\nRun fully managed MySQL clusters billed at a monthly rate set by plan size and node count.\nRun fully managed PostgreSQL clusters billed at a monthly rate set by plan size and node count.\nRun fully managed Valkey clusters billed at an hourly or monthly rate set by plan size and node count.\nEnroll in a Managed Service from an existing account with no obligation or contract for $100 per compute instance, per month.\nEstimate monthly egress costs across AWS, Azure, Google Cloud, and Akamai Cloud. Adjust your data volume to compare published rates and see how much you could save as your AI workloads scale.\nYou are charged the hourly rate for a service (rates get rounded up to the nearest hour). For example, if you create a 1 GB VM and delete it after 24 hours of use, you would be billed $0.18 (24 hours x $0.0075/hr). You will receive an invoice on the first day of the following calendar month; however, you may receive a mid-month invoice if your account reaches a certain billing limit for services used within a single month. Payment collection occurs automatically once an invoice is generated. Read this guide to how billing works.\nWhat happens if I exceed my monthly transfer quota?\nOlder plans include transfer that scales based on plan family and size, from 0 TB to 20 TB per month. G8 and GPU accelerated plans do not include bundled transfer or egress with the plan. Read more about network transfer usage and costs.\nYour credit card gets charged after you have exhausted the promotional credit amount or after the promotional credit window expires. For example, if you received a $100 credit for 60 days, then that $100 credit is automatically applied to your account. If you spend $50 during those 60 days, then your card will not be charged. If you spend $150 within those 60 days, then the $100 credit would be fully exhausted, and your credit card will get charged $50. Your credit card gets charged for any active services after the promotional credit window expires.\nAll Products and Trials",
       "sha256": "3cdf0d664935b1984eb4a160c8df0f20a78d8560fc724a090c7580937e1474bc"
+    },
+    "akamai_cloud|referral|https://techdocs.akamai.com/cloud-computing/docs/referral-program": {
+      "fact": "Quotas\nQuotas and limits\nBlock Storage quotas\nAPI rate limits and request batching\nA new user receives a $100 60-day credit. They get the credit when they sign up through a referral link. Before the credit is applied, they need to add a valid payment method to their account.\nThe referrer receives a $25 non-expiring credit. This credit applies after the new user has been active for 90 days and spends $25 or more on services, after their promotional credit has been used or has expired.\nTo activate the referral program and get a referral link, spend at least $25 on Akamai Cloud services, not including any promotional credits. Once activated, you can see your referral link and its unique referral code in Cloud Manager:",
+      "sha256": "fb95389a75cdcecdc99a5cd124fbf71ac25eb6413a5a252d6cc3966bd584f8d1"
     },
     "aliyun_qwen|free_quota|https://platform.qianwenai.com/docs/resources/free-quota": {
       "fact": "免费额度 - 千问AI平台\n免费额度\n计费与定价\n免费额度\n新用户完成实名认证后可领取免费额度，了解额度有效期和用尽即停设置\n新用户完成实名认证并首次开通千问AI平台后，北京地域的部分模型会自动获得独立的免费额度。该总量会随新模型上线而变化。具体哪些模型有免费额度，以权益页面显示为准。\n新用户免费额度仅适用于华北 2（北京）。在新加坡等其他地域调用模型时，即使北京地域仍有剩余额度，也会按目标地域的价格计费。参见地域和接入地址。\n免费额度的有效期通常为 90 天，但两类额度的起算时间不同：\n新用户免费额度适用于北京地域的部分模型。完成实名认证并开通千问AI平台时，已发布且符合条件的模型从账号开通之日起计算有效期。\n新发布模型免费额度：开通账号后新上线的模型，有效期从模型发布之日起计算。\n免费额度过期后自动失效，不支持补发、延期或重置：\n额度有效期内是否使用均不会暂停计时；\n额度过期后，剩余部分自动作废，不会重新发放或延长；\n同一认证主体下重新注册账号，无法再次领取新人免费额度。\n额度到期或用完后，继续调用模型将产生费用。\n不同模型（含同一模型的不同快照版本）的免费额度相互独立，不互通、不共享。\n支持免费试用的模型各有独立的免费额度（通常为 100 万 Token），不能跨模型合并或转移使用。\n带日期后缀的快照版本（如qwen-max-2026-05-17）与不带日期的最新版本（如qwen-max）视为两个独立模型，各自拥有独立额度。\n当某个模型额度用完后，系统不会自动切换到其他有额度的模型。如需使用其他模型的免费额度，需在代码或工具配置中手动修改model参数。\n免费额度仅抵扣模型实时推理（调用）产生的费用，不可抵扣以下场景：\n内置工具调用费用（联网搜索、图片搜索等）。北京的 turbo 和 max 联网搜索免费额度单独计算。\n获取免费额度\n新用户需先完成实名认证，才能开通千问AI平台、获得免费额度并进行免费试用。\n前往权益页面，点击去认证，完成实名认证。\n完成实名认证并开通平台后，免费额度将自动发放，无需购买产品。具体认证方式请参见实名认证。\n未完成实名认证时，页面会提示“为保障账号安全与资源合理使用，请完成认证后领取免费额度”。\n查看剩余额度\n在工作台右上角选择华北 2（北京），前往权益 > 模型调用额度，查看各模型的免费额度。您也可以从工作台首页的权益卡片点击查看权益进入该页面。\n该页面包含模型调用额度、Agent 开发额度和优惠券三个页签，其中模型调用额度页签提供：\n可用模型：当前有免费额度的模型数量\n即将过期的模型：免费额度将在 7 天内过期的模型\n余额偏低模型：免费额度已消耗 80% 以上的模型\n不可用模型：近 180 天免费额度已过期或已用尽的模型\n模型、免费额度、已消耗、剩余比例、到期时间、状态\n在操作列开启免费额度用尽即停开关，在额度用尽时自动停止\n工作台显示的免费额度数据存在分钟级延迟，非实时数据。\n使用免费额度\n使用北京地域的接入地址和 API Key 调用有剩余额度的模型进行实时推理时，免费额度会自动扣减。详情请参见基于千问AI平台构建应用。\n免费额度耗尽后继续调用会按量计费，费用从账户余额中扣除。可提前开启免费额度用尽即停功能，防止产生意外费用。\n免费额度用尽即停\n免费额度用尽即停（安心模式）在新用户开通千问AI平台后默认关闭，需自行前往权益页面开启。开启后，免费额度用尽时将无法调用模型，且不会产生计费。\n在华北 2（北京），前往权益 > 模型调用额度。\n单个模型：打开目标模型的免费额度用尽即停开关\n全部模型：点击右上角免费额度用尽即停旁的全部开启按钮\n如果某个模型未显示该开关，说明该模型的免费额度已用完或已过期，或该模型不提供免费额度。\n已下架的免费额度\n部分模型的免费额度由平台下架。下架后，新用户不再获得该模型的免费额度；已发放给老用户的额度仍可继续使用，直至到期或耗尽。\n后续新模型上线时，平台依然会发放新模型的免费额度。\n已下架免费额度的模型列表\n免费额度用完后会发生什么？\n若已开启免费额度用尽即停，免费额度用完后无法继续调用，需要关闭该功能方可继续按量付费。\n若未开启免费额度用尽即停，正在进行的模型调用不会中断。超出免费额度的 token 将按模型调用计费中的输入/输出费用计费，费用按量自动扣除，可能导致欠费。\n账户欠费时，只有产生欠费的服务会被停止——即使该服务仍有免费额度也无法调用；其他服务不受影响。\n调用模型前，请检查免费额度并设置消费告警。\n使用了没有免费额度的模型。例如：qwen3.7-max、qwen3.7-max-2026-06-08 和 qwen3.7-max-2026-05-20 的免费额度是分开的。\n免费额度不可抵扣批量调用的费用。\n免费额度数据存在分钟级延迟。页面可能显示有剩余额度，但实际已用完，从而产生费用。稍后再次查看以获取最新数据。\n免费额度用完后，费用会自动从账户余额中扣除。管理费用风险的方法：\n有剩余额度，为什么调用失败？\n账户可能存在欠费。欠费只影响产生欠费的服务：该服务下的模型调用会被拒绝，即使仍有免费额度；其他服务不受影响。\n为什么看不到免费额度和有效期？\n如果免费额度列显示无免费额度或该区域未显示，可能是以下原因之一：\n免费额度已到期或耗尽：免费额度有效期为 90 天，从开通千问AI平台账号、模型发布或模型申请通过之日起计算（以较晚者为准），到期或耗尽后将不再显示，继续调用模型将产生费用。\n该模型不提供免费额度：部分模型不参与新人免费额度发放，具体以权益页面显示为准。\n为什么提示免费额度领取失败？\n提示“免费额度领取失败：同一用户仅可领取一次”时，表示您有其他账号（包含同证件、手机号、邮箱等）已领取过免费额度。平台会根据注册、登录、使用中的关联信息判断多个账号是否属于同一用户（同人账号），同一用户仅可享受一次新人免费额度。\n当前账号调用模型服务将按实际用量计费出账，请确保账户余额充足。\n使用哪种 API Key 才能消耗免费额度？\n请使用北京地域的按量付费 API Key，调用该业务空间有权访问且仍有免费额度的模型。无需为免费额度单独创建密钥。\n使用北京的接入地址实时调用符合条件的模型时，系统优先抵扣该模型的免费额度。新加坡等其他地域的调用按对应地域和服务部署范围计费。\n使用 Token Plan 专属 API Key 调用模型时，直接消耗套餐 Credits，不消耗新用户免费额度，也不会转为按量付费。如需使用模型免费额度，请改用北京的按量付费 API Key 和北京接入地址。\n获取免费额度\n查看剩余额度\n使用免费额度\n免费额度用尽即停\n已下架的免费额度\n免费额度用完后会发生什么？\n有剩余额度，为什么调用失败？\n为什么看不到免费额度和有效期？\n为什么提示免费额度领取失败？\n使用哪种 API Key 才能消耗免费额度？\n免费额度\n计费与定价",
@@ -882,6 +907,10 @@
     "meta_llama|license|https://developer.meta.com/ai/llama4/license/": {
       "sha256": "f56518b32355615fec78ccd19be6664b367797982344c3333f6a6e99e3b7c43d"
     },
+    "meta_llama|license|https://github.com/meta-llama/llama-models/blob/main/models/llama4/LICENSE": {
+      "fact": "a. Grant of Rights. You are granted a non-exclusive, worldwide, non-transferable and royalty-free limited license under Meta’s intellectual property or other rights owned by Meta embodied in the Llama Materials to use, reproduce, distribute, copy, create derivative works of, and make modifications to the Llama Materials.\n2. Additional Commercial Terms. If, on the Llama 4 version release date, the monthly active users of the products or services made available by or for Licensee, or Licensee’s affiliates, is greater than 700 million monthly active users in the preceding calendar month, you must request a license from Meta, which Meta may grant to you in its sole discretion, and you are not authorized to exercise any of the rights under this Agreement unless or until Meta otherwise expressly grants you such rights.",
+      "sha256": "f09ff991a246e4ca013caa6c10877cf9be10657fd461431fd32340bda9a52a99"
+    },
     "minimax|pricing|https://platform.minimax.cn/docs/guides/pricing-token-plan": {
       "fact": "产品定价\n定价概览\nAPI 价格\n按量计费\nMiniMax Token Plan订阅定价\nToken Plan 订阅通过订阅 Key 提供套餐内月度用量额度，并开放可用资源。用量在控制台以用量进度条展示。支持的文本、图像、语音资源共享同一额度。\n预付积分包价格见下方。团队版请参考 Token Plan 团队版。\n轻量个人开发与日常试用\n额度窗口\n5 小时固定窗口和周窗口\n5 小时固定窗口和周窗口\n5 小时固定窗口和周窗口\n充值积分\n通过积分支付的用量，会按对应资源的按量计费目录价折算为等值积分扣减。\n购买价格\n获得积分\n4,489 积分\n22,460 积分\n74,900 积分\n有效期：365 天（自单笔购买之日起计算）。\n积分与 Token Plan 覆盖相同资源。若同一用量同时可由 Token Plan 套餐内额度和积分覆盖，优先使用套餐内额度，超出部分由积分抵扣。",
       "sha256": "f8dd17c9cbf1514f769fb107099514e84e4a4011262932a397e64aed8c19fbd3"
@@ -889,6 +918,10 @@
     "minimax|pricing|https://platform.minimax.cn/docs/m-plan/intro": {
       "fact": "闲时 Token 额度翻倍\n用量额度\nScale 所有模型仅受周额度限制，不受 5 小时额度限制。Go、Explore 和 Build 中，M4、DeepSeek V4.1 Flash、图片和视频模型仅消耗周额度；其他模型同时消耗 5 小时额度和周额度。\n用量额度",
       "sha256": "26c4bda4951b080ce4cea4ea3e2ccbe7d20ffeca0f9f450025e219be441f30ca"
+    },
+    "minimax|pricing|https://platform.minimax.cn/docs/pricing/overview": {
+      "fact": "定价概览 - MiniMax 开放平台文档中心\n定价概览\n定价概览\n按量计费与资源包\n按量计费说明\n额度计量与扣减\n有效期与使用限制\n计费与使用\n定价概览\n定价概览\n模型价格\n工具价格\n计费指南\n付费方式对比按量计费说明资源包使用规则常见问题\n定价目录\n定价概览\n模型价格\n工具价格\n计费指南\n付费方式对比按量计费说明资源包使用规则常见问题\n查看 MiniMax 开放平台的模型与工具价格，选购语音资源包，或了解计费规则。\n输入价格\n输出价格\n计费项是token数；tokens字符比值根据使用场景的不同略有浮动，以实际消耗为准，字符数包括标点等\nToken与字符比（估算）：1600 中文字符约消耗 1000 tokens\n输入价格\n输出价格\n输入价格\n输出价格\n≤ 512k 输入 tokens 永久五折\n> 512k 输入 tokens* 永久五折\n输入价格\n输出价格\n≤ 512k 输入 tokens 永久五折\n> 512k 输入 tokens 永久五折\n* 优先服务可让请求获得优先准入，从而更快响应并降低失败率。调用时将 service_tier 设为 priority 即可启用。该层级按标准价格的 1.5 倍计费。\n超出免费额度后\n图片输入：每次任务前 5 张免费，超出部分按张计费；单价不随图片或输出视频分辨率变化。\n视频输入：按输入时长及所选模型的输出分辨率计费。\n任务类型：同一模型、同一分辨率下，各任务类型单价相同；音频输入免费。\n超出免费额度后\nMiniMax-H3-Max：每次任务前 2 张图片免费，超出部分按张计费；输入视频按时长及输出分辨率计费。音频输入免费。\n超出免费额度后\n原任务的输入素材重新计费：图片前 5 张免费，超出部分按张计费；视频按原输入时长计费；音频免费。\n输入价格\n输出价格\n4K 生图限时 5 折： MiniMax-H3-Image 和 MiniMax-H3-Image-Highspeed 最终交付图片的宽 × 高 ≥ 1660 万像素，即享整次请求费用 5 折。\n限时5折\n限时5折\n限时5折\n限时5折\n限时5折\n限时5折\n输入价格\n计费单位为字符数，以 10,000 个字符（输入）为单位。1 个汉字算 2 个字符；英文字母、希腊字母、标点符号、特殊符号、空格、回车等各算 1 个字符。\n计费说明\n输入价格\n通过 M Plan 调用 API-vlm 时，会按其按量计费价格扣减套餐内 M Plan 额度；套餐内额度耗尽且已购积分可用时，超出部分可由已购积分自动补充支付。\n赠送 10 个快速克隆音色\n赠送 30 个快速克隆音色\n赠送 300 个快速克隆音色\n赠送 10 个快速克隆音色\n赠送 30 个快速克隆音色\n赠送 300 个快速克隆音色\nMiniMax 开放平台支持按量计费和资源包。结合使用的模型、预计用量与使用周期，选择适合的付费方式。\n按量计费与资源包\n按量计费\n支持 MiniMax 全部模型与工具，按实际使用量计费，灵活满足多元化业务场景及各类调用需求\n使用语音模型，预计可在有效期内用完预购额度。\n预付购买，在有效期内使用对应额度\n计费单位\n按模型、规格与计费项确定\n请核对适用模型、额度与有效期。语音 HD 与 Turbo 资源包分别适用于对应模型系列。查看语音资源包 · 查看使用规则\n按量计费说明\n按量计费使用开放平台普通 API Key，根据实际使用量消耗账户余额。以下价格均以人民币计价。\n计量方式：不同能力按 tokens、字符数、时长、图片张数、音色数量或调用次数计费，具体单位见对应价格表。\n价格选择：根据实际调用的模型、接口及规格匹配单价。例如，语言模型的输入长度与服务等级、视频的输出分辨率可能对应不同价格。\n费用计算：单项费用 = 实际用量 × 对应单价。计算前需统一用量与价格的单位；例如，按“元/百万 tokens”计价时，先将 token 用量除以 1,000,000，再乘以单价。一次调用涉及多个计费项时，总费用为各项费用之和。\n具体单价见左侧模型价格与工具价格。语音模型也可使用语音资源包，详见付费方式对比。\n资源包通过预付购买额度，在有效期内用于适用的模型与接口。购买前请确认模型系列、使用量与有效期。\n额度单位\n根据套餐规格，有效期为 1 个月、3 个月或 1 年\n额度计量与扣减\n有效期与使用限制\n请结合有效期内的预估用量选择套餐。各套餐的调用频率限制与权益见对应套餐价格表。资源包优惠需结合实际使用模型、规格与额度利用情况比较，详见付费方式对比。\n查看按量计费与资源包的常见问题。具体价格与套餐权益请以对应价格表为准。\n计费与使用\n优先服务让请求获得优先准入，按标准价格的 1.5 倍计费。调用时将 service_tier 设为 priority 即可启用。不同输入长度对应的价格档位见语言模型价格表。\n视频价格包含输入素材费用吗？\nH3 视频生成的输出与输入素材分别计费。输入图片超过免费张数后需额外付费，输入视频按时长及生成分辨率计费。视频再生成也需重新计算原任务使用的输入素材费用。\n语音 HD 资源包适用于 HD 系列模型，Turbo 资源包适用于 Turbo 系列模型。购买前请核对适用模型、额度和有效期，详见 资源包使用规则。\n资源包到期后，剩余额度可以保留吗？\n不可以。资源包余量不继承，到期清零。请结合预估用量和有效期选择合适的规格。",
+      "sha256": "fc39cb2c6732a1c029e3fec9dfb397c68da920c2adc84acf41e8df3cd1727650"
     },
     "mistral|pricing|https://mistral.ai/pricing/": {
       "fact": "Free\nStart Free\n$14.99\n$24.99\nFree\nStart Free\nUp to 6x free\nUp to 6x free\nUp to 5x free\nUp to 5x free\nUp to 40x free\nUp to 40x free\nDoes Mistral have a free plan?\nYes, Mistral’s Free plan provides limited access to Vibe, including our latest models, chat, search, creation, and Vibe for code for agentic coding in your terminal. On the Free plan, you also get access to Mistral Studio.\nMost models are priced per million tokens, with both input (your prompts) and output (responses) counted separately. For example, Mistral Large costs $0.5 /M tokens in and $1.5 /M tokens out. Batch processing, for high-volume work, reduces the price by 50%, and cached input tokens reduce input cost by up to 90% for repeated prompts. A few APIs are priced differently: OCR is per 1,000 pages, speech models are per minute, and tool APIs are priced per call.\nWhat’s the difference between Mistral Free and Pro plans?\nThe Free plan is ideal for getting started with the Vibe or Studio. Mistral Pro offers higher limits across chat plus full access to coding with Mistral Vibe. You get more messages and web searches, more extended thinking and deep research reports, expanded Mistral Vibe capacity, and chat and email support.\nPro has higher ceilings compared to Free (e.g. up to 40x more image generations). Team and Enterprise plans have even higher allowances on certain features. For example, Flash answers: 200 / day on Team vs. 150 / day on Pro.",
@@ -1005,6 +1038,10 @@
       "fact": "Get started with Laguna. Free to use for a limited time.\ninherent in task setup, such as rate limits on third-party dependencies in external",
       "sha256": "3253753aff8083b5a416c2d090577b4fa01ed999cf6c87b455aeb63f7b3d0890"
     },
+    "portkey|pricing|https://portkey.ai/docs/introduction/what-is-portkey": {
+      "fact": "Portkey is built on scalable infrastructure and can handle millions of requests per minute with very high concurrency. We currently serve over 25M requests daily with a 99.99% uptime. Our edge architecture & scaling capabilities ensure we can accommodate sudden spikes in traffic without performance degradation.View our Status Page\nWe DO NOT impose any explicit timeout for our free OR paid plans currently. While we don’t time out requests on our end, we recommend implementing client-side timeouts appropriate for your use case to handle potential network issues or upstream API delays.\nWhat are the pricing options? Is there a free trial?\nPortkey’s Gateway is open source and free to use.\nOn managed version, Portkey offers a free plan with 10k requests per month. We also offer paid plans with more requests and additional features.",
+      "sha256": "e574a52f82b723b24788fa743ed1d9e0a82a4466a572eb6fb4e96d1f54ec6966"
+    },
     "portkey|pricing|https://portkey.ai/pricing": {
       "fact": "Free Forever\nFree Forever\nStart for Free\n10k recorded logs per month\n$49/month\n$49/month\n100k recorded logs per month\n+$9 overages per additional 100k requests\n10 Mn Plus Recorded logs per month\nRole-Based Access Control, SSO, Granular Budget & Rate Limits\nFree Forever\nStart for Free\n$49/month\nRequests per Month\nRequests per Month\n$9/Month for Every 100K Up to 3M Requests",
       "sha256": "1b940580edc493cb434c3154bd1ee2a2cbb0b3e8f5f1a035a3c5cf090682e6a3"
@@ -1089,6 +1126,10 @@
       "fact": "免费推理额度-快手万擎(Vanchin)-StreamLake\n产品计费\n免费推理额度\n模型服务价格\n模型计费说明\n产品计费免费推理额度\n免费推理额度\nStreamLake为新用户提供免费推理试用额度，便于新用户 0 成本学习以及尝试将模型推理能力与业务相结合。您需要注册并开通服务，即可分批获得一定额度的免费调用模型推理服务的次数。具体发放额度以“活动说明”为准。\n1 .免费额度仅适用于抵扣在线推理服务，包括在线推理的输入token、输出token、命中缓存的token。\n2 .免费额度无法抵扣批量推理调用产生的 token。\n3 .免费推理额度，不同模型分别计算，主账号下共享。\n4 .免费推理额度，仅限基础模型推理使用。\n举例说明：假设模型 1 的免费推理额度为 500，则模型 1 和基于模型 1 精调后的模型，共享 500 的额度。\n查询额度\n您可以通过登录主账号，在费用中心-资源包管理页面查询免费额度抵扣情况。\n消耗额度\n免费额度耗尽前，请关注免费额度的余量短信提醒或及时查询剩余额度。\n免费额度耗尽后，若继续使用，会产生后付费账单，按tokens用量后付费出账，若余额不足，欠费会导致服务冻结。\n活动期间，可能会获得多个免费额度资源包，如「初识礼包」「探索礼包」「首金礼包」等，系统会按照如下优先级进行抵扣：失效时间 > 生效时间\n上一篇：API KEY管理下一篇：模型服务价格",
       "sha256": "1832b1e1870bf09d1f5e17cb542f7f08bf1a2da4f1661387f1cec6ad826b62c6"
     },
+    "tencent_hunyuan|billing_rules|https://cloud.tencent.com/document/product/1823/130054": {
+      "fact": "大模型服务平台 TokenHub 计费方式_腾讯云\n文档中心>大模型服务平台 TokenHub>产品计费>计费方式\n计费方式\n大模型服务平台 TokenHub 中，不同的模型计费方式可能有所不同，以下为您介绍各类型模型的计费方式，您也可以从 模型广场 进入模型详情页查看每个模型的计费规则。\n计费模式\n计费单位\n计费说明：\n输入 Tokens 和输出 Tokens 分别计价，不同模型的单价不同，请参见 模型价格（语言模型）。\n当推理请求中断（包括用户主动中断或其他原因导致的被动中断）时，服务端已生成但未完成输出的 Token 也会计费。\n部分模型支持分段定价（如不同输入长度段对应不同单价）。\nToken 估算：中文约 1.8 字符 ≈ 1 Token，英文约 0.75 单词 ≈ 1 Token，该估算仅适用于文字模型，不适用于视觉模型。\n阶梯区间中的 K = 1,000，M = 1,000,000 。例如 512K 即 512,000 Tokens，1M 即 1,000,000 Tokens。\n计费模式\n计费单位\n按每张图片生成消耗的 Token 用量计费\n计费说明：\n按生成图片的实际消耗 Tokens 计费，详细价格信息请参见 模型价格。\n批量生成（如一次生成 4 张）按实际生成张数计费，未成功返回可用结果的任务不计费；用户主动取消、已产生部分结果、超时重试及重复提交的计费规则以最终返回结果的图片张数为准。\n计费模式\n计费单位\nMiniMax、Kling、Vidu、PixVerse 系列 模型按视频生成视频 消耗的 Token 用量 计费。\n积分/秒\nHY、YT 系列 模型按秒/积分计费。\n计费说明：\n各模型的具体计费单位和单价以模型价格页及控制台调用前展示为准。\n各模型具体计费规则，详见 模型价格（视频生成）。\n按生成视频的实际 Token 或 时长（秒）计费，详细价格信息请参考 模型价格（视频生成）。\n不同模型和分辨率可能消耗不同的 Tokens 或 积分数。\n未成功返回可用结果的任务不计费，用户主动取消、已产生部分结果、超时重试及重复提交的计费规则以最终返回结果的视频秒数为准。\n计费模式\n计费单位\n积分/次\n计费说明：\n按生成次数计费，不同类型的 3D 任务单价不同，详情请参见 模型价格（3D 生成）。\n模型复杂度（面数、精度等）可能影响计费。\n未成功返回可用结果的任务不计费；用户主动取消、已产生部分结果、超时重试及重复提交的计费规则以最终返回结果的模型个数为准。\n计费模式\n计费单位\n按每次生成消耗的 Token 用量计费\n按每次生成消耗的 Token 用量计费\n按每次生成消耗的 Token 用量计费\n按每次生成消耗的 Token 用量计费\n计费说明：\n按语音生成模型的实际消耗 Tokens 计费，详情请参见 模型价格（语音模型）；\n未成功返回可用结果的任务不计费；用户主动取消、已产生部分结果、超时重试及重复提交的计费规则以最终返回结果的音乐首数为准。\n按量计费采用按小时后付费方式，每小时结算一次。\n计费模式\n计费单位\n面向 AI 编程场景大模型服务包月订阅套餐。套餐价格请参见 Coding Plan 价格。\n面向龙虾和 AI 编程场景大模型服务包月订阅套餐。套餐价格请参见 通用 Token Plan 价格。\n面向 Agent 工作负载设计的专属订阅方案，集成 Hy3 preview 模型，适配 Coding Agent、文档自动化、多步工具调用等工作流，满足开发者对任务完成可靠性与推理成本可控的双重需求。套餐价格请参见 Hy Token Plan 价格。\nToken Plan 企业版专业套餐是面向企业/团队的大模型 API 按月预付费套餐，购买一个积分池，调用模型时，按各模型的 Token 单价从积分池中实时扣减，不同模型单价不同，各个模型单价及抵扣逻辑请参见 专业套餐价格。\nToken Plan 企业版轻享套餐为面向企业及团队的大模型月度预付费 API 订阅产品，购买一个 Token 池，调用模型时，按实际请求的 Token 数从 Token 池中实时扣减，详情请参见 轻享套餐价格。\n各模型详细定价信息请参见 模型价格。\n新人免费额度详情请参见 新人免费体验包。\n上一篇: 新人免费体验包下一篇: 模型价格\n反馈API文档问题，代金券、周边好礼奖不停！",
+      "sha256": "b2de7ffeba7a577be49ffb70ae87c180c4b1452079b1b42128a2e5f65e84e01f"
+    },
     "tencent_hunyuan|free_quota|https://cloud.tencent.com/document/product/1729/97731": {
       "fact": "腾讯混元大模型 混元生文计费概述_腾讯云\n文档中心>腾讯混元大模型>购买指南>混元生文计费概述\n混元生文计费概述\n计费方式\n免费额度\n混元生文价格说明\n计费与结算方式\n计费方式\n腾讯混元大模型提供 API 接入方式，采用后付费日结和预付费的计费模式。\n腾讯混元大模型的开通使用需要先通过 腾讯云企业实名认证 或者 腾讯云个人实名认证。您已通过认证，首次在腾讯云混元大模型单击立即使用时，即获得一定量的免费体验额度。\n免费额度\n首次开通腾讯混元大模型服务后，混元生文将发放一定量级的免费调用额度，供您测试体验。免费调用额度将以一次性的免费资源包的形式发放，并在计费结算时优先扣减。\n免费额度\n共100万 tokens，共享消耗。资源包有效期为1年，自开通服务之日起1年内若免费资源包未使用完，则过期作废。\n100万 tokens。资源包有效期为1年，自开通服务之日起1年内若免费资源包未使用完，则过期作废。\n在账单结算时，系统将按照免费资源包 > 付费资源包 > 按量后付费的顺序进行结算，即免费资源包优先扣除。\n若您欠费或因违规原因停服，将不能继续享受免费额度，只有服务重新开启后才可继续享受免费额度。\n混元生文价格说明\n在免费额度用完后，按如下价格进行后付费计费，每月1 - 3日系统会推送上个月账单并自动完成结算和扣费。\n默认情况下，免费资源包耗尽或到期后不会自动转入后付费，如果您未主动开通后付费，将出现计费异常提示。如需使用后付费模式结算，请前往腾讯混元大模型 控制台 > 设置 > 后付费设置 开通后付费。\n输入：0.5元\n输出：2元\n输入：2.4元\n输出：9.6元\n输入：1.2元\n输出：3.6元\n输入：1元\n输出：3元\n输入：3元\n输出：9元\n输入：3元\n输出：9元\n输入：3元\n输出：9元\n输入：3元\n输出：9元\n输入：0.7元\n输出：0.7元\n输入：100元\n输出：100元\n计费与结算方式\n混元生文结算顺序为：赠送的免费资源包 > 付费资源包 > 后付费。\n按用量（token 数）计费，包括直接调用 API 和在控制台 API Explorer 使用混元生文，调用失败不计费。\n默认情况下，免费资源包和付费资源包耗尽或到期后，不会自动转入后付费。如需使用后付费模式结算，请前往腾讯混元大模型 控制台 > 设置 > 后付费设置 开通后付费。\n用户当月首次使用，累计调用混元生文接口 Hunyuan-role-latest 模型共200万 tokens，则在使用达到100万 tokens 时消耗完免费资源包，剩余100万 tokens 需通过后付费进行结算，区分输入和输出。假设用户使用了80万 tokens 输入，20万 tokens 输出，所需支付的费用计算如下：\n800000 tokens / 1000000 tokens × 2.4元/每百万 tokens + 200000 tokens / 1000000 tokens × 9.6元/每百万 tokens = 3.84（元）\n上一篇: 应用场景下一篇: 混元生图计费概述\n反馈API文档问题，代金券、周边好礼奖不停！",
       "sha256": "2704d9b200fac50494d490a57c9fe63b5e61d5616ebe193d523d45ca0af5023f"
@@ -1165,6 +1206,14 @@
       "fact": "模型价格",
       "sha256": "192f30d08066497ab720534677041f94161f4a8d5b9967e5c0898633ba86363e"
     },
+    "volcengine_doubao|free_quota|https://docs.volcengine.com/docs/ark/free-inference-quota?lang=zh": {
+      "fact": "免费推理额度 - 火山方舟 - 火山引擎\n免费推理额度\n模型服务计费说明\n联网内容插件产品计费\n豆包助手计费\n知识库计费\nSeedance 计费\n火山方舟热门活动免费推理额度\n免费推理额度\n免费推理额度\n方舟为新用户提供免费推理试用额度，便于新用户 0 成本学习以及尝试将模型推理能力与业务相结合。您只需要注册火山引擎，即可获得一定额度的免费调用模型推理服务的次数。​\n免费额度仅适用于抵扣按 token 后付费产生的在线推理费用，不能抵扣使用各类插件、知识库等产生的费用。​\n免费额度无法抵扣 批量推理 调用产生的 token。​\n免费额度可以抵扣使用上下文缓存命中缓存的 token、未命中缓存的 token、输出产生的 token，但是无法抵扣缓存上下文产生的存储费用。​\n上下文缓存计费请参见 上下文缓存计费。​\n免费推理额度，不同模型分别计算，主账号下共享。​\n举例说明：主账号如果有 A、B 2 个子账号调用模型推理服务，分别使用模型 1、模型 2 推理额度（k token）为 300、100，300、200 。模型 1、模型 2 的免费推理额度均为 500。则主账号下的免费额度剩余：​\n模型额度剩余如下：​\n免费推理额度，基础模型和精调后模型共享。​\n举例说明：假设模型 1 的免费推理额度为 500，则模型 1 和基于模型 1 精调后的模型，共享 500 的额度。​\n查询额度​\n您可以通过下面渠道查询到各个模型的免费额度。​\n开通管理：登录主账号，可以在控制台实时查询账号下免费额度及抵扣情况。​\n消耗额度​\n免费额度耗尽，调用将会失败，需要继续使用，需要进行实名认证并手动开通对应的模型推理服务，开通方式请见 开通管理。​\n平台推出了安心体验模式，保障您既能免费体验模型推理服务，又避免产生费用。​\n可开启对象：未开通过模型服务，且未开启过或已关闭过安心体验模式的账号（包括实名认证通过的个人账号和企业账号）可开启。​\n工作机制：在安心体验模式下，调用推理 API 时仅消耗平台赠送的免费额度，接近免费额度后服务将不可使用，避免产生额外费用。​\n「免费在线推理资源包（即免费推理额度）」抵扣优先级高于「协作奖励计划资源包」。​",
+      "sha256": "308f5179ae72fbf71ec50b8c161ecaff3376b2b3848040139aee85711a3190c5"
+    },
+    "volcengine_doubao|free_quota|https://docs.volcengine.com/docs/ark/free-tokens-only-mode?lang=zh": {
+      "fact": "免费推理额度\n模型服务计费说明\n联网内容插件产品计费\n豆包助手计费\n知识库计费\nSeedance 计费\n安心体验模式是火山方舟平台为您提供的体验模式，可以保障您免费体验模型推理服务，又不产生费用。在安心体验模式下，您调用推理 API 时仅消耗平台赠送的 50w token 免费额度，接近免费额度后服务将暂停，避免产生额外费用。​\n免费额度仅适用于抵扣模型推理消耗的 token（50w 免费 token），不能抵扣使用各类插件、知识库等产生的费用。因此，即使您开启安心体验模式，如果使用了联网插件、知识库等内容，这部分费用是无法抵扣的。​\n安心体验模式开启时：调用模型在线推理时仅消耗免费额度，超出免费额度时服务将自动暂停。​\n安心体验模式关闭时：调用模型在线推理时优先消耗免费额度，超出免费额度后按实际 Token 消耗计费​\n对象：未开通过模型服务，且未开启或未关闭过安心体验模式的账号（包括实名认证通过的个人账号和企业账号）可开启。​\n进入开通管理页面，在模型列表中可查看对应模型是否处于安心体验模式下（“免费推理额度”列会有“安心体验”图标）​\n账号处于安心体验模式下时，模型消耗完平台赠送的 50w token 免费推理额度时对应模型服务将自动暂停（“状态”列会有“服务暂停”图标），如需继续使用请关闭安心体验模式​\n安心体验模式下，超出免费额度时服务将自动暂停，API 调用返回错误码及信息如下：​\nA：当平台赠送的 50w token 用尽时，服务将自动暂停，您可在开通管理页面的模型列表中查看详情。​\nA：由于安心体验模式仅针对新用户体验免费额度，在关闭后无法重新开启，请谨慎操作。​\nQ：免费额度用尽后，如何继续使用服务？​\nA：您可以前往开通管理页面关闭安心体验模式，之后超出免费额度的部分将按实际 Token 消耗计费。​\nQ：为什么开通管理的模型列表中显示模型免费推理额度还有余量，但是服务已经被暂停了？​\nA：如您开启了安心体验模式，模型服务会在您实际消耗完平台赠送的 50w token 免费推理额度时暂停，而开通管理页面“免费推理额度”为账号下对应模型免费资源包总量，且费用中心的数据更新时间与实际调用会存在小时级延迟；因此，安心体验模式下是否用完了免费额度请以 API 返回信息和模型列表的状态为准​\nA：安心体验模式是针对未开通过模型服务的新用户更方便体验免费额度设计的，在开通任一模型服务、且开通模型服务时未选择开启安心体验模式后，将不满足账户开启安心体验模式的条件​",
+      "sha256": "169768262acce9f4cefb2b9282b458c64f61499095a73001a7e12ee18666989f"
+    },
     "volcengine_doubao|pricing|https://docs.volcengine.com/docs/ark/product-overview?lang=zh": {
       "fact": "模型价格\n720P 70 元/M token​\n1080P 77 元/M token​\n4K 31 元/M token​\n非音频输入 3 元/M token​\n音频输入 45 元/M token​\n缓存命中（非音频）0.15 元/M token​\n缓存命中（音频）2.25 元/M token​\n输出 15 元/M token​\n输入图 0.05 元/张​\n输出图 0.13 元/张​\n图层输出 按张计费​",
       "sha256": "99aa812d49f3b6d426a68911795bdca5bad230b291bb5b3cd8b799403f8ce6b1"
@@ -1176,6 +1225,10 @@
     "xai_grok|free_quota|https://docs.x.ai/developers/quickstart": {
       "fact": "Rate Limits\nRate Limits",
       "sha256": "b49d3cc7d515d8e20afb0ffa94ce00815bcb9917007f72d49d31dfcae2506b64"
+    },
+    "xai_grok|free_quota|https://grok.com/help/account-and-billing/pricing": {
+      "fact": "Free\n$8/mo\n$30/mo\n$100/mo\n$200/mo\n$30, $100, or $200 per seat/mo\nAnnual billing is $80/yr for Plus, $300/yr for Premium, $1,000/yr for Super, and $2,000/yr for Ultra. Prices exclude tax.\nFree\nFree\n$20/mo\n$60/mo\n$200/mo\n$40/user/mo\n$120/user/mo\nLegacy plans include two monthly usage pools, Grok Build Models and Other Models, and use on-demand usage for extra requests. See Legacy Grok Build plans for the full comparison and Grok Build Start for the India plan.\nAuto balances intelligence, cost, and reliability through Grok Build Router. Cost mode (classic Auto) bills as a Grok Build-model request and draws from your weekly pool whatever model serves it. On Teams and Enterprise with Grok Build Router on, Balance and Intelligence bill at the routed model's list price: for example, if your request is routed to Opus 5, you are billed at Opus 5 pricing for that request as third-party usage paid from prepaid credit, plus the Grok Build Token Rate. A Balance or Intelligence route to a third-party model does not add that rate when its cache-read price is strictly below $0.10 per million tokens across every pricing tier. Cost mode does not add it either. Individual plans have Cost mode only. See Auto modes for current rates.\nWhat's included in the Free plan?\nFree gives you access to Grok Build's core features with limited usage. You can use Agent, Chat, and Tab completions with Grok Build models (Grok and Composer), along with standard X. The legacy Hobby plan works the same way for Grok Build.\nCan I switch between monthly and yearly billing?\nOn The X Subscription, choose monthly or annual when you change plans at grok.com/dashboard/billing.\nTo switch to monthly:\nWhat's included in the Free plan?\nCan I switch between monthly and yearly billing?\nChat, search, reason, and create — in one place. Free to try on the web, iOS and Android.",
+      "sha256": "9725f72c2df618a9877b626fcb1f077551066ba677934c816b35b67fc766e2e3"
     },
     "xai_grok|pricing|https://docs.grok.com/developers/pricing": {
       "fact": "$2.00\n$0.50\n$6.00\n$4.00\n$1.00\n$12.00\n$2.00\n$0.50\n$6.00\n$4.00\n$1.00\n$12.00\n$2.00\n$0.30\n$6.00\n$4.00\n$0.60\n$12.00\n$1.25\n$0.20\n$2.50\n$2.50\n$0.40\n$5.00\n$2.00\n$0.50\n$6.00\n$4.00\n$1.00\n$12.00\n$2.00\n$0.50\n$6.00\n$4.00\n$1.00\n$12.00\n$2.00\n$0.30\n$6.00\n$4.00\n$0.60\n$12.00\n$1.25\n$0.20\n$2.50\n$2.50\n$0.40\n$5.00\n$0.01 / img\n$0.04 / img\n$0.05 / img\n$0.06 / img\n$0.06 / img\n$0.07 / img\n$0.08 / img\n$0.002 / img\n$0.02 / img\n$0.02 / img\n$0.01 / img\n$0.08 / sec\n$0.14 / sec\n$0.25 / sec\n$0.01 / sec, $0.002 / img\n$0.05 / sec\n$0.07 / sec\n$0.01 / img\n$0.02 / sec\n$0.03 / sec\n$0.14 / sec\n$0.01 / img\n$0.04 / img\n$0.05 / img\n$0.06 / img\n$0.06 / img\n$0.07 / img\n$0.08 / img\n$0.002 / img\n$0.02 / img\n$0.02 / img\n$0.01 / img\n$0.08 / sec\n$0.14 / sec\n$0.25 / sec\n$0.01 / sec$0.002 / img\n$0.05 / sec\n$0.07 / sec\n$0.01 / img\n$0.02 / sec\n$0.03 / sec\n$0.14 / sec\n$0.08 / min ($4.80 / hr)$0.004 / text input\n$0.08 / min ($4.80 / hr)$0.004 / text input\n$0.10 / hr (REST), $0.20 / hr (Streaming)\n$15.00 / 1M chars\n$5 / 1k calls\n$5 / 1k posts$10 / 1k profiles\n$5 / 1k calls\n$5 / 1k calls\n$2.50 / 1k calls\nWeb Search$5 / 1k calls\nX Search$5 / 1k posts$10 / 1k profiles\nCode Execution$5 / 1k calls\nFile Attachments$5 / 1k calls\nCollections Search$2.50 / 1k calls\nRate limits\nRequests don't count towards rate limits\nGrok 4.7 Fast is the same Grok 4.7 model served on faster infrastructure. It costs 2x the standard token rates, or 1.5x for long-context requests. It's available only in Grok Build, and is billed through your plan there. It is not available on the public Grok API, and Grok Build's free tier does not include it.\n$4.00 / 1M\n$1.00 / 1M\n$12.00 / 1M\n$6.00 / 1M\n$1.50 / 1M\n$18.00 / 1M\nFor grok-4.7 this is $2.20 / $0.55 / $6.60 per 1M tokens (input / cached input / output) below 200k prompt tokens, and $4.40 / $1.10 / $13.20 from 200k. The 1.1x multiplier applies to input, output, and cached input tokens, including long-context rates. Prompt caching discounts are applied before the multiplier. See the Regional Endpoints documentation for the scope of the US processing and storage guarantee.\n$0.025 / GiB / day\n$0.10 / GiB / day\n$0.20 / GiB downloaded\n$0.20 / GiB downloaded\nFor violations that are caught before generation in the Responses API, we will charge a $0.05 usage guideline violation fee per request.",

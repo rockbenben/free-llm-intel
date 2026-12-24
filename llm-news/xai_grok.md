@@ -1,6 +1,6 @@
 # xAI Grok 文章归档
 
-> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2026-12-24**（标题自动汉化、附发布日期与原文链接）。
+> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2026-12-25**（标题自动汉化、附发布日期与原文链接）。
 > 厂商：xAI Grok（`xai_grok`） ｜ [返回订阅源总览](../llm-news-feeds.md)
 
 ## 订阅入口
@@ -59,8 +59,8 @@
 47. [带参考的 Imagine Video 1.5](https://grok.com/news/grok-imagine-video-1-5-references)（2026-07-31） <!--orig:Imagine Video 1.5 with References--> <!--url:https://x.ai/news/grok-imagine-video-1-5-references-->
 48. [隆重推出 Grok Voice Think Fast 2.0](https://x.ai/news#d-2026-07-31-18)（2026-07-31）
 49. [介绍 Grok Voice Think Fast 2.0](https://spacexsi.com/news/grok-voice-think-fast-2)（2026-07-29） <!--orig:Introducing Grok Voice 2.0--> <!--url:https://x.ai/news/grok-voice-think-fast-2-->
-50. [介绍 Build Mode](https://grok.com/news/grok-build-mode)（2026-07-28） <!--orig:Introducing Build Mode--> <!--url:https://x.ai/news/grok-build-mode-->
-51. [GitHub Copilot 中的 Grok 4.5](https://spacexsi.com/news/grok-github-copilot)（2026-07-28） <!--orig:Grok 4.5 in GitHub Copilot--> <!--url:https://x.ai/news/grok-github-copilot-->
+50. [GitHub Copilot 中的 Grok 4.5](https://spacexsi.com/news/grok-github-copilot)（2026-07-28） <!--orig:Grok 4.5 in GitHub Copilot--> <!--url:https://x.ai/news/grok-github-copilot-->
+51. [介绍 Build Mode](https://grok.com/news/grok-build-mode)（2026-07-28） <!--orig:Introducing Build Mode--> <!--url:https://x.ai/news/grok-build-mode-->
 52. [Grok 进入 Google Workspace](https://grok.com/news/introducing-google-workspace-addon)（2026-07-24） <!--orig:Grok in Google Workspace--> <!--url:https://x.ai/news/introducing-google-workspace-addon-->
 53. [Grok Build 中的 Workflows](https://grok.com/news/workflows)（2026-07-23） <!--orig:Workflows in Grok Build--> <!--url:https://x.ai/news/workflows-->
 54. [把 Grok 4.5 带到 iOS、Android、网页和 X](https://grok.com/news/grok-4-5-everywhere)（2026-07-22） <!--orig:Bringing Grok 4.5 to iOS, Android, Web, and X--> <!--url:https://x.ai/news/grok-4-5-everywhere-->
@@ -106,8 +106,8 @@
 94. [Grok 想象 API](https://grok.com/news/grok-imagine-api)（2026-01-28） <!--orig:Grok Imagine API--> <!--url:https://x.ai/news/grok-imagine-api-->
 95. [xAI 完成 200 亿美元 E 轮融资](https://spacexsi.com/news/series-e)（2026-01-06） <!--orig:xAI Raises $20B Series E--> <!--url:https://x.ai/news/series-e-->
 96. [介绍 Grok Business 与 Grok Enterprise](https://grok.com/news/grok-business)（2025-12-30） <!--orig:Introducing Grok Business and Grok Enterprise--> <!--url:https://x.ai/news/grok-business-->
-97. [Grok 集合 API](https://grok.com/news/grok-collections-api)（2025-12-22） <!--orig:Grok Collections API--> <!--url:https://x.ai/news/grok-collections-api-->
-98. [以 AI 支持 DOW 的使命](https://spacexsi.com/news/us-gov-dept-of-war)（2025-12-22） <!--orig:Supporting the DOW's mission with AI--> <!--url:https://x.ai/news/us-gov-dept-of-war-->
+97. [以 AI 支持 DOW 的使命](https://spacexsi.com/news/us-gov-dept-of-war)（2025-12-22） <!--orig:Supporting the DOW's mission with AI--> <!--url:https://x.ai/news/us-gov-dept-of-war-->
+98. [Grok 集合 API](https://grok.com/news/grok-collections-api)（2025-12-22） <!--orig:Grok Collections API--> <!--url:https://x.ai/news/grok-collections-api-->
 99. [通过人工智能支持 DOW 的使命](https://x.ai/news#d-2025-12-22-60)（2025-12-22）
 100. [Grok 语音代理 API](https://grok.com/news/grok-voice-agent-api)（2025-12-17） <!--orig:Grok Voice Agent API--> <!--url:https://x.ai/news/grok-voice-agent-api-->
 101. [xAI 和萨尔瓦多开创了世界上第一个全国性人工智能教育计划](https://x.ai/news#d-2025-12-17-62)（2025-12-17）
@@ -121,7 +121,7 @@
 109. [推出 Grok Code Fast 1](https://spacexsi.com/news/grok-code-fast-1)（2025-08-28） <!--orig:Grok Code Fast 1--> <!--url:https://x.ai/news/grok-code-fast-1-->
 110. [宣布为政府提供 xAI](https://x.ai/news#d-2025-08-28-69)（2025-08-28）
 111. [宣布 xAI for Government](https://spacexsi.com/news/government)（2025-07-14） <!--orig:Announcing xAI for Government--> <!--url:https://x.ai/news/government-->
-112. [Grok 4](https://spacexsi.com/news/grok-4)（2025-07-09） <!--orig:Grok 4-->
+112. [Grok 4](https://spacexsi.com/news/grok-4)（2025-07-09）
 113. [Grok 3 Beta——推理智能体的时代](https://x.ai/news#d-2025-07-09-70)（2025-07-09）
 114. [Grok 3 Beta — 推理智能体时代](https://spacexsi.com/news/grok-3)（2025-02-19） <!--orig:Grok 3 Beta — The Age of Reasoning Agents--> <!--url:https://x.ai/news/grok-3-->
 115. [xAI 完成 60 亿美元 C 轮融资](https://spacexsi.com/news/series-c)（2024-12-23） <!--orig:xAI raises $6B Series C--> <!--url:https://x.ai/news/series-c-->
