@@ -9,7 +9,7 @@
 
 ## 全部文章（共 74 篇，按日期倒序；无日期条目列于最后）
 
-1. [Cohere 与 Aleph Alpha 完成业务合并，打造全球主权 AI 强国](https://cohere.com/blog/cohere-and-aleph-alpha-complete-business-combination)（2026-12-23） <!--orig:Cohere and Aleph Alpha complete business combination, creating a global sovereign AI powerhouse-->
+1. [Cohere 与 Aleph Alpha 完成业务合并，打造全球领先的主权 AI 企业](https://cohere.com/blog/cohere-and-aleph-alpha-complete-business-combination)（2026-12-23） <!--orig:Cohere and Aleph Alpha complete business combination, creating a global sovereign AI powerhouse-->
 2. [从 AI 智能体到人的自主性：2027 年值得关注的四大趋势](https://cohere.com/blog/from-ai-agents-to-human-agency)（2026-12-22） <!--orig:From AI agents to human agency: four trends to watch in 2027-->
 3. [推出 North Code：为企业管控打造的主权 AI 编码平台](https://cohere.com/blog/introducing-north-code)（2026-12-17） <!--orig:Introducing North Code: The sovereign AI coding platform, built for enterprise control-->
 4. [AI 如何放大我们独特之处](https://cohere.com/blog/how-ai-amplifies-what-makes-us-unique)（2026-12-17） <!--orig:How AI amplifies what makes us unique-->

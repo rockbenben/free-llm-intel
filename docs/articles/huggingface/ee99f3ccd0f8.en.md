@@ -5,27 +5,15 @@ original_title: Prefill and Decode for Concurrent Requests
 url: https://huggingface.co/blog/tngtech/llm-performance-prefill-decode-concurrent-requests
 date: 2025-04-16
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 5712236985b4
+body_sha: 9ea2d1d13b34
 ---
 
-# Prefill and Decode for Concurrent Requests - Optimizing LLM Performance
-
-Team
-
-Article
-
-					April 16, 2025
-
-
-
-
-
-
-
 Handling load from multiple users in parallel is crucial for the performance of LLM applications. In the [previous part](https://huggingface.co/blog/tngtech/llm-performance-request-queueing) of our series on LLM performance, we discussed queueing strategies for the prioritization of different users. In this second part, we will now focus on the concurrent processing of requests, and how it impacts relevant metrics such as latency and throughput as well as GPU resource utilization.
+
+![](https://cdn-uploads.huggingface.co/production/uploads/65263bfb3177c2a794997821/OiBhSOlKQCI2LCAJkZWa1.png)
 
 At TNG, we are self-hosting numerous Large Language Models on our cluster of 24 H100 GPUs. It supports 50 different applications, handles over 5,000 inferences per hour, and generates more than ten million tokens every day.
 
@@ -39,27 +27,17 @@ In LLMs with attention mechanisms, computing a new token requires calculating *k
 
 In the prefill phase, the calculations for all input tokens can be executed in parallel, while in the decode phase, no parallelization is possible on the level of individual requests.
 
-prefill:
+![](https://cdn-uploads.huggingface.co/production/uploads/65263bfb3177c2a794997821/BGKtYLqM1X9o72oc9NW8Y.png)
 
-parallel processing of prompt tokens,
-
-decode:
-
-sequential processing of single output tokens.
+*prefill:* parallel processing of prompt tokens, *decode:* sequential processing of single output tokens.
 
 #### Metrics
 
 The difference between the prefill and decode phases is also reflected in two key metrics for text generation: *Time to first token* and *time per output token*. The ***time to first token*** is given by the latency of the prefill phase, while the ***time per output token*** is the latency of a single decode step. Even though the prefill phase also generates only a single token, it takes much longer than a single decode step, because all input tokens need to be processed. On the other hand, the prefill phase is much faster with respect to the number of input tokens than a decode phase for the same number of output tokens (this difference is the reason why commercial LLM APIs charge input tokens at a much lower rate than ouput tokens).
 
-By tracking the arrival time of requests in the inference backend and the generation time of each token in a streamed output, we can measure the prefill time (as
+![](https://cdn-uploads.huggingface.co/production/uploads/65263bfb3177c2a794997821/PEpmVaeAgdWjpYeCqhQ4E.png)
 
-time to first token
-
-) and the time for each decode step (a.k.a.
-
-time per output token
-
-).
+By tracking the arrival time of requests in the inference backend and the generation time of each token in a streamed output, we can measure the prefill time (as *time to first token*) and the time for each decode step (a.k.a. *time per output token*).
 
 Both latencies are relevant metrics for interactive applications like a chat bot. If users have to wait for more than 5 seconds before they see a response, they might think that the application is broken and leave. Similarly, if the text generation is as slow as 1 token per second, they would not be patient enough to wait until it is finished. Typical latency targets for interactive applications are 100-300ms per output token (i.e. a token generation speed of 3-10 tokens per second, at least as fast as reading speed, which ideally allows for skimming the output text as it is being generated), and a *time to first token* of 3 seconds or less. Both of these latency targets can be quite challenging to achieve, depending on the model size, hardware, prompt length, and concurrent load.
 
@@ -72,6 +50,8 @@ As we will see in a later section, there generally is a trade-off between maximi
 Because of the parallelized calculation for all input tokens, the prefill phase is very GPU compute-intensive. In contrast, the decode step for an individual output token utilizes very little computational power; here, the speed is typically limited by the GPU memory bandwidth, i.e. how quickly model weights and activations (including *key* and *value* vectors) can be loaded from and accessed within the GPU memory.
 
 In general, token throughput can be increased until the GPU utilization (w.r.t. computational power) is saturated. In the prefill phase, a single request with a long prompt can already achieve maximum GPU utilization. In the decode phase, the **GPU utilization can be increased by batch processing** of multiple requests. As a consequence, when you plot the token throughput as a function of the number of concurrent requests, you see an almost linear increase in throughput at low concurrency, because this memory-bound regime benefits from larger batch sizes. Once the GPU utilization saturates and the compute-bound regime is entered, the throughput remains invariant to an increase in concurrency.
+
+![](https://cdn-uploads.huggingface.co/production/uploads/65263bfb3177c2a794997821/JcjzJAQvrwIEqSBJ0abfu.png)
 
 Total throughput increases with increasing concurrency until GPU compute power saturates. At low concurrency, throughput is limited by memory bandwidth. Shorter prompts mean lower compute utilization during prefill, thus saturation at higher request rates. (Numbers were measured for vLLM with Llama-3.1-8B on an H100 GPU, at 3000/1500 input tokens and 100 output tokens.)
 
@@ -87,6 +67,8 @@ The most naive form of batching is called **static batching**. (1) You start wit
 
 All requests start their prefill phase at the same time. Since prefill is just a single, but heavily parallelized, GPU operation (think of it as a very large matrix multiplication), the prefill phases of all concurrent requests are completed at the same time. Then, all decode phases start simultaneously. Requests with fewer output tokens would finish earlier, but because of the static batching the next waiting request can only start once the longest batched request has been completed.
 
+![](https://cdn-uploads.huggingface.co/production/uploads/65263bfb3177c2a794997821/ojRVAE65NV12cHYb2OXQm.png)
+
 With static batching, new requests have to wait until all requests of batch 1 have finished before being assembled and processed in batch 2. This may lead to a significant waste of time and resources.
 
 **Static batching optimizes the *time per output token***, since the decode phase is uninterrupted. The drawback is a very inefficient resource utilization. Since a single, long prompt can already saturate the compute power during prefill, handling multiple prefills in parallel does not yield a speed-up and will certainly max out GPU utilization. In contrast, the GPU will likely be underutilized during the decode phase, since even a large number of concurrent decodes is not as compute-intensive as the prefill for a long prompt.
@@ -99,11 +81,15 @@ In an attempt to reduce the waiting time of requests, inference engines such as 
 
 In the following measurement you can see the effect of continuous batching with a prefill-first strategy.
 
+![](https://cdn-uploads.huggingface.co/production/uploads/65263bfb3177c2a794997821/sNrE98pgib-_yBw1b10Nw.png)
+
 The time to first token is minimized because new requests are processed immediately. But during each prefill, only a single decode step can be executed for every concurrent request, despite its otherwise much shorter execution time. Therefore, prefills effectively interrupt other decodes with this strategy.
 
 #### Chunked Prefill
 
 One approach to alleviate the impact of interruptive prefills on running decodes is a *chunked prefill*. Instead of processing the entire prompt in a single prefill step, it can be distributed over multiple chunks. Then there can be as many concurrent decode steps during prefill as there are prefill chunks (as opposed to only a single decode step per concurrent request during the entire prefill). A chunked prefill step will still take longer than an isolated decode step, but for small chunk sizes the user now experiences only a slowing-down of token generation instead of a complete pause; this reduces the average *time per output token*. From the perspective of the interrupting request, a chunked prefill comes with some overhead and takes a bit longer than an isolated, contiguous prefill, so there is a small increase in the *time to first token*. With the chunk size we now have a **tuning knob for prioritizing either the *time to first token* or the *time per output token***. Typical chunk sizes are between 512 and 8192 tokens (the vLLM default was 512 when chunked prefill was first implemented, and was later updated to higher values).
+
+![](https://cdn-uploads.huggingface.co/production/uploads/65263bfb3177c2a794997821/Vvy8THpBXeSvu8CN8z66t.png)
 
 When the prefill is chunked into several steps, concurrent decodes of other requests can produce one output token for every prefill chunk instead of just one output token for the entire prefill phase. While we can't resolve individual prefill chunks in our client-side measurements, their impact is visible in concurrent decodes, which appear chunked into individual dots instead of almost continuous lines.
 
@@ -112,24 +98,3 @@ The biggest advantage of this strategy is, however, that **chunked prefill maxim
 In a standard vLLM deployment and for evenly sized requests, we observed that **chunked prefill increased the total token throughput by +50%**. It is now enabled for every vLLM deployment of self-hosted LLMs at TNG. Overall, chunked prefill is a good default strategy for most use cases. Optimizing the chunk size, however, is quite difficult in environments with unpredictable load patterns (like TNG with its many diverse applications); typically, you stick with the defaults.
 
 Regardless of the exact chunk size configuration, concurrent processing with chunked prefill comes with two challenges that we will address in [the next article](https://huggingface.co/blog/tngtech/llm-performance-blocked-by-long-prompts).
-
-### Community
-
-p81sunshine
-
-Jul 28, 2025
-
-
-edited Jul 28, 2025
-
-I just wonder how chunked prefill enable sprefill and decode request be processed in a single batch.
-
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/1674320327203-noauth.png)](https://huggingface.co/nitishpandey04)
-- [![](https://huggingface.co/avatars/795a16b28a09cc18da60cd53496ed2d2.svg)](https://huggingface.co/BM-TNG)
-
-
-nitishpandey04
-
-Sep 29, 2025
-
-yup

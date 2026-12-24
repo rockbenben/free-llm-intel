@@ -5,25 +5,11 @@ original_title: Terminally online Mistral Vibe.
 url: https://mistral.ai/news/mistral-vibe-2-0
 date: 2026-01-27
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 0371f25dcc63
+body_sha: 646fbdd75647
 ---
-
-Product
-
-# Terminally online Mistral Vibe.
-
-January 27, 2026
-
-By Mistral AI
-
-
-3 min read
-
-
-
 
 Today, we're releasing Mistral Vibe 2.0—a major upgrade to our terminal-native coding agent, powered by the state-of-the-art Devstral 2 model family. Build custom subagents, clarify before you execute, load skills with slash commands, and configure your own workflows to match how you work.
 
@@ -38,17 +24,27 @@ Mistral Vibe is now available on the Le Chat Pro and Team plans—with pay-as-yo
 - Devstral 2 moves to paid API access: Free on the Experiment plan in Mistral Studio.
 - Enterprise services: fine-tuning, reinforcement learning, and code modernization.
 
+[Watch the original video on YouTube](https://www.youtube.com/watch?v=vgwe2jNPmEo)
+
 ## What's new in Vibe.
 
 Mistral Vibe already gives you terminal-native code automation with natural language commands, multi-file orchestration, smart references, and full codebase context. With 2.0, we're adding the controls to make it yours.
 
 Custom subagents: Build specialized agents for targeted tasks—deploy scripts, PR reviews, test generation—and invoke them on demand.
 
+[Watch the original video on YouTube](https://www.youtube.com/watch?v=Nf2y_guxIJM)
+
 Multi-choice clarifications: Vibe asks before it acts. When intent is ambiguous, it prompts with options instead of guessing.
+
+[Watch the original video on YouTube](https://www.youtube.com/watch?v=GE0k2rd0jco)
 
 Slash-command skills: Load skills with / —preconfigured workflows for common tasks like deploying, linting, or generating docs.
 
+[Watch the original video on YouTube](https://www.youtube.com/watch?v=QnX80VASw48)
+
 Unified agent modes: Configure custom modes that combine tools, permissions, and behaviors. Switch contexts without switching tools.
+
+[Watch the original video on YouTube](https://www.youtube.com/watch?v=-0kJLh9du4c)
 
 Bug fixes and improvements in the Vibe CLI now ship continuously. No manual updates required.
 
@@ -77,11 +73,11 @@ For teams with advanced needs, we offer fine-tuning on internal languages and DS
 
 1. Install the Vibe CLI in your terminal:
 
-```
+```bash
 curl -LsSf https://mistral.ai/vibe/install.sh | bash
 ```
 
-```
+```bash
 uv tool install mistral-vibe
 ```
 

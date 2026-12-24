@@ -5,12 +5,11 @@ original_title: Introducing Claude Sonnet 5.5 on AWS
 url: https://aws.amazon.com/blogs/machine-learning/introducing-claude-sonnet-5-5-on-aws
 date: 2026-09-28
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 8d7538bbaa64
+body_sha: c3ae664147ab
 ---
-
 
 # Introducing Claude Sonnet 5.5 on AWS
 
@@ -37,6 +36,8 @@ We recently announced the [availability of Opus 5.5](https://aws.amazon.com/blog
 
 To try Sonnet 5.5, open the [Amazon Bedrock console](https://console.aws.amazon.com/bedrock/), go to **Test > Playground**, and select Sonnet 5.5 as the model. From there, you can run a prompt directly against it.
 
+![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/28/Screenshot-2026-09-28-at-1.50.28%E2%80%AFPM.png)
+
 Figure 1: Selecting an Anthropic Claude model in the Amazon Bedrock console Playground
 
 Programmatically, you can call the model with the [Anthropic Messages API](https://docs.aws.amazon.com/bedrock/latest/userguide/model-parameters-anthropic-claude-messages.html) against `bedrock-runtime` through the Anthropic SDK. You can also use the [Invoke](https://docs.aws.amazon.com/bedrock/latest/userguide/inference-api.html) and [Converse](https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html) APIs on `bedrock-runtime` through the [AWS Command Line Interface (AWS CLI)](https://staging.prod.website.marketing.aws.dev/cli/) and [AWS SDK](https://staging.prod.website.marketing.aws.dev/developer/tools/).
@@ -45,11 +46,11 @@ Programmatically, you can call the model with the [Anthropic Messages API](https
 
 You must have the following prerequisites:
 
-- Active AWS account with Amazon Bedrock access.
-- AWS CLI installed and configured.
-- Python 3.10+.
-- Boto3 installed: `pip install boto3`.
-- AWS Identity and Access Management (IAM) permissions: `bedrock:InvokeModel`, `bedrock:InvokeModelWithResponseStream`.
+1. Active AWS account with Amazon Bedrock access.
+2. AWS CLI installed and configured.
+3. Python 3.10+.
+4. Boto3 installed: `pip install boto3`.
+5. AWS Identity and Access Management (IAM) permissions: `bedrock:InvokeModel`, `bedrock:InvokeModelWithResponseStream`.
 
 Here’s a quick example using the AWS SDK for Python (Boto3) with the InvokeModel API:
 
@@ -97,3 +98,8 @@ See the [Amazon Bedrock documentation](https://docs.aws.amazon.com/bedrock/lates
 Give Claude Sonnet 5.5 a try in the [Amazon Bedrock console](https://console.aws.amazon.com/bedrock), in [Claude Platform on AWS](https://console.aws.amazon.com/claude-platform/), or explore the [Getting Started notebooks](https://github.com/aws-samples/anthropic-on-aws/tree/main/notebooks) on GitHub.
 
 ## About the authors
+
+- Dani Mitchell
+- Alfredo Castillo
+- Aamna Najmi
+- Sofian Hamiti

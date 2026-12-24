@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Enhanced performance for Amazon Bedrock Custom Model Import
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/enhanced-performance-for-amazon-bedrock-custom-model-import
 date: 2025-11-26
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 0eea89b29a81
+body_sha: 5a2e6b2935ec
 ---
 
 # Enhanced performance for Amazon Bedrock Custom Model Import
@@ -39,9 +39,9 @@ We tested performance across different model sizes and workload patterns. The be
 
 With a compilation caching architecture, performance improves because the system no longer repeats computational work at startup. When the first instance of a model starts, the inference engine performs several computationally intensive operations:
 
-- **Computational Graph Optimization**: The engine analyzes the model’s neural network architecture and generates an optimized execution plan tailored to the target hardware. This includes operator fusion, memory layout optimization, and identifying opportunities for parallel execution.
-- **Kernel Compilation**: GPU kernels are compiled and optimized for the specific model configuration, batch size, and sequence length. This compilation process generates highly optimized CUDA code that maximizes GPU utilization.
-- **Memory Planning**: The engine determines optimal memory allocation strategies, including tensor placement and buffer reuse patterns that minimize memory fragmentation and data movement.
+1. **Computational Graph Optimization**: The engine analyzes the model’s neural network architecture and generates an optimized execution plan tailored to the target hardware. This includes operator fusion, memory layout optimization, and identifying opportunities for parallel execution.
+2. **Kernel Compilation**: GPU kernels are compiled and optimized for the specific model configuration, batch size, and sequence length. This compilation process generates highly optimized CUDA code that maximizes GPU utilization.
+3. **Memory Planning**: The engine determines optimal memory allocation strategies, including tensor placement and buffer reuse patterns that minimize memory fragmentation and data movement.
 
 Previously, each new model instance repeated these operations independently, consuming significant initialization time. With compilation caching, the first instance generates these artifacts and helps store them securely. Subsequent instances retrieve and reuse these pre-compiled artifacts, bypassing the compilation phase entirely. The system uses a configuration-based identifier (incorporating model architecture, batch size, context length, and hardware specifications) to make sure cached artifacts match exactly with instance requirements, maintaining correctness while facilitating consistent optimized performance across the instances. The system includes checksum verification to detect corrupted cache files. If verification fails, the system automatically falls back to full compilation, facilitating reliability while maintaining the performance benefits when cache is available.
 
@@ -108,23 +108,23 @@ The following table shows the full benchmarking metrics for Llama-3.1-8B-Instruc
 | Container | Concurrency | TTFT_P50_sec | TTFT_P99_sec | E2E_P50_sec | E2E_P99_sec | OTPS_P50 | OTPS_P99 | Throughput_tokens_sec | RPS |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | **Old** | 1 | 113.54 | 253.24 | 4892.57 | 5015.59 | 105.67 | 41.99 | 101.81 | 0.2 |
-| 2 | 112.41 | 288.53 | 5044.94 | 5242.21 | 102.05 | 41.14 | 196.02 | 0.39 |  |
-| 4 | 211.84 | 359.12 | 5263.9 | 5412.86 | 98.07 | 39.75 | 377.78 | 0.76 |  |
-| 8 | 319.95 | 509.61 | 5666.83 | 5905.78 | 93.87 | 38.63 | 701.95 | 1.4 |  |
-| 16 | 558.5 | 694.03 | 6424.99 | 6816.19 | 85.65 | 35.75 | 1235.08 | 2.47 |  |
-| 32 | 1032.31 | 1282.82 | 8055.76 | 8486.76 | 71.96 | 30.77 | 1967.64 | 3.94 |  |
+| **Old** | 2 | 112.41 | 288.53 | 5044.94 | 5242.21 | 102.05 | 41.14 | 196.02 | 0.39 |
+| **Old** | 4 | 211.84 | 359.12 | 5263.9 | 5412.86 | 98.07 | 39.75 | 377.78 | 0.76 |
+| **Old** | 8 | 319.95 | 509.61 | 5666.83 | 5905.78 | 93.87 | 38.63 | 701.95 | 1.4 |
+| **Old** | 16 | 558.5 | 694.03 | 6424.99 | 6816.19 | 85.65 | 35.75 | 1235.08 | 2.47 |
+| **Old** | 32 | 1032.31 | 1282.82 | 8055.76 | 8486.76 | 71.96 | 30.77 | 1967.64 | 3.94 |
 | **New** | 1 | 93.5 | 255.85 | 4550.11 | 4763.6 | 109.54 | 42.99 | 108.8 | 0.22 |
-| 2 | 83.27 | 215.43 | 4670.78 | 4813.82 | 108.48 | 41.38 | 212.4 | 0.43 |  |
-| 4 | 82.05 | 207.42 | 4731.98 | 4848.53 | 107.91 | 43.76 | 419.6 | 0.84 |  |
-| 8 | 88.08 | 332.42 | 4938.4 | 5176.46 | 103.44 | 39.03 | 786.99 | 1.61 |  |
-| 16 | 89.75 | 287.81 | 5270.84 | 5449.96 | 96.31 | 43.92 | 1489.01 | 3.02 |  |
-| 32 | 105.04 | 242.07 | 6057.48 | 6212.99 | 84.62 | 16.2 | 2557.93 | 5.2 |  |
+| **New** | 2 | 83.27 | 215.43 | 4670.78 | 4813.82 | 108.48 | 41.38 | 212.4 | 0.43 |
+| **New** | 4 | 82.05 | 207.42 | 4731.98 | 4848.53 | 107.91 | 43.76 | 419.6 | 0.84 |
+| **New** | 8 | 88.08 | 332.42 | 4938.4 | 5176.46 | 103.44 | 39.03 | 786.99 | 1.61 |
+| **New** | 16 | 89.75 | 287.81 | 5270.84 | 5449.96 | 96.31 | 43.92 | 1489.01 | 3.02 |
+| **New** | 32 | 105.04 | 242.07 | 6057.48 | 6212.99 | 84.62 | 16.2 | 2557.93 | 5.2 |
 | **% Improvement** | 1 | -17.65 | 1.03 | -7 | -5.02 | 3.66 | 2.37 | 6.87 | 6.93 |
-| 2 | -25.93 | -25.34 | -7.42 | -8.17 | 6.3 | 0.59 | 8.36 | 8.47 |  |
-| 4 | -61.27 | -42.24 | -10.1 | -10.43 | 10.04 | 10.1 | 11.07 | 10.88 |  |
-| 8 | -72.47 | -34.77 | -12.85 | -12.35 | 10.2 | 1.04 | 12.11 | 14.47 |  |
-| 16 | -83.93 | -58.53 | -17.96 | -20.04 | 12.45 | 22.83 | 20.56 | 22.1 |  |
-| 32 | -89.82 | -81.13 | -24.81 | -26.79 | 17.59 | -47.37 | 30 | 31.93 |  |
+| **% Improvement** | 2 | -25.93 | -25.34 | -7.42 | -8.17 | 6.3 | 0.59 | 8.36 | 8.47 |
+| **% Improvement** | 4 | -61.27 | -42.24 | -10.1 | -10.43 | 10.04 | 10.1 | 11.07 | 10.88 |
+| **% Improvement** | 8 | -72.47 | -34.77 | -12.85 | -12.35 | 10.2 | 1.04 | 12.11 | 14.47 |
+| **% Improvement** | 16 | -83.93 | -58.53 | -17.96 | -20.04 | 12.45 | 22.83 | 20.56 | 22.1 |
+| **% Improvement** | 32 | -89.82 | -81.13 | -24.81 | -26.79 | 17.59 | -47.37 | 30 | 31.93 |
 
 The following table shows the full benchmarking metrics for Llama-3.1-8B-Instruct, single model copy, I/O tokens of 1000/250 respectively. Times are in milliseconds and RPS stands for requests per second.
 
@@ -133,69 +133,69 @@ The following table shows the full benchmarking metrics for granite-20B-code-bas
 | Container | Concurrency | TTFT_P50_sec | TTFT_P99_sec | E2E_P50_sec | E2E_P99_sec | OTPS_P50 | OTPS_P99 | Throughput_tokens_sec | RPS |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | **Old** | 1 | 135.27 | 213.6 | 2526.95 | 2591.58 | 106.12 | 36.84 | 98.43 | 0.39 |
-| 2 | 187.01 | 307.35 | 2633.8 | 2795.73 | 102.24 | 37.81 | 189.18 | 0.76 |  |
-| 4 | 187.41 | 284.01 | 2714.32 | 2917.68 | 99.48 | 35.73 | 366.71 | 1.47 |  |
-| 8 | 276.33 | 430.2 | 2944.84 | 3080.28 | 94.49 | 36.38 | 674.93 | 2.7 |  |
-| 16 | 508.86 | 729.68 | 3406.78 | 3647.68 | 86.9 | 35.47 | 1164.12 | 4.66 |  |
-| 32 | 906.54 | 1129.19 | 4385.52 | 4777.26 | 73.92 | 26.92 | 1792.15 | 7.21 |  |
+| **Old** | 2 | 187.01 | 307.35 | 2633.8 | 2795.73 | 102.24 | 37.81 | 189.18 | 0.76 |
+| **Old** | 4 | 187.41 | 284.01 | 2714.32 | 2917.68 | 99.48 | 35.73 | 366.71 | 1.47 |
+| **Old** | 8 | 276.33 | 430.2 | 2944.84 | 3080.28 | 94.49 | 36.38 | 674.93 | 2.7 |
+| **Old** | 16 | 508.86 | 729.68 | 3406.78 | 3647.68 | 86.9 | 35.47 | 1164.12 | 4.66 |
+| **Old** | 32 | 906.54 | 1129.19 | 4385.52 | 4777.26 | 73.92 | 26.92 | 1792.15 | 7.21 |
 | **New** | 1 | 72.45 | 188.21 | 2294.31 | 2442.67 | 109.72 | 41.38 | 108.46 | 0.43 |
-| 2 | 80.74 | 207.28 | 2353.47 | 2525.61 | 108.86 | 43.97 | 198.58 | 0.84 |  |
-| 4 | 91.84 | 222.23 | 2393.76 | 2543.41 | 108.1 | 44.75 | 409.74 | 1.64 |  |
-| 8 | 84.72 | 215.28 | 2493.32 | 2644.12 | 103.93 | 41.34 | 765.04 | 3.14 |  |
-| 16 | 91.28 | 206.43 | 2644.35 | 2754.45 | 98.11 | 36.65 | 1467.22 | 5.95 |  |
-| 32 | 92.26 | 329.83 | 3011.46 | 3243.96 | 85.48 | 36.59 | 2582.78 | 10.4 |  |
+| **New** | 2 | 80.74 | 207.28 | 2353.47 | 2525.61 | 108.86 | 43.97 | 198.58 | 0.84 |
+| **New** | 4 | 91.84 | 222.23 | 2393.76 | 2543.41 | 108.1 | 44.75 | 409.74 | 1.64 |
+| **New** | 8 | 84.72 | 215.28 | 2493.32 | 2644.12 | 103.93 | 41.34 | 765.04 | 3.14 |
+| **New** | 16 | 91.28 | 206.43 | 2644.35 | 2754.45 | 98.11 | 36.65 | 1467.22 | 5.95 |
+| **New** | 32 | 92.26 | 329.83 | 3011.46 | 3243.96 | 85.48 | 36.59 | 2582.78 | 10.4 |
 | **% Improvement** | 1 | -46.44 | -11.88 | -9.21 | -5.75 | 3.39 | 12.32 | 10.19 | 10.19 |
-| 2 | -56.82 | -32.56 | -10.64 | -9.66 | 6.48 | 16.29 | 4.97 | 10.12 |  |
-| 4 | -51 | -21.75 | -11.81 | -12.83 | 8.66 | 25.26 | 11.73 | 11.73 |  |
-| 8 | -69.34 | -49.96 | -15.33 | -14.16 | 9.99 | 13.63 | 13.35 | 16.21 |  |
-| 16 | -82.06 | -71.71 | -22.38 | -24.49 | 12.89 | 3.31 | 26.04 | 27.78 |  |
-| 32 | -89.82 | -70.79 | -31.33 | -32.1 | 15.64 | 35.95 | 44.12 | 44.11 |  |
+| **% Improvement** | 2 | -56.82 | -32.56 | -10.64 | -9.66 | 6.48 | 16.29 | 4.97 | 10.12 |
+| **% Improvement** | 4 | -51 | -21.75 | -11.81 | -12.83 | 8.66 | 25.26 | 11.73 | 11.73 |
+| **% Improvement** | 8 | -69.34 | -49.96 | -15.33 | -14.16 | 9.99 | 13.63 | 13.35 | 16.21 |
+| **% Improvement** | 16 | -82.06 | -71.71 | -22.38 | -24.49 | 12.89 | 3.31 | 26.04 | 27.78 |
+| **% Improvement** | 32 | -89.82 | -70.79 | -31.33 | -32.1 | 15.64 | 35.95 | 44.12 | 44.11 |
 
 The following table shows the full benchmarking metrics for Llama-3.1-8B-Instruct, single model copy, I/O tokens of 1000/250 respectively. Times are in milliseconds and RPS stands for requests per second.
 
 | **Container** | **Concurrency** | **TTFT_P50_sec** | **TTFT_P99_sec** | **E2E_P50_sec** | **E2E_P99_sec** | **OTPS_P50** | **OTPS_P99** | **Throughput_tokens_sec** | **RPS** |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | **Old** | 1 | 258.19 | 294.23 | 11085.06 | 11264.87 | 47.12 | 26.02 | 46.11 | 0.09 |
-| 2 | 312.07 | 602.62 | 11339.43 | 11628.22 | 46.41 | 24.51 | 88.36 | 0.18 |  |
-| 4 | 465.34 | 694.23 | 11600.97 | 11766.2 | 46.23 | 25.05 | 173.9 | 0.34 |  |
-| 8 | 836.29 | 1270.29 | 12387.4 | 12891.58 | 45.43 | 9.46 | 322.8 | 0.64 |  |
-| 16 | 1480.41 | 1879.95 | 13732.05 | 13923.09 | 43.01 | 19.96 | 585.75 | 1.17 |  |
-| 32 | 2532.85 | 3513.06 | 17117.17 | 17674.92 | 37.85 | 9.57 | 949.86 | 1.87 |  |
+| **Old** | 2 | 312.07 | 602.62 | 11339.43 | 11628.22 | 46.41 | 24.51 | 88.36 | 0.18 |
+| **Old** | 4 | 465.34 | 694.23 | 11600.97 | 11766.2 | 46.23 | 25.05 | 173.9 | 0.34 |
+| **Old** | 8 | 836.29 | 1270.29 | 12387.4 | 12891.58 | 45.43 | 9.46 | 322.8 | 0.64 |
+| **Old** | 16 | 1480.41 | 1879.95 | 13732.05 | 13923.09 | 43.01 | 19.96 | 585.75 | 1.17 |
+| **Old** | 32 | 2532.85 | 3513.06 | 17117.17 | 17674.92 | 37.85 | 9.57 | 949.86 | 1.87 |
 | **New** | 1 | 132.15 | 253.91 | 9951.79 | 10171.01 | 50.58 | 27.87 | 50.09 | 0.1 |
-| 2 | 110.34 | 337.33 | 10124.09 | 10391.73 | 49.94 | 27.8 | 91.72 | 0.2 |  |
-| 4 | 118.09 | 227.23 | 10023.25 | 10119.27 | 50.33 | 28.02 | 189.9 | 0.42 |  |
-| 8 | 155.44 | 299.35 | 10286.87 | 10431.96 | 49.18 | 26.09 | 377.21 | 0.83 |  |
-| 16 | 151.86 | 722.09 | 10632.11 | 11183.4 | 47.64 | 24.09 | 704.44 | 1.51 |  |
-| 32 | 161.64 | 291.93 | 11633.81 | 11754.09 | 43.78 | 25.25 | 1289.45 | 2.8 |  |
+| **New** | 2 | 110.34 | 337.33 | 10124.09 | 10391.73 | 49.94 | 27.8 | 91.72 | 0.2 |
+| **New** | 4 | 118.09 | 227.23 | 10023.25 | 10119.27 | 50.33 | 28.02 | 189.9 | 0.42 |
+| **New** | 8 | 155.44 | 299.35 | 10286.87 | 10431.96 | 49.18 | 26.09 | 377.21 | 0.83 |
+| **New** | 16 | 151.86 | 722.09 | 10632.11 | 11183.4 | 47.64 | 24.09 | 704.44 | 1.51 |
+| **New** | 32 | 161.64 | 291.93 | 11633.81 | 11754.09 | 43.78 | 25.25 | 1289.45 | 2.8 |
 | **% Improvement** | 1 | -48.82 | -13.71 | -10.22 | -9.71 | 7.35 | 7.09 | 8.63 | 13.93 |
-| 2 | -64.64 | -44.02 | -10.72 | -10.63 | 7.62 | 13.41 | 3.79 | 13.6 |  |
-| 4 | -74.62 | -67.27 | -13.6 | -14 | 8.87 | 11.85 | 9.2 | 21.68 |  |
-| 8 | -81.41 | -76.43 | -16.96 | -19.08 | 8.25 | 175.82 | 16.86 | 29.2 |  |
-| 16 | -89.74 | -61.59 | -22.57 | -19.68 | 10.78 | 20.73 | 20.26 | 29.73 |  |
-| 32 | -93.62 | -91.69 | -32.03 | -33.5 | 15.66 | 163.9 | 35.75 | 49.6 |  |
+| **% Improvement** | 2 | -64.64 | -44.02 | -10.72 | -10.63 | 7.62 | 13.41 | 3.79 | 13.6 |
+| **% Improvement** | 4 | -74.62 | -67.27 | -13.6 | -14 | 8.87 | 11.85 | 9.2 | 21.68 |
+| **% Improvement** | 8 | -81.41 | -76.43 | -16.96 | -19.08 | 8.25 | 175.82 | 16.86 | 29.2 |
+| **% Improvement** | 16 | -89.74 | -61.59 | -22.57 | -19.68 | 10.78 | 20.73 | 20.26 | 29.73 |
+| **% Improvement** | 32 | -93.62 | -91.69 | -32.03 | -33.5 | 15.66 | 163.9 | 35.75 | 49.6 |
 
 The following table shows the full benchmarking metrics for granite-20B-code-base-8K, single model copy, I/O tokens of 1000/250 respectively. Times are in milliseconds and RPS stands for requests per second.
 
 | Container | Concurrency | TTFT_P50_sec | TTFT_P99_sec | E2E_P50_sec | E2E_P99_sec | OTPS_P50 | OTPS_P99 | Throughput_tokens_sec | RPS |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | **Old** | 1 | 202.02 | 501.28 | 11019.77 | 11236.29 | 47.23 | 27.81 | 46.32 | 0.09 |
-| 2 | 311.32 | 430.68 | 11351.65 | 11446.29 | 47.25 | 9.15 | 88 | 0.18 |  |
-| 4 | 316.22 | 773.8 | 11667.41 | 11920.88 | 47.56 | 9.11 | 161.67 | 0.34 |  |
-| 8 | 799.08 | 1074.4 | 12274.93 | 12436.3 | 45.15 | 22.08 | 328.94 | 0.65 |  |
-| 16 | 1387.43 | 1919.39 | 13711.78 | 14158.22 | 43.17 | 17.91 | 580.98 | 1.17 |  |
-| 32 | 2923.09 | 3466.83 | 16948.35 | 17582.53 | 38.29 | 14.34 | 957.06 | 1.89 |  |
+| **Old** | 2 | 311.32 | 430.68 | 11351.65 | 11446.29 | 47.25 | 9.15 | 88 | 0.18 |
+| **Old** | 4 | 316.22 | 773.8 | 11667.41 | 11920.88 | 47.56 | 9.11 | 161.67 | 0.34 |
+| **Old** | 8 | 799.08 | 1074.4 | 12274.93 | 12436.3 | 45.15 | 22.08 | 328.94 | 0.65 |
+| **Old** | 16 | 1387.43 | 1919.39 | 13711.78 | 14158.22 | 43.17 | 17.91 | 580.98 | 1.17 |
+| **Old** | 32 | 2923.09 | 3466.83 | 16948.35 | 17582.53 | 38.29 | 14.34 | 957.06 | 1.89 |
 | **New** | 1 | 131.05 | 469.14 | 5036.18 | 5392.59 | 50.64 | 26.87 | 49.3 | 0.21 |
-| 2 | 116.53 | 266.52 | 5138.18 | 5289.51 | 49.57 | 27.64 | 91.67 | 0.39 |  |
-| 4 | 121.73 | 297.81 | 5079.28 | 5276.06 | 50.07 | 27.2 | 188.33 | 0.78 |  |
-| 8 | 114.02 | 296.05 | 5201.04 | 5331.99 | 48.93 | 25.8 | 376.41 | 1.53 |  |
-| 16 | 115.65 | 491.06 | 5405.52 | 5759.79 | 47.09 | 24.91 | 702.54 | 2.94 |  |
-| 32 | 126.58 | 372.97 | 5879.65 | 6109.53 | 43.37 | 23.5 | 1296.34 | 5.43 |  |
+| **New** | 2 | 116.53 | 266.52 | 5138.18 | 5289.51 | 49.57 | 27.64 | 91.67 | 0.39 |
+| **New** | 4 | 121.73 | 297.81 | 5079.28 | 5276.06 | 50.07 | 27.2 | 188.33 | 0.78 |
+| **New** | 8 | 114.02 | 296.05 | 5201.04 | 5331.99 | 48.93 | 25.8 | 376.41 | 1.53 |
+| **New** | 16 | 115.65 | 491.06 | 5405.52 | 5759.79 | 47.09 | 24.91 | 702.54 | 2.94 |
+| **New** | 32 | 126.58 | 372.97 | 5879.65 | 6109.53 | 43.37 | 23.5 | 1296.34 | 5.43 |
 | **% Improvement** | 1 | -35.13 | -6.41 | -54.3 | -52.01 | 7.22 | -3.41 | 6.43 | 129.21 |
-| 2 | -62.57 | -38.12 | -54.74 | -53.79 | 4.92 | 202.08 | 4.17 | 119.45 |  |
-| 4 | -61.5 | -61.51 | -56.47 | -55.74 | 5.28 | 198.64 | 16.49 | 128.25 |  |
-| 8 | -85.73 | -72.44 | -57.63 | -57.13 | 8.36 | 16.83 | 14.43 | 134.13 |  |
-| 16 | -91.66 | -74.42 | -60.58 | -59.32 | 9.08 | 39.11 | 20.92 | 150.92 |  |
-| 32 | -95.67 | -89.24 | -65.31 | -65.25 | 13.25 | 63.92 | 35.45 | 186.81 |  |
+| **% Improvement** | 2 | -62.57 | -38.12 | -54.74 | -53.79 | 4.92 | 202.08 | 4.17 | 119.45 |
+| **% Improvement** | 4 | -61.5 | -61.51 | -56.47 | -55.74 | 5.28 | 198.64 | 16.49 | 128.25 |
+| **% Improvement** | 8 | -85.73 | -72.44 | -57.63 | -57.13 | 8.36 | 16.83 | 14.43 | 134.13 |
+| **% Improvement** | 16 | -91.66 | -74.42 | -60.58 | -59.32 | 9.08 | 39.11 | 20.92 | 150.92 |
+| **% Improvement** | 32 | -95.67 | -89.24 | -65.31 | -65.25 | 13.25 | 63.92 | 35.45 | 186.81 |
 
 ### Performance consistency across load conditions
 

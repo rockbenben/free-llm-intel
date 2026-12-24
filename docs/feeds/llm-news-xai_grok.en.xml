@@ -7,10 +7,416 @@
     <language>en</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-xai_grok.en.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 16 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Bringing order to agents: 6,806 PRs in a month for Android</title>
+      <link>https://grok.com/news/how-we-built-grok-android</link>
+      <guid isPermaLink="false">https://grok.com/news/how-we-built-grok-android?li=1</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/74ab1698bf80&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/74ab1698bf80&amp;lang=en">English</a></p>
+<p>Two engineers, seven coordinated Grok Build Projects, and the build rules that kept the agents' Kotlin consistent.</p>
+<p>When we set out to build <a href="https://play.google.com/store/apps/details?id=ai.x.grok.build">Grok Build's Android companion app</a>, our goal was to match our mature <a href="https://apps.apple.com/app/cursor/id6767085653">iOS</a>, <a href="https://cursor.com/agents">web</a> and <a href="https://grok.com/product/build">desktop</a> apps in behavior and UX as fast as possible. We built it with two engineers and a network of seven Grok Build Projects. One engineer focused on product direction and the software factory, while the other owned the architecture and guardrails. Project agents wrote, tested, reviewed and shipped almost everything else.</p>
+<p>Over the course of a month those Projects merged 6,806 PRs, about 220 a day. Because code arrived that fast, most of our own engineering went into keeping it consistent, testable and structurally sound.</p>
+<p>Cumulative PRsMerged by the Projects over the month.</p>
+<p><strong>TL;DR for engineering teams</strong></p>
+<ul><li><strong>Use multiple Projects, not one giant swarm.</strong> Give each Project one folder or system, and pass work across boundaries as messages rather than cross-editing code.</li><li><strong>Let Projects own coordination.</strong> Multiple engineers can steer the same Project (including through Slack), while Projects handle routing, standing rulings, progress tracking, and delegation.</li><li><strong>Encode rules in the build, not in prose.</strong> An agent reads a few files at a time and copies the nearest pattern. Put boundaries in build systems (in our case Bazel), compiler visibility, API contracts, and lint checks.</li></ul>
+<h2><a href="https://grok.com/news/how-we-built-grok-android#how-we-used-projects">How we used Projects</a></h2>
+<p>A Grok Build <a href="https://docs.grok.com/build/agents-window/help/ai-features/projects">Project</a> is a coordinator agent and the workers it directs, along with their tasks, a shared Library and any automations you attach. We fed ours a rapid-fire stream of requests, triggers and automations, and the coordinator tracked and delegated each one.</p>
+<p>Projects gave us the structure to run agents like a real, coordinated engineering org.</p>
+<table><thead><tr><th>Capability</th><th>How we used it</th></tr></thead><tbody><tr><td>Multi-engineer collaboration and Slack</td><td>Both engineers worked in the same Projects and steered them directly from Slack &amp; Grok Build.</td></tr><tr><td>Project-to-Project messaging</td><td>Each Project messaged the others when work crossed a boundary.</td></tr><tr><td>Coordinator and worker hierarchy</td><td>Each coordinator routed work and applied standing rulings without writing code. Workers built, reviewed, tested and merged.</td></tr><tr><td>Shared Library and Project memory</td><td>The tracker, standing rulings and lessons from past mistakes lived in one place every Project could read.</td></tr><tr><td>Structured question forms</td><td>High-risk calls and product choices reached the engineers as one short form with options and a recommendation.</td></tr><tr><td>Multiple runtimes</td><td>Workers ran on local machines, default cloud VMs and a private pool whose images held Android emulators, warm Bazel caches and test accounts.</td></tr><tr><td>Event-driven wakes and schedules</td><td>Coordinators and workers woke on CI results, PR reviews, merge-queue events and schedules. About 17% of commits landed between midnight and 6 AM Pacific, all vetted as safe and low risk.</td></tr></tbody></table>
+<h2><a href="https://grok.com/news/how-we-built-grok-android#coordinating-across-projects">Coordinating across Projects</a></h2>
+<p>Each Project owned one folder or system, so every question or bug had an obvious place to go. When we initialized a Project, we told it what it owned and what every Project it could message owned.</p>
+<ul><li><strong>Requirements &amp; Parity</strong> was the engineers' main point of contact. It held the requirement docs and the parity tracking against iOS, desktop and web, allocated work across the other Projects and coordinated our merge gates. Each difference between iOS and Android got its own file, called a gap row.</li><li><strong>Two Android dev projects:</strong> These projects owned feature areas such as our design system, subscriptions, source control, and core chat features. Ownership switched at any given time.</li><li><strong>iOS Dev</strong> owned the iOS app and answered ground-truth questions about iOS behavior. It updated iOS when we wanted to change overall product behavior, or Android diverged in a way that was preferred to iOS.</li><li><strong>Android VMs</strong> ran the self-hosted emulator pool and the VM images we built and tested on.</li><li><strong>In-App Purchase Health</strong> ran real purchase tests on physical phones and compared results across our other app clients.</li><li><strong>Mobile Releases</strong> handled every build, release operation and CI job, plus our Google Play Store listing.</li></ul>
+<p>While our Projects averaged 5 to 20 active workers at any given time, one Android Dev Project peaked at 500.</p>
+<p>Demo: Diagram of Projects coordinating: two engineers, through Slack and a shared Library, steer Requirements &amp; Parity, two Android Dev Projects and iOS Dev, which message Android VMs, In-App Purchase Health and Mobile Releases, and all work passes shared merge gates for CI, review and a device run</p>
+<p>A few rules kept the Projects working cleanly together:</p>
+<ul><li><strong>No Project edited another Project's code.</strong> When Android needed an iOS fact, it asked iOS Dev, and a second reader verified the answer in code. When a spec touched releases, Requirements &amp; Parity sent the diff to Mobile Releases to review before merge. Pool failures went to Android VMs with the box ID and symptoms.</li><li><strong>Every PR cleared the same merge gates</strong>, whichever Project opened it: CI, Bugbot, a review bot check at the final commit, a cold read and a device run. When CI dropped a check for an afternoon, one rule went out to every Project at once.</li><li><strong>Each collision added a new boundary.</strong> After two lanes grabbed the same gap row, the rule became: <em>ask before taking a row outside your folder.</em> After a docs PR landed a stale line right behind a code merge, the rule became: <em>re-read the row against main once the code PR merges.</em></li><li><strong>Engineers stayed high level.</strong> Low- and medium-risk work shipped on its own. High-risk changes, product tradeoffs and anything outside the repo went to the engineers as a question form.</li></ul>
+<h2><a href="https://grok.com/news/how-we-built-grok-android#inside-an-android-build-project">Inside an Android build Project</a></h2>
+<p>Inside each Android build Project, we separated judging, building, reviewing and merging. Flat swarms collide constantly, so a clear hierarchy kept the daily flow of PRs moving.</p>
+<p>Demo: Diagram of an Android build Project: a top coordinator working with Project memory directs lane coordinators for chat, source control, tablet, settings and sign-in, which direct slice builders, cold reviewers and test and repro workers, ending at a merge gatekeeper and a dashboard worker</p>
+<ul><li><strong>The top coordinator</strong> never wrote production code. It sliced work, delegated to product lanes, applied standing rulings from Project memory and escalated only novel decisions through question forms.</li><li><strong>Lane coordinators</strong>, one per product area (eg. chat, source control, tablet, settings, sign-in), owned their requirements, gaps and PRs. A lane could land docs, tests and code PRs of up to 150 production lines (code that reaches production) on its own. We raised that cap from 30 lines to cut round-trip delays. Larger or architectural PRs went through the top coordinator.</li><li><strong>Slice builders</strong> took one self-contained brief (goal, target files, requirement IDs, definition of done) and opened one focused PR.</li><li><strong>Cold reviewers</strong> wrote none of the code they reviewed. Every PR got an adversarial review at its final commit, with findings ranked by severity.</li><li><strong>Test and repro workers</strong> claimed a Linux VM from our private pool, signed in with a real test account against the live backend and attached UI proof to the PR.</li><li><strong>A merge gatekeeper</strong> checked every PR live before enqueueing it. <strong>A dashboard worker</strong> kept one live dashboard current: <em>ready to merge</em>, <em>in progress</em>, <em>waiting on the engineers</em>.</li></ul>
+<h2><a href="https://grok.com/news/how-we-built-grok-android#rules-the-codebase-enforces-for-agents">Rules the codebase enforces for agents</a></h2>
+<p>Most codebases assume human engineers carry a mental model of the whole app. When an agent is spun up, though, it arrives with one task, a few open files and no global memory. So it copies the nearest working pattern and takes the shortest path that compiles and passes its requirements.</p>
+<p>We designed the Android codebase for that reality and called the architecture Dunedroid. It adapts the principles of Dune, our internal Electron framework, to Android's native tools: Bazel, Kotlin, detekt and Android Lint.</p>
+<h3><a href="https://grok.com/news/how-we-built-grok-android#write-a-module-extract-the-rules-delete-it">Write a module, extract the rules, delete it</a></h3>
+<p>Early on, we built one module at a time. We prompted an agent to write it, reviewed the code closely, and had the agent turn our feedback into enforceable rules: lint checks, types and API constraints. Then we deleted the module and regenerated it from scratch. Once a single module came out clean, we scaled to three at a time, and from there handed execution to the Project coordinators.</p>
+<p>As agents ran continuously, any ad-hoc feedback became a new statically checked rule, such as a ban on a specific kind of state mutation in a Composable. Workers then applied each rule to new code and retroactively across existing modules.</p>
+<h3><a href="https://grok.com/news/how-we-built-grok-android#the-strictest-check-that-fits">The strictest check that fits</a></h3>
+<p>A rule in a style guide works only if the agent reads it, and otherwise the build still passes. So Dunedroid enforces each rule with the strictest deterministic check that fits, preferring the compiler and Bazel over linters, and linters over review or docs. When code review catches the same mistake twice, the rule moves up to a harder check. Every pattern flagged in hard human reviews became a detekt check, a Bazel rule or a requirement, so future agents hit an instant build error.</p>
+<p>Demo: Enforcement ladder from strongest to weakest: compiler types and visibility, Bazel module rules, automated lint checks, tests and CI gates, then code review and docs</p>
+<h3><a href="https://grok.com/news/how-we-built-grok-android#bazel-enforces-module-boundaries">Bazel enforces module boundaries</a></h3>
+<p>The app is split into 302 Bazel modules under core/ and feature/, each with a public API root and an impl module. Bazel checks every dependency twice: once when BUILD files load, and again through a build aspect so nothing can bypass the macros.</p>
+<p>Demo: Diagram of Bazel module boundaries: feature modules each have a public API and an impl, with cross-feature impl imports blocked; feature may depend on core but core may not depend on feature; Gson, Guava and kotlin-reflect are blocked transitively</p>
+<ul><li><strong>Isolation.</strong> Features cannot import another feature's impl, and core/ never depends on feature/. Banned libraries (Gson, Guava, kotlin-reflect) are blocked transitively. Heavy libraries (networking, crash reporting, feature flags) stay confined to their owning modules.</li><li><strong>Expiring exceptions.</strong> Any PR that widens an allowlist needs an approved-by line and an until expiry date. Once the date passes, every PR fails until someone removes or renews the exception.</li><li><strong>Zero-baseline linting.</strong> detekt runs with no baseline file, and custom rules enforce app structure directly. <code><em>Screen</code> ViewModel wiring stays separate from pure <code></em>Content</code> UI, route keys carry IDs only, and account and team DI graphs stay apart.</li></ul>
+<h3><a href="https://grok.com/news/how-we-built-grok-android#leaning-on-kotlins-explicit-api-mode">Leaning on Kotlin's explicit API mode</a></h3>
+<p>While human teams often dial back compiler and project strictness to avoid writing boilerplate, agents don't mind it, so we turned strictness up. Kotlin's explicit API mode requires visibility modifiers everywhere and steers code toward internal by default, and agents even adapted our DI setup to support it.</p>
+<p>As a result, reviewers could focus on public surfaces and treat internal code as replaceable detail. At worst, a bad internal class was isolated debt that couldn't leak. Compile-time checks also blocked narrower visibility inside api modules, so an unexpected API change stood out in review. Because every UI feature entry point took the same shape, deviations were easy to spot on sight.</p>
+<h3><a href="https://grok.com/news/how-we-built-grok-android#requirements-and-gap-rows-checked-by-ci">Requirements and gap rows, checked by CI</a></h3>
+<p>To reach parity, agents audited the iOS app, the backend and CI, then built a requirements tree with 7,354 stable requirement IDs, like R3.8-4 or M22-7. IDs never change meaning, and when docs and code disagreed, code won.</p>
+<p>Because each gap row is its own file, parallel PRs never collide. A row carries a status (built, plug, missing, out or deviation) and a severity (High, Medium or Low), and CI checks both against the app in three ways.</p>
+<ul><li><strong>Compile-verified stand-ins.</strong> Unfinished UI sits inside a <code>Plug(gap = &quot;&lt;id&gt;&quot;)</code> composable that renders nothing in release builds. CI requires a 1:1 match between Plug call sites and plug gap rows, and a release requires zero of either.</li><li><strong>Drift checks.</strong> CI fails if a doc cites a nonexistent ID, orphans a requirement, references a missing Kotlin symbol or file, or lets an Android feature flag default diverge from iOS without a deviation row.</li><li><strong>Severity gates.</strong> Device runs turned up small polish gaps as fast as lanes closed them. So Low rows were logged without blocking, and only High and Medium rows blocked a release.</li></ul>
+<h2><a href="https://grok.com/news/how-we-built-grok-android#what-went-wrong-and-what-fixed-it">What went wrong, and what fixed it</a></h2>
+<p>We could run a whole platform client with two engineers because our expertise and judgment lived in the Project boundaries and the checks on every PR. Even so, some failures got past green CI.</p>
+<h3><a href="https://grok.com/news/how-we-built-grok-android#blind-parity-imports-the-wrong-optimizations">Blind parity imports the wrong optimizations</a></h3>
+<p>Treating iOS as strict ground truth produced awkward fake parity, from iOS-style close buttons on Android bottom sheets to real performance traps. iOS prefetches visible agent chats into memory so they open faster. Agents ported that prefetching to Android, where our local persistence layer didn't need it. Benchmarking showed it slowed app startup compared with no prefetching.</p>
+<p>After that, we limited the parity specs to user-facing behavior and left platform internals to each platform. We also started benchmarking optimizations on the target platform before keeping them. When a difference was intentional, we logged it as a deviation row so agents would stop trying to fix it back.</p>
+<h3><a href="https://grok.com/news/how-we-built-grok-android#agents-never-complain-about-slow-builds">Agents never complain about slow builds</a></h3>
+<p>Our builds got slower and no agent flagged it. Small build regressions compounded across dozens of parallel agents, each sitting patiently through slow builds an engineer would have complained about on day one. Everything looked fine until one of us iterated by hand and found a tiny edit took ages to build.</p>
+<p>We started tracking how long agents spend waiting on builds and tests as a first-class metric, and now we treat a slowdown there like any other broken build.</p>
+<h3><a href="https://grok.com/news/how-we-built-grok-android#when-android-shouldnt-mirror-ios">When Android shouldn't mirror iOS</a></h3>
+<p>Sometimes the iOS behavior we derived requirements from had edge-case bugs or didn't fit Android. Agents were good at flagging these cases, and we taught them to bring us three options: match the iOS behavior, record a deviation, or keep the Android behavior and update iOS too. When we picked the third, the update went to the iOS Dev Project automatically.</p>
+<h2><a href="https://grok.com/news/how-we-built-grok-android#when-writing-code-isnt-the-bottleneck">When writing code isn’t the bottleneck</a></h2>
+<p>Once agents could write reliably good code on demand, our team didn't have to be in the weeds. We spent our time deciding where one Project's work ended and the next ones began, turning repeated review comments into checks that failed future builds, and tracking the burndown of behavioral parity.</p>
+<p>Some of the job didn't get easier. Agents aren't striving for efficiency, so we had to watch build times &amp; other bottlenecks ourselves. Certain ports from iOS didn't translate cleanly to Android and we had to be watchful. There are still hard problems to solve in software engineering, but Projects made this buildout undeniably easier and faster and we’re excited to keep building in the codebase we have.</p>
+<p>Grok Build for Android is available now. <a href="https://play.google.com/store/apps/details?id=ai.x.grok.build">Get it on Google Play</a>.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Grok Build adds Mac VMs and Android emulator support</title>
+      <link>https://grok.com/news/grok-build-adds-mac-vms</link>
+      <guid isPermaLink="false">https://grok.com/news/grok-build-adds-mac-vms?li=1</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/4b886d492946&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/4b886d492946&amp;lang=en">English</a></p>
+<p>Build for any mobile platform with Cloud Agents.</p>
+<p>Cloud Agents in Grok Build just got two big upgrades. On macOS (now in beta), agents get their own virtual machines and can handle iOS development end to end. On Linux, Cloud Agents now get nested virtualization which lets them run the Android emulator and other virtualized environments.</p>
+<p>For mobile developers, that means one prompt to a Grok Build Project can kick off a fleet of Cloud Agents across macOS, Linux, and <a href="https://docs.grok.com/build/agents-window/cloud-agent/windows">Windows machines</a>, all working in parallel. Your <a href="https://docs.grok.com/build/agents-window/cloud-agent/mobile-development">iOS and Android work</a> comes back built, tested, and ready for review.</p>
+<h3><a href="https://grok.com/news/grok-build-adds-mac-vms#cloud-agents-now-on-macos">Cloud Agents now on macOS</a></h3>
+<p>We've added <a href="https://docs.grok.com/build/agents-window/cloud-agent/macos#feature-support">MacOS virtual machines</a>, in beta, so Cloud Agents can build iOS apps and take on native Mac development. Each VM comes with Xcode and the iOS Simulator preinstalled, and Simulator runs need no Apple account or signing. The agent builds your app, tests its changes in the Simulator, and comes back with screenshots and recordings that make the pull request quick to review and merge.</p>
+<p><a href="https://media.x.ai/v1/custom/grok-marketing-site/grokbuild-macos-vm-03-sfx-v01-27c20bb8.mp4">A Grok Build cloud agent building and testing an iOS app on its own macOS VM</a></p>
+<p>The same environment handles the rest of Apple's platforms too, so your iPadOS and watchOS apps can ship alongside your iOS work.</p>
+<h3><a href="https://grok.com/news/grok-build-adds-mac-vms#android-development-with-linux-cloud-agents">Android development with Linux cloud agents</a></h3>
+<p>Starting today, run full Android emulators directly in your Linux cloud environments. This new product capability enables you to build Android apps, reproduce bugs in the emulator with computer use, and verify fixes before opening a pull request. Now, include screenshots and videos in every pull request to your Android apps.</p>
+<p><img src="https://grok.com/grok-marketing-site/images/news/grok-build-adds-mac-vms/android-emulator-linux-vm-v2.png" alt="Android emulator running inside a Linux cloud agent VM"></p>
+<p><a href="https://grok.com/grok-marketing-site/images/news/grok-build-adds-mac-vms/android-ecommerce-demo-v2.mp4">Android emulator running inside a Linux cloud agent VM</a></p>
+<p>Recorded by Grok Build: Android emulator running inside a Linux Cloud Agent VM.</p>
+<p>This product capability is enabled by supporting <a href="https://docs.grok.com/build/agents-window/cloud-agent/nested-virtualization">nested virtualization</a> on Linux machines, which supports running the Android emulator with full hardware acceleration.</p>
+<p>Nested virtualization also works for other tools that need their own virtual machine, like QEMU, Firecracker microVMs, and Kata Containers.</p>
+<h3><a href="https://grok.com/news/grok-build-adds-mac-vms#ship-to-every-device-from-a-single-prompt">Ship to every device from a single prompt</a></h3>
+<p>With Cloud Agents on every major operating system, your phone or a Slack thread can kick off work that used to require several machines. Start a <a href="https://docs.grok.com/build/agents-window/agent/projects">Project</a> from your <a href="https://docs.grok.com/build/agents-window/cloud-agent/mobile">phone</a>, and its coordinator agent plans the work and spreads it across <a href="https://docs.grok.com/build/agents-window/cloud-agent">Cloud Agents</a> on macOS, Linux, and Windows. By the time you're back at your laptop, you have pull requests to review, with screenshots and recordings of each change running in the emulator.</p>
+<p>Demo: A prompt, Build express checkout across iOS, Android, and Windows, goes to cloud agents: macOS with Xcode and Simulator, Linux with the Android emulator, and Windows with a Windows app.</p>
+<p>Work can also start in the middle of a <a href="https://docs.grok.com/build/agents-window/integrations/slack">Slack thread</a> or a <a href="https://docs.grok.com/build/agents-window/integrations/linear">Linear issue</a> by mentioning @Build, or from a <a href="https://docs.grok.com/build/agents-window/integrations/github">GitHub issue</a>.</p>
+<p>Shipping a feature across web and mobile used to take multiple machines and engineers. Now one device and a fleet of cloud agents can get it done.</p>
+<h3><a href="https://grok.com/news/grok-build-adds-mac-vms#get-started">Get started</a></h3>
+<p>Mobile development in Grok Build is available to all users today, in beta. Choose macOS in the agent window for iOS, or turn on nested virtualization in your Linux environment for Android. The <a href="https://docs.grok.com/build/agents-window/cloud-agent/mobile-development">mobile development guide</a> covers setup and the beta limits.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Grok Build enterprise updates: Windows VMs, custom RBAC, and…</title>
+      <link>https://grok.com/news/grok-build-enterprise-updates</link>
+      <guid isPermaLink="false">https://grok.com/news/grok-build-enterprise-updates?li=1</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Full title: Grok Build enterprise updates: Windows VMs, custom RBAC, and more</description>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/894126f4b7e4&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/894126f4b7e4&amp;lang=en">English</a></p>
+<p>What's new in Grok Build for December</p>
+<p>The latest Grok Build release adds essential enterprise features to help teams run cloud agents on Windows, keep credentials out of agent VMs, and customize roles for every team member:</p>
+<ul><li><strong>Cloud agents on Windows beta:</strong> kick off agents that run on Windows virtual machines</li><li><strong>Declarative environments:</strong> define environments as code</li><li><strong>Incremental builds:</strong> faster environment builds, without starting from scratch</li><li><strong>Team base configuration:</strong> set a shared base install script once for your team or organization</li><li><strong>HTTP secrets:</strong> prevent agents from directly seeing credentials</li><li><strong>Agentic settings:</strong> change settings by asking your agent</li><li><strong>Project API:</strong> launch Projects programmatically from tickets, CI, or internal tools</li><li><strong>Custom RBAC roles:</strong> create roles with a custom set of permissions</li></ul>
+<p>All features are available starting today, with cloud agents on Windows releasing in beta.</p>
+<p>Try it now</p>
+<h2><a href="https://grok.com/news/grok-build-enterprise-updates#run-cloud-agents-on-windows">Run cloud agents on Windows</a></h2>
+<p>Cloud agents are one of the most powerful ways to use Grok Build, and they're now the default way our own engineers work. Until now, they've only run on Linux. Starting today, cloud agents can also <a href="https://docs.grok.com/build/agents-window/cloud-agent/windows">run on Windows</a>, each on its own Windows VM, so they can build and test .NET Framework services and Windows desktop apps.</p>
+<p><a href="https://media.x.ai/v1/website/grokbuild_windowsvm_1-fb2dcc93.mp4">A Grok Build cloud agent working on its own Windows VM</a></p>
+<p>When you assign a task, the agent can build your application, run your test suite, and verify the UI in its machine with computer use. You can run multiple Windows agents in parallel across features and bug fixes. You can set the operating system at agent runtime or in your cloud environments.</p>
+<h2><a href="https://grok.com/news/grok-build-enterprise-updates#define-environments-as-code">Define environments as code</a></h2>
+<p>Previously, Grok Build saved environments as a VM snapshot of the disk state, which obscured what was installed and made updates hard to track. Now, with <a href="https://docs.grok.com/build/agents-window/cloud-agent/setup">declarative environments</a>, you can declare system setup and dependencies directly in <code>.cursor/environment.json</code>.</p>
+<pre><code class="language-json">{
+  &quot;baseInstall&quot;: &quot;sudo apt-get update &amp;&amp; sudo apt-get install -y build-essential&quot;,
+  &quot;install&quot;: &quot;pnpm install --frozen-lockfile&quot;,
+  &quot;start&quot;: &quot;pnpm dev&quot;
+}</code></pre>
+<p>Review environment changes in pull requests like any other code. Existing cloud environments keep working with no migration required, and you can move one over anytime with the <code>/env-setup</code> skill.</p>
+<h2><a href="https://grok.com/news/grok-build-enterprise-updates#make-environment-builds-faster">Make environment builds faster</a></h2>
+<p>To keep your cloud environments up to date with new commits, Grok Build rebuilds them in the background. Starting each build from scratch repeats the full clone, system setup, and dependency install every time. With <a href="https://docs.grok.com/build/agents-window/cloud-agent/builds/incremental">incremental builds</a>, Grok Build resumes from the previous successful build, pulls new commits, and reruns only <code>install</code> without repeating <code>baseInstall</code>. On our own internal environments, incremental builds ran up to 7x faster compared to full builds.</p>
+<h2><a href="https://grok.com/news/grok-build-enterprise-updates#one-base-configuration-for-your-whole-org">One base configuration for your whole org</a></h2>
+<p>Base configuration is a shared base install script that a team or organization sets once for all its environments. Set the install script in <a href="https://docs.grok.com/build/agents-window/cloud-agent/base-configuration">the dashboard</a>, and every environment inherits that baseline automatically.</p>
+<p>Demo: The dashboard's Base config section: Team base config and Organization base config, each with a Manage button.</p>
+<h2><a href="https://grok.com/news/grok-build-enterprise-updates#use-cloud-agents-without-exposing-credentials">Use cloud agents without exposing credentials</a></h2>
+<p>Your cloud agents often need secrets to call external or internal services, but putting real credentials on the VM risks leaking them. Secret injection keeps your credentials off agent machines by giving the agent a placeholder instead. You can now set this up with <a href="https://docs.grok.com/build/agents-window/cloud-agent/http-secrets">HTTP secrets</a>.</p>
+<p>Demo: The cloud agent VM holds the cloud agent and a placeholder token. The egress proxy swaps the placeholder for the real token and checks its host allowlist: the real token is injected for an allowed host, and not for any other host.</p>
+<p>When a request leaves the VM, an egress proxy swaps that placeholder for the real credential and sends it only to the host you configured. Your real credentials never appear in logs, commits, or requests to hosts outside your allowlist.</p>
+<h2><a href="https://grok.com/news/grok-build-enterprise-updates#change-settings-by-asking-your-agent">Change settings by asking your agent</a></h2>
+<p>Instead of hunting through dashboard menus and settings, you can now talk directly to your agent in Grok Build and have it change settings for you. Just ask your agent to update a team setting in chat, and it proposes the change inline for you to review.</p>
+<p>Demo: Grok Build's chat on the web: an admin asks the agent to set a $1,500 monthly spend limit for Jordan and turn off personal API key creation. The agent lists each setting's value before and after in a card that expires in 3 minutes, with Cancel and Approve.</p>
+<p><a href="https://docs.grok.com/build/agents-window/account/teams/agentic-settings">Agentic settings</a> updates always require admin approval. Each applied change lands in your audit log with who approved it. Sensitive controls such as Privacy Mode and network egress stay off-limits to agents.</p>
+<h2><a href="https://grok.com/news/grok-build-enterprise-updates#use-projects-via-the-api">Use Projects via the API</a></h2>
+<p>Developers are seeing 50-75% increased throughput by adopting Projects. Projects combine a powerful coordinator agent with shared context to ship your most complex software ideas. With the <a href="https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints">Project API</a>, you can now programmatically configure and manage Projects.</p>
+<pre><code class="language-bash">curl -X POST https://api.cursor.com/v1/projects \
+  -H &quot;Authorization: Bearer $GROK_BUILD_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+    &quot;prompt&quot;: {&quot;text&quot;: &quot;Migrate our web app to the new design system&quot;},
+    &quot;repos&quot;: [{&quot;url&quot;: &quot;https://github.com/your-org/web-app&quot;}]
+  }'</code></pre>
+<p>Trigger a Project from a ticket, a CI failure, or an internal workflow, and agents split up the work while your teammates follow along.</p>
+<h2><a href="https://grok.com/news/grok-build-enterprise-updates#custom-rbac-for-every-role">Custom RBAC for every role</a></h2>
+<p>You can now customize Grok Build's access controls beyond Admin and Member. Create <a href="https://docs.grok.com/build/agents-window/enterprise/custom-roles">custom roles</a> with role-based access control (RBAC) at the team or organization level. Start from a built-in role, such as the admin role, then choose exactly which permissions to grant or remove, like managing cloud agents or cloud agent environments, and assign the role in the dashboard, through the API, or in bulk by CSV.</p>
+<p>Demo: The dashboard's Create role dialog over the Members page, scrolled to its permissions: the Team level is selected, the role starts from nothing selected, and under Scopes, View analytics is checked and View member usage is not, one of seven selected.</p>
+<h2><a href="https://grok.com/news/grok-build-enterprise-updates#getting-started">Getting Started</a></h2>
+<p>These updates are available today on all paid plans, with Windows cloud agents in beta and macOS VMs coming soon. Update to the latest version of Grok Build to try them out, and <a href="https://docs.grok.com/build/">read our docs</a> to learn more.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Reinventing the SDLC around superintelligence</title>
+      <link>https://grok.com/news/reinvent-the-sdlc-around-superintelligence</link>
+      <guid isPermaLink="false">https://grok.com/news/reinvent-the-sdlc-around-superintelligence?li=1</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/aed38dba02ab&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/aed38dba02ab&amp;lang=en">English</a></p>
+<p>A guide to adapting the software development lifecycle for agents: the codebase as memory, verification agents can run themselves, and where judgment belongs.</p>
+<p>Many teams have agents writing most of their code, yet still review changes one by one. This limits the productive returns teams are actually able to realize.</p>
+<p>To get more of the full potential of agents, teams need to redesign the SDLC around the unique capabilities of agents, rather than trying to retrofit a human process to agentic capabilities.</p>
+<p>This begins with the environment agents work in. Because agents are LLMs, the quality of the input has significant influence over the outcome. The codebase is thus a form of memory for agents. They read what is there and extend the patterns they find, so the choices engineers have made over years - both the good and the bad - end up shaping thousands of future changes.</p>
+<p>An agent also needs a way to learn from what the software actually does. Without access to the application and the tools to inspect its behavior, an agent is just a brain in a vat, dependent on an engineer to tell it whether its work succeeded. Once an agent can verify its own work, it can catch a failed attempt and keep working without waiting for an engineer to report back.</p>
+<p>The engineer’s judgment increasingly has to reach agents through the environment they work in. That means shaping the codebase they inherit and giving them ways to check what they produce. As confidence in that environment grows, a team can let agents carry more work through to completion and review the results without overseeing every attempt. The ambition is to make high quality software at a scale that was impossible when each piece of work needed a person beside it.</p>
+<p>Some call this a software factory. A large commercial kitchen feels closer to the goal, where the chef’s judgment shapes the whole operation and shows up in every dish, allowing quality to hold even at a scale where they can’t personally touch or even taste every dish.</p>
+<p>This guide is about adapting the software development lifecycle to make that possible.</p>
+<h2><a href="https://grok.com/news/reinvent-the-sdlc-around-superintelligence#shape-the-codebase-agents-inherit">Shape the codebase agents inherit</a></h2>
+<p>Every software team has accumulated years of decisions in its codebase, many too small or too old for anyone to remember making. When agents write the next generation of code, those decisions take on a new life. An agent reads an old workaround as an example of how to solve a current problem, and its version becomes another example for the agents that follow. At the pace agents can now work, a pattern can spread through a codebase before anyone has thought to ask whether it was a good idea in the first place.</p>
+<p>Consider a lint rule that has been suppressed in a few files. An engineer may understand why those exceptions exist and know better than to make another one. An agent sees a comment that makes the warning go away. If it copies that comment whenever the rule gets in its way, the exception starts to behave like a virus. It spreads because each new instance makes the pattern look more established to the next agent.</p>
+<pre><code class="language-typescript">// billing/legacy.ts, 2021: one reasonable exception
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const payload: any = JSON.parse(raw);
+ 
+// invoices/export.ts, agent-written yesterday, copied from above
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const rows: any = data.items;</code></pre>
+<pre><code class="language-rust">// legacy/parse.rs, 2021
+#[allow(clippy::unwrap_used)]
+let cfg = toml::from_str(&amp;raw).unwrap();
+ 
+// sync/worker.rs, agent-written, copied from above
+#[allow(clippy::unwrap_used)]
+let job = queue.pop().unwrap();</code></pre>
+<p>As agents take on more of the writing, maintaining the codebase becomes a way to guide work that engineers will never direct individually. Teams need to keep the approaches they want agents to use easy to find, while removing the examples that lead them astray. The place to begin is with the mistakes engineers already find themselves correcting. Ask the people who know the codebase best what they would fix if they had time to work on its foundations.</p>
+<p>Then watch agents at work. Look at the files they read when they make a bad change and trace the decision back to what they found there. That investigation often reveals a pattern the team has lived with for years, or an API that makes the wrong approach easier than the right one.</p>
+<p>When engineers find a pattern they want to eliminate, they can often turn that judgment into a mechanical constraint, or refactor the code so that the problem is categorically eliminated.</p>
+<p>To stop anti-patterns from spreading further, write a lint rule for it and run the rule across the codebase. The violations give agents a concrete cleanup job. Once they have removed the old instances, enforce the rule in CI so the pattern cannot return. Leaving the old code in place under suppressions is tempting, but agents may copy the suppressions along with the code.</p>
+<p>For deeper problems, change the API or the structure of the code so that the bad approach is harder to express in the first place. Architecture and good API design have an outsized impact on agents' ability to write good code, and they also enable a single engineer to make large refactors more so</p>
+<p>Imagine the codebase as a bonsai growing at a speed no gardener has seen before. Agents keep adding branches, and the tree takes its shape from what was already there. Engineers have to keep watching how it grows, pruning bad patterns and putting constraints in place to guide new growth. There is no finished state to reach. As the codebase changes, so does the memory the next agent inherits.</p>
+<h2><a href="https://grok.com/news/reinvent-the-sdlc-around-superintelligence#give-agents-hands-and-eyes">Give agents hands and eyes</a></h2>
+<p>An agent can read a codebase and produce a convincing explanation of what went wrong. It can also be completely mistaken. Human engineers make mistakes too, and no one ever expected a colleague reading a PR to catch every bug. Teams have always decided how much evidence they need before trusting a change. Agents make that decision more consequential because they can produce far more work than people can check by reading each change. Until an agent can observe the consequences of its own work, it has no way to tell a good theory from a plausible mistake. Verification lets it encounter the software itself, find out when it was wrong, and keep working. Without that feedback, the engineer becomes the agent’s eyes and every attempt eventually comes back through that person.</p>
+<p>This does not require a new theory of testing. Engineers already have ways to find out what their software does. The question is whether an agent can use those methods without a person acting as the interface. For a web application, that may mean letting it run the app and take a performance trace. It can make a change, take another trace, and see whether the result improved. If it diagnosed the wrong bottleneck, it can discover that without waiting for an engineer to explain the trace back to it.</p>
+<p>For an agent to do this reliably across a large product, access to the application is only the beginning. A small CLI that drives the app and captures evidence can be more useful than pages of instructions about where to click. Agents may also need a map of how to reach its features. Otherwise they can spend their time wandering through the interface, confidently testing something adjacent to the thing they changed. These tools deserve the care a team gives any other piece of critical engineering infrastructure.</p>
+<p>What counts as convincing evidence depends on the software. A compiler can be checked against fixtures with known inputs and outputs. A change to a distributed service may be harder to judge until it runs under traffic, so the agent will need observability after deployment and the team may still need to make a call with incomplete information. Verification is a spectrum, as it has always been for human engineers. The useful question is how the team would have checked this work before agents, and how much of that investigation an agent can now perform for itself.</p>
+<p>The agent should bring back something an engineer can actually judge. A video of a repaired user flow or a trace showing a performance improvement can convey more than a claim that the tests passed, and often more than a long diff. If the evidence is weak, the team can improve the agent’s tools or narrow the work entrusted to it. As those tools improve, agents can take more attempts on their own, and the engineer can spend less time serving as their connection to the software.</p>
+<h2><a href="https://grok.com/news/reinvent-the-sdlc-around-superintelligence#formally-verify-complex-flows-and-algorithms">Formally verify complex flows and algorithms</a></h2>
+<p>Formal verification checks software by modeling its rules and proving that every reachable state or logical step obeys them, rather than testing only the examples someone remembered to write. Formal methods and property-based testing are not new, yet most product teams avoided them because specifications and proofs were hard to write and hard to understand. Agents change those economics. When agents can author and run deep checks themselves, teams can verify software to a degree that was rarely practical by hand.</p>
+<p>Teams can choose from many formal verification tools and approaches. For example, TLA+ models state machines for major user flows, such as notifications across platforms, and checks that every state is handled. Other design tools include Alloy for relational models and P for asynchronous state machines. Lean proves that an implementation obeys its rules at every logical step and catches bugs in core algorithms such as a virtualization library. Proof assistants like Rocq and Isabelle take the same approach. Engineers can also verify source code directly with verification-aware languages such as Dafny, deductive verifiers like Verus for Rust, or bounded model checkers including Kani for Rust and CBMC for C.</p>
+<p>Formal verification does not catch everything, and teams should layer it onto an existing environment rather than replace static analysis or runtime checks. It pays off on state-heavy user flows and intricate algorithms where subtle bugs slip past ordinary tests and take days of manual work to fix. Simpler product code rarely justifies writing a model or proof when lints, unit tests, and runtime verification already catch mistakes at lower cost.</p>
+<p>A formal model also produces an artifact an engineer can judge directly. Writing it helps a team reason clearly about how the product should behave and reveals whether an agent understood the goal and intent behind a change. Rendering a state machine as a visual statechart from the user's point of view lets an engineer review behavior alongside videos and screenshots of the running application, rather than tracing state transitions through a long diff.</p>
+<h2><a href="https://grok.com/news/reinvent-the-sdlc-around-superintelligence#the-inverted-pyramid-of-constraints">The inverted pyramid of constraints</a></h2>
+<p>Engineering teams have long relied on experienced reviewers to supply judgment the codebase itself does not contain. With many agents working in parallel, that becomes a strange arrangement. Each agent can encounter the same trap as though nobody had found it before, while an engineer keeps supplying a memory the system refuses to retain. The correction needs to reach future agents without depending on that engineer being present.</p>
+<p>Think of the ways to carry that judgment as an inverted pyramid. The pyramid describes how strongly each kind of guidance can shape an agent’s behavior.</p>
+<ol><li>Codebase(good api design, architecture, refactoring)</li><li>Static analysis(lints, types, compilers, tests, ci)</li><li>Verification(formal, runtime)</li><li>Prose(rules, skills, AGENTS.md)</li><li>Human review</li></ol>
+<p>The broadest part is the codebase itself. Its architecture and APIs shape what an agent finds possible and natural to do. Static analysis comes next, catching mistakes that can be defined precisely. Rules and skills can guide work that requires judgment, but they are advice, and advice can be disregarded. At the narrow tip are corrections that exist only in a person’s review comments. The further down the pyramid a team relies for a recurring correction, the more often it will have to make it again.</p>
+<p>Many teams have already spent a year or two adding rules whenever an agent makes a mistake. That is a natural response, but the instructions can accumulate faster than anyone checks whether they still help. When they begin to contradict each other or describe code that no longer exists, it may be time to declare bankruptcy on the rules. Use ablation to find out which ones actually matter. Turn a rule off, run the same work again, and compare what the agent does. Evals can tell a team whether a skill improves the result. If removing an instruction changes nothing, it may have been taking up space in the agent’s context without doing any work.</p>
+<p>Teams will work at several levels at once. But when an engineer keeps correcting the same mistake, it is worth asking whether the answer belongs in prose at all. A change to an API or a check that fails in CI can make the bad path impossible, even for an agent that never read the rule.</p>
+<h2><a href="https://grok.com/news/reinvent-the-sdlc-around-superintelligence#build-a-loop-you-can-trust">Build a loop you can trust</a></h2>
+<p>Once agents can draw guidance from the codebase and test their own work, the development lifecycle can begin to respond to what happens in the product. A team already collecting feedback in Slack might have a Grok Bot watch for reports of broken behavior and send them to a Grok Build cloud agent. The agent can run the application to reproduce the problem and bring back a proposed fix with evidence. After release, it can check whether the fix holds. If the same mistake keeps appearing, engineers can change the codebase so future agents stop making it.</p>
+<p>A team should start with a version of that loop small enough to understand. It might have agents triage reports across the product and bring their findings to an engineer, adding proposed fixes only after those investigations prove reliable. Or it might choose one internal tool where agents can carry work all the way through release, then extend that approach to other products.</p>
+<p>The small loop lets engineers watch how agents work before trusting them with more. Every recurring failure gives the team a chance to change the environment instead of delivering the same correction in chat.</p>
+<p>One morning, an engineer wakes to 20 agent-written PRs and finds that one copied an old workaround. They trace it to the example the agent followed, remove that example, and add a check that rejects the pattern. Tomorrow’s agents begin in a different codebase. None of them remembers the correction, but the codebase does. Do this enough, and a team can go from babysitting a handful of agents to trusting hundreds of them to ship high-quality code.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>SpaceXSI named a Leader in the IDC MarketScape for Agentic C…</title>
+      <link>https://grok.com/news/idc-marketscape-leader-agentic-coding-software-engineering-technologies</link>
+      <guid isPermaLink="false">https://grok.com/news/idc-marketscape-leader-agentic-coding-software-engineering-technologies?li=1</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Full title: SpaceXSI named a Leader in the IDC MarketScape for Agentic Coding and Software Engineering</description>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/d7cf24272fea&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/d7cf24272fea&amp;lang=en">English</a></p>
+<p>IDC MarketScape evaluates 12 vendors comparing product offerings, capabilities and strategies, and current and future market success.</p>
+<p>SpaceX Super Intelligence (SpaceXSI) has been named a Leader in the IDC MarketScape: Worldwide Agentic Coding and Software Engineering Technologies 2026–2027 Vendor Assessment.</p>
+<p>According to the IDC MarketScape, “SpaceX Super Intelligence is a strong choice for organizations seeking a coding-native environment that spans interactive development and increasingly autonomous execution across multiple model providers.”</p>
+<p><img src="https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/high-res-idc-marketscape-graphic-for-lp-and-social-posts-3-b76dab20.png" alt="IDC MarketScape: Worldwide agentic coding and software engineering technologies, 2026-2027"></p>
+<h2><a href="https://grok.com/news/idc-marketscape-leader-agentic-coding-software-engineering-technologies#from-ai-coding-to-software-factories">From AI coding to software factories</a></h2>
+<p>Enterprise software development is changing shape once again. The first wave of AI helped individual engineers write code faster. The next wave hands off the work itself, with systems that verify their own output across the entire software lifecycle. Agents test, check, and confirm every change, so what reaches your team is ready to merge.</p>
+<p>Until now, building software this way has been limited to a handful of frontier labs. Grok Build brings that capability to every engineering organization, providing the platform to build self-verifying agent systems and the confidence to let them carry work to production.</p>
+<p>The IDC MarketScape highlights the foundation that makes this possible: “SpaceXSI supports interactive development and longer-running cloud agent tasks within one platform, so organizations can apply a common agent harness, context, and governance model across synchronous and delegated work.”</p>
+<h2><a href="https://grok.com/news/idc-marketscape-leader-agentic-coding-software-engineering-technologies#every-model-intelligently-routed">Every model, intelligently routed</a></h2>
+<p>The IDC MarketScape lists focused proprietary model development with external model choice as one of SpaceXSI’s strengths: “SpaceXSI’s acquisition of Cursor combines a coding-specialized model program with frontier-scale compute resources and continued support for external models. This combination gives SpaceXSI the capacity to train, refine, and evaluate proprietary models for software engineering workloads while preserving customer choice across external providers.” Teams get the latest Grok models alongside leading models from Anthropic, OpenAI, and other labs, with intelligent model routing that sends each request to the right one, so every engineering dollar goes further.</p>
+<h2><a href="https://grok.com/news/idc-marketscape-leader-agentic-coding-software-engineering-technologies#human-teams-and-agent-teams-working-as-one">Human teams and agent teams, working as one</a></h2>
+<p>Grok Build pioneered Projects, a combined workspace for human teams and agents to collaborate. Engineers, PMs, and designers direct agents together in Projects, with shared context and a live view of all work in flight, so your existing team works in unison with its agents. Teams using Projects merge 5x more PRs than developers working with coding agents alone.</p>
+<h2><a href="https://grok.com/news/idc-marketscape-leader-agentic-coding-software-engineering-technologies#governance-on-your-terms">Governance on your terms</a></h2>
+<p>Trusting agents with more of the work starts with control over where they run. SpaceXSI supports both cloud and self-hosted deployment, so organizations keep the privacy and data controls they need.</p>
+<p><a href="https://grok.com/safety">Learn more about our security and certifications</a></p>
+<p><a href="https://grok.com/resources/idc-marketscape-leader-agentic-coding-software-engineering-technologies">Download a complimentary excerpt of the IDC MarketScape</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>The Total Economic Impact™ of Grok Build</title>
+      <link>https://grok.com/news/the-total-economic-impact-of-grok-build</link>
+      <guid isPermaLink="false">https://grok.com/news/the-total-economic-impact-of-grok-build?li=1</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/008a0b6e8cce&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/008a0b6e8cce&amp;lang=en">English</a></p>
+<p>Cost Savings and business benefits enabled by Grok Build coding agents.</p>
+<p>Faster coding can leave engineering teams waiting on planning, testing, review, or the work of understanding a legacy system. The bigger opportunity is to increase capacity across the full software development lifecycle, with engineers setting the direction and reviewing the results.</p>
+<p>Today, we're sharing <em>The Total Economic Impact™ Of Grok Build</em>, a 2026 commissioned study conducted by Forrester Consulting on behalf of SpaceX Super Intelligence. The study examines the potential financial impact of Grok Build coding agents and provides a framework for building your own business case.</p>
+<p>Forrester interviewed eight decision-makers across five organizations and modeled a composite enterprise with 2,500 employees, including 300 engineers. The three-year analysis found that the composite organization realized:</p>
+<ul><li><strong>405% return on investment</strong></li><li><strong>$9.6 million in net present value</strong></li><li><strong>Payback in less than six months</strong></li></ul>
+<p>The findings show where that value came from: more software delivered, less effort spent on modernization, and less time required for the work surrounding implementation.</p>
+<h2><a href="https://grok.com/news/the-total-economic-impact-of-grok-build#more-delivery-capacity-from-the-same-team">More delivery capacity from the same team</a></h2>
+<p>The largest quantified benefit came from increasing the amount of engineering work teams could complete with their existing resources.</p>
+<p>Forrester modeled a <strong>30% productivity improvement in coding and implementation activities</strong>, contributing <strong>$5.5 million in benefits</strong> for the composite organization. Interviewees described directing the added capacity toward roadmap priorities, customer requests, bug fixes, and previously deferred projects.</p>
+<p>The IT director at an energy infrastructure organization described the impact:</p>
+<p>&quot;[Grok Build increased] what we deliver by a third and prevented us from having to go out and hire additional staff to meet the demand in front of us.&quot;</p>
+<p>For engineering leaders, that additional capacity creates room to address a growing backlog. For finance leaders, it offers a way to support more output without proportional growth in engineering resources.</p>
+<h2><a href="https://grok.com/news/the-total-economic-impact-of-grok-build#modernization-moves-forward-alongside-new-development">Modernization moves forward alongside new development</a></h2>
+<p>Legacy migrations and technical debt often compete with new product work for the same engineers. Grok Build helped teams understand existing applications, plan changes, refactor code, and validate results with less engineering effort.</p>
+<p>Forrester modeled a <strong>40% reduction in engineering effort for qualifying modernization and migration initiatives</strong>, contributing <strong>$1.7 million in benefits</strong>.</p>
+<p>At one retail technology organization, a legacy migration was expected to require approximately 18 months of manual effort from a full engineering team. Instead, one engineer coordinated Grok Build cloud agents that performed much of the work.</p>
+<p>A chief information officer in energy infrastructure described what this shift made possible:</p>
+<p>&quot;For the first time in my career, I'm able to both modernize long-standing technical debt and build new software capabilities. I could only do one in the past. But now teams are scaling on both ends of the spectrum with AI.&quot;</p>
+<h2><a href="https://grok.com/news/the-total-economic-impact-of-grok-build#less-effort-across-planning-documentation-and-quality-work">Less effort across planning, documentation, and quality work</a></h2>
+<p>The return also came from work before and after implementation. Engineers spent less time gathering requirements, understanding code, and preparing documentation. Teams accelerated portions of testing, review, and remediation while maintaining human oversight.</p>
+<p>For the composite organization, Forrester modeled:</p>
+<ul><li><strong>35% less effort on software planning and documentation</strong>, contributing <strong>$3.2 million in benefits</strong>.</li><li><strong>21% less engineering and QA effort</strong> across testing, review, debugging, remediation, and related activities, contributing <strong>$1.3 million in benefits</strong>.</li><li><strong>70% lower maintenance costs for the relevant automated-testing software</strong>, contributing approximately <strong>$370,000 in savings</strong> after developing an internal alternative to portions of the legacy solution.</li></ul>
+<p>Interviewees also described value beyond the financial model, including improved software quality and reliability, better access to institutional knowledge, and more freedom to prototype and pursue new ideas.</p>
+<h2><a href="https://grok.com/news/the-total-economic-impact-of-grok-build#build-the-case-with-your-own-numbers">Build the case with your own numbers</a></h2>
+<p>Understanding the return also means understanding the investment.</p>
+<p>The full study explains the assumptions, costs, and risk adjustments behind the findings. Use that framework to evaluate where Grok Build could add capacity in your organization, from the backlog your team is working through to the migrations you keep putting off.</p>
+<p><a href="https://grok.com/resources/forrester-total-economic-impact-report-grok-build"><strong>Get full The Total Economic Impact™ of Grok Build →</strong></a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Migrate to Post-Quantum Cryptography with Grok Build</title>
+      <link>https://grok.com/news/post-quantum-migration-with-grok-build</link>
+      <guid isPermaLink="false">https://grok.com/news/post-quantum-migration-with-grok-build?li=1</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/2bb7e4122bbc&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/2bb7e4122bbc&amp;lang=en">English</a></p>
+<p>A new Post-Quantum Upgrade Project template, updated security agents, and forward-deployed engineers help teams move to post-quantum cryptography faster.</p>
+<p>On December 2, <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">the NSA urged organizations</a> to immediately accelerate the transition to post-quantum cryptography (PQC).</p>
+<p>Most engineering teams have treated PQC migrations as a multi-year effort. Here’s how Grok Build is helping teams transition faster:</p>
+<ol><li><strong>Post-Quantum Upgrade Project:</strong> A <a href="https://cursor.com/projects/templates/pqc">new Grok Build Project template</a> coordinates agents to audit your codebase, build a prioritized migration plan, and open upgrade PRs your team can collaborate on and review. Existing paid Teams and Enterprise organizations that start a project from the new Grok Build Project template will <strong>receive a one-time $1,000 credit grant</strong> per organization to be applied against Grok model usage within the Post-Quantum Upgrade Project.</li><li><strong>Updated Security Agents:</strong> Security Review now catches PRs that weaken post-quantum protections, and Vulnerability Remediation scans full repositories and proposes patches for existing gaps.</li><li><strong>Forward-Deployed Engineering (FDE) Fast-Track:</strong> Our forward-deployed engineers are available to help teams connect cloud environments, run initial audits, and kick off migrations in Grok Build.</li></ol>
+<h2><a href="https://grok.com/news/post-quantum-migration-with-grok-build#post-quantum-upgrade-project">Post-Quantum Upgrade Project</a></h2>
+<p>Open the <a href="https://cursor.com/projects/templates/pqc">Post-Quantum Upgrade Project template</a> and select your cloud environment. A coordinator agent will pair with your team to work through the advisory’s six actions:</p>
+<ol><li><strong>Inventory where cryptography is used</strong> across TLS, IPsec, SSH, certificates, code signing, and identity credentials, along with the algorithms each relies on. Weak algorithms flagged by the advisory (including elliptic curves other than P-384 or P-521, EdDSA, deprecated Diffie-Hellman groups, and RSA keys under 3072 bits) get marked automatically.</li><li><strong>Move TLS to 1.3</strong> with post-quantum or hybrid key exchange where available, and remove weaker fallbacks.</li><li><strong>Stand up post-quantum certificate authorities and roots of trust</strong>, or identify the provider that runs them.</li><li><strong>Reissue certificates and re-sign</strong> software, firmware, and update packages with approved algorithms.</li><li><strong>Update dependencies and products</strong> to enable PQC, then remove non-PQC defaults. As the advisory puts it: &quot;Do not leave non-PQC defaults in place.&quot;</li><li><strong>Triage what can’t be upgraded yet</strong>, documenting a mitigation plan for each blocked system.</li></ol>
+<p>The project produces an actionable migration plan, with changes the agents can implement directly surfaced as pull requests for your team to review.</p>
+<h3><a href="https://grok.com/news/post-quantum-migration-with-grok-build#credits-for-teams-and-enterprises">Credits for Teams and Enterprises</a></h3>
+<p>Eligible paid Teams and Enterprise plans receive a one-time grant of $1,000 in Grok credits per organization when starting a project from the <a href="https://cursor.com/projects/templates/pqc">Post-Quantum Upgrade Project template</a>, covering the initial audit and first round of fixes. The credit will be applied to your account immediately after the PQC Project is started and applies to Grok model usage within that project for 30 days. Once the $1,000 has been used, you will be charged for additional token usage.</p>
+<h2><a href="https://grok.com/news/post-quantum-migration-with-grok-build#updates-to-security-agents">Updates to Security Agents</a></h2>
+<p>Migrating once isn’t enough if a later pull request quietly reintroduces a downgrade. Grok Build’s Security Review agent now flags PRs that weaken post-quantum protection, including TLS, SSH, or IPsec downgrades, removed hybrid key exchange, and new classical-only encryption on sensitive paths where post-quantum options are available.</p>
+<p>While Security Review evaluates PR diffs, we’ve brought the same checks to the Vulnerability Remediation agent for full-repository scans. Vulnerability Remediation surfaces existing weak cryptography across your codebase and proposes targeted patches so legacy paths don’t get left behind.</p>
+<h2><a href="https://grok.com/news/post-quantum-migration-with-grok-build#forward-deployed-engineering-support">Forward-Deployed Engineering Support</a></h2>
+<p>For organizations with complex or regulated environments, our forward-deployed engineers can help you connect cloud environments, run initial cross-repo audits, and set up the Post-Quantum Upgrade Project workflow in Grok Build.</p>
+<p>Reach out to your account team, or <a href="https://grok.com/contact-sales">contact our sales team</a> if you’re new to Grok Build or don’t have a dedicated rep, to get started.</p>
+<h2><a href="https://grok.com/news/post-quantum-migration-with-grok-build#start-your-migration-today">Start Your Migration Today</a></h2>
+<p>Industry-wide cryptographic migrations (e.g. from SHA-1 to SHA-256, and from TLS 1.0 to 1.3) have historically taken years. Auditing every service, bumping every dependency, and keeping regressions out of production took years of manual engineering work.</p>
+<p>Post-quantum cryptography is on a shorter clock, and encrypted traffic recorded today can be decrypted later. The difference this time is that your team doesn’t have to map and patch every repository by hand.</p>
+<p>Open the <a href="https://cursor.com/projects/templates/pqc">Post-Quantum Upgrade Project template</a> to audit your codebase and generate a migration plan today.</p>
+<p><strong>Applicable Terms</strong></p>
+<p><strong>Offer terms:</strong> Offer available to paid Teams and Enterprise organizations active as of December 2, 2026 that start a project from the <a href="https://cursor.com/projects/templates/pqc">Post-Quantum Upgrade Project template</a> by January 31, 2027. One $1,000 credit per Customer organization. Credits apply only to Grok model usage within the Post-Quantum Upgrade Project, expire 30 days after grant, have no cash value, and are non-transferable. Once the credit has been used, Customer will be charged for additional token usage. Subject to the terms that govern the account. We may modify or end this offer at any time.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Introducing Grok Bot connectors for small businesses</title>
+      <link>https://grok.com/news/grok-bot-small-business-connectors</link>
+      <guid isPermaLink="false">https://grok.com/news/grok-bot-small-business-connectors?li=1</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/676e1f9dd77c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/676e1f9dd77c&amp;lang=en">English</a></p>
+<p>New connectors let Grok Bot work directly in the tools small businesses use for accounting, sales, their store, and growth.</p>
+<p>Small businesses draw on a range of powerful tools to keep their businesses running and help them grow. But making those tools work together takes time and attention from an already small team, and hiring people who can handle every job well is hard and sometimes out of reach.</p>
+<p>With Grok Bot, you can hand those jobs to Bots that take on whole responsibilities, like bookkeeping, sales, and marketing. That gives you more time to plan what's next and try new ways to grow.</p>
+<p>To make this possible, we've been rolling out connectors that let Grok Bot work directly in these tools. We recently added QuickBooks, Google Search Console, Google Analytics, and Google Ads.</p>
+<p><img src="https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,width=1920,height=1008,f=auto/v1/website/smb-connectors-07355d04.png" alt="Logo wall of the 12 small business connectors"></p>
+<p>With these connections, Grok Bot can help across four key areas of your business:</p>
+<ul><li><strong>Finance, accounting and payroll:</strong> QuickBooks and Gusto. Understand your finances, draft invoices, and manage payroll information.</li><li><strong>Sales and leads:</strong> GoHighLevel, HubSpot, Zoho, WhatsApp Business, and Jobber. Follow up with leads, manage your pipeline, and message customers.</li><li><strong>Store:</strong> Shopify. Check sales, manage orders, and update your store.</li><li><strong>Growth:</strong> Google Search Console, Google Analytics, Google Ads, and TikTok Business. Understand what brings customers to your site and create content and campaigns to reach more.</li></ul>
+<p>For small companies, this means they can cover more ground without overloading their teams. David Harrison runs <a href="https://tryfitmanager.com/">FitManager</a>, which sells body-scan systems to gyms, clinics, and retail stores, with a team of four. His Bots bring together billing, expenses, and accounting data to help him understand the business and plan its growth.</p>
+<blockquote>“Grok Bot has made my small business function and appear as one of the big players in my space, with less staff than I had before.”</blockquote>
+<p>David HarrisonFitManager</p>
+<h2><a href="https://grok.com/news/grok-bot-small-business-connectors#manage-accounting-and-payroll-with-quickbooks-and-gusto">Manage accounting and payroll with QuickBooks and Gusto</a></h2>
+<p>Keeping track of money and paying the people who work for you are essential parts of running a small business. Connectors for QuickBooks and Gusto let your Bots take on that work, from answering questions about cash flow and profit to drafting invoices and working with payroll information.</p>
+<p>A Bot can check who still owes you, draft payment reminders, and help you understand how outstanding invoices affect your cash position. Bringing this work into one place makes it easier to stay on top of the numbers and decide what needs attention.</p>
+<p>At FitManager, David’s finance Bot pulls together billing from Stripe, expenses from Mercury, and accounting data from QuickBooks to build a P&amp;L. His strategy Bot then uses it to help him develop a three-year plan for the business. “I just said, give me a P&amp;L, start working on something like that. I didn’t even know what a P&amp;L really was at the time. Plug it all in and I can actually get it just from Grok Bot being able to talk to these systems. That’s insane.”</p>
+<p>Most owners already have this data, just spread across their bank, their payment processor, and their books. Once those are connected, a Bot can show you where the cash is going and what's driving your growth.</p>
+<h2><a href="https://grok.com/news/grok-bot-small-business-connectors#follow-up-with-sales-and-leads-with-gohighlevel-hubspot-zoho-whatsapp-business-and-jobber">Follow up with sales and leads with GoHighLevel, HubSpot, Zoho, WhatsApp Business, and Jobber</a></h2>
+<p>Keeping up with new leads takes attention throughout the day, often while a small team is busy serving existing customers. Connectors for GoHighLevel, HubSpot, Zoho, WhatsApp Business, and Jobber let your Bots help manage those conversations and keep your sales pipeline moving.</p>
+<p>A Bot can follow up with a new lead, ask what they need, and check your team’s availability before offering an appointment. When a customer is ready to talk, it can brief the person handling sales so they can pick up the conversation with the context they need.</p>
+<p>At <a href="https://blackridgefilm.com/">Blackridge Film</a>, a window film company in South Florida, Jordan Riger uses sales Bots to qualify leads through GoHighLevel and help get them booked in. He’s testing four sales personas to see which Bot earns the most bookings and closed jobs.</p>
+<p>“We have an automation through GoHighLevel that sends them a text, and then one of our sales agents reaches out. Each one has its own name and its own personality.”</p>
+<p>Every lead gets a fast answer, and your team spends its time on the conversations that are ready to close.</p>
+<h2><a href="https://grok.com/news/grok-bot-small-business-connectors#run-your-store-with-shopify">Run your store with Shopify</a></h2>
+<p>Store owners need a clear view of sales and orders, and a way to keep fulfillment on track. The Shopify connector lets your Bots help manage that work and make updates to your store.</p>
+<p>A Bot can coordinate an order across Shopify and the people responsible for shipping it. When fulfillment involves a supplier or manufacturer, it can pass along the order details, follow up on progress, and add tracking information to Shopify so the customer stays informed.</p>
+<p>Tom Charlebois runs <a href="https://iodinepure.com/">IodinePure</a> and <a href="https://nutarniq.com">Nutarniq</a>, which sells foot care products and Neuropathy Supplements to more than 200 clinics, with a team of four. He used to coordinate large orders with his manufacturer himself or through an assistant. “That was a huge bottleneck.” Now his Bot posts those orders in a Slack channel shared with the manufacturer, then adds the tracking number to Shopify when the manufacturer replies, triggering a notification to the customer. Orders reach customers faster, and nobody has to watch over the handoff.</p>
+<p>Thread#wholesale-fulfillment</p>
+<p>Ops BotAGENT9:14 AM</p>
+<p>New clinic order ready for fulfillment — <strong>Order 4821</strong> for <strong>Stockton Healthworks</strong> (Stockton, CA):</p>
+<ul><li>24 × Restorative Zinc Lozenges</li><li>18 × Echinacea Max (60 ct)</li><li>Ship via UPS Ground · PO HP-904</li></ul>
+<p>Reply here with the tracking number once packed and I'll update Shopify.</p>
+<p>2 replies</p>
+<p><img src="https://grok.com/grok-marketing-site/_next/static/media/devon-reyes.3xj0rdoz8ok_d.jpg?dpl=5d51ee8f5425abc87437fa4fa6dd97a2d5264687" alt=""></p>
+<p>Devon Reyes11:02 AM</p>
+<p>All packed and staged for afternoon pickup! UPS tracking: <code>1Z999AA10123456784</code></p>
+<p>Ops BotAGENT11:02 AM</p>
+<p>Thanks @Devon Reyes! Added <code>1Z999AA10123456784</code> to Order 4821 in Shopify — Stockton Healthworks has been notified automatically.</p>
+<h2><a href="https://grok.com/news/grok-bot-small-business-connectors#grow-your-business-with-google-search-console-google-analytics-google-ads-and-tiktok-business">Grow your business with Google Search Console, Google Analytics, Google Ads, and TikTok Business</a></h2>
+<p>Search and advertising take regular attention to turn into steady sources of new customers. With Google Search Console, Google Analytics, Google Ads, and TikTok Business connected, your Bots can help you understand what’s working and use that information to shape your content and campaigns.</p>
+<p>Your Bots can review search performance, study competing sites, and write content to address gaps. They can keep working on a regular schedule, using results to guide what they do next and asking for your approval before changes go live.</p>
+<p>At IodinePure and Nutarniq, Tom uses his Bot as his SEO team. In a couple of weeks, it reworked all 99 articles on one site and 163 on the other, rewriting meta tags, renamed images, and improved the mobile site's speed. &quot;It pays for itself just on the sales that I've gotten from SEO.&quot;</p>
+<p>With Grok Bot, the work happens every day, not just when you find time for it.</p>
+<h2><a href="https://grok.com/news/grok-bot-small-business-connectors#train-your-bots-like-new-hires">Train your Bots like new hires</a></h2>
+<p>None of these owners started by handing a Bot their whole business. They started with one role, gave that Bot the tools it needed, and handed over more as the work proved reliable. Tom created a Bot for each role his last company had, like SEO and head of marketing. &quot;I know every role in my company and what they should be doing. So I can give it to a bot and teach it properly.&quot;</p>
+<p>With Grok Bot, small businesses can fill new roles quickly, with Bots that work in the tools their team already uses and get better over time as they gain experience and learn your business.</p>
+<h2><a href="https://grok.com/news/grok-bot-small-business-connectors#get-started-with-grok-bot-small-business-connectors">Get started with Grok Bot small business connectors</a></h2>
+<p>A good place to begin is a job you already know how to do well. Give your Bot the tools and context it needs, teach it how you want the work done, and explain which decisions you want it to bring back to you. As the work proves reliable, you can expand its responsibilities.</p>
+<p>To connect your first app, open <a href="https://cursor.com/grok-bot/link/v1/marketplace?tab=plugins"><strong>Connect apps</strong></a> in the Grok Bot sidebar on desktop and next to the search bar in mobile. You can also ask your Bot to connect an app.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Cursor is now Grok Build</title>
+      <link>https://grok.com/news/cursor-is-now-grok-build</link>
+      <guid isPermaLink="false">https://grok.com/news/cursor-is-now-grok-build?li=1</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/8ba2597310ef&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/8ba2597310ef&amp;lang=en">English</a></p>
+<p>SpaceXSI’s and Cursor’s coding products come together under the Grok Build brand.</p>
+<p><img src="https://grok.com/grok-marketing-site/images/news/cursor-is-now-grok-build/launch-film-poster-e0e7b193.png" alt="Grok Build, the launch film"></p>
+<p><a href="https://media.x.ai/v1/website/grokbuild-launch-1d9d8257.mp4">Grok Build, the launch film</a></p>
+<p>Today, we’re bringing SpaceXSI’s and Cursor’s AI coding products together under one name: Grok Build.</p>
+<p>Cursor becomes the Grok Build desktop app, with improved performance and new features to help teams collaborate. The Grok Build TUI becomes its companion terminal product, now with Cursor’s agent harness and third-party models built in. The core app experience is unchanged: the IDE, your agent sessions, and third-party models all work as they did before.</p>
+<p>In August, SpaceX completed its acquisition of Cursor, bringing the SpaceXSI and Cursor teams under one roof. We’ve brought our product and ML teams together, and as one team, we’re unifying our brand under Grok:</p>
+<ul><li><strong>Grok:</strong> general chat assistant</li><li><strong>Grok Build:</strong> coding app, built for developers and enterprise teams</li><li><strong>Grok Bot:</strong> AI teammates for general knowledge work</li><li><strong>Grok API:</strong> products for voice, image, and more</li><li><strong>Grok Origin:</strong> agent-first code repository</li></ul>
+<ul><li>GrokGeneral chat assistant</li><li>Grok BuildCoding app, built for developers and enterprise teams</li><li>Grok BotAI teammates for general knowledge work</li><li>Grok APIProducts for voice, image, and more</li><li>Grok OriginAgent-first code repository</li></ul>
+<p>Repositories</p>
+<p>billing</p>
+<p>Unify invoice totals</p>
+<p>One tax helper</p>
+<p>Drop legacy rounding</p>
+<p>web</p>
+<p>Usage dashboard</p>
+<p>Unify invoice totalsUnify invoice totals</p>
+<p>Fold the three invoice totals into one helper.</p>
+<p>Ran pnpm test · 48 passed</p>
+<p>2 Files ChangedReview</p>
+<p>totals.ts+24−61</p>
+<p>invoice.ts+3−18</p>
+<p>Unify invoice totalsUnify invoice totals</p>
+<p>Fold the three invoice totals into one helper.</p>
+<p>Ran pnpm test · 48 passed</p>
+<p>2 Files ChangedReview</p>
+<p>totals.ts+24−61</p>
+<p>invoice.ts+3−18</p>
+<h2><a href="https://grok.com/news/cursor-is-now-grok-build#the-new-grok-build">The new Grok Build</a></h2>
+<p>For this release, we completely rewrote the Agents Window, the primary interface for coding with agents in Grok Build. The new Agents Window loads faster, uses less memory, and is 3x more responsive.</p>
+<p>Switching between long agent chats, which used to take up to a few seconds, now feels instant.</p>
+<p>To achieve this, we rearchitected the app, moving heavy work into separate worker threads, freeing up the renderer to respond to user actions as quickly as possible. The Agents Window is also no longer built on top of the IDE’s VS Code internals. It’s designed from the ground up for managing dozens or hundreds of agents in parallel.</p>
+<p>Grok Build on the web now runs on the same foundation as the new Agents Window, so cloud agents and Projects work just as well in your browser as on desktop.</p>
+<p>We did the rewrite itself using Grok Build Projects. A small team of engineers, PMs, and designers worked in one team project, with shared context and multi-agent coordination across team members. The rewrite was completed in weeks instead of the months initially planned.</p>
+<p>We’ve also added many new features to Grok Build in recent weeks, including:</p>
+<ul><li><strong>Projects, rebuilt for multiplayer.</strong> Multiple team members now work with agents in a shared space, with shared context, to ship complex features or migrations.</li><li><strong>Apps.</strong> Deploy what you build as a hosted app, and share it with a URL.</li><li><strong>Agents SDK.</strong> Build your own agents and apps on the same harness that powers Grok Build.</li><li><strong>Computer use, local and in the cloud.</strong> Grok Build agents can drive desktop apps and check UI work, on your machine or on cloud VMs.</li><li><strong>Agents over SSH</strong> now keep working, even with your laptop closed.</li></ul>
+<ul><li>ProjectsRebuilt for multiplayer: your team and its agents in one shared space.Billing refactor<img src="https://grok.com/grok-marketing-site/_next/static/media/ana-reyes.1fn4303c2iqjd.jpg?dpl=5d51ee8f5425abc87437fa4fa6dd97a2d5264687" alt=""><img src="https://grok.com/grok-marketing-site/_next/static/media/marcus-lee.3n0y425p059ju.jpg?dpl=5d51ee8f5425abc87437fa4fa6dd97a2d5264687" alt=""><img src="https://grok.com/grok-marketing-site/_next/static/media/priya-natarajan.4341j5vdc8tkl.jpg?dpl=5d51ee8f5425abc87437fa4fa6dd97a2d5264687" alt=""><img src="https://grok.com/grok-marketing-site/_next/static/media/sara-whitfield.12x53ym0big4g.jpg?dpl=5d51ee8f5425abc87437fa4fa6dd97a2d5264687" alt="">Project createdlots of duplicate logic in this repo, can we unify?Worked for 2s</li><li>AppsDeploy what you build as a hosted app, and share it with a URL.AppsNot nowPublishDT-96KSH</li><li>Agents SDKBuild your own agents on the same harness that powers Grok Build.Triage agentRunningLabels and routes new issuesRunningCode review agentRunningReviews every pull requestRunning</li><li>Computer useAgents drive desktop apps and check UI work, locally or in the cloud.Enable computer useAccess app interfacesAllowUse screenshots as contextAllow</li></ul>
+<p>Grok Build’s new Agents Window is available in open beta today and will be rolled out more broadly in the coming weeks.</p>
+<h2><a href="https://grok.com/news/cursor-is-now-grok-build#grok-build-tui">Grok Build TUI</a></h2>
+<p>launch — grok</p>
+<p>Grok Build</p>
+<p>~/launch · main</p>
+<p>❯  Plan, search, build anything</p>
+<p>/ commands@ files! shell</p>
+<p>The terminal is where many developers building with agents prefer to work. The new Grok Build TUI keeps the original Grok Build TUI interface that developers love, and runs a new, improved version of Cursor’s agent harness underneath. Users coming from the Cursor CLI get a range of new capabilities, including agent-to-agent coordination, workflows, and memory.</p>
+<h3><a href="https://grok.com/news/cursor-is-now-grok-build#whats-new-in-this-release">What’s new in this release</a></h3>
+<ul><li><strong>Third-party model support.</strong> Use the latest models from Anthropic, Google, and open models right in the terminal.</li><li><strong>Code mode and workflows.</strong> Automatically break down large tasks, run them across hundreds of agents in parallel, verify the work, and summarize the results in one report.</li><li><strong>Dynamic memory.</strong> Agents learn from your sessions and carry that knowledge forward, so each session starts where the last one left off.</li><li><strong>Agent-to-agent messaging.</strong> Subagents in a session can talk to each other directly, coordinating and unblocking one another, and you can step in and steer any of them at any level.</li><li><strong>Remote control.</strong> Start a session on your laptop and keep steering it from the Grok Build mobile app. Commands, file edits, and tests still run on your machine.</li></ul>
+<p>Grok Build TUI is interoperable with other coding CLIs. Run <code>/import-claude</code> to bring over your Claude Code settings in one step, including permissions, environment variables, MCP servers, and hooks. Run <code>/resume-claude</code> or <code>/resume-codex</code> to pick up your previous Claude Code or Codex sessions in Grok Build.</p>
+<h2><a href="https://grok.com/news/cursor-is-now-grok-build#starting-december-7-use-build-in-place-of-cursor">Starting December 7, use @Build in place of @Cursor</a></h2>
+<p>If you currently tag <code>@Cursor</code> in Slack, GitHub, Linear, Jira, or other apps, switch to <code>@Build</code> starting December 7. Command-line and API automations calling <code>agent</code> will keep working as written.</p>
+<h2><a href="https://grok.com/news/cursor-is-now-grok-build#looking-ahead">Looking ahead</a></h2>
+<p>The new Grok Build is the most complete and powerful set of coding tools we’ve ever built, bringing the best agent, desktop app, terminal interface, and models together in one place. Looking ahead to 2027, we plan to bring online an additional 10 GW of compute capacity and launch our first Starmind satellite, making space-based compute a reality. That means much smarter models and much more capable agents for everyone who builds with Grok Build.</p>
+<p>Try the new Grok Build on the desktop or in the terminal. Join our <a href="https://luma.com/n347hljj">workshop</a> on December 3rd to learn more. We welcome your feedback.</p>
+<p>Try the new Grok Build</p>
+<p><a href="https://grok.com/product/download#build">Get Grok Build</a><a href="https://grok.com/product/build/changelog">Read changelog</a></p>]]></content:encoded>
+    </item>
     <item>
       <title>Building an accounting team with Grok Bot</title>
-      <link>https://x.ai/news/grok-bot-accounting</link>
+      <link>https://grok.com/news/grok-bot-accounting</link>
       <guid isPermaLink="false">https://x.ai/news/grok-bot-accounting?li=1</guid>
       <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/1475c8137851&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/1475c8137851&amp;lang=en">English</a></p>
@@ -80,7 +486,7 @@
     </item>
     <item>
       <title>Introducing Grok Bot 1.0</title>
-      <link>https://x.ai/news/grok-bot-1-0</link>
+      <link>https://grok.com/news/grok-bot-1-0</link>
       <guid isPermaLink="false">https://x.ai/news/grok-bot-1-0?li=1</guid>
       <pubDate>Wed, 11 Nov 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/e31c17dbbe3f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/e31c17dbbe3f&amp;lang=en">English</a></p>
@@ -116,7 +522,7 @@
     </item>
     <item>
       <title>Giving every team a data scientist with Grok Bot</title>
-      <link>https://x.ai/news/data-bot</link>
+      <link>https://grok.com/news/data-bot</link>
       <guid isPermaLink="false">https://x.ai/news/data-bot?li=1</guid>
       <pubDate>Mon, 02 Nov 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/de0a5e46e19e&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/de0a5e46e19e&amp;lang=en">English</a></p>
@@ -162,7 +568,7 @@
     </item>
     <item>
       <title>Your next sales teammate should be a Grok Bot</title>
-      <link>https://x.ai/news/grok-bot-sales</link>
+      <link>https://grok.com/news/grok-bot-sales</link>
       <guid isPermaLink="false">https://x.ai/news/grok-bot-sales?li=1</guid>
       <pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/2cf69418651c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/2cf69418651c&amp;lang=en">English</a></p>
@@ -205,7 +611,7 @@
     </item>
     <item>
       <title>Introducing the SpaceX Super Intelligence Partner Network</title>
-      <link>https://x.ai/news/partnernetworkannouncement</link>
+      <link>https://spacexsi.com/news/partnernetworkannouncement</link>
       <guid isPermaLink="false">https://x.ai/news/partnernetworkannouncement?li=1</guid>
       <pubDate>Thu, 22 Oct 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/da5fa7cddb0b&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/da5fa7cddb0b&amp;lang=en">English</a></p>
@@ -408,7 +814,7 @@
     </item>
     <item>
       <title>Using Grok Bot to detect and respond to incidents</title>
-      <link>https://x.ai/news/incident-sweep</link>
+      <link>https://grok.com/news/incident-sweep</link>
       <guid isPermaLink="false">https://x.ai/news/incident-sweep?li=1</guid>
       <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/0de9428d3548&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/0de9428d3548&amp;lang=en">English</a></p>
@@ -440,7 +846,7 @@
     </item>
     <item>
       <title>Introducing Grok Voice 3.0</title>
-      <link>https://x.ai/news/grok-voice-3</link>
+      <link>https://grok.com/news/grok-voice-3</link>
       <guid isPermaLink="false">https://x.ai/news/grok-voice-3?li=1</guid>
       <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/12251940b3b4&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/12251940b3b4&amp;lang=en">English</a></p>
@@ -472,7 +878,7 @@
     </item>
     <item>
       <title>Introducing The X Subscription</title>
-      <link>https://x.ai/news/x-subscription</link>
+      <link>https://grok.com/news/x-subscription</link>
       <guid isPermaLink="false">https://x.ai/news/x-subscription?li=1</guid>
       <pubDate>Mon, 12 Oct 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/ec0714e7c8ff&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/ec0714e7c8ff&amp;lang=en">English</a></p>
@@ -520,7 +926,7 @@
     </item>
     <item>
       <title>Team Bots: shared AI teammates that learn as they work</title>
-      <link>https://x.ai/news/team-bots</link>
+      <link>https://grok.com/news/team-bots</link>
       <guid isPermaLink="false">https://x.ai/news/team-bots?li=1</guid>
       <pubDate>Mon, 28 Sep 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/52b14ec01b86&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/52b14ec01b86&amp;lang=en">English</a></p>
@@ -579,7 +985,7 @@
     </item>
     <item>
       <title>How SpaceXSI is using Grok Bot to scale customer support</title>
-      <link>https://x.ai/news/grok-bot-customer-support</link>
+      <link>https://grok.com/news/grok-bot-customer-support</link>
       <guid isPermaLink="false">https://x.ai/news/grok-bot-customer-support?li=1</guid>
       <pubDate>Tue, 22 Sep 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/03d2992c5a1b&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/03d2992c5a1b&amp;lang=en">English</a></p>
@@ -623,7 +1029,7 @@
     </item>
     <item>
       <title>Introducing Grok 4.7</title>
-      <link>https://x.ai/news/grok-4-7</link>
+      <link>https://spacexsi.com/news/grok-4-7</link>
       <guid isPermaLink="false">https://x.ai/news/grok-4-7?li=1</guid>
       <pubDate>Mon, 21 Sep 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/39b901174b54&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/39b901174b54&amp;lang=en">English</a></p>
@@ -652,8 +1058,14 @@
 <p>Get started today at <a href="https://grok.com/product/build">grok.com</a></p>]]></content:encoded>
     </item>
     <item>
+      <title>Previous posts.</title>
+      <link>https://spacexsi.com/news#news-previous-title</link>
+      <guid isPermaLink="false">https://spacexsi.com/news#news-previous-title?li=1</guid>
+      <pubDate>Mon, 21 Sep 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
       <title>Introducing Grok Voice Transcribe 2.0</title>
-      <link>https://x.ai/news/grok-voice-transcribe-2</link>
+      <link>https://grok.com/news/grok-voice-transcribe-2</link>
       <guid isPermaLink="false">https://x.ai/news/grok-voice-transcribe-2?li=1</guid>
       <pubDate>Fri, 18 Sep 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/ce5508c16c0a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/ce5508c16c0a&amp;lang=en">English</a></p>
@@ -693,7 +1105,7 @@
     </item>
     <item>
       <title>Memory in Grok Build</title>
-      <link>https://x.ai/news/grok-build-memory</link>
+      <link>https://grok.com/news/grok-build-memory</link>
       <guid isPermaLink="false">https://x.ai/news/grok-build-memory?li=1</guid>
       <pubDate>Wed, 16 Sep 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/e3779e8809a6&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/e3779e8809a6&amp;lang=en">English</a></p>
@@ -722,7 +1134,7 @@
     </item>
     <item>
       <title>Setting Grok Bot loose on procurement</title>
-      <link>https://x.ai/news/grok-bot-procurement</link>
+      <link>https://grok.com/news/grok-bot-procurement</link>
       <guid isPermaLink="false">https://x.ai/news/grok-bot-procurement?li=1</guid>
       <pubDate>Fri, 04 Sep 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/b0f85a5b0723&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/b0f85a5b0723&amp;lang=en">English</a></p>
@@ -776,7 +1188,7 @@
     </item>
     <item>
       <title>Designing Grok Bot for a world of persistent agents</title>
-      <link>https://x.ai/news/designing-grok-bot</link>
+      <link>https://grok.com/news/designing-grok-bot</link>
       <guid isPermaLink="false">https://x.ai/news/designing-grok-bot?li=1</guid>
       <pubDate>Thu, 03 Sep 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/c3a0d443767e&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/c3a0d443767e&amp;lang=en">English</a></p>
@@ -855,7 +1267,7 @@
     </item>
     <item>
       <title>Grok Bot for Enterprise</title>
-      <link>https://x.ai/news/grok-bot-for-enterprise</link>
+      <link>https://grok.com/news/grok-bot-for-enterprise</link>
       <guid isPermaLink="false">https://x.ai/news/grok-bot-for-enterprise?li=1</guid>
       <pubDate>Thu, 03 Sep 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/eef9c9e362bd&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/eef9c9e362bd&amp;lang=en">English</a></p>
@@ -882,7 +1294,7 @@
     </item>
     <item>
       <title>Biosecurity at the frontier</title>
-      <link>https://x.ai/news/biosafety-at-the-frontier</link>
+      <link>https://spacexsi.com/news/biosafety-at-the-frontier</link>
       <guid isPermaLink="false">https://x.ai/news/biosafety-at-the-frontier?li=1</guid>
       <pubDate>Tue, 01 Sep 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/d4276b2db901&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/d4276b2db901&amp;lang=en">English</a></p>
@@ -915,7 +1327,7 @@
     </item>
     <item>
       <title>Grok Bot now works with X</title>
-      <link>https://x.ai/news/grok-bot-and-x</link>
+      <link>https://grok.com/news/grok-bot-and-x</link>
       <guid isPermaLink="false">https://x.ai/news/grok-bot-and-x?li=1</guid>
       <pubDate>Sat, 29 Aug 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/a39ebb9cbdf1&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/a39ebb9cbdf1&amp;lang=en">English</a></p>
@@ -927,7 +1339,7 @@
     </item>
     <item>
       <title>Grok 4.6 on Microsoft Foundry</title>
-      <link>https://x.ai/news/grok-4-6-microsoft-foundry</link>
+      <link>https://spacexsi.com/news/grok-4-6-microsoft-foundry</link>
       <guid isPermaLink="false">https://x.ai/news/grok-4-6-microsoft-foundry?li=1</guid>
       <pubDate>Wed, 26 Aug 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/f13ed961c414&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/f13ed961c414&amp;lang=en">English</a></p>
@@ -941,7 +1353,7 @@
     </item>
     <item>
       <title>Grok Bot is now included with more plans</title>
-      <link>https://x.ai/news/grok-bot-more-plans</link>
+      <link>https://grok.com/news/grok-bot-more-plans</link>
       <guid isPermaLink="false">https://x.ai/news/grok-bot-more-plans?li=1</guid>
       <pubDate>Wed, 26 Aug 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/a68f4a2bcd37&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/a68f4a2bcd37&amp;lang=en">English</a></p>
@@ -966,7 +1378,7 @@
     </item>
     <item>
       <title>Grok 4.6 on Gemini Enterprise Agent Platform</title>
-      <link>https://x.ai/news/grok-4-6-vertex-ai</link>
+      <link>https://spacexsi.com/news/grok-4-6-vertex-ai</link>
       <guid isPermaLink="false">https://x.ai/news/grok-4-6-vertex-ai?li=1</guid>
       <pubDate>Fri, 21 Aug 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/f2610a1bfd1f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/f2610a1bfd1f&amp;lang=en">English</a></p>
@@ -982,7 +1394,7 @@
     </item>
     <item>
       <title>Grok 4.6 on Amazon Bedrock</title>
-      <link>https://x.ai/news/grok-4-6-amazon-bedrock</link>
+      <link>https://spacexsi.com/news/grok-4-6-amazon-bedrock</link>
       <guid isPermaLink="false">https://x.ai/news/grok-4-6-amazon-bedrock?li=1</guid>
       <pubDate>Wed, 19 Aug 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/aacd3776a4d3&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/aacd3776a4d3&amp;lang=en">English</a></p>
@@ -998,7 +1410,7 @@
     </item>
     <item>
       <title>Grok Build on web and mobile</title>
-      <link>https://x.ai/news/grok-build-for-everyone</link>
+      <link>https://grok.com/news/grok-build-for-everyone</link>
       <guid isPermaLink="false">https://x.ai/news/grok-build-for-everyone?li=1</guid>
       <pubDate>Wed, 19 Aug 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/3355d4417267&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/3355d4417267&amp;lang=en">English</a></p>
@@ -1041,7 +1453,7 @@
     </item>
     <item>
       <title>Grok 4.6 in GitHub Copilot</title>
-      <link>https://x.ai/news/grok-4-6-github-copilot</link>
+      <link>https://spacexsi.com/news/grok-4-6-github-copilot</link>
       <guid isPermaLink="false">https://x.ai/news/grok-4-6-github-copilot?li=1</guid>
       <pubDate>Fri, 14 Aug 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/2a68d8196b36&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/2a68d8196b36&amp;lang=en">English</a></p>
@@ -1053,7 +1465,7 @@
     </item>
     <item>
       <title>Introducing Grok 4.6</title>
-      <link>https://x.ai/news/grok-4-6</link>
+      <link>https://spacexsi.com/news/grok-4-6</link>
       <guid isPermaLink="false">https://x.ai/news/grok-4-6?li=1</guid>
       <pubDate>Wed, 12 Aug 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/66321e57ae7a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/66321e57ae7a&amp;lang=en">English</a></p>
@@ -1089,7 +1501,7 @@
     </item>
     <item>
       <title>Introducing Grok Bot</title>
-      <link>https://x.ai/news/introducing-grok-bot</link>
+      <link>https://grok.com/news/introducing-grok-bot</link>
       <guid isPermaLink="false">https://x.ai/news/introducing-grok-bot?li=1</guid>
       <pubDate>Tue, 11 Aug 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/61f8622f16d3&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/61f8622f16d3&amp;lang=en">English</a></p>
@@ -1136,7 +1548,7 @@
     </item>
     <item>
       <title>Imagine Image 2.0</title>
-      <link>https://x.ai/news/grok-imagine-image-2</link>
+      <link>https://grok.com/news/grok-imagine-image-2</link>
       <guid isPermaLink="false">https://x.ai/news/grok-imagine-image-2?li=1</guid>
       <pubDate>Fri, 07 Aug 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/ccbfd7bc75a8&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/ccbfd7bc75a8&amp;lang=en">English</a></p>
@@ -1272,7 +1684,7 @@ print(response.url)</code></pre>
     </item>
     <item>
       <title>Imagine Video 1.5 with References</title>
-      <link>https://x.ai/news/grok-imagine-video-1-5-references</link>
+      <link>https://grok.com/news/grok-imagine-video-1-5-references</link>
       <guid isPermaLink="false">https://x.ai/news/grok-imagine-video-1-5-references?li=1</guid>
       <pubDate>Fri, 31 Jul 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/3c59c1683b41&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/3c59c1683b41&amp;lang=en">English</a></p>
@@ -1327,7 +1739,7 @@ print(response.url)</code></pre>
     </item>
     <item>
       <title>Introducing Grok Voice 2.0</title>
-      <link>https://x.ai/news/grok-voice-think-fast-2</link>
+      <link>https://spacexsi.com/news/grok-voice-think-fast-2</link>
       <guid isPermaLink="false">https://x.ai/news/grok-voice-think-fast-2?li=1</guid>
       <pubDate>Wed, 29 Jul 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/a4ea106eb857&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/a4ea106eb857&amp;lang=en">English</a></p>
@@ -1360,7 +1772,7 @@ print(response.url)</code></pre>
     </item>
     <item>
       <title>Introducing Build Mode</title>
-      <link>https://x.ai/news/grok-build-mode</link>
+      <link>https://grok.com/news/grok-build-mode</link>
       <guid isPermaLink="false">https://x.ai/news/grok-build-mode?li=1</guid>
       <pubDate>Tue, 28 Jul 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/bdb7d10d1134&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/bdb7d10d1134&amp;lang=en">English</a></p>
@@ -1390,7 +1802,7 @@ print(response.url)</code></pre>
     </item>
     <item>
       <title>Grok 4.5 in GitHub Copilot</title>
-      <link>https://x.ai/news/grok-github-copilot</link>
+      <link>https://spacexsi.com/news/grok-github-copilot</link>
       <guid isPermaLink="false">https://x.ai/news/grok-github-copilot?li=1</guid>
       <pubDate>Tue, 28 Jul 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/17328a0f00ee&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/17328a0f00ee&amp;lang=en">English</a></p>
@@ -1402,7 +1814,7 @@ print(response.url)</code></pre>
     </item>
     <item>
       <title>Grok in Google Workspace</title>
-      <link>https://x.ai/news/introducing-google-workspace-addon</link>
+      <link>https://grok.com/news/introducing-google-workspace-addon</link>
       <guid isPermaLink="false">https://x.ai/news/introducing-google-workspace-addon?li=1</guid>
       <pubDate>Fri, 24 Jul 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/ff9a5c1479e9&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/ff9a5c1479e9&amp;lang=en">English</a></p>
@@ -1420,7 +1832,7 @@ print(response.url)</code></pre>
     </item>
     <item>
       <title>Workflows in Grok Build</title>
-      <link>https://x.ai/news/workflows</link>
+      <link>https://grok.com/news/workflows</link>
       <guid isPermaLink="false">https://x.ai/news/workflows?li=1</guid>
       <pubDate>Thu, 23 Jul 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/6415582bccdc&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/6415582bccdc&amp;lang=en">English</a></p>
@@ -1442,7 +1854,7 @@ print(response.url)</code></pre>
     </item>
     <item>
       <title>Bringing Grok 4.5 to iOS, Android, Web, and X</title>
-      <link>https://x.ai/news/grok-4-5-everywhere</link>
+      <link>https://grok.com/news/grok-4-5-everywhere</link>
       <guid isPermaLink="false">https://x.ai/news/grok-4-5-everywhere?li=1</guid>
       <pubDate>Wed, 22 Jul 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/68223e75ebd4&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/68223e75ebd4&amp;lang=en">English</a></p>
@@ -1456,7 +1868,7 @@ print(response.url)</code></pre>
     </item>
     <item>
       <title>Introducing Grok for Outlook</title>
-      <link>https://x.ai/news/introducing-outlook-addin</link>
+      <link>https://grok.com/news/introducing-outlook-addin</link>
       <guid isPermaLink="false">https://x.ai/news/introducing-outlook-addin?li=1</guid>
       <pubDate>Tue, 21 Jul 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/f8f038096d19&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/f8f038096d19&amp;lang=en">English</a></p>
@@ -1472,7 +1884,7 @@ print(response.url)</code></pre>
     </item>
     <item>
       <title>Introducing Grok for Excel</title>
-      <link>https://x.ai/news/introducing-excel-addin</link>
+      <link>https://grok.com/news/introducing-excel-addin</link>
       <guid isPermaLink="false">https://x.ai/news/introducing-excel-addin?li=1</guid>
       <pubDate>Mon, 20 Jul 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/c56614b1f012&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/c56614b1f012&amp;lang=en">English</a></p>
@@ -1488,7 +1900,7 @@ print(response.url)</code></pre>
     </item>
     <item>
       <title>Introducing Grok 4.5</title>
-      <link>https://x.ai/news/grok-4-5</link>
+      <link>https://spacexsi.com/news/grok-4-5</link>
       <guid isPermaLink="false">https://x.ai/news/grok-4-5?li=1</guid>
       <pubDate>Thu, 16 Jul 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/c5fe4e158440&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/c5fe4e158440&amp;lang=en">English</a></p>
@@ -1539,7 +1951,7 @@ print(response.url)</code></pre>
     </item>
     <item>
       <title>Automations in Grok</title>
-      <link>https://x.ai/news/grok-automations</link>
+      <link>https://grok.com/news/grok-automations</link>
       <guid isPermaLink="false">https://x.ai/news/grok-automations?li=1</guid>
       <pubDate>Thu, 16 Jul 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/be250a252309&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/be250a252309&amp;lang=en">English</a></p>
@@ -1563,7 +1975,7 @@ print(response.url)</code></pre>
     </item>
     <item>
       <title>Grok Build is Now Open Source</title>
-      <link>https://x.ai/news/grok-build-open-source</link>
+      <link>https://grok.com/news/grok-build-open-source</link>
       <guid isPermaLink="false">https://x.ai/news/grok-build-open-source?li=1</guid>
       <pubDate>Wed, 15 Jul 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/9efc9cea8bbe&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/9efc9cea8bbe&amp;lang=en">English</a></p>
@@ -1580,7 +1992,7 @@ print(response.url)</code></pre>
     </item>
     <item>
       <title>21 New Flagship Grok Voices</title>
-      <link>https://x.ai/news/new-flagship-voices</link>
+      <link>https://grok.com/news/new-flagship-voices</link>
       <guid isPermaLink="false">https://x.ai/news/new-flagship-voices?li=1</guid>
       <pubDate>Mon, 06 Jul 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/fb328d59b08e&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/fb328d59b08e&amp;lang=en">English</a></p>
@@ -1607,260 +2019,6 @@ print(response.url)</code></pre>
 <ul><li><a href="https://media.x.ai/v1/custom/grok-marketing-site/audio-originals-ara-37c72dc7.mp3">Ara</a>: Warm and friendly. (Assistant, Support)</li><li><a href="https://media.x.ai/v1/custom/grok-marketing-site/audio-originals-eve-3b7a594c.mp3">Eve</a>: Energetic and upbeat. (Podcast, Characters)</li><li><a href="https://media.x.ai/v1/custom/grok-marketing-site/audio-originals-leo-027d94f6.mp3">Leo</a>: Authoritative and strong. (Advertising, Commentary)</li><li><a href="https://media.x.ai/v1/custom/grok-marketing-site/audio-originals-rex-fbd6431f.mp3">Rex</a>: Confident and clear. (Education, Narration)</li><li><a href="https://media.x.ai/v1/custom/grok-marketing-site/audio-originals-sal-c7cef6b5.mp3">Sal</a>: Smooth and balanced. (Sales, Support)</li></ul>
 <p>To build a custom voice agent with one of the new voices, use the <strong>Grok Voice Agent Builder</strong> in the <a href="https://console.x.ai/team/default/voice/agents?campaign=new-voices-blog&amp;utm_source=website&amp;utm_medium=referral&amp;utm_campaign=new-voices-blog">xAI console</a>. You can also <a href="https://docs.grok.com/developers/model-capabilities/audio/custom-voices?campaign=new-voices-blog">clone your own voice</a> from about a minute of audio.</p>
 <p><a href="https://console.x.ai/team/default/voice/agents?campaign=new-voices-blog&amp;utm_source=website&amp;utm_medium=referral&amp;utm_campaign=new-voices-blog">Try it free</a> · <a href="https://console.x.ai/team/default/voice/text-to-speech?campaign=new-voices-blog&amp;utm_source=website&amp;utm_medium=referral&amp;utm_campaign=new-voices-blog">Try in Playground</a></p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Introducing the Voice Agent Builder</title>
-      <link>https://x.ai/news/grok-voice-agent-builder</link>
-      <guid isPermaLink="false">https://x.ai/news/grok-voice-agent-builder?li=1</guid>
-      <pubDate>Wed, 01 Jul 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/1dafde049d0a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/1dafde049d0a&amp;lang=en">English</a></p>
-<p>Create a personalized voice agent in under 2 minutes without a single line of code.</p>
-<p>Today, we’re announcing Voice Agent Builder in beta: a no-code platform to configure production voice agents on <a href="https://x.ai/news/grok-voice-think-fast-1">Grok Voice</a>.</p>
-<p>It’s for operators and developers who want high-volume production voice agents without building the surrounding stack from scratch. Out of the box you get telephony, knowledge retrieval, tools, guardrails, MCPs, and observability in one place. You can also keep what you already have: bring existing phone numbers over SIP, wire tools to your APIs and MCP servers, or connect your own client over WebSocket.</p>
-<p>Most voice stacks stitch together three APIs—speech-to-text, a language model, and text-to-speech—often with each stage hosted by a different provider. Every hop adds cost, latency, and new failure modes. Voice Agent Builder is one interface on a speech-to-speech path built for Grok Voice, tightly coupled to the model rather than assembled from three.</p>
-<p><a href="https://data.x.ai/releases/voice/agent-builder/builder-demo.mp4">Building a voice agent, end to end</a></p>
-<h2><a href="https://grok.com/news/grok-voice-agent-builder#trained-on-the-hardest-calls-we-could-find">Trained on the hardest calls we could find</a></h2>
-<p>Real calls come with low-quality telephony audio, background noise, strong accents, interruptions, and callers who change their minds mid-sentence. The workflows behind them are ambiguous, run across dozens of tools, and happen in any of 25+ languages.</p>
-<p>We trained <a href="https://x.ai/news/grok-voice-think-fast-1">Grok Voice</a> on those calls. τ-voice Bench measures agents under the same conditions.</p>
-<table><thead><tr><th>Model</th><th>τ-voice Bench (all domains)</th></tr></thead><tbody><tr><td>Grok Voice 1.0</td><td>67.3%</td></tr><tr><td>Gemini 3.1 Flash Live</td><td>43.8%</td></tr><tr><td>GPT Realtime 1.5</td><td>35.3%</td></tr></tbody></table>
-<h2><a href="https://grok.com/news/grok-voice-agent-builder#two-minutes-to-an-agent">Two minutes to an agent</a></h2>
-<p>Setup is simple: write a plain-language description of how calls should flow, then attach your documents, tools, and guardrails. You can go from zero to a working agent in about two minutes.</p>
-<h3><a href="https://grok.com/news/grok-voice-agent-builder#teach-it-your-business">Teach it your business</a></h3>
-<p>An agent starts with a prompt that describes how calls should go. The model reasons in real time, so it can follow long instructions and work through ambiguous requests.</p>
-<p>What it <em>knows</em> comes from the <strong>knowledge base</strong>. You upload documents in common formats (plain text, Markdown, Word, PowerPoint, Excel, HTML, JSON, and others), and the agent retrieves from them during calls. Documents are organized into <strong>collections</strong>, which you can attach to one or more agents and share across agents so policies, product specs, and runbooks stay in one place instead of being pasted into every prompt.</p>
-<h3><a href="https://grok.com/news/grok-voice-agent-builder#take-action">Take action</a></h3>
-<p>Knowing the business is only half of a support or sales call. Agents also need to <strong>act</strong>. They look things up, change records, hand off, or close the loop after the conversation.</p>
-<p><strong>Tools</strong> and <strong>connectors</strong> are how that happens. On a booking line, the agent might schedule appointments in Google Calendar or Outlook Calendar, then send a confirmation through your email provider. On support, an API request can check order status or issue a refund in your own systems. When the answer isn't only in your documents, web search or X search can pull current public information. Tickets can be managed in Linear or Notion, and files come from Google Drive or OneDrive.</p>
-<p>If the caller needs a human, the agent can transfer the call to your team. When the task is complete, it can end the call cleanly. Throughout the conversation, it sends real-time notifications so your team can see what the agent did and step in if needed.</p>
-<p>Example tools: <code>search_help_center</code> and <code>transfer_to_human</code>.</p>
-<h3><a href="https://grok.com/news/grok-voice-agent-builder#give-it-a-voice-and-a-number">Give it a voice and a number</a></h3>
-<p>Agents can use any of the built-in voices, or a clone of your brand's voice made from about two minutes of audio. Each account includes a free phone number, ready for anything from a first test call to production traffic, and direct SIP connects an existing number from any major telephony provider. You can also test changes in the browser without a phone.</p>
-<h3><a href="https://grok.com/news/grok-voice-agent-builder#review-the-calls">Review the calls</a></h3>
-<p>Every call is recorded and transcribed. You can play back the audio, read the transcript, and see which tools the agent used. Guardrails set limits on what the agent shouldn't do, like reading back card numbers or discussing topics off script.</p>
-<h2><a href="https://grok.com/news/grok-voice-agent-builder#what-it-costs">What it costs</a></h2>
-<p>We believe that pricing should be simple and transparent. Agents are billed at our API rate (currently <a href="https://docs.grok.com/developers/pricing#voice-api-pricing">$0.08 / min of audio</a>), with voices included and no separate platform fee. Telephony on a free provisioned number is an additional $0.01 / min.</p>
-<p>Other voice stacks commonly bill for each individual component (recognition, reasoning, synthesis, and platform), each with its own meter and pricing. We wanted a small number of meters you can multiply by call volume and be done.</p>
-<h2><a href="https://grok.com/news/grok-voice-agent-builder#try-it">Try it</a></h2>
-<p>A voice agent is easier to judge by ear than by benchmark. Build one, give it your hardest workflow, and call it.</p>
-<p><a href="https://console.x.ai/team/default/voice/agents?campaign=agent-builder-blog&amp;builder=1&amp;utm_source=website&amp;utm_medium=referral&amp;utm_campaign=agent-builder-blog">Try it free</a><a href="https://grok.com/product/voice">Explore voice agents</a></p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Introducing /goal</title>
-      <link>https://x.ai/news/introducing-goal</link>
-      <guid isPermaLink="false">https://x.ai/news/introducing-goal?li=1</guid>
-      <pubDate>Mon, 22 Jun 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/6830ec0eb797&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/6830ec0eb797&amp;lang=en">English</a></p>
-<p>Use /goal for long-running autonomous task execution in Grok Build.</p>
-<p>Today we're introducing <code>/goal</code> in Grok Build. This new mode yields long-running, autonomous execution, helping you hand off larger implementation tasks to the agent.</p>
-<p>Available now in Grok Build. Install with a single command and sign in with your account:</p>
-<pre><code class="language-bash">curl -fsSL https://grok.com/product/build/install.sh | bash</code></pre>
-<p>Most coding sessions require back-and-forth execution and verification. With <code>/goal</code>, the agent continues until a task is completed and verified, whether that means reviewing code, inspecting webpages, or executing scripts.</p>
-<h2><a href="https://grok.com/news/introducing-goal#set-a-goal-in-one-line">Set a goal in one line</a></h2>
-<p>Give <code>/goal</code> an objective and Grok Build takes it from there:</p>
-<pre><code class="language-bash">/goal Migrate the auth module to the new API</code></pre>
-<p>It plans an approach, breaks the work into a progress checklist, and starts executing. You can keep sharing additional instructions with the agent as it works.</p>
-<p>The new mode offers additional commands for monitoring and steering long-running tasks:</p>
-<pre><code class="language-bash">/goal status     # see the live progress panel
-/goal pause      # stop work, keep the goal
-/goal resume     # pick back up
-/goal clear      # drop the goal entirely</code></pre>
-<p>When the goal is finished, the panel flips to <strong>Complete</strong> with every checklist item checked.</p>
-<h2><a href="https://grok.com/news/introducing-goal#getting-started">Getting started</a></h2>
-<p>Install Grok Build with the command above, then invoke <code>/goal</code> to hand off your first long-running task.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Grok on Databricks</title>
-      <link>https://x.ai/news/grok-databricks</link>
-      <guid isPermaLink="false">https://x.ai/news/grok-databricks?li=1</guid>
-      <pubDate>Thu, 18 Jun 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/c7dd7ee55865&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/c7dd7ee55865&amp;lang=en">English</a></p>
-<p>Grok models are now available on Databricks Agent Bricks.</p>
-<p>We're excited to share that Grok models are now natively available on Databricks Agent Bricks, Databricks' developer agent platform.</p>
-<p>As part of the Databricks 2026 Data + AI Summit, Databricks is partnering with SpaceXSI to make Grok available alongside other frontier and open-source models in a single, governed platform.</p>
-<p>Agent Bricks connects context (derived from data in Lakehouse) with control and choice, enabling engineering teams to effectively build AI agents that operate on large volumes of data.</p>
-<p>Together with <a href="https://spacexsi.com/news/grok-amazon-bedrock">Grok on Amazon Bedrock</a>, enterprises have more ways to run SpaceXSI models where their data already lives.</p>
-<p>For more on Agent Bricks, see the <a href="https://www.databricks.com/blog/agent-bricks-dais-2026">Databricks announcement</a>.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Introducing Grok for Word</title>
-      <link>https://x.ai/news/introducing-word-addin</link>
-      <guid isPermaLink="false">https://x.ai/news/introducing-word-addin?li=1</guid>
-      <pubDate>Thu, 18 Jun 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/fc5d348dcff7&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/fc5d348dcff7&amp;lang=en">English</a></p>
-<p>Use the Grok add-in for Microsoft Word to turn notes into documents, style and format your work, or bring research from the web into Word.</p>
-<p><strong>Today we're bringing Grok into Microsoft Word.</strong> Install the add-in to turn prompts into paragraphs, bring research from the web into your documents, or rewrite text for clarity and concision.</p>
-<p>Demo: Animated demo of the Grok add-in structuring, editing, and normalizing a Word document</p>
-<h2><a href="https://grok.com/news/introducing-word-addin#transform-notes-to-structured-documents">Transform notes to structured documents</a></h2>
-<p>Prompt Grok with an initial set of notes to rewrite into structured, long-form text. Or, have Grok write initial drafts of proposals, reference materials, or guides. The add-in also excels at fixing grammar, rewriting text for clarity, or aligning writing styles across multiple authors.</p>
-<h3><a href="https://grok.com/news/introducing-word-addin#bring-research-and-data-into-grok">Bring research and data into Grok</a></h3>
-<p>Use the Microsoft Word add-in to search the web and bring research or data into your documents. Grok can also search X, or even generate diagrams for your documents. The add-in is also able to leverage <a href="https://grok.com/connectors">connectors</a>; ask it to draft from recent emails, or files in your SharePoint or Google Drive.</p>
-<h2><a href="https://grok.com/news/introducing-word-addin#get-started">Get started</a></h2>
-<p>Grok for Word is a free Microsoft 365 add-in. <a href="https://marketplace.microsoft.com/en-us/product/office/WA200011055?tab=Overview">Add it from the Microsoft Marketplace</a>, and work directly with Grok in your documents. Also available for <a href="https://grok.com/product/grok/powerpoint">PowerPoint</a> and <a href="https://grok.com/product/grok/excel">Excel</a>.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Grok on Amazon Bedrock</title>
-      <link>https://x.ai/news/grok-amazon-bedrock</link>
-      <guid isPermaLink="false">https://x.ai/news/grok-amazon-bedrock?li=1</guid>
-      <pubDate>Wed, 17 Jun 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/91340a05138b&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/91340a05138b&amp;lang=en">English</a></p>
-<p>Grok models are now available via Amazon Bedrock.</p>
-<p>Today, we’re excited to announce that Grok 4.3 is now generally available on Amazon Bedrock.</p>
-<p>Grok 4.3 achieves the lowest hallucination rate among frontier models, offers 1-million-token context window, and supports configurable reasoning efforts (none, low, medium, high). Now, Amazon Bedrock users can leverage the model through Bedrock’s secure and reliable inference engine.</p>
-<h2><a href="https://spacexsi.com/news/grok-amazon-bedrock#leading-performance-in-enterprise">Leading Performance in Enterprise</a></h2>
-<p>Grok 4.3 is one of the strongest models available today for building enterprise-ready AI agents:</p>
-<ul><li>#1 on Artificial Analysis Omniscience benchmark*, achieving the lowest hallucination rate among frontier models.</li><li>#1 on Artificial Analysis Tau2 Telecom benchmark*, which evaluates real-world tool-calling performance in customer support agent scenarios.</li><li>#1 on Vals AI Case Law and Corporate Finance benchmarks, which measure Grok's capabilities in complex document understanding tasks.</li></ul>
-<ul><li>In comparison to major frontier labs</li></ul>
-<h2><a href="https://spacexsi.com/news/grok-amazon-bedrock#capabilities--pricing">Capabilities &amp; Pricing</a></h2>
-<p>Grok 4.3 sits on the Pareto frontier for intelligence versus cost, delivering 2-10x more intelligence per dollar than other frontier models.</p>
-<ul><li><strong>Input</strong>: $1.25 per 1 million tokens</li><li><strong>Output</strong>: $2.50 per 1 million tokens</li></ul>
-<p>It features a 1 million context window that handles extremely long documents and codebases with ease. Developers can also configure reasoning: Use <code>none</code> for maximum speed on simple requests, or <code>low</code> / <code>medium</code> / <code>high</code> to scale reasoning effort to the difficulty of the problem.</p>
-<h2><a href="https://spacexsi.com/news/grok-amazon-bedrock#build-with-grok-43-on-amazon-bedrock">Build with Grok 4.3 on Amazon Bedrock</a></h2>
-<p>Grok 4.3 is now available to all developers in <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-xai-grok-4-3.html#model-card-xai-grok-4-3-programmatic-access">supported AWS Regions</a>.</p>
-<pre><code class="language-bash">curl https://bedrock-mantle.us-west-2.api.aws/openai/v1/responses \
-  -H &quot;Content-Type: application/json&quot; \
-  -H &quot;Authorization: Bearer $BEDROCK_API_KEY&quot; \
-  -d '{
-    &quot;model&quot;: &quot;grok-4.3&quot;,
-    &quot;input&quot;: &quot;What is the meaning of life?&quot;,
-    &quot;reasoning&quot;: {
-        &quot;effort&quot;: &quot;low&quot;
-    },
-    &quot;include&quot;: [&quot;reasoning.encrypted_content&quot;]
-  }'</code></pre>
-<p>To get started, please visit the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-xai-grok-4-3.html#model-card-xai-grok-4-3-sample-code">Grok on Amazon Bedrock documentation</a>. We're excited to see what you build!</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Grok Imagine Video 1.5</title>
-      <link>https://x.ai/news/grok-imagine-video-1-5</link>
-      <guid isPermaLink="false">https://x.ai/news/grok-imagine-video-1-5?li=1</guid>
-      <pubDate>Tue, 16 Jun 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/c4b568f009d6&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/c4b568f009d6&amp;lang=en">English</a></p>
-<p>Improved quality at even faster speeds.</p>
-<p>Grok Imagine Video 1.5 is now generally available on the <a href="https://console.x.ai/team/default/video?flow=explore&amp;campaign=imagine-video-1-5-blog&amp;utm_source=website&amp;utm_medium=referral&amp;utm_campaign=imagine-video-1-5-blog">Imagine API</a>. We've also rolled out Video 1.5 Fast on <a href="https://grok.com/imagine?referrer=website&amp;campaign=imagine-video-1-5-blog">grok.com/imagine</a> and our <a href="https://apps.apple.com/app/grok-ai-chat-video/id6670324846">iOS</a> and <a href="https://play.google.com/store/apps/details?id=ai.x.grok">Android</a> apps. These are our best image-to-video models yet: better motion, better physics, better audio, at the fastest speeds. We’re also adding features to enhance your creative workflow in Grok Imagine.</p>
-<p>Compared to the previous model, 1.5 improves across every dimension that matters for real creative work:</p>
-<h2><a href="https://grok.com/news/grok-imagine-video-1-5#audio-and-speech">Audio and speech</a></h2>
-<p>Sound effects, ambience, and dialogue are generated in the same pass and land on the action. Speech is clearer and better synced.</p>
-<ul><li><a href="https://data.x.ai/releases/imagine/video-1-5/audio-2.mp4">Audio examples, 1 of 3</a></li><li><a href="https://data.x.ai/releases/imagine/video-1-5/audio-1.mp4">Audio examples, 2 of 3</a></li><li><a href="https://data.x.ai/releases/imagine/video-1-5/audio-3.mp4">Audio examples, 3 of 3</a></li></ul>
-<h2><a href="https://grok.com/news/grok-imagine-video-1-5#motion-and-physics">Motion and physics</a></h2>
-<p>Movement holds together over the length of a clip — fewer warps, more believable weight and momentum.</p>
-<ul><li><a href="https://data.x.ai/releases/imagine/video-1-5/motion-1.mp4">Motion examples, 1 of 3</a></li><li><a href="https://data.x.ai/releases/imagine/video-1-5/motion-2.mp4">Motion examples, 2 of 3</a></li><li><a href="https://data.x.ai/releases/imagine/video-1-5/motion-3.mp4">Motion examples, 3 of 3</a></li></ul>
-<h2><a href="https://grok.com/news/grok-imagine-video-1-5#speed">Speed</a></h2>
-<p>Grok Imagine Video 1.5 Fast almost doubles generation speed: it produces 6-second, 720p videos in about 25 seconds, down from 40+ seconds in our previous model.</p>
-<p>The original side-by-side demonstration uses the same prompt, with playback sped up until Video 1.5 finishes.</p>
-<h2><a href="https://grok.com/news/grok-imagine-video-1-5#behind-the-scenes-odyssey">Behind the scenes: Odyssey</a></h2>
-<p>Take a look behind the scenes at how David Thompson (<a href="https://x.com/heavypulp">@heavypulp</a>) made a trailer worthy of the big screen entirely with Grok Imagine 1.5:</p>
-<p><img src="https://data.x.ai/releases/imagine/video-1-5/odyssey-trailer-poster.jpg" alt="Odyssey, a trailer made with Grok Imagine Video 1.5"></p>
-<p><a href="https://data.x.ai/releases/imagine/video-1-5/odyssey-trailer.mp4">Odyssey, a trailer made with Grok Imagine Video 1.5</a></p>
-<h2><a href="https://grok.com/news/grok-imagine-video-1-5#enhanced-productivity">Enhanced productivity</a></h2>
-<p>Alongside Imagine Video 1.5, we're rolling out new features over the next few days to improve your creative workflow:</p>
-<h3><a href="https://grok.com/news/grok-imagine-video-1-5#projects">Projects</a></h3>
-<p>Organize your work into Projects that appear on the left sidebar.</p>
-<p><img src="https://data.x.ai/releases/imagine/video-1-5/projects-poster.jpg" alt="Projects in the Grok Imagine sidebar"></p>
-<p><a href="https://data.x.ai/releases/imagine/video-1-5/projects.mp4">Projects in the Grok Imagine sidebar</a></p>
-<h3><a href="https://grok.com/news/grok-imagine-video-1-5#multiple-agents">Multiple agents</a></h3>
-<p>Kick off multiple agents in parallel on your projects. Instead of waiting for one generation to finish before starting the next, you can run several prompts at once and let them work for you.</p>
-<p><img src="https://data.x.ai/releases/imagine/video-1-5/multiple-agents-poster.jpg" alt="Several agents running at once in a Grok Imagine project"></p>
-<p><a href="https://data.x.ai/releases/imagine/video-1-5/multiple-agents.mp4">Several agents running at once in a Grok Imagine project</a></p>
-<h3><a href="https://grok.com/news/grok-imagine-video-1-5#search">Search</a></h3>
-<p>Find any image or video you've made by searching your library — no more scrolling to track down that one clip.</p>
-<p><img src="https://data.x.ai/releases/imagine/video-1-5/search-poster.jpg" alt="Searching the Grok Imagine library"></p>
-<p><a href="https://data.x.ai/releases/imagine/video-1-5/search.mp4">Searching the Grok Imagine library</a></p>
-<h2><a href="https://grok.com/news/grok-imagine-video-1-5#now-out-of-preview-in-the-api">Now out of preview in the API</a></h2>
-<p>Imagine Video 1.5 is out of preview and generally available in the <a href="https://docs.grok.com/developers/model-capabilities/video/generation">xAI API</a> as <code>grok-imagine-video-1.5</code>. Give it a starting image, describe the motion, and choose your resolution and duration.</p>
-<pre><code class="language-python">import os
-import xai_sdk
-
-client = xai_sdk.Client(api_key=os.getenv(&quot;XAI_API_KEY&quot;))
-
-response = client.video.generate(
-    prompt=&quot;Slow cinematic push-in as embers drift across the battlefield and the helmet's crest stirs in the wind&quot;,
-    model=&quot;grok-imagine-video-1.5&quot;,
-    image_url=&quot;https://your-host.com/helmet.jpg&quot;,
-    duration=10,
-    resolution=&quot;720p&quot;,
-)
-
-print(response.url)</code></pre>
-<h2><a href="https://grok.com/news/grok-imagine-video-1-5#try-it-today">Try it today</a></h2>
-<p>We can't wait to see what you make.</p>
-<ul><li><a href="https://grok.com/imagine?referrer=website&amp;campaign=imagine-video-1-5-blog">Grok on the web</a></li><li><a href="https://console.x.ai/team/default/video?flow=explore&amp;campaign=imagine-video-1-5-blog&amp;utm_source=website&amp;utm_medium=referral&amp;utm_campaign=imagine-video-1-5-blog">Imagine API</a></li><li><a href="https://apps.apple.com/us/app/grok/id6670324846">Grok on iOS</a></li><li><a href="https://play.google.com/store/apps/details?id=ai.x.grok">Grok on Android</a></li></ul>]]></content:encoded>
-    </item>
-    <item>
-      <title>Introducing Grok for PowerPoint</title>
-      <link>https://x.ai/news/introducing-powerpoint-addin</link>
-      <guid isPermaLink="false">https://x.ai/news/introducing-powerpoint-addin?li=1</guid>
-      <pubDate>Tue, 16 Jun 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/6a7137146cea&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/6a7137146cea&amp;lang=en">English</a></p>
-<p>Grok now works inside Microsoft PowerPoint — turn outlines into slides, expand the deck, and tighten the narrative without leaving the app.</p>
-<p><strong>Today we're bringing Grok into Microsoft PowerPoint.</strong> Using the add-in next to your deck, use Grok to research, write, and perfect your slides.</p>
-<p>Demo: Animated demo of the Grok add-in building, expanding, and refining a PowerPoint deck</p>
-<h2><a href="https://grok.com/news/introducing-powerpoint-addin#go-from-prompts-to-powerpoints">Go from prompts to PowerPoints</a></h2>
-<p>Share an outline with Grok to generate full slide decks, complete with research from web or X searches, diagrams, and even images. Or, work with Grok to add single slides, apply styles and themes, or restructure sections with a single instruction. Grok will come back to you to ask clarifying questions.</p>
-<h3><a href="https://grok.com/news/introducing-powerpoint-addin#research-writing-and-styling">Research, writing, and styling</a></h3>
-<p>Grok can help you improve styling, tighten slide narratives, and even search for up-to-date information from the web. The add-in is also able to leverage your <a href="https://grok.com/connectors">Grok connectors</a> - ask it to write slides based on recent emails, or files in your SharePoint or Google Drive.</p>
-<h2><a href="https://grok.com/news/introducing-powerpoint-addin#get-started">Get started</a></h2>
-<p>Grok for PowerPoint is a free Microsoft 365 add-in. <a href="https://marketplace.microsoft.com/en-us/product/office/WA200011057?tab=Overview">Add it from the Microsoft Marketplace</a>, and work directly with Grok in your presentations. Also available for <a href="https://grok.com/product/grok/word">Word</a> and <a href="https://grok.com/product/grok/excel">Excel</a>.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Agent Dashboard in Grok Build</title>
-      <link>https://x.ai/news/agent-dashboard</link>
-      <guid isPermaLink="false">https://x.ai/news/agent-dashboard?li=1</guid>
-      <pubDate>Mon, 15 Jun 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/ceb6aac70072&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/ceb6aac70072&amp;lang=en">English</a></p>
-<p>Manage many coding sessions at once. See what each is doing, reply to the ones that need you, and dispatch new work.</p>
-<p>The Agent Dashboard puts every Grok Build session on one screen. See what each is doing, run them in parallel, and step in only when input is needed.</p>
-<p>Run <code>grok dashboard</code> from your shell, or <code>/dashboard</code> (<code>Ctrl+\</code>) from inside any session.</p>
-<pre><code class="language-bash">curl -fsSL https://grok.com/product/build/install.sh | bash</code></pre>
-<p>Demo: Three sessions; two are working (adding API rate limiting and investigating a flaky checkout test), one is idle. The input at the bottom dispatches new sessions.</p>
-<h2><a href="https://grok.com/news/agent-dashboard#see-every-session-at-a-glance">See every session at a glance</a></h2>
-<p>The dashboard sorts sessions by state, with anything waiting for input pulled to the top, so you handle blockers first and leave the rest running. A quick scan shows what each session is doing and for how long, so you stay oriented without opening anything.</p>
-<p>Spread across repos? Group by working directory with <code>Ctrl+S</code>. Subagents roll up under the session that launched them, so the list shows the work you dispatched, not the fan-out beneath it.</p>
-<h2><a href="https://grok.com/news/agent-dashboard#peek-and-reply">Peek and reply</a></h2>
-<p>Select a row to peek at its latest output without leaving the dashboard, then reply from there. Idle sessions send immediately; active ones queue your message until the current turn ends.</p>
-<p>When a session requests approval or asks a question, its options appear inline. Answer with the arrow or number keys to continue. Multi-part questions arrive one at a time.</p>
-<p>Demo: The rate-limiting task requests input about counter storage, offering Redis (sliding window), in-memory (per instance), Postgres, Memcached, or a custom answer.</p>
-<h2><a href="https://grok.com/news/agent-dashboard#dispatch-new-sessions">Dispatch new sessions</a></h2>
-<p>The input at the bottom starts a new session. <code>Enter</code> dispatches it and keeps you on the dashboard; <code>Shift+Enter</code> dispatches and opens it right away. Before sending, set the model, start in plan mode, or let the session approve its own edits.</p>
-<h2><a href="https://grok.com/news/agent-dashboard#take-over-any-session">Take over any session</a></h2>
-<p>Open any session to take over its full conversation. Cycle to the next or previous session without returning to the list, then drop back to the dashboard when you're done. Closing the dashboard leaves every session running, and they're all there when you reopen it.</p>
-<h2><a href="https://grok.com/news/agent-dashboard#get-started">Get started</a></h2>
-<p>The Agent Dashboard ships with Grok Build. Install it with a single command, then run <code>grok dashboard</code>, or <code>/dashboard</code> from any session you already have open.</p>
-<pre><code class="language-bash">curl -fsSL https://grok.com/product/build/install.sh | bash</code></pre>]]></content:encoded>
-    </item>
-    <item>
-      <title>Use Grok in Warp</title>
-      <link>https://x.ai/news/grok-warp</link>
-      <guid isPermaLink="false">https://x.ai/news/grok-warp?li=1</guid>
-      <pubDate>Mon, 15 Jun 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/285d752eb51b&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/285d752eb51b&amp;lang=en">English</a></p>
-<p>Use your Grok and X Premium subscription inside Warp.</p>
-<p>You can now use your Grok or X Premium subscription inside <a href="https://www.warp.dev/">Warp</a>, an agentic development environment built on the terminal and used by almost one million developers.</p>
-<p>Your existing subscription provides access to Grok models, including <code>grok-build-0.1</code>, the model powering <a href="https://grok.com/product/build">Grok Build</a>.</p>
-<h2><a href="https://grok.com/news/grok-warp#setup">Setup</a></h2>
-<ol><li>Download Warp from <a href="https://www.warp.dev/download">warp.dev/download</a> and open it.</li><li>Open the &quot;Agent &gt; Warp Agent&quot; settings page and click &quot;Connect SuperGrok subscription&quot;</li><li>Switch to the <code>grok-build-0.1</code> model and start prompting.</li></ol>
-<p>That's it! More agents and integrations are coming soon to SuperGrok and X Premium subscribers. To subscribe, visit the <a href="https://grok.com/pricing">pricing page</a>.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Grok Build Plugin Marketplace</title>
-      <link>https://x.ai/news/grok-plugin-marketplace</link>
-      <guid isPermaLink="false">https://x.ai/news/grok-plugin-marketplace?li=1</guid>
-      <pubDate>Thu, 11 Jun 2026 00:00:00 +0000</pubDate>
-      <content:encoded><![CDATA[<p class="fli-read">Read online: <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/350693e55ef9&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/350693e55ef9&amp;lang=en">English</a></p>
-<p>Launching the built-in plugin marketplace for Grok Build.</p>
-<p>Today we're launching the <a href="https://github.com/xai-org/plugin-marketplace">Grok Build Plugin Marketplace</a> - a set of built-in plugins for <a href="https://grok.com/product/build">Grok Build</a>.</p>
-<p>A plugin bundles <a href="https://grok.com/news/grok-skills">skills</a>, slash commands, agents, hooks, MCP servers, and LSPs into one installable package. The marketplace is built into Grok Build, so you can browse, install, and update plugins without leaving your terminal.</p>
-<h2><a href="https://grok.com/news/grok-plugin-marketplace#available-at-launch">Available at launch</a></h2>
-<p>The marketplace opens with plugins from partners across the stack:</p>
-<ul><li><strong><a href="https://www.mongodb.com/docs/mcp-server/overview/">MongoDB</a></strong> — Explore data, manage collections, and optimize queries.</li><li><strong><a href="https://github.com/vercel/vercel-plugin">Vercel</a></strong> — Manage deployments, check build status, and configure domains.</li><li><strong><a href="https://github.com/getsentry/sentry-for-ai">Sentry</a></strong> — Analyze stack traces and debug production errors.</li><li><strong><a href="https://github.com/ChromeDevTools/chrome-devtools-mcp">Chrome DevTools</a></strong> — Control a live browser, record performance traces, and inspect network requests.</li><li><strong><a href="https://github.com/cloudflare/skills">Cloudflare</a></strong> — Skills for Workers, Durable Objects, and more.</li><li><strong><a href="https://github.com/obra/superpowers">Superpowers</a></strong> — Popular agent-driven workflows.</li></ul>
-<h2><a href="https://grok.com/news/grok-plugin-marketplace#install-in-seconds">Install in seconds</a></h2>
-<p>Inside Grok Build, type <code>/marketplace</code> to browse the catalog and press <code>i</code> to install a plugin. Or from the terminal:</p>
-<pre><code class="language-bash">grok plugin marketplace list
-grok plugin install &lt;name&gt; --trust</code></pre>
-<p>Every remote plugin in the catalog is pinned to a specific commit SHA, and Grok Build verifies the pin at install time.</p>
-<h2><a href="https://grok.com/news/grok-plugin-marketplace#publish-your-own">Publish your own</a></h2>
-<p>The marketplace is an open catalog. If you've built a plugin you want to share, submit a pull request to <a href="https://github.com/xai-org/plugin-marketplace">xai-org/plugin-marketplace</a>.</p>
-<h2><a href="https://grok.com/news/grok-plugin-marketplace#getting-started">Getting started</a></h2>
-<p>New to Grok Build? Visit <a href="https://grok.com/product/build">x.ai/build</a> to get started.</p>]]></content:encoded>
     </item>
   </channel>
 </rss>

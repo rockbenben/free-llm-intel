@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Programmatically creating an IDP solution with Amazon Bedrock Data Automation
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/programmatically-creating-an-idp-solution-with-amazon-bedrock-data-automation
 date: 2025-12-24
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 2fb4a75ea243
+body_sha: 6fd0dc62912e
 ---
 
 # Programmatically creating an IDP solution with Amazon Bedrock Data Automation
@@ -46,11 +46,11 @@ The solution uses the following AWS services:
 
 Follow these steps to get started:
 
-- Upload relevant documents to Amazon S3
-- Create Amazon Bedrock Knowledge Base and parse S3 data source using Amazon Bedrock Data Automation.
-- Document chunks stored as vector embeddings in Amazon OpenSearch
-- Strands Agent deployed on Amazon Bedrock AgentCore Runtime performs RAG to answer user questions.
-- End user receives response
+1. Upload relevant documents to Amazon S3
+2. Create Amazon Bedrock Knowledge Base and parse S3 data source using Amazon Bedrock Data Automation.
+3. Document chunks stored as vector embeddings in Amazon OpenSearch
+4. Strands Agent deployed on Amazon Bedrock AgentCore Runtime performs RAG to answer user questions.
+5. End user receives response
 
 ### Configure the AWS CLI
 
@@ -79,12 +79,12 @@ This notebook demonstrates how to create an IDP solution using BDA with Amazon B
 
 Steps:
 
-- Import libraries and setup AgentCore capabilities
-- Create the Knowledge Base for Amazon Bedrock with BDA
-- Upload the academic reports dataset to Amazon S3
-- Deploy the Strands Agent using AgentCore Runtime
-- Test the AgentCore-hosted agent
-- Clean-up all resources
+1. Import libraries and setup AgentCore capabilities
+2. Create the Knowledge Base for Amazon Bedrock with BDA
+3. Upload the academic reports dataset to Amazon S3
+4. Deploy the Strands Agent using AgentCore Runtime
+5. Test the AgentCore-hosted agent
+6. Clean-up all resources
 
 ## Security considerations
 

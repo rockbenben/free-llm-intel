@@ -5,11 +5,11 @@ original_title: Migrating multi-model AI agents to Amazon Bedrock AgentCore runt
 url: https://aws.amazon.com/blogs/machine-learning/migrating-multi-model-ai-agents-to-amazon-bedrock-agentcore-runtime
 date: 2026-09-18
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 3cf19548fe85
+body_sha: 562aa0797257
 ---
 
 # 将多模型 AI agent 迁移到 Amazon Bedrock AgentCore runtime
@@ -47,7 +47,7 @@ body_sha: 3cf19548fe85
 
 下图展示了解决方案架构，以及该 agent 如何跨三个模型后端进行编排。
 
-![架构图：用户通过客户端 Web 界面连接到 Amazon Bedrock AgentCore runtime，后者托管一个包含 Hugging Face smolagents 框架和 AgentCore runtime 装饰器的医疗 agent 容器。该 agent 连接到三个模型后端（Amazon SageMaker AI、Amazon Bedrock 和容器化模型服务器）以及用于向量知识检索的 Amazon OpenSearch Service。Hugging Face Hub 为 SageMaker AI 和容器化服务器提供模型。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/08/ML-21510-1.png)
+[![架构图：用户通过客户端 Web 界面连接到 Amazon Bedrock AgentCore runtime，后者托管一个包含 Hugging Face smolagents 框架和 AgentCore runtime 装饰器的医疗 agent 容器。该 agent 连接到三个模型后端（Amazon SageMaker AI、Amazon Bedrock 和容器化模型服务器）以及用于向量知识检索的 Amazon OpenSearch Service。Hugging Face Hub 为 SageMaker AI 和容器化服务器提供模型。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/08/ML-21510-1.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/08/ML-21510-1.png)
 
 图 1：Amazon Bedrock AgentCore runtime 上的多模型医疗 agent 架构
 
@@ -55,9 +55,9 @@ body_sha: 3cf19548fe85
 
 本解决方案支持多种部署选项，每个后端针对不同场景做了优化：
 
-- Amazon SageMaker AI，用于使用 [Hugging Face Hub](https://huggingface.co/models) 模型的托管端点并支持自动扩缩容。
-- Amazon Bedrock，用于无服务器访问基础模型，并通过 AWS API 进行复杂推理。
-- 容器化模型服务器，用于自托管模型部署以及来自 Hugging Face Hub 的工具集成（可部署在 Amazon ECS、[Amazon Elastic Kubernetes Service（Amazon EKS）](https://aws.amazon.com/eks/) 或其他容器环境中）。
+1. Amazon SageMaker AI，用于使用 [Hugging Face Hub](https://huggingface.co/models) 模型的托管端点并支持自动扩缩容。
+2. Amazon Bedrock，用于无服务器访问基础模型，并通过 AWS API 进行复杂推理。
+3. 容器化模型服务器，用于自托管模型部署以及来自 Hugging Face Hub 的工具集成（可部署在 Amazon ECS、[Amazon Elastic Kubernetes Service（Amazon EKS）](https://aws.amazon.com/eks/) 或其他容器环境中）。
 
 这三个后端都实现了 [Hugging Face Messages API 兼容性](https://huggingface.co/docs/text-generation-inference/en/messages_api)，无论选择哪种模型服务，都提供一致的请求与响应格式。
 
@@ -138,9 +138,9 @@ agentcore add agent --name healthcare_agentcore --type byo --build Container --l
 
 ### 准备容器
 
-- 在你的 agent 代码目录中创建 `pyproject.toml` 来定义依赖：  `[project] name = "healthcare-agentcore" version = "1.0.0" requires-python = ">=3.10" dependencies = [ "smolagents>=1.24.0", "transformers>=4.55.0", "boto3>=1.37.0", "opensearch-py>=3.1.0", "requests-aws4auth>=1.3.1", "bedrock-agentcore>=0.1.0", "numpy>=1.26.0", "requests>=2.32.0", "docker>=7.1.0", ]`
-- 创建 `Dockerfile`：  `FROM public.ecr.aws/docker/library/python:3.12-slim RUN pip install --no-cache-dir uv WORKDIR /app COPY pyproject.toml ./ RUN uv pip install --system -r pyproject.toml COPY . . EXPOSE 8080 CMD ["python", "healthcare_agentcore.py"]`
-- 创建 `.dockerignore`，把镜像大小控制在 2 GB 限制以内：  `venv/ .venv/ __pycache__/ .git/ *.pyc`
+1. 在你的 agent 代码目录中创建 `pyproject.toml` 来定义依赖：  `[project] name = "healthcare-agentcore" version = "1.0.0" requires-python = ">=3.10" dependencies = [ "smolagents>=1.24.0", "transformers>=4.55.0", "boto3>=1.37.0", "opensearch-py>=3.1.0", "requests-aws4auth>=1.3.1", "bedrock-agentcore>=0.1.0", "numpy>=1.26.0", "requests>=2.32.0", "docker>=7.1.0", ]`
+2. 创建 `Dockerfile`：  `FROM public.ecr.aws/docker/library/python:3.12-slim RUN pip install --no-cache-dir uv WORKDIR /app COPY pyproject.toml ./ RUN uv pip install --system -r pyproject.toml COPY . . EXPOSE 8080 CMD ["python", "healthcare_agentcore.py"]`
+3. 创建 `.dockerignore`，把镜像大小控制在 2 GB 限制以内：  `venv/ .venv/ __pycache__/ .git/ *.pyc`
 
 ### 部署到 AgentCore runtime
 
@@ -214,10 +214,10 @@ AgentCore runtime 版本用 AgentCore 装饰器模式运行相同的 `healthcare
 
 为避免产生后续费用，请在不再需要时删除你创建的资源。如果你计划继续使用已部署的 agent，则无需任何操作。
 
-- **移除 AgentCore runtime agent：
+1. **移除 AgentCore runtime agent：
 **首先，从本地配置中移除所有资源：   `agentcore remove all`  然后再次部署以拆除 AWS 资源：  `agentcore deploy`
-- **删除 Amazon SageMaker AI 端点：**  `aws sagemaker delete-endpoint --endpoint-name healthcare-agentcore-endpoint-1 --region us-west-2`
-- **删除 Amazon OpenSearch Service 域：**  `aws opensearch delete-domain --domain-name healthcare-vector-store --region us-west-2`
+2. **删除 Amazon SageMaker AI 端点：**  `aws sagemaker delete-endpoint --endpoint-name healthcare-agentcore-endpoint-1 --region us-west-2`
+3. **删除 Amazon OpenSearch Service 域：**  `aws opensearch delete-domain --domain-name healthcare-vector-store --region us-west-2`
 
 ## 结论
 
@@ -235,3 +235,5 @@ AgentCore runtime 版本用 AgentCore 装饰器模式运行相同的 `healthcare
 - [使用 Amazon Bedrock AgentCore Observability 构建可信赖的 AI agent](https://aws.amazon.com/blogs/machine-learning/build-trustworthy-ai-agents-with-amazon-bedrock-agentcore-observability/)
 
 ## 关于作者
+
+- Sanhita Sarkar

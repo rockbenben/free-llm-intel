@@ -5,11 +5,11 @@ original_title: Scale visual production using Stability AI Image Services in Ama
 url: https://aws.amazon.com/blogs/machine-learning/scale-visual-production-using-stability-ai-image-services-in-amazon-bedrock
 date: 2025-09-18
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: e4bcf47f5f97
+body_sha: 201d7bade0d7
 ---
 
 # 在 Amazon Bedrock 中使用 Stability AI Image Services 扩展视觉内容生产
@@ -112,56 +112,58 @@ Style Transfer 工具利用参考图像的视觉特征来变换既有图像，�
 
 请完成以下步骤，创建一个可用于运行示例 notebook 的 [SageMaker AI notebook](https://aws.amazon.com/sagemaker/ai/notebooks/) 实例：
 
-- 在 SageMaker AI 控制台的导航窗格中，于 **Applications and IDEs** 下选择 **Notebooks**。
-- 选择 **Create notebook instance**。
-- 在 **Notebook instance name** 中，为 notebook 实例输入名称（例如 `ai-images-notebook-instance`）。
-- 在 **Notebook Instance type** 中，选择 **ml.t2.medium**。
-- 在 **Platform identifier** 中，选择 **Amazon Linux 2**。
-- 在 **IAM role** 中，选择一个已附加 `AmazonSageMakerFullAccess` 和 `AmazonBedrockLimitedAccess` 策略的现有 IAM 角色，或选择 **Create a new role**。
-- 记下你所选 IAM 角色的名称。
-- 其余设置保持默认，然后选择 **Create notebook instance**。
+1. 在 SageMaker AI 控制台的导航窗格中，于 **Applications and IDEs** 下选择**Notebooks**。
+2. 选择**Create notebook instance**。
+3. 在**Notebook instance name** 中，为 notebook 实例输入名称（例如 `ai-images-notebook-instance`）。
+4. 在 **Notebook Instance type** 中，选择**ml.t2.medium**。
+5. 在**Platform identifier** 中，选择**Amazon Linux 2**。
+6. 在**IAM role** 中，选择一个已附加 `AmazonSageMakerFullAccess` 和 `AmazonBedrockLimitedAccess` 策略的现有 IAM 角色，或选择 **Create a new role**。
+7. 记下你所选 IAM 角色的名称。
+8. 其余设置保持默认，然后选择**Create notebook instance**。
 
-几分钟后，SageMaker AI 会创建好 notebook 实例，其状态从 **Pending** 变为 **InService**。
+几分钟后，SageMaker AI 会创建好 notebook 实例，其状态从**Pending** 变为**InService**。
 
 ## 确认 notebook 实例的 IAM 角色具备所需权限
 
 请完成以下步骤，验证你为 notebook 实例指定的 SageMaker AI 执行角色具有正确的权限：
 
-- 在 IAM 控制台的导航窗格中，于 **Access management** 下选择 **Roles**。
-- 在 **Roles** 搜索栏中，输入你创建 notebook 实例时所用的 SageMaker AI 执行角色名称。
-- 选择该 IAM 角色。
-- 在 **Permissions policies** 下，确认 `AmazonSageMakerFullAccess` 和 `AmazonBedrockLimitedAccess` 这两个 AWS 托管策略均已存在。
-- （可选）如果缺少其中某个策略，选择 **Add permissions**，再选择 **Attach policies** 附加所缺策略。在 **Other permissions policies** 搜索栏中输入策略名称。选中该策略，然后选择 **Add permissions**。
+1. 在 IAM 控制台的导航窗格中，于**Access management** 下选择**Roles**。
+2. 在**Roles** 搜索栏中，输入你创建 notebook 实例时所用的 SageMaker AI 执行角色名称。
+3. 选择该 IAM 角色。
+4. 在**Permissions policies** 下，确认 `AmazonSageMakerFullAccess` 和 `AmazonBedrockLimitedAccess` 这两个 AWS 托管策略均已存在。
+5. （可选）如果缺少其中某个策略，选择 **Add permissions**，再选择**Attach policies** 附加所缺策略。
+    1. 在**Other permissions policies** 搜索栏中输入策略名称。
+    2. 选中该策略，然后选择**Add permissions**。
 
 ## 运行 notebook
 
 请完成以下步骤运行 notebook：
 
-- 在 SageMaker AI 控制台的导航窗格中，于 **Applications and IDEs** 下选择 **Notebooks**。
-- 选择新建的 `ai-images-notebook-instance` notebook 实例。
-- 等待 notebook 进入 **InService** 状态。
-- 选择 **Open JupyterLab** 链接，在新的浏览器标签页中启动 JupyterLab。
-- 在 **Git** 菜单中，选择 **Clone a Repository**。
-- 输入 URI `https://github.com/aws-samples/stabilityai-sample-notebooks.git`，并勾选 **Include submodules** 和 **Download the repository**。
-- 选择 **Clone**。
-- 在 **File** 菜单中，选择 **Open from path**。
-- 输入以下内容：
+1. 在 SageMaker AI 控制台的导航窗格中，于**Applications and IDEs** 下选择**Notebooks**。
+2. 选择新建的 `ai-images-notebook-instance` notebook 实例。
+3. 等待 notebook 进入 **InService** 状态。
+4. 选择**Open JupyterLab** 链接，在新的浏览器标签页中启动 JupyterLab。
+5. 在**Git** 菜单中，选择**Clone a Repository**。
+6. 输入 URI `https://github.com/aws-samples/stabilityai-sample-notebooks.git`，并勾选 **Include submodules** 和**Download the repository**。
+7. 选择**Clone**。
+8. 在**File** 菜单中，选择**Open from path**。
+9. 输入以下内容：
 `stabilityai-sample-notebooks/stability-ai-image-services/stability-ai-image-services-sample-notebook.ipynb`
-- 选择 **Open**。
-- 出现提示时，选择内核 `conda_python3`，然后选择 **Select**。
-- 逐个运行 notebook 的每个单元格，体验 Amazon Bedrock 中的 Stability AI Image Services。
+10. 选择 **Open**。
+11. 出现提示时，选择内核 `conda_python3`，然后选择 **Select**。
+12. 逐个运行 notebook 的每个单元格，体验 Amazon Bedrock 中的 Stability AI Image Services。
 
 ## 清理
 
 为避免持续产生费用，请停止你在本次演练中创建的 `ai-images-notebook-instance` SageMaker AI notebook 实例：
 
-- 在 SageMaker AI 控制台的导航窗格中，于 **Applications and IDEs** 下选择 **Notebooks**。
-- 选择你创建的 `ai-images-notebook-instance` SageMaker AI notebook 实例。
-- 选择 **Actions**，然后选择 **Stop**。
+1. 在 SageMaker AI 控制台的导航窗格中，于 **Applications and IDEs** 下选择**Notebooks**。
+2. 选择你创建的 `ai-images-notebook-instance` SageMaker AI notebook 实例。
+3. 选择 **Actions**，然后选择**Stop**。
 
-几分钟后，notebook 实例会从 **Stopping** 状态转为 **Stopped** 状态。
+几分钟后，notebook 实例会从**Stopping** 状态转为**Stopped** 状态。
 
-- 选择 **Actions**，然后选择 **Delete**。
+4. 选择**Actions**，然后选择**Delete**。
 
 几秒钟后，SageMaker AI 会删除该 notebook 实例。
 
@@ -177,12 +179,4 @@ Style Transfer 工具利用参考图像的视觉特征来变换既有图像，�
 
 要开始使用，请查看 [Amazon Bedrock 中的 Stability AI 模型](https://aws.amazon.com/bedrock/stability-ai/)以及 AWS Samples 的 [GitHub 仓库](https://github.com/aws-samples/stabilityai-sample-notebooks/tree/main/stability-ai-image-services)。
 
-### 关于作者
-
-**![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/09/09/ml-19647-12.jpeg)Alex Gnibus** 是 Stability AI 的产品营销经理，致力于把前沿研究突破与实际用例连接起来。他的经验横跨创意机构与深入的企业技术，既带来技术专长，也理解专业创意团队可以用生成式 AI 解决哪些难题。
-
-**![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/09/09/ml-19647-13.png)Isha Dua** 是常驻旧金山湾区的资深解决方案架构师。她通过理解 AWS 企业客户的目标与挑战来帮助他们成长，指导他们以云的方式设计应用架构，并确保应用具备韧性与可扩展性。她热衷于机器学习技术和环境可持续性。
-
-**![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/09/09/ml-19647-14.png)Fabio Branco** 是 Amazon Web Services（AWS）的资深客户解决方案经理兼战略顾问，帮助客户实现业务转型、通过生成式 AI 与数据方案驱动创新，并顺利走好云上旅程。加入 AWS 之前，他曾在多家《财富》500 强企业担任产品管理、工程、咨询和技术交付等职务，涉及零售与消费品、石油与天然气、金融服务、保险以及航空航天与国防等行业。
-
-**![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/09/15/solpatel-headshot-2-100x100-1.jpg)Suleman Patel** 是 Amazon Web Services（AWS）的资深解决方案架构师，特别专注于机器学习和现代化。Suleman 兼具业务与技术专长，帮助客户设计并构建能够解决真实业务问题的方案。不投入工作时，Suleman 喜欢探索户外、自驾旅行，以及在厨房里做出美味菜肴。
+### 关于作者**![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/09/09/ml-19647-12.jpeg)Alex Gnibus** 是 Stability AI 的产品营销经理，致力于把前沿研究突破与实际用例连接起来。他的经验横跨创意机构与深入的企业技术，既带来技术专长，也理解专业创意团队可以用生成式 AI 解决哪些难题。**![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/09/09/ml-19647-13.png)Isha Dua** 是常驻旧金山湾区的资深解决方案架构师。她通过理解 AWS 企业客户的目标与挑战来帮助他们成长，指导他们以云的方式设计应用架构，并确保应用具备韧性与可扩展性。她热衷于机器学习技术和环境可持续性。**![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/09/09/ml-19647-14.png)Fabio Branco** 是 Amazon Web Services（AWS）的资深客户解决方案经理兼战略顾问，帮助客户实现业务转型、通过生成式 AI 与数据方案驱动创新，并顺利走好云上旅程。加入 AWS 之前，他曾在多家《财富》500 强企业担任产品管理、工程、咨询和技术交付等职务，涉及零售与消费品、石油与天然气、金融服务、保险以及航空航天与国防等行业。**![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/09/15/solpatel-headshot-2-100x100-1.jpg)Suleman Patel** 是 Amazon Web Services（AWS）的资深解决方案架构师，特别专注于机器学习和现代化。Suleman 兼具业务与技术专长，帮助客户设计并构建能够解决真实业务问题的方案。不投入工作时，Suleman 喜欢探索户外、自驾旅行，以及在厨房里做出美味菜肴。

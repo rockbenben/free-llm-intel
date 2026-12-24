@@ -5,14 +5,12 @@ original_title: Hugging Face and VirusTotal collaborate to strengthen AI securit
 url: https://huggingface.co/blog/virustotal
 date: 2025-10-22
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: f53080832827
+body_sha: aedf126ff3b9
 ---
-
-# Hugging Face 与 VirusTotal 合作加强 AI 安全
 
 我们很高兴宣布 Hugging Face 与 [VirusTotal](https://virustotal.com)——全球领先的威胁情报与恶意软件分析平台——达成新合作。这项合作增强了在 Hugging Face Hub 上共享文件的安全性，帮助机器学习社区免受恶意或被篡改资产的侵害。
 
@@ -34,6 +32,8 @@ AI 模型很强大，但它们也是复杂的数字制品，可能包含大型�
 ## 合作如何运作
 
 每当你访问一个仓库页面、文件或目录页面时，Hub 会自动获取对应文件的 VirusTotal 信息。[示例](https://huggingface.co/Juronuim/xbraw2025/tree/main)
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/virustotal.png)
 
 具体流程如下：
 

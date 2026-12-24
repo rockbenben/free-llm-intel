@@ -1,18 +1,18 @@
 ---
 vendor: aws_bedrock
-title: Detect and redact personally identifiable information using Amazon Bedrock Data Automation and Guardrails
+title: 使用 Amazon Bedrock Data Automation 与 Guardrails 检测并遮盖个人可识别信息
 original_title: Detect and redact personally identifiable information using Amazon Bedrock Data Automation and Guardrails
 url: https://aws.amazon.com/blogs/machine-learning/detect-and-redact-personally-identifiable-information-using-amazon-bedrock-data-automation-and-guardrails
 date: 2026-01-08
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: d0a2ee1204b8
+body_sha: 40310ebea33d
 ---
 
-# 使用 Amazon Bedrock Data Automation 和 Guardrails 检测并遮盖个人可识别信息
+# 使用 Amazon Bedrock Data Automation 与 Guardrails 检测并遮盖个人可识别信息
 
 组织通过各种通信渠道处理海量的敏感客户信息。保护个人可识别信息（Personally Identifiable Information，PII）——例如社会安全号码（SSN）、驾照号码和电话号码——对于满足数据隐私法规的合规要求以及建立客户信任正变得日益关键。然而，人工审阅并遮盖 PII 既耗时又容易出错，而且随着数据量增长，很难扩展。
 
@@ -24,9 +24,9 @@ body_sha: d0a2ee1204b8
 
 该方案通过三项主要能力，为保护商业通信中的敏感信息提供了一套自动化系统：
 
-- **自动化 PII 检测与遮盖**：对邮件正文和附件都使用 Amazon Bedrock Data Automation 与 Guardrails，确保敏感数据在不同内容类型之间得到一致的保护。
-- **更安全的数据管理工作流**：处理过的通信经过加密，并在适当的访问控制下存储，同时保留完整的操作审计轨迹。
-- **基于 Web 的界面选项**：让获授权的坐席高效管理已遮盖的通信，并由邮件自动分类和可自定义的文件夹管理等特性提供支持。
+1. **自动化 PII 检测与遮盖**：对邮件正文和附件都使用 Amazon Bedrock Data Automation 与 Guardrails，确保敏感数据在不同内容类型之间得到一致的保护。
+2. **更安全的数据管理工作流**：处理过的通信经过加密，并在适当的访问控制下存储，同时保留完整的操作审计轨迹。
+3. **基于 Web 的界面选项**：让获授权的坐席高效管理已遮盖的通信，并由邮件自动分类和可自定义的文件夹管理等特性提供支持。
 
 这种统一的做法帮助组织在满足数据隐私要求的同时精简其通信工作流。
 
@@ -34,19 +34,19 @@ body_sha: d0a2ee1204b8
 
 该图展示了后端的 PII 检测与遮盖工作流，以及由 [AWS Lambda](https://aws.amazon.com/lambda/) 和 [Amazon EventBridge](https://aws.amazon.com/eventbridge/) 编排的前端应用用户界面。整个过程按以下步骤进行：
 
-- 工作流从用户向托管在 [Amazon Simple Email Service (Amazon SES)](https://aws.amazon.com/ses/) 上的来信服务器发送电子邮件开始。这一步是可选的。
-- 或者，用户也可以把电子邮件和附件直接上传到 [Amazon Simple Storage Service (S3)](https://aws.amazon.com/s3/) 落地存储桶。
-- S3 事件通知会触发负责初始处理的 AWS Lambda 函数，该函数生成唯一的案例 ID，并在 [Amazon DynamoDB](https://aws.amazon.com/dynamodb/) 中创建一条跟踪记录。
-- Lambda 负责编排 PII 检测与遮盖工作流：从电子邮件中提取邮件正文和附件并保存到原始邮件存储桶，随后调用 Amazon Bedrock Data Automation 与 Guardrails 来检测和遮盖 PII。
-- Amazon Bedrock Data Automation 处理附件，从文件中提取文本。
-- Amazon Bedrock Guardrails 从邮件正文和附件文本中检测并遮盖 PII，并把遮盖后的内容存储到另一个 S3 存储桶。
-- DynamoDB 表会更新电子邮件消息、文件夹元数据和电子邮件筛选规则。
-- 使用 Amazon EventBridge Scheduler 按计划运行 Rules Engine Lambda，依据已启用的电子邮件筛选规则条件，处理尚未归类到文件夹的新邮件。
-- Rules Engine Lambda 还会与 DynamoDB 通信，访问消息表和规则表。
-- 用户可以通过 [Amazon API Gateway](https://aws.amazon.com/api-gateway/) 访问可选的应用程序用户界面，它负责管理用户 API 请求，并把渲染用户界面的请求路由到 S3 静态托管。用户可以根据自身的安全要求选择为用户界面启用身份验证。或者，用户也可以查看 DynamoDB 表和存放已遮盖 PII 内容的 S3 存储桶，了解其电子邮件的处理状态。
-- Portal API Lambda 根据用户请求获取案例详情。
-- 由 API Gateway 提供服务的静态资源存放在私有 S3 存储桶中。
-- 可选地，用户可以启用 [Amazon CloudWatch](https://aws.amazon.com/cloudwatch/) 和 [AWS CloudTrail](https://aws.amazon.com/cloudtrail/) 来提升 PII 检测与遮盖过程的可见性，同时使用 [Amazon Simple Notification Service](https://aws.amazon.com/sns/) 为任何失败发送实时告警，便于及时处理问题。
+1. 工作流从用户向托管在 [Amazon Simple Email Service (Amazon SES)](https://aws.amazon.com/ses/) 上的来信服务器发送电子邮件开始。这一步是可选的。
+2. 或者，用户也可以把电子邮件和附件直接上传到 [Amazon Simple Storage Service (S3)](https://aws.amazon.com/s3/) 落地存储桶。
+3. S3 事件通知会触发负责初始处理的 AWS Lambda 函数，该函数生成唯一的案例 ID，并在 [Amazon DynamoDB](https://aws.amazon.com/dynamodb/) 中创建一条跟踪记录。
+4. Lambda 负责编排 PII 检测与遮盖工作流：从电子邮件中提取邮件正文和附件并保存到原始邮件存储桶，随后调用 Amazon Bedrock Data Automation 与 Guardrails 来检测和遮盖 PII。
+5. Amazon Bedrock Data Automation 处理附件，从文件中提取文本。
+6. Amazon Bedrock Guardrails 从邮件正文和附件文本中检测并遮盖 PII，并把遮盖后的内容存储到另一个 S3 存储桶。
+7. DynamoDB 表会更新电子邮件消息、文件夹元数据和电子邮件筛选规则。
+8. 使用 Amazon EventBridge Scheduler 按计划运行 Rules Engine Lambda，依据已启用的电子邮件筛选规则条件，处理尚未归类到文件夹的新邮件。
+9. Rules Engine Lambda 还会与 DynamoDB 通信，访问消息表和规则表。
+10. 用户可以通过 [Amazon API Gateway](https://aws.amazon.com/api-gateway/) 访问可选的应用程序用户界面，它负责管理用户 API 请求，并把渲染用户界面的请求路由到 S3 静态托管。用户可以根据自身的安全要求选择为用户界面启用身份验证。或者，用户也可以查看 DynamoDB 表和存放已遮盖 PII 内容的 S3 存储桶，了解其电子邮件的处理状态。
+11. Portal API Lambda 根据用户请求获取案例详情。
+12. 由 API Gateway 提供服务的静态资源存放在私有 S3 存储桶中。
+13. 可选地，用户可以启用 [Amazon CloudWatch](https://aws.amazon.com/cloudwatch/) 和 [AWS CloudTrail](https://aws.amazon.com/cloudtrail/) 来提升 PII 检测与遮盖过程的可见性，同时使用 [Amazon Simple Notification Service](https://aws.amazon.com/sns/) 为任何失败发送实时告警，便于及时处理问题。
 
 在接下来的各节中，我们将逐步介绍实施该方案的过程。
 
@@ -101,13 +101,13 @@ body_sha: d0a2ee1204b8
 
 在终端/CLI 环境中运行以下命令。
 
-- 克隆代码仓库  `git clone https://github.com/aws-samples/sample-bda-redaction.git`
-- `infra/cdk.json` 文件告诉 CDK Toolkit 如何执行你的应用  `cd sample-bda-redaction/infra/`
-- **可选：** 创建并激活一个新的 Python 虚拟环境（请务必使用 python 3.12，因为 CDK 中的 lambda 也是按该版本配置的。如果使用其他 python 版本，请更新 CDK 代码，使其在 lambda 运行时中反映相同版本）  `python3 -m venv .venv . .venv/bin/activate`
-- 升级 pip  `pip install --upgrade pip`
-- 安装 Python 包  `pip install -r requirements.txt`
-- 创建 `context.json` 文件  `cp context.json.example context.json`
-- 用该环境的正确配置选项更新 `context.json` 文件。
+1. 克隆代码仓库  `git clone https://github.com/aws-samples/sample-bda-redaction.git`
+2. `infra/cdk.json` 文件告诉 CDK Toolkit 如何执行你的应用  `cd sample-bda-redaction/infra/`
+3. **可选：** 创建并激活一个新的 Python 虚拟环境（请务必使用 python 3.12，因为 CDK 中的 lambda 也是按该版本配置的。如果使用其他 python 版本，请更新 CDK 代码，使其在 lambda 运行时中反映相同版本）  `python3 -m venv .venv . .venv/bin/activate`
+4. 升级 pip  `pip install --upgrade pip`
+5. 安装 Python 包  `pip install -r requirements.txt`
+6. 创建 `context.json` 文件  `cp context.json.example context.json`
+7. 用该环境的正确配置选项更新 `context.json` 文件。
 
 | **属性名称** | **默认值** | **描述** | **创建时机** |
 | --- | --- | --- | --- |
@@ -118,13 +118,13 @@ body_sha: d0a2ee1204b8
 | `resource_name_prefix` | “” | 创建堆栈期间为资源命名所使用的前缀 | 在堆栈创建期间 |
 | `retention` | 90 | 已遮盖和原始 S3 存储桶中消息的保留天数 | 在堆栈创建期间 |
 
-- 以下属性仅在预置门户时才需要。
+8. 以下属性仅在预置门户时才需要。
 
 | **属性名称** | **默认值** | **描述** |
 | --- | --- | --- |
 | `environment` | development | 预置资源所在的环境类型。取值为 development 或 production |
 
-- 需要使用 Amazon SES 管理已遮盖电子邮件消息的用例，需要设置以下配置变量。否则这些是可选的。
+9. 需要使用 Amazon SES 管理已遮盖电子邮件消息的用例，需要设置以下配置变量。否则这些是可选的。
 
 | **属性名称** | **描述** | **备注** |
 | --- | --- | --- |
@@ -132,11 +132,14 @@ body_sha: d0a2ee1204b8
 | `auto_reply_from_email` | 电子邮件消息“from”字段的邮箱地址。同时用作从 Portal 应用程序转发电子邮件的地址 | 如果未配置 Portal，可以留空 |
 | `secret_name` | 包含 SMTP 凭证的 AWS Secrets Manager 密钥，用于从门户转发电子邮件的功能 |  |
 
-- 在 infra 目录的根目录下运行以下命令来部署基础设施。  引导 AWS 账户以使用 AWS CDK  `cdk bootstrap`  现在用户可以为此代码合成 CloudFormation 模板。在 cdk synth 前后附加环境变量可抑制警告。首次部署大约需要 10 分钟才能完成。  `JSII_DEPRECATED=quiet JSII_SILENCE_WARNING_UNTESTED_NODE_VERSION=quiet cdk synth --no-notices`  将 `<<resource_name_prefix>>` 替换为所选的值，然后运行：  `JSII_DEPRECATED=quiet JSII_SILENCE_WARNING_UNTESTED_NODE_VERSION=quiet cdk deploy <<resource_name_prefix>>-S3Stack <<resource_name_prefix>>-ConsumerStack --no-notices`
+10. 在 infra 目录的根目录下运行以下命令来部署基础设施。
+    1. 引导 AWS 账户以使用 AWS CDK  `cdk bootstrap`
+    2. 现在用户可以为此代码合成 CloudFormation 模板。在 cdk synth 前后附加环境变量可抑制警告。首次部署大约需要 10 分钟才能完成。  `JSII_DEPRECATED=quiet JSII_SILENCE_WARNING_UNTESTED_NODE_VERSION=quiet cdk synth --no-notices`
+    3. 将 `<<resource_name_prefix>>` 替换为所选的值，然后运行：  `JSII_DEPRECATED=quiet JSII_SILENCE_WARNING_UNTESTED_NODE_VERSION=quiet cdk deploy <<resource_name_prefix>>-S3Stack <<resource_name_prefix>>-ConsumerStack --no-notices`
 
 ### 测试
 
-- **在有 Amazon SES 的情况下测试应用程序 **
+1. **在有 Amazon SES 的情况下测试应用程序 **
 
 在开始测试之前，请确认由 `<<resource_name_prefix>>-ConsumerStack` 堆栈创建的 Amazon SES 电子邮件接收规则集处于活动状态。我们可以执行下面的命令来检查，并确认输出中的名称为 `<<resource_name_prefix>>-rule-setaws ses describe-active-receipt-rule-set`。如果名称不匹配或输出为空，请执行以下命令将其激活：
 
@@ -148,7 +151,7 @@ aws ses set-active-receipt-rule-set --rule-set-name <<resource_name_prefix>>-rul
 
 确认正确的规则集处于活动状态后，我们就可以通过向 Amazon SES 中已验证的电子邮件或域发送邮件来测试该应用程序，这会自动触发遮盖流水线。进度可以在 DynamoDB 表 `<<inventory_table_name>>` 中跟踪。该清单表名称可以在 AWS CloudFormation 控制台中 `<<resource_name_prefix>>-S3Stack` 堆栈的资源选项卡上找到，其逻辑 ID 为 `EmailInventoryTable`。每封被处理的邮件都会生成一个唯一的 `<<case_id>>`，并在 DynamoDB 清单表中使用。遮盖完成后，遮盖后的邮件正文可以在 `<<redacted_bucket_name>>/redacted/<<today_date>>/<<case_id>>/email_body/` 中找到，遮盖后的附件可以在 `<<redacted_bucket_name>>/redacted/<<today_date>>/<<case_id>>/attachments/` 中找到。
 
-- **在没有 Amazon SES 的情况下测试应用程序**
+2. **在没有 Amazon SES 的情况下测试应用程序**
 
 如前所述，该方案用于遮盖邮件正文和附件中的任何 PII 数据。因此，要测试该应用程序，我们需要提供一个需要被遮盖的电子邮件文件。我们可以不借助 Amazon SES，直接把电子邮件文件上传到原始 S3 存储桶来完成这件事。原始存储桶的名称可以在 AWS CloudFormation 控制台中 `<<resource_name_prefix>>-S3Stack` 堆栈的输出选项卡上找到，其导出名称为 `RawBucket`。这会通过 S3 事件通知触发 Lambda，从而启动遮盖邮件正文和附件的工作流。为方便你使用，代码仓库的 `infra/pii_redaction/sample_email` 目录中提供了一个示例电子邮件。以下是使用同一个电子邮件文件、在不借助 Amazon SES 的情况下测试该应用程序的步骤。
 
@@ -175,17 +178,17 @@ aws s3 cp pii_redaction/sample_email/ccvod0ot9mu6s67t0ce81f8m2fp5d2722a7hq8o1 s3
 
 #### 基础设施部署
 
-- 进入该方案的目录根，为此代码合成 CloudFormation 模板。现在运行以下命令：  `cd sample-bda-redaction/infra/`
-- 可选：创建并激活一个新的 Python 虚拟环境（如果此前尚未创建该虚拟环境）：  `python3 -m venv .venv. .venv/bin/activatepip install -r requirements.txt`
-- 现在用户可以为此代码合成 CloudFormation 模板。  `JSII_DEPRECATED=quiet JSII_SILENCE_WARNING_UNTESTED_NODE_VERSION=quiet cdk synth --no-notices`
-- 部署基于 React 的门户。将 `<<resource_name_prefix>>` 替换为所选的值：  `JSII_DEPRECATED=quiet JSII_SILENCE_WARNING_UNTESTED_NODE_VERSION=quiet cdk deploy <<resource_name_prefix>>-PortalStack --no-notices`
+1. 进入该方案的目录根，为此代码合成 CloudFormation 模板。现在运行以下命令：  `cd sample-bda-redaction/infra/`
+2. 可选：创建并激活一个新的 Python 虚拟环境（如果此前尚未创建该虚拟环境）：  `python3 -m venv .venv. .venv/bin/activatepip install -r requirements.txt`
+3. 现在用户可以为此代码合成 CloudFormation 模板。  `JSII_DEPRECATED=quiet JSII_SILENCE_WARNING_UNTESTED_NODE_VERSION=quiet cdk synth --no-notices`
+4. 部署基于 React 的门户。将 `<<resource_name_prefix>>` 替换为所选的值：  `JSII_DEPRECATED=quiet JSII_SILENCE_WARNING_UNTESTED_NODE_VERSION=quiet cdk deploy <<resource_name_prefix>>-PortalStack --no-notices`
 
 首次部署大约需要 10 分钟才能完成。
 
 #### 环境变量
 
-- 进入 app 目录的根目录创建新的环境文件，并使用以下命令在终端/CLI 环境中创建 `.env` 文件，在其中更新以下变量（把 `.env.example` 文件复制为 `.env`）。  `cp .env.example .env`
-- 也可以使用你惯用的文本编辑器创建该文件。
+1. 进入 app 目录的根目录创建新的环境文件，并使用以下命令在终端/CLI 环境中创建 `.env` 文件，在其中更新以下变量（把 `.env.example` 文件复制为 `.env`）。  `cp .env.example .env`
+2. 也可以使用你惯用的文本编辑器创建该文件。
 
 | **环境变量名称** | **默认值** | **描述** | **是否必需** |
 | --- | --- | --- | --- |
@@ -197,19 +200,22 @@ aws s3 cp pii_redaction/sample_email/ccvod0ot9mu6s67t0ce81f8m2fp5d2722a7hq8o1 s3
 
 在终端/CLI 环境中运行以下命令。
 
-- 在运行以下任何命令之前，先进入 app 目录的根目录，通过运行以下命令为生产环境构建该应用：安装 NPM 包  `npm install`  构建文件  `npm run build`
-- 构建成功后，把 `dist/` 目录中的所有文件传输到为此类资源指定的 Amazon S3 存储桶（在通过 CDK 预置的 PortalStack 中指定）。示例：`aws s3 sync dist/ s3://<<name-of-s3-bucket>> --delete<<name-of-s3-bucket>>` 是在 `<<resource-name-prefix>>-PortalStack` CloudFormation 堆栈中创建、逻辑 ID 为 `PrivateWebHostingAssets` 的 S3 存储桶。该值可以从 AWS 控制台中该 CloudFormation 堆栈的 Resources 选项卡获取。当 PortalStack 成功完成后，该值也会在 `cdk deploy` 过程中输出。
+1. 在运行以下任何命令之前，先进入 app 目录的根目录，通过运行以下命令为生产环境构建该应用：
+    1. 安装 NPM 包  `npm install`
+    2. 构建文件  `npm run build`
+2. 构建成功后，把 `dist/` 目录中的所有文件传输到为此类资源指定的 Amazon S3 存储桶（在通过 CDK 预置的 PortalStack 中指定）。
+    1. 示例：`aws s3 sync dist/ s3://<<name-of-s3-bucket>> --delete<<name-of-s3-bucket>>` 是在 `<<resource-name-prefix>>-PortalStack` CloudFormation 堆栈中创建、逻辑 ID 为 `PrivateWebHostingAssets` 的 S3 存储桶。该值可以从 AWS 控制台中该 CloudFormation 堆栈的 Resources 选项卡获取。当 PortalStack 成功完成后，该值也会在 `cdk deploy` 过程中输出。
 
 #### 访问门户
 
 使用 `cdk deploy` 过程中创建的 API Gateway 的 invoke URL，即可从 Web 浏览器访问门户。该 URL 可以通过以下步骤找到：
 
-- 访问 AWS 控制台
-- 前往 API Gateway，找到 `cdk deploy` 过程中创建的 API Gateway。该 API Gateway 的名称可以在 `<<resource-name-prefix>>-PortalStack` CloudFormation 堆栈的 Resources 部分找到。
-- 点击左侧菜单中的 **Stages** 链接。
-- 确认已选中 **portal** 阶段
-- 找到 **Invoke URL** 并复制该值
-- 把该值输入到 Web 浏览器的地址栏中
+1. 访问 AWS 控制台
+2. 前往 API Gateway，找到 `cdk deploy` 过程中创建的 API Gateway。该 API Gateway 的名称可以在 `<<resource-name-prefix>>-PortalStack` CloudFormation 堆栈的 Resources 部分找到。
+3. 点击左侧菜单中的 **Stages** 链接。
+4. 确认已选中 **portal** 阶段
+5. 找到 **Invoke URL** 并复制该值
+6. 把该值输入到 Web 浏览器的地址栏中
 
 门户的用户界面现在就会显示在 Web 浏览器中。如果有任何电子邮件已被处理，它们会列在门户的首页上。
 
@@ -221,12 +227,21 @@ aws s3 cp pii_redaction/sample_email/ccvod0ot9mu6s67t0ce81f8m2fp5d2722a7hq8o1 s3
 
 为避免产生后续费用，请按以下步骤删除该方案创建的资源：
 
-- 删除该方案创建的 [S3 存储桶](https://docs.aws.amazon.com/AmazonS3/latest/userguide/delete-bucket.html)中的内容：原始邮件存储桶、已遮盖邮件存储桶、门户静态资源存储桶（如果部署了门户）
-- 使用下面的 cli 命令删除或停用该方案创建的 Amazon SES 规则步骤：  `#to disable the rule set use below command aws ses set-active-receipt-rule-set #to delete the rule set use below command # Replace <<resource_name_prefix>> with resource_name_prefix used in context.json aws ses delete-receipt-rule-set --rule-set-name <resource_name_prefix>>-rule-set`
-- 按以下顺序删除 CloudFormation 堆栈：  `cdk destroy <<resource_name_prefix>>-PortalStack (if deployed) cdk destroy <<resource_name_prefix>>-ConsumerStack cdk destroy <<resource_name_prefix>>-S3Stack`
-- CDK Destroy 不会删除部署过程中创建的访问日志 Amazon S3 存储桶。用户可以在 `<<resource_name_prefix>>-S3Stack` 堆栈的输出选项卡中，以 AccessLogsBucket 的导出名称获取该日志存储桶名称。执行以下步骤删除访问日志存储桶：要删除访问日志存储桶的内容，请按照[删除 S3 存储桶的说明](https://docs.aws.amazon.com/AmazonS3/latest/userguide/delete-bucket.html)操作。访问日志存储桶启用了版本控制，在上述步骤中删除存储桶内容不会删除存储桶中的版本化对象。需要使用下面的 aws cli 命令单独删除它们：  `#to remove versioned objects use below aws cli command aws s3api delete-objects --bucket ${accesslogbucket} --delete "$(aws s3api list-object-versions --bucket ${accesslogbucket} --query='{Objects: Versions[].{Key:Key,VersionId:VersionId}}')" #once versioned objects are removed we need to remove the delete markers of the versioned objects using below aws cli command aws s3api delete-objects --bucket ${accesslogbucket} --delete "$(aws s3api list-object-versions --bucket ${accesslogbucket} --query='{Objects: DeleteMarkers[].{Key:Key,VersionId:VersionId}}')"`  使用下面的 aws cli 命令删除访问日志 Amazon S3 存储桶：  `#delete the access log bucket itself using below aws cli command aws s3api delete-bucket --bucket ${accesslogbucket}`
-- 如果配置了 Amazon SES：删除已验证的域/电子邮件身份；从你的 DNS 服务商处删除 MX 记录；从 AWS Secrets Manager 中删除 SMTP 凭证
-- [删除 Lambda 函数创建的任何 CloudWatch 日志组](https://docs.aws.amazon.com/solutions/latest/video-on-demand-on-aws-foundation/deleting-the-cloudwatch-logs.html)
+1. 删除该方案创建的 [S3 存储桶](https://docs.aws.amazon.com/AmazonS3/latest/userguide/delete-bucket.html)中的内容：
+    - 原始邮件存储桶
+    - 已遮盖邮件存储桶
+    - 门户静态资源存储桶（如果部署了门户）
+2. 使用下面的 cli 命令删除或停用该方案创建的 Amazon SES 规则步骤：  `#to disable the rule set use below command aws ses set-active-receipt-rule-set #to delete the rule set use below command # Replace <<resource_name_prefix>> with resource_name_prefix used in context.json aws ses delete-receipt-rule-set --rule-set-name <resource_name_prefix>>-rule-set`
+3. 按以下顺序删除 CloudFormation 堆栈：  `cdk destroy <<resource_name_prefix>>-PortalStack (if deployed) cdk destroy <<resource_name_prefix>>-ConsumerStack cdk destroy <<resource_name_prefix>>-S3Stack`
+4. CDK Destroy 不会删除部署过程中创建的访问日志 Amazon S3 存储桶。用户可以在 `<<resource_name_prefix>>-S3Stack` 堆栈的输出选项卡中，以 AccessLogsBucket 的导出名称获取该日志存储桶名称。执行以下步骤删除访问日志存储桶：
+    - 要删除访问日志存储桶的内容，请按照[删除 S3 存储桶的说明](https://docs.aws.amazon.com/AmazonS3/latest/userguide/delete-bucket.html)操作。
+    - 访问日志存储桶启用了版本控制，在上述步骤中删除存储桶内容不会删除存储桶中的版本化对象。需要使用下面的 aws cli 命令单独删除它们：  `#to remove versioned objects use below aws cli command aws s3api delete-objects --bucket ${accesslogbucket} --delete "$(aws s3api list-object-versions --bucket ${accesslogbucket} --query='{Objects: Versions[].{Key:Key,VersionId:VersionId}}')" #once versioned objects are removed we need to remove the delete markers of the versioned objects using below aws cli command aws s3api delete-objects --bucket ${accesslogbucket} --delete "$(aws s3api list-object-versions --bucket ${accesslogbucket} --query='{Objects: DeleteMarkers[].{Key:Key,VersionId:VersionId}}')"`
+    - 使用下面的 aws cli 命令删除访问日志 Amazon S3 存储桶：  `#delete the access log bucket itself using below aws cli command aws s3api delete-bucket --bucket ${accesslogbucket}`
+5. 如果配置了 Amazon SES：
+    1. 删除已验证的域/电子邮件身份
+    2. 从你的 DNS 服务商处删除 MX 记录
+    3. 从 AWS Secrets Manager 中删除 SMTP 凭证
+6. [删除 Lambda 函数创建的任何 CloudWatch 日志组](https://docs.aws.amazon.com/solutions/latest/video-on-demand-on-aws-foundation/deleting-the-cloudwatch-logs.html)
 
 作为该方案先决条件的 VPC 及其关联资源，如果可能被其他应用程序使用，则不应删除。
 

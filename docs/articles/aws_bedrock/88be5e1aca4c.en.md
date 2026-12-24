@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Long-running execution flows now supported in Amazon Bedrock Flows in public preview
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/long-running-execution-flows-now-supported-in-amazon-bedrock-flows-in-public-preview
 date: 2025-07-11
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 0a474be07cb3
+body_sha: 15e6f90afede
 ---
 
 # Long-running execution flows now supported in Amazon Bedrock Flows in public preview
@@ -50,9 +50,13 @@ In the following sections, we demonstrate how to create a long-running execution
 Before implementing the new capabilities, make sure you have the following:
 
 - An AWS account
-- Other Amazon Bedrock features enabled, for example:  [Create and test your base prompts](https://docs.aws.amazon.com/bedrock/latest/userguide/flows-create.html) for customer service interactions in Amazon Bedrock Prompt Management Set up Amazon Bedrock Guardrails with relevant rules
+- Other Amazon Bedrock features enabled, for example:
+    - [Create and test your base prompts](https://docs.aws.amazon.com/bedrock/latest/userguide/flows-create.html) for customer service interactions in Amazon Bedrock Prompt Management
+    - Set up Amazon Bedrock Guardrails with relevant rules
 - Auxiliary AWS services configured as needed for your workflow, such as [Amazon DynamoDB](https://aws.amazon.com/dynamodb), Amazon S3, and [Amazon Simple Notification Service](https://aws.amazon.com/sns/) (Amazon SNS)
-- Required [AWS Identity and Access Management](https://aws.amazon.com/iam/) (IAM) permissions:  [Access to Amazon Bedrock Flows](https://docs.aws.amazon.com/bedrock/latest/userguide/flows-permissions.html) [Appropriate access to large language models (LLMs) in Amazon Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/model-access-permissions.html)
+- Required [AWS Identity and Access Management](https://aws.amazon.com/iam/) (IAM) permissions:
+    - [Access to Amazon Bedrock Flows](https://docs.aws.amazon.com/bedrock/latest/userguide/flows-permissions.html)
+    - [Appropriate access to large language models (LLMs) in Amazon Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/model-access-permissions.html)
 
 After these components are in place, you can implement Amazon Bedrock long-running execution flow capabilities in your generative AI use case.
 
@@ -60,9 +64,9 @@ After these components are in place, you can implement Amazon Bedrock long-runni
 
 Complete the following steps to create your long-running execution flow:
 
-- On the Amazon Bedrock console, in the navigation pane under **Builder tools**, choose **Flows**.
-- Choose **Create a flow**.
-- Provide a name for your a new flow, for example, easy-read-long-running-flow.
+1. On the Amazon Bedrock console, in the navigation pane under **Builder tools**, choose **Flows**.
+2. Choose **Create a flow**.
+3. Provide a name for your a new flow, for example, easy-read-long-running-flow.
 
 For detailed instructions on creating a flow, see [Amazon Bedrock Flows is now generally available with enhanced safety and traceability](https://aws.amazon.com/blogs/machine-learning/amazon-bedrock-flows-is-now-generally-available-with-enhanced-safety-and-traceability/). Amazon Bedrock provides different [node types](https://docs.aws.amazon.com/bedrock/latest/userguide/flows-nodes.html) to build your prompt flow.
 
@@ -88,8 +92,8 @@ The following table outlines the core components and nodes within the preceding 
 
 We are now ready to test the flow through the Amazon Bedrock console or API. We use a fictional book called “Beyond Earth: Humanity’s Journey to the Stars.” This book tells the story of humanity’s greatest adventure beyond our home planet, tracing our journey from the first satellites and moonwalks to space stations and robotic explorers that continue to unveil the mysteries of our solar system.
 
-- On the Amazon Bedrock console, choose **Flows** in the navigation pane.
-- Choose the flow (easy-read-long-running-flow) and choose **Create execution**.
+1. On the Amazon Bedrock console, choose **Flows** in the navigation pane.
+2. Choose the flow (easy-read-long-running-flow) and choose **Create execution**.
 
 The flow must be in the **Prepared** state before creating an execution.
 
@@ -97,7 +101,7 @@ The **Execution** tab shows the previous executions for the selected flow.
 
 ![AWS Bedrock Flow details page showing flow configuration and execution status](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/07/09/ml-18820-3.png)
 
-- Provide the following input:
+1. Provide the following input:
 
 dyslexia test input
 
@@ -118,7 +122,7 @@ dyslexia test input
 
 These are the different chapters of our book that need to be transformed.
 
-- Choose **Create**.
+2. Choose **Create**.
 
 ![AWS Bedrock Flow execution setup modal with name, alias selection, and JSON configuration for book processing](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/07/09/ml-18820-4.png)
 

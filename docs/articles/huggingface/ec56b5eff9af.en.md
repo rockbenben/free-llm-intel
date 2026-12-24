@@ -1,26 +1,15 @@
 ---
 vendor: huggingface
 title: 180B Parameters, 32GB of RAM: Pushing MoE Inference to the Limit with Transformers
-original_title: 
+original_title:
 url: https://huggingface.co/blog/moe-expert-streaming
 date: 2026-11-18
 lang: en
-captured: 2026-11-20
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 307212b36d0c
+body_sha: c66d825c515b
 ---
-
-# 180B Parameters, 32GB of RAM: Pushing MoE Inference to the Limit with Transformers
-
-Published November 18, 2026
-
-
-
-
-
-
-
 
 *Streaming MoE experts directly from SSD gets within 6% of Strata on token generation.*
 
@@ -179,26 +168,3 @@ The generic expert streaming implementation is in [huggingface/transformers#5071
 Thanks to Pedro, Lysandre and Arthur for their excellent feedback, and to Harry for helping test vLLM.
 
 Finally, thanks to Niko Veit for [Strata](https://github.com/niko1221/strata). Strata set the bar for what's possible with expert streaming on consumer hardware, and having those numbers to chase is what pushed this work as far as it went.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-### Community
-
-![](https://cdn-avatars.huggingface.co/v1/production/uploads/6afa05210b2b38354a566ca3/A-j9wYe8kZ1ZEgSrC7ZBv.png)
-
-jdjsjsj28828
-
-1 day ago
-
-s7327-owner-blog-comment

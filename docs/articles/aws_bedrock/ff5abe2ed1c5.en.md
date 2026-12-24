@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Introducing agent quality optimization in AgentCore, now in preview
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/introducing-agent-quality-optimization-in-agentcore-now-in-preview
 date: 2026-05-04
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: d741005f01ef
+body_sha: 0a3f6ffd12bf
 ---
 
 # Introducing agent quality optimization in AgentCore, now in preview
@@ -56,3 +56,7 @@ These capabilities are available in preview today through [Amazon Bedrock AgentC
 Get started through the AgentCore Console or CLI. Read the [documentation](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/optimization.html) and follow step by step tutorials [here.](https://github.com/awslabs/agentcore-samples/tree/main/01-tutorials/12-AgentCore-optimization)
 
 ## About the authors
+
+- Amandeep Khurana
+- Nikhil Kandoi
+- Bharathi Srinivasan

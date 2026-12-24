@@ -5,16 +5,16 @@ original_title: Devstral
 url: https://mistral.ai/news/devstral
 date: 2025-05-21
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: ad252828dfcc
+body_sha: 15e8fdcf6ab9
 ---
 
 今天我们推出 Devstral，我们面向软件工程任务的 agentic LLM。Devstral 由 Mistral AI 与 [All Hands AI](https://www.all-hands.dev/) 合作打造 🙌，在 SWE-Bench Verified 上以大幅优势超越所有开源模型。我们以 Apache 2.0 许可证发布 Devstral。
 
-![Devstral Swe](https://mistral.ai/_astro/a8f418f6-f7ee-4f21-8ab8-08bd76c37186_1KGqfr.webp?dpl=6abbd11780b53c00082eea6f)
+![Devstral Swe](https://mistral.ai/_astro/a8f418f6-f7ee-4f21-8ab8-08bd76c37186_6X6Il.webp?dpl=6b2c022f2c22af6148159712)
 
 ## 面向软件开发的 Agentic LLM
 

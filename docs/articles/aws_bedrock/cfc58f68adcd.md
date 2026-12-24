@@ -1,15 +1,15 @@
 ---
 vendor: aws_bedrock
-title: Build an intelligent photo search using Amazon Rekognition, Amazon Neptune, and Amazon Bedrock
+title: 使用 Amazon Rekognition、Amazon Neptune 和 Amazon Bedrock 构建智能照片搜索
 original_title: Build an intelligent photo search using Amazon Rekognition, Amazon Neptune, and Amazon Bedrock
 url: https://aws.amazon.com/blogs/machine-learning/build-an-intelligent-photo-search-using-amazon-rekognition-amazon-neptune-and-amazon-bedrock
 date: 2026-02-24
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 06357474b073
+body_sha: b188f52c8e0c
 ---
 
 # 使用 Amazon Rekognition、Amazon Neptune 和 Amazon Bedrock 构建智能照片搜索
@@ -45,13 +45,13 @@ body_sha: 06357474b073
 
 系统遵循一条精简的工作流：
 
-- 图像被上传到 S3 桶，并自动触发 Lambda。
-- faces/ 前缀下的参考照片会被处理，以构建识别模型。
-- 新照片触发 Amazon Rekognition 进行人脸检测和物体标注。
-- Neptune 存储人物、物体与上下文之间的连接。
-- Amazon Bedrock 利用检测到的人脸与关系生成带上下文的描述。
-- DynamoDB 存储可搜索的元数据，并提供快速检索能力。
-- 自然语言查询会遍历 Neptune 图，以获得智能结果。
+1. 图像被上传到 S3 桶，并自动触发 Lambda。
+2. faces/ 前缀下的参考照片会被处理，以构建识别模型。
+3. 新照片触发 Amazon Rekognition 进行人脸检测和物体标注。
+4. Neptune 存储人物、物体与上下文之间的连接。
+5. Amazon Bedrock 利用检测到的人脸与关系生成带上下文的描述。
+6. DynamoDB 存储可搜索的元数据，并提供快速检索能力。
+7. 自然语言查询会遍历 Neptune 图，以获得智能结果。
 
 完整源代码可在 [GitHub](https://github.com/aws-samples/sample-serverless-image-captioning-neptune) 上获取。
 
@@ -102,21 +102,21 @@ smart-photo-caption-and-search/
 
 要部署该方案，请完成以下步骤：
 
-- 运行以下命令安装依赖：
+1. 运行以下命令安装依赖：
 
 `pip install -r requirements_neptune.txt`
 
-- 首次设置时，运行以下命令引导 AWS CDK：
+2. 首次设置时，运行以下命令引导 AWS CDK：
 
 `cdk bootstrap`
 
-- 运行以下命令预置 AWS 资源：
+3. 运行以下命令预置 AWS 资源：
 
 `cdk deploy`
 
-- 在 Web UI 中设置 [Amazon Cognito](https://aws.amazon.com/cognito/) 用户池凭证。
-- 上传参考照片以建立识别基线。
-- 通过 API 或 Web UI 创建示例家庭关系。
+4. 在 Web UI 中设置 [Amazon Cognito](https://aws.amazon.com/cognito/) 用户池凭证。
+5. 上传参考照片以建立识别基线。
+6. 通过 API 或 Web UI 创建示例家庭关系。
 
 系统通过 serverless pipeline 自动处理人脸识别、标签检测、关系解析和 AI 说明生成，从而支持由 Neptune 图遍历驱动的自然语言查询，例如“某人的母亲与汽车”。
 
@@ -244,15 +244,15 @@ for category in categories:
 
 为避免将来产生费用，请完成以下步骤删除你创建的资源：
 
-- 从 S3 桶中删除图像：
+1. 从 S3 桶中删除图像：
 
 `aws s3 rm s3://YOUR_BUCKET_NAME –recursive`
 
-- 删除 Neptune 集群（该命令还会自动删除 Lambda 函数）：
+2. 删除 Neptune 集群（该命令还会自动删除 Lambda 函数）：
 
 `cdk destroy`
 
-- 删除 Amazon Rekognition 人脸集合：
+3. 删除 Amazon Rekognition 人脸集合：
 
 `aws rekognition delete-collection --collection-id face-collection`
 
@@ -268,3 +268,6 @@ for category in categories:
 - [Amazon Bedrock 用户指南](https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html)
 
 ### 关于作者
+
+- Kara Yang
+- Billy Dean

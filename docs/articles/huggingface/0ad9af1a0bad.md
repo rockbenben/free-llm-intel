@@ -5,14 +5,12 @@ original_title: Accelerate BERT inference with Hugging Face Transformers and AWS
 url: https://huggingface.co/blog/bert-inferentia-sagemaker
 date: 2022-03-16
 lang: zh
-captured: 2026-10-06
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: b686332ddbb7
+body_sha: cc652f3ccb86
 ---
-
-# 使用 Hugging Face Transformers 和 AWS Inferentia 加速 BERT 推理
 
 配套 notebook：[sagemaker/18_inferentia_inference](https://github.com/huggingface/notebooks/blob/master/sagemaker/18_inferentia_inference/sagemaker-notebook.ipynb)
 

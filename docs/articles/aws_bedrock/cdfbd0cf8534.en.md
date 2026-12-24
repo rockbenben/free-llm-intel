@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: How an AWS team detects dashboard content failures at scale using Amazon Bedrock
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/how-an-aws-team-detects-dashboard-content-failures-at-scale-using-amazon-bedrock
 date: 2026-09-02
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: de49bc9aa62a
+body_sha: c0a456c6f7cf
 ---
 
 # How an AWS team detects dashboard content failures at scale using Amazon Bedrock
@@ -47,13 +47,13 @@ For numeric validation, each weekly data refresh triggers a validation cycle tha
 
 To address these challenges, we designed an AI-powered last-mile automated content validation solution. The following diagram illustrates the solution workflow at a high level.
 
-![High-level solution overview showing scheduled capture flowing through AI analysis to dashboard owner alerting](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/31/ML-21432-1.png)
+[![High-level solution overview showing scheduled capture flowing through AI analysis to dashboard owner alerting](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/31/ML-21432-1.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/31/ML-21432-1.png)
 
 Figure 1: Last-mile automated content validation solution overview
 
 This high-level view traces the flow from scheduled capture, through AI analysis, to owner alerting. The following diagram expands it into the end-to-end processing pipeline, including the numeric validation components added to the original visual validation structure.
 
-![End-to-end pipeline diagram showing the five processing stages with two parallel validation mechanisms in Stage 3](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/31/ML-21432-2.png)
+[![End-to-end pipeline diagram showing the five processing stages with two parallel validation mechanisms in Stage 3](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/31/ML-21432-2.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/31/ML-21432-2.png)
 
 Figure 2: End-to-end processing pipeline showing the five stages, with the two parallel validation mechanisms in Stage 3
 
@@ -126,3 +126,7 @@ We thank our executive sponsors and mentors for the vision and guidance that mad
 We also thank the dedicated team members whose technical expertise and contributions were instrumental in bringing this product to life: [Alfonso Mateos Vicente](https://www.linkedin.com/in/alfonso-mateos-vicente-064573223/), Business Intelligence Intern; [Chris Corcoran](https://www.linkedin.com/in/chris-corcoran-4705b833/), Reliability Engineering Leader; [Kimiya Yokoo](https://www.linkedin.com/in/kimiya-yokoo/), Senior Technical Product Manager; [Matteo Paganotto](https://www.linkedin.com/in/matteo-paganotto-2831549b/), Sr. Data Engineer; [Ryo Okano](https://www.linkedin.com/in/%E4%BA%AE-%E5%B2%A1%E9%87%8E-4a629b1b2/), Business Intelligence Engineer; [Vaibhav Yadav](https://www.linkedin.com/in/iyadavvaibhav/), Data Engineer; [Ruben Fondon Alcalde](https://www.linkedin.com/in/rub%C3%A9n-fond%C3%B3n-alcalde-253214a/), Sr. Insights and Analytics Lead; [Tatevik Hovhannisyan](https://www.linkedin.com/in/tatevik-hovhannisyan-62b65592/), Sr. Insights & Analytics Lead.
 
 ## About the authors
+
+- Kimiya Yokoo
+- Tatevik Hovhannisyan
+- Bernardo Sajonz

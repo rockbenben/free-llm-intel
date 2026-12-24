@@ -5,25 +5,11 @@ original_title: Docmatix
 url: https://huggingface.co/blog/docmatix
 date: 2024-07-18
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: af8396790681
+body_sha: 4a2f40e5d2c9
 ---
-
-# Docmatix - A huge dataset for Document Visual Question Answering
-
-					July 18, 2024
-
-
-
-
-
-
-
-
-
-This article is also available in Chinese [简体中文](https://huggingface.co/blog/zh/docmatix).
 
 With this blog we are releasing [Docmatix - a huge dataset for Document Visual Question Answering](https://huggingface.co/datasets/HuggingFaceM4/Docmatix) (DocVQA) that is 100s of times larger than previously available. Ablations using this dataset for fine-tuning Florence-2 show a 20% increase in performance on DocVQA.
 
@@ -36,6 +22,8 @@ We first had the idea to create Docmatix when we developed [The Cauldron](https:
  *Comparing Docmatix to other DocVQA datasets*
 
 Here you can explore the dataset yourself and see the type of documents and question-answer pairs contained in Docterix.
+
+[View original dataset](https://huggingface.co/datasets/HuggingFaceM4/Docmatix/viewer/default/train)
 
 Docmatix is generated from [PDFA, an extensive OCR dataset containing 2.1 million PDFs](https://huggingface.co/datasets/pixparse/pdfa-eng-wds). We took the transcriptions from PDFA and employed a [Phi-3-small](https://huggingface.co/microsoft/Phi-3-small-8k-instruct) model to generate Q/A pairs. To ensure the dataset's quality, we filtered the generations, discarding 15% of the Q/A pairs identified as hallucinations. To do so, we used regular expressions to detect code and removed answers that contained the keyword “unanswerable”. The dataset contains a row for each PDF. We converted the PDFs to images at a resolution of 150 dpi, and uploaded the processed images to the Hugging Face Hub for easy access. All the original PDFs in Docmatix can be traced back to the original PDFA dataset, providing transparency and reliability. Still, we uploaded the processed images for convenience because converting many PDFs to images can be resource-intensive.
 
@@ -67,5 +55,3 @@ In this post, we presented Docmatix, a gigantic dataset for DocVQA. We showed th
 - [Vision Language Models Explained](https://huggingface.co/blog/vlms)
 
 We would like to thank merve and leo for their reviews and thumbnails for this blog.
-
-### Community

@@ -5,33 +5,25 @@ original_title: Medium is the new large.
 url: https://mistral.ai/news/mistral-medium-3
 date: 2025-05-07
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 701808e87ee2
+body_sha: f81194e96585
 ---
-
-# Medium is the new large.
-
-May 7, 2025
-
-By Mistral AI
-
-
-3 min read
-
-
-
 
 At Mistral AI, we are continuously pushing the frontier for both open models ([Mistral Small](https://mistral.ai/news/mistral-small-3-1), Mistral Large, Pixtral, many others) as well as enterprise models ([Mistral OCR](https://mistral.ai/news/mistral-ocr), Mistral Saba, Ministral 3B / 8B, and more). All the way from [Mistral 7B](https://mistral.ai/news/announcing-mistral-7b), our models have consistently demonstrated performance of significantly higher-weight and more expensive models. And today, we are excited to announce **Mistral Medium 3**, pushing efficiency and usability of language models even further.
 
 ## Highlights.
 
-- Mistral Medium 3 introduces a new class of models that balances
-- SOTA performance8X lower costsimpler deployability to accelerate enterprise usage
-- The model leads in professional use cases such as coding and multimodal understanding
-- The model delivers a range of enterprise capabilities including:
-- Hybrid or on-premises / in-VPC deploymentCustom post-training Integration into enterprise tools and systems
+1. Mistral Medium 3 introduces a new class of models that balances:
+    - SOTA performance
+    - 8X lower cost
+    - simpler deployability to accelerate enterprise usage
+2. The model leads in professional use cases such as coding and multimodal understanding
+3. The model delivers a range of enterprise capabilities including:
+    - Hybrid or on-premises / in-VPC deployment
+    - Custom post-training
+    - Integration into enterprise tools and systems
 
 ## The perfect balance.
 
@@ -45,7 +37,7 @@ Additionally, Mistral Medium 3 can also be deployed on any cloud, including self
 
 Mistral Medium 3 is designed to be frontier-class, particularly in categories of professional use. In the evaluations below, we use numbers reported previously by other providers wherever available, otherwise we use our own evaluation harness. Performance accuracy on all benchmarks were obtained through the same internal evaluation pipeline. Mistral Medium 3 particular stands out in coding and STEM tasks where it comes close to its very large and much slower competitors.
 
-![Table Medium 6](https://mistral.ai/_astro/1a845a6e-34b8-4a0e-83d8-25a1436241a9_1sqlvI.webp?dpl=6abbd11780b53c00082eea6f)
+![Table Medium 6](https://mistral.ai/_astro/1a845a6e-34b8-4a0e-83d8-25a1436241a9_2jlBUr.webp?dpl=6b2c022f2c22af6148159712)
 
 *Performance accuracy on all benchmarks were obtained through the same internal evaluation pipeline.
 
@@ -53,9 +45,9 @@ Mistral Medium 3 is designed to be frontier-class, particularly in categories of
 
 In addition to academic benchmarks we report third-party human evaluations that are more representative of real-world use cases. Mistral Medium 3 continues to shine in the coding domain and delivers much better performance, across the board, than some of its much larger competitors.
 
-![Side by Side Surge Human Evals Coding](https://mistral.ai/_astro/629465bb-9a3b-4f37-b774-c0d9f86b20e8_DCxAy.webp?dpl=6abbd11780b53c00082eea6f)
+![Side by Side Surge Human Evals Coding](https://mistral.ai/_astro/629465bb-9a3b-4f37-b774-c0d9f86b20e8_Z1NnmKa.webp?dpl=6b2c022f2c22af6148159712)
 
-![Side by Side Surge Human Evals (1)](https://mistral.ai/_astro/cdd235b9-08a4-401a-a905-740458c75e21_1bPWoQ.webp?dpl=6abbd11780b53c00082eea6f)
+![Side by Side Surge Human Evals (1)](https://mistral.ai/_astro/cdd235b9-08a4-401a-a905-740458c75e21_Zl1ACa.webp?dpl=6b2c022f2c22af6148159712)
 
 ## Built for enterprise use cases.
 

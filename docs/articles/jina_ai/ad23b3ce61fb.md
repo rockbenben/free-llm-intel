@@ -1,6 +1,6 @@
 ---
 vendor: jina_ai
-title: 用于文本选择、段落重新排序和上下文工程的子模块优化
+title: 用于文本选择、段落重排序和上下文工程的次模优化
 original_title: Submodular Optimization for Text Selection, Passage Reranking & Context Engineering
 url: https://jina.ai/news/submodular-optimization-for-text-selection-passage-reranking-context-engineering
 date: 2025-07-14

@@ -5,16 +5,18 @@ original_title: Enable AI agents to pay for AWS Marketplace x402 products with A
 url: https://aws.amazon.com/blogs/machine-learning/enable-ai-agents-to-pay-for-aws-marketplace-x402-products-with-amazon-bedrock-agentcore-payments
 date: 2026-11-19
 lang: zh
-captured: 2026-11-21
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 4ed67e10fc55
+body_sha: ef9b248bcbb2
 ---
 
 # 让 AI agent 借助 Amazon Bedrock AgentCore payments 为 AWS Marketplace 的 x402 商品付款
 
 Amazon Bedrock AgentCore payments 在 2026 年 8 月[正式可用](https://aws.amazon.com/blogs/machine-learning/amazon-bedrock-agentcore-payments-is-now-generally-available-enabling-agents-to-transact-safely-and-autonomously-at-scale/)时，agent 已经能够通过 x402、MPP 这类开放协议，自主为付费 API、MCP server 和网页内容付款，既有支付限额，也有完整的可观测性。今天我们把这层自主能力延伸到 [AWS Marketplace](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-process-payment.html#payments-process-payment-aws-billing)：agent 可以自己发现并购买支持 x402 的软件、API、数据和内容，以美元记在 agent 开发者的 AWS 账单上，不再需要稳定币钱包或 API key。
+
+![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/19/awsbilling-ecosystem-transparent.png)
 
 图 1：AgentCore payments 概览，其中展示了用于在 AWS Marketplace 上购买的新 AWS Billing 集成
 
@@ -51,6 +53,8 @@ agent 调用该端点，收到带价格明细的 x402 负载，然后把它转�
 在这条工作流里，agent 可以运用自己的推理来决定用哪个 AWS Marketplace 工具。
 
 ### 工作原理
+
+![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/19/x402-payment-flow.png)
 
 图 2：示例方案使用 Strands agent 的端到端流程
 
@@ -126,3 +130,9 @@ Payments this run: 1, total $0.01
 - [AWS Marketplace 发布博客](https://aws.amazon.com/blogs/awsmarketplace/aws-marketplace-helps-humans-and-agents-buy-deploy-and-transact/)。
 
 ## 关于作者
+
+- Madhu Samhitha Vangara
+- Khusbu Mishra
+- Joshua Smith
+- Chidambaram Muthappan
+- Anil Nadiminti

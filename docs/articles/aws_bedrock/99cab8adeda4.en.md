@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Going beyond AI assistants: Examples from Amazon.com reinventing industries with generative AI
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/going-beyond-ai-assistants-examples-from-amazon-com-reinventing-industries-with-generative-ai
 date: 2025-05-30
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: d7aa4838a2b3
+body_sha: ebb8a976a419
 ---
 
 # Going beyond AI assistants: Examples from Amazon.com reinventing industries with generative AI
@@ -48,6 +48,8 @@ The generated product listings should be complete and correct. To help this, the
 
 The following figure illustrates the generation process with validation both performed by LLMs.
 
+![Product Listing creation workflow](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/16/Picture1-blog17678-1-1024x244.png)
+
 Figure 1. Product Listing creation workflow
 
 ### Multi-layer quality assurance with human feedback
@@ -57,6 +59,8 @@ Human feedback is central to the solution’s quality assurance. The process inc
 The quality assurance process includes automated testing methods combining ML-, algorithm-, or LLM-based evaluations. Failed listings undergo regeneration, and successful listings proceed to further testing. Using [causal inference models](https://en.wikipedia.org/wiki/Causal_inference), we identify underlying features affecting listing performance and opportunities for enrichment. Ultimately, listings that pass quality checks and receive selling partner acceptance are published, making sure customers receive accurate and comprehensive product information.
 
 The following figure illustrates the workflow of going to production with testing, evaluation, and monitoring of product listing generation.
+
+![Product Listing testing and human in the loop workflow](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/16/Picture2-blog17678-1.jpg)
 
 Figure 2. Product Listing testing and human in the loop workflow
 
@@ -103,11 +107,15 @@ Amazon has introduced [AI-generated customer review highlights](https://www.abou
 
 The system enhances shopping decisions through an interface where customers can explore review highlights by selecting specific features (such as picture quality, remote functionality, or ease of installation for a Fire TV). Features are visually coded with green check marks for positive sentiment, orange minus signs for negative, and gray for neutral—which means shoppers can quickly identify product strengths and weaknesses based on verified purchase reviews. The following screenshot shows review highlights regarding noise level for a product.
 
+![An example product review highlights for a product.](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/16/Picture6-blog17678-1.png)
+
 Figure 4. An example product review highlights for a product.
 
 ### A recipe for cost-effective use of LLMs for offline use cases
 
 The team developed a cost-effective hybrid architecture combining traditional ML methods with specialized SLMs. This approach assigns sentiment analysis and keyword extraction to traditional ML while using optimized SLMs for complex text generation tasks, improving both accuracy and processing efficiency. The following diagram shows ttraditional ML and LLMs working to provide the overall workflow.
+
+![Use of traditional ML and LLMs in a workflow.](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/16/Picture7-blog17678-1-scaled.jpg)
 
 Figure 5. Use of traditional ML and LLMs in a workflow.
 
@@ -125,11 +133,15 @@ Last year, the AWS Machine Learning Blog published a post [detailing the image g
 
 In September 2024, the Amazon Ads team included the creation of [short-form video ads](https://www.aboutamazon.com/news/innovation-at-amazon/amazon-ads-generative-ai-video-generator-advertisers) from product images. This feature uses [foundation models available on Amazon Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/models-supported.html) to give customers control over visual style, pacing, camera motion, rotation, and zooming through natural language, using an agentic workflow to first describe video storyboards and then generate the content for the story. The following screenshot shows an example of creative image generation for product backgrounds on Amazon Ads.
 
+![Ads image generation example for a product.](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/16/Picture8-blog17678-1-scaled.jpg)
+
 Figure 6. Ads image generation example for a product.
 
 As discussed in the original post, [responsible AI](https://aws.amazon.com/ai/responsible-ai/) is at the center of the solution, and Amazon Nova creative models come with built-in controls to support safety and responsible AI use, including watermarking and content moderation.
 
 The solution uses [AWS Step Functions](https://aws.amazon.com/step-functions/) with [AWS Lambda](https://aws.amazon.com/lambda/) functions to orchestrate serverless orchestration of both image and video generation processes. Generated content is stored in [Amazon Simple Storage Service](https://aws.amazon.com/s3/) (Amazon S3) with metadata in DynamoDB, and [Amazon API Gateway](https://aws.amazon.com/api-gateway) provides customer access to the generation capabilities. The solution now employs Amazon Bedrock Guardrails in addition to maintaining [Amazon Rekognition](https://aws.amazon.com/rekognition/) and [Amazon Comprehend](https://aws.amazon.com/comprehend/) integration at various steps for additional safety checks. The following screenshot shows creative AI-generated videos on Amazon Ads campaign builder.
+
+![Ads video generation for a product](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/16/Picture9-blog17678-1.png)
 
 Figure 7. Ads video generation for a product
 

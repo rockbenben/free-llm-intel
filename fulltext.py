@@ -1175,7 +1175,16 @@ class _TreeBuilder(HTMLParser):
         self.hero_date_parts = []
 
     def handle_starttag(self, tag, attrs):
-        skip = self.stack[-1].skip or tag in _DROP_TAGS
+        # Authored CMS callouts are not editorial sidebars. Allow parsing
+        # only inside the verified article rich-text container; the content
+        # selector below still verifies the exact callout structure.
+        authored_tip = (tag == "aside" and any(c.startswith("ArticleBlocks-module-") and c.endswith("__tip")
+                         for c in (dict(attrs).get("class") or "").split())
+                        and any(n.tag == "article" and any(c.startswith("BlogPostDetail-module-") and c.endswith("__article")
+                                for c in (n.attrs.get("class") or "").split()) for n in self.stack)
+                        and any(n.tag == "div" and {"text-rich-text", "text-rich-text--article", "w-richtext"}
+                                <= set((n.attrs.get("class") or "").split()) for n in self.stack))
+        skip = self.stack[-1].skip or (tag in _DROP_TAGS and not authored_tip)
         node = _Node(tag, attrs, skip)
         if tag == "title":
             self._in_title = True
@@ -1219,16 +1228,44 @@ class _TreeBuilder(HTMLParser):
             self.github_payload += data
         if node.tag == "script" and node.attrs.get("type") == "application/ld+json":
             self.jsonld_payloads.append(data)
+        # Mistral publishes exact chart data next to the server-rendered
+        # chart. Retain only that inert JSON inside its authored component.
+        if (node.tag == "script" and node.attrs.get("type") == "application/json"
+                and "data-chart-spec" in node.attrs
+                and len(self.stack) >= 2
+                and self.stack[-2].tag in {"mistral-block-chart", "mistral-block-chart-table"}
+                and any(n.tag == "article" and n.attrs.get("id") == "blogpost" for n in self.stack)):
+            node.children.append(data)
+        if (node.tag == "script" and node.attrs.get("type") == "application/json"
+                and "js-speakers-data" in node.attrs.get("class", "").split()
+                and len(self.stack) >= 2 and self.stack[-2].tag == "mistral-block-speech-emulation"
+                and any(n.tag == "article" and n.attrs.get("id") == "blogpost" for n in self.stack)):
+            node.children.append(data)
         # SVG graphics stay skipped, but explicitly authored accessible
         # title/description text is useful for static interactive-figure summaries.
         article_deck = (node.tag == "p" and len(self.stack) >= 3 and self.stack[-2].tag == "header"
                         and "text-secondary" in (node.attrs.get("class") or "").split()
                         and "mt-5" in (node.attrs.get("class") or "").split()
                         and any(n.tag == "article" for n in self.stack))
+        # Claude's authored deck sits inside the deliberately skipped article
+        # header. Unlike category/navigation metadata it can state plan
+        # eligibility and other facts not repeated in the rich-text body.
+        claude_deck = (node.skip and any(n.tag == "article" and any(c.startswith("BlogPostDetail-module-") and c.endswith("__article")
+                                for c in n.attrs.get("class", "").split()) for n in self.stack)
+                       and any(n.tag == "div" and any(c.startswith("BlogPostDetail-module-") and c.endswith("__subheading")
+                                for c in n.attrs.get("class", "").split()) for n in self.stack)
+                       and not any(n.tag in {"script", "style", "svg"} or n.attrs.get("aria-hidden") == "true" for n in self.stack))
         install_copy = (node.tag == "span" and "break-words" in (node.attrs.get("class") or "").split()
                         and any(n.tag == "button" and n.attrs.get("aria-label") == "Copy the install command"
                                 for n in self.stack))
-        if data and (not self.stack[-1].skip or article_deck or install_copy or
+        # AWS author cards are part of the article footer. Capture only the
+        # explicit author heading for compact attribution, not bios or photos.
+        aws_author_name = (node.skip and any(n.tag == "h3" for n in self.stack)
+                           and any(n.tag == "div" and "blog-author-box" in n.attrs.get("class", "").split() for n in self.stack)
+                           and any(n.tag == "section" and "blog-post-content" in n.attrs.get("class", "").split() for n in self.stack)
+                           and any(n.tag == "article" and n.attrs.get("typeof") == "TechArticle" and "blog-post" in n.attrs.get("class", "").split() for n in self.stack)
+                           and not any(n.tag in {"script", "style", "svg"} or n.attrs.get("aria-hidden") == "true" for n in self.stack))
+        if data and (not self.stack[-1].skip or article_deck or claude_deck or install_copy or aws_author_name or
                 (node.tag in {"title", "desc"} and any(n.tag == "svg" for n in self.stack)
                  and any("cb-fig" in (n.attrs.get("class") or "").split() for n in self.stack))):
             self.stack[-1].children.append(data)
@@ -1309,6 +1346,8 @@ def _image_md(node) -> str:
     # Do not guess a filename or pull in other media sources.
     src = node.attrs.get("src") or node.attrs.get("data-src") or ""
     alt = re.sub(r"\s+", " ", node.attrs.get("alt") or "").strip()
+    # Escaped labels preserve literal brackets and backslashes in Markdown.
+    alt = re.sub(r"([\\\[\]])", r"\\\1", alt)
     return f"![{alt}]({src})" if src or alt else ""
 
 
@@ -1347,16 +1386,31 @@ def _inline(node, *, inline_render=None) -> str:
         elif ch.tag in ("em", "i"):
             stripped = inner.strip()
             parts.append(inner[:len(inner) - len(inner.lstrip())] + f"*{stripped}*" + inner[len(inner.rstrip()):] if stripped else inner)
-        elif ch.tag == "u":
-            # Underlines can encode real semantic distinctions (e.g. newly
-            # supported languages in a table). Preserve a harmless tag only;
-            # never propagate source attributes into the archive.
+        elif ch.tag in {"u", "del", "s", "strike"}:
+            # Semantic formatting can carry facts (e.g. new languages or
+            # explicitly deleted words in a policy revision). No attributes.
             stripped = inner.strip()
-            parts.append(f"<u>{stripped}</u>" if stripped else inner)
+            tag = "u" if ch.tag == "u" else "del"
+            parts.append(f"<{tag}>{stripped}</{tag}>" if stripped else inner)
         elif ch.tag == "code":
             # Inline code is literal: styling descendants must not add Markdown markers.
-            literal = re.sub(r"\s+", " ", _text_of(ch))
-            parts.append(f"`{literal}`" if literal.strip() else literal)
+            raw_code = _text_of(ch)
+            # Whitespace can itself be a literal delimiter (e.g. DROP normalization).
+            if re.fullmatch(r" +", raw_code):
+                parts.append(f"`{raw_code}`")
+                continue
+            literal = re.sub(r"\s+", " ", raw_code)
+            visible = [c for c in ch.children if not (isinstance(c, str) and not c.strip())]
+            # A publisher can wrap a linked filename in code instead of the
+            # reverse. Preserve the actual link without treating Markdown as code.
+            if (len(visible) == 1 and isinstance(visible[0], _Node)
+                    and visible[0].tag == "a" and not visible[0].skip
+                    and all(isinstance(c, str) for c in visible[0].children)
+                    and urlsplit(visible[0].attrs.get("href", "")).scheme in {"http", "https"}
+                    and literal.strip() and "`" not in literal):
+                parts.append(f"[`{literal}`]({visible[0].attrs['href']})")
+            else:
+                parts.append(f"`{literal}`" if literal.strip() else literal)
         elif ch.tag == "a":
             href = ch.attrs.get("href", "")
             # Heading permalink icons may be represented by zero-width
@@ -1424,9 +1478,15 @@ def _expand_sample_table(source: list[list], rows: list[list[str]]) -> list[list
             if col + wide > limit or any((r, c) in grid
                     for r in range(i, i + down) for c in range(col, col + wide)):
                 return rows  # Malformed spans: preserve the cell text without guessing.
+            # A spanning figure is one original object, not a repeated row label.
+            # Keep its first cell and reserve the subsequent cells; otherwise a
+            # screenshot is rendered once per row. Literal text remains repeated
+            # for correctly aligned benchmark/category labels.
+            has_image = "![" in value and any(
+                item.tag == "img" and not item.skip for item in _iter_nodes(node))
             for r in range(i, i + down):
                 for c in range(col, col + wide):
-                    grid[r, c] = value if c == col else ""
+                    grid[r, c] = value if c == col and (r == i or not has_image) else ""
             col += wide
     width = 1 + max((c for _, c in grid), default=-1)
     return [[grid.get((i, c), "") for c in range(width)] for i in range(len(source))]
@@ -1473,13 +1533,90 @@ def _single_cell_python_code(cell) -> str | None:
     return None
 
 
+def _self_linked_static_image(node) -> bool:
+    """Identify an author's single static figure linked to the same image."""
+    if not isinstance(node, _Node) or node.tag != "a" or node.skip:
+        return False
+    parts = [c for c in node.children if not isinstance(c, str) or c.strip()]
+    if len(parts) != 1 or not isinstance(parts[0], _Node) or parts[0].tag != "img":
+        return False
+    src = parts[0].attrs.get("src", "")
+    if not src or node.attrs.get("href") != src:
+        return False
+    path = urlsplit(src).path.lower()
+    return path.endswith((".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".avif"))
+
+
+def _figure_layout_caption(rows) -> bool:
+    """Old Markdown centered the image and its attribution in a 1-column table.
+
+    Restrict this to a single, self-linked static image header and a centered
+    attribution or prose caption; data tables and image links to other pages
+    remain tables.
+    """
+    if len(rows) != 2 or any(len(row) != 1 for row in rows):
+        return False
+    image, caption = rows[0][0], rows[1][0]
+    if image.tag != "th" or caption.tag != "td":
+        return False
+    if any(c.attrs.get("align") != "center" or
+           c.attrs.get("rowspan") not in (None, "", "1") or
+           c.attrs.get("colspan") not in (None, "", "1") for c in (image, caption)):
+        return False
+    children = lambda node: [c for c in node.children if not isinstance(c, str) or c.strip()]
+    visual, label = children(image), children(caption)
+    if len(visual) != 1 or not _self_linked_static_image(visual[0]):
+        return False
+    if any(n.tag in {"img", "audio", "video", "table", "pre", "code", "button", "input", "iframe"}
+           for n in _iter_nodes(caption)):
+        return False
+    text = _text_of(caption).strip()
+    if not text:
+        return False
+    # Both bold attribution and unstyled sentence captions occur in authored
+    # Markdown. A value/cell label (e.g. 42, OK) does not identify a caption.
+    if (len(label) == 1 and isinstance(label[0], _Node) and label[0].tag in {"b", "strong"}
+            and any(n.tag == "a" and n.attrs.get("href") for n in _iter_nodes(label[0]))):
+        return True
+    return (len(text) >= 16 and any(c.isalpha() for c in text)
+            and (text.endswith((".", "。", ")", "）", "!", "！"))
+                 or any(n.tag == "a" and n.attrs.get("href") for n in _iter_nodes(caption))))
+
+
+def _orphan_figure_pipe(paragraph) -> str | None:
+    """A malformed one-row Markdown image table can arrive as a paragraph."""
+    parts = [c for c in paragraph.children if not isinstance(c, str) or c.strip()]
+    if (len(parts) == 3 and isinstance(parts[0], str) and parts[0].strip() == "|"
+            and isinstance(parts[2], str) and parts[2].strip() == "|"
+            and _self_linked_static_image(parts[1])):
+        image = _inline(parts[1]).strip()
+        return f"[{image}]({parts[1].attrs['href']})" if image else None
+    return None
+
+
 def _table_to_md(tbl, *, inline_render=None) -> str:
     """把 <table> 渲染为 Markdown 管道表（首行作表头；带官方试听的表格保留跨行分组）。"""
-    source_rows = [
-        list(_table_row_cells(tr))
-        for tr in _iter_nodes(tbl) if tr.tag == "tr"
-    ]
-    source_rows = [row for row in source_rows if row]
+    raw_rows = [(tr, list(_table_row_cells(tr))) for tr in _iter_nodes(tbl)
+                if tr.tag == "tr" and not tr.skip]
+    raw_rows = [(tr, row) for tr, row in raw_rows if row]
+    source_rows = []
+    for i, (tr, row) in enumerate(raw_rows):
+        # Responsive benchmark tables repeat a heading-only row for phones.
+        # Suppress only the explicit hidden mirror of the following data row.
+        following_tr, following = raw_rows[i + 1] if i + 1 < len(raw_rows) else (None, [])
+        mirror = tr.attrs.get("aria-hidden") == "true" or (
+            following_tr is not None and any(c.endswith("_under-label") for c in following_tr.attrs.get("class", "").split()))
+        if (mirror and any(c.endswith("_label-row") for c in tr.attrs.get("class", "").split())
+                and following and _text_of(row[0]).strip() == _text_of(following[0]).strip()
+                and not any(_text_of(c).strip() for c in row[1:])
+                and any(_text_of(c).strip() for c in following[1:])):
+            continue
+        source_rows.append([cell for cell in row if not (
+            cell.attrs.get("aria-hidden") == "true"
+            and any(c.endswith("_gap") for c in cell.attrs.get("class", "").split())
+            and not _text_of(cell).strip()
+            and cell.attrs.get("rowspan") in (None, "", "1")
+            and cell.attrs.get("colspan") in (None, "", "1"))])
     if inline_render is None and len(source_rows) == 1 and len(source_rows[0]) == 1:
         if code := _single_cell_python_code(source_rows[0][0]):
             return code
@@ -1492,8 +1629,19 @@ def _table_to_md(tbl, *, inline_render=None) -> str:
         return fragment
 
     render = render_inline if inline_render is not None else None
-    rows = [[_inline(td, inline_render=render).strip().replace("\n", " ") for td in row]
-            for row in source_rows]
+    def render_cell(td):
+        children = [c for c in td.children if not isinstance(c, str) or c.strip()]
+        if len(children) == 2 and all(isinstance(c, _Node) and c.tag == "span" for c in children):
+            first, second = children
+            has = lambda n, suffix: any(c.endswith(suffix) for c in n.attrs.get("class", "").split())
+            if has(first, "_category") and has(second, "_benchmark"):
+                return _inline(first, inline_render=render).strip() + " — " + _inline(second, inline_render=render).strip()
+            if (has(first, "_value") and has(second, "_qualifier")) or (td.tag == "th" and has(second, "_reference-note")):
+                return _inline(first, inline_render=render).strip() + " (" + _inline(second, inline_render=render).strip() + ")"
+        return _inline(td, inline_render=render).strip().replace("\n", " ")
+    rows = [[render_cell(td) for td in row] for row in source_rows]
+    if not has_sample and _figure_layout_caption(source_rows):
+        return "\n\n".join((rows[0][0], rows[1][0]))
     # Explicit row spans also occur in ordinary benchmark tables: without
     # expansion the second model's cells shift one column to the left.
     # Only apply the established span grid when a rowspan is actually present
@@ -1503,13 +1651,150 @@ def _table_to_md(tbl, *, inline_render=None) -> str:
         rows = _expand_sample_table(source_rows, rows)
     if not rows:
         return ""
+    # A two-tier grouped header with explicit row/column spans becomes one
+    # rectangular Markdown header. Require all source labels to be headers or
+    # wholly bold and every expanded child header to be nonempty; never treat
+    # an ordinary bold data row as a header. Keep the group's actual labels.
+    def explicit_header(cell):
+        if cell.tag == "th":
+            return bool(_text_of(cell).strip())
+        # CMS tables often wrap a wholly bold label in a paragraph and/or
+        # a styling span. Only descend a single-child transparent chain;
+        # mixed plain text, links and sibling content are still not headers.
+        parts = [c for c in cell.children if not isinstance(c, str) or c.strip()]
+        while len(parts) == 1 and isinstance(parts[0], _Node) and parts[0].tag in {"p", "span", "div"}:
+            parts = [c for c in parts[0].children if not isinstance(c, str) or c.strip()]
+        return (len(parts) == 1 and isinstance(parts[0], _Node)
+                and parts[0].tag in {"b", "strong"} and bool(_text_of(parts[0]).strip()))
+    if len(source_rows) >= 3 and len(source_rows[0]) >= 2:
+        top, sub = source_rows[:2]
+        fixed, group = top[:-1], top[-1]
+        group_width = group.attrs.get("colspan", "1")
+        if (group_width.isdigit() and int(group_width) == len(sub) >= 2
+                and group.attrs.get("rowspan", "1") == "1"
+                and all(c.attrs.get("rowspan") == "2" and c.attrs.get("colspan", "1") == "1" for c in fixed)
+                and all(c.attrs.get("rowspan", "1") == c.attrs.get("colspan", "1") == "1" for c in sub)
+                and all(explicit_header(c) for c in top + sub)
+                and len(rows[0]) == len(rows[1]) == len(fixed) + len(sub)
+                and rows[0][:len(fixed)] == rows[1][:len(fixed)]
+                and all(rows[1]) and all(len(row) == len(rows[1]) for row in rows[2:])):
+            # The group label is the concise provenance for the adjacent child
+            # labels. Put it once above the table, rather than turning it into
+            # a fake data row or duplicating a heading per column.
+            group_label = rows[0][len(fixed)]
+            rows = rows[1:]
+        else:
+            group_label = ""
+    else:
+        group_label = ""
+    # Some CMS tables use a full-width group row of plain td labels above
+    # a second row of explicitly bold column headers, with no rowspans.
+    # Expand only a complete, unambiguous group grid; a plain colspan in
+    # ordinary data or a caption is not a grouped header.
+    if not group_label and len(source_rows) >= 3 and all(
+            c.attrs.get("rowspan", "1") == "1" for row in source_rows for c in row):
+        top, sub = source_rows[:2]
+        spans = [c.attrs.get("colspan", "1") for c in top]
+        if (all(v.isdigit() and 1 <= int(v) <= 64 for v in spans)
+                and any(int(v) > 1 for v in spans)
+                and sum(map(int, spans)) == len(sub)
+                and all(explicit_header(c) and c.attrs.get("colspan", "1") == "1" for c in sub)
+                and all(len(row) == len(sub) and all(c.attrs.get("colspan", "1") == "1" for c in row)
+                        for row in source_rows[2:])
+                and all(rows[1]) and any(rows[0])):
+            groups = [label for label, span in zip(rows[0], spans) for _ in range(int(span))]
+            rows = [[f"{group} — {label}" if group else label
+                     for group, label in zip(groups, rows[1])], *rows[2:]]
     width = max(len(r) for r in rows)
     rows = [r + [""] * (width - len(r)) for r in rows]
     esc = lambda c: c.replace("|", "\\|")
     lines = ["| " + " | ".join(esc(c) for c in rows[0]) + " |",
              "| " + " | ".join("---" for _ in rows[0]) + " |"]
     lines += ["| " + " | ".join(esc(c) for c in r) + " |" for r in rows[1:]]
-    return "\n".join(lines)
+    return ((group_label + "\n\n") if group_label else "") + "\n".join(lines)
+
+
+def _aria_table_to_md(node) -> str:
+    """Render strictly rectangular, explicitly assigned ARIA table roles."""
+    if node.attrs.get("role") != "table":
+        return ""
+    def children(n):
+        return [c for c in n.children if not (isinstance(c, str) and not c.strip())
+                and not (isinstance(c, _Node) and c.skip)]
+    rows = children(node)
+    if len(rows) < 2 or any(not isinstance(r, _Node) or r.attrs.get("role") != "row" for r in rows):
+        return ""
+    cells = [children(r) for r in rows]
+    width = len(cells[0])
+    if not 2 <= width <= 64 or any(len(r) != width for r in cells):
+        return ""
+    def bold_header(cell):
+        # Some CMS ARIA tables omit columnheader roles but wrap the entire
+        # first-row cell value in one explicit strong element. Never promote
+        # an arbitrary data row, mixed prose, or partial emphasis.
+        if not isinstance(cell, _Node) or cell.attrs.get("role") != "cell":
+            return False
+        n = cell
+        while n.tag in {"div", "p", "span"}:
+            c = children(n)
+            if len(c) != 1 or not isinstance(c[0], _Node):
+                return False
+            n = c[0]
+        return n.tag in {"strong", "b"} and bool(_text_of(n).strip())
+    def empty_corner(n):
+        # An empty corner can contain only layout wrappers, not hidden media,
+        # links, or actual data whose text just happens to be absent.
+        return (isinstance(n, _Node) and n.tag in {"div", "p", "span"}
+                and all((isinstance(c, str) and not c.strip()) or empty_corner(c)
+                        for c in children(n)))
+
+    def labeled_header(cell):
+        # A row-label matrix may have an empty top-left corner and labels
+        # with a second, plain-text line (e.g. a sample count). Only accept
+        # an explicit bold first line separated by a real line break.
+        if bold_header(cell):
+            return True
+        if not isinstance(cell, _Node) or cell.attrs.get("role") != "cell":
+            return False
+        n = cell
+        while n.tag in {"div", "p", "span"}:
+            c = [x for x in children(n) if not empty_corner(x)]
+            if len(c) == 1 and isinstance(c[0], _Node):
+                n = c[0]
+                continue
+            if not c or not isinstance(c[0], _Node) or c[0].tag not in {"strong", "b"}:
+                return False
+            label, *rest = c
+            if not _text_of(label).strip():
+                return False
+            label_children = children(label)
+            if rest and isinstance(rest[0], _Node) and rest[0].tag == "br":
+                rest = rest[1:]
+            elif not (label_children and isinstance(label_children[-1], _Node)
+                      and label_children[-1].tag == "br"):
+                return False
+            return bool(rest) and all(isinstance(x, str) for x in rest) and any(x.strip() for x in rest)
+        return False
+
+    all_bold_header = all(bold_header(c) for c in cells[0])
+    row_label_header = (width >= 3 and empty_corner(cells[0][0])
+                        and all(labeled_header(c) for c in cells[0][1:])
+                        and all(isinstance(row[0], _Node) and _text_of(row[0]).strip() for row in cells[1:]))
+    for i, row in enumerate(cells):
+        role = "columnheader" if i == 0 and not (all_bold_header or row_label_header) else "cell"
+        if any(not isinstance(c, _Node) or c.attrs.get("role") != role
+               or c.attrs.get("aria-colspan") not in (None, "1") or c.attrs.get("aria-rowspan") not in (None, "1")
+               or any(n.attrs.get("role") == "table" or n.tag == "table" for n in _iter_nodes(c)) for c in row):
+            return ""
+    table = _Node("table")
+    for i, row in enumerate(cells):
+        tr = _Node("tr")
+        for cell in row:
+            element = _Node("th" if i == 0 else "td")
+            element.children = cell.children
+            tr.children.append(element)
+        table.children.append(tr)
+    return _table_to_md(table)
 
 
 def _css_table_to_md(node) -> str:
@@ -1592,13 +1877,23 @@ def _math_md(node) -> str:
         restored = []
         for math in maths:
             children = [c for c in math.children if not isinstance(c, str) or c.strip()]
-            if (len(children) != 2 or not isinstance(children[0], _Node) or children[0].tag != "mrow"
+            if (len(children) != 2 or not isinstance(children[0], _Node)
                     or not isinstance(children[1], str) or "$" in children[1]
                     or not children[1].strip()):
                 break
-            restored.append(children[1].strip())
+            literal = children[1].strip()
+            if children[0].tag == "mrow":
+                delimiter = "$$" if math.attrs.get("display") == "block" and "\n" in literal else "$"
+                restored.append(delimiter + literal + delimiter)
+            elif (children[0].tag == "mtable" and math.attrs.get("display") == "block"
+                  and re.fullmatch(r"\\begin\{(align\*?|aligned|alignedat|gathered|matrix|pmatrix|bmatrix|cases)\}.*\\end\{\1\}", literal, re.S)):
+                # Older HF renderer also exposes the exact original TeX after
+                # the rendered MathML table for aligned display equations.
+                restored.append("$$%s$$" % literal)
+            else:
+                break
         if len(restored) == len(maths):
-            return " ".join("$%s$" % t for t in restored)
+            return " ".join(restored)
     return re.sub(r"\s+", " ", "".join(_text_of(m) for m in maths)).strip()
 
 
@@ -2668,14 +2963,77 @@ def _list_to_md(node, indent=0) -> list[str]:
         if not isinstance(li, _Node) or li.tag != "li" or li.skip:
             continue
         nested = [c for c in li.children if isinstance(c, _Node) and not c.skip and c.tag in {"ul", "ol"}]
+        code_blocks = [c for c in li.children if isinstance(c, _Node) and not c.skip and c.tag == "pre"]
+        structured = nested + code_blocks
         lead = _Node("li")
-        lead.children = [c for c in li.children if c not in nested]
+        lead.children = [c for c in li.children if c not in structured]
+        first = next((c for c in lead.children if not isinstance(c, str) or c.strip()), None)
+        if (ordered and li.attrs.get("data-footnote") == str(number)
+                and isinstance(first, _Node) and first.tag == "span"
+                and any(c.endswith("_number") for c in first.attrs.get("class", "").split())
+                and re.fullmatch(r"0*[1-9][0-9]*", _text_of(first).strip())
+                and int(_text_of(first).strip()) == number):
+            lead.children.remove(first)
         text = _inline(lead).strip()
         marker = f"{number}. " if ordered else "- "
-        if text:
-            items.append(" " * indent + marker + text)
-        for child in nested:
-            items.extend(_list_to_md(child, indent + (max(4, len(marker)) if text else 0)))
+        # A nested list may be followed by examples or prose in the same
+        # authored list item. Keep those siblings after the nested steps.
+        first_nested = next((i for i, c in enumerate(li.children) if c in nested), -1)
+        tail = _Node("li")
+        tail.children = [c for c in li.children[first_nested + 1:] if c not in nested] if first_nested >= 0 else []
+        interleaved = bool(code_blocks) or (first_nested >= 0 and bool(_inline(tail).strip()))
+        if interleaved:
+            offset = max(4, len(marker))
+            fragments = []
+            pending = []
+            def flush():
+                fragment = _Node("li")
+                fragment.children = pending.copy()
+                rendered = _inline(fragment).strip()
+                if rendered:
+                    fragments.append(("text", rendered))
+                pending.clear()
+            for child in li.children:
+                if child is first and child not in lead.children:
+                    continue
+                if child in nested:
+                    flush()
+                    fragments.append(("list", child))
+                elif child in code_blocks:
+                    flush()
+                    literal = _text_of(child).strip("\n")
+                    if literal.strip():
+                        fragments.append(("code", _fenced_code(literal)))
+                elif isinstance(child, _Node) and child.tag == "p":
+                    flush()
+                    pending.append(child)
+                    flush()
+                else:
+                    pending.append(child)
+            flush()
+            started = False
+            for kind, value in fragments:
+                if kind == "list":
+                    items.extend(_list_to_md(value, indent + (offset if started else 0)))
+                elif kind == "code":
+                    if not started:
+                        items.append(" " * indent + marker.rstrip())
+                        started = True
+                    items.append("")
+                    items.extend(" " * (indent + offset) + line for line in value.splitlines())
+                elif not started:
+                    first_line, *continuations = value.splitlines()
+                    items.append(" " * indent + marker + first_line.rstrip())
+                    items.extend(" " * (indent + offset) + line.strip() for line in continuations if line.strip())
+                    started = True
+                else:
+                    items.append("")
+                    items.extend(" " * (indent + offset) + line.strip() for line in value.splitlines() if line.strip())
+        else:
+            if text:
+                items.append(" " * indent + marker + text)
+            for child in nested:
+                items.extend(_list_to_md(child, indent + (max(4, len(marker)) if text else 0)))
         number += 1
     return items
 
@@ -2716,7 +3074,29 @@ def _grok_news_video_cards(main, html: str, base_url: str) -> None:
     """Restore the exact publisher clip from authored component props."""
     flight = _next_flight_text(html)
     candidates = []
-    for match in re.finditer(r'\{"src":"https://(?:media|data)\.x\.ai/[^"]+?\.mp4"', flight):
+
+    def publisher_media(raw: str, *, video: bool = False) -> str:
+        """Resolve only the publisher's known CDNs or the same site's news assets."""
+        if not isinstance(raw, str) or not raw:
+            return ""
+        base = urlsplit(base_url)
+        resolved = urljoin(base_url, raw)
+        parts = urlsplit(resolved)
+        if parts.scheme != "https" or (video and not parts.path.endswith(".mp4")):
+            return ""
+        if parts.hostname in {"data.x.ai", "media.x.ai"}:
+            return resolved
+        if (base.hostname in {"grok.com", "www.grok.com"}
+                and parts.netloc == base.netloc
+                and parts.path.startswith("/grok-marketing-site/images/news/")
+                and ".." not in parts.path.split("/")):
+            return resolved
+        return ""
+
+    # The product site also serializes relative same-origin MP4 assets in Flight.
+    # Match exact component labels below; do not infer a URL from a poster/name.
+    src_prefix = r'(?:https://(?:media|data)\.x\.ai/|(?:https://(?:www\.)?grok\.com)?/grok-marketing-site/images/news/)'
+    for match in re.finditer(r'\{"src":"' + src_prefix + r'[^"]+?\.mp4"', flight):
         try:
             record, _ = json.JSONDecoder().raw_decode(flight[match.start():])
         except ValueError:
@@ -2725,7 +3105,7 @@ def _grok_news_video_cards(main, html: str, base_url: str) -> None:
             candidates.append(record)
     # A carousel may label each clip by index instead of a title. Match
     # only the exact publisher-provided label and count in its media array.
-    for match in re.finditer(r'\{"media":\[\{"src":"https://(?:media|data)\.x\.ai/', flight):
+    for match in re.finditer(r'\{"media":\[\{"src":"' + src_prefix, flight):
         try:
             group, _ = json.JSONDecoder().raw_decode(flight[match.start():])
         except ValueError:
@@ -2753,9 +3133,9 @@ def _grok_news_video_cards(main, html: str, base_url: str) -> None:
                         title = flight[texts[0].end():].encode("utf-8")[:size].decode("utf-8")
                     except UnicodeDecodeError:
                         pass
-        url = urlsplit(record.get("src", ""))
-        if title and url.scheme == "https" and url.hostname in {"data.x.ai", "media.x.ai"} and url.path.endswith(".mp4"):
-            labels.setdefault(title, []).append(record)
+        src = publisher_media(record.get("src", ""), video=True)
+        if title and src:
+            labels.setdefault(title, []).append({**record, "src": src})
     for parent in list(_iter_nodes(main)):
         children = [n for n in parent.children if isinstance(n, _Node)]
         video = [n for n in children if n.tag == "video" and not n.skip]
@@ -2768,9 +3148,8 @@ def _grok_news_video_cards(main, html: str, base_url: str) -> None:
             continue
         records = labels.get(label, [])
         urls = {r["src"] for r in records}
-        src = video.attrs.get("src", "") or (next(iter(urls)) if len(urls) == 1 else "")
-        url = urlsplit(src)
-        if url.scheme != "https" or url.hostname not in {"data.x.ai", "media.x.ai"} or not url.path.endswith(".mp4"):
+        src = publisher_media(video.attrs.get("src", "") or (next(iter(urls)) if len(urls) == 1 else ""), video=True)
+        if not src:
             # A descriptive accessibility label is better than a broken
             # player. Long prompts are separately authored in the page.
             parent.tag, parent.attrs, parent.children = "p", {}, ["Video demo: " + label] if len(label) <= 120 else []
@@ -2780,9 +3159,8 @@ def _grok_news_video_cards(main, html: str, base_url: str) -> None:
         anchor.children = [name]
         para = _Node("p")
         para.children = [anchor]
-        poster = video.attrs.get("poster", "")
-        poster_url = urlsplit(poster)
-        if poster_url.scheme == "https" and poster_url.hostname in {"data.x.ai", "media.x.ai"}:
+        poster = publisher_media(video.attrs.get("poster", ""))
+        if poster:
             img = _Node("img", {"src": poster, "alt": name})
             parent.tag, parent.attrs, parent.children = "div", {}, [img, para]
         else:
@@ -3135,6 +3513,404 @@ def _deepinfra_code_glyphs(blocks: list[str]) -> list[str]:
     return [block.removeprefix(icon) for block in out if block.removeprefix(icon).strip()]
 
 
+def _numbered_footnote(node) -> str:
+    """Normalize an explicitly numbered standalone CMS footnote, not ordinary prose."""
+    number = re.fullmatch(r"footnote-([1-9][0-9]{0,8})", node.attrs.get("id", ""))
+    if not number or not any(c.endswith("_FootnoteItem") for c in node.attrs.get("class", "").split()):
+        return ""
+    lead = next((c for c in node.children if not isinstance(c, str) or c.strip()), None)
+    if (not isinstance(lead, _Node) or lead.tag != "span"
+            or not any(c.endswith("_Sup") for c in lead.attrs.get("class", "").split())
+            or _text_of(lead).strip().lstrip("0") != number.group(1)):
+        return ""
+    body = _Node("p")
+    body.children = [c for c in node.children if c is not lead]
+    text = _inline(body).strip()
+    return f"{number.group(1)}. {text}" if text else ""
+
+
+def _single_paragraph_link(node) -> bool:
+    """A CTA may be an actual hyperlink wrapping one plain paragraph and decorative SVG."""
+    children = [c for c in node.children if not (isinstance(c, str) and not c.strip())
+                and not (isinstance(c, _Node) and c.skip)]
+    return (len(children) == 1 and isinstance(children[0], _Node) and children[0].tag == "p"
+            and bool(_text_of(children[0]).strip()) and bool(node.attrs.get("href"))
+            and not any(n.tag in {"a", "img", "picture", "table", "ul", "ol"} for n in _iter_nodes(children[0])))
+
+
+def _standalone_code_lines(node) -> str:
+    """Preserve an explicit multiline code-only paragraph with HTML br separators."""
+    children = [c for c in node.children if not (isinstance(c, str) and not c.strip())]
+    if not children or not isinstance(children[-1], _Node) or children[-1].tag != "code" or children[-1].skip:
+        return ""
+    prefix = ""
+    if len(children) != 1:
+        if len(children) < 3 or not isinstance(children[-2], _Node) or children[-2].tag != "br":
+            return ""
+        lead = _Node("p")
+        lead.children = children[:-2]
+        prefix = _inline(lead).strip()
+        if not prefix:
+            return ""
+    code = children[-1]
+    if sum(isinstance(c, _Node) and c.tag == "br" and not c.skip for c in code.children) < 2:
+        return ""
+    lines = [""]
+    for child in code.children:
+        if isinstance(child, str):
+            # A formatted HTML source may indent after BR; only remove layout
+            # whitespace around an actual source newline, not code spaces.
+            child = re.sub(r"^[\r\n]+[ \t]*", "", child)
+            child = re.sub(r"[\r\n]+[ \t]*$", "", child)
+            if "\n" in child or "\r" in child:
+                return ""
+            lines[-1] += child
+        elif child.tag == "br" and not child.skip and not child.children:
+            lines.append("")
+        else:
+            return ""
+    return (prefix + "\n\n" if prefix else "") + _fenced_code("\n".join(lines)) if all(line.strip() for line in lines) else ""
+
+
+def _mistral_theme_assets(main) -> None:
+    """Keep useful visuals once; labeled connector logos are redundant."""
+    canon = lambda value: re.sub(r"[^a-z0-9]", "", value.casefold())
+    # An authored testimonial carousel gives each quote one organization
+    # logo, optionally with explicit light/dark alternatives. Keep the
+    # light-theme variant and the entire quote/attribution, including logos
+    # whose company name is not repeated in the caption.
+    for slide in _iter_nodes(main):
+        if (slide.tag != "figure" or slide.skip or "quote-carousel__slide" not in slide.attrs.get("class", "").split()
+                or slide.attrs.get("role") != "group" or slide.attrs.get("aria-roledescription") != "slide"):
+            continue
+        captions = [c for c in slide.children if isinstance(c, _Node) and c.tag == "figcaption" and _text_of(c).strip()]
+        quotes = [c for c in slide.children if isinstance(c, _Node) and c.tag == "blockquote" and _text_of(c).strip()]
+        logos = [c for c in slide.children if isinstance(c, _Node) and c.tag == "div"
+                 and {"flex", "items-center"} <= set(c.attrs.get("class", "").split())]
+        if len(captions) != 1 or len(quotes) != 1 or len(logos) != 1:
+            continue
+        imgs = [c for c in logos[0].children if isinstance(c, _Node) and c.tag == "img" and not c.skip]
+        light = [c for c in imgs if "dark:hidden" in c.attrs.get("class", "").split()]
+        dark = [c for c in imgs if {"hidden", "dark:block"} <= set(c.attrs.get("class", "").split())]
+        if len(imgs) == 2 and len(light) == len(dark) == 1 and light[0] is not dark[0]:
+            dark[0].skip = True
+    for node in _iter_nodes(main):
+        if node.tag not in {"div", "figure"} or node.skip:
+            continue
+        imgs = [c for c in node.children if isinstance(c, _Node) and c.tag == "img" and not c.skip]
+        if len(imgs) != 2:
+            continue
+        light = [c for c in imgs if "dark:hidden" in c.attrs.get("class", "").split()]
+        dark = [c for c in imgs if {"hidden", "dark:block"} <= set(c.attrs.get("class", "").split())]
+        if len(light) != 1 or len(dark) != 1 or light[0] is dark[0]:
+            continue
+        label = _text_of(node).strip()
+        if node.tag == "div" and {"aspect-square", "flex", "flex-col", "text-center"} <= set(node.attrs.get("class", "").split()) and label:
+            names = [re.fullmatch(r"connector-(.*?)\s*\((black|white)\)", c.attrs.get("alt") or "", re.I) for c in (light[0], dark[0])]
+            if all(names) and names[0][2].casefold() == "black" and names[1][2].casefold() == "white" and all(canon(m[1]) == canon(label) for m in names):
+                light[0].skip = dark[0].skip = True
+        elif node.tag == "figure" and not label:
+            parts = [c for c in node.children if not isinstance(c, str) or c.strip()]
+            if len(parts) != 2 or any(c not in imgs for c in parts):
+                continue
+            light_name, dark_name = [urlsplit(c.attrs.get("src", "")).path.rsplit("/", 1)[-1].rsplit("_", 1)[0] for c in (light[0], dark[0])]
+            if (light_name and dark_name == light_name + "-white"
+                    and light[0].attrs.get("width") == dark[0].attrs.get("width")
+                    and light[0].attrs.get("height") == dark[0].attrs.get("height")
+                    and light[0].attrs.get("alt") == dark[0].attrs.get("alt")):
+                dark[0].skip = True
+
+
+def _mistral_restore_list_structure(main) -> None:
+    """Recover the CMS's nested-list-only item and heading-in-paragraph markup."""
+    # The legacy CMS nests block figures inside paragraphs. Lift these into
+    # sibling blocks without dropping adjacent prose or captions.
+    for parent in [main, *_iter_nodes(main)]:
+        children = []
+        for child in parent.children:
+            if (not isinstance(child, _Node) or child.tag != "p" or child.skip
+                    or not any(isinstance(c, _Node) and c.tag == "figure" and not c.skip
+                               for c in child.children)):
+                children.append(child)
+                continue
+            paragraph = _Node("p", child.attrs)
+            for part in child.children:
+                if isinstance(part, _Node) and part.tag == "figure" and not part.skip:
+                    if paragraph.children:
+                        children.append(paragraph)
+                    children.append(part)
+                    paragraph = _Node("p", child.attrs)
+                else:
+                    paragraph.children.append(part)
+            if paragraph.children:
+                children.append(paragraph)
+        parent.children = children
+    for node in list(_iter_nodes(main)):
+        if node.tag not in {"ul", "ol"} or node.skip:
+            continue
+        previous = None
+        children = []
+        for child in node.children:
+            if not isinstance(child, _Node) or child.tag != "li" or child.skip:
+                children.append(child)
+                continue
+            parts = [c for c in child.children if not isinstance(c, str) or c.strip()]
+            # The CMS emits a separate numbered <li><p><ul>…</ul></p></li>
+            # immediately after its lead prose. There is no independent item
+            # text, so retain the explicit nested list beneath that lead.
+            if (previous is not None and len(parts) == 1 and isinstance(parts[0], _Node)
+                    and parts[0].tag == "p"):
+                inner = [c for c in parts[0].children if not isinstance(c, str) or c.strip()]
+                if (len(inner) == 1 and isinstance(inner[0], _Node) and inner[0].tag in {"ul", "ol"}
+                        and not inner[0].skip and _text_of(previous).strip()
+                        and not any(isinstance(c, _Node) and c.tag in {"ul", "ol"} for c in previous.children)):
+                    previous.children.append(inner[0])
+                    continue
+            for para in parts:
+                if not isinstance(para, _Node) or para.tag != "p":
+                    continue
+                meaningful = [c for c in para.children if not isinstance(c, str) or c.strip()]
+                if (len(meaningful) >= 2 and isinstance(meaningful[0], _Node) and meaningful[0].tag == "h5"
+                        and {"text-h6", "font-mistral"} <= set(meaningful[0].attrs.get("class", "").split())
+                        and isinstance(meaningful[1], str) and meaningful[1].strip()):
+                    heading = meaningful[0]
+                    heading.tag = "strong"
+                    pos = para.children.index(heading) + 1
+                    para.children.insert(pos, ": " if not meaningful[1].lstrip().startswith((":", "：")) else " ")
+            children.append(child)
+            previous = child
+        node.children = children
+
+
+def _mistral_speech_demo(node) -> str | None:
+    """Keep authored speech demo transcripts and reported data without audio playback."""
+    def cls(n, name):
+        return name in n.attrs.get("class", "").split()
+    def nodes(root, name):
+        return [n for n in _iter_nodes(root) if cls(n, name)]
+    def clean(text):
+        return " ".join(text.split())
+    def table(headers, rows):
+        esc = lambda x: clean(x).replace("|", "\\|")
+        return "\n".join(["| " + " | ".join(map(esc, headers)) + " |",
+                          "| " + " | ".join("---" for _ in headers) + " |"] +
+                         ["| " + " | ".join(map(esc, row)) + " |" for row in rows])
+    if node.tag == "mistral-block-speech-workflows":
+        blocks = []
+        panels = nodes(node, "js-workflow-panel")
+        if not panels or [x.attrs.get("data-index") for x in panels] != [str(i) for i in range(len(panels))]:
+            return None
+        for panel in panels:
+            headings = [n for n in _iter_nodes(panel) if n.tag == "h3" and not n.skip]
+            desc = [n for n in _iter_nodes(panel) if n.tag == "p" and cls(n, "text-body-small") and not n.skip]
+            texts, speakers = nodes(panel, "js-text-container"), nodes(panel, "js-speaker-wave")
+            if not len(headings) == len(desc) == len(texts) == len(speakers) == 1:
+                return None
+            words = [c for c in texts[0].children if isinstance(c, _Node) and cls(c, "js-word")]
+            if not words or [w.attrs.get("data-index") for w in words] != [str(i) for i in range(len(words))]:
+                return None
+            text, speaker = clean("".join(_text_of(w) for w in words)), clean(_text_of(speakers[0]))
+            if not text or not speaker:
+                return None
+            blocks.extend(["### " + clean(_text_of(headings[0])), clean(_text_of(desc[0])),
+                           f"Example ({speaker}): {text}"])
+        return "\n\n".join(blocks)
+    if node.tag == "mistral-block-speech-emulation":
+        scripts = [c for c in node.children if isinstance(c, _Node) and c.tag == "script" and cls(c, "js-speakers-data")]
+        if len(scripts) != 1:
+            return None
+        try:
+            data = json.loads(_text_of(scripts[0], include_skip=True))
+            if not isinstance(data, list) or not data or any(not isinstance(d, dict) for d in data):
+                return None
+            rows = [[d[k] for k in ("name", "title", "dialect", "prompt")] for d in data]
+            if any(not all(isinstance(x, str) and x.strip() for x in row) for row in rows):
+                return None
+        except (ValueError, TypeError, KeyError):
+            return None
+        blocks = ["### Original voice prompts", table(["Speaker", "Role", "Dialect", "Prompt"], rows)]
+        results = nodes(node, "js-winrate")
+        if len(results) == 1:
+            result = results[0]
+            bars = [n for n in _iter_nodes(result) if n.tag == "div" and re.fullmatch(r"width: \d+(?:\.\d+)?%;", n.attrs.get("style", ""))]
+            labels = [n for n in _iter_nodes(result) if n.tag == "span" and cls(n, "text-sm")]
+            names, values = [clean(_text_of(n)) for n in labels], [clean(_text_of(n)) for n in bars]
+            if len(names) == len(values) == 2 and all(names) and all(re.fullmatch(r"\d+(?:\.\d+)?%", v) for v in values):
+                if all(b.attrs["style"] == "width: " + v + ";" for b, v in zip(bars, values)):
+                    blocks.extend(["### Win-rate (voice customization)", table(["Model", "Average listener preference"], list(zip(names, values)))])
+        return "\n\n".join(blocks)
+    if node.tag == "mistral-block-speech-cascade":
+        languages = [n for n in _iter_nodes(node) if n.tag == "button" and cls(n, "js-lang") and n.attrs.get("data-lang") and n.attrs.get("data-prompt")]
+        if not languages or len({n.attrs["data-lang"] for n in languages}) != len(languages):
+            return None
+        return "### Cascaded speech translation examples (Voxtral TTS)\n\n" + table(["Language", "Prompt"], [[n.attrs["data-lang"], n.attrs["data-prompt"]] for n in languages])
+    return None
+
+
+def _mistral_video_reference(node) -> str | None:
+    """Preserve an authored YouTube reference as a link, never an autoplay embed."""
+    classes = set(node.attrs.get("class", "").split())
+    tab_video = ({"overflow-hidden", "[&_iframe]:w-full", "[&_iframe]:h-full"} <= classes
+                 and "aspect-ratio:" in node.attrs.get("style", ""))
+    if node.tag != "div" or ("iframe-wrapper" not in classes and not tab_video):
+        return None
+    frames = [c for c in node.children if isinstance(c, _Node) and c.tag == "iframe"]
+    if len(frames) != 1:
+        return None
+    frame = frames[0]
+    legacy = frame.attrs.get("title") == "YouTube video player"
+    current = (not frame.attrs.get("title") and frame.attrs.get("loading") == "lazy"
+               and frame.attrs.get("referrerpolicy") == "strict-origin-when-cross-origin"
+               and "allowfullscreen" in frame.attrs and "aspect-ratio:" in node.attrs.get("style", ""))
+    if not (legacy or current):
+        return None
+    url = urlsplit(frame.attrs.get("src", ""))
+    if url.scheme != "https" or url.hostname not in {"www.youtube.com", "youtube.com", "www.youtube-nocookie.com"}:
+        return None
+    match = re.fullmatch(r"/embed/([A-Za-z0-9_-]{11})", url.path)
+    if not match:
+        return None
+    return "[Watch the original video on YouTube](https://www.youtube.com/watch?v=" + match[1] + ")"
+
+
+def _mistral_chart_figure(node) -> str | None:
+    """Render exact values from a first-party, explicitly scoped chart spec."""
+    if node.tag != "figure" or "chart" not in node.attrs.get("class", "").split():
+        return None
+    components = [n for n in _iter_nodes(node) if not n.skip
+                  and n.tag in {"mistral-block-chart", "mistral-block-chart-table"}]
+    if len(components) != 1:
+        return None
+    component = components[0]
+    scripts = [c for c in component.children if isinstance(c, _Node) and c.tag == "script"
+               and c.attrs.get("type") == "application/json" and "data-chart-spec" in c.attrs]
+    titles = [_text_of(n).strip() for n in _iter_nodes(node) if not n.skip and "data-chart-title" in n.attrs]
+    if len(scripts) != 1 or len(titles) != 1:
+        return None
+    try:
+        spec = json.loads(_text_of(scripts[0], include_skip=True))
+        if not isinstance(spec, dict) or spec.get("title") != titles[0]:
+            return None
+        typ = spec.get("type")
+        if (component.tag == "mistral-block-chart-table") != (typ == "table"):
+            return None
+        def cell(value, axis=None):
+            if value is None:
+                return "—"
+            if isinstance(value, bool):
+                return "Yes" if value else "No"
+            if isinstance(value, list):
+                if not value or any(type(v) not in (int, float) for v in value):
+                    raise ValueError("unsupported range")
+                return ", ".join(cell(v, axis) for v in value)
+            if type(value) in (int, float):
+                return str((axis or {}).get("prefix", "")) + str(value) + str((axis or {}).get("suffix", ""))
+            if not isinstance(value, str):
+                raise ValueError("unsupported cell")
+            return " ".join(value.split()).replace("|", "\\|")
+        def axis_label(axis, fallback):
+            return axis.get("label") or fallback
+        def table(headers, rows):
+            if not headers or not rows or any(len(r) != len(headers) for r in rows):
+                raise ValueError("non-rectangular chart")
+            return "\n".join(["| " + " | ".join(cell(x) for x in headers) + " |",
+                              "| " + " | ".join("---" for _ in headers) + " |"] +
+                             ["| " + " | ".join(r) + " |" for r in rows])
+        xaxis = spec.get("x") or {}
+        yaxis = spec.get("y") or spec.get("value") or {}
+        if typ == "table":
+            columns, entries = spec["columns"], spec["rows"]
+            if any(len(r["values"]) != len(columns) for r in entries):
+                return None
+            def row_label(r):
+                return r["label"] + (" · " + r["sublabel"] if r.get("sublabel") else "")
+            best = spec.get("best")
+            def score_cell(value, i):
+                rendered = cell(value, yaxis)
+                scores = [r["values"][i] for r in entries if type(r["values"][i]) in (int, float)]
+                if (best in ("min", "max") and type(value) in (int, float) and scores
+                        and all(r["values"][i] is None or type(r["values"][i]) in (int, float) for r in entries)
+                        and value == (min(scores) if best == "min" else max(scores))):
+                    return "**" + rendered + "**"
+                return rendered
+            if all(isinstance(col, dict) and isinstance(col.get("label"), str) for col in columns):
+                # A paginated benchmark may have dozens of language columns.
+                # Use the explicit structured labels/metrics, not the viewport
+                # subset or flattened pill text. Transpose to keep it readable.
+                headers = ["Column", "Group", "Metric", *[row_label(r) for r in entries]]
+                rows = [[cell(col["label"]), cell(col.get("group")), cell(col.get("sublabel")),
+                         *[score_cell(r["values"][i], i) for r in entries]] for i, col in enumerate(columns)]
+            elif all(isinstance(col, str) for col in columns):
+                headers = [spec["rowLabel"], *columns]
+                rows = [[cell(row_label(r)), *[score_cell(v, i) for i, v in enumerate(r["values"])]] for r in entries]
+            else:
+                return None
+        elif typ == "comparison":
+            data = spec["data"]
+            keys = [key for key in ("against", "tie") if any(key in r for r in data)]
+            headers = [spec["opponent"], spec["subject"], *["Opponent" if k == "against" else "Tie" for k in keys]]
+            rows = [[cell(r["label"]), cell(r["value"]), *[cell(r.get(k)) for k in keys]] for r in data]
+        elif typ == "bar" and "data" in spec:
+            data = spec["data"]
+            error = any("error" in r for r in data)
+            headers = ["Model", axis_label(yaxis, "Value")] + (["Error"] if error else [])
+            rows = [[cell(r["label"]), cell(r["value"], yaxis)] + ([cell(r.get("error"), yaxis)] if error else []) for r in data]
+        elif typ in {"bar", "line"} and "categories" in spec:
+            categories, series = spec["categories"], spec["series"]
+            if any(len(v["values"]) != len(categories) for v in series):
+                return None
+            headers = [axis_label(xaxis, "Category"), *[v["name"] for v in series]]
+            rows = [[cell(label), *[cell(v["values"][i], yaxis) for v in series]] for i, label in enumerate(categories)]
+        elif typ in {"scatter", "line"}:
+            points = [(v.get("name"), point) for v in spec.get("series", []) for point in v["points"]]
+            if "points" in spec:
+                if points:
+                    return None
+                points = [(point.get("series"), point) for point in spec["points"]]
+            error = any("error" in point for _, point in points)
+            headers = ["Series", "Label", axis_label(xaxis, "X"), axis_label(yaxis, "Y")] + (["Error"] if error else [])
+            rows = [[cell(series), cell(point.get("label")), cell(point["x"], xaxis), cell(point["y"], yaxis)]
+                    + ([cell(point.get("error"), yaxis)] if error else []) for series, point in points]
+        else:
+            return None
+        blocks = ["### " + spec["title"]]
+        if spec.get("subtitle"):
+            blocks.append(spec["subtitle"])
+        blocks.append(table(headers, rows))
+        if spec.get("referenceLines"):
+            blocks.append(table(["Reference", axis_label(yaxis, "Value")],
+                                [[cell(r["label"]), cell(r["value"], yaxis)] for r in spec["referenceLines"]]))
+        if spec.get("caption"):
+            blocks.append(spec["caption"])
+        if spec.get("source"):
+            blocks.append("Source: " + spec["source"])
+        return "\n\n".join(blocks)
+    except (ValueError, TypeError, KeyError, AttributeError, IndexError):
+        return None
+
+
+def _mistral_code_widget(node) -> str | None:
+    """Preserve the authored code and its explicit language, not the copy UI."""
+    if node.tag != "mistral-atom-code-block":
+        return None
+    pres = [n for n in _iter_nodes(node) if n.tag == "pre" and not n.skip]
+    labels = [_text_of(n).strip().lower() for n in _iter_nodes(node) if n.tag == "span" and not n.skip
+              and {"truncate", "font-code"} <= set(n.attrs.get("class", "").split())]
+    if len(pres) != 1 or len(labels) != 1 or not re.fullmatch(r"[a-z0-9_+.-]{1,24}", labels[0]):
+        return None
+    code = _text_of(pres[0]).strip("\n")
+    # A publisher may wrap a displayed Markdown table in a plain-text code
+    # widget. Promote only a complete rectangular pipe table, never a code
+    # sample containing other text or partial data.
+    if labels[0] in {"text", "markdown", "md"}:
+        lines = [line.strip() for line in code.splitlines() if line.strip()]
+        if len(lines) >= 3 and all(line.startswith("|") and line.endswith("|") for line in lines):
+            cells = [[c.strip() for c in line[1:-1].split("|")] for line in lines]
+            if len(cells[0]) >= 2 and all(len(row) == len(cells[0]) for row in cells) and all(re.fullmatch(r":?-{3,}:?", c) for c in cells[1]):
+                return "\n".join("| " + " | ".join(row) + " |" for row in cells)
+    return _fenced_code(code, labels[0]) if code.strip() else None
+
+
 def _blocks(node, out: list, *, block_render=None, table_inline=None) -> None:
     for ch in node.children:
         if isinstance(ch, str):
@@ -3152,11 +3928,12 @@ def _blocks(node, out: list, *, block_render=None, table_inline=None) -> None:
             if txt:
                 out.append(f"{_HEADINGS[ch.tag]} {txt}")
         elif ch.tag == "p":
-            txt = _labeled_dash_paragraph(ch) or _inline(ch).strip()
+            txt = (_standalone_code_lines(ch) or _numbered_footnote(ch) or _labeled_dash_paragraph(ch)
+                   or _orphan_figure_pipe(ch) or _inline(ch).strip())
             if txt:
                 out.append(txt)
         elif (ch.tag in ("img", "picture") or
-              (ch.tag == "a" and not _has_struct_block(ch))):
+              (ch.tag == "a" and (not _has_struct_block(ch) or _single_paragraph_link(ch)))):
             # Standalone media or anchors are not visited via a <p>; retain their destinations.
             txt = (_image_md(ch) if ch.tag == "img" else _inline(ch)).strip()
             if ch.tag == "a" and txt and ch.attrs.get("href"):
@@ -3167,18 +3944,19 @@ def _blocks(node, out: list, *, block_render=None, table_inline=None) -> None:
             tmd = _table_to_md(ch, inline_render=table_inline)
             if tmd:
                 out.append(tmd)
-        elif ch.tag == "div" and (tmd := _css_table_to_md(ch)):
+        elif ch.tag == "div" and (tmd := _aria_table_to_md(ch) or _css_table_to_md(ch)):
             out.append(tmd)
         elif ch.tag in ("ul", "ol"):
             items = _list_to_md(ch)
             if items:
                 out.append("\n".join(items))
         elif ch.tag == "blockquote":
-            if any(isinstance(c, _Node) and not c.skip and c.tag in {"ul", "ol"}
-                   for c in ch.children):
-                # Preserve actual lists (including inline formatting and code)
-                # within authored quotes. Raw text strips the list markers and
-                # exposes formatting whitespace as meaningless quoted lines.
+            if (any(isinstance(c, _Node) and not c.skip and c.tag in {"ul", "ol"}
+                    for c in ch.children)
+                    or any(not n.skip and ((n.tag == "a" and n.attrs.get("href"))
+                                            or n.tag == "img" or _is_math_container(n)) for n in _iter_nodes(ch))):
+                # Preserve lists, authored links, figures, and formulas within
+                # quotes. Plain text duplicates KaTeX's glyphs and source TeX.
                 quoted_blocks = []
                 _blocks(ch, quoted_blocks, block_render=block_render,
                         table_inline=table_inline)
@@ -3188,7 +3966,7 @@ def _blocks(node, out: list, *, block_render=None, table_inline=None) -> None:
             else:
                 t = _text_of(ch).strip()
                 if t:
-                    out.append("\n".join(f"> {ln}" for ln in t.splitlines()))
+                    out.append("\n".join(f"> {ln.rstrip()}" if ln.strip() else ">" for ln in t.splitlines()))
         elif ch.tag == "pre":
             t = _text_of(ch).strip("\n")
             if t.strip():
@@ -3485,6 +4263,18 @@ def _absolutize(root, base_url: str) -> None:
     for n in _iter_nodes(root):
         if n.tag == "a" and (href := n.attrs.get("href", "").strip()):
             address = urlsplit(urljoin(base_url, href))
+            # Legacy HF blog markup sometimes embeds an entire Markdown link in
+            # href, under /blog/. Recover only an exact repeated absolute target;
+            # an ambiguous or ordinary relative link must remain unchanged.
+            if (urlsplit(base_url).hostname == "huggingface.co"
+                    and urlsplit(base_url).path.startswith("/blog/")
+                    and address.hostname == "huggingface.co"
+                    and not address.query and not address.fragment):
+                nested = re.fullmatch(r"/blog/%5[Bb](https?://[^()\[\]\s]+)%5[Dd]\(\1\)", address.path)
+                if nested:
+                    target = urlsplit(nested[1])
+                    if target.hostname and not target.username and not target.password:
+                        address = target
             if (address.scheme in {"http","https"} and not address.path.isascii()
                     and address.hostname in {"images.ctfassets.net","assets.ctfassets.net","cdn.openai.com"}):
                 address=address._replace(path=quote(address.path,safe="/%:@!$&'()*+,;=-._~"))
@@ -3495,20 +4285,31 @@ def _absolutize(root, base_url: str) -> None:
                     address = urlsplit(urljoin(base_url, n.attrs[attr]))
                     # HTML may contain an unescaped Unicode CDN filename.
                     # Encode the actual path bytes, never guess a new name.
-                    if address.scheme in {"http", "https"} and not address.path.isascii():
-                        address = address._replace(path=quote(address.path, safe="/%:@!$&'()*+,;=-._~"))
+                    if address.scheme in {"http", "https"} and (not address.path.isascii() or "(" in address.path or ")" in address.path):
+                        # A raw parenthesis closes Markdown's image destination.
+                        # Encode actual path characters; leave query/signature intact.
+                        address = address._replace(path=quote(address.path, safe="/%:@!$&'*+,;=-._~"))
                     n.attrs[attr] = urlunsplit(address)
 
 
 def _hf_author_video(root, base_url: str) -> None:
     """Preserve authored HF videos, audio, and interactive demos as static links."""
     def media_url(video):
+        fallbacks = {
+            "Your browser does not support the video tag.",
+            "Your browser does not support the audio tag.",
+            "Your browser does not support the audio element.",
+            "Your browser does not support the video element.",
+        }
+        # Older HF articles supply a single source plus a literal fallback
+        # repeating the video's own title. Preserve the source as a static
+        # link, not an embedded/autoplaying player; unrelated text is not
+        # treated as a fallback.
+        title = (video.attrs.get("title") or "").strip()
+        if video.tag == "video" and title:
+            fallbacks.add("Video: " + title)
         children = [x for x in video.children if not isinstance(x, str) or
-                    (x.strip() and x.strip() not in {
-                        "Your browser does not support the video tag.",
-                        "Your browser does not support the audio tag.",
-                        "Your browser does not support the audio element.",
-                        "Your browser does not support the video element."})]
+                    (x.strip() and x.strip() not in fallbacks)]
         if video.attrs.get("src") and not children:
             src = video.attrs["src"]
         elif not video.attrs.get("src") and len(children) == 1 and isinstance(children[0], _Node):
@@ -3518,7 +4319,20 @@ def _hf_author_video(root, base_url: str) -> None:
             src = node.attrs.get("src", "")
         else:
             return None
-        if not src or re.search(r"[()\\\s<>]", src):
+        if not src or src != src.strip() or re.search(r"[()\\\t\r\n\f\v<>]", src):
+            return None
+        # Older authored media filenames include literal ASCII spaces. Encode
+        # path spaces only; do not normalize credentials, queries or fragments.
+        # The exact public asset host/path and extension checks below still apply.
+        if " " in src:
+            try:
+                literal = urlsplit(src)
+            except ValueError:
+                return None
+            if " " in literal.netloc or literal.query or literal.fragment:
+                return None
+            src = src.replace(" ", "%20")
+        if re.search(r"\s", src):
             return None
         try:
             res = urlsplit(urljoin(base_url, src))
@@ -3532,6 +4346,22 @@ def _hf_author_video(root, base_url: str) -> None:
                                              or res.path.startswith("/blog/assets/")):
             return res.geturl()
         if res.netloc == "cdn-uploads.huggingface.co" and res.path.startswith("/production/uploads/"):
+            return res.geturl()
+        # Ai2 official HF articles reuse their own public Datocms author
+        # assets. Only the documented video element and publisher's asset
+        # namespace qualify; no remote player or media is loaded.
+        origin = urlsplit(base_url)
+        if (video.tag == "video" and video.attrs.get("src") == src
+                and "controls" in video.attrs and video.attrs.get("preload") == "metadata"
+                and origin.netloc == "huggingface.co" and origin.path.startswith("/blog/allenai/")
+                and res.netloc == "www.datocms-assets.com" and not res.query and not res.fragment
+                and re.fullmatch(r"/64837/[0-9]{10}-[A-Za-z0-9_.-]+\.(?:mp4|webm|mov)", res.path)):
+            return res.geturl()
+        # Model repositories also publish author-provided demo assets. Preserve
+        # the literal public asset reference, never load the player or media.
+        if (res.netloc == "huggingface.co" and not res.query and not res.fragment
+                and re.fullmatch(r"/[A-Za-z0-9_-]+/[A-Za-z0-9_.-]+/resolve/[A-Za-z0-9_.-]+/"
+                                 r"assets/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\.[A-Za-z0-9]+", res.path)):
             return res.geturl()
         return None
 
@@ -3554,6 +4384,15 @@ def _hf_author_video(root, base_url: str) -> None:
             u = media_url(node)
             if u and re.search(rf"-{mode}\.(?:mp4|webm|mov)$", u):
                 return mode, ("video", re.sub(rf"-{mode}(?=\.)", "", u)), node
+        if node.tag == "img":
+            src = node.attrs.get("src", "")
+            alt = (node.attrs.get("alt") or "").strip()
+            # The Hub emits separate images for dark/light themes. Collapse
+            # only a matching public bucket pair with an identical caption and
+            # filename stem; other images continue through the normal parser.
+            if alt and re.fullmatch(rf"https://huggingface\.co/buckets/[A-Za-z0-9_-]+/[A-Za-z0-9_.-]+/"
+                                    rf"resolve/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+-{mode}\.(?:png|jpe?g|webp)", src):
+                return mode, ("img", re.sub(rf"-{mode}(?=\.)", "", src), alt), node
         if node.tag == "div":
             children = [x for x in node.children if not isinstance(x, str) or x.strip()]
             if len(children) == 1 and isinstance(children[0], _Node):
@@ -3583,12 +4422,35 @@ def _hf_author_video(root, base_url: str) -> None:
                 themed_spaces.add(lmedia)
             dark.skip = True
 
+    def restricted_image_ref(src):
+        try:
+            u = urlsplit(src)
+        except ValueError:
+            return False
+        return (u.scheme == "https"
+                and u.netloc == "internal-api-drive-stream.feishu.cn"
+                and u.path.rstrip("/") == "/space/api/box/stream/download/authcode"
+                and bool(u.query))
+
     def walk(node):
         if node.tag in {"pre", "code"}:
             return
         pair_themes(node)
         for i, child in enumerate(node.children):
             if not isinstance(child, _Node):
+                continue
+            # Tokenized document-drive image URLs are not durable public assets.
+            # Keep the position and explain the omission, without archiving a
+            # bearer-style authorization query or attempting to resolve it.
+            images = [c for c in child.children if isinstance(c, _Node) and c.tag == "img"]
+            restricted_image = (child.tag == "img" and restricted_image_ref(child.attrs.get("src", "")))
+            restricted_wrapper = (child.tag == "a" and len(images) == 1
+                and restricted_image_ref(child.attrs.get("href", ""))
+                and restricted_image_ref(images[0].attrs.get("src", "")))
+            if restricted_image or restricted_wrapper:
+                text = "[Original image omitted: authorization link]"
+                child.tag = "span" if node.tag in {"p", "span", "li"} else "p"
+                child.attrs, child.children, child.skip = {}, [text], False
                 continue
             if child.tag == "iframe":
                 # An iframe is skipped by the generic parser. Only the exact
@@ -3603,7 +4465,56 @@ def _hf_author_video(root, base_url: str) -> None:
                                 and child.attrs.get("sandbox") == "allow-scripts")
                 dataset_view = (child.attrs.get("sandbox") == "allow-scripts"
                                 and re.fullmatch(r"https://huggingface\.co/datasets/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/embed/viewer/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", src))
-                if youtube or static_space or dataset_view or child in themed_spaces:
+                # HF authors also publish standalone static demos between an
+                # explanatory paragraph and a caption. Preserve a link only;
+                # never load or embed the frame in the reader.
+                prev = next((c for c in reversed(node.children[:i])
+                             if not isinstance(c, str) or c.strip()), None)
+                nxt = next((c for c in node.children[i + 1:]
+                            if not isinstance(c, str) or c.strip()), None)
+                # Versioned static charts retain their exact authored URL.
+                # A numbered figure/table caption and a public HTML asset with
+                # a content-version hash distinguish them from arbitrary embeds.
+                versioned_chart = (
+                    re.fullmatch(r"https://[a-z0-9-]+\.static\.hf\.space/"
+                                 r"(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\.html\?v=[0-9a-f]{8,64}", src)
+                    and isinstance(nxt, _Node)
+                    and re.match(r"^(?:Figure|Table) [1-9][0-9]*\.\s", _text_of(nxt).strip())
+                    and child.attrs.get("frameborder") == "0"
+                    and not child.attrs.get("srcdoc")
+                )
+                standalone_space = (
+                    node.tag == "div"
+                    and isinstance(prev, _Node)
+                    and (prev.tag == "p" or (versioned_chart and prev.tag in {"h2", "h3", "h4"}))
+                    and bool(_text_of(prev).strip())
+                    and isinstance(nxt, _Node) and nxt.tag == "p"
+                    and any(isinstance(c, _Node) and c.tag == "em" for c in nxt.children)
+                    and (versioned_chart or re.fullmatch(r"https://[a-z0-9-]+\.static\.hf\.space/?", src))
+                    and child.attrs.get("sandbox") == "allow-scripts"
+                    and child.attrs.get("referrerpolicy") == "same-origin"
+                    and child.attrs.get("width") == "100%"
+                    and re.fullmatch(r"[1-9][0-9]{1,4}", child.attrs.get("height", ""))
+                )
+                # Older authored HF Space calculators use a bare, sandboxed
+                # dynamic Space between explanatory prose and a section heading.
+                # Restrict this to the observed author-body shape and keep an
+                # inert link, without loading the application or its resources.
+                legacy_space = (
+                    node.tag == "div"
+                    and isinstance(prev, _Node) and prev.tag == "p"
+                    and bool(_text_of(prev).strip())
+                    and isinstance(nxt, _Node) and nxt.tag in {"h2", "h3", "h4"}
+                    and bool(_text_of(nxt).strip())
+                    and re.fullmatch(r"https://[a-z0-9-]+\.hf\.space/?", src)
+                    and child.attrs.get("sandbox") == "allow-scripts"
+                    and child.attrs.get("referrerpolicy") == "same-origin"
+                    and child.attrs.get("frameborder") == "0"
+                    and re.fullmatch(r"[1-9][0-9]{1,4}", child.attrs.get("width", ""))
+                    and re.fullmatch(r"[1-9][0-9]{1,4}", child.attrs.get("height", ""))
+                    and not child.attrs.get("srcdoc")
+                )
+                if youtube or static_space or standalone_space or legacy_space or dataset_view or child in themed_spaces:
                     href = src.replace("/embed/viewer/", "/viewer/", 1) if dataset_view else src
                     link = _Node("a", {"href": href})
                     link.children = ["Watch video" if youtube else "View original dataset" if dataset_view else "Open original interactive demo"]
@@ -3718,6 +4629,65 @@ def _hf_restore_raw_zoom(markdown: str, raw: str) -> str:
             if re.search(r"[\[\]()\r\n|]", label):
                 label = "Original figure"
             markdown = markdown.replace(target, f"\n\n![{label}]({url})" + target, 1)
+    # Old notebook articles also emit uncaptioned medium-zoom output figures
+    # immediately after a code fence. SSR strips the entire figure content.
+    # Match the complete ordered code bodies and section headings, not a
+    # guessed ordinal of missing figures or an isolated repeated code cell.
+    current = markdown.splitlines()
+    raw_blocks = list(_fence_ranges(lines))
+    md_blocks = list(_fence_ranges(current))
+
+    def closed_body(seq, block):
+        opening = _opening_fence(seq[block.start])
+        if not opening or len(block) < 2 or not _closes_fence(
+                _MARKDOWN_FENCE_RE.match(seq[block.stop - 1]), opening[1]):
+            return None
+        return tuple(seq[block.start + 1:block.stop - 1])
+
+    def headings(seq):
+        fenced_lines, _ = _fence_mask(seq)
+        return [line for i, line in enumerate(seq)
+                if i not in fenced_lines and re.match(r"^#{2,6} ", line)]
+
+    rb = [closed_body(lines, block) for block in raw_blocks]
+    mb = [closed_body(current, block) for block in md_blocks]
+    if rb and None not in rb and rb == mb and headings(lines) == headings(current):
+        insertions = []
+        for raw_block, md_block in zip(raw_blocks, md_blocks):
+            pos = raw_block.stop
+            while pos < len(lines) and not lines[pos].strip():
+                pos += 1
+            if pos >= len(lines) or not lines[pos].lstrip().startswith("<figure "):
+                continue
+            # Exactly one short authored figure, not adjacent prose or code.
+            end = next((i for i in range(pos, min(pos + 8, len(lines)))
+                        if lines[i].strip().endswith("</figure>")), None)
+            if end is None or any(i in fenced for i in range(pos, end + 1)):
+                continue
+            snippet = _TreeBuilder()
+            snippet.feed("\n".join(lines[pos:end + 1]))
+            trees = [n for n in snippet.root.children if isinstance(n, _Node)]
+            if len(trees) != 1 or trees[0].tag != "figure":
+                continue
+            fig = trees[0]
+            nodes = [n for n in fig.children if not isinstance(n, str) or n.strip()]
+            if ("image" not in (fig.attrs.get("class") or "").split()
+                    or len(nodes) != 1 or not isinstance(nodes[0], _Node)):
+                continue
+            image = nodes[0]
+            url = _hf_raw_zoom_asset(image)
+            label = (image.attrs.get("alt") or "").strip()
+            if (not url or not label or re.search(r"[\[\]()\r\n|]", label)
+                    or url in markdown or raw.count(image.attrs.get("src", "")) != 1):
+                continue
+            after = next((line.strip() for line in current[md_block.stop:] if line.strip()), "")
+            # Do not insert alongside an already-rendered output figure.
+            if after.startswith(("![", "[![")):
+                continue
+            insertions.append((md_block.stop, f"![{label}]({url})"))
+        for pos, image in reversed(insertions):
+            current[pos:pos] = ["", image]
+        markdown = "\n".join(current)
     return markdown
 
 
@@ -3726,7 +4696,8 @@ def _hf_raw_zoom_url(html: str, page_url: str) -> str:
     p = urlsplit(page_url)
     match = re.fullmatch(r"/blog/([a-zA-Z0-9_-]+)/?", p.path)
     if p.netloc != "huggingface.co" or not match or not re.search(
-            r'<figure\b[^>]*class="[^"]*\bimage\b[^"]*"[^>]*>\s*</figure>', html):
+            r'<figure\b[^>]*class="[^"]*\bimage\b[^"]*"[^>]*>\s*'
+            r'(?:<figcaption\b[^>]*>[^<]*</figcaption>\s*)?</figure>', html):
         return ""
     slug = match[1]
     source = f"https://github.com/huggingface/blog/blob/main/{slug}.md"
@@ -4060,6 +5031,45 @@ def _ai21_article_widgets(root, base_url: str) -> None:
             walk(article)
 
 
+def _hf_repair_setext_metadata_fence(body) -> None:
+    """Repair a model-card YAML example misparsed as two setext headings.
+
+    HF Markdown rendering can consume the two YAML `---` lines as h2
+    underlines when the opening fence is swallowed by a preceding paragraph.
+    The closing fence then becomes the start of a pre containing the authored
+    Markdown following the example. Require the exact structural evidence;
+    never reinterpret ordinary headings or arbitrary preformatted content.
+    """
+    for parent in [body, *list(_iter_nodes(body))]:
+        items = [(i, c) for i, c in enumerate(parent.children)
+                 if not isinstance(c, str) or c.strip()]
+        for (i, a), (_, b), (j, c) in zip(items, items[1:], items[2:]):
+            if not all(isinstance(n, _Node) and not n.skip for n in (a, b, c)):
+                continue
+            if (a.tag, b.tag, c.tag) != ('h2', 'h2', 'pre'):
+                continue
+            spans = [[v for v in n.children if isinstance(v, _Node)
+                      and v.tag == 'span' and not v.skip] for n in (a, b)]
+            if any(len(v) != 1 for v in spans):
+                continue
+            label = _text_of(spans[0][0]).strip()
+            match = re.search(r'\n```(sh|yaml|yml)$', label)
+            metadata = _text_of(spans[1][0]).strip()
+            tail = _text_of(c).strip()
+            if (not match or '.md' not in label or not metadata.startswith('tags:\n- ')
+                    or not re.search(r'(?m)^model-index:\n- name: ', metadata)
+                    or not re.search(r'(?m)^  results:\s*$', metadata)
+                    or '```' in metadata or not re.search(r'(?m)^## \S', tail)
+                    or '```' in tail or not tail.startswith(('Now ', 'Then ', 'Add ', 'Next '))):
+                continue
+            intro = _inline(spans[0][0]).rsplit('```', 1)[0].strip()
+            if not intro:
+                continue
+            markdown = intro + '\n\n```' + match[1] + '\n---\n' + metadata + '\n---\n```\n\n' + tail
+            parent.children[i:j+1] = [markdown]
+            break
+
+
 def _skip_hf_html_widgets(root, page_path: str) -> None:
     """Hugging Face 文章模板的投票组件、作者卡片、评论登录提示与文件上传控件。"""
     for node in _iter_nodes(root):
@@ -4092,6 +5102,86 @@ def _skip_hf_html_widgets(root, page_path: str) -> None:
             # Automatically generated model/index cards duplicate the author's links.
             # Their nav is normally skipped, leaving a misleading empty heading.
             node.skip = True
+        elif page_path.startswith("/blog/") and node.tag == "div" and target == "InferenceWidget":
+            # The embedded live inference control is not archival article prose.
+            # Preserve only the model explicitly identified by its structured payload.
+            try:
+                props = json.loads(node.attrs.get("data-props") or "{}")
+                model = props.get("model")
+                model_id = model.get("id") if isinstance(model, dict) else None
+                # Legacy table-QA widgets omit modelId but retain an independently
+                # checkable author, public model flags, the exact old HF API origin,
+                # and an authored example in structured widgetData. Archive the
+                # fixed example, never the live control or its status.
+                if (isinstance(model_id, str)
+                        and re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", model_id)
+                        and not any(part in {".", ".."} for part in model_id.split("/"))
+                        and "modelId" not in model
+                        and model.get("author") == model_id.split("/")[0]
+                        and model.get("private") is False and model.get("gated") is False
+                        and model.get("cardExists") is True
+                        and model.get("pipeline_tag") == "table-question-answering"
+                        and props.get("apiUrl") == "https://api-inference.huggingface.co"):
+                    examples = model.get("widgetData")
+                    if isinstance(examples, list) and len(examples) == 1 and isinstance(examples[0], dict):
+                        example = examples[0]
+                        question, columns = example.get("text"), example.get("table")
+                        def cell(v):
+                            return isinstance(v, (str, int, float)) and len(str(v)) <= 500 and "\n" not in str(v)
+                        if (isinstance(question, str) and 0 < len(question) <= 1000
+                                and "\n" not in question
+                                and isinstance(columns, dict) and 1 <= len(columns) <= 20
+                                and all(isinstance(k, str) and cell(k) and isinstance(v, list)
+                                        and 1 <= len(v) <= 100 and all(cell(x) for x in v)
+                                        for k, v in columns.items())
+                                and len({len(v) for v in columns.values()}) == 1):
+                            link = _Node("a", {"href": "https://huggingface.co/" + model_id})
+                            code = _Node("code", {})
+                            code.children = [model_id]
+                            link.children = [code]
+                            ref, prompt = _Node("p"), _Node("p")
+                            ref.children = [link]
+                            prompt.children = ["Example question: " + question]
+                            table, header, tbody = _Node("table"), _Node("thead"), _Node("tbody")
+                            row = _Node("tr")
+                            for k in columns:
+                                th = _Node("th")
+                                th.children = [k]
+                                row.children.append(th)
+                            header.children = [row]
+                            for values in zip(*columns.values()):
+                                row = _Node("tr")
+                                for value in values:
+                                    td = _Node("td")
+                                    td.children = [str(value)]
+                                    row.children.append(td)
+                                tbody.children.append(row)
+                            table.children = [header, tbody]
+                            node.tag, node.attrs, node.children = "div", {}, [ref, prompt, table]
+                            continue
+                if (isinstance(model_id, str) and model_id == model.get("modelId")
+                        and re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", model_id)
+                        and not any(part in {".", ".."} for part in model_id.split("/"))):
+                    # The template often renders the author's model link immediately
+                    # before the widget. Do not emit a second identical link.
+                    has_link = any(
+                        isinstance(prior, _Node) and prior.tag == "a" and current is node
+                        and urljoin("https://huggingface.co/", prior.attrs.get("href") or "")
+                            == "https://huggingface.co/" + model_id
+                        for parent in _iter_nodes(root)
+                        for prior, current in zip(
+                            [c for c in parent.children if not isinstance(c, str) or c.strip()],
+                            [c for c in parent.children if not isinstance(c, str) or c.strip()][1:]))
+                    if has_link:
+                        node.skip = True
+                        continue
+                    link = _Node("a", {"href": "https://huggingface.co/" + model_id})
+                    code = _Node("code", {})
+                    code.children = [model_id]
+                    link.children = [code]
+                    node.tag, node.attrs, node.children = "p", {}, [link]
+            except (ValueError, AttributeError, TypeError):
+                pass
         elif (node.tag == "div" and target == "UpvoteControl"
                 and "SVELTE_HYDRATER" in classes
                 and any(isinstance(child, _Node) and child.tag == "dialog" for child in node.children)):
@@ -4581,6 +5671,9 @@ def _siliconflow_release_section(html: str, base_url: str, frag: str, date="", t
                 for item in [partial, *_iter_nodes(partial)]:
                     if item.tag in ("s", "del", "strike"):
                         item.children = ["（原价 " + _text_of(item).strip() + "）"]
+                        # This adapter already converted strikeout to explicit
+                        # original-price prose; do not apply styling twice.
+                        item.tag = "span"
                     elif item.tag != "code":
                         item.children = [re.sub(r"(?<!\*)\*\*(?!\*)", "", ch)
                                          if isinstance(ch, str) and ch.count("**") % 2 else ch
@@ -4835,11 +5928,190 @@ def _claude_article_content(root):
     bodies = [n for n in _iter_nodes(articles[0]) if n.tag == "div" and not n.skip
               and {"text-rich-text", "text-rich-text--article", "w-richtext"}
               <= set((n.attrs.get("class") or "").split())]
-    if len(bodies) != 1 or not _subtree_text_len(bodies[0]):
+    if not bodies or any(not _subtree_text_len(n) for n in bodies):
         return None
-    body = bodies[0]
+    # An authored testimonial interlude may divide two rich-text sections or
+    # follow the only section. Select the exact layout, never the enclosing
+    # article's recommendation grid or unrelated testimonial widgets.
+    layouts = [n for n in _iter_nodes(articles[0]) if n.tag == "div" and not n.skip
+               and any(c.startswith("ArticleLayout-module-") and c.endswith("__wrap")
+                       for c in n.attrs.get("class", "").split())]
+    layout = layouts[0] if len(layouts) == 1 and all(
+        any(n is b for n in _iter_nodes(layouts[0])) for b in bodies) else None
+    authored_interlude = layout is not None and any(
+        isinstance(n, _Node) and not n.skip and any(
+            c.startswith("ArticleLayout-module-") and c.endswith("__interlude")
+            for c in n.attrs.get("class", "").split()) and any(
+                any(c.startswith("BlogPostDetail-module-") and c.endswith("__testimonials")
+                    for c in t.attrs.get("class", "").split())
+                for t in _iter_nodes(n)) for n in layout.children)
+    if len(bodies) == 1 and not authored_interlude:
+        body = bodies[0]
+    elif layout is not None:
+        body = layout
+    else:
+        return None
+    decks = [n for n in _iter_nodes(articles[0]) if n.tag == "div"
+             and any(c.startswith("BlogPostDetail-module-") and c.endswith("__subheading")
+                     for c in n.attrs.get("class", "").split())]
+    if len(decks) == 1:
+        deck = re.sub(r"\s+", " ", _text_of(decks[0], include_skip=True)).strip()
+        deck = re.sub(r"(?<=[.!?。！？])\u200d$", "", deck)
+        if deck and not re.sub(r"\s+", " ", _text_of(body)).strip().startswith(deck):
+            lead = _Node("p")
+            lead.children = [deck]
+            body.children.insert(0, lead)
+    # The authored HTML embeds used for the SDLC guide contain explicit
+    # two-column comparisons, named metric fields and document references.
+    # Translate their structural markup into semantic blocks instead of
+    # letting inline flattening merge labels or erase short values.
+    def direct_nodes(n):
+        return [c for c in n.children if isinstance(c, _Node) and not c.skip]
+
+    def labeled_text(label, value):
+        strong = _Node("strong")
+        strong.children = [label]
+        para = _Node("p")
+        para.children = [strong, ": ", *value]
+        return para
+
+    for embed in _iter_nodes(body):
+        if (embed.tag != "div" or "data-html-embed" not in embed.attrs
+                or not any(c.startswith("HtmlEmbed-module-") and c.endswith("__embed")
+                           for c in (embed.attrs.get("class") or "").split())):
+            continue
+        for n in direct_nodes(embed):
+            classes = set((n.attrs.get("class") or "").split())
+            if classes == {"sd-k"} and _text_of(n).strip():
+                n.tag = "h4"
+            elif classes == {"sd-vs"}:
+                parts = direct_nodes(n)
+                if len(parts) != 2 or [c.attrs.get("class") for c in parts] != ["sd-old", "sd-new"]:
+                    continue
+                rows = []
+                for part in parts:
+                    children = [c for c in part.children if not isinstance(c, str) or c.strip()]
+                    if not children or not isinstance(children[0], _Node) or children[0].tag != "small" or not _text_of(children[0]).strip():
+                        break
+                    value = children[1:]
+                    if any(isinstance(c, _Node) and _has_struct_block(c) for c in value):
+                        break
+                    rows.append(labeled_text(_text_of(children[0]).strip(), value))
+                if len(rows) == 2:
+                    n.children = rows
+            elif classes == {"sd-kv"}:
+                rows = []
+                parts = direct_nodes(n)
+                for part in parts:
+                    fields = direct_nodes(part)
+                    if (part.tag != "div" or len(fields) != 2 or fields[0].tag != "b" or fields[1].tag != "div"
+                            or not _text_of(fields[0]).strip() or not _text_of(fields[1]).strip()
+                            or any(isinstance(c, _Node) and _has_struct_block(c) for c in fields[1].children)):
+                        break
+                    rows.append(labeled_text(_text_of(fields[0]).strip(), fields[1].children))
+                if rows and len(rows) == len(parts):
+                    n.children = rows
+            elif classes == {"sd-res"}:
+                links = direct_nodes(n)
+                if not links or any(a.tag != "a" or not a.attrs.get("href") or not _text_of(a).strip() for a in links):
+                    continue
+                ul = _Node("ul")
+                for a in links:
+                    li = _Node("li")
+                    # Keep the source's actual URL. Do not concatenate the
+                    # redundant visible URL label to the descriptive title.
+                    target = urlsplit(a.attrs["href"])
+                    a.children = [c for c in a.children if not (isinstance(c, _Node) and c.tag == "small"
+                                  and _text_of(c).strip() == target.netloc + target.path)]
+                    li.children = [a]
+                    ul.children.append(li)
+                n.children = [ul]
+            elif classes == {"sd-side", "sd-ex"}:
+                for code in _iter_nodes(n):
+                    if code.tag != "div" or any(isinstance(c, _Node) for c in code.children):
+                        continue
+                    style = dict(item.split(":", 1) for item in code.attrs.get("style", "").split(";") if ":" in item)
+                    raw = _text_of(code)
+                    if style.get("white-space", "").strip() != "pre" or "monospace" not in style.get("font-family", ""):
+                        continue
+                    try:
+                        value = json.loads(raw)
+                    except (ValueError, TypeError):
+                        continue
+                    if not isinstance(value, dict):
+                        continue
+                    code.tag = "pre"
+    # Authored case studies and tips are inside the rich-text section, with
+    # explicit CMS title and paragraph roles. Other asides remain excluded.
+    def article_block(n, suffix):
+        return any(c.startswith("ArticleBlocks-module-") and c.endswith(suffix)
+                   for c in (n.attrs.get("class") or "").split())
     for n in _iter_nodes(body):
-        if (n.tag == "p" and _text_of(n).strip() == "\u200d"
+        if n.tag == "aside" and not n.skip:
+            titles = [c for c in _iter_nodes(n) if c.tag in _HEADINGS and article_block(c, "__tipTitle") and _text_of(c).strip()]
+            prose = [c for c in _iter_nodes(n) if c.tag == "p" and article_block(c, "__tipParagraph") and _text_of(c).strip()]
+            if not article_block(n, "__tip") or len(titles) != 1 or not prose:
+                n.skip = True
+            else:
+                # Normalize only the verified authored case to a regular
+                # content block; the generic renderer still drops all asides.
+                n.tag = "div"
+        # Only a source-declared YouTube ID and matching iframe in a captioned
+        # figure qualify for a static source thumbnail/link; never fetch video.
+        if n.tag == "figure" and not n.skip:
+            captions = [c for c in n.children if isinstance(c, _Node) and c.tag == "figcaption" and _text_of(c).strip()]
+            players = [c for c in n.children if isinstance(c, _Node) and c.tag == "div"
+                       and any(k.startswith("Video-module-") and k.endswith("__youtubeEmbed") for k in (c.attrs.get("class") or "").split())]
+            if len(captions) != 1 or len(players) != 1:
+                continue
+            player = players[0]
+            vid = player.attrs.get("data-youtube-id", "")
+            frames = [c for c in player.children if isinstance(c, _Node) and c.tag == "iframe"]
+            if not re.fullmatch(r"[A-Za-z0-9_-]{11}", vid) or len(frames) != 1:
+                continue
+            frame = urlsplit(frames[0].attrs.get("src", ""))
+            if frame.scheme != "https" or frame.hostname not in {"www.youtube.com", "www.youtube-nocookie.com"} or frame.path != "/embed/" + vid:
+                continue
+            poster = _Node("img", {"src": "https://i.ytimg.com/vi/" + vid + "/maxresdefault.jpg", "alt": "Video thumbnail"})
+            link = _Node("a", {"href": "https://www.youtube.com/watch?v=" + vid})
+            link.children = ["Watch the original video"]
+            para = _Node("p")
+            para.children = [link]
+            n.children[n.children.index(player):n.children.index(player)+1] = [poster, para]
+    # Responsive testimonial carousels use aria-hidden clones to loop. Only
+    # drop a clone if its full quotation, attribution and image match an
+    # authored visible card; preserve unique hidden slides.
+    for track in _iter_nodes(body):
+        if track.tag != "div" or not any(c.startswith("Testimonials-module-") and c.endswith("__carouselTrack")
+                                           for c in track.attrs.get("class", "").split()):
+            continue
+        cards = [n for n in track.children if isinstance(n, _Node)
+                 and any(c.startswith("Testimonials-module-") and c.endswith("__carouselItem")
+                         for c in n.attrs.get("class", "").split())]
+        def signature(n):
+            return (re.sub(r"\s+", " ", _text_of(n)).strip(),
+                    tuple((c.attrs.get("src"), c.attrs.get("alt")) for c in _iter_nodes(n) if c.tag == "img"))
+        visible = {signature(n) for n in cards if n.attrs.get("aria-hidden") != "true"}
+        for n in cards:
+            if n.attrs.get("aria-hidden") == "true" and signature(n) in visible:
+                n.skip = True
+    for n in _iter_nodes(body):
+        if n.tag == "div" and any(c.startswith("Testimonials-module-") and c.endswith(("__carouselNav", "__carouselDesktopNav"))
+                                 for c in n.attrs.get("class", "").split()):
+            n.skip = True
+        # Rich text sometimes ends a paragraph with a break and an isolated
+        # editor placeholder. Remove only that trailing marker, never a
+        # joiner inside substantive text (e.g. emoji or other scripts).
+        if (n.tag == "p" and len(n.children) >= 2 and isinstance(n.children[-1], str)
+                and n.children[-1].strip() == "\u200d" and isinstance(n.children[-2], _Node)
+                and n.children[-2].tag == "br"):
+            del n.children[-2:]
+        # An italic footnote can start with a literal '*' reference marker;
+        # escape it so the Markdown emphasis does not become an unclosed bold.
+        if (n.tag == "em" and n.children and isinstance(n.children[0], str)
+                and n.children[0].startswith("*") and not _text_of(n).endswith("*")):
+            n.children[0] = "\\" + n.children[0]
+        if (n.tag in {"p", "strong", "em", "span"} and _text_of(n).strip() == "\u200d"
                 and not any(isinstance(ch, _Node) and ch.tag != "span" for ch in n.children)):
             n.skip = True
         if (n.tag == "video" and not n.children
@@ -5220,9 +6492,234 @@ def _fireworks_article_widgets(root, html: str = "") -> None:
         node.tag, node.attrs, node.children = "table", {}, table_rows
 
 
+def _anthropic_chart_tables(root, html: str) -> None:
+    """Read authored chart CSV from Flight only when a unique DOM figure matches."""
+    import csv
+    flight = _next_flight_text(html)
+    if not flight:
+        return
+    charts = {}
+    for match in re.finditer(r'\{"_key":"[^"]+","_type":"chart",', flight):
+        try:
+            data, _ = json.JSONDecoder().raw_decode(flight[match.start():])
+            if data.get("chartType") != "line" or not data.get("title") or not data.get("subtitle"):
+                continue
+            title, subtitle = data["title"], data["subtitle"]
+            axis_x, axis_y = data["xAxis"]["label"], data["yAxis"]["label"]
+            if not all(isinstance(x, str) and x.strip() for x in (title, subtitle, axis_x, axis_y)):
+                continue
+            series = {x["id"]: x["name"].strip("*") for x in data["series"]}
+            if len(series) != len(data["series"]) or not series or any(not x.strip() for x in series.values()):
+                continue
+            reader = csv.DictReader(data["data"].splitlines())
+            if reader.fieldnames != ["series", "x", "y", "label", "labelPlacement"]:
+                continue
+            rows = list(reader)
+            if not rows or len(rows) > 1000 or len({(r["series"], r["label"]) for r in rows}) != len(rows):
+                continue
+            if any(r["series"] not in series or not r["label"] or
+                   not re.fullmatch(r"-?\d+(?:\.\d+)?", r["x"] or "") or
+                   not re.fullmatch(r"-?\d+(?:\.\d+)?", r["y"] or "") for r in rows):
+                continue
+            key = re.sub(r"\s+", "", title + subtitle)
+            content = (["Model", "Effort", axis_x, axis_y], [[series[r["series"]], r["label"], r["x"], r["y"]] for r in rows], title, subtitle)
+            if key in charts and charts[key] != content:
+                charts[key] = None
+            else:
+                charts[key] = content
+        except (ValueError, TypeError, KeyError, AttributeError):
+            continue
+    figures = []
+    for node in _iter_nodes(root):
+        if node.skip or node.attrs.get("data-type") != "chart":
+            continue
+        candidates = [n for n in node.children if isinstance(n, _Node) and n.tag == "figure" and not n.skip]
+        if len(candidates) != 1:
+            continue
+        fig = candidates[0]
+        captions = [n for n in _iter_nodes(fig) if n.tag == "figcaption" and not n.skip]
+        if len(captions) != 1:
+            continue
+        cap = captions[0]
+        key = re.sub(r"\s+", "", _text_of(cap).strip())
+        if key in charts and charts[key] is not None:
+            figures.append((key, fig, cap))
+    for key, fig, cap in figures:
+        if sum(other[0] == key for other in figures) != 1:
+            continue
+        header, rows, title, subtitle = charts[key]
+        cap.children = [title + " — " + subtitle]
+        table = _Node("table")
+        for i, values in enumerate([header] + rows):
+            tr = _Node("tr")
+            for value in values:
+                cell = _Node("th" if i == 0 else "td")
+                cell.children = [value]
+                tr.children.append(cell)
+            table.children.append(tr)
+        # Keep the original caption and source footnote in document order.
+        fig.children.insert(1, table)
+
+
+def _anthropic_history_markdown(data: dict) -> str:
+    """Read the authored interview chapters, including inline archival media."""
+    def text(block):
+        links = {m["_key"]: m["href"] for m in block.get("markDefs") or [] if m["_type"] == "link"}
+        out = []
+        for span in block["children"]:
+            value = span["text"]
+            marks = span.get("marks", [])
+            if "code" in marks:
+                value = "`" + value + "`"
+            elif "em" in marks:
+                value = "*" + value + "*"
+            for mark in marks:
+                if mark in links:
+                    value = f"[{value}]({links[mark]})"
+            out.append(value)
+        return "".join(out)
+
+    def image(asset, caption):
+        url = asset["url"]
+        if urlsplit(url).hostname != "assets.claude.com" or urlsplit(url).scheme != "https":
+            raise ValueError("unverified feature image")
+        return f"![{caption}]({url})"
+
+    def media(block):
+        kind = block["_type"]
+        if kind == "historyPhotoBlock":
+            caption = block.get("caption") or block.get("title") or block["photoLinkText"]
+            return block["photoLinkText"], image(block["image"], caption) + ("\n\n" + block["caption"] if block.get("caption") else "")
+        if kind == "historySlackBlock":
+            quote = f"> **{block['user']} — {block['time']}**\n>\n" + "\n".join(
+                "> " + line for line in block["message"].splitlines())
+            video = (block.get("video") or {}).get("url")
+            if video:
+                quote += f"\n\n[Original video demo]({video})"
+            return block["inlineLinkText"], quote
+        if kind == "historyVideoBlock":
+            video = block["video"]
+            url = video.get("embedUrl") or video.get("url")
+            if not url:
+                raise ValueError("missing feature video URL")
+            preview = video.get("thumbnail")
+            result = image(preview, preview["description"]) + "\n\n" if preview else ""
+            return block["videoLinkText"], result + f"[Original video]({url})"
+        raise ValueError("unknown historical feature block")
+
+    result = []
+    for chapter in data["chapters"]:
+        result.append("## " + chapter["title"])
+        paragraph, assets = "", []
+        def flush():
+            nonlocal paragraph, assets
+            if paragraph.strip():
+                result.append(paragraph.strip())
+            result.extend(assets)
+            paragraph, assets = "", []
+        blocks = chapter["content"]
+        for i, block in enumerate(blocks):
+            kind = block["_type"]
+            if kind == "block":
+                value = text(block)
+                if block["style"] == "h4":
+                    flush()
+                    name, _, role = value.partition("\n")
+                    result.append("### " + name.strip() + ("\n\n" + role.strip() if role.strip() else ""))
+                elif block["style"] == "normal":
+                    paragraph += value
+                else:
+                    raise ValueError("unknown feature paragraph style")
+            else:
+                label, asset = media(block)
+                paragraph += label
+                assets.append(asset)
+            # Media links split an authored sentence into multiple CMS nodes.
+            # Keep fragments together; never merge unrelated paragraphs.
+            next_block = blocks[i + 1] if i + 1 < len(blocks) else None
+            if not next_block or (next_block["_type"] == "block" and
+                                  (kind == "block" or next_block.get("style") != "normal")):
+                flush()
+    footer = (data.get("footer") or {}).get("bodyText")
+    if footer:
+        result.append(footer)
+    return "\n\n".join(result).strip()
+
+
+def _anthropic_history_article(html: str) -> dict:
+    failed = {"title": "", "byline": "", "date": "", "date_aliases": (), "markdown": "", "reason": "scaffold"}
+    flight = _next_flight_text(html)
+    matches = list(re.finditer(r'\{"_id":"featureClaudeCodeHistory","_type":"featureClaudeCodeHistory"', flight))
+    try:
+        # Flight may also contain a lightweight reference to this CMS record.
+        # Only the complete chapter payload can be the article.
+        candidates = [json.JSONDecoder().raw_decode(flight[m.start():])[0] for m in matches]
+        candidates = [d for d in candidates if "hero" in d and "chapters" in d]
+        if len(candidates) != 1:
+            return failed
+        data = candidates[0]
+        title = data["hero"]["title"]
+        if title != "The Making of Claude Code" or not data["chapters"] or not all(c["content"] for c in data["chapters"]):
+            return failed
+        markdown = _anthropic_history_markdown(data)
+    except (ValueError, TypeError, KeyError, AttributeError):
+        return failed
+    return {"title": title, "byline": "Anthropic", "date": "", "date_aliases": (), "markdown": markdown, "reason": ""}
+
+
+def _restore_jina_single_tab_bar_tables(article):
+    """Use full source-declared accessible bar values, not the active readout."""
+    def has(n, name):
+        return isinstance(n, _Node) and name in (n.attrs.get("class") or "").split()
+    for figure in _iter_nodes(article):
+        if (figure.tag != "figure" or figure.attrs.get("data-fig-plate") != "1"
+                or figure.attrs.get("data-fig-kind") != "chart" or not has(figure, "fig-plate--rebuilt")):
+            continue
+        hosts = [n for n in _iter_nodes(figure) if has(n, "fig-chart--bars") and n.attrs.get("role") == "figure"]
+        if len(hosts) != 1:
+            continue
+        host = hosts[0]
+        tabs = [n for n in _iter_nodes(host) if n.tag == "button" and has(n, "fig-chart__tab") and n.attrs.get("role") == "tab"]
+        row_groups = [n for n in _iter_nodes(host) if has(n, "fig-chart__rows")]
+        if len(tabs) != 1 or tabs[0].attrs.get("aria-selected") != "true" or len(row_groups) != 1:
+            continue
+        rows = [n for n in row_groups[0].children if not (isinstance(n, str) and not n.strip())]
+        if not 2 <= len(rows) <= 100 or any(not isinstance(n, _Node) or n.tag != "button" or not has(n, "fig-chart__row") for n in rows):
+            continue
+        values = [re.fullmatch(r"([^:\n]+): ([+-]?\d+(?:\.\d+)?) ([A-Za-z%]+)", n.attrs.get("aria-label", "")) for n in rows]
+        if any(v is None for v in values):
+            continue
+        data = [v.groups() for v in values]
+        units = {v[2] for v in data}
+        if len(units) != 1 or len({v[0] for v in data}) != len(data):
+            continue
+        names = [n for n in _iter_nodes(host) if has(n, "fig-chart__readout-name")]
+        readouts = [n for n in _iter_nodes(host) if has(n, "fig-chart__readout-values")]
+        if len(names) != 1 or len(readouts) != 1 or not any((_text_of(names[0]).strip(), _text_of(readouts[0]).strip()) == (name, value + " " + unit) for name, value, unit in data):
+            continue
+        unit = next(iter(units))
+        label = "Latency" if "latency" in (figure.attrs.get("aria-label") or "").lower() and unit in {"s", "ms"} else "Value"
+        table = _Node("table")
+        for i, row in enumerate([("Model", f"{label} ({unit})"), *((name, value) for name, value, _ in data)]):
+            tr = _Node("tr")
+            for value in row:
+                td = _Node("th" if i == 0 else "td")
+                td.children = [value]
+                tr.children.append(td)
+            table.children.append(tr)
+        # Keep the original image/caption siblings and remove only the
+        # interactive readout whose first value otherwise duplicates data.
+        note = _Node("p")
+        note.children = [(host.attrs.get("aria-label") or "").strip()]
+        host.children = [table, note] if note.children[0] else [table]
+
+
 def extract_article_markdown(html: str, base_url: str) -> dict:
     """返回 {title, byline, date, markdown, reason}。reason="" 表示成功。"""
     html = html or ""
+    page = urlsplit(base_url)
+    if page.hostname in {"www.anthropic.com", "anthropic.com"} and page.path.rstrip("/") == "/features/making-of-claude-code":
+        return _anthropic_history_article(html)
     tree = _TreeBuilder()
     try:
         tree.feed(html)
@@ -5230,7 +6727,66 @@ def extract_article_markdown(html: str, base_url: str) -> dict:
         pass
     root = tree.root
     _absolutize(root, base_url)
+    # Cloudflare's Astro feedback component sits at the end of the main
+    # document, after the final changelog entry. Drop the verified widget,
+    # not the same phrase if it occurs in authored text.
+    if page.hostname == "developers.cloudflare.com":
+        for node in _iter_nodes(root):
+            if (node.tag == "astro-island" and re.fullmatch(r"/_astro/FeedbackPrompt\.[A-Za-z0-9_-]+\.js", node.attrs.get("component-url", ""))
+                    and any(n.attrs.get("id") == "feedback-form-content" for n in _iter_nodes(node))):
+                node.skip = True
+    # Pure carousel pagination is an interaction control, not an authored
+    # numerical datum. Require the explicit accessible control group and
+    # its numeric-only contents; ordinary ratios and unique slides stay.
+    for node in _iter_nodes(root):
+        if (node.attrs.get("role") == "group" and node.attrs.get("aria-label", "").lower() == "carousel controls"
+                and "carousel-controls" in node.attrs.get("class", "")
+                and re.fullmatch(r"\s*\d+\s*/\s*\d+\s*", _text_of(node))):
+            node.skip = True
+    # Some authored features render a decorative drop cap and a matching
+    # screen-reader initial. Drop only the proven duplicate, not hidden text
+    # in general (a hidden carousel slide may contain unique content).
+    for node in _iter_nodes(root):
+        if node.tag != "p":
+            continue
+        parts = [c for c in node.children if not isinstance(c, str) or c.strip()]
+        if len(parts) >= 2 and all(isinstance(c, _Node) and c.tag == "span" for c in parts[:2]):
+            first, accessible = parts[:2]
+            if (first.attrs.get("aria-hidden") == "true"
+                    and any(c.endswith(("_dropCap", "__dropCap")) for c in first.attrs.get("class", "").split())
+                    and any(c.endswith(("_srOnly", "__srOnly")) for c in accessible.attrs.get("class", "").split())
+                    and len(_text_of(first).strip()) == 1
+                    and _text_of(first).strip() == _text_of(accessible).strip()):
+                first.skip = True
+    # In stylized headings, word-spans may contain no inter-word whitespace.
+    # Restore it only if the complete visible title agrees with both title
+    # metadata fields after removing whitespace, without guessing any words.
+    headings = [n for n in _iter_nodes(root) if n.tag == "h1" and not n.skip]
+    titles = {key: {n.attrs.get("content", "").strip() for n in _iter_nodes(root)
+                    if n.tag == "meta" and (n.attrs.get("property") or n.attrs.get("name")) == key}
+              for key in ("og:title", "twitter:title")}
+    if (len(headings) == 1 and len(tree.h1_parts) == 1 and len(titles["og:title"]) == 1
+            and titles["og:title"] == titles["twitter:title"]):
+        heading = headings[0]
+        metadata_title = next(iter(titles["og:title"]))
+        visible_title = _text_of(heading).strip()
+        compact = lambda value: re.sub(r"\s+", "", value).casefold()
+        if (metadata_title and re.search(r"\s", metadata_title) and not re.search(r"\s", visible_title)
+                and compact(visible_title) == compact(metadata_title)
+                and len(heading.children) > 1 and all(isinstance(c, _Node) and c.tag == "span" for c in heading.children)):
+            heading.children = [metadata_title]
+            tree.h1_parts[0] = [metadata_title]
     page = urlsplit(base_url)
+    if page.hostname in {"www.anthropic.com", "anthropic.com"}:
+        _anthropic_chart_tables(root, html)
+        for node in _iter_nodes(root):
+            classes = node.attrs.get("class", "").split()
+            if node.attrs.get("aria-hidden") == "true" and any(c.endswith("_count") for c in classes) and re.fullmatch(r"\s*\d+\s*/\s*\d+\s*", _text_of(node)):
+                node.skip = True
+            elif any(isinstance(c, _Node) and c.attrs.get("role") == "tablist" for c in node.children):
+                for child in node.children:
+                    if isinstance(child, _Node) and child.attrs.get("aria-hidden") == "true" and any(c.endswith("_measure") for c in child.attrs.get("class", "").split()):
+                        child.skip = True
     if page.hostname == "fireworks.ai" and page.path.startswith(("/blog/", "/customers/", "/research/")):
         _fireworks_article_widgets(root, html)
     # xAI news now redirects to the publisher's SpaceX Super Intelligence
@@ -5477,6 +7033,12 @@ def extract_article_markdown(html: str, base_url: str) -> dict:
     if page.hostname in {"www.anthropic.com", "anthropic.com"} and page.path.startswith("/features/"):
         _anthropic_feature_hero(root)
     title, byline, date, date_aliases = _extract_meta(root, tree, base_url)
+    if page.hostname in {"www.anthropic.com", "anthropic.com"}:
+        # The launch metadata rail is genuine evidence for publication date;
+        # hide it from article prose only after extracting that evidence.
+        for node in _iter_nodes(root):
+            if node.attrs.get("data-launch-metadata") == "true":
+                node.skip = True
     if page.hostname == "about.fb.com" and page.path.startswith("/news/"):
         for node in _iter_nodes(root):
             if node.tag == "div" and "post-date" in (node.attrs.get("class") or "").split():
@@ -5527,6 +7089,136 @@ def extract_article_markdown(html: str, base_url: str) -> dict:
     if not date and (groq_date := _groq_blog_date(root, page)):
         date, date_aliases = groq_date, (groq_date,)
     main = _find_main(root)
+    if page.hostname == "huggingface.co" and page.path.startswith("/blog/"):
+        # Current published blog layout keeps page navigation, publication
+        # metadata and author byline as siblings of the authored rich text.
+        # Select the exact uniquely scoped body, not the whole prose wrapper.
+        wrappers = [n for n in _iter_nodes(root) if n.tag == "div" and not n.skip
+                    and {"blog-content", "copiable-code-container"} <= set(n.attrs.get("class", "").split())]
+        if len(wrappers) == 1:
+            wrapper = wrappers[0]
+            headings = [c for c in wrapper.children if isinstance(c, _Node) and c.tag == "h1" and not c.skip]
+            authored = [c for c in wrapper.children if isinstance(c, _Node) and c.tag == "div" and not c.skip
+                        and {"relative", "overflow-clip", "[&>:last-child]:mb-0"} <= set(c.attrs.get("class", "").split())]
+            if len(headings) == len(authored) == 1 and _subtree_text_len(authored[0]) >= _MIN_BODY_CHARS:
+                main = authored[0]
+                _hf_repair_setext_metadata_fence(main)
+    mistral_notice = mistral_report = None
+    if page.hostname in {"mistral.ai", "www.mistral.ai"} and re.match(r"/(?:[a-z]{2}/)?news/", page.path):
+        # The article hero and sticky progress footer surround the unique
+        # authored section. Use the actual DOM boundary, not text matches
+        # (e.g. “Share this post” might be legitimate authored prose).
+        articles = [n for n in _iter_nodes(root) if n.tag == "article" and not n.skip
+                    and n.attrs.get("id") == "blogpost"]
+        if len(articles) == 1:
+            article = articles[0]
+            headers = [c for c in article.children if isinstance(c, _Node) and not c.skip and
+                       (c.tag in {"section", "mistral-section-hero-studio-2"} or re.fullmatch(r"mistral-block-hero-post-[a-z0-9-]+", c.tag))]
+            authored = [n for c in article.children if isinstance(c, _Node) and not c.skip and c.tag == "div"
+                        for n in _iter_nodes(c) if n.tag == "section" and not n.skip
+                        and set(n.attrs.get("class", "").split()) == {"relative", "w-full"}]
+            if len(headers) == len(authored) == 1 and _subtree_text_len(authored[0]) >= _STUB_BODY_CHARS:
+                main = authored[0]
+                _mistral_restore_list_structure(main)
+                _mistral_theme_assets(main)
+                # Verified product-status notices outside the authored body
+                # are valuable, unlike navigation widgets. Keep them clearly
+                # separated from the historical publication text.
+                body_nodes = {id(n) for n in _iter_nodes(main)}
+                notices = [n for n in _iter_nodes(article) if n.tag == "div" and not n.skip
+                           and id(n) not in body_nodes and "payload-richtext" in n.attrs.get("class", "").split()
+                           and _text_of(n).strip().startswith("Heads up:")
+                           and any(c.tag == "strong" and _text_of(c).strip().startswith("Heads up:") for c in _iter_nodes(n))]
+                if len(notices) == 1:
+                    mistral_notice = notices[0]
+                # A research article may include its own technical paper in
+                # the sidebar. Retain the actual paper reference, not a CTA
+                # duplicate or an unrelated recommendation.
+                reports = []
+                for node in _iter_nodes(article):
+                    if node.tag != "div" or node.skip or id(node) in body_nodes or node.attrs.get("class") != "p-4":
+                        continue
+                    parts = [c for c in node.children if isinstance(c, _Node) and not c.skip]
+                    if (len(parts) == 2 and parts[0].tag == "h2" and _text_of(parts[0]).strip() == "Technical Report"
+                            and parts[1].tag == "div" and "prose" in parts[1].attrs.get("class", "").split()):
+                        links = [c for c in _iter_nodes(parts[1]) if c.tag == "a" and not c.skip]
+                        if len(links) == 1 and re.fullmatch(r"https://arxiv\.org/abs/[0-9.]+(?:v[0-9]+)?", links[0].attrs.get("href", "")):
+                            reports.append(node)
+                if len(reports) == 1:
+                    mistral_report = reports[0]
+                # The date and author share the hero's explicit text field
+                # style; never infer a date from an unrelated body paragraph.
+                meta = [_text_of(n).strip() for n in _iter_nodes(headers[0]) if n.tag == "p"
+                        and set(n.attrs.get("class", "").split()) == {"text-body-small", "text-current"}]
+                days = [day for value in meta if (day := _publication_day(value, display=True))]
+                # The uniquely scoped visible publication date is authoritative
+                # for this news template; legacy JSON-LD can contain a stale date.
+                if len(days) == 1:
+                    date, date_aliases = days[0], (days[0],)
+                authors = [value[3:].strip() for value in meta if value.startswith("By ") and value[3:].strip()]
+                if len(authors) == 1 and not byline:
+                    byline = authors[0]
+    if page.hostname == "aws.amazon.com" and page.path.startswith("/blogs/"):
+        # The category heading is outside the unique TechArticle wrapper.
+        articles = [n for n in _iter_nodes(root) if n.tag == "article" and not n.skip
+                    and n.attrs.get("typeof") == "TechArticle" and "blog-post" in n.attrs.get("class", "").split()]
+        if len(articles) == 1:
+            article = articles[0]
+            sections = [n for n in article.children if isinstance(n, _Node) and n.tag == "section"
+                        and "blog-post-content" in n.attrs.get("class", "").split() and not n.skip]
+            if len(sections) == 1:
+                main = article
+                # A WordPress centered illustration at the end of a prose
+                # paragraph is a block figure, not an inline word or icon.
+                # Keep the exact image attributes and source, not a guessed caption.
+                for parent in [sections[0], *list(_iter_nodes(sections[0]))]:
+                    children = []
+                    for child in parent.children:
+                        if isinstance(child, _Node) and child.tag == "p" and not child.skip:
+                            parts = [c for c in child.children if not isinstance(c, str) or c.strip()]
+                            if len(parts) > 1 and isinstance(parts[-1], _Node) and parts[-1].tag == "img":
+                                img = parts[-1]
+                                classes = img.attrs.get("class", "").split()
+                                if ("aligncenter" in classes and any(re.fullmatch(r"wp-image-[0-9]+", c) for c in classes)
+                                        and img.attrs.get("src") and _text_of(child).strip()):
+                                    child.children.remove(img)
+                                    children.extend([child, img])
+                                    continue
+                        children.append(child)
+                    parent.children = children
+                # Some WordPress articles keep the author heading and card
+                # footer together inside an mceTemp wrapper, rather than
+                # directly in the article section. Match that observed layout
+                # only when the author heading directly precedes the footer.
+                author_footers = [n for n in sections[0].children
+                                  if isinstance(n, _Node) and n.tag == "footer"]
+                for wrapper in _iter_nodes(sections[0]):
+                    if (wrapper.tag != "div" or wrapper.skip
+                            or "mceTemp" not in wrapper.attrs.get("class", "").split()):
+                        continue
+                    blocks = [n for n in wrapper.children if isinstance(n, _Node)]
+                    for heading, footer in zip(blocks, blocks[1:]):
+                        if (heading.tag == "h2" and not heading.skip
+                                and _text_of(heading).strip().casefold() in {"about the authors", "about the author"}
+                                and footer.tag == "footer"):
+                            author_footers.append(footer)
+                for footer in author_footers:
+                    cards = [n for n in footer.children if isinstance(n, _Node)]
+                    if not cards or not all(n.tag == "div" and "blog-author-box" in n.attrs.get("class", "").split() for n in cards):
+                        continue
+                    names = []
+                    for card in cards:
+                        headings = [n for n in card.children if isinstance(n, _Node) and n.tag == "h3"]
+                        if len(headings) != 1 or not (name := _text_of(headings[0], include_skip=True).strip()):
+                            break
+                        names.append(name)
+                    if len(names) == len(cards):
+                        items = []
+                        for name in names:
+                            item = _Node("li")
+                            item.children = [name]
+                            items.append(item)
+                        footer.tag, footer.attrs, footer.children, footer.skip = "ul", {}, items, False
     if page.hostname in {"grok.com", "x.ai", "spacexsi.com", "www.grok.com", "www.x.ai", "www.spacexsi.com"} and page.path.startswith("/news/"):
         # The visible headline, not the site-brand suffix of the SEO title.
         if len(tree.h1_parts) == 1 and (headline := "".join(tree.h1_parts[0]).strip()):
@@ -5557,6 +7249,7 @@ def extract_article_markdown(html: str, base_url: str) -> dict:
                     and not ch.skip and "gh-content" in (ch.attrs.get("class") or "").split()]
         if len(authored) == 1:
             main = authored[0]
+            _restore_jina_single_tab_bar_tables(main)
             # The headline's dedicated capture excludes decorative SVG text.
             if len(tree.h1_parts) == 1 and (headline := "".join(tree.h1_parts[0]).strip()):
                 title = headline
@@ -5569,6 +7262,28 @@ def extract_article_markdown(html: str, base_url: str) -> dict:
     # visible article headline. Only use the unique authored article wrapper
     # and captured H1; unmarked time belongs to that same headline header.
     if page.hostname in {"www.minimax.cn", "minimax.cn"} and page.path.startswith(("/blog/", "/news/")):
+        # Older news templates put the same headline in the hero and HTML
+        # body. Remove only the uniquely matched duplicate and its own
+        # publication-date label; actual API/product hyperlinks and cover stay.
+        if page.path.startswith("/news/") and len(tree.h1_parts) == 1:
+            containers = [n for n in _iter_nodes(root) if n.tag == "main" and not n.skip]
+            if len(containers) == 1:
+                candidate = containers[0]
+                sections = [n for n in candidate.children if isinstance(n, _Node) and n.tag == "div" and not n.skip]
+                hero = [n for n in sections if any(isinstance(c, _Node) and c.tag == "h1" and not c.skip for c in n.children)]
+                prose = [n for n in sections if {"text-brand-1", "m-0", "p-0", "lg:w-[768px]"} <= set((n.attrs.get("class") or "").split())]
+                if len(hero) == len(prose) == 1 and hero[0] is not prose[0]:
+                    headlines = [n for n in hero[0].children if isinstance(n, _Node) and n.tag == "h1" and not n.skip]
+                    levels = [n for n in _iter_nodes(prose[0]) if n.tag == "h2" and not n.skip]
+                    dates = [n for n in hero[0].children if isinstance(n, _Node) and n.tag in {"div", "time", "p"} and _publication_day(_text_of(n))]
+                    normalize = lambda t: re.sub(r'[“”"\s]', '', t)
+                    if len(headlines) == 1 and levels and len(dates) == 1 and normalize(_text_of(headlines[0])) == normalize(_text_of(levels[0])):
+                        day = _publication_day(_text_of(dates[0]))
+                        if not date or date == day:
+                            title = _text_of(headlines[0]).strip()
+                            date, date_aliases = day, (day,)
+                            headlines[0].skip = dates[0].skip = True
+                            main = candidate
         authored = [n for n in _iter_nodes(root) if n.tag == "div" and not n.skip and
                     any(c.startswith("ArticleBlocks_body__") for c in n.attrs.get("class", "").split())]
         if len(authored) == 1 and len(tree.h1_parts) == 1:
@@ -5668,7 +7383,7 @@ def extract_article_markdown(html: str, base_url: str) -> dict:
             main = longcat_body
             if not date and hero_day:
                 date, date_aliases = hero_day, (hero_day,)
-    if page.hostname == "claude.com" and page.path.startswith("/resources/articles/"):
+    if page.hostname == "claude.com" and page.path.startswith(("/resources/articles/", "/blog/")):
         if (content := _claude_article_content(root)) is not None:
             main = content
     elif page.hostname in {"www.anthropic.com", "anthropic.com"} and page.path.startswith(("/news/", "/research/")):
@@ -5745,6 +7460,8 @@ def extract_article_markdown(html: str, base_url: str) -> dict:
         _grok_news_video_cards(main, html, base_url)
         block_render = lambda n: _grok_news_widget(n, html)
         table_inline = _grok_benchmark_shot
+    elif page.hostname in {"mistral.ai", "www.mistral.ai"} and re.match(r"/(?:[a-z]{2}/)?news/", page.path):
+        block_render = lambda n: _mistral_chart_figure(n) or _mistral_speech_demo(n) or _mistral_video_reference(n) or _mistral_code_widget(n)
     elif page.hostname in {"www.modular.com", "modular.com"} and page.path.startswith("/blog/"):
         block_render = _modular_code_widget
     if mimo_content is not None:
@@ -5762,6 +7479,18 @@ def extract_article_markdown(html: str, base_url: str) -> dict:
         _cerebras_series_links(main)
         block_render = lambda n: _cerebras_interactive_figure(n, base_url)
     _blocks(main, blocks, block_render=block_render, table_inline=table_inline)
+    if mistral_report is not None:
+        report_blocks = []
+        _blocks(mistral_report, report_blocks)
+        if report_blocks:
+            blocks.extend(report_blocks)
+    if mistral_notice is not None:
+        notice_blocks = []
+        _blocks(mistral_notice, notice_blocks)
+        if notice_blocks:
+            notice = "\n\n".join(notice_blocks)
+            blocks.insert(0, "> **Publisher notice (current page):**\n>\n" +
+                          "\n".join("> " + line if line.strip() else ">" for line in notice.splitlines()))
     if page.hostname in {"grok.com", "x.ai", "spacexsi.com", "www.grok.com", "www.x.ai", "www.spacexsi.com"} and page.path.startswith("/news/"):
         deck = _grok_news_deck(root)
         if deck and all(" ".join(b.split()) != " ".join(deck.split()) for b in blocks[:3]):
@@ -5831,6 +7560,10 @@ def extract_article_markdown(html: str, base_url: str) -> dict:
     if footnotes:
         blocks.extend(["## References", *footnotes])
     markdown = "\n\n".join(blocks).strip()
+    if page.hostname == "huggingface.co" and page.path.startswith("/blog/"):
+        # Keep the code example but do not republish token-shaped literal credentials.
+        markdown = re.sub(r"(\bhf_token\s*=\s*[\"'])(hf_[A-Za-z0-9]{20,})(?=[\"'])",
+                          r"\1<YOUR_HF_TOKEN>", markdown)
     if page.hostname in {"www.kimi.com", "kimi.com", "www.kimi.ai"} and re.fullmatch(r"/(?:en/)?blog/kimi-vendor-verifier/?", page.path):
         markdown = _kimi_kvv_tabs(markdown, _next_flight_text(html))
     if page.hostname in {"www.kimi.com", "kimi.com", "www.kimi.ai"} and re.match(r"/(?:en/)?blog/", page.path):
@@ -5843,7 +7576,7 @@ def extract_article_markdown(html: str, base_url: str) -> dict:
         if demos := _kimi_iframe_tabs_markdown(flight, markdown):
             markdown += "\n\n" + demos
     if (not date and page.hostname == "mimo.mi.com"
-            and page.path.startswith("/docs/zh-CN/news/latest/")):
+            and page.path.startswith(("/docs/zh-CN/news/latest/", "/docs/zh-CN/news/previous-news/"))):
         # Chinese press-release template: title, optional bold subtitle,
         # then an explicit leading announcement dateline. A later event date
         # or a date in a heading is not a publication date.
@@ -5853,6 +7586,14 @@ def extract_article_markdown(html: str, base_url: str) -> dict:
         if m := re.match(r"^\*\*(20\d{2})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日[，,]\*\*[^\n]{0,150}宣布", prose):
             y, month, day = (int(x) for x in m.groups())
             date = _publication_day(f"{y:04d}-{month:02d}-{day:02d}")
+    if not date and mimo_content is not None and len(blocks) >= 2:
+        # Signed platform announcements end with their issuance date, unlike
+        # earlier billing/start/end dates, which only describe events.
+        signature, issued = (b.strip().strip("*").strip() for b in blocks[-2:])
+        if signature == "—— Xiaomi MiMo API 开放平台团队":
+            if m := re.fullmatch(r"(20\d{2})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日", issued):
+                y, month, day = (int(x) for x in m.groups())
+                date = _publication_day(f"{y:04d}-{month:02d}-{day:02d}")
     if page.hostname == "cohere.com" and page.path.startswith("/blog/"):
         from ops.cohere_archive_cards import compact_footer
         if footer := compact_footer(markdown, lang="en"):
@@ -5993,6 +7734,9 @@ def _body_text_for_lang(md: str) -> str:
     lines = md.split("\n")
     fenced, _ = _fence_mask(lines)
     prose = "\n".join(line for i, line in enumerate(lines) if i not in fenced)
+    # Base64 image payloads are encoded bytes, not natural-language text.
+    # Keep the alt text so genuine untranslated labels remain visible to QC.
+    prose = re.sub(r"(!\[[^\]\n]*\])\(data:image/[A-Za-z0-9.+-]+;base64,[A-Za-z0-9+/=]+\)", r"\1", prose)
     return re.sub(r"https?://\S+", " ", prose)
 
 
@@ -7127,6 +8871,21 @@ def fetch_bodies(root: Path, rows: list, bodies: dict, *, fetch: Callable,
             break
         attempted += 1
         html, ok, _status, final = fetch(url)
+        # AWS WordPress can double-escape a percent-encoded slug while adding
+        # its terminal slash. Retry only that observed redirect, not a guessed slug.
+        requested = urlsplit(url)
+        redirected = urlsplit(final or url)
+        if (not ok and _status == 404 and requested.hostname == redirected.hostname == "aws.amazon.com"
+                and requested.path.startswith("/blogs/") and not requested.path.endswith("/")
+                and not requested.query and not requested.fragment
+                and re.search(r"%[0-9a-fA-F]{2}", requested.path)
+                and redirected.path == requested.path.replace("%", "%25") + "/"):
+            retry = urlunsplit(requested._replace(path=requested.path + "/"))
+            candidate, candidate_ok, candidate_status, candidate_final = fetch(retry)
+            recovered = urlsplit(candidate_final or retry)
+            if (candidate_ok and recovered.hostname == requested.hostname
+                    and recovered.path.rstrip("/") == requested.path and not recovered.query):
+                html, ok, _status, final = candidate, candidate_ok, candidate_status, candidate_final
         ex = extract_article_markdown(html or "", final or url)
         # 页面拿到了（200、大量 HTML）却**抽不出正文**时，用 `refetch` 再渲染一次。
         # 这类页面是前端渲染的：requests 拿到的是壳，readability 自然什么都读不到 ——
@@ -7590,6 +9349,43 @@ def _qc_shared_author_prose(en: str, zh: str) -> tuple[str,str]:
     return en,zh
 
 
+def _qc_shared_untranslated_prose(en: str, zh: str) -> int:
+    """Count substantial source paragraphs copied verbatim outside protected examples.
+
+    This is an advisory signal, not a language classifier. A copied source
+    quotation may be intentional; do not block on one short line or on names,
+    URLs, inline/fenced code, image captions, blockquotes, or table data.
+    """
+    def candidates(body: str) -> Counter:
+        result = Counter()
+        for line in _qc_without_code(body).splitlines():
+            line = line.strip()
+            if not line or line.startswith(("|", ">", "#", "`", "~")):
+                continue
+            unformatted = line.lstrip(" *-")
+            # Preserve explicitly quoted examples, bibliographic entries,
+            # lists of names, and literal/formula fragments outside fences.
+            if re.match(r'^(?:[“"]|\{\s*[“"]|\[\d+\]\s*:)', unformatted):
+                continue
+            if re.search(r"\\(?:frac|text|mathbf|mathcal|theta|mathrm|left|right|sum|prod|overline)\b", line):
+                continue
+            if (line.count(",") >= 2 and re.search(
+                    r"(?i)\barxiv:\s*\d|https?://arxiv\.org/|https?://doi\.org/", line)):
+                continue
+            if line.count(",") >= 5 and not re.search(r"[.!?;:]\s*$", line):
+                continue
+            if unformatted.startswith(("cmd**:", "cmd:")):
+                continue
+            prose = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", line)
+            prose = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", prose)
+            prose = re.sub(r"`+[^`]*`+|https?://\S+", "", prose)
+            if (not _CJK.search(prose) and len(_LATIN.findall(prose)) >= 110
+                    and len(re.findall(r"\b[A-Za-z]{2,}\b", prose)) >= 18):
+                result[line] += 1
+        return result
+    return sum((candidates(en) & candidates(zh)).values())
+
+
 def translation_qc_pair(root: Path, zh_rel: str, *,
                         links_advisory: bool = False, indexed_titles: dict | None = None) -> dict:
     """检查一篇中文译文与同名 `.en.md` 的机械不变量；只读，不写任何文件。"""
@@ -7627,6 +9423,9 @@ def translation_qc_pair(root: Path, zh_rel: str, *,
                 hard.append("整篇英文正文原样复制，未见中文译文")
             elif cjk / max(letters, 1) < ZH_SOURCE_RATIO or len(target) < len(source) * 0.2:
                 warn.append(f"请复核译文覆盖：汉字 {cjk}/{letters}，正文长度 {len(source)}→{len(target)}")
+        copied = _qc_shared_untranslated_prose(source_prose, target_prose)
+        if copied >= 2:
+            warn.append(f"请复核 {copied} 段疑似原样复制的英文正文（排除代码、表格和明确引用）")
     if zh.count("\ufffd") > en.count("\ufffd"):
         hard.append(f"含 {zh.count(chr(0xfffd))} 个替换字符 U+FFFD")
 

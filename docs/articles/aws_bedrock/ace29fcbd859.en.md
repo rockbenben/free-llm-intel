@@ -5,12 +5,11 @@ original_title: Four Amazon Bedrock inference choices that affect cost
 url: https://aws.amazon.com/blogs/machine-learning/four-amazon-bedrock-inference-choices-that-affect-cost
 date: 2026-11-12
 lang: en
-captured: 2026-11-13
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 53728f39cc79
+body_sha: ab106e51f0db
 ---
-
 
 # Four Amazon Bedrock inference choices that affect cost
 
@@ -158,3 +157,6 @@ Use these resources to evaluate the choices for your workload:
 - Related samples and posts: [Invoke Bedrock model for code generation](https://github.com/aws-samples/amazon-bedrock-samples/blob/main/genai-use-cases/text-generation/how_to_work_with_code_generation_w_bedrock.ipynb) and [Build long-horizon agents with Grok 4.7 on Amazon Bedrock](https://aws.amazon.com/blogs/machine-learning/build-long-horizon-agents-with-grok-4-7-on-amazon-bedrock/).
 
 ## About the authors
+
+- Sai Pavan Kasani
+- Aswath Ram Srinivasan

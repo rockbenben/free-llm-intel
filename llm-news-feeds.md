@@ -4,7 +4,7 @@
 
 ## 厂商博客 / 更新动态订阅源
 
-> 由 `crawler_llm_intel.py` 自动整理，最近整理：**2026-12-24 06:20:15**。
+> 由 `crawler_llm_intel.py` 自动整理，最近整理：**2026-12-24 20:10:50**。
 >
 > 各厂商的官方博客、工程文章、更新日志**单独维护在此**，不混入 README 的免费额度情报；
 > 每个厂商下方列出从官方 RSS / 博客页**实际抓取的最新文章**（标题自动汉化、附发布日期与原文链接）。
@@ -27,12 +27,12 @@
 - 页面：[新闻 / 更新](https://www.anthropic.com/news)
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📰 **最新归档文章**（标题汉化，按发布日期排序）：
-  1. [Turn ideas into physical objects with Claude 3D Builds](https://claude.com/resources/articles/claude-3d-builds)（2026-12-21）
+  1. [用 Claude 3D Builds 将创意变成实体物品](https://claude.com/resources/articles/claude-3d-builds)（2026-12-21）
   2. [分享我们目前调整 Claude 的方法](https://www.anthropic.com/research/aligning-claude)（2026-12-21）
   3. [更新 Claude 的宪法](https://www.anthropic.com/news/updating-claudes-constitution)（2026-12-21）
   4. [试行人工智能自我提升速度限制](https://www.anthropic.com/news/piloting-a-speed-limit)（2026-12-21）
   5. [Claude Opus 5.6 和 Claude Sonnet 5.6 简介](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)（2026-12-21）
-  - 📄 完整文章归档（共 203 篇）：[anthropic.md](llm-news/anthropic.md)
+  - 📄 完整文章归档（共 202 篇）：[anthropic.md](llm-news/anthropic.md)
 
 ### OpenAI (openai)
 - 页面：[官方博客](https://openai.com/news/)
@@ -50,7 +50,7 @@
 
 ### Google Gemini (google_gemini)
 - 页面：[变更日志](https://aistudio.google.com/docs/changelog)
-  - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
+  - 🔌 官方未提供 RSS/Atom 订阅源，条目取自官方数据接口
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-google_gemini.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-google_gemini.xml)
 - 📰 **最新归档文章**（标题汉化，按发布日期排序）：
   1. [Gemini Helium（gemini-helium）正式开放使用（GA）：在 Google AI Studio 和 Gemini API（包括 Interactions API…）的免费和付费套餐中发布 Gemini Helium（gemini-helium）](https://aistudio.google.com/docs/changelog#12-18-2026)（2026-12-18）
@@ -58,7 +58,7 @@
   3. [Gemini 4 Argon deprecation: gemini-4-argon is deprecated and is no longer available to select in Google AI Studio. Effective December 15, 2026, API requests to gemini-4-argon from existing projects a…](https://aistudio.google.com/docs/changelog#12-15-2026)（2026-12-15）
   4. [Gemini 4 prompt caching 与定价即将调整（2027 年 1 月 12 日生效）](https://aistudio.google.com/docs/changelog#12-11-2026)（2026-12-11）
   5. [Gemini Transcribe 1 (gemini-transcribe-1)：在 Interactions API 和 generateContent API 上发布 Gemini Transcribe 1，作为 gemini-3.5-transcribe 的直接替代升级，支持长达 8 小时的音频……](https://aistudio.google.com/docs/changelog#12-10-2026)（2026-12-10）
-  - 📄 完整文章归档（共 170 篇）：[google_gemini.md](llm-news/google_gemini.md)
+  - 📄 完整文章归档（共 215 篇）：[google_gemini.md](llm-news/google_gemini.md)
 
 ### DeepSeek (deepseek)
 - 页面：[更新日志](https://api-docs.deepseek.com/zh-cn/updates/)
@@ -111,16 +111,18 @@
   - 📄 完整文章归档（共 11 篇）：[moonshot_kimi.md](llm-news/moonshot_kimi.md)
 
 ### xAI Grok (xai_grok)
-- 页面：[新闻 / 更新](https://x.ai/news)
+- 页面：[新闻 / 更新](https://spacexsi.com/news)
+  - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
+- 页面：[新闻 / 更新](https://grok.com/news)
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-xai_grok.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-xai_grok.xml)
 - 📰 **最新归档文章**（标题汉化，按发布日期排序）：
-  1. [使用 Grok Bot 建立会计团队](https://x.ai/news/grok-bot-accounting)（2026-11-16）
-  2. [推出 Grok Bot 1.0](https://x.ai/news/grok-bot-1-0)（2026-11-11）
-  3. [用 Grok Bot 给每个团队配一位数据科学家](https://x.ai/news/data-bot)（2026-11-02）
-  4. [您的下一个销售团队成员应该是 Grok Bot](https://x.ai/news/grok-bot-sales)（2026-10-27）
-  5. [阅读文章：SpaceX 超级智能合作伙伴网络简介](https://spacexsi.com/news/partnernetworkannouncement)（2026-10-22）
-  - 📄 完整文章归档（共 156 篇）：[xai_grok.md](llm-news/xai_grok.md)
+  1. [让智能体有序协作：一个月内为 Android 完成 6,806 个 PR](https://grok.com/news/how-we-built-grok-android)（2026-12-22）
+  2. [Grok Build 新增 Mac 虚拟机和 Android 模拟器支持](https://grok.com/news/grok-build-adds-mac-vms)（2026-12-17）
+  3. [Grok Build 企业版更新：Windows 虚拟机、自定义 RBAC 等](https://grok.com/news/grok-build-enterprise-updates)（2026-12-16）
+  4. [围绕超级智能重塑软件开发生命周期](https://grok.com/news/reinvent-the-sdlc-around-superintelligence)（2026-12-14）
+  5. [SpaceXSI 获评 IDC MarketScape 智能体编码与软件工程技术领导者](https://grok.com/news/idc-marketscape-leader-agentic-coding-software-engineering-technologies)（2026-12-10）
+  - 📄 完整文章归档（共 129 篇）：[xai_grok.md](llm-news/xai_grok.md)
 
 ### MiniMax (minimax)
 - 页面：[更新日志](https://platform.minimax.cn/docs/release-notes/models)
@@ -169,6 +171,8 @@
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 页面：[更新日志](https://mimo.mi.com/docs/zh-CN/news)
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
+- 页面：[更新日志](https://mimo.mi.com/docs/zh-CN/news/previous-news)
+  - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-xiaomi_mimo.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-xiaomi_mimo.xml)
 - 📰 **最新归档文章**（标题汉化，按发布日期排序）：
   1. [和记电讯香港与小米开展 AI 合作，成为 Xiaomi MiMo 香港首家电信运营商合作伙伴](https://mimo.mi.com/docs/zh-CN/news/latest/hthk)（2026-12-18）
@@ -176,7 +180,7 @@
   3. [新增对公合作协议线上申请能力](https://mimo.mi.com/docs/zh-CN/updates/feature/platform#v2242026-12-08)（2026-12-08）
   4. [TokenPlan 限时支持 UltraSpeed 超高速旗舰推理模型](https://mimo.mi.com/docs/zh-CN/updates/feature/platform#v2232026-11-19)（2026-11-19）
   5. [支持撤销退款](https://mimo.mi.com/docs/zh-CN/updates/feature/platform#v2222026-11-12)（2026-11-12）
-  - 📄 完整文章归档（共 47 篇）：[xiaomi_mimo.md](llm-news/xiaomi_mimo.md)
+  - 📄 完整文章归档（共 56 篇）：[xiaomi_mimo.md](llm-news/xiaomi_mimo.md)
 
 ### 腾讯混元 (tencent_hunyuan)
 - 页面：[研究页](https://hunyuan.tencent.com/research)
@@ -227,7 +231,7 @@
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-cohere.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-cohere.xml)
 - 📰 **最新归档文章**（标题汉化，按发布日期排序）：
-  1. [Cohere 与 Aleph Alpha 完成业务合并，打造全球主权 AI 强国](https://cohere.com/blog/cohere-and-aleph-alpha-complete-business-combination)（2026-12-23）
+  1. [Cohere 与 Aleph Alpha 完成业务合并，打造全球领先的主权 AI 企业](https://cohere.com/blog/cohere-and-aleph-alpha-complete-business-combination)（2026-12-23）
   2. [从 AI 智能体到人的自主性：2027 年值得关注的四大趋势](https://cohere.com/blog/from-ai-agents-to-human-agency)（2026-12-22）
   3. [推出 North Code：为企业管控打造的主权 AI 编码平台](https://cohere.com/blog/introducing-north-code)（2026-12-17）
   4. [AI 如何放大我们独特之处](https://cohere.com/blog/how-ai-amplifies-what-makes-us-unique)（2026-12-17）
@@ -299,7 +303,7 @@
   3. [在 Amazon Bedrock 上构建具有语义缓存的自我纠正文本到 SQL 代理](https://aws.amazon.com/blogs/machine-learning/build-a-self-correcting-text-to-sql-agent-with-semantic-caching-on-amazon-bedrock/)（2026-12-22）
   4. [在 Amazon Bedrock AgentCore 的编码代理中编写 Dogwood 策略](https://aws.amazon.com/blogs/machine-learning/author-dogwood-policies-in-your-coding-agent-for-amazon-bedrock-agentcore/)（2026-12-22）
   5. [SAP 如何使用 Amazon Nova Forge 对 Amazon Nova 进行 ABAP 和专有企业代码的后训练](https://aws.amazon.com/blogs/machine-learning/how-sap-post-trained-amazon-nova-for-abap-and-proprietary-enterprise-code-with-amazon-nova-forge/)（2026-12-22）
-  - 📄 完整文章归档（共 917 篇）：[aws_bedrock.md](llm-news/aws_bedrock.md)
+  - 📄 完整文章归档（共 916 篇）：[aws_bedrock.md](llm-news/aws_bedrock.md)
 
 ### Cerebras Inference (cerebras)
 - 页面：[官方博客](https://www.cerebras.ai/blog)
@@ -375,9 +379,9 @@
 - 📰 **最新归档文章**（标题汉化，按发布日期排序）：
   1. [jina-embeddings-v5.1-omni：保持模型规模，提升图像、音频和视频嵌入表现](https://jina.ai/news/jina-embeddings-v5-1-omni-stronger-image-audio-and-video-embeddings-at-the-same-size/)（2026-12-19）
   2. [jina-decision-v1：在安全性上领先的通用决策模型](https://jina.ai/news/jina-decision-v1-a-general-decision-model-that-leads-on-security/)（2026-12-15）
-  3. [EMNLP 2026 BoF 关于嵌入、重排序和小型 LM 以实现更好的搜索](https://jina.ai/news/emnlp2026-bof-embeddings-rerankers-smalllm-for-better-search/)（2026-10-11）
-  4. [jina-ocr-v1: Faster Document Parsing on Low-Budget GPUs](https://jina.ai/news/jina-ocr-v1-faster-document-parsing-on-low-budget-gpus/)（2026-09-14）
-  5. [jina-reranker-v3.5: Faster Listwise Reranking with Hybrid Attention and Self-Distillation](https://jina.ai/news/jina-reranker-v3-5-faster-listwise-reranking-hybrid-attention-self-distillation/)（2026-08-03）
+  3. [EMNLP 2026 交流会：用嵌入、重排序和小语言模型改进搜索](https://jina.ai/news/emnlp2026-bof-embeddings-rerankers-smalllm-for-better-search/)（2026-10-11）
+  4. [jina-ocr-v1：在低成本 GPU 上实现更快的文档解析](https://jina.ai/news/jina-ocr-v1-faster-document-parsing-on-low-budget-gpus/)（2026-09-14）
+  5. [jina-reranker-v3.5：通过混合注意力和自蒸馏实现更快的列表式重排序](https://jina.ai/news/jina-reranker-v3-5-faster-listwise-reranking-hybrid-attention-self-distillation/)（2026-08-03）
   - 📄 完整文章归档（共 50 篇）：[jina_ai.md](llm-news/jina_ai.md)
 
 ### Poolside (poolside)
@@ -403,7 +407,7 @@
   - 📄 完整文章归档（共 126 篇）：[anyscale.md](llm-news/anyscale.md)
 
 ### InceptionLabs (inception_labs)
-- 页面：[官方博客](https://www.inceptionlabs.ai/blog)
+- 页面：[官方文章索引](https://www.inceptionlabs.ai/sitemap.xml)
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-inception_labs.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-inception_labs.xml)
 - 📰 **最新归档文章**（标题汉化，按发布日期排序）：

@@ -5,11 +5,11 @@ original_title: Terminally online Mistral Vibe.
 url: https://mistral.ai/news/mistral-vibe-2-0
 date: 2026-01-27
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 21cfa311e097
+body_sha: 9f7506acaf0e
 ---
 
 今天，我们发布 Mistral Vibe 2.0——对我们终端原生的编码 agent 的一次重大升级，由最先进的 Devstral 2 模型家族驱动。构建自定义子 agent，先澄清再执行，用斜杠命令加载技能（skills），并配置属于你自己的工作流来契合你的工作方式。
@@ -25,17 +25,27 @@ Mistral Vibe 现已纳入 Le Chat Pro 和 Team 套餐——可按量付费（pay
 - Devstral 2 转为付费 API 访问：在 Mistral Studio 的 Experiment 套餐上仍可免费使用。
 - 企业服务：微调、强化学习与代码现代化。
 
+[在 YouTube 查看原始视频](https://www.youtube.com/watch?v=vgwe2jNPmEo)
+
 ## Vibe 的新功能
 
 Mistral Vibe 已经为你提供终端原生的代码自动化：自然语言命令、多文件编排、智能引用和完整代码库上下文。在 2.0 中，我们加入让你真正驾驭它的控制项。
 
 自定义子 agent：为特定任务构建专门 agent——部署脚本、PR 审查、测试生成——并按需调用。
 
+[在 YouTube 查看原始视频](https://www.youtube.com/watch?v=Nf2y_guxIJM)
+
 多选项澄清：Vibe 先问后做。当意图不明确时，它会给出选项让你选择，而不是瞎猜。
+
+[在 YouTube 查看原始视频](https://www.youtube.com/watch?v=GE0k2rd0jco)
 
 斜杠命令技能：用 / 加载技能——针对部署、lint、生成文档等常见任务的预置工作流。
 
+[在 YouTube 查看原始视频](https://www.youtube.com/watch?v=QnX80VASw48)
+
 统一的 agent 模式：配置组合了工具、权限和行为的自定义模式。无需切换工具即可切换上下文。
+
+[在 YouTube 查看原始视频](https://www.youtube.com/watch?v=-0kJLh9du4c)
 
 Vibe CLI 的 bug 修复与改进现在持续自动发布，无需手动更新。
 
@@ -64,11 +74,11 @@ Experiment 套餐仍提供免费 API 用量——非常适合测试和原型验�
 
 1. 在你的终端中安装 Vibe CLI：
 
-```
+```bash
 curl -LsSf https://mistral.ai/vibe/install.sh | bash
 ```
 
-```
+```bash
 uv tool install mistral-vibe
 ```
 

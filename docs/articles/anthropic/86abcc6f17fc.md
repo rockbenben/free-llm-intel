@@ -5,26 +5,20 @@ original_title: Agentic coding is straining CI. Here’s how we scaled test impa
 url: https://claude.com/blog/agentic-coding-is-straining-ci-heres-how-we-scaled-test-impact-analysis-at-anthropic
 date: 2026-09-14
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: cb4987608a00
+body_sha: b58d39cfb809
 ---
-
-# Agentic 编码正在给 CI 施压。这是我们如何在 Anthropic 扩展测试影响分析
 
 我们的 CI 任务量在 6 个月内增长了 25 倍。在找到一个可持续方案之前，我们对测试选择服务打了三次补丁。
 
-- 类别：[Claude Code](https://claude.com/blog/category/claude-code)、[企业 AI](https://claude.com/blog/category/enterprise-ai)
-- 产品：[Claude Code](https://claude.com/product/claude-code)、[Claude Enterprise](https://claude.com/solutions/enterprise)、[Claude Tag](https://claude.com/product/tag)
-- 日期：2026 年 9 月 14 日
-- 阅读时长：5 分钟
-- 作者：Sachin Malhotra
-
 ## AI 正在演化 CI
 
-Anthropic 的工程师平均每季度提交的代码量，是 2021-2025 年的 [8 倍](https://www.anthropic.com/institute/recursive-self-improvement)。Claude 撰写了[其中 80% 的代码](https://www.anthropic.com/institute/recursive-self-improvement)，并在[审阅和批准 PR 上也扮演重要角色](https://claude.com/blog/how-anthropic-secures-its-ai-native-software-development-lifecycle)。
+Anthropic 的工程师平均每季度提交的代码量，是 2021-2025 年的 [8 倍](https://www.anthropic.com/institute/recursive-self-improvement)。Claude 撰写了[其中 80% 的代码](https://www.anthropic.com/institute/recursive-self-improvement)，并在[审阅和批准 PR 上也扮演重要角色](https://claude.com/resources/articles/how-anthropic-secures-its-ai-native-software-development-lifecycle)。
+
+![](https://assets.claude.com/d9ed8b937d3a3a58b07f5158bc49614e6f260936.png)
 
 写代码不再是要害，而一旦 PR 审阅被加速，CI 就开始感受到压力。
 
@@ -32,7 +26,9 @@ Anthropic 的工程师平均每季度提交的代码量，是 2021-2025 年的 [
 
 这几次威胁到要把我们的测试影响分析服务压垮。为了避免成为下一个瓶颈，我们把整个东西推倒重来、重新想象了这个服务的架构长什么样。但走到那一步是一条颠簸的路，始于三次快速修复，它们分别只维持了 70 天、29 天，然后不到一天。
 
-随着 agent 持续加速代码生成和审阅，扩展 CI 是更多工程团队可能很快会面临的挑战。我预计水平扩展的测试选择架构会成为行业标准，因为运行 agent 的团队会同时造出更多 PR 和更多测试。
+随着 agent 持续加速代码生成和审阅，扩展 CI 是更多工程团队可能很快会面临的挑战。关于合并流程的配套文章，请参阅[Anthropic 如何重新设计源代码管理](https://www.anthropic.com/engineering/redesigning-source-control)。我预计水平扩展的测试选择架构会成为行业标准，因为运行 agent 的团队会同时造出更多 PR 和更多测试。
+
+![](https://assets.claude.com/16c9a571f85e5fb9e323c5b751b325ff664973d3.png)
 
 在本文里，我会讨论我们如何在 Anthropic 扩展测试影响分析服务，以及我吃过的苦头换来的教训：永远为指数曲线做规划。具体的扩展技术——买更大的机器、把进程并行化、或重启服务（是的，这招至今仍出奇地管用）——都很常见，**而它们并不是本文真正要传达的洞见。**
 
@@ -53,7 +49,7 @@ Anthropic 的工程师平均每季度提交的代码量，是 2021-2025 年的 [
 - 一个「监听器（listener）」，记录每一次 CI 运行的测试结果。
 - 一个「选择器（selector）」，读取测试结果历史，并决定哪些测试在哪些打开的 PR 上运行。
 
-这很有效，但当每秒有多个 CI 任务在运行时，监听器就开始越来越落后于 PR 队列。对一个 [AI 原生的 SDLC](https://claude.com/blog/the-ai-native-sdlc-playbook) 而言，一点延迟都可能造成巨大影响。例如，20 分钟的监听器延迟，可能意味着数以万计的测试更新没被应用到选择器上。
+这很有效，但当每秒有多个 CI 任务在运行时，监听器就开始越来越落后于 PR 队列。对一个 [AI 原生的 SDLC](https://claude.com/resources/articles/the-ai-native-sdlc-playbook) 而言，一点延迟都可能造成巨大影响。例如，20 分钟的监听器延迟，可能意味着数以万计的测试更新没被应用到选择器上。
 
 - **如果一个坏变更被合并**，那么一个测试就会开始对所有其他人失败，引发多次不必要的调查。
 - **如果一个依赖开始抖动（flaky）**，那么抖动的红灯就开始阻塞合并。
@@ -69,6 +65,8 @@ Anthropic 的工程师平均每季度提交的代码量，是 2021-2025 年的 [
 
 第一个修复很简单：我们把运行服务的核心数翻倍。我们也知道这会转瞬即逝。
 
+![](https://assets.claude.com/2d86c48166db5529d133483caefba4a58b144850.png)
+
 对话基于真实事件重现。
 
 即使趋势线一目了然，归属却模糊不清。没人愿意再认领一块基础设施。而且 CI 团队有更大的鱼要煎。
@@ -79,6 +77,8 @@ Anthropic 的工程师平均每季度提交的代码量，是 2021-2025 年的 [
 
 这持续了好几个月，而不必反复向它提醒过去的努力或上下文，这很有帮助。Claude 常常主张大改，但我们通常还是定在另一个补丁上。
 
+![](https://assets.claude.com/efc323a9636207ad3921fe8073d999d25151f207.png)
+
 在内部版本 Claude Tag 上的逐字对话，做了一些删减。
 
 二月，CI 任务的指数增长开始再次让这个服务吃力。这次我们决定并行化。
@@ -88,6 +88,8 @@ Anthropic 的工程师平均每季度提交的代码量，是 2021-2025 年的 [
 我们也知道这个修复会转瞬即逝，但我们没料到它只能给我们买 29 天。
 
 ### 补丁 3：每日重启
+
+![](https://assets.claude.com/c7477bb6a3bbf0c94e307a6792b5fb8ea3e19aa9.png)
 
 三月，这个进程在多数工作日午后就达到了内存上限。同样，我们寻找快速修复，但：
 
@@ -106,7 +108,11 @@ Anthropic 的工程师平均每季度提交的代码量，是 2021-2025 年的 [
 
 现在，任何监听器 worker 都能处理任何结果，把它追加到内存存储里的一份日志（journal）中，然后继续，而不在内存里持有任何东西——无状态，因而可水平扩展。一个独立的小型消费者进程每几秒把日志汇总进按测试的历史，而选择器能迅速查找到相关的结果历史。
 
+![](https://assets.claude.com/a3e6f1f6d7c313312c62c7df417de297ae7a3079.png)
+
 这种分布式架构运行起来更贵，但相比一个摇摇欲坠的单例，它扩展和内存分析都容易得多。这个项目单个工程师花了三周。一年前它会接近一个季度。
+
+![](https://assets.claude.com/5e6a25ec5ab4c71131f6395fc8d1eecdb37b00f5.png)
 
 排队、未处理的任务结果事件，每小时峰值。此前：积压多数日子都在形成、并逐周增长。切换并调优之后：持平。
 
@@ -122,10 +128,10 @@ Anthropic 的工程师平均每季度提交的代码量，是 2021-2025 年的 [
 
 我给工程团队的建议是，无论你是自建还是外购，假设你的架构在两个季度内就会处在 25 倍的负载下。「过度设计」这个概念开始略微褪色，或者至少门槛正被抬得高得多。现在你可以在 v0 设计里开始考虑你感知规模的 10-20 倍——只要你的预算允许。
 
-给你的服务装上仪表，让它们充当 Claude 的眼睛和耳朵。它能让 Claude 比我们手动地更好地、更快地爬山式增量修复问题。特别要确保：进来的 CI 任务数量，与出去的数量相等。
+给你的服务装上仪表，让它们充当 Claude 的眼睛和耳朵。它能让 Claude 比人工更快、更有效地[迭代优化并逐步修复问题](https://claude.dev/blog/automating-eval-design-and-hillclimbing/)。特别要确保：进来的 CI 任务数量，与出去的数量相等。
 
 从一开始就把状态留在进程之外。我也会避免把任何关键服务作为单实例运行——除非你能度量它以及任何金丝雀变更。CI 演化得太快，不容用别的方式推进。
 
 ## 更多 CI 资源
 
-我也写过我们[如何用 Claude Tag 加速 CI 值班](https://claude.com/blog/ai-ci-cd-on-call)（beta）。
+我也写过我们[如何用 Claude Tag 加速 CI 值班](https://claude.com/resources/articles/ai-ci-cd-on-call)。

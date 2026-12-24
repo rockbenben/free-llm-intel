@@ -1,31 +1,21 @@
 ---
 vendor: mistral
 title: Mistral OCR
-original_title: 
+original_title:
 url: https://mistral.ai/news/mistral-ocr
 date: 2025-03-06
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 7ffec85df525
+body_sha: f6a4260099af
 ---
 
-# Mistral OCR
-
-March 6, 2025
-
-By Mistral AI Team
-
-
-6 min read
-
-
-
-
-**Heads up: this model is deprecated**
-
-Mistral OCR is no longer maintained and has been replaced by [our latest, more powerful OCR models.](https://mistral.ai/fr/news/ocr-4/)
+> **Publisher notice (current page):**
+>
+> **Heads up: this model is deprecated**
+>
+> Mistral OCR is no longer maintained and has been replaced by [our latest, more powerful OCR models.](https://mistral.ai/news/ocr-4/)
 
 Throughout history, advancements in information abstraction and retrieval have driven human progress. From hieroglyphs to papyri, the printing press to digitization, each leap has made human knowledge more accessible and actionable, fueling further innovation.
 
@@ -39,12 +29,12 @@ We have made Mistral OCR as the default model for document understanding across 
 
 ## Highlights
 
-- State of the art understanding of complex documents
-- Natively multilingual and multimodal
-- Top-tier benchmarks
-- Fastest in its category
-- Doc-as-prompt, structured output
-- Selectively available to self-host for organizations dealing with highly sensitive or classified information
+1. State of the art understanding of complex documents
+2. Natively multilingual and multimodal
+3. Top-tier benchmarks
+4. Fastest in its category
+5. Doc-as-prompt, structured output
+6. Selectively available to self-host for organizations dealing with highly sensitive or classified information
 
 Let’s dive into each.
 
@@ -54,47 +44,49 @@ Mistral OCR excels in understanding complex document elements, including interle
 
 Below is an example of the model extracting text as well as imagery from a given PDF into a markdown file. You can access the notebook [here](https://colab.research.google.com/github/mistralai/cookbook/blob/main/mistral/ocr/structured_ocr.ipynb).
 
+[Watch the original video on YouTube](https://www.youtube.com/watch?v=6lRBm0KnzBI)
+
 Below we have side-by-side comparisons of PDFs and their respective OCR's outputs. Hover the slider to switch between input and output.
 
 Tables + Figures
 
-![3 Exemple](https://mistral.ai/_astro/3aa243eb-f883-4676-b23a-f69f5227375c_Z1NTEaR.webp?dpl=6abbd11780b53c00082eea6f)
+![3 Exemple](https://mistral.ai/_astro/3aa243eb-f883-4676-b23a-f69f5227375c_Z14M29B.webp?dpl=6b2c022f2c22af6148159712)
 
 OCR result
 
-![3 Ocr](https://mistral.ai/_astro/5ec9ef56-c72a-4f6c-bcbc-f2e344909059_2ep0b0.webp?dpl=6abbd11780b53c00082eea6f)
+![3 Ocr](https://mistral.ai/_astro/5ec9ef56-c72a-4f6c-bcbc-f2e344909059_ZMboe2.webp?dpl=6b2c022f2c22af6148159712)
 
 Math
 
-![4 Exemple](https://mistral.ai/_astro/67e873eb-662a-40fd-921e-ed8ea37c20b6_Z7Eglj.webp?dpl=6abbd11780b53c00082eea6f)
+![4 Exemple](https://mistral.ai/_astro/67e873eb-662a-40fd-921e-ed8ea37c20b6_Z1zLJUY.webp?dpl=6b2c022f2c22af6148159712)
 
 OCR result
 
-![4 Ocr](https://mistral.ai/_astro/e594e7b2-41c2-4a7b-90ca-e1886c477eba_ZbeaJL.webp?dpl=6abbd11780b53c00082eea6f)
+![4 Ocr](https://mistral.ai/_astro/e594e7b2-41c2-4a7b-90ca-e1886c477eba_Z1sFOYE.webp?dpl=6b2c022f2c22af6148159712)
 
 Hindi
 
-![5 Exemple](https://mistral.ai/_astro/4c0ea3e0-0128-45ab-a262-cf489b8d1b1c_1kkT4o.webp?dpl=6abbd11780b53c00082eea6f)
+![5 Exemple](https://mistral.ai/_astro/4c0ea3e0-0128-45ab-a262-cf489b8d1b1c_Z2oIcrI.webp?dpl=6b2c022f2c22af6148159712)
 
 OCR result
 
-![Hindi Ocr](https://mistral.ai/_astro/2c871d1b-85e0-45a1-b9b3-053db0320ffa_ukhrk.webp?dpl=6abbd11780b53c00082eea6f)
+![Hindi Ocr](https://mistral.ai/_astro/2c871d1b-85e0-45a1-b9b3-053db0320ffa_Z1WUhOH.webp?dpl=6b2c022f2c22af6148159712)
 
 Document
 
-![6 Exemple](https://mistral.ai/_astro/6a2e2886-1e4e-4bfe-8673-debfff5b0d2b_2okJKV.webp?dpl=6abbd11780b53c00082eea6f)
+![6 Exemple](https://mistral.ai/_astro/6a2e2886-1e4e-4bfe-8673-debfff5b0d2b_Z1VIL1J.webp?dpl=6b2c022f2c22af6148159712)
 
 OCR result
 
-![6 Ocr](https://mistral.ai/_astro/82aba7f9-6a2f-495f-b4b7-d32e9ee4dd75_Z17FLRk.webp?dpl=6abbd11780b53c00082eea6f)
+![6 Ocr](https://mistral.ai/_astro/82aba7f9-6a2f-495f-b4b7-d32e9ee4dd75_QJHA2.webp?dpl=6b2c022f2c22af6148159712)
 
 Arabic
 
-![7 Exemple](https://mistral.ai/_astro/e12333d3-1a58-4650-ae0f-d4ffe595cdfc_Fn8MW.webp?dpl=6abbd11780b53c00082eea6f)
+![7 Exemple](https://mistral.ai/_astro/e12333d3-1a58-4650-ae0f-d4ffe595cdfc_qy63O.webp?dpl=6b2c022f2c22af6148159712)
 
 OCR result
 
-![Arabic OCR](https://mistral.ai/_astro/a51226e5-fcad-4b10-8306-d89df7013a01_Z1hMGqc.webp?dpl=6abbd11780b53c00082eea6f)
+![Arabic OCR](https://mistral.ai/_astro/a51226e5-fcad-4b10-8306-d89df7013a01_Z24KEEf.webp?dpl=6b2c022f2c22af6148159712)
 
 ### Top-tier benchmarks
 

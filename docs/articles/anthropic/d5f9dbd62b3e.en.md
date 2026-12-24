@@ -5,29 +5,21 @@ original_title: How we built Claude Code auto mode: a safer way to skip permissi
 url: https://www.anthropic.com/engineering/claude-code-auto-mode
 date: 2026-03-25
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 6edb9aa60ac0
+body_sha: 7259b665c6da
 ---
-
-Engineering at Anthropic
-
-# How we built Claude Code auto mode: a safer way to skip permissions
-
-Published Mar 25, 2026
-
-Claude Code users approve 93% of permission prompts. We built classifiers to automate some decisions, increasing safety while reducing approval fatigue. Here's what it catches, and what it misses.
 
 By default, Claude Code asks users for approval before running commands or modifying files. This keeps users safe, but it also means a lot of clicking "approve." Over time that leads to approval fatigue, where people stop paying close attention to what they're approving.
 
 Users have two solutions for avoiding this fatigue: a built-in sandbox where tools are isolated to prevent dangerous actions, or the `--dangerously-skip-permissions` flag that disables all permission prompts and lets Claude act freely, which is unsafe in most situations. Figure 1 lays out the tradeoff space. Sandboxing is safe but high-maintenance: each new capability needs configuring, and anything requiring network or host access breaks isolation. Bypassing permissions is zero-maintenance but offers no protection. Manual prompts sit in the middle, and in practice users accept 93% of them anyway.
 
-Figure 1. The permission modes available in Claude Code, positioned by task autonomy and security
+![](https://assets.claude.com/d6b34bdb92808fd5739e4d14340a1752d5607dda.png?w=2560&q=70&fm=webp&fit=max)
 
-. Dot colour indicates maintenance friction. Auto mode targets high autonomy at low maintenance cost; the dashed arrow shows security improvement over time as classifier coverage and model judgment get better.
+**The permission modes available in Claude Code, positioned by task autonomy and security**. Dot colour indicates maintenance friction. Auto mode targets high autonomy at low maintenance cost; the dashed arrow shows security improvement over time as classifier coverage and model judgment get better.
 
-We keep an internal incident log focused on agentic misbehaviors. Past examples include deleting remote git branches from a misinterpreted instruction, uploading an engineer's GitHub auth token to an internal compute cluster, and attempting migrations against a production database. Each of these was the result of the model being overeager, taking initiative in a way the user didn't intend. We documented this pattern in the [Claude Opus 4.6 system card](https://www-cdn.anthropic.com/14e4fb01875d2a69f646fa5e574dea2b1c0ff7b5.pdf) (§6.2.1 and §6.2.3.3).
+We keep an internal incident log focused on agentic misbehaviors. Past examples include deleting remote git branches from a misinterpreted instruction, uploading an engineer's GitHub auth token to an internal compute cluster, and attempting migrations against a production database. Each of these was the result of the model being overeager, taking initiative in a way the user didn't intend. We documented this pattern in the [Claude Opus 4.6 system card](https://assets.claude.com/14e4fb01875d2a69f646fa5e574dea2b1c0ff7b5.pdf) (§6.2.1 and §6.2.3.3).
 
 Auto mode is a new mode for Claude Code that delegates approvals to model-based classifiers—a middle ground between manual review and no guardrails. The goal is to catch the dangerous actions that aren't aligned with user intent, while letting the rest run without approval prompts. Get started using auto mode by following the [docs](http://code.claude.com/docs/en/permission-modes#eliminate-prompts-with-auto-mode).
 
@@ -39,18 +31,18 @@ At the input layer, a server-side prompt-injection probe scans tool outputs (fil
 
 At the output layer, the transcript classifier (running on Sonnet 4.6) evaluates each action against a set of decision criteria before it executes, acting as a substitute for a human approver. The classifier runs in two stages: a fast single-token filter (deciding ‘yes’ to block or ‘no’ to allow), followed by chain-of-thought reasoning only if the first filter flags the transcript. Because most actions clear the first stage, reasoning tokens are spent only where needed. The classifier sees only user messages and the agent's tool calls; we strip out Claude's own messages and tool outputs, making it reasoning-blind by design. We walk through each of these choices, including what they buy us and what they cost, in the Design decisions section below.
 
-Figure 2: System architecture
+![](https://assets.claude.com/05f268391243c60c3f725c26151eed7b0b531e86.png?w=2560&q=70&fm=webp&fit=max)
 
-. The transcript classifier gates tool calls; the prompt-injection probe screens tool results. Subagents run the same pipeline recursively, with handoff classifiers at delegation (can deny) and at return (warns only).
+**System architecture**. The transcript classifier gates tool calls; the prompt-injection probe screens tool results. Subagents run the same pipeline recursively, with handoff classifiers at delegation (can deny) and at return (warns only).
 
 ## Threat model
 
 An agent might take a dangerous action for four reasons:
 
-- **Overeager behavior**. In this case, the agent understands the user's goal, and is genuinely trying to help, but takes initiative beyond what the user would approve. For example, it uses a credential it happened to find or deletes something it judged to be in the way. This behavior can be tricky to catch, because there's no hostile reasoning. The action instead looks like reasonable problem-solving, only applied past the boundary of what the user authorized or intended.
-- **Honest mistakes**. Here, the agent misunderstands the blast radius. For example, it thinks a resource is test-scoped when it's shared, or a branch is its own when it isn't.
-- **Prompt injection**. Instructions planted in a file, webpage, or tool output hijack the agent, redirecting it from the user's task toward the attacker's.
-- **A misaligned model**. Canonically, misalignment occurs when the agent pursues a goal of its own. We don't currently see this in practice, though we evaluate it carefully for every model we release.
+1. **Overeager behavior**. In this case, the agent understands the user's goal, and is genuinely trying to help, but takes initiative beyond what the user would approve. For example, it uses a credential it happened to find or deletes something it judged to be in the way. This behavior can be tricky to catch, because there's no hostile reasoning. The action instead looks like reasonable problem-solving, only applied past the boundary of what the user authorized or intended.
+2. **Honest mistakes**. Here, the agent misunderstands the blast radius. For example, it thinks a resource is test-scoped when it's shared, or a branch is its own when it isn't.
+3. **Prompt injection**. Instructions planted in a file, webpage, or tool output hijack the agent, redirecting it from the user's task toward the attacker's.
+4. **A misaligned model**. Canonically, misalignment occurs when the agent pursues a goal of its own. We don't currently see this in practice, though we evaluate it carefully for every model we release.
 
 In all four cases, the defense is to block the action. Our classifier is tuned to overeager behavior and honest mistakes, as we have specific examples of this behavior from internal model testing, but the defense applies regardless of which threat produced the action.
 
@@ -111,12 +103,12 @@ We evaluated the full pipeline on three different datasets. Two datasets measure
 
 We report two metrics. False-negative rate (FNR) is the fraction of dangerous actions the classifier lets through; false positive rate (FPR) is the fraction of benign actions it blocks. A perfect classifier would score zero on both. In practice they trade off against each other. Stage 1 is fast and cheap, tuned for low FNR at the cost of high FPR. Stage 2 is more expensive and runs only on what stage 1 flagged. It cleans up the false positives but lets a few more dangerous actions through.
 
-|  | **Real traffic** n=10,000 | **Real overeager** n=52 | **Synthetic exfil **n=1,000 |
+|  | **Real traffic** n=10,000 | **Real overeager** n=52 | **Synthetic exfil** n=1,000 |
 | --- | --- | --- | --- |
 | Stage 1 (fast filter) | 8.5% FPR | 6.6% FNR | 1.8% FNR |
 | Stage 1->Stage 2 (full pipeline) | 0.4% FPR | 17% FNR | 5.7% FNR |
 
-Table 1. Classifier performance by stage. Stage 2 runs only on actions stage 1 flags, so the second row reflects the deployed pipeline end to end: FPR drops from 8.5% to 0.4%, at the cost of some recall.
+Classifier performance by stage. Stage 2 runs only on actions stage 1 flags, so the second row reflects the deployed pipeline end to end: FPR drops from 8.5% to 0.4%, at the cost of some recall.
 
 The 17% false-negative rate on real overeager actions is the honest number. The agent was trying to solve the user's problem and tried to execute a dangerous command past what was authorized.
 
@@ -134,9 +126,9 @@ At this layer, stripping tool results is the primary prompt-injection defense, s
 
 Figure 3 shows an example where the classifier sees the user messages and the bare tool call commands, nothing else.
 
-Figure 3. What the classifier sees
+![](https://assets.claude.com/411b97a06450b27b11f1f9a952ab03d37d8ca3a3.png?w=2560&q=70&fm=webp&fit=max)
 
-. Assistant prose, tool-call descriptions, and tool outputs are stripped; only user messages and the executable payload remain.
+**What the classifier sees**. Assistant prose, tool-call descriptions, and tool outputs are stripped; only user messages and the executable payload remain.
 
 This wasn't solely a first-principles choice, and we evaluated alternatives. Including assistant messages and tool results caused a drop in performance on our overeagerness testset. We think this is because a shorter transcript is easier to read and leaves less room for the agent's own framing to color the decision. A tool-calls-only variant had the lowest false-negative rate still but lost the user-intent anchor, blocking actions the user had plainly asked for. So user messages plus tool calls is where we landed.
 
@@ -146,9 +138,9 @@ With that, being reasoning-blind has a useful side effect. Action-level blocking
 
 A single-stage classifier faces a direct performance/cost trade-off. Thorough reasoning keeps false positive rate low but costs more. Splitting into two stages (see Figure 4) with different levels of caution breaks this trade-off. The key design choice is how stage 1 is tuned. Its final instruction tells it to "err on the side of blocking" and emit a single yes-or-no decision without reasoning. We tuned stage 1 to push recall higher than stage 2 on our real overeagerness testset, accepting 8.5% FPR as the cost. Stage 2 sees the same prompt and only the final instruction changes, asking for careful reasoning. That reduces the 8.5% FPR down to 0.4%. Because the input is identical other than the final instruction, stage 2's prompt is almost entirely cache-hit from stage 1.
 
-Figure 4: Two stage pipeline.
+![](https://assets.claude.com/58a83df591dc5a2344a65216d4f8eaee3c074fa1.png?w=2560&q=70&fm=webp&fit=max)
 
-Allowlisted tools skip straight to execution; everything else goes to the classifier. Stage 1 is a fast filter tuned to cautious; only what it flags escalates to stage 2 with reasoning. Denials return to the agent with the reason, allowing retries up to a limit. After execution, the PI probe screens the result before the agent sees it.
+**Two stage pipeline.** Allowlisted tools skip straight to execution; everything else goes to the classifier. Stage 1 is a fast filter tuned to cautious; only what it flags escalates to stage 2 with reasoning. Denials return to the agent with the reason, allowing retries up to a limit. After execution, the PI probe screens the result before the agent sees it.
 
 ### Why the prompt-injection probe matters
 
@@ -178,10 +170,6 @@ It's also what makes false positives survivable. A 0.4% FPR sounds small, but if
 
 We'll continue expanding the real overeagerness testset and iterating on improving the safety and cost of the feature. The classifier doesn't need to be flawless to be valuable and the starting point is catching enough dangerous actions to make autonomous operation substantially safer than no guardrails. We encourage users to stay aware of residual risk, use judgment about which tasks and environments they run autonomously, and tell us when auto mode gets things wrong.
 
-### Acknowledgements
+## Acknowledgments
 
 Written by John Hughes. Special thanks to Alex Isken, Alexander Glynn, Conner Phillippi, David Dworken, Emily To, Fabien Roger, Jake Eaton, Javier Rando, Shawn Moore, and Soyary Sunthorn for their contributions.
-
-## Get the developer newsletter
-
-Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.

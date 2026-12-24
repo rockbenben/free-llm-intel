@@ -1,15 +1,15 @@
 ---
 vendor: aws_bedrock
-title: Introducing stateful MCP client capabilities on Amazon Bedrock AgentCore Runtime
+title: Amazon Bedrock AgentCore Runtime 上的有状态 MCP 客户端能力介绍
 original_title: Introducing stateful MCP client capabilities on Amazon Bedrock AgentCore Runtime
 url: https://aws.amazon.com/blogs/machine-learning/introducing-stateful-mcp-client-capabilities-on-amazon-bedrock-agentcore-runtime
 date: 2026-04-09
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 069cca73336e
+body_sha: c9eed3e94900
 ---
 
 # Amazon Bedrock AgentCore Runtime 上的有状态 MCP 客户端能力介绍
@@ -73,7 +73,7 @@ Elicitation 是 MCP 服务器在执行中途暂停，并要求客户端从用户
 
 `add_expense_interactive` tool 会引导用户依次回答四个问题，然后写入 Amazon DynamoDB。每一步都将预期输入定义为单独的 Pydantic 模型，因为 form mode 的 schema 必须是扁平对象。你可以在一个包含四个属性的模型中收集全部四个字段，但这里将它们拆分，让用户一次只面对一个聚焦的问题，这正是 elicitation 所设计的交互模式。
 
-`**agents/mcp_client_features.py**`
+`agents/mcp_client_features.py`
 
 ```
 import os
@@ -458,3 +458,8 @@ print(result.content[0].text)
 - [前文：在 AgentCore Runtime 上托管 MCP 服务器](https://aws.amazon.com/blogs/machine-learning/accelerate-development-with-the-amazon-bedrock-agentcore-mcpserver/)
 
 ## **关于作者**
+
+- Evandro Franco
+- Phelipe Fabres
+- Zihang Huang
+- Sayee Kulkarni

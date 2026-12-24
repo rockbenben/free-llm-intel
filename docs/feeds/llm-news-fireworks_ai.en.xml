@@ -47,9 +47,9 @@
 <p><img src="https://cdn.sanity.io/images/pv37i0yn/horizon/ff8bf84236963181268c018db5f0c64e7e55d5d0-2400x1788.png?auto=format" alt="Open models solved more tasks; Astra solved more consistently. Of 113 DeepSWE tasks attempted three times each, tasks solved at least once and all three times: DeepSeek V4.1 Flash 103 and 71; Inkling 2 Small 100 and 50; GPT-6.3 Astra 94 and 82."></p>
 <p>When automated tests can reliably detect a failure, giving a lower-cost model another attempt may be well worth the expense. When errors are difficult to catch, consistency becomes more valuable.</p>
 <h3>Correct code doesn’t always meet engineering standards</h3>
-<p>Snorkel’s Senior-SWE Bench evaluates both functional correctness and implementation quality. V4.1 Flash produced functionally correct solutions on 47.3% of attempts, close to Kimi K3.1 Pro’s 49.5%.</p>
-<p>The gap widened on implementation quality. Of the correct solutions each model produced, 37% of DeepSeek’s met senior engineers’ standards, compared with 47% of Kimi’s.</p>
-<p>Even by this stricter measure, a successful solution cost 82% less in inference with V4.1 Flash ($2.99 vs. $16.33). Whether those savings hold in production depends in part on how much time engineers spend reviewing and revising the code.</p>
+<p><a href="https://snorkel.ai/blog/senior-swe-bench-evaluating-coding-agents-like-senior-engineers/">Snorkel’s Senior-SWE Bench</a> evaluates both functional correctness and implementation quality. V4.1 Flash produced functionally correct solutions on 47.3% of attempts, close to Kimi K3.1 Pro’s 49.5%.</p>
+<p>The gap widened on implementation quality. Of the correct solutions each model produced, 37% of DeepSeek’s cleared the benchmark’s quality checks, compared with 47% of Kimi’s.</p>
+<p>Even by this stricter measure, each tasteful solve cost 82% less in agent calls with V4.1 Flash ($2.99 vs. $16.33). Whether those savings hold in production depends in part on how much time engineers spend reviewing and revising the code.</p>
 <h3>Higher scores can hide behavioral regressions</h3>
 <p>On Sierra’s τ³-Banking, agents must resolve customer support requests while following banking policies. V4.1 Flash improved its completion rate from 46.8% to 51.0% between October and December.</p>
 <p>Yet the December release made 284 attempts to unlock nonexistent tools across 43 trials, compared with a single attempt by its predecessor. It completed just 21% of those trials, compared with 52% of the remaining trials.</p>

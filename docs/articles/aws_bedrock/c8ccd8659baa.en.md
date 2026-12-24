@@ -1,16 +1,15 @@
 ---
 vendor: aws_bedrock
 title: Evaluating multi-agent systems for explainability and helpfulness with Amazon Bedrock AgentCore
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/evaluating-multi-agent-systems-for-explainability-and-helpfulness-with-amazon-bedrock-agentcore
 date: 2026-10-05
 lang: en
-captured: 2026-10-06
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 5b7e5f0f4050
+body_sha: a98adaf6bf52
 ---
-
 
 # Evaluating multi-agent systems for explainability and helpfulness with Amazon Bedrock AgentCore
 
@@ -18,9 +17,9 @@ A critical challenge that emerges as multi-agent systems move from experimentati
 
 While large language models can generate fluent responses, enterprise applications require much deeper guarantees, where agents must follow instructions reliably, select the right tools, respect constraints, and provide clear reasoning behind their outputs.
 
-[Amazon Bedrock AgentCore](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html) is a platform to build, connect, and optimize agents at scale, with any framework or model. [Amazon Bedrock AgentCore Evaluations](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html), a capability of Amazon Bedrock AgentCore, is designed to address this challenge as a fully managed capability for assessing agent performance across development and production, so teams can measure accuracy, task success, and behavior across multiple quality dimensions. Traditional evaluation approaches that focus only on model response quality are insufficient for agentic systems, where correctness depends on tool selection, workflow execution, and adherence to business constraints. In addition to evaluation, production deployment of agentic systems requires responsible AI controls. [Amazon Bedrock Guardrails](https://aws.amazon.com/bedrock/guardrails/) provides configurable safeguards such as content filtering, denied topic detection, and grounding validation that complement the evaluation framework. While evaluations assess agent quality after execution, Guardrails enforce safety constraints during execution. In this post, we focus on operationalizing this evaluation framework with Amazon Bedrock AgentCore Evaluations support for both built-in evaluators and custom evaluators. Built-in evaluators offer pre-defined assessments for common quality dimensions such as helpfulness, task success, and instruction following, so teams can quickly baseline agent performance without additional setup. However, enterprise use cases require deeper, domain-specific validation. Custom evaluators address this, so you can define business-aware checks.
+[Amazon Bedrock AgentCore](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html) is a platform to build, connect, and optimize agents at scale, with any framework or model. [Amazon Bedrock AgentCore evaluation](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html), a capability of Amazon Bedrock AgentCore, is designed to address this challenge as a fully managed capability for assessing agent performance across development and production, so teams can measure accuracy, task success, and behavior across multiple quality dimensions. Traditional evaluation approaches that focus only on model response quality are insufficient for agentic systems, where correctness depends on tool selection, workflow execution, and adherence to business constraints. In addition to evaluation, production deployment of agentic systems requires responsible AI controls. [Amazon Bedrock Guardrails](https://aws.amazon.com/bedrock/guardrails/) provides configurable safeguards such as content filtering, denied topic detection, and grounding validation that complement the evaluation framework. While evaluations assess agent quality after execution, Guardrails enforce safety constraints during execution. In this post, we focus on operationalizing this evaluation framework with Amazon Bedrock AgentCore evaluation support for both built-in evaluators and custom evaluators. Built-in evaluators offer pre-defined assessments for common quality dimensions such as helpfulness, task success, and instruction following, so teams can quickly baseline agent performance without additional setup. However, enterprise use cases require deeper, domain-specific validation. Custom evaluators address this, so you can define business-aware checks.
 
-We also focus specifically on explainability as a first-class evaluation dimension. We demonstrate how built-in evaluators can assess general response clarity. We showcase how custom evaluators are used to verify that agents explicitly articulate decision rationale, reference supporting data or tool outputs, and explain tradeoffs such as cost versus service level. By combining these evaluators, we show how AgentCore Evaluations can move beyond surface-level response quality and provide structured, measurable insights into how and why agents arrive at their decisions.
+We also focus specifically on explainability as a first-class evaluation dimension. We demonstrate how built-in evaluators can assess general response clarity. We showcase how custom evaluators are used to verify that agents explicitly articulate decision rationale, reference supporting data or tool outputs, and explain tradeoffs such as cost versus service level. By combining these evaluators, we show how AgentCore evaluation can move beyond surface-level response quality and provide structured, measurable insights into how and why agents arrive at their decisions.
 
 To make these concepts concrete, the following sections walk through a reference architecture and implementation that demonstrates how these components work together in practice.
 
@@ -28,15 +27,17 @@ To make these concepts concrete, the following sections walk through a reference
 
 For this post, we use a fictitious global retail company called AnyCompany Retail, a multinational retailer operating ecommerce channels, regional fulfillment centers, distribution centers, and thousands of physical stores. AnyCompany experiences frequent inventory imbalances: some regions face stockouts during promotions, while others carry excess inventory. Transportation teams must also balance delivery speed, carrier capacity, and cost. The company wants an agentic assistant that can help planners optimize inventory allocation, recommend distribution adjustments, analyze inventory health, and simulate routing or fulfillment scenarios.
 
-You will build and evaluate a multi-agent supply chain decisioning system using [Strands Agents SDK](https://strandsagents.com/), [Amazon Bedrock AgentCore MCP Server](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-mcp.html) and Amazon Bedrock AgentCore Evaluations. The solution uses Strands Agents with an orchestrator agent and four specialized sub-agents: an optimization agent, distribution agent, routing agent, and analytics agent. Each agent runs on [Amazon Bedrock AgentCore runtime](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html) with [Amazon Bedrock AgentCore memory](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory.html) and [Amazon Bedrock AgentCore Observability](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability.html) enabled.
+You will build and evaluate a multi-agent supply chain decisioning system using [Strands Agents SDK](https://strandsagents.com/), [Amazon Bedrock AgentCore MCP Server](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-mcp.html) and Amazon Bedrock AgentCore evaluation. The solution uses Strands Agents with an orchestrator agent and four specialized sub-agents: an optimization agent, distribution agent, routing agent, and analytics agent. Each agent runs on [Amazon Bedrock AgentCore runtime](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html) with [Amazon Bedrock AgentCore memory](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory.html) and [Amazon Bedrock AgentCore observability](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability.html) enabled.
 
 The orchestrator agent receives the planner’s request and delegates work to specialized agents exposed as tools. The optimization agent calls MCP tools backed by mock [Amazon API Gateway](https://aws.amazon.com/api-gateway/) REST interfaces that return optimization decisions. The distribution agent calls recommendation APIs to suggest inventory rebalancing across fulfillment centers, stores, and digital channels. The routing agent calls logistics APIs to recommend carrier and route options and the analytics agent answers supply chain diagnostics questions. This solution uses foundation models on Amazon Bedrock for the agent loop. For model availability by Region, refer to [Supported models by AWS Region in Amazon Bedrock.](https://docs.aws.amazon.com/bedrock/latest/userguide/models-regions.html)
 
 The solution uses built-in evaluators that assess general quality dimensions such as helpfulness and task completion. It also provides custom evaluators that assess supply-chain-specific behavior such as constraint satisfaction, route feasibility, SQL correctness, inventory grounding, and explanation quality. AnyCompany can evaluate both the language quality of the response and the business validity of the agent’s decision.
 
-The solution supports both on-demand and online modes with Amazon Bedrock AgentCore Evaluations. The on-demand mode is meant for development benchmarking, regression testing, and continuous integration and continuous delivery (CI/CD) gates. The online mode is for continuous production monitoring and alerts. Both modes help you close the loop and act on feedback from your users. The same custom evaluators (such as the constraint satisfaction, route feasibility, SQL correctness, and explainability evaluators from your supply chain solution) used for on-demand evaluations are repurposed with an OnlineEvaluationConfig object that references the Amazon Resource Names (ARNs) of the evaluators and specifies a sampling rate (for example, 1–10% of production traces) along with optional session filters. The service then automatically reads traces from AgentCore Observability, scores them and streams results to [Amazon CloudWatch](https://aws.amazon.com/cloudwatch/) dashboards and alarms. In this post, you will use the on-demand mode to test the solution.
+The solution supports both on-demand and online modes with Amazon Bedrock AgentCore evaluation. The on-demand mode is meant for development benchmarking, regression testing, and continuous integration and continuous delivery (CI/CD) gates. The online mode is for continuous production monitoring and alerts. Both modes help you close the loop and act on feedback from your users. The same custom evaluators (such as the constraint satisfaction, route feasibility, SQL correctness, and explainability evaluators from your supply chain solution) used for on-demand evaluations are repurposed with an OnlineEvaluationConfig object that references the Amazon Resource Names (ARNs) of the evaluators and specifies a sampling rate (for example, 1–10% of production traces) along with optional session filters. The service then automatically reads traces from AgentCore observability, scores them and streams results to [Amazon CloudWatch](https://aws.amazon.com/cloudwatch/) dashboards and alarms. In this post, you will use the on-demand mode to test the solution.
 
 The following architecture diagram illustrates the various components of our solution.
+
+[![Architecture of the multi-agent supply chain decisioning solution on Amazon Bedrock AgentCore](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/02/ML-20163-1.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/02/ML-20163-1.png)
 
 Figure 1: Architecture of the multi-agent supply chain decisioning solution
 
@@ -77,21 +78,21 @@ The following table defines the six independent explainability evaluators that y
 
 Before you deploy this solution, set up your development environment with the following tools.
 
-- Install the [AWS Command Line Interface (AWS CLI)](https://aws.amazon.com/cli)
-- Install the [AWS Serverless Application Model (AWS SAM) CLI v1.100.0+](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/install-sam-cli.html)
-- Install [Docker v20.x+](https://docs.docker.com/engine/install/)
-- Install [Node.js v18.x+](https://nodejs.org/)
-- Install [Python v3.11+](https://www.python.org/downloads/)
+1. Install the [AWS Command Line Interface (AWS CLI)](https://aws.amazon.com/cli)
+2. Install the [AWS Serverless Application Model (AWS SAM) CLI v1.100.0+](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/install-sam-cli.html)
+3. Install [Docker v20.x+](https://docs.docker.com/engine/install/)
+4. Install [Node.js v18.x+](https://nodejs.org/)
+5. Install [Python v3.11+](https://www.python.org/downloads/)
 
 ## Dependencies
 
 The Strands Agents implementation also needs to have the following dependencies that are packaged in the DockerFile:
 
-- strands-agents # Strands Agents multi-agent framework
-- strands-agents-tools # Strands agent tools and utilities
-- requests # HTTP library for API calls
-- bedrock-agentcore # Amazon Bedrock agent core functionality
-- boto3 # AWS SDK for Python (Boto3)
+1. strands-agents # Strands Agents multi-agent framework
+2. strands-agents-tools # Strands agent tools and utilities
+3. requests # HTTP library for API calls
+4. bedrock-agentcore # Amazon Bedrock agent core functionality
+5. boto3 # AWS SDK for Python (Boto3)
 
 ## Deploy and run the solution
 
@@ -267,18 +268,20 @@ terraform destroy
 
 ## Conclusion
 
-In this post, we demonstrated how to build and evaluate a multi-agent supply chain decisioning system using Amazon Bedrock AgentCore Evaluations, with a focus on verifying that agent behavior is not only functional, but also helpful, accurate, and explainable. Using the AnyCompany Retail Group scenario, we showed how an orchestrator agent and specialized sub-agents collaborate to solve complex problems such as inventory allocation, distribution planning, routing optimization, and supply chain diagnostics, while integrating with enterprise data sources and APIs. As illustrated throughout the architecture, correctness in agentic systems goes beyond response quality. It depends on selecting the right tools, executing the correct workflow, adhering to business constraints, and grounding outputs in data.
+In this post, we demonstrated how to build and evaluate a multi-agent supply chain decisioning system using Amazon Bedrock AgentCore evaluation, with a focus on verifying that agent behavior is not only functional, but also helpful, accurate, and explainable. Using the AnyCompany Retail Group scenario, we showed how an orchestrator agent and specialized sub-agents collaborate to solve complex problems such as inventory allocation, distribution planning, routing optimization, and supply chain diagnostics, while integrating with enterprise data sources and APIs. As illustrated throughout the architecture, correctness in agentic systems goes beyond response quality. It depends on selecting the right tools, executing the correct workflow, adhering to business constraints, and grounding outputs in data.
 
 By combining built-in evaluators with custom evaluators, teams can systematically validate both general response quality and domain-specific decision accuracy. Incorporating explainability-focused evaluators further make sure that agents clearly articulate their reasoning, reference supporting data, and explain tradeoffs in a way that business users can trust and act upon. This evaluation-driven approach enables continuous improvement using real execution data, establishes quality gates before production rollout, and provides a scalable framework for delivering consistent, transparent, and business-aligned multi-agent systems.
 
-To get started, explore [Amazon Bedrock AgentCore Evaluations](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html) and apply these patterns to your own multi-agent applications. Find the complete source code in the [Amazon Bedrock AgentCore samples repository on GitHub.](https://github.com/awslabs/agentcore-samples/tree/main/06-workshops/07-AgentCore-evaluations) Begin by enabling observability, defining key evaluation dimensions for your use case, and incrementally introducing built-in and custom evaluators to measure what matters most.
+To get started, explore [Amazon Bedrock AgentCore evaluation](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html) and apply these patterns to your own multi-agent applications. Find the complete source code in the [Amazon Bedrock AgentCore samples repository on GitHub.](https://github.com/awslabs/agentcore-samples/tree/main/06-workshops/07-AgentCore-evaluations) Begin by enabling observability, defining key evaluation dimensions for your use case, and incrementally introducing built-in and custom evaluators to measure what matters most.
 
 To learn more, visit the [Amazon Bedrock AgentCore](https://aws.amazon.com/bedrock/agentcore/) service page or get started directly in the [Amazon Bedrock console](https://console.aws.amazon.com/bedrock/).
 
 **Related posts:**
 
-- [Build reliable AI agents with Amazon Bedrock AgentCore Evaluations](https://aws.amazon.com/blogs/machine-learning/build-reliable-ai-agents-with-amazon-bedrock-agentcore-evaluations/)
+- [Build reliable AI agents with Amazon Bedrock AgentCore evaluation](https://aws.amazon.com/blogs/machine-learning/build-reliable-ai-agents-with-amazon-bedrock-agentcore-evaluations/)
 - [Build highly scalable serverless LangGraph multi-agent systems in AWS with Amazon Bedrock AgentCore](https://aws.amazon.com/blogs/machine-learning/build-highly-scalable-serverless-langgraph-multi-agent-systems-in-aws-with-amazon-bedrock-agentcore/)
 - [Evaluating AI agents: Real-world lessons from building agentic systems at Amazon](https://aws.amazon.com/blogs/machine-learning/evaluating-ai-agents-real-world-lessons-from-building-agentic-systems-at-amazon/)
 
 ## About the author
+
+- Kanishk Mahajan

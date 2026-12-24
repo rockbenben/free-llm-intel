@@ -5,11 +5,11 @@ original_title: Build an intelligent financial analysis agent with LangGraph and
 url: https://aws.amazon.com/blogs/machine-learning/build-an-intelligent-financial-analysis-agent-with-langgraph-and-strands-agents
 date: 2025-08-13
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 2f66c25e449a
+body_sha: ec8eb1285ca4
 ---
 
 # 使用 LangGraph 与 Strands Agents 构建智能财务分析 agent
@@ -48,9 +48,9 @@ Agentic AI 正凭借自主决策与实时适应的能力重塑金融服务行业
 
 实现多 agent 系统时一个有效的设计原则，是把复杂问题拆解为更简单的任务。与其要求一个 agent 一次性解决整个财务问题，不如考虑把它分解为一个个离散的分析步骤。看下面这个例子。当用户想分析公司 A 相对公司 B 的业绩表现时，流程如下：
 
-- 用户提交一条自然语言查询：“比较公司 A 和公司 B 过去一年的季度收入增长，并解释是什么造成了这些差异。”
-- router 节点分析该查询，判定它需要先做财务数据检索、再做对比分析。它把请求路由给专做财务分析的 agent。
-- 专用 agent 处理该请求，并生成一份回应了用户查询的完整答复。（该 agent 生成答复所用的具体工具与推理过程将在下一节介绍。）
+1. 用户提交一条自然语言查询：“比较公司 A 和公司 B 过去一年的季度收入增长，并解释是什么造成了这些差异。”
+2. router 节点分析该查询，判定它需要先做财务数据检索、再做对比分析。它把请求路由给专做财务分析的 agent。
+3. 专用 agent 处理该请求，并生成一份回应了用户查询的完整答复。（该 agent 生成答复所用的具体工具与推理过程将在下一节介绍。）
 
 该工作流如下图所示。
 
@@ -62,9 +62,9 @@ Agentic AI 正凭借自主决策与实时适应的能力重塑金融服务行业
 
 LangGraph 负责管理整体工作流，Strands Agent 则处理每个节点内部的专门推理与工具使用。当 agent 收到对比两家公司的请求时，它首先确定所需的具体数据：
 
-- **初始推理** —— agent 判定它需要两家公司的季度收入数字、同比增长百分比，以及用于提供上下文的行业基准
-- **数据检索** —— agent 检索提及这两家公司的财务新闻，并拉取季度收入数据和行业均值等基本面指标
-- **分析与综合** —— agent 分析增长趋势，识别新闻事件与业绩变化之间的关联，并把发现综合成一份完整分析，不仅解释收入差异，也说明潜在的驱动因素
+1. **初始推理** —— agent 判定它需要两家公司的季度收入数字、同比增长百分比，以及用于提供上下文的行业基准
+2. **数据检索** —— agent 检索提及这两家公司的财务新闻，并拉取季度收入数据和行业均值等基本面指标
+3. **分析与综合** —— agent 分析增长趋势，识别新闻事件与业绩变化之间的关联，并把发现综合成一份完整分析，不仅解释收入差异，也说明潜在的驱动因素
 
 这个推理与工具执行的循环如下图所示，它让 agent 能够按需动态收集信息并完善分析。
 
@@ -72,10 +72,10 @@ LangGraph 负责管理整体工作流，Strands Agent 则处理每个节点内�
 
 再换一个用例，考虑这样一条请求：“创建一份 Word 文档，向投资者总结 Amazon 的财务业绩”：
 
-- 文档 agent 使用文档生成工具创建一份格式规范的 Word 文档
-- agent 用恰当的章节组织内容，例如“执行摘要”“收入分析”和“行业地位”
-- 借助专门的格式化工具，它创建用于季度对比的数据表格、用于关键洞见的项目符号，以及可视化业绩趋势的嵌入式图表
-- 最后，它交付一份格式专业、带有下载链接的文档
+4. 文档 agent 使用文档生成工具创建一份格式规范的 Word 文档
+5. agent 用恰当的章节组织内容，例如“执行摘要”“收入分析”和“行业地位”
+6. 借助专门的格式化工具，它创建用于季度对比的数据表格、用于关键洞见的项目符号，以及可视化业绩趋势的嵌入式图表
+7. 最后，它交付一份格式专业、带有下载链接的文档
 
 Strands agent 被设计为借助提供给它的工具灵活地迭代执行专门任务，为完整答复收集必要信息。关键在于为这些 agent 配备与其任务性质相匹配的合适工具——无论是财务数据分析工具、文档生成能力，还是其他专门功能。agent 能力与工具集之间的这种匹配，有助于它们在履行既定职责时发挥最佳表现。
 
@@ -169,9 +169,15 @@ PRODUCTION_SERVER_URLS = {
 
 工作流如下：
 
-- LangGraph 接收请求并路由到 financial_analysis 节点
-- MCP 服务器提供必要的工具：**股票服务器** —— `yahoo_stock_quote()` 提供当前价格 **财务服务器** —— `comprehensive_analysis()` 提供详细指标 **新闻服务器** —— `get_market_sentiment()` 提供近期情绪数据
-- Strands Agents 编排分析并返回关于 Amazon 2025 年第三季度财务业绩与市场地位的最终答复：**股票服务器** —— 当前价格：$220，P/E：47.8，市值：$1.6T **财务服务器** —— 收入增长：同比 +11.2%，AWS：同比 +19%，营业利润率：7.8% **新闻服务器** —— 情绪：正面（0.74），关键主题：AI 投入、物流效率、假日零售备货
+1. LangGraph 接收请求并路由到 financial_analysis 节点
+2. MCP 服务器提供必要的工具：
+    1. **股票服务器** —— `yahoo_stock_quote()` 提供当前价格
+    2. **财务服务器** —— `comprehensive_analysis()` 提供详细指标
+    3. **新闻服务器** —— `get_market_sentiment()` 提供近期情绪数据
+3. Strands Agents 编排分析并返回关于 Amazon 2025 年第三季度财务业绩与市场地位的最终答复：
+    1. **股票服务器** —— 当前价格：$220，P/E：47.8，市值：$1.6T
+    2. **财务服务器** —— 收入增长：同比 +11.2%，AWS：同比 +19%，营业利润率：7.8%
+    3. **新闻服务器** —— 情绪：正面（0.74），关键主题：AI 投入、物流效率、假日零售备货
 
 agent 返回如下输出：
 
@@ -188,7 +194,7 @@ agent 返回如下输出：
 
 ### 开发环境部署
 
-- 要搭建开发环境，请克隆仓库，并为前端和后端组件安装依赖：
+1. 要搭建开发环境，请克隆仓库，并为前端和后端组件安装依赖：
 
 ```
 # Clone the repository
@@ -199,7 +205,7 @@ cd financial-agent
 npm install
 ```
 
-- 要搭建 Python 后端，请安装后端服务所需的 Python 依赖：
+2. 要搭建 Python 后端，请安装后端服务所需的 Python 依赖：
 
 ```
 # Navigate to the backend directory
@@ -212,7 +218,7 @@ pip install -r requirements.txt
 cd ..
 ```
 
-- 要启动应用，请使用项目中配置好的便捷脚本，它会同时启动前端和后端服务：
+3. 要启动应用，请使用项目中配置好的便捷脚本，它会同时启动前端和后端服务：
 
 ```
 # Launch both frontend and backend
@@ -223,11 +229,15 @@ npm run dev
 
 现在你可以在浏览器中通过 [http://localhost:3000](http://localhost:3000) 访问财务分析 agent。
 
-- 要确认本地部署运行正常，
+4. 要确认本地部署运行正常，
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/08/07/ML-18622-6-1024x584.png)
 
-- 要配置 MCP 工具集成，请在 MCP 控制台的 **Configuration** 下选择 **Tool**。当你想要修改 MCP 设置时，可以连接或断开必要的工具。这种灵活性意味着你可以：  针对具体财务分析任务定制 agent 的能力  为行业细分添加专门的数据源  控制 agent 可以访问哪些外部 API  为不同分析场景创建自定义的工具组合
+5. 要配置 MCP 工具集成，请在 MCP 控制台的 **Configuration** 下选择 **Tool**。当你想要修改 MCP 设置时，可以连接或断开必要的工具。这种灵活性意味着你可以：
+    1. 针对具体财务分析任务定制 agent 的能力
+    2. 为行业细分添加专门的数据源
+    3. 控制 agent 可以访问哪些外部 API
+    4. 为不同分析场景创建自定义的工具组合
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/08/07/ML-18662-7.png)
 
@@ -239,11 +249,11 @@ npm run dev
 
 生产部署采用分布式架构模式，在分离关注点的同时保持高效的通信路径。如下图所示，生产架构包括：
 
-- **Web 前端** —— 部署在 [AWS Amplify](https://aws.amazon.com/amplify/) 上的 Next.js 应用，提供与财务 agent 交互的用户界面
-- **后端应用** —— 运行在 [Amazon Elastic Container Service](https://aws.amazon.com/ecs/)（Amazon ECS）上的容器化 FastAPI 服务，负责编排 LangGraph 工作流与 Strands Agents，用于财务分析和文档生成
-- **MCP 服务器集群** —— 一组提供财务工具与数据连接器的专门微服务
-- **Amazon Bedrock** —— 为 agent 推理能力提供支持的 FM 服务
-- **[Amazon DynamoDB](https://aws.amazon.com/dynamodb/)** —— 用于会话历史与状态管理的持久化存储层
+1. **Web 前端** —— 部署在 [AWS Amplify](https://aws.amazon.com/amplify/) 上的 Next.js 应用，提供与财务 agent 交互的用户界面
+2. **后端应用** —— 运行在 [Amazon Elastic Container Service](https://aws.amazon.com/ecs/)（Amazon ECS）上的容器化 FastAPI 服务，负责编排 LangGraph 工作流与 Strands Agents，用于财务分析和文档生成
+3. **MCP 服务器集群** —— 一组提供财务工具与数据连接器的专门微服务
+4. **Amazon Bedrock** —— 为 agent 推理能力提供支持的 FM 服务
+5. **[Amazon DynamoDB](https://aws.amazon.com/dynamodb/)** —— 用于会话历史与状态管理的持久化存储层
 
 这种分布式做法在保持本文反复讨论的基础架构模式的同时，实现了可扩展的性能。你可以根据自己的组织需求和基础设施偏好调整该部署策略。
 
@@ -251,9 +261,9 @@ npm run dev
 
 在本文中，我们展示了如何把 LangGraph、Strands Agents 和 MCP 结合起来，为财务分析应用构建一种强大的架构模式。这种做法直接回应了财务工作流中的关键挑战：
 
-- **复杂问题的分解** —— 借助 LangGraph 把财务分析拆分为可管理的组件，既能做出聚焦而准确的推理，又能保持整体上下文
-- **推理与工具执行的循环** —— 推理（使用 Strands Agents）与执行（使用 MCP）相分离，形成更模块化的系统，这与财务分析师的实际工作方式相呼应
-- **灵活的工具集成** —— Strands Agents 内置的 MCP 支持可以无缝连接财务工具与文档生成能力，在不扰动核心架构的前提下持续扩展功能
+1. **复杂问题的分解** —— 借助 LangGraph 把财务分析拆分为可管理的组件，既能做出聚焦而准确的推理，又能保持整体上下文
+2. **推理与工具执行的循环** —— 推理（使用 Strands Agents）与执行（使用 MCP）相分离，形成更模块化的系统，这与财务分析师的实际工作方式相呼应
+3. **灵活的工具集成** —— Strands Agents 内置的 MCP 支持可以无缝连接财务工具与文档生成能力，在不扰动核心架构的前提下持续扩展功能
 
 该架构可作为基础，供你针对自己的财务分析需求进行扩展和调整。无论你是在构建投资组合分析工具、股票研究助手、投资顾问方案还是财务文档生成器，这些模式都提供了稳健的起点。本文提供了可自行调整以适配具体财务分析需求的构件。我们希望这些架构洞见能帮助你在自己的项目中应对类似挑战，无论是在金融领域还是其他复杂分析领域。
 

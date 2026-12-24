@@ -5,28 +5,11 @@ original_title: Granite 4.0 Nano: Just how small can you go?
 url: https://huggingface.co/blog/ibm-granite/granite-4-nano
 date: 2025-10-28
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 9e9f0335871f
+body_sha: b82a9604748d
 ---
-
-# Granite 4.0 Nano: Just how small can you go?
-
-Enterprise
-
-Article
-
-					October 28, 2025
-
-
-
-
-
-
-
-
-
 
 Today we are excited to share [Granite 4.0 Nano](https://huggingface.co/collections/ibm-granite/granite-40-nano-language-models), our smallest models yet, released as part of IBM's Granite 4.0 model family. Designed for the edge and on-device applications, these models demonstrate excellent performance for their size and represent IBM's continued commitment to develop powerful, useful, models that don't require hundreds of billions of parameters to get the job done.
 
@@ -49,75 +32,3 @@ In addition to more general benchmarks, Granite Nano models outperformed several
 Full details of the Granite 4.0 Nano can be found on the [Hugging Face model cards](https://huggingface.co/collections/ibm-granite/granite-40-nano-language-models). Moving forward, expect to see more releases from IBM as we continue to grow the Granite 4.0 family and work to make AI a more efficient and effective tool for developers.
 
 *Appendix I. Breakdown of General Performance Benchmarks* [![granite-4-nano-chart3](https://cdn-uploads.huggingface.co/production/uploads/65c1173865086cabf46fe1b9/8fdBK5XHiGvsaEkvqzLq4.png)](https://cdn-uploads.huggingface.co/production/uploads/65c1173865086cabf46fe1b9/8fdBK5XHiGvsaEkvqzLq4.png)
-
-### Community
-
-saharadesertfox
-
-Oct 28, 2025
-
-
-edited Oct 28, 2025
-
-No description provided.
-
-paladin1
-
-Oct 29, 2025
-
-❤️💪🥹
-
-wissam6
-
-Oct 29, 2025
-
-👏👏
-
-kmehant
-
-Oct 29, 2025
-
-👏
-
-clem
-
-Oct 29, 2025
-
-very cool!
-
-LocPilot
-
-Oct 30, 2025
-
-We just tested local granite-4-h-tiny model for contract analysis in Word: [https://youtu.be/acX1CqF8TDA](https://youtu.be/acX1CqF8TDA)
-
-It's impressive. We plan to give nano a try soon.
-
-xtolxy1
-
-Nov 3, 2025
-
-salom
-
-xtolxy1
-
-Nov 3, 2025
-
-salom
-[![1762166798800.Screenshot_20251103-154413](https://cdn-uploads.huggingface.co/production/uploads/687b180808e6c4ce0b4b50f9/tARVQzN2t9UyZ4PEHSNkg.jpeg)](https://cdn-uploads.huggingface.co/production/uploads/687b180808e6c4ce0b4b50f9/tARVQzN2t9UyZ4PEHSNkg.jpeg)
-
-agentlans
-
-Nov 14, 2025
-
-The whole Granite series is underrated. I've been training the Granite 3 and 4 small models and they learn very quickly. They're my go-to models for specialized tasks.
-
-
-
-
-
-
-
-
-
-## Collections mentioned in this article 2

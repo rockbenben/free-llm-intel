@@ -5,14 +5,14 @@ original_title: Run Claude on premises via AWS AI Factories
 url: https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories
 date: 2026-12-02
 lang: zh
-captured: 2026-12-04
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 3da7b4c01878
+body_sha: 3e3044ec66d7
 ---
 
-# 通过 AWS AI Factories 在本地运行 Claude
+在自己的数据中心，使用 AWS 构建并运营的基础设施，访问 Claude 系列模型。
 
 Claude via AWS AI Factories 现已可用，企业可以在自己的数据中心运行 Claude，采用由 AWS 构建并运营的专属部署。* 借助 AWS AI Factories，客户提供数据中心空间、电力和冷却，AWS 则使该部署达到与任何 AWS Region 相同的安全与运营标准。Claude 通过 AWS AI Factory 内的 Amazon Bedrock 提供服务，推理完全在客户自己数据中心的 AI 基础设施上运行，因此输入和输出都留在本地。
 
@@ -24,7 +24,7 @@ Claude via AWS AI Factories 消除了这些障碍，因此你可以：
 
 - **访问 Claude 的最新模型：**使用 Claude Opus、Claude Sonnet 和 Claude Haiku 模型构建 agent 和应用。Claude Fable 模型的可用性将因地区而异。新模型在 AWS Regions 发布时，也会出现在你的 AI Factory 中，并具备相同的 Bedrock 能力与 API。
 - **将敏感数据留在本地：**推理完全在你数据中心的基础设施上运行，提示词和输出都留在你自己的环境中。Anthropic 的 [Enterprise Frontier Safeguards](https://claude.com/resources/articles/zero-data-retention-with-enterprise-frontier-safeguards)（公测中）将可供使用。
-- **让 AWS 负责基础设施：**AWS 部署并运营你的数据中心，你和 AWS 共同商定运维人员的国籍与安全许可。上线后，你的 AI Factory 会连接到你已经在使用的 AWS 服务、工具和数据管道。
+- **让 AWS 负责基础设施：**AWS 部署并运营你的 AI 基础设施，你和 AWS 共同商定运维人员的国籍与安全许可。上线后，你的 AI Factory 会连接到你已经在使用的 AWS 服务、工具和数据管道。
 
 ![Akbank](https://assets.claude.com/59fbee8236ec66953257838db809f0162f179da0.svg)
 
@@ -42,4 +42,4 @@ Daniel Bichuetti，联合 CEO 兼 CTO
 
 Claude via AWS AI Factories 已在获批的地理区域提供。如果你的工作负载因监管、安全或数据主权规则要求数据留在你的数据中心，请联系你的 Anthropic 客户团队，了解如何通过 [AWS AI Factories](https://aws.amazon.com/about-aws/global-infrastructure/ai-factories/) 使用 Claude。
 
-*Amazon 是 Anthropic 的投资方。*
+*\* Amazon 是 Anthropic 的投资方。*

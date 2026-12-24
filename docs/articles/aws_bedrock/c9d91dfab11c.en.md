@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Building intelligent AI voice agents with Pipecat and Amazon Bedrock – Part 1
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/building-intelligent-ai-voice-agents-with-pipecat-and-amazon-bedrock-part-1
 date: 2025-06-09
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 1b78c3823ba6
+body_sha: 7506c23d4f17
 ---
 
 # Building intelligent AI voice agents with Pipecat and Amazon Bedrock – Part 1
@@ -94,12 +94,12 @@ To setup the sample application, you should have the following prerequisites:
 
 After you complete the prerequisites, you can start setting up your sample voice agent:
 
-- Clone the repository: `git clone https://github.com/aws-samples/build-intelligent-ai-voice-agents-with-pipecat-and-amazon-bedrock cd build-intelligent-ai-voice-agents-with-pipecat-and-amazon-bedrock/part-1 `
-- Set up the environment: `cd server python3 -m venv venv source venv/bin/activate # Windows: venv\Scripts\activate pip install -r requirements.txt`
-- Configure API key in`.env`: `DAILY_API_KEY=your_daily_api_key AWS_ACCESS_KEY_ID=your_aws_access_key_id AWS_SECRET_ACCESS_KEY=your_aws_secret_access_key AWS_REGION=your_aws_region`
-- Start the server: `python server.py`
-- Connect via browser at `http://localhost:7860` and grant microphone access
-- Start the conversation with your AI voice agent
+1. Clone the repository: `git clone https://github.com/aws-samples/build-intelligent-ai-voice-agents-with-pipecat-and-amazon-bedrock cd build-intelligent-ai-voice-agents-with-pipecat-and-amazon-bedrock/part-1 `
+2. Set up the environment: `cd server python3 -m venv venv source venv/bin/activate # Windows: venv\Scripts\activate pip install -r requirements.txt`
+3. Configure API key in`.env`: `DAILY_API_KEY=your_daily_api_key AWS_ACCESS_KEY_ID=your_aws_access_key_id AWS_SECRET_ACCESS_KEY=your_aws_secret_access_key AWS_REGION=your_aws_region`
+4. Start the server: `python server.py`
+5. Connect via browser at `http://localhost:7860` and grant microphone access
+6. Start the conversation with your AI voice agent
 
 ### Customizing your voice AI agent
 
@@ -122,7 +122,7 @@ To accelerate AI voice agent implementations, [AWS Generative AI Innovation Cent
 
 [InDebted](https://www.indebted.co/), a global fintech transforming the consumer debt industry, collaborates with AWS to develop their voice AI prototype.
 
-> “We believe AI-powered voice agents represent a pivotal opportunity to enhance the human touch in financial services customer engagement. By integrating AI-enabled voice technology into our operations, our goals are to provide customers with faster, more intuitive access to support that adapts to their needs, as well as improving the quality of their experience and the performance of our contact centre operations” 
+> “We believe AI-powered voice agents represent a pivotal opportunity to enhance the human touch in financial services customer engagement. By integrating AI-enabled voice technology into our operations, our goals are to provide customers with faster, more intuitive access to support that adapts to their needs, as well as improving the quality of their experience and the performance of our contact centre operations”
 >         says Mike Zhou, Chief Data Officer at InDebted.
 
 By collaborating with AWS and leveraging Amazon Bedrock, organizations like InDebted can create secure, adaptive voice AI experiences that meet regulatory standards while delivering real, human-centric impact in even the most challenging financial conversations.

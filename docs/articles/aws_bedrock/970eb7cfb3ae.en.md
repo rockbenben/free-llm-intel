@@ -5,12 +5,11 @@ original_title: How Carbon Arc builds data pipelines in hours with Amazon Bedroc
 url: https://aws.amazon.com/blogs/machine-learning/how-carbon-arc-builds-data-pipelines-in-hours-with-amazon-bedrock-agentcore
 date: 2026-12-07
 lang: en
-captured: 2026-12-08
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: c26b89c8cbd9
+body_sha: a3044ab21d50
 ---
-
 
 # How Carbon Arc builds data pipelines in hours with Amazon Bedrock AgentCore
 
@@ -41,7 +40,7 @@ We chose AgentCore for the parts of an agent platform we didn’t want to build 
 
 The following diagram shows the architecture. Entry points invoke the platform on AgentCore runtime. Skills call Claude in Amazon Bedrock, tools that reach our data on [Amazon Simple Storage Service (Amazon S3)](https://aws.amazon.com/s3/) and [Amazon EMR](https://aws.amazon.com/emr/), and AgentCore Gateway for GitHub and Linear.
 
-![MACARON architecture: entry points to AgentCore runtime, Claude in Amazon Bedrock, and data tools through AgentCore Gateway](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/02/ML-22368-1.png)
+[![MACARON architecture: entry points to AgentCore runtime, Claude in Amazon Bedrock, and data tools through AgentCore Gateway](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/02/ML-22368-1.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/02/ML-22368-1.png)
 
 Figure 1: MACARON architecture on Amazon Bedrock AgentCore
 
@@ -68,7 +67,7 @@ Our agent platform went live on August 21, 2026. The following table compares th
 
 Faster code generation moved the constraint to human review, which is why delivery still takes a median of 36 days end to end. When we prioritized review for a 2,240-column securities filings data asset, it reached clients four days after its data specification was finalized. Figure 2 shows where the time went.
 
-![Timeline of the securities filings data asset from data specification to client delivery, build versus review time](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/02/ML-22368-2.png)
+[![Timeline of the securities filings data asset from data specification to client delivery, build versus review time](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/02/ML-22368-2.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/02/ML-22368-2.png)
 
 Figure 2: End-to-end time to first client delivery, and where the time went for the securities filings data asset
 
@@ -96,3 +95,7 @@ To build your own agentic workflows, start with the [Amazon Bedrock AgentCore De
 Nothing in this article is a guarantee of any result or outcome. Carbon Arc has no obligation to use any specific methodology referenced in the future. The content and opinions in this post are those of the third-party author and AWS is not responsible for the content or accuracy of this post.
 
 ## About the authors
+
+- Connor Moore
+- Shashank Ramachandran
+- David Roberts

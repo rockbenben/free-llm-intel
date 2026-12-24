@@ -5,23 +5,15 @@ original_title: Faster Training and Inference: Habana Gaudi®2 vs Nvidia A100 80
 url: https://huggingface.co/blog/habana-gaudi-2-benchmark
 date: 2022-12-14
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 1484c33317c8
+body_sha: aec70bb65f61
 ---
 
-# Faster Training and Inference: Habana Gaudi®-2 vs Nvidia A100 80GB
+Also available in [Simplified Chinese](https://huggingface.co/blog/zh/habana-gaudi-2-benchmark).
 
-					December 14, 2022
-
-
-
-
-
-
-
-This article is also available in Chinese [简体中文](https://huggingface.co/blog/zh/habana-gaudi-2-benchmark).
+> Historical benchmark (December 2022): results are for the published hardware, SDK versions, precisions and batch sizes, which differ across some devices. Cloud availability and pricing may have changed; verify before launching an instance.
 
 In this article, you will learn how to use [Habana® Gaudi®2](https://habana.ai/training/gaudi2/) to accelerate model training and inference, and train bigger models with 🤗 [Optimum Habana](https://huggingface.co/docs/optimum/habana/index). Then, we present several benchmarks including BERT pre-training, Stable Diffusion inference and T5-3B fine-tuning, to assess the performance differences between first generation Gaudi, Gaudi2 and Nvidia A100 80GB. Spoiler alert - Gaudi2 is about twice faster than Nvidia A100 80GB for both training and inference!
 
@@ -31,14 +23,14 @@ In this article, you will learn how to use [Habana® Gaudi®2](https://habana.ai
 
 One of the easy, cost-efficient ways that Intel and Habana have made Gaudi2 available is on the Intel Developer Cloud. To start using Gaudi2 there, you should follow the following steps:
 
-- Go to the [Intel Developer Cloud landing page](https://www.intel.com/content/www/us/en/developer/tools/devcloud/services.html) and sign in to your account or register if you do not have one.
-- Go to the [Intel Developer Cloud management console](https://scheduler.cloud.intel.com/#/systems).
-- Select *Habana Gaudi2 Deep Learning Server featuring eight Gaudi2 HL-225H mezzanine cards and latest Intel® Xeon® Processors* and click on *Launch Instance* in the lower right corner as shown below.  ![Cloud Architecture](https://huggingface.co/blog/assets/habana-gaudi-2-benchmark/launch_instance.png)
-- You can then request an instance:  ![Cloud Architecture](https://huggingface.co/blog/assets/habana-gaudi-2-benchmark/request_instance.png)
-- Once your request is validated, re-do step 3 and click on *Add OpenSSH Publickey* to add a payment method (credit card or promotion code) and a SSH public key that you can generate with `ssh-keygen -t rsa -b 4096 -f ~/.ssh/id_rsa`. You may be redirected to step 3 each time you add a payment method or a SSH public key.
-- Re-do step 3 and then click on *Launch Instance*. You will have to accept the proposed general conditions to actually launch the instance.
-- Go to the [Intel Developer Cloud management console](https://scheduler.cloud.intel.com/#/systems) and click on the tab called *View Instances*.
-- You can copy the SSH command to access your Gaudi2 instance remotely!
+1. Go to the [Intel Developer Cloud landing page](https://www.intel.com/content/www/us/en/developer/tools/devcloud/services.html) and sign in to your account or register if you do not have one.
+2. Go to the [Intel Developer Cloud management console](https://scheduler.cloud.intel.com/#/systems).
+3. Select *Habana Gaudi2 Deep Learning Server featuring eight Gaudi2 HL-225H mezzanine cards and latest Intel® Xeon® Processors* and click on *Launch Instance* in the lower right corner as shown below.  ![Cloud Architecture](https://huggingface.co/blog/assets/habana-gaudi-2-benchmark/launch_instance.png)
+4. You can then request an instance:  ![Cloud Architecture](https://huggingface.co/blog/assets/habana-gaudi-2-benchmark/request_instance.png)
+5. Once your request is validated, re-do step 3 and click on *Add OpenSSH Publickey* to add a payment method (credit card or promotion code) and a SSH public key that you can generate with `ssh-keygen -t rsa -b 4096 -f ~/.ssh/id_rsa`. You may be redirected to step 3 each time you add a payment method or a SSH public key.
+6. Re-do step 3 and then click on *Launch Instance*. You will have to accept the proposed general conditions to actually launch the instance.
+7. Go to the [Intel Developer Cloud management console](https://scheduler.cloud.intel.com/#/systems) and click on the tab called *View Instances*.
+8. You can copy the SSH command to access your Gaudi2 instance remotely!
 
 > If you terminate the instance and want to use Gaudi2 again, you will have to re-do the whole process.
 
@@ -113,5 +105,3 @@ If you are interested in accelerating your Machine Learning training and inferen
 - [Accelerate Transformer Model Training with Hugging Face and Habana Labs](https://developer.habana.ai/events/accelerate-transformer-model-training-with-hugging-face-and-habana-labs/)
 
 Thanks for reading! If you have any questions, feel free to contact me, either through [Github](https://github.com/huggingface/optimum-habana) or on the [forum](https://discuss.huggingface.co/c/optimum/59). You can also connect with me on [LinkedIn](https://www.linkedin.com/in/regispierrard/).
-
-### Community

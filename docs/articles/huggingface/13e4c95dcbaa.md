@@ -5,31 +5,12 @@ original_title: Egyptian and Nigerian English join the Open ASR Leaderboard
 url: https://huggingface.co/blog/open-asr-leaderboard-liva
 date: 2026-11-06
 lang: zh
-captured: 2026-11-07
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 218d35e968e5
+body_sha: 5494bef2b80a
 ---
-
-# 埃及英语与尼日利亚英语加入 Open ASR 排行榜
-
-Published November 6, 2026
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 几个月前，我们为 [Open ASR Leaderboard](https://huggingface.co/spaces/hf-audio/open_asr_leaderboard) 引入了私有测试集：来自 Appen 和 DataOceanAI 的 11 个子集，涵盖 5 种口音的朗读与自然会话语音（[博客](https://huggingface.co/blog/open-asr-leaderboard-private-data)）。社区反响非常热烈，许多人**特别强调了保留测试集对于构建可信评测的重要性**。此后，我们又通过 Voice Arena 补充了一个针对印度口音英语的私有子集（[博客](https://huggingface.co/blog/open-asr-leaderboard-global-south)）。
 
@@ -46,8 +27,8 @@ Published November 6, 2026
 
 随着这些全新口音的加入，我们现在可以基于 [Kachru 的英语三同心圆理论](https://en.wikipedia.org/wiki/World_Englishes#Kachru%27s_Three_Circles_of_English) 呈现更加丰富的口音细分（感谢 Hume AI 在其[排行榜](https://huggingface.co/spaces/HumeAI/asr-leaderboard)中提出的这一巧思）。Open ASR Leaderboard 现在将分别汇报：
 
-- 美国英语 vs. 非美口音（*英国、澳大利亚、加拿大、印度、尼日利亚、埃及*）
-- 内圈（*美国、英国、澳大利亚、加拿大*）vs. 外圈与扩展圈（*印度、尼日利亚、埃及*）
+1. 美国英语 vs. 非美口音（*英国、澳大利亚、加拿大、印度、尼日利亚、埃及*）
+2. 内圈（*美国、英国、澳大利亚、加拿大*）vs. 外圈与扩展圈（*印度、尼日利亚、埃及*）
 
 未来随着更多口音的加入，我们还会进一步拆分外圈与扩展圈。
 
@@ -56,21 +37,3 @@ Published November 6, 2026
 ## About Liva AI
 
 Liva AI 通过真实用户使用的消费级产品采集多模态交互数据。由于 Liva 同时拥有数据采集环境与分发渠道，它可以围绕模型在特定领域、行业、语言、模态及交互类型上的能力短板进行针对性产品设计。这使其能够捕获在真实产品使用中自然涌现的高语境、高质量交互行为，而非人工诱导或基于特定任务的机械互动。
-
-### Community
-
-![](https://huggingface.co/avatars/ab7fc92bae0354165d3f9890ac7f5b0b.svg)
-
-wookute221
-
-about 7 hours ago
-
-hay
-
-
-
-
-
-
-
-## Spaces mentioned in this article 2

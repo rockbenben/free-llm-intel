@@ -5,33 +5,13 @@ original_title: Diffusers welcomes Stable Diffusion 3
 url: https://huggingface.co/blog/sd3
 date: 2024-06-12
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: e468ea23d440
+body_sha: 67816d296818
 ---
 
-# 🧨 Diffusers welcomes Stable Diffusion 3
-
-					June 12, 2024
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-This article is also available in Chinese [简体中文](https://huggingface.co/blog/zh/sd3).
+The publisher also provides a [Simplified Chinese edition](https://huggingface.co/blog/zh/sd3).
 
 [Stable Diffusion 3](https://stability.ai/news/stable-diffusion-3-research-paper) (SD3), Stability AI’s latest iteration of the Stable Diffusion family of models, is now available on the Hugging Face Hub and can be used with 🧨 Diffusers.
 
@@ -39,9 +19,9 @@ The model released today is Stable Diffusion 3 Medium, with 2B parameters.
 
 As part of this release, we have provided:
 
-- Models on the Hub
-- Diffusers Integration
-- SD3 Dreambooth and LoRA training scripts
+1. Models on the Hub
+2. Diffusers Integration
+3. SD3 Dreambooth and LoRA training scripts
 
 ## Table Of Contents
 
@@ -69,7 +49,7 @@ In addition to architectural changes, SD3 applies a [conditional flow-matching o
 
 The rectified flow-matching sampling process is simpler and performs well when reducing the number of sampling steps. To support inference with SD3, we have introduced a new scheduler (`FlowMatchEulerDiscreteScheduler`) with a rectified flow-matching formulation and Euler method steps. It also implements resolution-dependent shifting of the timestep schedule via a `shift` parameter. Increasing the `shift` value handles noise scaling better for higher resolutions. It is recommended to use `shift=3.0` for the 2B model.
 
-To quickly try out SD3, refer to the application below:
+The original publication also offered an interactive demo.
 
 ## Using SD3 with Diffusers
 
@@ -137,7 +117,7 @@ To account for this, the Diffusers integration ships with memory optimizations t
 
 ### Running Inference with Model Offloading
 
-The most basic memory optimization available in Diffusers allows you to offload the components of the model to the CPU during inference in order to save memory while seeing a slight increase in inference latency. Model offloading will only move a model component onto the GPU when it needs to be executed while keeping the remaining components on the CPU.
+The most basic memory optimization available in Diffusers allows you to offload the components of the model to the CPU during inference in order to save memory at the cost of additional inference latency. Model offloading will only move a model component onto the GPU when it needs to be executed while keeping the remaining components on the CPU.
 
 ```
 import torch
@@ -154,7 +134,7 @@ image = pipe(prompt).images[0]
 
 ### Dropping the T5 Text Encoder during Inference
 
-[Removing the memory-intensive 4.7B parameter T5-XXL text encoder during inference](https://arxiv.org/html/2403.03206v1#S5.F9) can significantly decrease the memory requirements for SD3 with only a slight loss in performance.
+[Removing the memory-intensive 4.7B parameter T5-XXL text encoder during inference](https://arxiv.org/html/2403.03206v1#S5.F9) can significantly decrease the memory requirements for SD3 with a reported small loss in generation quality.
 
 ```
 import torch
@@ -214,7 +194,7 @@ For our memory benchmarks, we use 3 iterations of pipeline calls for warming up 
 
 ## Performance Optimizations for SD3
 
-To boost inference latency, we can use `torch.compile()` to obtain an optimized compute graph of the `vae` and the `transformer` components.
+To reduce inference latency, we can use `torch.compile()` to obtain an optimized compute graph of the `vae` and the `transformer` components.
 
 ```
 import torch
@@ -251,7 +231,9 @@ image.save("sd3_hello_world.png")
 
 *Refer [here](https://gist.github.com/sayakpaul/508d89d7aad4f454900813da5d42ca97) for the full script.*
 
-We benchmarked the performance of `torch.compile()`on SD3 on a single 80GB A100 machine using `fp16` precision and PyTorch 2.3. We ran 10 iterations of a pipeline inference call with 20 diffusion steps. We found that the average inference time with the compiled versions of the models was **0.585 seconds,** *a 4X speed up over eager execution*.
+We benchmarked the performance of `torch.compile()`on SD3 on a single 80GB A100 machine using `fp16` precision and PyTorch 2.3. We ran 10 iterations of a pipeline inference call with 20 diffusion steps. We found that the average inference time with the compiled versions of the models was **0.585 seconds,** *a 4X speed up over eager execution in that 20-step benchmark*.
+
+*Reading note: the memory table uses default pipeline arguments, while the compilation test explicitly uses 20 diffusion steps; do not directly divide their reported timings. These are historical 2024 measurements, not guarantees for other hardware or current versions.*
 
 ## Dreambooth and LoRA fine-tuning
 
@@ -288,5 +270,3 @@ accelerate launch train_dreambooth_lora_sd3.py \
 ## Acknowledgements
 
 Thanks to the Stability AI team for making Stable Diffusion 3 happen and providing us with its early access. Thanks to [Linoy](https://huggingface.co/linoyts) for helping us with the blogpost thumbnail.
-
-### Community

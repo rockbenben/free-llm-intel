@@ -5,11 +5,13 @@ original_title: Piloting a speed limit on AI self-improvement
 url: https://www.anthropic.com/news/piloting-a-speed-limit
 date: 2026-12-21
 lang: en
-captured: 2026-12-23
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: fcdbeb57faec
+body_sha: bcad5d7bc720
 ---
+
+![A hand-drawn line bounces across a blue sky, then settles into a row of evenly spaced dots on graph paper, the first marked by a yellow square.](https://assets.claude.com/adcbf66d12375943bbea42264bb827ad5a1e7b38.jpg?w=2560&q=70&fm=webp&fit=max)
 
 ## Introduction
 
@@ -37,16 +39,16 @@ Our pilot policy focused on slowing the capabilities work that most contributes 
 
 After a safety and alignment review, Model 8 became broadly available to staff for safety work. For capabilities research, they had to wait or use another model. In practice, the policy delayed four main kinds of capabilities work:
 
-- **Research on compute multipliers (CMs), **which are improvements to algorithms and methods that let us train or run a more capable model with the same amount of computing power. If a new algorithm reaches the same capability with half the compute, this has a similar effect to doubling available chips. These gains compound across model generations, and so are strong contributors to RSI. The new model couldn’t be used to look for CMs, whether by running automated searches, optimizing training data, conducting experiments, or developing new theory and algorithms.
+- **Research on compute multipliers (CMs),** which are improvements to algorithms and methods that let us train or run a more capable model with the same amount of computing power. If a new algorithm reaches the same capability with half the compute, this has a similar effect to doubling available chips. These gains compound across model generations, and so are strong contributors to RSI. The new model couldn’t be used to look for CMs, whether by running automated searches, optimizing training data, conducting experiments, or developing new theory and algorithms.
 - **Speeding up training.** The new model couldn’t be used to write kernels or optimizations to train models faster or at larger scale. It could still fix reliability problems and improve how we serve existing models.
 - **Environments and data for capabilities.** The new model couldn’t be used to build reinforcement learning (RL) environments, make existing environments harder, or design datasets that would be used mainly to advance capabilities. Environments whose core objective was alignment, model behavior, interpretability, safeguards, or security were permitted.
 - **Directing other models to do this work.** For example, the new model couldn’t be used to manage another model’s search for compute multipliers.
 
 Other work was allowed by default, including math and science research, fixing security issues, building products, and evaluating Model 8 itself. We also permitted some work that was closer to the line, such as:
 
-- **Fixing reward hacks. **The new model could fix flaws in existing RL environments that reward a model for cheating instead of doing the task. This is critical for improving model alignment, but it can sometimes indirectly make future models more capable.
+- **Fixing reward hacks.** The new model could fix flaws in existing RL environments that reward a model for cheating instead of doing the task. This is critical for improving model alignment, but it can sometimes indirectly make future models more capable.
 - **Reviewing code.** The new model could review code, including code for research. This catches bugs and security problems, but it also helps that research indirectly. The new model was not allowed to propose changes meant to make future models more capable.
-- **Understanding how models work. **The new model could do interpretability research, which looks at what happens inside a model as it generates responses. This helps to check a model’s safety, but a better understanding can also help improve models.
+- **Understanding how models work.** The new model could do interpretability research, which looks at what happens inside a model as it generates responses. This helps to check a model’s safety, but a better understanding can also help improve models.
 
 ## Implementing the policy
 
@@ -57,7 +59,7 @@ To enforce the policy and help people understand where it applied, we also:
 - **Asked for commitment.** Before employees could use the new model on a project in key internal research tools, we required them to attest that they wouldn’t use the new model for the paused kinds of work.
 - **Ruled on unclear cases.** People and agents could ask questions about the policy, with a small team answering over 95% within 24 hours and adjudicating unclear cases.
 - **Looked for violations.** The same team used groups of AI agents to search for any work that didn’t follow the policy, then investigated potential problems. When we found violations (generally minor and unintentional, as described below), we asked the owners to stop the work or move it to another model.
-- **Revised the policy. **We iterated on the policy in response to questions and issues.
+- **Revised the policy.** We iterated on the policy in response to questions and issues.
 
 Not every case was clear, and some required substantial deliberation. One challenge was work that advances safety *and* capabilities. In those gray areas, we weighed how much the work would speed up RSI against how much delaying it would set back safety. We generally allowed useful safety work when any capability gain was an indirect side effect: for example, Model 8 could grade a model’s behavior during alignment training, but couldn’t judge which training changes would make it more capable.
 
@@ -79,7 +81,7 @@ This process raised some hard questions. One was how to handle the results of al
 
 A preliminary check at the end of the waiting period found no results in training data that should have been held back, but it may have missed some, and we couldn’t be sure we could keep them out over time.[4](https://www.anthropic.com/news/piloting-a-speed-limit#footnote-4) We can’t yet enforce this rule reliably, so we lifted it after the waiting period, along with the policy’s other limits on using Model 8’s work products. Later models can now be trained on those results.
 
-For future waiting periods, we’re considering setting rules based on *where *work takes place to help draw a line between work likely to contribute to model training for capabilities and research done for its own sake. We already separate our teams into digital compartments to limit who can see sensitive work. In compartments focused on model training, we could use a broader, simpler definition of what has to wait (e.g., most capabilities-relevant data generation), which would require fewer judgment calls. Elsewhere, research done for its own sake would not be subject to these restrictions. Our security policies would prohibit moving sensitive training work to another compartment to avoid the waiting period. We’re still working out the details.
+For future waiting periods, we’re considering setting rules based on *where* work takes place to help draw a line between work likely to contribute to model training for capabilities and research done for its own sake. We already separate our teams into digital compartments to limit who can see sensitive work. In compartments focused on model training, we could use a broader, simpler definition of what has to wait (e.g., most capabilities-relevant data generation), which would require fewer judgment calls. Elsewhere, research done for its own sake would not be subject to these restrictions. Our security policies would prohibit moving sensitive training work to another compartment to avoid the waiting period. We’re still working out the details.
 
 We’re also considering red-teaming the policy by asking our own researchers to look for ways to advance AI R&D capabilities without breaking the rules. Finding any loopholes would help us improve our approach, and could help policymakers write more careful legislation.
 
@@ -95,10 +97,10 @@ The pilot shows how a waiting period can work in practice. It reinforced our cau
 
 ## Footnotes
 
-01We counted the 14 days from December 3. Our internal policy took effect on December 4.
+1. We counted the 14 days from December 3. Our internal policy took effect on December 4.
 
-02Setting the capabilities bar for a waiting period too low has a downside: if a model is better aligned and not meaningfully more capable, requiring that developers wait to use it for AI R&D can discourage switching to better-aligned models. We’d hope that companies would stop using a model with alignment problems, so waiting periods may need to be paired with other incentives to do so.
+2. Setting the capabilities bar for a waiting period too low has a downside: if a model is better aligned and not meaningfully more capable, requiring that developers wait to use it for AI R&D can discourage switching to better-aligned models. We’d hope that companies would stop using a model with alignment problems, so waiting periods may need to be paired with other incentives to do so.
 
-03We estimated 0.3% (95% CI: 0.1% to 1.1%) for Model 8 and 12% (95% CI: 11% to 14%) for Model 7 using an agent to classify a random sample of transcripts and research jobs (taking more samples from the projects that used more compute). This covers almost all of our research jobs and all of our transcripts except transcripts from (1) tools outside our primary AI R&D platform and (2) restricted-access projects outside AI R&D. Both estimates also exclude compute used to continue evaluating each model and training new versions (which our policy allows) because the amount of training and evaluation shifts over time and would make the two models harder to compare.
+3. We estimated 0.3% (95% CI: 0.1% to 1.1%) for Model 8 and 12% (95% CI: 11% to 14%) for Model 7 using an agent to classify a random sample of transcripts and research jobs (taking more samples from the projects that used more compute). This covers almost all of our research jobs and all of our transcripts except transcripts from (1) tools outside our primary AI R&D platform and (2) restricted-access projects outside AI R&D. Both estimates also exclude compute used to continue evaluating each model and training new versions (which our policy allows) because the amount of training and evaluation shifts over time and would make the two models harder to compare.
 
-04We checked this using an agent to trace how each dataset and training environment was made and whether the new model contributed to it. This covers our new synthetic pretraining data, our new fine-tuning datasets, and the training environments in a recent test run.
+4. We checked this using an agent to trace how each dataset and training environment was made and whether the new model contributed to it. This covers our new synthetic pretraining data, our new fine-tuning datasets, and the training environments in a recent test run.

@@ -1,18 +1,18 @@
 ---
 vendor: aws_bedrock
-title: Build an intelligent contract management solution with Amazon Quick Suite and Bedrock AgentCore
+title: 使用 AWS Quick 与 Bedrock AgentCore 构建智能合同管理方案
 original_title: Build an intelligent contract management solution with Amazon Quick Suite and Bedrock AgentCore
 url: https://aws.amazon.com/blogs/machine-learning/build-an-intelligent-contract-management-solution-with-amazon-quick-suite-and-bedrock-agentcore
 date: 2026-01-27
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 9ed0e8a0b7e9
+body_sha: 3f32dd73d078
 ---
 
-# 使用 AWS Quick 与 Bedrock AgentCore 构建智能合同管理解决方案
+# 使用 AWS Quick 与 Bedrock AgentCore 构建智能合同管理方案
 
 每年管理数百份合同的组织面临明显的效率问题：系统彼此割裂、流程复杂，团队不得不把大量时间花在合同审阅周期上。本方案通过 multi-agent 协作来应对这些挑战——多个专门化的 AI agent 可以同时处理合同分析的不同方面，在缩短周期时间的同时保持准确性与可管控性。
 
@@ -34,9 +34,23 @@ Quick 充当你的 agentic 工作空间，为聊天、调研、商业智能和�
 
 方案架构包含以下组件：
 
-- **Quick 组件：**  **Spaces** 用于合同管理工作流 **Chat agents** 用于对话式合同交互 **Knowledge bases** 用于集成存储在 Amazon S3 中的法律文档 **Topics** 用于集成结构化合同数据 **Actions** 用于连接用 Amazon Bedrock AgentCore 开发的自定义 agent **Flows** 用于周期性的半人工文档审阅流程 **Automate** 用于每日和每月的合同自动化任务
-- **由 AgentCore 驱动的 multi-agent 系统：**  **Contract collaboration agent**：负责协调工作流的中心编排者 **Legal agent**：分析法律条款并提取关键义务 **Risk agent**：评估财务与运营风险 **Compliance agent**：评估监管合规性
-- **支撑基础设施：**  [Amazon API Gateway](https://aws.amazon.com/api-gateway) 与 [AWS Lambda](https://aws.amazon.com/lambda) 用于管理 API 请求 [Amazon Simple Storage Service（Amazon S3）](https://aws.amazon.com/s3/) 用于文档存储 [Amazon Redshift](https://aws.amazon.com/redshift) 用于结构化数据
+- **Quick 组件：**
+    - **Spaces** 用于合同管理工作流
+    - **Chat agents** 用于对话式合同交互
+    - **Knowledge bases** 用于集成存储在 Amazon S3 中的法律文档
+    - **Topics** 用于集成结构化合同数据
+    - **Actions** 用于连接用 Amazon Bedrock AgentCore 开发的自定义 agent
+    - **Flows** 用于周期性的半人工文档审阅流程
+    - **Automate** 用于每日和每月的合同自动化任务
+- **由 AgentCore 驱动的 multi-agent 系统：**
+    - **Contract collaboration agent**：负责协调工作流的中心编排者
+    - **Legal agent**：分析法律条款并提取关键义务
+    - **Risk agent**：评估财务与运营风险
+    - **Compliance agent**：评估监管合规性
+- **支撑基础设施：**
+    - [Amazon API Gateway](https://aws.amazon.com/api-gateway) 与 [AWS Lambda](https://aws.amazon.com/lambda) 用于管理 API 请求
+    - [Amazon Simple Storage Service（Amazon S3）](https://aws.amazon.com/s3/) 用于文档存储
+    - [Amazon Redshift](https://aws.amazon.com/redshift) 用于结构化数据
 
 ## 合同管理工作流
 
@@ -51,11 +65,11 @@ Quick 充当你的 agentic 工作空间，为聊天、调研、商业智能和�
 
 下面我们看一个处理示例服务协议合同的例子。该工作流包含以下步骤：
 
-- **contract collaboration agent** 判断该文档需要法律、风险和合规三方面分析。
-- **legal agent** 提取当事方、付款条款和义务。
-- **risk agent** 识别财务敞口与谈判筹码。
-- **compliance agent** 评估监管要求并标记潜在问题。
-- **contract collaboration agent** 把各项发现汇总为一份完整报告。
+1. **contract collaboration agent** 判断该文档需要法律、风险和合规三方面分析。
+2. **legal agent** 提取当事方、付款条款和义务。
+3. **risk agent** 识别财务敞口与谈判筹码。
+4. **compliance agent** 评估监管要求并标记潜在问题。
+5. **contract collaboration agent** 把各项发现汇总为一份完整报告。
 
 ## 前提条件
 
@@ -73,10 +87,10 @@ Quick 充当你的 agentic 工作空间，为聊天、调研、商业智能和�
 
 你的 AWS 管理员可以通过以下方式启用 Quick：
 
-- 登录 AWS Management Console
-- 在控制台中导航到 Quick
-- 为你的组织订阅 Quick 服务
-- 按需配置身份与访问管理
+1. 登录 AWS Management Console
+2. 在控制台中导航到 Quick
+3. 为你的组织订阅 Quick 服务
+4. 按需配置身份与访问管理
 
 Quick 启用后，请访问 [AWS Quick Web 界面](https://quicksight.aws.amazon.com/)并使用你的凭据登录。
 
@@ -90,8 +104,11 @@ Quick 启用后，请访问 [AWS Quick Web 界面](https://quicksight.aws.amazon
 
 请按以下步骤操作：
 
-- 导航到 **Knowledge bases**：在 Integrations 区域中选择 **Knowledge bases**。
-- 添加 Amazon S3 集成：  选择 **Amazon S3** 作为数据源。配置将用于存放合同文档的 S3 bucket。知识库创建完成后，把它添加到 **Contract Management** 空间。
+1. 导航到 **Knowledge bases**：在 Integrations 区域中选择 **Knowledge bases**。
+2. 添加 Amazon S3 集成：
+    - 选择 **Amazon S3** 作为数据源。
+    - 配置将用于存放合同文档的 S3 bucket。
+    - 知识库创建完成后，把它添加到 **Contract Management** 空间。
 
 ![知识库与 S3 集成](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/01/26/ML-19870-image-3-1.jpeg)
 
@@ -99,19 +116,22 @@ Quick 启用后，请访问 [AWS Quick Web 界面](https://quicksight.aws.amazon
 
 请按以下步骤操作：
 
-- **Add dataset**：在 **Datasets** 区域中，为结构化合同数据配置你的合同数据仓库（Amazon Redshift）。按 [Creating a dataset from a database](https://docs.aws.amazon.com/quicksuite/latest/userguide/create-a-database-data-set.html) 中的说明操作，并等待数据集配置完成。
-- **Add data topics**：在 **Topics** 区域中，集成结构化合同数据源，例如：  合同数据库 供应商信息系统 合规跟踪系统
+1. **Add dataset**：在 **Datasets** 区域中，为结构化合同数据配置你的合同数据仓库（Amazon Redshift）。按 [Creating a dataset from a database](https://docs.aws.amazon.com/quicksuite/latest/userguide/create-a-database-data-set.html) 中的说明操作，并等待数据集配置完成。
+2. **Add data topics**：在 **Topics** 区域中，集成结构化合同数据源，例如：
+    - 合同数据库
+    - 供应商信息系统
+    - 合规跟踪系统
 
 关于在 Quick 中添加 Topics，请参阅 [Adding datasets to a topic in AWS Quick Sight](https://docs.aws.amazon.com/quicksuite/latest/userguide/topics-data-add.html)。
 
-- 把 Topics 添加到你的空间：将相关的 Topics 添加到你的 **Contract Management** 空间。
+3. 把 Topics 添加到你的空间：将相关的 Topics 添加到你的 **Contract Management** 空间。
 
 ## 设置第二部分：部署 Amazon Bedrock AgentCore
 
 Amazon Bedrock AgentCore 提供企业级基础设施来部署 AI agent，并具备会话隔离：每个会话运行时拥有隔离的 CPU、内存和文件系统资源。这在用户会话之间形成隔离，有助于保护有状态的 agent 推理过程。
 
-- 所需代码可在该 [GitHub 仓库](https://github.com/aws-samples/sample-industry-genai/tree/main/Intelligent-Contract-Management-with-QuickSuite-and-AgentCore)中找到。请进入子目录 `legal-contract-solution/deployment`。
-- 该方案包含一个功能完备的 `deploy_agents.py` 脚本，通过云端构建完成把 AI agent 部署到 AWS 的全过程。这些步骤要求 **Python>=3.10**。
+1. 所需代码可在该 [GitHub 仓库](https://github.com/aws-samples/sample-industry-genai/tree/main/Intelligent-Contract-Management-with-QuickSuite-and-AgentCore)中找到。请进入子目录 `legal-contract-solution/deployment`。
+2. 该方案包含一个功能完备的 `deploy_agents.py` 脚本，通过云端构建完成把 AI agent 部署到 AWS 的全过程。这些步骤要求 **Python>=3.10**。
 
 ```
 pip3 install -r requirements.txt
@@ -122,10 +142,21 @@ python3 deploy_agents.py
 
 部署过程完全自动化，负责处理：
 
-- **依赖管理**：  按需自动安装 `bedrock-agentcore-starter-toolkit` 校验所需的 Python 包是否可用
-- **AWS 基础设施搭建**：  创建具有 agent 执行所需权限的 IAM 角色 为容器镜像设置 [Amazon Elastic Container Registry（Amazon ECR）](https://aws.amazon.com/ecr) 仓库 配置 [Amazon CloudWatch](https://aws.amazon.com/cloudwatch) 日志用于监控
-- **Agent 部署**：  部署四个专门化的 agent 使用 [AWS CodeBuild](https://aws.amazon.com/codebuild) 进行云端 ARM64 容器构建 无需本地 Docker——构建在 AWS 基础设施中完成
-- **配置管理**：  自动配置 agent 通信协议 在 agent 之间设置安全边界 建立监控与可观测性
+- **依赖管理**：
+    - 按需自动安装 `bedrock-agentcore-starter-toolkit`
+    - 校验所需的 Python 包是否可用
+- **AWS 基础设施搭建**：
+    - 创建具有 agent 执行所需权限的 IAM 角色
+    - 为容器镜像设置 [Amazon Elastic Container Registry（Amazon ECR）](https://aws.amazon.com/ecr) 仓库
+    - 配置 [Amazon CloudWatch](https://aws.amazon.com/cloudwatch) 日志用于监控
+- **Agent 部署**：
+    - 部署四个专门化的 agent
+    - 使用 [AWS CodeBuild](https://aws.amazon.com/codebuild) 进行云端 ARM64 容器构建
+    - 无需本地 Docker——构建在 AWS 基础设施中完成
+- **配置管理**：
+    - 自动配置 agent 通信协议
+    - 在 agent 之间设置安全边界
+    - 建立监控与可观测性
 
 agent 部署完成后，你可以在 Amazon Bedrock AgentCore 控制台中看到它们，如下图所示。
 
@@ -148,8 +179,10 @@ Quick 可以通过 actions 集成连接企业解决方案与 agent，让工具�
 
 在 **Actions** 区域中，准备好用于连接由 AgentCore 部署的 agent 的集成点：
 
-- 从工作目录中获取 OpenAPI 规范文件 `quicksuite_openapi_schema.json`。
-- 在 **Integrations/Actions** 区域中进入 **OpenAPI Specification**。通过上传 `api_gateway_openapi_schema.json` 文件创建新的 OpenAPI 集成，并为提供的 agent 填写下面的 **Name** 与 **Description**。使用 `quicksuite_integration_config.json` 文件中的信息填写端点 URL。  **Name**：Legal Contract Analyzer **Description**：利用 AI agent 对法律合同进行条款提取、风险评估与合规检查
+1. 从工作目录中获取 OpenAPI 规范文件 `quicksuite_openapi_schema.json`。
+2. 在 **Integrations/Actions** 区域中进入 **OpenAPI Specification**。通过上传 `api_gateway_openapi_schema.json` 文件创建新的 OpenAPI 集成，并为提供的 agent 填写下面的 **Name** 与 **Description**。使用 `quicksuite_integration_config.json` 文件中的信息填写端点 URL。
+    - **Name**：Legal Contract Analyzer
+    - **Description**：利用 AI agent 对法律合同进行条款提取、风险评估与合规检查
 
 **设置 chat agent 定义细节**
 
@@ -163,7 +196,10 @@ Quick 可以通过 actions 集成连接企业解决方案与 agent，让工具�
 - **响应格式：**  `提供结构化分析，包含清晰的风险分类、严重程度等级和可执行的建议。关键发现用项目符号列表，优先建议用编号列表。`
 - **长度：**  `覆盖所有关键方面的全面分析，同时保持清晰并聚焦于可执行的洞察。`
 - **欢迎消息：**  `欢迎使用 Legal Contract AI Analyzer。上传合同即可进行智能分析与风险评估。`
-- **推荐 prompt：**  `分析这份合同中的潜在法律风险与合规问题` `审阅本协议中的责任条款，找出需警惕的危险信号` `评估本合同中的终止条件与通知要求`
+- **推荐 prompt：**
+    - `分析这份合同中的潜在法律风险与合规问题`
+    - `审阅本协议中的责任条款，找出需警惕的危险信号`
+    - `评估本合同中的终止条件与通知要求`
 
 ## 测试你的合同管理方案
 

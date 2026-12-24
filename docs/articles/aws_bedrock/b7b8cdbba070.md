@@ -5,14 +5,18 @@ original_title: Building ambient agents with Amazon Bedrock AgentCore: From even
 url: https://aws.amazon.com/blogs/machine-learning/building-ambient-agents-with-amazon-bedrock-agentcore-from-event-driven-signals-to-human-in-the-loop-workflows
 date: 2026-10-01
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: cadceecb1d29
+body_sha: 22472db8c0b2
 ---
 
+# 用 Amazon Bedrock AgentCore 构建环境智能体：从事件驱动信号到人在回路工作流
+
 大规模处理文档的团队都熟悉这套例行流程：文件落到存储里，有人注意到、逐个打开、决定它需要什么，并路由去审阅。监控告警以同样的方式排队，等着人来处理。浪费在人工分类上的时间，正是环境智能体（ambient agents）要解决的运营问题。想象一个文件落到你的 Amazon Simple Storage Service (Amazon S3) 桶里，几秒之内你的 Jobs 页面上就出现一个待运行（如果你那样配置了，可能已经在运行）的作业。智能体分析该文件、呈现发现，并在采取下一步之前征求你的批准。事件本身就是 prompt。这就是一个环境智能体：它响应事件流，在需要时通过单个 `ask_human` 工具暂停以等待人工输入，并在人回答后从它停下的地方恢复。
+
+[![环境智能体概览图。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/25/ML-19851-1.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/25/ML-19851-1.png)
 
 图 1：环境智能体在 AgentCore Runtime 上响应一个事件并暂停等待人工输入的概览
 
@@ -81,6 +85,8 @@ Event → Signal → Agent → [Optional human interaction] → Action
 
 同一机制支撑多种提示模式，读者可能从更广泛的智能体文献中认出它们：一个 Notify 回合（智能体只报告结果）、一个 Question 回合（它请求澄清）、一个 Review 回合（它提议一个动作并等待 `APPROVE` / `REJECT` / `MODIFY`），以及一个 Error 回合（失败被记录到作业记录上，由用户决定是否重试）。这些是智能体如何撰写其问题的约定，而非独立的运行时模式。在平台层面，正好只有一条代码路径和正好只有一个封装。
 
+[![人在回路交互模式。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/25/ML-19851-2.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/25/ML-19851-2.png)
+
 图 2：Notify、Question 和 Review 人在回路模式，全部通过 ask_human 工具呈现
 
 ## 架构概览
@@ -93,11 +99,16 @@ Event → Signal → Agent → [Optional human interaction] → Action
 
 - **Amazon S3**（带事件通知）在文件上传时充当信号的入口点。前缀和后缀过滤被下推到桶的通知配置中，因此 signal processor 只对那些可能匹配某个信号的事件被调用。
 - **Amazon SQS** 把 API Gateway 请求与智能体调用解耦。一个作业执行队列保存待处理的工作。一个死信队列（DLQ）捕获 worker 在配置的重试次数后仍无法处理的消息。
-- **三个流水线 Lambda 函数**把事件从接收带到智能体（API Gateway 后有一个单独的管理层，本节后面会描述）：  *Signal Processor* 把传入事件匹配到配置的信号定义并创建作业。*Job Execution* 在一个 Lambda 函数中有两个入口路径：一个排入消息的 API handler，和一个消费消息、带着作业上下文调用 AgentCore Runtime 的 SQS worker。*Scheduler* 在一分钟 cron 上触发，并把到期的计划作业排入同一个 SQS 队列。
+- **三个流水线 Lambda 函数**把事件从接收带到智能体（API Gateway 后有一个单独的管理层，本节后面会描述）：
+    - *Signal Processor* 把传入事件匹配到配置的信号定义并创建作业。
+    - *Job Execution* 在一个 Lambda 函数中有两个入口路径：一个排入消息的 API handler，和一个消费消息、带着作业上下文调用 AgentCore Runtime 的 SQS worker。
+    - *Scheduler* 在一分钟 cron 上触发，并把到期的计划作业排入同一个 SQS 队列。
 - **Amazon Bedrock AgentCore Runtime** 在隔离容器中运行智能体代码并支持长时间运行的工作负载。
 - **Amazon DynamoDB** 存储智能体注册表、作业记录、环境信号定义、聊天线程、会话历史和 Powertools 幂等记录。会话消息通过 `UpdateItem` + `list_append` 原子追加，因此并发写入者不会互相覆盖。
-- **Amazon API Gateway 后的五个管理层 Lambda 函数**暴露前端消费的 REST API（`agent_management`、`job_management`、`signal_management`、`chat_management`、`conversation_management`），外加一个 `chat_management` 异步调用的 `chat_execution` worker Lambda，使聊天 API 调用能立即返回。关于它们如何被配置，见[生产部署](https://aws.amazon.com/cn/blogs/machine-learning/building-ambient-agents-with-amazon-bedrock-agentcore-from-event-driven-signals-to-human-in-the-loop-workflows/#production-deployment)。
+- **Amazon API Gateway 后的五个管理层 Lambda 函数**暴露前端消费的 REST API（`agent_management`、`job_management`、`signal_management`、`chat_management`、`conversation_management`），外加一个 `chat_management` 异步调用的 `chat_execution` worker Lambda，使聊天 API 调用能立即返回。关于它们如何被配置，见[生产部署](https://aws.amazon.com/blogs/machine-learning/building-ambient-agents-with-amazon-bedrock-agentcore-from-event-driven-signals-to-human-in-the-loop-workflows/#production-deployment)。
 - **一个 React 前端**从 Amazon S3 经 Amazon CloudFront 服务，提供 Agent Management UI，用户在其中监控作业、与智能体聊天、响应问题并审阅待处理的动作。
+
+[![架构图：从 S3 经 SQS、Lambda、AgentCore Runtime、DynamoDB 流向 React 前端的事件流程。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/25/ML-19851-3.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/25/ML-19851-3.png)
 
 图 3：从 Amazon S3 经 Amazon SQS 和 AWS Lambda 到 AgentCore Runtime 的事件流，状态在 Amazon DynamoDB，并有 React 前端
 
@@ -158,6 +169,8 @@ def process_s3_signal(event):
 你只在通过 API 创建信号时设置 `configuration.bucketName`。上面示例展示的顶层 `bucketName` 由平台填充。DynamoDB GSI 分区键不能嵌套在一个 map 属性里，所以 `signal_management` 在每次写入时把 `configuration.bucketName` 镜像到顶层 `bucketName`，以便 `bucketName-signalId-index` GSI 能在每个 Amazon S3 事件上扇出到匹配的信号。
 
 `autoExecute` 标志是那个决定智能体自主触发还是人类先审阅作业的单一切换。Agent Management UI 里的 Signals 表单把它作为一个复选框暴露，与常见的 `enabled` 设置并列，因此改变行为是一次快速编辑，无需动代码或数据库。
+
+[![Signals 页面展示信号定义上的 autoExecute 开关。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/25/ML-19851-4.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/25/ML-19851-4.png)
 
 图 4：Signals 页面，在一个信号定义上带有 autoExecute 开关
 
@@ -425,6 +438,8 @@ def execute_task(job, human_response=None):
         "question": result.get("question"),
     }
 ```
+
+[![作业执行时序：API 入队、SQS worker、AgentCore 调用以及 DynamoDB 回写。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/25/ML-19851-5.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/25/ML-19851-5.png)
 
 图 5：作业执行序列，从 API 入队，经 SQS worker 和 AgentCore 调用，到 DynamoDB 写回
 
@@ -698,3 +713,18 @@ aws ecr delete-repository \
 ### 后续步骤
 
 克隆[参考实现](https://github.com/aws-samples/sample-ambient-agent)，并按顶层 README 进行部署和配置。
+
+延伸阅读：
+
+- [Amazon Bedrock AgentCore 文档](https://docs.aws.amazon.com/bedrock/)
+- [LangChain 文档](https://python.langchain.com/)
+- [AWS CDK 文档](https://docs.aws.amazon.com/cdk/)
+
+从小处着手，选择一个场景（文档处理或监控告警），再逐步扩展。克隆示例，让它连接你自己的事件源，看看 Jobs 页面可以帮你减少多少重复工作。
+
+## 关于作者
+
+- Juan Albarran
+- Kenton Blacutt
+- Andy Widjaja
+- Omar Hamden

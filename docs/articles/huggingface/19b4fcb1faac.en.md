@@ -5,60 +5,27 @@ original_title: BotPsy: On-Device Personal Assistant with a Sub-Billion-Paramete
 url: https://huggingface.co/blog/qvac/botpsy
 date: 2026-11-11
 lang: en
-captured: 2026-11-11
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: edc518d8a7d1
+body_sha: dfa04e181ded
 ---
-
-# BotPsy: On-Device Personal Assistant with a Sub-Billion-Parameter Agentic Language Model
-
-Team Article
-
-Published November 11, 2026
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 Frontier cloud LLMs carry high operational costs that can fluctuate unexpectedly, and relying on such third-party models introduces vulnerabilities, as providers can modify, deny, or deprecate access at any time. Furthermore, proprietary models offer limited customization for specific workflows, while posing risks to privacy, data control, and transparency. Besides, not every task demands frontier-level intelligence: small, specialized agents can be equally capable on specific tasks and significantly cheaper to run, since many routine or smaller workloads can be processed efficiently on-device. As intelligence per parameter continues to improve rapidly, we aim to stand at the forefront of this shift toward performant, privacy-focused, self-hosted models.
 
-Tether AI Research introduces **BotPsy**, a 0.8B-parameter model introduce **BotPsy**, a 0.8B-parameter model designed for function calling and agentic workflows, built on top of Qwen3.5-0.8B and suitable for on-device deployment. BotPsy is a "personal assistant" that uses tools to perform a variety of simple tasks for the user, in domains such as web search & research, travel & lifestyle, commerce & finance, business & customer operations, device & vehicle control, files & documents, calendar, and email & messaging. Due to its small parameter count, it is best suited to tasks of low to medium difficulty. BotPsy achieves state-of-the-art (SOTA) tool-use and agentic performance for its size, outperforming every model of up to 1.2B parameters that we tested (Figures 1 and 2). Designed for secure on-device workflows, it provides exceptional instruction-following reliability and efficiency while keeping user data private. As a small model, BotPsy still makes mistakes and is not intended for high-stakes use; please read the [Intended Use and Limitations](https://huggingface.co/blog/qvac/botpsy#intended-use-and-limitations) for more information.
+Tether AI Research introduces **BotPsy**, a 0.8B-parameter model designed for function calling and agentic workflows, built on top of Qwen3.5-0.8B and suitable for on-device deployment. BotPsy is a "personal assistant" that uses tools to perform a variety of simple tasks for the user, in domains such as web search & research, travel & lifestyle, commerce & finance, business & customer operations, device & vehicle control, files & documents, calendar, and email & messaging. Due to its small parameter count, it is best suited to tasks of low to medium difficulty. BotPsy achieves state-of-the-art (SOTA) tool-use and agentic performance for its size, outperforming every model of up to 1.2B parameters that we tested (Figures 1 and 2). Designed for on-device workflows, it aims to improve privacy and instruction-following efficiency. Local inference alone does not guarantee privacy when connected tools send information to external services. As a small model, BotPsy still makes mistakes and is not intended for high-stakes use; please read the [Intended Use and Limitations](https://huggingface.co/blog/qvac/botpsy#intended-use-and-limitations) for more information.
 
 🤗 [Model (safetensors)](https://huggingface.co/qvac/BotPsy-0.8B) | 📦 [GGUFs (bf16, Q8, Q4)](https://huggingface.co/qvac/BotPsy-0.8B-GGUFs)
 
+![Bar chart of tool-use and agentic benchmark scores for BotPsy-0.8B and four comparison models](https://cdn-uploads.huggingface.co/production/uploads/63aa76c43453852ef544bfa7/bcUf3apeKkPJWAx-JeaDQ.png)
+
 **Figure 1:** BotPsy-0.8B significantly outperforms its base model and leads five of the six tool-use and agentic benchmarks, including against Qwen3.5-2B-Think (2.5× its size); only on Claw-Eval does Qwen3.5-2B-Think edge ahead.
+
+![Bar chart of knowledge and instruction-following benchmark scores for BotPsy-0.8B and four comparison models](https://cdn-uploads.huggingface.co/production/uploads/63aa76c43453852ef544bfa7/880caLxnAH9jssZK8Gaks.png)
 
 **Figure 2:** *Knowledge:* tool-use training preserved and improved BotPsy's general knowledge compared to similarly sized models, though overall knowledge still scales primarily with parameter count. *Instruction following:* BotPsy excels at following explicit instructions and multi-turn tasks, though its performance drops as instructions accumulate and lags in lower-resource languages.
 
-### Copyright Complaints
+### Publisher’s copyright contact
 
 We will take appropriate actions in response to notice of copyright infringement. If you believe your work has been used or copied in a manner that infringes upon your intellectual property rights, please email [data-apps@tether.io](mailto:data-apps@tether.io) identifying and describing both the copyrighted work and alleged infringing content to file a notice of infringement.
 
@@ -84,11 +51,13 @@ We will take appropriate actions in response to notice of copyright infringement
 
 ## Broader Vision
 
-Building upon the foundation of BotPsy, future development by Tether Data, S.A. de C.V. (“Tether AI Research”, “we”, “our”) will focus on expanding on-device agentic capabilities to seamlessly integrate with an even broader array of hardware and local services. Tether's Hypersearch will evolve to support more robust decentralized peer-to-peer (P2P) queries, further ensuring private, encrypted web searches that bypass corporate trackers. QVAC Fabric local fine-tuning mechanisms will be optimized to adapt more deeply to individual user preferences, workflows, and specialized tool environments. Future iterations will allow the smartphone interface to smoothly delegate heavy computational tasks to home PCs or trusted secure P2P nodes during offline-online transitions. Privacy protocols will be continuously strengthened to guarantee that all personal data, credentials, and decisions remain strictly on local hardware. Collaborative features will be introduced to allow secure agent-to-agent communication across trusted local networks without compromising user confidentiality. Ultimately, these advancements will solidify BotPsy as a fully autonomous, highly capable personal AI ecosystem that keeps users entirely in control of their digital lives.
+Building upon the foundation of BotPsy, future development by Tether Data, S.A. de C.V. (“Tether AI Research”, “we”, “our”) will focus on expanding on-device agentic capabilities to seamlessly integrate with an even broader array of hardware and local services. Tether's Hypersearch will evolve to support more robust decentralized peer-to-peer (P2P) queries, further ensuring private, encrypted web searches that bypass corporate trackers. QVAC Fabric local fine-tuning mechanisms will be optimized to adapt more deeply to individual user preferences, workflows, and specialized tool environments. Future iterations will allow the smartphone interface to smoothly delegate heavy computational tasks to home PCs or trusted secure P2P nodes during offline-online transitions. The authors describe future privacy-protocol improvements aiming to keep personal data, credentials and decisions local; this is a roadmap, not a verified guarantee of current behavior. Collaborative features will be introduced to allow secure agent-to-agent communication across trusted local networks without compromising user confidentiality. Ultimately, these advancements will solidify BotPsy as a fully autonomous, highly capable personal AI ecosystem that keeps users entirely in control of their digital lives.
 
 ## Methodology
 
 BotPsy is based on Qwen3.5-0.8B and is post-trained in four sequential stages: Supervised Fine-Tuning (SFT), Multi-teacher On-Policy Distillation (MOPD), and two rounds of Reinforcement Learning (RL). Each stage uses the previous stage's best checkpoint as its starting point and benefits from a different learning signal: imitation of reference trajectories, the token distributions of much larger teacher models, and rule-based tool-calling rewards (see Figure 3).
+
+![Diagram of the four-stage BotPsy training recipe](https://cdn-uploads.huggingface.co/production/uploads/6158408ecc7a50d79f912a63/ChexLcqHGtdol8zF2em6b.png)
 
 **Figure 3:** BotPsy training recipe. The student goes through four stages. Three specialist Qwen3.5-4B teachers, each RL-trained for one skill, guide it during the distillation stage.
 
@@ -104,6 +73,8 @@ We first perform full-parameter supervised fine-tuning on tool-use conversations
 
 Next, the student is trained with on-policy distillation (OPD): it generates its own responses, and a specialist teacher provides feedback on every token, using the per-token reverse KL divergence as the training signal. To build the teachers, we first RL-trained three Qwen3.5-4B models to specialize in tool use, general reasoning, and instruction following. During training, every prompt is routed to one of these teachers. This stage mainly aims to recover knowledge and instruction following, which degraded during the SFT stage, although the tool-use metrics also increase (see Figure 4).
 
+![Line chart of mean tool-use, instruction-following and knowledge scores after each training stage](https://cdn-uploads.huggingface.co/production/uploads/6158408ecc7a50d79f912a63/0Dq2D0ruoR-B4nshEXfln.png)
+
 **Figure 4:** Mean score of each capability group after each training stage. SFT boosts tool use but pushes knowledge and instruction following below the base model; distillation brings both back above base, and the RL stages add further gains on all three.
 
 **Learning from rules and environments (RL stages)**
@@ -116,6 +87,8 @@ The second round widens the training mix to general-domain verifiable tasks: mat
 
 Each stage of training uses a different data mixture (Figure 5). The SFT stage focuses mainly on tool use and prepares the ground for the subsequent stages. The MOPD mixture combines tool-use, knowledge and instruction-following data, both to further improve function calling and to recover the general-domain regressions from the SFT stage. The first RL stage again focuses mainly on tool use, while the second RL stage shifts the balance toward general-domain data (instruction following, knowledge, math and code), keeping a smaller share of tool use.
 
+![Stacked bar chart of the training-data mix for each of the four stages](https://cdn-uploads.huggingface.co/production/uploads/6158408ecc7a50d79f912a63/TLjDv2MRtVGfua8lPVeqE.png)
+
 **Figure 5:** Approximate training-data composition per stage, grouped by capability.
 
 ## Results
@@ -126,15 +99,15 @@ BotPsy roughly doubles the tool-use performance of its Qwen3.5-0.8B base and is 
 
 | Benchmark | **BotPsy-0.8B** ours | Qwen3.5-0.8B-Think base · 1× | Qwen3.5-2B-Think 2.5× | LFM2.5-1.2B-Think 1.5× | MiniCPM5-1B-Think 1.25× |
 | --- | --- | --- | --- | --- | --- |
-| BFCL v4¹ | **44.0** | 23.4 | 37.7 | 28.1 | 22.8 |
-| ACEBench² | **58.7** | 30.1 | 55.4 | 39.4 | 24.5 |
-| τ-bench³ | **51.5** | 23.2 | 46.5 | 6.5 | 28.8 |
-| Claw-Eval⁴ | 46.5 | 39.3 | **48.9** | 31.6 | 31.0 |
-| BrowseComp-Plus⁵ | **4.5** | 1.9 | 2.8 | 0.2 | 0.8 |
-| ToolSandbox⁶ | **64.6** | 30.5 | 41.2 | 45.7 | 28.1 |
-| *Average* | ***45.0*** | *24.7* | *38.8* | *25.3* | *22.7* |
+| BFCL v4¹ | **44.0** | 23.4 | <u>37.7</u> | 28.1 | 22.8 |
+| ACEBench² | **58.7** | 30.1 | <u>55.4</u> | 39.4 | 24.5 |
+| τ-bench³ | **51.5** | 23.2 | <u>46.5</u> | 6.5 | 28.8 |
+| Claw-Eval⁴ | <u>46.5</u> | 39.3 | **48.9** | 31.6 | 31.0 |
+| BrowseComp-Plus⁵ | **4.5** | 1.9 | <u>2.8</u> | 0.2 | 0.8 |
+| ToolSandbox⁶ | **64.6** | 30.5 | 41.2 | <u>45.7</u> | 28.1 |
+| *Average* | ***45.0*** | *24.7* | *<u>38.8</u>* | *25.3* | *22.7* |
 
-**Table 1:** Tool-use and agentic benchmarks (0–100, higher is better). Best score per row in **bold**, second best underlined; multipliers give parameter count relative to BotPsy-0.8B. The average is the unweighted mean of the six benchmarks. See [Evaluation Footnotes](https://huggingface.co/blog/qvac/botpsy#evaluation-footnotes) for details of the evaluation setup.
+**Table 1:** Tool-use and agentic benchmarks (0–100, higher is better). Best score per row in **bold**, second best <u>underlined</u>; multipliers give parameter count relative to BotPsy-0.8B. The average is the unweighted mean of the six benchmarks. See [Evaluation Footnotes](https://huggingface.co/blog/qvac/botpsy#evaluation-footnotes) for details of the evaluation setup.
 
 ### Knowledge
 
@@ -142,10 +115,10 @@ Tool-use training did not cost general knowledge: GPQA Diamond rises from 33.2 t
 
 | Benchmark | **BotPsy-0.8B** ours | Qwen3.5-0.8B-Think base · 1× | Qwen3.5-2B-Think 2.5× | LFM2.5-1.2B-Think 1.5× | MiniCPM5-1B-Think 1.25× |
 | --- | --- | --- | --- | --- | --- |
-| GPQA Diamond⁷ | 38.1 | 33.2 | **59.9** | 35.0 | 15.8 |
-| MMLU-Pro⁸ | 48.9 | 41.6 | **65.5** | 39.4 | 40.0 |
+| GPQA Diamond⁷ | <u>38.1</u> | 33.2 | **59.9** | 35.0 | 15.8 |
+| MMLU-Pro⁸ | <u>48.9</u> | 41.6 | **65.5** | 39.4 | 40.0 |
 
-**Table 2:** General-knowledge benchmarks (0–100, higher is better). Best score per row in **bold**, second best underlined. See [Evaluation Footnotes](https://huggingface.co/blog/qvac/botpsy#evaluation-footnotes) for details of the evaluation setup.
+**Table 2:** General-knowledge benchmarks (0–100, higher is better). Best score per row in **bold**, second best <u>underlined</u>. See [Evaluation Footnotes](https://huggingface.co/blog/qvac/botpsy#evaluation-footnotes) for details of the evaluation setup.
 
 ### Instruction following
 
@@ -153,15 +126,17 @@ BotPsy is the best of the five at following explicit instructions: IFEval 90.8 (
 
 | Benchmark | **BotPsy-0.8B** ours | Qwen3.5-0.8B-Think base · 1× | Qwen3.5-2B-Think 2.5× | LFM2.5-1.2B-Think 1.5× | MiniCPM5-1B-Think 1.25× |
 | --- | --- | --- | --- | --- | --- |
-| IFEval⁹ | **90.8** | 59.7 | 80.0 | 85.6 | 78.4 |
-| IFBench⁹ | **55.9** | 22.0 | 40.9 | 33.9 | 40.6 |
-| Multi-IF¹⁰ | 67.2 | 43.2 | 66.9 | **68.2** | 53.4 |
+| IFEval⁹ | **90.8** | 59.7 | 80.0 | <u>85.6</u> | 78.4 |
+| IFBench⁹ | **55.9** | 22.0 | <u>40.9</u> | 33.9 | 40.6 |
+| Multi-IF¹⁰ | <u>67.2</u> | 43.2 | 66.9 | **68.2** | 53.4 |
 
-**Table 3:** Instruction-following benchmarks (0–100, higher is better). Best score per row in **bold**, second best underlined. See [Evaluation Footnotes](https://huggingface.co/blog/qvac/botpsy#evaluation-footnotes) for details of the evaluation setup.
+**Table 3:** Instruction-following benchmarks (0–100, higher is better). Best score per row in **bold**, second best <u>underlined</u>. See [Evaluation Footnotes](https://huggingface.co/blog/qvac/botpsy#evaluation-footnotes) for details of the evaluation setup.
 
 ### Multi-turn conversations
 
 The largest relative gains come in multi-turn, stateful interaction, where BotPsy leads four of the five multi-turn benchmarks (Figure 6). On BFCL v4 multi-turn it rises from 7.5 to 46.1, nearly double Qwen3.5-2B-Think (23.8), and on ACEBench Agent from 7.9 to 28.3 (Qwen3.5-2B-Think: 16.2). On τ²-bench it doubles its base in retail (67.8 vs 33.9, a narrow lead over Qwen3.5-2B-Think at 65.5) and reaches 82.5 in telecom, where the agent has to guide a user through troubleshooting over many turns (MiniCPM5-1B-Think: 74.0; Qwen3.5-2B-Think: 69.3). It is also the most reliable of the five at single calls (BFCL non-live: 83.0) and at not calling a tool when none fits (BFCL hallucination: 86.1).
+
+![Bar chart of multi-turn agentic benchmark scores for BotPsy-0.8B and four comparison models](https://cdn-uploads.huggingface.co/production/uploads/63aa76c43453852ef544bfa7/JU8KLX6dn8erOoMzTtyCI.png)
 
 **Figure 6:** Multi-turn agentic tasks: BFCL v4 multi-turn, ACEBench Agent, τ²-bench (retail, telecom) and τ³-bench (banking). BotPsy leads four of the five benchmarks; on τ³-banking, every model stays below 5.
 
@@ -177,6 +152,8 @@ BotPsy can handle a variety of use cases and scenarios. Figure 7 breaks the benc
 
 Simple scenarios score 70–79 in every app group with a meaningful sample (Communication & Social has only 6). Overall, BotPsy scores 75, about 21 points above its base model (54) and slightly above Qwen3.5-2B-Think (70).
 
+![Horizontal bar chart of per-app-group scores for simple and complex scenarios across five models](https://cdn-uploads.huggingface.co/production/uploads/63aa76c43453852ef544bfa7/NVGMf6mqm2UM9W3crjnLo.png)
+
 **Figure 7:** Mean per-scenario score (0–100, higher is better) by app group, for simple (left) and complex (right) scenarios. n gives the number of simple / complex scenarios in each group; the bottom row is the unweighted mean of the seven groups.
 
 ### The largest gains are in multi-step tasks
@@ -189,11 +166,15 @@ Complex Information Retrieval & Research scenarios score 15 (single calls: 79). 
 
 ## Inference efficiency
 
-BotPsy reaches correct answers with much less reasoning than its base, and with fewer turns on multi-turn agent tasks. This aligns with our explicit focus on reasoning efficiency throughout training. All comparisons below are made on the same questions or tasks (those that all five models answered correctly or solved), so differences in difficulty do not drive the numbers. Reasoning tokens are counted with each model's own tokenizer.
+BotPsy reaches correct answers with much less reasoning than its base, and with fewer turns on multi-turn agent tasks. This aligns with our explicit focus on reasoning efficiency throughout training. All comparisons below are made on the same questions or tasks (those that all five models answered correctly or solved), so differences in difficulty do not drive the numbers. Reasoning tokens are counted with each model’s own tokenizer; the common-correct subset and different tokenizers limit comparisons across all requests or actual wall-clock latency.
+
+![Scatter plots of accuracy against reasoning tokens per correct answer on four benchmarks](https://cdn-uploads.huggingface.co/production/uploads/63aa76c43453852ef544bfa7/fNN436jMA8p6HGDSuTnUT.png)
 
 **Figure 8:** Accuracy against reasoning tokens per correct answer on GPQA Diamond, MMLU-Pro, IFEval and IFBench. Tokens are measured on questions all five models answer correctly; accuracy is over all questions. Top-left is better; the dashed line is the Pareto frontier.
 
 **Shorter reasoning, with higher accuracy.** Compared with its base, BotPsy uses 1.4–3.1× fewer reasoning tokens per correct answer on GPQA Diamond (3,690 vs 11,563), MMLU-Pro (1,912 vs 5,105), IFEval (3,148 vs 4,433) and IFBench (4,204 vs 11,576), while scoring higher on all four (Figure 8). It is not the shortest model everywhere: LFM2.5-1.2B-Think writes shorter reasoning on MMLU-Pro, IFEval and IFBench, and MiniCPM5-1B-Think on IFEval and IFBench, but at lower accuracy than BotPsy on each.
+
+![Scatter plots of pass rate against assistant turns per solved task on tau2-bench retail and telecom](https://cdn-uploads.huggingface.co/production/uploads/642b07e6556ab448a07482d9/GOd60n8_MOX0p0jejcCNk.png)
 
 **Figure 9:** Pass rate against assistant turns per solved task on τ²-bench retail and telecom. Turns are measured on tasks all five models solve; pass rate is over all tasks. Top-left is better; the dashed line is the Pareto frontier.
 
@@ -208,7 +189,7 @@ It does this while passing 2.0× (retail) and 2.6× (telecom) as many tasks as t
 
 BotPsy has been developed to advance the state of the art and to support research and educational uses. Models developed based on our work could be suitable for tasks in domains such as device & system management (settings, files & documents, clocks & alarms), personal productivity & work (calendar & tasks, email, collaboration tools), communication (messaging), information retrieval & research (web search, weather, news), media & lifestyle (video, music, recipes & fitness, photos) and commerce & services (maps & travel, finance, shopping & delivery). Due to its small parameter count, it is **best suited to tasks of low to medium difficulty**.
 
-BotPsy has been primarily trained and tested in English, which is the recommended language. It has also been evaluated on Multi-IF, which covers seven additional languages (Chinese, French, Hindi, Italian, Portuguese, Russian and Spanish): it performs well in most of them, but scores much lower in Hindi and Russian. BotPsy is a small language model, and it makes mistakes. It is not intended for safety-critical or high-stakes automated decisions, or for applications involving money, personal information, health and other sensitive topics.
+BotPsy has been primarily trained and tested in English, which is the recommended language. It has also been evaluated on Multi-IF, which covers seven additional languages (Chinese, French, Hindi, Italian, Portuguese, Russian and Spanish): it performs well in most of them, but scores much lower in Hindi and Russian. BotPsy is a small language model, and it makes mistakes. It is not intended for safety-critical or high-stakes automated decisions, or for applications involving money, personal information, health and other sensitive topics. The reported 21% unsafe-response and 31% prompt-injection unsafe rates reinforce the need for authorization checks and isolation of untrusted tool outputs in any deployment.
 
 ## Citation
 
@@ -244,13 +225,3 @@ BotPsy has been primarily trained and tested in English, which is the recommende
 - ⁸ MMLU-Pro: accuracy.
 - ⁹ IFEval, IFBench: prompt-level strict accuracy.
 - ¹⁰ Multi-IF: average of 3 runs.
-
-
-
-
-
-
-
-
-
-### Community

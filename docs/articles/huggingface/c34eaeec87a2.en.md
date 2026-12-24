@@ -5,24 +5,11 @@ original_title: Hugging Face and VirusTotal collaborate to strengthen AI securit
 url: https://huggingface.co/blog/virustotal
 date: 2025-10-22
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 8386c4cc24d0
+body_sha: a4e096a1c3e6
 ---
-
-# Hugging Face and VirusTotal collaborate to strengthen AI security
-
-					October 22, 2025
-
-
-
-
-
-
-
-
-
 
 We’re excited to announce a new collaboration between Hugging Face and [VirusTotal](https://virustotal.com), the world’s leading threat-intelligence and malware analysis platform. This collaboration enhances the security of files shared across the Hugging Face Hub, helping protect the machine learning community from malicious or compromised assets.
 
@@ -45,6 +32,8 @@ By collaborating with VirusTotal, we’re adding an extra layer of protection an
 
 Whenever you visit a repository page or a file or directory page, the Hub will automatically retrieve VirusTotal information about the corresponding files. [Example](https://huggingface.co/Juronuim/xbraw2025/tree/main)
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/virustotal.png)
+
 Here’s what happens:
 
 - We compare the file hash against VirusTotal’s threat-intelligence database.
@@ -66,33 +55,3 @@ This provides valuable context to users and organizations before they download o
 If you’d like to learn more about this integration or explore ways to contribute to a safer open-source AI ecosystem, reach out to [security@huggingface.co](mailto:security@huggingface.co).
 
 Together, we can make AI collaboration not just open but secure by design.
-
-## Models mentioned in this article 1
-
-### Community
-
-rollercoasterX
-
-Oct 23, 2025
-
-
-This comment has been hidden (marked as Resolved)
-
-deleted
-
-Nov 4, 2025
-
-
-This comment has been hidden
-
-A0bd
-
-Dec 23, 2025
-
-how i can get extension
-
-Warrenschenck
-
-Feb 7
-
-What am I doing here?

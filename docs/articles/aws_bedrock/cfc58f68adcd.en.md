@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Build an intelligent photo search using Amazon Rekognition, Amazon Neptune, and Amazon Bedrock
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/build-an-intelligent-photo-search-using-amazon-rekognition-amazon-neptune-and-amazon-bedrock
 date: 2026-02-24
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: cffdb82dfb92
+body_sha: 88818fadcb23
 ---
 
 # Build an intelligent photo search using Amazon Rekognition, Amazon Neptune, and Amazon Bedrock
@@ -44,13 +44,13 @@ The architecture combines several AWS services to create a contextually aware ph
 
 The system follows a streamlined workflow:
 
-- Images are uploaded to S3 buckets with automatic Lambda triggers.
-- Reference photos in the faces/ prefix are processed to build recognition models.
-- New photos trigger Amazon Rekognition for face detection and object labeling.
-- Neptune stores connections between people, objects, and contexts.
-- Amazon Bedrock creates contextual descriptions using detected faces and relationships.
-- DynamoDB stores searchable metadata with fast retrieval capabilities.
-- Natural language queries traverse the Neptune graph for intelligent results.
+1. Images are uploaded to S3 buckets with automatic Lambda triggers.
+2. Reference photos in the faces/ prefix are processed to build recognition models.
+3. New photos trigger Amazon Rekognition for face detection and object labeling.
+4. Neptune stores connections between people, objects, and contexts.
+5. Amazon Bedrock creates contextual descriptions using detected faces and relationships.
+6. DynamoDB stores searchable metadata with fast retrieval capabilities.
+7. Natural language queries traverse the Neptune graph for intelligent results.
 
 The complete source code is available on [GitHub](https://github.com/aws-samples/sample-serverless-image-captioning-neptune).
 
@@ -101,21 +101,21 @@ The solution uses the following key Lambda functions:
 
 To deploy the solution, complete the following steps:
 
-- Run the following command to install dependencies:
+1. Run the following command to install dependencies:
 
 `pip install -r requirements_neptune.txt`
 
-- For a first-time setup, fun the following command to bootstrap the AWS CDK:
+2. For a first-time setup, fun the following command to bootstrap the AWS CDK:
 
 `cdk bootstrap`
 
-- Run the following command to provision AWS resources:
+3. Run the following command to provision AWS resources:
 
 `cdk deploy`
 
-- Set up [Amazon Cognito](https://aws.amazon.com/cognito/) user pool credentials in the web UI.
-- Upload reference photos to establish the recognition baseline.
-- Create sample family relationships using the API or web UI.
+4. Set up [Amazon Cognito](https://aws.amazon.com/cognito/) user pool credentials in the web UI.
+5. Upload reference photos to establish the recognition baseline.
+6. Create sample family relationships using the API or web UI.
 
 The system automatically handles face recognition, label detection, relationship resolution, and AI caption generation through the serverless pipeline, enabling natural language queries like “person’s mother with car” powered by Neptune graph traversals.
 
@@ -231,9 +231,9 @@ With these functions, you can manage large photo collections with complex relati
 
 Consider the following performance and scalability factors:
 
-- **Handling bulk uploads **– The system processes large photo collections efficiently, from small family albums to enterprise archives with thousands of images. Built-in intelligence manages API rate limits and facilitates reliable processing even during peak upload periods.
-- **Cost optimization **– The serverless architecture makes sure you only pay for actual usage, making it cost-effective for both small teams and large enterprises. For reference, processing 1,000 images typically costs approximately $15–25 (including Amazon Rekognition face detection, Amazon Bedrock caption generation, and Lambda function execution), with Neptune cluster costs of $100–150 monthly regardless of volume. Storage costs remain minimal at under $1 per 1,000 images in Amazon S3.
-- **Scaling performance **– The Neptune graph database approach scales efficiently from small family structures to enterprise-scale networks with thousands of people. The system maintains fast response times for relationship queries and supports bulk processing of large photo collections with automatic retry logic and progress tracking.
+- **Handling bulk uploads** – The system processes large photo collections efficiently, from small family albums to enterprise archives with thousands of images. Built-in intelligence manages API rate limits and facilitates reliable processing even during peak upload periods.
+- **Cost optimization** – The serverless architecture makes sure you only pay for actual usage, making it cost-effective for both small teams and large enterprises. For reference, processing 1,000 images typically costs approximately $15–25 (including Amazon Rekognition face detection, Amazon Bedrock caption generation, and Lambda function execution), with Neptune cluster costs of $100–150 monthly regardless of volume. Storage costs remain minimal at under $1 per 1,000 images in Amazon S3.
+- **Scaling performance** – The Neptune graph database approach scales efficiently from small family structures to enterprise-scale networks with thousands of people. The system maintains fast response times for relationship queries and supports bulk processing of large photo collections with automatic retry logic and progress tracking.
 
 ## Security and privacy
 
@@ -243,15 +243,15 @@ This solution implements comprehensive security measures to protect sensitive im
 
 To avoid incurring future charges, complete the following steps to delete the resources you created:
 
-- Delete images from the S3 bucket:
+1. Delete images from the S3 bucket:
 
 `aws s3 rm s3://YOUR_BUCKET_NAME –recursive`
 
-- Delete the Neptune cluster (this command also automatically deletes Lambda functions):
+2. Delete the Neptune cluster (this command also automatically deletes Lambda functions):
 
 `cdk destroy`
 
-- Remove the Amazon Rekognition face collection:
+3. Remove the Amazon Rekognition face collection:
 
 `aws rekognition delete-collection --collection-id face-collection`
 
@@ -267,3 +267,6 @@ To learn more, refer to the following resources:
 - [Amazon Bedrock User Guide](https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html)
 
 ### About the authors
+
+- Kara Yang
+- Billy Dean

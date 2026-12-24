@@ -5,34 +5,23 @@ original_title: Policy Gradient with PyTorch
 url: https://huggingface.co/blog/deep-rl-pg
 date: 2022-06-30
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: d391cd9da4ce
+body_sha: 2b26ff67c67e
 ---
-
-# Policy Gradient with PyTorch
-
-					June 30, 2022
-
-
-
-
-
 
 ## Unit 5, of the [Deep Reinforcement Learning Class with Hugging Face 🤗](https://github.com/huggingface/deep-rl-class)
 
-⚠️ A **new updated version of this article is available here** 👉 [https://huggingface.co/deep-rl-course/unit1/introduction](https://huggingface.co/deep-rl-course/unit4/introduction)
+⚠️ A **new updated version of this article is available here** 👉 [updated course unit](https://huggingface.co/deep-rl-course/unit4/introduction)
 
 *This article is part of the Deep Reinforcement Learning Class. A free course from beginner to expert. Check the syllabus [here.](https://huggingface.co/deep-rl-course/unit0/introduction)* ![Thumbnail](https://huggingface.co/blog/assets/85_policy_gradient/thumbnail.gif)
-
-⚠️ A **new updated version of this article is available here** 👉 [https://huggingface.co/deep-rl-course/unit1/introduction](https://huggingface.co/deep-rl-course/unit4/introduction)
-
-*This article is part of the Deep Reinforcement Learning Class. A free course from beginner to expert. Check the syllabus [here.](https://huggingface.co/deep-rl-course/unit0/introduction)*
 
 [In the last unit](https://huggingface.co/blog/deep-rl-dqn), we learned about Deep Q-Learning. In this value-based Deep Reinforcement Learning algorithm, we **used a deep neural network to approximate the different Q-values for each possible action at a state.**
 
 Indeed, since the beginning of the course, we only studied value-based methods, **where we estimate a value function as an intermediate step towards finding an optimal policy.**
+
+![Link value policy](https://huggingface.co/blog/assets/70_deep_rl_q_part1/link-value-policy.jpg)
 
 Because, in value-based, **π exists only because of the action value estimates, since policy is just a function** (for instance, greedy-policy) that will select the action with the highest value given a state.
 
@@ -40,10 +29,9 @@ But, with policy-based methods, we want to optimize the policy directly **withou
 
 So today, **we'll study our first Policy-Based method**: Reinforce. And we'll implement it from scratch using PyTorch. Before testing its robustness using CartPole-v1, PixelCopter, and Pong.
 
-Let's get started,
+![Environments](https://huggingface.co/blog/assets/85_policy_gradient/envs.gif)
 
-- [What are Policy-Gradient Methods?](https://huggingface.co/blog/deep-rl-pg#what-are-policy-gradient-methods) [An Overview of Policy Gradients](https://huggingface.co/blog/deep-rl-pg#an-overview-of-policy-gradients) [The Advantages of Policy-Gradient Methods](https://huggingface.co/blog/deep-rl-pg#the-advantages-of-policy-gradient-methods) [The Disadvantages of Policy-Gradient Methods](https://huggingface.co/blog/deep-rl-pg#the-disadvantages-of-policy-gradient-methods)
-- [Reinforce (Monte Carlo Policy Gradient)](https://huggingface.co/blog/deep-rl-pg#reinforce-monte-carlo-policy-gradient)
+Let's get started,
 
 ## What are Policy-Gradient Methods?
 
@@ -57,6 +45,8 @@ Remember that reinforcement learning aims **to find an optimal behavior strategy
 
 We also need to remember that a policy is a function that **given a state, outputs, a distribution over actions** (in our case using a stochastic policy).
 
+![Stochastic Policy](https://huggingface.co/blog/assets/63_deep_rl_intro/pbm_2.jpg)
+
 Our goal with Policy-Gradients is to control the probability distribution of actions by tuning the policy such that **good actions (that maximize the return) are sampled more frequently in the future.**
 
 Let’s take a simple example:
@@ -66,14 +56,16 @@ Let’s take a simple example:
 
 The Policy Gradient algorithm (simplified) looks like this:
 
+![Policy Gradient Big Picture](https://huggingface.co/blog/assets/85_policy_gradient/pg_bigpicture.jpg)
+
 But Deep Q-Learning is excellent! Why use policy gradient methods?
 
 ### The Advantages of Policy-Gradient Methods
 
 There are multiple advantages over Deep Q-Learning methods. Let's see some of them:
 
-- The simplicity of the integration: **we can estimate the policy directly without storing additional data (action values).**
-- Policy gradient methods can **learn a stochastic policy while value functions can't**.
+1. The simplicity of the integration: **we can estimate the policy directly without storing additional data (action values).**
+2. Policy gradient methods can **learn a stochastic policy while value functions can't**.
 
 This has two consequences:
 
@@ -83,9 +75,13 @@ b. We also get rid of the problem of **perceptual aliasing**. Perceptual aliasin
 
 Let's take an example: we have an intelligent vacuum cleaner whose goal is to suck the dust and avoid killing the hamsters.
 
+![Hamster 1](https://huggingface.co/blog/assets/85_policy_gradient/hamster1.jpg)
+
 Our vacuum cleaner can only perceive where the walls are.
 
 The problem is that the two red cases are aliased states because the agent perceives an upper and lower wall for each.
+
+![Hamster 1](https://huggingface.co/blog/assets/85_policy_gradient/hamster2.jpg)
 
 Under a deterministic policy, the policy will either move right when in a red state or move left. **Either case will cause our agent to get stuck and never suck the dust**.
 
@@ -93,7 +89,9 @@ Under a value-based RL algorithm, we learn a quasi-deterministic policy ("greedy
 
 On the other hand, an optimal stochastic policy will randomly move left or right in grey states. Consequently, **it will not be stuck and will reach the goal state with a high probability**.
 
-- Policy gradients are **more effective in high-dimensional action spaces and continuous actions spaces**
+![Hamster 1](https://huggingface.co/blog/assets/85_policy_gradient/hamster3.jpg)
+
+3. Policy gradients are **more effective in high-dimensional action spaces and continuous actions spaces**
 
 Indeed, the problem with Deep Q-learning is that their **predictions assign a score (maximum expected future reward) for each possible action**, at each time step, given the current state.
 
@@ -117,15 +115,19 @@ Now that we have seen the big picture of Policy-Gradient and its advantages and 
 
 ## Reinforce (Monte Carlo Policy Gradient)
 
-Reinforce, also called Monte-Carlo Policy Gradient, **uses an estimated return from an entire episode to update the policy parameter** θ\thetaθ.
+Reinforce, also called Monte-Carlo Policy Gradient, **uses an estimated return from an entire episode to update the policy parameter** $\theta$.
 
 We have our policy π which has a parameter θ. This π, given a state, **outputs a probability distribution of actions**.
 
-Where πθ(at∣st)\pi_\theta(a_t|s_t)πθ​(at​∣st​) is the probability of the agent selecting action at from state st, given our policy.
+![Policy](https://huggingface.co/blog/assets/85_policy_gradient/policy.jpg)
 
-**But how do we know if our policy is good?** We need to have a way to measure it. To know that we define a score/objective function called J(θ)J(\theta)J(θ).
+Where $\pi_\theta(a_t|s_t)$ is the probability of the agent selecting action at from state st, given our policy.
+
+**But how do we know if our policy is good?** We need to have a way to measure it. To know that we define a score/objective function called $J(\theta)$.
 
 The score function J is the expected return:
+
+![Return](https://huggingface.co/blog/assets/85_policy_gradient/objective.jpg)
 
 Remember that policy gradient can be seen as an optimization problem. So we must find the best parameters (θ) to maximize the score function, J(θ).
 
@@ -133,15 +135,19 @@ To do that we’re going to use the [Policy Gradient Theorem](https://www.youtub
 
 The Reinforce algorithm works like this: Loop:
 
-- Use the policy πθ\pi_\thetaπθ​ to collect an episode τ\tauτ
-- Use the episode to estimate the gradient g^=∇θJ(θ)\hat{g} = \nabla_\theta J(\theta)g^​=∇θ​J(θ)
+- Use the policy $\pi_\theta$ to collect an episode $\tau$
+- Use the episode to estimate the gradient $\hat{g} = \nabla_\theta J(\theta)$
 
-- Update the weights of the policy: θ←θ+αg^\theta \leftarrow \theta + \alpha \hat{g}θ←θ+αg^​
+![Policy Gradient](https://huggingface.co/blog/assets/85_policy_gradient/pg.jpg)
+
+- Update the weights of the policy: $\theta \leftarrow \theta + \alpha \hat{g}$
 
 The interpretation we can make is this one:
 
-- ∇θlogπθ(at∣st)\nabla_\theta log \pi_\theta(a_t|s_t)∇θ​logπθ​(at​∣st​) is the direction of **steepest increase of the (log) probability** of selecting action at from state st. => This tells use **how we should change the weights of policy** if we want to increase/decrease the log probability of selecting action at at state st.
-- R(τ)R(\tau)R(τ): is the scoring function: If the return is high, it will push up the probabilities of the (state, action) combinations. Else, if the return is low, it will push down the probabilities of the (state, action) combinations.
+- $\nabla_\theta log \pi_\theta(a_t|s_t)$ is the direction of **steepest increase of the (log) probability** of selecting action at from state st. => This tells use **how we should change the weights of policy** if we want to increase/decrease the log probability of selecting action at at state st.
+- $R(\tau)$: is the scoring function:
+    - If the return is high, it will push up the probabilities of the (state, action) combinations.
+    - Else, if the return is low, it will push down the probabilities of the (state, action) combinations.
 
 ## Now that we studied the theory behind Reinforce, **you’re ready to code your Reinforce agent with PyTorch**. And you'll test its robustness using CartPole-v1, PixelCopter, and Pong. 
 Start the tutorial here 👉 [https://colab.research.google.com/github/huggingface/deep-rl-class/blob/main/unit5/unit5.ipynb](https://colab.research.google.com/github/huggingface/deep-rl-class/blob/main/unit5/unit5.ipynb) 
@@ -165,5 +171,3 @@ And don't forget to share with your friends who want to learn 🤗!
 Finally, we want **to improve and update the course iteratively with your feedback**. If you have some, please fill this form 👉 **[https://forms.gle/3HgA7bEHwAmmLfwh9](https://forms.gle/3HgA7bEHwAmmLfwh9)**
 
 ### **Keep learning, stay awesome 🤗,**
-
-### Community

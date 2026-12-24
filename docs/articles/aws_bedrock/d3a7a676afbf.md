@@ -1,15 +1,15 @@
 ---
 vendor: aws_bedrock
-title: Vxceed builds the perfect sales pitch for sales teams at scale using Amazon Bedrock
+title: Vxceed 借助 Amazon Bedrock 为销售团队大规模打造完美销售话术
 original_title: Vxceed builds the perfect sales pitch for sales teams at scale using Amazon Bedrock
 url: https://aws.amazon.com/blogs/machine-learning/vxceed-builds-the-perfect-sales-pitch-for-sales-teams-at-scale-using-amazon-bedrock
 date: 2025-10-08
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: e3ee354599eb
+body_sha: 9b67458a3ea6
 ---
 
 # Vxceed 借助 Amazon Bedrock 为销售团队大规模打造完美销售话术
@@ -39,10 +39,30 @@ Vxceed 需要一个能规模化解决该问题的方案，为一线销售团队�
  该解决方案架构围绕若干关键组件构建，这些组件协同工作，为每个零售商客户提供独一无二的、精心编排的销售赋能体验：
 
 - **销售员应用（Salesperson app）** – 一线销售团队使用一款移动应用获取有吸引力的计划销售话术，并通过聊天界面与系统交互。这是销售代表的主要触点。
-- **API Gateway 与安全** – 该方案使用以下安全服务：API Gateway 作为应用交互的入口。安全通过以下方式强制实施：使用 [AWS Key Management Service](https://aws.amazon.com/kms/)（AWS KMS）做加密，使用 [AWS Secrets Manager](https://aws.amazon.com/secrets-manager/) 做安全的凭证管理。[Amazon Simple Storage Service](https://aws.amazon.com/s3/)（Amazon S3）用于图片的存储与管理。
-- **智能 agent** – 该方案使用以下基于 Lambda 的 agent：Orchestration Agent 协调组件之间的整体流程与交互。Story Framework Agent 建立叙事结构。Story Generator Agent 生成个性化内容。Story Review Agent 维护质量以及与品牌规范的合规性。Brand Guidelines Agent 保持品牌一致性。Business Rules Agent 执行业务逻辑与约束。
-- **数据服务层** – 数据服务层由以下组件构成：Data API 服务提供对关键业务信息的访问，包括：门店画像数据 忠诚度计划详情 历史数据 采购画像信息 与 Lighthouse 的人工智能与机器学习（AI/ML）模型及数据湖集成，用于高级分析。[Amazon Bedrock Knowledge Bases](https://aws.amazon.com/bedrock/knowledge-bases/) 用于增强上下文与信息。
-- **高级能力** – 该方案还提供以下额外能力：Q&A Service 支持针对销售查询的自然语言交互。CTA（Call-to-Action，行动号召）服务简化零售门店的注册流程。Amazon Bedrock 大语言模型（LLM）为智能回复提供动力。[Amazon Bedrock Guardrails](https://aws.amazon.com/bedrock/guardrails/) 促成恰当且符合合规要求的交互。
+- **API Gateway 与安全** – 该方案使用以下安全服务：
+    - API Gateway 作为应用交互的入口。
+    - 安全通过以下方式强制实施：使用 [AWS Key Management Service](https://aws.amazon.com/kms/)（AWS KMS）做加密，使用 [AWS Secrets Manager](https://aws.amazon.com/secrets-manager/) 做安全的凭证管理。
+    - [Amazon Simple Storage Service](https://aws.amazon.com/s3/)（Amazon S3）用于图片的存储与管理。
+- **智能 agent** – 该方案使用以下基于 Lambda 的 agent：
+    - Orchestration Agent 协调组件之间的整体流程与交互。
+    - Story Framework Agent 建立叙事结构。
+    - Story Generator Agent 生成个性化内容。
+    - Story Review Agent 维护质量以及与品牌规范的合规性。
+    - Brand Guidelines Agent 保持品牌一致性。
+    - Business Rules Agent 执行业务逻辑与约束。
+- **数据服务层** – 数据服务层由以下组件构成：
+    - Data API 服务提供对关键业务信息的访问，包括：
+        - 门店画像数据
+        - 忠诚度计划详情
+        - 历史数据
+        - 采购画像信息
+    - 与 Lighthouse 的人工智能与机器学习（AI/ML）模型及数据湖集成，用于高级分析。
+    - [Amazon Bedrock Knowledge Bases](https://aws.amazon.com/bedrock/knowledge-bases/) 用于增强上下文与信息。
+- **高级能力** – 该方案还提供以下额外能力：
+    - Q&A Service 支持针对销售查询的自然语言交互。
+    - CTA（Call-to-Action，行动号召）服务简化零售门店的注册流程。
+    - Amazon Bedrock 大语言模型（LLM）为智能回复提供动力。
+    - [Amazon Bedrock Guardrails](https://aws.amazon.com/bedrock/guardrails/) 促成恰当且符合合规要求的交互。
 
 该架构实现了安全、可扩展的无服务器设计，使用 AWS 托管服务交付一套成熟的销售赋能方案。
 

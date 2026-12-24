@@ -5,11 +5,11 @@ original_title: Introducing Claude Opus 5.5
 url: https://www.anthropic.com/claude-opus-5-5
 date: 2026-09-22
 lang: zh
-captured: 2026-10-08
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 5f50eaa5f0b8
+body_sha: e01aa7849af0
 ---
 
 # Claude Opus 5.5
@@ -42,36 +42,27 @@ Claude Sonnet 5.5 与 Claude Haiku 5.5 将在未来几周内相继推出，同�
 
 |  | Opus 5.5 | Fable 5.1 | Opus 5 | GPT-6 Astra | GPT-5.6 Sol |
 | --- | --- | --- | --- | --- | --- |
-| 智能体编程 Terminal-Bench 4.0¹ |  |  |  |  |  |
-| 智能体编程 Terminal-Bench 4.0¹ | 66.4% | 55.8% | 52.3% | 57.9% | 37.3% |
-| 智能体编程 FrontierCode v1.1（Main） |  |  |  |  |  |
-| 智能体编程 FrontierCode v1.1（Main） | 54.4% | 50.3% | 48.0% | 53.3% | 47.5% |
-| 智能体编程 CursorBench 4.0 |  |  |  |  |  |
-| 智能体编程 CursorBench 4.0 | 57.8% | 51.8% | 46.6% | — | 41.7% |
-| 知识工作 GDPval-AA v2.1 |  |  |  |  |  |
-| 知识工作 GDPval-AA v2.1 | 1846 | 1735 | 1708 | 1542 | 1588 |
-| 商业工作流 AutomationBench² |  |  |  |  |  |
-| 商业工作流 AutomationBench² | 40.0% | 31.4% | 26.9% | 41.4% | 28.8% |
-| 多学科推理 Humanity's Last Exam |  |  |  |  |  |
-| 多学科推理 Humanity's Last Exam | 67.7%（带工具） | 65.6%（带工具） | 63.6%（带工具） | 57.2%（带工具） | — |
-| 智能体科学研究 Terminal-Bench-Science 0.1³ |  |  |  |  |  |
-| 智能体科学研究 Terminal-Bench-Science 0.1³ | 58.7% | 52.6% | 29.0% | 64.6% | 22.4% |
-| 计算机使用 OSWorld 2.1 |  |  |  |  |  |
-| 计算机使用 OSWorld 2.1 | 81.8%（部分得分） | 80.7%（部分得分） | 74.0%（部分得分） | — | — |
-| 视觉图表识别 Chartography |  |  |  |  |  |
-| 视觉图表识别 Chartography | 89.0%（带工具） | 88.4%（带工具） | 83.4%（带工具） | — | — |
+| 智能体编程 — Terminal-Bench 4.0¹ | 66.4% | 55.8% | 52.3% | 57.9% | 37.3% |
+| 智能体编程 — FrontierCode v1.1（Main） | 54.4% | 50.3% | 48.0% | 53.3% | 47.5% |
+| 智能体编程 — CursorBench 4.0 | 57.8% | 51.8% | 46.6% | — | 41.7% |
+| 知识工作 — GDPval-AA v2.1 | 1846 | 1735 | 1708 | 1542 | 1588 |
+| 商业工作流 — AutomationBench² | 40.0% | 31.4% | 26.9% | 41.4% | 28.8% |
+| 多学科推理 — Humanity's Last Exam | 67.7%（带工具） | 65.6%（带工具） | 63.6%（带工具） | 57.2%（带工具） | — |
+| 智能体科学研究 — Terminal-Bench-Science 0.1³ | 58.7% | 52.6% | 29.0% | 64.6% | 22.4% |
+| 计算机使用 — OSWorld 2.1 | 81.8%（部分得分） | 80.7%（部分得分） | 74.0%（部分得分） | — | — |
+| 视觉图表识别 — Chartography | 89.0%（带工具） | 88.4%（带工具） | 83.4%（带工具） | — | — |
 
 除非另有说明，所有 Claude Opus 5.5 的结果都使用 max effort 档位的 adaptive thinking。Terminal-Bench 4.0 的结果，Claude Opus 5.5 报告的是 xhigh effort 档位、GPT-6 Astra 报告的是 high effort 档位（由 OpenAI 报告）；这些数字代表每个模型的最高分。Claude Opus 5.5 是在启用其生产环境安全防护的情况下进行评估的。当这些防护介入时，网络安全任务由 Claude Opus 4.8 完成，生物学与前沿 LLM 开发任务由 Claude Opus 5 完成。这很可能压低了 Claude Opus 5.5 在这些基准上的表现。
 
-1** Terminal-Bench 4.0：** 标准差为 Claude Opus 5.5 ±2.6 个百分点，其他 Claude 模型为 ±1.6–2 个百分点。公开排行榜（每项任务 5 次试验，Claude Code harness）报告 Claude Opus 5 为 51.8%；我们的设置复现出 52.3%，在噪声范围之内。GPT-6 Astra 与 GPT-5.6 Sol 的数字以 OpenAI 的报告为准。
+1. **Terminal-Bench 4.0：** 标准误为 Claude Opus 5.5 ±2.6 个百分点，其他 Claude 模型为 ±1.6–2 个百分点。公开排行榜（每项任务 5 次试验，Claude Code harness）报告 Claude Opus 5 为 51.8%；我们的设置复现出 52.3%，在噪声范围之内。GPT-6 Astra 与 GPT-5.6 Sol 的数字以 OpenAI 的报告为准。
 
-2** AutomationBench：** AutomationBench 的结果由 Zapier 运行并报告。这些运行时不启用回退模型，因此安全防护的介入被视为失败——这导致得分低于 Claude Opus 5.5 在实践中所能达到的水平。Claude Opus 5.5 的结果来自 Zapier 在 early access 期间自身的评测。Opus 5、GPT-5.6 Sol 与 GPT-6 Astra 的结果来自 Zapier 的公开排行榜。
+2. **AutomationBench：** AutomationBench 的结果由 Zapier 运行并报告。这些运行时不启用回退模型，因此安全防护的介入被视为失败——这导致得分低于 Claude Opus 5.5 在实践中所能达到的水平。Claude Opus 5.5 的结果来自 Zapier 在 early access 期间自身的评测。Opus 5、GPT-5.6 Sol 与 GPT-6 Astra 的结果来自 Zapier 的公开排行榜。
 
-3** Terminal-Bench-Science 0.1：** 每个模型的标准差为 ±3.5–5 个百分点。公开排行榜（每项任务 3 次试验，Claude Code harness）报告 Claude Opus 5 为 30.0%；我们的设置复现出 29.0%，在噪声范围之内。GPT-6 Astra 的数字以 OpenAI 的报告为准。
+3. **Terminal-Bench-Science 0.1：** 每个模型的标准误为 ±3.5–5 个百分点。公开排行榜（每项任务 3 次试验，Claude Code harness）报告 Claude Opus 5 为 30.0%；我们的设置复现出 29.0%，在噪声范围之内。GPT-6 Astra 的数字以 OpenAI 的报告为准。
 
 Opus 5.5 的优势非常明确的一点是效率。它每 token 的价格低于 Opus 5，而且每个任务消耗的 token 也更少，综合下来成本下降 40%。
 
-定价
+## 定价
 
 | 每 1M token 价格 | **Claude Opus 5.5** | Claude Opus 5 |
 | --- | --- | --- |
@@ -88,143 +79,146 @@ Opus 5.5 尤其擅长那些时间长、摊子大的工作，比如全代码库�
 
 Opus 5.5 以一小部分成本交付前沿水平的智能体编程结果。在 FrontierCode 的默认 effort 档位上，它击败 GPT-6 Astra，而每任务成本大约只有后者的 20%。在 Terminal Bench 4.0 上，它与 Astra 打平，成本约为 40%；而在 CursorBench 上，它以约三分之一的每任务成本，超出 GPT-5.6 Sol 11 分。
 
-智能体终端编程
+### Terminal-Bench 4.0 — 准确率与成本
 
-智能体编程：FrontierCode
-
-智能体编程：CursorBench
-
-Terminal-Bench 4.0
-
-准确率 vs 成本
+| 模型 | 思考档位 | 每次尝试成本（美元，对数坐标） | 得分（%） |
+| --- | --- | --- | --- |
+| Opus 5.5 | Low | 1.29 | 38.5 |
+| Opus 5.5 | Med | 2.94 | 57.6 |
+| Opus 5.5 | High | 3.88 | 64.2 |
+| Opus 5.5 | Xhigh | 7.35 | 66.4 |
+| Opus 5.5 | Max | 11.24 | 64.8 |
+| Fable 5.1 | Low | 5.7 | 40.2 |
+| Fable 5.1 | Med | 7.8 | 43.4 |
+| Fable 5.1 | High | 10.5 | 49.4 |
+| Fable 5.1 | Xhigh | 15.8 | 51.3 |
+| Fable 5.1 | Max | 19.5 | 55.8 |
+| Opus 5 | Low | 4.25 | 28.5 |
+| Opus 5 | Med | 7 | 41.2 |
+| Opus 5 | High | 10.64 | 47 |
+| Opus 5 | Xhigh | 13.48 | 50.6 |
+| Opus 5 | Max | 15.83 | 52.3 |
+| GPT-5.6 Sol | Low | 1.46 | 7.9 |
+| GPT-5.6 Sol | Med | 2.69 | 20.9 |
+| GPT-5.6 Sol | High | 4.12 | 26.1 |
+| GPT-5.6 Sol | Xhigh | 5.39 | 28.5 |
+| GPT-5.6 Sol | Max | 7.89 | 37.3 |
+| GPT-6 Astra | Low | 4.95 | 49.7 |
+| GPT-6 Astra | Med | 6.15 | 53.9 |
+| GPT-6 Astra | High | 7.21 | 57.9 |
+| GPT-6 Astra | Xhigh | 7.48 | 57.6 |
+| GPT-6 Astra | Max | 10.35 | 56.7 |
 
 Terminal-Bench 4.0 衡量一个模型在命令行界面内完成复杂、多步骤专业任务的能力。Opus 5.5 在默认 effort 档位上击败 max effort 档位的 Opus 5，而成本约为五分之一。它与 GPT-6 Astra 打平，成本约为 40%。
 
-FrontierCode v1.1，主集
+### FrontierCode v1.1（主集） — 准确率与成本
 
-准确率 vs 成本
+| 模型 | 思考档位 | 每项任务成本（美元，对数坐标） | 得分（%） |
+| --- | --- | --- | --- |
+| Opus 5.5 | Low | 0.4036 | 47.3 |
+| Opus 5.5 | Med | 0.8016 | 54.64 |
+| Opus 5.5 | High | 1.0896 | 53.99 |
+| Opus 5.5 | Xhigh | 2.2545 | 51.42 |
+| Opus 5.5 | Max | 6.191 | 54.43 |
+| Fable 5.1 | Low | 2.4665 | 52.8 |
+| Fable 5.1 | Med | 3.2845 | 50.91 |
+| Fable 5.1 | High | 5.2741 | 50.34 |
+| Fable 5.1 | Xhigh | 9.2739 | 48.73 |
+| Fable 5.1 | Max | 12.8218 | 50.28 |
+| Opus 5 | Low | 2.6415 | 41.95 |
+| Opus 5 | Med | 4.6066 | 53.38 |
+| Opus 5 | High | 7.615 | 47.99 |
+| Opus 5 | Xhigh | 8.9885 | 43.65 |
+| Opus 5 | Max | 12.2814 | 48.04 |
+| GPT-5.6 Sol | Low | 1.7476 | 35.44 |
+| GPT-5.6 Sol | Med | 2.4986 | 39.93 |
+| GPT-5.6 Sol | High | 3.2488 | 45.06 |
+| GPT-5.6 Sol | Xhigh | 3.8806 | 46.84 |
+| GPT-5.6 Sol | Max | 4.8477 | 47.49 |
+| GPT-6 Astra | Low | 1.5927 | 45.27 |
+| GPT-6 Astra | Med | 2.2845 | 48.83 |
+| GPT-6 Astra | High | 2.847 | 50.94 |
+| GPT-6 Astra | Xhigh | 3.0961 | 50.62 |
+| GPT-6 Astra | Max | 4.3632 | 53.26 |
 
 FrontierCode 衡量的是一个智能体的代码改动是否会被合并。在默认 effort（medium）档位上，Opus 5.5 得分 54.6%，高于其他所有模型，以大约五分之一的每任务成本击败了 GPT-6 Astra 的最高分（53.3%）。
 
-CursorBench 4.0
+### CursorBench 4.0 — 准确率与成本
 
-准确率 vs 成本
+| 模型 | 思考档位 | 每项任务成本（美元，对数坐标） | 得分（%） |
+| --- | --- | --- | --- |
+| Opus 5.5 | Low | 1.18 | 43.7 |
+| Opus 5.5 | Med | 2.9 | 52.5 |
+| Opus 5.5 | High | 3.97 | 56 |
+| Opus 5.5 | Xhigh | 6.99 | 56 |
+| Opus 5.5 | Max | 13.43 | 57.8 |
+| Fable 5.1 | Low | 5.44 | 45.1 |
+| Fable 5.1 | Med | 7.05 | 46.8 |
+| Fable 5.1 | High | 9.08 | 49.2 |
+| Fable 5.1 | Xhigh | 13.01 | 51.6 |
+| Fable 5.1 | Max | 17.28 | 51.8 |
+| Opus 5 | Low | 4.87 | 40.7 |
+| Opus 5 | Med | 6.94 | 43.3 |
+| Opus 5 | High | 9 | 44.7 |
+| Opus 5 | Xhigh | 11.43 | 46.1 |
+| Opus 5 | Max | 11.95 | 46.6 |
+| GPT-5.6 Sol | Low | 0.87 | 24.6 |
+| GPT-5.6 Sol | Med | 1.77 | 31.1 |
+| GPT-5.6 Sol | High | 2.85 | 35.7 |
+| GPT-5.6 Sol | Xhigh | 4.4 | 37.7 |
+| GPT-5.6 Sol | Max | 8.23 | 41.7 |
 
 CursorBench 在取自真实 Cursor 会话的、含义模糊的多文件任务上评估编程智能体。在默认 effort（medium）档位上，Opus 5.5 得分 52.5%，而 Fable 5.1（max）为 51.8%、Opus 5（max）为 46.6%。它以约三分之一的每任务成本，超出 GPT-5.6 Sol 的最高分（41.7%）11 分。
 
 我们的早期测试者也报告了类似的效率与智能提升：
 
-GitHub
-
-Clio
-
-Lovable
-
-Quantium
-
-Spotify
-
-Optiver
-
-Column
-
-Kiro
-
-引言
+![GitHub 标志](https://assets.claude.com/a8b374be6b1bb1e4331861b6ef4ffb4f860e266b.svg)
 
 > “开发者想要的是能承担真实软件工程工作并把它做完的智能体。在我们跨 GitHub Copilot CLI 和 VS Code 的测试中，Claude Opus 5.5 用到的 token 数和步骤数是我们测过的最少之列。在 VS Code 里，它用不到 Opus 5 一半的步骤解决了更多的终端任务。它不只是让单个任务更高效，它正在让开发者更大的项目变得可以达成。”
 
-公司
+Mario Rodriguez，首席产品官（GitHub）
 
-GitHub
-
-作者
-
-Mario Rodriguez，首席产品官
-
-引言
+![Clio 标志](https://assets.claude.com/12ecf588d09968c84981c40cd6895477d91989f4.svg)
 
 > “我把一个横跨我们六个仓库的大型工程任务交给 Claude Opus 5.5，让它整夜无人值守地运行。它持续在任务上超过 18 小时，定义我们的服务之间如何相互通信，并逐一弄清每个服务该如何应用这套约定。与 Opus 5 相比，它更快达成里程碑，而且几乎不需要返工。它的代码注释简短而有用，而不是又长又满纸散文。我很难找到什么负面评价可说。”
 
-公司
+Sean Heintz，主任软件工程师（Clio）
 
-Clio
-
-作者
-
-Sean Heintz，主任软件工程师
-
-引言
+![Lovable 标志](https://assets.claude.com/0eb54af78f471540004bbb43ae3a68b8a26e9930.svg)
 
 > “对 Lovable 的构建者来说，Opus 5.5 意味着在同样质量下更快构建，无论你是从零开始还是在一个已上线的应用上工作。它只收集一次上下文，做出更少但更完整的编辑，不会卡在反复重试上，收尾所需的步骤少了三分之一到一半，一路用到的 token 也显著更少。”
 
-公司
+Fabian Hedin，首席技术官兼联合创始人（Lovable）
 
-Lovable
-
-作者
-
-Fabian Hedin，首席技术官兼联合创始人
-
-引言
+![Quantium 标志](https://assets.claude.com/33ae094e8d36c81bf217a9f081d99c7fb7d6a470.svg)
 
 > “我们在 Chat、Cowork 和 Claude Code 上都测试了 Claude Opus 5.5，覆盖我们团队工作方式的整个范围。一个此前需要 38 次提示、历时四天的复杂编程任务，最后用 11 次提示、三小时完成，产出更接近可用于生产环境，返工也更少。对我们这些需要快节奏解决复杂问题的团队来说，这意味着更少时间花在反复迭代上，更多时间花在审视上：检验假设、对产出做压力测试，为我们的客户落到最佳方案上。”
 
-公司
+Harley Barnes，AI 技术执行经理（Quantium）
 
-Quantium
-
-作者
-
-Harley Barnes，AI 技术执行经理
-
-引言
+![Spotify 标志](https://assets.claude.com/9fd8d9399f5c7b843ed9cbcc6b7a2d49fe644ae1.svg)
 
 > “有了 Claude Opus 5.5，我们在内部评估中看到了 token 效率的明显提升，因为我们完成同样的任务既更便宜也更快。”
 
-公司
+Aleksandar Mitic，高级工程师（Spotify）
 
-Spotify
-
-作者
-
-Aleksandar Mitic，高级工程师
-
-引言
+![Optiver 标志](https://assets.claude.com/401c56af62453c479761a77e921764b8462a65dd.svg)
 
 > “我们在真实的工程与交易台工作上测试模型。在我们的智能体编程任务上，Claude Opus 5.5 大约用一半的轮次、时间和输出 token 就达到了 Opus 5 的质量，把该工作负载的成本降低了 40% 到 50%。它在某个交易台的交易支持套件上创下我们记录过的最高分，通过了此前 Claude 模型失败的任务，并在我们的分析任务上位列全部八个模型之首。”
 
-公司
+Noyan Tokgozoglu，全球 AI 工程负责人（Optiver）
 
-Optiver
-
-作者
-
-Noyan Tokgozoglu，全球 AI 工程负责人
-
-引言
+![Column 标志](https://assets.claude.com/73134e8d36a2929c0fdd2a909786efa342a9c5a9.svg)
 
 > “Claude Opus 5.5 把工作委派给 subagent 有效得多，并以富有创造性的方式检查自己的工作。自我验证回路搭起来更容易了。它在我们的云账单中找到了此前模型漏掉的节省机会；在代码评审里，它通过查阅第三方集成的外部文档抓到一个 bug——我们在几个 commit 之前把这个集成建模错了。”
 
-公司
+Mitch Fierro，工程（Column）
 
-Column
-
-作者
-
-Mitch Fierro，工程
-
-引言
+![Kiro 标志](https://assets.claude.com/cf26da5576795b6c0092c0d5be29335befcb2111.svg)
 
 > “智能体发出的每一次调用，都是开发者能切身感受到的时间和成本。在一个基于真实命令行任务的公开基准上，Claude Opus 5.5 解决的问题比 Opus 5 更多，而调用次数少约 40%、token 用量只有一半。对使用 Kiro 构建的开发者来说，这意味着无论是日常任务还是复杂挑战，智能体会话都更快、也更负担得起。Opus 5.5 很快将在 Kiro 上提供。”
 
-公司
-
-Kiro
-
-作者
-
-Deepak Singh，Agentic AI 副总裁
+Deepak Singh，Agentic AI 副总裁（Kiro）
 
 ## 最安全的编程智能体
 
@@ -242,145 +236,138 @@ Opus 5.5 是一名可靠而熟练的研究者。在一次内部测试中，我�
 
 在知识工作评估上，Opus 5.5 超越其他模型，同时使用的 token 更少。在 GDPval-AA v2.1（一项覆盖 44 种职业的真实世界工作测试）上，Opus 5.5 得到 1846 Elo，领先于 Fable 5.1 和 Opus 5。在默认 effort（medium）档位，Opus 5.5 以约五分之一的每任务成本击败了 max effort 档位的 GPT-6 Astra。同样，在衡量商业工作流与大规模数据收集的基准上，它也优于其他模型。
 
-GDPval-AA v2.1
+### GDPval-AA v2.1 — Elo 与成本
 
-AutomationBench
-
-WANDR
-
-GDPval-AA v2.1
-
-Elo 分数 vs 成本
+| 模型 | 思考档位 | 每项任务估算成本（美元，对数坐标） | Elo |
+| --- | --- | --- | --- |
+| Opus 5.5 | Low | 0.2137 | 1224 |
+| Opus 5.5 | Med | 0.8563 | 1576 |
+| Opus 5.5 | High | 1.5424 | 1692 |
+| Opus 5.5 | Xhigh | 4.2104 | 1820 |
+| Opus 5.5 | Max | 8.9154 | 1846 |
+| Fable 5.1 | Low | 1.4147 | 1450 |
+| Fable 5.1 | Med | 2.1682 | 1536 |
+| Fable 5.1 | High | 3.4287 | 1617 |
+| Fable 5.1 | Xhigh | 7.0862 | 1721 |
+| Fable 5.1 | Max | 9.5863 | 1735 |
+| Opus 5 | Low | 0.5817 | 1294 |
+| Opus 5 | Med | 1.3639 | 1476 |
+| Opus 5 | High | 3.0266 | 1581 |
+| Opus 5 | Xhigh | 4.962 | 1676 |
+| Opus 5 | Max | 6.7647 | 1708 |
+| GPT-5.6 Sol | Low | 0.2677 | 1289 |
+| GPT-5.6 Sol | Med | 0.5954 | 1403 |
+| GPT-5.6 Sol | High | 1.106 | 1480 |
+| GPT-5.6 Sol | Xhigh | 1.7042 | 1548 |
+| GPT-5.6 Sol | Max | 2.8099 | 1588 |
+| GPT-6 Astra | Low | 0.8545 | 1366 |
+| GPT-6 Astra | Med | 1.8223 | 1468 |
+| GPT-6 Astra | High | 2.4321 | 1485 |
+| GPT-6 Astra | Xhigh | 3.038 | 1516 |
+| GPT-6 Astra | Max | 4.5293 | 1542 |
 
 Artificial Analysis 的 GDPval-AA v2.1 在覆盖 44 种职业的真实世界专业工作上评估智能体。在 max effort 档位，Opus 5.5 得到 1846 Elo，而 Fable 5.1 为 1735、Opus 5 为 1708。在默认 effort（medium）档位，Opus 5.5 以约五分之一的每任务成本击败了 max effort 档位的 GPT-6 Astra。
 
-AutomationBench
+### AutomationBench — 通过率与成本
 
-准确率 vs 成本
+| 模型 | 思考档位 | 每项任务成本（美元，对数坐标） | 通过率（%） |
+| --- | --- | --- | --- |
+| Opus 5.5 | Low | 0.5 | 23.3 |
+| Opus 5.5 | Med | 0.64 | 28.6 |
+| Opus 5.5 | High | 0.7 | 32 |
+| Opus 5.5 | Xhigh | 0.86 | 34.4 |
+| Opus 5.5 | Max | 1.37 | 40 |
+| Opus 5 | Low | 0.75 | 20.4 |
+| Opus 5 | Med | 0.89 | 23.9 |
+| Opus 5 | High | 1.03 | 20.6 |
+| Opus 5 | Xhigh | 1.15 | 25.3 |
+| Opus 5 | Max | 1.27 | 26.9 |
+| GPT-5.6 Sol | Low | 0.42 | 11.7 |
+| GPT-5.6 Sol | Med | 0.57 | 19.6 |
+| GPT-5.6 Sol | High | 0.64 | 24.8 |
+| GPT-5.6 Sol | Xhigh | 0.74 | 26.3 |
+| GPT-5.6 Sol | Max | 0.91 | 28.8 |
+| GPT-6 Astra | Low | 1.08 | 30.3 |
+| GPT-6 Astra | Med | 1.28 | 34.1 |
+| GPT-6 Astra | High | 1.45 | 37.1 |
+| GPT-6 Astra | Xhigh | 1.53 | 39 |
+| GPT-6 Astra | Max | 1.77 | 41.4 |
 
 由 Zapier 构建的 AutomationBench 测试一个智能体能否在众多互联应用之中执行真实的商业工作流。在每一个 effort 档位上，Opus 5.5 的得分都高于 Opus 5 和 GPT-5.6 Sol。
 
-WANDR
+### WANDR — 准确率与成本
 
-准确率 vs 成本
+| 模型 | 思考档位 | 每次尝试成本（美元，对数坐标） | 得分（%） |
+| --- | --- | --- | --- |
+| Opus 5.5 | Low | 1.2 | 31.2 |
+| Opus 5.5 | Med | 11.2 | 62.8 |
+| Opus 5.5 | High | 16.88 | 67.3 |
+| Opus 5.5 | Xhigh | 29.06 | 71.3 |
+| Opus 5.5 | Max | 37.92 | 72.3 |
+| Fable 5.1 | Low | 23.25 | 63.3 |
+| Fable 5.1 | Med | 27.41 | 64.5 |
+| Fable 5.1 | High | 33.62 | 66.7 |
+| Fable 5.1 | Xhigh | 42.81 | 67.7 |
+| Fable 5.1 | Max | 49.02 | 68.7 |
+| Opus 5 | Low | 10.65 | 50.5 |
+| Opus 5 | Med | 23.97 | 58.1 |
+| Opus 5 | High | 43.49 | 64.6 |
+| Opus 5 | Xhigh | 53.84 | 67 |
+| Opus 5 | Max | 61.62 | 67.2 |
 
-Perplexity 的 WANDR 基准在大规模数据收集任务上衡量智能体。Opus 5.5 优于 Fable 5.1 和 Opus 5，而每任务成本更低4。
+Perplexity 的 WANDR 基准在大规模数据收集任务上衡量智能体。Opus 5.5 优于 Fable 5.1 和 Opus 5，而每任务成本更低。[4]。
 
-4**WANDR：** Claude 模型运行时使用的是 web search 与 web fetch 工具的离线版本、程序化工具调用、代码执行，以及 980k token 的任务预算。这与 Perplexity 公布的设置不同，分数在两者之间不可直接比较，因此我们只展示在同一条件下评分的模型。
+4. **WANDR：** Claude 模型运行时使用的是 web search 与 web fetch 工具的离线版本、程序化工具调用、代码执行，以及 980k token 的任务预算。这与 Perplexity 公布的设置不同，分数在两者之间不可直接比较，因此我们只展示在同一条件下评分的模型。
 
 我们的客户报告了类似的结果。以下是他们告诉我们的、与这个模型协作的感受：
 
-Deloitte Consulting LLP
+![Deloitte Consulting LLP 标志](https://assets.claude.com/a3e9d3ff277e8dcfc1e0961f83dfe49c729c656d.svg)
 
-Rogo
+> “即便在最低的 effort 设置下，Claude Opus 5.5 在我们的代码评审中也捕捉到了 72% 的已知 bug，而 Opus 5 在 high effort 下是 56%，同时误报更少、输出量只有其中一小部分。在美国咨询分析任务中，低思考强度仅用一半的输出量就达到了更高思考强度的表现，并通过了我们的质量检查。当生产环境中部署更多 lower thinking effort 时，那就是高效交付的、可以直接面向客户的成果。”
 
-LexisNexis Legal & Professional
+Carl Bennett，首席信息官（Deloitte Consulting LLP）
 
-Walleye Capital
-
-Hex
-
-Thomson Reuters Labs
-
-Hebbia
-
-Viktor
-
-引言
-
-> “即便在最低的 effort 设置下，Claude Opus 5.5 在我们的代码评审中也捕捉到了 72% 的已知 bug，而 Opus 5 在 high effort 下是 56%，同时误报更少、输出量只有其中一小部分。在美国咨询分析的评测中，low thinking effort 用一半的输出量就在其中一半的项目上追平了它更高的 thinking 设置，并通过了我们的质量检查。当生产环境中部署更多 lower thinking effort 时，那就是高效交付的、可以直接面向客户的成果。”
-
-公司
-
-Deloitte Consulting LLP
-
-作者
-
-Carl Bennett，首席信息官
-
-引言
+![Rogo 标志](https://assets.claude.com/66a80d1b3afbd910e5065510a5acc304645ac015.svg)
 
 > “金融公司需要始终正确的输出。在最低的 effort 设置下，Claude Opus 5.5 在我们的 BigFinance Bench 上击败了 high effort 档位的 Opus 5，而输出 token 少约 60%。它的回答更短、结构更好，它产出的幻灯片信息密度更高，更符合行业标准。”
 
-公司
+Strib Walker，产品负责人（Rogo）
 
-Rogo
-
-作者
-
-Strib Walker，产品负责人
-
-引言
+![LexisNexis Legal & Professional 标志](https://assets.claude.com/1806fe841ac0204ff25520a3481826122bb3a79b.svg)
 
 > “评估新模型是 LexisNexis Legal Intelligence Engine 背后多模型策略的核心。在我们的初步评估中，Claude Opus 5.5 始终识别出高度相关的引证，展现出对成文法条的把握，并围绕核心的法律框架与关键争点来组织它的回答。这些正是我们看重的那类能力，用来帮助我们的客户在 Lexis+ with Protégé 上完成更多工作。”
 
-公司
+Min Chen，首席 AI 官（LexisNexis Legal & Professional）
 
-LexisNexis Legal & Professional
-
-作者
-
-Min Chen，首席 AI 官
-
-引言
+![Walleye Capital 标志](https://assets.claude.com/927048980a9bca45e2f076ab50493e2b81664c0c.svg)
 
 > “在量化研究里，一个错误的假设就能让一个结果失去支撑。在最低的 effort 设置下，Claude Opus 5.5 基本解决了我们的评估任务。在更高设置上它走得更远：它检测出我们自己指令里的分钟索引存在差一（off-by-one）错误并做了纠正，同时指出这会让它在评分器那里被扣分。它是对的，而我们测试过的任何模型此前都没有发现并对这个错误采取行动。”
 
-公司
+Frank Corrao，中央股票量化研究工程负责人（Walleye Capital）
 
-Walleye Capital
-
-作者
-
-Frank Corrao，中央股票量化研究工程负责人
-
-引言
+![Hex 标志](https://assets.claude.com/759911b442e6b5aa1ff3d64e47eabeb68bb86596.svg)
 
 > “随着模型在数据工作上越来越强，我们看到越来越多听起来令人信服、但数据并不支持的结论。Claude Opus 5.5 会越过第一个看似合理的答案继续深挖。我们的 DataBench 基准里有一项任务问的是包裹真的迟到了，还是只是物流跟踪更新慢。Opus 5 核对了送达确认，判定跟踪数据健康。Opus 5.5 发现包裹确实迟到了，而跟踪系统同样是坏的。我们要把它引入 Hex 智能体来做这类工作。”
 
-公司
+Izzy Miller，AI 工程师（Hex）
 
-Hex
-
-作者
-
-Izzy Miller，AI 工程师
-
-引言
+![Thomson Reuters Labs 标志](https://assets.claude.com/84b75c61938c23b5272f6eefaf5db8cfa3817d95.svg)
 
 > “CoCounsel 把多个模型与我们的内容和专业知识结合起来处理复杂的法律工作。使用 Claude Opus 5.5，在我们的专家评估和内部基准上都看到了更好的结果，同时速度与 token 效率都有提升。我们期待客户在与 CoCounsel 的一来一回中体验到这种差别——把它当作一个可以商量、推敲想法的对象，权衡证据、打磨自己的思路，而这些是基准测试无法完全捕捉的。”
 
-公司
+Omar Bari，应用研究副总裁（Thomson Reuters Labs）
 
-Thomson Reuters Labs
-
-作者
-
-Omar Bari，应用研究副总裁
-
-引言
+![Hebbia 标志](https://assets.claude.com/825c1e9fefa621884ec74589450b79750824230d.svg)
 
 > “在按专家评分量规打分的端到端金融工作流上，Claude Opus 5.5 覆盖了我们所要求内容的 86.6%，而 Opus 5 为 60.3%。在检索评估上，它取得了我们历史最佳的引证召回率，并且 token 效率优于 Opus 5，这让我们每笔研究任务的成本保持可控。”
 
-公司
+Aabhas Sharma，首席技术官（Hebbia）
 
-Hebbia
-
-作者
-
-Aabhas Sharma，首席技术官
-
-引言
+![Viktor 标志](https://assets.claude.com/b4286beb0ed22d48a9c6a6ace6d0e1a5ca3486c6.svg)
 
 > “Viktor 是一名住在 Slack 和 Microsoft Teams 里的 AI 员工，所以他走的每一步都会体现在我们的成本上。在相同的 effort 下，Claude Opus 5.5 每个任务需要的步骤和工具调用都比 Opus 5 更少，成本几乎只有其一半，同时把我们最难的任务做对的数量翻了一倍。”
 
-公司
-
-Viktor
-
-作者
-
-Peter Albert，联合创始人
+Peter Albert，联合创始人（Viktor）
 
 ## 沟通表达
 
@@ -481,75 +468,35 @@ Claude Opus 5.5
 
 我们客户的反馈支持这些结论：
 
-Ramp
-
-Stripe
-
-Box
-
-Chicago Trading Company
-
-Factory
-
-引言
+![Ramp 标志](https://assets.claude.com/f3472676649dc599074d4a93b58b2abe5f13f2a1.svg)
 
 > “啰嗦、难跟进的输出一直是我对前沿模型最大的不满，Claude Opus 5.5 把它修好了。它写作像一位好同事，而且遵守我们的写作规则。一份设计规格说明几乎不用改就能直接用；当它重写我们的一条 prompt 时，我更喜欢它的版本而不是我自己写的。当它优化我们的测试套件时，我能轻松跟上它的推理，并有信心地把改动发上去。”
 
-公司
+John Ruelas，主任软件工程师（Ramp）
 
-Ramp
-
-作者
-
-John Ruelas，主任软件工程师
-
-引言
+![Stripe 标志](https://assets.claude.com/86e17f4de2480576ea67a2463122e759b9112f0b.svg)
 
 > “我每天都运行长时间的 Claude Code 会话。在一次把 40 个堆叠的 pull request 跨天 rebase 的工作里，一个 Claude Opus 5.5 会话指挥了另外十几个会话，并把每一处冲突都平实地列了出来。对于它保留下来的那些调用，它把上下文交代得清楚到让我离开几小时后几分钟就能作出回答。第二天下午全部 40 个都通过了 CI。相比 Opus 5 这是一次实质性的升级。”
 
-公司
+Cristian Rivera，主任软件工程师（Stripe）
 
-Stripe
-
-作者
-
-Cristian Rivera，主任软件工程师
-
-引言
+![Box 标志](https://assets.claude.com/74fd0d2fd773a33a164b69619522debcc2bee296.svg)
 
 > “我们的客户把 Box AI 用在海量的内容上，所以速度和成本是头等优先。在我们的评估中，Claude Opus 5.5 只用了 Opus 5 三分之一的 token，而它的回答冗长程度下降 40%，准确性没有损失。我们预期这对在金融服务和公共部门等领域跨自身内容运行智能体的团队来说非常重要。”
 
-公司
+Yashodha Bhavnani，AI 产品副总裁（Box）
 
-Box
-
-作者
-
-Yashodha Bhavnani，AI 产品副总裁
-
-引言
+![Chicago Trading Company 标志](https://assets.claude.com/414adbf645c06a3ea839acc4698d59232e3e2a15.svg)
 
 > “一夜之间，Claude Opus 5.5 自主处理了我一直没时间去诊断的、我们 Lakehouse 服务层里的一个 bug。它自行完成调查、设计修复并把它实现。到早上改动已经完成，并通过了我们的测试套件。它的写作易于跟随，比 Opus 5 更连贯。我们的 pull request 和面向用户的文档几乎不需要编辑。”
 
-公司
+Austen Tomek，首席工程师（Chicago Trading Company）
 
-Chicago Trading Company
-
-作者
-
-Austen Tomek，首席工程师
-
-引言
+![Factory 标志](https://assets.claude.com/3beb0fbe265e55d504519705101a22223fe93703.svg)
 
 > “Claude Opus 5.5 是第一个我们会默认放在 medium effort 使用的模型。在我们的测试中，它与 high effort 档位的 Opus 5 表现相当，而输出 token 少 20% 到 25%。在冗长、杂乱的分析调查中，它总能带回一个清晰、可执行的答案。这意味着我们的客户用更少的钱办更多的事。”
 
-公司
-
-Factory
-
-作者
-
-Zimu Li，技术团队成员
+Zimu Li，技术团队成员（Factory）
 
 ## 安全
 

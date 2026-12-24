@@ -5,16 +5,18 @@ original_title: Prefill and Decode for Concurrent Requests
 url: https://huggingface.co/blog/tngtech/llm-performance-prefill-decode-concurrent-requests
 date: 2025-04-16
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 669ef531764c
+body_sha: be88503033e1
 ---
 
-# 并发请求的 Prefill 与 Decode——LLM 性能优化
-
 并行处理多用户负载，对 LLM 应用的性能至关重要。在我们 LLM 性能系列的[上一部分](https://huggingface.co/blog/tngtech/llm-performance-request-queueing)中，我们讨论了用于区分不同用户优先级的排队策略。第二部分聚焦请求的并发处理，以及它如何影响延迟、吞吐等关键指标和 GPU 资源利用率。
+
+![TNG H100 推理集群](https://cdn-uploads.huggingface.co/production/uploads/65263bfb3177c2a794997821/OiBhSOlKQCI2LCAJkZWa1.png)
+
+在 TNG，我们在由 24 块 H100 GPU 组成的集群上自托管了大量大语言模型。它支撑着 50 个不同应用，每小时处理超过 5000 次推理，每天生成超过一千万个 token。
 
 在 TNG，我们在由 24 块 H100 GPU 组成的集群上自托管了大量大语言模型。它支撑着 50 个不同应用，每小时处理超过 5000 次推理，每天生成超过一千万个 token。
 
@@ -26,23 +28,17 @@ body_sha: 669ef531764c
 
 在 prefill 阶段，所有输入 token 的计算可以并行执行；而在 decode 阶段，单请求层面无法并行。
 
-prefill: 并行处理 prompt token，
+![Prefill 与 Decode 阶段示意](https://cdn-uploads.huggingface.co/production/uploads/65263bfb3177c2a794997821/BGKtYLqM1X9o72oc9NW8Y.png)
 
-decode: 串行处理单个输出 token。
+*Prefill*：并行处理 prompt token；*Decode*：串行处理单个输出 token。
 
 #### 指标
 
 prefill 与 decode 阶段的差异也体现在文本生成的两个关键指标上：*Time to first token* 和 *time per output token*。***time to first token*** 由 prefill 阶段的延迟决定，而 ***time per output token*** 是单个 decode 步骤的延迟。虽然 prefill 阶段同样只生成一个 token，但由于要处理所有输入 token，它比单个 decode 步骤耗时得多。另一方面，就每输入 token 而言，prefill 阶段比生成相同数量输出 token 的 decode 阶段快得多（这一差异正是商业 LLM API 对输入 token 定价远低于输出 token 的原因）。
 
-通过在推理后端追踪请求到达时间、并在流式输出中追踪每个 token 的生成时间，我们可以测量 prefill 时间（即
+![首 token 延迟与输出 token 延迟](https://cdn-uploads.huggingface.co/production/uploads/65263bfb3177c2a794997821/PEpmVaeAgdWjpYeCqhQ4E.png)
 
-time to first token
-
-）以及每个 decode 步骤的耗时（即
-
-time per output token
-
-）。
+通过追踪推理后端的请求到达时间以及流式输出中每个 token 的生成时间，可以测量 Prefill 耗时（即 *time to first token*）以及各 Decode 步骤耗时（即 *time per output token*）。
 
 这两种延迟对聊天机器人这类交互应用都很重要。如果用户要等待超过 5 秒才能看到回应，他们可能认为应用坏了而离开。同样，如果文本生成慢到每秒 1 个 token，他们也不会有耐心等到结束。交互应用典型的延迟目标是每输出 token 100-300ms（即每秒 3-10 个 token 的生成速度，至少和阅读速度一样快，理想情况下允许用户边生成边略读输出文本），且 *time to first token* 不超过 3 秒。根据模型规模、硬件、prompt 长度和并发负载，这两个延迟目标都可能相当难以达成。
 
@@ -54,7 +50,9 @@ time per output token
 
 由于对所有输入 token 的计算是并行的，prefill 阶段是 GPU 计算密集型的。相反，单个输出 token 的 decode 步骤使用很少算力；这里的速度通常受限于 GPU 显存带宽，即从 GPU 显存加载和访问模型权重与激活（包括 *key* 和 *value* 向量）有多快。
 
-一般而言，token 吞吐可以持续提高，直到 GPU 利用率（按算力计）饱和。在 prefill 阶段，单个长 prompt 请求就可能达到 GPU 利用率上限。在 decode 阶段，可以通过多个请求的**批处理提高 GPU 利用率**。因此，当你把 token 吞吐画成并发请求数的函数时，会看到低并发区吞吐近乎线性增长，因为这种 memory-bound 机制受益于更大的批大小。一旦 GPU 利用率饱和、进入 compute-bound 机制，吞吐就不再随并发增加而变化。
+一般而言，token 吞吐可以持续提高，直到 GPU 利用率（按算力计）饱和。在 prefill 阶段，单个长 prompt 请求就可能达到 GPU 利用率上限。在 decode 阶段，可以通过多个请求的**批处理提高 GPU 利用率**。因此，当你把 token 吞吐画成并发请求数的函数时，会看到低并发区吞吐近乎线性增长，因为这种受显存带宽限制的阶段受益于更大的批大小。一旦 GPU 利用率饱和、进入受算力限制的阶段，吞吐就不再随并发增加而变化。
+
+![并发数与总吞吐量](https://cdn-uploads.huggingface.co/production/uploads/65263bfb3177c2a794997821/JcjzJAQvrwIEqSBJ0abfu.png)
 
 总吞吐随并发增加而上升，直到 GPU 算力饱和。低并发时，吞吐受显存带宽限制。更短的 prompt 意味着 prefill 期间计算利用率更低，因而要在更高的请求速率下才会饱和。（数据为 vLLM 在单块 H100 GPU 上跑 Llama-3.1-8B、输入 3000/1500 token、输出 100 token 测得。）
 
@@ -70,6 +68,8 @@ prefill 和 decode 阶段都能利用批处理策略，把同一组操作应用�
 
 所有请求同时开始 prefill 阶段。由于 prefill 只是一个大规模并行的 GPU 操作（想象成一次非常大的矩阵乘法），所有并发请求的 prefill 阶段同时完成。随后所有 decode 阶段同时开始。输出 token 较少的请求本会更早结束，但由于 static batching，下一个等待的请求只有等批内最长的请求完成后才能开始。
 
+![静态批处理时序](https://cdn-uploads.huggingface.co/production/uploads/65263bfb3177c2a794997821/ojRVAE65NV12cHYb2OXQm.png)
+
 使用 static batching 时，新请求必须等 batch 1 的所有请求结束后，才能被组装进 batch 2 处理。这可能造成大量时间和资源浪费。
 
 **Static batching 优化 *time per output token***，因为 decode 阶段不被打断。缺点是资源利用率非常低。由于单个长 prompt 就能在 prefill 时饱和算力，并行处理多个 prefill 不会带来加速，且必然把 GPU 利用率打满。相反，decode 阶段 GPU 很可能利用不足，因为即便是大量并发 decode，也不如长 prompt 的 prefill 那样计算密集。
@@ -82,11 +82,15 @@ prefill 和 decode 阶段都能利用批处理策略，把同一组操作应用�
 
 在接下来的测量中你可以看到带 prefill-first 策略的 continuous batching 的效果。
 
+![Prefill 优先的连续批处理](https://cdn-uploads.huggingface.co/production/uploads/65263bfb3177c2a794997821/sNrE98pgib-_yBw1b10Nw.png)
+
 由于新请求被立即处理，time to first token 被最小化。但在每次 prefill 期间，每个并发请求只能执行单个 decode 步骤，尽管其本身的执行时间本应短得多。因此该策略下 prefill 实际上打断了其他 decode。
 
 #### Chunked Prefill
 
-缓解打断式 prefill 对运行中 decode 影响的一种方法是 *chunked prefill*。不必在单个 prefill 步骤中处理整个 prompt，而是把它分摊到多个 chunk。这样 prefill 期间的并发 decode 步骤数等于 prefill chunk 数（而不是在整个 prefill 期间每个并发请求只有一个 decode 步骤）。一个 chunked prefill 步骤仍比孤立的 decode 步骤耗时长，但对小的 chunk 尺寸，用户现在感受到的是 token 生成变慢而非完全停止；这降低了平均 *time per output token*。从发起打断的请求视角看，chunked prefill 带来一些开销、比孤立的连续 prefill 稍长，所以 *time to first token* 有小幅增加。通过 chunk 尺寸，我们现在有**一个调节 *time to first token* 与 *time per output token* 优先级**的旋钮。典型 chunk 尺寸在 512 到 8192 个 token 之间（chunked prefill 刚实现时 vLLM 默认是 512，后来更新为更大值）。
+缓解打断式 prefill 对运行中 decode 影响的一种方法是 *chunked prefill*。不必在单个 prefill 步骤中处理整个 prompt，而是把它分摊到多个 chunk。这样 prefill 期间的并发 decode 步骤数等于 prefill chunk 数（而不是在整个 prefill 期间每个并发请求只有一个 decode 步骤）。一个 chunked prefill 步骤仍比孤立的 decode 步骤耗时长，但对小的 chunk 尺寸，用户现在感受到的是 token 生成变慢而非完全停止；这降低了平均 *time per output token*。从发起打断的请求视角看，chunked prefill 带来一些开销、比孤立的连续 prefill 稍长，所以 *time to first token* 有小幅增加。调整分块大小，就能**权衡首 token 延迟与每个输出 token 的延迟**。典型 chunk 尺寸在 512 到 8192 个 token 之间（chunked prefill 刚实现时 vLLM 默认是 512，后来更新为更大值）。
+
+![分块 Prefill 的连续批处理](https://cdn-uploads.huggingface.co/production/uploads/65263bfb3177c2a794997821/Vvy8THpBXeSvu8CN8z66t.png)
 
 当 prefill 被切成若干步骤时，其他请求的并发 decode 每处理一个 prefill chunk 就能产出一个输出 token，而不是整个 prefill 阶段只产出一个。虽然我们在客户端测量中无法解析单个 prefill chunk，但其影响可以从并发 decode 的形态看出——它们呈现为一个个孤立的点而非近乎连续的线。
 

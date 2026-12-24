@@ -12,6 +12,101 @@ import crawler_llm_intel
 ROOT = Path(__file__).resolve().parent.parent
 
 
+class TestArticleSitemap(unittest.TestCase):
+    def test_sitemap_only_uses_same_origin_dated_article_details(self):
+        base = "https://publisher.example"
+        raw = """<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+          <url><loc>https://publisher.example/blog/one</loc><lastmod>2026-12-24</lastmod></url>
+          <url><loc>https://publisher.example/blog/undated</loc><lastmod>2026-12-24</lastmod></url>
+          <url><loc>https://publisher.example/blog/external</loc></url>
+          <url><loc>https://publisher.example/blog/one</loc></url>
+          <url><loc>https://other.example/blog/other</loc></url>
+          <url><loc>https://publisher.example/blog/</loc></url>
+          <url><loc>https://publisher.example/products/one</loc></url>
+        </urlset>"""
+        page = crawler_llm_intel.PageResult(base + "/sitemap.xml", "article_sitemap",
+                    article_path_prefix="/blog/", ok=True, raw=raw)
+        session = mock.Mock()
+        def get(url, **kwargs):
+            self.assertFalse(kwargs["allow_redirects"])
+            return mock.Mock(status_code=301 if url.endswith("external") else 200,
+                url=url, encoding="utf-8", text="body")
+        session.get.side_effect = get
+        def date_for_article(html, url):
+            return "2026-12-20" if url.endswith("one") else ""
+        with mock.patch.object(crawler_llm_intel, "resolve_article_date", side_effect=date_for_article), \
+             mock.patch.object(crawler_llm_intel, "resolve_article_original", return_value="Title"):
+            found = crawler_llm_intel.articles_from_sitemap(page, session)
+        self.assertEqual([(a.url, a.date) for a in found], [(base + "/blog/one", "2026-12-20")])
+        self.assertEqual(session.get.call_count, 3)
+
+    def test_missing_prefix_or_invalid_xml_does_not_fetch(self):
+        session = mock.Mock()
+        for raw, prefix in (("<notxml", "/blog/"), ("<urlset/>", ""), ("<sitemapindex/>", "/blog/")):
+            page = crawler_llm_intel.PageResult("https://publisher.example/sitemap.xml",
+                      "article_sitemap", article_path_prefix=prefix, ok=True, raw=raw)
+            self.assertEqual(crawler_llm_intel.articles_from_sitemap(page, session), [])
+        session.get.assert_not_called()
+
+
+class TestMimoPreviousNews(unittest.TestCase):
+    def test_same_title_different_dates_are_distinct_directory_entries(self):
+        c = crawler_llm_intel
+        base = "https://mimo.mi.com/docs/zh-CN/news/previous-news"
+        page = c.PageResult(base, "updates", ok=True, links=[
+            (base + "/news20260303", "MiMo-V2-Flash 更新日志 2026/03/03"),
+            (base + "/news20260212", "MiMo-V2-Flash 更新日志 2026/02/04"),
+            (base + "/news20260112", "MiMo-V2-Flash 更新日志 2026/01/12"),
+            (base + "/news20260303", "MiMo-V2-Flash 更新日志 2026/03/03"),
+        ])
+        rows = c.extract_articles_from_page(page, 100)
+        self.assertEqual([(a.url.rsplit('/', 1)[-1], a.date) for a in rows], [
+            ("news20260303", "2026-03-03"), ("news20260212", "2026-02-04"),
+            ("news20260112", "2026-01-12")])
+
+    def test_duplicate_full_update_preserves_established_anchor(self):
+        c = crawler_llm_intel
+        base = "https://mimo.mi.com/docs/zh-CN/"
+        old = base + "updates/model#2026-01-12-mimo-v2-flash-更新"
+        with tempfile.TemporaryDirectory() as d:
+            news = Path(d) / "llm-news"
+            news.mkdir()
+            archive = news / "xiaomi_mimo.md"
+            archive.write_text(f"1. [旧版本更新]({old})（2026-01-12）\n", encoding="utf-8")
+            intel = c.VendorIntel(vendor_id="xiaomi_mimo", brand="小米 MiMo", homepage="", products=[])
+            intel.all_news_articles = [
+                c.Article("MiMo-V2-Flash 更新日志", base + "news/previous-news/news20260112", "2026-01-12"),
+                c.Article("另一个独立公告", base + "news/previous-news/news20260303", "2026-03-03"),
+            ]
+            c.write_news_archives(news, [intel], clean_removed=False)
+            rows = c.parse_archived_articles(archive)
+            self.assertEqual({c._article_key(a.url) for a in rows}, {
+                c._article_key(old), c._article_key(base + "news/previous-news/news20260303")})
+
+
+class TestClaudeArchiveAliases(unittest.TestCase):
+    def test_marketplace_verified_alias_keeps_established_identity(self):
+        c = crawler_llm_intel
+        old = "https://claude.com/blog/claude-marketplace"
+        alias = "https://claude.com/resources/articles/claude-marketplace"
+        other = "https://claude.com/resources/articles/new-agents-and-products-claude-marketplace"
+        with tempfile.TemporaryDirectory() as d:
+            news = Path(d) / "llm-news"
+            news.mkdir()
+            archive = news / "anthropic.md"
+            archive.write_text(f"1. [旧标题]({old})（2026-09-23）\n2. [不同标题]({alias})（2026-09-23）\n", encoding="utf-8")
+            intel = c.VendorIntel(vendor_id="anthropic", brand="Anthropic", homepage="", products=[])
+            intel.all_news_articles = [c.Article("New title", alias, "2026-09-23"), c.Article("Independent update", other, "2026-11-04")]
+            c.write_news_archives(news, [intel], clean_removed=False)
+            self.assertEqual({a.url for a in c.parse_archived_articles(archive)}, {old, other})
+            # A new installation that has never archived the old URL must
+            # still discover and retain the canonical detail article.
+            archive.write_text("", encoding="utf-8")
+            intel.all_news_articles = [c.Article("New title", alias, "2026-09-23"), c.Article("Independent update", other, "2026-11-04")]
+            c.write_news_archives(news, [intel], clean_removed=False)
+            self.assertEqual({a.url for a in c.parse_archived_articles(archive)}, {alias, other})
+
+
 class TestCohereCardTitle(unittest.TestCase):
     def test_cohere_card_title_is_not_concatenated_with_standfirst(self):
         raw = """<a class="group/article-card" aria-label="Read full article: Actual article title" href="/blog/actual"></a>

@@ -5,12 +5,11 @@ original_title: Migrate to Amazon Bedrock Managed Knowledge Base with your codin
 url: https://aws.amazon.com/blogs/machine-learning/migrate-to-amazon-bedrock-managed-knowledge-base-with-your-coding-agent
 date: 2026-11-12
 lang: en
-captured: 2026-11-13
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 2911350c60d3
+body_sha: e860e5959792
 ---
-
 
 # Migrate to Amazon Bedrock Managed Knowledge Base with your coding agent
 
@@ -78,7 +77,7 @@ Rates are only part of the total cost of ownership. On a customer-managed knowle
 
 A customer-managed knowledge base uses the `VECTOR` type, with a vector store you configure. A Managed Knowledge Base uses the `MANAGED` type. The migration guide directs your agent to create a new `MANAGED` knowledge base alongside the original without modifying or deleting the original during migration. Using the guide’s map, your agent writes a plan that lists which settings remain unchanged, which Managed handles differently, and which application changes you need to make. As Figure 1 shows, the original keeps serving every request while your team ingests content, validates, and cuts over.
 
-![Flow diagram of a coding agent creating a MANAGED knowledge base alongside the original VECTOR knowledge base, which keeps serving the application until the team validates retrieval and cuts over.](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/03/ML-22176-1.png)
+[![Flow diagram of a coding agent creating a MANAGED knowledge base alongside the original VECTOR knowledge base, which keeps serving the application until the team validates retrieval and cuts over.](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/03/ML-22176-1.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/03/ML-22176-1.png)
 
 Figure 1: Create a managed knowledge base or migrated template alongside the original, then validate before cutover
 
@@ -86,16 +85,16 @@ Figure 1: Create a managed knowledge base or migrated template alongside the ori
 
 The guide separates planning from implementation. In Explore mode, your agent answers questions about Managed Knowledge Base and can inspect your configuration with read-only calls, so you can estimate the effort. In Migration mode, the guide takes your agent through checkpoints:
 
-- **Introduce and choose.** Your agent explains what it will and won’t touch. Choose the mode, a live knowledge base or IaC source, and a plain (default) or technical explanation style.
-- **Identify.** Confirm the account and AWS Region. Your agent flags over-broad credentials, asks whether you want a cost analysis, and creates an output directory.
-- **Discover.** Your agent reads the knowledge base and data sources with read-only calls, or reads your template files.
-- **Plan.** Review the plan and application changes. By default, your agent stops here.
-- **Implement, if requested.** For a live build, approve the exact preview of the provisioning script, and approve again if it changes. For IaC, your agent writes a migrated template and reports which schema checks ran.
-- **Handoff.** Review what was produced and your team’s remaining steps.
+1. **Introduce and choose.** Your agent explains what it will and won’t touch. Choose the mode, a live knowledge base or IaC source, and a plain (default) or technical explanation style.
+2. **Identify.** Confirm the account and AWS Region. Your agent flags over-broad credentials, asks whether you want a cost analysis, and creates an output directory.
+3. **Discover.** Your agent reads the knowledge base and data sources with read-only calls, or reads your template files.
+4. **Plan.** Review the plan and application changes. By default, your agent stops here.
+5. **Implement, if requested.** For a live build, approve the exact preview of the provisioning script, and approve again if it changes. For IaC, your agent writes a migrated template and reports which schema checks ran.
+6. **Handoff.** Review what was produced and your team’s remaining steps.
 
 As Figure 2 shows, resource creation stays separate from ingestion and cutover.
 
-![Diagram of migration checkpoints flowing through introduce, identify, discover, and plan, then either directly to handoff or through an optional approved implementation, with Explore mode read-only and the team handling ingestion, validation, cutover, and retirement.](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/03/ML-22176-2.png)
+[![Diagram of migration checkpoints flowing through introduce, identify, discover, and plan, then either directly to handoff or through an optional approved implementation, with Explore mode read-only and the team handling ingestion, validation, cutover, and retirement.](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/03/ML-22176-2.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/03/ML-22176-2.png)
 
 Figure 2: Migration checkpoints. Implementation is optional, and your team runs ingestion and cutover
 
@@ -122,7 +121,10 @@ Use separate credentials for planning and for any approved resource creation.
 - A compatible development environment with the Agent Toolkit for AWS.
 - The AWS Command Line Interface (AWS CLI), configured with a least-privilege, read-only profile.
 - Access to the original knowledge base configuration or its IaC files.
-- For the optional live build:  A scoped build profile, using the policy the guide recommends. An IAM service role for the new knowledge base. The guide gives your agent the trust policy and permissions to help you create it. Python 3 with boto3 for the generated provisioning script.
+- For the optional live build:
+    - A scoped build profile, using the policy the guide recommends.
+    - An IAM service role for the new knowledge base. The guide gives your agent the trust policy and permissions to help you create it.
+    - Python 3 with boto3 for the generated provisioning script.
 
 The Agent Toolkit for AWS works with compatible development environments and its [repository on GitHub](https://github.com/aws/agent-toolkit-for-aws) lists the available skills. Examples in this post use AWS CLI 2.37 and boto3 1.43.32.
 
@@ -284,12 +286,12 @@ managed_response = client.retrieve(
 
 Evaluate the new knowledge base while the application still uses the original.
 
-- If using IaC, review and deploy the target configuration through your pipeline.
-- Sync each data source and review any failures. See [Sync your data](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-data-source-sync-ingest.html).
-- Grant your application’s runtime IAM role `bedrock:Retrieve` on the new knowledge base ARN, and keep its access to the original knowledge base so you can roll back.
-- Run representative queries against both knowledge bases with `Retrieve`, using that role. The two types use different score scales. Managed scores also depend on `rerankingModelType`, which defaults to `MANAGED` with the managed embedding model and to `NONE` with a custom one. Tune thresholds per mode, and hold the mode constant while comparing.
-- Test metadata filters and permission-aware retrieval where used, including content the signed-in user shouldn’t receive. On an ACL-enabled data source, requests without `userContext.userId` (the user’s email) return no results.
-- After acceptance, deploy the new knowledge base ID and request shape. Keep the original knowledge base, with current content, and application configuration through your rollback period.
+1. If using IaC, review and deploy the target configuration through your pipeline.
+2. Sync each data source and review any failures. See [Sync your data](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-data-source-sync-ingest.html).
+3. Grant your application’s runtime IAM role `bedrock:Retrieve` on the new knowledge base ARN, and keep its access to the original knowledge base so you can roll back.
+4. Run representative queries against both knowledge bases with `Retrieve`, using that role. The two types use different score scales. Managed scores also depend on `rerankingModelType`, which defaults to `MANAGED` with the managed embedding model and to `NONE` with a custom one. Tune thresholds per mode, and hold the mode constant while comparing.
+5. Test metadata filters and permission-aware retrieval where used, including content the signed-in user shouldn’t receive. On an ACL-enabled data source, requests without `userContext.userId` (the user’s email) return no results.
+6. After acceptance, deploy the new knowledge base ID and request shape. Keep the original knowledge base, with current content, and application configuration through your rollback period.
 
 For each query, check whether both return the same top document and how much results overlap. A short script can report pass or fail against criteria such as a matching top document on at least 90 percent of queries and no zero-result queries on the managed knowledge base. Tune that threshold for your workload. For other retrieval quality measures, such as context relevance and context coverage, see [Use metrics to understand RAG system performance](https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-eval-retrieve.html).
 
@@ -305,11 +307,11 @@ If you complete the migration, retire the original only after the rollback perio
 
 If you end the evaluation instead, keep the original and delete what you created in this order:
 
-- Delete each managed data source and wait until it’s gone.
-- Delete the managed knowledge base and wait until it’s gone.
-- If you created the service role only for this evaluation, delete its inline policy, then the role.
-- With a customer managed key, check `aws kms list-grants` for grants Amazon Bedrock created, which can remain after the knowledge base is deleted.
-- Keep any S3 bucket that another knowledge base still reads.
+1. Delete each managed data source and wait until it’s gone.
+2. Delete the managed knowledge base and wait until it’s gone.
+3. If you created the service role only for this evaluation, delete its inline policy, then the role.
+4. With a customer managed key, check `aws kms list-grants` for grants Amazon Bedrock created, which can remain after the knowledge base is deleted.
+5. Keep any S3 bucket that another knowledge base still reads.
 
 Deletion protection on a managed data source limits how much a sync can delete, not whether you can delete the data source. Deleting the original knowledge base doesn’t delete its vector store, which continues to incur charges until you remove it. See [Delete an Amazon Bedrock knowledge base](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-delete.html).
 
@@ -320,3 +322,9 @@ With Amazon Bedrock Managed Knowledge Base, your team no longer runs a vector st
 To get started, set up the [Agent Toolkit for AWS](https://docs.aws.amazon.com/agent-toolkit/latest/userguide/quick-start.html) and ask your agent for a read-only assessment of your knowledge base. After migration, explore [agentic retrieval](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-agentic-retrieve.html) for multi-part questions. To learn more, see [Build enterprise search for agents with Amazon Bedrock Managed Knowledge Base](https://aws.amazon.com/blogs/machine-learning/build-enterprise-search-for-agents-with-amazon-bedrock-managed-knowledge-base/) on the AWS Machine Learning Blog.
 
 ## About the authors
+
+- Josh DeMuth
+- Siddhant Sahu
+- Arjun Tapde
+- Ibhan Aggarwal
+- Aniket Panda

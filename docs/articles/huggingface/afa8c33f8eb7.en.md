@@ -5,34 +5,11 @@ original_title: Getting the Source Right, Not Just the Fact: Source-Aware Verifi
 url: https://huggingface.co/blog/MultiverseComputingCAI/getting-the-source-right-not-just-the-fact-source
 date: 2026-09-29
 lang: en
-captured: 2026-10-10
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 3a917d5bc27d
+body_sha: eb8ccee7902a
 ---
-
-# Getting the Source Right, Not Just the Fact: Source-Aware Verification for MCP Agents
-
-Team
-
-Article
-
-					September 29, 2026
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 Tool-using LLM agents no longer read from a single retrieved passage. Through the [Model Context Protocol (MCP)](https://modelcontextprotocol.io), an agent can call a search tool, inspect a structured patient or account record, query a database, and pull metadata, then weave all of it into one answer. That m aakes the usual question of factuality more subtle than it looks. Most of the systems built to check LLM answers, from [RAGAS faithfulness](https://github.com/explodinggradients/ragas) to fine-grained checkers like MiniCheck, AlignScore, and SummaC, ask whether a claim is supported by the available evidence once that evidence has been pooled together. In their usual form, they do not tell us which MCP tool output supports each claim, or whether that is the source the answer names.
 
@@ -97,68 +74,3 @@ That adaptation is already visible in [NVIDIA NVFlow](https://github.com/NVIDIA/
 ProvenanceGuard was also [presented as a poster at the Agentic AI Summit 2026 at UC Berkeley](https://github.com/aalvsz/provenanceguard/blob/main/poster/ProvenanceGuard_Agentic_AI_Summit_2026_Berkeley.pdf).
 
 Want the full technical details, including the routing and NLI derivations, the calibration ablations, the multi-source stress slices, and the complete results tables? Read the full paper on [Hugging Face](https://huggingface.co/papers/2606.18037), or get in touch with our team to talk about applying source-aware verification to your own agents.
-
-
-
-
-
-
-
-
-
-
-
-
-### Community
-
-Nomad-link-id
-
-10 days ago
-
-The failure mode that matters for MCP agents is quieter than "hallucination": a claim that is true *somewhere* in the pooled tool outputs, attributed to the wrong source.
-
-Source-blind faithfulness can still go green in that case — the fact exists in the soup. Source-aware verification is the contract upgrade: keep tool/source IDs through claim decomposition, support check, and attribution check, then allow/block with a per-claim source verdict a reviewer can actually inspect.
-
-Practical ask for teams wiring MCP: when your eval says "grounded," does it mean supported-by-any-tool-output, or supported-by-the-source-the-answer-named? Those are different release gates. In multi-tool setups the second one is the one that catches cross-source conflation before a human trusts the citation.
-
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/68aea9113e6515ab6246bc1a/Nw5J61eDhzNo-aHDvCzlg.jpeg)](https://huggingface.co/ander-alvarez)
-
-
-ander-alvarez
-
-Article author
-
-10 days ago
-
-Hi, thank you for your comment. You’ve captured the issue well. For ProvenanceGuard, when a claim is “grounded” it means it is supported by the source the answer names or implies. Finding the fact somewhere else in the tool outputs isn’t enough. In the refund-window example, the policy supports the fact, but the answer credits the account record, so we flag the mismatch and show the source verdict.
-
-mghwaz
-
-10 days ago
-
-
-edited 10 days ago
-
-I had a brief read on the paper, but I could not find any comparison with cheaper llm agent for source aware judge. Like this is my reading of the paper;
-
-- An LLM calls multiple tools and generates an answer using their outputs, which may describe many claims
-- A claim can be supported by (one or more) tool’s output while being incorrectly attributed to another.
-- Basically, split the answer into claims and uses embeddings to find a likely supporting source for each.
-- Using NLI & random forest, check if the selected source supports the claim;
-- Also check in response, claim's is attributed by correct source.
-
-Like, it seems (2 - 5) can be done via basic prompts in lifecycle, if you own the executing agent. If not, this can also be done via hooks in harness as plugin. Do you have any comparison on this. Basically, how much of random forest, and all of these eng/plumbing is buying, vs second llm call over traces+ans?
-
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/68aea9113e6515ab6246bc1a/Nw5J61eDhzNo-aHDvCzlg.jpeg)](https://huggingface.co/ander-alvarez)
-- [![](https://huggingface.co/avatars/72f6f613035501a07c402999e7718f5f.svg)](https://huggingface.co/mghwaz)
-
-
-ander-alvarez
-
-Article author
-
-9 days ago
-
-Hi, fair question. A source-aware LLM judge could do these checks, and we don’t report a direct comparison with a cheaper one in the paper.
-
-However, part of our motivation is that introducing an LLM judge can itself give inconsistent verdicts or confuse sources (the same kinds of errors we’re trying to catch). A second LLM call can therefore introduce new errors of its own. ProvenanceGuard uses explicit source tracking and calibrated support checks to reduce reliance on another generative judgment. The comparison you suggest would indeed be a useful further study to quantify the benefit in accuracy, latency and cost.

@@ -5,12 +5,14 @@ original_title: How an Anthropic BDR in Japan runs his day with Claude Managed A
 url: https://claude.com/resources/articles/how-an-anthropic-japan-business-development-representative-runs-his-day
 date: 2026-10-16
 lang: zh
-captured: 2026-10-17
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 98098b60598d
+body_sha: 292f7639d709
 ---
+
+一名业务拓展代表如何利用 Claude Managed Agents 和 Claude Tag 清理入站线索队列，并起草双语客户邮件。
 
 作为 Anthropic 日本团队的 business development representative，我的工作是向日本公司展示 Claude 能怎样简化和自动化它们的工作流，但直到今年早些时候，我自己的大部分流程还都是手工的。我每天早上要花上两个小时把进来的线索分派出去、判断它们的成色，然后用日语或英语写邮件。在剩下的那点时间里，我在更新我们的 CRM，通常已经落后一天甚至更多。现在，我的智能体在我这一天开始之前就把其中大部分准备好了，我来审阅。
 
@@ -31,12 +33,12 @@ body_sha: 98098b60598d
 我把我的工作流拆给几个智能体，每个智能体只给一件清楚的活儿。职责单一，每个智能体才好理解、好跟踪——尤其是它出毛病的时候。我还给每个智能体起了日语名字，因为它们大部分工作是用日语做的。它们合在一起叫 *Nakama*，意思是“我们这伙人”，更字面一点，是和你一起共事的那些同伴：
 
 - ***Furiwake***（“分拣”）最先开工：它读取每天进来的队列，把每条线索分给团队里合适的同事，兼顾每人线索数量和各条线索的优先级，还会看谁当天在，于是我们任何人开始一天的工作之前，每条线索都已经有了负责人。每次跑完，它会在一个专门的 Slack 频道发一份报告（每一条进来的线索、每一条派出去的线索），这样我能跟踪交接。
-- ***Sabaki* **（“处理”）给分到我名下的线索做分诊：它逐条判断线索成色，按预设标准归类，执行那一类定好的下一步（草拟一封指向自助服务的回复、写一封定制的首封邮件），在 Salesforce 里更新线索记录，并起草首次触达的邮件。草稿的内容来自 *Nakama* 共享的知识库——那是一个 [memory store](https://claude.com/blog/claude-managed-agents-memory)，每个智能体都会读它、也会往里写（下面详细说）。
-- ***Henji* **（“回复”）每小时扫一遍我的收件箱，找出需要回复的客户邮件，并按所在线程的语言准备一份日语或英语的回复草稿，用的知识和 *Sabaki* 是同一套。我可以审阅、编辑草稿并发送。
-- ***Shoudan***（“商机”）读取最近的客户互动，把更新推进 Salesforce，这样商机记录不用手工录入也能保持最新。
-- ***Nokori* **（“还剩下的事”）在一天结束时跑：它扫我的日历，读取附上的会议记录，为每场会议做摘要，并起草后续的跟进事项，同样是从那个知识库里取内容。
+- ***Sabaki***（“处理”）给分到我名下的线索做分诊：它逐条判断线索成色，按预设标准归类，执行那一类定好的下一步（草拟一封指向自助服务的回复、写一封定制的首封邮件），在 Salesforce 里更新线索记录，并起草首次触达的邮件。草稿的内容来自 *Nakama* 共享的知识库——那是一个 [memory store](https://claude.com/resources/articles/claude-managed-agents-memory)，每个智能体都会读它、也会往里写（下面详细说）。
+- ***Henji***（“回复”）每小时扫一遍我的收件箱，找出需要回复的客户邮件，并按所在线程的语言准备一份日语或英语的回复草稿，用的知识和 *Sabaki* 是同一套。我可以审阅、编辑草稿并发送。
+- ***Shoudan***（“商机”）读取最近的客户互动，把更新推进 [Salesforce](https://claude.com/resources/articles/salesforce-in-claude)，这样商机记录不用手工录入也能保持最新。
+- ***Nokori***（“还剩下的事”）在一天结束时跑：它扫我的日历，读取附上的会议记录，为每场会议做摘要，并起草后续的跟进事项，同样是从那个知识库里取内容。
 
-每个智能体都按[调度](https://claude.com/blog/whats-new-in-claude-managed-agents) 运行。第六个智能体是 Nakama 的协调者，它是这支队伍的运营经理，负责在各次运行之间更新各智能体的指令和共享知识库。当我想改某个智能体的做法时，我在 Nakama 的 Slack 频道里用平实的语言写下我要什么。只有我能发出修改智能体指令和 system prompt 的请求。协调者每隔 15 分钟左右检查那个频道，接住请求并完成更新。
+每个智能体都按[调度](https://claude.com/resources/articles/whats-new-in-claude-managed-agents) 运行。第六个智能体是 Nakama 的协调者，它是这支队伍的运营经理，负责在各次运行之间更新各智能体的指令和共享知识库。当我想改某个智能体的做法时，我在 Nakama 的 Slack 频道里用平实的语言写下我要什么。只有我能发出修改智能体指令和 system prompt 的请求。协调者每隔 15 分钟左右检查那个频道，接住请求并完成更新。
 
 ![展示这些智能体以及各自角色的示意图](https://assets.claude.com/1fabdce2187d0997e43f9b0518820c25606a0f1d.png)
 
@@ -62,7 +64,7 @@ body_sha: 98098b60598d
 
 **Nakama 共享一份记忆，并从我的修改里学习**
 
-每个智能体读和写的都是同一个 [memory store](https://claude.com/blog/claude-managed-agents-memory)，所以任何一个智能体都能用上其他智能体学到的东西。智能体会把自己写的草稿和我发出去的邮件做对比，并把每一处差别存成一条笔记，记下我会怎么表达。它们也会留下自己在研究答案时挖到的新信息，来源包括我们的内部文档和我们的官方网站。我在 Henji 的草稿里把一处措辞改对一次，Sabaki 和 Nokori 就不再犯同一个错。
+每个智能体读和写的都是同一个 [memory store](https://claude.com/resources/articles/claude-managed-agents-memory)，所以任何一个智能体都能用上其他智能体学到的东西。智能体会把自己写的草稿和我发出去的邮件做对比，并把每一处差别存成一条笔记，记下我会怎么表达。它们也会留下自己在研究答案时挖到的新信息，来源包括我们的内部文档和我们的官方网站。我在 Henji 的草稿里把一处措辞改对一次，Sabaki 和 Nokori 就不再犯同一个错。
 
 **凭证放在托管的凭证库里，权限按范围划定**
 
@@ -72,7 +74,7 @@ body_sha: 98098b60598d
 
 Nakama 产出的大部分东西，我只需要在收件箱里读一眼草稿再发出去，或者扫一眼更新过的 Salesforce 记录。但有些事项需要一个后续步骤，比如搞清楚一条升级路径或采购途径，或者把一个问题升级给另一个团队。
 
-这些情况下，智能体不会停下来等我，而是把事项交给 [Claude Tag](https://www.anthropic.com/news/introducing-claude-tag)（beta）。Claude Tag 就是把 Claude 设置成我们 Slack workspace 的一名成员：它加入的任何频道里的任何人，一个人或我的某个智能体，都可以 @Claude 提一个请求，它就会接住这个请求并在线程里干活。一旦在你们的 workspace 里配置好，没有新东西要学。你像 @ 一位同事那样 @ Claude 就好。
+这些情况下，智能体不会停下来等我，而是把事项交给 [Claude Tag](https://www.anthropic.com/news/introducing-claude-tag)。Claude Tag 就是把 Claude 设置成我们 Slack workspace 的一名成员：它加入的任何频道里的任何人，一个人或我的某个智能体，都可以 @Claude 提一个请求，它就会接住这个请求并在线程里干活。一旦在你们的 workspace 里配置好，没有新东西要学。你像 @ 一位同事那样 @ Claude 就好。
 
 在我这套设置里它是这样运作的。一个智能体把行动项发到 Nakama 的 Slack 频道，并 @ Claude。Claude 读这个线程，查我们的规则和适用的条款，把选项摆出来，并起草需要的内容。当某一步需要我审阅或拍板时，它会 @ 我。当需要客户或另一个团队先回复时，Claude 会给自己设一个提醒，在定好的那天回来查。在下面这个线程里，它设了一个周二的提醒，去看客户是否回复了、deal desk 是否回答了那张工单。提醒到期时，Claude 把两件事都查一遍，并在同一个线程里发出目前的状态。如果有人需要被催一下，它起草好消息，然后 @ 我让我发出去。
 
@@ -94,7 +96,7 @@ Claude 还会在早上发一份产品和定价更新的简报。Nakama 的协调
 
 让智能体保持高效的，多半是我如何设计这支队伍：每个智能体只有一件活儿，所以它的指令始终聚焦在那件活儿上；每个干活的智能体按调度运行，所以它醒来、做完它那一遍、然后停下；智能体之间共享记忆，所以做过一次的修正到处都能复用。
 
-另一个大因素是每个智能体跑在哪个模型上。一个智能体的活儿定清楚之后，它未必需要我们最强的模型。Furiwake 和 Shoudan 照一份写好的规则手册办事，所以它们跑在 Sonnet 上，我们较小的那个模型。Sabaki、Nokori 和协调者跑在 Opus 上，我们较大的那个模型，因为它们的工作需要更多判断。协调者最需要判断力，因为它改的是其他智能体的指令，一次改坏会波及每一个智能体。Henji 需要的判断力和 Sabaki 一样多，因为每个客户的邮件都不一样，但它也比任何别的智能体跑得都频繁，整个工作时间都在跑。每次都让它跑 Opus 会是最贵的选择，所以我在 Managed Agents 上用 [advisor 策略](https://claude.com/blog/the-advisor-strategy)：Henji 跑在 Sonnet 上，当它碰到一个自己做不了的决定，就向 Opus 要建议。advisor 读 Henji 到目前为止做了什么，回给它一个方案、一处修正或一个停止信号，然后 Henji 把草稿做完交给我审阅。我还把每个智能体的 effort 等级（模型回答前思考多久）和它用的模型分开设定，只在推理确实难的地方调高，比如 Henji 的回复。
+另一个大因素是每个智能体跑在哪个模型上。一个智能体的活儿定清楚之后，它未必需要我们最强的模型。Furiwake 和 Shoudan 照一份写好的规则手册办事，所以它们跑在 Sonnet 上，我们较小的那个模型。Sabaki、Nokori 和协调者跑在 Opus 上，我们较大的那个模型，因为它们的工作需要更多判断。协调者最需要判断力，因为它改的是其他智能体的指令，一次改坏会波及每一个智能体。Henji 需要的判断力和 Sabaki 一样多，因为每个客户的邮件都不一样，但它也比任何别的智能体跑得都频繁，整个工作时间都在跑。每次都让它跑 Opus 会是最贵的选择，所以我在 Managed Agents 上用 [advisor 策略](https://claude.com/resources/articles/the-advisor-strategy)：Henji 跑在 Sonnet 上，当它碰到一个自己做不了的决定，就向 Opus 要建议。advisor 读 Henji 到目前为止做了什么，回给它一个方案、一处修正或一个停止信号，然后 Henji 把草稿做完交给我审阅。我还把每个智能体的 effort 等级（模型回答前思考多久）和它用的模型分开设定，只在推理确实难的地方调高，比如 Henji 的回复。
 
 ![展示各个智能体用哪些模型来完成各自工作的示意图](https://assets.claude.com/f9f71df9bc447aba6114949e002ce0fb8dd34ba2.png)
 
@@ -102,62 +104,8 @@ Claude 还会在早上发一份产品和定价更新的简报。Nakama 的协调
 
 三件我想交给任何搭自己队伍的人的事。
 
-- **不必每次都写一段详细的 prompt。** 把活儿描述一次，让 Claude 起草，改掉草稿里不对的地方，然后让它把这个修改留住。
-- **知识库比 prompt 更重要。** 每一次修正、每一次过往互动都存在所有智能体都能读写的地方，所以 Claude 从那里取上下文，而不是靠一段更长的 prompt。为了让草稿听起来像我写的，我花了大概几百轮成本很低的起草、修改和保存。
-- **更早、更多地给 Claude 留出空间。** 一开始我一直在自己做那些我以为非得我来做的活儿：更新知识库，或者手工编辑每个智能体的指令。等我放手，这两件事都照样好用。智能体现在自己把它们学到的写进知识库，而协调者会在我用平实英语提要求时更新其他智能体的指令。我对那些本可以放心交给智能体的活儿过于谨慎了。
+1. **不必每次都写一段详细的 prompt。** 把活儿描述一次，让 Claude 起草，改掉草稿里不对的地方，然后让它把这个修改留住。
+2. **知识库比 prompt 更重要。** 每一次修正、每一次过往互动都存在所有智能体都能读写的地方，所以 Claude 从那里取上下文，而不是靠一段更长的 prompt。为了让草稿听起来像我写的，我花了大概几百轮成本很低的起草、修改和保存。
+3. **更早、更多地给 Claude 留出空间。** 一开始我一直在自己做那些我以为非得我来做的活儿：更新知识库，或者手工编辑每个智能体的指令。等我放手，这两件事都照样好用。智能体现在自己把它们学到的写进知识库，而协调者会在我用平实英语提要求时更新其他智能体的指令。我对那些本可以放心交给智能体的活儿过于谨慎了。
 
 [开始使用 Claude Managed Agents](https://platform.claude.com/workspaces/default/agent-quickstart)
-
-文章
-
-2026 年 10 月 16 日
-
-### Claude Code 团队怎么做 code review
-
-智能体产出代码的量到了这个地步，你该怎么审？Claude Code 团队分享了他们的审阅流程，从 Claude 验证自己的工作，到按风险分层的人工审批，外加一份用于采纳这套流程的检查清单。
-
-Claude Code
-
-
-文章
-
-2026 年 10 月 8 日
-
-### 构建有效的智能体自动化
-
-一份针对定时运行的 Claude Managed Agents 自动化的参考实现走查，附带配置文件，以及六条避开常见失败模式的规则。
-
-Claude Platform
-
-
-文章
-
-2026 年 10 月 7 日
-
-### 用 Claude 自动化 eval 设计与 hillclimbing
-
-设计 eval 并不被自己骗到、再针对它做 hillclimbing 的原则，以及 claude-api skill 的 build-eval 和 hillclimb 命令如何把它们用起来。
-
-Claude Platform
-
-
-文章
-
-2026 年 10 月 6 日
-
-### 云上的 Claude Code：cloud session 实战手册
-
-当 Claude Code 跑在自己的一台机器上会有什么变化、哪些工作流能从中得到回报，以及怎么一次就把 GitHub 接上。
-
-Claude Code
-
-
-## 用 Claude 改变你组织的运作方式
-
-[查看定价](https://claude.com/pricing#api)[联系销售](https://claude.com/contact-sales)
-
-### 订阅 developer 通讯
-
-产品更新、操作指南、社区聚焦等等，每月送达你的收件箱。
-
-如果你想订阅我们每月的 developer 通讯，请提供你的邮箱地址。你可以随时退订。

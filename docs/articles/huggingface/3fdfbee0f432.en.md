@@ -5,25 +5,11 @@ original_title: Granite 4.1 LLMs: How They’re Built
 url: https://huggingface.co/blog/ibm-granite/granite-4-1
 date: 2026-04-29
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: e451199b82ed
+body_sha: f3db021c7407
 ---
-
-# Granite 4.1 LLMs: How They’re Built
-
-Enterprise
-
-Article
-
-					April 29, 2026
-
-
-
-
-
-
 
 *An in-depth technical walkthrough of data engineering, pre-training, supervised fine-tuning, and reinforcement learning behind the Granite 4.1 LLMs.*
 
@@ -130,9 +116,9 @@ The fourth phase continues mid-training with a linear learning rate decay to zer
 
 The fifth and final phase also part of of mid-training extends the context window from **4K** to **512K** through a staged long-context extension process:
 
-- **32K extension** — using the same data mix as Phase 4
-- **128K extension** — same data mix as Phase 4
-- **512K extension** — 80% books + 20% code repository data (8b and 30b only)
+1. **32K extension** — using the same data mix as Phase 4
+2. **128K extension** — same data mix as Phase 4
+3. **512K extension** — 80% books + 20% code repository data (8b and 30b only)
 
 The LCE phase uses an exponential learning rate schedule starting at `1e-4` and decaying to `0`. To ensure the model natively handles long sequences without degrading short-context performance, we do a model merge after each LCE stage. RULER benchmark of base models:
 
@@ -321,11 +307,13 @@ A striking result: the Granite 4.1-8B dense model **consistently matches or outp
 
 [![Granite 4.1 model family comparison](https://cdn-uploads.huggingface.co/production/uploads/6658c911e238275ea9efc339/GWOOEjb2Nr07aJFaJZXmx.png)](https://cdn-uploads.huggingface.co/production/uploads/6658c911e238275ea9efc339/GWOOEjb2Nr07aJFaJZXmx.png)
 
-***Figure 14:** Comparison across the Granite 4.1 family — 30B, 8B, and 3B models. Scores scale predictably with model size, with the 30B model leading across all benchmarks.*
+***Figure 14:** Comparison across the Granite 4.1 family — 30B, 8B, and 3B models. Scores scale predictably with model size, with the 30B model leading across the benchmarks shown.*
+
+The full table above includes exceptions: the 8B model scores higher on GSM Symbolic and MGSM.
 
 ## FP8 Quantization
 
-We also released fp8 quantized variants of the Granite 4.1 models, optimized for inference with vLLM. The precision is reduced from 16‑bit to 8‑bit, resulting in approximately a 50% reduction in both disk footprint and GPU memory usage. Quantization is applied only to the weights and activations of linear operators within the transformer blocks using LLM Compressor, while all other layers are preserved at their original precision.
+We also released fp8 quantized variants of the Granite 4.1 models, optimized for inference with vLLM. The precision is reduced from 16‑bit to 8‑bit, resulting in a reported approximately 50% reduction in both disk footprint and GPU memory usage. Actual total inference memory also depends on unquantized layers, KV cache, batch size, and context length; it is not guaranteed to halve. Quantization is applied only to the weights and activations of linear operators within the transformer blocks using LLM Compressor, while all other layers are preserved at their original precision.
 
 ## Infrastructure
 
@@ -417,6 +405,8 @@ For each tool call, return a json object with function name and arguments within
 </tool_call><|end_of_text|>
 ```
 
+The example only generates a tool-call request; it does not execute a weather query. The application must validate the requested tool and arguments, execute the allowed service, and return its result to the model.
+
 **Resources:**
 
 - [Granite 4.1 HF Collection](https://huggingface.co/collections/ibm-granite/granite-41-language-models)
@@ -426,17 +416,3 @@ For each tool call, return a json object with function name and arguments within
 - [Granite Community Resources](https://github.com/ibm-granite-community/)
 
 *Granite 4.1 marks a significant step forward for high‑quality, open‑source language models. By prioritizing data quality and rigor at every stage—from pre‑training curation to supervised fine‑tuning and multi‑stage reinforcement learning—we deliver a substantially improved post‑training pipeline. The result is stronger instruction following, tool use, and conversational performance, showing that carefully trained dense 8B models can rival much larger MoE architectures. We’re excited to see how the community adopts and builds on these models.*
-
-### Community
-
-
-
-
-
-
-
-
-
-## Papers mentioned in this article 1
-
-## Collections mentioned in this article 1

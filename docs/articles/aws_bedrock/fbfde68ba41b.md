@@ -1,15 +1,15 @@
 ---
 vendor: aws_bedrock
-title: NewDay builds A Generative AI based Customer service Agent Assist with over 90% accuracy
+title: NewDay 构建基于生成式 AI 的客服 Agent 助手，准确率超过 90%
 original_title: NewDay builds A Generative AI based Customer service Agent Assist with over 90% accuracy
 url: https://aws.amazon.com/blogs/machine-learning/newday-builds-a-generative-ai-based-customer-service-agent-assist-with-over-90-accuracy
 date: 2025-06-24
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 864e573e24ff
+body_sha: 1ab24f53dc2c
 ---
 
 # NewDay 构建基于生成式 AI 的客服 Agent 助手，准确率超过 90%
@@ -57,8 +57,8 @@ NewAssist 以[检索增强生成](https://aws.amazon.com/what-is/retrieval-augme
 
 对 NewAssist 准确率影响最大的一项实验——使其提升了 20%——是把通用的知识文章数据解析器替换为定制版本。这个新解析器专为理解 NewDay 数据的结构与含义而设计，借助这些数据，LLM 能够生成更准确的输出。起初，实现数据处理逻辑的工作流包含以下步骤：
 
-- 从数据源手动提取文章并保存为 PDF。
-- 使用 [PyPDF](https://pypi.org/project/pypdf/) 解析文章。
+1. 从数据源手动提取文章并保存为 PDF。
+2. 使用 [PyPDF](https://pypi.org/project/pypdf/) 解析文章。
 
 采用这种做法，方案的准确率约为 60%。原因很简单：该逻辑没有考虑所处理数据的类型，因而给出了低于平均水平的结果。当 NewDay 开始研究自己的数据后，情况发生了变化。在 NewDay，面向 agent 的知识文章由联络中心领域的专家团队创建。他们按照特定方法论创建文章，并存储在第三方内容管理系统中。这个系统尤其支持通过 widget 创建文章，例如列表、横幅和表格。此外，该系统提供可用于检索文章的 API。文章以 JSON 对象的形式返回，其中每个对象包含一个 widget。可用的 widget 数量有限，每一种都有特定的 JSON schema。发现这一点后，团队研究了每一种 widget 的 schema，并编写了定制的解析逻辑，以提取相关内容并用精致的方式格式化。这比简单地用 PyPDF 解析耗时更长，但结果积极。仅专注于数据、完全不碰 AI 组件，方案的准确率就从 60% 提升到 73%。这表明数据质量在开发有效的生成式 AI 应用中起着关键作用。
 
@@ -79,9 +79,16 @@ NewAssist 以[检索增强生成](https://aws.amazon.com/what-is/retrieval-augme
 
 NewDay 在部署可用于生产的生成式 AI 应用过程中获得了以下洞见：
 
-- **拥抱实验文化 —— 这包括以下策略：** 采用敏捷、迭代的方式快速验证假设并改进方案；采用 Improvement Kata 和“构建-度量-学习”循环等方法，在短时间内取得显著收益；从聚焦的概念验证小步起步，在全面部署前逐步扩展以验证有效性
+- **拥抱实验文化 —— 这包括以下策略：**
+    - 采用敏捷、迭代的方式快速验证假设并改进方案
+    - 采用 Improvement Kata 和“构建-度量-学习”循环等方法，在短时间内取得显著收益
+    - 从聚焦的概念验证小步起步，在全面部署前逐步扩展以验证有效性
 - **专注数据质量 ——** 花时间理解并正确处理你的数据，因为这会带来可观的改善
-- **理解用户如何与产品交互 —— 这包括以下步骤：** 与真实用户进行真实场景测试，以发现意料之外的使用模式与行为；准备好根据用户洞见调整方案，例如容纳内部行话或缩略语；留意用户测试中可能出现的未预见用例，因为它们能为功能开发提供宝贵方向。在 AI 能力与人类专业知识之间取得平衡，认识到监督与培训对于让技术得到最佳使用的重要性
+- **理解用户如何与产品交互 —— 这包括以下步骤：**
+    - 与真实用户进行真实场景测试，以发现意料之外的使用模式与行为
+    - 准备好根据用户洞见调整方案，例如容纳内部行话或缩略语
+    - 留意用户测试中可能出现的未预见用例，因为它们能为功能开发提供宝贵方向
+    - 在 AI 能力与人类专业知识之间取得平衡，认识到监督与培训对于让技术得到最佳使用的重要性
 
 ## 展望未来
 

@@ -5,11 +5,11 @@ original_title: Agent Skills for Automated Reasoning policies in Amazon Bedrock
 url: https://aws.amazon.com/blogs/machine-learning/agent-skills-for-automated-reasoning-policies-in-amazon-bedrock
 date: 2026-08-06
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 38a00ab4de40
+body_sha: 049003537126
 ---
 
 # 用于 Amazon Bedrock 中 Automated Reasoning 策略的 Agent Skills
@@ -28,6 +28,8 @@ body_sha: 38a00ab4de40
 
 一次 Automated Reasoning 检查分两步运行，理解这种分工是使用它的关键。首先，一组基础模型（foundation model，FM）把问题和回答翻译成形式逻辑，把自然语言映射到策略中的变量。然后由一个 SMT 求解器（Satisfiability Modulo Theories，即按约束检查逻辑公式的自动推理引擎）依据你的规则验证该逻辑并返回裁决。验证这一步在数学上是可靠的：如果翻译忠实，裁决就是正确的。这种可靠性也正是结果可解释的原因。每个裁决都会带回支持或反驳它的具体规则。
 
+![Automated Reasoning 检查：模型将问题和回答转为形式逻辑，再由 SMT 求解器返回判断](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/05/ML-21386-1.png)
+
 图 1：Automated Reasoning 检查的工作方式
 
 真正的工作在于围绕这次检查的生命周期。你要从源文档中抽取规则、审查服务产出的结果、编写能反映用户真实提问方式的测试、诊断失败，并把带版本的策略部署在 guardrail 之后。每一步都有特定的 API 形态，其中几步还有容易踩坑的约束。这是规则清晰、失败模式明确的重复性细节工作，正是编码 agent 在给对指令时能够处理得好的那类工作。
@@ -35,6 +37,8 @@ body_sha: 38a00ab4de40
 ## 策略生命周期中的六项技能
 
 这套技能由六项 Agent Skills 组成，对应生命周期的每个阶段。每项技能都是一个简短的指令文件，教会 agent 在该阶段应有的判断，并配有小巧可运行的脚本，用于调用 Amazon Bedrock Automated Reasoning API。所有技能共享一份参考文档，描述 API 接口面、发现（finding）类型和规则语法，从而让整套技能的指导保持一致。
+
+![策略生命周期中的六个 Agent Skills：从编写与审阅到运行时部署及验证](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/05/ML-21386-2.png)
 
 图 2：贯穿策略生命周期的六项技能
 
@@ -135,6 +139,8 @@ validator 返回发现结果，并确认检查确实执行了。这里回答返�
 
 第一点是，可解释性处于该特性工作方式的核心。每个裁决都会返回其背后的规则：对 `VALID` 的回答返回支持规则，对 `INVALID` 的回答返回相冲突的规则。validator 技能会记录这些内容，因此一个通过验证的回答会附带它为何被允许的、可在数学上核验的证明，而被拒绝的回答会把它所违反的确切规则带入重写步骤。下图描绘了运行时的这个重写循环。检查返回非 VALID 的裁决并给出回答所违反的规则，模型按该规则重写回答，检查再次运行，直到回答站得住脚。
 
+![运行时重写循环：非 VALID 判断返回被违反的规则，模型重写回答并再次检查直至可靠](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/05/ML-21386-3.png)
+
 图 3：运行时的重写循环
 
 第二点是，`SATISFIABLE` 裁决并不是失败。Automated Reasoning 区分两种情况：回答与你的策略一致，以及回答被你的策略所蕴含。假设有一条规定说任职时长达标的全职员工符合条件。一个断言其符合条件的回答与策略一致，但并未被策略证明，因此服务返回 `SATISFIABLE` 而不是 `VALID`。把这个结果当成失败，会让你去改动本来正确的规则。debugger 技能把这一区分固化下来，使 agent 按服务定义的方式来解读裁决。
@@ -151,10 +157,10 @@ Automated Reasoning 检查为 AI 回答提供可验证、可解释的裁决，�
 
 要开始使用：
 
-- 从[代码仓库](https://github.com/aws-samples/amazon-bedrock-samples/tree/main/responsible_ai/automated-reasoning-checks-skills)把技能安装到你的编码 agent 中。
-- 让 builder 技能指向你自己的策略文档，并审查质量报告。
-- 添加能反映用户提问方式的问答测试，并不断细化直到它们通过。
-- 把带版本的策略部署到 guardrail 之后，并用运行时技能验证回答。
+1. 从[代码仓库](https://github.com/aws-samples/amazon-bedrock-samples/tree/main/responsible_ai/automated-reasoning-checks-skills)把技能安装到你的编码 agent 中。
+2. 让 builder 技能指向你自己的策略文档，并审查质量报告。
+3. 添加能反映用户提问方式的问答测试，并不断细化直到它们通过。
+4. 把带版本的策略部署到 guardrail 之后，并用运行时技能验证回答。
 
 要进一步深入，请浏览以下相关资源：
 
@@ -164,3 +170,6 @@ Automated Reasoning 检查为 AI 回答提供可验证、可解释的裁决，�
 - [Amazon Bedrock Automated Reasoning 检查用户指南](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-automated-reasoning-checks.html)和 [Amazon Bedrock API 参考](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-automated-reasoning-checks.html)。
 
 ## 关于作者
+
+- Adewale Akinfaderin
+- Nafi Diallo

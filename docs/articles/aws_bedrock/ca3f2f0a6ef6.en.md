@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: The art and science of hyperparameter optimization on Amazon Nova Forge
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/the-art-and-science-of-hyperparameter-optimization-on-amazon-nova-forge
 date: 2026-06-02
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 12541c20b0a1
+body_sha: 0dd464b296df
 ---
 
 # The art and science of hyperparameter optimization on Amazon Nova Forge
@@ -102,25 +102,25 @@ Applying these strategic decisions to your specific situation depends on what da
 
 If you have labeled demonstrations and a verifiable reward function (SFT then RFT):
 
-- Start with SFT using LoRA to teach the target behavior and establish baseline competency.
-- Enable data mixing with “reasoning-instruction-following” included to preserve the model’s ability to follow structured prompts and produce well-formatted outputs during domain adaptation.
-- Use default learning rates without modification.
-- Monitor validation loss to select the best SFT checkpoint.
-- Graduate to RFT on the SFT checkpoint to optimize further through reward signals.
-- Consider Full Rank training only after validating the approach with LoRA.
-- Test thoroughly on both your domain task and general benchmarks before production deployment (see the Experiments and insights section for an example).
+1. Start with SFT using LoRA to teach the target behavior and establish baseline competency.
+2. Enable data mixing with “reasoning-instruction-following” included to preserve the model’s ability to follow structured prompts and produce well-formatted outputs during domain adaptation.
+3. Use default learning rates without modification.
+4. Monitor validation loss to select the best SFT checkpoint.
+5. Graduate to RFT on the SFT checkpoint to optimize further through reward signals.
+6. Consider Full Rank training only after validating the approach with LoRA.
+7. Test thoroughly on both your domain task and general benchmarks before production deployment (see the Experiments and insights section for an example).
 
 If you can define verifiable outcomes but cannot easily label responses at scale (RFT only):
 
-- Evaluate base model performance on a representative sample of your task first.
-- Proceed with RFT directly if the base model achieves more than approximately 5 percent positive reward.
-- Fall back to SFT if reward scores are consistently near zero. The model needs baseline competency before reward-guided learning can take effect.
+1. Evaluate base model performance on a representative sample of your task first.
+2. Proceed with RFT directly if the base model achieves more than approximately 5 percent positive reward.
+3. Fall back to SFT if reward scores are consistently near zero. The model needs baseline competency before reward-guided learning can take effect.
 
 If the base model lacks domain vocabulary or knowledge your task requires, start with CPT:
 
-- Run CPT to absorb domain knowledge from unlabeled text.
-- Follow with SFT. Pre-trained checkpoints used for CPT have no instruction tuning, so SFT is required after CPT to make the model useful.
-- Optionally follow with RFT to further optimize performance.
+1. Run CPT to absorb domain knowledge from unlabeled text.
+2. Follow with SFT. Pre-trained checkpoints used for CPT have no instruction tuning, so SFT is required after CPT to make the model useful.
+3. Optionally follow with RFT to further optimize performance.
 
 ## Parameter configuration
 
@@ -236,3 +236,8 @@ To get started with Amazon Nova Forge, explore the [Amazon Nova documentation](h
 The authors would like to thank Zheng Du, Bharathan Balaji, Anjie Fang, and Mengnong Xu from the AWS AGI Customization Science team for their technical guidance.
 
 ## About the authors
+
+- Nishant Dhiman
+- Nicholas Moore
+- Greg Macsok
+- Jeetendra Vaidya

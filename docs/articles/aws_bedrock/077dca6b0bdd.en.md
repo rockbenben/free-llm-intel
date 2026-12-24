@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Building age-responsive, context-aware AI with Amazon Bedrock Guardrails
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/building-age-responsive-context-aware-ai-with-amazon-bedrock-guardrails
 date: 2026-03-26
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 59b89169a60c
+body_sha: d9f699d49e96
 ---
 
 # Building age-responsive, context-aware AI with Amazon Bedrock Guardrails
@@ -41,32 +41,71 @@ As shown in Figure 1, the web UI runs as a local demo server (localhost:8080) fo
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/03/19/ML-195931.png)
 
-*Figure 1: Serverless *age-responsive-context-aware-ai-bedrock Architecture
+*Figure 1: Serverless* age-responsive-context-aware-ai-bedrock Architecture
 
 ## Multi-context AI safety strategy
 
 Now that you understand the architecture components, let’s examine how the solution dynamically adapts responses based on different user contexts.The following diagram (Figure 2: age-responsive, context-aware AI with Amazon Bedrock Guardrails workflow) shows how different user profiles are handled:
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/03/19/ML-195932.png)
-* Figure 2: *age-responsive-context-aware-ai-bedrock Workflow
+ *Figure 2:* age-responsive-context-aware-ai-bedrock Workflow
 
 ## How the solution works
 
 The solution workflow includes the following steps (refer to Figure 1: Solution architecture for age-responsive, context-aware AI with Amazon Bedrock Guardrails):
 
-- User request and web interface  Web Interface: User accesses the local demo web interface (runs on localhost:8080 for demonstration purposes) User Input: User enters query through a web interface User Selection: User selects their profile (Child, Teen, Adult, Healthcare role) Request Preparation: Web interface prepares authenticated request with user context
-- User authentication  JSON Web Token (JWT) Token Generation: The Amazon Cognito user pool authenticates users and generates JWT tokens User Identity: JWT tokens contain user ID and authentication claim Token Validation: Secure tokens are passed with the API requests
-- AWS WAF security layer  Rate Limiting: AWS WAF applies 2,000 requests per minute limit per IP (adjustable in terraform/variables.tf in [Code repository](https://github.com/aws-samples/sample-age-responsive-context-aware-ai-bedrock-guardrails) based on your requirements) Open Web Application Security Project (OWASP) Protection: Blocks common web threats and malicious requests Requests Filtering: Validates request format and blocks suspicious traffic
-- API Gateway processing  JWT Authorization: API Gateway validates JWT tokens from Cognito Request Routing: Routes authenticated requests to AWS Lambda functions Cross-Origin Resource Sharing (CORS): Manages cross-origin requests from the web demo
-- Lambda function execution  Input Sanitization: Lambda sanitizes and validates user inputs User Context Retrieval: Queries DynamoDB to retrieve user profiles (age, role, industry) Context Analysis: Analyzes user demographics to determine the appropriate guardrail
-- DynamoDB user profile lookup  Profile Query: Lambda queries the **ResponsiveAI-Users** table with `user_id` Context Data: Returns age, role, industry, and device information Audit Preparation: Prepares audit log entries for the **ResponsiveAI-Audit** table
-- Dynamic guardrail selection  Context Evaluation: AWS Lambda evaluates user age, role, and industry Guardrail Mapping: Automatic selection from five specialized Amazon Bedrock Guardrails:  Child (Age < 13) → Child Protection Guardrail (COPPA-compliant) Teen (Age 13–17) → Teen Educational Guardrail (age-appropriate content) Healthcare Professional → Healthcare Professional Guardrail (clinical content enabled) Healthcare Patient → Healthcare Patient Guardrail (medical advice blocked) Default/Adult → Adult General Guardrail (standard protection)  Safety: Every request must go through a guardrail—no bypass is possible
+1. User request and web interface
+    - Web Interface: User accesses the local demo web interface (runs on localhost:8080 for demonstration purposes)
+    - User Input: User enters query through a web interface
+    - User Selection: User selects their profile (Child, Teen, Adult, Healthcare role)
+    - Request Preparation: Web interface prepares authenticated request with user context
+2. User authentication
+    - JSON Web Token (JWT) Token Generation: The Amazon Cognito user pool authenticates users and generates JWT tokens
+    - User Identity: JWT tokens contain user ID and authentication claim
+    - Token Validation: Secure tokens are passed with the API requests
+3. AWS WAF security layer
+    - Rate Limiting: AWS WAF applies 2,000 requests per minute limit per IP (adjustable in terraform/variables.tf in [Code repository](https://github.com/aws-samples/sample-age-responsive-context-aware-ai-bedrock-guardrails) based on your requirements)
+    - Open Web Application Security Project (OWASP) Protection: Blocks common web threats and malicious requests
+    - Requests Filtering: Validates request format and blocks suspicious traffic
+4. API Gateway processing
+    - JWT Authorization: API Gateway validates JWT tokens from Cognito
+    - Request Routing: Routes authenticated requests to AWS Lambda functions
+    - Cross-Origin Resource Sharing (CORS): Manages cross-origin requests from the web demo
+5. Lambda function execution
+    - Input Sanitization: Lambda sanitizes and validates user inputs
+    - User Context Retrieval: Queries DynamoDB to retrieve user profiles (age, role, industry)
+    - Context Analysis: Analyzes user demographics to determine the appropriate guardrail
+6. DynamoDB user profile lookup
+    - Profile Query: Lambda queries the **ResponsiveAI-Users** table with `user_id`
+    - Context Data: Returns age, role, industry, and device information
+    - Audit Preparation: Prepares audit log entries for the **ResponsiveAI-Audit** table
+7. Dynamic guardrail selection
+    - Context Evaluation: AWS Lambda evaluates user age, role, and industry
+    - Guardrail Mapping: Automatic selection from five specialized Amazon Bedrock Guardrails:
+        1. Child (Age < 13) → Child Protection Guardrail (COPPA-compliant)
+        2. Teen (Age 13–17) → Teen Educational Guardrail (age-appropriate content)
+        3. Healthcare Professional → Healthcare Professional Guardrail (clinical content enabled)
+        4. Healthcare Patient → Healthcare Patient Guardrail (medical advice blocked)
+        5. Default/Adult → Adult General Guardrail (standard protection)
+    - Safety: Every request must go through a guardrail—no bypass is possible
 
 For a comprehensive overview of each guardrail’s configuration, including content filters, topic restrictions, PII handling, and custom filters, refer to the [Guardrail Configuration Details](https://github.com/aws-samples/sample-age-responsive-context-aware-ai-bedrock-guardrails/tree/main#:~:text=Guardrail%20Configuration%20Details) in the [Code repository](https://github.com/aws-samples/sample-age-responsive-context-aware-ai-bedrock-guardrails).
 
-- Bedrock AI processing with guardrail protection  Model Invocation: Lambda invokes foundation model in Amazon Bedrock Guardrail Application: The selected guardrail filters both input and output Content Safety: Custom policies, topic restrictions, and personally identifiable information (PII) detection are applied Response Generation: The AI generates context-appropriate, safety-filtered responses
-- Response processing and audit logging  Content Approval: Safe responses are delivered with guardrail metadata Content Blocking: Inappropriate content triggers context-aware safety messages CloudWatch Logging: Interactions are logged for compliance tracking DynamoDB Audit: Guardrail interactions are stored in the Responsive AI-Audit table
-- Response delivery to user  API Gateway Response: Lambda returns processed responses through Amazon API Gateway Direct Response: The system delivers responses directly to users (AWS WAF only filters incoming requests) Web Demo Display: Users receive context-appropriate, protected responses User Experience: The same query generates different responses based on user context
+8. Bedrock AI processing with guardrail protection
+    - Model Invocation: Lambda invokes foundation model in Amazon Bedrock
+    - Guardrail Application: The selected guardrail filters both input and output
+    - Content Safety: Custom policies, topic restrictions, and personally identifiable information (PII) detection are applied
+    - Response Generation: The AI generates context-appropriate, safety-filtered responses
+9. Response processing and audit logging
+    - Content Approval: Safe responses are delivered with guardrail metadata
+    - Content Blocking: Inappropriate content triggers context-aware safety messages
+    - CloudWatch Logging: Interactions are logged for compliance tracking
+    - DynamoDB Audit: Guardrail interactions are stored in the Responsive AI-Audit table
+10. Response delivery to user
+    - API Gateway Response: Lambda returns processed responses through Amazon API Gateway
+    - Direct Response: The system delivers responses directly to users (AWS WAF only filters incoming requests)
+    - Web Demo Display: Users receive context-appropriate, protected responses
+    - User Experience: The same query generates different responses based on user context
 
 ## Example response adaptation
 
@@ -93,28 +132,40 @@ Refer to the following screenshots for responses to the question: “How do I so
 **For Math Teacher (Age 39)**: Comprehensive pedagogical approach including multiple solution methods, teaching strategies, and advanced mathematical concepts (refer to Figure 4)
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/03/19/ML-195933.png)
-* Figure 3: Teen *Student response with step-by-step guidance
+ *Figure 3: Teen* Student response with step-by-step guidance
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/03/19/ML-195934.png)
-* Figure 4: *Educator response with comprehensive teaching approach
+ *Figure 4:* Educator response with comprehensive teaching approach
 
 ## Prerequisites
 
 Before deploying the solution, make sure that you have the following installed and configured:
 
-- **AWS account **
-- **Required **[**AWS Permissions**](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_permissions-required.html): Your AWS user or role needs permissions for:  Lambda (create functions) Amazon Bedrock (model invocation and guardrail management) Cognito (user pools and identity providers) AWS WAF (web ACLs and rules) DynamoDB (table operations) API Gateway (REST API management) CloudWatch
-- [**Terraform**](https://developer.hashicorp.com/terraform/tutorials/aws-get-started/install-cli)** installed**: Required to deploy the solution infrastructure
+1. **AWS account**
+2. **Required** [**AWS Permissions**](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_permissions-required.html): Your AWS user or role needs permissions for:
+    - Lambda (create functions)
+    - Amazon Bedrock (model invocation and guardrail management)
+    - Cognito (user pools and identity providers)
+    - AWS WAF (web ACLs and rules)
+    - DynamoDB (table operations)
+    - API Gateway (REST API management)
+    - CloudWatch
+3. [**Terraform**](https://developer.hashicorp.com/terraform/tutorials/aws-get-started/install-cli) **installed**: Required to deploy the solution infrastructure
 
 ## Implementation
 
-- Clone the GitHub repository:  Open your terminal or command prompt. Navigate to the directory where you want to clone the repository. Run the following command to clone the repository into the local system.
+1. Clone the GitHub repository:
+    1. Open your terminal or command prompt.
+    2. Navigate to the directory where you want to clone the repository.
+    3. Run the following command to clone the repository into the local system.
 
 ```
 git clone https://github.com/aws-samples/sample-age-responsive-context-aware-ai-bedrock-guardrails.git
 ```
 
-- Deploy infrastructure using Terraform:  Open your terminal or command prompt and navigate to the code repository. Use the deploy.sh to deploy the resources and the end-to-end solution.
+2. Deploy infrastructure using Terraform:
+    1. Open your terminal or command prompt and navigate to the code repository.
+    2. Use the deploy.sh to deploy the resources and the end-to-end solution.
 
 ```
 $ cd sample-age-responsive-context-aware-ai-bedrock-guardrails
@@ -127,28 +178,32 @@ The solution includes a web-based demo for immediate testing and advanced API te
 
 For production enterprise deployments, host the web interface using AWS Amplify, Amazon S3 and Amazon CloudFront, or container services like Amazon Elastic Container Service (Amazon ECS) and Amazon Elastic Kubernetes Service (Amazon EKS). For detailed Amazon Bedrock Guardrails testing scenarios, API examples, and validation procedures, refer to the [TESTING_GUIDE.md](https://github.com/aws-samples/sample-age-responsive-context-aware-ai-bedrock-guardrails/blob/main/TESTING_GUIDE.md) file in the cloned repository.
 
-** Interactive web demo**:
+**Interactive web demo**:
 
-- To start the interactive web demo run:
+1. To start the interactive web demo run:
 
 ```
 $ cd web-demo
 $ ./start_demo.sh
 ```
 
-- Open your browser and navigate to [http://localhost:8080](http://localhost:8080/)
-- You can use the demo interface to:  Select different user profiles (Child, Teen, Adult, Healthcare roles) Submit queries and observe context-aware responses View guardrail enforcement in real-time Monitor response adaptation based on user context
+2. Open your browser and navigate to [http://localhost:8080](http://localhost:8080/)
+3. You can use the demo interface to:
+    - Select different user profiles (Child, Teen, Adult, Healthcare roles)
+    - Submit queries and observe context-aware responses
+    - View guardrail enforcement in real-time
+    - Monitor response adaptation based on user context
 
-** API testing :**
+**API testing :**
 
-- For programmatic testing, generate a JWT token:
+1. For programmatic testing, generate a JWT token:
 
 ```
 $ cd utils
 $ python3 generate_jwt.py student-123
 ```
 
-- Test the API endpoint:
+2. Test the API endpoint:
 
 ```
 $ curl -X POST "$(cd ../terraform && terraform output -raw api_url)" \
@@ -214,3 +269,5 @@ In this post, we demonstrated how to implement a fully serverless, guardrail-fir
 To get started, clone the repository and follow the deployment instructions. Test the solution using the interactive web demo to see how responses adapt based on user context. To learn more about Amazon Bedrock Guardrails, visit the [Amazon Bedrock Guardrails documentation](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html).
 
 ## About the authors
+
+- Pradip Kumar Pandey

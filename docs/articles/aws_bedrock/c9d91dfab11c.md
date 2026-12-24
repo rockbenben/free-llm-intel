@@ -1,15 +1,15 @@
 ---
 vendor: aws_bedrock
-title: Building intelligent AI voice agents with Pipecat and Amazon Bedrock – Part 1
+title: 使用 Pipecat 与 Amazon Bedrock 构建智能 AI 语音 agent – 第 1 部分
 original_title: Building intelligent AI voice agents with Pipecat and Amazon Bedrock – Part 1
 url: https://aws.amazon.com/blogs/machine-learning/building-intelligent-ai-voice-agents-with-pipecat-and-amazon-bedrock-part-1
 date: 2025-06-09
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 3b2f2270cc9a
+body_sha: 30b2d647c707
 ---
 
 # 使用 Pipecat 与 Amazon Bedrock 构建智能 AI 语音 agent – 第 1 部分
@@ -95,12 +95,12 @@ AI 语音 agent 可以处理多种用例，包括但不限于：
 
 完成先决条件后，就可以开始搭建你的示例语音 agent：
 
-- 克隆仓库：`git clone https://github.com/aws-samples/build-intelligent-ai-voice-agents-with-pipecat-and-amazon-bedrock cd build-intelligent-ai-voice-agents-with-pipecat-and-amazon-bedrock/part-1 `
-- 搭建环境：`cd server python3 -m venv venv source venv/bin/activate # Windows: venv\Scripts\activate pip install -r requirements.txt`
-- 在`.env`中配置 API key：`DAILY_API_KEY=your_daily_api_key AWS_ACCESS_KEY_ID=your_aws_access_key_id AWS_SECRET_ACCESS_KEY=your_aws_secret_access_key AWS_REGION=your_aws_region`
-- 启动服务器：`python server.py`
-- 在浏览器中访问 `http://localhost:7860` 并授予麦克风权限
-- 开始与你的 AI 语音 agent 对话
+1. 克隆仓库：`git clone https://github.com/aws-samples/build-intelligent-ai-voice-agents-with-pipecat-and-amazon-bedrock cd build-intelligent-ai-voice-agents-with-pipecat-and-amazon-bedrock/part-1 `
+2. 搭建环境：`cd server python3 -m venv venv source venv/bin/activate # Windows: venv\Scripts\activate pip install -r requirements.txt`
+3. 在`.env`中配置 API key：`DAILY_API_KEY=your_daily_api_key AWS_ACCESS_KEY_ID=your_aws_access_key_id AWS_SECRET_ACCESS_KEY=your_aws_secret_access_key AWS_REGION=your_aws_region`
+4. 启动服务器：`python server.py`
+5. 在浏览器中访问 `http://localhost:7860` 并授予麦克风权限
+6. 开始与你的 AI 语音 agent 对话
 
 ### 定制你的语音 AI agent
 

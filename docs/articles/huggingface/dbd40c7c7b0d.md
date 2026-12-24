@@ -5,14 +5,12 @@ original_title: 'Open LLM Leaderboard: DROP deep dive'
 url: https://huggingface.co/blog/open-llm-leaderboard-drop
 date: 2023-12-01
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 88e4868c76b5
+body_sha: 526a91d40cf6
 ---
-
-# Open LLM Leaderboard：DROP 深度剖析
 
 本文另有[简体中文](https://huggingface.co/blog/zh/open-llm-leaderboard-drop)版本。
 
@@ -22,9 +20,13 @@ body_sha: 88e4868c76b5
 
 DROP（Discrete Reasoning Over Paragraphs）是一项评估，要求模型先从英文段落中提取相关信息，再对其执行离散推理步骤（例如对条目排序或计数以得到正确答案，例子见下表）。使用的指标是自定义的 f1 与精确匹配分数。
 
-Examples of reasoning and paragraph from the original article.
+![原论文中的段落和推理示例](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/open-llm-leaderboard/drop/drop_example.png)
 
-三周前我们把它加入 Open LLM Leaderboard，随即观察到预训练模型的 f1 分数呈现出一个意外趋势：把 DROP 分数与榜单原始平均分（ARC、HellaSwag、TruthfulQA 和 MMLU 的平均，是整体模型性能的合理代理）画在一起时，我们预期 DROP 分数会与它相关（更好的模型表现更好）。然而这只在少数模型上成立，其余所有模型的 DROP f1 分数都低得异常——不到 10。
+原论文中的推理和段落示例。
+
+三周前我们把它加入 Open LLM Leaderboard，随即观察到预训练模型的 f1 分数呈现出一个意外趋势：把 DROP 分数与榜单原始平均分（ARC、HellaSwag、TruthfulQA 和 MMLU 的平均，是整体模型性能的近似指标）画在一起时，我们预期 DROP 分数会与它相关（更好的模型表现更好）。然而这只在少数模型上成立，其余所有模型的 DROP f1 分数都低得异常——不到 10。
+
+![DROP 分数与榜单平均分的双峰分布](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/open-llm-leaderboard/drop/drop_bimodal.png)
 
 DROP 分数中有两种趋势：一部分跟随平均分（对角线），另一部分卡在 5 左右（图右侧的竖线）。
 
@@ -34,10 +36,10 @@ DROP 分数中有两种趋势：一部分跟随平均分（对角线），另一
 
 归一化对生成和 gold 都分几步进行：
 
-- **按分隔符切分** `|`、`-` 或   生成序列的开头 `10\n\nPassage:` 不含这些分隔符，因此在这一步被视为单个实体。
-- **去标点** 第一个 token 变成 `10\n\nPassage`（`:` 被移除）
-- **数字统一化** 每个可转换为 float 的字符串被视为数字，转成 float 再转回字符串。`10\n\nPassage` 保持不变，因为它无法转成 float；而 gold `10` 变成 `10.0`。
-- **其他步骤** 随后还有很多其他归一化步骤（去冠词、去其他空白等），我们最初的示例变成 `10 passage 2011.0 census recorded population of 1001360.0`。
+1. **按分隔符切分** `|`、`-` 或空格（` `）。生成序列的开头 `10\n\nPassage:` 不含这些分隔符，因此在这一步被视为单个实体。
+2. **去标点** 第一个 token 变成 `10\n\nPassage`（`:` 被移除）
+3. **数字统一化** 每个可转换为 float 的字符串被视为数字，转成 float 再转回字符串。`10\n\nPassage` 保持不变，因为它无法转成 float；而 gold `10` 变成 `10.0`。
+4. **其他步骤** 随后还有很多其他归一化步骤（去冠词、去其他空白等），我们最初的示例变成 `10 passage 2011.0 census recorded population of 1001360.0`。
 
 然而，总分不是按字符串计算，而是按从字符串提取的词袋（BOW），这里是 `{'recorded', 'population', 'passage', 'census', '2011.0', '1001360.0', '10'}`，再与同样按上述方式归一化的 gold BOW `{10.0}` 比较。可以看到，它们没有交集——尽管模型预测了正确的输出！
 
@@ -51,13 +53,13 @@ DROP 分数中有两种趋势：一部分跟随平均分（对角线），另一
 
 Zeno 团队发现了两个更令人担忧的现象：
 
-- 没有一个模型在浮点数答案上得到正确结果
-- 生成长答案的高质量模型反而 f1 分数更低
+1. 没有一个模型在浮点数答案上得到正确结果
+2. 生成长答案的高质量模型反而 f1 分数更低
 
 此时我们相信这两个失败案例其实源于同一个根因：用 `.` 作为停止词 token 来结束生成（stop token）：
 
-- 浮点数答案在生成完成前被系统性地截断
-- 更高质量、试图贴合 few-shot prompt 格式的模型会生成 `Answer\n\nPlausible prompt for the next question.`，只在第一个 `.` 处、于真实答案之后的合理续写 prompt 中停止，因此生成了过多词，导致 f1 分数很差。
+1. 浮点数答案在生成完成前被系统性地截断
+2. 更高质量、试图贴合 few-shot prompt 格式的模型会生成 `Answer\n\nPlausible prompt for the next question.`，只在第一个 `.` 处、于真实答案之后的合理续写 prompt 中停止，因此生成了过多词，导致 f1 分数很差。
 
 我们假设：把 `\n`（而非 `.`）用作生成结束停止词，可同时解决这两个问题。
 
@@ -66,6 +68,8 @@ Zeno 团队发现了两个更令人担忧的现象：
 于是我们试一试！我们在现有结果上研究了用 `\n` 作为生成结束 token 的效果：把生成的答案按其中第一个 `\n` 切分（若存在），再重新计算分数。*注意这只是正确结果的近似，因为它无法修复那些在 `.` 上被过早截断的答案（例如浮点数答案）——但它也不会给任何模型不公平的优势，因为所有模型都受此问题影响。不过在不需要重跑模型的前提下（我们想尽快向社区通报），这已是我们能做的最好。*
 
 我们得到的结果如下——按 `\n` 切分后与其他分数、进而与整体性能高度相关。
+
+![按换行符截断前后的分数相关性](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/open-llm-leaderboard/drop/drop_partial_fix.png)
 
 可以看到橙色（按新字符串计算的分数）与平均性能的相关性好得多。
 
@@ -79,8 +83,8 @@ Zeno 团队发现了两个更令人担忧的现象：
 
 与出色的 EleutherAI 团队讨论后（在 [GitHub](https://github.com/EleutherAI/lm-evaluation-harness/issues/978) 和私下都聊了，他们带我们梳理代码、帮助我们的调查），事情非常清楚：LM Eval Harness 的实现严格遵循"官方 DROP"代码：因此需要为该基准的评估开发一个新版本！**我们因此决定，把 DROP 从 Open LLM Leaderboard 移除，直到新版本出现。**
 
-这次调查的一个收获，是社区众多眼睛协作调查一个基准的价值——它能发现此前被遗漏的错误。开源、社区与公开开发的力量再次彰显：它让我们能够透明地调查一个已存在数年的基准上某个问题的根本原因。
+这次调查的一个收获，是社区共同审查基准测试的价值——它能发现此前被遗漏的错误。开源、社区与公开开发的力量再次彰显：它让我们能够透明地调查一个已存在数年的基准上某个问题的根本原因。
 
-我们希望社区感兴趣成员与从事 DROP 评估研究的学者联手，同时修复它的评分与归一化。我们希望它重新可用，因为数据集本身确实非常有趣精彩。欢迎在[这个 issue](https://github.com/EleutherAI/lm-evaluation-harness/issues/1050) 上反馈我们应该如何评估 DROP。
+我们希望感兴趣的社区成员与从事 DROP 评估研究的学者联手，同时修复它的评分与归一化。我们希望它重新可用，因为数据集本身确实非常有趣。欢迎在[这个 issue](https://github.com/EleutherAI/lm-evaluation-harness/issues/1050) 上反馈我们应该如何评估 DROP。
 
 感谢许多指出 DROP 分数问题的社区成员，也衷心感谢 EleutherAI Harness 与 Zeno 团队在此问题上的大力帮助。

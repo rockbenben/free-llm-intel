@@ -1,11 +1,11 @@
 ---
 vendor: aws_bedrock
-title: Build a read-through semantic cache with Amazon OpenSearch Serverless and Amazon Bedrock
+title: 使用 Amazon OpenSearch Serverless 与 Amazon Bedrock 构建读穿透式语义缓存
 original_title: Build a read-through semantic cache with Amazon OpenSearch Serverless and Amazon Bedrock
 url: https://aws.amazon.com/blogs/machine-learning/build-a-read-through-semantic-cache-with-amazon-opensearch-serverless-and-amazon-bedrock
 date: 2024-11-26
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated

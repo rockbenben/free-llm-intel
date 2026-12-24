@@ -5,23 +5,11 @@ original_title: Exploring the Daily Papers Page on Hugging Face
 url: https://huggingface.co/blog/daily-papers
 date: 2024-09-23
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 9de32f1c15ce
+body_sha: 0baf3297e7e2
 ---
-
-# Exploring the Daily Papers Page on Hugging Face
-
-					September 23, 2024
-
-
-
-
-
-
-
-This article is also available in Chinese [简体中文](https://huggingface.co/blog/zh/daily-papers).
 
 In the fast-paced world of research, staying up-to-date with the latest advancements is crucial. To help developers and researchers keep a pulse on the cutting-edge of AI, Hugging Face introduced the [Daily Papers](https://huggingface.co/papers) page. Since its launch, Daily Papers has featured high-quality research selected by [AK](https://huggingface.co/akhaliq) and researchers from the community. Over the past year, more than 3,700 papers have been featured, and the page has grown to over 12k subscribers!
 
@@ -104,26 +92,3 @@ To use the arXiv to HF Paper Pages feature, you'll need to install an extention,
 On arXiv, you can also check if a paper has a demo hosted on Hugging Face Spaces. If the author has added a link, you can click it to jump directly to the Space and try out the demo yourself!
 
 We hope this guide helps you make the most of [Daily Papers](https://huggingface.co/docs/hub/paper-pages) on Hugging Face. By utilizing all these features, you can stay up-to-date with the latest research, engage with authors, and contribute to the growing AI community. Whether you're a researcher, developer or curious beginner, Daily Papers is here to help you connect with the top AI research!
-
-### Community
-
-philippds
-
-Mar 20, 2025
-
-Maybe I'm missing something, but has the "Submit a paper" button disappeared?
-
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/63a369d98c0c89dcae3b8329/AiH2zjy1cnt9OADAAZMLD.jpeg)](https://huggingface.co/AdinaY)
-
-
-AdinaY
-
-Article author
-
-Mar 20, 2025
-
-
-edited Mar 20, 2025
-
-It's still there. On the top left of the Daily Papers page, right next to "Daily Papers."
-[![Screenshot 2025-03-20 at 20.26.48.png](https://cdn-uploads.huggingface.co/production/uploads/63a369d98c0c89dcae3b8329/X09B_zS4Updqc8x8VuTx4.png)](https://cdn-uploads.huggingface.co/production/uploads/63a369d98c0c89dcae3b8329/X09B_zS4Updqc8x8VuTx4.png)

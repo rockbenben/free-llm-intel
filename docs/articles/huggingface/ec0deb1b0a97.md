@@ -5,36 +5,18 @@ original_title: DeepMath: A lightweight math reasoning Agent with smolagents
 url: https://huggingface.co/blog/intel-deepmath
 date: 2025-12-04
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 477e557df3b2
+body_sha: d7befb130f0a
 translator: agent
 ---
 
-# DeepMath：基于 smolagents 的轻量级数学推理智能体
-
-发布于
-					2025 年 12 月 4 日
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-![An LLM is using a calculator to answer questions.](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/intel-deepmath/deepmath-figure.jpg)
+![大语言模型使用计算器回答问题](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/intel-deepmath/deepmath-figure.jpg)
 
 *作者：Intel AI Software Group*
 
-[DeepMath](https://huggingface.co/Intel/deepmath-v1) 是一个对齐过的数学推理智能体，基于 **[Qwen3-4B Thinking](https://huggingface.co/Qwen/Qwen3-4B-Thinking-2507)** 构建，并用 **GRPO（Group Relative Policy Optimization，组相对策略优化）** 微调。模型不再输出冗长的文字，而是为中间步骤生成**短小的 Python 代码片段**，在安全沙箱中执行，再把结果折叠回推理过程，从而降低错误率、缩短输出长度。该智能体用 **[smolagents 库](https://github.com/huggingface/smolagents)** 实现。
+[DeepMath](https://huggingface.co/Intel/deepmath-v1) 是一个经过对齐训练的数学推理智能体，基于 **[Qwen3-4B Thinking](https://huggingface.co/Qwen/Qwen3-4B-Thinking-2507)** 构建，并用 **GRPO（Group Relative Policy Optimization，组相对策略优化）** 微调。模型不再输出冗长的文字，而是为中间步骤生成**短小的 Python 代码片段**，在安全沙箱中执行，再将结果纳入后续推理过程，从而降低错误率、缩短输出长度。该智能体用 **[smolagents 库](https://github.com/huggingface/smolagents)** 实现。
 
 我们在四份数学数据集上评测 DeepMath：**[MATH500](https://huggingface.co/datasets/HuggingFaceH4/MATH-500)、[AIME](https://huggingface.co/datasets/opencompass/AIME2025)、[HMMT](https://huggingface.co/datasets/MathArena/hmmt_feb_2025) 和 [HLE](https://huggingface.co/datasets/cais/hle)**，结果显示：
 
@@ -46,12 +28,12 @@ translator: agent
 
 ## 为什么做 DeepMath？
 
-大语言模型（LLM）已具备很强的推理能力，但数学解题仍然困难：思维链（chain-of-thought）轨迹往往很长，且容易出算术错误。近期工作[^1][^2]证明小模型也能达到强劲表现，另有研究[^3]考察用工具调用来提高可靠性。这些论文普遍没有强调的一点是：压缩轨迹的冗长性，或显式训练模型偏好"短、以计算为中心"的轨迹——并在受约束、可审计的环境中执行它们。
+大语言模型（LLM）已具备很强的推理能力，但数学解题仍然困难：思维链（chain-of-thought）轨迹往往很长，且容易出算术错误。近期工作[1, 2]证明小模型也能达到强劲表现，另有研究[3]考察用工具调用来提高可靠性。这些论文普遍没有强调的一点是：压缩轨迹的冗长性，或显式训练模型偏好"短、以计算为中心"的轨迹——并在受约束、可审计的环境中执行它们。
 
 我们聚焦两个目标：
 
-- **把确定性计算卸载**给安全的执行器。
-- **训练模型偏好简洁、以计算为中心的轨迹**，而非冗长文字。
+1. **把确定性计算交给**给安全的执行器。
+2. **训练模型偏好简洁、以计算为中心的轨迹**，而非冗长文字。
 
 **DeepMath** 的做法是把一个小型 Python 执行器与微调后的 LLM 结合，实现简洁的计算驱动推理。模型学会生成短 Python 片段，片段在沙箱中执行后再重新并入上下文。GRPO 微调通过奖励正确性、鼓励更短输出来强化这一行为。
 
@@ -62,15 +44,20 @@ translator: agent
 - 推理：基于 [smolagents](https://github.com/huggingface/smolagents/) 创建了数学智能体，推理引擎使用 [vLLM](https://github.com/vllm-project/vLLM)。
 - 训练：基于 [TRL](https://github.com/huggingface/trl) 的 GRPO trainer，我们修改了 TRL 的 vLLM 客户端与服务端，让 GRPO 的候选补全由我们的 DeepMath 智能体生成。
 
-![Changes to vLLM client and server in TRL library.](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/intel-deepmath/trl-grpo-vllm-deepmath.png)
- *图 1：修改了 vLLM 客户端与服务端，在使用 vLLM 后端生成候选时调用 DeepMath 智能体。*
+![TRL 中 vLLM 客户端和服务端的改动](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/intel-deepmath/trl-grpo-vllm-deepmath.png)
+
+*图 1：修改了 vLLM 客户端与服务端，在使用 vLLM 后端生成候选时调用 DeepMath 智能体。*
 
 - **智能体接口：** 推理时，模型可以输出普通 token，也可以输出包含 Python 片段的特殊智能体调用。
 - **执行：** 片段在带有严格安全约束的沙箱中运行（无文件 I/O、无网络、有超时）。
-- **设计目标：** **简洁性：**用简短聚焦的代码片段替代多行文字计算。 **确定性与安全性：**强制执行限制。 **可解释性：**代码片段可读、可审计。
+- **设计目标：**
+    - **简洁性：** 用简短、聚焦的代码片段替代多行文字计算。
+    - **确定性与安全性：** 严格限制执行过程。
+    - **可解释性：** 代码片段可读、可审计。
 
-![Output example: it contains a short python snippet as well as its output which is used in the reasoning process.](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/intel-deepmath/output-example.png)
- *图 2：输出示例——生成 Python 代码、执行求值，答案被插入推理轨迹并用作上下文。*
+![模型生成代码片段并使用执行结果的示例](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/intel-deepmath/output-example.png)
+
+*图 2：输出示例——生成 Python 代码、执行求值，答案被插入推理轨迹并用作上下文。*
 
 ## 用 GRPO 训练
 
@@ -81,21 +68,21 @@ translator: agent
 - **长度压缩：**把 GRPO 候选补全限制在 5k token 以内，以此鼓励更短输出。
 - **温度调度：**实现了线性温度调度（T=1.2 → T=0.7），在训练中平衡探索与稳定性。这一做法意在训练初期增强试错探索，随后随着技能熟练度提高逐步降温。
 - **上下文学习（In-context Learning）：**包含 4 个已解答示例，其轨迹中含智能体调用和执行器输出，让模型学习语法与调用/响应模式。
-- **数据集：**使用了 [OpenMathReasoning](https://huggingface.co/datasets/nvidia/OpenMathReasoning) 数据集中的 Tool-Integrated Reasoning（TIR）子集。注意 GRPO 只用数据中的题目，不用解答。选择该数据集是为了确保题目确实能从外部工具中获益。
+- **数据集：**使用了 [OpenMathReasoning](https://huggingface.co/datasets/nvidia/OpenMathReasoning) 数据集中的 Tool-Integrated Reasoning（TIR）子集。注意 GRPO 只用数据中的<u>题目</u>，不用解答。选择该数据集是为了确保题目确实能从外部工具中获益。
 
 ## 评测
 
 我们在四个数据集上把 DeepMath 与基线做了基准对比。指标包括：
 
-- **majority@16：**跨样本的稳健度，为此前数学推理工作所采用，见参考文献。
+- **majority@16：**多次采样的一致性，为此前数学推理工作所采用，见参考文献。
 - **平均输出长度：**简洁度。
 
-![Main results table.](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/intel-deepmath/main-results.png)
+![主要数学基准测试结果](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/intel-deepmath/main-results.png)
 
-- 我们把基线配置（[Qwen3-4B-Thinking-2507](https://huggingface.co/Qwen/Qwen3-4B-Thinking-2507)，无智能体化）与 DeepMath 模型对比。作为消融，我们评估了自研智能体框架在未训练 Qwen3 模型上的运行，记作 **+Agent**；另外检验面向智能体用途的 GRPO 训练能否改善非智能体推理，记作 **+GRPO**。因此这两个消融项相互独立，不能叠加。
+- 我们把基线配置（[Qwen3-4B-Thinking-2507](https://huggingface.co/Qwen/Qwen3-4B-Thinking-2507)，不使用智能体框架）与 DeepMath 模型对比。作为消融，我们评估了自研智能体框架在未经该次微调的 Qwen3 模型上的运行，记作 **+Agent**；另外检验面向智能体用途的 GRPO 训练能否改善不使用智能体的推理，记作 **+GRPO**。因此这两个消融项相互独立，不能叠加。
 - 我们观察到智能体推理缩短了输出长度，准确率结果有好有坏。DeepMath 模型既经过 GRPO 训练、又以智能体模式运行，在轨迹变短的同时取得最高准确率。我们的结论是：**GRPO 训练和智能体推理二者缺一不可**，才能得到最佳结果。
 
-**关键洞见：** DeepMath 把输出长度最多降低 **66%**，同时在高难度数据集上提升了准确率。
+**关键结论：** DeepMath 把输出长度最多降低 **66%**，同时在高难度数据集上提升了准确率。
 
 ## 意义何在
 
@@ -138,37 +125,3 @@ DeepMath 展示了一条务实而轻量的路径：把小型执行器与 LLM 结
 [2] Liu, Mingjie, Shizhe Diao, Ximing Lu, et al. 2025. “ProRL: Prolonged Reinforcement Learning Expands Reasoning Boundaries in Large Language Models.” arXiv:2505.24864. Preprint, arXiv, May 30. [https://doi.org/10.48550/arXiv.2505.24864](https://doi.org/10.48550/arXiv.2505.24864)
 
 [3] Moshkov, Ivan, Darragh Hanley, Ivan Sorokin, et al. 2025. “AIMO-2 Winning Solution: Building State-of-the-Art Mathematical Reasoning Models with OpenMathReasoning Dataset.” arXiv:2504.16891. Preprint, arXiv, April 23. [https://doi.org/10.48550/arXiv.2504.16891](https://doi.org/10.48550/arXiv.2504.16891)
-
-## 文中提到的模型 2
-
-## 文中提到的数据集 5
-
-### 社区
-
-InstructorOnline
-
-1 月 18 日
-
-
-1 月 18 日编辑
-
-可以用 LLM 来学习和研究数学话题吗？生成的输出每次不一样，步骤可能对也可能错吧？？
-
-deleted
-
-5 月 7 日
-
-
-此评论已被隐藏
-
-
-
-
-
-
-
-
-
-## 文中提到的模型 2
-
-## 文中提到的数据集 5

@@ -5,12 +5,14 @@ original_title: Extending public sector intelligence with Agentforce and AWS
 url: https://aws.amazon.com/blogs/machine-learning/extending-public-sector-intelligence-with-agentforce-and-aws
 date: 2026-09-22
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 8877e680b9bb
+body_sha: 3dbb0fb97cff
 ---
+
+# 用 Agentforce 和 AWS 扩展公共部门智能
 
 公共部门机构处理大量非结构化证据，如随身摄像机画面、监控视频和扫描文档，这些都需要先提取洞察，任何人才能对其采取行动。本文演示如何把 [Amazon Bedrock Data Automation](https://aws.amazon.com/bedrock/bda/) 与 Model Context Protocol (MCP) 结合，把非结构化数据转成结构化洞察。然后你可以在一个 AI 智能体（如 [Salesforce Agentforce](https://www.salesforce.com/agentforce/)）中通过自然语言查询暴露这些洞察。
 
@@ -22,9 +24,13 @@ body_sha: 8877e680b9bb
 
 两条主要流程协同把原始证据转成可行动的调查洞察。第一条流程用 [External Storage of Files with Amazon S3 for Public Sector](https://help.salesforce.com/s/articleView?id=ind.psc_external_file_storage_amazons3.htm&language=en_US&type=5) 连接器把非结构化媒体文件和文档移入 Amazon S3。图 1 说明 Amazon S3 如何提供企业级规模的存储基础设施，用于存储大文档和媒体文件。
 
+![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/15/Solution_Overview.png)
+
 图 1：Agentforce Public Sector 与 Amazon S3 集成
 
 其次，在数据进入 Amazon S3 后，一个事件驱动架构用 Amazon Bedrock Data Automation 异步处理多模态数据。图 2 展示你如何扩展这个存储方案以创建一个架构模式。该模式把非结构化数据转化为可行动的洞察，并通过 MCP 让它们对 Salesforce Agentforce 可用。
+
+![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/15/Solution_OverviewMCP.png)
 
 图 2：从非结构化数据生成洞察
 
@@ -60,17 +66,21 @@ Lambda 函数首先查询 DynamoDB 表以定位相关结果，然后从 Amazon S
 
 当 Intelligent Media Processing 方案完全部署后，设置 MCP 连接所需的输出在 AWS CloudFormation 的 `McpGatewayStack` 输出下可用。如图 3 所示，主要输出是 `CognitoClientId`、`CognitoTokenEndpoint` 和 `GatewayMcpEndpoint`。
 
+[![AWS CloudFormation 堆栈输出中的 CognitoClientId、CognitoTokenEndpoint 和 GatewayMcpEndpoint 值](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/11/ML-20933-3.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/11/ML-20933-3.png)
+
 图 3：AWS CloudFormation 输出
 
 Agentforce 通过 Amazon Cognito 向 AWS 认证。你需要来自你 Cognito 应用客户端的 client secret，以在 Salesforce 中完成 MCP server 注册。
 
 #### 步骤 2：获取 client secret
 
-- 在 AWS Management Console 打开 Amazon Cognito。
-- 在 **User Pools** 中，选择由 AWS CloudFormation 模板创建的 User pool 名称。
-- 选择对应该用户池的应用客户端。
+1. 在 AWS Management Console 打开 Amazon Cognito。
+2. 在 **User Pools** 中，选择由 AWS CloudFormation 模板创建的 User pool 名称。
+3. 选择对应该用户池的应用客户端。
 
 图 4 展示 Amazon Cognito 应用客户端页面，你可以在那里找到 Client secret。
+
+[![Amazon Cognito 应用客户端页面，高亮 Client secret 字段](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/11/ML-20933-4.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/11/ML-20933-4.png)
 
 图 4：Amazon Cognito client secret
 
@@ -80,15 +90,17 @@ Agentforce 通过 Amazon Cognito 向 AWS 认证。你需要来自你 Cognito 应
 
 #### 步骤 3：创建 MCP 连接
 
-- 在 Salesforce Setup 控制台，打开 Quick Find 并搜索 **API Catalog**，然后选择 **MCP Server**（见 [Manage External MCP Servers](https://help.salesforce.com/s/articleView?id=platform.api_catalog_manage_manual_external_mcp_servers.htm&type=5)）。
-- 选择 **New**。然后选择 **Register MCP Server** 创建一个连接。
-- 把 MCP server 命名为 `AwsBdaResultsMcp`，并把描述设为 `MCP server for accessing results from Amazon Bedrock Data Automation`。
-- 取你在步骤 1 和 2 从 AWS 收集的各值，输入到对应字段，如图 5 所示，然后选择 **Create and Continue**。
+1. 在 Salesforce Setup 控制台，打开 Quick Find 并搜索 **API Catalog**，然后选择 **MCP Server**（见 [Manage External MCP Servers](https://help.salesforce.com/s/articleView?id=platform.api_catalog_manage_manual_external_mcp_servers.htm&type=5)）。
+2. 选择 **New**。然后选择 **Register MCP Server** 创建一个连接。
+3. 把 MCP server 命名为 `AwsBdaResultsMcp`，并把描述设为 `MCP server for accessing results from Amazon Bedrock Data Automation`。
+4. 取你在步骤 1 和 2 从 AWS 收集的各值，输入到对应字段，如图 5 所示，然后选择 **Create and Continue**。
+
+[![Salesforce 创建连接页面，使用 AWS 提供的值注册 MCP 服务器](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/11/ML-20933-5.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/11/ML-20933-5.png)
 
 图 5：MCP Server 创建连接
 
-- 按提示操作。当你到达 MCP Server Allowlist 时，选择一个或多个你想用、且随 AWS CDK 一起部署的可用工具。在生产中，把允许清单限定到你的智能体仅需要的工具。见安全考量一节。
-- 选择 **Save**。
+5. 按提示操作。当你到达 MCP Server Allowlist 时，选择一个或多个你想用、且随 AWS CDK 一起部署的可用工具。在生产中，把允许清单限定到你的智能体仅需要的工具。见安全考量一节。
+6. 选择 **Save**。
 
 你已成功把 Amazon Bedrock AgentCore MCP server 连接到 Salesforce Agentforce。
 
@@ -100,23 +112,27 @@ Agentforce 通过 Amazon Cognito 向 AWS 认证。你需要来自你 Cognito 应
 
 要集成一个外部 MCP server，请使用新的 Agentforce Builder。下面步骤使用 Employee Agent 模板。你可以把这一同样的 MCP 集成应用到其他智能体类型（如 Service Agent 或 Customer Agent），尽管确切的导航和配置选项可能不同。如果你有一个用旧版 Agentforce Builder 构建的智能体，请按此指南 [升级到新 Builder](https://help.salesforce.com/s/articleView?id=ai.agent_setup_create_upgrade.htm&type=5)。
 
-- 从 App Launcher 打开 Agentforce Studio，然后选择 **New Agent**。从可用模板中选择 **Agentforce Employee Agent**，然后把它命名为 `Case Agent` 或一个与你用例相关的名称。
-- 在 **Agentforce Builder** 中创建一个新子智能体。输入 `Media Processor` 作为名称，并把下面这段作为描述：
+1. 从 App Launcher 打开 Agentforce Studio，然后选择 **New Agent**。从可用模板中选择 **Agentforce Employee Agent**，然后把它命名为 `Case Agent` 或一个与你用例相关的名称。
+2. 在 **Agentforce Builder** 中创建一个新子智能体。输入 `Media Processor` 作为名称，并把下面这段作为描述：
 `Subagent that handles all questions related to files, documents, photos, images, videos, or audio attached to the current case. Retrieves AI-generated insights from processed media and responds in natural language.`
 
-- 选择 **Save**。
-- 在 **Media Processor** 子智能体中，在 **Actions Available for Reasoning** 部分下选择 **Add action**，然后选择 **Add from Asset Library**。搜索你注册的 MCP 工具（搜索 `AwsBdaResultsMcp` 会把结果缩小到相关工具）。图 6 展示在 **Actions Available for Reasoning** 部分下选中的已连接 MCP。
+3. 选择 **Save**。
+4. 在 **Media Processor** 子智能体中，在 **Actions Available for Reasoning** 部分下选择 **Add action**，然后选择 **Add from Asset Library**。搜索你注册的 MCP 工具（搜索 `AwsBdaResultsMcp` 会把结果缩小到相关工具）。图 6 展示在 **Actions Available for Reasoning** 部分下选中的已连接 MCP。
+
+[![Agentforce Builder 的 Actions Available for Reasoning 区域选中已注册的 MCP 工具](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/11/ML-20933-6.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/11/ML-20933-6.png)
 
 图 6：让 MCP 对智能体动作可用
 
-- 在 **Reasoning Instructions** 下，给子智能体提供该做什么、如何回复的指令。使用以下推理指令模板：
+5. 在 **Reasoning Instructions** 下，给子智能体提供该做什么、如何回复的指令。使用以下推理指令模板：
 `Handle all questions about files, documents, photos, images, videos, or audio attached to the current case. Run <MCP_PLACEHOLDER> to retrieve processed insights. If no insights are available, inform the user the attachment has not yet been processed. Don't fabricate content about unprocessed files.`
 
-- 在 `<MCP_PLACEHOLDER>` 处，输入 `@` 以内联引用一个资源，然后选择与该子智能体关联的 MCP。图 7 展示在 Reasoning Instructions 中内联引用的 MCP。
+6. 在 `<MCP_PLACEHOLDER>` 处，输入 `@` 以内联引用一个资源，然后选择与该子智能体关联的 MCP。图 7 展示在 Reasoning Instructions 中内联引用的 MCP。
+
+[![子智能体的 Reasoning Instructions 字段内联引用 MCP](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/11/ML-20933-7.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/11/ML-20933-7.png)
 
 图 7：把 MCP 加入子智能体
 
-- 配置完成后，选择 **Save** 以预览智能体。
+7. 配置完成后，选择 **Save** 以预览智能体。
 
 #### 步骤 5：测试并验证 MCP 集成
 
@@ -124,21 +140,27 @@ Agentforce 通过 Amazon Cognito 向 AWS 认证。你需要来自你 Cognito 应
 
 要测试智能体，把 `currentRecordId` 上下文变量设为你想测试的案件的 Record ID（唯一的 18 字符 ID）。然后选择 **Apply and Restart Session**。本示例使用 **Agentforce Employee Agent**。其他智能体类型可能预配置了不同的上下文变量，因此相应调整。
 
+[![Agentforce Builder 预览面板中为测试设置 currentRecordId 上下文变量](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/11/ML-20933-8.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/11/ML-20933-8.png)
+
 图 8：预览上下文变量
 
 要测试智能体的配置并验证它能否向 AWS 发出一次 MCP 调用，执行以下操作：
 
-- 在把 Context Variables 设为模拟一个已上传媒体文件到 Amazon S3 并通过这一集成处理过的案件后，打开 Preview。输入一个能触发步骤 4 中配置的子智能体的 prompt，例如 `Summarize the files for this case`。
-- 当智能体返回与案件记录关联每一项的摘要时，测试成功，如图 9 所示。
+1. 在把 Context Variables 设为模拟一个已上传媒体文件到 Amazon S3 并通过这一集成处理过的案件后，打开 Preview。输入一个能触发步骤 4 中配置的子智能体的 prompt，例如 `Summarize the files for this case`。
+2. 当智能体返回与案件记录关联每一项的摘要时，测试成功，如图 9 所示。
+
+[![智能体预览返回与案件关联媒体文件的自然语言摘要](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/11/ML-20933-9.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/11/ML-20933-9.png)
 
 图 9：预览输出
 
-- 要查看 Agentforce 智能体如何产生这一输出，审阅 **Summary** 输出。它们提供 trace 的一段自然语言摘要，解释智能体为处理请求所采取的步骤（见图 10）。
+3. 要查看 Agentforce 智能体如何产生这一输出，审阅 **Summary** 输出。它们提供 trace 的一段自然语言摘要，解释智能体为处理请求所采取的步骤（见图 10）。
+
+[![摘要追踪展示智能体通过 MCP 检索信息的步骤](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/11/ML-20933-10.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/11/ML-20933-10.png)
 
 图 10：动作摘要
 
-- 如果需要对 prompt 做任何改动以得到期望输出，请在 Agentforce Builder 中修改 prompt 并选择 **Save**，然后在 Preview 中再测试一次。
-- 当你对输出满意后，你可以把这个智能体或子智能体部署到你组织使用的智能体界面中。
+4. 如果需要对 prompt 做任何改动以得到期望输出，请在 Agentforce Builder 中修改 prompt 并选择 **Save**，然后在 Preview 中再测试一次。
+5. 当你对输出满意后，你可以把这个智能体或子智能体部署到你组织使用的智能体界面中。
 
 ## 把这一模式扩展到你自己的用例
 
@@ -176,3 +198,9 @@ Agentforce 通过 Amazon Cognito 向 AWS 认证。你需要来自你 Cognito 应
 这一模式远超证据管理，延伸到涉及非结构化多模态数据的公共部门工作流。关于把这一架构适配到你机构特定需求的指导，参见本文前面的*把这一模式扩展到你自己的用例*一节。
 
 完整示例代码可在 [GitHub 仓库](https://github.com/aws-samples/sample-extending-public-sector-intelligence-with-Agentforce-and-AWS)获取。你也可以探索用额外的 Amazon Bedrock Data Automation 输出类型来扩展该方案。另一个选项是集成 Amazon Bedrock Knowledge Bases——那个用于检索增强生成（RAG）的完全托管能力——以支持跨大型证据集合的基于 RAG 的问答。
+
+## 关于作者
+
+- Christian Ramirez
+- Bridget Concannon
+- Varun Ghatge

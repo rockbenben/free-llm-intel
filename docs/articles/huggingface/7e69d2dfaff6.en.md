@@ -5,29 +5,11 @@ original_title: Powerful ASR + diarization + speculative decoding with Hugging F
 url: https://huggingface.co/blog/asr-diarization
 date: 2024-05-01
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 63991b3bb1e0
+body_sha: f30efdc63146
 ---
-
-# Powerful ASR + diarization + speculative decoding with Hugging Face Inference Endpoints
-
-					May 1, 2024
-
-
-
-
-
-
-
-
-
-
-
-
-
-This article is also available in Chinese [简体中文](https://huggingface.co/blog/zh/asr-diarization).
 
 Whisper is one of the best open source speech recognition models and definitely the one most widely used. Hugging Face [Inference Endpoints](https://huggingface.co/inference-endpoints/dedicated) make it very easy to deploy any Whisper model out of the box. However, if you’d like to introduce additional features, like a diarization pipeline to identify speakers, or assisted generation for speculative decoding, things get trickier. The reason is that you need to combine Whisper with additional models, while still exposing a single API endpoint.
 
@@ -84,15 +66,15 @@ self.asr_pipeline = pipeline(
       torch_dtype=torch_dtype,
       low_cpu_mem_usage=True,
       use_safetensors=True
-  ) 
-  
+  )
+
   ...
 
   self.diarization_pipeline = Pipeline.from_pretrained(
       checkpoint_path=model_settings.diarization_model,
       use_auth_token=model_settings.hf_token,
-  ) 
-  
+  )
+
   ...
 ```
 
@@ -140,7 +122,7 @@ body = {
             "huggingface": {
                 "env": {
             # this is where a Hub model gets mounted
-                    "HF_MODEL_DIR": "/repository", 
+                    "HF_MODEL_DIR": "/repository",
                     "DIARIZATION_MODEL": "pyannote/speaker-diarization-3.1",
                     "HF_TOKEN": "<your_token>",
                     "ASR_MODEL": "openai/whisper-large-v3",
@@ -173,8 +155,8 @@ ASR_MODEL=openai/whisper-large-v3
 ASSISTANT_MODEL=distil-whisper/distil-large-v3
 
 # long: 60s audio; short: 8s audio
-long_assisted..................: avg=4.15s    min=3.84s    med=3.95s    max=6.88s    p(90)=4.03s    p(95)=4.89s   
-long_not_assisted..............: avg=3.48s    min=3.42s    med=3.46s    max=3.71s    p(90)=3.56s    p(95)=3.61s   
+long_assisted..................: avg=4.15s    min=3.84s    med=3.95s    max=6.88s    p(90)=4.03s    p(95)=4.89s
+long_not_assisted..............: avg=3.48s    min=3.42s    med=3.46s    max=3.71s    p(90)=3.56s    p(95)=3.61s
 short_assisted.................: avg=326.96ms min=313.01ms med=319.41ms max=960.75ms p(90)=325.55ms p(95)=326.07ms
 short_not_assisted.............: avg=784.35ms min=736.55ms med=747.67ms max=2s       p(90)=772.9ms  p(95)=774.1ms
 ```
@@ -255,23 +237,3 @@ In this blog, we discussed how to set up a modularized ASR + diarization + specu
 - The [Insanely Fast Whisper repository](https://github.com/Vaibhavs10/insanely-fast-whisper/tree/main), which was the main source of inspiration
 
 There is a [repo](https://github.com/plaggy/fast-whisper-server) that implements the same pipeline along with the server part (FastAPI+Uvicorn). It may come in handy if you'd like to customize it even further or host somewhere else.
-
-### Community
-
-NAVEENRAJ007
-
-Apr 25, 2025
-
-hi naveen how are you
-
-tetttssts
-
-Apr 27, 2025
-
-Hello
-
-tetttssts
-
-Apr 27, 2025
-
-Tffg

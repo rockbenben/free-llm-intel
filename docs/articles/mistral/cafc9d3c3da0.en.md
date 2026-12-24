@@ -5,20 +5,11 @@ original_title: Robostral Navigate: single-camera AI navigation
 url: https://mistral.ai/news/robostral-navigate
 date: 2026-07-08
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 09632a21c30b
+body_sha: 821a1b7a30aa
 ---
-
-Introducing 
- Robostral Navigate
-
-Thinking
-
-Summary
-
-Robostral Navigate is an 8B model that enables robots to autonomously navigate complex environments using only a single RGB camera, achieving 76.6% success on unseen R2R-CE benchmarks—outperforming multi-sensor approaches while being more efficient. Built entirely in-house with simulated data and token-efficient techniques, it generalizes across robot types and adapts to real-world obstacles unseen during training. The model combines pointing-based navigation with reinforcement learning for continuous improvement, paving the way for unified embodied AI in robotics.
 
 Today we're introducing Robostral Navigate, our first model built for embodied navigation. It's an 8B model that takes RGB images and a plain-language instruction and moves a robot through an environment:
 
@@ -30,6 +21,8 @@ To perform such tasks, other models often employ depth sensors, LiDAR, or severa
 
 Our model is designed for robotic navigation, enabling robots to autonomously navigate complex environments, including offices, residential and commercial buildings, and outdoor settings.
 
+[Watch the original video on YouTube](https://www.youtube.com/watch?v=7dpLB9NoY1A)
+
 *Robostral Navigate running fully autonomously in one long-horizon instruction route through a working office.*
 
 This technology unlocks numerous applications across manufacturing, delivery, logistics, and hospitality, making it one of the most in-demand capabilities for our customers today. Give Robostral Navigate one instruction and it completes the entire task on its own, moving through a live space full of people and obstacles it was never shown, capable of adapting to any setting.
@@ -37,12 +30,21 @@ This technology unlocks numerous applications across manufacturing, delivery, lo
 ## **Highlights**
 
 - State-of-the-art performance on R2R-CE
-- **79.4% Success Rate** on validation seen**76.6% Success Rate** on validation unseen
+    - **79.4% Success Rate** on validation seen
+    - **76.6% Success Rate** on validation unseen
 - Operates from a single RGB camera, with no LiDAR or depth sensors
 - 8B model, built in-house and trained entirely in simulation
 - Runs on wheeled, legged, and flying robots, and generalizes across robot sizes
 - Robust to differences in camera intrinsics
 - Token-efficient training via prefix-caching
+
+![](https://mistral.ai/cms-media/api/media/file/model-performance-comparison-%28success-rate-%E2%86%91%29%203-1.svg)
+
+![](https://mistral.ai/cms-media/api/media/file/model-performance-comparison-%28oracle-success-rate-%E2%86%91%29%203-1.svg)
+
+![](https://mistral.ai/cms-media/api/media/file/model-performance-comparison-%28success-weighted-by-path-length-%E2%86%91%29%203-1.svg)
+
+![](https://mistral.ai/cms-media/api/media/file/model-performance-comparison-%28navigation-error-%E2%86%93%29%203-1.svg)
 
 ## **Navigation via pointing**
 
@@ -89,5 +91,3 @@ If you're interested in joining us on our mission to bring seamless navigation t
 ## Technical Report
 
 Read the [Robostral Navigate technical report](https://arxiv.org/abs/2607.20785) for the full architecture, training setup, and benchmark results.
-
-Report

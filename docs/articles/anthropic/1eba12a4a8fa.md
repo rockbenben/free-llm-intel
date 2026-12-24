@@ -5,20 +5,14 @@ original_title: Building a C compiler with a team of parallel Claudes \ Anthropi
 url: https://www.anthropic.com/engineering/building-c-compiler
 date: 2026-02-05
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: ff2a0f3cd47a
+body_sha: 69cab5b6c14d
 ---
 
-Anthropic 工程实践
-
-# 用一队并行的 Claude 构建一个 C 编译器
-
-发布于 2026 年 2 月 5 日
-
-我们让 Opus 4.6 用 agent 团队去构建一个 C 编译器，然后（基本上）走开了。这教会了我们关于自主软件开发未来的什么。
+![用一组并行运行的 Claude 构建 C 编译器](https://assets.claude.com/8f13358a14aecea31d91ea5b85d80030091df0f8.jpg?w=2560&q=70&fm=webp&fit=max)
 
 *本文由我们安全防护团队的研究员 Nicholas Carlini 撰写。*
 
@@ -27,6 +21,8 @@ Anthropic 工程实践
 在 agent 团队里，多个 Claude 实例在没有人类主动干预的情况下，并行工作在一个共享代码库上。这种做法极大地拓展了 LLM agent 所能成就的范围。
 
 为了对它做压力测试，我指派 16 个 agent 从零开始编写一个基于 Rust 的 C 编译器，要能编译 Linux 内核。在近 2,000 次 Claude Code 会话、20,000 美元 API 成本之后，这支 agent 团队产出了一个 100,000 行的编译器，能在 x86、ARM 和 RISC-V 上构建 Linux 6.9。
+
+![原视频封面](https://i.ytimg.com/vi/vNeIQS9GsZ8/maxresdefault.jpg)
 
 [这个编译器本身就是一件有趣的产物](https://github.com/anthropics/claudes-c-compiler)，但我在此聚焦于我为长时间运行自主 agent 团队设计 harness 所学到的：如何编写能在无人监督下让 agent 保持正轨的测试、如何组织工作让多个 agent 能并行推进，以及这种做法在何处触顶。
 
@@ -62,9 +58,9 @@ done
 
 为防止两个 agent 同时试图解决同一个问题，harness 用一个简单的同步算法：
 
-- Claude 通过在 current_tasks/ 里写一个文本文件来给一个任务上「锁」（例如，一个 agent 可能锁 current_tasks/parse_if_statement.txt，而另一个锁 current_tasks/codegen_function_definition.txt）。如果两个 agent 试图认领同一任务，git 的同步会迫使第二个 agent 挑一个不同的。
-- Claude 处理任务，然后从 upstream 拉取、合并其他 agent 的改动、推送它的改动，并移除锁。合并冲突很频繁，但 Claude 足够聪明能搞定它。
-- 那个无限 agent 生成循环会在新容器里拉起一个新的 Claude Code 会话，然后循环往复。
+1. Claude 通过在 current_tasks/ 里写一个文本文件来给一个任务上「锁」（例如，一个 agent 可能锁 current_tasks/parse_if_statement.txt，而另一个锁 current_tasks/codegen_function_definition.txt）。如果两个 agent 试图认领同一任务，git 的同步会迫使第二个 agent 挑一个不同的。
+2. Claude 处理任务，然后从 upstream 拉取、合并其他 agent 的改动、推送它的改动，并移除锁。合并冲突很频繁，但 Claude 足够聪明能搞定它。
+3. 那个无限 agent 生成循环会在新容器里拉起一个新的 Claude Code 会话，然后循环往复。
 
 这是一个非常早期的研究原型。我还没有实现 agent 之间通信的任何其他方法，也不强制任何管理高层目标的流程。我不使用编排 agent。
 
@@ -141,6 +137,6 @@ agent 团队展示了自主实现整个复杂项目的可能性。这让我们�
 
 所以，虽然这个实验让我兴奋，它也让我感到不安。构建这个编译器是我近来最有趣的事之一，但我没料到在 2026 年这么早这会近乎可能。语言模型以及我们用来与它们交互的脚手架的快速进展，打开了一扇门，通往书写巨量新代码。我预期正面应用会盖过负面的，但我们正进入一个需要新策略来安全导航的新世界。
 
-### 致谢
+## 致谢
 
 特别感谢 Josef Bacik、Edwin Chen、Bernardo Meurer Costa、Jake Eaton、Dan Kelley、Felix Klock、Jannet Park、Steve Weis，以及 Anthropic 内许多其他人为其提供的帮助和贡献。

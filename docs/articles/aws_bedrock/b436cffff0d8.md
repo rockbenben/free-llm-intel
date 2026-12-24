@@ -5,11 +5,11 @@ original_title: Build visibility for Codex on Amazon Bedrock with OpenTelemetry 
 url: https://aws.amazon.com/blogs/machine-learning/build-visibility-for-codex-on-amazon-bedrock-with-opentelemetry-and-amazon-cloudwatch
 date: 2026-08-06
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 7d80b3dc8614
+body_sha: 273ed12d597e
 ---
 
 # 使用 OpenTelemetry 与 Amazon CloudWatch 为 Amazon Bedrock 上的 Codex 构建可见性
@@ -39,6 +39,8 @@ body_sha: 7d80b3dc8614
 ## 方案概览
 
 该架构对模型访问和遥测发布使用同一个 AWS 身份。开发者通过 IAM Identity Center 登录，并以 Amazon Bedrock 作为模型提供方运行 Codex。Codex 把指标发送到只监听 `127.0.0.1` 的 collector。collector 加上身份和组织属性、对指标做批处理，并用临时 AWS 凭证为发往 CloudWatch 的请求签名。
+
+![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/05/codex-telemetry-flow-black-white.png)
 
 本地 Codex 遥测经本地 collector 流向 Amazon CloudWatch，collector 以 SigV4 认证发布指标，且不进入 Amazon Bedrock 的推理路径
 
@@ -154,3 +156,6 @@ aws cloudformation wait stack-delete-complete \
 *本文描述的是基于一个公开指导仓库的实现模式，并不意味着 AWS 的发布或背书。*
 
 ## 关于作者
+
+- Claudio Mazzoni
+- Sudeesh Sasidharan

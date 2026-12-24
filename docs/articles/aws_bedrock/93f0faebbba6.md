@@ -5,12 +5,14 @@ original_title: How Trane gets building insights 60x faster with Amazon Bedrock 
 url: https://aws.amazon.com/blogs/machine-learning/how-trane-gets-building-insights-60x-faster-with-amazon-bedrock-agentcore
 date: 2026-09-22
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: a73273cb335d
+body_sha: 4a7494948686
 ---
+
+# Trane 借助 Amazon Bedrock AgentCore 将楼宇洞察提速 60 倍
 
 Trane Technologies 在全球管理着数以百万计的联网暖通空调（HVAC）资产，但要得到一个单一的运营答案，可能意味着交叉比对多个仪表盘、在菜单里钻取 20 分钟甚至更久。对在这样规模上运营的组织而言，这类摩擦会拖慢运营、推迟纠正措施，并在整个企业造成实质性的业务影响。
 
@@ -58,6 +60,8 @@ Trane Technologies 在全球管理着数以百万计的联网暖通空调（HVAC
 - **Navigation Assistant（导航助手）** – 返回用户所需的精确链接和工具，从技术支持升级表单到替换零件订购页。
 
 这一架构为可扩展性而设计。团队可以通过 AgentCore Gateway（Amazon Bedrock AgentCore 的一项能力）和 Model Context Protocol (MCP) 这样的开放标准，连接额外的智能体或工具，如工单管理系统和企业客户关系管理（CRM）系统。
+
+[![Trane 在 Amazon Bedrock AgentCore 上的多 Agent 架构：专用助手通过 AgentCore Gateway 连接 Trane Cloud 数据](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/16/ML-21136-1.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/16/ML-21136-1.png)
 
 图 1：Trane 在 Amazon Bedrock AgentCore 上的对话式智能体高层架构
 
@@ -126,3 +130,12 @@ Trane 的落地展示了组织如何把 AI 智能体和其专有数据用作一�
 第三，团队正在把他们的 AgentCore Gateway 开放给其他工程团队。因为 Gateway 通过 MCP 暴露工具，其他团队可以在同一集中数据层之上构建他们自己的智能体，而无需学习专有接口或搭建重复的集成。团队正在构建带用量跟踪的自助上线，以便他们衡量采纳并识别其他团队觉得最有价值的工具。
 
 第四，团队正在快速添加新工具。一个已在进行的例子：现场办公室目前为每个客户站点手动做深度成本节省分析。团队正把它构建为一个智能体工具，使分析通过自然语言按需运行，去掉每次数百小时的人工工作。
+
+## 关于作者
+
+- Senthil Chinnaiyan
+- Subbha Praveen Tadisetty
+- Alex Jones
+- Dave Shimko
+- KP Babu
+- Will Krinickas

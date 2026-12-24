@@ -5,22 +5,11 @@ original_title: Democratizing AI Safety with RiskRubric.ai
 url: https://huggingface.co/blog/riskrubric
 date: 2025-09-18
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 5b7a8d9cf2c7
+body_sha: 056155bbb5f9
 ---
-
-# Democratizing AI Safety with RiskRubric.ai
-
-					September 18, 2025
-
-
-
-
-
-
-
 
 *Building trust in the open model ecosystem through standardized risk assessment*
 
@@ -84,31 +73,3 @@ When risk assessments are public and standardized, the entire community can work
 If you want to take part in this initiative, you can submit your model for evaluation (or suggest existing models!) to understand their risk profile!
 
 We also welcome all feedback on the assessment methodology and scoring framework
-
-## Datasets mentioned in this article 1
-
-### Community
-
-andreywpaddaone
-
-Oct 15, 2025
-
-Really insightful breakdown, Gal, the level of depth and transparency RiskRubric brings is impressive, especially given how fast the open model ecosystem is growing. At Openforge.io we’ve worked with teams navigating healthcare and finance compliance, and the lack of clear security benchmarks for AI models is often a blocker for adoption.
-
-The six-pillar framework feels like a solid step toward building that missing trust layer. Curious, do you see RiskRubric evolving into something that could be integrated into CI/CD pipelines for real-time scoring during development?
-
-- [![](https://huggingface.co/avatars/95ba8fc9c73075d5b4112599cca63ce1.svg)](https://huggingface.co/galmo-noma)
-
-
-galmo-noma
-
-Article author
-
-Oct 16, 2025
-
-Thanks a lot for the thoughtful comment!
-Yes, RiskRubric can absolutely be integrated into CI/CD or model approval workflows. Several companies that have adopted RiskRubric already use it that way: models that achieve a risk score above a defined threshold can be automatically fast-tracked for deployment, while others trigger additional reviews, compensating controls, or specific-use restrictions.
-We are also working on additional integrations that would make this easier and more extensible for that use!
-
-We also have an AMA session to connect with the community and answer any further questions - feel free to register and attend!
-[https://noma.security/behind-the-riskrubric-ai-algorithm-an-ama-on-transparent-ai-model-risk/](https://noma.security/behind-the-riskrubric-ai-algorithm-an-ama-on-transparent-ai-model-risk/)

@@ -1,28 +1,15 @@
 ---
 vendor: huggingface
 title: FairStress: A deeper evaluation of fairness in LLM decision-making
-original_title: 
+original_title:
 url: https://huggingface.co/blog/allenai/fairstress
 date: 2026-10-20
 lang: en
-captured: 2026-10-21
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: cf3579b2e12f
+body_sha: 9ce26e174a53
 ---
-
-# FairStress: A deeper evaluation of fairness in LLM decision-making
-
-Enterprise  Article
-
-Published October 20, 2026
-
-
-
-
-
-
-
 
 📄 [Tech Report](https://allenai.org/papers/fairstress) | 🤗 [Data](https://huggingface.co/datasets/allenai/fairstress) | 💻 [Code](https://github.com/pardissz/fairstress)
 
@@ -119,15 +106,3 @@ FairStress shows why a model’s demographic fairness can’t be judged solely b
 A model can select the candidate best supported by the evidence in two versions of the same scenario that differ only in demographic identity, yet be easier to sway in one version, explain its choice differently, or show different internal activation patterns. Under FairStress’s equality-centered definition, fair behavior means applying the same criteria and defending a well-supported decision consistently regardless of which demographic group benefits.
 
 More broadly, this work reflects our goal of building evaluations that better capture how models behave in real-world settings. By releasing FairStress, we hope researchers and model builders can use it to diagnose hidden asymmetries, test proposed fixes, and develop training approaches that produce more consistent and trustworthy results. Open, rigorous evaluation is central to our broader work at Ai2, and we hope FairStress gives the community another useful tool for understanding where models fall short and how to improve them.
-
-
-
-
-
-
-
-
-
-
-
-### Community

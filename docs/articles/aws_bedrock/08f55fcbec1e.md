@@ -1,26 +1,26 @@
 ---
 vendor: aws_bedrock
-title: Introducing OS Level Actions in Amazon Bedrock AgentCore Browser
+title: 在 Amazon Bedrock AgentCore Browser 中推出 OS Level Actions
 original_title: Introducing OS Level Actions in Amazon Bedrock AgentCore Browser
 url: https://aws.amazon.com/blogs/machine-learning/introducing-os-level-actions-in-amazon-bedrock-agentcore-browser
 date: 2026-05-05
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: cedfdc176b66
+body_sha: 3244591adae4
 ---
 
 # 在 Amazon Bedrock AgentCore Browser 中推出 OS Level Actions
 
-自动化 Web 工作流的 AI agents 运行在浏览器的 Web 层，也就是 Playwright 和 Chrome DevTools Protocol（CDP）所暴露的 DOM 之内。AgentCore Browser 为此提供了一个安全、隔离的浏览器环境，它足以胜任绝大多数自动化任务：浏览页面、填写表单、点击元素、提取内容。但 Web 层存在一道硬性边界。任何由操作系统渲染的内容（原生对话框、安全提示、证书选择器、上下文菜单，甚至 Chrome 设置）都完全位于 DOM 之外。CDP 看不到它们，Playwright 也无法与之交互。
+自动化 Web 工作流的 AI agents 运行在浏览器的 Web 层，也就是 Playwright 和 Chrome DevTools Protocol（CDP）所暴露的 DOM 之内。AgentCore browser 为此提供了一个安全、隔离的浏览器环境，它足以胜任绝大多数自动化任务：浏览页面、填写表单、点击元素、提取内容。但 Web 层存在一道硬性边界。任何由操作系统渲染的内容（原生对话框、安全提示、证书选择器、上下文菜单，甚至 Chrome 设置）都完全位于 DOM 之外。CDP 看不到它们，Playwright 也无法与之交互。
 
 当 Web 应用调用 `window.print()` 并弹出系统打印对话框时，Playwright 没有可交互的 DOM。当工作流需要键盘快捷键或右键上下文菜单时，CDP 没有在 OS 层面发出这些命令的机制。当浏览器会话遇到 macOS 隐私对话框、Windows Security 提示或证书选择器时，它们对 Web 自动化层是不可见的。这些场景往往在生产环境中才浮现。它们由特定的应用状态、OS 配置或用户权限触发，而不会出现在测试中——因为测试里的 Web 内容足够可预测，易于校验。
 
 对于具备视觉能力的 agents，这一挑战更为复杂。一种常见架构是截取屏幕截图、发送给模型、接收返回的坐标或指令，然后执行。这个循环对 Web 内容运作良好，但原生 UI 一出现就会失效。截图捕捉到了它，模型也对它进行了推理，然而却没有可用来执行操作的手段。CDP 触达不了 OS 渲染的内容。agent 清楚地看到该做什么，却无从下手。
 
-我们宣布为 AgentCore Browser 推出 OS Level Actions。这项新能力通过 `InvokeBrowser` API 开放直接的 OS 控制，从而打通上述场景，使 agents 能够与屏幕上可见的内容交互，而不仅限于通过浏览器 Web 层可访问的内容。通过将全桌面截图与 OS 层面的鼠标和键盘控制相结合，agents 可以在同一个会话内观察原生 UI、对其推理并采取行动。本文逐步介绍 OS Level Actions 的工作原理、支持的动作类型以及入门方法。
+我们宣布为 AgentCore browser 推出 OS Level Actions。这项新能力通过 `InvokeBrowser` API 开放直接的 OS 控制，从而打通上述场景，使 agents 能够与屏幕上可见的内容交互，而不仅限于通过浏览器 Web 层可访问的内容。通过将全桌面截图与 OS 层面的鼠标和键盘控制相结合，agents 可以在同一个会话内观察原生 UI、对其推理并采取行动。本文逐步介绍 OS Level Actions 的工作原理、支持的动作类型以及入门方法。
 
 ## **OS Level Actions 的工作原理**
 
@@ -28,12 +28,12 @@ OS Level Actions 对新建和现有的浏览器配置均可用，无需额外设
 
 预期的交互模式是一个“动作—截图—反应”循环。agent 执行一个动作（点击、输入、快捷键），截取截图以观察屏幕当前状态，然后根据所见决定下一个动作。这个循环让 agent 能够对动态 UI 作出反应，包括工作流中途可能出现的原生对话框和 OS 提示。
 
-- **Agent 发送动作**。可以是鼠标点击、按键或使用 `InvokeBrowser` 的快捷键。
-- **AgentCore 执行动作**，作用于整个 OS 桌面，并返回 `SUCCESS` 或 `FAILED`。
-- **Agent 请求截图**以观察当前屏幕状态。
-- **AgentCore 截取整个桌面**，包括原生对话框、OS 模态窗口和浏览器窗口之外的 UI，并返回 base64 编码的 PNG。
-- **Agent 对截图进行推理**，将其发送给视觉模型，以确定发生了什么以及下一步该做什么。
-- **Agent 根据观察结果发送下一个动作**，继续这一循环。
+1. **Agent 发送动作**。可以是鼠标点击、按键或使用 `InvokeBrowser` 的快捷键。
+2. **AgentCore 执行动作**，作用于整个 OS 桌面，并返回 `SUCCESS` 或 `FAILED`。
+3. **Agent 请求截图**以观察当前屏幕状态。
+4. **AgentCore 截取整个桌面**，包括原生对话框、OS 模态窗口和浏览器窗口之外的 UI，并返回 base64 编码的 PNG。
+5. **Agent 对截图进行推理**，将其发送给视觉模型，以确定发生了什么以及下一步该做什么。
+6. **Agent 根据观察结果发送下一个动作**，继续这一循环。
 
 ## **支持的动作**
 
@@ -234,14 +234,21 @@ delete_agentcore_execution_role(SAMPLE_ROLE_NAME)
 
 ## **结论**
 
-在我们推出 [Amazon Bedrock AgentCore Browser](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/browser-tool.html) 时，它为 AI agents 提供了一个全托管、基于云的浏览器环境，用于与网站交互。它借助 Playwright 和 CDP 浏览页面、提取内容，并大规模自动化工作流。OS Level Actions 将这一能力从 Web 层扩展到屏幕上可见的 UI 元素。原生对话框、安全提示、键盘快捷键和浏览器 chrome 不再是阻碍。agents 现在可以在同一个会话内观察整个 OS 桌面、对其推理并采取行动。
+在我们推出 [Amazon Bedrock AgentCore browser](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/browser-tool.html) 时，它为 AI agents 提供了一个全托管、基于云的浏览器环境，用于与网站交互。它借助 Playwright 和 CDP 浏览页面、提取内容，并大规模自动化工作流。OS Level Actions 将这一能力从 Web 层扩展到屏幕上可见的 UI 元素。原生对话框、安全提示、键盘快捷键和浏览器 chrome 不再是阻碍。agents 现在可以在同一个会话内观察整个 OS 桌面、对其推理并采取行动。
 
-结合 AgentCore Browser 现有的能力，例如视觉理解以及与 Playwright 和 Amazon Nova Act 的框架集成，OS Level Actions 补齐了浏览器自动化覆盖范围的最后一块空白。
+结合 AgentCore browser 现有的能力，例如视觉理解以及与 Playwright 和 Amazon Nova Act 的框架集成，OS Level Actions 补齐了浏览器自动化覆盖范围的最后一块空白。
 
 要开始构建：
 
 - 参阅 [Amazon Bedrock AgentCore 开发者指南](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/browser-tool.html)
 - 试试[配套 notebook](https://github.com/awslabs/agentcore-samples/tree/main/01-tutorials/05-AgentCore-tools/02-Agent-Core-browser-tool/14-browser-os-actions)，进行动手实操
-- 有关浏览器自动化的更多背景，请参阅 [Amazon Bedrock AgentCore Browser 文档](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/browser-quickstart.html)
+- 有关浏览器自动化的更多背景，请参阅 [Amazon Bedrock AgentCore browser 文档](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/browser-quickstart.html)
 
 **关于作者**
+
+- Evandro Franco
+- Phelipe Fabres
+- Saurav Das
+- Yanda Hu
+- Cristiano Scandura
+- Joshua Samuel

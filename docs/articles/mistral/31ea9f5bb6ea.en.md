@@ -5,27 +5,15 @@ original_title: Mistral AI partners with NVIDIA to accelerate open frontier mode
 url: https://mistral.ai/news/mistral-ai-and-nvidia-partner-to-accelerate-open-frontier-models
 date: 2026-03-16
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 441298cc3bd1
+body_sha: 9fe2c16e40e3
 ---
 
-Company
+![Nvidia Mistral Logos Dark](https://mistral.ai/_astro/41e7df62-110d-4925-8315-b77a4c10e179_MA9VB.webp?dpl=6b2c022f2c22af6148159712)
 
-# Mistral AI partners with NVIDIA to accelerate open frontier models
-
-March 16, 2026
-
-By Mistral AI
-
-
-3 min read
-
-
-
-
-![Nvidia Mistral Logos Dark](https://mistral.ai/_astro/41e7df62-110d-4925-8315-b77a4c10e179_1nEsXz.webp?dpl=6abbd11780b53c00082eea6f)At Mistral AI, we believe the future of artificial intelligence is open, collaborative, and built for everyone. Today, we’re proud to announce our participation as a founding member in the [NVIDIA Nemotron Coalition](https://nvidianews.nvidia.com/news/nvidia-launches-nemotron-coalition-of-leading-global-ai-labs-to-advance-open-frontier-models), a groundbreaking global initiative uniting leading AI labs to advance open, frontier-level foundation models. As part of this strategic partnership, Mistral AI and NVIDIA plan to co-develop frontier open-source AI models, combining Mistral AI’s specialized model architecture and full-stack AI platform with NVIDIA’s compute resources, model-development tools, and synthetic-data generation pipelines. As a founding member of the NVIDIA Nemotron Coalition, Mistral AI will contribute its proprietary training techniques, multimodal capabilities, and enterprise-grade fine-tuning tools—while leveraging NVIDIA’s compute, tools & technologies to scale training and optimization. This builds off prior scientific collaborations together with NVIDIA, including the development of the [Mistral Nemo](https://mistral.ai/news/mistral-nemo) model.
+At Mistral AI, we believe the future of artificial intelligence is open, collaborative, and built for everyone. Today, we’re proud to announce our participation as a founding member in the [NVIDIA Nemotron Coalition](https://nvidianews.nvidia.com/news/nvidia-launches-nemotron-coalition-of-leading-global-ai-labs-to-advance-open-frontier-models), a groundbreaking global initiative uniting leading AI labs to advance open, frontier-level foundation models. As part of this strategic partnership, Mistral AI and NVIDIA plan to co-develop frontier open-source AI models, combining Mistral AI’s specialized model architecture and full-stack AI platform with NVIDIA’s compute resources, model-development tools, and synthetic-data generation pipelines. As a founding member of the NVIDIA Nemotron Coalition, Mistral AI will contribute its proprietary training techniques, multimodal capabilities, and enterprise-grade fine-tuning tools—while leveraging NVIDIA’s compute, tools & technologies to scale training and optimization. This builds off prior scientific collaborations together with NVIDIA, including the development of the [Mistral Nemo](https://mistral.ai/news/mistral-nemo) model.
 
 ## Why open collaboration matters
 

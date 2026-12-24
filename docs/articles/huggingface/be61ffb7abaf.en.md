@@ -5,31 +5,15 @@ original_title: Make your ZeroGPU Spaces go brrr with ahead-of-time compilation
 url: https://huggingface.co/blog/zerogpu-aoti
 date: 2025-09-02
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 659210dd83d7
+body_sha: 62e97670cb9b
 ---
 
-# Make your ZeroGPU Spaces go brrr with ahead-of-time compilation
+> **Update:** ZeroGPU moved from Nvidia H200 to Nvidia RTX Pro 6000 Blackwell GPUs in May 2026, after this post was published. Ahead-of-time compilation still works the same way, but the H200 details below (MIG sizes, daily quota) no longer apply, and [FlashAttention-3](https://huggingface.co/blog/zerogpu-aoti#flashattention-3) doesn't run on the new GPUs. See the [ZeroGPU documentation](https://huggingface.co/docs/hub/spaces-zerogpu) for current hardware, GPU sizes, and quotas.
 
-					September 2, 2025
-
-
-
-
-
-
-
-
-
-
-
-
-
-This article is also available in Chinese [简体中文](https://huggingface.co/blog/zh/zerogpu-aoti).
-
-ZeroGPU lets anyone spin up powerful **Nvidia H200** hardware in Hugging Face Spaces without keeping a GPU locked for idle traffic. It’s efficient, flexible, and ideal for demos but it doesn’t always make full use of everything the GPU and CUDA stack can offer. Generating images or videos can take a significant amount of time. Being able to squeeze out more performance, taking advantage of the H200 hardware, does matter in this case.
+At the time of the original experiments, ZeroGPU used **Nvidia H200** hardware in Hugging Face Spaces without keeping a GPU locked for idle traffic. It’s efficient, flexible, and ideal for demos but it doesn’t always make full use of everything the GPU and CUDA stack can offer. Generating images or videos can take a significant amount of time. Being able to squeeze out more performance, taking advantage of the H200 hardware, does matter in this case.
 
 This is where PyTorch ahead-of-time (AoT) compilation comes in. Instead of compiling models on the fly (which doesn’t play nicely with ZeroGPU’s short-lived processes), AoT lets you optimize once and reload instantly.
 
@@ -37,14 +21,20 @@ This is where PyTorch ahead-of-time (AoT) compilation comes in. Instead of compi
 
 In this post, we’ll show how to wire up Ahead-of-Time (AoT) compilation in ZeroGPU Spaces. We'll explore advanced tricks like FP8 quantization and dynamic shapes, and share working demos you can try right away. If you cannot wait, we invite you to check out some ZeroGPU-powered demos on the [zerogpu-aoti](https://huggingface.co/zerogpu-aoti) organization.
 
-> Pro users and Team / Enterprise org members can create ZeroGPU Spaces, while anyone can freely use them (Pro, Team and Enterprise users get 8x more ZeroGPU quota)
+> At publication, hosting was available to [Pro](https://huggingface.co/pro) and [Team / Enterprise](https://huggingface.co/enterprise) members. The current official ZeroGPU docs also allow up to two hosted ZeroGPU Spaces for eligible free personal accounts (verified email, over 30 days old, in good standing); use the current documentation above for quotas and eligibility.
 
 ## Table of Contents
 
 - [What is ZeroGPU](https://huggingface.co/blog/zerogpu-aoti#what-is-zerogpu)
 - [PyTorch compilation](https://huggingface.co/blog/zerogpu-aoti#pytorch-compilation)
 - [Ahead-of-time compilation on ZeroGPU](https://huggingface.co/blog/zerogpu-aoti#ahead-of-time-compilation-on-zerogpu)
-- [Gotchas](https://huggingface.co/blog/zerogpu-aoti#gotchas) [Quantization](https://huggingface.co/blog/zerogpu-aoti#quantization) [Dynamic shapes](https://huggingface.co/blog/zerogpu-aoti#dynamic-shapes) [Multi-compile / shared weights](https://huggingface.co/blog/zerogpu-aoti#multi-compile--shared-weights) [FlashAttention-3](https://huggingface.co/blog/zerogpu-aoti#flashattention-3) [Regional compilation](https://huggingface.co/blog/zerogpu-aoti#regional-compilation) [Use a compiled graph from the Hub](https://huggingface.co/blog/zerogpu-aoti#use-a-compiled-graph-from-the-hub)
+- [Gotchas](https://huggingface.co/blog/zerogpu-aoti#gotchas)
+    - [Quantization](https://huggingface.co/blog/zerogpu-aoti#quantization)
+    - [Dynamic shapes](https://huggingface.co/blog/zerogpu-aoti#dynamic-shapes)
+    - [Multi-compile / shared weights](https://huggingface.co/blog/zerogpu-aoti#multi-compile--shared-weights)
+    - [FlashAttention-3](https://huggingface.co/blog/zerogpu-aoti#flashattention-3)
+    - [Regional compilation](https://huggingface.co/blog/zerogpu-aoti#regional-compilation)
+    - [Use a compiled graph from the Hub](https://huggingface.co/blog/zerogpu-aoti#use-a-compiled-graph-from-the-hub)
 - [AoT compiled ZeroGPU Spaces demos](https://huggingface.co/blog/zerogpu-aoti#aot-compiled-zerogpu-spaces-demos)
 - [Conclusion](https://huggingface.co/blog/zerogpu-aoti#conclusion)
 - [Resources](https://huggingface.co/blog/zerogpu-aoti#resources)
@@ -107,7 +97,7 @@ By importing `spaces` and adding the `@spaces.GPU` decorator, we:
 - Make the decorated function run in a fork when later called
 - (Call an internal API to make the right device visible to the fork but this is not in the scope of this blogpost)
 
-> ZeroGPU currently allocates an MIG slice of H200 (3g.71gb profile). Additional MIG sizes including full slice (7g.141gb profile) will come in late 2025.
+> At publication, ZeroGPU allocated an [MIG](https://docs.nvidia.com/datacenter/tesla/mig-user-guide/#h200-mig-profiles) slice of H200 (`3g.71gb` profile). Additional MIG sizes including full slice (`7g.141gb` profile) were announced for late 2025; these H200 profiles are historical.
 
 ## PyTorch compilation
 
@@ -252,7 +242,7 @@ Now that we have demonstrated the speedups one can realize under the constraints
 
 ### Quantization
 
-AoT can be combined with quantization to deliver even greater speedups. For image and video generation, the FP8 post-training dynamic quantization schemes deliver good speed-quality trade-offs. However, FP8 requires a CUDA compute capability of at least 9.0 to work. Thankfully, for ZeroGPUs, since they’re based on H200s, we can already take advantage of the FP8 quantization schemes.
+AoT can be combined with quantization to deliver even greater speedups. For image and video generation, the FP8 post-training dynamic quantization schemes deliver good speed-quality trade-offs. The FP8 scheme described was tested on H200 (compute capability 9.0); compatibility depends on hardware and kernel support. On that original ZeroGPU hardware, we can already take advantage of the FP8 quantization schemes.
 
 To enable FP8 quantization within our AoT compilation workflow, we can leverage the APIs provided by [`torchao`](https://github.com/pytorch/ao) like so:
 
@@ -306,7 +296,7 @@ dynamic_shapes = tree_map(lambda v: None, call.kwargs)
 dynamic_shapes |= transformer_dynamic_shapes
 ```
 
-Now, when performing the export step, we simply supply `transformer_dynamic_shapes` to `torch.export.export`:
+Now, when performing the export step, we supply the completed `dynamic_shapes` map to `torch.export.export`:
 
 ```
 exported_transformer = torch.export.export(
@@ -317,7 +307,7 @@ exported_transformer = torch.export.export(
 )
 ```
 
-> Check out this Space that shows how to use both quantization and dynamic shapes during the export step.
+> Check out [this Space](https://huggingface.co/spaces/zerogpu-aoti/FLUX.1-Kontext-Dev-fp8-dynamic) that shows how to use both quantization and dynamic shapes during the export step.
 
 ### Multi-compile / shared weights
 
@@ -328,6 +318,8 @@ This is, for instance, the case with the Wan family of video generation models i
 Here is a minimal example of this approach: [zerogpu-aoti-multi.py](https://gist.github.com/cbensimon/8dc0ffcd7ee024d91333f6df01907916). You can also see a fully working implementation of this paradigm in the [Wan 2.2 Space](https://huggingface.co/spaces/zerogpu-aoti/wan2-2-fp8da-aoti-faster/blob/main/optimization.py).
 
 ### FlashAttention-3
+
+> This section only applies to the H200 GPUs that ZeroGPU used when this post was published. FA3 kernels don't run on the current RTX Pro 6000 Blackwell GPUs: use PyTorch's native SDPA or FlashAttention-2 instead.
 
 Since the ZeroGPU hardware and CUDA drivers are perfectly compatible with Flash-Attention 3 (FA3), we can use it in our ZeroGPU Spaces to speed things up even further. FA3 works with ahead-of-time compilation. So, this is ideal for our case.
 
@@ -394,30 +386,7 @@ We demonstrate speedups with Flux.1-Dev, but these techniques are not limited to
 - Visit our [ZeroGPU-AOTI org on the Hub](https://huggingface.co/zerogpu-aoti) to refer to a collection of demos that leverage the techniques discussed in this post.
 - Browse `spaces.aoti_*` APIs [source code](https://pypi-browser.org/package/spaces/spaces-0.40.1-py3-none-any.whl/spaces/zero/torch/aoti.py) to learn more about the interface
 - Check out [Kernels Community org on the hub](https://huggingface.co/kernels-community)
-- Learn more about regional compilation from [here](https://huggingface.co/blog/pytorch.org/tutorials/recipes/regional_compilation.html)
-- Upgrade to [Pro](https://huggingface.co/pro) on Hugging Face to create your own ZeroGPU Spaces (and get 25 minutes of H200 usage every day)
+- Learn more about regional compilation from [here](https://docs.pytorch.org/tutorials/recipes/regional_compilation.html)
+- Upgrade to [Pro](https://huggingface.co/pro) on Hugging Face to create your own ZeroGPU Spaces (the old 25-minute H200 quota mentioned at publication no longer applies)
 
 *Acknowledgements: Thanks to ChunTe Lee for creating an awesome thumbnail for this post. Thanks to Pedro and Vaibhav for providing feedback on the post. Thanks to Angela Yi from the PyTorch team for helping us with AOT guidance.*
-
-### Community
-
-deleted
-
-Nov 15, 2025
-
-
-This comment has been hidden
-
-
-
-
-
-
-
-
-
-## Models mentioned in this article 1
-
-## Spaces mentioned in this article 6
-
-## Collections mentioned in this article 1

@@ -5,13 +5,12 @@ original_title: 5 production challenges in multi-agent systems and how Deep Insi
 url: https://aws.amazon.com/blogs/machine-learning/5-production-challenges-in-multi-agent-systems-and-how-deep-insight-solved-them
 date: 2026-10-21
 lang: zh
-captured: 2026-10-24
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 75ef45a2c627
+body_sha: a6bb615992e5
 ---
-
 
 # 多智能体系统的 5 个生产挑战，以及 Deep Insight 如何解决它们
 
@@ -25,9 +24,9 @@ body_sha: 75ef45a2c627
 
 ## 博文系列概览
 
-- 第 1 部分：多智能体系统的 5 个生产挑战，以及 Deep Insight 如何解决它们。
-- 第 2 部分：超越上下文窗口：Context Engineering 技巧以及 Deep Insight 如何应用它们。
-- 第 3 部分：实践中的 harness 工程：把 Deep Insight 从开发环境推进到生产环境。
+- 第 1 部分：[多 Agent 系统的五个生产挑战及 Deep Insight 的解决方法](https://aws.amazon.com/blogs/machine-learning/5-production-challenges-in-multi-agent-systems-and-how-deep-insight-solved-them/) 。
+- 第 2 部分：[生产级 AI Agent 的四层上下文工程：Deep Insight 如何在实际代码中应用](https://aws.amazon.com/blogs/machine-learning/four-layers-of-context-engineering-for-production-ai-agents-how-deep-insight-applies-them-in-working-code/) 。
+- 第 3 部分：[Harness 工程实践：将 Deep Insight 从开发推向生产](https://aws.amazon.com/blogs/machine-learning/harness-engineering-in-practice-moving-deep-insight-from-development-to-production/) 。
 
 这是三篇系列中的第 1 部分。它定义了任何生产级多智能体系统都必须解决的五个核心挑战，并展示技术栈的每一层如何应对它们——从 [Strands Agents SDK](https://strandsagents.com/) 和 [Amazon Bedrock](https://aws.amazon.com/bedrock/) 到 [Amazon Bedrock AgentCore](https://aws.amazon.com/bedrock/agentcore/)、[Application Load Balancer](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/create-application-load-balancer.html) 和 [AWS Fargate](https://aws.amazon.com/fargate/)。第 2、3 部分将讲解 Context Engineering 与生产部署。
 
@@ -53,7 +52,7 @@ Deep Insight 已在 [GitHub](https://github.com/aws-samples/sample-deep-insight)
 
 第二种是 [Web 版本](https://github.com/aws-samples/sample-deep-insight/tree/main/deep-insight-web)，一个基于浏览器的界面，用于上传数据、审阅分析计划（Human-in-the-Loop，即 HITL）和下载报告，全程无需写代码，因此非开发人员也能使用。（前面的演示视频展示的就是 Web 版本的实际运行。）
 
-第三种是 [Managed AgentCore 版本](https://github.com/aws-samples/sample-deep-insight/tree/main/managed-agentcore)，一个由 Amazon Bedrock AgentCore 驱动的生产部署选项，后者是一个可用任意框架或模型大规模构建、连接和优化智能体的平台。该版本把智能体部署在 AgentCore runtime 上，这是 Amazon Bedrock AgentCore 的一项能力。系统完全运行在私有虚拟私有云（VPC）中，自定义 Code Interpreter 单独托管在 AWS Fargate 上，智能体在按用户隔离的环境中并发运行。当你需要会话隔离和私有 VPC 部署时，这是正确的选择。第 3 部分会详细介绍它的部署与运维。
+第三种是 [Managed AgentCore 版本](https://github.com/aws-samples/sample-deep-insight/tree/main/managed-agentcore)，一个由 Amazon Bedrock AgentCore 驱动的生产部署选项，后者是一个可用任意框架或模型大规模构建、连接和优化智能体的平台。该版本把智能体部署在 AgentCore runtime 上，这是 Amazon Bedrock AgentCore 的一项能力。系统完全运行在私有虚拟私有云（VPC）中，自定义 Code Interpreter 单独托管在 AWS Fargate 上，智能体在按用户隔离的环境中并发运行。当你需要会话隔离和私有 VPC 部署时，这是正确的选择。[第 3 部分](https://aws.amazon.com/blogs/machine-learning/harness-engineering-in-practice-moving-deep-insight-from-development-to-production/)会详细介绍它的部署与运维。
 
 三者共享同一套多智能体架构，因此在开发阶段验证过的智能体可以原样部署到生产环境。
 
@@ -71,7 +70,7 @@ Deep Insight 已在 [GitHub](https://github.com/aws-samples/sample-deep-insight)
 
 下面的架构图（图 1）一目了然地展示了这一点。绿色方框代表 Strands Agents 的多智能体结构，它应对上表中的挑战 1 和 2。我们将在后面的方案细节 1：多智能体系统设计一节中详细讲解。图中其余的基础设施组件应对挑战 3、4 和 5，我们将在方案细节 2：生产部署与运维中逐一介绍。
 
-![Deep Insight architecture: the Strands Agents multi-agent layer on Amazon Bedrock AgentCore, with an Application Load Balancer routing code execution to AWS Fargate containers in a private VPC](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21081-1-1.png)
+[![Deep Insight architecture: the Strands Agents multi-agent layer on Amazon Bedrock AgentCore, with an Application Load Balancer routing code execution to AWS Fargate containers in a private VPC](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21081-1-1.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21081-1-1.png)
 
 图 1：方案架构
 
@@ -79,7 +78,7 @@ Deep Insight 已在 [GitHub](https://github.com/aws-samples/sample-deep-insight)
 
 Deep Insight 采用多智能体架构，八个智能体协作产出单一的高质量交付物。每个智能体在自己的独立上下文中工作，只执行自己的专项任务，并且只把压缩后的结果往下传递。
 
-![Hierarchical multi-agent structure where the Coordinator and Planner feed the Supervisor, which orchestrates the Coder, Validator, Reporter, and Tracker agents](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21081-2-1.png)
+[![Hierarchical multi-agent structure where the Coordinator and Planner feed the Supervisor, which orchestrates the Coder, Validator, Reporter, and Tracker agents](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21081-2-1.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21081-2-1.png)
 
 图 2：多智能体结构
 
@@ -161,7 +160,7 @@ builder.set_max_node_executions(25)
 
 在 Web 版本中，Plan Reviewer 会显示一个浏览器弹窗，用户在其中阅读计划并批准它或输入修改反馈。如果 300 秒内没有响应，倒计时结束后会自动批准计划。
 
-![Deep Insight web UI showing the Plan Reviewer modal where the user approves or revises the generated analysis plan](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21081-3-1.png)
+[![Deep Insight web UI showing the Plan Reviewer modal where the user approves or revises the generated analysis plan](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21081-3-1.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21081-3-1.png)
 
 图 3：Web UI 中 Plan Reviewer 智能体的执行
 
@@ -203,12 +202,12 @@ Supervisor 的系统提示词定义了严格的工作流规则：
 
 Supervisor 依据 Planner 的清单，按以下顺序发起 Tool Use 调用：
 
-- Coder —— 加载数据、编写并运行分析代码、生成 PNG 图表、把结果累积到 all_results.txt，并留下 `calculation_metadata.json` 供校验。
-- Tracker（第 1 轮）—— 把已完成的清单项从 [ ] 更新为 [x]，Supervisor 据此判断是否继续。
-- Validator —— 从源数据重新执行 `calculation_metadata.json` 中的每一项计算。误差在 0.01 以内的判为通过，不匹配的会被标记。通过校验的计算写入 `citations.json`，供 Reporter 引用。
-- Tracker（第 2 轮）—— 在清单中反映 Validator 的完成状态。
-- Reporter —— 读取 all_results.txt 和 `citations.json`，生成两个版本的最终 DOCX 报告，一份带引用、一份不带引用。
-- Tracker（第 3 轮）—— 反映所有任务的最终完成状态。
+1. Coder —— 加载数据、编写并运行分析代码、生成 PNG 图表、把结果累积到 all_results.txt，并留下 `calculation_metadata.json` 供校验。
+2. Tracker（第 1 轮）—— 把已完成的清单项从 [ ] 更新为 [x]，Supervisor 据此判断是否继续。
+3. Validator —— 从源数据重新执行 `calculation_metadata.json` 中的每一项计算。误差在 0.01 以内的判为通过，不匹配的会被标记。通过校验的计算写入 `citations.json`，供 Reporter 引用。
+4. Tracker（第 2 轮）—— 在清单中反映 Validator 的完成状态。
+5. Reporter —— 读取 all_results.txt 和 `citations.json`，生成两个版本的最终 DOCX 报告，一份带引用、一份不带引用。
+6. Tracker（第 3 轮）—— 反映所有任务的最终完成状态。
 
 Tracker 在每个智能体之后运行，这样 Supervisor 就能跟踪进度并强制执行完成规则（在全部条目变为 [x] 之前不往下走）。由于它仅靠 LLM 推理更新清单、不使用工具，因此带来的开销很小。
 
@@ -252,7 +251,7 @@ Coder 智能体编写并运行 Python 来做数据分析。在自托管版本中
 
 一个基于 FastAPI 的 Web 界面，通过 AgentCore Native Protocol（`boto3.invoke_agent_runtime()`）与后端通信。用户上传数据并输入提示词，然后通过 Server-Sent Events (SSE) 流式输出监控进度。计划生成后，弹窗让用户批准或给出修改反馈（HITL）。完成的报告可以直接下载。同时支持韩语和英语。
 
-![Deep Insight web interface for uploading data, entering a prompt, and downloading the generated report](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21081-4-1.png)
+[![Deep Insight web interface for uploading data, entering a prompt, and downloading the generated report](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21081-4-1.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21081-4-1.png)
 
 图 4：Deep Insight Web 版本截图
 
@@ -264,11 +263,11 @@ Ops 仪表盘是可选的。没有它 Deep Insight 也能正常工作，但它�
 - 故障告警：分析失败时，立即通过 Amazon SNS 向管理员发送电子邮件。
 - 管理仪表盘：一个专用的管理仪表盘，通过 Amazon Cognito 的 JSON Web Token (JWT) 认证保护，用于安全的任务监控。
 
-![Deep Insight Ops dashboard listing analysis tasks with status, token usage, and elapsed time](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21081-5-1.png)
+[![Deep Insight Ops dashboard listing analysis tasks with status, token usage, and elapsed time](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21081-5-1.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21081-5-1.png)
 
 图 5：Deep Insight Ops 仪表盘截图
 
-![Deep Insight Ops dashboard detail view showing metrics for a single analysis task](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/19/ml-21081-6.png)
+[![Deep Insight Ops dashboard detail view showing metrics for a single analysis task](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/19/ml-21081-6.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/19/ml-21081-6.png)
 
 图 6：Deep Insight Ops 仪表盘详情视图
 
@@ -280,7 +279,7 @@ Deep Insight 的多智能体架构并不局限于数据分析报告生成这一�
 
 LG Electronics 韩国销售事业部基于与 Deep Insight 相同的多智能体架构构建了 ChatInsight，在那之前，数据分析请求需要 2–3 周，而且营销人员和数据科学家之间的意图会走样。Coordinator 按复杂度路由，Planner 跟踪任务，Supervisor 编排 Coder 和 Reporter，智能体之间的状态通过 all_results.txt 文件累积传递。原本需要 3 天的分析现在只需 30 分钟，生产力提升 288 倍。不懂 SQL 的营销人员也可以让智能体探索数据并提出策略（参见 [AWS Tech Blog 上的 LG Electronics Agentic AI Insight Extraction System](https://aws.amazon.com/ko/blogs/tech/lge-agentic-report-automation/)）。
 
-![LG Electronics ChatInsight architecture using the same Coordinator, Planner, Supervisor, Coder, and Reporter multi-agent pattern as Deep Insight](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21081-7-1.png)
+[![LG Electronics ChatInsight architecture using the same Coordinator, Planner, Supervisor, Coder, and Reporter multi-agent pattern as Deep Insight](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21081-7-1.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21081-7-1.png)
 
 图 7：LG Electronics Agentic AI 营销洞察系统架构
 
@@ -288,7 +287,7 @@ LG Electronics 韩国销售事业部基于与 Deep Insight 相同的多智能体
 
 TechRecon 在 AWS re:Invent 2025 上做了展示（session SNR203），把 Deep Insight 的架构应用于技术战略。给定一家公司和所属行业，Researcher 收集技术趋势，Coder 进行分析，Validator 进行校验，Reporter 产出 Landscape Analysis 和 Technical Position Paper。该架构与 Deep Insight 几乎完全相同，使用 Strands Agents SDK 的 Graph 模式、Extended Thinking 和 Prompt Caching 构建，只是由 Researcher 取代 Coder 成为主要的执行智能体。这表明该设计是一个通用模式：替换智能体的角色和提示词，同样的编排结构就能解决完全不同的问题。
 
-![TechRecon output showing a Landscape Analysis and a Technical Position Paper produced by the reconnaissance agent](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21081-8-1.png)
+[![TechRecon output showing a Landscape Analysis and a Technical Position Paper produced by the reconnaissance agent](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21081-8-1.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21081-8-1.png)
 
 图 8：TechRecon 的成果
 
@@ -306,7 +305,7 @@ TechRecon 在 AWS re:Invent 2025 上做了展示（session SNR203），把 Deep 
 
 LG Electronics 的营销洞察系统和 re:Invent 2025 上的 TechRecon 案例验证了这些设计原则。
 
-在第 2 部分中，我们将在此架构之上考察四层 Context Engineering 技巧，用来克服上下文窗口的限制，从架构级隔离到提示词设计、工具优化和校验保障，并把我们的做法与 Anthropic 的工程研究进行对比。
+在[第 2 部分](https://aws.amazon.com/blogs/machine-learning/four-layers-of-context-engineering-for-production-ai-agents-how-deep-insight-applies-them-in-working-code/)中，我们将在此架构之上考察四层 Context Engineering 技巧，用来克服上下文窗口的限制，从架构级隔离到提示词设计、工具优化和校验保障，并把我们的做法与 Anthropic 的工程研究进行对比。
 
 Deep Insight 是开源的。欢迎探索代码，并将其扩展到你的领域。
 
@@ -314,3 +313,10 @@ Deep Insight 是开源的。欢迎探索代码，并将其扩展到你的领域�
 - Workshop：Deep Insight Workshop（[英文](https://catalog.us-east-1.prod.workshops.aws/workshops/ee17ba6e-edc4-4921-aaf6-ca472841c49b/en-US) | [韩文](https://catalog.us-east-1.prod.workshops.aws/workshops/ee17ba6e-edc4-4921-aaf6-ca472841c49b/ko-KR)）
 
 ## 关于作者
+
+- Yoonseo Kim
+- Jesam Kim
+- Jiyun Park
+- Kyutae Park
+- Gonsoo Moon
+- Chloe Kwak

@@ -5,20 +5,11 @@ original_title: Accelerate BERT inference with Hugging Face Transformers and AWS
 url: https://huggingface.co/blog/bert-inferentia-sagemaker
 date: 2022-03-16
 lang: en
-captured: 2026-10-06
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: a489ab70ea87
+body_sha: 71739180dbdc
 ---
-
-# Accelerate BERT inference with Hugging Face Transformers and AWS Inferentia
-
-					March 16, 2022
-
-
-
-
-
 
 notebook: [sagemaker/18_inferentia_inference](https://github.com/huggingface/notebooks/blob/master/sagemaker/18_inferentia_inference/sagemaker-notebook.ipynb)
 
@@ -305,5 +296,3 @@ We are planning to do a more detailed case study on cost-performance of transfor
 Also if you want to learn more about accelerating transformers you should also check out Hugging Face [optimum](https://github.com/huggingface/optimum).
 
 Thanks for reading! If you have any questions, feel free to contact me, through [Github](https://github.com/huggingface/transformers), or on the [forum](https://discuss.huggingface.co/c/sagemaker/17). You can also connect with me on [Twitter](https://twitter.com/_philschmid) or [LinkedIn](https://www.linkedin.com/in/philipp-schmid-a6a2bb196/).
-
-### Community

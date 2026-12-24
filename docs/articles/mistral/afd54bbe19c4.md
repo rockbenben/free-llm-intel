@@ -5,16 +5,14 @@ original_title: Agentic Search. More accurate and efficient results from your AI
 url: https://mistral.ai/news/agentic-search
 date: 2026-08-20
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 3cd70483a991
+body_sha: 98446c89cdeb
 ---
 
-# Agentic Search：让你的 AI 系统获得更准确、更高效的检索结果
-
-Mistral Agentic Search 在 FinanceBench 与 OfficeQA Pro 基准上交付更准确的搜索结果，同时减少轮次、token 消耗与延迟。Agentic Search 是一层检索基础设施，使 AI 系统能够在最复杂的文档内部进行导航、阅读与验证信息。它通过 Mistral Search Toolkit 和 Libraries 提供。
+![](https://mistral.ai/_astro/Thumbnail-Blog-Agenticsearch_Z27cCxX.webp?dpl=6b2c022f2c22af6148159712)
 
 Mistral Agentic Search 让模型能够搜索并浏览组织内最复杂的数据与文档，从而帮助企业从 AI 系统中获得更好的结果。Agentic Search 引入了一个多步检索循环，用于在各个数据源中查找、检查并验证信息，无论数据存储在何处。Agentic Search 通过 [Mistral Search Toolkit](https://docs.mistral.ai/studio/search-toolkit) 提供，并内置于 [Studio](https://mistral.ai/products/studio/) 和 [Vibe](https://mistral.ai/products/vibe/) 的 [Libraries](https://docs.mistral.ai/studio/libraries) 中，为你带来：
 
@@ -86,11 +84,11 @@ Table 3，单位：百万美元
 
 ### **一次性 RAG**
 
-![None](https://mistral.ai/_astro/pasted-image-4_INqkQ.webp?dpl=6abbd11780b53c00082eea6f)
+![](https://mistral.ai/_astro/pasted-image-4_Z1daJdo.webp?dpl=6b2c022f2c22af6148159712)
 
 ### **Agentic Search**
 
-![None](https://mistral.ai/_astro/pasted-image-5_Z1Id2ck.webp?dpl=6abbd11780b53c00082eea6f)
+![](https://mistral.ai/_astro/pasted-image-5_1oYV3m.webp?dpl=6b2c022f2c22af6148159712)
 
 这些工具不需要微调或针对特定模型的训练。随着模型在推理和工具使用上变得更强，检索质量也会随之提升，而无需改动基础设施。这是一个关键特性：检索质量随模型能力扩展，而不是被你的分块策略封顶。
 
@@ -121,6 +119,10 @@ Table 3，单位：百万美元
 
 FinanceBench（Islam 等，2023）测试针对 368 份 SEC 申报文件（10-K / 10-Q / 8-K）的金融问答，平均每份约 147 页，总计约 53,900 页：冗长、表格密集的金融文档。答案由经过人工标注校准的 LLM 评审打分。
 
+![financebench_-one-shot-rag-vs-agentic-search](https://mistral.ai/cms-media/api/media/file/financebench_-one-shot-rag-vs-agentic-search.svg)
+
+![financebench_-one-shot-rag-vs-agentic-search-glm](https://mistral.ai/cms-media/api/media/file/financebench_-one-shot-rag-vs-agentic-search%20%281%29-1.svg)
+
 我们发现：
 
 - **仅搜索的 Agentic 循环是最大的质量杠杆。**从一次性 RAG 升级到仅搜索的 Agentic 循环，使 MM 3.5 的准确率提升 **+47.3 个百分点**、GLM-5.2 提升 **+52.6 个百分点**——两个模型都约提升 3 倍。因为模型可以迭代搜索，它们能从较差的首轮结果中恢复、细化查询，并把索引当作主动工具使用。
@@ -131,6 +133,10 @@ FinanceBench（Islam 等，2023）测试针对 368 份 SEC 申报文件（10-K /
 ### **OfficeQA Pro：696 份 Treasury Bulletin，133 个问题**
 
 OfficeQA Pro 是一个基于历史美国财政部公告（Treasury Bulletin）的可验证数值基准：扫描版、表格密集的政府财政 PDF，语料库共 696 份文档、约 89,000 页。我们报告 133 题"pro"子集的首轮通过结果。
+
+![](https://mistral.ai/cms-media/api/media/file/officeqa-pro_-one-shot-rag-vs-agentic-search%20%281%29.svg)
+
+![](https://mistral.ai/cms-media/api/media/file/officeqa-pro_-one-shot-rag-vs-agentic-search.svg)
 
 我们发现：
 

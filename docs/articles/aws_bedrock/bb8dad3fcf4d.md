@@ -5,11 +5,11 @@ original_title: Build an MCP application with Mistral models on AWS
 url: https://aws.amazon.com/blogs/machine-learning/build-an-mcp-application-with-mistral-models-on-aws
 date: 2025-07-10
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 6ef779874cd5
+body_sha: d5202ec096a0
 ---
 
 # 在 AWS 上使用 Mistral 模型构建 MCP 应用
@@ -26,13 +26,13 @@ body_sha: 6ef779874cd5
 
 本方案使用 Amazon Bedrock 上的 Mistral 模型来理解用户查询，并把查询路由到相关的 MCP 服务器，从而给出准确、最新的回答。系统遵循如下总体流程：
 
-- **用户输入** – 用户通过基于终端的或基于 Web 的 Gradio 界面发送查询（文本、图像或两者兼有）
-- **图像处理** – 如果检测到图像，系统会对其进行处理并为 AI 模型优化
-- **模型请求** – 查询连同相应的系统指令被发送到 Amazon Bedrock [Converse API](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_Converse.html)
-- **工具检测** – 如果模型判断需要外部数据，它会请求调用工具
-- **工具执行** – 系统把工具请求路由到相应的 MCP 服务器并执行
-- **响应生成** – 模型结合工具结果生成全面的回答
-- **响应投递** – 最终答案展示给用户
+1. **用户输入** – 用户通过基于终端的或基于 Web 的 Gradio 界面发送查询（文本、图像或两者兼有）
+2. **图像处理** – 如果检测到图像，系统会对其进行处理并为 AI 模型优化
+3. **模型请求** – 查询连同相应的系统指令被发送到 Amazon Bedrock [Converse API](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_Converse.html)
+4. **工具检测** – 如果模型判断需要外部数据，它会请求调用工具
+5. **工具执行** – 系统把工具请求路由到相应的 MCP 服务器并执行
+6. **响应生成** – 模型结合工具结果生成全面的回答
+7. **响应投递** – 最终答案展示给用户
 
 在本示例中，我们以餐厅或地点推荐以及路线规划这一通用用例来演示 MCP 框架。用户可以输入多模态内容（例如文本加图像），应用则集成了 [Google Maps](https://www.npmjs.com/package/@modelcontextprotocol/server-google-maps)、[Time](https://github.com/yokingma/time-mcp) 与 [Memory](https://github.com/modelcontextprotocol/servers/tree/main/src/memory) 三个 MCP 服务器。此外，本文还展示了如何使用 [Strands Agent](https://strandsagents.com/latest/) 框架作为另一种方式，以显著降低的复杂度与代码量构建同一个 MCP 应用。Strands Agent 是一个开源的多 agent 协同框架，可简化跨多个领域构建智能、具备上下文感知能力的 agent 系统。你可以修改 MCP 服务器配置以适配自己的具体需求，从而构建自己的 MCP 应用。你可以在我们的 [Git 仓库](https://github.com/aws-samples/mistral-on-aws/tree/main/MCP/MCP_Mistral_app_demo) 中找到本示例的完整源代码。下图是方案架构。
 
@@ -42,26 +42,29 @@ body_sha: 6ef779874cd5
 
 在实现本示例之前，你需要先准备好账户与环境。请按以下步骤操作。要设置 AWS 账户：
 
-- 创建一个 AWS 账户。如果你还没有，请在 [https://aws.amazon.com](https://aws.amazon.com/) 注册
-- 要启用 Amazon Bedrock 访问权限，请前往 Amazon Bedrock 控制台，为你计划使用的模型申请访问权限（本次演示中请申请 Mistral Pixtral Large 的访问权限）。或者从 Amazon Bedrock Marketplace 部署 Mistral Small 3 模型。（更多细节请参阅本文后面的 **AWS 上的 Mistral 模型部署** 一节。）申请获批后，你就可以通过 Amazon Bedrock Converse API 使用这些模型
+1. 创建一个 AWS 账户。如果你还没有，请在 [https://aws.amazon.com](https://aws.amazon.com/) 注册
+2. 要启用 Amazon Bedrock 访问权限，请前往 Amazon Bedrock 控制台，为你计划使用的模型申请访问权限（本次演示中请申请 Mistral Pixtral Large 的访问权限）。或者从 Amazon Bedrock Marketplace 部署 Mistral Small 3 模型。（更多细节请参阅本文后面的 **AWS 上的 Mistral 模型部署** 一节。）申请获批后，你就可以通过 Amazon Bedrock Converse API 使用这些模型
 
 要设置本地环境：
 
-- 安装所需的工具：Python 3.10 或更高版本、Node.js（MCP 工具服务器需要）以及 [AWS Command Line Interface](https://aws.amazon.com/cli/)（AWS CLI），配置过程中需要用到后者
-- 克隆[仓库](https://github.com/aws-samples/mistral-on-aws/tree/main/MCP/MCP_Mistral_app_demo)：
+3. 安装所需的工具：
+    1. Python 3.10 或更高版本
+    2. Node.js（MCP 工具服务器需要）
+    3. [AWS Command Line Interface](https://aws.amazon.com/cli/)（AWS CLI），配置过程中需要用到后者
+4. 克隆[仓库](https://github.com/aws-samples/mistral-on-aws/tree/main/MCP/MCP_Mistral_app_demo)：
 
 ```
 git clone https://github.com/aws-samples/mistral-on-aws.git
 cd mistral-on-aws/MCP/MCP_Mistral_app_demo/
 ```
 
-- 安装 Python 依赖：
+5. 安装 Python 依赖：
 
 ```
 pip install -r requirements.txt
 ```
 
-- 配置 AWS 凭证：
+6. 配置 AWS 凭证：
 
 ```
 aws configure
@@ -69,7 +72,7 @@ aws configure
 
 然后输入你的 AWS 访问密钥 ID、私有访问密钥，以及首选的 [AWS 区域](https://docs.aws.amazon.com/glossary/latest/reference/glos-chap.html#region)。
 
-- 设置 MCP 工具服务器。服务器配置放在文件：`server_configs.py` 中。系统使用基于 Node.js 的 MCP 服务器。它们会在你首次用 NPM 运行应用时自动安装。你可以在此文件中添加其他 MCP 服务器配置。本方案可以快速修改和扩展，以满足你的业务需求。
+7. 设置 MCP 工具服务器。服务器配置放在文件：`server_configs.py` 中。系统使用基于 Node.js 的 MCP 服务器。它们会在你首次用 NPM 运行应用时自动安装。你可以在此文件中添加其他 MCP 服务器配置。本方案可以快速修改和扩展，以满足你的业务需求。
 
 ## AWS 上的 Mistral 模型部署
 
@@ -79,10 +82,10 @@ Mistral 模型可以通过以下方式访问或部署。要在 MCP 应用中使�
 
 要启用该模型，请按以下步骤操作：
 
-- 前往 Amazon Bedrock 控制台。
-- 在左侧导航窗格中选择 **Model access**。
-- 选择 **Manage model access**。
-- 以关键词 **Pixtral** 搜索该模型，选中它并选择 **Next**，如下图所示。该模型随后即可使用。
+1. 前往 Amazon Bedrock 控制台。
+2. 在左侧导航窗格中选择 **Model access**。
+3. 选择 **Manage model access**。
+4. 以关键词 **Pixtral** 搜索该模型，选中它并选择 **Next**，如下图所示。该模型随后即可使用。
 
 该模型已启用跨区域推理。使用模型 ID 时，务必在模型 ID 前加上区域前缀 `eu` 或 `us`，例如 `eu.mistral.pixtral-large-2502-v1:0`。请在 config.py 中提供这个模型 ID。现在你就可以用基于 Web 的 Gradio 应用测试本示例了。
 
@@ -94,16 +97,16 @@ Amazon Bedrock Marketplace 与 SageMaker JumpStart 的部署都是专用实例�
 
 要启用该模型，请按以下步骤操作：
 
-- 前往 Amazon Bedrock 控制台
-- 在左侧导航窗格中选择 **Model catalog**
-- 在搜索栏中搜索“Mistral-Small-24B-Instruct-25-1”，如下图所示
+1. 前往 Amazon Bedrock 控制台
+2. 在左侧导航窗格中选择 **Model catalog**
+3. 在搜索栏中搜索“Mistral-Small-24B-Instruct-25-1”，如下图所示
 
 ![Amazon Bedrock 界面，展示模型目录、筛选器以及 Mistral-Small-24B-Instruct-2501 模型](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/06/30/ML-18862-image-3.png)
 
-- 选中该模型并选择 **Deploy**。
-- 在配置页面中，所有字段都可以保持默认值。该端点需要 ml.g6.12xlarge 实例类型。请在 Amazon SageMaker 服务下检查服务配额，确保你有两个以上实例可用于端点（你还会用另一个实例做 Amazon SageMaker JumpStart 部署）。如果没有两个以上实例，请为该实例类型申请提高配额。然后选择 **Deploy**。模型部署可能需要几分钟。
-- 模型进入运行状态后，复制端点的 Amazon Resource Name（ARN），如下图所示，并把它加到 config.py 文件的 `model_id` 字段中。然后你就可以用基于 Web 的 Gradio 应用测试本方案。
-- Mistral-Small-24B-Instruct-25-1 模型不支持图像输入，因此只支持基于文本的问答。
+4. 选中该模型并选择 **Deploy**。
+5. 在配置页面中，所有字段都可以保持默认值。该端点需要 ml.g6.12xlarge 实例类型。请在 Amazon SageMaker 服务下检查服务配额，确保你有两个以上实例可用于端点（你还会用另一个实例做 Amazon SageMaker JumpStart 部署）。如果没有两个以上实例，请为该实例类型申请提高配额。然后选择 **Deploy**。模型部署可能需要几分钟。
+6. 模型进入运行状态后，复制端点的 Amazon Resource Name（ARN），如下图所示，并把它加到 config.py 文件的 `model_id` 字段中。然后你就可以用基于 Web 的 Gradio 应用测试本方案。
+7. Mistral-Small-24B-Instruct-25-1 模型不支持图像输入，因此只支持基于文本的问答。
 
 ![AWS Bedrock Marketplace 部署界面，展示工作流步骤与处于活动状态的 Mistral 端点](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/06/30/ML-18862-image-4.png)
 
@@ -111,17 +114,17 @@ Amazon Bedrock Marketplace 与 SageMaker JumpStart 的部署都是专用实例�
 
 要启用该模型，请按以下步骤操作：
 
-- 前往 Amazon SageMaker 控制台
-- 创建一个域和用户配置文件
-- 在所创建的用户配置文件下启动 Studio
-- 在左侧导航窗格中选择 **JumpStart**，然后搜索“Mistral”
-- 选择 **Mistral-Small-24B-Instruct-2501**，然后选择 **Deploy**
+1. 前往 Amazon SageMaker 控制台
+2. 创建一个域和用户配置文件
+3. 在所创建的用户配置文件下启动 Studio
+4. 在左侧导航窗格中选择 **JumpStart**，然后搜索“Mistral”
+5. 选择 **Mistral-Small-24B-Instruct-2501**，然后选择 **Deploy**
 
 该部署可能需要几分钟。下图显示该模型被标记为 **Bedrock ready**。这意味着你可以把这个模型注册为 Amazon Bedrock Marketplace 部署，并使用 Amazon Bedrock API 调用这个 Amazon SageMaker 端点。
 
 ![深色主题的 SageMaker 仪表盘，展示状态为 Bedrock ready 的 Mistral AI 模型](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/06/30/ML-18862-image-5.png)
 
-- 模型进入运行状态后，从 Amazon Bedrock Marketplace 部署中复制其端点 ARN，如下图所示，并在 config.py 文件的 `model_id` 字段中提供它。然后你就可以用基于 Web 的 Gradio 应用测试本方案。
+6. 模型进入运行状态后，从 Amazon Bedrock Marketplace 部署中复制其端点 ARN，如下图所示，并在 config.py 文件的 `model_id` 字段中提供它。然后你就可以用基于 Web 的 Gradio 应用测试本方案。
 
 Mistral-Small-24B-Instruct-25-1 模型不支持图像输入，因此只支持基于文本的问答。
 
@@ -479,13 +482,15 @@ Strands Agents 的方式通过降低代码复杂度、自动化资源管理，�
 
 本演示展示了一个集成了位置服务的智能食物识别应用。用户可以提交一张菜品的图像，AI 助手会：
 
-- 从图像中准确识别菜系，根据识别出的食物给出餐厅推荐，并提供由 Google Maps MCP 服务器驱动的路线规划
+1. 从图像中准确识别菜系
+2. 根据识别出的食物给出餐厅推荐
+3. 提供由 Google Maps MCP 服务器驱动的路线规划
 
 该应用展示了多个服务器之间的精细协作，以回答诸如“我到达时这家餐厅还营业吗？”这样的复杂查询。为此，系统会：
 
-- 使用 time MCP 服务器确定用户所在位置的当前时间
-- 使用 Google Maps MCP 服务器获取餐厅营业时间并计算通行时间
-- 综合这些信息给出清晰、准确的回答
+1. 使用 time MCP 服务器确定用户所在位置的当前时间
+2. 使用 Google Maps MCP 服务器获取餐厅营业时间并计算通行时间
+3. 综合这些信息给出清晰、准确的回答
 
 我们鼓励你通过添加适合自己个人或业务需求的额外 MCP 服务器配置来修改本方案。
 
@@ -495,9 +500,9 @@ Strands Agents 的方式通过降低代码复杂度、自动化资源管理，�
 
 在完成对本示例的试验后，请删除在此过程中创建的 SageMaker 端点：
 
-- 前往 Amazon SageMaker 控制台
-- 在左侧导航窗格中选择 **Inference**，然后选择 **Endpoints**
-- 在端点列表中，删除你从 Amazon Bedrock Marketplace 与 SageMaker JumpStart 创建的那些端点。
+1. 前往 Amazon SageMaker 控制台
+2. 在左侧导航窗格中选择 **Inference**，然后选择 **Endpoints**
+3. 在端点列表中，删除你从 Amazon Bedrock Marketplace 与 SageMaker JumpStart 创建的那些端点。
 
 ## 结论
 

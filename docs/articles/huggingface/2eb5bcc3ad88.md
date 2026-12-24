@@ -5,14 +5,12 @@ original_title: MosaicLeaks: Can your research agent keep a secret?
 url: https://huggingface.co/blog/ServiceNow/mosaicleaks
 date: 2026-06-18
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: b438b13da632
+body_sha: c34c1297ed83
 ---
-
-# MosaicLeaks：你的研究代理能守住秘密吗？
 
 [![arXiv](https://img.shields.io/badge/arXiv-2605.30727-b31b1b.svg)](https://arxiv.org/abs/2605.30727)
 

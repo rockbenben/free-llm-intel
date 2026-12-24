@@ -5,14 +5,12 @@ original_title: Build self-improving document processing using Amazon Bedrock Ag
 url: https://aws.amazon.com/blogs/machine-learning/build-self-improving-document-processing-using-amazon-bedrock-agentcore
 date: 2026-10-14
 lang: zh
-captured: 2026-10-15
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 65e1068d1fea
+body_sha: 39c3b2639a16
 ---
-
-## [人工智能](https://aws.amazon.com/blogs/machine-learning/)
 
 # 使用 Amazon Bedrock AgentCore 构建自我改进的文档处理
 
@@ -28,9 +26,9 @@ body_sha: 65e1068d1fea
 
 许多 IDP 管线要求你为每一种文档格式预先定义模板、抽取规则和校验逻辑。当一家新供应商发来版式不同的采购订单时，管线就断了。这带来三个核心挑战：
 
-- **模板僵化：**每一种新的文档格式都需要人工配置，而哪怕细微的版式变化也会导致抽取失败。
-- **没有学习：**同样的抽取错误会在相似文档上反复出现，因为系统不会从先前的纠正中保留知识。
-- **扩展负担：**每新增一个供应商或文档变体都会让维护工作量成倍增长，处理来自数百个来源文档的组织要面对持续的运营成本。
+1. **模板僵化：**每一种新的文档格式都需要人工配置，而哪怕细微的版式变化也会导致抽取失败。
+2. **没有学习：**同样的抽取错误会在相似文档上反复出现，因为系统不会从先前的纠正中保留知识。
+3. **扩展负担：**每新增一个供应商或文档变体都会让维护工作量成倍增长，处理来自数百个来源文档的组织要面对持续的运营成本。
 
 agentic 的方法应对了这些挑战。AI agent 不再依赖静态模板，而是分析每一份文档、生成抽取指令、校验结果，并自动从纠正中学习。随着时间推移，你的系统会积累出一个文档格式知识库，于是你在处理相似文档时只需极少的额外配置。
 
@@ -39,6 +37,8 @@ agentic 的方法应对了这些挑战。AI agent 不再依赖静态模板，而
 在这个方案里，八个专用 agent 协作跨两条运行于 Amazon Bedrock AgentCore 之上的基于图（graph-based）的工作流。
 
 下图展示了使用 [Strands Agents](https://strandsagents.com)（一个用于构建 AI agent 的开源 SDK）构建的多 agent 工作流图。
+
+![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/Architecture-2.png)
 
 图 1：多 agent 编排工作流图
 
@@ -50,17 +50,19 @@ agentic 的方法应对了这些挑战。AI agent 不再依赖静态模板，而
 
 下图展示了该方案的基础设施架构。
 
+![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/Architecture-1.png)
+
 图 2：AWS 上的 agentic IDP 基础设施架构
 
-- 业务文档通过 [Amazon Simple Email Service](https://aws.amazon.com/ses/)（Amazon SES）到达，或直接上传到 Amazon S3。
-- [Amazon EventBridge](https://aws.amazon.com/eventbridge/) 触发一个 [AWS Lambda](https://aws.amazon.com/lambda/) 函数，该函数在 [Amazon DynamoDB](https://aws.amazon.com/dynamodb/) 中创建一条跟踪作业，并调用 AgentCore runtime（Amazon Bedrock AgentCore 的一项能力）。
-- AgentCore runtime 通过 Strands Agents 编排文档处理。
-- 你的 agent 通过由 AgentCore Identity（Amazon Bedrock AgentCore 的一项能力）和 [Amazon Cognito](https://aws.amazon.com/cognito/) 管理的机器对机器凭证，安全地访问 AWS 资源。
-- 你的 Lambda 函数通过 AgentCore Gateway（Amazon Bedrock AgentCore 的一项能力）的 Model Context Protocol（MCP）接口，成为与 agent 兼容的工具。
-- Agent 用 Amazon Textract 抽取文本，用 S3 Vectors 中的向量 embedding 对文档做分类，并依据 Aurora DSQL 中的业务规则校验数据。
-- Agent 通过 MCP server 访问企业数据，以对照业务规则校验抽取到的内容。
-- 你通过托管在 [Amazon Elastic Container Service](https://aws.amazon.com/ecs/)（Amazon ECS）上的、带聊天能力的 dashboard 来监控状态和排查问题。
-- 你通过 AgentCore Observability（Amazon Bedrock AgentCore 的一项能力）和 [Amazon CloudWatch](https://aws.amazon.com/cloudwatch/) 遥测数据，获得对 agent 表现的可见性。
+1. 业务文档通过 [Amazon Simple Email Service](https://aws.amazon.com/ses/)（Amazon SES）到达，或直接上传到 Amazon S3。
+2. [Amazon EventBridge](https://aws.amazon.com/eventbridge/) 触发一个 [AWS Lambda](https://aws.amazon.com/lambda/) 函数，该函数在 [Amazon DynamoDB](https://aws.amazon.com/dynamodb/) 中创建一条跟踪作业，并调用 AgentCore runtime（Amazon Bedrock AgentCore 的一项能力）。
+3. AgentCore runtime 通过 Strands Agents 编排文档处理。
+4. 你的 agent 通过由 AgentCore Identity（Amazon Bedrock AgentCore 的一项能力）和 [Amazon Cognito](https://aws.amazon.com/cognito/) 管理的机器对机器凭证，安全地访问 AWS 资源。
+5. 你的 Lambda 函数通过 AgentCore Gateway（Amazon Bedrock AgentCore 的一项能力）的 Model Context Protocol（MCP）接口，成为与 agent 兼容的工具。
+6. Agent 用 Amazon Textract 抽取文本，用 S3 Vectors 中的向量 embedding 对文档做分类，并依据 Aurora DSQL 中的业务规则校验数据。
+7. Agent 通过 MCP server 访问企业数据，以对照业务规则校验抽取到的内容。
+8. 你通过托管在 [Amazon Elastic Container Service](https://aws.amazon.com/ecs/)（Amazon ECS）上的、带聊天能力的 dashboard 来监控状态和排查问题。
+9. 你通过 AgentCore Observability（Amazon Bedrock AgentCore 的一项能力）和 [Amazon CloudWatch](https://aws.amazon.com/cloudwatch/) 遥测数据，获得对 agent 表现的可见性。
 
 ## 部署方案
 
@@ -70,7 +72,7 @@ agentic 的方法应对了这些挑战。AI agent 不再依赖静态模板，而
 
 要部署这个方案，你必须具备：
 
-- 一个 [AWS 账户](https://portal.aws.amazon.com/gp/aws/developer/registration/index.html)。
+- 一个 [AWS 账户](https://signin.aws.amazon.com/signup?request_type=builderId)。
 - 对 [Amazon Bedrock](https://aws.amazon.com/bedrock/) 的访问权限，并启用了 Amazon Nova 和 Anthropic (Claude) 模型。有关各 AWS Region 的模型可用性，参见 [Amazon Bedrock 按 AWS Region 划分的受支持模型](https://docs.aws.amazon.com/bedrock/latest/userguide/models-regions.html)。
 - 对 Amazon Bedrock AgentCore（Runtime、Gateway、Identity）、S3 Vectors 和 Amazon Aurora DSQL 的访问权限，且需位于[受支持的 Region](https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-regions.html) 之内。
 - 已安装 [AWS Cloud Development Kit](https://aws.amazon.com/cdk/)（AWS CDK）v2。
@@ -78,12 +80,12 @@ agentic 的方法应对了这些挑战。AI agent 不再依赖静态模板，而
 - Python 3.11+ 和 Node.js 18+。
 - 用于创建 S3 桶、Lambda 函数、DynamoDB 表、Cognito 用户池、Amazon Elastic Container Registry（Amazon ECR）仓库和 Amazon ECS 服务的 [AWS Identity and Access Management](https://aws.amazon.com/iam/)（IAM）权限。
 
-- 克隆 [仓库](https://github.com/aws-samples/aws-ai-intelligent-document-processing/tree/main/guidance/agentic-orchestration) 并搭建环境：  `git clone https://github.com/aws-samples/agenticidp-guidance.git cd agenticidp-guidance uv venv source .venv/bin/activate uv pip install -r requirements.txt cd ui/orchestrator npm install cd ../..`
-- 部署各个 stack：  `uv run deploy.py --admin-email your-email@example.com`
+1. 克隆 [仓库](https://github.com/aws-samples/aws-ai-intelligent-document-processing/tree/main/guidance/agentic-orchestration) 并搭建环境：  `git clone https://github.com/aws-samples/agenticidp-guidance.git cd agenticidp-guidance uv venv source .venv/bin/activate uv pip install -r requirements.txt cd ui/orchestrator npm install cd ../..`
+2. 部署各个 stack：  `uv run deploy.py --admin-email your-email@example.com`
 
 这会部署六个 [AWS CloudFormation](https://aws.amazon.com/cloudformation/) stack：Core（S3、Cognito、DynamoDB）、Gateway（Lambda 工具、AgentCore Gateway）、Aurora（Amazon Aurora DSQL）、Agent（AgentCore runtime、容器）、UI Orchestrator（API 端点）以及 Modern UI（跑在 [Amazon CloudFront](https://aws.amazon.com/cloudfront/) 上的 React 应用）。部署大约需要 15–20 分钟。
 
-- 验证部署：检查每个 stack 在 CloudFormation 控制台中都显示 `CREATE_COMPLETE`。
+3. 验证部署：检查每个 stack 在 CloudFormation 控制台中都显示 `CREATE_COMPLETE`。
 
 ## 处理文件并查看结果
 
@@ -91,10 +93,14 @@ agentic 的方法应对了这些挑战。AI agent 不再依赖静态模板，而
 
 ### 处理一份文档
 
-- 登录 Web UI 并选择 **Process Document**。
-- 从 `infrastructure/sample_data/purchase_orders/training/` 上传一份示例采购订单。
-- 文档进入 agent 工作流：  Analyzer agent 抽取文本并识别发送方和文档类型。Matcher agent 在向量存储中搜索相似文档。对于新的文档类型，训练工作流会生成抽取指令、抽取数据、校验它，并保存指令供日后使用。对于已知的文档类型，自动化工作流使用已有的指令抽取数据并校验它。
-- 在 **Review Jobs and Instructions** 标签页中查看结果，核对抽取到的数据、校验结果和生成的指令。
+1. 登录 Web UI 并选择 **Process Document**。
+2. 从 `infrastructure/sample_data/purchase_orders/training/` 上传一份示例采购订单。
+3. 文档进入 agent 工作流：
+    - Analyzer agent 抽取文本并识别发送方和文档类型。
+    - Matcher agent 在向量存储中搜索相似文档。
+    - 对于新的文档类型，训练工作流会生成抽取指令、抽取数据、校验它，并保存指令供日后使用。
+    - 对于已知的文档类型，自动化工作流使用已有的指令抽取数据并校验它。
+4. 在 **Review Jobs and Instructions** 标签页中查看结果，核对抽取到的数据、校验结果和生成的指令。
 
 ### 示例：一种新的文档类型（训练工作流）
 
@@ -223,9 +229,9 @@ uv run destroy.py
 
 作为下一步：
 
-- 部署[示例方案](https://github.com/aws-samples/aws-ai-intelligent-document-processing/tree/main/guidance/agentic-orchestration)，并用随附的采购订单样本进行测试。
-- 通过创建 JSON schema 和校验规则来添加你自己的文档类型。
-- 探索如何把抽取到的数据与 ERP、CRM 或内容管理工具这类下游系统集成。
+1. 部署[示例方案](https://github.com/aws-samples/aws-ai-intelligent-document-processing/tree/main/guidance/agentic-orchestration)，并用随附的采购订单样本进行测试。
+2. 通过创建 JSON schema 和校验规则来添加你自己的文档类型。
+3. 探索如何把抽取到的数据与 ERP、CRM 或内容管理工具这类下游系统集成。
 
 要了解更多关于本文所用服务与模式的信息，参见以下资源：
 
@@ -238,3 +244,7 @@ uv run destroy.py
 要在构建文档处理方案上获得专家指导，[AWS Professional Services](https://aws.amazon.com/professional-services/) 和 [AWS Partners](https://aws.amazon.com/partners/) 可以提供帮助。
 
 ## 关于作者
+
+- Erik Cordsen
+- Vivek Mittal
+- Sourabh Jain

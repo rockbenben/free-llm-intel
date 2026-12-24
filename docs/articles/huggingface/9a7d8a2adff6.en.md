@@ -5,37 +5,11 @@ original_title: SetFitABSA: Few-Shot Aspect Based Sentiment Analysis using SetFi
 url: https://huggingface.co/blog/setfit-absa
 date: 2023-12-06
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 41182f39ef8d
+body_sha: 562aec3dc7de
 ---
-
-# SetFitABSA: Few-Shot Aspect Based Sentiment Analysis using SetFit
-
-					December 6, 2023
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-This article is also available in Chinese [简体中文](https://huggingface.co/blog/zh/setfit-absa).
 
 ![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/setfit-absa/method.png)
 
@@ -218,7 +192,7 @@ That's it! We have trained a domain-specific ABSA model. We can save our trained
 
 ```
 model.save_pretrained(
-    "models/setfit-absa-model-aspect", 
+    "models/setfit-absa-model-aspect",
     "models/setfit-absa-model-polarity"
 )
 # or
@@ -264,5 +238,3 @@ For more details on training options, saving and loading models, and inference s
 - Siddharth Varia, Shuai Wang, Kishaloy Halder, Robert Vacareanu, Miguel Ballesteros, Yassine Benajiba, Neha Anna John, Rishita Anubhai, Smaranda Muresan, Dan Roth, 2023 "Instruction Tuning for Few-Shot Aspect-Based Sentiment Analysis". [https://arxiv.org/abs/2210.06629](https://arxiv.org/abs/2210.06629)
 - Ehsan Hosseini-Asl, Wenhao Liu, Caiming Xiong, 2022. "A Generative Language Model for Few-shot Aspect-Based Sentiment Analysis". [https://arxiv.org/abs/2204.05356](https://arxiv.org/abs/2204.05356)
 - Lewis Tunstall, Nils Reimers, Unso Eun Seo Jo, Luke Bates, Daniel Korat, Moshe Wasserblat, Oren Pereg, 2022. "Efficient Few-Shot Learning Without Prompts". [https://arxiv.org/abs/2209.11055](https://arxiv.org/abs/2209.11055)
-
-### Community

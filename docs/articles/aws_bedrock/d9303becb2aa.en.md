@@ -1,16 +1,15 @@
 ---
 vendor: aws_bedrock
 title: Introducing GLM 5.3 on Amazon Bedrock
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-3-on-amazon-bedrock
 date: 2026-10-05
 lang: en
-captured: 2026-10-06
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 07bb75af0c67
+body_sha: 5d4aa7b7bf4c
 ---
-
 
 # Introducing GLM 5.3 on Amazon Bedrock
 
@@ -40,16 +39,18 @@ GLM 5 arrived on Amazon Bedrock earlier this year. GLM 5.3 builds on the same li
 
 For the following usage examples, you need:
 
-- An AWS account with access to Amazon Bedrock.
-- AWS Identity and Access Management (IAM) [permissions](https://docs.aws.amazon.com/service-authorization/latest/reference/list_bedrock.html) to call the base model and the target inference profile: `bedrock:InvokeModel`, `bedrock:InvokeModelWithResponseStream`, and `bedrock:CallWithBearerToken`.
-- (For the code-based demos) Python 3.10 or later.
-- (For the optional security-testing demo only) install Docker and [Strix with the bedrock extra](https://docs.strix.ai/llm-providers/bedrock).
+1. An AWS account with access to Amazon Bedrock.
+2. AWS Identity and Access Management (IAM) [permissions](https://docs.aws.amazon.com/service-authorization/latest/reference/list_bedrock.html) to call the base model and the target inference profile: `bedrock:InvokeModel`, `bedrock:InvokeModelWithResponseStream`, and `bedrock:CallWithBearerToken`.
+3. (For the code-based demos) Python 3.10 or later.
+4. (For the optional security-testing demo only) install Docker and [Strix with the bedrock extra](https://docs.strix.ai/llm-providers/bedrock).
 
 ## Try GLM 5.3 on the Amazon Bedrock console
 
 You can start sending prompts to GLM 5.3 on the AWS Management Console, with no need to write code or install developer tools. To get started, navigate to [Amazon Bedrock](https://console.aws.amazon.com/bedrock/) and then choose **Test > Playground** from the left sidebar menu.
 
 From this playground interface you can select GLM 5.3 from the model list and send your first prompts through the chat UI, as shown in the following screenshot:
+
+![\[Amazon Bedrock Playground screenshot showing chat interface with GLM 5.3 model explaining symmetric vs asymmetric encryption. Response includes detailed comparison with checkmarks and X marks highlighting key differences, examples like AES and RSA, a\]](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/05/Screenshot-2026-10-05-at-6.11.23%E2%80%AFPM.png)
 
 Figure 1: Chatting with GLM 5.3 on the Amazon Bedrock console
 
@@ -61,9 +62,9 @@ Amazon Bedrock does support [generating API keys](https://docs.aws.amazon.com/be
 
 In the following example, we will call the Responses API from Python using the OpenAI Python SDK, and the [aws-bedrock-token-generator](https://pypi.org/project/aws-bedrock-token-generator/) library to generate short-term tokens from your standard [AWS Command Line Interface (AWS CLI) credentials](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-authentication.html).
 
-- Install the required packages.  `pip install -U openai aws-bedrock-token-generator`
-- Save the following code as `bedrock-request.py`.  `from aws_bedrock_token_generator import provide_token from openai import OpenAI region = "us-west-2" # Your source AWS Region client = OpenAI( api_key=provide_token(region=region), base_url=f"https://bedrock-runtime.{region}.amazonaws.com/openai/v1", ) resp = client.responses.create( input="Refactor this Python function to be iterative instead of recursive: ...", model="global.zai.glm-5.3", ) print(resp.output_text)`
-- Run the script, which will display the model’s output.  `python bedrock-request.py`
+1. Install the required packages.  `pip install -U openai aws-bedrock-token-generator`
+2. Save the following code as `bedrock-request.py`.  `from aws_bedrock_token_generator import provide_token from openai import OpenAI region = "us-west-2" # Your source AWS Region client = OpenAI( api_key=provide_token(region=region), base_url=f"https://bedrock-runtime.{region}.amazonaws.com/openai/v1", ) resp = client.responses.create( input="Refactor this Python function to be iterative instead of recursive: ...", model="global.zai.glm-5.3", ) print(resp.output_text)`
+3. Run the script, which will display the model’s output.  `python bedrock-request.py`
 
 ### Optimize inference with explicit prompt caching
 
@@ -75,8 +76,8 @@ With [explicit prompt caching](https://docs.aws.amazon.com/bedrock/latest/usergu
 
 To use explicit prompt caching with GLM 5.3, as shown in the following example:
 
-- Select the explicit caching mode through `prompt_cache_options` on your request.
-- Add one or more `prompt_cache_breakpoint` markers on input content blocks to indicate the end (inclusive) of reusable prompt prefixes. Each breakpoint must contain at least 1,024 tokens to be eligible for caching.
+1. Select the explicit caching mode through `prompt_cache_options` on your request.
+2. Add one or more `prompt_cache_breakpoint` markers on input content blocks to indicate the end (inclusive) of reusable prompt prefixes. Each breakpoint must contain at least 1,024 tokens to be eligible for caching.
 
 ```
 resp = client.responses.create(
@@ -149,3 +150,5 @@ Give GLM 5.3 a try on the [Amazon Bedrock console](https://console.aws.amazon.co
 *Interested in how Amazon Bedrock can support your team?* [*Connect with us*](https://pages.awscloud.com/Amazon-Bedrock-Contact-Us.html) *to start the conversation.*
 
 ## About the authors
+
+- Alex Thewsey

@@ -5,11 +5,13 @@ original_title: How to evaluate new models: four best practices from six teams
 url: https://claude.com/resources/articles/how-teams-evaluate-new-models
 date: 2026-12-17
 lang: en
-captured: 2026-12-19
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 0743f85517cd
+body_sha: cfd5cc996e18
 ---
+
+Optiver, Rogo, Deloitte, Walleye Capital, Factory, and Box on building evals from real work and finding the right balance between quality and cost.
 
 Public benchmarks are a useful starting place for understanding model capabilities. But as we noted when introducing [Claude Opus 5.5 (opens in new tab)](https://www.anthropic.com/claude-opus-5-5), at today’s capability levels, benchmark margins alone can’t tell the whole story. Advanced models are starting to saturate many benchmarks. On a subset of SWE-bench Pro, for example, [Claude Opus 5.5 solved 89.9% of tasks and Claude Fable 5.2 solved 93%. (opens in new tab)](https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf) And sometimes these small gaps are due to [infrastructure noise (opens in new tab)](https://www.anthropic.com/engineering/infrastructure-noise), not performance.
 
@@ -128,81 +130,11 @@ Rogo works the same way, adding tasks that prove each new capability its product
 
 Looking across these teams, the same best practices keep showing up:
 
-- **Start from the inputs and standards of the real work.**
-- **Sweep every effort level, set a default, and revisit with each new model.**
-- **Score more than the task pass rate, including latency, cost, and variance.**
-- **Retire tasks and build harder ones as your eval nears saturation.**
+1. **Start from the inputs and standards of the real work.**
+2. **Sweep every effort level, set a default, and revisit with each new model.**
+3. **Score more than the task pass rate, including latency, cost, and variance.**
+4. **Retire tasks and build harder ones as your eval nears saturation.**
 
 "Evals should be an obsession for any company that builds AI," said Rogo’s Alex Wang.
 
 To build your first eval suite, watch our on-demand session, [Evals for AI agents (opens in new tab)](https://claude.com/resources/webinars/evals-for-ai-agents-how-product-builders-get-the-most-out-of-every-new-model).
-
-Article
-
-Dec 18, 2026
-
-### Seven security projects for defenders to start now
-
-Anthropic Cybersecurity Lead Michael Moore shares seven longer-term projects that security teams should start now to keep hardening against AI-enabled attacks.
-
-Claude Enterprise
-
-Article
-
-Dec 17, 2026
-
-### The path to an AI-native SDLC: where and how to start
-
-The prerequisites and three steps for getting started: agree on targets, find your biggest bottleneck, and fix it with one team.
-
-Claude Code
-
-Article
-
-Dec 16, 2026
-
-### How the Claude Code team uses Artifacts
-
-Some artifacts serve a purpose for a short period of time, others become lasting tools a team comes back to. This is how the Claude Code team tells them apart and keeps the lasting ones up to date.
-
-Article
-
-Dec 16, 2026
-
-### Rethinking Claude Code best practices
-
-Our best practices moved from the prompt to your setup. Here’s how to set up long-running sessions that are more secure, stay on task, and end up with code that passes your checks.
-
-Claude Code
-
-(opens in new tab)
-
-Article
-
-Dec 14, 2026
-
-### Don't let infrastructure slow down your agent build
-
-Enterprise agent projects are rarely delayed because the agent is too hard to build. More often, they are blocked on data, access, and infrastructure.
-
-Claude Platform
-
-Article
-
-Dec 11, 2026
-
-### Giving defenders the advantage in the AI transition
-
-Anthropic Cybersecurity Lead Michael Moore shares steps security teams can take now to defend against AI-enabled attacks, and why he thinks AI will favor defenders in the long run.
-
-Claude Enterprise
-
-## Transform how your organization operates with Claude
-
-[See pricing](https://claude.com/pricing#api)[Contact sales](https://claude.com/contact-sales)
-
-### Get the developer newsletter
-
-Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.
-
-Please provide your email address if you'd like to receive our monthly developer newsletter. By submitting, you acknowledge the Anthropic [Privacy Policy(opens in new tab)](https://www.anthropic.com/legal/privacy) and can unsubscribe at any time.

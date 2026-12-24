@@ -5,19 +5,13 @@ original_title: Introducing advanced tool use on the Claude Developer Platform \
 url: https://www.anthropic.com/engineering/advanced-tool-use
 date: 2025-11-24
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: bd92895dac14
+body_sha: 3393150d6f82
 ---
 
-Engineering at Anthropic
-
-# Introducing advanced tool use on the Claude Developer Platform
-
-Published Nov 24, 2025
-
-We’ve added three new beta features that let Claude discover, learn, and execute tools dynamically. Here’s how they work.
+![Introducing advanced tool use on the Claude Developer Platform](https://assets.claude.com/77c07ac7247022a815196450f9a4b22a90f8f558.jpg?w=2560&q=70&fm=webp&fit=max)
 
 The future of AI agents is one where models work seamlessly across hundreds or thousands of tools. An IDE assistant that integrates git operations, file manipulation, package managers, testing frameworks, and deployment pipelines. An operations coordinator that connects Slack, GitHub, Google Drive, Jira, company databases, and dozens of MCP servers simultaneously.
 
@@ -29,13 +23,15 @@ Agents also need to learn correct tool usage from examples, not just schema defi
 
 Today, we're releasing three features that make this possible:
 
-- **Tool Search Tool, **which allows Claude to use search tools to access thousands of tools without consuming its context window
+- **Tool Search Tool,** which allows Claude to use search tools to access thousands of tools without consuming its context window
 - **Programmatic Tool Calling**, which allows Claude to invoke tools in a code execution environment reducing the impact on the model’s context window
 - **Tool Use Examples**, which provides a universal standard for demonstrating how to effectively use a given tool
 
-In internal testing, we’ve found these features have helped us build things that wouldn’t have been possible with conventional tool use patterns. For example,** [Claude for Excel](https://www.claude.com/claude-for-excel) **uses Programmatic Tool Calling to read and modify spreadsheets with thousands of rows without overloading the model’s context window.
+In internal testing, we’ve found these features have helped us build things that wouldn’t have been possible with conventional tool use patterns. For example, **[Claude for Excel](https://www.claude.com/claude-for-excel)** uses Programmatic Tool Calling to read and modify spreadsheets with thousands of rows without overloading the model’s context window.
 
 Based on our experience, we believe these features open up new possibilities for what you can build with Claude.
+
+![Video thumbnail](https://i.ytimg.com/vi/2MJDdzSXL74/maxresdefault.jpg)
 
 ## Tool Search Tool
 
@@ -56,6 +52,8 @@ But token cost isn't the only issue. The most common failures are wrong tool sel
 ### Our solution
 
 Instead of loading all tool definitions upfront, the Tool Search Tool discovers tools on-demand. Claude only sees the tools it actually needs for the current task.
+
+![Tool Search Tool diagram](https://assets.claude.com/f359296f770706608901eadaffbff4ca0b67874c.png?w=2560&q=70&fm=webp&fit=max)
 
 Tool Search Tool preserves 191,300 tokens of context compared to 122,800 with Claude’s traditional approach.
 
@@ -83,7 +81,7 @@ For example, if Claude needs to interact with GitHub, it searches for "github," 
 
 This way, Claude has access to your full tool library while only paying the token cost for tools it actually needs.
 
-**Prompt caching note: **Tool Search Tool doesn't break prompt caching because deferred tools are excluded from the initial prompt entirely. They're only added to context after Claude searches for them, so your system prompt and core tool definitions remain cacheable.
+**Prompt caching note:** Tool Search Tool doesn't break prompt caching because deferred tools are excluded from the initial prompt entirely. They're only added to context after Claude searches for them, so your system prompt and core tool definitions remain cacheable.
 
 **Implementation:**
 
@@ -176,6 +174,8 @@ You have three tools available:
 **With Programmatic Tool Calling**:
 
 Instead of each tool result returning to Claude, Claude writes a Python script that orchestrates the entire workflow. The script runs in the Code Execution tool (a sandboxed environment), pausing when it needs results from your tools. When you return tool results via the API, they're processed by the script rather than consumed by the model. The script continues executing, and Claude only sees the final output.
+
+![Programmatic tool calling flow](https://assets.claude.com/65737d69a3290ed5c1f3c3b8dc873645a9dcc2eb.png?w=2560&q=70&fm=webp&fit=max)
 
 Programmatic Tool Calling enables Claude to orchestrate tools through code rather than through individual API round-trips, allowing for parallel tool execution.
 
@@ -371,10 +371,10 @@ Consider a support ticket API:
 
 The schema defines what's valid, but leaves critical questions unanswered:
 
-- **Format ambiguity: **Should `due_date` use "2024-11-06", "Nov 6, 2024", or "2024-11-06T00:00:00Z"?
-- **ID conventions: **Is `reporter.id` a UUID, "USR-12345", or just "12345"?
-- **Nested structure usage: **When should Claude populate `reporter.contact`?
-- **Parameter correlations: **How do `escalation.level` and `escalation.sla_hours` relate to priority?
+- **Format ambiguity:** Should `due_date` use "2024-11-06", "Nov 6, 2024", or "2024-11-06T00:00:00Z"?
+- **ID conventions:** Is `reporter.id` a UUID, "USR-12345", or just "12345"?
+- **Nested structure usage:** When should Claude populate `reporter.contact`?
+- **Parameter correlations:** How do `escalation.level` and `escalation.sla_hours` relate to priority?
 
 These ambiguities can lead to malformed tool calls and inconsistent parameter usage.
 
@@ -541,7 +541,7 @@ client.beta.messages.create(
 
 For detailed API documentation and SDK examples, see our:
 
-- [Documentation](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool) and [cookbook](https://github.com/anthropics/claude-cookbooks/blob/main/tool_use/tool_search_with_embeddings.ipynb) for Tool Search Tool
+- [<u>D</u>ocumentation](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool) and [cookbook](https://github.com/anthropics/claude-cookbooks/blob/main/tool_use/tool_search_with_embeddings.ipynb) for Tool Search Tool
 - [Documentation](https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling) and [cookbook](https://github.com/anthropics/claude-cookbooks/blob/main/tool_use/programmatic_tool_calling_ptc.ipynb) for Programmatic Tool Calling
 - [Documentation](https://platform.claude.com/docs/en/agents-and-tools/tool-use/implement-tool-use#providing-tool-use-examples) for Tool Use Examples
 
@@ -549,10 +549,6 @@ These features move tool use from simple function calling toward intelligent orc
 
 We're excited to see what you build.
 
-## Acknowledgements
+## Acknowledgments
 
 Written by Bin Wu, with contributions from Adam Jones, Artur Renault, Henry Tay, Jake Noble, Noah Picard, Sam Jiang, and the Claude Developer Platform team. This work builds on foundational research by Chris Gorgolewski, Daniel Jiang, Jeremy Fox and Mike Lambert. We also drew inspiration from across the AI ecosystem, including [Joel Pobar's LLMVM](https://github.com/9600dev/llmvm), [Cloudflare's Code Mode](https://blog.cloudflare.com/code-mode/) and [Code Execution as MCP](https://www.anthropic.com/engineering/code-execution-with-mcp). Special thanks to Andy Schumeister, Hamish Kerr, Keir Bradwell, Matt Bleifer and Molly Vorwerck for their support.
-
-## Get the developer newsletter
-
-Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.

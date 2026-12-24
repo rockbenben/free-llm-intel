@@ -5,51 +5,12 @@ original_title: Introducing SynthID Text
 url: https://huggingface.co/blog/synthid-text
 date: 2024-10-23
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 834146ec9bb3
+body_sha: 6159dc9d2e65
 translator: agent
 ---
-
-# 介绍 SynthID Text
-
-发布于
-					2024 年 10 月 23 日
-
-
-
-
-
-
-
-客座作者
-
-Sumanth Dathathri
-
-sdathath
-
-客座作者
-
-Ryan Mullins
-
-RyanMullins
-
-客座作者
-
-Joao Gante
-
-joaogante
-
-Marc Sun
-
-marcsun13
-
-Raushan Turganbay
-
-RaushanTurganbay
-
-本文另有中文版本 [简体中文](https://huggingface.co/blog/zh/synthid-text)。
 
 你觉得难以分辨一段文字是人写的还是 AI 生成的吗？能够识别 AI 生成内容，对促进信息可信度至关重要，也有助于应对错误归属（misattribution）和虚假信息等问题。今天，[Google DeepMind](https://deepmind.google/) 和 Hugging Face 很高兴在 Transformers v4.46.0 中推出 [SynthID Text](https://deepmind.google/technologies/synthid/)（该版本今天稍晚发布）。这项技术可以通过一个用于生成任务的[logits 处理器](https://huggingface.co/docs/transformers/v4.46.0/en/internal/generation_utils#transformers.SynthIDTextWatermarkLogitsProcessor)给 AI 生成的文本加水印，并用一个[分类器](https://huggingface.co/docs/transformers/v4.46.0/en/internal/generation_utils#transformers.SynthIDTextWatermarkDetector)检测这些水印。
 
@@ -132,54 +93,3 @@ SynthID Text 并不是为直接阻止蓄意作恶者而设计的。但它能让�
 ## 致谢
 
 作者们感谢 Robert Stanforth 和 Tatiana Matejovicova 对这项工作的贡献。
-
-## 文中提到的 Spaces 1
-
-### 社区
-
-kirudang
-
-2025 年 2 月 17 日
-
-
-2025 年 2 月 17 日编辑
-
-Hello,
-
-I applied the WM to LLama2 and used the availably trained detector named "joaogante/dummy_synthid_detector".
-The output is return probability, not 1 (watermarked) or 0 (unwatermarked).
-Could you help me with threshold and how to train the detector?
-
-```
-from transformers import (
-    AutoTokenizer, BayesianDetectorModel, SynthIDTextWatermarkLogitsProcessor, SynthIDTextWatermarkDetector
-)
-
-# Load the detector. See examples/research_projects/synthid_text for training a detector.
-detector_model = BayesianDetectorModel.from_pretrained("joaogante/dummy_synthid_detector")
-logits_processor = SynthIDTextWatermarkLogitsProcessor(
-    **detector_model.config.watermarking_config, device="cpu"
-)
-tokenizer = AutoTokenizer.from_pretrained(detector_model.config.model_name)
-detector = SynthIDTextWatermarkDetector(detector_model, logits_processor, tokenizer)
-
-# Test whether a certain string is watermarked
-test_input = tokenizer(["This is a test input"], return_tensors="pt")
-is_watermarked = detector(test_input.input_ids)
-```
-
-macshsgshedd
-
-2025 年 7 月 22 日
-
-How can i get API access
-
-
-
-
-
-
-
-
-
-## 文中提到的 Spaces 1

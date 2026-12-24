@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: How Myriad Genetics achieved fast, accurate, and cost-efficient document processing using the AWS open-source Generative AI Intelligent Document Processing Accelerator
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/how-myriad-genetics-achieved-fast-accurate-and-cost-efficient-document-processing-using-the-aws-open-source-generative-ai-intelligent-document-processing-accelerator
 date: 2025-11-26
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 4c372b55747a
+body_sha: c2dbf745ddfe
 ---
 
 # How Myriad Genetics achieved fast, accurate, and cost-efficient document processing using the AWS open-source Generative AI Intelligent Document Processing Accelerator
@@ -68,12 +68,12 @@ We customized the definitions of document classes, key attributes and their defi
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/11/26/ML-19156-2.jpeg)
 
-- **Document Ingestion**: Incoming order events trigger document retrieval from source document management systems, with cache optimization for previously processed documents.
-- **Concurrency Management**: [DynamoDB](https://aws.amazon.com/dynamodb/) tracked concurrent [AWS Step Function](https://aws.amazon.com/step-functions/) jobs while [Amazon Simple Queue Service (SQS)](https://aws.amazon.com/sqs/) queues files exceeding concurrency limits for document processing.
-- **Text Extraction:** Amazon Textract extracted text, layout information, tables and forms from the normalized documents.
-- **Classification**: The configured LLM analyzed the extracted content based on the customized document classification prompt provided in the config file and classifies documents into appropriate categories.
-- **Key** **Information Extraction**: The configured LLM extracted medical information using extraction prompt provided in the config file.
-- **Structured Output**: The pipeline formatted the results in a structured manner and delivered to Myriad’s Authorization System via RESTful operations.
+1. **Document Ingestion**: Incoming order events trigger document retrieval from source document management systems, with cache optimization for previously processed documents.
+2. **Concurrency Management**: [DynamoDB](https://aws.amazon.com/dynamodb/) tracked concurrent [AWS Step Function](https://aws.amazon.com/step-functions/) jobs while [Amazon Simple Queue Service (SQS)](https://aws.amazon.com/sqs/) queues files exceeding concurrency limits for document processing.
+3. **Text Extraction:** Amazon Textract extracted text, layout information, tables and forms from the normalized documents.
+4. **Classification**: The configured LLM analyzed the extracted content based on the customized document classification prompt provided in the config file and classifies documents into appropriate categories.
+5. **Key** **Information Extraction**: The configured LLM extracted medical information using extraction prompt provided in the config file.
+6. **Structured Output**: The pipeline formatted the results in a structured manner and delivered to Myriad’s Authorization System via RESTful operations.
 
 ## Document classification with generative AI
 
@@ -137,12 +137,11 @@ Testing across 32 document samples with varying complexity levels via the GenAI 
 
 Through our new solution, we delivered measurable improvements that met the business goals established at the project outset:
 
-**Document classification performance:
-**
+**Document classification performance:**
 
-- **We increased accuracy from 94% to 98% **through prompt optimization techniques for Amazon Nova Pro, including AI-driven prompt engineering, document-format based classification strategies, and negative prompting.
-- **We reduced classification costs by 77% (from 3.1 to 0.7 cents per page) **by migrating from Amazon Comprehend to Amazon Nova Pro with optimized prompts.
-- **We reduced classification time by 80% (from 8.5 to 1.5 minutes per document) **by choosing Amazon Nova Pro to provide a low-latency and cost-effective solution.
+- **We increased accuracy from 94% to 98%** through prompt optimization techniques for Amazon Nova Pro, including AI-driven prompt engineering, document-format based classification strategies, and negative prompting.
+- **We reduced classification costs by 77% (from 3.1 to 0.7 cents per page)** by migrating from Amazon Comprehend to Amazon Nova Pro with optimized prompts.
+- **We reduced classification time by 80% (from 8.5 to 1.5 minutes per document)** by choosing Amazon Nova Pro to provide a low-latency and cost-effective solution.
 
 **New automated Key Information Extraction performance:**
 

@@ -1,19 +1,18 @@
 ---
 vendor: aws_bedrock
-title: 降低人工智能生成成本：规则代码、判断模型
+title: 降低生成式 AI 成本：用代码处理规则，用模型进行判断
 original_title: Cut generative AI costs: Code for rules, models for judgment
 url: https://aws.amazon.com/blogs/machine-learning/cut-generative-ai-costs-code-for-rules-models-for-judgment
 date: 2026-11-17
 lang: zh
-captured: 2026-11-18
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 8548733c9720
+body_sha: 326dc13a41dc
 ---
 
-
-# 降低人工智能生成成本：规则代码、判断模型
+# 降低生成式 AI 成本：用代码处理规则，用模型进行判断
 
 生成式 AI 系统里最大的成本杠杆，是你到底要不要调用模型。我们经常看到团队把每一项任务都交给大型语言模型（LLM），包括输入校验、格式化和路由。单次调用看起来便宜，但在生产规模下，这些零散的小成本会变成架构中最大的一笔开销。只要确定性规则能完成工作，跳过模型就能省钱、降低延迟，并去掉一个非确定性的来源。在本文中，你将学会如何判断工作流中的每个步骤到底需不需要模型。然后，你可以把每种选项对应到 AWS 上：确定性代码、受约束的决策调用，或 [Amazon Bedrock](https://aws.amazon.com/bedrock/) 上规模合适的模型。
 
@@ -35,13 +34,13 @@ body_sha: 8548733c9720
 
 图 1 把整个决策过程画成一张流程图，分为三条带标签的泳道：以代码运行、问题、以模型运行。让工作流的每个步骤依次经过三个问题，并在第一个满足该步骤要求的选项处停下：
 
-- 规则能否检查是否成功，例如格式、schema、关键字或范围？如果规则只能解决该步骤的一部分，就先走一条快路径来运行规则。
-- 模型能否一次性写出这条规则，例如一个正则表达式或一个 JSON schema？
-- 该步骤是否要从固定列表里选出一个答案，例如一条路由、一个类别，或是/否？
+1. 规则能否检查是否成功，例如格式、schema、关键字或范围？如果规则只能解决该步骤的一部分，就先走一条快路径来运行规则。
+2. 模型能否一次性写出这条规则，例如一个正则表达式或一个 JSON schema？
+3. 该步骤是否要从固定列表里选出一个答案，例如一条路由、一个类别，或是/否？
 
 如果三个问题的答案都是否，那么这个步骤就是开放式的，交由规模合适的模型来运行。
 
-![将工作流步骤归入代码、受约束的决策调用或规模合适的 Amazon Bedrock 模型的流程图](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/17/ML-22259-1.png)
+[![将工作流步骤归入代码、受约束的决策调用或规模合适的 Amazon Bedrock 模型的流程图](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/17/ML-22259-1.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/17/ML-22259-1.png)
 
 图 1：判断一个工作流步骤是否需要模型，以及需要哪一个模型
 
@@ -156,10 +155,10 @@ Generative AI Lens 建议用你的 ground truth 数据测试候选模型，并�
 
 把模型算力花在需要判断的地方，其余地方一律不花。你可以通过四个步骤实现：
 
-- **埋点 –** 给每次调用打标签：确定性代码、受约束的决策调用，还是模型调用。跟踪每个成功结果的成本。
-- **把规则搬到代码里 –** 在 AWS Lambda 或 AWS Step Functions 上运行可用规则检查的步骤。这通常是收益最大、也最稳妥的一项。
-- **加入受约束的决策调用 –** 把固定选项的步骤交给一种调用，它在不确定时升级。
-- **切换模型前先测试 –** 每个新模型在成为默认之前，都要跑一遍你的 golden 评估集。
+1. **埋点 –** 给每次调用打标签：确定性代码、受约束的决策调用，还是模型调用。跟踪每个成功结果的成本。
+2. **把规则搬到代码里 –** 在 AWS Lambda 或 AWS Step Functions 上运行可用规则检查的步骤。这通常是收益最大、也最稳妥的一项。
+3. **加入受约束的决策调用 –** 把固定选项的步骤交给一种调用，它在不确定时升级。
+4. **切换模型前先测试 –** 每个新模型在成为默认之前，都要跑一遍你的 golden 评估集。
 
 ## 结论
 
@@ -177,3 +176,8 @@ Generative AI Lens 建议用你的 ground truth 数据测试候选模型，并�
 从一个高流量的工作流开始，测量其中有多少部分其实从来不需要模型。
 
 ## 关于作者
+
+- Meghan Kothari
+- Krishna Aswani
+- Pranav Patankar
+- Vineet Kamdar

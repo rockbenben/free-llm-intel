@@ -1,16 +1,15 @@
 ---
 vendor: aws_bedrock
 title: 5 production challenges in multi-agent systems and how Deep Insight solved them
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/5-production-challenges-in-multi-agent-systems-and-how-deep-insight-solved-them
 date: 2026-10-21
 lang: en
-captured: 2026-10-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 9d8eeeb0166a
+body_sha: 1052861fccc1
 ---
-
 
 # 5 production challenges in multi-agent systems and how Deep Insight solved them
 
@@ -24,9 +23,9 @@ To tackle these challenges head-on, the AWS Solutions Architecture team built [D
 
 ## Blog series overview
 
-- Part 1: 5 production challenges in multi-agent systems and how Deep Insight solved them.
-- Part 2: Beyond the context window: Context Engineering techniques and how Deep Insight applied them.
-- Part 3: Harness engineering in practice: moving Deep Insight from dev to production.
+- Part 1: [Five production challenges in multi-agent systems and how Deep Insight solved them.](https://aws.amazon.com/blogs/machine-learning/5-production-challenges-in-multi-agent-systems-and-how-deep-insight-solved-them/)
+- Part 2: [Four layers of context engineering for production AI agents: How Deep Insight applies them in working code](https://aws.amazon.com/blogs/machine-learning/four-layers-of-context-engineering-for-production-ai-agents-how-deep-insight-applies-them-in-working-code/).
+- Part 3: [Harness engineering in practice: moving Deep Insight from dev to production](https://aws.amazon.com/blogs/machine-learning/harness-engineering-in-practice-moving-deep-insight-from-development-to-production/).
 
 This is Part 1 of a three-part series. It defines the five core challenges any production multi-agent system must solve and shows how each layer of the stack addresses them, from [Strands Agents SDK](https://strandsagents.com/) and [Amazon Bedrock](https://aws.amazon.com/bedrock/) to [Amazon Bedrock AgentCore](https://aws.amazon.com/bedrock/agentcore/), [Application Load Balancer](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/create-application-load-balancer.html), and [AWS Fargate](https://aws.amazon.com/fargate/). Parts 2 and 3 cover Context Engineering and production deployment.
 
@@ -52,7 +51,7 @@ The first is the [Self-Hosted version](https://github.com/aws-samples/sample-dee
 
 The second is the [Web version](https://github.com/aws-samples/sample-deep-insight/tree/main/deep-insight-web), a browser-based UI for uploading data, reviewing analysis plans (Human-in-the-Loop, or HITL), and downloading reports, all without writing code, making it accessible for non-developers. (The preceding demo video shows the Web version in action.)
 
-The third is the [Managed AgentCore version](https://github.com/aws-samples/sample-deep-insight/tree/main/managed-agentcore), a production deployment option powered by Amazon Bedrock AgentCore, a platform to build, connect, and optimize agents at scale, with any framework or model. This version deploys the agents on AgentCore runtime, a capability of Amazon Bedrock AgentCore. The system runs entirely within a private virtual private cloud (VPC), with a custom Code Interpreter hosted separately on AWS Fargate, and agents run concurrently in isolated per-user environments. It’s the right choice when you need session isolation and private VPC deployment. Part 3 covers its deployment and operations in detail.
+The third is the [Managed AgentCore version](https://github.com/aws-samples/sample-deep-insight/tree/main/managed-agentcore), a production deployment option powered by Amazon Bedrock AgentCore, a platform to build, connect, and optimize agents at scale, with any framework or model. This version deploys the agents on AgentCore runtime, a capability of Amazon Bedrock AgentCore. The system runs entirely within a private virtual private cloud (VPC), with a custom Code Interpreter hosted separately on AWS Fargate, and agents run concurrently in isolated per-user environments. It’s the right choice when you need session isolation and private VPC deployment. [Part 3](https://aws.amazon.com/blogs/machine-learning/harness-engineering-in-practice-moving-deep-insight-from-development-to-production/) covers its deployment and operations in detail.
 
 All three share the same multi-agent architecture, so an agent validated in development deploys to production as-is.
 
@@ -70,7 +69,7 @@ Building a production multi-agent system takes more than good prompts. You need 
 
 The following architecture diagram (Figure 1) illustrates this at a glance. The green boxes represent the Strands Agents multi-agent structure, which addresses challenges 1 and 2 from the preceding table. We will cover this in detail in the upcoming Solution detail 1: Multi-agent system design section. The remaining infrastructure components shown in the diagram address challenges 3, 4, and 5, which we will walk through in Solution detail 2: Production deployment and operations.
 
-![Deep Insight architecture: the Strands Agents multi-agent layer on Amazon Bedrock AgentCore, with an Application Load Balancer routing code execution to AWS Fargate containers in a private VPC](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21081-1-1.png)
+[![Deep Insight architecture: the Strands Agents multi-agent layer on Amazon Bedrock AgentCore, with an Application Load Balancer routing code execution to AWS Fargate containers in a private VPC](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21081-1-1.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21081-1-1.png)
 
 Figure 1: Solution architecture
 
@@ -78,7 +77,7 @@ Figure 1: Solution architecture
 
 Deep Insight uses a multi-agent architecture in which eight agents collaborate to produce one high-quality deliverable. Each agent works in its own independent context, performs only its specialized tasks, and passes only compressed results onward.
 
-![Hierarchical multi-agent structure where the Coordinator and Planner feed the Supervisor, which orchestrates the Coder, Validator, Reporter, and Tracker agents](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21081-2-1.png)
+[![Hierarchical multi-agent structure where the Coordinator and Planner feed the Supervisor, which orchestrates the Coder, Validator, Reporter, and Tracker agents](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21081-2-1.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21081-2-1.png)
 
 Figure 2: Multi-agent structure
 
@@ -160,7 +159,7 @@ builder.set_max_node_executions(25)
 
 In the Web version, the Plan Reviewer shows a browser modal where the user reads the plan and approves it or enters revision feedback. A 300-second countdown auto-approves the plan if no response arrives.
 
-![Deep Insight web UI showing the Plan Reviewer modal where the user approves or revises the generated analysis plan](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21081-3-1.png)
+[![Deep Insight web UI showing the Plan Reviewer modal where the user approves or revises the generated analysis plan](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21081-3-1.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21081-3-1.png)
 
 Figure 3: Plan Reviewer agent execution in the web UI
 
@@ -202,12 +201,12 @@ Each Layer 3 agent (Coder, Validator, Reporter, Tracker) is wrapped as a `Python
 
 The Supervisor invokes Tool Use calls in this order, based on the Planner’s checklist:
 
-- Coder – Loads data, writes and runs analysis code, produces PNG charts, accumulates results in all_results.txt, and leaves `calculation_metadata.json` for verification.
-- Tracker (1st pass) – Updates completed checklist items from [ ] to [x], which the Supervisor uses to decide whether to proceed.
-- Validator – Re-performs each calculation in `calculation_metadata.json` from the source data. Matches within 0.01 pass, mismatches are flagged. Verified calculations go to `citations.json` for the Reporter to cite.
-- Tracker (2nd pass) – Reflects the Validator’s completion status in the checklist.
-- Reporter – Reads all_results.txt and `citations.json` to generate the final DOCX report in two versions, with and without citations.
-- Tracker (3rd pass) – Reflects the final completion status of all tasks.
+1. Coder – Loads data, writes and runs analysis code, produces PNG charts, accumulates results in all_results.txt, and leaves `calculation_metadata.json` for verification.
+2. Tracker (1st pass) – Updates completed checklist items from [ ] to [x], which the Supervisor uses to decide whether to proceed.
+3. Validator – Re-performs each calculation in `calculation_metadata.json` from the source data. Matches within 0.01 pass, mismatches are flagged. Verified calculations go to `citations.json` for the Reporter to cite.
+4. Tracker (2nd pass) – Reflects the Validator’s completion status in the checklist.
+5. Reporter – Reads all_results.txt and `citations.json` to generate the final DOCX report in two versions, with and without citations.
+6. Tracker (3rd pass) – Reflects the final completion status of all tasks.
 
 Tracker runs after every agent so the Supervisor can track progress and enforce the completion rule (no moving on until all items are [x]). Because it updates the checklist with LLM reasoning and no tools, it adds little overhead.
 
@@ -251,7 +250,7 @@ A production system isn’t complete with code alone. The team must assess syste
 
 A FastAPI-based web interface that communicates with the backend through the AgentCore Native Protocol (`boto3.invoke_agent_runtime()`). Users upload data and enter a prompt, then monitor progress through Server-Sent Events (SSE) streaming. When the plan is generated, a modal lets the user approve or give revision feedback (HITL). The finished report can be downloaded directly. Both Korean and English are supported.
 
-![Deep Insight web interface for uploading data, entering a prompt, and downloading the generated report](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21081-4-1.png)
+[![Deep Insight web interface for uploading data, entering a prompt, and downloading the generated report](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21081-4-1.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21081-4-1.png)
 
 Figure 4: Deep Insight web version screenshot
 
@@ -263,11 +262,11 @@ The Ops dashboard is optional. Deep Insight works fine without it, but it adds t
 - Failure alerting: When an analysis fails, an email is immediately sent to administrators through Amazon SNS.
 - Admin dashboard: A dedicated admin dashboard is protected by JSON Web Token (JWT) authentication through Amazon Cognito for secure task monitoring.
 
-![Deep Insight Ops dashboard listing analysis tasks with status, token usage, and elapsed time](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21081-5-1.png)
+[![Deep Insight Ops dashboard listing analysis tasks with status, token usage, and elapsed time](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21081-5-1.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21081-5-1.png)
 
 Figure 5: Deep Insight Ops dashboard screenshot
 
-![Deep Insight Ops dashboard detail view showing metrics for a single analysis task](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/19/ml-21081-6.png)
+[![Deep Insight Ops dashboard detail view showing metrics for a single analysis task](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/19/ml-21081-6.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/19/ml-21081-6.png)
 
 Figure 6: Deep Insight Ops dashboard detail view
 
@@ -279,7 +278,7 @@ Deep Insight’s multi-agent architecture isn’t confined to the single domain 
 
 LG Electronics’ Korea Sales Division built ChatInsight on the same multi-agent architecture as Deep Insight, where data analysis requests had taken 2–3 weeks and lost intent between marketers and data scientists. The Coordinator routes by complexity, the Planner tracks tasks, and the Supervisor orchestrates the Coder and Reporter, with inter-agent state passed cumulatively through an all_results.txt file. Analysis that took 3 days now takes 30 minutes, a 288x productivity improvement. Marketers who don’t know SQL can let the agent explore data and propose strategies (see the [LG Electronics Agentic AI Insight Extraction System on the AWS Tech Blog](https://aws.amazon.com/ko/blogs/tech/lge-agentic-report-automation/)).
 
-![LG Electronics ChatInsight architecture using the same Coordinator, Planner, Supervisor, Coder, and Reporter multi-agent pattern as Deep Insight](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21081-7-1.png)
+[![LG Electronics ChatInsight architecture using the same Coordinator, Planner, Supervisor, Coder, and Reporter multi-agent pattern as Deep Insight](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21081-7-1.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21081-7-1.png)
 
 Figure 7: LG Electronics Agentic AI marketing insight system architecture
 
@@ -287,7 +286,7 @@ Figure 7: LG Electronics Agentic AI marketing insight system architecture
 
 Presented at AWS re:Invent 2025 (session SNR203), TechRecon applies Deep Insight’s architecture to technology strategy. Given a company and sector, a Researcher gathers technology trends, the Coder analyzes, the Validator verifies, and the Reporter produces a Landscape Analysis and a Technical Position Paper. The architecture is nearly identical to Deep Insight, built with the Strands Agents SDK Graph pattern and Extended Thinking and Prompt Caching, with Researcher replacing Coder as the primary execution agent. It shows the design is a general-purpose pattern: swap the agents’ roles and prompts, and the same orchestration structure solves entirely different problems.
 
-![TechRecon output showing a Landscape Analysis and a Technical Position Paper produced by the reconnaissance agent](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21081-8-1.png)
+[![TechRecon output showing a Landscape Analysis and a Technical Position Paper produced by the reconnaissance agent](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21081-8-1.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21081-8-1.png)
 
 Figure 8: TechRecon results
 
@@ -305,7 +304,7 @@ Building an agent that works in production is not a matter of model capability. 
 
 LG Electronics’ marketing insight system and the TechRecon case at re:Invent 2025 validated these design principles.
 
-In Part 2, we examine four layers of Context Engineering techniques for overcoming context-window limits on top of this architecture, from architecture-level isolation to prompt design, tool optimization, and verification safeguards, comparing our approach with Anthropic’s engineering research.
+In [Part 2](https://aws.amazon.com/blogs/machine-learning/four-layers-of-context-engineering-for-production-ai-agents-how-deep-insight-applies-them-in-working-code/), we examine four layers of Context Engineering techniques for overcoming context-window limits on top of this architecture, from architecture-level isolation to prompt design, tool optimization, and verification safeguards, comparing our approach with Anthropic’s engineering research.
 
 Deep Insight is open source. Explore the code and extend it for your own domain.
 
@@ -313,3 +312,10 @@ Deep Insight is open source. Explore the code and extend it for your own domain.
 - Workshop: Deep Insight Workshop ([English](https://catalog.us-east-1.prod.workshops.aws/workshops/ee17ba6e-edc4-4921-aaf6-ca472841c49b/en-US) | [Korean](https://catalog.us-east-1.prod.workshops.aws/workshops/ee17ba6e-edc4-4921-aaf6-ca472841c49b/ko-KR))
 
 ## About the authors
+
+- Yoonseo Kim
+- Jesam Kim
+- Jiyun Park
+- Kyutae Park
+- Gonsoo Moon
+- Chloe Kwak

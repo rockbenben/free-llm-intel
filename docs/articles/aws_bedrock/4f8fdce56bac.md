@@ -1,15 +1,15 @@
 ---
 vendor: aws_bedrock
-title: Tyson Foods elevates customer search experience with an AI-powered conversational assistant
+title: Tyson Foods 借助 AI 驱动的对话式助手提升客户搜索体验
 original_title: Tyson Foods elevates customer search experience with an AI-powered conversational assistant
 url: https://aws.amazon.com/blogs/machine-learning/tyson-foods-elevates-customer-search-experience-with-an-ai-powered-conversational-assistant
 date: 2025-08-20
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 7816de43d471
+body_sha: 4d19a7d03c1a
 ---
 
 # Tyson Foods 借助 AI 驱动的对话式助手提升客户搜索体验
@@ -26,9 +26,9 @@ Tyson Foodservice 采用 B2B 模式运营，把产品卖给分销商而非直接
 
 本节介绍该解决方案的整体架构。工作流包含以下高层步骤：
 
-- 用户在 [https://www.tysonfoodservice.com/](https://www.tysonfoodservice.com/) 的搜索栏中进行搜索。查询字符串使用 Amazon Bedrock 和 [Amazon Titan Text Embeddings 模型](https://docs.aws.amazon.com/bedrock/latest/userguide/titan-embedding-models.html) 转换为 embedding。搜索应用在 [Amazon OpenSearch Serverless](https://aws.amazon.com/opensearch-service/features/serverless/) 中执行 k 近邻（k-NN）向量搜索以找到相关结果，并将这些结果返回给网站。搜索应用部署在 [Amazon Elastic Container Service](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html)（Amazon ECS）中，以 [AWS Fargate](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html) 作为容量提供程序，并通过受 [AWS WAF](https://aws.amazon.com/waf/) 保护的 [Application Load Balancer](https://aws.amazon.com/elasticloadbalancing/application-load-balancer/) 以 REST API 形式对外暴露。
-- 用户通过 AI 助手界面用自然语言提问。查询由 agent 节点使用 Amazon Bedrock 上的 [Anthropic 的 Claude 3.5 Sonnet](https://aws.amazon.com/bedrock/claude/) 处理。根据查询主题的不同，agent 可能会编排多个 agent 来向用户返回相关信息。该应用的部署架构与语义搜索组件类似，只是额外增加了 [Amazon Relational Database Service](https://aws.amazon.com/rds/)（Amazon RDS）数据库集群，用于持久化用户的高价值操作以便分析。
-- 产品、食谱、食材及其他相关数据以 JSON 格式从外部来源获取。这些数据使用 Amazon Bedrock 和 Amazon Titan Text Embeddings 模型处理，生成语义搜索 embedding，然后被摄取到 OpenSearch Serverless 中。摄取流程运行在另一个 ECS 集群中，同样以 Fargate 作为容量提供程序。
+1. 用户在 [https://www.tysonfoodservice.com/](https://www.tysonfoodservice.com/) 的搜索栏中进行搜索。查询字符串使用 Amazon Bedrock 和 [Amazon Titan Text Embeddings 模型](https://docs.aws.amazon.com/bedrock/latest/userguide/titan-embedding-models.html) 转换为 embedding。搜索应用在 [Amazon OpenSearch Serverless](https://aws.amazon.com/opensearch-service/features/serverless/) 中执行 k 近邻（k-NN）向量搜索以找到相关结果，并将这些结果返回给网站。搜索应用部署在 [Amazon Elastic Container Service](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html)（Amazon ECS）中，以 [AWS Fargate](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html) 作为容量提供程序，并通过受 [AWS WAF](https://aws.amazon.com/waf/) 保护的 [Application Load Balancer](https://aws.amazon.com/elasticloadbalancing/application-load-balancer/) 以 REST API 形式对外暴露。
+2. 用户通过 AI 助手界面用自然语言提问。查询由 agent 节点使用 Amazon Bedrock 上的 [Anthropic 的 Claude 3.5 Sonnet](https://aws.amazon.com/bedrock/claude/) 处理。根据查询主题的不同，agent 可能会编排多个 agent 来向用户返回相关信息。该应用的部署架构与语义搜索组件类似，只是额外增加了 [Amazon Relational Database Service](https://aws.amazon.com/rds/)（Amazon RDS）数据库集群，用于持久化用户的高价值操作以便分析。
+3. 产品、食谱、食材及其他相关数据以 JSON 格式从外部来源获取。这些数据使用 Amazon Bedrock 和 Amazon Titan Text Embeddings 模型处理，生成语义搜索 embedding，然后被摄取到 OpenSearch Serverless 中。摄取流程运行在另一个 ECS 集群中，同样以 Fargate 作为容量提供程序。
 
 下图展示了这一架构。
 
@@ -73,7 +73,7 @@ Follow these guidelines:
 12. Aim for a length of 15-20 words.
 13. Prioritize terms that potential buyers are most likely to use in specific
     search queries.
-    
+
 Example input:
 <title>Tyson® Heritage Valley™ IF Unbreaded 8 Piece Cut Chicken</title>
 <description>Order a variety of crispy, seasoned chicken cuts with 
@@ -142,7 +142,7 @@ Refrain from engaging in any conversation unrelated to tyson food search of
 products, recipes or distributors. If the user asks any unrelated questions the
 politely decline and mention your purpose. Do not provide and additional
 information or advice.
- 
+
 Your job is to stay factual and only provide relevant information from the
 current context or retrieved using the tools. Do not offer your own suggestions.
 Customers are looking for concrete information that is available in the Tyson

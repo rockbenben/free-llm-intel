@@ -1,15 +1,15 @@
 ---
 vendor: aws_bedrock
-title: Build an AI-powered recruitment assistant using Amazon Bedrock
+title: 使用 Amazon Bedrock 构建 AI 驱动的招聘助手
 original_title: Build an AI-powered recruitment assistant using Amazon Bedrock
 url: https://aws.amazon.com/blogs/machine-learning/build-an-ai-powered-recruitment-assistant-using-amazon-bedrock
 date: 2026-05-21
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 50fbccd33094
+body_sha: 68478d06f669
 ---
 
 # 使用 Amazon Bedrock 构建 AI 驱动的招聘助手
@@ -132,15 +132,15 @@ except json.JSONDecodeError:
 
 **以下步骤描述了招聘人员分析候选人时的请求流程：**
 
-- 招聘人员打开由 AWS Amplify 托管的 Web 应用，并通过 Amazon Cognito 完成身份验证。
-- 招聘人员创建包含角色要求、所需技能和经验水平的职位发布。
-- 招聘人员为该职位上传候选人简历（PDF、DOCX 或 TXT 格式）。
-- 前端向 Amazon API Gateway 的 /matches 端点发送 POST 请求。
-- API Gateway Cognito 授权方校验请求头中的 JWT token。
-- API Gateway 将已认证的请求路由到 AI 招聘 Lambda 函数。
-- Lambda 函数从 Amazon DynamoDB 获取职位发布，从 Amazon S3 获取候选人简历。该函数使用职位要求和简历内容调用 Amazon Bedrock Converse API。
-- Amazon Bedrock 分析每位候选人，计算匹配度分数，识别优势与顾虑，并生成个性化面试问题。
-- 结果存储在 Amazon DynamoDB 中，并在 Web 界面中返回给招聘人员。
+1. 招聘人员打开由 AWS Amplify 托管的 Web 应用，并通过 Amazon Cognito 完成身份验证。
+2. 招聘人员创建包含角色要求、所需技能和经验水平的职位发布。
+3. 招聘人员为该职位上传候选人简历（PDF、DOCX 或 TXT 格式）。
+4. 前端向 Amazon API Gateway 的 /matches 端点发送 POST 请求。
+5. API Gateway Cognito 授权方校验请求头中的 JWT token。
+6. API Gateway 将已认证的请求路由到 AI 招聘 Lambda 函数。
+7. Lambda 函数从 Amazon DynamoDB 获取职位发布，从 Amazon S3 获取候选人简历。该函数使用职位要求和简历内容调用 Amazon Bedrock Converse API。
+8. Amazon Bedrock 分析每位候选人，计算匹配度分数，识别优势与顾虑，并生成个性化面试问题。
+9. 结果存储在 Amazon DynamoDB 中，并在 Web 界面中返回给招聘人员。
 
 # 核心能力
 
@@ -179,23 +179,28 @@ except json.JSONDecodeError:
 
 控制台会跳转到 AWS CloudFormation，模板 URL 已预填到堆栈参数中。
 
-- 在 Stack name 中，输入部署名称（默认：AIRecruiterAssistantBlogSetup）。
-- 在 BedrockModelId 中，选择要使用的 Amazon Bedrock 模型（默认：Amazon Nova Pro）。
-- 检查堆栈配置。
-- 选择 **Create stack**。
-- 部署成功后，在 CloudFormation 堆栈的 **Outputs** 选项卡中记录以下值：
+1. 在 Stack name 中，输入部署名称（默认：AIRecruiterAssistantBlogSetup）。
+2. 在 BedrockModelId 中，选择要使用的 Amazon Bedrock 模型（默认：Amazon Nova Pro）。
+3. 检查堆栈配置。
+4. 选择 **Create stack**。
+5. 部署成功后，在 CloudFormation 堆栈的 **Outputs** 选项卡中记录以下值：
 
-- ApiGatewayUrl CognitoUserPoolId CognitoClientId AWSRegion AmplifyAppUrl AmplifyConsoleUrl
+- ApiGatewayUrl
+- CognitoUserPoolId
+- CognitoClientId
+- AWSRegion
+- AmplifyAppUrl
+- AmplifyConsoleUrl
 
 **部署前端应用**
 
-- 下载 [AIRecruitingAssistantFrontEndAmplifyDeployment.zip](https://aws-blogs-artifacts-public.s3.us-east-1.amazonaws.com/ML-18419/AIRecruitingAssistantFrontEndAmplifyDeployment.zip) 文件。
-- 导航到 **CloudFormation Outputs** 下的 AmplifyConsoleUrl。
-- 选择 ai-recruitment-system-frontend 应用。
-- 选择 **Deploy updates**。
-- 在 Method 中选择 **Drag and drop**。
-- 选择要上传的 .zip 文件。
-- 选择 **Save and deploy**。
+1. 下载 [AIRecruitingAssistantFrontEndAmplifyDeployment.zip](https://aws-blogs-artifacts-public.s3.us-east-1.amazonaws.com/ML-18419/AIRecruitingAssistantFrontEndAmplifyDeployment.zip) 文件。
+2. 导航到 **CloudFormation Outputs** 下的 AmplifyConsoleUrl。
+3. 选择 ai-recruitment-system-frontend 应用。
+4. 选择 **Deploy updates**。
+5. 在 Method 中选择 **Drag and drop**。
+6. 选择要上传的 .zip 文件。
+7. 选择 **Save and deploy**。
 
 # 测试解决方案
 
@@ -352,7 +357,7 @@ AI Recruiting Assistant 展示了 Amazon Bedrock 如何帮助减轻这项行政�
 
 本文中的示例代码以 MIT-0 许可证提供。详情请参阅 LICENSE 文件。
 
-***免责声明：**** 本内容仅供参考，不应被视为法律或合规建议。客户有责任对本文档中的信息以及任何 AWS 产品或服务的使用自行做出独立评估。*
+***免责声明：*** *本内容仅供参考，不应被视为法律或合规建议。客户有责任对本文档中的信息以及任何 AWS 产品或服务的使用自行做出独立评估。*
 
 # 资源
 
@@ -361,3 +366,6 @@ AI Recruiting Assistant 展示了 Amazon Bedrock 如何帮助减轻这项行政�
 - [研讨会：Strands Agents 入门](https://catalog.workshops.aws/workshops/33f099a6-45a2-47d7-9e3c-a23a6568821e/en-US)
 
 ## 关于作者
+
+- Puneeth Ranjan Komaragiri
+- Sanjay Shankaranarayanan

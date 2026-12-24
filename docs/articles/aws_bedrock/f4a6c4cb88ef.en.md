@@ -5,12 +5,11 @@ original_title: Monitor, compare, and improve models with generative AI online m
 url: https://aws.amazon.com/blogs/machine-learning/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in-sagemaker-ai-optimizer
 date: 2026-12-15
 lang: en
-captured: 2026-12-16
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 551016f73ca3
+body_sha: e00e8342f568
 ---
-
 
 # Monitor, compare, and improve models with generative AI online model monitoring in SageMaker AI optimizer
 
@@ -47,19 +46,19 @@ The assistant answers questions about a store’s policy, which has six sections
 
 Production runs the open-weight Qwen3-32B from Amazon SageMaker JumpStart on a SageMaker AI endpoint with an ml.g7.24xlarge instance. The goal in this post is to cut serving cost by replacing it with a model a quarter of its size that answers customers just as well. An offline test set can’t show how a candidate handles the questions customers actually ask. A *shadow variant* can. SageMaker sends every request to production and a copy to the shadow, and returns only production’s response, so the candidate answers real requests without any customer seeing its answers. Each variant gets its own monitoring configurations with the same evaluation criteria, so both models are judged the same way on the same requests. You can also add evaluators or raise pass scores on the shadow alone.
 
-![Architecture diagram. A SageMaker AI endpoint with Qwen3-32B production and Qwen3-8B shadow variants writes traces to a CloudWatch Logs group. Per-variant monitors read them, score them with an Amazon Bedrock judge, and write results back to the same log group. Through CloudWatch dataset integration, the SageMaker AI optimizer Monitoring page reads the log group, and you use the page from SageMaker AI optimizer. The monitors publish metrics to the AWS/SageMaker/OnlineEval namespace for an optional alarm and SNS notification, and run as the SageMaker Studio execution role.](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-1.png)
+[![Architecture diagram. A SageMaker AI endpoint with Qwen3-32B production and Qwen3-8B shadow variants writes traces to a CloudWatch Logs group. Per-variant monitors read them, score them with an Amazon Bedrock judge, and write results back to the same log group. Through CloudWatch dataset integration, the SageMaker AI optimizer Monitoring page reads the log group, and you use the page from SageMaker AI optimizer. The monitors publish metrics to the AWS/SageMaker/OnlineEval namespace for an optional alarm and SNS notification, and run as the SageMaker Studio execution role.](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-1.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-1.png)
 
 Figure 1: Online model monitoring for a SageMaker AI endpoint with a shadow variant
 
 Figure 1 shows the flow:
 
-- Customers’ questions reach the endpoint with the policy text in the user message. The faithfulness judge grades answers against that text.
-- For both variants, the SageMaker AI endpoint records each request and response as OpenTelemetry spans in its traces log group.
-- You ask SageMaker AI optimizer to set up monitoring. It registers the evaluation criteria in the AI Registry hub and creates monitoring configurations for each variant.
-- Every 5 minutes, each monitoring configuration (a *monitor*) reads its variant’s spans, using your SageMaker Studio execution role with the `AmazonSageMakerAIModelMonitoringAccess` managed policy attached.
-- A built-in judge on Amazon Bedrock scores each sampled trace.
-- The monitor writes its results to the endpoint’s traces log group as OpenTelemetry records. Each result records the endpoint, the variant, and the trace it scored. The monitor also publishes evaluation metrics to the `AWS/SageMaker/OnlineEval` namespace using CloudWatch embedded metric format (EMF), so you can alarm on them without querying the logs.
-- Through [CloudWatch dataset integration](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-send-telemetry.html#omni-send-telemetry-forwarding-to-the-dataset), the agent and the **Monitoring** page of SageMaker AI optimizer in SageMaker Studio read the log group, and you review the results there. If you want alerts, create a CloudWatch alarm on the evaluation metrics that notifies your team through Amazon Simple Notification Service (Amazon SNS).
+1. Customers’ questions reach the endpoint with the policy text in the user message. The faithfulness judge grades answers against that text.
+2. For both variants, the SageMaker AI endpoint records each request and response as OpenTelemetry spans in its traces log group.
+3. You ask SageMaker AI optimizer to set up monitoring. It registers the evaluation criteria in the AI Registry hub and creates monitoring configurations for each variant.
+4. Every 5 minutes, each monitoring configuration (a *monitor*) reads its variant’s spans, using your SageMaker Studio execution role with the `AmazonSageMakerAIModelMonitoringAccess` managed policy attached.
+5. A built-in judge on Amazon Bedrock scores each sampled trace.
+6. The monitor writes its results to the endpoint’s traces log group as OpenTelemetry records. Each result records the endpoint, the variant, and the trace it scored. The monitor also publishes evaluation metrics to the `AWS/SageMaker/OnlineEval` namespace using CloudWatch embedded metric format (EMF), so you can alarm on them without querying the logs.
+7. Through [CloudWatch dataset integration](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-send-telemetry.html#omni-send-telemetry-forwarding-to-the-dataset), the agent and the **Monitoring** page of SageMaker AI optimizer in SageMaker Studio read the log group, and you review the results there. If you want alerts, create a CloudWatch alarm on the evaluation metrics that notifies your team through Amazon Simple Notification Service (Amazon SNS).
 
 ## Prerequisites
 
@@ -84,7 +83,7 @@ The agent mapped the three concerns to three built-in judges and proposed separa
 
 Keep helpfulness at 5 or higher: I want to catch answers that are correct but passive, and I accept that a bare handoff to the support team fails. Run every 5 minutes and score every request.
 
-![SageMaker AI optimizer card asking to register three monitoring criteria at version 1.0.0, one per built-in judge: Faithfulness (0–4), Helpfulness (0–6), and Professional Style and Tone (0–4), each with what it checks. Sliders set the pass scores to 3, 5, and 3. A note says the built-in helpfulness judge uses a general rubric and offers a custom helpfulness judge. Buttons: Use a custom helpfulness judge, and Save and register 3 criteria.](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-2.png)
+[![SageMaker AI optimizer card asking to register three monitoring criteria at version 1.0.0, one per built-in judge: Faithfulness (0–4), Helpfulness (0–6), and Professional Style and Tone (0–4), each with what it checks. Sliders set the pass scores to 3, 5, and 3. A note says the built-in helpfulness judge uses a general rubric and offers a custom helpfulness judge. Buttons: Use a custom helpfulness judge, and Save and register 3 criteria.](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-2.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-2.png)
 
 Figure 2: The agent proposes evaluation criteria and a pass score for each judge before registering them
 
@@ -118,7 +117,7 @@ We asked:
 
 Show the production model’s pass rate for each bar in each 5-minute window between 23:45 and 00:00 UTC.
 
-![SageMaker AI optimizer card: production Qwen3-32B pass rate by window. Faithfulness 41, 41, and 40 of 45. Helpfulness 36, 16, and 35 of 45, flagged as a dip at 23:50. Tone 45 of 45 in every window.](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-3.png)
+[![SageMaker AI optimizer card: production Qwen3-32B pass rate by window. Faithfulness 41, 41, and 40 of 45. Helpfulness 36, 16, and 35 of 45, flagged as a dip at 23:50. Tone 45 of 45 in every window.](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-3.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-3.png)
 
 Figure 3: Helpfulness fell from 80% to 36% in the bug window while faithfulness and tone held
 
@@ -126,7 +125,7 @@ Figure 3 shows that each judge saw the bug differently. Tone held at 100 percent
 
 A pass rate says that something changed, not why. When we asked why helpfulness dropped, the agent found that nearly all of the 29 failed answers (27) were on questions the truncated policy didn’t cover, and most were handoffs to the support team. We then asked it to check whether the requests in each window carried all six policy sections:
 
-![SageMaker AI optimizer card: policy sections in production requests by window. In 23:45–23:50 and 23:55–00:00, 45 of 45 requests carried all six sections. In 23:50–23:55, 45 of 45 carried Return and Refund but 0 of 45 carried Shipping, Order Changes, Warranty, or Support Hours.](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-4.png)
+[![SageMaker AI optimizer card: policy sections in production requests by window. In 23:45–23:50 and 23:55–00:00, 45 of 45 requests carried all six sections. In 23:50–23:55, 45 of 45 carried Return and Refund but 0 of 45 carried Shipping, Order Changes, Warranty, or Support Hours.](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-4.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-4.png)
 
 Figure 4: The agent counts the policy sections in the captured requests and confirms the truncated policy
 
@@ -138,7 +137,7 @@ A pass rate catches nothing unless someone sees it drop. Online model monitoring
 
 Production’s results came from the same traffic the shadow received, so the comparison needed no extra test. For the two healthy windows, we asked which questions the shadow failed on faithfulness but production passed, and what the judge said:
 
-![SageMaker AI optimizer card: faithfulness failures where the shadow failed and production passed in the healthy windows. Four questions, each failed by the shadow in both windows with a score of 1, where production scored 3 or 4: a 20-day-old TV, a 3-hour-old order, a 14-month-old speaker, and an in-store return of an online order. A side-by-side view shows production correctly refusing the TV return and the shadow saying yes under the 30-day window.](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-5.png)
+[![SageMaker AI optimizer card: faithfulness failures where the shadow failed and production passed in the healthy windows. Four questions, each failed by the shadow in both windows with a score of 1, where production scored 3 or 4: a 20-day-old TV, a 3-hour-old order, a 14-month-old speaker, and an in-store return of an online order. A side-by-side view shows production correctly refusing the TV return and the shadow saying yes under the 30-day window.](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-5.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-5.png)
 
 Figure 5: The agent pairs the two models’ answers to the same requests, with the judge’s reasoning
 
@@ -154,7 +153,7 @@ The shadow for the limits wrong even with the full policy in front of it, so we 
 
 Put the shadow’s failed faithfulness traces from the two healthy windows into a dataset I can use to fine-tune Qwen3-8B.
 
-![SageMaker AI optimizer card: the shadow failed faithfulness on 14 traces in the two healthy windows, 7 questions each asked once per window. The agent proposes copying them into a new dataset named omm-support-assistant-flagged-traces, one line per trace with its prompt, the shadow’s response, and its scores, and shows the dataset as approved.](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-6.png)
+[![SageMaker AI optimizer card: the shadow failed faithfulness on 14 traces in the two healthy windows, 7 questions each asked once per window. The agent proposes copying them into a new dataset named omm-support-assistant-flagged-traces, one line per trace with its prompt, the shadow’s response, and its scores, and shows the dataset as approved.](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-6.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-6.png)
 
 Figure 6: The agent copies the shadow’s failed traces into a new dataset
 
@@ -166,7 +165,7 @@ Seven corrected examples aren’t enough to fine-tune on, so the agent used them
 
 The built-in judges score faithfulness, helpfulness, and tone well, but the shadow’s failure is also exactly checkable: a question about a 20-day-old TV has one right answer. To check whether fine-tuning fixes it, the agent wrote a scorer as an AWS Lambda function and registered it as a custom code evaluator, next to the built-in judges. It reads each answer’s verdict (yes, no, or not covered) and compares it with the test set’s reference answer. It also flags a “Yes” on a question whose right answer is no (a *no question*), a missing handoff on a question the policy doesn’t cover, and a hedged opening. Because it needs a reference answer, it scores the recorded answers to labeled test questions after the fact, not live traffic. To watch for this failure in production, you would write a custom LLM-as-a-judge prompt instead, which needs no reference. To measure fine-tuning against a labeled test set, a code evaluator is enough. Figure 7 shows the agent testing it:
 
-![SageMaker AI optimizer card: how the custom code evaluator grades nine cases, including real reference answers (pass), a Yes on a no question (flagged yes-on-no), a hedged opening (flagged), a guess on an uncovered question (flagged missed handoff), reasoning followed by a correct answer (pass), and an empty answer (no answer).](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-7.png)
+[![SageMaker AI optimizer card: how the custom code evaluator grades nine cases, including real reference answers (pass), a Yes on a no question (flagged yes-on-no), a hedged opening (flagged), a guess on an uncovered question (flagged missed handoff), reasoning followed by a correct answer (pass), and an empty answer (no answer).](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-7.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-7.png)
 
 Figure 7: The agent tests its code evaluator on real and constructed answers before using it
 
@@ -176,7 +175,7 @@ A judge catches problems no rule anticipates, such as invented policy or a curt 
 
 Base Qwen3-8B was still running as the shadow variant, so the monitors themselves could score it on the held-out questions. We sent all 234 through the endpoint, and the monitors judged both variants with the built-in judges. Afterwards, the agent ran the code evaluator on the shadow’s recorded answers against the test set’s references. The readout covers one 5-minute window, which held 224 of the shadow’s 234 answers:
 
-![SageMaker AI optimizer card: quality bars on the held-out questions. Faithfulness 86.3% for production (234 questions) and 66.5% for base Qwen3-8B (224 questions). Helpfulness 45.3% and 32.6%. Tone 99.6% and 98.7%. Code evaluator on the base model: correct handoff on 8 of 40 uncovered questions, and Yes on 14 of 98 no questions.](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-8.png)
+[![SageMaker AI optimizer card: quality bars on the held-out questions. Faithfulness 86.3% for production (234 questions) and 66.5% for base Qwen3-8B (224 questions). Helpfulness 45.3% and 32.6%. Tone 99.6% and 98.7%. Code evaluator on the base model: correct handoff on 8 of 40 uncovered questions, and Yes on 14 of 98 no questions.](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-8.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-8.png)
 
 Figure 8: The baseline on questions no model was trained on
 
@@ -190,7 +189,7 @@ We scored version 1 on the same held-out questions with the code evaluator. It f
 
 For version 2, we gave the agent a larger dataset we had generated earlier for the same policy (1,188 rows), and it added the seven corrected examples. Each answer in this dataset states the limit and the customer’s number before the verdict, such as “Electronics have a 15-day window, and you bought it 5 days ago, so you can return it.” No question in it overlaps the held-out set. The agent trained version 2 in about 13 minutes, deployed it as the shadow variant on an ml.g7.12xlarge instance (half the size of production’s), and scored it on the same held-out questions:
 
-![SageMaker AI optimizer card: quality bars and code evaluator results on the held-out questions. Faithfulness 84.6% for production, 66.5% for base Qwen3-8B, and 88.5% for version 2. Helpfulness 44.0%, 32.6%, and 43.6%. Tone 99.6%, 98.7%, and 100%. Verdict match 0.607 for base, 0.709 for version 1, and 0.833 for version 2. Yes on a no question 0.143, 0.029, and 0.0095.](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-9.png)
+[![SageMaker AI optimizer card: quality bars and code evaluator results on the held-out questions. Faithfulness 84.6% for production, 66.5% for base Qwen3-8B, and 88.5% for version 2. Helpfulness 44.0%, 32.6%, and 43.6%. Tone 99.6%, 98.7%, and 100%. Verdict match 0.607 for base, 0.709 for version 1, and 0.833 for version 2. Yes on a no question 0.143, 0.029, and 0.0095.](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-9.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-9.png)
 
 Figure 9: Quality checks for production, base Qwen3-8B (224 questions), and version 2 (234 questions), and code evaluator results for base, version 1, and version 2. The card labels versions 1 and 2 as round 1 and round 2, and the code evaluator as “verdict scorer”. Its yes-on-no rate counts answers that open with “Yes”
 
@@ -202,13 +201,13 @@ Version 2 still makes mistakes. Most of its remaining errors are wrong date and 
 
 The **Shadow tests** view of the Monitoring page compares the two variants on the same requests. Figure 10 shows it for version 2 against production on a later run of the same three-window test (135 requests). Because these questions include the seven training examples, judge accuracy by the preceding held-out results. On real traffic, this is the view you would watch.
 
-![SageMaker AI optimizer Monitoring page, Shadow tests view for omm-support-assistant, 21:30 to 21:50 UTC. Quality checks: faithfulness 93.3% for the fine-tuned shadow and 86.7% for production. Helpfulness 65.2% and 63.7%. Tone 100% for both. Where the models disagree: on faithfulness, the shadow was better on 15 requests, the same on 114, and worse on 6. On helpfulness, better on 12, the same on 113, and worse on 10. On tone, the same on all 135.](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-10.png)
+[![SageMaker AI optimizer Monitoring page, Shadow tests view for omm-support-assistant, 21:30 to 21:50 UTC. Quality checks: faithfulness 93.3% for the fine-tuned shadow and 86.7% for production. Helpfulness 65.2% and 63.7%. Tone 100% for both. Where the models disagree: on faithfulness, the shadow was better on 15 requests, the same on 114, and worse on 6. On helpfulness, better on 12, the same on 113, and worse on 10. On tone, the same on all 135.](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-10.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-10.png)
 
 Figure 10: Pass rates and per-request disagreements for the fine-tuned shadow and production
 
 Version 2 passed faithfulness on 93 percent of requests against 87 percent for production, and helpfulness on 65 percent against 64 percent. On faithfulness, it was better on 15 requests and worse on 6. In SageMaker AI optimizer, you can set latency and cost targets alongside quality criteria, so a candidate clears the bar only when it meets all three. The same view shows latency on the same requests (Figure 11). Version 2, on a smaller instance than production, answered in about 0.8–0.9 seconds at the median, against about 1.1 seconds for production.
 
-![SageMaker AI optimizer Monitoring page, Shadow tests view, operational metrics: latency at P50, P90, and P99 for production and the shadow on the same requests. At P50, production is about 1,090 ms and the shadow about 770 to 930 ms. At P90, production about 1,840 to 1,980 ms and the shadow about 1,100 to 1,250 ms. At P99, production about 2,140 to 2,400 ms and the shadow about 1,570 to 1,820 ms.](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-11.png)
+[![SageMaker AI optimizer Monitoring page, Shadow tests view, operational metrics: latency at P50, P90, and P99 for production and the shadow on the same requests. At P50, production is about 1,090 ms and the shadow about 770 to 930 ms. At P90, production about 1,840 to 1,980 ms and the shadow about 1,100 to 1,250 ms. At P99, production about 2,140 to 2,400 ms and the shadow about 1,570 to 1,820 ms.](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-11.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-11.png)
 
 Figure 11: Response time for the two variants on the same requests
 
@@ -238,3 +237,7 @@ With SageMaker AI optimizer, each step was a plain-language request. The agent t
 To get started, open the Optimizer application in Amazon SageMaker Studio, choose guided model customization, and ask it to turn on quality monitoring for your endpoint. To learn more, see [Generative AI model monitoring](https://docs.aws.amazon.com/sagemaker/latest/dg/genai-model-monitoring.html) in the Amazon SageMaker AI Developer Guide.
 
 ## About the authors
+
+- Suheel Farooq
+- Ayush Khatri
+- Kevin Daftary

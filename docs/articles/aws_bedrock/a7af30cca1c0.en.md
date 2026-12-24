@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Sentiment Analysis with Text and Audio Using AWS Generative AI Services: Approaches, Challenges, and Solutions
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/sentiment-analysis-with-text-and-audio-using-aws-generative-ai-services-approaches-challenges-and-solutions
 date: 2026-01-09
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 89392e8d0e08
+body_sha: f8816fa054b8
 ---
 
 # Sentiment Analysis with Text and Audio Using AWS Generative AI Services: Approaches, Challenges, and Solutions
@@ -22,7 +22,7 @@ Despite its strategic value, implementing comprehensive sentiment analysis solut
 This post, developed through a strategic scientific partnership between AWS and the Instituto de Ciência e Tecnologia Itaú (ICTi), P&D hub maintained by Itaú Unibanco, the largest private bank in Latin America, explores the technical aspects of sentiment analysis for both text and audio. We present experiments comparing multiple machine learning (ML) models and services, discuss the trade-offs and pitfalls of each approach, and highlight how AWS services can be orchestrated to build robust, end-to-end solutions. We also offer insights into potential future directions, including more advanced prompt engineering for large language models (LLMs) and expanding the scope of audio-based analysis to capture emotional cues that text data alone might miss. We explore audio-based sentiment analysis in two stages:
 
 - **Stage 1** – Transcribe audio into text and perform sentiment analysis using LLMs
-- **Stage 2 **– Analyze sentiment directly from the audio signal using audio models
+- **Stage 2** – Analyze sentiment directly from the audio signal using audio models
 
 ## Sentiment analysis in text
 
@@ -33,8 +33,8 @@ In this section, we discuss the method of transcribing audio into text and perfo
 This method presents the following challenges:
 
 - **Variety of data sources** – Textual interactions emerge from numerous channels—social networks, ecommerce platforms, chatbots, and helpdesk tickets—each with unique formats and constraints. For instance, social media text might contain hashtags, emojis, or character limits, whereas chat messages might include acronyms and domain-specific jargon. A robust text-processing pipeline must therefore include appropriate data cleaning and preprocessing steps to normalize these variations.
-- **Ambiguity of natural language **– Human language is often ambiguous and context-dependent. Sarcasm, irony, and figurative expressions complicate classification by superficial natural language processing (NLP) techniques. Although deep neural networks—such as BERT, RoBERTa, and Transformers-based architectures—have proven more adept at capturing nuanced semantics, it remains an ongoing challenge to fully account for creative or context-dependent language usage.
-- **Multilingual and dialect considerations **– Global enterprises like Itaú Unibanco encounter multiple languages and regional dialects, each requiring specialized models or additional training data. A sentiment model trained primarily on one language or dialect might fail when confronted with slang, colloquialisms, or distinctive grammatical structures from another.
+- **Ambiguity of natural language** – Human language is often ambiguous and context-dependent. Sarcasm, irony, and figurative expressions complicate classification by superficial natural language processing (NLP) techniques. Although deep neural networks—such as BERT, RoBERTa, and Transformers-based architectures—have proven more adept at capturing nuanced semantics, it remains an ongoing challenge to fully account for creative or context-dependent language usage.
+- **Multilingual and dialect considerations** – Global enterprises like Itaú Unibanco encounter multiple languages and regional dialects, each requiring specialized models or additional training data. A sentiment model trained primarily on one language or dialect might fail when confronted with slang, colloquialisms, or distinctive grammatical structures from another.
 
 ### Tested models and rationale
 
@@ -106,8 +106,10 @@ This method presents the following challenges:
 
 We used two distinct types of datasets, each focusing on different aspects of emotion in speech:
 
-- **Type 1** – A curated collection of short utterances recorded with different emotional intonations. Initially labeled by arousal (such as, happy, angry, disgusted), the data was then re-labeled by valence (positive, negative, neutral). Recordings labeled as “surprise” were removed because it can manifest as either positive or negative.  Sources include [CREMA-D](https://www.kaggle.com/datasets/ejlok1/cremad), [RAVDESS](https://www.kaggle.com/datasets/uwrfkaggler/ravdess-emotional-speech-audio), and [TESS](https://tspace.library.utoronto.ca/handle/1807/24487).
-- **Type 2** – Contains more varied sentences, each labeled as positive, negative, or neutral. The diversity and complexity of utterances make this dataset significantly more challenging.  Sources include the [Audio Speech Sentiment dataset](https://www.kaggle.com/datasets/imsparsh/audio-speech-sentiment) and [MELD](https://www.kaggle.com/datasets/zaber666/meld-dataset).
+- **Type 1** – A curated collection of short utterances recorded with different emotional intonations. Initially labeled by arousal (such as, happy, angry, disgusted), the data was then re-labeled by valence (positive, negative, neutral). Recordings labeled as “surprise” were removed because it can manifest as either positive or negative.
+    - Sources include [CREMA-D](https://www.kaggle.com/datasets/ejlok1/cremad), [RAVDESS](https://www.kaggle.com/datasets/uwrfkaggler/ravdess-emotional-speech-audio), and [TESS](https://tspace.library.utoronto.ca/handle/1807/24487).
+- **Type 2** – Contains more varied sentences, each labeled as positive, negative, or neutral. The diversity and complexity of utterances make this dataset significantly more challenging.
+    - Sources include the [Audio Speech Sentiment dataset](https://www.kaggle.com/datasets/imsparsh/audio-speech-sentiment) and [MELD](https://www.kaggle.com/datasets/zaber666/meld-dataset).
 
 ### Tested models and rationale
 
@@ -132,15 +134,15 @@ A representative architecture could involve Kinesis for audio ingestion, Lambda 
 
 Our evaluation considered classification accuracy on separate test splits for Type 1 and Type 2 datasets. In general, all three models achieved higher performance on Type 1 than on Type 2. The following table summarizes these results.
 
-| **Dataset Type** | **Sentiment** | **Wav2Vec ** | **Hubert** | **Whisper ** |  |  |  |  |  |  |  |  |  |
+| **Dataset Type** | **Sentiment** | **Wav2Vec** |  |  |  | **Hubert** |  |  |  | **Whisper** |  |  |  |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 |  |  | **Precision** | **Recall** | **F1** | **Accuracy** | **Precision** | **Recall** | **F1** | **Accuracy** | **Precision** | **Recall** | **F1** | **Accuracy** |
 | Type 1: Fixed Phrases | Negative | 0.85 | 0.82 | 0.83 | 0.78 | 0.94 | 0.83 | 0.88 | 0.84 | 0.98 | 0.89 | 0.93 | 0.91 |
-| Type 1: Fixed Phrases | Neutral | 0.57 | 0.95 | 0.72 | 0.61 | 0.98 | 0.75 | 0.8 | 0.96 | 0.87 |  |  |  |
-| Type 1: Fixed Phrases | Positive | 0.86 | 0.49 | 0.63 | 0.84 | 0.74 | 0.79 | 0.82 | 0.92 | 0.86 |  |  |  |
+| Type 1: Fixed Phrases | Neutral | 0.57 | 0.95 | 0.72 | 0.78 | 0.61 | 0.98 | 0.75 | 0.84 | 0.8 | 0.96 | 0.87 | 0.91 |
+| Type 1: Fixed Phrases | Positive | 0.86 | 0.49 | 0.63 | 0.78 | 0.84 | 0.74 | 0.79 | 0.84 | 0.82 | 0.92 | 0.86 | 0.91 |
 | Type 2: Variable Phrases | Negative | 0.55 | 0.39 | 0.46 | 0.54 | 0.56 | 0.37 | 0.42 | 0.55 | 0.6 | 0.46 | 0.52 | 0.58 |
-| Type 2: Variable Phrases | Neutral | 0.59 | 0.73 | 0.65 | 0.6 | 0.74 | 0.66 | 0.63 | 0.71 | 0.67 |  |  |  |
-| Type 2: Variable Phrases | Positive | 0.35 | 0.31 | 0.33 | 0.38 | 0.35 | 0.36 | 0.44 | 0.47 | 0.46 |  |  |  |
+| Type 2: Variable Phrases | Neutral | 0.59 | 0.73 | 0.65 | 0.54 | 0.6 | 0.74 | 0.66 | 0.55 | 0.63 | 0.71 | 0.67 | 0.58 |
+| Type 2: Variable Phrases | Positive | 0.35 | 0.31 | 0.33 | 0.54 | 0.38 | 0.35 | 0.36 | 0.55 | 0.44 | 0.47 | 0.46 | 0.58 |
 
 ### Analysis of findings
 
@@ -169,7 +171,9 @@ AWS provides an extensive suite of services that cover the end-to-end sentiment 
 - **Data ingestion** – Kinesis for real-time text and audio streaming
 - **Preprocessing** – Lambda and Amazon EMR for data cleansing, feature extraction, and transformations
 - **Transcription (Optional)** – Amazon Transcribe to convert audio to text if a combined text and audio approach is needed
-- **Sentiment classification** – AWS offers the following:  **Text** – Amazon Comprehend or FMs accessed through Amazon Bedrock and SageMaker AI **Audio** – Custom models (such as HuBERT, Wav2Vec, Whisper) trained in SageMaker AI
+- **Sentiment classification** – AWS offers the following:
+    - **Text** – Amazon Comprehend or FMs accessed through Amazon Bedrock and SageMaker AI
+    - **Audio** – Custom models (such as HuBERT, Wav2Vec, Whisper) trained in SageMaker AI
 - **Customer Engagement** – Amazon Connect for intelligent contact centers with potential for real-time sentiment feedback loops
 
 Ultimately, the choice between audio-based, text-based, or hybrid approaches depends on the use case and available data. Direct audio-based methods might capture emotional subtleties crucial in call center interactions—particularly during greetings or highly charged conversations—whereas text-based methods are often more straightforward to deploy at scale for chats, social media, and review-based analysis. By using AWS Cloud-based capabilities alongside rigorous ML methodologies, enterprises can tailor sentiment analysis solutions that balance accuracy, scalability, and cost-effectiveness. Future explorations might further integrate multimodal streams, advanced prompt engineering, and domain-specific fine-tuning, continuously refining our ability to interpret and act on the “voice of the customer.”

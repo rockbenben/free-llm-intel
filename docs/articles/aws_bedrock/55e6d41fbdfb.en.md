@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Build an AI-powered website assistant with Amazon Bedrock
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/build-an-ai-powered-website-assistant-with-amazon-bedrock
 date: 2025-12-29
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 7a919b86ece6
+body_sha: 793050aaaa5b
 ---
 
 # Build an AI-powered website assistant with Amazon Bedrock
@@ -26,7 +26,7 @@ This post demonstrates how to solve this challenge by building an AI-powered web
 The solution uses Retrieval-Augmented Generation (RAG) to retrieve relevant information from a knowledge base and return it to the user based on their access. It consists of the following key components:
 
 - Amazon Bedrock Knowledge Bases – Content from the company’s website is crawled and stored in the knowledge base. Documents from an [Amazon Simple Storage Service](https://aws.amazon.com/s3) (Amazon S3) bucket, including manuals and troubleshooting guides, are also indexed and stored in the knowledge base. With Amazon Bedrock Knowledge Bases, you can configure multiple data sources and use the filter configurations to differentiate between internal and external information. This helps protect internal data through advanced security controls.
-- **Amazon Bedrock managed LLMs – **A large language model (LLM) from Amazon Bedrock generates AI-powered responses to user questions.
+- **Amazon Bedrock managed LLMs –** A large language model (LLM) from Amazon Bedrock generates AI-powered responses to user questions.
 - **Scalable serverless architecture** **–** The solution uses [Amazon Elastic Container Service](https://aws.amazon.com/ecs/) (Amazon ECS) to host the UI, and an [AWS Lambda](https://aws.amazon.com/lambda/) function to handle the user requests.
 - **Automated CI/CD deployment** – The solution uses the [AWS Cloud Development Kit](https://aws.amazon.com/cdk/) (AWS CDK) to handle continuous integration and delivery (CI/CD) deployment.
 
@@ -36,10 +36,10 @@ The following diagram illustrates the architecture of this solution.
 
 The workflow consists of the following steps:
 
-- Amazon Bedrock Knowledge Bases processes documents uploaded to Amazon S3 by chunking them and generating embeddings. Additionally, the Amazon Bedrock web crawler accesses selected websites to extract and ingest their contents.
-- The web application runs as an ECS application. Internal and external users use browsers to access the application through [Elastic Load Balancing](https://aws.amazon.com/elasticloadbalancing/) (ELB). Users log in to the application using their login credentials registered in an [Amazon Cognito](https://aws.amazon.com/cognito/) user pool.
-- When a user submits a question, the application invokes a Lambda function, which uses the Amazon Bedrock APIs to retrieve the relevant information from the knowledge base. It also supplies the relevant data source IDs to Amazon Bedrock based on user type (external or internal) so the knowledge base retrieves only the information available to that user type.
-- The Lambda function then invokes the [Amazon Nova Lite](https://aws.amazon.com/ai/generative-ai/nova/) LLM to generate responses. The LLM augments the information from the knowledge base to generate a response to the user query, which is returned from the Lambda function and displayed to the user.
+1. Amazon Bedrock Knowledge Bases processes documents uploaded to Amazon S3 by chunking them and generating embeddings. Additionally, the Amazon Bedrock web crawler accesses selected websites to extract and ingest their contents.
+2. The web application runs as an ECS application. Internal and external users use browsers to access the application through [Elastic Load Balancing](https://aws.amazon.com/elasticloadbalancing/) (ELB). Users log in to the application using their login credentials registered in an [Amazon Cognito](https://aws.amazon.com/cognito/) user pool.
+3. When a user submits a question, the application invokes a Lambda function, which uses the Amazon Bedrock APIs to retrieve the relevant information from the knowledge base. It also supplies the relevant data source IDs to Amazon Bedrock based on user type (external or internal) so the knowledge base retrieves only the information available to that user type.
+4. The Lambda function then invokes the [Amazon Nova Lite](https://aws.amazon.com/ai/generative-ai/nova/) LLM to generate responses. The LLM augments the information from the knowledge base to generate a response to the user query, which is returned from the Lambda function and displayed to the user.
 
 In the following sections, we demonstrate how to crawl and configure the external website as a knowledge base, and also upload internal documentation.
 
@@ -55,42 +55,42 @@ You must have the following in place to deploy the solution in this post:
 
 The first step is to build a knowledge base to ingest data from a website and operational documents from an S3 bucket. Complete the following steps to create your knowledge base:
 
-- On the Amazon Bedrock console, choose **Knowledge Bases** under **Builder tools** in the navigation pane.
-- On the **Create** dropdown menu, choose **Knowledge Base with vector store**.
+1. On the Amazon Bedrock console, choose **Knowledge Bases** under **Builder tools** in the navigation pane.
+2. On the **Create** dropdown menu, choose **Knowledge Base with vector store**.
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/12/16/image-2-8.png)
 
-- For **Knowledge Base name**, enter a name.
-- For **Choose a data source**, select **Web Crawler**.
-- Choose **Next**.
+3. For **Knowledge Base name**, enter a name.
+4. For **Choose a data source**, select **Web Crawler**.
+5. Choose **Next**.
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/12/16/image-3-8.png)
 
-- For **Data source name**, enter a name for your data source.
-- For **Source URLs**, enter the target website HTML page to crawl. For example, we use `https://docs.aws.amazon.com/AmazonS3/latest/userguide/GetStartedWithS3.html`.
-- For **Website domain range**, select **Default** as the crawling scope. You can also configure it to host only domains or subdomains if you want to restrict the crawling to a specific domain or subdomain.
-- For **URL regex filter**, you can configure the URL patterns to include or exclude specific URLs. For this example, we leave this setting blank.
+6. For **Data source name**, enter a name for your data source.
+7. For **Source URLs**, enter the target website HTML page to crawl. For example, we use `https://docs.aws.amazon.com/AmazonS3/latest/userguide/GetStartedWithS3.html`.
+8. For **Website domain range**, select **Default** as the crawling scope. You can also configure it to host only domains or subdomains if you want to restrict the crawling to a specific domain or subdomain.
+9. For **URL regex filter**, you can configure the URL patterns to include or exclude specific URLs. For this example, we leave this setting blank.
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/12/16/image-4-8.png)
 
-- For **Chunking strategy**, you can configure the content parsing options to customize the data chunking strategy. For this example, we leave it as **Default chunking**.
-- Choose **Next**.
+10. For **Chunking strategy**, you can configure the content parsing options to customize the data chunking strategy. For this example, we leave it as **Default chunking**.
+11. Choose **Next**.
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/12/16/image-5-7.png)
 
-- Choose the Amazon Titan Text Embeddings V2 model, then choose **Apply**.
+12. Choose the Amazon Titan Text Embeddings V2 model, then choose **Apply**.
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/12/16/image-6-6.png)
 
-- For **Vector store type**, select **Amazon OpenSearch Serverless**, then choose **Next**.
+13. For **Vector store type**, select **Amazon OpenSearch Serverless**, then choose **Next**.
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/12/16/image-7-6.png)
 
-- Review the configurations and choose **Create Knowledge Base***. *
+14. Review the configurations and choose **Create Knowledge Base***.*
 
 You have now created a knowledge base with the data source configured as the website link you provided.
 
-- On the knowledge base details page, select your new data source and choose **Sync** to crawl the website and ingest the data.
+15. On the knowledge base details page, select your new data source and choose **Sync** to crawl the website and ingest the data.
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/12/16/image-8-5.png)
 
@@ -98,16 +98,16 @@ You have now created a knowledge base with the data source configured as the web
 
 Complete the following steps to configure documents from your S3 bucket as an internal data source:
 
-- On the knowledge base details page, choose **Add** in the **Data source** section.
+1. On the knowledge base details page, choose **Add** in the **Data source** section.
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/12/16/image-9-5.png)
 
-- Specify the data source as Amazon S3.
-- Choose your S3 bucket.
-- Leave the parsing strategy as the default setting.
-- Choose **Next**.
-- Review the configurations and choose **Add data source**.
-- In the **Data source** section of the knowledge base details page, select your new data source and choose **Sync** to index the data from the documents in the S3 bucket.
+2. Specify the data source as Amazon S3.
+3. Choose your S3 bucket.
+4. Leave the parsing strategy as the default setting.
+5. Choose **Next**.
+6. Review the configurations and choose **Add data source**.
+7. In the **Data source** section of the knowledge base details page, select your new data source and choose **Sync** to index the data from the documents in the S3 bucket.
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/12/16/image-10-7.png)
 
@@ -119,13 +119,13 @@ For this example, we upload a document in the new S3 bucket data source. The fol
 
 Complete the following steps to upload the document:
 
-- On the Amazon S3 console, choose **Buckets** in the navigation pane.
-- Select the bucket you created and choose **Upload** to upload the document.
+1. On the Amazon S3 console, choose **Buckets** in the navigation pane.
+2. Select the bucket you created and choose **Upload** to upload the document.
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/12/16/image-12-5.png)
 
-- On the Amazon Bedrock console, go to the knowledge base you created.
-- Choose the internal data source you created and choose **Sync** to sync the uploaded document with the vector store.
+3. On the Amazon Bedrock console, go to the knowledge base you created.
+4. Choose the internal data source you created and choose **Sync** to sync the uploaded document with the vector store.
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/12/16/image-13-4.png)
 
@@ -135,12 +135,12 @@ Note the knowledge base ID and the data source IDs for the external and internal
 
 To deploy the solution infrastructure using the AWS CDK, complete the following steps:
 
-- Download the code from [code repository](https://github.com/aws-samples/sample-aipowered-web-using-amazon-bedrock).
-- Go to the iac directory inside the downloaded project:
+1. Download the code from [code repository](https://github.com/aws-samples/sample-aipowered-web-using-amazon-bedrock).
+2. Go to the iac directory inside the downloaded project:
 
 `cd ./customer-support-ai/iac`
 
-- Open the parameters.json file and update the knowledge base and data source IDs with the values captured in the previous section:
+3. Open the parameters.json file and update the knowledge base and data source IDs with the values captured in the previous section:
 
 ```
 "external_source_id": "Set this to value from Amazon Bedrock Knowledge Base datasource",
@@ -148,13 +148,13 @@ To deploy the solution infrastructure using the AWS CDK, complete the following 
 "knowledge_base_id": "Set this to value from Amazon Bedrock Knowledge Base",
 ```
 
-- Follow the deployment instructions defined in the customer-support-ai/README.md file to set up the solution infrastructure.
+4. Follow the deployment instructions defined in the customer-support-ai/README.md file to set up the solution infrastructure.
 
 When the deployment is complete, you can find the [Application Load Balancer](https://aws.amazon.com/elasticloadbalancing/application-load-balancer/) (ALB) URL and demo user details in the script execution output.
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/12/16/image-14-5.png)
 
-You can also open the Amazon EC2 console and choose **Load Balancers **in the navigation pane to view the ALB.
+You can also open the Amazon EC2 console and choose **Load Balancers** in the navigation pane to view the ALB.
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/12/16/image-15-4.png)
 
@@ -186,14 +186,16 @@ Log out and log in again as an internal user, and ask the same queries. The inte
 
 If you decide to stop using this solution, complete the following steps to remove its associated resources:
 
-- Go to the iac directory inside the project code and run the following command from terminal:  To run a cleanup script, use the following command:  `cd iac ./cleanup.sh`  To perform this operation manually, use the following command:  `cd iac cdk destroy --all`
-- On the Amazon Bedrock console, choose **Knowledge Bases** under **Builder tools** in the navigation pane.
-- Choose the knowledge base you created, then choose **Delete**.
-- Enter delete and choose **Delete** to confirm.
+1. Go to the iac directory inside the project code and run the following command from terminal:
+    - To run a cleanup script, use the following command:  `cd iac ./cleanup.sh`
+    - To perform this operation manually, use the following command:  `cd iac cdk destroy --all`
+2. On the Amazon Bedrock console, choose **Knowledge Bases** under **Builder tools** in the navigation pane.
+3. Choose the knowledge base you created, then choose **Delete**.
+4. Enter delete and choose **Delete** to confirm.
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/12/16/image-21-6.png)
-- On the OpenSearch Service console, choose **Collections **under **Serverless** in the navigation pane.
-- Choose the collection created during infrastructure provisioning, then choose **Delete**.
-- Enter confirm and choose **Delete** to confirm.
+5. On the OpenSearch Service console, choose **Collections** under **Serverless** in the navigation pane.
+6. Choose the collection created during infrastructure provisioning, then choose **Delete**.
+7. Enter confirm and choose **Delete** to confirm.
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/12/16/image-22-4.png)
 
 ## Conclusion

@@ -5,11 +5,11 @@ original_title: Run NVIDIA Nemotron and OpenAI GPT OSS models on Amazon Bedrock 
 url: https://aws.amazon.com/blogs/machine-learning/run-nvidia-nemotron-and-openai-gpt-oss-models-on-amazon-bedrock-in-aws-govcloud-us
 date: 2026-07-01
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: d33f5d757131
+body_sha: cd8e67560de2
 ---
 
 # 在 AWS GovCloud (US) 的 Amazon Bedrock 上运行 NVIDIA Nemotron 与 OpenAI GPT OSS 模型
@@ -89,12 +89,12 @@ Amazon Bedrock 提供多种[服务层级](https://docs.aws.amazon.com/bedrock/la
 
 ### 控制台 Playground
 
-- 在你的 AWS GovCloud (US) 账户中，打开 [Amazon Bedrock 控制台](https://console.amazonaws-us-gov.com/bedrock/)。
-- 在左侧菜单的 **Test** 分组下选择 **Playground**。
-- 选择 **Select model**。
-- 在类别列表中选择提供商（**NVIDIA** 或 **OpenAI**），然后选择模型（例如 **NVIDIA Nemotron 3 Super** 或 **120B gpt-oss-120b**）。
-- 选择 **Apply** 以加载模型。
-- 输入一个 prompt 来测试模型。
+1. 在你的 AWS GovCloud (US) 账户中，打开 [Amazon Bedrock 控制台](https://console.amazonaws-us-gov.com/bedrock/)。
+2. 在左侧菜单的 **Test** 分组下选择 **Playground**。
+3. 选择 **Select model**。
+4. 在类别列表中选择提供商（**NVIDIA** 或 **OpenAI**），然后选择模型（例如 **NVIDIA Nemotron 3 Super** 或 **120B gpt-oss-120b**）。
+5. 选择 **Apply** 以加载模型。
+6. 输入一个 prompt 来测试模型。
 
 ### 使用 bedrock-mantle 端点（推荐）
 
@@ -436,3 +436,7 @@ OpenAI GPT OSS 与 NVIDIA Nemotron 模型现已在 AWS GovCloud (US) 的 Amazon 
 - [Amazon Bedrock API keys](https://docs.aws.amazon.com/bedrock/latest/userguide/api-keys.html)
 
 ## 关于作者
+
+- Zohreh Norouzi
+- Saurabh Trikande
+- Heather Crawford

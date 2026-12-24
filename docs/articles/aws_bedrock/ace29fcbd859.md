@@ -5,14 +5,12 @@ original_title: Four Amazon Bedrock inference choices that affect cost
 url: https://aws.amazon.com/blogs/machine-learning/four-amazon-bedrock-inference-choices-that-affect-cost
 date: 2026-11-12
 lang: zh
-captured: 2026-11-14
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 1fb4d7fbdd8f
+body_sha: 0b709e42fae7
 ---
-
-## [人工智能](https://aws.amazon.com/blogs/machine-learning/)
 
 # 影响成本的四个 Amazon Bedrock 推理选项
 
@@ -160,3 +158,6 @@ effort 要放在 `output_config` 里，别塞进 `thinking`。每次换模型都
 - 相关示例与文章：[调用 Bedrock 模型做代码生成](https://github.com/aws-samples/amazon-bedrock-samples/blob/main/genai-use-cases/text-generation/how_to_work_with_code_generation_w_bedrock.ipynb) 和 [在 Amazon Bedrock 上用 Grok 4.7 构建长程 agent](https://aws.amazon.com/blogs/machine-learning/build-long-horizon-agents-with-grok-4-7-on-amazon-bedrock/)。
 
 ## 关于作者
+
+- Sai Pavan Kasani
+- Aswath Ram Srinivasan

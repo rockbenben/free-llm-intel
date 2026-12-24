@@ -5,26 +5,29 @@ original_title: ToyBlocks: A controlled world for robot learning and evaluation
 url: https://huggingface.co/blog/allenai/toyblocks
 date: 2026-11-06
 lang: en
-captured: 2026-11-07
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 2c9a9c9ade85
+body_sha: 128b78007743
 ---
 
-# ToyBlocks: A controlled world for robot learning and evaluation
+📄 [Tech Report](https://allenai.org/papers/toyblocks) | 💻 [Code](https://allenai.github.io/ToyBlocks/) | 📊 [Data](https://huggingface.co/datasets/allenai/toyblocks-v2-1M-data) | 🤖 [Models](https://huggingface.co/collections/allenai/toyblocks) | 📖 [Documentation](https://allenai.github.io/ToyBlocks/docs/user_guide/index.html)
 
-Enterprise  Article
+***Update 12/16:*** *Detailed tech report, Isaac 6, RL skills, 1M trajectories, and retrained models for ToyBlocks*
 
-Published November 6, 2026
+Today we’re releasing ToyBlocks v2. The release includes a detailed report on the framework and experimental insights, integration of RL skills, an upgrade to Isaac 6, new training datasets, and retrained Molmo and ManiFlow models.
 
+ToyBlocks is now fully compatible with Isaac 6.1 and IsaacLab 3.
 
+The released data generator can now combine motion planning skills with skills trained via reinforcement learning (RL), such as rotating, flipping, or aligning blocks.
 
+The new datasets include demonstrations of RL skills, additional tasks, and faster free-space motion.
 
+The [technical report](https://allenai.org/papers/toyblocks) provides a detailed description of the framework, datasets, and experiments. We encourage you to explore the code, datasets, and models on the [ToyBlocks project page](https://allenai.github.io/ToyBlocks/).
 
+The [public dataset metadata](https://huggingface.co/datasets/allenai/toyblocks-v2-1M-data) lists ODC-BY as the dataset license.
 
-
-
-💻 [Code](https://github.com/allenai/ToyBlocks) | 📊 [Data](https://huggingface.co/datasets/allenai/toyblocks-data) | 🤖 [Models](https://huggingface.co/collections/allenai/toyblocks) | 📖 [Documentation](https://allenai.github.io/ToyBlocks/docs/user_guide/index.html)
+*Original post follows (November 6, 2026); later roadmap statements should be read in light of the update above.*
 
 [![ToyBlocks isometric robot illustration](https://www.datocms-assets.com/64837/1793826687-david-thumbnail-download-1.jpg)](https://www.datocms-assets.com/64837/1793826687-david-thumbnail-download-1.jpg)
 
@@ -33,6 +36,8 @@ Robots are learning to fold laundry, sort parts, and handle unfamiliar objects. 
 To study a complex system, scientists often begin with a small, controlled environment, such as a petri dish or terrarium, where they can vary conditions and observe the effects. Robotics needs environments that make this kind of investigation possible—researchers should be able to change the training data or model design, repeat a test, and trace the cause of a failure.
 
 Today we're introducing a framework for creating these environments; we call them FoundationWorlds. Each pairs a controlled, simulated world targeted at studying robotics in a specific environment with tools for automatically generating tasks and training demonstrations, as well as metrics for measuring a robot's behavior over time. Together, they provide a setting for studying questions such as how models improve as more training data becomes available, and how to best combine high-level reasoning with precise physical control.
+
+[Watch video](https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/I5wKPS4omZ9Flg3BUDUAw.mp4)
 
 Our first foundation world is [ToyBlocks](https://github.com/allenai/ToyBlocks): an open simulation framework built around a robot arm and blocks on a tabletop. The setting is deliberately simple, but the robot must still reason about how the blocks interact and how to arrange them while pushing, flipping, and stacking.
 
@@ -48,7 +53,7 @@ As a FoundationWorld, ToyBlocks is designed around four requirements: (1) realis
 
 Open-ended domains require modeling a wide range of objects and interactions, making it infeasible to fulfill all these requirements. ToyBlocks’ narrow scope, on the other hand, makes it possible to fulfill them all.
 
-Within ToyBlocks' smaller setting, researchers can work toward investigating how a robot can learn to perform any reasonable task while being confident that the simulated arm and blocks behave very similarly to their physical counterparts.
+Within ToyBlocks' smaller setting, researchers can work toward investigating how a robot can learn to perform any reasonable task while testing how closely the simulated arm and blocks match physical counterparts.
 
 [![Physical robot gripper above wooden blocks in the ToyBlocks setup](https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/ov2i4rZoAkJw4z9FBaGfm.jpeg)](https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/ov2i4rZoAkJw4z9FBaGfm.jpeg)
 
@@ -64,13 +69,19 @@ ToyBlocks uses reinforcement learning (RL) and motion planning, which computes h
 
 To generate demonstration data, a task-and-motion planner (TAMP) automatically selects and sequences the skills needed to solve a task and plans the robot’s movements between them. Running each plan in simulation produces a dataset of recorded demonstrations along with labels describing which task or skill the robot performs. ToyBlocks scales data generation through generating and executing hundreds of such plans in parallel on a single graphics processing unit (GPU), reaching up to 24 times real-time performance.
 
+[Watch video](https://www.datocms-assets.com/64837/1793909477-vecgen_pipeline_animation_ai2_v21-1.mp4)
+
 Acting from sensor observations adds a perception problem: a model has to estimate a block’s pose – its position and orientation – which the simulator could supply directly. To reflect real-world conditions, ToyBlocks trains models that map raw sensor observations to actions.
+
+[Watch video](https://www.datocms-assets.com/64837/1793909477-rf_flips2_rot1_unstack2_78s_nocaption_v2.mp4)
 
 *Execution of Molmo 2 (a high-level model) and ManiFlow (a low-level model) trained in ToyBlocks. Molmo 2 selects skills such as rotation and flipping, indicating the relevant block via a pointing interface, while ManiFlow controls the simulated arm to execute the commanded skills.*
 
 ToyBlocks' controllable data generator lets users create training mixtures that emphasize particular skills or fill gaps in existing datasets. Researchers can study how much data a model needs and which experiences help it generalize to unseen tasks. For example, they could test whether adding rotation and pick-and-place demonstrations improves flipping, or vary the balance of examples inside and outside a defined workspace region—evaluating their choices on tasks kept out of training. Importantly, evaluation of trained models generates metrics beyond success rates; it provides information such as execution speeds, forces exerted on objects, and task progress measured via the same specifications used by the planning module.
 
 A webpage interface lets users connect Claude – or another frontier model – and use natural language to instruct the robot or try tasks, offering a way to explore how a model plans and acts without needing robotics expertise.
+
+[Watch video](https://www.datocms-assets.com/64837/1793812861-toyblocks-ui-arm-4x-camera-10s.mp4)
 
 ## Research building on ToyBlocks
 
@@ -83,6 +94,8 @@ Low-level action models, such as vision-language-action models (VLAs), map langu
 The premise of VLAs is that, by pretraining on large-scale datasets, they can rapidly generalize to different scenarios or a specific workspace. However, evidence on how well these action models generalize remains conflicting. Some studies report that these action models are brittle to changes in inputs, such as different object layouts and lighting, whereas others show that VLAs generalize well. We argue that these studies often rely on real-world datasets with limited flexibility in spatial variations. ToyBlocks enables us to test how well action models generalize in a simple, easily reproducible setting with meaningful task-space diversity.
 
 We design generalization tests that vary the skill sequences needed to complete an instruction, the letters or colors on the blocks, and the number of blocks in a scene. A stacking study can withhold four-block stacks from training, then test whether a model can combine familiar movements to build them. Workspace studies distinguish performance at new positions within a training region from performance beyond its boundaries, where the model has to extrapolate. We illustrate the study setup and findings below.
+
+[Watch video](https://www.datocms-assets.com/64837/1793855626-generalization_concept.mp4)
 
 *We consider four tasks: Stack, Unstack, Flip, and Rotate. For these tasks, we study interpolation (new configurations within the training range) and extrapolation (configurations beyond that range). For example, we evaluate generalization by training on scenarios where objects spawn only in the left region (green) and testing on the right region (orange), or by training on stack heights of 2 and 5 blocks and testing on heights 3 and 4.*
 
@@ -103,6 +116,8 @@ We evaluate hierarchical models with explicit high-level planning and low-level 
 ### High-level reasoning: agentic systems
 
 Our experiments with agentic systems test how frontier models plan and act through tool calls. We study three settings using Claude Opus 5.5. In the search-and-spell setting, we expose ToyBlocks skills through the [Model Context Protocol (MCP)](https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro), a standard for connecting AI applications to tools. The agent sees the scene through camera images, calls skills such as pick, flip, or rotate by pointing at a pixel, and decides when to search, build, or declare the task complete or impossible. The same MCP tools can execute either the scripted skills that generate ToyBlocks demonstrations (motion-planned pick and place, plus RL-based rotate and flip) or learned ManiFlow skills. ToyBlocks includes the framework behind these experiments, which also powers the natural-language web interface described earlier.
+
+[Watch video](https://www.datocms-assets.com/64837/1793855626-edited-short.mp4)
 
 *A frontier model (Claude Fable 5.1) controls a robot in a ToyBlocks world to search for and stack blocks into a tower spelling “Ai2.” During the episode, the agent muses, “I need to figure out whether pick-and-place naturally straightens orientation or if I need to correct it manually… I have 63 calls left, plenty to run a controlled test” (0:06). The agent later hypothesizes: “…maybe the gripper’s yaw is radial—pointing from the robot base toward the block” (0:15) and eventually confirms this hypothesis (0:26) before constructing the three-block tower, but the ‘A’ is sideways (1:11). Surprisingly, current frontier models often make similar perceptual errors (see the next figure), despite their impressive planning, spatial reasoning, and search capabilities.*
 
@@ -136,11 +151,13 @@ Sim-to-real evaluations test policies trained in simulation on physical robots p
 
 We test whether the models trained entirely on ToyBlocks simulation datasets can be deployed in the real world zero-shot, without training on real-world examples. We evaluate ManiFlow and each low-level skill (pick, place, flip, and rotate) individually. We test whether the hierarchical system (Molmo 2 + ManiFlow) can complete long-horizon three-block spelling tasks requiring sequences of these actions. Real-world experiments use a Franka FR3 arm with a Robotiq gripper across thirty scene configurations. Each scene contains 4–10 blocks seen during training. An episode is successful only if the relevant blocks are moved to target poses without collisions. If the operator intervenes to stop the robot due to an unsafe motion during an episode, it is marked as a failure.
 
-ManiFlow’s atomic-skill success rates were similar in simulation and the real world (80.0% and 81.1%). The hierarchical Molmo 2 + ManiFlow system succeeded in 55.5% of simulated episodes (111/200) and 50.0% of real-world episodes (15/30); further trials are needed to establish statistical confidence across tasks.
+ManiFlow’s atomic-skill success rates were similar in simulation and the real world (80.0% and 81.1%). The hierarchical Molmo 2 + ManiFlow system succeeded in 55.5% of simulated episodes (111/200) and 50.0% of real-world episodes (15/30); further trials are needed to establish statistical confidence across tasks. These zero-shot results concern the specified block tasks, not general robotic safety or unattended real-world operation.
 
 [![Simulation and real-world success rates](https://www.datocms-assets.com/64837/1793919269-toyblocks-visual-12a-30-trials.png)](https://www.datocms-assets.com/64837/1793919269-toyblocks-visual-12a-30-trials.png)
 
 *Success rates of the ManiFlow low-level model and the hierarchical Molmo 2–ManiFlow system in simulation and the real world. For ManiFlow, the total count represents individual skill executions (pick, place, flip, and rotate), whereas for Molmo 2–ManiFlow, it represents block-spelling task episodes. The Molmo 2–ManiFlow evaluations use the easiest scene configuration defined in the simulation evaluation, with block characters visible and upright.*
+
+[Watch video](https://www.datocms-assets.com/64837/1793922103-real_vs_sim.mp4)
 
 *Side-by-side real-world and simulated block-stacking executions using the same high-level planner. Pink rings mark the planner’s target point for each skill. The scenes use different block labels, and simulation playback is retimed to align grasps and releases with the real robot.*
 
@@ -160,38 +177,12 @@ Our initial data release is a proof point with 85,336 long-horizon demonstration
 
 Other directions for ToyBlocks include bimanual (two-arm) manipulation and dexterous robot hands, equipped with force and touch sensors for studying motion and tasks that involve frequent physical contact. We're also exploring play with unstructured piles of blocks as a way to collect data and study how new behaviors and tasks might emerge through interaction.
 
+[Watch video](https://www.datocms-assets.com/64837/1793855626-block_pile_isolate_stack.mp4)
+
 *Future direction: RL-based pile manipulation.*
+
+[Watch video](https://www.datocms-assets.com/64837/1793855626-img_5063-mov.mov)
 
 *Future direction: bimanual block manipulation.*
 
 With ToyBlocks, we want to advance the science of robot learning toward a future where robots can reliably apply what they've learned to unfamiliar tasks and environments. We encourage the research community to explore ToyBlocks for their own investigations and even as a basis to build their own FoundationWorlds.
-
-
-
-
-
-
-
-
-
-
-
-
-
-### Community
-
-![](https://huggingface.co/avatars/26fa040c7f334785b26ae42de24ab4dc.svg)
-
-Entmarch
-
-about 10 hours ago
-
-I love the concept, id like to see practical applications how can we encorporate AI into PLCs and OBD systems retrofit extant applications niche revenue
-
-![](https://huggingface.co/avatars/ab7fc92bae0354165d3f9890ac7f5b0b.svg)
-
-wookute221
-
-about 7 hours ago
-
-selona I love the concept, id like to see practical applications how can we encorporate AI into PLCs and OBD systems retrofit extant applications niche revenue

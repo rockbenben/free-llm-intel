@@ -5,53 +5,30 @@ original_title: mmBERT: ModernBERT goes Multilingual
 url: https://huggingface.co/blog/mmbert
 date: 2025-09-09
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 78e5574c9447
+body_sha: f1a7ff2912b2
 translator: agent
 ---
 
-# mmBERT：ModernBERT 迈向多语言
+*本文为 2025 年 9 月发布报告，模型排行与分数仅对应作者当时的实验。*
 
-发布于
-					2025 年 9 月 9 日
+## 摘要
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-## TL;DR
-
-这篇博客介绍 [mmBERT](https://huggingface.co/collections/jhu-clsp/mmbert-a-modern-multilingual-encoder-68b725831d7c6e3acc435ed4)——一个最先进的（SOTA）大规模多语言编码器模型，在覆盖 1800 多种语言的 3T+ token 文本上训练。它相比此前的多语言模型在性能和速度上都有显著提升，是首个超越 XLM-R 的模型，同时发展出有效学习低资源语言的新策略。mmBERT 建立在 ModernBERT 之上，继承其极速架构，并新增若干组件以实现高效的多语言学习。
+这篇博客介绍 [mmBERT](https://huggingface.co/collections/jhu-clsp/mmbert-a-modern-multilingual-encoder-68b725831d7c6e3acc435ed4)——一个最先进的（SOTA）大规模多语言编码器模型，在覆盖 1800 多种语言的 3T+ token 文本上训练。它相比此前的多语言模型在性能和速度上都有显著提升，在作者报告的多语种测试中超过 XLM-R，同时发展出有效学习低资源语言的新策略。mmBERT 建立在 ModernBERT 之上，继承其极速架构，并新增若干组件以实现高效的多语言学习。
 
 如果你想亲自试用模型，[博客末尾](https://huggingface.co/blog/mmbert#usage-examples)提供了示例样板代码！
 
 ## 训练数据
 
-图 1：训练数据在整个训练过程中被渐进"退火"，纳入更多语言、采样趋于更均匀。
+![图 1：训练数据在整个训练过程中被渐进"退火"，纳入更多语言、采样趋于更均匀。](https://raw.githubusercontent.com/JHU-CLSP/mmBERT/refs/heads/main/assets/data_dist.jpg)
+
+*图 1：训练数据在整个训练过程中被渐进"退火"，纳入更多语言、采样趋于更均匀。*
 
 mmBERT 在一个精心整理、总量超过 3T token 的多语言数据集上训练，分为三个不同阶段。训练数据的底座由三个主要的开源高质量网络爬取数据集构成，兼顾多语言覆盖与数据质量：
 
-**DCLM 与 Filtered DCLM** 提供当前质量最高的英文内容，作为强劲英文性能的骨干（过滤后数据来自 [Dolmino](https://huggingface.co/datasets/allenai/dolmino-mix-1124)）。该数据集代表了最先进的网络数据过滤技术，是关键组成部分。由于其质量很高，我们使用的英文比例显著高于上一代多语言编码器模型（高达 18%）。
+**DCLM 与 Filtered DCLM** 在作者的训练配比中提供高质量英文内容，作为强劲英文性能的骨干（过滤后数据来自 [Dolmino](https://huggingface.co/datasets/allenai/dolmino-mix-1124)）。该数据集代表了最先进的网络数据过滤技术，是关键组成部分。由于其质量很高，我们使用的英文比例显著高于上一代多语言编码器模型（高达 18%）。
 
 **FineWeb2** 提供覆盖 1800 多种语言的广泛[多语言网页内容](https://huggingface.co/datasets/HuggingFaceFW/fineweb-2)。它支撑了我们的大范围多语言覆盖，同时在多样的语系和文字体系中保持合理的质量水准。
 
@@ -91,11 +68,35 @@ mmBERT 建立在 [ModernBERT](https://huggingface.co/blog/modernbert) 架构之�
 
 ### 自然语言理解（NLU）
 
-表 1：GLUE（英语）上的表现
+[原始表格图](https://raw.githubusercontent.com/JHU-CLSP/mmBERT/refs/heads/main/assets/glue.jpeg)
+
+| 模型 | CoLA | SST-2 | MRPC | STS-B | QQP | MNLI | QNLI | RTE | Avg |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mDistilBERT | 34.7 | 89.4 | 90.5 | 87.5 | 86.6 | 79.0 | 87.5 | 73.3 | 77.5 |
+| Multilingual MiniLM | 25.4 | 91.6 | 91.3 | 88.6 | 87.7 | 82.1 | 89.7 | 75.8 | 78.3 |
+| mmBERT small | 61.8 | 93.1 | 91.6 | 90.3 | 88.6 | 85.8 | 91.9 | 81.9 | 84.7 |
+| EuroBERT 210m | 36.8 | 90.6 | 92.4 | 89.8 | 88.3 | 85.3 | 91.3 | 78.3 | 81.2 |
+| XLM-R base | 54.2 | 93.1 | 92.2 | 89.4 | 88.5 | 85.0 | 90.6 | 78.7 | 83.3 |
+| mGTE base | 54.7 | 93.3 | 92.7 | 89.9 | 89.0 | 85.3 | 91.1 | 82.3 | 84.0 |
+| mmBERT base | 61.9 | 94.0 | 91.9 | 91.0 | 89.4 | 87.7 | 93.3 | 85.6 | 86.3 |
+| ModernBERT base | 65.3 | 95.3 | 90.9 | 91.5 | 89.4 | 88.8 | 93.7 | 87.7 | 87.4 |
+
+*表 1：GLUE（英语）上的表现*
 
 **英文表现**：在英文 GLUE 基准（[表 1](https://huggingface.co/blog/mmbert#table1)）上，mmBERT base 表现强劲，大幅超越 XLM-R（多语言 RoBERTa）base 和 mGTE base 等其他多语言模型；尽管 mmBERT 训练数据中英文占比不足 25%，仍与仅英文模型不相上下。
 
-表 2：XTREME（多语言）上的表现
+[原始表格图](https://raw.githubusercontent.com/JHU-CLSP/mmBERT/refs/heads/main/assets/xtreme.jpeg)
+
+| 模型 | XNLI | PAWS-X | XCOPA | XQuAD | MLQA | TyDiQA | WikiANN | UDPOS | Avg |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mDistilBERT | 60.8 | 80.2 | 52.7 | 49.4 | 43.5 | 44.2 | 54.5 | 67.1 | 56.5 |
+| Multilingual MiniLM | 71.2 | 84.6 | 59.2 | 68.2 | 56.8 | 63.0 | 59.2 | 74.2 | 67.1 |
+| mmBERT small | 73.6 | 86.7 | 61.8 | 73.0 | 62.5 | 66.7 | 54.3 | 70.6 | 68.6 |
+| XLM-R base | 74.6 | 85.9 | 61.2 | 73.4 | 62.1 | 70.5 | 61.4 | 74.3 | 70.4 |
+| mGTE base | 73.9 | 86.4 | 63.6 | 75.7 | 64.3 | 69.9 | 60.7 | 74.3 | 71.1 |
+| mmBERT base | 77.1 | 87.7 | 67.5 | 77.6 | 66.0 | 74.5 | 58.2 | 74.0 | 72.8 |
+
+*表 2：XTREME（多语言）上的表现*
 
 **多语言表现**：正如[表 2](https://huggingface.co/blog/mmbert#table2)所示，mmBERT 在 XTREME 基准上相较 XLM-R 有显著提升。亮点包括 XNLI 分类上的强劲表现、TyDiQA 等问答任务的大幅改进，以及在 PAWS-X 和 XCOPA 跨语言理解上的有竞争力结果。
 
@@ -103,27 +104,72 @@ mmBERT 建立在 [ModernBERT](https://huggingface.co/blog/modernbert) 架构之�
 
 ### 检索性能
 
-表 3：MTEB v2 英语上的表现
+[原始表格图](https://raw.githubusercontent.com/JHU-CLSP/mmBERT/refs/heads/main/assets/mteb-english.jpeg)
 
-**英文检索**：尽管 mmBERT 是为大规模多语言场景设计的，在 MTEB v2 英文基准（[表 3](https://huggingface.co/blog/mmbert#table3)）上，mmBERT 相比此前的多语言模型有显著增益，甚至能与 ModernBERT 这样的仅英文模型打平！
+| 模型 | Pair-class. | Class. | STS | Retrieve | Cluster | Rerank | Summ. | Avg |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Multilingual MiniLM | 77.3 | 59.3 | 71.9 | 35.0 | 36.9 | 42.4 | 19.3 | 48.9 |
+| mDistilBERT | 75.9 | 59.0 | 72.4 | 38.4 | 38.3 | 42.7 | 19.4 | 49.4 |
+| mmBERT small | 78.9 | 62.1 | 74.1 | 40.7 | 40.8 | 44.1 | 23.6 | 52.1 |
+| EuroBERT 210m | 79.5 | 62.3 | 73.6 | 43.0 | 40.3 | 43.3 | 21.5 | 51.9 |
+| XLM-R base | 79.3 | 63.9 | 73.4 | 39.8 | 39.3 | 44.2 | 24.2 | 52.0 |
+| mGTE base | 79.9 | 64.3 | 74.4 | 43.7 | 40.2 | 43.7 | 23.0 | 52.7 |
+| ModernBERT base | 80.5 | 65.6 | 75.5 | 44.8 | 43.3 | 44.1 | 22.6 | 53.8 |
+| mmBERT base | 80.2 | 64.8 | 74.8 | 44.9 | 41.7 | 44.9 | 26.0 | 53.9 |
 
-表 4：MTEB v2 多语言上的表现
+*表 3：MTEB v2 英语上的表现*
+
+**英文检索**：尽管 mmBERT 是为大规模多语言场景设计的，在 MTEB v2 英文基准（[表 3](https://huggingface.co/blog/mmbert#table3)）上，mmBERT 相比此前的多语言模型有显著增益，英文 MTEB 综合均分与 ModernBERT 接近（53.9 对 53.8）；另须区分多语言 MTEB 的检索单项（mmBERT 45.8，mGTE 46.4）和综合均分。
+
+[原始表格图](https://raw.githubusercontent.com/JHU-CLSP/mmBERT/refs/heads/main/assets/mteb-multilingual.jpeg)
+
+| 模型 | Bitext-mining | Pair-class. | Class. | STS | Retrieve | Multilabel-class. | Cluster | Rerank | Avg |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mDistilBERT | 37.2 | 76.6 | 50.3 | 62.1 | 36.7 | 14.6 | 37.5 | 62.2 | 47.1 |
+| Multilingual MiniLM | 46.6 | 76.7 | 51.0 | 64.6 | 35.6 | 14.0 | 34.9 | 64.1 | 48.4 |
+| mmBERT small | 50.5 | 77.4 | 50.4 | 64.8 | 41.9 | 15.5 | 38.7 | 66.1 | 50.7 |
+| XLM-R base | 56.6 | 78.2 | 54.5 | 66.0 | 43.0 | 15.5 | 38.1 | 67.6 | 52.4 |
+| mGTE base | 52.6 | 78.5 | 53.1 | 66.2 | 46.4 | 17.2 | 38.8 | 69.1 | 52.7 |
+| mmBERT base | 59.2 | 79.2 | 53.6 | 67.1 | 45.8 | 17.5 | 40.2 | 69.9 | 54.1 |
+
+*表 4：MTEB v2 多语言上的表现*
 
 **多语言检索**：在其他模型的多语言对比中，mmBERT 在 MTEB v2 多语言基准上展现出一致的提升（[表 4](https://huggingface.co/blog/mmbert#table4)）。
 
-表 5：CoIR 代码基准上的表现
+[原始表格图](https://raw.githubusercontent.com/JHU-CLSP/mmBERT/refs/heads/main/assets/coir.jpeg)
 
-**代码检索**：得益于现代分词器（基于 Gemma 2），mmBERT 还表现出很强的编码能力（[表 5](https://huggingface.co/blog/mmbert#table5)），使其适用于任何类型的文本数据。唯一超过它的模型是 EuroBERT——它用到了不公开可访问的 Stack v2 数据集。
+| 模型 | Apps | CosQA | Synthetic-Text2sql | CodeSearchNet | SN-CCR | CodeTrans-Contest | CodeTrans-DL | StackOverflow-QA | CodeFeedback-ST | CodeFeedback-MT | Avg |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mDistilBERT | 2.7 | 8.4 | 35.2 | 69.4 | 31.0 | 27.5 | 21.0 | 45.8 | 37.4 | 22.8 | 30.1 |
+| Multilingual MiniLM | 2.2 | 7.6 | 22.7 | 59.8 | 21.8 | 24.9 | 22.4 | 40.4 | 35.6 | 22.6 | 26.0 |
+| mmBERT small | 4.3 | 19.5 | 41.5 | 64.1 | 38.4 | 56.3 | 32.9 | 60.3 | 52.4 | 40.7 | 41.0 |
+| XLM-R base | 3.1 | 13.2 | 30.5 | 75.6 | 30.7 | 34.4 | 22.1 | 51.2 | 47.3 | 28.1 | 33.6 |
+| mGTE base | 3.8 | 13.2 | 33.8 | 74.8 | 39.1 | 45.2 | 30.6 | 58.0 | 50.3 | 39.9 | 38.9 |
+| mmBERT base | 6.1 | 24.6 | 48.1 | 63.8 | 41.7 | 54.9 | 33.0 | 62.1 | 55.5 | 32.4 | 42.2 |
+| EuroBERT 210m | 5.6 | 20.3 | 43.0 | 77.0 | 43.8 | 62.2 | 35.0 | 64.4 | 57.2 | 44.6 | 45.3 |
+
+*表 5：CoIR 代码基准上的表现*
+
+**代码检索**：得益于现代分词器（基于 Gemma 2），mmBERT 还表现出很强的编码能力（[表 5](https://huggingface.co/blog/mmbert#table5)），显示它适用于多种文本场景。在这组 CoIR 对比中，超过它的模型是 EuroBERT——它用到了不公开可访问的 Stack v2 数据集。
 
 ## 在衰减阶段学习语言
 
 mmBERT 最重要的新特性之一，是证明了低资源语言可以在训练短暂的衰减阶段被有效学会。我们只用最终 100B token 衰减阶段才引入的语言做了测试来验证这一做法。
 
-图 2：在衰减阶段添加 1700 多种语言可以实现快速学习，而这一成果通过模型融合得以保留。
+![图 2：在衰减阶段添加 1700 多种语言可以实现快速学习，而这一成果通过模型融合得以保留。](https://raw.githubusercontent.com/JHU-CLSP/mmBERT/refs/heads/main/assets/low_resource_merge.jpg)
+
+| 模型及任务 | 英文为主 | 110 种语言 | 1833 种语言 | 融合 |
+| --- | ---: | ---: | ---: | ---: |
+| Small TiQuAD | 15.7 | 15.5 | 20.1 | 20.1 |
+| Small FoQA | 57.0 | 53.7 | 70.8 | 72.8 |
+| Base TiQuAD | 17.3 | 17.8 | 29.9 | 26.8 |
+| Base FoQA | 59.0 | 60.4 | 76.0 | 73.5 |
+
+*图 2：在衰减阶段添加 1700 多种语言可以实现快速学习，而这一成果通过模型融合得以保留。*
 
 **显著的性能增益**：在 TiQuaD（提格里尼亚语）和 FoQA（法罗语）上的测试显示，把这些语言纳入衰减阶段后取得了大幅改进，如[图 2](https://huggingface.co/blog/mmbert#figure2)所示。结果验证了我们渐进语言学习方法的有效性。
 
-**可与大模型竞争**：尽管只在最后的训练阶段见过这些语言，mmBERT 达到的水平仍超过大得多的模型。在有 LLM 基准数据的法罗语问答上，mmBERT 优于 Google Gemini 2.5 Pro 和 OpenAI o3。
+**可与大模型竞争**：尽管只在最后的训练阶段见过这些语言，mmBERT 达到的水平仍超过大得多的模型。在原文引用的法罗语问答基准对比中，mmBERT 分数超过 Gemini 2.5 Pro 和 OpenAI o3；这是特定任务的结果，并不表示法罗语综合能力或通用推理更强。
 
 **快速学习的机制**：衰减阶段语言学习之所以成功，在于模型能利用早期阶段建立的强多语言基础。面对新语言时，模型可以迅速调整已有的跨语言表示，而不必从头学起。
 
@@ -133,7 +179,9 @@ mmBERT 最重要的新特性之一，是证明了低资源语言可以在训练�
 
 mmBERT 凭借继承自 ModernBERT 的架构改进，相比此前的多语言编码器模型带来了实质性的效率增益：
 
-图 3：mmBERT 比之前的多语言模型高效得多，高达 2-4 倍！
+![图 3：mmBERT 比之前的多语言模型高效得多，在作者测试条件下约为 2–4 倍。](https://raw.githubusercontent.com/JHU-CLSP/mmBERT/refs/heads/main/assets/inference_times.jpg)
+
+*图 3：mmBERT 比之前的多语言模型高效得多，在作者测试条件下约为 2–4 倍。*
 
 **吞吐性能**：在各种序列长度下，mmBERT 处理文本的速度显著快于现有多语言模型，如[图 3](https://huggingface.co/blog/mmbert#figure3)所示。small 和 base 两种模型都比之前的多语言编码器快很多。
 
@@ -144,7 +192,7 @@ mmBERT 凭借继承自 ModernBERT 的架构改进，相比此前的多语言编�
 
 **序列长度扩展**：与受限于 512 token 的老模型不同，mmBERT 能高效处理最长 8192 token 的序列并保持高吞吐。这使它适合多语言应用中越来越常见的长文档处理任务。
 
-**能效**：更好的吞吐与现代架构相结合，降低了推理的计算成本，使 mmBERT 在需要大规模多语言支持的生产部署中更实用。
+**推理效率**：更好的吞吐与现代架构相结合，有望降低推理计算成本；原文未给出独立的功耗实测数据，使 mmBERT 在需要大规模多语言支持的生产部署中更实用。
 
 这些效率提升让 mmBERT 不仅比此前的多语言编码器更准，也显著更适合实际使用。
 
@@ -183,9 +231,11 @@ for text in texts:
 
 ## 微调示例
 
+以下保留原文的训练示例。部分脚本包含上传模型步骤，实际执行前需按需关闭上传、检查数据许可、安装环境和显存，并重新编码使用不同嵌入模型的既有索引。
+
 ### 编码器
 
-点击查看如何用它微调成基于 Sentence Transformers 的稠密嵌入模型
+以下示例展示如何微调为基于 Sentence Transformers 的稠密嵌入模型
 
 ```
 import argparse
@@ -281,7 +331,7 @@ if __name__ == "__main__":
     main()
 ```
 
-点击查看如何用它微调成基于 PyLate 的多向量嵌入模型
+以下示例展示如何微调为基于 PyLate 的多向量嵌入模型
 
 ```
 from datasets import load_dataset
@@ -363,7 +413,7 @@ if __name__ == "__main__":
     main()
 ```
 
-点击查看如何用它微调成基于 Sentence Transformers 的稀疏检索模型
+以下示例展示如何微调为基于 Sentence Transformers 的稀疏检索模型
 
 ```
 import logging
@@ -453,7 +503,7 @@ model.save_pretrained(f"models/{run_name}/final")
 model.push_to_hub(run_name)
 ```
 
-点击查看如何用它微调成基于 Sentence Transformers 的重排器模型
+以下示例展示如何微调为基于 Sentence Transformers 的重排器模型
 
 ```
 import logging
@@ -635,6 +685,8 @@ if __name__ == "__main__":
     main()
 ```
 
+官方配置显示两款模型均为 22 层、256,000 词表、8192 最大位置数，隐藏维度分别为 768（base）和 384（small）。两款模型的公开模型卡均标注 MIT；训练示例中自行填写 Apache-2.0 不会覆盖上游模型和训练数据的许可条款。
+
 ## 模型家族与链接
 
 **标准模型：**
@@ -646,52 +698,6 @@ if __name__ == "__main__":
 
 - [🤗 mmBERT 模型集合](https://huggingface.co/collections/jhu-clsp/mmbert-a-modern-multilingual-encoder-68b725831d7c6e3acc435ed4)
 - [📝 论文](https://arxiv.org/abs/2509.06888)
-- [🗂️ 训练数据](https://huggingface.co/datasets/jhu-clsp/mmbert-pretrain-p1-fineweb2-langs)（3T+ token，完全开放）
+- [🗂️ 训练数据](https://huggingface.co/datasets/jhu-clsp/mmbert-pretrain-p1-fineweb2-langs)（公开训练数据入口；具体资源的许可与访问条件需分别核对）
 - [💻 GitHub 仓库](https://github.com/jhu-clsp/mmBERT)
 - [📊 训练 checkpoint](https://huggingface.co/jhu-clsp/mmBERT-checkpoints)，供研究训练过程或继续预训练
-
-## 文中提到的模型 3
-
-## 文中提到的数据集 4
-
-## 文中提到的 Collections 1
-
-### 社区
-
-StephennFernandes
-
-2025 年 9 月 12 日
-
-有人能指个路吗：我想把 mmBERT 模型用在 BERTscore（一个翻译评估指标）上该怎么用？
-
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/6362d9712691058b19de1ba4/Hdqj5aGrFJJbF7oUSzoIh.jpeg)](https://huggingface.co/orionweller)
-
-
-orionweller
-
-本文作者
-
-2025 年 9 月 17 日
-
-Hi [@StephennFernandes](https://huggingface.co/StephennFernandes) ！距离我上次用 BERTScore 已经过了挺久了，但凡是看到写着其他 BERT 模型（或 XLM-R 之类）的地方，直接把模型名替换成 mmBERT 就行。建议看看 [https://github.com/Tiiiger/bert_score](https://github.com/Tiiiger/bert_score) 了解更多细节，如果还有不清楚的地方，可以在那里提个 issue。
-
-deleted
-
-2025 年 10 月 31 日
-
-
-此评论已被隐藏
-
-
-
-
-
-
-
-
-
-## 文中提到的模型 3
-
-## 文中提到的数据集 4
-
-## 文中提到的 Collections 1

@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Building health care agents using Amazon Bedrock AgentCore
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/building-health-care-agents-using-amazon-bedrock-agentcore
 date: 2025-09-26
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 0a2ee158a628
+body_sha: a3aea95a894a
 ---
 
 # Building health care agents using Amazon Bedrock AgentCore
@@ -42,13 +42,17 @@ In this solution, we demonstrate how the user (a parent) can interact with a Str
 
 As shown in the preceding diagram, the workflow for the healthcare appointment book built using Amazon Bedrock AgentCore is the following:
 
-- **User interacts with Strands or LangGraph agent: **The solution contains both [Strands](https://strandsagents.com/) and [LangGraph](https://www.langchain.com/langgraph) agents. You can also use other frameworks such as AutoGen and CrewAI.
-- **Reasoning LLM from Amazon Bedrock:** Claude 3.5 Sonnet large language model (LLM) is used from Amazon Bedrock. The model demonstrates advanced reasoning by grasping nuances and complex instructions, along with strong tool-calling capabilities that allow it to effectively integrate with external applications and services to automate various tasks such as web browsing, calculations, or data interactions.
-- **Tools exposed using AgentCore Gateway:** AgentCore Gateway provides secure access to the necessary tools required for the Strands or LangGraph agent using standard MCP clients. In this solution, REST APIs are hosted on [Amazon API Gateway](https://aws.amazon.com/gateway) and exposed as MCP tools using AgentCore Gateway.
-- **Ingress authentication for AgentCore Gateway:** AgentCore Gateway is protected with oAuth 2.0 using [Amazon Cognito](https://aws.amazon.com/cognito) as the identity provider. You can use other oAuth 2.0 compatible identity providers such as Auth0, and Keycloak as needed to fit your use case.
-- **OpenAPI specs converted into tools with AgentCore Gateway:** Amazon API Gateway is used as the backend to expose the APIs. By importing the OpenAPI specs, AgentCore Gateway provides an MCP compatible server without additional configuration for tool metadata. The following are the tools used in the solution.  `get_patient_emr()`: Gets the parent’s and child’s demographics information. `search_immunization_emr()` – Gets the immunization history and schedule for the child. `get_available_slots()` – Gets the pediatrician’s schedule around parent’s preferred date. `book_appointment()` – Books an appointment and returns the confirmation number.
-- **AWS Healthlake as the FHIR server:** [HealthLake](https://aws.amazon.com/healthlake/) is used to manage patient data related to demographics, immunization history, schedule and appointments, and so on. HealthLake is a HIPAA-eligible service offering healthcare companies a complete view of individual and patient population health data using FHIR API-based transactions to securely store and transform their data into a queryable format at petabyte scale, and further analyze this data using machine learning (ML) models.
-- **Egress authentication from AgentCore Gateway to tools:** OAuth 2.0 with Amazon Cognito as the identity provider is used to do the authentication between AgentCore Gateway and the tools used in the solution.
+1. **User interacts with Strands or LangGraph agent:** The solution contains both [Strands](https://strandsagents.com/) and [LangGraph](https://www.langchain.com/langgraph) agents. You can also use other frameworks such as AutoGen and CrewAI.
+2. **Reasoning LLM from Amazon Bedrock:** Claude 3.5 Sonnet large language model (LLM) is used from Amazon Bedrock. The model demonstrates advanced reasoning by grasping nuances and complex instructions, along with strong tool-calling capabilities that allow it to effectively integrate with external applications and services to automate various tasks such as web browsing, calculations, or data interactions.
+3. **Tools exposed using AgentCore Gateway:** AgentCore Gateway provides secure access to the necessary tools required for the Strands or LangGraph agent using standard MCP clients. In this solution, REST APIs are hosted on [Amazon API Gateway](https://aws.amazon.com/gateway) and exposed as MCP tools using AgentCore Gateway.
+4. **Ingress authentication for AgentCore Gateway:** AgentCore Gateway is protected with oAuth 2.0 using [Amazon Cognito](https://aws.amazon.com/cognito) as the identity provider. You can use other oAuth 2.0 compatible identity providers such as Auth0, and Keycloak as needed to fit your use case.
+5. **OpenAPI specs converted into tools with AgentCore Gateway:** Amazon API Gateway is used as the backend to expose the APIs. By importing the OpenAPI specs, AgentCore Gateway provides an MCP compatible server without additional configuration for tool metadata. The following are the tools used in the solution.
+    - `get_patient_emr()`: Gets the parent’s and child’s demographics information.
+    - `search_immunization_emr()` – Gets the immunization history and schedule for the child.
+    - `get_available_slots()` – Gets the pediatrician’s schedule around parent’s preferred date.
+    - `book_appointment()` – Books an appointment and returns the confirmation number.
+6. **AWS Healthlake as the FHIR server:** [HealthLake](https://aws.amazon.com/healthlake/) is used to manage patient data related to demographics, immunization history, schedule and appointments, and so on. HealthLake is a HIPAA-eligible service offering healthcare companies a complete view of individual and patient population health data using FHIR API-based transactions to securely store and transform their data into a queryable format at petabyte scale, and further analyze this data using machine learning (ML) models.
+7. **Egress authentication from AgentCore Gateway to tools:** OAuth 2.0 with Amazon Cognito as the identity provider is used to do the authentication between AgentCore Gateway and the tools used in the solution.
 
 ## Solution setup
 

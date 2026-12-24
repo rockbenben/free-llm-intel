@@ -5,29 +5,23 @@ original_title: Building a C compiler with a team of parallel Claudes \ Anthropi
 url: https://www.anthropic.com/engineering/building-c-compiler
 date: 2026-02-05
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: d21672b73b80
+body_sha: be277cec1c73
 ---
 
-Engineering at Anthropic
+![Building a C compiler with a team of parallel Claudes](https://assets.claude.com/8f13358a14aecea31d91ea5b85d80030091df0f8.jpg?w=2560&q=70&fm=webp&fit=max)
 
-# Building a C compiler with a team of parallel Claudes
-
-Published Feb 05, 2026
-
-We tasked Opus 4.6 using agent teams to build a C Compiler, and then (mostly) walked away. Here's what it taught us about the future of autonomous software development.
-
-*Written by Nicholas Carlini, a researcher on our Safeguards team. 
-
-*
+*Written by Nicholas Carlini, a researcher on our Safeguards team.*
 
 I've been experimenting with a new approach to supervising language models that we’re calling "agent teams."
 
 With agent teams, multiple Claude instances work in parallel on a shared codebase without active human intervention. This approach dramatically expands the scope of what's achievable with LLM agents.
 
 To stress test it, I tasked 16 agents with writing a Rust-based C compiler, from scratch, capable of compiling the Linux kernel. Over nearly 2,000 Claude Code sessions and $20,000 in API costs, the agent team produced a 100,000-line compiler that can build Linux 6.9 on x86, ARM, and RISC-V.
+
+![Video thumbnail](https://i.ytimg.com/vi/vNeIQS9GsZ8/maxresdefault.jpg)
 
 [The compiler is an interesting artifact](https://github.com/anthropics/claudes-c-compiler) on its own, but I focus here on what I learned about designing harnesses for long-running autonomous agent teams: how to write tests that keep agents on track without human oversight, how to structure work so multiple agents can make progress in parallel, and where this approach hits its ceiling.
 
@@ -63,9 +57,9 @@ My implementation of parallel Claude is bare-bones. A new bare git repo is creat
 
 To prevent two agents from trying to solve the same problem at the same time, the harness uses a simple synchronization algorithm:
 
-- Claude takes a "lock" on a task by writing a text file to current_tasks/ (e.g., one agent might lock current_tasks/parse_if_statement.txt, while another locks current_tasks/codegen_function_definition.txt). If two agents try to claim the same task, git's synchronization forces the second agent to pick a different one.
-- Claude works on the task, then pulls from upstream, merges changes from other agents, pushes its changes, and removes the lock. Merge conflicts are frequent, but Claude is smart enough to figure that out.
-- The infinite agent-generation-loop spawns a new Claude Code session in a fresh container, and the cycle repeats.
+1. Claude takes a "lock" on a task by writing a text file to current_tasks/ (e.g., one agent might lock current_tasks/parse_if_statement.txt, while another locks current_tasks/codegen_function_definition.txt). If two agents try to claim the same task, git's synchronization forces the second agent to pick a different one.
+2. Claude works on the task, then pulls from upstream, merges changes from other agents, pushes its changes, and removes the lock. Merge conflicts are frequent, but Claude is smart enough to figure that out.
+3. The infinite agent-generation-loop spawns a new Claude Code session in a fresh container, and the cycle repeats.
 
 This is a very early research prototype. I haven’t yet implemented any other method for communication between agents, nor do I enforce any process for managing high-level goals. I don’t use an orchestration agent.
 
@@ -142,10 +136,6 @@ We are still early, and fully autonomous development comes with real risks. When
 
 So, while this experiment excites me, it also leaves me feeling uneasy. Building this compiler has been some of the most fun I’ve had recently, but I did not expect this to be anywhere near possible so early in 2026. The rapid progress in both language models and the scaffolds we use to interact with them opens the door to writing an enormous amount of new code. I expect the positive applications to outweigh the negative, but we’re entering a new world which will require new strategies to navigate safely.
 
-### Acknowledgements
+## Acknowledgments
 
 Special thanks to Josef Bacik, Edwin Chen, Bernardo Meurer Costa, Jake Eaton, Dan Kelley, Felix Klock, Jannet Park, Steve Weis, and many other people across Anthropic for their assistance and contributions.
-
-## Get the developer newsletter
-
-Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.

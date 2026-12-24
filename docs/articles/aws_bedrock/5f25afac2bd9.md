@@ -1,15 +1,15 @@
 ---
 vendor: aws_bedrock
-title: Building health care agents using Amazon Bedrock AgentCore
+title: 使用 Amazon Bedrock AgentCore 构建医疗保健 agent
 original_title: Building health care agents using Amazon Bedrock AgentCore
 url: https://aws.amazon.com/blogs/machine-learning/building-health-care-agents-using-amazon-bedrock-agentcore
 date: 2025-09-26
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 59d7011c2864
+body_sha: 3655e480de90
 ---
 
 # 使用 Amazon Bedrock AgentCore 构建医疗保健 agent
@@ -43,13 +43,17 @@ AI agent 的实施引入了新的复杂性层次，需要谨慎设计和维护�
 
 如上图所示，使用 Amazon Bedrock AgentCore 构建的医疗保健预约工作流如下：
 
-- **用户与 Strands 或 LangGraph agent 交互：**该方案同时包含 [Strands](https://strandsagents.com/) 和 [LangGraph](https://www.langchain.com/langgraph) 两种 agent。你也可以使用 AutoGen 和 CrewAI 等其他框架。
-- **来自 Amazon Bedrock 的推理 LLM：**使用 Amazon Bedrock 中的 Claude 3.5 Sonnet 大语言模型（LLM）。该模型通过把握细微差别和复杂指令展现出高级推理能力，并具备强大的工具调用能力，使其能够有效集成外部应用与服务，自动完成网页浏览、计算或数据交互等各类任务。
-- **通过 AgentCore Gateway 暴露工具：**AgentCore Gateway 使用标准 MCP client 为 Strands 或 LangGraph agent 提供对所需工具的安全访问。在本方案中，REST API 托管在 [Amazon API Gateway](https://aws.amazon.com/gateway) 上，并通过 AgentCore Gateway 以 MCP 工具形式暴露。
-- **AgentCore Gateway 的入口认证：**AgentCore Gateway 使用 oAuth 2.0 加以保护，以 [Amazon Cognito](https://aws.amazon.com/cognito) 作为身份提供程序。你可以按需使用 Auth0、Keycloak 等其他兼容 oAuth 2.0 的身份提供程序来适配你的用例。
-- **使用 AgentCore Gateway 将 OpenAPI 规范转换为工具：**Amazon API Gateway 被用作后端来暴露 API。通过导入 OpenAPI 规范，AgentCore Gateway 无需额外的工具元数据配置即可提供兼容 MCP 的 server。以下是本方案中使用的工具。`get_patient_emr()`：获取家长与孩子的人口统计信息。`search_immunization_emr()` – 获取孩子的免疫接种历史与计划。`get_available_slots()` – 获取家长首选日期附近儿科医生的排班。`book_appointment()` – 预约并返回确认编号。
-- **以 AWS HealthLake 作为 FHIR server：**[HealthLake](https://aws.amazon.com/healthlake/) 用于管理人口统计信息、免疫接种历史、排班与预约等患者数据。HealthLake 是一项符合 HIPAA 资格的服务，通过基于 FHIR API 的事务，为医疗保健公司提供个人与患者群体健康数据的完整视图，以 PB 级规模安全地存储数据并转换为可查询的格式，并进一步使用机器学习（ML）模型分析这些数据。
-- **从 AgentCore Gateway 到工具的出口认证：**使用 oAuth 2.0 并以 Amazon Cognito 作为身份提供程序，来完成 AgentCore Gateway 与本方案所用工具之间的认证。
+1. **用户与 Strands 或 LangGraph agent 交互：**该方案同时包含 [Strands](https://strandsagents.com/) 和 [LangGraph](https://www.langchain.com/langgraph) 两种 agent。你也可以使用 AutoGen 和 CrewAI 等其他框架。
+2. **来自 Amazon Bedrock 的推理 LLM：**使用 Amazon Bedrock 中的 Claude 3.5 Sonnet 大语言模型（LLM）。该模型通过把握细微差别和复杂指令展现出高级推理能力，并具备强大的工具调用能力，使其能够有效集成外部应用与服务，自动完成网页浏览、计算或数据交互等各类任务。
+3. **通过 AgentCore Gateway 暴露工具：**AgentCore Gateway 使用标准 MCP client 为 Strands 或 LangGraph agent 提供对所需工具的安全访问。在本方案中，REST API 托管在 [Amazon API Gateway](https://aws.amazon.com/gateway) 上，并通过 AgentCore Gateway 以 MCP 工具形式暴露。
+4. **AgentCore Gateway 的入口认证：**AgentCore Gateway 使用 oAuth 2.0 加以保护，以 [Amazon Cognito](https://aws.amazon.com/cognito) 作为身份提供程序。你可以按需使用 Auth0、Keycloak 等其他兼容 oAuth 2.0 的身份提供程序来适配你的用例。
+5. **使用 AgentCore Gateway 将 OpenAPI 规范转换为工具：**Amazon API Gateway 被用作后端来暴露 API。通过导入 OpenAPI 规范，AgentCore Gateway 无需额外的工具元数据配置即可提供兼容 MCP 的 server。以下是本方案中使用的工具。
+    - `get_patient_emr()`：获取家长与孩子的人口统计信息。
+    - `search_immunization_emr()` – 获取孩子的免疫接种历史与计划。
+    - `get_available_slots()` – 获取家长首选日期附近儿科医生的排班。
+    - `book_appointment()` – 预约并返回确认编号。
+6. **以 AWS HealthLake 作为 FHIR server：**[HealthLake](https://aws.amazon.com/healthlake/) 用于管理人口统计信息、免疫接种历史、排班与预约等患者数据。HealthLake 是一项符合 HIPAA 资格的服务，通过基于 FHIR API 的事务，为医疗保健公司提供个人与患者群体健康数据的完整视图，以 PB 级规模安全地存储数据并转换为可查询的格式，并进一步使用机器学习（ML）模型分析这些数据。
+7. **从 AgentCore Gateway 到工具的出口认证：**使用 oAuth 2.0 并以 Amazon Cognito 作为身份提供程序，来完成 AgentCore Gateway 与本方案所用工具之间的认证。
 
 ## 解决方案搭建
 

@@ -5,22 +5,11 @@ original_title: Make LLM Fine-tuning 2x faster with Unsloth and 🤗 TRL
 url: https://huggingface.co/blog/unsloth-trl
 date: 2024-01-10
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 13841105ba33
+body_sha: a8a4e73113a6
 ---
-
-# Make LLM Fine-tuning 2x faster with Unsloth and 🤗 TRL
-
-					January 10, 2024
-
-
-
-
-
-
-
 
 Pulling your hair out because LLM fine-tuning is taking forever? In this post, we introduce a lightweight tool developed by the community to make LLM fine-tuning go super fast!
 
@@ -156,5 +145,3 @@ Mistral 7b Free Tesla T4 colab example [here](https://huggingface.co/datasets/un
 CodeLlama 34b A100 colab example [here](https://huggingface.co/datasets/unsloth/notebooks/blob/main/Alpaca_%2B_Codellama_34b_full_example.ipynb)
 
 Zephyr DPO replication T4 colab example [here](https://huggingface.co/datasets/unsloth/notebooks/blob/main/DPO_Zephyr_Unsloth_Example.ipynb)
-
-### Community

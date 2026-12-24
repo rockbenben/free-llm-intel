@@ -5,22 +5,15 @@ original_title: Announcing our updated Responsible Scaling Policy \ Anthropic
 url: https://www.anthropic.com/news/announcing-our-updated-responsible-scaling-policy
 date: 2024-10-15
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 5a25a3abe73c
+body_sha: 2aee16b96e35
 ---
 
+**Today we are publishing a significant update to our Responsible Scaling Policy (RSP), the risk governance framework we use to mitigate potential catastrophic risks from frontier AI systems.** This update introduces a more flexible and nuanced approach to assessing and managing AI risks while maintaining our commitment not to train or deploy models unless we have implemented adequate safeguards. Key improvements include new capability thresholds to indicate when we will upgrade our safeguards, refined processes for evaluating model capabilities and the adequacy of our safeguards (inspired by [safety case methodologies](https://arxiv.org/abs/2403.10462)), and new measures for internal governance and external input. By learning from our implementation experiences and drawing on risk management practices used in other high-consequence industries, we aim to better prepare for the rapid pace of AI advancement.
 
-# Announcing our updated Responsible Scaling Policy
-
-Oct 15, 2024
-
-Read the Responsible Scaling Policy
-
-**Today we are publishing a significant update to our Responsible Scaling Policy (RSP), the risk governance framework we use to mitigate potential catastrophic risks from frontier AI systems. **This update introduces a more flexible and nuanced approach to assessing and managing AI risks while maintaining our commitment not to train or deploy models unless we have implemented adequate safeguards. Key improvements include new capability thresholds to indicate when we will upgrade our safeguards, refined processes for evaluating model capabilities and the adequacy of our safeguards (inspired by [safety case methodologies](https://arxiv.org/abs/2403.10462)), and new measures for internal governance and external input. By learning from our implementation experiences and drawing on risk management practices used in other high-consequence industries, we aim to better prepare for the rapid pace of AI advancement.
-
-## The promise and challenge of advanced AI
+### The promise and challenge of advanced AI
 
 As frontier AI models advance, they have the potential to bring about transformative benefits for our society and economy. AI could accelerate scientific discoveries, revolutionize healthcare, enhance our education system, and create entirely new domains for human creativity and innovation. However, frontier AI systems also present new challenges and risks that warrant careful study and effective safeguards.
 
@@ -28,14 +21,14 @@ In September 2023, we [released](https://www.anthropic.com/news/anthropics-respo
 
 Although this policy focuses on catastrophic risks like the categories listed below, they are not the only risks that we monitor and prepare for. Our [Usage Policy](https://www.anthropic.com/legal/aup) sets forth our standards for the use of our products, including rules that prohibit using our models to spread misinformation, incite violence or hateful behavior, or engage in fraudulent or abusive practices. We continually refine our technical measures for enforcing our trust and safety standards at scale. Further, we conduct research to understand the broader [societal impacts](https://www.anthropic.com/research#societal-impacts) of our models. Our Responsible Scaling Policy complements our work in these areas, contributing to our understanding of current and potential risks.
 
-## A framework for proportional safeguards
+### A framework for proportional safeguards
 
 As before, we maintain our core commitment: we will not train or deploy models unless we have implemented safety and security measures that keep risks below acceptable levels. Our RSP is based on the principle of proportional protection: safeguards that scale with potential risks. To do this, we use **AI Safety Level Standards (ASL Standards)**, graduated sets of safety and security measures that become more stringent as model capabilities increase. Inspired by [Biosafety Levels,](https://en.wikipedia.org/wiki/Biosafety_level) these begin at ASL-1 for models that have very basic capabilities (for example, chess-playing bots) and progress through ASL-2, ASL-3, and so on.
 
 In our updated policy, we have refined our methodology for assessing specific capabilities (and their associated risks) and implementing proportional safety and security measures. Our updated framework has two key components:
 
 - **Capability Thresholds:** Specific AI abilities that, if reached, would require stronger safeguards than our current baseline.
-- **Required Safeguards: **The specific ASL Standards needed to mitigate risks once a Capability Threshold has been reached.
+- **Required Safeguards:** The specific ASL Standards needed to mitigate risks once a Capability Threshold has been reached.
 
 At present, all of our models operate under ASL-2 Standards, which reflect current industry best practices. Our updated policy defines two key Capability Thresholds that would require upgraded safeguards:
 
@@ -44,16 +37,16 @@ At present, all of our models operate under ASL-2 Standards, which reflect curre
 
 ASL-3 safeguards involve enhanced security measures and deployment controls. On the security side, this will include internal access controls and more robust protection of model weights. For deployment risks, we plan to implement a multi-layered approach to prevent misuse, including real-time and asynchronous monitoring, rapid response protocols, and thorough pre-deployment red teaming.
 
-## Implementation and oversight
+### Implementation and oversight
 
 To contribute to effective implementation of the policy, we have established:
 
 - **Capability assessments**: Routine model evaluations based on our Capability Thresholds to determine whether our current safeguards are still appropriate. (Summaries of past assessments are available [here](https://www.anthropic.com/rsp-updates).)
-- **Safeguard assessments: **Routine evaluation of the effectiveness of our security and deployment safety measures to assess whether we have met the Required Safeguards bar. (Summaries of these decisions will be available [here](https://www.anthropic.com/rsp-updates).)
-- **Documentation and decision-making: **Processes for documenting the capability and safeguard assessments, inspired by procedures (such as [safety case methodologies](https://arxiv.org/abs/2403.10462)) common in high-reliability industries.
-- **Measures for internal governance and external input: **Our assessment methodology will be backed up by internal stress-testing in addition to our existing internal reporting process for safety issues. We are also soliciting external expert feedback on our methodologies.1
+- **Safeguard assessments:** Routine evaluation of the effectiveness of our security and deployment safety measures to assess whether we have met the Required Safeguards bar. (Summaries of these decisions will be available [here](https://www.anthropic.com/rsp-updates).)
+- **Documentation and decision-making:** Processes for documenting the capability and safeguard assessments, inspired by procedures (such as [safety case methodologies](https://arxiv.org/abs/2403.10462)) common in high-reliability industries.
+- **Measures for internal governance and external input:** Our assessment methodology will be backed up by internal stress-testing in addition to our existing internal reporting process for safety issues. We are also soliciting external expert feedback on our methodologies.[1](https://www.anthropic.com/news/announcing-our-updated-responsible-scaling-policy#footnote-1)
 
-## Learning from experience
+### Learning from experience
 
 We have learned a lot in our first year with the previous RSP in effect, and are using this update as an opportunity to reflect on what has worked well and what makes sense to update in the policy. As part of this, we conducted our first review of how well we adhered to the framework and identified a small number of instances where we fell short of meeting the full letter of its requirements. These included procedural issues such as completing a set of evaluations three days later than scheduled or a lack of clarity on how and where we should note any changes to our placeholder evaluations. We also flagged some evaluations where we may have been able to elicit slightly better model performance through implementing standard techniques (such as chain-of-thought or best-of-N).
 
@@ -61,7 +54,7 @@ In all cases, we found these instances posed minimal risk to the safety of our m
 
 Since we first released the RSP a year ago, our goal has been to offer an example of a framework that others might draw inspiration from when crafting their own AI risk governance policies. We hope that proactively sharing our experiences implementing our own policy will help other companies in implementing their own risk management frameworks and contribute to the establishment of best practices across the AI ecosystem.
 
-## Looking ahead
+### Looking ahead
 
 The frontier of AI is advancing rapidly, making it challenging to anticipate what safety measures will be appropriate for future systems. All aspects of our safety program will continue to evolve: our policies, evaluation methodology, safeguards, and our research into potential risks and mitigations.
 
@@ -79,22 +72,6 @@ If you would like to contribute to AI risk management at Anthropic, [we are hiri
 
 *We extend our sincere gratitude to the many external groups that provided invaluable feedback on the development and refinement of our Responsible Scaling Policy.*
 
-#### Footnotes
+## Footnotes
 
-1 *We have also shared our assessment methodology with both AI Safety Institutes, as well as a selection of independent experts and organizations, for feedback. This does not represent an endorsement from either AI Safety Institute or the independent experts and organizations. *
-
-## Related content
-
-### Anthropic invests $100 million to train 10,000 engineers and tackle the enterprise AI talent gap
-
-Anthropic is investing $100 million in Claude Frontier Academy to train 10,000 Frontier Deployed Engineers by the end of 2027, with cohorts from Accenture, Bain, CBA, Deloitte, McKinsey, Morgan Stanley and Novo Nordisk already underway.
-
-
-### Barclays scales Claude to upgrade operations and improve client experience
-
-Barclays, the British universal bank, is expanding its strategic collaboration with Anthropic to integrate secure, enterprise-grade AI systems across its global operations.
-
-
-### Claude discovers a novel enzyme system with CRISPR-like repeats
-
-We’re announcing a new life sciences research group and laboratory at Anthropic. This post introduces the team behind this work and shares early results in which Claude discovered a novel enzyme system with properties reminiscent of CRISPR, with only high-level direction from our scientists.
+1. *We have also shared our assessment methodology with both AI Safety Institutes, as well as a selection of independent experts and organizations, for feedback. This does not represent an endorsement from either AI Safety Institute or the independent experts and organizations.*

@@ -1,15 +1,15 @@
 ---
 vendor: aws_bedrock
-title: Introducing Web Search on Amazon Bedrock AgentCore
+title: 推出 Amazon Bedrock AgentCore 上的 Web Search
 original_title: Introducing Web Search on Amazon Bedrock AgentCore
 url: https://aws.amazon.com/blogs/machine-learning/introducing-web-search-on-amazon-bedrock-agentcore
 date: 2026-06-19
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 3963958d2cc5
+body_sha: aba2010a209a
 ---
 
 # 推出 Amazon Bedrock AgentCore 上的 Web Search
@@ -180,10 +180,10 @@ agent 判断自己需要最新信息，用合适的查询调用 `WebSearchTool`�
 
 ```
 {
-  "publishedDate": "04:43AM, Wednesday, June 17 2026, PDT",
-  "text": "The 2026 NBA Finals was the championship...",
-  "title": "2026 NBA Finals",
-  "url": "https://en.wikipedia.org/wiki/2026_NBA_Finals"
+  "publishedDate": "04:43AM, Wednesday, June 17 2026, PDT",
+  "text": "The 2026 NBA Finals was the championship...",
+  "title": "2026 NBA Finals",
+  "url": "https://en.wikipedia.org/wiki/2026_NBA_Finals"
 }
 ```
 
@@ -201,8 +201,8 @@ agent 判断自己需要最新信息，用合适的查询调用 `WebSearchTool`�
 
 如果你在跟着操作时创建了资源，可以把它们删掉以避免持续产生费用：
 
-- 删除 Gateway 目标：用你的 `gatewayIdentifier` 和 `targetId` 调用 `delete_gateway_target`。
-- 如果该 Gateway 是专为本次演练创建的，用 `delete_gateway` 将其删除。
+1. 删除 Gateway 目标：用你的 `gatewayIdentifier` 和 `targetId` 调用 `delete_gateway_target`。
+2. 如果该 Gateway 是专为本次演练创建的，用 `delete_gateway` 将其删除。
 
 除了这些资源之外，AWS 侧没有持久化的基础设施。资源移除之后，你就不再产生费用。
 
@@ -217,3 +217,6 @@ Amazon Bedrock AgentCore Web Search 工具通过一个 `connectorId` 就把最�
 要开始使用，请参阅 [Web Search 工具文档](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-target-connector-web-search-tool.html)。
 
 ## 关于作者
+
+- Veda Raman
+- Kalyan Garimella

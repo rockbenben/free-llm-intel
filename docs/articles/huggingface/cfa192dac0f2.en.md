@@ -5,16 +5,13 @@ original_title: Phonon TTS now speaks 15 languages
 url: https://huggingface.co/blog/phonon-15-languages
 date: 2026-12-10
 lang: en
-captured: 2026-12-11
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: d843d88e6644
+body_sha: 0ab1d5dafb5c
 ---
 
-# Phonon TTS now speaks 15 languages
-
-Published December 10, 2026
-
+[Watch video](https://huggingface.co/datasets/gradium/phonon-blog-assets/resolve/main/phonon-15-languages/hero.mp4)
 
 In October earlier this year, [we released Phonon](https://huggingface.co/blog/phonon-tts), a small text-to-speech (TTS) model that runs on your own device. Since then the [Phonon models](https://huggingface.co/collections/gradium/phonon) have passed one million downloads on Hugging Face.
 
@@ -30,16 +27,16 @@ Here is each model and how it sounds:
 
 | Language | Model | Listen |
 | --- | --- | --- |
-| 🇸🇦 Arabic | [gradium/phonon-40m-ar](https://huggingface.co/gradium/phonon-40m-ar) | حسنًا، دعنا نحل المشكلة معًا. هل ما زال الضوء الصغير على جهاز الراوتر يومض؟ |
-| 🇳🇱 Dutch | [gradium/phonon-40m-nl](https://huggingface.co/gradium/phonon-40m-nl) | Haal even diep adem, ik ben er voor je. Ik keur het zelf goed, dan kun je het vandaag nog ophalen. |
-| 🇫🇮 Finnish | [gradium/phonon-40m-fi](https://huggingface.co/gradium/phonon-40m-fi) | Sain sen työpaikan! Aloitan maanantaina, enkä voi lakata hymyilemästä. |
-| 🇮🇳 Hindi | [gradium/phonon-40m-hi](https://huggingface.co/gradium/phonon-40m-hi) | ठीक है, चलिए साथ मिलकर इसे सुलझाते हैं। क्या राउटर की छोटी लाइट अभी भी ब्लिंक कर रही है? |
-| 🇮🇹 Italian | [gradium/phonon-40m-it](https://huggingface.co/gradium/phonon-40m-it) | Non sarà disponibile fino al 12. So che non è quello che sperava di sentirsi dire. |
-| 🇯🇵 Japanese | [gradium/phonon-40m-ja](https://huggingface.co/gradium/phonon-40m-ja) | 採用されました！月曜日から働き始めます。もう笑顔が止まりません。 |
-| 🇰🇷 Korean | [gradium/phonon-40m-ko](https://huggingface.co/gradium/phonon-40m-ko) | 네, 환불은 오늘 아침에 처리됐어요. 사흘 정도 후에 확인하실 수 있을 거예요. |
-| 🇳🇴 Norwegian | [gradium/phonon-40m-no](https://huggingface.co/gradium/phonon-40m-no) | Vi skal ha barn, og vi ville at du skulle være den første som fikk vite det! |
-| 🇵🇱 Polish | [gradium/phonon-40m-pl](https://huggingface.co/gradium/phonon-40m-pl) | Szczerze mówiąc, chyba powinniśmy po prostu zamówić pizzę i dać sobie na dziś spokój. |
-| 🇸🇪 Swedish | [gradium/phonon-40m-sv](https://huggingface.co/gradium/phonon-40m-sv) | Andas lugnt, jag finns här. Jag godkänner det själv så att du kan hämta det i dag. |
+| 🇸🇦 Arabic | [gradium/phonon-40m-ar](https://huggingface.co/gradium/phonon-40m-ar) | حسنًا، دعنا نحل المشكلة معًا. هل ما زال الضوء الصغير على جهاز الراوتر يومض؟ [Listen to original audio](https://huggingface.co/datasets/gradium/phonon-blog-assets/resolve/main/phonon-15-languages/sample-ar.mp3) |
+| 🇳🇱 Dutch | [gradium/phonon-40m-nl](https://huggingface.co/gradium/phonon-40m-nl) | Haal even diep adem, ik ben er voor je. Ik keur het zelf goed, dan kun je het vandaag nog ophalen. [Listen to original audio](https://huggingface.co/datasets/gradium/phonon-blog-assets/resolve/main/phonon-15-languages/sample-nl.mp3) |
+| 🇫🇮 Finnish | [gradium/phonon-40m-fi](https://huggingface.co/gradium/phonon-40m-fi) | Sain sen työpaikan! Aloitan maanantaina, enkä voi lakata hymyilemästä. [Listen to original audio](https://huggingface.co/datasets/gradium/phonon-blog-assets/resolve/main/phonon-15-languages/sample-fi.mp3) |
+| 🇮🇳 Hindi | [gradium/phonon-40m-hi](https://huggingface.co/gradium/phonon-40m-hi) | ठीक है, चलिए साथ मिलकर इसे सुलझाते हैं। क्या राउटर की छोटी लाइट अभी भी ब्लिंक कर रही है? [Listen to original audio](https://huggingface.co/datasets/gradium/phonon-blog-assets/resolve/main/phonon-15-languages/sample-hi.mp3) |
+| 🇮🇹 Italian | [gradium/phonon-40m-it](https://huggingface.co/gradium/phonon-40m-it) | Non sarà disponibile fino al 12. So che non è quello che sperava di sentirsi dire. [Listen to original audio](https://huggingface.co/datasets/gradium/phonon-blog-assets/resolve/main/phonon-15-languages/sample-it.mp3) |
+| 🇯🇵 Japanese | [gradium/phonon-40m-ja](https://huggingface.co/gradium/phonon-40m-ja) | 採用されました！月曜日から働き始めます。もう笑顔が止まりません。 [Listen to original audio](https://huggingface.co/datasets/gradium/phonon-blog-assets/resolve/main/phonon-15-languages/sample-ja.mp3) |
+| 🇰🇷 Korean | [gradium/phonon-40m-ko](https://huggingface.co/gradium/phonon-40m-ko) | 네, 환불은 오늘 아침에 처리됐어요. 사흘 정도 후에 확인하실 수 있을 거예요. [Listen to original audio](https://huggingface.co/datasets/gradium/phonon-blog-assets/resolve/main/phonon-15-languages/sample-ko.mp3) |
+| 🇳🇴 Norwegian | [gradium/phonon-40m-no](https://huggingface.co/gradium/phonon-40m-no) | Vi skal ha barn, og vi ville at du skulle være den første som fikk vite det! [Listen to original audio](https://huggingface.co/datasets/gradium/phonon-blog-assets/resolve/main/phonon-15-languages/sample-no.mp3) |
+| 🇵🇱 Polish | [gradium/phonon-40m-pl](https://huggingface.co/gradium/phonon-40m-pl) | Szczerze mówiąc, chyba powinniśmy po prostu zamówić pizzę i dać sobie na dziś spokój. [Listen to original audio](https://huggingface.co/datasets/gradium/phonon-blog-assets/resolve/main/phonon-15-languages/sample-pl.mp3) |
+| 🇸🇪 Swedish | [gradium/phonon-40m-sv](https://huggingface.co/gradium/phonon-40m-sv) | Andas lugnt, jag finns här. Jag godkänner det själv så att du kan hämta det i dag. [Listen to original audio](https://huggingface.co/datasets/gradium/phonon-blog-assets/resolve/main/phonon-15-languages/sample-sv.mp3) |
 
 ## Accuracy on the Open TTS Leaderboard
 
@@ -124,19 +121,3 @@ tts.save("annyeong.wav", "안녕하세요, 저는 포논이에요. 이제 한국
 `ptts` also has packages for web apps (`phonon-tts` on npm), iPhone and Mac apps (Swift), Android, Rust and C, a Docker image with an OpenAI-compatible API, and a Home Assistant app that gives its voice assistant a local voice. The [README](https://github.com/gradium-ai/xn-ptts) has a quickstart for each.
 
 It's been amazing to see the reaction and community projects with the first set of Phonon models, and we're excited to see what you build next 🚀
-
-### Community
-
-![](https://cdn-avatars.huggingface.co/v1/production/uploads/69d7086245818ca6ea11eb3b/DbA8U0yLq4spZU9zfe1Rs.jpeg)
-
-joeblowma
-
-about 17 hours ago
-
-That's huge! Kudos! Great little model, sounds quite natural (en) and is blazing fast even on edge/CPU. Only reason I'm still using pocket-tts is I'm not keen on uploading my samples to a website.
-
-## Models mentioned in this article 10
-
-## Spaces mentioned in this article 2
-
-## Collections mentioned in this article 1

@@ -1,15 +1,15 @@
 ---
 vendor: aws_bedrock
-title: Multi-tenant RAG implementation with Amazon Bedrock and Amazon OpenSearch Service for SaaS using JWT
+title: 面向 SaaS 的、使用 JWT 与 Amazon Bedrock 和 Amazon OpenSearch Service 的多租户 RAG 实现
 original_title: Multi-tenant RAG implementation with Amazon Bedrock and Amazon OpenSearch Service for SaaS using JWT
 url: https://aws.amazon.com/blogs/machine-learning/multi-tenant-rag-implementation-with-amazon-bedrock-and-amazon-opensearch-service-for-saas-using-jwt
 date: 2025-07-23
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 3ed4e68743dd
+body_sha: fb3424dad5a9
 ---
 
 # 面向 SaaS 的、使用 JWT 与 Amazon Bedrock 和 Amazon OpenSearch Service 的多租户 RAG 实现
@@ -28,8 +28,12 @@ SaaS 提供商可以使用多租户架构，从单一代码库向多个租户提
 
 [Amazon Bedrock Knowledge Bases](https://aws.amazon.com/bedrock/knowledge-bases/) 使 RAG 的实现更为简便。使用 OpenSearch 作为向量数据库时，有两种选择：[Amazon OpenSearch Service](https://aws.amazon.com/opensearch-service/) 或 [Amazon OpenSearch Serverless](https://aws.amazon.com/opensearch-service/features/serverless/)。在构建多租户环境时，每种选择都有不同的特性和权限模型：
 
-- Amazon OpenSearch Serverless：[元数据过滤](https://aws.amazon.com/blogs/machine-learning/amazon-bedrock-knowledge-bases-now-supports-metadata-filtering-to-improve-retrieval-accuracy/) 支持按租户从向量数据库筛选搜索结果（更多细节，请参阅 [Multi-tenant RAG with Amazon Bedrock Knowledge Bases](https://aws.amazon.com/blogs/machine-learning/multi-tenant-rag-with-amazon-bedrock-knowledge-bases/)）。其权限模型不会对数据创建和更新等写操作的权限进行隔离。
-- Amazon OpenSearch Service：可使用[细粒度访问控制](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/fgac.html)（FGAC）。访问通过附加到知识库的单个 [AWS Identity and Access Management](https://aws.amazon.com/iam/)（IAM）角色进行，这有助于防止使用 FGAC 进行权限隔离。
+- Amazon OpenSearch Serverless：
+    - [元数据过滤](https://aws.amazon.com/blogs/machine-learning/amazon-bedrock-knowledge-bases-now-supports-metadata-filtering-to-improve-retrieval-accuracy/) 支持按租户从向量数据库筛选搜索结果（更多细节，请参阅 [Multi-tenant RAG with Amazon Bedrock Knowledge Bases](https://aws.amazon.com/blogs/machine-learning/multi-tenant-rag-with-amazon-bedrock-knowledge-bases/)）。
+    - 其权限模型不会对数据创建和更新等写操作的权限进行隔离。
+- Amazon OpenSearch Service：
+    - 可使用[细粒度访问控制](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/fgac.html)（FGAC）。
+    - 访问通过附加到知识库的单个 [AWS Identity and Access Management](https://aws.amazon.com/iam/)（IAM）角色进行，这有助于防止使用 FGAC 进行权限隔离。
 
 本文将介绍结合使用 JSON Web Token（JWT）与 FGAC 的租户隔离模式，以及租户资源路由。如果上述权限模型限制了您实现 FGAC 目标，您可以使用本文中的解决方案。该解决方案使用 OpenSearch Service 作为向量数据库，并使用 [AWS Lambda](https://aws.amazon.com/lambda) 作为编排层。
 
@@ -58,12 +62,12 @@ SaaS 提供商可以使用多租户架构，从单一代码库向多个租户提
 
 该解决方案使用 OpenSearch Service 作为向量数据存储，用于在 RAG 中存储知识来源。流程如下：
 
-- 每个租户的 RAG 应用用户被创建为 [Amazon Cognito](https://aws.amazon.com/cognito/) [user pool](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools.html) 中的用户，登录前端时会收到一个加入了租户 ID 信息增强的 JWT。每个用户的租户信息存储在 [Amazon DynamoDB](https://aws.amazon.com/dynamodb/) 中，并在用户认证期间由 [pre-token generation Lambda trigger](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-lambda-pre-token-generation.html) 添加到 JWT 中。
-- 当用户在前端发起聊天时，用户查询会连同 JWT 一起通过 [Amazon API Gateway](https://aws.amazon.com/api-gateway/) 传递给 Lambda。
-- 用户查询结合 Amazon Bedrock 中提供的文本嵌入模型进行向量化。
-- 从 DynamoDB 获取用于检索的域和索引信息。
-- 在 OpenSearch Service 上执行向量搜索，从索引中检索与查询相关的信息。
-- 将检索到的信息作为上下文加入 prompt，并传递给 Amazon Bedrock 中可用的 LLM 以生成响应。
+1. 每个租户的 RAG 应用用户被创建为 [Amazon Cognito](https://aws.amazon.com/cognito/) [user pool](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools.html) 中的用户，登录前端时会收到一个加入了租户 ID 信息增强的 JWT。每个用户的租户信息存储在 [Amazon DynamoDB](https://aws.amazon.com/dynamodb/) 中，并在用户认证期间由 [pre-token generation Lambda trigger](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-lambda-pre-token-generation.html) 添加到 JWT 中。
+2. 当用户在前端发起聊天时，用户查询会连同 JWT 一起通过 [Amazon API Gateway](https://aws.amazon.com/api-gateway/) 传递给 Lambda。
+3. 用户查询结合 Amazon Bedrock 中提供的文本嵌入模型进行向量化。
+4. 从 DynamoDB 获取用于检索的域和索引信息。
+5. 在 OpenSearch Service 上执行向量搜索，从索引中检索与查询相关的信息。
+6. 将检索到的信息作为上下文加入 prompt，并传递给 Amazon Bedrock 中可用的 LLM 以生成响应。
 
 该解决方案的关键在于使用 JWT 在 OpenSearch Service 中实现租户数据隔离，并路由到每个租户的数据。它使用 OpenSearch Service 中提供的 FGAC 为每个数据集分离访问权限，并利用添加到 JWT 中的租户 ID 信息将应用用户映射到分离的权限集。该解决方案提供三种不同的数据隔离粒度模式以满足客户需求。通过定义 JWT 中的租户 ID 信息与 DynamoDB 中数据位置（域、索引）之间的映射，路由也得以实现。
 
@@ -83,9 +87,16 @@ SaaS 提供商可以使用多租户架构，从单一代码库向多个租户提
 
 除架构图中展示的资源外，通过 AWS CDK 部署还会创建以下资源和配置，作为 [AWS CloudFormation](https://aws.amazon.com/cloudformation) 自定义资源：
 
-- Amazon Cognito user pool：tenant-a、tenant-b、tenant-c 和 tenant-d 的用户
-- DynamoDB 表：用户与租户之间的映射；租户与 OpenSearch 连接目标及索引之间的映射
-- OpenSearch Service 域：JWT 认证设置；用于向量嵌入的摄取 pipeline；每个租户的 FGAC 角色和角色映射；k-NN 索引
+- Amazon Cognito user pool：
+    - tenant-a、tenant-b、tenant-c 和 tenant-d 的用户
+- DynamoDB 表：
+    - 用户与租户之间的映射
+    - 租户与 OpenSearch 连接目标及索引之间的映射
+- OpenSearch Service 域：
+    - JWT 认证设置
+    - 用于向量嵌入的摄取 pipeline
+    - 每个租户的 FGAC 角色和角色映射
+    - k-NN 索引
 
 ## 使用 Amazon Cognito 进行用户认证和 JWT 生成
 

@@ -5,46 +5,11 @@ original_title: How UK AISI and EvalEval Are Making Benchmark Results Reproducib
 url: https://huggingface.co/blog/evaleval-aisi
 date: 2026-09-22
 lang: en
-captured: 2026-10-10
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: d7c2f64ea4ad
+body_sha: d2ead2a78db0
 ---
-
-# How UK AISI and EvalEval Are Making Benchmark Results Reproducible
-
-					September 22, 2026
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 The [EvalEval Coalition](https://evalevalai.com/) is thrilled to share that the [UK AI Security Institute (AISI)](https://www.aisi.gov.uk/) is using EvalEval's infrastructure to openly share evaluation results, supporting more reproducible and verifiable evaluation science.
 
@@ -102,32 +67,3 @@ The [UK AI Security Institute](https://www.aisi.gov.uk/) is a research organisat
 - [OptStop paper](https://arxiv.org/abs/2608.14425)
 - [Every Eval Ever](https://evalevalai.com/projects/every-eval-ever/)
 - [Evaluation Cards](https://evalcards.evalevalai.com/)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-### Community
-
-Nomad-link-id
-
-11 days ago
-
-The line that matters for practitioners is quiet: apparently similar scores can be produced under meaningfully different conditions.
-
-Once you've watched a benchmark move just by changing inference-time compute or the elicitation protocol, "Model A beat Model B on X" without a card is marketing, not comparison. Evaluation Cards that ship verified results *with* configuration — especially transcript-level context where it's appropriate — are how eval becomes a contract instead of a leaderboard screenshot.
-
-One ask I'd put to teams adopting EEE: which fields get skipped first under deadline pressure (seed, tool access, attempt budget, oracle feedback), and do you treat a missing field as "do not cite the delta" rather than "assume defaults"?
-
-Reproducible reporting won't remove disagreement. It will make the disagreement about the right variables.

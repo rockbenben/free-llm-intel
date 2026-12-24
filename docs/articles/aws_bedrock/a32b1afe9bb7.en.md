@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Introducing Web Search on Amazon Bedrock AgentCore
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/introducing-web-search-on-amazon-bedrock-agentcore
 date: 2026-06-19
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 3531d431f35b
+body_sha: 8384e793b30a
 ---
 
 # Introducing Web Search on Amazon Bedrock AgentCore
@@ -179,10 +179,10 @@ Results come back in the standard MCP `tools/call` envelope. The tool returns a 
 
 ```
 {
-  "publishedDate": "04:43AM, Wednesday, June 17 2026, PDT",
-  "text": "The 2026 NBA Finals was the championship...",
-  "title": "2026 NBA Finals",
-  "url": "https://en.wikipedia.org/wiki/2026_NBA_Finals"
+  "publishedDate": "04:43AM, Wednesday, June 17 2026, PDT",
+  "text": "The 2026 NBA Finals was the championship...",
+  "title": "2026 NBA Finals",
+  "url": "https://en.wikipedia.org/wiki/2026_NBA_Finals"
 }
 ```
 
@@ -200,8 +200,8 @@ At $7 per 1,000 queries, you can run a web-search agent for less than a cent per
 
 If you created resources while following along, you can remove them to avoid ongoing charges:
 
-- Delete the Gateway target: call `delete_gateway_target` with your `gatewayIdentifier` and `targetId`.
-- If the Gateway was created solely for this walkthrough, delete it with `delete_gateway`.
+1. Delete the Gateway target: call `delete_gateway_target` with your `gatewayIdentifier` and `targetId`.
+2. If the Gateway was created solely for this walkthrough, delete it with `delete_gateway`.
 
 There is no persistent infrastructure on the AWS side beyond these resources. After they are removed, you stop incurring charges.
 
@@ -216,3 +216,6 @@ You can access the Web Search Tool connector today in `us-east-1` (US East (N. V
 To get started, see the [Web Search Tool documentation](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-target-connector-web-search-tool.html).
 
 ## About the authors
+
+- Veda Raman
+- Kalyan Garimella

@@ -5,11 +5,11 @@ original_title: Improving HCLS AI reasoning with open-source agent skills
 url: https://aws.amazon.com/blogs/machine-learning/improving-hcls-ai-reasoning-with-open-source-agent-skills
 date: 2026-09-16
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 6d90a92d9d9a
+body_sha: a2e191c82369
 ---
 
 # 用开源 agent skill 提升 HCLS 的 AI 推理
@@ -81,7 +81,7 @@ skill 安装完成后，Quick Desktop 的 agent 无需额外配置就获得了�
 
 Kiro CLI 的多 agent 架构同时解决了这两个问题。一个轻量的协调器 agent（不加载任何 skill）把 query 路由给八个领域专家，每个专家只加载与其相关的 skill（每个专家约 15K token）。协调器负责意图分类，专家负责领域推理。这种专业化分工按下表定义。
 
-![Kiro CLI 多 agent 架构中八个领域专家 agent 以及分配给各自的 skill 的表格](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/11/ML-21213-2.png)
+[![Kiro CLI 多 agent 架构中八个领域专家 agent 以及分配给各自的 skill 的表格](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/11/ML-21213-2.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/11/ML-21213-2.png)
 
 Kiro CLI 多 agent 架构中八个领域专家 agent 以及分配给各自的 skill 的表格
 
@@ -132,10 +132,10 @@ response = coordinator("Classify NM_000546.6:c.743G>A in TP53 using ACMG criteri
 
 在添加 skill 之前，agent 给出的是一份泛泛的文献综述，罗列已知的 TGFBR1 抑制剂，却没有结构化的排序标准、证据层级或可转化性评估框架。为 agent 配备 skill 之后，它会触发 [drug-repurposing](https://github.com/aws-samples/sample-hcls-agent-skills/blob/main/skills/drug-repurposing/SKILL.md) 与 [translational-research](https://github.com/aws-samples/sample-hcls-agent-skills/blob/main/skills/translational-research/SKILL.md) skill，并完成以下工作：
 
-- agent 套用 DGIdb 查询框架，优先考虑相互作用类型（抑制剂 > 调节剂 > 结合剂）与来源数据库（ChEMBL、DrugBank），而非置信度更低的来源。
-- 它用结构化的证据层级对候选药物排序：直接的靶点结合证据优先于通路层面证据，通路层面证据又优先于表型关联，并把既有适应症相关性作为调节项。
-- 它通过把 TGFBR1 抑制映射到 IPF 的关键病理过程来评估作用机制重叠：成纤维细胞向肌成纤维细胞转化、上皮–间充质转化，以及细胞外基质沉积。
-- 它使用 T0→T1 标准评估临床可转化性，考察原适应症的既有安全性数据、治疗窗的兼容性，以及现有临床前纤维化模型与人类疾病的吻合度。
+1. agent 套用 DGIdb 查询框架，优先考虑相互作用类型（抑制剂 > 调节剂 > 结合剂）与来源数据库（ChEMBL、DrugBank），而非置信度更低的来源。
+2. 它用结构化的证据层级对候选药物排序：直接的靶点结合证据优先于通路层面证据，通路层面证据又优先于表型关联，并把既有适应症相关性作为调节项。
+3. 它通过把 TGFBR1 抑制映射到 IPF 的关键病理过程来评估作用机制重叠：成纤维细胞向肌成纤维细胞转化、上皮–间充质转化，以及细胞外基质沉积。
+4. 它使用 T0→T1 标准评估临床可转化性，考察原适应症的既有安全性数据、治疗窗的兼容性，以及现有临床前纤维化模型与人类疾病的吻合度。
 
 这条 skill 链把表层回答转变为具备监管意识的结构化评估，并给出量化的证据排序。
 
@@ -145,10 +145,10 @@ response = coordinator("Classify NM_000546.6:c.743G>A in TP53 using ACMG criteri
 
 在添加 skill 之前，agent 产出的 pipeline 看似合理但并不完整：常常完全漏掉层级解析、使用过时的 V24 系数，或者在求和之后才应用层级（这会抬高评分）。为 agent 配备 skill 之后，它会触发 [risk-adjustment](https://github.com/aws-samples/sample-hcls-agent-skills/blob/main/skills/risk-adjustment/SKILL.md) 与 [claims-billing-rules](https://github.com/aws-samples/sample-hcls-agent-skills/blob/main/skills/claims-billing-rules/SKILL.md) skill，并完成以下工作：
 
-- agent 生成正确的 SQL，把诊断编码与 `ICD-10-to-HCC` 对照表连接，并在测量年度内去重，确保每个 HCC 对每位成员只计数一次。
-- 它正确实现 V28 的层级解析：HCC 18（伴慢性并发症的糖尿病）取代 HCC 19（不伴并发症的糖尿病），HCC 326（CKD 5 期）取代 HCC 327（CKD 4 期），有助于避免在多个特异性层次上重复计数。
-- 它应用正确的人口学分群，在汇总 HCC 系数之前把成员划入社区、机构或双重资格（dual-eligible）人群，并做年龄/性别调整。
-- 它会主动说明：跳过层级解析会在多个特异性层次上重复计算病情，系统性地抬高 RAF 评分，并在 CMS RADV 审核下形成审计风险。
+1. agent 生成正确的 SQL，把诊断编码与 `ICD-10-to-HCC` 对照表连接，并在测量年度内去重，确保每个 HCC 对每位成员只计数一次。
+2. 它正确实现 V28 的层级解析：HCC 18（伴慢性并发症的糖尿病）取代 HCC 19（不伴并发症的糖尿病），HCC 326（CKD 5 期）取代 HCC 327（CKD 4 期），有助于避免在多个特异性层次上重复计数。
+3. 它应用正确的人口学分群，在汇总 HCC 系数之前把成员划入社区、机构或双重资格（dual-eligible）人群，并做年龄/性别调整。
+4. 它会主动说明：跳过层级解析会在多个特异性层次上重复计算病情，系统性地抬高 RAF 评分，并在 CMS RADV 审核下形成审计风险。
 
 该 skill 支持产出经得起审计的 RAF 评分，而不是会触发 CMS RADV 审计发现问题的虚高估算。
 
@@ -158,10 +158,10 @@ response = coordinator("Classify NM_000546.6:c.743G>A in TP53 using ACMG criteri
 
 在添加 skill 之前，agent 会给出一个看似合理的 pipeline，但可能把偏置场校正排到颅骨剥离之后（这会让脑掩膜产生偏差）、使用不合适的阈值，或者遗漏失效模式检测策略。为 agent 配备 skill 之后，它会触发 [radiology-preprocessing](https://github.com/aws-samples/sample-hcls-agent-skills/blob/main/skills/radiology-preprocessing/SKILL.md) 与 [imaging-study-design](https://github.com/aws-samples/sample-hcls-agent-skills/blob/main/skills/imaging-study-design/SKILL.md) skill，并完成以下工作：
 
-- agent 给出正确的处理顺序并说明理由：先重新定向到标准空间，再在颅骨剥离之前做偏置场校正，然后用针对健康成人调优的参数做脑提取，最后配准到 MNI152 模板。
-- 它解释了这个关键的顺序依赖关系：如果事先没有做偏置场校正，脑边界处的强度不均匀会使颅骨剥离算法去除过多或过少的组织，在颞叶与额叶区域尤为明显。
-- 它提供一份完整的 bash 脚本，包含各阶段的错误检查，以及用于目视检查中间结果的质量控制输出。
-- 它记录每一步的失效模式：方向元数据不正确、表面线圈附近残留信号阴影、提取阈值过宽时混入颈部组织，以及老年受试者脑室边界处的配准失败。
+1. agent 给出正确的处理顺序并说明理由：先重新定向到标准空间，再在颅骨剥离之前做偏置场校正，然后用针对健康成人调优的参数做脑提取，最后配准到 MNI152 模板。
+2. 它解释了这个关键的顺序依赖关系：如果事先没有做偏置场校正，脑边界处的强度不均匀会使颅骨剥离算法去除过多或过少的组织，在颞叶与额叶区域尤为明显。
+3. 它提供一份完整的 bash 脚本，包含各阶段的错误检查，以及用于目视检查中间结果的质量控制输出。
+4. 它记录每一步的失效模式：方向元数据不正确、表面线圈附近残留信号阴影、提取阈值过宽时混入颈部组织，以及老年受试者脑室边界处的配准失败。
 
 该 skill 抓住了会给 VBM 分析引入系统性偏差的那个顺序依赖关系。
 
@@ -265,3 +265,5 @@ agent skill 为你的 HCLS agent 提供结构化的领域方法论。agent skill
 - 在 [Amazon Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/getting-started.html) 上探索基础模型
 
 ## 关于作者
+
+- Michael Hsieh

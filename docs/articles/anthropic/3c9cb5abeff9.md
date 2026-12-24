@@ -3,14 +3,16 @@ vendor: anthropic
 title: Claude Tag 现已在 Slack 全面可用
 original_title: Claude Tag is now generally available in Slack
 url: https://claude.com/resources/articles/claude-tag-generally-available-in-slack
-date: 2026-12-09
+date: 2026-12-08
 lang: zh
-captured: 2026-12-10
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: f2d7063c7772
+body_sha: 7ec8ad514c9f
 ---
+
+在 Slack 中像标记队友一样 @Claude，或者让它监控频道，与团队一起分诊、调查并完成工作。
 
 ![Mila 在 Slack 中请 @Claude 总结这一周的反馈，Claude 回复了一份已经完成的清单](https://assets.claude.com/2d4ad15aee741526041fa24df17a825b7e721d37.png)
 

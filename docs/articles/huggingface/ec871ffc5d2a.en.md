@@ -5,51 +5,29 @@ original_title: mmBERT: ModernBERT goes Multilingual
 url: https://huggingface.co/blog/mmbert
 date: 2025-09-09
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 195135ef7ea4
+body_sha: e9569ad5650d
 ---
 
-# mmBERT: ModernBERT goes Multilingual
-
-					September 9, 2025
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+*September 2025 release report. All rankings and scores refer to the authors’ reported experiments, not a current global leaderboard.*
 
 ## TL;DR
 
-This blog post introduces [mmBERT](https://huggingface.co/collections/jhu-clsp/mmbert-a-modern-multilingual-encoder-68b725831d7c6e3acc435ed4), a state-of-the-art massively multilingual encoder model trained on 3T+ tokens of text in over 1800 languages. It shows significant performance and speed improvements over previous multilingual models, being the first to improve upon XLM-R, while also developing new strategies for effectively learning low-resource languages. mmBERT builds upon ModernBERT for a blazingly fast architecture, and adds novel components to enable efficient multilingual learning.
+This blog post introduces [mmBERT](https://huggingface.co/collections/jhu-clsp/mmbert-a-modern-multilingual-encoder-68b725831d7c6e3acc435ed4), a state-of-the-art massively multilingual encoder model trained on 3T+ tokens of text in over 1800 languages. It shows significant performance and speed improvements over previous multilingual models, improving upon XLM-R on the reported multilingual benchmarks, while also developing new strategies for effectively learning low-resource languages. mmBERT builds upon ModernBERT for a blazingly fast architecture, and adds novel components to enable efficient multilingual learning.
 
 If you are interested in trying out the models yourself, some example boilerplate is available [at the end of this blogpost!](https://huggingface.co/blog/mmbert#usage-examples)
 
 ## Training Data
 
+![Distribution of each phase of pre-training](https://raw.githubusercontent.com/JHU-CLSP/mmBERT/refs/heads/main/assets/data_dist.jpg)
+
 Figure 1: the training data is progressively annealed to include more languages and more uniform sampling throughout training.
 
 mmBERT was trained on a carefully curated multilingual dataset totaling over 3T tokens across three distinct training phases. The foundation of our training data consists of three primary open-source and high-quality web crawls that enable both multilingual coverage and data quality:
 
-**DCLM and Filtered DCLM** provides the highest quality English content available, serving as the backbone for strong English performance (with the filtered data coming from [Dolmino](https://huggingface.co/datasets/allenai/dolmino-mix-1124)). This dataset represents state-of-the-art web filtering techniques and forms a crucial component. Due to the high quality of this data, we use a signficantly higher proportion of English than previous generation multilingual encoder models (up to 18%).
+**DCLM and Filtered DCLM** provides high-quality English content in the authors’ training mixture, serving as the backbone for strong English performance (with the filtered data coming from [Dolmino](https://huggingface.co/datasets/allenai/dolmino-mix-1124)). This dataset represents state-of-the-art web filtering techniques and forms a crucial component. Due to the high quality of this data, we use a signficantly higher proportion of English than previous generation multilingual encoder models (up to 18%).
 
 **FineWeb2** delivers broad [multilingual web content](https://huggingface.co/datasets/HuggingFaceFW/fineweb-2) covering over 1,800 languages. This dataset enables our extensive multilingual coverage while maintaining reasonable quality standards across diverse language families and scripts.
 
@@ -71,9 +49,9 @@ We use the same core architecture as ModernBERT-base with 22 layers and 1152 int
 
 Our training follows a carefully designed three-phase schedule:
 
-- **Pre-training (2.3T tokens)**: Warmup and stable learning rate phase using 60 languages with 30% mask rate
-- **Mid-training (600B tokens)**: Context extension to 8192 tokens, higher-quality data, expanded to 110 languages with 15% mask rate
-- **Decay phase (100B tokens)**: Inverse square root learning rate decay, all 1,833 languages included with 5% mask rate
+1. **Pre-training (2.3T tokens)**: Warmup and stable learning rate phase using 60 languages with 30% mask rate
+2. **Mid-training (600B tokens)**: Context extension to 8192 tokens, higher-quality data, expanded to 110 languages with 15% mask rate
+3. **Decay phase (100B tokens)**: Inverse square root learning rate decay, all 1,833 languages included with 5% mask rate
 
 ### Novel Training Techniques
 
@@ -89,9 +67,33 @@ Our training follows a carefully designed three-phase schedule:
 
 ### Natural Language Understanding (NLU)
 
+[Original table](https://raw.githubusercontent.com/JHU-CLSP/mmBERT/refs/heads/main/assets/glue.jpeg)
+
+| Model | CoLA | SST-2 | MRPC | STS-B | QQP | MNLI | QNLI | RTE | Avg |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mDistilBERT | 34.7 | 89.4 | 90.5 | 87.5 | 86.6 | 79.0 | 87.5 | 73.3 | 77.5 |
+| Multilingual MiniLM | 25.4 | 91.6 | 91.3 | 88.6 | 87.7 | 82.1 | 89.7 | 75.8 | 78.3 |
+| mmBERT small | 61.8 | 93.1 | 91.6 | 90.3 | 88.6 | 85.8 | 91.9 | 81.9 | 84.7 |
+| EuroBERT 210m | 36.8 | 90.6 | 92.4 | 89.8 | 88.3 | 85.3 | 91.3 | 78.3 | 81.2 |
+| XLM-R base | 54.2 | 93.1 | 92.2 | 89.4 | 88.5 | 85.0 | 90.6 | 78.7 | 83.3 |
+| mGTE base | 54.7 | 93.3 | 92.7 | 89.9 | 89.0 | 85.3 | 91.1 | 82.3 | 84.0 |
+| mmBERT base | 61.9 | 94.0 | 91.9 | 91.0 | 89.4 | 87.7 | 93.3 | 85.6 | 86.3 |
+| ModernBERT base | 65.3 | 95.3 | 90.9 | 91.5 | 89.4 | 88.8 | 93.7 | 87.7 | 87.4 |
+
 Table 1: Performance on GLUE (English)
 
 **English Performance**: On the English GLUE benchmark ([Table 1](https://huggingface.co/blog/mmbert#table1)), mmBERT base achieves strong performance, substantially outperforming other multilingual models like XLM-R (multilingual RoBERTa) base and mGTE base, while remaining competitive to English-only models despite less than 25% of the mmBERT training data being English.
+
+[Original table](https://raw.githubusercontent.com/JHU-CLSP/mmBERT/refs/heads/main/assets/xtreme.jpeg)
+
+| Model | XNLI | PAWS-X | XCOPA | XQuAD | MLQA | TyDiQA | WikiANN | UDPOS | Avg |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mDistilBERT | 60.8 | 80.2 | 52.7 | 49.4 | 43.5 | 44.2 | 54.5 | 67.1 | 56.5 |
+| Multilingual MiniLM | 71.2 | 84.6 | 59.2 | 68.2 | 56.8 | 63.0 | 59.2 | 74.2 | 67.1 |
+| mmBERT small | 73.6 | 86.7 | 61.8 | 73.0 | 62.5 | 66.7 | 54.3 | 70.6 | 68.6 |
+| XLM-R base | 74.6 | 85.9 | 61.2 | 73.4 | 62.1 | 70.5 | 61.4 | 74.3 | 70.4 |
+| mGTE base | 73.9 | 86.4 | 63.6 | 75.7 | 64.3 | 69.9 | 60.7 | 74.3 | 71.1 |
+| mmBERT base | 77.1 | 87.7 | 67.5 | 77.6 | 66.0 | 74.5 | 58.2 | 74.0 | 72.8 |
 
 Table 2: Performance on XTREME (Multilingual)
 
@@ -101,27 +103,72 @@ The model performs well across most categories, with the exception of some struc
 
 ### Retrieval Performance
 
+[Original table](https://raw.githubusercontent.com/JHU-CLSP/mmBERT/refs/heads/main/assets/mteb-english.jpeg)
+
+| Model | Pair-class. | Class. | STS | Retrieve | Cluster | Rerank | Summ. | Avg |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Multilingual MiniLM | 77.3 | 59.3 | 71.9 | 35.0 | 36.9 | 42.4 | 19.3 | 48.9 |
+| mDistilBERT | 75.9 | 59.0 | 72.4 | 38.4 | 38.3 | 42.7 | 19.4 | 49.4 |
+| mmBERT small | 78.9 | 62.1 | 74.1 | 40.7 | 40.8 | 44.1 | 23.6 | 52.1 |
+| EuroBERT 210m | 79.5 | 62.3 | 73.6 | 43.0 | 40.3 | 43.3 | 21.5 | 51.9 |
+| XLM-R base | 79.3 | 63.9 | 73.4 | 39.8 | 39.3 | 44.2 | 24.2 | 52.0 |
+| mGTE base | 79.9 | 64.3 | 74.4 | 43.7 | 40.2 | 43.7 | 23.0 | 52.7 |
+| ModernBERT base | 80.5 | 65.6 | 75.5 | 44.8 | 43.3 | 44.1 | 22.6 | 53.8 |
+| mmBERT base | 80.2 | 64.8 | 74.8 | 44.9 | 41.7 | 44.9 | 26.0 | 53.9 |
+
 Table 3: Performance on MTEB v2 English
 
-**English Retrieval**: Even though mmBERT is designed for massively multilingual settings, in the MTEB v2 English benchmarks ([Table 3](https://huggingface.co/blog/mmbert#table3)), mmBERT shows significant gains over previous multilingual models and even ties the capabilities of English-only models like ModernBERT!
+**English Retrieval**: Even though mmBERT is designed for massively multilingual settings, in the MTEB v2 English benchmarks ([Table 3](https://huggingface.co/blog/mmbert#table3)), mmBERT shows significant gains over previous multilingual models and matches the reported English MTEB aggregate of ModernBERT (53.9 versus 53.8). The separate multilingual retrieval column is 45.8 for mmBERT and 46.4 for mGTE; aggregate and retrieval-only scores must not be conflated.
+
+[Original table](https://raw.githubusercontent.com/JHU-CLSP/mmBERT/refs/heads/main/assets/mteb-multilingual.jpeg)
+
+| Model | Bitext-mining | Pair-class. | Class. | STS | Retrieve | Multilabel-class. | Cluster | Rerank | Avg |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mDistilBERT | 37.2 | 76.6 | 50.3 | 62.1 | 36.7 | 14.6 | 37.5 | 62.2 | 47.1 |
+| Multilingual MiniLM | 46.6 | 76.7 | 51.0 | 64.6 | 35.6 | 14.0 | 34.9 | 64.1 | 48.4 |
+| mmBERT small | 50.5 | 77.4 | 50.4 | 64.8 | 41.9 | 15.5 | 38.7 | 66.1 | 50.7 |
+| XLM-R base | 56.6 | 78.2 | 54.5 | 66.0 | 43.0 | 15.5 | 38.1 | 67.6 | 52.4 |
+| mGTE base | 52.6 | 78.5 | 53.1 | 66.2 | 46.4 | 17.2 | 38.8 | 69.1 | 52.7 |
+| mmBERT base | 59.2 | 79.2 | 53.6 | 67.1 | 45.8 | 17.5 | 40.2 | 69.9 | 54.1 |
 
 Table 4: Performance on MTEB v2 Multilingual
 
 **Multilingual Retrieval**: mmBERT shows consistent improvements on MTEB v2 multilingual benchmarks compared to other models ([Table 4](https://huggingface.co/blog/mmbert#table4)).
 
+[Original table](https://raw.githubusercontent.com/JHU-CLSP/mmBERT/refs/heads/main/assets/coir.jpeg)
+
+| Model | Apps | CosQA | Synthetic-Text2sql | CodeSearchNet | SN-CCR | CodeTrans-Contest | CodeTrans-DL | StackOverflow-QA | CodeFeedback-ST | CodeFeedback-MT | Avg |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mDistilBERT | 2.7 | 8.4 | 35.2 | 69.4 | 31.0 | 27.5 | 21.0 | 45.8 | 37.4 | 22.8 | 30.1 |
+| Multilingual MiniLM | 2.2 | 7.6 | 22.7 | 59.8 | 21.8 | 24.9 | 22.4 | 40.4 | 35.6 | 22.6 | 26.0 |
+| mmBERT small | 4.3 | 19.5 | 41.5 | 64.1 | 38.4 | 56.3 | 32.9 | 60.3 | 52.4 | 40.7 | 41.0 |
+| XLM-R base | 3.1 | 13.2 | 30.5 | 75.6 | 30.7 | 34.4 | 22.1 | 51.2 | 47.3 | 28.1 | 33.6 |
+| mGTE base | 3.8 | 13.2 | 33.8 | 74.8 | 39.1 | 45.2 | 30.6 | 58.0 | 50.3 | 39.9 | 38.9 |
+| mmBERT base | 6.1 | 24.6 | 48.1 | 63.8 | 41.7 | 54.9 | 33.0 | 62.1 | 55.5 | 32.4 | 42.2 |
+| EuroBERT 210m | 5.6 | 20.3 | 43.0 | 77.0 | 43.8 | 62.2 | 35.0 | 64.4 | 57.2 | 44.6 | 45.3 |
+
 Table 5: Performance on CoIR code benchmark
 
-**Code Retrieval**: Due to the modern tokenizer (based on Gemma 2) mmBERT also shows strong coding performance ([Table 5](https://huggingface.co/blog/mmbert#table5)), making mmBERT suitable for any type of textual data. The only model that outperforms it is EuroBERT, which was able to use the non-publicly accessible Stack v2 dataset.
+**Code Retrieval**: Due to the modern tokenizer (based on Gemma 2) mmBERT also shows strong coding performance ([Table 5](https://huggingface.co/blog/mmbert#table5)), supporting its use on varied textual data. In the reported CoIR comparison the only model that outperforms it is EuroBERT, which was able to use the non-publicly accessible Stack v2 dataset.
 
 ## Learning Languages in the Decay Phase
 
 One of mmBERT's most significant novel features is demonstrating that low-resource languages can be effectively learned during the short decay phase of training. We validated this approach by testing on languages only introduced during the final 100B token decay phase.
 
+![Improvements from adding new languages in the decay phase](https://raw.githubusercontent.com/JHU-CLSP/mmBERT/refs/heads/main/assets/low_resource_merge.jpg)
+
+| Model | English focus | 110 langs | 1833 langs | Merged |
+| --- | ---: | ---: | ---: | ---: |
+| Small TiQuAD | 15.7 | 15.5 | 20.1 | 20.1 |
+| Small FoQA | 57.0 | 53.7 | 70.8 | 72.8 |
+| Base TiQuAD | 17.3 | 17.8 | 29.9 | 26.8 |
+| Base FoQA | 59.0 | 60.4 | 76.0 | 73.5 |
+
 Figure 2: adding more than 1700 languages in the decay phase allows for rapid learning, which we keep through model merging.
 
 **Dramatic Performance Gains**: Testing on TiQuaD (Tigrinya) and FoQA (Faroese), we observed substantial improvements when these languages were included in the decay phase, as shown in [Figure 2](https://huggingface.co/blog/mmbert#figure2). The results demonstrate the effectiveness of our progressive language learning approach.
 
-**Competitive with Large Models**: Despite only seeing these languages in the final training phase, mmBERT achieves performance levels that exceed much larger models. On Faroese question answering where LLMs have been benchmarked, mmBERT outperforms Google Gemini 2.5 Pro and OpenAI o3.
+**Competitive with Large Models**: Despite only seeing these languages in the final training phase, mmBERT achieves performance levels that exceed much larger models. In the reported Faroese question-answering benchmark comparison, mmBERT scores above Google Gemini 2.5 Pro and OpenAI o3. This is task-specific and does not establish overall superiority in Faroese or general reasoning.
 
 **Rapid Learning Mechanism**: The success of decay-phase language learning stems from the model's ability to leverage its strong multilingual foundation built during earlier phases. When exposed to new languages, the model can quickly adapt existing cross-lingual representations rather than learning from scratch.
 
@@ -130,6 +177,8 @@ Figure 2: adding more than 1700 languages in the decay phase allows for rapid le
 ## Efficiency Improvements
 
 mmBERT delivers substantial efficiency gains over previous multilingual encoder models through architectural improvements inherited from ModernBERT:
+
+![mmBERT is much more efficient than previous multilingual models](https://raw.githubusercontent.com/JHU-CLSP/mmBERT/refs/heads/main/assets/inference_times.jpg)
 
 Figure 3: mmBERT is significantly more efficient than previous multilingual models, up to 2-4x as much!
 
@@ -142,7 +191,7 @@ Figure 3: mmBERT is significantly more efficient than previous multilingual mode
 
 **Sequence Length Scaling**: Unlike older models limited to 512 tokens, mmBERT handles up to 8,192 tokens efficiently while maintaining high throughput. This makes it suitable for longer document processing tasks that are increasingly common in multilingual applications.
 
-**Energy Efficiency**: The combination of better throughput and modern architecture results in lower computational costs for inference, making mmBERT more practical for production deployments where multilingual support is needed at scale.
+**Inference efficiency**: Better throughput and architecture can reduce inference compute cost; the article does not report separate energy measurements, making mmBERT more practical for production deployments where multilingual support is needed at scale.
 
 These efficiency improvements make mmBERT not just more accurate than previous multilingual encoders, but also significantly more practical for real usage.
 
@@ -181,9 +230,11 @@ for text in texts:
 
 ## Fine-tuning Examples
 
+The historical training examples include model upload steps. Disable uploads unless intended, verify data licenses and runtime/memory requirements, and re-encode existing indexes when changing embedding models.
+
 ### Encoders
 
-Click to see how to finetune this into a dense embedding model using Sentence Transformers
+Example for fine-tuning into a dense embedding model using Sentence Transformers
 
 ```
 import argparse
@@ -279,7 +330,7 @@ if __name__ == "__main__":
     main()
 ```
 
-Click to see how to finetune this into a multi-vector embedding model with PyLate
+Example for fine-tuning into a multi-vector embedding model with PyLate
 
 ```
 from datasets import load_dataset
@@ -361,7 +412,7 @@ if __name__ == "__main__":
     main()
 ```
 
-Click to see how to finetune this into a sparse retrieval model using Sentence Transformers
+Example for fine-tuning into a sparse retrieval model using Sentence Transformers
 
 ```
 import logging
@@ -451,7 +502,7 @@ model.save_pretrained(f"models/{run_name}/final")
 model.push_to_hub(run_name)
 ```
 
-Click to see how to finetune this into a reranker model using Sentence Transformers
+Example for fine-tuning into a reranker model using Sentence Transformers
 
 ```
 import logging
@@ -633,6 +684,8 @@ if __name__ == "__main__":
     main()
 ```
 
+The official model configuration for both variants reports 22 layers, 256,000 vocabulary entries and 8,192 max positions; hidden sizes are 768 (base) and 384 (small). Both public model cards list MIT. Training examples that set an Apache-2.0 model-card field do not override upstream or dataset terms.
+
 ## Model Family and Links
 
 **Standard Models:**
@@ -644,46 +697,6 @@ if __name__ == "__main__":
 
 - [🤗 mmBERT Model Collection](https://huggingface.co/collections/jhu-clsp/mmbert-a-modern-multilingual-encoder-68b725831d7c6e3acc435ed4)
 - [📝 Paper](https://arxiv.org/abs/2509.06888)
-- [🗂️ Training Data](https://huggingface.co/datasets/jhu-clsp/mmbert-pretrain-p1-fineweb2-langs) (3T+ tokens, fully open)
+- [🗂️ Training Data](https://huggingface.co/datasets/jhu-clsp/mmbert-pretrain-p1-fineweb2-langs) (published training-data entry; check individual dataset licenses and access conditions)
 - [💻 GitHub Repository](https://github.com/jhu-clsp/mmBERT)
 - [📊 Training Checkpoints](https://huggingface.co/jhu-clsp/mmBERT-checkpoints) for studying training or continued pre-training
-
-### Community
-
-StephennFernandes
-
-Sep 12, 2025
-
-can someone point me to how can i use the mmBERT model for BERTscore , a translation eval metric
-
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/6362d9712691058b19de1ba4/Hdqj5aGrFJJbF7oUSzoIh.jpeg)](https://huggingface.co/orionweller)
-
-
-orionweller
-
-Article author
-
-Sep 17, 2025
-
-Hi [@StephennFernandes](https://huggingface.co/StephennFernandes) ! It's been a while since I used BERTScore, but wherever you see another BERT model (or XLM-R or similar) feel free to replace the model name with mmBERT. I would suggest checking out [https://github.com/Tiiiger/bert_score](https://github.com/Tiiiger/bert_score) for more details and perhaps raising an issue there if it's unclear.
-
-deleted
-
-Oct 31, 2025
-
-
-This comment has been hidden
-
-
-
-
-
-
-
-
-
-## Models mentioned in this article 3
-
-## Datasets mentioned in this article 4
-
-## Collections mentioned in this article 1

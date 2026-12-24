@@ -5,12 +5,11 @@ original_title: Modernizing mainframe Assembler to Java using Amazon Bedrock and
 url: https://aws.amazon.com/blogs/machine-learning/modernizing-mainframe-assembler-to-java-using-amazon-bedrock-and-aws-transform
 date: 2026-11-16
 lang: en
-captured: 2026-11-17
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 991c1808ee20
+body_sha: 647d0e57b522
 ---
-
 
 # Modernizing mainframe Assembler to Java using Amazon Bedrock and AWS Transform
 
@@ -40,7 +39,7 @@ You can transform legacy mainframe Assembler applications tightly bounded with C
 
 Your current architecture represents a traditional mainframe environment where Assembler programs execute batch processes, connected with COBOL, interact with databases, and process files. At its core, JCL (Job Control Language) jobs trigger Assembler program execution at scheduled intervals. These programs read input from VSAM (Virtual Storage Access Method) and sequential files and perform operations against IBM Db2 for z/OS. Your business logic executes using low-level register operations (direct CPU register manipulation) and memory management. Output is written back to files or database tables, and job completion status is reported through JCL return codes. All of this runs on IBM z/OS mainframe infrastructure.
 
-![Mainframe architecture with JCL-triggered Assembler batch programs accessing VSAM files and IBM Db2 for z/OS](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/10/ML-20283-1-1.png)
+[![Mainframe architecture with JCL-triggered Assembler batch programs accessing VSAM files and IBM Db2 for z/OS](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/10/ML-20283-1-1.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/10/ML-20283-1-1.png)
 
 Figure 1: Mainframe Assembler architecture
 
@@ -57,7 +56,7 @@ If COBOL source code is already available, you follow the conventional approach 
 - Human-in-the-loop validation at critical stages.
 - Automated code conversion with functional equivalence testing.
 
-![End-to-end AWS workflow transforming Assembler to Java through five phases, from business rules extraction to COBOL-to-Java](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/10/ML-20283-2-1.png)
+[![End-to-end AWS workflow transforming Assembler to Java through five phases, from business rules extraction to COBOL-to-Java](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/10/ML-20283-2-1.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/10/ML-20283-2-1.png)
 
 Figure 2: End-to-end Assembler-to-Java transformation architecture on AWS, showing five main phases: business rules extraction, spec-driven data flow, Assembler-to-COBOL conversion, validation, and COBOL-to-Java transformation
 
@@ -369,3 +368,7 @@ To evaluate the full service landscape and understand how the components fit tog
 Tell us about your modernization journey and share your thoughts in the comments.
 
 ## About the authors
+
+- Abhishek Ashish
+- Manish Roy
+- Sravanthi Bikkina

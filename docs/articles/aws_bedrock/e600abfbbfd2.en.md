@@ -1,16 +1,15 @@
 ---
 vendor: aws_bedrock
 title: Discover tools at runtime with AWS Agent Registry
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/discover-tools-at-runtime-with-aws-agent-registry
 date: 2026-10-20
 lang: en
-captured: 2026-10-21
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 195aca48f921
+body_sha: b38fb92f5813
 ---
-
 
 # Discover tools at runtime with AWS Agent Registry
 
@@ -26,7 +25,7 @@ This post walks through the Discover → Instantiate → Execute loop demonstrat
 
 The orchestrator agent in this sample has no built-in knowledge of tools or agents.
 
-![Comparison of hardcoded tool endpoints versus runtime discovery with AWS Agent Registry](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21108-1-1.png)
+[![Comparison of hardcoded tool endpoints versus runtime discovery with AWS Agent Registry](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21108-1-1.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21108-1-1.png)
 
 Figure 1: Without AWS Agent Registry (left), endpoints are hardcoded and adding a new agent means code changes plus redeployment. With AWS Agent Registry (right), the orchestrator discovers capabilities through semantic search and new integrations are usable after registration and approval
 
@@ -42,7 +41,7 @@ For each returned record, the orchestrator constructs a client from the descript
 
 An ephemeral inner agent is built with only the dynamically-discovered tools. The large language model (LLM) picks the right one(s) for the request, and the result is synthesized back to the user. After the turn finishes, the inner agent and its clients are torn down. The next request gets a fresh search and a fresh tool set.
 
-![End-to-end architecture: the orchestrator queries AWS Agent Registry, then invokes MCP servers through AgentCore Gateway and A2A agents on AgentCore runtime](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21108-2-1.png)
+[![End-to-end architecture: the orchestrator queries AWS Agent Registry, then invokes MCP servers through AgentCore Gateway and A2A agents on AgentCore runtime](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21108-2-1.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21108-2-1.png)
 
 Figure 2: End-to-end architecture. A single orchestrator on Amazon Bedrock AgentCore runtime queries AWS Agent Registry. Matched MCP servers are invoked through Amazon Bedrock AgentCore Gateway, and matched A2A agents are invoked on Amazon Bedrock AgentCore runtime
 
@@ -175,7 +174,7 @@ In the sample scenario, a return-and-refund query retrieves the Customer Support
 
 The orchestrator is a [Strands agent](https://strandsagents.com/latest/) deployed to [Amazon Bedrock AgentCore runtime](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime.html). It exposes `discover_and_execute`, which searches the Registry, parses each returned descriptor, creates the corresponding [MCP](https://modelcontextprotocol.io/) or [A2A](https://a2a-protocol.org/latest/) client, and builds a request-scoped inner agent from only those discovered capabilities.
 
-![The orchestrator’s per-request flow, where an outer agent searches the Registry and assembles a request-scoped inner agent from the results](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21108-3-1.png)
+[![The orchestrator’s per-request flow, where an outer agent searches the Registry and assembles a request-scoped inner agent from the results](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21108-3-1.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21108-3-1.png)
 
 Figure 3: The orchestrator’s per-request flow. The outer agent translates the user request into a Registry search. The inner agent is assembled from the search results and torn down at the end of the turn
 
@@ -329,3 +328,6 @@ Run the [runtime-discovery sample](https://github.com/ach1ntya/agentcore-samples
 - [AWS Agent Registry general availability technical blog post](https://aws.amazon.com/blogs/machine-learning/manage-agents-tools-and-skills-at-scale-with-aws-agent-registry/)
 
 ## About the authors
+
+- Vibhu Pareek
+- Shubham Gupta

@@ -5,11 +5,13 @@ original_title: Morgan Stanley works with Claude to investigate financial differ
 url: https://claude.com/resources/articles/morgan-stanley-works-with-claude
 date: 2026-12-18
 lang: en
-captured: 2026-12-20
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 671e2958fbae
+body_sha: cdae535422f0
 ---
+
+Morgan Stanley worked with Anthropic to create agents that trace information and investigate exceptions, giving finance and fund specialists more time for work that requires their judgment.
 
 When [Morgan Stanley (opens in new tab)](https://www.morganstanley.com/) closes its books each month, finance staff known as controllers trace information across multiple systems to find out why some records don’t match. Morgan Stanley worked with Anthropic to build an AI agent that helps them investigate. The first month it was used, the agent processed 18,000 differences, or *breaks* as they’re known in finance, across multiple systems to investigate and identify their causes.
 
@@ -32,67 +34,3 @@ As hedge funds become more complex, administering them typically requires more m
 "AI agents have the potential to fundamentally change the economics of fund administration," said Jessica Zoob, Chief Executive Officer of Morgan Stanley Fund Services. "Every new client and layer of complexity has historically meant more manual work. With Claude, we can start to break that link—absorbing complexity into our workflows so we can grow with our clients and serve them better and faster. Our ambition is to agentify the business, not just automate individual tasks."
 
 Across both businesses, Morgan Stanley professionals remain accountable for oversight, controls, and outcomes. Shared technology, testing, and monitoring will let teams build on existing agents rather than start from scratch each time.
-
-Article
-
-Dec 17, 2026
-
-### How T-Mobile uses Claude to reimagine the customer experience
-
-From launching new wireless experiences to tackling complex engineering challenges in minutes, T-Mobile is using Claude to improve how it builds technology and delivers better customer experiences.
-
-Claude Code
-
-Article
-
-Dec 15, 2026
-
-### Bringing Salesforce into Claude
-
-Sellers can now research companies, prep for calls, review pipeline, and draft CRM updates with our new Salesforce in Claude plugin.
-
-Claude Enterprise
-
-Article
-
-Dec 14, 2026
-
-### Introducing the reseller program for the Claude Partner Network
-
-Article
-
-Dec 2, 2026
-
-### New ways to build with Claude on AWS
-
-Claude Managed Agents for Amazon Bedrock and Claude via AWS AI Factories give customers more choice in how they build agents and where they deploy Claude.
-
-Claude Managed Agents
-
-Article
-
-Nov 12, 2026
-
-### J.Crew brings its signature approach to styling to life with Claude
-
-J.Crew's new Style Advisor uses Claude to offer a more personalized way to shop online, with complete looks instead of individual products.
-
-Claude Code
-
-Article
-
-Nov 9, 2026
-
-### JPMorganChase expands Claude Code to more employees across the firm
-
-Claude Code
-
-## Transform how your organization operates with Claude
-
-[See pricing](https://claude.com/pricing#api)[Contact sales](https://claude.com/contact-sales)
-
-### Get the developer newsletter
-
-Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.
-
-Please provide your email address if you'd like to receive our monthly developer newsletter. By submitting, you acknowledge the Anthropic [Privacy Policy(opens in new tab)](https://www.anthropic.com/legal/privacy) and can unsubscribe at any time.

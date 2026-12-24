@@ -5,27 +5,13 @@ original_title: Build AI agents with the Mistral Agents API
 url: https://mistral.ai/news/agents-api
 date: 2025-05-27
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 4b1707eaae05
+body_sha: 4c4a30a000f8
 ---
 
-Product
-
-# Build AI agents with the Mistral Agents API
-
-May 27, 2025
-
-By Mistral AI
-
-
-5 min read
-
-
-
-
-![Cover](https://mistral.ai/_astro/f2a4b295-ff64-4c16-a42a-14f858c65766_ZHm3tW.webp?dpl=6abbd11780b53c00082eea6f)
+![Cover](https://mistral.ai/_astro/f2a4b295-ff64-4c16-a42a-14f858c65766_ZBh7Na.webp?dpl=6b2c022f2c22af6148159712)
 
 Today we announce our new Agents API, a major step forward in making AI more capable, useful, and an active problem-solver.
 
@@ -83,7 +69,7 @@ Each agent can be equipped with powerful built-in connectors, which are tools th
 - [Web search](https://docs.mistral.ai/agents/connectors/websearch/)The Agents API offers web search as a connector, enabling developers to combine Mistral models with diverse, up-to-date information from web search, reputable news, and other sources. This integration facilitates the delivery of up-to-date, informed, evidence-supported responses.
 Agents with web search capabilities show a significant improvement in performance. In the SimpleQA benchmark, Mistral Large and Mistral Medium with web search achieve scores of 75% and 82.32%, respectively, compared to 23% and 22.08% without web search (see figure below).SimpleQA Accuracy (Higher is better)
 - [MCP tools](https://docs.mistral.ai/agents/mcp/)The Agents API SDK can also leverage tools built on the Model Context Protocol (MCP)—an open, standardized protocol that enables seamless integration between agents and external systems. MCP tools provide a flexible and extensible interface for agents to access real-world context, including APIs, databases, user data, documents, and other dynamic resources. Check out the [Github](https://mistral.ai/news/agents-api/#demo-github), [Financial Analyst](https://mistral.ai/news/agents-api/#demo-finance), and [Linear](https://mistral.ai/news/agents-api/#demo-linear) MCP demos to learn how to use MCP tools with Mistral Agents in action.
-![Mcp Mistral](https://cms.globalaegis.net/api/legacy-media/file/5a0eb67b-819c-4a3f-9cc0-7dba190d58d2.svg)
+![Mcp Mistral](https://cms.mistral.ai/api/legacy-media/file/5a0eb67b-819c-4a3f-9cc0-7dba190d58d2.svg)
 
 ## Memory and context with stateful conversations.
 
@@ -91,7 +77,8 @@ The Agents API provides robust conversation management through a flexible and st
 
 - [Conversation management](https://docs.mistral.ai/agents/agents_basics/#conversations)There are two ways to start a conversation:
 Each conversation maintains a structured history through conversation entries, ensuring that the context is preserved across interactions.
-- With an Agent: Create a conversation with a specific agent_id to leverage its specialized capabilities.Direct Access: Start a conversation by directly specifying the model and completion parameters, providing quick access to built-in connectors.
+    1. With an Agent: Create a conversation with a specific agent_id to leverage its specialized capabilities.
+    2. Direct Access: Start a conversation by directly specifying the model and completion parameters, providing quick access to built-in connectors.
 - [Stateful interactions and conversation branching](https://docs.mistral.ai/agents/agents_basics/#continue-a-conversation-working)Developers are no longer required to monitor conversion history; they have the ability to view past conversations. They can always continue any conversation or initiate new conversation paths from any point.
 - [Streaming output](https://docs.mistral.ai/agents/agents_basics/#streaming-output-working)The API also supports streaming outputs, both when starting a conversation and continuing a previous one. This feature allows for real-time updates and interactions.
 
@@ -99,7 +86,7 @@ Each conversation maintains a structured history through conversation entries, e
 
 The true power of our Agents API lies in its ability to orchestrate multiple agents to solve complex problems. Through dynamic orchestration, agents can be added or removed from a conversation as needed—each one contributing its unique capabilities to tackle different parts of a problem.
 
-![Agents](https://cms.globalaegis.net/api/legacy-media/file/55ca02be-4dfa-4f0e-ba6a-adc7c54dce4c.svg)
+![Agents](https://cms.mistral.ai/api/legacy-media/file/55ca02be-4dfa-4f0e-ba6a-adc7c54dce4c.svg)
 
 - [Creating an agentic workflow](https://docs.mistral.ai/agents/handoffs/#create-an-agentic-workflow)To build a workflow with handoffs, start by creating all necessary agents. You can create as many agents as needed, each with specific tools and models, to form a tailored workflow.
 - [Agent handoffs](https://docs.mistral.ai/agents/handoffs/)Once agents are created, define which agents can hand off tasks to others. For example, a finance agent might delegate tasks to a web search agent or a calculator agent based on the conversation's needs.

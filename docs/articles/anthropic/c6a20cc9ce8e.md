@@ -5,14 +5,18 @@ original_title: Uber's CISO on building an insider threat program for AI
 url: https://claude.com/resources/articles/uber-s-ciso-on-building-an-insider-threat-program-for-ai
 date: 2026-10-13
 lang: zh
-captured: 2026-10-15
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: c90802ec39ce
+body_sha: 3f259b3e96f4
 ---
 
+Uber 首席信息安全官 Philip Martin 谈 AI 智能体监控和可观测性的重要性，以及 Uber 的开源工具如何与 Enterprise Frontier Safeguards 协作。
+
 Uber 运营着全球最大的实时交易市场之一，每天产生超过 4000 万次出行和配送订单。Philip Martin 是 Uber 的首席信息安全官（CISO），他带领的团队守护着 Uber 的数据，以及现实世界中使用这一平台的乘客、司机和骑手。早在 Claude Code 出现之前，他的团队就开始与 Claude 一起做威胁建模，当时要靠手工拼装上下文。如今有了 Claude Fable，Claude 能自己从代码、设计文档和工单历史中收集这些上下文。
+
+[观看原始访谈视频](https://assets.claude.com/f2bc047aa4369aea3fde5d2e73ed2c09c4fb8fdc.mp4)
 
 Martin 认为，AI 智能体也需要企业如今已经在为员工运行的那类内部威胁防控体系。我们就这一思路与他聊了聊：他为什么如此在意无意的误用，以及 Uber 的开源监控工具如何与 Enterprise Frontier Safeguards 协同工作。
 
@@ -53,52 +57,3 @@ Anthropic 和 Uber 有一个共同点：对安全的专注刻在骨子里，尽�
 前沿模型带来了同样的风险。这些模型可能被人指使，越出我们期望它们运作的约束范围。所以我们需要面向 AI 的对等能力。那套针对模型的内部威胁防控体系，将是我们把这些系统安全、稳妥地铺开的关键。
 
 *进一步了解 [Enterprise Frontier Safeguards](https://www.anthropic.com/news/enterprise-frontier-safeguards)。*
-
-文章
-
-2026 年 10 月 8 日
-
-### Block 如何让 Claude Fable 在上千个 pull request 中协同调度
-
-Block 的 AI 能力负责人 Bradley Axen，谈他的团队如何评测新的大语言模型、Claude Fable 5 如何统筹公司范围内的代码迁移，以及为什么安全防护措施是负责任地大规模部署前沿智能的关键一环。
-
-Claude Enterprise
-
-文章
-
-2026 年 10 月 6 日
-
-### Comcast 和 Booz Allen 如何用 Claude Mythos 挖掘漏洞利用链、加固代码库
-
-Comcast 和 Booz Allen 的安全团队通过 Project Glasswing 使用 Claude Mythos 级模型，找到了现有扫描器漏掉的漏洞，并完成验证和修复。
-
-文章
-
-2026 年 9 月 29 日
-
-### 可以被带教的智能体：Asana 如何用 Claude 组建人机混合团队
-
-Asana 首席产品官 Arnab Bose，谈 Asana 如何把 AI 智能体当作团队成员来运作：限定范围的角色、共享的记忆，以及人人都看得见的工作。
-
-Claude Platform
-
-文章
-
-2026 年 9 月 28 日
-
-### 用 Claude 自动化评测设计与 hillclimbing
-
-如何在不自欺的前提下设计评测并对其 hillclimbing，以及 claude-api skill 的 build-eval 与 hillclimb 命令如何把它们付诸实践。
-
-Claude Platform
-
-
-## 用 Claude 变革组织的运作方式
-
-[查看 pricing](https://claude.com/pricing#api)[联系销售](https://claude.com/contact-sales)
-
-### 订阅开发者通讯
-
-产品更新、操作指南、社区聚焦等内容，每月送达你的邮箱。
-
-如果你希望接收我们每月的开发者通讯，请提供你的邮箱地址。你可以随时退订。

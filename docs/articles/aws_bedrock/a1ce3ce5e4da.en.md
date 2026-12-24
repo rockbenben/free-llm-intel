@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Fast-track SOP processing using Amazon Bedrock
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/fast-track-sop-processing-using-amazon-bedrock
 date: 2025-06-02
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: dbefbb0c4bcc
+body_sha: 0324011c3518
 ---
 
 # Fast-track SOP processing using Amazon Bedrock
@@ -62,9 +62,11 @@ Our experiments used Anthropic’s Claude 3 Opus large language model (LLM) on A
 
 We focused on the following approaches:
 
-- **Full document match **– Comparing the full text of the regulatory guidance and SOP documents
-- **Text similarity** – This approach consists of two options:  **Vector embeddings** – Measuring the semantic similarity between the guidance and SOP texts **Keyword Search** – Identifying relevant keywords and their occurrences in the documents
-- **Taxonomy topic match** – Mapping the guidance and SOP content to a taxonomic structure to identify topical relationships
+1. **Full document match** – Comparing the full text of the regulatory guidance and SOP documents
+2. **Text similarity** – This approach consists of two options:
+    - **Vector embeddings** – Measuring the semantic similarity between the guidance and SOP texts
+    - **Keyword Search** – Identifying relevant keywords and their occurrences in the documents
+3. **Taxonomy topic match** – Mapping the guidance and SOP content to a taxonomic structure to identify topical relationships
 
 This post details the approaches we explored and the learnings from our experiments.
 
@@ -142,8 +144,12 @@ In our second approach, we indexed the SOPs using either vector embeddings for s
 
 The steps involved in this text similarity approach are:
 
-- Index the SOPs:  For a vector embeddings approach, we generated vector representations of the SOP contents using an LLM to capture semantic similarities. For a keyword-based approach, we identified the most relevant keywords in each SOP and built an index based on their occurrences.
-- Query the index:  For a given regulatory change, we submitted the text as a query to the SOP index. The index then returned the most similar SOPs based on the chosen similarity metric (semantic or keyword-based).
+1. Index the SOPs:
+    - For a vector embeddings approach, we generated vector representations of the SOP contents using an LLM to capture semantic similarities.
+    - For a keyword-based approach, we identified the most relevant keywords in each SOP and built an index based on their occurrences.
+2. Query the index:
+    - For a given regulatory change, we submitted the text as a query to the SOP index.
+    - The index then returned the most similar SOPs based on the chosen similarity metric (semantic or keyword-based).
 
 #### Vector Search
 
@@ -157,38 +163,38 @@ For example, when querying with the [Regulation of Human Cells, Tissues, and Cel
 
 ```
 [
-    [
-        "SOPP9151-061306.txt",
-        0.640560507774353
-    ],
-    [
-        "SOPP-8717--Required-Biocompatibility-Training-and-Toxicology-Profiles-for-Evaluation-of-Medical-Devices.txt",
-        0.8971723914146423
-    ],
-    [
-        "SOPP-8403-Issuance-Reissuance-and-Voluntary-Revocation-of-Biological-Product-Licenses-V6.txt",
-        0.9069873690605164
-    ],
-    [
-        "SOPP-8117-Issuing-Tracking-Numbers-eCTD-Format-V9.txt",
-        1.069345235824585
-    ],
-    [
-        "SOPP-8507V4-IllegitimateProds-Final.txt",
-        1.1143898963928223
-    ],
-    [
-        "SOPP-8201-Administrative-Processing-Clinical-Holds-INDs_V9.txt",
-        1.157564640045166
-    ],
-    [
-        "SOPP-8005-Formal-Dispute-Resolution-Process-V6.txt",
-        1.2106068134307861
-    ],
-    [
-        "SOPP-8301-Receipt-and-Processing-of-Master-Files_V4.txt",
-        1.3174282312393188
-    ]
+    [
+        "SOPP9151-061306.txt",
+        0.640560507774353
+    ],
+    [
+        "SOPP-8717--Required-Biocompatibility-Training-and-Toxicology-Profiles-for-Evaluation-of-Medical-Devices.txt",
+        0.8971723914146423
+    ],
+    [
+        "SOPP-8403-Issuance-Reissuance-and-Voluntary-Revocation-of-Biological-Product-Licenses-V6.txt",
+        0.9069873690605164
+    ],
+    [
+        "SOPP-8117-Issuing-Tracking-Numbers-eCTD-Format-V9.txt",
+        1.069345235824585
+    ],
+    [
+        "SOPP-8507V4-IllegitimateProds-Final.txt",
+        1.1143898963928223
+    ],
+    [
+        "SOPP-8201-Administrative-Processing-Clinical-Holds-INDs_V9.txt",
+        1.157564640045166
+    ],
+    [
+        "SOPP-8005-Formal-Dispute-Resolution-Process-V6.txt",
+        1.2106068134307861
+    ],
+    [
+        "SOPP-8301-Receipt-and-Processing-of-Master-Files_V4.txt",
+        1.3174282312393188
+    ]
 ]
 ```
 
@@ -642,9 +648,10 @@ The taxonomic alignment approach was effective in accurately identifying the rel
 
 The following table summarizes our observations. SOPs formatted as ***red bold italic*** in the table are misidentified.
 
-| **Regulation** | **Full text match** | **Taxonomy topic match** | **Text similarity** |  |
+**Text similarity**
+
+| **Regulation** | **Full text match** | **Taxonomy topic match** | **Vector embeddings** | **Keyword Search** |
 | --- | --- | --- | --- | --- |
-| **Vector embeddings** | **Keyword Search** |  |  |  |
 | [Regulation of Human Cells, Tissues, and Cellular and Tissue-Based Products (HCT/Ps) – Small Entity Compliance Guide; Guidance for Industry](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/regulation-human-cells-tissues-and-cellular-and-tissue-based-products-hctps-small-entity-compliance) | [SOPP 9151](https://www.fda.gov/media/109151/download?attachment) | [SOPP 9151](https://www.fda.gov/media/109151/download?attachment) | [SOPP 9151](https://www.fda.gov/media/109151/download?attachment) | [***SOPP 8301***](https://www.fda.gov/media/158382/download?attachment) |
 | [Formal Dispute Resolution: Appeals Above the Division Level; Guidance for Industry](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/formal-dispute-resolution-sponsor-appeals-above-division-level-guidance-industry-and-review-staff) | [SOPP 8005](https://www.fda.gov/media/108908/download?attachment) | [SOPP 8005](https://www.fda.gov/media/108908/download?attachment) | [***SOPP 8717***](https://www.fda.gov/media/93416/download?attachment) | [***SOPP 8201***](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/submitting-and-reviewing-complete-responses-clinical-holds-revised) |
 | [Submitting and Reviewing Complete Responses to Clinical Holds (Revised); Guidance for Industry](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/submitting-and-reviewing-complete-responses-clinical-holds-revised) | [SOP 8201](https://fda.report/media/88774/SOPP+8201-IND-Clinical-Holds-Ver_5-Final_March_2020.pdf) | [SOP 8201](https://fda.report/media/88774/SOPP+8201-IND-Clinical-Holds-Ver_5-Final_March_2020.pdf) | [***SOPP 8717***](https://www.fda.gov/media/93416/download?attachment) | [SOP 8201](https://fda.report/media/88774/SOPP+8201-IND-Clinical-Holds-Ver_5-Final_March_2020.pdf) |

@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Build an intelligent multi-agent business expert using Amazon Bedrock
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/build-an-intelligent-multi-agent-business-expert-using-amazon-bedrock
 date: 2025-06-25
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 2e081e667139
+body_sha: 02cc27cd2aac
 ---
 
 # Build an intelligent multi-agent business expert using Amazon Bedrock
@@ -86,13 +86,13 @@ To deploy the solution resources, we use [AWS CloudFormation](https://aws.amazon
 
 Download the provided [CloudFormation template](https://aws-blogs-artifacts-public.s3.us-east-1.amazonaws.com/artifacts/ML-16929/cfn/mac-stack-template.yaml), then complete the following steps to deploy the stack:
 
-- Open the AWS CloudFormation console (the preferred AWS Regions are `us-west-2` or `us-east-1` for the solution).
-- Choose **Stacks** in the navigation pane.
-- Choose **Create stack** and **With new resources (standard)**.
-- Select **Choose existing template **and upload the provided CloudFormation template file.
-- Enter a stack name, then choose **Next**.
-- Leave the stack settings as default and choose **Next**.
-- Select the acknowledgement check box and create the stack.
+1. Open the AWS CloudFormation console (the preferred AWS Regions are `us-west-2` or `us-east-1` for the solution).
+2. Choose **Stacks** in the navigation pane.
+3. Choose **Create stack** and **With new resources (standard)**.
+4. Select **Choose existing template** and upload the provided CloudFormation template file.
+5. Enter a stack name, then choose **Next**.
+6. Leave the stack settings as default and choose **Next**.
+7. Select the acknowledgement check box and create the stack.
 
 After the stack is complete, you can view the new supervisor agent on the Amazon Bedrock console.
 
@@ -270,11 +270,22 @@ Through this example, we can see how multi-agent collaboration enables a compreh
 
 When you’re done testing the agent, complete the following steps to clean up your AWS environment and avoid unnecessary charges:
 
-- Delete the S3 buckets:  On the Amazon S3 console, empty the buckets `structured-data-${AWS::AccountId}-${AWS::Region}` and `unstructured-data-${AWS::AccountId}-${AWS::Region}`. Make sure that both of these buckets are empty by deleting the files. Select each file, choose **Delete**, and confirm by entering the bucket name.
-- Delete the Lambda functions:  On the Lambda console, select the `CopyDataLambda` function. Choose **Delete** and confirm the action. Repeat these steps for the `CopyUnstructuredDataLambda` function.
-- Delete the Amazon Bedrock agent:  On the Amazon Bedrock console, choose **Agents** in the navigation pane. Select the agent, then choose **Delete**.
-- Delete the Amazon Bedrock knowledge base in Bedrock:  On the Amazon Bedrock console, choose **Knowledge bases** under **Builder tools **in the navigation pane. Select the knowledge base and choose **Delete**.
-- Delete the EC2 instance:  On the Amazon EC2 console, choose **Instances **in the navigation pane. Select the EC2 instance you created, then choose **Delete**.
+1. Delete the S3 buckets:
+    1. On the Amazon S3 console, empty the buckets `structured-data-${AWS::AccountId}-${AWS::Region}` and `unstructured-data-${AWS::AccountId}-${AWS::Region}`. Make sure that both of these buckets are empty by deleting the files.
+    2. Select each file, choose **Delete**, and confirm by entering the bucket name.
+2. Delete the Lambda functions:
+    1. On the Lambda console, select the `CopyDataLambda` function.
+    2. Choose **Delete** and confirm the action.
+    3. Repeat these steps for the `CopyUnstructuredDataLambda` function.
+3. Delete the Amazon Bedrock agent:
+    1. On the Amazon Bedrock console, choose **Agents** in the navigation pane.
+    2. Select the agent, then choose **Delete**.
+4. Delete the Amazon Bedrock knowledge base in Bedrock:
+    1. On the Amazon Bedrock console, choose **Knowledge bases** under **Builder tools** in the navigation pane.
+    2. Select the knowledge base and choose **Delete**.
+5. Delete the EC2 instance:
+    1. On the Amazon EC2 console, choose **Instances** in the navigation pane.
+    2. Select the EC2 instance you created, then choose **Delete**.
 
 ## Business impact
 

@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Text-to-SQL solution powered by Amazon Bedrock
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/text-to-sql-solution-powered-by-amazon-bedrock
 date: 2026-04-07
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 611dd9c78c96
+body_sha: 66d6a8f7bcc2
 ---
 
 # Text-to-SQL solution powered by Amazon Bedrock
@@ -37,10 +37,10 @@ Before diving into architecture, here’s what the experience looks like from a 
 
 A business user enters a question into a conversational interface asking something like, *“How is revenue trending this year compared to last year across our top customer segments?”* Behind the scenes, the system does the following in a matter of seconds:
 
-- **Understands the question.** It determines whether this is a single-step lookup or a complex question that must be broken into parts. In this case, it recognizes that “revenue trending,” “year-over-year comparison,” and “top customer segments” each require distinct data retrieval steps.
-- **Retrieves business context.** The system searches a knowledge graph that encodes your organization’s specific metric definitions, business terminology, table relationships, and data rules. It knows what *revenue* means in your environment, which tables contain it, and how *customer segment* is defined.
-- **Generates and validates SQL.** The system produces a structured SQL query, validates it for correctness and safety using deterministic checks, and executes it against your data warehouse. If validation catches an issue, it automatically revises and retries without requiring human intervention.
-- **Synthesizes the answer.** Raw query results are translated back into a natural language narrative with supporting data, giving users both the insight and the transparency to trust it.
+1. **Understands the question.** It determines whether this is a single-step lookup or a complex question that must be broken into parts. In this case, it recognizes that “revenue trending,” “year-over-year comparison,” and “top customer segments” each require distinct data retrieval steps.
+2. **Retrieves business context.** The system searches a knowledge graph that encodes your organization’s specific metric definitions, business terminology, table relationships, and data rules. It knows what *revenue* means in your environment, which tables contain it, and how *customer segment* is defined.
+3. **Generates and validates SQL.** The system produces a structured SQL query, validates it for correctness and safety using deterministic checks, and executes it against your data warehouse. If validation catches an issue, it automatically revises and retries without requiring human intervention.
+4. **Synthesizes the answer.** Raw query results are translated back into a natural language narrative with supporting data, giving users both the insight and the transparency to trust it.
 
 The result is that business users get answers to complex analytical questions in seconds to minutes, with full visibility into the underlying logic. Analysts are relieved from repetitive query work to focus on higher-value strategic analysis.
 
@@ -133,7 +133,12 @@ After you follow the architecture and strategies outlined in this post, a text-t
 
 - **Speed improvements** deliver answers to complex business questions in minutes, compared to hours or days with traditional approaches. Questions requiring multi-table joins, temporal calculations, and hierarchical aggregations that previously required custom SQL development become accessible through natural language.
 - **Analytical democratization** helps non-technical business users across sales operations, financial planning, and executive leadership perform sophisticated data analysis without SQL expertise. This typically reduces analytical workload on data engineering teams, allowing them to focus on strategic initiatives rather than repetitive query requests.
-- **Complex query handling** supports multi-dimensional revenue analysis with the following capabilities:  automatic segmentation year-over-year and month-over-month trending with variance explanations customer intelligence at granular levels with usage patterns forecast variance analysis with target comparisons cross-functional benchmarking across time periods and business units
+- **Complex query handling** supports multi-dimensional revenue analysis with the following capabilities:
+    - automatic segmentation
+    - year-over-year and month-over-month trending with variance explanations
+    - customer intelligence at granular levels with usage patterns
+    - forecast variance analysis with target comparisons
+    - cross-functional benchmarking across time periods and business units
 
 ## **Looking forward**
 

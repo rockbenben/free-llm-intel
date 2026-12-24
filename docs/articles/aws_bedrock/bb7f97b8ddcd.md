@@ -1,15 +1,15 @@
 ---
 vendor: aws_bedrock
-title: Build an intelligent eDiscovery solution using Amazon Bedrock Agents
+title: 使用 Amazon Bedrock Agents 构建智能 eDiscovery 解决方案
 original_title: Build an intelligent eDiscovery solution using Amazon Bedrock Agents
 url: https://aws.amazon.com/blogs/machine-learning/build-an-intelligent-ediscovery-solution-using-amazon-bedrock-agents
 date: 2025-07-25
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 8d2cb74e7b92
+body_sha: 57a1295b15e1
 ---
 
 # 使用 Amazon Bedrock Agents 构建智能 eDiscovery 解决方案
@@ -30,7 +30,7 @@ body_sha: 8d2cb74e7b92
 
 - **实时文档分析工作流** – 律师与客户（已认证用户）可以上传文档，并通过移动端/Web 客户端和聊天进行交互。文档被实时处理以立即分析，不做持久化存储——上传的文档会直接传给 Amazon Bedrock Collaborator Agent 端点。
 - **案件研究文档分析工作流** – 这条工作流专门面向律师（已认证用户）。它允许通过移动端/Web 客户端和聊天进行文档审阅与分析，侧重于对先前已处理文档做法律研究。
-- **文档上传工作流 **– 律所客户（已认证用户）可以通过移动端/Web 客户端上传文档。文档通过 [AWS Transfer Family Web 应用](https://aws.amazon.com/aws-transfer-family/web-apps/)传输到 [Amazon Simple Storage Service](https://aws.amazon.com/s3)（Amazon S3）存储桶中存储。
+- **文档上传工作流**– 律所客户（已认证用户）可以通过移动端/Web 客户端上传文档。文档通过 [AWS Transfer Family Web 应用](https://aws.amazon.com/aws-transfer-family/web-apps/)传输到 [Amazon Simple Storage Service](https://aws.amazon.com/s3)（Amazon S3）存储桶中存储。
 
 虽然该架构支持全部三条工作流，但本文专门聚焦实时文档分析工作流的实现，原因有两个：它代表了为法务团队带来即时价值的核心功能，并且它提供了可以扩展以支持其他工作流的基础模式。实时处理能力展示了使这套解决方案对 eDiscovery 运营具有变革意义的多 agent 协调。
 
@@ -50,11 +50,11 @@ body_sha: 8d2cb74e7b92
 
 我们来看一个处理示例法律和解协议的实例。该工作流由以下步骤组成：
 
-- Collaborator Agent 判定该文档同时需要进行合同分析和法律分析。
-- Contract Analysis Agent 提取当事方、付款条款和义务（40 秒）。
-- Legal Document Analysis Agent 识别案件引用和先例（30 秒）。
-- Document Classification Agent 标记机密等级（10 秒）。
-- Collaborator Agent 把各项发现汇总成一份全面报告（15 秒）。
+1. Collaborator Agent 判定该文档同时需要进行合同分析和法律分析。
+2. Contract Analysis Agent 提取当事方、付款条款和义务（40 秒）。
+3. Legal Document Analysis Agent 识别案件引用和先例（30 秒）。
+4. Document Classification Agent 标记机密等级（10 秒）。
+5. Collaborator Agent 把各项发现汇总成一份全面报告（15 秒）。
 
 对这份示例文档而言，总处理时间约为 95 秒，而类似文档的人工审阅需要 2–4 小时。在接下来的章节中，我们逐步讲解如何部署完整的 eDiscovery 解决方案，包括 Amazon Bedrock Agents、Streamlit 前端以及所需的 AWS 资源。
 
@@ -72,12 +72,12 @@ body_sha: 8d2cb74e7b92
 
 你可以部署以下 [CloudFormation 模板](https://aws-blogs-artifacts-public.s3.us-east-1.amazonaws.com/ML-18253/ML-LEGAL-Collab-CFT-Final-Haiku.yaml)，它会创建五个 Amazon Bedrock agent、推理配置文件以及配套的 IAM 资源。（所使用的 AWS 资源会产生费用。）请完成以下步骤：
 
-- [启动](https://us-east-1.console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks/create?stackName=EKS-Troubleshooter&templateURL=https://aws-blogs-artifacts-public.s3.us-east-1.amazonaws.com/ML-18253/ML-LEGAL-Collab-CFT-Final-Haiku.yaml) CloudFormation 堆栈。
+1. [启动](https://us-east-1.console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks/create?stackName=EKS-Troubleshooter&templateURL=https://aws-blogs-artifacts-public.s3.us-east-1.amazonaws.com/ML-18253/ML-LEGAL-Collab-CFT-Final-Haiku.yaml) CloudFormation 堆栈。
 
 你将被重定向到 AWS CloudFormation 控制台。在堆栈参数中，模板 URL 会预先填好。
 
-- 在 **EnvironmentName** 中填入你的部署名称（默认：`LegalBlogSetup`）。
-- 检查并创建堆栈。
+2. 在 **EnvironmentName** 中填入你的部署名称（默认：`LegalBlogSetup`）。
+3. 检查并创建堆栈。
 
 部署成功后，从 CloudFormation 堆栈的 **Outputs** 选项卡记下以下取值：
 
@@ -98,14 +98,14 @@ aws configure
 
 请完成以下步骤来搭建本地环境：
 
-- 为你的项目新建一个目录：
+1. 为你的项目新建一个目录：
 
 ```
 mkdir bedrock-document-analyzer
 cd bedrock-document-analyzer
 ```
 
-- 设置 Python 虚拟环境：
+2. 设置 Python 虚拟环境：
 
 ```
 #On macOS/Linux:
@@ -114,13 +114,13 @@ source venv/bin/activate
 venv\Scripts\activate
 ```
 
-- 下载 Streamlit 应用：
+3. 下载 Streamlit 应用：
 
 ```
 curl -O https://aws-blogs-artifacts-public.s3.us-east-1.amazonaws.com/ML-18253/eDiscovery-LegalBlog-UI.py
 ```
 
-- 安装依赖：
+4. 安装依赖：
 
 ```
 pip install streamlit boto3 PyPDF2 python-docx
@@ -130,7 +130,7 @@ pip install streamlit boto3 PyPDF2 python-docx
 
 请完成以下步骤：
 
-- 在终端或命令提示符中执行以下命令，运行已下载的 Streamlit 前端 UI 文件 [eDiscovery-LegalBlog-UI.py](https://aws-blogs-artifacts-public.s3.us-east-1.amazonaws.com/ML-18253/eDiscovery-LegalBlog-UI.py)：
+1. 在终端或命令提示符中执行以下命令，运行已下载的 Streamlit 前端 UI 文件 [eDiscovery-LegalBlog-UI.py](https://aws-blogs-artifacts-public.s3.us-east-1.amazonaws.com/ML-18253/eDiscovery-LegalBlog-UI.py)：
 
 ```
 streamlit run eDiscovery-LegalBlog-UI.py
@@ -138,8 +138,11 @@ streamlit run eDiscovery-LegalBlog-UI.py
 
 该命令会启动 Streamlit 服务器，并自动在你的默认 Web 浏览器中打开应用。
 
-- 在 **Agent configuration** 下填写以下取值：  在 **AWS_REGION** 中填入你的 Region。在 **AGENT_ID** 中填入 Amazon Bedrock Collaborator Agent ID。在 **AGENT_ALIAS_ID** 中填入 Amazon Bedrock Collaborator Agent Alias ID。
-- 选择 **Save Configuration**。
+2. 在 **Agent configuration** 下填写以下取值：
+    1. 在 **AWS_REGION** 中填入你的 Region。
+    2. 在 **AGENT_ID** 中填入 Amazon Bedrock Collaborator Agent ID。
+    3. 在 **AGENT_ALIAS_ID** 中填入 Amazon Bedrock Collaborator Agent Alias ID。
+3. 选择 **Save Configuration**。
 
 ![Streamlit 驱动的配置界面，用于 Amazon Bedrock Agent 设置，包含 Region 选择和实现指引](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/07/15/ML-18253-3.jpeg)
 
@@ -198,9 +201,9 @@ streamlit run eDiscovery-LegalBlog-UI.py
 
 如果你决定不再使用该解决方案，请完成以下步骤，以移除该方案及通过 AWS CloudFormation 部署的相关资源：
 
-- 在 AWS CloudFormation 控制台的导航窗格中选择 **Stacks**。
-- 找到你在部署过程中创建的堆栈（你曾为它指定名称）。
-- 选中该堆栈并选择 **Delete**。
+1. 在 AWS CloudFormation 控制台的导航窗格中选择 **Stacks**。
+2. 找到你在部署过程中创建的堆栈（你曾为它指定名称）。
+3. 选中该堆栈并选择 **Delete**。
 
 ## 成果
 

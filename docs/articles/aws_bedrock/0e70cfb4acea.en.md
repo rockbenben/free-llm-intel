@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Introducing stateful MCP client capabilities on Amazon Bedrock AgentCore Runtime
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/introducing-stateful-mcp-client-capabilities-on-amazon-bedrock-agentcore-runtime
 date: 2026-04-09
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 00533126ee2d
+body_sha: 4c5dd1e81221
 ---
 
 # Introducing stateful MCP client capabilities on Amazon Bedrock AgentCore Runtime
@@ -72,7 +72,7 @@ The response uses a three-action model: `accept` (user provided data), `decline`
 
 The `add_expense_interactive` tool walks a user through four sequential questions before writing to Amazon DynamoDB. Each step defines its expected input as a separate Pydantic model, because the form mode schema must be a flat object. You can collect all four fields in a single model with four properties but splitting them here gives the user one focused question at a time, which is the interactive pattern elicitation is designed for.
 
-`**agents/mcp_client_features.py**`
+`agents/mcp_client_features.py`
 
 ```
 import os
@@ -457,3 +457,8 @@ In this post, you have been introduced to stateful MCP client capabilities on Am
 - [Prior post: Hosting MCP servers on AgentCore Runtime](https://aws.amazon.com/blogs/machine-learning/accelerate-development-with-the-amazon-bedrock-agentcore-mcpserver/)
 
 ## **About the Authors**
+
+- Evandro Franco
+- Phelipe Fabres
+- Zihang Huang
+- Sayee Kulkarni

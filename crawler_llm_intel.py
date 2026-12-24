@@ -141,7 +141,7 @@ CONDITION_TYPES = {
 # 「博客 / 动态」页：不进 README，单独输出并发现 RSS
 NEWS_TYPES = {
     "blog", "engineering", "news", "updates", "v4_news", "research", "changelog",
-    "feed",
+    "feed", "article_sitemap",
 }
 # 产品页及其他入口：不深度抓取
 SKIP_TYPES = {"product"}
@@ -173,6 +173,7 @@ TYPE_LABELS = {
     "research": "研究页",
     "changelog": "变更日志",
     "feed": "官方 RSS",
+    "article_sitemap": "官方文章索引",
     "product": "产品页",
     "api_docs": "API 文档",
     "docs": "文档页",
@@ -351,6 +352,7 @@ class PageResult:
     # CI 哈希会来回打架、反复误触发 AI。为空表示该页在纯 requests 下不可快照。
     snapshot_text: str = ""
     snapshot_ok: bool = False  # requests 阶段即成功且非稀疏/登录：仅此类页面进入快照
+    article_path_prefix: str = ""  # 显式 sitemap 源的文章路径边界
 
 
 @dataclass
@@ -546,6 +548,9 @@ class PageParser(HTMLParser):
         base = urlparse(base_url)
         self._jina_news_cards = base.hostname == "jina.ai" and base.path.rstrip("/") == "/news"
         self._cohere_blog_cards = base.hostname == "cohere.com" and base.path.rstrip("/") == "/blog"
+        self._xai_news_cards = base.hostname in {"spacexsi.com", "grok.com"} and base.path.rstrip("/") == "/news"
+        self._a_xai_track = ""
+        self._a_xai_title_span_depth = 0
         self._a_card_title_p_depth = 0
         self._a_declared_title = ""
         self._a_card_title_div_depth = 0
@@ -582,6 +587,8 @@ class PageParser(HTMLParser):
             self._a_card_title_div_depth = 0
             self._a_card_title_p_depth = 0
             self._a_declared_title = ""
+            self._a_xai_title_span_depth = 0
+            self._a_xai_track = attr.get("data-track", "") if self._xai_news_cards else ""
             if self._cohere_blog_cards and self._a_href:
                 label = attr.get("aria-label", "")
                 classes = set(attr.get("class", "").split())
@@ -622,6 +629,16 @@ class PageParser(HTMLParser):
             classes = set(attr.get("class", "").split())
             if {"text-balance", "font-body"} <= classes and any(c.startswith("text-web3-") for c in classes):
                 self._a_card_title_p_depth += 1
+        # SpaceXSI migrated xAI news to cards combining a kicker, time and title.
+        # Use the actual title span, never flatten the CTA/date into the title.
+        if self._a_xai_track and tag == "span" and self._a_href is not None:
+            classes = set(attr.get("class", "").split())
+            if (self._a_xai_title_span_depth
+                    or (self._a_xai_track.startswith("news.timeline.") and any(c.endswith("_model") for c in classes))
+                    or (self._a_xai_track == "news.previous" and {"text-pretty", "row-start-2"} <= classes)
+                    or (self._a_xai_track.startswith("news.list.") and {"text-primary", "font-medium", "text-pretty"} <= classes)
+                    or (self._a_xai_track in {"news.featured", "news.next"} and "sr-only" in classes)):
+                self._a_xai_title_span_depth += 1
 
     def handle_endtag(self, tag: str):
         tag = tag.lower()
@@ -636,9 +653,13 @@ class PageParser(HTMLParser):
             self._a_card_title_div_depth -= 1
         if tag == "p" and self._a_card_title_p_depth:
             self._a_card_title_p_depth -= 1
+        if tag == "span" and self._a_xai_title_span_depth:
+            self._a_xai_title_span_depth -= 1
         if tag == "a" and self._a_href is not None:
             text = re.sub(r"\s+", " ", "".join(self._a_text)).strip()
             heading = re.sub(r"\s+", " ", "".join(self._a_heading)).strip() or self._a_declared_title
+            if self._a_xai_track in {"news.featured", "news.next"}:
+                heading = heading.removeprefix(":").strip()
             self.links.append((self._a_href, text))
             self.link_headings.append(heading)
             self._a_href = None
@@ -648,6 +669,8 @@ class PageParser(HTMLParser):
             self._a_card_title_div_depth = 0
             self._a_card_title_p_depth = 0
             self._a_declared_title = ""
+            self._a_xai_track = ""
+            self._a_xai_title_span_depth = 0
         if tag in BLOCK_TAGS:
             self._chunks.append("\n")
 
@@ -658,7 +681,8 @@ class PageParser(HTMLParser):
             self._title_parts.append(data)
         if self._a_href is not None:
             self._a_text.append(data)
-            if self._a_heading_depth or self._a_card_title_div_depth or self._a_card_title_p_depth:
+            if (self._a_heading_depth or self._a_card_title_div_depth
+                    or self._a_card_title_p_depth or self._a_xai_title_span_depth):
                 self._a_heading.append(data)
         self._chunks.append(data)
 
@@ -774,9 +798,13 @@ def news_source_langs(sources: list[dict]) -> dict[str, str]:
         # resolver that every repository on a shared host has this language.
         for alias in s.get("archive_lang_urls") or []:
             parsed = urlparse(alias)
-            key = _lang_match_key(alias).split("/", 1)[0] + parsed.path.rstrip("/")
-            if parsed.scheme in {"http", "https"} and key.count("/") >= 2:
-                out[key] = lang
+            path = parsed.path.rstrip("/")
+            host = _lang_match_key(alias).split("/", 1)[0]
+            if parsed.scheme in {"http", "https"} and host and path:
+                # A single-segment archive prefix still must not enter host fallback.
+                # Mark it with a trailing slash to keep it separate from live-source keys.
+                key = host + path
+                out[key if key.count("/") >= 2 else key + "/"] = lang
     return out
 
 
@@ -799,7 +827,8 @@ def declared_source_lang(url: str, langs: dict[str, str]) -> str:
     host = _lang_match_key(url).split("/", 1)[0]
     exact = host + parsed.path.rstrip("/")
     for key in sorted((k for k in langs if k.count("/") >= 2), key=len, reverse=True):
-        if exact == key or exact.startswith(key + "/"):
+        prefix = key.rstrip("/")
+        if exact == prefix or exact.startswith(prefix + "/"):
             return langs[key]
     # Narrow archive prefixes are not evidence for the rest of a shared host.
     return _declared_by_host(url, {k: v for k, v in langs.items() if k.count("/") <= 1})
@@ -1159,8 +1188,8 @@ def _fetch_with_requests(session: requests.Session, url: str, stype: str,
             if not resp.encoding or resp.encoding.lower() in ("iso-8859-1", "ascii"):
                 resp.encoding = resp.apparent_encoding or resp.encoding
             ctype = resp.headers.get("Content-Type", "").lower()
-            if stype == "feed":
-                # RSS/Atom 源：保留原始 XML 正文（feed 解析器直接消费），
+            if stype in {"feed", "article_sitemap"}:
+                # RSS/Atom 与显式文章 sitemap 源：保留原始 XML 正文（feed 解析器直接消费），
                 # 不做 HTML 文本提取（标签会被剥掉导致 item 信息丢失）
                 result.raw = resp.text[:2_000_000]
                 result.ok = True
@@ -1259,7 +1288,7 @@ def fetch_url(session: requests.Session, url: str, stype: str,
     # - requests 失败时，浏览器渲染仍只给 HTML，feed 解析器无法消费，反而把
     #   「抓取失败」翻成「ok 但空」，掩盖真实失败。
     # 订阅源本就是纯 HTTP 资源，浏览器兜底对它只有坏处。
-    if stype == "feed":
+    if stype in {"feed", "article_sitemap"}:
         return result
     # POST 数据接口不走浏览器兜底：浏览器只会发 GET（实测 405），渲染出来的是错误页，
     # 反而把「接口失败」翻成「ok 但 0 条」。接口成不成都由 requests 的结论说了算。
@@ -2944,6 +2973,36 @@ def _poolside_articles(raw: str, base: str, stype: str, max_items: int) -> list[
     return sorted(articles, key=lambda a: a.date, reverse=True)[:max_items]
 
 
+def extract_anchored_date_markdown(raw: str, canonical: str, stype: str,
+                                   max_items: int = 100) -> list[Article]:
+    """A static release log with explicit Markdown heading IDs and dates.
+
+    Bind the publication date to the heading, not the ID (older IDs can
+    contain typos or two-digit years). Retain the literal official ID; never
+    manufacture an anchor or turn nested headings into separate articles.
+    """
+    rows: list[Article] = []
+    seen: set[str] = set()
+    for match in re.finditer(r"(?m)^##[ \t]+([^\n{}]+?)[ \t]+\{#([a-zA-Z0-9-]+)\}[ \t]*$", raw):
+        heading, anchor = match.groups()
+        day = ""
+        for fmt in ("%B %d, %Y", "%B %d %Y"):
+            try:
+                day = datetime.strptime(heading.strip(), fmt).strftime("%Y-%m-%d")
+                break
+            except ValueError:
+                pass
+        if not day or anchor in seen:
+            continue
+        seen.add(anchor)
+        rows.append(Article(title=f"Gemini API release notes — {heading.strip()}",
+                            url=f"{canonical}#{anchor}", date=day,
+                            source="官方 Markdown 更新日志", stype=stype))
+        if len(rows) >= max_items:
+            break
+    return rows
+
+
 def extract_articles_from_page(page: PageResult, max_items: int = 8) -> list[Article]:
     """
     从已抓取的博客 / 更新页 HTML 链接中启发式提取文章条目（无 RSS 时的兜底）：
@@ -2957,6 +3016,9 @@ def extract_articles_from_page(page: PageResult, max_items: int = 8) -> list[Art
     if (urlparse(base).hostname in {"poolside.ai", "www.poolside.ai"}
             and urlparse(base).path.rstrip("/") == "/blog" and page.raw):
         return _poolside_articles(page.raw, base, page.stype, max_items)
+    if (page.stype == "changelog" and base == "https://aistudio.google.com/docs/changelog.md"):
+        return extract_anchored_date_markdown(raw, "https://aistudio.google.com/docs/changelog",
+                                              page.stype, max_items=max_items)
     # 纯 Markdown（docs 站 .md 端点，可能以 front-matter `---` 开头）：
     # HTML 结构全部依赖标签，这里走独立分支
     head = raw.lstrip()[:800].lower()
@@ -2980,7 +3042,7 @@ def extract_articles_from_page(page: PageResult, max_items: int = 8) -> list[Art
     articles: list[Article] = []
     seen: set[str] = set()
     by_norm: dict[str, Article] = {}
-    seen_titles: set[str] = set()
+    seen_titles: set[tuple[str, str]] = set()
     # 长度不一致说明两个列表失配（未来若有人只改一处赋值就会这样）。此时**整体不用**
     # 标题列表、退回原来的锚文本逻辑 —— 宁可少修几条，也不要错位取到别人的标题。
     headings_aligned = page.link_headings if len(page.link_headings) == len(page.links) else []
@@ -3004,7 +3066,13 @@ def extract_articles_from_page(page: PageResult, max_items: int = 8) -> list[Art
         # 但标题元素可能过短（如 "Grok 4.6"，会被下面的长度下限滤掉），此时仍退回锚文本，
         # 免得反而把条目丢掉。
         heading = headings_aligned[link_idx] if link_idx < len(headings_aligned) else ""
-        source_text = heading if len(heading) >= 10 else (anchor or "")
+        # A structurally identified SpaceXSI model name may be short ("Grok 4").
+        # Accept it only with the same article's explicit date, not arbitrary nav links.
+        news_host = urlparse(base).hostname
+        xai_heading = bool(heading and news_host in {"spacexsi.com", "grok.com"}
+                           and _xai_news_path(url, news_host)
+                           and len(card_dates.get(_article_key(url), set())) == 1)
+        source_text = heading if len(heading) >= 10 or xai_heading else (anchor or "")
         title = html_mod.unescape(re.sub(r"\s+", " ", source_text)).strip()
         date = ""
         # DeepSeek 更新日志：URL slug 即日期（/news/news260813 -> 2026-08-13）
@@ -3014,6 +3082,15 @@ def extract_articles_from_page(page: PageResult, max_items: int = 8) -> list[Art
         scoped = card_dates.get(_article_key(url), set())
         if not date and len(scoped) == 1:
             date = next(iter(scoped))
+        # Grok's featured cards are in the HTML header, with a date span
+        # immediately before the real heading. Fulltext deliberately skips header
+        # prose, so bind this explicit date only to the same anchor's title prefix.
+        if not date and not scoped and news_host == "grok.com" and heading and _xai_news_path(url, news_host):
+            prefix, separator, _ = (anchor or "").partition(heading)
+            days = {normalize_feed_date(m.group(1)) for m in _INLINE_DATE_RE.finditer(prefix)} if separator else set()
+            days.discard("")
+            if len(days) == 1:
+                date = next(iter(days))
         dm = _INLINE_DATE_RE.search(title)
         if dm:
             if not scoped:
@@ -3023,7 +3100,7 @@ def extract_articles_from_page(page: PageResult, max_items: int = 8) -> list[Art
         # 剥掉粘连的栏目名 / 作者名（"PartnershipGroq Among..." -> "Groq Among..."）
         title = _strip_glued_label(title)
         title = re.sub(r"\s+", " ", title).strip(" -–|·•")
-        if len(title) < 10 or len(title) > 200:
+        if (len(title) < 10 and not xai_heading) or len(title) > 200:
             continue
         # 整条标题就是日期 / 数字的，不是标题 —— 日期分节 / 目录锚点长啥样见 _DATE_SEP 注释。
         # 只写年月的（`2026 年 4 月`）没有「日」，靠上面的 _INLINE_DATE_RE 剥不干净，这里兜住。
@@ -3057,7 +3134,9 @@ def extract_articles_from_page(page: PageResult, max_items: int = 8) -> list[Art
                 kept.date = date
             continue
         # 同页锚点常带 -2/-3 后缀重复同一标题（PPIO 每条公告出现 5 次），按标题去重
-        title_key = re.sub(r"\s+", "", title).lower()
+        # The date may have been stripped from a changelog title. Distinct
+        # dates are distinct entries even when their remaining titles match.
+        title_key = (re.sub(r"\s+", "", title).lower(), date)
         if title_key in seen_titles:
             continue
         seen.add(norm)
@@ -3208,6 +3287,56 @@ def _keeps_sensenova_news(title: str, url: str) -> bool:
     )
 
 
+def articles_from_sitemap(page: PageResult, session: requests.Session,
+                          delay: float = 0.0,
+                          timeout: tuple[float, float] = (8.0, 20.0)) -> list[Article]:
+    """Explicit article sitemap is discovery only: never use lastmod as publication date."""
+    prefix = page.article_path_prefix
+    origin = urlparse(page.final_url or page.url)
+    if not page.ok or not prefix.startswith("/") or not prefix.endswith("/"):
+        return []
+    try:
+        root = ET.fromstring(page.raw)
+    except ET.ParseError:
+        return []
+    if root.tag.rsplit("}", 1)[-1] != "urlset":
+        return []
+    candidates: list[str] = []
+    for node in root:
+        loc = next((c.text or "" for c in node if c.tag.rsplit("}", 1)[-1] == "loc"), "").strip()
+        target = urlparse(loc)
+        if (target.scheme, target.netloc) != (origin.scheme, origin.netloc):
+            continue
+        if (target.query or target.fragment or not target.path.startswith(prefix)
+                or not target.path[len(prefix):].strip("/")
+                or "/" in target.path[len(prefix):].strip("/")):
+            continue
+        if loc not in candidates:
+            candidates.append(loc)
+    articles: list[Article] = []
+    for url in candidates[:100]:
+        try:
+            resp = session.get(url, headers=request_headers(url),
+                               timeout=timeout, allow_redirects=False)
+            # External redirects and generic landing pages are not publisher articles.
+            if resp.status_code != 200 or _norm_url(resp.url) != _norm_url(url):
+                continue
+            if not resp.encoding or resp.encoding.lower() in ("iso-8859-1", "ascii"):
+                resp.encoding = resp.apparent_encoding or resp.encoding
+            html = resp.text
+            day = resolve_article_date(html, url)
+            title = resolve_article_original(html, url)
+            # An undated sitemap entry must not fabricate a publication day.
+            if day and title:
+                articles.append(Article(title, url, day, page.url, stype="article_sitemap"))
+        except Exception:
+            continue
+        finally:
+            if delay:
+                time.sleep(delay)
+    return articles
+
+
 def collect_news_articles(intel: VendorIntel, session: requests.Session,
                           delay: float = 0.0,
                           timeout: tuple[float, float] = (8.0, 20.0)) -> None:
@@ -3256,9 +3385,14 @@ def collect_news_articles(intel: VendorIntel, session: requests.Session,
             for key in {_norm_url(page.url), _norm_url(final_url)}:
                 feed_has_articles[key] = usable or feed_has_articles.get(key, False)
 
+    # Explicit URL sitemap: visit each same-origin article and require its own publication evidence.
+    for page in intel.news_pages:
+        if page.stype == "article_sitemap":
+            _add(articles_from_sitemap(page, session, delay, timeout))
+
     # 2) HTML 动态页中发现的 RSS/Atom 链接
     for page in intel.news_pages:
-        if not page.ok or page.stype == "feed":
+        if not page.ok or page.stype in {"feed", "article_sitemap"}:
             continue
         for feed_url in page.feeds:
             # sitemap.xml 形似 feed 但不是订阅源，跳过（发现端已拦，双保险）
@@ -3275,7 +3409,7 @@ def collect_news_articles(intel: VendorIntel, session: requests.Session,
     # 3) 只对没有可用关联 RSS 的 HTML 页兜底。JSON 源由下一段专门解析。
     first_html = len(articles)
     for page in intel.news_pages:
-        if not page.ok or page.stype == "feed" or json_api_body(page):
+        if not page.ok or page.stype in {"feed", "article_sitemap"} or json_api_body(page):
             continue
         if any(feed_has_articles.get(_norm_url(url)) for url in page.feeds):
             continue
@@ -3595,6 +3729,7 @@ def crawl_vendor(vendor: dict, sources: list[dict], session: requests.Session,
         # 源是数据接口时，yaml 的 `page` 给出人类可读地址：产出物（归档 /
         # llm-news-feeds.md 的「订阅入口」）印它，不印接口长串。
         page.display_url = src.get("page") or ""
+        page.article_path_prefix = src.get("article_path_prefix") or ""
         target.append(page)
         # 列表页若是前端翻页，可用 api 模板和 api_pages 把历史页一起取回来。
         # `{page}` 从 1 开始替换；某一页失败或为空就停（后面的页只会更旧）。
@@ -4444,6 +4579,45 @@ def run_picks_audit(root: Path, vendors: list[dict], grouped: dict[str, list[dic
     return 0 if n_ok else 2
 
 
+_LIVE_EVIDENCE_ROW = "| **实时巡检证据** |"
+
+
+def _profile_rows_signature(lines: Iterable[str]) -> tuple[str, ...]:
+    """Preserve only live evidence attached to an otherwise identical fact table."""
+    return tuple(line for line in lines if line.startswith("|")
+                 and not line.startswith(_LIVE_EVIDENCE_ROW))
+
+
+def _render_vendor_tables(records, prior_evidence=None) -> list[str]:
+    """Shared table renderer for daily crawl and local fact-review refresh."""
+    lines: list[str] = []
+    last_cat = None
+    for idx, intel, prof in records:
+        cat = prof.get("category", "domestic")
+        if cat != last_cat:
+            title = CATEGORY_TITLES.get(cat, cat)
+            desc = CATEGORY_DESCRIPTIONS.get(cat, "")
+            lines.append("---")
+            lines.append("")
+            lines.append(title)
+            lines.append("")
+            if desc:
+                lines.append(desc)
+                lines.append("")
+            lines.append("---")
+            lines.append("")
+            last_cat = cat
+        table = render_freellm_table(intel, prof, idx)
+        if prior_evidence:
+            row = prior_evidence.get(_profile_rows_signature(table))
+            if row:
+                at = next(i for i, line in enumerate(table) if line.startswith("| **官方直达** |"))
+                table.insert(at, row)
+        lines.extend(table)
+
+    return lines
+
+
 def render_intel_section(intel_list: list[VendorIntel], elapsed: float,
                          records: list[tuple[int, VendorIntel, dict]],
                          feeds_base: str = "") -> str:
@@ -4493,23 +4667,7 @@ def render_intel_section(intel_list: list[VendorIntel], elapsed: float,
 
     # 白嫖攻略是独立生成块（GUIDE_BEGIN/END），已由 render_guide_block
     # 渲染到项目介绍之后，不在本情报区块内。
-    last_cat = None
-    for idx, intel, prof in records:
-        cat = prof.get("category", "domestic")
-        if cat != last_cat:
-            title = CATEGORY_TITLES.get(cat, cat)
-            desc = CATEGORY_DESCRIPTIONS.get(cat, "")
-            lines.append("---")
-            lines.append("")
-            lines.append(title)
-            lines.append("")
-            if desc:
-                lines.append(desc)
-                lines.append("")
-            lines.append("---")
-            lines.append("")
-            last_cat = cat
-        lines.extend(render_freellm_table(intel, prof, idx))
+    lines.extend(_render_vendor_tables(records))
 
     lines.append(README_END)
     lines.append("")
@@ -4522,6 +4680,38 @@ def _replace_marker_block(text: str, begin: str, end: str, block: str) -> str:
     if i < 0 or j < i:
         return text
     return text[:i] + block + text[j + len(end):]
+
+
+def render_reviewed_readme(path: Path, vendors: list[dict]) -> bool:
+    """Sync reviewed fact tables and guide without another full crawl or fake crawl timestamp.
+
+    Preserve previous live evidence only when the entire underlying fact table is
+    unchanged. A changed fact must never appear next to a stale contradictory quote.
+    Render all configured vendors even if review-apply selected only a subset.
+    """
+    if not path.exists():
+        return False
+    old = path.read_text(encoding="utf-8")
+    begin = old.find(README_BEGIN)
+    end = old.find(README_END, begin)
+    if begin < 0 or end < 0:
+        return False
+    section = old[begin:end]
+    boundary = section.find("\n---\n")
+    if boundary < 0:
+        return False
+    # The header records the last real crawl. Only the generated tables change.
+    header = section[:boundary + 1]
+    evidence: dict[tuple[str, ...], str] = {}
+    for match in re.finditer(r"(?m)^\| 字段 \| 详情 \|\n\|------\|------\|\n(?:\|[^\n]*\n)+", section):
+        lines = match.group().splitlines()
+        row = next((line for line in lines if line.startswith(_LIVE_EVIDENCE_ROW)), "")
+        if row:
+            evidence[_profile_rows_signature(lines)] = row
+    records = order_vendor_records(_stub_intel_list(vendors))
+    tables = _render_vendor_tables(records, prior_evidence=evidence)
+    new_section = header + "\n".join(tables) + "\n" + README_END + "\n"
+    return update_readme(path, new_section, render_guide_block(records))
 
 
 def update_readme(path: Path, section: str, guide_section: str = "") -> bool:
@@ -6176,6 +6366,57 @@ def load_original_titles(articles_json_path: Path) -> dict[tuple[str, str], str]
     return out
 
 
+def _xai_news_path(url: str, host: str) -> str:
+    """Recognise only a canonical HTTPS article on the verified migration domains."""
+    parsed = urlparse(url)
+    if (parsed.scheme != "https" or parsed.netloc != host
+            or parsed.query or parsed.fragment):
+        return ""
+    path = parsed.path.rstrip("/")
+    return path if re.fullmatch(r"/news/[a-z0-9]+(?:[.-][a-z0-9]+)*", path) else ""
+
+
+def _reconcile_xai_news_ids(fresh: list[Article], existing: list[Article]) -> None:
+    """Keep x.ai archive IDs stable across the SpaceXSI and Grok news split.
+
+    The path-preserving official redirects to both domains were verified on 2026-12-24.
+    This is a vendor-specific identity rule, not a global URL rewrite. A different
+    path/date or a missing date is not evidence of identity. New articles retain
+    their new domain. Never replace a frozen title with a list card's label.
+    """
+    prior: dict[tuple[str, str], list[Article]] = {}
+    for old in existing:
+        path = _xai_news_path(old.url, "x.ai")
+        if path and old.date:
+            prior.setdefault((path, old.date), []).append(old)
+    candidates: dict[tuple[str, str], set[str]] = {}
+    for article in fresh:
+        host = urlparse(article.url).hostname
+        path = _xai_news_path(article.url, host) if host in {"spacexsi.com", "grok.com"} else ""
+        if path and article.date:
+            candidates.setdefault((path, article.date), set()).add(article.url)
+    for article in fresh:
+        host = urlparse(article.url).hostname
+        path = _xai_news_path(article.url, host) if host in {"spacexsi.com", "grok.com"} else ""
+        signature = (path, article.date)
+        matches = prior.get(signature, []) if path and article.date else []
+        if len(matches) != 1:
+            continue
+        old = matches[0]
+        # Once the archive records a verified actual link, keep that route.
+        # Two simultaneous destinations without that evidence cannot be guessed.
+        if old.link and old.link != old.url:
+            if _article_key(old.link) != _article_key(article.url):
+                continue
+        elif len(candidates.get(signature, set())) != 1:
+            continue
+        article.link = article.url
+        article.url = old.url
+        article.title = old.title
+        article.zh_title = old.zh_title or old.title
+        article.display_title = old.display_title or article.zh_title
+
+
 def _reconcile_bigmodel_update_ids(fresh: list[Article], existing: list[Article]) -> None:
     """Separate a Mintlify update's archive identity from its mutable date anchor.
 
@@ -6239,8 +6480,39 @@ def write_news_archives(out_dir: Path, intel_list: list[VendorIntel],
         merged_arts: list[Article] = [
             a for a in intel.all_news_articles
             if not _drops_news_article(intel.vendor_id, a.url, title=a.title, in_archive=True)]
+        # Verified aliases share the same publisher content/date. Keep the
+        # established archive identity and RSS GUID, even if a new title is
+        # used at the alternate URL. Do not infer aliases for unrelated URLs.
+        aliases = {
+            "xiaomi_mimo": {
+                "https://mimo.mi.com/docs/zh-CN/news/previous-news/news20260112":
+                    "https://mimo.mi.com/docs/zh-CN/updates/model#2026-01-12-mimo-v2-flash-更新",
+                "https://mimo.mi.com/docs/zh-CN/news/previous-news/news20260212":
+                    "https://mimo.mi.com/docs/zh-CN/updates/model#2026-02-04-mimo-v2-flash-更新",
+            },
+            "anthropic": {
+                "https://claude.com/resources/articles/claude-marketplace":
+                    "https://claude.com/blog/claude-marketplace",
+            },
+            "aws_bedrock": {
+                # 2026-11-18 article renamed by AWS. Both source requests
+                # resolve to this same canonical article and publication day.
+                "https://aws.amazon.com/blogs/machine-learning/private-certificate-authority-support-in-amazon-bedrock-agentcore-identity/":
+                    "https://aws.amazon.com/blogs/machine-learning/custom-tls-trust-store-support-for-private-idps-in-amazon-bedrock-agentcore-identity/",
+                "https://aws.amazon.com/blogs/machine-learning/private-certificate-authority-support-in-amazon-bedrock-agentcore-identity":
+                    "https://aws.amazon.com/blogs/machine-learning/custom-tls-trust-store-support-for-private-idps-in-amazon-bedrock-agentcore-identity/",
+            },
+        }.get(intel.vendor_id, {})
+        if aliases:
+            known = {_article_key(a.url) for a in existing}
+            def is_verified_alias(a):
+                return a.url in aliases and _article_key(aliases[a.url]) in known
+            existing = [a for a in existing if not is_verified_alias(a)]
+            merged_arts = [a for a in merged_arts if not is_verified_alias(a)]
         if intel.vendor_id == "zhipu_glm":
             _reconcile_bigmodel_update_ids(merged_arts, existing)
+        elif intel.vendor_id == "xai_grok":
+            _reconcile_xai_news_ids(merged_arts, existing)
         by_url = {_article_key(a.url): a for a in merged_arts}
         old_urls = {_article_key(o.url) for o in existing}
         for old_art in existing:
@@ -6262,6 +6534,10 @@ def write_news_archives(out_dir: Path, intel_list: list[VendorIntel],
                 # 日期一旦丢失就永久丢失（归档排序、RSS pubDate、README 展示都依赖它），
                 # 而且重抓也补不回来 —— 实测 cohere 博客页改版后 9 条会退化成无日期。
                 fresh.date = old_art.date
+            if (fresh.source == "官方 Markdown 更新日志"
+                    and fresh.date == old_art.date):
+                fresh.title = old_art.title
+                fresh.zh_title = old_art.zh_title
             frozen_zh = (old_art.zh_title
                          or (old_art.title if _CJK_CHAR_RE.search(old_art.title) else ""))
             # 归档里已有人工/AI 汉化过的中文标题 → 沿用，**包括 changelog / updates
@@ -6513,7 +6789,12 @@ def _md_url_safe(url: str, *, image: bool = False) -> bool:
 
 
 # Math source stays readable in RSS; the local web reader upgrades it to MathML.
-_MD_MATH_PROTECTED_RE = re.compile(r"(`[^`\n]+`|!?\[[^\]\n]*\]\([^\n)]*\)|https?://[^\s<>]+)")
+# TeX typographic opening quotes (\text{``word}) can look like Markdown
+# code delimiters. Match the enclosing explicit math span before its quotes.
+_MD_MATH_PROTECTED_RE = re.compile(
+    r"((?<![\\$])\$(?![$\s])(?=[^$\n]*\\text\{``)[^$\n]+?(?<![\\\s])\$(?![$\d])|"
+    r"`[^`\n]+`|!?\[[^\]\n]*\]\([^\n)]*\)|https?://[^\s<>]+)"
+)
 _MD_MATH_RE = re.compile(
     r"(?<![\\$])\$\$(?!\$)([\s\S]+?)(?<!\\)\$\$(?!\$)|"
     r"(?<![\\$])\$(?![$\s])([^$\n]+?)(?<![\\\s])\$(?![$\d])"
@@ -6555,7 +6836,8 @@ def _md_protect_math(text: str):
         return "".join(parts)
 
     parts = _MD_MATH_PROTECTED_RE.split(text)
-    return "".join(part if i % 2 else _MD_MATH_RE.sub(mask, part) for i, part in enumerate(parts)), restore
+    return "".join(part if i % 2 and not part.startswith("$") else _MD_MATH_RE.sub(mask, part)
+                   for i, part in enumerate(parts)), restore
 
 
 def _md_display_math(lines: list[str], i: int):
@@ -6601,6 +6883,12 @@ def _md_inline(text: str) -> str:
     out = re.sub(r"\*\*([^*\n]+)\*\*", lambda m: f"<strong>{m.group(1)}</strong>", out)
     # italic *x*
     out = re.sub(r"(?<![\*])\*([^*\n]+)\*(?!\*)", lambda m: f"<em>{m.group(1)}</em>", out)
+    # A policy change can contain meaningful deletions. Interpret only safe,
+    # attribute-free tags in prose, never code or generated HTML attributes.
+    parts = re.split(r"(<code>[\s\S]*?</code>|<[^>]*>)", out)
+    out = "".join(part if i % 2 else re.sub(
+        r"&lt;del&gt;((?:(?!&lt;|&gt;)[^\n])+?)&lt;/del&gt;", r"<del>\1</del>", part)
+        for i, part in enumerate(parts))
     return restore_math(out)
 
 
@@ -7996,6 +8284,7 @@ def build_quotas_payload(vendors: list[dict], reviews: dict[str, str]) -> dict:
             "part": _PART_BY_CATEGORY.get(prof.get("category", "domestic"), 0),
             "homepage": vendor.get("homepage", ""),
             "anchor": vendor_anchor(idx, prof),
+            **({"merged_vendors": prof["merged_vendors"]} if prof.get("merged_vendors") else {}),
             "signup": meta.get("signup", ""),
             "tiers": meta.get("tiers", []),
             "model_api": meta.get("model_api") is True,
@@ -10791,6 +11080,10 @@ def render_outputs(root: Path, intel_list: list[VendorIntel], *, feeds_base: str
     # 一览与档案锚点都按 yaml 全集出（序号 = 全量巡检写出的 README 章节号）
     quotas = build_quotas_payload(all_vendors, reviews)
     anchors = {row["id"]: row["anchor"] for row in quotas["vendors"]}
+    # A merged vendor's old RSS item and historical README anchor remain stable.
+    for row in quotas["vendors"]:
+        for legacy in row.get("merged_vendors", []):
+            anchors.setdefault(legacy["id"], legacy["readme_anchor"])
     n_changes = write_intel_changes_feed(
         feeds_dir, changelog_text, feeds_base, anchors)
     if n_changes:
@@ -11836,6 +12129,13 @@ def main(args, root):
                 lambda vendor, sources: crawl_vendor(
                     vendor, sources, session, args.delay, browser=browser, timeout=timeout),
             )
+        # The local patch advances the facts without crawling other vendors.
+        # Rebuild the complete README from accepted profiles, including on a retry
+        # after the atomic review transaction has already completed.
+        if canonical_news:
+            readme_path = (root / args.readme) if not Path(args.readme).is_absolute() else Path(args.readme)
+            if render_reviewed_readme(readme_path, all_vendors):
+                print(f"      [local-review] 已同步 {readme_path.name} 厂商档案与攻略（未重跑巡检）。")
         if not applied:
             return 0
         if args.only or args.no_news:

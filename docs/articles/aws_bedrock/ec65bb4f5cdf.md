@@ -1,15 +1,15 @@
 ---
 vendor: aws_bedrock
-title: Accelerate benefits claims processing with Amazon Bedrock Data Automation
+title: 用 Amazon Bedrock Data Automation 加速福利理赔处理
 original_title: Accelerate benefits claims processing with Amazon Bedrock Data Automation
 url: https://aws.amazon.com/blogs/machine-learning/accelerate-benefits-claims-processing-with-amazon-bedrock-data-automation
 date: 2025-09-25
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 0fc78206dda0
+body_sha: 6dd3b1db13b1
 ---
 
 # 用 Amazon Bedrock Data Automation 加速福利理赔处理
@@ -28,9 +28,20 @@ body_sha: 0fc78206dda0
 
 理赔处理工作流包含几个关键步骤：
 
-- **文档接收与处理**——系统接收并归类提交的文档，包括：病历与处方、付款凭证文档、支持性表单与资格核验
-- **付款核验处理**——对于基于支票的报销，系统必须完成以下步骤：从支票影像中抽取信息，包括 MICR 行中包含的账号和路由号；将收款人名称和付款人名称与理赔提交过程中提供的信息进行核对；确认付款金额与申报费用一致；标记不一致之处交由人工复核
-- **裁定与报销**——核验完成后，系统执行以下几项操作：依据计划规则和覆盖限额确定资格；计算相应的报销金额；通过直接存款或开具支票发起付款处理；就报销状态通知申请人
+- **文档接收与处理**——系统接收并归类提交的文档，包括：
+    - 病历与处方
+    - 付款凭证文档
+    - 支持性表单与资格核验
+- **付款核验处理**——对于基于支票的报销，系统必须完成以下步骤：
+    - 从支票影像中抽取信息，包括 MICR 行中包含的账号和路由号
+    - 将收款人名称和付款人名称与理赔提交过程中提供的信息进行核对
+    - 确认付款金额与申报费用一致
+    - 标记不一致之处交由人工复核
+- **裁定与报销**——核验完成后，系统执行以下几项操作：
+    - 依据计划规则和覆盖限额确定资格
+    - 计算相应的报销金额
+    - 通过直接存款或开具支票发起付款处理
+    - 就报销状态通知申请人
 
 在本文中，我们通过一个真实场景来更清晰地呈现这一多步骤流程的复杂性。下面的示例演示 Amazon Bedrock Data Automation 如何简化从初次提交到最终报销的理赔处理工作流。
 
@@ -52,8 +63,10 @@ body_sha: 0fc78206dda0
 
 文档摄取完成后，系统立即开始智能数据抽取：
 
-- S3 对象上传会触发一个 [AWS Lambda](https://aws.amazon.com/lambda) 函数，该函数调用 [Amazon Bedrock Data Automation 项目](https://docs.aws.amazon.com/bedrock/latest/userguide/bda-projects.html)。
-- Amazon Bedrock Data Automation 使用 [blueprints](https://docs.aws.amazon.com/bedrock/latest/userguide/bda-blueprint-info.html) 进行文件处理和抽取。[Blueprints](https://docs.aws.amazon.com/bedrock/latest/userguide/bda-blueprint-info.html) 是一种工件（artifact），用于配置文件处理的业务逻辑：指定用于数据抽取的字段名列表，以及每个字段期望的数据格式（string、number 或 Boolean）和用于数据归一化的自然语言上下文与校验规则。Amazon Bedrock Data Automation 开箱即用地提供示例 blueprint 目录。你可以为目录中未预定义的独特文档类型[创建自定义 blueprint](https://docs.aws.amazon.com/bedrock/latest/userguide/bda-idp.html)。该解决方案针对不同的文档类型使用了两个 blueprint，如下面的截图所示：用于支票处理的目录 blueprint `US-Bank-Check`。用于药房专用收据的自定义 blueprint `benefit-claims-pharmacy-receipt-blueprint`。
+1. S3 对象上传会触发一个 [AWS Lambda](https://aws.amazon.com/lambda) 函数，该函数调用 [Amazon Bedrock Data Automation 项目](https://docs.aws.amazon.com/bedrock/latest/userguide/bda-projects.html)。
+2. Amazon Bedrock Data Automation 使用 [blueprints](https://docs.aws.amazon.com/bedrock/latest/userguide/bda-blueprint-info.html) 进行文件处理和抽取。[Blueprints](https://docs.aws.amazon.com/bedrock/latest/userguide/bda-blueprint-info.html) 是一种工件（artifact），用于配置文件处理的业务逻辑：指定用于数据抽取的字段名列表，以及每个字段期望的数据格式（string、number 或 Boolean）和用于数据归一化的自然语言上下文与校验规则。Amazon Bedrock Data Automation 开箱即用地提供示例 blueprint 目录。你可以为目录中未预定义的独特文档类型[创建自定义 blueprint](https://docs.aws.amazon.com/bedrock/latest/userguide/bda-idp.html)。该解决方案针对不同的文档类型使用了两个 blueprint，如下面的截图所示：
+    1. 用于支票处理的目录 blueprint `US-Bank-Check`。
+    2. 用于药房专用收据的自定义 blueprint `benefit-claims-pharmacy-receipt-blueprint`。
 
 ![显示带两个 blueprint 的 Bedrock Data Automation 项目的图片](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/09/22/image-2-Bedrock-Data-Automation-Project-with-two-blueprints.png)
 

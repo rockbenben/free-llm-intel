@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: How BQA streamlines education quality reporting using Amazon Bedrock
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/how-bqa-streamlines-education-quality-reporting-using-amazon-bedrock
 date: 2025-01-13
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: f2081406b7a3
+body_sha: 77d9e861b9ae
 ---
 
 # How BQA streamlines education quality reporting using Amazon Bedrock
@@ -34,8 +34,8 @@ BQA has traditionally provided education and training institutions with a templa
 The existing process had some challenges:
 
 - **Inaccurate or incomplete submissions** – Institutions might provide incomplete or inaccurate information in the submitted reports and supporting evidence, leading to gaps in the data required for a comprehensive review.
-- **Missing or insufficient supporting evidence **– The supporting material provided as evidence by institutions frequently did not substantiate the claims made in their reports, which challenged the evaluation process.
-- **Time-consuming and resource-intensive **– The process required dedicating significant time and resources to review the submissions manually and follow up with institutions to request additional information if needed to rectify the submissions, resulting in slowing down the overall review process.
+- **Missing or insufficient supporting evidence** – The supporting material provided as evidence by institutions frequently did not substantiate the claims made in their reports, which challenged the evaluation process.
+- **Time-consuming and resource-intensive** – The process required dedicating significant time and resources to review the submissions manually and follow up with institutions to request additional information if needed to rectify the submissions, resulting in slowing down the overall review process.
 
 These challenges highlighted the need for a more streamlined and efficient approach to the submission and review process.
 
@@ -51,23 +51,26 @@ The following diagram illustrates the solution architecture.
 
 The solution consists of the following steps:
 
-- Relevant documents are uploaded and stored in an [Amazon Simple Storage Service](https://aws.amazon.com/pm/serv-s3/?gclid=Cj0KCQjwwuG1BhCnARIsAFWBUC3J-Yduiyiq9oLppu44jUYJ1XG0W8lLG6z69mWHML3hlur_Zdo9LO0aAgyuEALw_wcB&trk=518a7bef-5b4f-4462-ad55-80e5c177f12b&sc_channel=ps&ef_id=Cj0KCQjwwuG1BhCnARIsAFWBUC3J-Yduiyiq9oLppu44jUYJ1XG0W8lLG6z69mWHML3hlur_Zdo9LO0aAgyuEALw_wcB:G:s&s_kwcid=AL!4422!3!645186213484!e!!g!!amazon%20s3!19579892800!143689755565) (Amazon S3) bucket.
-- An event notification is sent to an [Amazon Simple Queue Service](https://aws.amazon.com/sqs/) (Amazon SQS) queue to align each file for further processing. Amazon SQS serves as a buffer, enabling the different components to send and receive messages in a reliable manner without being directly coupled, enhancing scalability and fault tolerance of the system.
-- The text extraction [AWS Lambda](https://aws.amazon.com/lambda/) function is invoked by the SQS queue, processing each queued file and using [Amazon Textract](https://aws.amazon.com/textract/) to extract text from the documents.
-- The extracted text data is placed into another SQS queue for the next processing step.
-- The text summarization Lambda function is invoked by this new queue containing the extracted text. This function sends a request to SageMaker JumpStart, where a Meta Llama text generation model is deployed to summarize the content based on the provided prompt.
-- In parallel, the InvokeSageMaker Lambda function is invoked to perform comparisons and assessments. It compares the extracted text against the BQA standards that the model was trained on, evaluating the text for compliance, quality, and other relevant metrics.
-- The summarized data and assessment results are stored in an [Amazon DynamoDB](https://aws.amazon.com/dynamodb/) table
-- Upon request, the InvokeBedrock Lambda function invokes Amazon Bedrock to generate generative AI summaries and comments. The function constructs a detailed prompt designed to guide the [Amazon Titan Express model](https://aws.amazon.com/bedrock/amazon-models/titan/) in evaluating the university’s submission.
+1. Relevant documents are uploaded and stored in an [Amazon Simple Storage Service](https://aws.amazon.com/pm/serv-s3/?gclid=Cj0KCQjwwuG1BhCnARIsAFWBUC3J-Yduiyiq9oLppu44jUYJ1XG0W8lLG6z69mWHML3hlur_Zdo9LO0aAgyuEALw_wcB&trk=518a7bef-5b4f-4462-ad55-80e5c177f12b&sc_channel=ps&ef_id=Cj0KCQjwwuG1BhCnARIsAFWBUC3J-Yduiyiq9oLppu44jUYJ1XG0W8lLG6z69mWHML3hlur_Zdo9LO0aAgyuEALw_wcB:G:s&s_kwcid=AL!4422!3!645186213484!e!!g!!amazon%20s3!19579892800!143689755565) (Amazon S3) bucket.
+2. An event notification is sent to an [Amazon Simple Queue Service](https://aws.amazon.com/sqs/) (Amazon SQS) queue to align each file for further processing. Amazon SQS serves as a buffer, enabling the different components to send and receive messages in a reliable manner without being directly coupled, enhancing scalability and fault tolerance of the system.
+3. The text extraction [AWS Lambda](https://aws.amazon.com/lambda/) function is invoked by the SQS queue, processing each queued file and using [Amazon Textract](https://aws.amazon.com/textract/) to extract text from the documents.
+4. The extracted text data is placed into another SQS queue for the next processing step.
+5. The text summarization Lambda function is invoked by this new queue containing the extracted text. This function sends a request to SageMaker JumpStart, where a Meta Llama text generation model is deployed to summarize the content based on the provided prompt.
+6. In parallel, the InvokeSageMaker Lambda function is invoked to perform comparisons and assessments. It compares the extracted text against the BQA standards that the model was trained on, evaluating the text for compliance, quality, and other relevant metrics.
+7. The summarized data and assessment results are stored in an [Amazon DynamoDB](https://aws.amazon.com/dynamodb/) table
+8. Upon request, the InvokeBedrock Lambda function invokes Amazon Bedrock to generate generative AI summaries and comments. The function constructs a detailed prompt designed to guide the [Amazon Titan Express model](https://aws.amazon.com/bedrock/amazon-models/titan/) in evaluating the university’s submission.
 
 ## Prompt engineering using Amazon Bedrock
 
 To take advantage of the power of Amazon Bedrock and make sure the generated output adhered to the desired structure and formatting requirements, a carefully crafted prompt was developed according to the following guidelines:
 
 - **Evidence submission** – Present the evidence submitted by the institution under the relevant indicator, providing the model with the necessary context for evaluation
-- **Evaluation criteria **– Outline the specific criteria the evidence should be assessed against
-- **Evaluation instructions** – Instruct the model as follows:  Indicate N/A if the evidence is irrelevant to the indicator Evaluate the university’s self-assessment based on the criteria Assign a score from 1–5 for each comment, citing evidence directly from the content
-- **Response format **– Specify the response as bullet points, focusing on relevant analysis and evidence, with a word limit of 100 words
+- **Evaluation criteria** – Outline the specific criteria the evidence should be assessed against
+- **Evaluation instructions** – Instruct the model as follows:
+    - Indicate N/A if the evidence is irrelevant to the indicator
+    - Evaluate the university’s self-assessment based on the criteria
+    - Assign a score from 1–5 for each comment, citing evidence directly from the content
+- **Response format** – Specify the response as bullet points, focusing on relevant analysis and evidence, with a word limit of 100 words
 
 To use this prompt template, you can create a custom Lambda function with your project. The function should handle the retrieval of the required data, such as the indicator name, the university’s submitted evidence, and the rubric criteria. Within the function, include the prompt template and dynamically populate the placeholders `(${indicatorName}, ${JSON.stringify(allContent)}`, and `${JSON.stringify(c.comment)})` with the retrieved data.
 
@@ -80,12 +83,12 @@ for (const c of comments) {
         const prompt = `
         Below is the evidence submitted by the university under the indicator "${indicatorName}":
         ${JSON.stringify(allContent)}
-    
+
          Analyze and Evaluate the university's eviedence based on the provided rubric criteria:
         ${JSON.stringify(c.comment)}
 
         - If the evidence does not relate to the indicator, indicate that it is not applicable (N/A) without any additional commentary.
-        
+
        Choose one from the below compliance score based on evidence submitted:
        1. Non-compliant: The comment does not meet the criteria or standards.
         2.Compliant with recommendation: The comment meets the criteria but includes a suggestion or recommendation for improvement.

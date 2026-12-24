@@ -5,14 +5,12 @@ original_title: 'Granite 4.0 Nano: Just how small can you go?'
 url: https://huggingface.co/blog/ibm-granite/granite-4-nano
 date: 2025-10-28
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 72289f8e8980
+body_sha: 66fe274665a3
 ---
-
-# Granite 4.0 Nano：模型究竟能做多小？
 
 今天我们很高兴分享 [Granite 4.0 Nano](https://huggingface.co/collections/ibm-granite/granite-40-nano-language-models)——迄今我们最小的模型，作为 IBM Granite 4.0 模型家族的一部分发布。这些模型面向边缘与端侧应用设计，在其体量下展现出卓越性能，代表了 IBM 持续打造强大、实用模型的承诺：完成任务并不需要几千亿参数。
 

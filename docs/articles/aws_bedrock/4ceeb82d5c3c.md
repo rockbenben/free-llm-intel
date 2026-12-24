@@ -1,15 +1,15 @@
 ---
 vendor: aws_bedrock
-title: Build an agentic solution with Amazon Nova, Snowflake, and LangGraph
+title: 使用 Amazon Nova、Snowflake 和 LangGraph 构建 agentic 解决方案
 original_title: Build an agentic solution with Amazon Nova, Snowflake, and LangGraph
 url: https://aws.amazon.com/blogs/machine-learning/build-an-agentic-solution-with-amazon-nova-snowflake-and-langgraph
 date: 2025-11-19
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 0a29082664ef
+body_sha: a9b7150d5fc7
 ---
 
 # 使用 Amazon Nova、Snowflake 和 LangGraph 构建 agentic 解决方案
@@ -44,25 +44,28 @@ Snowflake 是 [AWS Competency Partner](https://partners.amazonaws.com/partners/0
 
 该方案使用 agentic AI 架构，为车辆保险理赔处理实现了一个完全自主、可解释的工作流。其核心 pipeline 把结构化文档抽取、多模态图像分析、保单校验和自然语言生成结合起来，通过有状态的 LangGraph 工作流串联，并通过交互式 Streamlit UI 呈现。以下是端到端流程的高层说明：
 
-- 用户上传三份必要材料：一份扫描的驾驶证（DL）、一份填写好的理赔表单（PDF 或图片）、一张车辆损伤照片
-- 上传的驾驶证与理赔文档使用 Snowflake 的 Cortex Document AI 模型（`LICENSE_DATA` 和 `CLAIMS_DATA`）处理。这些模型抽取姓名、驾驶证号、车辆信息和事故日期等结构化字段，全部采用零样本或微调推理。
-- 车辆损伤照片通过 Amazon Bedrock 交由 Amazon Nova Lite 分析。图像与文本 prompt 一并传给模型，模型返回关于可见损伤、车型、品牌和颜色的专业摘要。这为推理过程加入了非结构化的图像洞察。
-- 从驾驶证、理赔表单和图像中抽取的值会做一致性交叉校验（例如姓名匹配、驾驶证号、车辆颜色），并与 Snowflake 中的保单记录核对（例如客户档案、VIN、保单到期时间）。由此确认该理赔真实且符合条件。
-- 理赔表单中的事故日期会与从 Snowflake 取回的保单结束日期比较。落在保单有效期之外的理赔会被自动标记。
-- 系统依据匹配准确率和保单状态做出决定。系统汇总比对摘要，并使用 Amazon Nova Lite 的自然语言生成能力生成面向客户的决策邮件。
-- 所有阶段都作为节点连接在 LangGraph 状态机中，每个节点处理共享的工作流状态并将其向前传递。这种结构带来了模块化、可审计性和确定性的控制。
-- 最终输出——包括工作流步骤、决策状态、匹配值和邮件——通过 Streamlit UI 实时展示给用户。一个调试用的折叠面板会显示每个抽取阶段的完整原始 JSON 数据。
+1. 用户上传三份必要材料：
+    - 一份扫描的驾驶证（DL）
+    - 一份填写好的理赔表单（PDF 或图片）
+    - 一张车辆损伤照片
+2. 上传的驾驶证与理赔文档使用 Snowflake 的 Cortex Document AI 模型（`LICENSE_DATA` 和 `CLAIMS_DATA`）处理。这些模型抽取姓名、驾驶证号、车辆信息和事故日期等结构化字段，全部采用零样本或微调推理。
+3. 车辆损伤照片通过 Amazon Bedrock 交由 Amazon Nova Lite 分析。图像与文本 prompt 一并传给模型，模型返回关于可见损伤、车型、品牌和颜色的专业摘要。这为推理过程加入了非结构化的图像洞察。
+4. 从驾驶证、理赔表单和图像中抽取的值会做一致性交叉校验（例如姓名匹配、驾驶证号、车辆颜色），并与 Snowflake 中的保单记录核对（例如客户档案、VIN、保单到期时间）。由此确认该理赔真实且符合条件。
+5. 理赔表单中的事故日期会与从 Snowflake 取回的保单结束日期比较。落在保单有效期之外的理赔会被自动标记。
+6. 系统依据匹配准确率和保单状态做出决定。系统汇总比对摘要，并使用 Amazon Nova Lite 的自然语言生成能力生成面向客户的决策邮件。
+7. 所有阶段都作为节点连接在 LangGraph 状态机中，每个节点处理共享的工作流状态并将其向前传递。这种结构带来了模块化、可审计性和确定性的控制。
+8. 最终输出——包括工作流步骤、决策状态、匹配值和邮件——通过 Streamlit UI 实时展示给用户。一个调试用的折叠面板会显示每个抽取阶段的完整原始 JSON 数据。
 
 该方案展示了文档理解、多模态推理以及自定义模型生成等多个 AI 组件如何被紧密集成到同一条 pipeline 中，自主完成感知、推理与行动。方案工作流遵循以下步骤：
 
-- 用户把所有文档提交到 Streamlit 应用。
-- 用户把事故照片、驾驶证和保险理赔表单等文档上传到 Snowflake Stage。
-- 使用 Snowflake Document AI 从保险理赔表单中抽取数据。
-- 使用 Amazon Bedrock 中的 Amazon Nova Lite 比对抽取出的理赔数据以验证真实性。
-- Amazon Bedrock 中的 Amazon Nova Lite 分析车辆图片以识别损伤细节。
-- 系统综合前面各步骤的结果对理赔做出裁定。
-- 起草一封邮件，把决定告知客户。
-- 工作流信息与决定通过邮件发送给用户。
+1. 用户把所有文档提交到 Streamlit 应用。
+2. 用户把事故照片、驾驶证和保险理赔表单等文档上传到 Snowflake Stage。
+3. 使用 Snowflake Document AI 从保险理赔表单中抽取数据。
+4. 使用 Amazon Bedrock 中的 Amazon Nova Lite 比对抽取出的理赔数据以验证真实性。
+5. Amazon Bedrock 中的 Amazon Nova Lite 分析车辆图片以识别损伤细节。
+6. 系统综合前面各步骤的结果对理赔做出裁定。
+7. 起草一封邮件，把决定告知客户。
+8. 工作流信息与决定通过邮件发送给用户。
 
 这些步骤如下图所示。
 
@@ -85,15 +88,15 @@ Snowflake 是 [AWS Competency Partner](https://partners.amazonaws.com/partners/0
 
 为给这一 agentic AI 工作流模拟真实的保险理赔场景，我们准备了三份具有代表性的输入文档，与真实用户提交理赔的方式保持一致。数据集包括：
 
-- 一份驾驶证（DL），显示姓名、驾驶证号、出生日期、地址和证照有效期，如下图所示
+1. 一份驾驶证（DL），显示姓名、驾驶证号、出生日期、地址和证照有效期，如下图所示
 
 ![模拟的加利福尼亚州驾驶证，展示版式、熊图案标识以及带占位数据的基本信息字段](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/10/17/ml-18769-image-3.png)
 
-- 一份填写完成的理赔表单（PDF），记录客户 ID、车辆信息、事故描述和事故日期，如下图所示
+2. 一份填写完成的理赔表单（PDF），记录客户 ID、车辆信息、事故描述和事故日期，如下图所示
 
 ![综合机动车辆保险理赔表单模板，展示保单信息、事故记录字段以及第三方事故声明部分](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/10/17/ml-18769-image-4.png)
 
-- 展示车辆损伤的照片，如下图所示
+3. 展示车辆损伤的照片，如下图所示
 
 ![汽修场内的绿色轿车，前部可见碰撞损伤，显示引擎盖与保险杠受损范围](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/10/17/ml-18769-image-6.png)![车辆前端的明显撞击损伤，可见车身皱褶和板件错位](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/10/17/ml-18769-image-5.png)
 
@@ -113,7 +116,7 @@ Snowflake 是 [AWS Competency Partner](https://partners.amazonaws.com/partners/0
 
 ### **在 Snowsight 中准备 Document AI 模型**
 
-为从驾驶证和保险理赔表单等非结构化文档中抽取信息，我们使用 Snowflake 的 Document AI。我们创建了两个模型构建——`LICENSE_DATA` 和 `CLAIMS_DATA`——各自用于通过自然语言 prompt 抽取特定字段。以合适的角色登录 Snowsight 后，我们在左侧导航窗格中选择 **AI & ML** 和 **Document AI **。随后创建一个新的构建并上传示例文档。
+为从驾驶证和保险理赔表单等非结构化文档中抽取信息，我们使用 Snowflake 的 Document AI。我们创建了两个模型构建——`LICENSE_DATA` 和 `CLAIMS_DATA`——各自用于通过自然语言 prompt 抽取特定字段。以合适的角色登录 Snowsight 后，我们在左侧导航窗格中选择 **AI & ML** 和**Document AI **。随后创建一个新的构建并上传示例文档。
 
 每个文件都会经过光学字符识别（OCR），之后我们通过把值名称与抽取问题配对来定义字段。随后我们会收到带置信度评分的答案，并进行审阅与确认。当准确率令人满意时，我们发布模型，使其可以通过 `MODEL_NAME!PREDICT(GET_PRESIGNED_URL(...))` 语法从 SQL 中调用。为提升精确度，我们还可以用已审阅的文档微调模型。这一配置让我们能从真实表单中稳健地做零样本字段抽取——无需自定义 ML pipeline。
 
@@ -351,28 +354,31 @@ builder.add_node("compare_email", compare_and_email)
 
 每个函数接收当前状态，执行其指定任务——例如运行 LLM 推理或查询 Snowflake——并返回更新后的状态信息。各步骤的贡献如下：
 
-- **文档上传与暂存 **– `upload_all` 节点处理来自 Streamlit 前端的文件上传，并把它们暂存到 Snowflake 内部 stage：
+1. **文档上传与暂存**– `upload_all` 节点处理来自 Streamlit 前端的文件上传，并把它们暂存到 Snowflake 内部 stage：
 
 `session.file.put(local_path, STAGE_NAME, overwrite=True)`
 
-- **使用 Document AI 抽取文档 **– `extract_dl` 和 `extract_claim` 两个节点使用带预签名 URL 的零样本预测调用 Snowflake Document AI：
+2. **使用 Document AI 抽取文档**– `extract_dl` 和 `extract_claim` 两个节点使用带预签名 URL 的零样本预测调用 Snowflake Document AI：
 
 `sql = f"SELECT LICENSE_DATA!PREDICT(GET_PRESIGNED_URL(@doc_ai_stage, '{path}'), 2)"`
 
-- **多模态车辆图像分析（Amazon Nova Lite） **– `extract_car` 节点把结构化 prompt 和 Base64 编码的图像发给 Amazon Nova Lite。尽管参考版本会返回品牌与型号等详细 JSON 字段，当前实现使用的是自然语言摘要来做损伤查勘。
-- **跨文档推理与比对 **– `compare_and_email` 节点执行推理阶段，比对以下来源中抽取的值：驾驶证与理赔表单（姓名、驾驶证号）车辆图像与理赔表单（车辆颜色、品牌与型号）理赔表单与 Snowflake 保单（保单日期）
-- 这些内容被组织成结构化 prompt 并传给 Amazon Nova Lite。输出被解析为 `comparison` 字典，供下游决策使用。
-- **保单有效性检查（Snowflake SQL）** – 仍在同一个节点内，一条 SQL 查询会取回保单记录：
+3. **多模态车辆图像分析（Amazon Nova Lite）**– `extract_car` 节点把结构化 prompt 和 Base64 编码的图像发给 Amazon Nova Lite。尽管参考版本会返回品牌与型号等详细 JSON 字段，当前实现使用的是自然语言摘要来做损伤查勘。
+4. **跨文档推理与比对 **– `compare_and_email` 节点执行推理阶段，比对以下来源中抽取的值：
+    1. 驾驶证与理赔表单（姓名、驾驶证号）
+    2. 车辆图像与理赔表单（车辆颜色、品牌与型号）
+    3. 理赔表单与 Snowflake 保单（保单日期）
+5. 这些内容被组织成结构化 prompt 并传给 Amazon Nova Lite。输出被解析为 `comparison` 字典，供下游决策使用。
+6. **保单有效性检查（Snowflake SQL）** – 仍在同一个节点内，一条 SQL 查询会取回保单记录：
 
 `SELECT VEHICLE_NUMBER, POLICY_END FROM customer_policy_view WHERE customer_id = '{customer_id}'`
 
-- 随后检查理赔表单中的事故日期是否落在保单有效期内。
-- **理赔决定与邮件生成 **– 依据字段级和日期级校验，理赔会被接受或拒绝：
+7. 随后检查理赔表单中的事故日期是否落在保单有效期内。
+8. **理赔决定与邮件生成**– 依据字段级和日期级校验，理赔会被接受或拒绝：
 
 `decision = "✅ Claim Accepted" if incident_date <= policy_end_date else "❌ Claim Rejected"`
 
-- 该结果会连同比对上下文一起，用于通过 Amazon Nova Lite 构造面向客户的邮件。
-- **agentic 状态串联** – 流程通过图中的有向边串联起来：
+9. 该结果会连同比对上下文一起，用于通过 Amazon Nova Lite 构造面向客户的邮件。
+10. **agentic 状态串联** – 流程通过图中的有向边串联起来：
 
 ```
 builder.set_entry_point("upload")
@@ -441,8 +447,12 @@ with st.expander("Raw Data"):
 
 演示结束后，请执行以下清理步骤：
 
-- Snowflake 清理：（可选）如果 `customer_policy_view` 表或视图仅为演示而创建，请截断或删除它。如果不再需要 Document AI 模型（`LICENSE_DATA` 和 `CLAIMS_DATA`），请考虑将其删除。移除上传到内部 stage 的文件（`doc_ai_stage`）
-- AWS 清理：如果创建了临时 AWS 资源，请删除它们。Amazon Bedrock 模型访问通常不需要清理，但如果创建了临时 [AWS Identity and Access Management](https://aws.amazon.com/iam/)（IAM）角色或策略，则应将其删除。
+1. Snowflake 清理：
+    - （可选）如果 `customer_policy_view` 表或视图仅为演示而创建，请截断或删除它。
+    - 如果不再需要 Document AI 模型（`LICENSE_DATA` 和 `CLAIMS_DATA`），请考虑将其删除。
+    - 移除上传到内部 stage 的文件（`doc_ai_stage`）
+2. AWS 清理：
+    - 如果创建了临时 AWS 资源，请删除它们。Amazon Bedrock 模型访问通常不需要清理，但如果创建了临时 [AWS Identity and Access Management](https://aws.amazon.com/iam/)（IAM）角色或策略，则应将其删除。
 
 遵循这些设置与清理步骤，可以获得顺畅的演示体验，并在之后保持环境整洁。
 

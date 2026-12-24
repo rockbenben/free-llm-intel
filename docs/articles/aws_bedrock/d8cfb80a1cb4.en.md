@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Build a conversational data assistant, Part 2 – Embedding generative business intelligence with AWS Quick Sight
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/build-a-conversational-data-assistant-part-2-embedding-generative-business-intelligence-with-amazon-q-in-quicksight
 date: 2025-07-11
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 1294e464fce5
+body_sha: a05c98588e10
 ---
 
 # Build a conversational data assistant, Part 2 – Embedding generative business intelligence with AWS Quick Sight
@@ -23,6 +23,8 @@ To bridge this gap, we extended our RRDA solution beyond SQL generation to inclu
 
 The overall architecture diagram of the RRDA system has two parts. In [Part 1](https://aws.amazon.com/blogs/machine-learning/build-a-conversational-data-assistant-part-1-text-to-sql-with-amazon-bedrock-agents/), we focused on the upper pathway that generates SQL; for Part 2, we explore the lower pathway (highlighted in red in the following diagram) that connects users directly to visual insights through AWS Quick Sight.
 
+![RRDA architecture diagram with the lower visualization pathway highlighted in red, showing the flow from user input through intent classification to the Amazon Q in QuickSight embedded frontend, while the upper SQL generation pathway through Bedrock Agent remains unhighlighted.](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/06/12/ml-18672-arch-diag.png)
+
 RRDA Architecture Overview highlighting the visualization pathway (shown in red) that processes SHOW_METRIC intents through Q topic retrieval and selection to deliver embedded AWS Quick Sight visualizations.
 
 As mentioned in [Part 1](https://aws.amazon.com/blogs/machine-learning/build-a-conversational-data-assistant-part-1-text-to-sql-with-amazon-bedrock-agents/), RRDA routes user queries through intent and domain classification systems that determine how each request should be processed. When a query is classified as `SHOW_METRIC` (triggered by phrases like “show me” or “display,” or questions about visualizing trends), the system routes to our AWS Quick Sight integration pathway instead of generating SQL. Simultaneously, our domain classifier identifies business contexts like Returns Processing or Promotions to focus the search scope. This dual classification makes it possible to seamlessly switch the user experience between receiving code and receiving visual insights while maintaining business context.
@@ -36,6 +38,8 @@ After the user intent is classified as `SHOW_METRIC` and the relevant business d
 We implemented this retrieval-then-selection approach by building a dedicated Q topic knowledge base using [Amazon Bedrock Knowledge Bases](https://aws.amazon.com/bedrock/knowledge-bases/), a fully managed service that you can use to store, search, and retrieve organization-specific information for use with large language models (LLMs). The metadata for each Q topic—including name, description, available metrics, dimensions, and sample questions—is converted into a searchable document and embedded using the [Amazon Titan Text Embeddings V2](https://docs.aws.amazon.com/bedrock/latest/userguide/titan-embedding-models.html) model. When a user asks a question, RRDA extracts the core query intent and specified domain, then performs a vector similarity search against our Q topic knowledge base. The system applies domain filters to the [vector search configuration](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_KnowledgeBaseVectorSearchConfiguration.html) when a specific business domain is identified, making sure that only relevant Q topics are considered. From this retrieved list, a lightweight Amazon Bedrock FM analyzes the candidates and identifies the most relevant Q topic that can address the user’s specific question, considering factors like metric availability, dimension support, and query compatibility.
 
 The following diagram illustrates the Q topic retrieval and selection workflow.
+
+![Linear workflow diagram showing Q topic retrieval and selection process with three steps: first step shows retrieval of relevant Q topics using Bedrock Knowledge Base RAG with Retrieve API, second step shows Q topic selection and question rewriting using Bedrock Converse API with structured outputs, third step shows Amazon Q in QuickSight embedded in application frontend.](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/06/12/ml-18672-q-diag-1.png)
 
 Q topic retrieval and selection workflow illustrating how RRDA identifies relevant visualization sources through vector search, then optimizes user questions for AWS Quick Sight using Amazon Bedrock.
 
@@ -89,6 +93,8 @@ These formats consistently produce optimal results in AWS Quick Sight across our
 
 When users ask to visualize data in the RRDA chat interface, the system seamlessly embeds AWS Quick Sight directly within the conversation. Using the Quick Sight embedding functionality, RRDA generates a secure embedding URL that renders interactive visualizations directly in the chat window. Users can view data visualizations without leaving the conversation flow. The system automatically selects the appropriate Q topic and rephrases the user’s question for optimal results, then passes this information to the embedded Quick Sight component, which generates and displays the visualization. The following screenshot shows a view (with sample data) of what this embedded experience looks like. For detailed information about the embedding capabilities used, see [Embedding the AWS Quick Sight Generative Q&A experience](https://docs.aws.amazon.com/quicksight/latest/user/embedding-gen-bi.html).
 
+![AWS Quick Sight dashboard displaying sales analytics with multiple visualizations including a text summary showing 99 unique customers with $2,752,804 total sales revenue, a horizontal bar chart of total sales by customer name with Anthem at the top, summary metrics showing $2,752,804 sales and 99 customers, a scatter plot chart showing total sales quantity and profit by customer color-coded by company, and a detailed customer data table with order information including dates, contacts, names, regions and countries.](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/06/12/ml-18672-q-window.jpg)
+
 Sample Q Topic showing embedded visualization capabilities within RRDA’s chat interface, demonstrating how users can seamlessly transition from natural language questions to interactive data visualizations.
 
 ### Direct Q topic suggestions for visualization requests
@@ -109,6 +115,8 @@ RRDA proactively suggests relevant visualizations even when users are engaged in
 
 Behind RRDA’s ability to suggest relevant visualizations is a knowledge base of over 50 Q topics and their metadata. To keep this knowledge base up-to-date as our analytics landscape grows, we’ve implemented an automated metadata management workflow using [AWS Step Functions](https://aws.amazon.com/step-functions/) that refreshes daily, pictured in the following diagram.
 
+![AWS Step Functions workflow diagram showing three sequential Lambda functions: FetchQTopicMetadata (fetch latest Q topic metadata from AWS Quick Sight), BatchSummarizeQTopics (generate compact summaries using Bedrock Converse API for each new Q topic), and SyncQTopicsKnowledgeBase (sync all updated information into Q Topic Metadata knowledge base for RAG).](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/06/12/ml-18672-batch-diag.png)
+
 Automated Q topic metadata management workflow using AWS Step Functions that refreshes daily to keep the knowledge base current with the latest Quick Sight Q topic configurations and validated questions.
 
 The workflow begins with our `FetchQTopicMetadata` [AWS Lambda](https://aws.amazon.com/lambda/) function, which connects to Quick Sight and gathers essential information about each Q topic—what metrics it tracks, what filters users can apply, and importantly, what questions it has successfully answered in the past. We specifically use the [DescribeTopic](https://docs.aws.amazon.com/quicksight/latest/APIReference/API_DescribeTopic.html) and [ListTopicReviewedAnswers](https://docs.aws.amazon.com/quicksight/latest/APIReference/API_ListTopicReviewedAnswers.html) APIs, and store the resulting metadata in [Amazon DynamoDB](https://aws.amazon.com/dynamodb/), a NoSQL key-value database. This creates a powerful feedback loop—when Q topic authors review and validate questions from users, these validated questions are automatically incorporated into our knowledge base, making sure the system continuously learns from user interactions and expert curation.
@@ -122,10 +130,10 @@ The final step in our workflow is the `SyncQTopicsKnowledgeBase` function, which
 Based on our experience extending RRDA with visualization capabilities through AWS Quick Sight, the following are some best practices for implementing generative BI solutions in the enterprise:
 
 - **Anticipate analytical needs with intelligent suggestions** – Use AI to predict what visualizations users potentially expect, automatically surfacing relevant charts during conversations about metrics or SQL. This alleviates discovery barriers and empowers users with insights they might not have thought initially, seamlessly bridging the gap between understanding data and visualizing trends.
-- **Build an automatic translation layer when connecting disparate AI systems **– Use AI to automatically reformat natural language queries into the structured patterns that systems expect, rather than requiring users to learn precise system-specific phrasing. Preserve the user’s original intent and context while making sure each system receives input in its preferred format.
-- **Design feedback loops **– Create automated systems that collect validated content from user interactions and feed it back into your knowledge bases. By harvesting human-reviewed questions from tools like AWS Quick Sight, your system continuously improves through better retrieval data without requiring model retraining.
-- **Implement retrieval before generation **– Use vector search with domain filtering to narrow down relevant visualization sources before employing generative AI to select and formulate the optimal question, dramatically improving response quality and reducing latency.
-- **Maintain domain context across modalities **– Make sure that business domain context carries through the entire user journey, whether users are receiving SQL code or visualizations, to maintain consistency in metric definitions and data interpretation.
+- **Build an automatic translation layer when connecting disparate AI systems** – Use AI to automatically reformat natural language queries into the structured patterns that systems expect, rather than requiring users to learn precise system-specific phrasing. Preserve the user’s original intent and context while making sure each system receives input in its preferred format.
+- **Design feedback loops** – Create automated systems that collect validated content from user interactions and feed it back into your knowledge bases. By harvesting human-reviewed questions from tools like AWS Quick Sight, your system continuously improves through better retrieval data without requiring model retraining.
+- **Implement retrieval before generation** – Use vector search with domain filtering to narrow down relevant visualization sources before employing generative AI to select and formulate the optimal question, dramatically improving response quality and reducing latency.
+- **Maintain domain context across modalities** – Make sure that business domain context carries through the entire user journey, whether users are receiving SQL code or visualizations, to maintain consistency in metric definitions and data interpretation.
 
 For comprehensive guidance on building production-ready generative AI solutions, refer to the [AWS Well-Architected Framework Generative AI Lens](https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/generative-ai-lens.html) for best practices across security, reliability, performance efficiency, cost optimization, operational excellence, and sustainability.
 

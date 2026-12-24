@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Automate IT operations with Amazon Bedrock Agents
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/automate-it-operations-with-amazon-bedrock-agents
 date: 2025-03-21
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 862b75a3aa75
+body_sha: 3972aeabdd59
 ---
 
 # Automate IT operations with Amazon Bedrock Agents
@@ -48,13 +48,13 @@ Amazon Bedrock Knowledge Bases create an [Amazon OpenSearch Serverless](https://
 
 The solution workflow consists of the following steps:
 
-- Existing runbooks in various formats (such as Word documents, PDFs, or text files) are uploaded to [Amazon Simple Storage Service](https://aws.amazon.com/s3) (Amazon S3).
-- Amazon Bedrock Knowledge Bases converts these documents into vector embeddings using a selected embedding model, configured as part of the knowledge base setup.
-- These vector embeddings are stored in OpenSearch Serverless for efficient retrieval, also configured during the knowledge base setup.
-- Agents and action groups are then set up with the required APIs and prompts for handling different scenarios.
-- The OpenAPI specification defines which APIs need to be called, along with their input parameters and expected output, allowing Amazon Bedrock Agents to make informed decisions.
-- When a user prompt is received, Amazon Bedrock Agents uses RAG, action groups, and the OpenAPI specification to determine the appropriate API calls. If more details are needed, the agent prompts the user for additional information.
-- Amazon Bedrock Agents can iterate and call multiple functions as needed until the task is successfully complete.
+1. Existing runbooks in various formats (such as Word documents, PDFs, or text files) are uploaded to [Amazon Simple Storage Service](https://aws.amazon.com/s3) (Amazon S3).
+2. Amazon Bedrock Knowledge Bases converts these documents into vector embeddings using a selected embedding model, configured as part of the knowledge base setup.
+3. These vector embeddings are stored in OpenSearch Serverless for efficient retrieval, also configured during the knowledge base setup.
+4. Agents and action groups are then set up with the required APIs and prompts for handling different scenarios.
+5. The OpenAPI specification defines which APIs need to be called, along with their input parameters and expected output, allowing Amazon Bedrock Agents to make informed decisions.
+6. When a user prompt is received, Amazon Bedrock Agents uses RAG, action groups, and the OpenAPI specification to determine the appropriate API calls. If more details are needed, the agent prompts the user for additional information.
+7. Amazon Bedrock Agents can iterate and call multiple functions as needed until the task is successfully complete.
 
 ## Prerequisites
 
@@ -75,7 +75,7 @@ This solution uses a RAG pipeline to find relevant content and best practices fr
 
 The pipeline has the following key tasks:
 
-- **Ingest documents in an S3 bucket **– The first step ingests existing runbooks into an S3 bucket to create a searchable index with the help of OpenSearch Serverless.
+- **Ingest documents in an S3 bucket** – The first step ingests existing runbooks into an S3 bucket to create a searchable index with the help of OpenSearch Serverless.
 - **Monitor infrastructure health using CloudWatch** – An Amazon Bedrock action group is used to invoke Lambda functions to get CloudWatch metrics and alerts for EC2 instances from an AWS account. These specific checks are then used as Anthropic’s Claude 3 Haiku model inputs to form a health status overview of the account.
 
 ## Configure Amazon Bedrock Agents
@@ -127,4 +127,4 @@ Try out the solution yourself and leave any feedback or questions in the comment
 
 **![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/03/19/Upen.jpeg)****Upendra V** is a Sr. Solutions Architect at Amazon Web Services, specializing in Generative AI and cloud solutions. He helps enterprise customers design and deploy production-ready Generative AI workloads, implement Large Language Models (LLMs) and Agentic AI systems, and optimize cloud deployments. With expertise in cloud adoption and machine learning, he enables organizations to build and scale AI-driven applications efficiently.
 
-**![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/03/19/DD-Pic-1-1.jpg)**Deepak Dixit ****is a Solutions Architect at Amazon Web Services, specializing in Generative AI and cloud solutions. He helps enterprises architect scalable AI/ML workloads, implement Large Language Models (LLMs), and optimize cloud-native applications.
+**![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/03/19/DD-Pic-1-1.jpg)**Deepak Dixit**** is a Solutions Architect at Amazon Web Services, specializing in Generative AI and cloud solutions. He helps enterprises architect scalable AI/ML workloads, implement Large Language Models (LLMs), and optimize cloud-native applications.

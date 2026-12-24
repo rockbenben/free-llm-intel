@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: How Loka Built a Natural, Low-Latency Voice Agent with Amazon Nova 2 Sonic
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/how-loka-built-a-natural-low-latency-voice-agent-with-amazon-nova-2-sonic
 date: 2026-06-24
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 16a3ec5a5a33
+body_sha: 1a9d495acf19
 ---
 
 # How Loka Built a Natural, Low-Latency Voice Agent with Amazon Nova 2 Sonic
@@ -89,7 +89,7 @@ Real-world testing required edge cases that mirror actual dealership calls. We t
 
 The Busy Parent scenario scored 5.0 across the five dimensions. The agent handled interruptions, background noise, and time pressure flawlessly. The Angry Customer case scored 4.5 overall. The agent remained calm, empathetic, and solution focused. The Confused Customer scenario also scored 4.5. The agent patiently clarified without sounding condescending.
 
-| **Chat Examples** | **Response Appropriateness** | **Intent Understanding** | **Completeness** | **Error Recovery** | **Conversational Naturalness** | **Overall ****Judge Score** |
+| **Chat Examples** | **Response Appropriateness** | **Intent Understanding** | **Completeness** | **Error Recovery** | **Conversational Naturalness** | **Overall** **Judge Score** |
 | --- | --- | --- | --- | --- | --- | --- |
 | **Angry Customer** | 4.5 | 4.5 | 4.0 | 4.5 | 4.5 | 4.5 |
 | **Busy Parent Customer** | 5.0 | 5.0 | 5.0 | 5.0 | 5.0 | 5.0 |
@@ -137,3 +137,8 @@ This post represents a collaboration between AWS and Loka, who specialize in bui
 Speech-to-speech AI is still in its early days. The best applications haven’t been invented yet. Your industry knowledge combined with this technology could create breakthrough solutions. Start your journey with [Nova 2 Sonic](https://nova.amazon.com/sonic) and [Loka](https://partners.amazonaws.com/partners/0010h00001hfV65AAE/Loka) today. Transform how your customers experience conversation with your business.
 
 ## About the authors
+
+- Bojan Jakimovski
+- Nina Cvetkovska
+- Venkat Gomatham
+- Arabinda Pani

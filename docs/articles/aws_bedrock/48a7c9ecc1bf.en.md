@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Multi-tenant RAG implementation with Amazon Bedrock and Amazon OpenSearch Service for SaaS using JWT
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/multi-tenant-rag-implementation-with-amazon-bedrock-and-amazon-opensearch-service-for-saas-using-jwt
 date: 2025-07-23
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: f0420582adf7
+body_sha: 7b03a68a86c9
 ---
 
 # Multi-tenant RAG implementation with Amazon Bedrock and Amazon OpenSearch Service for SaaS using JWT
@@ -27,8 +27,12 @@ However, using tenant-specific data through RAG presents technical challenges fr
 
 [Amazon Bedrock Knowledge Bases](https://aws.amazon.com/bedrock/knowledge-bases/) enables simpler RAG implementation. When using OpenSearch as a vector database, there are two options: [Amazon OpenSearch Service](https://aws.amazon.com/opensearch-service/) or [Amazon OpenSearch Serverless](https://aws.amazon.com/opensearch-service/features/serverless/). Each option has different characteristics and permission models when building multi-tenant environments:
 
-- Amazon OpenSearch Serverless:  [Metadata filtering](https://aws.amazon.com/blogs/machine-learning/amazon-bedrock-knowledge-bases-now-supports-metadata-filtering-to-improve-retrieval-accuracy/) enables filtering of search results from the vector database by tenant (for more details, see [Multi-tenant RAG with Amazon Bedrock Knowledge Bases](https://aws.amazon.com/blogs/machine-learning/multi-tenant-rag-with-amazon-bedrock-knowledge-bases/)) Its permission model doesn’t segregate permissions for write operations such as data creations and updates
-- Amazon OpenSearch Service:  [Fine-grained access control](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/fgac.html) (FGAC)is available Access is through a single [AWS Identity and Access Management](https://aws.amazon.com/iam/) (IAM) role attached to the knowledge base, helping prevent the use of FGAC for permission segregation
+- Amazon OpenSearch Serverless:
+    - [Metadata filtering](https://aws.amazon.com/blogs/machine-learning/amazon-bedrock-knowledge-bases-now-supports-metadata-filtering-to-improve-retrieval-accuracy/) enables filtering of search results from the vector database by tenant (for more details, see [Multi-tenant RAG with Amazon Bedrock Knowledge Bases](https://aws.amazon.com/blogs/machine-learning/multi-tenant-rag-with-amazon-bedrock-knowledge-bases/))
+    - Its permission model doesn’t segregate permissions for write operations such as data creations and updates
+- Amazon OpenSearch Service:
+    - [Fine-grained access control](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/fgac.html) (FGAC)is available
+    - Access is through a single [AWS Identity and Access Management](https://aws.amazon.com/iam/) (IAM) role attached to the knowledge base, helping prevent the use of FGAC for permission segregation
 
 In this post, we introduce tenant isolation patterns using a combination of JSON Web Token (JWT) and FGAC, along with tenant resource routing. If the aforementioned permission model limits you from achieving your FGAC objectives, you can use the solution in this post. The solution is implemented using OpenSearch Service as the vector database and [AWS Lambda](https://aws.amazon.com/lambda) as the orchestration layer.
 
@@ -44,7 +48,7 @@ In OpenSearch Service, you can achieve granular access control by mapping IAM id
 
 This post provides an alternative approach and focuses on the effectiveness of JWT, a self-contained token for implementing data isolation and access control in multi-tenant environments. Using JWT provides the following advantages:
 
-- **Dynamic tenant identification **– JWT payloads can include attribute information (tenant context) to identify tenants. This enables the system to dynamically identify tenants for each request and allows passing this context to subsequent resources and services.
+- **Dynamic tenant identification** – JWT payloads can include attribute information (tenant context) to identify tenants. This enables the system to dynamically identify tenants for each request and allows passing this context to subsequent resources and services.
 - **Integration with FGAC in OpenSearch** – FGAC can directly use attribute information in JWT for role mapping. This allows mapping of access permissions to specific indexes or documents based on information such as tenant IDs in the JWT.
 
 Combining JWT with FGAC provides secure, flexible, and scalable data isolation and access control in a multi-tenant RAG environment using OpenSearch Service. In the next section, we explore specific implementation details and technical considerations for applying this concept in actual systems.
@@ -57,12 +61,12 @@ In RAG, data such as relevant documents used to augment LLM outputs are vectoriz
 
 This solution uses OpenSearch Service as the vector data store for storing knowledge sources in RAG. The flow is as follows:
 
-- RAG application users for each tenant are created as users in an [Amazon Cognito](https://aws.amazon.com/cognito/) [user pool](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools.html), receiving a JWT enriched with tenant ID information when logging in to the frontend. Each user’s tenant information is stored in [Amazon DynamoDB](https://aws.amazon.com/dynamodb/) and added to the JWT by a [pre-token generation Lambda trigger](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-lambda-pre-token-generation.html) during user authentication.
-- When a user initiates a chat on the frontend, the user query is passed to Lambda using [Amazon API Gateway](https://aws.amazon.com/api-gateway/) along with the JWT.
-- The user query is vectorized in conjunction with text embedding models available in Amazon Bedrock.
-- Domain and index information for retrieval is obtained from DynamoDB.
-- Vector search is performed on OpenSearch Service to retrieve information related to the query from the index.
-- The retrieved information is added to the prompt as context and passed to an LLM available in Amazon Bedrock to generate a response.
+1. RAG application users for each tenant are created as users in an [Amazon Cognito](https://aws.amazon.com/cognito/) [user pool](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools.html), receiving a JWT enriched with tenant ID information when logging in to the frontend. Each user’s tenant information is stored in [Amazon DynamoDB](https://aws.amazon.com/dynamodb/) and added to the JWT by a [pre-token generation Lambda trigger](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-lambda-pre-token-generation.html) during user authentication.
+2. When a user initiates a chat on the frontend, the user query is passed to Lambda using [Amazon API Gateway](https://aws.amazon.com/api-gateway/) along with the JWT.
+3. The user query is vectorized in conjunction with text embedding models available in Amazon Bedrock.
+4. Domain and index information for retrieval is obtained from DynamoDB.
+5. Vector search is performed on OpenSearch Service to retrieve information related to the query from the index.
+6. The retrieved information is added to the prompt as context and passed to an LLM available in Amazon Bedrock to generate a response.
 
 The key aspect of this solution is using JWT for tenant data isolation in OpenSearch Service and routing to each tenant’s data. It separates access permissions for each dataset using FGAC available in OpenSearch Service and uses tenant ID information added to the JWT for mapping application users to separated permission sets. The solution provides three different patterns for data isolation granularity to meet customer requirements. Routing is also enabled by defining the mapping between tenant ID information from JWT and data location (domain, index) in DynamoDB.
 
@@ -82,9 +86,16 @@ To try this solution, you must have the following prerequisites:
 
 In addition to the resources shown in the architecture diagram, the following resources and configurations are created as [AWS CloudFormation](https://aws.amazon.com/cloudformation) custom resources through AWS CDK deployment:
 
-- Amazon Cognito user pool:  Users for tenant-a, tenant-b, tenant-c, and tenant-d
-- DynamoDB table:  Mapping between users and tenants Mapping between tenants and OpenSearch connection destinations and indexes
-- OpenSearch Service domain:  JWT authentication settings Ingest pipeline for vector embedding FGAC roles and role mappings for each tenant k-NN index
+- Amazon Cognito user pool:
+    - Users for tenant-a, tenant-b, tenant-c, and tenant-d
+- DynamoDB table:
+    - Mapping between users and tenants
+    - Mapping between tenants and OpenSearch connection destinations and indexes
+- OpenSearch Service domain:
+    - JWT authentication settings
+    - Ingest pipeline for vector embedding
+    - FGAC roles and role mappings for each tenant
+    - k-NN index
 
 ## User authentication and JWT generation with Amazon Cognito
 

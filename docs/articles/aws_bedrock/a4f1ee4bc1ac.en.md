@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: How DiDi built intelligent contact center QA with Amazon Bedrock
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/how-didi-built-intelligent-contact-center-qa-with-amazon-bedrock
 date: 2026-09-08
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 37e5fe9f87f2
+body_sha: 9bc78111cdf1
 ---
 
 # How DiDi built intelligent contact center QA with Amazon Bedrock
@@ -25,10 +25,10 @@ DiDi International Business Group (IBG) is the overseas arm of DiDi Global, oper
 
 As the business scaled and QA standards evolved rapidly, the existing third-party QA solution lacked transparency and flexibility. DiDi’s IBG CX team faced four core challenges:
 
-- **QA judgments lack traceability.** QA judgments drive compliance audit outcomes and service improvement priorities. Yet the existing system operated as an opaque, closed system with no visible reasoning, while throughput and cost constrained manual spot-checks. Neither approach provided an audit trail for past decisions.
-- **Combinatorial complexity of service scenarios.** Customer service operations span multiple languages and business lines, each combination governed by its own compliance standards and QA rules. As combinations multiply, rule maintenance costs escalate and consistency becomes harder to guarantee.
-- **Slow response to QA standard changes.** QA standards shift frequently as the business evolves. Each change requires retraining QA analysts or updating execution guidelines, creating transition periods where old and new standards coexist and inconsistent results emerge.
-- **Lack of proactive trend detection.** When a specific issue type surges within a short time window, the operations team can only detect it by reading tickets one by one and manually tallying. Early trend identification and timely intervention become nearly impossible.
+1. **QA judgments lack traceability.** QA judgments drive compliance audit outcomes and service improvement priorities. Yet the existing system operated as an opaque, closed system with no visible reasoning, while throughput and cost constrained manual spot-checks. Neither approach provided an audit trail for past decisions.
+2. **Combinatorial complexity of service scenarios.** Customer service operations span multiple languages and business lines, each combination governed by its own compliance standards and QA rules. As combinations multiply, rule maintenance costs escalate and consistency becomes harder to guarantee.
+3. **Slow response to QA standard changes.** QA standards shift frequently as the business evolves. Each change requires retraining QA analysts or updating execution guidelines, creating transition periods where old and new standards coexist and inconsistent results emerge.
+4. **Lack of proactive trend detection.** When a specific issue type surges within a short time window, the operations team can only detect it by reading tickets one by one and manually tallying. Early trend identification and timely intervention become nearly impossible.
 
 To address these challenges, DiDi’s IBG CX team partnered with AWS to build a self-owned intelligent QA system on Amazon Bedrock. The team chose Amazon Bedrock for three reasons. First, its model-agnostic access to a broad selection of foundation models through a single API means the team can choose the best-fit model for each pipeline without re-architecting. Second, its built-in governance and security controls keep sensitive customer service data within DiDi’s network boundary and deliver the transparency and oversight the previous third-party solution lacked. These controls include private connectivity through Amazon Virtual Private Cloud (Amazon VPC) endpoints powered by AWS PrivateLink, encryption in transit and at rest, and fine-grained access control through AWS Identity and Access Management (IAM). Third, Amazon Bedrock Guardrails provides configurable safeguards such as content filtering and sensitive information redaction, giving the team a foundation for building the QA system in line with responsible AI practices.
 
@@ -38,17 +38,17 @@ The system implements three specialized pipelines on [Amazon Bedrock](https://aw
 
 The following diagram shows the end-to-end system architecture, from dual-channel data ingestion through preprocessing into the three pipelines powered by Amazon Bedrock.
 
-![Dual-channel contact data flowing through preprocessing into the intent, evaluation, and VOC pipelines on Amazon Bedrock](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/31/ML-21371-1.png)
+[![Dual-channel contact data flowing through preprocessing into the intent, evaluation, and VOC pipelines on Amazon Bedrock](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/31/ML-21371-1.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/31/ML-21371-1.png)
 
 Figure 1: System architecture. Dual-channel data flows through preprocessing into three parallel pipelines powered by Amazon Bedrock, producing structured outputs with full reasoning
 
 The preprocessing layer ingests live chat and phone data, normalizes it into a common schema, and fans out to three parallel pipelines. The overall workflow is as follows:
 
-- **Data ingestion and preprocessing.** Live chat and phone transcripts (using speech-to-text) pass through channel-specific preprocessing, producing a unified conversation format for downstream consumption.
-- **Intent pipeline.** Verifies whether the contact reason (CR, Sub-CR) assigned by the representative is accurate and recommends alternative classifications when incorrect. It also independently analyzes tickets labeled “Other” (those that cannot be classified under the existing taxonomy) to identify coverage gaps in the classification system.
-- **Evaluation pipeline.** Performs multi-item compliance scoring and business insight (BI) analysis for each ticket simultaneously in a single large language model (LLM) call.
-- **VOC pipeline.** Triggered on demand by the operations team, performs aggregation analysis on batches of similar tickets within a specific time window, producing structured analysis reports.
-- **Output.** Delivers structured results from each pipeline for the operations team to query and visualize.
+1. **Data ingestion and preprocessing.** Live chat and phone transcripts (using speech-to-text) pass through channel-specific preprocessing, producing a unified conversation format for downstream consumption.
+2. **Intent pipeline.** Verifies whether the contact reason (CR, Sub-CR) assigned by the representative is accurate and recommends alternative classifications when incorrect. It also independently analyzes tickets labeled “Other” (those that cannot be classified under the existing taxonomy) to identify coverage gaps in the classification system.
+3. **Evaluation pipeline.** Performs multi-item compliance scoring and business insight (BI) analysis for each ticket simultaneously in a single large language model (LLM) call.
+4. **VOC pipeline.** Triggered on demand by the operations team, performs aggregation analysis on batches of similar tickets within a specific time window, producing structured analysis reports.
+5. **Output.** Delivers structured results from each pipeline for the operations team to query and visualize.
 
 Because the system scores and classifies real customer conversations at scale, responsible AI controls are built in. We use Amazon Bedrock Guardrails to mask sensitive information such as personally identifiable information (PII) before it reaches the model and to apply contextual grounding checks that flag ungrounded responses, reducing hallucinated judgments. Beyond Guardrails, the system does not treat the model’s output as final: for rule-deterministic criteria, a programmatic post-validation layer re-checks the model’s judgments against the raw conversation. For example, reported spelling errors are verified only against the agent’s own messages, and the pass or fail threshold is applied on the verified count rather than the model’s own tally. Computable facts, such as agent response-wait times, are derived deterministically in code and injected into the prompt rather than left to the model to infer. Together with a full reasoning chain attached to every score for human review, these controls keep the system’s compliance decisions auditable and reliable in production.
 
@@ -73,7 +73,7 @@ The solution is a unified prompt template with dynamic variable injection. Langu
 
 The following diagram illustrates how the evaluation pipeline assembles external configuration into a unified prompt and produces structured output.
 
-![Evaluation pipeline assembling external configuration into a unified prompt on Amazon Bedrock, producing structured compliance scores and business insights](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/31/ML-21371-2.png)
+[![Evaluation pipeline assembling external configuration into a unified prompt on Amazon Bedrock, producing structured compliance scores and business insights](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/31/ML-21371-2.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/31/ML-21371-2.png)
 
 Figure 2: Evaluation pipeline. External configuration dynamically assembled into a unified prompt, processed by Amazon Bedrock to produce structured compliance scores and business insights
 
@@ -156,9 +156,9 @@ The VOC pipeline is triggered on demand to analyze large batches of contacts wit
 
 The VOC pipeline uses a three-stage approach: **parallel extraction** to **issue clustering** to **report generation**, with each stage precisely controlling the information scope visible to the LLM.
 
-- **Parallel extraction.** Each conversation independently calls the LLM to extract structured fields: issue type, user sentiment, resolution outcome, root cause, and more. Tickets are naturally parallelizable at this stage.
-- **Issue clustering.** An embedding model computes semantic similarity between extracted issue-type labels, merging synonymous expressions (for example, “unpaid cancellation fee” and “cancellation fee not paid”), then ranks results by ticket frequency to surface the highest-impact issues. Because this stage uses embedding distance and statistical ranking rather than LLM generation, results are deterministic and reproducible.
-- **Report generation.** The LLM generates an analysis report from the high-frequency clusters, covering an executive summary, pain-point analysis, and actionable improvement recommendations.
+1. **Parallel extraction.** Each conversation independently calls the LLM to extract structured fields: issue type, user sentiment, resolution outcome, root cause, and more. Tickets are naturally parallelizable at this stage.
+2. **Issue clustering.** An embedding model computes semantic similarity between extracted issue-type labels, merging synonymous expressions (for example, “unpaid cancellation fee” and “cancellation fee not paid”), then ranks results by ticket frequency to surface the highest-impact issues. Because this stage uses embedding distance and statistical ranking rather than LLM generation, results are deterministic and reproducible.
+3. **Report generation.** The LLM generates an analysis report from the high-frequency clusters, covering an executive summary, pain-point analysis, and actionable improvement recommendations.
 
 **Example:** When cancellation fee complaints surged across Latin American markets within a short period, the operations team triggered a VOC analysis. Within minutes, the system identified the primary root causes and high-frequency trigger scenarios from multilingual conversations, producing a structured report with actionable recommendations. This work previously took hours of manual reading and summarization.
 
@@ -183,3 +183,9 @@ DiDi plans to extend the system to additional business lines and languages, expl
 To learn more about the services used in this post, see [the Amazon Bedrock User Guide](https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html). For related guidance on building LLM applications and contact center AI on AWS, see [AI | AWS Contact Center](https://aws.amazon.com/blogs/contact-center/tag/ai/). If you’re interested in building similar intelligent QA systems, explore [Amazon Bedrock](https://aws.amazon.com/bedrock/) or contact [the AWS Generative AI Innovation Center](https://aws.amazon.com/ai/generative-ai/innovation-center/).
 
 ## About the authors
+
+- Fei Huang
+- Raphael Hua
+- Ziqi Zhu
+- Hongliang Xiao
+- Martin Zheng

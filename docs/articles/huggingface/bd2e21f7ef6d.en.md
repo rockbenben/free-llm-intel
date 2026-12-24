@@ -5,34 +5,11 @@ original_title: SAIR: Accelerating Pharma R&D with AI-Powered Structural Intelli
 url: https://huggingface.co/blog/SandboxAQ/sair-data-accelerating-drug-discovery-with-ai
 date: 2025-09-02
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: a7baeda41415
+body_sha: 667b833c9184
 ---
-
-# SAIR: Accelerating Pharma R&D with AI-Powered Structural Intelligence
-
-Team
-
-Article
-
-					September 2, 2025
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 This summer, SandboxAQ released the **Structurally Augmented IC50 Repository (**[**SAIR**](https://huggingface.co/datasets/SandboxAQ/SAIR)**)**, **the largest dataset of co-folded 3D protein-ligand structures paired with experimentally measured IC₅₀ labels, directly linking molecular structure to drug potency** and overcoming a longstanding scarcity in training data. This dataset is now available on Hugging Face, and for the first time, researchers have open access to more than **5 million** AI‑generated, high‑accuracy protein-ligand 3D structures, each paired with validated empirical binding potency data.
 
@@ -163,13 +140,3 @@ We can’t wait to see what researchers will build using SAIR, and SandboxAQ exp
 Contact the authors or post on the SAIR dataset discussion page.
 
 Authors: [Arman Zaribafiyan](mailto:arman.zaribafiyan@sandboxquantum.com), [Georgia Channing](mailto:georgia@huggingface.co), [Zane Beckwith](mailto:zane.beckwith@sandboxquantum.com), and [Rudi Plesch](mailto:rudi.plesch@sandboxquantum.com)
-
-## Datasets mentioned in this article 1
-
-### Community
-
-AnthonyTCano
-
-Sep 6, 2025
-
-Hi, I am having a really hard time finding AI datasets - publicly available to used. I need your help, any recommendation or direction where to find AI related datasets relating to global AI topic, using country by country.

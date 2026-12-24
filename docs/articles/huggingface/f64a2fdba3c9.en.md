@@ -5,29 +5,17 @@ original_title: Japanese Stable Diffusion
 url: https://huggingface.co/blog/japanese-stable-diffusion
 date: 2022-10-05
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 0255ccf4f723
+body_sha: 08264d5babb1
 ---
 
-# Japanese Stable Diffusion
+> Historical article (October 2022): model availability, training comparisons and example APIs refer to the release at that time.
 
-					October 5, 2022
+[Open original demo in Hugging Face Spaces](https://huggingface.co/spaces/rinna/japanese-stable-diffusion)
 
-
-
-
-
-
-
-
-
-
-
-[![Open In Hugging Face Spaces](https://img.shields.io/badge/🤗 Hugging Face-Spaces-blue)](https://huggingface.co/spaces/rinna/japanese-stable-diffusion)
-
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rinnakk/japanese-stable-diffusion/blob/master/scripts/txt2img.ipynb)
+[Open notebook in Colab](https://colab.research.google.com/github/rinnakk/japanese-stable-diffusion/blob/master/scripts/txt2img.ipynb)
 
 Stable Diffusion, developed by [CompVis](https://github.com/CompVis), [Stability AI](https://stability.ai/), and [LAION](https://laion.ai/), has generated a great deal of interest due to its ability to generate highly accurate images by simply entering text prompts. Stable Diffusion mainly uses the English subset [LAION2B-en](https://huggingface.co/datasets/laion/laion2B-en) of the [LAION-5B](https://laion.ai/blog/laion-5b/) dataset for its training data and, as a result, requires English text prompts to be entered producing images that tend to be more oriented towards Western culture.
 
@@ -138,39 +126,3 @@ Therefore, rinna Co., Ltd. has released [GPT](https://huggingface.co/rinna/japan
 Compared to Stable Diffusion, Japanese Stable Diffusion is not as versatile and still has some accuracy issues. However, through the development and release of Japanese Stable Diffusion, we hope to communicate to the research community the importance and potential of language-specific model development.
 
 rinna Co., Ltd. has released GPT and BERT models for Japanese text, and CLIP, CLOOB, and Japanese Stable Diffusion models for Japanese text and images. We will continue to improve these models and next we will consider releasing models based on self-supervised learning specialized for Japanese speech.
-
-## Models mentioned in this article 6
-
-More Articles from our Blog
-
-guide
-
-diffusion
-
-nlp
-
-## 🧨 Stable Diffusion in JAX / Flax !
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1617264212503-603d25b75f9d390ab190b777.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1584435275418-5dfcb1aada6d0311fd3d5448.jpeg)
-
-4
-
-October 13, 2022
-
-diffusion
-
-nlp
-
-text to image
-
-## Diffusion Models Live Event
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1594651707950-noauth.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1636442017289-noauth.jpeg)
-
-3
-
-November 25, 2022
-
-### Community

@@ -7,7 +7,7 @@
 
 - 页面：[变更日志](https://aistudio.google.com/docs/changelog)
 
-## 全部文章（共 170 篇，按日期倒序；无日期条目列于最后）
+## 全部文章（共 215 篇，按日期倒序；无日期条目列于最后）
 
 1. [Gemini Helium（gemini-helium）正式开放使用（GA）：在 Google AI Studio 和 Gemini API（包括 Interactions API…）的免费和付费套餐中发布 Gemini Helium（gemini-helium）](https://aistudio.google.com/docs/changelog#12-18-2026)（2026-12-18） <!--orig:Gemini Helium (gemini-helium) generally available (GA): Released Gemini Helium (gemini-helium) on both the free and paid tiers in Google AI Studio and the Gemini API (across both the Interactions API…-->
 2. [Gemini Live 1（gemini-live-1）正式开放使用（GA）：发布 Gemini Live 1，这是我们的生产级实时对话音频和视频模型，面向免费和付费用户提供。该模型在 Live… 上提供。](https://aistudio.google.com/docs/changelog#12-16-2026)（2026-12-16） <!--orig:Gemini Live 1 (gemini-live-1) generally available (GA): Released Gemini Live 1, our production real-time conversational audio and video model on both the Free and Paid tiers. Serves on both the Live…-->
@@ -18,7 +18,7 @@
 7. [Gemini 4 模型支持持久化隐式缓存（SSD）](https://aistudio.google.com/docs/changelog#12-04-2026)（2026-12-04） <!--orig:Durable implicit caching (SSD) for Gemini 4 models: Gemini 4 models can now store evicted implicit cache prefixes in encrypted durable storage (SSD) for up to 12 hours to increase cache hit rates, at…-->
 8. [会话中途系统指令（公共预览）](https://aistudio.google.com/docs/changelog#12-03-2026)（2026-12-03） <!--orig:Mid-conversation system instructions (Public Preview): The Interactions API now supports system_input steps (v1beta). Send new system instructions or update function tools (added_tools and removed_to…-->
 9. [Gemini 4 Live（gemini-4-live）发布](https://aistudio.google.com/docs/changelog#12-02-2026)（2026-12-02） <!--orig:Gemini 4 Live (gemini-4-live): Released Gemini 4 Live (gemini-4-live) on the Gemini Live API. It unifies fast default dialogue and deeper background reasoning on one endpoint. Omit thinking_level (or…-->
-10. [Gemini 2.5 Pro 弃用与自动路由](https://aistudio.google.com/docs/changelog#12-01-2026)（2026-12-01） <!--orig:Gemini 4 Argon deprecation: gemini-4-argon is deprecated. Effective December 15, 2026, Gemini 4 Argon will no longer be available to select in Google AI Studio. All API requests to gemini-4-argon wil…-->
+10. [Gemini 4 Argon、Gemini 2.5 Pro/Flash 弃用及定价更新](https://aistudio.google.com/docs/changelog#12-01-2026)（2026-12-01） <!--orig:Gemini API release notes — December 1, 2026-->
 11. [Genie 4 (genie-4) generally available (GA): Released Genie 4 (genie-4) on the Interactions API (v1beta) for real-time interactive world generation, streaming steerable 24 fps 16:9 video with synchron…](https://aistudio.google.com/docs/changelog#11-19-2026)（2026-11-19） <!--orig:Genie 4 (genie-4) generally available (GA): Released Genie 4 (genie-4) on the Interactions API (v1beta) for real-time interactive world generation, streaming steerable 24 fps 16:9 video with synchron…-->
 12. [Gemini 4 Neon (gemini-4-neon) 全面上市 (GA)：发布了 Gemini 4 Neon (gemini-4-neon)，带来前沿级智能，跨复杂的软件工程快速完成端到端任务……](https://aistudio.google.com/docs/changelog#11-18-2026)（2026-11-18） <!--orig:Gemini Neon (gemini-4-neon) generally available (GA): Released Gemini Neon (gemini-4-neon), bringing frontier-level intelligence with fast end-to-end task completion across complex software engineeri…-->
 13. [Gemini 3.5 Transcribe 中的语音编辑：gemini-3.5-transcribe 和 gemini-3.5-transcribe-live 现在支持语音驱动的编辑、重写和格式化听写语音或预先存在的文本（来源...](https://aistudio.google.com/docs/changelog#11-17-2026)（2026-11-17） <!--orig:Voice editing in Gemini 3.5 Transcribe: gemini-3.5-transcribe and gemini-3.5-transcribe-live now support voice-driven editing, rewriting, and formatting of dictated speech or pre-existing text (sourc…-->
@@ -166,16 +166,61 @@
 155. [发布 Imagen 4 Ultra 和 Standard Preview 型号。要了解更多信息，请参阅图像生成页面。](https://aistudio.google.com/docs/changelog#06-24-2025)（2025-06-24） <!--orig:Released Imagen 4 Ultra and Standard Preview models. To learn more, see the Image generation page.-->
 156. [发布了 gemini-2.5-pro，我们最强大的模型的稳定版本，现在具有自适应思维。要了解更多信息，请参阅 Gemini 2.5 Pro 和 Thinking。 gemini-2.5-pro-preview-05-06 将被重定向到...](https://aistudio.google.com/docs/changelog#06-17-2025)（2025-06-17） <!--orig:Released gemini-2.5-pro, the stable version of our most powerful model, now with adaptive thinking. To learn more, see Gemini 2.5 Pro and Thinking. gemini-2.5-pro-preview-05-06 will be redirected to…-->
 157. [发布了 gemini-2.5-pro-preview-06-05，这是我们最强大的模型的新版本，现在具有自适应思维。要了解更多信息，请参阅 Gemini 2.5 Pro 预览和思考。 gemini-2.5-pro-preview-05-06 将...](https://aistudio.google.com/docs/changelog#06-05-2025)（2025-06-05） <!--orig:Released gemini-2.5-pro-preview-06-05, a new version of our most powerful model, now with adaptive thinking. To learn more, see Gemini 2.5 Pro Preview and Thinking. gemini-2.5-pro-preview-05-06 will…-->
-158. [增强的会话管理和可靠性](https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#04-09-2025)（2025-04-09） <!--url:https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#04-09-2025-2-->
-159. [通过上下文压缩延长会话时间](https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#04-09-2025)（2025-04-09） <!--url:https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#04-09-2025-3-->
-160. [正常断开连接通知](https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#04-09-2025)（2025-04-09） <!--url:https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#04-09-2025-4-->
-161. [更好地控制互动动态](https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#04-09-2025)（2025-04-09） <!--url:https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#04-09-2025-5-->
-162. [可配置的语音活动检测 (VAD)](https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#04-09-2025)（2025-04-09） <!--url:https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#04-09-2025-6-->
-163. [可配置的中断处理](https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#04-09-2025)（2025-04-09） <!--url:https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#04-09-2025-7-->
-164. [可配置的轮次覆盖范围](https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#04-09-2025)（2025-04-09） <!--url:https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#04-09-2025-8-->
-165. [可配置的媒体分辨率](https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#04-09-2025)（2025-04-09） <!--url:https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#04-09-2025-9-->
-166. [更丰富的输出和功能](https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#04-09-2025)（2025-04-09） <!--url:https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#04-09-2025-10-->
-167. [更多语音和语言选项](https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#04-09-2025)（2025-04-09） <!--url:https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#04-09-2025-11-->
-168. [Token 用量报告](https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#04-09-2025)（2025-04-09） <!--url:https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#04-09-2025-13-->
-169. [文本流式传输](https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#04-09-2025)（2025-04-09） <!--url:https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#04-09-2025-12-->
-170. [在 Colab 中打开](https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#09-17-24)（2024-09-17） <!--url:https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#09-17-24-1-->
+158. [Gemini 模型微调停止支持](https://aistudio.google.com/docs/changelog#05-27-2025)（2025-05-27） <!--orig:Gemini API release notes — May 27, 2025-->
+159. [Gemini API 新增多工具调用及多款模型预览](https://aistudio.google.com/docs/changelog#05-20-2025)（2025-05-20） <!--orig:Gemini API release notes — May 20, 2025-->
+160. [Gemini 2.0 Flash 图像生成预览模型发布](https://aistudio.google.com/docs/changelog#05-07-2025)（2025-05-07） <!--orig:Gemini API release notes — May 7, 2025-->
+161. [Gemini 2.5 Pro 新预览版发布](https://aistudio.google.com/docs/changelog#05-06-2025)（2025-05-06） <!--orig:Gemini API release notes — May 6, 2025-->
+162. [Gemini 2.5 Flash 预览版发布](https://aistudio.google.com/docs/changelog#04-17-2025)（2025-04-17） <!--orig:Gemini API release notes — April 17, 2025-->
+163. [Gemini 2.0 Flash 支持上下文缓存](https://aistudio.google.com/docs/changelog#04-16-2025)（2025-04-16） <!--orig:Gemini API release notes — April 16, 2025-->
+164. [增强的会话管理和可靠性](https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#04-09-2025)（2025-04-09） <!--url:https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#04-09-2025-2-->
+165. [通过上下文压缩延长会话时间](https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#04-09-2025)（2025-04-09） <!--url:https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#04-09-2025-3-->
+166. [正常断开连接通知](https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#04-09-2025)（2025-04-09） <!--url:https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#04-09-2025-4-->
+167. [更好地控制互动动态](https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#04-09-2025)（2025-04-09） <!--url:https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#04-09-2025-5-->
+168. [可配置的语音活动检测 (VAD)](https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#04-09-2025)（2025-04-09） <!--url:https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#04-09-2025-6-->
+169. [可配置的中断处理](https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#04-09-2025)（2025-04-09） <!--url:https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#04-09-2025-7-->
+170. [可配置的轮次覆盖范围](https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#04-09-2025)（2025-04-09） <!--url:https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#04-09-2025-8-->
+171. [可配置的媒体分辨率](https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#04-09-2025)（2025-04-09） <!--url:https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#04-09-2025-9-->
+172. [更丰富的输出和功能](https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#04-09-2025)（2025-04-09） <!--url:https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#04-09-2025-10-->
+173. [更多语音和语言选项](https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#04-09-2025)（2025-04-09） <!--url:https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#04-09-2025-11-->
+174. [Token 用量报告](https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#04-09-2025)（2025-04-09） <!--url:https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#04-09-2025-13-->
+175. [文本流式传输](https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#04-09-2025)（2025-04-09） <!--url:https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#04-09-2025-12-->
+176. [Veo 2 正式发布，Gemini Live 更新会话与交互功能](https://aistudio.google.com/docs/changelog#04-09-2025)（2025-04-09） <!--orig:Gemini API release notes — April 9, 2025-->
+177. [Gemini 2.5 Pro 公开预览版启用计费](https://aistudio.google.com/docs/changelog#04-04-2025)（2025-04-04） <!--orig:Gemini API release notes — April 4, 2025-->
+178. [Gemini 2.5 Pro 实验版发布](https://aistudio.google.com/docs/changelog#03-25-2025)（2025-03-25） <!--orig:Gemini API release notes — March 25, 2025-->
+179. [Gemini 图像生成、Gemma 3 与视频输入更新](https://aistudio.google.com/docs/changelog#03-12-2025)（2025-03-12） <!--orig:Gemini API release notes — March 12, 2025-->
+180. [Google Gen AI TypeScript/JavaScript SDK 公开预览](https://aistudio.google.com/docs/changelog#03-11-2025)（2025-03-11） <!--orig:Gemini API release notes — March 11, 2025-->
+181. [Gemini 嵌入模型实验版发布](https://aistudio.google.com/docs/changelog#03-07-2025)（2025-03-07） <!--orig:Gemini API release notes — March 7, 2025-->
+182. [Gemini 2.0 Pro 实验版支持搜索工具](https://aistudio.google.com/docs/changelog#02-28-2025)（2025-02-28） <!--orig:Gemini API release notes — February 28, 2025-->
+183. [Gemini 2.0 Flash-Lite 正式可用](https://aistudio.google.com/docs/changelog#02-25-2025)（2025-02-25） <!--orig:Gemini API release notes — February 25, 2025-->
+184. [AI Studio 与 Gemini API 扩展可用地区](https://aistudio.google.com/docs/changelog#02-19-2025)（2025-02-19） <!--orig:Gemini API release notes — February 19, 2025-->
+185. [Gemini 1.0 Pro 停止支持](https://aistudio.google.com/docs/changelog#02-18-2025)（2025-02-18） <!--orig:Gemini API release notes — February 18, 2025-->
+186. [OpenAI 库兼容性更新](https://aistudio.google.com/docs/changelog#02-11-2025)（2025-02-11） <!--orig:Gemini API release notes — February 11, 2025-->
+187. [Imagen 3 正式可用与 Java SDK 预览](https://aistudio.google.com/docs/changelog#02-06-2025)（2025-02-06） <!--orig:Gemini API release notes — February 6, 2025-->
+188. [Gemini 2.0 新模型、代码执行及 Python SDK 更新](https://aistudio.google.com/docs/changelog#02-05-2025)（2025-02-05） <!--orig:Gemini API release notes — February 5, 2025-->
+189. [Gemini 2.0 Flash Thinking 新预览版](https://aistudio.google.com/docs/changelog#01-21-2025)（2025-01-21） <!--orig:Gemini API release notes — January 21, 2025-->
+190. [Gemini 2.0 Flash Thinking Mode 公开预览](https://aistudio.google.com/docs/changelog#12-19-2024)（2024-12-19） <!--orig:Gemini API release notes — December 19, 2024-->
+191. [Gemini 2.0 Flash Experimental 公开预览](https://aistudio.google.com/docs/changelog#12-11-2024)（2024-12-11） <!--orig:Gemini API release notes — December 11, 2024-->
+192. [Gemini 实验版更新，1.5 Flash 别名调整](https://aistudio.google.com/docs/changelog#11-21-24)（2024-11-21） <!--orig:Gemini API release notes — November 21, 2024-->
+193. [Gemini 实验模型 gemini-exp-1114 发布](https://aistudio.google.com/docs/changelog#11-14-24)（2024-11-14） <!--orig:Gemini API release notes — November 14, 2024-->
+194. [OpenAI 库与 REST API 新增 Gemini 支持](https://aistudio.google.com/docs/changelog#11-08-24)（2024-11-08） <!--orig:Gemini API release notes — November 8, 2024-->
+195. [Gemini 支持 Google 搜索依据补充](https://aistudio.google.com/docs/changelog#10-31-24)（2024-10-31） <!--orig:Gemini API release notes — October 31, 2024-->
+196. [Gemini 1.5 Flash-8B 稳定版发布](https://aistudio.google.com/docs/changelog#10-03-24)（2024-10-03） <!--orig:Gemini API release notes — October 3, 2024-->
+197. [Gemini 1.5 Pro 和 Flash 新稳定版及 API 参数更新](https://aistudio.google.com/docs/changelog#09-24-24)（2024-09-24） <!--orig:Gemini API release notes — September 24, 2024-->
+198. [AI Studio 新增反馈按钮与 Google Cloud 抵扣金支持](https://aistudio.google.com/docs/changelog#09-19-24)（2024-09-19） <!--orig:Gemini API release notes — September 19, 2024-->
+199. [在 Colab 中打开](https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#09-17-24)（2024-09-17） <!--url:https://ai.google.dev/gemini-api/docs/changelog?hl=zh-cn#09-17-24-1-->
+200. [AI Studio 新增模型对比模式](https://aistudio.google.com/docs/changelog#09-13-24)（2024-09-13） <!--orig:Gemini API release notes — September 13, 2024-->
+201. [Gemini 1.5 Flash 支持 JSON Schema](https://aistudio.google.com/docs/changelog#08-30-24)（2024-08-30） <!--orig:Gemini API release notes — August 30, 2024-->
+202. [Gemini 1.5 三款实验模型发布](https://aistudio.google.com/docs/changelog#08-27-24)（2024-08-27） <!--orig:Gemini API release notes — August 27, 2024-->
+203. [Gemini API 增加 PDF 处理支持](https://aistudio.google.com/docs/changelog#08-09-24)（2024-08-09） <!--orig:Gemini API release notes — August 9, 2024-->
+204. [Gemini 1.5 Flash 新增微调支持](https://aistudio.google.com/docs/changelog#08-05-24)（2024-08-05） <!--orig:Gemini API release notes — August 5, 2024-->
+205. [Gemini 1.5 Pro 新实验版发布](https://aistudio.google.com/docs/changelog#08-01-24)（2024-08-01） <!--orig:Gemini API release notes — August 1, 2024-->
+206. [Google AI 服务及工具移除 Gemini 1.0 Pro Vision 支持](https://aistudio.google.com/docs/changelog#07-12-24)（2024-07-12） <!--orig:Gemini API release notes — July 12, 2024-->
+207. [Gemini 1.5 Pro 两百万上下文及代码执行](https://aistudio.google.com/docs/changelog#06-27-24)（2024-06-27） <!--orig:Gemini API release notes — June 27, 2024-->
+208. [Gemini API 新增上下文缓存支持](https://aistudio.google.com/docs/changelog#06-18-24)（2024-06-18） <!--orig:Gemini API release notes — June 18, 2024-->
+209. [Gemini 1.0 Pro Vision 弃用](https://aistudio.google.com/docs/changelog#06-12-204)（2024-06-12） <!--orig:Gemini API release notes — June 12, 2024-->
+210. [Gemini 1.5 Pro 与 Flash 正式可用](https://aistudio.google.com/docs/changelog#05-23-24)（2024-05-23） <!--orig:Gemini API release notes — May 23, 2024-->
+211. [Gemini 1.5 Pro 两百万上下文与 API 计费、文件能力更新](https://aistudio.google.com/docs/changelog#05-14-24)（2024-05-14） <!--orig:Gemini API release notes — May 14, 2024-->
+212. [Gemini 1.5 Flash 预览版发布](https://aistudio.google.com/docs/changelog#05-10-24)（2024-05-10） <!--orig:Gemini API release notes — May 10, 2024-->
+213. [Gemini 1.5 Pro 预览及新嵌入模型和多模态 API](https://aistudio.google.com/docs/changelog#04-09-24)（2024-04-09） <!--orig:Gemini API release notes — April 9, 2024-->
+214. [Google AI Studio 与 Gemini API 支持微调 Gemini 1.0 Pro](https://aistudio.google.com/docs/changelog#03-09-24)（2024-03-19） <!--orig:Gemini API release notes — March 19, 2024-->
+215. [Gemini API 首发模型、版本通道与多模态功能](https://aistudio.google.com/docs/changelog#12-13-23)（2023-12-13） <!--orig:Gemini API release notes — December 13 2023-->

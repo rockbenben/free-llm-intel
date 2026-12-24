@@ -5,14 +5,12 @@ original_title: Workers AI - New document formats supported by Markdown conversi
 url: https://developers.cloudflare.com/workers-ai/changelog#new-document-formats-supported-by-markdown-conversion-utility
 date: 2025-09-23
 lang: zh
-captured: 2026-10-08
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: da5e5c5133ea
+body_sha: a71e0d2e2e30
 ---
-
-# Workers AI - Markdown 转换工具支持全新文档格式
 
 Markdown 转换工具新增支持的文档格式
 

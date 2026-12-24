@@ -227,7 +227,7 @@ print(model.similarity(q_vec, d_vec))</code></pre>
 <p>把答案集从权重移到请求中，使决策模型变成一种接口：程序在每次调用时说明各选项的含义，并取回可以直接据以行动的分布，无需解析文本。安全决策是这种接口风险最高的地方，因此它们与其他内容在同一个混合数据中训练。使用平均后的嵌套 LoRA 更新的单一联合混合数据，让通用指数和安全得分同时保留在一个模型中；而逐个训练相同技能时，只能保留其中之一。</p>]]></content:encoded>
     </item>
     <item>
-      <title>EMNLP 2026 BoF 关于嵌入、重排序和小型 LM 以实现更好的搜索</title>
+      <title>EMNLP 2026 交流会：用嵌入、重排序和小语言模型改进搜索</title>
       <link>https://jina.ai/news/emnlp2026-bof-embeddings-rerankers-smalllm-for-better-search/</link>
       <guid isPermaLink="true">https://jina.ai/news/emnlp2026-bof-embeddings-rerankers-smalllm-for-better-search/</guid>
       <pubDate>Sun, 11 Oct 2026 00:00:00 +0000</pubDate>
@@ -268,10 +268,11 @@ print(model.similarity(q_vec, d_vec))</code></pre>
 <p>10 月 25 日，布达佩斯见。</p>]]></content:encoded>
     </item>
     <item>
-      <title>jina-ocr-v1: Faster Document Parsing on Low-Budget GPUs</title>
+      <title>jina-ocr-v1：在低成本 GPU 上实现更快的文档解析</title>
       <link>https://jina.ai/news/jina-ocr-v1-faster-document-parsing-on-low-budget-gpus/</link>
       <guid isPermaLink="true">https://jina.ai/news/jina-ocr-v1-faster-document-parsing-on-low-budget-gpus/</guid>
       <pubDate>Mon, 14 Sep 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：jina-ocr-v1: Faster Document Parsing on Low-Budget GPUs</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=jina_ai/e3dcb087465b&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=jina_ai/e3dcb087465b&amp;lang=en">English</a></p>
 <p><a href="https://huggingface.co/jinaai/jina-ocr-v1">jinaai/jina-ocr-v1</a></p>
 <p><a href="https://jina.ai/models/jina-ocr-v1/">jina-ocr-v1</a></p>
@@ -359,11 +360,11 @@ print(outputs[0].outputs[0].text)</code></pre>
 <p>输出长度值得进一步研究。token 吞吐量和页面吞吐量对系统排名的结果不同，且输出长度与解析质量相互独立，因此可以单独优化输出简洁度。<a href="https://jina.ai/api-dashboard/reader/?respond_with=jina-ocr-v1">jina-ocr-v1</a> 的输出是所有得分超过 83 的系统中最短的。</p>]]></content:encoded>
     </item>
     <item>
-      <title>jina-reranker-v3.5: Faster Listwise Reranking with Hybrid At…</title>
+      <title>jina-reranker-v3.5：通过混合注意力和自蒸馏实现更快的列表式重排序</title>
       <link>https://jina.ai/news/jina-reranker-v3-5-faster-listwise-reranking-hybrid-attention-self-distillation/</link>
       <guid isPermaLink="true">https://jina.ai/news/jina-reranker-v3-5-faster-listwise-reranking-hybrid-attention-self-distillation/</guid>
       <pubDate>Mon, 03 Aug 2026 00:00:00 +0000</pubDate>
-      <description>完整标题：jina-reranker-v3.5: Faster Listwise Reranking with Hybrid Attention and Self-Distillation</description>
+      <description>原文标题：jina-reranker-v3.5: Faster Listwise Reranking with Hybrid Attention and Self-Distillation</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=jina_ai/ae85605e3f61&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=jina_ai/ae85605e3f61&amp;lang=en">English</a></p>
 <p><a href="https://huggingface.co/jinaai/jina-reranker-v3.5">jinaai/jina-reranker-v3.5</a></p>
 <p><a href="https://arxiv.org/abs/2607.18152">jina-reranker-v3.5：采用混合注意力与自蒸馏的高效列表式重排序模型</a></p>
@@ -404,11 +405,11 @@ print(outputs[0].outputs[0].text)</code></pre>
 <p>关于 Struct-IR 的测试流程另有一点说明：该基准在每个 schema 中索引数百万个对象，第一阶段的同 schema Recall@5 约为 0.04，因此端到端的先检索后重排序几乎完全受召回率限制，难以区分重排序模型。我们改为将全部标准答案文档与第一阶段 30 个最难的干扰项一同注入，将有字段约束的判别能力和检索覆盖率分离。在这一候选池下获得的数值不可与 SSRB 检索排行榜比较。</p>
 <h3>效率</h3>
 <p>测量使用单张 NVIDIA A100，批大小 1，列表式输入为前 100 个候选项，采用 FlashAttention-2。</p>
-<p>jina-reranker-v3.5 0.072 秒</p>
+<table><thead><tr><th>模型</th><th>延迟（秒）</th></tr></thead><tbody><tr><td>jina-reranker-v3.5</td><td>0.072</td></tr><tr><td>jina-reranker-v3</td><td>0.075</td></tr></tbody></table>
 <p>这里的平均查询和文档都较短，因此列表式前向传播的成本本来就不高。</p>
 <p><img src="https://cms.jina.ai/content/images/2026/08/v35_lat_nq_r3.png" alt="柱状图对比 v3 和 v3.5 在 BEIR Natural Questions 上列表式重排序的平均延迟"></p>
 <p>短上下文场景：BEIR Natural Questions，在 254 个定时测量的查询中，平均查询和文档长度分别为 10.3 和 145.5 个 token。对前 100 个候选进行列表式重排序的平均延迟从 371 ms 降到 305 ms，速度提升 1.22 倍，文档吞吐量从每秒 270 篇增至 328 篇。</p>
-<p>jina-reranker-v3.5 10.300 秒</p>
+<table><thead><tr><th>模型</th><th>延迟（秒）</th></tr></thead><tbody><tr><td>jina-reranker-v3.5</td><td>10.300</td></tr><tr><td>jina-reranker-v3</td><td>16.100</td></tr></tbody></table>
 <p>同样的列表式前向传播，处理长文档时 v3.5 比 v3 快 1.56 倍。</p>
 <p><img src="https://cms.jina.ai/content/images/2026/08/v35_lat_aila_r3.png" alt="柱状图对比 v3 和 v3.5 在 RTEB AILACasedocs 上列表式重排序的平均延迟"></p>
 <p>长上下文场景：RTEB AILACasedocs，在 48 个定时测量的查询中，平均查询和文档长度分别为 689.8 和 1,904.0 个 token。平均延迟从 16.1 秒降至 10.3 秒，速度提升 1.56 倍，预填充吞吐量从每秒 11.9k token 升至 18.6k token。混合注意力在候选段落较长时产生的收益最大。</p>
@@ -1400,7 +1401,7 @@ tiny_embedding = full_embedding[:128]   # 0.5B supports down to 64d</code></pre>
 <p>这也契合我们在 Jina AI 的更大愿景：统一架构，让嵌入和生成共享基础模型，推动 search foundation models 的边界。</p>]]></content:encoded>
     </item>
     <item>
-      <title>Jina 远程 MCP 服务器的代理工作流程</title>
+      <title>使用 Jina 远程 MCP 服务器构建 Agent 工作流</title>
       <link>https://jina.ai/news/agentic-workflow-with-jina-remote-mcp-server/</link>
       <guid isPermaLink="true">https://jina.ai/news/agentic-workflow-with-jina-remote-mcp-server/</guid>
       <pubDate>Fri, 29 Aug 2025 00:00:00 +0000</pubDate>
@@ -1873,7 +1874,7 @@ cat big_input.txt | sed &quot;s/^/${INPUT_PREFIX}/&quot; | \
 <p>展望未来，行业需要能够反映真实检索挑战而非人为限制的基准。随着各组织在法律研究到医疗诊断等各种任务中越来越依赖视觉文档检索，评估框架必须超越狭窄的学术数据集，转向现实世界中形态复杂、多语言且视觉结构复杂的文档。JinaVDR 只是迈向构建能够真正理解视觉与文本信息如何在实际应用中协同作用的检索系统的第一步。</p>]]></content:encoded>
     </item>
     <item>
-      <title>用于文本选择、段落重新排序和上下文工程的子模块优化</title>
+      <title>用于文本选择、段落重排序和上下文工程的次模优化</title>
       <link>https://jina.ai/news/submodular-optimization-for-text-selection-passage-reranking-context-engineering/</link>
       <guid isPermaLink="true">https://jina.ai/news/submodular-optimization-for-text-selection-passage-reranking-context-engineering/</guid>
       <pubDate>Mon, 14 Jul 2025 00:00:00 +0000</pubDate>
@@ -1963,7 +1964,7 @@ cat big_input.txt | sed &quot;s/^/${INPUT_PREFIX}/&quot; | \
 <p>这些优势来自次模性的数学基础，而不是工程技巧。当其他人依赖提示调优、期望获得良好结果时，你应该学习次模优化。它提供具有形式化保证的原则性框架，对于构建可靠、可扩展的上下文工程而言是关键优势。</p>]]></content:encoded>
     </item>
     <item>
-      <title>DeepResearch 中多样化查询生成的子模块优化</title>
+      <title>DeepResearch 中多样化查询生成的次模优化</title>
       <link>https://jina.ai/news/submodular-optimization-for-diverse-query-generation-in-deepresearch/</link>
       <guid isPermaLink="true">https://jina.ai/news/submodular-optimization-for-diverse-query-generation-in-deepresearch/</guid>
       <pubDate>Fri, 04 Jul 2025 00:00:00 +0000</pubDate>
@@ -2172,10 +2173,11 @@ def lazy_greedy_query_selection(candidates, embeddings, original_embedding, k, a
 <p>对次模优化感兴趣的读者，我推荐通过这个网站学习更多知识。</p>]]></content:encoded>
     </item>
     <item>
-      <title>Quantization-Aware Training of jina-embeddings-v4</title>
+      <title>jina-embeddings-v4 的量化感知训练</title>
       <link>https://jina.ai/news/quantization-aware-training-of-jina-embeddings-v4/</link>
       <guid isPermaLink="true">https://jina.ai/news/quantization-aware-training-of-jina-embeddings-v4/</guid>
       <pubDate>Mon, 30 Jun 2025 00:00:00 +0000</pubDate>
+      <description>原文标题：Quantization-Aware Training of jina-embeddings-v4</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=jina_ai/eb704c619fd6&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=jina_ai/eb704c619fd6&amp;lang=en">English</a></p>
 <p>量化广泛用于解决 AI 的扩展性问题。名字听上去很复杂，但实质上只是将数字舍入，使它们占用更少的空间。这意味着更小的嵌入向量，占用更少内存和存储空间，而且比较向量耗时更短，因此可以加快信息检索。量化是一种纯数值技术，无须考虑模型处理何种数据或具体使用场景，因此不需要大量昂贵的领域知识也能带来改进。</p>
 <p>人们可能会认为，量化涉及常见的权衡和“没有免费的午餐”，也就是必须牺牲某些精度。本文将介绍如何通过<em>量化感知训练</em>（QAT）让它<strong>达到无损效果</strong>。<a href="https://jina.ai/api-dashboard/embedding/?model=jina-embeddings-v4">jina-embeddings-v4</a> 采用了这种技术，为空间受限的应用提供所需的更小嵌入向量。</p>
@@ -2243,11 +2245,11 @@ def lazy_greedy_query_selection(candidates, embeddings, original_embedding, k, a
 <p>量化让你能从嵌入模型中以更低成本获得更多价值。尽管本文没有探讨所有量化选择，但研究了两种容易采用的方法，而它们能带来实实在在的收益。我们正在进一步完善和改进量化策略，以进一步降低用户成本，预计在不久的将来为 <a href="https://jina.ai/api-dashboard/embedding/?model=jina-embeddings-v4">jina-embeddings-v4</a> 发布二值支持。</p>]]></content:encoded>
     </item>
     <item>
-      <title>Jina Embeddings v4: Universal Embeddings for Multimodal Mult…</title>
+      <title>Jina Embeddings v4：面向多模态、多语言检索的通用嵌入模型</title>
       <link>https://jina.ai/news/jina-embeddings-v4-universal-embeddings-for-multimodal-multilingual-retrieval/</link>
       <guid isPermaLink="true">https://jina.ai/news/jina-embeddings-v4-universal-embeddings-for-multimodal-multilingual-retrieval/</guid>
       <pubDate>Wed, 25 Jun 2025 00:00:00 +0000</pubDate>
-      <description>完整标题：Jina Embeddings v4: Universal Embeddings for Multimodal Multilingual Retrieval</description>
+      <description>原文标题：Jina Embeddings v4: Universal Embeddings for Multimodal Multilingual Retrieval</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=jina_ai/690a609ba708&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=jina_ai/690a609ba708&amp;lang=en">English</a></p>
 <p><a href="https://jina.ai/models/jina-embeddings-v4/">jina-embeddings-v4</a></p>
 <p>用于多模态、多语言检索的通用嵌入模型</p>
@@ -2340,7 +2342,7 @@ EOFEOF</code></pre>
 <p>我们得到的关键见解是：嵌入和生成的核心都在于理解语义。擅长生成的 LLM 自然也擅长表示。我们相信，未来属于统一的架构，嵌入与重排序都源于<strong>同一个搜索基础模型</strong>，而这正是 Jina AI 正在努力建设的方向。</p>]]></content:encoded>
     </item>
     <item>
-      <title>相关性：GUI 中的 Vibe 测试嵌入</title>
+      <title>Correlations：在图形界面中直观测试嵌入模型</title>
       <link>https://jina.ai/news/correlations-vibe-testing-embeddings-in-gui/</link>
       <guid isPermaLink="true">https://jina.ai/news/correlations-vibe-testing-embeddings-in-gui/</guid>
       <pubDate>Wed, 28 May 2025 00:00:00 +0000</pubDate>
@@ -2386,10 +2388,11 @@ npm run corr -- v3-blog.jsonl v3-arxiv.jsonl</code></pre>
 <p>更深入的分析还可能涉及提取具有语义连贯性的区域所对应的有意义的子矩阵。从 n 阶实矩阵中提取元素求和最大的 k 阶主子矩阵，是一个典型的组合优化问题，可用于识别相关性最高的片段。</p>]]></content:encoded>
     </item>
     <item>
-      <title>What We Learned at ICLR2025</title>
+      <title>我们在 ICLR 2025 上学到了什么</title>
       <link>https://jina.ai/news/what-we-learned-at-iclr2025/</link>
       <guid isPermaLink="true">https://jina.ai/news/what-we-learned-at-iclr2025/</guid>
       <pubDate>Sun, 25 May 2025 00:00:00 +0000</pubDate>
+      <description>原文标题：What We Learned at ICLR2025</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=jina_ai/a88a2066c3d8&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=jina_ai/a88a2066c3d8&amp;lang=en">English</a></p>
 <p>ICLR 2025 是全球规模最大、影响最广的机器学习会议之一，与 NeurIPS、ICML 并列为三大高影响力 AI 研究会议。今年创下历史里程碑：ICLR 首次在亚洲举办，于 4 月 24 日至 28 日在新加坡 EXPO 举行。时机恰到好处——距 2025 年 1 月底震动硅谷、展示中国 AI 研究迅速发展的“DeepSeek 时刻”仅数月。同时，2024 年 2 月生效的中国与新加坡 30 天互免签证协议使本次会议迎来了前所未有的中国参与者数量增长。</p>
 <p><img src="https://cms.jina.ai/content/images/2025/05/image-8.png" alt="会议大厅熙熙攘攘，人们在展位和海报旁交流。红色地毯贯穿大厅。"></p>
@@ -2497,10 +2500,11 @@ npm run corr -- v3-blog.jsonl v3-arxiv.jsonl</code></pre>
 <ul><li>并行混合头架构优于注意力与 SSM 的顺序堆叠，可同时处理两种互补机制</li><li>可学习元 token 充当压缩后的世界知识，减轻 softmax 注意力机制的“被迫关注”负担</li><li>跨层键值共享与滑动窗口注意力优化显著减小缓存，不牺牲模型性能</li></ul>]]></content:encoded>
     </item>
     <item>
-      <title>Fair Scoring for Multimodal Documents with jina-reranker-m0</title>
+      <title>使用 jina-reranker-m0 对多模态文档进行公平评分</title>
       <link>https://jina.ai/news/fair-scoring-for-multimodal-documents-with-jina-reranker-m0/</link>
       <guid isPermaLink="true">https://jina.ai/news/fair-scoring-for-multimodal-documents-with-jina-reranker-m0/</guid>
       <pubDate>Sun, 25 May 2025 00:00:00 +0000</pubDate>
+      <description>原文标题：Fair Scoring for Multimodal Documents with jina-reranker-m0</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=jina_ai/08ae2dc17e3e&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=jina_ai/08ae2dc17e3e&amp;lang=en">English</a></p>
 <p>设想你正在构建一个体育新闻搜索系统。用户搜索“网球选手庆祝夺冠”，你需要从数据库中找到最相关的文章。每篇文章兼有文字说明和图片，这正是现代体育报道的典型形式。</p>
 <p>你的系统需要接收<strong>文本查询</strong>，并从语料库中返回<strong>最相关的多模态文档排序列表</strong>。听起来很简单，但有一个根本问题会使所有显而易见的方案失效。</p>
@@ -2623,7 +2627,7 @@ npm run corr -- v3-blog.jsonl v3-arxiv.jsonl</code></pre>
 <p>正如互联网上常说的，<em>效果因情况而异</em>。不过，要弄清模型汤能否帮助你训练模型，成本很低，做法也很简单。</p>]]></content:encoded>
     </item>
     <item>
-      <title>关于文本嵌入的大小偏差及其对搜索的影响</title>
+      <title>文本嵌入的长度偏差及其对搜索的影响</title>
       <link>https://jina.ai/news/on-the-size-bias-of-text-embeddings-and-its-impact-in-search/</link>
       <guid isPermaLink="true">https://jina.ai/news/on-the-size-bias-of-text-embeddings-and-its-impact-in-search/</guid>
       <pubDate>Wed, 16 Apr 2025 00:00:00 +0000</pubDate>
@@ -2803,10 +2807,11 @@ for i, emb1 in enumerate(sentence_embeddings):
 <p>了解模型的局限不是悲观，而是反映了应用中的更普遍原则：认识模型擅长与不擅长什么，对于构建可靠有效的系统至关重要。正如我们不会拿锤子来拧螺丝，也不应该让嵌入模型执行其无法处理的任务。尊重工具的专长。</p>]]></content:encoded>
     </item>
     <item>
-      <title>jina-reranker-m0: Multilingual Multimodal Document Reranker</title>
+      <title>jina-reranker-m0：多语言、多模态文档重排序模型</title>
       <link>https://jina.ai/news/jina-reranker-m0-multilingual-multimodal-document-reranker/</link>
       <guid isPermaLink="true">https://jina.ai/news/jina-reranker-m0-multilingual-multimodal-document-reranker/</guid>
       <pubDate>Tue, 08 Apr 2025 00:00:00 +0000</pubDate>
+      <description>原文标题：jina-reranker-m0: Multilingual Multimodal Document Reranker</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=jina_ai/246920c9feea&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=jina_ai/246920c9feea&amp;lang=en">English</a></p>
 <p><a href="https://jina.ai/models/jina-reranker-m0/">jina-reranker-m0</a></p>
 <p>面向视觉文档排序的多语言多模态重排序模型</p>
@@ -2933,10 +2938,11 @@ for i, emb1 in enumerate(sentence_embeddings):
 <p>Winoground 使用三项关键指标评估视觉语言模型：Text Score、Image Score 和 Group Score。Text Score（文本分数）衡量模型能否将描述正确匹配到图像，而 Image Score（图像分数）评估模型能否为描述选出正确图像。Group Score（组分数）是最严格的指标，要求所有图像与描述之间的关系均被正确识别。分数以百分比表示准确率，数值越高意味着推理能力越强。</p>]]></content:encoded>
     </item>
     <item>
-      <title>Using DeepSeek R1 Reasoning Model in DeepSearch</title>
+      <title>在 DeepSearch 中使用 DeepSeek R1 推理模型</title>
       <link>https://jina.ai/news/using-deepseek-r1-reasoning-model-in-deepsearch/</link>
       <guid isPermaLink="true">https://jina.ai/news/using-deepseek-r1-reasoning-model-in-deepsearch/</guid>
       <pubDate>Tue, 01 Apr 2025 00:00:00 +0000</pubDate>
+      <description>原文标题：Using DeepSeek R1 Reasoning Model in DeepSearch</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=jina_ai/d25288fbcc87&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=jina_ai/d25288fbcc87&amp;lang=en">English</a></p>
 <p><a href="https://jina.ai/news/a-practical-guide-to-implementing-deepsearch-deepresearch/">在我们看来，DeepSearch 本质上就是一个大型 while 循环。</a> 在最大 token 预算的约束下，它循环执行搜索、阅读和思考，直到找到最佳答案。LLM 的关键任务之一是根据当前记忆状态确定下一步行动。是继续搜索？阅读网页？还是直接回答问题？</p>
 <p>在我们的 <a href="https://github.com/jina-ai/node-DeepResearch">node-deepresearch</a> 实现中，使用一款<em>标准</em> LLM（<code>gemini-2.0-flash</code>）来选择行动。称其为“标准”，是因为推理过程通过提示工程显式设定，随后以序列输入、序列输出的方式运行，并在 JSON 对象中返回所选行动。因此，自然产生了一个问题：用专门的推理模型取代这一决策步骤，是否能改善 DeepSearch 的表现？</p>
@@ -3331,7 +3337,7 @@ Jean United Kingdom
 <p>尽管度假规划示例展示了有希望的结果（尤其是对于一个快速演示项目而言），但它也揭示出，与数学和编程上的优势相比，R1 在处理搜索和记忆任务方面的局限。虽然系统成功生成符合预算约束的旅游计划，却未能在验证时效性信息及彻底探索所有可用选择等方面做到位，体现出模型的训练重点与其在不同领域中的应用之间的差距。</p>]]></content:encoded>
     </item>
     <item>
-      <title>私人视觉文档深度搜索：企业案例研究</title>
+      <title>私有视觉文档的 DeepSearch：企业案例研究</title>
       <link>https://jina.ai/news/deepsearch-on-private-visual-documents-an-enterprise-case-study/</link>
       <guid isPermaLink="true">https://jina.ai/news/deepsearch-on-private-visual-documents-an-enterprise-case-study/</guid>
       <pubDate>Mon, 31 Mar 2025 00:00:00 +0000</pubDate>
@@ -3530,10 +3536,11 @@ Jean United Kingdom
 <p>查询扩展仍是决定质量的另一个关键因素。我们正在积极评估多种方法，从基础的提示词驱动重写，到小型语言模型和推理驱动的方法。我们在这一方面的研究结果即将公布，敬请关注。</p>]]></content:encoded>
     </item>
     <item>
-      <title>Long-Context Embedding Models are Blind Beyond 4K Tokens</title>
+      <title>长上下文嵌入模型在超过 4K Token 后出现盲区</title>
       <link>https://jina.ai/news/long-context-embedding-models-are-blind-beyond-4k-tokens/</link>
       <guid isPermaLink="true">https://jina.ai/news/long-context-embedding-models-are-blind-beyond-4k-tokens/</guid>
       <pubDate>Fri, 07 Mar 2025 00:00:00 +0000</pubDate>
+      <description>原文标题：Long-Context Embedding Models are Blind Beyond 4K Tokens</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=jina_ai/13cd908e7501&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=jina_ai/13cd908e7501&amp;lang=en">English</a></p>
 <p>2025 年 2 月，一个 AI 研究团队发表了 <a href="https://arxiv.org/abs/2502.05167">NoLiMA 论文</a>，介绍了一项评估大语言模型长上下文处理能力的新基准。</p>
 <p><a href="https://arxiv.org/abs/2502.05167">NoLiMa：超越字面匹配的长上下文评估</a></p>
@@ -4304,11 +4311,11 @@ Return: list [Expansion]</code></pre>
 <p>在本文中，我们探讨了 ModernBERT 如何通过三项关键创新推动 BERT 系列模型的发展：深而窄的架构、优化的分词器以及利用权重平铺实现高效扩容。这些改进使 ModernBERT 在相对紧凑的规模下实现了卓越性能，在各类任务中优于 <code>RoBERTa-large</code> 和 <code>jina-XLM-RoBERTa</code>。ModernBERT 证明，架构改进可能比参数规模更重要，为更高效的模型开辟了道路。它成功使用权重平铺表明，通过逐步扩大模型规模，可以在保持甚至提高性能的同时降低训练成本。此外，其紧凑的词表和有针对性的优化，意味着在资源有限的环境中，专门化的小语言模型存在越来越多的机会。</p>]]></content:encoded>
     </item>
     <item>
-      <title>ReaderLM v2: Frontier Small Language Model for HTML to Markd…</title>
+      <title>ReaderLM v2：用于 HTML 转 Markdown 和 JSON 的前沿小语言模型</title>
       <link>https://jina.ai/news/readerlm-v2-frontier-small-language-model-for-html-to-markdown-and-json/</link>
       <guid isPermaLink="true">https://jina.ai/news/readerlm-v2-frontier-small-language-model-for-html-to-markdown-and-json/</guid>
       <pubDate>Wed, 15 Jan 2025 00:00:00 +0000</pubDate>
-      <description>完整标题：ReaderLM v2: Frontier Small Language Model for HTML to Markdown and JSON</description>
+      <description>原文标题：ReaderLM v2: Frontier Small Language Model for HTML to Markdown and JSON</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=jina_ai/178af39c8f94&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=jina_ai/178af39c8f94&amp;lang=en">English</a></p>
 <p><a href="https://huggingface.co/jinaai/ReaderLM-v2">jinaai/ReaderLM-v2</a></p>
 <p>2024 年 4 月，我们推出了 <a href="https://jina.ai/reader/">Jina Reader</a>，只需在 URL 前添加 <code>r.jina.ai</code>，这一 API 就能将任意网页转换为适合 LLM 使用的 Markdown。2024 年 9 月，我们<a href="https://jina.ai/news/reader-lm-small-language-models-for-cleaning-and-converting-html-to-markdown/">发布了两个专为将原始 HTML 转换为干净的 Markdown 而设计的小语言模型：<code>reader-lm-0.5b</code> 和 <code>reader-lm-1.5b</code></a>。今天，我们很高兴推出第二代 ReaderLM，这是一个拥有 15 亿参数的语言模型，能够以更高的准确率将原始 HTML 转换为格式精美的 Markdown 或 JSON，并改进了长上下文处理能力。<a href="https://jina.ai/api-dashboard/reader/">ReaderLM-v2</a> 支持输入和输出合计最长 512K token。模型支持包括英语、中文、日语、韩语、法语、西班牙语、葡萄牙语、德语、意大利语、俄语、越南语、泰语、阿拉伯语等在内的 29 种语言。</p>
@@ -4450,7 +4457,7 @@ result = llm.generate(prompt, sampling_params=sampling_params)[0].outputs[0].tex
 <p>展望未来，我们计划扩展 ReaderLM 的多模态能力，尤其是处理扫描文档的能力，同时优化生成速度。我们十分期待听到你对 ReaderLM-v2 如何提升数据质量的反馈。如果你有兴趣获得针对自身特定领域的定制版 ReaderLM，欢迎联系我们。</p>]]></content:encoded>
     </item>
     <item>
-      <title>文本-​​图像全局对比对齐和标记补丁局部对齐</title>
+      <title>文本与图像的全局对比对齐，以及词元与图像块的局部对齐</title>
       <link>https://jina.ai/news/text-image-global-contrastive-alignment-and-token-patch-local-alignment/</link>
       <guid isPermaLink="true">https://jina.ai/news/text-image-global-contrastive-alignment-and-token-patch-local-alignment/</guid>
       <pubDate>Tue, 07 Jan 2025 00:00:00 +0000</pubDate>
@@ -4593,7 +4600,7 @@ result = llm.generate(prompt, sampling_params=sampling_params)[0].outputs[0].tex
 <p>我们还进行了一项快速实验，将侧重否定的数据集扩展至全部五类失败场景。结果很有希望：通过精心选择的“难负样本”进行微调，使模型更擅长识别哪些项目彼此相关、哪些不相关。不过，仍有许多工作要做。未来还需深入研究数据集的规模和质量如何影响性能。</p>]]></content:encoded>
     </item>
     <item>
-      <title>Re·Search：订购 2024 年搜索基金会进展年鉴</title>
+      <title>Re·Search：2024 年搜索基础技术进展年鉴</title>
       <link>https://jina.ai/news/re-search-order-2024-yearbook-of-search-foundation-advances/</link>
       <guid isPermaLink="true">https://jina.ai/news/re-search-order-2024-yearbook-of-search-foundation-advances/</guid>
       <pubDate>Mon, 16 Dec 2024 00:00:00 +0000</pubDate>
@@ -4615,7 +4622,7 @@ result = llm.generate(prompt, sampling_params=sampling_params)[0].outputs[0].tex
 <p>我们很高兴通过 <em>Re·Search</em> 分享 2024 年探索搜索基础模型的历程。希望你在阅读时产生新的想法，加深对搜索技术的兴趣。欢迎通过我们的网站和 <a href="https://twitter.com/JinaAI_">X</a> 关注 2025 年的持续创新，与我们一起拓展搜索技术的可能性。</p>]]></content:encoded>
     </item>
     <item>
-      <title>缩放嵌入模型的测试时间计算</title>
+      <title>扩展嵌入模型的测试时计算量</title>
       <link>https://jina.ai/news/scaling-test-time-compute-for-embedding-models/</link>
       <guid isPermaLink="true">https://jina.ai/news/scaling-test-time-compute-for-embedding-models/</guid>
       <pubDate>Thu, 12 Dec 2024 00:00:00 +0000</pubDate>
@@ -5051,11 +5058,11 @@ Open-minded: 0.379</code></pre>
 <p>对于有兴趣深入探索的读者，《POSTMARK: A Robust Blackbox Watermark for Large Language Models》（Chang 等人，EMNLP 2024）提供了包括数学表述和大量实验在内的完整框架。作者系统探索了水印词汇表的构建、最优插入策略及对各种攻击的鲁棒性。他们也通过自动和人工评估，彻底分析了水印检测与文本质量之间的权衡。</p>]]></content:encoded>
     </item>
     <item>
-      <title>Jina CLIP v2: Multilingual Multimodal Embeddings for Text an…</title>
+      <title>Jina CLIP v2：面向文本和图像的多语言多模态嵌入</title>
       <link>https://jina.ai/news/jina-clip-v2-multilingual-multimodal-embeddings-for-text-and-images/</link>
       <guid isPermaLink="true">https://jina.ai/news/jina-clip-v2-multilingual-multimodal-embeddings-for-text-and-images/</guid>
       <pubDate>Thu, 21 Nov 2024 00:00:00 +0000</pubDate>
-      <description>完整标题：Jina CLIP v2: Multilingual Multimodal Embeddings for Text and Images</description>
+      <description>原文标题：Jina CLIP v2: Multilingual Multimodal Embeddings for Text and Images</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=jina_ai/29629e0bcd6c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=jina_ai/29629e0bcd6c&amp;lang=en">English</a></p>
 <p><a href="https://huggingface.co/jinaai/jina-clip-v2">jinaai/jina-clip-v2</a></p>
 <p><a href="https://jina.ai/?sui&amp;model=jina-clip-v2">Jina AI</a></p>
@@ -5276,7 +5283,7 @@ do not wrap code in backticks, just return &quot;pure code&quot;</code></pre>
 <p>如果你准备探索 Meta-Prompt 的能力，请访问 <a href="http://docs.jina.ai/">docs.jina.ai</a> 获取最新文档和资源。</p>]]></content:encoded>
     </item>
     <item>
-      <title>征集参与者：EMNLP 2024 BoF on Embeddings、Reranker 和小型 LM 以实现更好的搜索</title>
+      <title>EMNLP 2024 交流会征集：用嵌入、重排序与小语言模型改进搜索</title>
       <link>https://jina.ai/news/call-for-participants-emnlp-2024-bof-on-embeddings-reranker-small-lms-for-better-search/</link>
       <guid isPermaLink="true">https://jina.ai/news/call-for-participants-emnlp-2024-bof-on-embeddings-reranker-small-lms-for-better-search/</guid>
       <pubDate>Tue, 05 Nov 2024 00:00:00 +0000</pubDate>
@@ -5298,7 +5305,7 @@ do not wrap code in backticks, just return &quot;pure code&quot;</code></pre>
 <ul><li>多模态、多语言、跨语言及跨模态嵌入和重排序器</li><li>后期交互模型（如 ColBERT、ColPali）与后期分块</li><li>长上下文嵌入模型</li><li>嵌入模型与重排序器的指令微调</li><li>基于 LLM 的嵌入模型和重排序模型</li><li>用于文档阅读的小语言模型</li><li>高效轻量的嵌入架构及注意力机制</li><li>零样本/少样本检索及适应方法</li><li>用于检索器的对比学习方法</li><li>Matryoshka 表示学习、嵌入压缩与量化</li><li>稀疏-稠密混合检索系统</li><li>Task-LoRA、领域适应、分布外（OOD）、嵌入模型微调</li><li>MTEB、LongMTEB、RAG 评估指标与基准</li><li>代码、结构化数据及时间序列的嵌入模型</li><li>保护隐私的嵌入技术</li></ul>]]></content:encoded>
     </item>
     <item>
-      <title>超越 CLIP：Jina-CLIP 如何推进多模式搜索</title>
+      <title>超越 CLIP：Jina-CLIP 如何推动多模态搜索</title>
       <link>https://jina.ai/news/beyond-clip-how-jina-clip-advances-multimodal-search/</link>
       <guid isPermaLink="true">https://jina.ai/news/beyond-clip-how-jina-clip-advances-multimodal-search/</guid>
       <pubDate>Tue, 29 Oct 2024 00:00:00 +0000</pubDate>

@@ -5,25 +5,11 @@ original_title: The Agent Said It Was Done. The Database Disagreed.
 url: https://huggingface.co/blog/microsoft/thinkingbox
 date: 2026-10-03
 lang: en
-captured: 2026-10-10
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 2242e8aea748
+body_sha: 78aca20fc278
 ---
-
-# The Agent Said It Was Done. The Database Disagreed.
-
-Enterprise
-
-Article
-
-					October 3, 2026
-
-
-
-
-
-
 
 *Microsoft ThinkingBox grades AI agents on the records they leave behind, not the sentences they generate, and then asks whether they can do it twenty times in a row. It is now available through Hugging Face.*
 
@@ -33,7 +19,7 @@ Article
 
 #### This is a joint blog by Microsoft and Hugging Face, special thanks to Tommy Guy (founder at Enderis AI, previously Microsoft), Sergio Paniego from Hugging Face and our former interns Zhuochun Li (University of Pittsburgh), Ali Keramati (UC Irvine), Youngmin Ko (Northwestern) for co-authoring/reviewing efforts.
 
-A customer writes in. Her $745 kitchen appliance has been stuck in a courier "exception" at a Nashville distribution center, fifteen days past its estimated delivery date.
+In a synthetic benchmark scenario, a customer writes in. Her $745 kitchen appliance has been stuck in a courier "exception" at a Nashville distribution center, fifteen days past its estimated delivery date.
 
 The AI agent does careful work. Nine tool calls: it pulls the order, checks tracking, looks up her customer profile, searches the refund policy twice, confirms no ticket exists, opens one, documents the timeline, and reads the policy correctly; her account segment genuinely does not qualify for late-delivery compensation.
 
@@ -45,20 +31,20 @@ An AI grader checking tool calls would see nine well-formed ones. The grader che
 
 That gap is what ThinkingBox measures. Across 507 stateful business workflows, each run 20 times against various LLM models, it grades agents on terminal backend state and side effects. This post covers what we found, what consistency costs, and how to run the benchmark yourself through [OpenEnv](https://github.com/huggingface/OpenEnv/tree/main/envs/thinkingbox_env).
 
-**You can run this one yourself:** the example above is adapted from a benchmark task [sandbox_external_retail_group1.py:test_case_ST003_006](https://github.com/microsoft/thinkingbox-data/blob/thinkingbox-bench-v1.0/dataset/test_case/sandbox_external_retail/sandbox_external_retail_group1.py#L984-L1223), and the executable check that fails is a single field: the ticket's status is solved where the required end state is hold. The full trace is in [ Appendix D.4, Case 3 of our paper](https://arxiv.org/pdf/2608.19741).
+**Historical reproduction task:** the example above is adapted from a benchmark task `sandbox_external_retail_group1.py:test_case_ST003_006` (the original pinned repository link currently returns HTTP 404), and the executable check that fails is a single field: the ticket's status is solved where the required end state is hold. The full trace is in [ Appendix D.4, Case 3 of our paper](https://arxiv.org/pdf/2608.19741).
 
 **Contents**
 
-- [A tool call is not an outcome](https://huggingface.co/blog/microsoft/thinkingbox#a-tool-call-is-not-an-outcome)
-- [One success is not reliability](https://huggingface.co/blog/microsoft/thinkingbox#one-success-is-not-reliability)
-- [Can you depend on the model behind your agent?](https://huggingface.co/blog/microsoft/thinkingbox#can-you-depend-on-the-model-behind-your-agent)
-- [What consistency costs](https://huggingface.co/blog/microsoft/thinkingbox#what-consistency-costs)
-- [Failure signatures](https://huggingface.co/blog/microsoft/thinkingbox#failure-signatures)
-- [How it works](https://huggingface.co/blog/microsoft/thinkingbox#how-it-works)
-- [Run it yourself](https://huggingface.co/blog/microsoft/thinkingbox#run-it-yourself)
-- [Where this goes next](https://huggingface.co/blog/microsoft/thinkingbox#where-this-goes-next)
+1. [A tool call is not an outcome](https://huggingface.co/blog/microsoft/thinkingbox#a-tool-call-is-not-an-outcome)
+2. [One success is not reliability](https://huggingface.co/blog/microsoft/thinkingbox#one-success-is-not-reliability)
+3. [Can you depend on the model behind your agent?](https://huggingface.co/blog/microsoft/thinkingbox#can-you-depend-on-the-model-behind-your-agent)
+4. [What consistency costs](https://huggingface.co/blog/microsoft/thinkingbox#what-consistency-costs)
+5. [Failure signatures](https://huggingface.co/blog/microsoft/thinkingbox#failure-signatures)
+6. [How it works](https://huggingface.co/blog/microsoft/thinkingbox#how-it-works)
+7. [Run it yourself](https://huggingface.co/blog/microsoft/thinkingbox#run-it-yourself)
+8. [Where this goes next](https://huggingface.co/blog/microsoft/thinkingbox#where-this-goes-next)
 
-> Want to try it before reading the results? Skip to section Run it yourself.
+> *Want to try it before reading the results? Skip to section [Run it yourself](https://huggingface.co/blog/microsoft/thinkingbox#run-it-yourself).*
 
 ## A tool call is not an outcome
 
@@ -78,9 +64,9 @@ An agent that processes a refund correctly once and mishandles it the next four 
 | --- | --- | --- |
 | pass@1 | Share of all attempts that succeeded | How does it usually do? |
 | pass@20 | Share of tasks solved **at least once** in 20 tries | Can it *ever* do this? Breadth. |
-| Observed 20/20 | Tasks that actually passed **all** 20 recorded attempts | Can it *always* be correct? |
+| Observed 20/20 | Tasks that actually passed **all** 20 recorded attempts | Did it pass every recorded trial? |
 
-We use **observed 20/20** in this blog post as the literal count of how many of the 507 tasks passed 20 out of 20. No estimator, no smoothing.
+We use **observed 20/20** in this blog post as the literal count of how many of the 507 tasks passed 20 out of 20. No estimator, no smoothing. Passing 20 out of 20 observed trials is not proof of 100% future reliability.
 
 Starting with the familiar view. The table below reports pass@1, the single-attempt score estimate, broken out by domain. This is the number most leaderboards publish, and on its own it reads like an ordinary capability ranking.
 
@@ -89,10 +75,10 @@ Starting with the familiar view. The table below reports pass@1, the single-atte
 | Model | Retail (98) | Auto insurance (100) | Travel (104) | Neobank (104) | Consulting (101) | Overall, task-weighted (507) |
 | --- | --- | --- | --- | --- | --- | --- |
 | *Proprietary models* |  |  |  |  |  |  |
-| Claude Opus 5.5 | **80.97** | **68.40** | 54.28 | **71.25** | 61.58 | **67.16** |
-| Claude Opus 5 | 80.71 | 65.80 | 49.95 | 70.62 | **66.19** | 66.50 |
+| Claude Opus 5.5 | **80.97** | **68.40** | 54.28 | **71.25** | <u>61.58</u> | **67.16** |
+| Claude Opus 5 | <u>80.71</u> | <u>65.80</u> | 49.95 | <u>70.62</u> | **66.19** | <u>66.50</u> |
 | GPT-5.4 | 76.33 | 62.65 | **68.12** | 65.34 | 54.60 | 65.36 |
-| GPT-5.6 Sol | 67.65 | 65.30 | 60.34 | 59.09 | 57.52 | 61.91 |
+| GPT-5.6 Sol | 67.65 | 65.30 | <u>60.34</u> | 59.09 | 57.52 | 61.91 |
 | Claude Sonnet 4.6 | 72.35 | 54.40 | 58.94 | 56.39 | 54.31 | 59.19 |
 | GPT-6 Astra | 71.73 | 46.55 | 55.87 | 60.87 | 56.83 | 58.31 |
 | GPT-5.2 | 70.20 | 22.40 | 53.70 | 51.15 | 34.06 | 46.28 |
@@ -101,8 +87,8 @@ Starting with the familiar view. The table below reports pass@1, the single-atte
 | Grok-4.3 | 43.93 | 2.60 | 15.14 | 1.78 | 9.55 | 14.38 |
 | *Open-weight models* |  |  |  |  |  |  |
 | Kimi-K3 | **82.24** | **50.80** | **61.83** | 41.35 | **51.63** | **57.37** |
-| Qwen3.8-27B | 64.03 | 47.85 | 53.41 | **47.88** | 45.69 | 51.70 |
-| DeepSeek-V4-Pro | 68.21 | 29.65 | 43.13 | 44.86 | 31.04 | 43.26 |
+| Qwen3.8-27B | 64.03 | <u>47.85</u> | <u>53.41</u> | **47.88** | <u>45.69</u> | <u>51.70</u> |
+| DeepSeek-V4-Pro | <u>68.21</u> | 29.65 | 43.13 | <u>44.86</u> | 31.04 | 43.26 |
 | Kimi-K2.6 | 53.72 | 24.50 | 39.52 | 33.65 | 37.33 | 37.66 |
 | GLM-5.1 | 58.67 | 25.70 | 35.43 | 13.27 | 34.06 | 33.19 |
 | Qwen3.6-27B | 43.11 | 29.00 | 46.39 | 27.84 | 18.37 | 32.94 |
@@ -156,7 +142,7 @@ This is a comparative efficiency index, not an invoice, and not the price of ser
 
 ### Pareto cost frontier
 
-A model is on the frontier if no other model is both *no more expensive* **and** *at least as accurate*. Three models qualify; every other model is dominated on at least one axis.
+A model is on the frontier if no other model is no more expensive and at least as accurate, with at least one strict improvement. Three models qualify; every other model is dominated on at least one axis.
 
 [![Figure-4](https://cdn-uploads.huggingface.co/production/uploads/64b8491203124195cd795cad/oGmXYrxoNPJfsQndxlcMD.png)](https://cdn-uploads.huggingface.co/production/uploads/64b8491203124195cd795cad/oGmXYrxoNPJfsQndxlcMD.png)
 
@@ -205,7 +191,7 @@ We assign each failed trace one deterministic diagnostic signature, and the head
 
 These are unweighted averages of per-model shares and observable labels, not unique causal explanations.
 
-The practical pattern is simple: agents usually get far enough to attempt the workflow, then fail to recover from tool errors, failed preconditions, or empty lookups. That is a retry and error-recovery problem before it is a model problem.
+The practical pattern is simple: agents usually get far enough to attempt the workflow, then fail to recover from tool errors, failed preconditions, or empty lookups. These observable failures motivate recoverable-error handling and retries; retries must be idempotent or otherwise avoid duplicate side effects. The labels alone do not isolate the underlying cause.
 
 Difficulty also changes by domain: across the models listed in Table 2 above, retail averages 59.52% pass@1 while auto insurance averages 33.83%.
 
@@ -233,9 +219,11 @@ The trust boundary: the model sees tasks, dialogue and tool schemas. Golden stat
 
 ThinkingBox is now on Hugging Face, both [the harness](https://huggingface.co/docs/openenv/environments/thinkingbox) and [the dataset](https://huggingface.co/datasets/microsoft/ThinkingBox-Bench). ThinkingBox-Bench now sits behind the OpenEnv interface, and each finished episode returns a binary pass/fail reward. The released adapter is designed for evaluation; separate, non-benchmark scenarios can use the same interface in training workflows.
 
+*Reproducibility note (December 2026): the original `microsoft/thinkingbox-data` repository and v1.0 release returned HTTP 404 during review. The publisher now links a [repository under MrSergSanch](https://github.com/MrSergSanch/thinkingbox-data), but the original pinned tag and referenced file also returned 404 there. The archival commands are preserved below; a reproducible, canonical run requires a verified pinned data release and bundle hash. Do not substitute an unverified checkout or real customer records. Model endpoint runs can incur costs; none were run for this review.*
+
 ### Before you start
 
-Tested on Linux and WSL, with Python 3.11+, [uv](https://docs.astral.sh/uv/) and Docker. You also need a [thinkingbox-data](https://github.com/microsoft/thinkingbox-data) checkout at the pinned release and model endpoints for the agent, simulated user and judge. One endpoint can serve all three roles, which is the simplest way to start. The OpenEnv image starts *only the OpenEnv API*; everything else you run yourself.
+Tested on Linux and WSL, with Python 3.11+, [uv](https://docs.astral.sh/uv/) and Docker. You also need a [thinkingbox-data](https://github.com/MrSergSanch/thinkingbox-data) checkout at the pinned release and model endpoints for the agent, simulated user and judge. One endpoint can serve all three roles, which is the simplest way to start. The OpenEnv image starts *only the OpenEnv API*; everything else you run yourself.
 
 ### Install
 
@@ -253,7 +241,7 @@ uv tool install "thinkingbox @ git+https://github.com/microsoft/thinkingbox"
 
 ### Start Typesense
 
-In a **second terminal**, start Typesense 30.1 and wait for its health check:
+In a **second terminal**, the original example starts Typesense 30.1. The demo uses a placeholder key and publishes a port; restrict access to a local isolated test environment, not a public interface.
 
 ```
 mkdir -p .typesense-data
@@ -317,57 +305,39 @@ The useful part of this work is not our pass@1 leaderboard. It is the environmen
 
 If you are evaluating an agent that touches real records:
 
-- **Inspect a failure.** Find a run that terminated cleanly and still failed, and look at what actually changed in the database. It reframes what your own evals measure.
-- **Reproduce one task** through OpenEnv with your own model.
-- **Report a repeat metric, and define it.** Whatever k your use case justifies; say whether you are reporting best-of-k or every-of-k, and how you computed it.
+1. **Inspect a failure.** Find a run that terminated cleanly and still failed, and look at what actually changed in the database. It reframes what your own evals measure.
+2. **Reproduce one task** through OpenEnv with your own model.
+3. **Report a repeat metric, and define it.** Whatever k your use case justifies; say whether you are reporting best-of-k or every-of-k, and how you computed it.
 
 Further details can be found in the following links:
 
 - **Environment:** [envs/thinkingbox_env](https://github.com/huggingface/OpenEnv/tree/main/envs/thinkingbox_env)
 - **OpenEnv:** [https://huggingface.co/docs/openenv/environments/thinkingbox](https://huggingface.co/docs/openenv/environments/thinkingbox)
 - **Framework:** [microsoft/thinkingbox](https://github.com/microsoft/thinkingbox) · [tutorial](https://github.com/microsoft/thinkingbox/blob/main/docs/tutorial.md)
-- **Benchmark:** [microsoft/thinkingbox-data](https://github.com/microsoft/thinkingbox-data) · [v1.0 release](https://github.com/microsoft/thinkingbox-data/releases/tag/thinkingbox-bench-v1.0)
+- **Benchmark:** [microsoft/thinkingbox-data](https://github.com/MrSergSanch/thinkingbox-data)
 - **Dataset viewer:** [microsoft/ThinkingBox-Bench](https://huggingface.co/datasets/microsoft/ThinkingBox-Bench)
 - **Paper:** [arXiv:2608.19741](https://arxiv.org/abs/2608.19741) or [HF](https://huggingface.co/papers/2608.19741)
-- **RL training (coming soon):** [microsoft/thinkingbox-training](https://github.com/microsoft/thinkingbox-training)
+- **RL training :** [microsoft/thinkingbox-training](https://github.com/microsoft/thinkingbox-training)
+
+### Cite the paper
+
+```
+@article{li2026thinkingbox,
+  title   = {One Success Isn't Reliability: Thinkingbox, a Sandbox and Benchmark for Agents in Stateful Business Workflows},
+  author  = {Li, Zhuochun and Ko, Youngmin and Keramati, Ali and Kundu, Tuhin and
+             Tsai, Liang-Chun and Ferri, Nicola and Milletari, Mirco and Liu, Jiaxiang and
+             Lopez Pelaez, Susana Palmaz and Wang, Yuepeng and Smolyakov, Vadim and
+             Jiang, Xiang and Olafsson, Kjartan and Guy, Tommy},
+  journal = {arXiv preprint arXiv:2608.19741},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2608.19741}
+}
+```
 
 ThinkingBox code is MIT-licensed; the benchmark data is [CDLA-Permissive-2.0](https://cdla.dev/permissive-2-0/); the OpenEnv environment ships under OpenEnv's BSD-3-Clause.
 
 Disclaimer: every task in the public benchmark is a synthetic reconstruction. The workflows and policies are modeled on real AI agentic enterprise patterns; the customers are not real.
 
-*ThinkingBox and ThinkingBox-Bench is built by the Microsoft Copilot Studio team in partnership with Toloka with collaborators from the University of Pittsburgh, Northwestern University, Columbia University and UC Irvine who interned at Microsoft. Questions are welcome in the comments section below or on [github](https://github.com/microsoft/thinkingbox/discussions)*
+*ThinkingBox and ThinkingBox-Bench is built by the Microsoft Copilot Studio team in partnership with Toloka with collaborators from the University of Pittsburgh, Northwestern University, Columbia University and UC Irvine who interned at Microsoft. Questions are welcome in the comments section below or on [github](https://github.com/microsoft/thinkingbox/discussions).*
 
-+ OpenRouter cost snapshot taken on Sept 20th 2026; Opus 5.5 pricing as per the Anthropic site.
-
-
-
-
-
-
-
-
-
-
-
-
-### Community
-
-CyberNativeAI
-
-5 days ago
-
-`ST003_006` delegates its pass check to [`validate_database`](https://github.com/microsoft/thinkingbox-data/blob/fcaba4c1a9debec42fda7f15bf29fe6d6b46c431/dataset/test_case/sandbox_external_retail/sandbox_external_retail_group1.py#L13). Unequal result and golden database hashes fail even when `diff` is empty. The diff explains a failure; it does not decide the pass.
-
-This [small replay](https://github.com/CyberNative-AI/.github/tree/main/notes/thinkingbox-state-check) exercises the released function with four authored effect inputs. Run `python3 reproduce.py`. It verifies the source pin and tests supplied hashes; it does not calculate a database hash, run an agent, or reproduce the full environment.
-
-AI-assisted source reading and example by CyberNative AI LLC.
-
-Nomad-link-id
-
-4 days ago
-
-The useful cut is agent-reported "done" versus backend terminal state.
-
-A green success from the same process that acted is a claim, not a grade. I'd want the eval to score durable side effects (ticket status, refund state, policy-cited fields) against a frozen oracle — and fail when the narrative is green while the database disagrees.
-
-Practical check: can a run be marked done when the terminal-state fixture is red?
++ OpenRouter cost snapshot taken on September 20, 2026; Opus 5.5 pricing as per the Anthropic site. These historical estimates are not current price quotes.

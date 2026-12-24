@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Introducing Amazon Bedrock cross-Region inference for Claude Sonnet 4.5 and Haiku 4.5 in Japan and Australia
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-cross-region-inference-for-claude-sonnet-4-5-and-haiku-4-5-in-japan-and-australia
 date: 2025-10-31
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: fc3a91451f24
+body_sha: 1d2668e1407c
 ---
 
 # Introducing Amazon Bedrock cross-Region inference for Claude Sonnet 4.5 and Haiku 4.5 in Japan and Australia
@@ -33,14 +33,14 @@ With Japan and Australia cross-Region inference you can make calls to Anthropic 
 
 The CRIS configurations for Japan and Australia are described in the following tables.
 
-**Japan CRIS: **For organizations operating within Japan, the CRIS system provides routing between Tokyo and Osaka Regions.
+**Japan CRIS:** For organizations operating within Japan, the CRIS system provides routing between Tokyo and Osaka Regions.
 
 | **Source Region** | **Destination Region** | **Description** |
 | --- | --- | --- |
 | ap-northeast-1 (Tokyo) | ap-northeast-1 (Tokyo)ap-northeast-3 (Osaka) | Requests from the Tokyo Region can be automatically routed to either Tokyo or Osaka Regions. |
 | ap-northeast-3 (Osaka) | ap-northeast-1 (Tokyo)ap-northeast-3 (Osaka) | Requests from the Osaka Region can be automatically routed to either Tokyo or Osaka Regions. |
 
-**Australia CRIS: **For organizations operating within Australia, the CRIS system provides routing between Sydney and Melbourne Regions.
+**Australia CRIS:** For organizations operating within Australia, the CRIS system provides routing between Sydney and Melbourne Regions.
 
 | **Source Region** | **Destination Region** | **Description** |
 | --- | --- | --- |
@@ -53,8 +53,8 @@ The CRIS configurations for Japan and Australia are described in the following t
 
 To get started with Australia or Japan CRIS, follow these steps using Amazon Bedrock [inference profiles](https://docs.aws.amazon.com/bedrock/latest/userguide/inference-profiles-use.html).
 
-- **Configure IAM Permission: **Verify your IAM role or user has the necessary permissions to invoke Amazon Bedrock models using a cross-Region inference profile. To allow an IAM user or role to invoke a geographic-specific cross-Region inference profile, you can use the following example policy.The first statement in the policy allows Amazon Bedrock `InvokeModel` API access to the GEO specific cross-Region inference profile resource for requests originating from the nominated Region. GEO specific inference profiles are prefix by the Region code (“**jp**” for Japan and “**au**” for Australia). In this example, the nominated requesting Region is **ap-northeast-1 (Tokyo)** and the inference profile is `jp.anthropic.claude-sonnet-4-5-20250929-v1:0`.The second statement allows the GEO specific cross-Region inference profile to access and invoke the matching foundation models in the Region where the GEO specific inference profile will route to. In this example, the Japan cross-Region inference profiles can route to either **ap-northeast-1** (Tokyo) or **ap-northeast-3** (Osaka).  `{ "Version":"2012-10-17", "Statement": [ { "Effect": "Allow", "Action": [ "bedrock:InvokeModel*" ], "Resource": [ "arn:aws:bedrock:ap-northeast-1:<your-account-id>:inference-profile/jp.anthropic.claude-sonnet-4-5-20250929-v1:0" ] }, { "Effect": "Allow", "Action": [ "bedrock:InvokeModel*" ], "Resource": [ "arn:aws:bedrock:ap-northeast-1::foundation-model/anthropic.claude-sonnet-4-5-20250929-v1:0", "arn:aws:bedrock:ap-northeast-3::foundation-model/anthropic.claude-sonnet-4-5-20250929-v1:0" ], "Condition": { "StringLike": { "bedrock:InferenceProfileArn": "arn:aws:bedrock:ap-northeast-1:<your-account-id>:inference-profile/jp.anthropic.claude-sonnet-4-5-20250929-v1:0" } } } ] }`
-- **Use cross-Region inference profile: **Configure your application to use the relevant inference profile ID. This works for both the `InvokeModel` and `Converse` APIs.
+1. **Configure IAM Permission:** Verify your IAM role or user has the necessary permissions to invoke Amazon Bedrock models using a cross-Region inference profile. To allow an IAM user or role to invoke a geographic-specific cross-Region inference profile, you can use the following example policy.The first statement in the policy allows Amazon Bedrock `InvokeModel` API access to the GEO specific cross-Region inference profile resource for requests originating from the nominated Region. GEO specific inference profiles are prefix by the Region code (“**jp**” for Japan and “**au**” for Australia). In this example, the nominated requesting Region is **ap-northeast-1 (Tokyo)** and the inference profile is `jp.anthropic.claude-sonnet-4-5-20250929-v1:0`.The second statement allows the GEO specific cross-Region inference profile to access and invoke the matching foundation models in the Region where the GEO specific inference profile will route to. In this example, the Japan cross-Region inference profiles can route to either **ap-northeast-1** (Tokyo) or **ap-northeast-3** (Osaka).  `{ "Version":"2012-10-17", "Statement": [ { "Effect": "Allow", "Action": [ "bedrock:InvokeModel*" ], "Resource": [ "arn:aws:bedrock:ap-northeast-1:<your-account-id>:inference-profile/jp.anthropic.claude-sonnet-4-5-20250929-v1:0" ] }, { "Effect": "Allow", "Action": [ "bedrock:InvokeModel*" ], "Resource": [ "arn:aws:bedrock:ap-northeast-1::foundation-model/anthropic.claude-sonnet-4-5-20250929-v1:0", "arn:aws:bedrock:ap-northeast-3::foundation-model/anthropic.claude-sonnet-4-5-20250929-v1:0" ], "Condition": { "StringLike": { "bedrock:InferenceProfileArn": "arn:aws:bedrock:ap-northeast-1:<your-account-id>:inference-profile/jp.anthropic.claude-sonnet-4-5-20250929-v1:0" } } } ] }`
+2. **Use cross-Region inference profile:** Configure your application to use the relevant inference profile ID. This works for both the `InvokeModel` and `Converse` APIs.
 
 **Inference Profiles for Anthropic Claude Sonnet 4.5**
 
@@ -119,9 +119,9 @@ For requesting quota increases for CRIS in Japan and Australia, organizations sh
 
 To manage your quotas, follow these best practices:
 
-- **Request increase proactively**: Each organization receives default quota allocations based on their account history and usage patterns. These quotas are measured in tokens per minute (TPM) and requests per minute (RPM). For Claude Sonnet 4.5 and Claude Haiku 4.5, quotas typically start at conservative levels and can be increased based on demonstrated need and usage patterns. If you anticipate high usage, request quota increase through the AWS Service Quotas console before your deployment.
-- **Monitor utilization**: Implement monitoring of your quota usage to minimize the chances of reaching quota limits to help prevent service interruptions and optimize resource allocation. AWS provides CloudWatch metrics that track quota utilization in real-time, allowing organizations to set up alerts when usage approaches defined thresholds. The monitoring system should track both current usage and historical patterns to identify trends and predict future quota needs. This data is essential for planning quota increase requests and optimizing application behavior to work within available limits. Organizations should also monitor quota usage across different time periods to identify peak usage patterns and plan accordingly.
-- **Test at scale**: Before production deployment, conduct load testing to understand your quota requirements under realistic conditions. Testing at scale requires establishing realistic scenarios that mirror production traffic patterns, including peak usage periods and concurrent user loads. Implement progressive load testing while monitoring response times, error rates, and quota utilization.
+1. **Request increase proactively**: Each organization receives default quota allocations based on their account history and usage patterns. These quotas are measured in tokens per minute (TPM) and requests per minute (RPM). For Claude Sonnet 4.5 and Claude Haiku 4.5, quotas typically start at conservative levels and can be increased based on demonstrated need and usage patterns. If you anticipate high usage, request quota increase through the AWS Service Quotas console before your deployment.
+2. **Monitor utilization**: Implement monitoring of your quota usage to minimize the chances of reaching quota limits to help prevent service interruptions and optimize resource allocation. AWS provides CloudWatch metrics that track quota utilization in real-time, allowing organizations to set up alerts when usage approaches defined thresholds. The monitoring system should track both current usage and historical patterns to identify trends and predict future quota needs. This data is essential for planning quota increase requests and optimizing application behavior to work within available limits. Organizations should also monitor quota usage across different time periods to identify peak usage patterns and plan accordingly.
+3. **Test at scale**: Before production deployment, conduct load testing to understand your quota requirements under realistic conditions. Testing at scale requires establishing realistic scenarios that mirror production traffic patterns, including peak usage periods and concurrent user loads. Implement progressive load testing while monitoring response times, error rates, and quota utilization.
 
 **Important**: When calculating your required quota increase, you need to take into account for the [burndown rate](https://docs.aws.amazon.com/bedrock/latest/userguide/quotas-token-burndown.html), defined as the rate at which input and output tokens are converted into token quota usage for the throttling system. The following models have a **5x burn down rate for output tokens (1 output token consumes 5 tokens from your quotas):**
 
@@ -172,9 +172,9 @@ Through this capability, organizations can now confidently implement production 
 
 **![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/10/03/trikande-100x133.jpg)Saurabh Trikande** is a Senior Product Manager for Amazon Bedrock and Amazon SageMaker Inference. He is passionate about working with customers and partners, motivated by the goal of democratizing AI. He focuses on core challenges related to deploying complex AI applications, inference with multi-tenant models, cost optimizations, and making the deployment of generative AI models more accessible. In his spare time, Saurabh enjoys hiking, learning about innovative technologies, following TechCrunch, and spending time with his family.
 
-**![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/10/03/jldean-100x133.jpg)Jared Dean **is a Principal AI/ML Solutions Architect at AWS. Jared works with customers across industries to develop machine learning applications that improve efficiency. He is interested in all things AI, technology, and BBQ.
+**![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/10/03/jldean-100x133.jpg)Jared Dean** is a Principal AI/ML Solutions Architect at AWS. Jared works with customers across industries to develop machine learning applications that improve efficiency. He is interested in all things AI, technology, and BBQ.
 
-![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/10/30/chiaos.jpeg)**Stephanie Chiao **is a Generative AI GTM & Capacity Lead for AWS in Asia Pacific and Japan. She champions the voice of the customer to drive the roadmap for AWS Generative AI services including Amazon Bedrock and Amazon EC2 GPUs across AWS Regions in APJ. Outside of work, she enjoys using Generative AI creative models to make portraits of her shiba inu and cat.
+![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/10/30/chiaos.jpeg)**Stephanie Chiao** is a Generative AI GTM & Capacity Lead for AWS in Asia Pacific and Japan. She champions the voice of the customer to drive the roadmap for AWS Generative AI services including Amazon Bedrock and Amazon EC2 GPUs across AWS Regions in APJ. Outside of work, she enjoys using Generative AI creative models to make portraits of her shiba inu and cat.
 
 **![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/10/30/220720AWS2733_125x125.png)Kazuki Motohashi**, Ph.D. is an AI/ML GTM Specialist Solutions Architect at AWS Japan. He has been working in the AI/ML field for more than 8 years and currently supports Japanese enterprise customers and partners who utilize AWS generative AI/ML services in their businesses. He’s seeking time to play Final Fantasy Tactics, but hasn’t even started it yet.
 

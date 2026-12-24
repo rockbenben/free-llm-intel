@@ -5,28 +5,11 @@ original_title: MosaicLeaks: Can your research agent keep a secret?
 url: https://huggingface.co/blog/ServiceNow/mosaicleaks
 date: 2026-06-18
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: e7f0c35a7586
+body_sha: c5c4bf951fa4
 ---
-
-# MosaicLeaks: Can your research agent keep a secret?
-
-Enterprise
-
-Article
-
-					June 18, 2026
-
-
-
-
-
-
-
-
-
 
 [![arXiv](https://img.shields.io/badge/arXiv-2605.30727-b31b1b.svg)](https://arxiv.org/abs/2605.30727)
 
@@ -162,27 +145,3 @@ The takeaway is simple. You can't prompt privacy in. You have to train it in. Te
   url    = {https://arxiv.org/abs/2605.30727}
 }
 ```
-
-More from this author
-
-## PipelineRL
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/1664391313869-62f6691f329d4d014d1b4087.png)
-
-47
-
-April 25, 2025
-
-### Community
-
-trahanking
-
-Jun 19
-
-Fascinating work on the mosaic effect. It makes me wonder how PA-DR holds up when agents are deployed for active threat intelligence or software auditing. For instance, if an enterprise research agent is tasked with analyzing potential security vectors or reverse-engineering third-party mobile apps from repositories like [https://toemodapk.com](https://toemodapk.com), its web-query logs could easily leak proprietary internal app versions or specific device compliance criteria to an outside observer. Teaching agents to scrub those granular technical identifiers during deep web retrieval is going to be massive for operational security.
-
-jstarsio
-
-Jun 21
-
-can i use this at : [https://farzaneganehooshmand.com](https://farzaneganehooshmand.com) or this have dome license?

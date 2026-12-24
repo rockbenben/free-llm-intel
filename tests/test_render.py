@@ -1315,7 +1315,7 @@ class TestGuideRendering(unittest.TestCase):
         """
         KNOWN_OMITTED = {
             # 官方明确「无免费额度 / 无赠送」（档案里有一手原文）
-            "openai", "xai_grok", "deepseek", "minimax", "together_ai", "deepinfra",
+            "openai", "deepseek", "minimax", "together_ai", "deepinfra",
             # AI21 Studio 的试用对应已下线的 Jamba API
             "ai21_labs",
             # 存疑：不应作为可用免费额度来源（README 已如实标注）
@@ -1353,11 +1353,11 @@ class TestGuideRendering(unittest.TestCase):
         for vid in ("trae", "tongyi_lingma", "comate", "codebuddy_workbuddy"):
             self.assertEqual(meta[vid].get("region"), "cn",
                              f"{vid} 是国内工具，攻略归类需要 region=cn")
-        for vid in ("cursor_ide", "kiro", "zed", "github_copilot", "qoder"):
+        for vid in ("kiro", "zed", "github_copilot", "qoder"):
             self.assertIsNone(meta[vid].get("region"),
                               f"{vid} 是海外产品，不应标 region")
         # 固定权益档位，地区仍取自厂商配置。工具退出免费层不应影响地区测试。
-        tools = ("trae", "comate", "codebuddy_workbuddy", "cursor_ide", "kiro", "zed", "github_copilot")
+        tools = ("trae", "comate", "codebuddy_workbuddy", "kiro", "zed", "github_copilot")
         overrides = {vid: {"guide_meta": {"tiers": ["recurring"], "signup": "email"}}
                      for vid in tools}
         overrides["tongyi_lingma"] = {"guide_meta": {"tiers": ["onetime"], "signup": "phone"}}
@@ -1372,7 +1372,7 @@ class TestGuideRendering(unittest.TestCase):
         trial_dom, trial_ovs = row_b.split("国内：")[1].split("<br>海外：")
         self.assertIn("通义灵码", trial_dom)
         self.assertNotIn("通义灵码", trial_ovs)
-        for name in ("Cursor", "Kiro", "Zed", "Copilot"):
+        for name in ("Kiro", "Zed", "Copilot"):
             self.assertIn(name, ovs)
 
     def test_guide_meta_keys_are_real_vendors(self):
@@ -2078,6 +2078,27 @@ class TestQuotasIndex(unittest.TestCase):
                          {v["id"] for v in vendors})
         self.assertEqual([r["rank"] for r in payload["vendors"]],
                          list(range(1, len(vendors) + 1)), "rank 必须连续，锚点才不串号")
+
+    def test_cursor_is_legacy_identity_not_a_free_grok_api(self):
+        vendors, sources = crawler_llm_intel.parse_yaml(ROOT / "llm-intel.yaml")
+        self.assertNotIn("cursor_ide", {v["id"] for v in vendors})
+        self.assertNotIn("cursor_ide", {src["vendor_id"] for src in sources})
+        for url in ("https://grok.com/pricing", "https://grok.com/help/account-and-billing/pricing"):
+            self.assertEqual([src["vendor_id"] for src in sources if src["url"] == url], ["xai_grok"])
+        payload = crawler_llm_intel.build_quotas_payload(vendors, {})
+        row = next(v for v in payload["vendors"] if v["id"] == "xai_grok")
+        self.assertEqual(payload["count"], len(vendors))
+        self.assertTrue(row["model_api"])
+        self.assertFalse(row["no_card"])
+        self.assertEqual(row["tiers"], [])
+        self.assertIn("Grok Build Free", row["free_quota"])
+        self.assertIn("不含 Grok API", row["free_quota"])
+        self.assertEqual(row["merged_vendors"], [{"id": "cursor_ide", "name": "Cursor", "readme_anchor": "80-cursor-现-grok-build"}])
+        self.assertNotIn("cursor_ide", {v["id"] for v in payload["vendors"]})
+        from site_builder import _free_api_rows
+        for view in ("all", "recurring", "no-card"):
+            self.assertNotIn("xai_grok", {v["id"] for v in _free_api_rows(payload, view)})
+        self.assertIn('<a id="80-cursor-现-grok-build"></a>', (ROOT / "README.md").read_text(encoding="utf8"))
 
     def test_anchors_match_readme_headings(self):
         """rank/anchor 要能真的跳到 README 里那一家的章节。"""

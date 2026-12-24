@@ -5,11 +5,13 @@ original_title: Customize Claude Code with mods
 url: https://claude.com/resources/articles/claude-code-mods
 date: 2026-10-01
 lang: en
-captured: 2026-11-17
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 2b20ef28213c
+body_sha: a880aa6d7480
 ---
+
+Change how Claude Code behaves and looks with a few lines of TypeScript.
 
 Today we're introducing mods, small TypeScript functions that change how Claude Code works. A mod can rewrite a prompt, add new UI, replace a built-in feature, or add entirely new functionality. You can write a mod yourself, or ask Claude Code to write one for you. Mods ship inside plugins, so you install and share them like any plugin. They work in the Claude Code CLI and desktop app.
 
@@ -50,58 +52,12 @@ On Team and Enterprise plans, and on any machine with managed settings, a built-
 
 Teams can also use mods to build their own controls and functionality. For example:
 
-- **CI/CD status: **a mod can show your pipeline’s status in a pane beside the conversation, and update it as builds pass or fail.
+- **CI/CD status:** a mod can show your pipeline’s status in a pane beside the conversation, and update it as builds pass or fail.
 - **Production safeguards**: a mod can require confirmation before any command touches production config.
-- **Audit logging: **a mod that loads first can record every call that every other mod makes.
+- **Audit logging:** a mod that loads first can record every call that every other mod makes.
 
 ### Getting started
 
 Mods are available today in the Claude Code CLI and desktop app. Install plugins that include mods from the [Claude directory](https://claude.ai/directory) or by running `/plugin` in the CLI. To share a mod, package it in a plugin and [submit it to the directory](https://claude.ai/directory/manage).
 
 To build your own mods, read our [getting started guide](https://claude.dev/blog/getting-started-with-claude-code-mods/) or see the [documentation](https://code.claude.com/docs/en/plugins/mods/overview).
-
-Article
-
-Nov 12, 2026
-
-### Operate Claude Managed Agents inside your security perimeter
-
-Introducing self-hosted Claude Managed Agents. Now you can run agents in your own environment, whether that’s in your own cloud or on-premise. You host the agents, credentials, and session history, and choose where requests to Claude are sent.
-
-Claude PlatformClaude Managed Agents
-
-Article
-
-Nov 12, 2026
-
-### Introducing Claude for Manufacturing
-
-A new plugin with 17 skills and four connectors helps manufacturers draft quotes, quality reports, and supplier requests from the systems they already run.
-
-Article
-
-Nov 12, 2026
-
-### Introducing Claude Meetings
-
-Add Claude to your video call and get the work started while you talk
-
-Article
-
-Nov 10, 2026
-
-### Your apps can now open in Claude, and Claude can work in them
-
-Our partners can now embed their apps directly in Claude, so you and Claude can work in the same tool, on the same screen, without switching tabs.
-
-Claude appsMCP
-
-## Transform how your organization operates with Claude
-
-[See pricing](https://claude.com/pricing#api)[Contact sales](https://claude.com/contact-sales)
-
-### Get the developer newsletter
-
-Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.
-
-Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.

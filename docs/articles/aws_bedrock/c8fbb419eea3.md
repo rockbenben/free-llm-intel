@@ -1,15 +1,15 @@
 ---
 vendor: aws_bedrock
-title: Build generative UI for AI agents on Amazon Bedrock AgentCore with the AG-UI protocol
+title: 用 AG-UI 协议在 Amazon Bedrock AgentCore 上为 AI agent 构建生成式 UI
 original_title: Build generative UI for AI agents on Amazon Bedrock AgentCore with the AG-UI protocol
 url: https://aws.amazon.com/blogs/machine-learning/build-generative-ui-for-ai-agents-on-amazon-bedrock-agentcore-with-the-ag-ui-protocol
 date: 2026-06-30
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 26cb1c1d7e59
+body_sha: dbb393463031
 ---
 
 # 用 AG-UI 协议在 Amazon Bedrock AgentCore 上为 AI agent 构建生成式 UI
@@ -28,7 +28,9 @@ Amazon Bedrock AgentCore Runtime 提供安全、无服务器且专门构建的�
 
 FAST 是一个可直接部署的起步项目。它把 AgentCore Runtime、Gateway、Identity、Memory 和 Code Interpreter 与 React 前端、Amazon Cognito 认证连接起来，全部用 AWS Cloud Development Kit（AWS CDK）定义。它自带面向 Strands Agents、LangGraph 和 Claude Agent SDK 的 agent 模式。FAST v0.4.1 新增了两个共享同一个前端解析器的 AG-UI 模式（`agui-strands-agent` 与 `agui-langgraph-agent`）。FAST 架构与部署的完整演练请参阅[用面向 Amazon Bedrock AgentCore 的全栈起步模板加速 agentic 应用开发](https://aws.amazon.com/blogs/machine-learning/accelerate-agentic-application-development-with-a-full-stack-starter-template-for-amazon-bedrock-agentcore/)。
 
-这套方案有两层。**FAST 中的 AG-UI** 提供两个新的 agent 模式，以及一个能同时处理两者的前端解析器，因此前端无需知道自己跑的是哪个 agent 框架。**CopilotKit + FAST** 是一个独立示例，用 CopilotKit 替换 FAST 内置的聊天 UI。它增加了生成式 UI（内联图表与组件）、双向共享状态（一个 todo 画布）和人机协同交互（一个会议排程器，会让 agent 暂停并等待你的输入）。两层都部署在 AgentCore Runtime 上，带 Cognito 认证、用于 MCP 工具连接的 AgentCore Gateway，以及用于持久对话的 AgentCore Memory。
+这套方案有两层。**FAST 中的 AG-UI** 提供两个新的 agent 模式，以及一个能同时处理两者的前端解析器，因此前端无需知道自己跑的是哪个 agent 框架。**CopilotKit + FAST** 是一个独立示例，用 CopilotKit 替换 FAST 内置的聊天 UI。它增加了生成式 UI（内联图表与组件）、双向共享状态（一个 todo 画布）和人机协同交互（一个会议排程器，会让 agent 暂停并等待你的输入）。两层都部署在 AgentCore Runtime 上，带 Cognito 认证、用于 MCP 工具连接的 AgentCore gateway，以及用于持久对话的 AgentCore Memory。
+
+![架构概览。前端通过 AG-UI 事件与 AgentCore Runtime 通信。AgentCore 负责认证、扩缩容和会话隔离，agent 运行时将框架专属事件转换成 AG-UI 协议。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/06/25/ml-20863-img1.png)
 
 架构总览。前端通过 AG-UI 事件与 AgentCore Runtime 通信。AgentCore 负责认证、扩缩容和会话隔离。agent 运行时把框架特定的事件转换为 AG-UI 协议。
 
@@ -191,6 +193,8 @@ python3 ../scripts/deploy-frontend.py
 
 生成式 UI 跨越从「前端高度控制」到「agent 高度自由」的一个谱系。本示例处在受控的那一端：前端掌握预构建的 React 组件，agent 选择渲染哪一个并通过 AG-UI 事件提供数据。再往谱系的另一端，agent 返回声明式 UI 描述由前端渲染，或返回完整 UI 界面由前端嵌入。AG-UI 三种都能承载，因为它标准化的是事件与状态流，而不是 UI 本身。你交给 agent 的自由越多，承担的就越多：开放式界面需要沙箱与输入校验。
 
+![CopilotKit 示例架构。CopilotKit Runtime Lambda 作为浏览器和 AgentCore Runtime 之间的服务端桥梁，负责解析 AG-UI 事件、路由生成式 UI 和转发认证。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/06/25/ml-20863-img2-2.png)
+
 CopilotKit 示例的架构。CopilotKit Runtime Lambda 充当浏览器与 AgentCore Runtime 之间的服务端桥梁，负责 AG-UI 事件解析、生成式 UI 路由和认证转发。
 
 #### 生成式 UI：agent 渲染 React 组件
@@ -253,11 +257,11 @@ cp config.yaml.example config.yaml
 ./deploy-langgraph.sh  # or ./deploy-strands.sh
 ```
 
-部署脚本会创建整套栈：Amazon Cognito 用户池、Amazon ECR 仓库、AgentCore Runtime、AgentCore Gateway、AgentCore Memory、带 Amazon API Gateway 的 CopilotKit Runtime Lambda，以及 AWS Amplify 托管。执行完成后，打开末尾打印的 Amplify URL 并登录。你会进入 CopilotKit 聊天界面，只需几项快速检查即可确认部署可用：
+部署脚本会创建整套栈：Amazon Cognito 用户池、Amazon ECR 仓库、AgentCore Runtime、AgentCore gateway、AgentCore Memory、带 Amazon API Gateway 的 CopilotKit Runtime Lambda，以及 AWS Amplify 托管。执行完成后，打开末尾打印的 Amplify URL 并登录。你会进入 CopilotKit 聊天界面，只需几项快速检查即可确认部署可用：
 
-- 让 agent 用示例数据画一个饼图。它会在对话中内联渲染。
-- 要求往 todo 画布里加三个任务。画布会实时更新。
-- 要求安排一次会议。agent 会暂停并显示时间选择器。
+1. 让 agent 用示例数据画一个饼图。它会在对话中内联渲染。
+2. 要求往 todo 画布里加三个任务。画布会实时更新。
+3. 要求安排一次会议。agent 会暂停并显示时间选择器。
 
 ### 清理
 
@@ -294,3 +298,9 @@ npx cdk destroy --all
 如果有问题或反馈，请在 [FAST 仓库](https://github.com/awslabs/fullstack-solution-template-for-agentcore/issues) 或 [FAST Samples 仓库](https://github.com/aws-samples/sample-FAST-applications/issues) 中开一个 issue。
 
 ## 关于作者
+
+- Ryan Razkenari
+- Isaac Privitera
+- David Kaleko
+- Tyler Slaton
+- Ran Shemtov

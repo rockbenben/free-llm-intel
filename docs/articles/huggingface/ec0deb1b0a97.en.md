@@ -5,28 +5,11 @@ original_title: DeepMath: A lightweight math reasoning Agent with smolagents
 url: https://huggingface.co/blog/intel-deepmath
 date: 2025-12-04
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 1b39b85d514b
+body_sha: 41889189f51f
 ---
-
-# DeepMath: A lightweight math reasoning Agent with smolagents
-
-					December 4, 2025
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 ![An LLM is using a calculator to answer questions.](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/intel-deepmath/deepmath-figure.jpg)
 
@@ -44,12 +27,12 @@ We evaluate DeepMath on four math datasets: **[MATH500](https://huggingface.co/d
 
 ## Why DeepMath?
 
-Large language models (LLMs) have advanced reasoning capabilities, but mathematical problem-solving remains challenging; chain-of-thought traces can be lengthy and prone to arithmetic mistakes. Recent works[^1][^2] demonstrate that small models can reach strong performance, and other studies[^3] investigate tool use to improve reliability. What those papers generally do not emphasize is reducing trace verbosity or explicitly training models to prefer short, computation-oriented traces executed in a constrained, auditable environment.
+Large language models (LLMs) have advanced reasoning capabilities, but mathematical problem-solving remains challenging; chain-of-thought traces can be lengthy and prone to arithmetic mistakes. Recent works[1, 2] demonstrate that small models can reach strong performance, and other studies[3] investigate tool use to improve reliability. What those papers generally do not emphasize is reducing trace verbosity or explicitly training models to prefer short, computation-oriented traces executed in a constrained, auditable environment.
 
 We focused on two goals:
 
-- **Offload deterministic computation** to a safe executor.
-- **Train models to prefer concise, computation-oriented traces** over verbose text.
+1. **Offload deterministic computation** to a safe executor.
+2. **Train models to prefer concise, computation-oriented traces** over verbose text.
 
 **DeepMath** tackles this by combining a small Python executor with a fine-tuned LLM, enabling concise, computation-driven reasoning. The model learns to generate short Python snippets, which are executed in a sandbox and reintegrated into the context. GRPO fine-tuning encourages this behavior by rewarding correctness and encouraging shorter outputs.
 
@@ -61,14 +44,19 @@ We focused on two goals:
 - Training: based on the GRPO trainer in [TRL](https://github.com/huggingface/trl), we modified TRL's vLLM client and server to generate GRPO completions using our DeepMath agent.
 
 ![Changes to vLLM client and server in TRL library.](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/intel-deepmath/trl-grpo-vllm-deepmath.png)
- *Figure 1: The vLLM client and server were modified to use the DeepMath agent in generating the candidates, while using the vLLM backend.*
+
+*Figure 1: The vLLM client and server were modified to use the DeepMath agent in generating the candidates, while using the vLLM backend.*
 
 - **Agent Interface:** During inference, the model can output normal tokens or special agent calls containing Python snippets.
 - **Execution:** Snippets run in a sandboxed environment with strict safety constraints (no file I/O, no network, timeouts).
-- **Design Goals:**  **Concision:** Replace multi-line textual calculations with short, focused snippets.  **Determinism & Safety:** Enforce strict execution limits.  **Interpretability:** Snippets are readable and auditable.
+- **Design Goals:**
+    - **Concision:** Replace multi-line textual calculations with short, focused snippets.
+    - **Determinism & Safety:** Enforce strict execution limits.
+    - **Interpretability:** Snippets are readable and auditable.
 
 ![Output example: it contains a short python snippet as well as its output which is used in the reasoning process.](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/intel-deepmath/output-example.png)
- *Figure 2: Output example where python code is generated, evaluated and the answer is inserted into the trace and used for context.*
+
+*Figure 2: Output example where python code is generated, evaluated and the answer is inserted into the trace and used for context.*
 
 ## Training with GRPO
 
@@ -79,7 +67,7 @@ We fine-tune the model using **GRPO**, a reward-based optimization that balances
 - **Length reduction:** shorter lengths are encouraged by limiting the GRPO completion candidates to 5k tokens.
 - **Temperature Scheduling:** We implemented linear temperature scheduling (T=1.2 → T=0.7) to balance exploration and stability during training. This approach aims to enhance experimentation during the initial training phases, subsequently reducing the temperature as we refine our proficiency in the skill.
 - **In-context Learning**: we include 4 solved examples where the trace contains agent calls and executor outputs, so the model learns the syntax and the call/response pattern.
-- **Dataset**: we used the Tool-Integrated Reasoning (TIR) subset of the [OpenMathReasoning](https://huggingface.co/datasets/nvidia/OpenMathReasoning) dataset. Note that GRPO only uses the problem, not the solution in the data. This dataset was chosen to ensure the problems benefit from the external tool.
+- **Dataset**: we used the Tool-Integrated Reasoning (TIR) subset of the [OpenMathReasoning](https://huggingface.co/datasets/nvidia/OpenMathReasoning) dataset. Note that GRPO only uses the <u>problem</u>, not the solution in the data. This dataset was chosen to ensure the problems benefit from the external tool.
 
 ## Evaluation
 
@@ -136,21 +124,3 @@ If you use DeepMath in your research, please cite:
 [2] Liu, Mingjie, Shizhe Diao, Ximing Lu, et al. 2025. “ProRL: Prolonged Reinforcement Learning Expands Reasoning Boundaries in Large Language Models.” arXiv:2505.24864. Preprint, arXiv, May 30. [https://doi.org/10.48550/arXiv.2505.24864](https://doi.org/10.48550/arXiv.2505.24864)
 
 [3] Moshkov, Ivan, Darragh Hanley, Ivan Sorokin, et al. 2025. “AIMO-2 Winning Solution: Building State-of-the-Art Mathematical Reasoning Models with OpenMathReasoning Dataset.” arXiv:2504.16891. Preprint, arXiv, April 23. [https://doi.org/10.48550/arXiv.2504.16891](https://doi.org/10.48550/arXiv.2504.16891)
-
-### Community
-
-InstructorOnline
-
-Jan 18
-
-
-edited Jan 18
-
-Is it possible to use LLM to study and research math topics? All of the steps could be correct or incorrect depending on the variation of the generated output ??
-
-deleted
-
-May 7
-
-
-This comment has been hidden

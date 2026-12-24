@@ -5,11 +5,13 @@ original_title: Run Claude on premises via AWS AI Factories
 url: https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories
 date: 2026-12-02
 lang: en
-captured: 2026-12-04
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: fa6824bf760d
+body_sha: cfae87a4ffe3
 ---
+
+Access Claude’s family of models in your own data center, on infrastructure built and operated by AWS.
 
 Claude via AWS AI Factories is now available, allowing enterprises to run Claude in their own data center, on a dedicated deployment that AWS builds and operates.* With AWS AI Factories, customers provide the data center space, power, and cooling, and AWS holds the deployment to the same security and operational standards as any AWS Region. Claude is served through Amazon Bedrock inside the AWS AI Factory, with inference running entirely on AI infrastructure in the customer's own data center, so inputs and outputs stay on premises.
 
@@ -19,9 +21,9 @@ Customers across industries want to run the most capable AI models in their own 
 
 Claude via AWS AI Factories removes these barriers, so you can:
 
-- **Access Claude's latest models: **Build agents and applications with Claude Opus, Claude Sonnet, and Claude Haiku models. Access to Claude Fable models will vary by geography. New models will be available in your AI Factory when they launch in AWS Regions, with the same Bedrock capabilities and APIs.
-- **Keep sensitive data on premises: **Inference runs entirely on infrastructure in your data center, with prompts and outputs staying in your own environment. Anthropic’s [Enterprise Frontier Safeguards](https://claude.com/resources/articles/zero-data-retention-with-enterprise-frontier-safeguards) (in public beta) will be available.
-- **Let AWS handle the infrastructure: **AWS deploys and operates your data center, and you and AWS jointly agree on operator nationality and security clearance. Once live, your AI Factory connects to the AWS services, tools, and data pipelines you already use.
+- **Access Claude's latest models:** Build agents and applications with Claude Opus, Claude Sonnet, and Claude Haiku models. Access to Claude Fable models will vary by geography. New models will be available in your AI Factory when they launch in AWS Regions, with the same Bedrock capabilities and APIs.
+- **Keep sensitive data on premises:** Inference runs entirely on infrastructure in your data center, with prompts and outputs staying in your own environment. Anthropic’s [Enterprise Frontier Safeguards](https://claude.com/resources/articles/zero-data-retention-with-enterprise-frontier-safeguards) (in public beta) will be available.
+- **Let AWS handle the infrastructure:** AWS deploys and operates your AI infrastructure, and you and AWS jointly agree on operator nationality and security clearance. Once live, your AI Factory connects to the AWS services, tools, and data pipelines you already use.
 
 ![Akbank](https://assets.claude.com/59fbee8236ec66953257838db809f0162f179da0.svg)
 
@@ -39,52 +41,4 @@ Daniel Bichuetti, Co-CEO & CTO
 
 Claude via AWS AI Factories is available in approved geographies. Contact your Anthropic account team about using Claude via [AWS AI Factories](https://aws.amazon.com/about-aws/global-infrastructure/ai-factories/) for workloads where regulatory, security, or data sovereignty rules require data to stay in your data center.
 
-**Amazon is an investor in Anthropic.*
-
-Article
-
-Dec 2, 2026
-
-### Claude Managed Agents for Amazon Bedrock is now available in public preview
-
-Build and deploy agents with Claude under the AWS governance controls you already use on Bedrock.
-
-Claude Managed Agents
-
-Article
-
-Nov 30, 2026
-
-### Claude projects are now in beta on Team and Enterprise plans
-
-Start one conversation, and Claude runs the work in parallel threads.
-
-Article
-
-Nov 30, 2026
-
-### Verified U.S. public sector cyber defenders can now find and fix hidden vulnerabilities with Claude Mythos in AWS GovCloud
-
-Verified U.S. public sector security teams can now use Claude Mythos 5.2, Opus 5.5, and Sonnet 5.5 for cyber defense, available in AWS GovCloud (US).
-
-Claude Platform
-
-Article
-
-Nov 24, 2026
-
-### Turn artifacts into Mac and Windows apps
-
-Open the artifacts you use every day like any other app, and let them do more on your computer
-
-Claude apps
-
-## Transform how your organization operates with Claude
-
-[See pricing](https://claude.com/pricing#api)[Contact sales](https://claude.com/contact-sales)
-
-### Get the developer newsletter
-
-Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.
-
-Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.
+*\*Amazon is an investor in Anthropic.*

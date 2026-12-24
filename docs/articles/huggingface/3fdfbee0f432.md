@@ -5,11 +5,11 @@ original_title: "Granite 4.1 LLMs: How They’re Built"
 url: https://huggingface.co/blog/ibm-granite/granite-4-1
 date: 2026-04-29
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 60e813bfaaf2
+body_sha: 3ce33820986a
 ---
 
 # Granite 4.1 LLM：它们是如何构建的
@@ -18,7 +18,7 @@ body_sha: 60e813bfaaf2
 
 **作者：** Granite Team, IBM
 
-**太长不看** — Granite 4.1 是一个稠密、仅解码器（decoder-only）的 LLM 家族（3B、8B 和 30B），在约 15T token 上用多阶段预训练流水线训练，包括最长 512K token 的长上下文扩展。模型进一步经过约 410 万条高质量精选样本的监督微调，以及采用 DAPO 损失（[Yu et al., 2025](https://arxiv.org/abs/2503.14476)）的 on-policy GRPO 强化学习打磨。值得注意的是，8B instruct 模型追平甚至超过了上一代 Granite 4.0-H-Small（32B-A9B MoE），尽管它用的是更简单的稠密架构、参数更少。所有 Granite 4.1 模型均以 Apache 2.0 许可证发布。
+**摘要** — Granite 4.1 是一个稠密、仅解码器（decoder-only）的 LLM 家族（3B、8B 和 30B），在约 15T token 上用多阶段预训练流水线训练，包括最长 512K token 的长上下文扩展。模型进一步经过约 410 万条高质量精选样本的监督微调，以及采用 DAPO 损失（[Yu et al., 2025](https://arxiv.org/abs/2503.14476)）的 on-policy GRPO 强化学习打磨。值得注意的是，8B instruct 模型追平甚至超过了上一代 Granite 4.0-H-Small（32B-A9B MoE），尽管它用的是更简单的稠密架构、参数更少。所有 Granite 4.1 模型均以 Apache 2.0 许可证发布。
 
 **链接：**
 
@@ -117,7 +117,7 @@ Granite 4.1 在约 15 万亿 token 上从零开始训练，采用五阶段训练
 
 ### 阶段 5：长上下文训练（LCE）
 
-第五也是最后一个阶段（同样属于中间训练）通过分阶段的长上下文扩展流程，把上下文窗口从 **4K** 扩展到 **512K**：
+第五也是最后一个阶段（同样属于中间训练）通过分阶段的长上下文扩展流程，把上下文窗口从 **4K** 分阶段扩展至最高 **512K**：
 
 - **32K 扩展** — 使用与阶段 4 相同的数据配比
 - **128K 扩展** — 与阶段 4 相同的数据配比
@@ -310,11 +310,11 @@ Granite 4.1-8B 稠密模型在多项测试中**持续追平或超过**上一代 
 
 [![Granite 4.1 model family comparison](https://cdn-uploads.huggingface.co/production/uploads/6658c911e238275ea9efc339/GWOOEjb2Nr07aJFaJZXmx.png)](https://cdn-uploads.huggingface.co/production/uploads/6658c911e238275ea9efc339/GWOOEjb2Nr07aJFaJZXmx.png)
 
-***图 14：** Granite 4.1 系列 30B、8B 和 3B 三款模型的对比。得分随模型规模增大而提高，30B 模型在图中各项基准上均领先。*
+***图 14：** Granite 4.1 系列 30B、8B 和 3B 三款模型的对比。得分随模型规模增大而提高，30B 模型在图中所列基准上均领先。需要注意，这并不适用于上文全部测试：例如 GSM Symbolic 与 MGSM 均由 8B 取得更高分数。*
 
 ## FP8 量化
 
-我们还发布了针对 vLLM 推理优化的 Granite 4.1 FP8 量化版本。精度从 16 位降至 8 位，磁盘占用和 GPU 显存用量均减少约 50%。我们使用 LLM Compressor，仅量化 Transformer 块中线性算子的权重与激活，其他层均保留原始精度。
+我们还发布了针对 vLLM 推理优化的 Granite 4.1 FP8 量化版本。精度从 16 位降至 8 位，作者报告磁盘占用和 GPU 显存用量约减少 50%；实际推理总显存还取决于未量化层、KV 缓存、批量与上下文长度，并不保证减半。我们使用 LLM Compressor，仅量化 Transformer 块中线性算子的权重与激活，其他层均保留原始精度。
 
 ## 基础设施
 
@@ -405,6 +405,8 @@ For each tool call, return a json object with function name and arguments within
 {"name": "get_current_weather", "arguments": {"city": "London"}}
 </tool_call><|end_of_text|>
 ```
+
+示例只输出工具调用的 JSON，请在应用中验证允许的工具与参数，再调用真实服务并把结果交回模型；这里并未执行天气查询。
 
 **资源：**
 

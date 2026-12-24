@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Run NVIDIA Nemotron and OpenAI GPT OSS models on Amazon Bedrock in AWS GovCloud (US)
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/run-nvidia-nemotron-and-openai-gpt-oss-models-on-amazon-bedrock-in-aws-govcloud-us
 date: 2026-07-01
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 38a48ef58334
+body_sha: 670b3aa743d0
 ---
 
 # Run NVIDIA Nemotron and OpenAI GPT OSS models on Amazon Bedrock in AWS GovCloud (US)
@@ -65,7 +65,7 @@ Amazon Bedrock provides two endpoints for invoking these models. The `bedrock-ma
 Amazon Bedrock offers multiple options for where your inference requests are processed. *In-Region* keeps every request within a single Region, and *Geographic Cross-Region inference* routes requests across Regions within a geography for higher throughput, so your data stays within that geographic boundary. For NVIDIA Nemotron and GPT OSS models in AWS GovCloud (US), the options are as follows:
 
 - *In-Region inference* is available in `us-gov-west-1` (AWS GovCloud (US-West)).
-- *Geo cross-Region inference *is available through a dedicated AWS GovCloud (US) cross-Region inference ID that routes requests across `us-gov-west-1` and `us-gov-east-1`. Traffic stays within the AWS GovCloud (US) boundary, while you gain resilience across both Regions.
+- *Geo cross-Region inference* is available through a dedicated AWS GovCloud (US) cross-Region inference ID that routes requests across `us-gov-west-1` and `us-gov-east-1`. Traffic stays within the AWS GovCloud (US) boundary, while you gain resilience across both Regions.
 
 All inference for these models stays within the AWS GovCloud (US) boundary. Global cross-Region inference, which routes requests across commercial AWS Regions worldwide, isn’t available in AWS GovCloud (US). You can choose between single-Region and Geo cross-Region based on your requirements.
 
@@ -88,12 +88,12 @@ This section walks through invoking the models, starting with the recommended `b
 
 ### Console playground
 
-- Navigate to the [Amazon Bedrock console](https://console.amazonaws-us-gov.com/bedrock/) in your AWS GovCloud (US) account.
-- Choose **Playground** from the left menu under the **Test** section.
-- Choose **Select model**.
-- Choose the provider (**NVIDIA** or **OpenAI**) from the category list, then select the model (for example, **NVIDIA Nemotron 3 Super** or **120B gpt-oss-120b**).
-- Choose **Apply** to load the model.
-- Enter a prompt to test the model.
+1. Navigate to the [Amazon Bedrock console](https://console.amazonaws-us-gov.com/bedrock/) in your AWS GovCloud (US) account.
+2. Choose **Playground** from the left menu under the **Test** section.
+3. Choose **Select model**.
+4. Choose the provider (**NVIDIA** or **OpenAI**) from the category list, then select the model (for example, **NVIDIA Nemotron 3 Super** or **120B gpt-oss-120b**).
+5. Choose **Apply** to load the model.
+6. Enter a prompt to test the model.
 
 ### Using the bedrock-mantle endpoint (recommended)
 
@@ -435,3 +435,7 @@ For more information, refer to the following resources:
 - [Amazon Bedrock API keys](https://docs.aws.amazon.com/bedrock/latest/userguide/api-keys.html)
 
 ## About the authors
+
+- Zohreh Norouzi
+- Saurabh Trikande
+- Heather Crawford

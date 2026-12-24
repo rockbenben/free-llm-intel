@@ -1,15 +1,15 @@
 ---
 vendor: aws_bedrock
-title: How 123RF saved over 90% of their translation costs by switching to Amazon Bedrock
+title: 123RF 如何通过迁移到 Amazon Bedrock 节省超过 90% 的翻译成本
 original_title: How 123RF saved over 90% of their translation costs by switching to Amazon Bedrock
 url: https://aws.amazon.com/blogs/machine-learning/how-123rf-saved-over-90-of-their-translation-costs-by-switching-to-amazon-bedrock
 date: 2024-11-25
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 9ddf087acc87
+body_sha: 6973ec512cc5
 ---
 
 # 123RF 如何通过迁移到 Amazon Bedrock 节省超过 90% 的翻译成本
@@ -27,6 +27,8 @@ body_sha: 9ddf087acc87
 问题的症结在于其内容本身的性质。用户生成的标题、关键词和描述——这是数字资产世界可搜索性的命脉——大多为英文。为了真正服务全球用户并释放内容库的全部潜力，123RF 需要把这些元数据翻译成 15 种不同语言。但他们很快发现，通往多语言内容的道路上布满财务与技术上的挑战。
 
 ### 翻译难题：不止于逐字对应
+
+![解释习语的示意图](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2024/11/20/Picture-1-2.png)
 
 习语并不总能很好地翻译
 
@@ -164,11 +166,30 @@ Now provide your final translated version of the text inside <translated_text> t
 
 实现包含以下组成部分：
 
-- **Embedding 生成：**  使用 Amazon Bedrock 上的 Amazon Titan 或 Cohere 等 embedding 模型，把源文本及其译文都转换成高维向量。
-- **分块策略：**  为保持上下文并确保译文有意义，团队实施了细致的分块策略：  每段源文本（英文）与其在目标语言中的对应译文配对。这些配对按完整句子或逻辑短语存储，而不是按单个词或任意字符长度切分。对于段落或描述等较长内容，文本会被拆成语义上有意义的块，确保每块包含一个完整的想法或概念。每个块对（源文本与译文）都被赋予唯一标识符，以维持关联。
-- **向量存储：**  源文本及其译文的向量表示被一起存入数据库。存储结构包括：  原始源文本块。对应的译文块。源文本的向量 embedding。译文的向量 embedding。内容类型、领域以及相关标签等元数据。
-- **数据库组织：**  数据库按目标语言组织，为每个语言对（例如英语-西班牙语和英语-法语）设立独立的索引或集合。在每个语言对内部，向量对都被建立索引，以支持高效的相似度搜索。
-- **相似度搜索：**  对于每个新的翻译任务，系统会执行混合搜索，从向量数据库中找出语义上最相近的句子：  待翻译的新文本用相同的 embedding 模型转换为向量。在向量空间中执行相似度搜索，找出源语言中最接近的匹配。随后取回这些匹配对应的译文，为翻译任务提供相关示例。
+1. **Embedding 生成：**
+    - 使用 Amazon Bedrock 上的 Amazon Titan 或 Cohere 等 embedding 模型，把源文本及其译文都转换成高维向量。
+2. **分块策略：**
+    - 为保持上下文并确保译文有意义，团队实施了细致的分块策略：
+        1. 每段源文本（英文）与其在目标语言中的对应译文配对。
+        2. 这些配对按完整句子或逻辑短语存储，而不是按单个词或任意字符长度切分。
+        3. 对于段落或描述等较长内容，文本会被拆成语义上有意义的块，确保每块包含一个完整的想法或概念。
+        4. 每个块对（源文本与译文）都被赋予唯一标识符，以维持关联。
+3. **向量存储：**
+    - 源文本及其译文的向量表示被一起存入数据库。
+    - 存储结构包括：
+        1. 原始源文本块。
+        2. 对应的译文块。
+        3. 源文本的向量 embedding。
+        4. 译文的向量 embedding。
+        5. 内容类型、领域以及相关标签等元数据。
+4. **数据库组织：**
+    - 数据库按目标语言组织，为每个语言对（例如英语-西班牙语和英语-法语）设立独立的索引或集合。
+    - 在每个语言对内部，向量对都被建立索引，以支持高效的相似度搜索。
+5. **相似度搜索：**
+    - 对于每个新的翻译任务，系统会执行混合搜索，从向量数据库中找出语义上最相近的句子：
+        1. 待翻译的新文本用相同的 embedding 模型转换为向量。
+        2. 在向量空间中执行相似度搜索，找出源语言中最接近的匹配。
+        3. 随后取回这些匹配对应的译文，为翻译任务提供相关示例。
 
 这种存取文本-译文对的结构化方法实现了高效、具备上下文感知的查找，显著提升了 LLM 产出译文的质量与相关性。
 
@@ -199,15 +220,17 @@ Examples:
 这种动态方法让模型能够持续改进与适应，利用不断增长的高质量翻译数据库为后续任务提供依据。
 下图说明了该流程的工作流。
 
+![结合 RAG 的动态 prompt](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2024/11/20/Picture-2.png)
+
 如何借助向量存储为翻译提供依据
 
 该流程包括以下步骤：
 
-- 使用相同的 embedding 模型把待翻译的新文本转换为向量。
-- 将文本和 embedding 与高质量既有译文数据库进行比对。
-- 把相似译文与针对目标语言的通用翻译示例 prompt 模板合并。
-- 把带有初始待翻译文本的新增广 prompt 发送到 Amazon Bedrock。
-- 把翻译输出存入现有数据库，或保存下来供人工复核（human-in-the-loop）评估。
+1. 使用相同的 embedding 模型把待翻译的新文本转换为向量。
+2. 将文本和 embedding 与高质量既有译文数据库进行比对。
+3. 把相似译文与针对目标语言的通用翻译示例 prompt 模板合并。
+4. 把带有初始待翻译文本的新增广 prompt 发送到 Amazon Bedrock。
+5. 把翻译输出存入现有数据库，或保存下来供人工复核（human-in-the-loop）评估。
 
 ## 成果：翻译成本降低 95% 乃至更多
 
@@ -225,7 +248,10 @@ Examples:
 
 - **扩展语言覆盖** —— 随着成本门槛大幅降低，123RF 现在计划把语言供给扩展到最初的 15 种目标语言之外，可能借此进入新的市场和用户群。
 - **Anthropic 的 Claude 3.5 Haiku** —— [Anthropic 的 Claude 3.5 Haiku 的近期发布](https://www.aboutamazon.com/news/aws/amazon-bedrock-anthropic-ai-claude-3-5-sonnet) 令 123RF 倍感兴奋。这一即将推出的模型有望带来更高的智能与效率，可能使翻译质量和成本效益得到进一步提升。
-- **更广泛的 AI 集成** —— 受翻译成功的鼓舞，123RF 正在探索生成式 AI 在其运营中的更多用例。潜在领域包括：  增强图像标签与分类。对用户生成图像的内容审核。面向用户的个性化内容推荐。
+- **更广泛的 AI 集成** —— 受翻译成功的鼓舞，123RF 正在探索生成式 AI 在其运营中的更多用例。潜在领域包括：
+    - 增强图像标签与分类。
+    - 对用户生成图像的内容审核。
+    - 面向用户的个性化内容推荐。
 - **持续学习闭环** —— 团队正在构建一套反馈机制，让成功的译文自动加入向量数据库，形成持续改进的良性循环。
 - **跨语言搜索增强** —— 借助改进后的译文，123RF 正在开发更精细的跨语言搜索能力，使用户无论用哪种语言搜索都能找到相关内容。
 - **Prompt 目录** —— 他们可以探索新推出的 [Amazon Bedrock Prompt Management](https://aws.amazon.com/bedrock/prompt-management/)，用它来管理 prompt 模板并高效迭代。

@@ -1,31 +1,19 @@
 ---
 vendor: mistral
 title: Devstral
-original_title: 
+original_title:
 url: https://mistral.ai/news/devstral
 date: 2025-05-21
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: b89bece9ed03
+body_sha: 2b85e757369a
 ---
-
-# Devstral
-
-May 21, 2025
-
-By Mistral AI
-
-
-3 min read
-
-
-
 
 Today we introduce Devstral, our agentic LLM for software engineering tasks. Devstral is built under a collaboration between Mistral AI and [All Hands AI](https://www.all-hands.dev/) 🙌, and outperforms all open-source models on SWE-Bench Verified by a large margin. We release Devstral under the Apache 2.0 license.
 
-![Devstral Swe](https://mistral.ai/_astro/a8f418f6-f7ee-4f21-8ab8-08bd76c37186_1KGqfr.webp?dpl=6abbd11780b53c00082eea6f)
+![Devstral Swe](https://mistral.ai/_astro/a8f418f6-f7ee-4f21-8ab8-08bd76c37186_6X6Il.webp?dpl=6b2c022f2c22af6148159712)
 
 ## Agentic LLMs for software development
 

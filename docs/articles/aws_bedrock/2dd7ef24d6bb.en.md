@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Rede Mater Dei de Saúde: Monitoring AI agents in the revenue cycle with Amazon Bedrock AgentCore
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/rede-mater-dei-de-saude-monitoring-ai-agents-in-the-revenue-cycle-with-amazon-bedrock-agentcore
 date: 2026-04-15
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 1310dcaba6e3
+body_sha: 7d461ac39d7f
 ---
 
 # Rede Mater Dei de Saúde: Monitoring AI agents in the revenue cycle with Amazon Bedrock AgentCore
@@ -28,7 +28,7 @@ In 2024, claim denials in Brazil reached alarming levels, according to the Natio
 - **Manual processes** were typically handled by hundreds of operational staff.
 - **Fragmented processes** were characterized by unstructured and dispersed data.
 - **High-turnover teams** handled these procedures because the repetitive nature of tasks drove staff away.
-- **Complex verifications **that demanded intense, constant attention created inconsistencies and rework in vulnerable stages of the process.
+- **Complex verifications** that demanded intense, constant attention created inconsistencies and rework in vulnerable stages of the process.
 
 These weaknesses directly impacted the revenue cycle, from credentialing to billing, and exposed the organization to the same risks pressuring the entire sector to increase denials. With support from A3Data and AWS, Rede Mater Dei launched a transformation program to help reduce the causes of denials, accelerate analyses, and consolidate a governed, observable, scalable, and high-quality operation through AI agents.
 
@@ -46,40 +46,40 @@ The agents are executed on Amazon Bedrock **AgentCore Runtime**, which provides 
 
 The team organized the architecture into three complementary layers:
 
-- **DEL (Data Execution Layer)**: Organizes data from multiple sources into a structured data lake.
-- **AEL (Agent Execution Layer)**: Orchestrates and executes agents in an integrated manner.
-- **TCL (Trust and Compliance Layer)**: Applies governance, security, and compliance alignment, facilitating traceability.
+1. **DEL (Data Execution Layer)**: Organizes data from multiple sources into a structured data lake.
+2. **AEL (Agent Execution Layer)**: Orchestrates and executes agents in an integrated manner.
+3. **TCL (Trust and Compliance Layer)**: Applies governance, security, and compliance alignment, facilitating traceability.
 
-To govern AI agents, Rede Mater Dei partnered with A3Data and the AWS GenAI Innovation Center. Together, they built the entire critical execution and governance layer for agents on **Amazon Bedrock AgentCore**, which became the operational heart of the suite. This project is a pioneering initiative in Latin America. It tests [AgentCore Evaluations](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html) in a comprehensive, large-scale AI solution for a high-impact healthcare business application.
+To govern AI agents, Rede Mater Dei partnered with A3Data and the AWS GenAI Innovation Center. Together, they built the entire critical execution and governance layer for agents on **Amazon Bedrock AgentCore**, which became the operational heart of the suite. This project is a pioneering initiative in Latin America. It tests [AgentCore evaluation](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html) in a comprehensive, large-scale AI solution for a high-impact healthcare business application.
 
 ## **Why Amazon Bedrock AgentCore?**
 
 As part of Amazon Bedrock, AgentCore is a comprehensive set of services providing the foundation for agentic use cases. It offers tools, deployment, and observability, along with the modular capabilities needed to deploy, operate, and refine AI agents at scale and with security. Components include:
 
-- **Secure, serverless **[AgentCore Runtime](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html).
-- [AgentCore Gateway](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html) to connect agents to existing tools and services.
+- **Secure, serverless** [AgentCore Runtime](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html).
+- [AgentCore gateway](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html) to connect agents to existing tools and services.
 - [AgentCore Memory](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory.html) for short- and long-term persistent memory to maintain context across sessions.
 - **Observability resources** for monitoring.
 
-The initial implementation focused on adding a monitoring and improvement layer to the existing multi-agent AI solution through [AgentCore Observability](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability.html) and **AgentCore Evaluations**.
+The initial implementation focused on adding a monitoring and improvement layer to the existing multi-agent AI solution through [AgentCore observability](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability.html) and **AgentCore evaluation**.
 
-Using AgentCore Evaluations, Rede Mater Dei added a **monitoring and evaluation layer to the solution. This layer supports continuous improvement of** multi-agent AI systems with measurable, controlled performance and high accuracy.
+Using AgentCore evaluation, Rede Mater Dei added a **monitoring and evaluation layer to the solution. This layer supports continuous improvement of** multi-agent AI systems with measurable, controlled performance and high accuracy.
 
 Through this service, it is possible to evaluate metrics and indicators considered global best practices, such as correctness, utility, precision, safety, objective success rate, and context relevance.
 
 This evaluation structure provides **measurement and traceability** for AI agents. These capabilities help maintain stability, resilience, predictability, and regulatory adherence in the healthcare environment.
 
-## **Architecture with AgentCore Evaluations**
+## **Architecture with AgentCore evaluation**
 
-The solution was designed and implemented as shown below, already incorporating AgentCore Evaluations:
+The solution was designed and implemented as shown below, already incorporating AgentCore evaluation:
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/04/01/ML-20233-image-1.png)
 
-Architecture AgentCore Evaluations
+Architecture AgentCore evaluation
 
 ### **517% ROI and structural efficiency across multiple processes**
 
-The initial phase, anchored in AgentCore Observability and AgentCore Evaluations, enabled Rede Mater Dei to achieve measurable gains and lay the groundwork for a safer, more predictable, and data-driven AI operation. The initial phase delivered strong financial and clinical results: **517% return on investment (ROI) in the first four months**, **66% reduction in authorization time**, and **33% reduction in surgery start times**. Beyond these gains, the AgentCore governance layer expanded the institution’s capacity to operate and evolve its agents with control and transparency.
+The initial phase, anchored in AgentCore observability and AgentCore evaluation, enabled Rede Mater Dei to achieve measurable gains and lay the groundwork for a safer, more predictable, and data-driven AI operation. The initial phase delivered strong financial and clinical results: **517% return on investment (ROI) in the first four months**, **66% reduction in authorization time**, and **33% reduction in surgery start times**. Beyond these gains, the AgentCore governance layer expanded the institution’s capacity to operate and evolve its agents with control and transparency.
 
 ### **Governance and compliance**
 
@@ -101,3 +101,9 @@ Beyond achieved results, the project has become a global reference, featured in 
 >         – Renata Salvador Grande, Vice President of Commercial and Marketing, Rede Mater Dei de Saúde
 
 ### **About the authors**
+
+- Renata Salvador Grande
+- Gabriel Bueno
+- Paulo Laurentys
+- Lenilson Vilas Boas
+- Evandro Franco

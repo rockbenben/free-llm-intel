@@ -1,15 +1,15 @@
 ---
 vendor: aws_bedrock
-title: How Loka Built a Natural, Low-Latency Voice Agent with Amazon Nova 2 Sonic
+title: Loka 如何用 Amazon Nova 2 Sonic 构建自然、低延迟的语音 agent
 original_title: How Loka Built a Natural, Low-Latency Voice Agent with Amazon Nova 2 Sonic
 url: https://aws.amazon.com/blogs/machine-learning/how-loka-built-a-natural-low-latency-voice-agent-with-amazon-nova-2-sonic
 date: 2026-06-24
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: b87182f4641d
+body_sha: 496742dc2508
 ---
 
 # Loka 如何用 Amazon Nova 2 Sonic 构建自然、低延迟的语音 agent
@@ -138,3 +138,8 @@ AI 的近期进展开启了一种根本不同的方法。开发者现在可以�
 语音到语音 AI 仍处于早期阶段。最好的应用还没有被发明出来。你的行业知识加上这项技术，可能创造出突破性的解决方案。今天就以 [Nova 2 Sonic](https://nova.amazon.com/sonic) 和 [Loka](https://partners.amazonaws.com/partners/0010h00001hfV65AAE/Loka) 开启你的旅程，改变客户与你的业务对话的体验。
 
 ## 关于作者
+
+- Bojan Jakimovski
+- Nina Cvetkovska
+- Venkat Gomatham
+- Arabinda Pani

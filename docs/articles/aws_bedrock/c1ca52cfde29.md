@@ -1,18 +1,18 @@
 ---
 vendor: aws_bedrock
-title: Programmatically creating an IDP solution with Amazon Bedrock Data Automation
+title: 使用 Amazon Bedrock Data Automation 以编程方式构建 IDP 解决方案
 original_title: Programmatically creating an IDP solution with Amazon Bedrock Data Automation
 url: https://aws.amazon.com/blogs/machine-learning/programmatically-creating-an-idp-solution-with-amazon-bedrock-data-automation
 date: 2025-12-24
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 0b68fc0ead46
+body_sha: 8d1fd64e0559
 ---
 
-# 以编程方式用 Amazon Bedrock Data Automation 构建 IDP 解决方案
+# 使用 Amazon Bedrock Data Automation 以编程方式构建 IDP 解决方案
 
 智能文档处理（IDP）改变了组织处理非结构化文档数据的方式，使发票、合同与报告中有价值的信息可以被自动提取。今天，我们将探索如何以编程方式构建一个 IDP 解决方案，它使用 [Strands SDK](https://aws.amazon.com/blogs/opensource/introducing-strands-agents-an-open-source-ai-agents-sdk/)、[Amazon Bedrock AgentCore](https://aws.amazon.com/bedrock/agentcore/)、[Amazon Bedrock Knowledge Base](https://aws.amazon.com/bedrock/knowledge-bases/) 与 [Bedrock Data Automation（BDA）](https://aws.amazon.com/bedrock/bda/)。该方案通过一个 Jupyter notebook 提供，用户可以在其中上传多模态业务文档，并使用 BDA 作为解析器提取洞察——检索相关 chunk 并增强发往基础模型（FM）的 prompt。在本用例中，我们的方案从美国教育部发布的 Nation's Report Card 中检索与公立学区相关的上下文。
 
@@ -47,11 +47,11 @@ body_sha: 0b68fc0ead46
 
 按以下步骤开始：
 
-- 把相关文档上传到 Amazon S3
-- 使用 Amazon Bedrock Data Automation 创建 Amazon Bedrock Knowledge Base 并解析 S3 数据源。
-- 文档 chunk 以向量嵌入形式存储在 Amazon OpenSearch 中
-- 部署在 Amazon Bedrock AgentCore Runtime 上的 Strands Agent 执行 RAG 以回答用户问题。
-- 最终用户收到响应
+1. 把相关文档上传到 Amazon S3
+2. 使用 Amazon Bedrock Data Automation 创建 Amazon Bedrock Knowledge Base 并解析 S3 数据源。
+3. 文档 chunk 以向量嵌入形式存储在 Amazon OpenSearch 中
+4. 部署在 Amazon Bedrock AgentCore Runtime 上的 Strands Agent 执行 RAG 以回答用户问题。
+5. 最终用户收到响应
 
 ### 配置 AWS CLI
 
@@ -80,12 +80,12 @@ bedrock-data-automation-with-agents.ipynb
 
 步骤：
 
-- 导入库并设置 AgentCore 能力
-- 使用 BDA 创建 Amazon Bedrock 的 Knowledge Base
-- 把学术报告数据集上传到 Amazon S3
-- 使用 AgentCore Runtime 部署 Strands Agent
-- 测试由 AgentCore 托管的 agent
-- 清理所有资源
+1. 导入库并设置 AgentCore 能力
+2. 使用 BDA 创建 Amazon Bedrock 的 Knowledge Base
+3. 把学术报告数据集上传到 Amazon S3
+4. 使用 AgentCore Runtime 部署 Strands Agent
+5. 测试由 AgentCore 托管的 agent
+6. 清理所有资源
 
 ## 安全考量
 

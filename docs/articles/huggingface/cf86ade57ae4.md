@@ -5,18 +5,14 @@ original_title: Illustrating Reinforcement Learning from Human Feedback (RLHF)
 url: https://huggingface.co/blog/rlhf
 date: 2022-12-09
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: ok
-body_sha: db64b2d1e721
+body_sha: 8ab2fec0592d
 ---
 
-# 图解基于人类反馈的强化学习（RLHF）
-
 作者：Nathan Lambert、Louis Castricato（客座）、Leandro von Werra、Alex Havrilla（客座）
-
-本文另有中文版本 [简体中文](https://huggingface.co/blog/zh/rlhf)。
 
 *本文还有中文 [简体中文](https://huggingface.co/blog/zh/rlhf) 和越南文 [đọc tiếng việt](https://trituenhantao.io/kien-thuc/minh-hoa-rlhf-vu-khi-dang-sau-gpt/) 译本。*
 
@@ -42,7 +38,7 @@ RLHF 最近的高光时刻是在 [ChatGPT](https://openai.com/blog/chatgpt/) 中
 
 #### 预训练语言模型
 
-RLHF 的起点是一个已按经典预训练目标训练好的语言模型（更多细节见这篇[博客](https://huggingface.co/blog/how-to-train)）。OpenAI 在其第一个广为人知的 RLHF 模型 [InstructGPT](https://openai.com/blog/instruction-following/) 中用的是 GPT-3 的缩小版。Anthropic 在共享的论文中使用了从 1000 万到 520 亿参数的 transformer 模型。DeepMind 公开记录中最多用到其 2800 亿参数的 [Gopher](https://arxiv.org/abs/2112.11446) 模型。可以想见，这些公司在 RLHF 产品中用的模型只会更大。
+RLHF 的起点是一个已按经典预训练目标训练好的语言模型（更多细节见这篇[博客](https://huggingface.co/blog/how-to-train)）。OpenAI 在其第一个广为人知的 RLHF 模型 [InstructGPT](https://openai.com/blog/instruction-following/) 中用的是 GPT-3 的缩小版。Anthropic 在共享的论文中使用了从 1000 万到 520 亿参数的 transformer 模型。DeepMind 公开记录中最多用到其 2800 亿参数的 [Gopher](https://arxiv.org/abs/2112.11446) 模型。作者在 2022 年推测产品中的模型可能更大，但实际参数量并未披露。
 
 这个初始模型*可以*再在额外文本或条件下微调，但并非必须。比如 OpenAI 在"更优"的人类生成文本上做了微调；Anthropic 则把原始 LM 在体现"有用、诚实、无害"标准的上下文线索上做蒸馏，生成 RLHF 的初始 LM。这些都是所谓昂贵的*增强*数据的来源，但不是理解 RLHF 的必要环节。启动 RLHF 流程的核心，是有一个*能很好地响应多样指令的模型*。
 
@@ -76,11 +72,11 @@ RLHF 的起点是一个已按经典预训练目标训练好的语言模型（更
 
 先把这个微调任务形式化为一个 RL 问题。**策略**是一个语言模型：接受提示，返回一段文本序列（或文本上的概率分布）。该策略的**动作空间**是对应语言模型词表的全部 token（通常约 5 万 token）；**观测空间**是所有可能输入 token 序列的分布，相对以往 RL 应用而言维度极大（维度约为词表大小 ^ 输入 token 序列长度）。**奖励函数**是偏好模型与策略偏移约束的组合。
 
-奖励函数把前面讨论的所有模型整合进一个 RLHF 流程。给定数据集中的提示 *x*，文本 *y* 由当前迭代微调中的策略生成。把生成的文本与原提示拼接后输入偏好模型，返回一个标量的"可偏好度" rθ r_\theta rθ​。另外，把 RL 策略每个 token 的概率分布与初始模型的分布比较，计算二者差异的惩罚。OpenAI、Anthropic 和 DeepMind 的多篇论文中，这个惩罚被设计为这些 token 分布序列之间 Kullback–Leibler [(KL) 散度](https://en.wikipedia.org/wiki/Kullback%E2%80%93Leibler_divergence)的缩放版本，记作 rKL r_\text{KL} rKL​。KL 散度项惩罚 RL 策略在每个训练 batch 中偏离初始预训练模型太远，这有助于让模型输出保持连贯。没有这个惩罚，优化可能开始生成胡言乱语却能骗过奖励模型给出高分。实践中，KL 散度通过对两个分布采样来近似（John Schulman 在[这里](http://joschu.net/blog/kl-approx.html)有解释）。最终送入 RL 更新规则的奖励是 r=rθ−λrKL r = r_\theta - \lambda r_\text{KL} r=rθ​−λrKL​。
+奖励函数把前面讨论的所有模型整合进一个 RLHF 流程。给定数据集中的提示 *x*，文本 *y* 由当前迭代微调中的策略生成。把生成的文本与原提示拼接后输入偏好模型，返回一个标量的"可偏好度" $r_\theta$。另外，把 RL 策略每个 token 的概率分布与初始模型的分布比较，计算二者差异的惩罚。OpenAI、Anthropic 和 DeepMind 的多篇论文中，这个惩罚被设计为这些 token 分布序列之间 Kullback–Leibler [(KL) 散度](https://en.wikipedia.org/wiki/Kullback%E2%80%93Leibler_divergence)的缩放版本，记作 $r_\text{KL}$。KL 散度项惩罚 RL 策略在每个训练 batch 中偏离初始预训练模型太远，这有助于让模型输出保持连贯。没有这个惩罚，优化可能开始生成胡言乱语却能骗过奖励模型给出高分。实践中，可对当前策略采样得到的同一 token 序列计算当前策略与固定参考模型的对数概率差，以估算 KL（参见 [John Schulman](http://joschu.net/blog/kl-approx.html) 的解释和 [InstructGPT 论文](https://arxiv.org/abs/2203.02155) 3.2 节）。最终送入 RL 更新规则的奖励是 $r = r_\theta - \lambda r_\text{KL}$。
 
-一些 RLHF 系统在奖励函数中加了更多项。例如 OpenAI 在 InstructGPT 上成功实验了把额外预训练梯度（来自人工标注集）混入 PPO 更新规则。随着 RLHF 被继续研究，这个奖励函数的形式大概率还会演化。
+一些 RLHF 系统在训练目标中加入更多项。例如 [InstructGPT 论文](https://arxiv.org/abs/2203.02155) 3.2 节中的 PPO-ptx 将原预训练数据分布的梯度混入 PPO，以缓解公开 NLP 任务性能退化，而不是从人工标注集添加奖励。随着 RLHF 被继续研究，这个训练目标的形式大概率还会演化。
 
-最后，**更新规则**就是 PPO 对参数的更新——在当前数据 batch 上最大化奖励指标（PPO 是 on-policy 的，即参数只用当前 batch 的提示-生成对更新）。PPO 是一种信赖域优化算法，用梯度约束确保更新步不会破坏学习过程的稳定。DeepMind 对 Gopher 用了类似的奖励设置，但用[同步优势演员-评论家](http://proceedings.mlr.press/v48/mniha16.html?ref=https://githubhelp.com)（A2C）优化梯度——这与 PPO 明显不同，且尚未被外部复现。
+最后，**更新规则**就是 PPO 对参数的更新——在当前数据 batch 上最大化奖励指标（PPO 是 on-policy 的，即参数只用当前 batch 的提示-生成对更新）。[PPO](https://arxiv.org/abs/1707.06347) 受信赖域方法启发，常见的裁剪代理目标用于抑制过大的策略更新，但并不硬性限制实际 KL 散度，也不保证训练稳定。DeepMind 对 Gopher 用了类似的奖励设置，但用[同步优势演员-评论家](http://proceedings.mlr.press/v48/mniha16.html?ref=https://githubhelp.com)（A2C）优化梯度——这与 PPO 明显不同，且尚未被外部复现。
 
 ![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/rlhf/rlhf.png)
 
@@ -89,6 +85,8 @@ RLHF 的起点是一个已按经典预训练目标训练好的语言模型（更
 RLHF 还可以选择从这一步继续迭代更新奖励模型和策略。随着 RL 策略更新，用户可以持续把这些新输出与模型的早期版本做排序对比。多数论文尚未讨论如何实现这一操作——要收集这类数据，部署形态只对拥有活跃用户群的对话智能体可行。Anthropic 讨论过这种选项，称为 *Iterated Online RLHF*（见原[论文](https://arxiv.org/abs/2204.05862)），把策略的各代版本纳入模型间的 ELO 排名体系。这引入了策略与奖励模型共同演化的复杂动态，是一个复杂且开放的研究问题。
 
 ## RLHF 的开源工具
+
+*历史说明（2022 年）：下列库的功能、规模限制和路线图为当时记录；TRL 现由 [huggingface/trl](https://github.com/huggingface/trl) 维护。*
 
 最早用于对 LM 做 RLHF 的[代码](https://github.com/openai/lm-human-preferences)是 OpenAI 在 2019 年发布的 TensorFlow 实现。
 
@@ -110,7 +108,7 @@ Anthropic 创建的大规模 [数据集](https://huggingface.co/datasets/Anthrop
 
 针对特定提示写出高质量人类文本代价很高，往往要雇佣专职人员（而不能指望产品用户或众包）。好在多数 RLHF 应用中奖励模型训练的数据规模（约 5 万标注偏好样本）并没有那么贵。但对学术实验室来说仍是难以承受的成本。目前面向通用语言模型的大规模 RLHF 数据集只有一个（来自 [Anthropic](https://huggingface.co/datasets/Anthropic/hh-rlhf)），另有若干小规模任务专用数据集（如 [OpenAI](https://github.com/openai/summarize-from-feedback) 的摘要数据）。RLHF 数据的第二个挑战是：人类标注员之间常常意见不一，这给训练数据带来巨大方差，却又没有标准答案。
 
-尽管有这些局限，仍有大片未被探索的设计空间能让 RLHF 取得长足进步。其中许多属于改进 RL 优化器的范畴。PPO 是相对古老的算法，但没有任何结构性原因阻止其他算法为现有 RLHF 流程带来收益和变体。微调 LM 策略时，反馈部分的一大开销是策略生成的每段文本都要过一遍奖励模型（它在标准 RL 框架里扮演环境的一部分）。为避免这些昂贵的大模型前向计算，可以把离线 RL 用作策略优化器。近期出现了新算法，如[隐式语言 Q-learning](https://arxiv.org/abs/2206.11871)（ILQL）[（CarperAI 关于 ILQL 的演讲）]，恰好契合这类优化需求。RL 过程中其他核心权衡（如探索-利用的平衡）也没有被系统记录。探索这些方向，至少能加深对 RLHF 工作原理的理解，说不定还能带来性能提升。
+尽管有这些局限，仍有大片未被探索的设计空间能让 RLHF 取得长足进步。其中许多属于改进 RL 优化器的范畴。PPO 是相对古老的算法，但没有任何结构性原因阻止其他算法为现有 RLHF 流程带来收益和变体。微调 LM 策略时，反馈部分的一大开销是策略生成的每段文本都要过一遍奖励模型（它在标准 RL 框架里扮演环境的一部分）。为避免这些昂贵的大模型前向计算，可以把离线 RL 用作策略优化器。近期出现了新算法，如[隐式语言 Q-learning](https://arxiv.org/abs/2206.11871)（ILQL）[CarperAI 关于 ILQL 的演讲](https://youtu.be/fGq4np3brbs)，恰好契合这类优化需求。RL 过程中其他核心权衡（如探索-利用的平衡）也没有被系统记录。探索这些方向，至少能加深对 RLHF 工作原理的理解，说不定还能带来性能提升。
 
 我们在 2022 年 12 月 13 日（周二）办了一场讲座，内容在本文基础上做了拓展，可以在[这里](https://www.youtube.com/watch?v=2MBJOuVq380&feature=youtu.be)观看！
 

@@ -5,30 +5,11 @@ original_title: Open-sourcing Knowledge Distillation Code and Weights of SD-Smal
 url: https://huggingface.co/blog/sd_distillation
 date: 2023-08-01
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: fe47b5d6c3c0
+body_sha: c343c6e3a343
 ---
-
-# Open-sourcing Knowledge Distillation Code and Weights of SD-Small and SD-Tiny
-
-					August 1, 2023
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-This article is also available in Chinese [简体中文](https://huggingface.co/blog/zh/sd_distillation).
 
 ![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/distill_sd/Picture1.png)
 
@@ -106,5 +87,3 @@ One of the advantages of LoRA training on a distilled model is faster training. 
 ## Conclusion
 
 We invite the open-source community to help us improve and achieve wider adoption of these distilled SD models. Users can join our [Discord](https://discord.gg/s6E6eHJk) server, where we will be announcing the latest updates to these models, releasing more checkpoints and some exciting new LoRAs. And if you like our work, please give us a star on our [Github](https://github.com/segmind/distill-sd).
-
-### Community

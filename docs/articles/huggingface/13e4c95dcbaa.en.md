@@ -5,30 +5,11 @@ original_title: Egyptian and Nigerian English join the Open ASR Leaderboard
 url: https://huggingface.co/blog/open-asr-leaderboard-liva
 date: 2026-11-06
 lang: en
-captured: 2026-11-07
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 4f6850676753
+body_sha: 9f34d94dc93b
 ---
-
-# Egyptian and Nigerian English join the Open ASR Leaderboard
-
-Published November 6, 2026
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 A few months ago, we added private data to the [Open ASR Leaderboard](https://huggingface.co/spaces/hf-audio/open_asr_leaderboard): 11 splits from Appen and DataOceanAI covering scripted and conversational speech from five accents ([blog](https://huggingface.co/blog/open-asr-leaderboard-private-data)). The community response was great, with many **highlighting the importance of held-out sets for trustworthy evaluations**. Since then, we added one more private split for Indian-accented English with Voice Arena ([blog](https://huggingface.co/blog/open-asr-leaderboard-global-south)).
 
@@ -45,8 +26,8 @@ This is part of our continued effort to improve representation in ASR evals (mor
 
 With these new accents, we can now present a richer breakdown of accents, based on [Kachru’s Three Circles](https://en.wikipedia.org/wiki/World_Englishes#Kachru%27s_Three_Circles_of_English) (kudos to Hume AI for this idea in their [leaderboard](https://huggingface.co/spaces/HumeAI/asr-leaderboard)). The Open ASR Leaderboard will now report:
 
-- US vs. non-US (*UK, Australia, Canada, India, Nigeria, Egypt*)
-- Inner Circle (*US, UK, Australia, Canada*) vs. Outer & Expanding Circles (*India, Nigeria, Egypt*)
+1. US vs. non-US (*UK, Australia, Canada, India, Nigeria, Egypt*)
+2. Inner Circle (*US, UK, Australia, Canada*) vs. Outer & Expanding Circles (*India, Nigeria, Egypt*)
 
 As more accents join, we’ll split the Outer and Expanding Circles.
 
@@ -55,13 +36,3 @@ As more accents join, we’ll split the Outer and Expanding Circles.
 ## About Liva AI
 
 Liva AI collects multimodal interaction data through consumer products used by real people. Because Liva owns both the collection environment and distribution, it can design products around specific model gaps across domains, industries, languages, modalities, and interaction types. This gives it access to natural, high-context behavior that emerges through real product use, rather than artificially elicited or task-based interactions.
-
-### Community
-
-![](https://huggingface.co/avatars/ab7fc92bae0354165d3f9890ac7f5b0b.svg)
-
-wookute221
-
-about 7 hours ago
-
-hay

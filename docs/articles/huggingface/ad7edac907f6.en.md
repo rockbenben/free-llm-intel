@@ -5,21 +5,11 @@ original_title: Five Big Improvements to Gradio MCP Servers
 url: https://huggingface.co/blog/gradio-mcp-updates
 date: 2025-07-17
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: e3cc53a66931
+body_sha: 701efcd3c303
 ---
-
-# Five Big Improvements to Gradio MCP Servers
-
-					July 17, 2025
-
-
-
-
-
-
 
 [Gradio](https://gradio.app) is an open-source Python package for creating AI-powered web applications. Gradio is compliant with the [MCP server protocol](https://modelcontextprotocol.io/introduction) and powers thousands of MCP servers hosted on [Hugging Face Spaces](https://hf.co/spaces). The Gradio team is **betting big** on Gradio and Spaces being the best way to build and host AI-powered MCP servers.
 
@@ -29,11 +19,15 @@ To that end, here are some of the big improvements we've added to Gradio MCP ser
 
 If you've tried to use a remote Gradio MCP server that takes a file as input (image, video, audio), you've probably encountered this error:
 
+![](https://huggingface.co/datasets/freddyaboulton/bucket/resolve/main/MCPError.png)
+
 This happens because the Gradio server is hosted on a different machine, meaning any input files must be accessible via a public URL so they can be downloaded remotely.
 
 While many ways exist to host files online, they all add a manual step to your workflow. In the age of LLM agents, shouldn't we expect them to handle this for you?
 
 Gradio now includes a **"File Upload" MCP server** that agents can use to upload files directly to your Gradio application. If any tools in your Gradio MCP server require file inputs, the connection documentation will now show you how to start the "File Upload" MCP server:
+
+![](https://huggingface.co/datasets/freddyaboulton/bucket/resolve/main/MCPConnectionDocs.png)
 
 Learn more about using this server (and important security considerations) in the [Gradio Guides](https://www.gradio.app/guides/file-upload-mcp).
 
@@ -127,7 +121,7 @@ def sepia(input_img):
     sepia_img /= sepia_img.max()
     return sepia_img
 
-gr.Interface(sepia, "image", "image", 
+gr.Interface(sepia, "image", "image",
              api_description="Apply a sepia filter to any image.")\
             .launch(mcp_server=True)
 ```
@@ -137,5 +131,3 @@ Read more in the [guide](https://www.gradio.app/guides/building-mcp-server-with-
 ## Conclusion
 
 Want us to add a new MCP-related feature to Gradio? Let us know in the comments of the blog or on [GitHub](https://github.com/gradio-app/gradio/issues). Also if you've built a cool MCP server or Gradio app let us know in the comments and we'll amplify it!
-
-### Community

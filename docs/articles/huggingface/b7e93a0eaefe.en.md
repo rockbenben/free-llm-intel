@@ -5,25 +5,11 @@ original_title: Launching the Artificial Analysis Text to Image Leaderboard & Ar
 url: https://huggingface.co/blog/leaderboard-artificial-analysis2
 date: 2024-06-06
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 52566fe6c1b7
+body_sha: d2df788b8680
 ---
-
-# Launching the Artificial Analysis Text to Image Leaderboard & Arena
-
-					June 6, 2024
-
-
-
-
-
-
-
-
-
-
 
 In two short years since the advent of diffusion-based image generators, AI image models have achieved near-photographic quality. How do these models compare? Are the open-source alternatives on par with their proprietary counterparts?
 
@@ -67,5 +53,3 @@ Check out the following for other great initiatives:
 - [imgsys Arena](https://huggingface.co/spaces/fal-ai/imgsys)
 - [GenAI-Arena](https://huggingface.co/spaces/TIGER-Lab/GenAI-Arena)
 - [Vision Arena](https://huggingface.co/spaces/WildVision/vision-arena)
-
-### Community

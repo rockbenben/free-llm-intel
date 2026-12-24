@@ -5,16 +5,12 @@ original_title: Docmatix
 url: https://huggingface.co/blog/docmatix
 date: 2024-07-18
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 4ef6453f04bd
+body_sha: 32da0fddfbf5
 ---
-
-# Docmatix——面向文档视觉问答的超大规模数据集
-
-本文由 Andres Marafioti（andito）与 Hugo Laurençon（HugoLaurencon）撰写。
 
 在本博客中，我们发布了 [Docmatix——一个面向文档视觉问答（Document Visual Question Answering, DocVQA）的超大规模数据集](https://huggingface.co/datasets/HuggingFaceM4/Docmatix)，其规模比此前可用的数据集大数百倍。我们用该数据集对 Florence-2 进行微调的消融实验显示，DocVQA 上的性能提升了 20%。
 
@@ -27,6 +23,8 @@ body_sha: 4ef6453f04bd
  *将 Docmatix 与其他 DocVQA 数据集对比*
 
 在这里你可以亲自探索该数据集，看看 Docmatix 中包含的文档类型和问答对。
+
+[查看原始数据集](https://huggingface.co/datasets/HuggingFaceM4/Docmatix/viewer/default/train)
 
 Docmatix 由 [PDFA 生成——这是一个包含 210 万份 PDF 的大型 OCR 数据集](https://huggingface.co/datasets/pixparse/pdfa-eng-wds)。我们提取 PDFA 的转录文本，并用 [Phi-3-small](https://huggingface.co/microsoft/Phi-3-small-8k-instruct) 模型生成 Q/A 对。为确保数据集质量，我们对生成结果进行了过滤，丢弃了被识别为幻觉的 15% 的 Q/A 对。为此，我们使用正则表达式检测代码，并移除了包含关键词"unanswerable"（无法回答）的答案。数据集为每份 PDF 保留一行。我们将 PDF 以 150 dpi 的分辨率转换为图像，并把处理后的图像上传到 Hugging Face Hub 以便访问。Docmatix 中所有原始 PDF 都能追溯回原始的 PDFA 数据集，从而保证了透明性与可靠性。尽管如此，出于便利我们仍上传了处理后的图像，因为把大量 PDF 转成图像可能是资源密集型的。
 

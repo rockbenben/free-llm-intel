@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: How 123RF saved over 90% of their translation costs by switching to Amazon Bedrock
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/how-123rf-saved-over-90-of-their-translation-costs-by-switching-to-amazon-bedrock
 date: 2024-11-25
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 81cf3dfcd848
+body_sha: 2e21ff3c51f2
 ---
 
 # How 123RF saved over 90% of their translation costs by switching to Amazon Bedrock
@@ -26,6 +26,8 @@ After implementing generative AI-based semantic search and text-to-image generat
 The crux of the problem lay in the nature of their content. User-generated titles, keywords, and descriptions—the lifeblood of searchability in the digital asset world—were predominantly in English. To truly serve a global audience and unlock the full potential of their library, 123RF needed to translate this metadata into 15 different languages. But as they quickly discovered, the path to multilingual content was filled with financial and technical challenges.
 
 ### The translation conundrum: Beyond word-for-word
+
+![image explaining idioms](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2024/11/20/Picture-1-2.png)
 
 Idioms don’t always translate well
 
@@ -163,11 +165,30 @@ The team proposed creating a vector database for each target language, populated
 
 The implementation included the following components:
 
-- **Embedding generation:**  Use embedding models such as Amazon Titan or Cohere’s offerings on Amazon Bedrock to convert both source texts and their translations into high-dimensional vectors.
-- **Chunking strategy:**  To maintain context and ensure meaningful translations, the team implemented a careful chunking strategy:  Each source text (in English) was paired with its corresponding translation in the target language. These pairs were stored as complete sentences or logical phrases, rather than individual words or arbitrary character lengths. For longer content, such as paragraphs or descriptions, the text was split into semantically meaningful chunks, ensuring that each chunk contained a complete thought or idea. Each chunk pair (source and translation) was assigned a unique identifier to maintain the association.
-- **Vector storage:**  The vector representations of both the source text and its translation were stored together in the database. The storage structure included:  The original source text chunk. The corresponding translation chunk. The vector embedding of the source text. The vector embedding of the translation. Metadata such as the content type, domain, and any relevant tags.
-- **Database organization:**  The database was organized by target language, with separate indices or collections for each language pair (for example, English-Spanish and English-French). Within each language pair, the vector pairs were indexed to allow for efficient similarity searches.
-- **Similarity search:**  For each new translation task, the system would perform a hybrid search to find the most semantically similar sentences from the vector database:  The new text to be translated was converted into a vector using the same embedding model. A similarity search was performed in the vector space to find the closest matches in the source language. The corresponding translations of these matches were retrieved, providing relevant examples for the translation task.
+1. **Embedding generation:**
+    - Use embedding models such as Amazon Titan or Cohere’s offerings on Amazon Bedrock to convert both source texts and their translations into high-dimensional vectors.
+2. **Chunking strategy:**
+    - To maintain context and ensure meaningful translations, the team implemented a careful chunking strategy:
+        1. Each source text (in English) was paired with its corresponding translation in the target language.
+        2. These pairs were stored as complete sentences or logical phrases, rather than individual words or arbitrary character lengths.
+        3. For longer content, such as paragraphs or descriptions, the text was split into semantically meaningful chunks, ensuring that each chunk contained a complete thought or idea.
+        4. Each chunk pair (source and translation) was assigned a unique identifier to maintain the association.
+3. **Vector storage:**
+    - The vector representations of both the source text and its translation were stored together in the database.
+    - The storage structure included:
+        1. The original source text chunk.
+        2. The corresponding translation chunk.
+        3. The vector embedding of the source text.
+        4. The vector embedding of the translation.
+        5. Metadata such as the content type, domain, and any relevant tags.
+4. **Database organization:**
+    - The database was organized by target language, with separate indices or collections for each language pair (for example, English-Spanish and English-French).
+    - Within each language pair, the vector pairs were indexed to allow for efficient similarity searches.
+5. **Similarity search:**
+    - For each new translation task, the system would perform a hybrid search to find the most semantically similar sentences from the vector database:
+        1. The new text to be translated was converted into a vector using the same embedding model.
+        2. A similarity search was performed in the vector space to find the closest matches in the source language.
+        3. The corresponding translations of these matches were retrieved, providing relevant examples for the translation task.
 
 This structured approach to storing and retrieving text-translation pairs allowed for efficient, context-aware lookups that significantly improved the quality and relevance of the translations produced by the LLM.
 
@@ -198,15 +219,17 @@ Examples:
 This dynamic approach allowed the model to continuously improve and adapt, using the growing database of high-quality translations to inform future tasks.
  The following diagram illustrates the process workflow.
 
+![dynamic prompting with RAG](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2024/11/20/Picture-2.png)
+
 How to ground translations with a vector store
 
 The process includes the following steps:
 
-- Convert the new text to be translated into a vector using the same embeddings model.
-- Compare text and embeddings against a database of high-quality existing translations.
-- Combine similar translations with an existing prompt template of generic translation examples for target language.
-- Send the new augmented prompt with initial text to be translated to Amazon Bedrock.
-- Store the output of the translation in an existing database or to be saved for human-in-the-loop evaluation.
+1. Convert the new text to be translated into a vector using the same embeddings model.
+2. Compare text and embeddings against a database of high-quality existing translations.
+3. Combine similar translations with an existing prompt template of generic translation examples for target language.
+4. Send the new augmented prompt with initial text to be translated to Amazon Bedrock.
+5. Store the output of the translation in an existing database or to be saved for human-in-the-loop evaluation.
 
 ## The results: A 95% cost reduction and beyond
 
@@ -224,7 +247,10 @@ The success of this project has opened new horizons for 123RF and set the stage 
 
 - **Expanding language coverage** – With the cost barrier significantly lowered, 123RF is now planning to expand their language offerings beyond the initial 15 target languages, potentially tapping into new markets and user bases.
 - **Anthropic’s Claude 3.5 Haiku** – The [recent release of Anthropic’s Claude 3.5 Haiku](https://www.aboutamazon.com/news/aws/amazon-bedrock-anthropic-ai-claude-3-5-sonnet) has sparked excitement at 123RF. This upcoming model promises even greater intelligence and efficiency, potentially allowing for further refinements in translation quality and cost-effectiveness.
-- **Broader AI integration** – Encouraged by the success in translation, 123RF is exploring additional use cases for generative AI within their operations. Potential areas include the following:  Enhanced image tagging and categorization. Content moderation of user-generated images. Personalized content recommendations for users.
+- **Broader AI integration** – Encouraged by the success in translation, 123RF is exploring additional use cases for generative AI within their operations. Potential areas include the following:
+    - Enhanced image tagging and categorization.
+    - Content moderation of user-generated images.
+    - Personalized content recommendations for users.
 - **Continuous learning loop** – The team is working on implementing a feedback mechanism where successful translations are automatically added to the vector database, creating a virtuous cycle of continuous improvement.
 - **Cross-lingual search enhancement** – Using the improved translations, 123RF is developing more sophisticated cross-lingual search capabilities, allowing users to find relevant content regardless of the language they search in.
 - **Prompt catalog** – They can explore the newly launched [Amazon Bedrock Prompt Management](https://aws.amazon.com/bedrock/prompt-management/) as a way to manage prompt templates and iterate on them effectively.
@@ -246,6 +272,6 @@ For businesses facing similar challenges in global content discovery, 123RF’s 
 
 ### About the Author
 
-![Fahim Surani picture](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2024/11/20/fahimsur-1.jpg)**Fahim Surani **is a Solutions Architect at Amazon Web Services who helps customers innovate in the cloud. With a focus in Machine Learning and Generative AI, he works with global digital native companies and financial services to architect scalable, secure, and cost-effective products and services on AWS. Prior to joining AWS, he was an architect, an AI engineer, a mobile games developer, and a software engineer. In his free time he likes to run and read science fiction.
+![Fahim Surani picture](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2024/11/20/fahimsur-1.jpg)**Fahim Surani** is a Solutions Architect at Amazon Web Services who helps customers innovate in the cloud. With a focus in Machine Learning and Generative AI, he works with global digital native companies and financial services to architect scalable, secure, and cost-effective products and services on AWS. Prior to joining AWS, he was an architect, an AI engineer, a mobile games developer, and a software engineer. In his free time he likes to run and read science fiction.
 
-![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2024/11/20/ML-15758-mark-roy.png)**Mark Roy **is a Principal Machine Learning Architect for AWS, helping customers design and build generative AI solutions. His focus since early 2023 has been leading solution architecture efforts for the launch of Amazon Bedrock, AWS’ flagship generative AI offering for builders. Mark’s work covers a wide range of use cases, with a primary interest in generative AI, agents, and scaling ML across the enterprise. He has helped companies in insurance, financial services, media and entertainment, healthcare, utilities, and manufacturing. Prior to joining AWS, Mark was an architect, developer, and technology leader for over 25 years, including 19 years in financial services. Mark holds six AWS certifications, including the ML Specialty Certification.
+![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2024/11/20/ML-15758-mark-roy.png)**Mark Roy** is a Principal Machine Learning Architect for AWS, helping customers design and build generative AI solutions. His focus since early 2023 has been leading solution architecture efforts for the launch of Amazon Bedrock, AWS’ flagship generative AI offering for builders. Mark’s work covers a wide range of use cases, with a primary interest in generative AI, agents, and scaling ML across the enterprise. He has helped companies in insurance, financial services, media and entertainment, healthcare, utilities, and manufacturing. Prior to joining AWS, Mark was an architect, developer, and technology leader for over 25 years, including 19 years in financial services. Mark holds six AWS certifications, including the ML Specialty Certification.

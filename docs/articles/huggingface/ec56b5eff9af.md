@@ -5,23 +5,12 @@ original_title: 180B Parameters, 32GB of RAM: Pushing MoE Inference to the Limit
 url: https://huggingface.co/blog/moe-expert-streaming
 date: 2026-11-18
 lang: zh
-captured: 2026-11-21
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 1026e923cce2
+body_sha: fb41c0f382c1
 ---
-
-# 180B 参数，32GB 内存：用 Transformers 把 MoE 推理逼到极限
-
-发布于 2026 年 11 月 18 日
-
-
-
-
-
-
-
 
 *把 MoE 专家直接从 SSD 流式读取，token 生成速度与 Strata 相差不到 6%。*
 
@@ -180,26 +169,3 @@ Transformers 没能击败 Strata。要追掉最后约 6%，得在栈上做更深
 感谢 Pedro、Lysandre 与 Arthur 的反馈，也感谢 Harry 帮忙测 vLLM。
 
 最后，感谢 Niko Veit 带来 [Strata](https://github.com/niko1221/strata)。Strata 树立了消费级硬件上专家流式推理的标杆，有这些数字可追，这项工作才走到这一步。
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-### 社区
-
-![](https://cdn-avatars.huggingface.co/v1/production/uploads/6afa05210b2b38354a566ca3/A-j9wYe8kZ1ZEgSrC7ZBv.png)
-
-jdjsjsj28828
-
-1 天前
-
-s7327-owner-blog-comment

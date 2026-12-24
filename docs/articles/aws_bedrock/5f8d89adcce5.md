@@ -1,15 +1,15 @@
 ---
 vendor: aws_bedrock
-title: How PayU built a secure enterprise AI assistant using Amazon Bedrock
+title: PayU 如何用 Amazon Bedrock 构建安全的企业级 AI 助手
 original_title: How PayU built a secure enterprise AI assistant using Amazon Bedrock
 url: https://aws.amazon.com/blogs/machine-learning/how-payu-built-a-secure-enterprise-ai-assistant-using-amazon-bedrock
 date: 2025-07-15
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 9a3fb749f1a1
+body_sha: 9d766130a858
 ---
 
 # PayU 如何用 Amazon Bedrock 构建安全的企业级 AI 助手
@@ -56,15 +56,15 @@ Amazon Bedrock 提供多种多样的 FM，我们已把它们集成到 Web UI 中
 
 该工作流包含以下步骤：
 
-- 我们在 Amazon S3 的数据湖仓中维护面向具体业务的数据集市（datamart），为其充实丰富的元数据，并以高度反规范化的形式呈现。这个内部称为 Luna 的数据湖仓使用 [Apache Spark](https://spark.apache.org/) 与 [Apache Hudi](https://hudi.apache.org/) 构建。数据集市对于在我们的系统中获得更高准确率与更优性能至关重要。这些数据以 [AWS Glue](https://aws.amazon.com/glue/) 表的形式暴露，充当 Hive Metastore，并可用 [Amazon Athena](https://aws.amazon.com/athena/) 查询，从而为我们的业务需求提供高效的访问与分析能力。
-- HR 政策文档存放在另一个 S3 桶中。使用 Amazon Bedrock Knowledge Bases，这些文档被向量化并存入 OpenSearch Service。
-- 员工可以依据自己的角色，通过 Open WebUI 界面访问 FM 与 agent。他们可以在下拉菜单中选择 FM 或 agent。当用户选择 FM 时，问题直接使用该模型的预训练知识来回答，不涉及 agent。若选择了 agent，则调用对应的 agent 来处理请求。
-- 为便于编排，会向 Amazon Bedrock agent 提供一段指令 prompt。该 agent 解读这一 prompt，并通过把具体动作委派给底层 LLM 来管理工作流。在此过程中，Amazon Bedrock agent 协调任务的执行，使每一步都根据收到的输入与为工作流定义的编排逻辑得到恰当处理。编排步骤可以从知识库中提取上下文，或调用某个动作组。会向 Amazon Bedrock agent 提供一段指令 prompt 来引导编排过程。该 agent 解读这一 prompt，并通过把具体任务分配给 LLM 来协调工作流。例如，在调用 text-to-SQL agent 的动作时，它被指示先检查语法，通过读取错误来修复查询，然后才执行最终查询。
-- 会向 Amazon Bedrock agent 提供一段指令 prompt，以引导编排过程。该 agent 解读这一 prompt，并通过把具体任务分配给 LLM 来协调工作流。
-- Amazon Bedrock agent 中动作组（action group）的主要功能，是针对用户的输入或请求组织并执行多个动作。这使 agent 能够执行一系列协同的步骤来有效满足用户需求，而不局限于单个动作。每个动作组都包含一个 schema，用于定义所需的格式与参数。该 schema 让 agent 能够通过提供所需的通信结构，与计算层（例如 [AWS Lambda](https://aws.amazon.com/lambda) 函数）进行准确交互。
-- Lambda 函数充当执行引擎，运行 SQL 查询并与 Athena 连接以处理数据。为实现安全高效的运行，正确配置资源策略与权限至关重要，这有助于维持无服务器计算环境的完整性。
-- Athena 是一项无服务器查询服务，它使用标准 SQL 分析 Amazon S3 中的数据，并由 AWS Glue 管理数据目录。AWS Glue 从 Amazon S3 读取数据、为 Athena 创建可查询的表，并把查询结果存回 Amazon S3。这一由 crawler 与 AWS Glue Data Catalog 支持的集成，简化了数据管理与分析。
-- 对于与 HR 政策及其他企业文档相关的问题，系统使用 Amazon Bedrock Knowledge Bases。这些知识库基于存放在 Amazon S3 中的 HR 政策文档构建，语义搜索能力由 OpenSearch Service 中的向量嵌入驱动。
+1. 我们在 Amazon S3 的数据湖仓中维护面向具体业务的数据集市（datamart），为其充实丰富的元数据，并以高度反规范化的形式呈现。这个内部称为 Luna 的数据湖仓使用 [Apache Spark](https://spark.apache.org/) 与 [Apache Hudi](https://hudi.apache.org/) 构建。数据集市对于在我们的系统中获得更高准确率与更优性能至关重要。这些数据以 [AWS Glue](https://aws.amazon.com/glue/) 表的形式暴露，充当 Hive Metastore，并可用 [Amazon Athena](https://aws.amazon.com/athena/) 查询，从而为我们的业务需求提供高效的访问与分析能力。
+2. HR 政策文档存放在另一个 S3 桶中。使用 Amazon Bedrock Knowledge Bases，这些文档被向量化并存入 OpenSearch Service。
+3. 员工可以依据自己的角色，通过 Open WebUI 界面访问 FM 与 agent。他们可以在下拉菜单中选择 FM 或 agent。当用户选择 FM 时，问题直接使用该模型的预训练知识来回答，不涉及 agent。若选择了 agent，则调用对应的 agent 来处理请求。
+4. 为便于编排，会向 Amazon Bedrock agent 提供一段指令 prompt。该 agent 解读这一 prompt，并通过把具体动作委派给底层 LLM 来管理工作流。在此过程中，Amazon Bedrock agent 协调任务的执行，使每一步都根据收到的输入与为工作流定义的编排逻辑得到恰当处理。编排步骤可以从知识库中提取上下文，或调用某个动作组。会向 Amazon Bedrock agent 提供一段指令 prompt 来引导编排过程。该 agent 解读这一 prompt，并通过把具体任务分配给 LLM 来协调工作流。例如，在调用 text-to-SQL agent 的动作时，它被指示先检查语法，通过读取错误来修复查询，然后才执行最终查询。
+5. 会向 Amazon Bedrock agent 提供一段指令 prompt，以引导编排过程。该 agent 解读这一 prompt，并通过把具体任务分配给 LLM 来协调工作流。
+6. Amazon Bedrock agent 中动作组（action group）的主要功能，是针对用户的输入或请求组织并执行多个动作。这使 agent 能够执行一系列协同的步骤来有效满足用户需求，而不局限于单个动作。每个动作组都包含一个 schema，用于定义所需的格式与参数。该 schema 让 agent 能够通过提供所需的通信结构，与计算层（例如 [AWS Lambda](https://aws.amazon.com/lambda) 函数）进行准确交互。
+7. Lambda 函数充当执行引擎，运行 SQL 查询并与 Athena 连接以处理数据。为实现安全高效的运行，正确配置资源策略与权限至关重要，这有助于维持无服务器计算环境的完整性。
+8. Athena 是一项无服务器查询服务，它使用标准 SQL 分析 Amazon S3 中的数据，并由 AWS Glue 管理数据目录。AWS Glue 从 Amazon S3 读取数据、为 Athena 创建可查询的表，并把查询结果存回 Amazon S3。这一由 crawler 与 AWS Glue Data Catalog 支持的集成，简化了数据管理与分析。
+9. 对于与 HR 政策及其他企业文档相关的问题，系统使用 Amazon Bedrock Knowledge Bases。这些知识库基于存放在 Amazon S3 中的 HR 政策文档构建，语义搜索能力由 OpenSearch Service 中的向量嵌入驱动。
 
 ## 对基础模型的私有访问
 

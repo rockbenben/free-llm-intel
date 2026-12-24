@@ -1,18 +1,18 @@
 ---
 vendor: aws_bedrock
-title: How Myriad Genetics achieved fast, accurate, and cost-efficient document processing using the AWS open-source Generative AI Intelligent Document Processing Accelerator
+title: Myriad Genetics 借助 AWS 开源生成式 AI 智能文档处理加速器实现高效准确的文档处理
 original_title: How Myriad Genetics achieved fast, accurate, and cost-efficient document processing using the AWS open-source Generative AI Intelligent Document Processing Accelerator
 url: https://aws.amazon.com/blogs/machine-learning/how-myriad-genetics-achieved-fast-accurate-and-cost-efficient-document-processing-using-the-aws-open-source-generative-ai-intelligent-document-processing-accelerator
 date: 2025-11-26
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 7dccb82ffcb4
+body_sha: 8e3eb23c4e5e
 ---
 
-# Myriad Genetics 如何借助 AWS 开源生成式 AI 智能文档处理加速器实现快速、准确且高性价比的文档处理
+# Myriad Genetics 借助 AWS 开源生成式 AI 智能文档处理加速器实现高效准确的文档处理
 
 *本文与 Myriad Genetics 的 Martyna Shallenberg 和 Brode Mccrady 共同撰写。*
 
@@ -69,12 +69,12 @@ Myriad 需要一个能够实现以下目标的解决方案：
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/11/26/ML-19156-2.jpeg)
 
-- **文档摄取**：收到的订单事件触发从源文档管理系统检索文档，并对先前处理过的文档做缓存优化。
-- **并发管理**：[DynamoDB](https://aws.amazon.com/dynamodb/) 跟踪并发的 [AWS Step Function](https://aws.amazon.com/step-functions/) 作业，而 [Amazon Simple Queue Service（SQS）](https://aws.amazon.com/sqs/) 会把超出并发限制的文件排队等待文档处理。
-- **文本提取：** Amazon Textract 从规范化后的文档中提取文本、版面信息、表格和表单。
-- **分类**：配置好的 LLM 依据配置文件中提供的定制文档分类 prompt 分析提取出的内容，并把文档归入合适的类别。
-- **关键** **信息提取**：配置好的 LLM 使用配置文件中提供的提取 prompt 提取医疗信息。
-- **结构化输出**：pipeline 把结果格式化为结构化形式，并通过 RESTful 操作传递给 Myriad 的授权系统。
+1. **文档摄取**：收到的订单事件触发从源文档管理系统检索文档，并对先前处理过的文档做缓存优化。
+2. **并发管理**：[DynamoDB](https://aws.amazon.com/dynamodb/) 跟踪并发的 [AWS Step Function](https://aws.amazon.com/step-functions/) 作业，而 [Amazon Simple Queue Service（SQS）](https://aws.amazon.com/sqs/) 会把超出并发限制的文件排队等待文档处理。
+3. **文本提取：** Amazon Textract 从规范化后的文档中提取文本、版面信息、表格和表单。
+4. **分类**：配置好的 LLM 依据配置文件中提供的定制文档分类 prompt 分析提取出的内容，并把文档归入合适的类别。
+5. **关键** **信息提取**：配置好的 LLM 使用配置文件中提供的提取 prompt 提取医疗信息。
+6. **结构化输出**：pipeline 把结果格式化为结构化形式，并通过 RESTful 操作传递给 Myriad 的授权系统。
 
 ## 使用生成式 AI 进行文档分类
 
@@ -138,8 +138,7 @@ Analyze the checkbox marks in this form:
 
 通过我们的新方案，我们交付了可量化的改进，达到了项目初期设定的业务目标：
 
-**文档分类性能：
-**
+**文档分类性能：**
 
 - **我们把准确率从 94% 提升到 98%**，靠的是针对 Amazon Nova Pro 的 prompt 优化技巧，包括 AI 驱动的 prompt 工程、基于文档格式的分类策略和负向 prompt。
 - **我们把分类成本降低了 77%（从每页 3.1 美分降到 0.7 美分）**，靠的是从 Amazon Comprehend 迁移到使用优化 prompt 的 Amazon Nova Pro。

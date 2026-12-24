@@ -3,7 +3,7 @@
   <channel>
     <title>小米 MiMo · 官方动态</title>
     <link>https://github.com/rockbenben/free-llm-intel</link>
-    <description>小米 MiMo 官方博客 / 更新日志归档（最近 50 条，共 47 篇，标题汉化），由 free-llm-intel 定时巡检官方页面生成。</description>
+    <description>小米 MiMo 官方博客 / 更新日志归档（最近 50 条，共 50 篇，标题汉化），由 free-llm-intel 定时巡检官方页面生成。</description>
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-xiaomi_mimo.xml" rel="self" type="application/rss+xml"/>
@@ -505,6 +505,96 @@
 <p><a href="https://mimo.mi.com/docs/zh-CN/updates/model#2026-03-18-mimo-v2-tts-发布">官方更新记录</a></p>]]></content:encoded>
     </item>
     <item>
+      <title>Xiaomi MiMo-V2-Pro 发布：面向 Agent 时代的旗舰基座</title>
+      <link>https://mimo.mi.com/docs/zh-CN/news/previous-news/v2-pro-release</link>
+      <guid isPermaLink="true">https://mimo.mi.com/docs/zh-CN/news/previous-news/v2-pro-release</guid>
+      <pubDate>Wed, 18 Mar 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=xiaomi_mimo/37d111a6a05b&amp;lang=zh">中文</a></p>
+<p>今天，我们发布小米面向 Agent 时代的旗舰基座模型 Xiaomi mimo-v2-pro。</p>
+<p>Xiaomi mimo-v2-pro 专为现实世界中高强度的 Agent 工作场景而打造。它拥有超过 <strong>1T</strong> 的总参数量（<strong>42B</strong> 激活参数），采用创新的混合注意力架构，并支持 <strong>1M</strong> 超长上下文长度。在强大的模型基座上，我们在更为广泛的 Agent 场景中持续 Scaling 算力，进一步拓展了智能的动作空间，实现了从 Coding 到 Claw 的重要泛化。</p>
+<p>在全球权威大模型综合智能排行榜 Artificial Analysis 上，mimo-v2-pro 位列全球第八，国内第二。</p>
+<p><img src="https://aistudio-cdn.xiaomimimo.com/xiaomimimo-static/mimo-docs-figures/display/LTeVbc1a5oXPblxRnSRcoKFQnIg.png" alt="图片"></p>
+<p>在 OpenClaw、Claude Code 等智能体框架中，mimo-v2-pro 展现出了优秀的端到端任务完成能力，能够在无人工干预的条件下完成复杂工作流编排、长程规划与精准工具调用，并持续可靠地交付最终结果。整体使用体感已超越 Claude Sonnet 4.6，逼近 Opus 4.6，但模型 API 定价仅为其 1/5，降低了前沿智能的使用门槛。</p>
+<h2>基座能力的全面跃升</h2>
+<p>通过 Scaling 参数和算力，mimo-v2-pro 拥有了更大、更强的模型基座。</p>
+<ul><li><strong>万亿参数，高效架构</strong>：总参数量突破 1T（激活参数 42B），较前代 mimo-v2-flash 扩大约 3 倍。沿用前代 mimo-v2-flash 的创新 Hybrid Attention 机制，混合比例从 5:1 进一步提升至 7:1，在参数量大幅增长的同时依然维持了较高推理效率，并支持 1M 超长上下文。轻量 MTP (Multi Token Prediction) 层实现了高效的生成速度。</li><li><strong>从 Chat 到 Agent</strong>：通过后训练阶段在更广泛的 Agent 任务场景进行 Scaling，模型能力已不再局限于“回答问题”或是“生成精美 Demo”，而是“完成任务”。我们致力于将其深度集成至生产力场景，使其成为驱动系统运转的“大脑”，持续交付具有真实世界影响力的结果。</li><li><strong>超越榜单的实际体验</strong>：在各个衡量模型重要能力的基准测评中，mimo-v2-pro 均表现优异，Coding Agent、通用 Agent 和 Tool Use 与 Claude 4.5 Sonnet、GPT5.2、Gemini 3.0 Pro 处于同一梯队，展现了其领先的智能水平。我们坚持以“实际体感”为导向进行训练优化，始终关注模型在应用场景中的落地表现。</li></ul>
+<p><img src="https://aistudio-cdn.xiaomimimo.com/xiaomimimo-static/mimo-docs-figures/display/VIxabskNvoV3jfxa66VcFwjMn2g.png" alt="图片"></p>
+<h2>为 Agent 而生的旗舰模型</h2>
+<p>mimo-v2-pro 专为 Agent 场景深度优化。</p>
+<h3>OpenClaw 的原生大脑</h3>
+<p>OpenClaw 是近期开源社区备受瞩目的通用智能体框架。作为驱动此类框架的核心，底层模型的能力上限直接决定了系统的业务表现。mimo-v2-pro 针对复杂多样的 Agent Scaffold 进行 SFT &amp; RL，具备更强的工具调用与多步推理能力。</p>
+<p>在 OpenClaw 标准评测榜单 PinchBench、ClawEval 上，mimo-v2-pro 效果处于全球顶尖。同时，凭借 1M 的超长上下文窗口，mimo-v2-pro 能够从容支撑高强度的真实 Claw 复杂应用流。下图中的 Hunter Alpha 为 mimo-v2-pro 的早期匿名版本。</p>
+<p><img src="https://aistudio-cdn.xiaomimimo.com/xiaomimimo-static/mimo-docs-figures/display/Ur05b3oh0ouWk8xO4YWckqdqngI.png" alt="图片"></p>
+<h3>Coding 能力持续进化</h3>
+<p>不止于 Vibe Coding，mimo-v2-pro 能够参与更严肃的代码工程构建。</p>
+<p>在小米内部工程师的深度评测中，mimo-v2-pro 体感已接近 Claude Opus 4.6，并展现出高阶的代码智能：拥有更出色的系统设计与任务规划能力、更优雅的代码风格，以及更高效直接的问题解决路径。</p>
+<p>在 Hunter Alpha 测试阶段，调用量前几的 APP 多为编程专用工具，这印证了 mimo-v2-pro 在真实研发场景下的高可用性与高可靠性。</p>
+<p><img src="https://aistudio-cdn.xiaomimimo.com/xiaomimimo-static/mimo-docs-figures/display/PqCRbQ37Po6CRmxhdQ5cfGFvn4Y.png" alt="图片"></p>
+<h2>百万上下文，开放 API</h2>
+<p>mimo-v2-pro 模型现已正式开放 API 服务，支持 1M 上下文长度，并根据使用量分段计价：</p>
+<ul><li>256K 以内：输入 $1 / 百万 tokens，输出 $3 / 百万 tokens</li><li>256K ~ 1M：输入 $2 / 百万 tokens，输出 $6 / 百万 tokens</li></ul>
+<p>访问 <a href="https://mimo.mi.com/platform/console">https://mimo.mi.com/platform/console</a> 即刻接入 API。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Xiaomi MiMo-V2-Omni 发布：看得清，听得懂，能动手的全模态 Agent 基座</title>
+      <link>https://mimo.mi.com/docs/zh-CN/news/previous-news/v2-omni-release</link>
+      <guid isPermaLink="true">https://mimo.mi.com/docs/zh-CN/news/previous-news/v2-omni-release</guid>
+      <pubDate>Wed, 18 Mar 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=xiaomi_mimo/0a54b945bd0c&amp;lang=zh">中文</a></p>
+<p>今天，我们发布小米面向 Agent 时代的全模态基座模型 Xiaomi mimo-v2-omni。</p>
+<p>mimo-v2-omni 专为现实世界中复杂的多模态交互与执行场景而生。我们从底层构建了融合文本、视觉、语音的全模态基座，并以统一架构将“感知”与“行动”深度绑定。这不仅打破了传统模型“重理解、轻执行”的局限，更让模型原生具备了多模态感知、工具调用、函数执行及 GUI 操作能力。mimo-v2-omni 可无缝接入各大智能体框架，实现了从理解到操控的跨越，大幅降低了全模态 Agent 的落地门槛。</p>
+<h2>感知能力：图像、视频、音频，全面对标前沿</h2>
+<p>行动的前提是准确的感知。我们在所有感知模态上对比了 mimo-v2-omni 与国际领先模型，验证作为智能体的感知能力基础是否牢固。</p>
+<p><strong>视觉理解</strong>方面，mimo-v2-omni 展现出强大的多学科视觉推理与复杂图表分析能力，超越 Claude Opus 4.6，逼近 Gemini 3 等顶尖闭源模型水平。</p>
+<p><strong>音频理解</strong>方面，支持从环境声分类、多说话人分离、音频-视觉联合推理，到超过 10 小时连续长音频的深度理解。综合表现超越 Gemini 3 Pro，是当前最强的音频理解基座模型之一。</p>
+<p><strong>视频理解</strong>方面，支持原生音视频联合输入，实现真正的多模态视频理解。通过创新的视频预训练，模型具备强大的情境感知与未来推理能力。</p>
+<p>而当多种模态同时输入时，统一架构的优势进一步放大：<strong>跨模态信号相互增强，而非相互竞争。</strong></p>
+<h2>智能体能力：从理解到完成任务</h2>
+<p>感知是基础，行动是目标。</p>
+<p>一个真正的智能体模型，能够跨越多个模态观察复杂环境、制定计划并执行、在出错时自主恢复，最终端到端地交付结果。</p>
+<h3>全模态智能体任务</h3>
+<p>在与真实数字环境交互的评测基准上，mimo-v2-omni 表现优异，比肩 Gemini 3 Pro。前沿的感知能力与原生训练的行动能力形成了复合优势：<strong>感知越准确，行动越有效</strong>。</p>
+<p><img src="https://aistudio-cdn.xiaomimimo.com/xiaomimimo-static/mimo-docs-figures/display/YVvebOfYmoPSI1xeIYzc43Tknhb.png" alt="图片"></p>
+<p>与此同时，mimo-v2-omni 在纯文本智能体任务上也保持了高度的竞争力。</p>
+<p><img src="https://aistudio-cdn.xiaomimimo.com/xiaomimimo-static/mimo-docs-figures/display/JvUSbBp0SoCeifx3d40cYG4inud.png" alt="图片"></p>
+<h2>能力展示</h2>
+<h3>💻 Browser Use场景</h3>
+<p>Browser Use 是衡量模型 Agentic 能力的试金石：真实世界交互、网页环境动态变化、交互方式异构、且存在主动的对抗机制。感知、决策、行动的闭环在开放环境中持续运转直至任务完成——同样的能力迁移到智能终端、机器人等场景，就是通用智能体的雏形。</p>
+<ul><li><strong>替你逛街砍价下单</strong> 我们测试了一个端到端购物任务。模型操控浏览器，先在小红书浏览十余篇帖子完成信息搜集与购买建议，再跨平台切到京东多店比价，接着转接人工客服用自然语言砍价，与客服实时交互，最终完成加购下单。模型自主应对了非标准 DOM 结构、多页签上下文管理、以及平台反自动化检测后的流程恢复。</li><li><strong>TikTok 视频创作发布</strong> 我们测试了一个端到端视频发布任务。模型自主设计四组画面并现场合成全部音效，零外部素材依赖；渲染时遇到中文字体报错，自动修复后继续执行；再操控浏览器打开 TikTok 上传页面，分析非标准输入控件完成文案填写，点击发布后继续点赞、评论，回查确认审核通过、视频公开上线。</li></ul>
+<h3>🗒️ 智能办公场景</h3>
+<p>通过自然对话，mimo-v2-omni 能够直接生成高质量的 Word、结构化 Excel、排版规范的 PDF 与完整的 PPT。这些生成的文档不再是需要大幅修改的草稿，而是贴合实际需求的高质量“准终稿”。</p>
+<ul><li><strong>2026高考志愿智能填报</strong> 我们测试了高考志愿填报任务。模型可以自主发起网络搜索，获取原始信息，调用 skill 处理文件，并输出一份包含详细志愿建议和分级的 Excel 表格文件。</li></ul>
+<h2>开放 API</h2>
+<p>mimo-v2-omni 模型现已正式开放 API 服务，支持 256K 上下文长度：</p>
+<ul><li>输入 $0.4 / 百万 tokens；</li><li>输出 $2 / 百万 tokens。</li></ul>
+<p>访问 <a href="https://mimo.mi.com/platform/console">https://mimo.mi.com/platform/console</a> 即刻接入API。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Xiaomi MiMo-V2-TTS 发布：能说会唱的语音合成大模型</title>
+      <link>https://mimo.mi.com/docs/zh-CN/news/previous-news/v2-tts-release</link>
+      <guid isPermaLink="true">https://mimo.mi.com/docs/zh-CN/news/previous-news/v2-tts-release</guid>
+      <pubDate>Wed, 18 Mar 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=xiaomi_mimo/0e2f800aa708&amp;lang=zh">中文</a></p>
+<p>Xiaomi mimo-v2-tts 是小米自主研发的语音合成大模型。它基于自研 Audio Tokenizer 和多码本语音-文本联合建模架构，经过上亿小时语音数据的大规模预训练与多维度强化学习，实现了高度可控的多粒度语音风格控制。mimo-v2-tts 支持从整体风格定调到局部情绪表达的精准调节，能在同一句话内完成语气转折和情感递变；真实还原人类说话的自然韵律；在唱歌时，也能准确表达音高和节奏，自然且富有表现力。</p>
+<p>mimo-v2-tts 模型现已可通过 Xiaomi MiMo API 开放平台 (<a href="https://mimo.mi.com/platform/console">https://mimo.mi.com/platform/console</a>) 访问，<strong>限时免费</strong>。</p>
+<h2>文本风格控制</h2>
+<h3>灵活自定义文本控制风格</h3>
+<p>mimo-v2-tts 支持<strong>任意自然语言风格描述</strong>，不局限于预设关键词，模型能理解并执行任意描述性表达。</p>
+<ul><li>情感控制：开心、悲伤、生气、温柔、兴奋、平静……</li><li>方言支持：东北话、四川话、河南话、粤语、台湾腔……</li><li>角色扮演：孙悟空、林黛玉、钢铁侠……</li><li>自由组合短语 — 真正的自然语言控制：&quot;撒娇 夹子音&quot;、&quot;慵懒 刚睡醒 有点沙哑&quot;、&quot;深情款款 语速慢&quot;、&quot;慷慨激昂&quot;</li></ul>
+<h3>细粒度声音事件控制</h3>
+<p>mimo-v2-tts 能够在语音中自然地插入和控制各种副语言声音事件，让生成的语音更加真实、生动。</p>
+<p>支持的声音事件：笑声、咳嗽、停顿、思考犹豫、叹气等。</p>
+<h2>深度文本理解</h2>
+<p>模型能够智能识别文本中的格式信号，将其转化为对应的语音表达，比如语气标点等，无需额外标注。</p>
+<p>格式感知 → 语音表达：</p>
+<ul><li>全大写文本（如 &quot;THIS IS IMPORTANT&quot;）→ 自动加重语气强调；</li><li>连续重复（如 &quot;不不不不不&quot;）→ 自动映射为对应的语音节奏和情感。</li></ul>
+<p>模型在预训练阶段学习了大量文本-语音对齐数据，能够自动将书面格式信号转化为自然的语音表达。</p>
+<h2>超越语音：方言·角色·歌声</h2>
+<p>mimo-v2-tts 不止于标准语音生成，还具备丰富的多元表达能力：支持多种方言的自然发音，可进行角色扮演式的风格化演绎，更能实现高质量的歌声合成——让同一个模型既能说、能演、也能唱。</p>
+<h2>开放 API</h2>
+<p>mimo-v2-tts 模型现已正式开放 API 服务，访问 <a href="https://mimo.mi.com/platform/console">https://mimo.mi.com/platform/console</a> 即刻接入 API，限时免费。</p>]]></content:encoded>
+    </item>
+    <item>
       <title>2026-3-3 mimo-v2-flash 更新</title>
       <link>https://mimo.mi.com/docs/zh-CN/updates/feature/platform#2026-3-3-mimo-v2-flash-%E6%9B%B4%E6%96%B0</link>
       <guid isPermaLink="true">https://mimo.mi.com/docs/zh-CN/updates/feature/platform#2026-3-3-mimo-v2-flash-%E6%9B%B4%E6%96%B0</guid>
@@ -513,6 +603,20 @@
 <p><strong>模型插件能力</strong></p>
 <ul><li>mimo-v2-flash 支持使用联网搜索工具，获取实时的公开网络信息</li></ul>
 <p><a href="https://mimo.mi.com/docs/zh-CN/updates/feature/platform#2026-3-3-mimo-v2-flash-更新">官方更新记录</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>MiMo-V2-Flash 更新日志 2026/03/03</title>
+      <link>https://mimo.mi.com/docs/zh-CN/news/previous-news/news20260303</link>
+      <guid isPermaLink="true">https://mimo.mi.com/docs/zh-CN/news/previous-news/news20260303</guid>
+      <pubDate>Tue, 03 Mar 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=xiaomi_mimo/a8e19b1fc2e9&amp;lang=zh">中文</a></p>
+<p>mimo-v2-flash 支持联网搜索，可获取实时公开信息（如新闻、商品、天气等）。</p>
+<p><strong>核心能力</strong></p>
+<ul><li><strong>联网搜索方式灵活</strong>：支持强制搜索和意图识别两种方式，开通意图识别后，将自主判断是否进行联网搜索，无需手动触发。</li><li><strong>提前返回搜索来源</strong>：流式响应中，首包会返回所有搜索来源。</li><li><strong>多工具混合调用</strong>：可与自定义 Function、工具协同使用，模型会自动判断调用优先级与必要性。</li><li><strong>响应模式灵活</strong>：支持流式和非流式两种响应，两种方式都将返回搜索、总结内容。</li></ul>
+<p><strong>适用场景</strong></p>
+<ul><li><strong>实时新闻资讯整合</strong></li><li>场景：用户询问“今天有哪些关于国产大模型的重要新闻？”</li><li>能力：模型自动生成“国产大模型 最新动态 2026-03-01”等关键词进行搜索，并总结搜索结果回复用户，同时附上新闻来源链接。</li><li><strong>商品信息查询与比价</strong></li><li>场景：用户询问“某品牌最新款手机的价格和用户评价怎么样？”</li><li>能力：模型搜索获取多个电商平台的价格和评测信息，整理成简洁的摘要，帮助用户快速决策。</li><li><strong>即时天气与出行信息</strong></li><li>场景：用户询问“明天上海的天气适合出门吗？”</li><li>能力：模型搜索获取上海的天气预报，并结合常识给出出行建议，如“明日上海有雨，气温10-15℃，建议携带雨具，注意保暖”。</li></ul>
+<p><strong>使用说明与建议</strong></p>
+<ol><li><strong>开启联网搜索</strong>：在使用前，先开通 <a href="https://mimo.mi.com/platform/console/plugin">联网服务插件</a>。详细参数及调用说明参见 <a href="https://mimo.mi.com/docs/api/chat/openai-api-post">OpenAI API</a>。</li><li><strong>费用</strong>：联网搜索功能会产生一定的Token 用于生成搜索词、处理搜索结果，同时我们将按联网工具调用次数收取一定的费用。详细说明见 <a href="https://mimo.mi.com/docs/quick-start/usage-guide/text-generation/tool-calling/web-search">联网搜索</a>。</li></ol>]]></content:encoded>
     </item>
     <item>
       <title>2026-02-10 企业实名认证及对公支付功能上线</title>
@@ -546,6 +650,27 @@
       <pubDate>Mon, 26 Jan 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
+      <title>Xiaomi MiMo API 开放平台计费即将启动</title>
+      <link>https://mimo.mi.com/docs/zh-CN/news/previous-news/billing</link>
+      <guid isPermaLink="true">https://mimo.mi.com/docs/zh-CN/news/previous-news/billing</guid>
+      <pubDate>Fri, 23 Jan 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=xiaomi_mimo/a0fe7f072585&amp;lang=zh">中文</a></p>
+<p>尊敬的各位开发者：</p>
+<p>感谢您对 Xiaomi MiMo API 开放平台的关注和支持，我们在此通知：平台将于 <strong>2026.1.26 16:00（北京时间）</strong> 启动计费，在此之前 API 调用继续免费开放，暂不消耗已充值金额或赠送的免费额度，<strong>计费开始后余额不足的账号将无法使用 API。</strong> 为保障您服务的连续性，建议提前完成账户充值，避免计费系统上线后，因账户余额不足导致服务中断。</p>
+<h3>mimo-v2-flash API 定价</h3>
+<ul><li>国内：输入 ¥0.7 / 1M tokens，输入（命中缓存）¥0.07 / 1M tokens，输出 ¥2.1 / 1M tokens</li><li>海外：输入 $0.1 / 1M tokens，输入（命中缓存）$0.01 / 1M tokens，输出 $0.3 / 1M tokens</li></ul>
+<h3>专属福利已送达</h3>
+<p>为感谢您的支持，我们已为所有新老用户准备了专属免费额度，您可登录后前往 <a href="https://mimo.mi.com/platform/console/balance">账户余额</a> 页面查收。</p>
+<h3>充值规则</h3>
+<ul><li>实名认证：中国大陆用户充值前需完成个人实名认证，企业认证功能暂未上线，敬请期待。</li><li>充值：您可前往 <a href="https://mimo.mi.com/platform/console/balance">账户余额</a> 页面进行充值，中国大陆用户可选用<strong>小米支付、支付宝、微信支付</strong>三种充值渠道，其他用户可选用 <strong>Apple Pay、Google Pay、信用卡/借记卡</strong> 等完成充值。</li><li>查看余额：充值金额一般实时到账，您可在 <a href="https://mimo.mi.com/platform/console/recharge">充值明细</a> 页面查询充值订单及赠送金额，在 <a href="https://mimo.mi.com/platform/console/balance">账户余额</a> 页面查看当前余额。计费系统上线后，调用模型服务，将优先消费赠送金额，再消费充值余额。</li><li>开具发票：中国大陆用户访问 <a href="https://mimo.mi.com/platform/console/invoice">开具发票</a> 页面，选择已充值成功的订单，申请开具电子发票。其他用户访问 <a href="https://mimo.mi.com/platform/console/recharge">充值明细</a> 页面，下载订单收据。</li><li>更多内容详见 <a href="https://mimo.mi.com/docs/quick-start/faq/account?target=%E4%BB%98%E8%B4%B9%E9%97%AE%E9%A2%98">常见问题</a> 。</li></ul>
+<h3>联系我们</h3>
+<p>如需任何协助或商务咨询，欢迎随时与我们联系。</p>
+<ul><li>邮件发送至 <a href="mailto:support-mimo@xiaomi.com">support-mimo@xiaomi.com</a></li><li>扫描左下角二维码加入开发者交流群</li><li>填写 <a href="https://mimo.mi.com/platform/contact">联系我们</a> 问卷反馈</li></ul>
+<p>我们将持续优化产品与服务，为您提供更优质的 AI 能力。再次感谢您的理解与信任！</p>
+<p><strong>—— Xiaomi MiMo API 开放平台团队</strong></p>
+<p><strong>2026 年 1 月 23 日</strong></p>]]></content:encoded>
+    </item>
+    <item>
       <title>2026-01-20 充值功能上线</title>
       <link>https://mimo.mi.com/docs/zh-CN/updates/feature/platform#2026-01-20-%E5%85%85%E5%80%BC%E5%8A%9F%E8%83%BD%E4%B8%8A%E7%BA%BF</link>
       <guid isPermaLink="true">https://mimo.mi.com/docs/zh-CN/updates/feature/platform#2026-01-20-%E5%85%85%E5%80%BC%E5%8A%9F%E8%83%BD%E4%B8%8A%E7%BA%BF</guid>
@@ -558,13 +683,39 @@
 <p><a href="https://mimo.mi.com/docs/zh-CN/updates/feature/platform#2026-01-20-充值功能上线">官方更新记录</a></p>]]></content:encoded>
     </item>
     <item>
+      <title>Xiaomi MiMo API 开放平台充值功能开放通知</title>
+      <link>https://mimo.mi.com/docs/zh-CN/news/previous-news/recharge</link>
+      <guid isPermaLink="true">https://mimo.mi.com/docs/zh-CN/news/previous-news/recharge</guid>
+      <pubDate>Tue, 20 Jan 2026 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=xiaomi_mimo/f53f2e4ca717&amp;lang=zh">中文</a></p>
+<p>尊敬的各位开发者：</p>
+<p>感谢您对 Xiaomi MiMo API 开放平台的一贯支持，我们很高兴地宣布，平台充值功能于 <strong>2026.1.20</strong> 正式开放。为保障您服务的连续性，建议提前完成账户充值，避免计费系统上线后，因账户余额不足导致服务中断。</p>
+<h3>mimo-v2-flash API 定价</h3>
+<ul><li>国内：输入 ¥0.7 / 1M tokens，输入（命中缓存）¥0.07 / 1M tokens，输出 ¥2.1 / 1M tokens</li><li>海外：输入 $0.1 / 1M tokens，输入（命中缓存）$0.01 / 1M tokens，输出 $0.3 / 1M tokens</li></ul>
+<h3>专属福利已送达</h3>
+<p>为感谢您的支持，我们已为所有新老用户准备了专属免费额度，您可登录后前往 <a href="https://mimo.mi.com/platform/console/balance">账户余额</a> 页面查收。</p>
+<h3>关于计费系统</h3>
+<p>计费系统将于近期正式上线，具体时间请以官方公告为准。在此之前，API 调用将继续免费开放，暂不消耗已充值金额或赠送的免费额度。</p>
+<h3>充值规则</h3>
+<ul><li>实名认证：中国大陆用户充值前需完成个人实名认证，企业认证功能暂未上线，敬请期待。</li><li>充值：您可前往 <a href="https://mimo.mi.com/platform/console/balance">账户余额</a> 页面进行充值，中国大陆用户可选用<strong>小米支付、支付宝、微信支付</strong>三种充值渠道，其他用户可选用 <strong>Apple Pay、Google Pay、信用卡/借记卡</strong> 等完成充值。</li><li>查看余额：充值金额一般实时到账，您可在 <a href="https://mimo.mi.com/platform/console/recharge">充值明细</a> 页面查询充值订单及赠送金额，在 <a href="https://mimo.mi.com/platform/console/balance">账户余额</a> 页面查看当前余额。计费系统上线后，调用模型服务，将优先消费赠送金额，再消费充值余额。</li><li>开具发票：中国大陆用户访问 <a href="https://mimo.mi.com/platform/console/invoice">开具发票</a> 页面，选择已充值成功的订单，申请开具电子发票。其他用户访问 <a href="https://mimo.mi.com/platform/console/recharge">充值明细</a> 页面，下载订单收据。</li><li>更多内容详见 <a href="https://mimo.mi.com/docs/quick-start/faq/account?target=%E4%BB%98%E8%B4%B9%E9%97%AE%E9%A2%98">常见问题</a> 。</li></ul>
+<h3>联系我们</h3>
+<p>如需任何协助或商务咨询，欢迎随时与我们联系。</p>
+<ul><li>邮件发送至 <a href="mailto:support-mimo@xiaomi.com">support-mimo@xiaomi.com</a></li><li>扫描左下角二维码加入开发者交流群</li><li>填写 <a href="https://mimo.mi.com/platform/contact">联系我们</a> 问卷反馈</li></ul>
+<p>我们将持续优化产品与服务，为您提供更优质的 AI 能力。再次感谢您的理解与信任！</p>
+<p><strong>—— Xiaomi MiMo API 开放平台团队</strong></p>
+<p><strong>2026 年 1 月 20 日</strong></p>]]></content:encoded>
+    </item>
+    <item>
       <title>2026-01-12 mimo-v2-flash 更新</title>
       <link>https://mimo.mi.com/docs/zh-CN/updates/model#2026-01-12-mimo-v2-flash-%E6%9B%B4%E6%96%B0</link>
       <guid isPermaLink="true">https://mimo.mi.com/docs/zh-CN/updates/model#2026-01-12-mimo-v2-flash-%E6%9B%B4%E6%96%B0</guid>
       <pubDate>Mon, 12 Jan 2026 00:00:00 +0000</pubDate>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=xiaomi_mimo/3886a1bef331&amp;lang=zh">中文</a></p>
-<ul><li><strong>通用能力增强：</strong> 提升了模型通用任务下的处理能力。</li><li><strong>Thinking 模式代码能力升级：</strong> 针对编程场景，强化了 Thinking 模式下的代码生成质量。</li><li><strong>Claude Code 深度适配：</strong> 全面支持在 Claude Code 中使用 Thinking 模式。</li><li>最佳实践：建议将 Thinking 设为默认模式，以获得更稳定、更卓越的代码生成体验。</li><li><strong>其他Code Agent体验优化：</strong> 同步提升了 Kilo、Cline、Roo 等代码辅助工具（Code Scaffolds）的交互体验与生成效果。</li><li><strong>稳定性与指令遵循提升：</strong> 增强了模型的输出稳定性，大幅提高了对特定输出格式的遵循能力。</li></ul>
+<ol><li><strong>通用能力增强：</strong> 提升了模型通用任务下的处理能力。</li><li><strong>Thinking 模式代码能力升级：</strong> 针对编程场景，强化了 Thinking 模式下的代码生成质量。</li><li><strong>Claude Code 深度适配：</strong> 全面支持在 Claude Code 中使用 Thinking 模式。</li></ol>
+<ul><li>最佳实践：建议将 Thinking 设为默认模式，以获得更稳定、更卓越的代码生成体验。</li></ul>
+<ol start="4"><li><strong>其他Code Agent体验优化：</strong> 同步提升了 Kilo、Cline、Roo 等代码辅助工具（Code Scaffolds）的交互体验与生成效果。</li><li><strong>稳定性与指令遵循提升：</strong> 增强了模型的输出稳定性，大幅提高了对特定输出格式的遵循能力。</li></ol>
 <table><thead><tr><th></th><th><strong>mimo-v2-flash-0112</strong></th><th><strong>mimo-v2-flash</strong></th></tr></thead><tbody><tr><td><strong>SWE-Bench Verified</strong>  <strong>Non-Thinking</strong></td><td><strong>73.3</strong></td><td>73.4</td></tr><tr><td><strong>SWE-Bench Verified Thinking</strong></td><td><strong>74.2</strong></td><td>-</td></tr><tr><td><strong>Arena-Hard(Hard Prompt)</strong>  <strong>Non-Thinking</strong></td><td><strong>52.7</strong></td><td>46.0</td></tr><tr><td><strong>Arena-Hard(Creative Writing)</strong>  <strong>Non-Thinking</strong></td><td><strong>86.0</strong></td><td>78.3</td></tr><tr><td><strong>Arena-Hard(Hard Prompt)</strong>  <strong>Thinking</strong></td><td><strong>58.3</strong></td><td>54.1</td></tr><tr><td><strong>Arena-Hard(Creative Writing)</strong>  <strong>Thinking</strong></td><td><strong>90.4</strong></td><td>86.2</td></tr></tbody></table>
+<blockquote>注：模型调用方式和模型名称不变</blockquote>
 <p><a href="https://mimo.mi.com/docs/zh-CN/updates/model#2026-01-12-mimo-v2-flash-更新">官方更新记录</a></p>]]></content:encoded>
     </item>
     <item>
@@ -591,6 +742,28 @@
 <p><strong>一站式开发者文档中心</strong></p>
 <ul><li>提供平台快速上手指南、模型 API 文档与集成扩展方法</li><li>包含模型介绍、调试示例与常见问题排查方案</li></ul>
 <p><a href="https://mimo.mi.com/docs/zh-CN/updates/feature/platform#2025-12-16-xiaomi-mimo-api-开放平台发布">官方更新记录</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>MiMo-V2-Flash: 高效推理、代码与 Agent 基座模型</title>
+      <link>https://mimo.mi.com/docs/zh-CN/news/previous-news/news20251216</link>
+      <guid isPermaLink="true">https://mimo.mi.com/docs/zh-CN/news/previous-news/news20251216</guid>
+      <pubDate>Tue, 16 Dec 2025 00:00:00 +0000</pubDate>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=xiaomi_mimo/961a47c8148e&amp;lang=zh">中文</a></p>
+<p>mimo-v2-flash 正式开源！这是一个专为极致推理效率自研的总参数 309B（激活 15B）的 MoE 模型，通过 Hybrid 注意力架构创新及多层 MTP 推理加速，在多个 Agent 测评基准上保持进入<strong>全球开源模型 Top 2</strong>；代码能力超过所有开源模型，比肩标杆闭源模型 Claude 4.5 Sonnet，但推理成本仅为其 <strong>2.5%</strong> ，生成速度提升 <strong>2 倍</strong>，成功将大模型推理效率推向极致。</p>
+<p><img src="https://aistudio-cdn.xiaomimimo.com/xiaomimimo-static/mimo-docs-figures/display/TKo5bjhEuo7xy8xfyzhcvPWznQc.png" alt="图片"></p>
+<p>秉持开放精神，模型权重和推理代码均采用 MIT 协议全面开源。<strong>API 限时免费</strong>。</p>
+<h2>推理成本与速度的极致优化</h2>
+<p>mimo-v2-flash 的 API 定价为: <strong>输入 $0.1/M tokens，输出 $0.3/M tokens。</strong></p>
+<p>下图横轴为全球顶尖模型速度和成本的对比图，mimo-v2-flash 实现了最低成本、最高速度。</p>
+<p><img src="https://aistudio-cdn.xiaomimimo.com/xiaomimimo-static/mimo-docs-figures/display/JZVcbQmUgoDEjAxbxlgcl9fPnrd.png" alt="图片"></p>
+<h2>面向高效推理的结构创新</h2>
+<p>结构要点如下：</p>
+<ul><li><strong>混合注意力</strong>：采用 1:5 的 Global Attention 与 Sliding Window Attention (SWA) 混合结构，128 窗口大小，原生 32K 外扩 256K 训练。经前期大量实证发现，SWA 简单、高效、易用，展现了比主流 Linear Attention 综合更佳的通用、长文和推理能力，并提供了固定大小的 KV Cache 从而极易适配现有训练和推理 Infra 框架。</li></ul>
+<p><img src="https://aistudio-cdn.xiaomimimo.com/xiaomimimo-static/mimo-docs-figures/display/F5PKbGh0bo13bLxZTcYcIvU6nXd.jpeg" alt="图片"></p>
+<ul><li><strong>MTP推理加速</strong>：通过引入 MTP (Multi-Token Prediction) 训练提升基座能力的同时，并在推理阶段通过并行验证 MTP Token，打破了传统 Decoding 在大 Batch 下的显存带宽瓶颈，实测在 3 层 MTP 情况下可实现 <strong>2.5～3.7 的实际加速比</strong>。</li></ul>
+<p><img src="https://aistudio-cdn.xiaomimimo.com/xiaomimimo-static/mimo-docs-figures/display/AnbZbXYXboy7UexqtxscAgnqnPd.png" alt="图片"></p>
+<h2>相关链接</h2>
+<ul><li>技术报告：<a href="https://github.com/XiaomiMiMo/MiMo-V2-Flash/blob/main/paper.pdf">https://github.com/XiaomiMiMo/MiMo-V2-Flash/blob/main/paper.pdf</a></li><li>模型权重：<a href="https://hf.co/XiaomiMiMo/MiMo-V2-Flash">https://hf.co/XiaomiMiMo/MiMo-V2-Flash</a></li><li>github 仓库：<a href="https://github.com/xiaomimimo/MiMo-V2-Flash">https://github.com/xiaomimimo/MiMo-V2-Flash</a></li><li>官方博客：<a href="https://mimo.xiaomi.com/blog/mimo-v2-flash">https://mimo.xiaomi.com/blog/mimo-v2-flash</a></li><li>LMSYS 博客：<a href="https://lmsys.org/blog/2025-12-16-mimo-v2-flash/">https://lmsys.org/blog/2025-12-16-mimo-v2-flash</a></li></ul>]]></content:encoded>
     </item>
     <item>
       <title>Xiaomi MiMo 桌面客户端开放邀测</title>
@@ -938,201 +1111,6 @@
 <p>技术的价值，最终要体现在被使用的广度上。</p>
 <p>依靠技术的持续创新，我们希望通过提供兼具低成本与顶尖能力的模型服务，撬动真实、持续、规模化的推理需求，推动完整 AI基础设施链条的建设。</p>
 <p>让更多的人能用到更好的模型——这是 MiMo 不变的使命。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Xiaomi MiMo-V2.5-TTS-Series + ASR 正式发布：你的声音，随心所“驭”</title>
-      <link>https://mimo.mi.com/docs/zh-CN/news/latest/v2.5-tts-release</link>
-      <guid isPermaLink="true">https://mimo.mi.com/docs/zh-CN/news/latest/v2.5-tts-release</guid>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=xiaomi_mimo/f1a2220912c0&amp;lang=zh">中文</a></p>
-<p><img src="https://aistudio-cdn.xiaomimimo.com/xiaomimimo-static/mimo-docs-figures/display/GSXGb0OGMoplSAx0h4NcnIvZnPb.png" alt="图片"></p>
-<p>语音技术正在经历这样的变化：从“能听能读”，迈向“精准理解与灵活表达”。在真实的创作与交互场景中，机器不仅要穿透复杂的口语环境——方言口音、环境噪音、多人同时说话——还要能用声音塑造角色、拿捏情绪，让表达不再只是传递字词，而是传递感受。</p>
-<p>无论是创作者，还是依赖语音技术的业务，真正需要的，是一个能被语言自由调度的语音系统：输入一段嘈杂的会议录音，它能准确转写；输入一句“这儿要低沉愤怒”的导演笔记，它便能生成恰如其分的演绎。 听懂一切，更能表达一切。</p>
-<p>为此，我们今天正式发布 <strong>MiMo-V2.5-TTS Series</strong> 与 <strong>mimo-v2.5-asr</strong> —— 一套面向 Agent 时代的全链路语音模型系列，覆盖识别与合成两大核心能力，让语音的输入与输出都可以被语言自由调度。</p>
-<ul><li>MiMo-V2.5-TTS Series 包含三款模型，现已登陆<strong>小米 MiMo 开放平台</strong>，并且<strong>限时免费</strong>。三者共享统一的风格指令遵循、音频标签控制与文本理解能力，让声音表现可以被语言精细调度，分别覆盖三种典型创作需求：</li><li><strong>mimo-v2.5-tts：</strong> 内置多款高质量精品音色，支持语速、情绪、语气等精细化控制，开箱即用，满足多场景表达。</li><li><strong>mimo-v2.5-tts-voicedesign：</strong> 一句话快速定义并生成全新音色，让音色创作更直观、更高效。</li><li><strong>mimo-v2.5-tts-voiceclone：</strong> 少量样本高保真复刻目标音色，同时保持稳定的风格指令遵循与音频标签控制能力。</li></ul>
-<p><strong>MiMo-Studio 快速体验地址：<a href="https://mimo.mi.com/studio/#/c">https://mimo.mi.com/studio/#/c</a></strong></p>
-<ul><li><strong>mimo-v2.5-asr 正式开源。</strong> 模型在中英双语、中文方言、Code-Switch、强噪音、多说话人等复杂真实场景下的语音识别性能达到业界领先水平，为 Agent 提供清晰可靠的语音转写，确保每一次交互都建立在精准的理解之上。</li></ul>
-<h2>mimo-v2.5-tts：让声音，成为每个人的创造力</h2>
-<h3>TTS系列核心特点</h3>
-<h4>精准的风格指令遵循能力</h4>
-<p>从简短的单句指令，到一整份导演笔记，模型都能稳定理解并遵循，覆盖情绪、语气、语速、发声方式、语言风格等多个维度。指令不必写成结构化参数——像给演员说戏一样把想要的感觉描述出来，模型就会落到对应的演绎之中。</p>
-<p>对于一致性要求更高的场景——有声剧、游戏 NPC、角色化对话等——模型还支持<strong>导演剧本级</strong>的结构化输入：把<strong>人物</strong>、<strong>场景</strong>、<strong>详细指导</strong>分层描述，各层按自己的节奏独立更新、自由组合。这种分层既让角色的音色身份贯穿始终，也让每一句话的表演都能被单独控制。</p>
-<p><strong>Case1</strong></p>
-<p>Instruct :</p>
-<p>声音低沉沙哑一点，像个历经沧桑的老前辈在讲述传奇人物。语气里带点由衷的敬佩，娓娓道来。</p>
-<p>Text：</p>
-<p>街口那个老周啊，媳妇走得早，一个人拉扯俩娃，白天蹬三轮，晚上还去夜市摆摊修鞋。现在俩孩子都有出息喽，想接他去城里享福——他不去，就守着那间小铺子。哎，人哪，骨头硬，心里头就踏实。</p>
-<p>Audio（Voice name：冰糖）：</p>
-<p><a href="https://aistudio-cdn.xiaomimimo.com/xiaomimimo-static/mimo-docs-figures/audios/BD55bNnftoMR8YxSVakcpNsQnKg.mp3">试听原文音频 1</a></p>
-<p><strong>Case2</strong></p>
-<p>Instruct :</p>
-<pre><code>CHARACTER
-曾是守护九天的神祇，见证了凡人的无药可救后，决定以灭世来完成最终的净化。他的心中装满悲悯，但手段是绝对的屠戮。
-
-SCENE
-悬浮于崩塌的祭坛之上，俯视下方在火海中哀嚎、曾奉他为信仰的信徒。他在降下最后的毁灭前，发出神圣却残忍的叹息。
-
-DIRECTION
-发声机制与共鸣：充分打开胸腔共鸣，制造一种神圣的回音感。声音位置靠后，音色如古钟般低沉且带有金属质感的磁性。
-声调与韵律：四声（去声）的下落要极其平缓，不要砸实，带有一种吟诵古籍般的从容与宏大。字句之间的停顿拉长，展现出视万物为刍狗的威压。
-气声与实声的较量：在说前两句时，实声饱满，高高在上；但在说出“闭上眼吧”时，声音突然混入大量疲惫的气息，神性开始出现裂痕，流露出勉强的残忍。
-咬字细节：古风词汇（如“垂怜”、“沉疴”、“剔骨刮毒”）咬字要深，声母起音圆润而不尖锐。结尾的最后半句，几乎全部转化为气声，像是在哄睡一个婴儿，将残酷包裹在极致的悲哀之中。</code></pre>
-<p>Text：</p>
-<p>你们求我垂怜，求我降下甘霖洗净这浊世。可这世间的沉疴，唯有烈火能剔骨刮毒。闭上眼吧。这业火烧起来的时候，一点也不疼。</p>
-<p>Audio（Voice name：白桦）：</p>
-<p><a href="https://aistudio-cdn.xiaomimimo.com/xiaomimimo-static/mimo-docs-figures/audios/BXaMbrKk8o2ROgxEOw2c7fYZnOg.mp3">试听原文音频 2</a></p>
-<h4>灵活的音频标签控制能力</h4>
-<p>除了段落级的自然语言指令，模型还支持行内音频标签，用于在文本特定位置精准控制情绪、状态或风格。标签支持中英双语和开放文本描述，允许在同一段文本中灵活混用。从简单的情感标注，到多标签叠加、细粒度排布的复杂编排，模型都能稳定表达，在标签的表达力和组合稳定性上均有出色表现。</p>
-<p>Text：</p>
-<p>(调侃) 老张你当时不是说这条航线稳得很吗……</p>
-<p>(模仿自信，提高音量) “系统全绿，放心走。”</p>
-<p>(突然停顿) ……现在呢？</p>
-<p>(爆发，愤怒压不住) 现在整艘船都在报警！你管这叫“放心”？！</p>
-<p>(声音变轻) 不过……你看那外面，裂开的星云像在呼吸一样。</p>
-<p>(急促｜呼喊) 别断通讯！喂！再撑十秒！十秒！！</p>
-<p>(低声｜情绪塌陷般平静) ……算了。</p>
-<p>(轻笑｜带点释然) 也挺好，至少是一起看的。</p>
-<p>Audio：</p>
-<p><a href="https://aistudio-cdn.xiaomimimo.com/xiaomimimo-static/mimo-docs-figures/audios/Rt7zb3ZQSoQhb5xM7bNc7ipGnBf.mp3">试听原文音频 3</a></p>
-<h4>丰富的文本理解能力</h4>
-<p>即便没有任何 prompt，也没有任何标签——就是一段最普通的文本——模型也能直接表现出其中的韵律与情感。标点的停顿、句式的起伏，会被自然呈现；文本中暗藏的情感弧线，从平静叙述到激烈转折，模型能主动捕捉；甚至连字里行间透露出的说话人身份（年龄、气质、角色类型），也会自动落到声音里。换句话说：最朴素的纯文本，交给它，也能还你一段有血有肉的演绎。</p>
-<p>Text：</p>
-<p>Ten... nine... eight... seven... six... five... four... three... TWO... ONE... ZERO! LAUNCH! LAUNCH! WE HAVE LIFTOFF! GO GO GO! SHE'S CLIMBING! ALTITUDE 1,000... 5,000... 10,000 FEET AND CLIMBING! BEAUTIFUL! AB-SO-LUTE-LY BEAUTIFUL!</p>
-<p>Audio：</p>
-<p><a href="https://aistudio-cdn.xiaomimimo.com/xiaomimimo-static/mimo-docs-figures/audios/S8deb55vHoDfRSx4ogGctnvvnsb.mp3">试听原文音频 4</a></p>
-<h3>模型系列</h3>
-<h4>mimo-v2.5-tts</h4>
-<p>内置多种精品音色，涵盖多种使用场景，每个音色都经过专业调优，发音自然、情感贴合，开箱即享高质量语音合成。 欢迎大家到 <strong>Xiaomi MiMo Studio 进行音色试听：</strong></p>
-<p><a href="https://mimo.mi.com/studio">https://mimo.mi.com/studio/#/c</a></p>
-<p><img src="https://aistudio-cdn.xiaomimimo.com/xiaomimimo-static/mimo-docs-figures/display/WskObLeiLoMGVGxztFpcMUZanQd.jpeg" alt="图片"></p>
-<h4>mimo-v2.5-tts-voicedesign</h4>
-<p>音色设计面向的是&quot;<strong>我心里有一个声音，但世界上还没有</strong>&quot;的场景：游戏 NPC、动画角色、虚拟主播、品牌 IP、有声剧的非典型嗓音——这些都很难直接从音色库中挑选，也不适合用真人克隆。</p>
-<p>该模型支持<strong>通过自然语言描述从零生成一款全新音色</strong>，无需任何参考音频。用户可以自由使用年龄、性别、口音、音质、发声方式、性格气质等任意描述维度——比如&quot;一位年迈的东欧裔学者，低沉、略带嘶哑，说话节奏缓慢&quot;或&quot;元气满满的少女，声线清脆，语尾带一点上扬&quot;——模型即可合成对应的角色音色。</p>
-<p>得益于大规模预训练，模型对<strong>复杂、模糊、甚至相互矛盾</strong>的描述也能合理解读，而不局限于&quot;男/女/青年/老年&quot;这类粗粒度标签。这让音色设计不仅能生成真人不易提供的独特嗓音，也能精确复现某一类型化的角色声线。</p>
-<p><strong>Case1</strong></p>
-<p>Instruct :</p>
-<p>一位中年男性，说标准普通话，嗓音低沉有磁性，带有轻微的沙哑质感，像纪录片旁白解说员，沉稳而有感染力。</p>
-<p>Text：</p>
-<p>当最后一缕阳光消失在地平线之下，这片沉睡了亿万年的大地开始显露它真正的面貌。在这寂静的荒野中，每一块岩石都记录着时间的流逝，每一阵风都在诉说着古老的故事。</p>
-<p>Audio：</p>
-<p><a href="https://aistudio-cdn.xiaomimimo.com/xiaomimimo-static/mimo-docs-figures/audios/RD0QbLpTOoMBsVxKsSacfBqbnQc.mp3">试听原文音频 5</a></p>
-<p><strong>Case2</strong></p>
-<p>Instruct :</p>
-<p>一位年迈的老先生，说带北方口音的普通话，语速缓慢而沉稳，嗓音略带沙哑和沧桑感，仿佛一位饱经风霜的老爷爷在讲故事，充满岁月的智慧。</p>
-<p>Text：</p>
-<p>我这辈子啊，走南闯北六十多年。见过最热闹的集市，也见过最安静的戈壁。到头来才明白一个道理——这人哪，不在走了多远的路，在于记住了多少风景。年轻人，别光顾着赶路，偶尔也停下来看看天。</p>
-<p>Audio：</p>
-<p><a href="https://aistudio-cdn.xiaomimimo.com/xiaomimimo-static/mimo-docs-figures/audios/WIIFbI8hEoZ70txiurmcmwdVnHb.mp3">试听原文音频 6</a></p>
-<h4>mimo-v2.5-tts-voiceclone</h4>
-<p>音色克隆用于让模型<strong>用你指定的声音说话</strong>——复刻一位真人播客、配音演员、品牌代言人，或者用户本人。</p>
-<p><strong>只需提供一段短至数秒</strong>的参考音频，无需任何额外的训练、标注或微调过程，模型就能直接复刻出说话人的音色并立即可用。复刻后的声音不仅保留了原始说话人的音色身份，也保留了气息、节奏、习惯性停顿等个人特征。</p>
-<p>克隆得到的音色可<strong>复用本系列模型的全部控制能力</strong>——自然语言指令、音频标签、导演剧本级脚本都能继续叠加使用。复刻的声音不仅&quot;像原人&quot;，也能按你给定的风格与情绪去演。</p>
-<p>Prompt：</p>
-<p><a href="https://aistudio-cdn.xiaomimimo.com/xiaomimimo-static/mimo-docs-figures/audios/BE3BbUpQaoNhq6xyZYGczjqynLd.mp3">试听原文音频 7</a></p>
-<p>Instruct：</p>
-<p>用尖锐刻薄的嗓音，带着狐假虎威的得意感说话，在提到大人物的身份时故意放慢语速并加重语气，营造压迫感。</p>
-<p>Text：</p>
-<p>你以为我是谁，也敢在这儿跟我耍横？我告诉你，站在我身后的那个人，说出来吓死你——是当今的——万岁爷！你今天要是不给我个说法，我让你这铺子明天就开不了门。</p>
-<p>Audio：</p>
-<p><a href="https://aistudio-cdn.xiaomimimo.com/xiaomimimo-static/mimo-docs-figures/audios/Qy2BbSx9AoLSzdxrQidc0nQfnOS.mp3">试听原文音频 8</a></p>
-<h2>mimo-v2.5-asr：听懂你的每一次表达，无论多复杂</h2>
-<p>如果说 TTS 是在“输出”端让声音成为创作工具，那么 ASR 就是在“输入”端为这一切打开大门。在真实场景下，语种切换、背景噪声、说话人带着浓重的方言口音，在这样的环境里还能听清、听准，才是真正好用的语音识别。</p>
-<p>mimo-v2.5-asr 作为全链路语音模型系列的听觉基座，在中英双语、中文方言、Code-Switch、强噪音、多说话人、高知识密度等复杂真实场景下均达到业界领先水平。它不只是为了把清晰的语音转成文字，更是让 Agent 在嘈杂的真实声音里，抓住每一个值得被理解的字词。</p>
-<h3>核心特点</h3>
-<p>中文方言：支持吴语、粤语、闽南语、四川话等方言</p>
-<p>英文复杂场景：在 AMI 等复杂英文场景 Open ASR Leaderboard 上达到领先水平</p>
-<p>Code-Switch：中英 Code-Switch 语音转录自由流畅，无需预设语种标签</p>
-<p>歌曲识别：中英文歌曲歌词识别，在伴奏与人声混合场景下保持高精度</p>
-<p>强噪音场景：在高噪音、远场拾音等复杂声学环境中保持鲁棒识别</p>
-<p>多说话人：支持多人交叉对话场景的准确转录，如会议场景</p>
-<p>强知识关联：古诗词、专业术语、人名、地名等知识密集型内容的精准识别</p>
-<p>原生标点：结合语音韵律与语义原生输出标点，转写结果即拿即用，无需后处理</p>
-<h3>性能表现</h3>
-<p>mimo-v2.5-asr 在中英文通用、中文方言、Code-Switch 及歌词识别等多个维度上均取得当前最优或极具竞争力的结果，展现出跨场景、跨语种的稳定优势。以下为代表性评测结果：</p>
-<p><img src="https://aistudio-cdn.xiaomimimo.com/xiaomimimo-static/mimo-docs-figures/display/Zo2VbWj0xozsufxD5gkcFBtVn9g.png" alt="图片"></p>
-<p>对于 Agent 应用、内容创作工具、会议系统、语音交互产品而言，这是一个真正在复杂真实世界语音中经过验证的听觉基座。</p>
-<h2>如何使用</h2>
-<h3>MiMo-V2.5-TTS 系列</h3>
-<p>为助力开发者探索更多场景，<strong>mimo-v2.5-tts、mimo-v2.5-tts-voicedesign、mimo-v2.5-tts-voiceclone</strong> 均在 <strong>Xiaomi MiMo API</strong> 开放平台<strong>限时免费：</strong> <a href="https://mimo.mi.com/platform/docs/usage-guide/speech-synthesis-v2.5">https://mimo.mi.com/platform/docs/usage-guide/speech-synthesis-v2.5</a></p>
-<p>同时，欢迎大家到 <strong>Xiaomi MiMo Studio</strong> 进行快速体验： <a href="https://mimo.mi.com/studio">https://mimo.mi.com/studio/#/c</a></p>
-<p><img src="https://aistudio-cdn.xiaomimimo.com/xiaomimimo-static/mimo-docs-figures/display/OU5ObPi90oKiFpxe7zrcOF6Fnie.png" alt="图片"></p>
-<p>更多case请见 <a href="https://mimo.xiaomi.com/mimo-v2-5-tts">https://mimo.xiaomi.com/mimo-v2-5-tts</a></p>
-<h3>mimo-v2.5-asr</h3>
-<p><strong>mimo-v2.5-asr 目前已开源模型权重和代码</strong>，支持开发者和研究者直接使用或二次开发。</p>
-<blockquote>Demo page: <a href="https://mimo.xiaomi.com/mimo-v2-5-asr">https://mimo.xiaomi.com/mimo-v2-5-asr</a></blockquote>
-<blockquote>项目开源地址：<a href="https://github.com/XiaomiMiMo/MiMo-V2.5-ASR">https://github.com/XiaomiMiMo/MiMo-V2.5-ASR</a></blockquote>
-<blockquote>权重开源地址：<a href="https://huggingface.co/XiaomiMiMo/MiMo-V2.5-ASR">https://huggingface.co/XiaomiMiMo/MiMo-V2.5-ASR</a></blockquote>
-<blockquote>Huggingface space: <a href="https://huggingface.co/spaces/XiaomiMiMo/MiMo-V2.5-ASR">https://huggingface.co/spaces/XiaomiMiMo/MiMo-V2.5-ASR</a></blockquote>
-<h2>Agent 工具调用支持</h2>
-<p>为方便大家将语音能力快速集成至 Agent 应用中，我们已将 mimo-v2.5-tts 相关模型的接入 Skill 全面开源。欢迎前往仓库拉取使用：</p>
-<p><a href="https://github.com/XiaomiMiMo/MiMo-Skills">https://github.com/XiaomiMiMo/MiMo-Skills</a></p>
-<h3>声音，只是起点</h3>
-<p>在 MiMo-V2.5-TTS 系列 之外，我们更想回答一个问题：</p>
-<p>当 mimo-v2.5-tts 懂“表达”、mimo-v2.5-pro 懂“规划”、mimo-v2.5 懂“聆听”，音频创作会变成什么样？</p>
-<p><strong>答案是：一条完整、可闭环的 Agent 式创作链路。</strong></p>
-<ul><li>mimo-v2.5-pro —— 规划与编剧，拆任务、写剧本、排节奏、决定剪辑顺序。</li><li>MiMo-V2.5-TTS 系列 —— 音色与素材，Voice Design 生成音色、Voice Clone 合成内容。</li><li>mimo-v2.5 —— 听回与评价，听角色一不一致、节奏对不对、有没有跟用户初衷偏。</li></ul>
-<p>一个例子：</p>
-<blockquote>做一段 2 分钟左右的夏日午后场景。爷爷（70 多岁，北京胡同味儿，嗓门哑、说话拖长音、下棋专注时压低声、笑起来哈哈一声拍桌）在槐树下对弈。5 岁小孙子蹲旁边看蚂蚁，不时冒出奶气问题打断（清脆、尾音上扬、兴奋时拔高、咬字偶尔不清）。爷爷动真格时语气沉、被孙子打断时立刻松下来笑骂。</blockquote>
-<p>用户只给一句话，成品自己出来：</p>
-<p><a href="https://aistudio-cdn.xiaomimimo.com/xiaomimimo-static/mimo-docs-figures/videos/X1ehbd9xCo3QuuxG53TcQ6FGnac.mp4">观看原文视频 1</a></p>
-<p><a href="https://aistudio-cdn.xiaomimimo.com/xiaomimimo-static/mimo-docs-figures/audios/E2sSbOawrorEJPxLgqwc9fjCngh.mp3">试听原文音频 9</a></p>
-<p><strong>会说是门槛，会听、会想、会协作才是价值。</strong></p>
-<h2>Next step</h2>
-<ol><li><strong>更大规模的语音预训练与强化学习后训练：</strong> MiMo-V2.5-TTS-Series 证明了大规模预训练与后训练的巨大收益，扩大这两者的规模：通过更多的数据、更大的模型、更强的算力，让更强大的语音智能从规模中涌现；更加精细的奖励建模与强化学习算法，推动模型迈向更高阶的语音表达智能。</li><li><strong>通用音频生成：</strong> 语音只是第一步。我们正在将能力扩展到更广义的音频生成：环境音效、动作声、氛围铺底，乃至短乐句与旋律片段——逐步建模出一个完整的声音世界。我们相信，真正的通用音频模型，不是把语音、音效、音乐简单拼在一起，而是让它们在同一套空间里彼此理解、协同创作。</li><li><strong>上下文理解能力：</strong> 语音表达从来不是孤立的句子游戏。人之所以能“读对”，是因为理解上下文——知道前面发生了什么，明白当前这句话在整个叙事中处于什么位置。上下文理解意味着模型不再只是一个“逐句执行的工具”，而是一个懂得故事语境的表达者。这是我们迈向真正通用语音智能的关键一步。</li><li><strong>通用语音理解能力：</strong> 我们的目标是，让方言、噪音、中英混杂这些“真实世界的常态”不再成为语音识别的短板。未来，我们将持续扩展更多方言覆盖、并深化上下文感知能力，让语音识别从“转写”走向“理解”。</li></ol>
-<p><img src="https://aistudio-cdn.xiaomimimo.com/xiaomimimo-static/mimo-docs-figures/display/BvJtbsEEuoE8nTxcBylcOlXnn7f.png" alt="图片"></p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Xiaomi MiMo 现已接入全球顶级 Agent 框架 Hermes Agent，并限免两周</title>
-      <link>https://mimo.mi.com/docs/zh-CN/news/latest/hermes-free</link>
-      <guid isPermaLink="true">https://mimo.mi.com/docs/zh-CN/news/latest/hermes-free</guid>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=xiaomi_mimo/bae78cac2b58&amp;lang=zh">中文</a></p>
-<p>Xiaomi MiMo-V2 系列现已正式支持 Hermes Agent！</p>
-<p>作为面向 Agent 时代的旗舰基座，Xiaomi MiMo-V2 系列大模型正式携手全球顶尖的 Agent 开源框架 Hermes Agent，实现官方集成接入。</p>
-<p><strong>Hermes Agent 是：</strong></p>
-<ul><li>当前全球最受关注的开源 Agent 框架之一</li><li>具备自我进化、跨会话记忆能力，从任务中自动积累经验，越用越强</li><li>支持全平台通信</li></ul>
-<p>mimo‑v2‑pro 凭借 1M 长上下文能力、原生强工具调用与深度 Agent 专项优化，全面适配 Hermes Agent 自进化技能、跨会话记忆、复杂工作流等核心特性。</p>
-<p>mimo‑v2‑omni 则进一步拓展感知边界，融合图像、视频、音频与文本的全模态理解能力，助力 Hermes Agent 成为是真正看得见、听得懂、能动手的全模态 Agent。</p>
-<p><strong>诚邀全球开发者试用 ，限免两周</strong></p>
-<ul><li><strong>限免周期：</strong> 4 月 8 日 - 4 月 22 日 12:00（北京时间，UTC+8），共两周。</li><li><strong>使用方式：</strong> 更新 Hermes Agent 至最新版，通过 Nous Portal 即可免费调用 Xiaomi mimo‑v2-pro、omni、flash 模型。</li></ul>
-<p><img src="https://aistudio-cdn.xiaomimimo.com/xiaomimimo-static/mimo-docs-figures/display/TwzxbgL7ZoHw0rxfFKVcF3BlnEt.webp" alt="图片"></p>
-<p>从「执行任务」到「自我进化」，MiMo 携手 Hermes Agent，让你的 AI Agent 实现“越用越聪明”。</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Xiaomi MiMo Token Plan 正式发布</title>
-      <link>https://mimo.mi.com/docs/zh-CN/news/latest/token-plan-release</link>
-      <guid isPermaLink="true">https://mimo.mi.com/docs/zh-CN/news/latest/token-plan-release</guid>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=xiaomi_mimo/15bcf079b720&amp;lang=zh">中文</a></p>
-<p>2025 年以来，大模型的能力边界被不断刷新。但对于大多数开发者和用户而言，“用得起”仍然是比“好不好用”更前置的问题。按量计费的模式下，每一次调用都伴随着对成本的不确定。</p>
-<p>我们不希望这样。我们相信——<strong>好的技术不应该只是少数人的特权，它应该像水和电一样，以可预期的价格，成为每个人触手可及的生产力。</strong></p>
-<p>因此，我们正式推出 Xiaomi MiMo Token Plan。</p>
-<h3>MiMo Token Plan：化繁为简</h3>
-<p>我们设计 Token Plan 的初心，就是希望计费方式足够透明、简单、直接，任何用户都能看得懂、用得爽。</p>
-<p><strong>1. 透明设计，简单直接</strong>——统一 Credit 点数体系，按 token 使用量换算 credit 消耗量，助你轻松安排用量规划。</p>
-<blockquote>mimo-v2-omni 256k 上下文：1x（消耗 1 Token = 1 Credit）<br>mimo-v2-pro 256k 上下文： 2x（消耗 1 Token = 2 Credits）<br>mimo-v2-pro 256k~1M 上下文： 4x（消耗 1 Token = 4 Credits）<br>mimo-v2-tts：0x（限时免费，不消耗 Credit）</blockquote>
-<p><strong>2. 无 5 小时 token 使用限额</strong>——支持集中消耗 token ，高强度养龙虾或编程，体验拉满、不被打断。</p>
-<p><strong>3. 购买套餐用户可享新模型优先内测体验权</strong>——先进好用，快人一步。</p>
-<p><img src="https://aistudio-cdn.xiaomimimo.com/xiaomimimo-static/mimo-docs-figures/display/Y3OobrUXZoCyVox7VhYc7ek3nmb.png" alt="图片"></p>
-<h3>四档定价，为你而设</h3>
-<p>Token Plan 提供四档套餐，无论你对 AI 的使用频率和深度如何，都能找到适合的方案：</p>
-<ul><li><strong>Lite（中国 ¥39/月，海外 $6/月）</strong> —— 0.6亿（60M）Credits，可执行约 <strong>120 个中等~复杂任务</strong> 。适合刚接触 AI 开发的探索者，以一杯咖啡的价格开始。</li><li><strong>Standard（中国 ¥99/月，海外 $16/月）</strong> —— 2亿（200M）Credits，可执行约 <strong>400 个中等~复杂任务</strong> 。为日常依赖 AI 提效的办公与开发者用户打造的主力方案。</li><li><strong>Pro（中国 ¥329/月，海外 $50/月）</strong> —— 7亿（700M） Credits，可执行约 <strong>1400 个中等~复杂任务</strong> 。面向将 AI 深度嵌入工作流的专业用户。</li><li><strong>Max（中国 ¥659/月，海外 $100/月）</strong> —— 16亿（1600M）Credits，可执行约 <strong>3200 个中等~复杂任务</strong> 。为全天候高强度使用的开发者准备，近乎无限制的使用体验。</li></ul>
-<blockquote>所有套餐首次购买均享 <strong>88 折优惠</strong>，该优惠仅限 1 次。</blockquote>
-<blockquote><img src="https://aistudio-cdn.xiaomimimo.com/xiaomimimo-static/mimo-docs-figures/display/M1ffbAmc6o9s7dxPQ0acUlWinLF.png" alt="图片"></blockquote>
-<h3>专为主流 AI 工具适配</h3>
-<p>专为 Claude Code、OpenClaw、OpenCode、Kilo Code、Cline 等主流 AI 工具、开发平台适配，助你高效提升生产力。</p>
-<h3>这只是开始</h3>
-<p>自动续费、套餐升级、更灵活的用量管理，都在开发中。如果你在使用中有任何想法或建议，我们真心期待你的反馈。</p>
-<p>Token Plan 是 MiMo 的新起点，我们的目标从未改变：<strong>做最好的模型，定最合理的价格，让更多人真正用起来。</strong></p>
-<p>👉 立即选购：<a href="https://mimo.mi.com/platform">Xiaomi MiMo 开放平台</a></p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Xiaomi MiMo Agent 框架调用限免活动延长一周</title>
-      <link>https://mimo.mi.com/docs/zh-CN/news/latest/free-trial-extension</link>
-      <guid isPermaLink="true">https://mimo.mi.com/docs/zh-CN/news/latest/free-trial-extension</guid>
-      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=xiaomi_mimo/f08f078c2071&amp;lang=zh">中文</a></p>
-<p>自 26 年 3 月 19 日 Xiaomi MiMo-V2 系列新模型全球发布以来，mimo-v2-pro/omni 受到全球开发者的热情追捧和广泛关注，尤其是旗舰模型 mimo-v2-pro 在 OpenRouter 全球调用量排名中<strong>蝉联日榜、周榜、趋势榜 Top1</strong>。</p>
-<p>此外，我们与 <strong>OpenClaw、OpenCode、KiloCode、Cline 、BlackBoxAI</strong> 等顶级 Agent 框架共同开展的联合运营活动也深受用户喜爱。</p>
-<p>因此，我们决定 —— <strong>将「XiaomiMiMo 联合全球顶级 Agent 框架开启首周限免」活动由原定的限免一周延长为两周</strong> <strong>，</strong> 免费时间将延长至： <strong>北京时间（GMT+8） 2026年4月2日晚12点。</strong></p>
-<p>各平台限免接入方式，请参考：<a href="https://mimo.mi.com/docs/news/previous-news/first-week-free">Xiaomi MiMo 联合全球顶级 Agent 框架开启首周限免</a></p>
-<p>AI 无门槛，创新不设限。诚邀全球开发者尽情释放 Xiaomi MiMo 大模型与顶级 Agent 框架结合的强大生产力。</p>]]></content:encoded>
     </item>
   </channel>
 </rss>

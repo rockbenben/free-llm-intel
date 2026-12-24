@@ -1,25 +1,25 @@
 ---
 vendor: aws_bedrock
 title: Introducing OS Level Actions in Amazon Bedrock AgentCore Browser
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/introducing-os-level-actions-in-amazon-bedrock-agentcore-browser
 date: 2026-05-05
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: be4f72c0cd5b
+body_sha: ad00429fb9ed
 ---
 
 # Introducing OS Level Actions in Amazon Bedrock AgentCore Browser
 
-AI agents that automate web workflows operate within the browser’s web layer, the DOM that Playwright and the Chrome DevTools Protocol (CDP) expose. AgentCore Browser provides a secure, isolated browser environment for this, and it works well for the vast majority of automation: navigating pages, filling forms, clicking elements, extracting content. But the web layer has a hard boundary. Anything that the operating system renders (native dialogs, security prompts, certificate choosers, context menus, even Chrome settings) sits outside the DOM entirely. CDP can’t see it, and Playwright can’t interact with it.
+AI agents that automate web workflows operate within the browser’s web layer, the DOM that Playwright and the Chrome DevTools Protocol (CDP) expose. AgentCore browser provides a secure, isolated browser environment for this, and it works well for the vast majority of automation: navigating pages, filling forms, clicking elements, extracting content. But the web layer has a hard boundary. Anything that the operating system renders (native dialogs, security prompts, certificate choosers, context menus, even Chrome settings) sits outside the DOM entirely. CDP can’t see it, and Playwright can’t interact with it.
 
 When a web application calls `window.print()` and a system print dialog appears, Playwright has no DOM to interact with. When a workflow requires a keyboard shortcut or a right-click context menu, CDP has no mechanism to issue those commands at the OS level. When a browser session encounters a macOS privacy dialog, a Windows Security prompt, or a certificate chooser, they’re invisible to the web automation layer. These scenarios tend to surface in production. They’re triggered by specific application states, OS configurations, or user permissions, not in testing, where web content is predictable enough to validate against.
 
 The challenge compounds for vision-enabled agents. A common architecture is to capture a screenshot, send it to a model, receive back coordinates or instructions, and execute. This loop works well for web content, but breaks the moment that native UI appears. The screenshot captures it, the model reasons about it, and then there’s nothing to act with. CDP can’t reach what the OS rendered. The agent sees exactly what to do and has no way to do it.
 
-We’re announcing OS Level Actions for AgentCore Browser. This new capability unblocks these scenarios by exposing direct OS control through the `InvokeBrowser` API, so agents can interact with content visible on the screen, not only what’s accessible through the browser’s web layer. By combining full-desktop screenshots with mouse and keyboard control at the OS level, agents can observe native UI, reason about it, and act on it within the same session. This post walks through how OS Level Actions work, what actions are supported, and how to get started.
+We’re announcing OS Level Actions for AgentCore browser. This new capability unblocks these scenarios by exposing direct OS control through the `InvokeBrowser` API, so agents can interact with content visible on the screen, not only what’s accessible through the browser’s web layer. By combining full-desktop screenshots with mouse and keyboard control at the OS level, agents can observe native UI, reason about it, and act on it within the same session. This post walks through how OS Level Actions work, what actions are supported, and how to get started.
 
 ## **How OS Level Actions work**
 
@@ -27,12 +27,12 @@ OS Level Actions are available for new and existing browser configurations witho
 
 The expected interaction pattern is an action-screenshot-reaction loop. The agent takes an action (click, type, shortcut), captures a screenshot to observe the current state of the screen, and then decides the next action based on what it sees. This loop allows the agent to react to dynamic UI. This includes native dialogs and OS prompts that might appear mid-workflow.
 
-- **Agent sends an action**. This can be a mouse click, key press, or shortcut using `InvokeBrowser`.
-- **AgentCore executes the action** on the full OS desktop and returns `SUCCESS` or `FAILED`.
-- **Agent requests a screenshot** to observe the current screen state.
-- **AgentCore captures the full desktop**, including native dialogs, OS modals, and UI outside the browser window, and returns a base64-encoded PNG.
-- **Agent reasons about the screenshot** sending it to a vision model to determine what happened and what to do next.
-- **Agent sends the next action** based on what it observed, continuing the loop.
+1. **Agent sends an action**. This can be a mouse click, key press, or shortcut using `InvokeBrowser`.
+2. **AgentCore executes the action** on the full OS desktop and returns `SUCCESS` or `FAILED`.
+3. **Agent requests a screenshot** to observe the current screen state.
+4. **AgentCore captures the full desktop**, including native dialogs, OS modals, and UI outside the browser window, and returns a base64-encoded PNG.
+5. **Agent reasons about the screenshot** sending it to a vision model to determine what happened and what to do next.
+6. **Agent sends the next action** based on what it observed, continuing the loop.
 
 ## **Supported actions**
 
@@ -233,14 +233,21 @@ These steps, act, observe, decide, form the core of the action-screenshot-reacti
 
 ## **Conclusion**
 
-When we launched [Amazon Bedrock AgentCore Browser](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/browser-tool.html), it gave AI agents a fully managed, cloud-based browser environment to interact with websites. It navigated pages, extracted content, and automated workflows at scale through Playwright and CDP. OS Level Actions extend that capability beyond the web layer to UI elements visible on the screen. Native dialogs, security prompts, keyboard shortcuts, and browser chrome are no longer blockers. Agents can now observe, reason about, and act on the full OS desktop within the same session.
+When we launched [Amazon Bedrock AgentCore browser](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/browser-tool.html), it gave AI agents a fully managed, cloud-based browser environment to interact with websites. It navigated pages, extracted content, and automated workflows at scale through Playwright and CDP. OS Level Actions extend that capability beyond the web layer to UI elements visible on the screen. Native dialogs, security prompts, keyboard shortcuts, and browser chrome are no longer blockers. Agents can now observe, reason about, and act on the full OS desktop within the same session.
 
-Combined with AgentCore Browser’s existing capabilities like visual understanding and framework integration with Playwright and Amazon Nova Act, OS Level Actions close the last gap in browser automation coverage.
+Combined with AgentCore browser’s existing capabilities like visual understanding and framework integration with Playwright and Amazon Nova Act, OS Level Actions close the last gap in browser automation coverage.
 
 To start building:
 
 - Follow the [Amazon Bedrock AgentCore Developer Guide](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/browser-tool.html)
 - Try the [companion notebook](https://github.com/awslabs/agentcore-samples/tree/main/01-tutorials/05-AgentCore-tools/02-Agent-Core-browser-tool/14-browser-os-actions) for a hands-on walkthrough
-- For broader context on browser automation, see the [Amazon Bedrock AgentCore Browser documentation](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/browser-quickstart.html)
+- For broader context on browser automation, see the [Amazon Bedrock AgentCore browser documentation](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/browser-quickstart.html)
 
 **About the authors**
+
+- Evandro Franco
+- Phelipe Fabres
+- Saurav Das
+- Yanda Hu
+- Cristiano Scandura
+- Joshua Samuel

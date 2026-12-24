@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Build an AI-powered recruitment assistant using Amazon Bedrock
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/build-an-ai-powered-recruitment-assistant-using-amazon-bedrock
 date: 2026-05-21
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 2dd3f678f01f
+body_sha: edcf9e5443ed
 ---
 
 # Build an AI-powered recruitment assistant using Amazon Bedrock
@@ -131,15 +131,15 @@ except json.JSONDecodeError:
 
 **The following steps describe the request flow when a recruiter analyzes candidates:**
 
-- The recruiter opens the AWS Amplify-hosted web application and authenticates through Amazon Cognito.
-- The recruiter creates a job posting with role requirements, required skills, and experience level.
-- The recruiter uploads candidate resumes (PDF, DOCX, or TXT format) for the job posting.
-- The frontend sends a POST request to the Amazon API Gateway /matches endpoint.
-- The API Gateway Cognito authorizer validates the JWT token from the request header.
-- API Gateway routes the authenticated request to the AI recruitment Lambda function.
-- The Lambda function retrieves the job posting from Amazon DynamoDB and candidate resumes from Amazon S3. The function calls the Amazon Bedrock Converse API with the job requirements and resume content.
-- Amazon Bedrock analyzes each candidate, calculating compatibility scores, identifying strengths and concerns, and generating personalized interview questions.
-- The results are stored in Amazon DynamoDB and returned to the recruiter in the web interface.
+1. The recruiter opens the AWS Amplify-hosted web application and authenticates through Amazon Cognito.
+2. The recruiter creates a job posting with role requirements, required skills, and experience level.
+3. The recruiter uploads candidate resumes (PDF, DOCX, or TXT format) for the job posting.
+4. The frontend sends a POST request to the Amazon API Gateway /matches endpoint.
+5. The API Gateway Cognito authorizer validates the JWT token from the request header.
+6. API Gateway routes the authenticated request to the AI recruitment Lambda function.
+7. The Lambda function retrieves the job posting from Amazon DynamoDB and candidate resumes from Amazon S3. The function calls the Amazon Bedrock Converse API with the job requirements and resume content.
+8. Amazon Bedrock analyzes each candidate, calculating compatibility scores, identifying strengths and concerns, and generating personalized interview questions.
+9. The results are stored in Amazon DynamoDB and returned to the recruiter in the web interface.
 
 # Key capabilities
 
@@ -178,23 +178,28 @@ Before you begin, verify that you have:
 
 The console redirects you to AWS CloudFormation with the template URL prepopulated in the stack parameters.
 
-- For Stack name, enter a name for your deployment (default: AIRecruiterAssistantBlogSetup).
-- For BedrockModelId, choose the Amazon Bedrock model to use (default: Amazon Nova Pro).
-- Review the stack configuration.
-- Choose **Create stack**.
-- After successful deployment, note the following values from the CloudFormation stack’s **Outputs** tab:
+1. For Stack name, enter a name for your deployment (default: AIRecruiterAssistantBlogSetup).
+2. For BedrockModelId, choose the Amazon Bedrock model to use (default: Amazon Nova Pro).
+3. Review the stack configuration.
+4. Choose **Create stack**.
+5. After successful deployment, note the following values from the CloudFormation stack’s **Outputs** tab:
 
-- ApiGatewayUrl CognitoUserPoolId CognitoClientId AWSRegion AmplifyAppUrl AmplifyConsoleUrl
+- ApiGatewayUrl
+- CognitoUserPoolId
+- CognitoClientId
+- AWSRegion
+- AmplifyAppUrl
+- AmplifyConsoleUrl
 
 **Deploy the frontend application**
 
-- Download the [AIRecruitingAssistantFrontEndAmplifyDeployment.zip](https://aws-blogs-artifacts-public.s3.us-east-1.amazonaws.com/ML-18419/AIRecruitingAssistantFrontEndAmplifyDeployment.zip) file.
-- Navigate to AmplifyConsoleUrl under **CloudFormation Outputs**.
-- Choose the ai-recruitment-system-frontend app.
-- Choose **Deploy updates**.
-- For Method, choose **Drag and drop**.
-- Choose the .zip file to upload.
-- Choose **Save and deploy**.
+1. Download the [AIRecruitingAssistantFrontEndAmplifyDeployment.zip](https://aws-blogs-artifacts-public.s3.us-east-1.amazonaws.com/ML-18419/AIRecruitingAssistantFrontEndAmplifyDeployment.zip) file.
+2. Navigate to AmplifyConsoleUrl under **CloudFormation Outputs**.
+3. Choose the ai-recruitment-system-frontend app.
+4. Choose **Deploy updates**.
+5. For Method, choose **Drag and drop**.
+6. Choose the .zip file to upload.
+7. Choose **Save and deploy**.
 
 # Testing the solution
 
@@ -351,7 +356,7 @@ The architecture is extensible, so you can adapt it to your recruitment workflow
 
 The sample code in this post is made available under the MIT-0 license. See the LICENSE file for details.
 
-***Disclaimer:**** This content is provided for informational purposes only and should not be considered legal or compliance advice. Customers are responsible for making their own independent assessment of the information in this document and any use of AWS products or services.*
+***Disclaimer:*** *This content is provided for informational purposes only and should not be considered legal or compliance advice. Customers are responsible for making their own independent assessment of the information in this document and any use of AWS products or services.*
 
 # Resources
 
@@ -360,3 +365,6 @@ The sample code in this post is made available under the MIT-0 license. See the 
 - [Workshop: Getting Started with Strands Agents](https://catalog.workshops.aws/workshops/33f099a6-45a2-47d7-9e3c-a23a6568821e/en-US)
 
 ## About the authors
+
+- Puneeth Ranjan Komaragiri
+- Sanjay Shankaranarayanan

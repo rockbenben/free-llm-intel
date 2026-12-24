@@ -41,6 +41,159 @@ class TestBigModelUpdateIdentity(unittest.TestCase):
         self.assertEqual([a.url for a in rows], [a.url for a in next_rows])
 
 
+class TestAwsVerifiedArticleAlias(unittest.TestCase):
+    def test_renamed_article_does_not_duplicate_canonical_or_drop_unrelated(self):
+        c = crawler_llm_intel
+        base = "https://aws.amazon.com/blogs/machine-learning/"
+        old = base + "private-certificate-authority-support-in-amazon-bedrock-agentcore-identity/"
+        canonical = base + "custom-tls-trust-store-support-for-private-idps-in-amazon-bedrock-agentcore-identity/"
+        other = base + "another-private-ca-article/"
+        with tempfile.TemporaryDirectory() as tmp:
+            news = Path(tmp) / "llm-news"
+            news.mkdir()
+            arch = news / "aws_bedrock.md"
+            arch.write_text(f"1. [Canonical]({canonical})（2026-11-18）\n"
+                            f"2. [Old title]({old})（2026-11-18）\n"
+                            f"3. [Other]({other})（2026-11-18）\n", encoding="utf-8")
+            for _ in range(2):
+                intel = c.VendorIntel("aws_bedrock", "Amazon Bedrock", "", [])
+                intel.all_news_articles = [c.Article("Old title", old.rstrip("/"), "2026-11-18", zh_title="Old title")]
+                with mock.patch.object(c, "translate_to_zh", side_effect=lambda title: title):
+                    c.write_news_archives(news, [intel], clean_removed=False)
+                rows = c.parse_archived_articles(arch)
+                self.assertEqual({c._article_key(row.url) for row in rows},
+                                 {c._article_key(canonical), c._article_key(other)})
+                self.assertEqual(next(row.date for row in rows if c._article_key(row.url) == c._article_key(canonical)), "2026-11-18")
+
+
+class TestXaiDomainMigration(unittest.TestCase):
+    def test_migration_keeps_frozen_identity_and_link_through_archive_roundtrip(self):
+        c = crawler_llm_intel
+        old_url = "https://x.ai/news/grok-4-7"
+        new_url = "https://spacexsi.com/news/grok-4-7"
+        date = "2026-09-21"
+        with tempfile.TemporaryDirectory() as d:
+            news = Path(d) / "llm-news"
+            news.mkdir()
+            archive = news / "xai_grok.md"
+            archive.write_text(
+                f"1. [介绍 Grok 4.7]({old_url})（{date}） <!--orig:Introducing Grok 4.7-->\n",
+                encoding="utf-8")
+            for _ in range(2):
+                intel = c.VendorIntel(vendor_id="xai_grok", brand="xAI Grok",
+                                      homepage="", products=[])
+                intel.all_news_articles = [
+                    c.Article("Read post: Introducing Grok 4.7", new_url, date),
+                    c.Article("Grok 4", "https://spacexsi.com/news/grok-4",
+                              "2025-07-09", zh_title="Grok 4"),
+                ]
+                with mock.patch.object(c, "translate_to_zh", side_effect=AssertionError("frozen title must not be translated")):
+                    c.write_news_archives(news, [intel], clean_removed=False)
+                rows = c.parse_archived_articles(archive)
+                self.assertEqual(len(rows), 2)
+                kept = next(a for a in rows if a.url == old_url)
+                self.assertEqual((kept.link, kept.title, kept.zh_title, kept.date),
+                                 (new_url, "Introducing Grok 4.7", "介绍 Grok 4.7", date))
+                self.assertTrue(any(a.url == "https://spacexsi.com/news/grok-4" for a in rows))
+                rss = c._rss_item(kept, kept.zh_title)
+                self.assertIn(f"<link>{new_url}</link>", rss)
+                self.assertIn(f">{old_url}</guid>", rss)
+                self.assertIn("21 Sep 2026", rss)
+
+    def test_identity_rejects_unverified_paths_dates_and_domains(self):
+        c = crawler_llm_intel
+        old = c.Article("original", "https://x.ai/news/same-path", "2026-01-02")
+        candidates = [
+            c.Article("same title", "https://spacexsi.com/news/same-path", "2026-01-03"),
+            c.Article("same title", "https://spacexsi.com/news/same-path", ""),
+            c.Article("same title", "https://spacexsi.com/news/other-path", old.date),
+            c.Article("same title", "https://spacexsi.com/news/same-path#different", old.date),
+            c.Article("same title", "https://spacexsi.com/news/same-path?other=1", old.date),
+            c.Article("same title", "https://spacexsi.com.evil.net/news/same-path", old.date),
+            c.Article("same title", "http://spacexsi.com/news/same-path", old.date),
+        ]
+        identities = [a.url for a in candidates]
+        c._reconcile_xai_news_ids(candidates, [old])
+        self.assertEqual([a.url for a in candidates], identities)
+
+    def test_dotted_model_slugs_are_preserved(self):
+        c = crawler_llm_intel
+        old = c.Article("Grok-1.5 Vision", "https://x.ai/news/grok-1.5v", "2024-04-12")
+        new = c.Article("Product Grok-1.5 Vision", "https://spacexsi.com/news/grok-1.5v", old.date)
+        c._reconcile_xai_news_ids([new], [old])
+        self.assertEqual(new.url, old.url)
+        self.assertEqual(new.link, "https://spacexsi.com/news/grok-1.5v")
+
+    def test_ambiguous_prior_identity_is_not_guessed(self):
+        c = crawler_llm_intel
+        old = c.Article("original", "https://x.ai/news/same-path", "2026-01-02")
+        other = c.Article("other", old.url + "/", old.date)
+        new = c.Article("new", "https://spacexsi.com/news/same-path", old.date)
+        c._reconcile_xai_news_ids([new], [old, other])
+        self.assertEqual(new.url, "https://spacexsi.com/news/same-path")
+
+    def test_migrated_archive_language_keeps_old_english_rss(self):
+        c = crawler_llm_intel
+        source = {"vendor_id": "xai_grok", "type": "news", "lang": "en",
+                  "url": "https://spacexsi.com/news", "archive_lang_urls": ["https://x.ai/news"]}
+        langs = c.news_source_langs([source])
+        for url in ("https://x.ai/news/grok-4-7", "https://x.ai/news", "https://spacexsi.com/news/grok-4"):
+            self.assertTrue(c._english_eligible(c.Article("Grok",url),{},"xai_grok",langs))
+        for url in ("https://x.ai/docs", "https://x.ai/newsroom/grok", "https://other.example/news"):
+            self.assertFalse(c._english_eligible(c.Article("Grok",url),{},"xai_grok",langs))
+
+    def test_split_domains_follow_verified_destination_without_guessing(self):
+        c = crawler_llm_intel
+        old_url = "https://x.ai/news/product"
+        product = "https://grok.com/news/product"
+        company = "https://spacexsi.com/news/product"
+        old = c.Article("Product", old_url, "2026-01-02")
+        fresh = [c.Article("Product label", product, old.date), c.Article("Company label", company, old.date)]
+        c._reconcile_xai_news_ids(fresh, [old])
+        self.assertEqual([a.url for a in fresh], [product, company])
+        old.link = product
+        c._reconcile_xai_news_ids(fresh, [old])
+        self.assertEqual([a.url for a in fresh], [old_url, company])
+        self.assertEqual(fresh[0].link, product)
+        self.assertEqual(fresh[0].title, old.title)
+
+    def test_grok_product_list_titles_and_header_dates(self):
+        c = crawler_llm_intel
+        base = "https://grok.com/news"
+        html = """
+        <header><a data-track="news.card.feature" href="/news/feature"><p><span>Grok Build</span><span>22 Dec 2026</span></p><h4>New Android development workflows</h4></a></header>
+        <a data-track="news.list.grok-bot" href="/news/grok-bot"><time datetime="2026-11-11">11 Nov 2026</time><span><span>Grok Bot</span><span class="text-primary mt-1.5 font-medium text-pretty">Introducing Grok Bot</span><span class="text-secondary text-pretty">A very long description not part of title.</span></span><span>Read</span></a>
+        """
+        text, title, feeds, links, headings = c.parse_html(html, base)
+        page = c.PageResult(url=base, final_url=base, stype="news", ok=True,
+                            raw=html, text=text, links=links, link_headings=headings)
+        items = {a.url:(a.title,a.date) for a in c.extract_articles_from_page(page)}
+        self.assertEqual(items, {
+            base + "/feature": ("New Android development workflows","2026-12-22"),
+            base + "/grok-bot": ("Introducing Grok Bot","2026-11-11"),
+        })
+
+    def test_new_site_card_titles_are_not_ctas_kickers_or_dates(self):
+        c = crawler_llm_intel
+        base = "https://spacexsi.com/news"
+        html = """
+        <a data-track="news.featured" href="/news/grok-4-7"><span>Read post<span class="sr-only">: Introducing Grok 4.7</span></span></a>
+        <a data-track="news.timeline.grok-4" href="/news/grok-4"><span class="label"><span class="hash_model">Grok 4</span><time datetime="2025-07-09">Jul 2025</time></span></a>
+        <a data-track="news.timeline.grok-4-7" href="/news/grok-4-7"><span class="label"><span class="hash_model">Grok 4.7</span><time datetime="2026-09-21">Sep 2026</time></span></a>
+        <a data-track="news.previous" href="/news/government"><span><span>Company</span><time datetime="2025-07-14">Jul 14, 2025</time></span><span class="text-pretty row-start-2">Announcing xAI for Government</span></a>
+        <a href="/news/unrelated"><span>Go</span></a>
+        """
+        text, title, feeds, links, headings = c.parse_html(html, base)
+        page = c.PageResult(url="https://x.ai/news", final_url=base, stype="news",
+                            ok=True, raw=html, text=text, links=links, link_headings=headings)
+        by_url = {a.url: (a.title, a.date) for a in c.extract_articles_from_page(page, max_items=100)}
+        self.assertEqual(by_url, {
+            base + "/grok-4-7": ("Introducing Grok 4.7", "2026-09-21"),
+            base + "/grok-4": ("Grok 4", "2025-07-09"),
+            base + "/government": ("Announcing xAI for Government", "2025-07-14"),
+        })
+
+
 class TestArchiveTitleRetention(unittest.TestCase):
     """重抓回来的英文标题必须沿用归档里已有的中文标题。
 
@@ -2894,3 +3047,27 @@ class TestRepolishFrozenTitles(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestGeminiAnchoredMarkdown(unittest.TestCase):
+    def test_official_heading_date_and_literal_anchor_are_independent(self):
+        raw = """# Release notes
+## December 18, 2026 {#12-18-2026}
+* First event
+* Second event
+### Nested heading {#nested}
+## June 12, 2024 {#06-12-204}
+* Another event
+## December 13 2023 {#12-13-23}
+* Older event
+## No publication date {#undated}
+"""
+        url = "https://aistudio.google.com/docs/changelog.md"
+        page = crawler_llm_intel.PageResult(url, "changelog", final_url=url, raw=raw, ok=True)
+        rows = crawler_llm_intel.extract_articles_from_page(page, max_items=500)
+        self.assertEqual([(a.date, a.url) for a in rows], [
+            ("2026-12-18", "https://aistudio.google.com/docs/changelog#12-18-2026"),
+            ("2024-06-12", "https://aistudio.google.com/docs/changelog#06-12-204"),
+            ("2023-12-13", "https://aistudio.google.com/docs/changelog#12-13-23"),
+        ])
+        self.assertEqual(len({a.title for a in rows}), 3)

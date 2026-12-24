@@ -5,27 +5,12 @@ original_title: The Agent Said It Was Done. The Database Disagreed.
 url: https://huggingface.co/blog/microsoft/thinkingbox
 date: 2026-10-03
 lang: zh
-captured: 2026-10-10
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 060a11ed3bf0
+body_sha: 8a3d8022627f
 ---
-
-# Agent 说它做完了，数据库却不同意
-
-企业级
-
-文章
-
-发布
-					October 3, 2026
-
-
-
-
-
-
 
 *Microsoft ThinkingBox 给 AI agent 打分，看的是它们留下的记录，而不是它们生成的句子，并且进一步追问：它们能不能连续二十次都做对。该基准现已通过 Hugging Face 提供。*
 
@@ -35,7 +20,7 @@ body_sha: 060a11ed3bf0
 
 #### 这是 Microsoft 与 Hugging Face 的联合博客，特别感谢 Tommy Guy（Enderis AI 创始人，曾任职于 Microsoft）、来自 Hugging Face 的 Sergio Paniego，以及我们此前的实习生 Zhuochun Li（University of Pittsburgh）、Ali Keramati（UC Irvine）、Youngmin Ko（Northwestern）在共同撰写与评审上付出的努力。
 
-一位客户来信。她那台 $745 的厨房电器卡在 Nashville 配送中心的快递「异常」状态里，已经比预计送达日期晚了十五天。
+在一个合成的基准场景中，一位客户来信。她那台 $745 的厨房电器卡在 Nashville 配送中心的快递「异常」状态里，已经比预计送达日期晚了十五天。
 
 这个 AI agent 做得很细致。九次 tool call：它调出订单、查询物流、检索她的客户档案、两次搜索退款政策、确认没有已存在的工单、新建了一个、记录了时间线，并且把政策读对了；她的账户分层确实不符合延迟送达补偿的条件。
 
@@ -47,7 +32,7 @@ body_sha: 060a11ed3bf0
 
 ThinkingBox 度量的正是这道落差。它在 507 个有状态的业务流程上、针对多个 LLM 模型各运行 20 次，依据最终的 backend 状态与副作用为 agent 打分。本文介绍我们的发现、一致性要付出什么代价，以及如何通过 [OpenEnv](https://github.com/huggingface/OpenEnv/tree/main/envs/thinkingbox_env) 自己运行这个基准。
 
-**你也可以亲自跑这一条：**上面的例子改编自某个基准任务 [sandbox_external_retail_group1.py:test_case_ST003_006](https://github.com/microsoft/thinkingbox-data/blob/thinkingbox-bench-v1.0/dataset/test_case/sandbox_external_retail/sandbox_external_retail_group1.py#L984-L1223)，而失败的那条可执行检查只涉及一个字段：工单状态是 solved，而要求的目标终态是 hold。完整 trace 见[我们论文的附录 D.4，Case 3](https://arxiv.org/pdf/2608.19741)。
+**历史复现任务：**上面的例子改编自某个基准任务 `sandbox_external_retail_group1.py:test_case_ST003_006`（原固定版本仓库链接目前返回 HTTP 404），而失败的那条可执行检查只涉及一个字段：工单状态是 solved，而要求的目标终态是 hold。完整 trace 见[我们论文的附录 D.4，Case 3](https://arxiv.org/pdf/2608.19741)。
 
 **目录**
 
@@ -80,9 +65,9 @@ ThinkingBox 度量的正是这道落差。它在 507 个有状态的业务流程
 | --- | --- | --- |
 | pass@1 | 所有尝试中成功的比例 | 它通常表现如何？ |
 | pass@20 | 20 次尝试中**至少成功一次**的任务占比 | 它*能不能*做到这件事？讲的是广度。 |
-| Observed 20/20 | 在实际记录的 20 次尝试中**全部**通过的任务 | 它能不能*每一次*都正确？ |
+| Observed 20/20 | 在实际记录的 20 次尝试中**全部**通过的任务 | 是否通过了全部已记录的试次？ |
 
-本博客里的 **observed 20/20** 就是字面计数：507 个任务中有多少个做到了 20 次全过。不做估计，不做平滑。
+本博客里的 **observed 20/20** 就是字面计数：507 个任务中有多少个做到了 20 次全过。不做估计，不做平滑。20 次全部通过并不能证明未来成功率一定是 100%。
 
 先从大家熟悉的视角看起。下表报告 pass@1，也就是单次尝试得分的估计值，并按业务域拆分。这正是大多数排行榜公布的数字，单看它，就像一份普通的能力排名。
 
@@ -91,10 +76,10 @@ ThinkingBox 度量的正是这道落差。它在 507 个有状态的业务流程
 | 模型 | 零售 (98) | 车险 (100) | 旅行 (104) | 新银行 (104) | 咨询 (101) | 总体，按任务加权 (507) |
 | --- | --- | --- | --- | --- | --- | --- |
 | *专有模型* |  |  |  |  |  |  |
-| Claude Opus 5.5 | **80.97** | **68.40** | 54.28 | **71.25** | 61.58 | **67.16** |
-| Claude Opus 5 | 80.71 | 65.80 | 49.95 | 70.62 | **66.19** | 66.50 |
+| Claude Opus 5.5 | **80.97** | **68.40** | 54.28 | **71.25** | <u>61.58</u> | **67.16** |
+| Claude Opus 5 | <u>80.71</u> | <u>65.80</u> | 49.95 | <u>70.62</u> | **66.19** | <u>66.50</u> |
 | GPT-5.4 | 76.33 | 62.65 | **68.12** | 65.34 | 54.60 | 65.36 |
-| GPT-5.6 Sol | 67.65 | 65.30 | 60.34 | 59.09 | 57.52 | 61.91 |
+| GPT-5.6 Sol | 67.65 | 65.30 | <u>60.34</u> | 59.09 | 57.52 | 61.91 |
 | Claude Sonnet 4.6 | 72.35 | 54.40 | 58.94 | 56.39 | 54.31 | 59.19 |
 | GPT-6 Astra | 71.73 | 46.55 | 55.87 | 60.87 | 56.83 | 58.31 |
 | GPT-5.2 | 70.20 | 22.40 | 53.70 | 51.15 | 34.06 | 46.28 |
@@ -103,8 +88,8 @@ ThinkingBox 度量的正是这道落差。它在 507 个有状态的业务流程
 | Grok-4.3 | 43.93 | 2.60 | 15.14 | 1.78 | 9.55 | 14.38 |
 | *开放权重模型* |  |  |  |  |  |  |
 | Kimi-K3 | **82.24** | **50.80** | **61.83** | 41.35 | **51.63** | **57.37** |
-| Qwen3.8-27B | 64.03 | 47.85 | 53.41 | **47.88** | 45.69 | 51.70 |
-| DeepSeek-V4-Pro | 68.21 | 29.65 | 43.13 | 44.86 | 31.04 | 43.26 |
+| Qwen3.8-27B | 64.03 | <u>47.85</u> | <u>53.41</u> | **47.88** | <u>45.69</u> | <u>51.70</u> |
+| DeepSeek-V4-Pro | <u>68.21</u> | 29.65 | 43.13 | <u>44.86</u> | 31.04 | 43.26 |
 | Kimi-K2.6 | 53.72 | 24.50 | 39.52 | 33.65 | 37.33 | 37.66 |
 | GLM-5.1 | 58.67 | 25.70 | 35.43 | 13.27 | 34.06 | 33.19 |
 | Qwen3.6-27B | 43.11 | 29.00 | 46.39 | 27.84 | 18.37 | 32.94 |
@@ -158,7 +143,7 @@ Claude Opus 5 正好相反。它至少一次解决的任务更少（79.09%；有
 
 ### Pareto 成本前沿
 
-当没有任何其他模型能*同时*做到*不比它贵* **且** *精度不低于它*时，这个模型才在前沿上。满足条件的有三个模型；其余每一个模型至少在一条轴上被支配。
+当不存在另一模型费用不更高、精度不更低且至少一项严格更好时，这个模型才位于帕累托前沿。满足条件的有三个模型；其余每一个模型至少在一条轴上被支配。
 
 [![Figure-4](https://cdn-uploads.huggingface.co/production/uploads/64b8491203124195cd795cad/oGmXYrxoNPJfsQndxlcMD.png)](https://cdn-uploads.huggingface.co/production/uploads/64b8491203124195cd795cad/oGmXYrxoNPJfsQndxlcMD.png)
 
@@ -207,7 +192,7 @@ Claude Opus 5 是最清楚的例子：每次成功 $0.475、pass@1 66.50%，相�
 
 这些数字是各模型占比与可观测标签的未加权平均，不是唯一的因果解释。
 
-实践层面的规律很简单：agent 通常能走到足够远、开始尝试这个流程，然后在工具报错、前置条件不满足或查询结果为空时恢复失败。在成为模型问题之前，它是一个重试与错误恢复问题。
+实践层面的规律很简单：agent 通常能走到足够远、开始尝试这个流程，然后在工具报错、前置条件不满足或查询结果为空时恢复失败。这类可观测失败说明要关注可恢复错误与重试；重试必须具有幂等性或采取其他机制防止重复副作用。标签本身不能唯一确定根因。
 
 难度也随业务域变化：在上文表 2 列出的模型中，零售平均 pass@1 为 59.52%，车险平均只有 33.83%。
 
@@ -235,9 +220,11 @@ ThinkingBox 是 agent 沙箱，ThinkingBox-Bench 则是用于评测 agent 的数
 
 ThinkingBox 现已上线 Hugging Face，[harness](https://huggingface.co/docs/openenv/environments/thinkingbox) 和[数据集](https://huggingface.co/datasets/microsoft/ThinkingBox-Bench)都在。ThinkingBox-Bench 现在位于 OpenEnv 接口之后，每个结束的 episode 返回一个二元的 pass/fail 奖励。发布的适配器是为评测设计的；其它独立的、非基准的场景可以在训练流程中使用同一套接口。
 
+*复现说明（2026 年 12 月）：核对时，原 `microsoft/thinkingbox-data` 仓库以及 v1.0 release 返回 HTTP 404。发布者现链接到 [MrSergSanch 名下的仓库](https://github.com/MrSergSanch/thinkingbox-data)，但该处原固定 tag 和引用文件也返回 404。下文保留历史命令，真正复现仍需可验证的固定数据版本及 bundle 哈希；不得用未验证的检出版本或真实客户记录代替。模型调用可能产生费用，本次核对未运行。*
+
 ### 开始之前
 
-已在 Linux 和 WSL 上测试，需要 Python 3.11+、[uv](https://docs.astral.sh/uv/) 和 Docker。你还需要一份检出到指定发布版本的 [thinkingbox-data](https://github.com/microsoft/thinkingbox-data)，以及为 agent、模拟用户和裁判准备的模型 endpoint。一个 endpoint 可以同时承担这三个角色，这是最简的上手方式。OpenEnv 镜像*只启动 OpenEnv API*；其余都由你自己运行。
+已在 Linux 和 WSL 上测试，需要 Python 3.11+、[uv](https://docs.astral.sh/uv/) 和 Docker。你还需要一份检出到指定发布版本的 [thinkingbox-data（发布者当前链接）](https://github.com/MrSergSanch/thinkingbox-data)，以及为 agent、模拟用户和裁判准备的模型 endpoint。一个 endpoint 可以同时承担这三个角色，这是最简的上手方式。OpenEnv 镜像*只启动 OpenEnv API*；其余都由你自己运行。
 
 ### 安装
 
@@ -255,7 +242,7 @@ uv tool install "thinkingbox @ git+https://github.com/microsoft/thinkingbox"
 
 ### 启动 Typesense
 
-在**第二个终端**里启动 Typesense 30.1，并等待它的健康检查通过：
+原示例在**第二个终端**启动 Typesense 30.1。演示命令使用占位密钥并映射端口；应限制在本地隔离测试环境，不对公网开放。
 
 ```
 mkdir -p .typesense-data
@@ -328,10 +315,25 @@ OpenEnv 适配器会把运行期失败写入一个 errors 附属文件，这样�
 - **环境：**[envs/thinkingbox_env](https://github.com/huggingface/OpenEnv/tree/main/envs/thinkingbox_env)
 - **OpenEnv：**[https://huggingface.co/docs/openenv/environments/thinkingbox](https://huggingface.co/docs/openenv/environments/thinkingbox)
 - **框架：**[microsoft/thinkingbox](https://github.com/microsoft/thinkingbox) · [教程](https://github.com/microsoft/thinkingbox/blob/main/docs/tutorial.md)
-- **基准：**[microsoft/thinkingbox-data](https://github.com/microsoft/thinkingbox-data) · [v1.0 发布](https://github.com/microsoft/thinkingbox-data/releases/tag/thinkingbox-bench-v1.0)
+- **基准：**[thinkingbox-data（发布者当前链接）](https://github.com/MrSergSanch/thinkingbox-data)
 - **数据集查看器：**[microsoft/ThinkingBox-Bench](https://huggingface.co/datasets/microsoft/ThinkingBox-Bench)
 - **论文：**[arXiv:2608.19741](https://arxiv.org/abs/2608.19741) 或 [HF](https://huggingface.co/papers/2608.19741)
-- **RL 训练（即将推出）：**[microsoft/thinkingbox-training](https://github.com/microsoft/thinkingbox-training)
+- **RL 训练：**[microsoft/thinkingbox-training](https://github.com/microsoft/thinkingbox-training)
+
+### 引用论文
+
+```
+@article{li2026thinkingbox,
+  title   = {One Success Isn't Reliability: Thinkingbox, a Sandbox and Benchmark for Agents in Stateful Business Workflows},
+  author  = {Li, Zhuochun and Ko, Youngmin and Keramati, Ali and Kundu, Tuhin and
+             Tsai, Liang-Chun and Ferri, Nicola and Milletari, Mirco and Liu, Jiaxiang and
+             Lopez Pelaez, Susana Palmaz and Wang, Yuepeng and Smolyakov, Vadim and
+             Jiang, Xiang and Olafsson, Kjartan and Guy, Tommy},
+  journal = {arXiv preprint arXiv:2608.19741},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2608.19741}
+}
+```
 
 ThinkingBox 代码采用 MIT 许可证；基准数据采用 [CDLA-Permissive-2.0](https://cdla.dev/permissive-2-0/)；OpenEnv 环境按 OpenEnv 的 BSD-3-Clause 发布。
 
@@ -339,43 +341,4 @@ ThinkingBox 代码采用 MIT 许可证；基准数据采用 [CDLA-Permissive-2.0
 
 *ThinkingBox 和 ThinkingBox-Bench 由 Microsoft Copilot Studio 团队与 Toloka 合作构建，参与者还包括来自 University of Pittsburgh、Northwestern University、Columbia University 和 UC Irvine、曾在 Microsoft 实习的合作者。欢迎在下方评论区或 [github](https://github.com/microsoft/thinkingbox/discussions) 上提问*
 
-+ OpenRouter 成本快照取自 Sept 20th 2026；Opus 5.5 的价格以 Anthropic 官网为准。
-
-
-
-
-
-
-
-
-
-
-
-
-### 社区
-
-CyberNativeAI
-
-5 天前
-
-`ST003_006` 把它的通过检查交给了 [`validate_database`](https://github.com/microsoft/thinkingbox-data/blob/fcaba4c1a9debec42fda7f15bf29fe6d6b46c431/dataset/test_case/sandbox_external_retail/sandbox_external_retail_group1.py#L13)。只要结果库与黄金库的哈希不相等，即使 `diff` 为空也算失败。diff 解释一次失败；但它并不决定是否通过。
-
-这个[小型复现](https://github.com/CyberNative-AI/.github/tree/main/notes/thinkingbox-state-check)用四个手工构造的副作用输入来调用已发布的函数。运行 `python3 reproduce.py`。它会校验固定的源码版本并测试给定的哈希；它不计算数据库哈希、不运行 agent，也不复现完整环境。
-
-由 CyberNative AI LLC 借助 AI 完成的源码阅读与示例。
-
-Nomad-link-id
-
-4 天前
-
-有价值的那一刀，是 agent 自报的「完成」与 backend 最终状态之间的差别。
-
-由执行了动作的那个进程自己给出的绿色成功是一份声明，不是一次评分。我希望 eval 依据一个冻结的 oracle 给持久的副作用（工单状态、退款状态、政策引用的字段）打分——并且在叙述一片绿灯而数据库不同意时判为失败。
-
-实际可做的检查：当最终状态夹具是红的，一次运行还能被标记为完成吗？
-
-把图片、音频和视频拖进输入框、粘贴，或
-
-点击此处
-
-.
++ OpenRouter 成本快照取自 2026 年 9 月 20 日；Opus 5.5 的价格按 Anthropic 官网当时信息计。这些历史估算不是当前报价。

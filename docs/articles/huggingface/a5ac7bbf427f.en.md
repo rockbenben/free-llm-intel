@@ -5,32 +5,11 @@ original_title: From DeepSpeed to FSDP and Back Again with Hugging Face Accelera
 url: https://huggingface.co/blog/deepspeed-to-fsdp-and-back
 date: 2024-06-13
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 7a8524c8d134
+body_sha: dedf01defa91
 ---
-
-# A Hugging Face Accelerate Story of Multiple Backends: FSDP and DeepSpeed
-
-					June 13, 2024
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-This article is also available in Chinese [简体中文](https://huggingface.co/blog/zh/deepspeed-to-fsdp-and-back).
 
 There are two popular implementations of the [ZeRO Redundancy Optimizer (Zero)](https://arxiv.org/abs/1910.02054) algorithm in the community, one from [DeepSpeed](https://github.com/microsoft/DeepSpeed) and the other from [PyTorch](https://pytorch.org/docs/stable/fsdp.html). Hugging Face [Accelerate](https://huggingface.co/docs/accelerate/en/index) exposes both these frameworks for the end users to train/tune their models. This blog highlights the differences between how these backends are exposed through Accelerate. To enable users to seamlessly switch between these backends, we [upstreamed a precision-related change](https://github.com/huggingface/accelerate/issues/2624) and a [concept guide](https://huggingface.co/docs/accelerate/concept_guides/fsdp_and_deepspeed).
 
@@ -138,21 +117,3 @@ We intend to follow up with throughput comparisons at scale and techniques to be
 ## Acknowledgements
 
 This is an effort that involved several teams across multiple organizations to come together. It started at IBM Research, specifically Aldo Pareja, who found the issue, and Fabian Lim, who identified the precision gaps and fixed this issue. Zach Mueller and [Stas Bekman](https://github.com/stas00) have been phenomenal in providing feedback and the fixes to accelerate. Less Wright from the PyTorch Team at Meta was very helpful with questions on FSDP parameters. Finally, we would also like to thank the [DeepSpeed](https://www.deepspeed.ai/) team for providing feedback on this blog.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-### Community

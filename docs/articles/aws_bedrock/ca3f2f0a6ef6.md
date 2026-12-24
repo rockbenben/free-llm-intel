@@ -1,15 +1,15 @@
 ---
 vendor: aws_bedrock
-title: The art and science of hyperparameter optimization on Amazon Nova Forge
+title: Amazon Nova Forge 上超参数优化的艺术与科学
 original_title: The art and science of hyperparameter optimization on Amazon Nova Forge
 url: https://aws.amazon.com/blogs/machine-learning/the-art-and-science-of-hyperparameter-optimization-on-amazon-nova-forge
 date: 2026-06-02
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: a4499b1a0cfc
+body_sha: dfdf5b6224a4
 ---
 
 # Amazon Nova Forge 上超参数优化的艺术与科学
@@ -103,25 +103,25 @@ Amazon Nova Forge 支持两种训练模式，它们决定训练期间模型参�
 
 如果你有带标签的示范以及可验证的奖励函数（先 SFT 再 RFT）：
 
-- 先用 LoRA 做 SFT，教会目标行为并建立基线能力。
-- 启用数据混合，并包含“推理-指令遵循”，以在领域适配过程中保留模型遵循结构化 prompt、产出格式良好输出的能力。
-- 直接使用默认学习率，不做修改。
-- 监控验证 loss 以选出最好的 SFT 检查点。
-- 在该 SFT 检查点上升级到 RFT，通过奖励信号进一步优化。
-- 只有在用 LoRA 验证过该方法之后，再考虑全秩训练。
-- 在生产部署之前，对你的领域任务和通用基准都做充分测试（示例见“实验与洞见”一节）。
+1. 先用 LoRA 做 SFT，教会目标行为并建立基线能力。
+2. 启用数据混合，并包含“推理-指令遵循”，以在领域适配过程中保留模型遵循结构化 prompt、产出格式良好输出的能力。
+3. 直接使用默认学习率，不做修改。
+4. 监控验证 loss 以选出最好的 SFT 检查点。
+5. 在该 SFT 检查点上升级到 RFT，通过奖励信号进一步优化。
+6. 只有在用 LoRA 验证过该方法之后，再考虑全秩训练。
+7. 在生产部署之前，对你的领域任务和通用基准都做充分测试（示例见“实验与洞见”一节）。
 
 如果你能定义可验证的结果，但难以规模化地为响应打标签（只用 RFT）：
 
-- 先在你的任务的有代表性样本上评估基础模型表现。
-- 如果基础模型的正向奖励超过约 5%，直接开始 RFT。
-- 如果奖励分数持续接近零，回退到 SFT。模型需要具备基线能力，奖励引导的学习才能生效。
+1. 先在你的任务的有代表性样本上评估基础模型表现。
+2. 如果基础模型的正向奖励超过约 5%，直接开始 RFT。
+3. 如果奖励分数持续接近零，回退到 SFT。模型需要具备基线能力，奖励引导的学习才能生效。
 
 如果基础模型缺乏你的任务所需的领域词汇或知识，就从 CPT 开始：
 
-- 运行 CPT，从无标注文本中吸收领域知识。
-- 随后做 SFT。用于 CPT 的预训练检查点没有指令调优，因此 CPT 之后必须做 SFT 才能让模型有用。
-- 之后可以选择再做 RFT，进一步优化表现。
+1. 运行 CPT，从无标注文本中吸收领域知识。
+2. 随后做 SFT。用于 CPT 的预训练检查点没有指令调优，因此 CPT 之后必须做 SFT 才能让模型有用。
+3. 之后可以选择再做 RFT，进一步优化表现。
 
 ## 参数配置
 
@@ -237,3 +237,8 @@ RFT 引入了 CPT 或 SFT 中不存在的额外参数。
 作者们感谢来自 AWS AGI Customization Science 团队的 Zheng Du、Bharathan Balaji、Anjie Fang 与 Mengnong Xu 提供的技术指导。
 
 ## 关于作者
+
+- Nishant Dhiman
+- Nicholas Moore
+- Greg Macsok
+- Jeetendra Vaidya

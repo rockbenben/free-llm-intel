@@ -5,39 +5,23 @@ original_title: Introducing Daggr: Chain apps programmatically, inspect visually
 url: https://huggingface.co/blog/daggr
 date: 2026-01-29
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: bbc145249045
+body_sha: 67f7a734be88
 ---
-
-# Introducing Daggr: Chain apps programmatically, inspect visually
-
-					January 29, 2026
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 **TL;DR:** [Daggr](https://github.com/gradio-app/daggr) is a new, open-source Python library for building AI workflows that connect Gradio apps, ML models, and custom functions. It automatically generates a visual canvas where you can inspect intermediate outputs, rerun individual steps, and manage state for complex pipelines, all in a few lines of Python code!
 
+[Watch video](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/daggr-blog/daggr.mp4)
+
 ## Table of Contents
 
-- [Background](https://huggingface.co/blog/daggr#background)
-- [Getting Started](https://huggingface.co/blog/daggr#getting-started)
-- [Sharing Your Workflows](https://huggingface.co/blog/daggr#sharing-your-workflows)
-- [End-to-End Example with Different Nodes](https://huggingface.co/blog/daggr#end-to-end-example-with-different-nodes)
-- [Next Steps](https://huggingface.co/blog/daggr#next-steps)
+1. [Background](https://huggingface.co/blog/daggr#background)
+2. [Getting Started](https://huggingface.co/blog/daggr#getting-started)
+3. [Sharing Your Workflows](https://huggingface.co/blog/daggr#sharing-your-workflows)
+4. [End-to-End Example with Different Nodes](https://huggingface.co/blog/daggr#end-to-end-example-with-different-nodes)
+5. [Next Steps](https://huggingface.co/blog/daggr#next-steps)
 
 ## Background
 
@@ -110,7 +94,7 @@ graph = Graph(
 graph.launch()
 ```
 
-That's it. Run this script and you get a visual canvas served on port 7860 launched automatically, as well as a shareable live link, showing both nodes connected, with inputs you can modify and outputs you can inspect at each step.
+That's it. Run this script and you get a visual canvas served on port 7860 launched automatically, (a public share link requires the sharing option described below), showing both nodes connected, with inputs you can modify and outputs you can inspect at each step.
 
 [![App](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/daggr-blog/app1.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/daggr-blog/app1.png)
 
@@ -118,7 +102,7 @@ That's it. Run this script and you get a visual canvas served on port 7860 launc
 
 Daggr supports three types of nodes:
 
-**GradioNode** calls a Gradio Space API endpoint or locally served Gradio app. Passing `run_locally=True`, Daggr automatically clones the Space, creates an isolated virtual environment, and launches the app. If local execution fails, it gracefully falls back to the remote API.
+**GradioNode** calls a Gradio Space API endpoint or locally served Gradio app. Passing `run_locally=True`, Daggr automatically clones the Space, creates an isolated virtual environment, and launches the app. The article says it falls back to the remote API if local execution fails. This may transmit inputs externally, so the option must not be treated as a strict offline guarantee.
 
 ```
 node = GradioNode(
@@ -162,7 +146,7 @@ node = InferenceNode(
 
 ### Sharing Your Workflows
 
-Generate a public URL with Gradio's tunneling:
+Generate a public URL with Gradio’s tunneling; this can expose the workflow to others, so check access and data scope first:
 
 ```
 graph.launch(share=True)
@@ -174,12 +158,12 @@ For permanent hosting, deploy on Hugging Face Spaces using the Gradio SDK—just
 
 We will now develop an app that takes in an image and generates a 3D asset. This demo can run on daggr 0.4.3. Here are the steps:
 
-- **Take an image, remove the background:** For this, we will clone the [BiRefNet Space](https://huggingface.co/spaces/merve/background-removal) and run it locally.
-- **Downscale the image for efficiency:** We will write a simple function for this with FnNode.
-- **Generate an image in 3D asset style for better results:** We will use InferenceNode with [Flux.2-klein-4B model](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B) on Inference Providers.
-- Pass the output image to a 3D generator: We will send the output image to the Trellis.2 Space hosted on Spaces.
+1. **Take an image, remove the background:** For this, we will clone the [BiRefNet Space](https://huggingface.co/spaces/merve/background-removal) and run it locally.
+2. **Downscale the image for efficiency:** We will write a simple function for this with FnNode.
+3. **Generate an image in 3D asset style for better results:** We will use InferenceNode with [Flux.2-klein-4B model](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B) on Inference Providers.
+4. Pass the output image to a 3D generator: We will send the output image to the Trellis.2 Space hosted on Spaces.
 
-> Spaces that are run locally might take models to CUDA (with to.(“cuda”)) or ZeroGPU within the application file. To disable this behavior to run the model on CPU (useful if you have a device with no NVIDIA GPU) duplicate the Space you want to use and clone it.
+> Spaces that are run locally might take models to CUDA (with `.to("cuda")`) or ZeroGPU within the application file. To disable this behavior to run the model on CPU (useful if you have a device with no NVIDIA GPU) duplicate the Space you want to use and clone it.
 
 The resulting graph looks like below.
 
@@ -206,7 +190,7 @@ background_remover = GradioNode(
 )
 ```
 
-For the second step, we need to write a helper function to downscale the image and pass it to `FnNode`.
+For the second step, the published excerpt uses `Any` and `uuid`, which need imports in the full script. We need to write a helper function to downscale the image and pass it to `FnNode`.
 
 ```
 from PIL import Image
@@ -248,7 +232,7 @@ downscaler = FnNode(
 )
 ```
 
-We will now write the `InferenceNode` with the Flux model.
+We will now write the `InferenceNode` with the Flux model. The external inference provider may incur charges.
 
 ```
 flux_enhancer = InferenceNode(
@@ -304,7 +288,7 @@ You can find the complete example running in [this Space](https://huggingface.co
 
 Daggr is in beta and intentionally lightweight. APIs may change between versions, and while we persist workflow state locally, data loss is possible during updates. If you have feature requests or find bugs, please open an issue [here](https://github.com/gradio-app/daggr/issues). We’re looking forward to your feedback! Share your daggr workflows on socials with Gradio for a chance to be featured. Check out all the featured works [here](https://huggingface.co/collections/ysharma/daggr-hf-spaces).
 
-### Community
+## Selected author discussion (2026)
 
 ArseniyPerchik
 
@@ -314,9 +298,6 @@ Jan 31
 edited Jan 31
 
 What about conditional nodes? I mean the node where the next selected node is determined based on the current node's output.
-
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/1621947938344-noauth.png)](https://huggingface.co/abidlabs)
-
 
 abidlabs
 
@@ -332,9 +313,6 @@ Feb 5
 
 why not jupyternotebook
 
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/1621947938344-noauth.png)](https://huggingface.co/abidlabs)
-
-
 abidlabs
 
 Article author
@@ -343,34 +321,4 @@ Feb 5
 
 Do you have any issues running Daggr in a jupyter notebook? It should be supported, but if run into issues, please feel free to open an issue here: [https://github.com/gradio-app/daggr](https://github.com/gradio-app/daggr)
 
-MatthewFrank
-
-Feb 9
-
-The visual inspection capability for chained apps is brilliant! Being able to see the flow programmatically while maintaining visibility is so important for debugging and understanding system behavior. Speaking of visualizing system flows, I've been using InfraSketch ([https://www.infrasketch.net/](https://www.infrasketch.net/)) for documenting our application architectures—it generates diagrams from plain English descriptions and lets you refine through conversation. It's been a great complement to tools like Daggr for communicating the overall system design to the broader team.
-
-Funnelsflex
-
-Feb 21
-
-
-edited Mar 3
-
-This is a solid approach to pipeline transparency. Working with Funnelsflex deployments, we often see a friction point between rigid UI funnel builders and the flexibility of raw Python scripts. Daggr seems to bridge that gap by keeping the logic in the code where it belongs, while providing the visual state persistence that’s usually missing in standard Gradio chains.
-
-The ability to rerun individual nodes without triggering the entire inference stack is a huge win for debugging complex flexible workflows. I’m curious to see how it handles state management when scaling to high-concurrency environments, but for rapid prototyping and 'inspectable' AI apps, it’s a very clean implementation.
-[https://funnelsflex.io/](https://funnelsflex.io/)
-
-
-
-
-
-
-
-
-
-## Models mentioned in this article 1
-
-## Spaces mentioned in this article 4
-
-## Collections mentioned in this article 1
+*These are the author’s replies at the time, not a guarantee of current feature availability.*

@@ -5,43 +5,11 @@ original_title: Open R1: Update #2
 url: https://huggingface.co/blog/open-r1/update-2
 date: 2025-02-10
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 30bc6b7e5ba8
+body_sha: 7c01ae484ce1
 ---
-
-# Open R1: Update #2
-
-Team
-
-Article
-
-					February 10, 2025
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 [![image/png](https://cdn-uploads.huggingface.co/production/uploads/61c141342aac764ce1654e43/7QROrgiDUrccMrPCmlvwv.png)](https://cdn-uploads.huggingface.co/production/uploads/61c141342aac764ce1654e43/7QROrgiDUrccMrPCmlvwv.png)
 
@@ -64,7 +32,7 @@ However, the reasoning traces used for distillation have not been released publi
 What’s new in OpenR1 dataset compared to existing datasets:
 
 - **800k R1 reasoning traces**: We generate two answers for 400k problems using [DeepSeek R1](https://huggingface.co/deepseek-ai/DeepSeek-R1). The filtered dataset contains **220k problems** with correct reasoning traces.
-- **512 H100s running locally**: Instead of relying on an API, we leverage [vLLM](https://github.com/vllm-project/vllm/) and [SGLang](https://github.com/sgl-project/sglang?) to run generations locally on our science cluster, generating **180k reasoning traces per day**.
+- **512 H100s running locally**: Instead of relying on an API, we leverage [vLLM](https://github.com/vllm-project/vllm/) and [SGLang](https://github.com/sgl-project/sglang/) to run generations locally on our science cluster, generating **180k reasoning traces per day**.
 - **Based on [NuminaMath 1.5](https://huggingface.co/datasets/AI-MO/NuminaMath-1.5):** we focus on math reasoning traces and generate answers for problems in NuminaMath 1.5, an improved version of the [NuminaMath-CoT](https://huggingface.co/datasets/AI-MO/NuminaMath-CoT) dataset.
 - **Automated filtering:** We apply [Math Verify](https://github.com/huggingface/Math-Verify) to only retain problems with at least one correct answer. We also leverage [Llama3.3-70B-Instruct](https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct) as a judge to retrieve more correct examples (e.g for cases with malformed answers that can’t be verified with a rules-based parser)
 - **We match the performance of [DeepSeek-Distill-Qwen-7B](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B)** by finetuning [Qwen-7B-Math-Instruct](https://huggingface.co/Qwen/Qwen2.5-Math-7B-Instruct) on our dataset.
@@ -77,7 +45,7 @@ To build OpenR1-220k, we prompt [DeepSeek R1](https://huggingface.co/deepseek-ai
 
 "Please reason step by step, and put your final answer within \boxed{}."
 
-We set a 16k token limit per generation, as our analysis showed that only 75% of problems could be solved in under 8k tokens, and most of the remaining problems required the full 16k tokens. Initially, we used vLLM for inference, achieving a throughput of 15 generations per hour per H100, and shared our generation scripts in previous updates and on the OpenR1 [repo](https://github.com/huggingface/open-r1). Recently, we started experimenting with **[SGLang](https://github.com/sgl-project/sglang) and we were able to generate 25 solutions per hour per H100 (almost 2x speedup!)**, enabling us to generate 300k problem solutions per day on 512 H100s. This allowed us to produce 800k reasoning traces in just a few days.
+We set a 16k token limit per generation, as our analysis showed that only 75% of problems could be solved in under 8k tokens, and most of the remaining problems required the full 16k tokens. Initially, we used vLLM for inference, achieving a throughput of 15 generations per hour per H100, and shared our generation scripts in previous updates and on the OpenR1 [repo](https://github.com/huggingface/open-r1). Recently, we started experimenting with **[SGLang](https://github.com/sgl-project/sglang/) and we were able to generate 25 solutions per hour per H100 (almost 2x speedup!)**, enabling us to generate 300k problem solutions per day on 512 H100s. This allowed us to produce 800k reasoning traces in just a few days.
 
 We generate two solutions per problem—and in some cases, four—to provide flexibility in filtering and training. This approach allows for rejection sampling, similar to DeepSeek R1’s methodology, and also makes the dataset suitable for preference optimisation methods like DPO.
 
@@ -146,9 +114,11 @@ We fine-tune Qwen2.5-Math-Instruct for 3 epochs on the `default` split of the da
 
 This dataset represents an initial version, providing a foundation for further refinement. The community can explore additional filtering strategies to improve performance, such as rejection sampling, which was used in DeepSeek R1 to enhance quality.
 
+> **Reading note:** The final-answer verifier and LLM judge check answer equivalence, not the correctness of every intermediate reasoning step. The currently accessible [official dataset card](https://huggingface.co/datasets/open-r1/OpenR1-Math-220k) lists 225,129 examples in `all` and 93,733 in `default`; the article uses rounded counts at release. The introductory 55.5% AIME24 result is attributed to DeepSeek, while this article’s own evaluation table reports 43.3% for that model and 36.7% for OpenR1. These are different evaluation reports, and the table does not support identical performance on every benchmark. The initial 180k/day and later 300k/day are consistent with 15 and 25 generations/hour/GPU respectively, assuming sustained throughput.
+
 ### Math-Verify improvements
 
-We identified several failure cases in Math-Verify during our inspection of the verification results. To address these issues, we implemented significant improvements and fixes. We strongly recommend updating to the latest version (0.5.2) to benefit from these enhancements:
+We identified several failure cases in Math-Verify during our inspection of the verification results. To address these issues, we implemented significant improvements and fixes. At publication in February 2025, the authors recommended version 0.5.2 to obtain these improvements:
 
 ```
 pip install math-verify==0.5.2
@@ -159,7 +129,8 @@ The following is the summary of the most important improvements:
 - Improved parsing and verification of text only answers (e.g $\text{E}$ == $E$)
 - Improved parsing of list of answers (e.g $1$ and $2$ and $3$ == $1,2,3$)
 - Fixed parsing of multiple boxed answers in single latex env (e.g $\boxed{1},\boxed{2}$ == {1,2})
-- Introduction of ordered tuples. Inferring whether the list is a tuple of set is very hard, and we therefore use the gold answer to guide us: (1,2,3) ≠ {3,2,1}; 1,2,3 == {3,2,1}; {3,2,1} == {1,2,3}
+- Introduction of ordered tuples. Inferring whether the list is a tuple of set is very hard, and we therefore use the gold answer to guide us:
+    - (1,2,3) ≠ {3,2,1}; 1,2,3 == {3,2,1}; {3,2,1} == {1,2,3}
 - Support for relational (e.g. lower than) in gold and interval in prediction (e.g $1 < x < 2$ == $(1,2)$)
 
 ## Community highlights
@@ -169,13 +140,13 @@ This week saw the community explore GRPO from many different angles, while multi
 ### GRPO in the wild
 
 - nrehiew [showed](https://x.com/nrehiew_/status/1887874867225063543) that applying GRPO directly to the Qwen2.5-0.5B base model yields ~51% accuracy on the GSM8k benchmark, which is a 10 point improvement over the Qwen2.5-0.5B-Instruct model. Impressive results like these have prompted many [discussions](https://x.com/abacaj/status/1888644577604563240) about the role of instruct data in pretraining, as people have not (yet) been able to obtain similar gains when applying GRPO to other base models like Llama 3. In particular, [researchers at Sea AI Lab (SAIL) showed](https://www.notion.so/Open-R1-Update-2-1961384ebcac80efb364e947cec44c91?pvs=21) that base models can be easily prompted to produce self-reflection and that the “aha” moment from the DeepSeek-R1 paper may be more a symptom of the base model than the RL optimisation process.
-- Unsloth have applied their [optimisation magic](https://unsloth.ai/blog/r1-reasoning) to enable models up to 15B parameters to be trained with GRPO with just 15GB VRAM 🤯. This means you can now use GRPO in Google Colab for free!
+- Unsloth have applied their [optimisation magic](https://unsloth.ai/blog/r1-reasoning) to enable models up to 15B parameters to be trained with GRPO with just 15GB VRAM 🤯. This was presented as a way to run GRPO in Colab’s free tier at the time, subject to the available hardware and runtime quota; it is not a current free-compute guarantee.
 - Wing Lian from [Axolotl](https://github.com/axolotl-ai-cloud/axolotl) has shown that [DoRA converges faster](https://x.com/winglian/status/1888951180606202028) than both LoRA and full-finetuning.
 - Alexander Doria found a way to [craft reward functions for poetry](https://x.com/Dorialexander/status/1886176543593894387). This is exciting as it provides one of the first public examples of GRPO being applied to a domain that is not conventionally treated as “verifiable”.
 
 ### Evaluation
 
-The first part of the [AIME 2025](https://artofproblemsolving.com/wiki/index.php/2025_AIME_I?srsltid=AfmBOoqknvf_6DwLAOY55UF1k21ilYYaSwo7QWzl9impFvE_XXMpfY7r) was released this week, which consists of 15 difficult math problems that are used to train high school students for the International Math Olympiad. In the past year, AIME 2024 has stood as the main benchmark to probe the mathematical capabilities of LLMs and the community was excited to see how well models performs on a new set of unseen problems:
+The first part of the [AIME 2025](https://artofproblemsolving.com/wiki/index.php/2025_AIME_I?srsltid=AfmBOoqknvf_6DwLAOY55UF1k21ilYYaSwo7QWzl9impFvE_XXMpfY7r) was released this week, which consists of 15 challenging competition mathematics problems. In the past year, AIME 2024 has stood as the main benchmark to probe the mathematical capabilities of LLMs and the community was excited to see how well models performs on a new set of unseen problems:
 
 - Researchers as [ETH Zurich](https://x.com/mbalunovic/status/1887962694659060204) evaluated a range of closed and open models, finding that the [performance drift](https://x.com/9hills/status/1888742869625905536) is far less than expected, typically in the range of 10-20 percentage points.
 - However, [Dimitris Papailiopoulos](https://x.com/DimitrisPapail/status/1888325914603516214) found that several of the AIME 2025 problems already existed on internet forums! This may act as a form of accidental train-test leakage, which highlights [how difficult it is to create novel problems](https://x.com/hyhieu226/status/1888653916663132319) for LLMs to solve.
@@ -209,160 +180,3 @@ Similarly, [Demystifying Long Chain-of-Thought Reasoning in LLMs](https://arxiv.
 Now that GRPO is humming in TRL, we are running an extensive set of experiments to understand which hyperparameters and reward functions have the greatest impact on training. You can follow our progress in the [community tab](https://huggingface.co/spaces/open-r1/README/discussions/15) and will write up our findings in the next update!
 
 If you want to contribute check out the [**open-r1 repository on GitHub**](https://github.com/huggingface/open-r1) or follow the [**Hugging Face open-r1 org**](https://huggingface.co/open-r1).
-
-### Community
-
-Ihor
-
-Feb 10, 2025
-
-Thanks for sharing your results and describing the background of what happened around GRPO research last week. Do you plan to test classical distillation, not just fine-tuning on reasoning traces?
-
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/651e96991b97c9f33d26bde6/-Bqs6qrmz0yCfwtB2e-6q.jpeg)](https://huggingface.co/eliebak)
-
-
-eliebak
-
-Article author
-
-Feb 10, 2025
-
-
-edited Feb 10, 2025
-
-Yes that's something we might also try!
-
-ryanmarten
-
-Feb 11, 2025
-
-This is awesome! Great work!
-
-chansung
-
-Feb 11, 2025
-
-somewhat ambiguous point:
-
-- with Math Verify, the size of filtered dataset is 220k (55% or 400k)
-- with LLM based evaluation, the size of retrieved data from rejected sampling is 28k
-
-But, this article claims as below:
-
-> By combining rule-based verification (Math Verify) with LLM-based evaluation, we improve dataset quality while maintaining scale. The final dataset consists of 220k problems with verified reasoning traces, making it a valuable resource for training reasoning models
-
-I think the size should be 248k? otherwise, it seems like the LLM based evaluation hasn't been included in the final dataset.
-
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/61c141342aac764ce1654e43/81AwoT5IQ_Xdw0OVw7TKu.jpeg)](https://huggingface.co/loubnabnl)
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/1613655355830-noauth.png)](https://huggingface.co/anton-l)
-
-
-loubnabnl
-
-Article author
-
-Feb 11, 2025
-
-We only applied Llama verification to the `default` subset, those rejected by Math Verify from the `extended` subset didn't go through a second verification step. We can release the unfiltered data with 400k problems if the community wants to do different filtering.
-
-chansung
-
-Feb 11, 2025
-
-kind of wondering about the following statement
-
-> achieving a throughput of 15 generations per hour per H100
-
-Since DeepSeek-R1 can't fit into a single H100 (and based on [Update #2](https://huggingface.co/blog/open-r1/update-1), the model fits into 8xH100), how do you measure the throughput of H100? maybe 15*8 = 120 by 8xH100?
-
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/61c141342aac764ce1654e43/81AwoT5IQ_Xdw0OVw7TKu.jpeg)](https://huggingface.co/loubnabnl)
-
-
-loubnabnl
-
-Article author
-
-Feb 11, 2025
-
-
-edited Feb 11, 2025
-
-The model actually fits on two 8xH100 [https://huggingface.co/blog/open-r1/update-1#synthetic-data-generation](https://huggingface.co/blog/open-r1/update-1#synthetic-data-generation)
-And the 15 generations per hour per H100 is the throughput on four nodes divided by 32 GPUs (4 to avoid the cache filling up)
-
-buildmine10
-
-Feb 11, 2025
-
-The discussions about SFT in pre training. If I understand correctly, the idea is that models that have pretraining data that contains some instruct data tend to learn to reason while those without any instruct data don't ever figure out how to reason.
-
-zhaochenyang20
-
-Feb 12, 2025
-
-hello, we are the SGLang team from lmsys.org. I am Chenyang, the project manager. Together with a bunch of great people, we are working on integrating SGLang into OpenR1. We have been working on OpenR1 for over a week. And we have done work on distill label, GRPO, and lighteval.
-
-We are planning to submit PRs to you but see that you are also using SGLang in this post:
-
-[https://huggingface.co/blog/open-r1/update-2](https://huggingface.co/blog/open-r1/update-2)
-
-We are reaching out to collaborate so that we both do not waste our time working on the same thing. Thanks!
-
-If you feel interested, can be reached out by [chenyang.zhao@sglang.ai](mailto:chenyang.zhao@sglang.ai)
-
-NickL77
-
-Feb 12, 2025
-
-Would also be nice to include the performance of Qwen2.5-Math-Instruct and Qwen2.5-7B-Instruct to quantify the improvement using reasoning trace SFT distillation.
-
-esheep
-
-Feb 13, 2025
-
-How exactly is the Qwen/Qwen2.5-Math-RM-72B model used? Is it solely for ranking multiple answers? Can it also serve as a tool to validate whether the answers are correct?
-
-phoebus27
-
-Feb 17, 2025
-
-Great work ！I have some questions about the values ​​in the performance comparison table. According to DeepSeek's paper, DeepSeek-Distill-Qwen-7B's performance in MATH-500 and AIME24 is 92.8 and 55.5 respectively, which seems to be very different from the values ​​in the table (especially AIME24). I don't know if there is any gap. Looking forward to your response, thanks
-
-ngxson
-
-Feb 17, 2025
-
-📻 🎙️ Hey, I made a podcast about this blog post, check it out!
-
-*This podcast is generated via [ngxson/kokoro-podcast-generator](https://huggingface.co/spaces/ngxson/kokoro-podcast-generator), using DeepSeek-R1 and Kokoro-TTS*
-
-kaiwenw
-
-Feb 19, 2025
-
-Hi, thanks for the great work! I'm wondering if the data filtering code can be made public? I'm using Math-Verify to double check some of your labels and couldn't reproduce some labels -- it seems that some solutions are not parsed correctly with the default math_verify.parse function. Thank you! cc. [@loubnabnl](https://huggingface.co/loubnabnl)  [@lewtun](https://huggingface.co/lewtun)  [@eliebak](https://huggingface.co/eliebak)
-
-Oasis-0927
-
-Feb 21, 2025
-
-Thanks for this great work. Would you please explain that OpenR1-Qwen-7B is trained through LORA or full-finetune?
-
-tgehr
-
-Feb 26, 2025
-
-
-edited Feb 26, 2025
-
-Thanks a lot for making this available! Note that [https://matharena.ai](https://matharena.ai) is joint work between ETH and INSAIT (not only ETH). Would be good to update this in the text.
-
-chenth
-
-May 30, 2025
-
-Hi, thanks for the impressive work on Open R1!
-
-I had a question about the data processing for SFT. From what I understand, the training uses the default dataset. Since this dataset contains multiple responses per question, I'm curious how the final SFT training data was constructed.
-
-Were all the responses used during training, or was there a filtering step to select only the correct or high-quality answers? Any clarification on this would be greatly appreciated.

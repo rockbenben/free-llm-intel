@@ -1,20 +1,21 @@
 ---
 vendor: aws_bedrock
 title: Enable AI agents to pay for AWS Marketplace x402 products with Amazon Bedrock AgentCore payments
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/enable-ai-agents-to-pay-for-aws-marketplace-x402-products-with-amazon-bedrock-agentcore-payments
 date: 2026-11-19
 lang: en
-captured: 2026-11-20
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: c3a5e4d6b0fd
+body_sha: 2b717bac9e93
 ---
-
 
 # Enable AI agents to pay for AWS Marketplace x402 products with Amazon Bedrock AgentCore payments
 
 When Amazon Bedrock AgentCore payments became [generally available](https://aws.amazon.com/blogs/machine-learning/amazon-bedrock-agentcore-payments-is-now-generally-available-enabling-agents-to-transact-safely-and-autonomously-at-scale/) in August 2026, agents could autonomously pay for paid APIs, MCP servers, and web content over open protocols like x402 and MPP with payment limits and full observability. Today we extend that autonomy to [AWS Marketplace](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-process-payment.html#payments-process-payment-aws-billing), so agents can discover and buy x402-enabled software, APIs, data, and content, and pay in USD on the agent developer’s AWS bill, removing the need for stablecoin wallets or API keys.
+
+![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/19/awsbilling-ecosystem-transparent.png)
 
 Figure 1: Overview of AgentCore payments showing the new AWS Billing integration for purchasing on AWS Marketplace
 
@@ -51,6 +52,8 @@ The agent calls the endpoint and receives an x402 payload with price details. Th
 In this workflow, agents can apply their reasoning to decide which AWS Marketplace tool to use.
 
 ### How it works
+
+![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/19/x402-payment-flow.png)
 
 Figure 2: End-to-end flow of the sample solution using a Strands agent
 
@@ -126,3 +129,9 @@ With AgentCore payments, developers can build with open protocols like x402, whi
 - [AWS Marketplace launch blog post](https://aws.amazon.com/blogs/awsmarketplace/aws-marketplace-helps-humans-and-agents-buy-deploy-and-transact/).
 
 ## About the authors
+
+- Madhu Samhitha Vangara
+- Khusbu Mishra
+- Joshua Smith
+- Chidambaram Muthappan
+- Anil Nadiminti

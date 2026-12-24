@@ -5,11 +5,11 @@ original_title: How an AWS team detects dashboard content failures at scale usin
 url: https://aws.amazon.com/blogs/machine-learning/how-an-aws-team-detects-dashboard-content-failures-at-scale-using-amazon-bedrock
 date: 2026-09-02
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: d6d32c6a24de
+body_sha: 24a125c05f89
 ---
 
 # AWS 团队如何借助 Amazon Bedrock 大规模检测看板内容故障
@@ -48,13 +48,13 @@ body_sha: d6d32c6a24de
 
 为应对这些挑战，我们设计了一套由 AI 驱动的最后一公里自动化内容校验方案。下图从高层展示了该方案的工作流。
 
-![高层方案概览：定时抓取经 AI 分析流向看板负责人告警](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/31/ML-21432-1.png)
+[![高层方案概览：定时抓取经 AI 分析流向看板负责人告警](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/31/ML-21432-1.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/31/ML-21432-1.png)
 
 图 1：最后一公里自动化内容校验方案概览
 
 这幅高层视图勾勒了从定时抓取、经 AI 分析到负责人告警的流程。下图把它展开为端到端处理 pipeline，其中包括在原有视觉校验结构上新增的数值校验组件。
 
-![端到端 pipeline 图：五个处理阶段，第 3 阶段包含两套并行校验机制](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/31/ML-21432-2.png)
+[![端到端 pipeline 图：五个处理阶段，第 3 阶段包含两套并行校验机制](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/31/ML-21432-2.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/31/ML-21432-2.png)
 
 图 2：端到端处理 pipeline，展示五个阶段，以及第 3 阶段中的两套并行校验机制
 
@@ -127,3 +127,7 @@ body_sha: d6d32c6a24de
 我们也感谢这些专注的团队成员，他们的技术专长与贡献对产品落地至关重要：[Alfonso Mateos Vicente](https://www.linkedin.com/in/alfonso-mateos-vicente-064573223/)，商业智能实习生；[Chris Corcoran](https://www.linkedin.com/in/chris-corcoran-4705b833/)，可靠性工程负责人；[Kimiya Yokoo](https://www.linkedin.com/in/kimiya-yokoo/)，高级技术产品经理；[Matteo Paganotto](https://www.linkedin.com/in/matteo-paganotto-2831549b/)，资深数据工程师；[Ryo Okano](https://www.linkedin.com/in/%E4%BA%AE-%E5%B2%A1%E9%87%8E-4a629b1b2/)，商业智能工程师；[Vaibhav Yadav](https://www.linkedin.com/in/iyadavvaibhav/)，数据工程师；[Ruben Fondon Alcalde](https://www.linkedin.com/in/rub%C3%A9n-fond%C3%B3n-alcalde-253214a/)，资深洞察与分析负责人；[Tatevik Hovhannisyan](https://www.linkedin.com/in/tatevik-hovhannisyan-62b65592/)，资深洞察与分析负责人。
 
 ## 关于作者
+
+- Kimiya Yokoo
+- Tatevik Hovhannisyan
+- Bernardo Sajonz

@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Agent Skills for Automated Reasoning policies in Amazon Bedrock
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/agent-skills-for-automated-reasoning-policies-in-amazon-bedrock
 date: 2026-08-06
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: c63e006e3bbe
+body_sha: 438b1a140e15
 ---
 
 # Agent Skills for Automated Reasoning policies in Amazon Bedrock
@@ -27,6 +27,8 @@ In this post, you learn how to use a suite of Agent Skills to build, test, deplo
 
 An Automated Reasoning check runs in two steps, and understanding the split is the key to working with it. First, a set of foundation models (FMs) translates the question and answer into formal logic, mapping the natural language to the variables in your policy. Then an SMT solver (Satisfiability Modulo Theories, an automated reasoning engine that checks logical formulas against constraints) validates that logic against your rules and returns a verdict. The validation step is mathematically sound: If the translation is faithful, the verdict is correct. That soundness is also what makes the result explainable. Every verdict comes back with the specific rules that support or contradict it.
 
+![An Automated Reasoning check: models translate the question and answer to formal logic, then an SMT solver returns a verdict](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/05/ML-21386-1.png)
+
 Figure 1: How an Automated Reasoning check works
 
 The work sits in the lifecycle around that check. You extract rules from a source document, review what the service produced, write tests that reflect how your users actually ask questions, diagnose the failures, and deploy a versioned policy behind a guardrail. Each step has a specific API shape, and a few have constraints that can trip you up. This is repetitive, detail-heavy work with clear rules and clear failure modes, which is the kind of work a coding agent handles well when you give it the right instructions.
@@ -34,6 +36,8 @@ The work sits in the lifecycle around that check. You extract rules from a sourc
 ## Six skills across the policy lifecycle
 
 The suite is a set of six Agent Skills, one for each stage of the lifecycle. Each skill is a short instruction file that teaches the agent the judgment for its stage, backed by small runnable scripts that call the Amazon Bedrock Automated Reasoning APIs. The skills share one reference document that describes the API surface, the finding types, and the rule syntax, so guidance stays consistent across the suite.
+
+![The six Agent Skills across the policy lifecycle, from builder and reviewer at authoring time to deployer and validator at runtime](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/05/ML-21386-2.png)
 
 Figure 2: The six skills across the policy lifecycle
 
@@ -134,6 +138,8 @@ Two lessons stand out from running the full lifecycle against Amazon Bedrock, an
 
 The first is that explainability sits at the center of how the feature works. Every verdict returns the rules behind it, the supporting rules for a `VALID` answer and the contradicting rules for an `INVALID` one. The validator skill logs these so a validated answer ships with mathematically verifiable proof of why it was allowed, and a rejected answer carries the exact rule it broke into the rewrite step. The following diagram traces that runtime rewrite loop. The check returns a non-VALID verdict with the rule the answer broke, the model rewrites the answer using that rule, and the check runs again until the answer is sound.
 
+![Runtime rewrite loop: a non-VALID verdict returns the broken rule, the model rewrites the answer, and the check reruns until sound](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/05/ML-21386-3.png)
+
 Figure 3: The runtime rewrite loop
 
 The second is that a `SATISFIABLE` verdict isn’t a failure. Automated Reasoning distinguishes between an answer that’s consistent with your policy and one that is entailed by it. Suppose a rule says full-time employees with sufficient tenure are eligible. An answer that asserts eligibility is consistent with the policy but not proven by it, so the service returns `SATISFIABLE` rather than `VALID`. Reading that result as a failure leads you to change rules that were correct. The debugger skill encodes this distinction so the agent interprets verdicts the way the service defines them.
@@ -150,10 +156,10 @@ Automated Reasoning checks give you verifiable, explainable verdicts on AI answe
 
 To get started:
 
-- Install the skills from the [code repository](https://github.com/aws-samples/amazon-bedrock-samples/tree/main/responsible_ai/automated-reasoning-checks-skills) into your coding agent.
-- Point the builder skill at your own policy document and review the quality report.
-- Add question-and-answer tests that reflect how your users ask questions, and refine until they pass.
-- Deploy a versioned policy behind a guardrail and validate answers with the runtime skill.
+1. Install the skills from the [code repository](https://github.com/aws-samples/amazon-bedrock-samples/tree/main/responsible_ai/automated-reasoning-checks-skills) into your coding agent.
+2. Point the builder skill at your own policy document and review the quality report.
+3. Add question-and-answer tests that reflect how your users ask questions, and refine until they pass.
+4. Deploy a versioned policy behind a guardrail and validate answers with the runtime skill.
 
 To go deeper, explore these related resources:
 
@@ -163,3 +169,6 @@ To go deeper, explore these related resources:
 - The [Amazon Bedrock Automated Reasoning checks user guide](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-automated-reasoning-checks.html) and the [Amazon Bedrock API reference](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-automated-reasoning-checks.html).
 
 ## About the authors
+
+- Adewale Akinfaderin
+- Nafi Diallo

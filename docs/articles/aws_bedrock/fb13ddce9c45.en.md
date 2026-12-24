@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Build a protein research copilot with Amazon Bedrock AgentCore
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/build-a-protein-research-copilot-with-amazon-bedrock-agentcore
 date: 2026-06-23
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: e8bce896e6a7
+body_sha: 1e0f162bdd91
 ---
 
 # Build a protein research copilot with Amazon Bedrock AgentCore
@@ -17,9 +17,9 @@ Protein researchers face a time-consuming challenge: manually searching through 
 
 This post shows you how to build a conversational protein research assistant that combines three capabilities:
 
-- Natural language query parsing to extract structured search parameters.
-- Vector similarity search over protein embeddings using a specialized language model.
-- AI-generated scientific summaries of search results.
+1. Natural language query parsing to extract structured search parameters.
+2. Vector similarity search over protein embeddings using a specialized language model.
+3. AI-generated scientific summaries of search results.
 
 The system uses the [Strands Agents SDK](https://github.com/strands-agents/sdk-python) to orchestrate three specialized tools within one agent, deploys to [Amazon Bedrock AgentCore](https://aws.amazon.com/bedrock/agentcore/) for production serving, and stores peptide embeddings in Amazon Aurora PostgreSQL-Compatible Edition with pgvector.
 
@@ -52,11 +52,11 @@ The following diagram illustrates the architecture:
 
 This architecture has five components:
 
-- A Streamlit frontend running on AWS Fargate provides the conversational interface. It sends queries to the AgentCore runtime and displays results in a structured format with downloadable tables.
-- A Strands agent running inside a single Amazon Bedrock AgentCore runtime orchestrates the workflow. The agent uses Anthropic Claude Sonnet 4.6 via the Bedrock Converse API and has access to three tools defined with the `@tool` decorator.
-- A parser tool that uses a dedicated Strands agent (LLM-as-parser pattern) to extract structured search parameters — sequence, species filter, result limit — from natural language queries.
-- A searcher tool that generates protein embeddings via Amazon SageMaker AI serverless endpoint running ESM-C 300M, then performs cosine similarity search against Amazon Aurora PostgreSQL with pgvector.
-- A summarizer tool that uses another dedicated Strands agent to analyze search results and produce concise scientific summaries with suggestions for further investigation.
+1. A Streamlit frontend running on AWS Fargate provides the conversational interface. It sends queries to the AgentCore runtime and displays results in a structured format with downloadable tables.
+2. A Strands agent running inside a single Amazon Bedrock AgentCore runtime orchestrates the workflow. The agent uses Anthropic Claude Sonnet 4.6 via the Bedrock Converse API and has access to three tools defined with the `@tool` decorator.
+3. A parser tool that uses a dedicated Strands agent (LLM-as-parser pattern) to extract structured search parameters — sequence, species filter, result limit — from natural language queries.
+4. A searcher tool that generates protein embeddings via Amazon SageMaker AI serverless endpoint running ESM-C 300M, then performs cosine similarity search against Amazon Aurora PostgreSQL with pgvector.
+5. A summarizer tool that uses another dedicated Strands agent to analyze search results and produce concise scientific summaries with suggestions for further investigation.
 
 This single-runtime, multi-tool design keeps the deployment simple while maintaining clear separation of concerns. Each tool encapsulates a distinct capability, and the orchestrator agent decides when and how to invoke them based on the user’s query.
 
@@ -324,11 +324,11 @@ The solution requires the following components, deployed in order:
 
 > Warning: Complete the deployment steps in order. Skipping steps may result in deployment failures.
 
-- **VPC and networking** — Private subnets with NAT gateways and VPC endpoints for Amazon Bedrock, the Amazon RDS Data API, and AWS Secrets Manager, so the agent runtime can reach all required services without traversing the public internet.
-- **Aurora PostgreSQL database** — An Amazon Aurora PostgreSQL-Compatible Edition Serverless v2 cluster with the pgvector extension enabled and the peptides table initialized via a Lambda-backed AWS CloudFormation custom resource.
-- **SageMaker AI endpoint** — A serverless endpoint running ESM-C 300M with 6144 MB memory and a max concurrency of 5, using the PyTorch 2.6.0 CPU inference container.
-- **Peptide data** — The IEDB virus epitope dataset is loaded into the database by generating embeddings for each sequence via the SageMaker AI endpoint and inserting them using the Amazon RDS Data API.
-- **AgentCore runtime and Streamlit UI** — The Strands agent is deployed to an Amazon Bedrock AgentCore runtime via AWS CodeBuild (no local Docker required), and the Streamlit frontend is deployed to AWS Fargate.
+1. **VPC and networking** — Private subnets with NAT gateways and VPC endpoints for Amazon Bedrock, the Amazon RDS Data API, and AWS Secrets Manager, so the agent runtime can reach all required services without traversing the public internet.
+2. **Aurora PostgreSQL database** — An Amazon Aurora PostgreSQL-Compatible Edition Serverless v2 cluster with the pgvector extension enabled and the peptides table initialized via a Lambda-backed AWS CloudFormation custom resource.
+3. **SageMaker AI endpoint** — A serverless endpoint running ESM-C 300M with 6144 MB memory and a max concurrency of 5, using the PyTorch 2.6.0 CPU inference container.
+4. **Peptide data** — The IEDB virus epitope dataset is loaded into the database by generating embeddings for each sequence via the SageMaker AI endpoint and inserting them using the Amazon RDS Data API.
+5. **AgentCore runtime and Streamlit UI** — The Strands agent is deployed to an Amazon Bedrock AgentCore runtime via AWS CodeBuild (no local Docker required), and the Streamlit frontend is deployed to AWS Fargate.
 
 ## Streamlit frontend
 
@@ -368,11 +368,11 @@ To avoid ongoing charges, delete the resources in the following order:
 
 > Warning: Delete resources in reverse order to avoid dependency errors.
 
-- **Streamlit UI** — Delete the AWS Fargate stack via the AWS CloudFormation console or AWS CLI.
-- **SageMaker AI endpoint** — Delete the endpoint, endpoint configuration, and model via the Amazon SageMaker AI console or AWS CLI.
-- **Database** — Delete the IEDB dataset and then the Aurora PostgreSQL database stack, via the AWS CloudFormation console.
-- **VPC** — Delete the VPC stack via the AWS CloudFormation console.
-- **AgentCore runtime** — Delete the runtime via the Amazon Bedrock AgentCore console.
+1. **Streamlit UI** — Delete the AWS Fargate stack via the AWS CloudFormation console or AWS CLI.
+2. **SageMaker AI endpoint** — Delete the endpoint, endpoint configuration, and model via the Amazon SageMaker AI console or AWS CLI.
+3. **Database** — Delete the IEDB dataset and then the Aurora PostgreSQL database stack, via the AWS CloudFormation console.
+4. **VPC** — Delete the VPC stack via the AWS CloudFormation console.
+5. **AgentCore runtime** — Delete the runtime via the Amazon Bedrock AgentCore console.
 
 ## Conclusion
 
@@ -393,3 +393,8 @@ Vita R, Blazeska N, Marrama D; IEDB Curation Team Members; Duesing S, Bennett J,
 ESM Team. “ESM Cambrian: Revealing the mysteries of proteins with unsupervised learning.” EvolutionaryScale, 2024. [https://evolutionaryscale.ai/blog/esm-cambrian](https://evolutionaryscale.ai/blog/esm-cambrian)
 
 ## About the authors
+
+- Yuan Tian
+- Ganesh Kaliaperoumal
+- Subhasish Bhaumik
+- Muhammad Zahid Ali

@@ -1,18 +1,18 @@
 ---
 vendor: aws_bedrock
-title: AI meets HR: Transforming talent acquisition with Amazon Bedrock
+title: AI 与人力资源：利用 Amazon Bedrock 改进人才招聘
 original_title: AI meets HR: Transforming talent acquisition with Amazon Bedrock
 url: https://aws.amazon.com/blogs/machine-learning/ai-meets-hr-transforming-talent-acquisition-with-amazon-bedrock
 date: 2026-02-12
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 320d77c48607
+body_sha: 4207be4ca9ec
 ---
 
-# AI 与 HR 相遇：用 Amazon Bedrock 变革人才招聘
+# AI 与人力资源：利用 Amazon Bedrock 改进人才招聘
 
 组织在提高招聘流程效率的同时保持公平招聘实践方面面临重大挑战。通过用 AI 变革招聘和人才获取流程，组织可以克服这些挑战。AWS 提供一套[ AI 服务](https://aws.amazon.com/ai/?ams%23interactive-card-vertical%23pattern-data--1593418038.filter=%257B%2522filters%2522%253A%255B%255D%257D)，可显著提升招聘实践的效率、效果和公平性。借助 AWS AI 服务，特别是 [Amazon Bedrock](https://aws.amazon.com/bedrock/)，你可以构建一个高效且可扩展的招聘系统，简化招聘流程，帮助人工审核人员专注于候选人的面试和评估。
 
@@ -59,17 +59,34 @@ Interview Prep Agent 通过以下方式支持面试流程：
 该方案由三个协同工作的主要组件组成，以改进招聘流程：
 
 - **Job Description Creation and Optimization Agent** – Job Description Creation and Optimization Agent 利用 Amazon Bedrock 的 AI 能力创建和优化招聘信息，并直接连接到一个包含示例描述和包容性语言最佳实践的 Amazon Bedrock 知识库。
-- **Candidate Communication Agent **– 在候选人沟通方面，这个专用 agent 通过自动化系统简化互动。它使用 Lambda 函数管理沟通工作流，并使用 Amazon SNS 实现可靠的消息投递。该 agent 与候选人保持直接联系，同时确保沟通遵循已批准的模板和流程。
-- **Interview Prep Agent **– Interview Prep Agent 是面试官的综合资源，提供面试形式和问题方面的指导，并帮助整理、总结和分析反馈。它可持续访问包含面试标准的详细知识库，并利用 Amazon Bedrock 的自然语言处理能力分析面试反馈模式和主题，帮助各招聘团队保持一致的评价实践。
+- **Candidate Communication Agent** – 在候选人沟通方面，这个专用 agent 通过自动化系统简化互动。它使用 Lambda 函数管理沟通工作流，并使用 Amazon SNS 实现可靠的消息投递。该 agent 与候选人保持直接联系，同时确保沟通遵循已批准的模板和流程。
+- **Interview Prep Agent** – Interview Prep Agent 是面试官的综合资源，提供面试形式和问题方面的指导，并帮助整理、总结和分析反馈。它可持续访问包含面试标准的详细知识库，并利用 Amazon Bedrock 的自然语言处理能力分析面试反馈模式和主题，帮助各招聘团队保持一致的评价实践。
 
 ## 先决条件
 
 在实施这个 AI 驱动的招聘系统之前，请确保你具备以下条件：
 
-- AWS 账户和访问权限：  具有管理员权限的 AWS 账户 对 Amazon Bedrock [基础模型](https://docs.aws.amazon.com/bedrock/latest/userguide/foundation-models-reference.html)（FMs）的访问权限 创建和管理 IAM 角色及策略的权限
-- 所需的 AWS 服务：  [Amazon API Gateway](https://aws.amazon.com/api-gateway) 可访问 FMs 的 Amazon Bedrock Amazon Bedrock Knowledge Bases Amazon CloudWatch [AWS Key Management Service](https://docs.aws.amazon.com/kms/latest/developerguide/overview.html)（AWS KMS） AWS Lambda Amazon SNS 用于知识库存储的 [Amazon Simple Storage Service](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html)（Amazon S3） Amazon VPC
-- 技术要求：  具备 Python 3.9 或更高版本的基础知识（用于 Lambda 函数） 具备配置 VPC 端点的网络访问权限
-- 安全与合规：  理解 AWS 安全最佳实践 用于安全通信的 SSL/TLS 证书 来自组织安全团队的合规批准
+- AWS 账户和访问权限：
+    - 具有管理员权限的 AWS 账户
+    - 对 Amazon Bedrock [基础模型](https://docs.aws.amazon.com/bedrock/latest/userguide/foundation-models-reference.html)（FMs）的访问权限
+    - 创建和管理 IAM 角色及策略的权限
+- 所需的 AWS 服务：
+    - [Amazon API Gateway](https://aws.amazon.com/api-gateway)
+    - 可访问 FMs 的 Amazon Bedrock
+    - Amazon Bedrock Knowledge Bases
+    - Amazon CloudWatch
+    - [AWS Key Management Service](https://docs.aws.amazon.com/kms/latest/developerguide/overview.html)（AWS KMS）
+    - AWS Lambda
+    - Amazon SNS
+    - 用于知识库存储的 [Amazon Simple Storage Service](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html)（Amazon S3）
+    - Amazon VPC
+- 技术要求：
+    - 具备 Python 3.9 或更高版本的基础知识（用于 Lambda 函数）
+    - 具备配置 VPC 端点的网络访问权限
+- 安全与合规：
+    - 理解 AWS 安全最佳实践
+    - 用于安全通信的 SSL/TLS 证书
+    - 来自组织安全团队的合规批准
 
 在以下各节中，我们将考察构成 AI 驱动招聘系统的关键组件。每一部分在构建安全、可扩展且有效的方案中发挥着关键作用。我们从基础设施定义开始，逐步介绍部署、知识库集成、核心 AI agent 和测试工具。
 
@@ -938,15 +955,36 @@ if __name__ == "__main__":
 
 为避免测试完成后继续产生费用，或当你想要拆除该方案时，请按顺序执行以下步骤：
 
-- 删除 Lambda 资源：  删除为 agent 创建的所有函数。移除关联的 CloudWatch 日志组。
-- 删除 API Gateway 端点：  删除 API 配置。移除任何自定义域名。删除所有集合。移除任何自定义策略。等待集合完全删除后，再继续下一步。
-- 删除 SNS 主题  删除为沟通创建的所有主题。移除任何订阅。
-- 删除 VPC 资源：  移除 VPC 端点。删除安全组。如果该 VPC 是专门为本方案创建的，则一并删除。
-- 清理 IAM 资源：  删除为本方案创建的 IAM 角色。移除任何关联策略。如不再需要，删除服务关联角色。
-- 删除 KMS key：  为未使用的 KMS key 安排删除计划（若 key 被其他应用使用，则保留）。
-- 删除 CloudWatch 资源：  删除仪表板。删除告警。删除任何自定义指标。
-- 清理 S3 存储桶：  清空用于知识库的存储桶。删除这些存储桶。
-- 删除 Amazon Bedrock 知识库。
+1. 删除 Lambda 资源：
+    1. 删除为 agent 创建的所有函数。
+    2. 移除关联的 CloudWatch 日志组。
+2. 删除 API Gateway 端点：
+    1. 删除 API 配置。
+    2. 移除任何自定义域名。
+    3. 删除所有集合。
+    4. 移除任何自定义策略。
+    5. 等待集合完全删除后，再继续下一步。
+3. 删除 SNS 主题
+    1. 删除为沟通创建的所有主题。
+    2. 移除任何订阅。
+4. 删除 VPC 资源：
+    1. 移除 VPC 端点。
+    2. 删除安全组。
+    3. 如果该 VPC 是专门为本方案创建的，则一并删除。
+5. 清理 IAM 资源：
+    1. 删除为本方案创建的 IAM 角色。
+    2. 移除任何关联策略。
+    3. 如不再需要，删除服务关联角色。
+6. 删除 KMS key：
+    1. 为未使用的 KMS key 安排删除计划（若 key 被其他应用使用，则保留）。
+7. 删除 CloudWatch 资源：
+    1. 删除仪表板。
+    2. 删除告警。
+    3. 删除任何自定义指标。
+8. 清理 S3 存储桶：
+    1. 清空用于知识库的存储桶。
+    2. 删除这些存储桶。
+9. 删除 Amazon Bedrock 知识库。
 
 清理完成后，请执行以下步骤以确认所有费用均已停止：
 

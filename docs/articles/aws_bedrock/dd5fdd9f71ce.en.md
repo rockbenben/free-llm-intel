@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Accelerate development with the Amazon Bedrock AgentCore MCP server
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/accelerate-development-with-the-amazon-bedrock-agentcore-mcpserver
 date: 2025-10-02
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 1c9408f65653
+body_sha: f59a827c95c9
 ---
 
 # Accelerate development with the Amazon Bedrock AgentCore MCP server
@@ -23,20 +23,20 @@ In this post we introduce the new AgentCore MCP server and walk through the inst
 
 The AgentCore MCP server brings a new agentic development experience to AWS, providing specialized tools that automate the complete agent lifecycle, eliminate the steep learning curve, and reduce development friction that can slow innovation cycles. To address specific agent development challenges the AgentCore MCP server:
 
-- **Transforms agents for AgentCore Runtime integration** by providing guidance to your coding assistant on the minimum functionality changes needed—adding Runtime library imports, updating dependencies, initializing apps with `BedrockAgentCoreApp()`, converting entrypoints to decorators, and changing direct agent calls to payload handling—while preserving your existing agent logic and Strands Agents features.
-- **Automates development environment provisioning** by handling the complete setup process through your coding assistant: installing required dependencies (bedrock-agentcore SDK, bedrock-agentcore-starter-toolkit CLI helpers, strands-agents SDK), configuring AWS credentials and AWS Regions, defining execution roles with Bedrock AgentCore permissions, setting up ECR repositories, and creating .bedrock_agentcore.yaml configuration files.
-- **Simplifies tool integration with Bedrock AgentCore Gateway** for seamless agent-to-tool communication in the cloud environment.
-- **Enables simple agent invocation and testing** by providing natural language commands through your coding assistant to invoke provisioned agents on AgentCore Runtime and verify the complete workflow, including calls to AgentCore Gateway tools when applicable.
+1. **Transforms agents for AgentCore Runtime integration** by providing guidance to your coding assistant on the minimum functionality changes needed—adding Runtime library imports, updating dependencies, initializing apps with `BedrockAgentCoreApp()`, converting entrypoints to decorators, and changing direct agent calls to payload handling—while preserving your existing agent logic and Strands Agents features.
+2. **Automates development environment provisioning** by handling the complete setup process through your coding assistant: installing required dependencies (bedrock-agentcore SDK, bedrock-agentcore-starter-toolkit CLI helpers, strands-agents SDK), configuring AWS credentials and AWS Regions, defining execution roles with Bedrock AgentCore permissions, setting up ECR repositories, and creating .bedrock_agentcore.yaml configuration files.
+3. **Simplifies tool integration with Bedrock AgentCore gateway** for seamless agent-to-tool communication in the cloud environment.
+4. **Enables simple agent invocation and testing** by providing natural language commands through your coding assistant to invoke provisioned agents on AgentCore Runtime and verify the complete workflow, including calls to AgentCore gateway tools when applicable.
 
 ## Layered approach
 
 When using the AgentCore MCP server with your favorite client, we encourage you to consider a layered architecture designed to provide comprehensive AI agent development support:
 
-- **Layer 1: Agentic IDE or client** – Use Kiro, Amazon Q Developer for CLI, Claude Code, Cursor, VS Code extensions, or another natural language interface for developers. For very simple tasks, agentic IDEs are equipped with the right tools to look up documentation and perform tasks specific to Bedrock AgentCore. However, with this layer alone, developers may observe sub-optimal performance across AgentCore developer paths.
-- **Layer 2: AWS service documentation **– Install the [AWS Documentation MCP Server ](https://awslabs.github.io/mcp/servers/aws-documentation-mcp-server/)for comprehensive AWS service documentation, including context about Bedrock AgentCore.
-- **Layer 3: Framework documentation **– Install the [Strands](https://github.com/strands-agents/mcp-server), [LangGraph](https://github.com/langchain-ai/mcpdoc), or other framework docs MCP servers or use the llms.txt for framework-specific context.
-- **Layer 4: SDK documentation** – Install the MCP or use the llms.txt for the Agent Framework SDK and Bedrock AgentCore SDK for a combined documentation layer that covers the Strands Agents SDK documentation and Bedrock AgentCore API references.
-- **Layer 5: Steering files** – Task-specific guidance for more complex and repeated workflows. Each IDE has a different approach to using steering files (for example, see [Steering](https://kiro.dev/docs/steering/) in the Kiro documentation).
+1. **Layer 1: Agentic IDE or client** – Use Kiro, Amazon Q Developer for CLI, Claude Code, Cursor, VS Code extensions, or another natural language interface for developers. For very simple tasks, agentic IDEs are equipped with the right tools to look up documentation and perform tasks specific to Bedrock AgentCore. However, with this layer alone, developers may observe sub-optimal performance across AgentCore developer paths.
+2. **Layer 2: AWS service documentation** – Install the [AWS Documentation MCP Server ](https://awslabs.github.io/mcp/servers/aws-documentation-mcp-server/)for comprehensive AWS service documentation, including context about Bedrock AgentCore.
+3. **Layer 3: Framework documentation** – Install the [Strands](https://github.com/strands-agents/mcp-server), [LangGraph](https://github.com/langchain-ai/mcpdoc), or other framework docs MCP servers or use the llms.txt for framework-specific context.
+4. **Layer 4: SDK documentation** – Install the MCP or use the llms.txt for the Agent Framework SDK and Bedrock AgentCore SDK for a combined documentation layer that covers the Strands Agents SDK documentation and Bedrock AgentCore API references.
+5. **Layer 5: Steering files** – Task-specific guidance for more complex and repeated workflows. Each IDE has a different approach to using steering files (for example, see [Steering](https://kiro.dev/docs/steering/) in the Kiro documentation).
 
 Each layer builds upon the previous one, providing increasingly specific context so your coding assistant can handle everything from basic AWS operations to complex agent transformations and deployments.
 
@@ -90,18 +90,28 @@ While we show demos for various use cases below using the Kiro IDE, the AgentCor
 
 The agent development lifecycle follows these steps:
 
-- The user takes a local set of tools or MCP servers and  Creates a lambda target for AgentCore Gateway; or Deploys the MCP server as-is on AgentCore Runtime
-- The user prepares the actual agent code using a preferred framework like Strands Agents or LangGraph. The user can either:  Start from scratch (the server can fetch docs from the Strands Agents or LangGraph documentation) Start from fully or partially working agent code
-- The user asks the agent to transform the code into a format compatible with AgentCore Runtime with the intention to deploy the agent later. This causes the agent to:  Write an appropriate requirements.txt file import necessary libraries including bedrock_agentcore decorate the main handler (or create one) to access the core agent calling logic or input handler
-- The user may then ask the agent to deploy to AgentCore Runtime. The agent can look up documentation and can use the AgentCore CLI to deploy the agent code to Runtime
-- The user can test the agent by asking the agent to do so. The AgentCore CLI command required for this is written and executed by the client
-- The user then asks to modify the code to use the deployed AgentCore Gateway MCP server within this AgentCore Runtime agent.  The agent modifies the original code to add an MCP client that can call the deployed gateway The agent then deploys a new version v2 of the agent to Runtime The agent then tests this integration with a new prompt
+1. The user takes a local set of tools or MCP servers and
+    1. Creates a lambda target for AgentCore gateway; or
+    2. Deploys the MCP server as-is on AgentCore Runtime
+2. The user prepares the actual agent code using a preferred framework like Strands Agents or LangGraph. The user can either:
+    1. Start from scratch (the server can fetch docs from the Strands Agents or LangGraph documentation)
+    2. Start from fully or partially working agent code
+3. The user asks the agent to transform the code into a format compatible with AgentCore Runtime with the intention to deploy the agent later. This causes the agent to:
+    1. Write an appropriate requirements.txt file
+    2. import necessary libraries including bedrock_agentcore
+    3. decorate the main handler (or create one) to access the core agent calling logic or input handler
+4. The user may then ask the agent to deploy to AgentCore Runtime. The agent can look up documentation and can use the AgentCore CLI to deploy the agent code to Runtime
+5. The user can test the agent by asking the agent to do so. The AgentCore CLI command required for this is written and executed by the client
+6. The user then asks to modify the code to use the deployed AgentCore gateway MCP server within this AgentCore Runtime agent.
+    1. The agent modifies the original code to add an MCP client that can call the deployed gateway
+    2. The agent then deploys a new version v2 of the agent to Runtime
+    3. The agent then tests this integration with a new prompt
 
 Here is a demo of the MCP server working with Cursor IDE. We see the agent perform the following steps:
 
-- Transform the weather_agent.py to be compatible with AgentCore runtime
-- Use the AgentCore CLI to deploy the agent
-- Test the deployed agent with a successful prompt
+1. Transform the weather_agent.py to be compatible with AgentCore runtime
+2. Use the AgentCore CLI to deploy the agent
+3. Test the deployed agent with a successful prompt
 
 Here’s another example of deploying a LangGraph agent to AgentCore Runtime with the Cursor IDE performing similar steps as seen above.
 
@@ -122,3 +132,6 @@ We encourage you to review the [Github repository](https://github.com/awslabs/mc
 We encourage you to try out the AgentCore MCP server and provide any feedback through issues in our [GitHub repository](https://github.com/awslabs/mcp/tree/main/src/amazon-bedrock-agentcore-mcp-server).
 
 ### About the authors
+
+- Shreyas Subramanian
+- Primo Mu

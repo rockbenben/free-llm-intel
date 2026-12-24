@@ -5,16 +5,12 @@ original_title: Powerful ASR + diarization + speculative decoding with Hugging F
 url: https://huggingface.co/blog/asr-diarization
 date: 2024-05-01
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: cacee3e70f93
+body_sha: 83d7d0493bdd
 ---
-
-# 用 Hugging Face Inference Endpoints 实现强力 ASR + 说话人分离 + 推测解码
-
-本文由 Sergei Petrov（sergeipetrov）、Vaibhav Srivastav（reach-vb）、Pedro Cuenca（pcuenq）与 Philipp Schmid（philschmid）撰写。
 
 Whisper 是最好的开源语音识别模型之一，也绝对是被最广泛使用的模型。Hugging Face [Inference Endpoints](https://huggingface.co/inference-endpoints/dedicated) 让部署任何 Whisper 模型开箱即用、非常容易。不过，如果你想引入额外功能——比如识别说话人的说话人分离（diarization）流水线，或用于推测解码的辅助生成——事情就会变得棘手。原因在于你需要把 Whisper 与额外模型组合起来，同时仍然对外只暴露一个 API 端点。
 
@@ -71,15 +67,15 @@ self.asr_pipeline = pipeline(
       torch_dtype=torch_dtype,
       low_cpu_mem_usage=True,
       use_safetensors=True
-  ) 
-  
+  )
+
   ...
 
   self.diarization_pipeline = Pipeline.from_pretrained(
       checkpoint_path=model_settings.diarization_model,
       use_auth_token=model_settings.hf_token,
-  ) 
-  
+  )
+
   ...
 ```
 
@@ -127,7 +123,7 @@ body = {
             "huggingface": {
                 "env": {
             # this is where a Hub model gets mounted
-                    "HF_MODEL_DIR": "/repository", 
+                    "HF_MODEL_DIR": "/repository",
                     "DIARIZATION_MODEL": "pyannote/speaker-diarization-3.1",
                     "HF_TOKEN": "<your_token>",
                     "ASR_MODEL": "openai/whisper-large-v3",
@@ -160,8 +156,8 @@ ASR_MODEL=openai/whisper-large-v3
 ASSISTANT_MODEL=distil-whisper/distil-large-v3
 
 # long: 60s audio; short: 8s audio
-long_assisted..................: avg=4.15s    min=3.84s    med=3.95s    max=6.88s    p(90)=4.03s    p(95)=4.89s   
-long_not_assisted..............: avg=3.48s    min=3.42s    med=3.46s    max=3.71s    p(90)=3.56s    p(95)=3.61s   
+long_assisted..................: avg=4.15s    min=3.84s    med=3.95s    max=6.88s    p(90)=4.03s    p(95)=4.89s
+long_not_assisted..............: avg=3.48s    min=3.42s    med=3.46s    max=3.71s    p(90)=3.56s    p(95)=3.61s
 short_assisted.................: avg=326.96ms min=313.01ms med=319.41ms max=960.75ms p(90)=325.55ms p(95)=326.07ms
 short_not_assisted.............: avg=784.35ms min=736.55ms med=747.67ms max=2s       p(90)=772.9ms  p(95)=774.1ms
 ```

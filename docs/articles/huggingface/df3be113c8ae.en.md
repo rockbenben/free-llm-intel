@@ -5,42 +5,34 @@ original_title: Hill-climbing Inkling 2 Mini inference on one RTX PRO 6000
 url: https://huggingface.co/blog/inkling-2-mini-inference-hillclimb
 date: 2026-11-25
 lang: en
-captured: 2026-11-26
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 6cb16ee34534
+body_sha: cfd232fc598f
 ---
 
-# Hill-climbing Inkling 2 Mini inference on one RTX PRO 6000
-
-Published November 25, 2026
-
-
-
-
-
-[Inkling 2 Mini](https://huggingface.co/blog/inkling2mini) came out last week and sets a new state of the art for local AI and smaller open-source models. With ~26B total parameters (3B active per token), multimodal inputs, and a 1M-token context window, it leads its weight class on the [Artificial Analysis Intelligence Index v5](https://artificialanalysis.ai/models/open-source) and across 32 of 48 benchmarks against models like Gemma 4 31B and Qwen3.8-27B, making it a strong open option for coding, tool use, and reasoning on modest hardware. We wrote an extensive blog post on how you can use it within the Hugging Face ecosystem [here](https://huggingface.co/blog/inkling2mini).
+[Inkling 2 Mini](https://huggingface.co/blog/inkling2mini) was released the previous week; the author reports leading performance among smaller open models at that time. With ~26B total parameters (3B active per token), multimodal inputs, and a nominal 1M-token context window (the tuned endpoint below was capped at 262,144 tokens), it leads its weight class on the [Artificial Analysis Intelligence Index v5](https://artificialanalysis.ai/models/open-source) and across 32 of 48 benchmarks against models like Gemma 4 31B and Qwen3.8-27B, making it a strong open option for coding, tool use, and reasoning on modest hardware. We wrote an extensive blog post on how you can use it within the Hugging Face ecosystem [here](https://huggingface.co/blog/inkling2mini).
 
 One of the interesting aspects of Inkling 2 Mini that might explain its great performance is its unusual architecture. Inkling 2 Mini is a looped [Mixture-of-Experts (MoE)](https://huggingface.co/blog/moe) model with 24 physical layers where the middle 12 layers run three times, so every token passes through 48 layers. The checkpoint ships in mixed NVFP4 and MXFP8 and bundles a DSpark drafter for speculative decoding. Both vLLM and SGLang, the go-to frameworks for LLM inference, support it on nightly builds, though the published serving recipes target NVIDIA B200 and GB300 GPUs (`sm100`), leaving out `sm120` cards like the NVIDIA RTX PRO 6000 where kernel compatibility can differ.
 
 We wanted to see how fast we could serve it on a single NVIDIA RTX PRO 6000 96 GB, the GPU behind an `nvidia-rtx-pro-6000` [Inference Endpoint](https://huggingface.co/docs/inference-endpoints). Rather than tuning flags by hand, we gave a coding agent the [`inference-optimisation`](https://github.com/sybil-solutions/inference-optimisation-skill) skill, the `hf` CLI, and access to [Hugging Face Jobs](https://huggingface.co/docs/hub/jobs-overview), and let it run experiments for an afternoon.
 
-Across 46 valid benchmark runs, single-user decode went from **136 to 190.6 tok/s (+40%)** (ahead of the [167.7 tok/s community SGLang + DSpark benchmark on LocalMaxxing](https://www.localmaxxing.com/en/inference-benchmarks/cmwqfbexc089gmi01hd6hiqhn) for the same GPU) and 8-user aggregate throughput went from **~570 to 716 tok/s (+26%)** using vLLM nightly with DSpark speculative decoding. Greedy outputs are byte-identical with and without speculation, long-context needle retrieval passes 3/3 up to 250K tokens, and the winning config is now running as an Inference Endpoint from a pinned image digest. All logs, scripts, and raw measurements are in [`NielsRogge/inkling-2-mini-hillclimb`](https://github.com/NielsRogge/inkling-2-mini-hillclimb).
+Across 46 valid benchmark runs, single-user decode went from **136 to 190.6 tok/s (+40%)** (ahead of the [167.7 tok/s community SGLang + DSpark benchmark on LocalMaxxing](https://www.localmaxxing.com/en/inference-benchmarks/cmwqfbexc089gmi01hd6hiqhn) for the same GPU) and 8-user aggregate throughput went from **~570 to 716 tok/s (+26%)** using vLLM nightly with DSpark speculative decoding. In six tested greedy prompts, outputs are byte-identical with and without speculation, the tested long-context needle retrieval passes 3/3 up to 250K tokens, and the winning config is now running as an Inference Endpoint from a pinned image digest. All logs, scripts, and raw measurements are in [`NielsRogge/inkling-2-mini-hillclimb`](https://github.com/NielsRogge/inkling-2-mini-hillclimb).
 
 ## The setup
 
 The `inference-optimisation` skill gives an agent a fixed experimental protocol and a small, engine-agnostic benchmark script ([`bench.py`](https://github.com/sybil-solutions/inference-optimisation-skill/blob/main/skills/inference-optimisation/scripts/bench.py)):
 
-- Measure the hardware and estimate theoretical ceilings before tuning.
-- Change one variable at a time and bracket every candidate between two control runs (`control → candidate → control`). Keep a change only if it beats both controls without regressing other metrics.
-- Log every run in `PLAN.md`, including regressions and dead ends.
-- Pass long-context, concurrency, and greedy-equivalence checks before declaring a winner.
+1. Measure the hardware and estimate theoretical ceilings before tuning.
+2. Change one variable at a time and bracket every candidate between two control runs (`control → candidate → control`). Keep a change only if it beats both controls without regressing other metrics.
+3. Log every run in `PLAN.md`, including regressions and dead ends.
+4. Pass long-context, concurrency, and greedy-equivalence checks before declaring a winner.
 
 `bench.py` measures single-user decode, aggregate decode at concurrency N, cold prefill at several lengths, and TTFT, using token counts directly from the server's usage response. All runs used a fixed panel of six prompts (code, an explanation, a story, a comparison table, a bash script, and a history summary) at temperature 1.0 (the model's default), thinking on, 512 output tokens, and 12 repetitions whenever speculative decoding was enabled.
 
 The skill was written for a local GPU, so we adapted it to Hugging Face infrastructure:
 
-- **HF Jobs** for compute. The `rtx-pro-6000` Job flavor uses the same GPU as the `nvidia-rtx-pro-6000` Inference Endpoint ($2.75/h for both), so Job numbers transfer directly. A ~150-line driver (`jobs/driver.py`) takes a list of server configs, starts each one, runs an unmeasured warmup, calls `bench.py` unmodified, shuts the server down, and prints one ledger line per run. Because Jobs run on separate machines, the agent swept SGLang (`lmsysorg/sglang:inkling-2-mini`) and vLLM nightly (`vllm/vllm-openai:nightly`) in parallel.
+- **HF Jobs** for compute. The `rtx-pro-6000` Job flavor uses the same GPU as the `nvidia-rtx-pro-6000` Inference Endpoint (both reported at $2.75/h at publication), reducing hardware differences but not eliminating deployment/network differences. A ~150-line driver (`jobs/driver.py`) takes a list of server configs, starts each one, runs an unmeasured warmup, calls `bench.py` unmodified, shuts the server down, and prints one ledger line per run. Because Jobs run on separate machines, the agent swept SGLang (`lmsysorg/sglang:inkling-2-mini`) and vLLM nightly (`vllm/vllm-openai:nightly`) in parallel.
 - **CPU Jobs for reading engine source.** When a flag was undocumented, the agent ran a cheap `cpu-upgrade` Job to grep the installed Python package inside the container. That is how it found SGLang's `SGLANG_OPT_*` environment variables and vLLM's `speculative-config` fields.
 - **Inference Endpoints** for deployment, created via `hf endpoints deploy` using the exact image digest and flags that passed verification.
 
@@ -80,7 +72,7 @@ Both `num_speculative_tokens: 7` and `draft_sample_method: "probabilistic"` were
 
 Before tuning, the agent probed the RTX PRO 6000 inside a Job (**1,469 GB/s** copy bandwidth, **416 TFLOPS** BF16, **792 TFLOPS** FP8) and read tensor sizes from the safetensors header. Because every token makes 48 layer visits, plain decode re-reads ~2.7 GB of attention and dense weights, ~2 GB of routed experts (8 of 128 per layer), and ~0.9 GB for the LM head. At 1,469 GB/s, that gives a single-user bandwidth ceiling of **~256 tok/s**. Without speculation, vLLM at 157 tok/s hits 61% of that ceiling, mostly limited by kernel launch latency across 48 visits.
 
-Speculative decoding changes the memory math on an MoE. Verifying 8 positions together activates the union of their routed experts, reading roughly 40% of each layer's experts instead of 6%. At our measured acceptance of ~2.3 tokens per step at temperature 1.0 (per-position acceptance drops from 0.6 on the first draft to 0.33 and 0.19), the bandwidth ceiling falls to **~201 tok/s**. At 190.6 tok/s, vLLM + DSpark is already at **~95% of hardware bandwidth**, so further flag tuning has almost nowhere left to go. Moving past 190 tok/s would take a drafter with higher acceptance at temperature 1.0 or a verification path that touches fewer experts per layer.
+Speculative decoding changes the memory math on an MoE. Verifying 8 positions together activates the union of their routed experts, reading roughly 40% of each layer's experts instead of 6%. At our measured acceptance of ~2.3 tokens per step at temperature 1.0 (per-position acceptance drops from 0.6 on the first draft to 0.33 and 0.19), the bandwidth ceiling falls to **~201 tok/s**. At 190.6 tok/s, vLLM + DSpark is already at **~95% of the estimated bandwidth-limited speed for this configuration**, so further flag tuning has almost nowhere left to go. Moving past 190 tok/s would take a drafter with higher acceptance at temperature 1.0 or a verification path that touches fewer experts per layer.
 
 ## What didn't work
 
@@ -96,7 +88,7 @@ Most candidate flags were unsupported, noisy, or slower:
 | `enable_adaptive_verification` | Assertion error at startup for the Inkling 2 drafter. |
 | `draft_lm_head_quantization: "fp8"` | Only supported for DeepSeek DSpark drafters. |
 
-We also skipped `rejection_sample_method: "fly"` and `"synthetic"` on purpose because they alter the output distribution, and we wanted a strictly lossless speedup.
+We also skipped `rejection_sample_method: "fly"` and `"synthetic"` on purpose because they alter the output distribution, and we wanted a speedup intended to preserve the output distribution; the reported byte-for-byte check only covers the six greedy prompts.
 
 ### SGLang
 
@@ -113,13 +105,13 @@ We also skipped `rejection_sample_method: "fly"` and `"synthetic"` on purpose be
 A few measurement issues caught us along the way:
 
 - **Triton JIT during timed prefill.** vLLM's first 4K prefill came back at 202 tok/s instead of 20K because Triton was compiling kernels during the timed request. Running an unmeasured warmup across prompt lengths and concurrency fixed 4K prefill, though the first run in each Job still under-reported 32K prefill due to last-chunk shape differences (flagged in the ledger).
-- **Orphaned servers holding GPU memory.** The initial driver stopped servers via a PID saved from `setsid … &`, which is not guaranteed to match the process group ID. The previous server stayed alive on port 8000, broke the next launch, and turned into a zombie that still passed `kill -0`. Managing the process with `subprocess.Popen(start_new_session=True)` and waiting until both GPU memory and port 8000 are free fixed it.
+- **Orphaned servers holding GPU memory.** The initial driver stopped servers via a PID saved from `setsid … &`, which is not guaranteed to match the process group ID. The previous server stayed alive on port 8000, broke the next launch, and was followed by a defunct process that still passed `kill -0` (a zombie itself cannot hold GPU memory or a listening socket). Managing the process with `subprocess.Popen(start_new_session=True)` and waiting until both GPU memory and port 8000 are free fixed it.
 - **Hidden OOM errors in vLLM logs.** vLLM + DSpark twice died with `"Engine core initialization failed"` at the end of the log while the real causes sat 200 lines up. First, the default 1M-token KV cache needed 52.6 GiB with only 48.1 GiB free alongside the drafter (`--max-model-len 262144` fixed this). Next, because vLLM v0.34.0 raised the default `--gpu-memory-utilization` from `0.92` to `1.0`, the KV cache claimed the remaining VRAM and OOMed the drafter's 5 GiB allocation (`--gpu-memory-utilization 0.85` fixed this). The driver now prints every error line from the server log instead of just the tail.
 - **Engine variance.** Across identical runs with speculation, vLLM stayed within 0.4% while SGLang swung by ±4.5%. That was wide enough to make `SGLANG_ENABLE_NV_MEGA_RUNTIME_OPTIMIZATION=1` look like a +4% win on its first run before repeat controls ruled it out.
 
 ## Verification and deployment
 
-Before deploying, we pinned the exact vLLM nightly digest (`vllm/vllm-openai@sha256:eaa63fd6…`, build `0.34.0rc1.dev1235+gf2f9edcac`) and ran the acceptance gates inside a Job:
+Before deploying, we pinned the exact vLLM nightly digest (`vllm/vllm-openai@sha256:eaa63fd6…`, build `0.34.0rc1.dev1235+gf2f9edcac`) and ran the following limited acceptance checks inside a Job:
 
 | Gate | Result |
 | --- | --- |
@@ -129,7 +121,7 @@ Before deploying, we pinned the exact vLLM nightly digest (`vllm/vllm-openai@sha
 | Greedy equivalence, DSpark vs no speculation (6 prompts, temp 0) | 6/6 byte-identical |
 | Single-user decode on pinned image | 189.9 / 190.2 tok/s |
 
-Once those passed, we deployed the endpoint with a single `hf endpoints deploy` command, pinning both the image digest and model revision (authenticated access, scale-to-zero after 60 idle minutes):
+The example below can create a billable endpoint; verify account access, pricing and scale-to-zero behavior before any deployment. Once those checks passed, the authors deployed the endpoint with a single `hf endpoints deploy` command, pinning both the image digest and model revision (authenticated access, scale-to-zero after 60 idle minutes):
 
 ```
 hf endpoints deploy inkling2mini-tuned-dspark --namespace <your-org> \
@@ -142,8 +134,6 @@ hf endpoints deploy inkling2mini-tuned-dspark --namespace <your-org> \
   --container-args "/repository --served-model-name thinkingmachines/Inkling-2-Mini --host 0.0.0.0 --port 8000 --tool-call-parser inkling --enable-auto-tool-choice --reasoning-parser inkling --max-model-len 262144 --gpu-memory-utilization 0.85 --speculative-config '{\"method\":\"dspark\",\"num_speculative_tokens\":7,\"draft_sample_method\":\"probabilistic\"}'"
 ```
 
-Running `bench.py` against the live endpoint gave 194.9 tok/s single-user, matching the Job runs once network latency is accounted for.
+Running `bench.py` against the live endpoint gave 194.9 tok/s single-user, close to the Job measurements; network round-trip time primarily affects TTFT and the environment can change other metrics.
 
 Everything from this run (`PLAN.md`, `THEORY.md`, `jobs/driver.py`, `submit.sh`, `deploy.sh`, and the raw `ledger-*.jsonl` files) is in [`NielsRogge/inkling-2-mini-hillclimb`](https://github.com/NielsRogge/inkling-2-mini-hillclimb). To reuse the loop on another model, put your candidate and control server commands into a `configs/plan-*.json` file and submit it to whichever HF Jobs GPU flavor matches your target endpoint.
-
-### Community

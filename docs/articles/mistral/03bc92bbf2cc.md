@@ -5,20 +5,24 @@ original_title: Workflows for work that runs the business
 url: https://mistral.ai/news/workflows
 date: 2026-04-27
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 24512fbd9d33
+body_sha: 02ff641c371a
 ---
 
 今天，我们发布 Workflows 的公开预览。Workflows 是企业 AI 的编排层。它带来把 AI 驱动的流程从概念验证可靠地推向生产所需的持久性、可观测性与容错能力。**ASML、ABANCA、CMA-CGM、France Travail、La Banque Postale、Moeve** 等组织已经在用 Workflows 自动化关键流程。
+
+![](https://mistral.ai/_astro/logo-workflows_Z1yHMaV.webp?dpl=6b2c022f2c22af6148159712)
 
 如今的企业团队用得上强大的模型，缺的是让它们在生产中可靠运行的方法。这在我们合作的每个行业都看得到。故障模式高度一致：在 notebook 里能跑、一进生产就静默失败且无迹可查的流水线；扛不住一次网络超时的长时流程；执行中需要人工审批、却没有任何暂停/恢复机制的多步操作；以及部署后无从验证"是否还在做该做的事"的系统。
 
 要自建解决这些挑战的全部能力，对企业来说是数月的复杂工程：编排层得从零拼装，而它连接的那些组件——推理、agents、连接器、可观测性——各自来自不同工具，有不同的接口和格式。
 
 Workflows 是 Studio 的一部分，因此编排层与被编排的组件天然为一体。一旦确定了业务流程，开发者用 Python 编写工作流。每个工作流随后可发布到 Le Chat，让组织里的任何人触发。每一步都在 Studio 中被追踪、可审计。把这一切聚在一起，Workflows 让你的组织能在几天内从识别用例走到生产运行。
+
+[在 YouTube 查看原始视频](https://www.youtube.com/watch?v=9tXQBnpvVsU)
 
 ## 真实世界中的 Workflows
 
@@ -68,8 +72,10 @@ Mistral SDK 通过装饰器和单行配置处理重试策略、链路追踪、�
 
 ## 开始使用
 
+[在 YouTube 查看原始视频](https://www.youtube.com/watch?v=7TnJJ0D__kk)
+
 Python SDK 是开发者编写和运行工作流的方式。v3.0 现已公开可用，一条命令即可安装：
 
-```
+```python
 uv add mistralai-workflows
 ```

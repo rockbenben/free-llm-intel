@@ -1,15 +1,15 @@
 ---
 vendor: aws_bedrock
-title: Build a conversational data assistant, Part 2 – Embedding generative business intelligence with Amazon Q in QuickSight
+title: 构建对话式数据助手，第 2 部分 – 使用 AWS Quick Sight 嵌入生成式商业智能
 original_title: Build a conversational data assistant, Part 2 – Embedding generative business intelligence with Amazon Q in QuickSight
 url: https://aws.amazon.com/blogs/machine-learning/build-a-conversational-data-assistant-part-2-embedding-generative-business-intelligence-with-amazon-q-in-quicksight
 date: 2025-07-11
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 3e86edc5481a
+body_sha: d97369864b53
 ---
 
 # 构建对话式数据助手，第 2 部分 – 使用 AWS Quick Sight 嵌入生成式商业智能
@@ -24,6 +24,8 @@ body_sha: 3e86edc5481a
 
 RRDA 系统的整体架构图包含两部分。在[第 1 部分](https://aws.amazon.com/blogs/machine-learning/build-a-conversational-data-assistant-part-1-text-to-sql-with-amazon-bedrock-agents/)中，我们聚焦于生成 SQL 的上层路径；在第 2 部分，我们探讨下层路径（下图中以红色标出），它通过 AWS Quick Sight 把用户直接连接到可视化洞察。
 
+![RRDA 架构图，下方的可视化路径以红色突出显示：用户输入经意图分类后流向嵌入式 Amazon Q in QuickSight 前端，而上方通过 Bedrock Agent 生成 SQL 的路径未突出显示。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/06/12/ml-18672-arch-diag.png)
+
 RRDA 架构概览，突出显示可视化路径（以红色标出）：该路径通过 Q topic 检索与选择处理 SHOW_METRIC 意图，交付嵌入的 AWS Quick Sight 可视化。
 
 正如[第 1 部分](https://aws.amazon.com/blogs/machine-learning/build-a-conversational-data-assistant-part-1-text-to-sql-with-amazon-bedrock-agents/)所述，RRDA 让用户查询经过意图与领域分类系统，由这些系统决定每个请求应如何处理。当查询被分类为 `SHOW_METRIC` 时（由"show me"或"display"之类的短语，或关于可视化趋势的问题触发），系统会路由到我们的 AWS Quick Sight 集成路径，而不是生成 SQL。同时，我们的领域分类器会识别退货处理（Returns Processing）或促销（Promotions）等业务上下文，以收窄搜索范围。这种双重分类使得在保持业务上下文的同时，能够在接收代码与接收可视化洞察之间无缝切换用户体验。
@@ -37,6 +39,8 @@ RRDA 架构概览，突出显示可视化路径（以红色标出）：该路径
 我们用 [Amazon Bedrock Knowledge Bases](https://aws.amazon.com/bedrock/knowledge-bases/) 构建了专用的 Q topic 知识库来实现这种"先检索后选择"的做法。Amazon Bedrock Knowledge Bases 是一项全托管服务，可用于存储、搜索并检索组织专属信息，供大语言模型（LLM）使用。每个 Q topic 的元数据——包括名称、描述、可用指标、维度与示例问题——都会被转换为可搜索的文档，并使用 [Amazon Titan Text Embeddings V2](https://docs.aws.amazon.com/bedrock/latest/userguide/titan-embedding-models.html) 模型做嵌入。当用户提问时，RRDA 提取查询的核心意图与指定领域，然后针对我们的 Q topic 知识库执行向量相似度搜索。当识别出具体业务领域时，系统会把领域过滤器应用到[向量搜索配置](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_KnowledgeBaseVectorSearchConfiguration.html)上，确保只考虑相关的 Q topic。在这份检索结果列表上，一个轻量的 Amazon Bedrock 基础模型会分析各候选，结合指标可用性、维度支持与查询兼容性等因素，找出最能回答用户具体问题的最相关 Q topic。
 
 下图展示了 Q topic 的检索与选择工作流。
+
+![Q topic 检索与选择的线性流程图，分为三步：使用 Bedrock Knowledge Base RAG 的 Retrieve API 检索相关 Q topic；使用 Bedrock Converse API 的结构化输出选择 Q topic 并改写问题；将 Amazon Q in QuickSight 嵌入应用前端。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/06/12/ml-18672-q-diag-1.png)
 
 Q topic 检索与选择工作流，展示 RRDA 如何通过向量搜索识别相关的可视化来源，然后使用 Amazon Bedrock 为 AWS Quick Sight 优化用户问题。
 
@@ -90,6 +94,8 @@ Converse API 的[工具使用能力](https://docs.aws.amazon.com/bedrock/latest/
 
 当用户在 RRDA 聊天界面中请求可视化数据时，系统会把 AWS Quick Sight 无缝嵌入对话之中。借助 Quick Sight 的嵌入功能，RRDA 会生成一个安全的嵌入 URL，直接在聊天窗口中渲染交互式可视化。用户无需离开对话流即可查看数据可视化。系统会自动选择合适的 Q topic 并改写用户问题以获得最佳结果，然后把这些信息传给嵌入的 Quick Sight 组件，由它生成并显示可视化。下面的截图展示了这种嵌入体验的样子（数据为示例数据）。关于所用嵌入能力的详细信息，请参阅[嵌入 AWS Quick Sight 生成式问答体验](https://docs.aws.amazon.com/quicksight/latest/user/embedding-gen-bi.html)。
 
+![AWS Quick Sight 销售分析仪表盘，包含多种可视化：文本摘要显示 99 位独立客户和 2,752,804 美元总销售收入；按客户名称排列的总销售额水平条形图中 Anthem 居首位；指标摘要显示销售额 2,752,804 美元和 99 位客户；散点图按公司着色显示客户销售数量与利润；详细客户数据表包含订单日期、联系人、姓名、地区和国家。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/06/12/ml-18672-q-window.jpg)
+
 示例 Q topic，展示 RRDA 聊天界面中的嵌入可视化能力，说明用户如何从自然语言问题无缝过渡到交互式数据可视化。
 
 ### 针对可视化请求直接推荐 Q topic
@@ -109,6 +115,8 @@ Converse API 的[工具使用能力](https://docs.aws.amazon.com/bedrock/latest/
 ## 自动化 Q topic 元数据管理
 
 RRDA 能够推荐相关可视化的背后，是一个包含 50 多个 Q topic 及其元数据的知识库。随着我们的分析版图不断扩大，为了让这个知识库保持最新，我们使用 [AWS Step Functions](https://aws.amazon.com/step-functions/) 实现了一套每日刷新的自动化元数据管理工作流，如下图所示。
+
+![AWS Step Functions 工作流图，包含三个依次执行的 Lambda 函数：FetchQTopicMetadata（从 AWS Quick Sight 获取最新 Q topic 元数据）、BatchSummarizeQTopics（为各新 Q topic 通过 Bedrock Converse API 生成简明摘要）、SyncQTopicsKnowledgeBase（将更新的信息同步进 Q Topic Metadata 知识库，以供 RAG 使用）。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/06/12/ml-18672-batch-diag.png)
 
 使用 AWS Step Functions 的自动化 Q topic 元数据管理工作流，每日刷新，使知识库与最新的 Quick Sight Q topic 配置及已验证问题保持同步。
 

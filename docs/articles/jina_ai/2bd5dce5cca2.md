@@ -1,6 +1,6 @@
 ---
 vendor: jina_ai
-title: 超越 CLIP：Jina-CLIP 如何推进多模式搜索
+title: 超越 CLIP：Jina-CLIP 如何推动多模态搜索
 original_title: Beyond CLIP: How Jina-CLIP Advances Multimodal Search
 url: https://jina.ai/news/beyond-clip-how-jina-clip-advances-multimodal-search
 date: 2024-10-29

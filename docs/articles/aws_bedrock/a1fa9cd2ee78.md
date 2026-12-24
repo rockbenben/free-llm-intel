@@ -1,15 +1,15 @@
 ---
 vendor: aws_bedrock
-title: Built from the inside out: How AWS Professional Services became a frontier team first
+title: 由内而外构建：AWS Professional Services 如何率先成为 frontier team
 original_title: Built from the inside out: How AWS Professional Services became a frontier team first
 url: https://aws.amazon.com/blogs/machine-learning/built-from-the-inside-out-how-aws-professional-services-became-a-frontier-team-first
 date: 2026-06-12
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 76dc429ad5e2
+body_sha: eb43f81897e9
 ---
 
 # 由内而外构建：AWS Professional Services 如何率先成为 frontier team
@@ -101,3 +101,5 @@ Swami 博文中的五项实践，如今定义了我们在 ProServe 内部如何�
 联系你的 AWS 客户团队，或访问 [AWS Professional Services 网页](https://aws.amazon.com/professional-services/)，开始更快地交付生产成果。
 
 ## 关于作者
+
+- Francessca Vasquez

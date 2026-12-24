@@ -1,15 +1,15 @@
 ---
 vendor: aws_bedrock
-title: Rede Mater Dei de Saúde: Monitoring AI agents in the revenue cycle with Amazon Bedrock AgentCore
+title: Rede Mater Dei de Saúde：使用 Amazon Bedrock AgentCore 监控收入周期中的 AI agent
 original_title: Rede Mater Dei de Saúde: Monitoring AI agents in the revenue cycle with Amazon Bedrock AgentCore
 url: https://aws.amazon.com/blogs/machine-learning/rede-mater-dei-de-saude-monitoring-ai-agents-in-the-revenue-cycle-with-amazon-bedrock-agentcore
 date: 2026-04-15
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 711ee972f2e6
+body_sha: 3abb9b6882b1
 ---
 
 # Rede Mater Dei de Saúde：使用 Amazon Bedrock AgentCore 监控收入周期中的 AI agent
@@ -47,40 +47,40 @@ Rede Mater Dei 与 A3Data 以及 AWS 生成式 AI（GenAI）创新中心一起�
 
 团队将架构组织为三个互补的层次：
 
-- **DEL（Data Execution Layer，数据执行层）**：将来自多个数据源的数据组织为结构化的数据湖。
-- **AEL（Agent Execution Layer，agent 执行层）**：以集成方式编排并执行各个 agent。
-- **TCL（Trust and Compliance Layer，信任与合规层）**：实施治理、安全与合规对齐，便于实现可追溯性。
+1. **DEL（Data Execution Layer，数据执行层）**：将来自多个数据源的数据组织为结构化的数据湖。
+2. **AEL（Agent Execution Layer，agent 执行层）**：以集成方式编排并执行各个 agent。
+3. **TCL（Trust and Compliance Layer，信任与合规层）**：实施治理、安全与合规对齐，便于实现可追溯性。
 
-为了治理 AI agent，Rede Mater Dei 与 A3Data 和 AWS GenAI 创新中心建立合作。双方共同在 **Amazon Bedrock AgentCore** 上构建了完整的 agent 关键执行与治理层，后者成为整套 agent 的运营核心。该项目是拉丁美洲的先驱性实践，在一个高影响力的医疗健康业务应用中，对 [AgentCore Evaluations](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html) 进行大规模、全面的验证。
+为了治理 AI agent，Rede Mater Dei 与 A3Data 和 AWS GenAI 创新中心建立合作。双方共同在 **Amazon Bedrock AgentCore** 上构建了完整的 agent 关键执行与治理层，后者成为整套 agent 的运营核心。该项目是拉丁美洲的先驱性实践，在一个高影响力的医疗健康业务应用中，对 [AgentCore evaluation](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html) 进行大规模、全面的验证。
 
 ## **为什么选择 Amazon Bedrock AgentCore？**
 
 作为 Amazon Bedrock 的一部分，AgentCore 是一套综合性服务，为 agentic 场景提供基础能力。它提供工具、部署与可观测能力，以及按需组合的模块化组件，用于在规模化且安全的前提下部署、运行和改进 AI agent。其组件包括：
 
 - **安全的无服务器**[AgentCore Runtime](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html)。
-- [AgentCore Gateway](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html)，用于将 agent 连接到现有的工具与服务。
+- [AgentCore gateway](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html)，用于将 agent 连接到现有的工具与服务。
 - [AgentCore Memory](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory.html)，提供短期与长期的持久记忆，以便在多个会话之间保持上下文。
 - **可观测资源**，用于监控。
 
-初始实施的重点，是通过 [AgentCore Observability](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability.html) 与 **AgentCore Evaluations**，为已有的多 agent AI 方案增加一层监控与改进能力。
+初始实施的重点，是通过 [AgentCore observability](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability.html) 与 **AgentCore evaluation**，为已有的多 agent AI 方案增加一层监控与改进能力。
 
-使用 AgentCore Evaluations，Rede Mater Dei 为该方案增加了**监控与评估层。这一层支撑**多 agent AI 系统的持续改进，使其性能可度量、可控制且准确率高。
+使用 AgentCore evaluation，Rede Mater Dei 为该方案增加了**监控与评估层。这一层支撑**多 agent AI 系统的持续改进，使其性能可度量、可控制且准确率高。
 
 通过该服务，可以评估被视为全球最佳实践的指标与指标项，例如正确性、实用性、精确性、安全性、目标成功率以及上下文相关性。
 
 这套评估结构为 AI agent 提供了**度量与可追溯性**。这些能力有助于在医疗健康环境中维持稳定性、韧性、可预测性以及对监管要求的遵从。
 
-## **采用 AgentCore Evaluations 的架构**
+## **采用 AgentCore evaluation 的架构**
 
-该方案的设计与实施如下图所示，其中已纳入 AgentCore Evaluations：
+该方案的设计与实施如下图所示，其中已纳入 AgentCore evaluation：
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/04/01/ML-20233-image-1.png)
 
-AgentCore Evaluations 架构
+AgentCore evaluation 架构
 
 ### **517% 投资回报率与多个流程中的结构性效率提升**
 
-以 AgentCore Observability 与 AgentCore Evaluations 为抓手的初始阶段，让 Rede Mater Dei 取得了可量化的收益，并为更安全、更可预测、更数据驱动的 AI 运营奠定了基础。该初始阶段带来了强劲的财务与临床成果：**前四个月实现 517% 的投资回报率（ROI）**、**授权时间缩短 66%**、**手术开始时间缩短 33%**。除这些收益之外，AgentCore 治理层还扩展了该机构在有控制、可透明的条件下运营和演进其 agent 的能力。
+以 AgentCore observability 与 AgentCore evaluation 为抓手的初始阶段，让 Rede Mater Dei 取得了可量化的收益，并为更安全、更可预测、更数据驱动的 AI 运营奠定了基础。该初始阶段带来了强劲的财务与临床成果：**前四个月实现 517% 的投资回报率（ROI）**、**授权时间缩短 66%**、**手术开始时间缩短 33%**。除这些收益之外，AgentCore 治理层还扩展了该机构在有控制、可透明的条件下运营和演进其 agent 的能力。
 
 ### **治理与合规**
 
@@ -102,3 +102,9 @@ AgentCore Evaluations 架构
 >         – Renata Salvador Grande，Rede Mater Dei de Saúde 商务与市场营销副总裁
 
 ### **关于作者**
+
+- Renata Salvador Grande
+- Gabriel Bueno
+- Paulo Laurentys
+- Lenilson Vilas Boas
+- Evandro Franco

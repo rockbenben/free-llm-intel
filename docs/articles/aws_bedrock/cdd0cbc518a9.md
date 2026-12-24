@@ -5,11 +5,11 @@ original_title: Introducing Amazon Bedrock AgentCore Identity: Securing agentic 
 url: https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-agentcore-identity-securing-agentic-ai-at-scale
 date: 2025-08-15
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 17a130fd18ae
+body_sha: 9e534a63bfa8
 ---
 
 # 推出 Amazon Bedrock AgentCore Identity：大规模加固 agentic AI 安全
@@ -68,10 +68,10 @@ AgentCore Identity 通过提供集中化的能力来应对上述大部分挑战�
 
 AgentCore Identity 提供的主要组件包括：
 
-- **Agent 身份目录：** 通过统一的目录服务创建、管理和组织 agent 与 workload 身份，该目录服务是组织内 agent 身份的唯一可信来源。
-- **Agent 授权器：** 校验某个用户或服务是否被允许调用 agent。
-- **资源凭据提供程序：** 存储 agent 获取凭据以访问下游资源服务器所需的配置。它随后会检索 Google、GitHub 等下游资源服务器的凭据以便访问它们，例如从 Gmail 获取邮件或向 Google Calendar 添加会议。
-- **资源 token vault：** 存储用户的 OAuth 访问 token，并允许 agent 安全地取回它们，以代表用户执行操作，同时减少不必要的用户授权。
+1. **Agent 身份目录：** 通过统一的目录服务创建、管理和组织 agent 与 workload 身份，该目录服务是组织内 agent 身份的唯一可信来源。
+2. **Agent 授权器：** 校验某个用户或服务是否被允许调用 agent。
+3. **资源凭据提供程序：** 存储 agent 获取凭据以访问下游资源服务器所需的配置。它随后会检索 Google、GitHub 等下游资源服务器的凭据以便访问它们，例如从 Gmail 获取邮件或向 Google Calendar 添加会议。
+4. **资源 token vault：** 存储用户的 OAuth 访问 token，并允许 agent 安全地取回它们，以代表用户执行操作，同时减少不必要的用户授权。
 
 AgentCore Identity 实现了身份验证与授权控制，对每个请求独立校验，无论请求来源如何，访问尝试都需要经过明确验证。它能与 AWS 服务无缝集成，同时也让 agent 能够安全地访问外部工具和服务。你可以用 AgentCore Identity 保护对 agent 的访问，也可以保护 agent 代表用户所访问的资源或工具，如下图所示。
 
@@ -87,8 +87,14 @@ AgentCore Identity 实现了身份验证与授权控制，对每个请求独立�
 
 AgentCore Identity 实现了双重身份验证方案：
 
-- **入站身份验证**：校验尝试调用 agent 的用户和应用；支持用于 AWS 身份验证的 [AWS Identity and Access Management (IAM)](https://aws.amazon.com/iam) 凭据（SigV4）；与 OAuth 2.0 或 OpenID Connect 身份提供商集成；提供 JSON Web Token（JWT）token 校验
-- **出站身份验证**：使 agent 能够安全地访问资源；token vault 为存储 OAuth 2.0 访问 token、OAuth 客户端凭据和 API key 提供安全保障，并对静态存储和传输中的数据全面加密；同时支持双边 OAuth（机器对机器）和三边 OAuth（代表用户）；为 GitHub、Slack、Salesforce 等热门服务预置了与授权提供商的集成。
+1. **入站身份验证**：校验尝试调用 agent 的用户和应用
+    - 支持用于 AWS 身份验证的 [AWS Identity and Access Management (IAM)](https://aws.amazon.com/iam) 凭据（SigV4）
+    - 与 OAuth 2.0 或 OpenID Connect 身份提供商集成
+    - 提供 JSON Web Token（JWT）token 校验
+2. **出站身份验证**：使 agent 能够安全地访问资源
+    - token vault 为存储 OAuth 2.0 访问 token、OAuth 客户端凭据和 API key 提供安全保障，并对静态存储和传输中的数据全面加密
+    - 同时支持双边 OAuth（机器对机器）和三边 OAuth（代表用户）
+    - 为 GitHub、Slack、Salesforce 等热门服务预置了与授权提供商的集成。
 
 ### 安全 token vault
 
@@ -247,12 +253,12 @@ bedrock-agentcore runtime launch
 
 当用户携带 JWT token 调用你的 agent 时，AgentCore Identity 将：
 
-- 校验传入的 JWT token
-- 确定用户身份
-- 确定自身身份，并为该用户与 agent 的组合获取 workload 访问 token
-- 当 agent 需要访问 GitHub 时，使用该 workload 访问 token 提供授权 URL，作为三边 OAuth 流程的一部分自动完成用户授权
-- 安全地在 vault 中存储和检索 token
-- 把 token 注入到你的函数调用中
+1. 校验传入的 JWT token
+2. 确定用户身份
+3. 确定自身身份，并为该用户与 agent 的组合获取 workload 访问 token
+4. 当 agent 需要访问 GitHub 时，使用该 workload 访问 token 提供授权 URL，作为三边 OAuth 流程的一部分自动完成用户授权
+5. 安全地在 vault 中存储和检索 token
+6. 把 token 注入到你的函数调用中
 
 我们来看看这个示例中的应用会是什么样子。
 
@@ -336,9 +342,9 @@ Amazon Bedrock AgentCore Identity 改变了组织大规模保护 AI agent 的方
 
 准备好用 AgentCore Identity 保护你的 AI agent 了吗？以下是你的下一步：
 
-- **查阅文档**：访问 [Amazon Bedrock AgentCore 文档](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html)
-- **试用示例**：查看包含完整示例的 [GitHub 仓库](https://github.com/awslabs/amazon-bedrock-agentcore-samples)
-- **免费预览**：在 2025 年 9 月 16 日之前，你可以免费试用 AgentCore 的各项服务：[推出 Amazon Bedrock AgentCore：以任意规模安全部署和运营 AI agent（预览）| AWS News Blog](https://aws.amazon.com/blogs/aws/introducing-amazon-bedrock-agentcore-securely-deploy-and-operate-ai-agents-at-any-scale/)
+1. **查阅文档**：访问 [Amazon Bedrock AgentCore 文档](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html)
+2. **试用示例**：查看包含完整示例的 [GitHub 仓库](https://github.com/awslabs/amazon-bedrock-agentcore-samples)
+3. **免费预览**：在 2025 年 9 月 16 日之前，你可以免费试用 AgentCore 的各项服务：[推出 Amazon Bedrock AgentCore：以任意规模安全部署和运营 AI agent（预览）| AWS News Blog](https://aws.amazon.com/blogs/aws/introducing-amazon-bedrock-agentcore-securely-deploy-and-operate-ai-agents-at-any-scale/)
 
 立即使用 Amazon Bedrock AgentCore Identity 构建安全、可扩展的 AI agent。把你的概念验证转化为满足最高企业安全标准的生产级系统。
 

@@ -1,15 +1,15 @@
 ---
 vendor: aws_bedrock
-title: Going beyond AI assistants: Examples from Amazon.com reinventing industries with generative AI
+title: 超越 AI 助手：Amazon.com 用生成式 AI 重塑各行业的实例
 original_title: Going beyond AI assistants: Examples from Amazon.com reinventing industries with generative AI
 url: https://aws.amazon.com/blogs/machine-learning/going-beyond-ai-assistants-examples-from-amazon-com-reinventing-industries-with-generative-ai
 date: 2025-05-30
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: cd18353a8e88
+body_sha: d3a86f6b5ada
 ---
 
 # 超越 AI 助手：Amazon.com 用生成式 AI 重塑各行业的实例
@@ -49,6 +49,8 @@ Amazon 团队使用 Amazon Bedrock 及其他 AWS 服务，为内部和外部来�
 
 下图展示了由 LLM 执行的生成与验证过程。
 
+![商品详情创建工作流](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/16/Picture1-blog17678-1-1024x244.png)
+
 图 1. 商品详情页创建工作流
 
 ### 结合人工反馈的多层质量保证
@@ -58,6 +60,8 @@ Amazon 团队使用 Amazon Bedrock 及其他 AWS 服务，为内部和外部来�
 质量保证流程包含自动化测试方法，结合基于 ML、算法或 LLM 的评估。未通过的详情页会重新生成，通过的则进入进一步测试。我们使用[因果推断模型](https://en.wikipedia.org/wiki/Causal_inference)识别影响详情页表现的潜在特征与可丰富内容的机会。最终，通过质量检查并获得销售伙伴接受的详情页会发布上线，确保顾客获得准确、完整的商品信息。
 
 下图展示了商品详情页生成在投入生产时进行测试、评估与监控的工作流。
+
+![商品详情测试与人工参与工作流](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/16/Picture2-blog17678-1.jpg)
 
 图 2. 商品详情页测试与人在环（human-in-the-loop）工作流
 
@@ -104,11 +108,15 @@ Amazon 推出了 [AI 生成的顾客评论摘要](https://www.aboutamazon.com/ne
 
 该系统通过一个界面改善购物决策：顾客可以选择具体特性（例如画质、遥控功能，或 Fire TV 的安装便捷性）来查看评论摘要。特性以视觉方式编码——绿色对勾表示正面情绪，橙色减号表示负面，灰色表示中性——购物者因此可以基于已验证购买的评论快速识别商品的优缺点。下面的截图展示了某商品在噪音水平方面的评论摘要。
 
+![商品评论亮点示例。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/16/Picture6-blog17678-1.png)
+
 图 4. 某商品评论摘要的示例。
 
 ### 离线用例中高性价比使用 LLM 的配方
 
 团队开发了一套高性价比的混合架构，把传统 ML 方法与专用 SLM 结合起来。该方案把情感分析和关键词抽取交给传统 ML，而把复杂的文本生成任务交给经过优化的 SLM，从而同时提升准确性和处理效率。下图展示了传统 ML 与 LLM 协同完成整体工作流的方式。
+
+![工作流中传统机器学习与大语言模型的使用。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/16/Picture7-blog17678-1-scaled.jpg)
 
 图 5. 工作流中传统 ML 与 LLM 的使用。
 
@@ -126,11 +134,15 @@ Amazon 推出了 [AI 生成的顾客评论摘要](https://www.aboutamazon.com/ne
 
 2024 年 9 月，Amazon Ads 团队把从商品图片生成[短视频广告](https://www.aboutamazon.com/news/innovation-at-amazon/amazon-ads-generative-ai-video-generator-advertisers)的能力纳入其中。该功能使用 [Amazon Bedrock 上可用的基础模型](https://docs.aws.amazon.com/bedrock/latest/userguide/models-supported.html)，让客户通过自然语言控制视觉风格、节奏、镜头运动、旋转和缩放，并借助 agentic 工作流先描述视频分镜，再为故事生成内容。下面的截图展示了 Amazon Ads 中为商品背景生成创意图像的示例。
 
+![商品广告图片生成示例。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/16/Picture8-blog17678-1-scaled.jpg)
+
 图 6. 某商品的广告图像生成示例。
 
 正如原博文所述，[负责任 AI](https://aws.amazon.com/ai/responsible-ai/) 是该方案的核心，Amazon Nova 创意模型自带控制能力以支持安全与负责任的 AI 使用，包括水印和内容审核。
 
 该方案使用 [AWS Step Functions](https://aws.amazon.com/step-functions/) 搭配 [AWS Lambda](https://aws.amazon.com/lambda/) 函数，以无服务器方式编排图像与视频生成流程。生成的内容存储在 [Amazon Simple Storage Service](https://aws.amazon.com/s3/)（Amazon S3）中，元数据存放在 DynamoDB，[Amazon API Gateway](https://aws.amazon.com/api-gateway) 则为客户提供对生成能力的访问。该方案现在除在多个步骤中维持 [Amazon Rekognition](https://aws.amazon.com/rekognition/) 与 [Amazon Comprehend](https://aws.amazon.com/comprehend/) 集成以进行额外的安全检查外，还采用了 Amazon Bedrock Guardrails。下面的截图展示了 Amazon Ads 广告活动构建器中 AI 生成的创意视频。
+
+![商品广告视频生成示例](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/16/Picture9-blog17678-1.png)
 
 图 7. 某商品的广告视频生成
 

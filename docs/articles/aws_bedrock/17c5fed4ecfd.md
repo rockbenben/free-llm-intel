@@ -1,15 +1,15 @@
 ---
 vendor: aws_bedrock
-title: Introducing Amazon Bedrock cross-Region inference for Claude Sonnet 4.5 and Haiku 4.5 in Japan and Australia
+title: 在日本和澳大利亚推出面向 Claude Sonnet 4.5 与 Haiku 4.5 的 Amazon Bedrock 跨区域推理
 original_title: Introducing Amazon Bedrock cross-Region inference for Claude Sonnet 4.5 and Haiku 4.5 in Japan and Australia
 url: https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-cross-region-inference-for-claude-sonnet-4-5-and-haiku-4-5-in-japan-and-australia
 date: 2025-10-31
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 4fb1b2a8ebec
+body_sha: 0b96dc9479d1
 ---
 
 # 在日本和澳大利亚推出面向 Claude Sonnet 4.5 与 Haiku 4.5 的 Amazon Bedrock 跨区域推理
@@ -54,8 +54,8 @@ body_sha: 4fb1b2a8ebec
 
 要开始使用澳大利亚或日本 CRIS，请使用 Amazon Bedrock [推理配置](https://docs.aws.amazon.com/bedrock/latest/userguide/inference-profiles-use.html) 按以下步骤操作。
 
-- **配置 IAM 权限：**验证你的 IAM 角色或用户是否具备使用跨区域推理配置调用 Amazon Bedrock 模型的必要权限。要允许 IAM 用户或角色调用地域专用跨区域推理配置，你可以使用以下示例策略。策略中的第一条语句允许 Amazon Bedrock 的 `InvokeModel` API 对源自指定区域的请求访问 GEO 专用跨区域推理配置资源。GEO 专用推理配置以区域代码为前缀（日本为“**jp**”，澳大利亚为“**au**”）。在本例中，指定的请求区域是 **ap-northeast-1 (Tokyo)**，推理配置为 `jp.anthropic.claude-sonnet-4-5-20250929-v1:0`。第二条语句允许 GEO 专用跨区域推理配置访问并调用 GEO 专用推理配置将路由到的区域中的相应基础模型。在本例中，日本跨区域推理配置可以路由到 **ap-northeast-1**（东京）或 **ap-northeast-3**（大阪）。  `{ "Version":"2012-10-17", "Statement": [ { "Effect": "Allow", "Action": [ "bedrock:InvokeModel*" ], "Resource": [ "arn:aws:bedrock:ap-northeast-1:<your-account-id>:inference-profile/jp.anthropic.claude-sonnet-4-5-20250929-v1:0" ] }, { "Effect": "Allow", "Action": [ "bedrock:InvokeModel*" ], "Resource": [ "arn:aws:bedrock:ap-northeast-1::foundation-model/anthropic.claude-sonnet-4-5-20250929-v1:0", "arn:aws:bedrock:ap-northeast-3::foundation-model/anthropic.claude-sonnet-4-5-20250929-v1:0" ], "Condition": { "StringLike": { "bedrock:InferenceProfileArn": "arn:aws:bedrock:ap-northeast-1:<your-account-id>:inference-profile/jp.anthropic.claude-sonnet-4-5-20250929-v1:0" } } } ] }`
-- **使用跨区域推理配置：**配置你的应用使用相应的推理配置 ID。这对 `InvokeModel` 和 `Converse` API 都适用。
+1. **配置 IAM 权限：**验证你的 IAM 角色或用户是否具备使用跨区域推理配置调用 Amazon Bedrock 模型的必要权限。要允许 IAM 用户或角色调用地域专用跨区域推理配置，你可以使用以下示例策略。策略中的第一条语句允许 Amazon Bedrock 的 `InvokeModel` API 对源自指定区域的请求访问 GEO 专用跨区域推理配置资源。GEO 专用推理配置以区域代码为前缀（日本为“**jp**”，澳大利亚为“**au**”）。在本例中，指定的请求区域是**ap-northeast-1 (Tokyo)**，推理配置为 `jp.anthropic.claude-sonnet-4-5-20250929-v1:0`。第二条语句允许 GEO 专用跨区域推理配置访问并调用 GEO 专用推理配置将路由到的区域中的相应基础模型。在本例中，日本跨区域推理配置可以路由到**ap-northeast-1**（东京）或**ap-northeast-3**（大阪）。  `{ "Version":"2012-10-17", "Statement": [ { "Effect": "Allow", "Action": [ "bedrock:InvokeModel*" ], "Resource": [ "arn:aws:bedrock:ap-northeast-1:<your-account-id>:inference-profile/jp.anthropic.claude-sonnet-4-5-20250929-v1:0" ] }, { "Effect": "Allow", "Action": [ "bedrock:InvokeModel*" ], "Resource": [ "arn:aws:bedrock:ap-northeast-1::foundation-model/anthropic.claude-sonnet-4-5-20250929-v1:0", "arn:aws:bedrock:ap-northeast-3::foundation-model/anthropic.claude-sonnet-4-5-20250929-v1:0" ], "Condition": { "StringLike": { "bedrock:InferenceProfileArn": "arn:aws:bedrock:ap-northeast-1:<your-account-id>:inference-profile/jp.anthropic.claude-sonnet-4-5-20250929-v1:0" } } } ] }`
+2. **使用跨区域推理配置：**配置你的应用使用相应的推理配置 ID。这对 `InvokeModel` 和 `Converse` API 都适用。
 
 **Anthropic Claude Sonnet 4.5 的推理配置**
 
@@ -120,9 +120,9 @@ print(f"Response: {response['output']['message']['content'][0]['text']}")
 
 要管理你的配额，请遵循以下最佳实践：
 
-- **主动申请提升**：每个组织都会根据其账户历史和使用模式获得默认配额。这些配额以每分钟 token 数（TPM）和每分钟请求数（RPM）衡量。对于 Claude Sonnet 4.5 和 Claude Haiku 4.5，配额通常以保守水平起步，并可根据已证明的需求和使用模式提升。如果你预计使用量较高，请在部署前通过 AWS Service Quotas 控制台申请配额提升。
-- **监控利用率**：实施对配额使用情况的监控，尽量降低触及配额上限的可能性，以帮助防止服务中断并优化资源分配。AWS 提供 CloudWatch 指标来实时跟踪配额利用率，使组织能够在使用量接近设定阈值时设置告警。监控系统应同时跟踪当前使用情况和历史模式，以识别趋势并预测未来的配额需求。这些数据对于规划配额提升申请以及优化应用行为以在可用限额内运行至关重要。组织还应跨不同时间段监控配额使用情况，以识别峰值使用模式并据此规划。
-- **大规模测试**：在生产部署之前，进行负载测试，以了解真实条件下的配额需求。大规模测试需要建立能够反映生产流量模式的真实场景，包括峰值使用时段和并发用户负载。实施渐进式负载测试，同时监控响应时间、错误率和配额利用率。
+1. **主动申请提升**：每个组织都会根据其账户历史和使用模式获得默认配额。这些配额以每分钟 token 数（TPM）和每分钟请求数（RPM）衡量。对于 Claude Sonnet 4.5 和 Claude Haiku 4.5，配额通常以保守水平起步，并可根据已证明的需求和使用模式提升。如果你预计使用量较高，请在部署前通过 AWS Service Quotas 控制台申请配额提升。
+2. **监控利用率**：实施对配额使用情况的监控，尽量降低触及配额上限的可能性，以帮助防止服务中断并优化资源分配。AWS 提供 CloudWatch 指标来实时跟踪配额利用率，使组织能够在使用量接近设定阈值时设置告警。监控系统应同时跟踪当前使用情况和历史模式，以识别趋势并预测未来的配额需求。这些数据对于规划配额提升申请以及优化应用行为以在可用限额内运行至关重要。组织还应跨不同时间段监控配额使用情况，以识别峰值使用模式并据此规划。
+3. **大规模测试**：在生产部署之前，进行负载测试，以了解真实条件下的配额需求。大规模测试需要建立能够反映生产流量模式的真实场景，包括峰值使用时段和并发用户负载。实施渐进式负载测试，同时监控响应时间、错误率和配额利用率。
 
 **重要提示**：在计算所需的配额提升量时，你需要考虑 [burndown rate](https://docs.aws.amazon.com/bedrock/latest/userguide/quotas-token-burndown.html)，其定义为输入和输出 token 被转换为限流系统的 token 配额用量的比率。以下模型的**输出 token 采用 5 倍消耗率（1 个输出 token 从你的配额中消耗 5 个 token）：**
 
@@ -173,9 +173,9 @@ Amazon Bedrock 提供两种跨区域推理配置，帮助你在高需求期间�
 
 **![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/10/03/trikande-100x133.jpg)Saurabh Trikande** 是 Amazon Bedrock 和 Amazon SageMaker Inference 的高级产品经理。他热衷于与客户和合作伙伴合作，以推动 AI 普惠为目标。他专注于部署复杂 AI 应用、多租户模型推理、成本优化，以及让生成式 AI 模型的部署更加易用等核心挑战。业余时间，Saurabh 喜欢徒步、了解创新技术、关注 TechCrunch，以及陪伴家人。
 
-**![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/10/03/jldean-100x133.jpg)Jared Dean **是 AWS 的首席 AI/ML 解决方案架构师。Jared 与各行业的客户合作，开发能够提升效率的机器学习应用。他对一切与 AI、科技和烧烤有关的事物都感兴趣。
+**![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/10/03/jldean-100x133.jpg)Jared Dean**是 AWS 的首席 AI/ML 解决方案架构师。Jared 与各行业的客户合作，开发能够提升效率的机器学习应用。他对一切与 AI、科技和烧烤有关的事物都感兴趣。
 
-![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/10/30/chiaos.jpeg)**Stephanie Chiao **是 AWS 亚太及日本地区的生成式 AI GTM 与容量负责人。她倡导客户心声，推动 AWS 生成式 AI 服务（包括 Amazon Bedrock 和 Amazon EC2 GPU）在 APJ 各 AWS 区域的路线图。工作之外，她喜欢用生成式 AI 创作模型为她的柴犬和猫制作肖像。
+![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/10/30/chiaos.jpeg)**Stephanie Chiao**是 AWS 亚太及日本地区的生成式 AI GTM 与容量负责人。她倡导客户心声，推动 AWS 生成式 AI 服务（包括 Amazon Bedrock 和 Amazon EC2 GPU）在 APJ 各 AWS 区域的路线图。工作之外，她喜欢用生成式 AI 创作模型为她的柴犬和猫制作肖像。
 
 **![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/10/30/220720AWS2733_125x125.png)Kazuki Motohashi** 博士是 AWS Japan 的 AI/ML GTM 专家解决方案架构师。他在 AI/ML 领域工作已有 8 年以上，目前为在其业务中使用 AWS 生成式 AI/ML 服务的日本企业客户和合作伙伴提供支持。他一直在找时间玩《最终幻想战略版》，但至今还没开始。
 

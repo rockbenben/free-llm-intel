@@ -5,31 +5,21 @@ original_title: My Journey to a serverless transformers pipeline on Google Cloud
 url: https://huggingface.co/blog/how-to-deploy-a-pipeline-to-google-clouds
 date: 2021-03-18
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 5ecc54a6fa7f
+body_sha: a82dd09a5ae0
 ---
 
-# My Journey to a serverless transformers pipeline on 
-Google Cloud
-
-					March 18, 2021
-
-
-
-
-
-
-
-
-> A guest blog post by community member Maxence Dominici
+> A guest blog post by community member [Maxence Dominici](https://huggingface.co/Maxence)
 
 This article will discuss my journey to deploy the `transformers` *sentiment-analysis* pipeline on [Google Cloud](https://cloud.google.com). We will start with a quick introduction to `transformers` and then move to the technical part of the implementation. Finally, we'll summarize this implementation and review what we have achieved.
 
 ## The Goal
 
-[![img.png](https://huggingface.co/blog/assets/14_how_to_deploy_a_pipeline_to_google_clouds/Customer_review.png)](https://huggingface.co/blog/assets/14_how_to_deploy_a_pipeline_to_google_clouds/Customer_review.png) I wanted to create a micro-service that automatically detects whether a customer review left in Discord is positive or negative. This would allow me to treat the comment accordingly and improve the customer experience. For instance, if the review was negative, I could create a feature which would contact the customer, apologize for the poor quality of service, and inform him/her that our support team will contact him/her as soon as possible to assist him and hopefully fix the problem. Since I don't plan to get more than 2,000 requests per month, I didn't impose any performance constraints regarding the time and the scalability.
+[![img.png](https://huggingface.co/blog/assets/14_how_to_deploy_a_pipeline_to_google_clouds/Customer_review.png)](https://huggingface.co/blog/assets/14_how_to_deploy_a_pipeline_to_google_clouds/Customer_review.png)
+
+I wanted to create a micro-service that automatically detects whether a customer review left in Discord is positive or negative. This would allow me to treat the comment accordingly and improve the customer experience. For instance, if the review was negative, I could create a feature which would contact the customer, apologize for the poor quality of service, and inform him/her that our support team will contact him/her as soon as possible to assist him and hopefully fix the problem. Since I don't plan to get more than 2,000 requests per month, I didn't impose any performance constraints regarding the time and the scalability.
 
 ## The Transformers library
 
@@ -72,7 +62,10 @@ The final solution consists of four different components:
 
 - `main.py` handling the request to the pipeline
 - `Dockerfile` used to create the image that will be deployed on Cloud Run.
-- Model folder having the `pytorch_model.bin`, `config.json` and `vocab.txt`. Model : [DistilBERT base uncased finetuned SST-2 ](https://huggingface.co/distilbert-base-uncased-finetuned-sst-2-english) To download the model folder, follow the instructions in the button. [![img.png](https://huggingface.co/blog/assets/14_how_to_deploy_a_pipeline_to_google_clouds/Download_instructions_button.png)](https://huggingface.co/blog/assets/14_how_to_deploy_a_pipeline_to_google_clouds/Download_instructions_button.png) You don't need to keep the `rust_model.ot` or the `tf_model.h5` as we will use [PyTorch](https://pytorch.org/).
+- Model folder having the `pytorch_model.bin`, `config.json` and `vocab.txt`.
+    - Model : [DistilBERT base uncased finetuned SST-2 ](https://huggingface.co/distilbert-base-uncased-finetuned-sst-2-english)
+    - To download the model folder, follow the instructions in the button. [![img.png](https://huggingface.co/blog/assets/14_how_to_deploy_a_pipeline_to_google_clouds/Download_instructions_button.png)](https://huggingface.co/blog/assets/14_how_to_deploy_a_pipeline_to_google_clouds/Download_instructions_button.png)
+    - You don't need to keep the `rust_model.ot` or the `tf_model.h5` as we will use [PyTorch](https://pytorch.org/).
 - `requirement.txt` for installing the dependencies
 
 The content on the `main.py` is really simple. The idea is to receive a `GET` request containing two fields. First the review that needs to be analysed, second the API key to "protect" the service. The second parameter is optional, I used it to avoid setting up the oAuth2 of Cloud Run. After these arguments are provided, we load the pipeline which is built based on the model `distilbert-base-uncased-finetuned-sst-2-english` (provided above). In the end, the best match is returned to the client.
@@ -122,6 +115,8 @@ WORKDIR /app
 CMD exec gunicorn --bind :$PORT main:app --workers 1 --threads 1 --timeout 0
 ```
 
+*Note: the example is preserved as published. The hardcoded key and query-string credential are unsuitable for production; the function classifies a fixed string rather than the submitted review, and the JSON field does not set an HTTP error status. Gunicorn worker/thread limits do not themselves set the number of Cloud Run instances.*
+
 It is important to note the arguments `--workers 1 --threads 1` which means that I want to execute my app on only one worker (= 1 process) with a single thread. This is because I don't want to have 2 instances up at once because it might increase the billing. One of the downsides is that it will take more time to process if the service receives two requests at once. After that, I put the limit to one thread due to the memory usage needed for loading the model into the pipeline. If I were using 4 threads, I might have 4 Gb / 4 = 1 Gb only to perform the full process, which is not enough and would lead to a memory error.
 
 Finally, the `requirement.txt` file
@@ -164,7 +159,9 @@ We can improve the request handling performance by warming the model, it means l
 
 ## Costs
 
-I simulated the cost based on the Cloud Run instance configuration with [Google pricing simulator](https://cloud.google.com/products/calculator#id=cd314cba-1d9a-4bc6-a7c0-740bbf6c8a78) [![Estimate of the monthly cost](https://huggingface.co/blog/assets/14_how_to_deploy_a_pipeline_to_google_clouds/Estimate_of_the_monthly_cost.png)](https://huggingface.co/blog/assets/14_how_to_deploy_a_pipeline_to_google_clouds/Estimate_of_the_monthly_cost.png)
+I simulated the cost based on the Cloud Run instance configuration with [Google pricing simulator](https://cloud.google.com/products/calculator#id=cd314cba-1d9a-4bc6-a7c0-740bbf6c8a78)
+
+[![Estimate of the monthly cost](https://huggingface.co/blog/assets/14_how_to_deploy_a_pipeline_to_google_clouds/Estimate_of_the_monthly_cost.png)](https://huggingface.co/blog/assets/14_how_to_deploy_a_pipeline_to_google_clouds/Estimate_of_the_monthly_cost.png)
 
 For my micro-service, I am planning to near 1,000 requests per month, optimistically. 500 may more likely for my usage. That's why I considered 2,000 requests as an upper bound when designing my microservice. Due to that low number of requests, I didn't bother so much regarding the scalability but might come back into it if my billing increases.
 
@@ -173,5 +170,3 @@ Nevertheless, it's important to stress that you will pay the storage for each Gi
 ## Conclusion
 
 By using Transformers' sentiment analysis pipeline, I saved a non-negligible amount of time. Instead of training/fine-tuning a model, I could find one ready to be used in production and start the deployment in my system. I might fine-tune it in the future, but as shown on my test, the accuracy is already amazing! I would have liked a "pure TensorFlow" model, or at least a way to load it in TensorFlow without Transformers dependencies to use the AI platform. It would also be great to have a lite version.
-
-### Community

@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Build an agentic solution with Amazon Nova, Snowflake, and LangGraph
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/build-an-agentic-solution-with-amazon-nova-snowflake-and-langgraph
 date: 2025-11-19
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: e723b0b916c4
+body_sha: 7b82e69cb9c6
 ---
 
 # Build an agentic solution with Amazon Nova, Snowflake, and LangGraph
@@ -43,25 +43,28 @@ The demonstration of the solution is shown in the following video.
 
 This solution implements a fully autonomous, explainable workflow for vehicle insurance claim processing using an agentic AI architecture. At its core, the pipeline combines structured document extraction, multimodal image analysis, policy validation, and natural language generation, chained together using a stateful LangGraph workflow and surfaced through an interactive Streamlit UI. Here’s how the end-to-end flow works at a high level:
 
-- The user uploads three essential artifacts:  A scanned driver’s license (DL) A filled-out claim form (PDF or image) A car damage photo
-- The uploaded license and claim documents are processed using Snowflake’s Cortex Document AI models (`LICENSE_DATA` and `CLAIMS_DATA`). These models extract structured fields such as name, DL number, vehicle details, and the incident date, all with zero-shot or fine-tuned inference.
-- The car damage photo is analyzed by Amazon Nova Lite through Amazon Bedrock. The image and a text prompt are passed to the model, which returns a professional summary of visible damage, car type, make, and color. This adds unstructured image insight into the reasoning process.
-- Extracted values from the license, claim, and image are cross-checked for consistency (for example, name match, DL number, vehicle color) and verified against Snowflake policy records (for example, customer profile, VIN, policy expiration). This confirms the claim is authentic and eligible.
-- The incident date from the claim is compared to the policy end date retrieved from Snowflake. Claims outside the policy window are flagged automatically.
-- A decision is made based on match accuracy and policy status. The system compiles the comparison summary and generates a customer-facing decision email using natural language generation in Amazon Nova Lite.
-- All stages are linked as nodes in a LangGraph state machine, where each node processes the shared workflow state and passes it forward. This structure provides modularity, auditability, and deterministic control.
-- The final outputs—including workflow steps, decision status, matched values, and the email—are displayed to the user in real time through a Streamlit UI. A debugging expander reveals full raw JSON data from each extraction stage.
+1. The user uploads three essential artifacts:
+    - A scanned driver’s license (DL)
+    - A filled-out claim form (PDF or image)
+    - A car damage photo
+2. The uploaded license and claim documents are processed using Snowflake’s Cortex Document AI models (`LICENSE_DATA` and `CLAIMS_DATA`). These models extract structured fields such as name, DL number, vehicle details, and the incident date, all with zero-shot or fine-tuned inference.
+3. The car damage photo is analyzed by Amazon Nova Lite through Amazon Bedrock. The image and a text prompt are passed to the model, which returns a professional summary of visible damage, car type, make, and color. This adds unstructured image insight into the reasoning process.
+4. Extracted values from the license, claim, and image are cross-checked for consistency (for example, name match, DL number, vehicle color) and verified against Snowflake policy records (for example, customer profile, VIN, policy expiration). This confirms the claim is authentic and eligible.
+5. The incident date from the claim is compared to the policy end date retrieved from Snowflake. Claims outside the policy window are flagged automatically.
+6. A decision is made based on match accuracy and policy status. The system compiles the comparison summary and generates a customer-facing decision email using natural language generation in Amazon Nova Lite.
+7. All stages are linked as nodes in a LangGraph state machine, where each node processes the shared workflow state and passes it forward. This structure provides modularity, auditability, and deterministic control.
+8. The final outputs—including workflow steps, decision status, matched values, and the email—are displayed to the user in real time through a Streamlit UI. A debugging expander reveals full raw JSON data from each extraction stage.
 
 This solution showcases how multiple AI components—document understanding, multimodal reasoning, and generation of custom models—can be tightly integrated into a single pipeline that autonomously perceives, reasons, and acts. The solution workflow follows these steps:
 
-- The user submits all the documents to Streamlit apps.
-- The user uploads documents such as incident photos, driver’s licenses, and insurance claim forms to Snowflake Stage.
-- Snowflake Document AI is used to extract data from the insurance claim form.
-- Amazon Nova Lite in Amazon Bedrock is used to compare the extracted claims data for authenticity.
-- Amazon Nova Lite in Amazon Bedrock analyzes car images to identify damage details.
-- The system combines the outcomes from the previous steps to decide the claim.
-- An email is drafted to the customer informing them of the decision.
-- Workflow information and the decision are sent to the user through email.
+1. The user submits all the documents to Streamlit apps.
+2. The user uploads documents such as incident photos, driver’s licenses, and insurance claim forms to Snowflake Stage.
+3. Snowflake Document AI is used to extract data from the insurance claim form.
+4. Amazon Nova Lite in Amazon Bedrock is used to compare the extracted claims data for authenticity.
+5. Amazon Nova Lite in Amazon Bedrock analyzes car images to identify damage details.
+6. The system combines the outcomes from the previous steps to decide the claim.
+7. An email is drafted to the customer informing them of the decision.
+8. Workflow information and the decision are sent to the user through email.
 
 These steps are shown in the following diagram.
 
@@ -84,15 +87,15 @@ To implement the solution provided in this post, you need the following:
 
 To simulate a realistic insurance claim scenario for this agentic AI workflow, we prepared three representative input documents that align with how real users might file claims. The dataset includes:
 
-- A driver’s license (DL) showing name, DL number, date of birth, address, and license validity date, as shown in the following image
+1. A driver’s license (DL) showing name, DL number, date of birth, address, and license validity date, as shown in the following image
 
 ![Mock California driver's license displaying layout, bear logo, and basic information fields with placeholder data](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/10/17/ml-18769-image-3.png)
 
-- A completed claim form (PDF) capturing customer ID, vehicle details, accident description, and incident date, as shown in the following image
+2. A completed claim form (PDF) capturing customer ID, vehicle details, accident description, and incident date, as shown in the following image
 
 ![Comprehensive motor insurance claim form template displaying policy details, incident documentation fields, and declaration section for third-party accidents](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/10/17/ml-18769-image-4.png)
 
-- Photographs showing damage to the vehicle, as shown in the following image
+3. Photographs showing damage to the vehicle, as shown in the following image
 
 ![Green sedan with visible front collision damage displayed in automotive repair lot, showing extent of hood and bumper impact](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/10/17/ml-18769-image-6.png)![Significant impact damage visible on vehicle's front end, showing crumpled bodywork and misaligned panels](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/10/17/ml-18769-image-5.png)
 
@@ -112,7 +115,7 @@ Car images are analyzed by the Amazon Nova Lite model on Amazon Bedrock to extra
 
 ### **Preparing the Document AI models in Snowsight**
 
-To extract information from unstructured documents such as driver’s licenses and insurance claim forms, we use Snowflake’s Document AI. We’ve created two model builds—`LICENSE_DATA` and `CLAIMS_DATA`—each designed to extract specific fields using natural language prompts. After signing into Snowsight with the appropriate role, we choose **AI & ML** and **Document AI **in the left navigation pane. Then we create a new build and upload sample documents.
+To extract information from unstructured documents such as driver’s licenses and insurance claim forms, we use Snowflake’s Document AI. We’ve created two model builds—`LICENSE_DATA` and `CLAIMS_DATA`—each designed to extract specific fields using natural language prompts. After signing into Snowsight with the appropriate role, we choose **AI & ML** and **Document AI** in the left navigation pane. Then we create a new build and upload sample documents.
 
 Each file passes through optical character recognition (OCR), after which we define fields by pairing value names with extraction questions. We then receive confidence-scored answers, which we review and confirm. When accuracy is satisfactory, we publish the models, making them callable from SQL using the `MODEL_NAME!PREDICT(GET_PRESIGNED_URL(...))` syntax. For improved precision, we have the option to fine-tune the models using reviewed documents. This setup enables robust, zero-shot field extraction from real-world forms—no custom ML pipeline required.
 
@@ -350,28 +353,31 @@ builder.add_node("compare_email", compare_and_email)
 
 Each function takes in the current state, performs its designated task—such as running LLM inference or querying Snowflake—and returns updated state information. Here’s how each step contributes:
 
-- **Document upload and staging **– The `upload_all` node handles file uploads from the Streamlit frontend and stages them into a Snowflake internal stage using:
+1. **Document upload and staging** – The `upload_all` node handles file uploads from the Streamlit frontend and stages them into a Snowflake internal stage using:
 
 `session.file.put(local_path, STAGE_NAME, overwrite=True)`
 
-- **Document extraction with Document AI **– Both `extract_dl` and `extract_claim` nodes invoke Snowflake Document AI using zero-shot prediction with presigned URLs:
+2. **Document extraction with Document AI** – Both `extract_dl` and `extract_claim` nodes invoke Snowflake Document AI using zero-shot prediction with presigned URLs:
 
 `sql = f"SELECT LICENSE_DATA!PREDICT(GET_PRESIGNED_URL(@doc_ai_stage, '{path}'), 2)"`
 
-- **Multimodal car image analysis (Amazon Nova Lite) **– The `extract_car` node sends a structured prompt and the Base64-encoded image to Amazon Nova Lite. Although the reference version returns detailed JSON fields such as make and model, the current implementation uses natural language summaries for damage inspection.
-- **Cross-document reasoning and comparison **– The `compare_and_email` node performs the reasoning phase by comparing extracted values from:  Driver’s license and claim (name, DL number) Car image and claim (vehicle color, make and model) Claim and Snowflake policy (policy dates)
-- These are organized into a structured prompt and passed to Amazon Nova Lite. The output is parsed into a `comparison` dictionary for downstream decision-making.
-- **Policy validity check (Snowflake SQL)** – Still within the same node, a SQL query retrieves policy records:
+3. **Multimodal car image analysis (Amazon Nova Lite)** – The `extract_car` node sends a structured prompt and the Base64-encoded image to Amazon Nova Lite. Although the reference version returns detailed JSON fields such as make and model, the current implementation uses natural language summaries for damage inspection.
+4. **Cross-document reasoning and comparison** – The `compare_and_email` node performs the reasoning phase by comparing extracted values from:
+    1. Driver’s license and claim (name, DL number)
+    2. Car image and claim (vehicle color, make and model)
+    3. Claim and Snowflake policy (policy dates)
+5. These are organized into a structured prompt and passed to Amazon Nova Lite. The output is parsed into a `comparison` dictionary for downstream decision-making.
+6. **Policy validity check (Snowflake SQL)** – Still within the same node, a SQL query retrieves policy records:
 
 `SELECT VEHICLE_NUMBER, POLICY_END FROM customer_policy_view WHERE customer_id = '{customer_id}'`
 
-- It then checks if the claim’s incident date falls within the policy’s active period.
-- **Claim decision and email generation **– A claim is either accepted or rejected based on field-level and date-level validation:
+7. It then checks if the claim’s incident date falls within the policy’s active period.
+8. **Claim decision and email generation** – A claim is either accepted or rejected based on field-level and date-level validation:
 
 `decision = "✅ Claim Accepted" if incident_date <= policy_end_date else "❌ Claim Rejected"`
 
-- This result, along with the comparison context, is used to construct a customer-facing email using Amazon Nova Lite.
-- **Agentic state chaining** – The flow is linked through directed edges in the graph:
+9. This result, along with the comparison context, is used to construct a customer-facing email using Amazon Nova Lite.
+10. **Agentic state chaining** – The flow is linked through directed edges in the graph:
 
 ```
 builder.set_entry_point("upload")
@@ -440,8 +446,12 @@ This provides full transparency across all AI-driven decisions and supports audi
 
 After the demo, perform the following cleanup steps:
 
-- Snowflake cleanup:  (Optional) Truncate or drop the ``customer_policy_view`` table or view if it was created solely for the demo. Consider deleting the Document AI models (`LICENSE_DATA` and `CLAIMS_DATA`) if they’re no longer needed. Remove files uploaded to the internal stage (``doc_ai_stage``)
-- AWS cleanup:  If temporary AWS resources were created, delete them. Amazon Bedrock model access typically doesn’t require cleanup, but temporary [AWS Identity and Access Management](https://aws.amazon.com/iam/) (IAM) roles or policies should be removed if they were created.
+1. Snowflake cleanup:
+    - (Optional) Truncate or drop the ``customer_policy_view`` table or view if it was created solely for the demo.
+    - Consider deleting the Document AI models (`LICENSE_DATA` and `CLAIMS_DATA`) if they’re no longer needed.
+    - Remove files uploaded to the internal stage (``doc_ai_stage``)
+2. AWS cleanup:
+    - If temporary AWS resources were created, delete them. Amazon Bedrock model access typically doesn’t require cleanup, but temporary [AWS Identity and Access Management](https://aws.amazon.com/iam/) (IAM) roles or policies should be removed if they were created.
 
 Following these setup and cleanup steps provides a smooth demo experience and a clean environment afterward.
 

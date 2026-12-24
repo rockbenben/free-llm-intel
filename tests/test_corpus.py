@@ -605,6 +605,17 @@ class TestSenseTimeNewsBody(unittest.TestCase):
 
 
 class TestMimoNewsMedia(unittest.TestCase):
+    def test_signed_announcement_date_is_not_billing_date(self):
+        url = "https://mimo.mi.com/docs/zh-CN/news/previous-news/billing"
+        body = "平台即将开始计费，正式计费时间为2026年1月26日。" * 15
+        html = ('<html><body><main><h1>平台计费即将启动</h1>'
+                '<div class="mdx-content-body"><p>' + body + '</p>'
+                '<p><strong>—— Xiaomi MiMo API 开放平台团队</strong></p>'
+                '<p><strong>2026 年 1 月 23 日</strong></p></div></main></body></html>')
+        self.assertEqual(ft.extract_article_markdown(html, url)["date"], "2026-01-23")
+        self.assertEqual(ft.extract_article_markdown(html.replace("—— Xiaomi MiMo API 开放平台团队", "活动结束"), url)["date"], "")
+        self.assertEqual(ft.extract_article_markdown(html.replace("2026 年 1 月 23 日", "活动截至 2026 年 1 月 23 日"), url)["date"], "")
+
     def test_media_quotes_and_navigation(self):
         url = "https://mimo.mi.com/docs/zh-CN/news/latest/example"
         html = """<main><h1>公告标题</h1><div class="mdx-content-body">
@@ -1809,6 +1820,31 @@ class TestFetchFailedExtractionFixes(unittest.TestCase):
 
 
 class TestFulltextExtractor(unittest.TestCase):
+    def test_anthropic_history_uses_authored_chapters_not_decorative_hero(self):
+        import json
+        import fulltext
+        def block(value, style="normal"):
+            return {"_type": "block", "style": style, "children": [{"text": value, "marks": []}]}
+        data = {"_id": "featureClaudeCodeHistory", "_type": "featureClaudeCodeHistory",
+                "hero": {"title": "The Making of Claude Code"}, "chapters": [
+                    {"title": "Origins", "content": [block("BEN MANN\nResearcher", "h4"), block("Our "),
+                    {"_type": "historyPhotoBlock", "photoLinkText": "early assistant", "caption": "Original photo",
+                     "image": {"url": "https://assets.claude.com/photo.jpg"}}, block(" was useful."), block("Another paragraph.")]},
+                    {"title": "Launch", "content": [block("The release.")]}], "footer": {"bodyText": "Interviews were edited."}}
+        def html():
+            return "<h1>██████</h1><script>self.__next_f.push(" + json.dumps([1, json.dumps(data, separators=(",", ":"))], separators=(",", ":")) + ")</script>"
+        url = "https://www.anthropic.com/features/making-of-claude-code"
+        result = fulltext.extract_article_markdown(html(), url)
+        self.assertEqual(result["reason"], "")
+        self.assertIn("Our early assistant was useful.\n\n![Original photo](https://assets.claude.com/photo.jpg)", result["markdown"])
+        self.assertIn("### BEN MANN\n\nResearcher", result["markdown"])
+        self.assertIn("## Launch\n\nThe release.", result["markdown"])
+        self.assertNotIn("████", result["markdown"])
+        self.assertEqual(result["date"], "")
+        data["chapters"][0]["content"].append({"_type": "unrecognizedWidget"})
+        self.assertEqual(fulltext.extract_article_markdown(html(), url)["reason"], "scaffold")
+        self.assertEqual(fulltext.extract_article_markdown("<h1>████</h1>", url)["reason"], "scaffold")
+
     def test_kimi_chart_reuses_exact_matrix_only_when_every_score_matches(self):
         def node(kind, obj, line):
             return {"node": {"type": "element", "tagName": "code", "properties": {"className": ["language-" + kind]},
@@ -2550,6 +2586,27 @@ class TestFulltextExtractor(unittest.TestCase):
         self.assertIn("Author note, do not drop.", extract(mixed, qwen))
         self.assertNotIn("[试听]", extract(mixed, qwen))
 
+    def test_hf_author_video_accepts_exact_titled_fallback_only(self):
+        page = "https://huggingface.co/blog/ml-web-games"
+        src = "https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/ml-web-games/demo.mp4"
+        title = "Doodle Dash demo video"
+        video = (f'<video controls="" autoplay="" title="{title}">'
+                 f'<source src="{src}" type="video/mp4">Video: {title}</video>')
+        body = ('<main><h1>Article title</h1><div class="blog-content copiable-code-container">'
+                '<p>' + 'Author content. ' * 25 + '</p>' + video +
+                '<p>Author ending.</p></div></main>')
+        render = lambda html, url=page: ft.extract_article_markdown(html, url)["markdown"]
+        result = render(body)
+        self.assertIn(f"[Watch video]({src})", result)
+        self.assertNotIn("Video: " + title, result)
+        self.assertNotIn("<video", result)
+        self.assertIn("Author ending.", result)
+        for invalid in (body.replace("Video: " + title, "A separate author caption."),
+                        body.replace(src, "https://example.net/demo.mp4"),
+                        body.replace(f'title="{title}"', 'title="Different title"')):
+            self.assertNotIn("[Watch video]", render(invalid))
+        self.assertNotIn("[Watch video]", render(body, "https://example.net/blog/ml-web-games"))
+
     def test_hf_article_video_keeps_official_demo_not_publisher_html_shell(self):
         url = "https://cdn-uploads.huggingface.co/production/uploads/abc/demo.mp4"
         fallback = "https://huggingface.co/spaces/user/demo/resolve/main/demo.webm"
@@ -2575,6 +2632,22 @@ class TestFulltextExtractor(unittest.TestCase):
         self.assertIn("<video autoplay", render(authored, page))
         self.assertIn("Author caption intact.", render(authored, page))
 
+    def test_hf_author_video_literal_filename_spaces_become_inert_link(self):
+        page = "https://huggingface.co/blog/local-reachy-mini-conversation"
+        url = ("https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/"
+               "blog/local_reachy_mini_conversation/Reachy mini local.mp4")
+        player = f'<video controls><source src="{url}" type="video/mp4"></video>'
+        body = ('<main><h1>Demo</h1><div class="blog-content prose copiable-code-container">'
+                '<p>' + 'Article content. ' * 25 + '</p>' + player + '<p>Author ending.</p></div></main>')
+        render = lambda h: ft.extract_article_markdown(h, page)["markdown"]
+        self.assertIn(f"[Watch video]({url.replace(' ', '%20')})", render(body))
+        self.assertNotIn("<video", render(body))
+        for bad in (url + "?token=demo", url + "#part", url.replace(" ", "\t"),
+                    url.replace("huggingface.co", "elsewhere.test"), " " + url,
+                    url.replace("Reachy mini", "Reachy(mini)")):
+            self.assertNotIn("[Watch video]", render(body.replace(url, bad)))
+        self.assertNotIn("[Watch video]", render(body.replace(player, "<pre>" + player + "</pre>")))
+
     def test_hf_author_iframe_becomes_only_a_static_verified_video_link(self):
         page = "https://huggingface.co/blog/writer-case-study"
         video = "https://www.youtube-nocookie.com/embed/t8Ek1aOtaQw"
@@ -2592,6 +2665,36 @@ class TestFulltextExtractor(unittest.TestCase):
         self.assertNotIn('[Watch video]', render(body, 'https://other.test/blog/article'))
         self.assertNotIn('[Watch video]', render(body.replace('blog-content prose copiable-code-container', 'other'), page))
         self.assertNotIn('[Watch video]', render(body.replace(iframe, '<pre>' + iframe + '</pre>'), page))
+
+    def test_hf_legacy_author_space_calculator_preserves_inert_link(self):
+        page = "https://huggingface.co/blog/train_memory"
+        url = "https://qgallouedec-train-memory.hf.space"
+        frame = (f'<iframe src="{url}" frameborder="0" width="850" height="450" '
+                 'sandbox="allow-scripts" referrerpolicy="same-origin"></iframe>')
+        body = ('<main><h1>Memory</h1><div class="blog-content prose copiable-code-container">'
+                '<p>' + 'Article content. ' * 25 + '</p>' + frame
+                + '<h2>Visualizer</h2><p>Calculation tool:</p>' + frame
+                + '<h2>Next steps</h2><p>Author ending.</p></div>' + frame + '</main>')
+        render = lambda h, u=page: ft.extract_article_markdown(h, u)["markdown"]
+        link = f"[Open original interactive demo]({url})"
+        out = render(body)
+        self.assertEqual(out.count(link), 2)
+        self.assertIn(link + "\n\n## Visualizer", out)
+        self.assertIn(link + "\n\n## Next steps", out)
+        self.assertNotIn("<iframe", out)
+        for bad in (url + "?token=sample", url + ".evil.example", url + "/path",
+                    url.replace("https://", "http://"), "https://other.example"):
+            self.assertNotIn("Open original interactive demo", render(body.replace(url, bad)))
+        for bad in ('sandbox="allow-same-origin allow-scripts"', 'sandbox=""'):
+            self.assertNotIn("Open original interactive demo",
+                             render(body.replace('sandbox="allow-scripts"', bad)))
+        self.assertNotIn("Open original interactive demo",
+                         render(body.replace('frameborder="0"', 'frameborder="0" srcdoc="demo"')))
+        self.assertNotIn("Open original interactive demo",
+                         render(body.replace('<h2>', '<p>').replace('</h2>', '</p>')))
+        self.assertNotIn("Open original interactive demo", render(body, "https://elsewhere.test/blog/train_memory"))
+        self.assertNotIn("Open original interactive demo",
+                         render(body.replace(frame, '<pre>' + frame + '</pre>')))
 
     def test_hf_author_figures_preserve_gif_and_jpeg_in_author_order(self):
         page = "https://huggingface.co/blog/introducing-doi"
@@ -2645,6 +2748,313 @@ class TestFulltextExtractor(unittest.TestCase):
                 '<p>Author caption.</p></article></main>')
         out = ft.extract_article_markdown(html, 'https://example.test/article')["markdown"]
         self.assertIn('![Accuracy comparison](https://example.test/plot.png)', out)
+
+    def test_image_alt_literal_brackets_and_backslashes_are_escaped(self):
+        html = ('<main><article><p>' + 'Article content. ' * 25 + '</p>'
+                r'<figure><img src="https://example.test/plot.png" alt="[Accuracy] C:\plots"></figure>'
+                '<p>Author caption.</p></article></main>')
+        out = ft.extract_article_markdown(html, 'https://example.test/article')["markdown"]
+        self.assertIn(r'![\[Accuracy\] C:\\plots](https://example.test/plot.png)', out)
+        self.assertNotIn('![[Accuracy]', out)
+
+    def test_image_url_path_parentheses_are_encoded_without_changing_query(self):
+        html = ('<main><article><p>' + 'Article content. ' * 25 + '</p>'
+                '<img src="/charts/image%20(6).webp?dpl=abcdef" alt="Chart">'
+                '<p>Author caption.</p></article></main>')
+        out = ft.extract_article_markdown(html, 'https://example.test/article')["markdown"]
+        self.assertIn('![Chart](https://example.test/charts/image%20%286%29.webp?dpl=abcdef)', out)
+        self.assertNotIn('image%20(6)', out)
+
+    def test_mistral_article_technical_report_is_preserved_once(self):
+        prose = 'Verified research text and results. ' * 25
+        html = ('<main><article id="blogpost"><mistral-block-hero-post-example><h1>Article</h1></mistral-block-hero-post-example>'
+                '<div><section class="relative w-full"><p>' + prose + '</p></section>'
+                '<div><div class="p-4"><h2>Technical Report</h2><div class="prose">'
+                '<p>Read the <a href="https://arxiv.org/abs/2607.20785">technical report</a>.</p></div></div>'
+                '<a href="https://arxiv.org/abs/2607.20785">Report</a></div></div>'
+                '<mistral-section-blog-footer>0%</mistral-section-blog-footer></article></main>')
+        out = ft.extract_article_markdown(html, 'https://mistral.ai/news/example')["markdown"]
+        self.assertIn('## Technical Report', out)
+        self.assertIn('[technical report](https://arxiv.org/abs/2607.20785)', out)
+        self.assertEqual(out.count('https://arxiv.org/abs/2607.20785'), 1)
+        self.assertNotIn('0%', out)
+
+    def test_mistral_custom_hero_and_theme_assets_preserve_labels_and_figures(self):
+        prose = 'Article content and verified figures. ' * 25
+        html = ('<main><article id="blogpost"><mistral-block-hero-post-example><h1>Article</h1>'
+                '<p class="text-body-small text-current">September 16, 2026</p><p>Back to Blog</p></mistral-block-hero-post-example>'
+                '<div><section class="relative w-full"><p>' + prose + '</p>'
+                '<figure><img src="/_astro/logo-foo_ab.webp" class="dark:hidden" width="50" height="20">'
+                '<img src="/_astro/logo-foo-white_xy.webp" class="hidden dark:block" width="50" height="20"></figure>'
+                '<div class="aspect-square flex flex-col text-center"><img src="/foo-black.webp" class="dark:hidden" alt="connector-Foo (black)">'
+                '<img src="/foo-white.webp" class="hidden dark:block" alt="connector-Foo (white)"><p>Foo</p></div>'
+                '<figure><img src="/actual1.webp" alt="Data one"><img src="/actual2.webp" alt="Data two"></figure>'
+                '</section></div><mistral-section-blog-footer>0%</mistral-section-blog-footer></article></main>')
+        out = ft.extract_article_markdown(html, 'https://mistral.ai/news/example')["markdown"]
+        self.assertIn('/_astro/logo-foo_ab.webp', out)
+        self.assertNotIn('logo-foo-white', out)
+        self.assertIn('Foo', out)
+        self.assertNotIn('/foo-black.webp', out)
+        self.assertNotIn('/foo-white.webp', out)
+        self.assertIn('/actual1.webp', out)
+        self.assertIn('/actual2.webp', out)
+        self.assertNotIn('Back to Blog', out)
+        self.assertNotIn('0%', out)
+
+    def test_mistral_current_product_notice_is_separate_from_historical_body(self):
+        prose = 'Original publication body and supporting facts. ' * 20
+        html = ('<main><article id="blogpost"><section><h1>Old model</h1>'
+                '<p class="text-body-small text-current">September 16, 2026</p></section>'
+                '<div><div class="payload-richtext"><p><strong>Heads up: this model is deprecated</strong></p>'
+                '<p>The old model is no longer maintained.</p><p><a href="/models">See current models</a></p></div></div>'
+                '<div><section class="relative w-full"><p>' + prose + '</p></section></div>'
+                '<mistral-section-blog-footer>0%</mistral-section-blog-footer></article></main>')
+        result = ft.extract_article_markdown(html, 'https://mistral.ai/news/old-model')
+        self.assertEqual(result['date'], '2026-09-16')
+        self.assertTrue(result['markdown'].startswith('> **Publisher notice (current page):**'))
+        self.assertIn('> **Heads up: this model is deprecated**', result['markdown'])
+        self.assertIn('[See current models](https://mistral.ai/models)', result['markdown'])
+        self.assertIn(prose.strip(), result['markdown'])
+        self.assertNotIn('0%', result['markdown'])
+
+    def test_mistral_nested_list_and_heading_markup_preserves_boundaries(self):
+        prose = 'Article content and source evidence. ' * 25
+        html = ('<main><article id="blogpost"><section><h1>Article</h1></section>'
+                '<div><section class="relative w-full"><p>' + prose + '</p>'
+                '<ol><li><p>Balances</p></li><li><p><ul><li>Performance</li><li>Cost</li></ul></p></li>'
+                '<li><p>Next point</p></li></ol>'
+                '<ul><li><p><h5 class="text-h6 font-mistral">Risk</h5>Actual explanation.</p></li></ul>'
+                '<ul><li><p>Mixed lead <ul><li>Unique item</li></ul> tail</p></li></ul>'
+                '</section></div></article></main>')
+        out = ft.extract_article_markdown(html, 'https://mistral.ai/news/example')["markdown"]
+        self.assertIn('1. Balances\n    - Performance\n    - Cost\n2. Next point', out)
+        self.assertIn('- **Risk**: Actual explanation.', out)
+        self.assertIn('Mixed lead', out)
+        self.assertIn('Unique item', out)
+        self.assertIn('tail', out)
+
+    def test_mistral_code_widget_keeps_code_language_not_toolbar(self):
+        html = ('<main><article><p>' + 'Article content. ' * 25 + '</p>'
+                '<mistral-atom-code-block><div><div><span class="truncate font-code">Bash</span></div>'
+                '<div class="code-surface"><pre><code>echo hello</code></pre></div><button>Copy</button>'
+                '</div></mistral-atom-code-block><p>Bash is also a shell.</p></article></main>')
+        out = ft.extract_article_markdown(html, 'https://mistral.ai/news/example')["markdown"]
+        self.assertIn('```bash\necho hello\n```', out)
+        self.assertNotIn('\nBash\n', out)
+        self.assertIn('Bash is also a shell.', out)
+        self.assertNotIn('Copy', out)
+
+    def test_hf_legacy_table_qa_widget_archives_structured_example(self):
+        model = {"id": "author/table-model", "author": "author", "private": False,
+                 "gated": False, "cardExists": True, "pipeline_tag": "table-question-answering",
+                 "widgetData": [{"text": "How many stars?", "table": {
+                     "Repository": ["Tools", "Data"], "Stars": [123, 45]}}]}
+        props = {"apiUrl": "https://api-inference.huggingface.co", "model": model}
+        prose = "Authored content explaining model evaluation. " * 20
+        def render(data, url="https://huggingface.co/blog/article"):
+            widget = ("<div data-target='InferenceWidget' data-props='" + json.dumps(data)
+                      + "'><p>Hosted inference API</p><p>Currently loading model</p></div>")
+            body = "<main><h1>Article</h1><p>" + prose + "</p>" + widget + "<p>Author ending.</p></main>"
+            return ft.extract_article_markdown(body, url)["markdown"]
+        md = render(props)
+        self.assertIn("[`author/table-model`](https://huggingface.co/author/table-model)", md)
+        self.assertIn("Example question: How many stars?", md)
+        self.assertIn("| Repository | Stars |", md)
+        self.assertIn("| Tools | 123 |", md)
+        self.assertNotIn("Hosted inference API", md)
+        self.assertNotIn("Currently loading", md)
+        self.assertIn("Author ending.", md)
+        for changes in ({"author": "unknown"}, {"modelId": "other/model"}, {"private": True},
+                        {"pipeline_tag": "text-generation"},
+                        {"widgetData": [{"text": "Question", "table": {"A": [1,2], "B": [1]}}]}):
+            bad = render(dict(props, model=dict(model, **changes)))
+            self.assertNotIn("Example question:", bad)
+        self.assertNotIn("Example question:", render(dict(props, apiUrl="https://other.test")))
+        self.assertNotIn("Example question:", render(props, "https://other.test/blog/article"))
+
+    def test_hf_inference_widget_archives_model_reference_not_live_status(self):
+        prose = 'Authored content with benchmark measurements. ' * 20
+        widget = ("<div data-target='InferenceWidget' data-props='" + json.dumps({"model":{"id":"spacy/en_core_web_sm","modelId":"spacy/en_core_web_sm"}})
+                  + "'><div>Hosted inference API</div><p>This model is currently loaded and running on the Inference API.</p></div>")
+        html = '<main><h1>Article</h1><p>' + prose + '</p>' + widget + '<p>Author ending.</p></main>'
+        out = ft.extract_article_markdown(html, 'https://huggingface.co/blog/article')['markdown']
+        self.assertIn('[`spacy/en_core_web_sm`](https://huggingface.co/spacy/en_core_web_sm)', out)
+        self.assertNotIn('currently loaded', out)
+        self.assertIn('Author ending.', out)
+        link = '<a href="/spacy/en_core_web_sm"><code>spacy/en_core_web_sm</code></a>'
+        with_link = ft.extract_article_markdown(html.replace(widget, '<div>' + link + widget + '</div>'), 'https://huggingface.co/blog/article')['markdown']
+        self.assertEqual(with_link.count('[`spacy/en_core_web_sm`](https://huggingface.co/spacy/en_core_web_sm)'), 1)
+        self.assertNotIn('currently loaded', with_link)
+        distinct = ft.extract_article_markdown(html.replace(widget, '<div><a href="/spacy/other">another model</a>' + widget + '</div>'), 'https://huggingface.co/blog/article')['markdown']
+        self.assertIn('[`spacy/en_core_web_sm`](https://huggingface.co/spacy/en_core_web_sm)', distinct)
+        self.assertIn('[another model](https://huggingface.co/spacy/other)', distinct)
+        other = ft.extract_article_markdown(html, 'https://example.org/blog/article')['markdown']
+        self.assertIn('currently loaded', other)
+        invalid = ft.extract_article_markdown(html.replace('"modelId": "spacy/en_core_web_sm"', '"modelId": "other/model"'), 'https://huggingface.co/blog/article')['markdown']
+        self.assertNotIn('[`spacy/en_core_web_sm`]', invalid)
+
+    def test_hf_setext_metadata_fence_is_repaired_only_with_structure(self):
+        metadata = 'tags:\n- mteb\nmodel-index:\n- name: sample\n  results:\n  - task:\n      type: Classification\n    metrics:\n    - type: accuracy\n      value: 61.2'
+        malformed = ('<h2><span>Produce <code>metadata.md</code> like this:\n```sh</span></h2>'
+                     '<h2><span>' + metadata + '</span></h2>'
+                     '<pre><code>Now add the metadata to your model.\n\n## Credits\n\nThank you.</code></pre>')
+        text = 'Authored article body with verified benchmark evidence. ' * 20
+        body = ('<main><div class="blog-content copiable-code-container prose"><h1>Article</h1>'
+                '<div class="relative overflow-clip [&amp;>:last-child]:mb-0"><p>' + text + '</p>' + malformed + '</div></div></main>')
+        get = lambda h,u: ft.extract_article_markdown(h,u)['markdown']
+        url = 'https://huggingface.co/blog/example'
+        out = get(body,url)
+        self.assertIn('```sh\n---\n' + metadata + '\n---\n```',out)
+        self.assertIn('\n\nNow add the metadata to your model.\n\n## Credits',out)
+        self.assertNotIn('## Produce',out)
+        other = get(body, 'https://example.test/blog/example')
+        self.assertNotIn('```sh\n---\n' + metadata,other)
+        wrong = get(body.replace('model-index:','data-index:'),url)
+        self.assertIn('## Produce',wrong)
+
+    def test_hf_blog_current_layout_preserves_only_authored_body(self):
+        prose = 'Author article and concrete benchmark evidence. ' * 20
+        html = ('<main><div class="blog-content copiable-code-container prose">'
+                '<div><a href="/blog">Back to Articles</a></div><h1>Article</h1>'
+                '<div>Published December 3, 2026 <a href="https://github.com/huggingface/blog/blob/main/article.md">Update on GitHub</a></div>'
+                '<div class="relative overflow-clip [&amp;>:last-child]:mb-0"><p>' + prose + '</p>'
+                '<p>Author discusses <a href="/blog">Back to Articles</a> as a UI feature.</p></div></div></main>')
+        out = ft.extract_article_markdown(html, 'https://huggingface.co/blog/article')['markdown']
+        self.assertTrue(out.startswith(prose.strip()))
+        self.assertIn('Author discusses', out)
+        self.assertNotIn('Update on GitHub', out)
+        self.assertEqual(out.count('Back to Articles'), 1)
+        foreign = ft.extract_article_markdown(html, 'https://example.test/blog/article')['markdown']
+        self.assertIn('Update on GitHub', foreign)
+
+    def test_mistral_speech_demo_preserves_exact_text_not_audio(self):
+        prose = 'Authored article and speech model evidence. ' * 22
+        data = [{"name":"Jane","title":"Engineer","dialect":"English","prompt":"Example text.","audioSample":"/private.wav"}]
+        demo = ('<mistral-block-speech-emulation><script class="js-speakers-data" type="application/json">' + json.dumps(data) + '</script></mistral-block-speech-emulation>')
+        workflow = ('<mistral-block-speech-workflows><div class="js-workflow-panel" data-index="0">'
+                    '<h3>Support</h3><p class="text-body-small">Example description.</p>'
+                    '<audio src="/private.mp3"></audio><div class="js-text-container">'
+                    '<span class="js-word" data-index="0">Hello</span><span class="js-word" data-index="1"> world.</span></div>'
+                    '<div class="js-speaker-wave">Jane</div></div></mistral-block-speech-workflows>')
+        cascade = ('<mistral-block-speech-cascade><button class="js-lang" data-lang="French" data-prompt="Bonjour."></button></mistral-block-speech-cascade>')
+        html = '<article id="blogpost"><section><h1>Article</h1></section><div><section class="relative w-full"><p>' + prose + '</p>' + demo + workflow + cascade + '</section></div></article>'
+        out = ft.extract_article_markdown(html, 'https://mistral.ai/news/example')['markdown']
+        self.assertIn('| Jane | Engineer | English | Example text. |', out)
+        self.assertIn('Example (Jane): Hello world.', out)
+        self.assertIn('| French | Bonjour. |', out)
+        self.assertNotIn('/private.wav', out)
+        self.assertNotIn('/private.mp3', out)
+        self.assertNotIn('Example (Jane): Hello world.', ft.extract_article_markdown(html, 'https://example.test/news/example')['markdown'])
+
+    def test_mistral_plain_text_markdown_table_not_code(self):
+        prose = 'Authored model benchmark and evidence. ' * 22
+        table = '<mistral-atom-code-block><span class="truncate font-code">text</span><pre>| Model | Score |\n| --- | --- |\n| A | 91 |</pre></mistral-atom-code-block>'
+        html = '<article><p>' + prose + '</p>' + table + '</article>'
+        self.assertIn('| Model | Score |\n| --- | --- |\n| A | 91 |', ft.extract_article_markdown(html, 'https://mistral.ai/news/example')['markdown'])
+        self.assertNotIn('```text', ft.extract_article_markdown(html, 'https://mistral.ai/news/example')['markdown'])
+        code = html.replace('| A | 91 |','| A | 91 |\nnot a table')
+        self.assertIn('```text', ft.extract_article_markdown(code, 'https://mistral.ai/news/example')['markdown'])
+
+    def test_mistral_quote_carousel_keeps_one_logo_and_attribution(self):
+        prose = 'Authored example and context. ' * 25
+        quote = ('<figure class="quote-carousel__slide" role="group" aria-roledescription="slide">'
+                 '<div class="flex items-center"><img class="dark:hidden" src="/logo.png">'
+                 '<img class="hidden dark:block" src="/logo-white.png"></div>'
+                 '<blockquote>Firsthand customer quotation.</blockquote><figcaption>Example Author</figcaption></figure>')
+        html = ('<article id="blogpost"><section><h1>Article</h1></section>'
+                '<div><section class="relative w-full"><p>' + prose + '</p>' + quote + '</section></div></article>')
+        out = ft.extract_article_markdown(html, 'https://mistral.ai/news/article')['markdown']
+        self.assertIn('![](https://mistral.ai/logo.png)', out)
+        self.assertNotIn('logo-white.png', out)
+        self.assertIn('Firsthand customer quotation.', out)
+        self.assertIn('Example Author', out)
+        self.assertIn('logo-white.png', ft.extract_article_markdown(html.replace('quote-carousel__slide', 'another-figure'), 'https://mistral.ai/news/article')['markdown'])
+
+    def test_mistral_authored_video_is_reference_only(self):
+        prose = 'Authored example and context. ' * 25
+        video = ('<section><div class="iframe-wrapper"><iframe title="YouTube video player" '
+                 'src="https://www.youtube.com/embed/abcdefghijk?si=x"></iframe></div></section>')
+        html = ('<article id="blogpost"><section><h1>Article</h1></section>'
+                '<section class="relative w-full"><p>' + prose + '</p>' + video + '</section></article>')
+        out = ft.extract_article_markdown(html, 'https://mistral.ai/news/article')['markdown']
+        self.assertIn('[Watch the original video on YouTube](https://www.youtube.com/watch?v=abcdefghijk)', out)
+        self.assertNotIn('iframe', out)
+        current = html.replace('class="iframe-wrapper"','class="iframe-wrapper" style="aspect-ratio: 16/9"').replace('title="YouTube video player"','loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen')
+        self.assertIn('watch?v=abcdefghijk', ft.extract_article_markdown(current, 'https://mistral.ai/news/article')['markdown'])
+        tab = html.replace('class="iframe-wrapper"', 'class="overflow-hidden [&amp;_iframe]:w-full [&amp;_iframe]:h-full" style="aspect-ratio:16/9"')
+        self.assertIn('watch?v=abcdefghijk', ft.extract_article_markdown(tab, 'https://mistral.ai/news/article')['markdown'])
+        self.assertNotIn('watch?v=abcdefghijk', ft.extract_article_markdown(html, 'https://example.test/news/article')['markdown'])
+        self.assertNotIn('watch?v=abcdefghijk', ft.extract_article_markdown(html.replace('www.youtube.com', 'youtube.com.example.net'), 'https://mistral.ai/news/article')['markdown'])
+
+    def test_mistral_structured_chart_values_are_scoped_to_authored_figures(self):
+        prose = 'Authored news article and benchmark evidence. ' * 20
+        def chart(spec, component="mistral-block-chart"):
+            return (f'<figure class="chart"><h3 data-chart-title>{spec["title"]}</h3>'
+                    f'<{component}><script type="application/json" data-chart-spec>{json.dumps(spec)}</script>'
+                    f'<span>1–5 / 5</span><button>Download SVG</button></{component}></figure>')
+        table = {"type":"table", "title":"Capabilities", "rowLabel":"Model", "columns":["Text", "Video"],
+                 "rows":[{"label":"A", "sublabel":"1B", "values":[True, False]}, {"label":"B", "values":["Limited", None]}]}
+        wide = {"type":"table", "title":"Languages", "rowLabel":"Model", "best":"min", "value":{"suffix":"%"},
+                "columns":[{"label":"Average"},{"label":"Chinese (zh)","group":"Core languages","sublabel":"CER"}],
+                "rows":[{"label":"A", "values":[4.2, 2.4]}, {"label":"B", "values":[5.0, None]}]}
+        bar = {"type":"bar", "title":"Accuracy", "value":{"suffix":"%"}, "categories":["A", "B"],
+               "series":[{"name":"Base", "values":[81.2, None]}, {"name":"Tuned", "values":[82.0, 77]}]}
+        scatter = {"type":"scatter", "title":"Cost", "x":{"label":"Cost", "prefix":"$"}, "y":{"label":"Score"},
+                   "series":[{"name":"Model", "points":[{"label":"A", "x":2.5, "y":81.2, "error":0.1}]}]}
+        comparison = {"type":"comparison", "title":"Comparison", "subject":"A", "opponent":"Other model", "data":[{"label":"B", "value":17, "against":8}]}
+        line = {"type":"line", "title":"Trend", "x":{"label":"Year"}, "y":{"label":"Score"}, "series":[{"name":"A", "points":[{"x":1, "y":2},{"x":2, "y":3}]}]}
+        html = ('<article id="blogpost"><section><h1>Article</h1></section><section class="relative w-full"><p>' + prose + '</p>' +
+                chart(table, "mistral-block-chart-table") + chart(wide, "mistral-block-chart-table") + chart(bar) + chart(scatter) + chart(comparison) + chart(line) + '</section></article>')
+        out = ft.extract_article_markdown(html, 'https://mistral.ai/news/benchmark')['markdown']
+        self.assertIn('| A · 1B | Yes | No |', out)
+        self.assertIn('| B | Limited | — |', out)
+        self.assertIn('| Chinese (zh) | Core languages | CER | **2.4%** | — |', out)
+        self.assertIn('| Average | — | — | **4.2%** | 5.0% |', out)
+        self.assertIn('| A | 81.2% | 82.0% |', out)
+        self.assertIn('| B | — | 77% |', out)
+        self.assertIn('| Model | A | $2.5 | 81.2 | 0.1 |', out)
+        self.assertIn('| B | 17 | 8 |', out)
+        self.assertIn('| A | — | 2 | 3 |', out)
+        self.assertNotIn('1–5 / 5', out)
+        self.assertNotIn('Download SVG', out)
+        foreign = ft.extract_article_markdown(html, 'https://example.test/news/benchmark')['markdown']
+        self.assertNotIn('| A | 81.2% | 82.0% |', foreign)
+        mismatch = html.replace('<h3 data-chart-title>Accuracy</h3>', '<h3 data-chart-title>Unrelated</h3>')
+        self.assertNotIn('| A | 81.2% | 82.0% |', ft.extract_article_markdown(mismatch, 'https://mistral.ai/news/benchmark')['markdown'])
+
+    def test_mistral_news_body_and_hero_date_are_scoped(self):
+        prose = 'Authored news article and evidence. ' * 22
+        header = ('<section><h1>Official article</h1><p>Product</p>'
+                  '<p class="text-body-small text-current">September 16, 2026</p>'
+                  '<p class="text-body-small text-current">By Example Author</p>'
+                  '<a href="/news/">Back to Blog</a><p>Share this post</p>'
+                  '<p>Copy url to clipboardCopied</p></section>')
+        content = ('<div><section class="relative w-full"><p>' + prose + '</p>'
+                   '<p>Share this post as part of the authored paragraph.</p>'
+                   '<img src="/fig.png" alt="Figure">'
+                   '<p class="text-body-small text-current">January 1, 2027</p></section></div>')
+        html = '<main><article id="blogpost">' + header + content + '<mistral-section-blog-footer>0%</mistral-section-blog-footer></article></main>'
+        out = ft.extract_article_markdown(html, 'https://mistral.ai/news/example')
+        self.assertEqual(out['date'], '2026-09-16')
+        self.assertEqual(out['byline'], 'Example Author')
+        self.assertIn('Share this post as part of the authored paragraph.', out['markdown'])
+        self.assertIn('![Figure](https://mistral.ai/fig.png)', out['markdown'])
+        self.assertNotIn('Back to Blog', out['markdown'])
+        self.assertNotIn('Copy url to clipboard', out['markdown'])
+        self.assertNotIn('0%', out['markdown'])
+        self.assertNotIn('September 16, 2026', out['markdown'])
+        stale_metadata = '<script type="application/ld+json">{"@type":"NewsArticle","datePublished":"2026-07-16"}</script>' + html
+        self.assertEqual(ft.extract_article_markdown(stale_metadata, 'https://mistral.ai/news/example')['date'], '2026-09-16')
+        nested = html.replace('<img src="/fig.png" alt="Figure">',
+                              '<p>Before figure.<figure><img src="/fig.png" alt="Figure"></figure><em>Caption.</em></p>')
+        self.assertIn('Before figure.\n\n![Figure](https://mistral.ai/fig.png)\n\n*Caption.*',
+                      ft.extract_article_markdown(nested, 'https://mistral.ai/news/example')['markdown'])
+        studio = html.replace(header, header.replace('<section>', '<mistral-section-hero-studio-2>').replace('</section>', '</mistral-section-hero-studio-2>'))
+        self.assertNotIn('Back to Blog', ft.extract_article_markdown(studio, 'https://mistral.ai/news/example')['markdown'])
+        no_header_date = html.replace('September 16, 2026', 'Undated')
+        self.assertNotEqual(ft.extract_article_markdown(no_header_date, 'https://mistral.ai/news/example')['date'], '2027-01-01')
+        foreign = ft.extract_article_markdown(html, 'https://example.test/news/example')['markdown']
+        self.assertIn('Back to Blog', foreign)
 
     def test_kimi_mintlify_update_exact_anchor_and_authored_content(self):
         url = "https://platform.kimi.com/docs/changelog"
@@ -2727,6 +3137,473 @@ class TestFulltextExtractor(unittest.TestCase):
         self.assertNotIn("random.png", result["markdown"])
         self.assertNotIn("figure.png", render(html, "https://example.test/blog/longcat-2.0")["markdown"])
         self.assertNotIn("figure.png", render(html.replace("https://s3.meituan.net", "https://example.test"))["markdown"])
+
+    def test_claude_carousel_drops_only_identical_hidden_clones(self):
+        rich = '<div class="text-rich-text text-rich-text--article w-richtext">'
+        item = '<div class="Testimonials-module-x__carouselItem"{}><blockquote>{}</blockquote><p>Author</p></div>'
+        html = ('<main><article class="BlogPostDetail-module-x__article"><div class="ArticleLayout-module-x__wrap">'
+                + rich + '<p>' + 'Author prose. ' * 30 + '</p></div><div class="Testimonials-module-x__carouselTrack">'
+                + item.format(' aria-hidden="true"', 'Visible quote') + item.format('', 'Visible quote')
+                + item.format(' aria-hidden="true"', 'Unique quote') + '</div>'
+                '<div class="Testimonials-module-x__carouselNav">1/2</div>' + rich + '<p>Last section.</p><p><em>*Footnote text.</em></p></div></div></article></main>')
+        out = ft.extract_article_markdown(html, "https://claude.com/resources/articles/example")["markdown"]
+        self.assertIn(r"*\*Footnote text.*", out)
+        self.assertEqual(out.count("Visible quote"), 1)
+        self.assertIn("Unique quote", out)
+        self.assertNotIn("1/2", out)
+
+    def test_aria_price_table_and_hidden_benchmark_label_keep_values(self):
+        html = ('<article><p>' + 'Article context. ' * 20 + '</p>'
+                '<div role="table"><div role="row"><div role="columnheader">Price</div><div role="columnheader">Model</div></div>'
+                '<div role="row"><div role="cell">Input</div><div role="cell">$4</div></div></div>'
+                '<table><tr><th>Benchmark</th><th>Model</th></tr>'
+                '<tr class="x_label-row" aria-hidden="true"><th>A</th><th></th></tr>'
+                '<tr><th>A</th><td><span class="x_value">67%</span><span class="x_qualifier">with tools</span></td></tr>'
+                '<tr class="x_label-row" aria-hidden="true"><th>Unique group</th><th></th></tr>'
+                '<tr><th><span class="x_category">Coding</span><span class="x_benchmark">B</span></th><td>52%</td></tr></table></article>')
+        out = ft.extract_article_markdown(html, "https://www.anthropic.com/news/example")["markdown"]
+        self.assertIn("| Price | Model |\n| --- | --- |\n| Input | $4 |", out)
+        self.assertEqual(out.count("| A |"), 1)
+        self.assertIn("| A | 67% (with tools) |", out)
+        self.assertIn("| Unique group |", out)
+        self.assertIn("| Coding — B | 52% |", out)
+        ragged=html.replace('<div role="cell">$4</div>', '')
+        self.assertNotIn("| Price | Model |", ft.extract_article_markdown(ragged, "https://www.anthropic.com/news/example")["markdown"])
+
+    def test_aria_table_with_fully_bold_header_has_strict_structure(self):
+        def cell(value):
+            return '<div role="cell"><div><p>' + value + '</p></div></div>'
+        def row(*values):
+            return '<div role="row">' + ''.join(cell(value) for value in values) + '</div>'
+        html = ('<article><p>' + 'Article context. ' * 20 + '</p><div role="table">'
+                + row('<strong>Phase</strong>', '<strong>Cost</strong>') + row('Planner', '$0.46') + '</div></article>')
+        out = ft.extract_article_markdown(html, "https://www.anthropic.com/news/example")["markdown"]
+        self.assertIn("| **Phase** | **Cost** |\n| --- | --- |\n| Planner | $0.46 |", out)
+        no_header = html.replace('<strong>Phase</strong>', 'Unmarked data')
+        self.assertNotIn("| --- | --- |", ft.extract_article_markdown(no_header, "https://www.anthropic.com/news/example")["markdown"])
+
+    def test_aria_row_label_matrix_preserves_header_and_sample_counts(self):
+        def row(*values):
+            return '<div role="row">' + ''.join('<div role="cell"><div><p>' + v + '</p></div></div>' for v in values) + '</div>'
+        html = ('<article><p>' + 'Article context. ' * 20 + '</p><div role="table">'
+                + row(' ', '<strong>Traffic</strong><br/>n=10,000', '<strong>Cases<br/></strong>n=52</p><p>')
+                + row('First stage', '8.5%', '6.6%') + row('Full pipeline', '0.4%', '17%') + '</div></article>')
+        extract = lambda h: ft.extract_article_markdown(h, "https://www.anthropic.com/news/example")["markdown"]
+        out = extract(html)
+        self.assertIn('| --- | --- | --- |', out)
+        self.assertIn('| First stage | 8.5% | 6.6% |', out)
+        self.assertIn('n=10,000', out)
+        self.assertIn('n=52', out)
+        for bad in (html.replace('<strong>Traffic</strong><br/>', '<strong>Traffic</strong> '),
+                    html.replace('<p> </p>', '<p>Actual data</p>'),
+                    html.replace('<strong>Cases<br/></strong>', 'Cases<br/>'),
+                    html.replace('First stage', ' ')):
+            self.assertNotIn('| --- | --- | --- |', extract(bad))
+
+    def test_policy_deleted_words_keep_semantics_in_article_and_rss(self):
+        import crawler_llm_intel as crawler
+        html = ('<article><p>' + 'Article context. ' * 20 + '</p>'
+                '<ul><li>Make <del onclick="bad()">all</del> [most] models available.</li>'
+                '<li>Generate <s>and grade</s> training data.</li></ul></article>')
+        md = ft.extract_article_markdown(html, "https://www.anthropic.com/news/example")["markdown"]
+        self.assertIn("Make <del>all</del> [most]", md)
+        self.assertIn("Generate <del>and grade</del>", md)
+        self.assertNotIn("onclick", md)
+        rendered = crawler._md_inline("<del>old</del> `<del>literal</del>` [x](https://x.test/<del>path</del>) ![<del>alt</del>](https://x.test/a.png) <del onclick='bad'>bad</del>")
+        self.assertIn("<del>old</del>", rendered)
+        self.assertIn("<code>&lt;del&gt;literal&lt;/del&gt;</code>", rendered)
+        self.assertEqual(rendered.count("<del>"), 1)
+
+    def test_standalone_cms_footnote_preserves_text_and_number(self):
+        html = ('<article><p>' + 'Article context. ' * 20 + '</p>'
+                '<h2>Footnotes</h2><div class="x_FootnotesList">'
+                '<p id="footnote-1" class="x_FootnoteItem"><span class="x_Sup">01</span>First <em>note</em>.</p>'
+                '<p id="footnote-2" class="x_FootnoteItem"><span class="x_Sup">03</span>Actual distinct identifier.</p>'
+                '<p id="footnote-3"><span class="x_Sup">03</span>Ordinary number.</p>'
+                '</div></article>')
+        out = ft.extract_article_markdown(html, "https://www.anthropic.com/news/example")["markdown"]
+        self.assertIn("1. First *note*.", out)
+        self.assertIn("03Actual distinct identifier.", out)
+        self.assertIn("03Ordinary number.", out)
+
+    def test_haiku_benchmark_spacers_reference_and_footnote(self):
+        html = ('<article><p>' + 'Article context. ' * 20 + '</p>'
+                '<table><tr><th>Benchmark</th><th>Model A</th><th class="x_gap" aria-hidden="true"></th>'
+                '<th><span>Model B</span><span class="x_reference-note">For reference</span></th></tr>'
+                '<tr class="x_label-row"><th>A</th><th></th><th></th><th></th></tr>'
+                '<tr class="x_under-label"><th>A</th><td>67%</td><td class="x_gap" aria-hidden="true"></td><td>50%</td></tr>'
+                '<tr class="x_label-row"><th>Unique heading</th><th></th><th></th><th></th></tr>'
+                '<tr class="x_under-label"><th>Other</th><td>32%</td><td class="x_gap" aria-hidden="true">real</td><td>40%</td></tr>'
+                '</table><ol><li data-footnote="1"><span class="x_number">01</span><div>Official note.</div></li>'
+                '<li><span class="x_number">02</span><div>Real identifier.</div></li></ol></article>')
+        out = ft.extract_article_markdown(html, "https://www.anthropic.com/news/example")["markdown"]
+        self.assertEqual(out.count("| A |"), 1)
+        self.assertIn("| A | 67% | 50% |", out)
+        self.assertIn("Model B (For reference)", out)
+        self.assertIn("Unique heading", out)
+        self.assertIn("real", out)
+        self.assertIn("1. Official note.", out)
+        self.assertIn("02Real identifier.", out)
+
+    def test_anthropic_chart_uses_unique_matching_official_csv_only(self):
+        import json
+        chart={"_key":"code", "_type":"chart", "chartType":"line", "title":"Test Bench", "subtitle":"Score vs Cost",
+               "xAxis":{"label":"Cost (USD)"}, "yAxis":{"label":"Score (%)"},
+               "series":[{"id":"m", "name":"**Model A**"}],
+               "data":"series,x,y,label,labelPlacement\nm,1.25,67.4,Low,\nm,2.00,79.3,High,hidden"}
+        def html(datasets, caption="Test BenchScore vs Cost", extra=""):
+            payload='\n'.join(json.dumps(d,separators=(",", ":")) for d in datasets)
+            return ('<article><p>'+'Article prose. '*30+'</p><div data-type="chart"><figure><div><figcaption>'+
+                    caption+'</figcaption></div><p>Author footnote.</p></figure></div>'+extra+'</article>'
+                    '<script>self.__next_f.push('+json.dumps([1,payload],separators=(",", ":"))+')</script>')
+        url="https://www.anthropic.com/news/example"
+        result=ft.extract_article_markdown(html([chart]),url)["markdown"]
+        self.assertIn("Test Bench — Score vs Cost", result)
+        self.assertIn("| Model A | Low | 1.25 | 67.4 |", result)
+        self.assertIn("| Model A | High | 2.00 | 79.3 |", result)
+        self.assertIn("Author footnote.", result)
+        self.assertNotIn("| Model A |",ft.extract_article_markdown(html([chart],"Other chart"),url)["markdown"])
+        conflicting={**chart,"data":"series,x,y,label,labelPlacement\nm,3,99,Low,"}
+        self.assertNotIn("| Model A |",ft.extract_article_markdown(html([chart,conflicting]),url)["markdown"])
+        invalid={**chart,"data":"series,x,y,label,labelPlacement\nm,missing,99,Low,"}
+        self.assertNotIn("| Model A |",ft.extract_article_markdown(html([invalid]),url)["markdown"])
+        self.assertNotIn("| Model A |",ft.extract_article_markdown(html([chart]),"https://example.test/news/example")["markdown"])
+
+    def test_feature_duplicate_dropcap_and_word_spans_use_verified_text(self):
+        html = ('<head><meta property="og:title" content="The Situation Report">'
+                '<meta name="twitter:title" content="The Situation Report"></head><article>'
+                '<h1><span>The</span><span>situation</span><span>report</span></h1>'
+                '<p><span class="x_dropCap" aria-hidden="true">S</span><span class="x_srOnly">S</span>'
+                '<span class="x_smallCaps">ince May,</span> ' + 'the report contains real information. ' * 20 + '</p>'
+                '<p><span class="x_dropCap" aria-hidden="true">A</span><span class="x_srOnly">B</span> unique content.</p></article>')
+        out = ft.extract_article_markdown(html, "https://www.anthropic.com/features/example")
+        self.assertEqual(out["title"], "The Situation Report")
+        self.assertIn("Since May,", out["markdown"])
+        self.assertNotIn("SSince", out["markdown"])
+        self.assertIn("AB unique content.", out["markdown"])
+        conflicting = html.replace('name="twitter:title" content="The Situation Report"', 'name="twitter:title" content="Different title"')
+        self.assertEqual(ft.extract_article_markdown(conflicting, "https://www.anthropic.com/features/example")["title"], "Thesituationreport")
+
+    def test_accessible_carousel_pagination_does_not_remove_authored_numbers(self):
+        html = ('<article><p>' + 'Meaningful article content. ' * 25 + '</p><p>01/07</p>'
+                '<div role="group" aria-label="Carousel controls" class="x-carousel-controls">'
+                '<div aria-live="polite"><span>01</span><span>/</span><span>07</span></div></div>'
+                '<p>After the carousel.</p></article>')
+        out = ft.extract_article_markdown(html, "https://www.anthropic.com/news/example")["markdown"]
+        self.assertEqual(out.count("01/07"), 1)
+        self.assertNotIn("01\n\n/\n\n07", out)
+        self.assertIn("After the carousel.", out)
+
+    def test_claude_article_single_section_keeps_authored_testimonial_interlude(self):
+        url = "https://claude.com/resources/articles/example"
+        prose = '<div class="text-rich-text text-rich-text--article w-richtext"><p>' + 'Author prose. ' * 25 + '</p></div>'
+        testimonial = ('<div class="BlogPostDetail-module-x__testimonials"><div class="Testimonials-module-x__carouselTrack">'
+                       '<div class="Testimonials-module-x__carouselItem" aria-hidden="true"><blockquote>Real quote</blockquote><p>Named speaker</p></div>'
+                       '<div class="Testimonials-module-x__carouselItem"><blockquote>Real quote</blockquote><p>Named speaker</p></div></div>'
+                       '<div class="Testimonials-module-x__carouselNav">1/4</div></div>')
+        html = ('<main><article class="BlogPostDetail-module-x__article"><div class="ArticleLayout-module-x__wrap">'
+                + prose + '<div class="ArticleLayout-module-x__interlude">' + testimonial + '</div></div>'
+                '<section class="RelatedPosts-module-x__root"><p>External recommendation.</p>'
+                + testimonial.replace('Real quote', 'Unrelated quote') + '</section></article></main>')
+        out = ft.extract_article_markdown(html, url)["markdown"]
+        self.assertEqual(out.count("Real quote"), 1)
+        self.assertIn("Named speaker", out)
+        self.assertNotIn("Unrelated quote", out)
+        self.assertNotIn("External recommendation", out)
+        self.assertNotIn("1/4", out)
+        non_interlude = html.replace("ArticleLayout-module-x__interlude", "other-widget")
+        self.assertNotIn("Real quote", ft.extract_article_markdown(non_interlude, url)["markdown"])
+
+    def test_claude_article_multi_section_keeps_author_testimonials(self):
+        url = "https://claude.com/resources/articles/example"
+        rich = '<div class="text-rich-text text-rich-text--article w-richtext">'
+        html = ('<main><article class="BlogPostDetail-module-x__article">'
+                '<header><h1>Announcement</h1><div class="BlogPostDetail-module-x__subheading">Official deck</div></header>'
+                '<div class="ArticleLayout-module-x__wrap"><nav>Chapter links</nav>' + rich + '<p>'
+                + 'First author section. ' * 20 + '</p></div><div class="ArticleLayout-module-x__interlude">'
+                '<blockquote>Customer quote.</blockquote><p>Named author.</p></div>' + rich
+                + '<h2>Get started</h2><p>Last author section.</p></div></div>'
+                '<section class="RelatedPosts-module-x__root"><h2>Related posts</h2><p>Unrelated recommendation.</p></section></article></main>')
+        out = ft.extract_article_markdown(html, url)["markdown"]
+        for text in ("Official deck", "First author section", "Customer quote", "Named author", "Last author section"):
+            self.assertIn(text, out)
+        for text in ("Unrelated recommendation", "Chapter links"):
+            self.assertNotIn(text, out)
+
+    def test_claude_article_keeps_authored_deck_not_header_navigation(self):
+        url = "https://claude.com/resources/articles/example"
+        html = ('<main><article class="BlogPostDetail-module-x__article"><header>'
+                '<h1>Announcement</h1><div class="text-rich-text BlogPostDetail-module-x__subheading">'
+                '<p>Beta is available on Pro and Max.\u200d<span aria-hidden="true">Hidden helper</span></p></div>'
+                '<nav>Related navigation</nav></header>'
+                '<div class="text-rich-text text-rich-text--article w-richtext"><p>'
+                + 'Author prose. ' * 30 + '<strong>\u200d</strong><br>\u200d</p></div></article></main>')
+        out = ft.extract_article_markdown(html, url)["markdown"]
+        self.assertNotIn('\u200d', out)
+        self.assertTrue(out.startswith("Beta is available on Pro and Max."))
+        self.assertNotIn("Hidden helper", out)
+        self.assertNotIn("Related navigation", out)
+        self.assertNotIn("Beta is available", ft.extract_article_markdown(html.replace("__subheading", "__sidebar"), url)["markdown"])
+        self.assertNotIn("Beta is available", ft.extract_article_markdown(html, "https://example.test/blog/example")["markdown"])
+
+    def test_claude_blog_alias_retains_authored_callouts_and_matching_video(self):
+        url = "https://claude.com/blog/example"
+        html = ('<main><article class="BlogPostDetail-module-x__article">'
+                '<div class="ArticleLayout-module-x__wrap"><div class="text-rich-text text-rich-text--article w-richtext"><p>'
+                + 'Author prose. ' * 20 + '</p><aside class="ArticleBlocks-module-x__tip"><div><h3 class="ArticleBlocks-module-x__tipTitle">Owner story</h3>'
+                '<p class="ArticleBlocks-module-x__tipParagraph">Real case details.</p></div></aside>'
+                '<aside><h3>Unrelated sidebar</h3><p>Do not keep.</p></aside>'
+                '<aside class="ArticleBlocks-module-x__tip"><p>Missing structure.</p></aside>'
+                '<figure><div class="Video-module-x__youtubeEmbed" data-youtube-id="abcdefghijk">'
+                '<iframe src="https://www.youtube-nocookie.com/embed/abcdefghijk?rel=0"></iframe></div><figcaption>Original demonstration</figcaption></figure>'
+                '</div></div><section><h2>Unrelated recommendation</h2></section></article></main>')
+        out = ft.extract_article_markdown(html, url)["markdown"]
+        for text in ("Owner story", "Real case details.", "Original demonstration", "https://www.youtube.com/watch?v=abcdefghijk", "https://i.ytimg.com/vi/abcdefghijk/maxresdefault.jpg"):
+            self.assertIn(text, out)
+        for text in ("Unrelated sidebar", "Missing structure", "Unrelated recommendation"):
+            self.assertNotIn(text, out)
+        mismatch = html.replace("/embed/abcdefghijk?", "/embed/lmnopqrstuv?")
+        self.assertNotIn("https://www.youtube.com/watch", ft.extract_article_markdown(mismatch, url)["markdown"])
+        self.assertNotIn("https://i.ytimg.com/vi/", ft.extract_article_markdown(mismatch, url)["markdown"])
+
+    def test_aws_tech_article_boundary_and_compact_author_attribution(self):
+        html = ('<main><h2 class="lb-h5 blog-title"><a href="/blogs/machine-learning/">Artificial Intelligence</a></h2>'
+                '<article class="blog-post" typeof="TechArticle"><h1>Real headline</h1>'
+                '<section class="blog-post-content lb-rtxt"><p>Actual article paragraph. ' + 'The source article explains this example in full. ' * 20 + '</p>'
+                '<h2>About the authors</h2><footer>'
+                '<div class="blog-author-box"><div class="blog-author-image"><img src="/portrait.jpg"></div><h3>First <a href="/profile">Author</a></h3><p>Repeated biography.</p></div>'
+                '<div class="blog-author-box"><h3>Second Author</h3><p>Other biography.</p></div></footer>'
+                '</section><footer><h3>Unrelated footer</h3></footer></article></main>')
+        md = ft.extract_article_markdown(html, "https://aws.amazon.com/blogs/machine-learning/example/")["markdown"]
+        for expected in ("# Real headline", "Actual article paragraph.", "## About the authors", "- First Author", "- Second Author"):
+            self.assertIn(expected, md)
+        for excluded in ("Artificial Intelligence", "portrait.jpg", "biography", "Unrelated footer"):
+            self.assertNotIn(excluded, md)
+        other = ft.extract_article_markdown(html, "https://example.com/blogs/machine-learning/example/")["markdown"]
+        self.assertNotIn("- First Author", other)
+
+    def test_aws_wordpress_nested_author_footer_only_after_author_heading(self):
+        url = "https://aws.amazon.com/blogs/machine-learning/example/"
+        prefix = ('<article class="blog-post" typeof="TechArticle"><h1>Guide</h1>'
+                  '<section class="blog-post-content lb-rtxt"><div class="mceTemp"><p>' + 'Source paragraph. ' * 40 + '</p>')
+        cards = ('<footer><div class="blog-author-box"><div class="blog-author-image"><img src="/portrait.jpg"></div>'
+                 '<h3 class="lb-h4">First Name</h3><p>Biography.</p></div>'
+                 '<div class="blog-author-box"><h3 class="lb-h4">Second Name</h3><p>Biography.</p></div></footer>')
+        suffix = '</div></section><footer><h3>Unrelated footer</h3></footer></article>'
+        html = prefix + '<h2>About the authors</h2>' + cards + suffix
+        md = ft.extract_article_markdown(html, url)["markdown"]
+        self.assertIn("## About the authors\n\n- First Name\n- Second Name", md)
+        self.assertNotIn("portrait.jpg", md)
+        self.assertNotIn("Biography.", md)
+        for changed in (html.replace('About the authors', 'Related reading'),
+                        html.replace('class="mceTemp"', 'class="other"'),
+                        html.replace('class="blog-author-box"', 'class="other"', 1)):
+            self.assertNotIn("- First Name", ft.extract_article_markdown(changed, url)["markdown"])
+
+    def test_html_grouped_table_header_flattens_without_shifting_rows(self):
+        html = ('<article><p>' + 'Article body paragraph. ' * 35 + '</p><table>'
+                '<tr><td rowspan="2"><b>Dimension</b></td><td rowspan="2"><b>Metric</b></td><td colspan="2"><b>Scenarios</b></td></tr>'
+                '<tr><td><b>RAG</b></td><td><b>Tools</b></td></tr>'
+                '<tr><td rowspan="2"><b>Quality</b></td><td>accuracy</td><td>✓</td><td></td></tr>'
+                '<tr><td>relevance</td><td></td><td>✓</td></tr></table></article>')
+        md = ft.extract_article_markdown(html, "https://example.com/article")["markdown"]
+        self.assertIn("**Scenarios**\n\n| **Dimension** | **Metric** | **RAG** | **Tools** |", md)
+        self.assertIn("| **Quality** | relevance |  | ✓ |", md)
+        negative = ft.extract_article_markdown(html.replace("<b>RAG</b>", "RAG"), "https://example.com/article")["markdown"]
+        self.assertIn("| **Dimension** | **Metric** | **Scenarios** |", negative)
+        # AWS CMS uses p/span wrappers around fully bold header labels.
+        wrapped = html.replace("<b>", '<p><span style="color: #fff"><b>').replace("</b>", "</b></span></p>")
+        md = ft.extract_article_markdown(wrapped, "https://example.com/article")["markdown"]
+        self.assertIn("**Scenarios**\n\n| **Dimension** | **Metric** | **RAG** | **Tools** |", md)
+        self.assertIn("| **Quality** | relevance |  | \u2713 |", md)
+        mixed = wrapped.replace("<b>RAG</b>", "<b>RAG</b> plain")
+        md = ft.extract_article_markdown(mixed, "https://example.com/article")["markdown"]
+        self.assertIn("| **Dimension** | **Metric** | **Scenarios** |", md)
+
+    def test_legacy_katex_aligned_table_uses_exact_trailing_tex(self):
+        tex = r"\begin{aligned}\hat{S} &= F A B \\ &= X Y Z \end{aligned}"
+        html = ('<article><p>' + 'Article context. ' * 35 + '</p>'
+                '<p><span class="katex-display"><span class="katex"><span class="katex-mathml">'
+                '<math display="block"><mtable><mtr><mtd><mi>S</mi></mtd></mtr></mtable>'
+                + tex.replace("&", "&amp;") + '</math></span>'
+                '<span class="katex-html" aria-hidden="true">DUPLICATED GLYPH</span></span></span></p></article>')
+        md = ft.extract_article_markdown(html, "https://example.com/article")["markdown"]
+        self.assertIn("$$" + tex + "$$", md)
+        self.assertNotIn("DUPLICATED GLYPH", md)
+        self.assertEqual(md.count(tex), 1)
+        negative = html.replace(tex.replace("&", "&amp;"), "ordinary text")
+        md = ft.extract_article_markdown(negative, "https://example.com/article")["markdown"]
+        self.assertNotIn("$$ordinary text$$", md)
+
+    def test_legacy_katex_align_and_multiline_display_preserve_tex(self):
+        # Older HF sanitizes annotation tags; raw TeX follows MathML directly.
+        for tag, tex in [("mtable", "\\begin{align*}\n a &= b \\\\n c &= d\n\\end{align*}"),
+                         ("mtable", "\\begin{align}\n a &= b\n\\end{align}"),
+                         ("mrow", "\\begin{pmatrix}\n a \\\\n b\n\\end{pmatrix}")]:
+            with self.subTest(tag=tag, tex=tex):
+                html = ('<article><p>' + 'Article context. ' * 35 + '</p>'
+                        '<p><span class="katex-display"><span class="katex"><span class="katex-mathml">'
+                        '<math display="block"><' + tag + '><mi>GLYPH</mi></' + tag + '>'
+                        + tex.replace("&", "&amp;") + '</math></span>'
+                        '<span class="katex-html" aria-hidden="true">DUPLICATED GLYPH</span></span></span></p></article>')
+                md = ft.extract_article_markdown(html, "https://example.com/article")["markdown"]
+                self.assertIn("$$" + tex + "$$", md)
+                self.assertEqual(md.count(tex), 1)
+                self.assertNotIn("GLYPH", md)
+                negative = html.replace(tex.replace("&", "&amp;"), "ordinary text")
+                self.assertNotIn("$$ordinary text$$", ft.extract_article_markdown(negative, "https://example.com/article")["markdown"])
+
+    def test_inline_code_with_single_authored_anchor_keeps_link(self):
+        html = ('<article><p>' + 'Article context. ' * 35 + '</p>'
+                '<p>Run <code><a href="https://example.com/file.ipynb">file.ipynb</a></code> now.</p>'
+                '<p><code>prefix <a href="https://example.com/other">other</a></code></p></article>')
+        md = ft.extract_article_markdown(html, "https://example.com/article")["markdown"]
+        self.assertIn("Run [`file.ipynb`](https://example.com/file.ipynb) now.", md)
+        self.assertIn("`prefix other`", md)
+        self.assertNotIn("[`prefix other`]", md)
+
+    def test_inline_code_preserves_explicit_ascii_space_delimiters(self):
+        html = ('<article><p>' + 'Article context. ' * 35 + '</p>'
+                '<ol><li>Split with <code>|</code>, <code>-</code>, or <code> </code>.</li></ol>'
+                '<p>Two spaces: <code>  </code>.</p><p>Empty <code></code> element.</p>'
+                '<p>Formatting <code>\n\t</code> only.</p></article>')
+        md = ft.extract_article_markdown(html, "https://example.com/article")["markdown"]
+        self.assertIn("1. Split with `|`, `-`, or ` `.", md)
+        self.assertIn("Two spaces: `  `.", md)
+        self.assertNotIn("Empty ``", md)
+        self.assertNotIn("Formatting ` `", md)
+
+    def test_nested_list_keeps_multiline_code_blocks_and_following_steps(self):
+        html = ('<article><p>' + 'Article context. ' * 35 + '</p>'
+                '<ol><li>Checks<ul><li><p>Load the model.</p>'
+                '<pre><code class="language-python"><span>if ready:</span>\n    load()\nverify()\n</code></pre>'
+                '<p>If errors occur, review them.</p></li><li>Visibility: <code>public</code>.</li></ul></li>'
+                '<li>Continue.</li></ol></article>')
+        md = ft.extract_article_markdown(html, "https://example.com/article")["markdown"]
+        self.assertIn("        ```\n        if ready:\n            load()\n        verify()\n        ```", md)
+        self.assertLess(md.index("verify()"), md.index("If errors occur"))
+        self.assertLess(md.index("If errors occur"), md.index("Visibility: `public`"))
+        self.assertIn("2. Continue.", md)
+        self.assertEqual(len(ft._qc_code_blocks(md)), 1)
+
+    def test_nested_list_keeps_following_authored_paragraphs_after_steps(self):
+        html = ('<article><p>' + 'Article context. ' * 35 + '</p><ol start="3">'
+                '<li><strong>Storage</strong><br>Two operations:<ul>'
+                '<li>Copy raw data</li><li>Extract metadata</li></ul>'
+                '<p>For example:</p><p><strong>metadata.json</strong></p></li>'
+                '<li>Next step<ul><li>Ordinary nested item</li></ul></li></ol></article>')
+        md = ft.extract_article_markdown(html, "https://example.com/article")["markdown"]
+        self.assertIn("3. **Storage**\n    Two operations:", md)
+        self.assertLess(md.index("Two operations:"), md.index("- Copy raw data"))
+        self.assertLess(md.index("- Extract metadata"), md.index("For example:"))
+        self.assertLess(md.index("For example:"), md.index("**metadata.json**"))
+        self.assertIn("4. Next step\n    - Ordinary nested item", md)
+
+    def test_nested_lists_keep_intervening_authored_paragraphs_in_order(self):
+        html = ('<article><p>' + 'Article context. ' * 35 + '</p><ul>'
+                '<li>Three stages:<ul><li>First operation</li></ul>'
+                '<p>Next, evaluate:</p><ul><li>Second operation</li></ul>'
+                '<p>Finally, validate:</p><ul><li>Third operation</li></ul>'
+                '</li><li>Adjacent item</li></ul></article>')
+        md = ft.extract_article_markdown(html, "https://example.com/article")["markdown"]
+        order = ["Three stages:", "- First operation", "Next, evaluate:",
+                 "- Second operation", "Finally, validate:", "- Third operation", "- Adjacent item"]
+        self.assertEqual([md.index(x) for x in order], sorted(md.index(x) for x in order))
+        self.assertIn("    Next, evaluate:", md)
+        self.assertIn("    Finally, validate:", md)
+
+    def test_standalone_code_paragraph_preserves_explicit_html_line_breaks(self):
+        html = ('<article><p>' + 'Article context. ' * 35 + '</p>'
+                '<p><code>Stack Name: example<br>\n    Region: us-east-1<br>\n    Parameter: value</code></p>'
+                '<p>Use <code>x<br>y<br>z</code> here.</p>'
+                '<p><code>single command</code></p></article>')
+        md = ft.extract_article_markdown(html, "https://example.com/article")["markdown"]
+        self.assertIn("```\nStack Name: example\nRegion: us-east-1\nParameter: value\n```", md)
+        self.assertIn("Use `xyz` here.", md)
+        self.assertIn("`single command`", md)
+        self.assertEqual(md.count("```"), 2)
+        other = html.replace("<br>\n    Region", "<span>\n    Region</span>", 1)
+        self.assertNotIn("```", ft.extract_article_markdown(other, "https://example.com/article")["markdown"])
+
+    def test_explicit_multiline_code_after_paragraph_break_keeps_commands_separate(self):
+        html = ('<article><p>' + 'Article context. ' * 35 + '</p>'
+                '<p>Run the three steps:<br><code>tool first<br>\n  tool second<br>\n  tool third</code></p>'
+                '<p>Use <code>x<br>y<br>z</code> here.</p></article>')
+        md = ft.extract_article_markdown(html, "https://example.com/article")["markdown"]
+        self.assertIn("Run the three steps:\n\n```\ntool first\ntool second\ntool third\n```", md)
+        self.assertIn("Use `xyz` here.", md)
+
+    def test_aws_centered_wordpress_image_is_separate_from_text(self):
+        html = ('<article class="blog-post" typeof="TechArticle"><h1>Guide</h1>'
+                '<section class="blog-post-content lb-rtxt"><p>' + 'Body sentence. ' * 40 +
+                '<img class="wp-image-146150 aligncenter" src="/diagram.png" alt="" width="800" height="476"></p>'
+                '<p>Inline <img src="/icon.png" alt="icon"> text.</p></section></article>')
+        md = ft.extract_article_markdown(html, "https://aws.amazon.com/blogs/machine-learning/example/")["markdown"]
+        self.assertIn("Body sentence.\n\n![](https://aws.amazon.com/diagram.png)", md)
+        self.assertIn("Inline ![icon](https://aws.amazon.com/icon.png) text.", md)
+        other = ft.extract_article_markdown(html, "https://example.com/blogs/machine-learning/example/")["markdown"]
+        self.assertNotIn("Body sentence.\n\n![](https://example.com/diagram.png)", other)
+
+    def test_jina_explicit_single_tab_bars_restore_all_source_values(self):
+        html = ('<article class="article"><section class="gh-content"><p>' + 'Article context. ' * 20 + '</p>'
+                '<figure class="fig-plate--rebuilt" data-fig-plate="1" data-fig-kind="chart" aria-label="Model latency">'
+                '<div class="fig-chart--bars" role="figure" aria-label="Original chart note"><div><span class="fig-chart__readout-name">v3.5</span><span class="fig-chart__readout-values">0.072 s</span></div>'
+                '<button role="tab" class="fig-chart__tab" aria-selected="true">Mean latency</button><div class="fig-chart__rows">'
+                '<button class="fig-chart__row" aria-label="v3.5: 0.072 s">active</button><button class="fig-chart__row" aria-label="v3: 0.075 s">other</button></div></div>'
+                '<img src="https://cms.jina.ai/content/images/2026/08/example.png" alt="Original chart"><figcaption>Original benchmark caption.</figcaption></figure></section></article>')
+        extract = lambda h: ft.extract_article_markdown(h, "https://jina.ai/news/example")["markdown"]
+        out = extract(html)
+        self.assertIn("| Model | Latency (s) |", out)
+        self.assertIn("| v3.5 | 0.072 |", out)
+        self.assertIn("| v3 | 0.075 |", out)
+        self.assertIn("![Original chart]", out)
+        self.assertIn("Original benchmark caption.", out)
+        self.assertIn("Original chart note", out)
+        self.assertNotIn("v3.50.072", out)
+        for bad in (html.replace('v3: 0.075 s','missing'), html.replace('0.072 s</span>','0.100 s</span>'), html.replace('Mean latency</button>', 'Mean latency</button><button role="tab" class="fig-chart__tab" aria-selected="false">P99</button>')):
+            self.assertNotIn("| Model | Latency (s) |", extract(bad))
+
+    def test_cloudflare_changelog_feedback_widget_not_last_entry(self):
+        html = ('<article><p>' + 'Article context. ' * 20 + '</p><h2>2024-04-11</h2>'
+                '<p>Add AI native binding</p><p>A real article asks: Was this helpful?</p>'
+                '<astro-island component-url="/_astro/FeedbackPrompt.abc123.js"><div id="feedback-form-content"><p>Was this helpful?</p><button>Yes</button></div></astro-island></article>')
+        md = ft.extract_article_markdown(html, "https://developers.cloudflare.com/workers-ai/changelog/")["markdown"]
+        self.assertEqual(md.count("Was this helpful?"), 1)
+        self.assertIn("A real article asks: Was this helpful?", md)
+        self.assertIn("Add AI native binding", md)
+
+    def test_legacy_minimax_hero_dedup_keeps_actual_cta_links(self):
+        url = "https://www.minimax.cn/news/example"
+        html = ('<main><div><div>2026-01-23</div><h1>Speech “Demo”</h1><div>'
+                '<a href="https://platform.minimax.cn/docs/example"><p>API guide</p><svg><path/></svg></a></div></div>'
+                '<div><img src="https://filecdn.minimax.chat/public/example.png" alt="Cover"></div>'
+                '<div class="text-brand-1 m-0 p-0 lg:w-[768px]"><div><h2>Speech "Demo"</h2><p>' + 'Article prose. ' * 25 + '</p></div></div></main>')
+        result = ft.extract_article_markdown(html, url)
+        self.assertEqual(result["date"], "2026-01-23")
+        self.assertIn("[API guide](https://platform.minimax.cn/docs/example)", result["markdown"])
+        self.assertIn("![Cover]", result["markdown"])
+        self.assertNotIn('# Speech “Demo”', result["markdown"])
+        self.assertIn('## Speech "Demo"', result["markdown"])
+        other = html.replace('Speech "Demo"', 'Different heading')
+        self.assertIn('# Speech “Demo”', ft.extract_article_markdown(other, url)["markdown"])
+
+    def test_claude_authored_embeds_keep_labels_and_exact_json(self):
+        url = "https://claude.com/resources/articles/example"
+        html = ('<main><article class="BlogPostDetail-module-x__article"><div class="text-rich-text text-rich-text--article w-richtext"><p>'
+                + 'Article context. ' * 25 + '</p><div data-html-embed="" class="HtmlEmbed-module-x__embed">'
+                '<div class="sd-k">Getting started</div><div class="sd-kv"><div><b>Prerequisites</b><div>None.</div></div>'
+                '<div><b>Leading indicator</b><div>Time to <code>intent.md</code>.</div></div></div>'
+                '<div class="sd-vs"><div class="sd-old"><small>Traditional</small>Manual process.</div><div class="sd-new"><small>AI-native</small>Review first.</div></div>'
+                '<div class="sd-side sd-ex"><div style="white-space:pre;font-family:monospace">{\n  "enabled": true\n}</div></div>'
+                '<div class="sd-res"><a href="https://example.test/docs">Read docs<small>example.test/docs</small></a></div>'
+                '</div></div></article></main>')
+        out = ft.extract_article_markdown(html, url)["markdown"]
+        for text in ("Prerequisites", "None.", "Leading indicator", "`intent.md`", "Traditional", "Manual process.", "AI-native", "Review first.", '{\n  "enabled": true\n}', "[Read docs](https://example.test/docs)"):
+            self.assertIn(text, out)
+        self.assertNotIn("TraditionalManual", out)
+        self.assertNotIn("Read docsexample.test", out)
+        other = html.replace('data-html-embed=""', '')
+        self.assertNotIn("**Prerequisites**: None.", ft.extract_article_markdown(other, url)["markdown"])
 
     def test_claude_richtext_excludes_related_cards_but_keeps_author_cta_and_video(self):
         url = "https://claude.com/resources/articles/async-tools"
@@ -3257,6 +4134,22 @@ class TestFulltextExtractor(unittest.TestCase):
         self.assertNotIn("unrelated.mp4", md)
         self.assertNotIn("0:00", md)
 
+    def test_grok_video_card_resolves_verified_relative_news_assets(self):
+        import json
+        prefix = "/grok-marketing-site/images/news/grok-build-adds-mac-vms/"
+        flight = json.dumps({"src":prefix+"android-ecommerce-demo-v2.mp4","title":"Android emulator"},separators=(",",":"))
+        flight += '\n' + json.dumps({"src":"https://evil.example/x.mp4","title":"Unverified"},separators=(",",":"))
+        html = ('<article><h1>Video</h1><p>' + "Article prose. " * 30 + '</p>'
+                '<figure class="not-prose"><div class="relative overflow-hidden bg-card">'
+                '<video aria-label="Android emulator" poster="' + prefix + 'android-emulator-linux-vm-v2.png"></video></div></figure>'
+                '<figure class="not-prose"><div class="relative overflow-hidden bg-card"><video aria-label="Unverified"></video></div></figure>'
+                '<script>self.__next_f.push([1,' + json.dumps(flight) + '])</script></article>')
+        md = ft.extract_article_markdown(html,"https://grok.com/news/grok-build-adds-mac-vms")["markdown"]
+        self.assertIn("![Android emulator](https://grok.com"+prefix+"android-emulator-linux-vm-v2.png)",md)
+        self.assertIn("[Android emulator](https://grok.com"+prefix+"android-ecommerce-demo-v2.mp4)",md)
+        self.assertNotIn("evil.example",md)
+        self.assertIn("Video demo: Unverified",md)
+
     def test_grok_carousel_requires_exact_label_index_and_count(self):
         import json
         flight = '45:{"media":[{"src":"https://data.x.ai/example/first.mp4"},{"src":"https://data.x.ai/example/second.mp4"}],"label":"Examples"}'
@@ -3435,6 +4328,38 @@ class TestFulltextExtractor(unittest.TestCase):
         self.assertNotIn("\ue907import os", md)
         self.assertNotIn("\n\ue907\n", md)
 
+    def test_centered_image_layout_table_preserves_figure_and_caption(self):
+        figure = '<a href="https://example.com/plot.png"><img src="https://example.com/plot.png" alt="plot"></a>'
+        caption = '<b>Results. Source: <a href="https://example.com/paper">Paper</a></b>'
+        layout = '<table><thead><tr><th align="center">' + figure + '</th></tr></thead><tbody><tr><td align="center">' + caption + '</td></tr></tbody></table>'
+        true_table = layout.replace('align="center"', 'align="left"')
+        different = layout.replace('href="https://example.com/plot.png"', 'href="https://example.com/details"')
+        data = layout.replace(caption, '42')
+        html = ('<article><h1>Figure and data</h1><p>' + "Authored explanation. " * 30 + '</p>'
+                + layout + '<p>| ' + figure + ' |</p>' + true_table + different + data + '</article>')
+        md = ft.extract_article_markdown(html, "https://huggingface.co/blog/example")["markdown"]
+        image = '[![plot](https://example.com/plot.png)](https://example.com/plot.png)'
+        self.assertIn(image + '\n\n**Results. Source: [Paper](https://example.com/paper)**', md)
+        self.assertIn('\n\n' + image + '\n\n| ', md)
+        self.assertEqual(md.count('| --- |'), 3)
+        self.assertIn('| 42 |', md)
+        self.assertIn('](https://example.com/details) |', md)
+
+    def test_centered_figure_layout_accepts_plain_prose_caption_not_short_value(self):
+        f = '<a href="https://example.com/chart.png"><img src="https://example.com/chart.png" alt="chart"></a>'
+        table = '<table><thead><tr><th align="center">' + f + '</th></tr></thead><tbody><tr><td align="center">{}</td></tr></tbody></table>'
+        html = ('<article><h1>Figures</h1><p>' + "Authored description. " * 30 + '</p>'
+                + table.format('Scores by model in the experiment.')
+                + table.format('Image from the <a href="https://example.com/paper">paper</a>')
+                + table.format('42') + table.format('OK') + '</article>')
+        md = ft.extract_article_markdown(html, "https://huggingface.co/blog/example")["markdown"]
+        image = '[![chart](https://example.com/chart.png)](https://example.com/chart.png)'
+        self.assertIn(image + '\n\nScores by model in the experiment.', md)
+        self.assertIn(image + '\n\nImage from the [paper](https://example.com/paper)', md)
+        self.assertEqual(md.count('| --- |'), 2)
+        self.assertIn('| 42 |', md)
+        self.assertIn('| OK |', md)
+
     def test_single_cell_cms_python_code_preserves_lines_and_smart_quotes(self):
         html = ('<article><h1>Integration guide</h1><p>' + "A documented model API. " * 20 + '</p>'
                 '<table><tbody><tr><td>from openai import OpenAI<br/><br/>'
@@ -3456,6 +4381,22 @@ class TestFulltextExtractor(unittest.TestCase):
         md = ft.extract_article_markdown(html, "https://example.com/news/code")["markdown"]
         self.assertIn('if True:\n        text = "hello world"\n        print(text)', md)
         self.assertIn("Plain text\n        not valid syntax.", md)
+
+    def test_quoted_source_links_and_figures_preserve_destinations(self):
+        page = "https://huggingface.co/blog/author/article"
+        content = ("<main><article><h1>Article</h1><p>" + "Authored content. " * 35 + "</p>"
+                   '<blockquote><p>Official article (<a href="https://vendor.test/en">EN</a>, '
+                   '<a href="https://vendor.test/ar">AR</a>)</p></blockquote>'
+                   '<blockquote><h3><a href="https://vendor.test/demo">Open demo</a></h3>'
+                   '<img src="https://vendor.test/diagram.png" alt="Diagram">'
+                   '<p>Original explanation.</p></blockquote><blockquote>Plain quote.</blockquote>'
+                   '</article></main>')
+        out = ft.extract_article_markdown(content, page)["markdown"]
+        self.assertIn("> Official article ([EN](https://vendor.test/en), [AR](https://vendor.test/ar))", out)
+        self.assertIn("[Open demo](https://vendor.test/demo)", out)
+        self.assertIn("> ![Diagram](https://vendor.test/diagram.png)", out)
+        self.assertIn("> Original explanation.", out)
+        self.assertIn("> Plain quote.", out)
 
     def test_quoted_lists_keep_markers_and_inline_code(self):
         html = ('<article><h1>Prompt guide</h1><p>' + "A useful prompt. " * 30 + '</p>'
@@ -3497,6 +4438,19 @@ class TestFulltextExtractor(unittest.TestCase):
         self.assertIn("Ordinary prose – **warning:**", md)
         self.assertNotIn("\n- **warning:**", md)
 
+    def test_grouped_colspan_header_keeps_benchmark_labels_aligned(self):
+        prose = 'Authored research and benchmark results. ' * 24
+        table = ('<table><tr><td></td><td colspan="2">Python</td><td>SQL</td></tr>'
+                 '<tr><td><strong>Model</strong></td><td><strong>A</strong></td>'
+                 '<td><strong>B</strong></td><td><strong>C</strong></td></tr>'
+                 '<tr><td>Example</td><td>1</td><td>2</td><td>3</td></tr></table>')
+        html = '<article><p>' + prose + '</p>' + table + '</article>'
+        result = ft.extract_article_markdown(html, 'https://example.test/news/benchmark')['markdown']
+        self.assertIn('| **Model** | Python — **A** | Python — **B** | SQL — **C** |', result)
+        self.assertIn('| Example | 1 | 2 | 3 |', result)
+        plain = html.replace('<strong>A</strong>', 'A')
+        self.assertNotIn('Python — A', ft.extract_article_markdown(plain, 'https://example.test/news/benchmark')['markdown'])
+
     def test_benchmark_rowspan_keeps_model_values_aligned(self):
         html = ('<article><h1>Benchmark</h1><p>' + "The serving engine was tested. " * 20 + '</p>'
                 '<table><tr><th>Benchmark</th><th>Engine</th><th>Throughput</th><th>Speedup</th></tr>'
@@ -3505,6 +4459,17 @@ class TestFulltextExtractor(unittest.TestCase):
         md = ft.extract_article_markdown(html, "https://example.com/research/test")["markdown"]
         self.assertIn("| SciCode | MK | 711 | 1.27x |", md)
         self.assertIn("| SciCode | vLLM | 560 | 1.27x |", md)
+
+    def test_spanning_table_image_renders_once_without_moving_text_cells(self):
+        html = ('<article><h1>Conversation example</h1><p>' + 'The diagram shows a conversation and its chronological responses. ' * 8 + '</p>'
+                '<table><tr><th>Screenshot</th><th>Conversation</th></tr>'
+                '<tr><td rowspan="3"><img src="https://example.com/phone.png" alt="Conversation screenshot"></td><td>Hello</td></tr>'
+                '<tr><td>Question</td></tr><tr><td>Answer</td></tr></table></article>')
+        md = ft.extract_article_markdown(html, "https://example.com/article")["markdown"]
+        self.assertEqual(md.count("https://example.com/phone.png"), 1)
+        self.assertIn("| ![Conversation screenshot](https://example.com/phone.png) | Hello |", md)
+        self.assertIn("|  | Question |", md)
+        self.assertIn("|  | Answer |", md)
 
     def test_cohere_research_callout_preserves_actual_destination(self):
         html = """<html><head><title>Research</title></head><body><main>
@@ -4172,6 +5137,25 @@ class TestFulltextIndexPage(unittest.TestCase):
             self.assertEqual(ft.read_body_doc(Path(tmp)/entry["en_path"])[1].strip(),"")
             self.assertEqual(ft.pending_translation_keys(bodies),[])
 
+    def test_aws_encoded_slug_404_retries_only_exact_trailing_slash(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            url = "https://aws.amazon.com/blogs/machine-learning/domain%E2%80%90aware-example"
+            wrong = url.replace("%", "%25") + "/"
+            rows = [{"vendor": "aws_bedrock", "url": url, "title": "Domain-aware example", "date": "2025-05-20"}]
+            html = '<article><h1>Domain-aware example</h1><p>' + 'Official article context. ' * 45 + '</p></article>'
+            calls = []
+            def fetch(u):
+                calls.append(u)
+                return (html, True, 200, url + "/") if u == url + "/" else ("", False, 404, wrong)
+            bodies = {}
+            ft.fetch_bodies(root, rows, bodies, fetch=fetch, today="2026-12-24")
+            self.assertEqual(calls, [url, url + "/"])
+            entry = bodies[ft.bodies_key("aws_bedrock", url)]
+            self.assertEqual(entry["en_status"], "ok")
+            self.assertIn("Official article context", ft.read_body_doc(root / entry["en_path"])[1])
+            self.assertEqual(len(bodies), 1)
+
     def test_cohere_research_with_unrendered_papers_uses_browser_fallback(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -4529,6 +5513,24 @@ class TestMdHtmlDualRun(unittest.TestCase):
                 malicious = render(r'$\href{javascript:alert(1)}{<script>alert(1)</script>}$')
                 self.assertNotIn('<script>', malicious)
                 self.assertNotIn('href="javascript:', malicious)
+
+    def test_math_typographic_quotes_are_not_inline_code(self):
+        # Official TeX uses two backticks for an opening typographic quote.
+        # It is math, not a Markdown code span between the words.
+        formula = r'$(\text{``not"}, \text{``the"})$'
+        sample = 'Candidates ' + formula + ' plus $x^2$. Price $5 and $10. [URL](https://x.test/$x$) `$x$`.'
+        for render in (crawler_llm_intel._md_to_html, self._js_html):
+            with self.subTest(render=render.__name__):
+                html = render(sample)
+                self.assertEqual(2, html.count('data-math='))
+                self.assertIn('``not&quot;', html)
+                self.assertIn('``the&quot;', html)
+                self.assertNotIn('<code>not', html)
+                self.assertIn('$5 and $10.', html)
+                self.assertIn('href="https://x.test/$x$"', html)
+                self.assertIn('<code>$x$</code>', html)
+                protected = render('`' + r'$\text{ordinary}$' + '` [Source](https://x.test/$x$)')
+                self.assertNotIn('data-math=', protected)
 
     def test_nested_example_survives_extraction_and_both_renderers(self):
         sample = "```sh\n  echo ok\n```"
@@ -6596,11 +7598,44 @@ class TestTranslationQc(unittest.TestCase):
             self.assertIn("pending", output)
             self.assertEqual(ledger.read_bytes(), before)
 
+    def test_qc_data_image_payload_is_not_counted_as_prose(self):
+        payload = "data:image/svg+xml;base64," + "A" * 12000
+        source = "This article explains the verified training process and experimental results. " * 12
+        translated = "本文介绍了经过验证的训练过程及实验结果，说明关键指标和应用条件。" * 12
+        en = f"![Logo]({payload})\n\n" + source
+        zh = f"![标志]({payload})\n\n" + translated
+        self.assertNotIn("A" * 100, ft._body_text_for_lang(zh))
+        self.assertIn("标志", ft._body_text_for_lang(zh))
+        self.assertEqual(self._run(en, zh)["warn"], 0)
+        self.assertGreater(self._run(en, f"![标志]({payload})\n\n简述。")["warn"], 0)
+
     def test_agent_qc_detects_untranslated_and_suspiciously_short_prose(self):
         source = "This is a long paragraph of source text. " * 20
         self.assertGreater(self._run(source, source)["hard"], 0)
         self.assertGreater(self._run(source, "介绍。")["warn"], 0)
         self.assertEqual(self._run("```\n" + source + "\n```", "```\n" + source + "\n```")["hard"], 0)
+
+    def test_agent_qc_detects_partially_untranslated_sections(self):
+        first = "This detailed explanatory passage describes the workflow and establishes the requirements for building a reliable service in production. " * 2
+        second = "The following section explains the implications for users and describes the operational constraints that must be considered when configuring this service. " * 2
+        prefix = "这部分中文译文覆盖了正常的功能说明、配置介绍、实际用途和使用限制。" * 25
+        code = "\n\n````text\n" + first + "\n```\n" + second + "\n```\n````"
+        table = "\n\n| " + first + " | " + second + " |"
+        quote = "\n\n> " + first
+        protected = code + table + quote
+        res = self._run(first + "\n\n" + second + protected, prefix + "\n\n" + first + "\n\n" + second + protected)
+        self.assertEqual(res["hard"], 0, res["files"])
+        self.assertTrue(any("疑似原样复制" in w for w in res["files"][0]["warn"]), res["files"])
+        resolved = self._run(first + "\n\n" + second + protected, prefix + "\n\n已完整翻译。" + protected)
+        self.assertFalse(any("疑似原样复制" in w for w in resolved["files"][0]["warn"]), resolved["files"])
+
+    def test_partial_prose_qc_ignores_protected_literal_material(self):
+        paper = "- Person One, Person Two, Person Three. A Detailed Paper Describing Research Results and Experimental Conditions for Evaluating Modern Models. arXiv:2401.12345."
+        prompt = "*“Please carefully evaluate the response against the supplied instructions and return the original example without changing the text in this prompt.”*"
+        names = "Person One, Person Two, Person Three, Person Four, Person Five, Person Six, Person Seven, Person Eight, Person Nine, Person Ten, Person Eleven, Person Twelve, Person Thirteen, Person Fourteen, Person Fifteen, Person Sixteen"
+        formula = r"\mathbf{a} = \text{This English text is used as an example in a mathematical expression and needs to remain literal so the formula continues to preserve the example as written.}"
+        literal = "\n\n".join((paper, prompt, names, formula))
+        self.assertEqual(ft._qc_shared_untranslated_prose(literal, literal), 0)
 
     def test_unknown_status_and_translator_fail_schema(self):
         with tempfile.TemporaryDirectory() as d:
@@ -7311,6 +8346,31 @@ class TestExactCaptionGalleries(unittest.TestCase):
         md = ft.extract_article_markdown(h, "https://huggingface.co/blog/formula")["markdown"]
         self.assertNotIn("$n^2$", md)  # no source TeX, no fabricated formula
 
+    def test_blockquote_math_uses_single_tex_and_preserves_paragraphs(self):
+        import fulltext as ft
+        h = ('<html><main><h1>Quote example</h1><p>A real article explains the behavior of attention, the memory complexity, and the measurements taken by the researchers in the experiment.</p>'
+             '<blockquote class="tip"><p>With <span class="katex"><span class="katex-mathml"><math><mrow><mi>O</mi><mo>(</mo><msup><mi>n</mi><mn>2</mn></msup><mo>)</mo></mrow> O(n^2) </math></span>'
+             '<span class="katex-html" aria-hidden="true">O(n2)</span></span> memory.</p><p>Keep the <code>position_ids</code> detail.</p></blockquote>'
+             '<blockquote><p>Plain author quote.</p></blockquote></main></html>')
+        md = ft.extract_article_markdown(h, "https://huggingface.co/blog/formula")["markdown"]
+        self.assertIn("> With $O(n^2)$ memory.\n>\n> Keep the `position_ids` detail.", md)
+        self.assertEqual(md.count("$O(n^2)$"), 1)
+        self.assertNotIn("O(n2)", md)
+        self.assertIn("> Plain author quote.", md)
+
+    def test_hf_nested_markdown_href_repairs_only_identical_absolute_targets(self):
+        import fulltext as ft
+        h = ('<html><main><h1>Source links</h1><p>This article has real explanatory prose with links to related releases and enough content to be selected as the article body.</p>'
+             '<p><a href="/blog/%5Bhttps://example.org/news%5D(https://example.org/news)">Valid duplicate</a> '
+             '<a href="/blog/%5Bhttps://example.org/news%5D(https://example.org/other)">Mismatched duplicate</a> '
+             '<a href="/blog/normal-post">Normal blog link</a></p></main></html>')
+        md = ft.extract_article_markdown(h, "https://huggingface.co/blog/source")["markdown"]
+        self.assertIn("[Valid duplicate](https://example.org/news)", md)
+        self.assertIn("[Mismatched duplicate](https://huggingface.co/blog/%5Bhttps://example.org/news%5D(https://example.org/other))", md)
+        self.assertIn("[Normal blog link](https://huggingface.co/blog/normal-post)", md)
+        other = ft.extract_article_markdown(h, "https://example.com/blog/source")["markdown"]
+        self.assertNotIn("[Valid duplicate](https://example.org/news)", other)
+
     def test_hf_original_zoom_tables_recover_only_unique_missing_source_cells(self):
         import fulltext as ft
         url = "https://huggingface.co/blog/example"
@@ -7332,6 +8392,63 @@ class TestExactCaptionGalleries(unittest.TestCase):
         self.assertFalse(ft._hf_raw_zoom_url(html, "https://huggingface.co/blog/other"))
         self.assertFalse(ft._hf_raw_zoom_url(html.replace('> </figure>', '><img src="real.png"></figure>'), url))
 
+    def test_hf_caption_only_zoom_triggers_exact_official_source(self):
+        import fulltext as ft
+        url = "https://huggingface.co/blog/example"
+        link = '<a href="https://github.com/huggingface/blog/blob/main/example.md">Update on GitHub</a>'
+        fig = '<figure class="image table text-center"><figcaption>Original chart</figcaption></figure>'
+        raw = '<figure class="image table"><medium-zoom src="assets/example/chart.png" alt="Chart"></medium-zoom><figcaption>Original chart</figcaption></figure>'
+        md = "Before\n\nOriginal chart\n\nAfter"
+        self.assertEqual(ft._hf_raw_zoom_url(link + fig, url), "https://raw.githubusercontent.com/huggingface/blog/main/example.md")
+        self.assertIn("![Chart](https://huggingface.co/blog/assets/example/chart.png)", ft._hf_restore_raw_zoom(md, raw))
+        for other in (fig.replace('><figcaption>', '><img src="real.png"><figcaption>'),
+                      fig.replace('><figcaption>', '><video src="demo.mp4"></video><figcaption>'),
+                      fig.replace('class="image table text-center"', 'class="quoted"')):
+            self.assertFalse(ft._hf_raw_zoom_url(link + other, url))
+        self.assertFalse(ft._hf_raw_zoom_url(fig, url))
+        self.assertFalse(ft._hf_raw_zoom_url(link + fig, "https://huggingface.co/blog/another"))
+        self.assertEqual(ft._hf_restore_raw_zoom(md + "\n\nOriginal chart\n\nEnd", raw), md + "\n\nOriginal chart\n\nEnd")
+
+    def test_hf_literal_credential_placeholder_preserves_normal_code(self):
+        import fulltext as ft
+        # Construct a deliberately fake token-shaped fixture, never a real token.
+        token = "hf_" + "A" * 29
+        body = '<html><main><h1>Historical guide</h1><p>' + ('A useful explanatory paragraph. ' * 25) + '</p><pre><code>' + f'hf_token = "{token}"\nother = "example"\nhf_token = "ADD_YOUR_HUGGING_FACE_TOKEN_HERE"' + '</code></pre></main></html>'
+        md = ft.extract_article_markdown(body, "https://huggingface.co/blog/example")["markdown"]
+        self.assertNotIn(token, md)
+        self.assertIn('hf_token = "<YOUR_HF_TOKEN>"', md)
+        self.assertIn('other = "example"', md)
+        self.assertIn('hf_token = "ADD_YOUR_HUGGING_FACE_TOKEN_HERE"', md)
+
+    def test_hf_original_uncaptioned_zoom_after_exact_ordered_code(self):
+        import fulltext as ft
+        a = "https://huggingface.co/blog/assets/demo/output-a.png"
+        b = "https://huggingface.co/blog/assets/demo/output-b.png"
+        figure = lambda u, alt: (f'<figure class="image table"><medium-zoom src="{u}" '
+                                 f'alt="{alt}"></medium-zoom></figure>')
+        raw = ("## Output\n\n```python\nprepare(1)\n```\n\n"
+               "```python\nplot()\n```\n\n" + figure(a, "First output")
+               + "\n\n```python\nprepare(2)\n```\n\n"
+               "```python\nplot()\n```\n\n" + figure(b, "Second output")
+               + "\n\n## End\n\nFinish.")
+        md = raw.replace(figure(a, "First output") + "\n\n", "").replace(
+            figure(b, "Second output") + "\n\n", "").replace("```python", "```")
+        out = ft._hf_restore_raw_zoom(md, raw)
+        self.assertIn(f"```\nplot()\n```\n\n![First output]({a})\n\n```\nprepare(2)", out)
+        self.assertIn(f"```\nplot()\n```\n\n![Second output]({b})\n\n## End", out)
+        self.assertEqual(ft._hf_restore_raw_zoom(out, raw), out)
+        self.assertEqual(ft._qc_code_blocks(out), ft._qc_code_blocks(md))
+        self.assertEqual(ft._hf_restore_raw_zoom(md.replace("prepare(2)", "prepare(3)"), raw),
+                         md.replace("prepare(2)", "prepare(3)"))
+        self.assertEqual(ft._hf_restore_raw_zoom(md.replace("## End", "## Other"), raw),
+                         md.replace("## End", "## Other"))
+        reject = ft._hf_restore_raw_zoom(md, raw.replace(a, "https://other.example/a.png"))
+        self.assertNotIn("First output", reject)
+        self.assertIn("Second output", reject)
+        existing = md.replace("```\nplot()\n```", "```\nplot()\n```\n\n![Other](https://example.test/p.png)", 1)
+        self.assertNotIn("First output", ft._hf_restore_raw_zoom(existing, raw))
+        self.assertEqual(ft._hf_restore_raw_zoom(md, "~~~markdown\n" + raw + "\n~~~"), md)
+
     def test_hf_author_audio_and_video_with_fallback_text(self):
         import fulltext as ft
         base = "https://huggingface.co/datasets/author/assets/resolve/main/"
@@ -7348,6 +8465,73 @@ class TestExactCaptionGalleries(unittest.TestCase):
         self.assertIn("[Watch video](https://huggingface.co/blog/assets/author/demo.mp4)", md)
         self.assertNotIn("Your browser does not support", md)
         self.assertNotIn("evil.example", md)
+
+    def test_hf_author_restricted_document_drive_image_omits_auth_query(self):
+        page = "https://huggingface.co/blog/author/model"
+        restricted = ("https://internal-api-drive-stream.feishu.cn/space/api/box/stream/download/"
+                      "authcode/?code=fixture-not-a-real-token")
+        image = f'<a href="{restricted}"><img src="{restricted}" alt="Architecture"></a>'
+        other = '<img src="https://huggingface.co/blog/assets/model/diagram.png" alt="Public">'
+        body = ('<main><h1>Model</h1><div class="blog-content prose copiable-code-container">'
+                '<p>' + 'Article content. ' * 25 + '</p>' + image + other
+                + '<p>Author ending.</p></div></main>')
+        out = ft.extract_article_markdown(body, page)["markdown"]
+        self.assertIn("[Original image omitted: authorization link]", out)
+        self.assertNotIn("fixture-not-a-real-token", out)
+        self.assertIn("![Public](https://huggingface.co/blog/assets/model/diagram.png)", out)
+        self.assertIn("Author ending.", out)
+        plain = body.replace(image, f'<img src="{restricted}" alt="Architecture">')
+        self.assertNotIn("fixture-not-a-real-token", ft.extract_article_markdown(plain, page)["markdown"])
+        unrelated = body.replace(restricted, "https://other.example/diagram.png?code=public-fixture")
+        self.assertNotIn("[Original image omitted: authorization link]", ft.extract_article_markdown(unrelated, page)["markdown"])
+
+    def test_hf_standalone_static_space_between_author_prose_and_caption(self):
+        page = "https://huggingface.co/blog/author/falcon-comparison"
+        demo = "https://author-model-comparison.static.hf.space/"
+        frame = (f'<iframe src="{demo}" width="100%" height="1050" '
+                 'sandbox="allow-scripts" referrerpolicy="same-origin"></iframe>')
+        caption = '<p><em>Original interactive comparison caption.</em></p>'
+        prose = '<p>' + 'Article content. ' * 25 + '</p>'
+        body = ('<main><h1>Model comparison</h1><div class="blog-content prose copiable-code-container">'
+                + prose + frame + caption + '</div>' + frame + '</main>')
+        render = lambda h, u=page: ft.extract_article_markdown(h, u)["markdown"]
+        out = render(body)
+        self.assertEqual(out.count(f"[Open original interactive demo]({demo})"), 1)
+        self.assertIn(f"[Open original interactive demo]({demo})\n\n*Original interactive comparison caption.*", out)
+        self.assertNotIn("<iframe", out)
+        for bad in (frame.replace('same-origin', 'unsafe-url'),
+                    frame.replace('allow-scripts', 'allow-same-origin'),
+                    frame.replace('static.hf.space/', 'static.hf.space.other.test/'),
+                    frame.replace('width="100%"', 'width="600"')):
+            self.assertNotIn("[Open original interactive demo]", render(body.replace(frame, bad)))
+        self.assertNotIn("[Open original interactive demo]", render(body.replace(caption, '<p>Not a caption.</p>')))
+        self.assertNotIn("[Open original interactive demo]", render(body, "https://other.test/blog/article"))
+
+    def test_hf_versioned_interactive_chart_with_numbered_caption(self):
+        page = "https://huggingface.co/blog/mapping-evaluation-ecosystem"
+        demo = "https://author-assets.static.hf.space/evaluation/charts/coverage.html?v=6926a0a4"
+        frame = (f'<iframe src="{demo}" width="100%" height="1422" frameborder="0" '
+                 'sandbox="allow-scripts" referrerpolicy="same-origin"></iframe>')
+        caption = '<p><em><strong>Figure 3.</strong></em> <em>Coverage by expertise.</em></p>'
+        prose = '<p>' + 'Documented sample and evaluation conditions. ' * 15 + '</p>'
+        def make(previous, iframe=frame, ending=caption):
+            return ('<main><div class="blog-content copiable-code-container">' +
+                    prose + previous + iframe + ending + '</div>' + iframe + '</main>')
+        for previous in ('<h3>Coverage</h3>', '<p>Figure 3 reports coverage.</p>'):
+            with self.subTest(previous=previous):
+                out = ft.extract_article_markdown(make(previous), page)["markdown"]
+                self.assertEqual(out.count(f"[Open original interactive demo]({demo})"), 1)
+                self.assertIn("Coverage by expertise.", out)
+                self.assertNotIn("<iframe", out)
+        for bad in (frame.replace("v=6926a0a4", "token=6926a0a4"),
+                    frame.replace("static.hf.space", "static.hf.space.invalid"),
+                    frame.replace("allow-scripts", "allow-scripts allow-same-origin"),
+                    frame.replace("frameborder=", 'srcdoc="example" frameborder='),
+                    frame.replace("/evaluation/", "/../")):
+            self.assertNotIn("[Open original interactive demo]", ft.extract_article_markdown(
+                make('<h3>Coverage</h3>', bad), page)["markdown"])
+        self.assertNotIn("[Open original interactive demo]", ft.extract_article_markdown(
+            make('<h3>Coverage</h3>', ending='<p><em>Metadata is not a figure.</em></p>'), page)["markdown"])
 
     def test_hf_author_static_space_links_not_active_iframes(self):
         import fulltext as ft
@@ -7368,6 +8552,55 @@ class TestExactCaptionGalleries(unittest.TestCase):
         self.assertNotIn("other.static.hf.space", md)
         self.assertNotIn("outside.static.hf.space", md)
         self.assertNotIn("<iframe", md)
+
+    def test_hf_alternative_ai2_author_media_is_an_inert_reference(self):
+        page = "https://huggingface.co/blog/allenai/toyblocks"
+        url = "https://www.datocms-assets.com/64837/1793909477-vecgen_pipeline_animation_ai2_v21-1.mp4"
+        frame = (f'<video controls preload="metadata" style="width: 100%; height: auto;" '
+                 f'src="{url}"></video>')
+        prose = '<p>' + 'The authors describe their controlled demonstration. ' * 12 + '</p>'
+        html = '<main><div class="blog-content copiable-code-container">' + prose + frame + '</div>' + frame + '</main>'
+        out = ft.extract_article_markdown(html, page)["markdown"]
+        self.assertEqual(out.count(f"[Watch video]({url})"), 1)
+        self.assertNotIn("<video", out)
+        for bad in (url.replace("/64837/", "/64838/"),
+                    url.replace("www.datocms-assets.com", "www.datocms-assets.com.invalid"),
+                    url + "?token=fixture",
+                    url.replace(".mp4", ".html")):
+            self.assertNotIn("[Watch video]", ft.extract_article_markdown(html.replace(url, bad), page)["markdown"])
+        self.assertNotIn("[Watch video]", ft.extract_article_markdown(html, "https://huggingface.co/blog/other/fixture")["markdown"])
+        self.assertNotIn("[Watch video]", ft.extract_article_markdown(html.replace('preload="metadata"', 'preload="auto"'), page)["markdown"])
+
+    def test_hf_model_repo_authored_video_source_static_reference(self):
+        page = "https://huggingface.co/blog/video_gen"
+        url = "https://huggingface.co/author/model/resolve/main/assets/example.mp4"
+        prose = '<p>' + 'The authors describe a documented example. ' * 12 + '</p>'
+        frame = f'<video autoplay loop muted playsinline><source src="{url}" type="video/mp4"></video>'
+        html = '<main><div class="blog-content copiable-code-container">' + prose + frame + '</div>' + frame + '</main>'
+        out = ft.extract_article_markdown(html, page)["markdown"]
+        self.assertEqual(out.count(f"[Watch video]({url})"), 1)
+        self.assertNotIn("<video", out)
+        for bad in (url.replace("huggingface.co", "huggingface.co.invalid"),
+                    url.replace("/assets/", "/api/"),
+                    url + "?token=fixture",
+                    url.replace("example.mp4", "example.bin")):
+            self.assertNotIn("[Watch video]", ft.extract_article_markdown(html.replace(url, bad), page)["markdown"])
+
+    def test_hf_author_themed_static_image_keeps_one_matching_variant(self):
+        page = "https://huggingface.co/blog/agent-evals-on-the-hub"
+        base = "https://huggingface.co/buckets/example/charts/resolve/diagram-"
+        light = f'<img class="block dark:hidden" src="{base}light.png" alt="Same public chart" width="100%">'
+        dark = f'<img class="hidden dark:block" src="{base}dark.png" alt="Same public chart" width="100%">'
+        prose = '<p>' + 'The authors document the benchmark procedure. ' * 15 + '</p>'
+        html = '<main><div class="blog-content copiable-code-container">' + prose + light + dark + '</div></main>'
+        out = ft.extract_article_markdown(html, page)["markdown"]
+        self.assertIn(base + "light.png", out)
+        self.assertNotIn(base + "dark.png", out)
+        # Two distinct captions or an unpaired image are not equivalent.
+        self.assertIn(base + "dark.png", ft.extract_article_markdown(
+            html.replace(dark, dark.replace("Same public chart", "Different chart")), page)["markdown"])
+        self.assertIn(base + "dark.png", ft.extract_article_markdown(html.replace(light, ""), page)["markdown"])
+        self.assertIn(base + "dark.png", ft.extract_article_markdown(html, "https://other.test/article")["markdown"])
 
     def test_hf_author_themed_media_preserves_one_original_variant(self):
         import fulltext as ft

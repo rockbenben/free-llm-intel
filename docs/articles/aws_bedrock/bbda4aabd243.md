@@ -1,15 +1,15 @@
 ---
 vendor: aws_bedrock
-title: Extending MCP support for Amazon Bedrock AgentCore Gateway
+title: 扩展 Amazon Bedrock AgentCore Gateway 的 MCP 支持
 original_title: Extending MCP support for Amazon Bedrock AgentCore Gateway
 url: https://aws.amazon.com/blogs/machine-learning/extending-mcp-support-for-amazon-bedrock-agentcore-gateway-2
 date: 2026-06-01
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 7d835c3c3c33
+body_sha: 6c42ad4fa08a
 ---
 
 # 扩展 Amazon Bedrock AgentCore Gateway 的 MCP 支持
@@ -137,3 +137,9 @@ AgentCore Identity 是整个流程的中央 token 代理。它提供安全的 to
 要开始使用，请查阅 [Amazon Bedrock AgentCore Gateway 文档](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html)，了解本文所涉各项功能的配置细节。实践示例请访问 [GitHub 示例仓库](https://github.com/awslabs/agentcore-samples/tree/main/01-tutorials)。如果你已经在 AgentCore Gateway 背后运行 MCP 服务器，可以增量采用这些能力，无需改动现有的 AgentCore Gateway 或目标配置。
 
 ## 关于作者
+
+- Anagh Agrawal
+- Eashan Kaushik
+- Ke Ma
+- Kyungna Kim
+- Tejas Dastane

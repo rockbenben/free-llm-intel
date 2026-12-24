@@ -5,32 +5,11 @@ original_title: Build a Robot Pick-and-Place Simulation with SimReady Assets
 url: https://huggingface.co/blog/nvidia/simready-assets-robot-pick-and-place
 date: 2026-11-13
 lang: en
-captured: 2026-11-14
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 2466aa1e7224
+body_sha: 9573d0edbef7
 ---
-
-# Build a Robot Pick-and-Place Simulation with SimReady Assets
-
-Enterprise + Article
-
-Published November 13, 2026
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 [![figure-01-pick-and-place-highlight](https://cdn-uploads.huggingface.co/production/uploads/6abfe9e7d7cf09a9b38ef308/NlngGWIKZEQ8kuWKZtoyM.gif)](https://cdn-uploads.huggingface.co/production/uploads/6abfe9e7d7cf09a9b38ef308/NlngGWIKZEQ8kuWKZtoyM.gif)
 
@@ -195,16 +174,3 @@ For inspiration, explore [Michael Wagner’s voice-controlled VR demo](https://l
 What will you build? Share your scene and results in the Hugging Face comments, including the assets and Isaac Sim version you used.
 
 Happy building!
-
-
-
-
-
-
-
-
-
-
-
-
-### Community

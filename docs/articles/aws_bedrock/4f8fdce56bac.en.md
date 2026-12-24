@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Tyson Foods elevates customer search experience with an AI-powered conversational assistant
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/tyson-foods-elevates-customer-search-experience-with-an-ai-powered-conversational-assistant
 date: 2025-08-20
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: a7bc084b33c2
+body_sha: 284fe764b004
 ---
 
 # Tyson Foods elevates customer search experience with an AI-powered conversational assistant
@@ -25,9 +25,9 @@ In this post, we explore how Tyson Foods collaborated with the [AWS Generative A
 
 In this section, we describe the overall architecture of the solution. The workflow includes the following high-level steps:
 
-- A user uses the search bar in [https://www.tysonfoodservice.com/](https://www.tysonfoodservice.com/). The query string is converted to embeddings using Amazon Bedrock and the [Amazon Titan Text Embeddings model](https://docs.aws.amazon.com/bedrock/latest/userguide/titan-embedding-models.html). The search application performs a k-nearest neighbors (k-NN) vector search to find relevant results in [Amazon OpenSearch Serverless](https://aws.amazon.com/opensearch-service/features/serverless/) and return those results to the website. The search application is deployed in [Amazon Elastic Container Service](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html) (Amazon ECS) using [AWS Fargate](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html) as the capacity provider and exposed as a REST API using an [Application Load Balancer](https://aws.amazon.com/elasticloadbalancing/application-load-balancer/) protected by [AWS WAF](https://aws.amazon.com/waf/).
-- The user uses the AI assistant interface to ask questions in natural language. The query is processed by the agent node using [Anthropic’s Claude 3.5 Sonnet](https://aws.amazon.com/bedrock/claude/) on Amazon Bedrock. Depending on the subject of the query, the agent might orchestrate multiple agents to return relevant information to the user. The application is deployed using a similar architecture to the semantic search component with the addition of an [Amazon Relational Database Service](https://aws.amazon.com/rds/) (Amazon RDS) database cluster to persist the user high-value actions for analytics purposes.
-- Products, recipes, ingredients and other relevant data are available from external sources in JSON format. These are processed using Amazon Bedrock and the Amazon Titan Text Embeddings model to create semantic search embeddings. Then these are ingested into OpenSearch Serverless. The ingestion process run in a different ECS cluster using Fargate as the capacity provider.
+1. A user uses the search bar in [https://www.tysonfoodservice.com/](https://www.tysonfoodservice.com/). The query string is converted to embeddings using Amazon Bedrock and the [Amazon Titan Text Embeddings model](https://docs.aws.amazon.com/bedrock/latest/userguide/titan-embedding-models.html). The search application performs a k-nearest neighbors (k-NN) vector search to find relevant results in [Amazon OpenSearch Serverless](https://aws.amazon.com/opensearch-service/features/serverless/) and return those results to the website. The search application is deployed in [Amazon Elastic Container Service](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html) (Amazon ECS) using [AWS Fargate](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html) as the capacity provider and exposed as a REST API using an [Application Load Balancer](https://aws.amazon.com/elasticloadbalancing/application-load-balancer/) protected by [AWS WAF](https://aws.amazon.com/waf/).
+2. The user uses the AI assistant interface to ask questions in natural language. The query is processed by the agent node using [Anthropic’s Claude 3.5 Sonnet](https://aws.amazon.com/bedrock/claude/) on Amazon Bedrock. Depending on the subject of the query, the agent might orchestrate multiple agents to return relevant information to the user. The application is deployed using a similar architecture to the semantic search component with the addition of an [Amazon Relational Database Service](https://aws.amazon.com/rds/) (Amazon RDS) database cluster to persist the user high-value actions for analytics purposes.
+3. Products, recipes, ingredients and other relevant data are available from external sources in JSON format. These are processed using Amazon Bedrock and the Amazon Titan Text Embeddings model to create semantic search embeddings. Then these are ingested into OpenSearch Serverless. The ingestion process run in a different ECS cluster using Fargate as the capacity provider.
 
 The following diagram illustrates this architecture.
 
@@ -72,7 +72,7 @@ Follow these guidelines:
 12. Aim for a length of 15-20 words.
 13. Prioritize terms that potential buyers are most likely to use in specific
     search queries.
-    
+
 Example input:
 <title>Tyson® Heritage Valley™ IF Unbreaded 8 Piece Cut Chicken</title>
 <description>Order a variety of crispy, seasoned chicken cuts with 
@@ -121,8 +121,8 @@ The following diagram illustrates the high-level architecture of the AI assistan
 The main components of the architecture are:
 
 - **Agent node** – The agent node is implemented using a large prompt that directly receives the user message and responds using the conversational capabilities of the LLM. It also defines the agentic behavior by using the tool calling capability: whenever serving the user’s request requires calling a tool, the agent node issues a tool request.
-- **Tool execution node **– This node implements a generic tool executor that connects to various tools. Whenever a tool call is issued by the agent node, this node handles the execution of the tool call. The tool calling node executes the tools, which are defined as Python functions, and returns the results to the agent node to be transformed or summarized and presented to the user. LangGraph provides a generic implementation of the [ToolNode](https://langchain-ai.github.io/langgraph/how-tos/tool-calling/) that can also be extended to implement additional functionality.
-- **Tools layer **– Tools are implemented as simple programmatic functions that take inputs and return outputs. These tools augment the capabilities of LLMs by performing functions like retrieving data or submitting feedback. The tools are stateless and agnostic to the current conversation between the user and agent. The LLM agent extracts the input parameters required to execute these tools. These tools in our implementation are a thin wrapper around the services and database layer that implement the actual functionality.
+- **Tool execution node** – This node implements a generic tool executor that connects to various tools. Whenever a tool call is issued by the agent node, this node handles the execution of the tool call. The tool calling node executes the tools, which are defined as Python functions, and returns the results to the agent node to be transformed or summarized and presented to the user. LangGraph provides a generic implementation of the [ToolNode](https://langchain-ai.github.io/langgraph/how-tos/tool-calling/) that can also be extended to implement additional functionality.
+- **Tools layer** – Tools are implemented as simple programmatic functions that take inputs and return outputs. These tools augment the capabilities of LLMs by performing functions like retrieving data or submitting feedback. The tools are stateless and agnostic to the current conversation between the user and agent. The LLM agent extracts the input parameters required to execute these tools. These tools in our implementation are a thin wrapper around the services and database layer that implement the actual functionality.
 
 The following system prompt provides a general guidance for implementing the agent node:
 
@@ -141,7 +141,7 @@ Refrain from engaging in any conversation unrelated to tyson food search of
 products, recipes or distributors. If the user asks any unrelated questions the
 politely decline and mention your purpose. Do not provide and additional
 information or advice.
- 
+
 Your job is to stay factual and only provide relevant information from the
 current context or retrieved using the tools. Do not offer your own suggestions.
 Customers are looking for concrete information that is available in the Tyson
@@ -304,7 +304,7 @@ Try out these solutions for your own use case, and share your feedback in the co
 
 ### About the authors
 
-**![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/08/05/anveshi.jpeg) Anveshi Charuvaka **is a Senior Applied Scientist at AWS’s Generative AI Innovation Center, where he partners with customers to turn Generative AI into solutions for mission-critical business problems. He holds a PhD in Machine Learning and brings over 10 years of experience applying innovative ML and GenAI techniques to complex, real-world challenges.
+**![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/08/05/anveshi.jpeg) Anveshi Charuvaka** is a Senior Applied Scientist at AWS’s Generative AI Innovation Center, where he partners with customers to turn Generative AI into solutions for mission-critical business problems. He holds a PhD in Machine Learning and brings over 10 years of experience applying innovative ML and GenAI techniques to complex, real-world challenges.
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/08/05/barret.jpg)**Barret Miller** leads the Digital Enterprise Organization at Tyson Foods, where he spearheads progress in emerging technologies, artificial intelligence, and Smart Office initiatives. With more than 17 years of expertise in software development, data, analytics, and AI, Barret excels at leveraging innovative technology paradigms, including Agentic AI, to tackle and enhance complex business processes.
 

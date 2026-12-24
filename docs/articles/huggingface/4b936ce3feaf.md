@@ -5,14 +5,12 @@ original_title: Open-sourcing Knowledge Distillation Code and Weights of SD-Smal
 url: https://huggingface.co/blog/sd_distillation
 date: 2023-08-01
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: f3b8aeb25cf1
+body_sha: 5bcc9297d4ed
 ---
-
-本文另有 [简体中文](https://huggingface.co/blog/zh/sd_distillation) 版本。
 
 ![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/distill_sd/Picture1.png)
 

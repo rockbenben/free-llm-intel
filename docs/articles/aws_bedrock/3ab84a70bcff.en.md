@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Scale visual production using Stability AI Image Services in Amazon Bedrock
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/scale-visual-production-using-stability-ai-image-services-in-amazon-bedrock
 date: 2025-09-18
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: d1223ee093e6
+body_sha: edfc6cbb71db
 ---
 
 # Scale visual production using Stability AI Image Services in Amazon Bedrock
@@ -111,14 +111,14 @@ To follow along, you must have the following prerequisites:
 
 Complete the following steps to create a [SageMaker AI notebook](https://aws.amazon.com/sagemaker/ai/notebooks/) instance, which can be used to run the sample notebook:
 
-- On the SageMaker AI console, in the navigation pane, under **Applications and IDEs**, choose **Notebooks**.
-- Choose **Create notebook instance**.
-- For **Notebook instance name**, enter a name for your notebook instance (for example, `ai-images-notebook-instance`).
-- For **Notebook Instance type**, choose **ml.t2.medium**.
-- For **Platform identifier**, choose **Amazon Linux 2**.
-- For **IAM role**, choose either an existing IAM role, which has the `AmazonSageMakerFullAccess` and `AmazonBedrockLimitedAccess` policies attached, or choose **Create a new role**.
-- Note the name of the IAM role that you chose.
-- Leave other settings as default and choose **Create notebook instance**.
+1. On the SageMaker AI console, in the navigation pane, under **Applications and IDEs**, choose **Notebooks**.
+2. Choose **Create notebook instance**.
+3. For **Notebook instance name**, enter a name for your notebook instance (for example, `ai-images-notebook-instance`).
+4. For **Notebook Instance type**, choose **ml.t2.medium**.
+5. For **Platform identifier**, choose **Amazon Linux 2**.
+6. For **IAM role**, choose either an existing IAM role, which has the `AmazonSageMakerFullAccess` and `AmazonBedrockLimitedAccess` policies attached, or choose **Create a new role**.
+7. Note the name of the IAM role that you chose.
+8. Leave other settings as default and choose **Create notebook instance**.
 
 After a few minutes, SageMaker AI creates a notebook instance, and its status changes from **Pending** to **InService**.
 
@@ -126,41 +126,43 @@ After a few minutes, SageMaker AI creates a notebook instance, and its status ch
 
 Complete the following steps to verify that the SageMaker AI execution role that you assigned to the notebook instance has the correct permissions:
 
-- On the IAM console, in the navigation pane, under **Access management**, choose **Roles**.
-- In the **Roles** search bar, enter the name of the SageMaker AI execution role that you used when creating the notebook instance.
-- Choose the IAM role.
-- Under **Permissions policies**, verify that the AWS managed policies `AmazonSageMakerFullAccess` and `AmazonBedrockLimitedAccess` are present.
-- (Optional) If either policy is missing, choose **Add permissions**, then choose **Attach policies** to attach the missing policy.  In the **Other permissions policies** search bar, enter the policy name. Select the policy, then chose **Add permissions**.
+1. On the IAM console, in the navigation pane, under **Access management**, choose **Roles**.
+2. In the **Roles** search bar, enter the name of the SageMaker AI execution role that you used when creating the notebook instance.
+3. Choose the IAM role.
+4. Under **Permissions policies**, verify that the AWS managed policies `AmazonSageMakerFullAccess` and `AmazonBedrockLimitedAccess` are present.
+5. (Optional) If either policy is missing, choose **Add permissions**, then choose **Attach policies** to attach the missing policy.
+    1. In the **Other permissions policies** search bar, enter the policy name.
+    2. Select the policy, then chose **Add permissions**.
 
 ## Run the notebook
 
 Complete the following steps to run the notebook:
 
-- On the SageMaker AI console, in the navigation pane, under **Applications and IDEs**, choose **Notebooks**.
-- Choose the newly created `ai-images-notebook-instance` notebook instance.
-- Wait for the notebook to be in **InService** status.
-- Choose the **Open JupyterLab** link to launch JupyterLab in a new browser tab.
-- On the **Git** menu, choose **Clone a Repository**.
-- Enter the URI `https://github.com/aws-samples/stabilityai-sample-notebooks.git` and select **Include submodules** and **Download the repository**.
-- Choose **Clone**.
-- On the **File** menu, choose **Open from path**.
-- Enter the following:
+1. On the SageMaker AI console, in the navigation pane, under **Applications and IDEs**, choose **Notebooks**.
+2. Choose the newly created `ai-images-notebook-instance` notebook instance.
+3. Wait for the notebook to be in **InService** status.
+4. Choose the **Open JupyterLab** link to launch JupyterLab in a new browser tab.
+5. On the **Git** menu, choose **Clone a Repository**.
+6. Enter the URI `https://github.com/aws-samples/stabilityai-sample-notebooks.git` and select **Include submodules** and **Download the repository**.
+7. Choose **Clone**.
+8. On the **File** menu, choose **Open from path**.
+9. Enter the following:
 `stabilityai-sample-notebooks/stability-ai-image-services/stability-ai-image-services-sample-notebook.ipynb`
-- Choose **Open**.
-- When prompted, choose the kernel `conda_python3`, then choose **Select**.
-- Run through each notebook cell to experience Stability AI Image Services in Amazon Bedrock.
+10. Choose **Open**.
+11. When prompted, choose the kernel `conda_python3`, then choose **Select**.
+12. Run through each notebook cell to experience Stability AI Image Services in Amazon Bedrock.
 
 ## Clean up
 
 To avoid ongoing charges, stop the `ai-images-notebook-instance` SageMaker AI notebook instance that you created in this walkthrough:
 
-- On the SageMaker AI console, in the navigation pane, under **Applications and IDEs**, choose **Notebooks**.
-- Choose the `ai-images-notebook-instance` SageMaker AI notebook instance that you created.
-- Choose **Actions**, then choose **Stop**.
+1. On the SageMaker AI console, in the navigation pane, under **Applications and IDEs**, choose **Notebooks**.
+2. Choose the `ai-images-notebook-instance` SageMaker AI notebook instance that you created.
+3. Choose **Actions**, then choose **Stop**.
 
 After a few minutes, the notebook instance transitions from **Stopping** to **Stopped** status.
 
-- Choose **Actions**, then **Delete**.
+4. Choose **Actions**, then **Delete**.
 
 After a few seconds, SageMaker AI deletes the notebook instance.
 

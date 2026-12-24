@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Control agent behaviors and cost beyond a single action: new capabilities in Amazon Bedrock AgentCore
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/control-agent-behaviors-and-cost-beyond-a-single-action-new-capabilities-in-amazon-bedrock-agentcore
 date: 2026-08-06
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: d00326c1d047
+body_sha: 389e9ecec875
 ---
 
 # Control agent behaviors and cost beyond a single action: new capabilities in Amazon Bedrock AgentCore
@@ -23,7 +23,7 @@ We built [Amazon Bedrock AgentCore](https://aws.amazon.com/bedrock/agentcore/) t
 
 AgentCore’s gateway is where that idea becomes concrete. The gateway is a fully managed, serverless entry point for AI traffic, routing requests to Model Context Protocol (MCP) servers, large language models (LLMs), agents, and knowledge bases. Because every call passes through it, the gateway is the natural place to apply limits that hold no matter how an agent behaves. Today we are advancing that work with new capabilities: temporal policies, powered by [Dogwood](https://github.com/dogwood-policy), a new open source policy language purpose-built for AI agents, and rate limiting in the gateway.
 
-![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/05/Screenshot-2026-08-05-at-6.32.14 PM.png)
+![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/05/Screenshot-2026-08-05-at-6.32.14%E2%80%AFPM.png)
 
 ## Boundaries on sequences of actions, not only individual ones with temporal policies
 
@@ -33,7 +33,7 @@ Temporal policies extend the policies in AgentCore to close that gap. Rather tha
 
 Temporal policies are enforced at the gateway layer, outside the agent’s own code. The agent does not see the policy logic and cannot reason around it, regardless of how it is prompted or whatever defects it carries. For security leaders being asked to approve autonomous systems, this is the distinction that matters. It is the difference between trusting an agent to behave and knowing the boundary holds over the course of its actions. Decisions are deterministic, deny by default, and logged with the full context behind them. A reviewer can see not only that a call was blocked but why.
 
-![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/05/Screenshot-2026-08-05-at-6.32.28 PM.png)
+![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/05/Screenshot-2026-08-05-at-6.32.28%E2%80%AFPM.png)
 
 Powering temporal policies is Dogwood, a new policy language purpose-built for AI agents. Built on the foundation of Cedar, Dogwood was designed to address a new dimension of agent control: evaluating whether a sequence of agent actions conforms to a policy as it unfolds. Dogwood embeds Cedar and adds temporal constructs for agent governance including rate limits, time windows, prerequisite steps, and escalation triggers. Dogwood is available as an open source specification and reference implementation under Apache 2.0. This gives customers full visibility into how their policies are evaluated and allows the broader ecosystem to build supporting tooling.
 
@@ -45,7 +45,7 @@ Available today, you can set those ceilings directly on AgentCore’s gateway. [
 
 Limits apply in per-second and per-minute windows, which is what contains the failure mode teams actually hit: an agent consuming at a rate nobody intended, discovered after the fact. Rate limits take effect once they are configured, with no changes to agent code. Capacity allocation becomes something platform teams configure rather than build. Different users, teams, tools, and models can carry different ceilings, without throttling logic written into any of them.
 
-![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/06/Screenshot-2026-08-06-at-11.41.58 AM.png)
+![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/06/Screenshot-2026-08-06-at-11.41.58%E2%80%AFAM.png)
 
 ## Where this is heading
 
@@ -56,3 +56,5 @@ Trust in an agent is not really a judgment about the model. It is a judgment abo
 Neither capability requires rearchitecting agents already in production, and you can adopt either on its own. To learn more, see the AgentCore [documentation](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html) and [pricing pages](https://aws.amazon.com/bedrock/agentcore/pricing/), and explore the [Dogwood reference implementation](https://github.com/dogwood-policy).
 
 ## About the author
+
+- Madhu Parthasarathy

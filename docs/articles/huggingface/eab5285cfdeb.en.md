@@ -5,37 +5,11 @@ original_title: Up to 3.2x Faster Inference with LFM2.5-DSpark
 url: https://huggingface.co/blog/LiquidAI/lfm25-dspark
 date: 2026-08-20
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: e458bab72430
+body_sha: c3ee1bf66638
 ---
-
-# Up to 3.2x Faster Inference with LFM2.5-DSpark
-
-Team
-
-Article
-
-					August 20, 2026
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 Today, we release **DSpark draft model checkpoints** for three models from our LFM2.5 family: LFM2.5-1.2B-Instruct, LFM2.5-2.6B, and LFM2.5-8B-A1B. These add a speculative decoding path that trades a minimal memory increase for a large decoding speedup without changing output quality:
 
@@ -168,17 +142,3 @@ Liquid AI, "LFM2.5-DSpark: Up to 3.2x Faster Inference from H100 to MacBook", Li
   note = {www.liquid.ai/blog/lfm2.5-dspark},
 }
 ```
-
-### Community
-
-
-
-
-
-
-
-
-
-## Models mentioned in this article 6
-
-## Papers mentioned in this article 3

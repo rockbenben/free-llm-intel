@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Reducing hallucinations in large language models with custom intervention using Amazon Bedrock Agents
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/reducing-hallucinations-in-large-language-models-with-custom-intervention-using-amazon-bedrock-agents
 date: 2024-11-26
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 73c5e8061399
+body_sha: 8c9f3e62fe83
 ---
 
 # Reducing hallucinations in large language models with custom intervention using Amazon Bedrock Agents
@@ -51,47 +51,52 @@ In addition to the dataset in the notebook, we ask the agent multiple questions,
 
 To run this solution in your AWS account, complete the following prerequisites:
 
-- Clone the [GitHub repository](https://github.com/aws-samples/responsible_ai_reduce_hallucinations_for_genai_apps) and follow the steps explained in the README.
-- Set up an [Amazon SageMaker](https://aws.amazon.com/sagemaker/) notebook on an ml.t3.medium [Amazon Elastic Compute Cloud (Amazon EC2)](https://aws.amazon.com/ec2)
-- Acquire access to models hosted on Amazon Bedrock. Choose **Manage model access** in the navigation pane of the Amazon Bedrock console and choose from the list of available options. We use [Anthropic’s Claude v3 (Sonnet)](https://www.anthropic.com/news/claude-3-family) on Amazon Bedrock and [Amazon Titan Embeddings](https://aws.amazon.com/bedrock/titan/) Text v2 on Amazon Bedrock for this post.
+1. Clone the [GitHub repository](https://github.com/aws-samples/responsible_ai_reduce_hallucinations_for_genai_apps) and follow the steps explained in the README.
+2. Set up an [Amazon SageMaker](https://aws.amazon.com/sagemaker/) notebook on an ml.t3.medium [Amazon Elastic Compute Cloud (Amazon EC2)](https://aws.amazon.com/ec2)
+3. Acquire access to models hosted on Amazon Bedrock. Choose **Manage model access** in the navigation pane of the Amazon Bedrock console and choose from the list of available options. We use [Anthropic’s Claude v3 (Sonnet)](https://www.anthropic.com/news/claude-3-family) on Amazon Bedrock and [Amazon Titan Embeddings](https://aws.amazon.com/bedrock/titan/) Text v2 on Amazon Bedrock for this post.
 
 ## Implement the solution
 
 The following illustrates the solution architecture:
 
+![Architecture diagram of custom hallucination detection and mitigation : The user's question is fed to a search engine (with optional LLM-based step to pre-process it to a good search query). The documents or snippets returned by the search engine, together with the user's question, are inserted into a prompt template - and an LLM generates a final answer based on the retrieved documents. The final answer can be evaluated against the reference answer from the dataset to get a custom hallucination score. Based on a pre-defined empirical threshold, a customer service agent is requested to join the conversation using SNS notification](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2024/11/24/ML-17639-Lab2-arch.png)
+
 Architecture Diagram for Custom Hallucination Detection and Mitigation
 
 The overall workflow involves the following steps:
 
-- Data ingestion involving raw PDFs stored in an [Amazon Simple Storage Service (Amazon S3)](https://aws.amazon.com/s3) bucket synced as a data source with [Amazon Bedrock Knowledge Bases](https://aws.amazon.com/bedrock/knowledge-bases/).
-- User asks questions relevant to the Amazon Bedrock User Guide, which are handled by an Amazon Bedrock agent that is set up to handle user queries.
+1. Data ingestion involving raw PDFs stored in an [Amazon Simple Storage Service (Amazon S3)](https://aws.amazon.com/s3) bucket synced as a data source with [Amazon Bedrock Knowledge Bases](https://aws.amazon.com/bedrock/knowledge-bases/).
+2. User asks questions relevant to the Amazon Bedrock User Guide, which are handled by an Amazon Bedrock agent that is set up to handle user queries.
 
 `User query: What models are supported by bedrock agents?`
 
-- The agent creates a plan and identifies the need to use a knowledge base. It then sends a request to the knowledge base, which retrieves relevant data from the underlying vector database. The agent retrieves an answer through RAG using the following steps:  The search query is directed to the vector database ([Amazon OpenSearch Serverless](https://aws.amazon.com/opensearch-service/features/serverless/)). Relevant answer chunks are retrieved. The knowledge base response is generated from the retrieved answer chunks and sent back to the agent.
+3. The agent creates a plan and identifies the need to use a knowledge base. It then sends a request to the knowledge base, which retrieves relevant data from the underlying vector database. The agent retrieves an answer through RAG using the following steps:
+    - The search query is directed to the vector database ([Amazon OpenSearch Serverless](https://aws.amazon.com/opensearch-service/features/serverless/)).
+    - Relevant answer chunks are retrieved.
+    - The knowledge base response is generated from the retrieved answer chunks and sent back to the agent.
 
 `Generated Answer: Amazon Bedrock supports foundation models from various providers including Anthropic (Claude models), AI21 Labs (Jamba models), Cohere (Command models), Meta (Llama models), Mistral AI`
 
-- The user query and knowledge base response are used together to invoke the correct action group.
-- The user question and knowledge base response are passed as inputs to a Lambda function that calculates a hallucination score.
+4. The user query and knowledge base response are used together to invoke the correct action group.
+5. The user question and knowledge base response are passed as inputs to a Lambda function that calculates a hallucination score.
 
 `The generated answer has some correct and some incorrect information as it picks up general Amazon Bedrock model support and not Amazon Bedrock Agents-specific model support. Therefore we have hallucination detected with a score of 0.4.`
 
-- An [SNS](https://aws.amazon.com/sns/) notification is sent if the answer score is lower than the custom threshold.
+6. An [SNS](https://aws.amazon.com/sns/) notification is sent if the answer score is lower than the custom threshold.
 
 `Because answer score is 0.4 < 0.9 (hallucination threshold), the SNS notification is triggered.`
 
-- If the answer score is higher than the custom threshold, the hallucination detector set up in Lambda responds with a final knowledge base response. Otherwise, it returns a pre-defined response asking the user to wait until a customer service agent joins the conversation shortly.
+7. If the answer score is higher than the custom threshold, the hallucination detector set up in Lambda responds with a final knowledge base response. Otherwise, it returns a pre-defined response asking the user to wait until a customer service agent joins the conversation shortly.
 
 `Customer service human agent queue is notified and the next available agent joins or emails back if it is an offline response mechanism.`
 
-- The final agent response is shown in the chatbot UI(User Interface).
+8. The final agent response is shown in the chatbot UI(User Interface).
 
 In the GitHub repository [notebook](https://github.com/aws-samples/responsible_ai_reduce_hallucinations_for_genai_apps/blob/main/other-examples/bedrock-agent-self-reflection/bedrock-agent-self-reflection.ipynb), we cover the following learning objectives:
 
-- Measure and detect hallucinations with an Agentic AI workflow which has the ability to notify humans-in-the-loop to remediate hallucinations, if detected.
-- Custom hallucination detector with pre-defined thresholds based on select evaluation metrics in RAGAS.
-- To remediate, we will send an SNS notification to the customer service queue and wait for a human to help us with the question.
+1. Measure and detect hallucinations with an Agentic AI workflow which has the ability to notify humans-in-the-loop to remediate hallucinations, if detected.
+2. Custom hallucination detector with pre-defined thresholds based on select evaluation metrics in RAGAS.
+3. To remediate, we will send an SNS notification to the customer service queue and wait for a human to help us with the question.
 
 ### Step 1: Setting up Amazon Bedrock Knowledge Bases with Amazon Bedrock Agents
 
@@ -157,16 +162,16 @@ To avoid incurring unnecessary costs, the implementation has the option to clean
 
 The order of resource cleanup is as follows:
 
-- Disable the action group.
-- Delete the action group.
-- Delete the alias.
-- Delete the agent.
-- Delete the Lambda function.
-- Empty the S3 bucket.
-- Delete the S3 bucket.
-- Delete [AWS Identity and Access Management (IAM)](https://aws.amazon.com/iam) roles and policies.
-- Delete the vector DB collection policies.
-- Delete the knowledge bases.
+1. Disable the action group.
+2. Delete the action group.
+3. Delete the alias.
+4. Delete the agent.
+5. Delete the Lambda function.
+6. Empty the S3 bucket.
+7. Delete the S3 bucket.
+8. Delete [AWS Identity and Access Management (IAM)](https://aws.amazon.com/iam) roles and policies.
+9. Delete the vector DB collection policies.
+10. Delete the knowledge bases.
 
 ## Key considerations
 

@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Build visibility for Codex on Amazon Bedrock with OpenTelemetry and Amazon CloudWatch
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/build-visibility-for-codex-on-amazon-bedrock-with-opentelemetry-and-amazon-cloudwatch
 date: 2026-08-06
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 2bf04ac57517
+body_sha: 303a55acfaef
 ---
 
 # Build visibility for Codex on Amazon Bedrock with OpenTelemetry and Amazon CloudWatch
@@ -38,6 +38,8 @@ The distinction in the last row is important. CloudWatch OTel metrics show usage
 ## Solution overview
 
 The architecture uses the same AWS identity for model access and telemetry publishing. A developer signs in through IAM Identity Center and runs Codex with Amazon Bedrock as the model provider. Codex sends metrics to a collector listening only on `127.0.0.1`. The collector adds identity and organizational attributes, batches the metrics, and signs requests to CloudWatch with temporary AWS credentials.
+
+![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/05/codex-telemetry-flow-black-white.png)
 
 Local Codex telemetry flow to Amazon CloudWatch through a local collector that publishes metrics with SigV4 authentication and stays out of the Amazon Bedrock inference path
 
@@ -153,3 +155,6 @@ Use the [Codex on AWS native access quickstart](https://github.com/openai-on-aws
 *This post describes an implementation pattern based on a public guidance repository. It does not imply publication or endorsement by AWS.*
 
 ## About the authors
+
+- Claudio Mazzoni
+- Sudeesh Sasidharan

@@ -1,15 +1,15 @@
 ---
 vendor: aws_bedrock
-title: Reducing hallucinations in large language models with custom intervention using Amazon Bedrock Agents
+title: 使用 Amazon Bedrock Agents 以自定义干预降低大语言模型的幻觉
 original_title: Reducing hallucinations in large language models with custom intervention using Amazon Bedrock Agents
 url: https://aws.amazon.com/blogs/machine-learning/reducing-hallucinations-in-large-language-models-with-custom-intervention-using-amazon-bedrock-agents
 date: 2024-11-26
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 3ccba3b2e9a4
+body_sha: 466c1a81533a
 ---
 
 # 使用 Amazon Bedrock Agents 以自定义干预降低大语言模型的幻觉
@@ -52,47 +52,52 @@ Amazon Bedrock 是一项完全托管的服务，通过单一 API 提供来自 AI
 
 要在你的 AWS 账户中运行此解决方案，请完成以下先决条件：
 
-- 克隆 [GitHub 仓库](https://github.com/aws-samples/responsible_ai_reduce_hallucinations_for_genai_apps)并按照 README 中的步骤操作。
-- 在 ml.t3.medium 的 [Amazon Elastic Compute Cloud（Amazon EC2）](https://aws.amazon.com/ec2) 上设置 [Amazon SageMaker](https://aws.amazon.com/sagemaker/) notebook
-- 获取对 Amazon Bedrock 上托管模型的访问权限。在 Amazon Bedrock 控制台的导航窗格中选择 **Manage model access**，然后从可用选项列表中选择。本文我们使用 Amazon Bedrock 上的 [Anthropic 的 Claude v3（Sonnet）](https://www.anthropic.com/news/claude-3-family) 以及 Amazon Bedrock 上的 [Amazon Titan Embeddings](https://aws.amazon.com/bedrock/titan/) Text v2。
+1. 克隆 [GitHub 仓库](https://github.com/aws-samples/responsible_ai_reduce_hallucinations_for_genai_apps)并按照 README 中的步骤操作。
+2. 在 ml.t3.medium 的 [Amazon Elastic Compute Cloud（Amazon EC2）](https://aws.amazon.com/ec2) 上设置 [Amazon SageMaker](https://aws.amazon.com/sagemaker/) notebook
+3. 获取对 Amazon Bedrock 上托管模型的访问权限。在 Amazon Bedrock 控制台的导航窗格中选择 **Manage model access**，然后从可用选项列表中选择。本文我们使用 Amazon Bedrock 上的 [Anthropic 的 Claude v3（Sonnet）](https://www.anthropic.com/news/claude-3-family) 以及 Amazon Bedrock 上的 [Amazon Titan Embeddings](https://aws.amazon.com/bedrock/titan/) Text v2。
 
 ## 实施解决方案
 
 下图展示了解决方案的架构：
 
+![自定义幻觉检测与缓解架构图：用户问题被送往搜索引擎（可选用 LLM 预处理为合适的搜索查询）。将搜索引擎返回的文档或片段与用户问题填入 prompt 模板，LLM 基于检索到的文档生成最终回答。将回答与数据集中的参考答案对比，可计算自定义幻觉分数。依据预先设定的经验阈值，通过 SNS 通知请求客服人员加入对话。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2024/11/24/ML-17639-Lab2-arch.png)
+
 自定义幻觉检测与缓解的架构图
 
 整体工作流包含以下步骤：
 
-- 数据摄取：把存储在 [Amazon Simple Storage Service（Amazon S3）](https://aws.amazon.com/s3) 存储桶中的原始 PDF 同步为 [Amazon Bedrock Knowledge Bases](https://aws.amazon.com/bedrock/knowledge-bases/) 的数据源。
-- 用户提出与 Amazon Bedrock 用户指南相关的问题，这些问题由设置为处理用户查询的 Amazon Bedrock agent 来处理。
+1. 数据摄取：把存储在 [Amazon Simple Storage Service（Amazon S3）](https://aws.amazon.com/s3) 存储桶中的原始 PDF 同步为 [Amazon Bedrock Knowledge Bases](https://aws.amazon.com/bedrock/knowledge-bases/) 的数据源。
+2. 用户提出与 Amazon Bedrock 用户指南相关的问题，这些问题由设置为处理用户查询的 Amazon Bedrock agent 来处理。
 
 `User query: What models are supported by bedrock agents?`
 
-- agent 制定计划，并识别出需要使用知识库。随后它向知识库发送请求，知识库从底层向量数据库中检索相关数据。agent 通过 RAG 按以下步骤获取答案：  搜索查询被发往向量数据库（[Amazon OpenSearch Serverless](https://aws.amazon.com/opensearch-service/features/serverless/)）。检索到相关的答案分块。知识库根据检索到的答案分块生成回答，并回传给 agent。
+3. agent 制定计划，并识别出需要使用知识库。随后它向知识库发送请求，知识库从底层向量数据库中检索相关数据。agent 通过 RAG 按以下步骤获取答案：
+    - 搜索查询被发往向量数据库（[Amazon OpenSearch Serverless](https://aws.amazon.com/opensearch-service/features/serverless/)）。
+    - 检索到相关的答案分块。
+    - 知识库根据检索到的答案分块生成回答，并回传给 agent。
 
 `Generated Answer: Amazon Bedrock supports foundation models from various providers including Anthropic (Claude models), AI21 Labs (Jamba models), Cohere (Command models), Meta (Llama models), Mistral AI`
 
-- 用户查询与知识库回答会一起用于调用正确的 action group。
-- 用户问题和知识库回答作为输入传入一个 Lambda 函数，由它计算幻觉评分。
+4. 用户查询与知识库回答会一起用于调用正确的 action group。
+5. 用户问题和知识库回答作为输入传入一个 Lambda 函数，由它计算幻觉评分。
 
 `The generated answer has some correct and some incorrect information as it picks up general Amazon Bedrock model support and not Amazon Bedrock Agents-specific model support. Therefore we have hallucination detected with a score of 0.4.`
 
-- 如果答案评分低于自定义阈值，就发送 [SNS](https://aws.amazon.com/sns/) 通知。
+6. 如果答案评分低于自定义阈值，就发送 [SNS](https://aws.amazon.com/sns/) 通知。
 
 `Because answer score is 0.4 < 0.9 (hallucination threshold), the SNS notification is triggered.`
 
-- 如果答案评分高于自定义阈值，集成在 Lambda 中的幻觉检测器会返回最终的知识库回答。否则，它返回一个预定义回答，请用户稍等片刻，客服人员很快就会加入对话。
+7. 如果答案评分高于自定义阈值，集成在 Lambda 中的幻觉检测器会返回最终的知识库回答。否则，它返回一个预定义回答，请用户稍等片刻，客服人员很快就会加入对话。
 
 `Customer service human agent queue is notified and the next available agent joins or emails back if it is an offline response mechanism.`
 
-- agent 的最终回答会显示在聊天机器人 UI（用户界面）中。
+8. agent 的最终回答会显示在聊天机器人 UI（用户界面）中。
 
 在 GitHub 仓库的 [notebook](https://github.com/aws-samples/responsible_ai_reduce_hallucinations_for_genai_apps/blob/main/other-examples/bedrock-agent-self-reflection/bedrock-agent-self-reflection.ipynb) 中，我们涵盖以下学习目标：
 
-- 使用 agentic AI 工作流衡量并检测幻觉，该工作流在检测到幻觉时能够通知 human-in-the-loop 进行补救。
-- 基于 RAGAS 中选定的评估指标、使用预定义阈值的自定义幻觉检测器。
-- 为实现补救，我们会向客服队列发送 SNS 通知，等待人工协助解答问题。
+1. 使用 agentic AI 工作流衡量并检测幻觉，该工作流在检测到幻觉时能够通知 human-in-the-loop 进行补救。
+2. 基于 RAGAS 中选定的评估指标、使用预定义阈值的自定义幻觉检测器。
+3. 为实现补救，我们会向客服队列发送 SNS 通知，等待人工协助解答问题。
 
 ### 步骤 1：使用 Amazon Bedrock Agents 设置 Amazon Bedrock Knowledge Bases
 
@@ -158,16 +163,16 @@ What is Amazon Bedrock?
 
 资源清理的顺序如下：
 
-- 禁用 action group。
-- 删除 action group。
-- 删除 alias。
-- 删除 agent。
-- 删除 Lambda 函数。
-- 清空 S3 存储桶。
-- 删除 S3 存储桶。
-- 删除 [AWS Identity and Access Management（IAM）](https://aws.amazon.com/iam) 角色和策略。
-- 删除向量数据库的 collection 策略。
-- 删除知识库。
+1. 禁用 action group。
+2. 删除 action group。
+3. 删除 alias。
+4. 删除 agent。
+5. 删除 Lambda 函数。
+6. 清空 S3 存储桶。
+7. 删除 S3 存储桶。
+8. 删除 [AWS Identity and Access Management（IAM）](https://aws.amazon.com/iam) 角色和策略。
+9. 删除向量数据库的 collection 策略。
+10. 删除知识库。
 
 ## 关键考量
 

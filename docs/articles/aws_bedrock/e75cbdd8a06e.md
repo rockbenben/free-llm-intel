@@ -1,15 +1,15 @@
 ---
 vendor: aws_bedrock
-title: Exploring accessible audio descriptions with Amazon Nova
+title: 探索使用 Amazon Nova 生成可访问的音频描述
 original_title: Exploring accessible audio descriptions with Amazon Nova
 url: https://aws.amazon.com/blogs/machine-learning/exploring-accessible-audio-descriptions-with-amazon-nova
 date: 2025-06-13
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 06919b768833
+body_sha: fd580fd18eee
 ---
 
 # 探索使用 Amazon Nova 生成可访问的音频描述
@@ -40,17 +40,22 @@ body_sha: 06919b768833
 
 架构图中展示的服务包括：
 
-- **Amazon S3** – [Amazon Simple Storage Service（Amazon S3）](https://aws.amazon.com/s3) 是一项对象存储服务，提供可扩展、持久且高可用的存储。在本例中，我们用 Amazon S3 存放视频文件（输入），以及方案生成的场景描述（文本文件）与音频描述（MP3 文件）输出。脚本首先从 S3 存储桶获取源视频。
-- **Amazon Rekognition** – Amazon Rekognition 是一项计算机视觉服务，可通过识别镜头边界、黑帧等技术与视觉要素来检测并提取视频片段，即*场景*。为让生成的视频描述更准确，你使用 Amazon Rekognition 先把源视频切分为更小的块，再传给 Amazon Nova。这些视频片段可存放在计算主机的临时目录中。
-- **Amazon Bedrock** – Amazon Bedrock 是一项托管服务，提供对大型预训练 AI 模型的访问，例如本方案中用于分析每个视频片段内容并生成详细场景描述的 Amazon Nova Pro 模型。你可以把这些文本描述存入一个文本文件（例如 `video_analysis.txt`）。
-- **Amazon Polly** – Amazon Polly 是一项文本转语音服务，用于把 Amazon Nova Pro 模型生成的文本描述转换为高质量音频，并以 MP3 文件的形式提供。
+1. **Amazon S3** – [Amazon Simple Storage Service（Amazon S3）](https://aws.amazon.com/s3) 是一项对象存储服务，提供可扩展、持久且高可用的存储。在本例中，我们用 Amazon S3 存放视频文件（输入），以及方案生成的场景描述（文本文件）与音频描述（MP3 文件）输出。脚本首先从 S3 存储桶获取源视频。
+2. **Amazon Rekognition** – Amazon Rekognition 是一项计算机视觉服务，可通过识别镜头边界、黑帧等技术与视觉要素来检测并提取视频片段，即*场景*。为让生成的视频描述更准确，你使用 Amazon Rekognition 先把源视频切分为更小的块，再传给 Amazon Nova。这些视频片段可存放在计算主机的临时目录中。
+3. **Amazon Bedrock** – Amazon Bedrock 是一项托管服务，提供对大型预训练 AI 模型的访问，例如本方案中用于分析每个视频片段内容并生成详细场景描述的 Amazon Nova Pro 模型。你可以把这些文本描述存入一个文本文件（例如 `video_analysis.txt`）。
+4. **Amazon Polly** – Amazon Polly 是一项文本转语音服务，用于把 Amazon Nova Pro 模型生成的文本描述转换为高质量音频，并以 MP3 文件的形式提供。
 
 ## 前置条件
 
 要跟着本文所述的方案动手实践，你需要准备好以下内容：
 
 - 一个视频文件。本文中我们使用一段公有领域视频 [This is Coffee](https://archive.org/details/ThisisCo1961)。
-- 一个可访问以下服务的 AWS 账户：  Amazon Rekognition Amazon Nova Pro Amazon S3 Amazon Polly 使用有效的凭证配置你的 [AWS Command Line Interface（AWS CLI）](https://aws.amazon.com/cli/) 或环境（可通过 `aws configure` 或环境变量）
+- 一个可访问以下服务的 AWS 账户：
+    - Amazon Rekognition
+    - Amazon Nova Pro
+    - Amazon S3
+    - Amazon Polly
+    - 使用有效的凭证配置你的 [AWS Command Line Interface（AWS CLI）](https://aws.amazon.com/cli/) 或环境（可通过 `aws configure` 或环境变量）
 - 编写脚本时，你需要使用所选语言的 [AWS Software Development Kit（AWS SDK）](https://aws.amazon.com/developer/tools/)。本文中我们假设你使用 [AWS SDK for Python](https://aws.amazon.com/sdk-for-python/)（Boto3）。关于 AWS SDK for Boto3 的更多信息，请参见 [Boto3 快速入门](https://d.docs.live.net/ffa2d987aac0fa7b/Documents/Steyer/AWS/AWS%20Data/Code%20style.docx)。
 
 你可以使用 AWS SDK 创建、配置与管理 AWS 服务。对于 Boto3，可在脚本顶部这样引入：`import boto3`
@@ -62,7 +67,7 @@ body_sha: 06919b768833
 
 该方案包含以下基本步骤，你可以把它当作基础结构，再根据自身用例定制或扩展。
 
-- 定义 AWS 环境的需求，包括确定使用 Amazon Nova Pro 模型来获得其视觉能力，以及确定你工作所在的 [AWS Region](https://docs.aws.amazon.com/glossary/latest/reference/glos-chap.html#region)。为获得最佳吞吐量，我们建议在配置 Amazon Bedrock 调用 Amazon Nova Pro 模型时使用[推理配置文件（inference profiles）](https://docs.aws.amazon.com/bedrock/latest/userguide/inference-profiles.html)。初始化一个 Amazon Rekognition 客户端，用于其分段能力。
+1. 定义 AWS 环境的需求，包括确定使用 Amazon Nova Pro 模型来获得其视觉能力，以及确定你工作所在的 [AWS Region](https://docs.aws.amazon.com/glossary/latest/reference/glos-chap.html#region)。为获得最佳吞吐量，我们建议在配置 Amazon Bedrock 调用 Amazon Nova Pro 模型时使用[推理配置文件（inference profiles）](https://docs.aws.amazon.com/bedrock/latest/userguide/inference-profiles.html)。初始化一个 Amazon Rekognition 客户端，用于其分段能力。
 
 ```
 CLASS VideoAnalyzer:
@@ -72,7 +77,9 @@ CLASS VideoAnalyzer:
  		Set chunk_delay to 20 Initialize AWS clients (Bedrock and Rekognition)
 ```
 
-- 定义一个用于检测视频中分段的函数。Amazon Rekognition 支持分段，这意味着用户可以选择检测并提取视频中的不同片段或场景。通过使用 [Amazon Rekognition Segment API](https://docs.aws.amazon.com/rekognition/latest/dg/segment-api.html)，你可以完成以下操作：  检测视频中的*技术信号*，例如黑帧、彩条、片头与片尾字幕以及制片厂标识。检测*镜头边界*，以确定视频中各个镜头的起点、终点与时长。
+2. 定义一个用于检测视频中分段的函数。Amazon Rekognition 支持分段，这意味着用户可以选择检测并提取视频中的不同片段或场景。通过使用 [Amazon Rekognition Segment API](https://docs.aws.amazon.com/rekognition/latest/dg/segment-api.html)，你可以完成以下操作：
+    1. 检测视频中的*技术信号*，例如黑帧、彩条、片头与片尾字幕以及制片厂标识。
+    2. 检测*镜头边界*，以确定视频中各个镜头的起点、终点与时长。
 
 该方案使用 Amazon Rekognition 把视频划分为多个片段，并对每个片段执行基于 Amazon Nova Pro 的推理。最后，你可以把各个片段的推理输出拼接起来，得到整段视频的完整音频描述。
 
@@ -102,11 +109,15 @@ FUNCTION extract_scene(video_path, start_time, end_time):
 
 在上图中可以看到两个场景：左侧是某个场景的截图，右侧紧随其后的就是下一个场景。借助 Amazon Rekognition 的分段 API，你可以识别出场景已经变化——屏幕上显示的内容不同了——因此需要生成新的场景描述。
 
-- 创建分段任务，并：  把你要为其生成音频描述的视频文件上传到 Amazon S3。用该视频启动任务。
+3. 创建分段任务，并：
+    - 把你要为其生成音频描述的视频文件上传到 Amazon S3。
+    - 用该视频启动任务。
 
 设置 `SegmentType=[‘SHOT’]` 可识别场景的起点、终点与时长。此外，[MinSegmentConfidence](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/rekognition/client/start_segment_detection.html) 设定 Amazon Rekognition 返回检测到的片段所需的最低置信度，0 为最低置信度，100 为最高。
 
-- 使用 `analyze_chunk` 函数。该函数定义了音频描述方案的主体逻辑。关于 `analyze_chunk`，有几点需要注意：  在本例中，我们把一个视频场景发给 Amazon Nova Pro，使用 prompt `Describe what is happening in this video in detail` 分析其内容。如果你要在自己的用例中尝试这一流程，可以试着定制这个 prompt。根据我们的 prompt，Amazon Nova Pro 随后返回了该视频场景的文本描述。对于场景众多的更长视频，你可能会遇到限流。这可以通过实现重试机制来解决。关于 Amazon Bedrock 的限流与配额细节，请参阅 [Amazon Bedrock 的配额](https://docs.aws.amazon.com/bedrock/latest/userguide/quotas.html)。
+4. 使用 `analyze_chunk` 函数。该函数定义了音频描述方案的主体逻辑。关于 `analyze_chunk`，有几点需要注意：
+    - 在本例中，我们把一个视频场景发给 Amazon Nova Pro，使用 prompt `Describe what is happening in this video in detail` 分析其内容。如果你要在自己的用例中尝试这一流程，可以试着定制这个 prompt。根据我们的 prompt，Amazon Nova Pro 随后返回了该视频场景的文本描述。
+    - 对于场景众多的更长视频，你可能会遇到限流。这可以通过实现重试机制来解决。关于 Amazon Bedrock 的限流与配额细节，请参阅 [Amazon Bedrock 的配额](https://docs.aws.amazon.com/bedrock/latest/userguide/quotas.html)。
 
 ```
 FUNCTION analyze_chunk(chunk_path): 
@@ -129,8 +140,13 @@ FUNCTION analyze_chunk(chunk_path):
 
 实际上，原始场景就这样被转换为内容丰富的描述性文本。借助这些文本，你可以生成整段视频逐场景的完整走查，并发送给 Amazon Polly 转为音频。
 
-- 使用下面的代码来编排整个流程：  借助 Amazon Rekognition 启动各片段检测。每个片段都经过这样的流程处理：  提取。使用 Amazon Nova Pro 分析。把分析结果汇总到 `video_analysis.txt` 文件。
-- `analyze_video` 函数把各个组件整合起来，产出一个文本文件，其中包含带时间戳的、逐场景的视频内容完整分析。
+5. 使用下面的代码来编排整个流程：
+    1. 借助 Amazon Rekognition 启动各片段检测。
+    2. 每个片段都经过这样的流程处理：
+        1.   提取。
+        2. 使用 Amazon Nova Pro 分析。
+        3. 把分析结果汇总到 `video_analysis.txt` 文件。
+6. `analyze_video` 函数把各个组件整合起来，产出一个文本文件，其中包含带时间戳的、逐场景的视频内容完整分析。
 
 ```
 FUNCTION analyze_video(video_path, bucket): 
@@ -161,8 +177,12 @@ Segment 126.059-133.566 seconds:
 
 ![详细的视频分析文本文件，按时间顺序展示 12 个带时间戳的片段，描述从起床、种植咖啡到冲泡咖啡的一日历程。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/06/02/image-4.png)
 
-- 确认该文本文件对视频的受众与用途而言准确且合适。修正所发现的问题有几种做法。例如，Amazon Nova 生成的每段场景描述可能以“In this video…”这类说法开头。你应当删除这段文字，因为它会降低最终音频描述的质量。可以用以下方式之一完成：  手动编辑文本文件。以编程方式在输出中查找并删除这类文字。通过 prompt engineering 在请求中要求 Amazon Bedrock 以结构化格式仅返回场景描述、不附加任何评论，从而避免生成开场白文字。在对 Amazon Bedrock 执行推理时定义并使用工具。这可以是一种更全面的技术，用来定义你希望 Amazon Bedrock 返回的输出格式。用工具塑造模型输出，称为 function calling。更多信息，请参阅 [使用工具完成 Amazon Bedrock 模型响应](https://docs.aws.amazon.com/bedrock/latest/userguide/tool-use.html)。
-- 把文本文件的内容发送给 Amazon Polly。Amazon Polly 为文本文件配上语音，从而完成音频描述方案的工作流。
+7. 确认该文本文件对视频的受众与用途而言准确且合适。修正所发现的问题有几种做法。例如，Amazon Nova 生成的每段场景描述可能以“In this video…”这类说法开头。你应当删除这段文字，因为它会降低最终音频描述的质量。可以用以下方式之一完成：
+    - 手动编辑文本文件。
+    - 以编程方式在输出中查找并删除这类文字。
+    - 通过 prompt engineering 在请求中要求 Amazon Bedrock 以结构化格式仅返回场景描述、不附加任何评论，从而避免生成开场白文字。
+    - 在对 Amazon Bedrock 执行推理时定义并使用工具。这可以是一种更全面的技术，用来定义你希望 Amazon Bedrock 返回的输出格式。用工具塑造模型输出，称为 function calling。更多信息，请参阅 [使用工具完成 Amazon Bedrock 模型响应](https://docs.aws.amazon.com/bedrock/latest/userguide/tool-use.html)。
+8. 把文本文件的内容发送给 Amazon Polly。Amazon Polly 为文本文件配上语音，从而完成音频描述方案的工作流。
 
 ```
 FUNCTION generate_audio(text_file, output_audio_file):

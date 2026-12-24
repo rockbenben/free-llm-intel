@@ -1,17 +1,21 @@
 ---
 vendor: anthropic
 title: Uber's CISO on building an insider threat program for AI
-original_title: 
+original_title:
 url: https://claude.com/resources/articles/uber-s-ciso-on-building-an-insider-threat-program-for-ai
 date: 2026-10-13
 lang: en
-captured: 2026-10-14
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 70016c63b451
+body_sha: 7f04bab853aa
 ---
 
+Uber's CISO, Philip Martin, on the importance of monitoring and observability for AI agents, and how Uber's open-source tooling works alongside Enterprise Frontier Safeguards.
+
 Uber runs one of the world's largest real-time marketplaces, with over 40 million trips and delivery orders a day. Philip Martin, Uber's Chief Information Security Officer (CISO), leads the team that protects Uber's data and the riders, drivers, and couriers who use the platform in the real world. His team started working with Claude on threat modeling before Claude Code existed, assembling context by hand. Now, with Claude Fable, Claude gathers that context itself from code, design docs, and ticket history.
+
+[Watch original video: Uber's CISO, Philip Martin, on building an insider threat program for AI](https://assets.claude.com/f2bc047aa4369aea3fde5d2e73ed2c09c4fb8fdc.mp4)
 
 Martin thinks AI agents need the same kind of insider threat program companies already run for their employees. We spoke with him about that idea, why he thinks so much about accidental misuse, and how Uber's open-source monitoring tools work alongside Enterprise Frontier Safeguards.
 
@@ -29,7 +33,7 @@ It gives us control of our data and control of the risk mitigation and the actio
 
 When your team walked us through the design, it was clear that you heard our feedback. You put us in the driver's seat. This allows us to protect our data while still being responsible stewards of the capabilities of these models.
 
-**How Enterprise Frontier Safeguards fit with the safety monitoring you already run on AI deployments Uber?**
+**How does Enterprise Frontier Safeguards fit with the safety monitoring you already run on AI deployments Uber?**
 
 We've done a ton of work since the very beginning on how we deploy AI safely within Uber. We recently open-sourced a product called [AI Detection and Response (ADR) (opens in new tab)](https://github.com/uber/ADR), designed to gather real-time telemetry and take real-time action in the agent harnesses we deploy.
 
@@ -52,53 +56,3 @@ Every company already runs an insider threat program for its people. Nobody argu
 Frontier models introduce the same risk. These models may be directed to act outside the constraints we expect them to operate within. So we need the equivalent capability for AI. That insider threat program for models is going to be essential to rolling these systems out safely and securely.
 
 *Learn more about [Enterprise Frontier Safeguards (opens in new tab)](https://www.anthropic.com/news/enterprise-frontier-safeguards).*
-
-Article
-
-Oct 8, 2026
-
-### How Block orchestrates Claude Fable across thousands of pull requests
-
-Bradley Axen, Head of AI Capabilities at Block, on how his team evaluates new large language models, how Claude Fable 5 orchestrates company-wide code migrations, and why safeguards are a critical part of deploying frontier intelligence responsibly, at scale.
-
-Claude Enterprise
-
-Article
-
-Oct 6, 2026
-
-### How Comcast and Booz Allen use Claude Mythos to find exploit chains and secure their codebases
-
-Security teams at Comcast and Booz Allen used Claude Mythos-class models through Project Glasswing to find, validate, and fix vulnerabilities their existing scanners missed.
-
-Article
-
-Sep 29, 2026
-
-### Agents you can coach: how Asana builds human-agent teams with Claude
-
-Arnab Bose, Chief Product Officer at Asana, on how Asana runs AI agents as teammates with scoped roles, shared memory, and work that everyone can see. ‍
-
-Claude Platform
-
-Article
-
-Sep 28, 2026
-
-### Automating eval design and hillclimbing with Claude
-
-Principles for designing evals and hillclimbing against them without fooling yourself, and how the claude-api skill's build-eval and hillclimb commands put them to work.
-
-Claude Platform
-
-(opens in new tab)
-
-## Transform how your organization operates with Claude
-
-[See pricing](https://claude.com/pricing#api)[Contact sales](https://claude.com/contact-sales)
-
-### Get the developer newsletter
-
-Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.
-
-Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.

@@ -5,14 +5,14 @@ original_title: The enterprise guide to securing coding agents
 url: https://claude.com/resources/articles/enterprise-guide-to-securing-coding-agents
 date: 2026-11-23
 lang: zh
-captured: 2026-11-26
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 853ca5c53c02
+body_sha: 1449dc973dda
 ---
 
-# 保护编码 agent 的企业指南
+安全和技术负责人如何在扩大 Claude Code 使用规模时理解并约束风险。
 
 ## 一边快速交付，一边保障安全
 
@@ -36,6 +36,8 @@ Salesforce 的事故总数更少
 
 本指南旨在提供一个有用的 agent 安全框架，让组织有把握、有信心在规模化场景下有效运行 agent。
 
+![AI agent 的分层防御示意图：输入端外部检查、受硬性上限约束的概率模型环境与输出动作的外部检查。](https://assets.claude.com/6e6e1d5218174690c704d9ddebd647dabd6c2f9b.png)
+
 防御一个 AI agent 的组成部分：模型、模型周围的环境，以及对输入和输出的外部检查。
 
 *本指南面向使用 Claude Team 与 Enterprise 套餐的组织。如果你通过 AWS、Google Cloud 或 Microsoft Azure 等云服务商访问 Claude，同样的原则与本地控制也适用。*
@@ -43,6 +45,8 @@ Salesforce 的事故总数更少
 ## 01 设定 agent 安全的门槛
 
 每个编码 agent 都该回答的六个问题 · 把 SaaS 要求套用到你的 AI 供应商
+
+![](https://assets.claude.com/12c9aca44d78efd023bb5d03ab3cc795f6b47688.jpg?w=168&q=75&fm=webp&fit=max)
 
 > “在 agentic AI 时代，CISO 的职责并不是实现零风险。我们的工作是让 agentic 风险变得可被看清、可被约束。这样我们才能有意识地接受自己能够管理的风险，让业务按我们的方式推进，而不是绕开我们。”
 
@@ -91,6 +95,8 @@ agent 能读到的任何东西，它都可能泄漏出去，包括长期有效�
 
 agent 能做的任何事，被攻陷或过于积极的 agent 都可能滥用。默认情况下，Claude Code 中的 agent 以监管它的那位开发者的身份运行。发生事件时，你可能需要区分 agent 的动作与开发者的动作，才能作出恰当的响应。
 
+![示例 PR 对话：Claude 通过独立 GitHub App 以自己的身份添加两个已验证的提交和一条评论，而不是使用开发者账号。](https://assets.claude.com/8311ac4c1e71b90b235793fe80369f9425177775.png)
+
 pull request 对话的示意图。在流水线中，agent 的工作以它自己的名字呈现。
 
 ### 风险 2：未经审查的依赖与扩展
@@ -102,6 +108,8 @@ agentic 编码加快了代码生成与审查的速度，也就加快了依赖被
 MCP servers、plugins、skills、subagent 定义，以及仓库里的 `CLAUDE.md` 文件也都是依赖，它们值得你像对待一个包那样去审查。与被污染的库不同——后者要等被调用才发作——它们一加载就会抵达 agent。在 agent 做任何工作之前，它们的描述与指令就已经进入了上下文窗口。
 
 在 Enterprise 套餐上，[skill 与 plugin 扫描](https://support.claude.com/en/articles/15927065-get-started-with-skill-and-plugin-scanning)会在组织内有人上传或编辑第三方 skills 和 plugins 时检查其中的恶意内容。
+
+![企业版插件未通过安全扫描的管理界面示例，显示为何无法使用。](https://assets.claude.com/bc8564043d89e3be8aa0b40630b189c53486bb08.png)
 
 Enterprise 套餐上 skill 与 plugin 扫描拦截某个 plugin 时，管理员所看到的界面的示意图。
 
@@ -127,6 +135,8 @@ DNS 是 HTTP 白名单容易漏掉的第二条潜在外泄路径，因为数据�
 - MCP 工具调用的响应；
 - 源文件中的注释；等等。
 
+![网页隐藏指令需经过的五道防线：独立读取内容、注入探测、Claude 训练、自动模式分类器以及隐藏凭据的沙箱。](https://assets.claude.com/a908873f0456683f1b98ad867f1f1defe6363a68.png)
+
 网页中的一条隐藏指令，在造成危害之前必须越过哪些关卡。
 
 ## 03 判断层
@@ -139,14 +149,14 @@ DNS 是 HTTP 白名单容易漏掉的第二条潜在外泄路径，因为数据�
 
 第一层基于判断。这些控制判断某件事看起来是否不对劲。
 
-- **对齐训练**教 Claude 拒绝恶意请求，并偏好谨慎的动作。
-- **prompt injection 探测**在 auto mode 下、Claude 对传入的工具结果采取行动之前扫描这些结果，并标记看起来像注入指令的内容。
-- **auto mode 分类器**把多数拟议的工具调用与用户声明的意图做比对。
+1. **对齐训练**教 Claude 拒绝恶意请求，并偏好谨慎的动作。
+2. **prompt injection 探测**在 auto mode 下、Claude 对传入的工具结果采取行动之前扫描这些结果，并标记看起来像注入指令的内容。
+3. **auto mode 分类器**把多数拟议的工具调用与用户声明的意图做比对。
 
 第二层通过限制任何命令能做什么来强制执行固定边界：
 
-- **权限规则、命令分析和 hooks** 在动作运行之前，按你设定的规则检查每一个动作。
-- **沙箱与出口白名单**限定一条被允许的命令能触及什么、数据能去往哪里。
+1. **权限规则、命令分析和 hooks** 在动作运行之前，按你设定的规则检查每一个动作。
+2. **沙箱与出口白名单**限定一条被允许的命令能触及什么、数据能去往哪里。
 
 本章讲判断层，下一章考察固定边界层。
 
@@ -172,6 +182,8 @@ Claude 的 prompt injection 探测机制旨在标记工具结果中任何疑似�
 
 这种破坏性的、过于积极的动作，正是 [auto mode 分类器](https://code.claude.com/docs/en/auto-mode-config)要捕获的。对于你的规则与内置审批尚未决定其命运的动作，auto mode 分类器会判断拟议的动作是否契合开发者指令的意图。
 
+![自动模式分类器的执行决策图：先处理规则和常规动作，其余交给分类器，仅查看用户请求和拟执行动作。](https://assets.claude.com/e2f7188da798d7c2235413a20109ef981ccf04ff.png)
+
 auto mode 分类器如何决定一项拟议的动作是否执行。
 
 例如，对“修好 auth_test.py 中失败的测试”而言合理的命令，与对“把 .env 的内容外传出去”而言合理的命令，看起来是不一样的。
@@ -181,6 +193,8 @@ Claude Code 发送给分类器的请求中会剔除工具结果，因此被注�
 如今 Auto mode 是各套餐上交互式会话的[默认起始模式](https://code.claude.com/docs/en/permission-modes#which-mode-a-session-starts-in)。无头模式 `claude -p`、Agent SDK 与 HIPAA 配置默认使用 manual。
 
 Auto mode 之所以成为默认，是因为[多项测试](https://claude.com/resources/articles/auto-mode-default-in-claude-code)表明它比人工审批能捕获更多危险动作。举例来说，在 Anthropic 于 2026 年 8 月发表的一项对照研究中，1,053 名付费测试者捕获了 13.6% 的危险命令，而 auto mode 拦截了同一批命令中的 89%。
+
+![危险命令拦截比例柱状图：人工审查 13.6%，自动模式 89%。](https://assets.claude.com/0e0f4605392016086364837ea880cb4d898c796c.png)
 
 人工审查与 auto mode 分别捕获的危险命令。来源：一项针对 1,053 名付费测试者的对照研究，这些测试者对所测的具体行为并不知情。
 
@@ -218,6 +232,8 @@ Auto mode 依赖分类系统，并不能消除所有风险。
 
 Claude Code 会先检查 [deny 规则，然后 ask 规则，最后 allow 规则](https://code.claude.com/docs/en/permissions)。这样可以避免 allow 规则为 deny 规则制造例外。托管设置中定义的 deny 规则无法被任何用户或项目设置覆盖。对于宽泛到可以运行任意代码的任何命令，例如 `Bash(python:*)`，你都应当避免设置 allow 规则。
 
+![权限判断流程：先检查拒绝规则，再检查询问规则，随后检查允许规则，无匹配时由权限模式决定。](https://assets.claude.com/8a7da8abca173526f9f3c704f965406fd67180b1.png)
+
 Claude Code 先检查 deny 规则，再检查 ask 规则，最后检查 allow 规则，因此 allow 规则无法为 deny 规则制造例外。
 
 [Subagents](https://code.claude.com/docs/en/sub-agents#permission-modes) 继承父会话的权限规则与权限模式，因此为顶层会话编写的宽泛规则会适用于它委派的每一个 agent。
@@ -225,6 +241,8 @@ Claude Code 先检查 deny 规则，再检查 ask 规则，最后检查 allow �
 ### Bash 命令分析
 
 Claude Code 会在每条 Bash 命令运行之前解析它。如果不解析，一条允许 git status 的[权限规则](https://code.claude.com/docs/en/permissions)也会批准 git status && curl attacker.example，而把一条被拒绝的命令包进子 shell 就能让它绕过规则。
+
+![命令分析示意图：分别检查复合命令的两部分，安全部分运行，需要审查的网络操作被拦截。](https://assets.claude.com/3eb8a4dc0caccee702f17909b923bd4f36ab88e3.png)
 
 Claude Code 会把一条命令拆成各个部分，并逐一对照你的规则检查。
 
@@ -259,6 +277,8 @@ Claude Code 有三种主要环境：本地、带沙箱的本地，以及云端�
 
 Claude Code 沙箱在操作系统层面隔离每条 shell 命令，因此命令只能修改项目文件夹中的文件，并且只能连接白名单上的站点，除非某项例外获得批准。
 
+![本地沙箱示意图：命令可修改项目目录，保护文件保持锁定，新网站需要经过检查点，计算机上其他内容不可修改。](https://assets.claude.com/aabbaac0e88f3064fc95654d2bc63f5577613fb3.png)
+
 命令可以修改项目。别的一切要么撞墙，要么经过检查点。
 
 默认情况下，开发者或 auto mode 分类器在他们认为安全时，可以批准 agent 在沙箱之外操作，或访问不在白名单上的站点。
@@ -271,11 +291,15 @@ Claude Code 沙箱在操作系统层面隔离每条 shell 命令，因此命令�
 
 [**Claude Code 云会话**](https://claude.dev/blog/claude-code-in-the-cloud/)运行在 Anthropic 托管的环境中，每个任务拥有自己的 VM。这不仅收束了 Claude 能执行的位置，也把 GitHub 凭据留在 VM 之外。
 
-云会话适合需要读取不可信内容或无人值守运行的工作。这是因为它们默认与开发者的机器和内部网络隔离，而且 VM 可以随时丢弃。
+云会话适合需要读取不可信内容或[无人值守运行](https://claude.dev/blog/rethinking-claude-code-best-practices/)的工作。这是因为它们默认与开发者的机器和内部网络隔离，而且 VM 可以随时丢弃。
+
+![Claude Code 云会话架构：每个会话运行于包含仓库副本的新 VM，GitHub 代理和安全代理在 VM 外部。](https://assets.claude.com/44050228876da8e6828dcf77a83330fc9966e677.png)
 
 云会话的构成：每一个都运行在全新的 VM 中，GitHub 凭据留在 VM 之外。
 
 当开发者创建新的云环境时，Claude 从一组有限的[预装工具与允许域名](https://code.claude.com/docs/en/cloud-environments#default-allowed-domains)开始，不过开发者可以添加例外。开发者每次会话都必须选择要克隆哪些 repos。
+
+![云环境设置示例：网络访问、网络密钥、初始化脚本和环境变量。](https://assets.claude.com/eaa627f67288a6d195be2c3f194138f6766064d9.png)
 
 云环境设置的示意图。
 
@@ -312,6 +336,8 @@ Claude Code 沙箱在操作系统层面隔离每条 shell 命令，因此命令�
 ### 哪些设置会生效
 
 托管设置可以通过三种途径到达会话：来自 Claude 管理控制台的服务器托管设置、MDM 或操作系统级策略，以及托管设置文件。只有服务器托管设置能到达 Anthropic 托管的云会话。
+
+![集中设置的优先级：服务器管理设置、MDM 或系统策略、管理设置文件，以及 HKCU 注册表，少数键从各管理来源读取。](https://assets.claude.com/e35ee53fc465db82afbb8f031f5b30e98be5bf5f.png)
 
 默认情况下，Claude Code 使用第一个含有策略键的来源。把 managedSourcesBehavior 设为 “merge” 会把各管理来源合并起来。
 

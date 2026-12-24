@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: How LendingTree built a multi-agent mortgage assistant on Amazon Bedrock
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/how-lendingtree-built-a-multi-agent-mortgage-assistant-on-amazon-bedrock
 date: 2026-08-05
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: e28e801db95b
+body_sha: f134c3ea9585
 ---
 
 # How LendingTree built a multi-agent mortgage assistant on Amazon Bedrock
@@ -32,6 +32,8 @@ To address these challenges, LendingTree deployed three independent AI agents: a
 LendingTree chose Amazon Bedrock for its multi-model flexibility and inherited AWS governance controls, which their compliance team required. The solution was deployed on Amazon ECS instead of [Amazon Bedrock AgentCore](https://aws.amazon.com/bedrock/agentcore/) because it was already in production when AgentCore reached general availability. AgentCore is a platform to build, connect, and optimize agents at scale, with any framework or model.
 
 The following figure shows the high-level architecture.
+
+![Multi-agent architecture: chat interface, Amazon Bedrock Guardrails, a Supervisor agent routing to Education and Matching workers, and shared services](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/07/31/ML-21123-1.png)
 
 LendingTree multi-agent architecture for mortgage guidance
 
@@ -130,3 +132,7 @@ To get started with multi-agent systems on AWS, explore the [Amazon Bedrock docu
 - [AgentCore samples on GitHub](https://github.com/awslabs/agentcore-samples) — Explore sample multi-agent architectures and patterns.
 
 ## About the authors
+
+- Eric Hanson
+- Ramesh Eega
+- Bhanusree Vadlamudi

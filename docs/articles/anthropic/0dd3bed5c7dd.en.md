@@ -1,14 +1,14 @@
 ---
 vendor: anthropic
 title: Introducing Claude Opus 5.5
-original_title: 
+original_title:
 url: https://www.anthropic.com/claude-opus-5-5
 date: 2026-09-22
 lang: en
-captured: 2026-10-08
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: c05b897a0bc9
+body_sha: cd2993fe351f
 ---
 
 # Claude Opus 5.5
@@ -41,36 +41,27 @@ On our benchmarks, Claude Opus 5.5 leads in agentic coding, computer use, and kn
 
 |  | Opus 5.5 | Fable 5.1 | Opus 5 | GPT-6 Astra | GPT-5.6 Sol |
 | --- | --- | --- | --- | --- | --- |
-| Agentic codingTerminal-Bench 4.0¹ |  |  |  |  |  |
-| Agentic codingTerminal-Bench 4.0¹ | 66.4% | 55.8% | 52.3% | 57.9% | 37.3% |
-| Agentic codingFrontierCode v1.1 (Main) |  |  |  |  |  |
-| Agentic codingFrontierCode v1.1 (Main) | 54.4% | 50.3% | 48.0% | 53.3% | 47.5% |
-| Agentic codingCursorBench 4.0 |  |  |  |  |  |
-| Agentic codingCursorBench 4.0 | 57.8% | 51.8% | 46.6% | — | 41.7% |
-| Knowledge workGDPval-AA v2.1 |  |  |  |  |  |
-| Knowledge workGDPval-AA v2.1 | 1846 | 1735 | 1708 | 1542 | 1588 |
-| Business workflowsAutomationBench² |  |  |  |  |  |
-| Business workflowsAutomationBench² | 40.0% | 31.4% | 26.9% | 41.4% | 28.8% |
-| Multidisciplinary reasoningHumanity's Last Exam |  |  |  |  |  |
-| Multidisciplinary reasoningHumanity's Last Exam | 67.7%with tools | 65.6%with tools | 63.6%with tools | 57.2%with tools | — |
-| Agentic scientific researchTerminal-Bench-Science 0.1³ |  |  |  |  |  |
-| Agentic scientific researchTerminal-Bench-Science 0.1³ | 58.7% | 52.6% | 29.0% | 64.6% | 22.4% |
-| Computer useOSWorld 2.1 |  |  |  |  |  |
-| Computer useOSWorld 2.1 | 81.8%partial | 80.7%partial | 74.0%partial | — | — |
-| Visual chart recognitionChartography |  |  |  |  |  |
-| Visual chart recognitionChartography | 89.0%with tools | 88.4%with tools | 83.4%with tools | — | — |
+| Agentic coding — Terminal-Bench 4.0¹ | 66.4% | 55.8% | 52.3% | 57.9% | 37.3% |
+| Agentic coding — FrontierCode v1.1 (Main) | 54.4% | 50.3% | 48.0% | 53.3% | 47.5% |
+| Agentic coding — CursorBench 4.0 | 57.8% | 51.8% | 46.6% | — | 41.7% |
+| Knowledge work — GDPval-AA v2.1 | 1846 | 1735 | 1708 | 1542 | 1588 |
+| Business workflows — AutomationBench² | 40.0% | 31.4% | 26.9% | 41.4% | 28.8% |
+| Multidisciplinary reasoning — Humanity's Last Exam | 67.7% (with tools) | 65.6% (with tools) | 63.6% (with tools) | 57.2% (with tools) | — |
+| Agentic scientific research — Terminal-Bench-Science 0.1³ | 58.7% | 52.6% | 29.0% | 64.6% | 22.4% |
+| Computer use — OSWorld 2.1 | 81.8% (partial) | 80.7% (partial) | 74.0% (partial) | — | — |
+| Visual chart recognition — Chartography | 89.0% (with tools) | 88.4% (with tools) | 83.4% (with tools) | — | — |
 
 Unless otherwise noted, all Claude Opus 5.5 results use adaptive thinking at max effort. Terminal-Bench 4.0 results are reported for Claude Opus 5.5 at xhigh effort and GPT-6 Astra at high effort, as reported by OpenAI; these represent each model’s highest score. Claude Opus 5.5 was evaluated with its production safeguards enabled. When they intervened, cybersecurity tasks were completed by Claude Opus 4.8, and biology and frontier LLM development tasks were completed by Claude Opus 5. This likely reduces Claude Opus 5.5’s performance on these benchmarks.
 
-1** Terminal-Bench 4.0:** The standard error is ±2.6 pts for Claude Opus 5.5 and ±1.6–2 pts for the other Claude models. The public leaderboard (5 trials/task, Claude Code harness) reports Claude Opus 5 at 51.8%; our setup reproduces it at 52.3%, within noise. GPT-6 Astra and GPT-5.6 Sol figures are as reported by OpenAI.
+1 **Terminal-Bench 4.0:** The standard error is ±2.6 pts for Claude Opus 5.5 and ±1.6–2 pts for the other Claude models. The public leaderboard (5 trials/task, Claude Code harness) reports Claude Opus 5 at 51.8%; our setup reproduces it at 52.3%, within noise. GPT-6 Astra and GPT-5.6 Sol figures are as reported by OpenAI.
 
-2** AutomationBench:** AutomationBench results were run and reported by Zapier. These runs were performed without fallback models, so safeguard interventions were considered failures—this resulted in a lower score than Claude Opus 5.5 would achieve in practice. Claude Opus 5.5 results come from Zapier’s own evaluation during early access. Results for Opus 5, GPT-5.6 Sol, and GPT-6 Astra come from Zapier’s public leaderboard.
+2 **AutomationBench:** AutomationBench results were run and reported by Zapier. These runs were performed without fallback models, so safeguard interventions were considered failures—this resulted in a lower score than Claude Opus 5.5 would achieve in practice. Claude Opus 5.5 results come from Zapier’s own evaluation during early access. Results for Opus 5, GPT-5.6 Sol, and GPT-6 Astra come from Zapier’s public leaderboard.
 
-3** Terminal-Bench-Science 0.1:** The standard error is ±3.5–5 pts per model. The public leaderboard (3 trials/task, Claude Code harness) reports Claude Opus 5 at 30.0%; our setup reproduces it at 29.0%, within noise. The GPT-6 Astra figure is as reported by OpenAI.
+3 **Terminal-Bench-Science 0.1:** The standard error is ±3.5–5 pts per model. The public leaderboard (3 trials/task, Claude Code harness) reports Claude Opus 5 at 30.0%; our setup reproduces it at 29.0%, within noise. The GPT-6 Astra figure is as reported by OpenAI.
 
 Where Opus 5.5’s advantage is very clear is efficiency. It costs less per token than Opus 5 and uses fewer tokens per task, which nets out to a 40% drop in costs.
 
-Pricing
+## Pricing
 
 | Prices per 1M tokens | **Claude Opus 5.5** | Claude Opus 5 |
 | --- | --- | --- |
@@ -87,143 +78,162 @@ Opus 5.5 is particularly good at long and sprawling jobs like codebase-wide migr
 
 Opus 5.5 delivers frontier results on agentic coding at a fraction of the cost. At its default effort level on FrontierCode, it beats GPT-6 Astra at roughly 20% of the cost per task. On Terminal Bench 4.0, it matches Astra for about 40% of the cost, while on CursorBench it beats GPT-5.6 Sol by 11 points for about a third of the cost.
 
-Agentic terminal coding
+Terminal-Bench 4.0 — Accuracy vs Cost
 
-Agentic coding: FrontierCode
-
-Agentic coding: CursorBench
-
-Terminal-Bench 4.0
-
-Accuracy vs Cost
+| Model | Effort | Cost per attempt (USD, log scale) | Score (%) |
+| --- | --- | --- | --- |
+| Opus 5.5 | Low | 1.29 | 38.5 |
+| Opus 5.5 | Med | 2.94 | 57.6 |
+| Opus 5.5 | High | 3.88 | 64.2 |
+| Opus 5.5 | Xhigh | 7.35 | 66.4 |
+| Opus 5.5 | Max | 11.24 | 64.8 |
+| Fable 5.1 | Low | 5.7 | 40.2 |
+| Fable 5.1 | Med | 7.8 | 43.4 |
+| Fable 5.1 | High | 10.5 | 49.4 |
+| Fable 5.1 | Xhigh | 15.8 | 51.3 |
+| Fable 5.1 | Max | 19.5 | 55.8 |
+| Opus 5 | Low | 4.25 | 28.5 |
+| Opus 5 | Med | 7 | 41.2 |
+| Opus 5 | High | 10.64 | 47 |
+| Opus 5 | Xhigh | 13.48 | 50.6 |
+| Opus 5 | Max | 15.83 | 52.3 |
+| GPT-5.6 Sol | Low | 1.46 | 7.9 |
+| GPT-5.6 Sol | Med | 2.69 | 20.9 |
+| GPT-5.6 Sol | High | 4.12 | 26.1 |
+| GPT-5.6 Sol | Xhigh | 5.39 | 28.5 |
+| GPT-5.6 Sol | Max | 7.89 | 37.3 |
+| GPT-6 Astra | Low | 4.95 | 49.7 |
+| GPT-6 Astra | Med | 6.15 | 53.9 |
+| GPT-6 Astra | High | 7.21 | 57.9 |
+| GPT-6 Astra | Xhigh | 7.48 | 57.6 |
+| GPT-6 Astra | Max | 10.35 | 56.7 |
 
 Terminal-Bench 4.0 measures how well a model can complete complex, multi-step professional tasks within a command line interface. Opus 5.5 at default effort beats Opus 5 at max effort for about a fifth of the cost. It matches GPT-6 Astra at about 40% of the cost.
 
-FrontierCode v1.1, main set
+FrontierCode v1.1, main set — Accuracy vs Cost
 
-Accuracy vs Cost
+| Model | Effort | Cost per task (USD, log scale) | Score (%) |
+| --- | --- | --- | --- |
+| Opus 5.5 | Low | 0.4036 | 47.3 |
+| Opus 5.5 | Med | 0.8016 | 54.64 |
+| Opus 5.5 | High | 1.0896 | 53.99 |
+| Opus 5.5 | Xhigh | 2.2545 | 51.42 |
+| Opus 5.5 | Max | 6.191 | 54.43 |
+| Fable 5.1 | Low | 2.4665 | 52.8 |
+| Fable 5.1 | Med | 3.2845 | 50.91 |
+| Fable 5.1 | High | 5.2741 | 50.34 |
+| Fable 5.1 | Xhigh | 9.2739 | 48.73 |
+| Fable 5.1 | Max | 12.8218 | 50.28 |
+| Opus 5 | Low | 2.6415 | 41.95 |
+| Opus 5 | Med | 4.6066 | 53.38 |
+| Opus 5 | High | 7.615 | 47.99 |
+| Opus 5 | Xhigh | 8.9885 | 43.65 |
+| Opus 5 | Max | 12.2814 | 48.04 |
+| GPT-5.6 Sol | Low | 1.7476 | 35.44 |
+| GPT-5.6 Sol | Med | 2.4986 | 39.93 |
+| GPT-5.6 Sol | High | 3.2488 | 45.06 |
+| GPT-5.6 Sol | Xhigh | 3.8806 | 46.84 |
+| GPT-5.6 Sol | Max | 4.8477 | 47.49 |
+| GPT-6 Astra | Low | 1.5927 | 45.27 |
+| GPT-6 Astra | Med | 2.2845 | 48.83 |
+| GPT-6 Astra | High | 2.847 | 50.94 |
+| GPT-6 Astra | Xhigh | 3.0961 | 50.62 |
+| GPT-6 Astra | Max | 4.3632 | 53.26 |
 
 FrontierCode measures whether an agent’s code changes would be merged. At default effort (medium), Opus 5.5 scores 54.6%, higher than all other models, beating GPT-6 Astra’s top score (53.3%) for about a fifth of the cost per task.
 
-CursorBench 4.0
+CursorBench 4.0 — Accuracy vs Cost
 
-Accuracy vs Cost
+| Model | Effort | Cost per task (USD, log scale) | Score (%) |
+| --- | --- | --- | --- |
+| Opus 5.5 | Low | 1.18 | 43.7 |
+| Opus 5.5 | Med | 2.9 | 52.5 |
+| Opus 5.5 | High | 3.97 | 56 |
+| Opus 5.5 | Xhigh | 6.99 | 56 |
+| Opus 5.5 | Max | 13.43 | 57.8 |
+| Fable 5.1 | Low | 5.44 | 45.1 |
+| Fable 5.1 | Med | 7.05 | 46.8 |
+| Fable 5.1 | High | 9.08 | 49.2 |
+| Fable 5.1 | Xhigh | 13.01 | 51.6 |
+| Fable 5.1 | Max | 17.28 | 51.8 |
+| Opus 5 | Low | 4.87 | 40.7 |
+| Opus 5 | Med | 6.94 | 43.3 |
+| Opus 5 | High | 9 | 44.7 |
+| Opus 5 | Xhigh | 11.43 | 46.1 |
+| Opus 5 | Max | 11.95 | 46.6 |
+| GPT-5.6 Sol | Low | 0.87 | 24.6 |
+| GPT-5.6 Sol | Med | 1.77 | 31.1 |
+| GPT-5.6 Sol | High | 2.85 | 35.7 |
+| GPT-5.6 Sol | Xhigh | 4.4 | 37.7 |
+| GPT-5.6 Sol | Max | 8.23 | 41.7 |
 
 CursorBench evaluates coding agents on ambiguous, multi-file tasks taken from real Cursor sessions. At default effort (medium), Opus 5.5 scores 52.5%, compared to 51.8% for Fable 5.1 (max) and 46.6% for Opus 5 (max). It beats GPT-5.6 Sol’s top score (41.7%) by 11 points for about a third of the cost per task.
 
 Our early testers reported similar efficiency and intelligence gains:
 
-GitHub
+![GitHub logo](https://assets.claude.com/a8b374be6b1bb1e4331861b6ef4ffb4f860e266b.svg)
 
-Clio
+> Developers want agents that can take on real software work and finish it. In our testing across GitHub Copilot CLI and VS Code, Claude Opus 5.5 used among the fewest tokens and steps we measured. In VS Code, it solved more terminal tasks than Opus 5 in less than half the steps. More than making individual tasks more efficient, it’s making developers’ bigger projects more achievable.
 
-Lovable
+Mario Rodriguez
 
-Quantium
+Chief Product Officer
 
-Spotify
+![Clio logo](https://assets.claude.com/12ecf588d09968c84981c40cd6895477d91989f4.svg)
 
-Optiver
+> I handed Claude Opus 5.5 a large engineering task across six of our repositories and let it run overnight, unattended. It stayed on task for over 18 hours defining how our services talk to each other and working out how each one should apply that. Compared with Opus 5, it hit milestones faster and required minimal reworking. Its code comments were short and useful instead of long and prose-heavy. I’m struggling to find anything negative to say.
 
-Column
+Sean Heintz
 
-Kiro
+Staff Software Developer
 
-Quote
+![Lovable logo](https://assets.claude.com/0eb54af78f471540004bbb43ae3a68b8a26e9930.svg)
 
-> “Developers want agents that can take on real software work and finish it. In our testing across GitHub Copilot CLI and VS Code, Claude Opus 5.5 used among the fewest tokens and steps we measured. In VS Code, it solved more terminal tasks than Opus 5 in less than half the steps. More than making individual tasks more efficient, it’s making developers’ bigger projects more achievable.”
+> For Lovable builders, Opus 5.5 means faster builds with the same quality, whether you’re starting from scratch or working on a live app. It gathers context once, makes fewer and more complete edits, and doesn’t get stuck retrying, finishing in a third to half fewer steps and using significantly fewer tokens along the way.
 
-Company
+Fabian Hedin
 
-GitHub
+CTO and Co-founder
 
-Author
+![Quantium logo](https://assets.claude.com/33ae094e8d36c81bf217a9f081d99c7fb7d6a470.svg)
 
-Mario Rodriguez, Chief Product Officer
+> We tested Claude Opus 5.5 across Chat, Cowork, and Claude Code, the full range of how our teams work. A complex coding task that previously took 38 prompts over four days came in at 11 prompts over three hours, with more production-ready outputs and less rework. For our teams solving complex problems at pace, that means less time iterating and more time interrogating: testing assumptions, pressure-testing outputs, and landing on the best solution for our clients.
 
-Quote
+Harley Barnes
 
-> “I handed Claude Opus 5.5 a large engineering task across six of our repositories and let it run overnight, unattended. It stayed on task for over 18 hours defining how our services talk to each other and working out how each one should apply that. Compared with Opus 5, it hit milestones faster and required minimal reworking. Its code comments were short and useful instead of long and prose-heavy. I’m struggling to find anything negative to say.”
+Executive Manager, AI Technology
 
-Company
+![Spotify logo](https://assets.claude.com/9fd8d9399f5c7b843ed9cbcc6b7a2d49fe644ae1.svg)
 
-Clio
+> With Claude Opus 5.5, we’ve seen a clear improvement in token efficiency across our internal evaluations, as we’ve been able to complete the same tasks both cheaper and faster.
 
-Author
+Aleksandar Mitic
 
-Sean Heintz, Staff Software Developer
+Senior Engineer
 
-Quote
+![Optiver logo](https://assets.claude.com/401c56af62453c479761a77e921764b8462a65dd.svg)
 
-> “For Lovable builders, Opus 5.5 means faster builds with the same quality, whether you’re starting from scratch or working on a live app. It gathers context once, makes fewer and more complete edits, and doesn’t get stuck retrying, finishing in a third to half fewer steps and using significantly fewer tokens along the way.”
+> We test models on real engineering and trading-desk work. On our agentic coding tasks, Claude Opus 5.5 matched Opus 5’s quality in about half the turns, time and output tokens, cutting the cost of that workload by 40 to 50%. It posted the highest score we’ve recorded on one desk’s trading-support suite, passing tasks earlier Claude models had failed, and topped all eight models on our analysis task.
 
-Company
+Noyan Tokgozoglu
 
-Lovable
+Global Head of AI Engineering
 
-Author
+![Column logo](https://assets.claude.com/73134e8d36a2929c0fdd2a909786efa342a9c5a9.svg)
 
-Fabian Hedin, CTO and Co-founder
+> Claude Opus 5.5 delegates to subagents far more effectively and checks its own work in creative ways. Self-verification loops feel easier to set up. It found savings opportunities in our cloud bill that previous models had missed, and in code review it caught a bug by checking external docs for a third-party integration we’d modeled wrong several commits earlier.
 
-Quote
+Mitch Fierro
 
-> “We tested Claude Opus 5.5 across Chat, Cowork, and Claude Code, the full range of how our teams work. A complex coding task that previously took 38 prompts over four days came in at 11 prompts over three hours, with more production-ready outputs and less rework. For our teams solving complex problems at pace, that means less time iterating and more time interrogating: testing assumptions, pressure-testing outputs, and landing on the best solution for our clients.”
+Engineering
 
-Company
+![Kiro logo](https://assets.claude.com/cf26da5576795b6c0092c0d5be29335befcb2111.svg)
 
-Quantium
+> Every call an agent makes is time and cost a developer feels. On a public benchmark of real command-line tasks, Claude Opus 5.5 solved more than Opus 5 while making about 40% fewer calls and using half the tokens. For developers building with Kiro, that means faster, more affordable agent sessions for routine tasks and complex challenges alike. Opus 5.5 will soon be available in Kiro.
 
-Author
+Deepak Singh
 
-Harley Barnes, Executive Manager, AI Technology
-
-Quote
-
-> “With Claude Opus 5.5, we’ve seen a clear improvement in token efficiency across our internal evaluations, as we’ve been able to complete the same tasks both cheaper and faster.”
-
-Company
-
-Spotify
-
-Author
-
-Aleksandar Mitic, Senior Engineer
-
-Quote
-
-> “We test models on real engineering and trading-desk work. On our agentic coding tasks, Claude Opus 5.5 matched Opus 5’s quality in about half the turns, time and output tokens, cutting the cost of that workload by 40 to 50%. It posted the highest score we’ve recorded on one desk’s trading-support suite, passing tasks earlier Claude models had failed, and topped all eight models on our analysis task.”
-
-Company
-
-Optiver
-
-Author
-
-Noyan Tokgozoglu, Global Head of AI Engineering
-
-Quote
-
-> “Claude Opus 5.5 delegates to subagents far more effectively and checks its own work in creative ways. Self-verification loops feel easier to set up. It found savings opportunities in our cloud bill that previous models had missed, and in code review it caught a bug by checking external docs for a third-party integration we’d modeled wrong several commits earlier.”
-
-Company
-
-Column
-
-Author
-
-Mitch Fierro, Engineering
-
-Quote
-
-> “Every call an agent makes is time and cost a developer feels. On a public benchmark of real command-line tasks, Claude Opus 5.5 solved more than Opus 5 while making about 40% fewer calls and using half the tokens. For developers building with Kiro, that means faster, more affordable agent sessions for routine tasks and complex challenges alike. Opus 5.5 will soon be available in Kiro.”
-
-Company
-
-Kiro
-
-Author
-
-Deepak Singh, VP of Agentic AI
+VP of Agentic AI
 
 ## The most secure coding agent
 
@@ -241,27 +251,84 @@ In another test, we tasked both Opus 5.5 and Opus 5 with analyzing a proposed me
 
 On knowledge work evaluations, Opus 5.5 outperforms other models while also using fewer tokens. On GDPval-AA v2.1, a test of real-world work across 44 occupations, Opus 5.5 scores 1846 Elo, ahead of Fable 5.1 and Opus 5. At default effort (medium), Opus 5.5 beats GPT-6 Astra at max effort for about a fifth of the cost per task. It likewise outperformed other models on benchmarks measuring business workflows and large-scale data collection.
 
-GDPval-AA v2.1
+GDPval-AA v2.1 — Elo vs Cost
 
-AutomationBench
-
-WANDR
-
-GDPval-AA v2.1
-
-Elo vs Cost
+| Model | Effort | Estimated cost per task (USD, log scale) | Elo |
+| --- | --- | --- | --- |
+| Opus 5.5 | Low | 0.2137 | 1224 |
+| Opus 5.5 | Med | 0.8563 | 1576 |
+| Opus 5.5 | High | 1.5424 | 1692 |
+| Opus 5.5 | Xhigh | 4.2104 | 1820 |
+| Opus 5.5 | Max | 8.9154 | 1846 |
+| Fable 5.1 | Low | 1.4147 | 1450 |
+| Fable 5.1 | Med | 2.1682 | 1536 |
+| Fable 5.1 | High | 3.4287 | 1617 |
+| Fable 5.1 | Xhigh | 7.0862 | 1721 |
+| Fable 5.1 | Max | 9.5863 | 1735 |
+| Opus 5 | Low | 0.5817 | 1294 |
+| Opus 5 | Med | 1.3639 | 1476 |
+| Opus 5 | High | 3.0266 | 1581 |
+| Opus 5 | Xhigh | 4.962 | 1676 |
+| Opus 5 | Max | 6.7647 | 1708 |
+| GPT-5.6 Sol | Low | 0.2677 | 1289 |
+| GPT-5.6 Sol | Med | 0.5954 | 1403 |
+| GPT-5.6 Sol | High | 1.106 | 1480 |
+| GPT-5.6 Sol | Xhigh | 1.7042 | 1548 |
+| GPT-5.6 Sol | Max | 2.8099 | 1588 |
+| GPT-6 Astra | Low | 0.8545 | 1366 |
+| GPT-6 Astra | Med | 1.8223 | 1468 |
+| GPT-6 Astra | High | 2.4321 | 1485 |
+| GPT-6 Astra | Xhigh | 3.038 | 1516 |
+| GPT-6 Astra | Max | 4.5293 | 1542 |
 
 Artificial Analysis’s GDPval-AA v2.1 evaluates agents on real-world professional work across 44 occupations. At max effort, Opus 5.5 scores 1846 Elo, where Fable 5.1 scores 1735 and Opus 5 scores 1708. At default effort (medium), Opus 5.5 beats GPT-6 Astra at max effort for about a fifth of the cost per task.
 
-AutomationBench
+AutomationBench — Accuracy vs Cost
 
-Accuracy vs Cost
+| Model | Effort | Cost per task (USD, log scale) | Pass rate (%) |
+| --- | --- | --- | --- |
+| Opus 5.5 | Low | 0.5 | 23.3 |
+| Opus 5.5 | Med | 0.64 | 28.6 |
+| Opus 5.5 | High | 0.7 | 32 |
+| Opus 5.5 | Xhigh | 0.86 | 34.4 |
+| Opus 5.5 | Max | 1.37 | 40 |
+| Opus 5 | Low | 0.75 | 20.4 |
+| Opus 5 | Med | 0.89 | 23.9 |
+| Opus 5 | High | 1.03 | 20.6 |
+| Opus 5 | Xhigh | 1.15 | 25.3 |
+| Opus 5 | Max | 1.27 | 26.9 |
+| GPT-5.6 Sol | Low | 0.42 | 11.7 |
+| GPT-5.6 Sol | Med | 0.57 | 19.6 |
+| GPT-5.6 Sol | High | 0.64 | 24.8 |
+| GPT-5.6 Sol | Xhigh | 0.74 | 26.3 |
+| GPT-5.6 Sol | Max | 0.91 | 28.8 |
+| GPT-6 Astra | Low | 1.08 | 30.3 |
+| GPT-6 Astra | Med | 1.28 | 34.1 |
+| GPT-6 Astra | High | 1.45 | 37.1 |
+| GPT-6 Astra | Xhigh | 1.53 | 39 |
+| GPT-6 Astra | Max | 1.77 | 41.4 |
 
 AutomationBench, built by Zapier, tests whether an agent can carry out real business workflows across many connected apps. Opus 5.5 outscores Opus 5 and GPT-5.6 Sol at every effort level.
 
-WANDR
+WANDR — Accuracy vs Cost
 
-Accuracy vs Cost
+| Model | Effort | Cost per attempt (USD, log scale) | Score (%) |
+| --- | --- | --- | --- |
+| Opus 5.5 | Low | 1.2 | 31.2 |
+| Opus 5.5 | Med | 11.2 | 62.8 |
+| Opus 5.5 | High | 16.88 | 67.3 |
+| Opus 5.5 | Xhigh | 29.06 | 71.3 |
+| Opus 5.5 | Max | 37.92 | 72.3 |
+| Fable 5.1 | Low | 23.25 | 63.3 |
+| Fable 5.1 | Med | 27.41 | 64.5 |
+| Fable 5.1 | High | 33.62 | 66.7 |
+| Fable 5.1 | Xhigh | 42.81 | 67.7 |
+| Fable 5.1 | Max | 49.02 | 68.7 |
+| Opus 5 | Low | 10.65 | 50.5 |
+| Opus 5 | Med | 23.97 | 58.1 |
+| Opus 5 | High | 43.49 | 64.6 |
+| Opus 5 | Xhigh | 53.84 | 67 |
+| Opus 5 | Max | 61.62 | 67.2 |
 
 Perplexity’s WANDR benchmark measures agents on large data collection tasks. Opus 5.5 outperforms Fable 5.1 and Opus 5 at a lower cost per task4.
 
@@ -269,117 +336,69 @@ Perplexity’s WANDR benchmark measures agents on large data collection tasks. O
 
 Our customers have reported similar results. Here’s what they told us about working with the model:
 
-Deloitte Consulting LLP
+![Deloitte Consulting LLP logo](https://assets.claude.com/a3e9d3ff277e8dcfc1e0961f83dfe49c729c656d.svg)
 
-Rogo
+> Even at its lowest effort setting, Claude Opus 5.5 caught 72% of known bugs in our code reviews to Opus 5’s 56% at high effort, with fewer false alarms and a fraction of the output. On US consulting analysis, low thinking effort matched its higher thinking settings on half the output and passed our quality checks. When more lower thinking efforts are deployed in production, that’s client-ready work delivered efficiently.
 
-LexisNexis Legal & Professional
+Carl Bennett
 
-Walleye Capital
+CIO
 
-Hex
+![Rogo logo](https://assets.claude.com/66a80d1b3afbd910e5065510a5acc304645ac015.svg)
 
-Thomson Reuters Labs
+> Financial firms need outputs that are consistently correct. At its lowest effort setting, Claude Opus 5.5 beat Opus 5 at high effort on our BigFinance Bench with about 60% fewer output tokens. Its answers are shorter and better structured, and its slides come out denser, more in line with industry standards.
 
-Hebbia
+Strib Walker
 
-Viktor
+Head of Product
 
-Quote
+![LexisNexis Legal & Professional logo](https://assets.claude.com/1806fe841ac0204ff25520a3481826122bb3a79b.svg)
 
-> “Even at its lowest effort setting, Claude Opus 5.5 caught 72% of known bugs in our code reviews to Opus 5’s 56% at high effort, with fewer false alarms and a fraction of the output. On US consulting analysis, low thinking effort matched its higher thinking settings on half the output and passed our quality checks. When more lower thinking efforts are deployed in production, that’s client-ready work delivered efficiently.”
+> Evaluating new models is central to the multi-model approach behind the LexisNexis Legal Intelligence Engine. In our initial evaluations, Claude Opus 5.5 identified highly relevant citations consistently, demonstrated strength with statutes, and structured its answers around the central legal frameworks and key issues. These are the kinds of capabilities we look for to help our customers accomplish more with Lexis+ with Protégé.
 
-Company
+Min Chen
 
-Deloitte Consulting LLP
+Chief AI Officer
 
-Author
+![Walleye Capital logo](https://assets.claude.com/927048980a9bca45e2f076ab50493e2b81664c0c.svg)
 
-Carl Bennett, CIO
+> In quant research, one wrong assumption can undermine a result. At its lowest effort setting, Claude Opus 5.5 largely solved our evaluation task. At higher settings, it went even further: it detected that the minute indexing in our own instructions was off by one and corrected for it, noting that this would cost it points with the grader. It was right, and no model we’ve tested had caught and acted on that before.
 
-Quote
+Frank Corrao
 
-> “Financial firms need outputs that are consistently correct. At its lowest effort setting, Claude Opus 5.5 beat Opus 5 at high effort on our BigFinance Bench with about 60% fewer output tokens. Its answers are shorter and better structured, and its slides come out denser, more in line with industry standards.”
+Head of Central Equity Quant Research Engineering
 
-Company
+![Hex logo](https://assets.claude.com/759911b442e6b5aa1ff3d64e47eabeb68bb86596.svg)
 
-Rogo
+> As models get better at data work, we’re seeing more convincing-sounding conclusions the data doesn’t support. Claude Opus 5.5 keeps digging past the first plausible answer. One task in our DataBench benchmark asks whether packages were late or tracking was just slow. Opus 5 checked delivery confirmations and called tracking healthy. Opus 5.5 found the packages were late and tracking was broken too. We’re bringing it into the Hex agent for this work.
 
-Author
+Izzy Miller
 
-Strib Walker, Head of Product
+AI Engineer
 
-Quote
+![Thomson Reuters Labs logo](https://assets.claude.com/84b75c61938c23b5272f6eefaf5db8cfa3817d95.svg)
 
-> “Evaluating new models is central to the multi-model approach behind the LexisNexis Legal Intelligence Engine. In our initial evaluations, Claude Opus 5.5 identified highly relevant citations consistently, demonstrated strength with statutes, and structured its answers around the central legal frameworks and key issues. These are the kinds of capabilities we look for to help our customers accomplish more with Lexis+ with Protégé.”
+> CoCounsel combines multiple models with our content and expertise for complex legal work. With Claude Opus 5.5, we’re seeing better results in our expert evaluations and on our internal benchmarks, alongside gains in speed and token efficiency. We’re excited for customers to experience that difference in the back-and-forth with CoCounsel as a sounding board, weighing evidence and refining their thinking in ways benchmarks don’t fully capture.
 
-Company
+Omar Bari
 
-LexisNexis Legal & Professional
+VP Applied Research
 
-Author
+![Hebbia logo](https://assets.claude.com/825c1e9fefa621884ec74589450b79750824230d.svg)
 
-Min Chen, Chief AI Officer
+> On end-to-end finance workflows graded against expert rubrics, Claude Opus 5.5 covered 86.6% of what we look for versus 60.3% for Opus 5. On retrieval evals, it achieved our best-ever citation recall with better token efficiency than Opus 5, which keeps our cost per research task in check.
 
-Quote
+Aabhas Sharma
 
-> “In quant research, one wrong assumption can undermine a result. At its lowest effort setting, Claude Opus 5.5 largely solved our evaluation task. At higher settings, it went even further: it detected that the minute indexing in our own instructions was off by one and corrected for it, noting that this would cost it points with the grader. It was right, and no model we’ve tested had caught and acted on that before.”
+CTO
 
-Company
+![Viktor logo](https://assets.claude.com/b4286beb0ed22d48a9c6a6ace6d0e1a5ca3486c6.svg)
 
-Walleye Capital
+> Viktor is an AI employee that lives in Slack and Microsoft Teams, so every step he takes shows up in our costs. At the same effort, Claude Opus 5.5 needs fewer steps and tool calls per task than Opus 5 and costs nearly half as much, while getting twice as many of our hardest tasks right.
 
-Author
+Peter Albert
 
-Frank Corrao, Head of Central Equity Quant Research Engineering
-
-Quote
-
-> “As models get better at data work, we’re seeing more convincing-sounding conclusions the data doesn’t support. Claude Opus 5.5 keeps digging past the first plausible answer. One task in our DataBench benchmark asks whether packages were late or tracking was just slow. Opus 5 checked delivery confirmations and called tracking healthy. Opus 5.5 found the packages were late and tracking was broken too. We’re bringing it into the Hex agent for this work.”
-
-Company
-
-Hex
-
-Author
-
-Izzy Miller, AI Engineer
-
-Quote
-
-> “CoCounsel combines multiple models with our content and expertise for complex legal work. With Claude Opus 5.5, we’re seeing better results in our expert evaluations and on our internal benchmarks, alongside gains in speed and token efficiency. We’re excited for customers to experience that difference in the back-and-forth with CoCounsel as a sounding board, weighing evidence and refining their thinking in ways benchmarks don’t fully capture.”
-
-Company
-
-Thomson Reuters Labs
-
-Author
-
-Omar Bari, VP Applied Research
-
-Quote
-
-> “On end-to-end finance workflows graded against expert rubrics, Claude Opus 5.5 covered 86.6% of what we look for versus 60.3% for Opus 5. On retrieval evals, it achieved our best-ever citation recall with better token efficiency than Opus 5, which keeps our cost per research task in check.”
-
-Company
-
-Hebbia
-
-Author
-
-Aabhas Sharma, CTO
-
-Quote
-
-> “Viktor is an AI employee that lives in Slack and Microsoft Teams, so every step he takes shows up in our costs. At the same effort, Claude Opus 5.5 needs fewer steps and tool calls per task than Opus 5 and costs nearly half as much, while getting twice as many of our hardest tasks right.”
-
-Company
-
-Viktor
-
-Author
-
-Peter Albert, Co-Founder
+Co-Founder
 
 ## Communication
 
@@ -480,75 +499,45 @@ Blocked lines (bishops, rooks, queens). A fixed mask can't say “stop at the fi
 
 Our customers’ feedback supports these findings:
 
-Ramp
+![Ramp logo](https://assets.claude.com/f3472676649dc599074d4a93b58b2abe5f13f2a1.svg)
 
-Stripe
+> Verbose, hard-to-follow output has been my biggest frustration with frontier models, and Claude Opus 5.5 fixes it. It writes like a good colleague, and follows our writing rules. A design spec came out usable with very minimal edits, and when it rewrote one of our prompts I preferred its version to my own. When it optimized our test suite, I could follow its reasoning easily and shipped the change with confidence.
 
-Box
+John Ruelas
 
-Chicago Trading Company
+Staff Software Engineer
 
-Factory
+![Stripe logo](https://assets.claude.com/86e17f4de2480576ea67a2463122e759b9112f0b.svg)
 
-Quote
+> I run long Claude Code sessions every day. On a multi-day rebase of 40 stacked pull requests, one Claude Opus 5.5 session directed a dozen more sessions and laid out every conflict plainly. On the calls that it held, it framed them clearly that after hours away I could answer in minutes. All 40 passed CI the next afternoon. It’s a substantial upgrade over Opus 5.
 
-> “Verbose, hard-to-follow output has been my biggest frustration with frontier models, and Claude Opus 5.5 fixes it. It writes like a good colleague, and follows our writing rules. A design spec came out usable with very minimal edits, and when it rewrote one of our prompts I preferred its version to my own. When it optimized our test suite, I could follow its reasoning easily and shipped the change with confidence.”
+Cristian Rivera
 
-Company
+Staff Software Engineer
 
-Ramp
+![Box logo](https://assets.claude.com/74fd0d2fd773a33a164b69619522debcc2bee296.svg)
 
-Author
+> Our customers use Box AI on enormous amounts of content, so speed and cost are a top priority. In our evaluations, Claude Opus 5.5 used a third of the tokens Opus 5 did, and its answers were 40% less verbose without losing accuracy. We expect that to matter a lot for teams running agents across their content in areas like financial services and the public sector.
 
-John Ruelas, Staff Software Engineer
+Yashodha Bhavnani
 
-Quote
+VP of AI Products
 
-> “I run long Claude Code sessions every day. On a multi-day rebase of 40 stacked pull requests, one Claude Opus 5.5 session directed a dozen more sessions and laid out every conflict plainly. On the calls that it held, it framed them clearly that after hours away I could answer in minutes. All 40 passed CI the next afternoon. It’s a substantial upgrade over Opus 5.”
+![Chicago Trading Company logo](https://assets.claude.com/414adbf645c06a3ea839acc4698d59232e3e2a15.svg)
 
-Company
+> Overnight, Claude Opus 5.5 autonomously handled a bug in our Lakehouse services layer that I hadn’t had time to diagnose. It investigated, designed the fix, and implemented it on its own. By morning the change was done and passed our test suite. Its writing is easy to follow and more coherent than Opus 5’s. Our pull requests and user-facing docs have needed almost no editing.
 
-Stripe
+Austen Tomek
 
-Author
+Principal Engineer
 
-Cristian Rivera, Staff Software Engineer
+![Factory logo](https://assets.claude.com/3beb0fbe265e55d504519705101a22223fe93703.svg)
 
-Quote
+> Claude Opus 5.5 is the first model we’d default to at medium effort. In our testing it matched Opus 5 on high effort, while using 20 to 25% fewer output tokens. On long, messy investigations it always came back with a clear, actionable answer. This means our customers get more done for less.
 
-> “Our customers use Box AI on enormous amounts of content, so speed and cost are a top priority. In our evaluations, Claude Opus 5.5 used a third of the tokens Opus 5 did, and its answers were 40% less verbose without losing accuracy. We expect that to matter a lot for teams running agents across their content in areas like financial services and the public sector.”
+Zimu Li
 
-Company
-
-Box
-
-Author
-
-Yashodha Bhavnani, VP of AI Products
-
-Quote
-
-> “Overnight, Claude Opus 5.5 autonomously handled a bug in our Lakehouse services layer that I hadn’t had time to diagnose. It investigated, designed the fix, and implemented it on its own. By morning the change was done and passed our test suite. Its writing is easy to follow and more coherent than Opus 5’s. Our pull requests and user-facing docs have needed almost no editing.”
-
-Company
-
-Chicago Trading Company
-
-Author
-
-Austen Tomek, Principal Engineer
-
-Quote
-
-> “Claude Opus 5.5 is the first model we’d default to at medium effort. In our testing it matched Opus 5 on high effort, while using 20 to 25% fewer output tokens. On long, messy investigations it always came back with a clear, actionable answer. This means our customers get more done for less.”
-
-Company
-
-Factory
-
-Author
-
-Zimu Li, Member of Technical Staff
+Member of Technical Staff
 
 ## Safety
 

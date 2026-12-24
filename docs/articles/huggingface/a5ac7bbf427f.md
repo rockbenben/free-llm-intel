@@ -5,34 +5,12 @@ original_title: From DeepSpeed to FSDP and Back Again with Hugging Face Accelera
 url: https://huggingface.co/blog/deepspeed-to-fsdp-and-back
 date: 2024-06-13
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: b4e684b01f70
+body_sha: b7375770a8c9
 translator: agent
 ---
-
-# Hugging Face Accelerate 的多后端故事：FSDP 与 DeepSpeed
-
-发布于
-					2024 年 6 月 13 日
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-本文也有中文版本 [简体中文](https://huggingface.co/blog/zh/deepspeed-to-fsdp-and-back)。
 
 社区里有两种流行的 [ZeRO Redundancy Optimizer（Zero）](https://arxiv.org/abs/1910.02054)算法实现：一种来自 [DeepSpeed](https://github.com/microsoft/DeepSpeed)，另一种来自 [PyTorch](https://pytorch.org/docs/stable/fsdp.html)。Hugging Face [Accelerate](https://huggingface.co/docs/accelerate/en/index) 把这两个框架都暴露给最终用户，用来训练/调优模型。本博客重点说明 Accelerate 暴露这两个后端的方式有何差异。为了让用户能够无缝切换后端，我们[向上游提交了一个与精度相关的改动](https://github.com/huggingface/accelerate/issues/2624)，并写了一份[概念指南](https://huggingface.co/docs/accelerate/concept_guides/fsdp_and_deepspeed)。
 
@@ -140,32 +118,3 @@ FSDP 的这两种新模式总结在表 2 中，并与 DeepSpeed 做了对比。
 ## 致谢
 
 这项工作是跨多个组织的几个团队协作的成果。它始于 IBM Research，具体是 Aldo Pareja 发现了这个问题，Fabian Lim 找到了精度差异并修复了它。Zach Mueller 和 [Stas Bekman](https://github.com/stas00) 为 accelerate 提供了出色的反馈和修复。Meta PyTorch 团队的 Less Wright 在 FSDP 参数方面给予了很大帮助。最后，也要感谢 [DeepSpeed](https://www.deepspeed.ai/) 团队对本博客提出的反馈。
-
-## 本文提到的 Models 1
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-### 社区
-
-
-
-
-
-
-
-
-
-## 本文提到的 Models 1

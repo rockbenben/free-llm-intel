@@ -5,12 +5,11 @@ original_title: Deploy AI agents with layered, policy-governed isolation using S
 url: https://aws.amazon.com/blogs/machine-learning/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime
 date: 2026-12-08
 lang: en
-captured: 2026-12-09
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: c73af3ba787d
+body_sha: 30e9aa43e2a7
 ---
-
 
 # Deploy AI agents with layered, policy-governed isolation using Strands Box on Amazon Bedrock AgentCore runtime
 
@@ -26,7 +25,7 @@ In this post, we will examine layered isolation concepts and how the new capabil
 
 Isolating an agent is a balancing act. Draw the boundaries too tightly and the agent can’t do useful work. Draw them too loosely and it can do things you did not intend. Each isolation technology sees the agent at a different layer, and none of them sees everything, so Strands Box on AgentCore runtime combines several. As Marc Brooker recommended in [Strands Box: The Big Picture](https://strandsagents.com/blog/strands-box-the-big-picture/), multi-tenant cloud deployments should pair Box with a dedicated microVM for each session. Strands Box on AgentCore runtime does exactly that, and adds layers outside the microVM. Figure 1 shows how they fit together.
 
-![Request flow through Strands Box on AgentCore runtime: a client reaches the agent in a Box inside a microVM, and allowed traffic exits through AgentCore Gateway](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/07/ML-22474-1-2.png)
+[![Request flow through Strands Box on AgentCore runtime: a client reaches the agent in a Box inside a microVM, and allowed traffic exits through AgentCore gateway](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/07/ML-22474-1-2.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/07/ML-22474-1-2.png)
 
 Figure 1: Flow of a request through Strands Box on AgentCore runtime
 
@@ -34,10 +33,10 @@ Each layer controls something the others can’t see. AgentCore runtime gives ev
 
 Here’s how a request flows through those layers:
 
-- A client invokes your agent. AgentCore runtime starts a microVM for the session, and Box starts the agent inside its containment and relays the request to it.
-- The agent calls the real destination, as it would anywhere: a model in Amazon Bedrock, or an API such as GitHub. Box’s egress proxy intercepts the request, and the policy engine decides whether to allow it. Anything the policy doesn’t permit is denied.
-- Box re-routes each allowed request to the destination’s passthrough target on the project’s AgentCore gateway and signs it with the runtime’s role. In a private VPC, the gateway’s VPC endpoint is the only way out. If you add memory capabilities to your agent with [AgentCore memory](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory.html), memory-related calls are the exception: Box sends them directly to AgentCore, signed with the runtime’s role.
-- The gateway adds the destination’s credential and forwards the request. For an API such as GitHub, that’s an API key or OAuth token from an AgentCore identity. For an AWS service such as Amazon Bedrock, the gateway signs the request with its own AWS Identity and Access Management (IAM) role.
+1. A client invokes your agent. AgentCore runtime starts a microVM for the session, and Box starts the agent inside its containment and relays the request to it.
+2. The agent calls the real destination, as it would anywhere: a model in Amazon Bedrock, or an API such as GitHub. Box’s egress proxy intercepts the request, and the policy engine decides whether to allow it. Anything the policy doesn’t permit is denied.
+3. Box re-routes each allowed request to the destination’s passthrough target on the project’s AgentCore gateway and signs it with the runtime’s role. In a private VPC, the gateway’s VPC endpoint is the only way out. If you add memory capabilities to your agent with [AgentCore memory](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory.html), memory-related calls are the exception: Box sends them directly to AgentCore, signed with the runtime’s role.
+4. The gateway adds the destination’s credential and forwards the request. For an API such as GitHub, that’s an API key or OAuth token from an AgentCore identity. For an AWS service such as Amazon Bedrock, the gateway signs the request with its own AWS Identity and Access Management (IAM) role.
 
 You don’t change agent code to route through the gateway: the agent sends a placeholder instead of a real token, and Box and the gateway do the rest. You own a single Box profile, `.box/agent/local/profile.toml`, which `agentcore dev` uses to run the agent in a Box on your machine. When you deploy, the AgentCore CLI generates the runtime’s profile from it, with the same agent, policy and tool grants, and every outbound route pointed at the gateway. What runs in production is the same agent and policy, with only paths and outbound routes changed.
 
@@ -185,3 +184,9 @@ To get started, install the AgentCore CLI and follow the preceding walkthrough. 
 We’d love to hear what you build. Share feedback in the Strands Box GitHub repository or [join us on Discord](https://discord.com/invite/strands).
 
 ## About the authors
+
+- Brent Rabowsky
+- Mahesh Cherukumilli
+- Abhilash Panigrahi
+- Varun Gunda
+- Rui Cardoso

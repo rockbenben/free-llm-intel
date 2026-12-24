@@ -5,14 +5,12 @@ original_title: Launching the Artificial Analysis Text to Image Leaderboard & Ar
 url: https://huggingface.co/blog/leaderboard-artificial-analysis2
 date: 2024-06-06
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: fe39149aa7b6
+body_sha: a28f31e24067
 ---
-
-# Artificial Analysis 文生图排行榜与 Arena 上线
 
 在基于扩散的图像生成器问世的短短两年里，AI 图像模型已经达到近乎摄影级的质量。这些模型之间相比如何？开源方案能与其专有模型相提并论吗？
 

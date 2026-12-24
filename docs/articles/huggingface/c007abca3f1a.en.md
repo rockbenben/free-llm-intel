@@ -5,31 +5,11 @@ original_title: HuggingFace, IISc partner to supercharge model building on India
 url: https://huggingface.co/blog/iisc-huggingface-collab
 date: 2025-02-27
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 33f84a784e73
+body_sha: fdb4bf16546f
 ---
-
-# HuggingFace, IISc partner to supercharge model building on India's diverse languages
-
-					February 27, 2025
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 The Indian Institute of Science [IISc](https://iisc.ac.in/) and [ARTPARK](https://artpark.in/) partner with Hugging Face to enable developers across the globe to access [Vaani](https://vaani.iisc.ac.in/), India's most diverse open-source, multi-modal, multi-lingual dataset. Both organisations share a commitment to building inclusive, accessible, and state-of-the-art AI technologies that honor linguistic and cultural diversity.
 
@@ -88,19 +68,3 @@ The most meaningful contribution you can make is to use the Vaani dataset. Wheth
 We would be delighted to hear from you if you have feedback or insights from using the dataset. Please reach out to [vaanicontact@gmail.com](mailto:vaanicontact@gmail.com) to share your experiences/inquire about collaboration opportunities or please do fill out this [feedback form](https://docs.google.com/forms/d/e/1FAIpQLSdJ_oMoafkVabj0vgfbTsmECyFFQmbVy3b18NOsxUhYVJKeDQ/viewform).
 
 Made with ❤️ for India's linguistic diversity
-
-### Community
-
-ngxson
-
-Mar 1, 2025
-
-📻 🎙️ Hey, I generated an **AI podcast** about this blog post, check it out!
-
-*This podcast is generated via [ngxson/kokoro-podcast-generator](https://huggingface.co/spaces/ngxson/kokoro-podcast-generator), using [DeepSeek-R1](https://huggingface.co/deepseek-ai/DeepSeek-R1) and [Kokoro-TTS](https://huggingface.co/hexgrad/Kokoro-82M).*
-
-soph000
-
-Mar 4, 2025
-
-I am interested in exploring partnership possibilities with Hugging Face. May I send an email to someone in charge of partnerships?

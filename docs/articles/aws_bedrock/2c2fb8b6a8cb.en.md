@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Accelerating software delivery with agentic QA automation using Amazon Nova Act
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/accelerating-software-delivery-with-agentic-qa-automation-using-amazon-nova-act
 date: 2026-03-31
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: d0e0fa613a43
+body_sha: 0107aea455a8
 ---
 
 # Accelerating software delivery with agentic QA automation using Amazon Nova Act
@@ -25,6 +25,8 @@ In this post, we demonstrate how to implement agentic QA automation through QA S
 
 QA Studio provides a web frontend, API, and CLI for managing QA automation, built on serverless AWS infrastructure and powered by Amazon Nova Act for agentic UI automation. Run tests on demand, schedule them automatically, or trigger them as part of your continuous integration and delivery CI/CD pipeline.
 
+![Figure 1 - Nova QA Studio Test Case Execution Demo](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/03/26/output.gif)
+
 Figure 1 – Nova QA Studio Test Case Execution Demo
 
 ### **Natural language test management**
@@ -33,11 +35,15 @@ Amazon Nova Act translates natural language instructions into browser interactio
 
 Teams can use QA Studio to create and execute tests using natural language to define test steps. Users create test suites through live browser preview powered by [Amazon Bedrock AgentCore Browser,](https://aws.amazon.com/bedrock/agentcore/) test generation from user journey descriptions using [Amazon Bedrock](https://aws.amazon.com/bedrock/), secure data entry through [AWS Secrets Manager](https://aws.amazon.com/secrets-manager/), and other capabilities. Amazon Nova Act translates these test definitions into browser actions, while QA Studio provides the interface, so test authors can create and manage tests without writing or maintaining code.
 
+![Figure 2 – Test creation with the User Journey Wizard](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/03/26/image-qa-studio2.gif)
+
 Figure 2 – Test creation with the User Journey Wizard
 
 ### **Visual navigation that adapts to change**
 
 The computer use model of Amazon Nova Act navigates applications using their visual appearance and context rather than relying on code dependent selectors. When designers adjust button placement or developers refactor component structure, tests adapt automatically. This removes the brittleness that creates maintenance overhead in traditional frameworks so that test authors can focus on what the application should do rather than how to locate elements in code.QA Studio provides an interface for users to execute and monitor tests, using the visual navigation of Amazon Nova Act for UI automation, data extraction, and state validation. Teams can use this to focus on delivering features rather than maintaining test infrastructure.
+
+![Figure 3 – A test in the QA Studio vs the equivalent traditional test automation code](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/03/26/image-qa-studio3.png)
 
 Figure 3 – A test in the QA Studio vs the equivalent traditional test automation code
 
@@ -52,16 +58,18 @@ QA Studio surfaces these insights throughout the testing lifecycle. During test 
 QA Studio uses the following AWS services:
 
 - [**Amazon Nova Act** ](https://aws.amazon.com/nova/act/)– Agentic UI automation
-- [**Amazon CloudFront**](https://aws.amazon.com/cloudfront/)** and **[**Amazon Simple Storage Service (Amazon S3)**](https://aws.amazon.com/s3/) – React frontend delivery built with AWS Cloudscape Design System
+- [**Amazon CloudFront**](https://aws.amazon.com/cloudfront/) **and** [**Amazon Simple Storage Service (Amazon S3)**](https://aws.amazon.com/s3/) – React frontend delivery built with AWS Cloudscape Design System
 - [**Amazon API Gateway**](https://aws.amazon.com/api-gateway/) – API endpoints and request routing
 - [**AWS Lambda**](https://aws.amazon.com/pm/lambda/) – Backend API and application logic
 - [**Amazon Cognito**](https://aws.amazon.com/cognito/) – User and machine-to-machine authentication
 - [**Amazon DynamoDB** ](https://aws.amazon.com/dynamodb/)– Test definitions, execution history, and results storage using single-table design
-- [**Amazon Elastic Container Service (Amazon ECS)**](https://aws.amazon.com/ecs/)** with **[**AWS Fargate**](https://aws.amazon.com/fargate/) – Containerized test execution workloads using [Nova Act SDK](https://github.com/aws/nova-act)
+- [**Amazon Elastic Container Service (Amazon ECS)**](https://aws.amazon.com/ecs/) **with** [**AWS Fargate**](https://aws.amazon.com/fargate/) – Containerized test execution workloads using [Nova Act SDK](https://github.com/aws/nova-act)
 - [**Amazon Bedrock**](https://aws.amazon.com/bedrock/) – Access to foundational models for test case generation and [**AgentCore Browser**](https://aws.amazon.com/bedrock/agentcore/) for managed remote browsers
 - [**Amazon Simple Queue Service (Amazon SQS)**](https://aws.amazon.com/sqs/) – Reliable test execution through queue-based processing
 - [**Amazon S3**](https://aws.amazon.com/s3/) – Test recordings, screenshots, logs, and traces storage
 - [**Amazon EventBridge**](https://aws.amazon.com/eventbridge/) – Automated test run scheduling
+
+![Figure 4 - QA Studio AWS architecture](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/03/26/image-qa-studio4.png)
 
 Figure 4 – QA Studio AWS architecture
 
@@ -73,9 +81,9 @@ QA Studio is available as a [GitHub repository](https://github.com/aws-samples/s
 
 To deploy the QA Studio in your AWS Account:
 
-- Clone the [GitHub repository](https://github.com/aws-samples/sample-qa-studio).
-- Follow the README guide to deploy the infrastructure using the AWS CDK.
-- Configure notifications and CI/CD integration (optional).
+1. Clone the [GitHub repository](https://github.com/aws-samples/sample-qa-studio).
+2. Follow the README guide to deploy the infrastructure using the AWS CDK.
+3. Configure notifications and CI/CD integration (optional).
 
 For complete deployment instructions, refer to the [QA Studio GitHub repository](https://github.com/aws-samples/sample-qa-studio). The repository includes AWS CDK templates and all necessary components, guides, and documentation to deploy the QA Studio in your own AWS environment.
 
@@ -92,3 +100,7 @@ In this post, we showed how agentic QA automation with Amazon Nova Act accelerat
 In the [next post](https://aws.amazon.com/blogs/machine-learning/accelerating-software-delivery-with-agentic-qa-automation-using-amazon-nova-act-part-2/), we extend that foundation to demonstrate how QA Studio addresses batch regression testing and pipeline integration through test suites that organize and parallelize execution, and a command-line interface that brings agentic testing into automated CI/CD pipelines.
 
 ## About the authors
+
+- Vinicius Pedroni
+- Jan Wiemers
+- Ryan Canty

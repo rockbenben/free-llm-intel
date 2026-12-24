@@ -1,35 +1,23 @@
 ---
 vendor: mistral
 title: Le Chat
-original_title: 
+original_title:
 url: https://mistral.ai/news/le-chat-mistral
 date: 2024-02-26
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 62115bf181df
+body_sha: bb5ce376f2d0
 ---
 
-Product
-
-# Le Chat
-
-February 26, 2024
-
-By Mistral AI team
-
-
-2 min read
-
-
-
-
-**Heads up: Le Chat is now Vibe**
-
-Le Chat is now Vibe—one agent and one licence across work and code, with every conversation, setting, and plan carried over.
-
-[Discover](https://mistral.ai/news/vibe-agent/)
+> **Publisher notice (current page):**
+>
+> **Heads up: Le Chat is now Vibe**
+>
+> Le Chat is now Vibe—one agent and one licence across work and code, with every conversation, setting, and plan carried over.
+>
+> [Discover](https://mistral.ai/products/vibe)
 
 Today, we release our new conversational assistant, le Chat Mistral, a first demonstration of what you can build with Mistral models and what you can deploy in your business environment.
 

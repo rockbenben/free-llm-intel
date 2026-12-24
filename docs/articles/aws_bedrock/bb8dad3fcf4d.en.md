@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Build an MCP application with Mistral models on AWS
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/build-an-mcp-application-with-mistral-models-on-aws
 date: 2025-07-10
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 5e20b4cc31be
+body_sha: 1cb94c052408
 ---
 
 # Build an MCP application with Mistral models on AWS
@@ -25,13 +25,13 @@ This post demonstrates building an intelligent AI assistant using Mistral AI mod
 
 This solution uses Mistral models on Amazon Bedrock to understand user queries and route the query to relevant MCP servers to provide accurate and up-to-date answers. The system follows this general flow:
 
-- **User input** – The user sends a query (text, image, or both) through either a terminal-based or web-based Gradio interface
-- **Image processing** – If an image is detected, the system processes and optimizes it for the AI model
-- **Model request** – The query is sent to the Amazon Bedrock [Converse API](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_Converse.html) with appropriate system instructions
-- **Tool detection** – If the model determines it needs external data, it requests a tool invocation
-- **Tool execution** – The system routes the tool request to the appropriate MCP server and executes it
-- **Response generation** – The model incorporates the tool’s results to generate a comprehensive response
-- **Response delivery** – The final answer is displayed to the user
+1. **User input** – The user sends a query (text, image, or both) through either a terminal-based or web-based Gradio interface
+2. **Image processing** – If an image is detected, the system processes and optimizes it for the AI model
+3. **Model request** – The query is sent to the Amazon Bedrock [Converse API](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_Converse.html) with appropriate system instructions
+4. **Tool detection** – If the model determines it needs external data, it requests a tool invocation
+5. **Tool execution** – The system routes the tool request to the appropriate MCP server and executes it
+6. **Response generation** – The model incorporates the tool’s results to generate a comprehensive response
+7. **Response delivery** – The final answer is displayed to the user
 
 In this example, we demonstrate the MCP framework using a general use case of restaurant or location recommendation and route planning. Users can provide multimodal input (such as text plus image), and the application integrates [Google Maps](https://www.npmjs.com/package/@modelcontextprotocol/server-google-maps), [Time](https://github.com/yokingma/time-mcp), and [Memory](https://github.com/modelcontextprotocol/servers/tree/main/src/memory) MCP servers. Additionally, this post showcases how to use the [Strands Agent](https://strandsagents.com/latest/) framework as an alternative approach to build the same MCP application with significantly reduced complexity and code. Strands Agent is an open source, multi-agent coordination framework that simplifies the development of intelligent, context-aware agent systems across various domains. You can build your own MCP application by modifying the MCP server configurations to suit your specific needs. You can find the complete source code for this example in our [Git repository](https://github.com/aws-samples/mistral-on-aws/tree/main/MCP/MCP_Mistral_app_demo). The following diagram is the solution architecture.
 
@@ -41,26 +41,29 @@ In this example, we demonstrate the MCP framework using a general use case of re
 
 Before implementing the example, you need to set up the account and environment. Use the following steps.To set up the AWS account :
 
-- Create an AWS account. If you don’t already have one, sign up at [https://aws.amazon.com](https://aws.amazon.com/)
-- To enable Amazon Bedrock access, go to the Amazon Bedrock console and request access to the models you plan to use (for this walkthrough, request access to Mistral Pixtral Large). Or deploy Mistral Small 3 model from Amazon Bedrock Marketplace. (For more details, refer to the **Mistral Model Deployments on AWS** section later in this post.) When your request is approved, you’ll be able to use these models through the Amazon Bedrock Converse API
+1. Create an AWS account. If you don’t already have one, sign up at [https://aws.amazon.com](https://aws.amazon.com/)
+2. To enable Amazon Bedrock access, go to the Amazon Bedrock console and request access to the models you plan to use (for this walkthrough, request access to Mistral Pixtral Large). Or deploy Mistral Small 3 model from Amazon Bedrock Marketplace. (For more details, refer to the **Mistral Model Deployments on AWS** section later in this post.) When your request is approved, you’ll be able to use these models through the Amazon Bedrock Converse API
 
 To set up the local environment:
 
-- Install the required tools:  Python 3.10 or later Node.js (required for MCP tool servers) [AWS Command Line Interface](https://aws.amazon.com/cli/) (AWS CLI), which is needed for configuration
-- Clone the [Repository](https://github.com/aws-samples/mistral-on-aws/tree/main/MCP/MCP_Mistral_app_demo):
+3. Install the required tools:
+    1. Python 3.10 or later
+    2. Node.js (required for MCP tool servers)
+    3. [AWS Command Line Interface](https://aws.amazon.com/cli/) (AWS CLI), which is needed for configuration
+4. Clone the [Repository](https://github.com/aws-samples/mistral-on-aws/tree/main/MCP/MCP_Mistral_app_demo):
 
 ```
 git clone https://github.com/aws-samples/mistral-on-aws.git
 cd mistral-on-aws/MCP/MCP_Mistral_app_demo/
 ```
 
-- Install Python dependencies:
+5. Install Python dependencies:
 
 ```
 pip install -r requirements.txt
 ```
 
-- Configure AWS credentials:
+6. Configure AWS credentials:
 
 ```
 aws configure
@@ -68,7 +71,7 @@ aws configure
 
 Then enter your AWS access key ID, secret access key, and preferred [AWS Region](https://docs.aws.amazon.com/glossary/latest/reference/glos-chap.html#region).
 
-- Set up MCP tool servers. The server configurations are provided in file: `server_configs.py`. The system uses Node.js-based MCP servers. They’ll be installed automatically when you run the application for the first time using NPM. You can add other MCP server configurations in this file. This solution can be quickly modified and extended to meet your business requirements.
+7. Set up MCP tool servers. The server configurations are provided in file: `server_configs.py`. The system uses Node.js-based MCP servers. They’ll be installed automatically when you run the application for the first time using NPM. You can add other MCP server configurations in this file. This solution can be quickly modified and extended to meet your business requirements.
 
 ## Mistral model deployments on AWS
 
@@ -78,10 +81,10 @@ Mistral models can be accessed or deployed using the following methods. To use [
 
 To enable this model, follow these steps:
 
-- Go to the Amazon Bedrock console.
-- From the left navigation pane, select **Model access**.
-- Choose **Manage model access**.
-- Search for the model using the keyword **Pixtral**, select it, and choose **Next**, as shown in the following screenshot. The model will then be ready to use.
+1. Go to the Amazon Bedrock console.
+2. From the left navigation pane, select **Model access**.
+3. Choose **Manage model access**.
+4. Search for the model using the keyword **Pixtral**, select it, and choose **Next**, as shown in the following screenshot. The model will then be ready to use.
 
 This model has cross-Region inference enabled. When using the model ID, always add the Region prefix `eu` or `us` before the model ID, such as `eu.mistral.pixtral-large-2502-v1:0`. Provide this model ID in config.py. You can now test the example with the Gradio web-based app.
 
@@ -93,16 +96,16 @@ Amazon Bedrock Marketplace and SageMaker JumpStart deployments are dedicated ins
 
 To enable this model, follow these steps:
 
-- Go to the Amazon Bedrock console
-- In the left navigation pane, select **Model catalog**
-- In the search bar, search for “Mistral-Small-24B-Instruct-25-1,” as shown in the following screenshot
+1. Go to the Amazon Bedrock console
+2. In the left navigation pane, select **Model catalog**
+3. In the search bar, search for “Mistral-Small-24B-Instruct-25-1,” as shown in the following screenshot
 
 ![Amazon Bedrock UI with model catalog, filters, and Mistral-Small-24B-Instruct-2501 model spotlight](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/06/30/ML-18862-image-3.png)
 
-- Select the model and select **Deploy**.
-- In the configuration page, you can keep all fields as default. This endpoint requires an instance type ml.g6.12xlarge. Check service quotas under the Amazon SageMaker service to make sure you have more than two instances available for endpoint usage (you’ll use another instance for Amazon SageMaker JumpStart deployment). If you don’t have more than two instances, request a quota increase for this instance type. Then choose **Deploy**. The model deployment might take a few minutes.
-- When the model is in service, copy the endpoint Amazon Resource Name (ARN), as shown in the following screenshot, and add it to the config.py file in the `model_id` field. Then you can test the solution with the Gradio web-based app.
-- The Mistral-Small-24B-Instruct-25-1 model doesn’t support image input, so only text-based Q&A is supported.
+4. Select the model and select **Deploy**.
+5. In the configuration page, you can keep all fields as default. This endpoint requires an instance type ml.g6.12xlarge. Check service quotas under the Amazon SageMaker service to make sure you have more than two instances available for endpoint usage (you’ll use another instance for Amazon SageMaker JumpStart deployment). If you don’t have more than two instances, request a quota increase for this instance type. Then choose **Deploy**. The model deployment might take a few minutes.
+6. When the model is in service, copy the endpoint Amazon Resource Name (ARN), as shown in the following screenshot, and add it to the config.py file in the `model_id` field. Then you can test the solution with the Gradio web-based app.
+7. The Mistral-Small-24B-Instruct-25-1 model doesn’t support image input, so only text-based Q&A is supported.
 
 ![AWS Bedrock marketplace deployments interface with workflow steps and active Mistral endpoint](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/06/30/ML-18862-image-4.png)
 
@@ -110,17 +113,17 @@ To enable this model, follow these steps:
 
 To enable this model, follow these steps:
 
-- Go to the Amazon SageMaker console
-- Create a domain and user profile
-- Under the created user profile, launch Studio
-- In the left navigation pane, select **JumpStart**, then search for “Mistral”
-- Select **Mistral-Small-24B-Instruct-2501**, then choose **Deploy**
+1. Go to the Amazon SageMaker console
+2. Create a domain and user profile
+3. Under the created user profile, launch Studio
+4. In the left navigation pane, select **JumpStart**, then search for “Mistral”
+5. Select **Mistral-Small-24B-Instruct-2501**, then choose **Deploy**
 
 This deployment might take a few minutes. The following screenshot shows that this model is marked as **Bedrock ready**. This means you can register this model as an Amazon Bedrock Marketplace deployment and use Amazon Bedrock APIs to invoke this Amazon SageMaker endpoint.
 
 ![Dark-themed SageMaker dashboard displaying Mistral AI models with Bedrock ready status](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/06/30/ML-18862-image-5.png)
 
-- After the model is in service, copy its endpoint ARN from the Amazon Bedrock Marketplace deployment, as shown in the following screenshot, and provide it to the config.py file in the `model_id` field. Then you can test the solution with the Gradio web-based app.
+6. After the model is in service, copy its endpoint ARN from the Amazon Bedrock Marketplace deployment, as shown in the following screenshot, and provide it to the config.py file in the `model_id` field. Then you can test the solution with the Gradio web-based app.
 
 The Mistral-Small-24B-Instruct-25-1 model doesn’t support image input, so only text-based Q&A is supported.
 
@@ -478,13 +481,15 @@ The Strands Agents approach streamlines MCP integration by reducing code complex
 
 This demo showcases an intelligent food recognition application with integrated location services. Users can submit an image of a dish, and the AI assistant:
 
-- Accurately identifies the cuisine from the image Provides restaurant recommendations based on the identified food Offers route planning powered by the Google Maps MCP server
+1. Accurately identifies the cuisine from the image
+2. Provides restaurant recommendations based on the identified food
+3. Offers route planning powered by the Google Maps MCP server
 
 The application demonstrates sophisticated multi-server collaboration to answer complex queries such as “Is the restaurant open when I arrive?” To answer this, the system:
 
-- Determines the current time in the user’s location using the time MCP server
-- Retrieves restaurant operating hours and calculates travel time using the Google Maps MCP server
-- Synthesizes this information to provide a clear, accurate response
+1. Determines the current time in the user’s location using the time MCP server
+2. Retrieves restaurant operating hours and calculates travel time using the Google Maps MCP server
+3. Synthesizes this information to provide a clear, accurate response
 
 We encourage you to modify the solution by adding additional MCP server configurations tailored to your specific personal or business requirements.
 
@@ -494,9 +499,9 @@ We encourage you to modify the solution by adding additional MCP server configur
 
 When you finish experimenting with this example, delete the SageMaker endpoints that you created in the process:
 
-- Go to Amazon SageMaker console
-- In the left navigation pane, choose **Inference** and then choose **Endpoints**
-- From the endpoints list, delete the ones that you created from Amazon Bedrock Marketplace and SageMaker JumpStart.
+1. Go to Amazon SageMaker console
+2. In the left navigation pane, choose **Inference** and then choose **Endpoints**
+3. From the endpoints list, delete the ones that you created from Amazon Bedrock Marketplace and SageMaker JumpStart.
 
 ## Conclusion
 

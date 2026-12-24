@@ -5,12 +5,14 @@ original_title: Operate Claude Managed Agents inside your security perimeter
 url: https://claude.com/resources/articles/self-hosted-claude-managed-agents
 date: 2026-11-12
 lang: zh
-captured: 2026-11-14
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 058ea27bb580
+body_sha: c7011f70213e
 ---
+
+推出自托管 Claude Managed Agents。现在可以在自己的云环境或本地环境运行 agent，自行托管 agent、凭据与会话历史，并选择 Claude 请求的发送位置。
 
 [自托管 Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/self-hosted) 现已开放私有测试。开发者可以构建直接作用于公司代码和内部系统的 agents，并在自己的环境中运行它们。
 
@@ -18,7 +20,7 @@ body_sha: 058ea27bb580
 
 ## 在自己的环境中运行 agent 控制平面
 
-我们最初把 Managed Agents 作为 Claude Platform 上的托管服务推出，由 Anthropic 替你运行基础设施。对于需要把代码留在自己环境里的团队，我们后来加入了[自托管沙箱](https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes)。
+我们[最初推出 Managed Agents](https://claude.com/resources/articles/claude-managed-agents) 时，它是作为 Claude Platform 上的托管服务推出，由 Anthropic 替你运行基础设施。对于需要把代码留在自己环境里的团队，我们后来加入了[自托管沙箱](https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes)。
 
 此后，agents 能力更强，承担起更要紧的活儿：修复坏掉的构建、测试发布版本、分诊告警、清理 bug backlog。它们在你的代码上无人值守地运行，也需要访问你的内部系统。对拥有这种访问级别的 agents，有些团队希望整套服务都放在自己的环境里，而不只是沙箱。在此之前，这意味着得自己把平台搭出来。
 
@@ -30,7 +32,7 @@ body_sha: 058ea27bb580
 
 ## 为 agent 安全而设计
 
-当 agent 在你的代码和系统里无人值守地运行，你没法指望有人逐步盯着，所以限制必须做进系统本身。这就是为什么 agent 安全要从架构抓起，也是我们围绕四条原则设计 Managed Agents 的原因。无论由 Anthropic 托管全部、你只托管沙箱，还是你托管整套服务，这些原则都适用。
+当 agent 在你的代码和系统里无人值守地运行，你没法指望有人逐步盯着，所以限制必须做进系统本身。这就是为什么 [agent 安全要从架构抓起](https://claude.com/resources/articles/zero-trust-for-ai-agents)，也是我们围绕四条原则设计 Managed Agents 的原因。无论由 Anthropic 托管全部、你只托管沙箱，还是你托管整套服务，这些原则都适用。
 
 **大脑与双手分开**
 
@@ -51,49 +53,3 @@ Managed Agents 会记下 agent 走过的每一步，包括它发起的工具调�
 ## 开始使用
 
 自托管 Claude Managed Agents 现已开放私有测试。可联系你的 Anthropic 客户团队申请开通，或阅读[文档](https://platform.claude.com/docs/en/managed-agents/self-hosted)了解更多。
-
-文章
-
-2026 年 11 月 12 日
-
-### 推出 Claude for Manufacturing
-
-一款含 17 个 skills 和 4 个 connectors 的新插件，帮制造商从已在运行的系统里起草报价、质量报告和供应商询价。
-
-文章
-
-2026 年 11 月 12 日
-
-### 推出 Claude Meetings
-
-把 Claude 加进视频通话，边聊边把活儿开起来
-
-文章
-
-2026 年 11 月 10 日
-
-### 你的应用现在能在 Claude 里打开，Claude 也能在其中工作
-
-我们的合作伙伴现在可以把应用直接嵌进 Claude，让你和 Claude 在同一个工具、同一块屏幕上协作，无需切换标签页。
-
-Claude appsMCP
-
-文章
-
-2026 年 11 月 10 日
-
-### 与 Claude 协作的更多方式：Sheets、Whiteboards 和 Interactive Connectors
-
-以思考的速度工作
-
-Claude apps
-
-## 用 Claude 改变组织的运作方式
-
-[查看定价](https://claude.com/pricing#api)[联系销售](https://claude.com/contact-sales)
-
-### 订阅开发者通讯
-
-产品更新、操作指南、社区聚焦，以及更多内容。每月送达你的收件箱。
-
-如需接收我们的每月开发者通讯，请留下你的邮箱地址。你可以随时取消订阅。

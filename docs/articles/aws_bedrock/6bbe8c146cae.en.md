@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Optimize reasoning models like DeepSeek with Prompt Optimization on Amazon Bedrock
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/optimize-reasoning-models-like-deepseek-with-prompt-optimization-on-amazon-bedrock
 date: 2025-03-10
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 98139f51429b
+body_sha: a03f489ce3ea
 ---
 
 # Optimize reasoning models like DeepSeek with Prompt Optimization on Amazon Bedrock
@@ -114,7 +114,7 @@ Optimized prompts can also lead to correct answers as opposed to wrong ones afte
 
 The preceding two examples demonstrate ways in which Prompt Optimization can improve results while shortening output tokens for models like DeepSeek R1. Prompt optimization was also applied to 400 questions from HLE. The following table summarizes the results.
 
-| **Experiment** | **Overall Accuracy** | **Average Number of Prompt Tokens** | **Average Number of Tokens Completion** ** (Thinking + Response)** | **Average Number of Tokens (Response** ** Only)** | **Average Number of Tokens (Thinking Only)** | **Percentage of Thinking Completed** ** (6,000 Maximum output Token)** |
+| **Experiment** | **Overall Accuracy** | **Average Number of Prompt Tokens** | **Average Number of Tokens Completion**  **(Thinking + Response)** | **Average Number of Tokens (Response**  **Only)** | **Average Number of Tokens (Thinking Only)** | **Percentage of Thinking Completed**  **(6,000 Maximum output Token)** |
 | --- | --- | --- | --- | --- | --- | --- |
 | Baseline DeepSeek | 8.75 | **288** | 3334 | 271 | 3063 | 80.0% |
 | Prompt Optimized DeepSeek | 11 | 326 | 1925 | 27 | 1898 | 90.3% |
@@ -289,7 +289,7 @@ holes.\n\nDay1:\n\nFill9:84-9=75. Since75>0, dog digs6:75+6=81.\n\nDay2:\n\n81-9
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2024/11/20/image7-1-100x100.jpeg)**Shreyas Subramanian** is a Principal Data Scientist and helps customers by using generative AI and deep learning to solve their business challenges using AWS services. Shreyas has a background in large-scale optimization and ML and in the use of ML and reinforcement learning for accelerating optimization tasks.
 
-![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2024/11/20/donshen.jpeg)**Zhengyuan Shen **is an Applied Scientist at Amazon Bedrock, specializing in foundational models and ML modeling for complex tasks including natural language and structured data understanding. He is passionate about leveraging innovative ML solutions to enhance products or services, thereby simplifying the lives of customers through a seamless blend of science and engineering. Outside work, he enjoys sports and cooking.
+![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2024/11/20/donshen.jpeg)**Zhengyuan Shen** is an Applied Scientist at Amazon Bedrock, specializing in foundational models and ML modeling for complex tasks including natural language and structured data understanding. He is passionate about leveraging innovative ML solutions to enhance products or services, thereby simplifying the lives of customers through a seamless blend of science and engineering. Outside work, he enjoys sports and cooking.
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/03/07/xuaqi-1.jpeg)**Xuan Qi** is an Applied Scientist at Amazon Bedrock, where she applies her background in physics to tackle complex challenges in machine learning and artificial intelligence. Xuan is passionate about translating scientific concepts into practical applications that drive tangible improvements in technology. Her work focuses on creating more intuitive and efficient AI systems that can better understand and interact with the world. Outside of her professional pursuits, Xuan finds balance and creativity through her love for dancing and playing the violin, bringing the precision and harmony of these arts into her scientific endeavors.
 

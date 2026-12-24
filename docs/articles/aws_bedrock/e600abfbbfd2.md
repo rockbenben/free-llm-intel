@@ -5,13 +5,12 @@ original_title: Discover tools at runtime with AWS Agent Registry
 url: https://aws.amazon.com/blogs/machine-learning/discover-tools-at-runtime-with-aws-agent-registry
 date: 2026-10-20
 lang: zh
-captured: 2026-10-24
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: e699270eb690
+body_sha: efd054c9535c
 ---
-
 
 # 使用 AWS Agent Registry 在运行时发现工具
 
@@ -27,7 +26,7 @@ body_sha: e699270eb690
 
 本示例中的编排器 agent 对工具或 agent 没有任何内置知识。
 
-![Comparison of hardcoded tool endpoints versus runtime discovery with AWS Agent Registry](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21108-1-1.png)
+[![Comparison of hardcoded tool endpoints versus runtime discovery with AWS Agent Registry](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21108-1-1.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21108-1-1.png)
 
 图 1：没有 AWS Agent Registry 时（左侧），端点是硬编码的，新增一个 agent 意味着修改代码并重新部署。使用 AWS Agent Registry 时（右侧），编排器通过语义搜索发现能力，新的集成在注册并获得批准后即可使用
 
@@ -43,7 +42,7 @@ body_sha: e699270eb690
 
 一个临时的内部 agent 仅用动态发现的工具构建。large language model（LLM）为请求挑选合适的工具，结果经过综合后返回给用户。这一轮结束后，内部 agent 及其客户端会被拆除。下一个请求会获得一次全新的搜索和一套全新的工具。
 
-![End-to-end architecture: the orchestrator queries AWS Agent Registry, then invokes MCP servers through AgentCore Gateway and A2A agents on AgentCore runtime](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21108-2-1.png)
+[![End-to-end architecture: the orchestrator queries AWS Agent Registry, then invokes MCP servers through AgentCore Gateway and A2A agents on AgentCore runtime](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21108-2-1.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21108-2-1.png)
 
 图 2：端到端架构。Amazon Bedrock AgentCore runtime 上的单个编排器查询 AWS Agent Registry。匹配的 MCP server 通过 Amazon Bedrock AgentCore Gateway 调用，匹配的 A2A agent 则在 Amazon Bedrock AgentCore runtime 上调用
 
@@ -176,7 +175,7 @@ records = response.get("registryRecords", [])
 
 编排器是一个部署到 [Amazon Bedrock AgentCore runtime](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime.html) 的 [Strands agent](https://strandsagents.com/latest/)。它暴露 `discover_and_execute`，该方法搜索 Registry、解析每个返回的描述符、创建相应的 [MCP](https://modelcontextprotocol.io/) 或 [A2A](https://a2a-protocol.org/latest/) 客户端，并仅用这些被发现的能力构建一个请求作用域的内部 agent。
 
-![The orchestrator’s per-request flow, where an outer agent searches the Registry and assembles a request-scoped inner agent from the results](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21108-3-1.png)
+[![The orchestrator’s per-request flow, where an outer agent searches the Registry and assembles a request-scoped inner agent from the results](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21108-3-1.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/ML-21108-3-1.png)
 
 图 3：编排器的逐请求流程。外层 agent 把用户请求转换为一次 Registry 搜索。内部 agent 由搜索结果组装而成，并在该轮结束时拆除
 
@@ -330,3 +329,6 @@ AWS Agent Registry 已[正式可用](https://aws.amazon.com/about-aws/whats-new/
 - [AWS Agent Registry 正式可用技术博客文章](https://aws.amazon.com/blogs/machine-learning/manage-agents-tools-and-skills-at-scale-with-aws-agent-registry/)
 
 ## 关于作者
+
+- Vibhu Pareek
+- Shubham Gupta

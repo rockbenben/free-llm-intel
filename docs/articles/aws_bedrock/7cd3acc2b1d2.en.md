@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Orchestrate an intelligent document processing workflow using tools in Amazon Bedrock
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/orchestrate-an-intelligent-document-processing-workflow-using-tools-in-amazon-bedrock
 date: 2025-02-21
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: ab8dc1532841
+body_sha: 5cd45870df38
 ---
 
 # Orchestrate an intelligent document processing workflow using tools in Amazon Bedrock
@@ -35,8 +35,16 @@ This intelligent document processing solution uses Amazon Bedrock FMs to orchest
 
 The solution employs a strategic multi-model approach, optimizing for both performance and cost by selecting the most appropriate model for each task:
 
-- [Anthropic’s Claude 3 Haiku](https://aws.amazon.com/blogs/aws/upgraded-claude-3-5-sonnet-from-anthropic-available-now-computer-use-public-beta-and-claude-3-5-haiku-coming-soon-in-amazon-bedrock/) – Serves as the workflow orchestrator due to its low latency and cost-effectiveness. This model’s strong reasoning and tool use abilities make it ideal for the following:   Coordinating the overall document processing pipeline  Making routing decisions for different document types  Invoking appropriate processing functions  Managing the workflow state
-- [Anthropic’s Claude 3.5 Sonnet (v2)](https://aws.amazon.com/blogs/aws/upgraded-claude-3-5-sonnet-from-anthropic-available-now-computer-use-public-beta-and-claude-3-5-haiku-coming-soon-in-amazon-bedrock/) – Used for its advanced reasoning capabilities, notably strong visual processing abilities, particularly excelling at interpreting charts and graphs. Its key strengths include:   Interpreting complex document layouts and structure  Extracting text from tables and forms  Processing medical charts and handwritten notes  Converting unstructured visual information into structured data
+- [Anthropic’s Claude 3 Haiku](https://aws.amazon.com/blogs/aws/upgraded-claude-3-5-sonnet-from-anthropic-available-now-computer-use-public-beta-and-claude-3-5-haiku-coming-soon-in-amazon-bedrock/) – Serves as the workflow orchestrator due to its low latency and cost-effectiveness. This model’s strong reasoning and tool use abilities make it ideal for the following:
+    - Coordinating the overall document processing pipeline
+    - Making routing decisions for different document types
+    - Invoking appropriate processing functions
+    - Managing the workflow state
+- [Anthropic’s Claude 3.5 Sonnet (v2)](https://aws.amazon.com/blogs/aws/upgraded-claude-3-5-sonnet-from-anthropic-available-now-computer-use-public-beta-and-claude-3-5-haiku-coming-soon-in-amazon-bedrock/) – Used for its advanced reasoning capabilities, notably strong visual processing abilities, particularly excelling at interpreting charts and graphs. Its key strengths include:
+    - Interpreting complex document layouts and structure
+    - Extracting text from tables and forms
+    - Processing medical charts and handwritten notes
+    - Converting unstructured visual information into structured data
 
 Through the Amazon Bedrock Converse API’s standardized tool use (function calling) interface, these models can work together seamlessly to invoke document processing functions, call external APIs for data validation, trigger storage operations, and execute content transformation tasks. The API serves as the foundation for this intelligent workflow, providing a unified interface for model communication while maintaining conversation state throughout the processing pipeline. The API’s standardized approach to tool definition and function calling provides consistent interaction patterns across different processing stages. For more details on how tool use works, refer to [The complete tool use workflow](https://github.com/aws-samples/prompt-engineering-with-anthropic-claude-v-3/blob/main/10_2_3_Complete_Tool_Use_Workflow.ipynb).
 
@@ -70,14 +78,14 @@ This self-orchestrated workflow demonstrates how modern generative AI solutions 
 
 ## Deploy the solution
 
-- Create an Amazon SageMaker domain. For instructions, see Use quick setup for Amazon SageMaker AI.
-- Launch SageMaker Studio, then create and launch a JupyterLab space. For instructions, see Create a space.
-- Create a guardrail. Focus on adding sensitive information filters that would mask PII or PHI.
-- Clone the code from the GitHub repository: `git clone https://github.com/aws-samples/anthropic-on-aws.git`
-- Change the directory to the root of the cloned repository: `cd medical-idp`
-- Install dependencies: `pip install -r requirements.txt`
-- Update setup.sh with the guardrail ID you created in Step 3. Then set the ENV variable: `source setup.sh`
-- Finally, start the Streamlit application: `streamlit run streamlit_app.py`
+1. Create an Amazon SageMaker domain. For instructions, see Use quick setup for Amazon SageMaker AI.
+2. Launch SageMaker Studio, then create and launch a JupyterLab space. For instructions, see Create a space.
+3. Create a guardrail. Focus on adding sensitive information filters that would mask PII or PHI.
+4. Clone the code from the GitHub repository: `git clone https://github.com/aws-samples/anthropic-on-aws.git`
+5. Change the directory to the root of the cloned repository: `cd medical-idp`
+6. Install dependencies: `pip install -r requirements.txt`
+7. Update setup.sh with the guardrail ID you created in Step 3. Then set the ENV variable: `source setup.sh`
+8. Finally, start the Streamlit application: `streamlit run streamlit_app.py`
 
 Now you’re ready to explore the intelligent document processing workflow using Amazon Bedrock.
 
@@ -163,7 +171,7 @@ class DocumentClassifier:
         self.sonnet_3_5_bedrock_utils = BedrockUtils(
             model_id=ModelIDs.anthropic_claude_3_5_sonnet
         )
-        
+
     def categorize_document(self, file_paths):
         # Convert documents to binary format for model processing
         binary_data_array = []
@@ -176,7 +184,7 @@ class DocumentClassifier:
             {"image": {"format": media_type, "source": {"bytes": data}}}
             for data, media_type in binary_data_array
         ]
-        
+
         # Create classification request
         message_list = [{
             "role": 'user',
@@ -185,13 +193,13 @@ class DocumentClassifier:
                 {"text": "What types of document is in this image?"}
             ]
         }]
-        
+
         # Define system message for classification
         system_message = [{
             "text": '''You are a medical document processing agent. 
                       Categorize images as: INTAKE_FORM, INSURANCE_CARD, or DOC_NOTES'''
         }]
-        
+
         # Get classification from model
         response = self.sonnet_3_5_bedrock_utils.invoke_bedrock(
             message_list=message_list,
@@ -222,7 +230,7 @@ def extract_info(self, file_paths):
                     '''}
         ]
     }]
-    
+
     system_message = [{
         "text": '''You are a medical consultation agent with expertise in diagnosing and treating various health conditions.
                    You have a deep understanding of human anatomy, physiology, and medical knowledge across different specialties.
@@ -231,7 +239,7 @@ def extract_info(self, file_paths):
 Associate a confidence score to each extracted information. This should reflect how confident the model in the extracted value matched the requested entity.
         '''}
     ]
-    
+
     response = self.bedrock_utils.invoke_bedrock(
         message_list=message_list,
         system_message=system_message

@@ -1,15 +1,15 @@
 ---
 vendor: aws_bedrock
-title: Orchestrate an intelligent document processing workflow using tools in Amazon Bedrock
+title: 使用 Amazon Bedrock 中的工具编排智能文档处理工作流
 original_title: Orchestrate an intelligent document processing workflow using tools in Amazon Bedrock
 url: https://aws.amazon.com/blogs/machine-learning/orchestrate-an-intelligent-document-processing-workflow-using-tools-in-amazon-bedrock
 date: 2025-02-21
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 1145e0a43150
+body_sha: b032288c3295
 ---
 
 # 使用 Amazon Bedrock 中的工具编排智能文档处理工作流
@@ -36,8 +36,16 @@ body_sha: 1145e0a43150
 
 该方案采用战略性的多模型方法，通过为每项任务选择最合适的模型来同时优化性能与成本：
 
-- [Anthropic 的 Claude 3 Haiku](https://aws.amazon.com/blogs/aws/upgraded-claude-3-5-sonnet-from-anthropic-available-now-computer-use-public-beta-and-claude-3-5-haiku-coming-soon-in-amazon-bedrock/) – 因其低延迟和高成本效益而担任工作流编排器。该模型强大的推理和工具使用能力使其非常适合以下工作：协调整个文档处理 pipeline；为不同文档类型做出路由决策；调用合适的处理函数；管理工作流状态
-- [Anthropic 的 Claude 3.5 Sonnet (v2)](https://aws.amazon.com/blogs/aws/upgraded-claude-3-5-sonnet-from-anthropic-available-now-computer-use-public-beta-and-claude-3-5-haiku-coming-soon-in-amazon-bedrock/) – 因其先进的推理能力而被采用，尤其是强大的视觉处理能力，在解读图表方面尤为出色。其关键优势包括：解读复杂的文档布局与结构；从表格和表单中提取文本；处理医疗图表和手写笔记；把非结构化的视觉信息转换为结构化数据
+- [Anthropic 的 Claude 3 Haiku](https://aws.amazon.com/blogs/aws/upgraded-claude-3-5-sonnet-from-anthropic-available-now-computer-use-public-beta-and-claude-3-5-haiku-coming-soon-in-amazon-bedrock/) – 因其低延迟和高成本效益而担任工作流编排器。该模型强大的推理和工具使用能力使其非常适合以下工作：
+    - 协调整个文档处理 pipeline
+    - 为不同文档类型做出路由决策
+    - 调用合适的处理函数
+    - 管理工作流状态
+- [Anthropic 的 Claude 3.5 Sonnet (v2)](https://aws.amazon.com/blogs/aws/upgraded-claude-3-5-sonnet-from-anthropic-available-now-computer-use-public-beta-and-claude-3-5-haiku-coming-soon-in-amazon-bedrock/) – 因其先进的推理能力而被采用，尤其是强大的视觉处理能力，在解读图表方面尤为出色。其关键优势包括：
+    - 解读复杂的文档布局与结构
+    - 从表格和表单中提取文本
+    - 处理医疗图表和手写笔记
+    - 把非结构化的视觉信息转换为结构化数据
 
 通过 Amazon Bedrock Converse API 标准化的工具使用（函数调用）接口，这些模型可以无缝协作，调用文档处理函数、调用外部 API 进行数据校验、触发存储操作并执行内容转换任务。该 API 是这一智能工作流的基础，为模型通信提供统一接口，并在整个处理 pipeline 中保持会话状态。该 API 对工具定义和函数调用的标准化方式，为不同处理阶段提供了一致的交互模式。关于工具使用如何工作的更多细节，请参阅[完整的工具使用工作流](https://github.com/aws-samples/prompt-engineering-with-anthropic-claude-v-3/blob/main/10_2_3_Complete_Tool_Use_Workflow.ipynb)。
 
@@ -71,14 +79,14 @@ body_sha: 1145e0a43150
 
 ## 部署解决方案
 
-- 创建一个 Amazon SageMaker 域。相关说明请参阅“Amazon SageMaker AI 快速设置”。
-- 启动 SageMaker Studio，然后创建并启动一个 JupyterLab 空间。相关说明请参阅“创建空间”。
-- 创建一个 guardrail。重点是添加会掩码 PII 或 PHI 的敏感信息过滤器。
-- 从 GitHub 仓库克隆代码：`git clone https://github.com/aws-samples/anthropic-on-aws.git`
-- 切换目录到克隆仓库的根目录：`cd medical-idp`
-- 安装依赖：`pip install -r requirements.txt`
-- 用你在第 3 步创建的 guardrail ID 更新 setup.sh。然后设置 ENV 变量：`source setup.sh`
-- 最后，启动 Streamlit 应用：`streamlit run streamlit_app.py`
+1. 创建一个 Amazon SageMaker 域。相关说明请参阅“Amazon SageMaker AI 快速设置”。
+2. 启动 SageMaker Studio，然后创建并启动一个 JupyterLab 空间。相关说明请参阅“创建空间”。
+3. 创建一个 guardrail。重点是添加会掩码 PII 或 PHI 的敏感信息过滤器。
+4. 从 GitHub 仓库克隆代码：`git clone https://github.com/aws-samples/anthropic-on-aws.git`
+5. 切换目录到克隆仓库的根目录：`cd medical-idp`
+6. 安装依赖：`pip install -r requirements.txt`
+7. 用你在第 3 步创建的 guardrail ID 更新 setup.sh。然后设置 ENV 变量：`source setup.sh`
+8. 最后，启动 Streamlit 应用：`streamlit run streamlit_app.py`
 
 现在你可以开始探索使用 Amazon Bedrock 的智能文档处理工作流了。
 
@@ -164,7 +172,7 @@ class DocumentClassifier:
         self.sonnet_3_5_bedrock_utils = BedrockUtils(
             model_id=ModelIDs.anthropic_claude_3_5_sonnet
         )
-        
+
     def categorize_document(self, file_paths):
         # Convert documents to binary format for model processing
         binary_data_array = []
@@ -177,7 +185,7 @@ class DocumentClassifier:
             {"image": {"format": media_type, "source": {"bytes": data}}}
             for data, media_type in binary_data_array
         ]
-        
+
         # Create classification request
         message_list = [{
             "role": 'user',
@@ -186,13 +194,13 @@ class DocumentClassifier:
                 {"text": "What types of document is in this image?"}
             ]
         }]
-        
+
         # Define system message for classification
         system_message = [{
             "text": '''You are a medical document processing agent. 
                       Categorize images as: INTAKE_FORM, INSURANCE_CARD, or DOC_NOTES'''
         }]
-        
+
         # Get classification from model
         response = self.sonnet_3_5_bedrock_utils.invoke_bedrock(
             message_list=message_list,
@@ -223,7 +231,7 @@ def extract_info(self, file_paths):
                     '''}
         ]
     }]
-    
+
     system_message = [{
         "text": '''You are a medical consultation agent with expertise in diagnosing and treating various health conditions.
                    You have a deep understanding of human anatomy, physiology, and medical knowledge across different specialties.
@@ -232,7 +240,7 @@ def extract_info(self, file_paths):
 Associate a confidence score to each extracted information. This should reflect how confident the model in the extracted value matched the requested entity.
         '''}
     ]
-    
+
     response = self.bedrock_utils.invoke_bedrock(
         message_list=message_list,
         system_message=system_message

@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Accelerate benefits claims processing with Amazon Bedrock Data Automation
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/accelerate-benefits-claims-processing-with-amazon-bedrock-data-automation
 date: 2025-09-25
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 28f45c142bbb
+body_sha: e717c301a6a0
 ---
 
 # Accelerate benefits claims processing with Amazon Bedrock Data Automation
@@ -27,9 +27,20 @@ When an employee or beneficiary pays out of pocket for an expense covered under 
 
 The claims processing workflow involves several critical steps:
 
-- **Document intake and processing** – The system receives and categorizes submitted documentation, including:  Medical records and prescriptions Proof of payment documentation Supporting forms and eligibility verification
-- **Payment verification processing **– For check-based reimbursements, the system must complete the following steps:  Extract information from check images, including the account number and routing number contained in the MICR line Verify payee and payer names against the information provided during the claim submission process Confirm payment amounts match the claimed expenses Flag discrepancies for human review
-- **Adjudication and reimbursement **– When verification is complete, the system performs several actions:  Determine eligibility based on plan rules and coverage limits Calculate appropriate reimbursement amounts Initiate payment processing through direct deposit or check issuance Provide notification to the claimant regarding the status of their reimbursement
+- **Document intake and processing** – The system receives and categorizes submitted documentation, including:
+    - Medical records and prescriptions
+    - Proof of payment documentation
+    - Supporting forms and eligibility verification
+- **Payment verification processing** – For check-based reimbursements, the system must complete the following steps:
+    - Extract information from check images, including the account number and routing number contained in the MICR line
+    - Verify payee and payer names against the information provided during the claim submission process
+    - Confirm payment amounts match the claimed expenses
+    - Flag discrepancies for human review
+- **Adjudication and reimbursement** – When verification is complete, the system performs several actions:
+    - Determine eligibility based on plan rules and coverage limits
+    - Calculate appropriate reimbursement amounts
+    - Initiate payment processing through direct deposit or check issuance
+    - Provide notification to the claimant regarding the status of their reimbursement
 
 In this post, we walk through a real-world scenario to make the complexity of this multi-step process clearer. The following example demonstrates how Amazon Bedrock Data Automation can streamline the claims processing workflow, from initial submission to final reimbursement.
 
@@ -51,8 +62,10 @@ When a beneficiary uploads supporting documents (check image and pharmacy receip
 
 After documents are ingested, the system immediately begins with intelligent data extraction:
 
-- The S3 object upload triggers an [AWS Lambda](https://aws.amazon.com/lambda) function, which invokes the [Amazon Bedrock Data Automation project](https://docs.aws.amazon.com/bedrock/latest/userguide/bda-projects.html).
-- Amazon Bedrock Data Automation uses [blueprints](https://docs.aws.amazon.com/bedrock/latest/userguide/bda-blueprint-info.html) for file processing and extraction. [Blueprints](https://docs.aws.amazon.com/bedrock/latest/userguide/bda-blueprint-info.html) are artifacts used to configure file processing business logic by specifying a list of field names for data extraction, along with their desired data formats (string, number, or Boolean) and natural language context for data normalization and validation rules. Amazon Bedrock Data Automation provides a catalog of sample blueprints out of the box. You can [create a custom blueprint](https://docs.aws.amazon.com/bedrock/latest/userguide/bda-idp.html) for your unique document types that aren’t predefined in the catalog. This solution uses two blueprints designed for different document types, as shown in the following screenshot:  The catalog blueprint `US-Bank-Check` for check processing. The custom blueprint `benefit-claims-pharmacy-receipt-blueprint` for pharmacy-specific receipts.
+1. The S3 object upload triggers an [AWS Lambda](https://aws.amazon.com/lambda) function, which invokes the [Amazon Bedrock Data Automation project](https://docs.aws.amazon.com/bedrock/latest/userguide/bda-projects.html).
+2. Amazon Bedrock Data Automation uses [blueprints](https://docs.aws.amazon.com/bedrock/latest/userguide/bda-blueprint-info.html) for file processing and extraction. [Blueprints](https://docs.aws.amazon.com/bedrock/latest/userguide/bda-blueprint-info.html) are artifacts used to configure file processing business logic by specifying a list of field names for data extraction, along with their desired data formats (string, number, or Boolean) and natural language context for data normalization and validation rules. Amazon Bedrock Data Automation provides a catalog of sample blueprints out of the box. You can [create a custom blueprint](https://docs.aws.amazon.com/bedrock/latest/userguide/bda-idp.html) for your unique document types that aren’t predefined in the catalog. This solution uses two blueprints designed for different document types, as shown in the following screenshot:
+    1. The catalog blueprint `US-Bank-Check` for check processing.
+    2. The custom blueprint `benefit-claims-pharmacy-receipt-blueprint` for pharmacy-specific receipts.
 
 ![Image showing Bedrock Data Automation Project with two blueprints](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/09/22/image-2-Bedrock-Data-Automation-Project-with-two-blueprints.png)
 

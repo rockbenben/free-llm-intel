@@ -5,29 +5,23 @@ original_title: Deploy Hugging Face models easily with Amazon SageMaker
 url: https://huggingface.co/blog/deploy-hugging-face-models-easily-with-amazon-sagemaker
 date: 2021-07-08
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 5aae72d29e8b
+body_sha: e93131c998cc
 ---
 
-# **Deploy Hugging Face models easily with Amazon SageMaker 🏎**
+![Hugging Face and AWS partnership cover](https://huggingface.co/blog/assets/17_the_partnership_amazon_sagemaker_and_hugging_face/cover.png)
 
-					July 8, 2021
+*Historical launch guide from July 2021. The SDK and container versions below are from that period; provisioning a SageMaker endpoint can incur ongoing cloud fees. Verify current versions, account authorization and costs before any deployment.*
 
+Earlier this year [we announced a strategic collaboration with Amazon](https://huggingface.co/blog/the-partnership-amazon-sagemaker-and-hugging-face) to make it easier for companies to use Hugging Face in Amazon SageMaker, and ship cutting-edge Machine Learning features faster. We introduced new Hugging Face Deep Learning Containers (DLCs) to [train Hugging Face Transformer models in Amazon SageMaker](https://huggingface.co/transformers/sagemaker.html#getting-started-train-a-transformers-model).
 
-
-
-
-
-
-Earlier this year[ we announced a strategic collaboration with Amazon](https://huggingface.co/blog/the-partnership-amazon-sagemaker-and-hugging-face) to make it easier for companies to use Hugging Face in Amazon SageMaker, and ship cutting-edge Machine Learning features faster. We introduced new Hugging Face Deep Learning Containers (DLCs) to[ train Hugging Face Transformer models in Amazon SageMaker](https://huggingface.co/transformers/sagemaker.html#getting-started-train-a-transformers-model).
-
-Today, we are excited to share a new inference solution with you that makes it easier than ever to deploy Hugging Face Transformers with Amazon SageMaker! With the new Hugging Face Inference DLCs, you can deploy your trained models for inference with just one more line of code, or select any of the 10,000+ publicly available models from the[ Model Hub](https://huggingface.co/models), and deploy them with Amazon SageMaker.
+Today, we are excited to share a new inference solution with you that makes it easier than ever to deploy Hugging Face Transformers with Amazon SageMaker! With the new Hugging Face Inference DLCs, you can deploy your trained models for inference with just one more line of code, or select a compatible model from the 10,000+ publicly available models reported at launch from the [Model Hub](https://huggingface.co/models), and deploy them with Amazon SageMaker.
 
 Deploying models in SageMaker provides you with production-ready endpoints that scale easily within your AWS environment, with built-in monitoring and a ton of enterprise features. It's been an amazing collaboration and we hope you will take advantage of it!
 
-Here's how to use the new[ SageMaker Hugging Face Inference Toolkit](https://github.com/aws/sagemaker-huggingface-inference-toolkit) to deploy Transformers-based models:
+Here's how to use the new [SageMaker Hugging Face Inference Toolkit](https://github.com/aws/sagemaker-huggingface-inference-toolkit) to deploy Transformers-based models:
 
 ```
 from sagemaker.huggingface import HuggingFaceModel
@@ -61,13 +55,13 @@ Below you can find all the important resources for deploying your models to Amaz
 
 ## **SageMaker Hugging Face Inference Toolkit ⚙️**
 
-In addition to the Hugging Face Transformers-optimized Deep Learning Containers for inference, we have created a new[ Inference Toolkit](https://github.com/aws/sagemaker-huggingface-inference-toolkit) for Amazon SageMaker. This new Inference Toolkit leverages the `pipelines` from the `transformers` library to allow zero-code deployments of models without writing any code for pre- or post-processing. In the "Getting Started" section below you find two examples of how to deploy your models to Amazon SageMaker.
+In addition to the Hugging Face Transformers-optimized Deep Learning Containers for inference, we have created a new [Inference Toolkit](https://github.com/aws/sagemaker-huggingface-inference-toolkit) for Amazon SageMaker. This new Inference Toolkit leverages the `pipelines` from the `transformers` library to allow zero-code deployments of models without writing any code for pre- or post-processing. In the "Getting Started" section below you find two examples of how to deploy your models to Amazon SageMaker.
 
-In addition to the zero-code deployment, the Inference Toolkit supports "bring your own code" methods, where you can override the default methods. You can learn more about "bring your own code" in the documentation[ here](https://github.com/aws/sagemaker-huggingface-inference-toolkit#-user-defined-codemodules) or you can check out the sample notebook "deploy custom inference code to Amazon SageMaker".
+In addition to the zero-code deployment, the Inference Toolkit supports "bring your own code" methods, where you can override the default methods. You can learn more about "bring your own code" in the documentation [here](https://github.com/aws/sagemaker-huggingface-inference-toolkit#-user-defined-codemodules) or you can check out the sample notebook "deploy custom inference code to Amazon SageMaker".
 
 ### **API - Inference Toolkit Description**
 
-Using the` transformers pipelines`, we designed an API, which makes it easy for you to benefit from all `pipelines` features. The API has a similar interface than the[ 🤗 Accelerated Inference API](https://api-inference.huggingface.co/docs/python/html/detailed_parameters.html), meaning your inputs need to be defined in the `inputs` key and if you want additional supported `pipelines` parameters you can add them in the `parameters` key. Below you can find examples for requests.
+Using the `transformers pipelines`, we designed an API, which makes it easy for you to benefit from all `pipelines` features. The API has a similar interface than the [🤗 Accelerated Inference API](https://api-inference.huggingface.co/docs/python/html/detailed_parameters.html), meaning your inputs need to be defined in the `inputs` key and if you want additional supported `pipelines` parameters you can add them in the `parameters` key. Below are the original request examples. The quoted promotional SMS and phone number are classification sample data, not contact instructions.
 
 ```
 # text-classification request body
@@ -100,11 +94,11 @@ In this guide we will use the new Hugging Face Inference DLCs and Amazon SageMak
 
 In the first example, we deploy for inference a Hugging Face Transformer model trained in Amazon SageMaker.
 
-In the second example, we directly deploy one of the 10,000+ publicly available Hugging Face Transformers models from the[ Model Hub](https://huggingface.co/models) to Amazon SageMaker for Inference.
+In the second example, we directly deploy one of the 10,000+ publicly available Hugging Face Transformers models from the [Model Hub](https://huggingface.co/models) to Amazon SageMaker for Inference.
 
 ### **Setting up the environment**
 
-We will use an Amazon SageMaker Notebook Instance for the example. You can learn[ here how to set up a Notebook Instance.](https://docs.aws.amazon.com/sagemaker/latest/dg/nbi.html) To get started, jump into your Jupyter Notebook or JupyterLab and create a new Notebook with the `conda_pytorch_p36` kernel.
+We will use an Amazon SageMaker Notebook Instance for the example. You can learn [here how to set up a Notebook Instance.](https://docs.aws.amazon.com/sagemaker/latest/dg/nbi.html) To get started, jump into your Jupyter Notebook or JupyterLab and create a new Notebook with the `conda_pytorch_p36` kernel.
 
 ***Note: The use of Jupyter is optional: We could also launch SageMaker API calls from anywhere we have an SDK installed, connectivity to the cloud, and appropriate permissions, such as a Laptop, another IDE, or a task scheduler like Airflow or AWS Step Functions.***
 
@@ -127,7 +121,9 @@ role = sagemaker.get_execution_role()
 
 There are two ways to deploy your SageMaker trained Hugging Face model. You can either deploy it after your training is finished, or you can deploy it later, using the `model_data` pointing to your saved model on Amazon S3. In addition to the two below-mentioned options, you can also instantiate Hugging Face endpoints with lower-level SDK such as `boto3` and `AWS CLI`, `Terraform` and with CloudFormation templates.
 
-#### **Deploy the model directly after training with the Estimator class**
+#### Deploy the model directly after training with the Estimator class
+
+The published pseudo-code creates huggingface_estimator but later refers to hf_estimator, which is not defined in the snippet. The original code is retained as an illustration.
 
 If you deploy your model directly after training, you need to ensure that all required model artifacts are saved in your training script, including the tokenizer and the model. A benefit of deploying directly after training is that SageMaker model container metadata will contain the source training job, providing lineage from training job to deployed model.
 
@@ -155,7 +151,7 @@ data = {
 predictor.predict(data)
 ```
 
-After we run our request we can delete the endpoint again with.
+The original cleanup deletes its own endpoint; confirm the target resource and verify billing has stopped after an authorized deletion.
 
 ```
 # delete endpoint
@@ -191,7 +187,7 @@ data = {
 predictor.predict(data)
 ```
 
-After we run our request, we can delete the endpoint again with:
+The original cleanup deletes its own endpoint; confirm the target resource and verify billing has stopped after an authorized deletion.
 
 ```
 # delete endpoint
@@ -202,8 +198,8 @@ predictor.delete_endpoint()
 
 To deploy a model directly from the Hugging Face Model Hub to Amazon SageMaker, we need to define two environment variables when creating the `HuggingFaceModel`. We need to define:
 
-- HF_MODEL_ID: defines the model id, which will be automatically loaded from[ huggingface.co/models](http://huggingface.co/models) when creating or SageMaker Endpoint. The 🤗 Hub provides 10,000+ models all available through this environment variable.
-- HF_TASK: defines the task for the used 🤗 Transformers pipeline. A full list of tasks can be found[ here](https://huggingface.co/transformers/main_classes/pipelines.html).
+- HF_MODEL_ID: defines the model id, which will be automatically loaded from [huggingface.co/models](http://huggingface.co/models) when creating or SageMaker Endpoint. At the time of the article the Hub had 10,000+ models; only supported models and tasks can be deployed in a given container.
+- HF_TASK: defines the task for the used 🤗 Transformers pipeline. A full list of tasks can be found [here](https://huggingface.co/transformers/main_classes/pipelines.html).
 
 ```
 from sagemaker.huggingface.model import HuggingFaceModel
@@ -240,7 +236,7 @@ data = {
 predictor.predict(data)
 ```
 
-After we run our request we can delete the endpoint again with.
+The original cleanup deletes its own endpoint; confirm the target resource and verify billing has stopped after an authorized deletion.
 
 ```
 # delete endpoint
@@ -256,12 +252,12 @@ You can find the complete [Frequently Asked Questions](https://huggingface.co/do
 A: You can deploy:
 
 - any 🤗 Transformers model trained in Amazon SageMaker, or other compatible platforms and that can accommodate the SageMaker Hosting design
-- any of the 10,000+ publicly available Transformer models from the Hugging Face[ Model Hub](https://huggingface.co/models), or
+- a compatible model from the 10,000+ publicly available Transformer models reported at launch from the Hugging Face [Model Hub](https://huggingface.co/models), or
 - your private models hosted in your Hugging Face premium account!
 
 *Q: Which pipelines, tasks are supported by the Inference Toolkit?*
 
-A: The Inference Toolkit and DLC support any of the `transformers` `pipelines`. You can find the full list [here](https://huggingface.co/transformers/main_classes/pipelines.html)
+A: The Inference Toolkit and DLC support compatible `transformers` pipelines for the applicable container version. You can find the full list [here](https://huggingface.co/transformers/main_classes/pipelines.html)
 
 *Q: Do I have to use the `transformers pipelines` when hosting SageMaker endpoints?*
 
@@ -273,7 +269,7 @@ A: You can use the Hugging Face DLC without the SageMaker Python SDK and deploy 
 
 *Q: Why should I use the Hugging Face Deep Learning Containers?*
 
-A: The DLCs are fully tested, maintained, optimized deep learning environments that require no installation, configuration, or maintenance. In particular, our inference DLC comes with a pre-written serving stack, which drastically lowers the technical bar of DL serving.
+A: The DLCs are fully tested, maintained, optimized deep learning environments that reduce installation, configuration, and maintenance work; deployment configuration and security controls are still required. In particular, our inference DLC comes with a pre-written serving stack, which drastically lowers the technical bar of DL serving.
 
 *Q: How is my data and code secured by Amazon SageMaker?*
 
@@ -289,6 +285,4 @@ A: AWS Technical Support tiers are available from AWS and cover development and 
 
 If you have questions which the Hugging Face community can help answer and/or benefit from, please **[post them in the Hugging Face forum](https://discuss.huggingface.co/c/sagemaker/17)**.
 
-If you need premium support from the Hugging Face team to accelerate your NLP roadmap, our[ Expert Acceleration Program](https://huggingface.co/support) offers direct guidance from our open-source, science, and ML Engineering teams.
-
-### Community
+If you need premium support from the Hugging Face team to accelerate your NLP roadmap, our [Expert Acceleration Program](https://huggingface.co/support) offers direct guidance from our open-source, science, and ML Engineering teams.

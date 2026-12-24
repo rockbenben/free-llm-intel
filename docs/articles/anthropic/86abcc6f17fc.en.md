@@ -5,25 +5,19 @@ original_title: Agentic coding is straining CI. Here’s how we scaled test impa
 url: https://claude.com/blog/agentic-coding-is-straining-ci-heres-how-we-scaled-test-impact-analysis-at-anthropic
 date: 2026-09-14
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 547cf185f034
+body_sha: b423b1a854f9
 ---
-
-# Agentic coding is straining CI. Here’s how we scaled test impact analysis at Anthropic
 
 Our CI job volume increased 25x over 6 months. We patched our test selection service three times before finding a sustainable solution.
 
-- Category[Claude Code](https://claude.com/blog/category/claude-code)[Enterprise AI](https://claude.com/blog/category/enterprise-ai)
-- Product[Claude Code](https://claude.com/product/claude-code)[Claude Enterprise](https://claude.com/solutions/enterprise)[Claude Tag](https://claude.com/product/tag)
-- DateSeptember 14, 2026
-- Reading time5min
-- Author(s)Sachin Malhotra
-
 ## AI is evolving CI
 
-Anthropic engineers on average ship [8x as much code](https://www.anthropic.com/institute/recursive-self-improvement) per quarter as they did from 2021-2025. Claude authors [80% of that code](https://www.anthropic.com/institute/recursive-self-improvement) and it also plays a large role in [reviewing and approving PRs as well](https://claude.com/blog/how-anthropic-secures-its-ai-native-software-development-lifecycle).
+Anthropic engineers on average ship [8x as much code](https://www.anthropic.com/institute/recursive-self-improvement) per quarter as they did from 2021-2025. Claude authors [80% of that code](https://www.anthropic.com/institute/recursive-self-improvement) and it also plays a large role in [reviewing and approving PRs as well](https://claude.com/resources/articles/how-anthropic-secures-its-ai-native-software-development-lifecycle).
+
+![](https://assets.claude.com/d9ed8b937d3a3a58b07f5158bc49614e6f260936.png)
 
 Writing code is no longer the constraint, and once PR review gets accelerated, CI starts feeling the pressure.
 
@@ -31,9 +25,11 @@ On top of that, the amount of tests across our codebase grew 10x and we added a 
 
 This threatened to overload our test impact analysis service several times. To avoid becoming the next bottleneck, we blew up the whole thing and reimagined what the service's architecture looks like. But getting there was a bumpy path that started with three quick fixes, which lasted 70 days, then 29 days, and then less than a day respectively.
 
-Scaling CI is a challenge more engineering teams are likely to soon face as agents continue to accelerate code generation and review. I anticipate horizontally scaled test selection architecture will become industry standard as teams running agents create both more PRs and more tests.
+Scaling CI is a challenge more engineering teams are likely to soon face as agents continue to accelerate code generation and review. For the companion piece on merges, see [Redesigning source control at Anthropic](https://www.anthropic.com/engineering/redesigning-source-control). I anticipate horizontally scaled test selection architecture will become industry standard as teams running agents create both more PRs and more tests.
 
-In this article, I’ll discuss how we scaled our test impact analysis service at Anthropic and the lesson I learned the hard way: always plan for the exponential. The specific scaling techniques–buying bigger machines, parallelizing processes, or restarting the service (yeah, this one still works surprisingly well) – are common and** not the insights to take from this article.**
+![](https://assets.claude.com/16c9a571f85e5fb9e323c5b751b325ff664973d3.png)
+
+In this article, I’ll discuss how we scaled our test impact analysis service at Anthropic and the lesson I learned the hard way: always plan for the exponential. The specific scaling techniques–buying bigger machines, parallelizing processes, or restarting the service (yeah, this one still works surprisingly well) – are common and **not the insights to take from this article.**
 
 The point is that each of these techniques bought a fraction of the time they did a year ago. On the other hand, overhauling and completely redesigning a service also takes a fraction of the time and is much more sustainable now that writing code is no longer the bottleneck.
 
@@ -41,7 +37,7 @@ The more you can anticipate this strain and plan how your architecture will evol
 
 ## The test impact analysis architecture
 
-Many of my peers work at organizations where every test is **still **run on every change. This works up to a point, but doesn’t scale: CI gates get increasingly long, expensive, and untrustworthy.
+Many of my peers work at organizations where every test is **still** run on every change. This works up to a point, but doesn’t scale: CI gates get increasingly long, expensive, and untrustworthy.
 
 Additionally, humans are great at determining which test failures don’t apply to them while agents will require more context and direction. When they get a specific set of valid tests, they can self-verify and iterate more effectively.
 
@@ -49,10 +45,10 @@ At Anthropic, we built a deterministic test impact analysis or test selection se
 
 Our service depends on two deterministic components staying in sync:
 
-- **A “listener” **records the test results from every CI run.
+- **A “listener”** records the test results from every CI run.
 - **A “selector”** reads the test result history and determines which tests run on which opened PRs.
 
-This is effective, but when there are multiple CI jobs running every second, the listener starts to increasingly fall behind the PR queue. For an [AI-native SDLC](https://claude.com/blog/the-ai-native-sdlc-playbook), a small lag can have a big impact. For example, 20 minutes of listener lag can translate into tens of thousands of test updates not being applied to the selector.
+This is effective, but when there are multiple CI jobs running every second, the listener starts to increasingly fall behind the PR queue. For an [AI-native SDLC](https://claude.com/resources/articles/the-ai-native-sdlc-playbook), a small lag can have a big impact. For example, 20 minutes of listener lag can translate into tens of thousands of test updates not being applied to the selector.
 
 - **If a bad change gets merged**, then a test will start failing for everyone else causing multiple unnecessary investigations.
 - **If a dependency starts flaking**, then flaky reds start blocking merges.
@@ -68,6 +64,8 @@ By October of last year the service was already showing signs of strain, and we 
 
 The first fix was easy: we doubled the cores running the service. We also knew it would be fleeting.
 
+![](https://assets.claude.com/2d86c48166db5529d133483caefba4a58b144850.png)
+
 Conversation recreated. Based on real events.
 
 Even when the trend line was clear, ownership was murky. No one wanted to own another piece of infrastructure. Also, the CI team had bigger fish to fry.
@@ -78,6 +76,8 @@ At this point we were getting paged pretty frequently by the lag building up in 
 
 This would go on for months, and it was helpful not having to constantly remind it of past efforts or context. Claude often argued for an overhaul, but we usually settled on another patch.
 
+![](https://assets.claude.com/efc323a9636207ad3921fe8073d999d25151f207.png)
+
 Verbatim conversation on an internal version of Claude Tag with some redactions.
 
 In February, the exponential growth of CI jobs started to strain the service once again. This time, we decided to parallelize.
@@ -87,6 +87,8 @@ The listener didn’t need a single writer to order test results correctly, it n
 We also knew this fix would be fleeting, but we didn’t realize it would only buy us 29 days.
 
 ### Patch 3: Daily restarts
+
+![](https://assets.claude.com/c7477bb6a3bbf0c94e307a6792b5fb8ea3e19aa9.png)
 
 In March, the process reached its memory limit by mid-afternoon on most weekdays. Again, we looked for quick fixes but:
 
@@ -105,7 +107,11 @@ It was (past) time to redesign the service, and we took Claude’s advice: we ga
 
 Now, any listener worker can process any result, append it to a journal in the in-memory store, and move on without holding anything in memory - stateless and hence, horizontally scalable. A small separate consumer process rolls the journal up into per-test history every few seconds, and the selector can look up relevant result history quickly.
 
-This distributed architecture is more expensive to run, but it is much easier to scale and memory profile than a shaky singleton.This project took three weeks for a single engineer. A year ago it would have been closer to a quarter.
+![](https://assets.claude.com/a3e6f1f6d7c313312c62c7df417de297ae7a3079.png)
+
+This distributed architecture is more expensive to run, but it is much easier to scale and memory profile than a shaky singleton. This project took three weeks for a single engineer. A year ago it would have been closer to a quarter.
+
+![](https://assets.claude.com/5e6a25ec5ab4c71131f6395fc8d1eecdb37b00f5.png)
 
 Queued, unprocessed job-result events, hourly max. Before: a backlog built up most days and grew week over week. After cutover and tuning: flat.
 
@@ -119,75 +125,12 @@ The first difference is that I would account for the AI exponential. CI jobs inc
 
 This has changed the shape of PRs over time at Anthropic as Claude prefers smaller, more granular PRs (another good reason not to run every test against every PR). This has translated into more CI jobs in a given day. Also, the activity level floor is raised as agents push overnight and on weekends, but it remains bursty as human engineers still drive and approve a significant amount of PRs.
 
-My advice to engineering teams is, whether you build or buy, assume your architecture will be at a 25x load within two quarters. Over-engineering as a concept is starting to slightly fade away, or at least the bar is moving much higher. You can now start to account for 10-20x the perceived scale in your v0 designs as long your budget allows for it.
+My advice to engineering teams is, whether you build or buy, assume your architecture will be at a 25x load within two quarters. Over-engineering as a concept is starting to slightly fade away, or at least the bar is moving much higher. You can now start to account for 10-20x the perceived scale in your v0 designs as long as your budget allows for it.
 
-Instrument your services to act as Claude’s eyes and ears. It allows Claude to hill-climb and fix problems incrementally much better and faster than we could manually. In particular, ensure that the same number of CI jobs coming in equals the same going out.
+Instrument your services to act as Claude’s eyes and ears. It allows Claude to [hill-climb and fix problems incrementally](https://claude.dev/blog/automating-eval-design-and-hillclimbing/) much better and faster than we could manually. In particular, ensure that the same number of CI jobs coming in equals the same going out.
 
 Keep state out of the process from the start. I’d also avoid running any critical service as a single instance unless you can measure it and any canary changes. CI is evolving too quickly to proceed any other way.
 
 ## Additional CI resources
 
-I’ve also written how we accelerated [CI on call using Claude Tag](https://claude.com/blog/ai-ci-cd-on-call) (beta).
-
-No items found.
-
-Prev
-
-0
-
-
-5
-
-Next
-
-eBook
-
-FAQ
-
-No items found.
-
-## Related posts
-
-Explore more product news and best practices for teams building with Claude.
-
-Jul 20, 2026
-
-### Working at the frontier: How Rakuten builds agents overnight with Claude Fable 5
-
-Enterprise AI
-
-Working at the frontier: How Rakuten builds agents overnight with Claude Fable 5
-
-Working at the frontier: How Rakuten builds agents overnight with Claude Fable 5
-
-Sep 30, 2026
-
-### How Anthropic's sales team rebuilt inbound with Claude Managed Agents
-
-Enterprise AI
-
-How Anthropic's sales team rebuilt inbound with Claude Managed Agents
-
-How Anthropic's sales team rebuilt inbound with Claude Managed Agents
-
-May 21, 2026
-
-### Claude now works with more security and compliance tools
-
-Enterprise AI
-
-Claude now works with more security and compliance tools
-
-Claude now works with more security and compliance tools
-
-Aug 21, 2026
-
-### The AI-native SDLC playbook
-
-Enterprise AI
-
-The AI-native SDLC playbook
-
-The AI-native SDLC playbook
-
-## Transform how your organization operates with Claude
+I’ve also written how we accelerated [CI on call using Claude Tag](https://claude.com/resources/articles/ai-ci-cd-on-call).

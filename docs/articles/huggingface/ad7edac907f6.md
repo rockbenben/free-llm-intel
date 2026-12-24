@@ -5,14 +5,12 @@ original_title: Five Big Improvements to Gradio MCP Servers
 url: https://huggingface.co/blog/gradio-mcp-updates
 date: 2025-07-17
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: b37f155aa7c4
+body_sha: ed58dbe882cc
 ---
-
-# Gradio MCP Server 的五项重大改进
 
 [Gradio](https://gradio.app) 是用于创建 AI 驱动 Web 应用的开源 Python 包。Gradio 兼容 [MCP server 协议](https://modelcontextprotocol.io/introduction)，为托管在 [Hugging Face Spaces](https://hf.co/spaces) 上的数千个 MCP server 提供支撑。Gradio 团队正在**下重注**，把 Gradio + Spaces 打造为构建和托管 AI 驱动 MCP server 的最佳方式。
 
@@ -22,11 +20,15 @@ body_sha: b37f155aa7c4
 
 如果你尝试过使用一个以文件（图像、视频、音频）作为输入的远程 Gradio MCP server，你可能遇到过这个错误：
 
+![](https://huggingface.co/datasets/freddyaboulton/bucket/resolve/main/MCPError.png)
+
 之所以发生这种情况，是因为 Gradio 服务器托管在另一台机器上，这意味着任何输入文件都必须通过公开 URL 可访问，才能被远程下载。
 
 虽然把文件托管到线上的方法很多，但它们都会给你的工作流增加一个手动步骤。在 LLM agent 时代，我们难道不该指望 agent 替你处理这些吗？
 
 Gradio 现在内置了一个 **"File Upload" MCP server**，agent 可以用它把文件直接上传到你的 Gradio 应用。如果你的 Gradio MCP server 中有工具需要文件输入，连接文档现在会告诉你如何启动 "File Upload" MCP server：
+
+![](https://huggingface.co/datasets/freddyaboulton/bucket/resolve/main/MCPConnectionDocs.png)
 
 关于如何使用该服务器（以及重要的安全注意事项），请在 [Gradio Guides](https://www.gradio.app/guides/file-upload-mcp) 中了解更多。
 
@@ -120,7 +122,7 @@ def sepia(input_img):
     sepia_img /= sepia_img.max()
     return sepia_img
 
-gr.Interface(sepia, "image", "image", 
+gr.Interface(sepia, "image", "image",
              api_description="Apply a sepia filter to any image.")\
             .launch(mcp_server=True)
 ```

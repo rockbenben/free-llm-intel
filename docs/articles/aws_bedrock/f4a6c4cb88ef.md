@@ -5,11 +5,11 @@ original_title: Monitor, compare, and improve models with generative AI online m
 url: https://aws.amazon.com/blogs/machine-learning/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in-sagemaker-ai-optimizer
 date: 2026-12-15
 lang: zh
-captured: 2026-12-16
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 5e6d85f0acca
+body_sha: 05fec281e75d
 ---
 
 # 通过 SageMaker AI 优化器中的生成式 AI 在线模型监控来监控、比较和改进模型
@@ -47,19 +47,19 @@ trace 捕获是端点唯一需要做的改动。没有记录下来的请求和�
 
 生产环境在 SageMaker AI 端点上使用 ml.g7.24xlarge 实例运行来自 Amazon SageMaker JumpStart 的开放权重 Qwen3-32B。本文的目标是降低服务成本：用一个规模只有它四分之一的模型替换它，同时保持对客户的回答质量。离线测试集无法展现候选模型如何应对客户实际提出的问题。*影子变体*可以。SageMaker 会把每个请求发送给生产模型，同时复制一份给影子，但只返回生产模型的响应，因此候选模型会回答真实请求，而任何客户都不会看到它的回答。每个变体都有自己的监控配置，使用相同的评估标准，因此两个模型会在相同的请求上接受同样的评判。你也可以只在影子上添加评估器或提高通过分数。
 
-![架构图。一个带有 Qwen3-32B 生产变体和 Qwen3-8B 影子变体的 SageMaker AI 端点将 trace 写入一个 CloudWatch Logs 日志组。按变体运行的监控器读取这些 trace，用 Amazon Bedrock 评审打分，并将结果写回同一个日志组。通过 CloudWatch dataset 集成，SageMaker AI 优化器的监控页面读取该日志组，而你在 SageMaker AI 优化器中使用该页面。监控器将指标发布到 AWS/SageMaker/OnlineEval 命名空间，用于可选的告警和 SNS 通知，并以 SageMaker Studio 执行角色运行。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-1.png)
+[![架构图。一个带有 Qwen3-32B 生产变体和 Qwen3-8B 影子变体的 SageMaker AI 端点将 trace 写入一个 CloudWatch Logs 日志组。按变体运行的监控器读取这些 trace，用 Amazon Bedrock 评审打分，并将结果写回同一个日志组。通过 CloudWatch dataset 集成，SageMaker AI 优化器的监控页面读取该日志组，而你在 SageMaker AI 优化器中使用该页面。监控器将指标发布到 AWS/SageMaker/OnlineEval 命名空间，用于可选的告警和 SNS 通知，并以 SageMaker Studio 执行角色运行。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-1.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-1.png)
 
 图 1：带影子变体的 SageMaker AI 端点的在线模型监控
 
 图 1 展示了整个流程：
 
-- 客户的问题随用户消息中的政策文本一起到达端点。忠实性评审依据这段文本为回答评分。
-- 对于两个变体，SageMaker AI 端点都会把每个请求和响应作为 OpenTelemetry span 记录到它的 trace 日志组中。
-- 你让 SageMaker AI 优化器设置监控。它在 AI Registry hub 中注册评估标准，并为每个变体创建监控配置。
-- 每 5 分钟，每个监控配置（一个*监控器*）都会读取其变体的 span，使用的是附加了 `AmazonSageMakerAIModelMonitoringAccess` 托管策略的你的 SageMaker Studio 执行角色。
-- Amazon Bedrock 上的内置评审为每条采样的 trace 打分。
-- 监控器将结果作为 OpenTelemetry 记录写入端点的 trace 日志组。每条结果都记录了端点、变体以及它所评分的 trace。监控器还会使用 CloudWatch 嵌入式指标格式（EMF）将评估指标发布到 `AWS/SageMaker/OnlineEval` 命名空间，这样你无需查询日志就能对指标设置告警。
-- 通过 [CloudWatch dataset 集成](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-send-telemetry.html#omni-send-telemetry-forwarding-to-the-dataset)，agent 和 SageMaker Studio 中 SageMaker AI 优化器的**监控**页面会读取该日志组，你在那里查看结果。如果你需要告警，可以在评估指标上创建 CloudWatch 告警，并通过 Amazon Simple Notification Service（Amazon SNS）通知你的团队。
+1. 客户的问题随用户消息中的政策文本一起到达端点。忠实性评审依据这段文本为回答评分。
+2. 对于两个变体，SageMaker AI 端点都会把每个请求和响应作为 OpenTelemetry span 记录到它的 trace 日志组中。
+3. 你让 SageMaker AI 优化器设置监控。它在 AI Registry hub 中注册评估标准，并为每个变体创建监控配置。
+4. 每 5 分钟，每个监控配置（一个*监控器*）都会读取其变体的 span，使用的是附加了 `AmazonSageMakerAIModelMonitoringAccess` 托管策略的你的 SageMaker Studio 执行角色。
+5. Amazon Bedrock 上的内置评审为每条采样的 trace 打分。
+6. 监控器将结果作为 OpenTelemetry 记录写入端点的 trace 日志组。每条结果都记录了端点、变体以及它所评分的 trace。监控器还会使用 CloudWatch 嵌入式指标格式（EMF）将评估指标发布到 `AWS/SageMaker/OnlineEval` 命名空间，这样你无需查询日志就能对指标设置告警。
+7. 通过 [CloudWatch dataset 集成](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-send-telemetry.html#omni-send-telemetry-forwarding-to-the-dataset)，agent 和 SageMaker Studio 中 SageMaker AI 优化器的**监控**页面会读取该日志组，你在那里查看结果。如果你需要告警，可以在评估指标上创建 CloudWatch 告警，并通过 Amazon Simple Notification Service（Amazon SNS）通知你的团队。
 
 ## 先决条件
 
@@ -84,7 +84,7 @@ agent 将这三项关注点映射到三个内置评审，并为每个评审提�
 
 帮助性保持在 5 分或以上：我想捕捉那些正确但消极的回答，我也接受单纯的转交给支持团队算作未通过。每 5 分钟运行一次，并对每个请求评分。
 
-![SageMaker AI 优化器的卡片，询问是否注册三项监控标准（版本 1.0.0），每个内置评审一项：忠实性（0–4）、帮助性（0–6）和专业风格与语气（0–4），每项都说明其检查内容。滑块将通过分数设为 3、5 和 3。一条提示说明内置帮助性评审使用通用评分细则，并提供自定义帮助性评审。按钮：使用自定义帮助性评审，以及保存并注册 3 项标准。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-2.png)
+[![SageMaker AI 优化器的卡片，询问是否注册三项监控标准（版本 1.0.0），每个内置评审一项：忠实性（0–4）、帮助性（0–6）和专业风格与语气（0–4），每项都说明其检查内容。滑块将通过分数设为 3、5 和 3。一条提示说明内置帮助性评审使用通用评分细则，并提供自定义帮助性评审。按钮：使用自定义帮助性评审，以及保存并注册 3 项标准。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-2.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-2.png)
 
 图 2：agent 在注册前为每个评审提出评估标准和通过分数
 
@@ -118,7 +118,7 @@ agent 从 SageMaker JumpStart 部署了 Qwen3-8B，并将其添加为一个影�
 
 显示生产模型在 23:45 到 00:00 UTC 之间每个 5 分钟窗口中每个质量门槛的通过率。
 
-![SageMaker AI 优化器卡片：生产环境 Qwen3-32B 按窗口的通过率。忠实性 45 个中通过 41、41、40 个。帮助性 45 个中通过 36、16、35 个，23:50 处被标记为下降。语气在每个窗口都是 45 个中通过 45 个。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-3.png)
+[![SageMaker AI 优化器卡片：生产环境 Qwen3-32B 按窗口的通过率。忠实性 45 个中通过 41、41、40 个。帮助性 45 个中通过 36、16、35 个，23:50 处被标记为下降。语气在每个窗口都是 45 个中通过 45 个。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-3.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-3.png)
 
 图 3：在故障窗口中，帮助性从 80% 降至 36%，而忠实性和语气保持稳定
 
@@ -126,7 +126,7 @@ agent 从 SageMaker JumpStart 部署了 Qwen3-8B，并将其添加为一个影�
 
 通过率只能说明某些东西变了，却说明不了原因。当我们询问帮助性为什么下降时，agent 发现 29 个未通过回答中几乎全部（27 个）都出现在被截断的政策未涵盖的问题上，而且大多数是转交给支持团队的回答。随后我们让它检查每个窗口中的请求是否都携带了全部六个政策章节：
 
-![SageMaker AI 优化器卡片：按窗口统计生产请求中的政策章节。在 23:45–23:50 和 23:55–00:00，45 个请求中有 45 个携带全部六个章节。在 23:50–23:55，45 个请求中有 45 个携带退货和退款，但 45 个中没有一个携带配送、订单变更、保修或支持服务时间。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-4.png)
+[![SageMaker AI 优化器卡片：按窗口统计生产请求中的政策章节。在 23:45–23:50 和 23:55–00:00，45 个请求中有 45 个携带全部六个章节。在 23:50–23:55，45 个请求中有 45 个携带退货和退款，但 45 个中没有一个携带配送、订单变更、保修或支持服务时间。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-4.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-4.png)
 
 图 4：agent 统计捕获请求中的政策章节，确认了政策被截断
 
@@ -138,7 +138,7 @@ agent 从 SageMaker JumpStart 部署了 Qwen3-8B，并将其添加为一个影�
 
 生产环境的结果与影子收到的是同一批流量，因此这次比较不需要额外的测试。对于两个健康窗口，我们询问哪些问题影子在忠实性上未通过而生产环境通过了，以及评审是怎么说的：
 
-![SageMaker AI 优化器卡片：在健康窗口中影子未通过而生产环境通过的忠实性失败。共四个问题，影子在两个窗口中都失败，得分为 1，而生产环境得分为 3 或 4：一台购买 20 天的电视、一个 3 小时前的订单、一个购买 14 个月的音箱，以及一笔在线订单的门店退货。并排视图显示生产环境正确地拒绝了电视退货，而影子在 30 天窗口下回答“是”。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-5.png)
+[![SageMaker AI 优化器卡片：在健康窗口中影子未通过而生产环境通过的忠实性失败。共四个问题，影子在两个窗口中都失败，得分为 1，而生产环境得分为 3 或 4：一台购买 20 天的电视、一个 3 小时前的订单、一个购买 14 个月的音箱，以及一笔在线订单的门店退货。并排视图显示生产环境正确地拒绝了电视退货，而影子在 30 天窗口下回答“是”。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-5.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-5.png)
 
 图 5：agent 把两个模型对相同请求的回答配对，并附上评审的推理
 
@@ -154,7 +154,7 @@ Qwen3-8B 的运行成本更低，但它在取消和退货窗口上出了错。�
 
 把影子在两个健康窗口中忠实性失败的 trace 放进一个我可以用来微调 Qwen3-8B 的数据集。
 
-![SageMaker AI 优化器卡片：影子在两个健康窗口中有 14 条 trace 的忠实性未通过，共 7 个问题，每个问题在每个窗口各问一次。agent 提议将它们复制到名为 omm-support-assistant-flagged-traces 的新数据集中，每条 trace 一行，包含其 prompt、影子的回答及其分数，并将数据集显示为已批准。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-6.png)
+[![SageMaker AI 优化器卡片：影子在两个健康窗口中有 14 条 trace 的忠实性未通过，共 7 个问题，每个问题在每个窗口各问一次。agent 提议将它们复制到名为 omm-support-assistant-flagged-traces 的新数据集中，每条 trace 一行，包含其 prompt、影子的回答及其分数，并将数据集显示为已批准。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-6.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-6.png)
 
 图 6：agent 将影子失败的 trace 复制到新数据集中
 
@@ -166,7 +166,7 @@ Qwen3-8B 的运行成本更低，但它在取消和退货窗口上出了错。�
 
 内置评审能很好地评分忠实性、帮助性和语气，但影子的失败也是可以精确检查的：关于一台购买 20 天的电视的问题只有一个正确答案。为了检查微调能否修复这一点，agent 用 AWS Lambda 函数编写了一个评分器，并将其作为自定义代码评估器与内置评审一起注册。它会读取每个回答的结论（是、否或未涵盖），并与测试集的参考答案进行比较。它还会标记以下情况：在正确答案为否的问题（*否问题*）上回答“是”、在政策未涵盖的问题上缺少转交，以及含糊其辞的开场。由于它需要参考答案，它是在事后对带标签的测试问题的已记录回答进行评分，而不是对实时流量评分。要在生产环境中监测这类失败，你会改为编写自定义的 LLM-as-a-judge prompt，它不需要参考答案。要用带标签的测试集衡量微调效果，代码评估器就足够了。图 7 展示了 agent 测试它的过程：
 
-![SageMaker AI 优化器卡片：自定义代码评估器如何评判九个案例，包括真实的参考答案（通过）、在否问题上回答“是”（标记 yes-on-no）、含糊其辞的开场（标记）、对未涵盖问题的猜测（标记为缺少转交）、先推理再给出正确答案（通过），以及空回答（无回答）。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-7.png)
+[![SageMaker AI 优化器卡片：自定义代码评估器如何评判九个案例，包括真实的参考答案（通过）、在否问题上回答“是”（标记 yes-on-no）、含糊其辞的开场（标记）、对未涵盖问题的猜测（标记为缺少转交）、先推理再给出正确答案（通过），以及空回答（无回答）。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-7.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-7.png)
 
 图 7：agent 在正式使用前用真实和构造的回答测试其代码评估器
 
@@ -176,7 +176,7 @@ Qwen3-8B 的运行成本更低，但它在取消和退货窗口上出了错。�
 
 基础版 Qwen3-8B 仍作为影子变体运行，因此监控器本身就能在留出问题上为它评分。我们把全部 234 个问题都通过端点发送，监控器用内置评审评判两个变体。之后，agent 用代码评估器将影子已记录的回答与测试集的参考答案进行比对。读数覆盖一个 5 分钟窗口，其中包含影子 234 个回答中的 224 个：
 
-![SageMaker AI 优化器卡片：留出问题上的质量门槛。忠实性：生产环境 86.3%（234 个问题），基础版 Qwen3-8B 66.5%（224 个问题）。帮助性：45.3% 和 32.6%。语气：99.6% 和 98.7%。基础模型上的代码评估器：在 40 个未涵盖问题中正确转交 8 个，在 98 个否问题中回答“是”14 个。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-8.png)
+[![SageMaker AI 优化器卡片：留出问题上的质量门槛。忠实性：生产环境 86.3%（234 个问题），基础版 Qwen3-8B 66.5%（224 个问题）。帮助性：45.3% 和 32.6%。语气：99.6% 和 98.7%。基础模型上的代码评估器：在 40 个未涵盖问题中正确转交 8 个，在 98 个否问题中回答“是”14 个。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-8.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-8.png)
 
 图 8：没有任何模型训练过的问题上的基线
 
@@ -190,7 +190,7 @@ agent 使用 SageMaker AI 无服务器模型定制（基于低秩适配（LoRA�
 
 对于版本 2，我们把之前为同一政策生成的更大的数据集（1,188 行）交给 agent，它又加入了那七个修正后的样例。这个数据集中的每个回答都在结论之前陈述限制和客户给出的数字，例如“电子产品有 15 天窗口，而你在 5 天前购买，所以可以退货。”其中没有任何问题与留出集重叠。agent 用约 13 分钟训练了版本 2，将其部署为 ml.g7.12xlarge 实例（规模是生产环境的一半）上的影子变体，并在相同的留出问题上为它评分：
 
-![SageMaker AI 优化器卡片：留出问题上的质量门槛和代码评估器结果。忠实性：生产环境 84.6%、基础版 Qwen3-8B 66.5%、版本 2 为 88.5%。帮助性：44.0%、32.6% 和 43.6%。语气：99.6%、98.7% 和 100%。结论匹配率：基础模型 0.607，版本 1 为 0.709，版本 2 为 0.833。否问题回答“是”的比例：0.143、0.029 和 0.0095。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-9.png)
+[![SageMaker AI 优化器卡片：留出问题上的质量门槛和代码评估器结果。忠实性：生产环境 84.6%、基础版 Qwen3-8B 66.5%、版本 2 为 88.5%。帮助性：44.0%、32.6% 和 43.6%。语气：99.6%、98.7% 和 100%。结论匹配率：基础模型 0.607，版本 1 为 0.709，版本 2 为 0.833。否问题回答“是”的比例：0.143、0.029 和 0.0095。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-9.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-9.png)
 
 图 9：生产环境、基础版 Qwen3-8B（224 个问题）和版本 2（234 个问题）的质量检查，以及基础模型、版本 1 和版本 2 的代码评估器结果。卡片将版本 1 和版本 2 标为第 1 轮和第 2 轮，并将代码评估器标为“verdict scorer”。其 yes-on-no 比率统计以“是”开头的回答
 
@@ -202,13 +202,13 @@ agent 使用 SageMaker AI 无服务器模型定制（基于低秩适配（LoRA�
 
 监控页面上的**影子测试**视图会在相同的请求上比较两个变体。图 10 展示了在稍后一次同样的三窗口测试（135 个请求）中版本 2 对生产环境的对比。由于这些问题包含七个训练样例，请依据前面的留出结果来评判准确率。在真实流量上，这就是你会观察的视图。
 
-![SageMaker AI 优化器监控页面，omm-support-assistant 的影子测试视图，21:30 至 21:50 UTC。质量检查：微调后的影子忠实性 93.3%，生产环境 86.7%。帮助性 65.2% 和 63.7%。语气两者均为 100%。模型出现分歧之处：在忠实性上，影子在 15 个请求上更好，在 114 个上相同，在 6 个上更差。在帮助性上，更好 12 个、相同 113 个、更差 10 个。在语气上，全部 135 个相同。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-10.png)
+[![SageMaker AI 优化器监控页面，omm-support-assistant 的影子测试视图，21:30 至 21:50 UTC。质量检查：微调后的影子忠实性 93.3%，生产环境 86.7%。帮助性 65.2% 和 63.7%。语气两者均为 100%。模型出现分歧之处：在忠实性上，影子在 15 个请求上更好，在 114 个上相同，在 6 个上更差。在帮助性上，更好 12 个、相同 113 个、更差 10 个。在语气上，全部 135 个相同。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-10.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-10.png)
 
 图 10：微调后的影子与生产环境的通过率及逐请求分歧
 
 版本 2 在 93% 的请求上通过了忠实性检查，生产环境为 87%；帮助性为 65% 对 64%。在忠实性上，它在 15 个请求上更好，在 6 个上更差。在 SageMaker AI 优化器中，你可以将延迟和成本目标与质量标准一并设置，因此候选模型只有在同时满足三者时才算达标。同一视图还展示了相同请求上的延迟（图 11）。版本 2 运行在比生产环境更小的实例上，中位响应时间约为 0.8–0.9 秒，而生产环境约为 1.1 秒。
 
-![SageMaker AI 优化器监控页面，影子测试视图，运维指标：生产环境和影子在相同请求上的 P50、P90 和 P99 延迟。在 P50，生产环境约为 1,090 毫秒，影子约为 770 至 930 毫秒。在 P90，生产环境约为 1,840 至 1,980 毫秒，影子约为 1,100 至 1,250 毫秒。在 P99，生产环境约为 2,140 至 2,400 毫秒，影子约为 1,570 至 1,820 毫秒。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-11.png)
+[![SageMaker AI 优化器监控页面，影子测试视图，运维指标：生产环境和影子在相同请求上的 P50、P90 和 P99 延迟。在 P50，生产环境约为 1,090 毫秒，影子约为 770 至 930 毫秒。在 P90，生产环境约为 1,840 至 1,980 毫秒，影子约为 1,100 至 1,250 毫秒。在 P99，生产环境约为 2,140 至 2,400 毫秒，影子约为 1,570 至 1,820 毫秒。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-11.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-11.png)
 
 图 11：两个变体在相同请求上的响应时间
 
@@ -238,3 +238,7 @@ Amazon SageMaker AI 中的生成式 AI 在线模型监控无需真实标签，�
 要开始使用，请在 Amazon SageMaker Studio 中打开优化器应用，选择引导式模型定制，并让它为你的端点开启质量监控。要了解更多信息，请参阅 Amazon SageMaker AI 开发者指南中的[生成式 AI 模型监控](https://docs.aws.amazon.com/sagemaker/latest/dg/genai-model-monitoring.html)。
 
 ## 关于作者
+
+- Suheel Farooq
+- Ayush Khatri
+- Kevin Daftary

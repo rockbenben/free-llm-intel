@@ -5,18 +5,18 @@ original_title: Mistral OCR
 url: https://mistral.ai/news/mistral-ocr
 date: 2025-03-06
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: d6849a5babcb
+body_sha: f19d4759e3d5
 ---
 
-# Mistral OCR
-
-**注意：此模型已弃用**
-
-Mistral OCR 已不再维护，已被[我们最新的、更强大的 OCR 模型](https://mistral.ai/fr/news/ocr-4/)取代。
+> **发布方当前提示：**
+>
+> **注意：此模型已弃用**
+>
+> Mistral OCR 已不再维护，已被[我们最新的、更强大的 OCR 模型](https://mistral.ai/news/ocr-4/)取代。
 
 纵观历史，信息抽象与检索能力的进步一直在推动人类前进。从象形文字到纸莎草，从印刷机到数字化，每一次飞跃都让人类知识更易获取、更可行动，进而催生更多创新。
 
@@ -30,12 +30,12 @@ Mistral OCR 是一个文档理解 API，为文档理解树立了新标准。与�
 
 ## 亮点
 
-- 复杂文档理解的最先进水平
-- 原生多语言与多模态
-- 顶尖基准成绩
-- 同类最快
-- Doc-as-prompt，结构化输出
-- 面向处理高度敏感或机密信息的组织，选择性地开放自托管
+1. 复杂文档理解的最先进水平
+2. 原生多语言与多模态
+3. 顶尖基准成绩
+4. 同类最快
+5. Doc-as-prompt，结构化输出
+6. 面向处理高度敏感或机密信息的组织，选择性地开放自托管
 
 逐一看每一个细节。
 
@@ -45,47 +45,49 @@ Mistral OCR 擅长理解复杂的文档元素，包括交错图像、数学表�
 
 下面是一个示例：模型从给定 PDF 中提取文本和图像并写入 markdown 文件。你可以在[这里](https://colab.research.google.com/github/mistralai/cookbook/blob/main/mistral/ocr/structured_ocr.ipynb)访问 notebook。
 
+[在 YouTube 查看原始视频](https://www.youtube.com/watch?v=6lRBm0KnzBI)
+
 下面是 PDF 与其各自 OCR 输出的并排对比。拖动滑块可在输入与输出之间切换。
 
 表格 + 插图
 
-![3 Exemple](https://mistral.ai/_astro/3aa243eb-f883-4676-b23a-f69f5227375c_Z1NTEaR.webp?dpl=6abbd11780b53c00082eea6f)
+![3 Exemple](https://mistral.ai/_astro/3aa243eb-f883-4676-b23a-f69f5227375c_Z14M29B.webp?dpl=6b2c022f2c22af6148159712)
 
 OCR 结果
 
-![3 Ocr](https://mistral.ai/_astro/5ec9ef56-c72a-4f6c-bcbc-f2e344909059_2ep0b0.webp?dpl=6abbd11780b53c00082eea6f)
+![3 Ocr](https://mistral.ai/_astro/5ec9ef56-c72a-4f6c-bcbc-f2e344909059_ZMboe2.webp?dpl=6b2c022f2c22af6148159712)
 
 数学公式
 
-![4 Exemple](https://mistral.ai/_astro/67e873eb-662a-40fd-921e-ed8ea37c20b6_Z7Eglj.webp?dpl=6abbd11780b53c00082eea6f)
+![4 Exemple](https://mistral.ai/_astro/67e873eb-662a-40fd-921e-ed8ea37c20b6_Z1zLJUY.webp?dpl=6b2c022f2c22af6148159712)
 
 OCR 结果
 
-![4 Ocr](https://mistral.ai/_astro/e594e7b2-41c2-4a7b-90ca-e1886c477eba_ZbeaJL.webp?dpl=6abbd11780b53c00082eea6f)
+![4 Ocr](https://mistral.ai/_astro/e594e7b2-41c2-4a7b-90ca-e1886c477eba_Z1sFOYE.webp?dpl=6b2c022f2c22af6148159712)
 
 印地语
 
-![5 Exemple](https://mistral.ai/_astro/4c0ea3e0-0128-45ab-a262-cf489b8d1b1c_1kkT4o.webp?dpl=6abbd11780b53c00082eea6f)
+![5 Exemple](https://mistral.ai/_astro/4c0ea3e0-0128-45ab-a262-cf489b8d1b1c_Z2oIcrI.webp?dpl=6b2c022f2c22af6148159712)
 
 OCR 结果
 
-![Hindi Ocr](https://mistral.ai/_astro/2c871d1b-85e0-45a1-b9b3-053db0320ffa_ukhrk.webp?dpl=6abbd11780b53c00082eea6f)
+![Hindi Ocr](https://mistral.ai/_astro/2c871d1b-85e0-45a1-b9b3-053db0320ffa_Z1WUhOH.webp?dpl=6b2c022f2c22af6148159712)
 
 公文
 
-![6 Exemple](https://mistral.ai/_astro/6a2e2886-1e4e-4bfe-8673-debfff5b0d2b_2okJKV.webp?dpl=6abbd11780b53c00082eea6f)
+![6 Exemple](https://mistral.ai/_astro/6a2e2886-1e4e-4bfe-8673-debfff5b0d2b_Z1VIL1J.webp?dpl=6b2c022f2c22af6148159712)
 
 OCR 结果
 
-![6 Ocr](https://mistral.ai/_astro/82aba7f9-6a2f-495f-b4b7-d32e9ee4dd75_Z17FLRk.webp?dpl=6abbd11780b53c00082eea6f)
+![6 Ocr](https://mistral.ai/_astro/82aba7f9-6a2f-495f-b4b7-d32e9ee4dd75_QJHA2.webp?dpl=6b2c022f2c22af6148159712)
 
 阿拉伯语
 
-![7 Exemple](https://mistral.ai/_astro/e12333d3-1a58-4650-ae0f-d4ffe595cdfc_Fn8MW.webp?dpl=6abbd11780b53c00082eea6f)
+![7 Exemple](https://mistral.ai/_astro/e12333d3-1a58-4650-ae0f-d4ffe595cdfc_qy63O.webp?dpl=6b2c022f2c22af6148159712)
 
 OCR 结果
 
-![Arabic OCR](https://mistral.ai/_astro/a51226e5-fcad-4b10-8306-d89df7013a01_Z1hMGqc.webp?dpl=6abbd11780b53c00082eea6f)
+![Arabic OCR](https://mistral.ai/_astro/a51226e5-fcad-4b10-8306-d89df7013a01_Z24KEEf.webp?dpl=6b2c022f2c22af6148159712)
 
 ### 顶尖基准成绩
 

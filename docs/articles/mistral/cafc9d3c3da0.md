@@ -5,21 +5,12 @@ original_title: Robostral Navigate: single-camera AI navigation
 url: https://mistral.ai/news/robostral-navigate
 date: 2026-07-08
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: a7c68ce8f97d
+body_sha: 8320d6bd96e6
 ---
-
-介绍 
- Robostral Navigate
-
-思考
-
-摘要
-
-Robostral Navigate 是一个 8B 模型，让机器人仅用单个 RGB 摄像头即可自主导航复杂环境，在未见的 R2R-CE 基准上达到 76.6% 成功率——超越多传感器方案且更高效。它完全由内部构建，使用仿真数据与 token 高效技术，可跨机器人类型泛化，并能适应训练中未见过的真实障碍。模型把基于"指点"的导航与强化学习结合以持续改进，为机器人领域统一的具身 AI 铺路。
 
 今天我们介绍 Robostral Navigate，我们首个为具身导航构建的模型。它是一个 8B 模型，输入 RGB 图像和一句自然语言指令，就能驱动机器人穿越环境：
 
@@ -31,6 +22,8 @@ Robostral Navigate 是一个 8B 模型，让机器人仅用单个 RGB 摄像头�
 
 我们的模型为机器人导航而设计，让机器人自主穿越复杂环境，包括办公室、住宅与商业楼宇以及户外场景。
 
+[在 YouTube 查看原始视频](https://www.youtube.com/watch?v=7dpLB9NoY1A)
+
 *Robostral Navigate 在一个真实办公环境中，以单条长程指令路线完全自主运行。*
 
 这项技术为制造、配送、物流和酒店服务业开启了大量应用，也是我们客户如今最渴求的能力之一。给 Robostral Navigate 一条指令，它就独立完成任务全程，穿行于满是人员和它从未见过的障碍的活跃空间，能适应任何场景。
@@ -38,12 +31,21 @@ Robostral Navigate 是一个 8B 模型，让机器人仅用单个 RGB 摄像头�
 ## **亮点**
 
 - R2R-CE 上的最先进性能
-- **79.4% 成功率**（seen 验证集）**76.6% 成功率**（unseen 验证集）
+    - **79.4% 成功率**（seen 验证集）
+    - **76.6% 成功率**（unseen 验证集）
 - 仅凭单个 RGB 摄像头运行，无需 LiDAR 或深度传感器
 - 8B 模型，完全自研并在仿真中训练
 - 可运行于轮式、足式和飞行机器人，并跨机器人尺寸泛化
 - 对相机内参差异稳健
 - 通过前缀缓存实现 token 高效训练
+
+![](https://mistral.ai/cms-media/api/media/file/model-performance-comparison-%28success-rate-%E2%86%91%29%203-1.svg)
+
+![](https://mistral.ai/cms-media/api/media/file/model-performance-comparison-%28oracle-success-rate-%E2%86%91%29%203-1.svg)
+
+![](https://mistral.ai/cms-media/api/media/file/model-performance-comparison-%28success-weighted-by-path-length-%E2%86%91%29%203-1.svg)
+
+![](https://mistral.ai/cms-media/api/media/file/model-performance-comparison-%28navigation-error-%E2%86%93%29%203-1.svg)
 
 ## **以指点实现导航**
 
@@ -90,5 +92,3 @@ Robostral Navigate 只是迈向统一具身 agent 的第一步。
 ## 技术报告
 
 完整的架构、训练设置与基准结果请阅读 [Robostral Navigate 技术报告](https://arxiv.org/abs/2607.20785)。
-
-报告

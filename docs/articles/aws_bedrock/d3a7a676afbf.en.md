@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Vxceed builds the perfect sales pitch for sales teams at scale using Amazon Bedrock
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/vxceed-builds-the-perfect-sales-pitch-for-sales-teams-at-scale-using-amazon-bedrock
 date: 2025-10-08
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: acb34e69e948
+body_sha: 3bbfee859a75
 ---
 
 # Vxceed builds the perfect sales pitch for sales teams at scale using Amazon Bedrock
@@ -38,10 +38,30 @@ To address the challenges of personalization, scale, and putting the solution in
  The solution architecture is built around several key components that work together to provide a curated sales enablement experience that is unique for each retailer customer:
 
 - **Salesperson app** – A mobile application is used by field sales teams to access compelling program sales pitches and interact with the system through a chat interface. This serves as the primary touchpoint for sales representatives.
-- **API Gateway and security** – The solution uses the following security services:  API Gateway serves as the entry point for application interactions. Security is enforced using[ AWS Key Management Service](https://aws.amazon.com/kms/) (AWS KMS) for encryption and [AWS Secrets Manager](https://aws.amazon.com/secrets-manager/) for secure credentials management. [Amazon Simple Storage Service](https://aws.amazon.com/s3/) (Amazon S3) is used for image storage and management.
-- **Intelligent agents** – The solution uses the following Lambda based agents:  Orchestration Agent coordinates the overall flow and interaction between components. Story Framework Agent establishes the narrative structure. Story Generator Agent creates personalized content. Story Review Agent maintains quality and compliance with brand guidelines. Brand Guidelines Agent maintains brand consistency. Business Rules Agent enforces business logic and constraints.
-- **Data services layer** – The data services layer consists of the following components:  Data API services provide access to critical business information, including:  Outlet profile data Loyalty program details Historical data Purchase profile information  Integration with Lighthouse artificial intelligence and machine learning (AI/ML) models and data lake for advanced analytics. [Amazon Bedrock Knowledge Bases](https://aws.amazon.com/bedrock/knowledge-bases/) for enhanced context and information.
-- **Advanced capabilities** – The solution offers the following additional capabilities:  Q&A Service enables natural language interactions for sales queries. CTA (Call-to-Action) Service streamlines the retail outlet signup process. An Amazon Bedrock large language model (LLM) powers intelligent responses. [Amazon Bedrock Guardrails](https://aws.amazon.com/bedrock/guardrails/) facilitates appropriate and compliance-aligned interactions.
+- **API Gateway and security** – The solution uses the following security services:
+    - API Gateway serves as the entry point for application interactions.
+    - Security is enforced using[ AWS Key Management Service](https://aws.amazon.com/kms/) (AWS KMS) for encryption and [AWS Secrets Manager](https://aws.amazon.com/secrets-manager/) for secure credentials management.
+    - [Amazon Simple Storage Service](https://aws.amazon.com/s3/) (Amazon S3) is used for image storage and management.
+- **Intelligent agents** – The solution uses the following Lambda based agents:
+    - Orchestration Agent coordinates the overall flow and interaction between components.
+    - Story Framework Agent establishes the narrative structure.
+    - Story Generator Agent creates personalized content.
+    - Story Review Agent maintains quality and compliance with brand guidelines.
+    - Brand Guidelines Agent maintains brand consistency.
+    - Business Rules Agent enforces business logic and constraints.
+- **Data services layer** – The data services layer consists of the following components:
+    - Data API services provide access to critical business information, including:
+        - Outlet profile data
+        - Loyalty program details
+        - Historical data
+        - Purchase profile information
+    - Integration with Lighthouse artificial intelligence and machine learning (AI/ML) models and data lake for advanced analytics.
+    - [Amazon Bedrock Knowledge Bases](https://aws.amazon.com/bedrock/knowledge-bases/) for enhanced context and information.
+- **Advanced capabilities** – The solution offers the following additional capabilities:
+    - Q&A Service enables natural language interactions for sales queries.
+    - CTA (Call-to-Action) Service streamlines the retail outlet signup process.
+    - An Amazon Bedrock large language model (LLM) powers intelligent responses.
+    - [Amazon Bedrock Guardrails](https://aws.amazon.com/bedrock/guardrails/) facilitates appropriate and compliance-aligned interactions.
 
 The architecture implements a secure, scalable, and serverless design that uses AWS managed services to deliver a sophisticated sales enablement solution.
 

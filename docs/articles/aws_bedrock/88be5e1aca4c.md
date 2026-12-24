@@ -1,15 +1,15 @@
 ---
 vendor: aws_bedrock
-title: Long-running execution flows now supported in Amazon Bedrock Flows in public preview
+title: Amazon Bedrock Flows 现已在公开预览中支持长时间运行执行流
 original_title: Long-running execution flows now supported in Amazon Bedrock Flows in public preview
 url: https://aws.amazon.com/blogs/machine-learning/long-running-execution-flows-now-supported-in-amazon-bedrock-flows-in-public-preview
 date: 2025-07-11
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: d4b3f712de6a
+body_sha: f99d2cece7ca
 ---
 
 # Amazon Bedrock Flows 现已在公开预览中支持长时间运行执行流
@@ -51,9 +51,13 @@ body_sha: d4b3f712de6a
 在实现这些新能力之前，请确保你具备以下条件：
 
 - 一个 AWS 账户
-- 已启用的其他 Amazon Bedrock 功能，例如：  [在 Amazon Bedrock Prompt Management 中为客户服务交互创建并测试你的基础 prompt](https://docs.aws.amazon.com/bedrock/latest/userguide/flows-create.html) 使用相关规则设置 Amazon Bedrock Guardrails
+- 已启用的其他 Amazon Bedrock 功能，例如：
+    - [在 Amazon Bedrock Prompt Management 中为客户服务交互创建并测试你的基础 prompt](https://docs.aws.amazon.com/bedrock/latest/userguide/flows-create.html)
+    - 使用相关规则设置 Amazon Bedrock Guardrails
 - 按 workflow 需要配置的辅助 AWS 服务，例如 [Amazon DynamoDB](https://aws.amazon.com/dynamodb)、Amazon S3 和 [Amazon Simple Notification Service](https://aws.amazon.com/sns/)（Amazon SNS）
-- 所需的 [AWS Identity and Access Management](https://aws.amazon.com/iam/)（IAM）权限：  [访问 Amazon Bedrock Flows 的权限](https://docs.aws.amazon.com/bedrock/latest/userguide/flows-permissions.html) [对 Amazon Bedrock 中大语言模型（LLM）的适当访问权限](https://docs.aws.amazon.com/bedrock/latest/userguide/model-access-permissions.html)
+- 所需的 [AWS Identity and Access Management](https://aws.amazon.com/iam/)（IAM）权限：
+    - [访问 Amazon Bedrock Flows 的权限](https://docs.aws.amazon.com/bedrock/latest/userguide/flows-permissions.html)
+    - [对 Amazon Bedrock 中大语言模型（LLM）的适当访问权限](https://docs.aws.amazon.com/bedrock/latest/userguide/model-access-permissions.html)
 
 这些组件就绪后，你就可以在生成式 AI 用例中实现 Amazon Bedrock 长时间运行执行流能力。
 
@@ -61,9 +65,9 @@ body_sha: d4b3f712de6a
 
 请完成以下步骤来创建长时间运行执行流：
 
-- 在 Amazon Bedrock 控制台的导航窗格中，在 **Builder tools** 下选择 **Flows**。
-- 选择 **Create a flow**。
-- 为新的 flow 提供名称，例如 easy-read-long-running-flow。
+1. 在 Amazon Bedrock 控制台的导航窗格中，在 **Builder tools** 下选择 **Flows**。
+2. 选择 **Create a flow**。
+3. 为新的 flow 提供名称，例如 easy-read-long-running-flow。
 
 有关创建 flow 的详细说明，请参阅 [Amazon Bedrock Flows 现已正式可用，并增强了安全性与可追溯性](https://aws.amazon.com/blogs/machine-learning/amazon-bedrock-flows-is-now-generally-available-with-enhanced-safety-and-traceability/)。Amazon Bedrock 提供不同的[节点类型](https://docs.aws.amazon.com/bedrock/latest/userguide/flows-nodes.html) 来构建你的 prompt flow。
 
@@ -89,8 +93,8 @@ body_sha: d4b3f712de6a
 
 现在我们准备通过 Amazon Bedrock 控制台或 API 来测试该 flow。我们使用一本名为“Beyond Earth: Humanity’s Journey to the Stars”的虚构书籍。这本书讲述了人类在地球之外最伟大的冒险，追溯我们从最早的卫星和月球漫步，到空间站，再到不断揭开太阳系奥秘的机器人探索者的历程。
 
-- 在 Amazon Bedrock 控制台的导航窗格中选择 **Flows**。
-- 选择该 flow（easy-read-long-running-flow），然后选择 **Create execution**。
+1. 在 Amazon Bedrock 控制台的导航窗格中选择 **Flows**。
+2. 选择该 flow（easy-read-long-running-flow），然后选择 **Create execution**。
 
 创建执行之前，该 flow 必须处于 **Prepared** 状态。
 
@@ -98,7 +102,7 @@ body_sha: d4b3f712de6a
 
 ![AWS Bedrock Flow details page showing flow configuration and execution status](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/07/09/ml-18820-3.png)
 
-- 提供以下输入：
+1. 提供以下输入：
 
 阅读障碍测试输入
 
@@ -119,7 +123,7 @@ body_sha: d4b3f712de6a
 
 这些是我们书中需要转换的不同章节。
 
-- 选择 **Create**。
+2. 选择 **Create**。
 
 ![AWS Bedrock Flow execution setup modal with name, alias selection, and JSON configuration for book processing](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/07/09/ml-18820-4.png)
 

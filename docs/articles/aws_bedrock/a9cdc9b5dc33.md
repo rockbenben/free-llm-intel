@@ -5,11 +5,11 @@ original_title: Build an enterprise synthetic data strategy using Amazon Bedrock
 url: https://aws.amazon.com/blogs/machine-learning/build-an-enterprise-synthetic-data-strategy-using-amazon-bedrock
 date: 2025-04-08
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: dea5f23fbde8
+body_sha: 181853aa062d
 ---
 
 # 使用 Amazon Bedrock 构建企业级合成数据策略
@@ -43,9 +43,9 @@ AI 格局正在快速演进，越来越多的组织认识到合成数据在推�
 
 生成既能保护隐私又有用的合成数据需要深思熟虑的方法。下图展示了所提方案的高层架构。该过程包含三个关键步骤：
 
-- 识别出定义真实数据结构与统计属性的校验规则。
-- 使用 Amazon Bedrock 依据这些规则生成代码，用于创建合成数据子集。
-- 把多个合成子集合并成完整数据集。
+1. 识别出定义真实数据结构与统计属性的校验规则。
+2. 使用 Amazon Bedrock 依据这些规则生成代码，用于创建合成数据子集。
+3. 把多个合成子集合并成完整数据集。
 
 ![生成合成数据的工作流](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/04/04/ML-17470-architecture.png)
 
@@ -53,11 +53,15 @@ AI 格局正在快速演进，越来越多的组织认识到合成数据在推�
 
 ### 第 1 步：定义数据规则与特征
 
-- 要创建合成数据集，首先建立清晰的规则，捕获目标数据的本质：
-- 运用领域知识识别关键属性与关系。
-- 研究现有的公开数据集、学术资源与行业文档。
-- 使用 [AWS Glue DataBrew](https://aws.amazon.com/glue/features/databrew/)、Amazon Bedrock 或开源替代方案（例如 [Great Expectations](https://github.com/great-expectations/great_expectations)）等工具来分析数据结构与模式。
-- 制定一套全面的规则集，涵盖：数据类型与取值范围、字段间关系、质量标准、领域特有的模式与异常
+1. 要创建合成数据集，首先建立清晰的规则，捕获目标数据的本质：
+2. 运用领域知识识别关键属性与关系。
+3. 研究现有的公开数据集、学术资源与行业文档。
+4. 使用 [AWS Glue DataBrew](https://aws.amazon.com/glue/features/databrew/)、Amazon Bedrock 或开源替代方案（例如 [Great Expectations](https://github.com/great-expectations/great_expectations)）等工具来分析数据结构与模式。
+5. 制定一套全面的规则集，涵盖：
+    - 数据类型与取值范围
+    - 字段间关系
+    - 质量标准
+    - 领域特有的模式与异常
 
 这一基础步骤确保你的合成数据能准确反映所在行业的真实世界场景。
 
@@ -65,10 +69,13 @@ AI 格局正在快速演进，越来越多的组织认识到合成数据在推�
 
 使用 Amazon Bedrock 的语言模型把你的数据规则转化为可运行的代码：
 
-- 根据代码生成能力与领域相关性选择合适的 Amazon Bedrock 模型。
-- 编写详细的 [prompt](https://docs.aws.amazon.com/bedrock/latest/userguide/design-a-prompt.html)，描述期望的代码输出，包括数据结构与生成规则。
-- 使用 Amazon Bedrock API 依据你的 prompt 生成 Python 代码。
-- 以迭代方式打磨代码：审查其准确性与效率、按需调整 prompt、在复杂场景中纳入开发者的输入
+1. 根据代码生成能力与领域相关性选择合适的 Amazon Bedrock 模型。
+2. 编写详细的 [prompt](https://docs.aws.amazon.com/bedrock/latest/userguide/design-a-prompt.html)，描述期望的代码输出，包括数据结构与生成规则。
+3. 使用 Amazon Bedrock API 依据你的 prompt 生成 Python 代码。
+4. 以迭代方式打磨代码：
+    - 审查其准确性与效率
+    - 按需调整 prompt
+    - 在复杂场景中纳入开发者的输入
 
 最终得到一个量身定制的脚本，它能生成符合你具体要求的合成数据条目，并高度贴近你所在领域的真实数据。
 
@@ -76,12 +83,12 @@ AI 格局正在快速演进，越来越多的组织认识到合成数据在推�
 
 把你生成的数据转化为全面、能代表真实世界的数据集：
 
-- 使用第 2 步的代码为各种场景创建多个合成子集。
-- 基于领域知识合并子集，保持贴近现实的占比与关系。
-- 对齐时间或序列成分，并引入受控的随机性以形成自然变化。
-- 把数据集扩展到所需规模，体现不同的时间段或人群。
-- 以适当的频率纳入罕见事件与边界情况。
-- 生成配套的元数据，描述数据集特征与生成过程。
+1. 使用第 2 步的代码为各种场景创建多个合成子集。
+2. 基于领域知识合并子集，保持贴近现实的占比与关系。
+3. 对齐时间或序列成分，并引入受控的随机性以形成自然变化。
+4. 把数据集扩展到所需规模，体现不同的时间段或人群。
+5. 以适当的频率纳入罕见事件与边界情况。
+6. 生成配套的元数据，描述数据集特征与生成过程。
 
 最终得到的是一个多样、贴近现实的合成数据集，可用于系统测试、ML 模型训练或数据分析等用途。元数据则让生成过程与数据特征变得透明。这些措施共同构成一个稳健的合成数据集，既高度接近真实世界数据，又避免直接暴露敏感信息。这套通用方法可适配各类数据集，从金融交易到医疗记录，借助 Amazon Bedrock 的代码生成能力，以及领域知识在数据校验与结构化方面的专业性。
 
@@ -109,10 +116,28 @@ AI 格局正在快速演进，越来越多的组织认识到合成数据在推�
 
 要实施这套方法，你必须拥有一个具备相应权限的 AWS 账户。
 
-- AWS 账户设置：需要以下服务的 IAM 权限：Amazon Bedrock、AWS Trusted Advisor、Amazon EBS
-- AWS 服务访问：在你的区域中已启用 Amazon Bedrock 访问权限、可访问 Amazon Bedrock 中的 Anthropic Claude 模型、具备 Enterprise 或 Business 支持计划以获得完整的 Trusted Advisor 访问权限
-- 开发环境：已安装 Python 3.8 或更高版本、所需的 Python 包：pandas、numpy、random、boto3
-- 知识要求：基本了解以下内容：Python 编程、AWS 服务（尤其是 EBS 与 Trusted Advisor）、数据分析概念、JSON/YAML 文件格式
+1. AWS 账户设置：
+    - 需要以下服务的 IAM 权限：
+        - Amazon Bedrock
+        - AWS Trusted Advisor
+        - Amazon EBS
+2. AWS 服务访问：
+    - 在你的区域中已启用 Amazon Bedrock 访问权限
+    - 可访问 Amazon Bedrock 中的 Anthropic Claude 模型
+    - 具备 Enterprise 或 Business 支持计划以获得完整的 Trusted Advisor 访问权限
+3. 开发环境：
+    - 已安装 Python 3.8 或更高版本
+    - 所需的 Python 包：
+        - pandas
+        - numpy
+        - random
+        - boto3
+4. 知识要求：
+    - 基本了解以下内容：
+        - Python 编程
+        - AWS 服务（尤其是 EBS 与 Trusted Advisor）
+        - 数据分析概念
+        - JSON/YAML 文件格式
 
 ### 定义 Trusted Advisor 核查项规则
 
@@ -325,15 +350,15 @@ return df
 
 下面的图展示了我们的校验检查示例。
 
-- 下面的截图展示了所生成合成数据集的统计信息。
+1. 下面的截图展示了所生成合成数据集的统计信息。
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/04/04/ML-17470-statistics.png)
-- 下图展示了所生成合成数据集中利用率不足卷的占比。
+2. 下图展示了所生成合成数据集中利用率不足卷的占比。
 ![利用率不足卷的占比](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/04/04/ML-17470-underutilized_proportion.png)
-- 下图展示了所生成合成数据集中卷大小的分布。
+3. 下图展示了所生成合成数据集中卷大小的分布。
 ![卷大小分布](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/04/04/ML-17470-volume_size_distribution.png)
-- 下图展示了所生成合成数据集中卷类型的分布。
+4. 下图展示了所生成合成数据集中卷类型的分布。
 ![卷类型分布](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/04/04/ML-17470-volume_type_distribution.png)
-- 下图展示了所生成合成数据集中快照时长的分布。
+5. 下图展示了所生成合成数据集中快照时长的分布。
 ![快照时长](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/04/04/ML-17470-snapshot_age.png)
 
 ## 用差分隐私增强合成数据

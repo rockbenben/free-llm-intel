@@ -5,14 +5,12 @@ original_title: Fetch Consolidates AI Tools and Saves 30% Development Time with 
 url: https://huggingface.co/blog/fetch-eap-case-study
 date: 2023-02-23
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 5dd4a8809497
+body_sha: 77426253322f
 ---
-
-# Fetch 借助 Hugging Face on AWS 整合 AI 工具并节省 30% 开发时间
 
 *如果你在使用 Hugging Face 和 AWS 时需要支持，请通过[这里](https://huggingface.co/contact/sales?from=support)联系我们——我们的团队会与你联系，讨论你的需求！*
 

@@ -1,15 +1,15 @@
 ---
 vendor: aws_bedrock
-title: Sentiment Analysis with Text and Audio Using AWS Generative AI Services: Approaches, Challenges, and Solutions
+title: 使用 AWS 生成式 AI 服务进行文本与音频情感分析：方法、挑战与解决方案
 original_title: Sentiment Analysis with Text and Audio Using AWS Generative AI Services: Approaches, Challenges, and Solutions
 url: https://aws.amazon.com/blogs/machine-learning/sentiment-analysis-with-text-and-audio-using-aws-generative-ai-services-approaches-challenges-and-solutions
 date: 2026-01-09
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 801ab4c1685e
+body_sha: 7b84db6da3fb
 ---
 
 # 使用 AWS 生成式 AI 服务进行文本与音频情感分析：方法、挑战与解决方案
@@ -107,8 +107,10 @@ Amazon 提供一整套服务来帮助简化文本分析流程。在本文中，�
 
 我们使用了两种不同类型的数据集，各自聚焦语音情绪的不同侧面：
 
-- **Type 1** – 一个经过整理的短句集合，以不同情绪语调录制。数据最初按唤醒度（arousal，例如快乐、愤怒、厌恶）标注，随后按效价（valence，正面、负面、中性）重新标注。被标为“surprise”的录音被移除，因为它既可表现为正面也可表现为负面。来源包括 [CREMA-D](https://www.kaggle.com/datasets/ejlok1/cremad)、[RAVDESS](https://www.kaggle.com/datasets/uwrfkaggler/ravdess-emotional-speech-audio) 与 [TESS](https://tspace.library.utoronto.ca/handle/1807/24487)。
-- **Type 2** – 包含更多样的句子，每句标注为正面、负面或中性。语句的多样性与复杂性使该数据集难度显著更高。来源包括 [Audio Speech Sentiment dataset](https://www.kaggle.com/datasets/imsparsh/audio-speech-sentiment) 与 [MELD](https://www.kaggle.com/datasets/zaber666/meld-dataset)。
+- **Type 1** – 一个经过整理的短句集合，以不同情绪语调录制。数据最初按唤醒度（arousal，例如快乐、愤怒、厌恶）标注，随后按效价（valence，正面、负面、中性）重新标注。被标为“surprise”的录音被移除，因为它既可表现为正面也可表现为负面。
+    - 来源包括 [CREMA-D](https://www.kaggle.com/datasets/ejlok1/cremad)、[RAVDESS](https://www.kaggle.com/datasets/uwrfkaggler/ravdess-emotional-speech-audio) 与 [TESS](https://tspace.library.utoronto.ca/handle/1807/24487)。
+- **Type 2** – 包含更多样的句子，每句标注为正面、负面或中性。语句的多样性与复杂性使该数据集难度显著更高。
+    - 来源包括 [Audio Speech Sentiment dataset](https://www.kaggle.com/datasets/imsparsh/audio-speech-sentiment) 与 [MELD](https://www.kaggle.com/datasets/zaber666/meld-dataset)。
 
 ### 测试的模型与理由
 
@@ -133,15 +135,15 @@ Amazon 提供一整套服务来帮助简化文本分析流程。在本文中，�
 
 我们的评估考察了在 Type 1 与 Type 2 数据集各自独立测试划分上的分类准确率。总体而言，三个模型在 Type 1 上的表现都高于 Type 2。下表汇总了这些结果。
 
-| **数据集类型** | **情感** | **Wav2Vec ** | **Hubert** | **Whisper ** |  |  |  |  |  |  |  |  |  |
+| **数据集类型** | **情感** | **Wav2Vec** |  |  |  | **Hubert** |  |  |  | **Whisper** |  |  |  |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 |  |  | **Precision** | **Recall** | **F1** | **Accuracy** | **Precision** | **Recall** | **F1** | **Accuracy** | **Precision** | **Recall** | **F1** | **Accuracy** |
 | Type 1：固定短语 | 负面 | 0.85 | 0.82 | 0.83 | 0.78 | 0.94 | 0.83 | 0.88 | 0.84 | 0.98 | 0.89 | 0.93 | 0.91 |
-| Type 1：固定短语 | 中性 | 0.57 | 0.95 | 0.72 | 0.61 | 0.98 | 0.75 | 0.8 | 0.96 | 0.87 |  |  |  |
-| Type 1：固定短语 | 正面 | 0.86 | 0.49 | 0.63 | 0.84 | 0.74 | 0.79 | 0.82 | 0.92 | 0.86 |  |  |  |
+| Type 1：固定短语 | 中性 | 0.57 | 0.95 | 0.72 | 0.78 | 0.61 | 0.98 | 0.75 | 0.84 | 0.8 | 0.96 | 0.87 | 0.91 |
+| Type 1：固定短语 | 正面 | 0.86 | 0.49 | 0.63 | 0.78 | 0.84 | 0.74 | 0.79 | 0.84 | 0.82 | 0.92 | 0.86 | 0.91 |
 | Type 2：变化短语 | 负面 | 0.55 | 0.39 | 0.46 | 0.54 | 0.56 | 0.37 | 0.42 | 0.55 | 0.6 | 0.46 | 0.52 | 0.58 |
-| Type 2：变化短语 | 中性 | 0.59 | 0.73 | 0.65 | 0.6 | 0.74 | 0.66 | 0.63 | 0.71 | 0.67 |  |  |  |
-| Type 2：变化短语 | 正面 | 0.35 | 0.31 | 0.33 | 0.38 | 0.35 | 0.36 | 0.44 | 0.47 | 0.46 |  |  |  |
+| Type 2：变化短语 | 中性 | 0.59 | 0.73 | 0.65 | 0.54 | 0.6 | 0.74 | 0.66 | 0.55 | 0.63 | 0.71 | 0.67 | 0.58 |
+| Type 2：变化短语 | 正面 | 0.35 | 0.31 | 0.33 | 0.54 | 0.38 | 0.35 | 0.36 | 0.55 | 0.44 | 0.47 | 0.46 | 0.58 |
 
 ### 结果分析
 
@@ -170,7 +172,9 @@ AWS 提供了一整套服务，覆盖端到端的情感分析 pipeline：
 - **数据摄取** – Kinesis 用于实时文本与音频流
 - **预处理** – Lambda 与 Amazon EMR 用于数据清洗、特征提取与变换
 - **转写（可选）** – 如果需要文本与音频结合的方法，可用 Amazon Transcribe 把音频转为文本
-- **情感分类** – AWS 提供以下选择：**文本** – Amazon Comprehend，或通过 Amazon Bedrock 与 SageMaker AI 访问的 FM **音频** – 在 SageMaker AI 中训练的自定义模型（例如 HuBERT、Wav2Vec、Whisper）
+- **情感分类** – AWS 提供以下选择：
+    - **文本** – Amazon Comprehend，或通过 Amazon Bedrock 与 SageMaker AI 访问的 FM
+    - **音频** – 在 SageMaker AI 中训练的自定义模型（例如 HuBERT、Wav2Vec、Whisper）
 - **客户互动** – Amazon Connect 用于智能联络中心，可实现实时情感反馈闭环
 
 归根结底，在基于音频、基于文本或混合方法之间的选择取决于用例与可用数据。直接基于音频的方法可以捕捉在呼叫中心交互中至关重要的情绪细微差别——尤其是在问候或情绪激烈的对话中——而基于文本的方法在聊天、社交媒体与评论分析等场景中往往更容易规模化部署。通过把 AWS 云端能力与严谨的 ML 方法论结合，企业可以定制出在准确率、可扩展性与成本效益之间取得平衡的情感分析方案。未来的探索可能进一步整合多模态数据流、高级 prompt engineering 与领域特定微调，持续提升我们解读并回应“客户之声”的能力。

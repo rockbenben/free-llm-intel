@@ -1,23 +1,23 @@
 ---
 vendor: aws_bedrock
 title: Introducing Amazon Bedrock AgentCore Identity: Securing agentic AI at scale
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-agentcore-identity-securing-agentic-ai-at-scale
 date: 2025-08-15
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 17864ff0d5f5
+body_sha: a90df43f734d
 ---
 
 # Introducing Amazon Bedrock AgentCore Identity: Securing agentic AI at scale
 
-We’re excited to introduce [Amazon Bedrock AgentCore Identity](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity.html), a comprehensive identity and access management service purpose-built for AI agents. With AgentCore Identity AI, agent developers and administrators can securely access AWS resources and third-party tools such as GitHub, Salesforce, or Slack. AgentCore Identity provides robust identity and access management at scale so that agents can access your resources or tools either on behalf of users or themselves with pre-authorized user consent to minimize the need for custom access controls and identity infrastructure development.
+We’re excited to introduce [Amazon Bedrock AgentCore identity](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity.html), a comprehensive identity and access management service purpose-built for AI agents. With AgentCore identity AI, agent developers and administrators can securely access AWS resources and third-party tools such as GitHub, Salesforce, or Slack. AgentCore identity provides robust identity and access management at scale so that agents can access your resources or tools either on behalf of users or themselves with pre-authorized user consent to minimize the need for custom access controls and identity infrastructure development.
 
 As organizations deploy AI agents into production environments, they face a critical challenge: how to securely manage identity and access at scale. Applications need to authenticate users for invoking AI agents, and these agents need to access multiple tools and services, maintain audit trails, and integrate with existing enterprise identity systems—all while avoiding data leakage and maintaining compliance with organizational requirements. These requirements become exponentially more complex when agents operate across disparate systems, act on behalf of different users, and need to access resources and tools in both AWS and external third-party services.
 
-In this post, we examine how AgentCore Identity solves these agentic AI security challenges. We start by exploring the core identity and security needs for enterprise AI agents, then dive into the architecture of AgentCore Identity for managing agent identities and credentials. We then demonstrate how to implement secure agent authentication through a practical customer support use case and conclude with best practices for enterprise-grade security at scale.
+In this post, we examine how AgentCore identity solves these agentic AI security challenges. We start by exploring the core identity and security needs for enterprise AI agents, then dive into the architecture of AgentCore identity for managing agent identities and credentials. We then demonstrate how to implement secure agent authentication through a practical customer support use case and conclude with best practices for enterprise-grade security at scale.
 
 ## Agentic AI security at scale
 
@@ -61,22 +61,22 @@ For financial services companies and other regulated industries, every agent act
 
 Without a purpose-built solution, developers spend months building custom authentication systems, implementing token vaults, managing OAuth flows, and creating audit mechanisms—all while trying to maintain security best practices.
 
-## AgentCore Identity: Main features
+## AgentCore identity: Main features
 
-AgentCore Identity addresses most of these challenges by providing a centralized capability for managing agent identities, securing credentials, and supporting seamless integration with AWS and third-party services through Sigv4, standardized OAuth 2.0 flows, and API keys.
+AgentCore identity addresses most of these challenges by providing a centralized capability for managing agent identities, securing credentials, and supporting seamless integration with AWS and third-party services through Sigv4, standardized OAuth 2.0 flows, and API keys.
 
-The main components provided with AgentCore Identity include:
+The main components provided with AgentCore identity include:
 
-- **Agent identity directory:** Create, manage, and organize agent and workload identities through a unified directory service that acts as the single source of truth for the agent identities within your organization.
-- **Agent authorizer:** Validates whether a user or service is allowed to invoke an agent or not.
-- **Resource credential provider:** Stores the configuration for an agent that needs to get credentials to access downstream resource servers. It subsequently retrieves credentials of downstream resource servers such as Google or GitHub to access them, for actions like in example fetching emails from Gmail or adding a meeting to Google Calendar.
-- **Resource token vault:** Stores user’s OAuth access tokens and allows agents to retrieve them securely to perform actions on behalf of users and reduce unnecessary user consents.
+1. **Agent identity directory:** Create, manage, and organize agent and workload identities through a unified directory service that acts as the single source of truth for the agent identities within your organization.
+2. **Agent authorizer:** Validates whether a user or service is allowed to invoke an agent or not.
+3. **Resource credential provider:** Stores the configuration for an agent that needs to get credentials to access downstream resource servers. It subsequently retrieves credentials of downstream resource servers such as Google or GitHub to access them, for actions like in example fetching emails from Gmail or adding a meeting to Google Calendar.
+4. **Resource token vault:** Stores user’s OAuth access tokens and allows agents to retrieve them securely to perform actions on behalf of users and reduce unnecessary user consents.
 
-AgentCore Identity implements authentication and authorization controls that verify each request independently, requiring explicit verification for access attempts regardless of source. It integrates seamlessly with AWS services while also enabling agents to securely access external tools and services. You can use AgentCore Identity for securing access to the agents, and for securing access to the resources or tools that your agents access on behalf of users, as shown in the following diagram.
+AgentCore identity implements authentication and authorization controls that verify each request independently, requiring explicit verification for access attempts regardless of source. It integrates seamlessly with AWS services while also enabling agents to securely access external tools and services. You can use AgentCore identity for securing access to the agents, and for securing access to the resources or tools that your agents access on behalf of users, as shown in the following diagram.
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/08/14/ML-19464-image-2.png)
 
-Whether you’re building simple automation scripts or complex multi-agent systems, AgentCore Identity provides the identity foundation to help your applications operate securely and efficiently.
+Whether you’re building simple automation scripts or complex multi-agent systems, AgentCore identity provides the identity foundation to help your applications operate securely and efficiently.
 
 ### Distinct agent identities
 
@@ -84,14 +84,20 @@ Each agent receives a unique identity with associated metadata (such as name, Am
 
 ### Dual authentication model
 
-AgentCore Identity implements a dual authentication approach:
+AgentCore identity implements a dual authentication approach:
 
-- **Inbound authentication**: Validates users and applications attempting to invoke agents  Supports [AWS Identity and Access Management (IAM)](https://aws.amazon.com/iam) credentials (SigV4) for AWS authentication Integrates with OAuth 2.0 or OpenID Connect identity providers Provides JSON Web Token (JWT) token validation
-- **Outbound authentication**: Enables agents to securely access resources:  The token vault provides security for storing OAuth 2.0 access tokens, OAuth client credentials, and API keys with comprehensive encryption at rest and in transit. Supports both two-legged OAuth (machine-to-machine) and three-legged OAuth (on behalf of users) Pre-configured integrations with authorization providers for popular services such as GitHub, Slack, or Salesforce.
+1. **Inbound authentication**: Validates users and applications attempting to invoke agents
+    - Supports [AWS Identity and Access Management (IAM)](https://aws.amazon.com/iam) credentials (SigV4) for AWS authentication
+    - Integrates with OAuth 2.0 or OpenID Connect identity providers
+    - Provides JSON Web Token (JWT) token validation
+2. **Outbound authentication**: Enables agents to securely access resources:
+    - The token vault provides security for storing OAuth 2.0 access tokens, OAuth client credentials, and API keys with comprehensive encryption at rest and in transit.
+    - Supports both two-legged OAuth (machine-to-machine) and three-legged OAuth (on behalf of users)
+    - Pre-configured integrations with authorization providers for popular services such as GitHub, Slack, or Salesforce.
 
 ### Secure token vault
 
-The secure token vault is a key element of the security model for AgentCore Identity:
+The secure token vault is a key element of the security model for AgentCore identity:
 
 - **Encryption**: Credentials are encrypted using customer managed [AWS Key Management Service (AWS KMS)](https://aws.amazon.com/kms) keys
 - **Access control**: Credentials bound to specific agent-user combinations
@@ -156,7 +162,7 @@ response = agentcore_runtime.configure(
 
 ### Step 3: Configure OAuth credential provider for GitHub
 
-Set up the OAuth provider to enable your agent to access GitHub services. AgentCore Identity provides preconfigured settings for popular services:
+Set up the OAuth provider to enable your agent to access GitHub services. AgentCore identity provides preconfigured settings for popular services:
 
 ```
 import boto3
@@ -244,18 +250,18 @@ Deploy your agent using the AgentCore CLI:
 bedrock-agentcore runtime launch
 ```
 
-When users invoke your agent with their JWT token, AgentCore Identity will:
+When users invoke your agent with their JWT token, AgentCore identity will:
 
-- Validate the incoming JWT token
-- Establish the user’s identity
-- Establish its own identity and obtain a workload access token for the user and agent pair
-- When the agent needs GitHub access, use the workload access token to automatically handle the user consent as part of the three-legged OAuth flow by providing an authorization URL
-- Securely store and retrieve tokens from the vault
-- Inject tokens into your function calls
+1. Validate the incoming JWT token
+2. Establish the user’s identity
+3. Establish its own identity and obtain a workload access token for the user and agent pair
+4. When the agent needs GitHub access, use the workload access token to automatically handle the user consent as part of the three-legged OAuth flow by providing an authorization URL
+5. Securely store and retrieve tokens from the vault
+6. Inject tokens into your function calls
 
 Let’s explore a demonstration of how an application would look like for this example.
 
-As you can see, the agent seamlessly authenticates users and accesses their GitHub repositories without exposing credentials or requiring manual token management. The entire OAuth flow, including user consent and secure token storage, is handled automatically by AgentCore Identity.
+As you can see, the agent seamlessly authenticates users and accesses their GitHub repositories without exposing credentials or requiring manual token management. The entire OAuth flow, including user consent and secure token storage, is handled automatically by AgentCore identity.
 
 ### Clean up
 
@@ -272,22 +278,22 @@ aws bedrock-agentcore-identity delete-oauth-credential-provider \
 
 ## Integration with AgentCore environment and identity providers
 
-AgentCore Identity is designed to work seamlessly with the broader AgentCore environment and your existing identity infrastructure.
+AgentCore identity is designed to work seamlessly with the broader AgentCore environment and your existing identity infrastructure.
 
 ### AgentCore service integration
 
-- **AgentCore Runtime**: Runtime, powered by AgentCore Identity, assigns distinct identities to AI agents and seamlessly integrates with your corporate identity provider such as Okta, Microsoft Entra ID, or Amazon Cognito, among others.
-- **AgentCore Gateway**: When using Gateway to expose tools using Model Context Protocol (MCP), AgentCore Identity handles authentication for both incoming agent requests and outgoing tool calls
+- **AgentCore Runtime**: Runtime, powered by AgentCore identity, assigns distinct identities to AI agents and seamlessly integrates with your corporate identity provider such as Okta, Microsoft Entra ID, or Amazon Cognito, among others.
+- **AgentCore gateway**: When using Gateway to expose tools using Model Context Protocol (MCP), AgentCore identity handles authentication for both incoming agent requests and outgoing tool calls
 
 ### Identity provider compatibility
 
-AgentCore Identity supports OAuth 2.0 or OpenID Connect-compatible identity providers, and providers accessible through API keys. For example, Amazon Cognito, Okta, and Microsoft Entra ID, among others.
+AgentCore identity supports OAuth 2.0 or OpenID Connect-compatible identity providers, and providers accessible through API keys. For example, Amazon Cognito, Okta, and Microsoft Entra ID, among others.
 
-Customers who use AgentCore Identity through either AgentCore Runtime or AgentCore Gateway, do not incur any additional charges for their use of AgentCore Identity. For other scenarios, you pay for only what you use and are charged based on the number of requests from the agent to AgentCore Identity for an OAuth token or an API key. For more information on pricing, refer to the [AgentCore public pricing](https://aws.amazon.com/bedrock/agentcore/pricing/).
+Customers who use AgentCore identity through either AgentCore Runtime or AgentCore gateway, do not incur any additional charges for their use of AgentCore identity. For other scenarios, you pay for only what you use and are charged based on the number of requests from the agent to AgentCore identity for an OAuth token or an API key. For more information on pricing, refer to the [AgentCore public pricing](https://aws.amazon.com/bedrock/agentcore/pricing/).
 
 ## Security considerations and best practices
 
-When implementing AgentCore Identity, follow these security best practices:
+When implementing AgentCore identity, follow these security best practices:
 
 ### Principle of least privilege
 
@@ -329,23 +335,23 @@ For software as a service (SaaS) providers and multi-tenant environments:
 
 ## Conclusion and future outlook
 
-Amazon Bedrock AgentCore Identity transforms how organizations secure AI agents at scale. By providing purpose-built identity and access management, it extinguishes months of custom development while providing enterprise-grade security. The service’s dual authentication model, secure token vault, and seamless integration with existing identity providers make it possible to deploy agents that can safely operate across organizational boundaries and access diverse resources .As AI agents become more prevalent in enterprise environments, the need for robust identity and access management will only grow. AgentCore Identity provides the foundation for this future, enabling organizations to build agents that are not just intelligent, but also secure, compliance-aligned, and trustworthy.
+Amazon Bedrock AgentCore identity transforms how organizations secure AI agents at scale. By providing purpose-built identity and access management, it extinguishes months of custom development while providing enterprise-grade security. The service’s dual authentication model, secure token vault, and seamless integration with existing identity providers make it possible to deploy agents that can safely operate across organizational boundaries and access diverse resources .As AI agents become more prevalent in enterprise environments, the need for robust identity and access management will only grow. AgentCore identity provides the foundation for this future, enabling organizations to build agents that are not just intelligent, but also secure, compliance-aligned, and trustworthy.
 
 ### Resources to get started
 
-Ready to secure your AI agents with AgentCore Identity? Here are your next steps:
+Ready to secure your AI agents with AgentCore identity? Here are your next steps:
 
-- **Explore the documentation**: Visit the [Amazon Bedrock AgentCore documentation](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html)
-- **Try the samples**: Check out the [GitHub repository](https://github.com/awslabs/amazon-bedrock-agentcore-samples) with complete examples
-- **No cost preview**: You can try AgentCore services at no additional charge until September 16, 2025: [Introducing Amazon Bedrock AgentCore: Securely deploy and operate AI agents at any scale (preview) | AWS News Blog](https://aws.amazon.com/blogs/aws/introducing-amazon-bedrock-agentcore-securely-deploy-and-operate-ai-agents-at-any-scale/)
+1. **Explore the documentation**: Visit the [Amazon Bedrock AgentCore documentation](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html)
+2. **Try the samples**: Check out the [GitHub repository](https://github.com/awslabs/amazon-bedrock-agentcore-samples) with complete examples
+3. **No cost preview**: You can try AgentCore services at no additional charge until September 16, 2025: [Introducing Amazon Bedrock AgentCore: Securely deploy and operate AI agents at any scale (preview) | AWS News Blog](https://aws.amazon.com/blogs/aws/introducing-amazon-bedrock-agentcore-securely-deploy-and-operate-ai-agents-at-any-scale/)
 
-Start building secure, scalable AI agents today with Amazon Bedrock AgentCore Identity. Transform your proof-of-concept into production-ready systems that meet the highest enterprise security standards.
+Start building secure, scalable AI agents today with Amazon Bedrock AgentCore identity. Transform your proof-of-concept into production-ready systems that meet the highest enterprise security standards.
 
 ### About the Authors
 
 **![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/08/14/ML-19464-image-4-100x109.png)Rahul Sharma** is a Principal Product Manager-Technical at Amazon Web Services with over 5 years of cumulative product management experience spanning Customer Identity and Access Management (CIAM), Infrastructure as Code (IaC), and most recently the agent identity space.
 
-**![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/08/14/ML-19464-image-5-100x125.png)Fei Yuan** is a Principal Engineer at AWS. During his 20+ years of experience, Fei has led different teams through various projects across Amazon and AWS, such as Amazon Lending Marketplace, Amazon Payment Services, Alexa ML Secure Computing, Amazon DataZone, Amazon SageMaker data governance, and Amazon Cognito. Most recently, he led the team that launched Amazon Bedrock AgentCore Identity service. Today he focuses on designing and implementing AWS products in the areas of agent identity, workload identity, and customer identity and access management.
+**![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/08/14/ML-19464-image-5-100x125.png)Fei Yuan** is a Principal Engineer at AWS. During his 20+ years of experience, Fei has led different teams through various projects across Amazon and AWS, such as Amazon Lending Marketplace, Amazon Payment Services, Alexa ML Secure Computing, Amazon DataZone, Amazon SageMaker data governance, and Amazon Cognito. Most recently, he led the team that launched Amazon Bedrock AgentCore identity service. Today he focuses on designing and implementing AWS products in the areas of agent identity, workload identity, and customer identity and access management.
 
 **![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2024/11/06/Satveer-1.jpg)Satveer Khurpa** is a Sr. WW Specialist Solutions Architect, Amazon Bedrock at Amazon Web Services, specializing in Amazon Bedrock security. In this role, he uses his expertise in cloud-based architectures to develop innovative generative AI solutions for clients across diverse industries. Satveer uses his deep understanding of generative AI technologies and security principles to design scalable, secure, and responsible applications that unlock new business opportunities and drive tangible value while maintaining robust security postures.
 

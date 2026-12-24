@@ -5,18 +5,12 @@ original_title: GLM-5.4 is now available on Mistral Cloud, on day zero.
 url: https://mistral.ai/news/glm-5-4
 date: 2026-12-02
 lang: zh
-captured: 2026-12-03
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 4e6dd249e4bb
+body_sha: 2b9b1ebfd18d
 ---
-
-# GLM-5.4 现已在 Mistral Cloud 上线，首日可用
-
-作者：Mistral
-
-Mistral Cloud 现已提供 GLM-5.4——Z.ai 最新的旗舰编码与 agentic 模型，具备高级推理能力、图像输入支持和 1M token 上下文窗口。它构建在 Z.ai 的 Loop Transformer 架构之上，能在不增加参数的情况下实现更深的推理，非常适合编码 agent、多步骤任务和视觉编码工作流。GLM-5.4 通过 Mistral 的欧洲基础设施提供，与 Mistral Large 4 一同成为寻求主权 AI 解决方案的企业的顶级选择。
 
 世界各地的企业和机构依赖 Mistral 开发的开放权重前沿 AI 模型来实现 [sovereign AI](https://mistral.ai/sovereign-ai/)。他们需要掌控自己的 AI 如何被定制、部署和运营，包括为不同任务自由选择不同模型。Mistral Cloud 通过一个 API 在欧洲基础设施上提供 Mistral 模型以及精选的第三方开放权重模型，正是为了实现这一点。
 
@@ -40,7 +34,7 @@ GLM-5.4 是迈向 [Z.ai](http://z.ai) 所称的 Generalized Coding 的一步—�
 | --- | --- |
 | Model ID | zai-glm-5-4 |
 | 可用区域 | EU regional endpoints |
-| 输入与输出定价 | 与 GLM-5.3 相同的列表 API 定价 输入（/M Tokens）- $1.4 缓存输入（/M Tokens）- $0.14 输出（/M Tokens） - $4.4 |
+| 输入与输出定价 | 与 GLM-5.3 相同的列表 API 定价；输入（/M Tokens）- $1.4；缓存输入（/M Tokens）- $0.14；输出（/M Tokens） - $4.4 |
 | 上下文与输出限制 | 输入最高 1M token，750B 活跃参数 |
 | 支持的能力 | Thinking 模式、function calling、structured output、context caching、图像 |
 | 访问与容量选项 | 按需、承诺用量或专用容量 |
@@ -56,35 +50,3 @@ GLM-5.4 今天已在 Mistral Cloud 上可用。
 - [试用该模型 ](https://console.mistral.ai/)
 - [查看文档 ](https://docs.mistral.ai/models/zai-glm-5-4)
 - [规划生产部署](https://mistral.ai/contact/)
-
-![zai-glm 模型图标](https://mistral.ai/cms-media/api/media/file/Zai_GLM.svg)
-
-GLM-5.4
-
-Text-to-text
-
-编码
-
-第三方
-
-输入
-
-$1.4
-
-/M Tokens
-
-缓存
-
-$0.14
-
-/M Tokens
-
-输出
-
-$4.4
-
-/M Tokens
-
-查看模型
-
-zai-glm-5-4

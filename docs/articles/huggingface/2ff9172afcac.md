@@ -5,16 +5,12 @@ original_title: FastRTC: The Real-Time Communication Library for Python
 url: https://huggingface.co/blog/fastrtc
 date: 2025-02-25
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: ok
-body_sha: 090c5b9c848b
+body_sha: c21661485eef
 ---
-
-# FastRTC：面向 Python 的实时通信库
-
-Freddy Boulton（freddyaboulton）、Abubakar Abid（abidlabs）
 
 过去几个月里，涌现了许多新的实时语音模型，围绕开源和闭源模型甚至成立了整整一批公司。举几个里程碑：
 

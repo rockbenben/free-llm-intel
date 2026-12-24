@@ -5,14 +5,12 @@ original_title: Workers AI - Introducing embedded function calling
 url: https://developers.cloudflare.com/workers-ai/changelog#introducing-embedded-function-calling
 date: 2024-06-27
 lang: zh
-captured: 2026-10-08
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 0df360888d74
+body_sha: e78275ceed0a
 ---
-
-# Workers AI - 推出嵌入式函数调用
 
 推出嵌入式 function calling
 

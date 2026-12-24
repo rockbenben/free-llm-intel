@@ -5,16 +5,17 @@ original_title: Building ambient agents with Amazon Bedrock AgentCore: From even
 url: https://aws.amazon.com/blogs/machine-learning/building-ambient-agents-with-amazon-bedrock-agentcore-from-event-driven-signals-to-human-in-the-loop-workflows
 date: 2026-10-01
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 82380a7b4ce3
+body_sha: 9cc1867b8229
 ---
-
 
 # Building ambient agents with Amazon Bedrock AgentCore: From event-driven signals to human-in-the-loop workflows
 
 Teams that process documents at scale know the routine: files land in storage, someone notices, opens each one, decides what it needs, and routes it for review. Monitoring alerts queue up the same way, waiting for a person to act on them. The hours lost to manual triage are the operational problem ambient agents solve. Imagine a document lands in your Amazon Simple Storage Service (Amazon S3) bucket and within seconds a job appears on your Jobs page, ready to run (or already running if you configured it that way). The agent analyzes the file, surfaces the findings, and asks you for approval before taking the next step. The event itself is the prompt. That is an ambient agent: it responds to event streams, pauses for human input through a single `ask_human` tool when it needs to, and resumes from where it left off once the human answers.
+
+[![Ambient agent overview diagram](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/25/ML-19851-1.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/25/ML-19851-1.png)
 
 Figure 1: Overview of an ambient agent responding to an event on AgentCore Runtime and pausing for human input
 
@@ -83,6 +84,8 @@ Ambient agents need structured ways to interact with humans. In this sample the 
 
 The same mechanism supports several prompting patterns that a reader may recognize from the wider agents literature: a Notify turn where the agent simply reports a result, a Question turn where it asks for clarification, a Review turn where it proposes an action and waits for `APPROVE` / `REJECT` / `MODIFY`, and an Error turn where the failure is captured on the job record and the user decides whether to retry. These are conventions for how the agent writes its question, not separate runtime modes. At the platform level there is exactly one code path and exactly one envelope.
 
+[![Human-in-the-loop interaction patterns](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/25/ML-19851-2.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/25/ML-19851-2.png)
+
 Figure 2: The Notify, Question, and Review human-in-the-loop patterns, all surfaced through the ask_human tool
 
 ## Architecture overview
@@ -95,11 +98,16 @@ The major components are:
 
 - **Amazon S3** with event notifications serves as the entry point for signals when files are uploaded. Prefix and suffix filters are pushed down into the bucket’s notification configuration so the signal processor is only invoked for events that could plausibly match a signal.
 - **Amazon SQS** decouples the API Gateway request from the agent call. A job-execution queue holds pending work. A dead-letter queue (DLQ) captures messages the worker can’t process after the configured number of retries.
-- **Three pipeline Lambda functions** carry the event from intake to agent (a separate management tier behind API Gateway is described later in this section):  *Signal Processor* matches incoming events to configured signal definitions and creates jobs. *Job Execution* has two entry paths in one Lambda function: an API handler that enqueues messages, and an SQS worker that consumes them and invokes AgentCore Runtime with the job context. *Scheduler* fires on a one-minute cron and enqueues due scheduled jobs onto the same SQS queue.
+- **Three pipeline Lambda functions** carry the event from intake to agent (a separate management tier behind API Gateway is described later in this section):
+    - *Signal Processor* matches incoming events to configured signal definitions and creates jobs.
+    - *Job Execution* has two entry paths in one Lambda function: an API handler that enqueues messages, and an SQS worker that consumes them and invokes AgentCore Runtime with the job context.
+    - *Scheduler* fires on a one-minute cron and enqueues due scheduled jobs onto the same SQS queue.
 - **Amazon Bedrock AgentCore Runtime** runs agent code in isolated containers and supports long-running workloads.
 - **Amazon DynamoDB** stores the agent registry, job records, ambient signal definitions, chat threads, conversation history, and Powertools idempotency records. Conversation messages are appended atomically with `UpdateItem` + `list_append` so concurrent writers do not clobber each other.
-- **Five management-tier Lambda functions behind Amazon API Gateway** expose the REST API the frontend consumes (`agent_management`, `job_management`, `signal_management`, `chat_management`, `conversation_management`), plus a `chat_execution` worker Lambda that `chat_management` invokes asynchronously so chat API calls return immediately. See [Production deployment](https://aws.amazon.com/cn/blogs/machine-learning/building-ambient-agents-with-amazon-bedrock-agentcore-from-event-driven-signals-to-human-in-the-loop-workflows/#production-deployment) for how they are provisioned.
+- **Five management-tier Lambda functions behind Amazon API Gateway** expose the REST API the frontend consumes (`agent_management`, `job_management`, `signal_management`, `chat_management`, `conversation_management`), plus a `chat_execution` worker Lambda that `chat_management` invokes asynchronously so chat API calls return immediately. See [Production deployment](https://aws.amazon.com/blogs/machine-learning/building-ambient-agents-with-amazon-bedrock-agentcore-from-event-driven-signals-to-human-in-the-loop-workflows/#production-deployment) for how they are provisioned.
 - **A React frontend** served from Amazon S3 through Amazon CloudFront provides the Agent Management UI where users monitor jobs, chat with agents, respond to questions, and review pending actions.
+
+[![Architecture diagram showing event flow from S3 through SQS, Lambda, AgentCore Runtime, DynamoDB, and the React frontend](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/25/ML-19851-3.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/25/ML-19851-3.png)
 
 Figure 3: Event flow from Amazon S3 through Amazon SQS and AWS Lambda to AgentCore Runtime, with state in Amazon DynamoDB and a React frontend
 
@@ -160,6 +168,8 @@ Signals are stored in DynamoDB with this structure:
 You only set `configuration.bucketName` when creating a signal through the API. The top-level `bucketName` shown in the preceding example is populated by the platform. DynamoDB GSI partition keys can’t be nested inside a map attribute, so `signal_management` mirrors `configuration.bucketName` out to a top-level `bucketName` on every write so the `bucketName-signalId-index` GSI can fan out to matching signals on every Amazon S3 event.
 
 The `autoExecute` flag is the single switch that decides whether the agent fires autonomously or a human reviews the job first. The Signals form in the Agent Management UI exposes it as a checkbox alongside the familiar `enabled` setting, so changing the behavior is a quick edit without touching code or the database.
+
+[![Signals page showing the autoExecute toggle on a signal definition](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/25/ML-19851-4.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/25/ML-19851-4.png)
 
 Figure 4: The Signals page with the autoExecute toggle on a signal definition
 
@@ -427,6 +437,8 @@ def execute_task(job, human_response=None):
         "question": result.get("question"),
     }
 ```
+
+[![Job execution sequence: API enqueue, SQS worker, AgentCore invocation, DynamoDB write-back](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/25/ML-19851-5.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/25/ML-19851-5.png)
 
 Figure 5: Job execution sequence, from API enqueue through the SQS worker and AgentCore invocation to the DynamoDB write-back
 
@@ -710,3 +722,8 @@ Further reading:
 Start small. Pick a single use case (document processing or a monitoring alert) and expand from there. Clone the sample, point it at your own event source, and see how much routine work the Jobs page takes off your plate.
 
 ## About the authors
+
+- Juan Albarran
+- Kenton Blacutt
+- Andy Widjaja
+- Omar Hamden

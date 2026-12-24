@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Build an intelligent eDiscovery solution using Amazon Bedrock Agents
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/build-an-intelligent-ediscovery-solution-using-amazon-bedrock-agents
 date: 2025-07-25
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: d6a20838535e
+body_sha: f040814b138f
 ---
 
 # Build an intelligent eDiscovery solution using Amazon Bedrock Agents
@@ -29,7 +29,7 @@ The architecture diagram shows three main workflows for eDiscovery document anal
 
 - **Real-time document analysis workflow** – Attorneys and clients (authenticated users) can upload documents and interact through mobile/web clients and chat. Documents are processed in real time for immediate analysis without persistent storage—uploaded documents are passed directly to the Amazon Bedrock Collaborator Agent endpoint.
 - **Case research document analysis workflow** – This workflow is specifically for attorneys (authenticated users). It allows document review and analysis through mobile/web clients and chat. It’s focused on the legal research aspects of previously processed documents.
-- **Document upload workflow **– Law firm clients (authenticated users) can upload documents through mobile/web clients. Documents are transferred by using [AWS Transfer Family web apps](https://aws.amazon.com/aws-transfer-family/web-apps/) to an [Amazon Simple Storage Service](https://aws.amazon.com/s3) (Amazon S3) bucket for storage.
+- **Document upload workflow** – Law firm clients (authenticated users) can upload documents through mobile/web clients. Documents are transferred by using [AWS Transfer Family web apps](https://aws.amazon.com/aws-transfer-family/web-apps/) to an [Amazon Simple Storage Service](https://aws.amazon.com/s3) (Amazon S3) bucket for storage.
 
 Although this architecture supports all three workflows, this post focuses specifically on implementing the real-time document analysis workflow for two key reasons: it represents the core functionality that delivers immediate value to legal teams, and it provides the foundational patterns that can be extended to support the other workflows. The real-time processing capability demonstrates the multi-agent coordination that makes this solution transformative for eDiscovery operations.
 
@@ -49,11 +49,11 @@ This workflow processes uploaded documents through coordinated AI agents, typica
 
 Let’s explore an example of processing a sample legal settlement agreement. The workflow consists of the following steps:
 
-- The Collaborator Agent identifies the document as requiring both contract and legal analysis.
-- The Contract Analysis Agent extracts parties, payment terms, and obligations (40 seconds).
-- The Legal Document Analysis Agent identifies case references and precedents (30 seconds).
-- The Document Classification Agent flags confidentiality levels (10 seconds).
-- The Collaborator Agent consolidates findings into a comprehensive report (15 seconds).
+1. The Collaborator Agent identifies the document as requiring both contract and legal analysis.
+2. The Contract Analysis Agent extracts parties, payment terms, and obligations (40 seconds).
+3. The Legal Document Analysis Agent identifies case references and precedents (30 seconds).
+4. The Document Classification Agent flags confidentiality levels (10 seconds).
+5. The Collaborator Agent consolidates findings into a comprehensive report (15 seconds).
 
 Total processing time is approximately 95 seconds for the sample document, compared to 2–4 hours of manual review for similar documents. In the following sections, we walk through deploying the complete eDiscovery solution, including Amazon Bedrock Agents, the Streamlit frontend, and necessary AWS resources.
 
@@ -71,12 +71,12 @@ Make sure you have the following prerequisites:
 
 You can deploy the following [CloudFormation template](https://aws-blogs-artifacts-public.s3.us-east-1.amazonaws.com/ML-18253/ML-LEGAL-Collab-CFT-Final-Haiku.yaml), which creates the five Amazon Bedrock agents, inference profile, and supporting IAM resources. (Costs will be incurred for the AWS resources used). Complete the following steps:
 
-- [Launch](https://us-east-1.console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks/create?stackName=EKS-Troubleshooter&templateURL=https://aws-blogs-artifacts-public.s3.us-east-1.amazonaws.com/ML-18253/ML-LEGAL-Collab-CFT-Final-Haiku.yaml) the CloudFormation stack.
+1. [Launch](https://us-east-1.console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks/create?stackName=EKS-Troubleshooter&templateURL=https://aws-blogs-artifacts-public.s3.us-east-1.amazonaws.com/ML-18253/ML-LEGAL-Collab-CFT-Final-Haiku.yaml) the CloudFormation stack.
 
 You will be redirected to the AWS CloudFormation console. In the stack parameters, the template URL will be prepopulated.
 
-- For **EnvironmentName**, enter a name for your deployment (default: `LegalBlogSetup`).
-- Review and create the stack.
+2. For **EnvironmentName**, enter a name for your deployment (default: `LegalBlogSetup`).
+3. Review and create the stack.
 
 After successful deployment, note the following values from the CloudFormation stack’s **Outputs** tab:
 
@@ -97,14 +97,14 @@ aws configure
 
 Complete the following steps to set up your local environment:
 
-- Create a new directory for your project:
+1. Create a new directory for your project:
 
 ```
 mkdir bedrock-document-analyzer
 cd bedrock-document-analyzer
 ```
 
-- Set up a Python virtual environment:
+2. Set up a Python virtual environment:
 
 ```
 #On macOS/Linux:
@@ -113,13 +113,13 @@ source venv/bin/activate
 venv\Scripts\activate
 ```
 
-- Download the Streamlit application:
+3. Download the Streamlit application:
 
 ```
 curl -O https://aws-blogs-artifacts-public.s3.us-east-1.amazonaws.com/ML-18253/eDiscovery-LegalBlog-UI.py
 ```
 
-- Install dependencies:
+4. Install dependencies:
 
 ```
 pip install streamlit boto3 PyPDF2 python-docx
@@ -129,7 +129,7 @@ pip install streamlit boto3 PyPDF2 python-docx
 
 Complete the following steps:
 
-- Run the downloaded Streamlit frontend UI file [eDiscovery-LegalBlog-UI.py](https://aws-blogs-artifacts-public.s3.us-east-1.amazonaws.com/ML-18253/eDiscovery-LegalBlog-UI.py) by executing the following command in your terminal or command prompt:
+1. Run the downloaded Streamlit frontend UI file [eDiscovery-LegalBlog-UI.py](https://aws-blogs-artifacts-public.s3.us-east-1.amazonaws.com/ML-18253/eDiscovery-LegalBlog-UI.py) by executing the following command in your terminal or command prompt:
 
 ```
 streamlit run eDiscovery-LegalBlog-UI.py
@@ -137,8 +137,11 @@ streamlit run eDiscovery-LegalBlog-UI.py
 
 This command will start the Streamlit server and automatically open the application in your default web browser.
 
-- Under **Agent configuration**, provide the following values:  For **AWS_REGION**, enter your Region. For **AGENT_ID**, enter the Amazon Bedrock Collaborator Agent ID. For **AGENT_ALIAS_ID**, enter the Amazon Bedrock Collaborator Agent Alias ID.
-- Choose **Save Configuration**.
+2. Under **Agent configuration**, provide the following values:
+    1. For **AWS_REGION**, enter your Region.
+    2. For **AGENT_ID**, enter the Amazon Bedrock Collaborator Agent ID.
+    3. For **AGENT_ALIAS_ID**, enter the Amazon Bedrock Collaborator Agent Alias ID.
+3. Choose **Save Configuration**.
 
 ![Streamlit-powered configuration interface for Amazon Bedrock Agent setup with region selection and implementation guidance](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/07/15/ML-18253-3.jpeg)
 
@@ -197,9 +200,9 @@ By addressing these considerations upfront, legal teams can facilitate smoother 
 
 If you decide to discontinue using the solution, complete the following steps to remove it and its associated resources deployed using AWS CloudFormation:
 
-- On the AWS CloudFormation console, choose **Stacks** in the navigation pane.
-- Locate the stack you created during the deployment process (you assigned a name to it).
-- Select the stack and choose **Delete**.
+1. On the AWS CloudFormation console, choose **Stacks** in the navigation pane.
+2. Locate the stack you created during the deployment process (you assigned a name to it).
+3. Select the stack and choose **Delete**.
 
 ## Results
 

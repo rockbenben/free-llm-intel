@@ -1,15 +1,15 @@
 ---
 vendor: aws_bedrock
-title: Innovate business logic by implementing return of control in Amazon Bedrock Agents
+title: 通过实现 Amazon Bedrock Agents 的 return of control 来创新业务逻辑
 original_title: Innovate business logic by implementing return of control in Amazon Bedrock Agents
 url: https://aws.amazon.com/blogs/machine-learning/innovate-business-logic-by-implementing-return-of-control-in-amazon-bedrock-agents
 date: 2025-06-16
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 5633e68f44cd
+body_sha: c447e58ee78d
 ---
 
 # 通过实现 Amazon Bedrock Agents 的 return of control 来创新业务逻辑
@@ -32,8 +32,8 @@ Amazon Bedrock Agents 简化了分布式系统中 agent 的创建、部署和管
 
 返回控制权的选项在两种主要场景中特别有用：
 
-- 从现有应用调用 API，而不是构建一个需要相应身份验证和网络配置的新 Lambda 函数
-- 处理可能运行超过 15 分钟、无法通过 Lambda 函数完成的任务，这类任务需要容器、虚拟服务器或 AWS Step Functions 之类的工作流编排工具
+1. 从现有应用调用 API，而不是构建一个需要相应身份验证和网络配置的新 Lambda 函数
+2. 处理可能运行超过 15 分钟、无法通过 Lambda 函数完成的任务，这类任务需要容器、虚拟服务器或 AWS Step Functions 之类的工作流编排工具
 
 以下示例代码在代码中处理 return of control，并使用 Amazon Bedrock Agents。借助 Amazon Bedrock Agents 功能，你可以在后端服务中管理 Amazon Bedrock Agents 的 return of control，并简化应用集成。为演示这一点，我们提供了以下四段代码：`external-bedrock-agent-api.py`、`streamlit-app-portfolio-recommender.py`、`Portfolio-Recommender-CFN-Template.yaml` 和 `requirements.txt`，以及复现该场景的详细步骤。
 
@@ -64,22 +64,24 @@ Amazon Bedrock Agents 简化了分布式系统中 agent 的创建、部署和管
 
 要在你的 AWS 账户中于 Amazon Bedrock 上启用 Anthropic 的 Claude 模型：
 
-- 在 Amazon Bedrock 控制台上，在左侧导航窗格的 **Amazon Bedrock 配置**下，选择 **模型访问**
-- 选择 **Claude 3 Sonnet**，如下图所示
+1. 在 Amazon Bedrock 控制台上，在左侧导航窗格的 **Amazon Bedrock 配置**下，选择 **模型访问**
+2. 选择 **Claude 3 Sonnet**，如下图所示
 
 [![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/24/shot123.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/24/shot123.png)
 
-- 要创建 Amazon Bedrock agents、相关操作组、[Amazon SageMaker AI](https://aws.amazon.com/sagemaker-ai/) 域、示例用户配置和 JupyterLab 空间，请按以下步骤操作：
+3. 要创建 Amazon Bedrock agents、相关操作组、[Amazon SageMaker AI](https://aws.amazon.com/sagemaker-ai/) 域、示例用户配置和 JupyterLab 空间，请按以下步骤操作：
 
-- 调用 [Portfolio-Recommender-CloudFormation-Template.yml](https://aws-blogs-artifacts-public.s3.us-east-1.amazonaws.com/ML-16807/Portfolio-Recommender-CloudFormation-Template.yml) 处的 [AWS CloudFormation](https://aws.amazon.com/cloudformation/) 模板 为堆栈指定一个名称 为 `EmailIdentityParameter` 提供一个电子邮件地址
+- 调用 [Portfolio-Recommender-CloudFormation-Template.yml](https://aws-blogs-artifacts-public.s3.us-east-1.amazonaws.com/ML-16807/Portfolio-Recommender-CloudFormation-Template.yml) 处的 [AWS CloudFormation](https://aws.amazon.com/cloudformation/) 模板
+- 为堆栈指定一个名称
+- 为 `EmailIdentityParameter` 提供一个电子邮件地址
 
 [![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/24/shot223.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/24/shot223.png)
 
-- 勾选该复选框，确认模板包含 [AWS Identity and Access Management](https://aws.amazon.com/iam/)（IAM）资源，如下图所示
+4. 勾选该复选框，确认模板包含 [AWS Identity and Access Management](https://aws.amazon.com/iam/)（IAM）资源，如下图所示
 
 [![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/24/shot323.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/24/shot323.png)
 
-- 监控 AWS CloudFormation，直至其完成资源创建过程。你可以查看堆栈详情的输出选项卡来验证部署是否成功，该选项卡会显示 `AgentId` 和 `AgentAliasId` 的值，如下图所示。
+5. 监控 AWS CloudFormation，直至其完成资源创建过程。你可以查看堆栈详情的输出选项卡来验证部署是否成功，该选项卡会显示 `AgentId` 和 `AgentAliasId` 的值，如下图所示。
 
 [![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/24/shot423.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/24/shot423.png)
 
@@ -87,13 +89,13 @@ Amazon Bedrock Agents 简化了分布式系统中 agent 的创建、部署和管
 
 创建 CloudFormation 资源后，请按以下步骤访问 Amazon SageMaker Studio：
 
-- 在 Amazon SageMaker AI 控制台上，在左侧导航窗格的 **管理员配置**下，选择 **域**
-- 选择由 CloudFormation 模板创建的 **bedrock-return-of-control-demo** 域，如下图所示
+1. 在 Amazon SageMaker AI 控制台上，在左侧导航窗格的 **管理员配置**下，选择 **域**
+2. 选择由 CloudFormation 模板创建的 **bedrock-return-of-control-demo** 域，如下图所示
 
 [![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/24/shot523.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/24/shot523.png)
 
-- 选择 **用户配置文件** 选项卡
-- 要打开 SageMaker Studio 环境，请在 **用户配置文件** 下，于右侧 **sagemakeruser** 配置文件旁选择 **启动**。在下拉菜单中选择 **Studio**，如下图所示
+3. 选择 **用户配置文件** 选项卡
+4. 要打开 SageMaker Studio 环境，请在 **用户配置文件** 下，于右侧 **sagemakeruser** 配置文件旁选择 **启动**。在下拉菜单中选择 **Studio**，如下图所示
 
 [![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/24/shot623.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/24/shot623.png)
 
@@ -101,13 +103,13 @@ Amazon Bedrock Agents 简化了分布式系统中 agent 的创建、部署和管
 
 要访问本实验的 JupyterLab 环境，请按以下步骤操作：
 
-- 在 SageMaker Studio 控制台上，在左侧导航窗格的 **应用程序**下，选择 **JupyterLab**
-- 你会找到为本实验预先配置好的 bedrock-agent-space。其 **Status** 应为 **Stopped**。在右侧 **Action** 下，选择 **Run**
-- 在 30–40 秒内，JupyterLab 应用状态会从 **Starting** 变为 **Running**
+1. 在 SageMaker Studio 控制台上，在左侧导航窗格的 **应用程序**下，选择 **JupyterLab**
+2. 你会找到为本实验预先配置好的 bedrock-agent-space。其 **Status** 应为 **Stopped**。在右侧 **Action** 下，选择 **Run**
+3. 在 30–40 秒内，JupyterLab 应用状态会从 **Starting** 变为 **Running**
 
 [![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/24/shot723.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/24/shot723.png)
 
-- 当它运行时，在 **Action** 下选择 **Open**，如下图所示
+4. 当它运行时，在 **Action** 下选择 **Open**，如下图所示
 
 [![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/24/shot823.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/24/shot823.png)
 
@@ -115,14 +117,14 @@ Amazon Bedrock Agents 简化了分布式系统中 agent 的创建、部署和管
 
 [![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/24/shot923.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/24/shot923.png)
 
-- 在 **文件** 菜单中，选择 **新建**。在下拉菜单中选择 **终端**，以打开一个新的终端窗口，如下图所示。
+5. 在 **文件** 菜单中，选择 **新建**。在下拉菜单中选择 **终端**，以打开一个新的终端窗口，如下图所示。
 [![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/24/shot1023.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/24/shot1023.png)
-- 在终端中进入存放所需文件的 scripts 目录，然后输入：  `pip install -r requirements.txt`
-- 在终端中输入以下命令：  `python3 external-bedrock-agent-api.py`
-- 打开一个新终端，进入 `/home/sagemaker-user/scripts` 目录，然后输入：  `streamlit run streamlit-app-portfolio-recommender.py`
-- 从终端的命令执行输出中，记下端口号（8501）以及浏览器中的 studio URL。该 URL 的格式为： `https://{domainid}.studio.{region}-1.sagemaker.aws/jupyterlab/default/lab/tree/scripts`
-- 要访问 Streamlit 应用，请修改 Studio URL，把 default/ lab/tree/scripts 之后的内容替换为 proxy/[PORT NUMBER]/。修改后的 Streamlit UI URL 看起来像这样： `https://{domainid}.studio.{region}.sagemaker.aws/jupyterlab/default/proxy/8501/`
-- 为生成你的自定义投资组合建议，选择所有合适的输入。勾选相应的复选框，选择你希望通过电子邮件通知还是通过应用界面直接收到建议。然后选择 **Submit**。请提供本次演练前面已验证过的同一个电子邮件地址。
+6. 在终端中进入存放所需文件的 scripts 目录，然后输入：  `pip install -r requirements.txt`
+7. 在终端中输入以下命令：  `python3 external-bedrock-agent-api.py`
+8. 打开一个新终端，进入 `/home/sagemaker-user/scripts` 目录，然后输入：  `streamlit run streamlit-app-portfolio-recommender.py`
+9. 从终端的命令执行输出中，记下端口号（8501）以及浏览器中的 studio URL。该 URL 的格式为： `https://{domainid}.studio.{region}-1.sagemaker.aws/jupyterlab/default/lab/tree/scripts`
+10. 要访问 Streamlit 应用，请修改 Studio URL，把 default/ lab/tree/scripts 之后的内容替换为 proxy/[PORT NUMBER]/。修改后的 Streamlit UI URL 看起来像这样： `https://{domainid}.studio.{region}.sagemaker.aws/jupyterlab/default/proxy/8501/`
+11. 为生成你的自定义投资组合建议，选择所有合适的输入。勾选相应的复选框，选择你希望通过电子邮件通知还是通过应用界面直接收到建议。然后选择 **Submit**。请提供本次演练前面已验证过的同一个电子邮件地址。
 
 示例输出和电子邮件响应如下面的演示截图所示。
 [![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/06/04/TrimFullv4.gif)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/06/04/TrimFullv4.gif)
@@ -133,8 +135,8 @@ Amazon Bedrock Agents 简化了分布式系统中 agent 的创建、部署和管
 
 完成后，请删除不再需要的资源，以避免持续产生费用。请按以下步骤操作：
 
-- 进入 SageMaker AI JupyterLab 环境，[停止 Amazon SageMaker Studio 应用或正在运行的实例](https://docs.aws.amazon.com/sagemaker/latest/dg/studio-updated-running-stop.html)
-- 通过删除 CloudFormation 堆栈来删除所创建的资源。
+1. 进入 SageMaker AI JupyterLab 环境，[停止 Amazon SageMaker Studio 应用或正在运行的实例](https://docs.aws.amazon.com/sagemaker/latest/dg/studio-updated-running-stop.html)
+2. 通过删除 CloudFormation 堆栈来删除所创建的资源。
 
 下面的截图演示如何查看并停止 SageMaker AI JupyterLab 环境中正在运行的实例。更多信息请参阅[从 CloudFormation 控制台删除堆栈](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-console-delete-stack.html)。
 
@@ -164,8 +166,6 @@ Amazon Bedrock Agents 简化了分布式系统中 agent 的创建、部署和管
 
 ### 关于作者
 
-**
-[![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/28/vh2-1.jpg)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/24/vh2.jpg)Vishwanatha Handadi** 是 Global Financial Services 垂直业务部门的高级解决方案架构师，在 Amazon Web Services（AWS）工作已超过 2 年，在 IT 行业拥有超过 22 年经验，主要从事数据与分析工作。在 AWS，他通过把复杂挑战转化为面向技术受众和业务受众的可执行路线图，推动客户完成云转型之旅。他常驻印度班加罗尔。
+**[![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/28/vh2-1.jpg)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/24/vh2.jpg)Vishwanatha Handadi** 是 Global Financial Services 垂直业务部门的高级解决方案架构师，在 Amazon Web Services（AWS）工作已超过 2 年，在 IT 行业拥有超过 22 年经验，主要从事数据与分析工作。在 AWS，他通过把复杂挑战转化为面向技术受众和业务受众的可执行路线图，推动客户完成云转型之旅。他常驻印度班加罗尔。
 
-**
-[![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/28/ab-1-1.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/24/ab-1.png)Mohammed Asadulla Baig** 是 Amazon Web Services（AWS）企业支持部门的高级技术客户经理。Asad 帮助客户设计可扩展、有韧性且安全的解决方案。凭借对创新的敏锐洞察和对客户成功的热情，Asad 已成为行业内的思想领袖，帮助企业在云转型之旅中自信而从容地前行。
+**[![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/28/ab-1-1.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/24/ab-1.png)Mohammed Asadulla Baig** 是 Amazon Web Services（AWS）企业支持部门的高级技术客户经理。Asad 帮助客户设计可扩展、有韧性且安全的解决方案。凭借对创新的敏锐洞察和对客户成功的热情，Asad 已成为行业内的思想领袖，帮助企业在云转型之旅中自信而从容地前行。

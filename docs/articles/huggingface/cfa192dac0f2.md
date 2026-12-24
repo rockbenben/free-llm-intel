@@ -5,16 +5,14 @@ original_title: Phonon TTS now speaks 15 languages
 url: https://huggingface.co/blog/phonon-15-languages
 date: 2026-12-10
 lang: zh
-captured: 2026-12-13
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: b1dd2b55dc2d
+body_sha: ecb093246499
 ---
 
-# Phonon TTS 现已支持 15 种语言
-
-发布于 2026 年 12 月 10 日
+[查看原始视频](https://huggingface.co/datasets/gradium/phonon-blog-assets/resolve/main/phonon-15-languages/hero.mp4)
 
 今年 10 月，我们[发布了 Phonon](https://huggingface.co/blog/phonon-tts)，一个可在你自己的设备上运行的小型 text-to-speech（TTS）模型。此后 [Phonon 系列模型](https://huggingface.co/collections/gradium/phonon) 在 Hugging Face 上的下载量已突破 100 万次。
 
@@ -30,16 +28,16 @@ body_sha: b1dd2b55dc2d
 
 | 语言 | 模型 | 试听 |
 | --- | --- | --- |
-| 🇸🇦 阿拉伯语 | [gradium/phonon-40m-ar](https://huggingface.co/gradium/phonon-40m-ar) | حسنًا، دعنا نحل المشكلة معًا. هل ما زال الضوء الصغير على جهاز الراوتر يومض؟ |
-| 🇳🇱 荷兰语 | [gradium/phonon-40m-nl](https://huggingface.co/gradium/phonon-40m-nl) | Haal even diep adem, ik ben er voor je. Ik keur het zelf goed, dan kun je het vandaag nog ophalen. |
-| 🇫🇮 芬兰语 | [gradium/phonon-40m-fi](https://huggingface.co/gradium/phonon-40m-fi) | Sain sen työpaikan! Aloitan maanantaina, enkä voi lakata hymyilemästä. |
-| 🇮🇳 印地语 | [gradium/phonon-40m-hi](https://huggingface.co/gradium/phonon-40m-hi) | ठीक है, चलिए साथ मिलकर इसे सुलझाते हैं। क्या राउटर की छोटी लाइट अभी भी ब्लिंक कर रही है? |
-| 🇮🇹 意大利语 | [gradium/phonon-40m-it](https://huggingface.co/gradium/phonon-40m-it) | Non sarà disponibile fino al 12. So che non è quello che sperava di sentirsi dire. |
-| 🇯🇵 日语 | [gradium/phonon-40m-ja](https://huggingface.co/gradium/phonon-40m-ja) | 採用されました！月曜日から働き始めます。もう笑顔が止まりません。 |
-| 🇰🇷 韩语 | [gradium/phonon-40m-ko](https://huggingface.co/gradium/phonon-40m-ko) | 네, 환불은 오늘 아침에 처리됐어요. 사흘 정도 후에 확인하실 수 있을 거예요. |
-| 🇳🇴 挪威语 | [gradium/phonon-40m-no](https://huggingface.co/gradium/phonon-40m-no) | Vi skal ha barn, og vi ville at du skulle være den første som fikk vite det! |
-| 🇵🇱 波兰语 | [gradium/phonon-40m-pl](https://huggingface.co/gradium/phonon-40m-pl) | Szczerze mówiąc, chyba powinniśmy po prostu zamówić pizzę i dać sobie na dziś spokój. |
-| 🇸🇪 瑞典语 | [gradium/phonon-40m-sv](https://huggingface.co/gradium/phonon-40m-sv) | Andas lugnt, jag finns här. Jag godkänner det själv så att du kan hämta det i dag. |
+| 🇸🇦 阿拉伯语 | [gradium/phonon-40m-ar](https://huggingface.co/gradium/phonon-40m-ar) | حسنًا، دعنا نحل المشكلة معًا. هل ما زال الضوء الصغير على جهاز الراوتر يومض؟ [原始音频链接](https://huggingface.co/datasets/gradium/phonon-blog-assets/resolve/main/phonon-15-languages/sample-ar.mp3) |
+| 🇳🇱 荷兰语 | [gradium/phonon-40m-nl](https://huggingface.co/gradium/phonon-40m-nl) | Haal even diep adem, ik ben er voor je. Ik keur het zelf goed, dan kun je het vandaag nog ophalen. [原始音频链接](https://huggingface.co/datasets/gradium/phonon-blog-assets/resolve/main/phonon-15-languages/sample-nl.mp3) |
+| 🇫🇮 芬兰语 | [gradium/phonon-40m-fi](https://huggingface.co/gradium/phonon-40m-fi) | Sain sen työpaikan! Aloitan maanantaina, enkä voi lakata hymyilemästä. [原始音频链接](https://huggingface.co/datasets/gradium/phonon-blog-assets/resolve/main/phonon-15-languages/sample-fi.mp3) |
+| 🇮🇳 印地语 | [gradium/phonon-40m-hi](https://huggingface.co/gradium/phonon-40m-hi) | ठीक है, चलिए साथ मिलकर इसे सुलझाते हैं। क्या राउटर की छोटी लाइट अभी भी ब्लिंक कर रही है? [原始音频链接](https://huggingface.co/datasets/gradium/phonon-blog-assets/resolve/main/phonon-15-languages/sample-hi.mp3) |
+| 🇮🇹 意大利语 | [gradium/phonon-40m-it](https://huggingface.co/gradium/phonon-40m-it) | Non sarà disponibile fino al 12. So che non è quello che sperava di sentirsi dire. [原始音频链接](https://huggingface.co/datasets/gradium/phonon-blog-assets/resolve/main/phonon-15-languages/sample-it.mp3) |
+| 🇯🇵 日语 | [gradium/phonon-40m-ja](https://huggingface.co/gradium/phonon-40m-ja) | 採用されました！月曜日から働き始めます。もう笑顔が止まりません。 [原始音频链接](https://huggingface.co/datasets/gradium/phonon-blog-assets/resolve/main/phonon-15-languages/sample-ja.mp3) |
+| 🇰🇷 韩语 | [gradium/phonon-40m-ko](https://huggingface.co/gradium/phonon-40m-ko) | 네, 환불은 오늘 아침에 처리됐어요. 사흘 정도 후에 확인하실 수 있을 거예요. [原始音频链接](https://huggingface.co/datasets/gradium/phonon-blog-assets/resolve/main/phonon-15-languages/sample-ko.mp3) |
+| 🇳🇴 挪威语 | [gradium/phonon-40m-no](https://huggingface.co/gradium/phonon-40m-no) | Vi skal ha barn, og vi ville at du skulle være den første som fikk vite det! [原始音频链接](https://huggingface.co/datasets/gradium/phonon-blog-assets/resolve/main/phonon-15-languages/sample-no.mp3) |
+| 🇵🇱 波兰语 | [gradium/phonon-40m-pl](https://huggingface.co/gradium/phonon-40m-pl) | Szczerze mówiąc, chyba powinniśmy po prostu zamówić pizzę i dać sobie na dziś spokój. [原始音频链接](https://huggingface.co/datasets/gradium/phonon-blog-assets/resolve/main/phonon-15-languages/sample-pl.mp3) |
+| 🇸🇪 瑞典语 | [gradium/phonon-40m-sv](https://huggingface.co/gradium/phonon-40m-sv) | Andas lugnt, jag finns här. Jag godkänner det själv så att du kan hämta det i dag. [原始音频链接](https://huggingface.co/datasets/gradium/phonon-blog-assets/resolve/main/phonon-15-languages/sample-sv.mp3) |
 
 ## 在 Open TTS 排行榜上的准确率
 
@@ -124,25 +122,3 @@ tts.save("annyeong.wav", "안녕하세요, 저는 포논이에요. 이제 한국
 `ptts` 还为 Web 应用（npm 上的 `phonon-tts`）、iPhone 与 Mac 应用（Swift）、Android、Rust 与 C 提供包，另有一个带 OpenAI 兼容 API 的 Docker 镜像，以及一个能让其语音助手用上本地音色的 Home Assistant 应用。[README](https://github.com/gradium-ai/xn-ptts) 里每种都有快速上手。
 
 看到第一批 Phonon 模型带来的反响和社区项目，感觉非常棒；我们也很期待你接下来会做出什么 🚀
-
-## 本文提到的模型 10
-
-## 本文提到的 Space 2
-
-## 本文提到的 Collection 1
-
-### 社区
-
-![](https://cdn-avatars.huggingface.co/v1/production/uploads/69d7086245818ca6ea11eb3b/DbA8U0yLq4spZU9zfe1Rs.jpeg)
-
-joeblowma
-
-约 17 小时前
-
-太厉害了！佩服！这么小的模型，听起来相当自然（en），在端侧/CPU 上也快得惊人。我还在用 pocket-tts 的唯一原因，就是不太愿意把自己的样本传到网站上。
-
-## 本文提到的模型 10
-
-## 本文提到的 Space 2
-
-## 本文提到的 Collection 1

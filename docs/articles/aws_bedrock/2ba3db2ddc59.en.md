@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Migrating multi-model AI agents to Amazon Bedrock AgentCore runtime
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/migrating-multi-model-ai-agents-to-amazon-bedrock-agentcore-runtime
 date: 2026-09-18
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 97d71219d0c8
+body_sha: 76d3ad845d94
 ---
 
 # Migrating multi-model AI agents to Amazon Bedrock AgentCore runtime
@@ -46,7 +46,7 @@ The solution consists of the following services and features:
 
 The following diagram illustrates the solution architecture and how the agent orchestrates across three model backends.
 
-![Architecture diagram showing user connecting through a client web interface to Amazon Bedrock AgentCore runtime, which hosts a healthcare agent container with Hugging Face smolagents framework and AgentCore runtime decorator. The agent connects to three model backends (Amazon SageMaker AI, Amazon Bedrock, and containerized model server) and Amazon OpenSearch Service for vector knowledge retrieval. Hugging Face Hub provides models to SageMaker AI and the containerized server.](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/08/ML-21510-1.png)
+[![Architecture diagram showing user connecting through a client web interface to Amazon Bedrock AgentCore runtime, which hosts a healthcare agent container with Hugging Face smolagents framework and AgentCore runtime decorator. The agent connects to three model backends (Amazon SageMaker AI, Amazon Bedrock, and containerized model server) and Amazon OpenSearch Service for vector knowledge retrieval. Hugging Face Hub provides models to SageMaker AI and the containerized server.](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/08/ML-21510-1.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/08/ML-21510-1.png)
 
 Figure 1: Multi-model healthcare agent architecture on Amazon Bedrock AgentCore runtime
 
@@ -54,9 +54,9 @@ A client web interface connects to Amazon Bedrock AgentCore runtime, which hosts
 
 This solution supports deployment options with each backend optimized for different scenarios:
 
-- Amazon SageMaker AI for managed endpoints with auto scaling using [Hugging Face Hub](https://huggingface.co/models) models.
-- Amazon Bedrock for serverless access to foundation models and complex reasoning through AWS APIs.
-- A containerized model server for self-hosted model deployment and tool integration from Hugging Face Hub (deployable on Amazon ECS, [Amazon Elastic Kubernetes Service (Amazon EKS)](https://aws.amazon.com/eks/), or other container environments).
+1. Amazon SageMaker AI for managed endpoints with auto scaling using [Hugging Face Hub](https://huggingface.co/models) models.
+2. Amazon Bedrock for serverless access to foundation models and complex reasoning through AWS APIs.
+3. A containerized model server for self-hosted model deployment and tool integration from Hugging Face Hub (deployable on Amazon ECS, [Amazon Elastic Kubernetes Service (Amazon EKS)](https://aws.amazon.com/eks/), or other container environments).
 
 The three backends implement [Hugging Face Messages API compatibility](https://huggingface.co/docs/text-generation-inference/en/messages_api), providing consistent request and response formats regardless of the selected model service.
 
@@ -137,9 +137,9 @@ agentcore add agent --name healthcare_agentcore --type byo --build Container --l
 
 ### Prepare the container
 
-- Create a `pyproject.toml` in your agent code directory to define dependencies:  `[project] name = "healthcare-agentcore" version = "1.0.0" requires-python = ">=3.10" dependencies = [ "smolagents>=1.24.0", "transformers>=4.55.0", "boto3>=1.37.0", "opensearch-py>=3.1.0", "requests-aws4auth>=1.3.1", "bedrock-agentcore>=0.1.0", "numpy>=1.26.0", "requests>=2.32.0", "docker>=7.1.0", ]`
-- Create a `Dockerfile`:  `FROM public.ecr.aws/docker/library/python:3.12-slim RUN pip install --no-cache-dir uv WORKDIR /app COPY pyproject.toml ./ RUN uv pip install --system -r pyproject.toml COPY . . EXPOSE 8080 CMD ["python", "healthcare_agentcore.py"]`
-- Create a `.dockerignore` to keep the image size within the 2 GB limit:  `venv/ .venv/ __pycache__/ .git/ *.pyc`
+1. Create a `pyproject.toml` in your agent code directory to define dependencies:  `[project] name = "healthcare-agentcore" version = "1.0.0" requires-python = ">=3.10" dependencies = [ "smolagents>=1.24.0", "transformers>=4.55.0", "boto3>=1.37.0", "opensearch-py>=3.1.0", "requests-aws4auth>=1.3.1", "bedrock-agentcore>=0.1.0", "numpy>=1.26.0", "requests>=2.32.0", "docker>=7.1.0", ]`
+2. Create a `Dockerfile`:  `FROM public.ecr.aws/docker/library/python:3.12-slim RUN pip install --no-cache-dir uv WORKDIR /app COPY pyproject.toml ./ RUN uv pip install --system -r pyproject.toml COPY . . EXPOSE 8080 CMD ["python", "healthcare_agentcore.py"]`
+3. Create a `.dockerignore` to keep the image size within the 2 GB limit:  `venv/ .venv/ __pycache__/ .git/ *.pyc`
 
 ### Deploy to AgentCore runtime
 
@@ -213,10 +213,10 @@ Regardless of the deployment path, the following elements remain unchanged when 
 
 To avoid incurring future charges, delete the resources you created when you no longer need them. If you plan to continue using the deployed agent, no action is required.
 
-- **Remove the AgentCore runtime agent:
-**First, remove all resources from your local configuration:   `agentcore remove all`  Then deploy again to tear down the AWS resources:  `agentcore deploy`
-- **Delete the Amazon SageMaker AI endpoint:**  `aws sagemaker delete-endpoint --endpoint-name healthcare-agentcore-endpoint-1 --region us-west-2`
-- **Delete the Amazon OpenSearch Service domain:**  `aws opensearch delete-domain --domain-name healthcare-vector-store --region us-west-2`
+1. **Remove the AgentCore runtime agent:**
+First, remove all resources from your local configuration:   `agentcore remove all`  Then deploy again to tear down the AWS resources:  `agentcore deploy`
+2. **Delete the Amazon SageMaker AI endpoint:**  `aws sagemaker delete-endpoint --endpoint-name healthcare-agentcore-endpoint-1 --region us-west-2`
+3. **Delete the Amazon OpenSearch Service domain:**  `aws opensearch delete-domain --domain-name healthcare-vector-store --region us-west-2`
 
 ## Conclusion
 
@@ -234,3 +234,5 @@ To get started, clone the sample-healthcare-agent-with-agentcore-on-aws [GitHub]
 - [Build trustworthy AI agents with Amazon Bedrock AgentCore Observability](https://aws.amazon.com/blogs/machine-learning/build-trustworthy-ai-agents-with-amazon-bedrock-agentcore-observability/)
 
 ## About the author
+
+- Sanhita Sarkar

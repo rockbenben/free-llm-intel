@@ -5,20 +5,14 @@ original_title: Introducing advanced tool use on the Claude Developer Platform \
 url: https://www.anthropic.com/engineering/advanced-tool-use
 date: 2025-11-24
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: f4ae33101fed
+body_sha: 1029e3fd198c
 translator: agent
 ---
 
-Anthropic 工程实践
-
-# Claude 开发者平台推出高级工具使用功能
-
-发布于 2025 年 11 月 24 日
-
-我们新增了三项 beta 功能，让 Claude 可以动态地发现、学习并执行工具。下面介绍它们的工作方式。
+![Claude 开发者平台的进阶工具调用](https://assets.claude.com/77c07ac7247022a815196450f9a4b22a90f8f558.jpg?w=2560&q=70&fm=webp&fit=max)
 
 AI agent 的未来，是模型能在成百上千个工具之间自如协作。一个 IDE 助手，整合 git 操作、文件处理、包管理器、测试框架和部署流水线；一个运营协调者，同时连接 Slack、GitHub、Google Drive、Jira 和公司数据库，外加几十个 MCP server。
 
@@ -37,6 +31,8 @@ Agent 还需要能从示例中学习正确的工具用法，而不只是看 sche
 在内部测试中，我们发现这些功能帮助我们做出了一些用传统工具使用模式根本做不出来的东西。例如，**[Claude for Excel](https://www.claude.com/claude-for-excel)** 就使用 Programmatic Tool Calling 来读写包含数千行的电子表格，而不会挤爆模型的上下文窗口。
 
 基于我们的经验，我们认为这些功能为"你能用 Claude 构建什么"打开了新的可能。
+
+![原视频封面](https://i.ytimg.com/vi/2MJDdzSXL74/maxresdefault.jpg)
 
 ## Tool Search Tool
 
@@ -57,6 +53,8 @@ MCP 的工具定义提供了重要上下文，但随着接入的 server 越来�
 ### 我们的方案
 
 Tool Search Tool 按需发现工具，而不是把所有工具定义预先加载。Claude 只看到当前任务真正需要的工具。
+
+![工具搜索示意图](https://assets.claude.com/f359296f770706608901eadaffbff4ca0b67874c.png?w=2560&q=70&fm=webp&fit=max)
 
 Tool Search Tool 保留了 191,300 token 的上下文，而 Claude 传统方式只剩 122,800。
 
@@ -177,6 +175,8 @@ Claude 擅长写代码，让它用 Python 表达编排逻辑，而不是通过�
 **使用 Programmatic Tool Calling**：
 
 不再让每个工具结果都返回给 Claude，而是由 Claude 写一个 Python 脚本来编排整个工作流。脚本在 Code Execution 工具（一个沙箱环境）中运行，需要工具结果时暂停。当你通过 API 返回工具结果时，结果由脚本处理，而不是被模型消化。脚本继续执行，Claude 只看到最终输出。
+
+![程序化工具调用流程](https://assets.claude.com/65737d69a3290ed5c1f3c3b8dc873645a9dcc2eb.png?w=2560&q=70&fm=webp&fit=max)
 
 Programmatic Tool Calling 让 Claude 通过代码而非逐个 API 往返来编排工具，从而支持工具并行执行。
 
@@ -553,7 +553,3 @@ client.beta.messages.create(
 ## 致谢
 
 本文由 Bin Wu 撰写，Adam Jones、Artur Renault、Henry Tay、Jake Noble、Noah Picard、Sam Jiang 以及 Claude 开发者平台团队均有贡献。这项工作建立在 Chris Gorgolewski、Daniel Jiang、Jeremy Fox 和 Mike Lambert 的基础研究之上。我们还从整个 AI 生态中汲取灵感，包括 [Joel Pobar 的 LLMVM](https://github.com/9600dev/llmvm)、[Cloudflare 的 Code Mode](https://blog.cloudflare.com/code-mode/) 和 [Code Execution as MCP](https://www.anthropic.com/engineering/code-execution-with-mcp)。特别感谢 Andy Schumeister、Hamish Kerr、Keir Bradwell、Matt Bleifer 和 Molly Vorwerck 的支持。
-
-## 订阅开发者通讯
-
-产品更新、实操指南、社区风采等，每月送达你的邮箱。

@@ -5,23 +5,13 @@ original_title: ScreenEnv: Deploy your full stack Desktop Agent
 url: https://huggingface.co/blog/screenenv
 date: 2025-07-10
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 1eff05dfe7e9
+body_sha: f81839f01951
 ---
 
-# ScreenEnv: Deploy your full stack Desktop Agent
-
-					July 10, 2025
-
-
-
-
-
-
-
-
+Authors: Amir Mahla and Aymeric Roucher.
 
 **TL;DR**: ScreenEnv is a powerful Python library that lets you create isolated Ubuntu desktop environments in Docker containers for testing and deploying GUI Agents (aka Computer Use agents). With built-in support for the Model Context Protocol (MCP), it's never been easier to deploy desktop agents that can see, click, and interact with real applications.
 
@@ -35,7 +25,7 @@ ScreenEnv changes this by providing a **sandboxed desktop environment** that run
 
 - **🖥️ Full Desktop Control**: Complete mouse and keyboard automation, window management, application launching, file operations, terminal access, and screen recording
 - **🤖 Dual Integration Modes**: Support both Model Context Protocol (MCP) for AI systems and direct Sandbox API - adapting to any agent or backend logic
-- **🐳 Docker Native**: No complex VM setup - just Docker. The environment is isolated, reproducible, and easily deployed anywhere in less than 10 seconds. Support AMD64 and ARM64 architecture.
+- **🐳 Docker Native**: No complex VM setup - just Docker. The environment provides container-level isolation and supports reproducibility, with the source reporting sub-ten-second startup under its tested conditions; image downloads and host configuration can take longer. Support AMD64 and ARM64 architecture.
 
 ### 🎯 **One-Line Setup**
 
@@ -50,7 +40,7 @@ ScreenEnv provides **two complementary ways** to integrate with your agents and 
 
 ### Option 1: Direct Sandbox API
 
-Perfect for custom agent frameworks, existing backends, or when you need fine-grained control:
+The original direct example below is abbreviated; screenshot_bytes is not defined in the snippet.
 
 ```
 from screenenv import Sandbox
@@ -68,7 +58,7 @@ sandbox.close()
 
 ### Option 2: MCP Server Integration
 
-Ideal for AI systems that support the Model Context Protocol:
+The original MCP snippet outlines the connection, but does not call or await mcp_session(). Restrict the server to authorized clients and avoid exposing desktop-control endpoints publicly:
 
 ```
 from screenenv import MCPRemoteServer
@@ -102,7 +92,7 @@ This dual approach means ScreenEnv adapts to your existing infrastructure rather
 
 ### **1. Choose Your Model**
 
-Pick the backend VLM you want to power your agent.
+The original July 2025 example lists alternative backends, not a sequence to run. Hosted requests may transmit screenshots and incur costs; remote model code requires source review and permission.
 
 ```
 import os
@@ -139,7 +129,7 @@ model = LiteLLMModel(model_id="anthropic/claude-sonnet-4-20250514")
 
 ### **2. Define Your Custom Desktop Agent**
 
-Inherit from `DesktopAgentBase` and implement the `_setup_desktop_tools` method to build your own action space!
+The original abbreviated class illustrates a custom action space; its open tool is defined but not registered in the shown tool dictionary.
 
 ```
 from screenenv import DesktopAgentBase, Sandbox
@@ -261,9 +251,9 @@ sandbox = Sandbox(headless=False, resolution=(1920, 1080))
 
 # Create your agent
 agent = CustomDesktopAgent(
-    model=model,
-    data_dir="data",
-    desktop=sandbox,
+    model=model,
+    data_dir="data",
+    desktop=sandbox,
 )
 
 # Run a task
@@ -275,11 +265,11 @@ print(f"📄 Result: {result}")
 sandbox.close()
 ```
 
-> If you encounter acces denied docker error, you can try to run the agent with sudo -E python -m test.py or add your user to the docker group.
+> The original permission workaround grants elevated Docker access; it is not a routine fix. Docker group membership and sudo execution can provide host-level privileges. Use least privilege, a dedicated authorized environment, and the current project documentation instead of escalating a desktop agent merely to bypass an error.
 
-> 💡 For a comprehensive implementation, see this CustomDesktopAgent source on GitHub.
+> 💡 For a comprehensive implementation, see this [CustomDesktopAgent](https://github.com/huggingface/screenenv/blob/main/examples/desktop_agent.py) source on GitHub.
 
-## Get Started Today
+## Original installation example (July 2025)
 
 ```
 # Install ScreenEnv
@@ -292,7 +282,7 @@ python -m examples.desktop_agent
 # use 'sudo -E python -m examples.desktop_agent` if you're not in 'docker' group
 ```
 
-## What's Next?
+## Roadmap at publication (July 2025)
 
 ScreenEnv aims to expand beyond Linux to support **Android, macOS, and Windows**, unlocking true cross-platform GUI automation. This will enable developers and researchers to build agents that generalize across environments with minimal setup.
 
@@ -300,17 +290,9 @@ These advancements pave the way for creating **reproducible, sandboxed environme
 
 Repository: [https://github.com/huggingface/screenenv](https://github.com/huggingface/screenenv)
 
-### Community
+## Selected public technical discussion (July 11, 2025)
 
-tc-wolf
-
-Jul 11, 2025
-
-This is really cool, would love to play around with this and see if can get running on Mac OS w/ a local MCP server and tool call implementations.
-
-Where are the existing tool call implementations for clicking, screenshots, etc. implemented?
-
-I.e., I see a method for `left_click` in the sandbox class, but these are all making requests to the IP address from the Docker Provider (?):
+A reader asked where the click/screenshot server implementations and Dockerfile were available, noting that the sandbox wrapper makes requests to the Docker provider:
 
 ```
 def left_click(self, x: Optional[int] = None, y: Optional[int] = None):
@@ -320,46 +302,4 @@ def left_click(self, x: Optional[int] = None, y: Optional[int] = None):
     self._make_request("POST", "/left_click", params={"x": x, "y": y})
 ```
 
-I can see the Docker image `amhma/ubuntu-desktop:22.04-0.0.1-dev` is used, but the server code (if that lives there) and Dockerfile would that would be very helpful (especially to rebuild and run with an aarch64 Linux image).
-
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/67f2f500e329a81a62a05d44/DOlzc8GFQzrnfVrsOdtbN.png)](https://huggingface.co/A-Mahla)
-- [![](https://huggingface.co/avatars/ec1886b40f507ad01964c519133ba701.svg)](https://huggingface.co/tc-wolf)
-
-
-A-Mahla
-
-Article author
-
-Jul 11, 2025
-
-
-edited Jul 11, 2025
-
-Hi [@tc-wolf](https://huggingface.co/tc-wolf) .
-Thanks for your interest! We’re actively working toward open-sourcing the Docker image. Once we have a stable version ready to share.
-However, you can already use the Docker image on Mac with the arm64 architecture. The image supports both amd64 and arm64 (aarch64). Have you already tested it on your macOS?
-
-deleted
-
-Jul 11, 2025
-
-
-This comment has been hidden
-
-YacineMk
-
-Jul 16, 2025
-
-
-edited Jul 16, 2025
-
-Amazing work as always, thank you to the HuggingFace team!
-Is there any sort of roadmap or discord community server for this library?
-I am currently working on a multi-agent system (with smolagents) for computer-use. Usually my test-suite runs locally, and I was just looking for a way to make it run in conteneurized environments for consistency and reproducibility, so this is perfect!
-I would love to get in closer contact with the team working on this and contribute.
-
-nageshsomayajula
-
-Aug 1, 2025
-
-very useful !!
+The author A-Mahla replied that the team was working toward open-sourcing the Docker image; the existing image supported amd64 and arm64, including Mac hosts with Docker. This was a dated statement, not a confirmation of the current native macOS support or Dockerfile availability. [Public discussion](https://huggingface.co/blog/screenenv)

@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Reimagine marketing at Volkswagen Group with generative AI
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/reimagine-marketing-at-volkswagen-group-with-generative-ai
 date: 2026-03-30
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 1faa0157136b
+body_sha: 2ebfd78bb577
 ---
 
 # Reimagine marketing at Volkswagen Group with generative AI
@@ -35,7 +35,7 @@ The challenge extended beyond technical accuracy. Each of the Group’s ten bran
 
 The first step in Volkswagen’s generative AI journey was deceptively simple: could foundation models (FMs) generate photorealistic images of their vehicles? Initial experiments with base diffusion models revealed two critical gaps. First, while these models could produce impressive automotive imagery, they lacked decades of Volkswagen design language. The tiniest features matter: the exact texture of a grille mesh, the precise geometry of headlight housings, the specific wheel spoke patterns for each model line. The models would generate a Volkswagen, but with generic wheels and grille patterns that didn’t match an actual model year. Second, base models had no knowledge of unreleased vehicles. They couldn’t generate images of next year’s models still under development, severely limiting their utility for forward-looking marketing campaigns.
 
-The solution required fine-tuning foundation models on Volkswagen’s proprietary visual assets. Working with [SolidMeta](https://solidmeta.io/), the team used DreamBooth fine-tuning techniques with training data collected from digital twins in NVIDIA Omniverse. The following diagram illustrates this process for the Volkswagen Tiguan. DreamBooth training works in two parts: first, the model learns from VW Tiguan images paired with a unique identifier token *[VW Tiguan] *that teaches it this specific vehicle. Second, the model trains on generic car images to preserve its general capabilities and help prevent overfitting to the training set.
+The solution required fine-tuning foundation models on Volkswagen’s proprietary visual assets. Working with [SolidMeta](https://solidmeta.io/), the team used DreamBooth fine-tuning techniques with training data collected from digital twins in NVIDIA Omniverse. The following diagram illustrates this process for the Volkswagen Tiguan. DreamBooth training works in two parts: first, the model learns from VW Tiguan images paired with a unique identifier token *[VW Tiguan]* that teaches it this specific vehicle. Second, the model trains on generic car images to preserve its general capabilities and help prevent overfitting to the training set.
 
 ![Diagram illustrating the DreamBooth fine-tuning process for the Volkswagen Tiguan, showing how the model learns from VW Tiguan images paired with a unique identifier token alongside generic car images](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/03/23/ML-18778-vw-2.png)
 
@@ -131,3 +131,10 @@ This approach offers a scalable path forward. The same technique can be extended
 Special thanks to Egor Krasheninnikov, Satyam Saxena, and Huong Vu for their invaluable contributions and guidance.
 
 ## About the Authors
+
+- Liam Byrne
+- Kim Robins
+- Philipp Hinderberger
+- Sebastian Angersbach
+- Philip Trempler
+- Weiran Zhang

@@ -5,18 +5,20 @@ original_title: Le Chat
 url: https://mistral.ai/news/le-chat-mistral
 date: 2024-02-26
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 278e39929930
+body_sha: c86c5cce9327
 ---
 
-**注意：Le Chat 现已升级为 Vibe**
-
-Le Chat 现已成为 Vibe——一个 agent、一份授权，贯通工作与代码，所有对话、设置和订阅计划全部无缝迁移。
-
-[了解详情](https://mistral.ai/news/vibe-agent/)
+> **发布方当前提示：**
+>
+> **注意：Le Chat 现已升级为 Vibe**
+>
+> Le Chat 现已成为 Vibe——一个 agent、一份授权，贯通工作与代码，所有对话、设置和订阅计划全部无缝迁移。
+>
+> [了解详情](https://mistral.ai/products/vibe)
 
 今天，我们发布了全新的对话助手 le Chat Mistral，它首次展示了你能用 Mistral 模型构建什么，以及你能在自己的企业环境中部署什么。
 

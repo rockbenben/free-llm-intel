@@ -5,14 +5,12 @@ original_title: SetFitABSA: Few-Shot Aspect Based Sentiment Analysis using SetFi
 url: https://huggingface.co/blog/setfit-absa
 date: 2023-12-06
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: ok
-body_sha: ae99484f05cf
+body_sha: 00aea7ec43ff
 ---
-
-本文亦有[简体中文](https://huggingface.co/blog/zh/setfit-absa)版本。
 
 ![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/setfit-absa/method.png)
 
@@ -141,7 +139,7 @@ SetFitABSA 的对比基线是 [AWS AI Labs](https://arxiv.org/pdf/2210.06629.pdf
 
 ![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/setfit-absa/SetFitABSA_vs_Llama2.png)
 
-我们发现，增加 Llama2 的上下文学习样本数量并没有带来性能提升。这种现象此前在 ChatGPT 上也被展示过，我们认为值得进一步研究。
+我们发现，增加 Llama2 的上下文学习样本数量并没有带来性能提升。这种现象[此前在 ChatGPT 上也被展示过](https://www.analyticsvidhya.com/blog/2023/09/power-of-llms-zero-shot-and-few-shot-prompting/)，我们认为值得进一步研究。
 
 ## 训练你自己的模型
 
@@ -195,7 +193,7 @@ trainer.train()
 
 ```
 model.save_pretrained(
-    "models/setfit-absa-model-aspect", 
+    "models/setfit-absa-model-aspect",
     "models/setfit-absa-model-polarity"
 )
 # or

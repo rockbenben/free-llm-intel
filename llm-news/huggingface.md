@@ -240,7 +240,7 @@
 228. [QIMMA قِمّة ⛰：质量优先的阿拉伯语 LLM 排行榜](https://huggingface.co/blog/tiiuae/qimma-arabic-leaderboard)（2026-04-21） <!--orig:QIMMA قِمّة ⛰: A Quality-First Arabic LLM Leaderboard-->
 229. [AI 与网络安全的未来：为什么开放性至关重要](https://huggingface.co/blog/cybersecurity-openness)（2026-04-21） <!--orig:AI and the Future of Cybersecurity: Why Openness Matters-->
 230. [Ecom-RLVE：面向电商对话智能体的自适应可验证环境](https://huggingface.co/blog/ecom-rlve)（2026-04-16） <!--orig:Ecom-RLVE: Adaptive Verifiable Environments for E-Commerce Conversational Agents-->
-231. [那本你会亲手提交的 PR](https://huggingface.co/blog/transformers-to-mlx)（2026-04-16） <!--orig:The PR you would have opened yourself-->
+231. [一份你本可以亲自提交的 PR](https://huggingface.co/blog/transformers-to-mlx)（2026-04-16） <!--orig:The PR you would have opened yourself-->
 232. [用 Sentence Transformers 训练与微调多模态 Embedding 和 Reranker 模型](https://huggingface.co/blog/train-multimodal-sentence-transformers)（2026-04-16） <!--orig:Training and Finetuning Multimodal Embedding & Reranker Models with Sentence Transformers-->
 233. [深入 VAKRA：智能体的推理、工具使用与故障模式](https://huggingface.co/blog/ibm-research/vakra-benchmark-analysis)（2026-04-15） <!--orig:Inside VAKRA: Reasoning, Tool Use, and Failure Modes of Agents-->
 234. [认识 HCompany 的 HoloTab——你的 AI 浏览器伴侣](https://huggingface.co/blog/Hcompany/holotab)（2026-04-15） <!--orig:Meet HoloTab by HCompany. Your AI browser companion.-->
@@ -344,7 +344,7 @@
 332. [Scaleway 加入 Hugging Face 推理提供商 🔥](https://huggingface.co/blog/inference-providers-scaleway)（2025-09-19） <!--orig:Scaleway on Hugging Face Inference Providers 🔥-->
 333. [用 RiskRubric.ai 让 AI 安全普惠化](https://huggingface.co/blog/riskrubric)（2025-09-18） <!--orig:Democratizing AI Safety with RiskRubric.ai-->
 334. [Hugging Face Inference Providers 上的 Public AI 🔥](https://huggingface.co/blog/inference-providers-publicai)（2025-09-17） <!--orig:Public AI on Hugging Face Inference Providers 🔥-->
-335. ['`LeRobotDataset:v3.0`：将大规模数据集引入 `lerobot`'](https://huggingface.co/blog/lerobot-datasets-v3)（2025-09-16） <!--orig:`LeRobotDataset:v3.0`: Bringing large-scale datasets to `lerobot`-->
+335. [LeRobotDataset v3.0：将大规模数据集引入 LeRobot](https://huggingface.co/blog/lerobot-datasets-v3)（2025-09-16） <!--orig:LeRobotDataset:v3.0: Bringing large-scale datasets to lerobot-->
 336. [用 Gradio 做可见水印](https://huggingface.co/blog/watermarking-with-gradio)（2025-09-15） <!--orig:Visible Watermarking with Gradio-->
 337. [推出 Palmyra-mini 家族：强大、轻量、随时可以推理！](https://huggingface.co/blog/Writer/announcing-palmyra-mini)（2025-09-11） <!--orig:Introducing the Palmyra-mini family: Powerful, lightweight, and ready to reason!-->
 338. [OpenAI gpt-oss 的技巧：你 🫵 可以在 transformers 中使用](https://huggingface.co/blog/faster-transformers)（2025-09-11） <!--orig:Tricks from OpenAI gpt-oss YOU 🫵 can use with transformers-->

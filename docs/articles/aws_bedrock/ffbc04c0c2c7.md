@@ -1,18 +1,18 @@
 ---
 vendor: aws_bedrock
-title: Exploring the zero operator access design of Mantle
+title: 探索 Mantle 的零运维人员访问设计
 original_title: Exploring the zero operator access design of Mantle
 url: https://aws.amazon.com/blogs/machine-learning/exploring-the-zero-operator-access-design-of-mantle
 date: 2025-12-23
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 433d143ce9e7
+body_sha: 37f4fab334ca
 ---
 
-# 探索 Mantle 的零操作员访问设计
+# 探索 Mantle 的零运维人员访问设计
 
 在 Amazon，我们的文化建立在坦诚、透明地讨论成长机会之上，这使我们能够专注于投入与创新，不断提升为客户交付价值的能力标准。本月早些时候，我们有机会分享了一个体现这一过程如何在 Mantle 中运作的实例——Mantle 是我们为 [Amazon Bedrock](https://aws.amazon.com/bedrock) 打造的新一代推理引擎。随着生成式 AI 推理与微调工作负载持续演进，我们也需要以更优化的方式演进为客户提供推理服务的方式，Mantle 的开发正源于此。
 

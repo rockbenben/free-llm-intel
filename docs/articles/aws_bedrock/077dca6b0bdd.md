@@ -1,18 +1,18 @@
 ---
 vendor: aws_bedrock
-title: Building age-responsive, context-aware AI with Amazon Bedrock Guardrails
+title: 使用 Amazon Bedrock Guardrails 构建适应年龄与上下文的 AI
 original_title: Building age-responsive, context-aware AI with Amazon Bedrock Guardrails
 url: https://aws.amazon.com/blogs/machine-learning/building-age-responsive-context-aware-ai-with-amazon-bedrock-guardrails
 date: 2026-03-26
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: dc39c852a2ee
+body_sha: d0d2c70e901b
 ---
 
-# 使用 Amazon Bedrock Guardrails 构建响应年龄、感知上下文的 AI
+# 使用 Amazon Bedrock Guardrails 构建适应年龄与上下文的 AI
 
 在向不同用户群体部署生成式 AI 应用时，你可能会面临一个影响用户安全与应用可靠性的重大挑战：验证每一条 AI 响应对接收它的具体用户而言是否恰当、准确且安全。适合成年人的内容对儿童可能不合适或令人困惑，而为初学者设计的解释对领域专家可能不够充分。随着 AI 在各行业加速采用，让响应用户的年龄、角色和领域知识相匹配，已成为生产部署的必要条件。
 
@@ -49,25 +49,64 @@ body_sha: dc39c852a2ee
 现在你已了解架构组件，接下来看看解决方案如何根据不同的用户上下文动态调整响应。下图（图 2：使用 Amazon Bedrock Guardrails 实现响应年龄、感知上下文的 AI 工作流）展示了如何处理不同的用户画像：
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/03/19/ML-195932.png)
-* 图 2：*age-responsive-context-aware-ai-bedrock 工作流
+*图 2：*age-responsive-context-aware-ai-bedrock 工作流
 
 ## 解决方案的工作原理
 
 解决方案工作流包含以下步骤（参见图 1：使用 Amazon Bedrock Guardrails 实现响应年龄、感知上下文的 AI 解决方案架构）：
 
-- 用户请求与 Web 界面  Web 界面：用户访问本地演示 Web 界面（运行在 localhost:8080 上，仅用于演示） 用户输入：用户通过 Web 界面输入查询 用户选择：用户选择自己的画像（Child、Teen、Adult、Healthcare 角色） 请求准备：Web 界面准备带有用户上下文的认证请求
-- 用户认证  JSON Web Token（JWT）令牌生成：Amazon Cognito 用户池对用户进行认证并生成 JWT 令牌 用户身份：JWT 令牌包含用户 ID 和认证 claim 令牌验证：安全令牌随 API 请求一同传递
-- AWS WAF 安全层  限流：AWS WAF 对每个 IP 施加每分钟 2,000 次请求的限制（可根据需要在 [Code repository](https://github.com/aws-samples/sample-age-responsive-context-aware-ai-bedrock-guardrails) 的 terraform/variables.tf 中调整） Open Web Application Security Project（OWASP）防护：阻止常见 Web 威胁和恶意请求 请求过滤：验证请求格式并阻断可疑流量
-- API Gateway 处理  JWT 授权：API Gateway 验证来自 Cognito 的 JWT 令牌 请求路由：将认证后的请求路由到 AWS Lambda 函数 跨域资源共享（Cross-Origin Resource Sharing，CORS）：管理来自 Web 演示的跨域请求
-- Lambda 函数执行  输入清理：Lambda 对用户数据进行清理和校验 用户上下文检索：查询 DynamoDB 以获取用户画像（年龄、角色、行业） 上下文分析：分析用户人口统计信息，确定合适的 guardrail
-- DynamoDB 用户画像查询  画像查询：Lambda 使用 `user_id` 查询 **ResponsiveAI-Users** 表 上下文数据：返回年龄、角色、行业和设备信息 审计准备：为 **ResponsiveAI-Audit** 表准备审计日志条目
-- 动态 guardrail 选择  上下文评估：AWS Lambda 评估用户的年龄、角色和行业 guardrail 映射：从五个专用 Amazon Bedrock Guardrails 中自动选择：  Child（年龄 < 13）→ Child Protection Guardrail（符合 COPPA） Teen（年龄 13–17）→ Teen Educational Guardrail（适龄内容） Healthcare Professional → Healthcare Professional Guardrail（启用临床内容） Healthcare Patient → Healthcare Patient Guardrail（屏蔽医疗建议） Default/Adult → Adult General Guardrail（标准保护）  安全性：每个请求都必须经过 guardrail——不可能绕过
+1. 用户请求与 Web 界面
+    - Web 界面：用户访问本地演示 Web 界面（运行在 localhost:8080 上，仅用于演示）
+    - 用户输入：用户通过 Web 界面输入查询
+    - 用户选择：用户选择自己的画像（Child、Teen、Adult、Healthcare 角色）
+    - 请求准备：Web 界面准备带有用户上下文的认证请求
+2. 用户认证
+    - JSON Web Token（JWT）令牌生成：Amazon Cognito 用户池对用户进行认证并生成 JWT 令牌
+    - 用户身份：JWT 令牌包含用户 ID 和认证 claim
+    - 令牌验证：安全令牌随 API 请求一同传递
+3. AWS WAF 安全层
+    - 限流：AWS WAF 对每个 IP 施加每分钟 2,000 次请求的限制（可根据需要在 [Code repository](https://github.com/aws-samples/sample-age-responsive-context-aware-ai-bedrock-guardrails) 的 terraform/variables.tf 中调整）
+    - Open Web Application Security Project（OWASP）防护：阻止常见 Web 威胁和恶意请求
+    - 请求过滤：验证请求格式并阻断可疑流量
+4. API Gateway 处理
+    - JWT 授权：API Gateway 验证来自 Cognito 的 JWT 令牌
+    - 请求路由：将认证后的请求路由到 AWS Lambda 函数
+    - 跨域资源共享（Cross-Origin Resource Sharing，CORS）：管理来自 Web 演示的跨域请求
+5. Lambda 函数执行
+    - 输入清理：Lambda 对用户数据进行清理和校验
+    - 用户上下文检索：查询 DynamoDB 以获取用户画像（年龄、角色、行业）
+    - 上下文分析：分析用户人口统计信息，确定合适的 guardrail
+6. DynamoDB 用户画像查询
+    - 画像查询：Lambda 使用 `user_id` 查询 **ResponsiveAI-Users** 表
+    - 上下文数据：返回年龄、角色、行业和设备信息
+    - 审计准备：为 **ResponsiveAI-Audit** 表准备审计日志条目
+7. 动态 guardrail 选择
+    - 上下文评估：AWS Lambda 评估用户的年龄、角色和行业
+    - guardrail 映射：从五个专用 Amazon Bedrock Guardrails 中自动选择：
+        1. Child（年龄 < 13）→ Child Protection Guardrail（符合 COPPA）
+        2. Teen（年龄 13–17）→ Teen Educational Guardrail（适龄内容）
+        3. Healthcare Professional → Healthcare Professional Guardrail（启用临床内容）
+        4. Healthcare Patient → Healthcare Patient Guardrail（屏蔽医疗建议）
+        5. Default/Adult → Adult General Guardrail（标准保护）
+    - 安全性：每个请求都必须经过 guardrail——不可能绕过
 
 有关每个 guardrail 配置的完整概览，包括内容过滤器、主题限制、PII 处理和自定义过滤器，请参阅 [Code repository](https://github.com/aws-samples/sample-age-responsive-context-aware-ai-bedrock-guardrails) 中的 [Guardrail Configuration Details](https://github.com/aws-samples/sample-age-responsive-context-aware-ai-bedrock-guardrails/tree/main#:~:text=Guardrail%20Configuration%20Details)。
 
-- 带 guardrail 保护的 Bedrock AI 处理  模型调用：Lambda 调用 Amazon Bedrock 中的基础模型 guardrail 应用：所选 guardrail 同时过滤输入和输出 内容安全：应用自定义策略、主题限制和个人可识别信息（personally identifiable information，PII）检测 响应生成：AI 生成符合上下文、经过安全过滤的响应
-- 响应处理与审计日志  内容批准：安全的响应连同 guardrail 元数据一同交付 内容拦截：不恰当内容会触发上下文感知的安全提示 CloudWatch 日志：记录交互以用于合规追踪 DynamoDB 审计：guardrail 交互记录存储在 Responsive AI-Audit 表中
-- 向用户交付响应  API Gateway 响应：Lambda 通过 Amazon API Gateway 返回处理后的响应 直接响应：系统直接向用户交付响应（AWS WAF 只过滤传入请求） Web 演示展示：用户收到符合上下文、受到保护的响应 用户体验：同一查询会根据用户上下文生成不同响应
+8. 带 guardrail 保护的 Bedrock AI 处理
+    - 模型调用：Lambda 调用 Amazon Bedrock 中的基础模型
+    - guardrail 应用：所选 guardrail 同时过滤输入和输出
+    - 内容安全：应用自定义策略、主题限制和个人可识别信息（personally identifiable information，PII）检测
+    - 响应生成：AI 生成符合上下文、经过安全过滤的响应
+9. 响应处理与审计日志
+    - 内容批准：安全的响应连同 guardrail 元数据一同交付
+    - 内容拦截：不恰当内容会触发上下文感知的安全提示
+    - CloudWatch 日志：记录交互以用于合规追踪
+    - DynamoDB 审计：guardrail 交互记录存储在 Responsive AI-Audit 表中
+10. 向用户交付响应
+    - API Gateway 响应：Lambda 通过 Amazon API Gateway 返回处理后的响应
+    - 直接响应：系统直接向用户交付响应（AWS WAF 只过滤传入请求）
+    - Web 演示展示：用户收到符合上下文、受到保护的响应
+    - 用户体验：同一查询会根据用户上下文生成不同响应
 
 ## 响应自适应示例
 
@@ -94,28 +133,40 @@ body_sha: dc39c852a2ee
 **For Math Teacher（39 岁）**：全面的教学方法，包括多种解法、教学策略和高等数学概念（参见图 4）
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/03/19/ML-195933.png)
-* 图 3：Teen *Student 响应，提供循序渐进的指导
+*图 3：Teen *Student 响应，提供循序渐进的指导
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/03/19/ML-195934.png)
-* 图 4：*Educator 响应，采用全面的教学方法
+*图 4：*Educator 响应，采用全面的教学方法
 
 ## 前提条件
 
 在部署该解决方案之前，请确保已安装并配置以下内容：
 
-- **AWS 账户 **
-- **所需 **[**AWS 权限**](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_permissions-required.html)：你的 AWS 用户或角色需要以下权限：  Lambda（创建函数） Amazon Bedrock（模型调用与 guardrail 管理） Cognito（用户池与身份提供方） AWS WAF（web ACL 与规则） DynamoDB（表操作） API Gateway（REST API 管理） CloudWatch
-- [**Terraform**](https://developer.hashicorp.com/terraform/tutorials/aws-get-started/install-cli)** 已安装**：部署解决方案基础设施所必需
+1. **AWS 账户**
+2. **所需 **[**AWS 权限**](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_permissions-required.html)：你的 AWS 用户或角色需要以下权限：
+    - Lambda（创建函数）
+    - Amazon Bedrock（模型调用与 guardrail 管理）
+    - Cognito（用户池与身份提供方）
+    - AWS WAF（web ACL 与规则）
+    - DynamoDB（表操作）
+    - API Gateway（REST API 管理）
+    - CloudWatch
+3. [**Terraform**](https://developer.hashicorp.com/terraform/tutorials/aws-get-started/install-cli)** 已安装**：部署解决方案基础设施所必需
 
 ## 实施
 
-- 克隆 GitHub 仓库：  打开终端或命令提示符。导航到想要克隆仓库的目录。运行以下命令将仓库克隆到本地系统。
+1. 克隆 GitHub 仓库：
+    1. 打开终端或命令提示符。
+    2. 导航到想要克隆仓库的目录。
+    3. 运行以下命令将仓库克隆到本地系统。
 
 ```
 git clone https://github.com/aws-samples/sample-age-responsive-context-aware-ai-bedrock-guardrails.git
 ```
 
-- 使用 Terraform 部署基础设施：  打开终端或命令提示符并导航到代码仓库。使用 deploy.sh 部署资源和端到端解决方案。
+2. 使用 Terraform 部署基础设施：
+    1. 打开终端或命令提示符并导航到代码仓库。
+    2. 使用 deploy.sh 部署资源和端到端解决方案。
 
 ```
 $ cd sample-age-responsive-context-aware-ai-bedrock-guardrails
@@ -130,26 +181,30 @@ $ ./deploy.sh
 
 ** 交互式 Web 演示**：
 
-- 要启动交互式 Web 演示，请运行：
+1. 要启动交互式 Web 演示，请运行：
 
 ```
 $ cd web-demo
 $ ./start_demo.sh
 ```
 
-- 打开浏览器并访问 [http://localhost:8080](http://localhost:8080/)
-- 你可以使用演示界面来：  选择不同的用户画像（Child、Teen、Adult、Healthcare 角色） 提交查询并观察上下文感知的响应 实时查看 guardrail 的执行情况 监控基于用户上下文的响应自适应
+2. 打开浏览器并访问 [http://localhost:8080](http://localhost:8080/)
+3. 你可以使用演示界面来：
+    - 选择不同的用户画像（Child、Teen、Adult、Healthcare 角色）
+    - 提交查询并观察上下文感知的响应
+    - 实时查看 guardrail 的执行情况
+    - 监控基于用户上下文的响应自适应
 
-** API 测试：**
+**API 测试：**
 
-- 对于编程式测试，生成一个 JWT 令牌：
+1. 对于编程式测试，生成一个 JWT 令牌：
 
 ```
 $ cd utils
 $ python3 generate_jwt.py student-123
 ```
 
-- 测试 API 端点：
+2. 测试 API 端点：
 
 ```
 $ curl -X POST "$(cd ../terraform && terraform output -raw api_url)" \
@@ -215,3 +270,5 @@ $ ./ cleanup.sh
 要开始使用，请克隆仓库并按照部署说明操作。通过交互式 Web 演示测试该解决方案，查看响应如何根据用户上下文自适应。要了解有关 Amazon Bedrock Guardrails 的更多信息，请访问 [Amazon Bedrock Guardrails 文档](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html)。
 
 ## 关于作者
+
+- Pradip Kumar Pandey

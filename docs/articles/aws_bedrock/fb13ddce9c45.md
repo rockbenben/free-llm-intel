@@ -1,15 +1,15 @@
 ---
 vendor: aws_bedrock
-title: Build a protein research copilot with Amazon Bedrock AgentCore
+title: 使用 Amazon Bedrock AgentCore 构建蛋白质研究 copilot
 original_title: Build a protein research copilot with Amazon Bedrock AgentCore
 url: https://aws.amazon.com/blogs/machine-learning/build-a-protein-research-copilot-with-amazon-bedrock-agentcore
 date: 2026-06-23
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: ea8b8eb24aee
+body_sha: bfb31deecd76
 ---
 
 # 使用 Amazon Bedrock AgentCore 构建蛋白质研究 copilot
@@ -18,9 +18,9 @@ body_sha: ea8b8eb24aee
 
 本文展示如何构建一个对话式蛋白质研究助手，它结合三项能力：
 
-- 解析自然语言查询，以抽取结构化搜索参数。
-- 使用专门的语言模型，在蛋白质 embedding 上执行向量相似度搜索。
-- 对搜索结果生成由 AI 驱动的科学摘要。
+1. 解析自然语言查询，以抽取结构化搜索参数。
+2. 使用专门的语言模型，在蛋白质 embedding 上执行向量相似度搜索。
+3. 对搜索结果生成由 AI 驱动的科学摘要。
 
 该系统使用 [Strands Agents SDK](https://github.com/strands-agents/sdk-python) 在一个 agent 内编排三个专用工具，部署到 [Amazon Bedrock AgentCore](https://aws.amazon.com/bedrock/agentcore/) 以提供生产服务，并把肽 embedding 存储在带 pgvector 的 Amazon Aurora PostgreSQL-Compatible Edition 中。
 
@@ -53,11 +53,11 @@ body_sha: ea8b8eb24aee
 
 该架构包含五个组件：
 
-- 运行在 AWS Fargate 上的 Streamlit 前端提供对话式界面。它把查询发送到 AgentCore runtime，并以结构化格式展示结果，附带可下载的表格。
-- 运行在单个 Amazon Bedrock AgentCore runtime 内的 Strands agent 负责编排工作流。该 agent 通过 Bedrock Converse API 使用 Anthropic Claude Sonnet 4.6，并可访问三个用 `@tool` 装饰器定义的工具。
-- 解析工具使用专门的 Strands agent（LLM-as-parser 模式）从自然语言查询中抽取结构化搜索参数——序列、物种过滤条件、结果数量限制。
-- 搜索工具通过运行 ESM-C 300M 的 Amazon SageMaker AI 无服务器端点生成蛋白质 embedding，然后针对带 pgvector 的 Amazon Aurora PostgreSQL 执行余弦相似度搜索。
-- 摘要工具使用另一个专门的 Strands agent 分析搜索结果，并生成简洁的科学摘要，附带进一步研究的建议。
+1. 运行在 AWS Fargate 上的 Streamlit 前端提供对话式界面。它把查询发送到 AgentCore runtime，并以结构化格式展示结果，附带可下载的表格。
+2. 运行在单个 Amazon Bedrock AgentCore runtime 内的 Strands agent 负责编排工作流。该 agent 通过 Bedrock Converse API 使用 Anthropic Claude Sonnet 4.6，并可访问三个用 `@tool` 装饰器定义的工具。
+3. 解析工具使用专门的 Strands agent（LLM-as-parser 模式）从自然语言查询中抽取结构化搜索参数——序列、物种过滤条件、结果数量限制。
+4. 搜索工具通过运行 ESM-C 300M 的 Amazon SageMaker AI 无服务器端点生成蛋白质 embedding，然后针对带 pgvector 的 Amazon Aurora PostgreSQL 执行余弦相似度搜索。
+5. 摘要工具使用另一个专门的 Strands agent 分析搜索结果，并生成简洁的科学摘要，附带进一步研究的建议。
 
 这种单 runtime、多工具的设计让部署保持简单，同时保持清晰的关注点分离。每个工具封装一项独特能力，编排 agent 则根据用户的查询决定何时以及如何调用它们。
 
@@ -325,11 +325,11 @@ DBCluster:
 
 > 警告：请按顺序完成部署步骤。跳过步骤可能导致部署失败。
 
-- **VPC 与网络**——带 NAT 网关的私有子网，以及用于 Amazon Bedrock、Amazon RDS Data API 和 AWS Secrets Manager 的 VPC 端点，使 agent runtime 无需经过公共互联网即可访问所有必需的服务。
-- **Aurora PostgreSQL 数据库**——一个启用了 pgvector 扩展的 Amazon Aurora PostgreSQL-Compatible Edition Serverless v2 集群，peptides 表通过由 Lambda 支持的 AWS CloudFormation 自定义资源初始化。
-- **SageMaker AI 端点**——运行 ESM-C 300M 的无服务器端点，内存 6144 MB，最大并发数为 5，使用 PyTorch 2.6.0 CPU 推理容器。
-- **肽数据**——通过 SageMaker AI 端点为每条序列生成 embedding，并使用 Amazon RDS Data API 插入，从而把 IEDB 病毒表位数据集加载到数据库中。
-- **AgentCore runtime 与 Streamlit UI**——Strands agent 通过 AWS CodeBuild 部署到 Amazon Bedrock AgentCore runtime（无需本地 Docker），Streamlit 前端则部署到 AWS Fargate。
+1. **VPC 与网络**——带 NAT 网关的私有子网，以及用于 Amazon Bedrock、Amazon RDS Data API 和 AWS Secrets Manager 的 VPC 端点，使 agent runtime 无需经过公共互联网即可访问所有必需的服务。
+2. **Aurora PostgreSQL 数据库**——一个启用了 pgvector 扩展的 Amazon Aurora PostgreSQL-Compatible Edition Serverless v2 集群，peptides 表通过由 Lambda 支持的 AWS CloudFormation 自定义资源初始化。
+3. **SageMaker AI 端点**——运行 ESM-C 300M 的无服务器端点，内存 6144 MB，最大并发数为 5，使用 PyTorch 2.6.0 CPU 推理容器。
+4. **肽数据**——通过 SageMaker AI 端点为每条序列生成 embedding，并使用 Amazon RDS Data API 插入，从而把 IEDB 病毒表位数据集加载到数据库中。
+5. **AgentCore runtime 与 Streamlit UI**——Strands agent 通过 AWS CodeBuild 部署到 Amazon Bedrock AgentCore runtime（无需本地 Docker），Streamlit 前端则部署到 AWS Fargate。
 
 ## Streamlit 前端
 
@@ -369,11 +369,11 @@ response = client.invoke_agent_runtime(
 
 > 警告：请按相反顺序删除资源，以避免依赖错误。
 
-- **Streamlit UI**——通过 AWS CloudFormation 控制台或 AWS CLI 删除 AWS Fargate 堆栈。
-- **SageMaker AI 端点**——通过 Amazon SageMaker AI 控制台或 AWS CLI 删除端点、端点配置和模型。
-- **数据库**——先删除 IEDB 数据集，再通过 AWS CloudFormation 控制台删除 Aurora PostgreSQL 数据库堆栈。
-- **VPC**——通过 AWS CloudFormation 控制台删除 VPC 堆栈。
-- **AgentCore runtime**——通过 Amazon Bedrock AgentCore 控制台删除 runtime。
+1. **Streamlit UI**——通过 AWS CloudFormation 控制台或 AWS CLI 删除 AWS Fargate 堆栈。
+2. **SageMaker AI 端点**——通过 Amazon SageMaker AI 控制台或 AWS CLI 删除端点、端点配置和模型。
+3. **数据库**——先删除 IEDB 数据集，再通过 AWS CloudFormation 控制台删除 Aurora PostgreSQL 数据库堆栈。
+4. **VPC**——通过 AWS CloudFormation 控制台删除 VPC 堆栈。
+5. **AgentCore runtime**——通过 Amazon Bedrock AgentCore 控制台删除 runtime。
 
 ## 结论
 
@@ -394,3 +394,8 @@ Vita R、Blazeska N、Marrama D 等作者。该文题为“免疫表位数据库
 ESM Team。“ESM Cambrian：用无监督学习揭示蛋白质的奥秘。”EvolutionaryScale，2024。[https://evolutionaryscale.ai/blog/esm-cambrian](https://evolutionaryscale.ai/blog/esm-cambrian)
 
 ## 关于作者
+
+- Yuan Tian
+- Ganesh Kaliaperoumal
+- Subhasish Bhaumik
+- Muhammad Zahid Ali

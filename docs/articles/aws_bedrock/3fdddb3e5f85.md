@@ -5,11 +5,11 @@ original_title: Migrate agentic workloads to Amazon Bedrock AgentCore
 url: https://aws.amazon.com/blogs/machine-learning/migrate-agentic-workloads-to-amazon-bedrock-agentcore
 date: 2026-09-03
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 0210dae2943c
+body_sha: b246865ba42d
 ---
 
 # 把 agentic 工作负载迁移到 Amazon Bedrock AgentCore
@@ -49,7 +49,7 @@ AWS Identity and Access Management（IAM）策略、VPC 配置、Web 应用防�
 
 按顺序推进各阶段。阶段 1 改变 agent 运行的位置，不改变它如何思考，这样只让一个变量变化。阶段 2 改变它如何规划，而运行时已经过验证。如果团队本来就要重写 agent，可以直接从阶段 2 开始，因为先建好的 gateway、target 和 Memory store 在哪个阶段都能用。阶段 3 只有说明，不做构建。
 
-![标题为“把示例 LangGraph agent 逐阶段迁移到 AgentCore”的对比矩阵。副标题说明每个阶段衡量的两件事：我们不再运维了什么，以及由谁规划下一步；其下方的注释补充说每次只移动一个变量：阶段 1 移动 agent 运行的位置，阶段 2 移动它规划的方式。顶部横贯一条带子，标注为“在每个阶段都不变”，其中放的是 agent 本身：classify、route、escalate、三个工具。四个带编号的阶段列分属三个标题之下。“我们的起点”下是阶段 0——在我们自行运行并打补丁的计算资源上自托管的 LangGraph，标注为基线，报告十项仍属我们。“本文构建的内容”带有一个 Amazon Bedrock AgentCore 图标，下含两个高亮列：阶段 1，replatform，采用 Runtime、Gateway 和 Memory，标注为“本文已走通”，报告五项已移动、五项仍属我们；以及阶段 2，rebuild，循环变为模型驱动的规划，同样标注为“本文已走通”，报告同样的五项已移动、五项仍属我们。“本文之外”下是阶段 3，把循环交出去，由 AgentCore 运行它，标注为“仅有说明”，报告六项已移动、四项仍属我们。标注为“谁规划下一步”的一行，在阶段 0 读作我们的代码，阶段 1 是我们的代码，阶段 2 是模型，阶段 3 是模型。标注为“本阶段移动了什么”的一行读作：阶段 0 尚未移动任何东西，十项全属我们，由我们的 router 规划；阶段 1 有五个移到 AWS，同样五项仍属我们，仍由我们的 router 规划；阶段 2 没有任何运维项移动，同样五项仍属我们，模型接管了规划，且阶段 2 可独立运行；阶段 3 还会再移动一项——依赖更新，本文不构建。随后，十项运维负担作为行沿左侧向下排列：VPC、WAF、IAM 策略、密钥轮换、操作系统打补丁、依赖更新、自动扩缩容规则、会话隔离、检查点存储和工具鉴权。阶段 0 在全部十项上都显示实心方块。阶段 1 与阶段 2 彼此相同：在操作系统打补丁、自动扩缩容规则、会话隔离、检查点存储和工具鉴权上是实心圆，在 VPC、WAF、IAM 策略、密钥轮换和依赖更新上是实心方块。阶段 3 显示六个实心圆，新增了依赖更新，剩下的四个方块是 VPC、WAF、IAM 策略和密钥轮换。图例定义两种标记：实心圆表示已移到 AgentCore，实心方块表示仍由我们运维。页脚说明这些计数是从已提交的示例中量出来的，不是凭空断言的。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/31/ML-20753-1.png)
+[![标题为“把示例 LangGraph agent 逐阶段迁移到 AgentCore”的对比矩阵。副标题说明每个阶段衡量的两件事：我们不再运维了什么，以及由谁规划下一步；其下方的注释补充说每次只移动一个变量：阶段 1 移动 agent 运行的位置，阶段 2 移动它规划的方式。顶部横贯一条带子，标注为“在每个阶段都不变”，其中放的是 agent 本身：classify、route、escalate、三个工具。四个带编号的阶段列分属三个标题之下。“我们的起点”下是阶段 0——在我们自行运行并打补丁的计算资源上自托管的 LangGraph，标注为基线，报告十项仍属我们。“本文构建的内容”带有一个 Amazon Bedrock AgentCore 图标，下含两个高亮列：阶段 1，replatform，采用 Runtime、Gateway 和 Memory，标注为“本文已走通”，报告五项已移动、五项仍属我们；以及阶段 2，rebuild，循环变为模型驱动的规划，同样标注为“本文已走通”，报告同样的五项已移动、五项仍属我们。“本文之外”下是阶段 3，把循环交出去，由 AgentCore 运行它，标注为“仅有说明”，报告六项已移动、四项仍属我们。标注为“谁规划下一步”的一行，在阶段 0 读作我们的代码，阶段 1 是我们的代码，阶段 2 是模型，阶段 3 是模型。标注为“本阶段移动了什么”的一行读作：阶段 0 尚未移动任何东西，十项全属我们，由我们的 router 规划；阶段 1 有五个移到 AWS，同样五项仍属我们，仍由我们的 router 规划；阶段 2 没有任何运维项移动，同样五项仍属我们，模型接管了规划，且阶段 2 可独立运行；阶段 3 还会再移动一项——依赖更新，本文不构建。随后，十项运维负担作为行沿左侧向下排列：VPC、WAF、IAM 策略、密钥轮换、操作系统打补丁、依赖更新、自动扩缩容规则、会话隔离、检查点存储和工具鉴权。阶段 0 在全部十项上都显示实心方块。阶段 1 与阶段 2 彼此相同：在操作系统打补丁、自动扩缩容规则、会话隔离、检查点存储和工具鉴权上是实心圆，在 VPC、WAF、IAM 策略、密钥轮换和依赖更新上是实心方块。阶段 3 显示六个实心圆，新增了依赖更新，剩下的四个方块是 VPC、WAF、IAM 策略和密钥轮换。图例定义两种标记：实心圆表示已移到 AgentCore，实心方块表示仍由我们运维。页脚说明这些计数是从已提交的示例中量出来的，不是凭空断言的。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/31/ML-20753-1.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/31/ML-20753-1.png)
 
 图 1：哪些运维不再属于你，以及由谁规划 agent 的下一步。阶段 1 改变前者，阶段 2 改变后者
 
@@ -57,7 +57,7 @@ AWS Identity and Access Management（IAM）策略、VPC 配置、Web 应用防�
 
 [示例仓库](https://github.com/aws-samples/sample-migrate-agents-to-amazon-bedrock-agentcore)按下列阶段组织，因此每个阶段都可以与前一个阶段对比。下图展示这种对比的形态：每个阶段从什么出发、移动了什么，以及为什么接下来是这个阶段。本文凡给出“移动了什么”的计数，都是从已提交的示例中量出来的，而不是估算。
 
-![标题为“示例迁移流程，逐阶段”的示意图。副标题说明阶段 1 和阶段 2 在示例中已构建并运行。三张纵向排列的卡片自上而下以向下箭头相连，每张卡片都把灰色的“问题”与其下方的“结果”配对。第一张卡片是阶段 0，标题为“你已经拥有的 agent”。它的问题写道：一个支持 agent 已经在回答客户问题，而我们团队这一周花在它底下的服务器上，而不是花在它给出的答案上。它的结果以砖红色标示：在动任何东西之前，我们先数了自己运维的东西——十项，全属我们，下面每个阶段都必须比这个数字更好。箭头指向第二张卡片，阶段 1，标题为“同一个 agent，重新部署平台”，带有一个 Amazon Bedrock AgentCore 图标和一个标注“已构建并运行”的标签。它阶段层面的问题写道：有三件独立的事情需要我们来运行，其中没有一件是 agent 真正的职责；它的结果以青色标示：我们一次移动一件，并在每次之后检查，从而能看出每一步到底买到了什么。这卡片内嵌了四个片段，每个都按同样的方式把问题与结果配对。Runtime：agent 底下的操作系统仍需要打补丁，而那是我们的周末而不是模型的；AgentCore Runtime 接管了打补丁，agent 一行代码都没改。Gateway：只有这个 agent 能调用自己的工具，因为权限写在我们代码里；现在 Gateway 持有这些权限，这意味着下一个 agent 可以免费获得同样的工具。Memory：重启进程会丢掉对话，客户注意到了，因为他们得从头再来；现在 AgentCore Memory 保存会话线索，而 agent 的另一个副本能够回答一个它从未见过的订单问题。Verify：有三处发生了变化，不该只凭我们一句话就相信它仍然表现正常。我们重跑了同样的三段对话并对比，行为保持不变，十项负担中有五项现在属于 AWS，五项仍属我们。第二个箭头指向第三张卡片，阶段 2，标题为“因为你选择如此，重建循环”，带有一个 Strands SDK 图标和一个标注“已构建并运行”的标签。它的问题写道：每出现一类新问题，就意味着我们 router 里多一个分支，而每一个分支都是我们写的。它的结果以青色标示：Strands 让模型来规划，而不是我们的 router；没有任何运维项移动；我们失去了一个本来可以审计的分支，并以“我们不会把这称为免费升级”收尾。页脚说明阶段 3 把循环交给 AgentCore harness，只有说明、不做构建。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/31/ML-20753-2.png)
+[![标题为“示例迁移流程，逐阶段”的示意图。副标题说明阶段 1 和阶段 2 在示例中已构建并运行。三张纵向排列的卡片自上而下以向下箭头相连，每张卡片都把灰色的“问题”与其下方的“结果”配对。第一张卡片是阶段 0，标题为“你已经拥有的 agent”。它的问题写道：一个支持 agent 已经在回答客户问题，而我们团队这一周花在它底下的服务器上，而不是花在它给出的答案上。它的结果以砖红色标示：在动任何东西之前，我们先数了自己运维的东西——十项，全属我们，下面每个阶段都必须比这个数字更好。箭头指向第二张卡片，阶段 1，标题为“同一个 agent，重新部署平台”，带有一个 Amazon Bedrock AgentCore 图标和一个标注“已构建并运行”的标签。它阶段层面的问题写道：有三件独立的事情需要我们来运行，其中没有一件是 agent 真正的职责；它的结果以青色标示：我们一次移动一件，并在每次之后检查，从而能看出每一步到底买到了什么。这卡片内嵌了四个片段，每个都按同样的方式把问题与结果配对。Runtime：agent 底下的操作系统仍需要打补丁，而那是我们的周末而不是模型的；AgentCore Runtime 接管了打补丁，agent 一行代码都没改。Gateway：只有这个 agent 能调用自己的工具，因为权限写在我们代码里；现在 Gateway 持有这些权限，这意味着下一个 agent 可以免费获得同样的工具。Memory：重启进程会丢掉对话，客户注意到了，因为他们得从头再来；现在 AgentCore Memory 保存会话线索，而 agent 的另一个副本能够回答一个它从未见过的订单问题。Verify：有三处发生了变化，不该只凭我们一句话就相信它仍然表现正常。我们重跑了同样的三段对话并对比，行为保持不变，十项负担中有五项现在属于 AWS，五项仍属我们。第二个箭头指向第三张卡片，阶段 2，标题为“因为你选择如此，重建循环”，带有一个 Strands SDK 图标和一个标注“已构建并运行”的标签。它的问题写道：每出现一类新问题，就意味着我们 router 里多一个分支，而每一个分支都是我们写的。它的结果以青色标示：Strands 让模型来规划，而不是我们的 router；没有任何运维项移动；我们失去了一个本来可以审计的分支，并以“我们不会把这称为免费升级”收尾。页脚说明阶段 3 把循环交给 AgentCore harness，只有说明、不做构建。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/31/ML-20753-2.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/31/ML-20753-2.png)
 
 图 2：每个阶段从何出发、移动了什么，以及为什么接下来是这个阶段
 
@@ -272,7 +272,7 @@ python -m examples.run_walkthrough --stage 1 \
 
 当 agent 做了你没预料到的事，你需要看见它实际做了什么。通常这意味着你得自己负责埋点：一个 tracing 包、一堆环境变量、一个要跑的 collector。Runtime 会为其托管的 agent 做埋点，AgentCore Observability（Amazon Bedrock AgentCore 的一项能力）把结果发送到 CloudWatch。requirements 里没有 tracing 包，也没有需要设置的 `OTEL_*` 变量。日志组在第一次调用后无需请求就出现，span 则在启用 Transaction Search 之后出现在 CloudWatch 中。
 
-![标题为“阶段 1：重新部署运行时”的架构图。副标题：直接调用、编排不变、部分工具迁移。顶部横贯一条带子，标注为“部署时，而非请求路径”，把源码加 vendored 依赖打成 zip，进入 Amazon S3 成为 agent.zip，进入一次 CreateAgentRuntime 调用（其 codeConfiguration 指回 S3），最终到达“Runtime 已部署”。这条路径上任何地方都没有容器，也没有 Amazon ECR。其下一条标注为“请求路径”的带子，从一张客户端应用卡片开始，该卡片调用 InvokeAgentRuntime，runtimeSessionId 至少 33 个字符，并标注为“直接调用”。一条箭头从它直接进入 Amazon Bedrock AgentCore Runtime 卡片，该卡片被描述为 serverless、每个会话一个 microVM，中间没有负载均衡器，也没有 API Gateway。在 Runtime 卡片内，三个盒子自上而下堆叠。第一是 agent_runtime.py，其中包含 BedrockAgentCoreApp 和一个 @app.entrypoint 函数，并把 RequestContext.session_id 映射到 thread_id。第二是 LangGraph 图，标注为“已导入，未重写”，由阶段 0 的 build_graph 构建，并注明这是同一个图、调用全部三个工具。第三是工具，分成两块：一个以强调色描边、标注为“本地 Python”的盒子放着 search_faq，并说明它留在 Runtime 内；另一个标注为“由 gateway 提供”的盒子放着 supportTools___lookup_order 和 supportTools___process_return，因此三个工具中有两个由 Gateway 提供，一个不是。右侧向下排列四张服务卡片。使用 ChatBedrockConverse 的 Amazon Bedrock 标注为“未移动，本来就是 Bedrock”。从 Runtime 到达的 AgentCore Memory 注明为 AgentCoreMemorySaver——来自 langgraph-checkpoint-aws 的官方 saver。AgentCore Gateway 通过经 SigV4 签名的调用以 MCP 通信，使用 AWS_IAM 授权器，从“由 gateway 提供”的工具盒子到达。AWS Lambda 是 Gateway 的 target，以原始事件接收参数，工具名在客户端上下文中。沿底部有一张可观测性卡片，带有 Amazon CloudWatch 和 AWS Distro for OpenTelemetry 图标，报告 Runtime 的日志、指标和 trace。其旁一张标注为“挂接到此 gateway”的 AgentCore Policy 卡片，注明在阶段 2 演示，描述在数据平面中对每次工具调用来评估 Cedar，并用虚线连到 Gateway。页脚上方的一行记录：阶段 1 的验证方式是重跑阶段 0 的基线、覆盖同样的三轮，并对比跑过的工具与最终状态；同时说明 VPC 配置、WAF、IAM 策略、密钥轮换和依赖更新仍属我们。页脚一行读作：阶段 1 重新部署了运行时，没有负载均衡器、没有 API Gateway、没有容器、没有 Amazon ECR。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/31/ML-20753-3.png)
+[![标题为“阶段 1：重新部署运行时”的架构图。副标题：直接调用、编排不变、部分工具迁移。顶部横贯一条带子，标注为“部署时，而非请求路径”，把源码加 vendored 依赖打成 zip，进入 Amazon S3 成为 agent.zip，进入一次 CreateAgentRuntime 调用（其 codeConfiguration 指回 S3），最终到达“Runtime 已部署”。这条路径上任何地方都没有容器，也没有 Amazon ECR。其下一条标注为“请求路径”的带子，从一张客户端应用卡片开始，该卡片调用 InvokeAgentRuntime，runtimeSessionId 至少 33 个字符，并标注为“直接调用”。一条箭头从它直接进入 Amazon Bedrock AgentCore Runtime 卡片，该卡片被描述为 serverless、每个会话一个 microVM，中间没有负载均衡器，也没有 API Gateway。在 Runtime 卡片内，三个盒子自上而下堆叠。第一是 agent_runtime.py，其中包含 BedrockAgentCoreApp 和一个 @app.entrypoint 函数，并把 RequestContext.session_id 映射到 thread_id。第二是 LangGraph 图，标注为“已导入，未重写”，由阶段 0 的 build_graph 构建，并注明这是同一个图、调用全部三个工具。第三是工具，分成两块：一个以强调色描边、标注为“本地 Python”的盒子放着 search_faq，并说明它留在 Runtime 内；另一个标注为“由 gateway 提供”的盒子放着 supportTools___lookup_order 和 supportTools___process_return，因此三个工具中有两个由 Gateway 提供，一个不是。右侧向下排列四张服务卡片。使用 ChatBedrockConverse 的 Amazon Bedrock 标注为“未移动，本来就是 Bedrock”。从 Runtime 到达的 AgentCore Memory 注明为 AgentCoreMemorySaver——来自 langgraph-checkpoint-aws 的官方 saver。AgentCore Gateway 通过经 SigV4 签名的调用以 MCP 通信，使用 AWS_IAM 授权器，从“由 gateway 提供”的工具盒子到达。AWS Lambda 是 Gateway 的 target，以原始事件接收参数，工具名在客户端上下文中。沿底部有一张可观测性卡片，带有 Amazon CloudWatch 和 AWS Distro for OpenTelemetry 图标，报告 Runtime 的日志、指标和 trace。其旁一张标注为“挂接到此 gateway”的 AgentCore Policy 卡片，注明在阶段 2 演示，描述在数据平面中对每次工具调用来评估 Cedar，并用虚线连到 Gateway。页脚上方的一行记录：阶段 1 的验证方式是重跑阶段 0 的基线、覆盖同样的三轮，并对比跑过的工具与最终状态；同时说明 VPC 配置、WAF、IAM 策略、密钥轮换和依赖更新仍属我们。页脚一行读作：阶段 1 重新部署了运行时，没有负载均衡器、没有 API Gateway、没有容器、没有 Amazon ECR。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/31/ML-20753-3.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/31/ML-20753-3.png)
 
 图 3：客户端直接调用 Runtime，图是导入而非重写，三个工具中的两个移到 Gateway 之后
 
@@ -308,7 +308,7 @@ python -m examples.run_walkthrough --stage 2 \
 
 #### 对工具调用本身的授权
 
-阶段 2 把规划交给模型，也失去了可审计的分支。[Amazon Bedrock AgentCore 中的 Policy](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html) 把确定性的决策重新放到每次工具调用之前：Cedar 规则通过 gateway、在数据平面上、在应用无法绕过的路径上对每次调用求值。针对模型输出的 guardrail 不在这条路径上，等它运行时，工具调用已经发生了。
+阶段 2 把规划交给模型，也失去了可审计的分支。[AgentCore policy](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html) 把确定性的决策重新放到每次工具调用之前：Cedar 规则通过 gateway、在数据平面上、在应用无法绕过的路径上对每次调用求值。针对模型输出的 guardrail 不在这条路径上，等它运行时，工具调用已经发生了。
 
 Policy 挂接在 Gateway 上而不是循环上，所以它在阶段 1 的 agent 上不加改动就能生效。它出现在这里，只是因为示例在这里运行它。
 
@@ -316,7 +316,7 @@ Policy 挂接在 Gateway 上而不是循环上，所以它在阶段 1 的 agent 
 
 两个调用方角色用完全相同的 IAM 策略创建，因此可以证明这项强制来自 Cedar，而不是 IAM 的缺口。相同权限、同一个 gateway、两个调用方对两个工具、一次拒绝。
 
-![标题为“阶段 2：重建循环”的架构图。副标题：模型驱动的规划、SDK 提供的 memory 接线、每次工具调用上的 Cedar。上半部分标题为“重建改变了什么”，包含两张卡片。第一张标注为“循环，已重建”，展示一个 Strands Agent 在 AgentCore Runtime 上运行 strands_agent.py，采用模型驱动的规划而不是 router，没有 route_intent 也没有 add_conditional_edges，并注明失去的是一个确定性、可审计的分支。第二张标注为“memory 接线，SDK 提供”，展示 AgentCore Memory 复用阶段 1 的存储，SDK 会话管理器名为 AgentCoreMemorySessionManager。下半部分标题为“证明：数据平面中的 Cedar”，包含 AgentCore Policy，描述为“两个调用方乘以两个工具”，在 Gateway 上、在数据平面中对每次工具调用求值，并注明 2×2 是能归因一次拒绝的最小实验，因为单看一次被拒绝的调用像是 IAM 缺失。随后是一个 2×2 表格：只读角色被允许 supportTools___lookup_order，但因没有匹配的 permit 而被拒绝 supportTools___process_return；支持 agent 角色则两者都允许。两行文字说明：任何地方都不存在 forbid 规则，因为 Cedar 默认拒绝，所以拒绝就是缺少 permit；两个角色的 IAM 策略完全相同，所以那一次拒绝可以证明是 Cedar 造成的。一条虚线箭头向下指向最后一个带子，其标签列出被复用的东西：Gateway、target 和 Memory，但不包括阶段 1 的 runtime，并注明演练步骤 1 到 3 为任一阶段构建它们。该带子展示带 AWS_IAM 授权器的 AgentCore Gateway、作为不变 target 的 AWS Lambda，以及作为每个阶段同一模型的 Amazon Bedrock，并补充说 Memory 存储也是阶段 1 的、两个 Gateway 工具取代同名的本地 stub、search_faq 如每个阶段一样保持本地、部署沿用与阶段 1 相同的 zip 路径。页脚一行说明归属未变：VPC 配置、WAF、IAM 策略、密钥轮换和依赖更新；改变的是谁来做规划。第二行页脚注明 AWS_IAM 主体携带 ARN 且没有标签，因此规则把工具限定到调用方，无法更细。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/31/ML-20753-4.png)
+[![标题为“阶段 2：重建循环”的架构图。副标题：模型驱动的规划、SDK 提供的 memory 接线、每次工具调用上的 Cedar。上半部分标题为“重建改变了什么”，包含两张卡片。第一张标注为“循环，已重建”，展示一个 Strands Agent 在 AgentCore Runtime 上运行 strands_agent.py，采用模型驱动的规划而不是 router，没有 route_intent 也没有 add_conditional_edges，并注明失去的是一个确定性、可审计的分支。第二张标注为“memory 接线，SDK 提供”，展示 AgentCore Memory 复用阶段 1 的存储，SDK 会话管理器名为 AgentCoreMemorySessionManager。下半部分标题为“证明：数据平面中的 Cedar”，包含 AgentCore Policy，描述为“两个调用方乘以两个工具”，在 Gateway 上、在数据平面中对每次工具调用求值，并注明 2×2 是能归因一次拒绝的最小实验，因为单看一次被拒绝的调用像是 IAM 缺失。随后是一个 2×2 表格：只读角色被允许 supportTools___lookup_order，但因没有匹配的 permit 而被拒绝 supportTools___process_return；支持 agent 角色则两者都允许。两行文字说明：任何地方都不存在 forbid 规则，因为 Cedar 默认拒绝，所以拒绝就是缺少 permit；两个角色的 IAM 策略完全相同，所以那一次拒绝可以证明是 Cedar 造成的。一条虚线箭头向下指向最后一个带子，其标签列出被复用的东西：Gateway、target 和 Memory，但不包括阶段 1 的 runtime，并注明演练步骤 1 到 3 为任一阶段构建它们。该带子展示带 AWS_IAM 授权器的 AgentCore Gateway、作为不变 target 的 AWS Lambda，以及作为每个阶段同一模型的 Amazon Bedrock，并补充说 Memory 存储也是阶段 1 的、两个 Gateway 工具取代同名的本地 stub、search_faq 如每个阶段一样保持本地、部署沿用与阶段 1 相同的 zip 路径。页脚一行说明归属未变：VPC 配置、WAF、IAM 策略、密钥轮换和依赖更新；改变的是谁来做规划。第二行页脚注明 AWS_IAM 主体携带 ARN 且没有标签，因此规则把工具限定到调用方，无法更细。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/31/ML-20753-4.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/31/ML-20753-4.png)
 
 图 4：循环归模型所有，memory 接线收敛为 SDK 提供的会话管理器，而 Cedar 在 Gateway 上决定每次工具调用
 
@@ -334,7 +334,7 @@ Policy 挂接在 Gateway 上而不是循环上，所以它在阶段 1 的 agent 
 
 ### 1. 假设功能对等
 
-假设功能对等，会埋下一场谁也结束不了的争论。迁移之后你的 agent 不会表现完全一致，而如果没有在迁移前约定好标准，每一处措辞差异都会变成那场争论。请把验收标准定义在结果上而不是实现上，然后去测试它们：90% 的订单状态查询无需升级即解决、响应时间在 5 秒以内。[AgentCore Evaluations](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html)（Amazon Bedrock AgentCore 的一项能力）内置了评估器。
+假设功能对等，会埋下一场谁也结束不了的争论。迁移之后你的 agent 不会表现完全一致，而如果没有在迁移前约定好标准，每一处措辞差异都会变成那场争论。请把验收标准定义在结果上而不是实现上，然后去测试它们：90% 的订单状态查询无需升级即解决、响应时间在 5 秒以内。[AgentCore evaluation](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html)（Amazon Bedrock AgentCore 的一项能力）内置了评估器。
 
 ### 2. 把状态放在进程里
 
@@ -371,3 +371,7 @@ python -m examples.run_walkthrough --teardown
 克隆[示例仓库](https://github.com/aws-samples/sample-migrate-agents-to-amazon-bedrock-agentcore)，阅读其中的[安全架构对比](https://github.com/aws-samples/sample-migrate-agents-to-amazon-bedrock-agentcore/blob/main/docs/security-comparison.md)，然后参阅 [Amazon Bedrock AgentCore 文档](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/)。
 
 ## 关于作者
+
+- Sruthi Vedula
+- Aditya Mettu
+- Hari Krishna

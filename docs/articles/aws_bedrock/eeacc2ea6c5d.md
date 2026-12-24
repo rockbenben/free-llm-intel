@@ -1,15 +1,15 @@
 ---
 vendor: aws_bedrock
-title: Build an intelligent multi-agent business expert using Amazon Bedrock
+title: 使用 Amazon Bedrock 构建智能多 agent 业务专家
 original_title: Build an intelligent multi-agent business expert using Amazon Bedrock
 url: https://aws.amazon.com/blogs/machine-learning/build-an-intelligent-multi-agent-business-expert-using-amazon-bedrock
 date: 2025-06-25
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: e3310ceb668c
+body_sha: 39ebe6358a30
 ---
 
 # 使用 Amazon Bedrock 构建智能多 agent 业务专家
@@ -87,13 +87,13 @@ Amazon Bedrock Agents 及其多 agent 协作功能为应对这些挑战、构建
 
 下载提供的 [CloudFormation 模板](https://aws-blogs-artifacts-public.s3.us-east-1.amazonaws.com/artifacts/ML-16929/cfn/mac-stack-template.yaml)，然后完成以下步骤来部署该堆栈：
 
-- 打开 AWS CloudFormation 控制台（该方案首选的 AWS Region 为 `us-west-2` 或 `us-east-1`）。
-- 在导航窗格中选择 **Stacks**。
-- 选择 **Create stack** 与 **With new resources (standard)**。
-- 选择 **Choose existing template **，并上传所提供的 CloudFormation 模板文件。
-- 输入堆栈名称，然后选择 **Next**。
-- 保持堆栈设置为默认值，然后选择 **Next**。
-- 勾选确认复选框，然后创建堆栈。
+1. 打开 AWS CloudFormation 控制台（该方案首选的 AWS Region 为 `us-west-2` 或 `us-east-1`）。
+2. 在导航窗格中选择 **Stacks**。
+3. 选择 **Create stack** 与 **With new resources (standard)**。
+4. 选择 **Choose existing template**，并上传所提供的 CloudFormation 模板文件。
+5. 输入堆栈名称，然后选择 **Next**。
+6. 保持堆栈设置为默认值，然后选择 **Next**。
+7. 勾选确认复选框，然后创建堆栈。
 
 堆栈创建完成后，你可以在 Amazon Bedrock 控制台上看到新的 supervisor agent。
 
@@ -271,11 +271,22 @@ legal risks that could impact future development and commercialization.
 
 测试完该 agent 之后，请完成以下步骤清理 AWS 环境，避免产生不必要的费用：
 
-- 删除 S3 存储桶：  在 Amazon S3 控制台中，清空存储桶 `structured-data-${AWS::AccountId}-${AWS::Region}` 与 `unstructured-data-${AWS::AccountId}-${AWS::Region}`。请删除其中的文件，确认两个存储桶都已清空。逐个选择文件，选择 **Delete**，然后输入存储桶名称进行确认。
-- 删除 Lambda 函数：  在 Lambda 控制台中，选择 `CopyDataLambda` 函数。选择 **Delete** 并确认该操作。对 `CopyUnstructuredDataLambda` 函数重复这些步骤。
-- 删除 Amazon Bedrock agent：  在 Amazon Bedrock 控制台的导航窗格中选择 **Agents**。选中该 agent，然后选择 **Delete**。
-- 在 Bedrock 中删除 Amazon Bedrock 知识库：  在 Amazon Bedrock 控制台的导航窗格中，选择 **Builder tools ** 下的 **Knowledge bases**。选中该知识库并选择 **Delete**。
-- 删除 EC2 实例：  在 Amazon EC2 控制台的导航窗格中选择 **Instances **。选中你创建的 EC2 实例，然后选择 **Delete**。
+1. 删除 S3 存储桶：
+    1. 在 Amazon S3 控制台中，清空存储桶 `structured-data-${AWS::AccountId}-${AWS::Region}` 与 `unstructured-data-${AWS::AccountId}-${AWS::Region}`。请删除其中的文件，确认两个存储桶都已清空。
+    2. 逐个选择文件，选择 **Delete**，然后输入存储桶名称进行确认。
+2. 删除 Lambda 函数：
+    1. 在 Lambda 控制台中，选择 `CopyDataLambda` 函数。
+    2. 选择 **Delete** 并确认该操作。
+    3. 对 `CopyUnstructuredDataLambda` 函数重复这些步骤。
+3. 删除 Amazon Bedrock agent：
+    1. 在 Amazon Bedrock 控制台的导航窗格中选择 **Agents**。
+    2. 选中该 agent，然后选择 **Delete**。
+4. 在 Bedrock 中删除 Amazon Bedrock 知识库：
+    1. 在 Amazon Bedrock 控制台的导航窗格中，选择 **Builder tools** 下的 **Knowledge bases**。
+    2. 选中该知识库并选择 **Delete**。
+5. 删除 EC2 实例：
+    1. 在 Amazon EC2 控制台的导航窗格中选择 **Instances**。
+    2. 选中你创建的 EC2 实例，然后选择 **Delete**。
 
 ## 业务影响
 

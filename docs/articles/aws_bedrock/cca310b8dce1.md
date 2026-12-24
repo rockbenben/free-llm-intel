@@ -5,14 +5,16 @@ original_title: Build a multi-account AI agent with AgentCore Gateway and MCP
 url: https://aws.amazon.com/blogs/machine-learning/build-a-multi-account-ai-agent-with-agentcore-gateway-and-mcp
 date: 2026-09-24
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 6d2860ae3e00
+body_sha: 5cc3d6479cb0
 ---
 
-企业越来越希望 AI 智能体能对分散在多个 AWS 账户中的数据推理，而无需复制或集中它。每个团队把数据留在自己的账户里自有其充分理由：清晰的归属、范围隔离和独立的部署生命周期。但一个只看到一个账户数据的智能体价值有限，而把它连接到分散的数据源通常意味着复制数据或理清跨账户的 [AWS Identity and Access Management (IAM)](https://aws.amazon.com/iam/)。目标是让数据留在它原本所在的地方——在每个业务线（LOB）账户里。只有在查询时才流出某个请求所需的特定数据，因此底层数据集不会离开它们所属的账户。
+# 用 AgentCore Gateway 和 MCP 构建多账户 AI 智能体
+
+企业越来越希望 AI 智能体能对分散在多个 AWS 账户中的数据推理，而无需复制或集中它。每个团队把数据留在自己的账户里自有其充分理由：清晰的归属、范围隔离和独立的部署生命周期。但一个只看到一个账户数据的智能体价值有限，而把它连接到分散的数据源通常意味着复制数据或理清跨账户的 [AWS Identity and Access Management (IAM)](https://aws.amazon.com/iam)。目标是让数据留在它原本所在的地方——在每个业务线（LOB）账户里。只有在查询时才流出某个请求所需的特定数据，因此底层数据集不会离开它们所属的账户。
 
 在本文中，你要构建一个多账户架构：把每个团队的数据留在自己的账户中，同时用 [Amazon Bedrock AgentCore Gateway](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html) 和 [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) 给智能体一个跨这些账户查询的统一方式。[Amazon Bedrock AgentCore](https://aws.amazon.com/bedrock/agentcore/) 是一个智能体服务，用于安全、大规模地构建、部署和运营高效的智能体。一个中心的平台账户承载智能体层以及通过 Amazon Bedrock 的大语言模型（LLM）推理。LOB 团队把他们的数据和工具以 MCP server 的形式暴露出来，而平台账户的 AgentCore Gateway 为智能体提供一个单一端点，用于跨已注册 LOB 的工具发现与调用。在此过程中，你会设置跨账户的 MCP 集成、用 Amazon Bedrock AgentCore 的一项能力 [AgentCore Identity](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity.html) 以及 [Okta](https://www.okta.com/) 进行认证、用 AgentCore 中的 Policy 做细粒度授权，以及支撑生产就绪的治理控制。
 
@@ -42,20 +44,22 @@ MCP server 运行在 LOB 账户的 AgentCore Runtime 上——一个无服务器
 
 LOB 的数据留在自己的账户中：MCP server 只返回该工具产出的特定结果，而非原始数据集，而该结果作为上下文流入平台账户用于推理。源数据不被复制或搬迁。
 
+[![包含 AgentCore 网关的多账户 AI 智能体架构](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/21/ML-20091-1.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/21/ML-20091-1.png)
+
 图 1：带 AgentCore Gateway 和 MCP 的多账户 AI 智能体架构
 
 下面的演练追踪用户的一个问题如何跨越账户边界、调用分散的工具并返回一个统一的答案：
 
-- 用户通过 React webapp 登录，该应用重定向到 Okta 进行认证。
-- Okta 验证用户凭证并返回一个包含身份声明（sub、groups、audience）的 JSON Web Token（JWT）。
-- 用户通过 webapp 提交一个 prompt，它经由 HTTPS 到达 [Amazon CloudFront](https://aws.amazon.com/cloudfront/)。
-- CloudFront 把请求转发到运行在 [Amazon Elastic Container Service (Amazon ECS)](https://aws.amazon.com/ecs/)（配合 [AWS Fargate](https://aws.amazon.com/fargate/)）上的 FastAPI 后端。
-- 后端在用户输入到达智能体之前，应用 Amazon Bedrock Guardrails 对可识别个人身份信息（PII）做脱敏；并在智能体输出到达用户之前再次应用。
-- 后端调用 AgentCore Runtime 上的 [Strands Agent](https://github.com/strands-agents)，在 Authorization 头中转发用户的 JWT 以传播身份。
-- 智能体把 prompt 发送给 Amazon Bedrock 进行推理。基于模型的响应，智能体决定调用哪些工具。
-- 智能体把用户的 JWT 转发给 AgentCore Gateway，后者用跨 LOB 目标的语义搜索做工具发现。AgentCore 中的 Policy（当某个策略引擎与 Gateway 关联时）针对 Cedar 规则评估 JWT 声明，并按用户身份、角色或动作允许或拒绝每次工具调用。因为出站调用使用 M2M，用户级的授权在 Gateway 这里执行。
-- 对于被允许的调用，Gateway 从 AgentCore Identity 获取 OAuth 2.0 M2M 凭证，把它们附加到出站请求并转发到正确的 LOB MCP server。每个 LOB MCP server 在处理前先验证入站 OAuth 令牌。
-- LOB MCP server 运行其工具逻辑：(a) 针对本地 [Amazon DynamoDB](https://aws.amazon.com/dynamodb/) 表做结构化数据查询；(b) 对于 Lending & Wealth LOB，还通过 Amazon OpenSearch Serverless 索引，针对存放在 Amazon S3 中的银行政策 PDF，在 Amazon Bedrock Knowledge Bases 上执行 RAG 检索。
+1. 用户通过 React webapp 登录，该应用重定向到 Okta 进行认证。
+2. Okta 验证用户凭证并返回一个包含身份声明（sub、groups、audience）的 JSON Web Token（JWT）。
+3. 用户通过 webapp 提交一个 prompt，它经由 HTTPS 到达 [Amazon CloudFront](https://aws.amazon.com/cloudfront/)。
+4. CloudFront 把请求转发到运行在 [Amazon Elastic Container Service (Amazon ECS)](https://aws.amazon.com/ecs/)（配合 [AWS Fargate](https://aws.amazon.com/fargate/)）上的 FastAPI 后端。
+5. 后端在用户输入到达智能体之前，应用 Amazon Bedrock Guardrails 对可识别个人身份信息（PII）做脱敏；并在智能体输出到达用户之前再次应用。
+6. 后端调用 AgentCore Runtime 上的 [Strands Agent](https://github.com/strands-agents)，在 Authorization 头中转发用户的 JWT 以传播身份。
+7. 智能体把 prompt 发送给 Amazon Bedrock 进行推理。基于模型的响应，智能体决定调用哪些工具。
+8. 智能体把用户的 JWT 转发给 AgentCore Gateway，后者用跨 LOB 目标的语义搜索做工具发现。AgentCore 中的 Policy（当某个策略引擎与 Gateway 关联时）针对 Cedar 规则评估 JWT 声明，并按用户身份、角色或动作允许或拒绝每次工具调用。因为出站调用使用 M2M，用户级的授权在 Gateway 这里执行。
+9. 对于被允许的调用，Gateway 从 AgentCore Identity 获取 OAuth 2.0 M2M 凭证，把它们附加到出站请求并转发到正确的 LOB MCP server。每个 LOB MCP server 在处理前先验证入站 OAuth 令牌。
+10. LOB MCP server 运行其工具逻辑：(a) 针对本地 [Amazon DynamoDB](https://aws.amazon.com/dynamodb/) 表做结构化数据查询；(b) 对于 Lending & Wealth LOB，还通过 Amazon OpenSearch Serverless 索引，针对存放在 Amazon S3 中的银行政策 PDF，在 Amazon Bedrock Knowledge Bases 上执行 RAG 检索。
 
 结果沿同一条链回流（LOB → Gateway → 智能体 → 后端），示例应用中的一个 trace 面板显示访问了哪些 LOB 以及 AgentCore 中 Policy 的拒绝。每个 LOB 运行时都验证入站 OAuth 令牌。在生产中，LOB 团队配置 `allowedWorkloadConfiguration`，把运行时调用限制为那些身份链中包含 Gateway 的请求，从而降低绕过 Gateway policy 和 Cedar 授权的直接访问风险。
 
@@ -367,3 +371,9 @@ forbid(
 [将 Amazon Bedrock AgentCore 连接到跨账户知识库](https://aws.amazon.com/blogs/machine-learning/connect-amazon-bedrock-agentcore-to-cross-account-knowledge-bases/)
 
 [革新你的 MCP 架构：通过 AgentCore Gateway 统一 MCP server](https://aws.amazon.com/blogs/machine-learning/transform-your-mcp-architecture-unite-mcp-servers-through-agentcore-gateway/)
+
+## 关于作者
+
+- Senthil Kamala Rathinam
+- Karthik Tharmarajan
+- Shashi Makkapati

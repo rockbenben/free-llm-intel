@@ -5,12 +5,14 @@ original_title: Customize Claude Code with mods
 url: https://claude.com/resources/articles/claude-code-mods
 date: 2026-10-01
 lang: zh
-captured: 2026-11-17
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 6bb44854e9c7
+body_sha: 15f6e2906091
 ---
+
+通过几行 TypeScript 改变 Claude Code 的行为与界面。
 
 今天我们推出 mods：一些小巧的 TypeScript 函数，用来改变 Claude Code 的工作方式。一个 mod 可以重写 prompt、添加新的 UI、替换内置功能，或者加入全新的功能。你可以自己写一个 mod，也可以让 Claude Code 替你写。mods 打包在 plugin 中发布，因此你能像安装、分享任何 plugin 一样安装和分享它们。它们在 Claude Code CLI 和桌面应用中都能用。
 
@@ -53,56 +55,10 @@ mods 随 plugin 一起发布，因此你现有的 plugin 管控措施仍然适�
 
 - **CI/CD 状态：**mod 可以在对话旁边的面板中显示流水线状态，并在构建通过或失败时更新它。
 - **生产环境防护：**mod 可以要求任何触碰生产配置的命令都先经过确认。
-- **审计日志：**最先加载的 mod 可以记录其他每个 mod 发起的每一次调用。
+- **审计日志：**优先加载的 mod 可以记录其他每个 mod 发起的每一次调用。
 
 ### 开始使用
 
 mods 现在已在 Claude Code CLI 和桌面应用中可用。你可以从 [Claude directory](https://claude.ai/directory) 安装包含 mods 的 plugins，也可以在 CLI 中运行 `/plugin`。要分享一个 mod，把它打包进 plugin，然后[提交到 directory](https://claude.ai/directory/manage)。
 
 要构建自己的 mods，请阅读我们的[入门指南](https://claude.dev/blog/getting-started-with-claude-code-mods/)，或查看[文档](https://code.claude.com/docs/en/plugins/mods/overview)。
-
-文章
-
-2026 年 11 月 12 日
-
-### 在你的安全边界内运行 Claude Managed Agents
-
-推出自托管的 Claude Managed Agents。现在你可以在自己的环境中运行 agents，无论环境是你自己的云还是在本地。agents、凭据和会话历史都由你托管，你还可以选择将发往 Claude 的请求送到哪里。
-
-Claude PlatformClaude Managed Agents
-
-文章
-
-2026 年 11 月 12 日
-
-### 推出 Claude for Manufacturing
-
-一个包含 17 个 skills 和 4 个 connectors 的新 plugin，帮助制造商基于现有系统起草报价、质量报告和供应商请求。
-
-文章
-
-2026 年 11 月 12 日
-
-### 推出 Claude Meetings
-
-把 Claude 加入你的视频通话，边聊边把工作启动起来。
-
-文章
-
-2026 年 11 月 10 日
-
-### 你的应用现在可以在 Claude 中打开，Claude 也能在其中工作
-
-我们的合作伙伴现在可以把他们的应用直接嵌入 Claude，让你和 Claude 在同一个工具、同一个屏幕上协作，无需切换标签页。
-
-Claude appsMCP
-
-## 用 Claude 改变组织的运作方式
-
-[查看定价](https://claude.com/pricing#api)[联系销售](https://claude.com/contact-sales)
-
-### 获取开发者通讯
-
-产品更新、操作指南、社区聚焦等内容，每月送达你的收件箱。
-
-想接收我们的每月开发者通讯，请留下你的邮箱地址。你可以随时取消订阅。

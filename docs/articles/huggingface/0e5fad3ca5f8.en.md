@@ -5,56 +5,11 @@ original_title: Ensemble forecasting with IBM Granite time-series models
 url: https://huggingface.co/blog/ibm-research/granite-timeseries-ensemble-r1
 date: 2026-10-22
 lang: en
-captured: 2026-10-23
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 8e82e6324302
+body_sha: 6a59c0e25bad
 ---
-
-# Ensemble forecasting with IBM Granite time-series models
-
-Enterprise  Article
-
-Published October 22, 2026
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 *Four open Granite models, one extensible forecasting interface, and less guesswork about which model to use.*
 
@@ -221,16 +176,3 @@ Load the default recipe to get median and quantile forecasts from all four Grani
 - [Revisiting the Generic Transformer: Deconstructing a Strong Baseline for Time Series Foundation Models](https://arxiv.org/html/2602.06909v1)
 - [Forecast combinations: an over 50-year review](https://arxiv.org/abs/2205.04216)
 - [Smith and Wallis (2009), A Simple Explanation of the Forecast Combination Puzzle](https://doi.org/10.1111/j.1468-0084.2008.00541.x)
-
-
-
-
-
-
-
-
-
-
-
-
-### Community

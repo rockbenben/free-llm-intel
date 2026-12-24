@@ -5,21 +5,21 @@ original_title: Amazon Bedrock Flows is now generally available with enhanced sa
 url: https://aws.amazon.com/blogs/machine-learning/amazon-bedrock-flows-is-now-generally-available-with-enhanced-safety-and-traceability
 date: 2024-11-22
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: c9ad142b0423
+body_sha: adf206940222
 ---
 
 # Amazon Bedrock Flows 正式可用，并带来增强的安全性与可追溯性
 
 今天，我们很高兴宣布 [Amazon Bedrock Flows](https://aws.amazon.com/bedrock/prompt-flows/)（此前称为 Prompt Flows）正式可用。借助 Bedrock Flows，你无需编写代码即可快速构建和执行复杂的[生成式 AI](https://aws.amazon.com/ai/generative-ai/) 工作流。主要优势包括：
 
-- 通过直观的可视化界面简化生成式 AI 工作流开发。
-- 无缝集成最新的基础模型（FM）、Prompt、Agent、知识库、Guardrails 以及其他 AWS 服务。
-- 可灵活地根据你的业务逻辑定义工作流。
-- 借助 SDK API 和无服务器基础设施，减少测试和部署 AI 工作流的时间与精力。
+1. 通过直观的可视化界面简化生成式 AI 工作流开发。
+2. 无缝集成最新的基础模型（FM）、Prompt、Agent、知识库、Guardrails 以及其他 AWS 服务。
+3. 可灵活地根据你的业务逻辑定义工作流。
+4. 借助 SDK API 和无服务器基础设施，减少测试和部署 AI 工作流的时间与精力。
 
 Bedrock Flows 让开发者和企业更容易驾驭生成式 AI 的力量，使你能够为客户打造更精密、更高效的 AI 驱动解决方案。
 
@@ -37,9 +37,14 @@ Bedrock Flows 让开发者和企业更容易驾驭生成式 AI 的力量，使�
 
 采用生成式 AI 的组织需要强大的安全控制，以及对其 AI 工作流的清晰可见性。今天，我们宣布 Amazon Bedrock Flows 的两项新能力，帮助客户构建更安全、更可追溯的 AI 应用：
 
-- **增强的安全性**：由 [Amazon Bedrock Guardrails](https://aws.amazon.com/bedrock/guardrails/) 驱动，可为 Prompt 节点和知识库节点过滤有害内容和不受欢迎的话题。现在有两类节点支持 Guardrails：  **Prompt 节点**：定义并强制执行对 FM 交互的控制。**知识库节点**：对由知识库生成的响应应用防护栏。
+1. **增强的安全性**：由 [Amazon Bedrock Guardrails](https://aws.amazon.com/bedrock/guardrails/) 驱动，可为 Prompt 节点和知识库节点过滤有害内容和不受欢迎的话题。现在有两类节点支持 Guardrails：
+    - **Prompt 节点**：定义并强制执行对 FM 交互的控制。
+    - **知识库节点**：对由知识库生成的响应应用防护栏。
 
-- **增强的可追溯性**：通过输入与输出的可追溯性以及行内校验，快速验证和调试工作流。获得对工作流执行的全面可见性，并通过以下方式快速定位错误：  对输入和输出节点的详细可追溯性支持。完整的执行路径信息，展示每个节点的输入、输出、执行时间和错误。可视化构建器中节点的行内校验状态。
+2. **增强的可追溯性**：通过输入与输出的可追溯性以及行内校验，快速验证和调试工作流。获得对工作流执行的全面可见性，并通过以下方式快速定位错误：
+    - 对输入和输出节点的详细可追溯性支持。
+    - 完整的执行路径信息，展示每个节点的输入、输出、执行时间和错误。
+    - 可视化构建器中节点的行内校验状态。
 
 设想 ACME Corp 是一家虚构的电商公司，正在使用 Amazon Bedrock Flows 构建客服聊天机器人。他们在实施过程中面临几个挑战：
 
@@ -55,12 +60,25 @@ Bedrock Flows 让开发者和企业更容易驾驭生成式 AI 的力量，使�
 
 在实施这些新能力之前，请确保你具备以下条件：
 
-- 一个 AWS 账户
-- 在 Amazon Bedrock 中：  在 Prompt Management 中[创建并测试你的基础 prompt](https://docs.aws.amazon.com/bedrock/latest/userguide/flows-create.html)，用于客服交互。[设置你的知识库](https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-create.html)，纳入相关的客服文档、FAQ 和产品信息。配置客服工作流所需的任何辅助 AWS 服务（例如用于订单历史的 Amazon DynamoDB）。
+1. 一个 AWS 账户
+2. 在 Amazon Bedrock 中：
+    - 在 Prompt Management 中[创建并测试你的基础 prompt](https://docs.aws.amazon.com/bedrock/latest/userguide/flows-create.html)，用于客服交互。
+    - [设置你的知识库](https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-create.html)，纳入相关的客服文档、FAQ 和产品信息。
+    - 配置客服工作流所需的任何辅助 AWS 服务（例如用于订单历史的 Amazon DynamoDB）。
 
-- 在 Amazon Bedrock Guardrails 中：  为客服交互[创建护栏配置](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-create.html)（例如 `CustomerServiceGuardrail-001`），其中包含：  针对不当语言和有害内容的内容过滤器 针对客户数据的个人可识别信息（PII）检测与掩码规则 针对公司专有术语的自定义词过滤器  上下文锚定检查以确保信息准确 测试并验证你的护栏配置。发布护栏的可用版本。
+3. 在 Amazon Bedrock Guardrails 中：
+    - 为客服交互[创建护栏配置](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-create.html)（例如 `CustomerServiceGuardrail-001`），其中包含：
+        - 针对不当语言和有害内容的内容过滤器
+        - 针对客户数据的个人可识别信息（PII）检测与掩码规则
+        - 针对公司专有术语的自定义词过滤器
+    - 上下文锚定检查以确保信息准确
+    - 测试并验证你的护栏配置。
+    - 发布护栏的可用版本。
 
-- 所需的 IAM 权限：  对 [Amazon Bedrock Flows 的访问权限](https://docs.aws.amazon.com/bedrock/latest/userguide/flows-permissions.html) [使用已配置护栏的权限](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-permissions.html) 对任何集成 AWS 服务的适当访问权限
+4. 所需的 IAM 权限：
+    - 对 [Amazon Bedrock Flows 的访问权限](https://docs.aws.amazon.com/bedrock/latest/userguide/flows-permissions.html)
+    - [使用已配置护栏的权限](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-permissions.html)
+    - 对任何集成 AWS 服务的适当访问权限
 
 这些组件就位后，你就可以继续在客服工作流中实施这些新能力。
 
@@ -70,22 +88,30 @@ Bedrock Flows 让开发者和企业更容易驾驭生成式 AI 的力量，使�
 
 以下说明如何在 Prompt 节点和知识库节点中启用护栏：
 
-- 在 Amazon Bedrock 的 AWS 管理控制台中，打开 `customer service flow` 中要添加护栏的 Prompt 节点或知识库节点。如需要，可创建新的 flow。
+1. 在 Amazon Bedrock 的 AWS 管理控制台中，打开 `customer service flow` 中要添加护栏的 Prompt 节点或知识库节点。如需要，可创建新的 flow。
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2024/11/19/ML-17650-image001.png)
-- 在节点配置面板中，找到 **Guardrail** 部分。
+2. 在节点配置面板中，找到 **Guardrail** 部分。
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2024/11/19/ML-17650-image003.png)
-- 从下拉菜单中选择一个已有的护栏。例如 **CustomerServiceGuardrail-001**。
+3. 从下拉菜单中选择一个已有的护栏。例如 **CustomerServiceGuardrail-001**。
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2024/11/19/ML-17650-image005.png)
-- 在本例中，`CustomerServiceGuardrail-001` 配置为：  掩码客户 PII 数据（姓名和电子邮箱） 阻止不当语言和有害内容 使响应符合公司政策 在响应中保持专业语气
+4. 在本例中，`CustomerServiceGuardrail-001` 配置为：
+    1. 掩码客户 PII 数据（姓名和电子邮箱）
+    2. 阻止不当语言和有害内容
+    3. 使响应符合公司政策
+    4. 在响应中保持专业语气
 
-- 选择护栏的适当版本。例如 **Working draft**。
+5. 选择护栏的适当版本。例如 **Working draft**。
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2024/11/19/ML-17650-image007.png)
-- 输入用于客服场景的 prompt 消息。例如 `Respond to customer queries`。
-- 把 Prompt 节点连接到 flow 的输入和输出节点。
+6. 输入用于客服场景的 prompt 消息。例如 `Respond to customer queries`。
+7. 把 Prompt 节点连接到 flow 的输入和输出节点。
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2024/11/19/ML-17650-image009.png)
-- 在 Test Flow 中输入一个 prompt 来测试应用了护栏的 Flows。例如 `Hi, my name is John Smith, email – [john.smith@email.com](mailto:john.smith@email.com). How do I get started with setting up an ACME Corp account?`
+8. 在 Test Flow 中输入一个 prompt 来测试应用了护栏的 Flows。例如 `Hi, my name is John Smith, email – john.smith@email.com. How do I get started with setting up an ACME Corp account?`
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2024/11/19/ML-17650-image011.png)
-- 在界面右侧窗格显示的 **Test flow** 中，可以看到模型响应如何处理敏感信息。例如：  原始响应：“Dear Mr. *John Smith*…” 护栏响应：“Dear Mr. *{NAME}*…”  ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2024/11/19/ML-17650-image013.png)
+9. 在界面右侧窗格显示的 **Test flow** 中，可以看到模型响应如何处理敏感信息。例如：
+    1. 原始响应：“Dear Mr. *John Smith*…”
+    2. 护栏响应：“Dear Mr. *{NAME}*…”
+
+    ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2024/11/19/ML-17650-image013.png)
 
 ## **通过 Flows Trace View 增强可追溯性**
 
@@ -108,12 +134,24 @@ Bedrock Flows 让开发者和企业更容易驾驭生成式 AI 的力量，使�
 
 要使用 Trace view：
 
-- 在 Amazon Bedrock 控制台中，打开你的 flow 并用示例查询进行测试。
+1. 在 Amazon Bedrock 控制台中，打开你的 flow 并用示例查询进行测试。
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2024/11/19/ML-17650-image015.png)
-- 运行 flow 后，选择 **Show trace** 来分析这次交互。
+2. 运行 flow 后，选择 **Show trace** 来分析这次交互。
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2024/11/19/ML-17650-image017.png)
-- 查看 Flow Trace 窗口，其中显示：  客户交互每一步的响应时间 客户输入如何被处理 护栏在哪里应用 性能瓶颈  ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2024/11/19/ML-17650-image019.png)
-- 分析执行详情，包括：  客户查询的处理步骤 响应的生成与验证 每一步的耗时 错误详情与原因分析  ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2024/11/19/ML-17650-image021.png)
+3. 查看 Flow Trace 窗口，其中显示：
+    1. 客户交互每一步的响应时间
+    2. 客户输入如何被处理
+    3. 护栏在哪里应用
+    4. 性能瓶颈
+
+    ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2024/11/19/ML-17650-image019.png)
+4. 分析执行详情，包括：
+    1. 客户查询的处理步骤
+    2. 响应的生成与验证
+    3. 每一步的耗时
+    4. 错误详情与原因分析
+
+    ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2024/11/19/ML-17650-image021.png)
 
 ## **行内校验状态**
 

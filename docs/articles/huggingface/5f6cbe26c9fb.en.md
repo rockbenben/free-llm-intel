@@ -5,37 +5,11 @@ original_title: Apriel-H1: The Surprising Key to Distilling Efficient Reasoning 
 url: https://huggingface.co/blog/ServiceNow-AI/apriel-h1
 date: 2025-11-19
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: c64eddd05439
+body_sha: da3cbfafa485
 ---
-
-# Apriel-H1: The Surprising Key to Distilling Efficient Reasoning Models
-
-Enterprise
-
-Article
-
-					November 19, 2025
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 We converted our 15B reasoning model to a Mamba hybrid achieving 2.1x throughput with minimal quality loss. The key? A non-obvious insight about what data to distill on, and why intuition fails here.
 
@@ -201,17 +175,3 @@ Found something broken? File an issue. Discovered a better layer placement heuri
 **Core contributors:** Oleksiy Ostapenko, Luke Kumar, Raymond Li, Denis Kocetkov, Joel Lamy-Poirier, Torsten Scholak
 **Contributors:** Shruthan Radhakrishna, Soham Parikh, Shambhavi Mishra
 **Technical co-leads:** Torsten Scholak, Sathwik Tejaswi Madhusudhan
-
-### Community
-
-
-
-
-
-
-
-
-
-## Models mentioned in this article 2
-
-## Collections mentioned in this article 1

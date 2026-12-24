@@ -5,12 +5,11 @@ original_title: Cut generative AI costs: Code for rules, models for judgment
 url: https://aws.amazon.com/blogs/machine-learning/cut-generative-ai-costs-code-for-rules-models-for-judgment
 date: 2026-11-17
 lang: en
-captured: 2026-11-18
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 3c297b2a5dd4
+body_sha: 3cff741f9a95
 ---
-
 
 # Cut generative AI costs: Code for rules, models for judgment
 
@@ -34,13 +33,13 @@ Cost guidance, including the [AWS Well-Architected Generative AI Lens](https://d
 
 Figure 1 shows the whole decision as a flowchart with three labeled lanes: Runs as code, Questions, and Runs on a model. Take each workflow step through three questions in order, and stop at the first option that meets the step’s requirements:
 
-- Can a rule check success, such as a format, a schema, a keyword, or a range? If a rule settles only part of the step, a fast path runs the rule first.
-- Can a model write the rule once, such as a regular expression or a JSON schema?
-- Does the step pick one answer from a fixed list, such as a route, a class, or yes or no?
+1. Can a rule check success, such as a format, a schema, a keyword, or a range? If a rule settles only part of the step, a fast path runs the rule first.
+2. Can a model write the rule once, such as a regular expression or a JSON schema?
+3. Does the step pick one answer from a fixed list, such as a route, a class, or yes or no?
 
 If the answer to all three is no, the step is open-ended and runs on a right-sized model.
 
-![Flowchart that sorts a workflow step into code, a constrained decision call, or a right-sized Amazon Bedrock model](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/17/ML-22259-1.png)
+[![Flowchart that sorts a workflow step into code, a constrained decision call, or a right-sized Amazon Bedrock model](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/17/ML-22259-1.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/17/ML-22259-1.png)
 
 Figure 1: Deciding whether a workflow step needs a model, and which one
 
@@ -155,10 +154,10 @@ The Generative AI Lens recommends testing candidate models against your ground t
 
 Spend model capacity where judgment is needed, and nowhere else. You can get there in four steps:
 
-- **Instrument –** Tag every call as deterministic code, a constrained decision call, or a model call. Track cost per successful outcome.
-- **Move the rules to code –** Run rule-checkable steps on AWS Lambda or AWS Step Functions. This is usually the largest and safest win.
-- **Add constrained decision calls –** Route fixed-choice steps through a call that escalates when it is unsure.
-- **Test before you switch models –** Run every new model through your golden evaluation set before it becomes the default.
+1. **Instrument –** Tag every call as deterministic code, a constrained decision call, or a model call. Track cost per successful outcome.
+2. **Move the rules to code –** Run rule-checkable steps on AWS Lambda or AWS Step Functions. This is usually the largest and safest win.
+3. **Add constrained decision calls –** Route fixed-choice steps through a call that escalates when it is unsure.
+4. **Test before you switch models –** Run every new model through your golden evaluation set before it becomes the default.
 
 ## Conclusion
 
@@ -176,3 +175,8 @@ To try a constrained decision call, open the [Amazon Bedrock console](https://co
 Start with one high-volume workflow and measure how much of it never needed a model.
 
 ## About the authors
+
+- Meghan Kothari
+- Krishna Aswani
+- Pranav Patankar
+- Vineet Kamdar

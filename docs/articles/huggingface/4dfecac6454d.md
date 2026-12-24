@@ -5,18 +5,18 @@ original_title: 🧨 Diffusers welcomes Stable Diffusion 3
 url: https://huggingface.co/blog/sd3
 date: 2024-06-12
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: af5909a778ad
+body_sha: 9a50ea9fa397
 ---
 
 本文另有 [简体中文](https://huggingface.co/blog/zh/sd3) 版本。
 
-[Stable Diffusion 3](https://stability.ai/news/stable-diffusion-3-research-paper)（SD3）——Stability AI 的 Stable Diffusion 模型家族的最新迭代——现已上架 Hugging Face Hub，并可与 🧨 Diffusers 一起使用。
+[Stable Diffusion 3](https://stability.ai/news/stable-diffusion-3-research-paper)（SD3）——Stability AI 的 Stable Diffusion 模型家族的当时的最新迭代——现已上架 Hugging Face Hub，并可与 🧨 Diffusers 一起使用。
 
-今天发布的模型是 Stable Diffusion 3 Medium，2B 参数。
+2024 年 6 月 12 日发布的模型是 Stable Diffusion 3 Medium，2B 参数。
 
 作为本次发布的一部分，我们提供了：
 
@@ -50,7 +50,7 @@ SD3 还把来自两个 CLIP 模型的池化文本嵌入用于时间步条件（t
 
 rectified flow-matching 的采样过程更简单，在减少采样步数时表现也好。为支持 SD3 推理，我们引入了一个新调度器（`FlowMatchEulerDiscreteScheduler`），采用 rectified flow-matching 公式与 Euler 方法步。它还通过 `shift` 参数实现依赖分辨率的时间步调度偏移。提高 `shift` 值能更好地处理更高分辨率的噪声缩放。对 2B 模型建议使用 `shift=3.0`。
 
-想快速体验 SD3，请参考下面的应用：
+原发布博文还提供了交互演示。
 
 ## 在 Diffusers 中使用 SD3
 
@@ -87,7 +87,7 @@ image = pipe(
 image
 ```
 
-[![hello_world_cat](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/sd3/hello_world_cat.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/sd3/hello_world_cat.png)
+[![手持文本牌的猫：文生图示例](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/sd3/hello_world_cat.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/sd3/hello_world_cat.png)
 
 ### 图生图
 
@@ -106,7 +106,7 @@ image = pipe(prompt, image=init_image).images[0]
 image
 ```
 
-[![wizard_cat](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/sd3/wizard_cat.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/sd3/wizard_cat.png)
+[![图生图的猫巫师示例](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/sd3/wizard_cat.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/sd3/wizard_cat.png)
 
 SD3 文档见[这里](https://huggingface.co/docs/diffusers/main/en/api/pipelines/stable_diffusion/stable_diffusion_3)。
 
@@ -118,7 +118,7 @@ SD3 使用三个文本编码器，其中一个是超大的 [T5-XXL 模型](https
 
 ### 用模型卸载做推理
 
-Diffusers 中最基础的显存优化，允许你在推理期间把模型组件卸载到 CPU 以节省显存，代价是推理延迟略有增加。模型卸载只在需要执行某个组件时才把它搬上 GPU，其余组件留在 CPU。
+Diffusers 中最基础的显存优化，允许你在推理期间把模型组件卸载到 CPU 以节省显存，代价是推理延迟增加。模型卸载只在需要执行某个组件时才把它搬上 GPU，其余组件留在 CPU。
 
 ```
 import torch
@@ -135,7 +135,7 @@ image = pipe(prompt).images[0]
 
 ### 推理时丢弃 T5 文本编码器
 
-[在推理时移除内存密集的 4.7B 参数 T5-XXL 文本编码器](https://arxiv.org/html/2403.03206v1#S5.F9)，可以显著降低 SD3 的显存需求，而性能只有轻微损失。
+[在推理时移除内存密集的 4.7B 参数 T5-XXL 文本编码器](https://arxiv.org/html/2403.03206v1#S5.F9)，可以显著降低 SD3 的显存需求，而原文报告生成质量仅有小幅下降。
 
 ```
 import torch
@@ -186,16 +186,16 @@ pipe = StableDiffusion3Pipeline.from_pretrained(
 
 显存基准使用 3 轮 pipeline 调用做预热，并报告 10 轮 pipeline 调用的平均推理时间。我们使用 [`StableDiffusion3Pipeline` `__call__()` 方法](https://github.com/huggingface/diffusers/blob/adc31940a9cedbbe2fca8142d09bb81db14a8a52/src/diffusers/pipelines/stable_diffusion_3/pipeline_stable_diffusion_3.py#L634)的默认参数。
 
-| **Technique** | **Inference Time (secs)** | **Memory (GB)** |
+| 技术 | 推理耗时（秒） | 显存（GB） |
 | --- | --- | --- |
-| Default | 4.762 | 18.765 |
-| Offloading | 32.765 (~6.8x 🔼) | 12.0645 (~1.55x 🔽) |
-| Offloading + no T5 | 19.110 (~4.013x 🔼) | 4.266 (~4.398x 🔽) |
-| 8bit T5 | 4.932 (~1.036x 🔼) | 10.586 (~1.77x 🔽) |
+| 默认 | 4.762 | 18.765 |
+| CPU 卸载 | 32.765 （约为默认耗时的 6.8 倍） | 12.0645 （约为默认显存的 1/1.55） |
+| CPU 卸载且不使用 T5 | 19.110 （约为默认耗时的 4.013 倍） | 4.266 （约为默认显存的 1/4.398） |
+| 8 位量化 T5 | 4.932 （约为默认耗时的 1.036 倍） | 10.586 （约为默认显存的 1/1.77） |
 
 ## SD3 的性能优化
 
-为提升推理延迟，可以用 `torch.compile()` 为 `vae` 与 `transformer` 组件获得优化的计算图。
+为降低推理延迟，可以用 `torch.compile()` 为 `vae` 与 `transformer` 组件获得优化的计算图。
 
 ```
 import torch
@@ -232,7 +232,9 @@ image.save("sd3_hello_world.png")
 
 *完整脚本见[这里](https://gist.github.com/sayakpaul/508d89d7aad4f454900813da5d42ca97)。*
 
-我们在单台 80GB A100 上用 `fp16` 精度与 PyTorch 2.3 对 SD3 的 `torch.compile()` 做了性能基准。我们运行 10 轮 20 个扩散步的 pipeline 推理调用。发现编译后的模型平均推理时间为 **0.585 秒**，*比 eager 执行快 4 倍*。
+我们在单台 80GB A100 上用 `fp16` 精度与 PyTorch 2.3 对 SD3 的 `torch.compile()` 做了性能基准。我们运行 10 轮 20 个扩散步的 pipeline 推理调用。发现编译后的模型平均推理时间为 **0.585 秒**，*在该 20 步采样测试中约为即时执行（eager）的 4 倍速度*。
+
+*阅读提示：显存表使用流水线的默认参数，而编译性能测试明确指定 20 个扩散步；不能直接用两处耗时相除。以上是 2024 年特定测试环境数据，不能作为其他硬件或当前版本的性能保证。*
 
 ## Dreambooth 与 LoRA 微调
 

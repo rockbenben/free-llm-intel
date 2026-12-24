@@ -5,12 +5,14 @@ original_title: Evaluating multi-agent systems for explainability and helpfulnes
 url: https://aws.amazon.com/blogs/machine-learning/evaluating-multi-agent-systems-for-explainability-and-helpfulness-with-amazon-bedrock-agentcore
 date: 2026-10-05
 lang: zh
-captured: 2026-10-06
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 5a3f83d51a3c
+body_sha: f07c56499b97
 ---
+
+# 使用 Amazon Bedrock AgentCore 评估多智能体系统的可解释性与有用性
 
 随着多智能体系统从实验阶段走向生产环境，一个关键挑战随之浮现：如何确保这些系统在真实场景中始终有用、准确且可解释。企业正越来越多地采用多智能体系统来解决复杂的现实问题，这类问题需要跨数据源、工具和业务约束进行推理。从供应链规划到财务分析和客户运营，这些系统已超越了简单的问答。它们协调多个专职智能体（specialized agent）来做决策、执行工作流，并生成可落地的建议。
 
@@ -35,6 +37,8 @@ body_sha: 5a3f83d51a3c
 该方案通过 Amazon Bedrock AgentCore Evaluations 同时支持按需（on-demand）和在线（online）两种模式。按需模式适用于开发基准测试、回归测试以及持续集成与持续交付（CI/CD）门禁；在线模式用于持续的生产监控与告警。两种模式都能帮助你闭环，并根据用户反馈采取行动。用于按需评估的同一批自定义评估器（例如你供应链方案中的约束满足、路线可行性、SQL 正确性和可解释性评估器）可以通过一个 OnlineEvaluationConfig 对象改造复用：该对象引用这些评估器的 Amazon Resource Name（ARN），指定采样率（例如生产 trace 的 1–10%），并可加上可选的会话过滤器。随后服务会自动从 AgentCore Observability 读取 trace、进行评分，并把结果流送到 [Amazon CloudWatch](https://aws.amazon.com/cloudwatch/) 仪表盘和告警。在这篇文章中，你将使用按需模式来测试该方案。
 
 下面的架构图展示了我们方案的各个组件。
+
+[![基于 Amazon Bedrock AgentCore 的多智能体供应链决策方案架构](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/02/ML-20163-1.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/02/ML-20163-1.png)
 
 图 1：多智能体供应链决策方案的架构
 
@@ -75,21 +79,21 @@ body_sha: 5a3f83d51a3c
 
 在部署该方案之前，用以下工具搭好你的开发环境。
 
-- 安装 [AWS Command Line Interface (AWS CLI)](https://aws.amazon.com/cli)
-- 安装 [AWS Serverless Application Model (AWS SAM) CLI v1.100.0+](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/install-sam-cli.html)
-- 安装 [Docker v20.x+](https://docs.docker.com/engine/install/)
-- 安装 [Node.js v18.x+](https://nodejs.org/)
-- 安装 [Python v3.11+](https://www.python.org/downloads/)
+1. 安装 [AWS Command Line Interface (AWS CLI)](https://aws.amazon.com/cli)
+2. 安装 [AWS Serverless Application Model (AWS SAM) CLI v1.100.0+](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/install-sam-cli.html)
+3. 安装 [Docker v20.x+](https://docs.docker.com/engine/install/)
+4. 安装 [Node.js v18.x+](https://nodejs.org/)
+5. 安装 [Python v3.11+](https://www.python.org/downloads/)
 
 ## 依赖
 
 Strands Agents 的实现还需要以下依赖，已打包在 DockerFile 中：
 
-- strands-agents # Strands Agents 多智能体框架
-- strands-agents-tools # Strands 智能体工具与实用函数
-- requests # 用于 API 调用的 HTTP 库
-- bedrock-agentcore # Amazon Bedrock 智能体核心功能
-- boto3 # AWS SDK for Python（Boto3）
+1. strands-agents # Strands Agents 多智能体框架
+2. strands-agents-tools # Strands 智能体工具与实用函数
+3. requests # 用于 API 调用的 HTTP 库
+4. bedrock-agentcore # Amazon Bedrock 智能体核心功能
+5. boto3 # AWS SDK for Python（Boto3）
 
 ## 部署并运行方案
 
@@ -278,3 +282,7 @@ terraform destroy
 - [Build reliable AI agents with Amazon Bedrock AgentCore Evaluations](https://aws.amazon.com/blogs/machine-learning/build-reliable-ai-agents-with-amazon-bedrock-agentcore-evaluations/)
 - [Build highly scalable serverless LangGraph multi-agent systems in AWS with Amazon Bedrock AgentCore](https://aws.amazon.com/blogs/machine-learning/build-highly-scalable-serverless-langgraph-multi-agent-systems-in-aws-with-amazon-bedrock-agentcore/)
 - [Evaluating AI agents: Real-world lessons from building agentic systems at Amazon](https://aws.amazon.com/blogs/machine-learning/evaluating-ai-agents-real-world-lessons-from-building-agentic-systems-at-amazon/)
+
+## 关于作者
+
+- Kanishk Mahajan

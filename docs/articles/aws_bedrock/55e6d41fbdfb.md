@@ -1,18 +1,18 @@
 ---
 vendor: aws_bedrock
-title: Build an AI-powered website assistant with Amazon Bedrock
+title: 使用 Amazon Bedrock 构建 AI 网站助手
 original_title: Build an AI-powered website assistant with Amazon Bedrock
 url: https://aws.amazon.com/blogs/machine-learning/build-an-ai-powered-website-assistant-with-amazon-bedrock
 date: 2025-12-29
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 5a340ac53ef7
+body_sha: 8616280a1cdd
 ---
 
-# 使用 Amazon Bedrock 构建 AI 驱动的网站助手
+# 使用 Amazon Bedrock 构建 AI 网站助手
 
 企业面临一个日益严峻的挑战：客户需要快速得到答案，而支持团队却不堪重负。产品手册和知识库文章这类支持文档，通常需要用户在数百页内容中翻找；而支持 agent 往往每天要处理 20–30 条客户查询，才能定位到具体信息。
 
@@ -37,10 +37,10 @@ body_sha: 5a340ac53ef7
 
 工作流包含以下步骤：
 
-- Amazon Bedrock Knowledge Bases 对上传到 Amazon S3 的文档进行分块并生成 embedding，以此来处理它们。此外，Amazon Bedrock 的网页抓取器会访问选定的网站，以提取并摄取其内容。
-- 该 Web 应用以 ECS 应用的形式运行。内部与外部用户通过 [Elastic Load Balancing](https://aws.amazon.com/elasticloadbalancing/)（ELB）使用浏览器访问该应用。用户使用注册在 [Amazon Cognito](https://aws.amazon.com/cognito/) 用户池中的登录凭证登录应用。
-- 当用户提交问题时，应用会调用一个 Lambda 函数，该函数使用 Amazon Bedrock API 从知识库中检索相关信息。它还会根据用户类型（外部或内部）向 Amazon Bedrock 提供相应的数据源 ID，使知识库只检索该用户类型可访问的信息。
-- 随后，Lambda 函数调用 [Amazon Nova Lite](https://aws.amazon.com/ai/generative-ai/nova/) LLM 生成响应。LLM 用知识库中的信息作补充来生成对用户查询的响应，该响应由 Lambda 函数返回并展示给用户。
+1. Amazon Bedrock Knowledge Bases 对上传到 Amazon S3 的文档进行分块并生成 embedding，以此来处理它们。此外，Amazon Bedrock 的网页抓取器会访问选定的网站，以提取并摄取其内容。
+2. 该 Web 应用以 ECS 应用的形式运行。内部与外部用户通过 [Elastic Load Balancing](https://aws.amazon.com/elasticloadbalancing/)（ELB）使用浏览器访问该应用。用户使用注册在 [Amazon Cognito](https://aws.amazon.com/cognito/) 用户池中的登录凭证登录应用。
+3. 当用户提交问题时，应用会调用一个 Lambda 函数，该函数使用 Amazon Bedrock API 从知识库中检索相关信息。它还会根据用户类型（外部或内部）向 Amazon Bedrock 提供相应的数据源 ID，使知识库只检索该用户类型可访问的信息。
+4. 随后，Lambda 函数调用 [Amazon Nova Lite](https://aws.amazon.com/ai/generative-ai/nova/) LLM 生成响应。LLM 用知识库中的信息作补充来生成对用户查询的响应，该响应由 Lambda 函数返回并展示给用户。
 
 在接下来的小节中，我们演示如何抓取并配置外部网站作为知识库，以及如何上传内部文档。
 
@@ -56,42 +56,42 @@ body_sha: 5a340ac53ef7
 
 第一步是构建一个知识库，用于摄取来自某个网站的数据以及来自 S3 桶的运营文档。请完成以下步骤来创建知识库：
 
-- 在 Amazon Bedrock 控制台的导航窗格中，选择 **Builder tools** 下的 **Knowledge Bases**。
-- 在 **Create** 下拉菜单中，选择 **Knowledge Base with vector store**。
+1. 在 Amazon Bedrock 控制台的导航窗格中，选择 **Builder tools** 下的 **Knowledge Bases**。
+2. 在 **Create** 下拉菜单中，选择 **Knowledge Base with vector store**。
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/12/16/image-2-8.png)
 
-- 在 **Knowledge Base name** 中，输入一个名称。
-- 在 **Choose a data source** 中，选择 **Web Crawler**。
-- 选择 **Next**。
+3. 在 **Knowledge Base name** 中，输入一个名称。
+4. 在 **Choose a data source** 中，选择 **Web Crawler**。
+5. 选择 **Next**。
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/12/16/image-3-8.png)
 
-- 在 **Data source name** 中，为你的数据源输入一个名称。
-- 在 **Source URLs** 中，输入要抓取的目标网站 HTML 页面。例如，我们使用 `https://docs.aws.amazon.com/AmazonS3/latest/userguide/GetStartedWithS3.html`。
-- 在 **Website domain range** 中，选择 **Default** 作为抓取范围。如果你想把抓取限制在特定的域或子域，也可以将其配置为仅限主机域或子域。
-- 在 **URL regex filter** 中，你可以配置 URL 模式以包含或排除特定 URL。本示例中我们留空此设置。
+6. 在 **Data source name** 中，为你的数据源输入一个名称。
+7. 在 **Source URLs** 中，输入要抓取的目标网站 HTML 页面。例如，我们使用 `https://docs.aws.amazon.com/AmazonS3/latest/userguide/GetStartedWithS3.html`。
+8. 在 **Website domain range** 中，选择 **Default** 作为抓取范围。如果你想把抓取限制在特定的域或子域，也可以将其配置为仅限主机域或子域。
+9. 在 **URL regex filter** 中，你可以配置 URL 模式以包含或排除特定 URL。本示例中我们留空此设置。
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/12/16/image-4-8.png)
 
-- 在 **Chunking strategy** 中，你可以配置内容解析选项来定制数据分块策略。本示例中我们保留 **Default chunking**。
-- 选择 **Next**。
+10. 在 **Chunking strategy** 中，你可以配置内容解析选项来定制数据分块策略。本示例中我们保留 **Default chunking**。
+11. 选择 **Next**。
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/12/16/image-5-7.png)
 
-- 选择 Amazon Titan Text Embeddings V2 模型，然后选择 **Apply**。
+12. 选择 Amazon Titan Text Embeddings V2 模型，然后选择 **Apply**。
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/12/16/image-6-6.png)
 
-- 在 **Vector store type** 中，选择 **Amazon OpenSearch Serverless**，然后选择 **Next**。
+13. 在 **Vector store type** 中，选择 **Amazon OpenSearch Serverless**，然后选择 **Next**。
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/12/16/image-7-6.png)
 
-- 检查配置，然后选择 **Create Knowledge Base***。 *
+14. 检查配置，然后选择 **Create Knowledge Base***。 *
 
 至此，你已创建了一个知识库，其数据源已配置为你提供的网站链接。
 
-- 在知识库详情页上，选择你新建的数据源并选择 **Sync**，以抓取网站并摄取数据。
+15. 在知识库详情页上，选择你新建的数据源并选择 **Sync**，以抓取网站并摄取数据。
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/12/16/image-8-5.png)
 
@@ -99,16 +99,16 @@ body_sha: 5a340ac53ef7
 
 请完成以下步骤，把你 S3 桶中的文档配置为内部数据源：
 
-- 在知识库详情页的 **Data source** 区域中，选择 **Add**。
+1. 在知识库详情页的 **Data source** 区域中，选择 **Add**。
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/12/16/image-9-5.png)
 
-- 将数据源指定为 Amazon S3。
-- 选择你的 S3 桶。
-- 解析策略保留默认设置。
-- 选择 **Next**。
-- 检查配置，然后选择 **Add data source**。
-- 在知识库详情页的 **Data source** 区域中，选择你新建的数据源并选择 **Sync**，以索引 S3 桶中文档的数据。
+2. 将数据源指定为 Amazon S3。
+3. 选择你的 S3 桶。
+4. 解析策略保留默认设置。
+5. 选择 **Next**。
+6. 检查配置，然后选择 **Add data source**。
+7. 在知识库详情页的 **Data source** 区域中，选择你新建的数据源并选择 **Sync**，以索引 S3 桶中文档的数据。
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/12/16/image-10-7.png)
 
@@ -120,13 +120,13 @@ body_sha: 5a340ac53ef7
 
 请完成以下步骤上传该文档：
 
-- 在 Amazon S3 控制台的导航窗格中，选择 **Buckets**。
-- 选择你创建的桶，然后选择 **Upload** 上传该文档。
+1. 在 Amazon S3 控制台的导航窗格中，选择 **Buckets**。
+2. 选择你创建的桶，然后选择 **Upload** 上传该文档。
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/12/16/image-12-5.png)
 
-- 在 Amazon Bedrock 控制台中，进入你创建的知识库。
-- 选择你创建的内部数据源，然后选择 **Sync**，把上传的文档同步到向量存储。
+3. 在 Amazon Bedrock 控制台中，进入你创建的知识库。
+4. 选择你创建的内部数据源，然后选择 **Sync**，把上传的文档同步到向量存储。
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/12/16/image-13-4.png)
 
@@ -136,12 +136,12 @@ body_sha: 5a340ac53ef7
 
 要使用 AWS CDK 部署方案基础设施，请完成以下步骤：
 
-- 从[代码仓库](https://github.com/aws-samples/sample-aipowered-web-using-amazon-bedrock)下载代码。
-- 进入下载项目内的 iac 目录：
+1. 从[代码仓库](https://github.com/aws-samples/sample-aipowered-web-using-amazon-bedrock)下载代码。
+2. 进入下载项目内的 iac 目录：
 
 `cd ./customer-support-ai/iac`
 
-- 打开 parameters.json 文件，用上一节中记录的值更新知识库 ID 和数据源 ID：
+3. 打开 parameters.json 文件，用上一节中记录的值更新知识库 ID 和数据源 ID：
 
 ```
 "external_source_id": "Set this to value from Amazon Bedrock Knowledge Base datasource",
@@ -149,7 +149,7 @@ body_sha: 5a340ac53ef7
 "knowledge_base_id": "Set this to value from Amazon Bedrock Knowledge Base",
 ```
 
-- 按照 customer-support-ai/README.md 文件中定义的部署说明，搭建方案基础设施。
+4. 按照 customer-support-ai/README.md 文件中定义的部署说明，搭建方案基础设施。
 
 部署完成后，你可以在脚本执行输出中找到 [Application Load Balancer](https://aws.amazon.com/elasticloadbalancing/application-load-balancer/)（ALB）的 URL 以及演示用户的信息。
 
@@ -187,14 +187,16 @@ body_sha: 5a340ac53ef7
 
 如果你决定停止使用该方案，请完成以下步骤以移除其相关资源：
 
-- 进入项目代码内的 iac 目录，并在终端中运行以下命令：要运行清理脚本，请使用以下命令：`cd iac ./cleanup.sh` 如需手动执行此操作，请使用以下命令：`cd iac cdk destroy --all`
-- 在 Amazon Bedrock 控制台的导航窗格中，选择 **Builder tools** 下的 **Knowledge Bases**。
-- 选择你创建的知识库，然后选择 **Delete**。
-- 输入 delete 并选择 **Delete** 以确认。
+1. 进入项目代码内的 iac 目录，并在终端中运行以下命令：
+    - 要运行清理脚本，请使用以下命令：`cd iac ./cleanup.sh`
+    - 如需手动执行此操作，请使用以下命令：`cd iac cdk destroy --all`
+2. 在 Amazon Bedrock 控制台的导航窗格中，选择 **Builder tools** 下的 **Knowledge Bases**。
+3. 选择你创建的知识库，然后选择 **Delete**。
+4. 输入 delete 并选择 **Delete** 以确认。
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/12/16/image-21-6.png)
-- 在 OpenSearch Service 控制台的导航窗格中，选择 **Serverless** 下的 **Collections **。
-- 选择在基础设施预置期间创建的集合，然后选择 **Delete**。
-- 输入 confirm 并选择 **Delete** 以确认。
+5. 在 OpenSearch Service 控制台的导航窗格中，选择 **Serverless** 下的 **Collections **。
+6. 选择在基础设施预置期间创建的集合，然后选择 **Delete**。
+7. 输入 confirm 并选择 **Delete** 以确认。
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/12/16/image-22-4.png)
 
 ## 结论

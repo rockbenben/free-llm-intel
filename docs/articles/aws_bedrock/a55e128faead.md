@@ -1,15 +1,15 @@
 ---
 vendor: aws_bedrock
-title: Automate IT operations with Amazon Bedrock Agents
+title: 使用 Amazon Bedrock Agents 自动化 IT 运维
 original_title: Automate IT operations with Amazon Bedrock Agents
 url: https://aws.amazon.com/blogs/machine-learning/automate-it-operations-with-amazon-bedrock-agents
 date: 2025-03-21
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: caf94d7874f2
+body_sha: ce7ed18e8817
 ---
 
 # 使用 Amazon Bedrock Agents 自动化 IT 运维
@@ -49,13 +49,13 @@ Amazon Bedrock Knowledge Bases 创建一个 [Amazon OpenSearch Serverless](https
 
 该解决方案的工作流包含以下步骤：
 
-- 以各种格式（例如 Word 文档、PDF 或文本文件）存在的现有 runbook 被上传到 [Amazon Simple Storage Service](https://aws.amazon.com/s3)（Amazon S3）。
-- Amazon Bedrock Knowledge Bases 使用选定的嵌入模型把这些文档转换为向量嵌入，该模型在 knowledge base 设置过程中配置。
-- 这些向量嵌入存储在 OpenSearch Serverless 中以实现高效检索，这一点同样在 knowledge base 设置期间配置。
-- 随后设置 agent 和 action group，为其配置处理不同场景所需的 API 和 prompt。
-- OpenAPI 规范定义需要调用哪些 API，以及它们的输入参数和预期输出，使 Amazon Bedrock Agents 能够做出有依据的决策。
-- 收到用户 prompt 后，Amazon Bedrock Agents 使用 RAG、action group 和 OpenAPI 规范来确定恰当的 API 调用。若需要更多细节，agent 会向用户询问补充信息。
-- Amazon Bedrock Agents 可以按需迭代并调用多个函数，直到任务成功完成。
+1. 以各种格式（例如 Word 文档、PDF 或文本文件）存在的现有 runbook 被上传到 [Amazon Simple Storage Service](https://aws.amazon.com/s3)（Amazon S3）。
+2. Amazon Bedrock Knowledge Bases 使用选定的嵌入模型把这些文档转换为向量嵌入，该模型在 knowledge base 设置过程中配置。
+3. 这些向量嵌入存储在 OpenSearch Serverless 中以实现高效检索，这一点同样在 knowledge base 设置期间配置。
+4. 随后设置 agent 和 action group，为其配置处理不同场景所需的 API 和 prompt。
+5. OpenAPI 规范定义需要调用哪些 API，以及它们的输入参数和预期输出，使 Amazon Bedrock Agents 能够做出有依据的决策。
+6. 收到用户 prompt 后，Amazon Bedrock Agents 使用 RAG、action group 和 OpenAPI 规范来确定恰当的 API 调用。若需要更多细节，agent 会向用户询问补充信息。
+7. Amazon Bedrock Agents 可以按需迭代并调用多个函数，直到任务成功完成。
 
 ## 先决条件
 
@@ -76,7 +76,7 @@ Amazon Bedrock Knowledge Bases 创建一个 [Amazon OpenSearch Serverless](https
 
 该 pipeline 包含以下关键任务：
 
-- **把文档摄取到 S3 桶 **——第一步把现有 runbook 摄取到 S3 桶，借助 OpenSearch Serverless 创建可搜索的索引。
+- **把文档摄取到 S3 桶**——第一步把现有 runbook 摄取到 S3 桶，借助 OpenSearch Serverless 创建可搜索的索引。
 - **使用 CloudWatch 监控基础设施健康状况**——使用一个 Amazon Bedrock action group 调用 Lambda 函数，从某个 AWS 账户获取 EC2 实例的 CloudWatch 指标和告警。这些具体的检查随后被用作 Anthropic’s Claude 3 Haiku 模型的输入，以形成该账户的健康状况概览。
 
 ## 配置 Amazon Bedrock Agents
@@ -128,4 +128,4 @@ Amazon Bedrock agent 使 Anthropic’s Claude 3 Haiku 能够使用工具，克�
 
 **![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/03/19/Upen.jpeg)****Upendra V** 是 Amazon Web Services 的高级解决方案架构师，专长于生成式 AI 和云解决方案。他帮助企业客户设计并部署可用于生产的生成式 AI 工作负载、实施 large language model（LLM）和 Agentic AI 系统，并优化云部署。凭借在云采用和机器学习方面的专长，他帮助组织高效构建并扩展 AI 驱动的应用。
 
-**![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/03/19/DD-Pic-1-1.jpg)**Deepak Dixit ****是 Amazon Web Services 的解决方案架构师，专长于生成式 AI 和云解决方案。他帮助企业对可扩展的 AI/ML 工作负载进行架构设计、实施 large language model（LLM），并优化云原生应用。
+**![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/03/19/DD-Pic-1-1.jpg)**Deepak Dixit****是 Amazon Web Services 的解决方案架构师，专长于生成式 AI 和云解决方案。他帮助企业对可扩展的 AI/ML 工作负载进行架构设计、实施 large language model（LLM），并优化云原生应用。

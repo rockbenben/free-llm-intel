@@ -1,15 +1,15 @@
 ---
 vendor: aws_bedrock
-title: Introducing agent quality optimization in AgentCore, now in preview
+title: 在 AgentCore 中引入 agent 质量优化，现已进入预览
 original_title: Introducing agent quality optimization in AgentCore, now in preview
 url: https://aws.amazon.com/blogs/machine-learning/introducing-agent-quality-optimization-in-agentcore-now-in-preview
 date: 2026-05-04
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: d81d09bb327d
+body_sha: cffb7401a18d
 ---
 
 # 在 AgentCore 中引入 agent 质量优化，现已进入预览
@@ -57,3 +57,7 @@ AgentCore 中的端到端可追溯性把每次模型调用、工具调用和推�
 通过 AgentCore Console 或 CLI 开始使用。阅读[文档](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/optimization.html)，并按照[这里的](https://github.com/awslabs/agentcore-samples/tree/main/01-tutorials/12-AgentCore-optimization)分步教程操作。
 
 ## 关于作者
+
+- Amandeep Khurana
+- Nikhil Kandoi
+- Bharathi Srinivasan

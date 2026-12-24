@@ -5,16 +5,18 @@ original_title: Make your ZeroGPU Spaces go brrr with ahead-of-time compilation
 url: https://huggingface.co/blog/zerogpu-aoti
 date: 2025-09-02
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: ok
-body_sha: 43b2bc1334e7
+body_sha: 79f926c1cb50
 ---
 
 # 用提前编译让您的 ZeroGPU Spaces 更加快速
 
-ZeroGPU 让每个人都能在 Hugging Face Spaces 上拉起强劲的 **Nvidia H200** 硬件，而不必为闲时流量占住一块 GPU。它高效、灵活，是做 demo 的理想选择——但它并不总能用尽 GPU 和 CUDA 技术栈能提供的一切。生成图像或视频可能耗时可观。在这种情况下，从 H200 硬件上榨出更多性能确实重要。
+> **发布者更新：** 2026 年 5 月，ZeroGPU 在本文发布后由 Nvidia H200 切换至 Nvidia RTX Pro 6000 Blackwell GPU。提前编译方法仍适用，但下文 H200 的 MIG 规格和每日配额已过时，[FlashAttention-3](https://huggingface.co/blog/zerogpu-aoti#flashattention-3)也不能在新 GPU 上运行。当前硬件、规格和配额见 [ZeroGPU 官方文档](https://huggingface.co/docs/hub/spaces-zerogpu)。
+
+本文原始实验时，ZeroGPU 在 Hugging Face Spaces 中使用 **Nvidia H200** 硬件，而不必为闲时流量占住一块 GPU。它高效、灵活，是做 demo 的理想选择——但它并不总能用尽 GPU 和 CUDA 技术栈能提供的一切。生成图像或视频可能耗时可观。在这种情况下，从 H200 硬件上榨出更多性能确实重要。
 
 这就是 PyTorch 提前编译（ahead-of-time，AoT）登场的地方。与其在运行时现编模型（这和 ZeroGPU 的短生命周期进程合不来），AoT 让你优化一次、随时秒加载。
 
@@ -22,14 +24,20 @@ ZeroGPU 让每个人都能在 Hugging Face Spaces 上拉起强劲的 **Nvidia H2
 
 本文展示如何在 ZeroGPU Spaces 中接入 Ahead-of-Time（AoT）编译。我们会探索 FP8 量化、动态形状等高级技巧，并分享可以直接上手的可运行 demo。等不及的话，欢迎去 [zerogpu-aoti](https://huggingface.co/zerogpu-aoti) 组织看看由 ZeroGPU 驱动的 demo。
 
-> Pro 用户以及 Team / Enterprise 组织成员可以创建 ZeroGPU Space，而任何人都可以自由使用（Pro、Team 和 Enterprise 用户的 ZeroGPU 配额是 8 倍）
+> 原文发布时，[Pro](https://huggingface.co/pro) 及 [Team / Enterprise](https://huggingface.co/enterprise) 用户可创建 ZeroGPU Spaces。现行官方文档也允许符合条件的免费个人账户（邮箱已验证、注册超过 30 天、账户状态良好）免费托管最多两个 ZeroGPU Spaces；配额与资格以上方现行文档为准。
 
 ## 目录
 
 - [什么是 ZeroGPU](https://huggingface.co/blog/zerogpu-aoti#what-is-zerogpu)
 - [PyTorch 编译](https://huggingface.co/blog/zerogpu-aoti#pytorch-compilation)
 - [ZeroGPU 上的提前编译](https://huggingface.co/blog/zerogpu-aoti#ahead-of-time-compilation-on-zerogpu)
-- [坑](https://huggingface.co/blog/zerogpu-aoti#gotchas) [量化](https://huggingface.co/blog/zerogpu-aoti#quantization) [动态形状](https://huggingface.co/blog/zerogpu-aoti#dynamic-shapes) [多份编译 / 共享权重](https://huggingface.co/blog/zerogpu-aoti#multi-compile--shared-weights) [FlashAttention-3](https://huggingface.co/blog/zerogpu-aoti#flashattention-3) [区域编译](https://huggingface.co/blog/zerogpu-aoti#regional-compilation) [使用 Hub 上的已编译图](https://huggingface.co/blog/zerogpu-aoti#use-a-compiled-graph-from-the-hub)
+- [注意事项](https://huggingface.co/blog/zerogpu-aoti#gotchas)
+    - [量化](https://huggingface.co/blog/zerogpu-aoti#quantization)
+    - [动态形状](https://huggingface.co/blog/zerogpu-aoti#dynamic-shapes)
+    - [多份编译 / 共享权重](https://huggingface.co/blog/zerogpu-aoti#multi-compile--shared-weights)
+    - [FlashAttention-3](https://huggingface.co/blog/zerogpu-aoti#flashattention-3)
+    - [区域编译](https://huggingface.co/blog/zerogpu-aoti#regional-compilation)
+    - [使用 Hub 上的已编译图](https://huggingface.co/blog/zerogpu-aoti#use-a-compiled-graph-from-the-hub)
 - [AoT 编译的 ZeroGPU Spaces demo](https://huggingface.co/blog/zerogpu-aoti#aot-compiled-zerogpu-spaces-demos)
 - [结论](https://huggingface.co/blog/zerogpu-aoti#conclusion)
 - [资源](https://huggingface.co/blog/zerogpu-aoti#resources)
@@ -92,7 +100,7 @@ ZeroGPU 对 GPU 初始化采用 just-in-time（即时）方案。它不设置主
 - 让被装饰的函数在调用时于 fork 中运行
 - （还会调用一个内部 API 让正确的设备对 fork 可见，但这超出本文范围）
 
-> ZeroGPU 目前分配的是 H200 的 MIG 切片（3g.71gb profile）。更多 MIG 规格，包括整片（7g.141gb profile），将于 2025 年底推出。
+> 发布时 ZeroGPU 分配的是 H200 的 [MIG 切片](https://docs.nvidia.com/datacenter/tesla/mig-user-guide/#h200-mig-profiles)（3g.71gb）。更多规格（包括 7g.141gb）原计划于 2025 年底推出；这些是旧硬件的历史规格。
 
 ## PyTorch 编译
 
@@ -231,13 +239,13 @@ Et voilà! 它会负责用编译后的模型打补丁 `pipe.transformer.forward`
 
 想更多了解 AoT 编译，可以读 PyTorch 的 [AOTInductor 教程](https://docs.pytorch.org/tutorials/recipes/torch_export_aoti_python.html)
 
-## 坑
+## 注意事项
 
 展示完在 ZeroGPU 约束下能实现的速度提升后，我们聊聊这套配置中遇到的一些坑。
 
 ### 量化
 
-AoT 可以与量化结合，带来更大的加速。对图像和视频生成，FP8 训练后动态量化方案能在速度和质量之间给出不错的权衡。不过 FP8 需要至少 9.0 的 CUDA compute capability。好在 ZeroGPU 基于 H200，我们正好能享用 FP8 量化方案。
+AoT 可以与量化结合，带来更大的加速。对图像和视频生成，FP8 训练后动态量化方案能在速度和质量之间给出不错的权衡。文中的 FP8 方案在 H200（计算能力 9.0）上测试；适用性取决于硬件和内核支持。原实验的 ZeroGPU 硬件可使用该量化方案。
 
 要在我们的 AoT 编译工作流中启用 FP8 量化，可以用 [`torchao`](https://github.com/pytorch/ao) 提供的 API，像这样：
 
@@ -291,7 +299,7 @@ dynamic_shapes = tree_map(lambda v: None, call.kwargs)
 dynamic_shapes |= transformer_dynamic_shapes
 ```
 
-现在执行导出步骤时，只需把 `transformer_dynamic_shapes` 传给 `torch.export.export`：
+现在执行导出步骤时，把完整的 `dynamic_shapes` 映射传给 `torch.export.export`：
 
 ```
 exported_transformer = torch.export.export(
@@ -302,7 +310,7 @@ exported_transformer = torch.export.export(
 )
 ```
 
-> 看看这个 Space，它在导出步骤同时使用了量化和动态形状。
+> [该 Space](https://huggingface.co/spaces/zerogpu-aoti/FLUX.1-Kontext-Dev-fp8-dynamic)展示了导出时同时使用量化与动态形状。
 
 ### 多份编译 / 共享权重
 
@@ -313,6 +321,8 @@ exported_transformer = torch.export.export(
 这是该方案的最小示例：[zerogpu-aoti-multi.py](https://gist.github.com/cbensimon/8dc0ffcd7ee024d91333f6df01907916)。完整可运行的实现见 [Wan 2.2 Space](https://huggingface.co/spaces/zerogpu-aoti/wan2-2-fp8da-aoti-faster/blob/main/optimization.py)。
 
 ### FlashAttention-3
+
+> 本节仅适用于发布时使用的 H200 GPU。FA3 内核不适用于现行 RTX Pro 6000 Blackwell GPU，可改用 PyTorch 原生 SDPA 或 FlashAttention-2。
 
 ZeroGPU 硬件和 CUDA 驱动与 Flash-Attention 3（FA3）完全兼容，因此可以在 ZeroGPU Space 里用它进一步提速。FA3 兼容提前编译，对我们来说堪称完美。
 
@@ -379,7 +389,7 @@ Hugging Face Spaces 里的 ZeroGPU 是一项为 AI 构建者提供强劲算力�
 - 访问我们在 Hub 上的 [ZeroGPU-AOTI org](https://huggingface.co/zerogpu-aoti)，查看运用本文技术的 demo 合集。
 - 浏览 `spaces.aoti_*` API 的[源码](https://pypi-browser.org/package/spaces/spaces-0.40.1-py3-none-any.whl/spaces/zero/torch/aoti.py)，了解接口细节
 - 看看 hub 上的 [Kernels Community org](https://huggingface.co/kernels-community)
-- 从[这里](https://huggingface.co/blog/pytorch.org/tutorials/recipes/regional_compilation.html)了解更多区域编译
-- 升级到 Hugging Face [Pro](https://huggingface.co/pro)，创建你自己的 ZeroGPU Space（每天可得 25 分钟 H200 使用）
+- 从[这里](https://docs.pytorch.org/tutorials/recipes/regional_compilation.html)了解更多区域编译
+- 升级到 Hugging Face [Pro](https://huggingface.co/pro)，创建你自己的 ZeroGPU Space（原文发布时的每日 25 分钟 H200 配额已经不适用）
 
 *致谢：感谢 ChunTe Lee 为本文制作了出色的缩略图。感谢 Pedro 和 Vaibhav 对文章的反馈。感谢 PyTorch 团队的 Angela Yi 在 AOT 上给予我们的指导。*

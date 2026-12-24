@@ -1,15 +1,15 @@
 ---
 vendor: aws_bedrock
-title: Amazon Bedrock AgentCore harness is now generally available: Go from idea to production-grade agent in minutes
+title: Amazon Bedrock AgentCore harness 正式可用：从想法到生产级 agent 只需几分钟
 original_title: Amazon Bedrock AgentCore harness is now generally available: Go from idea to production-grade agent in minutes
 url: https://aws.amazon.com/blogs/machine-learning/amazon-bedrock-agentcore-harness-is-now-generally-available-go-from-idea-to-production-grade-agent-in-minutes
 date: 2026-06-18
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: b60b0150732c
+body_sha: dc190b9bfdc9
 ---
 
 # Amazon Bedrock AgentCore harness 正式可用：从想法到生产级 agent 只需几分钟
@@ -42,16 +42,16 @@ harness 就是 agent 在生产环境运行所需的一切，被封装在两次 A
 
 不同的任务需要不同的模型。客户告诉我们，他们希望用一个模型做规划、用另一个模型做执行，为了做性价比测试而替换供应商，或者从一个刚出了回归问题的模型上迁走，而这一切都不能丢掉对话。在 `CreateHarness` 上选择一个默认模型，然后在你需要时于任何一次 `InvokeHarness` 调用上覆盖它。其余每一次调用都保持这个默认值。为你想要的供应商设置 `model` 上对应的字段：
 
-- `bedrock`：用于在 Amazon Bedrock 上提供的任何模型，包括 Anthropic Claude、Amazon Nova、Meta Llama、DeepSeek、Qwen、Kimi、MiniMax、Cohere、Mistral，以及最近上线的 [Amazon Bedrock 上的 OpenAI GPT-5.5 与 GPT-5.4](https://aws.amazon.com/blogs/aws/get-started-with-openai-gpt-5-5-gpt-5-4-models-and-codex-on-amazon-bedrock/)
-- `openAi`：直接访问 OpenAI 的 API（api.openai.com）
-- `gemini`：用于 Google Gemini
-- `liteLlm`：用于 [LiteLLM](https://docs.litellm.ai) 支持的任何第三方供应商，包括 Anthropic 直连、Cohere、Mistral、Vertex、Azure OpenAI 等
+1. `bedrock`：用于在 Amazon Bedrock 上提供的任何模型，包括 Anthropic Claude、Amazon Nova、Meta Llama、DeepSeek、Qwen、Kimi、MiniMax、Cohere、Mistral，以及最近上线的 [Amazon Bedrock 上的 OpenAI GPT-5.5 与 GPT-5.4](https://aws.amazon.com/blogs/aws/get-started-with-openai-gpt-5-5-gpt-5-4-models-and-codex-on-amazon-bedrock/)
+2. `openAi`：直接访问 OpenAI 的 API（api.openai.com）
+3. `gemini`：用于 Google Gemini
+4. `liteLlm`：用于 [LiteLLM](https://docs.litellm.ai) 支持的任何第三方供应商，包括 Anthropic 直连、Cohere、Mistral、Vertex、Azure OpenAI 等
 
 而客户说最重要的一点是：**可以在任何时候切换供应商，甚至在会话中途，并且保持上下文。**例如，你可以用 Claude Opus 做规划，切到 GPT-5.5 写代码，再切到 Gemini 做总结。对话继续进行。harness 无缝地处理这次切换。
 
 ![](https://d2908q01vomqb2.cloudfront.net/artifacts/DBSBlogs/Invoke+Harness.gif)
 
-如果你使用 API key 访问任何底层模型供应商，它们会被安全地存放在 **AgentCore Identity 的 token vault** 中。agent 永远看不到原始凭证。
+如果你使用 API key 访问任何底层模型供应商，它们会被安全地存放在 **AgentCore identity 的 token vault** 中。agent 永远看不到原始凭证。
 
 ## 工具即配置：无需编写胶水代码即可让你的 agent 连接世界
 
@@ -59,7 +59,7 @@ harness 就是 agent 在生产环境运行所需的一切，被封装在两次 A
 
 `CreateHarness` 上的 `tools` 是一个列表。每个条目有一个 type 和一个 config 块，harness 会把它们接进来：
 
-- `agentcore_gateway`：你可以按 ARN 引用一个 [AgentCore Gateway](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html)。网关暴露的每个 target（OpenAPI、Smithy、Lambda、MCP）都会以一个工具的形式出现，IAM/JWT 认证、按工具授权以及出站凭证代理都由它替你处理。
+- `agentcore_gateway`：你可以按 ARN 引用一个 [AgentCore gateway](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html)。网关暴露的每个 target（OpenAPI、Smithy、Lambda、MCP）都会以一个工具的形式出现，IAM/JWT 认证、按工具授权以及出站凭证代理都由它替你处理。
 - `remote_mcp`：你可以按 URL 直接连接任何 MCP 服务器。当服务器本身已经做好安全防护、你不需要在它前面加一层 Gateway 的治理时，这很合适。
 - `agentcore_browser`：用一行引用即可获得一个完整的浏览器沙箱。点击、输入、导航、截图。
 - `agentcore_code_interpreter`：沙箱化的 Python 与 Node 执行，同样是单行模式。
@@ -116,10 +116,10 @@ harness 就是 agent 在生产环境运行所需的一切，被封装在两次 A
 
 在 GA 版本中，[HarnessSkill](https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_HarnessSkill.html) 是一个包含四种来源的 union，因此你可以以声明式的方式挂载 skills，而不必把它们烤进容器里，或者 shell 进去：
 
-- `awsSkills` – 开启 AWS 精选的 skill 包。
-- `git` – 通过 HTTPS 克隆一个公共或私有仓库，并固定在某个提交或分支上。
-- `s3` – 从你自己的 Amazon Simple Storage Service（Amazon S3）存储桶中拉取 skill 包。
-- `path` – 引用你自带容器中已经存在的某个路径。
+1. `awsSkills` – 开启 AWS 精选的 skill 包。
+2. `git` – 通过 HTTPS 克隆一个公共或私有仓库，并固定在某个提交或分支上。
+3. `s3` – 从你自己的 Amazon Simple Storage Service（Amazon S3）存储桶中拉取 skill 包。
+4. `path` – 引用你自带容器中已经存在的某个路径。
 
 ```
 "skills": [ 
@@ -178,8 +178,8 @@ aws bedrock-agentcore-control create-harness \
 
 一旦 agent 进入生产，问题就从“它能用吗？”变成了“它在变好吗？”客户希望有一种方法能在真实流量上给 agent 的实际表现打分、获得该改什么的建议，并在铺开之前验证这些改动。GA 带来两个组件来闭合这个回路：
 
-- **[AgentCore Evaluations](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html)** 用内置的以大语言模型（LLM）作为裁判的评估器（有用性、忠实性、安全性），或者用你自己编写的自定义评估器给 harness trace 打分。你可以在线运行（每个会话发生时即打分）、针对单条 trace 按需运行、对历史 trace 批量运行、针对固定测试数据集运行，或者以合成用户模拟的形式运行，在上线前做压力测试。
-- **[AgentCore optimization](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/optimization.html)** 会读取这些评估器分数并生成 **prompt 与工具描述的改进建议**，然后通过 AgentCore Gateway 在实时流量中于两个变体之间分流来验证它们，并对每个会话做在线评估打分、报告统计显著性。变体可以是同一 runtime 上一个可选的**配置包**的不同版本，也可以是指向不同端点的不同版本，因此你只需指向另一个端点，就能 A/B 测试 prompt 与工具描述的改动，而不必重新部署代码。
+1. **[AgentCore evaluation](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html)** 用内置的以大语言模型（LLM）作为裁判的评估器（有用性、忠实性、安全性），或者用你自己编写的自定义评估器给 harness trace 打分。你可以在线运行（每个会话发生时即打分）、针对单条 trace 按需运行、对历史 trace 批量运行、针对固定测试数据集运行，或者以合成用户模拟的形式运行，在上线前做压力测试。
+2. **[AgentCore optimization](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/optimization.html)** 会读取这些评估器分数并生成 **prompt 与工具描述的改进建议**，然后通过 AgentCore gateway 在实时流量中于两个变体之间分流来验证它们，并对每个会话做在线评估打分、报告统计显著性。变体可以是同一 runtime 上一个可选的**配置包**的不同版本，也可以是指向不同端点的不同版本，因此你只需指向另一个端点，就能 A/B 测试 prompt 与工具描述的改动，而不必重新部署代码。
 
 运行你的 harness，捕获 trace，拿到分数，拿到建议，把推荐的配置与当前配置做 A/B 测试，然后发布胜出的那个。
 
@@ -220,7 +220,7 @@ Strands 是第一个导出目标；Claude Agent SDK 即将支持，因此偏好�
 
 **Step Functions 集成。**一次 harness 调用现在在 [AWS Step Functions](https://docs.aws.amazon.com/step-functions/latest/dg/connect-bedrockagentcore.html) 中是一个一等公民状态。在 Workflow Studio 中搜索 **AgentCore InvokeHarness** 并把它拖进你的工作流。使用 **Quick Create Harness** 在 Step Functions 内部脚手架式地新建一个 harness 与执行角色，或者指向一个已有的 harness 并按调用覆盖。InvokeHarness 的语义保持一致：默认值在 harness 上，覆盖值在 Task 状态上。
 
-**AgentCore 上的 Web Search。**新增的 [Web Search on AgentCore](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-target-connector-web-search-tool.html)（同样在纽约峰会上发布）可通过 AgentCore Gateway 提供给 harness agent：把 Web Search 暴露为一个 Gateway target，从 harness 引用该 Gateway，agent 就具备了搜索能力。一个一方的 `agentcore_web_search` 工具类型即将推出，与 `agentcore_browser` 和 `agentcore_code_interpreter` 的单行模式一致。
+**AgentCore 上的 Web Search。**新增的 [Web Search on AgentCore](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-target-connector-web-search-tool.html)（同样在纽约峰会上发布）可通过 AgentCore gateway 提供给 harness agent：把 Web Search 暴露为一个 Gateway target，从 harness 引用该 Gateway，agent 就具备了搜索能力。一个一方的 `agentcore_web_search` 工具类型即将推出，与 `agentcore_browser` 和 `agentcore_code_interpreter` 的单行模式一致。
 
 ## 用这一切你能做什么
 
@@ -228,8 +228,8 @@ harness 能支持数不清的用例，跨越各行各业与各种 agent 类型�
 
 **一个研究与写作 agent。**该 agent 可以搜索网页、浏览来源、起草文档，并把一个真实的 xlsx 或 pptx 文件交还给你，memory 会跨会话延续，这样下一个问题不必重放所有内容。把它立起来的最低要求是一次 `CreateHarness` 调用：
 
-- `tools`：`agentcore_browser`，外加一个暴露 Web Search on AgentCore 的 Gateway target。
-- `skills`：一个指向 `anthropics/skills` 的 `git` 来源，用于 document-skills 包。
+1. `tools`：`agentcore_browser`，外加一个暴露 Web Search on AgentCore 的 Gateway target。
+2. `skills`：一个指向 `anthropics/skills` 的 `git` 来源，用于 document-skills 包。
 
 Memory 默认开启，因此你无需显式配置它。就这样。
 
@@ -242,8 +242,8 @@ Memory 默认开启，因此你无需显式配置它。就这样。
 
 **一个编码 agent。**该 agent 可以读取你的代码库、规划一项改动、把它写出来、运行测试，并开一个 pull request（PR），同时具备在会话中途为设计与实现切换到另一个模型而不丢失上下文的能力。把它立起来的最低要求是两步：
 
-- 把一个包含你仓库与工具链的自定义容器推送到 Amazon ECR。
-- 调用 `CreateHarness`，用 `environmentArtifact` 指向那个镜像，并加一个接好 GitHub（或你内部的 GitLab / Bitbucket 等价物）的 Gateway target，让 agent 能与分支、PR 和评审交互。
+1. 把一个包含你仓库与工具链的自定义容器推送到 Amazon ECR。
+2. 调用 `CreateHarness`，用 `environmentArtifact` 指向那个镜像，并加一个接好 GitHub（或你内部的 GitLab / Bitbucket 等价物）的 Gateway target，让 agent 能与分支、PR 和评审交互。
 
 对于 clone、commit、push、open a PR 这类确定性的 git 操作（不必付钱让模型去思考它们），直接调用 `InvokeAgentRuntimeCommand`。
 
@@ -270,7 +270,7 @@ Memory 默认开启，因此你无需显式配置它。就这样。
 
 **Dr. Lukas Schack，TUI GROUP 首席机器学习工程师**告诉我们：*“Amazon Bedrock AgentCore 已经成为 TUI 的核心构建块：我们用 Runtime 跨框架托管 agent，用 Memory 在它们之间共享上下文，既在生产环境，也在有 500 多名员工参与的研讨会上，有时有超过 130 人同时构建。有了 AgentCore harness，过去从想法到可用产品需要数周，现在只需几分钟，面向客户的用例是下一步。”*
 
-**Rodrigo Moreira，VTEX 工程副总裁**说：*“我们正在构建将彻底改变电子商务的 AI agent。**以前，给每个新 agent 做原型都需要数天的编排代码与基础设施搭建，才能验证一个想法。AgentCore harness 改变了这一点：替换模型、添加工具、更换 skill，或者改进 agent 的指令，现在都是一次配置变更，而不是一次重建。**我们现在可以在几分钟内而不是几天内验证 agent 的想法，并且期待用这些新能力进一步加速 agent 开发。”*
+**Rodrigo Moreira，VTEX 工程副总裁**说：*“我们正在构建将彻底改变电子商务的 AI agent。* *以前，给每个新 agent 做原型都需要数天的编排代码与基础设施搭建，才能验证一个想法。AgentCore harness 改变了这一点：替换模型、添加工具、更换 skill，或者改进 agent 的指令，现在都是一次配置变更，而不是一次重建。我们现在可以在几分钟内而不是几天内验证 agent 的想法，并且期待用这些新能力进一步加速 agent 开发。”*
 
 **Kazumi Matsuda，FUJISOFT AI 推进部高级经理**指出：*“在 FUJISOFT，我们正在构建 AI agent，以加速各团队的软件开发与运维。我们的框架 Character Capsule 把 agent 角色、skills 与执行流程打包成可复用的胶囊，可扩展到 AgentCore 上的多 agent 编排。借助 AgentCore harness，我们能在几分钟内部署新 agent，并为每次改动做版本管理。进入生产后，Evaluations 用执行日志给我们的 agent 表现打分，AgentCore 的优化能力会基于这些分数生成 prompt 与工具建议。我们在铺开之前会在实时流量上对这些建议做 A/B 测试，因此改进是连续的，而不是靠猜。这些能力合在一起，让我们能快速立起新 agent，并有信心持续改进它们，在质量回归到达生产之前就抓住它，只铺开我们已经在多 agent 模式中验证过的改动。”*
 
@@ -321,6 +321,22 @@ for event in response["stream"]:
 
 - [开始使用](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-get-started.html)
 - [GitHub 示例](https://github.com/awslabs/agentcore-samples/tree/main/01-features/01-harness)
-- 文档  [AgentCore harness 概览](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness.html) [模型与指令](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-models.html) [Skills](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-skills.html) [Memory](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-memory.html) [环境与文件系统](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-environment.html) [可观测性与成本控制](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-operations.html) [版本管理与端点](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-versioning.html) [导出为代码](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-export.html) [安全与访问控制](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-security.html) [Harness 与 Runtime 的对比](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-vs-runtime.html) [CreateHarness API](https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_CreateHarness.html) – [InvokeHarness API](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_InvokeHarness.html)
+- 文档
+    - [AgentCore harness 概览](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness.html)
+    - [模型与指令](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-models.html)
+    - [Skills](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-skills.html)
+    - [Memory](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-memory.html)
+    - [环境与文件系统](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-environment.html)
+    - [可观测性与成本控制](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-operations.html)
+    - [版本管理与端点](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-versioning.html)
+    - [导出为代码](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-export.html)
+    - [安全与访问控制](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-security.html)
+    - [Harness 与 Runtime 的对比](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-vs-runtime.html)
+    - [CreateHarness API](https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_CreateHarness.html) – [InvokeHarness API](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_InvokeHarness.html)
 
 ## 关于作者
+
+- Kosti Vasilakakis
+- Alexander Richey
+- Vivek Dalal
+- Evandro Franco

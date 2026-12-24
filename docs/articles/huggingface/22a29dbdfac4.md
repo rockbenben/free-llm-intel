@@ -5,16 +5,14 @@ original_title: Patch Time Series Transformer in Hugging Face
 url: https://huggingface.co/blog/patchtst
 date: 2024-02-01
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: ok
-body_sha: 2f4d68088a1d
+body_sha: 4eeb10401144
 ---
 
-# Hugging Face 中的 Patch Time Series Transformer——入门
-
-Nam Nguyen（namctin）、Wesley M. Gifford（wmgifford）、Arindam Jati（ajati）、Vijay Ekambaram（vijaye12）、Kashif Rasul（kashif）
+[在 Colab 打开笔记本](https://colab.research.google.com/github/huggingface/notebooks/blob/main/examples/patch_tst.ipynb)
 
 在这篇博客里，我们给出如何上手 PatchTST 的示例。我们先在 Electricity 数据上演示 `PatchTST` 的预测能力。然后我们用先前训练好的模型，通过它在 electrical transformer (ETTh1) 数据集上做零样本预测，来演示 `PatchTST` 的迁移学习能力。零样本预测性能表示模型在 `target` 域上的 `test` 性能，而在目标域上不做任何训练。随后，我们会在目标数据的 `train` 部分对预训练模型做线性探测（linear probing）以及（之后的）微调，并在目标数据的 `test` 部分上验证预测性能。
 
@@ -37,17 +35,30 @@ patch 设计天然带来三方面好处：
 
 此外，PatchTST 采用模块化设计，无缝支持掩码时间序列预训练以及直接的时间序列预测。
 
-| [![PatchTST model schematics](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/patchtst/patchtst-arch.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/patchtst/patchtst-arch.png) |
-| --- |
-| (a) PatchTST 模型概览：一批 M 条长度为 L 的时间序列各自独立处理（通过 reshape 到 batch 维度）经由 Transformer 主干，再把得到的 batch reshape 回 M 条长度为 T 的预测序列。每条*单变量*序列既可以用有监督方式处理 (b)，其中 patch 化的向量集用于输出完整预测长度；也可以用自监督方式 (c)，预测被掩码的 patch。 |
+[![PatchTST 架构图](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/patchtst/patchtst-arch.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/patchtst/patchtst-arch.png)
+
+(a) 将一批 $M$ 条长度为 $L$ 的时间序列重塑到批次维度，每条独立经过 Transformer 主干，再还原为 $M$ 条长度为 $T$ 的预测序列。(b) 有监督学习直接预测完整时间范围；(c) 自监督学习预测被掩码的片段。
 
 ## 安装
 
 本 demo 需要 Hugging Face [`Transformers`](https://github.com/huggingface/transformers) 作为模型，以及 IBM `tsfm` 包用于辅助数据预处理。我们可以克隆 `tsfm` 仓库并按以下步骤同时安装两者。
 
-- 克隆公开的 IBM Time Series Foundation Model 仓库 [`tsfm`](https://github.com/ibm/tsfm)。`pip install git+https://github.com/IBM/tsfm.git `
-- 安装 Hugging Face [`Transformers`](https://github.com/huggingface/transformers#installation)`pip install transformers `
-- 在 `python` 终端里用以下命令测试。`from transformers import PatchTSTConfig from tsfm_public.toolkit.dataset import ForecastDFDataset `
+1. 安装公开的 IBM 时间序列基础模型仓库 [`tsfm`](https://github.com/ibm/tsfm)。
+
+    ```
+    pip install git+https://github.com/IBM/tsfm.git
+    ```
+2. 安装 [`Transformers`](https://github.com/huggingface/transformers#installation)。
+
+    ```
+    pip install transformers
+    ```
+3. 在 Python 终端中测试导入。
+
+    ```
+    from transformers import PatchTSTConfig
+    from tsfm_public.toolkit.dataset import ForecastDFDataset
+    ```
 
 ## 第一部分：在 Electricity 数据集上预测
 
@@ -93,8 +104,8 @@ set_seed(2023)
 - `context_length`：作为模型输入所用的历史数据量。从输入 dataframe 中提取长度等于 `context_length` 的输入时间序列数据窗口。对多时间序列数据集，上下文窗口的创建会保证它们落在单条时间序列内（即单个 ID）。
 - `forecast_horizon`：要预测的未来时间戳数。
 - `train_start_index`、`train_end_index`：加载数据中界定训练数据的起止索引。
-- `valid_start_index`、`eval_end_index`：加载数据中界定验证数据的起止索引。
-- `test_start_index`、`eval_end_index`：加载数据中界定测试数据的起止索引。
+- `valid_start_index`、`valid_end_index`：加载数据中界定验证数据的起止索引。
+- `test_start_index`、`test_end_index`：加载数据中界定测试数据的起止索引。
 - `patch_length`：`PatchTST` 模型的 patch 长度。建议选一个能整除 `context_length` 的值。
 - `num_workers`：PyTorch dataloader 中的 CPU worker 数。
 - `batch_size`：批大小。
@@ -316,7 +327,7 @@ print(results)
     {'eval_loss': 0.1316315233707428, 'eval_runtime': 5.8077, 'eval_samples_per_second': 889.332, 'eval_steps_per_second': 3.616, 'epoch': 83.0}
 ```
 
-`0.131` 的 MSE 非常接近原始 PatchTST 论文在 Electricity 数据集上报告的值。
+输出中的 MSE `0.1316315233707428` 非常接近原始 PatchTST 论文在 Electricity 数据集上报告的值。
 
 ### 保存模型
 
@@ -432,6 +443,8 @@ test_dataset = ForecastDFDataset(
 )
 ```
 
+> **阅读说明：** 作者在零样本模型评估之前，用目标域训练集拟合缩放预处理器（`train(train_data)`）。这里的“零样本”指不额外训练模型权重，而非完全不使用目标训练数据。上下文窗口使用较早的观测值，验证集和测试集的预测目标仍分离。输出的 MSE 分别为 0.3728715、0.3565210、0.3542325，均是本设置下的历史结果，不能保证迁移至其他数据集仍相同。完整微调还把主干 dropout 改为 0.7，因此不能把结果差异单独归因于开放哪些模型参数。
+
 ### 在 ETTH 上做零样本预测
 
 由于我们要开箱测试预测性能，我们加载上面预训练好的模型。
@@ -491,7 +504,7 @@ print(result)
     {'eval_loss': 0.3728715181350708, 'eval_runtime': 0.95, 'eval_samples_per_second': 2931.527, 'eval_steps_per_second': 11.579}
 ```
 
-可以看到，用零样本预测方法我们得到 0.370 的 MSE，接近原始 PatchTST 论文里最先进结果。
+可以看到，用零样本预测方法我们得到约 0.373 的 MSE，接近原始 PatchTST 论文里最先进结果。
 
 接下来看看做线性探测会怎样——线性探测指在冻结的预训练模型之上训练一个线性层。线性探测常用来测试预训练模型的特征性能。
 
@@ -528,7 +541,7 @@ print(result)
     {'eval_loss': 0.35652095079421997, 'eval_runtime': 1.1537, 'eval_samples_per_second': 2413.986, 'eval_steps_per_second': 9.535, 'epoch': 18.0}
 ```
 
-可以看到，仅在一个冻结主干之上训练一个简单的线性层，MSE 就从 0.370 降到 0.357，超过了原始报告的结果！
+可以看到，仅在一个冻结主干之上训练一个简单的线性层，MSE 就从约 0.373 降到 0.357，超过了原始报告的结果！
 
 ```
 save_dir = f"patchtst/electricity/model/transfer/{dataset}/model/linear_probe/"

@@ -1,16 +1,15 @@
 ---
 vendor: aws_bedrock
 title: Build self-improving document processing using Amazon Bedrock AgentCore
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/build-self-improving-document-processing-using-amazon-bedrock-agentcore
 date: 2026-10-14
 lang: en
-captured: 2026-10-15
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 86fc743b18a9
+body_sha: ecf2d12b8740
 ---
-
 
 # Build self-improving document processing using Amazon Bedrock AgentCore
 
@@ -26,9 +25,9 @@ In this post, you learn how to build an agentic IDP system using [Amazon Bedrock
 
 Many IDP pipelines require you to define templates, extraction rules, and validation logic for every document format upfront. When a new vendor sends a purchase order with a different layout, the pipeline breaks. This creates three core challenges:
 
-- **Template rigidity:** Each new document format requires manual configuration, and even minor layout changes can cause extraction failures.
-- **No learning:** The same extraction errors repeat across similar documents because the system doesn’t retain knowledge from previous corrections.
-- **Scaling burden:** Each new vendor or document variant multiplies the maintenance effort, and organizations processing documents from hundreds of sources face ongoing operational costs.
+1. **Template rigidity:** Each new document format requires manual configuration, and even minor layout changes can cause extraction failures.
+2. **No learning:** The same extraction errors repeat across similar documents because the system doesn’t retain knowledge from previous corrections.
+3. **Scaling burden:** Each new vendor or document variant multiplies the maintenance effort, and organizations processing documents from hundreds of sources face ongoing operational costs.
 
 An agentic approach addresses these challenges. Instead of static templates, AI agents analyze each document, generate extraction instructions, validate results, and learn from corrections automatically. Over time, your system builds a knowledge base of document formats, so you process similar documents with minimal additional configuration.
 
@@ -37,6 +36,8 @@ An agentic approach addresses these challenges. Instead of static templates, AI 
 In this solution, eight specialized agents collaborate across two graph-based workflows running on Amazon Bedrock AgentCore.
 
 The following diagram shows the multi-agent workflow graph built using [Strands Agents](https://strandsagents.com), an open source SDK for building AI agents.
+
+![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/Architecture-2.png)
 
 Figure 1: Multi-agent orchestration workflow graph
 
@@ -48,17 +49,19 @@ Figure 1: Multi-agent orchestration workflow graph
 
 The following diagram shows the infrastructure architecture for the solution.
 
+![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/14/Architecture-1.png)
+
 Figure 2: Agentic IDP infrastructure architecture on AWS
 
-- Business documents arrive in [Amazon Simple Email Service](https://aws.amazon.com/ses/) (Amazon SES) or direct upload to Amazon S3.
-- [Amazon EventBridge](https://aws.amazon.com/eventbridge/) triggers an [AWS Lambda](https://aws.amazon.com/lambda/) function that creates a tracking job in [Amazon DynamoDB](https://aws.amazon.com/dynamodb/) and invokes AgentCore runtime, a capability of Amazon Bedrock AgentCore.
-- AgentCore runtime orchestrates document processing through Strands Agents.
-- Your agents securely access AWS resources through machine-to-machine credentials managed by AgentCore Identity, a capability of Amazon Bedrock AgentCore, and [Amazon Cognito](https://aws.amazon.com/cognito/).
-- Your Lambda functions become agent-compatible tools through the Model Context Protocol (MCP) interface of AgentCore Gateway, a capability of Amazon Bedrock AgentCore.
-- Agents extract text using Amazon Textract, classify documents using vector embeddings in S3 Vectors, and validate data against business rules in Aurora DSQL.
-- Agents access enterprise data through MCP servers to validate extracted content against business rules.
-- You monitor status and troubleshoot issues through a chat-enabled dashboard hosted on [Amazon Elastic Container Service](https://aws.amazon.com/ecs/) (Amazon ECS).
-- You gain visibility into agent performance through AgentCore Observability, a capability of Amazon Bedrock AgentCore, and [Amazon CloudWatch](https://aws.amazon.com/cloudwatch/) telemetry.
+1. Business documents arrive in [Amazon Simple Email Service](https://aws.amazon.com/ses/) (Amazon SES) or direct upload to Amazon S3.
+2. [Amazon EventBridge](https://aws.amazon.com/eventbridge/) triggers an [AWS Lambda](https://aws.amazon.com/lambda/) function that creates a tracking job in [Amazon DynamoDB](https://aws.amazon.com/dynamodb/) and invokes AgentCore runtime, a capability of Amazon Bedrock AgentCore.
+3. AgentCore runtime orchestrates document processing through Strands Agents.
+4. Your agents securely access AWS resources through machine-to-machine credentials managed by AgentCore Identity, a capability of Amazon Bedrock AgentCore, and [Amazon Cognito](https://aws.amazon.com/cognito/).
+5. Your Lambda functions become agent-compatible tools through the Model Context Protocol (MCP) interface of AgentCore Gateway, a capability of Amazon Bedrock AgentCore.
+6. Agents extract text using Amazon Textract, classify documents using vector embeddings in S3 Vectors, and validate data against business rules in Aurora DSQL.
+7. Agents access enterprise data through MCP servers to validate extracted content against business rules.
+8. You monitor status and troubleshoot issues through a chat-enabled dashboard hosted on [Amazon Elastic Container Service](https://aws.amazon.com/ecs/) (Amazon ECS).
+9. You gain visibility into agent performance through AgentCore Observability, a capability of Amazon Bedrock AgentCore, and [Amazon CloudWatch](https://aws.amazon.com/cloudwatch/) telemetry.
 
 ## Deploy the solution
 
@@ -68,7 +71,7 @@ Follow these steps to deploy the solution infrastructure and web UI to your AWS 
 
 To deploy this solution, you must have:
 
-- An [AWS account](https://portal.aws.amazon.com/gp/aws/developer/registration/index.html).
+- An [AWS account](https://signin.aws.amazon.com/signup?request_type=builderId).
 - Access to [Amazon Bedrock](https://aws.amazon.com/bedrock/) with Amazon Nova and Anthropic (Claude) models enabled. For model availability by AWS Region, refer to [Supported models by AWS Region in Amazon Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/models-regions.html).
 - Access to Amazon Bedrock AgentCore (Runtime, Gateway, Identity), S3 Vectors, and Amazon Aurora DSQL in a [supported Region](https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-regions.html).
 - [AWS Cloud Development Kit](https://aws.amazon.com/cdk/) (AWS CDK) v2 installed.
@@ -76,12 +79,12 @@ To deploy this solution, you must have:
 - Python 3.11+ and Node.js 18+.
 - [AWS Identity and Access Management](https://aws.amazon.com/iam/) (IAM) permissions to create S3 buckets, Lambda functions, DynamoDB tables, Cognito user pools, Amazon Elastic Container Registry (Amazon ECR) repositories, and Amazon ECS services.
 
-- Clone the [repository](https://github.com/aws-samples/aws-ai-intelligent-document-processing/tree/main/guidance/agentic-orchestration) and set up the environment:  `git clone https://github.com/aws-samples/agenticidp-guidance.git cd agenticidp-guidance uv venv source .venv/bin/activate uv pip install -r requirements.txt cd ui/orchestrator npm install cd ../..`
-- Deploy the stacks:  `uv run deploy.py --admin-email your-email@example.com`
+1. Clone the [repository](https://github.com/aws-samples/aws-ai-intelligent-document-processing/tree/main/guidance/agentic-orchestration) and set up the environment:  `git clone https://github.com/aws-samples/agenticidp-guidance.git cd agenticidp-guidance uv venv source .venv/bin/activate uv pip install -r requirements.txt cd ui/orchestrator npm install cd ../..`
+2. Deploy the stacks:  `uv run deploy.py --admin-email your-email@example.com`
 
 This deploys six [AWS CloudFormation](https://aws.amazon.com/cloudformation/) stacks: Core (S3, Cognito, DynamoDB), Gateway (Lambda tools, AgentCore Gateway), Aurora (Amazon Aurora DSQL), Agent (AgentCore runtime, containers), UI Orchestrator (API endpoints), and Modern UI (React app on [Amazon CloudFront](https://aws.amazon.com/cloudfront/)). Deployment takes approximately 15–20 minutes.
 
-- Verify deployment by checking that each stack shows `CREATE_COMPLETE` in the CloudFormation console.
+3. Verify deployment by checking that each stack shows `CREATE_COMPLETE` in the CloudFormation console.
 
 ## Process files and review results
 
@@ -89,10 +92,14 @@ After deployment, you receive an email with the CloudFront URL, username, and te
 
 ### Process a document
 
-- Sign in to the web UI and choose **Process Document**.
-- Upload a sample purchase order from `infrastructure/sample_data/purchase_orders/training/`.
-- The document enters the agent workflow:  The Analyzer agent extracts text and identifies the sender and document type. The Matcher agent searches for similar documents in the vector store. For a new document type, the training workflow generates extraction instructions, extracts data, validates it, and saves the instructions for future use. For a known document type, the automation workflow extracts data using existing instructions and validates it.
-- Review results in the **Review Jobs and Instructions** tab to verify extracted data, validation results, and generated instructions.
+1. Sign in to the web UI and choose **Process Document**.
+2. Upload a sample purchase order from `infrastructure/sample_data/purchase_orders/training/`.
+3. The document enters the agent workflow:
+    - The Analyzer agent extracts text and identifies the sender and document type.
+    - The Matcher agent searches for similar documents in the vector store.
+    - For a new document type, the training workflow generates extraction instructions, extracts data, validates it, and saves the instructions for future use.
+    - For a known document type, the automation workflow extracts data using existing instructions and validates it.
+4. Review results in the **Review Jobs and Instructions** tab to verify extracted data, validation results, and generated instructions.
 
 ### Example: A new document type (training workflow)
 
@@ -221,9 +228,9 @@ In this post, you learned how to build a self-improving document processing syst
 
 As next steps:
 
-- Deploy the [sample solution](https://github.com/aws-samples/aws-ai-intelligent-document-processing/tree/main/guidance/agentic-orchestration) and test with the included purchase order samples.
-- Add your own document types by creating JSON schemas and validation rules.
-- Explore how to integrate extracted data with downstream systems such as ERP, CRM, or content management tools.
+1. Deploy the [sample solution](https://github.com/aws-samples/aws-ai-intelligent-document-processing/tree/main/guidance/agentic-orchestration) and test with the included purchase order samples.
+2. Add your own document types by creating JSON schemas and validation rules.
+3. Explore how to integrate extracted data with downstream systems such as ERP, CRM, or content management tools.
 
 To learn more about the services and patterns used in this post, refer to the following resources:
 
@@ -236,3 +243,7 @@ To learn more about the services and patterns used in this post, refer to the fo
 For expert guidance on building document processing solutions, [AWS Professional Services](https://aws.amazon.com/professional-services/) and [AWS Partners](https://aws.amazon.com/partners/) can help.
 
 ## About the authors
+
+- Erik Cordsen
+- Vivek Mittal
+- Sourabh Jain

@@ -5,12 +5,14 @@ original_title: How to evaluate new models: four best practices from six teams
 url: https://claude.com/resources/articles/how-teams-evaluate-new-models
 date: 2026-12-17
 lang: zh
-captured: 2026-12-19
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: e968dfc96aef
+body_sha: c34dbf0539e3
 ---
+
+Optiver、Rogo、Deloitte、Walleye Capital、Factory 和 Box 分享如何根据真实工作建立评测，并在质量和成本间找到合适的平衡。
 
 公开基准是了解模型能力的一个有用起点。不过，正如我们在发布 [Claude Opus 5.5](https://www.anthropic.com/claude-opus-5-5) 时提到的那样，模型能力到了今天这个水平，仅凭基准分数的差距已看不出全貌。先进模型正在逼近许多基准的上限。比如，在 SWE-bench Pro 的一个子集上，[Claude Opus 5.5 解决了 89.9% 的任务，Claude Fable 5.2 则解决了 93%。](https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf) 而这样的小差距，有时来自[基础设施噪声](https://www.anthropic.com/engineering/infrastructure-noise)，并不是模型性能有别。
 
@@ -129,80 +131,11 @@ Rogo 也这么做：产品每具备一项新能力，就增加能验证它的任
 
 纵观这些团队，可以反复看到同样的做法：
 
-- **以真实工作的输入和合格标准为起点。**
-- **跑遍推理强度各档，选好默认值，换模型时重新检查。**
-- **不只衡量任务通过率，也衡量延迟、成本和结果波动。**
-- **评测快到上限时，淘汰旧任务，增加更难的任务。**
+1. **以真实工作的输入和合格标准为起点。**
+2. **跑遍推理强度各档，选好默认值，换模型时重新检查。**
+3. **不只衡量任务通过率，也衡量延迟、成本和结果波动。**
+4. **评测快到上限时，淘汰旧任务，增加更难的任务。**
 
 Rogo 的 Alex Wang 说：“任何做 AI 的公司，都要把评测当成一件着迷的事。”
 
 如果要搭建第一套评测集，可以观看我们的点播讲座：[AI agent 评测](https://claude.com/resources/webinars/evals-for-ai-agents-how-product-builders-get-the-most-out-of-every-new-model)。
-
-文章
-
-2026 年 12 月 18 日
-
-### 防御团队可以马上启动的七个安全项目
-
-Anthropic 网络安全负责人 Michael Moore 介绍了安全团队可以现在就着手的七项长期工作，用于持续加强对 AI 辅助攻击的防护。
-
-Claude Enterprise
-
-文章
-
-2026 年 12 月 17 日
-
-### 迈向 AI 原生软件开发生命周期：从哪起步，怎么开始
-
-介绍起步的先决条件和三个步骤：达成目标共识，找出最主要的瓶颈，先由一支团队把它解决。
-
-Claude Code
-
-文章
-
-2026 年 12 月 16 日
-
-### Claude Code 团队如何使用 Artifacts
-
-有些 Artifact 只在短期内有用，有些则会成为团队持续使用的工具。来看看 Claude Code 团队如何区分两者，以及怎么让长期使用的成果保持更新。
-
-文章
-
-2026 年 12 月 16 日
-
-### 重新思考 Claude Code 的最佳实践
-
-我们的最佳实践已从提示词转向工作环境的设置。来看看如何配置长时间运行的会话，让它更安全、不偏离任务，最后产出的代码也能通过你的检查。
-
-Claude Code
-
-
-文章
-
-2026 年 12 月 14 日
-
-### 别让基础设施拖慢你的 agent 开发
-
-企业 agent 项目很少因为 agent 太难做而延期。更常见的是卡在数据、访问权限和基础设施上。
-
-Claude Platform
-
-文章
-
-2026 年 12 月 11 日
-
-### 让防御者在 AI 转型中占据优势
-
-Anthropic 网络安全负责人 Michael Moore 分享安全团队现在能采取的措施，并解释为什么他认为长期来看，AI 会让防御方更有优势。
-
-Claude Enterprise
-
-## 用 Claude 改变组织的工作方式
-
-[查看价格](https://claude.com/pricing#api)[联系销售](https://claude.com/contact-sales)
-
-### 订阅开发者通讯
-
-产品更新、实用教程、社区精选等内容，每月寄到你的邮箱。
-
-如果你想接收每月的开发者通讯，请提供电子邮件地址。提交即表示你知悉 Anthropic 的[隐私政策](https://www.anthropic.com/legal/privacy)；你可以随时退订。

@@ -1,11 +1,11 @@
 ---
 vendor: aws_bedrock
-title: How Untold Studios empowers artists with an AI assistant built on Amazon Bedrock
+title: Untold Studios 如何借助基于 Amazon Bedrock 构建的 AI 助手为艺术家赋能
 original_title: How Untold Studios empowers artists with an AI assistant built on Amazon Bedrock
 url: https://aws.amazon.com/blogs/machine-learning/how-untold-studios-empowers-artists-with-an-ai-assistant-built-on-amazon-bedrock
 date: 2025-02-07
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated

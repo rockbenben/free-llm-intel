@@ -5,33 +5,13 @@ original_title: Patch Time Series Transformer in Hugging Face
 url: https://huggingface.co/blog/patchtst
 date: 2024-02-01
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: aafb4f0f060b
+body_sha: b630966b71e0
 ---
 
-# Patch Time Series Transformer in Hugging Face - Getting Started
-
-					February 1, 2024
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+[Open in Colab](https://colab.research.google.com/github/huggingface/notebooks/blob/main/examples/patch_tst.ipynb)
 
 In this blog, we provide examples of how to get started with PatchTST. We first demonstrate the forecasting capability of `PatchTST` on the Electricity data. We will then demonstrate the transfer learning capability of `PatchTST` by using the previously trained model to do zero-shot forecasting on the electrical transformer (ETTh1) dataset. The zero-shot forecasting performance will denote the `test` performance of the model in the `target` domain, without any training on the target domain. Subsequently, we will do linear probing and (then) finetuning of the pretrained model on the `train` part of the target data, and will validate the forecasting performance on the `test` part of the target data.
 
@@ -43,8 +23,8 @@ At a high level, the model vectorizes individual time series in a batch into pat
 
 The model is based on two key components:
 
-- segmentation of time series into subseries-level patches which serve as input tokens to the Transformer;
-- channel-independence where each channel contains a single univariate time series that shares the same embedding and Transformer weights across all the series, i.e. a [global](https://doi.org/10.1016/j.ijforecast.2021.03.004) univariate model.
+1. segmentation of time series into subseries-level patches which serve as input tokens to the Transformer;
+2. channel-independence where each channel contains a single univariate time series that shares the same embedding and Transformer weights across all the series, i.e. a [global](https://doi.org/10.1016/j.ijforecast.2021.03.004) univariate model.
 
 The patching design naturally has three-fold benefit:
 
@@ -54,17 +34,30 @@ The patching design naturally has three-fold benefit:
 
 In addition, PatchTST has a modular design to seamlessly support masked time series pre-training as well as direct time series forecasting.
 
-| [![PatchTST model schematics](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/patchtst/patchtst-arch.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/patchtst/patchtst-arch.png) |
-| --- |
-| (a) PatchTST model overview where a batch of MMM time series each of length LLL are processed independently (by reshaping them into the batch dimension) via a Transformer backbone and then reshaping the resulting batch back into MM M series of prediction length TTT. Each *univariate* series can be processed in a supervised fashion (b) where the patched set of vectors is used to output the full prediction length or in a self-supervised fashion (c) where masked patches are predicted. |
+[![PatchTST model schematics](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/patchtst/patchtst-arch.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/patchtst/patchtst-arch.png)
+
+(a) PatchTST model overview where a batch of $M$ time series each of length $L$ are processed independently (by reshaping them into the batch dimension) via a Transformer backbone and then reshaping the resulting batch back into $M$ series of prediction length $T$. Each *univariate* series can be processed in a supervised fashion (b) where the patched set of vectors is used to output the full prediction length or in a self-supervised fashion (c) where masked patches are predicted.
 
 ## Installation
 
 This demo requires Hugging Face [`Transformers`](https://github.com/huggingface/transformers) for the model, and the IBM `tsfm` package for auxiliary data pre-processing. We can install both by cloning the `tsfm` repository and following the below steps.
 
-- Clone the public IBM Time Series Foundation Model Repository [`tsfm`](https://github.com/ibm/tsfm).`pip install git+https://github.com/IBM/tsfm.git `
-- Install Hugging Face [`Transformers`](https://github.com/huggingface/transformers#installation)`pip install transformers `
-- Test it with the following commands in a `python` terminal.`from transformers import PatchTSTConfig from tsfm_public.toolkit.dataset import ForecastDFDataset `
+1. Clone the public IBM Time Series Foundation Model Repository [`tsfm`](https://github.com/ibm/tsfm).
+
+    ```
+    pip install git+https://github.com/IBM/tsfm.git
+    ```
+2. Install Hugging Face [`Transformers`](https://github.com/huggingface/transformers#installation)
+
+    ```
+    pip install transformers
+    ```
+3. Test it with the following commands in a `python` terminal.
+
+    ```
+    from transformers import PatchTSTConfig
+    from tsfm_public.toolkit.dataset import ForecastDFDataset
+    ```
 
 ## Part 1: Forecasting on the Electricity dataset
 
@@ -110,8 +103,8 @@ In the next cell, please adjust the following parameters to suit your applicatio
 - `context_length`: The amount of historical data used as input to the model. Windows of the input time series data with length equal to `context_length` will be extracted from the input dataframe. In the case of a multi-time series dataset, the context windows will be created so that they are contained within a single time series (i.e., a single ID).
 - `forecast_horizon`: Number of timestamps to forecast in the future.
 - `train_start_index`, `train_end_index`: the start and end indices in the loaded data which delineate the training data.
-- `valid_start_index`, `eval_end_index`: the start and end indices in the loaded data which delineate the validation data.
-- `test_start_index`, `eval_end_index`: the start and end indices in the loaded data which delineate the test data.
+- `valid_start_index`, `valid_end_index`: the start and end indices in the loaded data which delineate the validation data.
+- `test_start_index`, `test_end_index`: the start and end indices in the loaded data which delineate the test data.
 - `patch_length`: The patch length for the `PatchTST` model. It is recommended to choose a value that evenly divides `context_length`.
 - `num_workers`: Number of CPU workers in the PyTorch dataloader.
 - `batch_size`: Batch size.
@@ -333,7 +326,7 @@ print(results)
     {'eval_loss': 0.1316315233707428, 'eval_runtime': 5.8077, 'eval_samples_per_second': 889.332, 'eval_steps_per_second': 3.616, 'epoch': 83.0}
 ```
 
-The MSE of `0.131` is very close to the value reported for the Electricity dataset in the original PatchTST paper.
+The reported MSE of `0.1316315233707428` is very close to the value reported for the Electricity dataset in the original PatchTST paper.
 
 ### Save model
 
@@ -449,6 +442,8 @@ test_dataset = ForecastDFDataset(
 )
 ```
 
+> **Reading note:** The published ETTh1 experiment fits its scaling preprocessor on the target training split (`train(train_data)`) before the zero-shot model evaluation. “Zero-shot” here means no additional model weight training, not no access to target training data. Context windows use prior observations; validation and test prediction targets remain separate. The shown results (0.3728715, 0.3565210, 0.3542325 MSE) are historical measurements with this setup, not guaranteed performance on another dataset. The full fine-tune also changes backbone dropout to 0.7, so the difference is not an isolated comparison of which weights are trainable.
+
 ### Zero-shot forecasting on ETTH
 
 As we are going to test forecasting performance out-of-the-box, we load the model which we pretrained above.
@@ -508,7 +503,7 @@ print(result)
     {'eval_loss': 0.3728715181350708, 'eval_runtime': 0.95, 'eval_samples_per_second': 2931.527, 'eval_steps_per_second': 11.579}
 ```
 
-As can be seen, with a zero-shot forecasting approach we obtain an MSE of 0.370 which is near to the state-of-the-art result in the original PatchTST paper.
+As can be seen, with a zero-shot forecasting approach we obtain an MSE of about 0.373 which is near to the state-of-the-art result in the original PatchTST paper.
 
 Next, let's see how we can do by performing linear probing, which involves training a linear layer on top of a frozen pre-trained model. Linear probing is often done to test the performance of features of a pretrained model.
 
@@ -545,7 +540,7 @@ print(result)
     {'eval_loss': 0.35652095079421997, 'eval_runtime': 1.1537, 'eval_samples_per_second': 2413.986, 'eval_steps_per_second': 9.535, 'epoch': 18.0}
 ```
 
-As can be seen, by only training a simple linear layer on top of the frozen backbone, the MSE decreased from 0.370 to 0.357, beating the originally reported results!
+As can be seen, by only training a simple linear layer on top of the frozen backbone, the MSE decreased from about 0.373 to 0.357, beating the originally reported results!
 
 ```
 save_dir = f"patchtst/electricity/model/transfer/{dataset}/model/linear_probe/"
@@ -613,15 +608,3 @@ finetune_forecast_trainer.save_model(save_dir)
 ## Summary
 
 In this blog, we presented a step-by-step guide on training PatchTST for tasks related to forecasting and transfer learning, demonstrating various approaches for fine-tuning. We intend to facilitate easy integration of the PatchTST HF model for your forecasting use cases, and we hope that this content serves as a useful resource to expedite the adoption of PatchTST. Thank you for tuning in to our blog, and we hope you find this information beneficial for your projects.
-
-### Community
-
-
-
-
-
-
-
-
-
-## Papers mentioned in this article 1

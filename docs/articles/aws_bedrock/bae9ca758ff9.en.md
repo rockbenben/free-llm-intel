@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Innovate business logic by implementing return of control in Amazon Bedrock Agents
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/innovate-business-logic-by-implementing-return-of-control-in-amazon-bedrock-agents
 date: 2025-06-16
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: b781b74acc1b
+body_sha: cb343754fbb6
 ---
 
 # Innovate business logic by implementing return of control in Amazon Bedrock Agents
@@ -31,8 +31,8 @@ With Amazon Bedrock Agents, the capability to return control to the application 
 
 The option to return control is particularly useful in two main scenarios:
 
-- Calling an API from an existing application rather than building a new Lambda function with the required authentication and networking configurations
-- Handling tasks that might run longer than 15 minutes and can’t be accommodated through a Lambda function, instead requiring containers, virtual servers, or workflow orchestration tools such as AWS Step Functions
+1. Calling an API from an existing application rather than building a new Lambda function with the required authentication and networking configurations
+2. Handling tasks that might run longer than 15 minutes and can’t be accommodated through a Lambda function, instead requiring containers, virtual servers, or workflow orchestration tools such as AWS Step Functions
 
 The following sample code uses Amazon Bedrock Agents with handling return of control in the code. With the Amazon Bedrock Agents feature, you can manage Amazon Bedrock Agents return of control in your backend services and simplify application integrations. To demonstrate this, we have the following four code snippets: `external-bedrock-agent-api.py`, `streamlit-app-portfolio-recommender.py`, `Portfolio-Recommender-CFN-Template.yaml`, and `requirements.txt`, along with detailed steps to replicate the scenario.
 
@@ -63,22 +63,24 @@ Follow the steps to set up the environment and test the application in the US Ea
 
 To enable Anthropic’s Claude model on Amazon Bedrock in your AWS account:
 
-- On the Amazon Bedrock console, in the left navigation pane under **Amazon Bedrock configurations**, select **Model access**
-- Select **Claude 3 Sonnet**, as shown in the following screenshot
+1. On the Amazon Bedrock console, in the left navigation pane under **Amazon Bedrock configurations**, select **Model access**
+2. Select **Claude 3 Sonnet**, as shown in the following screenshot
 
 [![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/24/shot123.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/24/shot123.png)
 
-- To create the Amazon Bedrock agents, related action groups, [Amazon SageMaker AI](https://aws.amazon.com/sagemaker-ai/) domain, sample user profile, and JupyterLab space, follow these steps:
+3. To create the Amazon Bedrock agents, related action groups, [Amazon SageMaker AI](https://aws.amazon.com/sagemaker-ai/) domain, sample user profile, and JupyterLab space, follow these steps:
 
-- Invoke the [AWS CloudFormation](https://aws.amazon.com/cloudformation/) template at [Portfolio-Recommender-CloudFormation-Template.yml](https://aws-blogs-artifacts-public.s3.us-east-1.amazonaws.com/ML-16807/Portfolio-Recommender-CloudFormation-Template.yml) Give a name to the stack Provide an email address for the `EmailIdentityParameter`
+- Invoke the [AWS CloudFormation](https://aws.amazon.com/cloudformation/) template at [Portfolio-Recommender-CloudFormation-Template.yml](https://aws-blogs-artifacts-public.s3.us-east-1.amazonaws.com/ML-16807/Portfolio-Recommender-CloudFormation-Template.yml)
+- Give a name to the stack
+- Provide an email address for the `EmailIdentityParameter`
 
 [![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/24/shot223.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/24/shot223.png)
 
-- Select the checkbox to acknowledge that the template contains [AWS Identity and Access Management](https://aws.amazon.com/iam/) (IAM) resources, as shown in the following screenshot
+4. Select the checkbox to acknowledge that the template contains [AWS Identity and Access Management](https://aws.amazon.com/iam/) (IAM) resources, as shown in the following screenshot
 
 [![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/24/shot323.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/24/shot323.png)
 
-- Monitor AWS CloudFormation until it completes the resource creation process. You can verify the successful deployment by checking the Stack details output tab, which will display the `AgentId` and `AgentAliasId` values, as shown in the screenshot below.
+5. Monitor AWS CloudFormation until it completes the resource creation process. You can verify the successful deployment by checking the Stack details output tab, which will display the `AgentId` and `AgentAliasId` values, as shown in the screenshot below.
 
 [![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/24/shot423.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/24/shot423.png)
 
@@ -86,13 +88,13 @@ You will receive an email address verification request email from AWS for in the
 
 After creating your CloudFormation resources, follow these steps to access Amazon SageMaker Studio:
 
-- On the Amazon SageMaker AI console, under **Admin configurations** in the left navigation pane, select **Domains**
-- Select the **bedrock-return-of-control-demo** domain created by the CloudFormation template, as shown in the following screenshot
+1. On the Amazon SageMaker AI console, under **Admin configurations** in the left navigation pane, select **Domains**
+2. Select the **bedrock-return-of-control-demo** domain created by the CloudFormation template, as shown in the following screenshot
 
 [![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/24/shot523.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/24/shot523.png)
 
-- Select the **User profiles** tab
-- To open the SageMaker Studio environment, under **User profiles**, next to the **sagemakeruser** profile on the right, select **Launch**. From the dropdown menu, choose **Studio**, as shown in the following screenshot
+3. Select the **User profiles** tab
+4. To open the SageMaker Studio environment, under **User profiles**, next to the **sagemakeruser** profile on the right, select **Launch**. From the dropdown menu, choose **Studio**, as shown in the following screenshot
 
 [![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/24/shot623.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/24/shot623.png)
 
@@ -100,13 +102,13 @@ You should now observe the SageMaker Studio home page. This environment is where
 
 To access the JupyterLab environment for this lab, follow these steps:
 
-- On the SageMaker Studio console, in the left navigation pane under **Applications**, select **JupyterLab**
-- You’ll find bedrock-agent-space that has been preprovisioned for this lab. Its **Status** should be **Stopped**. On the right side under **Action**, choose **Run**
-- Within 30–40 seconds, the JupyterLab application status will change from **Starting** to **Running**
+1. On the SageMaker Studio console, in the left navigation pane under **Applications**, select **JupyterLab**
+2. You’ll find bedrock-agent-space that has been preprovisioned for this lab. Its **Status** should be **Stopped**. On the right side under **Action**, choose **Run**
+3. Within 30–40 seconds, the JupyterLab application status will change from **Starting** to **Running**
 
 [![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/24/shot723.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/24/shot723.png)
 
-- When it’s running, under **Action**, choose **Open**, as shown in the following screenshot
+4. When it’s running, under **Action**, choose **Open**, as shown in the following screenshot
 
 [![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/24/shot823.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/24/shot823.png)
 
@@ -114,14 +116,14 @@ Three required files are copied under the `/home/sagemaker-user/scripts` directo
 
 [![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/24/shot923.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/24/shot923.png)
 
-- In the **File** menu, select **New**. In the dropdown menu, select **Terminal** to open a new terminal window, as shown in the following screenshot.
+5. In the **File** menu, select **New**. In the dropdown menu, select **Terminal** to open a new terminal window, as shown in the following screenshot.
 [![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/24/shot1023.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/24/shot1023.png)
-- Go to the scripts directory where you have the required files in the terminal and enter:  `pip install -r requirements.txt`
-- Enter the following command on the terminal:  `python3 external-bedrock-agent-api.py`
-- Open a new terminal and go to the `/home/sagemaker-user/scripts` directory and enter:  `streamlit run streamlit-app-portfolio-recommender.py`
-- From the command execution in the terminal, note the port number (8501) and studio URL from the browser. The URL will be in the format of: `https://{domainid}.studio.{region}-1.sagemaker.aws/jupyterlab/default/lab/tree/scripts`
-- To access the Streamlit app, modify the Studio URL, replacing everything after the default/ lab/tree/scripts with proxy/[PORT NUMBER]/. The modified Streamlit UI URL will look like this: `https://{domainid}.studio.{region}.sagemaker.aws/jupyterlab/default/proxy/8501/`
-- Select all appropriate inputs for generating your custom portfolio recommendation. Choose whether you prefer to receive email notifications or inline recommendations through the application interface by checking the corresponding box. Then choose **Submit**. Provide the same email address that was verified earlier in this walkthrough.
+6. Go to the scripts directory where you have the required files in the terminal and enter:  `pip install -r requirements.txt`
+7. Enter the following command on the terminal:  `python3 external-bedrock-agent-api.py`
+8. Open a new terminal and go to the `/home/sagemaker-user/scripts` directory and enter:  `streamlit run streamlit-app-portfolio-recommender.py`
+9. From the command execution in the terminal, note the port number (8501) and studio URL from the browser. The URL will be in the format of: `https://{domainid}.studio.{region}-1.sagemaker.aws/jupyterlab/default/lab/tree/scripts`
+10. To access the Streamlit app, modify the Studio URL, replacing everything after the default/ lab/tree/scripts with proxy/[PORT NUMBER]/. The modified Streamlit UI URL will look like this: `https://{domainid}.studio.{region}.sagemaker.aws/jupyterlab/default/proxy/8501/`
+11. Select all appropriate inputs for generating your custom portfolio recommendation. Choose whether you prefer to receive email notifications or inline recommendations through the application interface by checking the corresponding box. Then choose **Submit**. Provide the same email address that was verified earlier in this walkthrough.
 
 The sample output and email response are shown in the following demo screenshot.
 [![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/06/04/TrimFullv4.gif)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/06/04/TrimFullv4.gif)
@@ -132,8 +134,8 @@ The sample output and email response are shown in the following demo screenshot.
 
 When you’re done, delete resources you no longer need to avoid ongoing costs. Follow these steps:
 
-- Go to the SageMaker AI JupyterLab environment and [stop the Amazon SageMaker Studio application or running instance](https://docs.aws.amazon.com/sagemaker/latest/dg/studio-updated-running-stop.html)
-- Delete the resources created by deleting the CloudFormation stack.
+1. Go to the SageMaker AI JupyterLab environment and [stop the Amazon SageMaker Studio application or running instance](https://docs.aws.amazon.com/sagemaker/latest/dg/studio-updated-running-stop.html)
+2. Delete the resources created by deleting the CloudFormation stack.
 
 The following screenshot demonstrates how to view and stop running instances in the SageMaker AI JupyterLab environment. For more information, refer to [Delete a stack from the CloudFormation console](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-console-delete-stack.html).
 
@@ -163,8 +165,6 @@ For the most current and specific information, refer to:
 
 ### About the Authors
 
-**
-[![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/28/vh2-1.jpg)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/24/vh2.jpg)Vishwanatha Handadi** is a Sr. Solutions Architect within the Global Financial Services vertical, working with Amazon Web Services (AWS) for over 2 years and has over 22 years of experience in the IT industry primarily in data and analytics. At AWS, he drives customers through their cloud transformation journeys by converting complex challenges into actionable roadmaps for both technical and business audiences. He is based out of Bangalore, India.
+**[![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/28/vh2-1.jpg)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/24/vh2.jpg)Vishwanatha Handadi** is a Sr. Solutions Architect within the Global Financial Services vertical, working with Amazon Web Services (AWS) for over 2 years and has over 22 years of experience in the IT industry primarily in data and analytics. At AWS, he drives customers through their cloud transformation journeys by converting complex challenges into actionable roadmaps for both technical and business audiences. He is based out of Bangalore, India.
 
-**
-[![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/28/ab-1-1.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/24/ab-1.png)Mohammed Asadulla Baig** is a Sr. Technical Account Manager with Amazon Web Services (AWS) Enterprise Support. Asad helps customers architect scalable, resilient, and secure solutions. With a keen eye for innovation and a passion for delivering customer success, Asad has established himself as a thought leader in the industry, helping enterprises navigate their cloud transformation journeys with confidence and ease.
+**[![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/28/ab-1-1.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/24/ab-1.png)Mohammed Asadulla Baig** is a Sr. Technical Account Manager with Amazon Web Services (AWS) Enterprise Support. Asad helps customers architect scalable, resilient, and secure solutions. With a keen eye for innovation and a passion for delivering customer success, Asad has established himself as a thought leader in the industry, helping enterprises navigate their cloud transformation journeys with confidence and ease.

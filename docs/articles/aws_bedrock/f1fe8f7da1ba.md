@@ -1,15 +1,15 @@
 ---
 vendor: aws_bedrock
-title: Effectively use prompt caching on Amazon Bedrock
+title: 在 Amazon Bedrock 上高效使用 prompt caching
 original_title: Effectively use prompt caching on Amazon Bedrock
 url: https://aws.amazon.com/blogs/machine-learning/effectively-use-prompt-caching-on-amazon-bedrock
 date: 2025-04-07
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 3ac7c5a27487
+body_sha: 947cadc64897
 ---
 
 # 在 Amazon Bedrock 上高效使用 prompt caching
@@ -179,8 +179,8 @@ def chat_with_document(document, user_query):
     )
     response_body = json.loads(response.get("body").read())
 print(json.dumps(response_body, indent=2))    
- 
- 
+
+
 response = requests.get("https://aws.amazon.com/blogs/aws/reduce-costs-and-latency-with-amazon-bedrock-intelligent-prompt-routing-and-prompt-caching-preview/")
 blog = response.text
 chat_with_document(blog, "What is the blog writing about?")
@@ -312,15 +312,15 @@ Amazon Bedrock 通过 API 响应的 `usage` 部分暴露缓存性能数据，让
 
 要创建自定义的可观测性仪表盘，请完成以下步骤：
 
-- 在 CloudWatch 控制台中新建一个仪表盘。完整示例请参阅 [Improve visibility into Amazon Bedrock usage and performance with Amazon CloudWatch](https://aws.amazon.com/blogs/machine-learning/improve-visibility-into-amazon-bedrock-usage-and-performance-with-amazon-cloudwatch/)。
-- 选择 **CloudWatch** 作为数据源，并为初始小组件类型选择 **Pie**（之后可以调整）。
-- 更新指标的时间范围（例如 1 小时、3 小时或 1 天）以适配你的监控需求。
-- 在 **AWS namespaces** 下选择 **Bedrock**。
-- 在搜索框中输入「cache」以筛选与缓存相关的指标。
-- 对于模型，找到 `anthropic.claude-3-7-sonnet-20250219-v1:0`，并同时选择 `CacheWriteInputTokenCount` 和 `CacheReadInputTokenCount`。
+1. 在 CloudWatch 控制台中新建一个仪表盘。完整示例请参阅 [Improve visibility into Amazon Bedrock usage and performance with Amazon CloudWatch](https://aws.amazon.com/blogs/machine-learning/improve-visibility-into-amazon-bedrock-usage-and-performance-with-amazon-cloudwatch/)。
+2. 选择 **CloudWatch** 作为数据源，并为初始小组件类型选择**Pie**（之后可以调整）。
+3. 更新指标的时间范围（例如 1 小时、3 小时或 1 天）以适配你的监控需求。
+4. 在 **AWS namespaces** 下选择**Bedrock**。
+5. 在搜索框中输入「cache」以筛选与缓存相关的指标。
+6. 对于模型，找到 `anthropic.claude-3-7-sonnet-20250219-v1:0`，并同时选择 `CacheWriteInputTokenCount` 和 `CacheReadInputTokenCount`。
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/04/04/ML-18188-image016.png)
 
-- 选择 **Create widget**，然后选择 **Save** 保存仪表盘。
+7. 选择 **Create widget**，然后选择**Save** 保存仪表盘。
 
 以下是创建该小组件的示例 JSON 配置：
 

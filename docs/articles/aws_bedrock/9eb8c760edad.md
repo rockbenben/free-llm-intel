@@ -5,11 +5,11 @@ original_title: How LendingTree built a multi-agent mortgage assistant on Amazon
 url: https://aws.amazon.com/blogs/machine-learning/how-lendingtree-built-a-multi-agent-mortgage-assistant-on-amazon-bedrock
 date: 2026-08-05
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 64199987ca7e
+body_sha: 5987688f69c9
 ---
 
 # LendingTree 如何在 Amazon Bedrock 上构建多 agent 房贷助手
@@ -33,6 +33,8 @@ body_sha: 64199987ca7e
 LendingTree 选择 Amazon Bedrock，是看中它的多模型灵活性以及继承来的 AWS 治理控制——这是其合规团队的要求。方案部署在 Amazon ECS 上而非 [Amazon Bedrock AgentCore](https://aws.amazon.com/bedrock/agentcore/) 上，因为当 AgentCore 正式可用时，它已经在生产环境中了。AgentCore 是一个用于大规模构建、连接和优化 agent 的平台，支持任何框架、任何模型。
 
 下图展示了高层架构。
+
+![多 Agent 架构：聊天界面、Bedrock Guardrails、Supervisor Agent 路由至教育与匹配 Worker，以及共享服务](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/07/31/ML-21123-1.png)
 
 LendingTree 用于房贷咨询的多 agent 架构
 
@@ -131,3 +133,7 @@ LendingTree 的生产级多 agent 系统表明，AI agent 能够在高度受监�
 - [GitHub 上的 AgentCore 示例](https://github.com/awslabs/agentcore-samples) — 探索示例多 agent 架构与模式。
 
 ## 关于作者
+
+- Eric Hanson
+- Ramesh Eega
+- Bhanusree Vadlamudi

@@ -1,18 +1,18 @@
 ---
 vendor: aws_bedrock
-title: Reimagine marketing at Volkswagen Group with generative AI
+title: 用生成式 AI 重塑大众汽车集团的营销
 original_title: Reimagine marketing at Volkswagen Group with generative AI
 url: https://aws.amazon.com/blogs/machine-learning/reimagine-marketing-at-volkswagen-group-with-generative-ai
 date: 2026-03-30
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 32fe7f5c81ee
+body_sha: 6f8e3d327213
 ---
 
-# 用生成式 AI 重塑 Volkswagen Group 的营销
+# 用生成式 AI 重塑大众汽车集团的营销
 
 *本文由 Volkswagen Group 的 Sebastian Angersbach、Philip Trempler 和 Weiran Zhang 共同撰写。*
 
@@ -65,9 +65,7 @@ Volkswagen 生成式 AI 之旅的第一步看似简单：基础模型（FM）能
 ![Volkswagen Tiguan 从四个标准角度拍摄的参考照片，用边界框标出车轮、格栅、大灯和后视镜等单个部件](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/03/23/ML-18778-vw-4.png)
 
 下图展示了把同样的流程应用于一张生成图像：
-
 ![Volkswagen Tiguan 的生成图像，用边界框标出为与参考图像比对而分割出的各个部件](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/03/23/ML-18778-vw-5.png)
-
 这种分割使用开源的 Florence-2 模型，托管在 Amazon SageMaker AI 端点上。借助它，团队可以精确指定要检测哪些部件，而不必依赖通用的目标检测。为应对偶发错误，pipeline 中加入了一步由大语言模型（LLM）辅助的校验，使用 Nova Lite 确认每个抽出的片段与其预期标签相符。部件分割并配对完成后，会被并排呈现以供评估，如下图所示。
 
 ![并排对比：参考图像与生成图像中分割出的车辆部件，配对以便评估](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/03/23/ML-18778-vw-6.png)
@@ -134,3 +132,10 @@ Volkswagen 的品牌身份强调真实、可企及的场景，配以更柔和的
 特别感谢 Egor Krasheninnikov、Satyam Saxena 和 Huong Vu 的宝贵贡献与指导。
 
 ## 关于作者
+
+- Liam Byrne
+- Kim Robins
+- Philipp Hinderberger
+- Sebastian Angersbach
+- Philip Trempler
+- Weiran Zhang

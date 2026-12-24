@@ -1,15 +1,15 @@
 ---
 vendor: aws_bedrock
-title: How the Amazon.com Catalog Team built self-learning generative AI at scale with Amazon Bedrock
+title: Amazon.com Catalog 团队如何借助 Amazon Bedrock 大规模构建自学习生成式 AI
 original_title: How the Amazon.com Catalog Team built self-learning generative AI at scale with Amazon Bedrock
 url: https://aws.amazon.com/blogs/machine-learning/how-the-amazon-com-catalog-team-built-self-learning-generative-ai-at-scale-with-amazon-bedrock
 date: 2026-01-23
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: b6828bfedfdc
+body_sha: 9c574c8634c0
 ---
 
 # Amazon.com Catalog 团队如何借助 Amazon Bedrock 大规模构建自学习生成式 AI
@@ -26,7 +26,7 @@ body_sha: b6828bfedfdc
 
 我们的突破来自一次非常规的尝试。我们没有选择单一模型，而是部署多个更小的模型去处理同一批商品。当这些模型对某个属性提取结果一致时，我们可以信任该结果。但当它们不一致时——无论是出于真实的模糊性、上下文缺失，还是某个模型出了错——我们发现了很深刻的东西。这些分歧并不总是错误，但它们几乎总是复杂性的指示器。这促使我们设计了一套自学习系统，重新构想生成式 AI 如何扩展。多个较小的模型通过共识处理例行案例，只在出现分歧时才调用更大的模型。更大的模型被实现为一个 supervisor agent，它可以访问专门的工具做更深入的调查与分析。但 supervisor 不只是裁决争议；它还会生成可复用的学习成果，存入动态知识库，帮助预防未来整类分歧。我们只在推理时系统检测到高学习价值的情况下调用更强的模型，同时修正输出。结果是一套自学习系统：成本下降、质量上升——因为系统学会了处理那些过去会触发 supervisor 调用的边缘情况。错误率持续下降，不是靠重新训练，而是靠已解决分歧中积累的学习成果被注入到小模型的 prompt 里。下图展示了这套自学习系统的架构。
 
-![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/01/14/Screenshot-2026-01-14-at-1.13.05 PM.png)
+![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/01/14/Screenshot-2026-01-14-at-1.13.05%E2%80%AFPM.png)
 
 在这套自学习架构中，商品数据流经 generator-evaluator worker，出现分歧时被路由给 supervisor 进行调查。推理结束后，系统还会采集来自卖家（如上架更新和申诉）与客户（如退货和差评）的反馈信号。来自这些来源的学习成果会存入分层知识库，并被注入回 worker 的 prompt，形成持续改进的闭环。
 

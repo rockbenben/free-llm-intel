@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Build generative UI for AI agents on Amazon Bedrock AgentCore with the AG-UI protocol
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/build-generative-ui-for-ai-agents-on-amazon-bedrock-agentcore-with-the-ag-ui-protocol
 date: 2026-06-30
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 5c33ff66bb3a
+body_sha: aa6c4b05e87c
 ---
 
 # Build generative UI for AI agents on Amazon Bedrock AgentCore with the AG-UI protocol
@@ -27,7 +27,9 @@ Amazon Bedrock AgentCore Runtime provides a secure, serverless, and purpose-buil
 
 FAST is a ready-to-deploy starter project. It connects AgentCore Runtime, Gateway, Identity, Memory, and Code Interpreter with a React frontend and Amazon Cognito authentication, all defined with AWS Cloud Development Kit (AWS CDK). It ships with agent patterns for Strands Agents, LangGraph, and the Claude Agent SDK. FAST v0.4.1 added two AG-UI patterns (`agui-strands-agent` and `agui-langgraph-agent`) that share a single frontend parser. For a full walkthrough of FAST’s architecture and deployment, see [Accelerate agentic application development with a full-stack starter template for Amazon Bedrock AgentCore](https://aws.amazon.com/blogs/machine-learning/accelerate-agentic-application-development-with-a-full-stack-starter-template-for-amazon-bedrock-agentcore/).
 
-The solution has two layers. **AG-UI in FAST** provides two new agent patterns and a single frontend parser that handles both, so the frontend doesn’t need to know which agent framework is running. **CopilotKit + FAST** is a standalone sample that replaces FAST’s built-in chat UI with CopilotKit. It adds generative UI (inline charts and components), bidirectional shared state (a todo canvas), and human-in-the-loop interactions (a meeting scheduler that pauses the agent and waits for your input). Both layers deploy on AgentCore Runtime with Cognito authentication, AgentCore Gateway for MCP tool connectivity, and AgentCore Memory for persistent conversations.
+The solution has two layers. **AG-UI in FAST** provides two new agent patterns and a single frontend parser that handles both, so the frontend doesn’t need to know which agent framework is running. **CopilotKit + FAST** is a standalone sample that replaces FAST’s built-in chat UI with CopilotKit. It adds generative UI (inline charts and components), bidirectional shared state (a todo canvas), and human-in-the-loop interactions (a meeting scheduler that pauses the agent and waits for your input). Both layers deploy on AgentCore Runtime with Cognito authentication, AgentCore gateway for MCP tool connectivity, and AgentCore Memory for persistent conversations.
+
+![Architecture overview. The frontend communicates with AgentCore Runtime through AG-UI events. AgentCore handles auth, scaling, and session isolation. The agent runtime translates framework-specific events into the AG-UI protocol.](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/06/25/ml-20863-img1.png)
 
 Architecture overview. The frontend communicates with AgentCore Runtime through AG-UI events. AgentCore handles auth, scaling, and session isolation. The agent runtime translates framework-specific events into the AG-UI protocol.
 
@@ -190,6 +192,8 @@ The base FAST frontend provides a functional chat interface, but AG-UI supports 
 
 Generative UI spans a spectrum from high frontend control to high agent freedom. This sample sits at the controlled end: the frontend owns prebuilt React components, and the agent chooses which to render and supplies the data over AG-UI events. Further along the spectrum, agents return declarative UI descriptions that the frontend renders, or full UI surfaces that the frontend embeds. AG-UI carries all three, because it standardizes the event and state stream rather than the UI itself. The more freedom you hand the agent, the more you take on: open-ended surfaces need sandboxing and input validation.
 
+![The CopilotKit sample architecture. The CopilotKit Runtime Lambda acts as a server-side bridge between the browser and AgentCore Runtime, handling AG-UI event parsing, generative UI routing, and authentication forwarding.](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/06/25/ml-20863-img2-2.png)
+
 The CopilotKit sample architecture. The CopilotKit Runtime Lambda acts as a server-side bridge between the browser and AgentCore Runtime, handling AG-UI event parsing, generative UI routing, and authentication forwarding.
 
 #### Generative UI: Agents render React components
@@ -252,11 +256,11 @@ cp config.yaml.example config.yaml
 ./deploy-langgraph.sh  # or ./deploy-strands.sh
 ```
 
-The deploy script provisions the full stack: Amazon Cognito user pool, Amazon ECR repository, AgentCore Runtime, AgentCore Gateway, AgentCore Memory, the CopilotKit Runtime Lambda with Amazon API Gateway, and AWS Amplify hosting. When it finishes, open the Amplify URL printed at the end and log in. You’ll land on the CopilotKit chat interface, where a few quick checks confirm the deployment works:
+The deploy script provisions the full stack: Amazon Cognito user pool, Amazon ECR repository, AgentCore Runtime, AgentCore gateway, AgentCore Memory, the CopilotKit Runtime Lambda with Amazon API Gateway, and AWS Amplify hosting. When it finishes, open the Amplify URL printed at the end and log in. You’ll land on the CopilotKit chat interface, where a few quick checks confirm the deployment works:
 
-- Ask the agent for a pie chart from the sample data. It renders inline in the conversation.
-- Ask to add three tasks to the todo canvas. The canvas updates in real time.
-- Ask to schedule a meeting. The agent pauses and shows a time picker.
+1. Ask the agent for a pie chart from the sample data. It renders inline in the conversation.
+2. Ask to add three tasks to the todo canvas. The canvas updates in real time.
+3. Ask to schedule a meeting. The agent pauses and shows a time picker.
 
 ### Cleaning up
 
@@ -293,3 +297,9 @@ To learn more, explore the following resources:
 If you have questions or feedback, open an issue in the [FAST repository](https://github.com/awslabs/fullstack-solution-template-for-agentcore/issues) or the [FAST Samples repository](https://github.com/aws-samples/sample-FAST-applications/issues).
 
 ## About the authors
+
+- Ryan Razkenari
+- Isaac Privitera
+- David Kaleko
+- Tyler Slaton
+- Ran Shemtov

@@ -1,11 +1,11 @@
 ---
 vendor: aws_bedrock
-title: Choosing the right approach for generative AI-powered structured data retrieval
+title: 为生成式 AI 驱动的结构化数据检索选择合适的方案
 original_title: Choosing the right approach for generative AI-powered structured data retrieval
 url: https://aws.amazon.com/blogs/machine-learning/choosing-the-right-approach-for-generative-ai-powered-structured-data-retrieval
 date: 2025-07-01
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated

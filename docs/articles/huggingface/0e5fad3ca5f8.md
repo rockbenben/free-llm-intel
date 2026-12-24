@@ -5,57 +5,12 @@ original_title: Ensemble forecasting with IBM Granite time-series models
 url: https://huggingface.co/blog/ibm-research/granite-timeseries-ensemble-r1
 date: 2026-10-22
 lang: zh
-captured: 2026-10-24
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 69381e8caea3
+body_sha: 7fd5d482ce88
 ---
-
-# 使用 IBM Granite 时间序列模型进行集合预测
-
-企业  文章
-
-发布于 2026 年 10 月 22 日
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 *四个开放的 Granite 模型、一个可扩展的预测接口，以及更少的“到底该用哪个模型”的猜测。*
 
@@ -222,16 +177,3 @@ GIFT-Eval 是一个覆盖很广的基准，但总体提升并不意味着每个�
 - [重新审视通用 Transformer：拆解时间序列基础模型的强基线](https://arxiv.org/html/2602.06909v1)
 - [预测组合：一份超过 50 年的综述](https://arxiv.org/abs/2205.04216)
 - [Smith 与 Wallis（2009），预测组合之谜的简单解释](https://doi.org/10.1111/j.1468-0084.2008.00541.x)
-
-
-
-
-
-
-
-
-
-
-
-
-### 社区

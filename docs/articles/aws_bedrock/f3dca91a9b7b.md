@@ -5,11 +5,11 @@ original_title: Build a serverless audio summarization solution with Amazon Bedr
 url: https://aws.amazon.com/blogs/machine-learning/build-a-serverless-audio-summarization-solution-with-amazon-bedrock-and-whisper
 date: 2025-06-06
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: cd997c78d147
+body_sha: 416facad0c53
 ---
 
 # 使用 Amazon Bedrock 与 Whisper 构建无服务器音频摘要方案
@@ -30,11 +30,11 @@ Amazon Bedrock 是一项完全托管的服务，可通过单一 API 提供来自
 
 该工作流包含以下步骤：
 
-- React 应用托管在 S3 存储桶中，通过 CloudFront 向用户提供访问，实现快速的全球接入。API Gateway 负责处理前端与后端服务之间的交互。
-- 用户直接从应用中上传音频或视频文件。这些录音会存储到指定的 S3 存储桶中等待处理。
-- [Amazon EventBridge](https://aws.amazon.com/eventbridge/) 规则检测到 S3 上传事件后触发 Step Functions 状态机，启动由 AI 驱动的处理 pipeline。
-- 状态机按顺序编排多个 Amazon Bedrock 模型，完成音频转录、摘要与脱敏。它使用 Whisper 做转录、Claude 做摘要，并用 Guardrails 脱敏敏感数据。
-- 脱敏后的摘要返回前端应用并展示给用户。
+1. React 应用托管在 S3 存储桶中，通过 CloudFront 向用户提供访问，实现快速的全球接入。API Gateway 负责处理前端与后端服务之间的交互。
+2. 用户直接从应用中上传音频或视频文件。这些录音会存储到指定的 S3 存储桶中等待处理。
+3. [Amazon EventBridge](https://aws.amazon.com/eventbridge/) 规则检测到 S3 上传事件后触发 Step Functions 状态机，启动由 AI 驱动的处理 pipeline。
+4. 状态机按顺序编排多个 Amazon Bedrock 模型，完成音频转录、摘要与脱敏。它使用 Whisper 做转录、Claude 做摘要，并用 Guardrails 脱敏敏感数据。
+5. 脱敏后的摘要返回前端应用并展示给用户。
 
 下图展示了状态机工作流。
 
@@ -42,12 +42,12 @@ Amazon Bedrock 是一项完全托管的服务，可通过单一 API 提供来自
 
 Step Functions 状态机编排一系列任务，对上传的音频/视频录音进行转录、摘要和敏感信息脱敏：
 
-- 触发一个 Lambda 函数收集输入细节（例如 Amazon S3 对象路径、元数据）并准备用于转录的 payload。
-- payload 通过 Amazon Bedrock Marketplace 发送给 OpenAI Whisper Large V3 Turbo 模型，生成录音的准实时转录。
-- 原始转录文本通过 Amazon Bedrock 传给 Anthropic 的 Claude Sonnet 3.5，由它生成简洁、连贯的对话或内容摘要。
-- 第二个 Lambda 函数校验摘要并将其转发到脱敏步骤。
-- 摘要经 Amazon Bedrock Guardrails 处理，自动脱敏 PII 及其他敏感数据。
-- 脱敏后的摘要会被存储，或通过 API 返回前端应用并展示给用户。
+1. 触发一个 Lambda 函数收集输入细节（例如 Amazon S3 对象路径、元数据）并准备用于转录的 payload。
+2. payload 通过 Amazon Bedrock Marketplace 发送给 OpenAI Whisper Large V3 Turbo 模型，生成录音的准实时转录。
+3. 原始转录文本通过 Amazon Bedrock 传给 Anthropic 的 Claude Sonnet 3.5，由它生成简洁、连贯的对话或内容摘要。
+4. 第二个 Lambda 函数校验摘要并将其转发到脱敏步骤。
+5. 摘要经 Amazon Bedrock Guardrails 处理，自动脱敏 PII 及其他敏感数据。
+6. 脱敏后的摘要会被存储，或通过 API 返回前端应用并展示给用户。
 
 ## 先决条件
 
@@ -67,7 +67,13 @@ Step Functions 状态机编排一系列任务，对上传的音频/视频录音�
 
 - 启用 PII 检测与处理
 - 将 PII 操作设置为 Redact
-- 添加相关的 PII 类型，例如：姓名与身份 电话号码 电子邮箱地址 实际地址 财务信息 其他敏感个人信息
+- 添加相关的 PII 类型，例如：
+    - 姓名与身份
+    - 电话号码
+    - 电子邮箱地址
+    - 实际地址
+    - 财务信息
+    - 其他敏感个人信息
 
 部署 guardrail 后，请记下 Amazon Resource Name（ARN），部署模型时会用到它。
 
@@ -75,15 +81,15 @@ Step Functions 状态机编排一系列任务，对上传的音频/视频录音�
 
 请完成以下步骤来部署 Whisper Large V3 Turbo 模型：
 
-- 在 Amazon Bedrock 控制台的导航窗格中，在 **Foundation models ** 下选择 **Model catalog **。
-- 搜索并选择 **Whisper Large V3 Turbo**。
-- 在选项菜单（三个点）中，选择 **Deploy**。
+1. 在 Amazon Bedrock 控制台的导航窗格中，在 **Foundation models ** 下选择 **Model catalog **。
+2. 搜索并选择 **Whisper Large V3 Turbo**。
+3. 在选项菜单（三个点）中，选择 **Deploy**。
 
 ![Amazon Bedrock 控制台展示筛选后的模型目录，其中包含 Whisper Large V3 Turbo 语音识别模型和部署选项](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/15/Picture3-1.png)
 
-- 按你的具体用例修改 endpoint 名称、实例数量和实例类型。本文使用默认设置。
-- 按你的用例修改 **Advanced settings** 部分。本文使用默认设置。
-- 选择 **Deploy**。
+4. 按你的具体用例修改 endpoint 名称、实例数量和实例类型。本文使用默认设置。
+5. 按你的用例修改 **Advanced settings** 部分。本文使用默认设置。
+6. 选择 **Deploy**。
 
 这会创建一个新的 [AWS Identity and Access Management](https://aws.amazon.com/iam/) IAM 角色并部署模型。
 
@@ -265,9 +271,13 @@ return content
 
 为避免产生不必要的费用，使用完毕后请务必删除为本方案预配的资源：
 
-- 删除 Amazon Bedrock guardrail：在 Amazon Bedrock 控制台的导航菜单中，选择 **Guardrails**。选择你的 guardrail，然后选择 **Delete**。
-- 删除通过 Amazon Bedrock Marketplace 部署的 Whisper Large V3 Turbo 模型：在 Amazon Bedrock 控制台的导航窗格中选择 **Marketplace deployments **。在 **Managed deployments** 部分，选中已部署的 endpoint 并选择 **Delete**。
-- 运行 `cdk destroy` 命令删除 AWS CDK 堆栈，该命令会删除 AWS 基础设施。
+1. 删除 Amazon Bedrock guardrail：
+    1. 在 Amazon Bedrock 控制台的导航菜单中，选择 **Guardrails**。
+    2. 选择你的 guardrail，然后选择 **Delete**。
+2. 删除通过 Amazon Bedrock Marketplace 部署的 Whisper Large V3 Turbo 模型：
+    1. 在 Amazon Bedrock 控制台的导航窗格中选择 **Marketplace deployments **。
+    2. 在 **Managed deployments** 部分，选中已部署的 endpoint 并选择 **Delete**。
+3. 运行 `cdk destroy` 命令删除 AWS CDK 堆栈，该命令会删除 AWS 基础设施。
 
 ## 结语
 

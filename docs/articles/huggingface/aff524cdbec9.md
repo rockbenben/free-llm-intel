@@ -5,16 +5,12 @@ original_title: Introducing Storage Regions on the HF Hub
 url: https://huggingface.co/blog/regions
 date: 2023-11-03
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: dd6a0d3d4bac
+body_sha: ea4697cf595d
 ---
-
-# Hub 推出存储区域（Storage Regions）功能
-
-本文另有中文版本 [简体中文](https://huggingface.co/blog/zh/regions)。
 
 作为 [Enterprise Hub](https://huggingface.co/enterprise) 计划的一部分，我们最近发布了 **Storage Regions（存储区域）** 支持。
 

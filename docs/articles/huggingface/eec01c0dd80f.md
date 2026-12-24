@@ -5,33 +5,16 @@ original_title: Introducing Daggr: Chain apps programmatically, inspect visually
 url: https://huggingface.co/blog/daggr
 date: 2026-01-29
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 5e3fcd7bd444
+body_sha: f00d68b8cc57
 translator: agent
 ---
 
-# 推出 Daggr：以编程方式串联应用，以可视化方式检查
-
-发布于
-					2026 年 1 月 29 日
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 **TL;DR：** [Daggr](https://github.com/gradio-app/daggr) 是一个全新的开源 Python 库，用于构建连接 Gradio 应用、ML 模型和自定义函数的 AI 工作流。它会自动生成一个可视化画布，你可以在里面查看中间输出、单独重跑某个步骤、管理复杂流水线的状态——而这一切只需几行 Python 代码！
+
+[原发布演示视频](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/daggr-blog/daggr.mp4)
 
 ## 目录
 
@@ -43,7 +26,7 @@ translator: agent
 
 ## 背景
 
-如果你构建过需要组合多个模型或多个处理步骤的 AI 应用，你一定懂那种痛：串联 API 调用、调试流水线、然后迷失在中间结果里。当一个 10 步工作流在第 5 步出问题时，你往往得把整个流程重跑一遍，只为看看发生了什么。
+如果你构建过需要组合多个模型或多个处理步骤的 AI 应用，可能遇到以下问题：串联 API 调用、调试流水线、然后难以追踪中间结果。当一个 10 步工作流在第 5 步出问题时，你往往得把整个流程重跑一遍，只为看看发生了什么。
 
 大多数开发者要么写脆弱的、难以调试的脚本，要么转向为生产流水线设计的重量级编排平台——而不是快速实验。
 
@@ -51,9 +34,9 @@ translator: agent
 
 **可视化你的代码流**：与拖拽连线式的节点 GUI 编辑器不同，Daggr 采用代码优先（code-first）的方式。你用 Python 定义工作流，可视化画布自动生成。这样两全其美：代码可以进版本控制，中间输出又能可视化查看。
 
-**检查并重跑任意步骤**：可视化画布不只是摆设。你可以查看任意节点的输出、修改输入、单独重跑某个步骤，而不必执行整条流水线。当你在调试一个 10 步工作流、只有第 7 步在捣乱时，这非常有用。你甚至可以提供"备份节点"——用一个模型或 Space 替换另一个——来构建有弹性的工作流。
+**检查并重跑任意步骤**：可视化画布支持交互调试。你可以查看任意节点的输出、修改输入、单独重跑某个步骤，而不必执行整条流水线。当你在调试一个 10 步工作流、仅第 7 步出错时，这非常有用。你甚至可以提供"备份节点"——用一个模型或 Space 替换另一个——提高工作流灵活性。
 
-**一等公民的 Gradio 集成**：Daggr 出自 Gradio 团队之手，与 Gradio Spaces 无缝协作。指向任意公开（或私有）Space，就能把它当作工作流中的一个节点。不需要适配器、不需要包装——引用 Space 名字和 API 端点即可。
+**原生 Gradio 集成**：Daggr 出自 Gradio 团队之手，与 Gradio Spaces 无缝协作。指向任意公开（或私有）Space，就能把它当作工作流中的一个节点。不需要适配器、不需要包装——引用 Space 名字和 API 端点即可。
 
 **状态持久化**：Daggr 会自动保存你的工作流状态、输入值、缓存结果、画布位置——随时可以从上次中断的地方继续。用"sheets（工作表）"还能在同一个应用里维护多个工作区。
 
@@ -112,15 +95,15 @@ graph = Graph(
 graph.launch()
 ```
 
-就这么简单。运行这个脚本，就会在 7860 端口自动启动一个可视化画布，同时给出可分享的在线链接：两个节点相连，每一步的输入可修改、输出可查看。
+就这么简单。运行这个脚本，就会在 7860 端口自动启动一个可视化画布，；公开分享链接需使用分享选项（见后文）。两个节点相连，每一步的输入可修改、输出可查看。
 
-[![App](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/daggr-blog/app1.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/daggr-blog/app1.png)
+[![Daggr 可视化工作流画布](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/daggr-blog/app1.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/daggr-blog/app1.png)
 
 ### 节点类型
 
 Daggr 支持三种节点：
 
-**GradioNode** 调用 Gradio Space 的 API 端点或本地运行的 Gradio 应用。传入 `run_locally=True` 时，Daggr 会自动克隆该 Space、创建隔离的虚拟环境并启动应用。如果本地执行失败，会平滑降级到远程 API。
+**GradioNode** 调用 Gradio Space 的 API 端点或本地运行的 Gradio 应用。传入 `run_locally=True` 时，Daggr 会自动克隆该 Space、创建隔离的虚拟环境并启动应用。文中称本地执行失败时会回退到远程 API；这可能将输入数据发送到外部服务，不应将该选项视为严格离线保证。
 
 ```
 node = GradioNode(
@@ -164,7 +147,7 @@ node = InferenceNode(
 
 ### 分享你的工作流
 
-用 Gradio 的隧道功能生成公开 URL：
+用 Gradio 隧道功能生成公开 URL（公开链接可能让他人访问工作流；请确认权限与数据范围）：
 
 ```
 graph.launch(share=True)
@@ -181,11 +164,11 @@ graph.launch(share=True)
 - **生成 3D 资产风格的图像以获得更好效果：** 我们使用 InferenceNode，通过 Inference Providers 调用 [Flux.2-klein-4B 模型](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B)。
 - **把输出图像交给 3D 生成器：** 我们将输出图像发送到托管在 Spaces 上的 Trellis.2 Space。
 
-> 本地运行的 Spaces 可能会在应用文件里把模型加载到 CUDA（`to.("cuda")`）或使用 ZeroGPU。如果想禁用这一行为、在 CPU 上运行模型（对没有 NVIDIA GPU 的设备很有用），可以复制（duplicate）你想用的 Space 再克隆。
+> 本地运行的 Spaces 可能会在应用文件里把模型加载到 CUDA（`.to("cuda")`）或使用 ZeroGPU。如果想禁用这一行为、在 CPU 上运行模型（对没有 NVIDIA GPU 的设备很有用），可以复制（duplicate）你想用的 Space 再克隆。
 
-最终生成的图如下。
+最终工作流画布如下。
 
-[![App](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/daggr-blog/app2.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/daggr-blog/app2.png)
+[![图像到 3D 资产的工作流](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/daggr-blog/app2.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/daggr-blog/app2.png)
 
 先写第一步——背景移除器。我们克隆并在本地运行[这个 Space](https://huggingface.co/spaces/merve/background-removal)。它运行在 CPU 上，耗时约 13 秒。如果你有 NVIDIA GPU，可以换成[这个应用](https://huggingface.co/spaces/hf-applications/background-removal)。
 
@@ -208,7 +191,7 @@ background_remover = GradioNode(
 )
 ```
 
-第二步，我们需要写一个辅助函数来缩小图像，并把它传给 `FnNode`。
+第二步，原文节选使用了 `Any` 与 `uuid`，需要在完整脚本中先导入。我们需要编写一个辅助函数来缩小图像，并把它传给 `FnNode`。
 
 ```
 from PIL import Image
@@ -250,7 +233,7 @@ downscaler = FnNode(
 )
 ```
 
-接下来用 Flux 模型写 `InferenceNode`。
+接下来用 Flux 模型写 `InferenceNode`。该节点可能调用收费的外部推理提供商。
 
 ```
 flux_enhancer = InferenceNode(
@@ -306,13 +289,7 @@ if __name__ == "__main__":
 
 Daggr 目前处于 beta 阶段，刻意保持轻量。API 在不同版本间可能变化；虽然我们在本地持久化工作流状态，但更新过程中仍有数据丢失的可能。如果你有功能需求或发现了 bug，请在[这里](https://github.com/gradio-app/daggr/issues)提 issue。我们期待你的反馈！带上 Gradio 在社交媒体上分享你的 daggr 工作流，有机会被精选展示。所有精选作品见[这里](https://huggingface.co/collections/ysharma/daggr-hf-spaces)。
 
-## 文中提到的模型 1
-
-## 文中提到的 Spaces 4
-
-## 文中提到的 Collections 1
-
-### 社区
+## 社区讨论节选（2026 年历史作者回复）
 
 ArseniyPerchik
 
@@ -322,9 +299,6 @@ ArseniyPerchik
 1 月 31 日编辑
 
 条件节点有考虑吗？我是说那种根据当前节点的输出来决定下一个执行哪个节点的节点。
-
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/1621947938344-noauth.png)](https://huggingface.co/abidlabs)
-
 
 abidlabs
 
@@ -340,45 +314,12 @@ hxgdzyuyi
 
 为什么不用 jupyternotebook
 
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/1621947938344-noauth.png)](https://huggingface.co/abidlabs)
-
-
 abidlabs
 
 本文作者
 
 2 月 5 日
 
-你在 Jupyter notebook 里运行 Daggr 遇到什么问题了吗？理论上应该是支持的，如果遇到问题，欢迎在这里提 issue：[https://github.com/gradio-app/daggr](https://github.com/gradio-app/daggr)
+你在 Jupyter Notebook 里运行 Daggr 遇到什么问题了吗？理论上应该是支持的，如果遇到问题，欢迎在这里提 issue：[https://github.com/gradio-app/daggr](https://github.com/gradio-app/daggr)
 
-MatthewFrank
-
-2 月 9 日
-
-对链式应用的可视化检查能力太棒了！能在保持可见性的同时以编程方式看到流程，对调试和理解系统行为非常重要。说到可视化系统流程，我一直在用 InfraSketch（[https://www.infrasketch.net/](https://www.infrasketch.net/)）来记录我们的应用架构——它能从通俗英语描述生成图表，还能通过对话进一步细化。作为 Daggr 这类工具的补充，它向整个团队传达系统设计非常得力。
-
-Funnelsflex
-
-2 月 21 日
-
-
-3 月 3 日编辑
-
-这是实现流水线透明度的扎实思路。在做 Funnelsflex 部署时，我们经常看到僵化的 UI 漏斗构建器和原始 Python 脚本灵活性之间的摩擦点。Daggr 似乎弥合了这个鸿沟：逻辑留在代码里该在的地方，同时提供标准 Gradio 链式应用通常缺失的可视化状态持久化。
-
-能单独重跑某个节点而不触发整个推理栈，对调试复杂的弹性工作流来说是个巨大的胜利。我很想看看它在高并发环境下如何处理状态管理，但就快速原型和"可检查"的 AI 应用而言，这是一个非常干净的实现。
-[https://funnelsflex.io/](https://funnelsflex.io/)
-
-
-
-
-
-
-
-
-
-## 文中提到的模型 1
-
-## 文中提到的 Spaces 4
-
-## 文中提到的 Collections 1
+*以上是当时作者的回复，不代表当前功能已经实现或支持范围已确认。*

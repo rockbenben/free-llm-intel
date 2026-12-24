@@ -1,16 +1,15 @@
 ---
 vendor: aws_bedrock
 title: How Trane gets building insights 60x faster with Amazon Bedrock AgentCore
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/how-trane-gets-building-insights-60x-faster-with-amazon-bedrock-agentcore
 date: 2026-09-22
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: da1d8073c84c
+body_sha: df8775f8c38c
 ---
-
 
 # How Trane gets building insights 60x faster with Amazon Bedrock AgentCore
 
@@ -60,6 +59,8 @@ To avoid the limitations of a monolithic design, the solution uses a multi-agent
 - **Navigation Assistant** – Returns the exact links and tools a user needs, from the tech support escalation form to the replacement-parts order page.
 
 This architecture is designed for extensibility. Teams can connect additional agents or tools, such as work order management systems and enterprise customer relationship management (CRM) systems, through AgentCore Gateway, a capability of Amazon Bedrock AgentCore, and open standards like the Model Context Protocol (MCP).
+
+[![Trane’s multi-agent architecture on Amazon Bedrock AgentCore, with specialized assistants connecting through AgentCore Gateway to Trane Cloud data](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/16/ML-21136-1.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/16/ML-21136-1.png)
 
 Figure 1: High-level architecture of Trane’s conversational agent on Amazon Bedrock AgentCore
 
@@ -130,3 +131,10 @@ Third, the team is opening their AgentCore Gateway to other engineering teams ac
 Fourth, the team is adding new tools at a rapid pace. One example already in progress: field offices currently perform deep cost savings analyses manually for each customer site. The team is building this as an agent tool so the analysis runs on demand through natural language, removing hours of manual work per engagement.
 
 ## About the authors
+
+- Senthil Chinnaiyan
+- Subbha Praveen Tadisetty
+- Alex Jones
+- Dave Shimko
+- KP Babu
+- Will Krinickas

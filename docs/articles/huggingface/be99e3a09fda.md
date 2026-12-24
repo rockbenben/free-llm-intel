@@ -5,18 +5,20 @@ original_title: Deploy Hugging Face models easily with Amazon SageMaker 🏎
 url: https://huggingface.co/blog/deploy-hugging-face-models-easily-with-amazon-sagemaker
 date: 2021-07-08
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: ok
-body_sha: 2d0552212795
+body_sha: 1a5bba111e4a
 ---
 
-# **用 Amazon SageMaker 轻松部署 Hugging Face 模型 🏎**
+![Hugging Face 与 AWS 合作原文封面](https://huggingface.co/blog/assets/17_the_partnership_amazon_sagemaker_and_hugging_face/cover.png)
 
-今年早些时候，[我们宣布了与 Amazon 的战略合作](https://huggingface.co/blog/the-partnership-amazon-sagemaker-and-hugging-face)，让企业更容易在 Amazon SageMaker 中使用 Hugging Face，更快交付前沿的机器学习能力。我们推出了新的 Hugging Face Deep Learning Containers（DLC），用于[在 Amazon SageMaker 中训练 Hugging Face Transformer 模型](https://huggingface.co/transformers/sagemaker.html#getting-started-train-a-transformers-model)。
+*历史发布指南：2021 年 7 月。下面的 SDK 与容器版本属于当时环境；创建 SageMaker 端点可能持续计费，部署前应核实当前版本、账户授权和费用。*
 
-今天，我们很高兴分享一个新的推理方案，让用 Amazon SageMaker 部署 Hugging Face Transformers 比以往任何时候都简单！借助新的 Hugging Face Inference DLC，你可以只再多写一行代码就把训练好的模型部署为推理服务；也可以从 [Model Hub](https://huggingface.co/models) 上 10,000+ 个公开模型中任选其一，用 Amazon SageMaker 部署。
+2021 年早些时候，[我们宣布了与 Amazon 的战略合作](https://huggingface.co/blog/the-partnership-amazon-sagemaker-and-hugging-face)，让企业更容易在 Amazon SageMaker 中使用 Hugging Face，更快交付前沿的机器学习能力。我们推出了新的 Hugging Face Deep Learning Containers（DLC），用于[在 Amazon SageMaker 中训练 Hugging Face Transformer 模型](https://huggingface.co/transformers/sagemaker.html#getting-started-train-a-transformers-model)。
+
+今天，我们很高兴分享一个新的推理方案，让用 Amazon SageMaker 部署 Hugging Face Transformers 比以往任何时候都简单！借助新的 Hugging Face Inference DLC，你可以只再多写一行代码就把训练好的模型部署为推理服务；也可以从发布时 [Model Hub](https://huggingface.co/models) 的 10,000 多个公开模型中选择兼容的模型，用 Amazon SageMaker 部署。
 
 在 SageMaker 上部署模型，你得到的是生产就绪的端点：在 AWS 环境内轻松扩缩、内置监控、海量企业级特性。这是一次出色的合作，希望大家都能用起来！
 
@@ -60,7 +62,7 @@ huggingface_model = HuggingFaceModel(...).deploy()
 
 ### **API - Inference Toolkit 说明**
 
-基于 `transformers pipelines`，我们设计了一套 API，让你轻松享受 `pipelines` 的全部能力。这个 API 的接口与 [🤗 Accelerated Inference API](https://api-inference.huggingface.co/docs/python/html/detailed_parameters.html) 相似：输入需要放在 `inputs` 键里；如果想要额外的受支持 `pipelines` 参数，可以放进 `parameters` 键。下面是请求示例。
+基于 `transformers pipelines`，我们设计了一套 API，让你轻松享受 `pipelines` 的全部能力。这个 API 的接口与 [🤗 Accelerated Inference API](https://api-inference.huggingface.co/docs/python/html/detailed_parameters.html) 相似：输入需要放在 `inputs` 键里；如果想要额外的受支持 `pipelines` 参数，可以放进 `parameters` 键。下方为原始请求示例。促销短信及其中电话号码仅是分类样本，不是联系指令。
 
 ```
 # text-classification request body
@@ -120,7 +122,9 @@ role = sagemaker.get_execution_role()
 
 部署在 SageMaker 上训练好的 Hugging Face 模型有两种方式：训练结束后立即部署；或者稍后部署，用 `model_data` 指向保存在 Amazon S3 上的模型。除了下面两种写法，你还可以用更底层的 SDK（如 `boto3`、`AWS CLI`）、`Terraform` 以及 CloudFormation 模板来实例化 Hugging Face 端点。
 
-#### **用 Estimator 类在训练结束后直接部署模型**
+#### 用 Estimator 类在训练结束后直接部署模型
+
+原文伪代码创建 huggingface_estimator，却在后面引用片段中没有定义的 hf_estimator。下方保留原例作说明。
 
 如果训练完直接部署，需要确保训练脚本保存了所有必需的模型工件，包括 tokenizer 和模型。训练后直接部署的好处是：SageMaker 模型容器的元数据会包含源训练任务，提供从训练任务到已部署模型的完整血缘。
 
@@ -148,7 +152,7 @@ data = {
 predictor.predict(data)
 ```
 
-发出请求后，可以再删除端点。
+原例随后删除它创建的端点；执行授权删除前后，应核实目标资源及计费是否停止。
 
 ```
 # delete endpoint
@@ -184,7 +188,7 @@ data = {
 predictor.predict(data)
 ```
 
-发出请求后，可以再删除端点：
+原例随后删除它创建的端点；执行授权删除前后，应核实目标资源及计费是否停止。
 
 ```
 # delete endpoint
@@ -195,7 +199,7 @@ predictor.delete_endpoint()
 
 要从 Hugging Face Model Hub 直接把模型部署到 Amazon SageMaker，需要在创建 `HuggingFaceModel` 时定义两个环境变量：
 
-- HF_MODEL_ID：定义模型 id，创建 SageMaker Endpoint 时会自动从 [huggingface.co/models](http://huggingface.co/models) 加载。🤗 Hub 上 10,000+ 模型都可以通过这个环境变量使用。
+- HF_MODEL_ID：定义模型 id，创建 SageMaker Endpoint 时会自动从 [huggingface.co/models](http://huggingface.co/models) 加载。发稿时 Hub 有 10,000 多个模型，但具体容器只能部署兼容的模型与任务。
 - HF_TASK：定义所用 🤗 Transformers pipeline 的任务。完整任务列表见[这里](https://huggingface.co/transformers/main_classes/pipelines.html)。
 
 ```
@@ -233,7 +237,7 @@ data = {
 predictor.predict(data)
 ```
 
-发出请求后，可以再删除端点。
+原例随后删除它创建的端点；执行授权删除前后，应核实目标资源及计费是否停止。
 
 ```
 # delete endpoint
@@ -249,12 +253,12 @@ predictor.delete_endpoint()
 答：你可以部署：
 
 - 任何在 Amazon SageMaker（或其他兼容平台）训练的 🤗 Transformers 模型，只要能适配 SageMaker Hosting 的设计；
-- Hugging Face [Model Hub](https://huggingface.co/models) 上 10,000+ 公开 Transformer 模型中的任何一个；或
+- Hugging Face [Model Hub](https://huggingface.co/models) 发布时 10,000 多个公开 Transformer 模型中兼容的模型；或
 - 托管在你 Hugging Face 付费账号里的私有模型！
 
 *问：Inference Toolkit 支持哪些 pipelines、哪些任务？*
 
-答：Inference Toolkit 和 DLC 支持任何 `transformers` `pipelines`。完整列表见[这里](https://huggingface.co/transformers/main_classes/pipelines.html)。
+答：Inference Toolkit 和 DLC 支持对应容器版本兼容的 transformers pipelines。完整列表见[这里](https://huggingface.co/transformers/main_classes/pipelines.html)。
 
 *问：托管 SageMaker 端点时必须用 `transformers pipelines` 吗？*
 
@@ -266,7 +270,7 @@ predictor.delete_endpoint()
 
 *问：为什么要用 Hugging Face Deep Learning Containers？*
 
-答：DLC 是充分测试、持续维护、经过优化的深度学习环境，无需安装、配置和维护。特别是，我们的推理 DLC 自带写好的 serving 栈，大幅降低了深度学习部署的技术门槛。
+答：DLC 是充分测试、持续维护、经过优化的深度学习环境，可减少安装、配置与维护工作，部署配置及安全控制仍需要落实。特别是，我们的推理 DLC 自带写好的 serving 栈，大幅降低了深度学习部署的技术门槛。
 
 *问：Amazon SageMaker 如何保护我的数据和代码？*
 

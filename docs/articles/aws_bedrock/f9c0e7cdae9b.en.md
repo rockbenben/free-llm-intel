@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Build an intelligent contract management solution with AWS Quick and Bedrock AgentCore
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/build-an-intelligent-contract-management-solution-with-amazon-quick-suite-and-bedrock-agentcore
 date: 2026-01-27
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: fbe211f201b7
+body_sha: 8da2e5523fc3
 ---
 
 # Build an intelligent contract management solution with AWS Quick and Bedrock AgentCore
@@ -33,9 +33,23 @@ This solution demonstrates an intelligent contract management system using Quick
 
 The components of the solution architecture include:
 
-- **Quick components:**  **Spaces** for contract management workflows **Chat agents** for conversational contract interactions **Knowledge bases** for integrating legal documents stored in Amazon S3 **Topics** for integrating structured contract data **Actions** for connecting to custom agents developed with Amazon Bedrock AgentCore **Flows** for recurring semi-manual document review processes **Automate** for daily and monthly contract automation tasks
-- **Multi-agent system powered by AgentCore:**  **Contract collaboration agent**: Central orchestrator coordinating workflow **Legal agent**: Analyzes legal terms and extracts key obligations **Risk agent**: Assesses financial and operational risks **Compliance agent**: Evaluates regulatory compliance
-- **Supporting infrastructure:**  [Amazon API Gateway](https://aws.amazon.com/api-gateway) and [AWS Lambda](https://aws.amazon.com/lambda) for managing API requests [Amazon Simple Storage Service (Amazon S3)](https://aws.amazon.com/s3/) for document storage [Amazon Redshift](https://aws.amazon.com/redshift) for structured data
+- **Quick components:**
+    - **Spaces** for contract management workflows
+    - **Chat agents** for conversational contract interactions
+    - **Knowledge bases** for integrating legal documents stored in Amazon S3
+    - **Topics** for integrating structured contract data
+    - **Actions** for connecting to custom agents developed with Amazon Bedrock AgentCore
+    - **Flows** for recurring semi-manual document review processes
+    - **Automate** for daily and monthly contract automation tasks
+- **Multi-agent system powered by AgentCore:**
+    - **Contract collaboration agent**: Central orchestrator coordinating workflow
+    - **Legal agent**: Analyzes legal terms and extracts key obligations
+    - **Risk agent**: Assesses financial and operational risks
+    - **Compliance agent**: Evaluates regulatory compliance
+- **Supporting infrastructure:**
+    - [Amazon API Gateway](https://aws.amazon.com/api-gateway) and [AWS Lambda](https://aws.amazon.com/lambda) for managing API requests
+    - [Amazon Simple Storage Service (Amazon S3)](https://aws.amazon.com/s3/) for document storage
+    - [Amazon Redshift](https://aws.amazon.com/redshift) for structured data
 
 ## Contract management workflow
 
@@ -50,11 +64,11 @@ The solution implements a streamlined contract management workflow that signific
 
 Let’s explore an example of processing a sample service agreement contract. The workflow consists of the following steps:
 
-- The **contract collaboration agent** identifies the document as requiring legal, risk, and compliance analysis.
-- The **legal agent** extracts parties, payment terms, and obligations.
-- The **risk agent** identifies financial exposure and negotiation leverage points.
-- The **compliance agent** evaluates regulatory requirements and flags potential issues.
-- The **contract collaboration agent** consolidates findings into a comprehensive report.
+1. The **contract collaboration agent** identifies the document as requiring legal, risk, and compliance analysis.
+2. The **legal agent** extracts parties, payment terms, and obligations.
+3. The **risk agent** identifies financial exposure and negotiation leverage points.
+4. The **compliance agent** evaluates regulatory requirements and flags potential issues.
+5. The **contract collaboration agent** consolidates findings into a comprehensive report.
 
 ## Prerequisites
 
@@ -72,10 +86,10 @@ In the following steps we set up the Quick components.
 
 Your AWS administrator can enable Quick by:
 
-- Signing in to the AWS Management Console
-- Navigating to Quick from the console
-- Subscribing to Quick service for your organization
-- Configuring identity and access management as needed
+1. Signing in to the AWS Management Console
+2. Navigating to Quick from the console
+3. Subscribing to Quick service for your organization
+4. Configuring identity and access management as needed
 
 After Quick is enabled, navigate to the [AWS Quick web interface](https://quicksight.aws.amazon.com/) and sign in with your credentials.
 
@@ -89,8 +103,11 @@ In Quick, create a new space called **Contract Management** to organize your con
 
 Follow these steps:
 
-- Navigate to** Knowledge bases**: In the Integrations section, select **Knowledge bases**.
-- Add Amazon S3 integration:  Select **Amazon S3** as your data source. Configure the S3 bucket that will store your contract documents. After the knowledge base is created, add it to the **Contract Management** space.
+1. Navigate to **Knowledge bases**: In the Integrations section, select **Knowledge bases**.
+2. Add Amazon S3 integration:
+    - Select **Amazon S3** as your data source.
+    - Configure the S3 bucket that will store your contract documents.
+    - After the knowledge base is created, add it to the **Contract Management** space.
 
 ![Knowledge Base integration with S3](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/01/26/ML-19870-image-3-1.jpeg)
 
@@ -98,19 +115,22 @@ Follow these steps:
 
 Follow these steps:
 
-- **Add dataset**: In the **Datasets** section, configure your contract data warehouse (Amazon Redshift) for structured contract data. Follow these instructions in [Creating a dataset from a database](https://docs.aws.amazon.com/quicksuite/latest/userguide/create-a-database-data-set.html) and wait until your dataset is configured.
-- **Add data topics**: In the **Topics** section, integrate structured contract data sources such as:  Contract databases Vendor information systems Compliance tracking systems
+1. **Add dataset**: In the **Datasets** section, configure your contract data warehouse (Amazon Redshift) for structured contract data. Follow these instructions in [Creating a dataset from a database](https://docs.aws.amazon.com/quicksuite/latest/userguide/create-a-database-data-set.html) and wait until your dataset is configured.
+2. **Add data topics**: In the **Topics** section, integrate structured contract data sources such as:
+    - Contract databases
+    - Vendor information systems
+    - Compliance tracking systems
 
 For adding topics in Quick, see [Adding datasets to a topic in AWS Quick Sight](https://docs.aws.amazon.com/quicksuite/latest/userguide/topics-data-add.html).
 
-- Add topics to your space: Add the relevant topics to your **Contract Management** space.
+3. Add topics to your space: Add the relevant topics to your **Contract Management** space.
 
 ## Setup part 2: Deploy Amazon Bedrock AgentCore
 
 Amazon Bedrock AgentCore provides enterprise-grade infrastructure for deploying AI agents with session isolation, where each session runs with isolated CPU, memory, and filesystem resources. This creates separation between user sessions, helping to safeguard stateful agent reasoning processes.
 
-- You can find the required code in this [GitHub repository](https://github.com/aws-samples/sample-industry-genai/tree/main/Intelligent-Contract-Management-with-QuickSuite-and-AgentCore). Go to the subfolder `legal-contract-solution/deployment`.
-- The solution includes a comprehensive `deploy_agents.py` script that handles the complete deployment of the AI agents to AWS using cloud-centered builds. These instructions require **Python>=3.10**.
+1. You can find the required code in this [GitHub repository](https://github.com/aws-samples/sample-industry-genai/tree/main/Intelligent-Contract-Management-with-QuickSuite-and-AgentCore). Go to the subfolder `legal-contract-solution/deployment`.
+2. The solution includes a comprehensive `deploy_agents.py` script that handles the complete deployment of the AI agents to AWS using cloud-centered builds. These instructions require **Python>=3.10**.
 
 ```
 pip3 install -r requirements.txt
@@ -121,10 +141,21 @@ python3 deploy_agents.py
 
 The deployment process is fully automated and handles:
 
-- **Dependency management**:  Automatically installs `bedrock-agentcore-starter-toolkit` if needed Verifies the required Python packages are available
-- **AWS infrastructure setup**:  Creates IAM roles with the necessary permissions for agent execution Sets up [Amazon Elastic Container Registry (Amazon ECR)](https://aws.amazon.com/ecr) repository for container images Configures [Amazon CloudWatch](https://aws.amazon.com/cloudwatch) logging for monitoring
-- **Agent deployment**:  Deploys four specialized agents Uses [AWS CodeBuild](https://aws.amazon.com/codebuild) for cloud-centered ARM64 container builds No local Docker required—the builds happen in AWS infrastructure
-- **Configuration management**:  Automatically configures agent communication protocols Sets up security boundaries between agents Establishes monitoring and observability
+- **Dependency management**:
+    - Automatically installs `bedrock-agentcore-starter-toolkit` if needed
+    - Verifies the required Python packages are available
+- **AWS infrastructure setup**:
+    - Creates IAM roles with the necessary permissions for agent execution
+    - Sets up [Amazon Elastic Container Registry (Amazon ECR)](https://aws.amazon.com/ecr) repository for container images
+    - Configures [Amazon CloudWatch](https://aws.amazon.com/cloudwatch) logging for monitoring
+- **Agent deployment**:
+    - Deploys four specialized agents
+    - Uses [AWS CodeBuild](https://aws.amazon.com/codebuild) for cloud-centered ARM64 container builds
+    - No local Docker required—the builds happen in AWS infrastructure
+- **Configuration management**:
+    - Automatically configures agent communication protocols
+    - Sets up security boundaries between agents
+    - Establishes monitoring and observability
 
 After the agents are deployed, you can see them in the Amazon Bedrock AgentCore console, as shown in the following figure.
 
@@ -134,7 +165,7 @@ After the agents are deployed, you can see them in the Amazon Bedrock AgentCore 
 
 Quick can connect to enterprise solutions and agents through actions integrations, making tools available to chat agents and automation workflows.
 
-**Deploy API Gateway and Lambda **
+**Deploy API Gateway and Lambda**
 
 Go to the subfolder `legal-contract-solution/deployment` and run the following command: `python3 deploy_quicksuite_integration.py`
 
@@ -147,8 +178,10 @@ This will provision [Amazon Cognito](https://aws.amazon.com/cognito) with a user
 
 In the **Actions** section, prepare the integration points that will connect to your agents deployed by AgentCore:
 
-- Get the OpenAPI specification file `quicksuite_openapi_schema.json` from the working folder.
-- In the **Integrations/Actions** section, go to **OpenAPI Specification**. Create a new OpenAPI integration by uploading the `api_gateway_openapi_schema.json` file, and enter the following **Name** and **Description** for the provided agents. Enter the endpoint with the URL by using the information from the `quicksuite_integration_config.json` file.  **Name**: Legal Contract Analyzer **Description**: Analyze a legal contract using AI agents for clause extraction, risk assessment, and compliance checking
+1. Get the OpenAPI specification file `quicksuite_openapi_schema.json` from the working folder.
+2. In the **Integrations/Actions** section, go to **OpenAPI Specification**. Create a new OpenAPI integration by uploading the `api_gateway_openapi_schema.json` file, and enter the following **Name** and **Description** for the provided agents. Enter the endpoint with the URL by using the information from the `quicksuite_integration_config.json` file.
+    - **Name**: Legal Contract Analyzer
+    - **Description**: Analyze a legal contract using AI agents for clause extraction, risk assessment, and compliance checking
 
 **Set up chat agent definition details**
 
@@ -156,13 +189,16 @@ In the **Chat agents** section, set up the following agent and enter the followi
 
 - **Name**: `Legal Contract AI Analyzer`
 - **Description**:  `An AI-powered system that analyzes legal contracts and performs comprehensive risk assessments using advanced machine learning capabilities to identify potential issues, compliance gaps, and contractual risks.`
-- **Agent identity: **  `You are an expert legal contract analysis AI system powered by advanced GenAI capabilities. Your purpose is to provide comprehensive contract review and risk assessment services.`
-- **Persona instructions: **  `Use the legal contract analyzer when possible. Always categorize risks by severity (High, Medium, Low). Highlight non-standard clauses, missing provisions, and potential compliance issues. Provide specific recommendations for contract improvements. When analyzing liability clauses, pay special attention to indemnification, limitation of liability, and force majeure provisions. Flag any unusual termination conditions or intellectual property concerns.`
+- **Agent identity:**   `You are an expert legal contract analysis AI system powered by advanced GenAI capabilities. Your purpose is to provide comprehensive contract review and risk assessment services.`
+- **Persona instructions:**   `Use the legal contract analyzer when possible. Always categorize risks by severity (High, Medium, Low). Highlight non-standard clauses, missing provisions, and potential compliance issues. Provide specific recommendations for contract improvements. When analyzing liability clauses, pay special attention to indemnification, limitation of liability, and force majeure provisions. Flag any unusual termination conditions or intellectual property concerns.`
 - **Communication style:** `Professional, precise, and analytical with clear legal terminology.`
-- **Response format: **  `Provide structured analysis with clear risk categorization, severity levels, and actionable recommendations. Use bullet points for key findings and numbered lists for prioritized recommendations.`
-- **Length: **  `Comprehensive analysis covering all critical aspects while maintaining clarity and focus on actionable insights.`
-- **Welcome message: **  `Welcome to the Legal Contract AI Analyzer. Upload contracts for intelligent analysis and risk assessment.`
-- **Suggested prompts: **  `Analyze this contract for potential legal risks and compliance issues` `Review the liability clauses in this agreement for red flags` `Assess the termination conditions and notice requirements in this contract`
+- **Response format:**   `Provide structured analysis with clear risk categorization, severity levels, and actionable recommendations. Use bullet points for key findings and numbered lists for prioritized recommendations.`
+- **Length:**   `Comprehensive analysis covering all critical aspects while maintaining clarity and focus on actionable insights.`
+- **Welcome message:**   `Welcome to the Legal Contract AI Analyzer. Upload contracts for intelligent analysis and risk assessment.`
+- **Suggested prompts:**
+    - `Analyze this contract for potential legal risks and compliance issues`
+    - `Review the liability clauses in this agreement for red flags`
+    - `Assess the termination conditions and notice requirements in this contract`
 
 ## Test your contract management solution
 

@@ -1,18 +1,18 @@
 ---
 vendor: aws_bedrock
-title: Accelerating software delivery with agentic QA automation using Amazon Nova Act
+title: 使用 Amazon Nova Act 实现智能体 QA 自动化，加速软件交付
 original_title: Accelerating software delivery with agentic QA automation using Amazon Nova Act
 url: https://aws.amazon.com/blogs/machine-learning/accelerating-software-delivery-with-agentic-qa-automation-using-amazon-nova-act
 date: 2026-03-31
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: c6b85041f442
+body_sha: e6599359540e
 ---
 
-# 使用 Amazon Nova Act 实现 agentic QA 自动化，加速软件交付
+# 使用 Amazon Nova Act 实现智能体 QA 自动化，加速软件交付
 
 质量保证（QA）自动化对现代软件交付至关重要。它能在进入生产前拦截回归问题、规模化验证用户旅程，并让功能发布更有把握。但传统的 QA 自动化方案脆弱，且要求专门的编程知识，反而拖慢了软件交付。
 
@@ -26,6 +26,8 @@ Amazon Nova Act 正是为解决这些挑战而生——这是一项 AWS 服务�
 
 QA Studio 提供用于管理 QA 自动化的 Web 前端、API 与 CLI，构建在无服务器 AWS 基础设施之上，并由 Amazon Nova Act 提供 agentic UI 自动化能力。你可以按需运行测试、自动排程，或将其作为持续集成与持续交付（CI/CD）pipeline 的一部分来触发。
 
+![图 1：Nova QA Studio 测试用例执行演示](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/03/26/output.gif)
+
 图 1 – Nova QA Studio 测试用例执行演示
 
 ### **自然语言测试管理**
@@ -34,11 +36,15 @@ Amazon Nova Act 会把自然语言指令转换为浏览器交互，包括导航�
 
 团队可以用 QA Studio，以自然语言定义测试步骤来创建并执行测试。用户可以通过由 [Amazon Bedrock AgentCore Browser,](https://aws.amazon.com/bedrock/agentcore/) 驱动的实时浏览器预览来创建测试套件，可以借助 [Amazon Bedrock](https://aws.amazon.com/bedrock/) 从用户旅程描述生成测试，也可以通过 [AWS Secrets Manager](https://aws.amazon.com/secrets-manager/) 安全录入数据，还可使用其他能力。Amazon Nova Act 把这些测试定义转换为浏览器动作，QA Studio 则提供界面，因此测试作者无需编写或维护代码即可创建和管理测试。
 
+![图 2：使用 User Journey Wizard 创建测试](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/03/26/image-qa-studio2.gif)
+
 图 2 – 使用 User Journey Wizard 创建测试
 
 ### **可自适应的视觉导航**
 
 Amazon Nova Act 的 computer use 模型依据应用的外观与上下文来导航，而非依赖与代码绑定的选择器。当设计师调整按钮位置或开发者重构组件结构时，测试会自动适应。这消除了传统框架中产生维护开销的脆弱性，使测试作者可以专注于应用应当做什么，而不是如何在代码中定位元素。QA Studio 提供界面供用户执行和监控测试，利用 Amazon Nova Act 的视觉导航完成 UI 自动化、数据抽取与状态校验。团队可以借此专注于交付功能，而不是维护测试基础设施。
+
+![图 3：QA Studio 测试与等效传统自动化代码对比](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/03/26/image-qa-studio3.png)
 
 图 3 – QA Studio 中的测试与等效的传统测试自动化代码对比
 
@@ -64,6 +70,8 @@ QA Studio 使用以下 AWS 服务：
 - [**Amazon S3**](https://aws.amazon.com/s3/) – 存储测试录制、截图、日志与追踪
 - [**Amazon EventBridge**](https://aws.amazon.com/eventbridge/) – 自动化测试运行排程
 
+![图 4：QA Studio 的 AWS 架构](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/03/26/image-qa-studio4.png)
+
 图 4 – QA Studio AWS 架构
 
 这种无服务器架构在所有 AWS 服务上提供自动扩缩容，并按使用量计费，具备基于消费的经济性。你仍然掌控安全策略、合规要求与定制需求。
@@ -74,9 +82,9 @@ QA Studio 以 [GitHub 仓库](https://github.com/aws-samples/sample-qa-studio)�
 
 在你的 AWS 账户中部署 QA Studio 的步骤如下：
 
-- 克隆 [GitHub 仓库](https://github.com/aws-samples/sample-qa-studio)。
-- 按照 README 指南使用 AWS CDK 部署基础设施。
-- 配置通知与 CI/CD 集成（可选）。
+1. 克隆 [GitHub 仓库](https://github.com/aws-samples/sample-qa-studio)。
+2. 按照 README 指南使用 AWS CDK 部署基础设施。
+3. 配置通知与 CI/CD 集成（可选）。
 
 完整部署说明请参阅 [QA Studio GitHub 仓库](https://github.com/aws-samples/sample-qa-studio)。该仓库包含 AWS CDK 模板以及在你自己的 AWS 环境中部署 QA Studio 所需的全部组件、指南与文档。
 
@@ -93,3 +101,7 @@ QA Studio 以 [GitHub 仓库](https://github.com/aws-samples/sample-qa-studio)�
 在[下一篇](https://aws.amazon.com/blogs/machine-learning/accelerating-software-delivery-with-agentic-qa-automation-using-amazon-nova-act-part-2/)中，我们将在此基础上进一步演示 QA Studio 如何通过组织与并行执行测试的测试套件，以及把 agentic 测试带入自动化 CI/CD pipeline 的命令行界面，来应对批量回归测试与 pipeline 集成。
 
 ## 关于作者
+
+- Vinicius Pedroni
+- Jan Wiemers
+- Ryan Canty

@@ -1,18 +1,20 @@
 ---
 vendor: anthropic
-title: Turn ideas into physical objects with Claude 3D Builds
-original_title:
+title: 用 Claude 3D Builds 将创意变成实体物品
+original_title: Turn ideas into physical objects with Claude 3D Builds
 url: https://claude.com/resources/articles/claude-3d-builds
 date: 2026-12-21
 lang: zh
-captured: 2026-12-23
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 3596ead5cec9
+body_sha: 27c92f497c36
 ---
 
-﻿今天，我们推出 [Claude 3D Builds](https://claude.ai/new/3d-builds)，这是一种新的 artifact 类型，可以使用 Claude 设计三维物体。描述你想制作的东西，例如定制收纳用品或能够自行活动的玩具，Claude 就会构建三维模型。你可以和 Claude 一起完善模型，再导出用于 3D 打印或自行制作的文件。无需任何计算机辅助设计（CAD）经验即可上手。
+借助 Claude 3D Builds，把创意变成三维模型，现已进入 beta。
+
+今天，我们推出 [Claude 3D Builds](https://claude.ai/new/3d-builds)，这是一种新的 artifact 类型，可以使用 Claude 设计三维物体。描述你想制作的东西，例如定制收纳用品或能够自行活动的玩具，Claude 就会构建三维模型。你可以和 Claude 一起完善模型，再导出用于 3D 打印或自行制作的文件。无需任何计算机辅助设计（CAD）经验即可上手。
 
 这是 Claude 如何帮助你设计实体物品的一次早期展示，也体现出 Claude Opus 5.6 和 Sonnet 5.6 在视觉推理及空间感知方面的改进。
 
@@ -32,6 +34,8 @@ Claude 3D Builds 今日在 Claude Pro、Max 和 Ultra 套餐中以 beta 版上�
 
 **制作：** Claude 会列出所需零件、各零件的制作方法及装配方式。下载文件后，可以在 3D 打印软件中打开，或继续在其他 CAD 程序中加工。不使用 3D 打印？Claude 也能通过可打印模板等方式帮助你制作。
 
+[观看原文视频：Claude 3D Builds 设计的带翅膀独角兽玩具](https://assets.claude.com/1c470a6abee452f8d39790ae297e46a03d5d1f11.mp4)
+
 用 Claude 3D Builds 和 Fable 5.2 设计的带翅膀独角兽玩具。推动它时，齿轮会带动四条腿小跑，同时扇动翅膀。
 
 ## 开始使用
@@ -49,77 +53,3 @@ Use 3D Builds to make a winged unicorn that walks and flaps its wings when I pus
 ```
 
 3D Builds 设计计入套餐用量限制，且每个设计比普通聊天消耗更多用量。我们的使用政策不允许制作武器或受版权保护的角色，Claude 被设计为拒绝此类请求。有关套餐用量、文件格式及当前支持范围的更多信息，请阅读[帮助中心文章](https://support.claude.com/en/articles/19151300)。
-
-文章
-
-2026 年 12 月 21 日
-
-### Claude Opus 5.6 和 Claude Sonnet 5.6
-
-更周全、更敏锐的模型，适合团队最常做的工作。Claude Opus 5.6 为复杂编程和三维设计带来新的深度，Claude Sonnet 5.6 则可提升日常报告、审查和缺陷修复的质量。
-
-Claude 应用
-
-另有 2 项
-
-：Claude Code 和 Claude Platform
-
-Claude CodeClaude Platform
-
-
-
-文章
-
-2026 年 12 月 17 日
-
-### 通过 Enterprise Frontier Safeguards 为符合资格的客户提供零数据保留
-
-Claude Platform
-
-文章
-
-2026 年 12 月 17 日
-
-### 在更多应用中、用更多语言与 Claude 语音交互，而非打字
-
-在电脑上几乎任何应用中口述，让 Claude 帮你写作，并将对话翻译成语音。
-
-Claude 应用
-
-文章
-
-2026 年 12 月 16 日
-
-### 让用户通过 Claude 账号注册并连接你的插件
-
-开发者现在可以为插件添加 Claude 登录选项。今日以 beta 版上线。
-
-Claude 应用
-
-文章
-
-2026 年 12 月 16 日
-
-### 推进 Claude for Microsoft 365
-
-Claude Enterprise
-
-文章
-
-2026 年 12 月 15 日
-
-### 让 Claude Science 更易于使用和分享
-
-研究人员现在可以在 Claude 中将 Claude Science 与其他项目及工具一同使用。
-
-Claude Science
-
-## 使用 Claude 改变组织的工作方式
-
-[查看定价](https://claude.com/pricing#api)[联系销售](https://claude.com/contact-sales)
-
-### 获取开发者通讯
-
-产品更新、操作指南、社区聚焦等内容，每月发送到你的邮箱。
-
-如果你希望接收每月开发者通讯，请提供电子邮箱地址。提交即表示你已知悉 Anthropic [隐私政策](https://www.anthropic.com/legal/privacy)，并可随时取消订阅。

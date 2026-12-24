@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Revolutionizing clinical trials with the power of voice and AI
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/revolutionizing-clinical-trials-with-the-power-of-voice-and-ai
 date: 2025-03-18
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: af5a5409ae7e
+body_sha: a2a7d404d9e9
 ---
 
 # Revolutionizing clinical trials with the power of voice and AI
@@ -37,12 +37,16 @@ In the domain of clinical trials, effective communication between patients and p
 
 The process flow consists of the following steps:
 
-- **Audio capture** – During patient visits or telemedicine sessions, the audio of the patient-physician interaction is recorded securely, with appropriate consent and privacy measures in place.
-- **Audio-to-text translation** – The recorded audio is processed through an advanced speech recognition (ASR) system, which converts the audio into text transcripts. This step provides an accurate and efficient conversion of spoken words into a format suitable for further analysis.
-- **Text preprocessing** – The transcribed text undergoes preprocessing steps, such as removing identifying information, formatting the data, and enforcing compliance with relevant data privacy regulations.
-- **LLM integration** – The preprocessed text is fed into a powerful LLM tailored for the healthcare and life sciences (HCLS) domain. The LLM analyzes the text, identifying key information relevant to the clinical trial, such as patient symptoms, adverse events, medication adherence, and treatment responses.
-- **Intelligent insights and recommendations** – Using its large knowledge base and advanced natural language processing (NLP) capabilities, the LLM provides intelligent insights and recommendations based on the analyzed patient-physician interaction. These insights can include:  Potential adverse event detection and reporting. Identification of protocol deviations or non-compliance. Recommendations for personalized patient care or adjustments to treatment regimens. Extraction of relevant data points for electronic health records (EHRs) and clinical trial databases.
-- **Data integration and reporting** – The extracted insights and recommendations are integrated into the relevant clinical trial management systems, EHRs, and reporting mechanisms. This streamlines the process of data collection, analysis, and decision-making for clinical trial stakeholders, including investigators, sponsors, and regulatory authorities.
+1. **Audio capture** – During patient visits or telemedicine sessions, the audio of the patient-physician interaction is recorded securely, with appropriate consent and privacy measures in place.
+2. **Audio-to-text translation** – The recorded audio is processed through an advanced speech recognition (ASR) system, which converts the audio into text transcripts. This step provides an accurate and efficient conversion of spoken words into a format suitable for further analysis.
+3. **Text preprocessing** – The transcribed text undergoes preprocessing steps, such as removing identifying information, formatting the data, and enforcing compliance with relevant data privacy regulations.
+4. **LLM integration** – The preprocessed text is fed into a powerful LLM tailored for the healthcare and life sciences (HCLS) domain. The LLM analyzes the text, identifying key information relevant to the clinical trial, such as patient symptoms, adverse events, medication adherence, and treatment responses.
+5. **Intelligent insights and recommendations** – Using its large knowledge base and advanced natural language processing (NLP) capabilities, the LLM provides intelligent insights and recommendations based on the analyzed patient-physician interaction. These insights can include:
+    1. Potential adverse event detection and reporting.
+    2. Identification of protocol deviations or non-compliance.
+    3. Recommendations for personalized patient care or adjustments to treatment regimens.
+    4. Extraction of relevant data points for electronic health records (EHRs) and clinical trial databases.
+6. **Data integration and reporting** – The extracted insights and recommendations are integrated into the relevant clinical trial management systems, EHRs, and reporting mechanisms. This streamlines the process of data collection, analysis, and decision-making for clinical trial stakeholders, including investigators, sponsors, and regulatory authorities.
 
 The solution offers the following potential benefits:
 
@@ -64,11 +68,11 @@ By integrating audio-to-text translation and LLM capabilities, we can streamline
 
 The process flow consists of the following steps:
 
-- **Audio capture and transcription** – During site visits, monitors record interviews with site personnel, capturing valuable insights and observations. These audio recordings are then converted into text using ASR and audio-to-text translation technologies.
-- **Document ingestion** – Relevant site documents, such as patient records, consent forms, and protocol manuals, are digitized and ingested into the system.
-- **LLM-powered data analysis** – The transcribed interviews and ingested documents are fed into a powerful LLM, which can understand and correlate the information from multiple sources. The LLM can identify key insights, potential issues, and areas of non-compliance by analyzing the content and context of the data.
-- **Case report form generation** – Based on the LLM’s analysis, a comprehensive case report form (CRF) is generated, summarizing the site visit findings, identifying potential risks or deviations, and providing recommendations for corrective actions or improvements.
-- **Decision support and site selection** – The CRFs and associated data can be further analyzed by the LLM to identify patterns, trends, and potential risks across multiple sites. This information can be used to support decision-making processes, such as site selection for future clinical trials, based on historical performance and compliance data.
+1. **Audio capture and transcription** – During site visits, monitors record interviews with site personnel, capturing valuable insights and observations. These audio recordings are then converted into text using ASR and audio-to-text translation technologies.
+2. **Document ingestion** – Relevant site documents, such as patient records, consent forms, and protocol manuals, are digitized and ingested into the system.
+3. **LLM-powered data analysis** – The transcribed interviews and ingested documents are fed into a powerful LLM, which can understand and correlate the information from multiple sources. The LLM can identify key insights, potential issues, and areas of non-compliance by analyzing the content and context of the data.
+4. **Case report form generation** – Based on the LLM’s analysis, a comprehensive case report form (CRF) is generated, summarizing the site visit findings, identifying potential risks or deviations, and providing recommendations for corrective actions or improvements.
+5. **Decision support and site selection** – The CRFs and associated data can be further analyzed by the LLM to identify patterns, trends, and potential risks across multiple sites. This information can be used to support decision-making processes, such as site selection for future clinical trials, based on historical performance and compliance data.
 
 The solution offers the following potential benefits:
 
@@ -88,11 +92,11 @@ Clinical trials are crucial for evaluating the safety and efficacy of investigat
 
 The process flow consists of the following steps:
 
-- **Audio data collection** – During clinical trial visits or follow-ups, audio recordings of patient-doctor interactions are captured, capturing detailed descriptions of adverse events or symptoms experienced by the participants. These audio recordings can be obtained through various channels, such as in-person visits, telemedicine consultations, or dedicated voice reporting systems.
-- **Audio-to-text transcription** – The audio recordings are processed through an audio-to-text translation system, converting the spoken words into written text format. ASR and NLP techniques provide accurate transcription, accounting for factors like accents, background noise, and medical terminology.
-- **Text data integration** – The transcribed text data is integrated with other sources of adverse event reporting, such as electronic case report forms (eCRFs), patient diaries, and medication logs. This comprehensive dataset provides a holistic view of the adverse events reported across multiple data sources.
-- **LLM analysis** – The integrated dataset is fed into an LLM specifically trained on medical and clinical trial data. The LLM analyzes the textual data, identifying patterns, extracting relevant information, and generating insights related to adverse event occurrences, severity, and potential causal relationships.
-- **Intelligent reporting and decision support** – The LLM generates detailed adverse event reports, highlighting key findings, trends, and potential safety signals. These reports can be presented to clinical trial teams, regulatory bodies, and safety monitoring committees, supporting informed decision-making processes. The LLM can also provide recommendations for further investigation, protocol modifications, or risk mitigation strategies based on the identified adverse event patterns.
+1. **Audio data collection** – During clinical trial visits or follow-ups, audio recordings of patient-doctor interactions are captured, capturing detailed descriptions of adverse events or symptoms experienced by the participants. These audio recordings can be obtained through various channels, such as in-person visits, telemedicine consultations, or dedicated voice reporting systems.
+2. **Audio-to-text transcription** – The audio recordings are processed through an audio-to-text translation system, converting the spoken words into written text format. ASR and NLP techniques provide accurate transcription, accounting for factors like accents, background noise, and medical terminology.
+3. **Text data integration** – The transcribed text data is integrated with other sources of adverse event reporting, such as electronic case report forms (eCRFs), patient diaries, and medication logs. This comprehensive dataset provides a holistic view of the adverse events reported across multiple data sources.
+4. **LLM analysis** – The integrated dataset is fed into an LLM specifically trained on medical and clinical trial data. The LLM analyzes the textual data, identifying patterns, extracting relevant information, and generating insights related to adverse event occurrences, severity, and potential causal relationships.
+5. **Intelligent reporting and decision support** – The LLM generates detailed adverse event reports, highlighting key findings, trends, and potential safety signals. These reports can be presented to clinical trial teams, regulatory bodies, and safety monitoring committees, supporting informed decision-making processes. The LLM can also provide recommendations for further investigation, protocol modifications, or risk mitigation strategies based on the identified adverse event patterns.
 
 The solution offers the following potential benefits:
 
@@ -112,11 +116,16 @@ In the healthcare domain, effective communication and accurate data capture are 
 
 The process flow consists of the following steps:
 
-- **Audio input collection** – Caregivers or healthcare professionals can record audio updates on a patient’s condition, mood, or relevant observations using a secure and user-friendly interface. This could be done through mobile devices, dedicated recording stations, or during virtual consultations.
-- **Audio-to-text transcription** – The recorded audio files are securely transmitted to a speech-to-text engine, which converts the spoken words into text format. Advanced NLP techniques provide accurate transcription, handling accents, medical terminology, and background noise.
-- **Text processing and contextualization** – The transcribed text is then fed into an LLM trained on various healthcare datasets, including medical literature, clinical guidelines, and deidentified patient records. The LLM processes the text, identifies key information, and extracts relevant context and insights.
-- **LLM-powered analysis and recommendations** – Using its sizeable knowledge base and natural language understanding capabilities, the LLM can perform various tasks, such as:  Identifying potential health concerns or risks based on the reported symptoms and observations. Suggesting personalized care plans or treatment options aligned with evidence-based practices. Providing recommendations for follow-up assessments, diagnostic tests, or specialist consultations. Flagging potential drug interactions or contraindications based on the patient’s medical history. Generating summaries or reports in a structured format for efficient documentation and communication.
-- **Integration with EHRs** – The analyzed data and recommendations from the LLM can be seamlessly integrated into the patient’s EHR, providing a comprehensive and up-to-date medical profile. This enables healthcare professionals to access relevant information promptly and make informed decisions during consultations or treatment planning.
+1. **Audio input collection** – Caregivers or healthcare professionals can record audio updates on a patient’s condition, mood, or relevant observations using a secure and user-friendly interface. This could be done through mobile devices, dedicated recording stations, or during virtual consultations.
+2. **Audio-to-text transcription** – The recorded audio files are securely transmitted to a speech-to-text engine, which converts the spoken words into text format. Advanced NLP techniques provide accurate transcription, handling accents, medical terminology, and background noise.
+3. **Text processing and contextualization** – The transcribed text is then fed into an LLM trained on various healthcare datasets, including medical literature, clinical guidelines, and deidentified patient records. The LLM processes the text, identifies key information, and extracts relevant context and insights.
+4. **LLM-powered analysis and recommendations** – Using its sizeable knowledge base and natural language understanding capabilities, the LLM can perform various tasks, such as:
+    1. Identifying potential health concerns or risks based on the reported symptoms and observations.
+    2. Suggesting personalized care plans or treatment options aligned with evidence-based practices.
+    3. Providing recommendations for follow-up assessments, diagnostic tests, or specialist consultations.
+    4. Flagging potential drug interactions or contraindications based on the patient’s medical history.
+    5. Generating summaries or reports in a structured format for efficient documentation and communication.
+5. **Integration with EHRs** – The analyzed data and recommendations from the LLM can be seamlessly integrated into the patient’s EHR, providing a comprehensive and up-to-date medical profile. This enables healthcare professionals to access relevant information promptly and make informed decisions during consultations or treatment planning.
 
 The solution offers the following potential benefits:
 
@@ -137,12 +146,12 @@ Efficient and accurate protocol design is crucial for successful study execution
 
 The process flow consists of the following steps:
 
-- **Audio input collection** – Clinical researchers, subject matter experts, and stakeholders provide audio inputs, such as recorded meetings, discussions, or interviews, related to the proposed clinical trial. These audio files can capture valuable insights, requirements, and domain-specific knowledge.
-- **Audio-to-text transcription** – Using ASR technology, the audio inputs are converted into text transcripts with high accuracy. This step makes sure that valuable information is captured and transformed into a format suitable for further processing by LLMs.
-- **Data integration** – Relevant data sources, such as previous clinical trial protocols, regulatory guidelines, scientific literature, and medical databases, are integrated into the workflow. These data sources provide contextual information and serve as a knowledge base for the LLM.
-- **LLM processing** – The transcribed text, along with the integrated data sources, is fed into a powerful LLM. The LLM uses its knowledge base and NLP capabilities to analyze the inputs, identify key elements, and generate a draft clinical trial protocol.
-- **Protocol refinement and review** – The draft protocol generated by the LLM is reviewed by clinical researchers, medical experts, and regulatory professionals. They provide feedback, make necessary modifications, and enforce compliance with relevant guidelines and best practices.
-- **Iterative improvement** – As the AI system receives feedback and correlated outcomes from completed clinical trials, it continuously learns and refines its protocol design capabilities. This iterative process enables the LLM to become more accurate and efficient over time, leading to higher-quality protocol designs.
+1. **Audio input collection** – Clinical researchers, subject matter experts, and stakeholders provide audio inputs, such as recorded meetings, discussions, or interviews, related to the proposed clinical trial. These audio files can capture valuable insights, requirements, and domain-specific knowledge.
+2. **Audio-to-text transcription** – Using ASR technology, the audio inputs are converted into text transcripts with high accuracy. This step makes sure that valuable information is captured and transformed into a format suitable for further processing by LLMs.
+3. **Data integration** – Relevant data sources, such as previous clinical trial protocols, regulatory guidelines, scientific literature, and medical databases, are integrated into the workflow. These data sources provide contextual information and serve as a knowledge base for the LLM.
+4. **LLM processing** – The transcribed text, along with the integrated data sources, is fed into a powerful LLM. The LLM uses its knowledge base and NLP capabilities to analyze the inputs, identify key elements, and generate a draft clinical trial protocol.
+5. **Protocol refinement and review** – The draft protocol generated by the LLM is reviewed by clinical researchers, medical experts, and regulatory professionals. They provide feedback, make necessary modifications, and enforce compliance with relevant guidelines and best practices.
+6. **Iterative improvement** – As the AI system receives feedback and correlated outcomes from completed clinical trials, it continuously learns and refines its protocol design capabilities. This iterative process enables the LLM to become more accurate and efficient over time, leading to higher-quality protocol designs.
 
 The solution offers the following potential benefits:
 
@@ -162,12 +171,12 @@ In the HCLS domain, effective communication and access to accurate information a
 
 The process flow consists of the following steps:
 
-- **Audio input** – The user, whether a patient, caregiver, or healthcare professional, can initiate the process by providing a voice query related to a specific disease or clinical trial. This could include questions about the disease itself, treatment options, ongoing trials, eligibility criteria, or other relevant information.
-- **Audio-to-text translation** – The audio input is converted into text using state-of-the-art speech recognition technology. This step makes sure that the user’s query is accurately transcribed and ready for further processing by the LLM.
-- **Data integration** – The system integrates various data sources, including clinical trial data, disease-specific information from reputable sources (such as PubMed or WebMD), and other relevant third-party resources. This comprehensive data integration makes sure that the LLM has access to a large knowledge base for generating accurate and comprehensive responses.
-- **LLM processing** – The transcribed query is fed into the LLM, which uses its natural language understanding capabilities to comprehend the user’s intent and extract relevant information from the integrated data sources. The LLM can provide intelligent responses, insights, and recommendations based on the query and the available data.
-- **Response generation** – The LLM generates a detailed, context-aware response addressing the user’s query. This response can be presented in various formats, such as text, audio (using text-to-speech technology), or a combination of both, depending on the user’s preferences and accessibility needs.
-- **Feedback and continuous improvement** – The system can incorporate user feedback mechanisms to improve its performance over time. This feedback can be used to refine the LLM’s understanding, enhance the data integration process, and make sure that the system remains up to date with the latest clinical trial and disease information.
+1. **Audio input** – The user, whether a patient, caregiver, or healthcare professional, can initiate the process by providing a voice query related to a specific disease or clinical trial. This could include questions about the disease itself, treatment options, ongoing trials, eligibility criteria, or other relevant information.
+2. **Audio-to-text translation** – The audio input is converted into text using state-of-the-art speech recognition technology. This step makes sure that the user’s query is accurately transcribed and ready for further processing by the LLM.
+3. **Data integration** – The system integrates various data sources, including clinical trial data, disease-specific information from reputable sources (such as PubMed or WebMD), and other relevant third-party resources. This comprehensive data integration makes sure that the LLM has access to a large knowledge base for generating accurate and comprehensive responses.
+4. **LLM processing** – The transcribed query is fed into the LLM, which uses its natural language understanding capabilities to comprehend the user’s intent and extract relevant information from the integrated data sources. The LLM can provide intelligent responses, insights, and recommendations based on the query and the available data.
+5. **Response generation** – The LLM generates a detailed, context-aware response addressing the user’s query. This response can be presented in various formats, such as text, audio (using text-to-speech technology), or a combination of both, depending on the user’s preferences and accessibility needs.
+6. **Feedback and continuous improvement** – The system can incorporate user feedback mechanisms to improve its performance over time. This feedback can be used to refine the LLM’s understanding, enhance the data integration process, and make sure that the system remains up to date with the latest clinical trial and disease information.
 
 The solution offers the following potential benefits:
 
@@ -189,11 +198,15 @@ In clinical trials, it’s crucial to gather accurate and comprehensive patient 
 
 The process flow consists of the following steps:
 
-- **Audio input** – Patients participating in clinical trials can provide their updates, symptoms, and feedback through voice recordings using a mobile application or a dedicated recording device.
-- **Audio-to-text transcription** – The recorded audio files are securely transmitted to a cloud-based infrastructure, where they undergo automated transcription using ASR technology. The audio is converted into text, providing accurate and verbatim transcripts.
-- **Data consolidation** – The transcribed patient reports are consolidated into a structured database, enabling efficient storage, retrieval, and analysis.
-- **LLM processing** – The consolidated textual data is then processed by an LLM trained on biomedical and clinical trial data. The LLM can perform various tasks, including:  **Natural language processing** – Extracting relevant information and identifying key symptoms, adverse events, or treatment responses from the patient reports. **Sentiment analysis** – Analyzing the emotional and psychological state of patients based on their language and tone, which can provide valuable insights into their overall well-being and treatment experience. **Pattern recognition** – Identifying recurring themes, trends, or anomalies across multiple patient reports, enabling early detection of potential safety concerns or efficacy signals. **Knowledge extraction** – Using the LLM’s understanding of biomedical concepts and clinical trial protocols to derive meaningful insights and recommendations from the patient data.
-- **Insights and reporting** – The processed data and insights derived from the LLM are presented through interactive dashboards, visualizations, and reports. These outputs can be tailored to different stakeholders, such as clinical researchers, medical professionals, and regulatory authorities.
+1. **Audio input** – Patients participating in clinical trials can provide their updates, symptoms, and feedback through voice recordings using a mobile application or a dedicated recording device.
+2. **Audio-to-text transcription** – The recorded audio files are securely transmitted to a cloud-based infrastructure, where they undergo automated transcription using ASR technology. The audio is converted into text, providing accurate and verbatim transcripts.
+3. **Data consolidation** – The transcribed patient reports are consolidated into a structured database, enabling efficient storage, retrieval, and analysis.
+4. **LLM processing** – The consolidated textual data is then processed by an LLM trained on biomedical and clinical trial data. The LLM can perform various tasks, including:
+    1. **Natural language processing** – Extracting relevant information and identifying key symptoms, adverse events, or treatment responses from the patient reports.
+    2. **Sentiment analysis** – Analyzing the emotional and psychological state of patients based on their language and tone, which can provide valuable insights into their overall well-being and treatment experience.
+    3. **Pattern recognition** – Identifying recurring themes, trends, or anomalies across multiple patient reports, enabling early detection of potential safety concerns or efficacy signals.
+    4. **Knowledge extraction** – Using the LLM’s understanding of biomedical concepts and clinical trial protocols to derive meaningful insights and recommendations from the patient data.
+5. **Insights and reporting** – The processed data and insights derived from the LLM are presented through interactive dashboards, visualizations, and reports. These outputs can be tailored to different stakeholders, such as clinical researchers, medical professionals, and regulatory authorities.
 
 The solution offers the following potential benefits:
 
@@ -208,6 +221,8 @@ By integrating audio-to-text translation and LLM capabilities, clinical trial sp
 ## Solution overview
 
 The following diagram illustrates the solution architecture.
+
+![Solution overview: patient reporting and analysis in clinical trials](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/03/06/ML-17371-solution.png)
 
 **Solution overview: patient reporting and analysis in clinical trials**
 
@@ -259,11 +274,11 @@ To deploy the solution, use [AWS CloudFormation template](https://aws-blogs-arti
 
 To test the application, complete the following steps:
 
-- On the Amazon S3 console, choose **Buckets** in the navigation pane.
-- Locate your bucket starting with [blog-hcls-assets](https://us-east-1.console.aws.amazon.com/s3/buckets/blog-hcls-assets?region=us-east-1&bucketType=general)-***.**
-- Navigate to the S3 prefix hcls-framework/samples-input-audio/. You will see sample audio files, which we reviewed earlier in this post.
-- Select these files, and on the **Actions **menu, choose **Copy**.![Select these files, and on the Actions menu, choose Copy.](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/03/06/ML-17371-img1.png)
-- For **Destination**, choose **Browse S3 **and navigate to the S3 path for hcls-framework/input-audio/.![For Destination, choose Browse S3 and navigate to the S3 path ](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/03/06/ML-17371-img2.png)
+1. On the Amazon S3 console, choose **Buckets** in the navigation pane.
+2. Locate your bucket starting with [blog-hcls-assets](https://us-east-1.console.aws.amazon.com/s3/buckets/blog-hcls-assets?region=us-east-1&bucketType=general)-*.
+3. Navigate to the S3 prefix hcls-framework/samples-input-audio/. You will see sample audio files, which we reviewed earlier in this post.
+4. Select these files, and on the **Actions** menu, choose **Copy**.![Select these files, and on the Actions menu, choose Copy.](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/03/06/ML-17371-img1.png)
+5. For **Destination**, choose **Browse S3** and navigate to the S3 path for hcls-framework/input-audio/.![For Destination, choose Browse S3 and navigate to the S3 path](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/03/06/ML-17371-img2.png)
 
 Copying these sample files will trigger an S3 event invoking the [AWS Lambda](https://aws.amazon.com/lambda) function audio-to-text. To review the invocations of the Lambda function on the AWS Lambda console, navigate to the audio-to-text function and then the **Monitor** tab, which contains detailed logs.
 
@@ -283,13 +298,13 @@ You can download a sample file and review the contents. You will notice the cont
 
 Now let’s run Anthropic’s Claude 3 Sonnet using the Lambda function hcls_clinical_trial_analysis to analyze the transcripts and generate a comprehensive report summarizing the key findings and conclusions from the clinical trial.
 
-- On the Lambda console, navigate to the function named hcls_clinical_trial_analysis.
-- Choose **Test**.
-- If the console prompts you to create a new test event, do so with default or no input to the test event.
+6. On the Lambda console, navigate to the function named hcls_clinical_trial_analysis.
+7. Choose **Test**.
+8. If the console prompts you to create a new test event, do so with default or no input to the test event.
 
 ![If the console prompts you to create a new test event, do so with default or no input to the test event.](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/03/06/ML-17371-img7.png)
 
-- Run the test event.
+9. Run the test event.
 
 To review the output, open the Lambda console and navigate to the function named hcls_clinical_trial_analysis, and then on the **Monitor tab**, for detailed logs, choose **View CloudWatch Logs**. In the logs, you will see your comprehensive report on the clinical trial.
 

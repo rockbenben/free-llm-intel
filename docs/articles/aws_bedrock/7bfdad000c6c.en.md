@@ -5,12 +5,11 @@ original_title: Extending public sector intelligence with Agentforce and AWS
 url: https://aws.amazon.com/blogs/machine-learning/extending-public-sector-intelligence-with-agentforce-and-aws
 date: 2026-09-22
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: f9346203e095
+body_sha: 101061f95a1b
 ---
-
 
 # Extending public sector intelligence with Agentforce and AWS
 
@@ -24,9 +23,13 @@ However, storage is only half the challenge. Without automation, you spend signi
 
 Two main flows work together to turn raw evidence into actionable investigative insights. The first flow moves unstructured media files and documents into Amazon S3 using the [External Storage of Files with Amazon S3 for Public Sector](https://help.salesforce.com/s/articleView?id=ind.psc_external_file_storage_amazons3.htm&language=en_US&type=5) connector. Figure 1 illustrates how Amazon S3 provides enterprise-scale storage infrastructure for storing large documents and media files.
 
+![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/15/Solution_Overview.png)
+
 Figure 1: Agentforce Public Sector and Amazon S3 integration
 
 Second, after data is in Amazon S3, an event-driven architecture asynchronously processes multimodal data using Amazon Bedrock Data Automation. Figure 2 shows how you can extend the storage solution to create an architecture pattern. This pattern transforms unstructured data into actionable insights and makes them available to Salesforce Agentforce through MCP.
+
+![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/15/Solution_OverviewMCP.png)
 
 Figure 2: Generating insights from unstructured data
 
@@ -62,17 +65,21 @@ Optionally, before configuring the Salesforce connection, you can validate your 
 
 After the Intelligent Media Processing solution is fully deployed, the outputs required to set up the MCP connections are available in AWS CloudFormation under the `McpGatewayStack` outputs. As shown in Figure 3, the primary outputs are `CognitoClientId`, `CognitoTokenEndpoint`, and `GatewayMcpEndpoint`.
 
+[![AWS CloudFormation stack outputs showing CognitoClientId, CognitoTokenEndpoint, and GatewayMcpEndpoint values](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/11/ML-20933-3.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/11/ML-20933-3.png)
+
 Figure 3: AWS CloudFormation outputs
 
 Agentforce authenticates with AWS through Amazon Cognito. You need the client secret from your Cognito app client to complete the MCP server registration in Salesforce.
 
 #### Step 2: Get client secret
 
-- Open Amazon Cognito on the AWS Management Console.
-- In **User Pools**, choose the User pool name created by the AWS CloudFormation template.
-- Choose the app client that corresponds to this user pool.
+1. Open Amazon Cognito on the AWS Management Console.
+2. In **User Pools**, choose the User pool name created by the AWS CloudFormation template.
+3. Choose the app client that corresponds to this user pool.
 
 Figure 4 displays the Amazon Cognito app client page, where you can find the Client secret.
+
+[![Amazon Cognito app client page with the Client secret field highlighted](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/11/ML-20933-4.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/11/ML-20933-4.png)
 
 Figure 4: Amazon Cognito client secret
 
@@ -82,15 +89,17 @@ With the AWS credentials in hand, you can now register the MCP server in Salesfo
 
 #### Step 3: Create MCP connection
 
-- In the Salesforce Setup console, open Quick Find and search for **API Catalog**, then choose **MCP Server** (see [Manage External MCP Servers](https://help.salesforce.com/s/articleView?id=platform.api_catalog_manage_manual_external_mcp_servers.htm&type=5)).
-- Choose **New**. Then choose **Register MCP Server** to create a connection.
-- Name the MCP server `AwsBdaResultsMcp` and set the description to `MCP server for accessing results from Amazon Bedrock Data Automation`.
-- Take the values gathered from AWS in Step 1 and 2 and input them into their corresponding fields, as illustrated by Figure 5, then choose **Create and Continue**.
+1. In the Salesforce Setup console, open Quick Find and search for **API Catalog**, then choose **MCP Server** (see [Manage External MCP Servers](https://help.salesforce.com/s/articleView?id=platform.api_catalog_manage_manual_external_mcp_servers.htm&type=5)).
+2. Choose **New**. Then choose **Register MCP Server** to create a connection.
+3. Name the MCP server `AwsBdaResultsMcp` and set the description to `MCP server for accessing results from Amazon Bedrock Data Automation`.
+4. Take the values gathered from AWS in Step 1 and 2 and input them into their corresponding fields, as illustrated by Figure 5, then choose **Create and Continue**.
+
+[![Salesforce Create Connection page for registering the MCP server with values from AWS](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/11/ML-20933-5.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/11/ML-20933-5.png)
 
 Figure 5: MCP Server create connection
 
-- Follow the prompts. When you reach the MCP Server Allowlist, choose one or more of the available tools that you want to use and that were deployed with the AWS CDK. In production, scope the allowlist to only the tools your agent requires. See the Security considerations section.
-- Choose **Save**.
+5. Follow the prompts. When you reach the MCP Server Allowlist, choose one or more of the available tools that you want to use and that were deployed with the AWS CDK. In production, scope the allowlist to only the tools your agent requires. See the Security considerations section.
+6. Choose **Save**.
 
 You have successfully connected your Amazon Bedrock AgentCore MCP server to Salesforce Agentforce.
 
@@ -102,23 +111,27 @@ Now that the MCP server is registered, you can add MCP tools to an existing Agen
 
 To integrate an external MCP server, use the new Agentforce Builder. The following steps use the Employee Agent template. You can apply this same MCP integration to other agent types (such as Service Agent or Customer Agent), though the exact navigation and configuration options might vary. If you have an agent that was built using the legacy Agentforce Builder, follow this guide to [Upgrade to New Builder](https://help.salesforce.com/s/articleView?id=ai.agent_setup_create_upgrade.htm&type=5).
 
-- From the App Launcher, open Agentforce Studio, then select **New Agent**. Select **Agentforce Employee Agent** from the available templates, then name it `Case Agent` or a name relevant to your use case.
-- In **Agentforce Builder**, create a new subagent. Enter `Media Processor` as the name and the following as the description: 
+1. From the App Launcher, open Agentforce Studio, then select **New Agent**. Select **Agentforce Employee Agent** from the available templates, then name it `Case Agent` or a name relevant to your use case.
+2. In **Agentforce Builder**, create a new subagent. Enter `Media Processor` as the name and the following as the description:
 `Subagent that handles all questions related to files, documents, photos, images, videos, or audio attached to the current case. Retrieves AI-generated insights from processed media and responds in natural language.`
 
-- Choose **Save**.
-- In the **Media Processor** Subagent, under the **Actions Available for Reasoning** section, choose **Add action**, then select **Add from Asset Library**. Search for the MCP tool you registered (searching `AwsBdaResultsMcp` narrows the results to the relevant tools). Figure 6 shows the connected MCP selected under the **Actions Available for Reasoning** section.
+3. Choose **Save**.
+4. In the **Media Processor** Subagent, under the **Actions Available for Reasoning** section, choose **Add action**, then select **Add from Asset Library**. Search for the MCP tool you registered (searching `AwsBdaResultsMcp` narrows the results to the relevant tools). Figure 6 shows the connected MCP selected under the **Actions Available for Reasoning** section.
+
+[![Agentforce Builder showing the registered MCP tool selected under Actions Available for Reasoning](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/11/ML-20933-6.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/11/ML-20933-6.png)
 
 Figure 6: Make MCP available for agent action
 
-- Under **Reasoning Instructions**, provide the subagent with instructions on what to do and how to reply. Use the following reasoning instruction template: 
+5. Under **Reasoning Instructions**, provide the subagent with instructions on what to do and how to reply. Use the following reasoning instruction template:
 `Handle all questions about files, documents, photos, images, videos, or audio attached to the current case. Run <MCP_PLACEHOLDER> to retrieve processed insights. If no insights are available, inform the user the attachment has not yet been processed. Don't fabricate content about unprocessed files.`
 
-- In place of `<MCP_PLACEHOLDER>`, enter `@` to reference a resource inline, then select the MCP associated with this subagent. Figure 7 shows the MCP referenced inline in the Reasoning Instructions.
+6. In place of `<MCP_PLACEHOLDER>`, enter `@` to reference a resource inline, then select the MCP associated with this subagent. Figure 7 shows the MCP referenced inline in the Reasoning Instructions.
+
+[![Reasoning Instructions field with the MCP referenced inline for the subagent](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/11/ML-20933-7.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/11/ML-20933-7.png)
 
 Figure 7: Add MCP to subagent
 
-- With the configuration complete, choose **Save** to preview the agent.
+7. With the configuration complete, choose **Save** to preview the agent.
 
 #### Step 5: Test and validate MCP integration
 
@@ -126,21 +139,27 @@ With Agentforce Builder, you can preview the agent and how it responds to questi
 
 To test the agent, set the `currentRecordId` context variable to the Record ID (the unique 18-character ID) of the case that you want to test. Then choose **Apply and Restart Session**. This sample uses the **Agentforce Employee Agent**. Other agent types might have different context variables preconfigured, so adjust accordingly.
 
+[![Preview panel in Agentforce Builder with the currentRecordId context variable set for testing](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/11/ML-20933-8.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/11/ML-20933-8.png)
+
 Figure 8: Preview context variables
 
 To test the configuration of the agent and verify that it can make an MCP callout to AWS, perform the following:
 
-- After you set the Context Variables to simulate a case that has media files uploaded to Amazon S3 and processed through this integration, open Preview. Enter a prompt that can trigger the subagent configured in Step 4, such as `Summarize the files for this case`.
-- The test succeeds when the agent returns a summary of each item associated with the case record, as shown in Figure 9.
+1. After you set the Context Variables to simulate a case that has media files uploaded to Amazon S3 and processed through this integration, open Preview. Enter a prompt that can trigger the subagent configured in Step 4, such as `Summarize the files for this case`.
+2. The test succeeds when the agent returns a summary of each item associated with the case record, as shown in Figure 9.
+
+[![Agent preview returning a natural language summary of the media files associated with the case](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/11/ML-20933-9.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/11/ML-20933-9.png)
 
 Figure 9: Preview outputs
 
-- To see how the Agentforce agent produced this output, review the **Summary** outputs. They provide a natural language summary of the trace, explaining the steps the agent took to handle the request (see Figure 10).
+3. To see how the Agentforce agent produced this output, review the **Summary** outputs. They provide a natural language summary of the trace, explaining the steps the agent took to handle the request (see Figure 10).
+
+[![Summary trace showing the steps the agent took to retrieve insights through MCP](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/11/ML-20933-10.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/11/ML-20933-10.png)
 
 Figure 10: Summary of action
 
-- If there are any changes needed to get the expected outputs, modify the prompt in Agentforce Builder and select **Save** before testing again in Preview.
-- After you are satisfied with the outputs, you can deploy this agent or subagent into the agent interfaces your organization uses.
+4. If there are any changes needed to get the expected outputs, modify the prompt in Agentforce Builder and select **Save** before testing again in Preview.
+5. After you are satisfied with the outputs, you can deploy this agent or subagent into the agent interfaces your organization uses.
 
 ## Extend this pattern to your own use case
 
@@ -180,3 +199,7 @@ This pattern extends well beyond evidence management to public sector workflows 
 The full sample code is available on the [GitHub repo](https://github.com/aws-samples/sample-extending-public-sector-intelligence-with-Agentforce-and-AWS). You can also explore extending the solution with additional Amazon Bedrock Data Automation output types. Another option is to integrate Amazon Bedrock Knowledge Bases, the fully managed capability for Retrieval Augmented Generation (RAG), to support RAG-based Q&A across large evidence collections.
 
 ## About the authors
+
+- Christian Ramirez
+- Bridget Concannon
+- Varun Ghatge

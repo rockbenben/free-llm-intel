@@ -5,11 +5,11 @@ original_title: How Carbon Arc builds data pipelines in hours with Amazon Bedroc
 url: https://aws.amazon.com/blogs/machine-learning/how-carbon-arc-builds-data-pipelines-in-hours-with-amazon-bedrock-agentcore
 date: 2026-12-07
 lang: zh
-captured: 2026-12-08
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: dfadaa735c40
+body_sha: 6161492ff8bc
 ---
 
 # Carbon Arc 如何借助 Amazon Bedrock AgentCore 在数小时内构建数据管道
@@ -41,7 +41,7 @@ body_sha: dfadaa735c40
 
 下图展示了这套架构。各入口调用 AgentCore runtime 上的平台。skill 调用 Amazon Bedrock 中的 Claude，工具访问 [Amazon Simple Storage Service (Amazon S3)](https://aws.amazon.com/s3/) 和 [Amazon EMR](https://aws.amazon.com/emr/) 上的数据，并通过 AgentCore Gateway 访问 GitHub 和 Linear。
 
-![MACARON 架构：从入口到 AgentCore runtime、Amazon Bedrock 中的 Claude，以及经由 AgentCore Gateway 的数据工具](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/02/ML-22368-1.png)
+[![MACARON 架构：从入口到 AgentCore runtime、Amazon Bedrock 中的 Claude，以及经由 AgentCore Gateway 的数据工具](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/02/ML-22368-1.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/02/ML-22368-1.png)
 
 图 1：Amazon Bedrock AgentCore 上的 MACARON 架构
 
@@ -68,7 +68,7 @@ body_sha: dfadaa735c40
 
 代码生成变快之后，瓶颈转移到了人工评审，这也是端到端交付的中位时间仍有 36 天的原因。当我们为一份 2,240 列的证券申报数据资产优先安排评审时，它在数据规格定稿后四天就交付给了客户。图 2 展示了时间花在了哪里。
 
-![证券申报数据资产从数据规格到交付客户的时间线，对比构建与评审耗时](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/02/ML-22368-2.png)
+[![证券申报数据资产从数据规格到交付客户的时间线，对比构建与评审耗时](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/02/ML-22368-2.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/02/ML-22368-2.png)
 
 图 2：首次交付客户的端到端耗时，以及证券申报数据资产的时间去向
 
@@ -96,3 +96,7 @@ Carbon Arc 用 AgentCore 把管道上线从数周的手写代码变成一次约�
 本文不构成对任何结果或成果的保证。Carbon Arc 没有义务在未来采用文中提到的任何特定方法。本文内容与观点属于第三方作者，AWS 不对本文内容或准确性负责。
 
 ## 关于作者
+
+- Connor Moore
+- Shashank Ramachandran
+- David Roberts

@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Build a serverless audio summarization solution with Amazon Bedrock and Whisper
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/build-a-serverless-audio-summarization-solution-with-amazon-bedrock-and-whisper
 date: 2025-06-06
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: afc18bf96f55
+body_sha: 173302e36675
 ---
 
 # Build a serverless audio summarization solution with Amazon Bedrock and Whisper
@@ -29,11 +29,11 @@ The solution highlights the power of integrating serverless technologies with ge
 
 The workflow consists of the following steps:
 
-- The React application is hosted in an S3 bucket and served to users through CloudFront for fast, global access. API Gateway handles interactions between the frontend and backend services.
-- Users upload audio or video files directly from the app. These recordings are stored in a designated S3 bucket for processing.
-- An [Amazon EventBridge](https://aws.amazon.com/eventbridge/) rule detects the S3 upload event and triggers the Step Functions state machine, initiating the AI-powered processing pipeline.
-- The state machine performs audio transcription, summarization, and redaction by orchestrating multiple Amazon Bedrock models in sequence. It uses Whisper for transcription, Claude for summarization, and Guardrails to redact sensitive data.
-- The redacted summary is returned to the frontend application and displayed to the user.
+1. The React application is hosted in an S3 bucket and served to users through CloudFront for fast, global access. API Gateway handles interactions between the frontend and backend services.
+2. Users upload audio or video files directly from the app. These recordings are stored in a designated S3 bucket for processing.
+3. An [Amazon EventBridge](https://aws.amazon.com/eventbridge/) rule detects the S3 upload event and triggers the Step Functions state machine, initiating the AI-powered processing pipeline.
+4. The state machine performs audio transcription, summarization, and redaction by orchestrating multiple Amazon Bedrock models in sequence. It uses Whisper for transcription, Claude for summarization, and Guardrails to redact sensitive data.
+5. The redacted summary is returned to the frontend application and displayed to the user.
 
 The following diagram illustrates the state machine workflow.
 
@@ -41,12 +41,12 @@ The following diagram illustrates the state machine workflow.
 
 The Step Functions state machine orchestrates a series of tasks to transcribe, summarize, and redact sensitive information from uploaded audio/video recordings:
 
-- A Lambda function is triggered to gather input details (for example, Amazon S3 object path, metadata) and prepare the payload for transcription.
-- The payload is sent to the OpenAI Whisper Large V3 Turbo model through the Amazon Bedrock Marketplace to generate a near real-time transcription of the recording.
-- The raw transcript is passed to Anthropic’s Claude Sonnet 3.5 through Amazon Bedrock, which produces a concise and coherent summary of the conversation or content.
-- A second Lambda function validates and forwards the summary to the redaction step.
-- The summary is processed through Amazon Bedrock Guardrails, which automatically redacts PII and other sensitive data.
-- The redacted summary is stored or returned to the frontend application through an API, where it is displayed to the user.
+1. A Lambda function is triggered to gather input details (for example, Amazon S3 object path, metadata) and prepare the payload for transcription.
+2. The payload is sent to the OpenAI Whisper Large V3 Turbo model through the Amazon Bedrock Marketplace to generate a near real-time transcription of the recording.
+3. The raw transcript is passed to Anthropic’s Claude Sonnet 3.5 through Amazon Bedrock, which produces a concise and coherent summary of the conversation or content.
+4. A second Lambda function validates and forwards the summary to the redaction step.
+5. The summary is processed through Amazon Bedrock Guardrails, which automatically redacts PII and other sensitive data.
+6. The redacted summary is stored or returned to the frontend application through an API, where it is displayed to the user.
 
 ## Prerequisites
 
@@ -66,7 +66,13 @@ For instructions for creating guardrails in Amazon Bedrock, refer to [Create a g
 
 - Enable PII detection and handling
 - Set PII action to Redact
-- Add the relevant PII types, such as:  Names and identities Phone numbers Email addresses Physical addresses Financial information Other sensitive personal information
+- Add the relevant PII types, such as:
+    - Names and identities
+    - Phone numbers
+    - Email addresses
+    - Physical addresses
+    - Financial information
+    - Other sensitive personal information
 
 After you deploy the guardrail, note the Amazon Resource Name (ARN), and you will be using this when deploys the model.
 
@@ -74,15 +80,15 @@ After you deploy the guardrail, note the Amazon Resource Name (ARN), and you wil
 
 Complete the following steps to deploy the Whisper Large V3 Turbo model:
 
-- On the Amazon Bedrock console, choose **Model catalog **under **Foundation models **in the navigation pane.
-- Search for and choose **Whisper Large V3 Turbo**.
-- On the options menu (three dots), choose **Deploy**.
+1. On the Amazon Bedrock console, choose **Model catalog** under **Foundation models** in the navigation pane.
+2. Search for and choose **Whisper Large V3 Turbo**.
+3. On the options menu (three dots), choose **Deploy**.
 
 ![Amazon Bedrock console displaying filtered model catalog with Whisper Large V3 Turbo speech recognition model and deployment option](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/05/15/Picture3-1.png)
 
-- Modify the endpoint name, number of instances, and instance type to suit your specific use case. For this post, we use the default settings.
-- Modify the **Advanced settings** section to suit your use case. For this post, we use the default settings.
-- Choose **Deploy**.
+4. Modify the endpoint name, number of instances, and instance type to suit your specific use case. For this post, we use the default settings.
+5. Modify the **Advanced settings** section to suit your use case. For this post, we use the default settings.
+6. Choose **Deploy**.
 
 This creates a new [AWS Identity and Access Management](https://aws.amazon.com/iam/) IAM role and deploys the model.
 
@@ -264,9 +270,13 @@ Security is a critical aspect of this solution, and we’ve implemented several 
 
 To prevent unnecessary charges, make sure to delete the resources provisioned for this solution when you’re done:
 
-- Delete the Amazon Bedrock guardrail:  On the Amazon Bedrock console, in the navigation menu, choose **Guardrails**. Choose your guardrail, then choose **Delete**.
-- Delete the Whisper Large V3 Turbo model deployed through the Amazon Bedrock Marketplace:  On the Amazon Bedrock console, choose **Marketplace deployments **in the navigation pane. In the **Managed deployments** section, select the deployed endpoint and choose **Delete**.
-- Delete the AWS CDK stack by running the command `cdk destroy`, which deletes the AWS infrastructure.
+1. Delete the Amazon Bedrock guardrail:
+    1. On the Amazon Bedrock console, in the navigation menu, choose **Guardrails**.
+    2. Choose your guardrail, then choose **Delete**.
+2. Delete the Whisper Large V3 Turbo model deployed through the Amazon Bedrock Marketplace:
+    1. On the Amazon Bedrock console, choose **Marketplace deployments** in the navigation pane.
+    2. In the **Managed deployments** section, select the deployed endpoint and choose **Delete**.
+3. Delete the AWS CDK stack by running the command `cdk destroy`, which deletes the AWS infrastructure.
 
 ## Conclusion
 

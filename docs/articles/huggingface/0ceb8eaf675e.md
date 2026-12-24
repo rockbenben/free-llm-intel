@@ -5,16 +5,16 @@ original_title: Hugging Face partners with TruffleHog to Scan for Secrets
 url: https://huggingface.co/blog/trufflesecurity-partnership
 date: 2024-09-04
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: ok
-body_sha: cc0379d0b7c9
+body_sha: d6b7e29594f4
 ---
 
-# Hugging Face 与 TruffleHog 合作扫描密钥
-
 我们很高兴宣布与 Truffle Security 建立合作与集成，把 TruffleHog 强大的密钥（secret）扫描能力带到我们的平台上——这也是[我们持续安全承诺](https://huggingface.co/blog/2024-security-features)的一部分。
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/trufflesecurity-partnership/truffle_security_landing_page.png)
 
 TruffleHog 是一个开源工具，用于检测并验证代码中的密钥泄露。它针对主流 SaaS 和云厂商备有广泛的检测器，可以扫描文件和仓库中的敏感信息，如凭据、token 和加密密钥。
 
@@ -37,6 +37,8 @@ TruffleHog 是一个开源工具，用于检测并验证代码中的密钥泄露
 即便我们已经替你扫描，自己用 trufflehog 扫一遍仓库仍然有价值。例如你可能已经轮换掉了泄露的密钥，想确认它们以"未验证"状态出现；或者你想手工检查未验证密钥是否仍构成威胁。
 
 等 LFS 支持到位后，我们最终会迁移到 TruffleHog 的 Hugging Face 原生扫描命令 `trufflehog huggingface`。
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/token-leak-email-example.png)
 
 ## TruffleHog 的 Hugging Face 原生扫描器
 

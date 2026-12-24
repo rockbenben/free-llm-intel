@@ -1,15 +1,17 @@
 ---
 vendor: anthropic
-title: Turn ideas into physical objects with Claude 3D Builds | Claude by Anthropic
-original_title: 
+title: Turn ideas into physical objects with Claude 3D Builds
+original_title: Turn ideas into physical objects with Claude 3D Builds
 url: https://claude.com/resources/articles/claude-3d-builds
 date: 2026-12-21
 lang: en
-captured: 2026-12-23
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 8b5eb7b755f3
+body_sha: c1dff020d408
 ---
+
+Go from idea to 3D model with Claude 3D Builds, now in beta.
 
 Today, we’re launching [Claude 3D Builds (opens in new tab)](https://claude.ai/new/3d-builds), a new type of artifact for designing 3D objects with Claude. Describe what you want to make, like custom storage or toys that move on their own, and Claude builds a 3D model. Refine the model with Claude, then export it to 3D print or build yourself. You don’t need any experience with computer-aided design (CAD) to get started.
 
@@ -31,6 +33,8 @@ Every build starts with a conversation and ends with files you can use to make r
 
 **Build it:** Claude lays out the parts you need, how to make each one, and how they all fit together. Download the files and open them in your 3D printing software, or keep working in another CAD program. Not 3D printing? Claude can also help you build in other ways, including with printable templates.
 
+[Watch original video: A winged unicorn toy designed with Claude 3D Builds](https://assets.claude.com/1c470a6abee452f8d39790ae297e46a03d5d1f11.mp4)
+
 A winged unicorn toy designed with Claude 3D Builds and Fable 5.2. Push it along, and the gears make its legs trot and its wings flap.
 
 ## Getting started
@@ -48,77 +52,3 @@ Use 3D Builds to make a winged unicorn that walks and flaps its wings when I pus
 ```
 
 3D Builds designs count toward your plan’s usage limits, and each design uses more than a typical chat. Our usage policy doesn't allow weapons or copyrighted characters, and Claude is designed to decline those requests. For more on plan usage, file formats, and what’s currently supported, read our [Help Center article (opens in new tab)](https://support.claude.com/en/articles/19151300).
-
-Article
-
-Dec 21, 2026
-
-### Claude Opus 5.6 and Claude Sonnet 5.6
-
-More thorough, more perceptive models for the work teams do most. Claude Opus 5.6 brings new depth to complex coding and 3D design, and Claude Sonnet 5.6 can bring higher quality to everyday reports, reviews, and bug fixes.
-
-Claude apps
-
-2 more
-
-: Claude Code and Claude Platform
-
-Claude CodeClaude Platform
-
-(opens in new tab)
-
-Article
-
-Dec 17, 2026
-
-### Offer zero data retention with Enterprise Frontier Safeguards to your eligible customers
-
-Claude Platform
-
-Article
-
-Dec 17, 2026
-
-### Talk instead of type with Claude in more apps and languages
-
-Dictate in almost any app on your computer, have Claude help you write, and translate conversations out loud.
-
-Claude apps
-
-Article
-
-Dec 16, 2026
-
-### Let users sign up and connect to your plugin with their Claude account
-
-Developers can now add Claude as a sign in option for their plugin. Available today in beta.
-
-Claude apps
-
-Article
-
-Dec 16, 2026
-
-### Advancing Claude for Microsoft 365
-
-Claude Enterprise
-
-Article
-
-Dec 15, 2026
-
-### Making Claude Science easier to use and share
-
-Researchers can now use Claude Science alongside their other projects and tools in Claude.
-
-Claude Science
-
-## Transform how your organization operates with Claude
-
-[See pricing](https://claude.com/pricing#api)[Contact sales](https://claude.com/contact-sales)
-
-### Get the developer newsletter
-
-Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.
-
-Please provide your email address if you'd like to receive our monthly developer newsletter. By submitting, you acknowledge the Anthropic [Privacy Policy(opens in new tab)](https://www.anthropic.com/legal/privacy) and can unsubscribe at any time.

@@ -5,11 +5,11 @@ original_title: How DiDi built intelligent contact center QA with Amazon Bedrock
 url: https://aws.amazon.com/blogs/machine-learning/how-didi-built-intelligent-contact-center-qa-with-amazon-bedrock
 date: 2026-09-08
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 0764f332c687
+body_sha: a0b3946e35a1
 ---
 
 # 滴滴如何用 Amazon Bedrock 构建智能联络中心 QA
@@ -26,10 +26,10 @@ body_sha: 0764f332c687
 
 随着业务扩张、QA 标准快速演进，现有的第三方 QA 方案缺乏透明度和灵活性。滴滴 IBG CX 团队面临四个核心挑战：
 
-- **QA 判断缺乏可追溯性。** QA 判断会影响合规审计结果和服务改进的优先级。然而现有系统是一个不透明的封闭系统，看不到推理过程；而人工抽查又受制于处理量和成本。两种方式都无法为过去的决策留下审计轨迹。
-- **服务场景的组合复杂度。** 客服运营横跨多种语言与多条业务线，每种组合都受各自的合规标准和 QA 规则约束。随着组合数量成倍增长，规则维护成本不断攀升，一致性也越来越难以保证。
-- **对 QA 标准变化响应缓慢。** 随着业务演进，QA 标准频繁变动。每次变更都需要重新培训 QA 分析师或更新执行规范，于是出现新旧标准并存的过渡期，产生不一致的结果。
-- **缺乏主动的趋势发现能力。** 当某一类问题在短时间窗口内激增时，运营团队只能逐条阅读工单并人工统计才能发现。早期识别趋势并及时干预几乎不可能。
+1. **QA 判断缺乏可追溯性。** QA 判断会影响合规审计结果和服务改进的优先级。然而现有系统是一个不透明的封闭系统，看不到推理过程；而人工抽查又受制于处理量和成本。两种方式都无法为过去的决策留下审计轨迹。
+2. **服务场景的组合复杂度。** 客服运营横跨多种语言与多条业务线，每种组合都受各自的合规标准和 QA 规则约束。随着组合数量成倍增长，规则维护成本不断攀升，一致性也越来越难以保证。
+3. **对 QA 标准变化响应缓慢。** 随着业务演进，QA 标准频繁变动。每次变更都需要重新培训 QA 分析师或更新执行规范，于是出现新旧标准并存的过渡期，产生不一致的结果。
+4. **缺乏主动的趋势发现能力。** 当某一类问题在短时间窗口内激增时，运营团队只能逐条阅读工单并人工统计才能发现。早期识别趋势并及时干预几乎不可能。
 
 为应对这些挑战，滴滴 IBG CX 团队与 AWS 合作，在 Amazon Bedrock 上构建了一套自有的智能 QA 系统。团队选择 Amazon Bedrock 有三个原因。第一，它通过单一 API 提供与模型无关的广泛基础模型访问，团队可以为每条 pipeline 选择最合适的模型，而无需重新设计架构。第二，它内置的治理与安全控制能把敏感的客服数据留在滴滴的网络边界之内，并提供此前第三方方案所缺乏的透明度与可管控性。这些控制包括通过由 AWS PrivateLink 驱动的 Amazon Virtual Private Cloud（Amazon VPC）端点建立私有连接、传输中与静态加密，以及通过 AWS Identity and Access Management（IAM）实现的细粒度访问控制。第三，Amazon Bedrock Guardrails 提供可配置的防护措施，例如内容过滤和敏感信息脱敏，为团队按照负责任的 AI 实践构建 QA 系统奠定了基础。
 
@@ -39,17 +39,17 @@ body_sha: 0764f332c687
 
 下图展示了端到端的系统架构：从双渠道数据接入，经预处理进入由 Amazon Bedrock 驱动的三条 pipeline。
 
-![双渠道接触数据经预处理流入 Amazon Bedrock 上的意图、评估和 VOC pipeline](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/31/ML-21371-1.png)
+[![双渠道接触数据经预处理流入 Amazon Bedrock 上的意图、评估和 VOC pipeline](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/31/ML-21371-1.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/31/ML-21371-1.png)
 
 图 1：系统架构。双渠道数据经预处理流入由 Amazon Bedrock 驱动的三条并行 pipeline，产出带有完整推理的结构化输出
 
 预处理层接入在线聊天和电话数据，将其归一化为统一的 schema，再分发到三条并行 pipeline。整体流程如下：
 
-- **数据接入与预处理。** 在线聊天和电话转写文本（通过语音转文字）经过各渠道专属的预处理，产出供下游消费的统一对话格式。
-- **意图 pipeline。** 验证客服代表标注的接触原因（CR、Sub-CR）是否准确，并在不正确时推荐替代分类。它还会独立分析标记为「Other」的工单（即无法归入现有分类体系的工单），以识别分类体系的覆盖缺口。
-- **评估 pipeline。** 在单次大语言模型（LLM）调用中，同时对每张工单执行多项合规评分和业务洞察（BI）分析。
-- **VOC pipeline。** 由运营团队按需触发，对特定时间窗口内的一批相似工单执行聚合分析，产出结构化的分析报告。
-- **输出。** 交付各 pipeline 的结构化结果，供运营团队查询和可视化。
+1. **数据接入与预处理。** 在线聊天和电话转写文本（通过语音转文字）经过各渠道专属的预处理，产出供下游消费的统一对话格式。
+2. **意图 pipeline。** 验证客服代表标注的接触原因（CR、Sub-CR）是否准确，并在不正确时推荐替代分类。它还会独立分析标记为「Other」的工单（即无法归入现有分类体系的工单），以识别分类体系的覆盖缺口。
+3. **评估 pipeline。** 在单次大语言模型（LLM）调用中，同时对每张工单执行多项合规评分和业务洞察（BI）分析。
+4. **VOC pipeline。** 由运营团队按需触发，对特定时间窗口内的一批相似工单执行聚合分析，产出结构化的分析报告。
+5. **输出。** 交付各 pipeline 的结构化结果，供运营团队查询和可视化。
 
 由于该系统要在大规模上对真实客户对话进行评分和分类，负责任 AI 控制被内置其中。我们使用 Amazon Bedrock Guardrails 在敏感信息（例如个人身份信息 PII）到达模型之前进行遮蔽，并应用上下文接地（grounding）检查，对缺乏依据的回答打上标记，从而减少幻觉式判断。除 Guardrails 之外，系统并不把模型输出当作最终结果：对于规则可判定的标准，一个程序化的后校验层会拿模型的判断与原始对话重新核对。例如，报告的拼写错误只在客服代表自己的消息中核对，通过与否的阈值也按核对后的数量来判定，而不是用模型自己的计数。可计算的事实（例如客服响应等待时长）在代码中确定性地推导出来再注入 prompt，而不是留给模型去推断。这些控制措施，再加上每个评分都附带完整推理链供人工审阅，使系统的合规决策在生产环境中保持可审计、可靠。
 
@@ -74,7 +74,7 @@ body_sha: 0764f332c687
 
 下图展示了评估 pipeline 如何把外部配置组装成统一 prompt，并产出结构化输出。
 
-![评估 pipeline 在 Amazon Bedrock 上把外部配置组装成统一 prompt，产出结构化的合规评分与业务洞察](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/31/ML-21371-2.png)
+[![评估 pipeline 在 Amazon Bedrock 上把外部配置组装成统一 prompt，产出结构化的合规评分与业务洞察](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/31/ML-21371-2.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/31/ML-21371-2.png)
 
 图 2：评估 pipeline。外部配置被动态组装为统一 prompt，由 Amazon Bedrock 处理，产出结构化的合规评分与业务洞察
 
@@ -157,9 +157,9 @@ VOC pipeline 按需触发，用于分析特定时间窗口内的大批接触记�
 
 VOC pipeline 采用三阶段方法：**并行提取** → **问题聚类** → **报告生成**，每个阶段都精确控制 LLM 可见的信息范围。
 
-- **并行提取。** 每个对话独立调用 LLM 提取结构化字段：问题类型、用户情绪、解决结果、根本原因等。这一阶段的工单天然可以并行处理。
-- **问题聚类。** 用 embedding 模型计算提取出的问题类型标签之间的语义相似度，把同义表述合并（例如「未付取消费」和「取消费未支付」），然后按工单频次排序，显现影响最大的问题。由于这一阶段使用 embedding 距离和统计排序，而不是 LLM 生成，结果具有确定性和可复现性。
-- **报告生成。** LLM 基于高频簇生成分析报告，涵盖摘要、痛点分析和可执行的改进建议。
+1. **并行提取。** 每个对话独立调用 LLM 提取结构化字段：问题类型、用户情绪、解决结果、根本原因等。这一阶段的工单天然可以并行处理。
+2. **问题聚类。** 用 embedding 模型计算提取出的问题类型标签之间的语义相似度，把同义表述合并（例如「未付取消费」和「取消费未支付」），然后按工单频次排序，显现影响最大的问题。由于这一阶段使用 embedding 距离和统计排序，而不是 LLM 生成，结果具有确定性和可复现性。
+3. **报告生成。** LLM 基于高频簇生成分析报告，涵盖摘要、痛点分析和可执行的改进建议。
 
 **示例：** 当取消费投诉在短时间内于拉美多个市场激增时，运营团队触发了一次 VOC 分析。几分钟内，系统就从多语言对话中识别出主要根本原因和高频触发场景，并产出一份带有可执行建议的结构化报告。这项工作此前需要数小时的人工阅读与汇总。
 
@@ -184,3 +184,9 @@ VOC pipeline 采用三阶段方法：**并行提取** → **问题聚类** → *
 要了解更多本文所用服务的信息，请参阅 [Amazon Bedrock 用户指南](https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html)。关于在 AWS 上构建 LLM 应用和联络中心 AI 的相关指引，请参阅 [AI | AWS Contact Center](https://aws.amazon.com/blogs/contact-center/tag/ai/)。如果你有兴趣构建类似的智能 QA 系统，可以了解 [Amazon Bedrock](https://aws.amazon.com/bedrock/)，或联系 [AWS Generative AI Innovation Center](https://aws.amazon.com/ai/generative-ai/innovation-center/)。
 
 ## 关于作者
+
+- Fei Huang
+- Raphael Hua
+- Ziqi Zhu
+- Hongliang Xiao
+- Martin Zheng

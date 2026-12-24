@@ -5,33 +5,13 @@ original_title: Open LLM Leaderboard: DROP deep dive
 url: https://huggingface.co/blog/open-llm-leaderboard-drop
 date: 2023-12-01
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: c3915ff33c92
+body_sha: 324a58dd50c3
 ---
 
-# Open LLM Leaderboard: DROP deep dive
-
-					December 1, 2023
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-This article is also available in Chinese [简体中文](https://huggingface.co/blog/zh/open-llm-leaderboard-drop).
+Also available in [Simplified Chinese](https://huggingface.co/blog/zh/open-llm-leaderboard-drop).
 
 Recently, [three new benchmarks](https://twitter.com/clefourrier/status/1722555555338956840) were added to the [Open LLM Leaderboard](https://huggingface.co/spaces/HuggingFaceH4/open_llm_leaderboard): Winogrande, GSM8k and DROP, using the original implementations reproduced in the [EleutherAI Harness](https://github.com/EleutherAI/lm-evaluation-harness/). A cursory look at the scores for DROP revealed something strange was going on, with the overwhelming majority of models scoring less than 10 out of 100 on their f1-score! We did a deep dive to understand what was going on, come with us to see what we found out!
 
@@ -39,9 +19,13 @@ Recently, [three new benchmarks](https://twitter.com/clefourrier/status/17225555
 
 DROP (Discrete Reasoning Over Paragraphs) is an evaluation where models must extract relevant information from English-text paragraphs before executing discrete reasoning steps on them (for example, sorting or counting items to arrive at the correct answer, see the table below for examples). The metrics used are custom f1 and exact match scores.
 
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/open-llm-leaderboard/drop/drop_example.png)
+
 Examples of reasoning and paragraph from the original article.
 
 We added it to the Open LLM Leaderboard three weeks ago, and observed that the f1-scores of pretrained models followed an unexpected trend: when we plotted DROP scores against the leaderboard original average (of ARC, HellaSwag, TruthfulQA and MMLU), which is a reasonable proxy for overall model performance, we expected DROP scores to be correlated with it (with better models having better performance). However, this was only the case for a small number of models, and all the others had a very low DROP f1-score, below 10.
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/open-llm-leaderboard/drop/drop_bimodal.png)
 
 Two trends can be observed in the DROP scores: some follow the average (in diagonal), others are stuck around 5 (vertical line on the right of the graph).
 
@@ -51,10 +35,10 @@ During our first deeper dive in these surprising behavior, we observed that the 
 
 Normalization happens in several steps, both for generation and gold:
 
-- **Split on separators** `|`, `-`, or   The beginning sequence of the generation `10\n\nPassage:` contain no such separator, and is therefore considered a single entity after this step.
-- **Punctuation removal** The first token then becomes `10\n\nPassage` (`:` is removed)
-- **Homogenization of numbers** Every string that can be cast to float is considered a number and cast to float, then re-converted to string. `10\n\nPassage` stays the same, as it cannot be cast to float, whereas the gold `10` becomes `10.0`.
-- **Other steps** A lot of other normalization steps ensue (removing articles, removing other whitespaces, etc.) and our original example becomes `10 passage 2011.0 census recorded population of 1001360.0`.
+1. **Split on separators** `|`, `-`, or ` ` The beginning sequence of the generation `10\n\nPassage:` contain no such separator, and is therefore considered a single entity after this step.
+2. **Punctuation removal** The first token then becomes `10\n\nPassage` (`:` is removed)
+3. **Homogenization of numbers** Every string that can be cast to float is considered a number and cast to float, then re-converted to string. `10\n\nPassage` stays the same, as it cannot be cast to float, whereas the gold `10` becomes `10.0`.
+4. **Other steps** A lot of other normalization steps ensue (removing articles, removing other whitespaces, etc.) and our original example becomes `10 passage 2011.0 census recorded population of 1001360.0`.
 
 However, the overall score is not computed on the string, but on the bag of words (BOW) extracted from the string, here `{'recorded', 'population', 'passage', 'census', '2011.0', '1001360.0', '10'}`, which is compared with the BOW of the gold, also normalized in the above manner, `{10.0}`. As you can see, they don’t intersect, even though the model predicted the correct output!
 
@@ -68,13 +52,13 @@ You can give analyzing the results a try [in the Zeno project here](https://hub.
 
 The Zeno team found two even more concerning features:
 
-- Not a single model got a correct result on floating point answers
-- High quality models which generate long answers actually have a lower f1-score
+1. Not a single model got a correct result on floating point answers
+2. High quality models which generate long answers actually have a lower f1-score
 
 At this point, we believed that both failure cases were actually caused by the same root factor: using `.` as a stopword token (to end the generations):
 
-- Floating point answers are systematically interrupted before their generation is complete
-- Higher quality models, which try to match the few-shot prompt format, will generate `Answer\n\nPlausible prompt for the next question.`, and only stop during the plausible prompt continuation after the actual answer on the first `.`, therefore generating too many words and getting a bad f1 score.
+1. Floating point answers are systematically interrupted before their generation is complete
+2. Higher quality models, which try to match the few-shot prompt format, will generate `Answer\n\nPlausible prompt for the next question.`, and only stop during the plausible prompt continuation after the actual answer on the first `.`, therefore generating too many words and getting a bad f1 score.
 
 We hypothesized that both these problems could be fixed by using `\n` instead of `.` as an end of generation stop word.
 
@@ -83,6 +67,8 @@ We hypothesized that both these problems could be fixed by using `\n` instead of
 So we gave it a try! We investigated using `\n` as the end of generation token on the available results. We split the generated answer on the first `\n` it contained, if one was present, and recomputed the scores. *Note that this is only an approximation of the correct result, as it won't fix answers that were cut too early on `.` (for example floating point answers) - but it also won’t give unfair advantage to any model, as all of them were affected by this problem. However it’s the best we could do without rerunning models (as we wanted to keep the community posted as soon as possible).*
 
 The results we got were the following - splitting on `\n` correlates really well with other scores and therefore with overall performance.
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/open-llm-leaderboard/drop/drop_partial_fix.png)
 
 We can see in orange that the scores computed on the new strings correlate much better with the average performance.
 
@@ -101,12 +87,3 @@ One take away of this investiguation is the value in having the many eyes of the
 We hope that interested members of the community will join forces with academics working on DROP evaluation to fix both its scoring and its normalization. We'd love it becomes usable again, as the dataset itself is really quite interesting and cool. We encourage you to provide feedback on how we should evaluate DROP [on this issue](https://github.com/EleutherAI/lm-evaluation-harness/issues/1050).
 
 Thanks to the many community members who pointed out issues on DROP scores, and many thanks to the EleutherAI Harness and Zeno teams for their great help on this issue.
-
-### Community
-
-Westcoastpure
-
-Apr 27, 2025
-
-
-edited Apr 27, 2025

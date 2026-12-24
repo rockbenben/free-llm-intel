@@ -1,15 +1,15 @@
 ---
 vendor: aws_bedrock
-title: Optimize reasoning models like DeepSeek with Prompt Optimization on Amazon Bedrock
+title: 在 Amazon Bedrock 上使用 Prompt Optimization 优化 DeepSeek 等推理模型
 original_title: Optimize reasoning models like DeepSeek with Prompt Optimization on Amazon Bedrock
 url: https://aws.amazon.com/blogs/machine-learning/optimize-reasoning-models-like-deepseek-with-prompt-optimization-on-amazon-bedrock
 date: 2025-03-10
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: cbf3518c80aa
+body_sha: 2dc8b3e2a017
 ---
 
 # 在 Amazon Bedrock 上使用 Prompt Optimization 优化 DeepSeek 等推理模型
@@ -115,7 +115,7 @@ Remember, your goal is to answer as precisely and accurately as possible!
 
 前面两个例子展示了 Prompt Optimization 如何为 DeepSeek R1 这类模型在缩短输出 token 的同时改善结果。我们还将提示词优化应用于 HLE 中的 400 道问题。下表汇总了结果。
 
-| **实验** | **总体准确率** | **提示词 token 平均数** | **补全 token 平均数（思考 + 回答）** | **token 平均数（仅回答）** | **token 平均数（仅思考）** | **思考完成百分比（最大输出 token 为 6,000）** |
+| **实验** |**总体准确率** |**提示词 token 平均数** |**补全 token 平均数（思考 + 回答）** |**token 平均数（仅回答）** |**token 平均数（仅思考）** |**思考完成百分比（最大输出 token 为 6,000）** |
 | --- | --- | --- | --- | --- | --- | --- |
 | 基线 DeepSeek | 8.75 | **288** | 3334 | 271 | 3063 | 80.0% |
 | Prompt Optimization 后的 DeepSeek | 11 | 326 | 1925 | 27 | 1898 | 90.3% |

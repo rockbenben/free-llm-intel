@@ -5,14 +5,14 @@ original_title: Claude for Financial Advisors
 url: https://claude.com/resources/articles/claude-for-financial-advisors
 date: 2026-10-27
 lang: zh
-captured: 2026-10-28
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: b7091be33738
+body_sha: a5fe0f32cdff
 ---
 
-# 正式推出 Claude for Financial Advisors
+理财顾问现在可将 Claude 接入自己依赖的托管机构、投资组合平台、CRM 和规划工具，并使用针对顾问日常工作设计的新技能。
 
 今天，我们发布 Claude for Financial Advisors，这是一套连接器与工作流技能，旨在协助完成研究、准备和文档类任务——这些任务占用了顾问的时间，使他们无法投入到面向客户的工作中。
 
@@ -80,24 +80,6 @@ Claude for Financial Advisors 的设计让顾问始终处于掌控之中，关�
 当 Claude 处理会议准备、跟进草稿和销售管道回顾这类行政任务时，顾问可以把更多时间用于服务客户。顾问机构可以扩大客户基础，并提供更多客户需要的服务，如税务、遗产、保险和退休规划。
 
 以下是客户和生态合作伙伴对与 Claude 合作的看法：
-
-![zocks](https://assets.claude.com/05a6a0c1132f543d0537102984022c0c90774dde.png)
-
-> “优质的财务建议取决于了解客户生活中正在发生什么，而不只是他们账户里有什么，”Zocks 首席执行官兼联合创始人 Mark Gilbert 表示。“Claude 与 Zocks 之间扩展的合作，把过去分散在多个来源和系统中的数据与个人客户上下文汇集在一起。如今，通过 Claude 完成的每一项任务和分析，都建立在更完整的客户理解之上。这也让企业机构拥有更大的灵活性，围绕其顾问实际的工作方式来构建 AI 工作流。”
-
-Mark Gilbert，首席执行官兼联合创始人
-
-![RFG Advisory](https://assets.claude.com/b85fd6f58a1f1a493b2cc9de09044b6b2164466e.png)
-
-> “MCP 正在从根本上改变我们为顾问构建技术的方式。随着 Claude 和 Zocks 直接集成进我们的技术栈，过去需要数月配置并依赖外部合作伙伴的问题，正越来越多地能由我们自己的开发团队解决。这让我们可以自由地更快行动、与一流的合作伙伴协作，并围绕顾问实际运作的方式去构建。与其要求顾问适应技术，我们可以让技术去适应他们。”
-
-Dr. Jordan Hutchison，技术与运营副总裁
-
-![Wealthbox](https://assets.claude.com/31be98f5c18121a5063482dbcb91cd4bb812e9c7.svg)
-
-> “顾问们多年来在 Wealthbox 中积累了深厚的客户上下文。这让他们可以把这些上下文直接带入 Claude，并让前沿模型据此工作，例如准备会议、处理跟进、起草沟通内容，同时一切都保持与他们业务所依赖的 CRM 相连。”
-
-John Rourke，首席执行官兼联合创始人
 
 ![BlackRock](https://assets.claude.com/d72d42304889c5ecd4f2ba410dfde53b13255b97.svg)
 
@@ -207,26 +189,6 @@ Dr. Jordan Hutchison，技术与运营副总裁
 
 John Rourke，首席执行官兼联合创始人
 
-![BlackRock](https://assets.claude.com/d72d42304889c5ecd4f2ba410dfde53b13255b97.svg)
-
-> “顾问们正在应对日益复杂的客户需求，同时面对市场与技术加速变化的节奏。我们与 Anthropic 的合作是我们更广泛努力中的重要一步，旨在把 BlackRock 的投资组合智能与资产配置专长带给更多顾问，帮助他们扩展业务、构建更好的投资组合。通过让机构级投资组合分析更易获得，我们正在帮助更多顾问利用我们的投资组合智能，从而把更多时间专注于客户关系。”
-
-Jaime Magyera，美国财富与退休业务主管
-
-![Mercer Advisors](https://assets.claude.com/e417bbb81bf909eb4ebe19fe0dee25370dbfd28e.svg)
-
-> “Anthropic 构建与人类价值观一致的 AI。Mercer Advisors 构建与客户利益一致的家庭办公室。这种共同的执着是两家公司的核心，也锚定了我们的合作。Claude 帮助我们的团队在客户的财务生活中无缝协作，而判断与问责仍留在顾问身上。这就是 AI 在任何建立在信任之上的职业中应有的运作方式。”
-
-Daniel Gourvitch，总裁
-
-![Rockefeller Capital Management](https://assets.claude.com/70a6a06de8cab56f6dea00611e665aa99e4d17a4.svg)
-
-> “我们很高兴看到 Anthropic 持续投入于为金融顾问的独特需求量身打造的能力。我们的合作源于一个共同信念：技术应当支持顾问，而不是取代他们，帮助他们应对复杂性、更高效地服务客户，同时让人工判断与自主权始终处于首位。”
-
-Ashley McCarthy，首席运营官兼法律顾问-董事总经理
-
-1/18
-
 ## 开始使用
 
 顾问插件今天即可使用。我们建议注册投资顾问采用 Enterprise 计划，因为它包含支持记录保存的审计日志。如果你已有 Enterprise 许可证，请打开 Cowork，在插件浏览器中找到「Claude for Financial Advisors」，安装它并按照引导式设置连接你的工具（也可以从[此处的市场](http://github.com/anthropics/claude-for-financial-advisors)安装）。
@@ -236,47 +198,3 @@ Ashley McCarthy，首席运营官兼法律顾问-董事总经理
 在我们的[解决方案页面](https://claude.com/solutions/financial-services#financial-advisors)了解更多信息，并参加我们本周五 9/18 上午 11 点（美东时间）的[网络研讨会](https://claude.com/resources/webinars/inside-claude-for-financial-advisors)。
 
 *本文最初发布于 2026 年 9 月 14 日。文章已更新，以加入来自 Anthropic 合作伙伴的更多连接器。*
-
-文章
-
-2026 年 10 月 26 日
-
-### 扩展 Claude for Nonprofits
-
-我们的新 Claude for Nonprofits 插件为每个经过验证的非营利组织带来新技能，接手那些让小型团队在筹款、营销和招聘之间捉襟见肘的运营工作。
-
-文章
-
-2026 年 10 月 23 日
-
-### Claude Cowork 与聊天功能在 Enterprise 中融为一体
-
-Claude Enterprise
-
-文章
-
-2026 年 10 月 23 日
-
-### Claude Duet 的安全性、隐私与保障
-
-Claude Duet 是一个主动为你工作的智能体，即使你离开时也是如此。它建立在两层保护之上：Claude 模型本身的安全训练，以及 Claude Code 和 Claude Managed Agents 等产品中已有的防护措施。在此之上，我们又增加了针对跨账户工作和代你行动的新保护。
-
-文章
-
-2026 年 10 月 22 日
-
-### 完整的 Claude Platform 现已在 Google Cloud 上提供
-
-使用 Google Cloud 上的 Claude Models（Anthropic 托管），借助 Google Cloud 的身份验证、计费与承诺用量到期，访问 Claude Platform 的各项功能。
-
-Claude Platform
-
-## 用 Claude 变革你的组织运作方式
-
-[查看定价](https://claude.com/pricing#api)[联系销售](https://claude.com/contact-sales)
-
-### 订阅开发者通讯
-
-产品更新、操作指南、社区聚焦，以及更多内容。每月送达你的收件箱。
-
-如果你希望收到我们的月度开发者通讯，请提供你的电子邮箱地址。你可以随时退订。

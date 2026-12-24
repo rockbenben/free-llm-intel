@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Build an enterprise synthetic data strategy using Amazon Bedrock
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/build-an-enterprise-synthetic-data-strategy-using-amazon-bedrock
 date: 2025-04-08
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: f08e7a7db88d
+body_sha: 01ce6123e24b
 ---
 
 # Build an enterprise synthetic data strategy using Amazon Bedrock
@@ -42,9 +42,9 @@ To be truly effective, synthetic data must be both realistic and reliable. This 
 
 Generating useful synthetic data that protects privacy requires a thoughtful approach. The following figure represents the high-level architecture of the proposed solution. The process involves three key steps:
 
-- Identify validation rules that define the structure and statistical properties of the real data.
-- Use those rules to generate code using Amazon Bedrock that creates synthetic data subsets.
-- Combine multiple synthetic subsets into full datasets.
+1. Identify validation rules that define the structure and statistical properties of the real data.
+2. Use those rules to generate code using Amazon Bedrock that creates synthetic data subsets.
+3. Combine multiple synthetic subsets into full datasets.
 
 ![workflow to generate synthetic data](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/04/04/ML-17470-architecture.png)
 
@@ -52,11 +52,15 @@ Let’s explore these three key steps for creating useful synthetic data in more
 
 ### Step 1: Define data rules and characteristics
 
-- To create synthetic datasets, start by establishing clear rules that capture the essence of your target data:
-- Use domain-specific knowledge to identify key attributes and relationships.
-- Study existing public datasets, academic resources, and industry documentation.
-- Use tools like [AWS Glue DataBrew](https://aws.amazon.com/glue/features/databrew/), Amazon Bedrock, or open source alternatives (such as [Great Expectations](https://github.com/great-expectations/great_expectations)) to analyze data structures and patterns.
-- Develop a comprehensive rule-set covering:  Data types and value ranges Inter-field relationships Quality standards Domain-specific patterns and anomalies
+1. To create synthetic datasets, start by establishing clear rules that capture the essence of your target data:
+2. Use domain-specific knowledge to identify key attributes and relationships.
+3. Study existing public datasets, academic resources, and industry documentation.
+4. Use tools like [AWS Glue DataBrew](https://aws.amazon.com/glue/features/databrew/), Amazon Bedrock, or open source alternatives (such as [Great Expectations](https://github.com/great-expectations/great_expectations)) to analyze data structures and patterns.
+5. Develop a comprehensive rule-set covering:
+    - Data types and value ranges
+    - Inter-field relationships
+    - Quality standards
+    - Domain-specific patterns and anomalies
 
 This foundational step makes sure your synthetic data accurately reflects real-world scenarios in your industry.
 
@@ -64,10 +68,13 @@ This foundational step makes sure your synthetic data accurately reflects real-w
 
 Transform your data rules into functional code using Amazon Bedrock language models:
 
-- Choose an appropriate Amazon Bedrock model based on code generation capabilities and domain relevance.
-- Craft a detailed [prompt](https://docs.aws.amazon.com/bedrock/latest/userguide/design-a-prompt.html) describing the desired code output, including data structures and generation rules.
-- Use the Amazon Bedrock API to generate Python code based on your prompts.
-- Iteratively refine the code by:  Reviewing for accuracy and efficiency Adjusting prompts as needed Incorporating developer input for complex scenarios
+1. Choose an appropriate Amazon Bedrock model based on code generation capabilities and domain relevance.
+2. Craft a detailed [prompt](https://docs.aws.amazon.com/bedrock/latest/userguide/design-a-prompt.html) describing the desired code output, including data structures and generation rules.
+3. Use the Amazon Bedrock API to generate Python code based on your prompts.
+4. Iteratively refine the code by:
+    - Reviewing for accuracy and efficiency
+    - Adjusting prompts as needed
+    - Incorporating developer input for complex scenarios
 
 The result is a tailored script that generates synthetic data entries matching your specific requirements and closely mimicking real-world data in your domain.
 
@@ -75,12 +82,12 @@ The result is a tailored script that generates synthetic data entries matching y
 
 Transform your generated data into a comprehensive, real-world representative dataset:
 
-- Use the code from Step 2 to create multiple synthetic subsets for various scenarios.
-- Merge subsets based on domain knowledge, maintaining realistic proportions and relationships.
-- Align temporal or sequential components and introduce controlled randomness for natural variation.
-- Scale the dataset to required sizes, reflecting different time periods or populations.
-- Incorporate rare events and edge cases at appropriate frequencies.
-- Generate accompanying metadata describing dataset characteristics and the generation process.
+1. Use the code from Step 2 to create multiple synthetic subsets for various scenarios.
+2. Merge subsets based on domain knowledge, maintaining realistic proportions and relationships.
+3. Align temporal or sequential components and introduce controlled randomness for natural variation.
+4. Scale the dataset to required sizes, reflecting different time periods or populations.
+5. Incorporate rare events and edge cases at appropriate frequencies.
+6. Generate accompanying metadata describing dataset characteristics and the generation process.
 
 The end result is a diverse, realistic synthetic dataset for uses like system testing, ML model training, or data analysis. The metadata provides transparency into the generation process and data characteristics. Together, these measures result in a robust synthetic dataset that closely parallels real-world data while avoiding exposure of direct sensitive information. This generalized approach can be adapted to various types of datasets, from financial transactions to medical records, using the power of Amazon Bedrock for code generation and the expertise of domain knowledge for data validation and structuring.
 
@@ -108,10 +115,28 @@ This approach can be applied across over 500 Trusted Advisor checks, enabling yo
 
 To implement this approach, you must have an AWS account with the appropriate permissions.
 
-- AWS Account Setup:  IAM permissions for:  Amazon Bedrock AWS Trusted Advisor Amazon EBS
-- AWS Service Access:  Access enabled for Amazon Bedrock in your Region Access to Anthropic Claude model in Amazon Bedrock Enterprise or Business support plan for full Trusted Advisor access
-- Development Environment:  Python 3.8 or later installed Required Python packages:  pandas numpy random boto3
-- Knowledge Requirements:  Basic understanding of:   Python programming  AWS services (especially EBS and Trusted Advisor)  Data analysis concepts  JSON/YAML file format
+1. AWS Account Setup:
+    - IAM permissions for:
+        - Amazon Bedrock
+        - AWS Trusted Advisor
+        - Amazon EBS
+2. AWS Service Access:
+    - Access enabled for Amazon Bedrock in your Region
+    - Access to Anthropic Claude model in Amazon Bedrock
+    - Enterprise or Business support plan for full Trusted Advisor access
+3. Development Environment:
+    - Python 3.8 or later installed
+    - Required Python packages:
+        - pandas
+        - numpy
+        - random
+        - boto3
+4. Knowledge Requirements:
+    - Basic understanding of:
+        - Python programming
+        - AWS services (especially EBS and Trusted Advisor)
+        - Data analysis concepts
+        - JSON/YAML file format
 
 ### Define Trusted Advisor findings rules
 
@@ -324,15 +349,15 @@ For EBS volume data, validation might include analyzing the distribution of volu
 
 The following figures show examples of our validation checks.
 
-- The following screenshot shows statistics of the generated synthetic datasets.
+1. The following screenshot shows statistics of the generated synthetic datasets.
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/04/04/ML-17470-statistics.png)
-- The following figure shows the proportion of underutilized volumes in the generated synthetic datasets.
+2. The following figure shows the proportion of underutilized volumes in the generated synthetic datasets.
 ![underutilized volume proportion](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/04/04/ML-17470-underutilized_proportion.png)
-- The following figure shows the distribution of volume sizes in the generated synthetic datasets.
+3. The following figure shows the distribution of volume sizes in the generated synthetic datasets.
 ![volume_size_distribution](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/04/04/ML-17470-volume_size_distribution.png)
-- The following figure shows the distribution of volume types in the generated synthetic datasets.
+4. The following figure shows the distribution of volume types in the generated synthetic datasets.
 ![volume_type_distribution](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/04/04/ML-17470-volume_type_distribution.png)
-- The following figure shows the distribution of snapshot ages in the generated synthetic datasets.
+5. The following figure shows the distribution of snapshot ages in the generated synthetic datasets.
 ![snapshot_age](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/04/04/ML-17470-snapshot_age.png)
 
 ## Enhancing synthetic data with differential privacy
@@ -347,10 +372,10 @@ In part 2 of this series, we will demonstrate how to use pattern recognition for
 
 ### About the authors
 
-** [![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/04/04/ML-17470-devi-100x125.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/04/04/ML-17470-devi-100x125.png)Devi Nair** is a Technical Account Manager at Amazon Web Services, providing strategic guidance to enterprise customers as they build, operate, and optimize their workloads on AWS. She focuses on aligning cloud solutions with business objectives to drive long-term success and innovation.
+**[![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/04/04/ML-17470-devi-100x125.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/04/04/ML-17470-devi-100x125.png)Devi Nair** is a Technical Account Manager at Amazon Web Services, providing strategic guidance to enterprise customers as they build, operate, and optimize their workloads on AWS. She focuses on aligning cloud solutions with business objectives to drive long-term success and innovation.
 
-** ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/04/04/ML-17470-vishal-100x134.jpeg)Vishal Karlupia** is a Senior Technical Account Manager/Lead at Amazon Web Services, Toronto. He specializes in generative AI applications and helps customers build and scale their AI/ML workloads on AWS. Outside of work, he enjoys being outdoors and keeping bonfires alive.
+**![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/04/04/ML-17470-vishal-100x134.jpeg)Vishal Karlupia** is a Senior Technical Account Manager/Lead at Amazon Web Services, Toronto. He specializes in generative AI applications and helps customers build and scale their AI/ML workloads on AWS. Outside of work, he enjoys being outdoors and keeping bonfires alive.
 
-** ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/04/04/ML-17470-srini.jpg)Srinivas Ganapathi** is a Principal Technical Account Manager at Amazon Web Services. He is based in Toronto, Canada, and works with games customers to run efficient workloads on AWS.
+**![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/04/04/ML-17470-srini.jpg)Srinivas Ganapathi** is a Principal Technical Account Manager at Amazon Web Services. He is based in Toronto, Canada, and works with games customers to run efficient workloads on AWS.
 
-** ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/04/04/ML-17470-nic-100x133.jpg)Nicolas Simard** is a Technical Account Manager based in Montreal. He helps organizations accelerate their AI adoption journey through technical expertise, architectural best practices, and enables them to maximize business value from AWS’s Generative AI capabilities.
+**![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/04/04/ML-17470-nic-100x133.jpg)Nicolas Simard** is a Technical Account Manager based in Montreal. He helps organizations accelerate their AI adoption journey through technical expertise, architectural best practices, and enables them to maximize business value from AWS’s Generative AI capabilities.

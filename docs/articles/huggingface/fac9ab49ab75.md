@@ -5,28 +5,24 @@ original_title: Policy Gradient with PyTorch
 url: https://huggingface.co/blog/deep-rl-pg
 date: 2022-06-30
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: cdeff3d39f36
+body_sha: 190f2428466e
 ---
-
-# PyTorch 实现策略梯度
 
 ## [Hugging Face 深度强化学习课程 🤗](https://github.com/huggingface/deep-rl-class) 第 5 单元
 
-⚠️ 本文有**新的更新版本**，在这里 👉 [https://huggingface.co/deep-rl-course/unit1/introduction](https://huggingface.co/deep-rl-course/unit4/introduction)
+⚠️ 本文有**新的更新版本**，在这里 👉 [更新后的课程单元](https://huggingface.co/deep-rl-course/unit4/introduction)
 
 *本文是深度强化学习课程的一部分。这是一门从入门到专家的免费课程。课程大纲见[这里](https://huggingface.co/deep-rl-course/unit0/introduction)* ![Thumbnail](https://huggingface.co/blog/assets/85_policy_gradient/thumbnail.gif)
-
-⚠️ 本文有**新的更新版本**，在这里 👉 [https://huggingface.co/deep-rl-course/unit1/introduction](https://huggingface.co/deep-rl-course/unit4/introduction)
-
-*本文是深度强化学习课程的一部分。这是一门从入门到专家的免费课程。课程大纲见[这里](https://huggingface.co/deep-rl-course/unit0/introduction)*
 
 [在上一单元](https://huggingface.co/blog/deep-rl-dqn)中，我们学习了 Deep Q-Learning。在这个基于价值的深度强化学习算法中，我们**用深度神经网络来近似每个状态下各个可能动作的 Q 值。**
 
 事实上，从课程开始到现在，我们只研究了基于价值的方法——**先估计一个价值函数，作为寻找最优策略的中间步骤。**
+
+![Link value policy](https://huggingface.co/blog/assets/70_deep_rl_q_part1/link-value-policy.jpg)
 
 因为在基于价值的方法中，**π 只是因为动作价值估计而存在——策略不过是一个给定状态选择价值最高动作的函数**（例如贪心策略）。
 
@@ -34,10 +30,9 @@ body_sha: cdeff3d39f36
 
 所以今天，**我们将学习第一个基于策略的方法**：Reinforce，并用 PyTorch 从零实现它。之后会在 CartPole-v1、PixelCopter 和 Pong 上检验它的鲁棒性。
 
-开始吧！
+![Environments](https://huggingface.co/blog/assets/85_policy_gradient/envs.gif)
 
-- [什么是策略梯度方法？](https://huggingface.co/blog/deep-rl-pg#what-are-policy-gradient-methods) [策略梯度概览](https://huggingface.co/blog/deep-rl-pg#an-overview-of-policy-gradients) [策略梯度方法的优点](https://huggingface.co/blog/deep-rl-pg#the-advantages-of-policy-gradient-methods) [策略梯度方法的缺点](https://huggingface.co/blog/deep-rl-pg#the-disadvantages-of-policy-gradient-methods)
-- [Reinforce（蒙特卡洛策略梯度）](https://huggingface.co/blog/deep-rl-pg#reinforce-monte-carlo-policy-gradient)
+开始吧！
 
 ## 什么是策略梯度方法？
 
@@ -51,6 +46,8 @@ body_sha: cdeff3d39f36
 
 我们还需要记住，策略是一个**给定状态、输出动作概率分布**的函数（在我们的例子中是随机策略）。
 
+![Stochastic Policy](https://huggingface.co/blog/assets/63_deep_rl_intro/pbm_2.jpg)
+
 策略梯度的目标是通过调优策略来控制动作的概率分布，让**好的动作（能最大化回报的动作）在未来被更频繁地采样。**
 
 看一个简单例子：
@@ -60,14 +57,16 @@ body_sha: cdeff3d39f36
 
 策略梯度算法（简化版）看起来是这样：
 
+![Policy Gradient Big Picture](https://huggingface.co/blog/assets/85_policy_gradient/pg_bigpicture.jpg)
+
 但 Deep Q-Learning 已经很棒了！为什么还要用策略梯度方法？
 
 ### 策略梯度方法的优点
 
 相比 Deep Q-Learning 方法有多重优势，我们来看几个：
 
-- 集成简单：**我们可以直接估计策略，无需存储额外数据（动作价值）。**
-- 策略梯度方法可以**学习随机策略，而价值函数做不到**。
+1. 集成简单：**我们可以直接估计策略，无需存储额外数据（动作价值）。**
+2. 策略梯度方法可以**学习随机策略，而价值函数做不到**。
 
 这带来两个结果：
 
@@ -77,9 +76,13 @@ b. 我们还摆脱了**感知别名（perceptual aliasing）**问题。感知别
 
 举个例子：我们有一个智能吸尘器，目标是吸走灰尘、避免伤害仓鼠。
 
+![Hamster 1](https://huggingface.co/blog/assets/85_policy_gradient/hamster1.jpg)
+
 我们的吸尘器只能感知墙在哪里。
 
 问题在于，两个红色格子是别名状态，因为智能体在其中都感知到上墙和下墙。
+
+![Hamster 1](https://huggingface.co/blog/assets/85_policy_gradient/hamster2.jpg)
 
 在确定性策略下，策略要么在红色状态时向右、要么向左。无论哪种都会**让智能体卡住，永远吸不到灰尘**。
 
@@ -87,7 +90,9 @@ b. 我们还摆脱了**感知别名（perceptual aliasing）**问题。感知别
 
 另一方面，最优随机策略会在灰色状态随机向左或向右。因此，**它不会卡住，并以高概率到达目标状态**。
 
-- 策略梯度在**高维动作空间和连续动作空间**中更有效
+![Hamster 1](https://huggingface.co/blog/assets/85_policy_gradient/hamster3.jpg)
+
+3. 策略梯度在**高维动作空间和连续动作空间**中更有效
 
 Deep Q-learning 的问题在于，它们的**预测在每个时间步、给定当前状态下，为每个可能动作打分（最大期望未来奖励）**。
 
@@ -111,15 +116,19 @@ Deep Q-learning 的问题在于，它们的**预测在每个时间步、给定�
 
 ## Reinforce（蒙特卡洛策略梯度）
 
-Reinforce，也叫蒙特卡洛策略梯度，**使用整个 episode 的估计回报来更新策略参数** θ。
+Reinforce，也叫蒙特卡洛策略梯度，**使用整个 episode 的估计回报来更新策略参数** $\theta$。
 
 我们有带参数 θ 的策略 π。这个 π 给定状态，**输出动作的概率分布**。
 
-其中 πθ(at∣st) 表示在策略下，智能体从状态 st 选择动作 at 的概率。
+![Policy](https://huggingface.co/blog/assets/85_policy_gradient/policy.jpg)
 
-**但我们如何知道策略好不好？**我们需要一种衡量方式，为此定义一个分数/目标函数 J(θ)。
+其中 $\pi_\theta(a_t|s_t)$ 表示在策略下，智能体从状态 st 选择动作 at 的概率。
+
+**但我们如何知道策略好不好？**我们需要一种衡量方式，为此定义一个分数/目标函数 $J(\theta)$。
 
 分数函数 J 就是期望回报：
+
+![Return](https://huggingface.co/blog/assets/85_policy_gradient/objective.jpg)
 
 记住，策略梯度可以看作一个优化问题。所以我们必须找到最佳参数 θ 来最大化分数函数 J(θ)。
 
@@ -127,15 +136,19 @@ Reinforce，也叫蒙特卡洛策略梯度，**使用整个 episode 的估计回
 
 Reinforce 算法如下运行：循环：
 
-- 使用策略 πθ 收集一个 episode τ
-- 用该 episode 估计梯度 ĝ = ∇θJ(θ)
+- 使用策略 $\pi_\theta$ 收集一个回合 $\tau$
+- 用该 episode 估计梯度 $\hat{g} = \nabla_\theta J(\theta)$
 
-- 更新策略权重：θ ← θ + αĝ
+![Policy Gradient](https://huggingface.co/blog/assets/85_policy_gradient/pg.jpg)
+
+- 更新策略权重：$\theta \leftarrow \theta + \alpha \hat{g}$
 
 我们可以这样解读：
 
-- ∇θlogπθ(at∣st) 是从状态 st 选择动作 at 的（对数）概率**增长最快的方向**。=> 它告诉我们：若想增加/减小在状态 st 选择动作 at 的对数概率，**应该如何改变策略的权重**。
-- R(τ)：评分函数。如果回报高，就抬升各（状态，动作）组合的概率；如果回报低，就压低它们的概率。
+-  $\nabla_\theta log \pi_\theta(a_t|s_t)$ 是从状态 st 选择动作 at 的（对数）概率**增长最快的方向**。=> 它告诉我们：若想增加/减小在状态 st 选择动作 at 的对数概率，**应该如何改变策略的权重**。
+- $R(\tau)$：评分函数。
+    - 如果回报高，就提高各（状态，动作）组合的概率。
+    - 如果回报低，就降低它们的概率。
 
 ## 学完 Reinforce 背后的理论，**你已经准备好用 PyTorch 编写你的 Reinforce 智能体了**。并将在 CartPole-v1、PixelCopter 和 Pong 上检验其鲁棒性。
 

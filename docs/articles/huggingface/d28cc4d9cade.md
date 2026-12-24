@@ -5,16 +5,12 @@ original_title: Exploring the Daily Papers Page on Hugging Face
 url: https://huggingface.co/blog/daily-papers
 date: 2024-09-23
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: f70783875331
+body_sha: d96162877511
 ---
-
-# 探索 Hugging Face 上的 Daily Papers 页面
-
-本文另有[简体中文](https://huggingface.co/blog/zh/daily-papers)版本。
 
 在快节奏的研究世界里，紧跟最新进展至关重要。为帮助开发者和研究者把握 AI 前沿脉搏，Hugging Face 推出了 [Daily Papers](https://huggingface.co/papers) 页面。自上线以来，Daily Papers 刊载了由 [AK](https://huggingface.co/akhaliq) 和社区研究者挑选的高质量研究。过去一年里，共有 3700 多篇论文入选，订阅者已超过 1.2 万！
 

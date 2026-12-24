@@ -5,14 +5,12 @@ original_title: Apriel-H1: The Surprising Key to Distilling Efficient Reasoning 
 url: https://huggingface.co/blog/ServiceNow-AI/apriel-h1
 date: 2025-11-19
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 25a92401a855
+body_sha: 1c94ff81c22a
 ---
-
-# Apriel-H1：蒸馏高效推理模型的那个出人意料的关键
 
 我们把我们的 15B 推理模型转换成了 Mamba 混合架构，以最小的质量损失实现了 2.1 倍吞吐。关键是什么？是一个关于该用什么数据来蒸馏的非显而易见的洞见，以及直觉在这里为什么会失效。
 

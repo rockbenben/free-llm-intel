@@ -5,14 +5,12 @@ original_title: Migrate to Amazon Bedrock Managed Knowledge Base with your codin
 url: https://aws.amazon.com/blogs/machine-learning/migrate-to-amazon-bedrock-managed-knowledge-base-with-your-coding-agent
 date: 2026-11-12
 lang: zh
-captured: 2026-11-14
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 520ed51d9dc2
+body_sha: 8c7548906d37
 ---
-
-## [人工智能](https://aws.amazon.com/blogs/machine-learning/)
 
 # 借助 coding agent 迁移到 Amazon Bedrock 托管知识库
 
@@ -80,7 +78,7 @@ agentic 检索、AgentCore Gateway 集成和基于资源的策略在客户管理
 
 客户管理的知识库使用 `VECTOR` 类型，向量存储由你配置。托管知识库使用 `MANAGED` 类型。迁移指南会引导你的 agent 在原有知识库旁新建一个 `MANAGED` 知识库，迁移期间不修改也不删除原有知识库。借助指南给出的映射，agent 会写出一份计划，列明哪些设置保持不变、哪些由托管方式以不同方式处理、以及你需要对应用程序做哪些改动。如图 1 所示，团队导入内容、验证并完成切换的同时，原有知识库持续响应每一个请求。
 
-![coding agent 在原有 VECTOR 知识库旁新建 MANAGED 知识库的流程图；原有知识库持续为应用程序提供服务，直到团队验证检索并完成切换。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/03/ML-22176-1.png)
+[![coding agent 在原有 VECTOR 知识库旁新建 MANAGED 知识库的流程图；原有知识库持续为应用程序提供服务，直到团队验证检索并完成切换。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/03/ML-22176-1.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/03/ML-22176-1.png)
 
 图 1：在原有知识库旁创建托管知识库或迁移后的模板，然后在切换前验证
 
@@ -88,16 +86,16 @@ agentic 检索、AgentCore Gateway 集成和基于资源的策略在客户管理
 
 这份指南把规划与实施分开。在 Explore 模式下，你的 agent 会回答关于托管知识库的问题，并能通过只读调用检查你的配置，方便你评估工作量。在 Migration 模式下，指南会带 agent 逐一经过以下检查点：
 
-- **介绍与选择。** agent 说明它会动什么、不会动什么。你来选模式、实时知识库或 IaC 源，以及通俗（默认）还是技术化的讲解风格。
-- **识别。** 确认账户和 AWS 区域。agent 会标出权限过宽的凭证，询问你是否需要成本分析，并创建输出目录。
-- **探查。** agent 通过只读调用读取知识库和数据源，或读取你的模板文件。
-- **规划。** 审阅计划和应用程序改动。默认情况下，agent 到此为止。
-- **按需实施。** 实时构建时，你要批准配置脚本的精确预览，脚本有变动时还要再批一次。走 IaC 时，agent 写出迁移后的模板，并报告跑了哪些 schema 检查。
-- **交接。** 审阅产出的内容，以及团队剩下的步骤。
+1. **介绍与选择。** agent 说明它会动什么、不会动什么。你来选模式、实时知识库或 IaC 源，以及通俗（默认）还是技术化的讲解风格。
+2. **识别。** 确认账户和 AWS 区域。agent 会标出权限过宽的凭证，询问你是否需要成本分析，并创建输出目录。
+3. **探查。** agent 通过只读调用读取知识库和数据源，或读取你的模板文件。
+4. **规划。** 审阅计划和应用程序改动。默认情况下，agent 到此为止。
+5. **按需实施。** 实时构建时，你要批准配置脚本的精确预览，脚本有变动时还要再批一次。走 IaC 时，agent 写出迁移后的模板，并报告跑了哪些 schema 检查。
+6. **交接。** 审阅产出的内容，以及团队剩下的步骤。
 
 如图 2 所示，资源创建与导入和切换始终分开。
 
-![迁移检查点的流程图：依次经过介绍、识别、探查、规划，然后直接交接，或经过可选且需批准的实施环节；Explore 模式为只读，导入、验证、切换和退役由团队负责。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/03/ML-22176-2.png)
+[![迁移检查点的流程图：依次经过介绍、识别、探查、规划，然后直接交接，或经过可选且需批准的实施环节；Explore 模式为只读，导入、验证、切换和退役由团队负责。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/03/ML-22176-2.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/03/ML-22176-2.png)
 
 图 2：迁移检查点。实施是可选的，导入和切换由团队完成
 
@@ -124,7 +122,10 @@ agentic 检索、AgentCore Gateway 集成和基于资源的策略在客户管理
 - 装有 Agent Toolkit for AWS 的兼容开发环境。
 - 配置好最小权限只读 profile 的 AWS Command Line Interface (AWS CLI)。
 - 能访问原有知识库的配置或其 IaC 文件。
-- 可选的实时构建需要：按指南建议的策略配置、限定范围的 build profile；供新知识库使用的 IAM service role，指南会给 agent 信任策略和权限来帮你创建；以及运行生成的预置脚本所需的 Python 3 和 boto3。
+- 可选的实时构建需要：
+    - 按指南建议的策略配置、限定范围的 build profile。
+    - 供新知识库使用的 IAM service role，指南会给 agent 信任策略和权限来帮你创建。
+    - 运行生成的预置脚本所需的 Python 3 和 boto3。
 
 Agent Toolkit for AWS 可用于兼容的开发环境，其 [GitHub 上的仓库](https://github.com/aws/agent-toolkit-for-aws) 列出了可用的 skill。本文示例使用 AWS CLI 2.37 和 boto3 1.43.32。
 
@@ -286,12 +287,12 @@ managed_response = client.retrieve(
 
 在应用程序仍使用原有知识库期间，评估新知识库。
 
-- 如果走 IaC，通过流水线审阅并部署目标配置。
-- 同步每个数据源，检查有没有失败。参见[同步数据](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-data-source-sync-ingest.html)。
-- 给应用程序的运行时 IAM role 授予新知识库 ARN 上的 `bedrock:Retrieve`，同时保留它对原有知识库的访问权限，以便回滚。
-- 用该 role 通过 `Retrieve` 对两个知识库跑有代表性的查询。两种类型使用不同的评分标度。托管分数还取决于 `rerankingModelType`：搭配托管嵌入模型时默认为 `MANAGED`，搭配自定义模型时默认为 `NONE`。按模式分别调阈值，比较时保持模式不变。
-- 测试用到的元数据过滤器和权限感知检索，包括已登录用户不该看到的内容。在启用 ACL 的数据源上，不带 `userContext.userId`（用户邮箱）的请求不会返回任何结果。
-- 验收通过后，部署新的知识库 ID 和请求结构。在整个回滚期内，保留原有知识库、其当前内容以及应用程序配置。
+1. 如果走 IaC，通过流水线审阅并部署目标配置。
+2. 同步每个数据源，检查有没有失败。参见[同步数据](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-data-source-sync-ingest.html)。
+3. 给应用程序的运行时 IAM role 授予新知识库 ARN 上的 `bedrock:Retrieve`，同时保留它对原有知识库的访问权限，以便回滚。
+4. 用该 role 通过 `Retrieve` 对两个知识库跑有代表性的查询。两种类型使用不同的评分标度。托管分数还取决于 `rerankingModelType`：搭配托管嵌入模型时默认为 `MANAGED`，搭配自定义模型时默认为 `NONE`。按模式分别调阈值，比较时保持模式不变。
+5. 测试用到的元数据过滤器和权限感知检索，包括已登录用户不该看到的内容。在启用 ACL 的数据源上，不带 `userContext.userId`（用户邮箱）的请求不会返回任何结果。
+6. 验收通过后，部署新的知识库 ID 和请求结构。在整个回滚期内，保留原有知识库、其当前内容以及应用程序配置。
 
 对每条查询，检查两者是否返回相同的首位文档，以及结果重叠多少。可以写个简短脚本，按标准给出通过或失败，比如至少 90% 的查询首位文档一致、且托管知识库没有零结果查询。这个阈值要按你的工作负载调。其他检索质量指标（如上下文相关性、上下文覆盖率）参见[用指标衡量 RAG 系统性能](https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-eval-retrieve.html)。
 
@@ -307,11 +308,11 @@ managed_response = client.retrieve(
 
 如果是终止评估，则保留原有知识库，并按以下顺序删除你创建的东西：
 
-- 删除每个托管数据源，等它彻底消失。
-- 删除托管知识库，等它彻底消失。
-- 如果 service role 只是为这次评估创建的，先删它的内联策略，再删角色。
-- 使用客户管理的密钥时，用 `aws kms list-grants` 查一下 Amazon Bedrock 创建的授权，它们在知识库删除后可能仍然保留。
-- 保留任何仍被其他知识库读取的 S3 存储桶。
+1. 删除每个托管数据源，等它彻底消失。
+2. 删除托管知识库，等它彻底消失。
+3. 如果 service role 只是为这次评估创建的，先删它的内联策略，再删角色。
+4. 使用客户管理的密钥时，用 `aws kms list-grants` 查一下 Amazon Bedrock 创建的授权，它们在知识库删除后可能仍然保留。
+5. 保留任何仍被其他知识库读取的 S3 存储桶。
 
 托管数据源上的删除保护限制的是一次同步能删掉多少内容，而不是你能不能删除这个数据源。删除原有知识库并不会删除它的向量存储，后者会继续产生费用，直到你把它移除。参见[删除 Amazon Bedrock 知识库](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-delete.html)。
 
@@ -322,3 +323,9 @@ managed_response = client.retrieve(
 想上手，先配置好 [Agent Toolkit for AWS](https://docs.aws.amazon.com/agent-toolkit/latest/userguide/quick-start.html)，让 agent 对你的知识库做一次只读评估。迁移之后，可以试试用 [agentic 检索](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-agentic-retrieve.html) 处理多部分问题。更多内容参见 AWS Machine Learning Blog 上的[用 Amazon Bedrock 托管知识库为 agent 构建企业搜索](https://aws.amazon.com/blogs/machine-learning/build-enterprise-search-for-agents-with-amazon-bedrock-managed-knowledge-base/)。
 
 ## 关于作者
+
+- Josh DeMuth
+- Siddhant Sahu
+- Arjun Tapde
+- Ibhan Aggarwal
+- Aniket Panda

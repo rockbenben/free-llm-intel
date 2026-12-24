@@ -8,9 +8,9 @@
 - 页面：[官方博客](https://claude.com/resources/articles)
 - 页面：[新闻 / 更新](https://www.anthropic.com/news)
 
-## 全部文章（共 203 篇，按日期倒序；无日期条目列于最后）
+## 全部文章（共 202 篇，按日期倒序；无日期条目列于最后）
 
-1. [Turn ideas into physical objects with Claude 3D Builds](https://claude.com/resources/articles/claude-3d-builds)（2026-12-21）
+1. [用 Claude 3D Builds 将创意变成实体物品](https://claude.com/resources/articles/claude-3d-builds)（2026-12-21） <!--orig:Turn ideas into physical objects with Claude 3D Builds-->
 2. [分享我们目前调整 Claude 的方法](https://www.anthropic.com/research/aligning-claude)（2026-12-21） <!--orig:Sharing our current approach to aligning Claude-->
 3. [更新 Claude 的宪法](https://www.anthropic.com/news/updating-claudes-constitution)（2026-12-21） <!--orig:Updating Claude’s constitution-->
 4. [试行人工智能自我提升速度限制](https://www.anthropic.com/news/piloting-a-speed-limit)（2026-12-21） <!--orig:Piloting a speed limit on AI self-improvement-->
@@ -43,7 +43,7 @@
 31. [让 Agent 在等待工具响应时保持运行](https://claude.com/resources/articles/async-tools)（2026-12-09） <!--orig:Keep agents working while they wait for tools-->
 32. [查找并基于同事分享的 Artifacts 进行构建](https://claude.com/resources/articles/explore-artifacts)（2026-12-09） <!--orig:Find and build on artifacts your coworkers share-->
 33. [Claude Enterprise 支持 Microsoft Purview 敏感度标签（MIP）](https://claude.com/resources/articles/microsoft-purview-sensitivity-labels)（2026-12-09） <!--orig:Claude Enterprise supports Microsoft Purview sensitivity labels (MIP)-->
-34. [Claude Tag 现已在 Slack 全面可用](https://claude.com/resources/articles/claude-tag-generally-available-in-slack)（2026-12-09） <!--orig:Claude Tag is now generally available in Slack-->
+34. [Claude Tag 现已在 Slack 全面可用](https://claude.com/resources/articles/claude-tag-generally-available-in-slack)（2026-12-08） <!--orig:Claude Tag is now generally available in Slack-->
 35. [将 QuickBooks Financial Platform 引入 Claude](https://claude.com/resources/articles/intuit-quickbooks-in-claude)（2026-12-08） <!--orig:Bringing QuickBooks Financial Platform into Claude-->
 36. [Workload Authorization Grant（WAG）：面向 agent 安全访问的开放标准](https://claude.com/resources/articles/workload-authorization-grant)（2026-12-08） <!--orig:Workload Authorization Grant: an open standard for secure agent access-->
 37. [Anthropic 的工程师如何把想法变成 AI agent](https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents)（2026-12-07） <!--orig:How Anthropic's engineers turn ideas into AI agents-->
@@ -134,82 +134,81 @@
 122. [为 Claude 构建插件](https://claude.com/resources/articles/build-plugins-for-claude)（2026-09-25） <!--orig:Build plugins for Claude-->
 123. [编码会话更长、使用更多上下文。Claude Opus 5.5 的构建考虑到了这一点。](https://claude.com/resources/articles/claude-opus-5-5-built-for-coding-sessions-that-use-more-context)（2026-09-24） <!--orig:Coding sessions are longer and use more context. Claude Opus 5.5 is built with that in mind.-->
 124. [Claude Tag 现已在频道中支持个人连接器](https://claude.com/blog/claude-tag-now-supports-personal-connectors-in-channels)（2026-09-24） <!--orig:Claude Tag now supports personal connectors in channels-->
-125. [Claude Marketplace：一站式发现来自我们合作伙伴的插件、Agents 和服务](https://claude.com/resources/articles/claude-marketplace)（2026-09-23） <!--orig:Claude Marketplace: one place to discover plugins, agents, and services from our partners-->
-126. [如何为人工智能驱动的代码现代化项目做好准备](https://claude.com/resources/articles/how-to-prepare-for-ai-driven-code-modernization-projects)（2026-09-23） <!--orig:How to prepare for AI-driven code modernization projects-->
-127. [CodeRabbit、Power Digital 和 ThoughtSpot 如何通过 Claude Marketplace 上的 Snowflake 和 Vercel 扩展规模](https://claude.com/resources/articles/how-coderabbit-power-digital-and-thoughtspot-scale-with-snowflake-and-vercel-on-claude-marketplace)（2026-09-23） <!--orig:How CodeRabbit, Power Digital, and ThoughtSpot scale with Snowflake and Vercel on Claude Marketplace-->
-128. [Claude Marketplace：在一处发现来自我们合作伙伴的插件、agent 与服务](https://claude.com/blog/claude-marketplace)（2026-09-23） <!--orig:Claude Marketplace: plugins and connectors, products and agents, and service partners-->
-129. [推出 Claude Opus 5.5](https://www.anthropic.com/claude-opus-5-5)（2026-09-22） <!--orig:Introducing Claude Opus 5.5-->
-130. [疫情态势报告](https://www.anthropic.com/features/ebola-response)（2026-09-21） <!--orig:The Situation Report-->
-131. [与埃森哲在嵌入式评估上达成合作](https://www.anthropic.com/news/accenture-embedded-evaluation)（2026-09-18） <!--orig:Partnering with Accenture on embedded evaluation-->
-132. [推出生命科学验证计划](https://www.anthropic.com/news/life-sciences-verification-program)（2026-09-17） <!--orig:Introducing the Life Sciences Verification Program-->
-133. [站在前沿工作：Balyasny 资产管理如何评估与治理 Claude Fable 5](https://claude.com/blog/working-at-the-frontier-how-balyasny-asset-management-evaluates-and-governs-claude-fable-5)（2026-09-17） <!--orig:Working at the frontier: How Balyasny Asset Management evaluates and governs Claude Fable 5-->
-134. [项目重新设计：从文件夹到对话](https://claude.com/blog/projects-redesigned)（2026-09-17） <!--orig:Projects redesigned: from folder to conversation-->
-135. [Claude Cowork 与 chat 现已合二为一](https://claude.com/blog/cowork-is-now-claude)（2026-09-16） <!--orig:Claude Cowork and chat are now one Claude-->
-136. [发布 Claude Mythos 与 Claude Fable 5.1](https://www.anthropic.com/claude-fable-and-mythos-5-1)（2026-09-15） <!--orig:Introducing Claude Mythos and Fable 5.1-->
-137. [Claude for Small Business 推出新工作流、集成与培训项目](https://claude.com/blog/claude-for-small-business-launches-new-workflows-integrations-and-training-programs)（2026-09-15） <!--orig:Claude for Small Business launches new workflows, integrations, and training programs-->
-138. [把 Salesforce 带入 Claude](https://claude.com/blog/salesforce-in-claude)（2026-09-15） <!--orig:Salesforce in Claude-->
-139. [打造一家 AI 原生的营收组织](https://claude.com/blog/building-an-ai-native-revenue-organization)（2026-09-15） <!--orig:Building an AI-native revenue organization-->
-140. [Agentic 编码正在给 CI 施压。这是我们如何在 Anthropic 扩展测试影响分析](https://claude.com/blog/agentic-coding-is-straining-ci-heres-how-we-scaled-test-impact-analysis-at-anthropic)（2026-09-14） <!--orig:Agentic coding is straining CI. Here’s how we scaled test impact analysis at Anthropic-->
-141. [面向财务顾问的 Claude](https://claude.com/blog/claude-for-financial-advisors)（2026-09-14） <!--orig:Claude for Financial Advisors-->
-142. [医疗机构如何使用 Claude Tag](https://claude.com/blog/how-healthcare-organizations-use-claude-tag)（2026-09-14） <!--orig:How healthcare organizations use Claude Tag-->
-143. [AI 从试点到生产的部署](https://claude.com/blog/deploying-ai-from-pilot-to-production)（2026-09-14） <!--orig:Deploying AI from pilot to production: a practical blueprint for CIOs and technical leaders-->
-144. [T. Rowe Price 把更多 Claude 引入其投资流程](https://claude.com/blog/t-rowe-price-brings-more-of-claude-to-its-investment-process)（2026-09-10） <!--orig:T. Rowe Price brings more of Claude to its investment process-->
-145. [1,000 位小企业主教会我们的关于 AI 的事](https://claude.com/blog/what-1-000-small-business-owners-taught-us-about-ai)（2026-09-10） <!--orig:What 1,000 small business owners taught us about AI-->
-146. [我们经济未来的几种情景](https://www.anthropic.com/institute/econ-scenarios)（2026-09-09） <!--orig:Scenarios for our economic future-->
-147. [用 Claude Platform 降低成本并提升性能](https://claude.com/blog/reducing-cost-and-improving-performance-with-claude-platform)（2026-09-08） <!--orig:Reducing cost and improving performance with Claude Platform-->
-148. [高效商务 agent 构造指南](https://claude.com/blog/the-anatomy-of-effective-commerce-agents)（2026-09-02） <!--orig:A guide to the anatomy of effective commerce agents-->
-149. [用 Claude 构建商务 agent](https://claude.com/blog/claude-for-commerce-agents)（2026-09-02） <!--orig:Building Commerce Agents with Claude-->
-150. [与客户共同开发企业级前沿防护](https://www.anthropic.com/news/enterprise-frontier-safeguards)（2026-09-01） <!--orig:Developing Enterprise Frontier Safeguards with our customers-->
-151. [推出 Claude Fable 5.1 与 Claude Mythos 5.1](https://www.anthropic.com/news#d-2026-09-01-3)（2026-09-01） <!--orig:Introducing Claude Fable 5.1 and Claude Mythos 5.1-->
-152. [Anthropic 新闻室](https://www.anthropic.com/news#d-2026-09-01-2)（2026-09-01） <!--orig:Newsroom \ Anthropic-->
-153. [改进我们的对齐与安全努力](https://www.anthropic.com/news/improving-alignment-security-efforts)（2026-08-31） <!--orig:Improving our alignment and security efforts-->
-154. [Anthropic 员工如何使用 Claude Tag](https://claude.com/blog/how-anthropic-employees-use-claude-tag)（2026-08-28） <!--orig:How Anthropic employees use Claude Tag-->
-155. [面向美国 K-12 学校和学区开放的 Claude for Teachers](https://claude.com/blog/claude-for-teachers-now-available-for-schools-and-districts)（2026-08-28） <!--orig:Claude for Teachers, now available for U.S. K-12 schools and districts-->
-156. [预告模型硬件标准](https://www.anthropic.com/news/model-hardware-standard-research-preview)（2026-08-27） <!--orig:Previewing the Model Hardware Standard-->
-157. [扩大我们对科学家的支持](https://www.anthropic.com/news/expanding-support-for-scientists)（2026-08-27） <!--orig:Expanding our support for scientists-->
-158. [Claude in Chrome 正式发布](https://claude.com/blog/claude-in-chrome-generally-available)（2026-08-26） <!--orig:Claude in Chrome is generally available-->
-159. [Warp 如何基于 Claude 构建自我改进的 agent](https://claude.com/blog/how-warp-builds-self-improving-agents-on-claude)（2026-08-26） <!--orig:How Warp builds self-improving agents on Claude-->
-160. [Claude 在 Cowork 中拥有了自己的浏览器](https://claude.com/blog/cowork-built-in-browser)（2026-08-26） <!--orig:Claude Cowork gets a built-in browser: nothing to install-->
-161. [资助更好地评估 AI 对身心健康的影响](https://www.anthropic.com/news/wellbeing-research-grants)（2026-08-25） <!--orig:Funding better evaluations of AI’s impact on wellbeing-->
-162. [贝恩公司作为全球顶级合作伙伴加入 Claude 合作伙伴网络](https://claude.com/blog/bain-company-joins-the-claude-partner-network-as-a-global-premier-partner)（2026-08-25） <!--orig:Bain & Company joins the Claude Partner Network as a Global Premier partner-->
-163. [Claude 的记忆处处通用，而由你决定其中存了什么](https://claude.com/blog/claudes-memory-works-everywhere-and-you-decide-whats-in-it)（2026-08-25） <!--orig:Claude's memory works everywhere, and you decide what's in it-->
-164. [Anthropic 的一位市场人员如何用 Claude Code 向每位销售发去每周个性化更新](https://claude.com/blog/how-an-anthropic-field-marketer-uses-claude-code-to-send-weekly-personalized-updates-to-every-sales-rep)（2026-08-24） <!--orig:How an Anthropic field marketer uses Claude Code to send weekly personalized updates to every sales rep-->
-165. [把 Claude Mythos 5 的网络安全能力带给更多防守方](https://claude.com/blog/bringing-claude-mythos-5-to-more-defenders)（2026-08-21） <!--orig:Bringing the cybersecurity capabilities of Claude Mythos 5 to more defenders-->
-166. [AI-Native SDLC 实践手册](https://claude.com/blog/the-ai-native-sdlc-playbook)（2026-08-21） <!--orig:The AI-native SDLC playbook-->
-167. [Anthropic 教授与学习 AI 的方法](https://claude.com/blog/anthropics-approach-to-teaching-and-learning-ai)（2026-08-20） <!--orig:Anthropic’s approach to teaching and learning AI-->
-168. [monday.com 如何把平台改造成人与 agent 协作的 agent 优先产品](https://claude.com/blog/how-monday-com-transformed-its-platform-into-an-agent-first-product-where-humans-and-agents-collaborate)（2026-08-20） <!--orig:How monday.com transformed its platform into an agent-first product where humans and agents collaborate-->
-169. [Claude 的文本水印是如何工作的](https://www.anthropic.com/news/claude-text-watermark)（2026-08-14） <!--orig:How Claude’s text watermark works-->
-170. [改进 Fable 5 的生物学安全防护](https://www.anthropic.com/news/improving-fable-5-s-biology-safeguards)（2026-08-07） <!--orig:Improving Fable 5's safeguards \ Anthropic-->
-171. [Mariano-Florentino（Tino）Cuéllar 加入 Anthropic 出任全球事务首席官](https://www.anthropic.com/news/tino-cuellar)（2026-08-04） <!--orig:Tino Cuéllar joins as Chief Global Affairs Officer \ Anthropic-->
-172. [调查我们网络安全评估中的三起真实世界事故](https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals)（2026-07-30） <!--orig:Investigating three incidents in our cybersecurity evaluations \ Anthropic-->
-173. [我们对开放权重模型的立场](https://www.anthropic.com/news/position-open-weights-models)（2026-07-27） <!--orig:Our position on open-weights models \ Anthropic-->
-174. [推出 Claude Opus 5](https://www.anthropic.com/news/claude-opus-5)（2026-07-24） <!--orig:Introducing Claude Opus 5 \ Anthropic-->
-175. [我们如何在各产品中约束 Claude](https://www.anthropic.com/engineering/how-we-contain-claude)（2026-05-25） <!--orig:How we contain Claude across products \ Anthropic-->
-176. [关于近期 Claude Code 质量报告的更新](https://www.anthropic.com/engineering/april-23-postmortem)（2026-04-23） <!--orig:An update on recent Claude Code quality reports \ Anthropic-->
-177. [Project Deal：由 Claude 运营的市场实验](https://www.anthropic.com/features/project-deal)（2026-04-21） <!--orig:Project Deal: our Claude-run marketplace experiment-->
-178. [扩展 Managed Agents：把「大脑」与「双手」解耦](https://www.anthropic.com/engineering/managed-agents)（2026-04-08） <!--orig:Scaling Managed Agents: Decoupling the brain from the hands \ Anthropic-->
-179. [我们如何构建 Claude Code auto 模式：一种更安全地跳过许可的方式](https://www.anthropic.com/engineering/claude-code-auto-mode)（2026-03-25） <!--orig:How we built Claude Code auto mode: a safer way to skip permissions \ Anthropic-->
-180. [长时段应用开发的 harness 设计](https://www.anthropic.com/engineering/harness-design-long-running-apps)（2026-03-24） <!--orig:Harness design for long-running application development \ Anthropic-->
-181. [Claude Opus 4.6 在 BrowseComp 上的评测感知](https://www.anthropic.com/engineering/eval-awareness-browsecomp)（2026-03-06） <!--orig:Eval awareness in Claude Opus 4.6’s BrowseComp performance \ Anthropic-->
-182. [Claude Code 的诞生](https://www.anthropic.com/features/making-of-claude-code)（2026-02-23） <!--orig:The making of Claude Code-->
-183. [量化 agentic 编码评测中的基础设施噪声](https://www.anthropic.com/engineering/infrastructure-noise)（2026-02-05） <!--orig:Quantifying infrastructure noise in agentic coding evals \ Anthropic-->
-184. [用一队并行的 Claude 构建一个 C 编译器](https://www.anthropic.com/engineering/building-c-compiler)（2026-02-05） <!--orig:Building a C compiler with a team of parallel Claudes \ Anthropic-->
-185. [NASA 首次用 AI 规划火星车行驶路线](https://www.anthropic.com/features/claude-on-mars)（2026-01-24） <!--orig:The first AI-planned drive on Mars-->
-186. [设计抗 AI 的技术评测](https://www.anthropic.com/engineering/AI-resistant-technical-evaluations)（2026-01-21） <!--orig:Designing AI resistant technical evaluations \ Anthropic-->
-187. [揭秘 AI agent 的评测](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)（2026-01-09） <!--orig:Demystifying evals for AI agents \ Anthropic-->
-188. [长时间运行 agent 的有效 harness](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)（2025-11-26） <!--orig:Effective harnesses for long-running agents \ Anthropic-->
-189. [Claude 开发者平台推出高级工具使用功能](https://www.anthropic.com/engineering/advanced-tool-use)（2025-11-24） <!--orig:Introducing advanced tool use on the Claude Developer Platform \ Anthropic-->
-190. [用 MCP 结合代码执行：构建更高效的 agent](https://www.anthropic.com/engineering/code-execution-with-mcp)（2025-11-04） <!--orig:Code execution with MCP: building more efficient AI agents \ Anthropic-->
-191. [超越许可提示：让 Claude Code 更安全、更自主](https://www.anthropic.com/engineering/claude-code-sandboxing)（2025-10-20） <!--orig:Making Claude Code more secure and autonomous with sandboxing \ Anthropic-->
-192. [用 Agent Skills 为 agent 装备现实世界的能力](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills)（2025-10-16） <!--orig:Equipping agents for the real world with Agent Skills \ Anthropic-->
-193. [为 AI agent 做有效的上下文工程](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2025-09-29） <!--orig:Effective context engineering for AI agents \ Anthropic-->
-194. [近期三起故障的复盘报告](https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues)（2025-09-17） <!--orig:A postmortem of three recent issues \ Anthropic-->
-195. [为 agent 编写高效的工具——借助 agent](https://www.anthropic.com/engineering/writing-tools-for-agents)（2025-09-11） <!--orig:Writing effective tools for AI agents—using AI agents \ Anthropic-->
-196. [桌面扩展：为 Claude Desktop 一键安装 MCP 服务器](https://www.anthropic.com/engineering/desktop-extensions)（2025-06-26） <!--orig:Claude Desktop Extensions: One-click MCP server installation for Claude Desktop \ Anthropic-->
-197. [我们如何构建多 agent 研究系统](https://www.anthropic.com/engineering/multi-agent-research-system)（2025-06-13） <!--orig:How we built our multi-agent research system \ Anthropic-->
-198. [Claude Code 最佳实践](https://www.anthropic.com/engineering/claude-code-best-practices)（2025-04-18） <!--orig:Best practices for Claude Code-->
-199. [「think」工具：让 Claude 在复杂工具使用情境中停下来思考](https://www.anthropic.com/engineering/claude-think-tool)（2025-03-20） <!--orig:The "think" tool: Enabling Claude to stop and think \ Anthropic-->
-200. [用 Claude 3.5 Sonnet 在 SWE-bench Verified 上抬高标杆](https://www.anthropic.com/engineering/swe-bench-sonnet)（2025-01-06） <!--orig:Claude SWE-Bench Performance \ Anthropic-->
-201. [构建高效的 agent](https://www.anthropic.com/engineering/building-effective-agents)（2024-12-19） <!--orig:Building Effective AI Agents \ Anthropic-->
-202. [发布我们更新后的负责任扩展政策](https://www.anthropic.com/news/announcing-our-updated-responsible-scaling-policy)（2024-10-15） <!--orig:Announcing our updated Responsible Scaling Policy \ Anthropic-->
-203. [推出 Contextual Retrieval（上下文检索）](https://www.anthropic.com/engineering/contextual-retrieval)（2024-09-19） <!--orig:Contextual Retrieval in AI Systems \ Anthropic-->
+125. [如何为人工智能驱动的代码现代化项目做好准备](https://claude.com/resources/articles/how-to-prepare-for-ai-driven-code-modernization-projects)（2026-09-23） <!--orig:How to prepare for AI-driven code modernization projects-->
+126. [CodeRabbit、Power Digital 和 ThoughtSpot 如何通过 Claude Marketplace 上的 Snowflake 和 Vercel 扩展规模](https://claude.com/resources/articles/how-coderabbit-power-digital-and-thoughtspot-scale-with-snowflake-and-vercel-on-claude-marketplace)（2026-09-23） <!--orig:How CodeRabbit, Power Digital, and ThoughtSpot scale with Snowflake and Vercel on Claude Marketplace-->
+127. [Claude Marketplace：在一处发现来自我们合作伙伴的插件、agent 与服务](https://claude.com/blog/claude-marketplace)（2026-09-23） <!--orig:Claude Marketplace: plugins and connectors, products and agents, and service partners-->
+128. [推出 Claude Opus 5.5](https://www.anthropic.com/claude-opus-5-5)（2026-09-22） <!--orig:Introducing Claude Opus 5.5-->
+129. [疫情态势报告](https://www.anthropic.com/features/ebola-response)（2026-09-21） <!--orig:The Situation Report-->
+130. [与埃森哲在嵌入式评估上达成合作](https://www.anthropic.com/news/accenture-embedded-evaluation)（2026-09-18） <!--orig:Partnering with Accenture on embedded evaluation-->
+131. [推出生命科学验证计划](https://www.anthropic.com/news/life-sciences-verification-program)（2026-09-17） <!--orig:Introducing the Life Sciences Verification Program-->
+132. [站在前沿工作：Balyasny 资产管理如何评估与治理 Claude Fable 5](https://claude.com/blog/working-at-the-frontier-how-balyasny-asset-management-evaluates-and-governs-claude-fable-5)（2026-09-17） <!--orig:Working at the frontier: How Balyasny Asset Management evaluates and governs Claude Fable 5-->
+133. [项目重新设计：从文件夹到对话](https://claude.com/blog/projects-redesigned)（2026-09-17） <!--orig:Projects redesigned: from folder to conversation-->
+134. [Claude Cowork 与 chat 现已合二为一](https://claude.com/blog/cowork-is-now-claude)（2026-09-16） <!--orig:Claude Cowork and chat are now one Claude-->
+135. [发布 Claude Mythos 与 Claude Fable 5.1](https://www.anthropic.com/claude-fable-and-mythos-5-1)（2026-09-15） <!--orig:Introducing Claude Mythos and Fable 5.1-->
+136. [Claude for Small Business 推出新工作流、集成与培训项目](https://claude.com/blog/claude-for-small-business-launches-new-workflows-integrations-and-training-programs)（2026-09-15） <!--orig:Claude for Small Business launches new workflows, integrations, and training programs-->
+137. [把 Salesforce 带入 Claude](https://claude.com/blog/salesforce-in-claude)（2026-09-15） <!--orig:Salesforce in Claude-->
+138. [打造一家 AI 原生的营收组织](https://claude.com/blog/building-an-ai-native-revenue-organization)（2026-09-15） <!--orig:Building an AI-native revenue organization-->
+139. [Agentic 编码正在给 CI 施压。这是我们如何在 Anthropic 扩展测试影响分析](https://claude.com/blog/agentic-coding-is-straining-ci-heres-how-we-scaled-test-impact-analysis-at-anthropic)（2026-09-14） <!--orig:Agentic coding is straining CI. Here’s how we scaled test impact analysis at Anthropic-->
+140. [面向财务顾问的 Claude](https://claude.com/blog/claude-for-financial-advisors)（2026-09-14） <!--orig:Claude for Financial Advisors-->
+141. [医疗机构如何使用 Claude Tag](https://claude.com/blog/how-healthcare-organizations-use-claude-tag)（2026-09-14） <!--orig:How healthcare organizations use Claude Tag-->
+142. [AI 从试点到生产的部署](https://claude.com/blog/deploying-ai-from-pilot-to-production)（2026-09-14） <!--orig:Deploying AI from pilot to production: a practical blueprint for CIOs and technical leaders-->
+143. [T. Rowe Price 把更多 Claude 引入其投资流程](https://claude.com/blog/t-rowe-price-brings-more-of-claude-to-its-investment-process)（2026-09-10） <!--orig:T. Rowe Price brings more of Claude to its investment process-->
+144. [1,000 位小企业主教会我们的关于 AI 的事](https://claude.com/blog/what-1-000-small-business-owners-taught-us-about-ai)（2026-09-10） <!--orig:What 1,000 small business owners taught us about AI-->
+145. [我们经济未来的几种情景](https://www.anthropic.com/institute/econ-scenarios)（2026-09-09） <!--orig:Scenarios for our economic future-->
+146. [用 Claude Platform 降低成本并提升性能](https://claude.com/blog/reducing-cost-and-improving-performance-with-claude-platform)（2026-09-08） <!--orig:Reducing cost and improving performance with Claude Platform-->
+147. [高效商务 agent 构造指南](https://claude.com/blog/the-anatomy-of-effective-commerce-agents)（2026-09-02） <!--orig:A guide to the anatomy of effective commerce agents-->
+148. [用 Claude 构建商务 agent](https://claude.com/blog/claude-for-commerce-agents)（2026-09-02） <!--orig:Building Commerce Agents with Claude-->
+149. [与客户共同开发企业级前沿防护](https://www.anthropic.com/news/enterprise-frontier-safeguards)（2026-09-01） <!--orig:Developing Enterprise Frontier Safeguards with our customers-->
+150. [推出 Claude Fable 5.1 与 Claude Mythos 5.1](https://www.anthropic.com/news#d-2026-09-01-3)（2026-09-01） <!--orig:Introducing Claude Fable 5.1 and Claude Mythos 5.1-->
+151. [Anthropic 新闻室](https://www.anthropic.com/news#d-2026-09-01-2)（2026-09-01） <!--orig:Newsroom \ Anthropic-->
+152. [改进我们的对齐与安全努力](https://www.anthropic.com/news/improving-alignment-security-efforts)（2026-08-31） <!--orig:Improving our alignment and security efforts-->
+153. [Anthropic 员工如何使用 Claude Tag](https://claude.com/blog/how-anthropic-employees-use-claude-tag)（2026-08-28） <!--orig:How Anthropic employees use Claude Tag-->
+154. [面向美国 K-12 学校和学区开放的 Claude for Teachers](https://claude.com/blog/claude-for-teachers-now-available-for-schools-and-districts)（2026-08-28） <!--orig:Claude for Teachers, now available for U.S. K-12 schools and districts-->
+155. [预告模型硬件标准](https://www.anthropic.com/news/model-hardware-standard-research-preview)（2026-08-27） <!--orig:Previewing the Model Hardware Standard-->
+156. [扩大我们对科学家的支持](https://www.anthropic.com/news/expanding-support-for-scientists)（2026-08-27） <!--orig:Expanding our support for scientists-->
+157. [Claude in Chrome 正式发布](https://claude.com/blog/claude-in-chrome-generally-available)（2026-08-26） <!--orig:Claude in Chrome is generally available-->
+158. [Warp 如何基于 Claude 构建自我改进的 agent](https://claude.com/blog/how-warp-builds-self-improving-agents-on-claude)（2026-08-26） <!--orig:How Warp builds self-improving agents on Claude-->
+159. [Claude 在 Cowork 中拥有了自己的浏览器](https://claude.com/blog/cowork-built-in-browser)（2026-08-26） <!--orig:Claude Cowork gets a built-in browser: nothing to install-->
+160. [资助更好地评估 AI 对身心健康的影响](https://www.anthropic.com/news/wellbeing-research-grants)（2026-08-25） <!--orig:Funding better evaluations of AI’s impact on wellbeing-->
+161. [贝恩公司作为全球顶级合作伙伴加入 Claude 合作伙伴网络](https://claude.com/blog/bain-company-joins-the-claude-partner-network-as-a-global-premier-partner)（2026-08-25） <!--orig:Bain & Company joins the Claude Partner Network as a Global Premier partner-->
+162. [Claude 的记忆处处通用，而由你决定其中存了什么](https://claude.com/blog/claudes-memory-works-everywhere-and-you-decide-whats-in-it)（2026-08-25） <!--orig:Claude's memory works everywhere, and you decide what's in it-->
+163. [Anthropic 的一位市场人员如何用 Claude Code 向每位销售发去每周个性化更新](https://claude.com/blog/how-an-anthropic-field-marketer-uses-claude-code-to-send-weekly-personalized-updates-to-every-sales-rep)（2026-08-24） <!--orig:How an Anthropic field marketer uses Claude Code to send weekly personalized updates to every sales rep-->
+164. [把 Claude Mythos 5 的网络安全能力带给更多防守方](https://claude.com/blog/bringing-claude-mythos-5-to-more-defenders)（2026-08-21） <!--orig:Bringing the cybersecurity capabilities of Claude Mythos 5 to more defenders-->
+165. [AI-Native SDLC 实践手册](https://claude.com/blog/the-ai-native-sdlc-playbook)（2026-08-21） <!--orig:The AI-native SDLC playbook-->
+166. [Anthropic 教授与学习 AI 的方法](https://claude.com/blog/anthropics-approach-to-teaching-and-learning-ai)（2026-08-20） <!--orig:Anthropic’s approach to teaching and learning AI-->
+167. [monday.com 如何把平台改造成人与 agent 协作的 agent 优先产品](https://claude.com/blog/how-monday-com-transformed-its-platform-into-an-agent-first-product-where-humans-and-agents-collaborate)（2026-08-20） <!--orig:How monday.com transformed its platform into an agent-first product where humans and agents collaborate-->
+168. [Claude 的文本水印是如何工作的](https://www.anthropic.com/news/claude-text-watermark)（2026-08-14） <!--orig:How Claude’s text watermark works-->
+169. [改进 Fable 5 的生物学安全防护](https://www.anthropic.com/news/improving-fable-5-s-biology-safeguards)（2026-08-07） <!--orig:Improving Fable 5's safeguards \ Anthropic-->
+170. [Mariano-Florentino（Tino）Cuéllar 加入 Anthropic 出任全球事务首席官](https://www.anthropic.com/news/tino-cuellar)（2026-08-04） <!--orig:Tino Cuéllar joins as Chief Global Affairs Officer \ Anthropic-->
+171. [调查我们网络安全评估中的三起真实世界事故](https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals)（2026-07-30） <!--orig:Investigating three incidents in our cybersecurity evaluations \ Anthropic-->
+172. [我们对开放权重模型的立场](https://www.anthropic.com/news/position-open-weights-models)（2026-07-27） <!--orig:Our position on open-weights models \ Anthropic-->
+173. [推出 Claude Opus 5](https://www.anthropic.com/news/claude-opus-5)（2026-07-24） <!--orig:Introducing Claude Opus 5 \ Anthropic-->
+174. [我们如何在各产品中约束 Claude](https://www.anthropic.com/engineering/how-we-contain-claude)（2026-05-25） <!--orig:How we contain Claude across products \ Anthropic-->
+175. [关于近期 Claude Code 质量报告的更新](https://www.anthropic.com/engineering/april-23-postmortem)（2026-04-23） <!--orig:An update on recent Claude Code quality reports \ Anthropic-->
+176. [Project Deal：由 Claude 运营的市场实验](https://www.anthropic.com/features/project-deal)（2026-04-21） <!--orig:Project Deal: our Claude-run marketplace experiment-->
+177. [扩展 Managed Agents：把「大脑」与「双手」解耦](https://www.anthropic.com/engineering/managed-agents)（2026-04-08） <!--orig:Scaling Managed Agents: Decoupling the brain from the hands \ Anthropic-->
+178. [我们如何构建 Claude Code auto 模式：一种更安全地跳过许可的方式](https://www.anthropic.com/engineering/claude-code-auto-mode)（2026-03-25） <!--orig:How we built Claude Code auto mode: a safer way to skip permissions \ Anthropic-->
+179. [长时段应用开发的 harness 设计](https://www.anthropic.com/engineering/harness-design-long-running-apps)（2026-03-24） <!--orig:Harness design for long-running application development \ Anthropic-->
+180. [Claude Opus 4.6 在 BrowseComp 上的评测感知](https://www.anthropic.com/engineering/eval-awareness-browsecomp)（2026-03-06） <!--orig:Eval awareness in Claude Opus 4.6’s BrowseComp performance \ Anthropic-->
+181. [Claude Code 的诞生](https://www.anthropic.com/features/making-of-claude-code)（2026-02-23） <!--orig:The making of Claude Code-->
+182. [量化 agentic 编码评测中的基础设施噪声](https://www.anthropic.com/engineering/infrastructure-noise)（2026-02-05） <!--orig:Quantifying infrastructure noise in agentic coding evals \ Anthropic-->
+183. [用一队并行的 Claude 构建一个 C 编译器](https://www.anthropic.com/engineering/building-c-compiler)（2026-02-05） <!--orig:Building a C compiler with a team of parallel Claudes \ Anthropic-->
+184. [NASA 首次用 AI 规划火星车行驶路线](https://www.anthropic.com/features/claude-on-mars)（2026-01-24） <!--orig:The first AI-planned drive on Mars-->
+185. [设计抗 AI 的技术评测](https://www.anthropic.com/engineering/AI-resistant-technical-evaluations)（2026-01-21） <!--orig:Designing AI resistant technical evaluations \ Anthropic-->
+186. [揭秘 AI agent 的评测](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)（2026-01-09） <!--orig:Demystifying evals for AI agents \ Anthropic-->
+187. [长时间运行 agent 的有效 harness](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)（2025-11-26） <!--orig:Effective harnesses for long-running agents \ Anthropic-->
+188. [Claude 开发者平台推出高级工具使用功能](https://www.anthropic.com/engineering/advanced-tool-use)（2025-11-24） <!--orig:Introducing advanced tool use on the Claude Developer Platform \ Anthropic-->
+189. [用 MCP 结合代码执行：构建更高效的 agent](https://www.anthropic.com/engineering/code-execution-with-mcp)（2025-11-04） <!--orig:Code execution with MCP: building more efficient AI agents \ Anthropic-->
+190. [超越许可提示：让 Claude Code 更安全、更自主](https://www.anthropic.com/engineering/claude-code-sandboxing)（2025-10-20） <!--orig:Making Claude Code more secure and autonomous with sandboxing \ Anthropic-->
+191. [用 Agent Skills 为 agent 装备现实世界的能力](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills)（2025-10-16） <!--orig:Equipping agents for the real world with Agent Skills \ Anthropic-->
+192. [为 AI agent 做有效的上下文工程](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2025-09-29） <!--orig:Effective context engineering for AI agents \ Anthropic-->
+193. [近期三起故障的复盘报告](https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues)（2025-09-17） <!--orig:A postmortem of three recent issues \ Anthropic-->
+194. [为 agent 编写高效的工具——借助 agent](https://www.anthropic.com/engineering/writing-tools-for-agents)（2025-09-11） <!--orig:Writing effective tools for AI agents—using AI agents \ Anthropic-->
+195. [桌面扩展：为 Claude Desktop 一键安装 MCP 服务器](https://www.anthropic.com/engineering/desktop-extensions)（2025-06-26） <!--orig:Claude Desktop Extensions: One-click MCP server installation for Claude Desktop \ Anthropic-->
+196. [我们如何构建多 agent 研究系统](https://www.anthropic.com/engineering/multi-agent-research-system)（2025-06-13） <!--orig:How we built our multi-agent research system \ Anthropic-->
+197. [Claude Code 最佳实践](https://www.anthropic.com/engineering/claude-code-best-practices)（2025-04-18） <!--orig:Best practices for Claude Code-->
+198. [「think」工具：让 Claude 在复杂工具使用情境中停下来思考](https://www.anthropic.com/engineering/claude-think-tool)（2025-03-20） <!--orig:The "think" tool: Enabling Claude to stop and think \ Anthropic-->
+199. [用 Claude 3.5 Sonnet 在 SWE-bench Verified 上抬高标杆](https://www.anthropic.com/engineering/swe-bench-sonnet)（2025-01-06） <!--orig:Claude SWE-Bench Performance \ Anthropic-->
+200. [构建高效的 agent](https://www.anthropic.com/engineering/building-effective-agents)（2024-12-19） <!--orig:Building Effective AI Agents \ Anthropic-->
+201. [发布我们更新后的负责任扩展政策](https://www.anthropic.com/news/announcing-our-updated-responsible-scaling-policy)（2024-10-15） <!--orig:Announcing our updated Responsible Scaling Policy \ Anthropic-->
+202. [推出 Contextual Retrieval（上下文检索）](https://www.anthropic.com/engineering/contextual-retrieval)（2024-09-19） <!--orig:Contextual Retrieval in AI Systems \ Anthropic-->

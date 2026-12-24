@@ -1,15 +1,15 @@
 ---
 vendor: aws_bedrock
-title: Simplify multimodal generative AI with Amazon Bedrock Data Automation
+title: 用 Amazon Bedrock Data Automation 简化多模态生成式 AI
 original_title: Simplify multimodal generative AI with Amazon Bedrock Data Automation
 url: https://aws.amazon.com/blogs/machine-learning/simplify-multimodal-generative-ai-with-amazon-bedrock-data-automation
 date: 2024-12-17
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 45c5da4173c4
+body_sha: 3ca61ec31e80
 ---
 
 # 用 Amazon Bedrock Data Automation 简化多模态生成式 AI
@@ -39,24 +39,24 @@ body_sha: 45c5da4173c4
 
 要在 [Amazon Bedrock 控制台](https://console.aws.amazon.com/bedrock) 中创建项目，请按以下步骤操作：
 
-- 在导航窗格中展开 **Data Automation** 下拉菜单并选择 **Projects**，如下方截图所示。
+1. 在导航窗格中展开 **Data Automation** 下拉菜单并选择**Projects**，如下方截图所示。
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/03/03/1_2025-02-25_12-37-01.jpg)
-- 在 **Projects** 控制台中创建一个新项目并填写项目名称，如下方截图所示。
+2. 在 **Projects** 控制台中创建一个新项目并填写项目名称，如下方截图所示。
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/03/03/2_2025-02-25_12-38-06.jpg)
-- 在项目内选择 **Edit**（如下方截图所示），以指定或修改输出配置。标准输出是与 Amazon Bedrock Data Automation 交互的默认方式，可用于音频、文档、图像和视频；每个项目可以为每种数据类型配置一份标准输出配置。
+3. 在项目内选择 **Edit**（如下方截图所示），以指定或修改输出配置。标准输出是与 Amazon Bedrock Data Automation 交互的默认方式，可用于音频、文档、图像和视频；每个项目可以为每种数据类型配置一份标准输出配置。
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/03/03/3_2025-02-25_12-40-45.jpg)
-- 对于希望分析图像和视频以做媒体分析的客户，标准输出可用于生成图像摘要、视频场景摘要以及基于 IAB 分类法的场景分类等洞见。你可以在 **Standard output** 选项卡中勾选图像摘要、视频场景摘要和 IAB 分类法复选框，然后选择 **Save changes** 完成项目配置，如下方截图所示。
+4. 对于希望分析图像和视频以做媒体分析的客户，标准输出可用于生成图像摘要、视频场景摘要以及基于 IAB 分类法的场景分类等洞见。你可以在 **Standard output** 选项卡中勾选图像摘要、视频场景摘要和 IAB 分类法复选框，然后选择**Save changes** 完成项目配置，如下方截图所示。
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/03/03/4_2025-02-25_12-43-28.jpg)
-- 要用你的媒体资产测试该标准输出配置，请选择 **Test**，如下方截图所示。
+5. 要用你的媒体资产测试该标准输出配置，请选择 **Test**，如下方截图所示。
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/03/03/5_2025-02-25_12-44-31.jpg)
 
 下一个示例使用该项目为一条旅游广告生成洞见。
 
-- 上传一张图像，然后选择 **Generate results**（如下方截图所示），让 Amazon Bedrock Data Automation 发起推理请求。
+1. 上传一张图像，然后选择 **Generate results**（如下方截图所示），让 Amazon Bedrock Data Automation 发起推理请求。
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/03/03/6_2025-02-25_12-46-58.jpg)
-- Amazon Bedrock Data Automation 会根据项目配置处理上传的文件，自动识别出该文件是图像，然后为该旅游广告生成摘要和 IAB 类目。
+2. Amazon Bedrock Data Automation 会根据项目配置处理上传的文件，自动识别出该文件是图像，然后为该旅游广告生成摘要和 IAB 类目。
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/03/03/7_2025-02-25_12-50-57.jpg)
-- 为该广告图像生成洞见后，你还可以生成视频洞见，以确定最适合有效投放广告的视频场景。在同一项目中，上传一个视频文件并选择 **Generate results**，如下方截图所示。
+3. 为该广告图像生成洞见后，你还可以生成视频洞见，以确定最适合有效投放广告的视频场景。在同一项目中，上传一个视频文件并选择 **Generate results**，如下方截图所示。
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/03/03/8_2025-02-25_12-52-48.jpg)
 
 Amazon Bedrock Data Automation 会识别出该文件是视频，并根据项目中指定的标准输出配置为该视频生成洞见，如下方截图所示。

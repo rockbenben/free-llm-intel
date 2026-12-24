@@ -5,11 +5,11 @@ original_title: Scale your existing agent CLI with AWS Batch and Amazon Bedrock
 url: https://aws.amazon.com/blogs/machine-learning/scale-your-existing-agent-cli-with-aws-batch-and-amazon-bedrock
 date: 2026-12-07
 lang: zh
-captured: 2026-12-08
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: b2d199097444
+body_sha: d09e61996989
 ---
 
 # 用 AWS Batch 和 Amazon Bedrock 扩展现有的 agent CLI
@@ -41,20 +41,20 @@ body_sha: b2d199097444
 
 每一个工作项都会流经 10 个步骤，顺序如下。
 
-- 一个工作项被上传到某个 Amazon Simple Storage Service (Amazon S3) 输入前缀。
-- 一个 job 被提交到 AWS Batch job queue，可以单独提交，也可以作为按工作项数量设定规模的 array job 提交。
-- AWS Batch 为这个工作项启动一个 AWS Fargate task。
-- 这个 task 运行在一个没有公网 IP 地址的私有子网里。
-- 容器镜像从 Amazon Elastic Container Registry (Amazon ECR) 拉取下来。
-- worker 在 Amazon DynamoDB ledger 里检查这个工作项是否已经有终态：如果发现已经有终态，就提前退出；否则记录下处理已经开始。
-- agent CLI 以非交互方式运行，并在 Amazon Bedrock 上调用模型，由这个 task 的 IAM role 授权。
-- 结果被写入某个 S3 输出前缀。
-- 这个工作项的状态、耗时、token 用量和成本被写入 ledger。
-- 日志和指标被流式写入 Amazon CloudWatch。
+1. 一个工作项被上传到某个 Amazon Simple Storage Service (Amazon S3) 输入前缀。
+2. 一个 job 被提交到 AWS Batch job queue，可以单独提交，也可以作为按工作项数量设定规模的 array job 提交。
+3. AWS Batch 为这个工作项启动一个 AWS Fargate task。
+4. 这个 task 运行在一个没有公网 IP 地址的私有子网里。
+5. 容器镜像从 Amazon Elastic Container Registry (Amazon ECR) 拉取下来。
+6. worker 在 Amazon DynamoDB ledger 里检查这个工作项是否已经有终态：如果发现已经有终态，就提前退出；否则记录下处理已经开始。
+7. agent CLI 以非交互方式运行，并在 Amazon Bedrock 上调用模型，由这个 task 的 IAM role 授权。
+8. 结果被写入某个 S3 输出前缀。
+9. 这个工作项的状态、耗时、token 用量和成本被写入 ledger。
+10. 日志和指标被流式写入 Amazon CloudWatch。
 
 发往 Amazon S3 和 DynamoDB 的流量走 gateway 类型的 VPC endpoint，发往 Amazon Bedrock、Amazon ECR 和 Amazon CloudWatch Logs 的流量走 interface 类型的 VPC endpoint。只声明隔离子网，这样就不会创建 internet gateway，并把 NAT gateway 的数量设为零。加密存储桶和表，并且把 task role 的权限收窄到它真正需要的那些前缀和那张表上，别的一概不给。
 
-![架构图：一个工作项穿过十个编号步骤的路径。客户端或调度器把工作项上传到 Amazon S3 输入前缀（步骤 1），并向 AWS Batch job queue 提交一个 job 或一个 array job（步骤 2）。AWS Batch 为每一个工作项启动一个 AWS Fargate task（步骤 3）。这个 task 运行在一个没有公网 IP 地址的私有隔离子网里（步骤 4），所在 VPC 既没有 internet gateway 也没有 NAT gateway。这个 task 从 Amazon ECR 拉取容器镜像，镜像里装着 agent CLI 及其逻辑（步骤 5）。这个 task 检查 Amazon DynamoDB 中按项记录的 ledger 是否已经有终态，然后记录下处理已经开始（步骤 6），随后 agent CLI 在 Amazon Bedrock 上调用模型，由 IAM task role 授权、不需要任何 API key（步骤 7）。这个 task 把结果写入 Amazon S3 输出前缀（步骤 8），把状态、耗时、token 用量和成本写入 ledger（步骤 9），并把日志和指标流式送入 Amazon CloudWatch（步骤 10）。所有流量都通过 VPC endpoint 离开子网：Amazon S3 和 Amazon DynamoDB 走 gateway endpoint，Amazon Bedrock Runtime、Amazon ECR API、Amazon ECR DKR 和 Amazon CloudWatch Logs 走 interface endpoint。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/25/ML-21652-1.png)
+[![架构图：一个工作项穿过十个编号步骤的路径。客户端或调度器把工作项上传到 Amazon S3 输入前缀（步骤 1），并向 AWS Batch job queue 提交一个 job 或一个 array job（步骤 2）。AWS Batch 为每一个工作项启动一个 AWS Fargate task（步骤 3）。这个 task 运行在一个没有公网 IP 地址的私有隔离子网里（步骤 4），所在 VPC 既没有 internet gateway 也没有 NAT gateway。这个 task 从 Amazon ECR 拉取容器镜像，镜像里装着 agent CLI 及其逻辑（步骤 5）。这个 task 检查 Amazon DynamoDB 中按项记录的 ledger 是否已经有终态，然后记录下处理已经开始（步骤 6），随后 agent CLI 在 Amazon Bedrock 上调用模型，由 IAM task role 授权、不需要任何 API key（步骤 7）。这个 task 把结果写入 Amazon S3 输出前缀（步骤 8），把状态、耗时、token 用量和成本写入 ledger（步骤 9），并把日志和指标流式送入 Amazon CloudWatch（步骤 10）。所有流量都通过 VPC endpoint 离开子网：Amazon S3 和 Amazon DynamoDB 走 gateway endpoint，Amazon Bedrock Runtime、Amazon ECR API、Amazon ECR DKR 和 Amazon CloudWatch Logs 走 interface endpoint。](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/25/ML-21652-1.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/25/ML-21652-1.png)
 
 图 1：每个工作项一个 AWS Fargate task，图中标出了一个工作项穿过整套架构的 10 个编号步骤
 
@@ -250,3 +250,5 @@ agentic 负载不必是交互式的，扩展它也不必意味着重建它。把
 如果你在评估这个模式，按顺序做三件事。先给按项计量埋点，再谈任何优化；把基础设施成功率与输出质量作为两个独立的指标来跟踪；在你自己的代表性工作项上跑模型对比，而不是从价格表里挑档位。示例代码，包括 AWS CDK stack 和 worker 脚本，都在 [aws-samples 仓库](https://github.com/aws-samples/sample-agentic-batch-processing-bedrock) 里。
 
 ## 关于作者
+
+- Yugank Purohit

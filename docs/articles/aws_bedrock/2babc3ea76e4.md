@@ -1,11 +1,11 @@
 ---
 vendor: aws_bedrock
-title: Make agents a reality with Amazon Bedrock AgentCore: Now generally available
+title: 用 Amazon Bedrock AgentCore 让 agent 成为现实：现已正式可用
 original_title: Make agents a reality with Amazon Bedrock AgentCore: Now generally available
 url: https://aws.amazon.com/blogs/machine-learning/amazon-bedrock-agentcore-is-now-generally-available
 date: 2025-10-13
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated

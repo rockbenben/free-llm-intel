@@ -5,11 +5,11 @@ original_title: ServiceNow on-behalf-of token exchange with Bedrock AgentCore Ga
 url: https://aws.amazon.com/blogs/machine-learning/servicenow-on-behalf-of-token-exchange-with-bedrock-agentcore-gateway
 date: 2026-11-03
 lang: zh
-captured: 2026-11-05
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 6025a8c002fe
+body_sha: 67c8d1bf63ae
 ---
 
 # ServiceNow 借 Bedrock AgentCore Gateway 实现 on-behalf-of token 交换
@@ -24,13 +24,13 @@ Amazon Bedrock AgentCore 是一个平台，用任意框架或模型都能大规�
 
 架构里有三个关键组件，通过 AgentCore Gateway 连接起来：
 
-- 一个 AI agent 应用，由一个 OAuth application registration 通过 Microsoft Entra ID 保护。
-- 一个 Model Context Protocol（MCP）server，用 AgentCore Gateway 实现，位于 agent 与 ServiceNow 之间。
-- ServiceNow REST API，配置了一个与 Microsoft Entra ID 关联的入站 OAuth 集成。
+1. 一个 AI agent 应用，由一个 OAuth application registration 通过 Microsoft Entra ID 保护。
+2. 一个 Model Context Protocol（MCP）server，用 AgentCore Gateway 实现，位于 agent 与 ServiceNow 之间。
+3. ServiceNow REST API，配置了一个与 Microsoft Entra ID 关联的入站 OAuth 集成。
 
 下图展示了端到端的方案架构，包括 AWS、Microsoft Entra ID 与 ServiceNow 内部的组件。
 
-![方案架构，展示 agent、AgentCore Gateway、Microsoft Entra ID 与 ServiceNow，以及它们之间的 token 流转](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/02/ML-21070-1.png)
+[![方案架构，展示 agent、AgentCore Gateway、Microsoft Entra ID 与 ServiceNow，以及它们之间的 token 流转](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/02/ML-21070-1.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/02/ML-21070-1.png)
 
 图 1：横跨 AWS、Microsoft Entra ID 与 ServiceNow 的方案架构
 
@@ -55,7 +55,7 @@ OBO flow 补上了这段差距。AgentCore Gateway 把入站 token 连同 agent 
 
 先创建一个 application registration 来代表 ServiceNow API connector。下面的截图展示的是 Microsoft Entra ID 中 ServiceNow API Connector 的 application registration 页面。
 
-![Microsoft Entra ID 中 ServiceNow API connector 应用的 application registration 页面](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/02/ML-21070-2.png)
+[![Microsoft Entra ID 中 ServiceNow API connector 应用的 application registration 页面](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/02/ML-21070-2.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/02/ML-21070-2.png)
 
 图 2：Microsoft Entra ID 中 ServiceNow API connector 的 application registration
 
@@ -63,13 +63,13 @@ OBO flow 补上了这段差距。AgentCore Gateway 把入站 token 连同 agent 
 
 在导航菜单里展开 **Manage**，选择 **Expose an API**，用默认的 Application ID URI 添加一个名为 `user_impersonation` 的 scope。OBO flow 在交换 token 时申请的就是这个 scope。下面的截图展示如何在 Microsoft Entra ID 中 expose 一个 API。
 
-![Microsoft Entra ID 的 Expose an API 页面，已添加 user_impersonation scope](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/02/ML-21070-3.png)
+[![Microsoft Entra ID 的 Expose an API 页面，已添加 user_impersonation scope](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/02/ML-21070-3.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/02/ML-21070-3.png)
 
 图 3：在 Microsoft Entra ID 中 expose user_impersonation scope
 
 接下来，为 AI agent 创建一个 application registration。下面的截图展示的是 Microsoft Entra ID 中 ServiceNow Agent 应用的 application registration 页面。
 
-![Microsoft Entra ID 中 ServiceNow Agent 应用的 application registration 页面](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/02/ML-21070-4.png)
+[![Microsoft Entra ID 中 ServiceNow Agent 应用的 application registration 页面](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/02/ML-21070-4.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/02/ML-21070-4.png)
 
 图 4：Microsoft Entra ID 中 ServiceNow Agent 的 application registration
 
@@ -77,13 +77,13 @@ OBO flow 补上了这段差距。AgentCore Gateway 把入站 token 连同 agent 
 
 在这份 registration 上创建一个 client secret。gateway 需要这份凭证来执行 OBO 交换。下面的截图展示如何在 Microsoft Entra ID 的 ServiceNow Agent application registration 上创建 client secret。
 
-![Certificates and secrets 页面，展示 ServiceNow Agent registration 上一个新建的 client secret](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/02/ML-21070-5.png)
+[![Certificates and secrets 页面，展示 ServiceNow Agent registration 上一个新建的 client secret](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/02/ML-21070-5.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/02/ML-21070-5.png)
 
 图 5：在 ServiceNow Agent 的 application registration 上创建 client secret
 
 然后配置 agent 应用，让它具备调用 ServiceNow API connector 应用的 API permissions。下面的截图展示你在 Microsoft Entra ID 的 ServiceNow Agent application registration 上需要配置的 API permissions。
 
-![API permissions 页面，为 agent 应用授予访问 ServiceNow API connector 的权限](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/02/ML-21070-6.png)
+[![API permissions 页面，为 agent 应用授予访问 ServiceNow API connector 的权限](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/02/ML-21070-6.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/02/ML-21070-6.png)
 
 图 6：Microsoft Entra ID 中的 API permission 配置
 
@@ -93,25 +93,25 @@ OBO flow 补上了这段差距。AgentCore Gateway 把入站 token 连同 agent 
 
 在 ServiceNow 管理控制台中，导航到 **System OAuth > Inbound Integrations**，创建一个新的 inbound integration（Third party ID token issued by OIDC supporting identity provider）。填入你在 Entra 中创建的 ServiceNow API connector application registration 的 client ID。下面的截图展示 ServiceNow 中 inbound integration 的配置。
 
-![ServiceNow inbound integration，已配置 API connector 的 client ID](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/02/ML-21070-7.png)
+[![ServiceNow inbound integration，已配置 API connector 的 client ID](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/02/ML-21070-7.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/02/ML-21070-7.png)
 
 图 7：在 ServiceNow 中配置 inbound integration
 
 在同一个页面里，新建一个 OpenID Connect（OIDC）provider 配置，并填入你 Entra tenant 的 OIDC metadata URL。把用户 claim 映射到合适的用户字段。例如，如果你的 Entra tenant 把用户邮箱放在 `preferred_username` claim 里，就把它映射到 ServiceNow 的 **Email** 字段。如果你的 Entra tenant 不在 token 里包含 JTI，就清除 JTI verification。Entra 在它签发的 token 上使用一个名为 `uti` 的内部 claim，它等价于 JTI。可以考虑把这个 `uti` claim 映射到一个 `jti` claim，以提供更强的重放保护和 denylist。下面的截图展示如何在 ServiceNow 中配置 OIDC provider。
 
-![ServiceNow 的 OIDC provider 配置，含 Entra metadata URL 与 claim 映射](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/02/ML-21070-8.png)
+[![ServiceNow 的 OIDC provider 配置，含 Entra metadata URL 与 claim 映射](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/02/ML-21070-8.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/02/ML-21070-8.png)
 
 图 8：在 ServiceNow 中配置 OAuth OIDC provider
 
 最后，在同一个页面里为该集成创建一个 auth scope（例如 `APIConnector`）。下面的截图展示如何在 ServiceNow 中创建新的 auth scope。
 
-![ServiceNow 中为集成新建 auth scope 的表单](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/02/ML-21070-9.png)
+[![ServiceNow 中为集成新建 auth scope 的表单](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/02/ML-21070-9.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/02/ML-21070-9.png)
 
 图 9：在 ServiceNow 中创建新的 auth scope
 
 把 auth scope 限定为 Table API，或你 agent 需要访问的那些 ServiceNow API，如下图所示。
 
-![ServiceNow 的 auth scope 限定为 Table API](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/02/ML-21070-10.png)
+[![ServiceNow 的 auth scope 限定为 Table API](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/02/ML-21070-10.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/02/ML-21070-10.png)
 
 图 10：在 ServiceNow 中把 auth scope 限定为 Table API
 
@@ -125,13 +125,13 @@ Entra 和 ServiceNow 都配好之后，你就可以设置 AgentCore Gateway，�
 
 在 AgentCore 中新建一个 outbound auth 配置（依次选择 **Build > Identity > Add Outbound Auth > Add OAuth client**），并选择 **Customized provider**。填入你 agent application registration 的 client ID 与 client secret，再填入 Entra 的 discovery URL，如下图所示。
 
-![AgentCore 的 outbound auth 中添加 OAuth client，含 agent 的 client ID、secret 与 Entra discovery URL](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/02/ML-21070-11.png)
+[![AgentCore 的 outbound auth 中添加 OAuth client，含 agent 的 client ID、secret 与 Entra discovery URL](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/02/ML-21070-11.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/02/ML-21070-11.png)
 
 图 11：在 AgentCore Gateway 中添加 OAuth client
 
 展开 **Additional configurations**，选择 **JWT authorization grant**，如下图所示。这就是告诉 gateway 使用基于 JWT 的 grant type 来做 token 交换。
 
-![Additional configurations 面板，已选中 JWT authorization grant](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/02/ML-21070-12.png)
+[![Additional configurations 面板，已选中 JWT authorization grant](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/02/ML-21070-12.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/02/ML-21070-12.png)
 
 图 12：配置 JWT authorization grant
 
@@ -139,7 +139,7 @@ Entra 和 ServiceNow 都配好之后，你就可以设置 AgentCore Gateway，�
 
 新建一个 AgentCore Gateway（**Build > Gateways > Create gateway**）。在定义 gateway 详情时，展开 **Additional configurations — optional**，选择 MCP 版本 **2025-11-25**，如下图所示。原生 OBO 支持必须用这个版本。用更早 MCP 版本创建的 gateway，无法开启原生 OBO。
 
-![Gateway 创建的 Additional configurations，已选中 MCP 版本 2025-11-25](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/02/ML-21070-13.png)
+[![Gateway 创建的 Additional configurations，已选中 MCP 版本 2025-11-25](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/02/ML-21070-13.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/02/ML-21070-13.png)
 
 图 13：选择 MCP 版本 2025-11-25
 
@@ -147,7 +147,7 @@ Entra 和 ServiceNow 都配好之后，你就可以设置 AgentCore Gateway，�
 
 在 **JWT Authorization Configuration** 下，把前面记录下来的 **ServiceNowAgent** 的 Application ID 添加进去，如下图所示。
 
-![JWT authorization configuration，把 ServiceNowAgent 的 application ID 作为入站身份加入](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/02/ML-21070-14.png)
+[![JWT authorization configuration，把 ServiceNowAgent 的 application ID 作为入站身份加入](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/02/ML-21070-14.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/02/ML-21070-14.png)
 
 图 14：在 AgentCore Gateway 中配置入站授权
 
@@ -284,7 +284,7 @@ Entra 和 ServiceNow 都配好之后，你就可以设置 AgentCore Gateway，�
 
 下面的截图展示如何在 AgentCore Gateway 中用这份 OpenAPI schema 配置 REST API target。
 
-![AgentCore Gateway 的 target，已内联定义 ServiceNow OpenAPI schema](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/02/ML-21070-15.png)
+[![AgentCore Gateway 的 target，已内联定义 ServiceNow OpenAPI schema](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/02/ML-21070-15.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/02/ML-21070-15.png)
 
 图 15：用 ServiceNow OpenAPI schema 配置 REST API target
 
@@ -302,7 +302,7 @@ Entra 和 ServiceNow 都配好之后，你就可以设置 AgentCore Gateway，�
 
 最终配置见下面的截图。
 
-![Outbound auth 的 token exchange grant，含 user_impersonation scope 与 requested_token_use 自定义参数](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/02/ML-21070-16.png)
+[![Outbound auth 的 token exchange grant，含 user_impersonation scope 与 requested_token_use 自定义参数](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/02/ML-21070-16.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/02/ML-21070-16.png)
 
 图 16：AgentCore Gateway target 上的 token exchange grant 配置
 
@@ -312,11 +312,11 @@ Entra 和 ServiceNow 都配好之后，你就可以设置 AgentCore Gateway，�
 
 当 agent 调用 gateway 时，下面这些都会透明地发生：
 
-- gateway 收到 agent 的 JWT（`audience`：agent 的 client ID）。
-- gateway 带着 OBO grant type 把这个 token 发给 Entra 的 token endpoint。
-- Entra 签发一个新 token（`audience`：ServiceNow API connector 的 client ID），带上原用户的 claims。
-- gateway 用交换后的 token 把请求转发给 ServiceNow。
-- ServiceNow 从 token 中解析出用户，并应用该用户的 permissions。
+1. gateway 收到 agent 的 JWT（`audience`：agent 的 client ID）。
+2. gateway 带着 OBO grant type 把这个 token 发给 Entra 的 token endpoint。
+3. Entra 签发一个新 token（`audience`：ServiceNow API connector 的 client ID），带上原用户的 claims。
+4. gateway 用交换后的 token 把请求转发给 ServiceNow。
+5. ServiceNow 从 token 中解析出用户，并应用该用户的 permissions。
 
 下面的代码片段展示一个最小的聊天 agent，通过 MCP server 与 ServiceNow 交互。
 
@@ -368,3 +368,8 @@ AgentCore Gateway 的原生 OBO 支持，让你不再需要自定义的 AWS Lamb
 要开始使用 AgentCore Gateway，参见 [Amazon Bedrock AgentCore 文档](https://docs.aws.amazon.com/bedrock/latest/userguide/agentcore.html)。想了解更多 Microsoft Entra 的 OBO flow，参阅 [Microsoft identity platform 文档](https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-on-behalf-of-flow)。
 
 ## 关于作者
+
+- Greg Biegel
+- Jose Guzman
+- Arnab Chakraborty
+- Hasan Mehdi

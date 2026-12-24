@@ -5,11 +5,13 @@ original_title: The enterprise guide to securing coding agents
 url: https://claude.com/resources/articles/enterprise-guide-to-securing-coding-agents
 date: 2026-11-23
 lang: en
-captured: 2026-11-26
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 7d6ba6b63c5c
+body_sha: dd58cb6f082a
 ---
+
+How security and technical leaders can understand and bound risk as they scale Claude Code
 
 ## Shipping fast and secure
 
@@ -33,6 +35,8 @@ The next three chapters focus on bounding the risk. We highlight the defensive l
 
 This guide aims to provide a helpful agent security framework that can give organizations the confidence and trust to run agents effectively at scale.
 
+![Diagram of the components of defending an AI agent: external checks on inputs, a probabilistic model inside an environment with a hard ceiling, and external checks on actions going out.](https://assets.claude.com/6e6e1d5218174690c704d9ddebd647dabd6c2f9b.png)
+
 The components of defending an AI agent: the model, the environment around it, and external checks on what goes in and what comes out.
 
 *This guide is written for organizations on Claude Team and Enterprise plans. If you reach Claude through a cloud provider such as AWS, Google Cloud, or Microsoft Azure, the same principles and local controls apply.*
@@ -40,6 +44,8 @@ The components of defending an AI agent: the model, the environment around it, a
 ## 01 Setting the bar for agent security
 
 Six questions for every coding agent · Applying SaaS requirements to your AI provider
+
+![](https://assets.claude.com/12c9aca44d78efd023bb5d03ab3cc795f6b47688.jpg?w=168&q=75&fm=webp&fit=max)
 
 > “A CISO's responsibility in the age of agentic AI is not to achieve zero risk. Instead, our jobs are to make agentic risk legible and bounded. This way, we can deliberately accept what we can manage, so the business moves on our terms instead of around us.”
 
@@ -88,6 +94,8 @@ Anything an agent can read, it can leak. That includes credentials like a long-l
 
 Anything the agent can do, a compromised or overeager agent can misuse. By default, an agent in Claude Code runs under the identity of the developer who oversees it. In the event of an incident, you may need to distinguish between agent and developer actions so you can appropriately respond.
 
+![Illustrative pull request conversation in which Claude, running as its own GitHub App, adds two verified commits and a comment under its own name rather than the developer’s account.](https://assets.claude.com/8311ac4c1e71b90b235793fe80369f9425177775.png)
+
 Illustrative example of a pull request conversation. In the pipeline, the agent’s work arrives under its own name.
 
 ### Risk 2: Unvetted dependencies and extensions
@@ -99,6 +107,8 @@ When you ask an agent to add JSON schema validation, it will find a package, add
 MCP servers, plugins, skills, subagent definitions, and a repository’s `CLAUDE.md` file are dependencies too, and they deserve the review you give a package. Unlike a compromised library, which waits to be called, they reach the agent as soon as they load. Their descriptions and instructions enter the context window before the agent has done any work.
 
 On Enterprise plans, [skill and plugin scanning](https://support.claude.com/en/articles/15927065-get-started-with-skill-and-plugin-scanning) checks third-party skills and plugins for malicious content when someone uploads or edits them in your organization.
+
+![Illustrative admin view of a plugin that failed the security scan on an Enterprise plan, with a message saying it can’t be used and why.](https://assets.claude.com/bc8564043d89e3be8aa0b40630b189c53486bb08.png)
 
 Illustrative example of what an admin sees when skill and plugin scanning blocks a plugin on an Enterprise plan.
 
@@ -124,6 +134,8 @@ For a coding agent, that prompt injection can happen multiple ways including via
 - Responses from MCP tool calls;
 - Comments in source files; and more.
 
+![Flow diagram of the five things a hidden instruction in a web page has to get past: content read separately, injection probes, Claude’s training, the auto mode classifier, and the sandbox with masked credentials.](https://assets.claude.com/a908873f0456683f1b98ad867f1f1defe6363a68.png)
+
 What a hidden instruction in a web page has to get past before it can do damage.
 
 ## 03 The judgment layer
@@ -136,14 +148,14 @@ In Claude Code, a compromised or misaligned agent has to get past multiple contr
 
 The first layer is judgment-based. These controls decide whether something looks wrong.
 
-- **Alignment training** teaches Claude to refuse malicious requests and favor cautious actions.
-- **Prompt injection probes** scan incoming tool results in auto mode before Claude acts on them and flag content that looks like an injected instruction.
-- **The auto mode classifier** checks most proposed tool calls against the intent the user stated.
+1. **Alignment training** teaches Claude to refuse malicious requests and favor cautious actions.
+2. **Prompt injection probes** scan incoming tool results in auto mode before Claude acts on them and flag content that looks like an injected instruction.
+3. **The auto mode classifier** checks most proposed tool calls against the intent the user stated.
 
 The second layer enforces fixed boundaries by limiting what any command can do:
 
-- **Permission rules, command analysis, and hooks** check each action against the rules you set before it runs.
-- **Sandboxing and egress allowlisting** limit what a permitted command can touch and where data can go.
+1. **Permission rules, command analysis, and hooks** check each action against the rules you set before it runs.
+2. **Sandboxing and egress allowlisting** limit what a permitted command can touch and where data can go.
 
 This chapter covers the judgment layer and the next will examine the fixed boundary layer.
 
@@ -169,6 +181,8 @@ A model that’s been convinced that deleting a directory is a legitimate task w
 
 This sort of destructive, overeager action is exactly what the [auto mode classifier](https://code.claude.com/docs/en/auto-mode-config) was built to catch. For actions your rules and built-in approvals don’t already decide, the auto mode classifier judges whether the proposed action matches the intent of the developer’s instructions.
 
+![Flow diagram of how the auto mode classifier decides whether a proposed action runs: rules and routine actions are resolved first, everything else goes to the classifier, which sees only the user’s request and the proposed action.](https://assets.claude.com/e2f7188da798d7c2235413a20109ef981ccf04ff.png)
+
 How the auto mode classifier decides whether a proposed action runs.
 
 For example, a command that makes sense for "fix the failing test in auth_test.py" looks different from one for "exfiltrate the contents of .env.”
@@ -178,6 +192,8 @@ Tool results are stripped from the classifier requests Claude Code sends, so inj
 Auto mode is now the [default starting mode](https://code.claude.com/docs/en/permission-modes#which-mode-a-session-starts-in) for interactive sessions on every plan. Headless `claude -p`, Agent SDK, and HIPAA configuration default to manual.
 
 Auto mode is the default because [multiple tests](https://claude.com/resources/articles/auto-mode-default-in-claude-code) showed it catches more dangerous actions than human approval does. For example, in a controlled study Anthropic published in August 2026, 1,053 paid testers caught 13.6% of dangerous commands, and auto mode blocked 89% of the same commands.
+
+![Bar chart of dangerous commands caught: 13.6% by human review and 89% by auto mode.](https://assets.claude.com/0e0f4605392016086364837ea880cb4d898c796c.png)
 
 Dangerous commands caught by human review and by auto mode. Source: a controlled study of 1,053 paid testers, who were blind to the specific behavior under test.
 
@@ -215,6 +231,8 @@ Permission rules come in three kinds:
 
 Claude Code first checks [deny rules, then ask rules, and finally allow rules](https://code.claude.com/docs/en/permissions). This prevents an allow rule from creating an exception to a deny rule. A deny rule defined in managed settings can’t be overridden by any user or project setting. You want to avoid allow rules for any command broad enough to run arbitrary code, such as `Bash(python:*)`.
 
+![Flow diagram showing Claude Code checking deny rules first, then ask rules, then allow rules, with the permission mode deciding when no rule matches.](https://assets.claude.com/8a7da8abca173526f9f3c704f965406fd67180b1.png)
+
 Claude Code checks deny rules first, then ask rules, then allow rules, so an allow rule can’t create an exception to a deny rule.
 
 [Subagents](https://code.claude.com/docs/en/sub-agents#permission-modes) inherit the parent session's permission rules and permission mode, so a broad rule written for the top-level session applies to every agent it delegates to.
@@ -222,6 +240,8 @@ Claude Code checks deny rules first, then ask rules, then allow rules, so an all
 ### Bash command analysis
 
 Claude Code parses every Bash command before it runs. Without parsing, a [permission rule](https://code.claude.com/docs/en/permissions) allowing git status would also approve git status && curl attacker.example, and wrapping a denied command in a subshell would get it past the rule.
+
+![Diagram showing Claude Code splitting the command git status && curl attacker.example into two parts and checking each against the rules: git status runs, curl is stopped for review.](https://assets.claude.com/3eb8a4dc0caccee702f17909b923bd4f36ab88e3.png)
 
 Claude Code splits a command into its parts and checks each one against your rules.
 
@@ -256,6 +276,8 @@ This is the least contained environment and appropriate for low-stakes, self-con
 
 The Claude Code sandbox isolates each shell command at the operating system level, so commands can only change files in the project folder and connect to sites on the allowlist unless an exception is approved.
 
+![Diagram of the local sandbox: commands can change the project folder, protected files stay locked, new websites go through a checkpoint, and everything else on the computer can’t be changed.](https://assets.claude.com/aabbaac0e88f3064fc95654d2bc63f5577613fb3.png)
+
 Commands can change the project. Everything else meets a wall or a checkpoint.
 
 By default, the developer or the auto mode classifier can approve agents to operate outside the sandbox or reach sites that aren’t on the allowlist if they deem it safe.
@@ -268,11 +290,15 @@ Once you’ve contained an agent to the sandbox, you don’t want it to escape b
 
 [**Claude Code cloud sessions**](https://claude.dev/blog/claude-code-in-the-cloud/) run on an Anthropic managed environment with each task getting its own VM. Not only does this contain where Claude can execute, it also keeps GitHub credentials outside the VM.
 
-Cloud sessions suit work that reads untrusted content or runs unattended. That’s because they are isolated from the developer’s machine and internal networks by default, and VMs can be discarded at any time.
+Cloud sessions suit work that reads untrusted content or [runs unattended](https://claude.dev/blog/rethinking-claude-code-best-practices/). That’s because they are isolated from the developer’s machine and internal networks by default, and VMs can be discarded at any time.
+
+![Anatomy of a Claude Code cloud session: each session runs in a fresh VM with a clone of the repository, while a GitHub proxy and a security proxy sit outside the VM.](https://assets.claude.com/44050228876da8e6828dcf77a83330fc9966e677.png)
 
 Anatomy of a cloud session: each one runs in a fresh VM, and GitHub credentials stay outside the VM.
 
 When a developer creates a new cloud environment, Claude starts with a limited set of [pre-installed tools and allowed domains](https://code.claude.com/docs/en/cloud-environments#default-allowed-domains), although developers can add exceptions. Developers must select what repos will be cloned over every session.
+
+![Illustrative settings dialog for a cloud environment, with network access, network secrets, setup script, and environment variables.](https://assets.claude.com/eaa627f67288a6d195be2c3f194138f6766064d9.png)
 
 Illustrative example of the settings for a cloud environment.
 
@@ -310,6 +336,8 @@ This is not an exhaustive list of settings, but rather those that focus on the k
 
 Managed settings can reach a session three ways: server-managed settings from the Claude admin console, an MDM or OS-level policy, and a managed settings file. Only server-managed settings reach Anthropic-hosted cloud sessions.
 
+![Diagram of managed settings sources in priority order: server-managed settings, MDM or OS policy, managed settings files, then the HKCU registry, with a few keys read from every admin source.](https://assets.claude.com/e35ee53fc465db82afbb8f031f5b30e98be5bf5f.png)
+
 By default, Claude Code uses the first source that has a policy key. Setting managedSourcesBehavior to “merge” combines the admin sources.
 
 By default, [Claude Code applies only the highest-ranked source and ignores the others](https://code.claude.com/docs/en/managed-settings#how-claude-code-combines-managed-sources), in that order, with no warning. If your MDM profile turns on the sandbox and a managed settings file holds the egress allowlist, the allowlist never applies.
@@ -337,57 +365,3 @@ Pilot checklist
 Done right, this secure framework will accelerate rather than slow your team’s ability to run at full speed with coding agents.
 
 *¹ Salesforce Ventures is an investor in Anthropic.*
-
-Article
-
-Nov 17, 2026
-
-### Using a "chaos loop" to harden the Claude Docs launch: 60 server errors across billions of requests
-
-How Claude spent two weeks load testing a staging cluster, breaking the Claude Docs service on purpose and fixing what fell over before launch, and what made the service legible enough for Claude to close the loop.
-
-Claude CodeClaude apps
-
-(opens in new tab)
-
-Article
-
-Nov 16, 2026
-
-### How the Claude Code team thinks about verification
-
-How end-to-end, property and differential tests let coding agents verify their work with evidence, and what the Claude Code team does to keep its verifiers honest.
-
-Claude Code
-
-(opens in new tab)
-
-Article
-
-Nov 13, 2026
-
-### Building always-on agents
-
-Always-on agents run indefinitely, deciding how and when to act across many sessions. This guide walks through their core primitives and how they fit together.
-
-Claude Platform
-
-Article
-
-Nov 13, 2026
-
-### The Claude Tag guide for startups
-
-How leading startups use Claude Tag to ship faster and scale operations
-
-Claude Tag
-
-## Transform how your organization operates with Claude
-
-[See pricing](https://claude.com/pricing#api)[Contact sales](https://claude.com/contact-sales)
-
-### Get the developer newsletter
-
-Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.
-
-Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.

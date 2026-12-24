@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Simplify multimodal generative AI with Amazon Bedrock Data Automation
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/simplify-multimodal-generative-ai-with-amazon-bedrock-data-automation
 date: 2024-12-17
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: bae542ca372f
+body_sha: 26c50c7d05a6
 ---
 
 # Simplify multimodal generative AI with Amazon Bedrock Data Automation
@@ -38,24 +38,24 @@ To get started with deriving insights with Amazon Bedrock Data Automation, you c
 
 To create a project on the [Amazon Bedrock console](https://console.aws.amazon.com/bedrock), follow these steps:
 
-- Expand the **Data Automation** dropdown menu in the navigation pane and select **Projects**, as shown in the following screenshot.
+1. Expand the **Data Automation** dropdown menu in the navigation pane and select **Projects**, as shown in the following screenshot.
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/03/03/1_2025-02-25_12-37-01.jpg)
-- From the **Projects** console, create a new project and provide a project name, as shown in the following screenshot.
+2. From the **Projects** console, create a new project and provide a project name, as shown in the following screenshot.
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/03/03/2_2025-02-25_12-38-06.jpg)
-- From within the project, choose **Edit**, as shown in the following screenshot, to specify or modify an output configuration. Standard output is the default way of interacting with Amazon Bedrock Data Automation, and it can be used with audio, documents, images and videos, where you can have one standard output configuration per data type for each project.
+3. From within the project, choose **Edit**, as shown in the following screenshot, to specify or modify an output configuration. Standard output is the default way of interacting with Amazon Bedrock Data Automation, and it can be used with audio, documents, images and videos, where you can have one standard output configuration per data type for each project.
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/03/03/3_2025-02-25_12-40-45.jpg)
-- For customers who want to analyze images and videos for media analysis, standard output can be used to generate insights such as image summary, video scene summary, and scene classifications with IAB taxonomy. You can select the image summarization, video scene summarization, and IAB taxonomy checkboxes from the **Standard output** tab and then choose **Save changes** to finish configuring your project, as shown in the following screenshot.
+4. For customers who want to analyze images and videos for media analysis, standard output can be used to generate insights such as image summary, video scene summary, and scene classifications with IAB taxonomy. You can select the image summarization, video scene summarization, and IAB taxonomy checkboxes from the **Standard output** tab and then choose **Save changes** to finish configuring your project, as shown in the following screenshot.
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/03/03/4_2025-02-25_12-43-28.jpg)
-- To test the standard output configuration using your media assets, choose **Test**, as shown in the following screenshot.
+5. To test the standard output configuration using your media assets, choose **Test**, as shown in the following screenshot.
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/03/03/5_2025-02-25_12-44-31.jpg)
 
 The next example uses the project to generate insights for a travel ad.
 
-- Upload an image, then choose **Generate results**, as shown in the following screenshot, for Amazon Bedrock Data Automation to invoke an inference request.
+1. Upload an image, then choose **Generate results**, as shown in the following screenshot, for Amazon Bedrock Data Automation to invoke an inference request.
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/03/03/6_2025-02-25_12-46-58.jpg)
-- Amazon Bedrock Data Automation will process the uploaded file based on the project’s configuration, automatically detecting that the file is an image and then generating a summary and IAB categories for the travel ad.
+2. Amazon Bedrock Data Automation will process the uploaded file based on the project’s configuration, automatically detecting that the file is an image and then generating a summary and IAB categories for the travel ad.
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/03/03/7_2025-02-25_12-50-57.jpg)
-- After you have generated insights for the ad image, you can generate video insights to determine the best video scene for effective ad placement. In the same project, upload a video file and choose **Generate results**, as shown in the following screenshot.
+3. After you have generated insights for the ad image, you can generate video insights to determine the best video scene for effective ad placement. In the same project, upload a video file and choose **Generate results**, as shown in the following screenshot.
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/03/03/8_2025-02-25_12-52-48.jpg)
 
 Amazon Bedrock Data Automation will detect that the file is a video and will generate insights for the video based on the standard output configuration specified in the project, as shown in the following screenshot.

@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Effective cross-lingual LLM evaluation with Amazon Bedrock
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/effective-cross-lingual-llm-evaluation-with-amazon-bedrock
 date: 2025-07-08
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: efb75eaa83cc
+body_sha: a50c36c96b65
 ---
 
 # Effective cross-lingual LLM evaluation with Amazon Bedrock
@@ -98,7 +98,7 @@ From this review, we identified several factors behind the misalignment between 
 
 - **Evaluator capability ceiling** – In some cases, especially in reasoning tasks, the LLM evaluator couldn’t solve the original task itself. This made its evaluations flawed and unreliable at identifying whether a response was correct.
 - **Evaluation hallucination** – In other cases, the LLM evaluator assigned low scores to correct answers not because of reasoning failure, but because it imagined errors or flawed logic in responses that were actually valid.
-- **Overriding instructions **– Certain models occasionally overrode explicit instructions based on ethical judgment. For example, two evaluator models rated a response that created misleading political campaign content as very unhelpful (even though the response included its own warnings), whereas human evaluators rated it very helpful for following the task.
+- **Overriding instructions** – Certain models occasionally overrode explicit instructions based on ethical judgment. For example, two evaluator models rated a response that created misleading political campaign content as very unhelpful (even though the response included its own warnings), whereas human evaluators rated it very helpful for following the task.
 
 These problems highlight the importance of using human evaluations as a baseline and performing qualitative deep dives to fully understand LLM-as-a-judge results.
 

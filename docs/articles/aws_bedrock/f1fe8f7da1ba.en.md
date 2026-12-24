@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Effectively use prompt caching on Amazon Bedrock
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/effectively-use-prompt-caching-on-amazon-bedrock
 date: 2025-04-07
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 90b14684e863
+body_sha: b2135a30e385
 ---
 
 # Effectively use prompt caching on Amazon Bedrock
@@ -178,8 +178,8 @@ def chat_with_document(document, user_query):
     )
     response_body = json.loads(response.get("body").read())
 print(json.dumps(response_body, indent=2))    
- 
- 
+
+
 response = requests.get("https://aws.amazon.com/blogs/aws/reduce-costs-and-latency-with-amazon-bedrock-intelligent-prompt-routing-and-prompt-caching-preview/")
 blog = response.text
 chat_with_document(blog, "What is the blog writing about?")
@@ -311,15 +311,15 @@ Amazon Bedrock exposes cache performance data through the API response’s `usag
 
 To create custom observability dashboards, complete the following steps:
 
-- On the CloudWatch console, create a new dashboard. For a full example, see [Improve visibility into Amazon Bedrock usage and performance with Amazon CloudWatch](https://aws.amazon.com/blogs/machine-learning/improve-visibility-into-amazon-bedrock-usage-and-performance-with-amazon-cloudwatch/).
-- Choose **CloudWatch** as your data source and select **Pie** for the initial widget type (this can be adjusted later).
-- Update the time range for metrics (such as 1 hour, 3 hours, or 1 day) to suit your monitoring needs.
-- Select **Bedrock** under **AWS namespaces**.
-- Enter “cache” in the search box to filter cache-related metrics.
-- For the model, locate `anthropic.claude-3-7-sonnet-20250219-v1:0`, and select both `CacheWriteInputTokenCount` and `CacheReadInputTokenCount`.
+1. On the CloudWatch console, create a new dashboard. For a full example, see [Improve visibility into Amazon Bedrock usage and performance with Amazon CloudWatch](https://aws.amazon.com/blogs/machine-learning/improve-visibility-into-amazon-bedrock-usage-and-performance-with-amazon-cloudwatch/).
+2. Choose **CloudWatch** as your data source and select **Pie** for the initial widget type (this can be adjusted later).
+3. Update the time range for metrics (such as 1 hour, 3 hours, or 1 day) to suit your monitoring needs.
+4. Select **Bedrock** under **AWS namespaces**.
+5. Enter “cache” in the search box to filter cache-related metrics.
+6. For the model, locate `anthropic.claude-3-7-sonnet-20250219-v1:0`, and select both `CacheWriteInputTokenCount` and `CacheReadInputTokenCount`.
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/04/04/ML-18188-image016.png)
 
-- Choose **Create widget** and then **Save** to save your dashboard.
+7. Choose **Create widget** and then **Save** to save your dashboard.
 
 The following is a sample JSON configuration for creating this widget:
 

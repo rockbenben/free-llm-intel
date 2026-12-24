@@ -5,11 +5,11 @@ original_title: Use Amazon SageMaker Unified Studio to build complex AI workflow
 url: https://aws.amazon.com/blogs/machine-learning/use-amazon-sagemaker-unified-studio-to-build-complex-ai-workflows-using-amazon-bedrock-flows
 date: 2025-07-01
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 16c5ea09fde7
+body_sha: 5435f73fd22c
 ---
 
 # 使用 Amazon SageMaker Unified Studio 借助 Amazon Bedrock Flows 构建复杂的 AI 工作流
@@ -38,22 +38,33 @@ body_sha: 16c5ea09fde7
 本方案使用以下关键组件：
 
 - **SageMaker Unified Studio** – 提供开发环境
-- **Flow 应用** – 编排工作流，包括：知识库查询、基于 prompt 的分类、条件路由、基于 agent 的响应生成
+- **Flow 应用** – 编排工作流，包括：
+    - 知识库查询
+    - 基于 prompt 的分类
+    - 条件路由
+    - 基于 agent 的响应生成
 
 该工作流通过以下步骤处理用户查询：
 
-- 用户提交一个与投诉相关的问题。
-- 知识库提供相关的投诉信息。
-- prompt 分类该查询是否与处理时限相关。
-- 基于使用该条件所做的分类，应用采取以下动作：把查询路由到 AI agent 以给出具体的处理结果回答；返回一般性的投诉信息。
-- 应用为用户生成相应的回答。
+1. 用户提交一个与投诉相关的问题。
+2. 知识库提供相关的投诉信息。
+3. prompt 分类该查询是否与处理时限相关。
+4. 基于该条件的分类，应用采取以下动作：
+    1. 将查询路由到 AI agent 以给出具体的处理结果回答。
+    2. 返回一般性的投诉信息。
+5. 应用为用户生成相应的回答。
 
 ## 前提条件
 
 本示例需要以下条件：
 
-- [访问 SageMaker Unified Studio](https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/getting-started-access-the-portal.html)。（你需要从管理员处获取 SageMaker Unified Studio 门户 URL）。你可以使用以下任一方式完成身份验证：[AWS Identity and Access Management](https://aws.amazon.com/iam/)（IAM）用户凭证；或使用 [AWS IAM Identity Center](https://aws.amazon.com/iam/identity-center/) 的单点登录（SSO）凭证。
-- IAM 用户或 IAM Identity Center 用户必须拥有以下方面的适当权限：SageMaker Unified Studio；Amazon Bedrock（包括 Amazon Bedrock Flows、Amazon Bedrock Agents、Amazon Bedrock Prompt Management 与 Amazon Bedrock Knowledge Bases）。更多信息请参阅[基于身份的策略示例](https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/security_iam_id-based-policy-examples.html)。
+- [访问 SageMaker Unified Studio](https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/getting-started-access-the-portal.html)。（你需要从管理员处获取 SageMaker Unified Studio 门户 URL）。你可以使用以下任一方式完成身份验证：
+    - [AWS Identity and Access Management](https://aws.amazon.com/iam/)（IAM）用户凭证。
+    - 使用 [AWS IAM Identity Center](https://aws.amazon.com/iam/identity-center/) 的单点登录（SSO）凭证。
+- IAM 用户或 IAM Identity Center 用户必须拥有以下方面的适当权限：
+    - SageMaker Unified Studio。
+    - Amazon Bedrock（包括 Amazon Bedrock Flows、Amazon Bedrock Agents、Amazon Bedrock Prompt Management 与 Amazon Bedrock Knowledge Bases）。
+    - 更多信息请参阅[基于身份的策略示例](https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/security_iam_id-based-policy-examples.html)。
 - [访问 Amazon Bedrock FM](https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html)（请确保这些模型已为你的账户启用），例如：Anthropic 的 Claude 3 Haiku（用于 agent）。
 - 为 SageMaker Unified Studio 项目中的 Amazon Bedrock [配置访问权限](https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/amazon-bedrock.html#manage-models)，以使用你的 Amazon Bedrock 无服务器模型。
 - Amazon Titan Embedding（用于知识库）。
@@ -75,27 +86,27 @@ FIN-2024-002,04/26/24,"Money transfer","Wire transfer","Processing delay","Inter
 
 要创建项目，请完成以下步骤：
 
-- 使用管理员提供的 URL 打开 SageMaker Unified Studio 落地页。
-- 选择 **Create project**。
-- 输入项目名称与可选描述。
-- 在 **Project profile** 中，选择 **Generative AI application development**。
-- 选择 **Continue**。
+1. 使用管理员提供的 URL 打开 SageMaker Unified Studio 落地页。
+2. 选择 **Create project**。
+3. 输入项目名称与可选描述。
+4. 在 **Project profile** 中，选择 **Generative AI application development**。
+5. 选择 **Continue**。
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/06/18/2_Create_Project_image-2.png)
 
-- 完成项目配置，然后选择 **Create project**。
+6. 完成项目配置，然后选择 **Create project**。
 
 ## 创建 prompt
 
 我们来创建一个可复用的 prompt 来承载给 FM 的指令，稍后创建 flow 应用时会用到它。更多信息请参阅[复用与共享 Amazon Bedrock prompt](https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/prompt-mgmt.html)。
 
-- 在 SageMaker Unified Studio 中，在 **Build** 菜单下选择 **Machine Learning & Generative AI** 中的 **Prompt**。
+1. 在 SageMaker Unified Studio 中，在 **Build** 菜单下选择 **Machine Learning & Generative AI** 中的 **Prompt**。
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/06/18/3_Prompt_image-3.png)
 
-- 为 prompt 提供一个名称。
-- 选择适当的 FM（本示例中选择 **Claude 3 Haiku**）。
-- 在 **Prompt message** 中，输入以下内容：
+2. 为 prompt 提供一个名称。
+3. 选择适当的 FM（本示例中选择 **Claude 3 Haiku**）。
+4. 在 **Prompt message** 中，输入以下内容：
 
 ```
 You are a complaint analysis classifier. You will receive complaint data from a knowledge base. Analyze the {{input}} and respond with a single letter:
@@ -104,20 +115,20 @@ F: For all other types of complaint information
 Return only 'T' or 'F' based on whether the knowledge base response is about resolution timing. Do not add any additional text or explanation - respond with just the single letter 'T' or 'F'.
 ```
 
-- 选择 **Save**。
+5. 选择 **Save**。
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/06/18/4_Create_Version_image-4.png)
 
-- 选择 **Create version**。
+6. 选择 **Create version**。
 
 ## 创建 chat agent
 
 我们来创建一个 chat agent 来处理具体的处理结果回答。请完成以下步骤：
 
-- 在 SageMaker Unified Studio 中，在 **Build** 菜单下选择 **Machine Learning & Generative AI** 中的 **Chat agent**。
-- 为 prompt 提供一个名称。
-- 选择适当的 FM（本示例中选择 **Claude 3 Haiku**）。
-- 在 **Enter a system prompt** 中，输入以下内容：
+1. 在 SageMaker Unified Studio 中，在 **Build** 菜单下选择 **Machine Learning & Generative AI** 中的 **Chat agent**。
+2. 为 prompt 提供一个名称。
+3. 选择适当的 FM（本示例中选择 **Claude 3 Haiku**）。
+4. 在 **Enter a system prompt** 中，输入以下内容：
 
 ```
 You are a Financial Complaints Assistant AI. You will receive complaint information from a knowledge base and questions about resolution timing.
@@ -138,23 +149,23 @@ When responding to resolution timing queries:
 Always reference the specific complaint details provided in your input when discussing actions taken and resolution process.
 ```
 
-- 选择 **Save**。
+5. 选择 **Save**。
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/06/18/5_Chat_Agent_image-5.png)
 
-- agent 保存后，选择 **Deploy**。
-- 在 **Alias name** 中输入 `demoAlias`。
-- 选择 **Deploy**。
+6. agent 保存后，选择 **Deploy**。
+7. 在 **Alias name** 中输入 `demoAlias`。
+8. 选择 **Deploy**。
 
 ## 创建 flow
 
 现在 prompt 与 agent 都已就绪，我们来创建一个 flow 来编排投诉处理流程：
 
-- 在 SageMaker Unified Studio 中，在 **Build** 菜单下选择 **Machine Learning & Generative AI** 中的 **Flow**。
+1. 在 SageMaker Unified Studio 中，在 **Build** 菜单下选择 **Machine Learning & Generative AI** 中的 **Flow**。
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/06/18/6_flow_image-6.jpeg)
 
-- 创建一个名为 demo-flow 的新 flow。
+2. 创建一个名为 demo-flow 的新 flow。
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/06/18/7_new_flow_image-7.png)
 
@@ -162,53 +173,75 @@ Always reference the specific complaint details provided in your input when disc
 
 请完成以下步骤，为 flow 添加一个知识库节点：
 
-- 在导航窗格中，在 **Nodes** 标签页上选择 **Knowledge Base**。
-- 在 **Configure** 标签页上，提供以下信息：在 **Node name** 中输入名称（例如 `complaints_kb`）。选择 **Create new Knowledge Base**。
-- 在 **Create Knowledge Base** 窗格中，输入以下信息：在 **Name** 中输入名称（例如 `complaints`）。在 **Description** 中输入描述（例如 `user complaints information`）。在 **Add data sources** 中选择 **Local file** 并上传 complaints.txt 文件。在 **Embeddings model** 中选择 **Titan Text Embeddings V2**。在 **Vector store** 中选择 **OpenSearch Serverless**。选择 **Create**。
+1. 在导航窗格中，在 **Nodes** 标签页上选择 **Knowledge Base**。
+2. 在 **Configure** 标签页上，提供以下信息：
+    1. 在 **Node name** 中输入名称（例如 `complaints_kb`）。
+    2. 选择 **Create new Knowledge Base**。
+3. 在 **Create Knowledge Base** 窗格中，输入以下信息：
+    1. 在 **Name** 中输入名称（例如 `complaints`）。
+    2. 在 **Description** 中输入描述（例如 `user complaints information`）。
+    3. 在 **Add data sources** 中选择 **Local file** 并上传 complaints.txt 文件。
+    4. 在 **Embeddings model** 中选择 **Titan Text Embeddings V2**。
+    5. 在 **Vector store** 中选择 **OpenSearch Serverless**。
+    6. 选择 **Create**。
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/06/18/8_Knowledge_base_image-8.png)
 
-- 创建知识库后，在 flow 中选择它。
-- 在详细信息名称中，提供以下信息：
-- 在 **Response generation model** 中，选择 **Claude 3 Haiku**。
-- 把 flow 输入节点的输出连接到知识库节点的输入。
-- 把知识库节点的输出连接到 flow 输出节点的输入。
+4. 创建知识库后，在 flow 中选择它。
+5. 在详细信息名称中，提供以下信息：
+6. 在 **Response generation model** 中，选择 **Claude 3 Haiku**。
+7. 把 flow 输入节点的输出连接到知识库节点的输入。
+8. 把知识库节点的输出连接到 flow 输出节点的输入。
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/06/18/9_first_connection_image-9.png)
 
-- 选择 **Save**。
+9. 选择 **Save**。
 
 ### 为 flow 应用添加 prompt
 
 现在我们把你先前创建的 prompt 添加到 flow 中：
 
-- 在 **Flow app builder** 窗格的 **Nodes** 标签页上，添加一个 prompt 节点。
-- 在 prompt 节点的 **Configure** 标签页上，提供以下信息：
-- 在 **Node name** 中输入名称（例如 `demo_prompt`）。
-- 在 **Prompt** 中选择 `financeAssistantPrompt`。
-- 在 **Version** 中选择 **1**。
-- 把知识库节点的输出连接到 prompt 节点的输入。
+1. 在 **Flow app builder** 窗格的 **Nodes** 标签页上，添加一个 prompt 节点。
+2. 在 prompt 节点的 **Configure** 标签页上，提供以下信息：
+3. 在 **Node name** 中输入名称（例如 `demo_prompt`）。
+4. 在 **Prompt** 中选择 `financeAssistantPrompt`。
+5. 在 **Version** 中选择 **1**。
+6. 把知识库节点的输出连接到 prompt 节点的输入。
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/06/18/10_KB_Prompt_connection_image-10.png)
-- 选择 **Save**。
+7. 选择 **Save**。
 
 ### 为 flow 应用添加条件
 
 条件节点决定 flow 如何处理不同类型的查询。它会评估查询是关于处理时限，还是关于一般性投诉信息，使 flow 能够把查询适当地路由。当查询与处理时限相关时，它会被导向 chat agent 做专门处理；否则它会直接从知识库得到回答。请完成以下步骤添加条件：
 
-- 在 **Flow app builder** 窗格的 **Nodes** 标签页上，添加一个条件节点。
-- 在条件节点的 **Configure** 标签页上，提供以下信息：在 **Node name** 中输入名称（例如 `demo_condition`）。在 **Conditions** 下的 **Condition** 中输入 `conditionInput == "T"`。把 prompt 节点的输出连接到条件节点的输入。
+1. 在 **Flow app builder** 窗格的 **Nodes** 标签页上，添加一个条件节点。
+2. 在条件节点的 **Configure** 标签页上，提供以下信息：
+    1. 在 **Node name** 中输入名称（例如 `demo_condition`）。
+    2. 在 **Conditions** 下的 **Condition** 中输入 `conditionInput == "T"`。
+    3. 把 prompt 节点的输出连接到条件节点的输入。
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/06/18/11_condition_connection_image-11.png)
-- 选择 **Save**。
+3. 选择 **Save**。
 
 ### 为 flow 应用添加 chat agent
 
 现在把你先前创建的 chat agent 添加到 flow 中：
 
-- 在 **Flow app builder** 窗格的 **Nodes** 标签页上，添加 agent 节点。
-- 在 agent 节点的 **Configure** 标签页上，提供以下信息：在 **Node name** 中输入名称（例如 `demo_agent`）。在 **Chat agent** 中选择 `DemoAgent`。在 **Alias** 中选择 `demoAlias`。
-- 创建以下节点连接：把条件节点（`demo_condition`）的输入连接到 prompt 节点（`demo_prompt`）的输出。连接条件节点的输出：把 **If condition is true** 设置为 agent 节点（`demo_agent`）。把 **If condition is false** 设置为已有的 flow 输出节点（`FlowOutputNode`）。把知识库节点（`complaints_kb`）的输出连接到以下节点的输入：agent 节点（`demo_agent`）；flow 输出节点（`FlowOutputNode`）。把 agent 节点（`demo_agent`）的输出连接到一个新的名为 `FlowOutputNode_2` 的 flow 输出节点。
+1. 在 **Flow app builder** 窗格的 **Nodes** 标签页上，添加 agent 节点。
+2. 在 agent 节点的 **Configure** 标签页上，提供以下信息：
+    1. 在 **Node name** 中输入名称（例如 `demo_agent`）。
+    2. 在 **Chat agent** 中选择 `DemoAgent`。
+    3. 在 **Alias** 中选择 `demoAlias`。
+3. 创建以下节点连接：
+    1. 把条件节点（`demo_condition`）的输入连接到 prompt 节点（`demo_prompt`）的输出。
+    2. 连接条件节点的输出：
+        1. 把 **If condition is true** 设置为 agent 节点（`demo_agent`）。
+        2. 把 **If condition is false** 设置为已有的 flow 输出节点（`FlowOutputNode`）。
+    3. 把知识库节点（`complaints_kb`）的输出连接到以下节点的输入：
+        1. agent 节点（`demo_agent`）。
+        2. flow 输出节点（`FlowOutputNode`）。
+    4. 把 agent 节点（`demo_agent`）的输出连接到一个新的名为 `FlowOutputNode_2` 的 flow 输出节点。
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/06/18/12_agent_connection_image-12.png)
-- 选择 **Save**。
+4. 选择 **Save**。
 
 ## 测试 flow 应用
 

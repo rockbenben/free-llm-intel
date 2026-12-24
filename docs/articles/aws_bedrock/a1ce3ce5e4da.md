@@ -5,11 +5,11 @@ original_title: Fast-track SOP processing using Amazon Bedrock
 url: https://aws.amazon.com/blogs/machine-learning/fast-track-sop-processing-using-amazon-bedrock
 date: 2025-06-02
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: afefc0532104
+body_sha: bc69f8c99b7b
 ---
 
 # 使用 Amazon Bedrock 加速 SOP 处理
@@ -63,9 +63,11 @@ Amazon Bedrock 是一项完全托管的服务，可通过单一 API 提供来自
 
 我们聚焦于以下方法：
 
-- **全文匹配 ** – 比较监管指南与 SOP 文档的全文
-- **文本相似度** – 该方法包含两个选项： **向量嵌入** – 度量指南文本与 SOP 文本之间的语义相似度 **关键词搜索** – 识别相关关键词及其在文档中的出现情况
-- **分类法主题匹配** – 将指南和 SOP 内容映射到分类结构，以识别主题层面的关系
+1. **全文匹配 ** – 比较监管指南与 SOP 文档的全文
+2. **文本相似度** – 该方法包含两个选项：
+    - **向量嵌入** – 度量指南文本与 SOP 文本之间的语义相似度
+    - **关键词搜索** – 识别相关关键词及其在文档中的出现情况
+3. **分类法主题匹配** – 将指南和 SOP 内容映射到分类结构，以识别主题层面的关系
 
 本文详细介绍了我们探索的方法以及实验中的经验。
 
@@ -143,8 +145,12 @@ RELATED
 
 该文本相似度方法包含以下步骤：
 
-- 为 SOP 建立索引：对于向量嵌入方法，我们使用 LLM 生成 SOP 内容的向量表示，以捕捉语义相似性。对于基于关键词的方法，我们找出每个 SOP 中最相关的关键词，并基于其出现情况建立索引。
-- 查询索引：对于给定的法规变更，我们将其文本作为查询提交给 SOP 索引。索引随后根据所选的相似度度量（语义或基于关键词）返回最相似的 SOP。
+1. 为 SOP 建立索引：
+    - 对于向量嵌入方法，我们使用 LLM 生成 SOP 内容的向量表示，以捕捉语义相似性。
+    - 对于基于关键词的方法，我们找出每个 SOP 中最相关的关键词，并基于其出现情况建立索引。
+2. 查询索引：
+    - 对于给定的法规变更，我们将其文本作为查询提交给 SOP 索引。
+    - 索引随后根据所选的相似度度量（语义或基于关键词）返回最相似的 SOP。
 
 #### 向量搜索
 
@@ -158,38 +164,38 @@ RELATED
 
 ```
 [
-    [
-        "SOPP9151-061306.txt",
-        0.640560507774353
-    ],
-    [
-        "SOPP-8717--Required-Biocompatibility-Training-and-Toxicology-Profiles-for-Evaluation-of-Medical-Devices.txt",
-        0.8971723914146423
-    ],
-    [
-        "SOPP-8403-Issuance-Reissuance-and-Voluntary-Revocation-of-Biological-Product-Licenses-V6.txt",
-        0.9069873690605164
-    ],
-    [
-        "SOPP-8117-Issuing-Tracking-Numbers-eCTD-Format-V9.txt",
-        1.069345235824585
-    ],
-    [
-        "SOPP-8507V4-IllegitimateProds-Final.txt",
-        1.1143898963928223
-    ],
-    [
-        "SOPP-8201-Administrative-Processing-Clinical-Holds-INDs_V9.txt",
-        1.157564640045166
-    ],
-    [
-        "SOPP-8005-Formal-Dispute-Resolution-Process-V6.txt",
-        1.2106068134307861
-    ],
-    [
-        "SOPP-8301-Receipt-and-Processing-of-Master-Files_V4.txt",
-        1.3174282312393188
-    ]
+    [
+        "SOPP9151-061306.txt",
+        0.640560507774353
+    ],
+    [
+        "SOPP-8717--Required-Biocompatibility-Training-and-Toxicology-Profiles-for-Evaluation-of-Medical-Devices.txt",
+        0.8971723914146423
+    ],
+    [
+        "SOPP-8403-Issuance-Reissuance-and-Voluntary-Revocation-of-Biological-Product-Licenses-V6.txt",
+        0.9069873690605164
+    ],
+    [
+        "SOPP-8117-Issuing-Tracking-Numbers-eCTD-Format-V9.txt",
+        1.069345235824585
+    ],
+    [
+        "SOPP-8507V4-IllegitimateProds-Final.txt",
+        1.1143898963928223
+    ],
+    [
+        "SOPP-8201-Administrative-Processing-Clinical-Holds-INDs_V9.txt",
+        1.157564640045166
+    ],
+    [
+        "SOPP-8005-Formal-Dispute-Resolution-Process-V6.txt",
+        1.2106068134307861
+    ],
+    [
+        "SOPP-8301-Receipt-and-Processing-of-Master-Files_V4.txt",
+        1.3174282312393188
+    ]
 ]
 ```
 
@@ -643,9 +649,10 @@ Since it is specifically about the process for responding to clinical holds on I
 
 下表总结了我们的观察结果。表中以***红色粗斜体***标记的 SOP 为误识别。
 
-| **法规** | **全文匹配** | **分类法主题匹配** | **文本相似度** |  |
+**文本相似度**
+
+| **法规** | **全文匹配** | **分类法主题匹配** | **向量嵌入** | **关键词搜索** |
 | --- | --- | --- | --- | --- |
-| **向量嵌入** | **关键词搜索** |  |  |  |
 | [人类细胞、组织以及基于细胞和组织的产品（HCT/P）的监管——小型实体合规指南；行业指南](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/regulation-human-cells-tissues-and-cellular-and-tissue-based-products-hctps-small-entity-compliance) | [SOPP 9151](https://www.fda.gov/media/109151/download?attachment) | [SOPP 9151](https://www.fda.gov/media/109151/download?attachment) | [SOPP 9151](https://www.fda.gov/media/109151/download?attachment) | [***SOPP 8301***](https://www.fda.gov/media/158382/download?attachment) |
 | [正式争议解决：部门层级以上的申诉；行业指南](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/formal-dispute-resolution-sponsor-appeals-above-division-level-guidance-industry-and-review-staff) | [SOPP 8005](https://www.fda.gov/media/108908/download?attachment) | [SOPP 8005](https://www.fda.gov/media/108908/download?attachment) | [***SOPP 8717***](https://www.fda.gov/media/93416/download?attachment) | [***SOPP 8201***](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/submitting-and-reviewing-complete-responses-clinical-holds-revised) |
 | [提交与审评针对临床试验暂停的完整答复（修订版）；行业指南](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/submitting-and-reviewing-complete-responses-clinical-holds-revised) | [SOP 8201](https://fda.report/media/88774/SOPP+8201-IND-Clinical-Holds-Ver_5-Final_March_2020.pdf) | [SOP 8201](https://fda.report/media/88774/SOPP+8201-IND-Clinical-Holds-Ver_5-Final_March_2020.pdf) | [***SOPP 8717***](https://www.fda.gov/media/93416/download?attachment) | [SOP 8201](https://fda.report/media/88774/SOPP+8201-IND-Clinical-Holds-Ver_5-Final_March_2020.pdf) |

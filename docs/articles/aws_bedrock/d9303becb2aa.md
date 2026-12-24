@@ -5,12 +5,14 @@ original_title: Introducing GLM 5.3 on Amazon Bedrock
 url: https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-3-on-amazon-bedrock
 date: 2026-10-05
 lang: zh
-captured: 2026-10-06
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: d83ff29f4d86
+body_sha: 99d3020c38fa
 ---
+
+# Amazon Bedrock 推出 GLM 5.3
 
 编码与智能体（agentic）工作负载对 AI 模型的要求前所未有：重构一个横跨数百个文件的代码仓库、在不丢失上下文的情况下维持一个持续数小时的智能体工作流，以及在每一步都借助工具调用来推理复杂的系统问题。而要用开放权重（open-weight）模型满足这些需求，历来意味着自行预置并运维你自己的推理基础设施。
 
@@ -38,16 +40,18 @@ GLM 5 于今年早些时候登陆 Amazon Bedrock。GLM 5.3 延续了同一谱系
 
 要运行下面的使用示例，你需要：
 
-- 一个可访问 Amazon Bedrock 的 AWS 账户。
-- 调用基础模型及目标推理配置所需的 AWS Identity and Access Management (IAM) [权限](https://docs.aws.amazon.com/service-authorization/latest/reference/list_bedrock.html)：`bedrock:InvokeModel`、`bedrock:InvokeModelWithResponseStream` 和 `bedrock:CallWithBearerToken`。
-- （对于基于代码的演示）Python 3.10 或更高版本。
-- （仅对于可选的安全测试演示）安装 Docker，以及带 bedrock 附加依赖的 [Strix](https://docs.strix.ai/llm-providers/bedrock)。
+1. 一个可访问 Amazon Bedrock 的 AWS 账户。
+2. 调用基础模型及目标推理配置所需的 AWS Identity and Access Management (IAM) [权限](https://docs.aws.amazon.com/service-authorization/latest/reference/list_bedrock.html)：`bedrock:InvokeModel`、`bedrock:InvokeModelWithResponseStream` 和 `bedrock:CallWithBearerToken`。
+3. （对于基于代码的演示）Python 3.10 或更高版本。
+4. （仅对于可选的安全测试演示）安装 Docker，以及带 bedrock 附加依赖的 [Strix](https://docs.strix.ai/llm-providers/bedrock)。
 
 ## 在 Amazon Bedrock 控制台体验 GLM 5.3
 
 你可以在 AWS Management Console 上直接向 GLM 5.3 发送 prompt，无需编写代码或安装开发工具。要开始，请前往 [Amazon Bedrock](https://console.aws.amazon.com/bedrock/)，然后从左侧边栏菜单选择 **Test > Playground**。
 
 在这个 playground 界面中，你可以从模型列表中选择 GLM 5.3，并通过聊天 UI 发送你的第一批 prompt，如下图所示：
+
+![Amazon Bedrock 控制台中的 GLM 5.3 模型界面](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/05/Screenshot-2026-10-05-at-6.11.23%E2%80%AFPM.png)
 
 图 1：在 Amazon Bedrock 控制台上与 GLM 5.3 对话
 
@@ -59,9 +63,9 @@ Amazon Bedrock 确实支持为需要 API key 的兼容 OpenAI 集成[生成 API 
 
 在下面的示例中，我们将使用 OpenAI Python SDK 从 Python 调用 Responses API，并用 [aws-bedrock-token-generator](https://pypi.org/project/aws-bedrock-token-generator/) 库从你标准的 [AWS Command Line Interface (AWS CLI) 凭证](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-authentication.html)生成短期 token。
 
-- 安装所需的包。  `pip install -U openai aws-bedrock-token-generator`
-- 将以下代码保存为 `bedrock-request.py`。  `from aws_bedrock_token_generator import provide_token from openai import OpenAI region = "us-west-2" # Your source AWS Region client = OpenAI( api_key=provide_token(region=region), base_url=f"https://bedrock-runtime.{region}.amazonaws.com/openai/v1", ) resp = client.responses.create( input="Refactor this Python function to be iterative instead of recursive: ...", model="global.zai.glm-5.3", ) print(resp.output_text)`
-- 运行脚本，它会显示模型的输出。  `python bedrock-request.py`
+1. 安装所需的包。  `pip install -U openai aws-bedrock-token-generator`
+2. 将以下代码保存为 `bedrock-request.py`。  `from aws_bedrock_token_generator import provide_token from openai import OpenAI region = "us-west-2" # Your source AWS Region client = OpenAI( api_key=provide_token(region=region), base_url=f"https://bedrock-runtime.{region}.amazonaws.com/openai/v1", ) resp = client.responses.create( input="Refactor this Python function to be iterative instead of recursive: ...", model="global.zai.glm-5.3", ) print(resp.output_text)`
+3. 运行脚本，它会显示模型的输出。  `python bedrock-request.py`
 
 ### 通过显式 prompt 缓存优化推理
 
@@ -73,8 +77,8 @@ Amazon Bedrock 上的 GLM 5.3 默认支持隐式 prompt 缓存，这有助于降
 
 要为 GLM 5.3 使用显式 prompt 缓存，如下例所示：
 
-- 通过请求上的 `prompt_cache_options` 选择显式缓存模式。
-- 在输入内容块上添加一个或多个 `prompt_cache_breakpoint` 标记，用以标明可复用 prompt 前缀的结束位置（含该位置）。每个断点必须至少包含 1,024 个 token 才符合缓存条件。
+1. 通过请求上的 `prompt_cache_options` 选择显式缓存模式。
+2. 在输入内容块上添加一个或多个 `prompt_cache_breakpoint` 标记，用以标明可复用 prompt 前缀的结束位置（含该位置）。每个断点必须至少包含 1,024 个 token 才符合缓存条件。
 
 ```
 resp = client.responses.create(
@@ -145,3 +149,7 @@ Strix 会启动一组子智能体（sub-agent）来绘制威胁面（threat surf
 到 [Amazon Bedrock 控制台](https://console.aws.amazon.com/bedrock) 上试试 GLM 5.3，按照我们[最近一篇介绍 Kimi K3 的文章](https://aws.amazon.com/blogs/machine-learning/use-open-weight-models-as-your-ai-coding-agent-with-amazon-bedrock/)所示通过 OpenCode 之类的编码助手使用它，或通过受支持的 API 连接你自己的应用。
 
 *想了解 Amazon Bedrock 如何支持你的团队？* [*联系我们*](https://pages.awscloud.com/Amazon-Bedrock-Contact-Us.html)*，开启这段对话。*
+
+## 关于作者
+
+- Alex Thewsey

@@ -5,20 +5,11 @@ original_title: Fetch Consolidates AI Tools and Saves 30% Development Time with 
 url: https://huggingface.co/blog/fetch-eap-case-study
 date: 2023-02-23
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 6970fb16e342
+body_sha: ec7442484ec6
 ---
-
-# Fetch Consolidates AI Tools and Saves 30% Development Time with Hugging Face on AWS
-
-					February 23, 2023
-
-
-
-
-
 
 *If you need support in using Hugging Face and AWS, please get in touch with us [here](https://huggingface.co/contact/sales?from=support) - our team will contact you to discuss your requirements!*
 
@@ -53,5 +44,3 @@ The company can now train a model in hours instead of the days or weeks it used 
 Fetch is continuing to improve the service to customers and gain a better understanding of customer behavior now that it is an AI-first company, rather than a company that uses a third-party AI ‘brain’. “Hugging Face and AWS gave us the infrastructure and the resources to do what we need,” says Kogan. “Hugging Face has democratized transformer models, models that were nearly impossible to train, and made them available to anyone. We couldn’t have done this without them.”
 
 *This article is a cross-post from an originally published post on February 2024 [on AWS's website](https://aws.amazon.com/fr/partners/success/fetch-hugging-face/).*
-
-### Community

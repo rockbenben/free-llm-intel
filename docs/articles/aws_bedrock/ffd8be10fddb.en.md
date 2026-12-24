@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Build financial document processing with Pulse AI and Amazon Bedrock
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/build-financial-document-processing-with-pulse-ai-and-amazon-bedrock
 date: 2026-05-13
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: c4dc699165f4
+body_sha: 472d9e0d0ac9
 ---
 
 # Build financial document processing with Pulse AI and Amazon Bedrock
@@ -23,15 +23,19 @@ Unlike traditional monolithic OCR pipelines,[Pulse](https://www.runpulse.com/) i
 
 In one deployment, a batch of about 1,000 complex financial documents that previously required multi day turnaround was processed in under three hours, producing structured, auditable outputs ready for downstream analytics and AI applications.
 
+![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/05/02/ML-19858-image-1-new.png)
+
 Fig 1 : Document processing workflows: Traditional vs. Pulse
 
 In summary, Pulse AI and Amazon Bedrock together provides:
 
-- Pulse AI extracts structured, semantically-aware data from complex financial documents handling intricate tables, multi-column layouts, and hierarchical data.
-- Amazon Bedrock fine-tunes Amazon Nova models on that high-quality data to create domain-specific intelligence for your organization’s financial conventions.
-- Custom models then process new documents with organization-specific understanding, reducing manual review from days to hours.
+1. Pulse AI extracts structured, semantically-aware data from complex financial documents handling intricate tables, multi-column layouts, and hierarchical data.
+2. Amazon Bedrock fine-tunes Amazon Nova models on that high-quality data to create domain-specific intelligence for your organization’s financial conventions.
+3. Custom models then process new documents with organization-specific understanding, reducing manual review from days to hours.
 
 The following workflow demonstrates an approach to building intelligent financial applications powered. Starting with raw financial documents, the pipeline orchestrates a sophisticated series of steps—from document processing and fine-tuning, and deployment—to create a custom AI solution tailored to financial data analysis and insights.
+
+![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/05/02/ML-19858-image-2.png)
 
 Fig 2: represents a document processing reference architecture workflow that demonstrates how Pulse AI, integrated with AWS services, creates domain-specific models for intelligent document processing (IDP)
 
@@ -62,33 +66,50 @@ Note: This tutorial creates AWS resources that incur charges, including: EC2 ins
 
 Follow these steps to set up and configure your financial document processing pipeline using Pulse AI and Amazon Bedrock.
 
-- Navigate to the [Pulse console](https://console.runpulse.com/) and create an account.
-- Launch an EC2 instance using the AWS Console.  Navigate to the EC2 console. Choose **Launch Instance.** In the AMI selection screen, search for Amazon Linux 2023 AMI. Select **Amazon Linux 2023 AMI**. In the instance type screen, select **t3.medium**. Create new key pair for SSH access to the Linux instance. In the security group configuration, add a rule to allow SSH (port 22) from your IP address. Choose **Launch.** Save the instance ID that appears in the success message.
-- Create your API key from the [RunPulse](https://console.runpulse.com/dashboard/api-keys).
-- To find your instance’s public DNS,  Navigate to the EC2 console. Select your instance. Copy the Public IPv4 DNS value from the Details tab.
-- To connect to your EC2 instance, run the following SSH command. Replace `YOUR_KEY_FILE.pem` with your actual key pair filename and `YOUR_INSTANCE_DNS` with the Public IPv4 DNS value from step 4a: `ssh -i YOUR_KEY_FILE.pem ec2-user@YOUR_INSTANCE_DNS Example: ssh -i my-keypair.pem ec2-user@ec2-54-123-45-67.compute-1.amazonaws.com`
-- On your EC2 instance configure your AWS credentials by running aws configure. When prompted, enter your Access Key ID, secret access key, Region (`us-east-1`), and output format (json).
-- Store your Pulse API key in AWS Secrets Manager using the command provided: `aws secretsmanager create-secret --name pulse-api-key --secret-string "your-api-key"`
-- Note down the ARN, as it required for the permissions policy
+1. Navigate to the [Pulse console](https://console.runpulse.com/) and create an account.
+2. Launch an EC2 instance using the AWS Console.
+    1. Navigate to the EC2 console.
+    2. Choose **Launch Instance.**
+    3. In the AMI selection screen, search for Amazon Linux 2023 AMI.
+    4. Select **Amazon Linux 2023 AMI**.
+    5. In the instance type screen, select **t3.medium**.
+    6. Create new key pair for SSH access to the Linux instance.
+    7. In the security group configuration, add a rule to allow SSH (port 22) from your IP address.
+    8. Choose **Launch.**
+    9. Save the instance ID that appears in the success message.
+3. Create your API key from the [RunPulse](https://console.runpulse.com/dashboard/api-keys).
+4. To find your instance’s public DNS,
+    1. Navigate to the EC2 console.
+    2. Select your instance.
+    3. Copy the Public IPv4 DNS value from the Details tab.
+5. To connect to your EC2 instance, run the following SSH command. Replace `YOUR_KEY_FILE.pem` with your actual key pair filename and `YOUR_INSTANCE_DNS` with the Public IPv4 DNS value from step 4a: `ssh -i YOUR_KEY_FILE.pem ec2-user@YOUR_INSTANCE_DNS Example: ssh -i my-keypair.pem ec2-user@ec2-54-123-45-67.compute-1.amazonaws.com`
+6. On your EC2 instance configure your AWS credentials by running aws configure. When prompted, enter your Access Key ID, secret access key, Region (`us-east-1`), and output format (json).
+7. Store your Pulse API key in AWS Secrets Manager using the command provided: `aws secretsmanager create-secret --name pulse-api-key --secret-string "your-api-key"`
+8. Note down the ARN, as it required for the permissions policy
 
 Note: AWS Command Line Interface (AWS CLI) version 2 comes pre-installed on Amazon Linux 2023 AMIs by default.
 
-- Under your EC2 instance, install the runpulse SDK.  Install pip: `sudo yum install pip` Install the Pulse Python SDK: `pip install pulse-python-sdk`
-- On your EC2 instance, create a file named **bedrock-trust-policy.json** in your current working directory with the configuration shown in the following section. You can use a text editor like nano or vi: nano `bedrock-trust-policy.json`.  Create `bedrock-trust-policy.json` `{ "Version": "2012-10-17", "Statement": [ { "Effect": "Allow", "Principal": { "Service": "bedrock.amazonaws.com" }, "Action": "sts:AssumeRole", "Condition": { "StringEquals": { "aws:SourceAccount": "your-aws-account-ID" }, "ArnLike": { "aws:SourceArn": "arn:aws:bedrock:us-east-1:your-aws-account-ID:model-customization-job/*" } } } ] }` Create `bedrock-permissions.json` `{ "Version": "2012-10-17", "Statement": [ { "Sid": "S3AccessForFineTuning", "Effect": "Allow", "Action": [ "s3:GetObject", "s3:PutObject", "s3:ListBucket" ], "Resource": [ "arn:aws:s3:::your-bucket-name", "arn:aws:s3:::your-bucket-name/*" ] }, { "Sid": "SecretsManagerAccess", "Effect": "Allow", "Action": [ "secretsmanager:GetSecretValue", "secretsmanager:PutSecretValue", "secretsmanager:CreateSecret", "secretsmanager:UpdateSecret", "secretsmanager:DescribeSecret" ], "Resource": [ "arn:aws:secretsmanager:us-east-1:your-aws-account-ID:secret:your-secret-name-*" ] } ] }` Then create the role: `aws iam create-role --role-name AmazonBedrock-FineTuning-S3-Role --assume-role-policy-document file://bedrock-trust-policy.json --description "Role for Bedrock fine-tuning with S3 and Secrets Manager access"` Expected output: JSON with role ARN, ID, and creation timestamp. Next,
+9. Under your EC2 instance, install the runpulse SDK.
+    1. Install pip: `sudo yum install pip`
+    2. Install the Pulse Python SDK: `pip install pulse-python-sdk`
+10. On your EC2 instance, create a file named **bedrock-trust-policy.json** in your current working directory with the configuration shown in the following section. You can use a text editor like nano or vi: nano `bedrock-trust-policy.json`.
+    - Create `bedrock-trust-policy.json` `{ "Version": "2012-10-17", "Statement": [ { "Effect": "Allow", "Principal": { "Service": "bedrock.amazonaws.com" }, "Action": "sts:AssumeRole", "Condition": { "StringEquals": { "aws:SourceAccount": "your-aws-account-ID" }, "ArnLike": { "aws:SourceArn": "arn:aws:bedrock:us-east-1:your-aws-account-ID:model-customization-job/*" } } } ] }`
+    - Create `bedrock-permissions.json` `{ "Version": "2012-10-17", "Statement": [ { "Sid": "S3AccessForFineTuning", "Effect": "Allow", "Action": [ "s3:GetObject", "s3:PutObject", "s3:ListBucket" ], "Resource": [ "arn:aws:s3:::your-bucket-name", "arn:aws:s3:::your-bucket-name/*" ] }, { "Sid": "SecretsManagerAccess", "Effect": "Allow", "Action": [ "secretsmanager:GetSecretValue", "secretsmanager:PutSecretValue", "secretsmanager:CreateSecret", "secretsmanager:UpdateSecret", "secretsmanager:DescribeSecret" ], "Resource": [ "arn:aws:secretsmanager:us-east-1:your-aws-account-ID:secret:your-secret-name-*" ] } ] }`
+    - Then create the role: `aws iam create-role --role-name AmazonBedrock-FineTuning-S3-Role --assume-role-policy-document file://bedrock-trust-policy.json --description "Role for Bedrock fine-tuning with S3 and Secrets Manager access"` Expected output: JSON with role ARN, ID, and creation timestamp. Next,
 
-- Create the permissions policy:
+11. Create the permissions policy:
 
 ```
 aws iam put-role-policy --role-name AmazonBedrock-FineTuning-S3-Role --policy-name Bedrock-S3-Access-Policy --policy-document file://bedrock-permissions.json
 ```
 
-- View the role and trust policy:
+12. View the role and trust policy:
 
 ```
 aws iam get-role --role-name AmazonBedrock-FineTuning-S3-Role
 ```
 
-- To extract the dataset from the [reference financial document](https://www.impact-bank.com/user/file/dummy_statement.pdf), run the following command on the EC2 instance
+13. To extract the dataset from the [reference financial document](https://www.impact-bank.com/user/file/dummy_statement.pdf), run the following command on the EC2 instance
 
 # Retrieve API key from Secrets Manager. Security best practice: Don’t hardcode credentials. Retrieve from AWS Secrets Manager.
 
@@ -102,38 +123,38 @@ curl -X POST https://api.runpulse.com/extract -H "x-api-key: $(aws secretsmanage
 {"bounding_boxes":{"Header":[{"average_word_confidence":0.9940000000000001,"bounding_box":[0.7418,0.04248181818181818,0.8901529411764706,0.042281818181818184,0.8901764705882352,0.05528181818181818,0.741835294117647,0.05548181818181818],"content":"0a-Account # 12345678","id":"txt-8","original_content":"Account # 12345678","page_number":2}],"Page Number":[{"average_word_confidence":0.99425,"bounding_box":[0.8071411764705881,0.24754545454545454,0.889635294117647,0.2474909090909091,0.8896588235294117,0.2616454545454545,0.8071529411764706,0.2617],"content":"0a-Page 1 of 2","id":"txt-3","original_content":"Page 1 of 2","page_number":1},{"average_word_confidence":0.9925,"bounding_box":[0.8076235294117646,0.057600000000000005,0.8898117647058823,0.05738181818181818,0.8898705882352942,0.0704,0.8076823529411765,0.07061818181818182],"content":"0a-Page 2 of 2","id":"txt-9","original_content":"Page 2 of 2","page_number":2}],"Tables":[{"cell_data":[{"confidence":0.9772562500000003,"location":{"coordinates":[0.0906,0.44435454545454545,0.8865647058823529,0.44499090909090905,0.8865647058823529,0.4685,0.0906,0.4678636363636363],"page":1},"position":{"column":0,"row":0},"properties":{"spans_columns":4,"type":"header"},"text":"0t-"},
 ```
 
-- Verify the extraction succeeded by checking the file exists and contains valid JSON
+14. Verify the extraction succeeded by checking the file exists and contains valid JSON
 
 ```
 jq empty pulse_output.json &amp;amp;&amp;amp; echo "Valid JSON" || echo " Invalid JSON"
 ```
 
-- Next, convert the extracted data to a Nova training dataset.
-- Create a new file named **convert_to_nova.py** and paste the following code.
+15. Next, convert the extracted data to a Nova training dataset.
+16. Create a new file named **convert_to_nova.py** and paste the following code.
 
 ```
 import jsonINPUT_FILE = "pulse_output.json" OUTPUT_FILE = "nova_dataset.jsonl"MAX_TOKENS = 30000 # Buffer below 32,768 limitdef estimate_tokens(text): """Rough token estimation: ~4 characters per token""" return len(text) // 4def create_truncated_samples(data): """Creates smaller training samples within token limits""" samples = [] # Sample 1: Header and Page Number only if "bounding_boxes" in data: if "Header" in data["bounding_boxes"] and "Page Number" in data["bounding_boxes"]: header_sample = { "Header": data["bounding_boxes"]["Header"], "Page Number": data["bounding_boxes"]["Page Number"] } samples.append({ "document": header_sample, "extracted_data": header_sample }) # Samples 2-4: Individual tables (truncated to 20 cells) if "Tables" in data["bounding_boxes"]: for i, table in enumerate(data["bounding_boxes"]["Tables"][:3]): truncated_table = { "table_info": table.get("table_info", {}), "cell_data": table.get("cell_data", [])[:20] } samples.append({ "document": {"Tables": [truncated_table]}, "extracted_data": {"Tables": [truncated_table]} }) # Samples 5-7: Text chunks (3 items each) if "Text" in data["bounding_boxes"]: text_items = data["bounding_boxes"]["Text"] chunk_size = 3 for i in range(0, min(9, len(text_items)), chunk_size): text_chunk = {"Text": text_items[i:i+chunk_size]} samples.append({ "document": text_chunk, "extracted_data": text_chunk }) # Sample 8: Title only if "Title" in data["bounding_boxes"]: title_sample = {"Title": data["bounding_boxes"]["Title"]} samples.append({ "document": title_sample, "extracted_data": title_sample }) return samplesdef convert_to_nova_format(sample): """ Converts to Nova format with instructional prompts for domain-specific learning This function creates training samples that teach the model: 1. Financial document structure recognition (headers, tables, transactions) 2. Data type standardization (dates to ISO 8601, amounts to numbers) 3. Hierarchical relationship preservation (accounts → transactions → details) 4. Out-of-sequence detection (items marked with *) 5. Financial domain conventions (check numbers, terminal IDs, merchant data)""" doc_str = json.dumps(sample["document"]) extract_str = json.dumps(sample["extracted_data"]) total_tokens = estimate_tokens(doc_str) + estimate_tokens(extract_str) if total_tokens &gt; MAX_TOKENS: print(f"Warning: Sample too large ({total_tokens} tokens), skipping...") return None return { "schemaVersion": "bedrock-conversation-2024", "messages": [ { "role": "user", "content": [{"text": doc_str}] }, { "role": "assistant", "content": [{"text": extract_str}] } ] }# Read inputwith open(INPUT_FILE, "r") as f: pulse_data = json.load(f)if isinstance(pulse_data, dict): pulse_data = [pulse_data]# Generate truncated samplesall_samples = []skipped = 0for record in pulse_data: truncated_samples = create_truncated_samples(record) for sample in truncated_samples: nova_record = convert_to_nova_format(sample) if nova_record: all_samples.append(nova_record) else: skipped += 1# Write to JSONLwith open(OUTPUT_FILE, "w") as f: for nova_record in all_samples: f.write(json.dumps(nova_record) + "\n")print(f"✓ Created {len(all_samples)} training samples")print(f"✓ Skipped {skipped} samples that were too large")print(f"✓ Output saved to: {OUTPUT_FILE}")print(f"All samples are under {MAX_TOKENS} tokens (limit: 32,768)")print(f"Next steps:")print(f"1. Verify: wc -l {OUTPUT_FILE}")print(f"2. Upload: aws s3 cp {OUTPUT_FILE} s3://anypulse/training-data/nova_dataset.jsonl")print(f"3. Create new fine-tuning job")"""TRAINING FORMAT EXPLANATION:What this fine-tuning teaches Nova Micro:This conversion script creates training samples in a format that teaches Nova Micro domain-specific financial document understanding through pattern learning. While the training samples use a direct JSON-to-JSON mapping (user message contains Pulse extracted JSON, assistant message contains the same structured JSON), the model learns several key capabilities:1. DOCUMENT STRUCTURE RECOGNITION - Hierarchical relationships: Headers → Tables → Text → Page Numbers - Bounding box spatial understanding: Coordinate systems and element positioning - Multi-page document handling: Page number tracking and cross-page references 2. FINANCIAL DATA PATTERNS - Table structure preservation: Row/column semantics, cell-level extraction - Confidence score interpretation: High-confidence fields (0.99+) vs. lower confidence - Data type consistency: Account numbers, dates, monetary amounts, check numbers 3. STRUCTURAL CONSISTENCY - Field naming conventions: "content", "confidence", "page_number", "bounding_box" - Nested object relationships: Tables contain cell_data arrays with position metadata - Metadata preservation: Original_content alongside normalized values for audit trails4. DOMAIN-SPECIFIC CONVENTIONS - Financial document sections: Headers, footers, transaction tables, summary sections - Out-of-sequence detection: Items marked with asterisk (*) in check numbers - Merchant data extraction: Terminal IDs, location information, transaction referencesLEARNING MECHANISM:The model learns through exposure to Pulse AI's high-quality structured extraction patterns. By seeing hundreds of examples of how Pulse structures financial document data (with confidence scores, bounding boxes, hierarchical relationships), Nova Micro internalizes these patterns and can apply them to new financial documents.This approach is effective because:- Pulse AI provides consistently structured, high-quality training data- The JSON schema is self-documenting (field names indicate purpose)- Repetition across samples reinforces structural patterns- Confidence scores teach the model which extractions are reliableALTERNATIVE APPROACHES:For production deployments requiring more explicit task framing, consider adding instructional prompts to the training samples: instructional_prompt = f'''You are a financial document extraction specialist. Extract structured information from the following financial document and return it as valid JSON. Requirements: - Extract all key financial data (accounts, balances, transactions, dates) - Use consistent field naming (snake_case format) - Convert dates to ISO 8601 format (YYYY-MM-DD) - Represent monetary amounts as numbers with currency metadata - Preserve hierarchical relationships - Detect out-of-sequence items (marked with *) Financial Document: {doc_str} Return only the extracted JSON without explanations.'''This instructional approach provides explicit requirements and task context, which can improve generalization to document types not seen during training. However, for workflows where Pulse AI handles extraction and the model primarily learns to replicate Pulse's output structure, the current direct mapping approach is sufficient and avoids token overhead from lengthy instructions.PRODUCTION CONSIDERATIONS:- Training dataset size: 100–500 samples for pilot, 5,000–10,000 for production- Evaluation metrics: Compare fine-tuned model output against Pulse baseline- Iterative improvement: Retrain quarterly with new document types and edge cases- Quality monitoring: Track confidence scores and manual review rates post-deployment"""
 ```
 
-### ** Run the conversion script: python3 convert_to_nova.py**
+### **Run the conversion script: python3 convert_to_nova.py**
 
 This will generate a jsonl file: `nova_dataset.jsonl`
 
 Nova Micro should learn to do the following differently after fine-tuning, Complete Document structure recognition, comprehensive table extraction, cross-document data integration and financial document conventions.
 
-- Create the S3 bucket for training data (if not already created):
+17. Create the S3 bucket for training data (if not already created):
 
 ```
 aws s3 mb s3://your-unique-bucket-name --region us-east-1
 ```
 
-### ** Enable versioning for data protection: **
+### **Enable versioning for data protection:**
 
 ```
 aws s3api put-bucket-versioning --bucket your-unique-bucket-name --versioning-configuration Status=Enabled
 ```
 
-- Write the Nova training dataset to your S3 training bucket for the Amazon Bedrock Nova fine tuning
+18. Write the Nova training dataset to your S3 training bucket for the Amazon Bedrock Nova fine tuning
 
 ```
 aws s3 cp nova_dataset.jsonl s3://<your s3 bucket>/training-data/
@@ -141,13 +162,13 @@ aws s3 cp nova_dataset.jsonl s3://<your s3 bucket>/training-data/
 
 Note: Amazon Bedrock fine-tuning jobs and custom model deployments incur charges. Review Amazon Bedrock pricing at `https://aws.amazon.com/bedrock/pricing/` before proceeding.
 
-- Next run the Amazon Bedrock training job
+19. Next run the Amazon Bedrock training job
 
 ```
 aws bedrock create-model-customization-job  --job-name my-fine-tuning-job-nova-micro   --custom-model-name my-custom-pulse-model-nova-micro  --role-arn arn:aws:iam::<Your-AWS-Account>:role/AmazonBedrockNovaFineTuningRole   --base-model-identifier amazon.nova-micro-v1:0:128k  --training-data-config s3Uri=s3://<your-s3-bucket>/training-data/nova_dataset.jsonl --output-data-config s3Uri=s3://<your-s3-bucket>/output/  --hyper-parameters '{"epochCount":"2","learningRate":"0.00001","learningRateWarmupSteps":"10"}'
 ```
 
-- You can monitor the training progress using the console
+20. You can monitor the training progress using the console
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/05/02/ML-19858-image-3.png)
 
@@ -167,13 +188,13 @@ Once complete, the console will reflect the status
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/05/02/ML-19858-image-4.png)
 
-- To deploy the new custom model, run:
+21. To deploy the new custom model, run:
 
 ```
 aws bedrock create-custom-model-deployment  --model-deployment-name "my-custom-pulse-model-deployment"  --model-arn "$CUSTOM_MODEL_ARN"  --region us-east-1
 ```
 
-- To check the status of the custom model deployment
+22. To check the status of the custom model deployment
 
 ```
 aws bedrock get-custom-model-deployment --custom-model-deployment-identifier "your-deployment-name-or-arn" --region us-east-1
@@ -189,7 +210,7 @@ aws bedrock get-provisioned-model-throughput --provisioned-model-id <model-id> -
 
 Confirm the status shows “**InService**” before proceeding to testingTesting using the Amazon Bedrock playground.
 
-### **Prompt used for testing : **
+### **Prompt used for testing :**
 
 ```
 Extract detailed transaction information from this bank statement:
@@ -290,3 +311,9 @@ The real power of fine-tuning emerges when you supplement foundation models (FMs
 To deepen your understanding of supervised fine-tuning and explore advanced implementation strategies, consult the [AWS Nova Fine-tuning Guide](https://docs.aws.amazon.com/nova/latest/userguide/nova-fine-tune.html) and the documentation on [customizing Amazon Nova Models](https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html). These resources provide technical details on hyperparameter improvements, data preparation best practices, and deployment patterns. The [Pulse API Documentation](https://docs.runpulse.com/introduction) provides comprehensive guidance for integrating production-grade document extraction capabilities into your existing workflows.
 
 ## About the authors
+
+- Sid Manchkanti
+- Ritvik Pandey
+- ND Ngoka
+- Jim Fratantoni
+- Greg Fina

@@ -5,14 +5,12 @@ original_title: HuggingFace, IISc partner to supercharge model building on India
 url: https://huggingface.co/blog/iisc-huggingface-collab
 date: 2025-02-27
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 9c20e424225b
+body_sha: 290de87fe35c
 ---
-
-# HuggingFace 与 IISc 合作，为印度多元语言的模型构建加速
 
 印度科学理工学院 [IISc](https://iisc.ac.in/) 与 [ARTPARK](https://artpark.in/) 同 Hugging Face 达成合作，让全球开发者都能访问 [Vaani](https://vaani.iisc.ac.in/)——印度语言多样性最丰富的开源多模态多语言数据集。双方共同致力于构建包容、可及、最先进的 AI 技术，尊重语言与文化多样性。
 

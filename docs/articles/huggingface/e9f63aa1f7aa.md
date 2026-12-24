@@ -5,49 +5,12 @@ original_title: How UK AISI and EvalEval Are Making Benchmark Results Reproducib
 url: https://huggingface.co/blog/evaleval-aisi
 date: 2026-09-22
 lang: zh
-captured: 2026-10-10
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 6adabdb7bb29
+body_sha: 22bd58a060a7
 ---
-
-# UK AISI 与 EvalEval 如何让基准测试结果可复现
-
-发布于
-
-2026 年 9 月 22 日
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 [EvalEval Coalition](https://evalevalai.com/) 很高兴地分享，[UK AI Security Institute（AISI）](https://www.aisi.gov.uk/)正在使用 EvalEval 的基础设施来公开分享评测结果，支持更可复现、更可验证的评测科学。
 
@@ -105,38 +68,3 @@ EvalEval Coalition 是一个研究社区，为评测生态发展与科学立足�
 - [OptStop 论文](https://arxiv.org/abs/2608.14425)
 - [Every Eval Ever](https://evalevalai.com/projects/every-eval-ever/)
 - [Evaluation Cards](https://evalcards.evalevalai.com/)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-### 社区
-
-Nomad-link-id
-
-11 天前
-
-对从业者真正要紧的那句话很平静：看起来相近的分数，可能是在有实质差异的条件下产生的。
-
-一旦你亲眼看过一个基准仅仅因为改变 inference 阶段的算力或激发协议就发生移动，那么「模型 A 在 X 上胜过了模型 B」而没有一张 card，那就是营销，不是比较。随附已验证结果*以及*配置的 Evaluation Cards——在合适的时候还包括 transcript 级别的上下文——正是让评测从一张排行榜截图变成一份契约的方式。
-
-我想问采用 EEE 的团队一个问题：在截止日期压力下，哪些字段最先是被动跳过（seed、工具访问、尝试预算、oracle 反馈），而当某个字段缺失时，你们是把它当作「不要引用这个差值」，还是「假定用的是默认值」？
-
-可复现的报告不会消除分歧。它会让分歧落在正确的变量上。
-
-把图片、音频和视频拖进文本输入框、粘贴，或者
-
-点击这里
-
-。

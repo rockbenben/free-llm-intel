@@ -5,31 +5,13 @@ original_title: IBM and UC Berkeley Diagnose Why Enterprise Agents Fail Using IT
 url: https://huggingface.co/blog/ibm-research/itbenchandmast
 date: 2026-02-18
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 9f8c0ec13f23
+body_sha: 7efab219757d
 ---
 
-# IBM and UC Berkeley Diagnose Why Enterprise Agents Fail Using IT-Bench and MAST
-
-Enterprise
-
-Article
-
-					February 18, 2026
-
-
-
-
-
-
-
-
-
-
-
-
+*Study-specific evidence, February 2026: the authors annotated 310 SRE traces from a particular agent configuration. Mean recall is not the same as success rate; the failure categories can overlap, and percentages are associations within the reported groups rather than causal estimates. The earlier 15.6% / 53% figures refer to separate cited experiments, not a directly controlled comparison in this cohort.*
 
 [Ayhan Sebin](https://huggingface.co/ayhansebin) [Saurabh Jha](https://saurabhjha.one/) [Rohan Arora](https://rohanarora.name/) [Daby Sow](https://scholar.google.com/citations?user=son-DloAAAAJ&hl=en) [Mert Cemri](https://people.eecs.berkeley.edu/~mert_cemri/) [Melissa Pan](https://melissa-pan.github.io/) [Ion Stoica](https://people.eecs.berkeley.edu/~istoica/)
 
@@ -37,17 +19,17 @@ Article
 
 IBM Research and UC Berkeley collaborated to study how agentic LLM systems break in real-world IT automation, for tasks involving incident triage, logs/metrics queries, and Kubernetes actions in long-horizon tool loops.
 
-Benchmarks typically reduce performance to a single number, telling you whether an agent failed but never why. To solve this black-box problem, we applied MAST (Multi-Agent System Failure Taxonomy), an emerging practice for diagnosing agentic reliability ). By leveraging MAST to analyze ITBench—the industry benchmark for SRE, Security, and FinOps automation—we turned raw execution traces into structured failure signatures, revealing exactly what broke and how to fix it. We annotated 310 ITBench SRE traces across three distinct model classes: Gemini-3-Flash, Kimi-K2, and GPT-OSS-120B.
+Benchmarks typically reduce performance to a single number, telling you whether an agent failed but never why. To solve this black-box problem, we applied MAST (Multi-Agent System Failure Taxonomy), an emerging approach for diagnosing agent reliability. By leveraging MAST to analyze ITBench—the industry benchmark for SRE, Security, and FinOps automation—we turned raw execution traces into structured failure signatures, revealing exactly what broke and how to fix it. We annotated 310 ITBench SRE traces across three distinct model classes: Gemini-3-Flash, Kimi-K2, and GPT-OSS-120B.
 
-Key Findings:
+## Key findings
 
-- Frontier models like Gemini-3-Flash fail cleanly (2.6 failure modes/trace), typically hitting isolated bottlenecks like verification. Large open models like GPT-OSS-120B suffer from cascading failure modes (5.3 failure modes/trace). -A single reasoning mismatch early in the run poisons the context, leading to compounding hallucinations.
-- Across all models, the strongest predictor of failure is FM-3.3 (Incorrect Verification). Agents consistently "declare victory" without checking ground truth.
+- Frontier models like Gemini-3-Flash fail cleanly (2.6 distinct failure modes per failed trace), typically hitting isolated bottlenecks like verification. Large open models like GPT-OSS-120B suffer from cascading failure modes (5.3 distinct failure modes per failed trace). -A single reasoning mismatch early in the run poisons the context, leading to compounding hallucinations.
+- Across all models, a strong observed correlate of failure is FM-3.3 (Incorrect Verification). Agents sometimes report success without sufficient ground-truth checks.
 - Kimi-K2 struggles to recognize when a task is done. It exhibits a massive spike in Premature Termination (+46%) and Unaware of Termination Conditions (+43%), often quitting just before solving the problem or looping indefinitely.
 
-Takeaways from our analysis when building agents:
+## Engineering takeaways
 
-- For Frontier Models like Gemini: Externalize Verification. Never let the LLM grade its own homework. Require hard tool evidence before exit.
+- For Frontier Models like Gemini: Externalize Verification. Do not rely only on an LLM’s self-assessment; require independent evidence for a success verdict.
 - Put termination + loop control outside the model: Termination issues are common killers (FM-1.5). Add explicit stop conditions + loop detectors for repeated tool calls/actions or implement Finite State Machines.
 - Force clarify-or-read-only when inputs are ambiguous: Clarification failures (FM-2.2) are a major failure driver for smaller models. Make ambiguity a first-class branch in your agent graph.
 
@@ -55,9 +37,9 @@ If you’re building agents for enterprise IT workflows, this is the kind of eva
 
 ## The "Black Box" Problem of Agent Benchmarks
 
-Benchmarks like **ITBench** are becoming the standard for measuring agentic performance in high-stakes IT automation tasks. In ITBench, agents act as Site Reliability Engineers (SREs) or Security Analysts tasked with diagnosing Kubernetes outages, patching vulnerabilities, or managing cloud costs in production environments.
+Benchmarks like **ITBench** are becoming the standard for measuring agentic performance in high-stakes IT automation tasks. In ITBench, agents act as Site Reliability Engineers (SREs) or Security Analysts tasked with diagnosing Kubernetes outages, patching vulnerabilities, or managing cloud costs in representative evaluation environments.
 
-This benchmarks use success rate as a main metric to evaluate agents. However, this metric is insufficient for engineering robust systems. Knowing that an agentic system achieves a 14% success rate on ITBench tells us *that* it failed, but not why: **Did it fail because it forgot the context? Because it hallucinated a command? Or because it simply did not terminate?**
+These benchmarks use success rate as a main metric to evaluate agents. However, this metric is insufficient for engineering robust systems. Knowing that an agentic system achieves a 14% success rate on ITBench tells us *that* it failed, but not why: **Did it fail because it forgot the context? Because it hallucinated a command? Or because it simply did not terminate?**
 
 Without a comprehensive approach to diagnose these failures, developers are left guessing, often resorting to blind prompting tweaks that solve one problem only to create another.
 
@@ -65,9 +47,15 @@ As a new standard to analyze the failure modes of complex agentic systems, we de
 
 MAST converts unstructured execution logs into structured "*failure vectors*" based on 14 distinct patterns across three key categories:
 
-- **FC1: System Design Issues** (The "Skeleton") Failures here stem from the agent's architecture and role definition. *Examples:* **FM-1.3 Step Repetition** (looping), **FM-1.4 Loss of Conversation History** (memory leaks), **FM-1.5 Unaware of Termination** (failing to stop).
-- **FC2: Inter-Agent Misalignment** (The "Communication") Failures arising during runtime from how agents talk to each other or the environment. *Examples:* **FM-2.2 Fail to Ask for Clarification** (assuming instead of asking), **FM-2.3 Task Derailment** (going off-topic).
-- **FC3: Task Verification** (The "Quality Control") Failures in quality assurance of the agents' output. *Examples:* **FM-3.1 Premature Termination** (giving up too soon), **FM-3.3 Incorrect Verification** (hallucinating success).
+- **FC1: System Design Issues** (The "Skeleton")
+    - Failures here stem from the agent's architecture and role definition.
+    - *Examples:* **FM-1.3 Step Repetition** (looping), **FM-1.4 Loss of Conversation History** (loss of retained context), **FM-1.5 Unaware of Termination** (failing to stop).
+- **FC2: Inter-Agent Misalignment** (The "Communication")
+    - Failures arising during runtime from how agents talk to each other or the environment.
+    - *Examples:* **FM-2.2 Fail to Ask for Clarification** (assuming instead of asking), **FM-2.3 Task Derailment** (going off-topic).
+- **FC3: Task Verification** (The "Quality Control")
+    - Failures in quality assurance of the agents' output.
+    - *Examples:* **FM-3.1 Premature Termination** (giving up too soon), **FM-3.3 Incorrect Verification** (hallucinating success).
 
 [![MAST ANALYSIS](https://cdn-uploads.huggingface.co/production/uploads/64e8143f6de557454220921e/e4z2uA2pkASgWJdqdGJZl.webp)](https://cdn-uploads.huggingface.co/production/uploads/64e8143f6de557454220921e/e4z2uA2pkASgWJdqdGJZl.webp)
 
@@ -83,7 +71,7 @@ We annotated 310 ITBench SRE execution traces produced by an SRE agent built wit
 
 Below, we detail the findings from this diagnostic analysis.
 
-## Finding 1: Stronger models like Gemini-3-Flash shows surgical (isolated failure modes) per trace whereas open sourced Kimi-K2 and GPT-oss-120b show compounding failure patterns
+## Finding 1: Isolated versus compounding failures in the evaluated systems
 
 When we examine the failed traces, a clear hierarchy of complexity becomes apparent across the three models. This is measured by the number of distinct failure modes observed per failed run.
 
@@ -91,57 +79,57 @@ When we examine the failed traces, a clear hierarchy of complexity becomes appar
 - **Kimi-K2:** 4.7 failure modes per failed trace
 - **GPT-OSS-120B:** 5.3 failure modes per failed trace
 
-This disparity in failure mode density reveals a fundamental difference in how these systems break down. Gemini-3-Flash exhibits a surgical failure profile. Even in unsuccessful runs, it maintains high internal coherence and typically fails due to a single isolated failure, such as an incorrect verification step. These failures are precise and far easier to diagnose.
+This disparity in failure mode density describes differences in these observed failures; it is specific to the tested agent and models. Gemini-3-Flash exhibits a surgical failure profile. Even in unsuccessful runs, it maintains high internal coherence and typically fails due to a single isolated failure, such as an incorrect verification step. These failures are precise and far easier to diagnose.
 
 On the opposite end of the spectrum, GPT-OSS-120B suffers from cascading collapse. In these traces, we observe that errors tend to compound over time. A small reasoning mismatch early in the process often leads to a deviation from the task specification, which in turn triggers a total derailment of the agent. Kimi-K2 represents the middle ground, where failures are more frequent and complex than the frontier model but do not reach the systemic instability seen in the 120B open weights model.
 
-The significance of this finding is that a higher success rate is often accompanied by isolated failure. Systems that fail with fewer simultaneous problems are far more predictable and simpler to improve through targeted engineering interventions.
+The significance of this finding is that higher mean recall in this study accompanied fewer concurrent failure modes. Systems that fail with fewer simultaneous problems are far more predictable and simpler to improve through targeted engineering interventions.
 
 [![failure mode](https://cdn-uploads.huggingface.co/production/uploads/64e8143f6de557454220921e/7OtWv_RJ1BZj8n3ChhgUz.webp)](https://cdn-uploads.huggingface.co/production/uploads/64e8143f6de557454220921e/7OtWv_RJ1BZj8n3ChhgUz.webp)
 
 ## Finding 2: "Non-Fatal" vs. "Fatal" Failures
 
-Perhaps the most critical insight from MAST is distinguishing between failures that the system can *tolerate* versus those that are fatal to success of the downstream task. By comparing the distribution of failure modes in **Successful Traces** vs. **Failed Traces**, we can classify them into three categories.
+Perhaps the most critical insight from MAST is distinguishing between failures that the system can *tolerate* versus those that are fatal to success of the downstream task. By comparing the distribution of failure modes in **Successful Traces** vs. **Failed Traces**, we can compare recoverable and strongly failure-associated patterns.
 
 ### The "Non-Fatal" (Benign) Flaws
 
 Across all three models, certain failure modes appear frequently even in runs that ultimately succeed. These are often structural frictions rather than terminal bugs.
 
-- **FM-1.3 Step Repetition:** This mode is present in over 90 percent of successful Kimi-K2 runs. In the SRE domain, iteration is often a necessity. An agent might query the same metric multiple times to verify if a service is stabilizing or if a fix has taken effect. Gemini-3-Flash actually shows less repetition in its failed traces, suggesting that it sometimes fails because it does not iterate enough.
+- **FM-1.3 Step Repetition:** This mode is present in over 90 percent of successful Kimi-K2 runs. In the SRE domain, iteration is often a necessity. An agent might query the same metric multiple times to verify if a service is stabilizing or if a fix has taken effect. Gemini-3-Flash actually shows less repetition in its failed traces, suggesting a hypothesis that too little iteration may contribute to some failures; the association does not establish cause.
 - **FM-1.1 Disobey Task Specification:** Agents frequently deviate from strict tool formatting or sequential instructions yet still manage to identify the correct root cause.
 
-This separation is where MAST proves its value. It allows us to ignore the bening failures like repetition that often occurs in troubleshooting, and focus instead on fatal failures that killed a run.
+This separation is where MAST proves its value. It allows us to distinguish potentially benign behaviors like repetition that often occurs in troubleshooting, and focus instead on fatal failures that killed a run.
 
 ### The "Fatal" Flaws
 
-Certain behaviors strongly separate success from failure. When these modes appear, the probability of a successful outcome drops precipitously. The most prominent example is **FM-3.3 (Incorrect Verification)**. This mode shows a 52 percent increase in failed Gemini-3-Flash traces compared to its successful ones. Other prominent failure modes are 1.5 (Unaware of Termination Conditions) and 2.6 (Reasoning Action Mismatch).
+Certain behaviors strongly separate success from failure. These modes occurred more often in failed traces; their occurrence does not establish a causal failure mechanism. The most prominent example is **FM-3.3 (Incorrect Verification)**. This mode shows a 52 percent increase in failed Gemini-3-Flash traces compared to its successful ones. Other prominent failure modes are 1.5 (Unaware of Termination Conditions) and 2.6 (Reasoning Action Mismatch).
 
-If these happen, the run is likely dead; guiding practitioners to develop robust context management strategies across agents in the system and multiple turns of interactions.
+The patterns warrant investigation; guiding practitioners to develop robust context management strategies across agents in the system and multiple turns of interactions.
 
 ### **Case Study: Gemini-3-Flash (Decisive but Overconfident)**
 
-Gemini-3-Flash is highly efficient, but its primary bottleneck is its tendency to assume success without rigorous proof. Its failure signature is dominated by a massive delta in verification errors. It often identifies the correct signals but terminates before cross-referencing them against the ground truth. To fix this, developers should implement an external verification gate. By requiring tool-based evidence like a cleared alert or a healthy metric threshold before allowing the agent to exit, we can mitigate this model’s inherent overconfidence.
+Gemini-3-Flash is highly efficient, but its primary bottleneck is its tendency to assume success without rigorous proof. Its failure signature is dominated by a massive delta in verification errors. It often identifies the correct signals but terminates before cross-referencing them against the ground truth. To fix this, developers should implement an external verification gate. By requiring tool-based evidence like a cleared alert or a healthy metric threshold before allowing the agent to exit, we can mitigate unverified success claims in this configuration.
 
 - **Fix:** To improve Gemini-3-Flash on ITBench, prompt engineering won't help much. In particular, the experiments we shown in our [NeurIPS 2025 paper](https://arxiv.org/abs/2503.13657) shows that with manual interventions like prompt engineering for memory related failures, we can get only up to around 15.6% performance improvements, whereas in a previous [blogpost on MAST](https://mast-ucb.notion.site/improve-agents-with-mast), we showed that by introducing new agents such as a **Summarizer Agent** to remind the other agents of what is going on and continuously augment their state (fixing FM-1.4) or by introducing context management mechanisms (such as a stricter **State Machine** to enforce termination to fix FM-1.5), we can get up to 53% performance improvement as these tackle more fundamental issues with the system.
 
 [![gemini 3](https://cdn-uploads.huggingface.co/production/uploads/64e8143f6de557454220921e/TIC3M-6ZyIJhRuWdv-Zvr.webp)](https://cdn-uploads.huggingface.co/production/uploads/64e8143f6de557454220921e/TIC3M-6ZyIJhRuWdv-Zvr.webp)
 
-- **Case Study: Kimi-K2 (The Termination Crisis)**
+### Case study: Kimi-K2 (termination issues)
 
 While termination confusion (FM-3.1 and FM-1.5) is the prevalent failure mode for Kimi-K2, its failed trajectories are defined by a pervasive **Action-Reasoning Mismatch (FM-2.6)**, which is present in a staggering **92% of its failures**.
 
-- **The Execution Gap:** While parts of its internal reasoning are often accurate, it suffers from a 92 percent failure prevalence of **FM-2.6 (Action-Reasoning Mismatch)**. It frequently identifies the correct next step but then executes a redundant or irrelevant command.
+- **The Execution Gap:** While parts of recorded reasoning or plans appear accurate, it suffers from a 92 percent failure prevalence of **FM-2.6 (Action-Reasoning Mismatch)**. It frequently identifies the correct next step but then executes a redundant or irrelevant command.
 - **The Meta-Loop Trap:** Roughly 25 percent of failed traces involve **FM-2.3 (Task Derailment)**. When a tool call returns a minor error, the agent often abandons the primary incident to enter a cycle of debugging its own investigation scripts.
 
-Kimi-K2 is a good example of an overthinking model, its reasoning chains are often too long but can fail at execution.
+Kimi-K2 is a good example of an overthinking model, the recorded plans can be long while execution diverges.
 
 [![kimi2](https://cdn-uploads.huggingface.co/production/uploads/64e8143f6de557454220921e/oiqI0JpzhJIzT8WU8YPRM.webp)](https://cdn-uploads.huggingface.co/production/uploads/64e8143f6de557454220921e/oiqI0JpzhJIzT8WU8YPRM.webp)
 
 ### Case Study: **GPT-OSS-120B**
 
-GPT-OSS-120B exhibits the most unstable failure signature of the cohort. This model exhibits an average of 5.3 distinct failure modes per failed trace, indicating a fundamental inability to maintain internal state.
+GPT-OSS-120B exhibits the most unstable failure signature of the cohort. This model exhibits an average of 5.3 distinct failure modes per failed trace, indicating difficulty retaining relevant task state in the studied setting.
 
-- **Loss of Conversation History (FM-1.4):** This is a unique fatal flaw for the 120B model. It loses conversation history in **24%** of traces, whereas Gemini-3-Flash exhibited zero memory loss and Kimi-K2 only 7%. As SRE traces grow in length, GPT-OSS-120B effectively "forgets" the alerts it was originally triaging, leading to total task derailment.
+- **Loss of Conversation History (FM-1.4):** This was more frequent in the tested 120B configuration, but also appeared for Kimi-K2. It loses conversation history in **24%** of traces, whereas Gemini-3-Flash exhibited zero memory loss and Kimi-K2 only 7%. As SRE traces grow in length, GPT-OSS-120B effectively "forgets" the alerts it was originally triaging, leading to total task derailment.
 - **Reasoning Disconnect (FM-2.6):** A staggering **94%** of traces show a decoupling of reasoning and action. It is nearly 3x more likely than Gemini (31%) to describe a correct plan but then execute a completely unrelated or redundant tool call.
 
 [![OSS](https://cdn-uploads.huggingface.co/production/uploads/64e8143f6de557454220921e/i179ZOT-r6et7kC23J0oy.webp)](https://cdn-uploads.huggingface.co/production/uploads/64e8143f6de557454220921e/i179ZOT-r6et7kC23J0oy.webp)
@@ -152,7 +140,7 @@ In summary, MAST lets you split failure modes into two buckets:
 
 ### Recoverable / structural (show up even in successful traces)
 
-These are failures which are not fatal and from which the system can recover to successfully complete the task.
+These behaviors were also observed in successful traces; whether they are fatal depends on the model, context and severity.
 
 - **FM-1.3 Step repetition**
 - **FM-3.3 Incorrect verification** (important nuance: the system *does* verify; it just verifies poorly)
@@ -160,7 +148,7 @@ These are failures which are not fatal and from which the system can recover to 
 
 ### Fatal / decisive (strongly associated with failed traces)
 
-These are failures from which the system typically cannot recover.
+These patterns strongly correlated with failure in the reported evaluation. They are not necessarily irreversible.
 
 - **FM-1.5 Unaware of termination conditions**
 - **FM-3.1 Premature termination**
@@ -172,16 +160,14 @@ This is the “richer understanding” piece: **two models can have the same suc
 
 ## Conclusion
 
-MAST is a tool that inspects the agentic system traces to identify fine-grain failure types that support system development and debugging. In this blog, we show that by applying MAST to ITBench, we move from generic observations ("Open models struggle") to a concrete engineering roadmap that help improving the performance of agentic systems relying on thse models, e.g.:
+MAST is a tool that inspects the agentic system traces to identify fine-grain failure types that support system development and debugging. In this blog, we show that by applying MAST to ITBench, we move from generic observations ("Open models struggle") to a concrete engineering roadmap that help improving the performance of agentic systems relying on these models, e.g.:
 
-- **For Gemini-3-Flash:** Verification failure (**FM-3.3**) is the most common fatal failure for surgical models. Never allow an agent to self-terminate; require hard, tool-mediated evidence (e.g., AlertManager clearance or K8s state changes) before a run is considered successful.
-- **For Kimi-K2:** Use a deterministic state machine to fix the model's frequent struggle with recognizing task completion. This model’s reasoning chains can be too long and struggle to terminate, so it might benefit significantly from a tighter control on when to end.
-- **For GPT-oss-120b:** Systemic collapse occurs when minor reasoning mismatches (**FM-2.6**) poison the task history. Implement aggressive context hygiene and early error detection to ensure that small misalignment's do not compound into total derailment.
+1. **For Gemini-3-Flash:** Verification failure (**FM-3.3**) is a prominent failure correlate in the studied Gemini traces. Separate stopping from verifying success; require independent tool-mediated evidence before declaring success (e.g., AlertManager clearance or K8s state changes) before a run is considered successful.
+2. **For Kimi-K2:** Use a deterministic state machine to fix the model's frequent struggle with recognizing task completion. This model’s reasoning chains can be too long and struggle to terminate, so it might benefit significantly from a tighter control on when to end.
+3. **For GPT-oss-120b:** Systemic collapse occurs when minor reasoning mismatches (**FM-2.6**) poison the task history. Implement aggressive context hygiene and early error detection to ensure that small misalignment's do not compound into total derailment.
 
 - **IT-Bench** **Paper:** [https://arxiv.org/pdf/2502.05352](https://arxiv.org/pdf/2502.05352)
 - **IT-Bench** **Code:** [https://github.com/itbench-hub/ITBench](https://github.com/itbench-hub/ITBench)
 - **MAST** **Paper:** [https://arxiv.org/abs/2503.13657](https://arxiv.org/abs/2503.13657)
 - **MAST** **Code:** [https://github.com/multi-agent-systems-failure-taxonomy/MAST](https://github.com/multi-agent-systems-failure-taxonomy/MAST)
 - **MAST-Data**: [🤗 MAST-Data (1600+ Traces)](https://huggingface.co/datasets/mcemri/MAST-Data)
-
-### Community

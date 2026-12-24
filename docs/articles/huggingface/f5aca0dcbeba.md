@@ -5,14 +5,12 @@ original_title: Democratizing AI Safety with RiskRubric.ai
 url: https://huggingface.co/blog/riskrubric
 date: 2025-09-18
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 6765890d7f55
+body_sha: e34afbbd7c61
 ---
-
-# 用 RiskRubric.ai 让 AI 安全普惠化
 
 *通过标准化风险评估，建立对开放模型生态的信任*
 

@@ -5,23 +5,15 @@ original_title: Hugging Face partners with TruffleHog to Scan for Secrets
 url: https://huggingface.co/blog/trufflesecurity-partnership
 date: 2024-09-04
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 61c2b6ac50ed
+body_sha: 994241d5448b
 ---
 
-# Hugging Face partners with TruffleHog to Scan for Secrets
-
-					September 4, 2024
-
-
-
-
-
-
-
 We're excited to announce our partnership and integration with Truffle Security, bringing TruffleHog's powerful secret scanning features to our platform as part of [our ongoing commitment to security](https://huggingface.co/blog/2024-security-features).
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/trufflesecurity-partnership/truffle_security_landing_page.png)
 
 TruffleHog is an open-source tool that detects and verifies secret leaks in code. With a wide range of detectors for popular SaaS and cloud providers, it scans files and repositories for sensitive information like credentials, tokens, and encryption keys.
 
@@ -44,6 +36,8 @@ Verified secrets are the ones that have been confirmed to work for authenticatio
 It will always be valuable to run trufflehog on your repositories yourself, even when we do it for you. For instance, you could have rotated the secrets that were leaked and want to make sure they come up as “unverified”, or you’d like to manually check if unverified secrets still pose a threat.
 
 We will eventually migrate to the `trufflehog huggingface` command, the native Hugging Face scanner, once support for LFS lands.
+
+![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/token-leak-email-example.png)
 
 ## TruffleHog Native Hugging Face Scanner
 
@@ -106,7 +100,3 @@ Timestamp: 2024-06-17 13:11:50 +0000
 ```
 
 Kudos to the TruffleHog team for offering such a great tool to make our community safe! Stay tuned for more features as we continue to collaborate to make the Hub more secure for everyone.
-
-## Models mentioned in this article 1
-
-### Community

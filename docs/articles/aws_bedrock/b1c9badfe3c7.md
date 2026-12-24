@@ -1,15 +1,15 @@
 ---
 vendor: aws_bedrock
-title: How BQA streamlines education quality reporting using Amazon Bedrock
+title: BQA 如何借助 Amazon Bedrock 简化教育质量报告流程
 original_title: How BQA streamlines education quality reporting using Amazon Bedrock
 url: https://aws.amazon.com/blogs/machine-learning/how-bqa-streamlines-education-quality-reporting-using-amazon-bedrock
 date: 2025-01-13
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 57fa7e62a308
+body_sha: e119fab1e687
 ---
 
 # BQA 如何借助 Amazon Bedrock 简化教育质量报告流程
@@ -52,14 +52,14 @@ Amazon Bedrock 是一项全托管服务，通过统一的 API 提供来自领先
 
 该解决方案包括以下步骤：
 
-- 相关文档被上传并存储在 [Amazon Simple Storage Service](https://aws.amazon.com/pm/serv-s3/?gclid=Cj0KCQjwwuG1BhCnARIsAFWBUC3J-Yduiyiq9oLppu44jUYJ1XG0W8lLG6z69mWHML3hlur_Zdo9LO0aAgyuEALw_wcB&trk=518a7bef-5b4f-4462-ad55-80e5c177f12b&sc_channel=ps&ef_id=Cj0KCQjwwuG1BhCnARIsAFWBUC3J-Yduiyiq9oLppu44jUYJ1XG0W8lLG6z69mWHML3hlur_Zdo9LO0aAgyuEALw_wcB:G:s&s_kwcid=AL!4422!3!645186213484!e!!g!!amazon%20s3!19579892800!143689755565)（Amazon S3）存储桶中。
-- 事件通知会发送到 [Amazon Simple Queue Service](https://aws.amazon.com/sqs/)（Amazon SQS）队列，以便为每个文件排队等待后续处理。Amazon SQS 充当缓冲区，让各组件能够以可靠的方式发送和接收消息而无需直接耦合，从而提升系统的可扩展性与容错能力。
-- 文本提取 [AWS Lambda](https://aws.amazon.com/lambda/) 函数由 SQS 队列调用，处理队列中的每个文件，并使用 [Amazon Textract](https://aws.amazon.com/textract/) 从文档中提取文本。
-- 提取出的文本数据被放入另一个 SQS 队列，等待下一个处理步骤。
-- 文本摘要 Lambda 函数由这个包含提取文本的新队列调用。该函数向 SageMaker JumpStart 发送请求，那里部署了一个 Meta Llama 文本生成模型，根据所提供的 prompt 对内容进行摘要。
-- 同时，InvokeSageMaker Lambda 函数被调用来执行比对与评估。它把提取出的文本与模型训练所依据的 BQA 标准进行比对，评估文本的合规性、质量和其他相关指标。
-- 摘要数据和评估结果存储在 [Amazon DynamoDB](https://aws.amazon.com/dynamodb/) 表中
-- 收到请求时，InvokeBedrock Lambda 函数调用 Amazon Bedrock 生成式 AI 摘要和评论。该函数会构造一个详细的 prompt，用于引导 [Amazon Titan Express 模型](https://aws.amazon.com/bedrock/amazon-models/titan/) 评估该大学提交的材料。
+1. 相关文档被上传并存储在 [Amazon Simple Storage Service](https://aws.amazon.com/pm/serv-s3/?gclid=Cj0KCQjwwuG1BhCnARIsAFWBUC3J-Yduiyiq9oLppu44jUYJ1XG0W8lLG6z69mWHML3hlur_Zdo9LO0aAgyuEALw_wcB&trk=518a7bef-5b4f-4462-ad55-80e5c177f12b&sc_channel=ps&ef_id=Cj0KCQjwwuG1BhCnARIsAFWBUC3J-Yduiyiq9oLppu44jUYJ1XG0W8lLG6z69mWHML3hlur_Zdo9LO0aAgyuEALw_wcB:G:s&s_kwcid=AL!4422!3!645186213484!e!!g!!amazon%20s3!19579892800!143689755565)（Amazon S3）存储桶中。
+2. 事件通知会发送到 [Amazon Simple Queue Service](https://aws.amazon.com/sqs/)（Amazon SQS）队列，以便为每个文件排队等待后续处理。Amazon SQS 充当缓冲区，让各组件能够以可靠的方式发送和接收消息而无需直接耦合，从而提升系统的可扩展性与容错能力。
+3. 文本提取 [AWS Lambda](https://aws.amazon.com/lambda/) 函数由 SQS 队列调用，处理队列中的每个文件，并使用 [Amazon Textract](https://aws.amazon.com/textract/) 从文档中提取文本。
+4. 提取出的文本数据被放入另一个 SQS 队列，等待下一个处理步骤。
+5. 文本摘要 Lambda 函数由这个包含提取文本的新队列调用。该函数向 SageMaker JumpStart 发送请求，那里部署了一个 Meta Llama 文本生成模型，根据所提供的 prompt 对内容进行摘要。
+6. 同时，InvokeSageMaker Lambda 函数被调用来执行比对与评估。它把提取出的文本与模型训练所依据的 BQA 标准进行比对，评估文本的合规性、质量和其他相关指标。
+7. 摘要数据和评估结果存储在 [Amazon DynamoDB](https://aws.amazon.com/dynamodb/) 表中
+8. 收到请求时，InvokeBedrock Lambda 函数调用 Amazon Bedrock 生成式 AI 摘要和评论。该函数会构造一个详细的 prompt，用于引导 [Amazon Titan Express 模型](https://aws.amazon.com/bedrock/amazon-models/titan/) 评估该大学提交的材料。
 
 ## 使用 Amazon Bedrock 进行 prompt 工程
 
@@ -67,7 +67,10 @@ Amazon Bedrock 是一项全托管服务，通过统一的 API 提供来自领先
 
 - **证据提交** —— 在相关指标下呈现机构提交的证据，为模型提供评估所需的上下文
 - **评估标准** —— 概述评估证据时应依据的具体标准
-- **评估指令** —— 按以下方式指示模型：  如果证据与该指标无关，则标明 N/A 根据标准评估该大学的自我评估 为每条评论给出 1–5 分，并直接引用内容中的证据
+- **评估指令** —— 按以下方式指示模型：
+    - 如果证据与该指标无关，则标明 N/A
+    - 根据标准评估该大学的自我评估
+    - 为每条评论给出 1–5 分，并直接引用内容中的证据
 - **响应格式** —— 指定响应为要点形式，聚焦相关分析与证据，字数限制为 100 词
 
 要使用这个 prompt 模板，你可以在项目中创建一个自定义 Lambda 函数。该函数应负责获取所需数据，例如指标名称、大学提交的证据以及评分标准。在函数内部包含该 prompt 模板，并用获取到的数据动态填充占位符 `(${indicatorName}, ${JSON.stringify(allContent)}` 和 `${JSON.stringify(c.comment)})`。
@@ -81,12 +84,12 @@ for (const c of comments) {
         const prompt = `
         Below is the evidence submitted by the university under the indicator "${indicatorName}":
         ${JSON.stringify(allContent)}
-    
+
          Analyze and Evaluate the university's eviedence based on the provided rubric criteria:
         ${JSON.stringify(c.comment)}
 
         - If the evidence does not relate to the indicator, indicate that it is not applicable (N/A) without any additional commentary.
-        
+
        Choose one from the below compliance score based on evidence submitted:
        1. Non-compliant: The comment does not meet the criteria or standards.
         2.Compliant with recommendation: The comment meets the criteria but includes a suggestion or recommendation for improvement.

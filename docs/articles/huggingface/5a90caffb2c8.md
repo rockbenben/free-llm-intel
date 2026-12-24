@@ -5,27 +5,28 @@ original_title: ToyBlocks: A controlled world for robot learning and evaluation
 url: https://huggingface.co/blog/allenai/toyblocks
 date: 2026-11-06
 lang: zh
-captured: 2026-11-07
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: b70ecf7dfaf6
+body_sha: 76d1f784fdc8
 ---
 
-# ToyBlocks：用于机器人学习与评估的受控世界
+📄 [技术报告](https://allenai.org/papers/toyblocks) | 💻 [代码](https://allenai.github.io/ToyBlocks/) | 📊 [数据](https://huggingface.co/datasets/allenai/toyblocks-v2-1M-data) | 🤖 [模型](https://huggingface.co/collections/allenai/toyblocks) | 📖 [文档](https://allenai.github.io/ToyBlocks/docs/user_guide/index.html)
 
-Enterprise  Article
+**2026 年 12 月 16 日更新：** 详细技术报告、Isaac 6、强化学习技能、100 万条轨迹与重新训练的模型。
 
-发布于 2026 年 11 月 6 日
+我们今天发布 ToyBlocks v2。此次更新包括关于框架及实验发现的详细报告、强化学习技能集成、升级至 Isaac 6、新训练数据集，以及重新训练的 Molmo 与 ManiFlow 模型。
 
+ToyBlocks 现兼容 Isaac 6.1 和 IsaacLab 3。
 
+发布的数据生成器现在可以把运动规划技能与通过强化学习训练的技能组合，如旋转、翻转、对齐积木。
 
+新数据集包括 RL 技能演示、其他任务，以及速度更快的自由空间运动。
 
+[技术报告](https://allenai.org/papers/toyblocks)详细介绍框架、数据集和实验。可以从 [ToyBlocks 项目页](https://allenai.github.io/ToyBlocks/)探索代码、数据集和模型。公开数据集的元数据标注许可为 ODC-BY。
 
-
-
-
-💻 [代码](https://github.com/allenai/ToyBlocks) | 📊 [数据](https://huggingface.co/datasets/allenai/toyblocks-data) | 🤖 [模型](https://huggingface.co/collections/allenai/toyblocks) | 📖 [文档](https://allenai.github.io/ToyBlocks/docs/user_guide/index.html)
+*下文为 2026 年 11 月 6 日原发正文，其后续发布计划应结合上述更新理解。*
 
 [![ToyBlocks 等轴测机器人插图](https://www.datocms-assets.com/64837/1793826687-david-thumbnail-download-1.jpg)](https://www.datocms-assets.com/64837/1793826687-david-thumbnail-download-1.jpg)
 
@@ -34,6 +35,8 @@ Enterprise  Article
 为了研究复杂系统，科学家通常从培养皿或玻璃饲养箱这类小巧、受控的环境入手，在其中改变条件并观察效果。机器人学同样需要能够支持此类探索的环境——研究人员应当能够调整训练数据或模型设计、重复测试，并精准追溯失败的原因。
 
 今天，我们推出了一个用于构建此类环境的框架，我们称之为 FoundationWorlds。每个 FoundationWorld 都将一个旨在特定环境中研究机器人学的受控仿真世界，与用于自动生成任务和训练演示的工具，以及用于长期度量机器人行为的指标体系结合在一起。它们共同构成了一个研究平台，可用于探究诸多关键问题，例如模型如何随着训练数据的增加而提升，以及如何最有效地将高层推理与精准的物理控制结合起来。
+
+[观看原始演示](https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/I5wKPS4omZ9Flg3BUDUAw.mp4)
 
 我们的首个基础世界是 [ToyBlocks](https://github.com/allenai/ToyBlocks)：一个围绕机械臂与桌面积木构建的开放仿真框架。场景设置有意保持极简，但机器人在推动、翻转和堆叠积木时，仍然必须对积木之间的相互作用以及如何排列它们进行推理。
 
@@ -49,7 +52,7 @@ ToyBlocks 能够自动生成演示数据（即机器人在仿真中完成任务�
 
 开放式领域需要对极其多样的物体和交互建模，从而难以同时满足所有这些要求。相比之下，ToyBlocks 专注的聚焦范围使其能够全面满足上述标准。
 
-在 ToyBlocks 较小的场景中，研究人员可以系统研究机器人如何学会执行任何合理任务，同时确信仿真中的机械臂和积木的行为与其物理实体高度一致。
+在 ToyBlocks 较小的场景中，研究人员可以系统研究机器人如何学会执行任何合理任务，同时检验仿真机械臂和积木行为与物理实体的相似程度。
 
 [![Physical robot gripper above wooden blocks in the ToyBlocks setup](https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/ov2i4rZoAkJw4z9FBaGfm.jpeg)](https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/ov2i4rZoAkJw4z9FBaGfm.jpeg)
 
@@ -65,13 +68,19 @@ ToyBlocks 利用强化学习（RL）和用于计算机器人运动路径的运�
 
 为了生成演示数据，任务与运动规划器（Task-And-Motion Planner, TAMP）自动选择并编排解决任务所需的各项技能，并规划技能之间的机器人动作。在仿真中运行每个规划，便可生成包含记录演示以及描述机器人所执行任务或技能标签的数据集。ToyBlocks 通过在单个图形处理器（GPU）上并行生成并执行数百个此类规划来扩展数据生成规模，性能可达实时速度的 24 倍。
 
+[观看原始演示](https://www.datocms-assets.com/64837/1793909477-vecgen_pipeline_animation_ai2_v21-1.mp4)
+
 依据传感器观测执行动作引入了感知难题：模型必须估计积木的位姿（pose，即其位置和朝向），而在仿真中这一数据原本可以直接提供。为了反映真实世界的环境条件，ToyBlocks 训练直接将原始传感器观测映射到动作的模型。
+
+[观看原始演示](https://www.datocms-assets.com/64837/1793909477-rf_flips2_rot1_unstack2_78s_nocaption_v2.mp4)
 
 *在 ToyBlocks 中训练的 Molmo 2（高层模型）和 ManiFlow（底层模型）的执行过程。Molmo 2 选择旋转和翻转等技能，通过指向界面标明相关积木，而 ManiFlow 控制仿真臂执行所指挥的技能。*
 
 ToyBlocks 可控的数据生成器让用户可以构建着重强调特定技能或填补现有数据集空白的训练混合数据。研究人员可以研究模型需要多少数据，以及哪些经验有助于其泛化到未见任务。例如，他们可以测试增加旋转和拾取放置演示是否能改善翻转能力，或者调节定义工作空间区域内外样本的平衡，进而在未参与训练的任务上评估这些选择。重要的是，对训练后模型的评估不仅能生成成功率指标，还能提供执行速度、施加在物体上的力量，以及通过规划模块所用相同规范度量的任务进度等丰富信息。
 
 网页界面允许用户连接 Claude 或其他前沿模型，并使用自然语言向机器人下达指令或尝试任务，为用户提供了一种无需机器人学专业知识即可探索模型如何规划与行动的途径。
+
+[观看原始演示](https://www.datocms-assets.com/64837/1793812861-toyblocks-ui-arm-4x-camera-10s.mp4)
 
 ## 基于 ToyBlocks 的研究工作
 
@@ -84,6 +93,8 @@ ToyBlocks 可控的数据生成器让用户可以构建着重强调特定技能�
 VLA 的前提是，通过在大规模数据集上进行预训练，它们能够迅速泛化到不同的场景或特定工作空间。然而，关于这些动作模型泛化效果的证据仍然存在分歧。一些研究报告称，这些动作模型对输入的变化（如不同的物体布局和光照条件）非常脆弱；而另一些研究则表明 VLA 具有良好的泛化能力。我们认为，这些研究往往依赖于在空间变化灵活性上非常有限的真实世界数据集。ToyBlocks 使我们能够在一个简单、易复现且具有显著任务空间多样性的环境中，测试动作模型的泛化效果。
 
 我们设计的泛化测试改变了完成指令所需的技能序列、积木上的字母或颜色，以及场景中的积木数量。一项堆叠研究可以在训练中排除四层积木的堆叠，然后测试模型能否组合熟悉的动作用于构建它们。工作空间研究将训练区域内新位置的表现与超出其边界（模型必须进行外推预测）的表现区分开来。我们在下方展示了该研究的设计与发现。
+
+[观看原始演示](https://www.datocms-assets.com/64837/1793855626-generalization_concept.mp4)
 
 *我们考虑了四项任务：Stack（堆叠）、Unstack（拆解）、Flip（翻转）与 Rotate（旋转）。针对这些任务，我们研究了内插（训练范围内的全新配置）与外推（超出该范围的配置）。例如，我们在物体仅生成在左侧区域（绿色）的场景中进行训练，并在右侧区域（橙色）中测试泛化能力；或者使用 2 块和 5 块积木高度进行训练，并在 3 块和 4 块高度上测试。*
 
@@ -104,6 +115,8 @@ VLA 的前提是，通过在大规模数据集上进行预训练，它们能够�
 ### 高层推理：Agent 系统
 
 我们针对 agent 系统的实验测试了前沿模型如何通过工具调用进行规划与行动。我们使用 Claude Opus 5.5 研究了三种设置。在“搜索与拼写”（search-and-spell）设置中，我们通过 [Model Context Protocol (MCP)](https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro)（一种用于将 AI 应用连接到工具的标准协议）公开 ToyBlocks 技能。agent 通过相机图像观察场景，通过指向特定像素来调用拾取、翻转或旋转等技能，并自主决定何时搜索、何时搭建，或者何时宣布任务已完成或无法完成。相同的 MCP 工具既可以执行生成 ToyBlocks 演示数据的脚本化技能（基于运动规划的拾取和放置，以及基于强化学习的旋转和翻转），也可以执行学习得到的 ManiFlow 技能。ToyBlocks 包含了支撑这些实验的底层框架，该框架同样为前文提到的自然语言网页界面提供支持。
+
+[观看原始演示](https://www.datocms-assets.com/64837/1793855626-edited-short.mp4)
 
 *前沿模型（Claude Fable 5.1）在 ToyBlocks 世界中控制机器人搜索积木并将其堆叠成拼出“Ai2”的塔。在此过程中，agent 思考道：“我需要搞清楚拾取放置是否会自动调正朝向，还是需要我手动纠正……我还剩下 63 次调用机会，足够进行一次受控测试”(0:06)。随后 agent 提出假设：“……也许夹爪的偏航角（yaw）呈径向——即从机器人底座指向积木方向”(0:15)，并最终证实了这一假设(0:26)，随后搭建了三块积木的塔，但其中的‘A’摆成了横向(1:11)。令人惊讶的是，当前的前沿模型尽管具备出色的规划、空间推理和搜索能力，却经常出现类似的感知错误（见下图）。*
 
@@ -137,11 +150,13 @@ Sim-to-real（仿真向实物迁移）评估在执行积木操作任务的物理
 
 我们测试了完全在 ToyBlocks 仿真数据集上训练的模型能否在零样本（zero-shot）下直接部署到真实世界，而无需在真实世界样本上进行训练。我们分别对 ManiFlow 及其各个底层技能（拾取、放置、翻转和旋转）进行了评估。我们测试了分层系统（Molmo 2 + ManiFlow）能否完成需要这些动作序列的长时程三积木拼写任务。真实世界实验在 30 种场景配置下使用配备 Robotiq 夹爪的 Franka FR3 机械臂。每个场景包含 4–10 块在训练中见过的积木。仅当相关积木被移动到目标位姿且无碰撞时，该回合才被视为成功。如果在回合中操作人员因不安全动作介入停止机器人，则记为失败。
 
-ManiFlow 的原子技能成功率在仿真和真实世界中非常接近（分别为 80.0% 和 81.1%）。分层 Molmo 2 + ManiFlow 系统在 55.5% 的仿真回合 (111/200) 和 50.0% 的真实世界回合 (15/30) 中取得了成功；需要进一步的试验来建立跨任务的统计置信度。
+ManiFlow 的原子技能成功率在仿真和真实世界中非常接近（分别为 80.0% 和 81.1%）。分层 Molmo 2 + ManiFlow 系统在 55.5% 的仿真回合 (111/200) 和 50.0% 的真实世界回合 (15/30) 中取得了成功；需要进一步的试验来建立跨任务的统计置信度。这些零样本结果仅针对指定积木任务，不证明通用机器人安全性或无人监督的真实世界操作能力。
 
 [![Simulation and real-world success rates](https://www.datocms-assets.com/64837/1793919269-toyblocks-visual-12a-30-trials.png)](https://www.datocms-assets.com/64837/1793919269-toyblocks-visual-12a-30-trials.png)
 
 *ManiFlow 底层模型和分层 Molmo 2–ManiFlow 系统在仿真与真实世界中的成功率。对于 ManiFlow，总数代表单个技能执行次数（拾取、放置、翻转和旋转），而对于 Molmo 2–ManiFlow，它代表积木拼写任务回合数。Molmo 2–ManiFlow 评估使用仿真评估中定义的最简单场景配置，其中积木字符可见且正立。*
+
+[观看原始演示](https://www.datocms-assets.com/64837/1793922103-real_vs_sim.mp4)
 
 *使用相同的高层规划器并排展示的真实世界与仿真积木堆叠执行对比。粉色圆环标出了规划器针对每项技能的目标点。各场景使用了不同的积木标签，且仿真的回放经过重新定时，以将抓取和释放动作与真实机器人对齐。*
 
@@ -161,40 +176,12 @@ ToyBlocks 将数据生成、训练与评估整合在一个统一的受控环境�
 
 ToyBlocks 的其他拓展方向包括配备力和触觉传感器的双臂操作与灵巧手，用于研究涉及频繁物理接触的运动和任务。我们还在探索与非结构化积木堆的交互，将其作为收集数据和研究新行为及任务如何通过交互涌现的一种手段。
 
+[观看原始演示](https://www.datocms-assets.com/64837/1793855626-block_pile_isolate_stack.mp4)
+
 *未来方向：基于强化学习的积木堆操作。*
+
+[观看原始演示](https://www.datocms-assets.com/64837/1793855626-img_5063-mov.mov)
 
 *未来方向：双臂积木操作。*
 
 通过 ToyBlocks，我们希望推动机器人学习科学向前发展，迈向机器人能够可靠地将所学知识应用到陌生任务和环境的未来。我们鼓励研究界探索 ToyBlocks 用于自己的科学研究，甚至以此为基础构建属于自己的 FoundationWorlds。
-
-
-
-
-
-
-
-
-
-
-
-
-
-### 社区讨论
-
-![](https://huggingface.co/avatars/26fa040c7f334785b26ae42de24ab4dc.svg)
-
-Entmarch
-
-约 10 小时前
-
-我很喜欢这个概念，我很想看看实际应用，我们如何将 AI 整合到 PLC 和 OBD 系统中，改造现有应用以获得利基收益
-
-![](https://huggingface.co/avatars/ab7fc92bae0354165d3f9890ac7f5b0b.svg)
-
-wookute221
-
-约 7 小时前
-
-selona 我很喜欢这个概念，我很想看看实际应用，我们如何将 AI 整合到 PLC 和 OBD 系统中，改造现有应用以获得利基收益
-
-通过拖拽到文本输入框、粘贴或点击此处上传图像、音频和视频。

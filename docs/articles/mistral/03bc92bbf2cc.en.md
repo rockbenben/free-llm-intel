@@ -5,33 +5,23 @@ original_title: Workflows for work that runs the business
 url: https://mistral.ai/news/workflows
 date: 2026-04-27
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: efe1f46f1f40
+body_sha: d507964dd2be
 ---
 
-Product
-
-# Workflows for work that runs the business
-
-April 27, 2026
-
-By Mistral AI
-
-
-6 min read
-
-
-
-
 Today, we're releasing Workflows in public preview. Workflows is the orchestration layer for enterprise AI. It brings the durability, observability, and fault tolerance required to move AI-powered processes from proof of concept to production reliably. Organizations like **ASML, ABANCA, CMA-CGM, France Travail, La Banque Postale, Moeve**, and many more are already running Workflows to automate critical processes.
+
+![](https://mistral.ai/_astro/logo-workflows_Z1yHMaV.webp?dpl=6b2c022f2c22af6148159712)
 
 Enterprise teams today have access to capable models. What they lack is a way to run them reliably in production. We see this across every industry we work with. The failure modes are consistent: pipelines that run in a notebook but fail silently in production with no trace, long-running processes that can't survive a network timeout, multi-step operations that need human approval mid-execution but have no mechanism to pause and resume, and systems that offer no way to verify they're still doing what they're supposed to after deployment.
 
 Building all of the capabilities to address these challenges is months of complex work for enterprises: the orchestration layer has to be stitched together from scratch, and the components it connects, inference, agents, connectors, observability, each come from different tools with their own interfaces and formats.
 
 Workflows is part of Studio, so the orchestration layer and the components it orchestrates are built to work together. Once a business process is identified, developers write the workflow in Python. Every workflow can then be published to Le Chat so anyone in the organisation can trigger it. Every step is tracked and auditable in Studio. By bringing all of this together, Workflows lets your organisation go from identifying a use case to running it in production in days.
+
+[Watch the original video on YouTube](https://www.youtube.com/watch?v=9tXQBnpvVsU)
 
 ## Workflows deployed in the real world
 
@@ -81,8 +71,10 @@ The Mistral SDK handles retry policies, tracing, timeouts, rate limiting, and hu
 
 ## Get started
 
+[Watch the original video on YouTube](https://www.youtube.com/watch?v=7TnJJ0D__kk)
+
 The Python SDK is how developers write and run workflows. v3.0 is now publicly available and installable with a single command:
 
-```
+```python
 uv add mistralai-workflows
 ```

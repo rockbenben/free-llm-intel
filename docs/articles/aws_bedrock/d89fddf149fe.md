@@ -5,14 +5,12 @@ original_title: Modernizing mainframe Assembler to Java using Amazon Bedrock and
 url: https://aws.amazon.com/blogs/machine-learning/modernizing-mainframe-assembler-to-java-using-amazon-bedrock-and-aws-transform
 date: 2026-11-16
 lang: zh
-captured: 2026-11-17
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: ae6c8d6a8081
+body_sha: 73900b40ee58
 ---
-
-## [人工智能](https://aws.amazon.com/blogs/machine-learning/)
 
 # 使用 Amazon Bedrock 和 AWS Transform 将大型机 Assembler 现代化为 Java
 
@@ -42,7 +40,7 @@ body_sha: ae6c8d6a8081
 
 你当前的架构是一个传统的大型机环境：Assembler 程序执行批处理流程，与 COBOL 相连，访问数据库并处理文件。其核心是，JCL（Job Control Language，作业控制语言）作业按计划的时间间隔触发 Assembler 程序执行。这些程序从 VSAM（Virtual Storage Access Method，虚拟存储访问方法）和顺序文件中读取输入，并针对 IBM Db2 for z/OS 执行操作。你的业务逻辑通过低层的寄存器操作（直接操作 CPU 寄存器）和内存管理来执行。输出被写回文件或数据库表，作业完成状态则通过 JCL 返回码上报。这一切都运行在 IBM z/OS 大型机基础设施上。
 
-![JCL 触发的 Assembler 批处理程序访问 VSAM 文件和 IBM Db2 for z/OS 的大型机架构](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/10/ML-20283-1-1.png)
+[![JCL 触发的 Assembler 批处理程序访问 VSAM 文件和 IBM Db2 for z/OS 的大型机架构](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/10/ML-20283-1-1.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/10/ML-20283-1-1.png)
 
 图 1：大型机 Assembler 架构
 
@@ -59,7 +57,7 @@ body_sha: ae6c8d6a8081
 - 在关键阶段引入人在环（human-in-the-loop）的验证。
 - 自动化代码转换，并配合功能等价性测试。
 
-![通过五个阶段把 Assembler 转成 Java 的端到端 AWS 工作流，从业务规则提取一直到 COBOL 到 Java](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/10/ML-20283-2-1.png)
+[![通过五个阶段把 Assembler 转成 Java 的端到端 AWS 工作流，从业务规则提取一直到 COBOL 到 Java](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/10/ML-20283-2-1.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/10/ML-20283-2-1.png)
 
 图 2：AWS 上端到端的 Assembler 到 Java 转换架构，展示五个主要阶段：业务规则提取、规格驱动的数据流、Assembler 到 COBOL 转换、验证，以及 COBOL 到 Java 转换
 
@@ -371,3 +369,7 @@ Generate complete validation and analysis report now.
 欢迎分享你的现代化历程，并在评论中留下你的想法。
 
 ## 关于作者
+
+- Abhishek Ashish
+- Manish Roy
+- Sravanthi Bikkina

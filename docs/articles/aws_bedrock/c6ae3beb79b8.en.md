@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Improving HCLS AI reasoning with open-source agent skills
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/improving-hcls-ai-reasoning-with-open-source-agent-skills
 date: 2026-09-16
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 1c5d6bdeef9e
+body_sha: fedcd4117a4e
 ---
 
 # Improving HCLS AI reasoning with open-source agent skills
@@ -80,7 +80,7 @@ Loading all 38 skills into a single agent context consumes ~80K tokens. This is 
 
 Kiro CLI’s multi-agent architecture solves both problems. A lightweight coordinator agent (no skills loaded) routes queries to eight domain specialists, each loading only its relevant skills (approximately 15K tokens per specialist). The coordinator handles intent classification while the specialists handle domain reasoning. The specialization can be defined as described in the following table.
 
-![Table of the eight domain specialist agents in the Kiro CLI multi-agent architecture and the skills assigned to each](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/11/ML-21213-2.png)
+[![Table of the eight domain specialist agents in the Kiro CLI multi-agent architecture and the skills assigned to each](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/11/ML-21213-2.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/09/11/ML-21213-2.png)
 
 Table of the eight domain specialist agents in the Kiro CLI multi-agent architecture and the skills assigned to each
 
@@ -131,10 +131,10 @@ A team at a biotech company investigating drug repurposing for idiopathic pulmon
 
 Before adding skills, the agent provides a general literature review listing known TGFBR1 inhibitors without structured ranking criteria, evidence hierarchy, or translatability assessment framework. After equipping the agent with skills, the agent triggers [drug-repurposing](https://github.com/aws-samples/sample-hcls-agent-skills/blob/main/skills/drug-repurposing/SKILL.md), and [translational-research](https://github.com/aws-samples/sample-hcls-agent-skills/blob/main/skills/translational-research/SKILL.md) skill and does the following:
 
-- The agent applies the DGIdb query framework, prioritizing interaction types (inhibitor > modulator > binder) and source databases (ChEMBL, DrugBank) over lower-confidence sources.
-- It ranks candidates using a structured evidence hierarchy where direct target engagement outweighs pathway-level evidence, which in turn outweighs phenotypic association, with existing indication relevance applied as a modifier.
-- It assesses mechanism-of-action overlap by mapping TGFBR1 inhibition to the key IPF pathological processes: fibroblast-to-myofibroblast transition, epithelial-mesenchymal transition, and extracellular matrix deposition.
-- It evaluates clinical translatability using T0→T1 criteria, examining existing safety data from the original indication, therapeutic window compatibility, and concordance between available preclinical fibrosis models and human disease.
+1. The agent applies the DGIdb query framework, prioritizing interaction types (inhibitor > modulator > binder) and source databases (ChEMBL, DrugBank) over lower-confidence sources.
+2. It ranks candidates using a structured evidence hierarchy where direct target engagement outweighs pathway-level evidence, which in turn outweighs phenotypic association, with existing indication relevance applied as a modifier.
+3. It assesses mechanism-of-action overlap by mapping TGFBR1 inhibition to the key IPF pathological processes: fibroblast-to-myofibroblast transition, epithelial-mesenchymal transition, and extracellular matrix deposition.
+4. It evaluates clinical translatability using T0→T1 criteria, examining existing safety data from the original indication, therapeutic window compatibility, and concordance between available preclinical fibrosis models and human disease.
 
 The skill chain transforms a surface-level response into a structured regulatory-aware evaluation with quantified evidence rankings.
 
@@ -144,10 +144,10 @@ A Medicare Advantage plan with 12,000 members needs to calculate Risk Adjustment
 
 Before adding skills, the agent produces a plausible but incomplete pipeline, often missing hierarchy resolution entirely, using outdated V24 coefficients, or applying hierarchies after summing (which inflates scores). After equipping the agent with skills, the agent triggers [risk-adjustment](https://github.com/aws-samples/sample-hcls-agent-skills/blob/main/skills/risk-adjustment/SKILL.md), and [claims-billing-rules](https://github.com/aws-samples/sample-hcls-agent-skills/blob/main/skills/claims-billing-rules/SKILL.md) skill and does the following:
 
-- The agent generates correct SQL that joins diagnosis codes to the `ICD-10-to-HCC` crosswalk table with deduplication within the measurement year, making sure each HCC is counted only once per member.
-- It implements V28 hierarchy resolution correctly, where HCC 18 (Diabetes with Chronic Complications) supersedes HCC 19 (Diabetes without Complications) and HCC 326 (CKD Stage 5) supersedes HCC 327 (CKD Stage 4), helping prevent double-counting at multiple specificity levels.
-- It applies the correct demographic segmentation by categorizing members into community, institutional, or dual-eligible populations with age/sex adjustments before summing HCC coefficients.
-- It proactively explains that skipping hierarchy resolution double-counts conditions at multiple specificity levels, systematically inflating RAF scores and creating audit liability under CMS RADV review.
+1. The agent generates correct SQL that joins diagnosis codes to the `ICD-10-to-HCC` crosswalk table with deduplication within the measurement year, making sure each HCC is counted only once per member.
+2. It implements V28 hierarchy resolution correctly, where HCC 18 (Diabetes with Chronic Complications) supersedes HCC 19 (Diabetes without Complications) and HCC 326 (CKD Stage 5) supersedes HCC 327 (CKD Stage 4), helping prevent double-counting at multiple specificity levels.
+3. It applies the correct demographic segmentation by categorizing members into community, institutional, or dual-eligible populations with age/sex adjustments before summing HCC coefficients.
+4. It proactively explains that skipping hierarchy resolution double-counts conditions at multiple specificity levels, systematically inflating RAF scores and creating audit liability under CMS RADV review.
 
 The skill supports producing audit-defensible RAF scores rather than inflated estimates that would trigger CMS RADV audit findings.
 
@@ -157,10 +157,10 @@ A neuroimaging study with 45 healthy adults needs a standard T1w preprocessing p
 
 Before adding skills, the agent suggests a reasonable pipeline but may order bias correction after skull stripping (which biases brain masks), use inappropriate thresholds, or omit failure mode detection strategies. After equipping the agent with skills, the agent triggers [radiology-preprocessing](https://github.com/aws-samples/sample-hcls-agent-skills/blob/main/skills/radiology-preprocessing/SKILL.md), and [imaging-study-design](https://github.com/aws-samples/sample-hcls-agent-skills/blob/main/skills/imaging-study-design/SKILL.md) skill and does the following:
 
-- The agent specifies the correct processing order with justification: reorient to standard space, then bias field correction before skull stripping, then brain extraction with parameters tuned for healthy adults, and finally registration to the MNI152 template.
-- It explains the critical ordering dependency. Intensity inhomogeneity at brain borders causes the skull-stripping algorithm to remove too much or too little tissue if bias correction hasn’t been applied first, particularly in temporal and frontal regions.
-- It provides a complete bash script with error checking at each stage and quality control outputs for visual inspection of intermediate results.
-- It documents failure modes at each step: incorrect orientation metadata, residual signal shading near surface coils, neck tissue inclusion when extraction thresholds are too permissive, and registration failure at ventricular boundaries in older subjects.
+1. The agent specifies the correct processing order with justification: reorient to standard space, then bias field correction before skull stripping, then brain extraction with parameters tuned for healthy adults, and finally registration to the MNI152 template.
+2. It explains the critical ordering dependency. Intensity inhomogeneity at brain borders causes the skull-stripping algorithm to remove too much or too little tissue if bias correction hasn’t been applied first, particularly in temporal and frontal regions.
+3. It provides a complete bash script with error checking at each stage and quality control outputs for visual inspection of intermediate results.
+4. It documents failure modes at each step: incorrect orientation metadata, residual signal shading near surface coils, neck tissue inclusion when extraction thresholds are too permissive, and registration failure at ventricular boundaries in older subjects.
 
 The skill catches the ordering dependency that would introduce systematic bias into the VBM analysis.
 
@@ -264,3 +264,5 @@ To get started:
 - Explore foundation models on [Amazon Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/getting-started.html)
 
 ## About the author
+
+- Michael Hsieh

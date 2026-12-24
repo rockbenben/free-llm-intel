@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: AI meets HR: Transforming talent acquisition with Amazon Bedrock
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/ai-meets-hr-transforming-talent-acquisition-with-amazon-bedrock
 date: 2026-02-12
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 84d9dd5e8012
+body_sha: 509395b2a012
 ---
 
 # AI meets HR: Transforming talent acquisition with Amazon Bedrock
@@ -58,17 +58,34 @@ The architecture brings together the recruitment agents and AWS services into a 
 The solution consists of three main components working together to improve the recruitment process:
 
 - **Job Description Creation and Optimization Agent** – The Job Description Creation and Optimization Agent uses the AI capabilities of Amazon Bedrock to create and refine job postings, connecting directly to an Amazon Bedrock knowledge base that contains example descriptions and best practices for inclusive language.
-- **Candidate Communication Agent **– For candidate communications, the dedicated agent streamlines interactions through an automated system. It uses Lambda functions to manage communication workflows and Amazon SNS for reliable message delivery. The agent maintains direct connections with candidates while making sure communications follow approved templates and procedures.
-- **Interview Prep Agent **– The Interview Prep Agent serves as a comprehensive resource for interviewers, providing guidance on interview formats and questions while helping structure, summarize, and analyze feedback. It maintains access to a detailed knowledge base of interview standards and uses the natural language processing capabilities of Amazon Bedrock to analyze interview feedback patterns and themes, helping maintain consistent evaluation practices across hiring teams.
+- **Candidate Communication Agent** – For candidate communications, the dedicated agent streamlines interactions through an automated system. It uses Lambda functions to manage communication workflows and Amazon SNS for reliable message delivery. The agent maintains direct connections with candidates while making sure communications follow approved templates and procedures.
+- **Interview Prep Agent** – The Interview Prep Agent serves as a comprehensive resource for interviewers, providing guidance on interview formats and questions while helping structure, summarize, and analyze feedback. It maintains access to a detailed knowledge base of interview standards and uses the natural language processing capabilities of Amazon Bedrock to analyze interview feedback patterns and themes, helping maintain consistent evaluation practices across hiring teams.
 
 ## Prerequisites
 
 Before implementing this AI-powered recruitment system, make sure you have the following:
 
-- AWS account and access:  An AWS account with administrator access Access to Amazon Bedrock [foundation models](https://docs.aws.amazon.com/bedrock/latest/userguide/foundation-models-reference.html) (FMs) Permissions to create and manage IAM roles and policies
-- AWS services required:  [Amazon API Gateway](https://aws.amazon.com/api-gateway) Amazon Bedrock with access to FMs Amazon Bedrock Knowledge Bases Amazon CloudWatch [AWS Key Management Service](https://docs.aws.amazon.com/kms/latest/developerguide/overview.html) (AWS KMS) AWS Lambda Amazon SNS [Amazon Simple Storage Service](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html) (Amazon S3) for knowledge base storage Amazon VPC
-- Technical requirements:  Basic knowledge of Python 3.9 or later (for Lambda functions) Network access to configure VPC endpoints
-- Security and compliance:  Understanding of AWS security best practices SSL/TLS certificates for secure communications Compliance approval from your organization’s security team
+- AWS account and access:
+    - An AWS account with administrator access
+    - Access to Amazon Bedrock [foundation models](https://docs.aws.amazon.com/bedrock/latest/userguide/foundation-models-reference.html) (FMs)
+    - Permissions to create and manage IAM roles and policies
+- AWS services required:
+    - [Amazon API Gateway](https://aws.amazon.com/api-gateway)
+    - Amazon Bedrock with access to FMs
+    - Amazon Bedrock Knowledge Bases
+    - Amazon CloudWatch
+    - [AWS Key Management Service](https://docs.aws.amazon.com/kms/latest/developerguide/overview.html) (AWS KMS)
+    - AWS Lambda
+    - Amazon SNS
+    - [Amazon Simple Storage Service](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html) (Amazon S3) for knowledge base storage
+    - Amazon VPC
+- Technical requirements:
+    - Basic knowledge of Python 3.9 or later (for Lambda functions)
+    - Network access to configure VPC endpoints
+- Security and compliance:
+    - Understanding of AWS security best practices
+    - SSL/TLS certificates for secure communications
+    - Compliance approval from your organization’s security team
 
 In the following sections, we examine the key components that make up our AI-powered recruitment system. Each piece plays a crucial role in creating a secure, scalable, and effective solution. We start with the infrastructure definition and work our way through the deployment, knowledge base integration, core AI agents, and testing tools.
 
@@ -937,15 +954,36 @@ During testing, track both qualitative and quantitative results. For example, me
 
 To avoid ongoing charges when you’re done testing or if you want to tear down this solution, follow these steps in order:
 
-- Delete Lambda resources:  Delete all functions created for the agents. Remove associated CloudWatch log groups.
-- Delete API Gateway endpoints:  Delete the API configurations. Remove any custom domain names. Delete all collections. Remove any custom policies. Wait for collections to be fully deleted before continuing to the next steps.
-- Delete SNS topics  Delete all topics created for communications. Remove any subscriptions.
-- Delete VPC resources:  Remove VPC endpoints. Delete security groups. Delete the VPC if it was created specifically for this solution.
-- Clean up IAM resources:  Delete IAM roles created for the solution. Remove any associated policies. Delete service-linked roles if no longer needed.
-- Delete KMS keys:  Schedule key deletion for unused KMS keys (keep keys if they’re used by other applications).
-- Delete CloudWatch resources:  Delete dashboards. Delete alarms. Delete any custom metrics.
-- Clean up S3 buckets:  Empty buckets used for knowledge bases. Delete the buckets.
-- Delete the Amazon Bedrock knowledge base.
+1. Delete Lambda resources:
+    1. Delete all functions created for the agents.
+    2. Remove associated CloudWatch log groups.
+2. Delete API Gateway endpoints:
+    1. Delete the API configurations.
+    2. Remove any custom domain names.
+    3. Delete all collections.
+    4. Remove any custom policies.
+    5. Wait for collections to be fully deleted before continuing to the next steps.
+3. Delete SNS topics
+    1. Delete all topics created for communications.
+    2. Remove any subscriptions.
+4. Delete VPC resources:
+    1. Remove VPC endpoints.
+    2. Delete security groups.
+    3. Delete the VPC if it was created specifically for this solution.
+5. Clean up IAM resources:
+    1. Delete IAM roles created for the solution.
+    2. Remove any associated policies.
+    3. Delete service-linked roles if no longer needed.
+6. Delete KMS keys:
+    1. Schedule key deletion for unused KMS keys (keep keys if they’re used by other applications).
+7. Delete CloudWatch resources:
+    1. Delete dashboards.
+    2. Delete alarms.
+    3. Delete any custom metrics.
+8. Clean up S3 buckets:
+    1. Empty buckets used for knowledge bases.
+    2. Delete the buckets.
+9. Delete the Amazon Bedrock knowledge base.
 
 After cleanup, take these steps to verify all charges are stopped:
 

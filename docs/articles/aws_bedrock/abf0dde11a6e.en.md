@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Build an intelligent financial analysis agent with LangGraph and Strands Agents
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/build-an-intelligent-financial-analysis-agent-with-langgraph-and-strands-agents
 date: 2025-08-13
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 3393d0219788
+body_sha: ebb3a582aa60
 ---
 
 # Build an intelligent financial analysis agent with LangGraph and Strands Agents
@@ -47,9 +47,9 @@ The combination of these frameworks serves distinct but complementary purposes i
 
 One effective design principle when implementing multi-agent systems is breaking down complex problems into simpler tasks. Instead of asking an agent to solve an entire financial problem at one time, consider decomposing it into discrete analytical steps.Consider the following example. When a user wants to analyze the performance of company A compared to company B, the process works as follows:
 
-- The user submits a natural language query: “Compare the quarterly revenue growth of Company A and Company B for the past year and explain what’s driving the differences.”
-- The router node analyzes this query and determines that it requires financial data retrieval followed by comparative analysis. It routes the request to the agent specialized for financial analysis.
-- The specialized agent processes the request and generates a comprehensive response that addresses the user’s query. (The specific tools and reasoning process that the agent uses to generate its response will be covered in the next section.)
+1. The user submits a natural language query: “Compare the quarterly revenue growth of Company A and Company B for the past year and explain what’s driving the differences.”
+2. The router node analyzes this query and determines that it requires financial data retrieval followed by comparative analysis. It routes the request to the agent specialized for financial analysis.
+3. The specialized agent processes the request and generates a comprehensive response that addresses the user’s query. (The specific tools and reasoning process that the agent uses to generate its response will be covered in the next section.)
 
 This workflow is illustrated in the following diagram.
 
@@ -61,9 +61,9 @@ In a multi-agent architecture design, LangGraph provides powerful workflow orche
 
 While LangGraph manages the overall workflow, Strands Agent handles the specialized reasoning and tool usage within each node. When the agent receives the request to compare companies, it first identifies the specific data needed:
 
-- **Initial reasoning** – The agent determines that it needs quarterly revenue figures for both companies, year-over-year growth percentages, and industry benchmarks for context
-- **Data retrieval** – The agent retrieves financial news mentioning both companies and pulls fundamental metrics such as quarterly revenue data and industry averages
-- **Analysis and synthesis** – The agent analyzes growth trends, identifies correlations between news events and performance changes, and synthesizes findings into a comprehensive analysis explaining not only the revenue differences but also potential driving factors
+1. **Initial reasoning** – The agent determines that it needs quarterly revenue figures for both companies, year-over-year growth percentages, and industry benchmarks for context
+2. **Data retrieval** – The agent retrieves financial news mentioning both companies and pulls fundamental metrics such as quarterly revenue data and industry averages
+3. **Analysis and synthesis** – The agent analyzes growth trends, identifies correlations between news events and performance changes, and synthesizes findings into a comprehensive analysis explaining not only the revenue differences but also potential driving factors
 
 This reasoning-tool execution cycle, shown in the following diagram, allows the agent to dynamically gather information and refine its analysis as needed.
 
@@ -71,10 +71,10 @@ This reasoning-tool execution cycle, shown in the following diagram, allows the 
 
 For a different use case, consider a request to “Create a Word document summarizing the financial performance of Amazon for investors”:
 
-- The documentation agent uses a document generation tool to create a Word document with proper formatting
-- The agent structures the content with appropriate sections, such as “Executive Summary,” “Revenue Analysis,” and “Industry Position”
-- Using specialized formatting tools, it creates data tables for quarterly comparisons, bullet points for key insights, and embedded charts visualizing performance trends
-- Finally, it delivers a professionally formatted document ready with download links
+4. The documentation agent uses a document generation tool to create a Word document with proper formatting
+5. The agent structures the content with appropriate sections, such as “Executive Summary,” “Revenue Analysis,” and “Industry Position”
+6. Using specialized formatting tools, it creates data tables for quarterly comparisons, bullet points for key insights, and embedded charts visualizing performance trends
+7. Finally, it delivers a professionally formatted document ready with download links
 
 Strands agents are designed to flexibly iterate through their specialized tasks using the tools provided to them, gathering necessary information for comprehensive responses. It’s crucial to connect these agents with appropriate tools that match the nature of their assigned tasks—whether it’s financial data analysis tools, document generation capabilities, or other specialized functionalities. This alignment between agent capabilities and their toolsets facilitates optimal performance in executing their designated responsibilities.
 
@@ -168,9 +168,15 @@ The following is an example request that asks, “Analyze Amazon financial perfo
 
 The workflow is as follows:
 
-- LangGraph receives the request and routes to the financial_analysis node
-- MCP servers provide the necessary tools:  **Stock server** – `yahoo_stock_quote()` for current prices **Financial server** – `comprehensive_analysis()` for detailed metrics **News server** – `get_market_sentiment()` for recent sentiment data
-- Strands Agents orchestrates the analysis and returns the final answer about the financial performance and market position of Amazon in Q3 2025:  **Stock server** – Current price: $220, P/E: 47.8, market cap: $1.6T **Financial server** – Revenue growth: +11.2% YoY, AWS: +19% YoY, operating margin: 7.8% **News server** – Sentiment: Positive (0.74), key themes: AI investments, logistics efficiency, holiday retail prep
+1. LangGraph receives the request and routes to the financial_analysis node
+2. MCP servers provide the necessary tools:
+    1. **Stock server** – `yahoo_stock_quote()` for current prices
+    2. **Financial server** – `comprehensive_analysis()` for detailed metrics
+    3. **News server** – `get_market_sentiment()` for recent sentiment data
+3. Strands Agents orchestrates the analysis and returns the final answer about the financial performance and market position of Amazon in Q3 2025:
+    1. **Stock server** – Current price: $220, P/E: 47.8, market cap: $1.6T
+    2. **Financial server** – Revenue growth: +11.2% YoY, AWS: +19% YoY, operating margin: 7.8%
+    3. **News server** – Sentiment: Positive (0.74), key themes: AI investments, logistics efficiency, holiday retail prep
 
 The agent returns the following output:
 
@@ -187,7 +193,7 @@ Local deployment enables rapid iteration and testing of your financial analysis 
 
 ### Development environment deployment
 
-- To set up your development environment, clone the repository and install dependencies for both frontend and backend components:
+1. To set up your development environment, clone the repository and install dependencies for both frontend and backend components:
 
 ```
 # Clone the repository
@@ -198,7 +204,7 @@ cd financial-agent
 npm install
 ```
 
-- To set up the Python backend, install the Python dependencies required for the backend services:
+2. To set up the Python backend, install the Python dependencies required for the backend services:
 
 ```
 # Navigate to the backend directory
@@ -211,7 +217,7 @@ pip install -r requirements.txt
 cd ..
 ```
 
-- To launch the application, use the convenient script configured in the project, which launches both the frontend and backend services simultaneously:
+3. To launch the application, use the convenient script configured in the project, which launches both the frontend and backend services simultaneously:
 
 ```
 # Launch both frontend and backend
@@ -222,11 +228,15 @@ This command Starts the Next.js frontend on port 3000 and launches the FastAPI b
 
 You can now access the financial analysis agent in your browser at [http://localhost:3000](http://localhost:3000).
 
-- To make sure your local deployment is functioning correctly,
+4. To make sure your local deployment is functioning correctly,
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/08/07/ML-18622-6-1024x584.png)
 
-- To configure the MCP tool integration, on the MCP console under **Configuration**, choose **Tool**. You can connect or disconnect necessary tools when you want to change MCP settings. This flexibility means you can:  Tailor the agent’s capabilities to specific financial analysis tasks Add specialized data sources for industry segments Control which external APIs the agent can access Create custom tool combinations for different analytical scenarios
+5. To configure the MCP tool integration, on the MCP console under **Configuration**, choose **Tool**. You can connect or disconnect necessary tools when you want to change MCP settings. This flexibility means you can:
+    1. Tailor the agent’s capabilities to specific financial analysis tasks
+    2. Add specialized data sources for industry segments
+    3. Control which external APIs the agent can access
+    4. Create custom tool combinations for different analytical scenarios
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/08/07/ML-18662-7.png)
 
@@ -238,11 +248,11 @@ Local development is sufficient for testing and iteration, but deploying the fin
 
 The production deployment follows a distributed architecture pattern that separates concerns while maintaining efficient communication paths. As shown in the following diagram, the production architecture consists of:
 
-- **Web frontend** – A Next.js application deployed on [AWS Amplify](https://aws.amazon.com/amplify/) that provides the user interface for interacting with the financial agent
-- **Backend application** – A containerized FastAPI service running on [Amazon Elastic Container Service](https://aws.amazon.com/ecs/) (Amazon ECS) that orchestrates the LangGraph workflow and Strands Agents for financial analysis and documentation
-- **MCP server farm** – A collection of specialized microservices that provide financial tools and data connectors
-- **Amazon Bedrock** – The FM service that powers the agents’ reasoning capabilities
-- **[Amazon DynamoDB](https://aws.amazon.com/dynamodb/)** – A persistent storage layer for conversation history and state management
+1. **Web frontend** – A Next.js application deployed on [AWS Amplify](https://aws.amazon.com/amplify/) that provides the user interface for interacting with the financial agent
+2. **Backend application** – A containerized FastAPI service running on [Amazon Elastic Container Service](https://aws.amazon.com/ecs/) (Amazon ECS) that orchestrates the LangGraph workflow and Strands Agents for financial analysis and documentation
+3. **MCP server farm** – A collection of specialized microservices that provide financial tools and data connectors
+4. **Amazon Bedrock** – The FM service that powers the agents’ reasoning capabilities
+5. **[Amazon DynamoDB](https://aws.amazon.com/dynamodb/)** – A persistent storage layer for conversation history and state management
 
 This distributed approach enables scalable performance while preserving the fundamental architectural patterns we’ve discussed throughout this post. The deployment strategy can be adapted to your specific organizational requirements and infrastructure preferences.
 
@@ -250,9 +260,9 @@ This distributed approach enables scalable performance while preserving the fund
 
 In this post, we’ve demonstrated how combining LangGraph, Strands Agents, and MCP creates a powerful architectural pattern for financial analysis applications. This approach directly addresses the key challenges in financial workflows:
 
-- **Decomposition of complex problems** – Breaking financial analysis into manageable components with LangGraph allows for focused, accurate reasoning while maintaining overall context
-- **Reasoning-tool execution cycles** – The separation between reasoning (using Strands Agents) and execution (using MCP) creates a more modular system that mirrors how financial analysts actually work
-- **Flexible tool integration** – The Strands Agents built-in MCP support enables seamless connection to financial tools and document generation capabilities, allowing continuous expansion of functionality without disrupting the core architecture
+1. **Decomposition of complex problems** – Breaking financial analysis into manageable components with LangGraph allows for focused, accurate reasoning while maintaining overall context
+2. **Reasoning-tool execution cycles** – The separation between reasoning (using Strands Agents) and execution (using MCP) creates a more modular system that mirrors how financial analysts actually work
+3. **Flexible tool integration** – The Strands Agents built-in MCP support enables seamless connection to financial tools and document generation capabilities, allowing continuous expansion of functionality without disrupting the core architecture
 
 This architecture serves as a foundation that you can extend and adapt to your specific financial analysis needs. Whether you’re building portfolio analysis tools, equity research assistants, investment advisory solutions, or financial documentation generators, these patterns provide a robust starting point.This post offers building blocks that you can adapt to your specific financial analysis needs. We hope these architectural insights help you navigate similar challenges in your own projects, whether in finance or other complex analytical domains.
 

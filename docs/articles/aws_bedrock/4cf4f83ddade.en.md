@@ -5,12 +5,11 @@ original_title: Scale your existing agent CLI with AWS Batch and Amazon Bedrock
 url: https://aws.amazon.com/blogs/machine-learning/scale-your-existing-agent-cli-with-aws-batch-and-amazon-bedrock
 date: 2026-12-07
 lang: en
-captured: 2026-12-08
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 811767b4e55f
+body_sha: 0b0aa6a1ac3e
 ---
-
 
 # Scale your existing agent CLI with AWS Batch and Amazon Bedrock
 
@@ -41,20 +40,20 @@ The solution wraps your existing agent CLI in a container and runs one instance 
 
 Each work item flows through 10 steps.
 
-- A work item is uploaded to an Amazon Simple Storage Service (Amazon S3) input prefix.
-- A job is submitted to an AWS Batch job queue, individually or as an array job sized to the item count.
-- AWS Batch launches one AWS Fargate task for that item.
-- The task runs in a private subnet with no public IP address.
-- The container image is pulled from Amazon Elastic Container Registry (Amazon ECR).
-- The worker checks an Amazon DynamoDB ledger for a terminal status on this item, exiting early if it finds one and otherwise recording that processing has started.
-- The agent CLI runs non-interactively and invokes a model on Amazon Bedrock, authorized by the task’s IAM role.
-- The result is written to an S3 output prefix.
-- The item’s status, duration, token usage, and cost are written to the ledger.
-- Logs and metrics stream to Amazon CloudWatch.
+1. A work item is uploaded to an Amazon Simple Storage Service (Amazon S3) input prefix.
+2. A job is submitted to an AWS Batch job queue, individually or as an array job sized to the item count.
+3. AWS Batch launches one AWS Fargate task for that item.
+4. The task runs in a private subnet with no public IP address.
+5. The container image is pulled from Amazon Elastic Container Registry (Amazon ECR).
+6. The worker checks an Amazon DynamoDB ledger for a terminal status on this item, exiting early if it finds one and otherwise recording that processing has started.
+7. The agent CLI runs non-interactively and invokes a model on Amazon Bedrock, authorized by the task’s IAM role.
+8. The result is written to an S3 output prefix.
+9. The item’s status, duration, token usage, and cost are written to the ledger.
+10. Logs and metrics stream to Amazon CloudWatch.
 
 Traffic to Amazon S3 and DynamoDB uses gateway VPC endpoints, and traffic to Amazon Bedrock, Amazon ECR, and Amazon CloudWatch Logs uses interface VPC endpoints. Declare only isolated subnets so that no internet gateway is created, and set the NAT gateway count to zero. Encrypt the bucket and the table, and scope the task role to the prefixes and table it needs.
 
-![Architecture diagram showing one work item’s path through ten numbered steps. A client or scheduler uploads the work item to an Amazon S3 input prefix (step 1) and submits a job, or an array job, to an AWS Batch job queue (step 2). AWS Batch launches one AWS Fargate task per work item (step 3). The task runs in a private isolated subnet with no public IP address (step 4), inside a VPC that has no internet gateway and no NAT gateway. The task pulls its container image, holding the agent CLI and its logic, from Amazon ECR (step 5). The task checks an Amazon DynamoDB per-item ledger for a terminal status and then records that processing has started (step 6), and the agent CLI invokes a model on Amazon Bedrock, authorized by the IAM task role with no API keys (step 7). The task writes the result to an Amazon S3 output prefix (step 8), writes status, duration, token usage, and cost to the ledger (step 9), and streams logs and metrics to Amazon CloudWatch (step 10). All traffic leaves the subnet through VPC endpoints: gateway endpoints for Amazon S3 and Amazon DynamoDB, and interface endpoints for Amazon Bedrock Runtime, Amazon ECR API, Amazon ECR DKR, and Amazon CloudWatch Logs.](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/25/ML-21652-1.png)
+[![Architecture diagram showing one work item’s path through ten numbered steps. A client or scheduler uploads the work item to an Amazon S3 input prefix (step 1) and submits a job, or an array job, to an AWS Batch job queue (step 2). AWS Batch launches one AWS Fargate task per work item (step 3). The task runs in a private isolated subnet with no public IP address (step 4), inside a VPC that has no internet gateway and no NAT gateway. The task pulls its container image, holding the agent CLI and its logic, from Amazon ECR (step 5). The task checks an Amazon DynamoDB per-item ledger for a terminal status and then records that processing has started (step 6), and the agent CLI invokes a model on Amazon Bedrock, authorized by the IAM task role with no API keys (step 7). The task writes the result to an Amazon S3 output prefix (step 8), writes status, duration, token usage, and cost to the ledger (step 9), and streams logs and metrics to Amazon CloudWatch (step 10). All traffic leaves the subnet through VPC endpoints: gateway endpoints for Amazon S3 and Amazon DynamoDB, and interface endpoints for Amazon Bedrock Runtime, Amazon ECR API, Amazon ECR DKR, and Amazon CloudWatch Logs.](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/25/ML-21652-1.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/25/ML-21652-1.png)
 
 Figure 1: One AWS Fargate task per work item, with the 10 numbered steps of a single item’s path through the architecture
 
@@ -250,3 +249,5 @@ An agentic workload does not need to be interactive, and scaling one does not ne
 If you are evaluating this pattern, do three things in order. Instrument per-item accounting before you optimize anything, track infrastructure success and output quality as separate metrics, and run a model comparison on your own representative items instead of selecting a tier from a price list. The sample code, including the AWS CDK stack and the worker script, is available in the [aws-samples repository](https://github.com/aws-samples/sample-agentic-batch-processing-bedrock).
 
 ## About the author
+
+- Yugank Purohit

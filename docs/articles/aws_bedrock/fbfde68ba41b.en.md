@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: NewDay builds A Generative AI based Customer service Agent Assist with over 90% accuracy
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/newday-builds-a-generative-ai-based-customer-service-agent-assist-with-over-90-accuracy
 date: 2025-06-24
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: f7f372686f0b
+body_sha: 8e4fdb38ee80
 ---
 
 # NewDay builds A Generative AI based Customer service Agent Assist with over 90% accuracy
@@ -46,18 +46,18 @@ NewAssist is implemented as a [Retrieval Augmented Generation](https://aws.amazo
 
 The high-level architecture is made up of five components:
 
-- **User interface – **A simple AI assistant UI is built using the [Streamlit](https://streamlit.io/) framework. Users can log in, ask questions, give feedback to answers in the form of thumbs up and thumbs down, and optionally provide a comment to explain the reason for the bad feedback. The UI is hosted using Fargate and authentication is implemented through [Amazon Cognito](https://aws.amazon.com/cognito/) with [Microsoft Entra ID](https://www.microsoft.com/en-us/security/business/identity-access/microsoft-entra-id) integration to provide single sign-on (SSO) capabilities to customer service agents.
-- **Knowledge base processing – **This component mostly drove the 40% increase in accuracy. Here, articles are retrieved by using APIs from the third-party knowledge base and chunked with a defined chunking strategy. The chunks are processed to convert to vector embeddings and finally stored in the vector database implemented using OpenSearch Serverless.
-- **Suggestion generation – **Questions on the UI are forwarded to the suggestion generation component, which retrieves the most relevant chunks and passess these chunks to the large language model (LLM) for generating suggestions based on the context. [Anthropic’s Claude 3 Haiku](https://www.anthropic.com/news/claude-3-haiku) was the preferred LLM and was accessed through Amazon Bedrock. Anthropic’s Claude 3 Haiku is still used at the time of writing, even though more performant models have been released. There are two reasons for this: first, it’s the most cost-effective model accessible through Amazon Bedrock that provides satisfying results; second, NewDay has a response time requirement of a maximum of 5 seconds, which Anthropic’s Claude 3 Haiku satisfies. To achieve required accuracy, NewDay experimented with different chunking strategies and retrieval configurations while maintaining cost with Anthropic Claude 3 Haiku.
-- **Observability – **Questions and answers with feedback are logged into [Snowflake](https://www.snowflake.com/en/uk/). A dashboard is created on top of it to show different metrics, such as accuracy. Every week, business experts review the answers with bad feedback, and AI engineers translate them into experiments that, if successful, increase the solution’s performance. Additionally, [Amazon CloudWatch](https://aws.amazon.com/cloudwatch/) logs the requests that the AWS services described in the architecture process.
-- **Offline evaluation **– When a new version of NewAssist is created during the experimentation cycles, it is first evaluated in pre-production against an evaluation dataset. If the version’s accuracy surpasses a specified threshold, then it can be deployed in production.
+- **User interface –** A simple AI assistant UI is built using the [Streamlit](https://streamlit.io/) framework. Users can log in, ask questions, give feedback to answers in the form of thumbs up and thumbs down, and optionally provide a comment to explain the reason for the bad feedback. The UI is hosted using Fargate and authentication is implemented through [Amazon Cognito](https://aws.amazon.com/cognito/) with [Microsoft Entra ID](https://www.microsoft.com/en-us/security/business/identity-access/microsoft-entra-id) integration to provide single sign-on (SSO) capabilities to customer service agents.
+- **Knowledge base processing –** This component mostly drove the 40% increase in accuracy. Here, articles are retrieved by using APIs from the third-party knowledge base and chunked with a defined chunking strategy. The chunks are processed to convert to vector embeddings and finally stored in the vector database implemented using OpenSearch Serverless.
+- **Suggestion generation –** Questions on the UI are forwarded to the suggestion generation component, which retrieves the most relevant chunks and passess these chunks to the large language model (LLM) for generating suggestions based on the context. [Anthropic’s Claude 3 Haiku](https://www.anthropic.com/news/claude-3-haiku) was the preferred LLM and was accessed through Amazon Bedrock. Anthropic’s Claude 3 Haiku is still used at the time of writing, even though more performant models have been released. There are two reasons for this: first, it’s the most cost-effective model accessible through Amazon Bedrock that provides satisfying results; second, NewDay has a response time requirement of a maximum of 5 seconds, which Anthropic’s Claude 3 Haiku satisfies. To achieve required accuracy, NewDay experimented with different chunking strategies and retrieval configurations while maintaining cost with Anthropic Claude 3 Haiku.
+- **Observability –** Questions and answers with feedback are logged into [Snowflake](https://www.snowflake.com/en/uk/). A dashboard is created on top of it to show different metrics, such as accuracy. Every week, business experts review the answers with bad feedback, and AI engineers translate them into experiments that, if successful, increase the solution’s performance. Additionally, [Amazon CloudWatch](https://aws.amazon.com/cloudwatch/) logs the requests that the AWS services described in the architecture process.
+- **Offline evaluation** – When a new version of NewAssist is created during the experimentation cycles, it is first evaluated in pre-production against an evaluation dataset. If the version’s accuracy surpasses a specified threshold, then it can be deployed in production.
 
 ## Understand your data and invest in a robust data processing solution
 
 The one experiment that had the biggest impact on the accuracy of NewAssist, increasing it by 20%, was replacing the general-purpose data parser for knowledge articles with a custom-built version.This new parser was designed specifically to understand the structure and meaning of NewDay’s data, and by using this data, the LLM could generate more accurate outputs.Initially, the workflow that implements the data processing logic consisted of the following steps:
 
-- Manually extract the articles from the data source and save them in PDF.
-- Use [PyPDF](https://pypi.org/project/pypdf/) to parse the articles.
+1. Manually extract the articles from the data source and save them in PDF.
+2. Use [PyPDF](https://pypi.org/project/pypdf/) to parse the articles.
 
 With this approach, the solution was performing at around 60% accuracy. The simple reason was that the logic didn’t take into account the type of data that was being processed, providing below-average results. Things changed when NewDay started studying their data.In NewDay, knowledge articles for agents are created by a team of experts in the contact center area. They create articles using a specific methodology and store them in a third-party content management system. This system in particular allows the creation of articles through widgets. For example, lists, banners, and tables.In addition, the system provides APIs that can be used to retrieve articles. The articles are returned in the form of a JSON object, where each object contains a widget. There is a limited number of widgets available, and each one of them has a specific JSON schema.Given this discovery, the team studied each single widget schema and created a bespoke parsing logic that extracts the relevant content and formats it in a polished way.It took longer than simply parsing with PyPDF, but the results were positive. Just focusing on the data and without touching the AI component, the solution’s accuracy increased from 60% to 73%. This demonstrated that data quality plays a key role in developing an effective generative AI application.
 
@@ -78,9 +78,16 @@ By expanding NewDay’s experimentation to 10 agents, NewDay was able to test ma
 
 NewDay acquired the following insights by deploying a production-ready generative AI application:
 
-- **Embrace a culture of experimentation** **– This includes the following strategies:**  Adopt an agile, iterative approach to rapidly test hypotheses and improve the solution Implement methodologies like the Improvement Kata and Build-Measure-Learn cycles to achieve significant gains in short time frames Start small with a focused proof of concept and gradually scale to validate effectiveness before full deployment
+- **Embrace a culture of experimentation** **– This includes the following strategies:**
+    - Adopt an agile, iterative approach to rapidly test hypotheses and improve the solution
+    - Implement methodologies like the Improvement Kata and Build-Measure-Learn cycles to achieve significant gains in short time frames
+    - Start small with a focused proof of concept and gradually scale to validate effectiveness before full deployment
 - **Focus on data quality** **–** Invest time in understanding and properly processing your data, because this can yield substantial improvements
-- **Understand how your users interact with the product** **– This includes the following steps:**  Conduct real-world testing with actual users to uncover unexpected usage patterns and behaviors Be prepared to adapt your solution based on user insights, such as accommodating internal jargon or abbreviations Look for unforeseen use cases that might emerge during user testing, because these can provide valuable directions for feature development Balance AI capabilities with human expertise, recognizing the importance of oversight and training to facilitate optimal use of the technology.
+- **Understand how your users interact with the product** **– This includes the following steps:**
+    - Conduct real-world testing with actual users to uncover unexpected usage patterns and behaviors
+    - Be prepared to adapt your solution based on user insights, such as accommodating internal jargon or abbreviations
+    - Look for unforeseen use cases that might emerge during user testing, because these can provide valuable directions for feature development
+    - Balance AI capabilities with human expertise, recognizing the importance of oversight and training to facilitate optimal use of the technology.
 
 ## Looking ahead
 

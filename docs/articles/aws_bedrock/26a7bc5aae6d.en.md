@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Amazon Bedrock AgentCore harness is now generally available: Go from idea to production-grade agent in minutes
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/amazon-bedrock-agentcore-harness-is-now-generally-available-go-from-idea-to-production-grade-agent-in-minutes
 date: 2026-06-18
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: b10dbc7acb46
+body_sha: 01d50078510c
 ---
 
 # Amazon Bedrock AgentCore harness is now generally available: Go from idea to production-grade agent in minutes
@@ -41,16 +41,16 @@ A harness is everything an agent needs to run in production, wrapped behind two 
 
 Different tasks need different models. Customers told us they want to plan with one model and execute with another, swap a provider for a price-performance test, or move off a model that just shipped a regression, all without losing the conversation. Pick a default model on `CreateHarness`, then override it on any single `InvokeHarness` call when you need to. The default stays in place for every other invocation. Set the matching field on `model` for the provider you want:
 
-- `bedrock` for any model served on Amazon Bedrock, including Anthropic Claude, Amazon Nova, Meta Llama, DeepSeek, Qwen, Kimi, MiniMax, Cohere, Mistral and as of recently [OpenAI GPT-5.5 and GPT-5.4 on Bedrock](https://aws.amazon.com/blogs/aws/get-started-with-openai-gpt-5-5-gpt-5-4-models-and-codex-on-amazon-bedrock/)
-- `openAi` for direct access to OpenAI’s API (api.openai.com)
-- `gemini` for Google Gemini
-- `liteLlm` for any third-party provider supported by [LiteLLM](https://docs.litellm.ai), including Anthropic direct, Cohere, Mistral, Vertex, Azure OpenAI, and others
+1. `bedrock` for any model served on Amazon Bedrock, including Anthropic Claude, Amazon Nova, Meta Llama, DeepSeek, Qwen, Kimi, MiniMax, Cohere, Mistral and as of recently [OpenAI GPT-5.5 and GPT-5.4 on Bedrock](https://aws.amazon.com/blogs/aws/get-started-with-openai-gpt-5-5-gpt-5-4-models-and-codex-on-amazon-bedrock/)
+2. `openAi` for direct access to OpenAI’s API (api.openai.com)
+3. `gemini` for Google Gemini
+4. `liteLlm` for any third-party provider supported by [LiteLLM](https://docs.litellm.ai), including Anthropic direct, Cohere, Mistral, Vertex, Azure OpenAI, and others
 
 And the part that customers told us mattered most: **switch providers at any point, even mid-session, and keep context.** For example, you can use Claude Opus to plan, switch to GPT-5.5 to write code, switch to Gemini to summarize. The conversation continues. The harness handles the transition seamlessly.
 
 ![](https://d2908q01vomqb2.cloudfront.net/artifacts/DBSBlogs/Invoke+Harness.gif)
 
-If you’re using API keys to access any of the underlying model providers, they’re stored securely in **AgentCore Identity’s token vault**. The agent never sees raw credentials.
+If you’re using API keys to access any of the underlying model providers, they’re stored securely in **AgentCore identity’s token vault**. The agent never sees raw credentials.
 
 ## Tools as config: Connect your agent to the world without writing glue code
 
@@ -58,7 +58,7 @@ Tools are how the agent affects anything outside its own reasoning, and wiring t
 
 `tools` on `CreateHarness` are a list. Each entry has a type and a config block, and the harness wires them in:
 
-- `agentcore_gateway`: you can reference an [AgentCore Gateway](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html) by ARN. Every target the gateway exposes (OpenAPI, Smithy, Lambda, MCP) shows up as a tool, with IAM/JWT auth, per-tool authorization, and outbound credential brokering handled for you.
+- `agentcore_gateway`: you can reference an [AgentCore gateway](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html) by ARN. Every target the gateway exposes (OpenAPI, Smithy, Lambda, MCP) shows up as a tool, with IAM/JWT auth, per-tool authorization, and outbound credential brokering handled for you.
 - `remote_mcp`: you can connect directly to any MCP server by URL. Good when the server is already secured and you don’t need Gateway’s governance layer in front of it.
 - `agentcore_browser`: a full browser sandbox as a one-line reference. Click, type, navigate, screenshot.
 - `agentcore_code_interpreter`: sandboxed Python and Node execution, same one-line pattern.
@@ -115,10 +115,10 @@ Customers want their agent to know how to handle a specific task before it tries
 
 At GA, [HarnessSkill](https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_HarnessSkill.html) is a union with four sources, so you can attach skills declaratively without baking them into a container or shelling in:
 
-- `awsSkills` – turn on the AWS-curated skill bundle.
-- `git` – clone a public or private repo over HTTPS, pinned to a commit or a branch.
-- `s3` – pull a skill bundle from your own Amazon Simple Storage Service (Amazon S3) bucket.
-- `path` – reference a path that already exists in the container you brought in.
+1. `awsSkills` – turn on the AWS-curated skill bundle.
+2. `git` – clone a public or private repo over HTTPS, pinned to a commit or a branch.
+3. `s3` – pull a skill bundle from your own Amazon Simple Storage Service (Amazon S3) bucket.
+4. `path` – reference a path that already exists in the container you brought in.
 
 ```
 "skills": [ 
@@ -177,8 +177,8 @@ For deeper analysis, **CloudWatch GenAI Observability** has a new **Harnesses ta
 
 Once your agent is in production, the question shifts from “does it work?” to “is it improving?” Customers want a way to score how their agent is actually doing on real traffic, get suggestions on what to change, and validate those changes before rolling them out. GA brings two pieces that close that loop:
 
-- **[AgentCore Evaluations](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html)** score harness traces with built-in large language model (LLM)-as-a-judge evaluators (helpfulness, faithfulness, safety), or with custom evaluators you author. Run them online (scoring every session as it happens), on-demand for a single trace, in batch over historical traces, against a fixed test dataset, or as a simulation with synthetic users to stress-test before going live.
-- **[AgentCore optimization](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/optimization.html)** reads those evaluator scores and generates **prompt and tool-description recommendations**, then validates them by routing live traffic between two variants through AgentCore Gateway with online evaluation scoring per session and statistical significance reporting. Variants can be different versions of an optional **configuration bundle** on the same runtime, or different version pointing at different endpoints, so you can A/B-test prompt and tool-description changes without redeploying code by pointing just at a different endpoint.
+1. **[AgentCore evaluation](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html)** score harness traces with built-in large language model (LLM)-as-a-judge evaluators (helpfulness, faithfulness, safety), or with custom evaluators you author. Run them online (scoring every session as it happens), on-demand for a single trace, in batch over historical traces, against a fixed test dataset, or as a simulation with synthetic users to stress-test before going live.
+2. **[AgentCore optimization](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/optimization.html)** reads those evaluator scores and generates **prompt and tool-description recommendations**, then validates them by routing live traffic between two variants through AgentCore gateway with online evaluation scoring per session and statistical significance reporting. Variants can be different versions of an optional **configuration bundle** on the same runtime, or different version pointing at different endpoints, so you can A/B-test prompt and tool-description changes without redeploying code by pointing just at a different endpoint.
 
 Run your harness, capture traces, get scores, get recommendations, A/B-test the recommended configuration against the current one, then ship the winner.
 
@@ -219,7 +219,7 @@ We also added the following:
 
 **Step Functions integration.** A harness invocation is now a first-class state in [AWS Step Functions](https://docs.aws.amazon.com/step-functions/latest/dg/connect-bedrockagentcore.html). In Workflow Studio, search for **AgentCore InvokeHarness** and drag it into your workflow. Use **Quick Create Harness** to scaffold a new harness and execution role from inside Step Functions, or point at an existing harness and override per call. The same InvokeHarness semantics apply, with defaults at the harness and overrides at the Task state.
 
-**Web Search on AgentCore.** The new [Web Search on AgentCore](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-target-connector-web-search-tool.html) (also launched at NY Summit) is available to harness agents through AgentCore Gateway: expose Web Search as a Gateway target, reference the Gateway from the harness, and the agent has search. A first-party `agentcore_web_search` tool type is coming soon, matching the one-line pattern of `agentcore_browser` and `agentcore_code_interpreter`.
+**Web Search on AgentCore.** The new [Web Search on AgentCore](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-target-connector-web-search-tool.html) (also launched at NY Summit) is available to harness agents through AgentCore gateway: expose Web Search as a Gateway target, reference the Gateway from the harness, and the agent has search. A first-party `agentcore_web_search` tool type is coming soon, matching the one-line pattern of `agentcore_browser` and `agentcore_code_interpreter`.
 
 ## What you can do with all of this
 
@@ -227,8 +227,8 @@ There are countless use cases the harness can support, across industries and age
 
 **A research and writing agent.** The agent could search the web, browse sources, draft a document, and hand you back a real xlsx or pptx file, with memory carrying across sessions so the next question doesn’t replay everything. The minimum to stand it up is one `CreateHarness` call:
 
-- `tools`: `agentcore_browser`, plus a Gateway target that exposes Web Search on AgentCore.
-- `skills`: a `git` source pointing at `anthropics/skills` for the document-skills bundle.
+1. `tools`: `agentcore_browser`, plus a Gateway target that exposes Web Search on AgentCore.
+2. `skills`: a `git` source pointing at `anthropics/skills` for the document-skills bundle.
 
 Memory is on by default, so you don’t configure it explicitly. That’s it.
 
@@ -241,8 +241,8 @@ Add `agentcore_code_interpreter` if you want the agent to also run Python in a s
 
 **A coding agent.** The agent could read your code base, plan a change, write it, run the tests, and open a pull request (PR), with the ability to switch to a different model mid-session for design and implementation without losing context. The minimum to stand it up is two steps:
 
-- Push a custom container with your repo and toolchain to Amazon ECR.
-- Call `CreateHarness` with `environmentArtifact` pointing at that image, plus a Gateway target wired to GitHub (or your internal GitLab or Bitbucket equivalent) so the agent can interact with branches, PRs, and reviews.
+1. Push a custom container with your repo and toolchain to Amazon ECR.
+2. Call `CreateHarness` with `environmentArtifact` pointing at that image, plus a Gateway target wired to GitHub (or your internal GitLab or Bitbucket equivalent) so the agent can interact with branches, PRs, and reviews.
 
 For deterministic git operations like clone, commit, push, and open a PR (without paying the model to think through them), call `InvokeAgentRuntimeCommand` directly.
 
@@ -265,13 +265,13 @@ For full pricing details, see [the AgentCore pricing page](https://aws.amazon.co
 
 ## What some of our customers are excited about with harness
 
-**Omar Paul, VP of Product at Twilio **stated that *“Twilio’s customers are building AI agents that work across voice, messaging, and digital channels — with real-time intelligence and persistent memory that make every interaction feel like a conversation. By combining AgentCore harness with Twilio Conversations, developers can go from idea to live agent without rewiring infrastructure. The best customer experiences happen when great AI and great communications infrastructure are built together.” *
+**Omar Paul, VP of Product at Twilio** stated that *“Twilio’s customers are building AI agents that work across voice, messaging, and digital channels — with real-time intelligence and persistent memory that make every interaction feel like a conversation. By combining AgentCore harness with Twilio Conversations, developers can go from idea to live agent without rewiring infrastructure. The best customer experiences happen when great AI and great communications infrastructure are built together.”*
 
-**Dr. Lukas Schack, Principal Machine Learning Engineer at TUI GROUP **told us that *“Amazon Bedrock AgentCore has become a core building block at TUI: we use Runtime to host agents across frameworks and Memory to share context between them, in production and in workshops with over 500 employees, sometimes with more than 130 people building at the same time. With AgentCore harness what used to take weeks from idea to working product now takes minutes, and customer-facing use cases are next.”*
+**Dr. Lukas Schack, Principal Machine Learning Engineer at TUI GROUP** told us that *“Amazon Bedrock AgentCore has become a core building block at TUI: we use Runtime to host agents across frameworks and Memory to share context between them, in production and in workshops with over 500 employees, sometimes with more than 130 people building at the same time. With AgentCore harness what used to take weeks from idea to working product now takes minutes, and customer-facing use cases are next.”*
 
-**Rodrigo Moreira, VP of Engineering, VTEX **said *“We’re building AI agents that will revolutionize ecommerce. **Previously, prototyping each new agent required days of orchestration code and infrastructure setup before we could validate an idea. AgentCore harness has changed that: swapping a model, adding a tool, replacing a skill, or refining an agent’s instructions is now a configuration change, not a rebuild. We can now validate agent ideas in minutes instead of days, and we’re looking forward to accelerating agent development further with these new capabilities”.*
+**Rodrigo Moreira, VP of Engineering, VTEX** said *“We’re building AI agents that will revolutionize ecommerce.* *Previously, prototyping each new agent required days of orchestration code and infrastructure setup before we could validate an idea. AgentCore harness has changed that: swapping a model, adding a tool, replacing a skill, or refining an agent’s instructions is now a configuration change, not a rebuild. We can now validate agent ideas in minutes instead of days, and we’re looking forward to accelerating agent development further with these new capabilities”.*
 
-**Kazumi Matsuda, Senior Manager, AI Promotion Department at FUJISOFT **noted that* “At FUJISOFT, we’re building AI agents to accelerate software development and operations across our teams. Our framework, Character Capsule, packages agent roles, skills, and execution procedures as reusable capsules that scale to multi-agent orchestration on AgentCore. With AgentCore harness, we deploy new agents in minutes and version each change. Once in production, evaluations scores how our agents perform using execution logs, and AgentCore’s optimization capabilities generate prompt and tool suggestions based on those scores. We A/B test those recommendations on live traffic before rolling out, so improvement is continuous, not guesswork. Together, these capabilities let us stand up new agents quickly and keep improving them with confidence, catching quality regressions before they reach production and rolling out only the changes we’ve validated across our multi-agent patterns.”*
+**Kazumi Matsuda, Senior Manager, AI Promotion Department at FUJISOFT** noted that *“At FUJISOFT, we’re building AI agents to accelerate software development and operations across our teams. Our framework, Character Capsule, packages agent roles, skills, and execution procedures as reusable capsules that scale to multi-agent orchestration on AgentCore. With AgentCore harness, we deploy new agents in minutes and version each change. Once in production, evaluations scores how our agents perform using execution logs, and AgentCore’s optimization capabilities generate prompt and tool suggestions based on those scores. We A/B test those recommendations on live traffic before rolling out, so improvement is continuous, not guesswork. Together, these capabilities let us stand up new agents quickly and keep improving them with confidence, catching quality regressions before they reach production and rolling out only the changes we’ve validated across our multi-agent patterns.”*
 
 ## Get started
 
@@ -320,6 +320,22 @@ For more information, see the following:
 
 - [Get started](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-get-started.html)
 - [GitHub examples](https://github.com/awslabs/agentcore-samples/tree/main/01-features/01-harness)
-- Documentation  [AgentCore harness overview](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness.html) [Models and instructions](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-models.html) [Skills](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-skills.html) [Memory](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-memory.html) [Environment and Filesystem](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-environment.html) [Observability and Cost controls](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-operations.html) [Versioning and endpoints](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-versioning.html) [Export to code](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-export.html) [Security and access controls](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-security.html) [Harness vs Runtime](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-vs-runtime.html) [CreateHarness API](https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_CreateHarness.html) – [InvokeHarness API](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_InvokeHarness.html)
+- Documentation
+    - [AgentCore harness overview](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness.html)
+    - [Models and instructions](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-models.html)
+    - [Skills](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-skills.html)
+    - [Memory](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-memory.html)
+    - [Environment and Filesystem](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-environment.html)
+    - [Observability and Cost controls](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-operations.html)
+    - [Versioning and endpoints](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-versioning.html)
+    - [Export to code](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-export.html)
+    - [Security and access controls](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-security.html)
+    - [Harness vs Runtime](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-vs-runtime.html)
+    - [CreateHarness API](https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_CreateHarness.html) – [InvokeHarness API](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_InvokeHarness.html)
 
 ## About the authors
+
+- Kosti Vasilakakis
+- Alexander Richey
+- Vivek Dalal
+- Evandro Franco

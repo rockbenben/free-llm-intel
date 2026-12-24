@@ -1,14 +1,14 @@
 ---
 vendor: aws_bedrock
 title: Use Amazon SageMaker Unified Studio to build complex AI workflows using Amazon Bedrock Flows
-original_title: 
+original_title:
 url: https://aws.amazon.com/blogs/machine-learning/use-amazon-sagemaker-unified-studio-to-build-complex-ai-workflows-using-amazon-bedrock-flows
 date: 2025-07-01
 lang: en
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 73822f5796b1
+body_sha: e703fb198f4b
 ---
 
 # Use Amazon SageMaker Unified Studio to build complex AI workflows using Amazon Bedrock Flows
@@ -36,23 +36,34 @@ Let’s explore how SageMaker Unified Studio and Amazon Bedrock Flows, integrate
 
 The solution uses the following key components:
 
-- **SageMaker Unified Studio **– Provides the development environment
-- **Flow app** – Orchestrates the workflow, including:  Knowledge base queries Prompt-based classification Conditional routing Agent-based response generation
+- **SageMaker Unified Studio** – Provides the development environment
+- **Flow app** – Orchestrates the workflow, including:
+    - Knowledge base queries
+    - Prompt-based classification
+    - Conditional routing
+    - Agent-based response generation
 
 The workflow processes user queries through the following steps:
 
-- A user submits a complaint-related question.
-- The knowledge base provides relevant complaint information.
-- The prompt classifies if the query is about resolution timing.
-- Based on the classification using the condition, the application takes the following action:  Routes the query to an AI agent for specific resolution responses. Returns general complaint information.
-- The application generates an appropriate response for the user.
+1. A user submits a complaint-related question.
+2. The knowledge base provides relevant complaint information.
+3. The prompt classifies if the query is about resolution timing.
+4. Based on the classification using the condition, the application takes the following action:
+    1. Routes the query to an AI agent for specific resolution responses.
+    2. Returns general complaint information.
+5. The application generates an appropriate response for the user.
 
 ## Prerequisites
 
 For this example, you need the following:
 
-- [Access to SageMaker Unified Studio](https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/getting-started-access-the-portal.html). (You will need the SageMaker Unified Studio portal URL from your administrator). You can authenticate using either:  [AWS Identity and Access Management](https://aws.amazon.com/iam/) (IAM) user credentials. Single sign-on (SSO) credentials with [AWS IAM Identity Center](https://aws.amazon.com/iam/identity-center/).
-- The IAM user or IAM Identity Center user must have appropriate permissions for:  SageMaker Unified Studio.  Amazon Bedrock (including Amazon Bedrock Flows, Amazon Bedrock Agents, Amazon Bedrock Prompt Management, and Amazon Bedrock Knowledge Bases). For more information, refer to [Identity-based policy examples](https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/security_iam_id-based-policy-examples.html).
+- [Access to SageMaker Unified Studio](https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/getting-started-access-the-portal.html). (You will need the SageMaker Unified Studio portal URL from your administrator). You can authenticate using either:
+    - [AWS Identity and Access Management](https://aws.amazon.com/iam/) (IAM) user credentials.
+    - Single sign-on (SSO) credentials with [AWS IAM Identity Center](https://aws.amazon.com/iam/identity-center/).
+- The IAM user or IAM Identity Center user must have appropriate permissions for:
+    - SageMaker Unified Studio.
+    - Amazon Bedrock (including Amazon Bedrock Flows, Amazon Bedrock Agents, Amazon Bedrock Prompt Management, and Amazon Bedrock Knowledge Bases).
+    - For more information, refer to [Identity-based policy examples](https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/security_iam_id-based-policy-examples.html).
 - [Access to Amazon Bedrock FMs](https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html) (make sure these are enabled for your account), for example:Anthropic’s Claude 3 Haiku (for the agent).
 - [Configure access](https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/amazon-bedrock.html#manage-models) to your Amazon Bedrock serverless models for Amazon Bedrock in SageMaker Unified Studio projects.
 - Amazon Titan Embedding (for the knowledge base).
@@ -74,27 +85,27 @@ In SageMaker Unified Studio, users can use projects to collaborate on various bu
 
 To create a project, complete the following steps:
 
-- Open the SageMaker Unified Studio landing page using the URL from your admin.
-- Choose **Create project**.
-- Enter a project name and optional description.
-- For **Project profile**, choose **Generative AI application development**.
-- Choose **Continue**.
+1. Open the SageMaker Unified Studio landing page using the URL from your admin.
+2. Choose **Create project**.
+3. Enter a project name and optional description.
+4. For **Project profile**, choose **Generative AI application development**.
+5. Choose **Continue**.
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/06/18/2_Create_Project_image-2.png)
 
-- Complete your project configuration, then choose **Create project**.
+6. Complete your project configuration, then choose **Create project**.
 
 ## Create a prompt
 
 Let’s create a reusable prompt to capture the instructions for FMs, which we will use later while creating the flow application. For more information, see [Reuse and share Amazon Bedrock prompts](https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/prompt-mgmt.html).
 
-- In SageMaker Unified Studio, on the **Build** menu, choose **Prompt** under **Machine Learning & Generative AI**.
+1. In SageMaker Unified Studio, on the **Build** menu, choose **Prompt** under **Machine Learning & Generative AI**.
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/06/18/3_Prompt_image-3.png)
 
-- Provide a name for the prompt.
-- Choose the appropriate FM (for this example, we choose **Claude 3 Haiku**).
-- For **Prompt message**, we enter the following:
+2. Provide a name for the prompt.
+3. Choose the appropriate FM (for this example, we choose **Claude 3 Haiku**).
+4. For **Prompt message**, we enter the following:
 
 ```
 You are a complaint analysis classifier. You will receive complaint data from a knowledge base. Analyze the {{input}} and respond with a single letter:
@@ -103,20 +114,20 @@ F: For all other types of complaint information
 Return only 'T' or 'F' based on whether the knowledge base response is about resolution timing. Do not add any additional text or explanation - respond with just the single letter 'T' or 'F'.
 ```
 
-- Choose **Save**.
+5. Choose **Save**.
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/06/18/4_Create_Version_image-4.png)
 
-- Choose **Create version**.
+6. Choose **Create version**.
 
 ## Create a chat agent
 
 Let’s create a chat agent to handle specific resolution responses. Complete the following steps:
 
-- In SageMaker Unified Studio, on the **Build** menu, choose **Chat agent** under **Machine Learning & Generative AI**.
-- Provide a name for the prompt.
-- Choose the appropriate FM (for this example, we choose **Claude 3 Haiku**).
-- For **Enter a system prompt**, we enter the following:
+1. In SageMaker Unified Studio, on the **Build** menu, choose **Chat agent** under **Machine Learning & Generative AI**.
+2. Provide a name for the prompt.
+3. Choose the appropriate FM (for this example, we choose **Claude 3 Haiku**).
+4. For **Enter a system prompt**, we enter the following:
 
 ```
 You are a Financial Complaints Assistant AI. You will receive complaint information from a knowledge base and questions about resolution timing.
@@ -137,23 +148,23 @@ When responding to resolution timing queries:
 Always reference the specific complaint details provided in your input when discussing actions taken and resolution process.
 ```
 
-- Choose **Save**.
+5. Choose **Save**.
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/06/18/5_Chat_Agent_image-5.png)
 
-- After the agent is saved, choose **Deploy**.
-- For **Alias name**, enter `demoAlias`.
-- Choose **Deploy**.
+6. After the agent is saved, choose **Deploy**.
+7. For **Alias name**, enter `demoAlias`.
+8. Choose **Deploy**.
 
 ## Create a flow
 
 Now that we have our prompt and agent ready, let’s create a flow that will orchestrate the complaint handling process:
 
-- In SageMaker Unified Studio, on the **Build** menu, choose **Flow** under **Machine Learning & Generative AI**.
+1. In SageMaker Unified Studio, on the **Build** menu, choose **Flow** under **Machine Learning & Generative AI**.
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/06/18/6_flow_image-6.jpeg)
 
-- Create a new flow called demo-flow.
+2. Create a new flow called demo-flow.
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/06/18/7_new_flow_image-7.png)
 
@@ -161,53 +172,75 @@ Now that we have our prompt and agent ready, let’s create a flow that will orc
 
 Complete the following steps to add a knowledge base node to the flow:
 
-- In the navigation pane, on the **Nodes **tab, choose **Knowledge Base**.
-- On the **Configure** tab, provide the following information:  For **Node name**, enter a name (for example, `complaints_kb`). Choose **Create new Knowledge Base**.
-- In the **Create Knowledge Base **pane, enter the following information:  For **Name**, enter a name (for example, `complaints`). For **Description**, enter a description (for example, `user complaints information`). For **Add data sources**, select **Local file** and upload the complaints.txt file. For **Embeddings model**, choose **Titan Text Embeddings V2**. For **Vector store**, choose **OpenSearch Serverless**. Choose **Create**.
+1. In the navigation pane, on the **Nodes** tab, choose **Knowledge Base**.
+2. On the **Configure** tab, provide the following information:
+    1. For **Node name**, enter a name (for example, `complaints_kb`).
+    2. Choose **Create new Knowledge Base**.
+3. In the **Create Knowledge Base** pane, enter the following information:
+    1. For **Name**, enter a name (for example, `complaints`).
+    2. For **Description**, enter a description (for example, `user complaints information`).
+    3. For **Add data sources**, select **Local file** and upload the complaints.txt file.
+    4. For **Embeddings model**, choose **Titan Text Embeddings V2**.
+    5. For **Vector store**, choose **OpenSearch Serverless**.
+    6. Choose **Create**.
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/06/18/8_Knowledge_base_image-8.png)
 
-- After you create the knowledge base, choose it in the flow.
-- In the details name, provide the following information:
-- For **Response generation model**, choose **Claude 3 Haiku**.
-- Connect the output of the flow input node with the input of the knowledge base node.
-- Connect the output of the knowledge base node with the input of the flow output node.
+4. After you create the knowledge base, choose it in the flow.
+5. In the details name, provide the following information:
+6. For **Response generation model**, choose **Claude 3 Haiku**.
+7. Connect the output of the flow input node with the input of the knowledge base node.
+8. Connect the output of the knowledge base node with the input of the flow output node.
 
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/06/18/9_first_connection_image-9.png)
 
-- Choose **Save**.
+9. Choose **Save**.
 
 ### Add a prompt to your flow application
 
 Now let’s add the prompt you created earlier to the flow:
 
-- On the **Nodes** tab in the** Flow app builder** pane, add a prompt node.
-- On the **Configure** tab for the prompt node, provide the following information:
-- For **Node name**, enter a name (for example, `demo_prompt`).
-- For **Prompt**, choose `financeAssistantPrompt`.
-- For **Version**, choose **1**.
-- Connect the output of the knowledge base node with the input of the prompt node.
+1. On the **Nodes** tab in the **Flow app builder** pane, add a prompt node.
+2. On the **Configure** tab for the prompt node, provide the following information:
+3. For **Node name**, enter a name (for example, `demo_prompt`).
+4. For **Prompt**, choose `financeAssistantPrompt`.
+5. For **Version**, choose **1**.
+6. Connect the output of the knowledge base node with the input of the prompt node.
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/06/18/10_KB_Prompt_connection_image-10.png)
-- Choose **Save**.
+7. Choose **Save**.
 
 ### Add a condition to your flow application
 
 The condition node determines how the flow handles different types of queries. It evaluates whether a query is about resolution timing or general complaint information, enabling the flow to route the query appropriately. When a query is about resolution timing, it will be directed to the chat agent for specialized handling; otherwise, it will receive a direct response from the knowledge base. Complete the following steps to add a condition:
 
-- On the **Nodes** tab in the **Flow app builder** pane, add a condition node.
-- On the **Configure** tab for the condition node, provide the following information:  For **Node name**, enter a name (for example, `demo_condition`). Under **Conditions**, for **Condition**, enter `conditionInput == "T"`. Connect the output of the prompt node with the input of the condition node.
+1. On the **Nodes** tab in the **Flow app builder** pane, add a condition node.
+2. On the **Configure** tab for the condition node, provide the following information:
+    1. For **Node name**, enter a name (for example, `demo_condition`).
+    2. Under **Conditions**, for **Condition**, enter `conditionInput == "T"`.
+    3. Connect the output of the prompt node with the input of the condition node.
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/06/18/11_condition_connection_image-11.png)
-- Choose **Save**.
+3. Choose **Save**.
 
 ### Add a chat agent to your flow application
 
 Now let’s add the chat agent you created earlier to the flow:
 
-- On the **Nodes** tab in the** Flow app builder** pane, add the agent node.
-- On the **Configure** tab for the agent node, provide the following information:  For **Node name**, enter a name (for example, `demo_agent`). For **Chat agent**, choose `DemoAgent`. For **Alias**, choose `demoAlias`.
-- Create the following node connections:  Connect the input of the condition node (`demo_condition`) to the output of the prompt node (`demo_prompt`). Connect the output of the condition node:  Set **If condition is true** to the agent node (`demo_agent`). Set **If condition is false** to the existing flow output node (`FlowOutputNode`).  Connect the output of the knowledge base node (`complaints_kb`) to the input of the following:  The agent node (`demo_agent`). The flow output node (`FlowOutputNode`).  Connect the output of the agent node (`demo_agent`) to a new flow output node named `FlowOutputNode_2`.
+1. On the **Nodes** tab in the **Flow app builder** pane, add the agent node.
+2. On the **Configure** tab for the agent node, provide the following information:
+    1. For **Node name**, enter a name (for example, `demo_agent`).
+    2. For **Chat agent**, choose `DemoAgent`.
+    3. For **Alias**, choose `demoAlias`.
+3. Create the following node connections:
+    1. Connect the input of the condition node (`demo_condition`) to the output of the prompt node (`demo_prompt`).
+    2. Connect the output of the condition node:
+        1. Set **If condition is true** to the agent node (`demo_agent`).
+        2. Set **If condition is false** to the existing flow output node (`FlowOutputNode`).
+    3. Connect the output of the knowledge base node (`complaints_kb`) to the input of the following:
+        1. The agent node (`demo_agent`).
+        2. The flow output node (`FlowOutputNode`).
+    4. Connect the output of the agent node (`demo_agent`) to a new flow output node named `FlowOutputNode_2`.
 ![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/06/18/12_agent_connection_image-12.png)
-- Choose **Save**.
+4. Choose **Save**.
 
 ## Test the flow application
 

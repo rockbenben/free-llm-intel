@@ -5,11 +5,11 @@ original_title: Introducing Claude Managed Agents for Amazon Bedrock (preview)
 url: https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview
 date: 2026-12-11
 lang: zh
-captured: 2026-12-13
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: c6aaae251891
+body_sha: 3303de7d73cc
 ---
 
 # 推出适用于 Amazon Bedrock 的 Claude Managed Agents（预览版）
@@ -24,14 +24,14 @@ body_sha: c6aaae251891
 
 单次模型调用回答单条消息。agent 则分步完成一项任务，使用诸如执行命令、读取文件或调用 API 这类工具。模型在调用之间不保留记忆，因此每次调用都会发送到目前为止的整段对话：任务、每一次工具请求，以及每一个工具结果。agent 重复直至任务完成的这个循环称为 agent loop，如图 1 所示。
 
-![Agent loop：应用发送任务，模型请求一个工具，tool runner 返回结果，模型给出回答](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/10/ML-22350-1.png)
+[![Agent loop：应用发送任务，模型请求一个工具，tool runner 返回结果，模型给出回答](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/10/ML-22350-1.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/10/ML-22350-1.png)
 
 图 1：agent loop
 
-- 你的应用向 Claude 模型发送一项任务。
-- 模型决定下一步，并请求一个工具。
-- 工具运行，并把结果返回给模型。步骤 2 和 3 按任务需要重复任意多次。
-- 模型把答案返回给你的应用。
+1. 你的应用向 Claude 模型发送一项任务。
+2. 模型决定下一步，并请求一个工具。
+3. 工具运行，并把结果返回给模型。步骤 2 和 3 按任务需要重复任意多次。
+4. 模型把答案返回给你的应用。
 
 ## 为什么要在托管基础设施上构建 agent
 
@@ -57,16 +57,16 @@ Claude Managed Agents for Amazon Bedrock 运行在两个地方，对应图 2 中
 
 agent 还可以使用工具与 skills、调用其他 agent，并跨会话保留一个 memory store。以下各节分别介绍这些内容，之后是安全、数据控制与可观测性。
 
-![架构：托管服务运行 agent loop 并调用 Claude；你的 tool runner 在你自己的环境中运行工具](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/10/ML-22350-2.png)
+[![架构：托管服务运行 agent loop 并调用 Claude；你的 tool runner 在你自己的环境中运行工具](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/10/ML-22350-2.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/10/ML-22350-2.png)
 
 图 2：Claude Managed Agents for Amazon Bedrock 的架构
 
-- 你的应用向一个会话发送消息。
-- 服务使用 agent 的 role 调用 Amazon Bedrock 上的 Claude 模型。
-- 模型决定下一步，并在需要工具时返回一次工具调用。
-- 服务把该工具调用发送给 tool runner。
-- tool runner 在你的环境中运行该工具并返回结果。步骤 2–5 重复，直到任务完成。
-- 服务把 agent 的进度与最终答案流式回传给你的应用。
+1. 你的应用向一个会话发送消息。
+2. 服务使用 agent 的 role 调用 Amazon Bedrock 上的 Claude 模型。
+3. 模型决定下一步，并在需要工具时返回一次工具调用。
+4. 服务把该工具调用发送给 tool runner。
+5. tool runner 在你的环境中运行该工具并返回结果。步骤 2–5 重复，直到任务完成。
+6. 服务把 agent 的进度与最终答案流式回传给你的应用。
 
 ## 选择 tool runner 运行在哪里
 
@@ -76,7 +76,7 @@ agent 还可以使用工具与 skills、调用其他 agent，并跨会话保留�
 
 由服务替你运行 tool runner。当一个会话收到第一条消息时，服务使用该会话的 role 在你的 Amazon Bedrock AgentCore runtime 上启动一个新容器。随后服务通过 AgentCore runtime 把该会话的工具调用发送给容器内的 tool runner。每个会话在你 AWS 账户中获得自己的容器，因此会话彼此隔离，而你无需运行任何服务器。容器内的命令可以使用该 runtime 的 AWS Identity and Access Management (IAM) role、网络与存储。
 
-![tool runner 运行在你 AWS 账户内 Amazon Bedrock AgentCore runtime 上的按会话容器中](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/10/ML-22350-3.png)
+[![tool runner 运行在你 AWS 账户内 Amazon Bedrock AgentCore runtime 上的按会话容器中](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/10/ML-22350-3.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/10/ML-22350-3.png)
 
 图 3：Amazon Bedrock AgentCore runtime 上的 tool runner
 
@@ -86,7 +86,7 @@ agent 还可以使用工具与 skills、调用其他 agent，并跨会话保留�
 
 你的应用为该会话请求一个 activation，并用它启动 tool runner。tool runner 随后向外连接服务，使用一个仅有 `bedrock:CreateAnthropicSessionConnection` 权限的 AWS IAM role 签名，因此它只能连接到该会话，别的都做不了。你在发送第一条消息之前，为每个会话启动一个 tool runner。当 agent 需要只存在于那台机器或那套环境中的文件或工具时，选择这个选项，并把任务不需要的东西都挡在它够不着的地方。
 
-![tool runner 运行在你自己的算力上，为每个会话向外连接托管服务](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/10/ML-22350-4.png)
+[![tool runner 运行在你自己的算力上，为每个会话向外连接托管服务](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/10/ML-22350-4.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/10/ML-22350-4.png)
 
 图 4：你自己运行的算力上的 tool runner
 
@@ -98,9 +98,9 @@ agent 通过工具完成工作。Claude Managed Agents for Amazon Bedrock 支持
 | --- | --- | --- |
 | 内置工具 | 运行 shell 命令，以及读取、写入、编辑和搜索文件 | tool runner |
 | 自定义工具 | 调用你写的代码，例如在你自己的数据库中做一次查询 | 你的应用。会话会等待，直到你把结果回传 |
-| MCP 工具 | 使用放在 [Amazon Bedrock AgentCore Gateway](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html) 后面的 MCP 服务器提供的工具 | MCP 服务器。服务使用 agent 的 role 调用 gateway |
+| MCP 工具 | 使用放在 [Amazon Bedrock AgentCore gateway](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html) 后面的 MCP 服务器提供的工具 | MCP 服务器。服务使用 agent 的 role 调用 gateway |
 
-MCP 工具通过 [Amazon Bedrock AgentCore Gateway](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html) 到达 agent——它是 Amazon Bedrock AgentCore 的一项能力，位于你的 AWS 账户中。服务改为调用 gateway 而不是 tool runner，并用 agent 的 role 为每次调用签名，因此没有客户端密钥需要管理。gateway 后面的每个目标，例如一个 MCP 服务器、一个 AWS Lambda 函数或一个托管连接器，都以工具的形式呈现给 agent。Amazon Bedrock AgentCore Gateway 还可以对它收到的每次调用执行自己的策略。
+MCP 工具通过 [Amazon Bedrock AgentCore gateway](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html) 到达 agent——它是 Amazon Bedrock AgentCore 的一项能力，位于你的 AWS 账户中。服务改为调用 gateway 而不是 tool runner，并用 agent 的 role 为每次调用签名，因此没有客户端密钥需要管理。gateway 后面的每个目标，例如一个 MCP 服务器、一个 AWS Lambda 函数或一个托管连接器，都以工具的形式呈现给 agent。Amazon Bedrock AgentCore gateway 还可以对它收到的每次调用执行自己的策略。
 
 agent 还可以使用 skills。一个 skill 就是一个装满指令（可选还有脚本）的文件夹，教 agent 完成某项特定任务，比如根据 git log 写 release notes。skill 放在 tool runner 里，或放在你在 agent 配置中指定的 [Amazon Simple Storage Service (Amazon S3)](https://aws.amazon.com/s3/) 文件夹里，agent 在任务需要时读取它们。
 
@@ -108,7 +108,7 @@ agent 还可以使用 skills。一个 skill 就是一个装满指令（可选还
 
 有些任务，让承担不同职责的 agent 共同分担会更好，比如一个 agent 写草稿、另一个 agent 来审阅。对于这类情况，你把一个 agent 设为协调者（coordinator），并列出它可以调用的 agent。协调者把任务中各自的部分发给每个 agent，每个 agent 带着自己的指令与工具、在同一个会话与同一个 tool runner 中工作，如图 5 所示。一个协调者最多可调用 20 个 agent，而这些 agent 不能再调用自己的下属 agent。
 
-![一个协调者 agent 把任务的各部分委派给同一会话与 tool runner 中的多个 agent](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/10/ML-22350-5.png)
+[![一个协调者 agent 把任务的各部分委派给同一会话与 tool runner 中的多个 agent](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/10/ML-22350-5.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/10/ML-22350-5.png)
 
 图 5：一个协调者 agent 及其在同一会话中调用的 agent
 
@@ -116,7 +116,7 @@ agent 还可以使用 skills。一个 skill 就是一个装满指令（可选还
 
 会话保留自己的历史，但新会话从空白开始。memory store 保存 agent 从一个会话带到下一个会话的文本文件，例如用户的偏好，或先前一次运行学到的东西。你创建一次 memory store，把 memory 工具添加到 agent，再把该 store 挂到会话上。随后 agent 在会话期间读写记忆，之后任何使用同一 store 的会话都能读到它们。Claude Managed Agents for Amazon Bedrock 自己运行 memory 工具，因此两种 runtime 选项下都能用。
 
-![一个由文本文件组成、在 agent 的多个会话之间共享的 memory store](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/10/ML-22350-6.png)
+[![一个由文本文件组成、在 agent 的多个会话之间共享的 memory store](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/10/ML-22350-6.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/10/ML-22350-6.png)
 
 图 6：跨会话共享的 memory store
 
@@ -138,9 +138,9 @@ Claude Managed Agents for Amazon Bedrock 与你已在使用的 AWS 控制手段�
 
 ### 前提条件
 
-- 一个位于该预览可用 AWS Region 的 AWS 账户。
-- 一个拥有使用 Claude Managed Agents 权限的 IAM role。[文档](https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-account-setup.html) 列出了所需的权限。
-- 一个位于同一 Region 的私有 [Amazon Elastic Container Registry (Amazon ECR)](https://aws.amazon.com/ecr/) 仓库中的 tool runner 容器镜像。要构建一个，参见 [Create the repository and push the image](https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-account-setup.html#claude-managed-agents-bedrock-account-setup-step-3-create-the-repository-and-push-the-image)。步骤 3 会使用该镜像通过 Quick create runtime 创建 Amazon Bedrock AgentCore runtime，你也可以使用已有的 runtime。
+1. 一个位于该预览可用 AWS Region 的 AWS 账户。
+2. 一个拥有使用 Claude Managed Agents 权限的 IAM role。[文档](https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-account-setup.html) 列出了所需的权限。
+3. 一个位于同一 Region 的私有 [Amazon Elastic Container Registry (Amazon ECR)](https://aws.amazon.com/ecr/) 仓库中的 tool runner 容器镜像。要构建一个，参见 [Create the repository and push the image](https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-account-setup.html#claude-managed-agents-bedrock-account-setup-step-3-create-the-repository-and-push-the-image)。步骤 3 会使用该镜像通过 Quick create runtime 创建 Amazon Bedrock AgentCore runtime，你也可以使用已有的 runtime。
 
 ### 步骤 1：打开 Claude Managed Agents
 
@@ -150,15 +150,15 @@ Claude Managed Agents for Amazon Bedrock 与你已在使用的 AWS 控制手段�
 
 先挑一个起始模板，因为模板会填好 agent 的名称、模型、system prompt 与描述。本演练使用 Technical writer。然后把 agent 命名为 `getting-started-demo`。从模型选择器中选择模型。模板设定的是 Claude Sonnet 5.5。如果你希望 agent 表现出不同的行为，可以编辑 system prompt。
 
-![Amazon Bedrock 控制台中使用 Technical writer 模板、名称与模型来配置 agent](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/10/ML-22350-7.png)
+[![Amazon Bedrock 控制台中使用 Technical writer 模板、名称与模型来配置 agent](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/10/ML-22350-7.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/10/ML-22350-7.png)
 
 图 7：在 Amazon Bedrock 控制台中用起始模板、名称与模型配置 agent
 
 然后设置 agent 的工具与权限：
 
-- 在 **Tools** 下，让 **Claude built-in tools** 保持开启。该设置给 agent 13 个工具。用于命令与文件的六个工具（bash、read、write、edit、glob、grep）设为 **Auto**，即由一个 Claude 模型在每次调用执行前进行审阅。七个 memory 工具设为 **Always allow**。如果你想亲自批准某个工具的调用，把它的访问控制改为 **Always ask**。让 **AgentCore Gateway** 保持关闭；这个 agent 不需要 tool runner 之外的任何工具。
-- 让 **Multiagent** 留空。你之后可以添加 subagent。
-- 在 **Permission** 下，选择该 agent 的会话默认以其身份运行的 IAM role：
+1. 在 **Tools** 下，让 **Claude built-in tools** 保持开启。该设置给 agent 13 个工具。用于命令与文件的六个工具（bash、read、write、edit、glob、grep）设为 **Auto**，即由一个 Claude 模型在每次调用执行前进行审阅。七个 memory 工具设为 **Always allow**。如果你想亲自批准某个工具的调用，把它的访问控制改为 **Always ask**。让 **AgentCore gateway** 保持关闭；这个 agent 不需要 tool runner 之外的任何工具。
+2. 让 **Multiagent** 留空。你之后可以添加 subagent。
+3. 在 **Permission** 下，选择该 agent 的会话默认以其身份运行的 IAM role：
 
 | **选项** | **何时使用** |
 | --- | --- |
@@ -173,19 +173,19 @@ Claude Managed Agents for Amazon Bedrock 与你已在使用的 AWS 控制手段�
 
 在 **Environment** 下，选择 **AgentCore Runtime** 并选中一个已有 runtime，或选择 **Quick create runtime** 新建一个。选择 **Next**。
 
-![Amazon Bedrock 控制台中的配置会话名称、初始消息与 runtime 环境](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/10/ML-22350-8.png)
+[![Amazon Bedrock 控制台中的配置会话名称、初始消息与 runtime 环境](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/10/ML-22350-8.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/10/ML-22350-8.png)
 
 图 8：在 Amazon Bedrock 控制台中配置会话名称、初始消息与环境
 
 ### 步骤 4：审阅并创建
 
-- 检查 agent 与会话设置，然后选择 **Create agent and session**。
-- 控制台会打开新会话。当 agent 处理初始消息时，其状态显示为 **Running**；处理完毕并等待下一条消息时显示为 **Idle**。
-- 从会话的 **Agent name** 链接打开该 agent。agent 页面会显示它的配置、它的会话，以及一个 **Versions** 列表。每次编辑都会保存一个新版本。
+1. 检查 agent 与会话设置，然后选择 **Create agent and session**。
+2. 控制台会打开新会话。当 agent 处理初始消息时，其状态显示为 **Running**；处理完毕并等待下一条消息时显示为 **Idle**。
+3. 从会话的 **Agent name** 链接打开该 agent。agent 页面会显示它的配置、它的会话，以及一个 **Versions** 列表。每次编辑都会保存一个新版本。
 
 agent 页面上的 **View invocation code** 会给出可直接运行的 Python、TypeScript 或 Java 片段，用 Anthropic SDK 与你的 AWS 凭证启动一个会话并流式接收 agent 的回复。
 
-![Amazon Bedrock 控制台中的 agent 页面，显示带有可直接运行片段的 View invocation code](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/10/ML-22350-9.png)
+[![Amazon Bedrock 控制台中的 agent 页面，显示带有可直接运行片段的 View invocation code](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/10/ML-22350-9.png)](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/10/ML-22350-9.png)
 
 图 9：显示 View invocation code 及其可直接运行片段的 agent 页面
 
@@ -251,7 +251,7 @@ Disk (df -h)
 Disk usage is minimal and there is plenty of free space.
 ```
 
-Claude Managed Agents for Amazon Bedrock 的[文档](https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock.html)涵盖完整 API 与 SDK，[示例仓库](https://github.com/aws-samples/anthropic-on-aws/tree/main/claude-managed-agents-for-amazon-bedrock) 里有可用的示例，从 quickstart 开始。之后，试着给你的 agent 加一个 memory store、自定义工具或 AgentCore Gateway。
+Claude Managed Agents for Amazon Bedrock 的[文档](https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock.html)涵盖完整 API 与 SDK，[示例仓库](https://github.com/aws-samples/anthropic-on-aws/tree/main/claude-managed-agents-for-amazon-bedrock) 里有可用的示例，从 quickstart 开始。之后，试着给你的 agent 加一个 memory store、自定义工具或 AgentCore gateway。
 
 ## 预览可用性
 
@@ -268,3 +268,10 @@ Claude Managed Agents for Amazon Bedrock 不另行收费。你的 agent 使用 C
 Claude Managed Agents for Amazon Bedrock 以托管服务的形式为 Claude 模型运行 agent loop，工具在你的环境中，访问经由 AWS IAM。你定义 agent 并启动会话，服务负责 loop、模型调用与对话状态。要开始使用，见 Claude Managed Agents for Amazon Bedrock [文档](https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock.html) 与[示例仓库](https://github.com/aws-samples/anthropic-on-aws/tree/main/claude-managed-agents-for-amazon-bedrock)。
 
 ## 关于作者
+
+- Dani Mitchell
+- Nirmal Kumar
+- Mike Schrag
+- Alfredo Castillo
+- Ayan Ray
+- Sofian Hamiti

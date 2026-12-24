@@ -5,11 +5,13 @@ original_title: Claude for Financial Advisors
 url: https://claude.com/resources/articles/claude-for-financial-advisors
 date: 2026-10-27
 lang: en
-captured: 2026-10-28
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: f4c9b5a745b2
+body_sha: 0a158708a606
 ---
+
+Financial advisors can now connect Claude to the custodians, portfolio platforms, CRMs, and planning tools they depend on, along with new skills tailored to the daily work of a financial advisor.
 
 Today we're releasing Claude for Financial Advisors, a suite of connectors and workflow skills designed to help with research, prep, and documentation tasks that occupy an advisor’s time and keep them from client-facing work.
 
@@ -19,8 +21,8 @@ document what was discussed. Meanwhile, over four in 10 American workers say the
 
 Claude for Financial Advisors includes:
 
-- **Connectors, **which let Claude access the custodians, asset managers, and wealth technology providers advisors rely on most, so an advisor can work with a client’s information in one place.
-- **Skills, **which use that information to help with specific tasks, like meeting prep, portfolio analysis, and compliance checks, always in service of the advisor's own judgment and style.
+- **Connectors,** which let Claude access the custodians, asset managers, and wealth technology providers advisors rely on most, so an advisor can work with a client’s information in one place.
+- **Skills,** which use that information to help with specific tasks, like meeting prep, portfolio analysis, and compliance checks, always in service of the advisor's own judgment and style.
 
 ## **Connectors to the tools advisors already use**
 
@@ -30,23 +32,23 @@ New connectors bring in the CRM, custodian, portfolio reporting, financial plann
 - **BlackRock** brings its portfolio construction expertise, model portfolios, and institutional analytics into Claude through Advisor Center, so advisors can deliver holistic advice across public and private markets.
 - **CAIS** opens its alternative investment platform to advisors in Claude, so they can query fund data, review manager and fund performance, and see a client's public and private holdings together.
 - **Charles Schwab** connects Claude to Schwab Advisor Services custodial data, including balances, positions, transactions, cost basis, alerts, and money-movement status, so advisors can review client information, see which clients need attention, and prepare for reviews.
-- **Conquest Planning **brings its Strategic Advice Manager planning engine into Claude so advisors can create new client plans, review and apply strategies, update existing plans and prepare for client meetings all in one place.
+- **Conquest Planning** brings its Strategic Advice Manager planning engine into Claude so advisors can create new client plans, review and apply strategies, update existing plans and prepare for client meetings all in one place.
 - **Envestnet** lets advisors summarize Tamarac accounts and households in natural language, with a financial plan snapshot from MoneyGuide.
-- **FactSet **brings multi-asset class content including funds and ETFs, news, company fundamentals, analyst estimates, and market data to Claude, so advisors can research the companies and securities in a client's portfolio.
+- **FactSet** brings multi-asset class content including funds and ETFs, news, company fundamentals, analyst estimates, and market data to Claude, so advisors can research the companies and securities in a client's portfolio.
 - **FINNY,** the growth and prospecting platform, connects Claude to an advisor's campaign results by channel and sequence step, and lets advisors enrich prospect lists from their CRM, or upload new lists directly in Claude.
 - **Flourish** connects Claude to financial advisors’ books of business, enabling them to work with client information, check rates, manage invitations, and prepare for client meetings, all within Claude.
 - **Franklin Templeton** provides publicly approved fund and share-class information in Claude, including performance, fees, NAV, holdings, distributions, and fund documents, along with its published market and investment insights.
-- **iCapital **brings a client's alternative investment holdings into Claude, enabling advisors to view NAV, commitments, unfunded capital, recent capital activity, and performance, while more easily connecting those insights to the client's broader portfolio.
+- **iCapital** brings a client's alternative investment holdings into Claude, enabling advisors to view NAV, commitments, unfunded capital, recent capital activity, and performance, while more easily connecting those insights to the client's broader portfolio.
 - **Invesco** brings portfolio intelligence and practice management insights into Claude through its Invesco for Advisors connector.
 - **J.P. Morgan Asset Management (55ip)** extends tax transition technology to Claude, so advisors can evaluate the tax impact of moving a client's holdings into a new portfolio.
 - **Jump**, an AI platform for financial professionals, gives Claude client context (meetings, documents, tasks) and Jump-built skills that prepare next steps for the advisor’s review.
 - **MSCI** brings its proprietary data and analytics into Claude, so wealth firms can assess investment options across public and private markets, monitor performance, and evaluate rebalancing opportunities.
 - **Nevis**, the AI platform for wealth management, draws on client information from meetings, documents, and communications to support meeting prep and follow-up in Claude.
 - **Orion** brings portfolio reporting and Redtail CRM insights into Claude for household reviews, opportunity analysis, meeting prep and follow-up*.*
-- **SS&C Black Diamond **brings portfolio, performance, holdings and rebalancing data into Claude, so advisors can review their book, spot clients out of tolerance, surface tax loss harvesting opportunities, and generate client reports, tasks and rebalance sessions with their approval.
-- **Wealthbox **connects Claude to client records and meeting history to power onboarding, meeting prep, and follow-up.
+- **SS&C Black Diamond** brings portfolio, performance, holdings and rebalancing data into Claude, so advisors can review their book, spot clients out of tolerance, surface tax loss harvesting opportunities, and generate client reports, tasks and rebalance sessions with their approval.
+- **Wealthbox** connects Claude to client records and meeting history to power onboarding, meeting prep, and follow-up.
 - **Wealth.com** gives Claude a structured view of each client's estate and tax picture, including trust and will summaries, tax return insights, and the full balance sheet, so advisors can begin planning with an organized summary of available information instead of documents spread across multiple systems.
-- **Vanguard **brings information on its model portfolios and advisor investment solutions into Claude, so advisors can draw on Vanguard's trusted research, portfolio construction, and asset allocation expertise when making decisions for clients.
+- **Vanguard** brings information on its model portfolios and advisor investment solutions into Claude, so advisors can draw on Vanguard's trusted research, portfolio construction, and asset allocation expertise when making decisions for clients.
 - **Zocks**, the AI meeting assistant for financial advisors, brings Claude the client intelligence it captures from every conversation, including profiles, goals, life events, and commitments.
 
 These join other [connectors](https://claude.com/connectors) already available in Claude, including Microsoft 365, Salesforce, DocuSign, Box, S&P Global, Morningstar, and more.
@@ -77,24 +79,6 @@ Claude for Financial Advisors is designed so that the advisor stays in control, 
 When Claude handles administrative tasks like meeting prep, follow-up drafts and pipeline review, advisors can spend more of their time serving clients. Practices can expand their customer base, and offer more of the services they need, like tax, estate, insurance, and retirement planning.
 
 Here’s what customers and ecosystem partners have told us about working with Claude:
-
-![zocks](https://assets.claude.com/05a6a0c1132f543d0537102984022c0c90774dde.png)
-
-> “Good financial advice depends on knowing what’s going on in a client’s life, not just what’s in their accounts,” said Mark Gilbert, CEO and Co-founder of Zocks. “The expanded collaboration between Claude and Zocks brings together data and personal client context that used to be fragmented across sources and systems. Now, every task and analysis through Claude is grounded in a more complete understanding of the client. It also gives enterprise firms greater flexibility to build AI workflows around how their advisors actually work.”
-
-Mark Gilbert, CEO and Co-founder
-
-![RFG Advisory](https://assets.claude.com/b85fd6f58a1f1a493b2cc9de09044b6b2164466e.png)
-
-> “MCPs are fundamentally changing how we build technology for advisors. With Claude and Zocks integrated directly into our stack, problems that once required months of configuration and dependence on outside partners can increasingly be solved by our own development team. That gives us the freedom to move faster, work with best-in-class partners, and build around the way advisors actually operate. Instead of asking advisors to adapt to technology, we can make the technology adapt to them.”
-
-Dr. Jordan Hutchison, Vice President of Technology and Operations
-
-![Wealthbox](https://assets.claude.com/31be98f5c18121a5063482dbcb91cd4bb812e9c7.svg)
-
-> “Advisors have spent years building deep client context in Wealthbox. This lets them bring that context straight into Claude and put a frontier model to work on it, such as preparing for meetings, handling follow-up, drafting communications, while everything stays connected to the CRM their practice runs on."”
-
-John Rourke, CEO and Co-Founder
 
 ![BlackRock](https://assets.claude.com/d72d42304889c5ecd4f2ba410dfde53b13255b97.svg)
 
@@ -204,26 +188,6 @@ Dr. Jordan Hutchison, Vice President of Technology and Operations
 
 John Rourke, CEO and Co-Founder
 
-![BlackRock](https://assets.claude.com/d72d42304889c5ecd4f2ba410dfde53b13255b97.svg)
-
-> “Advisors are navigating increasingly complex client needs while facing an accelerating pace of change across markets and technology. Our work with Anthropic is an important step in our broader effort to bring BlackRock’s portfolio intelligence and asset allocation expertise to more advisors to help them scale their business and build better portfolios. By making our institutional-quality portfolio analytics more accessible, we are helping more advisors leverage our portfolio intelligence so they can spend more time focused on client relationships.”
-
-Jaime Magyera, Head of US Wealth & Retirement Businesses
-
-![Mercer Advisors](https://assets.claude.com/e417bbb81bf909eb4ebe19fe0dee25370dbfd28e.svg)
-
-> “Anthropic builds AI aligned with human values. Mercer Advisors builds family offices aligned with client interests. That shared obsession is core to both firms and anchors our partnership. Claude helps our teams to work seamlessly across clients’ financial lives, while judgment and accountability stay with the advisor. That is how AI should work in any profession built on trust.””
-
-Daniel Gourvitch, President
-
-![Rockefeller Capital Management](https://assets.claude.com/70a6a06de8cab56f6dea00611e665aa99e4d17a4.svg)
-
-> “We are pleased to see Anthropic’s continued investment in capabilities tailored to the unique needs of financial advisors. Our collaboration is rooted in a shared belief that technology should support advisors, not replace them, helping them navigate complexity and more efficiently serve clients while keeping human judgment and discretion at the forefront.”
-
-Ashley McCarthy, Chief Operating Officer & Counsel-Managing Director
-
-1/18
-
 ## **Getting started**
 
 The advisor plugin is available today. We recommend Enterprise plans for registered investment advisers, because it includes the audit logs that support recordkeeping. If you already have an Enterprise license, open Cowork and find "Claude for Financial Advisors" in the plugin browser, and install it and follow the guided setup to connect your tools (or install from the [marketplace here](http://github.com/anthropics/claude-for-financial-advisors)).
@@ -233,47 +197,3 @@ If you don't have an Enterprise license, request one using this [form](https://f
 Learn more [at our solutions page](https://claude.com/solutions/financial-services#financial-advisors) and join [our webinar](https://claude.com/resources/webinars/inside-claude-for-financial-advisors) this Friday 9/18 at 11AM ET.
 
 *This article was originally published on September 14, 2026. It has been updated to include additional connectors from Anthropic partners.*
-
-Article
-
-Oct 26, 2026
-
-### Expanding Claude for Nonprofits
-
-Our new Claude for Nonprofits plugin brings new skills to every verified nonprofit organization, taking on the operational work that stretches small teams across fundraising, marketing, and hiring.
-
-Article
-
-Oct 23, 2026
-
-### Claude Cowork and chat come together for Enterprise
-
-Claude Enterprise
-
-Article
-
-Oct 23, 2026
-
-### Claude Duet Safety, Privacy, and Security
-
-Claude Duet is a proactive agent that works for you, even while you’re away. It builds on two layers of protection: safety training in the Claude model itself and the safeguards that exist in products like Claude Code and Claude Managed Agents. On top of those, we added new protections for working across your accounts and acting on your behalf.
-
-Article
-
-Oct 22, 2026
-
-### The full Claude Platform, available on Google Cloud
-
-Use Claude Models on Google Cloud (Anthropic managed) to access Claude Platform features with Google Cloud authentication, billing, and commitment retirement.
-
-Claude Platform
-
-## Transform how your organization operates with Claude
-
-[See pricing](https://claude.com/pricing#api)[Contact sales](https://claude.com/contact-sales)
-
-### Get the developer newsletter
-
-Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.
-
-Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.

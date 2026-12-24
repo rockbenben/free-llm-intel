@@ -404,11 +404,11 @@ print(outputs[0].outputs[0].text)</code></pre>
 <p>One protocol note on Struct-IR. The benchmark indexes millions of objects per schema and first-stage in-schema Recall@5 is around 0.04, so end-to-end retrieve-then-rerank is almost entirely recall-bound and separates rerankers poorly. We instead inject all gold documents alongside the 30 hardest first-stage distractors, which isolates field-constrained discrimination from retrieval coverage. Numbers under that pool are not comparable to the SSRB retrieval leaderboard.</p>
 <h3>Efficiency</h3>
 <p>Measured on a single NVIDIA A100, batch size 1, top-100 listwise inputs, FlashAttention-2.</p>
-<p>jina-reranker-v3.50.072 s</p>
+<table><thead><tr><th>Model</th><th>Latency (s)</th></tr></thead><tbody><tr><td>jina-reranker-v3.5</td><td>0.072</td></tr><tr><td>jina-reranker-v3</td><td>0.075</td></tr></tbody></table>
 <p>Mean query and document lengths are short here, so the listwise pass is already cheap.</p>
 <p><img src="https://cms.jina.ai/content/images/2026/08/v35_lat_nq_r3.png" alt="Bar chart comparing mean listwise reranking latency of v3 and v3.5 on BEIR Natural Questions"></p>
 <p>Short-context regime, BEIR Natural Questions, with mean query and document lengths of 10.3 and 145.5 tokens over 254 timed queries. Mean latency for top-100 listwise reranking drops from 371 ms to 305 ms, a 1.22× speedup, and document throughput rises from 270 to 328 docs/s.</p>
-<p>jina-reranker-v3.510.300 s</p>
+<table><thead><tr><th>Model</th><th>Latency (s)</th></tr></thead><tbody><tr><td>jina-reranker-v3.5</td><td>10.300</td></tr><tr><td>jina-reranker-v3</td><td>16.100</td></tr></tbody></table>
 <p>Same listwise pass, long documents: v3.5 is 1.56x faster than v3.</p>
 <p><img src="https://cms.jina.ai/content/images/2026/08/v35_lat_aila_r3.png" alt="Bar chart comparing mean listwise reranking latency of v3 and v3.5 on RTEB AILACasedocs"></p>
 <p>Long-context regime, RTEB AILACasedocs, with mean query and document lengths of 689.8 and 1,904.0 tokens over 48 timed queries. Mean latency drops from 16.1 s to 10.3 s, a 1.56× speedup, and prefill throughput rises from 11.9k to 18.6k tokens/s. Hybrid attention pays off most when candidate passages are long.</p>

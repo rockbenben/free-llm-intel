@@ -5,79 +5,11 @@ original_title: Kimina-Prover-RL
 url: https://huggingface.co/blog/AI-MO/kimina-prover-rl
 date: 2025-08-14
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 186031ebcaf6
+body_sha: cca053e2388b
 ---
-
-# Kimina-Prover-RL
-
-Team
-
-Article
-
-					August 14, 2025
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 **A slimmed-down training pipeline from Kimina Prover, with core features and full compatibility with verl.**
 
@@ -85,7 +17,7 @@ Article
 
 We are happy to introduce kimina-prover-rl, an open-source training pipeline for formal theorem proving in Lean 4, based on a structured reasoning-then-generation paradigm inspired by DeepSeek-R1.
 
-This training pipelinee is a simplified version of the system we used to train [Kimina Prover](https://huggingface.co/blog/AI-MO/kimina-prover), preserving the key components of the system and offering full compatibility with the open-source Verl framework.
+This training pipeline is a simplified version of the system we used to train [Kimina Prover](https://huggingface.co/blog/AI-MO/kimina-prover), preserving the key components of the system and offering full compatibility with the open-source Verl framework.
 
 It is released as part of a [fork of Verl](https://github.com/project-numina/kimina-prover-rl/tree/main/recipe/kimina_prover_rl) containing the complete training recipe in `recipe/kimina-prover-rl`, allowing anyone to reproduce our experiments or adapt the setup to their own models and datasets. All information to setup and launch the pipeline can be found in the [README](https://github.com/project-numina/kimina-prover-rl/blob/main/recipe/kimina_prover_rl/README.md) of the recipe.
 
@@ -93,6 +25,8 @@ As a result of this training pipeline, we are releasing two models:
 
 - **[AI-MO/Kimina-Prover-RL-1.7B](https://huggingface.co/AI-MO/Kimina-Prover-RL-1.7B)**, a 1.7B-parameter model that achieves **76.63% Pass@32** on the MiniF2F benchmark — setting a new state of the art for open-source models in this size category
 - **[AI-MO/Kimina-Prover-RL-0.6B](https://huggingface.co/AI-MO/Kimina-Prover-RL-0.6B)**, a 0.6B-parameter model that achieves **71.30% Pass@32** on the MiniF2F benchmark — also setting a new state of the art for open-source models in this size category.
+
+*Note: the source reports 76.63% for the 1.7B model in the introduction, but its results table gives 76.23% without error correction and 77.87% with correction. Both published figures are retained.*
 
 ## Introduction
 
@@ -151,8 +85,8 @@ theorem number_theory_4487 : {p : ℕ | p.Prime ∧ ∃ a b, p = a ^ 4 - b ^ 4} 
 
 The core idea of our reasoning training pipeline is to structure the LLM output into two stages. One thinking block followed by one lean4 block:
 
-- A reasoning block ( ... )
-- A Lean 4 code block
+1. A reasoning block (`<think>...</think>`)
+2. A Lean 4 code block
 
 ```
 <think>
@@ -189,8 +123,8 @@ To make training more informative, we have added an **error correction mechanism
 
 When a rollout fails (e.g., due to a Lean error or incorrect proof), we:
 
-- Store the full prompt, response, and Lean feedback.
-- Create a **new training sample** where the model is explicitly prompted to revise its previous reasoning/code.
+1. Store the full prompt, response, and Lean feedback.
+2. Create a **new training sample** where the model is explicitly prompted to revise its previous reasoning/code.
 
 This encourages the model to learn from failure signals as lean feedback is provided during the training.
 
@@ -202,7 +136,7 @@ Because multi-turn responses can get long, we allow only one error-fix turn and 
 
 The work **Understanding R1-Zero-Like Training: A Critical Perspective** claims there's optimization bias in GRPO, that leads to artificially longer responses, especially for incorrect outputs.
 
-We also noticed this behaviour during our experimentations and we used DrGPO for our optimization. DrGRPO aggregates token-level losses by normalizing with a global constant to eliminate length bias.
+We also noticed this behaviour during our experimentations and we used DrGRPO for our optimization. DrGRPO aggregates token-level losses by normalizing with a global constant to eliminate length bias.
 
 The configuration file provided in the repository is for a 8 GPUs setup.
 
@@ -251,19 +185,3 @@ By combining structured reasoning, format rewards, and error correction, we achi
 Alongside the models, we are also releasing a [fork of Verl](https://github.com/project-numina/kimina-prover-rl/blob/main/recipe/kimina_prover_rl) containing the full training recipe in `recipe/kimina-prover-rl`, so the community can reproduce our results or adapt the pipeline to their own datasets and models.
 
 We hope this release will serve as a solid foundation for the community to experiment with RL training in formal reasoning, and to push the limits of open-source automated theorem proving in Lean 4.
-
-## Models mentioned in this article 5
-
-## Datasets mentioned in this article 2
-
-More from this author
-
-## Kimina-Prover: Applying Test-time RL Search on Large Formal Reasoning Models
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/661d3f3e85f70e208d6f20db/kaXbnZDekN1gPzmRG_aFV.png)
-
-56
-
-July 10, 2025
-
-### Community

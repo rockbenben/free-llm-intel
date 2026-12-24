@@ -5,36 +5,12 @@ original_title: Getting the Source Right, Not Just the Fact: Source-Aware Verifi
 url: https://huggingface.co/blog/MultiverseComputingCAI/getting-the-source-right-not-just-the-fact-source
 date: 2026-09-29
 lang: zh
-captured: 2026-10-10
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: fb134a002813
+body_sha: 59cb5d55afd8
 ---
-
-# 把来源弄对，而不只是把事实弄对：面向 MCP Agent 的 source-aware 校验
-
-团队
-
-文章
-
-发布于
-					September 29, 2026
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 使用工具的 LLM agent 不再只从单篇检索到的段落里取信息。借助 [Model Context Protocol (MCP)](https://modelcontextprotocol.io)，一个 agent 可以调用搜索工具、查看结构化的患者或账户记录、查询数据库、拉取元数据，然后把这一切编织进同一个回答。这让那个关于事实性的老问题比看上去更微妙。为核查 LLM 回答而建立的绝大多数系统，从 [RAGAS faithfulness](https://github.com/explodinggradients/ragas) 到 MiniCheck、AlignScore、SummaC 这类细粒度检查器，问的都是：一旦可用证据被汇总到一处，某条论断是否被这些证据支撑。在它们的常见形态里，这些系统并不告诉我们每条论断是由哪个 MCP 工具输出支撑的，也不告诉我们那是不是回答里所点名的来源。
 
@@ -99,76 +75,3 @@ ProvenanceGuard 是一个生成后（post-generation）校验层，架在一个�
 ProvenanceGuard 还以海报形式在 [UC Berkeley 举办的 Agentic AI Summit 2026 上做过展示](https://github.com/aalvsz/provenanceguard/blob/main/poster/ProvenanceGuard_Agentic_AI_Summit_2026_Berkeley.pdf)。
 
 想要完整的技术细节吗——包括路由与 NLI 的推导、校准的消融实验、多来源的压力切片，以及完整的结果表格？请在 [Hugging Face](https://huggingface.co/papers/2606.18037) 上阅读完整论文，或者联系我们团队，聊聊把 source-aware 校验用到你自己的 agent 上。
-
-
-
-
-
-
-
-
-
-
-
-
-### 社区
-
-Nomad-link-id
-
-10 天前
-
-对 MCP agent 真正要紧的失败模式比"幻觉"更安静：某条论断在汇总后的工具输出里的*某处*是真的，却被归到了错误的来源。
-
-那种情况下，source-blind 的 faithfulness 依旧可以亮绿灯——这个事实在那锅汤里存在着。source-aware 校验是契约层面的升级：在论断拆解、支撑检查和归属检查的全程保留 tool/source ID，然后给出放行或拦截，并附上复审者真能检视的逐条论断来源判定。
-
-给正在接入 MCP 的团队一个实际的追问：当你的 eval 说"grounded"时，它指的是被任意一个工具输出支撑，还是被回答所点名的那个来源支撑？这是两道不同的发布关卡。在多工具配置里，只有后者能在人类相信这条引用之前抓到跨来源混同。
-
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/68aea9113e6515ab6246bc1a/Nw5J61eDhzNo-aHDvCzlg.jpeg)](https://huggingface.co/ander-alvarez)
-
-
-ander-alvarez
-
-文章作者
-
-10 天前
-
-你好，谢谢你的评论。你把问题的要害抓得很准。对 ProvenanceGuard 来说，一条论断是"grounded"意味着它被回答所点名或所暗示的那个来源支撑。在工具输出里的别处找到这个事实并不够。在退款窗口那个例子里，政策文档支撑了这个事实，但回答把它记在账户记录名下，所以我们标出这处不一致，并给出来源判定。
-
-mghwaz
-
-10 天前
-
-
-编辑于 10 天前
-
-我粗读了一遍论文，但没找到任何与"用更便宜的 llm agent 来做 source aware judge"的对比。以下是我对论文的理解；
-
-- 一个 LLM 调用多个工具，并用它们的输出生成回答，其中可能陈述许多条论断
-- 一条论断可以由（一个或多个）工具的输出支撑，却被错误地归到另一个来源上。
-- 基本上是把回答拆成论断，并用 embeddings 为每条找到一个可能的支撑来源。
-- 用 NLI 与 random forest 检查所选来源是否支撑该论断；
-- 同时在回答里检查该论断是否被归到了正确的来源。
-
-看起来，(2 - 5) 这几步似乎能在 lifecycle 里用基本的 prompts 就完成，前提是你拥有那个执行 agent。如果不是，也可以通过 harness 里的 hooks 以插件形式实现。你们有没有这方面的对比。说到底，random forest 以及这一整套 eng/plumbing，相比"对 traces+ans 再做一次 llm 调用"到底买到了多少东西？
-
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/68aea9113e6515ab6246bc1a/Nw5J61eDhzNo-aHDvCzlg.jpeg)](https://huggingface.co/ander-alvarez)
-- [![](https://huggingface.co/avatars/72f6f613035501a07c402999e7718f5f.svg)](https://huggingface.co/mghwaz)
-
-
-ander-alvarez
-
-文章作者
-
-9 天前
-
-你好，这个问题很合理。一个 source-aware 的 LLM judge 可以完成这些检查，而我们在论文里没有报告与某个更便宜方案的直接对比。
-
-不过，我们的部分动机在于：引入一个 LLM judge 本身就可能给出不一致的判定，或者把来源搞混（正是我们想要抓的那一类错误）。因此第二次 LLM 调用会引入它自己的新错误。ProvenanceGuard 用显式的来源追踪和经过校准的支撑检查，来减少对另一次生成式判断的依赖。你建议的这个对比确实是一项有用的后续研究，可以量化在 accuracy、延迟和成本上的收益。
-
-上传：把图片、音频和视频拖进文本输入框、粘贴，或
-
-点击此处
-
-.
-
-在此轻点或粘贴即可上传图片

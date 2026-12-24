@@ -3,13 +3,15 @@ vendor: anthropic
 title: Claude Tag is now generally available in Slack
 original_title: Claude Tag is now generally available in Slack
 url: https://claude.com/resources/articles/claude-tag-generally-available-in-slack
-date: 2026-12-09
+date: 2026-12-08
 lang: en
-captured: 2026-12-10
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 9599c38b2629
+body_sha: b47215dfe31e
 ---
+
+Tag @Claude in Slack like a teammate or have it monitor a channel to triage, investigate, and finish work alongside your team.
 
 ![Mila asks @Claude in Slack to sum up the week's feedback, and Claude replies with a finished checklist](https://assets.claude.com/2d4ad15aee741526041fa24df17a825b7e721d37.png)
 
@@ -56,47 +58,3 @@ Claude Tag is available on Team and Enterprise plans. An Owner [sets up Claude T
 Claude Tag isn't available to organizations with zero data retention, customer-managed encryption keys, or the HIPAA configuration for Claude Code and Cowork, and it doesn't support data residency. It isn't covered by the BAA, so it's only for work that doesn't involve protected health information. The [Help Center (opens in new tab)](https://support.claude.com/en/articles/15594475-what-is-claude-tag) and [security and data docs (opens in new tab)](https://claude.com/docs/claude-tag/concepts/security-and-data) cover the details.
 
 Start with a busy triage or on-call channel: add Claude there and tag it on the next request.
-
-Article
-
-Dec 9, 2026
-
-### Keep agents working while they wait for tools
-
-Claude Platform Claude Managed Agents
-
-Article
-
-Dec 9, 2026
-
-### Find and build on artifacts your coworkers share
-
-A new Explore page helps your team find what coworkers share, plus a public page for ideas
-
-Claude apps
-
-Article
-
-Dec 9, 2026
-
-### Claude Enterprise supports Microsoft Purview sensitivity labels (MIP)
-
-Claude Enterprise Claude apps
-
-Article
-
-Dec 8, 2026
-
-### Workload Authorization Grant: an open standard for secure agent access
-
-Claude Managed Agents Claude Tag
-
-## Transform how your organization operates with Claude
-
-[See pricing](https://claude.com/pricing#api)[Contact sales](https://claude.com/contact-sales)
-
-### Get the developer newsletter
-
-Product updates, how-tos, community spotlights, and more. Delivered monthly to your inbox.
-
-Please provide your email address if you'd like to receive our monthly developer newsletter. You can unsubscribe at any time.

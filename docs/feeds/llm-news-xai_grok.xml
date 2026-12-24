@@ -7,10 +7,422 @@
     <language>zh-cn</language>
     <generator>crawler_llm_intel.py (free-llm-intel)</generator>
     <atom:link href="https://free-llm-intel.aishort.top/feeds/llm-news-xai_grok.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 16 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>让智能体有序协作：一个月内为 Android 完成 6,806 个 PR</title>
+      <link>https://grok.com/news/how-we-built-grok-android</link>
+      <guid isPermaLink="true">https://grok.com/news/how-we-built-grok-android</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Bringing order to agents: 6,806 PRs in a month for Android</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/74ab1698bf80&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/74ab1698bf80&amp;lang=en">English</a></p>
+<p>两名工程师、七个协同工作的 Grok Build Projects，以及让 agent 编写的 Kotlin 代码保持一致的构建规则。</p>
+<p>当我们着手开发 <a href="https://play.google.com/store/apps/details?id=ai.x.grok.build">Grok Build 的 Android 伴侣应用</a>时，目标是尽快在行为和用户体验方面实现与成熟的 <a href="https://apps.apple.com/app/cursor/id6767085653">iOS</a>、<a href="https://cursor.com/agents">Web</a> 和<a href="https://grok.com/product/build">桌面</a>应用一致。我们依靠两名工程师和七个 Grok Build Projects 组成的协作网络完成开发。一名工程师专注于产品方向和软件生产体系，另一名负责架构和约束机制。几乎所有其余工作，包括编写、测试、审查和发布代码，都由 Project agent 完成。</p>
+<p>一个月内，这些 Projects 合并了 6,806 个 PR，平均每天约 220 个。由于代码产出速度如此之快，我们自己的工程工作主要用于确保代码保持一致性、可测试性和良好的结构。</p>
+<p>累计 PR 数：Projects 一个月内合并的 PR。</p>
+<p><strong>给工程团队的要点速览</strong></p>
+<ul><li><strong>使用多个 Projects，而不是一个庞大的 agent 群。</strong> 让每个 Project 负责一个目录或系统，跨边界的工作通过消息传递，而不是相互修改代码。</li><li><strong>由 Projects 负责协调。</strong> 多名工程师可以共同指导同一个 Project（包括通过 Slack），而 Projects 处理任务分发、既定决策、进度跟踪和任务委派。</li><li><strong>将规则编码到构建过程中，而非仅写在文档中。</strong> agent 一次只读取少量文件，并模仿附近的代码模式。应将边界落实到构建系统（此处为 Bazel）、编译器可见性、API 契约和 lint 检查中。</li></ul>
+<h2><a href="https://grok.com/news/how-we-built-grok-android#how-we-used-projects">我们如何使用 Projects</a></h2>
+<p>一个 Grok Build <a href="https://docs.grok.com/build/agents-window/help/ai-features/projects">Project</a> 包含一个协调 agent、其指挥的工作 agent，以及它们的任务、共享 Library 和你添加的自动化任务。我们向 Projects 不断提交请求、触发事件和自动化任务，由协调者跟踪并逐一委派。</p>
+<p>Projects 提供了必要的组织结构，使我们可以像管理一个真正协同运作的工程组织那样调度 agent。</p>
+<table><thead><tr><th>能力</th><th>我们的用法</th></tr></thead><tbody><tr><td>多工程师协作与 Slack</td><td>两名工程师在同一组 Projects 中工作，直接通过 Slack 和 Grok Build 指导它们。</td></tr><tr><td>Project 之间的消息通信</td><td>当工作跨越边界时，各个 Project 通过消息与其他 Project 沟通。</td></tr><tr><td>协调者与工作 agent 的层级</td><td>各协调者负责分发任务、贯彻既定决策，不直接编写代码；工作 agent 负责开发、审查、测试和合并。</td></tr><tr><td>共享 Library 与 Project 记忆</td><td>进度跟踪表、既定决策及从以往错误中总结的经验集中保存在各个 Project 都能读取的位置。</td></tr><tr><td>结构化问题表单</td><td>高风险决策和产品选择以简短表单呈现给工程师，其中包含备选方案和建议。</td></tr><tr><td>多种运行环境</td><td>工作 agent 在本地计算机、默认云虚拟机以及专用资源池中运行。专用资源池的镜像中包含 Android 模拟器、已预热的 Bazel 缓存及测试账户。</td></tr><tr><td>事件驱动唤醒与定时调度</td><td>协调者和工作 agent 在收到 CI 结果、PR 审查、合并队列事件或达到计划时间时被唤醒。大约 17% 的提交在太平洋时间凌晨 0 点到 6 点之间合并，且均已审核为安全、低风险的提交。</td></tr></tbody></table>
+<h2><a href="https://grok.com/news/how-we-built-grok-android#coordinating-across-projects">Project 之间的协调</a></h2>
+<p>每个 Project 负责一个目录或系统，因此每个问题或 Bug 都有明确归属。初始化 Project 时，我们会告诉它自身的职责，以及它能联系的其他 Project 各自负责什么。</p>
+<ul><li><strong>Requirements &amp; Parity（需求与行为对齐）</strong>是工程师的主要联络点。它维护需求文档以及与 iOS、桌面和 Web 版本的行为对齐进度，向其他 Projects 分派工作，并协调合并门禁。iOS 与 Android 之间的每项差异都有单独的文件，称为差异条目（gap row）。</li><li><strong>两个 Android 开发 Projects：</strong> 分别负责设计系统、订阅、源代码管理和核心聊天功能等领域。在不同时间点，所负责的领域会互换。</li><li><strong>iOS Dev</strong> 负责 iOS 应用，回答关于 iOS 实际行为的事实性问题。当我们希望调整整体产品行为，或 Android 中出现了优于 iOS 的不同实现时，它会更新 iOS。</li><li><strong>Android VMs</strong> 管理自托管模拟器资源池，以及我们进行构建和测试所使用的虚拟机镜像。</li><li><strong>In-App Purchase Health</strong> 在真实手机上进行实际购买测试，并与其他应用客户端的结果比较。</li><li><strong>Mobile Releases</strong> 负责所有构建、发布操作和 CI 任务，以及 Google Play 商店中的应用页面。</li></ul>
+<p>各 Project 在任意时间平均拥有 5 至 20 个活跃工作 agent，而其中一个 Android Dev Project 的活跃工作 agent 峰值达到了 500 个。</p>
+<p>演示：Projects 协同示意图。两名工程师通过 Slack 和共享 Library 指导 Requirements &amp; Parity、两个 Android Dev Projects 和 iOS Dev；这些 Projects 再通过消息与 Android VMs、In-App Purchase Health 和 Mobile Releases 沟通，所有工作均需通过 CI、审查和设备运行等共享合并门禁。</p>
+<p>几条规则让这些 Projects 能够井然有序地协同工作：</p>
+<ul><li><strong>任何 Project 都不修改另一个 Project 的代码。</strong> 当 Android 需要了解 iOS 的某项事实时，它向 iOS Dev 询问，然后由第二个独立审阅者在代码中验证答案。当规范涉及发布时，Requirements &amp; Parity 会在合并前将变更差异发送给 Mobile Releases 审查。资源池发生故障时，问题连同机器 ID 和故障现象一起交给 Android VMs。</li><li><strong>每个 PR 都通过相同的合并门禁</strong>，无论它由哪个 Project 创建：CI、Bugbot、对最终提交进行审查 bot 检查、独立初审以及设备运行验证。如果 CI 在某个下午漏掉了一项检查，我们就一次性向所有 Projects 发出一条规则。</li><li><strong>每次冲突都会形成新的边界规则。</strong> 两条任务线曾同时认领同一个差异条目，因此我们制定了规则：<em>认领自己目录之外的条目前先询问。</em> 在一次代码合并之后紧接着有一个文档 PR 引入了过时内容，于是新增规则：<em>代码 PR 合并后，对照 main 分支重新阅读该条目。</em></li><li><strong>工程师保持在高层决策层面。</strong> 低风险和中等风险工作由 agent 自主发布。高风险变更、产品取舍以及涉及仓库之外的事项，则通过问题表单提交给工程师。</li></ul>
+<h2><a href="https://grok.com/news/how-we-built-grok-android#inside-an-android-build-project">Android 开发 Project 的内部结构</a></h2>
+<p>在每个 Android 开发 Project 内，我们将判断、开发、审查和合并分离。扁平式 agent 群很容易持续发生冲突，因此清晰的层级结构让每天的 PR 流转保持顺畅。</p>
+<p>演示：Android 开发 Project 示意图。顶层协调者与 Project 记忆配合，指挥聊天、源代码管理、平板端、设置和登录各条任务线的协调者；后者管理功能切片开发 agent、独立审查 agent 以及测试与复现 agent，最终由合并门禁 agent 和仪表板 agent 收尾。</p>
+<ul><li><strong>顶层协调者</strong>从不编写生产代码。它拆分工作、委派给产品任务线、应用 Project 记忆中的既定决策，只将新出现的决策通过问题表单上报。</li><li><strong>任务线协调者</strong>按产品领域分配（例如聊天、源代码管理、平板端、设置、登录），负责自己的需求、差异和 PR。每条任务线可以自行合并文档、测试和最多包含 150 行生产代码（实际进入生产环境的代码）的代码 PR。为减少往返等待，我们把这个上限从 30 行提高到 150 行。规模更大或涉及架构的 PR 由顶层协调者处理。</li><li><strong>功能切片开发 agent</strong> 每次接受一份独立完整的任务说明（目标、目标文件、需求 ID、完成标准），并创建一个范围明确的 PR。</li><li><strong>独立审查 agent</strong> 不编写自己所审查的任何代码。每个 PR 都针对最终提交进行一次对抗式审查，发现的问题按严重程度排序。</li><li><strong>测试与复现 agent</strong> 从专用资源池中认领一台 Linux 虚拟机，使用真实测试账户连接线上后端登录，并在 PR 中附上 UI 验证证据。</li><li><strong>合并门禁 agent</strong> 在每个 PR 加入队列前实时核查。<strong>仪表板 agent</strong> 实时更新一个统一的仪表板：<em>可合并</em>、<em>进行中</em>、<em>等待工程师处理</em>。</li></ul>
+<h2><a href="https://grok.com/news/how-we-built-grok-android#rules-the-codebase-enforces-for-agents">代码库为 agent 强制执行的规则</a></h2>
+<p>大多数代码库假设人类工程师脑中有整个应用的模型。然而，每当一个 agent 启动，它接到的只是一个任务、少量已打开的文件，并且没有全局记忆。因此，它会模仿附近可运行的模式，选择能通过编译并满足需求的最短路径。</p>
+<p>我们根据这一现实设计了 Android 代码库，并把该架构命名为 Dunedroid。它将内部 Electron 框架 Dune 的设计原则适配到 Android 的原生工具中，包括 Bazel、Kotlin、detekt 和 Android Lint。</p>
+<h3><a href="https://grok.com/news/how-we-built-grok-android#write-a-module-extract-the-rules-delete-it">编写一个模块、提炼规则，再删除它</a></h3>
+<p>早期，我们每次构建一个模块。先让 agent 编写模块，详细审查代码，再让 agent 将反馈转化为可强制执行的规则，包括 lint 检查、类型和 API 约束。然后删除模块，从头重新生成。一旦能干净地生成单个模块，就将规模扩大到每次三个模块，再把具体执行工作交给 Project 协调者。</p>
+<p>随着 agent 持续运行，任何临时反馈都被转化为新的静态检查规则，例如禁止在 Composable 中采用某一种状态修改方式。随后，工作 agent 将各项规则应用到新代码中，也追溯应用到已有模块。</p>
+<h3><a href="https://grok.com/news/how-we-built-grok-android#the-strictest-check-that-fits">选用适用的最严格检查方式</a></h3>
+<p>风格指南中的规则只有被 agent 读到才会起作用，否则构建仍然能够通过。因此，Dunedroid 采用适用的最严格的确定性检查来强制执行每项规则，优先考虑编译器和 Bazel，其次是 linter，再其次才是审查或文档。当代码审查两次发现相同错误时，就将对应规则提升到更严格的检查层级。人工深入审查中发现的每一种错误模式，都会成为 detekt 检查、Bazel 规则或需求，使今后的 agent 遇到这种问题时立即触发构建错误。</p>
+<p>演示：规则强制执行层级，由强至弱依次是编译器类型与可见性、Bazel 模块规则、自动 lint 检查、测试与 CI 门禁，以及代码审查与文档。</p>
+<h3><a href="https://grok.com/news/how-we-built-grok-android#bazel-enforces-module-boundaries">Bazel 强制保障模块边界</a></h3>
+<p>应用被划分为 core/ 和 feature/ 下的 302 个 Bazel 模块，每个模块均有一个公开 API 根目录及一个 impl 模块。Bazel 对所有依赖进行两次检查：先在加载 BUILD 文件时检查一次，再利用构建 aspect 检查一次，从而防止任何依赖绕过宏中的规则。</p>
+<p>演示：Bazel 模块边界示意图。每个 feature 模块都有一个公开 API 和一个 impl 模块，禁止跨 feature 导入 impl；feature 可以依赖 core，但 core 不得依赖 feature；Gson、Guava 和 kotlin-reflect 的传递依赖也会被阻止。</p>
+<ul><li><strong>隔离。</strong> feature 不得导入其他 feature 的 impl，core/ 永远不依赖 feature/。被禁止的库（Gson、Guava、kotlin-reflect），即使作为传递依赖也会被阻止。重量级库（网络、崩溃报告、功能开关）则限定在其所属模块内。</li><li><strong>有时效的例外。</strong> 任何扩大允许列表范围的 PR，都必须包含 approved-by 行和 until 到期日期。日期一旦过期，所有 PR 都不能通过，直到有人移除或续期该例外。</li><li><strong>零基线 lint 检查。</strong> detekt 在没有基线文件的情况下运行，自定义规则直接强制执行应用结构。<code><em>Screen</code> 的 ViewModel 装配与纯 <code></em>Content</code> UI 分离，路由键仅携带 ID，账户和团队的依赖注入（DI）图也保持独立。</li></ul>
+<h3><a href="https://grok.com/news/how-we-built-grok-android#leaning-on-kotlins-explicit-api-mode">充分利用 Kotlin 的显式 API 模式</a></h3>
+<p>人类团队往往为了避免编写样板代码而降低编译器和项目的严格程度，但 agent 并不介意，因此我们反而提高了严格程度。Kotlin 的显式 API 模式要求各处都显式声明可见性修饰符，引导代码默认采用 internal。agent 甚至调整了我们的 DI 设置以支持该模式。</p>
+<p>这样，审查者可以专注于公共接口，将内部代码视为可替换的实现细节。最坏情况下，一个糟糕的内部类也只是无法外溢的局部技术债。编译期检查还会阻止 api 模块内部采用更窄的可见性，因此审查时意外的 API 变更会格外醒目。由于每个 UI feature 的入口点形式都相同，肉眼便能轻松看出偏离之处。</p>
+<h3><a href="https://grok.com/news/how-we-built-grok-android#requirements-and-gap-rows-checked-by-ci">由 CI 检查需求和差异条目</a></h3>
+<p>为实现行为对齐，agent 审查了 iOS 应用、后端及 CI，然后构建了一个包含 7,354 个稳定需求 ID 的需求树，例如 R3.8-4 或 M22-7。ID 的含义永远不会变更，文档与代码不一致时以代码为准。</p>
+<p>因为每个差异条目都有单独的文件，并行 PR 不会发生冲突。每个条目记录一个状态（built、plug、missing、out 或 deviation）及一个严重程度（High、Medium 或 Low），CI 通过三种方式对照应用检查状态及严重程度。</p>
+<ul><li><strong>经过编译验证的占位组件。</strong> 尚未完成的 UI 置于 <code>Plug(gap = &quot;&lt;id&gt;&quot;)</code> composable 中，该组件在发布构建中不渲染任何内容。CI 要求 Plug 调用位置与 plug 差异条目一一对应，且发布时两者都必须为零。</li><li><strong>偏移检查。</strong> 如果某份文档引用了不存在的 ID、留下失去关联的需求、引用缺失的 Kotlin 符号或文件，或 Android 功能开关的默认值与 iOS 不一致而没有 deviation 条目，CI 都会失败。</li><li><strong>严重程度门禁。</strong> 设备验证所发现的小型体验差异，其出现速度和各任务线解决它们的速度一样快。因此，Low 条目只记录而不阻塞，只有 High 和 Medium 条目会阻止发布。</li></ul>
+<h2><a href="https://grok.com/news/how-we-built-grok-android#what-went-wrong-and-what-fixed-it">哪些地方出了问题，又是如何修复的</a></h2>
+<p>我们能依靠两名工程师运营一个完整的平台客户端，是因为我们的专业知识与判断都已落实在 Project 边界和每个 PR 的检查中。即使如此，仍有一些问题越过了全部通过的 CI 门禁。</p>
+<h3><a href="https://grok.com/news/how-we-built-grok-android#blind-parity-imports-the-wrong-optimizations">盲目追求行为对齐，会引入错误的优化</a></h3>
+<p>将 iOS 严格视为客观标准，会造成生硬的表面一致性。有的只是 Android 底部面板上出现 iOS 风格的关闭按钮，有的却是真正的性能陷阱。iOS 预先将可见的 agent 聊天内容加载到内存，使其打开得更快。agent 将这种预取机制移植到了 Android，但我们的本地持久化层并不需要它。基准测试显示，与不进行预取相比，预取反而拖慢了应用启动速度。</p>
+<p>此后，我们仅将行为对齐规范限定为面向用户的行为，各平台内部实现由该平台自行决定。同时，我们开始在目标平台上对优化措施进行基准测试，再决定是否保留。对于有意保留的差异，则记录为 deviation 条目，避免 agent 又试图将其改回去。</p>
+<h3><a href="https://grok.com/news/how-we-built-grok-android#agents-never-complain-about-slow-builds">agent 从不抱怨构建缓慢</a></h3>
+<p>我们的构建越来越慢，但没有任何 agent 提出这一问题。小型构建性能回退在数十个并行 agent 中叠加，每个 agent 都耐心等待着缓慢的构建，但人类工程师可能从第一天就开始抱怨。一切看起来正常，直到我们中的一人亲自操作，才发现一项微小改动的构建竟然耗时甚久。</p>
+<p>我们开始将 agent 花在等待构建和测试上的时间作为一项核心指标跟踪，现在会像对待任何其他构建故障一样对待其中的性能下降。</p>
+<h3><a href="https://grok.com/news/how-we-built-grok-android#when-android-shouldnt-mirror-ios">当 Android 不应照搬 iOS 时</a></h3>
+<p>有时，用于推导需求的 iOS 行为本身存在边缘情况 Bug，或并不适用于 Android。agent 很擅长发现这些情况，我们教它们带来三个备选方案：匹配 iOS 行为、记录一项差异，或者保留 Android 行为并同时更新 iOS。当我们选择第三种时，对 iOS 的更新任务会自动交给 iOS Dev Project。</p>
+<h2><a href="https://grok.com/news/how-we-built-grok-android#when-writing-code-isnt-the-bottleneck">当编写代码不再是瓶颈</a></h2>
+<p>一旦 agent 能够按需稳定编写优质代码，团队就无须陷入具体实现的细节。我们将时间用于决定各个 Projects 之间的工作边界、将反复出现的审查意见转化为阻止未来构建通过的检查，以及跟踪行为对齐剩余工作的消减进度。</p>
+<p>仍有一些工作没有因此变得轻松。agent 不会主动追求效率，因此构建时间和其他瓶颈仍需我们自己关注。某些从 iOS 移植到 Android 的方案并不能顺利适配，我们也必须保持留意。软件工程中仍存在棘手问题需要解决，但 Projects 确实让这次开发变得更轻松、更快速，我们也期待在现有代码库的基础上继续开发。</p>
+<p>Grok Build for Android 现已可用。<a href="https://play.google.com/store/apps/details?id=ai.x.grok.build">在 Google Play 获取</a>。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Grok Build 新增 Mac 虚拟机和 Android 模拟器支持</title>
+      <link>https://grok.com/news/grok-build-adds-mac-vms</link>
+      <guid isPermaLink="true">https://grok.com/news/grok-build-adds-mac-vms</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Grok Build adds Mac VMs and Android emulator support</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/4b886d492946&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/4b886d492946&amp;lang=en">English</a></p>
+<p>使用 Cloud Agents 为任意移动平台开发。</p>
+<p>Grok Build 中的 Cloud Agents 迎来两项重要升级。在 macOS 上（目前处于 Beta 阶段），agent 拥有独立的虚拟机，能够端到端处理 iOS 开发工作。在 Linux 上，Cloud Agents 现在支持嵌套虚拟化，可以运行 Android 模拟器和其他虚拟化环境。</p>
+<p>对于移动开发者而言，这意味着向一个 Grok Build Project 发送一条提示词，就能启动一组分布于 macOS、Linux 和 <a href="https://docs.grok.com/build/agents-window/cloud-agent/windows">Windows 机器</a>上的 Cloud Agents，让它们并行工作。你的 <a href="https://docs.grok.com/build/agents-window/cloud-agent/mobile-development">iOS 和 Android 开发任务</a>会在构建及测试完成后交付，等待审查。</p>
+<h3><a href="https://grok.com/news/grok-build-adds-mac-vms#cloud-agents-now-on-macos">Cloud Agents 现已支持 macOS</a></h3>
+<p>我们添加了 Beta 版 <a href="https://docs.grok.com/build/agents-window/cloud-agent/macos#feature-support">macOS 虚拟机</a>，让 Cloud Agents 可以构建 iOS 应用并承担原生 Mac 开发工作。每台虚拟机均预装 Xcode 和 iOS 模拟器，运行模拟器无需 Apple 账户或签名。agent 会构建应用，在模拟器中测试修改结果，再附上截图和录屏交付，让 Pull Request 能够快速完成审查与合并。</p>
+<p><a href="https://media.x.ai/v1/custom/grok-marketing-site/grokbuild-macos-vm-03-sfx-v01-27c20bb8.mp4">Grok Build Cloud Agent 在自己的 macOS 虚拟机中构建并测试 iOS 应用</a></p>
+<p>同一环境也支持 Apple 的其他平台，因此 iPadOS 和 watchOS 应用可以与 iOS 开发工作一起交付。</p>
+<h3><a href="https://grok.com/news/grok-build-adds-mac-vms#android-development-with-linux-cloud-agents">使用 Linux Cloud Agents 开发 Android 应用</a></h3>
+<p>从今天起，你可以直接在 Linux 云环境中运行完整的 Android 模拟器。这项新功能支持构建 Android 应用，通过计算机操作在模拟器中重现 Bug，并在创建 Pull Request 之前验证修复效果。现在，可以在 Android 应用的每个 Pull Request 中附上截图和视频。</p>
+<p><img src="https://grok.com/grok-marketing-site/images/news/grok-build-adds-mac-vms/android-emulator-linux-vm-v2.png" alt="Android 模拟器在 Linux Cloud Agent 虚拟机中运行"></p>
+<p><a href="https://grok.com/grok-marketing-site/images/news/grok-build-adds-mac-vms/android-ecommerce-demo-v2.mp4">Android 模拟器在 Linux Cloud Agent 虚拟机中运行</a></p>
+<p>由 Grok Build 录制：Android 模拟器在 Linux Cloud Agent 虚拟机中运行。</p>
+<p>这项功能通过在 Linux 机器上支持<a href="https://docs.grok.com/build/agents-window/cloud-agent/nested-virtualization">嵌套虚拟化</a>实现，能够让 Android 模拟器使用完整的硬件加速。</p>
+<p>嵌套虚拟化也适用于其他需要独立虚拟机的工具，如 QEMU、Firecracker microVM 和 Kata Containers。</p>
+<h3><a href="https://grok.com/news/grok-build-adds-mac-vms#ship-to-every-device-from-a-single-prompt">通过一条提示词向所有设备交付</a></h3>
+<p>Cloud Agents 覆盖了各大操作系统后，你可以通过手机或一个 Slack 对话线程，启动过去需要多台机器才能完成的工作。从<a href="https://docs.grok.com/build/agents-window/cloud-agent/mobile">手机</a>启动一个 <a href="https://docs.grok.com/build/agents-window/agent/projects">Project</a>，协调 agent 会规划工作，并分发给 macOS、Linux 和 Windows 上的 <a href="https://docs.grok.com/build/agents-window/cloud-agent">Cloud Agents</a>。等你回到笔记本电脑前，已有 Pull Request 等待审查，其中包含每项修改在模拟器中运行的截图和录屏。</p>
+<p>演示：将“在 iOS、Android 和 Windows 上构建快速结账功能”的一条提示词发给 Cloud Agents：macOS 使用 Xcode 和模拟器，Linux 使用 Android 模拟器，Windows 则运行 Windows 应用。</p>
+<p>也可以在 <a href="https://docs.grok.com/build/agents-window/integrations/slack">Slack 线程</a>或 <a href="https://docs.grok.com/build/agents-window/integrations/linear">Linear issue</a>中提及 @Build 来启动工作，或直接通过 <a href="https://docs.grok.com/build/agents-window/integrations/github">GitHub issue</a>发起任务。</p>
+<p>过去，要跨 Web 和移动端发布一项功能，需要多台机器和多位工程师。现在，只需一台设备和一组云端 agent 即可完成。</p>
+<h3><a href="https://grok.com/news/grok-build-adds-mac-vms#get-started">开始使用</a></h3>
+<p>今天起，Grok Build 的移动开发功能以 Beta 形式向所有用户开放。开发 iOS 时，在 agent 窗口中选择 macOS；开发 Android 时，在 Linux 环境中启用嵌套虚拟化。<a href="https://docs.grok.com/build/agents-window/cloud-agent/mobile-development">移动开发指南</a>介绍了设置流程和 Beta 阶段的限制。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Grok Build 企业版更新：Windows 虚拟机、自定义 RBAC 等</title>
+      <link>https://grok.com/news/grok-build-enterprise-updates</link>
+      <guid isPermaLink="true">https://grok.com/news/grok-build-enterprise-updates</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Grok Build enterprise updates: Windows VMs, custom RBAC, and more</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/894126f4b7e4&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/894126f4b7e4&amp;lang=en">English</a></p>
+<p>Grok Build 12 月有什么新功能</p>
+<p>最新发布的 Grok Build 版本新增了重要的企业功能，帮助团队在 Windows 上运行云端 agent、避免将凭据存放在 agent 的虚拟机中，并为每个团队成员自定义角色：</p>
+<ul><li><strong>Windows 云端 agent 测试版：</strong> 启动在 Windows 虚拟机上运行的 agent</li><li><strong>声明式环境：</strong> 以代码定义环境</li><li><strong>增量构建：</strong> 无需从头开始，加快环境构建速度</li><li><strong>团队基础配置：</strong> 为团队或组织一次性设置共享的基础安装脚本</li><li><strong>HTTP 密钥：</strong> 防止 agent 直接看到凭据</li><li><strong>Agent 设置：</strong> 通过向 agent 提出请求更改设置</li><li><strong>Project API：</strong> 通过工单、CI 或内部工具以编程方式启动 Project</li><li><strong>自定义 RBAC 角色：</strong> 创建具有自定义权限集合的角色</li></ul>
+<p>所有功能均从今天起提供，其中 Windows 云端 agent 以测试版形式发布。</p>
+<h2><a href="https://grok.com/news/grok-build-enterprise-updates#run-cloud-agents-on-windows">在 Windows 上运行云端 agent</a></h2>
+<p>云端 agent 是使用 Grok Build 最强大的方式之一，如今已成为我们内部工程师的默认工作方式。此前，它们只能在 Linux 上运行。从今天起，云端 agent 也可以<a href="https://docs.grok.com/build/agents-window/cloud-agent/windows">在 Windows 上运行</a>，每个 agent 都使用自己的 Windows 虚拟机，因此能够构建和测试 .NET Framework 服务与 Windows 桌面应用。</p>
+<p><a href="https://media.x.ai/v1/website/grokbuild_windowsvm_1-fb2dcc93.mp4">在自己的 Windows 虚拟机上工作的 Grok Build 云端 agent</a></p>
+<p>分配任务后，agent 可以构建你的应用程序、运行测试套件，并通过计算机操作功能在自己的机器中验证界面。你可以并行运行多个 Windows agent，分别开发不同功能或修复缺陷。操作系统可在 agent 运行时或云端环境配置中指定。</p>
+<h2><a href="https://grok.com/news/grok-build-enterprise-updates#define-environments-as-code">以代码定义环境</a></h2>
+<p>此前，Grok Build 将环境保存为虚拟机的磁盘状态快照，这使得已安装的内容不够直观，也难以追踪更新。现在，通过<a href="https://docs.grok.com/build/agents-window/cloud-agent/setup">声明式环境</a>，可以直接在 <code>.cursor/environment.json</code> 中声明系统配置和依赖项。</p>
+<pre><code class="language-json">{
+  &quot;baseInstall&quot;: &quot;sudo apt-get update &amp;&amp; sudo apt-get install -y build-essential&quot;,
+  &quot;install&quot;: &quot;pnpm install --frozen-lockfile&quot;,
+  &quot;start&quot;: &quot;pnpm dev&quot;
+}</code></pre>
+<p>你可以像审查其他代码一样，在 Pull Request 中审查环境变更。现有云端环境无需迁移即可继续使用，也可以随时通过 <code>/env-setup</code> skill 将它们转换为新形式。</p>
+<h2><a href="https://grok.com/news/grok-build-enterprise-updates#make-environment-builds-faster">加快环境构建</a></h2>
+<p>为使云端环境与新的提交保持同步，Grok Build 会在后台重新构建环境。每次从头开始构建，都会重复完整的仓库克隆、系统配置和依赖安装。借助<a href="https://docs.grok.com/build/agents-window/cloud-agent/builds/incremental">增量构建</a>，Grok Build 可以从上一次成功构建的状态继续，拉取新提交，只重新执行 <code>install</code>，无需再次执行 <code>baseInstall</code>。在我们自己的内部环境中，与完整构建相比，增量构建的速度最高达到原来的 7 倍。</p>
+<h2><a href="https://grok.com/news/grok-build-enterprise-updates#one-base-configuration-for-your-whole-org">整个组织共享一份基础配置</a></h2>
+<p>基础配置是团队或组织只需设置一次、适用于所有环境的共享基础安装脚本。在<a href="https://docs.grok.com/build/agents-window/cloud-agent/base-configuration">控制面板</a>设置安装脚本后，每个环境都会自动继承这一基础配置。</p>
+<p>演示：控制面板中的 Base config 区域，包含 Team base config 和 Organization base config，两者各有一个 Manage 按钮。</p>
+<h2><a href="https://grok.com/news/grok-build-enterprise-updates#use-cloud-agents-without-exposing-credentials">使用云端 agent，无需暴露凭据</a></h2>
+<p>云端 agent 经常需要使用密钥来调用外部或内部服务，但在虚拟机上存放真实凭据可能导致泄露。密钥注入通过提供占位符代替真实凭据，使真实凭据不必进入 agent 所在机器。现在，你可以通过 <a href="https://docs.grok.com/build/agents-window/cloud-agent/http-secrets">HTTP 密钥</a> 配置这一功能。</p>
+<p>演示：云端 agent 虚拟机包含云端 agent 和占位 token。出站代理将占位符替换为真实 token，并检查主机允许列表：只有访问获准主机时才注入真实 token，其他任何主机均不会获得它。</p>
+<p>当请求离开虚拟机时，出站代理会将占位符替换为真实凭据，并且仅发送至你配置的主机。在日志、提交记录或发往允许列表之外主机的请求中，都不会出现真实凭据。</p>
+<h2><a href="https://grok.com/news/grok-build-enterprise-updates#change-settings-by-asking-your-agent">通过向 agent 提出请求更改设置</a></h2>
+<p>现在，你不必在控制面板的各级菜单和设置中寻找选项，可以直接在 Grok Build 中与 agent 对话，让它代为更改设置。只需在聊天中要求 agent 更新团队设置，它就会在对话中列出拟议的更改，供你审查。</p>
+<p>演示：Grok Build 网页端聊天中，一位管理员要求 agent 将 Jordan 的每月支出上限设为 1,500 美元，并关闭个人 API 密钥创建功能。agent 在一个 3 分钟后失效的卡片中，逐一列出各项设置更改前后的值，并提供 Cancel 和 Approve 按钮。</p>
+<p><a href="https://docs.grok.com/build/agents-window/account/teams/agentic-settings">Agent 设置</a> 的更新始终需要管理员批准。每项已生效的更改都会写入审核日志，并注明批准人。隐私模式和网络出站等敏感控制项仍不允许 agent 操作。</p>
+<h2><a href="https://grok.com/news/grok-build-enterprise-updates#use-projects-via-the-api">通过 API 使用 Projects</a></h2>
+<p>采用 Projects 后，开发者的工作吞吐量提升了 50–75%。Projects 将功能强大的协调 agent 与共享上下文相结合，帮助你交付最复杂的软件构想。通过 <a href="https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints">Project API</a>，现在可以以编程方式配置和管理 Project。</p>
+<pre><code class="language-bash">curl -X POST https://api.cursor.com/v1/projects \
+  -H &quot;Authorization: Bearer $GROK_BUILD_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+    &quot;prompt&quot;: {&quot;text&quot;: &quot;Migrate our web app to the new design system&quot;},
+    &quot;repos&quot;: [{&quot;url&quot;: &quot;https://github.com/your-org/web-app&quot;}]
+  }'</code></pre>
+<p>从工单、CI 失败或内部工作流中触发一个 Project，agent 就会分解各项工作，同时你的队友可以同步跟进。</p>
+<h2><a href="https://grok.com/news/grok-build-enterprise-updates#custom-rbac-for-every-role">为每种角色自定义 RBAC 权限</a></h2>
+<p>现在，你可以在 Admin 和 Member 之外进一步自定义 Grok Build 的访问控制权限。在团队或组织级别，使用基于角色的访问控制（RBAC）创建<a href="https://docs.grok.com/build/agents-window/enterprise/custom-roles">自定义角色</a>。从管理员角色等内置角色开始，精确选择需要授予或移除的权限，例如管理云端 agent 或云端 agent 环境，然后通过控制面板、API 或 CSV 批量分配该角色。</p>
+<p>演示：在控制面板的 Members 页面上打开 Create role 对话框，滚动至权限区域：Team 级别已选中，角色从未选择任何权限开始。在 Scopes 下，View analytics 已勾选，View member usage 未勾选，共已选择七项中的一项。</p>
+<h2><a href="https://grok.com/news/grok-build-enterprise-updates#getting-started">快速上手</a></h2>
+<p>这些更新已于今天面向所有付费方案提供，Windows 云端 agent 处于测试阶段，macOS 虚拟机也即将推出。将 Grok Build 更新至最新版本即可体验，并可<a href="https://docs.grok.com/build/">阅读我们的文档</a>了解更多。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>围绕超级智能重塑软件开发生命周期</title>
+      <link>https://grok.com/news/reinvent-the-sdlc-around-superintelligence</link>
+      <guid isPermaLink="true">https://grok.com/news/reinvent-the-sdlc-around-superintelligence</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Reinventing the SDLC around superintelligence</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/aed38dba02ab&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/aed38dba02ab&amp;lang=en">English</a></p>
+<p>一份关于如何让软件开发生命周期适应 agent 的指南：将代码库作为记忆，让 agent 自行进行验证，以及明确应在哪些环节运用人的判断力。</p>
+<p>许多团队已经让 agent 编写大部分代码，却仍然逐项审查变更。这限制了团队真正能够获得的生产力收益。</p>
+<p>为了更充分地发挥 agent 的潜力，团队需要围绕 agent 的独特能力重新设计软件开发生命周期（SDLC），而不是尝试改造为人类设计的流程，使其勉强适应 agent 的能力。</p>
+<p>首先是 agent 工作的环境。由于 agent 是 LLM，输入质量会显著影响结果。因此，代码库就是 agent 的一种记忆。它们阅读现有内容，并延续从中发现的模式，因此，工程师积年累月作出的选择——无论好坏——最终都会塑造未来成千上万次变更。</p>
+<p>Agent 也需要一种途径，从软件的实际行为中学习。如果无法访问应用，也没有检查其行为的工具，agent 就像一颗放在容器里的大脑，必须依赖工程师告知它工作是否成功。一旦 agent 能够验证自己的工作，就能发现失败的尝试，并在无需等待工程师反馈的情况下继续工作。</p>
+<p>工程师的判断力越来越需要通过 agent 的工作环境传递给它们。这意味着要塑造它们继承的代码库，并提供检查其产出的方法。随着团队对该环境的信心不断增强，就可以让 agent 独立完成更多工作，然后审查最终结果，而无须监督每一次尝试。目标是实现高质量软件的大规模生产，达到过去每一项工作都需要有人在旁指导时不可能达到的规模。</p>
+<p>有人称之为软件工厂。不过，大型商业厨房似乎更贴近这个目标：主厨的判断力塑造整个运营流程，体现在每一道菜中，即使规模大到主厨无法亲自触及、甚至品尝每道菜，质量也能维持。</p>
+<p>本指南探讨如何调整软件开发生命周期，使上述目标成为可能。</p>
+<h2><a href="https://grok.com/news/reinvent-the-sdlc-around-superintelligence#shape-the-codebase-agents-inherit">塑造 agent 继承的代码库</a></h2>
+<p>每个软件团队的代码库都积累了多年的决策，其中许多太小或太久远，以至于已经没人记得当初为何作出这些决策。当 agent 开始编写下一代代码时，这些决策便获得了新的生命。Agent 将过去的一项变通方案视为解决当前问题的示例，而它写出的版本又成为后续 agent 的示例。以如今 agent 的工作速度，一个模式可能在任何人来得及思考它最初是否合理之前，就已经蔓延到整个代码库。</p>
+<p>以一个在几份文件中被禁用的 lint 规则为例。工程师可能理解这些例外存在的原因，因而懂得不应再制造一个这样的例外。Agent 看到的却是一条能让警告消失的注释。如果每当规则阻碍它时，它都复制该注释，这种例外就开始像病毒一样传播。每增加一处实例，下一位 agent 就更容易认为这是一种已经确立的惯例，进而继续传播。</p>
+<pre><code class="language-typescript">// billing/legacy.ts, 2021: one reasonable exception
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const payload: any = JSON.parse(raw);
+ 
+// invoices/export.ts, agent-written yesterday, copied from above
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const rows: any = data.items;</code></pre>
+<pre><code class="language-rust">// legacy/parse.rs, 2021
+#[allow(clippy::unwrap_used)]
+let cfg = toml::from_str(&amp;raw).unwrap();
+ 
+// sync/worker.rs, agent-written, copied from above
+#[allow(clippy::unwrap_used)]
+let job = queue.pop().unwrap();</code></pre>
+<p>随着 agent 承担更多代码编写工作，维护代码库也成为引导那些工程师永远无法逐项指导的工作的方式。团队需要让 agent 容易找到自己希望它们采用的方案，并移除可能误导它们的示例。可以从工程师已经发现自己反复纠正的错误入手。问问最熟悉代码库的人：假如有时间改进基础，他们会修复什么。</p>
+<p>接下来，观察 agent 的实际工作过程。查看它们作出错误变更时阅读了哪些文件，将它们的决策追溯到从中发现的内容。这类调查常常会揭示团队已经忍受多年的一种模式，或者某个让错误做法比正确做法更容易实现的 API。</p>
+<p>当工程师发现想要消除的模式时，往往可以将这种判断转化为机械化约束，或者重构代码，让这类问题从根本上消失。</p>
+<p>为防止反模式进一步蔓延，为它编写一条 lint 规则，并在整个代码库中运行。违规点为 agent 提供了具体的清理任务。待它们删除旧实例后，在 CI 中强制执行这条规则，让该模式无法再次出现。保留旧代码，只对规则加以抑制，看似省事，但是 agent 可能连同代码一起复制这些抑制规则的指令。</p>
+<p>对于更深层的问题，应修改 API 或代码结构，使错误做法一开始就更难表达。良好的架构和 API 设计对 agent 编写优质代码的能力有着非同寻常的影响，也进一步使单个工程师能够开展大规模重构。</p>
+<p>不妨将代码库想象成一棵以园丁从未见过的速度生长的盆景。Agent 不断增加枝条，而树的形状由它原有的结构决定。工程师必须持续观察树的生长，修剪不良模式，并设置约束，引导新的生长。它没有一个可以抵达的完成状态。随着代码库的变化，下一位 agent 继承的记忆也会变化。</p>
+<h2><a href="https://grok.com/news/reinvent-the-sdlc-around-superintelligence#give-agents-hands-and-eyes">为 agent 配备双手与双眼</a></h2>
+<p>Agent 可以阅读代码库，并给出一套听起来很有说服力的解释，说明问题出在哪里。它也可能完全搞错。人类工程师同样会犯错，也从来没人指望同事通过阅读 PR 就能发现所有 bug。团队一直都需要决定，信任某项变更之前要取得多少证据。Agent 使这一决定变得更加重要，因为它们可以产出的工作远远超过人们能够通过逐项阅读变更进行检查的范围。如果 agent 无法观察自己工作产生的后果，就无从区分一个正确的理论与一种看似合理的错误。验证让它可以亲自接触软件，发现自己何时出错，并继续工作。如果没有这样的反馈，工程师就会成为 agent 的眼睛，每一次尝试最终都必须经过这位工程师。</p>
+<p>这不需要创造新的测试理论。工程师已经有办法了解软件的实际行为。问题在于 agent 能否在无需人员充当交互媒介的情况下运用这些方法。对于 Web 应用，这可能意味着让它运行应用，并获取性能追踪数据。它可以作出变更、再次采集追踪数据，看看结果是否有所改善。假如它误诊了性能瓶颈，也能自行发现，而不必等待工程师向它解释追踪数据。</p>
+<p>要让 agent 在大型产品中可靠地完成这件事，能够访问应用只是起点。一个可驱动应用并采集证据的小型 CLI，可能比好几页关于在哪里点击的说明更有用。Agent 也可能需要一张进入各项功能的导航图。否则，它们可能把时间花在界面中四处游走，信心十足地测试与自己所改功能相邻的内容，而非真正的目标功能。这些工具值得团队像维护其他关键工程基础设施一样精心维护。</p>
+<p>哪些证据具有说服力取决于软件本身。可以使用具有已知输入和输出的测试用例检查编译器。对于分布式服务的变更，可能很难在其承载真实流量前作出判断，因此 agent 需要部署后的可观测性，而团队可能仍需在信息不完整的情况下作出决定。验证有深浅之分，一直以来人类工程师的工作也是如此。真正有用的问题是：在有 agent 之前，团队会如何检查这项工作？现在，agent 可以自行完成其中多少调查工作？</p>
+<p>Agent 应当带回工程师真正能够判断的材料。修复后用户流程的视频，或者显示性能改善的追踪数据，比一句“测试通过了”传达的信息更多，往往也比很长的代码差异更有价值。如果证据薄弱，团队可以改进 agent 的工具，或缩小委托给它的工作范围。随着工具不断完善，agent 可以自行开展更多尝试，工程师也能减少充当它们与软件之间连接纽带的时间。</p>
+<h2><a href="https://grok.com/news/reinvent-the-sdlc-around-superintelligence#formally-verify-complex-flows-and-algorithms">对复杂流程及算法进行形式化验证</a></h2>
+<p>形式化验证通过对软件规则建立模型，并证明所有可达状态或逻辑步骤都遵循这些规则来检查软件，而不只是测试人们想起来要编写的示例。形式化方法和基于属性的测试不是新事物，但大多数产品团队过去都避而不用，因为规约和证明很难编写，也很难理解。Agent 改变了这种成本收益关系。当 agent 可以自行编写和执行深度检查时，团队便能以过去很少可以通过人工实现的细致程度来验证软件。</p>
+<p>团队可以在多种形式化验证工具和方法中选择。例如，TLA+ 可以为跨平台通知等主要用户流程建立状态机模型，并检查每种状态是否均得到处理。其他设计工具包括用于关系模型的 Alloy，以及用于异步状态机的 P。Lean 可以证明实现的每个逻辑步骤均遵循其规则，并发现虚拟化库等核心算法中的 bug。Rocq 和 Isabelle 等证明助手采用同样的方法。工程师还可以直接验证源代码，例如使用支持验证的 Dafny 等语言、面向 Rust 的 Verus 等演绎验证器，或者面向 Rust 的 Kani 和面向 C 的 CBMC 等有界模型检查器。</p>
+<p>形式化验证不能发现所有问题，团队应将其叠加到现有环境中，而不是用它替代静态分析或运行时检查。当用户流程涉及大量状态，或者算法十分复杂，细微的 bug 容易逃过普通测试且需要数天人工修复时，形式化验证尤其值得投入。对于较简单的产品代码，如果 lint、单元测试以及运行时验证已经能够以较低成本发现错误，一般不值得专门编写模型或证明。</p>
+<p>形式化模型也能生成一项工程师可以直接判断的产物。编写模型有助于团队清晰思考产品应具备怎样的行为，并揭示 agent 是否理解变更背后的目标与意图。将状态机以用户视角渲染为可视化状态图，能让工程师结合运行中应用的视频及截图审查其行为，而不是从长长的代码差异中逐个追踪状态转换。</p>
+<h2><a href="https://grok.com/news/reinvent-the-sdlc-around-superintelligence#the-inverted-pyramid-of-constraints">约束的倒金字塔</a></h2>
+<p>长期以来，工程团队一直依靠有经验的审查者来补充代码库本身不具备的判断力。当许多 agent 并行工作时，这种安排就显得奇怪了。每个 agent 都可能遇到同一个陷阱，仿佛从未有人发现过它，而工程师不断提供一段系统拒绝保存的记忆。这种纠正需要能够传递给未来的 agent，而不是依赖那位工程师始终在场。</p>
+<p>可以将传递这种判断力的各种方法想象成一个倒金字塔。这个金字塔描述了每一种指导方式能够在多大程度上塑造 agent 的行为。</p>
+<ol><li>代码库（良好的 API 设计、架构、重构）</li><li>静态分析（lint、类型、编译器、测试、CI）</li><li>验证（形式化验证、运行时验证）</li><li>自然语言说明（规则、skills、AGENTS.md）</li><li>人工审查</li></ol>
+<p>最宽的部分是代码库本身。其架构和 API 决定了 agent 会认为什么样的操作可行、自然。其次是静态分析，能够发现可被精确定义的错误。规则和 skills 可以指导需要判断的工作，但它们只是建议，而建议可能被忽略。最窄的尖端是仅存在于人工审查意见中的纠正。对于反复发生的错误，团队越依赖金字塔下方的方式来纠正，就越需要反复进行同样的纠正。</p>
+<p>许多团队已经花了一两年时间，每当 agent 犯错就添加规则。这是自然的反应，但这些指令的积累速度可能超过人们检查它们是否仍有作用的速度。如果规则开始相互矛盾，或描述已经不存在的代码，可能就到了宣布规则破产的时候了。通过消融实验（ablation）找出哪些规则真正有效。关闭一条规则，重新执行同样的工作，并比较 agent 的行为。评估测试（evals）能够告诉团队某项 skill 是否改善了结果。如果移除某条指令后毫无变化，它此前可能只是占用了 agent 的上下文空间，却没有发挥任何作用。</p>
+<p>团队会同时在多个层级开展工作。但是，如果工程师不断纠正相同错误，就值得问问解决方案究竟是否应该写在自然语言说明里。改动 API 或添加一项在 CI 中必然失败的检查，都可以使错误路径不可行，即使某个 agent 从未阅读过那条规则。</p>
+<h2><a href="https://grok.com/news/reinvent-the-sdlc-around-superintelligence#build-a-loop-you-can-trust">构建值得信赖的循环</a></h2>
+<p>一旦 agent 可以从代码库获取指导，并检验自己的工作，开发生命周期就可以开始根据产品中实际发生的事情作出响应。已经利用 Slack 收集反馈的团队，可以让 Grok Bot 留意关于功能异常的报告，并将其发送给 Grok Build 云端 agent。Agent 可以运行应用以复现问题，随后带着证据返回一个修复方案。发布之后，它可以检查修复是否持续生效。如果相同错误不断出现，工程师可以修改代码库，使未来的 agent 不再重犯。</p>
+<p>团队应当先从一个规模足够小、便于理解的循环开始。例如，让 agent 对整个产品中的问题报告进行初步分类，并将调查发现交给工程师，只有这些调查证明可靠之后，才增加提交修复建议的环节。或者选择一个内部工具，让 agent 能够从开展工作一直独立推进至发布，然后将这种做法扩展到其他产品。</p>
+<p>小型循环使工程师能够在向 agent 委托更多工作之前，先观察其实际工作方式。每一次反复出现的失败，都能让团队有机会改造工作环境，而不是在聊天中重复传达相同纠正。</p>
+<p>一天早晨，一位工程师醒来后看到 20 个由 agent 编写的 PR，发现其中一个复制了旧的变通方案。他追溯到 agent 遵循的示例，将该示例删除，并添加一项检查，拒绝这种模式。第二天的 agent 将从一个不同的代码库出发。没有一个 agent 记得这次纠正，但代码库记得。将这样的做法贯彻得足够深入，团队便能从照看少量 agent，发展到信任数百个 agent 交付高质量代码。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>SpaceXSI 获评 IDC MarketScape 智能体编码与软件工程技术领导者</title>
+      <link>https://grok.com/news/idc-marketscape-leader-agentic-coding-software-engineering-technologies</link>
+      <guid isPermaLink="true">https://grok.com/news/idc-marketscape-leader-agentic-coding-software-engineering-technologies</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：SpaceXSI named a Leader in the IDC MarketScape for Agentic Coding and Software Engineering</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/d7cf24272fea&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/d7cf24272fea&amp;lang=en">English</a></p>
+<p>IDC MarketScape 对 12 家厂商进行评估，比较其产品、能力与战略，以及当前和未来的市场表现。</p>
+<p>SpaceX Super Intelligence（SpaceXSI）在《IDC MarketScape：2026–2027 年全球智能体编码与软件工程技术厂商评估》中获评领导者。</p>
+<p>IDC MarketScape 指出：“对于希望获得以编码为核心、能够涵盖交互式开发以及跨多个模型提供商日益自主化执行能力的环境的组织而言，SpaceX Super Intelligence 是一个有力的选择。”</p>
+<p><img src="https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/high-res-idc-marketscape-graphic-for-lp-and-social-posts-3-b76dab20.png" alt="IDC MarketScape：2026–2027 年全球智能体编码与软件工程技术评估"></p>
+<h2><a href="https://grok.com/news/idc-marketscape-leader-agentic-coding-software-engineering-technologies#from-ai-coding-to-software-factories">从 AI 编码迈向软件工厂</a></h2>
+<p>企业软件开发再次发生转变。第一波 AI 帮助个体工程师更快地编写代码。下一波则将工作本身委派给系统，并让系统在整个软件生命周期中自行验证产出。agent 对每项修改进行测试、检查和确认，因此交付给团队时就已经准备好合并。</p>
+<p>迄今为止，这种软件开发方式仅限于少数前沿实验室。Grok Build 将这项能力带给所有工程组织，提供构建自我验证 agent 系统的平台，并让组织有信心将工作交由这些系统推进至生产环境。</p>
+<p>IDC MarketScape 强调了实现这一点的基础：“SpaceXSI 在同一平台上支持交互式开发与运行时间较长的云端 agent 任务，因此组织可以在同步工作和委派工作中采用统一的 agent 运行框架、上下文和治理模式。”</p>
+<h2><a href="https://grok.com/news/idc-marketscape-leader-agentic-coding-software-engineering-technologies#every-model-intelligently-routed">对每个模型进行智能路由</a></h2>
+<p>IDC MarketScape 将专注的专有模型开发及外部模型选择列为 SpaceXSI 的优势之一：“SpaceXSI 收购 Cursor，将编码专项模型研发计划与前沿规模的计算资源相结合，同时继续支持外部模型。这种组合使 SpaceXSI 能够为软件工程工作负载训练、优化和评估专有模型，并保留客户在外部模型供应商之间的选择权。”团队既可以使用最新 Grok 模型，也可以使用 Anthropic、OpenAI 及其他实验室的领先模型。智能模型路由将每个请求分配给适合它的模型，从而让每一笔工程开支发挥更大价值。</p>
+<h2><a href="https://grok.com/news/idc-marketscape-leader-agentic-coding-software-engineering-technologies#human-teams-and-agent-teams-working-as-one">人类团队与 agent 团队协同工作</a></h2>
+<p>Grok Build 率先推出 Projects，这是一个供人类团队与 agent 协作的联合工作空间。工程师、产品经理和设计师可以在 Projects 中共同指导 agent，使用共享上下文，并实时了解所有正在进行的工作，让现有团队与 agent 协同运转。使用 Projects 的团队合并的 Pull Request 数量，是单独使用编码 agent 的开发者的 5 倍。</p>
+<h2><a href="https://grok.com/news/idc-marketscape-leader-agentic-coding-software-engineering-technologies#governance-on-your-terms">按自身要求实施治理</a></h2>
+<p>要放心将更多工作交给 agent，首先需要控制它们的运行位置。SpaceXSI 同时支持云端和自托管部署，使组织能够保有所需的隐私保护和数据控制能力。</p>
+<p><a href="https://grok.com/safety">了解我们的安全与认证信息</a></p>
+<p><a href="https://grok.com/resources/idc-marketscape-leader-agentic-coding-software-engineering-technologies">免费下载 IDC MarketScape 报告节选</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Grok Build 的总体经济影响™</title>
+      <link>https://grok.com/news/the-total-economic-impact-of-grok-build</link>
+      <guid isPermaLink="true">https://grok.com/news/the-total-economic-impact-of-grok-build</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：The Total Economic Impact™ of Grok Build</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/008a0b6e8cce&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/008a0b6e8cce&amp;lang=en">English</a></p>
+<p>Grok Build 编码 agent 实现的成本节约与业务收益。</p>
+<p>更快的编码可能仍然让工程团队因规划、测试、审查或理解遗留系统等工作而等待。更大的机会是在工程师确定方向、审查结果的前提下，提升整个软件开发生命周期的产能。</p>
+<p>今天我们分享《Grok Build 的总体经济影响™》（<em>The Total Economic Impact™ Of Grok Build</em>），这是 Forrester Consulting 受 SpaceX Super Intelligence 委托开展的一项 2026 年研究。研究探讨了 Grok Build 编码 agent 的潜在财务影响，并为你建立自己的商业论证提供参考框架。</p>
+<p>Forrester 访谈了五家组织中的八位决策者，并构建了一家拥有 2,500 名员工、其中包括 300 名工程师的综合企业模型。三年期分析发现，该综合组织获得了：</p>
+<ul><li><strong>405% 的投资回报率</strong></li><li><strong>960 万美元净现值</strong></li><li><strong>不到六个月的投资回收期</strong></li></ul>
+<p>研究结果展示了价值的来源：交付更多软件，减少现代化改造投入，以及缩短实现工作前后的相关活动所需时间。</p>
+<h2><a href="https://grok.com/news/the-total-economic-impact-of-grok-build#more-delivery-capacity-from-the-same-team">同一个团队，具备更大的交付能力</a></h2>
+<p>最大的量化收益来自团队在现有资源下能够完成更多工程工作。</p>
+<p>Forrester 对<strong>编码及实现活动的生产力提升 30%</strong>建立了模型，为综合组织带来 <strong>550 万美元收益</strong>。受访者表示，他们将新增产能投入路线图优先事项、客户请求、Bug 修复和此前搁置的项目。</p>
+<p>一家能源基础设施组织的 IT 总监描述了这种影响：</p>
+<p>“[Grok Build] 将我们的交付量提高了三分之一，也让我们不必招聘额外员工来满足眼前的需求。”</p>
+<p>对于工程负责人而言，额外的产能提供了处理日益增长的待办事项的空间。对于财务负责人而言，它意味着在无需同比增加工程资源的情况下，可以支持更多产出。</p>
+<h2><a href="https://grok.com/news/the-total-economic-impact-of-grok-build#modernization-moves-forward-alongside-new-development">现代化改造与新开发并行推进</a></h2>
+<p>遗留系统迁移和技术债务经常与新产品工作争夺相同的工程师资源。Grok Build 帮助团队理解现有应用、规划改动、重构代码并验证结果，同时减少所需工程投入。</p>
+<p>Forrester 对符合条件的现代化和迁移工作的<strong>工程投入减少 40%</strong>建立了模型，带来 <strong>170 万美元收益</strong>。</p>
+<p>在一家零售技术组织中，一项遗留系统迁移预计需要整个工程团队投入约 18 个月的人工工作。实际由一名工程师协调 Grok Build 云端 agent，完成了大部分工作。</p>
+<p>一位能源基础设施行业的首席信息官这样描述这一变化带来的可能性：</p>
+<p>“这是我职业生涯中第一次能够既处理长期积累的技术债务、实现现代化改造，又构建新的软件能力。以前我只能二选一，现在团队借助 AI 同时扩大两方面的工作。”</p>
+<h2><a href="https://grok.com/news/the-total-economic-impact-of-grok-build#less-effort-across-planning-documentation-and-quality-work">规划、文档和质量工作所需投入减少</a></h2>
+<p>回报也来自实现工作之前和之后的环节。工程师用于收集需求、理解代码和准备文档的时间减少。团队在保留人工监督的前提下，加快了部分测试、审查和修复工作。</p>
+<p>对于综合组织，Forrester 的模型显示：</p>
+<ul><li><strong>软件规划及文档工作投入减少 35%</strong>，带来 <strong>320 万美元收益</strong>。</li><li>在测试、审查、调试、修复及相关活动中，<strong>工程和 QA 投入减少 21%</strong>，带来 <strong>130 万美元收益</strong>。</li><li>在为遗留方案的部分功能开发内部替代方案后，<strong>相关自动化测试软件的维护成本降低 70%</strong>，节约约 <strong>37 万美元</strong>。</li></ul>
+<p>受访者还描述了财务模型之外的价值，包括更好的软件质量和可靠性、更容易获取组织内部知识，以及更自由地开展原型设计和探索新想法。</p>
+<h2><a href="https://grok.com/news/the-total-economic-impact-of-grok-build#build-the-case-with-your-own-numbers">使用自己的数据建立商业论证</a></h2>
+<p>要理解回报，也需要理解投入。</p>
+<p>完整研究报告解释了这些结果背后的假设、成本和风险调整因素。你可以利用该框架评估 Grok Build 能够在组织中的哪些环节增加产能，从工程团队一直在处理的待办事项，到持续推迟的迁移项目。</p>
+<p><a href="https://grok.com/resources/forrester-total-economic-impact-report-grok-build"><strong>获取完整《Grok Build 的总体经济影响™》报告 →</strong></a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>使用 Grok Build 迁移至后量子密码学</title>
+      <link>https://grok.com/news/post-quantum-migration-with-grok-build</link>
+      <guid isPermaLink="true">https://grok.com/news/post-quantum-migration-with-grok-build</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Migrate to Post-Quantum Cryptography with Grok Build</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/2bb7e4122bbc&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/2bb7e4122bbc&amp;lang=en">English</a></p>
+<p>全新的后量子升级项目模板、更新后的安全 agent 以及前线部署工程师将帮助团队加快向后量子密码学迁移。</p>
+<p>12 月 2 日，<a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">美国国家安全局（NSA）敦促各组织</a>立即加快向后量子密码学（PQC）过渡。</p>
+<p>大多数工程团队过去都将 PQC 迁移视为需要数年完成的工作。以下是 Grok Build 帮助团队加快过渡的方式：</p>
+<ol><li><strong>后量子升级项目：</strong><a href="https://cursor.com/projects/templates/pqc">全新的 Grok Build 项目模板</a>可协调多个 agent 审计代码库、制定按优先级排序的迁移计划，并创建升级 PR，供团队协作和审查。现有的付费 Teams 和 Enterprise 组织通过该全新项目模板启动项目时，<strong>每个组织将获得一次性 1,000 美元的额度赠款</strong>，可用于抵扣后量子升级项目内的 Grok 模型使用费用。</li><li><strong>更新后的安全 agent：</strong>Security Review（安全审查）现可识别削弱后量子防护的 PR，Vulnerability Remediation（漏洞修复）则会扫描整个仓库，并针对现有安全缺口提出补丁。</li><li><strong>前线部署工程（FDE）快速通道：</strong>我们的前线部署工程师可以帮助团队连接云环境、执行初始审计，并在 Grok Build 中启动迁移工作。</li></ol>
+<h2><a href="https://grok.com/news/post-quantum-migration-with-grok-build#post-quantum-upgrade-project">后量子升级项目</a></h2>
+<p>打开<a href="https://cursor.com/projects/templates/pqc">后量子升级项目模板</a>，选择您的云环境。协调 agent 将与您的团队合作，完成安全公告规定的六项行动：</p>
+<ol><li><strong>清点使用密码技术的位置</strong>，涵盖 TLS、IPsec、SSH、证书、代码签名和身份凭证，并明确各自依赖的算法。公告中指出的弱算法（包括 P-384 或 P-521 以外的椭圆曲线、EdDSA、已弃用的 Diffie-Hellman 群组以及低于 3072 位的 RSA 密钥）将被自动标记。</li><li><strong>将 TLS 升级至 1.3</strong>，在可用的情况下采用后量子或混合密钥交换，并移除较弱的回退方案。</li><li><strong>建立后量子证书颁发机构和信任根</strong>，或确定负责运行它们的服务提供商。</li><li><strong>重新签发证书并重新签名</strong>，使用获批的算法对软件、固件和更新包进行签名。</li><li><strong>更新依赖项和产品</strong>以启用 PQC，然后移除非 PQC 的默认设置。正如公告所言：“不要保留非 PQC 的默认设置。”</li><li><strong>分类处理暂时无法升级的项目</strong>，为每个受阻的系统记录缓解计划。</li></ol>
+<p>该项目会生成可执行的迁移计划；agent 能够直接实施的变更将以拉取请求的形式呈现，供团队审查。</p>
+<h3><a href="https://grok.com/news/post-quantum-migration-with-grok-build#credits-for-teams-and-enterprises">Teams 和 Enterprise 额度</a></h3>
+<p>符合条件的付费 Teams 和 Enterprise 组织，通过<a href="https://cursor.com/projects/templates/pqc">后量子升级项目模板</a>启动项目时，每个组织将获得一次性 1,000 美元的 Grok 额度，用于覆盖初始审计和首轮修复。启动 PQC 项目后，该额度将立即发放至您的账户，在 30 天内可用于该项目中的 Grok 模型使用。1,000 美元额度用尽后，额外的 token 用量将产生费用。</p>
+<h2><a href="https://grok.com/news/post-quantum-migration-with-grok-build#updates-to-security-agents">安全 agent 更新</a></h2>
+<p>如果后续某个拉取请求悄悄重新引入降级，单次迁移是不够的。Grok Build 的 Security Review agent 现在会标记削弱后量子防护的 PR，包括 TLS、SSH 或 IPsec 降级、移除混合密钥交换，以及在已有后量子方案可用的敏感路径上新增仅使用传统算法的加密。</p>
+<p>Security Review 评估 PR 的差异；我们也将同一套检查引入 Vulnerability Remediation agent，用于整个仓库的扫描。Vulnerability Remediation 能找出代码库中现有的弱密码技术，并提出有针对性的补丁，避免遗留路径被遗漏。</p>
+<h2><a href="https://grok.com/news/post-quantum-migration-with-grok-build#forward-deployed-engineering-support">前线部署工程支持</a></h2>
+<p>对于环境复杂或受到监管的组织，我们的前线部署工程师可以帮助您连接云环境、执行初步的跨仓库审计，并在 Grok Build 中设置后量子升级项目的工作流。</p>
+<p>如需开始，请联系您的客户团队；如果您刚开始使用 Grok Build，或尚未配备专属客户代表，可以<a href="https://grok.com/contact-sales">联系我们的销售团队</a>。</p>
+<h2><a href="https://grok.com/news/post-quantum-migration-with-grok-build#start-your-migration-today">立即启动迁移</a></h2>
+<p>过去，整个行业范围的密码技术迁移（例如从 SHA-1 到 SHA-256，以及从 TLS 1.0 到 1.3）通常需要数年。审计每个服务、升级每项依赖，并防止回归问题进入生产环境，需要多年的人工工程工作。</p>
+<p>后量子密码学迁移的时间窗口更紧迫，因为今天被记录的加密流量可能在日后被解密。这一次不同之处在于，您的团队无须再手动梳理和修补每个仓库。</p>
+<p>立即打开<a href="https://cursor.com/projects/templates/pqc">后量子升级项目模板</a>，审计您的代码库并生成迁移计划。</p>
+<p><strong>适用条款</strong></p>
+<p><strong>优惠条款：</strong>本优惠面向截至 2026 年 12 月 2 日仍为活跃状态的付费 Teams 和 Enterprise 组织，且须在 2027 年 1 月 31 日前使用<a href="https://cursor.com/projects/templates/pqc">后量子升级项目模板</a>启动项目。每个客户组织可获得一笔 1,000 美元额度。该额度仅适用于后量子升级项目内的 Grok 模型使用，自发放日起 30 天后过期，不具有现金价值，且不可转让。额度用尽后，客户的额外 token 用量将产生费用。优惠受账户适用条款约束。我们可以随时修改或终止本优惠。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>推出面向小型企业的 Grok Bot 连接器</title>
+      <link>https://grok.com/news/grok-bot-small-business-connectors</link>
+      <guid isPermaLink="true">https://grok.com/news/grok-bot-small-business-connectors</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Introducing Grok Bot connectors for small businesses</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/676e1f9dd77c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/676e1f9dd77c&amp;lang=en">English</a></p>
+<p>新的连接器让 Grok Bot 能够直接在小型企业用于会计、销售、商店管理和业务增长的工具中工作。</p>
+<p>小型企业会借助各种强大的工具来维持运营、推动业务增长。但让这些工具协同工作，需要本就规模不大的团队投入时间和精力；招聘能够胜任所有工作的人员既困难，有时也超出企业的承受能力。</p>
+<p>借助 Grok Bot，可以将这些工作交给能够承担完整职责的 Bot，例如记账、销售和营销。这样，你就能有更多时间规划下一步，并尝试新的增长方式。</p>
+<p>为了实现这一目标，我们一直在逐步推出连接器，让 Grok Bot 直接在这些工具中开展工作。最近，我们新增了 QuickBooks、Google Search Console、Google Analytics 和 Google Ads。</p>
+<p><img src="https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,width=1920,height=1008,f=auto/v1/website/smb-connectors-07355d04.png" alt="12 款小型企业连接器的品牌标志墙"></p>
+<p>通过这些连接，Grok Bot 可以在企业的四个关键领域提供帮助：</p>
+<ul><li><strong>财务、会计和薪资管理：</strong> QuickBooks 和 Gusto。了解企业财务状况、起草发票及管理薪资信息。</li><li><strong>销售和潜在客户：</strong> GoHighLevel、HubSpot、Zoho、WhatsApp Business 和 Jobber。跟进潜在客户、管理销售流程，以及向客户发送消息。</li><li><strong>商店：</strong> Shopify。查看销售情况、管理订单和更新商店。</li><li><strong>业务增长：</strong> Google Search Console、Google Analytics、Google Ads 和 TikTok Business。了解客户为何来到你的网站，并创建内容、开展营销活动，触达更多客户。</li></ul>
+<p>对于小型企业而言，这意味着它们可以拓展业务范围，同时避免团队负担过重。David Harrison 经营着 <a href="https://tryfitmanager.com/">FitManager</a>，带领四人团队向健身房、诊所和零售商店销售身体扫描系统。他的 Bot 能汇总账单、支出和会计数据，帮助他了解业务状况并规划增长。</p>
+<blockquote>“Grok Bot 让我的小企业在实际运作和外在表现上都堪比同行业的大企业，而且所需的员工比以前还少。”</blockquote>
+<p>David Harrison，FitManager</p>
+<h2><a href="https://grok.com/news/grok-bot-small-business-connectors#manage-accounting-and-payroll-with-quickbooks-and-gusto">使用 QuickBooks 和 Gusto 管理会计与薪资</a></h2>
+<p>跟踪资金状况并给员工发放工资，是经营小型企业必不可少的一部分。QuickBooks 和 Gusto 连接器让 Bot 可以承担这些工作，从回答现金流和利润相关的问题，到起草发票和处理薪资信息。</p>
+<p>Bot 可以查看哪些客户尚未付款、起草付款提醒，并帮助你了解未结发票对现金头寸的影响。将这些工作集中到一处，更容易持续掌握财务数据，判断哪些问题需要关注。</p>
+<p>在 FitManager，David 的财务 Bot 汇总 Stripe 的账单、Mercury 的支出及 QuickBooks 的会计数据，编制损益表。随后，负责战略的 Bot 利用这份表格协助制定企业的三年计划。“我只是说，给我一份损益表，开始处理类似这样的工作。当时我甚至不太清楚损益表究竟是什么。把这些系统都连接起来，仅凭 Grok Bot 能够和它们交互，我竟然就能拿到这份表格。太不可思议了。”</p>
+<p>大多数企业主其实已经拥有这些数据，只不过它们分散在银行、支付处理平台及账簿中。将这些系统连接起来后，Bot 就能显示现金流向何处，以及哪些因素在推动增长。</p>
+<h2><a href="https://grok.com/news/grok-bot-small-business-connectors#follow-up-with-sales-and-leads-with-gohighlevel-hubspot-zoho-whatsapp-business-and-jobber">使用 GoHighLevel、HubSpot、Zoho、WhatsApp Business 和 Jobber 跟进销售与潜在客户</a></h2>
+<p>持续跟进新的潜在客户需要全天投入精力，而小团队往往还忙于服务现有客户。GoHighLevel、HubSpot、Zoho、WhatsApp Business 和 Jobber 的连接器，可以让 Bot 协助管理这些沟通事项，并保持销售流程顺畅推进。</p>
+<p>Bot 能跟进新的潜在客户，询问对方的需求，并在提出预约时间前查看团队的空闲情况。客户准备好沟通时，它可以向负责销售的人员简要介绍情况，使其掌握必要的上下文，顺利接手对话。</p>
+<p>在南佛罗里达州的窗膜公司 <a href="https://blackridgefilm.com/">Blackridge Film</a>，Jordan Riger 利用销售 Bot，通过 GoHighLevel 筛选符合条件的潜在客户，并协助完成预约。他正在测试四种不同的销售角色设定，看看哪种 Bot 能带来最多的预约和实际成交。</p>
+<p>“我们通过 GoHighLevel 设置了自动化流程，向他们发送短信，随后由我们的某个销售 agent 主动联系。每个 agent 都拥有自己的名字和个性。”</p>
+<p>每位潜在客户都能获得快速答复，而团队可以把时间投入即将成交的沟通中。</p>
+<h2><a href="https://grok.com/news/grok-bot-small-business-connectors#run-your-store-with-shopify">使用 Shopify 经营商店</a></h2>
+<p>商店经营者需要清楚了解销售与订单情况，并确保履约顺利进行。Shopify 连接器可以让 Bot 协助管理这些工作以及更新商店。</p>
+<p>Bot 可以在 Shopify 与实际发货人员之间协调订单。如果履约涉及供应商或制造商，它能够转发订单细节、跟进进度，并将物流追踪信息添加到 Shopify，让客户及时掌握情况。</p>
+<p>Tom Charlebois 经营着 <a href="https://iodinepure.com/">IodinePure</a> 和 <a href="https://nutarniq.com">Nutarniq</a>，带领四人团队向逾 200 家诊所销售足部护理产品与神经病变补充剂。他过去需要亲自或通过助手与制造商协调大型订单。“那曾经是一个巨大的瓶颈。”如今，他的 Bot 会把订单发布到与制造商共享的 Slack 频道，在制造商回复后将物流单号添加到 Shopify，触发发送给客户的通知。订单可以更快送达客户手中，也不再需要有人盯着交接过程。</p>
+<p>消息串　#wholesale-fulfillment</p>
+<p>Ops Bot　AGENT　上午 9:14</p>
+<p>新的诊所订单已准备好履约——<strong>订单 4821</strong>，客户为 <strong>Stockton Healthworks</strong>（加利福尼亚州斯托克顿）：</p>
+<ul><li>24 × Restorative Zinc 含片</li><li>18 × Echinacea Max（60 粒装）</li><li>通过 UPS Ground 运输 · 采购订单号 HP-904</li></ul>
+<p>打包完成后请在此回复物流单号，我会更新 Shopify。</p>
+<p>2 条回复</p>
+<p><img src="https://grok.com/grok-marketing-site/_next/static/media/devon-reyes.3xj0rdoz8ok_d.jpg?dpl=5d51ee8f5425abc87437fa4fa6dd97a2d5264687" alt=""></p>
+<p>Devon Reyes　上午 11:02</p>
+<p>全部打包完成，已备好等待下午取件！UPS 物流单号：<code>1Z999AA10123456784</code></p>
+<p>Ops Bot　AGENT　上午 11:02</p>
+<p>谢谢 @Devon Reyes！已将 <code>1Z999AA10123456784</code> 添加到 Shopify 中的订单 4821——系统已经自动通知 Stockton Healthworks。</p>
+<h2><a href="https://grok.com/news/grok-bot-small-business-connectors#grow-your-business-with-google-search-console-google-analytics-google-ads-and-tiktok-business">借助 Google Search Console、Google Analytics、Google Ads 和 TikTok Business 推动业务增长</a></h2>
+<p>搜索和广告需要定期管理，才能成为稳定的新客户来源。连接 Google Search Console、Google Analytics、Google Ads 和 TikTok Business 后，Bot 可以帮助你了解哪些做法有效，并依据这些信息规划内容和营销活动。</p>
+<p>Bot 能够审查搜索表现、研究竞争网站，并创作内容以弥补不足。它们可以按既定计划持续工作，根据结果确定下一步行动，并在变更正式上线之前征求你的批准。</p>
+<p>在 IodinePure 和 Nutarniq，Tom 将 Bot 当作自己的 SEO 团队。短短几周内，Bot 重新处理了一个网站的全部 99 篇文章，以及另一个网站的 163 篇文章，重写 meta 标签、重新命名图片，并提高移动端网站速度。“仅仅是我通过 SEO 获得的销售收入，就足以覆盖它自身的成本。”</p>
+<p>有了 Grok Bot，这些工作每天都在进行，而不只是等你抽出时间才做。</p>
+<h2><a href="https://grok.com/news/grok-bot-small-business-connectors#train-your-bots-like-new-hires">像培养新员工一样训练你的 Bot</a></h2>
+<p>这些企业主没有任何一位在一开始就将整个企业交给 Bot。他们都是从一个岗位开始，给予该 Bot 所需要的工具，等到其工作证明足够可靠后，再交给它更多职责。Tom 为自己上一家公司曾设置的每一个岗位创建了 Bot，例如 SEO 岗位和营销负责人。“我了解公司中的每个岗位，知道它们分别该做什么，所以我能将这些工作交给 Bot，并适当地教它如何做。”</p>
+<p>借助 Grok Bot，小型企业可以快速填补新的岗位，由 Bot 使用团队已经熟悉的工具开展工作，并随着经验积累和对企业的深入了解不断改善。</p>
+<h2><a href="https://grok.com/news/grok-bot-small-business-connectors#get-started-with-grok-bot-small-business-connectors">开始使用 Grok Bot 的小型企业连接器</a></h2>
+<p>可以先从你已很擅长的一项工作开始。为 Bot 提供所需的工具和上下文，教它你希望如何开展工作，并说明哪些决策需要交回给你。等其工作证明可靠后，就可以扩大它的职责范围。</p>
+<p>要连接首个应用，请在桌面端打开 Grok Bot 侧边栏中的 <a href="https://cursor.com/grok-bot/link/v1/marketplace?tab=plugins"><strong>Connect apps（连接应用）</strong></a>，移动端则在搜索栏旁打开同一功能。也可以直接让你的 Bot 连接应用。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Cursor 正式更名为 Grok Build</title>
+      <link>https://grok.com/news/cursor-is-now-grok-build</link>
+      <guid isPermaLink="true">https://grok.com/news/cursor-is-now-grok-build</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Cursor is now Grok Build</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/8ba2597310ef&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/8ba2597310ef&amp;lang=en">English</a></p>
+<p>SpaceXSI 与 Cursor 的编程产品在 Grok Build 品牌下合二为一。</p>
+<p><img src="https://grok.com/grok-marketing-site/images/news/cursor-is-now-grok-build/launch-film-poster-e0e7b193.png" alt="Grok Build 发布影片封面"></p>
+<p><a href="https://media.x.ai/v1/website/grokbuild-launch-1d9d8257.mp4">Grok Build 发布影片</a></p>
+<p>今天，我们将 SpaceXSI 与 Cursor 的 AI 编程产品统一整合到一个名称下：Grok Build。</p>
+<p>Cursor 成为 Grok Build 桌面应用，性能有所提升，并新增帮助团队协作的功能。Grok Build TUI 成为与之配套的终端产品，现已内置 Cursor 的智能体运行框架与第三方模型。核心应用体验保持不变：IDE、你的智能体会话和第三方模型依然像此前一样运行。</p>
+<p>8 月，SpaceX 完成对 Cursor 的收购，将 SpaceXSI 与 Cursor 团队纳入同一组织。我们已整合产品与机器学习团队，作为一个团队，在 Grok 旗下统一品牌：</p>
+<ul><li><strong>Grok：</strong> 通用聊天助手</li><li><strong>Grok Build：</strong> 面向开发者及企业团队打造的编程应用</li><li><strong>Grok Bot：</strong> 面向通用知识工作的 AI 队友</li><li><strong>Grok API：</strong> 涵盖语音、图像等功能的产品</li><li><strong>Grok Origin：</strong> 以智能体为中心的代码仓库</li></ul>
+<ul><li>Grok：通用聊天助手</li><li>Grok Build：面向开发者及企业团队打造的编程应用</li><li>Grok Bot：面向通用知识工作的 AI 队友</li><li>Grok API：涵盖语音、图像等功能的产品</li><li>Grok Origin：以智能体为中心的代码仓库</li></ul>
+<p>仓库</p>
+<p>billing</p>
+<p>统一发票总金额</p>
+<p>统一税费辅助函数</p>
+<p>移除旧版舍入逻辑</p>
+<p>web</p>
+<p>用量仪表板</p>
+<p>统一发票总金额 · 统一发票总金额</p>
+<p>将三个发票总金额计算合并到一个辅助函数中。</p>
+<p>已运行 pnpm test · 48 项通过</p>
+<p>2 个文件已更改 · 审查</p>
+<p>totals.ts +24−61</p>
+<p>invoice.ts +3−18</p>
+<p>统一发票总金额 · 统一发票总金额</p>
+<p>将三个发票总金额计算合并到一个辅助函数中。</p>
+<p>已运行 pnpm test · 48 项通过</p>
+<p>2 个文件已更改 · 审查</p>
+<p>totals.ts +24−61</p>
+<p>invoice.ts +3−18</p>
+<h2><a href="https://grok.com/news/cursor-is-now-grok-build#the-new-grok-build">全新的 Grok Build</a></h2>
+<p>在这次发布中，我们彻底重写了 Agents Window（智能体窗口），它是 Grok Build 中使用智能体编程的主要界面。新的 Agents Window 加载更快、内存占用更少，响应速度达到原来的 3 倍。</p>
+<p>过去，切换较长的智能体聊天可能需要几秒，现在几乎是瞬间完成的。</p>
+<p>为实现这一目标，我们重新设计了应用架构，将计算繁重的工作移到独立的工作线程中，使渲染进程能够以最快速度响应用户操作。Agents Window 也不再建立于 IDE 的 VS Code 内部机制之上。它从头开始设计，目的是同时管理数十乃至数百个智能体。</p>
+<p>网页版 Grok Build 现也运行在与新版 Agents Window 相同的基础架构之上，因此云端智能体和 Projects 在浏览器中也能像桌面端一样良好地运行。</p>
+<p>我们用 Grok Build Projects 完成了这次重写工作本身。一个由工程师、产品经理和设计师组成的小团队在同一个团队项目中工作，共享上下文，并在团队成员之间进行多智能体协调。原计划数月完成的重写工作，最终只用了数周。</p>
+<p>最近几周，我们还为 Grok Build 新增了许多功能，包括：</p>
+<ul><li><strong>重新打造支持多人协作的 Projects。</strong> 多个团队成员现在可以在共享空间中与智能体一起工作，共享上下文，交付复杂功能或完成迁移。</li><li><strong>Apps。</strong> 将构建的内容部署为托管应用，并通过 URL 共享。</li><li><strong>Agents SDK。</strong> 利用驱动 Grok Build 的同一运行框架，构建自己的智能体和应用。</li><li><strong>本地与云端计算机操作。</strong> Grok Build 智能体能够在你的计算机或云端虚拟机上操控桌面应用并检查 UI 工作。</li><li><strong>通过 SSH 运行的智能体</strong>现在即使在你合上笔记本电脑后，也能继续工作。</li></ul>
+<ul><li>Projects · 重新打造，支持多人协作：团队与智能体在同一个共享空间中工作。账单重构<img src="https://grok.com/grok-marketing-site/_next/static/media/ana-reyes.1fn4303c2iqjd.jpg?dpl=5d51ee8f5425abc87437fa4fa6dd97a2d5264687" alt=""><img src="https://grok.com/grok-marketing-site/_next/static/media/marcus-lee.3n0y425p059ju.jpg?dpl=5d51ee8f5425abc87437fa4fa6dd97a2d5264687" alt=""><img src="https://grok.com/grok-marketing-site/_next/static/media/priya-natarajan.4341j5vdc8tkl.jpg?dpl=5d51ee8f5425abc87437fa4fa6dd97a2d5264687" alt=""><img src="https://grok.com/grok-marketing-site/_next/static/media/sara-whitfield.12x53ym0big4g.jpg?dpl=5d51ee8f5425abc87437fa4fa6dd97a2d5264687" alt="">项目已创建。这个仓库中有很多重复逻辑，我们能统一吗？已工作 2 秒。</li><li>Apps · 将构建的内容部署为托管应用，并通过 URL 共享。应用 · 暂不 · 发布 · DT-96KSH</li><li>Agents SDK · 利用驱动 Grok Build 的同一运行框架构建自己的智能体。分类处理智能体 · 运行中 · 为新问题添加标签并分流 · 运行中 · 代码审查智能体 · 运行中 · 审查每个 pull request · 运行中</li><li>计算机操作 · 智能体可在本地或云端操作桌面应用并检查 UI 工作。启用计算机操作 · 访问应用界面 · 允许 · 使用屏幕截图作为上下文 · 允许</li></ul>
+<p>Grok Build 新版 Agents Window 今日开始公开测试，并将在未来几周逐步向更多用户推出。</p>
+<h2><a href="https://grok.com/news/cursor-is-now-grok-build#grok-build-tui">Grok Build TUI</a></h2>
+<p>launch — grok</p>
+<p>Grok Build</p>
+<p>~/launch · main</p>
+<p>❯  规划、搜索、构建任何内容</p>
+<p>/ 命令 · @ 文件 · ! shell</p>
+<p>对于许多使用智能体进行开发的开发者而言，终端是他们更喜欢的工作场所。新的 Grok Build TUI 保留开发者喜爱的原始 Grok Build TUI 界面，并在底层运行新版、经过改进的 Cursor 智能体运行框架。原 Cursor CLI 用户可使用一系列新功能，包括智能体之间的协调、工作流和记忆。</p>
+<h3><a href="https://grok.com/news/cursor-is-now-grok-build#whats-new-in-this-release">本次发布的新功能</a></h3>
+<ul><li><strong>支持第三方模型。</strong> 直接在终端使用 Anthropic、Google 的最新模型以及开放模型。</li><li><strong>代码模式和工作流。</strong> 自动拆解大型任务，通过数百个智能体并行执行，验证工作成果，并将结果汇总到一份报告中。</li><li><strong>动态记忆。</strong> 智能体从你的会话中学习并延续所获取的知识，让每次会话从上次结束的位置继续。</li><li><strong>智能体间消息传递。</strong> 会话中的子智能体可以直接沟通，协调工作并相互消除障碍，你也可以随时介入，指导任意层级的任一智能体。</li><li><strong>远程控制。</strong> 在笔记本电脑上启动会话，然后从 Grok Build 移动应用继续指导会话。命令、文件编辑和测试仍在你的计算机上运行。</li></ul>
+<p>Grok Build TUI 与其他编程 CLI 互操作。运行 <code>/import-claude</code>，即可一步导入 Claude Code 的设置，包括权限、环境变量、MCP 服务器和钩子（hooks）。运行 <code>/resume-claude</code> 或 <code>/resume-codex</code>，即可在 Grok Build 中接续此前的 Claude Code 或 Codex 会话。</p>
+<h2><a href="https://grok.com/news/cursor-is-now-grok-build#starting-december-7-use-build-in-place-of-cursor">从 12 月 7 日起，使用 @Build 取代 @Cursor</a></h2>
+<p>如果你目前在 Slack、GitHub、Linear、Jira 或其他应用中通过 <code>@Cursor</code> 进行标记，请从 12 月 7 日起改用 <code>@Build</code>。调用 <code>agent</code> 的命令行及 API 自动化仍将按原样运行。</p>
+<h2><a href="https://grok.com/news/cursor-is-now-grok-build#looking-ahead">展望未来</a></h2>
+<p>新版 Grok Build 是我们迄今打造的最完整、最强大的编程工具套件，将最佳智能体、桌面应用、终端界面和模型汇集在同一个地方。展望 2027 年，我们计划新增 10 GW 在线计算容量并发射首颗 Starmind 卫星，让太空计算成为现实。这意味着，每一位使用 Grok Build 进行开发的人都将获得更加智能的模型和更加强大的智能体。</p>
+<p>在桌面或终端中体验新版 Grok Build。欢迎参加 12 月 3 日的<a href="https://luma.com/n347hljj">研讨会</a>，了解更多信息。我们期待你的反馈。</p>
+<p>体验新版 Grok Build</p>
+<p><a href="https://grok.com/product/download#build">获取 Grok Build</a><a href="https://grok.com/product/build/changelog">阅读更新日志</a></p>]]></content:encoded>
+    </item>
     <item>
       <title>使用 Grok Bot 建立会计团队</title>
-      <link>https://x.ai/news/grok-bot-accounting</link>
+      <link>https://grok.com/news/grok-bot-accounting</link>
       <guid isPermaLink="true">https://x.ai/news/grok-bot-accounting</guid>
       <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Building an accounting team with Grok Bot</description>
@@ -81,7 +493,7 @@
     </item>
     <item>
       <title>推出 Grok Bot 1.0</title>
-      <link>https://x.ai/news/grok-bot-1-0</link>
+      <link>https://grok.com/news/grok-bot-1-0</link>
       <guid isPermaLink="true">https://x.ai/news/grok-bot-1-0</guid>
       <pubDate>Wed, 11 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Introducing Grok Bot 1.0</description>
@@ -116,7 +528,7 @@
     </item>
     <item>
       <title>用 Grok Bot 给每个团队配一位数据科学家</title>
-      <link>https://x.ai/news/data-bot</link>
+      <link>https://grok.com/news/data-bot</link>
       <guid isPermaLink="true">https://x.ai/news/data-bot</guid>
       <pubDate>Mon, 02 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Giving every team a data scientist with Grok Bot</description>
@@ -163,7 +575,7 @@
     </item>
     <item>
       <title>您的下一个销售团队成员应该是 Grok Bot</title>
-      <link>https://x.ai/news/grok-bot-sales</link>
+      <link>https://grok.com/news/grok-bot-sales</link>
       <guid isPermaLink="true">https://x.ai/news/grok-bot-sales</guid>
       <pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Your next sales teammate should be a Grok Bot</description>
@@ -206,15 +618,8 @@
 <p><a href="https://api2.cursor.sh/updates/download/stable/darwin-arm64/grok-bot-bd824e1890d8b96f">下载 macOS 版</a> · <a href="https://cursor.com/contact-sales?product=grok-bot">联系销售</a></p>]]></content:encoded>
     </item>
     <item>
-      <title>阅读文章：SpaceX 超级智能合作伙伴网络简介</title>
-      <link>https://spacexsi.com/news/partnernetworkannouncement</link>
-      <guid isPermaLink="true">https://spacexsi.com/news/partnernetworkannouncement</guid>
-      <pubDate>Thu, 22 Oct 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Read post: Introducing the SpaceX Super Intelligence Partner Network</description>
-    </item>
-    <item>
       <title>SpaceX Super Intelligence 合作伙伴网络正式推出</title>
-      <link>https://x.ai/news/partnernetworkannouncement</link>
+      <link>https://spacexsi.com/news/partnernetworkannouncement</link>
       <guid isPermaLink="true">https://x.ai/news/partnernetworkannouncement</guid>
       <pubDate>Thu, 22 Oct 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Introducing the SpaceX Super Intelligence Partner Network</description>
@@ -418,7 +823,7 @@
     </item>
     <item>
       <title>用 Grok Bot 检测并响应线上事故</title>
-      <link>https://x.ai/news/incident-sweep</link>
+      <link>https://grok.com/news/incident-sweep</link>
       <guid isPermaLink="true">https://x.ai/news/incident-sweep</guid>
       <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Using Grok Bot to detect and respond to incidents</description>
@@ -450,7 +855,7 @@
     </item>
     <item>
       <title>推出 Grok Voice 3.0</title>
-      <link>https://x.ai/news/grok-voice-3</link>
+      <link>https://grok.com/news/grok-voice-3</link>
       <guid isPermaLink="true">https://x.ai/news/grok-voice-3</guid>
       <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Introducing Grok Voice 3.0</description>
@@ -480,7 +885,7 @@
     </item>
     <item>
       <title>X 订阅简介</title>
-      <link>https://x.ai/news/x-subscription</link>
+      <link>https://grok.com/news/x-subscription</link>
       <guid isPermaLink="true">https://x.ai/news/x-subscription</guid>
       <pubDate>Mon, 12 Oct 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Introducing The X Subscription</description>
@@ -529,7 +934,7 @@
     </item>
     <item>
       <title>团队机器人：共享人工智能队友，边工作边学习</title>
-      <link>https://x.ai/news/team-bots</link>
+      <link>https://grok.com/news/team-bots</link>
       <guid isPermaLink="true">https://x.ai/news/team-bots</guid>
       <pubDate>Mon, 28 Sep 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Team Bots: shared AI teammates that learn as they work</description>
@@ -585,7 +990,7 @@
     </item>
     <item>
       <title>SpaceXAI 如何用 Grok Bot 扩展客户支持</title>
-      <link>https://x.ai/news/grok-bot-customer-support</link>
+      <link>https://grok.com/news/grok-bot-customer-support</link>
       <guid isPermaLink="true">https://x.ai/news/grok-bot-customer-support</guid>
       <pubDate>Tue, 22 Sep 2026 00:00:00 +0000</pubDate>
       <description>原文标题：How SpaceXSI is using Grok Bot to scale customer support</description>
@@ -629,15 +1034,8 @@
 <p><a href="https://api2.cursor.sh/updates/download/stable/darwin-arm64/grok-bot-bd824e1890d8b96f">下载 macOS 版</a> · <a href="https://cursor.com/contact-sales?product=grok-bot">联系销售</a></p>]]></content:encoded>
     </item>
     <item>
-      <title>阅读文章：Grok 4.7 简介</title>
-      <link>https://spacexsi.com/news/grok-4-7</link>
-      <guid isPermaLink="true">https://spacexsi.com/news/grok-4-7</guid>
-      <pubDate>Mon, 21 Sep 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Read post: Introducing Grok 4.7</description>
-    </item>
-    <item>
       <title>介绍 Grok 4.7</title>
-      <link>https://x.ai/news/grok-4-7</link>
+      <link>https://spacexsi.com/news/grok-4-7</link>
       <guid isPermaLink="true">https://x.ai/news/grok-4-7</guid>
       <pubDate>Mon, 21 Sep 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Introducing Grok 4.7</description>
@@ -673,7 +1071,7 @@
     </item>
     <item>
       <title>介绍 Grok Voice Transcribe 2.0</title>
-      <link>https://x.ai/news/grok-voice-transcribe-2</link>
+      <link>https://grok.com/news/grok-voice-transcribe-2</link>
       <guid isPermaLink="true">https://x.ai/news/grok-voice-transcribe-2</guid>
       <pubDate>Fri, 18 Sep 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Introducing Grok Voice Transcribe 2.0</description>
@@ -711,7 +1109,7 @@
     </item>
     <item>
       <title>Grok Build 的记忆功能</title>
-      <link>https://x.ai/news/grok-build-memory</link>
+      <link>https://grok.com/news/grok-build-memory</link>
       <guid isPermaLink="true">https://x.ai/news/grok-build-memory</guid>
       <pubDate>Wed, 16 Sep 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Memory in Grok Build</description>
@@ -741,7 +1139,7 @@
     </item>
     <item>
       <title>放手让 Grok Bot 去做采购</title>
-      <link>https://x.ai/news/grok-bot-procurement</link>
+      <link>https://grok.com/news/grok-bot-procurement</link>
       <guid isPermaLink="true">https://x.ai/news/grok-bot-procurement</guid>
       <pubDate>Fri, 04 Sep 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Setting Grok Bot loose on procurement</description>
@@ -799,7 +1197,7 @@
     </item>
     <item>
       <title>为持久化智能体的世界设计 Grok Bot</title>
-      <link>https://x.ai/news/designing-grok-bot</link>
+      <link>https://grok.com/news/designing-grok-bot</link>
       <guid isPermaLink="true">https://x.ai/news/designing-grok-bot</guid>
       <pubDate>Thu, 03 Sep 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Designing Grok Bot for a world of persistent agents</description>
@@ -879,7 +1277,7 @@
     </item>
     <item>
       <title>面向企业的 Grok Bot</title>
-      <link>https://x.ai/news/grok-bot-for-enterprise</link>
+      <link>https://grok.com/news/grok-bot-for-enterprise</link>
       <guid isPermaLink="true">https://x.ai/news/grok-bot-for-enterprise</guid>
       <pubDate>Thu, 03 Sep 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Grok Bot for Enterprise</description>
@@ -906,15 +1304,8 @@
 <p>如需了解更多，<a href="https://cursor.com/contact-sales?product=grok-bot">联系销售</a>。</p>]]></content:encoded>
     </item>
     <item>
-      <title>阅读帖子：前沿的生物安全</title>
-      <link>https://spacexsi.com/news/biosafety-at-the-frontier</link>
-      <guid isPermaLink="true">https://spacexsi.com/news/biosafety-at-the-frontier</guid>
-      <pubDate>Tue, 01 Sep 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Read post: Biosecurity at the frontier</description>
-    </item>
-    <item>
       <title>前沿之下的生物安全</title>
-      <link>https://x.ai/news/biosafety-at-the-frontier</link>
+      <link>https://spacexsi.com/news/biosafety-at-the-frontier</link>
       <guid isPermaLink="true">https://x.ai/news/biosafety-at-the-frontier</guid>
       <pubDate>Tue, 01 Sep 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Biosecurity at the frontier</description>
@@ -947,7 +1338,7 @@
     </item>
     <item>
       <title>Grok Bot 现已打通 X</title>
-      <link>https://x.ai/news/grok-bot-and-x</link>
+      <link>https://grok.com/news/grok-bot-and-x</link>
       <guid isPermaLink="true">https://x.ai/news/grok-bot-and-x</guid>
       <pubDate>Sat, 29 Aug 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Grok Bot now works with X</description>
@@ -957,15 +1348,8 @@
 <p><a href="https://grok.com/product/bot/plugin/49086599/x">X 插件</a> 还支持搜索帖子、读取时间线、获取趋势和管理书签。</p>]]></content:encoded>
     </item>
     <item>
-      <title>Microsoft Foundry 上的产品 G​​rok 4.6</title>
-      <link>https://spacexsi.com/news/grok-4-6-microsoft-foundry</link>
-      <guid isPermaLink="true">https://spacexsi.com/news/grok-4-6-microsoft-foundry</guid>
-      <pubDate>Wed, 26 Aug 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Product Grok 4.6 on Microsoft Foundry</description>
-    </item>
-    <item>
       <title>Microsoft Foundry 上的 Grok 4.6</title>
-      <link>https://x.ai/news/grok-4-6-microsoft-foundry</link>
+      <link>https://spacexsi.com/news/grok-4-6-microsoft-foundry</link>
       <guid isPermaLink="true">https://x.ai/news/grok-4-6-microsoft-foundry</guid>
       <pubDate>Wed, 26 Aug 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Grok 4.6 on Microsoft Foundry</description>
@@ -978,7 +1362,7 @@
     </item>
     <item>
       <title>Grok Bot 现已纳入更多套餐</title>
-      <link>https://x.ai/news/grok-bot-more-plans</link>
+      <link>https://grok.com/news/grok-bot-more-plans</link>
       <guid isPermaLink="true">https://x.ai/news/grok-bot-more-plans</guid>
       <pubDate>Wed, 26 Aug 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Grok Bot is now included with more plans</description>
@@ -1001,15 +1385,8 @@
 <p><a href="https://api2.cursor.sh/updates/download/stable/darwin-arm64/grok-bot-bd824e1890d8b96f">下载 macOS 版</a> · <a href="https://cursor.com/contact-sales?product=grok-bot">企业等候名单</a></p>]]></content:encoded>
     </item>
     <item>
-      <title>Gemini Enterprise Agent 平台上的产品 G​​rok 4.6</title>
-      <link>https://spacexsi.com/news/grok-4-6-vertex-ai</link>
-      <guid isPermaLink="true">https://spacexsi.com/news/grok-4-6-vertex-ai</guid>
-      <pubDate>Fri, 21 Aug 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Product Grok 4.6 on Gemini Enterprise Agent Platform</description>
-    </item>
-    <item>
       <title>Gemini Enterprise Agent Platform 上的 Grok 4.6</title>
-      <link>https://x.ai/news/grok-4-6-vertex-ai</link>
+      <link>https://spacexsi.com/news/grok-4-6-vertex-ai</link>
       <guid isPermaLink="true">https://x.ai/news/grok-4-6-vertex-ai</guid>
       <pubDate>Fri, 21 Aug 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Grok 4.6 on Gemini Enterprise Agent Platform</description>
@@ -1023,15 +1400,8 @@
 <p>开发者可在 Model Garden 使用此模型。接入方式见 <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/grok/grok-4-6">Grok 4.6 模型卡</a>。</p>]]></content:encoded>
     </item>
     <item>
-      <title>Amazon Bedrock 上的产品 G​​rok 4.6</title>
-      <link>https://spacexsi.com/news/grok-4-6-amazon-bedrock</link>
-      <guid isPermaLink="true">https://spacexsi.com/news/grok-4-6-amazon-bedrock</guid>
-      <pubDate>Wed, 19 Aug 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Product Grok 4.6 on Amazon Bedrock</description>
-    </item>
-    <item>
       <title>Amazon Bedrock 上的 Grok 4.6</title>
-      <link>https://x.ai/news/grok-4-6-amazon-bedrock</link>
+      <link>https://spacexsi.com/news/grok-4-6-amazon-bedrock</link>
       <guid isPermaLink="true">https://x.ai/news/grok-4-6-amazon-bedrock</guid>
       <pubDate>Wed, 19 Aug 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Grok 4.6 on Amazon Bedrock</description>
@@ -1046,7 +1416,7 @@
     </item>
     <item>
       <title>Grok Build 登陆网页与移动端</title>
-      <link>https://x.ai/news/grok-build-for-everyone</link>
+      <link>https://grok.com/news/grok-build-for-everyone</link>
       <guid isPermaLink="true">https://x.ai/news/grok-build-for-everyone</guid>
       <pubDate>Wed, 19 Aug 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Grok Build on web and mobile</description>
@@ -1088,15 +1458,8 @@
 <p>Start building</p>]]></content:encoded>
     </item>
     <item>
-      <title>GitHub Copilot 中的产品 G​​rok 4.6</title>
-      <link>https://spacexsi.com/news/grok-4-6-github-copilot</link>
-      <guid isPermaLink="true">https://spacexsi.com/news/grok-4-6-github-copilot</guid>
-      <pubDate>Fri, 14 Aug 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Product Grok 4.6 in GitHub Copilot</description>
-    </item>
-    <item>
       <title>GitHub Copilot 中的 Grok 4.6</title>
-      <link>https://x.ai/news/grok-4-6-github-copilot</link>
+      <link>https://spacexsi.com/news/grok-4-6-github-copilot</link>
       <guid isPermaLink="true">https://x.ai/news/grok-4-6-github-copilot</guid>
       <pubDate>Fri, 14 Aug 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Grok 4.6 in GitHub Copilot</description>
@@ -1107,14 +1470,8 @@
 <p>Grok 4.6 也可通过 <a href="https://console.x.ai/?campaign=grok-4-6-github-copilot-blog&amp;utm_source=website&amp;utm_medium=referral&amp;utm_campaign=grok-4-6-github-copilot-blog">SpaceXSI 控制台</a> 调用，发布时每百万输入 token $2，输出 $6。更多模型详情及编程性能见 <a href="https://spacexsi.com/news/grok-4-6">Grok 4.6 发布公告</a>。</p>]]></content:encoded>
     </item>
     <item>
-      <title>Grok 4.6Aug 2026</title>
-      <link>https://spacexsi.com/news/grok-4-6</link>
-      <guid isPermaLink="true">https://spacexsi.com/news/grok-4-6</guid>
-      <pubDate>Wed, 12 Aug 2026 00:00:00 +0000</pubDate>
-    </item>
-    <item>
       <title>介绍 Grok 4.6</title>
-      <link>https://x.ai/news/grok-4-6</link>
+      <link>https://spacexsi.com/news/grok-4-6</link>
       <guid isPermaLink="true">https://x.ai/news/grok-4-6</guid>
       <pubDate>Wed, 12 Aug 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Introducing Grok 4.6</description>
@@ -1149,7 +1506,7 @@
     </item>
     <item>
       <title>介绍 Grok Bot</title>
-      <link>https://x.ai/news/introducing-grok-bot</link>
+      <link>https://grok.com/news/introducing-grok-bot</link>
       <guid isPermaLink="true">https://x.ai/news/introducing-grok-bot</guid>
       <pubDate>Tue, 11 Aug 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Introducing Grok Bot</description>
@@ -1196,7 +1553,7 @@
     </item>
     <item>
       <title>Imagine 图像 2.0</title>
-      <link>https://x.ai/news/grok-imagine-image-2</link>
+      <link>https://grok.com/news/grok-imagine-image-2</link>
       <guid isPermaLink="true">https://x.ai/news/grok-imagine-image-2</guid>
       <pubDate>Fri, 07 Aug 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Imagine Image 2.0</description>
@@ -1315,7 +1672,7 @@ print(response.url)</code></pre>
     </item>
     <item>
       <title>带参考的 Imagine Video 1.5</title>
-      <link>https://x.ai/news/grok-imagine-video-1-5-references</link>
+      <link>https://grok.com/news/grok-imagine-video-1-5-references</link>
       <guid isPermaLink="true">https://x.ai/news/grok-imagine-video-1-5-references</guid>
       <pubDate>Fri, 31 Jul 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Imagine Video 1.5 with References</description>
@@ -1370,14 +1727,8 @@ print(response.url)</code></pre>
 <ul><li><a href="https://grok.com/imagine?referrer=website&amp;campaign=imagine-video-1-5-references-blog">Grok 网页版</a></li><li><a href="https://console.x.ai/team/default/video?mode=reference&amp;model=grok-imagine-video-1.5&amp;flow=explore&amp;campaign=imagine-video-1-5-references-blog&amp;utm_source=website&amp;utm_medium=referral&amp;utm_campaign=imagine-video-1-5-references-blog">Imagine API</a></li><li><a href="https://apps.apple.com/us/app/grok/id6670324846">Grok iOS</a></li><li><a href="https://play.google.com/store/apps/details?id=ai.x.grok">Grok Android</a></li></ul>]]></content:encoded>
     </item>
     <item>
-      <title>Product Introducing Grok Voice 2.0</title>
-      <link>https://spacexsi.com/news/grok-voice-think-fast-2</link>
-      <guid isPermaLink="true">https://spacexsi.com/news/grok-voice-think-fast-2</guid>
-      <pubDate>Wed, 29 Jul 2026 00:00:00 +0000</pubDate>
-    </item>
-    <item>
       <title>介绍 Grok Voice Think Fast 2.0</title>
-      <link>https://x.ai/news/grok-voice-think-fast-2</link>
+      <link>https://spacexsi.com/news/grok-voice-think-fast-2</link>
       <guid isPermaLink="true">https://x.ai/news/grok-voice-think-fast-2</guid>
       <pubDate>Wed, 29 Jul 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Introducing Grok Voice 2.0</description>
@@ -1407,15 +1758,8 @@ print(response.url)</code></pre>
 <p><a href="https://console.x.ai/team/default/voice/agents?campaign=think-fast-2-blog&amp;utm_source=website&amp;utm_medium=referral&amp;utm_campaign=think-fast-2-blog">免费试用</a> · <a href="https://docs.grok.com/developers/model-capabilities/audio/speech-to-speech?campaign=think-fast-2-blog">查看文档</a></p>]]></content:encoded>
     </item>
     <item>
-      <title>GitHub Copilot 中的产品 G​​rok 4.5</title>
-      <link>https://spacexsi.com/news/grok-github-copilot</link>
-      <guid isPermaLink="true">https://spacexsi.com/news/grok-github-copilot</guid>
-      <pubDate>Tue, 28 Jul 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：Product Grok 4.5 in GitHub Copilot</description>
-    </item>
-    <item>
       <title>介绍 Build Mode</title>
-      <link>https://x.ai/news/grok-build-mode</link>
+      <link>https://grok.com/news/grok-build-mode</link>
       <guid isPermaLink="true">https://x.ai/news/grok-build-mode</guid>
       <pubDate>Tue, 28 Jul 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Introducing Build Mode</description>
@@ -1445,7 +1789,7 @@ print(response.url)</code></pre>
     </item>
     <item>
       <title>GitHub Copilot 中的 Grok 4.5</title>
-      <link>https://x.ai/news/grok-github-copilot</link>
+      <link>https://spacexsi.com/news/grok-github-copilot</link>
       <guid isPermaLink="true">https://x.ai/news/grok-github-copilot</guid>
       <pubDate>Tue, 28 Jul 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Grok 4.5 in GitHub Copilot</description>
@@ -1457,7 +1801,7 @@ print(response.url)</code></pre>
     </item>
     <item>
       <title>Grok 进入 Google Workspace</title>
-      <link>https://x.ai/news/introducing-google-workspace-addon</link>
+      <link>https://grok.com/news/introducing-google-workspace-addon</link>
       <guid isPermaLink="true">https://x.ai/news/introducing-google-workspace-addon</guid>
       <pubDate>Fri, 24 Jul 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Grok in Google Workspace</description>
@@ -1476,7 +1820,7 @@ print(response.url)</code></pre>
     </item>
     <item>
       <title>Grok Build 中的 Workflows</title>
-      <link>https://x.ai/news/workflows</link>
+      <link>https://grok.com/news/workflows</link>
       <guid isPermaLink="true">https://x.ai/news/workflows</guid>
       <pubDate>Thu, 23 Jul 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Workflows in Grok Build</description>
@@ -1499,7 +1843,7 @@ print(response.url)</code></pre>
     </item>
     <item>
       <title>把 Grok 4.5 带到 iOS、Android、网页和 X</title>
-      <link>https://x.ai/news/grok-4-5-everywhere</link>
+      <link>https://grok.com/news/grok-4-5-everywhere</link>
       <guid isPermaLink="true">https://x.ai/news/grok-4-5-everywhere</guid>
       <pubDate>Wed, 22 Jul 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Bringing Grok 4.5 to iOS, Android, Web, and X</description>
@@ -1513,7 +1857,7 @@ print(response.url)</code></pre>
     </item>
     <item>
       <title>适用于 Outlook 的 Grok</title>
-      <link>https://x.ai/news/introducing-outlook-addin</link>
+      <link>https://grok.com/news/introducing-outlook-addin</link>
       <guid isPermaLink="true">https://x.ai/news/introducing-outlook-addin</guid>
       <pubDate>Tue, 21 Jul 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Introducing Grok for Outlook</description>
@@ -1530,7 +1874,7 @@ print(response.url)</code></pre>
     </item>
     <item>
       <title>适用于 Excel 的 Grok 加载项</title>
-      <link>https://x.ai/news/introducing-excel-addin</link>
+      <link>https://grok.com/news/introducing-excel-addin</link>
       <guid isPermaLink="true">https://x.ai/news/introducing-excel-addin</guid>
       <pubDate>Mon, 20 Jul 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Introducing Grok for Excel</description>
@@ -1546,14 +1890,8 @@ print(response.url)</code></pre>
 <p>Grok for Excel 是免费的 Microsoft 365 加载项。<a href="https://marketplace.microsoft.com/en-us/product/office/WA200011056?tab=Overview">从 Microsoft Marketplace 添加</a>后，即可在工作簿中直接使用 Grok。同时提供 <a href="https://grok.com/product/grok/word">Word</a> 和 <a href="https://grok.com/product/grok/powerpoint">PowerPoint</a> 版本。</p>]]></content:encoded>
     </item>
     <item>
-      <title>Grok 4.5Jul 2026</title>
-      <link>https://spacexsi.com/news/grok-4-5</link>
-      <guid isPermaLink="true">https://spacexsi.com/news/grok-4-5</guid>
-      <pubDate>Thu, 16 Jul 2026 00:00:00 +0000</pubDate>
-    </item>
-    <item>
       <title>介绍 Grok 4.5</title>
-      <link>https://x.ai/news/grok-4-5</link>
+      <link>https://spacexsi.com/news/grok-4-5</link>
       <guid isPermaLink="true">https://x.ai/news/grok-4-5</guid>
       <pubDate>Thu, 16 Jul 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Introducing Grok 4.5</description>
@@ -1605,7 +1943,7 @@ print(response.url)</code></pre>
     </item>
     <item>
       <title>Grok 中的 Automations</title>
-      <link>https://x.ai/news/grok-automations</link>
+      <link>https://grok.com/news/grok-automations</link>
       <guid isPermaLink="true">https://x.ai/news/grok-automations</guid>
       <pubDate>Thu, 16 Jul 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Automations in Grok</description>
@@ -1627,6 +1965,60 @@ print(response.url)</code></pre>
 <p>你也可以直接在对话中创建任务，例如让 Grok「每天早上检查新闻，并标出与定价相关的消息」。自动化任务页面还提供推荐模板，所有任务随时可以暂停、恢复、编辑或删除。</p>
 <h2><a href="https://grok.com/news/grok-automations#get-started">开始使用</a></h2>
 <p>前往 <a href="https://grok.com/automations">grok.com/automations</a> 创建第一个任务。定时任务向所有人开放，邮件触发器包含在 SuperGrok 订阅中。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Grok Build 现已开源</title>
+      <link>https://grok.com/news/grok-build-open-source</link>
+      <guid isPermaLink="true">https://x.ai/news/grok-build-open-source</guid>
+      <pubDate>Wed, 15 Jul 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Grok Build is Now Open Source</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/9efc9cea8bbe&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/9efc9cea8bbe&amp;lang=en">English</a></p>
+<p>SpaceXSI 的编程智能体及终端界面 Grok Build 现已开源，代码在 <a href="https://github.com/xai-org/grok-build">GitHub</a> 上公开。</p>
+<p>公开源码是构建可靠智能体运行框架的直接途径。开发者可检视其工作原理，包括上下文组装及工具调用分发。</p>
+<p>开源也便于探索与扩展。如果你在使用技能、插件、钩子、MCP 服务器或子智能体，源码明确展示这些机制如何加载和调用。</p>
+<p>Grok Build 还支持完全以本地为优先的运行方式：自行编译、接入自己的本地推理服务，并通过 <code>config.toml</code> 驱动。</p>
+<h2><a href="https://grok.com/news/grok-build-open-source#about-the-codebase">代码库介绍</a></h2>
+<p>公开代码包含：</p>
+<ul><li>智能体循环：组装上下文、解析模型响应和分发工具调用。</li><li>工具：读取、编辑及搜索代码、运行命令。</li><li>终端 UI：渲染、输入处理、计划审阅及内联差异查看器。</li><li>扩展系统：技能、插件、钩子、MCP 服务器和子智能体。</li></ul>
+<p>在 <a href="https://github.com/xai-org/grok-build">GitHub</a> 查看源码，或访问 <a href="https://grok.com/product/build">Grok Build</a> 了解应用。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>21 个全新旗舰 Grok 声音</title>
+      <link>https://grok.com/news/new-flagship-voices</link>
+      <guid isPermaLink="true">https://x.ai/news/new-flagship-voices</guid>
+      <pubDate>Mon, 06 Jul 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：21 New Flagship Grok Voices</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/fb328d59b08e&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/fb328d59b08e&amp;lang=en">English</a></p>
+<p>Grok Voice 新增多语言音色，原有五种音色的自然度也同步提升。</p>
+<p>今天，我们为 Grok Voice 发布 <strong>21 种全新旗舰音色</strong>，与原有五种音色共同提供服务。所有音色均支持多语言，现已在实时<a href="https://docs.grok.com/developers/model-capabilities/audio/speech-to-speech?campaign=new-voices-blog">语音智能体 API</a>、<a href="https://docs.grok.com/developers/model-capabilities/audio/text-to-speech?campaign=new-voices-blog">文本转语音 API</a>和全新的 <a href="https://console.x.ai/team/default/voice/agents?campaign=new-voices-blog&amp;utm_source=website&amp;utm_medium=referral&amp;utm_campaign=new-voices-blog">Grok Voice Agent Builder</a> 中上线。</p>
+<p>官方交互式音色展示包括 Naksh、Atlas、Aurora、Liora、Carina、Zagan、Helix、Orion、Luna 等，实际完整音色列表以官方产品及 API 文档为准。</p>
+<h2><a href="https://grok.com/news/new-flagship-voices#a-voice-for-every-use-case">针对不同场景的音色</a></h2>
+<p>每种音色面向特定任务，如客服、角色扮演、解说、广告和教育。使用诸如 <code>[pause]</code> 或 <code>&lt;whisper&gt;</code> 的<a href="https://docs.grok.com/developers/model-capabilities/audio/text-to-speech?campaign=new-voices-blog">语音标签</a>，可以控制声音的表达方式。</p>
+<p>以下为官方展示的五种音色及对应原始英文示例，保留原有语音标签，便于理解和复用。</p>
+<h3>Carina：客服</h3>
+<pre><code class="language-text">Thanks for your patience — I found the issue. [pause] Your account was still on the legacy plan, so I've moved you over and &lt;emphasis&gt;applied the credit to this month.&lt;/emphasis&gt; &lt;soft&gt;You're all set.&lt;/soft&gt; Anything else I can take care of?</code></pre>
+<p>「谢谢你的耐心等待，我已经找到问题。你的账户仍使用旧套餐，我已经帮你切换，并将抵扣额度计入这个月。现在都处理好了。还有其他需要我帮忙的吗？」</p>
+<h3>Zagan：角色演绎</h3>
+<pre><code class="language-text">You dare enter my domain? [pause] Step forward and &lt;emphasis&gt;face me!&lt;/emphasis&gt; [long-pause] A thousand warriors have stood where you stand. &lt;slow&gt;Choose your weapon.&lt;/slow&gt;</code></pre>
+<p>「你竟敢踏入我的领地？上前来，与我对决！千名战士曾站在你现在的位置。选择你的武器吧。」</p>
+<h3>Helix：比赛解说</h3>
+<pre><code class="language-text">Final lap, and she's still got a kick! [pause] &lt;build-intensity&gt;Down the stretch, closing hard —&lt;/build-intensity&gt; &lt;loud&gt;she takes it at the line!&lt;/loud&gt; &lt;emphasis&gt;What a finish, folks.&lt;/emphasis&gt; That one is going straight into the highlight reel.</code></pre>
+<p>「最后一圈，她还有余力！进入最后直道，正在奋力追赶，她在终点线取胜了！多么精彩的结局，这个瞬间一定会进入精彩集锦。」</p>
+<h3>Altair：广告</h3>
+<pre><code class="language-text">The all-new Meridian. [pause] Three hundred miles of range, zero hesitation, and a cabin so quiet &lt;soft&gt;you'll hear yourself think.&lt;/soft&gt; Zero to sixty in four seconds flat. [pause] The road's waiting — go say hello.</code></pre>
+<p>「全新 Meridian，续航三百英里，响应毫不迟疑，车内安静得能听见自己的思绪。从零加速到每小时六十英里仅需四秒。公路正等着你，去探索吧。」</p>
+<h3>Luna：教育</h3>
+<pre><code class="language-text">Today's passage is from Jules Verne. [pause] 'We shall one day travel to the moon, the planets, and the stars, with the same facility, rapidity, and certainty as we now make the voyage from Liverpool to New York! Distance is but a relative expression, and must end by being &lt;slow&gt;reduced to zero.&lt;/slow&gt;' [pause] &lt;soft&gt;So — what do you think he got right?&lt;/soft&gt;</code></pre>
+<p>「今天的选段来自儒勒·凡尔纳：终有一天，我们前往月球、行星和星星，会像现在从利物浦到纽约那样方便、迅速、可靠。距离只是相对的概念，最终将趋近于零。你认为他预见了什么？」</p>
+<p>所有音色都原生支持多语言，覆盖 Grok Voice 的 25 种以上语言。</p>
+<h3>Luna 的 15 种语言示例</h3>
+<p>下面保留同一段原始内容在各语言中的实际语音脚本，以便对照发音。</p>
+<ul><li><strong>英语：</strong> Close your eyes and listen for a moment. Every voice tells a story, and every story deserves to be heard. Wherever you are in the world, I'm glad you're here.</li><li><strong>阿拉伯语：</strong> أغمض عينيك وأنصت للحظة. كل صوت يروي قصة، وكل قصة تستحق أن تُسمع. أينما كنت في هذا العالم، أنا سعيدة بوجودك هنا.</li><li><strong>孟加拉语：</strong> চোখ বন্ধ করে এক মুহূর্ত শুনুন। প্রতিটি কণ্ঠ একটি গল্প বলে, আর প্রতিটি গল্প শোনার যোগ্য। পৃথিবীর যেখানেই থাকুন, আপনি এখানে আছেন বলে আমি আনন্দিত।</li><li><strong>中文：</strong> 闭上眼睛，静静聆听片刻。每一个声音都在讲述一个故事，每一个故事都值得被倾听。无论你身在世界的哪个角落，我都很高兴你在这里。</li><li><strong>法语：</strong> Fermez les yeux et écoutez un instant. Chaque voix raconte une histoire, et chaque histoire mérite d'être entendue. Où que vous soyez dans le monde, je suis heureuse que vous soyez là.</li><li><strong>德语：</strong> Schließe die Augen und höre einen Moment lang zu. Jede Stimme erzählt eine Geschichte, und jede Geschichte verdient es, gehört zu werden. Wo auch immer du auf der Welt bist — ich freue mich, dass du hier bist.</li><li><strong>印地语：</strong> अपनी आँखें बंद कीजिए और एक पल के लिए सुनिए। हर आवाज़ एक कहानी कहती है, और हर कहानी सुनी जानी चाहिए। आप दुनिया में कहीं भी हों, मुझे खुशी है कि आप यहाँ हैं।</li><li><strong>印度尼西亚语：</strong> Pejamkan matamu dan dengarkan sejenak. Setiap suara menceritakan sebuah kisah, dan setiap kisah layak untuk didengar. Di mana pun kamu berada di dunia ini, aku senang kamu ada di sini.</li><li><strong>意大利语：</strong> Chiudi gli occhi e ascolta per un momento. Ogni voce racconta una storia, e ogni storia merita di essere ascoltata. Ovunque tu sia nel mondo, sono felice che tu sia qui.</li><li><strong>日语：</strong> 目を閉じて、少しの間耳を澄ませてください。どの声にも物語があり、どの物語にも聞かれる価値があります。世界のどこにいても、あなたがここにいてくれて嬉しいです。</li><li><strong>韩语：</strong> 잠시 눈을 감고 귀를 기울여 보세요. 모든 목소리는 이야기를 담고 있고, 모든 이야기는 들려질 가치가 있어요. 세상 어디에 있든, 당신이 여기 있어서 기뻐요.</li><li><strong>葡萄牙语：</strong> Feche os olhos e escute por um momento. Cada voz conta uma história, e cada história merece ser ouvida. Onde quer que você esteja no mundo, fico feliz que você esteja aqui.</li><li><strong>俄语：</strong> Закрой глаза и прислушайся на мгновение. Каждый голос рассказывает историю, и каждая история заслуживает быть услышанной. Где бы ты ни был в этом мире, я рада, что ты здесь.</li><li><strong>西班牙语：</strong> Cierra los ojos y escucha por un momento. Cada voz cuenta una historia, y cada historia merece ser escuchada. Estés donde estés en el mundo, me alegra que estés aquí.</li><li><strong>土耳其语：</strong> Gözlerini kapat ve bir an için dinle. Her ses bir hikâye anlatır ve her hikâye duyulmayı hak eder. Dünyanın neresinde olursan ol, burada olduğuna sevindim.</li></ul>
+<h2><a href="https://grok.com/news/new-flagship-voices#improved-naturalness-for-the-original-five">提升原有五种音色的自然度</a></h2>
+<p>Ara、Eve、Leo、Rex 和 Sal 也随新音色一同升级。改进后的训练配方让节奏、断句和重音更加自然。</p>
+<ul><li><a href="https://media.x.ai/v1/custom/grok-marketing-site/audio-originals-ara-37c72dc7.mp3">Ara</a>：温暖友好（助手、客服）</li><li><a href="https://media.x.ai/v1/custom/grok-marketing-site/audio-originals-eve-3b7a594c.mp3">Eve</a>：活泼有趣（播客、角色）</li><li><a href="https://media.x.ai/v1/custom/grok-marketing-site/audio-originals-leo-027d94f6.mp3">Leo</a>：权威有力（广告、解说）</li><li><a href="https://media.x.ai/v1/custom/grok-marketing-site/audio-originals-rex-fbd6431f.mp3">Rex</a>：自信清晰（教育、旁白）</li><li><a href="https://media.x.ai/v1/custom/grok-marketing-site/audio-originals-sal-c7cef6b5.mp3">Sal</a>：流畅平衡（销售、客服）</li></ul>
+<p>要使用新音色构建自定义语音智能体，可前往 <a href="https://console.x.ai/team/default/voice/agents?campaign=new-voices-blog&amp;utm_source=website&amp;utm_medium=referral&amp;utm_campaign=new-voices-blog">xAI 控制台</a>，使用 <strong>Grok Voice Agent Builder</strong>。也可以用大约一分钟的音频<a href="https://docs.grok.com/developers/model-capabilities/audio/custom-voices?campaign=new-voices-blog">克隆自己的声音</a>。</p>
+<p><a href="https://console.x.ai/team/default/voice/agents?campaign=new-voices-blog&amp;utm_source=website&amp;utm_medium=referral&amp;utm_campaign=new-voices-blog">免费试用</a> · <a href="https://console.x.ai/team/default/voice/text-to-speech?campaign=new-voices-blog&amp;utm_source=website&amp;utm_medium=referral&amp;utm_campaign=new-voices-blog">在 Playground 中体验</a></p>]]></content:encoded>
     </item>
   </channel>
 </rss>

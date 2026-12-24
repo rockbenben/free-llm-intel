@@ -5,14 +5,12 @@ original_title: "ScreenEnv: Deploy your full stack Desktop Agent"
 url: https://huggingface.co/blog/screenenv
 date: 2025-07-10
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: ok
-body_sha: 4454f91ca163
+body_sha: 174160d41d13
 ---
-
-# ScreenEnv：部署你的全栈桌面智能体
 
 作者：Amir Mahla（A-Mahla）、Aymeric Roucher（m-ric）
 
@@ -28,7 +26,7 @@ ScreenEnv 改变了这一点：它提供一个运行在 Docker 容器里的**沙
 
 - **🖥️ 完整的桌面控制**：鼠标键盘全量自动化、窗口管理、应用启动、文件操作、终端访问、屏幕录制
 - **🤖 双集成模式**：同时支持面向 AI 系统的 Model Context Protocol（MCP）和直接的 Sandbox API——适配任何智能体或后端逻辑
-- **🐳 Docker 原生**：无需复杂虚拟机——只要 Docker。环境隔离、可复现，10 秒内轻松部署到任何地方。支持 AMD64 和 ARM64 架构
+- **🐳 Docker 原生**：无需复杂虚拟机——只要 Docker。提供容器级隔离并支持复现；原文在其测试条件下报告启动时间不到 10 秒，镜像下载与宿主机配置可能需要更久。支持 AMD64 和 ARM64 架构
 
 ### 🎯 **一行代码完成配置**
 
@@ -43,7 +41,7 @@ ScreenEnv 提供**两种互补的集成方式**，让你可以选择最贴合自
 
 ### 方式 1：直接用 Sandbox API
 
-适合自定义智能体框架、已有后端，或者需要细粒度控制的场景：
+下方保留原文节选；其中 screenshot_bytes 没有在片段中定义。
 
 ```
 from screenenv import Sandbox
@@ -61,7 +59,7 @@ sandbox.close()
 
 ### 方式 2：MCP Server 集成
 
-适合支持 Model Context Protocol 的 AI 系统：
+原始 MCP 示例展示连接方式，但没有调用或等待 mcp_session()。服务应仅允许授权客户端访问，不能直接对公网开放桌面控制端点：
 
 ```
 from screenenv import MCPRemoteServer
@@ -95,7 +93,7 @@ server.close()
 
 ### **1. 选择模型**
 
-挑一个后端 VLM 来驱动你的智能体。
+2025 年 7 月原文列举的是不同后端选项，不应顺序执行。托管请求可能传输截图并计费；执行远程模型代码前应审查来源并获得授权。
 
 ```
 import os
@@ -132,7 +130,7 @@ model = LiteLLMModel(model_id="anthropic/claude-sonnet-4-20250514")
 
 ### **2. 定义你的自定义桌面智能体**
 
-继承 `DesktopAgentBase` 并实现 `_setup_desktop_tools` 方法，构建你自己的动作空间！
+原文节选展示自定义动作空间；其中定义了 open 工具，但没有在所示字典注册它。
 
 ```
 from screenenv import DesktopAgentBase, Sandbox
@@ -254,9 +252,9 @@ sandbox = Sandbox(headless=False, resolution=(1920, 1080))
 
 # Create your agent
 agent = CustomDesktopAgent(
-    model=model,
-    data_dir="data",
-    desktop=sandbox,
+    model=model,
+    data_dir="data",
+    desktop=sandbox,
 )
 
 # Run a task
@@ -268,11 +266,11 @@ print(f"📄 Result: {result}")
 sandbox.close()
 ```
 
-> 如果遇到 docker 拒绝访问错误，可以尝试用 `sudo -E python -m test.py` 运行智能体，或把你的用户加入 docker 用户组。
+> 原文中的 Docker 权限处理会授予较高权限，不应视为普通修复。Docker 用户组和 sudo 运行可能赋予宿主机级别的权限。应使用最小权限、专用获授权环境和当前项目文档，而不是仅为绕过错误给桌面智能体提权。
 
-> 💡 完整实现请参考 GitHub 上的 CustomDesktopAgent 源码。
+> 💡 完整实现请参考 GitHub 上的 [CustomDesktopAgent](https://github.com/huggingface/screenenv/blob/main/examples/desktop_agent.py) 源码。
 
-## 现在开始
+## 原始安装示例（2025 年 7 月）
 
 ```
 # Install ScreenEnv
@@ -285,7 +283,7 @@ python -m examples.desktop_agent
 # use 'sudo -E python -m examples.desktop_agent` if you're not in 'docker' group
 ```
 
-## 接下来？
+## 发稿时的路线图（2025 年 7 月）
 
 ScreenEnv 计划从 Linux 扩展到 **Android、macOS 和 Windows**，解锁真正跨平台的 GUI 自动化。这能让开发者和研究者以极少的配置构建跨环境泛化的智能体。
 
@@ -293,9 +291,9 @@ ScreenEnv 计划从 Linux 扩展到 **Android、macOS 和 Windows**，解锁真�
 
 仓库：[https://github.com/huggingface/screenenv](https://github.com/huggingface/screenenv)
 
-## 社区讨论节选
+## 公开技术讨论节选（2025 年 7 月 11 日）
 
-**tc-wolf（2025 年 7 月 11 日）**：我很想在 Mac 上用本地 MCP 服务器和工具调用试试这个项目。点击、截屏等工具的实现在哪里？比如我在 sandbox 类里看到了 `left_click` 方法，但这些调用看起来都是向 Docker Provider 提供的 IP 地址发请求：
+读者询问点击、截图等服务端实现及 Dockerfile 在哪里，指出 Sandbox 封装向 Docker Provider 发起请求：
 
 ```
 def left_click(self, x: Optional[int] = None, y: Optional[int] = None):
@@ -305,6 +303,4 @@ def left_click(self, x: Optional[int] = None, y: Optional[int] = None):
     self._make_request("POST", "/left_click", params={"x": x, "y": y})
 ```
 
-我看到用的是 `amhma/ubuntu-desktop:22.04-0.0.1-dev` 镜像。如果服务端代码在里面，希望能看到代码和 Dockerfile，尤其是为了用 aarch64 Linux 镜像重新构建和运行。
-
-**A-Mahla（本文作者，同日）**：[@tc-wolf](https://huggingface.co/tc-wolf)，谢谢关注！我们正准备开源 Docker 镜像，等有了稳定版本就会分享。现在已经可以在 arm64 架构的 Mac 上使用这个 Docker 镜像，它同时支持 amd64 和 arm64（aarch64）。你在 macOS 上试过了吗？
+作者 A-Mahla 回复：团队正在准备开源 Docker 镜像；当时的镜像已支持 amd64 和 arm64，包括使用 Docker 的 Mac 主机。这是当时的说明，并不证明当前已支持原生 macOS 或 Dockerfile 已公开。[公开讨论](https://huggingface.co/blog/screenenv)

@@ -1,15 +1,15 @@
 ---
 vendor: aws_bedrock
-title: Control agent behaviors and cost beyond a single action: new capabilities in Amazon Bedrock AgentCore
+title: 控制单个动作之外的 agent 行为与成本：Amazon Bedrock AgentCore 的新能力
 original_title: Control agent behaviors and cost beyond a single action: new capabilities in Amazon Bedrock AgentCore
 url: https://aws.amazon.com/blogs/machine-learning/control-agent-behaviors-and-cost-beyond-a-single-action-new-capabilities-in-amazon-bedrock-agentcore
 date: 2026-08-06
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-24
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 308ae473ee0a
+body_sha: 43545f6b3e44
 ---
 
 # 控制单个动作之外的 agent 行为与成本：Amazon Bedrock AgentCore 的新能力
@@ -24,7 +24,7 @@ agent 正变得越来越自主，团队运行的 agent 也越来越多，但信�
 
 AgentCore 的 gateway 正是这一想法落地的地方。gateway 是面向 AI 流量的全托管、无服务器入口，把请求路由到 Model Context Protocol（MCP）服务器、大语言模型（LLM）、agent 和知识库。由于每一次调用都经过它，gateway 自然是施加限制的合适位置——无论 agent 如何行事，这些限制都成立。今天我们以新能力推进这项工作：由 [Dogwood](https://github.com/dogwood-policy)（一种专为 AI agent 打造的新开源策略语言）驱动的时间策略，以及 gateway 中的速率限制。
 
-![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/05/Screenshot-2026-08-05-at-6.32.14 PM.png)
+![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/05/Screenshot-2026-08-05-at-6.32.14%E2%80%AFPM.png)
 
 ## 不只约束单个动作，还用时间策略约束动作序列
 
@@ -34,7 +34,7 @@ AgentCore 中现有的策略让团队对 agent 行为拥有确定性控制：在
 
 时间策略在 gateway 层强制执行，位于 agent 自身代码之外。agent 看不到策略逻辑，也无法绕过它推理，无论它被如何提示，或带有何种缺陷。对于需要批准自主系统的安全负责人而言，这才是关键的区别：信任一个 agent 会好好表现，与知道边界在它一串动作的整个过程中都成立，是两回事。决策是确定性的、默认拒绝，并连同完整上下文一起记录。复核者不只能看到某次调用被阻止，还能看到为什么。
 
-![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/05/Screenshot-2026-08-05-at-6.32.28 PM.png)
+![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/05/Screenshot-2026-08-05-at-6.32.28%E2%80%AFPM.png)
 
 驱动时间策略的是 Dogwood，一种专为 AI agent 打造的新策略语言。Dogwood 以 Cedar 为基础构建，旨在应对 agent 控制的一个新维度：在 agent 的动作序列展开的过程中，评估它是否符合策略。Dogwood 内嵌 Cedar，并增加了用于 agent 治理的时间构造，包括速率限制、时间窗口、前置步骤和升级触发条件。Dogwood 以 Apache 2.0 许可证提供开源规范和参考实现。这让客户能完整看到其策略是如何被求值的，也让更广泛的生态可以构建配套工具。
 
@@ -46,7 +46,7 @@ AI 成本本身就是一个治理问题，而在 agent 场景下，它首先取�
 
 限制以每秒和每分钟的窗口生效，这正是为了抑制团队实际遇到的失败模式：agent 以没人想要的速率消耗资源，且是事后才发现。速率限制在配置后立即生效，无需改动 agent 代码。容量分配于是变成平台团队去配置、而不是去构建的东西。不同用户、团队、工具和模型可以有不同的上限，而无需把限流逻辑写进它们中的任何一个。
 
-![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/06/Screenshot-2026-08-06-at-11.41.58 AM.png)
+![](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/06/Screenshot-2026-08-06-at-11.41.58%E2%80%AFAM.png)
 
 ## 接下来的方向
 
@@ -57,3 +57,5 @@ AI 成本本身就是一个治理问题，而在 agent 场景下，它首先取�
 这两项能力都不需要重新架构已在生产中的 agent，你也可以单独采用其中任意一项。要了解更多，请参阅 AgentCore 的[文档](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html)和[定价页面](https://aws.amazon.com/bedrock/agentcore/pricing/)，并探索 [Dogwood 参考实现](https://github.com/dogwood-policy)。
 
 ## 关于作者
+
+- Madhu Parthasarathy

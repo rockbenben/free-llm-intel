@@ -5,33 +5,11 @@ original_title: Introducing Storage Regions on the HF Hub
 url: https://huggingface.co/blog/regions
 date: 2023-11-03
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: d3e8dd532409
+body_sha: adf15862bda0
 ---
-
-# Introducing Storage Regions on the Hub
-
-					November 3, 2023
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-This article is also available in Chinese [简体中文](https://huggingface.co/blog/zh/regions).
 
 As part of our [Enterprise Hub](https://huggingface.co/enterprise) plan, we recently released support for **Storage Regions**.
 
@@ -86,5 +64,3 @@ This makes a big difference considering model weights and dataset files are usua
 [![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/storage-regions/upload-speed.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/storage-regions/upload-speed.png)
 
 As an example, if you are located in Europe and store your repositories in the EU region, you can expect to see ~4-5x faster upload and download speeds vs. if they were stored in the US.
-
-### Community

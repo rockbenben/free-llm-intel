@@ -5,28 +5,13 @@ original_title: Migrating the Hub from Git LFS to Xet
 url: https://huggingface.co/blog/migrating-the-hub-to-xet
 date: 2025-07-15
 lang: en
-captured: 2026-10-05
+captured: 2026-12-24
 extractor: readability-v1
 status: ok
-body_sha: 1c1afb91b42f
+body_sha: d3e87c613430
 ---
 
-# Migrating the Hub from Git LFS to Xet
-
-					July 15, 2025
-
-
-
-
-
-
-
-
-
-
-
-
-
+Jared Sulzdorf, Joseph Godlewski, Sam Horradarn
 
 In January of this year, Hugging Face's [Xet Team](https://huggingface.co/xet-team) deployed a new storage backend, and shortly after shifted [~6% of Hub downloads through the infrastructure](https://huggingface.co/blog/xet-on-the-hub). This represented a significant milestone, but it was just the beginning. In 6 months, 500,000 repositories holding 20 PB joined the move to Xet as the Hub outgrows Git LFS and transitions to a storage system that scales with the workloads of AI builders.
 
@@ -34,8 +19,8 @@ Today, more than 1 million people on the Hub are using Xet. In May, it became th
 
 How? For one, the team came prepared with years of experience building and supporting the content addressed store (CAS) and [Rust client](https://github.com/huggingface/xet-core) that provide the system's foundation. Without these pieces, Git LFS may still be the future on the Hub. However, the unsung heroes of this migration are:
 
-- An integral piece of infrastructure known internally as the Git LFS Bridge
-- Background content migrations that run around the clock
+1. An integral piece of infrastructure known internally as the Git LFS Bridge
+2. Background content migrations that run around the clock
 
 Together, these components have allowed us to aggressively migrate PBs in the span of days without worrying about the impact to the Hub or the community. They're giving us the peace of mind to move even faster in the coming weeks and months ([skip to the end](https://huggingface.co/blog/migrating-the-hub-to-xet#xet-for-everyone) 👇 to see what's coming).
 
@@ -52,6 +37,8 @@ Driven by our commitment to the community, these seemingly straightforward decis
 If you have a Xet-aware client (e.g., `hf-xet`, the Xet integration with `huggingface_hub`), uploads and downloads pass through the entire Xet stack. The client either [breaks up files into chunks using content defined chunking](https://huggingface.co/blog/from-files-to-chunks) while uploading, or requests file reconstruction information when downloading. On upload, [chunks are passed to CAS and stored in S3](https://huggingface.co/blog/rearchitecting-uploads-and-downloads). During downloads, [CAS provides the chunk ranges the client needs to request from S3](https://huggingface.co/blog/rearchitecting-uploads-and-downloads#a-custom-protocol-for-uploads-and-downloads) to reconstruct the file locally.
 
 For older versions of `huggingface_hub` or [huggingface.js](https://github.com/huggingface/huggingface.js), which do not support chunk-based file transfers, you can still download and upload to Xet repos, but these bytes take a different route. When a Xet-backed file is requested from the Hub along the `resolve` endpoint, the Git LFS Bridge constructs and returns a single [presigned URL](https://docs.aws.amazon.com/AmazonS3/latest/userguide/ShareObjectPreSignedURL.html), mimicking the LFS protocol. The Bridge then does the work of reconstructing the file from the content held in S3 and returns it to the requester.
+
+![Git LFS Bridge flow](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/migrating-the-hub-to-xet/bridge.png)
 
 Greatly simplified view of the Git LFS Bridge - in reality this path includes a few more API calls and components like the CDN fronting the Bridge, DynamoDB for file metadata, and S3 itself.
 
@@ -71,6 +58,8 @@ These migration workers then pick up the jobs and each pod:
 - Downloads the LFS files listed in the batch
 - Uploads the LFS files to the Xet content addressed store using [xet-core](https://github.com/huggingface/xet-core)
 
+![Migration flow](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/migrating-the-hub-to-xet/flow.png)
+
 Migration flow triggered by a webhook event; starting at the orchestrator for brevity.
 
 ## Scaling migrations
@@ -88,14 +77,16 @@ CAS throughput, meanwhile, has grown by an order of magnitude between the first 
 - **Bartowski migration:** CAS sustained ~35 Gb/s, with ~5 Gb/s coming from regular Hub traffic.
 - **mradermacher and RichardErkhov migrations:** CAS peaked around ~300 Gb/s, while still serving ~40 Gb/s of everyday load.
 
+![Cas throughput](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/migrating-the-hub-to-xet/grafana.png)
+
 CAS throughput; each spike corresponds to a significant migration with the baseline throughput steadily increasing to just shy of 100 Gb/s as of July 2025
 
 ## Zero friction, faster transfers
 
 When we began replacing LFS, we had two goals in mind:
 
-- Do no harm
-- Drive the most impact as fast as possible
+1. Do no harm
+2. Drive the most impact as fast as possible
 
 Designing with our initial constraints and these goals allowed us to:
 
@@ -123,79 +114,3 @@ If you upload or download from the Hub using your browser or use Git, that's fin
 Next up: open-sourcing the Xet protocol and the entire infrastructure stack. The future of storing and moving bytes that scale to AI workloads is on the Hub, and we're aiming to bring it to everyone.
 
 If you have any questions, drop us a line in the comments 👇, [**open a discussion**](https://huggingface.co/spaces/xet-team/README/discussions/new) on the [**Xet team**](https://huggingface.co/xet-team) page.
-
-More Articles from our Blog
-
-storage
-
-infrastructure
-
-content addressed store
-
-## Xet is on the Hub
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/66abc1489654032803752328/TgdSHoXKcyy0uKzld7oyw.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/qTU99LNGTcXKOg9Zm7Wj9.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/64c3b82bfafa16b514253fd8/bivgVJJMERqvS4CfdhDmO.jpeg)
-- ![](https://huggingface.co/avatars/71a80bbe13552af2785130c0a46d57e5.svg)
-- +2
-
-80
-
-March 18, 2025
-
-dedupe
-
-storage
-
-content addressed store
-
-## Rearchitecting Hugging Face Uploads and Downloads
-
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/65e77dcc714ce98ddd82568e/KhIkyM1Hc00t3zAqIaDoH.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/65d50e9ef9cbfa798c590004/FlVe8chafigMfrPpMeJRL.jpeg)
-- ![](https://cdn-avatars.huggingface.co/v1/production/uploads/66b05ca6e7c57eac7cafbbc4/nddUkS3xu78cxCS-r7-xB.jpeg)
-
-51
-
-November 26, 2024
-
-### Community
-
-pszemraj
-
-Jul 15, 2025
-
-Perhaps a dumb question: Xet is supposed to not only drive some speed ups but also provide a significant storage advantage in that only the diffs of a given object need to be uploaded/stored right?
-
-I ask as my account migrated to xet, but I don’t see any reduction in the amount of storage quota anything created *after* migration. For example, as far as I’ve seen, if I create a dataset repo that is 1 GB, change a handful of rows and re-push, the storage usage is going to say 2+ GB. Am I missing something?
-
-jsulz
-
-Article author
-
-Jul 15, 2025
-
-Not a dumb question at all. The Hub reports storage based on the logical size of each new object; what you're seeing is expected.
-
-We do this to ensure:
-
-- Predicability - repo storage is always the sum of the files and revisions; you don't have to reason about how the storage engine functions under the hood
-- Fairness/consistency - deduplication is global; as such there's no transparent way to determine ownership of the content nor is there a fair way to re-assign ownership to shared content if someone deletes those bytes from their repository
-
-For the use-case that you're describing, Xet still provides faster file transfers as there is less to push and pull, so changes finish faster and uses less bandwidth/compute.
-
-This enables and strengthens our commitment to provide [free public storage to the open source community](https://huggingface.co/docs/hub/storage-limits#storage-limits). Of course, we're always evaluating ways to surface this transparently and support the community, so let me know if any of this is confusing.
-
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/60bccec062080d33f875cd0c/KvEhYxx9-Tff_Qb7PsjAL.png)](https://huggingface.co/pszemraj)
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/65d50e9ef9cbfa798c590004/FlVe8chafigMfrPpMeJRL.jpeg)](https://huggingface.co/jsulz)
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/66476b165fdb7108202b051c/nVACb8uBoGQtb8mSgHIr2.webp)](https://huggingface.co/Koitenshin)
-
-
-pszemraj
-
-Jul 16, 2025
-
-Gotcha, didn’t realize it was global deduplication, that makes sense (*btw - is the deduplication done after upload then, or xet somehow compares diffs vs 20+ PB of data prior to upload?*).
-
-I’m not in the position where this impacts me at the moment (thankfully 🙏) and not my call but if the private storage is handled the same way it has some interesting.. implications. For example if people are paying for extra private storage, and their storage is being counted “full size” against limits whilst being deduplicated against the rest of the hub and therefore a fraction of that in reality, is that fair? Etc
