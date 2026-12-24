@@ -1748,7 +1748,16 @@ def _render_vendor_pages(
     files = 1
     sitemap_entries: list[dict] = [{"loc": idx_canonical, "lastmod": site_updated, "priority": "0.9"}]
 
-    valid_vendor_dirs = set(all_ids)
+    # A merged vendor remains a compatibility entry, not a tracked vendor or
+    # an extra sitemap row. Only retain exact safe historical IDs declared by
+    # a current profile. Never re-key the historical event/article data.
+    merged_vendors = {}
+    for row in quota_rows:
+        for legacy in row.get("merged_vendors", []):
+            old_id = legacy.get("id", "")
+            if re.fullmatch(r"[a-zA-Z0-9_-]+", old_id) and old_id not in all_ids:
+                merged_vendors.setdefault(old_id, (row["id"], legacy.get("name") or old_id))
+    valid_vendor_dirs = set(all_ids) | set(merged_vendors)
     if clean_removed and (docs_dir / "vendors").is_dir():
         for child in (docs_dir / "vendors").iterdir():
             if child.is_dir() and child.name not in valid_vendor_dirs:
@@ -1764,7 +1773,10 @@ def _render_vendor_pages(
         part_name = PART_NAMES.get(part_no, "LLM 平台")
         dated_arts = _dated_articles(intel) if intel else []
         v_releases = releases_by_vid.get(vid, [])
-        v_changes = changes_by_vid.get(vid, [])
+        legacy_ids = [old_id for old_id, (target, _name) in merged_vendors.items() if target == vid]
+        v_changes = sorted([c for old_id in (vid, *legacy_ids)
+                            for c in changes_by_vid.get(old_id, [])],
+                           key=lambda c: c.get("date", ""), reverse=True)
 
         rss_zh_exists = (feeds_dir / f"llm-news-{vid}.xml").exists()
         rss_en_exists = (feeds_dir / f"llm-news-{vid}.en.xml").exists()
@@ -1863,8 +1875,10 @@ def _render_vendor_pages(
                     diff_html = '<ul class="diff-list">' + "".join(
                         f"<li><code>{_esc(f)}</code>：{_esc(_plain(v))}</li>" for f, v in diffs
                     ) + "</ul>"
+                original_vendor = c.get("vendor_id", "")
+                prefix = f'{_esc(c.get("brand") or original_vendor)}（并入前） · ' if original_vendor != vid else ""
                 chg_items.append(
-                    f'<li><div class="item-title">{_esc(c.get("date", ""))} · {_esc(c.get("summary") or "政策调整")}</div>'
+                    f'<li><div class="item-title">{_esc(c.get("date", ""))} · {prefix}{_esc(c.get("summary") or "政策调整")}</div>'
                     f'{diff_html}</li>'
                 )
             chg_block = (
@@ -1986,6 +2000,23 @@ def _render_vendor_pages(
             "priority": "0.7" if dated_arts else "0.6",
         })
 
+    for old_id, (target, old_name) in merged_vendors.items():
+        new_name = quota_by_id[target].get("name") or target
+        target_path = f"../{target}/"
+        body = (
+            f'<section class="hero"><h1>{_esc(old_name)} 已并入 {_esc(new_name)}</h1>'
+            '<p class="lede">旧档案入口保留。最新权益、官方动态与原名历史异动在现行档案统一维护，历史记录仍按当时品牌展示。</p>'
+            f'<div class="actions-row"><a class="btn primary" href="{_esc(target_path)}">查看 {_esc(new_name)} 档案</a></div></section>'
+        )
+        alias_html = _render_shell(
+            title=f"{old_name} 已并入 {new_name} · free-llm-intel",
+            description=f"{old_name} 的现行档案已并入 {new_name}。", canonical_url=_abs_url(site_base, f"vendors/{target}/"),
+            root_rel="../../", active_nav="vendors", breadcrumbs=[("首页", "../../"), ("厂商情报", "../"), (old_name, "")],
+            body_html=body, json_ld=[], site_base=site_base,
+        )
+        if _write_if_changed(docs_dir / "vendors" / old_id / "index.html", alias_html):
+            changed += 1
+        files += 1
     return {
         "files": files,
         "changed": changed,

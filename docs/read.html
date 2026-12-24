@@ -775,10 +775,10 @@ var FLI_READ = (function () {
     var values = [], prefix = '\uE000FLIMATH';
     while (text.indexOf(prefix) !== -1) prefix += 'X';
     var token = new RegExp(prefix + '(\\d+)\\uE001', 'g');
-    var protectedParts = /(`[^`\n]+`|!?\[[^\]\n]*\]\([^\n)]*\)|https?:\/\/[^\s<>]+)/g;
+    var protectedParts = /((?<![\\$])\$(?![$\s])(?=[^$\n]*\\text\{``)[^$\n]+?(?<![\\\s])\$(?![$\d])|`[^`\n]+`|!?\[[^\]\n]*\]\([^\n)]*\)|https?:\/\/[^\s<>]+)/g;
     var pattern = /(?<![\\$])\$\$(?!\$)([\s\S]+?)(?<!\\)\$\$(?!\$)|(?<![\\$])\$(?![$\s])([^$\n]+?)(?<![\\\s])\$(?![$\d])/g;
     var masked = text.split(protectedParts).map(function (part, index) {
-      if (index % 2) return part;
+      if (index % 2 && part.charAt(0) !== '$') return part;
       return part.replace(pattern, function (raw, display, inline) {
       var tex = display === undefined ? inline : display;
       if (tex === undefined || tex.length > 4096 || !tex.trim()) return raw;
@@ -815,12 +815,19 @@ var FLI_READ = (function () {
   function mdInline(t) {
     var math = protectMath(t);
     var s = htmlEsc(math.text);
-    s = s.replace(/!\[([^\]]*)\]\(([^)\s]*)(?:\s+&quot;.*?&quot;)?\)/g,
+    // Preserve escaped brackets in image labels and do not reinterpret image
+    // attributes as inline emphasis or links during subsequent substitutions.
+    var imageTokens = [], imagePrefix = '\uE200';
+    while (s.indexOf(imagePrefix) !== -1) imagePrefix += '\uE200';
+    s = s.replace(/!\[((?:\\.|[^\\\]])*)\]\(([^)\s]*)(?:\s+&quot;.*?&quot;)?\)/g,
                   function (_m, alt, src) {
-                    if (!src) return '<span class="media-unavailable" data-alt="' + alt + '"></span>';
-                    return urlSafe(src, true)
-                      ? '<img src="' + src + '" alt="' + alt + '" loading="lazy" decoding="async">'
-                      : alt;
+                    alt = alt.replace(/\\([\\\[\]])/g, '$1');
+                    if (src && !urlSafe(src, true)) return alt;
+                    var html = !src ? '<span class="media-unavailable" data-alt="' + alt + '"></span>'
+                      : '<img src="' + src + '" alt="' + alt + '" loading="lazy" decoding="async">';
+                    var token = imagePrefix + imageTokens.length + '\uE201';
+                    imageTokens.push([token, html]);
+                    return token;
                   });
     s = s.replace(/\[([^\]]+)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g,
                   function (_m, txt, href) {
@@ -830,11 +837,12 @@ var FLI_READ = (function () {
     s = s.replace(/`([^`\n]+)`/g, function (_m, c) { return '<code>' + c + '</code>'; });
     s = s.replace(/\*\*([^*\n]+)\*\*/g, function (_m, c) { return '<strong>' + c + '</strong>'; });
     s = s.replace(/(?<![\*])\*([^*\n]+)\*(?!\*)/g, function (_m, c) { return '<em>' + c + '</em>'; });
-    // Recover only exact, attribute-free underline tags in rendered text.
+    // Recover only exact, attribute-free semantic tags in rendered text.
     // Never reinterpret code samples, image alt text or link destinations.
     s = s.split(/(<code>[\s\S]*?<\/code>|<[^>]*>)/g).map(function (part, i) {
-      return i % 2 ? part : part.replace(/&lt;u&gt;((?:(?!&lt;|&gt;)[^\n])+?)&lt;\/u&gt;/g, '<u>$1</u>');
+      return i % 2 ? part : part.replace(/&lt;(u|del)&gt;((?:(?!&lt;|&gt;)[^\n])+?)&lt;\/\1&gt;/g, '<$1>$2</$1>');
     }).join('');
+    imageTokens.forEach(function (entry) { s = s.split(entry[0]).join(entry[1]); });
     return math.restore(s);
   }
 

@@ -16,6 +16,26 @@ class TestReadPagePureLogic(unittest.TestCase):
     """Node-based pure logic & mdToHtml parity tests for docs/read.html."""
 
     @unittest.skipUnless(shutil.which("node"), "Node required")
+    def test_formula_image_alt_with_escaped_brackets_and_stars(self):
+        script = r"""
+const fs = require('fs'), assert = require('assert');
+for (const [path,id,name] of [['docs/index.html','fli-core','FLI'],['docs/read.html','fli-read-core','FLI_READ']]) {
+ const source = fs.readFileSync(path,'utf8');
+ const code = source.split('<script id="' + id + '">')[1].split('</script>')[0];
+ const api = new Function(code + ';return ' + name + ';')();
+ const md = String.raw`Cost: ![\[ input tokens / 1000 \]*price + \[ output tokens / 1000 \]*price](https://x.test/formula.png).`;
+ const html = api.mdToHtml(md);
+ assert(html.includes('<img src="https://x.test/formula.png" alt="[ input tokens / 1000 ]*price + [ output tokens / 1000 ]*price"'),html);
+ assert(!html.includes('<em>'),html);
+ const linked = api.mdToHtml(String.raw`[![a \[b\] *c*](https://x.test/a.png)](https://x.test/full)`);
+ assert(linked.includes('href="https://x.test/full"'),linked);
+ assert(linked.includes('alt="a [b] *c*"'),linked);
+}
+"""
+        proc = subprocess.run(["node", "-e", script], capture_output=True, text=True, encoding="utf-8", cwd=str(ROOT))
+        self.assertEqual(proc.returncode, 0, proc.stderr or proc.stdout)
+
+    @unittest.skipUnless(shutil.which("node"), "Node required")
     def test_quoted_list_is_structural_in_both_readers(self):
         script = """
 const fs = require('fs'), assert = require('assert');
@@ -64,6 +84,11 @@ for (const [path,id,name] of [['docs/index.html','fli-core','FLI'],['docs/read.h
  assert(html.includes('alt="&lt;u&gt;alt&lt;/u&gt;"'), html);
  assert(!html.includes('<u onclick'), html);
  assert.strictEqual((html.match(/<u>/g)||[]).length,1,html);
+ const deleted = api.mdToHtml('<del>old</del> `<del>literal</del>` [x](https://x.test/<del>path</del>) ![<del>alt</del>](https://x.test/a.png) <del onclick="alert(1)">bad</del>');
+ assert(deleted.includes('<del>old</del>'), deleted);
+ assert(deleted.includes('<code>&lt;del&gt;literal&lt;/del&gt;</code>'), deleted);
+ assert.strictEqual((deleted.match(/<del>/g)||[]).length,1,deleted);
+
 }
 """
         proc = subprocess.run(["node", "-e", script], capture_output=True, text=True, encoding="utf-8", cwd=str(ROOT))

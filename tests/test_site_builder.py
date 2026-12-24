@@ -61,7 +61,7 @@ class TestSiteBuilderIsolated(unittest.TestCase):
             encoding="utf-8",
         )
 
-    def _run_build(self, *, clean_removed: bool = True):
+    def _run_build(self, *, clean_removed: bool = True, merged: bool = False):
         intel_list = [
             _Vendor(
                 vendor_id="alpha",
@@ -106,6 +106,10 @@ class TestSiteBuilderIsolated(unittest.TestCase):
             "date": "2026-12-04", "vendor_id": "alpha", "brand": "Alpha AI",
             "summary": "免费日限提升", "diffs": [("free_quota", "500 → 1000")],
         }]
+        if merged:
+            quotas["vendors"][0]["merged_vendors"] = [{"id": "old_alpha", "name": "Old Alpha", "readme_anchor": "old-alpha"}]
+            changes.append({"date": "2026-11-30", "vendor_id": "old_alpha", "brand": "Old Alpha",
+                            "summary": "历史权益调整", "diffs": [("free_quota", "200 → 500")]})
         digest_issues = [
             {
                 "kind": "weekly", "period": "2026-W49", "title": "2026 年第 49 周 LLM 情报周报",
@@ -134,6 +138,31 @@ class TestSiteBuilderIsolated(unittest.TestCase):
             native_feed_vendors=set(),
             clean_removed=clean_removed,
         )
+
+    def test_merged_vendor_legacy_page_is_canonical_and_history_keeps_original_brand(self):
+        old = self.docs / "vendors" / "old_alpha"
+        old.mkdir(parents=True)
+        (old / "index.html").write_text("old content", encoding="utf8")
+        article = self.docs / "articles" / "old_alpha" / "existing.md"
+        article.parent.mkdir(parents=True)
+        article.write_text("historical article", encoding="utf8")
+        self._run_build(merged=True)
+        alias = (old / "index.html").read_text(encoding="utf8")
+        self.assertIn('rel="canonical" href="https://example.test/vendors/alpha/"', alias)
+        self.assertIn('href="../alpha/"', alias)
+        current = (self.docs / "vendors" / "alpha" / "index.html").read_text(encoding="utf8")
+        self.assertIn("Old Alpha（并入前）", current)
+        self.assertIn("历史权益调整", current)
+        directory = (self.docs / "vendors" / "index.html").read_text(encoding="utf8")
+        self.assertNotIn('href="old_alpha/"', directory)
+        self.assertIn("2 家收录平台档案", directory)
+        sitemap = (self.docs / "sitemap.xml").read_text(encoding="utf8")
+        self.assertNotIn("/vendors/old_alpha/", sitemap)
+        changes = (self.docs / "changes" / "index.html").read_text(encoding="utf8")
+        self.assertIn('href="../vendors/old_alpha/"', changes)
+        self.assertIn("Old Alpha", changes)
+        self.assertEqual(article.read_text(encoding="utf8"), "historical article")
+        self.assertEqual(self._run_build(merged=True)["static_changed"], 0)
 
     def test_failed_index_update_keeps_manual_content(self):
         path = self.docs / "index.html"
