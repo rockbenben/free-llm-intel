@@ -179,10 +179,32 @@ jobs:
           # 留空则读 docs/CNAME，再按 GITHUB_REPOSITORY 推导（fork 后无需配置）
           FEEDS_BASE: ${{ vars.FEEDS_BASE }}
         run: |
-          # 即使关掉 API，也保留待核变化的旧哈希；无 Key 时核查逻辑会跳过调用。
-          args=(--ai-review --feeds-base "$FEEDS_BASE")
-          if [ "$REFRESH_AI_API_ENABLED" = true ]; then args+=(--ai-titles); fi
+          # 未开放模型 API 时直接导出核查包，而非反复跳过语义审核。
+          args=(--feeds-base "$FEEDS_BASE")
+          if [ "$REFRESH_AI_API_ENABLED" = true ]; then
+            args+=(--ai-review --ai-titles)
+          else
+            args+=(--review-export)
+          fi
           python refresh_budget.py required python crawler_llm_intel.py "${args[@]}"
+          if [ "$REFRESH_AI_API_ENABLED" != true ]; then
+            # 无候选也显式导出空清单，区分零任务与 artifact 丢失。
+            mkdir -p .ai-review
+            if [ ! -f .ai-review/manifest.json ]; then printf '{}\n' > .ai-review/manifest.json; fi
+          fi
+
+      # 同一 run 的公开官方证据和快照清单，供本地 Dot 核查；不提交临时包或凭据。
+      - name: Export local fact review packets
+        if: env.REFRESH_AI_API_ENABLED != 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: intel-review-packets-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .ai-review/manifest.json
+            .ai-review/packets/*.prompt.md
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
 
       # 原题可能比译文晚进入索引。对齐已有译文，之后的 QC 不免除缺字段问题。
       - name: Reconcile verified original titles

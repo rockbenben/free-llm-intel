@@ -1,5 +1,5 @@
 {
-  "count": 88,
+  "count": 87,
   "vendors": [
     {
       "rank": 1,
@@ -55,7 +55,7 @@
       "id": "aliyun_qwen",
       "name": "通义千问 (阿里云)",
       "part": 1,
-      "homepage": "https://tongyi.aliyun.com/",
+      "homepage": "https://platform.qianwenai.com/home",
       "anchor": "2-通义千问-阿里云",
       "signup": "phone",
       "tiers": [
@@ -69,7 +69,7 @@
       "free_quota": "新用户完成实名认证并首次开通千问AI平台后，仅北京地域的部分模型会自动获得独立免费额度；其他地域调用按目标地域价格计费。",
       "validity": "**90 天**（开通时已有模型自账号开通起算；新上线模型自发布起算）",
       "free_models": [
-        "`qwen3.8-max` 等文本与代码、多模态、图像、视频、音频、向量、重排模型 —— 大部分模型**独立享有 100 万 Token** 免费额度，有效期 **90 天**（开通时已发布的模型自账号开通日起算，开通后新上线的模型自发布日起算），快照版本与不带日期的最新版本额度独立计算，仅抵扣实时推理",
+        "Qwen4-Max 官方确认北京按量付费免费额度 100 万 Token；其他符合条件的模型通常各有独立 100 万 Token、90 天额度，以工作台为准。快照与主版本额度独立，仅抵扣实时推理。",
         "`qwen-max`、`qwen3.7-max`、`qwen-plus` 等已下架免费额度的模型 —— 新用户**不再获得**该模型免费额度，已发放给老用户的额度仍可继续使用至到期或耗尽，具体以权益页面显示为准"
       ],
       "tier_caveats": [
@@ -77,16 +77,17 @@
         "**快照版本独立**：带日期后缀版本（如 `qwen-max-2026-05-17`）与主版本独立享有额度",
         "**适用范围受限**：仅抵扣模型实时推理，不可抵扣批量调用、内置工具（联网搜索/图片搜索等）、微调与部署",
         "**扣费风险**：免费额度用尽即停（安心模式）在开通千问AI平台后默认关闭，需自行前往权益页面开启以防超额按量扣费",
-        "**Key 类型限制**：Token Plan 专属 API Key 不消耗免费额度，用它调用模型会直接消耗 Token Plan 的 Credits 额度，也不会转为按量付费；如需使用免费额度，请改用 API Keys 页面按量付费区域中的 API Key"
+        "**Key 类型限制**：Token Plan 专属 API Key 不消耗免费额度，用它调用模型会直接消耗 Token Plan 的 Credits 额度，也不会转为按量付费；如需使用免费额度，请改用 API Keys 页面按量付费区域中的 API Key",
+        "千问 AI 平台与原阿里云百炼分别遵照各自地域、Key 与接口文档；不可把新平台免费权益直接套到旧端点。"
       ],
       "preconditions": "新用户需先完成实名认证才能开通千问AI平台并获得免费额度；此前已开通但未完成实名认证的用户可继续使用已有免费额度",
       "promotions": "“云大使”返利、知识库 720 小时试用等说法无法在当前官方免费额度页复核，不予采信。",
       "openai_compat": {
-        "summary": "每模型 100 万 / 90 天（北京区）",
-        "api_key_label": "控制台申请",
-        "api_key_url": "https://bailian.console.aliyun.com/?apiKey=1",
-        "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
-        "models": "`qwen3.8-max`, `qwen-plus`"
+        "api_key_label": "千问 AI 平台工作台",
+        "api_key_url": "https://platform.qianwenai.com/home",
+        "base_url": "https://cn-beijing.maas.qianwenaiapi.com/compatible-mode/v1",
+        "models": "qwen4-max, qwen3.7-plus, qwen3.8-flash",
+        "summary": "北京地区按量额度；千问 AI 平台与原百炼的 API Key 及地址不可假定互通"
       },
       "links": [
         [
@@ -102,14 +103,28 @@
           "https://bailian.console.aliyun.com/"
         ],
         [
-          "通义千问官网",
-          "https://qianwen.aliyun.com/"
+          "千问 AI 平台（开发者工作台）",
+          "https://platform.qianwenai.com/home"
+        ],
+        [
+          "千问 AI 平台地域与接入地址",
+          "https://platform.qianwenai.com/docs/developer-guides/getting-started/regions"
+        ],
+        [
+          "千问 AI 平台免费额度",
+          "https://platform.qianwenai.com/docs/resources/free-quota"
+        ],
+        [
+          "千问 AI 平台最新模型",
+          "https://platform.qianwenai.com/docs/developer-guides/getting-started/latest-model"
         ]
       ],
       "reviewed": "2026-12-19",
-      "profile_updated": "2026-12-19",
+      "profile_updated": "2026-12-24",
       "evidence_urls": [
-        "https://platform.qianwenai.com/docs/resources/free-quota"
+        "https://platform.qianwenai.com/docs/resources/free-quota",
+        "https://platform.qianwenai.com/docs/developer-guides/getting-started/latest-model",
+        "https://platform.qianwenai.com/docs/developer-guides/getting-started/regions"
       ]
     },
     {
@@ -121,15 +136,14 @@
       "anchor": "3-智谱-glm",
       "signup": "phone",
       "tiers": [
-        "permanent",
-        "onetime"
+        "permanent"
       ],
       "model_api": true,
-      "summary": "4.x 代 Flash 0 元 + 注册赠 2000 万 Tokens 及 120 次图视包",
-      "summary_en": "4.x Flash models are free; registration grants 20 million tokens and an image/video bundle of 120 calls.",
+      "summary": "GLM-4.7-Flash 与 GLM-4.6V-Flash 0 元；历史注册赠额以控制台为准",
+      "summary_en": "GLM-4.7-Flash and GLM-4.6V-Flash are free. Check your account for the previously advertised signup credits.",
       "no_card": false,
       "in_guide": true,
-      "free_quota": "新用户注册专享：赠送 **2000 万免费 Tokens 资源包**与 **120 次图像和视频资源包**（定价页及特惠区已恢复官方公示）；`glm-4.7-flash` 与 `glm-4.6v-flash` 等基础模型本身长期 0 元免费调用，无需消耗资源包",
+      "free_quota": "此前官方公示新用户注册专享 2000 万 Tokens 及 120 次图像/视频资源包；当前账户实际发放待核。官方当前仍明确 GLM-4.7-Flash 与 GLM-4.6V-Flash 本身免费。",
       "validity": "免费模型长期 0 元但**会换代**：旧版下线后请求自动路由到新版（如 GLM-4.5-Flash 2026-01-30 下线后自动路由至 GLM-4.7-Flash），旧 model id 可能失效",
       "free_models": [
         "**免费的是 4.x 代 Flash，不含 5.x 新旗舰**：`glm-4.7-flash`（30B 级、200K 上下文、Agentic Coding 强化；GLM-4.5-Flash 下线后自动路由至此）、`glm-4-flash-250414`（智谱首个免费大模型 API）、`glm-z1-flash`（推理）—— 0 元",
@@ -138,10 +152,10 @@
         "**当前旗舰 `glm-5.3-flash`（1M 上下文、原生多模态）是付费模型**，定价为 GLM-5.3 的 1/10，免费层不覆盖；`glm-5.3` / `glm-5.2` 同为付费（资源包抵扣以控制台券面为准）"
       ],
       "tier_caveats": [
-        "**版本代差**：0 元只覆盖 4.x 代，最新一代 5.x（GLM-5.3 / GLM-5.3-Flash）全部收费；想要最新模型只能付费或使用新用户赠额",
+        "**版本代差**：0 元仅明确覆盖 4.x 的两款 Flash，当前 GLM-5.4、5.3 系列均按量收费；赠额抵扣须以账户实际适用范围为准。",
         "**限速按模型独立设置且数值不公开**：官方速率限制文档未给统一 RPM/TPM 数值，需登录控制台「速率限制」页查看本账户额度；触发限流返回错误码 1302、平台过载返回 1305；可申请提并发",
         "**旧模型会下线**：GLM-4.5-Flash 已于 2026-01-30 下线（自动路由至 4.7-Flash）；调用方不应把免费 model id 写死，需关注官方下线公告",
-        "新用户注册专享赠送 2000 万 Tokens + 120 次图像和视频资源包；免费模型本身为永久 0 元，不消耗资源包"
+        "此前官方公示注册赠送 2000 万 Tokens 和 120 次图像/视频资源包；当前实际发放、模型范围以控制台为准。"
       ],
       "preconditions": "注册并完成实名认证",
       "promotions": "官方定价页原文：邀好友实名注册得 Tokens，**最高可领取总计 2 亿 Tokens 资源包**（活动规则与奖励以活动页公示为准）。",
@@ -179,16 +193,13 @@
         ]
       ],
       "reviewed": "2026-12-01",
-      "profile_updated": "2026-12-01",
+      "profile_updated": "2026-12-24",
       "evidence_urls": [
         "https://bigmodel.cn/pricing",
         "https://www.bigmodel.cn/special_area",
-        "https://www.bigmodel.cn/login?from=invite&redirect=%2F"
-      ],
-      "recurring_summary": {
-        "zh": "指定 4.x 代 Flash 模型（GLM-4.7-Flash、GLM-4.6V-Flash 等）长期 0 元，不消耗资源包；需实名认证。模型会换代，各账户实际限速见控制台，5.x 代不在免费范围。",
-        "en": "Selected 4.x Flash models (including GLM-4.7-Flash and GLM-4.6V-Flash) are available at zero cost without using a credit bundle. Identity verification is required; models can be retired, account rate limits vary, and 5.x models are not included."
-      }
+        "https://www.bigmodel.cn/login?from=invite&redirect=%2F",
+        "https://docs.bigmodel.cn/cn/update/new-releases"
+      ]
     },
     {
       "rank": 4,
@@ -208,6 +219,7 @@
       "validity": "以券面标注为准（官方文档未载明有效期）",
       "free_models": [
         "`kimi-k3.1-pro`、`kimi-k3`（1,048,576 tokens 上下文）—— 付费模型，**完成首次充值后领取的 15 元代金券可用其抵扣**；不可用于高速版 `Kimi K3.1 Pro Highspeed`",
+        "Kimi K3.2 Flash 已发布，但官方明确尚未上线公开 API；不能把网页或第三方服务的可用性当作原生 API。",
         "`kimi-k2.7-code`、`kimi-k2.6`（262,144 tokens 上下文）—— 付费模型；官方提示将于 2026 年 10 月 31 日起停止向新注册用户开放，计划 12 月底下线",
         "旧 `moonshot-v1` 全系列与 `kimi-k2.5` 已下线"
       ],
@@ -224,7 +236,7 @@
         "api_key_url": "https://platform.kimi.com/console/api-keys",
         "base_url": "https://api.moonshot.cn/v1",
         "models": "`kimi-k3.1-pro`, `kimi-k3`, `kimi-k2.7-code`, `kimi-k2.6`",
-        "summary": "实名送 15 元券（1M 长上下文，支持 K3.1 Pro）"
+        "summary": "国内用户首次充值后领取 15 元券（可抵扣 K3/K3.1 Pro）"
       },
       "links": [
         [
@@ -249,7 +261,7 @@
         ]
       ],
       "reviewed": "2026-12-16",
-      "profile_updated": "2026-12-16",
+      "profile_updated": "2026-12-24",
       "evidence_urls": [
         "https://platform.kimi.com/docs/guide/account-and-payments",
         "https://platform.kimi.com/docs/pricing/chat"
@@ -272,18 +284,18 @@
       "free_quota": "**无公开注册赠金**：现行官方文档目录中无注册赠送代金券页面（历史“注册送券/90 天”说法无法复核，不予采信），以控制台实际到账为准",
       "validity": "以账户内券面标注为准",
       "free_models": [
-        "**无免费 API 模型层**：Free 档不支持 API Key 接入（仅限 MiniMax Code 客户端与网页端有限可用 `M3.1 Flash Preview` 及图像声音模型）",
-        "**API 付费与下线动态**：API 调用需订阅 M Plan（Go/Explore/Build）或购买积分包，支持文本模型 `M3.1 Flash Preview`、视频模型 `H3` 等；官方已发布 `MiniMax M2.5`、`M2.7` 系列模型下线通知"
+        "**无公开免费 API 模型层**；API 按量充值或使用已付费的 M Plan 权益。",
+        "M Plan 语言模型含 MiniMax-M4、MiniMax-M3.1-Flash 与 DeepSeek-Flash；MiniMax-M4-Highspeed 仅按量付费，MiniMax-M3 为历史模型。"
       ],
       "tier_caveats": [],
       "preconditions": "账号注册并完成实名认证",
-      "promotions": "**M Plan 订阅**：个人 AI 订阅方案，提供 Go（年付 ¥490/年）、Explore（Go 的 3 倍用量，年付 ¥1,190/年）、Build（Go 的 12 倍用量，年付 ¥4,690/年），支持通过 API Key 接入编程与 Agent 工具；**积分包**：入门版 ¥30（4,489 积分）、进阶版 ¥150（22,460 积分）、高级版 ¥500（74,900 积分），购买之日起 1 年内有效。",
+      "promotions": "M Plan 四档 Go、Explore、Build、Scale，用量相对于 Go 约 1、3、12、33 倍；前三档 M4、DeepSeek V4.1 Flash、图片和视频模型仅消耗周额度，其他模型另有 5 小时额度；Scale 仅周额度。具体价格以购买页为准。",
       "openai_compat": {
-        "api_key_label": "控制台申请",
+        "api_key_label": "接口密钥或 M Plan 订阅 Key",
         "api_key_url": "https://platform.minimax.cn/console/access?tab=api-keys",
-        "base_url": "https://api.minimax.chat/v1",
-        "models": "`M3.1 Flash Preview`, `MiniMax-M3`",
-        "summary": "M Plan 订阅或积分包通过 API Key 接入"
+        "base_url": "https://api.minimax.cn/v1",
+        "models": "MiniMax-M4, MiniMax-M3.1-Flash, DeepSeek-Flash",
+        "summary": "按量付费 API Key 与 M Plan 订阅 Key 不通用"
       },
       "links": [
         [
@@ -304,11 +316,11 @@
         ]
       ],
       "reviewed": "2026-12-13",
-      "profile_updated": "2026-10-14",
+      "profile_updated": "2026-12-24",
       "evidence_urls": [
-        "https://platform.minimax.cn/docs/guides/pricing-token-plan",
-        "https://platform.minimax.cn/subscribe/token-plan",
-        "https://www.minimax.cn/m-plan"
+        "https://platform.minimax.cn/docs/m-plan/intro",
+        "https://platform.minimax.cn/docs/guides/models-intro",
+        "https://platform.minimax.cn/docs/guides/quickstart-preparation"
       ]
     },
     {
@@ -413,7 +425,7 @@
         ],
         [
           "开放平台 / 控制台",
-          "https://platform.xiaomimimo.com/"
+          "https://mimo.mi.com/platform/"
         ],
         [
           "新客注册专享",
@@ -762,7 +774,7 @@
       "id": "siliconflow",
       "name": "硅基流动 (SiliconFlow)",
       "part": 1,
-      "homepage": "https://siliconflow.cn/",
+      "homepage": "https://www.siliconflow.cn/",
       "anchor": "14-硅基流动-siliconflow",
       "signup": "",
       "tiers": [
@@ -972,30 +984,29 @@
       "id": "moss",
       "name": "复旦 MOSS (MOSI)",
       "part": 1,
-      "homepage": "https://platform.mosi.cn/",
+      "homepage": "https://platform.moss.cn/",
       "anchor": "18-复旦-moss-mosi",
       "signup": "email",
       "tiers": [
         "limited"
       ],
       "model_api": false,
-      "summary": "MOSS-MOVA-1.1 限时免费生成音视频；MOSS-Live 1.1 限时免费至预计 12 月 21 日 15:00，moss-vl 模型限时 0 积分。",
+      "summary": "MOSS-MOVA-1.1 音视频生成限免；VL 与 Live 1.1 已恢复计费。",
       "summary_en": "",
       "no_card": false,
       "in_guide": true,
       "free_quota": "官方公开文档未见账户级注册赠金说明；模型限免见「免费模型与额度」",
-      "validity": "MOSS-VL 系列模型将于 12 月 21 日 15:00 恢复计费；MOSS-MOVA-1.1 于 12 月 22 日 15:00 上线并限时免费；MOSS-Live 1.1 预计限免至 12 月 21 日 15:00。",
+      "validity": "MOSS-MOVA-1.1 于 12 月 22 日上线并限时免费；暂未公示截止日期。VL 和 Live 1.1 限免已结束。",
       "free_models": [
-        "**限时免费 0 积分**：`moss-live-1.1`（实时音视频对话模型，支持边听边说、主动视觉与待机唤醒，WebSocket `/v1/realtime` 或 WebRTC，¥0 / 分钟＝0 积分 / 分钟；预计限免至 12 月 21 日 15:00）、`moss-vl-1.0`（Beta，限时免费 0 积分，预计于 12 月 21 日 15:00 恢复计费；文本指令和图片／视频转为文本，`POST /v1/responses`）、`moss-vl-realtime-1.0`（Beta，限时免费 0 积分，预计于 12 月 21 日 15:00 恢复计费；连续图片帧和文本转为增量文本，WebSocket `/v1/realtime`）、`MOSS-MOVA-1.1`（文生与首尾帧音视频同步生成，限时免费）"
+        "**限时免费**：MOSS-MOVA-1.1（音视频生成，POST /v1/videos/generations），官方当前列 0 积分。",
+        "已付费：MOSS-VL-1.0（输入 ¥1、输出 ¥6/百万 tokens），MOSS-VL-Realtime-1.0（¥0.04/分钟）；MOSS-Live-1.1 语音/视听活跃 ¥0.25/¥0.40、待机 ¥0.05/¥0.08 每分钟；Nex-N2.6 输入 ¥0.80、缓存读 ¥0.23、输出 ¥2.80/百万 tokens。"
       ],
       "tier_caveats": [
-        "同一用户调用除 MOSS-Live-1.0 和 Nex-N2.6 外的所有模型接口时共享 RPM 70 次、RPD 30,000 次限制",
-        "`moss-vl-1.0` 走 Responses API，`moss-live-1.1` 与 `moss-vl-realtime-1.0` 走 WebSocket `/v1/realtime`，不能直接填入常规 Chat Completions 客户端",
-        "MOSS-Live-1.1 与两款 MOSS-VL 视觉模型的限免无公开截止日。TTS、音色设计、转写和文生图按积分计费",
-        "`nex-n2.6` 是**推理模型**：小 max_tokens 下 reasoning 吃满预算、content 为空（finish_reason=length），不是坏——要给足 max_tokens 才能拿到正文"
+        "MOSS-MOVA-1.1 使用视频生成协议，不适用 Chat Completions；VL 与 Live 使用各自 Responses/实时协议。",
+        "Nex-N2.6 是付费推理模型，需留足输出 token 预算。"
       ],
       "preconditions": "注册 MOSS 开放平台账号并创建 API Key（`sk-` 开头），控制台获取；调用带 `Authorization: Bearer <key>`",
-      "promotions": "MOSS-Live 1.1 于 12 月 9 日 12:00 上线，支持主动视觉、待机唤醒与应用侧主动播报，限时免费。",
+      "promotions": "MOSS-MOVA-1.1 发布后限时免费。",
       "openai_compat": {
         "api_key_label": "控制台创建",
         "api_key_url": "https://platform.moss.cn/app/api-keys/",
@@ -1014,7 +1025,7 @@
         ],
         [
           "MOSS 开放平台",
-          "https://platform.mosi.cn/"
+          "https://platform.moss.cn/"
         ],
         [
           "快速开始（API Key 与接入示例）",
@@ -1026,10 +1037,10 @@
         ]
       ],
       "reviewed": "2026-12-20",
-      "profile_updated": "2026-12-18",
+      "profile_updated": "2026-12-24",
       "evidence_urls": [
         "https://platform.moss.cn/docs/models",
-        "https://platform.moss.cn/docs/errors-and-limits/limits"
+        "https://platform.moss.cn/docs/getting-started/quickstart"
       ]
     },
     {
@@ -1066,7 +1077,7 @@
         "api_key_url": "https://portal.qiniu.com/",
         "base_url": "https://api.qnaigc.com/v1",
         "models": "qiniu/conatus-free",
-        "summary": "实名每日 1 亿 Token；单笔充值满 100 元后每日 10 亿（活动至 12-31）"
+        "summary": "实名每日 1 亿 Token；单笔充值大于 100 元后每日 10 亿（活动至 12-31）"
       },
       "links": [
         [
@@ -1083,9 +1094,10 @@
         ]
       ],
       "reviewed": "2026-12-17",
-      "profile_updated": "2026-11-27",
+      "profile_updated": "2026-12-24",
       "evidence_urls": [
-        "https://www.qiniu.com/ai/free-models/conatus-2026"
+        "https://www.qiniu.com/ai/free-models/conatus-2026",
+        "https://www.qiniu.com/ai"
       ]
     },
     {
@@ -1429,9 +1441,10 @@
         ]
       ],
       "reviewed": "2026-12-11",
-      "profile_updated": "2026-12-23",
+      "profile_updated": "2026-12-24",
       "evidence_urls": [
-        "https://platform.claude.com/docs/en/about-claude/pricing"
+        "https://platform.claude.com/docs/en/about-claude/pricing",
+        "https://claude.com/pricing"
       ]
     },
     {
@@ -1451,7 +1464,7 @@
       "free_quota": "**API 无公开固定赠送额度**：官方快速开始文档仅提供一次免费测试请求（原文 “Congrats on running a free test API request!”），随后引导充值（“Add credits to keep building”）；旧“$5 测试积分”在现行文档已不再出现。网页端 ChatGPT 提供免费版（可用模型以官方说明为准）",
       "validity": "免费测试请求为注册后一次性体验；额度政策以官方定价页为准",
       "free_models": [
-        "**API 无免费模型层**，当前代际均按量付费：最新代际 `gpt-6.2-astra`（$8.00/$40.00 每百万 token）、`gpt-6.2-sol`（$2.00/$10.00）；上一代 `gpt-6-astra`（$10.00/$50.00）、`gpt-6.1-sol`（$2.00/$10.00）；Flex 模式含 `gpt-6.1-terra`（$0.50/$2.50）及 `gpt-6-luna`（$0.05/$0.25）"
+        "**API 无免费模型层**：标准短上下文（每百万 token 输入/输出）：GPT-6.3 Astra $8/$40、GPT-6.2 Sol $2/$10、GPT-6.1 Terra $1/$5、GPT-6 Luna $0.10/$0.50。超过 272,000 输入 tokens 的请求按对应 Long 费率计费；Batch/Flex、Fast 与背景任务另有不同费率。"
       ],
       "tier_caveats": [],
       "preconditions": "注册 OpenAI 账号并绑定海外付款方式；按组织层级划分 RPM / TPM 配额",
@@ -1480,10 +1493,9 @@
         ]
       ],
       "reviewed": "2026-12-19",
-      "profile_updated": "2026-11-26",
+      "profile_updated": "2026-12-24",
       "evidence_urls": [
-        "https://developers.openai.com/api/docs/pricing",
-        "https://learn.chatgpt.com/docs/pricing"
+        "https://developers.openai.com/api/docs/pricing"
       ]
     },
     {
@@ -1491,7 +1503,7 @@
       "id": "google_gemini",
       "name": "Google Gemini (Google AI Studio)",
       "part": 2,
-      "homepage": "https://ai.google.dev/",
+      "homepage": "https://aistudio.google.com/welcome",
       "anchor": "28-google-gemini-google-ai-studio",
       "signup": "email",
       "tiers": [
@@ -1540,7 +1552,7 @@
         ],
         [
           "AI Studio 官网",
-          "https://ai.google.dev/"
+          "https://aistudio.google.com/welcome"
         ],
         [
           "API 定价文档",
@@ -1575,46 +1587,69 @@
       "id": "xai_grok",
       "name": "xAI Grok",
       "part": 2,
-      "homepage": "https://x.ai/",
+      "homepage": "https://grok.com/",
       "anchor": "29-xai-grok",
-      "signup": "",
+      "merged_vendors": [
+        {
+          "id": "cursor_ide",
+          "name": "Cursor",
+          "readme_anchor": "80-cursor-现-grok-build"
+        }
+      ],
+      "signup": "email",
       "tiers": [],
-      "model_api": false,
-      "summary": "",
+      "model_api": true,
+      "summary": "Grok API 无公开免费额度；Grok Build Free 仅限工具内 agent 用量",
       "summary_en": "",
       "no_card": false,
       "in_guide": false,
-      "free_quota": "**API 无免费额度**：官方文档与定价页均未标注，快速开始要求注册后自行充值（原文 “load it with credits to start using the API”）；旧“$25 免费额度/30 天”说法无据。X Premium+ 订阅含网页端 Grok 对话",
-      "validity": "以官方控制台活动为准",
+      "free_quota": "**Grok API 无公开独立免费额度**：开发者 API 按量充值。**Grok Build Free（原 Cursor）** $0/月，含有限 agent 请求及 Grok Chat，不含 Grok API；统一付费订阅列有 API access，不能视为注册免费额度。",
+      "validity": "Grok Build Free 为现行常设免费档，具体限额与重置规则以账户页为准。开发者 API 以实际充值与计费记录为准。",
       "free_models": [
-        "**API 无免费模型层**：最新旗舰 `grok-4.7`（支持 Grok Build 智能体编码）、`grok-build-0.1`、`grok-4.6`、`grok-4.5`、`grok-4.3`、`grok-4.20` 系列（上下文最高 1M）均按 Token 计费需充值；旧 `grok-2`/`grok-beta` 已退役"
+        "**API 无免费模型层**：Grok 4.7（500K 上下文，低于 200K 提示 tokens 时输入/缓存/输出 $2/$0.50/$6 每百万 tokens；达到长上下文阈值按 $4/$1/$12）及 4.6、4.5、4.3 均按量付费。Grok Build 专属 4.7 Fast 不属于公开 API，旧 grok-build-0.1 已于 2026-11-19 退役。",
+        "Grok Build 核心功能限量使用；Free 档非通用模型 API 免费额度。"
       ],
-      "tier_caveats": [],
-      "preconditions": "注册 xAI 控制台并充值；X Premium+ 订阅含网页端 Grok 对话",
-      "promotions": "部分模型 Batch 8 折；Priority Processing 2x；Grok Build 提供 API 与 CLI 智能体编码。",
+      "tier_caveats": [
+        "Grok Build 免费使用不是开放模型 API，不能据此把 Grok API 列为免费或免绑卡。",
+        "第三方模型的使用与费用按对应付费套餐规则另行核对。"
+      ],
+      "preconditions": "开发者 API 需注册 xAI 控制台并充值；Grok Build 通过 Grok 账号使用，旧 Cursor 订阅管理见官方帮助页。",
+      "promotions": "统一订阅 Plus $8/月、Premium $30/月、Super $100/月、Ultra $200/月；Premium 及以上第三方模型另行收费。开发者 API 计费以实际 API 账户与官方价表为准。",
       "openai_compat": null,
       "links": [
         [
-          "官方主页",
-          "https://x.ai/"
+          "Grok Build 产品页",
+          "https://grok.com/product/build"
+        ],
+        [
+          "统一订阅定价",
+          "https://grok.com/pricing"
         ],
         [
           "API 定价",
-          "https://docs.x.ai/developers/pricing"
-        ],
-        [
-          "快速开始",
-          "https://docs.x.ai/developers/quickstart"
+          "https://docs.grok.com/developers/pricing"
         ],
         [
           "开发者控制台",
           "https://console.x.ai/home"
+        ],
+        [
+          "API 快速开始",
+          "https://docs.grok.com/developers/quickstart"
+        ],
+        [
+          "套餐与旧账号说明",
+          "https://grok.com/help/account-and-billing/pricing"
         ]
       ],
       "reviewed": "2026-12-10",
-      "profile_updated": "2026-10-17",
+      "profile_updated": "2026-12-24",
       "evidence_urls": [
-        "https://docs.x.ai/developers/quickstart"
+        "https://docs.grok.com/developers/pricing",
+        "https://docs.grok.com/developers/release-notes",
+        "https://docs.grok.com/developers/quickstart",
+        "https://grok.com/pricing",
+        "https://grok.com/help/account-and-billing/pricing"
       ]
     },
     {
@@ -2004,7 +2039,7 @@
       "free_quota": "Developer Program 开放 NIM 端点用于原型开发、测试、研究和评估；NVIDIA AI Enterprise 90 天评估属于独立试用。",
       "validity": "按免费开发者计划及端点条款使用；Enterprise 评估另有 90 天期限",
       "free_models": [
-        "免费端点目录（官方 `Free Endpoint` 筛选，实测 **45 个**）：[build.nvidia.com/models（Free Endpoint 筛选）](https://build.nvidia.com/models?filters=nimType%3Anim_type_preview) —— 含 `nvidia/nemotron-3-ultra-550b-a55b`、`nemotron-3.5-super-vl-120b-a12b`、`nemotron-3.5-lightning-30b-a3b`、`deepseek-ai/deepseek-v4.1-flash`、`mistralai/mistral-large-4`、Step 5 Preview 等；单模型限速最高约 **40 RPM**，不按 token 计费",
+        "[官方 Free Endpoint 动态目录](https://build.nvidia.com/models?filters=nimType%3Anim_type_preview)（2026-12-24 核对显示 28 个，包含多种模态而非全部对话模型），例如 kimi-k3.1-pro、minimax-m3.1-flash、Nemotron 3.5 Super、Step 5 Preview；模型与限速以目录及账户为准。",
         "**免费端点按用户量共享容量**：高峰期排队、响应明显变慢（官方未承诺可用性），适合试用与轻量调用，不建议压生产流量"
       ],
       "tier_caveats": [
@@ -2037,9 +2072,10 @@
         ]
       ],
       "reviewed": "2026-12-12",
-      "profile_updated": "2026-11-04",
+      "profile_updated": "2026-12-24",
       "evidence_urls": [
-        "https://build.nvidia.com/"
+        "https://build.nvidia.com/",
+        "https://build.nvidia.com/models?filters=nimType%3Anim_type_preview"
       ]
     },
     {
@@ -2074,7 +2110,7 @@
         ],
         [
           "Llama 4 许可协议",
-          "https://dev.meta.ai/llama/llama4/license"
+          "https://github.com/meta-llama/llama-models/blob/main/models/llama4/LICENSE"
         ],
         [
           "Hugging Face 组织",
@@ -2174,7 +2210,7 @@
         ],
         [
           "计费文档",
-          "https://docs.together.ai/docs/billing-credits"
+          "https://docs.together.ai/docs/administration/credits"
         ],
         [
           "定价页面",
@@ -2271,7 +2307,7 @@
       "links": [
         [
           "API Key 控制台直达",
-          "https://deepinfra.com/dash/api_keys"
+          "https://deepinfra.com/dash/keys"
         ],
         [
           "官方主页",
@@ -2394,7 +2430,7 @@
       "id": "ai21_labs",
       "name": "AI21 Labs",
       "part": 2,
-      "homepage": "https://studio.ai21.com/",
+      "homepage": "https://www.ai21.com/",
       "anchor": "44-ai21-labs",
       "signup": "",
       "tiers": [],
@@ -2490,7 +2526,7 @@
       "id": "morph_labs",
       "name": "Morph Labs",
       "part": 2,
-      "homepage": "https://morphllm.com/",
+      "homepage": "https://www.morphllm.com/",
       "anchor": "46-morph-labs",
       "signup": "email",
       "tiers": [
@@ -2962,7 +2998,7 @@
       "free_quota": "Apodex 1.1 Mini 曾上线限免。现行模型目录未列出，原详情入口返回 404，无法确认仍可免费调用。",
       "validity": "历史上线活动；当前免费资格未确认",
       "free_models": [
-        "Ling 3.0 Flash Fin —— 目录仍显示限免徽章，同一目录与模型详情却标价：输入 $0.075、输出 $0.22 / 百万 tokens。未查到豁免条款，按价表核对。"
+        "Ling 3.0 Flash Fin —— 现行官方价表列有输入 $0.075、缓存读 $0.015、输出 $0.22 / 百万 tokens；旧模型详情地址已失效，未核实免费豁免条款。"
       ],
       "tier_caveats": [
         "Apodex 的历史零价和 Ling 的限免徽章均不足以证明有可用免费额度。调用前核对实际价格。"
@@ -2978,10 +3014,6 @@
         [
           "现行模型目录",
           "https://novita.ai/models"
-        ],
-        [
-          "Ling 3.0 Flash Fin 详情定价",
-          "https://novita.ai/models/model-detail/inclusionai-ling-3.0-flash-fin"
         ],
         [
           "Apodex 上线促销说明",
@@ -3142,7 +3174,7 @@
       "id": "infini_ai",
       "name": "无问芯穹 Infini AI (GenStudio)",
       "part": 3,
-      "homepage": "https://infini-ai.com/",
+      "homepage": "https://www.infinigence-ai.com/",
       "anchor": "60-无问芯穹-infini-ai-genstudio",
       "signup": "email",
       "tiers": [
@@ -3276,7 +3308,7 @@
       "id": "gcp_vertex_ai",
       "name": "Google Gemini Enterprise Agent Platform",
       "part": 3,
-      "homepage": "https://cloud.google.com/products/gemini-enterprise-agent-platform",
+      "homepage": "https://cloud.google.com/gemini/platform",
       "anchor": "63-google-gemini-enterprise-agent-platform",
       "signup": "card",
       "tiers": [],
@@ -3360,7 +3392,7 @@
       "id": "ibm_watsonx",
       "name": "IBM watsonx.ai (Free Toolbox)",
       "part": 3,
-      "homepage": "https://www.ibm.com/watsonx/",
+      "homepage": "https://www.ibm.com/products/watsonx",
       "anchor": "65-ibm-watsonxai-free-toolbox",
       "signup": "email",
       "tiers": [
@@ -3405,7 +3437,7 @@
       "id": "baseten",
       "name": "Baseten",
       "part": 3,
-      "homepage": "https://baseten.co/",
+      "homepage": "https://www.baseten.co/",
       "anchor": "66-baseten",
       "signup": "email",
       "tiers": [],
@@ -3616,6 +3648,10 @@
           "https://www.akamai.com/zh/lp/akamai-cloud-computing-freetrial"
         ],
         [
+          "邀请注册赠额说明",
+          "https://techdocs.akamai.com/cloud-computing/docs/referral-program"
+        ],
+        [
           "北美定价页（FAQ 含 $100/60 天口径）",
           "https://www.akamai.com/cloud/pricing/north-america"
         ],
@@ -3625,8 +3661,10 @@
         ]
       ],
       "reviewed": "2026-11-22",
-      "profile_updated": "",
-      "evidence_urls": []
+      "profile_updated": "2026-12-24",
+      "evidence_urls": [
+        "https://techdocs.akamai.com/cloud-computing/docs/referral-program"
+      ]
     },
     {
       "rank": 71,
@@ -3674,7 +3712,7 @@
       "id": "onkernel",
       "name": "Kernel (托管云浏览器)",
       "part": 3,
-      "homepage": "https://onkernel.com",
+      "homepage": "https://www.kernel.sh/",
       "anchor": "72-kernel-托管云浏览器",
       "signup": "email",
       "tiers": [
@@ -3701,7 +3739,7 @@
       "links": [
         [
           "定价页",
-          "https://onkernel.com/pricing"
+          "https://www.kernel.sh/pricing"
         ],
         [
           "注册入口",
@@ -3812,10 +3850,10 @@
     {
       "rank": 75,
       "id": "codebuddy_workbuddy",
-      "name": "腾讯云 CodeBuddy / WorkBuddy (AI 编程 · 应用构建 Agent)",
+      "name": "腾讯云 WorkBuddy Code (原 CodeBuddy)",
       "part": 4,
       "homepage": "https://www.codebuddy.cn/",
-      "anchor": "75-腾讯云-codebuddy--workbuddy-ai-编程--应用构建-agent",
+      "anchor": "75-腾讯云-workbuddy-code-原-codebuddy",
       "signup": "email",
       "tiers": [
         "recurring",
@@ -3861,8 +3899,10 @@
         ]
       ],
       "reviewed": "2026-12-12",
-      "profile_updated": "",
-      "evidence_urls": []
+      "profile_updated": "2026-12-24",
+      "evidence_urls": [
+        "https://www.codebuddy.cn/pricing/"
+      ]
     },
     {
       "rank": 76,
@@ -3909,9 +3949,10 @@
         ]
       ],
       "reviewed": "2026-11-22",
-      "profile_updated": "2026-11-22",
+      "profile_updated": "2026-12-24",
       "evidence_urls": [
-        "https://www.trae.ai/pricing"
+        "https://www.trae.ai/pricing",
+        "https://www.trae.cn/pricing"
       ]
     },
     {
@@ -4052,54 +4093,11 @@
     },
     {
       "rank": 80,
-      "id": "cursor_ide",
-      "name": "Cursor (AI 代码编辑器 · Hobby 免费层)",
-      "part": 4,
-      "homepage": "https://cursor.com/",
-      "anchor": "80-cursor-ai-代码编辑器--hobby-免费层",
-      "signup": "email",
-      "tiers": [
-        "permanent"
-      ],
-      "model_api": false,
-      "summary": "Free 档 Agent 和 Chat 用量有限；按周刷新的用量池属于付费档",
-      "summary_en": "",
-      "no_card": false,
-      "in_guide": true,
-      "free_quota": "Free 档提供有限的 Agent 和 Chat 用量；官方把按周重置的 Cursor 模型用量池列在付费计划。",
-      "validity": "Free 档的具体刷新周期未由所核对的官方文档明确；付费计划的共享用量池每周刷新",
-      "free_models": [
-        "Cursor Free —— Agent 和 Chat 用量有限；第三方模型不在 Free 档可用范围"
-      ],
-      "tier_caveats": [
-        "「Limited」无官方数字，历史赠用额度政策变动频繁，勿按第三方转述的条数接入"
-      ],
-      "preconditions": "邮箱 / GitHub / Google 登录，无需付款方式",
-      "promotions": "套餐重构为 Plus ($8/月)、高级版 ($30/月)、Super ($100/月)、Ultra ($200/月)；高级版及以上方提供云端智能体与按 API 标价的第三方模型",
-      "openai_compat": null,
-      "links": [
-        [
-          "定价页（Hobby Free 卡）",
-          "https://cursor.com/pricing"
-        ],
-        [
-          "官网",
-          "https://cursor.com/"
-        ]
-      ],
-      "reviewed": "2026-12-10",
-      "profile_updated": "2026-10-13",
-      "evidence_urls": [
-        "https://cursor.com/pricing"
-      ]
-    },
-    {
-      "rank": 81,
       "id": "kiro",
       "name": "Kiro (AWS 背景 Agentic IDE)",
       "part": 4,
       "homepage": "https://kiro.dev/",
-      "anchor": "81-kiro-aws-背景-agentic-ide",
+      "anchor": "80-kiro-aws-背景-agentic-ide",
       "signup": "email",
       "tiers": [
         "recurring"
@@ -4146,12 +4144,12 @@
       ]
     },
     {
-      "rank": 82,
+      "rank": 81,
       "id": "zed",
       "name": "Zed (编辑器 · AI 托管额度)",
       "part": 4,
       "homepage": "https://zed.dev/",
-      "anchor": "82-zed-编辑器--ai-托管额度",
+      "anchor": "81-zed-编辑器--ai-托管额度",
       "signup": "email",
       "tiers": [
         "permanent"
@@ -4192,12 +4190,12 @@
       ]
     },
     {
-      "rank": 83,
+      "rank": 82,
       "id": "arcade_dev",
       "name": "Arcade (Agent 工具调用层)",
       "part": 4,
       "homepage": "https://www.arcade.dev",
-      "anchor": "83-arcade-agent-工具调用层",
+      "anchor": "82-arcade-agent-工具调用层",
       "signup": "email",
       "tiers": [
         "recurring"
@@ -4233,12 +4231,12 @@
       "evidence_urls": []
     },
     {
-      "rank": 84,
+      "rank": 83,
       "id": "crewai",
       "name": "CrewAI (多 Agent 编排)",
       "part": 4,
       "homepage": "https://www.crewai.com",
-      "anchor": "84-crewai-多-agent-编排",
+      "anchor": "83-crewai-多-agent-编排",
       "signup": "email",
       "tiers": [
         "recurring"
@@ -4275,12 +4273,12 @@
       "evidence_urls": []
     },
     {
-      "rank": 85,
+      "rank": 84,
       "id": "dify",
       "name": "Dify (云版 Sandbox)",
       "part": 4,
       "homepage": "https://dify.ai",
-      "anchor": "85-dify-云版-sandbox",
+      "anchor": "84-dify-云版-sandbox",
       "signup": "email",
       "tiers": [
         "onetime",
@@ -4320,12 +4318,12 @@
       ]
     },
     {
-      "rank": 86,
+      "rank": 85,
       "id": "nango",
       "name": "Nango (第三方集成 / API 连接)",
       "part": 4,
       "homepage": "https://nango.dev",
-      "anchor": "86-nango-第三方集成--api-连接",
+      "anchor": "85-nango-第三方集成--api-连接",
       "signup": "email",
       "tiers": [
         "recurring"
@@ -4366,12 +4364,12 @@
       ]
     },
     {
-      "rank": 87,
+      "rank": 86,
       "id": "portkey",
-      "name": "Portkey (AI 网关 / 可观测)",
+      "name": "Portkey (Prisma AIRS AI Gateway)",
       "part": 4,
       "homepage": "https://portkey.ai",
-      "anchor": "87-portkey-ai-网关--可观测",
+      "anchor": "86-portkey-prisma-airs-ai-gateway",
       "signup": "email",
       "tiers": [
         "recurring"
@@ -4381,7 +4379,7 @@
       "summary_en": "",
       "no_card": false,
       "in_guide": true,
-      "free_quota": "官方文档确认托管网关 Free 档每月 10,000 请求；开源 Gateway 可自托管。",
+      "free_quota": "官方 FAQ 仍列托管网关每月 10,000 次免费请求；开源 Gateway 免费自托管。",
       "validity": "托管网关按月计；以官方文档及账户显示为准",
       "free_models": [
         "Portkey 是网关；上游模型费用由模型服务商单独计量"
@@ -4389,7 +4387,7 @@
       "tier_caveats": [
         "免费请求数属于网关；上游模型由供应商单独计费。"
       ],
-      "preconditions": "注册 app.portkey.ai 账号即可",
+      "preconditions": "官方 FAQ 为当前公开依据；控制台未能核实实际开通权益。",
       "promotions": "",
       "openai_compat": null,
       "links": [
@@ -4403,16 +4401,18 @@
         ]
       ],
       "reviewed": "2026-12-06",
-      "profile_updated": "",
-      "evidence_urls": []
+      "profile_updated": "2026-12-24",
+      "evidence_urls": [
+        "https://portkey.ai/docs/introduction/what-is-portkey"
+      ]
     },
     {
-      "rank": 88,
+      "rank": 87,
       "id": "v0_vercel",
       "name": "v0 by Vercel (生成式前端)",
       "part": 4,
       "homepage": "https://v0.app",
-      "anchor": "88-v0-by-vercel-生成式前端",
+      "anchor": "87-v0-by-vercel-生成式前端",
       "signup": "email",
       "tiers": [
         "recurring"

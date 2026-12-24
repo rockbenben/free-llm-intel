@@ -19,13 +19,15 @@ vendors:
     products:
       - gemini
       - gemma
-    homepage: https://ai.google.dev/
+    homepage: https://aistudio.google.com/welcome
 
   - id: xai_grok
     brand: xAI Grok
     products:
       - grok
-    homepage: https://x.ai/
+      - Grok Build 编辑器
+      - Grok Build CLI
+    homepage: https://grok.com/
 
   - id: groq
     brand: Groq Cloud
@@ -52,7 +54,7 @@ vendors:
     products:
       - qwen-llm
       - qwen-vl
-    homepage: https://tongyi.aliyun.com/
+    homepage: https://platform.qianwenai.com/home
 
   - id: volcengine_doubao
     brand: 豆包大模型
@@ -86,7 +88,7 @@ vendors:
       - moss-vl
       - moss-speech
       - moss-image
-    homepage: https://platform.mosi.cn/
+    homepage: https://platform.moss.cn/
 
   - id: qiniu
     brand: 七牛云 Conatus
@@ -98,7 +100,7 @@ vendors:
     brand: SiliconFlow 硅基流动
     products:
       - siliconflow-llm-api
-    homepage: https://siliconflow.cn/
+    homepage: https://www.siliconflow.cn/
 
   - id: minimax
     brand: MiniMax
@@ -177,7 +179,7 @@ vendors:
     brand: Infini AI / GenStudio
     products:
       - genstudio-llm-api
-    homepage: https://infini-ai.com/
+    homepage: https://www.infinigence-ai.com/
 
   - id: aws_bedrock
     brand: Amazon Bedrock
@@ -198,7 +200,7 @@ vendors:
     products:
       - vertex-gemini
       - vertex-mistral
-    homepage: https://cloud.google.com/products/gemini-enterprise-agent-platform
+    homepage: https://cloud.google.com/gemini/platform
 
   - id: fireworks_ai
     brand: Fireworks AI
@@ -226,7 +228,7 @@ vendors:
     products:
       - watsonx-llm
       - watsonx-rag
-    homepage: https://www.ibm.com/watsonx/
+    homepage: https://www.ibm.com/products/watsonx
 
   - id: oracle_oci_ai
     brand: Oracle OCI Generative AI
@@ -284,7 +286,7 @@ vendors:
     products:
       - jamba-1.5
       - jurassic-2
-    homepage: https://studio.ai21.com/
+    homepage: https://www.ai21.com/
 
   - id: jina_ai
     brand: Jina AI
@@ -310,7 +312,7 @@ vendors:
     brand: BaseTen
     products:
       - baseten-ml-deploy
-    homepage: https://baseten.co/
+    homepage: https://www.baseten.co/
 
   - id: modular_cloud
     brand: Modular (原 BentoCloud/BentoML)
@@ -323,7 +325,7 @@ vendors:
     brand: Morph Labs
     products:
       - morphllm
-    homepage: https://morphllm.com/
+    homepage: https://www.morphllm.com/
 
   - id: relace
     brand: Relace
@@ -456,13 +458,6 @@ vendors:
       - Copilot CLI
     homepage: https://github.com/features/copilot
 
-  - id: cursor_ide
-    brand: Cursor
-    products:
-      - Cursor 编辑器
-      - Cursor CLI
-    homepage: https://cursor.com/
-
   - id: kiro
     brand: Kiro
     products:
@@ -520,7 +515,7 @@ vendors:
     brand: Kernel
     products:
       - Kernel 云浏览器
-    homepage: https://onkernel.com
+    homepage: https://www.kernel.sh/
 
   - id: nango
     brand: Nango
@@ -541,7 +536,7 @@ vendors:
     homepage: https://parallel.ai
 
   - id: portkey
-    brand: Portkey
+    brand: Portkey (Prisma AIRS AI Gateway)
     products:
       - Portkey AI 网关
     homepage: https://portkey.ai
@@ -672,25 +667,44 @@ sources:
     # （`_english_eligible` 只看源声明）；页面本身是英文，但我们的产物是中文口径。
     type: changelog
     lang: zh
-    url: https://aistudio.google.com/docs/changelog
+    url: https://aistudio.google.com/docs/changelog.md
+    page: https://aistudio.google.com/docs/changelog
+    archive_lang_urls:
+      - https://aistudio.google.com/docs/changelog
 
   # xAI Grok
   - vendor_id: xai_grok
     type: api_docs
-    url: https://docs.x.ai/overview
+    url: https://docs.grok.com/overview
   - vendor_id: xai_grok
     type: pricing
-    url: https://docs.x.ai/developers/pricing
+    url: https://docs.grok.com/developers/pricing
   - vendor_id: xai_grok
     type: free_quota
-    url: https://docs.x.ai/developers/quickstart
+    url: https://docs.grok.com/developers/quickstart
+  - vendor_id: xai_grok
+    type: models_docs
+    url: https://docs.grok.com/developers/release-notes
   - vendor_id: xai_grok
     type: console
     url: https://console.x.ai/home
+  # Grok Build（原 Cursor）的统一账户订阅；不再独立巡检旧厂商。
+  - vendor_id: xai_grok
+    type: pricing
+    url: https://grok.com/pricing
+  - vendor_id: xai_grok
+    type: free_quota
+    url: https://grok.com/help/account-and-billing/pricing
   - vendor_id: xai_grok
     type: news
     lang: en
-    url: https://x.ai/news
+    url: https://spacexsi.com/news
+    archive_lang_urls:
+      - https://x.ai/news
+  - vendor_id: xai_grok
+    type: news
+    lang: en
+    url: https://grok.com/news
 
   # Groq Cloud
   # ⚠️ 2026-11-04 复核：groq.com/pricing 已 302 到官方首页（定价页下线），
@@ -772,8 +786,14 @@ sources:
     type: free_quota
     url: https://platform.qianwenai.com/docs/resources/free-quota
   - vendor_id: aliyun_qwen
+    type: free_quota
+    url: https://platform.qianwenai.com/docs/developer-guides/getting-started/latest-model
+  - vendor_id: aliyun_qwen
+    type: api_docs
+    url: https://platform.qianwenai.com/docs/developer-guides/getting-started/regions
+  - vendor_id: aliyun_qwen
     type: first_call_docs
-    url: https://help.aliyun.com/zh/model-studio/first-api-call-to-qwen
+    url: https://platform.qianwenai.com/docs/developer-guides/getting-started/introduction
   # 千问官方动态（2026-09-30 换源）：原 `type: updates` 指向百炼「新发布模型」变更日志，
   # 那是**市场上架流水**而非千问动态 —— 实测 109 条里 68 条是第三方模型上架
   # （GLM-5.3 / Kimi-K3 / DeepSeek-V4.1 / 可灵 / Vidu / PixVerse…），含「免费/限免」
@@ -839,6 +859,11 @@ sources:
     type: updates
     lang: zh
     url: https://mimo.mi.com/docs/zh-CN/news
+  # 旧新闻目录需要独立展开；新闻首页的侧栏默认只展开最新新闻。
+  - vendor_id: xiaomi_mimo
+    type: updates
+    lang: zh
+    url: https://mimo.mi.com/docs/zh-CN/news/previous-news
 
   # 豆包 / 火山方舟
   - vendor_id: volcengine_doubao
@@ -846,7 +871,7 @@ sources:
     url: https://docs.volcengine.com/docs/ark/product-overview?lang=zh
   - vendor_id: volcengine_doubao
     type: free_quota
-    url: https://docs.volcengine.com/docs/82379/1263512?lang=zh
+    url: https://docs.volcengine.com/docs/ark/free-inference-quota?lang=zh
   - vendor_id: volcengine_doubao
     type: pricing
     url: https://www.volcengine.com/pricing?product=ark
@@ -856,10 +881,10 @@ sources:
   - vendor_id: volcengine_doubao
     type: ark_product
     url: https://www.volcengine.com/product/ark
-  # 模型免费调用规则 / 开通流程（原免费额度文档 URL 1263512 已 301 重定向至此）
+  # 独立安心体验模式文档：避免把通用接入指南当作免费政策。
   - vendor_id: volcengine_doubao
     type: free_quota
-    url: https://docs.volcengine.com/docs/82379/1522733?lang=zh
+    url: https://docs.volcengine.com/docs/ark/free-tokens-only-mode?lang=zh
 
   # 百度千帆
   - vendor_id: baidu_qianfan
@@ -872,13 +897,16 @@ sources:
   # 腾讯混元
   - vendor_id: tencent_hunyuan
     type: product
-    url: https://cloud.tencent.com/product/tclm
+    url: https://cloud.tencent.com/product/tokenhub
   - vendor_id: tencent_hunyuan
     type: free_quota
-    url: https://cloud.tencent.com/document/product/1729/97731
+    url: https://cloud.tencent.com/document/product/1823/130053
+  - vendor_id: tencent_hunyuan
+    type: billing_rules
+    url: https://cloud.tencent.com/document/product/1823/130054
   - vendor_id: tencent_hunyuan
     type: tokenhub
-    url: https://cloud.tencent.com/document/product/1729/111007
+    url: https://cloud.tencent.com/document/product/1823/135872
   # 混元官方动态（2026-11-21 换源）：原 `updates` 指向腾讯云文档「混元大模型产品动态」
   # （1729/97765），实测那是一张**表格** —— 日期列 + 一段发布说明，抽出来的是
   # 「1. 适用场景：AI 数字分身…」这种表格碎片，95 条里大量重复、最新停在 2026-06-22
@@ -999,6 +1027,9 @@ sources:
     type: pricing
     url: https://platform.minimax.cn/docs/m-plan/intro
   - vendor_id: minimax
+    type: pricing
+    url: https://platform.minimax.cn/docs/pricing/overview
+  - vendor_id: minimax
     type: models_docs
     url: https://platform.minimax.cn/docs/guides/models-intro
   - vendor_id: minimax
@@ -1102,7 +1133,7 @@ sources:
   # Meta Llama
   - vendor_id: meta_llama
     type: license
-    url: https://dev.meta.ai/llama/llama4/license
+    url: https://github.com/meta-llama/llama-models/blob/main/models/llama4/LICENSE
   - vendor_id: meta_llama
     type: free_tier
     url: https://dev.meta.ai/
@@ -1269,7 +1300,7 @@ sources:
   # Google Gemini Enterprise Agent Platform（原 Vertex AI，2026 年官方改名）
   - vendor_id: gcp_vertex_ai
     type: docs
-    url: https://docs.cloud.google.com/gemini-enterprise-agent-platform
+    url: https://docs.cloud.google.com/gemini/platform
   - vendor_id: gcp_vertex_ai
     type: free_tier
     url: https://cloud.google.com/free
@@ -1297,10 +1328,10 @@ sources:
     url: https://www.together.ai/pricing
   - vendor_id: together_ai
     type: billing
-    url: https://docs.together.ai/docs/billing-credits
+    url: https://docs.together.ai/docs/administration/credits
   - vendor_id: together_ai
     type: api_docs
-    url: https://api.together.xyz/
+    url: https://api.together.ai/
   - vendor_id: together_ai
     type: platform_docs
     url: https://docs.together.ai/intro
@@ -1606,7 +1637,7 @@ sources:
   # Inference.net（定价页带尾部斜杠；根路径不列免费档额度）
   - vendor_id: inference_net
     type: pricing
-    url: https://inference.net/pricing/
+    url: https://inference.net/subscription/
   - vendor_id: inference_net
     type: api_docs
     url: https://inference.net/
@@ -1659,10 +1690,12 @@ sources:
     type: blog
     lang: en
     url: https://poolside.ai/blog
+  # 原 /blog 跳回无文章列表的首页；官方 sitemap 只用于发现，日期必须取详情页。
   - vendor_id: inception_labs
-    type: blog
+    type: article_sitemap
     lang: en
-    url: https://www.inceptionlabs.ai/blog
+    article_path_prefix: /blog/
+    url: https://www.inceptionlabs.ai/sitemap.xml
   - vendor_id: inference_net
     type: blog
     lang: en
@@ -1704,9 +1737,6 @@ sources:
   - vendor_id: github_copilot
     type: free_quota
     url: https://docs.github.com/en/copilot/get-started/plans
-  - vendor_id: cursor_ide
-    type: pricing
-    url: https://cursor.com/pricing
   - vendor_id: kiro
     type: pricing
     url: https://kiro.dev/pricing
@@ -1722,6 +1752,9 @@ sources:
   - vendor_id: akamai_cloud
     type: free_quota
     url: https://www.akamai.com/zh/lp/akamai-cloud-computing-freetrial
+  - vendor_id: akamai_cloud
+    type: referral
+    url: https://techdocs.akamai.com/cloud-computing/docs/referral-program
   - vendor_id: akamai_cloud
     type: pricing
     url: https://www.akamai.com/cloud/pricing/north-america
@@ -1742,7 +1775,7 @@ sources:
     url: https://dify.ai/pricing
   - vendor_id: onkernel
     type: pricing
-    url: https://onkernel.com/pricing
+    url: https://www.kernel.sh/pricing
   - vendor_id: nango
     type: pricing
     url: https://nango.dev/pricing
@@ -1757,7 +1790,7 @@ sources:
     url: https://parallel.ai/blog/free-tier-parallel
   - vendor_id: portkey
     type: pricing
-    url: https://portkey.ai/pricing
+    url: https://portkey.ai/docs/introduction/what-is-portkey
   - vendor_id: v0_vercel
     type: pricing
     url: https://v0.app/pricing
@@ -1780,7 +1813,7 @@ sources:
     url: https://cloud.sambanova.ai/plans
   - vendor_id: sambanova
     type: api_docs
-    url: https://docs.sambanova.ai/cloud/
+    url: https://docs.sambanova.ai/docs/en/get-started/overview
   - vendor_id: typhoon
     type: api_docs
     url: https://docs.opentyphoon.ai/en/

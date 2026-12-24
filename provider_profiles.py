@@ -596,7 +596,7 @@ VENDOR_RANK: tuple[str, ...] = (
     "modelscope", "stepfun", "sambanova", "typhoon",
     # 第六梯队：AI 编程 / Agent 工具（Part 4）
     "qoder", "codebuddy_workbuddy", "trae", "tongyi_lingma", "comate",
-    "github_copilot", "cursor_ide", "kiro", "zed",
+    "github_copilot", "kiro", "zed",
     # 2026-11-07 新增（官方页核实后反哺）
     "arcade_dev", "crewai", "dify", "nango", "portkey", "v0_vercel",
 )
@@ -655,9 +655,6 @@ GUIDE_META: dict[str, dict] = {
     "github_copilot": {"tiers": ["permanent"], "signup": "email", "scenarios": ["code"],
                        "short": "Free 层每月 2,000 次代码补全 + 50 次聊天请求（含 Copilot Edits）",
                        "tip": "免费层可选模型受限（白名单制），旗舰模型需付费订阅；在读学生 / 教师 / 热门 OSS 维护者可免费申 Copilot Pro"},
-    "cursor_ide": {"tiers": ["permanent"], "signup": "email", "scenarios": ["code"],
-               "short": "Free 档 Agent 和 Chat 用量有限；按周刷新的用量池属于付费档",
-               "tip": "Free 档具体限额和刷新周期以官方账户页面为准；付费计划每周刷新。"},
     "kiro": {"tiers": ["recurring"], "signup": "email", "scenarios": ["code"],
              "short": "Kiro Free 每月 50 Credits；首次升级 Pro 另有试用权益",
              "tip": "MiniMax M2.1 可用；Kimi K3 从 Pro 起可用。部分模型受地区与速率限制"},
@@ -836,6 +833,10 @@ GUIDE_META: dict[str, dict] = {
     "zilliz_cloud": {"tiers": ["recurring"], "signup": "email", "scenarios": ["embed"],
                      "short": "Serverless Free $0/月：5GB 存储 + 2.5M vCU/月 + 5 collections",
                      "tip": "vCU 是计算单元，向量检索密集时消耗快；Dedicated 档另算"},
+    # Grok Build's free agent usage is a tool entitlement, not a free model API.
+    "xai_grok": {"model_api": True, "tiers": [], "signup": "email", "scenarios": ["code"],
+                 "short": "Grok API 无公开免费额度；Grok Build Free 仅限工具内 agent 用量",
+                 "tip": "原 Cursor 已并入 Grok Build；工具订阅与开发者 API 计费分开核对。"},
     "anthropic": {"model_api": True, "tiers": [], "short": "Claude API 无免费档或新用户赠额；须购买 Credits 或适用付费订阅"},
     "qiniu": {"model_api": True, "no_card": True, "tiers": ["limited"], "scenarios": ["code"], "short": "Conatus 限免至 11 月 30 日；实名用户活动期每日 1 亿 Token", "tip": "单笔充值大于 100 元才可提升至每日 10 亿 Token；活动结束后停止调用。"},
     "zhinao_360": {"tiers": ["onetime", "limited"], "signup": "phone", "short": "官方文档列出 50 元新用户体验金；Mem360 记忆库为限时免费"},
@@ -1006,26 +1007,6 @@ PROVIDER_PROFILES: dict[str, dict] = {
         "links": [
             ("定价页（含 Free 层 FAQ）", "https://github.com/features/copilot/plans"),
             ("套餐文档（含学生/教师/OSS 维护者免费资格）", "https://docs.github.com/en/copilot/get-started/plans"),
-        ],
-    },
-    "cursor_ide": {
-        "category": "tools",
-        "display_name": "Cursor (AI 代码编辑器 · Hobby 免费层)",
-        "free_quota": "**Hobby 档长期免费**：官方定价页原文 “Free … ✓ No credit card required ✓ Limited Agent requests ✓ Access to Composer”——免信用卡、Agent 请求受限、可用 Composer；**具体条数定价页未公布**",
-        "validity": "免费档不限时；Pro $20/月 起为「Extended limits on Agent」的付费升级",
-        "free_models": [
-            "Agent —— Hobby 档限量请求（Limited Agent requests）",
-            "Composer —— 免费档即可访问",
-        ],
-        "tier_caveats": [
-            "「Limited」无官方数字，历史赠用额度政策变动频繁，勿按第三方转述的条数接入",
-        ],
-        "preconditions": "邮箱 / GitHub / Google 登录，无需付款方式",
-        "promotions": "Pro / Pro+ / Ultra 分档；Grok 等模型按档解锁",
-        "notes": "cursor.com 为 Next.js 渲染，关键短语出现在服务端 HTML 中，requests 可稳定命中；`cursor.com/cn` 只是中文本地化入口，账号与档位同国际版完全一致，**不存在独立中国版额度**",
-        "links": [
-            ("定价页（Hobby Free 卡）", "https://cursor.com/pricing"),
-            ("官网", "https://cursor.com/"),
         ],
     },
     "kiro": {
@@ -1213,7 +1194,10 @@ PROVIDER_PROFILES: dict[str, dict] = {
             ("免费额度官方文档", "https://help.aliyun.com/zh/model-studio/new-free-quota"),
             ("API Key 申请直达", "https://bailian.console.aliyun.com/?apiKey=1"),
             ("模型服务控制台", "https://bailian.console.aliyun.com/"),
-            ("通义千问官网", "https://qianwen.aliyun.com/"),
+            ("千问 AI 平台（开发者工作台）", "https://platform.qianwenai.com/home"),
+            ("千问 AI 平台地域与接入地址", "https://platform.qianwenai.com/docs/developer-guides/getting-started/regions"),
+            ("千问 AI 平台免费额度", "https://platform.qianwenai.com/docs/resources/free-quota"),
+            ("千问 AI 平台最新模型", "https://platform.qianwenai.com/docs/developer-guides/getting-started/latest-model"),
         ],
     },
     "baidu_qianfan": {
@@ -1275,7 +1259,7 @@ PROVIDER_PROFILES: dict[str, dict] = {
             "summary": "新用户 Token Plan 订阅/体验",
             "api_key_label": "控制台申请",
             "api_key_url": "https://platform.minimax.cn/console/keys?tab=api-keys",
-            "base_url": "https://api.minimax.chat/v1",
+            "base_url": "https://api.minimax.cn/v1",
             "models": "`MiniMax-M3`, `MiniMax-M2.7`",
         },
         "free_quota": "**无公开注册赠金**：现行官方文档目录中无注册赠送代金券页面（历史“注册送券/90 天”说法无法复核，不予采信），以控制台实际到账为准",
@@ -1509,7 +1493,7 @@ PROVIDER_PROFILES: dict[str, dict] = {
         "links": [
             ("模型列表（官方全文，含计费标准）", "https://platform.moss.cn/docs/models"),
             ("Nex-N2.6 计费公告与价格", "https://platform.moss.cn/docs/models/nex-n2.6"),
-            ("MOSS 开放平台", "https://platform.mosi.cn/"),
+            ("MOSS 开放平台", "https://platform.moss.cn/"),
             ("快速开始（API Key 与接入示例）", "https://platform.moss.cn/docs/getting-started/quickstart"),
             ("请求限制", "https://platform.moss.cn/docs/errors-and-limits/limits"),
         ],
@@ -1650,7 +1634,7 @@ PROVIDER_PROFILES: dict[str, dict] = {
         "notes": "API 兼容 OpenAI（`https://api.xiaomimimo.com/v1`）与 Anthropic（`https://api.xiaomimimo.com/anthropic`）两种协议；Token Plan 使用独立 Base URL 与 `tp-` 前缀 Key。",
         "links": [
             ("官方主页", "https://mimo.xiaomi.com/"),
-            ("开放平台 / 控制台", "https://platform.xiaomimimo.com/"),
+            ("开放平台 / 控制台", "https://mimo.mi.com/platform/"),
             ("新客注册专享", "https://mimo.mi.com/docs/zh-CN/quick-start/promotions/new%20user"),
             ("模型与定价总览", "https://mimo.mi.com/"),
             ("按量计费定价（中文）", "https://mimo.mi.com/docs/zh-CN/price/pay-as-you-go"),
@@ -1689,7 +1673,7 @@ PROVIDER_PROFILES: dict[str, dict] = {
         "links": [
             ("API Key 申请直达 (AI Studio)", "https://aistudio.google.com/apikey"),
             ("OpenAI 兼容端点快速入门", "https://aistudio.google.com/docs/openai"),
-            ("AI Studio 官网", "https://ai.google.dev/"),
+            ("AI Studio 官网", "https://aistudio.google.com/welcome"),
             ("API 定价文档", "https://aistudio.google.com/docs/pricing"),
             ("计费与免费层说明", "https://aistudio.google.com/docs/billing"),
             ("速率限制说明", "https://aistudio.google.com/docs/rate-limits"),
@@ -1861,7 +1845,7 @@ PROVIDER_PROFILES: dict[str, dict] = {
         "notes": "官方主站已迁至 developer.meta.com/ai；llama.com 301 跳转至此；Llama 4 许可页为 /ai/llama4/license/。",
         "links": [
             ("Meta AI 开发者站", "https://dev.meta.ai/"),
-            ("Llama 4 许可协议", "https://dev.meta.ai/llama/llama4/license"),
+            ("Llama 4 许可协议", "https://github.com/meta-llama/llama-models/blob/main/models/llama4/LICENSE"),
             ("Hugging Face 组织", "https://huggingface.co/meta-llama"),
         ],
     },
@@ -1879,7 +1863,7 @@ PROVIDER_PROFILES: dict[str, dict] = {
         "links": [
             ("API Key 设置直达", "https://api.together.ai/settings/api-keys"),
             ("官方主页", "https://www.together.ai/"),
-            ("计费文档", "https://docs.together.ai/docs/billing-credits"),
+            ("计费文档", "https://docs.together.ai/docs/administration/credits"),
             ("定价页面", "https://www.together.ai/pricing"),
         ],
     },
@@ -1917,7 +1901,7 @@ PROVIDER_PROFILES: dict[str, dict] = {
         "promotions": "Batch 8 折；DeepStart 初创项目需提交公司/融资信息申请，金额未公开。",
         "notes": "旧“注册送 $1.80”说法在现行官方页面无据；接口兼容 OpenAI。",
         "links": [
-            ("API Key 控制台直达", "https://deepinfra.com/dash/api_keys"),
+            ("API Key 控制台直达", "https://deepinfra.com/dash/keys"),
             ("官方主页", "https://deepinfra.com/"),
             ("模型价格表", "https://deepinfra.com/pricing"),
             ("开发者文档", "https://docs.deepinfra.com/"),
@@ -2013,19 +1997,28 @@ PROVIDER_PROFILES: dict[str, dict] = {
     "xai_grok": {
         "category": "international",
         "display_name": "xAI Grok",
-        "free_quota": "**API 无免费额度**：官方文档与定价页均未标注，快速开始要求注册后自行充值（原文 “load it with credits to start using the API”）；旧“$25 免费额度/30 天”说法无据。X Premium+ 订阅含网页端 Grok 对话",
-        "validity": "以官方控制台活动为准",
+        # Retired directory/README identities are compatibility routes, never active vendors.
+        "merged_vendors": [{"id": "cursor_ide", "name": "Cursor", "readme_anchor": "80-cursor-现-grok-build"}],
+        "free_quota": "**Grok API 无公开免费额度**：开发者 API 按量充值；Grok Build Free（原 Cursor）为 $0/月、限量使用核心功能，不含 API 权益。",
+        "validity": "Grok Build Free 为现行常设免费档，具体限额与重置规则以账户页为准。开发者 API 以实际充值与计费记录为准。",
         "free_models": [
-            "**API 无免费模型层**：`grok-4.6`（编码模型 Grok Build）、grok-4.5、grok-4.3、grok-4.20 系列（reasoning / non-reasoning / multi-agent，上下文最高 1M）均需充值；旧 `grok-2`/`grok-beta` 已退役",
+            "**API 无免费模型层**：Grok 4.7、4.6、4.5、4.3 按 API 定价付费。",
+            "**Grok Build（原 Cursor）**：Free 档仅限工具内核心功能与有限 agent 请求。Free 不含 Grok API。",
         ],
-        "preconditions": "注册 xAI 控制台并充值；X Premium+ 订阅含网页端 Grok 对话",
-        "promotions": "部分模型 Batch 8 折；Priority Processing 2x；Grok Build 提供 API 与 CLI 智能体编码。",
-        "notes": "旧“$25 免费额度/30 天”说法在现行官方页面无据。",
+        "preconditions": "开发者 API 需注册 xAI 控制台并充值；Grok Build 通过 Grok 账号使用，旧 Cursor 订阅管理见官方帮助页。",
+        "promotions": "Grok/X 统一付费订阅从 Plus $8/月起；Premium $30/月、Super $100/月、Ultra $200/月。API 权益与第三方模型用量按官方定价及账户区分。",
+        "notes": "Cursor 已于 2026-11-30 更名为 Grok Build。既有 Cursor 订阅和统一订阅权益不应混用，Free 不含公开模型 API；旧“$25 免费额度/30 天”无据。",
+        "tier_caveats": [
+            "Grok Build 免费使用不是开放模型 API，不能据此把 Grok API 列为免费或免绑卡。",
+            "第三方模型的使用与费用按对应付费套餐规则另行核对。",
+        ],
         "links": [
-            ("官方主页", "https://x.ai/"),
-            ("API 定价", "https://docs.x.ai/developers/pricing"),
-            ("快速开始", "https://docs.x.ai/developers/quickstart"),
+            ("Grok Build 产品页", "https://grok.com/product/build"),
+            ("统一订阅定价", "https://grok.com/pricing"),
+            ("API 定价", "https://docs.grok.com/developers/pricing"),
             ("开发者控制台", "https://console.x.ai/home"),
+            ("API 快速开始", "https://docs.grok.com/developers/quickstart"),
+            ("套餐与旧账号说明", "https://grok.com/help/account-and-billing/pricing"),
         ],
     },
     "nebius": {
@@ -2486,6 +2479,7 @@ PROVIDER_PROFILES: dict[str, dict] = {
         "notes": "官方域 www.akamai.com 对自动化直连回 403（反爬）；$100/60 天/绑卡三条口径取自官方域名的试用活动页正文与北美定价页 FAQ。",
         "links": [
             ("试用活动页（官方域，中文）", "https://www.akamai.com/zh/lp/akamai-cloud-computing-freetrial"),
+            ("邀请注册赠额说明", "https://techdocs.akamai.com/cloud-computing/docs/referral-program"),
             ("北美定价页（FAQ 含 $100/60 天口径）", "https://www.akamai.com/cloud/pricing/north-america"),
             ("注册入口", "https://login.linode.com/signup"),
         ],
@@ -2602,7 +2596,7 @@ PROVIDER_PROFILES: dict[str, dict] = {
         ],
         "preconditions": "免绑卡注册（FAQ：“You can sign up without a credit card”）",
         "links": [
-            ("定价页", "https://onkernel.com/pricing"),
+            ("定价页", "https://www.kernel.sh/pricing"),
             ("注册入口", "https://dashboard.onkernel.com/sign-up"),
         ],
     },
@@ -2630,14 +2624,13 @@ PROVIDER_PROFILES: dict[str, dict] = {
         "free_quota": "Apodex 1.1 Mini 曾上线限免。现行模型目录未列出，原详情入口返回 404，无法确认仍可免费调用。",
         "validity": "历史上线活动；当前免费资格未确认",
         "free_models": [
-            "Ling 3.0 Flash Fin —— 目录仍显示限免徽章，同一目录与模型详情却标价：输入 $0.075、输出 $0.22 / 百万 tokens。未查到豁免条款，按价表核对。",
+            "Ling 3.0 Flash Fin —— 现行官方价表列有输入 $0.075、缓存读 $0.015、输出 $0.22 / 百万 tokens；旧模型详情地址已失效，未核实免费豁免条款。",
         ],
         "tier_caveats": ["Apodex 的历史零价和 Ling 的限免徽章均不足以证明有可用免费额度。调用前核对实际价格。"],
         "preconditions": "注册账号并创建 API Key；以模型目录和账户计费条件为准",
         "links": [
             ("模型 API 定价表", "https://novita.ai/pricing"),
             ("现行模型目录", "https://novita.ai/models"),
-            ("Ling 3.0 Flash Fin 详情定价", "https://novita.ai/models/model-detail/inclusionai-ling-3.0-flash-fin"),
             ("Apodex 上线促销说明", "https://blogs.novita.ai/apodex-1-1-mini-on-novita-ai-api-quickstart-pricing/"),
         ],
     },
@@ -2664,7 +2657,7 @@ PROVIDER_PROFILES: dict[str, dict] = {
     },
     "portkey": {
         "category": "tools",
-        "display_name": "Portkey (AI 网关 / 可观测)",
+        "display_name": "Portkey (Prisma AIRS AI Gateway)",
         "free_quota": "官方文档确认托管网关 Free 档每月 10,000 请求；开源 Gateway 可自托管。",
         "validity": "托管网关按月计；以官方文档及账户显示为准",
         "free_models": ["Portkey 是网关；上游模型费用由模型服务商单独计量"],
@@ -2982,6 +2975,11 @@ def render_freellm_table(intel, profile: dict, index: int) -> list[str]:
     dname = profile.get("display_name", intel.brand)
     hp = intel.homepage or (profile["links"][0][1] if profile.get("links") else "")
 
+    for legacy in profile.get("merged_vendors", []):
+        # Old generated RSS links use the historical README anchor.
+        anchor = legacy.get("readme_anchor", "")
+        if re.fullmatch(r"[\w-]+", anchor):
+            out.extend([f'<a id="{anchor}"></a>', ""])
     out.append(f"### {index}. {dname}")
     out.append("")
     out.append("| 字段 | 详情 |")

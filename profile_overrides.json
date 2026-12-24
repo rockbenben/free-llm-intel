@@ -25,6 +25,17 @@
     "notes": "Jamba、Maestro API 和 File library 已下线。旧价格页仍显示旧模型与免卡试用，不能验证当前可调用性。",
     "validity": "旧 Jamba API 2026-08-09 下线；新平台权益待核。"
   },
+  "akamai_cloud": {
+    "_evidence": [
+      {
+        "quote": "A new user receives a $100 60-day credit. They get the credit when they sign up through a referral link.",
+        "url": "https://techdocs.akamai.com/cloud-computing/docs/referral-program"
+      }
+    ],
+    "_summary": "官网主站受限，通过官方技术文档核实使用邀请链接新客赠金 $100/60 天，须添加付款方式。",
+    "_updated": "2026-12-24 07:33:00",
+    "notes": "官方本轮可访问的邀请计划文档确认新用户通过邀请链接注册可得 $100/60 天，须添加有效付款方式；普通试用的当前 eligibility 与 GPU 适用性未能从受限活动页复核，不等同免费模型 API。"
+  },
   "aliyun_qwen": {
     "_evidence": [
       {
@@ -106,12 +117,20 @@
       {
         "quote": "新用户免费额度仅适用于华北 2（北京）。在新加坡等其他地域调用模型时，即使北京地域仍有剩余额度，也会按目标地域的价格计费。",
         "url": "https://platform.qianwenai.com/docs/resources/free-quota"
+      },
+      {
+        "quote": "100 万 Token 的按量付费免费额度仅适用于华北 2（北京），与 Token Plan Credits 独立",
+        "url": "https://platform.qianwenai.com/docs/developer-guides/getting-started/latest-model"
+      },
+      {
+        "quote": "https://cn-beijing.maas.qianwenaiapi.com/compatible-mode/v1",
+        "url": "https://platform.qianwenai.com/docs/developer-guides/getting-started/regions"
       }
     ],
-    "_summary": "新用户免费额度明确仅适用于华北 2（北京），其他地域调用按目标地域计费。",
-    "_updated": "2026-12-19 09:32:09",
+    "_summary": "新增 Qwen4-Max 明确有 100 万北京按量试用 tokens；千问 AI 平台地域域名与旧百炼分开。",
+    "_updated": "2026-12-24 07:24:00",
     "free_models": [
-      "`qwen3.8-max` 等文本与代码、多模态、图像、视频、音频、向量、重排模型 —— 大部分模型**独立享有 100 万 Token** 免费额度，有效期 **90 天**（开通时已发布的模型自账号开通日起算，开通后新上线的模型自发布日起算），快照版本与不带日期的最新版本额度独立计算，仅抵扣实时推理",
+      "Qwen4-Max 官方确认北京按量付费免费额度 100 万 Token；其他符合条件的模型通常各有独立 100 万 Token、90 天额度，以工作台为准。快照与主版本额度独立，仅抵扣实时推理。",
       "`qwen-max`、`qwen3.7-max`、`qwen-plus` 等已下架免费额度的模型 —— 新用户**不再获得**该模型免费额度，已发放给老用户的额度仍可继续使用至到期或耗尽，具体以权益页面显示为准"
     ],
     "free_quota": "新用户完成实名认证并首次开通千问AI平台后，仅北京地域的部分模型会自动获得独立免费额度；其他地域调用按目标地域价格计费。",
@@ -126,14 +145,22 @@
       ],
       "tip": "须使用北京地域接入地址和 API Key；开启「免费额度用尽即停」以防额度耗尽后按量计费。"
     },
-    "notes": "账户欠费时，只有产生欠费的服务会被停止（即使该服务仍有免费额度也无法调用），其他服务不受影响；工作台显示的免费额度数据存在分钟级延迟。",
+    "notes": "账户欠费时，只有产生欠费的服务会被停止（即使该服务仍有免费额度也无法调用），其他服务不受影响；工作台显示的免费额度数据存在分钟级延迟。 千问 AI 平台新端点按地域区分，原百炼 DashScope 文档仍独立有效；不要直接替换旧密钥/地址。",
+    "openai_compat": {
+      "api_key_label": "千问 AI 平台工作台",
+      "api_key_url": "https://platform.qianwenai.com/home",
+      "base_url": "https://cn-beijing.maas.qianwenaiapi.com/compatible-mode/v1",
+      "models": "qwen4-max, qwen3.7-plus, qwen3.8-flash",
+      "summary": "北京地区按量额度；千问 AI 平台与原百炼的 API Key 及地址不可假定互通"
+    },
     "preconditions": "新用户需先完成实名认证才能开通千问AI平台并获得免费额度；此前已开通但未完成实名认证的用户可继续使用已有免费额度",
     "tier_caveats": [
       "**额度按模型独立计算，不可合并或跨模型转移**：用完后系统不会自动切换模型，需手动修改 model 参数",
       "**快照版本独立**：带日期后缀版本（如 `qwen-max-2026-05-17`）与主版本独立享有额度",
       "**适用范围受限**：仅抵扣模型实时推理，不可抵扣批量调用、内置工具（联网搜索/图片搜索等）、微调与部署",
       "**扣费风险**：免费额度用尽即停（安心模式）在开通千问AI平台后默认关闭，需自行前往权益页面开启以防超额按量扣费",
-      "**Key 类型限制**：Token Plan 专属 API Key 不消耗免费额度，用它调用模型会直接消耗 Token Plan 的 Credits 额度，也不会转为按量付费；如需使用免费额度，请改用 API Keys 页面按量付费区域中的 API Key"
+      "**Key 类型限制**：Token Plan 专属 API Key 不消耗免费额度，用它调用模型会直接消耗 Token Plan 的 Credits 额度，也不会转为按量付费；如需使用免费额度，请改用 API Keys 页面按量付费区域中的 API Key",
+      "千问 AI 平台与原阿里云百炼分别遵照各自地域、Key 与接口文档；不可把新平台免费权益直接套到旧端点。"
     ],
     "validity": "**90 天**（开通时已有模型自账号开通起算；新上线模型自发布起算）"
   },
@@ -146,10 +173,18 @@
       {
         "quote": "The minimum purchase is $5 USD.",
         "url": "https://platform.claude.com/docs/en/about-claude/pricing"
+      },
+      {
+        "quote": "Opus 5.6\nDaily driver for complex coding and enterprise work",
+        "url": "https://claude.com/pricing"
+      },
+      {
+        "quote": "Sonnet 5.6\nHigh-performance model for everyday coding and knowledge work",
+        "url": "https://claude.com/pricing"
       }
     ],
-    "_summary": "官方 FAQ 明确 Claude API 没有免费档、自助试用或新用户免费 credits。",
-    "_updated": "2026-12-23 07:52:52",
+    "_summary": "官方定价新增 Fable 5.2、Opus 5.6 和 Sonnet 5.6；API 无免费层的条件未变。",
+    "_updated": "2026-12-24 07:24:00",
     "free_models": [
       "**API 无免费模型层**；Claude 模型 API 按量付费。",
       "网页端 Claude 免费版不提供免费 API，也不等同 Claude Code 免费使用。"
@@ -161,7 +196,7 @@
       "short": "Claude API 无免费档或新用户赠额；须购买 Credits 或适用付费订阅",
       "tiers": []
     },
-    "notes": "官方页将 Opus 5.5 定位为日常智能体编码与企业工作的“Daily driver”，Fable 5.1 面向复杂推理与长程智能体任务（“Next generation intelligence for long-running agents”）；另有 Opus 5.5 fast mode（2 倍标准价、最快 2.5x）与 US-only 推理（1.1x 价）等付费选项。",
+    "notes": "官方当前列出 Fable 5.2 ($8/$40)、Opus 5.6 ($4/$20)、Sonnet 5.6 ($2/$10) 每百万 token 输入/输出；Haiku 5.5 按上下文分段定价。US-only 推理输入/输出加价 1.1 倍。",
     "promotions": "Pro 订阅 $20/月（年付 $17/月）含 Claude Code；Max 为 $100/月（含每月 $100 API 额度，5x Pro 额度）；新增 Ultra 计划 $200/月（含每月 $200 API 额度，10x Pro 周额度，认证账号无 5 小时限制）；Team 计划含最高 $500/月池化 API 额度；Batch 5 折、提示缓存读低至 0.1x。",
     "validity": "网页免费版有用量限制；API 无新用户赠额。"
   },
@@ -391,6 +426,22 @@
       "免费层主要面向 Workers 平台内调用；Neurons 换算随模型不同"
     ]
   },
+  "codebuddy_workbuddy": {
+    "_evidence": [
+      {
+        "quote": "腾讯云 Codebuddy 全平台品牌升级为 WorkBuddy Code",
+        "url": "https://www.codebuddy.cn/pricing/"
+      },
+      {
+        "quote": "每月 500 积分\nAuto模型调度（限免全模型）\n5000次代码实时补全（限免无限次）",
+        "url": "https://www.codebuddy.cn/pricing/"
+      }
+    ],
+    "_summary": "CodeBuddy 国内站升级为 WorkBuddy Code；体验版限时免费权益仍为每月 500 积分。",
+    "_updated": "2026-12-24 07:29:00",
+    "display_name": "腾讯云 WorkBuddy Code (原 CodeBuddy)",
+    "notes": "国内站 WorkBuddy Code 是 CodeBuddy 升级品牌；体验版限时免费权益以国内订阅页为准，国际版权益需单独查看。"
+  },
   "cohere": {
     "_evidence": [
       {
@@ -475,50 +526,6 @@
       "tip": "首次赠送的 5000 积分仅 7 天有效；个人版额度体系已由代金券调整为积分制"
     },
     "validity": "智能补全长期免费；首次赠送的 5000 积分有效期为 7 天"
-  },
-  "cursor_ide": {
-    "_evidence": [
-      {
-        "quote": "智能体请求次数有限",
-        "url": "https://cursor.com/pricing"
-      },
-      {
-        "quote": "聊天请求次数有限",
-        "url": "https://cursor.com/pricing"
-      },
-      {
-        "quote": "你的额度每周重置，因此即使某一天用量很大，也不会耗尽整个月的额度。",
-        "url": "https://cursor.com/pricing"
-      },
-      {
-        "quote": "Plus$8/月",
-        "url": "https://cursor.com/pricing"
-      },
-      {
-        "quote": "高级版$30/月",
-        "url": "https://cursor.com/pricing"
-      }
-    ],
-    "_summary": "定价体系全面调整，免费层包含有限智能体与 Grok 聊天/Imagine 用量且额度每周重置，付费档改为 Plus ($8/月) 至 Ultra ($200/月)",
-    "_updated": "2026-10-13 11:08:16",
-    "free_models": [
-      "Cursor Free —— Agent 和 Chat 用量有限；第三方模型不在 Free 档可用范围"
-    ],
-    "free_quota": "Free 档提供有限的 Agent 和 Chat 用量；官方把按周重置的 Cursor 模型用量池列在付费计划。",
-    "guide_meta": {
-      "scenarios": [
-        "code",
-        "image"
-      ],
-      "short": "Free 档 Agent 和 Chat 用量有限；按周刷新的用量池属于付费档",
-      "signup": "email",
-      "tiers": [
-        "permanent"
-      ],
-      "tip": "Free 档具体限额和刷新周期以官方账户页面为准；付费计划每周刷新。"
-    },
-    "promotions": "套餐重构为 Plus ($8/月)、高级版 ($30/月)、Super ($100/月)、Ultra ($200/月)；高级版及以上方提供云端智能体与按 API 标价的第三方模型",
-    "validity": "Free 档的具体刷新周期未由所核对的官方文档明确；付费计划的共享用量池每周刷新"
   },
   "deepseek": {
     "_evidence": [
@@ -1241,48 +1248,37 @@
   "minimax": {
     "_evidence": [
       {
-        "quote": "购买价格\n获得积分\n¥30\n4,489 积分\n¥150\n22,460 积分\n¥500\n74,900 积分\n有效期：365 天（自单笔购买之日起计算）。",
-        "url": "https://platform.minimax.cn/docs/guides/pricing-token-plan"
+        "quote": "订阅分为 Go、Explore、Build 和 Scale 四个档位",
+        "url": "https://platform.minimax.cn/docs/m-plan/intro"
       },
       {
-        "quote": "支持 Hailuo2.3视频生成，3条 / 日",
-        "url": "https://platform.minimax.cn/subscribe/token-plan"
+        "quote": "MiniMax-M4-Highspeed\nMiniMax-M4 高速版，同等效果，输出速度约 2~3 倍，仅对按量付费开放",
+        "url": "https://platform.minimax.cn/docs/guides/models-intro"
       },
       {
-        "quote": "可用模型覆盖 MiniMax 全系模型（M3 / M2.7 / 图像 / 语音），少量特殊模型（MiniMax H3、音色设计、快速复刻等）暂不支持。",
-        "url": "https://platform.minimax.cn/docs/guides/pricing-token-plan"
+        "quote": "OPENAI_BASE_URL=https://api.minimax.cn/v1",
+        "url": "https://platform.minimax.cn/docs/guides/quickstart-preparation"
       },
       {
-        "quote": "MiniMax M2.5、M2.7 系列模型下线通知，点击查看详情",
-        "url": "https://www.minimax.cn/m-plan"
-      },
-      {
-        "quote": "通过 API Key 将 M Plan 接入 Claude Code、Codex、Workbuddy、Cursor、OpenCode 等你熟悉的 AI 工具。",
-        "url": "https://www.minimax.cn/m-plan"
-      },
-      {
-        "quote": "三个档位都包含 M3.1 Flash Preview 文本模型，以及图像与音频生成、网络搜索和多模态理解能力；Explore 和 Build 还包含 H3 视频模型，Go 不包含视频模型。",
-        "url": "https://www.minimax.cn/m-plan"
-      },
-      {
-        "quote": "积分包自购买之日起 1 年内有效，不会因套餐额度窗口刷新而重置有效期。",
-        "url": "https://www.minimax.cn/m-plan"
+        "quote": "订阅 Key 用于 M Plan 订阅套餐和已购积分",
+        "url": "https://platform.minimax.cn/docs/guides/quickstart-preparation"
       }
     ],
-    "_summary": "订阅体系由 Token Plan 更新为 M Plan（Go/Explore/Build 档位）；上线 M3.1 Flash Preview 文本模型并发布 M2.5/M2.7 系列模型下线通知；Free 档不支持 API Key 接入，无免费 API 额度。",
-    "_updated": "2026-10-14 09:05:53",
+    "_summary": "M Plan 新增 Scale 档和 M4；大陆 OpenAI SDK 官方端点为 api.minimax.cn，订阅 Key 与按量 Key 不通用。",
+    "_updated": "2026-12-24 07:24:00",
     "free_models": [
-      "**无免费 API 模型层**：Free 档不支持 API Key 接入（仅限 MiniMax Code 客户端与网页端有限可用 `M3.1 Flash Preview` 及图像声音模型）",
-      "**API 付费与下线动态**：API 调用需订阅 M Plan（Go/Explore/Build）或购买积分包，支持文本模型 `M3.1 Flash Preview`、视频模型 `H3` 等；官方已发布 `MiniMax M2.5`、`M2.7` 系列模型下线通知"
+      "**无公开免费 API 模型层**；API 按量充值或使用已付费的 M Plan 权益。",
+      "M Plan 语言模型含 MiniMax-M4、MiniMax-M3.1-Flash 与 DeepSeek-Flash；MiniMax-M4-Highspeed 仅按量付费，MiniMax-M3 为历史模型。"
     ],
+    "notes": "大陆站官方 OpenAI SDK base_url 为 https://api.minimax.cn/v1。按量付费与 M Plan 订阅 Key 分别获取。",
     "openai_compat": {
-      "api_key_label": "控制台申请",
+      "api_key_label": "接口密钥或 M Plan 订阅 Key",
       "api_key_url": "https://platform.minimax.cn/console/access?tab=api-keys",
-      "base_url": "https://api.minimax.chat/v1",
-      "models": "`M3.1 Flash Preview`, `MiniMax-M3`",
-      "summary": "M Plan 订阅或积分包通过 API Key 接入"
+      "base_url": "https://api.minimax.cn/v1",
+      "models": "MiniMax-M4, MiniMax-M3.1-Flash, DeepSeek-Flash",
+      "summary": "按量付费 API Key 与 M Plan 订阅 Key 不通用"
     },
-    "promotions": "**M Plan 订阅**：个人 AI 订阅方案，提供 Go（年付 ¥490/年）、Explore（Go 的 3 倍用量，年付 ¥1,190/年）、Build（Go 的 12 倍用量，年付 ¥4,690/年），支持通过 API Key 接入编程与 Agent 工具；**积分包**：入门版 ¥30（4,489 积分）、进阶版 ¥150（22,460 积分）、高级版 ¥500（74,900 积分），购买之日起 1 年内有效。"
+    "promotions": "M Plan 四档 Go、Explore、Build、Scale，用量相对于 Go 约 1、3、12、33 倍；前三档 M4、DeepSeek V4.1 Flash、图片和视频模型仅消耗周额度，其他模型另有 5 小时额度；Scale 仅周额度。具体价格以购买页为准。"
   },
   "mistral": {
     "_evidence": [
@@ -1378,12 +1374,17 @@
       {
         "quote": "K2 系列模型均支持 262,144 tokens 上下文窗口。",
         "url": "https://platform.kimi.com/docs/pricing/chat"
+      },
+      {
+        "quote": "kimi-k3.2-flash暂未上线 API 开放平台，如有采购需求，请 联系销售。",
+        "url": "https://platform.kimi.com/docs/pricing/chat"
       }
     ],
-    "_summary": "15 元代金券的领取门槛由「注册并完成实名认证」改为「完成首次充值后领取」，赠券不再是完成认证即可得，而是付费后的首充福利。",
-    "_updated": "2026-12-16 09:00:45",
+    "_summary": "K3.2 Flash 已发布但尚未上线公开 API；首充赠券条件不变。",
+    "_updated": "2026-12-24 07:24:00",
     "free_models": [
       "`kimi-k3.1-pro`、`kimi-k3`（1,048,576 tokens 上下文）—— 付费模型，**完成首次充值后领取的 15 元代金券可用其抵扣**；不可用于高速版 `Kimi K3.1 Pro Highspeed`",
+      "Kimi K3.2 Flash 已发布，但官方明确尚未上线公开 API；不能把网页或第三方服务的可用性当作原生 API。",
       "`kimi-k2.7-code`、`kimi-k2.6`（262,144 tokens 上下文）—— 付费模型；官方提示将于 2026 年 10 月 31 日起停止向新注册用户开放，计划 12 月底下线",
       "旧 `moonshot-v1` 全系列与 `kimi-k2.5` 已下线"
     ],
@@ -1402,7 +1403,7 @@
       "api_key_url": "https://platform.kimi.com/console/api-keys",
       "base_url": "https://api.moonshot.cn/v1",
       "models": "`kimi-k3.1-pro`, `kimi-k3`, `kimi-k2.7-code`, `kimi-k2.6`",
-      "summary": "实名送 15 元券（1M 长上下文，支持 K3.1 Pro）"
+      "summary": "国内用户首次充值后领取 15 元券（可抵扣 K3/K3.1 Pro）"
     },
     "preconditions": "国内用户，完成实名认证并完成首次充值后领取",
     "promotions": "首充福利：官方问答明确：**国内用户完成首次充值后领取的 15 元代金券可用于 Kimi K3.1 Pro 和 Kimi K3，不可用于高速版 Kimi K3.1 Pro Highspeed**。",
@@ -1526,59 +1527,7 @@
   "moss": {
     "_evidence": [
       {
-        "quote": "¥0.48 / 百万 Tokens9.60 积分 / 百万 Tokens",
-        "url": "https://platform.moss.cn/docs/models"
-      },
-      {
-        "quote": "¥0.25¥0.15 / 分钟3 积分 / 分钟",
-        "url": "https://platform.moss.cn/docs/models"
-      },
-      {
-        "quote": "¥0.40¥0.24 / 分钟4.80 积分 / 分钟",
-        "url": "https://platform.moss.cn/docs/models"
-      },
-      {
-        "quote": "MOSS-Live-1.0snapshot: moss-live-1.0-2026-11-02实时交互模型 · 实时音频 + 实时视频流 → 音频 + 文本WebSocket /v1/realtime",
-        "url": "https://platform.moss.cn/docs/models"
-      },
-      {
-        "quote": "限时免费0 积分——MOSS-VL-Realtime-1.0",
-        "url": "https://platform.moss.cn/docs/models"
-      },
-      {
-        "quote": "¥1.20 / 万字符24 积分 / 万字符",
-        "url": "https://platform.moss.cn/docs/models"
-      },
-      {
-        "quote": "MOSS API 限时 6 折优惠即将结束，预计于 12 月 14 日恢复原价计费。查看定价 →",
-        "url": "https://platform.moss.cn/docs/models"
-      },
-      {
-        "quote": "MOSS-Live-1.1限时免费snapshot: moss-live-1.1-2026-12-03实时音视频对话模型，支持边听边说、主动视觉与待机唤醒 · 语音 / 画面 → 流式语音与文本WebSocket /v1/realtime¥0 / 分钟0 积分 / 分钟✓✓",
-        "url": "https://platform.moss.cn/docs/models"
-      },
-      {
-        "quote": "RPM 70 次、RPD 30,000 次；同一用户调用除 MOSS-Live-1.0 和 Nex-N2.6 外的所有模型接口时共享。",
-        "url": "https://platform.moss.cn/docs/errors-and-limits/limits"
-      },
-      {
-        "quote": "MOSS-Live 1.1 于 12 月 9 日 12:00 上线，支持主动视觉、待机唤醒与应用侧主动播报，限时免费。了解活动 →",
-        "url": "https://platform.moss.cn/docs/models"
-      },
-      {
-        "quote": "MOSS-Live-1.1限时免费snapshot: moss-live-1.1-2026-12-03实时音视频对话模型，支持边听边说、主动视觉与待机唤醒 · 语音 / 画面 → 流式语音与文本WebSocket /v1/realtime¥0 / 分钟0 积分 / 分钟",
-        "url": "https://platform.moss.cn/docs/models"
-      },
-      {
-        "quote": "Nex-N2.6最新snapshot: nex-n2.6-2026-11-05多模态语言模型 · 文本、图片、视频 → 文本POST /v1/chat/completions输入（未命中缓存）\n¥0.80 / 百万 Tokens16 积分 / 百万 Tokens输入（命中缓存）\n¥0.23 / 百万 Tokens4.60 积分 / 百万 Tokens输出\n¥2.80 / 百万 Tokens56 积分 / 百万 Tokens",
-        "url": "https://platform.moss.cn/docs/models"
-      },
-      {
-        "quote": "MOSS-VL-1.0Betasnapshot: moss-vl-1.0-2026-07-08多模态理解模型，Beta · 文本指令 + 图片/视频 → 文本POST /v1/responses限时免费0 积分",
-        "url": "https://platform.moss.cn/docs/models"
-      },
-      {
-        "quote": "MOSS-VL-Realtime-1.0Betasnapshot: moss-vl-realtime-1.0-2026-09-09实时视频理解模型，Beta · 连续图片帧 + 文本 → 增量文本WebSocket /v1/realtime限时免费0 积分",
+        "quote": "MOSS-VL 系列模型于 12 月 21 日 15:00 恢复计费。",
         "url": "https://platform.moss.cn/docs/models"
       },
       {
@@ -1586,43 +1535,32 @@
         "url": "https://platform.moss.cn/docs/models"
       },
       {
-        "quote": "MOSS-Live 1.1 已上线，支持主动视觉、待机唤醒与应用侧主动播报。预计限免至 12 月 21 日 15:00。",
+        "quote": "语音活跃 · ¥0.25 / 分钟5 积分 / 分钟视听活跃 · ¥0.40 / 分钟8 积分 / 分钟",
         "url": "https://platform.moss.cn/docs/models"
       },
       {
-        "quote": "MOSS-VL-1.0Betasnapshot: moss-vl-1.0-2026-07-08多模态理解模型，Beta · 文本指令 + 图片/视频 → 文本POST /v1/responses限时免费0 积分",
-        "url": "https://platform.moss.cn/docs/models"
-      },
-      {
-        "quote": "MOSS-VL 系列模型将于 12 月 21 日 15:00 恢复计费。",
-        "url": "https://platform.moss.cn/docs/models"
-      },
-      {
-        "quote": "MOSS-VL-1.0Betasnapshot: moss-vl-1.0-2026-07-08多模态理解模型，Beta · 文本指令 + 图片/视频 → 文本POST /v1/responses限时免费0 积分",
-        "url": "https://platform.moss.cn/docs/models"
-      },
-      {
-        "quote": "MOSS-VL-Realtime-1.0Betasnapshot: moss-vl-realtime-1.0-2026-09-09实时视频理解模型，Beta · 连续图片帧 + 文本 → 增量文本WebSocket /v1/realtime限时免费0 积分",
-        "url": "https://platform.moss.cn/docs/models"
+        "quote": "HTTP 请求地址为 https://api.mosi.cn。",
+        "url": "https://platform.moss.cn/docs/getting-started/quickstart"
       }
     ],
-    "_summary": "MOSS-VL 系列限时免费活动新增明确结束时间，将于 12 月 21 日 15:00 恢复计费。",
-    "_updated": "2026-12-18 09:48:10",
+    "_summary": "MOSS-VL 与 Live 1.1 已恢复计费，当前限免为 MOVA 1.1 音视频生成；控制台域迁移而 API origin 未变。",
+    "_updated": "2026-12-24 07:24:00",
     "free_models": [
-      "**限时免费 0 积分**：`moss-live-1.1`（实时音视频对话模型，支持边听边说、主动视觉与待机唤醒，WebSocket `/v1/realtime` 或 WebRTC，¥0 / 分钟＝0 积分 / 分钟；预计限免至 12 月 21 日 15:00）、`moss-vl-1.0`（Beta，限时免费 0 积分，预计于 12 月 21 日 15:00 恢复计费；文本指令和图片／视频转为文本，`POST /v1/responses`）、`moss-vl-realtime-1.0`（Beta，限时免费 0 积分，预计于 12 月 21 日 15:00 恢复计费；连续图片帧和文本转为增量文本，WebSocket `/v1/realtime`）、`MOSS-MOVA-1.1`（文生与首尾帧音视频同步生成，限时免费）"
+      "**限时免费**：MOSS-MOVA-1.1（音视频生成，POST /v1/videos/generations），官方当前列 0 积分。",
+      "已付费：MOSS-VL-1.0（输入 ¥1、输出 ¥6/百万 tokens），MOSS-VL-Realtime-1.0（¥0.04/分钟）；MOSS-Live-1.1 语音/视听活跃 ¥0.25/¥0.40、待机 ¥0.05/¥0.08 每分钟；Nex-N2.6 输入 ¥0.80、缓存读 ¥0.23、输出 ¥2.80/百万 tokens。"
     ],
     "guide_meta": {
       "scenarios": [
         "multimodal"
       ],
-      "short": "MOSS-MOVA-1.1 限时免费生成音视频；MOSS-Live 1.1 限时免费至预计 12 月 21 日 15:00，moss-vl 模型限时 0 积分。",
+      "short": "MOSS-MOVA-1.1 音视频生成限免；VL 与 Live 1.1 已恢复计费。",
       "signup": "email",
       "tiers": [
         "limited"
       ],
-      "tip": "限时免费不代表永久权益；调用前核对模型的免费状态与限免期限，其他模型按积分计费。"
+      "tip": "限免仅适用于指定音视频生成模型，不是 Chat Completions 文本免费额度。"
     },
-    "notes": "HTTP API origin 为 `https://api.mosi.cn`，OpenAI SDK base_url 为 `https://api.mosi.cn/v1`。Nex-N2.6 的计费公告与价格见官方模型详情页。MOSS-Live-1.0 现已按语音通话（¥0.15/分钟＝3 积分/分钟）与视频通话（¥0.24/分钟＝4.80 积分/分钟）分档计费，均为六折价。",
+    "notes": "控制台迁移至 platform.moss.cn；HTTP API origin 仍为 https://api.mosi.cn，OpenAI SDK base_url 为 https://api.mosi.cn/v1。",
     "openai_compat": {
       "api_key_label": "控制台创建",
       "api_key_url": "https://platform.moss.cn/app/api-keys/",
@@ -1630,14 +1568,12 @@
       "models": "`nex-n2.6`, `nex-n2.6-2026-11-05`",
       "summary": "Nex-N2.6 为多模态语言模型，采用标准价格按 Token 计费"
     },
-    "promotions": "MOSS-Live 1.1 于 12 月 9 日 12:00 上线，支持主动视觉、待机唤醒与应用侧主动播报，限时免费。",
+    "promotions": "MOSS-MOVA-1.1 发布后限时免费。",
     "tier_caveats": [
-      "同一用户调用除 MOSS-Live-1.0 和 Nex-N2.6 外的所有模型接口时共享 RPM 70 次、RPD 30,000 次限制",
-      "`moss-vl-1.0` 走 Responses API，`moss-live-1.1` 与 `moss-vl-realtime-1.0` 走 WebSocket `/v1/realtime`，不能直接填入常规 Chat Completions 客户端",
-      "MOSS-Live-1.1 与两款 MOSS-VL 视觉模型的限免无公开截止日。TTS、音色设计、转写和文生图按积分计费",
-      "`nex-n2.6` 是**推理模型**：小 max_tokens 下 reasoning 吃满预算、content 为空（finish_reason=length），不是坏——要给足 max_tokens 才能拿到正文"
+      "MOSS-MOVA-1.1 使用视频生成协议，不适用 Chat Completions；VL 与 Live 使用各自 Responses/实时协议。",
+      "Nex-N2.6 是付费推理模型，需留足输出 token 预算。"
     ],
-    "validity": "MOSS-VL 系列模型将于 12 月 21 日 15:00 恢复计费；MOSS-MOVA-1.1 于 12 月 22 日 15:00 上线并限时免费；MOSS-Live 1.1 预计限免至 12 月 21 日 15:00。"
+    "validity": "MOSS-MOVA-1.1 于 12 月 22 日上线并限时免费；暂未公示截止日期。VL 和 Live 1.1 限免已结束。"
   },
   "nango": {
     "_evidence": [
@@ -1778,12 +1714,20 @@
       {
         "quote": "nvidianemotron-3.5-super-vl-120b-a12b",
         "url": "https://build.nvidia.com/"
+      },
+      {
+        "quote": "Free Endpoint28",
+        "url": "https://build.nvidia.com/models?filters=nimType%3Anim_type_preview"
+      },
+      {
+        "quote": "Filters (1)28 models",
+        "url": "https://build.nvidia.com/models?filters=nimType%3Anim_type_preview"
       }
     ],
-    "_summary": "本地复核：免费端点改为指向官方 Free Endpoint 目录（实测 45 个），并补记「免费池按用户量共享、高峰期会排队变慢」",
-    "_updated": "2026-11-04 05:30:00",
+    "_summary": "官方动态目录当前显示 28 个 Free Endpoint；去掉长期固定数量和不保证的统一 RPM，按目录和开发者权限使用。",
+    "_updated": "2026-12-24 07:33:00",
     "free_models": [
-      "免费端点目录（官方 `Free Endpoint` 筛选，实测 **45 个**）：[build.nvidia.com/models（Free Endpoint 筛选）](https://build.nvidia.com/models?filters=nimType%3Anim_type_preview) —— 含 `nvidia/nemotron-3-ultra-550b-a55b`、`nemotron-3.5-super-vl-120b-a12b`、`nemotron-3.5-lightning-30b-a3b`、`deepseek-ai/deepseek-v4.1-flash`、`mistralai/mistral-large-4`、Step 5 Preview 等；单模型限速最高约 **40 RPM**，不按 token 计费",
+      "[官方 Free Endpoint 动态目录](https://build.nvidia.com/models?filters=nimType%3Anim_type_preview)（2026-12-24 核对显示 28 个，包含多种模态而非全部对话模型），例如 kimi-k3.1-pro、minimax-m3.1-flash、Nemotron 3.5 Super、Step 5 Preview；模型与限速以目录及账户为准。",
       "**免费端点按用户量共享容量**：高峰期排队、响应明显变慢（官方未承诺可用性），适合试用与轻量调用，不建议压生产流量"
     ]
   },
@@ -1837,22 +1781,22 @@
   "openai": {
     "_evidence": [
       {
-        "quote": "gpt-6.2-astra\n$8.00\n$40.00\n$0.40\n$10.00\n$20.00",
+        "quote": "gpt-6.3-astra\nShort $8.00 Long $16.00\nShort $40.00 Long $60.00",
         "url": "https://developers.openai.com/api/docs/pricing"
       },
       {
-        "quote": "gpt-6.2-sol\n$2.00\n$10.00\n$0.10\n$2.50\n$5.00",
+        "quote": "gpt-6.2-sol\nShort $2.00 Long $4.00\nShort $10.00 Long $15.00",
         "url": "https://developers.openai.com/api/docs/pricing"
       },
       {
-        "quote": "API-key sessions use separate API pricing,\nnot your ChatGPT allowance.",
-        "url": "https://learn.chatgpt.com/docs/pricing"
+        "quote": "For models and service tiers with Long rates, use Short for requests with up to 272,000 input tokens",
+        "url": "https://developers.openai.com/api/docs/pricing"
       }
     ],
-    "_summary": "API 定价页更新 GPT-6.2 系列模型（gpt-6.2-astra 与 gpt-6.2-sol），API 仍无免费模型层并全量按需付费",
-    "_updated": "2026-11-26 12:36:41",
+    "_summary": "旗舰更新为 GPT-6.3 Astra；API 仍按量收费。",
+    "_updated": "2026-12-24 07:24:00",
     "free_models": [
-      "**API 无免费模型层**，当前代际均按量付费：最新代际 `gpt-6.2-astra`（$8.00/$40.00 每百万 token）、`gpt-6.2-sol`（$2.00/$10.00）；上一代 `gpt-6-astra`（$10.00/$50.00）、`gpt-6.1-sol`（$2.00/$10.00）；Flex 模式含 `gpt-6.1-terra`（$0.50/$2.50）及 `gpt-6-luna`（$0.05/$0.25）"
+      "**API 无免费模型层**：标准短上下文（每百万 token 输入/输出）：GPT-6.3 Astra $8/$40、GPT-6.2 Sol $2/$10、GPT-6.1 Terra $1/$5、GPT-6 Luna $0.10/$0.50。超过 272,000 输入 tokens 的请求按对应 Long 费率计费；Batch/Flex、Fast 与背景任务另有不同费率。"
     ]
   },
   "openrouter": {
@@ -1898,6 +1842,20 @@
     ],
     "free_quota": "免费模型**无需充值**即可调用，邮箱或 GitHub 登录创建 API Key、免信用卡；免费模型 **20 RPM、每日 50 次**，累计购买满 10 credits（表格阈值）后日限升至 1,000 次；官方说明为吸收凑整与充值手续费，实际自阈值下浮 1 credit（即 9 credits）起就按更高日限计"
   },
+  "portkey": {
+    "_evidence": [
+      {
+        "quote": "Portkey offers a free plan with 10k requests per month",
+        "url": "https://portkey.ai/docs/introduction/what-is-portkey"
+      }
+    ],
+    "_summary": "Portkey 更名 Prisma AIRS AI Gateway，原定价页 404；官方 FAQ 仍明示托管网关免费 10K 次/月。",
+    "_updated": "2026-12-24 07:24:00",
+    "display_name": "Portkey (Prisma AIRS AI Gateway)",
+    "free_quota": "官方 FAQ 仍列托管网关每月 10,000 次免费请求；开源 Gateway 免费自托管。",
+    "notes": "Portkey 已更名 Prisma AIRS AI Gateway；旧定价页失效，网关请求并不是模型 API 免费 tokens。",
+    "preconditions": "官方 FAQ 为当前公开依据；控制台未能核实实际开通权益。"
+  },
   "qiniu": {
     "_evidence": [
       {
@@ -1911,10 +1869,14 @@
       {
         "quote": "本期活动于 2026 年 12 月 31 日 23:59（北京时间）结束，届时停止调用服务，不自动转为付费模型或切换至其他模型。",
         "url": "https://www.qiniu.com/ai/free-models/conatus-2026"
+      },
+      {
+        "quote": "新用户专享300 万 Token\n快速体验行业顶级 Agent 能力注册即领+企业认证再领 1200 万 Token",
+        "url": "https://www.qiniu.com/ai"
       }
     ],
-    "_summary": "Conatus 限免活动截止时间延长至 2026 年 12 月 31 日 23:59",
-    "_updated": "2026-11-27 12:34:41",
+    "_summary": "七牛首页另列新用户 300 万 Token、企业认证再领 1200 万；与 Conatus 活动分开，具体适用模型和期限待核。",
+    "_updated": "2026-12-24 07:24:00",
     "guide_meta": {
       "scenarios": [
         "code"
@@ -1925,12 +1887,13 @@
       ],
       "tip": "单笔充值大于 100 元才可提升至每日 10 亿 Token；活动结束后停止调用。"
     },
+    "notes": "主页另列注册 300 万 Token 和企业认证再领 1200 万 Token，未公开具体适用模型、到账及有效期；与 Conatus 每日活动额度分开，不按已验证模型权益统计。",
     "openai_compat": {
       "api_key_label": "七牛云 API Key",
       "api_key_url": "https://portal.qiniu.com/",
       "base_url": "https://api.qnaigc.com/v1",
       "models": "qiniu/conatus-free",
-      "summary": "实名每日 1 亿 Token；单笔充值满 100 元后每日 10 亿（活动至 12-31）"
+      "summary": "实名每日 1 亿 Token；单笔充值大于 100 元后每日 10 亿（活动至 12-31）"
     },
     "promotions": "1024 程序员节限时活动（2026-10-24 00:00 起，至 2026-12-31 23:59）",
     "validity": "2026-10-24 00:00 至 2026-12-31 23:59（北京时间）；结束后停止调用，不自动转付费、不自动切换其他模型"
@@ -2329,10 +2292,14 @@
       {
         "quote": "Concurrent Cloud Tasks\n2\n10\n15\n20",
         "url": "https://www.trae.ai/pricing"
+      },
+      {
+        "quote": "每月 500 积分",
+        "url": "https://www.trae.cn/pricing"
       }
     ],
-    "_summary": "国际版上线明确的 Free 免费档：仅限 Auto 模式，提供一次性赠送额度（不按月重置）与每月 5,000 次代码补全，支持 2 个并发云端任务；付费档调整为 Pro ($20/月)、Pro+ ($60/月)、Ultra ($200/月)",
-    "_updated": "2026-11-22 10:33:39",
+    "_summary": "再次核对国际版和国内版各自权益：国际版一次性 AI 用量、每月 5000 补全；国内版 500 积分/月。",
+    "_updated": "2026-12-24 07:33:00",
     "free_models": [
       "Auto mode —— 仅支持 Auto 模式调度，含有限一次性用量（one-time allowance）及 5,000 次/月代码补全，并发云端任务 2 个"
     ],
@@ -2348,7 +2315,7 @@
         "recurring"
       ]
     },
-    "notes": "巡检源国际版（trae.ai/pricing）现已正式展示 Free 方案卡片与完整对比表，明确免费用户为一次性赠额；中国版（trae.cn）因机房网络限制仍需国内网络独立复核",
+    "notes": "国际版定价页公开索引确认 Free 为一次性用量、每月 5,000 次补全及 2 个云端并发；中国版定价独立，本次官方中文页确认每月 500 积分。",
     "promotions": "国际版定价调整为 Pro $20/月、Pro+ $60/月、Ultra $200/月，年付省 17%；早先的 Lite $3 及首月 $0 促销已下线",
     "tier_caveats": [
       "国际版 Free 档无法自由选择全部模型（Auto + all models 为 Pro 及以上专属），仅限 Auto mode",
@@ -2473,19 +2440,38 @@
   "xai_grok": {
     "_evidence": [
       {
-        "quote": "Sign up for an account at console.x.ai, then load it with credits to start using the API.",
-        "url": "https://docs.x.ai/developers/quickstart"
+        "quote": "grok-4.7Long context ≥ 200k tokens\n500k\n$2.00\n$0.50\n$6.00",
+        "url": "https://docs.grok.com/developers/pricing"
       },
       {
-        "quote": "Send a coding prompt to Grok Build (grok-4.7) and get a response. The same model powers agentic coding in Grok Build and is available on the SpaceXSI API:",
-        "url": "https://docs.x.ai/developers/quickstart"
+        "quote": "grok-build-0.1 reached end of life on November 19, 2026",
+        "url": "https://docs.grok.com/developers/release-notes"
+      },
+      {
+        "quote": "Sign up for an account at console.x.ai, then load it with credits",
+        "url": "https://docs.grok.com/developers/quickstart"
+      },
+      {
+        "quote": "Grok API access\nNot included",
+        "url": "https://grok.com/pricing"
+      },
+      {
+        "quote": "Limited Grok Build agent requests",
+        "url": "https://grok.com/pricing"
+      },
+      {
+        "quote": "Free gives you access to Grok Build's core features with limited usage.",
+        "url": "https://grok.com/help/account-and-billing/pricing"
       }
     ],
-    "_summary": "新增最新旗舰模型 grok-4.7 及 grok-build-0.1，API 全线模型依然需充值使用，无免费层",
-    "_updated": "2026-10-17 11:13:55",
+    "_summary": "Grok 4.7 为现行 API 旗舰，旧 grok-build-0.1 已退役；原 Cursor 并入 Grok Build，免费工具权益与付费 API 区分。",
+    "_updated": "2026-12-24 07:24:00",
     "free_models": [
-      "**API 无免费模型层**：最新旗舰 `grok-4.7`（支持 Grok Build 智能体编码）、`grok-build-0.1`、`grok-4.6`、`grok-4.5`、`grok-4.3`、`grok-4.20` 系列（上下文最高 1M）均按 Token 计费需充值；旧 `grok-2`/`grok-beta` 已退役"
-    ]
+      "**API 无免费模型层**：Grok 4.7（500K 上下文，低于 200K 提示 tokens 时输入/缓存/输出 $2/$0.50/$6 每百万 tokens；达到长上下文阈值按 $4/$1/$12）及 4.6、4.5、4.3 均按量付费。Grok Build 专属 4.7 Fast 不属于公开 API，旧 grok-build-0.1 已于 2026-11-19 退役。",
+      "Grok Build 核心功能限量使用；Free 档非通用模型 API 免费额度。"
+    ],
+    "free_quota": "**Grok API 无公开独立免费额度**：开发者 API 按量充值。**Grok Build Free（原 Cursor）** $0/月，含有限 agent 请求及 Grok Chat，不含 Grok API；统一付费订阅列有 API access，不能视为注册免费额度。",
+    "promotions": "统一订阅 Plus $8/月、Premium $30/月、Super $100/月、Ultra $200/月；Premium 及以上第三方模型另行收费。 开发者 API 计费以实际 API 账户与官方价表为准。"
   },
   "xiaomi_mimo": {
     "_evidence": [
@@ -2592,11 +2578,19 @@
       {
         "quote": "新用户免费赠送专享 2000万 tokens体验包！",
         "url": "https://www.bigmodel.cn/login?from=invite&redirect=%2F"
+      },
+      {
+        "quote": "文本模型 GLM-4.7-Flash（200K上下文）：输入免费、输出免费、缓存免费",
+        "url": "https://bigmodel.cn/pricing"
+      },
+      {
+        "quote": "GLM-5.4 模型 API 上线",
+        "url": "https://docs.bigmodel.cn/cn/update/new-releases"
       }
     ],
-    "_summary": "官方定价页与特惠专区重新公示新用户注册专享「2000万免费Tokens资源包」及「120次图像和视频资源包」。",
-    "_updated": "2026-12-01 19:30:00",
-    "free_quota": "新用户注册专享：赠送 **2000 万免费 Tokens 资源包**与 **120 次图像和视频资源包**（定价页及特惠区已恢复官方公示）；`glm-4.7-flash` 与 `glm-4.6v-flash` 等基础模型本身长期 0 元免费调用，无需消耗资源包",
+    "_summary": "GLM-5.4 已上线标准 API；旧 4.7-Flash、4.6V-Flash 仍明确免费，5.x 旗舰按量计费。",
+    "_updated": "2026-12-24 07:29:00",
+    "free_quota": "此前官方公示新用户注册专享 2000 万 Tokens 及 120 次图像/视频资源包；当前账户实际发放待核。官方当前仍明确 GLM-4.7-Flash 与 GLM-4.6V-Flash 本身免费。",
     "guide_meta": {
       "scenarios": [
         "code",
@@ -2604,19 +2598,19 @@
         "referral",
         "student"
       ],
-      "short": "4.x 代 Flash 0 元 + 注册赠 2000 万 Tokens 及 120 次图视包",
+      "short": "GLM-4.7-Flash 与 GLM-4.6V-Flash 0 元；历史注册赠额以控制台为准",
       "signup": "phone",
       "tiers": [
-        "permanent",
-        "onetime"
+        "permanent"
       ],
-      "tip": "0 元只限 4.x 代，GLM-5.3/5.3-Flash 付费；新用户赠额在控制台发放；免费模型会换代；限速数值需登录控制台查看。"
+      "tip": "0 元只限 4.x 代，GLM-5.4 与 5.3 系列按量计费；此前官方公示的新用户赠额以控制台实际发放为准。"
     },
+    "notes": "GLM-5.4 最新旗舰标准价输入 8 元、输出 28 元、缓存命中 2 元/百万 tokens；5.3-Flash 标准价输入 0.8 元、输出 2.8 元、缓存命中 0.23 元/百万 tokens。注册赠额沿用此前官方公示，当前定价页仍明确两款 4.x 免费；实际到账与适用范围需登录确认。",
     "tier_caveats": [
-      "**版本代差**：0 元只覆盖 4.x 代，最新一代 5.x（GLM-5.3 / GLM-5.3-Flash）全部收费；想要最新模型只能付费或使用新用户赠额",
+      "**版本代差**：0 元仅明确覆盖 4.x 的两款 Flash，当前 GLM-5.4、5.3 系列均按量收费；赠额抵扣须以账户实际适用范围为准。",
       "**限速按模型独立设置且数值不公开**：官方速率限制文档未给统一 RPM/TPM 数值，需登录控制台「速率限制」页查看本账户额度；触发限流返回错误码 1302、平台过载返回 1305；可申请提并发",
       "**旧模型会下线**：GLM-4.5-Flash 已于 2026-01-30 下线（自动路由至 4.7-Flash）；调用方不应把免费 model id 写死，需关注官方下线公告",
-      "新用户注册专享赠送 2000 万 Tokens + 120 次图像和视频资源包；免费模型本身为永久 0 元，不消耗资源包"
+      "此前官方公示注册赠送 2000 万 Tokens 和 120 次图像/视频资源包；当前实际发放、模型范围以控制台为准。"
     ]
   }
 }

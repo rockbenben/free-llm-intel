@@ -48,8 +48,20 @@ class TestWorkflowYaml(unittest.TestCase):
                      "Curate closed digests (AI)"):
             self.assertEqual(by_name[name]["if"], "env.REFRESH_AI_API_ENABLED == 'true'")
         step = by_name["Run intel crawler"]
-        self.assertIn('if [ "$REFRESH_AI_API_ENABLED" = true ]; then args+=(--ai-titles); fi', step["run"])
-        self.assertIn("args=(--ai-review", step["run"])  # Keep uncaptured changes queued when keys are off.
+        self.assertIn('if [ "$REFRESH_AI_API_ENABLED" = true ]; then', step["run"])
+        self.assertIn("args+=(--ai-review --ai-titles)", step["run"])
+        self.assertIn("else\n  args+=(--review-export)", step["run"])
+        artifact = by_name["Export local fact review packets"]
+        self.assertEqual(artifact["if"], "env.REFRESH_AI_API_ENABLED != 'true'")
+        self.assertTrue(artifact["uses"].startswith("actions/upload-artifact@"))
+        self.assertEqual(artifact["with"]["name"],
+                         "intel-review-packets-${{ github.run_id }}-${{ github.run_attempt }}")
+        self.assertEqual(artifact["with"]["path"].splitlines(),
+                         [".ai-review/manifest.json", ".ai-review/packets/*.prompt.md"])
+        self.assertTrue(artifact["with"]["include-hidden-files"])
+        self.assertEqual(artifact["with"]["if-no-files-found"], "error")
+        self.assertIn("printf '{}\\n' > .ai-review/manifest.json", step["run"])
+        self.assertLess(crawl["steps"].index(step), crawl["steps"].index(artifact))
         for step in crawl["steps"]:
             for key in ("OPENAI_API_KEY", "GEMINI_API_KEY"):
                 if key in step.get("env", {}):
