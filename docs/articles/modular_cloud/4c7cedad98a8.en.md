@@ -5,19 +5,15 @@ original_title: Modular: Modular 26.1: A Big Step Towards More Programmable and 
 url: https://www.modular.com/blog/modular-26-1-a-big-step-towards-more-programmable-and-portable-ai-infrastructure
 date: 2026-01-29
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 9c10f3813e28
+body_sha: 26acf7b4e006
 ---
-
-January 29, 2026
-
-# Modular 26.1: A Big Step Towards More Programmable and Portable AI Infrastructure
 
 Modular Team
 
-Product
+![](https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/697bf1591eb7200ce69a4807_MAXMojo261.jpeg)
 
 Today we’re releasing Modular 26.1, a major step toward making high-performance AI computing easier to build, debug, and deploy across heterogeneous hardware. This release is focused squarely on developer velocity and programmability—helping advanced AI teams reduce time to market for their most important innovations.
 
@@ -38,11 +34,13 @@ The MAX Python API makes it easy to port custom GenAI models — often trained i
 
 The result is that MAX is no longer just a faster way to serve models — it’s a platform for building and serving GenAI models end to end, without sacrificing performance, portability, or control.
 
+![](https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/697bf157cdcb800531fa4d57_MAXDiagram.png)
+
 ## **A More Natural Python Modeling Experience**
 
 In 26.1, MAX takes a major step toward feeling intuitive to users coming from PyTorch:
 
-- **PyTorch-like modeling APIs ****are n****o longer experimental** while retaining MAX’s portability and performance characteristics. See the [model developer guide](https://docs.modular.com/max/develop/) for more details.
+- **PyTorch-like modeling APIs** **are no longer experimental** while retaining MAX’s portability and performance characteristics. See the [model developer guide](https://docs.modular.com/max/develop/) for more details.
 - **Eager mode support** reduces friction during experimentation and interactive development. This significantly improves the developer experience and makes MAX feel far more natural during debugging, experimentation, and model bring-up. Although we’re still improving compile time, his release meaningfully closes the gap between PyTorch’s eager UX and MAX’s performance-first execution model. Check out the [tensor fundamental guide](https://docs.modular.com/max/develop/tensors) and get the latest performance improvements in [the nightly builds](https://docs.modular.com/max/packages#install).
 - **Compile your MAX model for production** by simply calling [`model.compile()`](https://docs.modular.com/max/api/python/nn/module#max.nn.module.Module.compile). You’ll get all the benefits of ahead-of-time graph compilation with the full speed and memory efficiency benefits you can expect from the MAX graph compiler and its high-performance GPU kernels.
 
@@ -50,12 +48,14 @@ Together, these improvements bring MAX much closer to the “just works” exper
 
 ## A Hands-On Guide to Building an LLM with MAX
 
+![](https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/697bf158124b92f4cca0690e_MAX_%25281%2529.png)
+
 Our [comprehensive guide to building an LLM from scratch](https://llm.modular.com/) (the MAX LLM book) is now stable and maintained alongside API changes in the nightly builds. If you saw the experimental version, take another look—we completely updated the sequence so the code you write in each step builds upon the last one, until you've built a fully executable OpenAI LLM in MAX.
 
 The MAX LLM Book walks through every component of a transformer—from tokenization and embeddings to attention and decoding—while teaching you how to express these ideas using the MAX Python APIs. It’s designed for two audiences:
 
-- Developers who want a deep, concrete understanding of how transformers actually work.
-- Practitioners who need to customize or extend models for real production use cases.
+1. Developers who want a deep, concrete understanding of how transformers actually work.
+2. Practitioners who need to customize or extend models for real production use cases.
 
 Each chapter includes executable code and detailed explanations, making it both a learning resource and a practical reference. [Start building now](https://llm.modular.com/).
 
@@ -73,15 +73,7 @@ The past few months have marked a turning point in MAX’s evolution — from an
 - Ryan Wayne added [BERT embedding model support](https://github.com/modular/modular/pull/5752) specifically to replace his CUDA-dependent text embeddings infrastructure, demonstrating MAX's appeal for simplifying production ML stacks.
 - Tolga Cangoz is developing an ambitious Z-Image visual generation pipeline that will bring state-of-the-art diffusion-based image generation to MAX
 
-The
-
-Qwerky AI
-
-team is exploring state-space models in MAX through
-
-the Mamba architecture
-
-. State-space models provide an intriguing alternative to traditional Transformer-based architectures, promising potentially faster inference and support for much longer context windows. Qwerky AI has been working on custom Mojo kernels, a new model architecture, and serving pipeline enhancements to support these novel models in MAX.
+The [Qwerky AI ](https://www.qwerky.ai/)team is exploring state-space models in MAX through [the Mamba architecture](https://github.com/modular/modular/issues/5772). State-space models provide an intriguing alternative to traditional Transformer-based architectures, promising potentially faster inference and support for much longer context windows. Qwerky AI has been working on custom Mojo kernels, a new model architecture, and serving pipeline enhancements to support these novel models in MAX.
 
 We’ve already open-sourced the MAX Python API, our entire GPU kernel library (for NVIDIA, AMD, and Apple silicon), all our model architectures, serving pipelines, and more. If you're interested in contributing model architectures, performance optimizations, or expanding MAX's capabilities, check out our [contribution guidelines](https://github.com/modular/modular/blob/main/max/CONTRIBUTING.md) and join the conversation in our [MAX forum](https://forum.modular.com/c/max).
 
@@ -91,10 +83,10 @@ Mojo 26.1 delivers a set of foundational language features that move the languag
 
 This release drives us toward that by incorporating research directions in language design for compile-time safety, improving the experience when you encounter errors, and enhancing the overall ergonomics of Mojo code. Specifically, this release adds:
 
-- **Compile-time reflection: **A new system for [compile-time reflection](https://docs.modular.com/mojo/manual/reflection) on types further enhances Mojo’s already versatile metaprogramming system. This powerful new capability allows, among other things, automatic conformance to traits that are defined in libraries. For example: automatic equatability, JSON serialization, or CLI argument parsing. Members of the Mojo community are already doing exciting things with this using nightly builds.
-- **Explicitly destroyed**** types: **Mojo now supports [explicitly destroyed types](https://docs.modular.com/mojo/manual/lifecycle/death/#implicit-and-explicit-destruction) (aka "Linear Types" in programming language jargon), enabling compile-time guarantees that certain values cannot be forgotten. This is an example of Mojo drawing from leading research languages, exceeding the safety and power of most other widely used languages.
+- **Compile-time reflection:** A new system for [compile-time reflection](https://docs.modular.com/mojo/manual/reflection) on types further enhances Mojo’s already versatile metaprogramming system. This powerful new capability allows, among other things, automatic conformance to traits that are defined in libraries. For example: automatic equatability, JSON serialization, or CLI argument parsing. Members of the Mojo community are already doing exciting things with this using nightly builds.
+- **Explicitly destroyed** **types:** Mojo now supports [explicitly destroyed types](https://docs.modular.com/mojo/manual/lifecycle/death/#implicit-and-explicit-destruction) (aka "Linear Types" in programming language jargon), enabling compile-time guarantees that certain values cannot be forgotten. This is an example of Mojo drawing from leading research languages, exceeding the safety and power of most other widely used languages.
 - **Typed errors:** Functions can now raise types other than Error, enabling error-handling on GPUs and embedded systems without overhead. Mojo also supports “parametric raise-ability”, enabling powerful and concise expression of generic algorithms.
-- **Improved error messages: **We’ve fixed the biggest user-painpoint in Mojo error messages, where it would complain that it couldn’t infer a parameter instead of saying types don’t match. Mojo now also will diff two similar types and tell you which sub-parameter disagree when the types are almost the same!
+- **Improved error messages:** We’ve fixed the biggest user-painpoint in Mojo error messages, where it would complain that it couldn’t infer a parameter instead of saying types don’t match. Mojo now also will diff two similar types and tell you which sub-parameter disagree when the types are almost the same!
 - **Mojo LSP server improvements**: LSP users will see dramatically reduced CPU usage when typing, the compiler has experimental support for applying fix-it suggestions.
 
 As always, there are far more interesting and useful additions to Mojo and its tooling than those listed above, so check out the full [Mojo changelog](https://docs.modular.com/mojo/changelog).
@@ -103,9 +95,7 @@ As always, there are far more interesting and useful additions to Mojo and its t
 
 Get everything you need to build LLMs with MAX and write high-performance GPU kernels with Mojo by installing the `modular` package with pip, uv, pixi, or conda. For more details, see [our quickstart guide](https://docs.modular.com/max/get-started).
 
-shell
-
-```
+```shell
 uv pip install modular
 ```
 
@@ -120,30 +110,3 @@ For a complete breakdown, see the [MAX](https://docs.modular.com/max/changelog) 
 Modular 26.1 is another step toward making high-performance AI development accessible to everyone. Your questions, feedback, and contributions directly shape the platform — join the discussion on our [forum](https://forum.modular.com/) and report [any issues or feature requests](https://github.com/modular/modular/issues).
 
 We can’t wait to see what you build!
-
-Discover what Modular can do for you
-
-Request a demo
-
-## Read more from Modular
-
-View all blogs
-
-Modular 26.5: Mojo 1.0 is here!
-
-August 11, 2026
-
-Modular 26.4: SOTA MoE Serving, Model Bringup via Agent Skills, Mojo 1.0 Beta 2 and More
-
-June 18, 2026
-
-Translating to Mojo via AI Agents
-
-May 13, 2026
-
-Build the future of AI with Modular
-
-
-
-- ![Person with blonde hair using a laptop with an Apple logo.](https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/68cc733ff9050921bab7782c_emoji-dev.png)Sign up todaySignup to our Cloud Platform today to get started easily.[Sign Up](https://docs.modular.com/max/get-started)
-- ![Magnifying glass emoji with black handle and round clear lens.](https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/68cc733fb111718bbd49ca31_emoji-zoom.png)Browse open modelsBrowse our model catalog, or deploy your own custom model[Browse models](https://www.modular.com/models)

@@ -5,34 +5,32 @@ original_title: "LangChain vs CrewAI: Orchestration Compared to OpenRouter-Nativ
 url: https://openrouter.ai/blog/insights/langchain-vs-crewai-orchestration-compared-to-openrouter-native-routing
 date: 2026-10-02
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: a6473a75dfcf
+body_sha: fb4c8907b8d3
 ---
 
-# LangChain 对比 CrewAI：编排层与 OpenRouter 原生路由之争
-
-OpenRouter · 2026-10-02
+![LangChain、CrewAI 与 OpenRouter 原生路由的比较](https://openrouter.ai/blog/images/langchain-vs-crewai-orchestration-compared-to-openrouter-native-routing.png)
 
 一个工作流里往往需要不止一个模型：一个低成本模型处理日常调用，一个更强的模型处理难题。LangChain、CrewAI 这类 agent 框架是实现方式之一。两者都提供编排（orchestration）层，但组织方式不同。LangChain 的运行时 LangGraph 给你显式的状态与控制流；CrewAI 把工作组织成基于角色的 agent 和事件驱动的 flow。
 
 当你在构建一个会规划、保持状态、调用工具或委派工作的 agent 时，两个框架都有用。但如果你只需要为每一步选一个模型、失败时回退，一个完整的编排框架就引入了你用不到的零件。
 
-本文按"各自干什么活"来对比 LangChain 与 LangGraph、CrewAI 以及 OpenRouter 原生路由：给出同一个两步流水线直接对接 OpenRouter 与经由 LangChain 的两种写法，说明我们的 Agent SDK 在两者之间的位置，并演示当你同时需要编排与路由时，如何把 OpenRouter 垫在任一框架之下。
+本文按"各自干什么活"来对比 LangChain 与 LangGraph、CrewAI 以及 OpenRouter 原生路由：给出同一个两步流水线直接对接 OpenRouter 与经由 LangChain 的两种写法，说明我们的 Agent SDK 在两者之间的位置，并演示当你同时需要编排与路由时，如何将 OpenRouter 作为任一框架下的模型访问层。
 
-## Tl;dr
+## 要点
 
 - 多模型编排是三层。工作流编排是规划、状态、记忆与委派；模型路由是为一次调用选模型并在其报错时 fallback；provider 路由是选择由哪个 provider endpoint 来服务你选定的模型。
-- LangGraph 和 CrewAI 做工作流编排，OpenRouter 做模型路由与 provider 路由，二者不能互相替代。
+- LangGraph 和 CrewAI 做工作流编排，OpenRouter 做[模型路由与提供商路由](https://openrouter.ai/blog/insights/model-routing/)，二者不能互相替代。
 - OpenRouter 的 `models` 参数是一个有序 fallback 列表：第一个模型返回错误时我们试下一个。fallback 由错误驱动，不评判答案质量。
 - 我们的 Agent SDK 覆盖的是中间地带：一个带校验、流式和停止条件的有界多轮工具循环，不需要持久化 graph 或角色制 crew。
 - LangChain 有专门的 `ChatOpenRouter` 集成，CrewAI 文档将其 `LLM` 类对接 OpenRouter 作为 provider。你可以保留任一框架的编排，把 OpenRouter 用作底下的模型层。
 
-## 被冠以同一个名字的三层
+## 多模型系统中的三个层次
 
-"多模型编排"这个说法覆盖了三种不同的决策。把它们拆开，框架对比就简短了。
+"多模型编排"这个说法覆盖了三种不同的决策。区分这些职责，才能比较不同框架和网关。
 
 **工作流编排**是规划、状态、记忆与委派：把任务拆成步骤、跨轮次跨运行保持状态、停下来等人工审核、把子任务交给其他 agent。LangGraph 和 CrewAI 为这一层而生。
 
@@ -62,75 +60,20 @@ CrewAI 的模型更接近"任务描述"而非"图定义"：你把更多精力花
 
 ## 对比
 
-维度
-
-LangChain 与 LangGraph
-
-CrewAI
-
-OpenRouter 直接调用
-
-为谁而生
-
-基于图的编排，显式状态、持久化与人工审核
-
-事件驱动 flow 中的角色制 agent 团队
-
-按调用选模型、错误驱动 fallback 与 provider 路由
-
-多模型支持
-
-是，每个节点或 agent 一个模型对象
-
-是，每个 agent、crew 或 manager 一个
-
-LLM
-
-是，每个请求一个
-
-models
-
-列表
-
-规划、记忆与委派
-
-是，在 graph、checkpointer 与 store 中显式实现
-
-是，经由 agents、processes 与 flow 状态
-
-否，仅路由
-
-流式
-
-是
-
-是，crew 级别
-
-是，按请求
-
-人工审核
-
-带 checkpointer 的
-
-interrupt()
-
-你自己写的 flow 逻辑
-
-不提供
-
-你要写的东西
-
-节点、边、状态 schema、持久化配置
-
-agent、task、crew 与 flow 定义
-
-一个请求体
+| 维度 | LangChain 与 LangGraph | CrewAI | 直接调用 OpenRouter |
+| --- | --- | --- | --- |
+| 适用场景 | 基于图的编排，显式状态、持久化和人工审核 | 事件驱动流程中的角色制 Agent 团队 | 每次调用选择模型、错误驱动回退及提供商路由 |
+| 多模型支持 | 支持，每个节点或 Agent 一个模型对象 | 支持，每个 Agent、Crew 或 Manager 一个 `LLM` | 支持，每个请求一个 `models` 列表 |
+| 规划、记忆与委派 | 支持，通过图、checkpointer 和 store 显式实现 | 支持，通过 Agent、流程和 flow 状态实现 | 不支持，仅提供路由 |
+| 流式 | 支持 | 支持，Crew 层使用 `stream=True` | 支持，按请求使用 |
+| 人工审核 | 带 checkpointer 的 `interrupt()` | 自行实现的 flow 逻辑 | 不提供 |
+| 需要编写的内容 | 节点、边、状态 schema 和持久化配置 | Agent、Task、Crew 和 Flow 定义 | 请求体 |
 
 ## OpenRouter 原生路由
 
-这里的"原生"指不用框架。你向 `https://openrouter.ai/api/v1/chat/completions` 发请求，在 [`models`](https://openrouter.ai/docs/guides/routing/model-fallbacks) 参数里按优先级列出模型，剩下的交给我们。第一个模型返回错误时，我们尝试列表中的下一个。默认任何错误都可能触发 fallback，包括上下文长度校验错误、被过滤模型上的审核标记、限流和宕机。如果 fallback 模型也报错，我们就返回那个错误。请求按最终服务的模型计费，响应中的 `model` 字段告诉你它是哪个。
+这里的"原生"指不用框架。你向 `https://openrouter.ai/api/v1/chat/completions` 发请求，在 [`models`](https://openrouter.ai/docs/guides/routing/model-fallbacks) 参数里按优先级列出模型，剩下的交给我们。第一个模型返回错误时，我们尝试列表中的下一个。符合回退条件的错误可以触发 fallback，例如上下文长度校验错误、被过滤模型上的审核标记、限流和宕机。如果 fallback 模型也报错，我们就返回那个错误。请求按最终服务的模型计费，响应中的 `model` 字段告诉你它是哪个。
 
-Fallback 响应的是错误，它不评估第一个模型的答案好不好。如果想让更强的模型审阅更弱模型的输出，那是你代码里的第二步，不是 `models` 列表会替你做的事。
+[模型回退响应的是错误](https://openrouter.ai/blog/insights/reliability-failover/)，而不是评估第一个模型的答案好不好。如果想让更强的模型审阅更弱模型的输出，那是你代码里的第二步，不是 `models` 列表会替你做的事。OpenRouter 的 [Fusion 组合模型](https://openrouter.ai/blog/insights/fusion-explainer/) 是这种模式下的托管选项，由多个模型并行回答，再由裁判比较答案。
 
 来看一个两步流水线：先用一个模型起草，再用另一个模型审查草稿，且每一步在首个模型报错时 fallback。直接对接 OpenRouter 写，就是一个函数加两份 `models` 列表。
 
@@ -166,7 +109,7 @@ print(review)
 
 要把某一步发给不同的模型，就改那个列表。因为我们的 API 兼容 OpenAI，同一个 chat completions 请求形态适用于目录中的所有 chat 模型，换模型就是换一个字符串。提供其他 endpoint 的模型——如 embeddings、video、text to speech 或 speech to text——使用各自的请求形态。
 
-同样的流水线经由 LangChain 时，使用专门的 `ChatOpenRouter` 模型类。为每一步创建一个模型对象，用 LangChain 的 `with_fallbacks` 包装以便调用失败时重试下一个模型对象，再通过 `invoke` 调用结果。
+[经由 LangChain 实现同一流水线](https://openrouter.ai/blog/tutorials/langchain-chatopenrouter-setup/)时，使用专门的 `ChatOpenRouter` 模型类。为每一步创建一个模型对象，用 LangChain 的 `with_fallbacks` 包装以便调用失败时重试下一个模型对象，再通过 `invoke` 调用结果。
 
 ```
 from langchain_openrouter import ChatOpenRouter
@@ -231,7 +174,7 @@ SDK 在这个循环内也支持人工批准和持久化的会话状态。工具�
 
 ## 在 LangChain 或 CrewAI 之下使用 OpenRouter
 
-你不必在框架和网关之间二选一。你可以保留框架的规划、状态与委派，把 OpenRouter 用作其下的模型层。
+不必在[框架和网关](https://openrouter.ai/blog/insights/llm-gateway/)之间二选一。你可以保留框架的规划、状态与委派，把 OpenRouter 用作其下的模型层。
 
 在 LangChain 一侧，我们维护一个专门的[集成](https://openrouter.ai/docs/guides/community/langchain)。Python 的 `langchain-openrouter` 包和 JavaScript 的 `@langchain/openrouter` 包都提供 `ChatOpenRouter` 模型，供你的 agents 和 graphs 指向。LangChain 文档目前把 Python 集成标为 beta。
 
@@ -247,7 +190,7 @@ model = ChatOpenRouter(
 
 一个 `ChatOpenRouter` 对象只发送一个 `model` 值。要在 LangChain 下使用我们的服务端 fallback，通过 `model_kwargs` 传入 `models` 列表——该包会把它展开进请求体。不传的话，fallback 就是框架的职责，如上文 `with_fallbacks` 的例子。
 
-在 CrewAI 一侧，你用我们的 endpoint 配置它的 `LLM` 类。CrewAI 的 [LLM 文档](https://docs.crewai.com/en/concepts/llms)把 OpenRouter 列为一个使用 LiteLLM 的 provider：安装 `crewai[litellm]` extra，在模型 slug 前加 `openrouter/`，传入我们的 base URL 和你的 key。
+在 CrewAI 一侧，你用我们的 endpoint 配置它的 `LLM` 类。CrewAI 的 [LLM 文档](https://docs.crewai.com/en/concepts/llms)将 [OpenRouter 列为使用 LiteLLM 的提供商](https://openrouter.ai/blog/insights/openrouter-vs-litellm/)：安装 `crewai[litellm]` extra，在模型 slug 前加 `openrouter/`，传入我们的 base URL 和你的 key。
 
 ```
 import os
@@ -277,7 +220,7 @@ llm = LLM(
 
 多模型编排是三层。工作流编排是规划、状态、记忆与委派，LangGraph 和 CrewAI 各以不同的取舍为此而生：LangGraph 给你显式的图控制，代价是控制流要你自己写；CrewAI 给你角色制 agents 和 flows，代价是把更多执行路径留给 agent。模型路由与 provider 路由是 OpenRouter 做的事——无论上面有没有框架，我们做它们的方式都一样。
 
-如果你不确定自己的项目落在界线哪一边，先试承诺更小的那个。先用一个 `models` 列表把两步工作流路由到两个模型上，再决定是否需要上面架一个框架。无论哪种方式，在选择模型时，[models 目录](https://openrouter.ai/models)支持按受支持参数（包括 `tools`）过滤。
+如果你不确定自己的项目落在界线哪一边，先尝试结构更简单的方案。先用一个 `models` 列表把两步工作流路由到两个模型上，再决定是否需要上面架一个框架。无论哪种方式，在选择模型时，[models 目录](https://openrouter.ai/models)支持按受支持参数（包括 `tools`）过滤。
 
 ## 常见问题
 
@@ -295,7 +238,7 @@ llm = LLM(
 
 ### 采用 LangChain 或 CrewAI 会把我锁死在某一家模型 provider 上吗？
 
-只要把框架指向 OpenRouter 而不是某一家 provider 的 SDK，就不会。两个框架都接受 OpenRouter 作为模型 provider，更换处理某一步的模型只是改框架配置里的模型字符串，而不是重写 provider 集成。你始终保有 OpenRouter 上所有模型的访问。
+只要把框架指向 OpenRouter 而不是某一家 provider 的 SDK，就不会。两个框架都接受 OpenRouter 作为模型 provider，更换处理某一步的模型只是改框架配置里的模型字符串，而不是重写 provider 集成。你可以访问 OpenRouter 上符合工作流要求并且账户有权限使用的模型。
 
 ### OpenRouter 的模型 fallback 会评判答案质量吗？
 

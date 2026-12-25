@@ -5,23 +5,17 @@ original_title: Announcing the Together AI Startup Accelerator, purpose-built fo
 url: https://www.together.ai/blog/announcing-together-ai-startup-accelerator
 date: 2025-10-15
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 81e92c9bfb52
+body_sha: 441ff5c87a03
 ---
-
-
-Company
-
-Published 10/15/2025
 
 # Announcing the Together AI Startup Accelerator, purpose-built for AI Native Apps
 
 Full suite of support, including free platform credits, engineering time and GTM support for selected AI native startups.
 
-- AuthorsDeveaux Barron, Prem Prakash
-- Links in this article[Apply to the Startup Accelerator](https://www.together.ai/startup-accelerator#apply)
+By Deveaux Barron, Prem Prakash | 2025-10-15
 
 Startups are at the forefront of the transformative AI wave, building AI native apps and delivering novel experiences centered around AI. Together AI, the AI Native Cloud, delivers the full AI engineering experience to build and scale these apps in a reliable and cost effective way. Today, we are excited to launch a program specially designed for startups building AI native apps.
 
@@ -110,5 +104,3 @@ No matter the stage, the Together AI Startup Accelerator provides a launchpad fo
 If you are a startup building an AI native application, we would love to hear from you. Fill [this form](https://www.together.ai/startup-accelerator#apply) and we’ll get back to you.
 
 Excited to see what you will build on [together.a](http://together.ai)i.
-
-## Related articles

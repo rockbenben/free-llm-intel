@@ -5,22 +5,26 @@ original_title: Autoscaling Large AI Models up to 5.1x Faster on Anyscale
 url: https://anyscale.com/blog/autoscale-large-ai-models-faster
 date: 2024-10-01
 lang: zh
-captured: 2026-10-06
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 120608a5e679
+body_sha: 1642aeca3aa0
 ---
 
 # 在 Anyscale 上将大型 AI 模型的自动扩缩容提速至多 5.1 倍
 
-作者：Christopher Chou、Austin Kuo、Richard Liaw、Edward Oakes 和 Chris Sivanich | 2024 年 10 月 1 日
+作者：[Christopher Chou](https://www.anyscale.com/blog?author=christopher-chou)、[Austin Kuo](https://www.anyscale.com/blog?author=austin-kuo)、[Richard Liaw](https://www.anyscale.com/blog?author=richard-liaw)、[Edward Oakes](https://www.anyscale.com/blog?author=edward-oakes) 和 [Chris Sivanich](https://www.anyscale.com/blog?author=chris-sivanich) | 2024 年 10 月 1 日
 
 最先进的 AI 模型体积逐月增大，GPU 依然贵得离谱，而 AI 从业者的时间又十分稀缺。把这几个因素放在一起看，结论很清楚：效率是 AI 应用的关键，无论处于开发阶段还是生产阶段。
 
 不幸的是，AI 从业者的常见经历是花大量时间干等：等实例启动、等容器镜像拉取、等模型加载。下文会讲到，在 Kubernetes 上用典型的 Ray Serve 配置为 [Meta-Llama-3-70B-Instruct](https://huggingface.co/meta-llama/Meta-Llama-3-70B-Instruct) 置备一个推理副本可能需要长达 10-12 分钟。
 
+![典型模型副本启动阶段](https://images.ctfassets.net/xjan103pcp94/6WlGhzswds6kHkukvzunrN/693dffc918c00a24463a5d22e42bfa4c/image3.png)
+
 在 Anyscale，我们对整个技术栈的扩容速度做了优化，使得 **Meta-Llama-3-70B-Instruct 的自动扩缩容（autoscaling）在 Anyscale 平台上最快可比使用 KubeRay 在 Amazon Elastic Kubernetes Service（EKS）上运行同一应用快 5.1 倍**。
+
+![Anyscale 扩缩容对比](https://images.ctfassets.net/xjan103pcp94/3gcDs6utZQ1xhdj1dbJNjj/2936c12384fe258e7ce874cedcc8df79/Figures_for_autoscaling_blog.png)
 
 更快的扩容速度，是使用 Anyscale 平台的 AI 工程师和研究者的力量倍增器：他们在开发中可以快速迭代、避免空等，在生产中可以按照工作负载需求自动扩缩、避免资源闲置。
 
@@ -58,6 +62,8 @@ body_sha: 120608a5e679
 
 在 Anyscale 上，应用以 [Service](https://docs.anyscale.com/platform/services/) 形式运行；在 KubeRay 上，则以 [RayService](https://docs.ray.io/en/latest/serve/production-guide/kubernetes.html) 形式运行。两种情况下都不涉及本地缓存：都需要启动新实例、从镜像仓库拉取容器、从远端云存储加载模型权重。
 
+![新副本端到端扩容实验](https://images.ctfassets.net/xjan103pcp94/5I4jN6MEl53G61bwIfJdv6/c9edfaecb33330df7267162277e47785/Figures_for_autoscaling_blog__1_.png)
+
 Anyscale 能够端到端地在仅 **75 秒内为 Mistral-7B-Instruct-v0.1**、**107 秒内为 Meta-Llama-70B-Instruct** 扩容出一个新副本。相较于在同一工作负载上运行于 Amazon EKS 的 KubeRay，这分别带来了 **4.3 倍**和 **5.1 倍**的提升。
 
 ### 自定义容器格式与客户端
@@ -70,6 +76,8 @@ Anyscale 能够端到端地在仅 **75 秒内为 Mistral-7B-Instruct-v0.1**、**
 - 在 Anyscale 和 EKS 上，实例均运行在 us-west-2 region，源容器镜像托管在同一 region、同一 AWS 账号下的 Amazon Elastic Container Registry 中。
 - Amazon EKS 节点组配置为使用预置 3,000 IOPs 的 GP3 EBS 卷。
 
+![镜像拉取时间对比](https://images.ctfassets.net/xjan103pcp94/4qDYEzGwewbykxRLhC79xi/7015a19fcb6332a9cf822dfe146efd71/Figures_for_autoscaling_blog__2_.png)
+
 在该实验中，对于 6GB 的镜像，Anyscale 拉取容器镜像的速度比 AWS EKS 最快高 **30 倍**；对于 13GB 的镜像最快高 **14 倍**。
 
 ### 优化的直传 GPU 加载
@@ -80,6 +88,8 @@ Anyscale 还提供了一个优化客户端，可将 [safetensors](https://github
 
 - Mistral-7B-Instruct-v0.1，运行在单张 NVIDIA A10G GPU 上（1x AWS g5.8xlarge 实例）。模型权重在 FP16 下约 14 GB。
 - Meta-Llama-70B-Instruct，使用张量并行运行在四张 NVIDIA L40S GPU 上（1x AWS g6e.12xlarge 实例）。模型权重在 FP16 下约 140 GB。
+
+![模型权重加载速度对比](https://images.ctfassets.net/xjan103pcp94/70IudN4630v3ZruuhvTAKh/ed04ec88111cb689341ebc85360f90a0/Figures_for_autoscaling_blog__3_.png)
 
 与典型工作流（用 AWS S3 CLI 下载到本地磁盘——配置项已设为最大化吞吐——再用 [safetensors](https://github.com/huggingface/safetensors) 库从本地磁盘加载到 GPU）相比，Anyscale 将 vLLM 的启动与模型加载时间对 **Mistral-7B-Instruct-v0.1 最快提升 2 倍**，对 **Meta-Llama-70B-Instruct 最快提升 4.8 倍**。
 

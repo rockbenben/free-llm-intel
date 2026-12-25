@@ -5,20 +5,17 @@ original_title: Bringing dots to more people in ChatGPT
 url: https://openai.com/index/bringing-dots-to-more-people-in-chatgpt
 date: 2026-12-02
 lang: en
-captured: 2026-12-03
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 197b8079ba3c
+body_sha: 4b5f8d6a1c86
 ---
-
-
-December 2, 2026
-
-Product
 
 # Bringing dots to more people in ChatGPT
 
 Now with ChatGPT Plus, you get a remarkably capable, proactive assistant.
+
+[Meet your dot](https://chatgpt.com/dots/start)
 
 We’re bringing dots to ChatGPT Plus worldwide and expanding availability across plans to the European Economic Area (EEA), the UK, and Switzerland. Dots are now available globally on Plus, Pro, Business Standard, and Business Premium plans and are enabled by default on ChatGPT Enterprise.
 
@@ -44,11 +41,11 @@ We’re also rolling out an updated mobile experience for all Plus, Pro, and Bus
 
 ## What’s new in dots
 
-Since [introducing dots in September⁠](https://openai.com/index/introducing-dots/), we’ve expanded the family of models that power them and made them faster and more reliable. Your dot is better at following your instructions and remembering how you like to work. Your dot is also better at knowing when to follow through and when to check in. It’s less likely to ask for permission you’ve already given while still checking with you before taking important actions – so it acts on your terms.
+Since [introducing dots in September](https://openai.com/index/introducing-dots/), we’ve expanded the family of models that power them and made them faster and more reliable. Your dot is better at following your instructions and remembering how you like to work. Your dot is also better at knowing when to follow through and when to check in. It’s less likely to ask for permission you’ve already given while still checking with you before taking important actions – so it acts on your terms.
 
 We’ve also added new ways to see what your dot is working on, let it check out for you, and reach it throughout your day.
 
-- **Securely log in and check out. **Signing into websites on your dot’s cloud computer is now much smoother and more reliable. With your approval, your dot can fill in a login saved in your personal 1Password vault or ChatGPT’s Password Manager. It can also complete a purchase and check out for you with ChatGPT Wallet, which we built in partnership with American Express, Chase, Mastercard, and Visa. You review and approve every purchase, and Wallet keeps your actual card details private from both your dot and the business. Wallet is available to ChatGPT Plus and Pro users in the U.S.
+- **Securely log in and check out.** Signing into websites on your dot’s cloud computer is now much smoother and more reliable. With your approval, your dot can fill in a login saved in your personal 1Password vault or ChatGPT’s Password Manager. It can also complete a purchase and check out for you with ChatGPT Wallet, which we built in partnership with American Express, Chase, Mastercard, and Visa. You review and approve every purchase, and Wallet keeps your actual card details private from both your dot and the business. Wallet is available to ChatGPT Plus and Pro users in the U.S.
 - **Reach your dot in more places.** Today, you can reach your dot in ChatGPT or Slack, call it in ChatGPT or through Apple CarPlay, or text it via iMessage or RCS if you’re an eligible Pro user. Soon, your dot will have its own email address. So you’ll be able to forward a quote in an email and get answers about how it compares to other options, or CC it on a scheduling thread to find a time that works for everyone. We’re also working on letting your dot help you in meetings, to take notes, answer your questions privately or proactively flag issues as the meeting happens, and get started on follow-ups while you’re still talking.
 - **See what your dot is working on.** Tap your dot’s profile in the ChatGPT app to see what’s in progress across ChatGPT, Slack, and text, and what your dot is keeping an eye on in the background. You can also review recent results and delete tasks you no longer want it to handle.
 
@@ -62,237 +59,17 @@ Your dot can use context from the apps you choose to connect to spot changes you
 
 Your dot can also draw on information you choose to share through ChatGPT plugins like Health and Finances. It might suggest a better time for a training run when your schedule changes ahead of your first 5K, or flag a subscription that’s quietly gone up in price.
 
-We’re working with partners to help your dot take care of everyday tasks. Ask it to book a reservation with OpenTable, order groceries through Instacart, dinner from DoorDash, or restock essentials or find the perfect gift from Walmart, Best Buy, or Shop*.* At work, your dot can create designs in Figma, pull updates from HubSpot and Atlassian, or upload files to Microsoft Sharepoint or Google Drive. A few of the many apps and websites your dot can use:
-
-![](https://images.ctfassets.net/kftzwdyauwt9/4EYuhpV89dxtdME5g8DEsi/bbcd218f7265bb9099f09d673ec90069/opentable_wordmark-color.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/6dKrNPQD2YkkI69cn4vMVH/0c250316195a08417c3acb770775c295/best-buy-logo.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/4FGKBNKKF18T2szi0iQZ2m/cc31127a05f820658a1ca4991d06cf43/canva_wordmark-color.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/4UVxNaR6qYVsbvc5OnEh53/ff6e4ec0ebb3fd9f1918f04bd7e2a33f/sharepoint.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/5A6dIWaoyOyOqvlPwK23h6/9607835365be5123d9d50a4d124f47bd/mercari.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/11h4qZHFTKNcoRKyTRi7Ht/6c10f9552192b181ac6b51f4acc1448c/jb-hi-fi-logo.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/2dvda3TLGHnWEOsGd8khai/c8f361bf8d53f0c87921018fb92525da/ixigo.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/6IZRHM1uvBK1461snvhiIW/dc5c2512916367609aae784c862c428b/doordash_wordmark-color.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/4TxXvg3AvLGtbso9lbmb4U/0e15baf644b2c7900439a222963b462d/iCloud_Mail_1024x1024.png)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/5sVFk5ldtE2xPX2F5pG6s6/9a11e1fb46dcbd5e8eb792553124b12b/dropbox_wordmark-solid.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/EfG8Ed4CwjLkOO7DQZktJ/e8570624484214c44d0e19807c844405/seek-logo.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/2GY9FXUyNivvzzTrEYhjFy/18251c72f352b24d1659fb07e16cc2a2/bunnings-logo.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/592p5OcVSZTDBcsaDRNsvL/88059a3ba8f0c4ad7fd160584dca6613/gumtree-logo.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/4EYuhpV89dxtdME5g8DEsi/bbcd218f7265bb9099f09d673ec90069/opentable_wordmark-color.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/6dKrNPQD2YkkI69cn4vMVH/0c250316195a08417c3acb770775c295/best-buy-logo.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/4FGKBNKKF18T2szi0iQZ2m/cc31127a05f820658a1ca4991d06cf43/canva_wordmark-color.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/4UVxNaR6qYVsbvc5OnEh53/ff6e4ec0ebb3fd9f1918f04bd7e2a33f/sharepoint.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/5A6dIWaoyOyOqvlPwK23h6/9607835365be5123d9d50a4d124f47bd/mercari.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/11h4qZHFTKNcoRKyTRi7Ht/6c10f9552192b181ac6b51f4acc1448c/jb-hi-fi-logo.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/2dvda3TLGHnWEOsGd8khai/c8f361bf8d53f0c87921018fb92525da/ixigo.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/5aL2SaUVWDnCAz5LGkct7G/3884b6b331b70d80f4b4cbd454b5e026/instacart_wordmark-color.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/5AcwwoIQc2lCaYk4rj65zW/e944b0fe90d6e0649bc25b43bd8725df/logo-primary.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/7fKbF8xGE2HOhJ0fJOXfV9/f88ebe20e503d5d57d4f65653e9248b7/figma-wordmark-monochrome.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/3OKhQv3zkBMbwQSEHP1akF/31c51938ad5f18b9ba672ab14a5f13a2/atlassian_wordmark-color.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/4Fudl2KHW2ll0vPTRIQuW2/f1a4c3de1529acf42f56fac68b736627/olive-young-official.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/5CnsVhn0yqeG1zbslRtfWy/b53683bc3be47ea0f7a31cc8b964a674/carrefour.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/2LTmgWyJUF3thvn5GRPNvn/c8b4902d2ea4c2ce66efb1d26b4c4293/zepto-logo.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/1t7eF0ZNEZZyAq7xz4Fnbo/9f800108c094835f95f82397bcda30af/walmart-logo.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/2QNYJxoXffDFcWMb1GyPjC/b13fad04b46185b717a74110eab3d039/outlook.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/1MAR5Idb6IgDbiLSg3UdCH/b3a842ac46f1de62dcf25b47a344ae91/hubspot_wordmark-color.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/6DX9VrF1ayT0NbPd98OYjD/42ac7127b79e36a27ac05423d4cf3f86/nol-logo.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/1wH9lt1DjR4k4ukUzuEgFV/1c37a66e95879740a7a7f80fee03471e/musinsa.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/5HEF2ukXGaocZnAr3QWdFw/8d748f5ed462ef1cfa54a5ad037b223d/makemytrip.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/5aL2SaUVWDnCAz5LGkct7G/3884b6b331b70d80f4b4cbd454b5e026/instacart_wordmark-color.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/5AcwwoIQc2lCaYk4rj65zW/e944b0fe90d6e0649bc25b43bd8725df/logo-primary.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/7fKbF8xGE2HOhJ0fJOXfV9/f88ebe20e503d5d57d4f65653e9248b7/figma-wordmark-monochrome.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/3OKhQv3zkBMbwQSEHP1akF/31c51938ad5f18b9ba672ab14a5f13a2/atlassian_wordmark-color.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/4Fudl2KHW2ll0vPTRIQuW2/f1a4c3de1529acf42f56fac68b736627/olive-young-official.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/5CnsVhn0yqeG1zbslRtfWy/b53683bc3be47ea0f7a31cc8b964a674/carrefour.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/2LTmgWyJUF3thvn5GRPNvn/c8b4902d2ea4c2ce66efb1d26b4c4293/zepto-logo.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/6IZRHM1uvBK1461snvhiIW/dc5c2512916367609aae784c862c428b/doordash_wordmark-color.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/4TxXvg3AvLGtbso9lbmb4U/0e15baf644b2c7900439a222963b462d/iCloud_Mail_1024x1024.png)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/5sVFk5ldtE2xPX2F5pG6s6/9a11e1fb46dcbd5e8eb792553124b12b/dropbox_wordmark-solid.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/EfG8Ed4CwjLkOO7DQZktJ/e8570624484214c44d0e19807c844405/seek-logo.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/2GY9FXUyNivvzzTrEYhjFy/18251c72f352b24d1659fb07e16cc2a2/bunnings-logo.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/592p5OcVSZTDBcsaDRNsvL/88059a3ba8f0c4ad7fd160584dca6613/gumtree-logo.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/4EYuhpV89dxtdME5g8DEsi/bbcd218f7265bb9099f09d673ec90069/opentable_wordmark-color.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/6dKrNPQD2YkkI69cn4vMVH/0c250316195a08417c3acb770775c295/best-buy-logo.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/4FGKBNKKF18T2szi0iQZ2m/cc31127a05f820658a1ca4991d06cf43/canva_wordmark-color.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/4UVxNaR6qYVsbvc5OnEh53/ff6e4ec0ebb3fd9f1918f04bd7e2a33f/sharepoint.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/5A6dIWaoyOyOqvlPwK23h6/9607835365be5123d9d50a4d124f47bd/mercari.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/11h4qZHFTKNcoRKyTRi7Ht/6c10f9552192b181ac6b51f4acc1448c/jb-hi-fi-logo.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/2dvda3TLGHnWEOsGd8khai/c8f361bf8d53f0c87921018fb92525da/ixigo.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/6IZRHM1uvBK1461snvhiIW/dc5c2512916367609aae784c862c428b/doordash_wordmark-color.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/4TxXvg3AvLGtbso9lbmb4U/0e15baf644b2c7900439a222963b462d/iCloud_Mail_1024x1024.png)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/5sVFk5ldtE2xPX2F5pG6s6/9a11e1fb46dcbd5e8eb792553124b12b/dropbox_wordmark-solid.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/EfG8Ed4CwjLkOO7DQZktJ/e8570624484214c44d0e19807c844405/seek-logo.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/2GY9FXUyNivvzzTrEYhjFy/18251c72f352b24d1659fb07e16cc2a2/bunnings-logo.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/592p5OcVSZTDBcsaDRNsvL/88059a3ba8f0c4ad7fd160584dca6613/gumtree-logo.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/3OKhQv3zkBMbwQSEHP1akF/31c51938ad5f18b9ba672ab14a5f13a2/atlassian_wordmark-color.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/1t7eF0ZNEZZyAq7xz4Fnbo/9f800108c094835f95f82397bcda30af/walmart-logo.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/2QNYJxoXffDFcWMb1GyPjC/b13fad04b46185b717a74110eab3d039/outlook.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/1MAR5Idb6IgDbiLSg3UdCH/b3a842ac46f1de62dcf25b47a344ae91/hubspot_wordmark-color.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/6DX9VrF1ayT0NbPd98OYjD/42ac7127b79e36a27ac05423d4cf3f86/nol-logo.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/1wH9lt1DjR4k4ukUzuEgFV/1c37a66e95879740a7a7f80fee03471e/musinsa.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/5HEF2ukXGaocZnAr3QWdFw/8d748f5ed462ef1cfa54a5ad037b223d/makemytrip.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/5aL2SaUVWDnCAz5LGkct7G/3884b6b331b70d80f4b4cbd454b5e026/instacart_wordmark-color.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/5AcwwoIQc2lCaYk4rj65zW/e944b0fe90d6e0649bc25b43bd8725df/logo-primary.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/7fKbF8xGE2HOhJ0fJOXfV9/f88ebe20e503d5d57d4f65653e9248b7/figma-wordmark-monochrome.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/3OKhQv3zkBMbwQSEHP1akF/31c51938ad5f18b9ba672ab14a5f13a2/atlassian_wordmark-color.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/4Fudl2KHW2ll0vPTRIQuW2/f1a4c3de1529acf42f56fac68b736627/olive-young-official.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/5CnsVhn0yqeG1zbslRtfWy/b53683bc3be47ea0f7a31cc8b964a674/carrefour.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/2LTmgWyJUF3thvn5GRPNvn/c8b4902d2ea4c2ce66efb1d26b4c4293/zepto-logo.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/1t7eF0ZNEZZyAq7xz4Fnbo/9f800108c094835f95f82397bcda30af/walmart-logo.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/2QNYJxoXffDFcWMb1GyPjC/b13fad04b46185b717a74110eab3d039/outlook.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/1MAR5Idb6IgDbiLSg3UdCH/b3a842ac46f1de62dcf25b47a344ae91/hubspot_wordmark-color.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/6DX9VrF1ayT0NbPd98OYjD/42ac7127b79e36a27ac05423d4cf3f86/nol-logo.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/1wH9lt1DjR4k4ukUzuEgFV/1c37a66e95879740a7a7f80fee03471e/musinsa.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/5HEF2ukXGaocZnAr3QWdFw/8d748f5ed462ef1cfa54a5ad037b223d/makemytrip.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/EfG8Ed4CwjLkOO7DQZktJ/e8570624484214c44d0e19807c844405/seek-logo.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/4EYuhpV89dxtdME5g8DEsi/bbcd218f7265bb9099f09d673ec90069/opentable_wordmark-color.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/5AcwwoIQc2lCaYk4rj65zW/e944b0fe90d6e0649bc25b43bd8725df/logo-primary.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/5sVFk5ldtE2xPX2F5pG6s6/9a11e1fb46dcbd5e8eb792553124b12b/dropbox_wordmark-solid.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/6DX9VrF1ayT0NbPd98OYjD/42ac7127b79e36a27ac05423d4cf3f86/nol-logo.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/11h4qZHFTKNcoRKyTRi7Ht/6c10f9552192b181ac6b51f4acc1448c/jb-hi-fi-logo.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/2LTmgWyJUF3thvn5GRPNvn/c8b4902d2ea4c2ce66efb1d26b4c4293/zepto-logo.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/5aL2SaUVWDnCAz5LGkct7G/3884b6b331b70d80f4b4cbd454b5e026/instacart_wordmark-color.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/4TxXvg3AvLGtbso9lbmb4U/0e15baf644b2c7900439a222963b462d/iCloud_Mail_1024x1024.png)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/1MAR5Idb6IgDbiLSg3UdCH/b3a842ac46f1de62dcf25b47a344ae91/hubspot_wordmark-color.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/5A6dIWaoyOyOqvlPwK23h6/9607835365be5123d9d50a4d124f47bd/mercari.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/5CnsVhn0yqeG1zbslRtfWy/b53683bc3be47ea0f7a31cc8b964a674/carrefour.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/3OKhQv3zkBMbwQSEHP1akF/31c51938ad5f18b9ba672ab14a5f13a2/atlassian_wordmark-color.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/6IZRHM1uvBK1461snvhiIW/dc5c2512916367609aae784c862c428b/doordash_wordmark-color.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/2QNYJxoXffDFcWMb1GyPjC/b13fad04b46185b717a74110eab3d039/outlook.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/4UVxNaR6qYVsbvc5OnEh53/ff6e4ec0ebb3fd9f1918f04bd7e2a33f/sharepoint.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/4Fudl2KHW2ll0vPTRIQuW2/f1a4c3de1529acf42f56fac68b736627/olive-young-official.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/592p5OcVSZTDBcsaDRNsvL/88059a3ba8f0c4ad7fd160584dca6613/gumtree-logo.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/EfG8Ed4CwjLkOO7DQZktJ/e8570624484214c44d0e19807c844405/seek-logo.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/1t7eF0ZNEZZyAq7xz4Fnbo/9f800108c094835f95f82397bcda30af/walmart-logo.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/4FGKBNKKF18T2szi0iQZ2m/cc31127a05f820658a1ca4991d06cf43/canva_wordmark-color.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/3OKhQv3zkBMbwQSEHP1akF/31c51938ad5f18b9ba672ab14a5f13a2/atlassian_wordmark-color.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/2GY9FXUyNivvzzTrEYhjFy/18251c72f352b24d1659fb07e16cc2a2/bunnings-logo.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/5HEF2ukXGaocZnAr3QWdFw/8d748f5ed462ef1cfa54a5ad037b223d/makemytrip.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/6DX9VrF1ayT0NbPd98OYjD/42ac7127b79e36a27ac05423d4cf3f86/nol-logo.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/6dKrNPQD2YkkI69cn4vMVH/0c250316195a08417c3acb770775c295/best-buy-logo.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/7fKbF8xGE2HOhJ0fJOXfV9/f88ebe20e503d5d57d4f65653e9248b7/figma-wordmark-monochrome.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/EfG8Ed4CwjLkOO7DQZktJ/e8570624484214c44d0e19807c844405/seek-logo.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/1wH9lt1DjR4k4ukUzuEgFV/1c37a66e95879740a7a7f80fee03471e/musinsa.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/2dvda3TLGHnWEOsGd8khai/c8f361bf8d53f0c87921018fb92525da/ixigo.svg)
-
-![](https://images.ctfassets.net/kftzwdyauwt9/5A6dIWaoyOyOqvlPwK23h6/9607835365be5123d9d50a4d124f47bd/mercari.svg)
+We’re working with partners to help your dot take care of everyday tasks. Ask it to book a reservation with OpenTable, order groceries through Instacart, dinner from DoorDash, or restock essentials or find the perfect gift from Walmart, Best Buy, or Shop. At work, your dot can create designs in Figma, pull updates from HubSpot and Atlassian, or upload files to Microsoft Sharepoint or Google Drive.
 
 You can browse the full list of 10,000+ plugins in ChatGPT in the [Plugin directory](https://chatgpt.com/plugins). We’re also working with more website providers so your dot can use its cloud computer on websites that don’t have a plugin.
 
 ## Your dot, on your terms
 
-For an assistant to be truly helpful, you need to feel comfortable trusting it with the things that matter to you. That’s why we’ve [built privacy, security, and safety into dots⁠](https://openai.com/index/how-we-build-safety-security-and-privacy-into-dots/) from the ground up.
+For an assistant to be truly helpful, you need to feel comfortable trusting it with the things that matter to you. That’s why we’ve [built privacy, security, and safety into dots](https://openai.com/index/how-we-build-safety-security-and-privacy-into-dots/) from the ground up.
 
-As we bring dots to more people, we’ve continued to test and improve the safety protections built into them. We use what we learn from testing to strengthen the safety checks that help dots follow your instructions, such as drafting an email and waiting for your approval to send it. Our dots [system card](https://deploymentsafety.openai.com/expanding-dots-to-chatgpt-plus)shares more about how we test these protections.
+As we bring dots to more people, we’ve continued to test and improve the safety protections built into them. We use what we learn from testing to strengthen the safety checks that help dots follow your instructions, such as drafting an email and waiting for your approval to send it. Our dots [system card ](https://deploymentsafety.openai.com/expanding-dots-to-chatgpt-plus)shares more about how we test these protections.
 
-We’re also introducing a new [dots Privacy Center⁠](https://openai.com/security-and-privacy/dots-privacy/) to make it easier to understand and manage your privacy choices, from what dots can access and do to how your information is used.
+We’re also introducing a new [dots Privacy Center](https://openai.com/security-and-privacy/dots-privacy/) to make it easier to understand and manage your privacy choices, from what dots can access and do to how your information is used.
 
 ![Privacy controls let users uninstall plugins, set instructions, and approve an email before sending.](https://images.ctfassets.net/kftzwdyauwt9/1qMkAuhkaT4lfLZjm73paq/965c6cd6939abb8b113606302db4eed0/privacy.png?w=3840&q=90&fm=webp)
 
@@ -334,12 +111,6 @@ Bryan Ribao, Director of Performance Management, Webistry
 
 Dan Knox, VP, Engineering - Marketplace, G2
 
-- Legora
-- Zendesk
-- Smart Biz IT
-- The Den
-- Webistry
-- G2
 
 ## Getting started with dots
 
@@ -349,30 +120,22 @@ Enterprise teams can try dots at no additional charge through January 13, 2027. 
 
 - [Meet your dot](https://chatgpt.com/dots)
 
-
-
-
 ## Footnotes
 
-- 1ChatGPT Work and Codex threads started by a dot still count toward your existing usage allowances and are billed at your existing rates where applicable.
+1. ChatGPT Work and Codex threads started by a dot still count toward your existing usage allowances and are billed at your existing rates where applicable.
 
-## Keep reading
+## Original videos
 
+[Dot use case: Dream apartment.](https://player.vimeo.com/video/1251786339?h=13d33485d2)
 
-![Gold and blue-white stars trace arcs across a dark sky.](https://cdn.openai.com/mdx-assets/e193aefe-5e58-431c-8cd2-adadac0c1496/a8298611-fe6e-4853-90e1-7ec5b3bbdf5f.6a518def.png)
+[Dot use case: School logistics.](https://player.vimeo.com/video/1251786476?h=b7ef080c98)
 
-Introducing GPT-6.2 Astra and Sol
+[Dot use case: Next deal.](https://player.vimeo.com/video/1251786355?h=0d1d4f4103)
 
-ProductNov 17, 2026
+[Dot use case: Best deal.](https://player.vimeo.com/video/1251786520?h=2f00fb6a1e)
 
-![Introducing ChatGPT for Sales — Cover](https://images.ctfassets.net/kftzwdyauwt9/8sL53Bp1mHxr6ASHIbFeD/50d1c33dde04603c981db37a59b63b26/introducing-chatgpt-for-sales-cover.png?w=3840&q=90&fm=webp)
+[Dot use case: Business moving.](https://player.vimeo.com/video/1251786345?h=0fe94a0678)
 
-Introducing ChatGPT for Sales
+[Dot use case: Internet bill hike.](https://player.vimeo.com/video/1251786346?h=cac7fc2dfa)
 
-ProductNov 17, 2026
-
-![More ways to move care forward with ChatGPT for Healthcare — Cover](https://images.ctfassets.net/kftzwdyauwt9/z04YGXDiiB9gJhtnjWey2/1cef69c9ddda33271ccfdf8a5b4986e5/more-ways-to-move-care-forward-with-chatgpt-for-healthcare-cover.png?w=3840&q=90&fm=webp)
-
-More ways to move care forward with ChatGPT for Healthcare
-
-ProductNov 16, 2026
+[Walkthrough of the updated dot experience in ChatGPT.](https://player.vimeo.com/video/1251844848?h=283ef70927)

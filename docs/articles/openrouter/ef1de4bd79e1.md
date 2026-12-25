@@ -5,18 +5,16 @@ original_title: What Is an Agent Harness? How It Works, Explained
 url: https://openrouter.ai/blog/insights/what-is-an-agent-harness
 date: 2026-12-01
 lang: zh
-captured: 2026-12-03
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 74e402167c55
+body_sha: 7d4b93732d3f
 ---
 
-# 什么是 agent harness？它如何工作
+![什么是 agent harness？它如何工作](https://openrouter.ai/blog/images/what-is-an-agent-harness.png)
 
-![什么是 agent harness？它如何工作](https://openrouter.ai/blog/images/what-is-an-agent-harness.png)![什么是 agent harness？它如何工作](https://openrouter.ai/blog/images/what-is-an-agent-harness-dark.png)
-
-agent harness 是围绕 AI 模型的软件：它负责运行对话循环、执行工具、管理上下文，并落实权限与限制。当你让一个 coding agent 修复 bug 时，harness 会提供模型所需的文件和测试结果，然后执行模型请求的动作。
+Agent harness（智能体运行系统）是围绕 AI 模型构建的软件：它负责运行对话循环、执行工具、管理上下文，并落实权限与限制。当你让一个编程 Agent 修复缺陷 时，harness 会提供模型所需的文件和测试结果，随后执行经校验且获许可的动作。
 
 harness 提供给模型的工具与上下文，会影响 agent 能做什么，以及一次会话要花多少钱。每次调用都发送几十个工具定义的 harness，[可能比只在需要时加载工具的 harness 使用更多的输入 token](https://openrouter.ai/blog/tutorials/reduce-token-usage-ai-agents/)，即使两者使用同一个模型。
 
@@ -66,7 +64,7 @@ AI agent harness 把模型 API 连接到执行环境，例如你的仓库、shel
 
 ### 1. agent 循环
 
-循环构造模型请求、处理回复、执行被允许的工具，并持续下去，直到满足某个停止条件。[Claude Code 这样描述它的循环](https://code.claude.com/docs/en/how-claude-code-works)：收集上下文、采取行动、验证结果。出错或一次尝试未完成之后，这一过程如何继续，由 harness 决定。
+循环构造模型请求、处理回复、执行被允许的工具，并持续下去，直到满足某个停止条件。[Claude Code 这样描述它的循环](https://code.claude.com/docs/en/how-claude-code-works)：收集上下文、采取行动、验证结果。出错或单次尝试未完成之后，这一过程如何继续，由 harness 决定。
 
 ### 2. 工具
 
@@ -74,11 +72,11 @@ AI agent harness 把模型 API 连接到执行环境，例如你的仓库、shel
 
 ### 3. 上下文
 
-harness 决定哪些指令、消息和工具结果会进入下一次模型调用。把此前所有消息和工具结果都发过去，模型就能引用这些细节，但留给新信息的空间更少。裁剪旧结果或概括较早的消息可以腾出空间，不过[模型可能因此丢掉下一步所需的某个细节](https://openrouter.ai/blog/tutorials/context-rot/)。[Claude Code 会压缩长对话](https://code.claude.com/docs/en/how-claude-code-works)；长期有效的项目规则应写进 `CLAUDE.md`，而不是指望早期消息能在概括中幸存。
+harness 决定哪些指令、消息和工具结果会进入下一次模型调用。把此前所有消息和工具结果都发过去，模型就能引用这些细节，但留给新信息的空间更少。裁剪旧结果或概括较早的消息可以腾出空间，不过[模型可能因此丢掉下一步所需的某个细节](https://openrouter.ai/blog/tutorials/context-rot/)。[Claude Code 会压缩长对话](https://code.claude.com/docs/en/how-claude-code-works)；长期有效的项目规则应写进 `CLAUDE.md`，而不要假设压缩摘要能够始终保留早期消息中的规则。
 
 ### 4. 权限
 
-权限检查决定某个动作是否可以继续。sandbox 限制执行进程能访问哪些内容。[Codex 把这些控制分开](https://learn.chatgpt.com/docs/sandboxing)，因此你可以独立配置审批策略与文件系统或网络边界。在 prompt 里告诉模型避开敏感文件，靠的是模型遵循该指令。而配置为拒绝访问这些文件的 sandbox，能阻止运行在其中的工具读取它们。
+权限检查决定某个动作是否可以继续。沙箱限制执行进程能访问哪些内容。[Codex 把这些控制分开](https://learn.chatgpt.com/docs/sandboxing)，因此你可以独立配置审批策略与文件系统或网络边界。在 prompt 里告诉模型避开敏感文件，靠的是模型遵循该指令。而配置为拒绝访问这些文件的沙箱，能阻止运行在其中的工具读取它们。
 
 ### 5. 限制与停止
 
@@ -94,11 +92,11 @@ harness 可以保存一次会话的消息、工具结果以及相关的审批状
 
 ![示例 agent 循环：从构造请求，到权限检查、工具执行、返回结果与停止。](https://openrouter.ai/blog/images/what-is-an-agent-harness-loop.png)
 
-- **构造请求。** 拼装指令、可用工具和保留的对话历史。
-- **调用模型。** 检查其响应与完成状态。正常回答可能就完成了任务；出错或被截断的响应需要另行处理。
-- **校验并授权工具调用。** 检查工具名称、参数与权限。被拒绝的调用不会执行。
-- **执行被允许的动作。** 把结果或可据以行动的报错放回对话。有依赖的动作按顺序执行；相互独立的调用适合并行执行。
-- **检查进度与限制。** 需要时停止，或者带着更新后的上下文准备下一次请求。
+1. **构造请求。** 拼装指令、可用工具和保留的对话历史。
+2. **调用模型。** 检查其响应与完成状态。正常回答可能就完成了任务；出错或被截断的响应需要另行处理。
+3. **校验并授权工具调用。** 检查工具名称、参数与权限。被拒绝的调用不会执行。
+4. **执行被允许的动作。** 把结果或可据以行动的报错放回对话。有依赖的动作按顺序执行；相互独立的调用适合并行执行。
+5. **检查进度与限制。** 需要时停止，或者带着更新后的上下文准备下一次请求。
 
 随着循环推进，每个工具结果都会为模型增加需要考量的信息。为了让后续请求不超出模型的上下文上限，harness 可能缩短过长的输出或概括较早的消息，同时尽量保留未完成任务所需的细节。
 
@@ -143,11 +141,11 @@ harness 控制它发送多少输入、多久调用一次模型，以及如何配
 
 来源：OpenRouter 会话成本快照，取自 2026 年 10 月 19–20 日。要查询 `GET /api/v1/datasets/session-cost`，请把你的 OpenRouter API key 作为 bearer token 发送。我们的[会话成本 API 参考](https://openrouter.ai/docs/api/api-reference/datasets/cost-per-session-by-harness-and-model)展示了该请求，并说明了响应字段。“n/a” 表示快照中没有提供数值。
 
-对 Opus 而言，2–9 轮区间的中位数在 Codex 上比 Hermes 高 2.7 倍。这一差异并不能单独归因于 harness 开销。处于同一轮次区间的会话仍可能包含不同的任务和输入长度。为了考察某个具体机制，我们改变了同一任务下发送的工具。
+对 Opus 而言，2–9 轮区间的中位数在 Codex 上比 Hermes 高 2.7 倍。不同任务和输入长度产生的差异不能单独归因于 harness 开销。处于同一轮次区间的会话仍可能包含不同的任务和输入长度。为了考察某个具体机制，我们改变了同一任务下发送的工具。
 
 ### 工具与缓存的受控测试
 
-我们对六种配置各把双 bug 任务跑了五次，每次运行之间重置项目。30 次运行全都修复了两个 bug。四种配置使用 Haiku，分别配 4 个或 44 个工具，缓存开或关；另外两种使用 GPT-6 Luna，采用自动缓存。多出的 40 个工具是未被使用的合成定义。
+我们对六种配置各把包含两个缺陷的任务跑了五次，每次运行之间重置项目。30 次运行都成功修复了两个缺陷。四种配置使用 Haiku，分别配 4 个或 44 个工具，缓存开或关；另外两种使用 GPT-6 Luna，采用自动缓存。多出的 40 个工具是未被使用的合成定义。
 
 ![按轮次统计的输入 token：四个必需工具，对比四个必需工具加 40 个未使用的定义。](https://openrouter.ai/blog/images/what-is-an-agent-harness-tokens.png)
 
@@ -164,21 +162,21 @@ harness 控制它发送多少输入、多久调用一次模型，以及如何配
 
 来源：我们 2026 年 10 月 22–23 日的测试结果。这些小任务的结果仅作示例，并不是对模型或 harness 的总体排名。
 
-未启用缓存时，Haiku 的 44 工具会话成本约为四工具版本的 3.4 倍。启用缓存后，其中位数降至 $0.00071。Luna 尽管工具目录更大，报告的成本却很接近，因为 44 工具配置中缓存复用相当多。
+本次测试未启用缓存时，Haiku 的 44 工具会话成本约为四工具配置的 3.4 倍。启用缓存后，其中位数降至 $0.00071。Luna 尽管工具目录更大，报告的成本却很接近，因为 44 工具配置中缓存复用相当多。
 
-在另一项预算停止测试中，$0.001 的限制在第二轮后让 44 工具的运行停下，此时已花到 $0.00119，而测试仍未通过。调用后的检查只是发现了超支，而不是阻止它。
+在另一项预算停止测试中，$0.001 的限制在第二轮后让 44 工具的运行停下，此时已花到 $0.00119，而测试仍未通过。在完成请求后才执行预算检查，只能发现超支，不能阻止该次请求造成的超支。
 
 比较会话成本时，要检查每种配置是否完成了任务。要理解收费，可看 harness 发送了多少输入 token，以及 provider 从缓存读取了多少、写入了多少。[Prompt caching](https://openrouter.ai/docs/guides/best-practices/prompt-caching) 取决于模型、provider、前缀和缓存寿命。更大的 prompt 在复用时可能更便宜，但本实验并不能证明未使用的工具能提升效率。
 
 ## 在 OpenRouter 上，哪些 CLI agent harness 占用的 token 最多？
 
-我们 2026 年 9 月 22 日至 10 月 21 日的快照显示，按 CLI agent 的 token 量排名，Hermes Agent、Claude Code 和 Kilo Code 位居前三，分别为 53.1T、39.2T 和 26.0T 个 token。Cline、pi 和 Codex 也进入前十。
+我们 2026 年 9 月 22 日至 10 月 21 日的快照显示，按 CLI agent 的 token 量排名，Hermes Agent、Claude Code 和 Kilo Code 位居前三，分别为 53.1 万亿、39.2 万亿和 26.0 万亿 token。Cline、pi 和 Codex 也进入前十。
 
-token 量描述的是通过 OpenRouter 的使用情况，而非任务质量或整体市场份额。当前视图见 [CLI agent 排名](https://openrouter.ai/apps/category/coding/cli-agent)。使用 Ori Harness，受支持的 coding agent 可以管理你的文件与工具，同时通过 OpenRouter 发送模型请求。
+token 量描述的是通过 OpenRouter 的使用情况，而非任务质量或整体市场份额。当前视图见 [CLI agent 排名](https://openrouter.ai/apps/category/coding/cli-agent)。使用 Ori Harness，受支持的编程 Agent 可以管理你的文件与工具，同时通过 OpenRouter 发送模型请求。
 
 ## OpenRouter 在 harness 中的位置
 
-harness 管理它本地的循环、工具、权限与会话。我们通过一个 API 把 harness 的模型请求路由到各 provider。
+harness 管理本地循环、工具、权限与会话。我们通过一个 API 把 harness 的模型请求路由到各 provider。
 
 ![harness 连接到 OpenRouter，以获得模型访问、provider 路由、缓存、server 工具、guardrails 与 tracing。](https://openrouter.ai/blog/images/what-is-an-agent-harness-openrouter.png)
 
@@ -187,9 +185,9 @@ harness 管理它本地的循环、工具、权限与会话。我们通过一个
 在请求侧，我们提供：
 
 - [模型回退](https://openrouter.ai/docs/guides/routing/model-fallbacks)与 [Auto Exacto](https://openrouter.ai/docs/guides/routing/auto-exacto)，用于模型可用性和 tool calling 的 provider 选择。
-- 带粘性路由的 [Prompt caching](https://openrouter.ai/docs/guides/best-practices/prompt-caching)，以提高复用。provider 变更（包括 Auto Exacto 的重排序）仍可能造成未命中。
+- 带粘性路由的 [Prompt caching](https://openrouter.ai/docs/guides/best-practices/prompt-caching)，以提高复用。提供商变化（包括 Auto Exacto 的重排序）仍可能造成未命中。
 - [Server 工具](https://openrouter.ai/docs/guides/features/server-tools)，包括搜索、subagent 委派与 advisor 调用，受 API 支持与配置限制。
-- [Guardrails](https://openrouter.ai/docs/guides/features/guardrails)，用于分配的花费与访问策略；以及 [Broadcast](https://openrouter.ai/docs/guides/features/broadcast)，用于导出配置好的请求 trace。
+- [Guardrails](https://openrouter.ai/docs/guides/features/guardrails)，用于配置支出及访问控制策略；以及 [Broadcast](https://openrouter.ai/docs/guides/features/broadcast)，用于导出配置好的请求 trace。
 
 我们 10 月的 Chat Completions Tool Search 请求返回了 HTTP 400。当前的 [Tool Search 文档](https://openrouter.ai/docs/guides/features/server-tools/tool-search?utm_source=chatgpt.com)区分了 Responses/Messages 的 server 工具格式与 Chat Completions 的 deferred-tools 协议。启用 Tool Search 之前，先确认你的 harness 是通过 Chat Completions、Responses 还是 Messages 发送请求，然后使用该 API 文档中规定的请求格式。
 

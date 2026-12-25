@@ -5,12 +5,16 @@ original_title: 'Response Healing: Reduce JSON Defects by 80%+'
 url: https://openrouter.ai/blog/announcements/response-healing-reduce-json-defects-by-80percent
 date: 2025-12-18
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 06f5b7d3f612
+body_sha: 562409d6100f
 ---
+
+Alex Atallah · 2025-12-18 · 更新于 2026-06-24
+
+![Response Healing：减少 JSON 语法缺陷](https://openrouter.ai/blog/images/response-healing-reduce-json-defects-by-80percent.png)
 
 我们期望自己的 API 达到 99.999% 的可用性，也绝不会容忍一个 2% 时间会失败的支付处理器。那么，为什么我们能容忍 LLM 在结构化输出请求中动不动就破坏 JSON 语法？
 
@@ -23,7 +27,7 @@ body_sha: 06f5b7d3f612
 
 ## 那笔该让你夜不能寐的数学
 
-大多数开发者会忽略这一点：如果一个 LLM 的 JSON 缺陷率是 2%，Response Healing 把它降到 1%，你不是只做了 1% 的改进，而是把缺陷、bug 和支持工单**砍半**。
+大多数开发者会忽略这一点：如果一个 LLM 的 JSON 缺陷率是 2%，Response Healing 把它降到 1%，绝对下降 1 个百分点，但 JSON 缺陷率相对**减少一半**；其他 bug 或支持工单是否同比减少仍取决于实际情况。
 
 在 OpenRouter 的规模上，我们每天看到这种复利效应作用于数十亿 token。结构化输出可靠性上的一次“小”改进，意味着大幅更少的凌晨三点告警、更少的愤怒用户、更少花在调试“agent 为什么突然不干了”上的时间。
 
@@ -33,7 +37,7 @@ body_sha: 06f5b7d3f612
 
 LLM 生成 JSON 时会犯出人意料的创造性错误。常见问题包括最后一个元素后的尾逗号、字符串里未转义的控制字符、缺失的右括号，以及各种让解析器崩溃的语法错误。
 
-> Here’s the data you requested: {…}
+> 以下是你请求的数据：{…}
 
 这种东西**永远**不该把你打倒。
 
@@ -47,7 +51,7 @@ LLM 生成 JSON 时会犯出人意料的创造性错误。常见问题包括最�
 
 以下是最高流量模型的结果：
 
-| Model | Requests | Success Before | Success After | Defects Resolved |
+| 模型 | 请求数 | 修复前成功率 | 修复后成功率 | 缺陷修复比例 |
 | --- | --- | --- | --- | --- |
 | Gemini 2.0 Flash | 1.62M | 99.61% | 99.92% | 80.0% |
 | Gemini 2.5 Flash | 772k | 98.97% | 99.65% | 66.3% |
@@ -90,9 +94,9 @@ Response Healing 是选择性开启的。你可以在设置中新的 **Plugins**
 
 ### 成本
 
-该插件免费使用。延迟方面，我们对全部生产数据做了新增 CPU 时间的分析：
+在原公告发布时，该插件免费使用。延迟方面，我们对全部生产数据做了新增 CPU 时间的分析：
 
-| Category | Mean Time | Ops/Second |
+| 类别 | 平均耗时 | 每秒操作数 |
 | --- | --- | --- |
 | Schema-less Repair | 0.018ms | 54,700 |
 | Unified API | 0.019ms | 51,500 |
@@ -106,7 +110,7 @@ Response Healing 是选择性开启的。你可以在设置中新的 **Plugins**
 
 明确范围：Response Healing 修的是 **JSON 语法错误**，不是 schema 符合性。如果模型返回的是合法 JSON 但不匹配你期望的 schema（字段名错误、缺失必填属性、类型错误），修复层不会拦下。
 
-另外，目前它只对非流式请求生效。如果你也需要修复流式请求，带着你的用例联系我们。
+原公告还说明当时仅支持非流式请求。如果你也需要修复流式请求，带着你的用例联系我们。
 
 即便如此，你仍会看到整体错误率的实质性下降。语法错误是最常见的失效模式之一，消灭它们能让你的错误处理专注于真正需要应用逻辑解决的语义问题。
 
@@ -116,6 +120,6 @@ XML 呢？该插件也能修复 XML 输出——需要可以联系我们开通�
 
 ## 放心交付
 
-我们构建 OpenRouter，是想让它成为你不必操心的基础设施层。Response Healing 是朝这个目标迈进的又一步：每次都能用的结构化输出。
+我们构建 OpenRouter，是想让它成为你不必操心的基础设施层。Response Healing 是朝这个目标迈进的又一步：提高结构化输出的可靠性，并非保证每次输出都符合预期。
 
 今天在 [openrouter.ai/settings/plugins](https://openrouter.ai/settings/plugins) 启用它，并告诉我们你在构建什么。

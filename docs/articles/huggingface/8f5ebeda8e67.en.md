@@ -5,35 +5,13 @@ original_title: Mixture of Experts Explained
 url: https://huggingface.co/blog/moe
 date: 2023-12-11
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: c1921a840a1c
+body_sha: ca874dfdfd0f
 ---
 
-# Mixture of Experts Explained
-
-					December 11, 2023
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-This article is also available in Chinese [简体中文](https://huggingface.co/blog/zh/moe).
-
-> There is a second iteration (Feb 2026) of the blog post where we cover how the transformers library has built around MoEs to make them "first class citizens" of the library and the Hub. Here is the link to the post: Mixture of Experts (MoEs) in Transformers
+> There is a second iteration (Feb 2026) of the blog post where we cover how the `transformers` library has built around MoEs to make them "first class citizens" of the library and the Hub. Here is the link to the post: [Mixture of Experts (MoEs) in Transformers](https://huggingface.co/blog/moe-transformers)
 
 With the release of Mixtral 8x7B ([announcement](https://mistral.ai/news/mixtral-of-experts/), [model card](https://huggingface.co/mistralai/Mixtral-8x7B-v0.1)), a class of transformer has become the hottest topic in the open AI community: Mixture of Experts, or MoEs for short. In this blog post, we take a look at the building blocks of MoEs, how they’re trained, and the tradeoffs to consider when serving them for inference.
 
@@ -52,7 +30,11 @@ Let’s dive in!
 - [How does scaling the number of experts impact pretraining?](https://huggingface.co/blog/moe#how-does-scaling-the-number-of-experts-impact-pretraining)
 - [Fine-tuning MoEs](https://huggingface.co/blog/moe#fine-tuning-moes)
 - [When to use sparse MoEs vs dense models?](https://huggingface.co/blog/moe#when-to-use-sparse-moes-vs-dense-models)
-- [Making MoEs go brrr](https://huggingface.co/blog/moe#making-moes-go-brrr) [Expert Parallelism](https://huggingface.co/blog/moe#parallelism) [Capacity Factor and Communication costs](https://huggingface.co/blog/moe#capacity-factor-and-communication-costs) [Serving Techniques](https://huggingface.co/blog/moe#serving-techniques) [Efficient Training](https://huggingface.co/blog/moe#more-on-efficient-training)
+- [Making MoEs go brrr](https://huggingface.co/blog/moe#making-moes-go-brrr)
+    - [Expert Parallelism](https://huggingface.co/blog/moe#parallelism)
+    - [Capacity Factor and Communication costs](https://huggingface.co/blog/moe#capacity-factor-and-communication-costs)
+    - [Serving Techniques](https://huggingface.co/blog/moe#serving-techniques)
+    - [Efficient Training](https://huggingface.co/blog/moe#more-on-efficient-training)
 - [Open Source MoEs](https://huggingface.co/blog/moe#open-source-moes)
 - [Exciting directions of work](https://huggingface.co/blog/moe#exciting-directions-of-work)
 - [Some resources](https://huggingface.co/blog/moe#some-resources)
@@ -79,6 +61,8 @@ So, what exactly is a MoE? In the context of transformer models, a MoE consists 
 - **Sparse MoE layers** are used instead of dense feed-forward network (FFN) layers. MoE layers have a certain number of “experts” (e.g. 8), where each expert is a neural network. In practice, the experts are FFNs, but they can also be more complex networks or even a MoE itself, leading to hierarchical MoEs!
 - A **gate network or router**, that determines which tokens are sent to which expert. For example, in the image below, the token “More” is sent to the second expert, and the token "Parameters” is sent to the first network. As we’ll explore later, we can send a token to more than one expert. How to route a token to an expert is one of the big decisions when working with MoEs - the router is composed of learned parameters and is pretrained at the same time as the rest of the network.
 
+![Switch Layer](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/moe/00_switch_transformer.png)
+
 MoE layer from the [Switch Transformers paper](https://arxiv.org/abs/2101.03961)
 
 So, to recap, in MoEs we replace every FFN layer of the transformer model with an MoE layer, which is composed of a gate network and a certain number of experts.
@@ -101,6 +85,8 @@ Between 2010-2015, two different research areas contributed to later MoE advance
 
 These works led to exploring a mixture of experts in the context of NLP. Concretely, [Shazeer et al.](https://arxiv.org/abs/1701.06538) (2017, with “et al.” including Geoffrey Hinton and Jeff Dean, [Google’s Chuck Norris](https://www.informatika.bg/jeffdean)) scaled this idea to a 137B LSTM (the de-facto NLP architecture back then, created by Schmidhuber) by introducing sparsity, allowing to keep very fast inference even at high scale. This work focused on translation but faced many challenges, such as high communication costs and training instabilities.
 
+![MoE layer in LSTM](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/moe/01_moe_layer.png)
+
 MoE layer from the Outrageously Large Neural Network paper
 
 MoEs have allowed training multi-trillion parameter models, such as the open-sourced 1.6T parameters Switch Transformers, among others. MoEs have also been explored in Computer Vision, but this blog post will focus on the NLP domain.
@@ -115,25 +101,28 @@ This setup introduces some challenges. For example, although large batch sizes a
 
 How can we solve this? A learned gating network (G) decides which experts (E) to send a part of the input:
 
-y=∑i=1nG(x)iEi(x) y = \sum_{i=1}^{n} G(x)_i E_i(x) y=i=1∑n​G(x)i​Ei​(x)
+$y = \sum_{i=1}^{n} G(x)_i E_i(x)$
 
 In this setup, all experts are run for all inputs - it’s a weighted multiplication. But, what happens if G is 0? If that’s the case, there’s no need to compute the respective expert operations and hence we save compute. What’s a typical gating function? In the most traditional setup, we just use a simple network with a softmax function. The network will learn which expert to send the input.
 
-Gσ(x)=Softmax(x⋅Wg) G_\sigma(x) = \text{Softmax}(x \cdot W_g) Gσ​(x)=Softmax(x⋅Wg​)
+$G_\sigma(x) = \text{Softmax}(x \cdot W_g)$
 
 Shazeer’s work also explored other gating mechanisms, such as Noisy Top-k Gating. This gating approach introduces some (tunable) noise and then keeps the top k values. That is:
 
-- We add some noise
+1. We add some noise
 
-H(x)i=(x⋅Wg)i+StandardNormal()⋅Softplus((x⋅Wnoise)i) H(x)_i = (x \cdot W_{\text{g}})_i + \text{StandardNormal()} \cdot \text{Softplus}((x \cdot W_{\text{noise}})_i) H(x)i​=(x⋅Wg​)i​+StandardNormal()⋅Softplus((x⋅Wnoise​)i​)
+$H(x)_i = (x \cdot W_{\text{g}})_i + \text{StandardNormal()} \cdot \text{Softplus}((x \cdot W_{\text{noise}})_i)$
 
-- We only pick the top k
+2. We only pick the top k
 
-KeepTopK(v,k)i={viif vi is in the top k elements of v,−∞otherwise. \text{KeepTopK}(v, k)_i = \begin{cases} v_i & \text{if } v_i \text{ is in the top } k \text{ elements of } v, \\ -\infty & \text{otherwise.} \end{cases} KeepTopK(v,k)i​={vi​−∞​if vi​ is in the top k elements of v,otherwise.​
+$$\text{KeepTopK}(v, k)_i = \begin{cases}
+v_i & \text{if } v_i \text{ is in the top } k \text{ elements of } v, \\
+-\infty & \text{otherwise.}
+\end{cases}$$
 
-- We apply the softmax.
+3. We apply the softmax.
 
-G(x)=Softmax(KeepTopK(H(x),k)) G(x) = \text{Softmax}(\text{KeepTopK}(H(x), k)) G(x)=Softmax(KeepTopK(H(x),k))
+$G(x) = \text{Softmax}(\text{KeepTopK}(H(x), k))$
 
 This sparsity introduces some interesting properties. By using a low enough k (e.g. one or two), we can train and run inference much faster than if many experts were activated. Why not just select the top expert? The initial conjecture was that routing to more than one expert was needed to have the gate learn how to route to different experts, so at least two experts had to be picked. The [Switch Transformers](https://huggingface.co/blog/moe#switch-transformers) section revisits this decision.
 
@@ -148,6 +137,8 @@ As discussed before, if all our tokens are sent to just a few popular experts, t
 Transformers are a very clear case that scaling up the number of parameters improves the performance, so it’s not surprising that Google explored this with [GShard](https://arxiv.org/abs/2006.16668), which explores scaling up transformers beyond 600 billion parameters.
 
 GShard replaces every other FFN layer with an MoE layer using top-2 gating in both the encoder and the decoder. The next image shows how this looks like for the encoder part. This setup is quite beneficial for large-scale computing: when we scale to multiple devices, the MoE layer is shared across devices while all the other layers are replicated. This is further discussed in the [“Making MoEs go brrr”](https://huggingface.co/blog/moe#making-moes-go-brrr) section.
+
+![MoE Transformer Encoder](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/moe/02_moe_block.png)
 
 MoE Transformer Encoder from the GShard Paper
 
@@ -164,6 +155,8 @@ The GShard paper has contributions by expressing parallel computation patterns t
 
 Although MoEs showed a lot of promise, they struggle with training and fine-tuning instabilities. [Switch Transformers](https://arxiv.org/abs/2101.03961) is a very exciting work that deep dives into these topics. The authors even released a [1.6 trillion parameters MoE on Hugging Face](https://huggingface.co/google/switch-c-2048) with 2048 experts, which you can run with transformers. Switch Transformers achieved a 4x pre-train speed-up over T5-XXL.
 
+![Switch Transformer Layer](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/moe/03_switch_layer.png)
+
 Switch Transformer Layer of the Switch Transformer paper
 
 Just as in GShard, the authors replaced the FFN layers with a MoE layer. The Switch Transformers paper proposes a Switch Transformer layer that receives two inputs (two different tokens) and has four experts.
@@ -177,13 +170,15 @@ Contrary to the initial idea of using at least two experts, Switch Transformers 
 
 Switch Transformers also explores the concept of expert capacity.
 
-Expert Capacity=(tokens per batchnumber of experts)×capacity factor \text{Expert Capacity} = \left(\frac{\text{tokens per batch}}{\text{number of experts}}\right) \times \text{capacity factor} Expert Capacity=(number of expertstokens per batch​)×capacity factor
+$\text{Expert Capacity} = \left(\frac{\text{tokens per batch}}{\text{number of experts}}\right) \times \text{capacity factor}$
 
 The capacity suggested above evenly divides the number of tokens in the batch across the number of experts. If we use a capacity factor greater than 1, we provide a buffer for when tokens are not perfectly balanced. Increasing the capacity will lead to more expensive inter-device communication, so it’s a trade-off to keep in mind. In particular, Switch Transformers perform well at low capacity factors (1-1.25)
 
 Switch Transformer authors also revisit and simplify the load balancing loss mentioned in the sections. For each Switch layer, the auxiliary loss is added to the total model loss during training. This loss encourages uniform routing and can be weighted using a hyperparameter.
 
 The authors also experiment with selective precision, such as training the experts with `bfloat16` while using full precision for the rest of the computations. Lower precision reduces communication costs between processors, computation costs, and memory for storing tensors. The initial experiments, in which both the experts and the gate networks were trained in `bfloat16`, yielded more unstable training. This was, in particular, due to the router computation: as the router has an exponentiation function, having higher precision is important. To mitigate the instabilities, full precision was used for the routing as well.
+
+![Table shows that selective precision does not degrade quality.](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/moe/04_switch_table.png)
 
 Using selective precision does not degrade quality and enables faster models
 
@@ -201,6 +196,8 @@ Router z-loss, introduced in [ST-MoE](https://arxiv.org/abs/2202.08906), signifi
 
 The ST-MoE authors observed that encoder experts specialize in a group of tokens or shallow concepts. For example, we might end with a punctuation expert, a proper noun expert, etc. On the other hand, the decoder experts have less specialization. The authors also trained in a multilingual setup. Although one could imagine each expert specializing in a language, the opposite happens: due to token routing and load balancing, there is no single expert specialized in any given language.
 
+![Experts specialize in some token groups](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/moe/05_experts_learning.png)
+
 Table from the ST-MoE paper showing which token groups were sent to which expert.
 
 ## How does scaling the number of experts impact pretraining?
@@ -217,13 +214,19 @@ One question is whether to use the auxiliary loss for fine-tuning. The ST-MoE au
 
 Switch Transformers observed that at a fixed pretrain perplexity, the sparse model does worse than the dense counterpart in downstream tasks, especially on reasoning-heavy tasks such as SuperGLUE. On the other hand, for knowledge-heavy tasks such as TriviaQA, the sparse model performs disproportionately well. The authors also observed that a fewer number of experts helped at fine-tuning. Another observation that confirmed the generalization issue is that the model did worse in smaller tasks but did well in larger tasks.
 
+![Fine-tuning learning curves](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/moe/06_superglue_curves.png)
+
 In the small task (left), we can see clear overfitting as the sparse model does much worse in the validation set. In the larger task (right), the MoE performs well. This image is from the ST-MoE paper.
 
 One could experiment with freezing all non-expert weights. That is, we'll only update the MoE layers. This leads to a huge performance drop. We could try the opposite: freezing only the parameters in MoE layers, which worked almost as well as updating all parameters. This can help speed up and reduce memory for fine-tuning. This can be somewhat counter-intuitive as 80% of the parameters are in the MoE layers (in the ST-MoE project). Their hypothesis for that architecture is that, as expert layers only occur every 1/4 layers, and each token sees at most two experts per layer, updating the MoE parameters affects much fewer layers than updating other parameters.
 
+![Only updating the non MoE layers works well in fine-tuning](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/moe/07_superglue_bars.png)
+
 By only freezing the MoE layers, we can speed up the training while preserving the quality. This image is from the ST-MoE paper.
 
 One last part to consider when fine-tuning sparse MoEs is that they have different fine-tuning hyperparameter setups - e.g., sparse models tend to benefit more from smaller batch sizes and higher learning rates.
+
+![Table comparing fine-tuning batch size and learning rate between dense and sparse models.](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/moe/08_superglue_dense_vs_sparse.png)
 
 Sparse models fine-tuned quality improves with higher learning rates and smaller batch sizes. This image is from the ST-MoE paper.
 
@@ -234,6 +237,8 @@ At this point, you might be a bit sad that people have struggled to fine-tune Mo
 - Multi-task instruction-tuning followed by single-task fine-tuning
 
 When the authors fine-tuned the MoE and the T5 equivalent, the T5 equivalent was better. When the authors fine-tuned the Flan T5 (T5 instruct equivalent) MoE, the MoE performed significantly better. Not only this, the improvement of the Flan-MoE over the MoE was larger than Flan T5 over T5, indicating that MoEs might benefit much more from instruction tuning than dense models. MoEs benefit more from a higher number of tasks. Unlike the previous discussion suggesting to turn off the auxiliary loss function, the loss actually prevents overfitting.
+
+![MoEs benefit even more from instruct tuning than dense models](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/moe/09_fine_tune_evals.png)
 
 Sparse models benefit more from instruct-tuning compared to dense models. This image is from the MoEs Meets Instruction Tuning paper
 
@@ -258,6 +263,8 @@ Let’s do a brief review of parallelism:
 
 With expert parallelism, experts are placed on different workers, and each worker takes a different batch of training samples. For non-MoE layers, expert parallelism behaves the same as data parallelism. For MoE layers, tokens in the sequence are sent to workers where the desired experts reside.
 
+![Image illustrating model, expert, and data prallelism](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/moe/10_parallelism.png)
+
 Illustration from the Switch Transformers paper showing how data and models are split over cores with different parallelism techniques.
 
 ### Capacity Factor and communication costs
@@ -266,7 +273,7 @@ Increasing the capacity factor (CF) increases the quality but increases communic
 
 ### Serving techniques
 
-> You can deploy mistralai/Mixtral-8x7B-Instruct-v0.1 to Inference Endpoints.
+> You can deploy [mistralai/Mixtral-8x7B-Instruct-v0.1](https://ui.endpoints.huggingface.co/new?repository=mistralai%2FMixtral-8x7B-Instruct-v0.1&vendor=aws&region=us-east-1&accelerator=gpu&instance_size=2xlarge&task=text-generation&no_suggested_compute=true&tgi=true&tgi_max_batch_total_tokens=1024000&tgi_max_total_tokens=32000) to Inference Endpoints.
 
 A big downside of MoEs is the large number of parameters. For local use cases, one might want to use a smaller model. Let's quickly discuss a few techniques that can help with serving:
 
@@ -279,6 +286,8 @@ A big downside of MoEs is the large number of parameters. For local use cases, o
 FasterMoE (March 2022) analyzes the performance of MoEs in highly efficient distributed systems and analyzes the theoretical limit of different parallelism strategies, as well as techniques to skew expert popularity, fine-grained schedules of communication that reduce latency, and an adjusted topology-aware gate that picks experts based on the lowest latency, leading to a 17x speedup.
 
 Megablocks (Nov 2022) explores efficient sparse pretraining by providing new GPU kernels that can handle the dynamism present in MoEs. Their proposal never drops tokens and maps efficiently to modern hardware, leading to significant speedups. What’s the trick? Traditional MoEs use batched matrix multiplication, which assumes all experts have the same shape and the same number of tokens. In contrast, Megablocks expresses MoE layers as block-sparse operations that can accommodate imbalanced assignment.
+
+![Matrix multiplication optimized for block-sparse operations.](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/moe/11_expert_matmuls.png)
 
 Block-sparse matrix multiplication for differently sized experts and number of tokens (from [MegaBlocks](https://arxiv.org/abs/2211.15841)).
 
@@ -344,59 +353,3 @@ So, TL;DR, some interesting areas to explore:
 ```
 Sanseviero, et al., "Mixture of Experts Explained", Hugging Face Blog, 2023.
 ```
-
-### Community
-
-yangxia20000
-
-Feb 20, 2025
-
-Hi, the figures are missing
-
-burtenshaw
-
-Apr 9, 2025
-
-A modern classic of blog posts. I'm waiting for the penguin edition.
-
-konsang
-
-Jul 16, 2025
-
-Is there an updated version of this blogpost? On the state of MoEs?
-
-arun-AiBharat
-
-Jul 21, 2025
-
-Here is an illustration that helps you understand the routing process visually. [Source ](https://arxiv.org/pdf/2209.01667)
-[![12_moe_visualization.jpg](https://cdn-uploads.huggingface.co/production/uploads/64ad7b82ca0e2e433bfe32ce/Lltyk07_DsgCm0CuWdjyg.jpeg)](https://cdn-uploads.huggingface.co/production/uploads/64ad7b82ca0e2e433bfe32ce/Lltyk07_DsgCm0CuWdjyg.jpeg)
-
-Rangeeshv
-
-Sep 19, 2025
-
-> Given a fixed computing budget, training a larger model for fewer steps is better than training a smaller model for more steps.
-
-Isn't this disproved by the Chinchilla paper? For training compute-optimal models, instead of undertraining large models, it's better to train smaller models with more tokens? (Or perhaps I'm getting something wrong here?)
-
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/68d7777ec6e9f4afa7997797/-uYiwDuo3jQoFd-jGAJXt.jpeg)](https://huggingface.co/tm23hgf)
-
-
-tm23hgf
-
-Nov 28, 2025
-
-Chinchilla paper actually shows that for a fixed compute budget, it is better to train a smaller model on more data rather than training a larger model for fewer steps.
-
-
-
-
-
-
-
-
-
-## Models mentioned in this article 4
-
-## Collections mentioned in this article 1

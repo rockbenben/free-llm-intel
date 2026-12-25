@@ -5,22 +5,22 @@ original_title: Benchmarking DeepSeek V4.1 Flash & Kimi K3: Live Speed & Open Ha
 url: https://inference.net/blog/benchmarking-deepseek-v4-1-flash-kimi-k3-serverless-inference
 date: 2026-12-04
 lang: zh
-captured: 2026-12-06
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 7032e181bdef
+body_sha: 60a651eefc32
 ---
 
-# DeepSeek V4.1 Flash 与 Kimi K3 实测：实时速度与开放 harness
+Inference.net 团队
 
 大多数 LLM 提供商关于速度的说法，都来自一篇博客文章上线前十分钟、对着一台空闲 GPU 跑的单用户 curl 循环。当真实的 coding agent 以并发 50 发出 40,000 token 的多轮 prompt 时究竟会发生什么，这些数字几乎说明不了什么。
 
-在 Inference.net，我们持续公开发布实时的生产速度与延迟数据，地址是 [inference.net/benchmarks/](https://inference.net/benchmarks/)（同时以机器可读的 Markdown 形式发布于 `https://inference.net/benchmarks.md`），数据来自对真实 API 流量的滚动 15 分钟 ClickHouse 遥测。今天，我们为这份实时遥测配上一个零依赖、MIT 许可的 Python 基准测试 harness，位于 [`/benchmarks/inference-bench.py`](https://inference.net/benchmarks/inference-bench.py)，这样任何工程师——或独立评估者——都能在 60 秒内针对 `https://api.inference.net/v1` 或任何其他 OpenAI 兼容 endpoint 复现 TTFT、token 间输出吞吐、尾延迟以及 HTTP 429/5xx 行为。
+Inference.net 在 [inference.net/benchmarks/](https://inference.net/benchmarks/) 发布真实 API 流量过去 15 分钟的实时速度与延迟（机器可读 Markdown 位于 `https://inference.net/benchmarks.md`）。使用零依赖、MIT 许可的 [Python 基准测试工具](https://inference.net/benchmarks/inference-bench.py)，可测量 `https://api.inference.net/v1` 或其他 OpenAI 兼容端点的首 token 延迟（TTFT）、输出吞吐、尾部延迟及 HTTP 429/5xx 错误率。
 
 ## 实时生产遥测快照
 
-下表是 [inference.net/benchmarks/](https://inference.net/benchmarks/)（`https://inference.net/benchmarks.md`）在 **2026 年 12 月 4 日 21:44 UTC** 捕获的逐字快照。每一项速度与 TTFT 数字，都是 `api.inference.net` 在标准 [Zero Data Retention](https://inference.net/zero-data-retention/) 服务下，对实时生产流量统计的滚动 15 分钟中位数（p50）。
+下表记录了 [inference.net/benchmarks/](https://inference.net/benchmarks/)（`https://inference.net/benchmarks.md`）在 **2026 年 12 月 4 日 21:44 UTC** 展示的速度与价格。速度和 TTFT 是 `api.inference.net` 实时生产流量 15 分钟的中位数（p50）。价格为历史快照，现行费率请查链接中的模型页面。
 
 由于生产环境的中位数会随一天中真实的请求构成、prompt 长度与并发情况而波动，若要查看当前 15 分钟窗口，请以[实时排行榜](https://inference.net/benchmarks/)为准。
 
@@ -30,17 +30,17 @@ body_sha: 7032e181bdef
 | [DeepSeek V4.1 Flash 1017](https://inference.net/models/deepseek-v4-1-flash-1017/) | `deepseek-v4.1-flash-1017` | **166 tok/s** | **159 ms** | $0.08 | $0.635 | $0.219 | 1M |
 | [DeepSeek V4.1 Flash](https://inference.net/models/deepseek-v4-1-flash/) | `deepseek-v4.1-flash` | **149 tok/s** | **138 ms** | $0.103 | $0.60 | $0.227 | 1M |
 | [Kimi K3](https://inference.net/models/kimi-k3/) | `moonshotai/kimi-k3` | **149 tok/s** | **467 ms** | $0.245 | $15.00 | $3.93 | 1M |
-| [DeepSeek V4.1 Flash 1017 Cyber](https://inference.net/models/deepseek-v4-1-flash-1017-cyber/)² | `deepseek-v4.1-flash-1017-cyber` | —¹ | —¹ | $0.30 | $1.00 | $0.475 | 1M |
-| [GLM-5.3-Flash](https://inference.net/models/glm-5-3-flash/) | `glm-5.3-flash` | —¹ | —¹ | $0.10 | $0.35 | $0.162 | 1M |
-| [MiniMax M3.1 Flash](https://inference.net/models/minimax-m3-1-flash/) | `minimax-m3.1-flash` | —¹ | —¹ | $0.10 | $0.50 | $0.200 | 1M |
-| [GLM-5.3](https://inference.net/models/glm-5-3/) | `glm-5.3` | —¹ | —¹ | $0.084 | $3.00 | $0.813 | 1M |
-| [Kimi K3.1 Pro](https://inference.net/models/kimi-k3-1-pro/) | `moonshotai/kimi-k3.1-pro` | —¹ | —¹ | $1.80 | $9.00 | $3.60 | 1M |
+| [DeepSeek V4.1 Flash 1017 Cyber](https://inference.net/models/deepseek-v4-1-flash-1017-cyber/)² | `deepseek-v4.1-flash-1017-cyber` | 暂无¹ | 暂无¹ | $0.30 | $1.00 | $0.475 | 1M |
+| [GLM-5.3-Flash](https://inference.net/models/glm-5-3-flash/) | `glm-5.3-flash` | 暂无¹ | 暂无¹ | $0.10 | $0.35 | $0.162 | 1M |
+| [MiniMax M3.1 Flash](https://inference.net/models/minimax-m3-1-flash/) | `minimax-m3.1-flash` | 暂无¹ | 暂无¹ | $0.10 | $0.50 | $0.200 | 1M |
+| [GLM-5.3](https://inference.net/models/glm-5-3/) | `glm-5.3` | 暂无¹ | 暂无¹ | $0.084 | $3.00 | $0.813 | 1M |
+| [Kimi K3.1 Pro](https://inference.net/models/kimi-k3-1-pro/) | `moonshotai/kimi-k3.1-pro` | 暂无¹ | 暂无¹ | $1.80 | $9.00 | $3.60 | 1M |
 
-¹ *在给定的 15 分钟 ClickHouse 窗口内，低于最小已完成请求阈值的模型会在 `/benchmarks/` 上显示 `—`，而不是展示过时的历史峰值或合成探测值。只要活跃流量跨过阈值，实时读数就会自动出现。* ² *特权模型，需先取得审批通过的 Team 访问权限，API 请求才能成功；参见 [Privileged Model Access](https://inference.net/docs/api/privileged-model-access/)。*
+¹ *在当前 15 分钟窗口完成的请求数不足时，不提供实时读数。* ² *使用有效 API 密钥即可自助访问；网络安全模型请求按可接受使用政策接受自动安全与滥用筛查。*
 
 这份快照中有几点值得注意：
 
-- **1M 上下文推理模型的中位 TTFT 低于 200 ms。** [DeepSeek V4.1 Flash](https://inference.net/models/deepseek-v4-1-flash/)（p50 TTFT 138 ms，149 tok/s）与 [DeepSeek V4.1 Flash 1017](https://inference.net/models/deepseek-v4-1-flash-1017/)（p50 TTFT 159 ms，166 tok/s）在真实的多轮生产 prompt 上都能稳定维持交互级的首 token 延迟——每 1M 混合 token 的价格为 $0.219–$0.227（输入与输出比 3:1）。
+- **1M 上下文推理模型的中位 TTFT 低于 200 ms。** [DeepSeek V4.1 Flash](https://inference.net/models/deepseek-v4-1-flash/)（p50 TTFT 138 ms，149 tok/s）与 [DeepSeek V4.1 Flash 1017](https://inference.net/models/deepseek-v4-1-flash-1017/)（p50 TTFT 159 ms，166 tok/s）是该时间窗口记录的中位数。
 - **前沿 MoE 模型上的高解码吞吐。** [DeepSeek V4 Flash (0731)](https://inference.net/models/deepseek-v4-flash-0731/) 的 p50 解码吞吐稳定在 391 tok/s，[Kimi K3](https://inference.net/models/kimi-k3/)（Artificial Analysis Intelligence Index：57）则稳定在 149 tok/s 的 p50 解码吞吐与 467 ms 的 p50 TTFT。
 - **覆盖全部模型的成本建模。** 你可以把自己的输入/输出比例与 prompt 缓存命中率代入 [LLM pricing calculator](https://inference.net/tools/llm-pricing-calculator/)，估算这些模型上真实工作负载的花费。
 
@@ -48,44 +48,18 @@ body_sha: 7032e181bdef
 
 合成基准测试对受控的 A/B 对比很有用，这也是我们同时在下方提供一个本地 harness 的原因。但单请求的合成测试本身，会掩盖四种在真实 agent 工作负载中占主导的故障模式：
 
-- **突发并发下的排队。** 一个单请求在途时能跑到 200 tok/s 的集群，如果调度或 KV cache 淘汰策略配置不当，在 40 个并发请求下可能掉到数秒级的 TTFT。
-- **长上下文导致的队头阻塞。** 一个 200K token 的 prefill 与一个 2K token 的交互轮次落在同一个 worker 上时，除非路由层把两者分开，否则每一个排队调用方的 TTFT 都会飙升。
-- **缓存冷热之间的现实差距。** 真实的 coding agent 在每一轮都会重发 80–99% 完全相同的对话前缀。测量生产流量，才能看清前缀路由在真实环境中究竟多好地保住了 KV cache。
-- **被 HTTP 429 掩盖的静默吞吐限流。** 只报告成功通过的请求的解码速度，会把限流拒绝与重试隐藏起来，而它们会拖垮端到端的用户延迟。
+1. **突发并发下的排队。** 单次请求很快，不代表并发突然增大时用户也无需等待。
+2. **长上下文延迟。** 分别比较短交互轮次和长提示，避免总体中位数掩盖慢请求。
+3. **冷提示与热提示。** 编码 agent 经常重发部分对话；分别测量重复前缀和新提示如何影响首 token 延迟。
+4. **被 HTTP 429 掩盖的吞吐限流。** 只报告成功请求的解码速度，会遗漏限流拒绝和重试造成的端到端延迟。
 
-正因如此，`/benchmarks/` 只聚合过去 15 分钟 ClickHouse 窗口内已完成的生产请求（结果缓存 30 秒），并略去未达到活跃窗口样本阈值的冷清模型，而不是用历史峰值数字给它们回填。只有在上游遥测中继本身暂时不可用时，`/benchmarks/` 才会提供一份持久化的 last-known-good 快照（最长 24 小时，通过 `x-perf-status: stale` 标记），以保持韧性又不掩盖数据陈旧。
+排行榜在数据充分时报告近期生产中位数。可使用下方测试工具在自己可控的工作负载上测量尾部延迟和错误率。预处理方面的更多细节见[用 Elixir 让 vLLM 分词快了 120 倍](https://inference.net/blog/vllm-tokenization-120x-faster-with-elixir/)。
 
-## 我们如何在生产环境中做到低于 200 ms 的 TTFT 与高解码吞吐
-
-在 DeepSeek V4.1 系列、Kimi K3、GLM-5.3 与 MiniMax M3.1 Flash 这类大型混合专家（MoE）模型上稳定交付速度，是一个横跨硬件、引擎运行时与请求路由的系统性问题——而不是某个编译器开关能解决的事。
-
-### 1. Blackwell 与 Hopper 高带宽 GPU 集群
-
-自回归 LLM 解码主要受内存带宽限制：每生成一个 token，都要从 HBM 中流出活跃的模型权重与 KV cache。在现代 NVIDIA Blackwell 与 Hopper 集群上运行旗舰级开放权重模型，能为我们提供所需的 HBM 带宽与高速 NVLink 互联，从而在 continuous batching 下批大小不断增长时，依然让张量并行的 MoE 解码保持高速。
-
-### 2. 保留原生精度的 SGLang 与 vLLM 引擎
-
-我们基于调优过的 SGLang 与 vLLM 构建来服务开放权重模型，启用了 continuous batching、CUDA graph capture 与 radix-tree KV cache 管理。与原始 tok/s 同样重要的是**精度保真**：我们提供官方 FP8 与原生模型权重，而不是悄悄施加激进的后训练量化，用牺牲 coding 与工具调用准确率来抬高速度曲线。
-
-### 3. 在 GPU worker 之前用 Elixir 与 Rust 完成预分词
-
-在第一个输出 token 出现之前，每个请求都要经过分词、路由、prefill 与解码。正如我们在[用 Elixir 让 vLLM 分词快了 120 倍](https://inference.net/blog/vllm-tokenization-120x-faster-with-elixir/)一文中所详述的，开源引擎的前端在 Python 里、受 GIL 约束地做请求预处理，这会拖慢大体积 agent prompt 与内联 base64 图片的 TTFT。
-
-我们的 Elixir/BEAM 路由器在 dirty CPU scheduler 上运行 `ChatTokenizer`（基于 `toks` 构建的 Rust/C NIF），在路由层一次性产出与引擎完全一致的 token ID——把预处理开销降低 53–181 倍，让 GPU worker 把周期花在 prefill 与解码上，而不是 JSON 解析与 Jinja 模板渲染上。
-
-### 4. 前缀感知的粘性路由与负载感知的调度
-
-把一段 100K token 的 coding 会话的第 12 轮发到冷 worker 上，会迫使它完整重算 prompt，给 TTFT 增加好几秒。我们的路由器跟踪对话前缀，把匹配的请求路由回 radix KV cache 命中率高的热 worker，同时平衡实时的在途槽位利用率与预测的 prefill 等待时间，让过载实例在延迟长尾恶化之前就先卸掉新流量。
-
-我们还通过池路由把短的交互式 prompt 与长上下文工作负载分开，这样一次超大上下文的 prefill 不会拖住那些低于 200 ms 的交互式请求。
-
-### 5. 默认启用 Zero Data Retention
-
-`api.inference.net` 上所有纳入基准测试的 endpoint 都默认启用 [Zero Data Retention](https://inference.net/zero-data-retention/)——prompt 与 completion 在内存中处理，绝不写入磁盘，也不用于训练。促销性的、由广告支持的别名被排除在默认的 `/benchmarks/` 排行榜之外，因此每一项指标反映的都是标准 ZDR 生产流量。
+新团队默认启用[零数据保留](https://inference.net/zero-data-retention/)，具体模型适用条件与第三方路由需参阅相关策略。默认排行榜排除广告支持的促销别名。
 
 ## 花 60 秒自己验证
 
-不要盲目相信我们的遥测表格。我们发布了一个独立的、零依赖的 Python 3 脚本（只用标准库——无需 `pip install`，也没有 SDK 封装），地址是 [`https://inference.net/benchmarks/inference-bench.py`](https://inference.net/benchmarks/inference-bench.py)。
+我们发布了只使用标准库的独立 Python 3 脚本，地址为 [`https://inference.net/benchmarks/inference-bench.py`](https://inference.net/benchmarks/inference-bench.py)。
 
 它以 `stream: true` 与 `stream_options: {"include_usage": true}` 流式请求 `POST /v1/chat/completions`，并测量：
 
@@ -97,9 +71,9 @@ body_sha: 7032e181bdef
 
 ### 快速开始（单流与并发扫描）
 
-bash
+*编注：执行前应先查看下载的脚本内容；基准测试会发出 API 请求，可能产生费用。*
 
-```
+```bash
 export INFERENCE_API_KEY="your_inference_api_key"
 
 # 1-command single-stream + 10-way concurrency check on DeepSeek V4.1 Flash 1017
@@ -111,9 +85,7 @@ curl -sSL https://inference.net/benchmarks/inference-bench.py | python3 - \
 
 想在 `deepseek-v4.1-flash` 或 `moonshotai/kimi-k3` 上压测更高并发，并抓取机器可读的 JSON？
 
-curl
-
-```
+```curl
 curl -sSLO https://inference.net/benchmarks/inference-bench.py
 
 python3 inference-bench.py \
@@ -134,9 +106,7 @@ python3 inference-bench.py \
 
 由于该脚本只说标准的 OpenAI 兼容 SSE，你可以从同一台机器把 `--base-url` 指向任意提供商（例如用 `us-central1` 里的 VM，让客户端网络 RTT 保持恒定），并排比较相同的 prompt、`max_tokens` 与并发级别：
 
-bash
-
-```
+```bash
 # Run A: Inference.net
 python3 inference-bench.py \
   --base-url https://api.inference.net/v1 \
@@ -158,11 +128,33 @@ python3 inference-bench.py \
 
 ### 致独立评估者
 
-我们欢迎独立测试与神秘顾客评估——包括像 Artificial Analysis 这样从 `us-central1` 或任何其他区域、用标准自助账户运行的持续基准测试套件。`api.inference.net` 上没有任何针对基准测试的白名单或特殊快车道：从 [inference.net/register/](https://inference.net/register/) 新创建的 key，命中的路由层、GPU 池与 ZDR 路径，与我们在[实时基准排行榜](https://inference.net/benchmarks/)上为所有标准自助服务模型测量到的完全相同（诸如 `deepseek-v4.1-flash-1017-cyber` 这类特权模型需要审批通过的 Team 访问权限；参见 [Privileged Model Access](https://inference.net/docs/api/privileged-model-access/)）。
+可使用从 [inference.net/register/](https://inference.net/register/?funding=payg&cta_src=content&cta_campaign=benchmarking-deepseek-v4-1-flash-kimi-k3-serverless-inference) 获取的标准 API 密钥，独立测试并与[实时基准排行榜](https://inference.net/benchmarks/)对比。
 
 ## 进一步探索
 
-- 在 [Live LLM Benchmarks](https://inference.net/benchmarks/) 上查看实时的 15 分钟 ClickHouse 遥测。
+- 在 [Live LLM Benchmarks](https://inference.net/benchmarks/) 上查看当前 15 分钟中位数。
 - 在 [`inference-bench.py`](https://inference.net/benchmarks/inference-bench.py) 下载或查看 harness 源码。
 - 模型页面：[DeepSeek V4.1 Flash 1017](https://inference.net/models/deepseek-v4-1-flash-1017/)、[DeepSeek V4.1 Flash](https://inference.net/models/deepseek-v4-1-flash/)、[DeepSeek V4.1 Flash 1017 Cyber](https://inference.net/models/deepseek-v4-1-flash-1017-cyber/)、[Kimi K3](https://inference.net/models/kimi-k3/)、[Kimi K3.1 Pro](https://inference.net/models/kimi-k3-1-pro/)、[GLM-5.3](https://inference.net/models/glm-5-3/)、[MiniMax M3.1 Flash](https://inference.net/models/minimax-m3-1-flash/)。
 - 用 [LLM pricing calculator](https://inference.net/tools/llm-pricing-calculator/) 估算月度开销与 prompt 缓存节省。
+
+## 常见问题
+
+### 如何用自己的工作负载测试 DeepSeek V4.1 Flash 或 Kimi K3？
+
+运行独立 Python 基准测试，设置 API 密钥、模型 ID、提示、输出预算及并发数。比较不同端点时，保持这些输入和客户端所在位置一致。
+
+### 首 token 延迟（TTFT）和每秒输出 token 数有什么区别？
+
+首 token 延迟衡量等待第一个流式 token 的时间；每秒输出 token 数衡量随后内容的返回速度。两者都要跟踪，因为开始得快不代表结束得也快。
+
+### 编码 agent 应如何比较 DeepSeek V4.1 Flash 1017 与 Kimi K3？
+
+重复运行同样的编码任务，比较任务成功率、首 token 延迟、端到端延迟和每个完成任务的成本。将自身工作负载中的工具调用、多轮会话纳入测试。
+
+### 为什么模型有时没有实时速度数据？
+
+当某模型在当前 15 分钟窗口内完成请求过少，排行榜会省略其实时速度读数。缺少读数不等于模型下线。
+
+### 哪些指标能反映推理 API 的高并发表现？
+
+将 p90 或 p99 延迟与总体输出吞吐量、收到 429 或 5xx 响应的请求比例一起比较。单看中位数可能掩盖慢请求或失败请求。

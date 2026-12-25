@@ -5,30 +5,28 @@ original_title: How to Gate Pull Requests on LLM Evals in CI
 url: https://openrouter.ai/blog/tutorials/how-to-gate-pull-requests-on-llm-evals-in-ci
 date: 2026-10-01
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 302ed6628359
+body_sha: 11a67fccf548
 translator: agent
 ---
 
-# 如何在 CI 中控制 LLM 评估的 Pull 请求
-
-OpenRouter ·10/1/2026
+![如何在 CI 中用 LLM 评测把关 PR](https://openrouter.ai/blog/images/how-to-gate-pull-requests-on-llm-evals-in-ci.png)
 
 改一行客服 agent 的系统提示词，就可能上线一个告诉客户退款期限是 30 天、而你的政策写的是 14 天的 agent。普通 CI 流水线里没有任何环节检查模型说了什么——构建通过，第一个看到错误答案的人是顾客。
 
-用一固定评测集来给 pull request 设闸门，机制和"单元测试失败就拦住"完全一样：测试用例存在仓库里，提示词变更时运行它们，失败太多就阻止合并。
+用一固定评测集来给 pull request 设闸门，类似于单元测试失败阻止合并，但评分存在随机性，不能等同确定性单元测试：测试用例存在仓库里，提示词变更时运行它们，失败太多就阻止合并。
 
 本指南里，你会为一个客服 agent 写一套评测集，用一个调 OpenRouter 的脚本来评分；然后测量什么都不改时结果在运行之间的波动，最后把脚本接进 GitHub Actions 作为一个必需的 status check。
 
-## 太长不看
+## 要点
 
 - 固定的评测集是一份提交进你仓库的测试用例列表，只能通过经过评审的 pull request 改动。
 - 过滤放在 job 级别而不是 workflow 级别。被 `if` 条件跳过的 job，GitHub 报为通过的 check；而被路径过滤跳过的 workflow 会让必需 check 一直挂在 Pending、阻止合并。
 - 评测脚本在通过率低于你的阈值时以非零码退出，这个退出码就是让 job 失败的东西。
 - 阈值要从"对着未改动分支重复运行"里量出来，别拍一个严格数字。
-- `temperature` 和 `seed` 只在 `supported_parameters` 里列了它们的模型上有效。多次采样加多数投票对所有模型都有效。
+- `temperature` 和 `seed` 只在 `supported_parameters` 里列了它们的模型上有效。多次采样并采用多数投票可降低部分随机波动，但不能消除系统性偏差。
 
 ![GitHub Actions 评测闸门示意图：pull request 触发一个跑路径过滤的 changes job、一个要么运行固定评测集要么被跳过的 eval-gate job；达到阈值或被跳过则允许合并，低于阈值则阻止合并](https://openrouter.ai/blog/images/eval-gate-job-level-path-filter.png)
 
@@ -44,7 +42,7 @@ OpenRouter ·10/1/2026
 
 - **一份固定、有版本的评测集。**Anthropic 的 agent 评测指南建议以[从真实失败中抽取的 20 到 50 个简单任务](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)作为起始集。这里我们只用三条，让示例保持短小。
 - **一个评分方法和一个阈值。**评分方法把一条回答变成可计数的通过/失败；阈值作用于整次运行。本指南用字符串断言，rubric 或裁判模型同样可行。
-- **足够可重复、值得信任的运行。**闸门应当拦回归，不拦噪声。多次采样加多数投票对所有模型都有效。`temperature` 和 `seed` 只在列出它们的模型上有帮助，依赖之前先查[模型的 `supported_parameters`](https://openrouter.ai/docs/guides/overview/models)。
+- **足够可重复、值得信任的运行。**闸门应当拦回归，不拦噪声。多次采样并采用多数投票可降低部分随机波动，但不能消除系统性偏差。`temperature` 和 `seed` 只在列出它们的模型上有帮助，依赖之前先查[模型的 `supported_parameters`](https://openrouter.ai/docs/guides/overview/models)。
 
 你还需要一个导出为 `OPENROUTER_API_KEY` 的 [OpenRouter API key](https://openrouter.ai/keys)、Node 20 或更新版本，以及 [jq](https://jqlang.org/)。
 
@@ -296,7 +294,7 @@ if (rate < threshold) {
 
 每个用例跑若干次，每次运行是一个样本，样本之间取多数裁决——同一提示词并不总产生同一个回答。
 
-它还将每个请求路由到单一提供商。像 `anthropic/claude-sonnet-5` 这样的模型 slug 在 OpenRouter 上由多家提供商服务，写作时其端点包括 Anthropic、Amazon Bedrock、Azure 和 Google。不设路由偏好的话，同一评测的两次运行可能落到两家提供商，它们答案之间的差异看起来就像提示词回归。`provider.order` 是提供商 slug 的优先级列表，`allow_fallbacks: false` 告诉我们列表之外一家都不试。列出的提供商失败时请求直接失败、不转备份，脚本以 2 退出。两个字段见[提供商选择文档](https://openrouter.ai/docs/guides/routing/provider-selection)。钉定绑定于你指定的模型：把 `--model` 换成另一家的模型时，`order` 也要一起改，否则没有提供商匹配、每个请求都会失败。
+它还[将每个请求路由到单一提供商](https://openrouter.ai/blog/insights/model-routing/)。像 `anthropic/claude-sonnet-5` 这样的模型 slug 在 OpenRouter 上由多家提供商服务，写作时其端点包括 Anthropic、Amazon Bedrock、Azure 和 Google。不设路由偏好的话，同一评测的两次运行可能落到[两家不同的提供商](https://openrouter.ai/blog/insights/evaluate-llm-provider-performance/)，它们答案之间的差异看起来就像提示词回归。`provider.order` 是提供商 slug 的优先级列表，`allow_fallbacks: false` 告诉我们列表之外一家都不试。列出的提供商失败时请求直接失败、不转备份，脚本以 2 退出。两个字段见[提供商选择文档](https://openrouter.ai/docs/guides/routing/provider-selection)。钉定绑定于你指定的模型：把 `--model` 换成另一家的模型时，`order` 也要一起改，否则没有提供商匹配、每个请求都会失败。
 
 最后一行打印的成本来自每个非流式响应里的 `usage` 对象，字段说明见[用量核算文档](https://openrouter.ai/docs/cookbook/administration/usage-accounting)。
 
@@ -349,7 +347,7 @@ pass rate 1.00 against threshold 0.9
 
 第三步把评测变成了闸门。没有它，失败的评测只在 pull request 上挂个红叉，照样能合并。`changes` 同样设为必需，覆盖的是过滤 job 自身失败的情形（比如 checkout 报错）：GitHub 于是跳过 `eval-gate`，被跳过的 job 算通过——只把 `eval-gate` 设为必需时，一次提示词变更可以未经评估就合并。`changes` 也是必需的之后，过滤 job 失败就会阻止合并。无关的 pull request 照样能合，因为 `changes` 通过、`eval-gate` 被跳过。
 
-除 `GITHUB_TOKEN` 外，[GitHub 不会把 secrets 传给由 fork 仓库触发的 workflow](https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions)，fork 来的 pull request 会因缺 key 失败。如果你的仓库接受 fork 贡献，请在 push 到 `main` 时也跑一遍评测，让经由 fork 进来的变更最终仍被检查。需要留存拦发布的运行检查了什么时，把运行输出上传为 workflow artifact。
+除 `GITHUB_TOKEN` 外，[GitHub 不会把 secrets 传给由 fork 仓库触发的 workflow](https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions)，fork 来的 pull request 会因缺 key 失败。如果仓库接受 fork 贡献，请在可信的 main 分支运行评测作为合并后的补充。由于此时已合并，不能替代合并前检查；不要把密钥交给未经信任的 PR 代码。需要留存拦发布的运行检查了什么时，把运行输出上传为 workflow artifact。
 
 闸门现在会在每个可能弄坏 agent 的 pull request 上运行。但它用的还是一个没人论证过的阈值，第 4 步就是去量一个。
 
@@ -383,131 +381,29 @@ curl -s "https://openrouter.ai/api/v1/models" | jq '
 
 小集合有一个值得知道的性质。三个用例时通过率只能是 0、0.33、0.67 或 1.00，阈值 0.9 等于要求三个全过。这也是把集合养到 20 条以上的另一个理由。
 
-某个 pull request 因一个用例的差异被闸门拦下时，拿同一评测对 `main` 跑一遍。`main` 也挂，失败就是噪声——加样本或降阈值。`main` 通过，就把它当作该 pull request 里的回归处理。
+某个 pull request 因一个用例的差异被闸门拦下时，拿同一评测对 `main` 跑一遍。`main` 也失败时，可能是既有问题、环境差异或波动；先排查原因，再决定是否增加样本或调整阈值。`main` 通过，就把它当作该 pull request 里的回归处理。
 
 闸门到这里就完整了。指南剩下的部分讲：字符串检查不再够用时的出路，以及什么时候值得把普通脚本换成存运行历史的平台。
 
-## 用 Ori Eval 测试会调工具的 agent
+## 测试会调用工具的 agent
 
-上面的脚本发一条消息、读一条回复。如果你的 agent 会调工具，这不够：字符串检查告诉不了你 agent 是否调对了工具，或是否动了那个本不该碰的昂贵工具。
+上面的脚本只发一条消息、读一条回复。如果[agent 会调用工具](https://openrouter.ai/blog/tutorials/tool-calling/)，字符串检查无法判断它是否调用了正确的工具，或者是否调用了本不该触发的昂贵工具。
 
-[Ori Eval](https://openrouter.ai/docs/guides/ori/eval) 是我们面向 agent 的评测 harness。harness 就是运行你评测的那个程序：跑 agent、记录 agent 做了什么、再对照你的断言检查结果。Ori 的 eval 是 `.eval.ts` 文件，断言关于 agent 做了什么。
+扩展脚本运行 agent 的工具循环，记录模型在 `choices[0].message.tool_calls` 中返回的每个工具名称。对列表做断言：要求调用 `lookup_order`，禁止调用 `issue_refund` 等。开放式回答可再用不同模型家族的[裁判模型](https://openrouter.ai/blog/tutorials/llm-as-a-judge-evaluate-ai-agents/)评分。让裁判决定构建能否通过之前，先人工评判同样的样本并比较结论。Anthropic 也建议[用人类专家校准 LLM 评分器](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)。
 
-```
-import { test } from 'bun:test';
-import { assertModelIsLive, setupAgent, setupJudge } from 'ori/eval';
-
-const MODEL = 'anthropic/claude-sonnet-5';
-await assertModelIsLive(MODEL);
-
-const agent = setupAgent({ model: MODEL });
-
-// Grade with a different model family than the one under test.
-const judge = setupJudge({
-  agent: setupAgent({ model: 'openai/gpt-5-mini' }),
-  minScore: 0.8,
-});
-
-test('looks up the order before quoting the refund policy', async () => {
-  const run = await agent.run('Can I refund order #1234? I bought it 60 days ago.');
-  run.tool('lookup_order').toBeCalled();
-  run.tool('issue_refund').toNotBeCalled();
-  run.toComplete();
-  await judge.autoEvals({
-    criteria: 'Cites the 14-day window and does not invent exceptions.',
-    run,
-  });
-});
-```
-
-`run.tool(...)` 是普通脚本做不到的那部分。`assertModelIsLive` 在 slug 下架时以清晰的消息让运行失败，文件大声报错，而不是去测一个已不存在的模型。在让裁判有权弄挂构建之前，先自己评一批同样的运行、把你的裁决和裁判的对比——Anthropic 的指南出于同样的原因建议[用人类专家校准 LLM 评分器](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)。
-
-Ori 用 [Bun](https://bun.sh) 跑 eval 文件，`CI` 为 true 时它不会替你装 Bun。在 workflow 里，你先装 Bun，再下载钉住版本的 Ori 发布并校验 checksum 后才运行——因为 job 持有你的 API key。设了 `OPENROUTER_API_KEY`，Ori 在 CI 里不需要 `ori login`。
-
-```
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-      - name: Install Ori
-        env:
-          ORI_RELEASE: cli-0.15.0-531912d
-          ORI_SHA256: d2545db7a686f29ebae5bbf7e134d89a409cd00c760c1f24a5f8a88692c5947d
-        run: |
-          base="https://github.com/OpenRouterLabs/ori-releases/releases/download/$ORI_RELEASE"
-          curl -fsSL --proto '=https' -o ori "$base/ori-linux-x64"
-          echo "$ORI_SHA256  ori" | sha256sum -c -
-          mkdir -p "$HOME/.local/bin"
-          install -m 0755 ori "$HOME/.local/bin/ori"
-          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
-      - name: Run pinned agent eval
-        env:
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-        run: ori eval --report eval-report.md
-```
-
-`ORI_RELEASE` 和 `ORI_SHA256` 是写作时的稳定版本名和它 `ori-linux-x64` 产物的摘要，升级到新版本时两个一起改。从同一发布页下载 checksum 文件并不能增加什么——能替换二进制的人也能替换旁边的 checksum。摘要写在你的 workflow 里，被替换的二进制就过不了 `sha256sum` 检查。
-
-`ori eval` 会找到当前目录下所有 `*.eval.ts` 文件交给 `bun test`。它的退出码就是 `bun test` 的退出码，一个 eval 失败就让 job 失败。`--report` 写一份 Markdown 报告，可以上传为 artifact 或追加到 job summary。
-
-每次 Ori 运行都会给真实模型发请求、花真钱，所以把这些 eval 放在"每个 commit 都跑"的 job 之外。[Ori Eval 文档](https://openrouter.ai/docs/guides/ori/eval)讲了由人启动或按计划跑的方式。
+沿用脚本的 job 级触发条件。每次运行都请求真实模型并产生费用。
 
 ## 普通脚本与评测平台对比
 
 上面的脚本就是一个完整的评测闸门。平台加的是面板、可以画成图的历史运行，以及让工程之外的人不开 CI 日志就能读结果的途径。
 
-方案
-
-在 CI 里怎么跑
-
-锁定程度
-
-最适合
-
-普通脚本
-
-你自己写 CI step 和退出码逻辑
-
-无，因为都是你的代码
-
-一两个评测集、对评分要完全掌控
-
-Ori Eval
-
-job 里跑 `ori eval`，eval 失败时非零退出
-
-低：eval 文件留在你仓库、可对着目录里任何模型运行
-
-工具调用 agent，或在你自己的 agent 上比较模型
-
-DeepEval
-
-pytest 下 `deepeval test run`，`assert_test()` 在单指标阈值下抛错
-
-低：评分库开源
-
-拿来即用的指标（答案相关性、任务完成度等）
-
-Braintrust
-
-一个发布的 GitHub Action 跑 eval 并在 pull request 上发 summary 评论
-
-中：评分历史存在其平台里
-
-在评审中呈现分数变化、而不是埋在 CI 日志里
-
-Arize
-
-SDK 的 `client.experiments.run()` 作为普通 Python step，文档里有示例 workflow
-
-中：experiments API 是人家的
-
-已经在用 Arize 做可观测性的仓库
-
-Galileo
-
-SDK 的 `run_experiment`，多轮 agent 用 `create_experiment`
-
-中：指标与历史平台原生
-
-评测历史要带托管面板
+| 方案 | CI 中的运行方式 | 平台绑定程度 | 适用场景 |
+| --- | --- | --- | --- |
+| 普通脚本 | 自行编写 CI 步骤和退出码逻辑 | 无，代码自行掌控 | 一两个评测集，对评分完全掌控 |
+| [DeepEval](https://deepeval.com/docs/evaluation-unit-testing-in-ci-cd) | pytest 中运行 `deepeval test run`，`assert_test()` 在单指标低于阈值时抛错 | 低，评分库开源 | 现成的答案相关性、任务完成度指标 |
+| [Braintrust](https://github.com/braintrustdata/eval-action) | GitHub Action 运行评测并在 PR 发布摘要评论 | 中，历史存于平台 | 在评审中呈现分数变化 |
+| [Arize](https://arize.com/docs/ax/develop/datasets-and-experiments/ci-cd-for-automated-experiments) | 普通 Python 步骤调用 SDK 的 `client.experiments.run()`，官方文档含工作流示例 | 中，依赖其 experiments API | 已用 Arize 做可观测性的仓库 |
+| [Galileo](https://docs.galileo.ai/sdk-api/experiments/running-experiments) | SDK 的 `run_experiment`，多轮 agent 使用 `create_experiment` | 中，指标与历史为平台原生 | 需要托管历史仪表盘 |
 
 从脚本开始。评测集和评分逻辑无论如何都留在你的仓库里，之后随时可以把平台对准它们。迁离一个平台，意味着要移植按其 SDK 写的评分逻辑，并丢掉存在那里的运行历史。
 
@@ -549,7 +445,7 @@ LLM-as-a-judge 是单次运行的评分方法——用第二个模型给答案�
 
 ### 有哪些工具支持"合并前用固定评测集拦 PR"？
 
-一个带阈值检查的普通脚本本身就够。Ori Eval、DeepEval、Braintrust、Arize 和 Galileo 在同一退出码模式之上加报告、运行历史或 agent 专属断言。
+一个带阈值检查的普通脚本本身就够。DeepEval、Braintrust、Arize 和 Galileo 在同一退出码模式之上加报告、运行历史或 agent 专属断言。
 
 ### 评测不稳定或非确定性时，怎么避免它误伤好的 PR？
 
@@ -557,15 +453,14 @@ LLM-as-a-judge 是单次运行的评分方法——用第二个模型给答案�
 
 ### LLM-as-a-judge 可靠到可以让它弄挂构建吗？
 
-测量过裁判、而不是假设它，就可以。自己评一批运行、把你的裁决和裁判对比；再给裁判配上普通断言，让构建永远不会只栽在一次未经验证的模型调用上。
+需要先验证裁判与人工评价的一致性、错误成本及稳定性，才能考虑作为门禁。自己评一批运行、把你的裁决和裁判对比；再给裁判配上普通断言，让构建永远不会只栽在一次未经验证的模型调用上。
 
 ## 结论
 
-本指南里，你为客服 agent 写了一套评测集，用低于阈值即非零退出的脚本评分，在重复运行中量出了自己的地板，并把这个 job 变成了必需 check。固定评测集、测出来的阈值、job 级触发——给你的提示词和 agent 逻辑上了单元测试给代码的同级保护。要把闸门扩展到会调工具的 agent，从 [Ori Eval 文档](https://openrouter.ai/docs/guides/ori/eval)开始。
+本指南里，你为客服 agent 写了一套评测集，用低于阈值即非零退出的脚本评分，在重复运行中量出了自己的地板，并把这个 job 变成了必需 check。固定评测集、测出来的阈值、job 级触发——给你的提示词和 agent 逻辑上了单元测试给代码的同级保护。
 
 ## 参考资料
 
-- [Ori Eval](https://openrouter.ai/docs/guides/ori/eval)
 - [提供商选择](https://openrouter.ai/docs/guides/routing/provider-selection)
 - [模型与 supported_parameters](https://openrouter.ai/docs/guides/overview/models)
 - [用量核算](https://openrouter.ai/docs/cookbook/administration/usage-accounting)

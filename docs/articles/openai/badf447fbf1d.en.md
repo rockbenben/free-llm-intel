@@ -5,22 +5,15 @@ original_title: AI safety needs social scientists
 url: https://openai.com/index/ai-safety-needs-social-scientists
 date: 2019-02-19
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 1fdb78176f29
+body_sha: c4ace1feb301
 ---
 
+[Read paper](https://distill.pub/2019/safety-needs-social-scientists)
 
-February 19, 2019
-
-Publication
-
-# AI safety needs social scientists
-
-
-
-
+![AI Safety Needs Social Scientists](https://images.ctfassets.net/kftzwdyauwt9/ae436efa-9c1d-4a24-06cfeeaa608f/174c764f2e76ee39ec58f70805156fed/image-39.webp?w=3840&q=90&fm=webp)
 
 We’ve written a paper arguing that long-term AI safety research needs social scientists to ensure AI alignment algorithms succeed when actual humans are involved. Properly aligning advanced AI systems with human values requires resolving many uncertainties related to the psychology of human rationality, emotion, and biases. The aim of this paper is to spark further collaboration between machine learning and social science researchers, and we plan to [hire](https://jobs.lever.co/openai/dd3f7709-6651-4399-b2b4-4f27abcbd296) social scientists to work on this full time at OpenAI.
 
@@ -32,14 +25,17 @@ We have several methods that try to target the reasoning behind human values, in
 
 To avoid the limitations of ML, we propose experiments that consist entirely of people, replacing ML agents with people playing the role of those agents. For example, the [debate](https://blog.openai.com/debate/) approach to AI alignment involves a game with two AI debaters and a human judge; we can instead use two human debaters and a human judge. Humans can debate whatever questions we like, and lessons learned in the human case can be transferred to ML.
 
+![Diagram of how human debaters apply lessons to machine debaters](https://images.ctfassets.net/kftzwdyauwt9/f6ab6be9-5afb-440b-bcb8ac1b3ce4/d2d388dc39ee42ff9565605dccd875f6/debate-figure.png?w=3840&q=90&fm=webp)
+
 These human-only experiments will be motivated by machine learning algorithms but will not involve any ML systems or require an ML background. They will require careful experimental design to build constructively on existing knowledge about how humans think. Most AI safety researchers are focused on machine learning, which we do not believe is sufficient background to carry out these experiments.
 
 To fill the gap, we need social scientists with experience in human cognition, behavior, and ethics, and in the careful design of rigorous experiments. Since the questions we need to answer are interdisciplinary and somewhat unusual relative to existing research, we believe many fields of social science are applicable, including experimental psychology, cognitive science, economics, political science, and social psychology, as well as adjacent fields like neuroscience and law.
 
 We believe close collaborations between social scientists and machine learning researchers will be necessary to improve our understanding of the human side of AI alignment. As a first step, several OpenAI researchers helped organize a workshop at Stanford University’s [Center for Advanced Study in the Behavioral Sciences](https://casbs.stanford.edu/) (CASBS) led by [Mariano-Florentino Cuéllar](https://law.stanford.edu/directory/mariano-florentino-cuellar/), [Margaret Levi](https://casbs.stanford.edu/people/margaret-levi), and [Federica Carugati](https://casbs.stanford.edu/people/federica-carugati), and we continue to meet regularly to discuss issues around social science and AI alignment. We thank them for their valuable insights and participation in these conversations.
 
-[*Our paper*](https://distill.pub/2019/safety-needs-social-scientists) *is a call for social scientists in AI safety. We are in the process of starting this research at OpenAI, and are* [*hiring*](https://jobs.lever.co/openai/dd3f7709-6651-4399-b2b4-4f27abcbd296) *full time social science researchers to push these experiments forward. If you are interested in working in this area, please* [*apply*](https://jobs.lever.co/openai/dd3f7709-6651-4399-b2b4-4f27abcbd296)*!*
+![CASBS Logo](https://images.ctfassets.net/kftzwdyauwt9/0f5f8055-1fdc-4db3-057e589bd13e/b401523544d1b85220893725f3f2aaf8/casbs-logo.png?w=3840&q=90&fm=webp)
 
+[*Our paper*](https://distill.pub/2019/safety-needs-social-scientists) *is a call for social scientists in AI safety. We are in the process of starting this research at OpenAI, and are* [*hiring*](https://jobs.lever.co/openai/dd3f7709-6651-4399-b2b4-4f27abcbd296) *full time social science researchers to push these experiments forward. If you are interested in working in this area, please* [*apply*](https://jobs.lever.co/openai/dd3f7709-6651-4399-b2b4-4f27abcbd296)*!*
 
 ## Authors
 

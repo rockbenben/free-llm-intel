@@ -5,21 +5,15 @@ original_title: OpenAI Fellows Winter 2019 & Interns Summer 2019
 url: https://openai.com/index/openai-fellows-interns-2019
 date: 2018-10-09
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: e32d2cabd240
+body_sha: 2d8a85dd7526
 ---
-
-
-October 9, 2018
-
-Company
-
-# OpenAI Fellows Winter 2019 & Interns Summer 2019
 
 We are now accepting applications for OpenAI Fellows and Interns for 2019.
 
+![OpenAI Fellows Interns 2019](https://images.ctfassets.net/kftzwdyauwt9/75d8ea5a-80d8-49d2-ae817c8d3d65/aa2169256fbecc0d43233df6334a1129/OpenAI_Fellows_Winter_2019___Interns_Summer_2019.png?w=3840&q=90&fm=webp)
 
 Fellows and Intern programs provide an opportunity for people to work at OpenAI who are currently studying AI or wanting to transition from another speciality into AI.
 
@@ -37,6 +31,8 @@ OpenAI Fellows for the **February 2019 Cohort** will spend the first 2 months of
 
 **Passion for Research**. We want to engage with researchers and scientists who are motivated to dive into AI research and have previous research project experience.
 
+![2018 OpenAI Scholars, Fellows, and Interns relax on a group hike](https://images.ctfassets.net/kftzwdyauwt9/807bcf4f-a31d-4304-3da9fa23558f/01873d4f9f44ff4f2c4db2c876ed4bf0/Image-from-iOS.jpg?w=3840&q=90&fm=webp)
+
 2018 OpenAI Scholars, Fellows, and Interns relax on a group hike
 
 ### Timeframe
@@ -48,6 +44,7 @@ OpenAI Fellows for the **February 2019 Cohort** will spend the first 2 months of
 | 2/4/2019 | Cohort Starts |
 | 8/2/2019 | Cohort Ends |
 
+[View this component on the original page](https://openai.com/index/openai-fellows-interns-2019/#timeframe)
 
 ## Interns
 
@@ -93,7 +90,7 @@ We offer two decision periods: Early Decision and General Admission.
 - You want to transition into conducting artificial intelligence research
 - You can demonstrate your interest in AI research via past projects or evidence of significant self-study (If you’re in the middle of a degree program, please apply for an internship instead.)
 
-*Questions—email* [*fellows@openai.com*⁠](mailto:fellows@openai.com)
+*Questions—email* [*fellows@openai.com*](mailto:fellows@openai.com)
 
 #### **Interns**
 
@@ -103,8 +100,7 @@ We offer two decision periods: Early Decision and General Admission.
 - You have strong engineering skills, with a primary interest in research.
 - You are available for a minimum of 3 months, starting in May 2019.
 
-*Questions—email* [*internships@openai.com*⁠](mailto:internships@openai.com)
-
+*Questions—email* [*internships@openai.com*](mailto:internships@openai.com)
 
 ## Authors
 

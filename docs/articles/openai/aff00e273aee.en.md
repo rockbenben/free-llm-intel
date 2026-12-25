@@ -5,45 +5,43 @@ original_title: The power of continuous learning
 url: https://openai.com/index/the-power-of-continuous-learning
 date: 2022-12-23
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 5f0a5f238041
+body_sha: 71db4069e085
 ---
-
-
-December 23, 2022
-
-Company
 
 # The power of continuous learning
 
 Lilian Weng works on Applied AI Research at OpenAI.
 
-Photo: Jake Stangel
+![Person sitting on a couch in front of a red coffee table in a plant-filled room](https://images.ctfassets.net/kftzwdyauwt9/e3357d5a-b177-4b3a-1edf79a7f2dc/ca1f3418cd72b4eb84c9d1a09dfffc7f/stangel-2022-0421.jpg?w=3840&q=90&fm=webp)
 
+Photo: Jake Stangel
 
 ## What excites you most about the future of AI?
 
 Artificial general intelligence (AGI) should outperform humans at most economically valuable work. I’m looking forward to seeing AGI help human society in these ways:
 
-- Fully automate or significantly reduce human efforts on tasks that are repetitive and non-innovative. In other words, AGI should drastically boost human productivity.
-- Greatly expedite the discovery of new scientific breakthroughs, including but not limited to facilitating human decision making process by providing additional analyses and information.
-- Understand and interact with the physical world effectively, efficiently and safely.
+1. Fully automate or significantly reduce human efforts on tasks that are repetitive and non-innovative. In other words, AGI should drastically boost human productivity.
+2. Greatly expedite the discovery of new scientific breakthroughs, including but not limited to facilitating human decision making process by providing additional analyses and information.
+3. Understand and interact with the physical world effectively, efficiently and safely.
 
 ## What projects are you most proud of that you’ve worked on at OpenAI?
 
-During my first 2.5 years at OpenAI, I worked on the Robotics team on a moonshot idea: we wanted to teach a single, human-like robot hand to solve Rubik’s cube. It was a tremendously exciting, challenging, and emotional experience. We [solved⁠](https://openai.com/index/solving-rubiks-cube/) the challenge with deep reinforcement learning (RL), crazy amounts of domain randomization, and no real-world training data. More importantly, we conquered the challenge as a team.
+During my first 2.5 years at OpenAI, I worked on the Robotics team on a moonshot idea: we wanted to teach a single, human-like robot hand to solve Rubik’s cube. It was a tremendously exciting, challenging, and emotional experience. We [solved](https://openai.com/index/solving-rubiks-cube/) the challenge with deep reinforcement learning (RL), crazy amounts of domain randomization, and no real-world training data. More importantly, we conquered the challenge as a team.
 
 From simulation and RL training to vision perception and hardware firmware, we collaborated so closely and cohesively. It was an amazing experiment and during that time, I often thought of Steve Jobs’ [reality distortion field](https://en.wikipedia.org/wiki/Reality_distortion_field): when you believe in something so strongly and keep on pushing it so persistently, somehow you can make the impossible possible.
 
 Since the beginning of 2021, I started leading the Applied AI Research team. Managing a team presents a different set of challenges and requires working style changes. I’m most proud of several projects related to language model safety within Applied AI:
 
-- We designed and constructed a set of evaluation data and tasks to assess the tendency of pre-trained language models to generate hateful, sexual, or violent content.
-- We created a detailed taxonomy and built a strong classifier to [detect unwanted content⁠](https://openai.com/index/new-and-improved-content-moderation-tooling/) as well as the reason why the content is inappropriate.
-- We are working on various techniques to make the model less likely to generate unsafe outputs.
+1. We designed and constructed a set of evaluation data and tasks to assess the tendency of pre-trained language models to generate hateful, sexual, or violent content.
+2. We created a detailed taxonomy and built a strong classifier to [detect unwanted content](https://openai.com/index/new-and-improved-content-moderation-tooling/) as well as the reason why the content is inappropriate.
+3. We are working on various techniques to make the model less likely to generate unsafe outputs.
 
-As the Applied AI team is practicing the best way to deploy cutting-edge AI techniques, such as large pre-trained language models, we see how powerful and useful they are for real-world tasks. We are also aware of the importance of safely deploying the techniques, as emphasized in [our Charter⁠](https://openai.com/charter/).
+As the Applied AI team is practicing the best way to deploy cutting-edge AI techniques, such as large pre-trained language models, we see how powerful and useful they are for real-world tasks. We are also aware of the importance of safely deploying the techniques, as emphasized in [our Charter](https://openai.com/charter/).
+
+![Person laughing on a chair in a light-filled room with a plant in the background](https://images.ctfassets.net/kftzwdyauwt9/75d63988-6b57-4260-5f827ef2ea1e/a3301eb9462aedfac0f4211765916612/stangel-2022-0376.jpg?w=3840&q=90&fm=webp)
 
 Photo: Jake Stangel
 
@@ -82,5 +80,3 @@ This is not a particular piece of advice that someone gave me, but is based on m
 Books. I usually read books outside of the deep learning field and got inspired by a variety of fields; For example, how critical it is for a writer to be persistent in 50 years, for a surgeon to be perfectly detail-oriented, and for an entrepreneur to have “crazy ideas.”
 
 People around me. I’m honored to work with a large group of extremely talented colleagues at OpenAI. Everyone has something sparkling, inspiring, or respectful and I enjoy learning from them.
-
-- [View careers at OpenAI](https://openai.com/careers/)

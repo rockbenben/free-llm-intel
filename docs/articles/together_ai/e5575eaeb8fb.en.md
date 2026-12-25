@@ -5,20 +5,15 @@ original_title: Introducing Together AI’s new look
 url: https://www.together.ai/blog/introducing-together-ai-new-look
 date: 2026-03-02
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: bebfb49491cc
+body_sha: 41d5bc7e3702
 ---
-
-
-Company
-
-Published 3/2/2026
 
 # Introducing Together AI’s new look
 
-- AuthorsTogether AI
+By Together AI | 2026-03-02
 
 If you’ve visited our website or explored our products recently, you might notice something new today. We’ve introduced a refreshed look for Together AI — one that better reflects our mission and approach. Today, we’re excited to share the story behind this evolution.
 
@@ -32,10 +27,8 @@ Together AI is the AI Native Cloud and exists to be the perfect backend for AI-n
 
 ## **New look**
 
-Our new look is grounded in our ecosystem approach to AI and how new possibilities take place when different pieces connect. We have designed our platform in a way that brings together open-source innovation, breakthrough systems research and developer experience across the full AI lifecycle, from pre-training to inference, all in one place. We worked with Pentagram, a leading design agency, to come up with a new visual language that expresses *connectedness *— how we bring research, infrastructure, and builders together to unlock new possibilities.
+Our new look is grounded in our ecosystem approach to AI and how new possibilities take place when different pieces connect. We have designed our platform in a way that brings together open-source innovation, breakthrough systems research and developer experience across the full AI lifecycle, from pre-training to inference, all in one place. We worked with Pentagram, a leading design agency, to come up with a new visual language that expresses *connectedness* — how we bring research, infrastructure, and builders together to unlock new possibilities.
 
 The new brand expresses the belief that new possibilities take form when knowledge moves freely, when the tools built are open and when the scale is shared. At Together AI, we’re building a platform where research expands the frontier, and the product platform brings it within reach. It’s a place where small teams wield big power, and where “what if” becomes “what’s next.”
 
 We hope you love the new look as much as we do — and that it continues to inspire what’s possible.
-
-## Related articles

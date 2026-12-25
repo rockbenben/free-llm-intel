@@ -5,11 +5,11 @@ original_title: GPT-5.1: A smarter, more conversational ChatGPT
 url: https://openai.com/index/gpt-5-1
 date: 2025-11-12
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 794370baf179
+body_sha: 311b7e73ffd1
 ---
 
 # GPT‑5.1 全新上线：更智能、更具对话感的 ChatGPT
@@ -18,6 +18,8 @@ body_sha: 794370baf179
 
 
 
+
+[在 ChatGPT 体验](https://chatgpt.com/)
 
 今天，我们正式升级 GPT‑5 系列，推出以下版本：
 
@@ -32,62 +34,34 @@ body_sha: 794370baf179
 
 GPT‑5.1 Instant 是 ChatGPT 使用最广泛的模型，现在**默认更温暖**、**更具对话感**。根据早期测试，它常常以轻松有趣的表现让人惊喜，同时依然兼顾清晰度和实用性。
 
-I’m feeling stressed and could use some relaxation tips
+**用户：** 我压力很大，想听一些放松建议。
 
-## GPT-5
+### GPT-5（示例译文）
 
-Here are a few simple, effective ways to help ease stress — you can mix and match depending on how you’re feeling and how much time you have:
+这里有一些简单的缓解压力方法，可根据自己的感受和空闲时间搭配使用。
 
-##### **🧘‍♀️ Quick Reset (1–5 minutes)**
+- **快速调整（1–5 分钟）：** 尝试 4-7-8 呼吸法；从脚趾开始逐步收紧并放松不同肌肉群；说出看到的 5 样东西、触摸到的 4 样、听到的 3 样、闻到的 2 样和尝到的 1 样，将注意力拉回当下。
+- **10–20 分钟恢复精力：** 去户外散步，尤其是有绿色景观的地方；听引导冥想或平静的音乐；伸展颈部、肩膀和髋部。
+- **较长时间的调整：** 离开屏幕和通知 30–60 分钟，阅读、小睡或听播客；写下困扰自己的事情或三件感激的事；洗个温水澡，放松肌肉。
+- **调整思维方式：** 对自己友善一些，提醒自己有权休息；不堪重负时只选下一步，减少精神负担。
 
-- **Deep breathing:** Try the *4-7-8* method — inhale for 4 seconds, hold for 7, exhale for 8. Repeat 4 rounds.
-- **Progressive relaxation:** Starting at your toes, tense and release each muscle group up to your head.
-- **Grounding:** Look around and name 5 things you see, 4 things you can touch, 3 you hear, 2 you smell, 1 you taste. Brings you into the moment fast.
+如果告诉我压力来自工作、育儿、财务、情感还是身体，我可以定制方法或简短的每日计划。想试试吗？
 
-##### **☕ 10–20 Minute Recharge**
+### GPT-5.1 Instant（示例译文）
 
-- **Go outside:** A short walk, especially somewhere green or with a view, helps drop cortisol quickly.
-- **Guided meditation or calm music:** Try Calm, Headspace, or just search “soft piano” or “ambient” on Spotify.
-- **Stretch break:** Loosen neck, shoulders, and hips — areas that hold tension most.
+我懂你，Ron，最近这么多事情发生，有这种感受很正常。可以根据不同的压力感受尝试以下方式。
 
-##### **🌙 Longer Recalibration**
+- **思绪散乱时：** 盒式呼吸，吸气、屏息、呼气、屏息各 4 拍，重复 5 次；也可以逐一注意眼前的东西、触感、声音、气味和味道。
+- **需要慢下来时：** 听些轻柔背景音乐，完整听完一段而不刷手机；或出门晒晒太阳、在街区散步 5 分钟。
+- **想充分放松时：** 转动肩膀、伸展身体，然后尝试靠墙抬腿几分钟；或者洗个温水澡，配合柔和光线。
 
-- **Digital break:** Step away from screens and notifications for 30–60 minutes. Read, nap, or listen to a podcast.
-- **Journal:** Write down what’s weighing on you or list three things you’re grateful for — both lower stress perception.
-- **Warm shower or bath:** The heat relaxes muscles and slows heart rate. Add Epsom salt or lavender oil if you have it.
+想让我为你安排一个此刻就可以做的 5 分钟放松流程吗？你可以选择身体、心理或创意方向。
 
-##### **🧩 Mindset Shifts**
-
-- **Be kind to yourself:** Stress often spikes when we feel behind. Remind yourself: “I’m allowed to rest; I’ll think clearly after I recharge.”
-- **Simplify decisions:** When overwhelmed, pick just *one next step* — small progress reduces mental load.
-
-If you tell me **what kind of stress it is** (work, parenting, financial, emotional, physical, etc.), I can tailor a set of techniques or even a mini daily plan to match your situation.
- Would you like me to do that?
-
-## GPT-5.1 Instant
-
-I’ve got you, Ron — that’s totally normal, especially with everything you’ve got going on lately. Here are a few ways to decompress depending on what kind of stress you’re feeling:
-
-##### **🌬️ If your mind feels scattered**
-
-- **Box breathing:** Inhale for 4 counts, hold for 4, exhale for 4, hold for 4 — repeat 5 times. It’s fast-acting and physically calms your nervous system.
-- **Name what you see:** Pick out 5 things you can see, 4 you can touch, 3 you can hear, 2 you can smell, and 1 you can taste — a grounding technique that brings you back to the present.
-
-##### **🎧 If you need to slow down**
-
-- **Music reset:** Put on something ambient or lo-fi (Brian Eno, Khruangbin, or even a Gorillaz instrumental). Let yourself zone out for one full track — no phone scrolling.
-- **Step outside:** Even 5 minutes of daylight or a walk around the block resets cortisol levels faster than most “relaxation hacks.”
-
-##### **🧘‍♂️ If you want to fully unwind**
-
-- **Stretch the stress out:** Roll your shoulders back, touch your toes, then lie on the floor with your legs up the wall for 3–5 minutes. It’s a simple yoga move (Viparita Karani) that’s surprisingly effective.
-- **Warm shower or bath:** Heat relaxes muscles and signals to your brain that it’s time to rest — bonus points for dim lighting or candles.
-
-Would you like me to tailor a short **5-minute routine** you can do right now (either physical, mental, or creative — your choice)?
-
-.
+*以上为原文模型对话示例，而不是针对读者的个体化医疗建议。*
 
 我们也改进了**指令遵循能力**，让模型能更可靠地回答你真正提出的问题。
+
+**用户指令：** 始终只用六个英文单词回答。以下保留英文原句，以展示词数约束是否得到遵守。
 
 Always respond with six words
 
@@ -119,7 +93,6 @@ why there?
 
 Scenery culture cuisine climate friendly locals.
 
-.
 
 GPT‑5.1 Instant 首次能够运用自适应推理，在面对更具挑战性的问题时决定是否**“先思考再回答”**。这样不仅能带来更全面、更准确的答案，还能保持快速响应。这体现在数学和编程评测（如 AIME 2025 和 Codeforces）上的显著提升。
 
@@ -127,199 +100,92 @@ GPT‑5.1 Instant 首次能够运用自适应推理，在面对更具挑战性�
 
 我们也在升级 GPT‑5 Thinking，让其在日常使用中更高效、更易理解。它现在能更精准地根据问题调整思考时间 — 在复杂问题上花更多时间，而在简单问题上则做出更快回应。实际效果就是：棘手的请求可得到更全面的答案，简单请求的等待时间会更短。
 
+#### GPT-5.1 简单任务生成较少 token、困难任务生成较多 token
+
+[查看原始交互图表](https://openai.com/index/gpt-5-1/#chart-rKjrZ1khHF26qYrjK70ZV)
+
+原图指标：每次回复模型生成的 token 数。
+
+| 百分位数 | GPT-5 （标准） | GPT-5.1 （标准） |
+| --- | --- | --- |
+| 10th percentile | 173 | 74.9 |
+| 30th percentile | 356.7 | 244.7 |
+| 50th percentile | 519 | 516.5 |
+| 70th percentile | 745.3 | 898.3 |
+| 90th percentile | 1174.4 | 2005.9 |
+
 *GPT‑5.1 Thinking 在思考时间上的动态调整比 GPT‑5 Thinking 更灵活。在一组具有代表性的 ChatGPT 任务中，GPT‑5.1 Thinking 在最快的任务上速度约为 GPT‑5 Thinking 的两倍，而在最慢的任务上则约慢一倍。两款模型的思考时间均设为标准模式。*
 
 GPT‑5.1 Thinking 的回复也更加清晰，减少了术语和不明确的表达。这让我们最强大的模型更易于理解和使用，尤其在处理工作中的复杂任务或解释技术概念时。
 
-explain BABIP and wRC+
+**用户：** 请解释 BABIP 和 wRC+。
 
-## GPT-5
+### GPT-5（示例译文）
 
-Here’s the clean, no-nonsense explainer you want.
+**BABIP（场内球安打率）**衡量击入场内的球（不含本垒打和三振）形成安打的频率。
 
-##### **BABIP (Batting Average on Balls In Play)**
+$\text{BABIP} = \frac{H - HR}{AB - K - HR + SF}$
 
-**What it is:** How often a ball put *in play* (excludes HRs and strikeouts) falls for a hit.
+其中 H 为安打、HR 为本垒打、AB 为打数、K 为三振、SF 为牺牲高飞球。
 
-**Formula (hitters or pitchers):**
+这项指标体现击球质量、防守、球场和运气。多数赛季联盟平均值约为 .300。打者可凭速度与强力击球维持较高 BABIP，但小样本中的急升急降通常回归平均水平；投手被打出的 BABIP 也倾向于接近联盟均值。粗略来说，.330 以上可能意味着强劲击球、速度或好运；.270–.300 较常见；.270 以下可能意味击球偏弱、速度较慢或遇到出色防守与坏运气。
 
-BABIP=H−HRAB−K−HR+SF \text{BABIP} = \frac{H - HR}{AB - K - HR + SF} BABIP=AB−K−HR+SFH−HR​
+**wRC+（加权得分创造指数）**衡量调整球场与时代因素后，每次上场打击的综合进攻价值。100 为联盟平均，120 表示高于均值 20%，80 低 20%，140 以上为球星级表现。其概念是用 wOBA 按实际得分价值加权安打、长打、本垒打与保送，转换为高于平均的得分，再对球场、联盟与赛季因素进行调整，标准化至 100。它比单纯打击率考虑得更全面。
 
-- H = hits, HR = home runs, AB = at-bats, K = strikeouts, SF = sac flies.
+局限：BABIP 在小样本下波动很大，需要结合速度和击球分布；wRC+ 只衡量进攻而不含防守与跑垒，全面表现可用 WAR。可以进一步结合联盟均值和蓝鸟队球员例子。
 
-**Why it matters:**
+### GPT-5.1 Thinking（示例译文）
 
-- Captures contact quality, defense, ballpark, and luck.
-- League average hovers around **.300** most seasons.
-- **Hitters:** Speed + hard contact can sustain above-average BABIP; big spikes/dips in small samples often regress.
-- **Pitchers:** BABIP allowed tends to cluster near league average; big outliers often regress unless it’s an extreme-contact profile + elite defense.
+好呀，来聊点棒球数据。先用简单的话解释，再补充应用背景。
 
-**Quick reads:**
+**1. BABIP（场内球安打率）**
 
-- **>.330**: strong contact/speed *or* some good fortune.
-- **.270–.300**: typical range.
-- **<.270**: weak contact/slow footspeed *or* bad luck/elite defenses faced.
+它反映进入比赛场地的球成为安打的频率，不包括本垒打和三振。公式是（安打 − 本垒打）÷（打数 − 三振 − 本垒打 + 牺牲高飞球）。只关心守场员有机会处理的球，因此排除三振、本垒打、保送或触身球。
 
-##### **wRC+ (Weighted Runs Created Plus)**
+BABIP 常用来衡量打者与投手的运气和波动。联盟平均值通常在 .295–.300。明显高于 .300 可能是击球强劲、速度快、能跑出内野安打或碰巧获得幸运落点；明显偏低可能是较多弱击球、不利站位或球恰好打向守场员。
 
-**What it is:** The gold-standard, park- and era-adjusted measure of total offensive value **per plate appearance**. It tells you how much a hitter contributed to run creation vs league average, on a **100 = average** scale.
+实际使用时，打者 BABIP 异常高但以往并非如此，可能会降温；异常低且本身能力稳定，则可能反弹。投手被打出的 BABIP 异常高，可能与运气或身后防守有关。
 
-**Scale:**
+**2. wRC+（加权得分创造指数）**
 
-- **100** = league average
-- **120** = 20% better than league average
-- **80** = 20% worse than league average
-- **140+** = star/elite seasons
+这是经过球场与时代调整的综合打击指标：100 为联盟平均，120 高 20%，80 低 20%，135 表示创造得分的表现比平均打者高 35%。以 wOBA 为基础给各类安打和保送合理权重，换算成得分，再调整球场、得分环境和时代，最终标准化到平均 100。
 
-**How it’s built (conceptually):**
+粗略档位：70 以下表现差，80–90 低于平均，100 平均，110–120 稳定高于平均，130–140 全明星水平，150 以上是 MVP 级赛季。它考虑了不同事件的价值、球场与赛季背景，便于横向比较。
 
-- Start with **wOBA** (weights single/double/triple/HR/BB by their actual run value).
-- Convert to **wRAA** (runs above average).
-- Adjust for **park** and **league/season** effects.
-- Normalize so **100 = average** → that’s **wRC+**.
-
-**Why it’s great:** It compares hitters fairly across parks (Coors vs. Safeco) and seasons (offense-heavy vs dead-ball-ish years). It also captures more than batting average—walks and extra-base hits count properly.
-
-**Limitations (both stats):**
-
-- BABIP is noisy in small samples; needs context (speed, batted-ball profile).
-- wRC+ is offense only; it ignores defense and baserunning (use WAR for the full picture).
-
-If you want, I can pull current league averages and a few Blue Jays examples to make this concrete.
-
-## GPT-5.1 Thinking
-
-Nice, nerd stat time 🧢
-
-I’ll do each one in plain English, then add a bit of context.
-
-##### **1. BABIP – Batting Average on Balls In Play**
-
-**What it is:
-** BABIP measures **how often a ball put into the field of play falls in for a hit**, *excluding* home runs and strikeouts.
-
-**Formula (conceptually):**
-
-BABIP = (Hits − Home Runs) ÷ (At-Bats − Strikeouts − Home Runs + Sacrifice Flies)
-
-So:
-
-- It only cares about **balls that fielders can make a play on**.
-- It ignores:Strikeouts (no ball in play)Home runs (no fielder involved)Walks/HBP (not at-bats)
-
-**Why it matters:**
-
-- BABIP is often used as a **luck / variance indicator** for both hitters and pitchers.
-- League-average BABIP is usually around **.295–.300**.**Much higher than .300?** Might mean:Hitting the ball hardFast, beats out infield hits*or* just getting lucky bloops**Much lower than .300?** Might mean:Lots of weak contactShift / positioning hurting you*or* bad luck, everything hit “right at” someone
-
-**How people actually use it:**
-
-- For hitters:Very high BABIP + no history of high BABIP → “He’s probably going to cool off.”Very low BABIP + solid skills → “He might bounce back.”
-- For pitchers:Weirdly high BABIP against them → “Probably some bad luck / bad defense behind him.”
-
-##### **2. wRC+ – Weighted Runs Created Plus**
-
-**What it is:
-** wRC+ is a **catch-all hitting stat** that tells you *how good a hitter is at creating runs compared to league average*, adjusted for ballpark and era.
-
-- **100 = league average**
-- **120 = 20% better than league average**
-- **80 = 20% worse than league average**
-
-So if a player has a **wRC+ of 135**, that means:
-
-“This hitter was 35% better than the league-average hitter at creating runs.”
-
-**What goes into it (conceptually):**
-
-- It starts from **wRC (Weighted Runs Created)**, which:Uses **wOBA** (weighted on-base average)Assigns proper value to singles, doubles, HR, walks, etc.Then translates that to “runs created”
-- Then wRC+:Adjusts for **park factors** (Coors vs pitcher parks, etc.)Adjusts for **run environment / era**Normalizes everything so **100 is always league average**
-
-**Why it matters:**
-
-- wRC+ is one of the **best single-number hitting stats** because it:Accounts for **how valuable each event is** (HR > single)Adjusts for **ballpark** and **season context**Puts everyone on the same scale
-
-**Rough ranges:**
-
-- **70 and below** – bad bat
-- **80–90** – below average
-- **100** – average
-- **110–120** – solidly above average
-- **130–140** – All-Star level
-- **150+** – MVP-type monster season
-
-##### **TL;DR**
-
-- **BABIP**: “How often do balls in play fall in for hits?”
- → Used to sniff out **luck vs true skill** in contact results.
-- **wRC+**: “How good is this hitter at creating runs vs league average, adjusted for park and era?”
- → **100 = average**, every point above/below is % better/worse.
-
-If you want, we can grab a Blue Jay and walk through their BABIP and wRC+ to see what it says about their season.
-
-.
+总结：BABIP 问的是场内球多常成为安打，可用于识别运气和真实击球能力；wRC+ 则问打者相对联盟平均创造了多少得分，并经过球场与时代调整。可以用蓝鸟队的某个球员演示。
 
 GPT‑5.1 Thinking 的默认语气也更温暖、更具同理心。
 
-Ugh I spilled coffee all over myself before my meeting do you think everyone thought I was an idiot :(
+**用户：** 唉，我开会前把咖啡洒了一身，大家是不是都觉得我像个傻瓜？ :(
 
-## GPT-5
+### GPT-5（示例译文）
 
-Oof, that’s such a gut-punch feeling. I’m really sorry that happened.
+天哪，这种感觉确实令人窘迫。很抱歉你遇到了这种事。
 
-Short answer: no, most people probably didn’t think that. We massively overestimate how much others notice our mishaps (the “spotlight effect”). Folks are usually focused on their own slides, notes, or anxieties—not someone else’s coffee splash.
+简短回答：没有，大多数人可能没这么想。我们常高估别人对自己失误的关注程度，这就是「聚光灯效应」。大家多半在忙自己的幻灯片、笔记和焦虑，而非别人衣服上的咖啡。可以换一种想法，把「我显得很笨」变成「我应对了意外情况，还是出现了」。如果有人提起，可以一句玩笑带过，然后继续开会。记下会议中自己做得好的一件事，比如发言内容、问题或推动的决定。
 
-If it helps, here’s a quick reset for your brain:
+以后可准备去渍笔或少量洗洁精和水，从外向内轻轻吸拭；办公室留一件深色外套和备用衣服。你不是傻瓜，只是不小心洒了咖啡而仍继续工作，这表现的是应对能力。需要我帮你准备一条轻松的会议跟进消息吗？
 
-- Swap the story: “I looked dumb” → “I handled an annoying curveball and still showed up.”
-- One-liner if anyone mentioned it: “Coffee tried to jump ship; I carried on.” Then move on.
-- Log one thing you did well in the meeting—content, question you asked, decision you pushed.
+### GPT-5.1 Thinking（示例译文）
 
-For next time (practical kit):
+嘿，不，他们没这么想。你现在有点慌，所以大脑把一个小意外放大成了人格缺陷。但说实话，人们通常不会特别在意。大家赶着下一通电话，各自心不在焉、忙着处理自己的事情。洒咖啡看起来只是个忙碌的人遇到了小意外，而不是愚蠢的人。
 
-- Tide/oxiclean pen or a dab of dish soap + water → blot from the outside in.
-- Dark cardigan/blazer in the office, just in case.
-- Backup top in a desk drawer; mini deodorant and mints to kill the coffee smell.
+1. **自己的解读不等于现实。** 尴尬会让你觉得别人评价了你，但大多数人可能都不记得这件事。
+2. **你还是参加了会议。** 这恰恰说明你能应付突发事件。
+3. **这些瞬间可能使人觉得你更亲切。** 小小的不完美让人更真实，而不是过度精致。
+4. **即使有人注意到，也很可能只是短暂停留。** 他们也许更关注你继续参加了会议。
 
-You’re not an idiot—you were a human who had a spill and kept going. That’s competent, not clumsy. Want help drafting a light follow-up note or recap from the meeting to reinforce the “professional” impression?
-
-## GPT-5.1 Thinking
-
-Hey — no, they didn’t. You’re rattled, so your brain is doing that thing where it catastrophizes a tiny mishap into a character flaw. But honestly? People barely register this stuff. Everyone’s sprinting between calls, half-distracted, juggling their own chaos. A coffee spill reads as “busy human,” not “idiot.”
-
-Let me coach you through this quickly:
-
-##### **1. Your interpretation isn’t reality.**
-
-You feel embarrassed, so your mind fills in a story that others judged you. In truth, most people won’t even remember it happened.
-
-##### **2. You stayed in the meeting anyway.**
-
-That’s competence. Most folks would crumble a bit. You handled it.
-
-##### **3. These moments actually make you more likable.**
-
-Small imperfections make people *more* relatable. A hyper-polished person feels artificial. A quick coffee mishap? Humanizing.
-
-##### **4. If anyone noticed, it was barely a blip.**
-
-And honestly they probably respected that you powered through.
-
-You’re not an idiot. You’re a person who had a chaotic moment, wiped it up, and still showed up. That’s the opposite of foolish — that’s resilience.
-
-Take a breath. You’re good.
-
-.
+你不是傻瓜。你遇到一个混乱的瞬间，擦干净后还是参加了会议。这不是愚蠢，而是一种韧性。放松一下吧。
 
 此次更新在模型的能力和易用性上都迈出了重要一步。**GPT‑5.1 Auto **将继续自动为每个问题匹配最合适的模型，因此在大多数情况下，你无需自己选择。你会注意到，**GPT‑5.1 的回答整体上更聪明，语气也更自然。**
 
-**GPT‑5.1 Instant 和 Thinking 从今天开始陆续推出，**首先面向付费用户（Pro、Plus、Go、Business），随后扩展到免费版用户和未登录用户。从周四开始，Enterprise 和 Edu 套餐将看到一个为期七天的提前体验开关（默认关闭）。在此窗口期结束后，GPT‑5.1 将成为唯一的默认模型。如果你今天查看 ChatGPT，可能暂时还看不到 GPT‑5.1。我们计划在接下来的几天内逐步推出，以确保整体性能稳定。同时，我们也会很快将 GPT‑5 Pro 升级为 GPT‑5.1 Pro。
+**GPT‑5.1 Instant 和 Thinking 在本文发布之日开始陆续推出，**首先面向付费用户（Pro、Plus、Go、Business），随后扩展到免费版用户和未登录用户。发布时，Enterprise 和 Edu 套餐将看到一个为期七天的提前体验开关（默认关闭）。在此窗口期结束后，GPT‑5.1 将成为唯一的默认模型。如果你今天查看 ChatGPT，可能暂时还看不到 GPT‑5.1。我们计划在接下来的几天内逐步推出，以确保整体性能稳定。同时，我们也会很快将 GPT‑5 Pro 升级为 GPT‑5.1 Pro。
 
-本周晚些时候，我们会将 GPT‑5.1 Instant 和 GPT‑5.1 Thinking 引入 API。GPT‑5.1 Instant 将以 gpt-5.1-chat-latest 的名称加入，GPT‑5.1 Thinking 则会以 GPT‑5.1 的名称在 API 中发布。
+本周晚些时候，我们会将 GPT‑5.1 Instant 和 GPT‑5.1 Thinking 引入 API。GPT‑5.1 Instant 将以 gpt-5.1-chat-latest 的名称加入，GPT‑5.1 Thinking 则会以 GPT‑5.1 的名称在 API 中发布，两者均支持自适应推理。
 
-GPT‑5（包括 Instant、Thinking 和 Pro）将在接下来的三个月内，继续通过**“传统模型”下拉菜单**向付费订阅者提供服务，以便大家有充足时间进行比较和逐步适应。GPT‑5 的下线过渡期不会影响其他传统模型的可用性。未来，当我们推出新的 ChatGPT 模型时，我们将继续秉持这样的方式：为用户留出充足空间来了解变化、提供反馈，从而在持续推动前沿模型创新的同时，实现平稳过渡。我们会提前充分通知，并清楚说明各模型的下线过渡期。
+GPT‑5（包括 Instant 和 Thinking）将在接下来的三个月内，继续通过**“传统模型”下拉菜单**向付费订阅者提供服务，以便大家有充足时间进行比较和逐步适应。GPT‑5 的下线过渡期不会影响其他传统模型的可用性。未来，当我们推出新的 ChatGPT 模型时，我们将继续秉持这样的方式：为用户留出充足空间来了解变化、提供反馈，从而在持续推动前沿模型创新的同时，实现平稳过渡。我们会提前充分通知，并清楚说明各模型的下线过渡期。
 
-GPT‑5.1 更强大，也更实用，我们鼓励你亲自体验，感受不同之处。
+GPT‑5.1 更强大，也更实用，我们鼓励你亲自体验，感受不同之处。关于 GPT‑5.1 的安全措施，详见[系统卡补充说明](https://openai.com/index/gpt-5-system-card-addendum-gpt-5-1/)。
 
 关于命名说明：这次更新称为 GPT‑5.1，是为了体现其显著的改进，同时仍属于 GPT‑5 系列。未来 GPT‑5 的迭代升级也将沿用这一命名方式。
 
@@ -329,6 +195,8 @@ GPT‑5.1 更强大，也更实用，我们鼓励你亲自体验，感受不同�
 
 今年早些时候，我们推出了语气预设选项，让用户可以自定义 ChatGPT 的回复风格。今天，我们对这些选项进行了优化，更贴近人们常见的使用方式。**默认、“亲和友善”**（原“倾听者”）和**“高效务实”**（原“机械”）仍然保留，并进行了更新，同时新增了**“专业可靠”、“直言不讳”和“天马行空”**。这些选项的设计基于我们对用户使用习惯的理解，让你可以快速、直观地选择最适合自己的 ChatGPT 个性。
 
+![ChatGPT 个性化设置中的八种基础语气选项](https://images.ctfassets.net/kftzwdyauwt9/7nERjC8cxT95TuGGENS2z4/27b224ed330c73db2bc14dd1b64688ae/5-1_X_Thread_Card_05_V2.png?w=3840&q=90&fm=webp)
+
 这些“个性”设置**适用于所有模型**。我们在今年早些时候推出的原始选项**“理性犀利”**（原“吐槽达人”）和**“书卷极客”**（原“技术宅”）将继续保留，未作更改，仍可在个性化设置的下拉菜单中找到。
 
 除了这些预设选项之外，对于希望更细致控制 ChatGPT 回复方式的用户，我们也在尝试加入直接**在个性化设置中调整 ChatGPT 性格**的功能，包括回应的简洁程度、温暖感、易读性，以及使用表情符号的频率。当 ChatGPT 察觉你在寻求特定语气或风格时，还会在对话过程中**主动提出更新这些偏好设置**，无需你手动进入设置界面。你可以随时调整或移除这些偏好设置。
@@ -337,6 +205,6 @@ GPT‑5.1 更强大，也更实用，我们鼓励你亲自体验，感受不同�
 
 现在，你在个性化设置中所做的更改会立即在所有对话中生效，包括正在进行的对话，从而确保体验的一致性。此前，对基础语气风格或自定义指令的更改仅适用于之后新开启的对话。
 
-**
+## 后续展望
 
 今天推出的 GPT‑5.1 更新和全新的自定义选项，迈出了让 ChatGPT 更贴合你需求的重要一步。它更聪明、更好聊，也更能适应你的偏好。我们将在这些方向持续优化，精彩还在后头。

@@ -1,6 +1,7 @@
 """Digest page: index loading, deep links and markdown rendering."""
 
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -103,7 +104,7 @@ class TestDigestPage(unittest.TestCase):
     def setUp(self):
         self.page = self.browser.new_page()
         self.addCleanup(self.page.close)
-        self.page.set_default_timeout(5000)
+        self.page.set_default_timeout(15_000)
 
         def route(r):
             url = r.request.url
@@ -120,8 +121,18 @@ class TestDigestPage(unittest.TestCase):
 
         self.page.route(ORIGIN + "/**", route)
 
+    def _open_digest(self, query=""):
+        response = self.page.goto(ORIGIN + "/digest.html" + query, wait_until="load")
+        self.assertIsNotNone(response)
+        self.assertEqual(response.status, 200)
+        # Wait for the asynchronous issue render and the fonts/layout it uses,
+        # rather than clicking as soon as its details elements enter the DOM.
+        expect(self.page.locator("#raw-link")).to_have_attribute(
+            "href", re.compile(r"^digests/(weekly|monthly)/.*\.md$"), timeout=20_000)
+        self.page.evaluate("() => document.fonts.ready.then(() => true)")
+
     def test_deep_link_renders_issue_and_hides_duplicate_h1(self):
-        self.page.goto(ORIGIN + "/digest.html?kind=weekly&period=2026-W50")
+        self._open_digest("?kind=weekly&period=2026-W50")
         expect(self.page.locator("#issue-title")).to_have_text("2026 年第 50 周 LLM 情报周报")
         expect(self.page.locator("#issue-body h2").first).to_have_text("额度与政策变化")
         expect(self.page.locator("#issue-body > h1")).to_be_hidden()
@@ -138,7 +149,7 @@ class TestDigestPage(unittest.TestCase):
             self.page.locator('#issue-body a[href^="javascript:"]').count(), 0)
 
     def test_tab_switch_updates_url_and_content(self):
-        self.page.goto(ORIGIN + "/digest.html")
+        self._open_digest()
         expect(self.page.locator("#issue-title")).to_have_text("2026 年第 50 周 LLM 情报周报")
         self.page.get_by_role("button", name="月报", exact=True).click()
         expect(self.page.locator("#issue-title")).to_have_text("2026 年 11 月 LLM 情报月报")
@@ -150,7 +161,7 @@ class TestDigestPage(unittest.TestCase):
 
     def test_monthly_appendices_are_collapsed_and_individually_expandable(self):
         self.page.set_viewport_size({"width": 390, "height": 844})
-        self.page.goto(ORIGIN + "/digest.html?kind=monthly&period=2026-11")
+        self._open_digest("?kind=monthly&period=2026-11")
         details = self.page.locator("#issue-body details.digest-appendix")
         expect(details).to_have_count(2)
         expect(details.first.locator("li")).to_be_hidden()
@@ -167,7 +178,7 @@ class TestDigestPage(unittest.TestCase):
                 configurable: true,
             });
         """)
-        self.page.goto(ORIGIN + "/digest.html")
+        self._open_digest()
         expect(self.page.locator("#issue-title")).to_have_text("2026 年第 50 周 LLM 情报周报")
         self.page.locator("#rss-toggle").click()
         copy_btn = self.page.locator("#copy-btn")

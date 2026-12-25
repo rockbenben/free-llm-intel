@@ -5,30 +5,11 @@ original_title: Ecom-RLVE: Adaptive Verifiable Environments for E-Commerce Conve
 url: https://huggingface.co/blog/ecom-rlve
 date: 2026-04-16
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: eebbdde3620c
+body_sha: 7aecb8b660f3
 ---
-
-# Ecom-RLVE: Adaptive Verifiable Environments for E-Commerce Conversational Agents
-
-					April 16, 2026
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 > TL;DR — We extend the RLVE framework from single-turn reasoning puzzles to multi-turn, tool-augmented e-commerce conversations. EcomRLVE-GYM provides 8 verifiable environments — product discovery, substitution, cart building, returns, order tracking, policy QA, bundle planning, and multi-intent journeys — each with procedural problem generation, a 12-axis difficulty curriculum, and algorithmically verifiable rewards. We train a Qwen 3 8B model with DAPO over 300 steps and present early results demonstrating that environment scaling and adaptive difficulty transfer to agentic, real-world task completion.
 
@@ -57,6 +38,8 @@ Every signal above can be evaluated by a program with access to the hidden groun
 ## What a training episode looks like
 
 Before we explain the framework, here is what a single EcomRLVE episode looks like at difficulty `d = 4`. The environment generates a hidden goal, a simulated user opens the chat, and the agent must use tools to satisfy the request. Every action is verified algorithmically — no LLM judge required.
+
+![Sample Episode](https://cdn-uploads.huggingface.co/production/uploads/6893dd21467f7d2f5f358a95/qDXS-CPl8DT4JN6Uq6nrt.png)
 
 The reward is fully computed by code: F1 over `(product, variant, qty)` tuples, an efficiency bonus for finishing in fewer turns, and a hallucination check that every recommended product ID was actually retrieved. If the agent had picked the Lightning variant instead of USB-C, the simulated user would have corrected it mid-dialogue — and the F1 would have dropped.
 
@@ -131,9 +114,9 @@ The agent uses six tools to accomplish this:
 
 The generator samples 1–5 target products (scaling in difficulty with `d`), each potentially requiring a specific variant (USB-C vs Lightning, Matte vs Glossy) and a quantity > 1. The agent must:
 
-- Search the catalog to find each product
-- Call `catalog.get_variants` to see available options
-- Add the correct `(product_id, variant_id, qty)` tuples to the cart
+1. Search the catalog to find each product
+2. Call `catalog.get_variants` to see available options
+3. Add the correct `(product_id, variant_id, qty)` tuples to the cart
 
 ### Why variants matter
 
@@ -222,15 +205,15 @@ We saw progressive growth in difficulty reached, confirming that adaptive schedu
 
 Run a live episode directly in your browser using the embedded demo below. Here is how to get started:
 
-- **Pick an environment** from the dropdown (e.g., `E_CART` for cart building or `E_PD` for product discovery).
-- **Set a difficulty** — `0` is a simple single-constraint task; `6+` introduces missing information, noisy retrieval, and variant selection.
-- **Click "Reset Episode"** — the simulated user will open with a shopping request.
-- You are the agentnow: Make tool calls, analyse outputs and submit the final list of product ids.
-- Click **"Reset Episode"** between runs to start a fresh scenario.
+1. **Pick an environment** from the dropdown (e.g., `E_CART` for cart building or `E_PD` for product discovery).
+2. **Set a difficulty** — `0` is a simple single-constraint task; `6+` introduces missing information, noisy retrieval, and variant selection.
+3. **Click "Reset Episode"** — the simulated user will open with a shopping request.
+4. You are the agentnow: Make tool calls, analyse outputs and submit the final list of product ids.
+5. Click **"Reset Episode"** between runs to start a fresh scenario.
 
 ## Resources
 
-[![Models](https://img.shields.io/badge/%F0%9F%A4%97%20Models-WUFUS-blue)](https://huggingface.co/collections/owlgebra-ai/wufus) [![Data](https://img.shields.io/badge/%F0%9F%A4%97%20Catalog%20Data-Amazebay2M-yellow)](https://huggingface.co/datasets/owlgebra-ai/Amazebay-catalog-2M) [![Code](https://img.shields.io/badge/Github-Code-black)](https://github.com/owlgebra-ai/EcomRLVE-Gym) [![Demo](https://img.shields.io/badge/%F0%9F%A4%97-Space-red)](https://huggingface.co/spaces/owlgebra-ai/EcomRLVE-Gym)
+[Models](https://huggingface.co/collections/owlgebra-ai/wufus) [Data](https://huggingface.co/datasets/owlgebra-ai/Amazebay-catalog-2M) [Code](https://github.com/owlgebra-ai/EcomRLVE-Gym) [Demo](https://huggingface.co/spaces/owlgebra-ai/EcomRLVE-Gym)
 
 The environments, verifiers, and training configs are all open-source:
 
@@ -251,25 +234,9 @@ print(f"{len(catalog)} products loaded")
 
 ## References
 
-- Zeng, Z., Ivison, H., Wang, Y., et al. (2025). *RLVE: Scaling Up Reinforcement Learning for Language Models with Adaptive Verifiable Environments.* ICML 2025. [arXiv:2511.07317](https://arxiv.org/abs/2511.07317)
-- Yu, Q., Zhang, Z., Zhu, R., et al. (2025). *DAPO: An Open-Source LLM Reinforcement Learning System at Scale.* [arXiv:2503.14476](https://arxiv.org/abs/2503.14476)
-- Shao, Z., Wang, P., Zhu, Q., et al. (2024). *DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models.* [arXiv:2402.03300](https://arxiv.org/abs/2402.03300)
-- DeepSeek-AI. (2025). *DeepSeek-R1: Incentivizing Reasoning in LLMs through Reinforcement Learning.* Nature.
-- Meta AI. (2024). *Llama 3.1: A Foundation Model for General Intelligence.* [llama.meta.com](https://llama.meta.com)
-- Qwen Team. (2025). *Qwen3 Technical Report.* [arXiv:2505.09388](https://arxiv.org/abs/2505.09388)
-
-### Community
-
-
-
-
-
-
-
-
-
-## Datasets mentioned in this article 1
-
-## Spaces mentioned in this article 1
-
-## Collections mentioned in this article 1
+1. Zeng, Z., Ivison, H., Wang, Y., et al. (2025). *RLVE: Scaling Up Reinforcement Learning for Language Models with Adaptive Verifiable Environments.* ICML 2025. [arXiv:2511.07317](https://arxiv.org/abs/2511.07317)
+2. Yu, Q., Zhang, Z., Zhu, R., et al. (2025). *DAPO: An Open-Source LLM Reinforcement Learning System at Scale.* [arXiv:2503.14476](https://arxiv.org/abs/2503.14476)
+3. Shao, Z., Wang, P., Zhu, Q., et al. (2024). *DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models.* [arXiv:2402.03300](https://arxiv.org/abs/2402.03300)
+4. DeepSeek-AI. (2025). *DeepSeek-R1: Incentivizing Reasoning in LLMs through Reinforcement Learning.* Nature.
+5. Meta AI. (2024). *Llama 3.1: A Foundation Model for General Intelligence.* [llama.meta.com](https://llama.meta.com)
+6. Qwen Team. (2025). *Qwen3 Technical Report.* [arXiv:2505.09388](https://arxiv.org/abs/2505.09388)

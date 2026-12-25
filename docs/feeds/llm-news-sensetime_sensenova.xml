@@ -19,63 +19,52 @@
 <p><a href="https://oss.sensetime.com/strapi/uploads/external_15a501442c85e3f3d78ea98a_001_wechat_video_wxv_4839019504334553088_dbd849ca06.mp4">观看原文视频 1</a></p>
 <p>SenseNova Decision 4B 模型控制车辆在 SuperTuxKart 游戏中获胜（加速演示）</p>
 <p>这背后考验的，不只是 AI 的视觉理解能力，更是它能否在复杂环境中快速判断、及时行动。</p>
-<p>今天，我们正式发布<strong>轻量级开源全模态决策与定位模型</strong><strong>商汤日日新 SenseNova Decision 4B</strong>。</p>
+<p>今天，我们正式发布<strong>轻量级开源全模态决策与定位模型商汤日日新 SenseNova Decision 4B</strong>。</p>
 <p>不同于以内容生成和复杂推理为主的通用多模态模型，SenseNova Decision 模型更专注于信息理解、判断和决策，能够根据输入的文本、图像等信息，快速输出判断结果、分类选项、目标位置或操作指令。</p>
 <p><strong>核心特点是：快、准、便宜。</strong></p>
 <ul><li><strong>快：</strong>毫秒级响应，直接输出决策结果，减少冗长的文本生成过程。</li><li><strong>准：</strong>具备较强的语义理解和判断能力，支持开放语义分类、目标检测等任务。</li><li><strong>便宜：</strong>4B 轻量级模型，支持消费级显卡本地部署，API 调用成本低。</li></ul>
-<p>在国际权威决策榜 Decision Index 0.4.1 中，<strong>SenseNova Decision 4B 综合得分达到 77.41，</strong><strong>视觉决策成绩在同量级模型中位居全球第一，超越 TypeSafe Jev 1.14、Google Gemini Decision 1 与 OpenAI GPT-6 Luna 等国际主流闭源决策模型</strong>。还以更小参数完成对 27B–31B 模型的跨级超越。</p>
+<p>在国际权威决策榜 Decision Index 0.4.1 中，<strong>SenseNova Decision 4B 综合得分达到 77.41，视觉决策成绩在同量级模型中位居全球第一，超越 TypeSafe Jev 1.14、Google Gemini Decision 1 与 OpenAI GPT-6 Luna 等国际主流闭源决策模型</strong>。还以更小参数完成对 27B–31B 模型的跨级超越。</p>
 <p><img src="https://oss.sensetime.com/strapi/uploads/external_15a501442c85e3f3d78ea98a_002_external_image_2_3085fad6e5.png" alt=""></p>
 <p><em>SenseNova Decision 4B 在 Decision Index 0.4.1 文本与视觉公开双榜上的综合得分对比。</em></p>
-<p><strong>01</strong></p>
-<p><strong>像反射神经一样快速决策</strong></p>
+<h2>像反射神经一样快速决策</h2>
 <p>在真实游戏交互测试中，SenseNova Decision 4B 展现了<strong>接近条件反射式的视觉决策能力。</strong>模型不需要输出文本推理，直接读取游戏画面，判断当前局势，并将决策转化为真实的键盘操作，实现从视觉感知到动作执行的闭环。</p>
-<p>案例1</p>
-<p>CS 风格的 3D 战术游戏</p>
+<h3>案例 1：CS 风格的 3D 战术游戏</h3>
 <p>模型能够实时识别敌方目标，直接完成第一人称视角控枪与键盘操作，驱动准星完成搜索、瞄准与开火判定，实机闭环完成 5 次击杀、15 次射线命中。</p>
 <p><img src="https://oss.sensetime.com/strapi/uploads/external_15a501442c85e3f3d78ea98a_003_external_image_3_f3fd8f16ff.gif" alt=""></p>
 <p><em>SenseNova Decision 4B 模型实时识别敌方目标并驱动准星完成搜敌、瞄准与 5 次击杀（加速演示）</em></p>
-<p><strong>02</strong></p>
-<p><strong>找准目标、直接定位视频事件</strong></p>
+<h2>找准目标、直接定位视频事件</h2>
 <p><strong>除了实时游戏交互，图像和视频中的精准定位，也是企业视觉智能应用的重要需求。传统目标检测方法依赖预先定义的标签。当需要识别一个新目标或者特定对象时，往往需要重新标注数据、调整规则甚至训练模型。面对多个相似目标，也容易出现误识别和误框选。SenseNova Decision 4B 则支持开放语义目标识别</strong>，可以直接理解自然语言中的目标描述、限定条件和空间关系，在复杂画面中定位符合要求的对象，并同步输出目标边界框和定位质量评估。</p>
-<p>案例2</p>
-<p>在真实多车道高速公路画面中识别框选车型</p>
+<h3>案例 2：在真实多车道高速公路画面中识别框选车型</h3>
 <p>下图左侧采用传统 YOLO 检测，能够识别并框选画面中的 11 辆汽车，但难以直接区分用户指定的车型、颜色、车道和行驶方向。右侧 SenseNova Decision 4B 则可以根据自然语言指令，在多个干扰目标中精准找到符合条件的车辆，如“对向车道行驶的白色货车”。</p>
 <p><img src="https://oss.sensetime.com/strapi/uploads/external_15a501442c85e3f3d78ea98a_004_external_image_4_987812476b.png" alt=""></p>
 <p><em>真实多车道高速实景中，SenseNova Decision 4B 按自然语言指令一步精准定位</em></p>
-<p>案例3</p>
-<p>在复杂混乱的具身智能相关场景中精准框选目标</p>
+<h3>案例 3：在复杂混乱的具身智能相关场景中精准框选目标</h3>
 <p>桌面上同时有多个水瓶、水杯，SenseNova Decision 4B 能根据中文描述中的状态和方位关系，精准定位指定目标，而不需要提前为每种物体组合设置固定标签。</p>
 <p><img src="https://oss.sensetime.com/strapi/uploads/external_15a501442c85e3f3d78ea98a_005_external_image_5_e63515f2e2.png" alt=""></p>
 <p><em>在杂乱桌面画面中，SenseNova Decision 4B 能按中文状态与方位描述精准框出目标</em></p>
 <p>要在长视频内容中，如新闻栏目、商品演示等，定位「某事件发生在什么时候」也是一个常见的需求。</p>
 <p>传统方法处理成本高，容易出现时间格式错误、起止时间逻辑不一致等问题。<strong>SenseNova Decision 4B 能直接理解自然语言描述的事件，还能在单次前向推理中输出对应的起止时间区间，并附带置信度。</strong></p>
-<p>案例4</p>
-<p>在长视频中准确定位事件发生的时间目标</p>
+<h3>案例 4：在长视频中准确定位事件发生的时间目标</h3>
 <p>在视频样片定位实测中，SenseNova Decision 4B 模型的时序重合度达到 0.737–0.872，定位结果能够实现接近秒级的时间对齐。</p>
 <p>这意味着，用户不必再反复拖拉进度条寻找目标片段，只需描述想查找的事件，模型直接给出对应时间范围，为视频检索、安防巡检、内容审核和自动剪辑等应用提供支持。</p>
 <p><img src="https://oss.sensetime.com/strapi/uploads/external_15a501442c85e3f3d78ea98a_006_external_image_6_3f1ea67056.png" alt=""></p>
 <p><em>SenseNova Decision 4B 能够根据描述，在视频中准确定位事件发生时间</em></p>
-<p><strong>03</strong></p>
-<p><strong>让决策能力进入真实业务</strong></p>
+<h2>让决策能力进入真实业务</h2>
 <p>在大量企业场景中，AI 每天需要处理的都是高频、重复且具有明确判断标准的任务。需要模型能快速识别问题、判断是否符合标准，并给出明确的处理结果，而不需要每次都进行复杂的长文本推理。</p>
 <p>SenseNova Decision 4B 将文本判断、视觉识别、空间定位和置信度评估整合在同一模型中，使企业能够通过自然语言描述调整识别标准，而不必为每一种新任务重新训练一套专用模型。</p>
-<p>案例5</p>
-<p>工地和园区安全巡检</p>
+<h3>案例 5：工地和园区安全巡检</h3>
 <p>模型可以识别人员是否规范佩戴安全帽、通道是否被占用，以及设备区域是否存在烟火隐患，并同步框选异常区域，辅助系统进行风险拦截。</p>
 <p><img src="https://oss.sensetime.com/strapi/uploads/external_15a501442c85e3f3d78ea98a_007_external_image_7_0f8f81f1d6.png" alt=""></p>
 <p><em>工地与园区安全巡检实测：零样本识别规范戴帽、未戴安全帽违规、通道占用与设备烟火隐患并同步框出故障区域。</em></p>
-<p>案例6</p>
-<p>物流和生鲜品控场景</p>
+<h3>案例 6：物流和生鲜品控场景</h3>
 <p>模型能够区分完好与破损的包裹、新鲜与腐烂的果品，直接输出放行或拦截判断，减少人工逐件检查的工作量。</p>
 <p><img src="https://oss.sensetime.com/strapi/uploads/external_15a501442c85e3f3d78ea98a_008_external_image_8_73336fb396.png" alt=""></p>
 <p><em>物流包裹与生鲜品控实测：一眼区分完好箱与破损湿塌包裹、新鲜草莓与霉变腐烂果品，直接输出放行或拦截决策。</em></p>
-<p>案例7</p>
-<p>AIGC 内容生产领域</p>
+<h3>案例 7：AIGC 内容生产领域</h3>
 <p>模型可以承担漫剧分镜的自动质检任务。面对大量生成的分镜图片，它能够对照角色设定参考图，识别眉心额饰、肩甲、瞳色等细节是否发生偏移，将符合设定的画面自动筛选入库，并拦截存在设定漂移的分镜。</p>
 <p><img src="https://oss.sensetime.com/strapi/uploads/external_15a501442c85e3f3d78ea98a_009_external_image_9_7ec45f511e.png" alt=""></p>
 <p><em>漫剧分镜角色一致性秒筛实测：对比设定参考图与同画风近景分镜，对保持眉心额饰、金狮肩甲与深棕瞳色的分镜自动入库，对额饰缺失、银甲换装与蓝瞳漂移的细微偏差帧即时拦截。</em></p>
-<p><strong>04</strong></p>
-<p><strong>单步推理：低延迟、低成本、高效决策</strong></p>
+<h2>单步推理：低延迟、低成本、高效决策</h2>
 <p>SenseNova Decision 4B 将传统需要逐字生成的判断过程，转化为一次前向推理完成的决策任务。</p>
 <p>模型采用统一的单步多模态决策架构，通过专用决策读出头直接输出候选概率分布，并由定位分支直接回归图像坐标和视频时间区间，无需经历自回归解码过程，从而降低推理延迟和显存开销。</p>
 <p>在架构设计上，模型通过混合注意力机制兼顾长上下文处理与全局语义理解，并结合教师监督蒸馏、概率校准和多任务解耦训练，进一步提升决策准确性与置信度可靠性。</p>
@@ -89,12 +78,11 @@
 <p>在成本方面，基于 47 项企业 Agent 技能路由实测，模型百万次调用算力成本约为 391–489 元，相比主流旗舰与轻量通用大模型降低 83.9%–99.8%。通过将高频、明确的判断任务交由轻量决策模型处理，企业能够减少大模型不必要的调用，进一步优化整体 AI 应用成本。</p>
 <p><img src="https://oss.sensetime.com/strapi/uploads/external_15a501442c85e3f3d78ea98a_012_external_image_12_efceb95c7a.png" alt=""></p>
 <p><em>真实 47 项企业 Agent 技能路由实测：对比百万次调用算力成本、响应延迟与筛选准确率。</em></p>
-<p><strong>05</strong></p>
-<p><strong>开源与 API 开放</strong></p>
+<h2>开源与 API 开放</h2>
 <p><strong>SenseNova Decision 4B 全面开源</strong>：开源4B模型全量权重与代码仓库，公开推理代码与官方评测复现脚本；可单卡私有化部署，数据全程不出域，免去公网往返延迟。</p>
-<ul><li>&lt;u&gt;Github：&lt;/u&gt;https://github.com/OpenSenseNova/SenseNova-Decision/tree/main</li><li>&lt;u&gt;HF:&lt;/u&gt;https://huggingface.co/sensenova/SenseNova-Decision-4B</li><li>&lt;u&gt;HF-GGUF:&lt;/u&gt;https://huggingface.co/sensenova/SenseNova-Decision-4B-GGUF</li></ul>
+<ul><li>GitHub：https://github.com/OpenSenseNova/SenseNova-Decision/tree/main</li><li>HF：https://huggingface.co/sensenova/SenseNova-Decision-4B</li><li>HF-GGUF：https://huggingface.co/sensenova/SenseNova-Decision-4B-GGUF</li></ul>
 <p><strong>SenseNova Decision 4B 模型 API 服务版本，近期将同步上线 SenseNova Token Plan</strong>：实现百毫秒级推理性能，降低高频决策任务的调用成本。</p>
-<ul><li><strong>&lt;u&gt;商汤 SenseNova Token Plan&lt;/u&gt;</strong>，注册用户可限免体验（含使用教程）：https://platform.sensenova.cn/docs</li></ul>]]></content:encoded>
+<ul><li><strong>商汤 SenseNova Token Plan</strong>，注册用户可限免体验（含使用教程）：https://platform.sensenova.cn/docs</li></ul>]]></content:encoded>
     </item>
     <item>
       <title>SenseNova 6.9 Flash 正式发布：让创作走向立体，让智能迈向现实</title>

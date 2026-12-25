@@ -5,14 +5,16 @@ original_title: Modular: Structured Mojo Kernels Part 1
 url: https://www.modular.com/blog/structured-mojo-kernels-part-1-peak-performance-half-the-code
 date: 2026-03-05
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 3b024794fabd
+body_sha: 11dd78f618a2
 ---
 
-# Structured Mojo Kernels 第 1 篇——峰值性能，一半代码
+Fabio Riccardi, Modular Kernel Team
+
+![](https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/69a8746e3157610591420126_Gemini_Generated_Image_q348bqq348bqq348.jpeg)
 
 ## GPU 编程不必这么难
 
@@ -28,17 +30,15 @@ Structured Mojo Kernels 是实际的成果。它是一套围绕关注点分离�
 
 💡
 
-自己动手试试：本系列提到的所有 Mojo kernels 均可在
-
-Modular 仓库
-
-中找到。
+自己动手试试：本系列提到的所有 Mojo kernel 均可在 [Modular 仓库](https://github.com/modular/modular) 找到。
 
 ## 解法：结构化的 kernel 架构
 
 Structured Mojo Kernels 把 kernel 逻辑组织为三个核心组件，由一个共享的配置层和一个共享的数据管理层统一起来。
 
-Structured Kernel Architecture
+![结构化内核架构图](https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/69a24ce17a28546386ee768b_Structured_Kernel_Architecture-2026-02-27-171856.png)
+
+结构化内核架构图
 
 每个组件职责单一、接口明确：
 
@@ -64,9 +64,7 @@ Structured Kernel Architecture
 
 有了结构化组件，这些改动几乎全部集中在一个地方：代表组件间传递数据的 “payload” 结构。
 
-mojo
-
-```
+```mojo
 # Monolithic Kernel: Scattered changes across 3000+ lines
 
 # Structured Kernel: Localized changesstruct BlockScaledTilePayload[...](TilePayload):
@@ -84,9 +82,7 @@ var sfb_tiles: Pointer[...]  # NEW: Scale factor B
 
 要看清结构为何重要，先看看真实 CUTLASS SM100 kernel 里流水线的搭建过程。kernel 必须初始化 6 个独立的流水线对象，每个都要显式角色分配、到达计数、事务字节与 barrier 配置：
 
-c++
-
-```
+```c++
 // CUTLASS SM100 kernel: pipeline setup.
 // Each pipeline needs: Params struct, role assignment per warp category,
 // arrival counts, transaction bytes, initializing warp ID, and construction.
@@ -206,9 +202,7 @@ var load_order_barrier = LoadOrderBarrier(smem.get_load_order_barrier().ptr)
 
 在结构化 Mojo kernel 中，角色分配与到达计数被编码进编译期参数，从 kernel 主体中彻底消失。CUTLASS 中需要 100 多行显式配置的同一套流水线搭建，在这里变成：
 
-mojo
-
-```
+```mojo
 # Structured Mojo: pipeline setup
 var tile_payload = Self.TilePayload(smem.act_tiles(), smem.filter_tiles())
 var input_pipeline = Self.InputTilePipeline(
@@ -222,9 +216,7 @@ var ctx = Self.Context(smem.pipelines.tmem_addr())
 
 GPU kernel 最大的 bug 来源是流水线同步。在 CUTLASS 的 MMA warp 中，程序员要手工分配 TMEM、获取并提交流水线 stage、还要处理多步的释放序列：
 
-c++
-
-```
+```c++
 // CUTLASS SM100 kernel: MMA warp
 else if (is_participant.mma) {
   // Manual TMEM allocation
@@ -283,9 +275,7 @@ else if (is_participant.mma) {
 
 在结构化 Mojo kernel 中，上下文管理器让错误的同步根本无法被表达：
 
-mojo
-
-```
+```mojo
 # Structured Mojo: MMA warp
 if WarpRole.is_mma():
     var tmem = Self.Tmem.allocate(smem.pipelines.tmem_addr())
@@ -341,13 +331,13 @@ Mojo 的编译期元编程与 RAII 模式确保这些抽象不留任何运行时
 本文介绍了架构与动机。接下来三篇进入细节：
 
 - [**第 2 篇：三根支柱。**](https://www.modular.com/blog/structured-mojo-kernels-part-2-the-three-pillars)用真实代码讲解 TileIO、TilePipeline 与 TileOp：每个组件如何工作、接口为何这样设计、它们如何组合成完整 kernel。
-- [**第 3 篇：组合的实践**](https://www.modular.com/blog/structured-mojo-kernels-part-3-composition-in-practice)**。**把架构扩展到 conv2d、block-scaled matmul 与其他苛刻的 kernel 变体。
-- [**第 4 篇：可移植性与前路**](https://www.modular.com/blog/structured-mojo-kernels-part-4-portability-and-the-road-ahead)**。**同样的结构化模式如何映射到 NVIDIA Blackwell 与 AMD MI300X，底层硬件改变时什么会变。
+- [**第 3 篇：组合的实践**](https://www.modular.com/blog/structured-mojo-kernels-part-3-composition-in-practice)。把架构扩展到 conv2d、block-scaled matmul 与其他苛刻的 kernel 变体。
+- [**第 4 篇：可移植性与前路**](https://www.modular.com/blog/structured-mojo-kernels-part-4-portability-and-the-road-ahead)。同样的结构化模式如何映射到 NVIDIA Blackwell 与 AMD MI300X，底层硬件改变时什么会变。
 
 ## TL;DR
 
 - **生产级 GPU kernel 难写，更难维护。**现代硬件要求对流水线、barrier 与内存做显式软件编排。现有框架的回应是巨大的复杂度。
-- **Structured Mojo Kernels 分离关注点。**TileIO、TilePipeline 与 TileOp 各守一责，接口干净。改动保持局部。新 kernel 变体由既有组件组合而成。
-- **上下文管理器消除同步 bug。**管理流水线转换的 `with` 块让错误顺序在源码里无法表达。
-- **零成本抽象是真的。**Mojo 的编译期元编程与 RAII 模式让结构在运行时消失。代码少 48%，性能相同。
-- **轻量、可移植、开放。**约 7K 行库代码，跑在 NVIDIA 与 AMD 上，可在 [Modular 仓库](https://github.com/modular/modular)获取。
+2. **Structured Mojo Kernels 分离关注点。**TileIO、TilePipeline 与 TileOp 各守一责，接口干净。改动保持局部。新 kernel 变体由既有组件组合而成。
+3. **上下文管理器消除同步 bug。**管理流水线转换的 `with` 块让错误顺序在源码里无法表达。
+4. **零成本抽象是真的。**Mojo 的编译期元编程与 RAII 模式让结构在运行时消失。代码少 48%，性能相同。
+5. **轻量、可移植、开放。**约 7K 行库代码，跑在 NVIDIA 与 AMD 上，可在 [Modular 仓库](https://github.com/modular/modular)获取。

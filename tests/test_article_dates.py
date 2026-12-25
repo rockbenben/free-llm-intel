@@ -198,7 +198,9 @@ class TestArticleDates(TestCase):
                 ft.mark_translated(root, bodies, key=key, translator="agent", today="2026-12-23",
                                    zh_body_md="正文内容。" * 50)
                 self.assertEqual(ft.read_body_doc(root / entry["zh_path"])[0]["date"], "2026-12-22")
-            self.assertEqual(bodies[ft.bodies_key("demo", "https://example.com/old")]["date"], "2026-12-04")
+            old = bodies[ft.bodies_key("demo", "https://example.com/old")]
+            self.assertEqual(old["date"], "2026-12-04")
+            self.assertEqual(ft.read_body_doc(root / old["en_path"])[0]["date"], "2026-12-04")
             self.assertEqual(crawler.reconcile_unpublished_article_dates(root, bodies, dates,
                             published_archive=lambda _: previous), 0)
 
@@ -211,11 +213,46 @@ class TestArticleDates(TestCase):
             html = ('<script type="application/ld+json">'
                     '{"@type":"BlogPosting","url":"https://example.com/different","datePublished":"2026-12-22"}'
                     '</script><article><h1>Other article</h1><p>' + "Real content. " * 40 + '</p></article>')
-            dates = {}
-            ft.fetch_bodies(root, [{"vendor": "demo", "url": url, "title": "Article"}], {},
+            dates, bodies = {}, {}
+            ft.fetch_bodies(root, [{"vendor": "demo", "url": url, "title": "Article", "date": "2026-12-01"}], bodies,
                             fetch=lambda _: (html, True, 200, final), today="2026-12-23",
                             on_publication_date=dates.__setitem__)
             self.assertEqual(dates, {})
+            entry = next(iter(bodies.values()))
+            self.assertEqual(entry["date"], "2026-12-01")
+            self.assertEqual(ft.read_body_doc(root / entry["en_path"])[0]["date"], "2026-12-01")
+
+    def test_direct_native_date_is_atomic_with_index_and_archive(self):
+        import fulltext as ft
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            url = "https://example.com/native"
+            archive = root / "llm-news/demo.md"
+            archive.parent.mkdir()
+            archive.write_text(f"1. [中文]({url})（2026-12-01）\n", encoding="utf-8")
+            html = ('<script type="application/ld+json">'
+                    '{"@type":"BlogPosting","url":"' + url + '","datePublished":"2026-12-22"}'
+                    '</script><article><h1>中文文章</h1><p>' + "这是中文文章的真实正文。" * 80 + '</p></article>')
+            row = {"vendor": "demo", "url": url, "title": "中文", "date": "2026-12-01"}
+            dates, bodies = {}, {}
+            ft.fetch_bodies(root, [row], bodies, fetch=lambda _: (html, True, 200, url),
+                            today="2026-12-23", on_publication_date=dates.__setitem__)
+            entry = next(iter(bodies.values()))
+            self.assertEqual(entry["translator"], "native")
+            self.assertEqual(entry["date"], "2026-12-01")
+            self.assertEqual(ft.read_body_doc(root / entry["zh_path"])[0]["date"], entry["date"])
+            self.assertEqual(crawler.reconcile_unpublished_article_dates(root, bodies, dates,
+                            published_archive=lambda _: ""), 1)
+            revised = next(iter(bodies.values()))
+            self.assertEqual(revised["date"], "2026-12-22")
+            self.assertEqual(ft.read_body_doc(root / revised["zh_path"])[0]["date"], revised["date"])
+            self.assertIn("（2026-12-22）", archive.read_text(encoding="utf8"))
+            bare = {}
+            ft.fetch_bodies(root, [dict(row, date="")], bare, fetch=lambda _: (html, True, 200, url),
+                            today="2026-12-23")
+            entry = next(iter(bare.values()))
+            self.assertEqual(entry["date"], "2026-12-22")
+            self.assertEqual(ft.read_body_doc(root / entry["zh_path"])[0]["date"], entry["date"])
 
     def test_mimo_news_press_release_dateline_not_later_event_date(self):
         import fulltext as ft

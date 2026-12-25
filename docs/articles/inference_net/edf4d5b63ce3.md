@@ -5,24 +5,34 @@ original_title: DeepSeek API Pricing: Live Rates, Caching Math, and Models
 url: https://inference.net/guides/deepseek-api-pricing
 date: 2026-12-05
 lang: zh
-captured: 2026-12-06
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: d1f4c1bf039f
+body_sha: 4529298803e8
 ---
 
 ## Inference.net 上的 DeepSeek API 实时价格
 
-在 Inference.net 上，`deepseek-v4.1-flash-1017` 的 DeepSeek API 价格低至**每 100 万输入 token `$0.08`**、**每 100 万输出 token `$0.635`**、**每 100 万缓存输入读取 token `$0.007`**；该模型的上下文窗口为 1,040,000 token，支持视觉和工具调用。所有标准 DeepSeek 路由均可通过同一个 API key 访问 OpenAI `/v1/chat/completions`、`/v1/responses` 和原生 Anthropic `/v1/messages`，按量计费，不加价。
+**DeepSeek V4.1 Flash 1017（`deepseek-v4.1-flash-1017`）每百万输入 token 费用 `$0.08`、缓存读取 `$0.007`（降低 91.3%）、输出 `$0.635`**。提供 1,040,000 token 上下文窗口、视觉和工具调用、美国专属路由（`https://us.api.inference.net/v1`）以及默认的[零数据保留](https://inference.net/zero-data-retention/)。标准 DeepSeek 路由均可通过同一个 API 密钥访问 OpenAI `/v1/chat/completions`、`/v1/responses` 和原生 Anthropic `/v1/messages`，按量计费，无加价。
 
-下表中的模型 ID、上下文上限和每 100 万 token 费率，均于 **2026-12-05** 直接通过 `GET https://api.inference.net/v1/models` 核实：
+将现有 OpenAI SDK 应用改用 DeepSeek V4.1 Flash，只需更换客户端地址和模型配置：
+
+```python
+import os
+from openai import OpenAI
+
+client = OpenAI(base_url="https://us.api.inference.net/v1", api_key=os.environ["INFERENCE_API_KEY"])
+resp = client.chat.completions.create(model="deepseek-v4.1-flash-1017", messages=[{"role": "user", "content": "Hello"}])
+```
+
+据原文记载，下表模型 ID、上下文上限及每百万 token 费率，于 **2026-12-09** 直接通过 `GET https://api.inference.net/v1/models` 核实：
 
 | 模型 ID | 上下文窗口 | 最大输出 | 输入（$/百万 token） | 输出（$/百万 token） | 缓存读取（$/百万 token） | 工具与模态 | 模型页面 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `deepseek-v4.1-flash-1017` | 1,040,000 | 393,216 | `$0.08` | `$0.635` | `$0.007` | 工具、文本 + 图像 | [DeepSeek V4.1 Flash 1017](https://inference.net/models/deepseek-v4-1-flash-1017/) |
-| `deepseek-v4.1-flash` | 1,040,000 | 393,216 | `$0.103` | `$0.60` | `$0.007` | 工具、文本 + 图像 | [DeepSeek V4.1 Flash](https://inference.net/models/deepseek-v4-1-flash/) |
-| `deepseek-v4.1-flash-1017-cyber` | 1,040,000 | 393,216 | `$0.30` | `$1.00` | `$0.007` | 工具、文本 + 图像（Privileged Access） | [DeepSeek V4.1 Flash 1017 Cyber](https://inference.net/models/deepseek-v4-1-flash-1017-cyber/) |
+| `deepseek-v4.1-flash-1017` | 1,040,000 | 943,718 | `$0.08` | `$0.635` | `$0.007` | 工具、文本 + 图像 | [DeepSeek V4.1 Flash 1017](https://inference.net/models/deepseek-v4-1-flash-1017/) |
+| `deepseek-v4.1-flash` | 1,040,000 | 943,718 | `$0.103` | `$0.60` | `$0.007` | 工具、文本 + 图像 | [DeepSeek V4.1 Flash](https://inference.net/models/deepseek-v4-1-flash/) |
+| `deepseek-v4.1-flash-1017-cyber` | 1,040,000 | 393,216 | `$0.30` | `$1.00` | `$0.007` | 工具、文本 + 图像（开放访问） | [DeepSeek V4.1 Flash 1017 Cyber](https://inference.net/models/deepseek-v4-1-flash-1017-cyber/) |
 | `deepseek-v4-flash` | 1,000,000 | 384,000 | `$0.23` | `$0.62` | `$0.0028` | 工具、文本 | [DeepSeek V4 Flash](https://inference.net/models/deepseek-v4-flash/) |
 | `deepseek-v4-flash-0731` | 1,048,575 | 1,048,575 | `$0.53` | `$1.58` | `$0.017` | 工具、文本 | [DeepSeek V4 Flash 0731](https://inference.net/models/deepseek-v4-flash-0731/) |
 | `deepseek-v4-pro-0813` | 1,048,576 | 131,072 | `$1.32` | `$3.96` | `$0.044` | 工具、文本 | [DeepSeek V4 Pro 0813](https://inference.net/models/deepseek-v4-pro-0813/) |
@@ -34,8 +44,8 @@ body_sha: d1f4c1bf039f
 ## 应该选择哪款 DeepSeek 模型？
 
 - **coding agent、RAG 和通用自动化的默认选择：** [`deepseek-v4.1-flash-1017`](https://inference.net/models/deepseek-v4-1-flash-1017/)（输入 `$0.08` / 输出 `$0.635` / 缓存读取 `$0.007`）。它的未缓存输入成本在 DeepSeek 产品线中最低，提供 104 万 token 上下文、图像输入和完整的推理强度控制（`none`、`low`、`high`、`max`），默认采用 [Zero Data Retention](https://inference.net/zero-data-retention/)，并可通过 `https://us.api.inference.net/v1` 将路由固定在美国。
-- **输出量占主要部分时使用通用 Flash 别名：** [`deepseek-v4.1-flash`](https://inference.net/models/deepseek-v4-1-flash/)（输入 `$0.103` / 输出 `$0.60` / 缓存读取 `$0.007`）的输出价格略低，每百万 token 为 `$0.60`，而非 `$0.635`。注意，标准 `deepseek-v4.1-flash` 路由经由第三方服务商；如需 Inference.net 默认的 ZDR 和仅在美国运行的主机（`us.api.inference.net`），应使用 `deepseek-v4.1-flash-1017`。
-- **经授权的 AppSec、渗透测试和 SOC 分诊：** [`deepseek-v4.1-flash-1017-cyber`](https://inference.net/models/deepseek-v4-1-flash-1017-cyber/)（输入 `$0.30` / 输出 `$1.00` / 缓存读取 `$0.007`）。该模型针对经授权的安全工作流进行了 abliteration 处理，避免误拒绝；它托管在美国 ZDR 基础设施上，并通过团队级 [Privileged Model Access](https://inference.net/privileged-access/) 控制访问。
+- **输出量占主要部分时使用通用 Flash 别名：** [`deepseek-v4.1-flash`](https://inference.net/models/deepseek-v4-1-flash/)（输入 `$0.103` / 输出 `$0.60` / 缓存读取 `$0.007`）的输出价格略低，每百万 token 为 `$0.60`，而非 `$0.635`。`deepseek-v4.1-flash` 与 `deepseek-v4.1-flash-1017` 均由 Inference.net 在美国托管，默认采用 ZDR，支持仅美国主机 `us.api.inference.net`。
+- **经授权的 AppSec、渗透测试和 SOC 分诊：** [`deepseek-v4.1-flash-1017-cyber`](https://inference.net/models/deepseek-v4-1-flash-1017-cyber/)（输入 `$0.30` / 输出 `$1.00` / 缓存读取 `$0.007`）。该模型针对经授权的安全工作流进行了 abliteration 处理，避免误拒绝；它托管在美国 ZDR 基础设施上，并开放自助 API 访问，限于合法授权的安全任务。
 - **使用 DeepSeek V4 Pro 承担更重的推理任务：** [`deepseek-v4-pro-0813`](https://inference.net/models/deepseek-v4-pro-0813/)（输入 `$1.32` / 输出 `$3.96` / 缓存读取 `$0.044`）支持显式选择 `low`、`high` 和 `max` 推理强度；[`deepseek-v4-pro`](https://inference.net/models/deepseek-v4-pro/)（输入 `$2.10` / 输出 `$4.20` / 缓存读取 `$0.003625`）则提供更高的 384K 最大输出上限，以及适合反复使用长上下文的超低缓存读取费率。
 - **仅用于兼容旧版：** [`deepseek-v3.2`](https://inference.net/models/deepseek-v3-2/)（`$0.70` / `$2.00`）比 `deepseek-v4.1-flash-1017` 更贵，上下文窗口更小，只有 163K，而且不支持工具调用（`supports_tools: false`）。请将旧版 V3.2 工作负载迁移到 `deepseek-v4.1-flash-1017`。
 
@@ -80,20 +90,18 @@ body_sha: d1f4c1bf039f
 
 Inference.net 上的 DeepSeek V4.1 Flash（`deepseek-v4.1-flash-1017`、`deepseek-v4.1-flash`、`deepseek-v4.1-flash-1017-cyber`）和 DeepSeek V4 Pro（`deepseek-v4-pro`、`deepseek-v4-pro-0813`）路由，使用**自动（隐式）前缀缓存**：
 
-- **使用 DeepSeek V4.1 Flash 和 V4 Pro 路由时，不要传入 `prompt_cache_key`。** 这些模型会自动匹配逐字节相同的 token 前缀，因此应让 `prompt_cache_key` 保持未设置。早期 DeepSeek 快照的缓存用法，请查阅各模型的 `/models/*` 页面。
-- **分界点之前的所有内容必须逐字节一致。** 将系统指令、工具 schema（JSON 键的顺序应保持确定）和静态文档或仓库文件放在前面。不要向 system prompt 中插入时间戳、UUID 或随请求变化的计数器。
-- **将可变输入放在末尾。** 将会变化的用户消息、diff 或文档放入最后一条消息，并检查每次响应中的 `usage.prompt_tokens_details.cached_tokens`。
-- **按需控制思考模式。** `deepseek-v4.1-flash-1017` 默认会思考。若分类或 JSON 提取要求严格的 `temperature: 0` 确定性，请传入 `reasoning_effort: "none"`（参阅[推理文档](https://inference.net/docs/api/reasoning/)）。
+1. **使用 DeepSeek V4.1 Flash 和 V4 Pro 路由时，不要传入 `prompt_cache_key`。** 这些模型会自动匹配逐字节相同的 token 前缀，因此应让 `prompt_cache_key` 保持未设置。早期 DeepSeek 快照的缓存用法，请查阅各模型的 `/models/*` 页面。
+2. **分界点之前的所有内容必须逐字节一致。** 将系统指令、工具 schema（JSON 键的顺序应保持确定）和静态文档或仓库文件放在前面。不要向 system prompt 中插入时间戳、UUID 或随请求变化的计数器。
+3. **将可变输入放在末尾。** 将会变化的用户消息、diff 或文档放入最后一条消息，并检查每次响应中的 `usage.prompt_tokens_details.cached_tokens`。
+4. **按需控制思考模式。** `deepseek-v4.1-flash-1017` 默认会思考。若分类或 JSON 提取要求严格的 `temperature: 0` 确定性，请传入 `reasoning_effort: "none"`（参阅[推理文档](https://inference.net/docs/api/reasoning/)）。
 
 ## 可直接复制使用的 API 示例（cURL 和 Python）
 
 ### 使用流式 cURL，并统计用量和缓存 token
 
-在 [API keys](https://inference.net/dashboard/api-keys/) 页面创建 API key（或先[注册](https://inference.net/register/)），然后运行：
+在 [API keys](https://inference.net/dashboard/api-keys/) 页面创建 API key（或先[注册](https://inference.net/register/?funding=payg&cta_src=content&cta_campaign=deepseek-api-pricing)），然后运行：
 
-bash
-
-```
+```bash
 export INFERENCE_API_KEY="inf_sk_..."
 
 curl -N https://us.api.inference.net/v1/chat/completions \
@@ -118,9 +126,7 @@ curl -N https://us.api.inference.net/v1/chat/completions \
 
 ### Python OpenAI SDK（统计缓存 token 和费用）
 
-python
-
-```
+```python
 import os
 from openai import OpenAI
 
@@ -173,48 +179,34 @@ def call_deepseek(static_context: str, task: str, deterministic: bool = False) -
 
 ## 速率限制、隐私与实时基准测试
 
-- **速率限制：** 新团队的初始限额为免费套餐 `500 RPM`、付费套餐 `1,000 RPM`；高调用量工作负载可申请团队级自定义限额。请求体和非流式响应的大小上限为 `32 MiB`，因此输出较大时应保持 `stream: true`（参阅[速率限制](https://inference.net/docs/rate-limits/)）。
-- **Zero Data Retention 与美国数据驻留：** Inference.net 直接提供的 DeepSeek 路由（`deepseek-v4.1-flash-1017`、`deepseek-v4.1-flash-1017-cyber`）在 SOC 2 Type II 控制措施下默认启用 [Zero Data Retention](https://inference.net/zero-data-retention/)，并支持仅限美国的主机 `https://us.api.inference.net/v1`。
+- **速率限制：** 新团队的初始限额为Free 限速档位 `500 RPM`、Paid 档位 `1,000 RPM`（限速档位不等同于免费推理额度）；高调用量工作负载可申请团队级自定义限额。请求体和非流式响应的大小上限为 `32 MiB`，因此输出较大时应保持 `stream: true`（参阅[速率限制](https://inference.net/docs/rate-limits/)）。
+- **Zero Data Retention 与美国数据驻留：** Inference.net 直接提供的 DeepSeek 路由（`deepseek-v4.1-flash`、`deepseek-v4.1-flash-1017`、`deepseek-v4.1-flash-1017-cyber`）在 SOC 2 Type II 控制措施下默认启用 [Zero Data Retention](https://inference.net/zero-data-retention/)，标准 Flash 路由也支持仅限美国的主机 `https://us.api.inference.net/v1`；Cyber 路由应使用 `https://api.inference.net/v1`。
 - **实时速度遥测：** 在[实时基准测试](https://inference.net/benchmarks/)中查看 DeepSeek 和同类开放权重模型的滚动 15 分钟 TTFT 与 decode 吞吐量。
+
+## 常见问题
+
+### Inference.net 上的 DeepSeek API 每百万 token 多少钱？
+
+`deepseek-v4.1-flash-1017` 的每百万输入、缓存读取及输出分别为 `$0.08`、`$0.007`、`$0.635`，上下文窗口 1,040,000 token。`deepseek-v4.1-flash` 每百万输入 `$0.103`、输出 `$0.60`，`deepseek-v4-pro-0813` 每百万输入 `$1.32`、输出 `$3.96`。
+
+### 编程智能体优先采用哪款 DeepSeek 模型？
+
+默认使用 `deepseek-v4.1-flash-1017`。30 轮编程会话使用 500 万提示词 token（90% 缓存命中率）及 10 万输出 token 时，费用为 `$0.135`；`deepseek-v4.1-flash` 为 `$0.143`，`deepseek-v4-pro-0813` 为 `$1.254`。
+
+### 如何取得 DeepSeek 模型的缓存输入费率？
+
+DeepSeek V4.1 Flash 与 V4 Pro 路由使用自动前缀缓存。省略 `prompt_cache_key`，保持消息开头的系统指令、工具结构定义和静态文档逐字节一致，并检查每次响应的 `usage.prompt_tokens_details.cached_tokens`。无缓存时上述 30 轮会话费用约为原来的 3.4 倍（`$0.4635` 对 `$0.135`）。
+
+### 如何从 DeepSeek 官方 API 迁移到 Inference.net？
+
+将 `base_url` 设为 `https://api.inference.net/v1`，改用 Inference.net API 密钥，将 `model` 设为 `deepseek-v4.1-flash-1017`。[供应商迁移工具](https://inference.net/tools/provider-migration/?from=deepseek)可生成 SDK 配置差异，并对照 DeepSeek API 费率估算月度费用变化。
+
+### Inference.net 上的 DeepSeek 路由支持隐私保护和美国托管吗？
+
+`deepseek-v4.1-flash`、`deepseek-v4.1-flash-1017` 和 `deepseek-v4.1-flash-1017-cyber` 在 SOC 2 Type II 控制措施下默认启用零数据保留。普通 Flash 路由支持美国专属接口 `https://us.api.inference.net/v1`；Cyber 路由使用 `https://api.inference.net/v1`。
 
 ## 相关 DeepSeek 模型与指南
 
 - **DeepSeek 模型实时规格：** [DeepSeek V4.1 Flash 1017](https://inference.net/models/deepseek-v4-1-flash-1017/) · [DeepSeek V4.1 Flash](https://inference.net/models/deepseek-v4-1-flash/) · [DeepSeek V4.1 Flash 1017 Cyber](https://inference.net/models/deepseek-v4-1-flash-1017-cyber/) · [DeepSeek V4 Flash](https://inference.net/models/deepseek-v4-flash/) · [DeepSeek V4 Flash 0731](https://inference.net/models/deepseek-v4-flash-0731/) · [DeepSeek V4 Pro](https://inference.net/models/deepseek-v4-pro/) · [DeepSeek V4 Pro 0813](https://inference.net/models/deepseek-v4-pro-0813/) · [DeepSeek V3.2](https://inference.net/models/deepseek-v3-2/)
 - **对比与计算器：** [Inference.net 与 DeepSeek API 对比](https://inference.net/compare/inference-net-vs-deepseek-api/) · [DeepSeek V4.1 Flash 与 GLM-5.3 Flash 对比](https://inference.net/compare/deepseek-v4-1-flash-vs-glm-5-3-flash/) · [LLM 价格计算器](https://inference.net/tools/llm-pricing-calculator/) · [Prompt Cache 计算器](https://inference.net/tools/prompt-cache-calculator/)
 - **工作流指南：** [Claude Code 替代方案](https://inference.net/guides/claude-code-alternatives/) · [OpenRouter 替代方案](https://inference.net/guides/openrouter-alternatives/) · [DeepSeek V4.1 Flash Cyber API 指南](https://inference.net/guides/deepseek-v4-1-flash-cyber-api-guide/)
-
-## 延伸阅读与模型
-
-返回全部指南
-
-文章 2026 年 2 月 21 日
-
-2026 年 LLM API 价格对比：实时费率
-
-比较 DeepSeek V4.1 Flash（$0.103/$0.60）、Kimi K3.1 Pro、GLM-5.3、GPT 和 Claude 的 2026 年 LLM API 价格，并了解每百万 token $0.007 的 prompt 缓存费率所带来的节省。
-
-指南 2026 年 12 月 4 日
-
-DeepSeek V4.1 Flash Cyber API 指南：AppSec 与安全 agent
-
-将经过 abliteration 处理的 DeepSeek V4.1 Flash 1017 API（deepseek cyber）用于经授权的 AppSec、渗透测试和安全 agent，享有 100 万 token 上下文、ZDR 与缓存。
-
-博客 2026 年 12 月 4 日
-
-DeepSeek V4.1 Flash 与 Kimi K3 基准测试：实时速度与开放测试框架
-
-查看 Inference.net 上 DeepSeek V4.1 Flash 和 Kimi K3 的实时 15 分钟生产环境速度、TTFT 与价格，并获取零依赖的 Python 基准测试脚本。
-
-博客 2026 年 10 月 23 日
-
-MiniMax M3.1 Flash 首日登陆 Inference
-
-首日即可在 Inference.net 上运行 MiniMax M3.1 Flash。这款 428B MoE 模型面向编程和 agent，通过我们的 serverless API 提供服务，价格为每百万 token $0.10 / $0.50。
-
-探索 serverless 模型
-
-比较开放权重模型与前沿模型、上下文窗口，以及每 token 定价。
-
-Inference Pass 套餐
-
-为 coding agent 和高调用量、兼容 OpenAI 的 API 工作负载，提供可预测的月度访问方案。

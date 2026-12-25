@@ -5,23 +5,33 @@ original_title: DeepSeek API Pricing: Live Rates, Caching Math, and Models
 url: https://inference.net/guides/deepseek-api-pricing
 date: 2026-12-05
 lang: en
-captured: 2026-12-06
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: ae6d8342a4f6
+body_sha: 3e15566c622e
 ---
 
 ## Live DeepSeek API pricing on Inference.net
 
-On Inference.net, DeepSeek API pricing starts at **`$0.08` per 1M input tokens**, **`$0.635` per 1M output tokens**, and **`$0.007` per 1M cached input reads** for `deepseek-v4.1-flash-1017` (1,040,000-token context window, vision and tool calling enabled). All standard DeepSeek routes expose OpenAI `/v1/chat/completions`, `/v1/responses`, and native Anthropic `/v1/messages` behind one API key with 0% markup pay-as-you-go billing.
+**DeepSeek V4.1 Flash 1017 (`deepseek-v4.1-flash-1017`) costs `$0.08` per 1M input tokens, `$0.007` per 1M cached input reads (91.3% off), and `$0.635` per 1M output tokens** with a 1,040,000-token context window, vision, tool calling, US-only routing (`https://us.api.inference.net/v1`), and default [Zero Data Retention](https://inference.net/zero-data-retention/). All standard DeepSeek routes expose OpenAI `/v1/chat/completions`, `/v1/responses`, and native Anthropic `/v1/messages` behind one API key with 0% markup pay-as-you-go billing.
 
-Every model ID, context limit, and per-1M-token rate in the table below was verified directly from `GET https://api.inference.net/v1/models` on **2026-12-05**:
+Switch any OpenAI SDK app to DeepSeek V4.1 Flash in 2 lines:
+
+```python
+import os
+from openai import OpenAI
+
+client = OpenAI(base_url="https://us.api.inference.net/v1", api_key=os.environ["INFERENCE_API_KEY"])
+resp = client.chat.completions.create(model="deepseek-v4.1-flash-1017", messages=[{"role": "user", "content": "Hello"}])
+```
+
+Every model ID, context limit, and per-1M-token rate in the table below was verified directly from `GET https://api.inference.net/v1/models` on **2026-12-09**:
 
 | Model ID | Context window | Max output | Input ($/1M) | Output ($/1M) | Cached read ($/1M) | Tools & modalities | Model page |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `deepseek-v4.1-flash-1017` | 1,040,000 | 393,216 | `$0.08` | `$0.635` | `$0.007` | Tools, text + image | [DeepSeek V4.1 Flash 1017](https://inference.net/models/deepseek-v4-1-flash-1017/) |
-| `deepseek-v4.1-flash` | 1,040,000 | 393,216 | `$0.103` | `$0.60` | `$0.007` | Tools, text + image | [DeepSeek V4.1 Flash](https://inference.net/models/deepseek-v4-1-flash/) |
-| `deepseek-v4.1-flash-1017-cyber` | 1,040,000 | 393,216 | `$0.30` | `$1.00` | `$0.007` | Tools, text + image (Privileged Access) | [DeepSeek V4.1 Flash 1017 Cyber](https://inference.net/models/deepseek-v4-1-flash-1017-cyber/) |
+| `deepseek-v4.1-flash-1017` | 1,040,000 | 943,718 | `$0.08` | `$0.635` | `$0.007` | Tools, text + image | [DeepSeek V4.1 Flash 1017](https://inference.net/models/deepseek-v4-1-flash-1017/) |
+| `deepseek-v4.1-flash` | 1,040,000 | 943,718 | `$0.103` | `$0.60` | `$0.007` | Tools, text + image | [DeepSeek V4.1 Flash](https://inference.net/models/deepseek-v4-1-flash/) |
+| `deepseek-v4.1-flash-1017-cyber` | 1,040,000 | 393,216 | `$0.30` | `$1.00` | `$0.007` | Tools, text + image (open access) | [DeepSeek V4.1 Flash 1017 Cyber](https://inference.net/models/deepseek-v4-1-flash-1017-cyber/) |
 | `deepseek-v4-flash` | 1,000,000 | 384,000 | `$0.23` | `$0.62` | `$0.0028` | Tools, text | [DeepSeek V4 Flash](https://inference.net/models/deepseek-v4-flash/) |
 | `deepseek-v4-flash-0731` | 1,048,575 | 1,048,575 | `$0.53` | `$1.58` | `$0.017` | Tools, text | [DeepSeek V4 Flash 0731](https://inference.net/models/deepseek-v4-flash-0731/) |
 | `deepseek-v4-pro-0813` | 1,048,576 | 131,072 | `$1.32` | `$3.96` | `$0.044` | Tools, text | [DeepSeek V4 Pro 0813](https://inference.net/models/deepseek-v4-pro-0813/) |
@@ -33,8 +43,8 @@ Every model ID, context limit, and per-1M-token rate in the table below was veri
 ## Which DeepSeek model should you pick?
 
 - **Default for coding agents, RAG, and general automation:** [`deepseek-v4.1-flash-1017`](https://inference.net/models/deepseek-v4-1-flash-1017/) (`$0.08` / `$0.635` / `$0.007` cached). Lowest uncached input cost in the DeepSeek lineup, 1.04M context, image input, full reasoning effort control (`none`, `low`, `high`, `max`), default [Zero Data Retention](https://inference.net/zero-data-retention/), and US-pinned routing via `https://us.api.inference.net/v1`.
-- **General Flash alias when output volume dominates:** [`deepseek-v4.1-flash`](https://inference.net/models/deepseek-v4-1-flash/) (`$0.103` / `$0.60` / `$0.007` cached) has slightly lower output pricing (`$0.60` vs `$0.635` per 1M). Note that standard `deepseek-v4.1-flash` routes via a third-party provider, so use `deepseek-v4.1-flash-1017` when you need Inference.net's default ZDR and US-only host (`us.api.inference.net`).
-- **Authorized AppSec, pentesting, and SOC triage:** [`deepseek-v4.1-flash-1017-cyber`](https://inference.net/models/deepseek-v4-1-flash-1017-cyber/) (`$0.30` / `$1.00` / `$0.007` cached). Abliterated for authorized security workflows to avoid false-positive refusals, hosted on US ZDR infrastructure, and gated by team-scoped [Privileged Model Access](https://inference.net/privileged-access/).
+- **General Flash alias when output volume dominates:** [`deepseek-v4.1-flash`](https://inference.net/models/deepseek-v4-1-flash/) (`$0.103` / `$0.60` / `$0.007` cached) has slightly lower output pricing (`$0.60` vs `$0.635` per 1M). Both `deepseek-v4.1-flash` and `deepseek-v4.1-flash-1017` are Inference.net-hosted US routes with default ZDR and support the US-only host (`us.api.inference.net`).
+- **Authorized AppSec, pentesting, and SOC triage:** [`deepseek-v4.1-flash-1017-cyber`](https://inference.net/models/deepseek-v4-1-flash-1017-cyber/) (`$0.30` / `$1.00` / `$0.007` cached). Abliterated for authorized security workflows to avoid false-positive refusals, hosted on US ZDR infrastructure with open self-serve API access.
 - **Heavier reasoning on DeepSeek V4 Pro:** [`deepseek-v4-pro-0813`](https://inference.net/models/deepseek-v4-pro-0813/) (`$1.32` / `$3.96` / `$0.044` cached) supports explicit `low`, `high`, and `max` reasoning efforts, while [`deepseek-v4-pro`](https://inference.net/models/deepseek-v4-pro/) (`$2.10` / `$4.20` / `$0.003625` cached) provides a larger 384K max output ceiling and ultra-low cached-read rates for long repeated contexts.
 - **Legacy compatibility only:** [`deepseek-v3.2`](https://inference.net/models/deepseek-v3-2/) (`$0.70` / `$2.00`) is priced higher than `deepseek-v4.1-flash-1017`, has a smaller 163K context window, and does not support tool calling (`supports_tools: false`). Migrate legacy V3.2 workloads to `deepseek-v4.1-flash-1017`.
 
@@ -79,20 +89,18 @@ Plug your own token counts and cache hit rates into the [LLM Pricing Calculator]
 
 DeepSeek V4.1 Flash (`deepseek-v4.1-flash-1017`, `deepseek-v4.1-flash`, `deepseek-v4.1-flash-1017-cyber`) and DeepSeek V4 Pro (`deepseek-v4-pro`, `deepseek-v4-pro-0813`) routes on Inference.net use **automatic (implicit) prefix caching**:
 
-- **Omit `prompt_cache_key` on DeepSeek V4.1 Flash and V4 Pro routes.** Prefix matching is automatic on byte-identical token prefixes across those models, so leave `prompt_cache_key` unset. Check each model's `/models/*` page for caching guidance on earlier DeepSeek snapshots.
-- **Keep everything before the split point byte-identical.** Place your system instructions, tool schemas (with deterministic JSON key ordering), and static documents or repository files first. Never inject timestamps, UUIDs, or per-request counters into the system prompt.
-- **Append variable input at the end.** Put the changing user message, diff, or document in the final message and verify `usage.prompt_tokens_details.cached_tokens` in every response.
-- **Control thinking mode when needed.** `deepseek-v4.1-flash-1017` thinks by default. If you need strict `temperature: 0` determinism for classification or JSON extraction, pass `reasoning_effort: "none"` (see [Reasoning docs](https://inference.net/docs/api/reasoning/)).
+1. **Omit `prompt_cache_key` on DeepSeek V4.1 Flash and V4 Pro routes.** Prefix matching is automatic on byte-identical token prefixes across those models, so leave `prompt_cache_key` unset. Check each model's `/models/*` page for caching guidance on earlier DeepSeek snapshots.
+2. **Keep everything before the split point byte-identical.** Place your system instructions, tool schemas (with deterministic JSON key ordering), and static documents or repository files first. Never inject timestamps, UUIDs, or per-request counters into the system prompt.
+3. **Append variable input at the end.** Put the changing user message, diff, or document in the final message and verify `usage.prompt_tokens_details.cached_tokens` in every response.
+4. **Control thinking mode when needed.** `deepseek-v4.1-flash-1017` thinks by default. If you need strict `temperature: 0` determinism for classification or JSON extraction, pass `reasoning_effort: "none"` (see [Reasoning docs](https://inference.net/docs/api/reasoning/)).
 
 ## Copy-paste API examples (cURL and Python)
 
 ### Streaming cURL with usage and cached-token accounting
 
-Create an API key on [API keys](https://inference.net/dashboard/api-keys/) (or [register](https://inference.net/register/)), then run:
+Create an API key on [API keys](https://inference.net/dashboard/api-keys/) (or [register](https://inference.net/register/?funding=payg&cta_src=content&cta_campaign=deepseek-api-pricing)), then run:
 
-bash
-
-```
+```bash
 export INFERENCE_API_KEY="inf_sk_..."
 
 curl -N https://us.api.inference.net/v1/chat/completions \
@@ -117,9 +125,7 @@ curl -N https://us.api.inference.net/v1/chat/completions \
 
 ### Python OpenAI SDK (measuring cached tokens and cost)
 
-python
-
-```
+```python
 import os
 from openai import OpenAI
 
@@ -173,51 +179,33 @@ def call_deepseek(static_context: str, task: str, deterministic: bool = False) -
 ## Rate limits, privacy, and live benchmarks
 
 - **Rate limits:** New teams start with `500 RPM` on the Free tier and `1,000 RPM` on Paid tiers, with custom per-team overrides available for high-volume workloads. Request bodies and non-streaming responses cap at `32 MiB`, so keep `stream: true` enabled on large outputs (see [Rate limits](https://inference.net/docs/rate-limits/)).
-- **Zero Data Retention and US residency:** Direct Inference.net DeepSeek routes (`deepseek-v4.1-flash-1017`, `deepseek-v4.1-flash-1017-cyber`) run with [Zero Data Retention](https://inference.net/zero-data-retention/) enabled by default under SOC 2 Type II controls and support the US-only host `https://us.api.inference.net/v1`.
+- **Zero Data Retention and US residency:** Direct Inference.net DeepSeek routes (`deepseek-v4.1-flash`, `deepseek-v4.1-flash-1017`, `deepseek-v4.1-flash-1017-cyber`) run with [Zero Data Retention](https://inference.net/zero-data-retention/) enabled by default under SOC 2 Type II controls. The standard Flash routes also support the US-only host `https://us.api.inference.net/v1`; call `deepseek-v4.1-flash-1017-cyber` on `https://api.inference.net/v1`.
 - **Live speed telemetry:** Check rolling 15-minute TTFT and decode throughput across DeepSeek and peer open-weight models on [Live Benchmarks](https://inference.net/benchmarks/).
+
+## Frequently asked questions
+
+### How much does the DeepSeek API cost per 1M tokens on Inference.net?
+
+`deepseek-v4.1-flash-1017` costs `$0.08` per 1M input tokens, `$0.007` per 1M cached input reads, and `$0.635` per 1M output tokens with a 1,040,000-token context window. `deepseek-v4.1-flash` costs `$0.103` input and `$0.60` output, and `deepseek-v4-pro-0813` costs `$1.32` input and `$3.96` output per 1M tokens.
+
+### Which DeepSeek model should I use for coding agents?
+
+Use `deepseek-v4.1-flash-1017` by default. A 30-turn coding session with 5M prompt tokens at a 90% cache hit rate and 100K output tokens costs `$0.135`, compared to `$0.143` on `deepseek-v4.1-flash` and `$1.254` on `deepseek-v4-pro-0813`.
+
+### How do I get cached input pricing on DeepSeek models?
+
+DeepSeek V4.1 Flash and V4 Pro routes use automatic prefix caching. Omit `prompt_cache_key`, keep system instructions, tool schemas, and static documents byte-identical at the start of messages, and check `usage.prompt_tokens_details.cached_tokens` on each response. Without caching, the 30-turn session above costs 3.4x more (`$0.4635` vs `$0.135`).
+
+### How do I migrate from the DeepSeek first-party API to Inference.net?
+
+Change `base_url` to `https://api.inference.net/v1`, swap in your Inference.net API key, and set the model to `deepseek-v4.1-flash-1017`. The [Provider Migration tool](https://inference.net/tools/provider-migration/?from=deepseek) generates the exact SDK diff and estimates monthly savings against DeepSeek API rates.
+
+### Are Inference.net DeepSeek routes private and US-hosted?
+
+Yes. `deepseek-v4.1-flash`, `deepseek-v4.1-flash-1017`, and `deepseek-v4.1-flash-1017-cyber` run with Zero Data Retention enabled by default under SOC 2 Type II controls. The standard Flash routes also accept the US-only host `https://us.api.inference.net/v1`, while the Cyber route runs on `https://api.inference.net/v1`.
 
 ## Related DeepSeek models and guides
 
 - **Live DeepSeek model specs:** [DeepSeek V4.1 Flash 1017](https://inference.net/models/deepseek-v4-1-flash-1017/) · [DeepSeek V4.1 Flash](https://inference.net/models/deepseek-v4-1-flash/) · [DeepSeek V4.1 Flash 1017 Cyber](https://inference.net/models/deepseek-v4-1-flash-1017-cyber/) · [DeepSeek V4 Flash](https://inference.net/models/deepseek-v4-flash/) · [DeepSeek V4 Flash 0731](https://inference.net/models/deepseek-v4-flash-0731/) · [DeepSeek V4 Pro](https://inference.net/models/deepseek-v4-pro/) · [DeepSeek V4 Pro 0813](https://inference.net/models/deepseek-v4-pro-0813/) · [DeepSeek V3.2](https://inference.net/models/deepseek-v3-2/)
 - **Comparisons & calculators:** [Inference.net vs DeepSeek API](https://inference.net/compare/inference-net-vs-deepseek-api/) · [DeepSeek V4.1 Flash vs GLM-5.3 Flash](https://inference.net/compare/deepseek-v4-1-flash-vs-glm-5-3-flash/) · [LLM Pricing Calculator](https://inference.net/tools/llm-pricing-calculator/) · [Prompt Cache Calculator](https://inference.net/tools/prompt-cache-calculator/)
 - **Workflow guides:** [Claude Code Alternatives](https://inference.net/guides/claude-code-alternatives/) · [OpenRouter Alternatives](https://inference.net/guides/openrouter-alternatives/) · [DeepSeek V4.1 Flash Cyber API Guide](https://inference.net/guides/deepseek-v4-1-flash-cyber-api-guide/)
-
-## Related reading & models
-
-Back to all guides
-
-ArticleFebruary 21, 2026
-
-LLM API Pricing Comparison 2026: Live Rates
-
-Compare 2026 LLM API pricing across DeepSeek V4.1 Flash ($0.103/$0.60), Kimi K3.1 Pro, GLM-5.3, GPT, and Claude, plus $0.007/1M prompt cache savings.
-
-
-GuideDecember 04, 2026
-
-DeepSeek V4.1 Flash Cyber API Guide: AppSec & Security Agents
-
-Use the DeepSeek V4.1 Flash 1017 abliterated API (deepseek cyber) for authorized AppSec, pentesting, and security agents with 1M context, ZDR, and caching.
-
-
-BlogDecember 04, 2026
-
-Benchmarking DeepSeek V4.1 Flash & Kimi K3: Live Speed & Open Harness
-
-Live 15-minute production speed, TTFT, and pricing for DeepSeek V4.1 Flash and Kimi K3 on Inference.net, plus a zero-dependency Python benchmark script.
-
-
-BlogOctober 23, 2026
-
-MiniMax M3.1 Flash is live on Inference: Day 0
-
-Run MiniMax M3.1 Flash on Inference.net on Day 0 — a 428B MoE model for coding and agents on our serverless API at $0.10 / $0.50 per million tokens.
-
-
-Explore serverless models
-
-Compare open-weight and frontier models, context windows, and per-token pricing.
-
-Inference Pass plans
-
-Predictable monthly access for coding agents and high-volume OpenAI-compatible API workloads.

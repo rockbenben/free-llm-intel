@@ -5,21 +5,15 @@ original_title: Modular: Structured Mojo Kernels Part 3
 url: https://www.modular.com/blog/structured-mojo-kernels-part-3-composition-in-practice
 date: 2026-03-26
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: e0070ea40c95
+body_sha: 0cba9d3f2f3c
 ---
 
-March 26, 2026
+Fabio Riccardi, Modular Kernel Team
 
-# Structured Mojo Kernels Part 3 - Composition in Practice
-
-Fabio Riccardi
-
-Modular Kernel Team
-
-Engineering
+![](https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/69c5752c4c0728c530ceb29e_MojoKernel3.jpeg)
 
 In [Part 2](https://www.modular.com/blog/structured-mojo-kernels-part-2-the-three-pillars), we built the three pillars of Structured Mojo Kernels: TileIO for data movement, TilePipeline for coordination, and TileOp for compute. These three pillars form a strong structured abstraction of kernel programming - enabling composition of modular typed and testable pieces rather than a large monolithic block of interleaved logic.
 
@@ -27,11 +21,7 @@ This post shows the practical benefit of this modular design. We take two real k
 
 💡
 
-Code: All kernels mentioned in this series are available in the
-
-Modular repository
-
-.
+Code: All kernels mentioned in this series are available in the [Modular repository](https://github.com/modular/modular).
 
 ## The Blackwell execution model
 
@@ -52,9 +42,7 @@ Warp specialization enables full overlap: the load warp prefetches tile N+1 whil
 
 Each warp role runs inside a Mojo context manager that owns its resources. The MMA warp’s `MmaWarpContext` manages the full TMEM lifecycle:
 
-mojo
-
-```
+```mojo
 struct MmaWarpContext[
     opc: OutputPipelineConfig,
     mma_threads: Int,
@@ -94,9 +82,7 @@ Convolution can be expressed as matrix multiplication through the im2col transfo
 
 The matmul kernel’s `TileLoaderTMA` loads rectangular tiles from contiguous memory. Conv2d replaces it with `TileLoaderTMAIm2col`, which maps output spatial positions to input coordinates accounting for stride, padding, and dilation:
 
-mojo
-
-```
+```mojo
 # Matmul: contiguous tile load
 loader_a.load(tiles.a_tile, tiles.barrier, k_coord, m_coord)
 
@@ -154,15 +140,15 @@ Conv2d composed by swapping a component. Block-scaled matmul shows the second pa
 
 Block-scaled matrix multiplication extends standard matmul with per-block scaling factors for FP8/FP4 quantized inference:
 
+![](https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/69c58d461318bb4dfd78e02a_block_scaled_matmul.png)
+
 This changes the data flow: 4 TMA loads instead of 2, additional shared memory for scale factor tiles, and a scale-aware epilogue that applies the factors during output. In a monolithic kernel, these changes scatter across thousands of lines. With structured components, they localize in a single place: the payload. This composition pattern is applicable to any kernel where the payload type is updated but the pipeline structure is unchanged.
 
 ### The TilePayload trait
 
 The key design decision in `InputTilePipeline` is that the pipeline is parameterized by its payload type. The pipeline manages synchronization: barrier waits, stage advancement, producer/consumer roles. The payload manages what is being synchronized: which tiles, how many, and what layout. The trait itself is a marker; the structure comes from the implementations:
 
-mojo
-
-```
+```mojo
 trait TilePayload:
     """Marker trait for tile payload types."""
     pass
@@ -172,9 +158,7 @@ trait TilePayload:
 
 `StandardTilePayload` carries A and B tiles for standard matmul:
 
-mojo
-
-```
+```mojo
 struct StandardTilePayload[...](TilePayload):
     var a_tiles: Self.ATileArray
     var b_tiles: Self.BTileArray
@@ -188,9 +172,7 @@ struct StandardTilePayload[...](TilePayload):
 
 `BlockScaledTilePayload` adds scale factor tiles for MXFP8/NVFP4:
 
-mojo
-
-```
+```mojo
 struct BlockScaledTilePayload[...](TilePayload):
     var a_tiles: Self.ATileArray
     var b_tiles: Self.BTileArray
@@ -209,9 +191,7 @@ struct BlockScaledTilePayload[...](TilePayload):
 
 `BlockwiseFP8TilePayload` carries A, B, and A-scales (B-scales are read from global memory during the epilogue):
 
-mojo
-
-```
+```mojo
 struct BlockwiseFP8TilePayload[...](TilePayload):
     var a_tiles: Self.ATileArray
     var b_tiles: Self.BTileArray
@@ -231,9 +211,7 @@ As a result, `InputTilePipeline` is generic over any type that satisfies `TilePa
 
 ### The generic pipeline
 
-mojo
-
-```
+```mojo
 struct InputTilePipeline[
     Payload: TilePayload,
     num_group_stages: Int,
@@ -294,31 +272,8 @@ That predictability matters for anyone building or maintaining a kernel library.
 
 ## TL;DR
 
-- **Conv2d composes by swapping TileIO.** Replace the contiguous tile loader with an im2col-aware variant; reuse the entire matmul pipeline, compute, epilogue, and scheduler. ~130 lines of conv-specific code vs CUTLASS's 870-line separate kernel.
-- **Block-scaled matmul composes by parameterizing TilePipeline.** The `TilePayload` trait separates synchronization from tile storage. Three payload implementations share one pipeline with zero changes to barrier management.
-- **The 8th warp extends without forking.** Conv2d's fused residual add adds one warp role without touching the existing seven. Zero overhead because the residual load hides behind compute.
-- **The abstractions are zero-cost.** SASS output is identical between structured and legacy kernels. Llama benchmarks confirm performance parity.
-- **Changes stay localized.** New kernels compose from existing components. Fixes propagate automatically. Each new kernel variant costs a predictable number of incremental lines, not a full reimplementation.
-
-## Read more from Modular
-
-View all blogs
-
-Modular and Qualcomm: Same code, new silicon
-
-August 18, 2026
-
-Why LLM Inference Needs a New Kind of Router - Part 3
-
-June 5, 2026
-
-Three trends from MLSys 2026
-
-May 29, 2026
-
-Build the future of AI with Modular
-
-
-
-- ![Person with blonde hair using a laptop with an Apple logo.](https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/68cc733ff9050921bab7782c_emoji-dev.png)Sign up todaySignup to our Cloud Platform today to get started easily.[Sign Up](https://docs.modular.com/max/get-started)
-- ![Magnifying glass emoji with black handle and round clear lens.](https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/68cc733fb111718bbd49ca31_emoji-zoom.png)Browse open modelsBrowse our model catalog, or deploy your own custom model[Browse models](https://www.modular.com/models)
+1. **Conv2d composes by swapping TileIO.** Replace the contiguous tile loader with an im2col-aware variant; reuse the entire matmul pipeline, compute, epilogue, and scheduler. ~130 lines of conv-specific code vs CUTLASS's 870-line separate kernel.
+2. **Block-scaled matmul composes by parameterizing TilePipeline.** The `TilePayload` trait separates synchronization from tile storage. Three payload implementations share one pipeline with zero changes to barrier management.
+3. **The 8th warp extends without forking.** Conv2d's fused residual add adds one warp role without touching the existing seven. Zero overhead because the residual load hides behind compute.
+4. **The abstractions are zero-cost.** SASS output is identical between structured and legacy kernels. Llama benchmarks confirm performance parity.
+5. **Changes stay localized.** New kernels compose from existing components. Fixes propagate automatically. Each new kernel variant costs a predictable number of incremental lines, not a full reimplementation.

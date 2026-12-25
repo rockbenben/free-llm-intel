@@ -5,15 +5,13 @@ original_title: LangChain vs CrewAI: Orchestration Compared to OpenRouter-Native
 url: https://openrouter.ai/blog/insights/langchain-vs-crewai-orchestration-compared-to-openrouter-native-routing
 date: 2026-10-02
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: f567d71323ca
+body_sha: 5af346bdf118
 ---
 
-# LangChain vs CrewAI: Orchestration Compared to OpenRouter-Native Routing
-
-OpenRouter ·10/2/2026
+![LangChain vs CrewAI: Orchestration Compared to OpenRouter-Native Routing](https://openrouter.ai/blog/images/langchain-vs-crewai-orchestration-compared-to-openrouter-native-routing.png)
 
 You need more than one model in a workflow. One lower-cost model handles routine calls and a stronger model handles the difficult ones. Agent frameworks such as LangChain and CrewAI are one way to build that. Both provide an orchestration layer, and they organize it differently. LangChain’s runtime, LangGraph, gives you explicit state and control flow. CrewAI organizes work as role-based agents and event-driven flows.
 
@@ -24,7 +22,7 @@ This article compares LangChain and LangGraph, CrewAI, and OpenRouter-native rou
 ## Tl;dr
 
 - Multi-model orchestration is three layers. Workflow orchestration is planning, state, memory, and delegation. Model routing is choosing a model for a call and falling back when it returns an error. Provider routing is choosing which provider endpoint serves the model you chose.
-- LangGraph and CrewAI do workflow orchestration. OpenRouter does model routing and provider routing. Neither replaces the other.
+- LangGraph and CrewAI do workflow orchestration. OpenRouter does [model routing and provider routing](https://openrouter.ai/blog/insights/model-routing/). Neither replaces the other.
 - The OpenRouter `models` parameter is an ordered fallback list. When the first model returns an error, we try the next one. Fallback is error-driven and does not judge answer quality.
 - Our Agent SDK covers the middle case, a bounded multi-turn tool loop with validation, streaming, and stop conditions, without a durable graph or a role-based crew.
 - LangChain has a dedicated `ChatOpenRouter` integration, and CrewAI documents OpenRouter as a provider through its `LLM` class. You can keep either framework’s orchestration and use OpenRouter as the model layer underneath.
@@ -61,77 +59,20 @@ CrewAI’s model is closer to a task description than a graph definition. You sp
 
 ## Comparison
 
-LangChain and LangGraph
-
-CrewAI
-
-OpenRouter direct
-
-Built for
-
-Graph-based orchestration with explicit state, persistence, and human review
-
-Role-based agent teams inside event-driven flows
-
-Choosing a model per call, error-driven fallback, and provider routing
-
-Multi-model support
-
-Yes, one model object per node or agent
-
-Yes, one
-
-LLM
-
-per agent, crew, or manager
-
-Yes, a
-
-models
-
-list per request
-
-Planning, memory, and delegation
-
-Yes, explicit in the graph, checkpointer, and store
-
-Yes, through agents, processes, and flow state
-
-No, routing only
-
-Streaming
-
-Yes
-
-Yes, at the crew level with
-
-stream=True
-
-Yes, per request
-
-Human review
-
-interrupt()
-
-with a checkpointer
-
-Flow logic you write
-
-Not provided
-
-What you write
-
-Nodes, edges, state schema, persistence config
-
-Agent, task, crew, and flow definitions
-
-A request body
+|  | LangChain and LangGraph | CrewAI | OpenRouter direct |
+| --- | --- | --- | --- |
+| Built for | Graph-based orchestration with explicit state, persistence, and human review | Role-based agent teams inside event-driven flows | Choosing a model per call, error-driven fallback, and provider routing |
+| Multi-model support | Yes, one model object per node or agent | Yes, one `LLM` per agent, crew, or manager | Yes, a `models` list per request |
+| Planning, memory, and delegation | Yes, explicit in the graph, checkpointer, and store | Yes, through agents, processes, and flow state | No, routing only |
+| Streaming | Yes | Yes, at the crew level with `stream=True` | Yes, per request |
+| Human review | `interrupt()` with a checkpointer | Flow logic you write | Not provided |
+| What you write | Nodes, edges, state schema, persistence config | Agent, task, crew, and flow definitions | A request body |
 
 ## OpenRouter-native routing
 
 “Native” here means no framework. You send a request to `https://openrouter.ai/api/v1/chat/completions`, list your models in priority order in the [`models`](https://openrouter.ai/docs/guides/routing/model-fallbacks) parameter, and we handle the rest. If the first model returns an error, we try the next model in the list. By default any error can trigger a fallback, including context length validation errors, moderation flags for filtered models, rate limiting, and downtime. If the fallback model also returns an error, we return that error. We price the request using the model that ultimately served it, and the response `model` field tells you which one that was.
 
-Fallback reacts to errors. It doesn’t evaluate whether the first model’s answer was good. If you want a stronger model to review a weaker model’s output, that’s a second step in your code, not something the `models` list does for you.
+[Fallback reacts to errors](https://openrouter.ai/blog/insights/reliability-failover/). It doesn’t evaluate whether the first model’s answer was good. If you want a stronger model to review a weaker model’s output, that’s a second step in your code, not something the `models` list does for you. Our [Fusion compound model](https://openrouter.ai/blog/insights/fusion-explainer/) is a managed option for that pattern, where a panel of models answers in parallel and a judge compares their answers.
 
 Take a two-step pipeline that drafts with one model and then reviews the draft with a different one, falling back at each step if the first model returns an error. Written against OpenRouter directly, that’s one function and two `models` lists.
 
@@ -167,7 +108,7 @@ print(review)
 
 To send a step to a different model, you change the list. Because our API is OpenAI-compatible, the same chat completions request shape works for every chat model in the catalog, and a model change is a change to one string. Models that serve other endpoints, such as embeddings, video, text to speech, or speech to text, use their own request shapes.
 
-The same pipeline through LangChain uses the dedicated `ChatOpenRouter` model class. You create a model object per step, wrap each one with LangChain’s `with_fallbacks` so a failed call retries on the next model object, and call the result through `invoke`.
+[The same pipeline through LangChain](https://openrouter.ai/blog/tutorials/langchain-chatopenrouter-setup/) uses the dedicated `ChatOpenRouter` model class. You create a model object per step, wrap each one with LangChain’s `with_fallbacks` so a failed call retries on the next model object, and call the result through `invoke`.
 
 ```
 from langchain_openrouter import ChatOpenRouter
@@ -232,7 +173,7 @@ The SDK also covers human approval and persisted conversation state within that 
 
 ## Using OpenRouter underneath LangChain or CrewAI
 
-You don’t have to choose between a framework and a gateway. You keep the framework’s planning, state, and delegation, and use OpenRouter as the model layer underneath it.
+You don’t have to choose between [a framework and a gateway](https://openrouter.ai/blog/insights/llm-gateway/). You keep the framework’s planning, state, and delegation, and use OpenRouter as the model layer underneath it.
 
 With LangChain, we maintain a dedicated [integration](https://openrouter.ai/docs/guides/community/langchain). The `langchain-openrouter` package for Python and the `@langchain/openrouter` package for JavaScript give you a `ChatOpenRouter` model that you point your agents and graphs at. LangChain’s documentation currently marks the Python integration as beta.
 
@@ -248,7 +189,7 @@ model = ChatOpenRouter(
 
 A `ChatOpenRouter` object sends one `model` value. To use our server-side fallback under LangChain, pass the `models` list through `model_kwargs`, which the package spreads into the request body. Without it, fallback is the framework’s job, as in the `with_fallbacks` example above.
 
-With CrewAI, you configure its `LLM` class with our endpoint. CrewAI’s [LLM documentation](https://docs.crewai.com/en/concepts/llms) lists OpenRouter as a provider that uses LiteLLM, so you install the `crewai[litellm]` extra, prefix the model slug with `openrouter/`, and pass our base URL and your key.
+With CrewAI, you configure its `LLM` class with our endpoint. CrewAI’s [LLM documentation](https://docs.crewai.com/en/concepts/llms) lists [OpenRouter as a provider that uses LiteLLM](https://openrouter.ai/blog/insights/openrouter-vs-litellm/), so you install the `crewai[litellm]` extra, prefix the model slug with `openrouter/`, and pass our base URL and your key.
 
 ```
 import os

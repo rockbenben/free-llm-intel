@@ -5,13 +5,13 @@ original_title: Deprecation announcement: The text-embedding-004 model will be s
 url: https://aistudio.google.com/docs/changelog
 date: 2025-12-03
 lang: en
-captured: 2026-11-14
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 981fa5896193
+body_sha: 5b63448d352b
 ---
 
-## December 3, 2025  
+## December 3, 2025
 
 *   Deprecation announcement: The `text-embedding-004` model will be shut down
-  January 14, 2026.
+    January 14, 2026.

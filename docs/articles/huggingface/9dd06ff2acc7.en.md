@@ -5,35 +5,19 @@ original_title: Profiling in PyTorch (Part 3): Attention is all you profile
 url: https://huggingface.co/blog/torch-attention-profile
 date: 2026-07-10
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 25887ea2608a
+body_sha: 678b95d3bc7e
 ---
-
-# Profiling in PyTorch (Part 3): Attention is all you profile
-
-					July 10, 2026
-
-
-
-
-
-
-
-
-
-
-
-
 
 [![Thumbnail of the blog post](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/torch-attention-profile/profile-3-thumbnail.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/torch-attention-profile/profile-3-thumbnail.png)
 
 This is the third post of Profiling in PyTorch, a series where we slowly build the skill of reading profiler traces and use it to drive optimization:
 
-- [ Profiling in PyTorch (Part 1): A Beginner's Guide to torch.profiler ](https://huggingface.co/blog/torch-profiler)
-- [ Profiling in PyTorch (Part 2): From nn.Linear to a Fused MLP ](https://huggingface.co/blog/torch-mlp-fusion)
-- [ Profiling in PyTorch (Part 3): Attention is all you profile ](https://huggingface.co/blog/torch-attention-profile) *(current)*
+1. [ Profiling in PyTorch (Part 1): A Beginner's Guide to torch.profiler ](https://huggingface.co/blog/torch-profiler)
+2. [ Profiling in PyTorch (Part 2): From nn.Linear to a Fused MLP ](https://huggingface.co/blog/torch-mlp-fusion)
+3. [ Profiling in PyTorch (Part 3): Attention is all you profile ](https://huggingface.co/blog/torch-attention-profile) *(current)*
 
 The series "Profiling in PyTorch" is meant to make you comfortable reading profiler traces and tables. In [Part 1](https://huggingface.co/blog/torch-profiler) we profiled basic math operations like addition and multiplication. We saw how the profiler table uncovers hotspots, and how the profiler trace shows the order in which an algorithm runs over time.
 
@@ -41,17 +25,17 @@ In [Part 2](https://huggingface.co/blog/torch-mlp-fusion) we wrapped that additi
 
 From the perspective of the Transformer architecture, the next logical step for us to profile is yet another fundamental algorithm, attention. While being infamous for its quadratic-time complexity, many clever tricks exist to mitigate that issue and make it fast. Our goal here is not to cover every trick in detail. Instead, we want to see how each one looks different under the profiler.
 
-> The scripts for this blog post live here: 04_a_naive_attention.py, 04_b_inplace_ops_attention.py, 04_c_sdpa_attention.py, and 04_d_kernels_attention.py. Like before, it helps to open them in a separate tab and walk through the code as you read. We use an NVIDIA A100-SXM4-80GB GPU to run the scripts. It is really easy to set up a GPU on the Hugging Face infrastructure and experiment with the scripts using Dev Mode with Spaces. One could also run the scripts with the Hugging Face Jobs pipeline.
+> The scripts for this blog post live here: [`04_a_naive_attention.py`](https://huggingface.co/datasets/ariG23498/profiling-pytorch/blob/main/04_a_naive_attention.py), [`04_b_inplace_ops_attention.py`](https://huggingface.co/datasets/ariG23498/profiling-pytorch/blob/main/04_b_inplace_ops_attention.py), [`04_c_sdpa_attention.py`](https://huggingface.co/datasets/ariG23498/profiling-pytorch/blob/main/04_c_sdpa_attention.py), and [`04_d_kernels_attention.py`](https://huggingface.co/datasets/ariG23498/profiling-pytorch/blob/main/04_d_kernels_attention.py). Like before, it helps to open them in a separate tab and walk through the code as you read. We use an `NVIDIA A100-SXM4-80GB` GPU to run the scripts. It is really easy to set up a GPU on the Hugging Face infrastructure and experiment with the scripts using [Dev Mode with Spaces](https://huggingface.co/docs/hub/spaces-dev-mode). One could also run the scripts with the [Hugging Face Jobs pipeline](https://huggingface.co/docs/huggingface_hub/en/guides/jobs).
 
 ## Naive attention
 
 Attention works with Queries (`q`), Keys (`k`), and Values (`v`). The interaction between them can be written as a short sequence of steps:
 
-- Build the attention scores `scores`: `matmul(q, k.T)`
-- Scale the scores: `scores * scale`
-- Apply a causal mask to the scores: `scores.masked_fill(mask, "-inf")`
-- Normalize the scores with softmax to get the attention weights `attn`: `softmax(scores)`
-- Reweight the values with those weights: `matmul(attn, v)`
+1. Build the attention scores `scores`: `matmul(q, k.T)`
+2. Scale the scores: `scores * scale`
+3. Apply a causal mask to the scores: `scores.masked_fill(mask, "-inf")`
+4. Normalize the scores with softmax to get the attention weights `attn`: `softmax(scores)`
+5. Reweight the values with those weights: `matmul(attn, v)`
 
 So attention is really a collection of primitive operations. Some of them we already know (the matmuls), and the rest are easy to spot. Let's write a naive attention module in PyTorch and profile it.
 
@@ -95,24 +79,24 @@ Figure 1 shows the CPU lane of the profile (the GPU lane is folded so it does no
 
 Now let's unfold the GPU lane and see which kernels were actually launched.
 
-| [![Profiler trace of naive attention showing the CPU lane above the GPU lane, with each `attn_fwd` step mapping to a cluster of GPU kernels](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/torch-attention-profile/gpu-profile-naive.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/torch-attention-profile/gpu-profile-naive.png) |
-| --- |
-| Figure 2: GPU and CPU lanes of the profile trace for naive attention highlighting a collection of kernels corresponding to one profiler step. |
+[![Profiler trace of naive attention showing the CPU lane above the GPU lane, with each `attn_fwd` step mapping to a cluster of GPU kernels](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/torch-attention-profile/gpu-profile-naive.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/torch-attention-profile/gpu-profile-naive.png)
+
+Figure 2: GPU and CPU lanes of the profile trace for naive attention highlighting a collection of kernels corresponding to one profiler step.
 
 Figure 2 shows the GPU lane next to the CPU lane. Let's zoom into a single `attn_fwd` block on the GPU lane to look at the kernels one by one.
 
-| [![Zoomed-in GPU lane of naive attention showing the individual kernels for one step: two matmuls, a mul, a memory copy, a masking kernel and a softmax](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/torch-attention-profile/each-kernels-naive.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/torch-attention-profile/each-kernels-naive.png) |
-| --- |
-| Figure 3: Zoomed in GPU lane of the profiler trace for naive attention implementation. |
+[![Zoomed-in GPU lane of naive attention showing the individual kernels for one step: two matmuls, a mul, a memory copy, a masking kernel and a softmax](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/torch-attention-profile/each-kernels-naive.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/torch-attention-profile/each-kernels-naive.png)
+
+Figure 3: Zoomed in GPU lane of the profiler trace for naive attention implementation.
 
 Figure 3 lets us read off the individual kernels for one profiler step:
 
-- matmul (query and key)
-- mul (scaling)
-- memory copy 🤔
-- causal masking
-- softmax (produces the attention weights)
-- matmul (attention weights and values)
+1. matmul (query and key)
+2. mul (scaling)
+3. memory copy 🤔
+4. causal masking
+5. softmax (produces the attention weights)
+6. matmul (attention weights and values)
 
 Five of these are expected. The memory copy is the odd one out, so where does this come from? The clue is that PyTorch has in-place operations. When you operate on a tensor the ordinary (out-of-place) way, PyTorch often makes a copy, applies the requested operation to it, and returns the copy. Following the sequence of operations, the culprit here is our [`masked_fill`](https://docs.pytorch.org/docs/2.13/generated/torch.Tensor.masked_fill.html).
 
@@ -313,13 +297,13 @@ A GPU kernel is essentially a series of instructions executed by many small exec
 
 Blocks are scheduled onto Streaming Multiprocessors (SMs), the main compute units of a GPU. A block lives entirely on one SM, and an SM can host multiple blocks at once *if it has enough resources*. Those resources include registers, shared memory, maximum resident threads, and maximum resident warps. So when we say a kernel has low **occupancy**, we mean each SM has fewer resident warps than it could theoretically support.
 
-> If you want to know more about threads, blocks, grids, etc. here is a great resource.
+> If you want to know more about threads, blocks, grids, etc. here is a [great resource](https://huggingface.co/blog/mi300kernels#a-quick-introduction-to-the-mi300x).
 
 If you click the flash kernel in the trace, its footprint tells the story (Figure 17).
 
-| [![Resource footprint of the pytorch_flash kernel in Perfetto, showing a high per-thread register count and large shared memory usage per block](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/torch-attention-profile/flash-reg-count.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/torch-attention-profile/flash-reg-count.png) |
-| --- |
-| Figure 17: The flash kernel footprint, heavy on registers and shared memory per block. |
+[![Resource footprint of the pytorch_flash kernel in Perfetto, showing a high per-thread register count and large shared memory usage per block](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/torch-attention-profile/flash-reg-count.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/torch-attention-profile/flash-reg-count.png)
+
+Figure 17: The flash kernel footprint, heavy on registers and shared memory per block.
 
 Flash uses a lot of per-thread registers and a large amount of shared memory per block. For example, if a block has 128 threads and each thread uses 255 registers, that block needs `128 × 255 = 32,640` registers. On an Ampere SM with 65,536 registers, only two such blocks fit at once. Each 128-thread block has `128 / 32 = 4` warps, so two blocks give only 8 resident warps. Against a maximum of 64 resident warps, that is roughly 13% occupancy. Flash has low occupancy not because it is poorly optimized, but because each block is deliberately very "heavy" in on-chip resource usage.
 
@@ -332,9 +316,9 @@ uv run 04_c_sdpa_attention.py --backend cudnn
 uvx trace-util -f traces -b <hf_uname>/traces
 ```
 
-| [![Profiler trace of the SDPA cuDNN backend showing a single cudnn_generated attention kernel per forward](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/torch-attention-profile/cudnn-backend.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/torch-attention-profile/cudnn-backend.png) |
-| --- |
-| Figure 18: The cuDNN backend trace, a single generated attention kernel per forward. |
+[![Profiler trace of the SDPA cuDNN backend showing a single cudnn_generated attention kernel per forward](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/torch-attention-profile/cudnn-backend.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/torch-attention-profile/cudnn-backend.png)
+
+Figure 18: The cuDNN backend trace, a single generated attention kernel per forward.
 
 By now the pattern is familiar. Like flash and efficient, cuDNN gives us one fused, flash-style kernel per forward (Figure 18). So the natural question is: **if flash already fuses attention, why does PyTorch ship yet another flash backend?** The answer is *who writes the kernel and how it is built*, and that difference is what makes the trace look different.
 
@@ -354,9 +338,9 @@ cudnn_generated_fort_native_sdpa_sm80_flash_fprop_wmma_f16_knob_6_128x64x64_4x1x
 
 That one fact, *generated per problem*, explains everything else that looks unusual in the trace.
 
-- No transposes: The CPU lane goes from `_cudnn_attention_forward` straight to a couple of `aten::empty` allocations and then the kernel, with zero `aten::transpose` (Figures 19, 20 and 21). Flash and efficient each insert four (metadata) transposes to reshape the tensors while cuDNN consumes the native `[B, H, S, D]` layout directly because its generator emits a kernel for that layout.    Variant Trace   Figure 19: Flash [![CPU lane of the flash backend showing four aten::transpose ops before the fused attention kernel](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/torch-attention-profile/flash-transpose.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/torch-attention-profile/flash-transpose.png)   Figure 20: Efficient [![CPU lane of the efficient backend showing four aten::transpose ops before the fused attention kernel](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/torch-attention-profile/efficient-trasnpose.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/torch-attention-profile/efficient-trasnpose.png)   Figure 21: cuDNN [![CPU lane of the cuDNN backend going straight to aten::empty allocations and the kernel, with no transpose ops](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/torch-attention-profile/cudnn-backend.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/torch-attention-profile/cudnn-backend.png)
-- It launches through `cuLaunchKernelEx`, not `cudaLaunchKernel`: Every other kernel in this whole series went through the runtime API `cudaLaunchKernel`. cuDNN uses the driver-level *extended* launch, which carries launch attributes (Figure 22).    [![CPU lane of the cuDNN backend showing the cuLaunchKernelEx driver-level launch instead of cudaLaunchKernel](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/torch-attention-profile/cudnn-launch.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/torch-attention-profile/cudnn-launch.png)   Figure 22: CPU lane of the cuDNN backend showing the cuLaunchKernelEx driver-level launch instead of cudaLaunchKernel
-- The profiler reports 0% achieved occupancy: Do not take that at face value, it is a measurement gap, not a stalled GPU. CUPTI (the profiling backend) cannot attribute occupancy to a driver-API (`cuLaunchKernelEx`) launch the way it does for `cudaLaunchKernel`, so the field reads 0. The footprint fills in the truth (Figure 23): `240 registers × 256 threads = 61,440` registers per block against the SM's 65,536, so only **one block** fits per SM (8 warps ≈ 12.5%), right in line with flash.    [![Perfetto footprint of the cuDNN kernel reporting 0% achieved occupancy, with 240 registers per thread and 256 threads per block](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/torch-attention-profile/cudnn-footprint.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/torch-attention-profile/cudnn-footprint.png)   Figure 23: cuDNN kernel reporting 0% achieved occupancy, with 240 registers per thread and 256 threads per block
+1. No transposes: The CPU lane goes from `_cudnn_attention_forward` straight to a couple of `aten::empty` allocations and then the kernel, with zero `aten::transpose` (Figures 19, 20 and 21). Flash and efficient each insert four (metadata) transposes to reshape the tensors while cuDNN consumes the native `[B, H, S, D]` layout directly because its generator emits a kernel for that layout.    Variant Trace   Figure 19: Flash [![CPU lane of the flash backend showing four aten::transpose ops before the fused attention kernel](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/torch-attention-profile/flash-transpose.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/torch-attention-profile/flash-transpose.png)   Figure 20: Efficient [![CPU lane of the efficient backend showing four aten::transpose ops before the fused attention kernel](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/torch-attention-profile/efficient-trasnpose.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/torch-attention-profile/efficient-trasnpose.png)   Figure 21: cuDNN [![CPU lane of the cuDNN backend going straight to aten::empty allocations and the kernel, with no transpose ops](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/torch-attention-profile/cudnn-backend.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/torch-attention-profile/cudnn-backend.png)
+2. It launches through `cuLaunchKernelEx`, not `cudaLaunchKernel`: Every other kernel in this whole series went through the runtime API `cudaLaunchKernel`. cuDNN uses the driver-level *extended* launch, which carries launch attributes (Figure 22).    [![CPU lane of the cuDNN backend showing the cuLaunchKernelEx driver-level launch instead of cudaLaunchKernel](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/torch-attention-profile/cudnn-launch.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/torch-attention-profile/cudnn-launch.png)   Figure 22: CPU lane of the cuDNN backend showing the cuLaunchKernelEx driver-level launch instead of cudaLaunchKernel
+3. The profiler reports 0% achieved occupancy: Do not take that at face value, it is a measurement gap, not a stalled GPU. CUPTI (the profiling backend) cannot attribute occupancy to a driver-API (`cuLaunchKernelEx`) launch the way it does for `cudaLaunchKernel`, so the field reads 0. The footprint fills in the truth (Figure 23): `240 registers × 256 threads = 61,440` registers per block against the SM's 65,536, so only **one block** fits per SM (8 warps ≈ 12.5%), right in line with flash.    [![Perfetto footprint of the cuDNN kernel reporting 0% achieved occupancy, with 240 registers per thread and 256 threads per block](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/torch-attention-profile/cudnn-footprint.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/torch-attention-profile/cudnn-footprint.png)   Figure 23: cuDNN kernel reporting 0% achieved occupancy, with 240 registers per thread and 256 threads per block
 
 #### The cost moved to the CPU
 
@@ -400,75 +384,3 @@ Thanks for reading the **Profiling in PyTorch** series. Now go profile something
 Thanks to [Noe Flandre](https://huggingface.co/NoeFlandre) for their reviews on the early draft of the post!
 
 > The blog post was polished using an LLM. This in no way means that we have let an agent run in the background and let it generate the blog. Some of us in the team are non-english speakers and think LLMs (which are mostly trained in the English Language) can rectify silly grammar mistakes or rephrase sentences that sound less intimidating and cleaner. Hope this helps with the idea of "why should I read, if this was LLM generated". 🤗
-
-### Community
-
-tolgacangoz
-
-Jul 10
-
-
-edited Jul 10
-
-Thanks for the series, really delightful!
-
-deleted
-
-Jul 12
-
-
-This comment has been hidden
-
-deleted
-
-Jul 15
-
-
-This comment has been hidden
-
-huangsean
-
-Jul 17
-
-forward for Chinese version
-
-Sartc
-
-Jul 18
-
-
-edited Jul 18
-
-hello Aritra ([@ariG23498](https://huggingface.co/ariG23498)  ), thanks a lot for this series!
-one doubt which i had: how were you able to know for sure that `Memcpy` (memory copy) operation in GPU was indeed because of out of place masked_fill?
-
-one way i'm able to think it is because that occured exactly before the masked_fill kernel op? but how did you actually validated that is something i'm not able to understand.
-
-edit:
-i figured it out while i was tinkering - but keeping this comment here incase someone else has the same doubt. the arrow mapping in perfetto maps exactly that which op in cpu invoked the kernel at gpu.
-
-[![image](https://cdn-uploads.huggingface.co/production/uploads/637875538bfb575b63398fde/MbbLjY0g2M00lELq-9OMa.png)](https://cdn-uploads.huggingface.co/production/uploads/637875538bfb575b63398fde/MbbLjY0g2M00lELq-9OMa.png)
-
-spectre2004
-
-Sep 3
-
-Finally completed it. Thank you for the series
-
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/608aabf24955d2bfc3cd99c6/-YxmtpzEmf3NKOTktODRP.jpeg)](https://huggingface.co/ariG23498)
-
-
-ariG23498
-
-Article author
-
-27 days ago
-
-How did you like the series? Anything that we could have done better?
-
-deleted
-
-about 1 month ago
-
-
-This comment has been hidden

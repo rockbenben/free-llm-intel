@@ -5,22 +5,24 @@ original_title: How Spotify Built a Robust Ray Platform with a Frictionless Deve
 url: https://anyscale.com/blog/how-spotify-built-a-robust-ray-platform-with-a-frictionless-developer
 date: 2023-11-09
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 689de6e1ead8
+body_sha: 95db1c3477a0
 ---
 
 # Spotify 如何打造稳健且开发者体验无阻的 Ray 平台
 
-作者：Anyscale Ray Team | 2023 年 11 月 9 日
+作者：[Anyscale Ray Team](https://www.anyscale.com/blog?author=anyscale-ray-team) | 2023 年 11 月 9 日
 
 2024 年 6 月更新：Anyscale Endpoints（Anyscale 的 LLM API 服务）与 Private Endpoints（自托管 LLM）现已作为 Anyscale Platform 的一部分提供。点击[这里](https://console.anyscale.com/?utm_source=anyscale&utm_medium=blog&utm_campaign=blog_callout&utm_content=june2024_product_update_subheading)在 Anyscale 平台上开始使用。
 
 *本文是 Ray Summit 2023 精彩回顾系列的一部分，我们总结了近期这场 LLM 开发者大会中最激动人心的演讲。*
 
 *免责声明：摘要由 AI 根据视频转录生成，并经过人工编辑。*
+
+[Spotify 构建 Ray 平台的官方演讲](https://www.youtube.com/watch?v=wi2Ae4mB0SY&list=PLzTswPQNepXm75Gw3wgrQTtpSYQAwQHpM&index=66)
 
 ## 核心要点
 

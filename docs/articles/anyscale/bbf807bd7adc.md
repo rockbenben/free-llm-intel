@@ -5,16 +5,16 @@ original_title: Deep Dive: Data Ingest in a Third Generation ML Architecture
 url: https://anyscale.com/blog/deep-dive-data-ingest-in-a-third-generation-ml-architecture
 date: 2021-11-30
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 05c37aeceb0a
+body_sha: a72bde1cb822
 ---
 
 # 深潜：第三代 ML 架构中的数据摄取
 
-作者：Eric Liang、Chen Shen、Clark Zinzow 和 Waleed Kadous | 2021 年 11 月 30 日
+作者：[Eric Liang](https://www.anyscale.com/blog?author=eric-liang)、[Chen Shen](https://www.anyscale.com/blog?author=chen-shen)、[Clark Zinzow](https://www.anyscale.com/blog?author=clark-zinzow) 和 [Waleed Kadous](https://www.anyscale.com/blog?author=waleed-kadous) | 2021 年 11 月 30 日
 
 这是我们[第三代 ML 架构](https://www.anyscale.com/blog/the-third-generation-of-production-ml-architectures)系列的第三篇。上一篇我们谈到分布式库如何通过利用分布式内存的全部带宽来提升[性能](https://www.anyscale.com/blog)，并带来更强的可编程性。但这*到底是怎么运作的*？代码长什么样？
 
@@ -30,11 +30,11 @@ body_sha: 05c37aeceb0a
 先热个身，看看小数据场景下的 ML 训练。这类流水线很简单，因为所有数据都能放入内存，shuffle 开销也很小。几行伪码即可表达：
 
 ```
-1data = load_data()
-2preprocess(data)
-3for each epoch:
-4    random_shuffle(data)
-5    train_one_epoch(data)
+data = load_data()
+preprocess(data)
+for each epoch:
+    random_shuffle(data)
+    train_one_epoch(data)
 ```
 
 回顾上面各步骤：
@@ -55,16 +55,18 @@ body_sha: 05c37aeceb0a
 换句话说，我们简单的流水线变难了，因为各组件为了性能必须变得分布式且流水线化：
 
 ```
-1data = load_data()         # larger than cluster memory :(
-2preprocess(data)           # distributed transforms :(
-3for each epoch:
-4    random_shuffle(data)   # distributed shuffle :(
-5    train_one_epoch(data)  # pipelined with above distributed steps :(
+data = load_data()         # larger than cluster memory :(
+preprocess(data)           # distributed transforms :(
+for each epoch:
+    random_shuffle(data)   # distributed shuffle :(
+    train_one_epoch(data)  # pipelined with above distributed steps :(
 ```
 
 ## 第二代方案
 
 简要考虑如何组合现有分布式系统解决这一分布式摄取问题。我们需要搭一个 Spark 集群做数据处理、一个 Horovod 集群做训练、一个协调服务做控制面操作，还需要外部存储做数据面通信。
+
+![第二代数据摄取问题](https://images.ctfassets.net/xjan103pcp94/6jWNBb88EkWu12CCvGYDst/88488a650b7eb5eb6d88bda7e37ca7c1/dataIngestProblem.png)
 
 *第二代——数据摄取问题*
 
@@ -80,26 +82,28 @@ body_sha: 05c37aeceb0a
 相比之下，第三代架构可以用分布式*库*组合出整条数据摄取流水线。下面代码片段（[完整可运行示例见此](https://docs.ray.io/en/master/train/examples/train_linear_dataset_example.html#train-linear-dataset-example)）把一个 [Ray Dataset 流水线](https://docs.ray.io/en/latest/data/data.html)与一个分布式 [Ray Train 作业](https://docs.ray.io/en/latest/train/user-guides.html)组合起来：
 
 ```
-1from ray.train import Trainer, get_dataset_shard
-2
-3# Distributed Preprocessing and Shuffle
-4pipe = ray.data.read_parquet(path).window(size).repeat()
-5pipe = pipe.map_batches(preprocess)
-6pipe = pipe.random_shuffle_each_window()
-7
-8# Ray Train Function
-9def train_func():
-10    model = NeuralNetworkModel(...)
-11    model = train.torch.prepare_model(model)
-12    for epoch_data in get_dataset_shard().iter_epochs():
-13        model.fit(epoch_data.to_torch(...))
-14
-15# Compose and Run
-16trainer = Trainer(num_workers=3, backend="torch", use_gpu=True)
-17result = trainer.run(train_func, dataset=dataset_pipeline)
+from ray.train import Trainer, get_dataset_shard
+
+# Distributed Preprocessing and Shuffle
+pipe = ray.data.read_parquet(path).window(size).repeat()
+pipe = pipe.map_batches(preprocess)
+pipe = pipe.random_shuffle_each_window()
+
+# Ray Train Function
+def train_func():
+    model = NeuralNetworkModel(...)
+    model = train.torch.prepare_model(model)
+    for epoch_data in get_dataset_shard().iter_epochs():
+        model.fit(epoch_data.to_torch(...))
+
+# Compose and Run
+trainer = Trainer(num_workers=3, backend="torch", use_gpu=True)
+result = trainer.run(train_func, dataset=dataset_pipeline)
 ```
 
 上述代码虽然简化，却只花几行 Python 就表达了前述的 ML 摄取与训练流水线——完全无需摆弄分布式系统。底层上，Dataset 与 Train 库分别利用 Ray 任务与 actor 执行分布式数据预处理与 ML 训练。我们只需把 `dataset_pipeline` 对象的引用传给 Train，就完成了组合：
+
+![第三代 tasks 与 actors](https://images.ctfassets.net/xjan103pcp94/n0VLbvBnx8WyFKvQJDDyC/b40de05028d9740c1b3f51af4e20eaeb/3rdGenTasks_andActors.png)
 
 *上图为上述代码创建的 tasks 与 actors。*
 
@@ -123,7 +127,7 @@ body_sha: 05c37aeceb0a
 先看代码的第一部分，它创建数据加载流水线。
 
 ```
-1pipe = ray.data.read_parquet(path).window(size).repeat()
+pipe = ray.data.read_parquet(path).window(size).repeat()
 ```
 
 这里用 Ray Dataset 库创建一个 DatasetPipeline，从磁盘读取 parquet 数据。由于数据集（2TB）大于集群内存（1TB），我们用 .window() 每次处理 size=200GB 的窗口，为执行留出额外内存余量。由于希望无限循环数据集，之后再用 .repeat() 算子。
@@ -133,8 +137,8 @@ body_sha: 05c37aeceb0a
 流水线的第二部分应用分布式变换与洗牌操作。
 
 ```
-1pipe = pipe.map_batches(preprocess)
-2pipe = pipe.random_shuffle()
+pipe = pipe.map_batches(preprocess)
+pipe = pipe.random_shuffle()
 ```
 
 这是告诉 Ray 用给定的 `preprocess` 函数变换流水线中的记录，然后对整个窗口随机洗牌（例如每次 200GB），以避免落入核外（out-of-core）处理。到目前为止除了读取文件元数据外什么都没执行——我们是在搭建逻辑流水线。
@@ -144,17 +148,17 @@ body_sha: 05c37aeceb0a
 接下来定义在每个 GPU worker 上运行、实现分布式训练的代码。每个 worker 都可以通过调用 `get_dataset_shard` 读取我们定义的流水线的某个分片。它用 `train.torch.prepare_model` 设置模型以参与分布式训练，然后在数据集的每个 epoch（repeat）数据上训练。
 
 ```
-1def train_func():
-2    model = NeuralNetworkModel(...)
-3    model = train.torch.prepare_model(model)
-4    for epoch_data in get_dataset_shard().iter_epochs():
-5        model.fit(epoch_data.to_torch(...))
+def train_func():
+    model = NeuralNetworkModel(...)
+    model = train.torch.prepare_model(model)
+    for epoch_data in get_dataset_shard().iter_epochs():
+        model.fit(epoch_data.to_torch(...))
 ```
 
 要创建训练 actor，我们实例化一个需要 3 个 GPU worker 的 ray.train.Trainer：
 
 ```
-1trainer = Trainer(num_workers=3, backend="torch", use_gpu=True)
+trainer = Trainer(num_workers=3, backend="torch", use_gpu=True)
 ```
 
 此时流水线已完全定义，训练 actor 已创建并被分配到集群中的 GPU，只差运行了。
@@ -164,7 +168,7 @@ body_sha: 05c37aeceb0a
 这一行代码触发整条流水线的执行：
 
 ```
-1result = trainer.run(train_func, dataset=dataset_pipeline)
+result = trainer.run(train_func, dataset=dataset_pipeline)
 ```
 
 集群里到底发生了什么？
@@ -182,6 +186,8 @@ b. 协调器向 trainer actor 返回其被分配的 Dataset 分片的对象引�
 
 整体数据流可见下面的时间线图。数据一旦加载，shuffle 与执行便完全流水线化地进行：CPU 节点上的任务实现洗牌，GPU 上的 actor 做训练：
 
+![流水线数据流](https://images.ctfassets.net/xjan103pcp94/51nJaf8KaCjBBQOzS4W6mU/d490293c792df1d7803eb30f13682b1d/dataflow.png)
+
 在 Ray 1.8 中亲手试用这些示例：
 
 - [https://docs.ray.io/en/master/train/examples/train_linear_dataset_example.html](https://docs.ray.io/en/master/train/examples/train_linear_dataset_example.html)
@@ -198,6 +204,8 @@ Dask-on-Ray → Datasets → Horovod
 - 即便在单机上，Dask-on-Ray + Datasets 也比 Pandas + S3 + Petastorm **快 8 倍**。
 - **基准：**[Ludwig AI](https://ludwig.ai/latest/) 模型，NYC Taxi 数据集（5GB 子集），单台 g4dn.4xlarge 实例
 
+![洗牌数据基准](https://images.ctfassets.net/xjan103pcp94/2UdwUzwL7HNFGOSUgHydvq/3bdea36e01ae221aa6d802001c57a528/shuffledDataBenchmark.png)
+
 *Shuffle 数据基准*
 
 **案例 2：大型交通科技公司**
@@ -206,6 +214,8 @@ S3 → Datasets → Horovod
 
 - 从 S3 读取的 Datasets 比从 S3 读取的 Petastorm **快 4 倍**
 - **基准：**1.5TB 合成表格数据集，16 个节点（40 vCPU、180GB 内存），2 个 shuffle 窗口
+
+![Petastorm 与 Datasets](https://images.ctfassets.net/xjan103pcp94/6Gl6shcoyCtt7P1xHuYWO0/63479b61e30fb33db13df73f72e42da4/petastormDatasets.png)
 
 *Petastorm vs Datasets*
 

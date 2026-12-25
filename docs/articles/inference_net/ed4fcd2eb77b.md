@@ -5,14 +5,14 @@ original_title: MiniMax API Pricing for M3.1 Flash
 url: https://inference.net/guides/minimax-api-pricing
 date: 2026-12-09
 lang: zh
-captured: 2026-12-10
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: b43c5f922b36
+body_sha: 33c4cc44dc50
 ---
 
-MiniMax M3.1 Flash 在 Inference.net 上每百万 token 的价格是**新输入 $0.10、缓存输入 $0.005、输出 $0.50**。用 [`minimax-m3.1-flash`](https://inference.net/models/minimax-m3-1-flash/) 调用它，上下文窗口为 1,000,000 token，通过 OpenAI 兼容的 Chat Completions API。
+截至本文所引 2026 年 12 月 9 日公开目录，MiniMax M3.1 Flash 在 Inference.net 上每百万 token 的价格为**新输入 $0.10、缓存输入 $0.005、输出 $0.50**。用 [`minimax-m3.1-flash`](https://inference.net/models/minimax-m3-1-flash/) 调用它，上下文窗口为 1,000,000 token，通过 OpenAI 兼容的 Chat Completions API。
 
 ## 比较 MiniMax、DeepSeek 和 GLM Flash 的价格
 
@@ -36,9 +36,7 @@ MiniMax M3.1 Flash 在 Inference.net 上每百万 token 的价格是**新输入 
 
 首先[创建一个 API key](https://inference.net/dashboard/api-keys/)，并在终端里设置 `INFERENCE_API_KEY`。对 SDK 客户端请使用包含 `/v1` 的 URL。
 
-bash
-
-```
+```bash
 export INFERENCE_API_KEY="your-inference-api-key"
 ```
 
@@ -46,9 +44,7 @@ export INFERENCE_API_KEY="your-inference-api-key"
 
 用 `python -m pip install openai` 安装 SDK，然后运行这个脚本。
 
-python
-
-```
+```python
 import os
 from openai import OpenAI
 
@@ -67,9 +63,7 @@ print(response.choices[0].message.content)
 
 用 `bun add openai` 安装 SDK，保存为 `minimax.ts`，然后运行 `bun run minimax.ts`。
 
-typescript
-
-```
+```typescript
 import OpenAI from "openai";
 
 const client = new OpenAI({
@@ -85,9 +79,7 @@ console.log(response.choices[0]?.message.content);
 
 ### curl
 
-curl
-
-```
+```curl
 curl -fsS https://api.inference.net/v1/chat/completions \
   -H "Authorization: Bearer $INFERENCE_API_KEY" \
   -H "Content-Type: application/json" \
@@ -95,83 +87,3 @@ curl -fsS https://api.inference.net/v1/chat/completions \
 ```
 
 实时定价见 [MiniMax 模型家族](https://inference.net/models/minimax/)，或在 [Kilo Code 中配置 MiniMax](https://inference.net/guides/kilo-code-deepseek-kimi-setup/)。
-
-deepseek-v4.1-flash-1017
-
-Input $0.08/1MOutput $0.635/1MCached $0.007/1M1M context
-
-1M 上下文，低成本编码与高吞吐自动化
-
-```
-curl https://api.inference.net/v1/chat/completions \
-  -H "Authorization: Bearer $INFERENCE_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "model": "deepseek-v4.1-flash-1017",
-    "messages": [
-      { "role": "user", "content": "Write a concise TypeScript helper that retries a failed fetch with backoff." }
-    ]
-  }'
-```
-
-| 模型 | 输入 / 1M | 缓存 / 1M | 输出 / 1M |
-| --- | --- | --- | --- |
-| **DeepSeek V4.1 Flash**1M 上下文 | $0.08 | $0.007 | $0.635 |
-| **GLM-5.3**1M 上下文 | $0.32 | $0.064 | $3.00 |
-| **Kimi K3.1 Pro**1M 上下文 | $1.80 | $0.198 | $9.00 |
-
-`deepseek-v4.1-flash-1017`输入 $0.08 / 输出 $0.635 / 缓存 $0.007
-
-```
-curl https://api.inference.net/v1/chat/completions \
-  -H "Authorization: Bearer $INFERENCE_API_KEY" -H "Content-Type: application/json" \
-  -d '{"messages":[{"content":"Hello","role":"user"}],"model":"deepseek-v4.1-flash-1017"}'
-```
-
-## 相关阅读与模型
-
-返回全部指南
-
-指南 2026 年 12 月 6 日
-
-GLM-5 定价：GLM-5.3、Flash 与 GLM-5 的 API 价格
-
-Inference.net 上 GLM-5.3、GLM-5.3 Flash 和 GLM-5 的实时 API 价格（每 1M token），含 prompt_cache_key 规则、40 轮会话的计算和 SDK 配置。
-
-
-指南 2026 年 12 月 6 日
-
-Kimi K3 定价：K3.1 Pro、K3、Fast 与 K2.6 的 API 价格
-
-Inference.net 上 Kimi K3 和 Kimi K3.1 Pro 的实时 API 价格（每 1M token），含 1M 上下文规格、40 轮 prompt 缓存的计算和 SDK 快速上手。
-
-
-指南 2026 年 12 月 6 日
-
-Qwen API 定价：Qwen 3 30B A3B 与 Qwen 3 14B 的价格
-
-Inference.net 上 Qwen 3 30B A3B 和 Qwen 3 14B 的实时 API 价格（每 1M token），含 cURL 与 Python 配置、Qwen 3.7 迁移说明和常见问题。
-
-
-指南 2026 年 12 月 4 日
-
-DeepSeek V4.1 Flash Cyber API 指南：配置、定价与 agent
-
-调用 deepseek-v4.1-flash-1017-cyber（每 1M $0.30/$1.00，缓存 $0.007），用于经授权的 AppSec、渗透测试和安全 agent，具备 1.04M 上下文和 ZDR。
-
-
-探索 serverless 模型
-
-比较开放权重与前沿模型、上下文窗口和每 token 价格。
-
-Inference Pass 套餐
-
-为编码 agent 和高吞吐的 OpenAI 兼容 API 工作负载提供可预期的月度访问。
-
-价格与配置工具
-
-估算月度 LLM 花费、prompt 缓存节省，并生成可复制的 agent 或 SDK 配置。
-
-实时速度基准
-
-查看滚动的 15 分钟 p50 TTFT 和 decode tok/s，以及实时的每 token 价格。

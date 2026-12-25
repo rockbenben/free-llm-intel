@@ -5,12 +5,16 @@ original_title: Announcing our $800M Series C to accelerate the shift to open-so
 url: https://www.together.ai/blog/announcing-our-series-c
 date: 2026-07-01
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 9178517177ff
+body_sha: ccab90185903
 ---
+
+# 宣布完成 8 亿美元 C 轮融资，加速向开源 AI 的转变
+
+作者：Vipul Ved Prakash | 2026 年 7 月 1 日
 
 四年前，我和联合创始人创立 Together AI，是因为我们看到了生成式 AI 是人类进步的转折点。我们相信，这项一代人一遇的技术应当是开放的、随处可得的，而不是被少数几家公司掌控。
 

@@ -5,19 +5,20 @@ original_title: MiniMax Speech 2.6 Turbo now available natively on Together AI
 url: https://www.together.ai/blog/minimax-speech-2-6
 date: 2025-12-23
 lang: zh
-captured: 2026-10-31
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: d9f93439730c
+body_sha: 7a83be2ad24d
 ---
 
 # MiniMax Speech 2.6 Turbo 现已在 Together AI 上原生提供
 
-最先进的多语种 TTS，在 40 多种语言上提供人类水准、懂得情绪的声音，并跑在 dedicated 的生产级基础设施上，带来实时延迟。
+作者：Arielle Fidel, Rajas Bansal, Sahil Yadav, Rishabh Bhargava, Sonny Khan
 
-- 作者：Arielle Fidel、Rajas Bansal、Sahil Yadav、Rishabh Bhargava、Sonny Khan
-- 本文中的链接[MiniMax Speech 2.6 Turbo](https://www.together.ai/models/minimax-speech-2-6-turbo)[TTS 文档](https://docs.together.ai/docs/text-to-speech)[X](https://x.com/togethercompute)[Discord](https://discord.gg/9Rk6sSeWEG)[我们正在招聘！](https://www.together.ai/about#careers) [获取通知](https://www.together.ai/newsletter)‍
+相关资料：[TTS 文档](https://docs.together.ai/docs/text-to-speech)
+
+最先进的多语种 TTS，在 40 多种语言上提供人类水准、懂得情绪的声音，并跑在 dedicated 的生产级基础设施上，带来实时延迟。
 
 摘要
 
@@ -159,5 +160,3 @@ MiniMax Speech 2.6 Turbo 只在 Together AI 的 dedicated endpoint 上运行—�
 → 阅读 [TTS 文档](https://docs.together.ai/docs/text-to-speech?_gl=1*151lwcn*_gcl_au*MjY2Mjg2NjAwLjE3NjU1NjExMzIuMTgwNTIyNTk0OC4xNzY2MDg3MDg4LjE3NjYwODcxMDE.*_ga*NDQxNTg3OTU3LjE3NDg1NDkxNjA.*_ga_BS43X21GZ2*czE3NjY0MzczNTckbzk4JGcxJHQxNzY2NDM5NTU2JGo1NCRsMCRoMTUxNTkyODM2Mw..*_ga_BBHKJ5V8S0*czE3NjY0MzczNTckbzk4JGcxJHQxNzY2NDM5NTU2JGo1NCRsMCRoMTY1MDE2MjgzMg..)
 
 → [联系销售 ](https://www.together.ai/contact-sales)咨询企业级 dedicated endpoint 部署与批量价格
-
-## 相关文章

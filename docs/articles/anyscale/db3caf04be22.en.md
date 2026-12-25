@@ -5,47 +5,26 @@ original_title: Anyscale signs definitive agreement to join Nscale
 url: https://anyscale.com/blog/anyscale-signs-definitive-agreement-to-join-nscale
 date: 2026-07-30
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 46dbd76c70a2
+body_sha: 67ef890533f1
 ---
-
 
 # Anyscale signs definitive agreement to join Nscale
 
-By
+By [Robert Nishihara](https://www.anyscale.com/blog?author=robert-nishihara), [Philipp Moritz](https://www.anyscale.com/blog?author=philipp-moritz), [Ion Stoica](https://www.anyscale.com/blog?author=ion-stoica), [Richard Liaw](https://www.anyscale.com/blog?author=richard-liaw) and [Edward Oakes](https://www.anyscale.com/blog?author=edward-oakes) | July 30, 2026
 
-Robert Nishihara
-
-,
-
-Philipp Moritz
-
-,
-
-Ion Stoica
-
-,
-
-Richard Liaw
-
-and
-
-Edward Oakes
-
-|
-
-July 30, 2026
+> Historical update: Anyscale announced on December 9, 2026 that it would [remain independent and walk away from the Nscale deal](https://www.anyscale.com/blog/building-a-multi-cloud-full-stack-ai-platform).
 
 What this means:
 
 - **Doubling down on Ray.** We are expanding our investment in Ray and the open-source community. Together, we will directly optimize Ray for cutting-edge accelerator and data center architectures.
-- **An open source strategy. **Under PyTorch Foundation governance, contributions from Google, NVIDIA, Microsoft, and the community are growing. Nscale plans to join the Foundation as a platinum member. Open-source is at the heart of Nscale’s strategy, as it is ours.
-- **More GPU capacity. **Anyscale Platform customers will gain access to significant compute capacity from Nscale.
-- **Multi-cloud flexibility. **Post-closing, the Anyscale Platform will continue to run across all major cloud providers. Portability remains core to our roadmap for both Ray and the Anyscale Platform.
+- **An open source strategy.** Under PyTorch Foundation governance, contributions from Google, NVIDIA, Microsoft, and the community are growing. Nscale plans to join the Foundation as a platinum member. Open-source is at the heart of Nscale’s strategy, as it is ours.
+- **More GPU capacity.** Anyscale Platform customers will gain access to significant compute capacity from Nscale.
+- **Multi-cloud flexibility.** Post-closing, the Anyscale Platform will continue to run across all major cloud providers. Portability remains core to our roadmap for both Ray and the Anyscale Platform.
 
-## LinkThe bottleneck now spans the stack
+## The bottleneck now spans the stack
 
 When we created Ray at UC Berkeley and launched Anyscale, we believed AI compute needs would explode. The first bottleneck was the software for distributed computing, and we built Ray to address it.
 
@@ -55,7 +34,7 @@ But AI systems have grown orders of magnitude in scale and complexity. Data proc
 
 These challenges are inseparable from the hardware. Software must account for rack and cluster topology, capacity, hardware heterogeneity, compute disaggregation, and failures at every level and in every component. Optimizing one layer at a time is no longer enough. The future requires deep, joint optimization across every layer of the software and hardware stack.
 
-## LinkWhy Nscale
+## Why Nscale
 
 Among the neoclouds, Nscale stands out for its execution speed and vision of complete vertical integration.
 
@@ -65,7 +44,7 @@ Similar to Anyscale, Nscale is betting on open source as a strategy and believes
 
 Together, Anyscale and Nscale can co-design the software layer and infrastructure beneath it, something that neither company could do as effectively by optimizing its layer alone.
 
-## LinkCommitment to open source & multi-cloud
+## Commitment to open source & multi-cloud
 
 Ray was built from day one as an open, community-driven project, and it is governed by the PyTorch Foundation alongside PyTorch and vLLM. Its value as an industry standard depends on it being fully open, neutral, and portable.
 
@@ -75,42 +54,10 @@ Ray has a history of co-evolution with other components of the [open AI infrastr
 
 Portability is a requirement. Ray was designed to support any hardware accelerator, integrate with any ML framework, and run in any environment, including your laptop, on premises, and any cloud provider. That philosophy remains unchanged across Ray and the Anyscale Platform.
 
-## LinkLooking ahead
+## Looking ahead
 
 This is a critical period of growth, and this past quarter was our strongest yet, with over 70% quarter-over-quarter revenue growth. We are just getting started.
 
 Together with Nscale, we will make distributed AI infrastructure simpler, more reliable, and more efficient, all while doubling down on the openness and portability that have made Ray a foundational part of the AI ecosystem.
 
 We will share more at [Ray Summit](https://www.anyscale.com/ray-summit/2026) in San Francisco this August. Post-closing, we will also be [hiring](https://www.anyscale.com/careers) across the combined team!
-
-#### Table of contents
-
-- [The bottleneck now spans the stack](https://www.anyscale.com/blog/anyscale-signs-definitive-agreement-to-join-nscale#the-bottleneck-now-spans-the-stack)
-- [Why Nscale](https://www.anyscale.com/blog/anyscale-signs-definitive-agreement-to-join-nscale#why-nscale)
-- [Commitment to open source & multi-cloud](https://www.anyscale.com/blog/anyscale-signs-definitive-agreement-to-join-nscale#commitment-to-open-source-&-multi-cloud)
-- [Looking ahead](https://www.anyscale.com/blog/anyscale-signs-definitive-agreement-to-join-nscale#looking-ahead)
-
-#### Sharing
-
-#### Tags
-
-#### Sign up for product updates
-
-#### Recommended content
-
-#### Ray is Joining The PyTorch Foundation
-
-
-#### An Open Source Stack for AI Compute: Kubernetes + Ray + PyTorch + vLLM
-
-
-#### Architecting Data Pipelines for Multimodal Datasets at Scale
-
-
-## Explore Anyscale today
-
-Build, run, and scale any AI workload on Ray with a multi-cloud platform built for production AI.
-
-Start for Free
-
-Talk to an expert

@@ -5,22 +5,23 @@ original_title: Superhuman
 url: https://openai.com/index/superhuman
 date: 2024-03-18
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
 translator: agent
-body_sha: f83b5c8a6584
+body_sha: 149aec30736a
 ---
-
-
-# Superhuman
 
 Superhuman 携手 OpenAI 开启电子邮件新纪元。
 
 
+![Superhuman 产品截图](https://images.ctfassets.net/kftzwdyauwt9/e4cda57a-c977-4855-16b96e288c99/40db1a7d78522f9f9030942dd4a3e72b/superhuman.png?w=3840&q=90&fm=webp)
+
 工作转向线上之后，大约 10 亿职场人每天要花将近 [3 个小时处理邮件](https://business.adobe.com/blog/perspectives/if-you-think-email-is-dead-think-again)。折算下来，人类每年花在邮件上的时间约为 1 万亿小时。
 
-Superhuman 的目标是减少管理收件箱的时间。他们用 [OpenAI 的 API⁠](https://openai.com/api/) 打造了一套新一代 AI 邮件产品，为用户节省时间、创造价值、提升参与度。
+Superhuman 的目标是减少管理收件箱的时间。他们用 [OpenAI 的 API](https://openai.com/api/) 打造了一套新一代 AI 邮件产品，为用户节省时间、创造价值、提升参与度。
+
+![一位用笔记本电脑工作的人](https://images.ctfassets.net/kftzwdyauwt9/4WnGhMrn6m8WIXuqmBkXtY/4bf2f03e5abfc29be6b289c9789938f9/superhuman.png?w=3840&q=90&fm=webp)
 
 ## 爆满的收件箱
 
@@ -37,10 +38,12 @@ Rahul Vohra，Superhuman 创始人兼 CEO
 Superhuman 在 Superhuman AI 上进展飞速，其背后由 OpenAI 的 API 驱动。他们已经推出了大量 GPT 驱动的功能，例如：
 
 - **Write with AI（用 AI 写作）**：把一段书面提示词变成一封完整邮件
-- **Rewrite in Your Voice（用你的声音改写）**：按用户本人的写作风格和语气改写邮件
-- **Write with Your Voice（用你的声音写）**：把口述内容变成一封完整邮件，用户说几句话就能写完邮件
+- **Rewrite in Your Voice（按你的语气改写）**：按用户本人的写作风格和语气改写邮件
+- **Write with Your Voice（语音写邮件）**：把口述内容变成一封完整邮件，用户说几句话就能写完邮件
 - **Auto Summarize（自动摘要）**：为用户收件箱里的每封邮件和每个会话实时显示一行摘要
 - **Instant Reply（即时回复）**：从情境化的回复选项中挑选，一键回复邮件
+
+![Superhuman 邮件助手截图](https://images.ctfassets.net/kftzwdyauwt9/7e7d113d-2c13-4bed-2c2723b901ce/9516a681fc902c2ff85af6cfe26a1d56/Screenshot2024-03-12at11.38.17AM.png?w=3840&q=90&fm=webp)
 
 从一开始，与 OpenAI 合作就是 Superhuman AI 路线图的核心，原因有几方面：
 
@@ -57,6 +60,8 @@ Superhuman 推出 Superhuman AI 后大获成功，用户采用率高、工作流
 - **处理邮箱速度翻倍**："我们的 AI 功能帮助客户以大约两倍于以前的速度处理完收件箱，" Vohra 说。
 - **写邮件速度翻倍**：Superhuman 的 Instant Reply 用 OpenAI 的 API 起草回复，用户只需点发送。"beta 阶段，用户写邮件的速度比以前快一倍，" Vohra 说。"乘上我们用户发送的邮件数量，仅这一个功能每周就能为你省出一个多小时。"
 
+![Superhuman 实际功能案例配图](https://images.ctfassets.net/kftzwdyauwt9/f6d29610-dfdb-442a-364eb5eeb8fd/6aafd9f2d927ebfa524f103b97b5915d/Slide16_9-37.png?w=3840&q=90&fm=webp)
+
 ## 按下邮件未来的"前进"键
 
 "想象你早晨醒来，收件箱里每个邮件线程都有一句话摘要和一份回复草稿，点发送就行，" Vohra 说。这在几年前听起来可能异想天开。但 Superhuman 已经基于 OpenAI 的 API 构建并上线了这种端到端体验。每封邮件自动带上 AI 生成的摘要，用户可以从多个 AI 起草的回复中任选其一即时发送。"得益于这些 AI 功能，Superhuman 过去一年用户基数快速增长，每周新增用户数翻了一倍多。"
@@ -67,6 +72,6 @@ Superhuman 推出 Superhuman AI 后大获成功，用户采用率高、工作流
 
 Rahul Vohra，Superhuman 创始人兼 CEO
 
-## 想进一步了解面向企业的 ChatGPT？
+## 原文视频
 
-Talk with our team
+[Superhuman 邮件功能演示](https://player.vimeo.com/video/922573457?h=783a107465)

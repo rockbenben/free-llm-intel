@@ -13,7 +13,7 @@
 2. [Modular：ai&签署意向书，加入由 Modular 主导的联盟计划，以加速异构 AI 计算](https://www.modular.com/blog/ai-signs-letter-of-intent-to-join-alliance-program-led-by-modular-to-accelerate-heterogeneous-ai-compute)（2026-12-18） <!--orig:Modular: ai& Signs Letter of Intent to Join Alliance Program Led by Modular to Accelerate Heterogeneous AI Compute-->
 3. [Modular：MAX 26.8：覆盖 13 种架构的 20 个新模型，以及 Mojo 1.3：求和类型](https://www.modular.com/blog/max-26-8-20-new-models-across-13-architectures-and-mojo-1-3-sum-types)（2026-12-17） <!--orig:Modular: MAX 26.8: 20 new models across 13 architectures and Mojo 1.3: Sum types-->
 4. [Modular：通过插件加速 MAX 中的硬件启动](https://www.modular.com/blog/accelerating-hardware-bringup-in-max-with-plugins)（2026-12-15） <!--orig:Modular: Accelerating hardware bringup in MAX with plugins-->
-5. [Modular：Modular 社区资助计划：Mojo 中的人体工程学数据序列化](https://www.modular.com/blog/modular-community-grant-program-ergonomic-data-serialization-in-mojo)（2026-12-14） <!--orig:Modular: Modular Community Grant Program: Ergonomic Data Serialization in Mojo-->
+5. [Modular：Modular 社区资助计划：Mojo 中易用的数据序列化](https://www.modular.com/blog/modular-community-grant-program-ergonomic-data-serialization-in-mojo)（2026-12-14） <!--orig:Modular: Modular Community Grant Program: Ergonomic Data Serialization in Mojo-->
 6. [Modular：宣布成立 Modular Research](https://www.modular.com/blog/announcing-modular-research)（2026-12-06） <!--orig:Modular: Announcing Modular Research-->
 7. [Modular：重新引入 MAX 模块](https://www.modular.com/blog/reintroducing-max-module)（2026-11-19） <!--orig:Modular: Reintroducing MAX’s Module-->
 8. [Modular：Modular 在 LLVM Developers' Meeting 2026 上](https://www.modular.com/blog/modular-llvm-dev-meeting-2026)（2026-11-16） <!--orig:Modular: Modular at LLVM Developers' Meeting 2026-->

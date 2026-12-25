@@ -5,19 +5,19 @@ original_title: Introducing Presets: Manage LLM Configs from Your Dashboard!
 url: https://openrouter.ai/blog/announcements/introducing-presets-manage-llm-configs-from-your-dashboard
 date: 2025-06-26
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 71289d0f8788
+body_sha: d4d673c2de1e
 ---
 
 我们很高兴推出 **Presets**——一项让你把 LLM 配置与代码分离的强大新功能！
-直接在 OpenRouter 仪表盘上创建、管理和更新模型设置、system prompt 与路由规则。
+直接在 OpenRouter 仪表盘上创建、管理和更新模型设置、系统提示词 与路由规则。
 
 ## 🚀 为什么要用 Presets？
 
-- 在一处定义模型选择、服务商路由、system prompts 和生成参数。
+- 在一处定义模型选择、服务商路由、系统提示词 和生成参数。
 - 轻松对模型或参数做 A/B 测试，或无需改代码即可即时更新 prompt。
 - 让代码库专注于产品逻辑，把配置的复杂度交给 presets。
 

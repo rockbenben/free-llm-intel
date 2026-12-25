@@ -5,12 +5,11 @@ original_title: Deploy and inference any model from HuggingFace
 url: https://www.together.ai/blog/deploy-and-inference-any-model-from-huggingface
 date: 2026-05-08
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: da09169a6db8
+body_sha: beffce28f791
 ---
-
 
 Inference
 
@@ -20,9 +19,9 @@ Published 5/8/2026
 
 Agents, Skills, and Together Dedicated Container Inference unlocks trying any model.
 
-- AuthorsBlaine Kasten
+By Blaine Kasten
 
-Something real is shifting in how developers work. Agents open up work that used to be off-limits, not because it was technically impossible, but because it required niche expertise most of us didn't have. Containerization, inference server configs, model-specific environment setup: these are the kinds of tasks that used to demand either deep expertise or hours of self-education before you could even get started. Agents allow for an elegant way to bridge those pre-requisite knowledge gaps. You describe what you want, and the agent fills in the knowledge gaps.
+Something real is shifting in how developers work. Agents open up work that used to be off-limits, not because it was technically impossible, but because it required niche expertise most of us didn't have. Containerization, [inference](https://www.together.ai/dedicated-model-inference) server configs, model-specific environment setup: these are the kinds of tasks that used to demand either deep expertise or hours of self-education before you could even get started. Agents allow for an elegant way to bridge those pre-requisite knowledge gaps. You describe what you want, and the agent fills in the knowledge gaps.
 
 That's the unlock. Not speed. *Access.*‍
 
@@ -44,11 +43,15 @@ The whole setup took three steps.
 
 `npx skills add togethercomputer/skills`
 
+![Terminal screen showing a command line interface where the skills repository from Together Computer is cloned with 12 skills found and a list of skills to install including together-audio, together-batch-inference, together-chat-completions, with together-dedicated-containers selected.](https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/69fe22d1f8c75d10e45674d6_DX%20blog_image%201.webp)
+
 That pulls in the [together-dedicated-containers skill](https://github.com/togethercomputer/skills/tree/main/skills/together-dedicated-containers), which gives Goose the specific knowledge it needs to work with Together's infrastructure: how to configure the inference server, what the container spec should look like, how to wire everything up for a given model.
 
 **Step 2: Start a Goose session and run one prompt.**
 
 `I want to deploy this model on togethers dedicated containers https://huggingface.co/netflix/void-model`
+
+![Terminal screen showing void-byoc goose session ready with deployment note and URL to huggingface.co.](https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/69fe23f9c4554c1c761a66ac_DX%20blog%20image%202.webp)
 
 That's it. One sentence.
 
@@ -114,6 +117,7 @@ curl -L -O \
     
 ```
 
+‍
 
 Note: -L is required to follow the http redirect in the storage url and -O will write the output to a local file.
 
@@ -128,5 +132,3 @@ This is a big deal for teams that want to move fast. When a new model drops from
 The cost model also makes it easy to experiment. You're paying for what you use, on a container that's yours, without the overhead of managing the underlying compute. That's the kind of setup that lets you say yes to testing new models instead of filing it away for "when I have time."
 
 If you're interested in Together's DCI, [reach out to us](https://www.together.ai/contact-sales?dci=true) to get set up.
-
-## Related articles

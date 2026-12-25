@@ -5,11 +5,11 @@ original_title: Devstral
 url: https://mistral.ai/news/devstral
 date: 2025-05-21
 lang: zh
-captured: 2026-12-24
+captured: 2026-12-26
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 15e8fdcf6ab9
+body_sha: 3568a9ffed12
 ---
 
 今天我们推出 Devstral，我们面向软件工程任务的 agentic LLM。Devstral 由 Mistral AI 与 [All Hands AI](https://www.all-hands.dev/) 合作打造 🙌，在 SWE-Bench Verified 上以大幅优势超越所有开源模型。我们以 Apache 2.0 许可证发布 Devstral。
@@ -25,6 +25,8 @@ Devstral 正是为解决这一问题而设计。Devstral 以解决真实 GitHub 
 Devstral 在 SWE-Bench Verified 上取得 46.8% 的分数，比此前开源 SoTA 模型高出 6 个百分点以上。在同一测试脚手架（[All Hands AI](https://www.all-hands.dev/) 提供的 OpenHands 🙌）下评测时，Devstral 超越了 Deepseek-V3-0324（671B）和 Qwen3 232B-A22B 等远大于它的模型。
 
 在下表中，我们还将 Devstral 与在各种（包括为模型定制的）脚手架下评测的闭源和开源模型进行比较。我们发现 Devstral 的表现显著优于多款闭源替代品。例如，Devstral 比新近发布的 GPT-4.1-mini 高出 20% 以上。
+
+> 官网原表已缺失。[官方模型卡](https://huggingface.co/mistralai/Devstral-Small-2505#benchmark-results)独立公布各自框架下的 SWE-Bench Verified 结果：Devstral 46.8%、GPT-4.1-mini 23.6%、Claude 3.5 Haiku 40.6%、SWE-smith-LM 32B 40.2%。这是补充参考，不是对原表的重建。
 
 ## 多面手：本地部署 ↔️ 企业使用 ↔️ 编码副驾
 

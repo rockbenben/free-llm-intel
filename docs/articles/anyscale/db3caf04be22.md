@@ -5,16 +5,18 @@ original_title: Anyscale signs definitive agreement to join Nscale
 url: https://anyscale.com/blog/anyscale-signs-definitive-agreement-to-join-nscale
 date: 2026-07-30
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 07d321bbfa1e
+body_sha: 8212503f0944
 ---
 
 # Anyscale 签署最终协议，加入 Nscale
 
-作者：Robert Nishihara、Philipp Moritz、Ion Stoica、Richard Liaw 和 Edward Oakes | 2026 年 7 月 30 日
+作者：[Robert Nishihara](https://www.anyscale.com/blog?author=robert-nishihara)、[Philipp Moritz](https://www.anyscale.com/blog?author=philipp-moritz)、[Ion Stoica](https://www.anyscale.com/blog?author=ion-stoica)、[Richard Liaw](https://www.anyscale.com/blog?author=richard-liaw) 和 [Edward Oakes](https://www.anyscale.com/blog?author=edward-oakes) | 2026 年 7 月 30 日
+
+> 后续更新：Anyscale 于2026年12月9日宣布[放弃 Nscale 交易并保持独立](https://www.anyscale.com/blog/building-a-multi-cloud-full-stack-ai-platform)。
 
 这意味着什么：
 

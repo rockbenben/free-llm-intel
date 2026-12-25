@@ -5,19 +5,19 @@ original_title: Build Your Own Harness with the Agent SDK
 url: https://openrouter.ai/blog/tutorials/create-agent-harness-with-agent-sdk
 date: 2026-04-24
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 1899a53e6477
+body_sha: f53698bcd578
 ---
-
-# Build Your Own Harness with the Agent SDK
 
 Brian Thomas ·4/24/2026 · Updated 6/24/2026
 
+![Build Your Own Harness with the Agent SDK](https://openrouter.ai/blog/images/agent-harness-builder.png)
+
 We built two [skills](https://github.com/OpenRouterTeam/skills) for building your own agent harness. The first, [`create-agent-tui`](https://github.com/OpenRouterTeam/skills/tree/main/skills/create-agent-tui), scaffolds a full terminal UI with customizable looks — banners, tool display styles, and input fields you can match to Codex’s style or Claude Code’s style. The second, [`create-headless-agent`](https://github.com/OpenRouterTeam/skills/tree/main/skills/create-headless-agent), scaffolds a headless agent for CLI tools, API servers, queue workers, and pipelines — no terminal UI, just structured input/output.
 
-Point Claude Code, Codex, Cursor, or any skill-compatible agent at either skill, describe what you want, and it generates a complete, runnable TypeScript project. Both run on the [recently launched Agent SDK](https://openrouter.ai/announcements/agent-sdk-with-callmodel) and work with any model on OpenRouter.
+Point Claude Code, Codex, Cursor, or any skill-compatible agent at either skill, describe what you want, and it generates a complete, runnable TypeScript project. Both run on the [Agent SDK](https://openrouter.ai/blog/tutorials/agent-sdk-with-callmodel) and work with any model on OpenRouter.
 
 Why do this when there are many great commercial harnesses out there?
 
@@ -29,10 +29,14 @@ Why do this when there are many great commercial harnesses out there?
 
 ## Try building your own now
 
-- [Get an OpenRouter API key](https://openrouter.ai/settings/keys) if you don’t have one
-- Install the skill you want in your coding agent:  **Agent TUI**: `gh skill install OpenRouterTeam/skills create-agent-tui` **Headless agent**: `gh skill install OpenRouterTeam/skills create-headless-agent`
-- Tell your agent to build you a coding assistant and what will make your assistant unique
-- Run the generated project:  **Agent TUI**: `bun install && bun run start` **Headless agent**: `bun install && bun run src/cli.ts -m '~anthropic/claude-opus-latest' -p "What's in this repo?"`
+1. [Get an OpenRouter API key](https://openrouter.ai/settings/keys) if you don’t have one
+2. Install the skill you want in your coding agent:
+    - **Agent TUI**: `gh skill install OpenRouterTeam/skills create-agent-tui`
+    - **Headless agent**: `gh skill install OpenRouterTeam/skills create-headless-agent`
+3. Tell your agent to build you a coding assistant and what will make your assistant unique
+4. Run the generated project:
+    - **Agent TUI**: `bun install && bun run start`
+    - **Headless agent**: `bun install && bun run src/cli.ts -m '~anthropic/claude-opus-latest' -p "What's in this repo?"`
 
 The skill presents an interactive checklist when invoked. You pick what you need: server tools (web search, datetime, image generation), local tools (file read/write/edit, grep, glob, shell, and more), harness modules (session persistence, context compaction, tool approval gates), and slash commands (`/model` to switch models on the fly, `/new` for fresh conversations, `/export` to save as Markdown). After you make your selections, it generates the full project and verifies types with `tsc`.
 

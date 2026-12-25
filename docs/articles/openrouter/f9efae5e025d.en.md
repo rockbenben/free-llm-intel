@@ -5,15 +5,13 @@ original_title: Why Use OpenRouter for DeepSeek
 url: https://openrouter.ai/blog/insights/why-openrouter-for-deepseek
 date: 2026-07-13
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 5306fdaa9933
+body_sha: 55f0d0ab8247
 ---
 
-# Why Use OpenRouter for DeepSeek
-
-OpenRouter ·7/13/2026
+![Why Use OpenRouter for DeepSeek](https://openrouter.ai/blog/images/why-openrouter-for-deepseek.png)
 
 DeepSeek is the most-used model author on OpenRouter. As of July 13, 2026, it ranks #1 by token share in the live [rankings](https://openrouter.ai/rankings). So the question developers keep asking on Reddit is a fair one: route DeepSeek through OpenRouter, or hit DeepSeek’s API directly?
 
@@ -32,7 +30,7 @@ DeepSeek is the most-used model author on OpenRouter. As of July 13, 2026, it ra
 
 Start with the scale, since it explains everything that follows. DeepSeek is the largest source of tokens on OpenRouter: the #1 model author by token share, with two of its models in the overall top 10. When one model carries that much production traffic, the gap between a good provider and a bad one surfaces quickly, often in error logs and often at an inconvenient time.
 
-DeepSeek is a family of open-weight Mixture-of-Experts models built for computational efficiency with strong reasoning and tool-use performance. The newer V4 line adds a hybrid attention system, which keeps inference efficient as context windows grow to 1M tokens. The lineup on OpenRouter spans the chat/V3 line, the R1 reasoning line, a set of distilled small models, and the newer V-series. The current flagship changes often enough that we’d rather not pin a version number here; check the live [DeepSeek hub](https://openrouter.ai/deepseek) instead of trusting whatever version a blog post mentioned last month. Right now, the hub lists 22 DeepSeek models.
+DeepSeek is a family of open-weight Mixture-of-Experts models built for computational efficiency with strong reasoning and tool-use performance. The newer V4 line adds a hybrid attention system, which keeps inference efficient as context windows grow to 1M tokens. The lineup on OpenRouter spans the chat/V3 line, the R1 reasoning line, a set of distilled small models, and the newer V-series. The current flagship changes often enough that we’d rather not pin a version number here; check the live [DeepSeek hub](https://openrouter.ai/deepseek) instead of trusting whatever version a blog post mentioned last month. On July 13, 2026, the hub listed 22 DeepSeek models.
 
 Here’s the breakdown on the live [rankings](https://openrouter.ai/rankings) as of July 13, 2026:
 
@@ -42,9 +40,9 @@ Here’s the breakdown on the live [rankings](https://openrouter.ai/rankings) as
 | Top 10 models by usage | V4 Flash at #3 and V4 Pro at #6 |
 | Tool calls | 2 DeepSeek models in the top 10, V4 Flash at #3 and V4 Pro at #6 |
 
-## ”DeepSeek” is one model served by many providers
+## “DeepSeek” is one model served by many providers
 
-When you call a DeepSeek model on OpenRouter, 16 different companies can serve it, and they are not interchangeable. As of July 13, 2026, DeepSeek V4 Pro runs on 16 providers through OpenRouter, each with its own price, uptime, and speed. The tradeoffs don’t line up neatly: right now the cheapest provider also has the best uptime, and the slowest provider still charges over 3x the cheapest. Which row you land on is most of the direct-versus-router question.
+When you call a DeepSeek model on OpenRouter, 16 different companies can serve it, and they are not interchangeable. As of July 13, 2026, DeepSeek V4 Pro runs on 16 providers through OpenRouter, each with its own price, uptime, and speed. The tradeoffs don’t line up neatly: on that date the cheapest provider also has the best uptime, and the slowest provider still charges over 3x the cheapest. Which row you land on is most of the direct-versus-router question.
 
 ![Diagram of one DeepSeek V4 Pro model served by 16 providers, showing 4 provider cards with their input price, uptime, and throughput](https://openrouter.ai/blog/images/deepseek-v4-providers.png)
 
@@ -155,14 +153,13 @@ What routing costs: a 5.5% pay-as-you-go platform fee on top of the no-markup pr
 
 ## Match the DeepSeek model to the job
 
-Choose by family first: V4 for general agentic work, R1 for explicit step-by-step reasoning, and a distilled model when cost matters more than depth. Then confirm the current slug on the live [DeepSeek hub](https://openrouter.ai/deepseek) rather than trusting a model name from a blog post, including this one, because the flagship moves and a frozen recommendation goes stale within weeks.
+Choose by family first: V4 for general agentic work, R1 for explicit step-by-step reasoning, and V4 Flash when cost matters more than depth. Then confirm the current slug on the live [DeepSeek hub](https://openrouter.ai/deepseek) rather than trusting a model name from a blog post, including this one, because the flagship moves and a frozen recommendation goes stale within weeks.
 
 | Family | What it’s for | Example slug (check the hub for current) |
 | --- | --- | --- |
 | Chat / V3 line | General-purpose chat and generation | `deepseek/deepseek-chat`, `deepseek/deepseek-chat-v3-0324` |
 | V3.1 / V3.2 line | Hybrid reasoning + tool use, efficiency-tuned | `deepseek/deepseek-chat-v3.1`, `deepseek/deepseek-v3.2` |
-| R1 reasoning line | Explicit step-by-step reasoning | `deepseek/deepseek-r1`, `deepseek/deepseek-r1-0528` |
-| Distilled small models | Cheap, fast, fit smaller budgets | `deepseek/deepseek-r1-distill-llama-70b` |
+| R1 reasoning line | Explicit step-by-step reasoning | `deepseek/deepseek-r1-0528` |
 | V4 line | Newest large MoE, 1M-token context | `deepseek/deepseek-v4-pro`, `deepseek/deepseek-v4-flash` |
 
 One capability worth remembering, though you should confirm it’s still current on the model page: as of this writing, the V3.2 and V4 models expose an optional reasoning toggle. Pass `reasoning: { enabled: true }` to turn on thinking mode and include the reasoning steps in the output, or leave it off for faster, cheaper non-reasoning responses on the same slug. The V4 models also accept `reasoning_effort` up to `xhigh` for maximum reasoning.
@@ -223,4 +220,4 @@ Yes, with a caveat: “free” means specific free models within the DeepSeek li
 
 ### Which DeepSeek version should I use?
 
-Choose by family first: chat/V3 for general use, R1 for reasoning, distills for cost, the V-series for long context. Version numbers change faster than the families do. Then pick the specific current slug from the live [DeepSeek hub](https://openrouter.ai/deepseek) based on context window, price, and recency, and use the [rankings](https://openrouter.ai/rankings) to see which version people actually use for each domain.
+Choose by family first: chat/V3 for general use, R1 for reasoning, V4 Flash for cost, the V-series for long context. Version numbers change faster than the families do. Then pick the specific current slug from the live [DeepSeek hub](https://openrouter.ai/deepseek) based on context window, price, and recency, and use the [rankings](https://openrouter.ai/rankings) to see which version people actually use for each domain.

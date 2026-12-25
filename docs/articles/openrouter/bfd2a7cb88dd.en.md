@@ -5,15 +5,15 @@ original_title: Provider Variance: Introducing Exacto
 url: https://openrouter.ai/blog/announcements/provider-variance-introducing-exacto
 date: 2025-10-21
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 614c812ee91d
+body_sha: f082d88a44a8
 ---
 
-# Provider Variance: Introducing Exacto
-
 Chris Clark ·10/21/2025 · Updated 6/24/2026
+
+![Provider Variance: Introducing Exacto](https://openrouter.ai/blog/images/provider-variance-introducing-exacto.png)
 
 Today, we’re introducing a new set of endpoints – `exacto` – which are focused on providing higher tool-calling accuracy by routing to a sub-group of providers that have measurably better tool-use success rates ([docs](https://openrouter.ai/docs/features/exacto-variant)).
 
@@ -32,7 +32,10 @@ With that said, running inference at scale is hard, some models are more challen
 ## Benchmarking
 
 Artificial Analysis [published](https://x.com/ArtificialAnlys/status/1955102409044398415) a terrific set of benchmarks against gpt-oss-120b shortly after it came out, which showed significant differences between providers on a particular benchmark:
- ![](https://imagedelivery.net/Xq3eUzdKO2-MoBklzEEuMQ/1552a4f1-5d60-4bfb-d2ce-1a8974a0d000/public) The performance differences are significant. But, importantly, this model was released on August 5, 2025, and this data from Artificial Analysis is from August 11th. We know firsthand that providers take some time to ‘burn in’ the model, and get it really humming on their hardware and inference stack. We’ve seen this many times; with models like R1, Kimi K2 – the performance improves as providers refine their inference engines. Our intuition was that this delta would shrink, and indeed as of September 2025 we have [this](https://artificialanalysis.ai/models/gpt-oss-120b/providers#evaluations):
+
+![gpt-oss-120b provider benchmark at launch](https://imagedelivery.net/Xq3eUzdKO2-MoBklzEEuMQ/1552a4f1-5d60-4bfb-d2ce-1a8974a0d000/public)
+
+The performance differences are significant. But, importantly, this model was released on August 5, 2025, and this data from Artificial Analysis is from August 11th. We know firsthand that providers take some time to ‘burn in’ the model, and get it really humming on their hardware and inference stack. We’ve seen this many times; with models like R1, Kimi K2 – the performance improves as providers refine their inference engines. Our intuition was that this delta would shrink, and indeed as of September 2025 we have [this](https://artificialanalysis.ai/models/gpt-oss-120b/providers#evaluations):
 
 ![](https://imagedelivery.net/Xq3eUzdKO2-MoBklzEEuMQ/18a26677-6ede-49b0-ab3a-b57ad5433b00/public)
 
@@ -46,18 +49,18 @@ Of note, even Deepinfra, which is the only provider quantizing the model to fp4,
 
 Going forward, we will look to:
 
-- Benchmark providers shortly after new open-weight models become available
-- Share the results (privately) with providers
-- Remove from rotation any providers that are outside of an acceptable range
-- Add them back when the performance issues have been resolved
+1. Benchmark providers shortly after new open-weight models become available
+2. Share the results (privately) with providers
+3. Remove from rotation any providers that are outside of an acceptable range
+4. Add them back when the performance issues have been resolved
 
 ## Tool calling data
 
 In August 2025, we began rolling out additional quality telemetry, focused on tool calling and structured outputs. Specifically, for *every* `tool_call` response across all of OpenRouter, we check for three possible failure modes:
 
-- Was the `tool_call` returned by the LLM valid json?
-- Was the tool name in the `tool_call` present in the original tools input?
-- Does the schema of the `tool_call` match the schema of the provided tool?
+1. Was the `tool_call` returned by the LLM valid json?
+2. Was the tool name in the `tool_call` present in the original tools input?
+3. Does the schema of the `tool_call` match the schema of the provided tool?
 
 This allows us to compare tool call accuracy, and tool call propensity, across providers for the same model. Because there could be skew in how certain providers are being used, we downsample large customers, compare accuracies for single apps across providers, and also check that schema complexities are comparable. In aggregate, we have measured the accuracy of billions of LLM tool calls.
 
@@ -106,7 +109,7 @@ We are launching with exacto endpoints for the following models
 - [GPT-OSS 120b](https://openrouter.ai/openai/gpt-oss-120b:exacto) (`openai/gpt-oss-120b:exacto`)
 - [Qwen3 Coder](https://openrouter.ai/qwen/qwen3-coder:exacto) (`qwen/qwen3-coder:exacto`)
 
-You can use the new endpoints via `model_slug:exacto.` For example:
+You can use the new endpoints via `model_slug:exacto`. For example:
 
 ```
 curl https://openrouter.ai/api/v1/chat/completions \
@@ -122,9 +125,9 @@ curl https://openrouter.ai/api/v1/chat/completions \
 
 You will be routed to one of the providers that meet all of the following criteria:
 
-- Are a top provider in terms of tool calling accuracy
-- Are within normal range of tool calling propensity
-- Are *not* frequently ignored or blacklisted by OpenRouter users when making tool calls
+1. Are a top provider in terms of tool calling accuracy
+2. Are within normal range of tool calling propensity
+3. Are *not* frequently ignored or blacklisted by OpenRouter users when making tool calls
 
 Running our internal tool-calling evals suites, as well as open-source benchmarks like [tau2-Bench](https://github.com/sierra-research/tau2-bench) and [LiveMCPBench](https://arxiv.org/html/2508.01780v1), we observe that tool calling failures happen measurably less often, and the model makes use of the tools given to it more reliably. Benchmarking (in this example, of Kimi K2 0905) shows material lift in tool calling success via `exacto`:
 
@@ -136,6 +139,6 @@ Lastly, we are working towards exposing more of our data publicly; expect to see
 
 ## In closing
 
-While we hope some questions have been answered, we also suspect this analysis will raise more. We look forward to hearing the feedback and anticipate plenty of follow-ups. Please reach out to us on [X](https://x.com/openrouterai) or [Discord](https://discord.gg/openrouter) to engage in the discussion. If you have specific feedback on a provider under exacto, please fill out [this form](https://openrouter.notion.site/2932fd57c4dc8097ba74ffb6d27f39d1?pvs=105)
+While we hope some questions have been answered, we also suspect this analysis will raise more. We look forward to hearing the feedback and anticipate plenty of follow-ups. Please reach out to us on [X](https://x.com/openrouterai) or [Discord](https://discord.gg/openrouter) to engage in the discussion.
 
 We hope our users find the Exacto endpoints helpful, and we’re excited to share more data (both benchmark and empirical), and build it into our products over the remainder of the year.

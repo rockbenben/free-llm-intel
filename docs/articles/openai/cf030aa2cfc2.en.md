@@ -5,22 +5,17 @@ original_title: Honoring human rights defenders
 url: https://openai.com/index/honoring-human-rights-defenders
 date: 2026-12-10
 lang: en
-captured: 2026-12-11
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: dffd8f0de37d
+body_sha: ada8e906fbf2
 ---
-
-
-December 10, 2026
-
-Global Affairs
 
 # Honoring human rights defenders
 
 On Human Rights Day, we share resources for those defenders who choose to use AI
 
-OpenAI’s mission is to ensure that artificial general intelligence (AGI) benefits all of humanity. We believe AI should expand what people can do while [keeping them in control of the future it helps shape⁠](https://openai.com/index/people-must-remain-in-control-of-the-future/). Human rights are foundational to this mission, and this Human Rights Day, we’re recognizing the work of human rights defenders.
+OpenAI’s mission is to ensure that artificial general intelligence (AGI) benefits all of humanity. We believe AI should expand what people can do while [keeping them in control of the future it helps shape](https://openai.com/index/people-must-remain-in-control-of-the-future/). Human rights are foundational to this mission, and this Human Rights Day, we’re recognizing the work of human rights defenders.
 
 [Human rights defenders](https://digitallibrary.un.org/nanna/record/1301903/files/A_72_170-EN.pdf?registerDownload=1&version=1&withMetadata=0&withWatermark=0#page=5) are people who work peacefully, alone or with others, to protect and advance human rights. They include community organizers, lawyers, journalists, researchers, and others whose work helps people exercise their rights and hold power to account. Their work documenting abuses, supporting communities, and challenging institutions helps ensure governments protect, and companies respect, human rights in practice. Defenders and the organizations that support them often do this painstaking work under pressure, sometimes at personal risk.
 
@@ -44,40 +39,16 @@ These resources explain available protections, choices about data, and ways to r
 - Data controls and [Temporary Chat](https://help.openai.com/articles/8914046-temporary-chat-in-chatgpt) explain choices about training, history, and retention.
 - Organizations can also explore [nonprofit access to ChatGPT](https://help.openai.com/articles/9359041-openai-for-nonprofits) and learning resources from [OpenAI Academy](https://academy.openai.com/).
 
-Human rights defenders can also face sophisticated cyberattacks with a fraction of the resources available to those targeting them. [Daybreak⁠](https://openai.com/daybreak/) gives qualified teams access to advanced capabilities for authorized defensive work, including finding vulnerabilities and investigating threats. Because those capabilities can also be misused, access is limited to approved users and subject to safeguards and restrictions on use.
+Human rights defenders can also face sophisticated cyberattacks with a fraction of the resources available to those targeting them. [Daybreak](https://openai.com/daybreak/) gives qualified teams access to advanced capabilities for authorized defensive work, including finding vulnerabilities and investigating threats. Because those capabilities can also be misused, access is limited to approved users and subject to safeguards and restrictions on use.
 
 We hope defenders will tell us when they encounter problems with our tools. They can [report problematic content](https://help.openai.com/articles/10245791-reporting-content-in-chatgpt-and-openai-platforms) or find guidance on [account restrictions and appeals](https://help.openai.com/articles/10562188-openai-account-warnings-safety-suspensions-and-closures). We’re currently developing a pathway for human rights defenders to bring forward issues that are unique to their work so we can better address them.
 
 ## Protecting defenders, learning from them
 
-AI can be used to target the people doing this work in contravention of our [terms and policies⁠](https://openai.com/policies/). [Our public threat reports⁠](https://openai.com/index/disrupting-malicious-uses-of-ai/) document cases involving surveillance and harassment of critics, among other forms of misuse. In a case reported in June, as one example, [we banned accounts likely originating in China⁠](https://openai.com/index/disrupting-malicious-uses-of-ai-tech-and-tariffs/) that used our models to generate content intended to harass Chinese dissidents.
+AI can be used to target the people doing this work in contravention of our [terms and policies](https://openai.com/policies/). [Our public threat reports](https://openai.com/index/disrupting-malicious-uses-of-ai/) document cases involving surveillance and harassment of critics, among other forms of misuse. In a case reported in June, as one example, [we banned accounts likely originating in China](https://openai.com/index/disrupting-malicious-uses-of-ai-tech-and-tariffs/) that used our models to generate content intended to harass Chinese dissidents.
 
 As part of our ongoing engagement with human rights defenders, we are convening a series of focused roundtables with defenders and practitioners from different regions, including critics of AI and OpenAI itself. We want to understand their priorities and experiences, then bring that feedback to the teams responsible for our safety practices and products.
 
 ## For the Work Ahead
 
 Much of the work of human rights defenders happens out of sight and receives too little recognition. This Human Rights Day, we celebrate the people who do the work and the communities they stand beside. We will continue working directly with human rights defenders to understand the threats they face, improve the safeguards available to them, and help ensure that advances in AI strengthen, rather than undermine, their ability to do this work.
-
-
-
-
-## Keep reading
-
-
-![People must remain in control of the future — Cover](https://images.ctfassets.net/kftzwdyauwt9/JkiKVKpkizUxQZyKt5CWL/4ced46638ed62d29bd9fce5ed4e6cba9/people-must-remain-in-control-of-the-future-cover.png?w=3840&q=90&fm=webp)
-
-People must remain in control of the future
-
-CompanyNov 30, 2026
-
-![Democratic governance of frontier AI, part II: Empowering cyber defenders — Cover](https://images.ctfassets.net/kftzwdyauwt9/7s66NRbeeddt0jh03kqYVr/e24d600e7890401b9ee82255ec7cb915/empowering-cyber-defenders-cover.png?w=3840&q=90&fm=webp)
-
-Democratic governance of frontier AI, part II: Empowering cyber defenders
-
-Global AffairsOct 21, 2026
-
-![Managing frontier AI risk: From training to deployment — Cover](https://images.ctfassets.net/kftzwdyauwt9/2wgLGyEPUNlB5pI0rK8Pld/a33fa3e03c8833d03b3876d6cf91d0ac/managing-frontier-ai-risk-cover.png?w=3840&q=90&fm=webp)
-
-Managing frontier AI risk: From training to deployment
-
-Safety and AlignmentNov 18, 2026

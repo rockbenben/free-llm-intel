@@ -17,7 +17,7 @@
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/74ab1698bf80&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/74ab1698bf80&amp;lang=en">English</a></p>
 <p>两名工程师、七个协同工作的 Grok Build Projects，以及让 agent 编写的 Kotlin 代码保持一致的构建规则。</p>
 <p>当我们着手开发 <a href="https://play.google.com/store/apps/details?id=ai.x.grok.build">Grok Build 的 Android 伴侣应用</a>时，目标是尽快在行为和用户体验方面实现与成熟的 <a href="https://apps.apple.com/app/cursor/id6767085653">iOS</a>、<a href="https://cursor.com/agents">Web</a> 和<a href="https://grok.com/product/build">桌面</a>应用一致。我们依靠两名工程师和七个 Grok Build Projects 组成的协作网络完成开发。一名工程师专注于产品方向和软件生产体系，另一名负责架构和约束机制。几乎所有其余工作，包括编写、测试、审查和发布代码，都由 Project agent 完成。</p>
-<p>一个月内，这些 Projects 合并了 6,806 个 PR，平均每天约 220 个。由于代码产出速度如此之快，我们自己的工程工作主要用于确保代码保持一致性、可测试性和良好的结构。</p>
+<p>在厂商报告的一个月内，这些 Projects 合并了 6,806 个 PR，平均每天约 220 个；PR 数量是活动量，不直接等于交付价值。由于代码产出速度如此之快，我们自己的工程工作主要用于确保代码保持一致性、可测试性和良好的结构。</p>
 <p>累计 PR 数：Projects 一个月内合并的 PR。</p>
 <p><strong>给工程团队的要点速览</strong></p>
 <ul><li><strong>使用多个 Projects，而不是一个庞大的 agent 群。</strong> 让每个 Project 负责一个目录或系统，跨边界的工作通过消息传递，而不是相互修改代码。</li><li><strong>由 Projects 负责协调。</strong> 多名工程师可以共同指导同一个 Project（包括通过 Slack），而 Projects 处理任务分发、既定决策、进度跟踪和任务委派。</li><li><strong>将规则编码到构建过程中，而非仅写在文档中。</strong> agent 一次只读取少量文件，并模仿附近的代码模式。应将边界落实到构建系统（此处为 Bazel）、编译器可见性、API 契约和 lint 检查中。</li></ul>
@@ -31,7 +31,7 @@
 <p>各 Project 在任意时间平均拥有 5 至 20 个活跃工作 agent，而其中一个 Android Dev Project 的活跃工作 agent 峰值达到了 500 个。</p>
 <p>演示：Projects 协同示意图。两名工程师通过 Slack 和共享 Library 指导 Requirements &amp; Parity、两个 Android Dev Projects 和 iOS Dev；这些 Projects 再通过消息与 Android VMs、In-App Purchase Health 和 Mobile Releases 沟通，所有工作均需通过 CI、审查和设备运行等共享合并门禁。</p>
 <p>几条规则让这些 Projects 能够井然有序地协同工作：</p>
-<ul><li><strong>任何 Project 都不修改另一个 Project 的代码。</strong> 当 Android 需要了解 iOS 的某项事实时，它向 iOS Dev 询问，然后由第二个独立审阅者在代码中验证答案。当规范涉及发布时，Requirements &amp; Parity 会在合并前将变更差异发送给 Mobile Releases 审查。资源池发生故障时，问题连同机器 ID 和故障现象一起交给 Android VMs。</li><li><strong>每个 PR 都通过相同的合并门禁</strong>，无论它由哪个 Project 创建：CI、Bugbot、对最终提交进行审查 bot 检查、独立初审以及设备运行验证。如果 CI 在某个下午漏掉了一项检查，我们就一次性向所有 Projects 发出一条规则。</li><li><strong>每次冲突都会形成新的边界规则。</strong> 两条任务线曾同时认领同一个差异条目，因此我们制定了规则：<em>认领自己目录之外的条目前先询问。</em> 在一次代码合并之后紧接着有一个文档 PR 引入了过时内容，于是新增规则：<em>代码 PR 合并后，对照 main 分支重新阅读该条目。</em></li><li><strong>工程师保持在高层决策层面。</strong> 低风险和中等风险工作由 agent 自主发布。高风险变更、产品取舍以及涉及仓库之外的事项，则通过问题表单提交给工程师。</li></ul>
+<ul><li><strong>任何 Project 都不修改另一个 Project 的代码。</strong> 当 Android 需要了解 iOS 的某项事实时，它向 iOS Dev 询问，然后由第二个独立审阅者在代码中验证答案。当规范涉及发布时，Requirements &amp; Parity 会在合并前将变更差异发送给 Mobile Releases 审查。资源池发生故障时，问题连同机器 ID 和故障现象一起交给 Android VMs。</li><li><strong>按该团队的流程，每个 PR 都须通过相同的合并门禁</strong>，无论它由哪个 Project 创建：CI、Bugbot、对最终提交进行审查 bot 检查、独立初审以及设备运行验证。如果 CI 在某个下午漏掉了一项检查，我们就一次性向所有 Projects 发出一条规则。</li><li><strong>每次冲突都会形成新的边界规则。</strong> 两条任务线曾同时认领同一个差异条目，因此我们制定了规则：<em>认领自己目录之外的条目前先询问。</em> 在一次代码合并之后紧接着有一个文档 PR 引入了过时内容，于是新增规则：<em>代码 PR 合并后，对照 main 分支重新阅读该条目。</em></li><li><strong>工程师保持在高层决策层面。</strong> 低风险和中等风险工作由 agent 自主发布。高风险变更、产品取舍以及涉及仓库之外的事项，则通过问题表单提交给工程师。</li></ul>
 <h2><a href="https://grok.com/news/how-we-built-grok-android#inside-an-android-build-project">Android 开发 Project 的内部结构</a></h2>
 <p>在每个 Android 开发 Project 内，我们将判断、开发、审查和合并分离。扁平式 agent 群很容易持续发生冲突，因此清晰的层级结构让每天的 PR 流转保持顺畅。</p>
 <p>演示：Android 开发 Project 示意图。顶层协调者与 Project 记忆配合，指挥聊天、源代码管理、平板端、设置和登录各条任务线的协调者；后者管理功能切片开发 agent、独立审查 agent 以及测试与复现 agent，最终由合并门禁 agent 和仪表板 agent 收尾。</p>
@@ -51,7 +51,7 @@
 <ul><li><strong>隔离。</strong> feature 不得导入其他 feature 的 impl，core/ 永远不依赖 feature/。被禁止的库（Gson、Guava、kotlin-reflect），即使作为传递依赖也会被阻止。重量级库（网络、崩溃报告、功能开关）则限定在其所属模块内。</li><li><strong>有时效的例外。</strong> 任何扩大允许列表范围的 PR，都必须包含 approved-by 行和 until 到期日期。日期一旦过期，所有 PR 都不能通过，直到有人移除或续期该例外。</li><li><strong>零基线 lint 检查。</strong> detekt 在没有基线文件的情况下运行，自定义规则直接强制执行应用结构。<code><em>Screen</code> 的 ViewModel 装配与纯 <code></em>Content</code> UI 分离，路由键仅携带 ID，账户和团队的依赖注入（DI）图也保持独立。</li></ul>
 <h3><a href="https://grok.com/news/how-we-built-grok-android#leaning-on-kotlins-explicit-api-mode">充分利用 Kotlin 的显式 API 模式</a></h3>
 <p>人类团队往往为了避免编写样板代码而降低编译器和项目的严格程度，但 agent 并不介意，因此我们反而提高了严格程度。Kotlin 的显式 API 模式要求各处都显式声明可见性修饰符，引导代码默认采用 internal。agent 甚至调整了我们的 DI 设置以支持该模式。</p>
-<p>这样，审查者可以专注于公共接口，将内部代码视为可替换的实现细节。最坏情况下，一个糟糕的内部类也只是无法外溢的局部技术债。编译期检查还会阻止 api 模块内部采用更窄的可见性，因此审查时意外的 API 变更会格外醒目。由于每个 UI feature 的入口点形式都相同，肉眼便能轻松看出偏离之处。</p>
+<p>这样，审查者可以专注于公共接口，将内部代码视为可替换的实现细节。将实现限制在模块内有助于把技术债的影响局部化，但内部缺陷仍可能影响运行行为。编译期检查还会阻止 api 模块内部采用更窄的可见性，因此审查时意外的 API 变更会格外醒目。由于每个 UI feature 的入口点形式都相同，肉眼便能轻松看出偏离之处。</p>
 <h3><a href="https://grok.com/news/how-we-built-grok-android#requirements-and-gap-rows-checked-by-ci">由 CI 检查需求和差异条目</a></h3>
 <p>为实现行为对齐，agent 审查了 iOS 应用、后端及 CI，然后构建了一个包含 7,354 个稳定需求 ID 的需求树，例如 R3.8-4 或 M22-7。ID 的含义永远不会变更，文档与代码不一致时以代码为准。</p>
 <p>因为每个差异条目都有单独的文件，并行 PR 不会发生冲突。每个条目记录一个状态（built、plug、missing、out 或 deviation）及一个严重程度（High、Medium 或 Low），CI 通过三种方式对照应用检查状态及严重程度。</p>
@@ -67,7 +67,7 @@
 <h3><a href="https://grok.com/news/how-we-built-grok-android#when-android-shouldnt-mirror-ios">当 Android 不应照搬 iOS 时</a></h3>
 <p>有时，用于推导需求的 iOS 行为本身存在边缘情况 Bug，或并不适用于 Android。agent 很擅长发现这些情况，我们教它们带来三个备选方案：匹配 iOS 行为、记录一项差异，或者保留 Android 行为并同时更新 iOS。当我们选择第三种时，对 iOS 的更新任务会自动交给 iOS Dev Project。</p>
 <h2><a href="https://grok.com/news/how-we-built-grok-android#when-writing-code-isnt-the-bottleneck">当编写代码不再是瓶颈</a></h2>
-<p>一旦 agent 能够按需稳定编写优质代码，团队就无须陷入具体实现的细节。我们将时间用于决定各个 Projects 之间的工作边界、将反复出现的审查意见转化为阻止未来构建通过的检查，以及跟踪行为对齐剩余工作的消减进度。</p>
+<p>当 agent 的实现能稳定满足验证条件时，工程师可以减少逐项实现的监督，集中处理系统性问题。我们将时间用于决定各个 Projects 之间的工作边界、将反复出现的审查意见转化为阻止未来构建通过的检查，以及跟踪行为对齐剩余工作的消减进度。</p>
 <p>仍有一些工作没有因此变得轻松。agent 不会主动追求效率，因此构建时间和其他瓶颈仍需我们自己关注。某些从 iOS 移植到 Android 的方案并不能顺利适配，我们也必须保持留意。软件工程中仍存在棘手问题需要解决，但 Projects 确实让这次开发变得更轻松、更快速，我们也期待在现有代码库的基础上继续开发。</p>
 <p>Grok Build for Android 现已可用。<a href="https://play.google.com/store/apps/details?id=ai.x.grok.build">在 Google Play 获取</a>。</p>]]></content:encoded>
     </item>
@@ -80,9 +80,9 @@
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/4b886d492946&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=xai_grok/4b886d492946&amp;lang=en">English</a></p>
 <p>使用 Cloud Agents 为任意移动平台开发。</p>
 <p>Grok Build 中的 Cloud Agents 迎来两项重要升级。在 macOS 上（目前处于 Beta 阶段），agent 拥有独立的虚拟机，能够端到端处理 iOS 开发工作。在 Linux 上，Cloud Agents 现在支持嵌套虚拟化，可以运行 Android 模拟器和其他虚拟化环境。</p>
-<p>对于移动开发者而言，这意味着向一个 Grok Build Project 发送一条提示词，就能启动一组分布于 macOS、Linux 和 <a href="https://docs.grok.com/build/agents-window/cloud-agent/windows">Windows 机器</a>上的 Cloud Agents，让它们并行工作。你的 <a href="https://docs.grok.com/build/agents-window/cloud-agent/mobile-development">iOS 和 Android 开发任务</a>会在构建及测试完成后交付，等待审查。</p>
+<p>对于移动开发者而言，这意味着向一个 Grok Build Project 发送一条提示词，就能启动一组分布于 macOS、Linux 和 <a href="https://docs.grok.com/build/agents-window/cloud-agent/windows">Windows 机器</a>上的 Cloud Agents，让它们并行工作。你的 <a href="https://docs.grok.com/build/agents-window/cloud-agent/mobile-development">iOS 和 Android 开发任务</a>可交付构建与测试结果，供团队审查。</p>
 <h3><a href="https://grok.com/news/grok-build-adds-mac-vms#cloud-agents-now-on-macos">Cloud Agents 现已支持 macOS</a></h3>
-<p>我们添加了 Beta 版 <a href="https://docs.grok.com/build/agents-window/cloud-agent/macos#feature-support">macOS 虚拟机</a>，让 Cloud Agents 可以构建 iOS 应用并承担原生 Mac 开发工作。每台虚拟机均预装 Xcode 和 iOS 模拟器，运行模拟器无需 Apple 账户或签名。agent 会构建应用，在模拟器中测试修改结果，再附上截图和录屏交付，让 Pull Request 能够快速完成审查与合并。</p>
+<p>我们添加了 Beta 版 <a href="https://docs.grok.com/build/agents-window/cloud-agent/macos#feature-support">macOS 虚拟机</a>，让 Cloud Agents 可以构建 iOS 应用并承担原生 Mac 开发工作。每台虚拟机均预装 Xcode 和 iOS 模拟器，运行模拟器无需 Apple 账户或签名。agent 会构建应用，在模拟器中测试修改结果，再附上截图和录屏交付，帮助团队审查 PR；合并仍需确认。</p>
 <p><a href="https://media.x.ai/v1/custom/grok-marketing-site/grokbuild-macos-vm-03-sfx-v01-27c20bb8.mp4">Grok Build Cloud Agent 在自己的 macOS 虚拟机中构建并测试 iOS 应用</a></p>
 <p>同一环境也支持 Apple 的其他平台，因此 iPadOS 和 watchOS 应用可以与 iOS 开发工作一起交付。</p>
 <h3><a href="https://grok.com/news/grok-build-adds-mac-vms#android-development-with-linux-cloud-agents">使用 Linux Cloud Agents 开发 Android 应用</a></h3>
@@ -93,10 +93,10 @@
 <p>这项功能通过在 Linux 机器上支持<a href="https://docs.grok.com/build/agents-window/cloud-agent/nested-virtualization">嵌套虚拟化</a>实现，能够让 Android 模拟器使用完整的硬件加速。</p>
 <p>嵌套虚拟化也适用于其他需要独立虚拟机的工具，如 QEMU、Firecracker microVM 和 Kata Containers。</p>
 <h3><a href="https://grok.com/news/grok-build-adds-mac-vms#ship-to-every-device-from-a-single-prompt">通过一条提示词向所有设备交付</a></h3>
-<p>Cloud Agents 覆盖了各大操作系统后，你可以通过手机或一个 Slack 对话线程，启动过去需要多台机器才能完成的工作。从<a href="https://docs.grok.com/build/agents-window/cloud-agent/mobile">手机</a>启动一个 <a href="https://docs.grok.com/build/agents-window/agent/projects">Project</a>，协调 agent 会规划工作，并分发给 macOS、Linux 和 Windows 上的 <a href="https://docs.grok.com/build/agents-window/cloud-agent">Cloud Agents</a>。等你回到笔记本电脑前，已有 Pull Request 等待审查，其中包含每项修改在模拟器中运行的截图和录屏。</p>
+<p>Cloud Agents 覆盖了各大操作系统后，你可以通过手机或一个 Slack 对话线程，启动过去需要多台机器才能完成的工作。从<a href="https://docs.grok.com/build/agents-window/cloud-agent/mobile">手机</a>启动一个 <a href="https://docs.grok.com/build/agents-window/agent/projects">Project</a>，协调 agent 会规划工作，并分发给 macOS、Linux 和 Windows 上的 <a href="https://docs.grok.com/build/agents-window/cloud-agent">Cloud Agents</a>。等你回到笔记本电脑前，可查看已完成的 PR、模拟器截图及录屏，进行审查。</p>
 <p>演示：将“在 iOS、Android 和 Windows 上构建快速结账功能”的一条提示词发给 Cloud Agents：macOS 使用 Xcode 和模拟器，Linux 使用 Android 模拟器，Windows 则运行 Windows 应用。</p>
 <p>也可以在 <a href="https://docs.grok.com/build/agents-window/integrations/slack">Slack 线程</a>或 <a href="https://docs.grok.com/build/agents-window/integrations/linear">Linear issue</a>中提及 @Build 来启动工作，或直接通过 <a href="https://docs.grok.com/build/agents-window/integrations/github">GitHub issue</a>发起任务。</p>
-<p>过去，要跨 Web 和移动端发布一项功能，需要多台机器和多位工程师。现在，只需一台设备和一组云端 agent 即可完成。</p>
+<p>过去，要跨 Web 和移动端发布一项功能，需要多台机器和多位工程师。现在可从一台设备协调云端 agent 执行跨平台开发，实际交付仍需测试和审核。</p>
 <h3><a href="https://grok.com/news/grok-build-adds-mac-vms#get-started">开始使用</a></h3>
 <p>今天起，Grok Build 的移动开发功能以 Beta 形式向所有用户开放。开发 iOS 时，在 agent 窗口中选择 macOS；开发 Android 时，在 Linux 环境中启用嵌套虚拟化。<a href="https://docs.grok.com/build/agents-window/cloud-agent/mobile-development">移动开发指南</a>介绍了设置流程和 Beta 阶段的限制。</p>]]></content:encoded>
     </item>
@@ -111,6 +111,7 @@
 <p>最新发布的 Grok Build 版本新增了重要的企业功能，帮助团队在 Windows 上运行云端 agent、避免将凭据存放在 agent 的虚拟机中，并为每个团队成员自定义角色：</p>
 <ul><li><strong>Windows 云端 agent 测试版：</strong> 启动在 Windows 虚拟机上运行的 agent</li><li><strong>声明式环境：</strong> 以代码定义环境</li><li><strong>增量构建：</strong> 无需从头开始，加快环境构建速度</li><li><strong>团队基础配置：</strong> 为团队或组织一次性设置共享的基础安装脚本</li><li><strong>HTTP 密钥：</strong> 防止 agent 直接看到凭据</li><li><strong>Agent 设置：</strong> 通过向 agent 提出请求更改设置</li><li><strong>Project API：</strong> 通过工单、CI 或内部工具以编程方式启动 Project</li><li><strong>自定义 RBAC 角色：</strong> 创建具有自定义权限集合的角色</li></ul>
 <p>所有功能均从今天起提供，其中 Windows 云端 agent 以测试版形式发布。</p>
+<p><a href="https://grok.com/build">立即体验</a></p>
 <h2><a href="https://grok.com/news/grok-build-enterprise-updates#run-cloud-agents-on-windows">在 Windows 上运行云端 agent</a></h2>
 <p>云端 agent 是使用 Grok Build 最强大的方式之一，如今已成为我们内部工程师的默认工作方式。此前，它们只能在 Linux 上运行。从今天起，云端 agent 也可以<a href="https://docs.grok.com/build/agents-window/cloud-agent/windows">在 Windows 上运行</a>，每个 agent 都使用自己的 Windows 虚拟机，因此能够构建和测试 .NET Framework 服务与 Windows 桌面应用。</p>
 <p><a href="https://media.x.ai/v1/website/grokbuild_windowsvm_1-fb2dcc93.mp4">在自己的 Windows 虚拟机上工作的 Grok Build 云端 agent</a></p>
@@ -131,13 +132,13 @@
 <h2><a href="https://grok.com/news/grok-build-enterprise-updates#use-cloud-agents-without-exposing-credentials">使用云端 agent，无需暴露凭据</a></h2>
 <p>云端 agent 经常需要使用密钥来调用外部或内部服务，但在虚拟机上存放真实凭据可能导致泄露。密钥注入通过提供占位符代替真实凭据，使真实凭据不必进入 agent 所在机器。现在，你可以通过 <a href="https://docs.grok.com/build/agents-window/cloud-agent/http-secrets">HTTP 密钥</a> 配置这一功能。</p>
 <p>演示：云端 agent 虚拟机包含云端 agent 和占位 token。出站代理将占位符替换为真实 token，并检查主机允许列表：只有访问获准主机时才注入真实 token，其他任何主机均不会获得它。</p>
-<p>当请求离开虚拟机时，出站代理会将占位符替换为真实凭据，并且仅发送至你配置的主机。在日志、提交记录或发往允许列表之外主机的请求中，都不会出现真实凭据。</p>
+<p>当请求离开虚拟机时，出站代理会将占位符替换为真实凭据，并且仅发送至你配置的主机。按该设计，真实凭据不会直接出现在 agent 的日志、提交或发往非允许主机的请求中；实际仍需正确限制允许主机与敏感操作。</p>
 <h2><a href="https://grok.com/news/grok-build-enterprise-updates#change-settings-by-asking-your-agent">通过向 agent 提出请求更改设置</a></h2>
 <p>现在，你不必在控制面板的各级菜单和设置中寻找选项，可以直接在 Grok Build 中与 agent 对话，让它代为更改设置。只需在聊天中要求 agent 更新团队设置，它就会在对话中列出拟议的更改，供你审查。</p>
 <p>演示：Grok Build 网页端聊天中，一位管理员要求 agent 将 Jordan 的每月支出上限设为 1,500 美元，并关闭个人 API 密钥创建功能。agent 在一个 3 分钟后失效的卡片中，逐一列出各项设置更改前后的值，并提供 Cancel 和 Approve 按钮。</p>
 <p><a href="https://docs.grok.com/build/agents-window/account/teams/agentic-settings">Agent 设置</a> 的更新始终需要管理员批准。每项已生效的更改都会写入审核日志，并注明批准人。隐私模式和网络出站等敏感控制项仍不允许 agent 操作。</p>
 <h2><a href="https://grok.com/news/grok-build-enterprise-updates#use-projects-via-the-api">通过 API 使用 Projects</a></h2>
-<p>采用 Projects 后，开发者的工作吞吐量提升了 50–75%。Projects 将功能强大的协调 agent 与共享上下文相结合，帮助你交付最复杂的软件构想。通过 <a href="https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints">Project API</a>，现在可以以编程方式配置和管理 Project。</p>
+<p>据厂商报告，采用 Projects 后的开发者工作吞吐量提升了 50–75%。Projects 将功能强大的协调 agent 与共享上下文相结合，帮助你交付最复杂的软件构想。通过 <a href="https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints">Project API</a>，现在可以以编程方式配置和管理 Project。</p>
 <pre><code class="language-bash">curl -X POST https://api.cursor.com/v1/projects \
   -H &quot;Authorization: Bearer $GROK_BUILD_API_KEY&quot; \
   -H &quot;Content-Type: application/json&quot; \
@@ -162,7 +163,7 @@
 <p>一份关于如何让软件开发生命周期适应 agent 的指南：将代码库作为记忆，让 agent 自行进行验证，以及明确应在哪些环节运用人的判断力。</p>
 <p>许多团队已经让 agent 编写大部分代码，却仍然逐项审查变更。这限制了团队真正能够获得的生产力收益。</p>
 <p>为了更充分地发挥 agent 的潜力，团队需要围绕 agent 的独特能力重新设计软件开发生命周期（SDLC），而不是尝试改造为人类设计的流程，使其勉强适应 agent 的能力。</p>
-<p>首先是 agent 工作的环境。由于 agent 是 LLM，输入质量会显著影响结果。因此，代码库就是 agent 的一种记忆。它们阅读现有内容，并延续从中发现的模式，因此，工程师积年累月作出的选择——无论好坏——最终都会塑造未来成千上万次变更。</p>
+<p>首先是 agent 工作的环境。由于 agent 是 LLM，输入质量会显著影响结果。因此，代码库可以充当 agent 的外部记忆。它们阅读现有内容，并延续从中发现的模式，因此，工程师积年累月作出的选择——无论好坏——最终都会塑造未来成千上万次变更。</p>
 <p>Agent 也需要一种途径，从软件的实际行为中学习。如果无法访问应用，也没有检查其行为的工具，agent 就像一颗放在容器里的大脑，必须依赖工程师告知它工作是否成功。一旦 agent 能够验证自己的工作，就能发现失败的尝试，并在无需等待工程师反馈的情况下继续工作。</p>
 <p>工程师的判断力越来越需要通过 agent 的工作环境传递给它们。这意味着要塑造它们继承的代码库，并提供检查其产出的方法。随着团队对该环境的信心不断增强，就可以让 agent 独立完成更多工作，然后审查最终结果，而无须监督每一次尝试。目标是实现高质量软件的大规模生产，达到过去每一项工作都需要有人在旁指导时不可能达到的规模。</p>
 <p>有人称之为软件工厂。不过，大型商业厨房似乎更贴近这个目标：主厨的判断力塑造整个运营流程，体现在每一道菜中，即使规模大到主厨无法亲自触及、甚至品尝每道菜，质量也能维持。</p>
@@ -187,7 +188,7 @@ let job = queue.pop().unwrap();</code></pre>
 <p>随着 agent 承担更多代码编写工作，维护代码库也成为引导那些工程师永远无法逐项指导的工作的方式。团队需要让 agent 容易找到自己希望它们采用的方案，并移除可能误导它们的示例。可以从工程师已经发现自己反复纠正的错误入手。问问最熟悉代码库的人：假如有时间改进基础，他们会修复什么。</p>
 <p>接下来，观察 agent 的实际工作过程。查看它们作出错误变更时阅读了哪些文件，将它们的决策追溯到从中发现的内容。这类调查常常会揭示团队已经忍受多年的一种模式，或者某个让错误做法比正确做法更容易实现的 API。</p>
 <p>当工程师发现想要消除的模式时，往往可以将这种判断转化为机械化约束，或者重构代码，让这类问题从根本上消失。</p>
-<p>为防止反模式进一步蔓延，为它编写一条 lint 规则，并在整个代码库中运行。违规点为 agent 提供了具体的清理任务。待它们删除旧实例后，在 CI 中强制执行这条规则，让该模式无法再次出现。保留旧代码，只对规则加以抑制，看似省事，但是 agent 可能连同代码一起复制这些抑制规则的指令。</p>
+<p>为防止反模式进一步蔓延，为它编写一条 lint 规则，并在整个代码库中运行。违规点为 agent 提供了具体的清理任务。待它们删除旧实例后，在 CI 中强制执行这条规则，让再次出现的违规模式触发 CI 失败。保留旧代码，只对规则加以抑制，看似省事，但是 agent 可能连同代码一起复制这些抑制规则的指令。</p>
 <p>对于更深层的问题，应修改 API 或代码结构，使错误做法一开始就更难表达。良好的架构和 API 设计对 agent 编写优质代码的能力有着非同寻常的影响，也进一步使单个工程师能够开展大规模重构。</p>
 <p>不妨将代码库想象成一棵以园丁从未见过的速度生长的盆景。Agent 不断增加枝条，而树的形状由它原有的结构决定。工程师必须持续观察树的生长，修剪不良模式，并设置约束，引导新的生长。它没有一个可以抵达的完成状态。随着代码库的变化，下一位 agent 继承的记忆也会变化。</p>
 <h2><a href="https://grok.com/news/reinvent-the-sdlc-around-superintelligence#give-agents-hands-and-eyes">为 agent 配备双手与双眼</a></h2>
@@ -197,7 +198,7 @@ let job = queue.pop().unwrap();</code></pre>
 <p>哪些证据具有说服力取决于软件本身。可以使用具有已知输入和输出的测试用例检查编译器。对于分布式服务的变更，可能很难在其承载真实流量前作出判断，因此 agent 需要部署后的可观测性，而团队可能仍需在信息不完整的情况下作出决定。验证有深浅之分，一直以来人类工程师的工作也是如此。真正有用的问题是：在有 agent 之前，团队会如何检查这项工作？现在，agent 可以自行完成其中多少调查工作？</p>
 <p>Agent 应当带回工程师真正能够判断的材料。修复后用户流程的视频，或者显示性能改善的追踪数据，比一句“测试通过了”传达的信息更多，往往也比很长的代码差异更有价值。如果证据薄弱，团队可以改进 agent 的工具，或缩小委托给它的工作范围。随着工具不断完善，agent 可以自行开展更多尝试，工程师也能减少充当它们与软件之间连接纽带的时间。</p>
 <h2><a href="https://grok.com/news/reinvent-the-sdlc-around-superintelligence#formally-verify-complex-flows-and-algorithms">对复杂流程及算法进行形式化验证</a></h2>
-<p>形式化验证通过对软件规则建立模型，并证明所有可达状态或逻辑步骤都遵循这些规则来检查软件，而不只是测试人们想起来要编写的示例。形式化方法和基于属性的测试不是新事物，但大多数产品团队过去都避而不用，因为规约和证明很难编写，也很难理解。Agent 改变了这种成本收益关系。当 agent 可以自行编写和执行深度检查时，团队便能以过去很少可以通过人工实现的细致程度来验证软件。</p>
+<p>形式化验证通过对软件规则建立模型，检查在所建模型及其假设范围内，可达状态或逻辑步骤是否满足规则，而不只是测试人们想起来要编写的示例。形式化方法和基于属性的测试不是新事物，但大多数产品团队过去都避而不用，因为规约和证明很难编写，也很难理解。Agent 改变了这种成本收益关系。当 agent 可以自行编写和执行深度检查时，团队便能以过去很少可以通过人工实现的细致程度来验证软件。</p>
 <p>团队可以在多种形式化验证工具和方法中选择。例如，TLA+ 可以为跨平台通知等主要用户流程建立状态机模型，并检查每种状态是否均得到处理。其他设计工具包括用于关系模型的 Alloy，以及用于异步状态机的 P。Lean 可以证明实现的每个逻辑步骤均遵循其规则，并发现虚拟化库等核心算法中的 bug。Rocq 和 Isabelle 等证明助手采用同样的方法。工程师还可以直接验证源代码，例如使用支持验证的 Dafny 等语言、面向 Rust 的 Verus 等演绎验证器，或者面向 Rust 的 Kani 和面向 C 的 CBMC 等有界模型检查器。</p>
 <p>形式化验证不能发现所有问题，团队应将其叠加到现有环境中，而不是用它替代静态分析或运行时检查。当用户流程涉及大量状态，或者算法十分复杂，细微的 bug 容易逃过普通测试且需要数天人工修复时，形式化验证尤其值得投入。对于较简单的产品代码，如果 lint、单元测试以及运行时验证已经能够以较低成本发现错误，一般不值得专门编写模型或证明。</p>
 <p>形式化模型也能生成一项工程师可以直接判断的产物。编写模型有助于团队清晰思考产品应具备怎样的行为，并揭示 agent 是否理解变更背后的目标与意图。将状态机以用户视角渲染为可视化状态图，能让工程师结合运行中应用的视频及截图审查其行为，而不是从长长的代码差异中逐个追踪状态转换。</p>
@@ -207,12 +208,12 @@ let job = queue.pop().unwrap();</code></pre>
 <ol><li>代码库（良好的 API 设计、架构、重构）</li><li>静态分析（lint、类型、编译器、测试、CI）</li><li>验证（形式化验证、运行时验证）</li><li>自然语言说明（规则、skills、AGENTS.md）</li><li>人工审查</li></ol>
 <p>最宽的部分是代码库本身。其架构和 API 决定了 agent 会认为什么样的操作可行、自然。其次是静态分析，能够发现可被精确定义的错误。规则和 skills 可以指导需要判断的工作，但它们只是建议，而建议可能被忽略。最窄的尖端是仅存在于人工审查意见中的纠正。对于反复发生的错误，团队越依赖金字塔下方的方式来纠正，就越需要反复进行同样的纠正。</p>
 <p>许多团队已经花了一两年时间，每当 agent 犯错就添加规则。这是自然的反应，但这些指令的积累速度可能超过人们检查它们是否仍有作用的速度。如果规则开始相互矛盾，或描述已经不存在的代码，可能就到了宣布规则破产的时候了。通过消融实验（ablation）找出哪些规则真正有效。关闭一条规则，重新执行同样的工作，并比较 agent 的行为。评估测试（evals）能够告诉团队某项 skill 是否改善了结果。如果移除某条指令后毫无变化，它此前可能只是占用了 agent 的上下文空间，却没有发挥任何作用。</p>
-<p>团队会同时在多个层级开展工作。但是，如果工程师不断纠正相同错误，就值得问问解决方案究竟是否应该写在自然语言说明里。改动 API 或添加一项在 CI 中必然失败的检查，都可以使错误路径不可行，即使某个 agent 从未阅读过那条规则。</p>
+<p>团队会同时在多个层级开展工作。但是，如果工程师不断纠正相同错误，就值得问问解决方案究竟是否应该写在自然语言说明里。改动 API 或添加能够阻止该类错误的 CI 检查，可以缩小错误路径，即使某个 agent 从未阅读过那条规则。</p>
 <h2><a href="https://grok.com/news/reinvent-the-sdlc-around-superintelligence#build-a-loop-you-can-trust">构建值得信赖的循环</a></h2>
 <p>一旦 agent 可以从代码库获取指导，并检验自己的工作，开发生命周期就可以开始根据产品中实际发生的事情作出响应。已经利用 Slack 收集反馈的团队，可以让 Grok Bot 留意关于功能异常的报告，并将其发送给 Grok Build 云端 agent。Agent 可以运行应用以复现问题，随后带着证据返回一个修复方案。发布之后，它可以检查修复是否持续生效。如果相同错误不断出现，工程师可以修改代码库，使未来的 agent 不再重犯。</p>
 <p>团队应当先从一个规模足够小、便于理解的循环开始。例如，让 agent 对整个产品中的问题报告进行初步分类，并将调查发现交给工程师，只有这些调查证明可靠之后，才增加提交修复建议的环节。或者选择一个内部工具，让 agent 能够从开展工作一直独立推进至发布，然后将这种做法扩展到其他产品。</p>
 <p>小型循环使工程师能够在向 agent 委托更多工作之前，先观察其实际工作方式。每一次反复出现的失败，都能让团队有机会改造工作环境，而不是在聊天中重复传达相同纠正。</p>
-<p>一天早晨，一位工程师醒来后看到 20 个由 agent 编写的 PR，发现其中一个复制了旧的变通方案。他追溯到 agent 遵循的示例，将该示例删除，并添加一项检查，拒绝这种模式。第二天的 agent 将从一个不同的代码库出发。没有一个 agent 记得这次纠正，但代码库记得。将这样的做法贯彻得足够深入，团队便能从照看少量 agent，发展到信任数百个 agent 交付高质量代码。</p>]]></content:encoded>
+<p>一天早晨，一位工程师醒来后看到 20 个由 agent 编写的 PR，发现其中一个复制了旧的变通方案。他追溯到 agent 遵循的示例，将该示例删除，并添加一项检查，拒绝这种模式。第二天的 agent 将从一个不同的代码库出发。没有一个 agent 记得这次纠正，但代码库记得。将这样的做法贯彻得足够深入，团队可逐步提高并行工作规模，但应以持续的验证和可观察结果来建立信任。</p>]]></content:encoded>
     </item>
     <item>
       <title>SpaceXSI 获评 IDC MarketScape 智能体编码与软件工程技术领导者</title>
@@ -226,13 +227,13 @@ let job = queue.pop().unwrap();</code></pre>
 <p>IDC MarketScape 指出：“对于希望获得以编码为核心、能够涵盖交互式开发以及跨多个模型提供商日益自主化执行能力的环境的组织而言，SpaceX Super Intelligence 是一个有力的选择。”</p>
 <p><img src="https://media.x.ai/cdn-cgi/image/fit=scale-down,onerror=redirect,f=auto/v1/website/high-res-idc-marketscape-graphic-for-lp-and-social-posts-3-b76dab20.png" alt="IDC MarketScape：2026–2027 年全球智能体编码与软件工程技术评估"></p>
 <h2><a href="https://grok.com/news/idc-marketscape-leader-agentic-coding-software-engineering-technologies#from-ai-coding-to-software-factories">从 AI 编码迈向软件工厂</a></h2>
-<p>企业软件开发再次发生转变。第一波 AI 帮助个体工程师更快地编写代码。下一波则将工作本身委派给系统，并让系统在整个软件生命周期中自行验证产出。agent 对每项修改进行测试、检查和确认，因此交付给团队时就已经准备好合并。</p>
-<p>迄今为止，这种软件开发方式仅限于少数前沿实验室。Grok Build 将这项能力带给所有工程组织，提供构建自我验证 agent 系统的平台，并让组织有信心将工作交由这些系统推进至生产环境。</p>
+<p>企业软件开发再次发生转变。第一波 AI 帮助个体工程师更快地编写代码。下一波则将工作本身委派给系统，并让系统在整个软件生命周期中自行验证产出。agent 对每项修改进行测试、检查和确认，使交付结果更接近可审查、可合并的状态。</p>
+<p>迄今为止，这种软件开发方式仅限于少数前沿实验室。据厂商介绍，Grok Build 旨在让更多工程组织具备这种能力，提供构建自我验证 agent 系统的平台，并让组织有信心将工作交由这些系统推进至生产环境。</p>
 <p>IDC MarketScape 强调了实现这一点的基础：“SpaceXSI 在同一平台上支持交互式开发与运行时间较长的云端 agent 任务，因此组织可以在同步工作和委派工作中采用统一的 agent 运行框架、上下文和治理模式。”</p>
 <h2><a href="https://grok.com/news/idc-marketscape-leader-agentic-coding-software-engineering-technologies#every-model-intelligently-routed">对每个模型进行智能路由</a></h2>
 <p>IDC MarketScape 将专注的专有模型开发及外部模型选择列为 SpaceXSI 的优势之一：“SpaceXSI 收购 Cursor，将编码专项模型研发计划与前沿规模的计算资源相结合，同时继续支持外部模型。这种组合使 SpaceXSI 能够为软件工程工作负载训练、优化和评估专有模型，并保留客户在外部模型供应商之间的选择权。”团队既可以使用最新 Grok 模型，也可以使用 Anthropic、OpenAI 及其他实验室的领先模型。智能模型路由将每个请求分配给适合它的模型，从而让每一笔工程开支发挥更大价值。</p>
 <h2><a href="https://grok.com/news/idc-marketscape-leader-agentic-coding-software-engineering-technologies#human-teams-and-agent-teams-working-as-one">人类团队与 agent 团队协同工作</a></h2>
-<p>Grok Build 率先推出 Projects，这是一个供人类团队与 agent 协作的联合工作空间。工程师、产品经理和设计师可以在 Projects 中共同指导 agent，使用共享上下文，并实时了解所有正在进行的工作，让现有团队与 agent 协同运转。使用 Projects 的团队合并的 Pull Request 数量，是单独使用编码 agent 的开发者的 5 倍。</p>
+<p>Grok Build 率先推出 Projects，这是一个供人类团队与 agent 协作的联合工作空间。工程师、产品经理和设计师可以在 Projects 中共同指导 agent，使用共享上下文，并实时了解所有正在进行的工作，让现有团队与 agent 协同运转。据厂商披露，使用 Projects 的团队合并的 PR 数量是单独使用编码 agent 的开发者的 5 倍；这是其观察结果，不代表因果效应。</p>
 <h2><a href="https://grok.com/news/idc-marketscape-leader-agentic-coding-software-engineering-technologies#governance-on-your-terms">按自身要求实施治理</a></h2>
 <p>要放心将更多工作交给 agent，首先需要控制它们的运行位置。SpaceXSI 同时支持云端和自托管部署，使组织能够保有所需的隐私保护和数据控制能力。</p>
 <p><a href="https://grok.com/safety">了解我们的安全与认证信息</a></p>
@@ -248,15 +249,15 @@ let job = queue.pop().unwrap();</code></pre>
 <p>Grok Build 编码 agent 实现的成本节约与业务收益。</p>
 <p>更快的编码可能仍然让工程团队因规划、测试、审查或理解遗留系统等工作而等待。更大的机会是在工程师确定方向、审查结果的前提下，提升整个软件开发生命周期的产能。</p>
 <p>今天我们分享《Grok Build 的总体经济影响™》（<em>The Total Economic Impact™ Of Grok Build</em>），这是 Forrester Consulting 受 SpaceX Super Intelligence 委托开展的一项 2026 年研究。研究探讨了 Grok Build 编码 agent 的潜在财务影响，并为你建立自己的商业论证提供参考框架。</p>
-<p>Forrester 访谈了五家组织中的八位决策者，并构建了一家拥有 2,500 名员工、其中包括 300 名工程师的综合企业模型。三年期分析发现，该综合组织获得了：</p>
+<p>Forrester 访谈了五家组织中的八位决策者，并构建了一家拥有 2,500 名员工、其中包括 300 名工程师的综合企业模型。三年期分析发现，在该综合组织的模型中估算得到：</p>
 <ul><li><strong>405% 的投资回报率</strong></li><li><strong>960 万美元净现值</strong></li><li><strong>不到六个月的投资回收期</strong></li></ul>
 <p>研究结果展示了价值的来源：交付更多软件，减少现代化改造投入，以及缩短实现工作前后的相关活动所需时间。</p>
 <h2><a href="https://grok.com/news/the-total-economic-impact-of-grok-build#more-delivery-capacity-from-the-same-team">同一个团队，具备更大的交付能力</a></h2>
 <p>最大的量化收益来自团队在现有资源下能够完成更多工程工作。</p>
-<p>Forrester 对<strong>编码及实现活动的生产力提升 30%</strong>建立了模型，为综合组织带来 <strong>550 万美元收益</strong>。受访者表示，他们将新增产能投入路线图优先事项、客户请求、Bug 修复和此前搁置的项目。</p>
+<p>Forrester 将<strong>编码及实现活动的生产力提升 30%</strong>纳入财务模型，估算为综合组织带来 <strong>550 万美元收益</strong>。受访者表示，他们将新增产能投入路线图优先事项、客户请求、Bug 修复和此前搁置的项目。</p>
 <p>一家能源基础设施组织的 IT 总监描述了这种影响：</p>
 <p>“[Grok Build] 将我们的交付量提高了三分之一，也让我们不必招聘额外员工来满足眼前的需求。”</p>
-<p>对于工程负责人而言，额外的产能提供了处理日益增长的待办事项的空间。对于财务负责人而言，它意味着在无需同比增加工程资源的情况下，可以支持更多产出。</p>
+<p>对于工程负责人而言，如果节省的时间能转化为实际产出，新增产能可用于处理待办事项。对于财务负责人而言，它意味着在无需同比增加工程资源的情况下，可以支持更多产出。</p>
 <h2><a href="https://grok.com/news/the-total-economic-impact-of-grok-build#modernization-moves-forward-alongside-new-development">现代化改造与新开发并行推进</a></h2>
 <p>遗留系统迁移和技术债务经常与新产品工作争夺相同的工程师资源。Grok Build 帮助团队理解现有应用、规划改动、重构代码并验证结果，同时减少所需工程投入。</p>
 <p>Forrester 对符合条件的现代化和迁移工作的<strong>工程投入减少 40%</strong>建立了模型，带来 <strong>170 万美元收益</strong>。</p>
@@ -283,11 +284,11 @@ let job = queue.pop().unwrap();</code></pre>
 <p>全新的后量子升级项目模板、更新后的安全 agent 以及前线部署工程师将帮助团队加快向后量子密码学迁移。</p>
 <p>12 月 2 日，<a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">美国国家安全局（NSA）敦促各组织</a>立即加快向后量子密码学（PQC）过渡。</p>
 <p>大多数工程团队过去都将 PQC 迁移视为需要数年完成的工作。以下是 Grok Build 帮助团队加快过渡的方式：</p>
-<ol><li><strong>后量子升级项目：</strong><a href="https://cursor.com/projects/templates/pqc">全新的 Grok Build 项目模板</a>可协调多个 agent 审计代码库、制定按优先级排序的迁移计划，并创建升级 PR，供团队协作和审查。现有的付费 Teams 和 Enterprise 组织通过该全新项目模板启动项目时，<strong>每个组织将获得一次性 1,000 美元的额度赠款</strong>，可用于抵扣后量子升级项目内的 Grok 模型使用费用。</li><li><strong>更新后的安全 agent：</strong>Security Review（安全审查）现可识别削弱后量子防护的 PR，Vulnerability Remediation（漏洞修复）则会扫描整个仓库，并针对现有安全缺口提出补丁。</li><li><strong>前线部署工程（FDE）快速通道：</strong>我们的前线部署工程师可以帮助团队连接云环境、执行初始审计，并在 Grok Build 中启动迁移工作。</li></ol>
+<ol><li><strong>后量子升级项目：</strong><a href="https://cursor.com/projects/templates/pqc">全新的 Grok Build 项目模板</a>可协调多个 agent 审计代码库、制定按优先级排序的迁移计划，并创建升级 PR，供团队协作和审查。符合条款的现有付费 Teams 和 Enterprise 组织通过该全新项目模板启动项目时，<strong>每个组织将获得一次性 1,000 美元的额度赠款</strong>，可用于抵扣后量子升级项目内的 Grok 模型使用费用。</li><li><strong>更新后的安全 agent：</strong>Security Review（安全审查）现可识别削弱后量子防护的 PR，Vulnerability Remediation（漏洞修复）则会扫描整个仓库，并针对现有安全缺口提出补丁。</li><li><strong>前线部署工程（FDE）快速通道：</strong>我们的前线部署工程师可以帮助团队连接云环境、执行初始审计，并在 Grok Build 中启动迁移工作。</li></ol>
 <h2><a href="https://grok.com/news/post-quantum-migration-with-grok-build#post-quantum-upgrade-project">后量子升级项目</a></h2>
 <p>打开<a href="https://cursor.com/projects/templates/pqc">后量子升级项目模板</a>，选择您的云环境。协调 agent 将与您的团队合作，完成安全公告规定的六项行动：</p>
 <ol><li><strong>清点使用密码技术的位置</strong>，涵盖 TLS、IPsec、SSH、证书、代码签名和身份凭证，并明确各自依赖的算法。公告中指出的弱算法（包括 P-384 或 P-521 以外的椭圆曲线、EdDSA、已弃用的 Diffie-Hellman 群组以及低于 3072 位的 RSA 密钥）将被自动标记。</li><li><strong>将 TLS 升级至 1.3</strong>，在可用的情况下采用后量子或混合密钥交换，并移除较弱的回退方案。</li><li><strong>建立后量子证书颁发机构和信任根</strong>，或确定负责运行它们的服务提供商。</li><li><strong>重新签发证书并重新签名</strong>，使用获批的算法对软件、固件和更新包进行签名。</li><li><strong>更新依赖项和产品</strong>以启用 PQC，然后移除非 PQC 的默认设置。正如公告所言：“不要保留非 PQC 的默认设置。”</li><li><strong>分类处理暂时无法升级的项目</strong>，为每个受阻的系统记录缓解计划。</li></ol>
-<p>该项目会生成可执行的迁移计划；agent 能够直接实施的变更将以拉取请求的形式呈现，供团队审查。</p>
+<p>该项目旨在生成迁移计划；可以自动提出的变更以 PR 呈现，由团队审查和测试，不能等同于已完成迁移。</p>
 <h3><a href="https://grok.com/news/post-quantum-migration-with-grok-build#credits-for-teams-and-enterprises">Teams 和 Enterprise 额度</a></h3>
 <p>符合条件的付费 Teams 和 Enterprise 组织，通过<a href="https://cursor.com/projects/templates/pqc">后量子升级项目模板</a>启动项目时，每个组织将获得一次性 1,000 美元的 Grok 额度，用于覆盖初始审计和首轮修复。启动 PQC 项目后，该额度将立即发放至您的账户，在 30 天内可用于该项目中的 Grok 模型使用。1,000 美元额度用尽后，额外的 token 用量将产生费用。</p>
 <h2><a href="https://grok.com/news/post-quantum-migration-with-grok-build#updates-to-security-agents">安全 agent 更新</a></h2>
@@ -298,7 +299,7 @@ let job = queue.pop().unwrap();</code></pre>
 <p>如需开始，请联系您的客户团队；如果您刚开始使用 Grok Build，或尚未配备专属客户代表，可以<a href="https://grok.com/contact-sales">联系我们的销售团队</a>。</p>
 <h2><a href="https://grok.com/news/post-quantum-migration-with-grok-build#start-your-migration-today">立即启动迁移</a></h2>
 <p>过去，整个行业范围的密码技术迁移（例如从 SHA-1 到 SHA-256，以及从 TLS 1.0 到 1.3）通常需要数年。审计每个服务、升级每项依赖，并防止回归问题进入生产环境，需要多年的人工工程工作。</p>
-<p>后量子密码学迁移的时间窗口更紧迫，因为今天被记录的加密流量可能在日后被解密。这一次不同之处在于，您的团队无须再手动梳理和修补每个仓库。</p>
+<p>后量子密码学迁移的时间窗口更紧迫，因为今天被记录的加密流量可能在日后被解密。这一次不同之处在于，团队可以借助 agent 减少逐个仓库梳理和修补的人工工作，仍需验证变更。</p>
 <p>立即打开<a href="https://cursor.com/projects/templates/pqc">后量子升级项目模板</a>，审计您的代码库并生成迁移计划。</p>
 <p><strong>适用条款</strong></p>
 <p><strong>优惠条款：</strong>本优惠面向截至 2026 年 12 月 2 日仍为活跃状态的付费 Teams 和 Enterprise 组织，且须在 2027 年 1 月 31 日前使用<a href="https://cursor.com/projects/templates/pqc">后量子升级项目模板</a>启动项目。每个客户组织可获得一笔 1,000 美元额度。该额度仅适用于后量子升级项目内的 Grok 模型使用，自发放日起 30 天后过期，不具有现金价值，且不可转让。额度用尽后，客户的额外 token 用量将产生费用。优惠受账户适用条款约束。我们可以随时修改或终止本优惠。</p>]]></content:encoded>
@@ -330,12 +331,12 @@ let job = queue.pop().unwrap();</code></pre>
 <p>Bot 能跟进新的潜在客户，询问对方的需求，并在提出预约时间前查看团队的空闲情况。客户准备好沟通时，它可以向负责销售的人员简要介绍情况，使其掌握必要的上下文，顺利接手对话。</p>
 <p>在南佛罗里达州的窗膜公司 <a href="https://blackridgefilm.com/">Blackridge Film</a>，Jordan Riger 利用销售 Bot，通过 GoHighLevel 筛选符合条件的潜在客户，并协助完成预约。他正在测试四种不同的销售角色设定，看看哪种 Bot 能带来最多的预约和实际成交。</p>
 <p>“我们通过 GoHighLevel 设置了自动化流程，向他们发送短信，随后由我们的某个销售 agent 主动联系。每个 agent 都拥有自己的名字和个性。”</p>
-<p>每位潜在客户都能获得快速答复，而团队可以把时间投入即将成交的沟通中。</p>
+<p>这种流程旨在加快潜在客户响应，团队可将更多时间投入有望成交的沟通，但仍应审核发送规则及自动化效果。</p>
 <h2><a href="https://grok.com/news/grok-bot-small-business-connectors#run-your-store-with-shopify">使用 Shopify 经营商店</a></h2>
 <p>商店经营者需要清楚了解销售与订单情况，并确保履约顺利进行。Shopify 连接器可以让 Bot 协助管理这些工作以及更新商店。</p>
 <p>Bot 可以在 Shopify 与实际发货人员之间协调订单。如果履约涉及供应商或制造商，它能够转发订单细节、跟进进度，并将物流追踪信息添加到 Shopify，让客户及时掌握情况。</p>
 <p>Tom Charlebois 经营着 <a href="https://iodinepure.com/">IodinePure</a> 和 <a href="https://nutarniq.com">Nutarniq</a>，带领四人团队向逾 200 家诊所销售足部护理产品与神经病变补充剂。他过去需要亲自或通过助手与制造商协调大型订单。“那曾经是一个巨大的瓶颈。”如今，他的 Bot 会把订单发布到与制造商共享的 Slack 频道，在制造商回复后将物流单号添加到 Shopify，触发发送给客户的通知。订单可以更快送达客户手中，也不再需要有人盯着交接过程。</p>
-<p>消息串　#wholesale-fulfillment</p>
+<p><strong>示例：订单履约消息串 #wholesale-fulfillment</strong></p>
 <p>Ops Bot　AGENT　上午 9:14</p>
 <p>新的诊所订单已准备好履约——<strong>订单 4821</strong>，客户为 <strong>Stockton Healthworks</strong>（加利福尼亚州斯托克顿）：</p>
 <ul><li>24 × Restorative Zinc 含片</li><li>18 × Echinacea Max（60 粒装）</li><li>通过 UPS Ground 运输 · 采购订单号 HP-904</li></ul>
@@ -348,7 +349,7 @@ let job = queue.pop().unwrap();</code></pre>
 <p>谢谢 @Devon Reyes！已将 <code>1Z999AA10123456784</code> 添加到 Shopify 中的订单 4821——系统已经自动通知 Stockton Healthworks。</p>
 <h2><a href="https://grok.com/news/grok-bot-small-business-connectors#grow-your-business-with-google-search-console-google-analytics-google-ads-and-tiktok-business">借助 Google Search Console、Google Analytics、Google Ads 和 TikTok Business 推动业务增长</a></h2>
 <p>搜索和广告需要定期管理，才能成为稳定的新客户来源。连接 Google Search Console、Google Analytics、Google Ads 和 TikTok Business 后，Bot 可以帮助你了解哪些做法有效，并依据这些信息规划内容和营销活动。</p>
-<p>Bot 能够审查搜索表现、研究竞争网站，并创作内容以弥补不足。它们可以按既定计划持续工作，根据结果确定下一步行动，并在变更正式上线之前征求你的批准。</p>
+<p>Bot 能够审查搜索表现、研究竞争网站，并创作内容以弥补不足。它们可以按计划工作并根据结果建议下一步；正式上线前应征求你的批准。</p>
 <p>在 IodinePure 和 Nutarniq，Tom 将 Bot 当作自己的 SEO 团队。短短几周内，Bot 重新处理了一个网站的全部 99 篇文章，以及另一个网站的 163 篇文章，重写 meta 标签、重新命名图片，并提高移动端网站速度。“仅仅是我通过 SEO 获得的销售收入，就足以覆盖它自身的成本。”</p>
 <p>有了 Grok Bot，这些工作每天都在进行，而不只是等你抽出时间才做。</p>
 <h2><a href="https://grok.com/news/grok-bot-small-business-connectors#train-your-bots-like-new-hires">像培养新员工一样训练你的 Bot</a></h2>
@@ -372,26 +373,6 @@ let job = queue.pop().unwrap();</code></pre>
 <p>Cursor 成为 Grok Build 桌面应用，性能有所提升，并新增帮助团队协作的功能。Grok Build TUI 成为与之配套的终端产品，现已内置 Cursor 的智能体运行框架与第三方模型。核心应用体验保持不变：IDE、你的智能体会话和第三方模型依然像此前一样运行。</p>
 <p>8 月，SpaceX 完成对 Cursor 的收购，将 SpaceXSI 与 Cursor 团队纳入同一组织。我们已整合产品与机器学习团队，作为一个团队，在 Grok 旗下统一品牌：</p>
 <ul><li><strong>Grok：</strong> 通用聊天助手</li><li><strong>Grok Build：</strong> 面向开发者及企业团队打造的编程应用</li><li><strong>Grok Bot：</strong> 面向通用知识工作的 AI 队友</li><li><strong>Grok API：</strong> 涵盖语音、图像等功能的产品</li><li><strong>Grok Origin：</strong> 以智能体为中心的代码仓库</li></ul>
-<ul><li>Grok：通用聊天助手</li><li>Grok Build：面向开发者及企业团队打造的编程应用</li><li>Grok Bot：面向通用知识工作的 AI 队友</li><li>Grok API：涵盖语音、图像等功能的产品</li><li>Grok Origin：以智能体为中心的代码仓库</li></ul>
-<p>仓库</p>
-<p>billing</p>
-<p>统一发票总金额</p>
-<p>统一税费辅助函数</p>
-<p>移除旧版舍入逻辑</p>
-<p>web</p>
-<p>用量仪表板</p>
-<p>统一发票总金额 · 统一发票总金额</p>
-<p>将三个发票总金额计算合并到一个辅助函数中。</p>
-<p>已运行 pnpm test · 48 项通过</p>
-<p>2 个文件已更改 · 审查</p>
-<p>totals.ts +24−61</p>
-<p>invoice.ts +3−18</p>
-<p>统一发票总金额 · 统一发票总金额</p>
-<p>将三个发票总金额计算合并到一个辅助函数中。</p>
-<p>已运行 pnpm test · 48 项通过</p>
-<p>2 个文件已更改 · 审查</p>
-<p>totals.ts +24−61</p>
-<p>invoice.ts +3−18</p>
 <h2><a href="https://grok.com/news/cursor-is-now-grok-build#the-new-grok-build">全新的 Grok Build</a></h2>
 <p>在这次发布中，我们彻底重写了 Agents Window（智能体窗口），它是 Grok Build 中使用智能体编程的主要界面。新的 Agents Window 加载更快、内存占用更少，响应速度达到原来的 3 倍。</p>
 <p>过去，切换较长的智能体聊天可能需要几秒，现在几乎是瞬间完成的。</p>
@@ -400,22 +381,16 @@ let job = queue.pop().unwrap();</code></pre>
 <p>我们用 Grok Build Projects 完成了这次重写工作本身。一个由工程师、产品经理和设计师组成的小团队在同一个团队项目中工作，共享上下文，并在团队成员之间进行多智能体协调。原计划数月完成的重写工作，最终只用了数周。</p>
 <p>最近几周，我们还为 Grok Build 新增了许多功能，包括：</p>
 <ul><li><strong>重新打造支持多人协作的 Projects。</strong> 多个团队成员现在可以在共享空间中与智能体一起工作，共享上下文，交付复杂功能或完成迁移。</li><li><strong>Apps。</strong> 将构建的内容部署为托管应用，并通过 URL 共享。</li><li><strong>Agents SDK。</strong> 利用驱动 Grok Build 的同一运行框架，构建自己的智能体和应用。</li><li><strong>本地与云端计算机操作。</strong> Grok Build 智能体能够在你的计算机或云端虚拟机上操控桌面应用并检查 UI 工作。</li><li><strong>通过 SSH 运行的智能体</strong>现在即使在你合上笔记本电脑后，也能继续工作。</li></ul>
-<ul><li>Projects · 重新打造，支持多人协作：团队与智能体在同一个共享空间中工作。账单重构<img src="https://grok.com/grok-marketing-site/_next/static/media/ana-reyes.1fn4303c2iqjd.jpg?dpl=5d51ee8f5425abc87437fa4fa6dd97a2d5264687" alt=""><img src="https://grok.com/grok-marketing-site/_next/static/media/marcus-lee.3n0y425p059ju.jpg?dpl=5d51ee8f5425abc87437fa4fa6dd97a2d5264687" alt=""><img src="https://grok.com/grok-marketing-site/_next/static/media/priya-natarajan.4341j5vdc8tkl.jpg?dpl=5d51ee8f5425abc87437fa4fa6dd97a2d5264687" alt=""><img src="https://grok.com/grok-marketing-site/_next/static/media/sara-whitfield.12x53ym0big4g.jpg?dpl=5d51ee8f5425abc87437fa4fa6dd97a2d5264687" alt="">项目已创建。这个仓库中有很多重复逻辑，我们能统一吗？已工作 2 秒。</li><li>Apps · 将构建的内容部署为托管应用，并通过 URL 共享。应用 · 暂不 · 发布 · DT-96KSH</li><li>Agents SDK · 利用驱动 Grok Build 的同一运行框架构建自己的智能体。分类处理智能体 · 运行中 · 为新问题添加标签并分流 · 运行中 · 代码审查智能体 · 运行中 · 审查每个 pull request · 运行中</li><li>计算机操作 · 智能体可在本地或云端操作桌面应用并检查 UI 工作。启用计算机操作 · 访问应用界面 · 允许 · 使用屏幕截图作为上下文 · 允许</li></ul>
 <p>Grok Build 新版 Agents Window 今日开始公开测试，并将在未来几周逐步向更多用户推出。</p>
 <h2><a href="https://grok.com/news/cursor-is-now-grok-build#grok-build-tui">Grok Build TUI</a></h2>
-<p>launch — grok</p>
-<p>Grok Build</p>
-<p>~/launch · main</p>
-<p>❯  规划、搜索、构建任何内容</p>
-<p>/ 命令 · @ 文件 · ! shell</p>
 <p>对于许多使用智能体进行开发的开发者而言，终端是他们更喜欢的工作场所。新的 Grok Build TUI 保留开发者喜爱的原始 Grok Build TUI 界面，并在底层运行新版、经过改进的 Cursor 智能体运行框架。原 Cursor CLI 用户可使用一系列新功能，包括智能体之间的协调、工作流和记忆。</p>
 <h3><a href="https://grok.com/news/cursor-is-now-grok-build#whats-new-in-this-release">本次发布的新功能</a></h3>
-<ul><li><strong>支持第三方模型。</strong> 直接在终端使用 Anthropic、Google 的最新模型以及开放模型。</li><li><strong>代码模式和工作流。</strong> 自动拆解大型任务，通过数百个智能体并行执行，验证工作成果，并将结果汇总到一份报告中。</li><li><strong>动态记忆。</strong> 智能体从你的会话中学习并延续所获取的知识，让每次会话从上次结束的位置继续。</li><li><strong>智能体间消息传递。</strong> 会话中的子智能体可以直接沟通，协调工作并相互消除障碍，你也可以随时介入，指导任意层级的任一智能体。</li><li><strong>远程控制。</strong> 在笔记本电脑上启动会话，然后从 Grok Build 移动应用继续指导会话。命令、文件编辑和测试仍在你的计算机上运行。</li></ul>
+<ul><li><strong>支持第三方模型。</strong> 直接在终端使用 Anthropic、Google 的最新模型以及开放模型。</li><li><strong>代码模式和工作流。</strong> 自动拆解大型任务，支持将任务分给多个并行智能体并验证工作成果，并将结果汇总到一份报告中。</li><li><strong>动态记忆。</strong> 智能体从你的会话中学习并延续所获取的知识，让每次会话从上次结束的位置继续。</li><li><strong>智能体间消息传递。</strong> 会话中的子智能体可以直接沟通，协调工作并相互消除障碍，你也可以随时介入，指导任意层级的任一智能体。</li><li><strong>远程控制。</strong> 在笔记本电脑上启动会话，然后从 Grok Build 移动应用继续指导会话。命令、文件编辑和测试仍在你的计算机上运行。</li></ul>
 <p>Grok Build TUI 与其他编程 CLI 互操作。运行 <code>/import-claude</code>，即可一步导入 Claude Code 的设置，包括权限、环境变量、MCP 服务器和钩子（hooks）。运行 <code>/resume-claude</code> 或 <code>/resume-codex</code>，即可在 Grok Build 中接续此前的 Claude Code 或 Codex 会话。</p>
 <h2><a href="https://grok.com/news/cursor-is-now-grok-build#starting-december-7-use-build-in-place-of-cursor">从 12 月 7 日起，使用 @Build 取代 @Cursor</a></h2>
 <p>如果你目前在 Slack、GitHub、Linear、Jira 或其他应用中通过 <code>@Cursor</code> 进行标记，请从 12 月 7 日起改用 <code>@Build</code>。调用 <code>agent</code> 的命令行及 API 自动化仍将按原样运行。</p>
 <h2><a href="https://grok.com/news/cursor-is-now-grok-build#looking-ahead">展望未来</a></h2>
-<p>新版 Grok Build 是我们迄今打造的最完整、最强大的编程工具套件，将最佳智能体、桌面应用、终端界面和模型汇集在同一个地方。展望 2027 年，我们计划新增 10 GW 在线计算容量并发射首颗 Starmind 卫星，让太空计算成为现实。这意味着，每一位使用 Grok Build 进行开发的人都将获得更加智能的模型和更加强大的智能体。</p>
+<p>新版 Grok Build 是我们迄今打造的最完整、最强大的编程工具套件，将最佳智能体、桌面应用、终端界面和模型汇集在同一个地方。展望 2027 年，我们计划新增 10 GW 在线计算容量并发射首颗 Starmind 卫星，让太空计算成为现实。厂商预计这些计划将支持能力更强的模型与智能体；这是未来规划，不是已实现的能力。</p>
 <p>在桌面或终端中体验新版 Grok Build。欢迎参加 12 月 3 日的<a href="https://luma.com/n347hljj">研讨会</a>，了解更多信息。我们期待你的反馈。</p>
 <p>体验新版 Grok Build</p>
 <p><a href="https://grok.com/product/download#build">获取 Grok Build</a><a href="https://grok.com/product/build/changelog">阅读更新日志</a></p>]]></content:encoded>

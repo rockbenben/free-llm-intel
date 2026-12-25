@@ -5,40 +5,28 @@ original_title: PerfectTed is making AI everyone’s advantage
 url: https://openai.com/business/customer-stories/perfectted
 date: 2026-12-17
 lang: zh
-captured: 2026-12-18
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 68d0b528b91c
+body_sha: d240492d0230
 ---
-
-2026 年 12 月 17 日
 
 # PerfectTed 正让 AI 成为每个人的优势
 
 从最初的手绘草图到全国范围的广告活动，PerfectTed 正在借助 OpenAI，帮助一支不断壮大的团队把更多自己的想法变成现实。
 
-[联系销售](https://openai.com/contact-sales/)
-
 产品：ChatGPT、Codex、API
 
-公司规模：SMB
+公司规模：中小企业
 
 地区：欧洲与英国
 
 行业：食品与饮料
 
-~600 小时
-
-通过自动化归还给活动团队的工作时间
-
-数月 → 数周
-
-策划并执行一场营销活动所需的时间
-
-84,000+
-
-2026 年的 ChatGPT 交互次数
+- **约 600 小时：**自动化为活动团队节省的工时。
+- **数月 → 数周：**策划并执行营销活动所需的时间。
+- **84,000 次以上：**截至本文发布时，2026 年的 ChatGPT 交互次数。
 
 ## 为宏大的创意腾出空间
 
@@ -117,32 +105,6 @@ PerfectTed 的活动团队最初用 ChatGPT 帮助处理样品申请，但仍要
 
 —Marisa Poster，PerfectTed 联合创始人
 
-## 加入工作新时代
+## 原始视频
 
-全球已有超过 100 万家企业借助 OpenAI 取得实实在在的成果。
-
-[联系销售](https://openai.com/contact-sales/)
-
-## 获取 OpenAI for Business 最新动态
-
-产品更新、实用指南、即将举办的活动等。
-
-## 延伸阅读
-
-![oai neurogum](https://images.ctfassets.net/kftzwdyauwt9/2eN8BnG7eYMOxenscO3YWf/281c7e0f69c5b5995f268de5fc467006/oai_neurogum.png?w=3840&q=90&fm=webp)
-
-Neuro 借助 ChatGPT Business 在全国零售渠道取得佳绩
-
-2025 年 11 月 12 日
-
-![oai Choco 1x1](https://images.ctfassets.net/kftzwdyauwt9/2A9IYNIXnFR7s8lAQ9BKby/c98bd4af069478f3317f7d2d6aa98cc2/oai_Choco_1x1.png?w=3840&q=90&fm=webp)
-
-Choco 用 AI agent 实现食品配送自动化
-
-2026 年 4 月 27 日
-
-![ATV Big Air Tour 卡片与主图](https://images.ctfassets.net/kftzwdyauwt9/4iU7b7GIMgwR1T5k2Q7Wy5/ba1e283600652676745fc9fb33832f32/A-square.png?w=3840&q=90&fm=webp)
-
-ATV Big Air Tour 用 ChatGPT 把 3 天的工作缩短为 3 小时
-
-2026 年 9 月 2 日
+[PerfectTed 客户故事影片](https://player.vimeo.com/video/1255930194?h=54e4936ad4)

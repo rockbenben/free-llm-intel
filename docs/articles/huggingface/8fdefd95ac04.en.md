@@ -5,42 +5,11 @@ original_title: The Open Arabic LLM Leaderboard 2
 url: https://huggingface.co/blog/leaderboard-arabic-v2
 date: 2025-02-10
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 1a60f3ec18be
+body_sha: 8b63b351756b
 ---
-
-# The Open Arabic LLM Leaderboard 2
-
-					February 10, 2025
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 ## Current status of Arabic LLMs leaderboards
 
@@ -48,8 +17,8 @@ The growing availability of LLMs supporting Arabic, both as monolingual and mult
 
 While these approaches helped spark initial interest in Arabic benchmarking, they also introduced several challenges:
 
-- **Resource Limitations**: Many community members lack access to the substantial computational resources needed to evaluate all available open-source models in order to establish which model would be best for their downstream project or application, being forced to rely only on the results shared by model makers in their documentation, which many times does not allow for a direct comparison. This high cost in both time and compute power can become a major barrier to participation in further developing Arabic LLMs, making a leaderboard a valuable shared resource.
-- **Integrity of Reported Results**: Because some platforms required users to evaluate their models independently and then simply submit a file of scores, there was no robust mechanism to ensure those results were accurate or even produced through a genuine evaluation. This lack of centralized verification could potentially undermine the credibility and fairness of the leaderboard.
+1. **Resource Limitations**: Many community members lack access to the substantial computational resources needed to evaluate all available open-source models in order to establish which model would be best for their downstream project or application, being forced to rely only on the results shared by model makers in their documentation, which many times does not allow for a direct comparison. This high cost in both time and compute power can become a major barrier to participation in further developing Arabic LLMs, making a leaderboard a valuable shared resource.
+2. **Integrity of Reported Results**: Because some platforms required users to evaluate their models independently and then simply submit a file of scores, there was no robust mechanism to ensure those results were accurate or even produced through a genuine evaluation. This lack of centralized verification could potentially undermine the credibility and fairness of the leaderboard.
 
 These limitations underscore the need for a more unified, accessible, and transparent benchmarking platform—one that not only enables but encourages genuine and reproducible experimentation for the entire Arabic NLP community. To address these issues, in May 2024, 2A2I, TII, and HuggingFace launched the first version of the [Open Arabic LLM Leaderboard - OALL](https://huggingface.co/blog/leaderboard-arabic) [1], featuring 14 benchmarks across a wide range of tasks including reading comprehension, sentiment analysis, and question answering among others.
 
@@ -67,85 +36,13 @@ As depicted in Figure 1, among the ~700 models submitted to the initial version 
 
 ![](https://raw.githubusercontent.com/alielfilali01/OALL-assets/refs/heads/main/v2-blog-plots/piechart_requests.png)
 
-Figure 1: Distribution of model types and size.
-
-We omit the count for unknown model type ('?') as this represented only 0.12% of total requests.
+**Figure 1: Distribution of model types and size.** We omit the count for unknown model type ('?') as this represented only 0.12% of total requests.
 
 Compared to leaderboards for other languages and as shown in Figure 2, the Open Arabic LLM leaderboard stands out as one of the most active, following closely behind the [Korean](https://huggingface.co/spaces/upstage/open-ko-llm-Leaderboard), [Polish](https://huggingface.co/spaces/speakleash/open_pl_llm_Leaderboard), and [Portuguese](https://huggingface.co/spaces/eduagarcia/open_pt_llm_Leaderboard) leaderboards, all within less than a year of its launch. Considering that Arabic is one of the most spoken languages globally, yet has relatively limited content available on the internet, these figures carry even greater significance compared to other languages.
 
 ![](https://raw.githubusercontent.com/alielfilali01/OALL-assets/refs/heads/main/v2-blog-plots/leaderboard_comparison_sort_uptime.png)
 
-Figure 2: Number of evaluated models versus uptime in months for different MCQ leaderboards hosted on huggingface.
-
-Data collected prior to January 13, 2025. Languages covered:
-
-Arabic
-
-,
-
-Chinese-China
-
-,
-
-Chinese-Taiwan
-
-,
-
-Czech
-
-,
-
-Dutch
-
-,
-
-French
-
-,
-
-Hebrew
-
-,
-
-Icelandic
-
-,
-
-Italian
-
-,
-
-Japanese
-
-,
-
-Korean (v2)
-
-,
-
-Malay
-
-,
-
-Persian
-
-,
-
-Polish
-
-,
-
-Portuguese
-
-,
-
-Spanish
-
-,
-
-Turkish
-
-.
+**Figure 2: Number of evaluated models versus uptime in months for different MCQ leaderboards hosted on huggingface.** Data collected prior to January 13, 2025. Languages covered: [Arabic](https://huggingface.co/spaces/OALL/Open-Arabic-LLM-Leaderboard), [Chinese-China](https://huggingface.co/spaces/BAAI/open_cn_llm_Leaderboard), [Chinese-Taiwan](https://huggingface.co/spaces/yentinglin/open-tw-llm-Leaderboard), [Czech](https://huggingface.co/spaces/CZLC/BenCzechMark), [Dutch](https://huggingface.co/spaces/BramVanroy/open_dutch_llm_Leaderboard), [French](https://huggingface.co/spaces/le-leadboard/OpenLLMFrenchLeaderboard), [Hebrew](https://huggingface.co/spaces/hebrew-llm-Leaderboard/Leaderboard), [Icelandic](https://huggingface.co/spaces/mideind/icelandic-llm-Leaderboard), [Italian](https://huggingface.co/spaces/mii-llm/open_ita_llm_Leaderboard), [Japanese](https://huggingface.co/spaces/llm-jp/open-japanese-llm-Leaderboard), [Korean (v2)](https://huggingface.co/spaces/upstage/open-ko-llm-Leaderboard), [Malay](https://huggingface.co/spaces/mesolitica/malay-llm-Leaderboard), [Persian](https://huggingface.co/spaces/PartAI/open-persian-llm-Leaderboard), [Polish](https://huggingface.co/spaces/speakleash/open_pl_llm_Leaderboard), [Portuguese](https://huggingface.co/spaces/eduagarcia/open_pt_llm_Leaderboard), [Spanish](https://huggingface.co/spaces/la-Leaderboard/la-Leaderboard), [Turkish](https://huggingface.co/spaces/malhajar/OpenLLMTurkishLeaderboard).
 
 ## Why do we need a new leaderboard?
 
@@ -167,7 +64,7 @@ In reforming the leaderboard, we follow two guiding principles: remove saturated
 
 From the first version of the Open Arabic LLM Leaderboard (OALL), we keep the following benchmark datasets:
 
-- [AlGhafa benchmark](https://gitlab.com/tiiuae/alghafa) [3]: from the original benchmark released by TII, we keep only the native Arabic datasets, namely the human-curated versions of Facts-Balanced, SOCAL, XGLUE, Sentiment, Sentiment-Rating, Sentiment-Rating-No-Neutral, the two Arabic tasks from [Meta's Belebele](https://huggingface.co/datasets/facebook/belebele) [4] (Arabic-MSA and Arabic-Dialects), and finally the [Arabic EXAMS benchmarks]() [5].
+- [AlGhafa benchmark](https://gitlab.com/tiiuae/alghafa) [3]: from the original benchmark released by TII, we keep only the native Arabic datasets, namely the human-curated versions of Facts-Balanced, SOCAL, XGLUE, Sentiment, Sentiment-Rating, Sentiment-Rating-No-Neutral, the two Arabic tasks from [Meta's Belebele](https://huggingface.co/datasets/facebook/belebele) [4] (Arabic-MSA and Arabic-Dialects), and finally the Arabic EXAMS benchmarks [5].
 
 We enrich the leaderboard by adding the following datasets, released in the past year:
 
@@ -200,25 +97,25 @@ Figure 3 displays the performance scores across six benchmarks for Versions 1 an
 
 ![](https://raw.githubusercontent.com/alielfilali01/OALL-assets/refs/heads/main/v2-blog-plots/task_comparison_pretrained_only.png)
 
-Figure 3: Comparing the behavior of removed/kept/added tasks between the two version of the Open Arabic LLM Leaderboard.
+**Figure 3: Comparing the behavior of removed/kept/added tasks between the two version of the Open Arabic LLM Leaderboard.**
 
 To examine the correlation between OALL and other Arabic LLM leaderboards, we compared the relative rankings of five open Arabic LLMs: [google/gemma-2-27b-it](https://huggingface.co/google/gemma-2-27b-it), [CohereForAI/aya-23-35B](https://huggingface.co/CohereForAI/aya-23-35B), [CohereForAI/aya-expanse-32b](https://huggingface.co/CohereForAI/aya-expanse-32b), [inceptionai/jais-adapted-70b-chat](https://huggingface.co/inceptionai/jais-adapted-70b-chat), and [meta-llama/Llama-3.3-70B-Instruct](https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct), across three leaderboards: OALL v2, SEAL Arabic, and AraGen. As illustrated in Figure 4, a correlation between the leaderboards is notable, with the Llama3.3-70-instruct model ranking first on both OALL v2 and AraGen, and third on SEAL. *As a clarification, AraGen currently only features the scores for [inceptionai/jais-adapted-70b-chat](https://huggingface.co/inceptionai/jais-adapted-70b-chat), and the Arabic SEAL leaderboard only includes Jais Adapted 70B, so presumably the pretrained model. As we could not fully solve this discrepancy, we decided to evaluate [inceptionai/jais-adapted-70b-chat](https://huggingface.co/inceptionai/jais-adapted-70b-chat) on OALL v2 for this comparison.
 
 ![](https://raw.githubusercontent.com/alielfilali01/OALL-assets/refs/heads/main/v2-blog-plots/different_leaderboards_comparison_public_models_by_rank.png)
 
-Figure 4: Comparing the relative ranking of five open models on the second edition of the Open Arabic LLM Leaderboard with the AraGen and SEAL-Arabic leaderboards. Data retrieved on 29 January 2025.
+**Figure 4: Comparing the relative ranking of five open models on the second edition of the Open Arabic LLM Leaderboard with the AraGen and SEAL-Arabic leaderboards. Data retrieved on 29 January 2025.**
 
 To further explore the differences between the two versions of OALL, we present in Figure 5 the top models across two categories: pretrained and chat. For models submitted to OALL v1, Qwen2.5 establishes itself as a strong baseline for Arabic in all categories, particularly for pretrained models. In OALL v2, Qwen models also dominate the pretrained models category, however the Qwen/Qwen2-72B model surpasses Qwen/Qwen2.5-72B as the best pretrained/continually pretrained model, and Llama3.3-70B-instruct emerges as the leader in all categories, surpassing calme-2.1-qwen2.5-72b in performance. Overall, some model rankings have shifted in v2, while others have remained consistent. We attribute these changes to two key factors: first, the robustness of models with respect to Arabic-native benchmarks, safety, and trustworthiness; and second, the evaluation of over 700 models in OALL v1 compared to 80 models in v2, including a few recent models that might not be present in v1. We anticipate that the community will contribute to expanding the leaderboard following its release.
 
 ![](https://raw.githubusercontent.com/alielfilali01/OALL-assets/refs/heads/main/v2-blog-plots/best_pretrained_by_range.png) ![](https://raw.githubusercontent.com/alielfilali01/OALL-assets/refs/heads/main/v2-blog-plots/best_chat_by_range.png)
 
-Figure 5: Comparison between best pretrained/continuously pretrained model for each model size range.
+**Figure 5: Comparison between best pretrained/continuously pretrained model for each model size range.**
 
 Finally, we analyzed the average scores on OALL v1 and v2 for two model families: AceGPT and Jais. As depicted in Figure 6, the trend is consistent across both versions: larger models tend to achieve higher average scores, with the exception of inceptionai/jais-family-30b-8k, that surpasses the larger inceptionai/jais-adapted-70b model on OALL v2. Overall, the average scores in v2 are higher than in v1, except for the 7B models in both families. We hypothesize that this discrepancy is due to the lower performance of smaller models on ALRAGE, as it is a generative task, which typically favors larger models.
 
 ![](https://raw.githubusercontent.com/alielfilali01/OALL-assets/refs/heads/main/v2-blog-plots/reference_models_pretrained_by_range.png)
 
-Figure 6: Comparison for the AceGPT and Jais families of models.
+**Figure 6: Comparison for the AceGPT and Jais families of models.**
 
 ## Conclusion and future work
 
@@ -253,22 +150,3 @@ The authors would like to thank Mohamed bin Zayed University of Artificial Intel
 - [7] [Jais and jais-chat: Arabic-centric foundation and instruction-tuned open generative large language models](https://arxiv.org/abs/2308.16149) (Sengupta et al., 2023)
 - [8] [AraTrust: An Evaluation of Trustworthiness for LLMs in Arabic](https://arxiv.org/abs/2403.09017) (Alghamdi et al., 2024)
 - [9] [LightEval: A lightweight framework for LLM evaluation](https://github.com/huggingface/lighteval) (Fourrier et al., 2023)
-
-### Community
-
-amohammed3339
-
-Mar 24, 2025
-
-Thanks for a detailed article. Why is there is no mention of allam from SDAIA?
-
-- [![](https://cdn-avatars.huggingface.co/v1/production/uploads/626237d9bbcbd1c34f1bb231/EJrOjvAL-68qMCYdnvOrq.png)](https://huggingface.co/alielfilali01)
-
-
-alielfilali01
-
-Article author
-
-Jun 24, 2025
-
-At the time of the release ( February 10, 2025) there was no ALLaM from SDAIA available on the Hub to be evaluated !

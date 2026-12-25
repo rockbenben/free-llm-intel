@@ -5,20 +5,15 @@ original_title: PerfectTed is making AI everyone’s advantage
 url: https://openai.com/business/customer-stories/perfectted
 date: 2026-12-17
 lang: en
-captured: 2026-12-18
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: a29e0458b8c0
+body_sha: 95c924545da4
 ---
-
-
-December 17, 2026
 
 # PerfectTed is making AI everyone’s advantage
 
 From first sketches to nationwide campaigns, PerfectTed is using OpenAI to help a growing team make more of its own ideas.
-
-[Contact sales](https://openai.com/contact-sales/)
 
 Products: ChatGPT, Codex, API
 
@@ -28,17 +23,9 @@ Region: Europe & UK
 
 Industry: Food & Beverage
 
-~600hrs
-
-returned to events team work through automation
-
-months → weeks
-
-time a marketing campaign can be planned and executed
-
-84,000+
-
-ChatGPT interactions in 2026
+- **About 600 hours** returned to the events team through automation.
+- **Months → weeks:** time to plan and execute a marketing campaign.
+- **84,000+** ChatGPT interactions in 2026 at publication.
 
 ## Making room for big ideas
 
@@ -117,32 +104,6 @@ The next test comes in January 2027, with PerfectTed’s US supermarket and caf�
 
 —Marisa Poster, Co-founder, PerfectTed
 
-## Join the new era of work
+## Original videos
 
-More than 1 million businesses around the world are achieving meaningful results with OpenAI.
-
-[Contact sales](https://openai.com/contact-sales/)
-
-## Get OpenAI for Business updates
-
-Product updates, practical guides, upcoming events, and more.
-
-## Keep reading
-
-![oai neurogum](https://images.ctfassets.net/kftzwdyauwt9/2eN8BnG7eYMOxenscO3YWf/281c7e0f69c5b5995f268de5fc467006/oai_neurogum.png?w=3840&q=90&fm=webp)
-
-Neuro drives national retail wins with ChatGPT Business
-
-Nov 12, 2025
-
-![oai Choco 1x1](https://images.ctfassets.net/kftzwdyauwt9/2A9IYNIXnFR7s8lAQ9BKby/c98bd4af069478f3317f7d2d6aa98cc2/oai_Choco_1x1.png?w=3840&q=90&fm=webp)
-
-Choco automates food distribution with AI agents
-
-Apr 27, 2026
-
-![ATV Big Air Tour card and hero image](https://images.ctfassets.net/kftzwdyauwt9/4iU7b7GIMgwR1T5k2Q7Wy5/ba1e283600652676745fc9fb33832f32/A-square.png?w=3840&q=90&fm=webp)
-
-ATV Big Air Tour turned 3 days of work into 3 hours with ChatGPT
-
-Sep 2, 2026
+[PerfectTed customer story film](https://player.vimeo.com/video/1255930194?h=54e4936ad4)

@@ -5,22 +5,15 @@ original_title: Vixen and Keyhole Panda: China-linked cyber operations
 url: https://openai.com/index/disrupting-malicious-uses-of-ai-vixen-keyhole-panda
 date: 2025-06-01
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 3b1b14072ea4
+body_sha: 08387111bb15
 ---
-
-June 1, 2025
-
-Safety
-
-# Vixen and Keyhole Panda: China-linked cyber operations
 
 OpenAI banned accounts associated with threat actors publicly attributed to the PRC, using AI to support vulnerability research, scripting, translation, and operational troubleshooting.
 
-
-*This case study was originally published in OpenAI’s *[*June 2025*](https://cdn.openai.com/threat-intelligence-reports/5f73af09-a3a3-4a55-992e-069237681620/disrupting-malicious-uses-of-ai-june-2025.pdf)* report.*
+*This case study was originally published in OpenAI’s [June 2025](https://cdn.openai.com/threat-intelligence-reports/5f73af09-a3a3-4a55-992e-069237681620/disrupting-malicious-uses-of-ai-june-2025.pdf) report.*
 
 ## Actor
 

@@ -5,20 +5,16 @@ original_title: Text-to-SQL Agent: How It Works and What Makes It Accurate
 url: https://openrouter.ai/blog/tutorials/text-to-sql-agent
 date: 2026-12-03
 lang: zh
-captured: 2026-12-06
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 47b600909524
+body_sha: 5860ad04ff59
 ---
 
-# Text-to-SQL Agent：工作原理与准确性的关键
+![Text-to-SQL Agent：工作原理与准确性的关键](https://openrouter.ai/blog/images/text-to-sql-agent.png)
 
-OpenRouter ·12/3/2026
-
-![Text-to-SQL Agent：工作原理与准确性的关键](https://openrouter.ai/blog/images/text-to-sql-agent.png)![Text-to-SQL Agent：工作原理与准确性的关键](https://openrouter.ai/blog/images/text-to-sql-agent-dark.png)
-
-把 LLM 连接到 SQL 数据库，让用户能用普通英语提问时，写出合法 SQL 反而是容易的部分。错误答案往往源于数据本身，例如某列存的是美分而非美元，或国家列混用了名称与 ISO 代码。2026 年 10 月 22 日，我们通过 OpenRouter，在六款当前模型上运行了 text-to-SQL agent，使用合成的商店数据库及 22 道答案已知的问题。在完成的运行中，仅提供 schema 时答对率为 95%（256 次中答对 244 次）；附加五行数据说明后，答对率达到 99%（248 次中答对 246 次；若把提供商错误算入全部 264 次尝试，则为 93.2%）。
+把 LLM 连接到 SQL 数据库，让用户能用普通英语提问时，写出合法 SQL 反而是容易的部分。错误答案往往源于数据本身，例如某列存的是美分而非美元，或国家列混用了名称与 ISO 代码。2026 年 10 月 22 日，我们通过 OpenRouter，在六款当时可用的模型上运行了 text-to-SQL agent，使用合成的商店数据库及 22 道答案已知的问题。在完成的运行中，仅提供 schema 时答对率为 95%（256 次中答对 244 次）；附加五行数据说明后，答对率达到 99%（248 次中答对 246 次；若把提供商错误算入全部 264 次尝试，则为 93.2%）。
 
 你可以通过 [OpenRouter 的 tool calling API](https://openrouter.ai/docs/guides/features/tool-calling)，搭建同样的只读 `run_sql` 工具循环。
 
@@ -68,7 +64,7 @@ Text-to-SQL agent 以循环方式运行：模型编写 SQL，你的代码以只�
 
 SQL 错误很少见。六款模型中有五款从未提交执行失败的查询；google/gemini-3.8-flash 平均每道题失败查询不足 0.1 次，且能在下一步恢复。Gemini 的请求失败使两种设置的完成总数不同，因此我们另行仅比较其他五款模型：220 次运行中的答对次数从 209 次升至 218 次。
 
-最严重的失败，是查询执行不报错，却返回了看似可信的错误数字。仅提供 schema 时，德国客户问题的 11 次已完成运行中只有 4 次答对，分别是 deepseek/deepseek-v4.1-flash 和 anthropic/claude-haiku-5.5 各两次。openai/gpt-6-luna、minimax/minimax-m3.1-flash 和 google/gemini-3.8-flash 回答 15，因为它们只统计存为 Germany 的行。anthropic/claude-sonnet-5.5 回答 46，因为它统计了 DE 和 Germany，却漏掉存为小写 de 的 14 行。计数为 15 或 46 都不会报错，因此应用程序收不到答案出错的信号。加上一条解释 customers.country 的说明后，每次已完成运行都回答 60。
+实验中最严重的失败是查询执行不报错，却返回了看似可信的错误数字。仅提供 schema 时，德国客户问题的 11 次已完成运行中只有 4 次答对，分别是 deepseek/deepseek-v4.1-flash 和 anthropic/claude-haiku-5.5 各两次。openai/gpt-6-luna、minimax/minimax-m3.1-flash 和 google/gemini-3.8-flash 回答 15，因为它们只统计存为 Germany 的行。anthropic/claude-sonnet-5.5 回答 46，因为它统计了 DE 和 Germany，却漏掉存为小写 de 的 14 行。计数为 15 或 46 都不会报错，因此应用程序收不到答案出错的信号。加上一条解释 customers.country 的说明后，每次已完成运行都回答 60。
 
 ## 应该选择哪款模型？
 
@@ -94,8 +90,13 @@ SQL 错误很少见。六款模型中有五款从未提交执行失败的查询�
 
 两种设置都提供 schema、当天日期及回答格式，唯一区别是下面的说明块。正是这些原样说明，将已完成运行的准确率从 95% 提高到了 99%：
 
-| 数据说明：- 所有金额列均为整数美分（unit_price_cents、amount_cents）。除以 100.0 即为美元（在 SQLite 中使用浮点除法，或在查询后换算美分，避免整数截断）。- orders.status 只会是以下值之一：pending、shipped、delivered、cancelled。- 时间戳为 UTC 文本，格式为 ‘YYYY-MM-DD HH:MM:SS’。- customers.country 通常是 ISO 3166 代码，但有些行使用小写代码或国家全名（例如 ‘de’ 或 ‘Germany’），也有 NULL。- 一笔订单的总金额，是其 order_items 中 quantity * unit_price_cents 的总和。 |
-| --- |
+数据说明：
+
+- 所有金额列均为整数美分（unit_price_cents、amount_cents）。除以 100.0 即为美元（在 SQLite 中使用浮点除法，或在查询后换算美分，避免整数截断）。
+- orders.status 只会是以下值之一：pending、shipped、delivered、cancelled。
+- 时间戳为 UTC 文本，格式为 ‘YYYY-MM-DD HH:MM:SS’。
+- customers.country 通常是 ISO 3166 代码，但有些行使用小写代码或国家全名（例如 ‘de’ 或 ‘Germany’），也有 NULL。
+- 一笔订单的总金额，是其 order_items 中 quantity * unit_price_cents 的总和。
 
 ### 为 schema 无法体现的信息写说明
 
@@ -122,7 +123,7 @@ CREATE TABLE 语句能展示列名和类型，但无法展示单位、允许的�
 
 ### Text-to-SQL 准确吗？
 
-我们用 22 道问题测试六款当前模型时，text-to-SQL agent 仅依据数据库 schema，在已完成运行中的答对率为 95%；加入五行说明，解释单位、状态值及不一致的国家代码后，答对率为 99%。模型很少写出无效 SQL，多数错误答案都源于 schema 无法体现的数据特征。
+我们用 22 道问题测试六款当时可用的模型时，text-to-SQL agent 仅依据数据库 schema，在已完成运行中的答对率为 95%；加入五行说明，解释单位、状态值及不一致的国家代码后，答对率为 99%。模型很少写出无效 SQL，多数错误答案都源于 schema 无法体现的数据特征。
 
 ### 什么是 NL2SQL？
 

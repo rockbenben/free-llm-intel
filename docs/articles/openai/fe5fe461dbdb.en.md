@@ -5,20 +5,13 @@ original_title: AI fundamentals
 url: https://openai.com/academy/what-is-ai
 date: 2026-04-10
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 4d60c3cad7de
+body_sha: af523f795c66
 ---
 
-April 10, 2026
-
-OpenAI Academy
-
-# AI fundamentals
-
 Understand the basics of AI, including what it is, how it works, and how it’s used.
-
 
 Welcome! If you’re new to AI, you don’t need a technical background to get started. What helps most is a simple map of the landscape—so you can understand what AI systems can do, how they’re packaged, and how to choose the right tool for your needs.
 
@@ -60,7 +53,7 @@ As models are updated and trained, you might notice shifts in tone or responses.
 
 Different models are tuned for different tradeoffs—like speed, depth, and how carefully they follow multi-step instructions. Some are designed to respond quickly and smoothly for everyday tasks (drafting, summarizing, rewriting, brainstorming). Others are designed to spend more compute *thinking through* a problem before they answer, which can improve reliability on harder, multi-step work.
 
-**Non-reasoning models **(sometimes labeled as “Instant”) are optimized for fast, fluent output. They’re a good default when the task is straightforward and you mainly want momentum: turn notes into a message, polish wording, generate options, or extract key points.
+**Non-reasoning models** (sometimes labeled as “Instant”) are optimized for fast, fluent output. They’re a good default when the task is straightforward and you mainly want momentum: turn notes into a message, polish wording, generate options, or extract key points.
 
 **Reasoning models** (sometimes labeled as “Thinking”) are trained to do better at deliberate, step-by-step problem solving—things like planning, complex analysis, tricky debugging, or decisions with constraints and edge cases. They may take longer, but they’re often better at tracking multiple moving parts and avoiding shallow mistakes.
 
@@ -80,7 +73,3 @@ Here’s the simple hierarchy:
 Once you have this picture in mind, you’ll be set up to learn how to get great results with tools like ChatGPT—starting with how to talk to it to get the results you want.
 
 Learn about [getting started with ChatGPT](https://openai.com/academy/getting-started/) and [prompt engineering](https://openai.com/academy/prompting/).
-
-## Continue learning with OpenAI Academy
-
-Discover additional guides and resources to help you build practical AI skills.

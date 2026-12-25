@@ -5,14 +5,16 @@ original_title: "Cache-aware prefill–decode disaggregation (CPD) for up to 40%
 url: https://www.together.ai/blog/cache-aware-disaggregated-inference
 date: 2026-03-04
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: fd31548ff564
+body_sha: 6872ffcf0f2f
 ---
 
 # 缓存感知的 prefill–decode 分离（CPD）：长上下文 LLM 服务提速最高 40%
+
+作者：Jiejing Zhang, Yubo Wang, Yinghui Liu, Mourya Vangala Srinivasa, Chenxi Li, Jue Wang, Yineng Zhang, Shuaiwen Leon Song, Ce Zhang
 
 ## 摘要
 
@@ -27,6 +29,8 @@ prefix caching 和 prefill–decode 分离（PD）等近期进展已经改善了
 为解决这个缺口，我们构建了缓存感知分离服务架构，用相互独立的计算资源分别处理冷热请求。通过识别一个请求包含多少可复用上下文，系统能做出更聪明的调度决策——减少无谓等待，把工作在计算资源间更有效地路由。系统不再让昂贵的冷 prefill 主导共享容量，而是为热请求铺快车道，同时高效处理新上下文。
 
 结果是，缓存感知分离设计让系统在高负载下更从容地扩展。如图 1 所示，在尾延迟敏感的 SLA 下，它持续比传统基线维持更高的可达吞吐。在我们的评估中，CPD 相比现有分离式设计将可持续 QPS 提升最高 **35–40%**，即便存在大型冷 prompt，也能维持更紧的尾延迟边界。
+
+![延迟服务目标下的最大 QPS](https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/69a985e57d2cf79ec69626c9_699e0b27283a38c060fb90c9_698d67eaf54f2c5593be37bb_Maximum%252520Achievable%252520QPS%252520%281%29.png)
 
 图 1：延迟 SLO 下的最大可达 QPS。
 
@@ -44,6 +48,8 @@ prefill 和 decode 本来已经分离，CPD 增加了一个专用的 **pre-prefi
 
 底层，CPD 依赖一个**三级 KV 缓存体系**，如图 2 所示。最快的一层在 GPU 显存，其次是主机 DRAM，以及经由 RDMA 连接的集群级分布式缓存。当一个冷请求被 pre-prefill 节点处理时，其 KV 状态被写入分布式缓存。后续的相似请求可以高带宽批量抓取这一状态，把原本数秒的计算变成数百毫秒的传输加轻量重算。随着时间推移，高频访问的上下文自然向 GPU 靠近，延迟进一步缩短。
 
+![CPD 系统总览](https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/69a985e57d2cf79ec69626d3_699e0b27283a38c060fb90d2_698c23e0542aa1604c162687_CPD%252520Figure%2525202.png)
+
 图 2：系统总览
 
 路由器把这一切串起来。对每个请求，它估计 prompt 有多大比例可以由缓存服务。低复用请求被导向 pre-prefill 节点，高复用请求直接进入普通 prefill 节点。这种**工作负载分离**防止大型冷 prefill 让共享算力饱和，同时系统仍能摄入新上下文并持续预热缓存。结果是一个在混合、突发长上下文工作负载下依然保持快车道很快的服务栈。
@@ -51,6 +57,8 @@ prefill 和 decode 本来已经分离，CPD 增加了一个专用的 **pre-prefi
 ## 重复请求之间发生了什么
 
 当相同或相似的长上下文多次出现——这在 copilot、agent 和多轮聊天场景中很常见——CPD 的收益就显现出来。每个请求都让工作负载进一步远离重计算受限，转向 prefix 缓存复用。
+
+![三次请求的缓存复用模式](https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/69a985e57d2cf79ec69626cc_699e0b27283a38c060fb90cc_698c23f828c72af818a008e1_CPD%252520Figure%2525203.png)
 
 图 3：三次请求的模式。
 
@@ -95,6 +103,8 @@ prefill 和 decode 本来已经分离，CPD 增加了一个专用的 **pre-prefi
 ### 结果
 
 图 4 整体展示了随系统负载上升，CPD 如何重塑延迟扩展行为和服务容量。
+
+![基线与 CPD 性能对比](https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/69a985e57d2cf79ec69626d6_699e0b27283a38c060fb90d5_698c2261c937fd425dab7c2b_74c9bb3d.png)
 
 图 4：随目标 QPS 增加，2P1D/2P2D 与 CPD 的性能对比。
 

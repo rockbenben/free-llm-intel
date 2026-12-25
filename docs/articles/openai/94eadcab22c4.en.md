@@ -5,20 +5,13 @@ original_title: Sullivan & Cromwell brings legal expertise into agreement review
 url: https://openai.com/index/sullivan-cromwell
 date: 2026-10-15
 lang: en
-captured: 2026-10-16
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 1bd18319773b
+body_sha: 309e42585e12
 ---
 
-
-October 15, 2026
-
-# Sullivan & Cromwell brings legal expertise into agreement review
-
 In collaboration with OpenAI, Sullivan & Cromwell developed Agreement Analyzer, an AI tool for identifying issues in a draft agreement.
-
-[Contact sales](https://openai.com/contact-sales/)
 
 Company size: Enterprise
 
@@ -26,8 +19,7 @@ Region: North America
 
 Industry: Services
 
-Products: ChatGPT
-
+Products: ChatGPT, Codex
 
 For lawyers at Sullivan & Cromwell, reviewing a draft agreement includes weighing its terms against relevant precedents, using approaches based on the Firm’s experience and being mindful of a client’s priorities. The firm’s Agreement Analyzer brings those inputs into a single review workflow, producing analysis and proposed changes that lawyers can inspect and refine.
 
@@ -61,8 +53,6 @@ Sullivan & Cromwell is continuing to explore tools shaped around specific legal 
 
 Savva points to advances in reasoning capabilities with GPT‑6 Astra: “Astra’s really moved things forward in terms of the quality of the reasoning that’s available, and that has been the bottleneck in the past,” he says.
 
-## Join the new era of work
+## Original videos
 
-More than 1 million businesses around the world are achieving meaningful results with OpenAI.
-
-[Contact sales](https://openai.com/contact-sales/)
+[Sullivan & Cromwell customer story video.](https://player.vimeo.com/video/1236381693?h=3683583966)

@@ -5,12 +5,16 @@ original_title: "Together AI and Meta partner to bring PyTorch Reinforcement Lea
 url: https://www.together.ai/blog/together-ai-and-meta-partner-to-bring-pytorch-reinforcement-learning-to-the-ai-native-cloud
 date: 2025-12-03
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: e6e2770302ad
+body_sha: 9bb043fb8f5d
 ---
+
+# Together AI 与 Meta 合作，将 PyTorch 强化学习带上 AI Native Cloud
+
+作者：Together AI Training and Research, The PyTorch team at Meta | 2025 年 12 月 3 日
 
 ## 摘要
 

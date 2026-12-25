@@ -5,15 +5,13 @@ original_title: GPT 5.6 Discounts & Jevons Paradox
 url: https://openrouter.ai/blog/insights/gpt-5-6-discounts-jevons-paradox
 date: 2026-08-25
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 7a12c323df95
+body_sha: 5e4a3447aca6
 ---
 
-# GPT 5.6 Discounts & Jevons Paradox
-
-OpenRouter ·8/25/2026 · Updated 8/27/2026
+![GPT 5.6 Discounts & Jevons Paradox](https://openrouter.ai/blog/images/gpt-5-6-discounts-jevons-paradox-header.png)
 
 OpenAI introduced large discounts on their new Terra and Luna models from July 27th through August 14th. What impact did these discounts have on token volumes, total spend, and the competition?
 
@@ -72,3 +70,5 @@ Methodology
 - Exclusions: banned, deleted, admin, data-deletion-requested, internal and churned accounts are dropped.
 - Aug 20 is the last day in the window and may be partial.
 - Sol is a valid control only through Aug 16. The post-period is 6 days.
+
+> **Archive note:** The discount windows and share numbers describe this platform’s observational data. Discount arithmetic is multiplicative: 50% off × 80% list-price reduction means 90% total discount; 50% × 20% means 60%. The short 6-day post-period is not long-term retention.

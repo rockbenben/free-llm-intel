@@ -5,28 +5,25 @@ original_title: Introducing upgrades to Codex
 url: https://openai.com/index/introducing-upgrades-to-codex
 date: 2025-09-15
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: b546a180703b
+body_sha: c929d01dd99b
 ---
 
-2025年9月15日
+# Introducing upgrades to Codex
 
+Codex just got faster, more reliable, and better at real-time collaboration and tackling tasks independently anywhere you develop—whether via the terminal, IDE, web, or even your phone.
 
+`npm i -g @openai/codex`
 
-# Codex 全面升级
+![Floating code snippets over a soft blue background with blurred flower shapes, featuring a central status box showing a green ‘Open’ label with +27 additions and -15 deletions.](https://images.ctfassets.net/kftzwdyauwt9/128kENspr4S1MJF0W63MFc/23ad72e043f5688bc7e8dc8f93894397/Codex_Hero_Car_Art_16.9.png?w=3840&q=90&fm=webp)
 
-Codex 现在运行更高效、性能更稳定，实时协作与独立任务处理能力显著提升，无论是在终端、IDE、网页，还是在手机上进行开发，均能随时使用。
-
-$ npm i -g @openai/codex
-
-
-***Update on September 23, 2025****: ** GPT‑5‑Codex is now available to developers using Codex via API key (in addition to being available to developers using Codex via their ChatGPT subscription). GPT‑5 Codex is available at the same price as GPT‑5, and is available in the Responses API only. The underlying model snapshot will be regularly updated. Check out the Codex *[*developer documentation*](http://platform.openai.com/docs/models/gpt-5-codex)* and *[*changelog*](https://developers.openai.com/codex/changelog)* for more details.*
+**Update on September 23, 2025:**  GPT‑5‑Codex is now available to developers using Codex via API key (in addition to being available to developers using Codex via their ChatGPT subscription). GPT‑5 Codex is available at the same price as GPT‑5, and is available in the Responses API only. The underlying model snapshot will be regularly updated. Check out the Codex* [*developer documentation*](http://platform.openai.com/docs/models/gpt-5-codex) *and* [*changelog*](https://developers.openai.com/codex/changelog) *for more details.*
 
 Today, we’re releasing GPT‑5‑Codex—a version of GPT‑5 further optimized for agentic coding in Codex. GPT‑5‑Codex was trained with a focus on real-world software engineering work; it’s equally proficient at quick, interactive sessions and at independently powering through long, complex tasks. Its code review capability can catch critical bugs before they ship. GPT‑5‑Codex is available everywhere you use Codex—it’s the default for cloud tasks and code review, and developers can choose to use it for local tasks via Codex CLI and the IDE extension.
 
-Since we first launched [Codex CLI](https://github.com/openai/codex) in April and [Codex⁠](https://openai.com/zh-Hans-CN/index/introducing-codex/) web in May, Codex has steadily evolved into a more effective coding collaborator. Two weeks ago, we unified Codex into a single product experience connected by your ChatGPT account, enabling you to move work seamlessly between your local environment and the cloud without losing context. Codex now works where you develop—in your terminal or IDE, on the web, in GitHub, and even in the ChatGPT iOS app. Codex is included with ChatGPT Plus, Pro, Business, Edu, and Enterprise plans.
+Since we first launched [Codex CLI](https://github.com/openai/codex) in April and [Codex](https://openai.com/index/introducing-codex/) web in May, Codex has steadily evolved into a more effective coding collaborator. Two weeks ago, we unified Codex into a single product experience connected by your ChatGPT account, enabling you to move work seamlessly between your local environment and the cloud without losing context. Codex now works where you develop—in your terminal or IDE, on the web, in GitHub, and even in the ChatGPT iOS app. Codex is included with ChatGPT Plus, Pro, Business, Edu, and Enterprise plans.
 
 With these updates, Codex moves closer to what we’ve been building toward all along—a teammate that understands your context, works alongside you, and reliably takes on work for your team.
 
@@ -34,15 +31,84 @@ With these updates, Codex moves closer to what we’ve been building toward all 
 
 GPT‑5‑Codex is a version of GPT‑5 further optimized for agentic software engineering in Codex. It’s trained on complex, real-world engineering tasks such as building full projects from scratch, adding features and tests, debugging, performing large-scale refactors, and conducting code reviews. It’s more steerable, adheres better to [AGENTS.md](http://agents.md) instructions, and produces higher-quality code—just tell it what you need without writing long instructions on style or code cleanliness.
 
-***SWE-Bench 验证：****在 GPT‑5 发布时及历史评估中，我们报告了 477 个 SWE-bench 验证任务的结果，因为有些任务无法在我们的基础设施中运行。我们已修复这个问题，现在可以报告全部 500 项任务的评估结果。*
+#### SWE-bench Verified (n=500)
 
-***代码重构任务：****我们的代码重构评估包含来自大型、成熟代码库的重构式任务，包括 Python、Go 甚至 OCaml 中的任务。一个示例任务是*[*来自 Gitea 的以下拉取请求*](https://github.com/go-gitea/gitea/commit/fd7d83ace60258acf7139c4c787aa8af75b7ba8c)*，它更改了 232 个文件和 3,541 行代码，以将 ctx 变量贯穿应用程序逻辑。*
+[Original chart](https://openai.com/index/introducing-upgrades-to-codex/#chart-1LCbBgodAOsxnmdmqjoMJZ)
+
+Source data.
+
+| Model | Score |
+| --- | --- |
+|  GPT-5-Codex (high) | 74.50% |
+|  GPT-5 (high) | 72.80% |
+
+#### Code refactoring tasks
+
+[Original chart](https://openai.com/index/introducing-upgrades-to-codex/#chart-2CZ2KsF2aIrDcBnVAPQ1R)
+
+Source data.
+
+| Model | Score |
+| --- | --- |
+|  GPT-5 (high) | 33.93% |
+|  GPT-5-Codex (high) | 51.34% |
+
+**SWE-bench Verified:** *Historically, including at the time of the GPT‑5 launch, we reported results on 477 SWE-bench Verified tasks because some tasks couldn’t run in our infrastructure. We’ve since fixed this and now report on all 500 tasks.*
+
+**Code refactoring tasks:** *Our code refactoring evaluation contains refactor-style tasks from large, established repositories and includes tasks in Python, Go and even OCaml. An example task is the* [*following pull request from Gitea*](https://github.com/go-gitea/gitea/commit/fd7d83ace60258acf7139c4c787aa8af75b7ba8c) *which changes 232 files and 3,541 lines to thread a ctx variable through the application logic.*
 
 GPT‑5‑Codex adapts how much time it spends thinking more dynamically based on the complexity of the task. The model combines two essential skills for a coding agent: pairing with developers in interactive sessions, and persistent, independent execution on longer tasks. That means Codex will feel snappier on small, well-defined requests or while you are chatting with it, and will work for longer on complex tasks like big refactors. During testing, we’ve seen GPT‑5‑Codex work independently for more than 7 hours at a time on large, complex tasks, iterating on its implementation, fixing test failures, and ultimately delivering a successful implementation.
 
 On OpenAI employee traffic, we see that for the bottom 10% of user turns sorted by model-generated tokens (including hidden reasoning and final output), GPT‑5‑Codex uses 93.7% fewer tokens than GPT‑5. Conversely, for the top 10%, GPT‑5‑Codex thinks more, spending twice as long reasoning, editing and testing code, and iterating.
 
+#### OpenAI employee traffic using Codex CLI
+
+[Original chart](https://openai.com/index/introducing-upgrades-to-codex/#chart-28VDQwxm4IGAXTjknEBGrF)
+
+Source chart values (normalized scale; not absolute token counts).
+
+| Percentile | GPT-5 (medium) | GPT-5-Codex (medium) |
+| --- | --- | --- |
+| 10th percentile | 0.065499 | 0.004109 |
+| 30th percentile | 0.128650 | 0.040699 |
+| 50th percentile | 0.190334 | 0.131634 |
+| 70th percentile | 0.279607 | 0.349704 |
+| 90th percentile | 0.494644 | 1.000000 |
+
 GPT‑5‑Codex has been trained specifically for conducting code reviews and finding critical flaws. When reviewing, it navigates your codebase, reasons through dependencies, and runs your code and tests in order to validate correctness. We evaluated code review performance on recent commits from popular open-source repositories. For each commit, experienced software engineers evaluated review comments for correctness and importance. We find that comments by GPT‑5‑Codex are less likely to be incorrect or unimportant, reserving more user attention for critical issues.
+
+#### Incorrect comments
+
+[Original chart](https://openai.com/index/introducing-upgrades-to-codex/#chart-2ucjTcQh90XakmVVhVle1i)
+
+Original data and bounds.
+
+| Model | Mean | Lower bound | Upper bound |
+| --- | --- | --- | --- |
+| GPT-5 (high) | 13.72% | 11.95% | 15.27% |
+| GPT-5-Codex (high) | 4.42% | 3.15% | 5.68% |
+
+#### High-impact comments
+
+[Original chart](https://openai.com/index/introducing-upgrades-to-codex/#chart-6gVHAEFvZvrob59tV9F6m)
+
+Original data and bounds.
+
+| Model | Mean | Lower bound | Upper bound |
+| --- | --- | --- | --- |
+| GPT-5 (high) | 39.38% | 37.17% | 41.81% |
+| GPT-5-Codex (high) | 52.37% | 49.53% | 55.21% |
+
+#### Comments per PR (avg)
+
+[Original chart](https://openai.com/index/introducing-upgrades-to-codex/#chart-3QvsqFekHtchoU0hatHzVE)
+
+Original data and bounds.
+
+| Model | Mean | Lower bound | Upper bound |
+| --- | --- | --- | --- |
+| GPT-5 (high) | 1.322 | 1.269 | 1.374 |
+| GPT-5-Codex (high) | 0.927 | 0.883 | 0.968 |
 
 GPT‑5‑Codex is a reliable partner on front-end tasks. In addition to creating aesthetic desktop apps, GPT‑5‑Codex also shows significant improvements in human preference evaluations when creating mobile websites. When working in the cloud, it can look at images or screenshots you provide as input, visually inspect its progress, and display screenshots of its work to you.
 
@@ -82,7 +148,43 @@ Once turned on for a GitHub repo, Codex automatically reviews PRs as they move f
 
 At OpenAI, Codex now reviews the vast majority of our PRs, catching hundreds of issues every day—often before a human review begins. It’s been key to letting the Codex team move fast with greater confidence.
 
-### 开发人员如何使用 Codex
+### How developers are using Codex
+
+#### Cisco Meraki
+
+> “I needed to update a codebase owned by another team for a feature release. [...] With Codex, I offloaded the refactoring and test generation while focusing on other priorities. It produced high-quality, fully tested code that I could quickly hand back — keeping the feature on schedule without adding risk.”
+
+Tres Wong-Godfrey, Tech Lead at Cisco Meraki
+
+#### Duolingo
+
+> “Codex performed best in our backend Python code-review benchmark. It was the only one to catch tricky backward compatibility issues and consistently found the hard bugs that other bots missed.”
+
+Aaron Wang, Senior Software Engineer at Duolingo
+
+#### Ramp
+
+> “Codex caught a real active bug that other code review tools missed. It clearly puts thought into reviews and finds complex issues. Precision and value are high per caught bug and I’m actually pretty impressed!”
+
+Austin Ray, AI Dev X Team Lead at Ramp
+
+#### Vanta
+
+> “Codex keeps me in flow. Instead of leaving TODOs behind, I just fire off a cloud task, keep coding, and it comes back as a patch I can review. My new loop is simple: describe my intent, kick off Codex, and keep moving, with the results showing up as clean diffs I can tweak.”
+
+Kevin Royer, Senior AI/ML Engineer at Vanta
+
+#### Virgin Atlantic
+
+> “During planning and development, the Extension can be tuned to the right level of reasoning, and its ability to utilise MCP allows the right tools to be called directly from engineers' IDEs. That means Codex isn’t only writing code, it’s actively shaping solutions alongside the team, from early design & communication through to implementation.”
+
+Richard Masters, VP Data & AI at Virgin Atlantic
+
+#### Gap
+
+> "Codex CLI fits naturally into our development workflows at Gap Inc. It consistently delivers on implementing features from business specifications, improving test coverage for our established codebases, and tackling those small but time-consuming tasks that break developer focus—this means we can ship features faster to our brands and customers. It’s the kind of tool that makes you rethink what’s possible when AI actually understands your codebase."
+
+Jonathon Lacher, Agentic SDLC lead at Gap Inc.
 
 ## Building safe and trustworthy AI agents
 
@@ -92,7 +194,7 @@ Codex can ask for permission before potentially dangerous actions and is trained
 
 We always encourage developers to review the agent’s work before making changes or deploying to production. Codex provides citations, terminal logs, and test results with each task to help with this. While Codex code reviews help reduce the risk of dangerous issues being deployed to production, whether created by humans or agents, we always recommend using Codex as an additional reviewer—not a replacement for human reviews.
 
-Consistent with our approach to GPT‑5, we have decided to treat GPT‑5‑Codex as High capability in the Biological and Chemical domains, and have implemented safeguards to minimize the associated risks. Read more about our assessments and robust safety approach in the [system card addendum⁠](https://openai.com/zh-Hans-CN/index/gpt-5-system-card-addendum-gpt-5-codex/).
+Consistent with our approach to GPT‑5, we have decided to treat GPT‑5‑Codex as High capability in the Biological and Chemical domains, and have implemented safeguards to minimize the associated risks. Read more about our assessments and robust safety approach in the [system card addendum](https://openai.com/index/gpt-5-system-card-addendum-gpt-5-codex/).
 
 ## Pricing and availability
 
@@ -103,3 +205,13 @@ Business plans can purchase credits to enable developers to go beyond their incl
 For developers using Codex CLI via API key, we plan to make GPT‑5‑Codex available in the API soon.
 
 Codex is becoming the coding partner we’ve always envisioned—one that’s faster, more reliable, and deeply integrated into the tools you already use. We’re excited to see what you build with it and will keep improving Codex to make it an even better teammate for your most ambitious projects.
+
+## Original videos
+
+[View original video 1](https://player.vimeo.com/video/1118191410?h=a7eb9525d6)
+
+[View original video 2](https://player.vimeo.com/video/1118191460?h=c6f44ce190)
+
+[View original video 3](https://player.vimeo.com/video/1118189319?h=92c2f03497)
+
+[View original video 4](https://player.vimeo.com/video/1118191055?h=f2f01d3514)

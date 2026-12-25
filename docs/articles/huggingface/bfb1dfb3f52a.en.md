@@ -5,23 +5,19 @@ original_title: Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt L
 url: https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts
 date: 2026-12-18
 lang: en
-captured: 2026-12-19
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: dcb5aff09d2c
+body_sha: b7f992ff711e
 ---
-
-# Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters
-
-Enterprise + Article
-
-Published December 18, 2026
 
 If the prompt already says “Use Arabic script only,” does it matter whether it’s written in English or Arabic?
 
 For Arabic transcription, it’s worth testing both. On the 6,189-clip SADA test set, NVIDIA Nemotron 3.5 Transcribe’s word error rate (WER) was **19.9% lower** with the Arabic instruction. Follow-up experiments showed that both instruction language and wording contributed to the improvement.
 
 On one Arabic recording, the English prompt produced text in Tamil script. The Arabic prompt produced a transcript that matched the reference after normalization.
+
+[Watch video](https://cdn-uploads.huggingface.co/production/uploads/69d3b8f1ff3dcb003329920a/x9qvJGM0IgYF76w4iGqBV.mp4)
 
 A separate comparison across all six Open Universal Arabic ASR Leaderboard test sets also showed lower error rates with the Arabic instruction, although the English and Arabic runs used different hardware.
 
@@ -209,16 +205,3 @@ Nemotron 3.5 Transcribe is available as an open-weight model on Hugging Face. To
 - Score your own runs with the leaderboard's [`eval.py`](https://github.com/Natural-Language-Processing-Elm/open_universal_arabic_asr_leaderboard/blob/main/eval.py) and compare models on the [Open Universal Arabic ASR Leaderboard](https://huggingface.co/spaces/elmresearchcenter/open_universal_arabic_asr_leaderboard).
 - Adapt a model to Saudi dialects with [Fine-Tuning NVIDIA Nemotron for Saudi Arabic Dialects](https://developer.nvidia.com/blog/fine-tuning-nvidia-nemotron-for-saudi-arabic-dialects-with-a-path-to-other-languages/), a NeMo workflow for Nemotron 3.5 ASR that uses SADA.
 - Apply the same approach to other dialects and domains with [How to Fine-Tune Nemotron 3.5 ASR for Your Language, Domain, or Accent](https://huggingface.co/blog/nvidia/fine-tuning-nemotron-35-asr).
-
-
-
-
-
-
-
-
-
-
-
-
-### Community

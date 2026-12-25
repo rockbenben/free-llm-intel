@@ -5,14 +5,16 @@ original_title: Dinner is Served
 url: https://openrouter.ai/blog/insights/dinner-is-served
 date: 2026-06-11
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: f77b62abef54
+body_sha: 3f66616837f1
 ---
 
-# 开饭了
+Afzal Jasani · 2026-06-11 · 更新于 2026-08-20
+
+![开饭了：多模型采用和路由](https://openrouter.ai/blog/images/dinner-is-served/header.png)
 
 几周前我和团队在旧金山参加一个会议。我们原本订了一家很普通的美式餐厅吃晚饭，但另有打算的我临时快速改主意，改订了一家寿司店。临时变更不算理想，但在展台站了一整天之后吃一顿平庸的饭同样不理想。再说，谁不爱寿司呢？
 
@@ -35,7 +37,7 @@ body_sha: f77b62abef54
 
 我今天看到的现状表面上是成本压力，但比那更深。公司们[已经烧穿了年度预算](https://fortune.com/2026/05/26/uber-coo-ai-spending-tokens-claude-code/)，而现在才六月。大家强烈希望减少 token 用量，这我理解。如果你不小心用了 Opus 4.8，可能一天预算就没了，然后你毫无选项。合上笔记本电脑，出门散步去吧。
 
-Opus 4.7 的牌价没变，但不少人写了关于「tokenizer tax」的事。这是 Anthropic 做的一次静默变更，输入 token 几乎增加了 35%。这是实打实的变化。更强更新款的模型也在涨价。Anthropic 发布了 Fable，定价每百万输入 token $10、每百万输出 $50。还有更贵的：OpenAI 的 GPT-5.5 Pro 达到每百万输入 $30、每百万输出 $180。谨慎使用！
+Opus 4.7 的牌价没变，但不少人写了关于「tokenizer tax」的事。这是 Anthropic 做的一次静默变更，作者引用的观察中，输入 token 几乎增加了 35%，这一变化并非适用于所有文本。这是实打实的变化。更强更新款的模型也在涨价。Anthropic 发布了 Fable，定价每百万输入 token $10、每百万输出 $50。还有更贵的：OpenAI 的 GPT-5.5 Pro 达到每百万输入 $30、每百万输出 $180。谨慎使用！
 
 成本压力是一种强制机制，它可能导向更好或更坏的结果。从我的参照系看，我乐观地认为它正带来一些更好的结果。我也够幸运，正在促成这些结果。这在我做数据基础设施的年代是共同主题。太多对话绕着算力成本和数据仓库的花费转。但那过于关注**显性**成本，而忽略了**隐性**成本。最有战略眼光的领导者会把这场对话倒过来讲。我经常听到的是：「我一年已经在算力上花 $1M 了，所以把它砍 30% 我没那么在意。更值钱的是我那 40 个分析师、一年 $7M 的团队能干得更快更好。开发者工具上我既要**速度**也要**效率**。」
 
@@ -61,13 +63,13 @@ Opus 4.7 的牌价没变，但不少人写了关于「tokenizer tax」的事。�
 
 这也会让人有点压力。就像走进一家菜单有 [225 道菜](https://jitladala.com/menu/)的餐厅（我最爱的餐厅之一），就算家庭式共享你也点不完。我们当然想过这个，不希望用户必须分清每个模型之间的差别。所以我们做了 [auto-router](https://openrouter.ai/docs/guides/routing/routers/auto-router) 和 [pareto-router](https://openrouter.ai/docs/guides/routing/routers/pareto-router)，让「该用哪个模型」变得更容易。
 
-这一切又绕回我前面说的成本压力。公司们实际在用一种很有意思的方式使用 OpenRouter：他们能把平均每加权 token 成本**随时间降下来**。怎么做到的？如果你按所需结果把特定负载路由到特定 provider 和模型，你就可以利用像 DeepSeek V4 Flash 这样的模型——输入约每百万 token $0.10、输出 $0.20。
+这一切又绕回我前面说的成本压力。公司们实际在用一种很有意思的方式使用 OpenRouter：他们能把加权平均每 token 成本**随时间降下来**。怎么做到的？如果你按所需结果把特定负载路由到特定 provider 和模型，你就可以利用像 DeepSeek V4 Flash 这样的模型——原公告中输入约每百万 token $0.10、输出 $0.20。
 
 再进一步，用上像 Cerebras 这样吞吐名列前茅的 provider，你就是 Bradley Cooper 那位 maestro（指挥家）——只不过脏活累活我们替干了。
 
 ![OpenRouter model page for gpt-oss-120b showing the Cerebras provider with 0.23s latency and 362 tps throughput](https://openrouter.ai/blog/images/dinner-is-served/gpt-oss-120b-cerebras.png)
 
-或者，把你的部分流量路由到 Gemini 模型的 **flex** 优先级档，吃下五折优惠。选择权在你。
+或者，把你的部分流量路由到 Gemini 模型的 **flex** 优先级档，享受原公告所述的五折价格。选择权在你。
 
 ![OpenRouter model page for Google Gemini 3.5 Flash highlighting the flex tier pricing at 50% off](https://openrouter.ai/blog/images/dinner-is-served/gemini-flex-pricing.png)
 
@@ -75,4 +77,4 @@ Opus 4.7 的牌价没变，但不少人写了关于「tokenizer tax」的事。�
 
 ## Semper ad meliora（永远朝向更好）
 
-驱动 AI 采用的顺风，正在转向 AI 优化。我们明白，花在 AI 推理上的钱不会以什么有意义的幅度减少，那退而求其次是什么？是把平均每加权 token 成本降下来。组织在治理降风险的同时，也正更有意识地把使用民主化到各团队。而只有当你不被锁死在单一 vendor 时，这事才真正发生。当你为不同用例选择不同模型，你在每一步都获得杠杆。你终于能坐上饭桌，家庭式共享，随便吃。
+驱动 AI 采用的顺风，正在转向 AI 优化。我们明白，花在 AI 推理上的钱不会以什么有意义的幅度减少，那退而求其次是什么？是把加权平均每 token 成本降下来。组织在治理降风险的同时，也正更有意识地把使用民主化到各团队。而只有当你不被锁死在单一 vendor 时，这事才真正发生。当你为不同用例选择不同模型，你在每一步都获得杠杆。你终于能坐上饭桌，家庭式共享，随便吃。

@@ -5,12 +5,11 @@ original_title: Qwen4 Max is live on Together AI
 url: https://www.together.ai/blog/qwen4-max
 date: 2026-11-21
 lang: en
-captured: 2026-11-22
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: b89f081f3614
+body_sha: a6ece23ee335
 ---
-
 
 Model Library
 
@@ -20,8 +19,7 @@ Published 11/21/2026
 
 Alibaba's flagship Qwen model is 30% off through November 22, 2026. We gave it a bug report and the whole Tornado repository in one request to see what a 1M-token context window is worth, and what it costs.
 
-- AuthorsSonny Khan
-- Links in this article[Qwen4 Max in the playground](https://api.together.ai/playground/v2/chat/Qwen/Qwen4-Max)[Qwen4 Max model page](https://www.together.ai/models/qwen4-max)[Alibaba's announcement](https://www.alibabacloud.com/en/press-room/alibaba-unveils-qwen4-max)
+By Sonny Khan
 
 Summary
 
@@ -188,5 +186,3 @@ Yes, prompt caching is automatic for Qwen4 Max on Together AI, and cached input 
 ### Can I fine-tune Qwen4 Max or run it on a dedicated endpoint?
 
 No, Qwen4 Max is serverless only on Together AI today, and it isn't available for fine-tuning. Alibaba says smaller open-weight models from the Qwen4 series will follow.
-
-## Related articles

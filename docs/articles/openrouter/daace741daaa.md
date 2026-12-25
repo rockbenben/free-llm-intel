@@ -5,16 +5,14 @@ original_title: "Agentic AI Governance: Your API Key Is a Guardrail"
 url: https://openrouter.ai/blog/insights/agentic-ai-governance
 date: 2026-06-15
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: d14dd403f4a2
+body_sha: c92bbe8fe2cf
 ---
 
-# Agentic AI 治理：你的 API Key 就是一道护栏
-
-OpenRouter · 2026-06-15 · 更新于 2026-09-24
+![Agentic AI 治理：API 密钥级护栏](https://openrouter.ai/blog/images/agentic-ai-governance.png)
 
 关于 agentic AI 治理的建议大多讲的是流程：要采用的框架、要跟踪的成熟度模型、要跑的规划周期。这些基础工作有用，但它们管不住 agent 发出请求那一刻所做的事。
 
@@ -26,7 +24,7 @@ API 路由层正是这种执行可以栖身的地方。每一条 agent 请求都
 
 [Deloitte 的《企业生成式 AI 现状》](https://www2.deloitte.com/us/en/pages/consulting/articles/state-of-generative-ai-in-enterprise.html)报告称，未来两年 agentic AI 的使用将大幅攀升，而监督却跟不上。只有五分之一的企业为自主 AI agent 建立了成熟的治理模式。
 
-在 demo 里，agent 的行为很容易被检查：你知道 prompt、模型、测试数据和期望输出。而在生产中，同一个 agent 面对的是多变输入，它会重试失败请求、在模型之间做选择、调用工具，并且没有人逐步审批。
+在 demo 里，agent 的行为很容易被检查：你知道 prompt、模型、测试数据和期望输出。而在生产中，同一个 agent 面对的是多变输入，它会重试失败请求、在模型之间做选择、调用工具，并且不一定有人逐步审批。当输入来自外部文档、邮件或网页时，还需防范外部内容注入未经授权的指令，参见[提示词注入防护](https://openrouter.ai/blog/tutorials/prevent-prompt-injection/)。
 
 一个销售 agent 重试了失败的 API 调用，把自己升级到 GPT-5.5，在一夜之间烧掉 200 美元，全程没有人工检查点。一个日预算 10 美元的分类 agent 把边缘案例路由到昂贵模型，却不标记超额。一个客服机器人在畸形的 tool call 上死循环，一小时后人们察觉时费用已经堆了起来。
 
@@ -82,7 +80,7 @@ API 路由层是正确的执行控制点，因为它位于你的 agent 与其调
 
 ### 第 2 步：按 key 设置额度上限
 
-给每个 key 设置与其预期日支出相称的 credit limit，并设为每日重置。销售 agent 每天 50 美元，分类 agent 每天 10 美元，内容流水线每天 200 美元。
+给每个 key 设置与其预期日支出相称的 credit limit，并设为每日重置。原文示例分别为销售智能体每天 50 美元、分类智能体每天 10 美元、内容流程每天 200 美元；实际应根据任务需求设定。
 
 当 agent 触顶时，API 会以 `402` 拒绝其请求，错误元数据会指明是 key 限额所致（`limit_source: openrouter_key_limit`）。你的 agent 不应该在没有硬性刹车的情况上无限花钱。跳过这一步，一次重试风暴或模型升级循环会一直跑到有人查账单为止。
 
@@ -112,7 +110,7 @@ API 层治理是通往最小可行 agent 治理的最快路径，但它替代不
 
 **按团队的治理控制。** OpenRouter [workspaces](https://openrouter.ai/docs/guides/features/workspaces) 让每个团队拥有自己的 API key、成员、guardrails 和可观测性，Activity 与 Logs 都可以按 workspace 过滤。组织有两种角色——admin 和 member，因此更细粒度的权限仍属于你的身份提供商或应用。
 
-**匹配你用例的合规覆盖。** OpenRouter 已通过 [SOC 2 Type 2 合规](https://openrouter.ai/trust)。对于你的工作负载需要的其他认证，在部署受监管或敏感数据之前请先查看 OpenRouter 的 [trust center](https://openrouter.ai/trust)。
+**匹配你用例的合规覆盖。** OpenRouter 已通过 [SOC 2 Type 2 合规](https://trust.openrouter.ai/)。对于你的工作负载需要的其他认证，在部署受监管或敏感数据之前请先查看 OpenRouter 的 [trust center](https://trust.openrouter.ai/)。
 
 企业治理缺少 API 层执行是不完整的；API 层执行缺少企业治理同样不完整。从 5 分钟就能部署的那一层开始，然后对照 [AI 治理清单](https://openrouter.ai/blog/insights/ai-governance-checklist/)逐项梳理，看清哪些控制可由你的路由层证明、哪些仍由组织自己承担。
 
@@ -132,8 +130,22 @@ Microsoft 在 2026 年发布了开源的 [Agent Governance Toolkit](https://gith
 
 ## 下一步
 
-- 为你现有技术栈中的每个 agent 工作流[创建独立 API key](https://openrouter.ai/settings/keys)。
-- 按 agent 预期日支出设置每 key 的 credit limit。
-- 把模型允许列表限制为仅获批模型，别把升级路径敞开。
-- 在下一次 agent 部署之前，通过 [Broadcast](https://openrouter.ai/docs/guides/features/broadcast) 把请求日志接入你的可观测性栈。
-- 审计当前治理没有覆盖的部分（输出安全、工具级访问、工作流级审计轨迹），据此规划下一层。
+1. 为你现有技术栈中的每个 agent 工作流[创建独立 API key](https://openrouter.ai/settings/keys)。
+2. 按 agent 预期日支出设置每 key 的 credit limit。
+3. 把模型允许列表限制为仅获批模型，别把升级路径敞开。
+4. 在下一次 agent 部署之前，通过 [Broadcast](https://openrouter.ai/docs/guides/features/broadcast) 把请求日志接入你的可观测性栈。
+5. 审计当前治理没有覆盖的部分（输出安全、工具级访问、工作流级审计轨迹），据此规划下一层。
+
+## 常见问题
+
+### Agentic AI 的四个支柱是什么？
+
+自主性、工具使用、规划与记忆。自主性需要预算与范围限制，工具需要权限控制，规划需要工作流级监督，记忆需要数据保留政策。
+
+### 如何实现智能体运行时治理？
+
+从 API 路由层开始：为每个工作流设置独立密钥及额度上限，将模型限制在经过批准的范围，并通过 Broadcast 对接获准的可观测性平台。工具授权与最终执行仍应在应用层控制。
+
+### 智能体治理和 AI 治理有什么不同？
+
+AI 治理涉及训练数据、模型偏见、公平性审计、合规及组织战略等整个生命周期。智能体治理是其中针对自主运行行为的部分，关注预算、模型限制及可追踪的操作记录。

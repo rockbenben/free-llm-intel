@@ -5,14 +5,16 @@ original_title: "Modular: Modular Opens Edinburgh & San Francisco Offices"
 url: https://www.modular.com/blog/modular-opens-edinburgh-san-francisco-offices
 date: 2026-04-10
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 43f83b36ef3f
+body_sha: a14b52ce1f30
 ---
 
-# Modular 开设爱丁堡与旧金山办公室
+Conor Bronsdon
+
+![](https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/69d9408f9d6f549425383633_SF.png)
 
 Modular 正在成长！我们在两座城市开设了办公室，它们与我们所做的事业有着深厚的渊源。
 
@@ -20,13 +22,19 @@ Modular 正在成长！我们在两座城市开设了办公室，它们与我们
 
 我们的爱丁堡新办公室位于 [Bayes Centre](https://bayes-centre.ed.ac.uk/)——爱丁堡大学的数据科学与 AI 中心。研究人员、学生和企业在同一栋楼里共享空间，致力于把 AI 和数据科学转化为服务行业与社会的实用方案。
 
-爱丁堡是 Modular 的天然归属。这座城市在计算机科学、编译器和编程语言研究方面根基深厚，而这些学科正是我们所做之物的定义。爱丁堡大学信息学院是欧洲规模最大、最受尊敬的计算机系之一，更广泛的苏格兰 AI 社区在机器学习、自然语言处理和系统工程领域产出了奠基性的工作。
+![](https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/69d947b95756aa28f0e7577c_Bayes_1.png)
+
+爱丁堡是 Modular 的天然归属。这座城市在计算机科学、编译器和编程语言研究方面根基深厚，而这些学科也正是 Modular 技术的基础。爱丁堡大学信息学院是欧洲规模最大、最受尊敬的计算机系之一，更广泛的苏格兰 AI 社区在机器学习、自然语言处理和系统工程领域产出了奠基性的工作。
 
 Bayes Centre 让我们置身于这个社区的中心。这里既入驻了一批 AI 公司，也聚集了研究人员和 AI Accelerator、Venture Builder Incubator 等项目，全部在同一栋楼里。之所以选择这里，正是因为它紧邻活跃的研究与新兴人才。
 
-我们的爱丁堡团队已经在扩张。入驻 Bayes Centre 的第一周，我们就在线下办理新员工入职、举行跨团队工作营。我们期待成为 Bayes Centre 社区的一部分：活动、协作，以及那种当你与解决相邻难题的人共享一栋楼时自然会发生的对话。
+![](https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/69d947ba3aa190e88a93be00_Bayes_2.png)
+
+我们的爱丁堡团队已经在扩张。入驻 Bayes Centre 的第一周，我们就在线下办理新员工入职、举行跨团队工作营。我们期待成为 Bayes Centre 社区的一部分：活动、协作，以及那种当你与解决相关难题的人共享一栋楼时自然会发生的对话。
 
 ## 旧金山：Jackson Square
+
+![](https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/69d947bb512b398781ebe96f_SF_26.png)
 
 我们还在旧金山的 Jackson Square 社区开设了新办公室，作为继 Los Altos 总部之后的第二个湾区据点。旧金山让我们更接近 AI 人才、前沿模型提供商，以及正在打造下一代技术的基础设施公司。这个空间包含用于活动和客户会议的场地。很快你会看到我们在城里举办更多活动。
 

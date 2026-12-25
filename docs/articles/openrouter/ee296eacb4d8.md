@@ -5,22 +5,20 @@ original_title: Seedance 2.5 Review: What It's Best At and When to Use It
 url: https://openrouter.ai/blog/insights/seedance-2-5-review
 date: 2026-09-09
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: a559d4b2513d
+body_sha: 7d6413911a3d
 translator: agent
 ---
 
-# Seedance 2.5 评测：它最擅长什么、何时使用
+![Seedance 2.5 能力及使用场景评测](https://openrouter.ai/blog/images/seedance-2-5-review.png)
 
-OpenRouter ·9/9/2026 · 更新于 9/24/2026
-
-Seedance 2.5 自 2026 年 8 月 7 日起在我们的视频 API 上线。截至 2026 年 9 月 3 日，[模型页面](https://openrouter.ai/bytedance/seedance-2.5)列出的价格是每生成一秒视频 $0.1028 起，也就是 480p 折算出来的秒价。这个每秒价格是推导值，不是固定价。计费按视频 token，token 数随输出像素和时长一起缩放，所以同一模型一秒 720p 大约是一秒 480p 的两倍出头。
+Seedance 2.5 自 2026 年 8 月 7 日起在我们的[视频 API](https://openrouter.ai/blog/insights/every-modality-one-api/) 上线。截至 2026 年 9 月 3 日，[模型页面](https://openrouter.ai/bytedance/seedance-2.5)列出的价格是每生成一秒视频 $0.1028 起，也就是 480p 折算出来的秒价。这个每秒价格是推导值，不是固定价。计费按视频 token，token 数随输出像素和时长一起缩放，所以同一模型一秒 720p 大约是一秒 480p 的两倍出头。
 
 这个模型的形态也和 Seedance 2.0 不同：时长做到 30 秒而不是 15 秒，分辨率停在 720p 而不是 4K。下面讲的是它擅长什么、各分辨率下一条片段花多少钱、它与我们自己目录数据下的 Seedance 2.0、Wan 3.0 和 Veo 3.1 怎么比，以及我们建议改用其他模型的情形。
 
-## 太长不看
+## 要点
 
 - 最擅长长单镜头，以及从已有素材出发的工作。片段最长 30 秒，`input_references` 接受图像、视频和音频素材，已有片段可以被编辑或延展，而不是重新生成。
 - 截至 2026 年 9 月 3 日的在线规格：4 到 30 秒片段，480p 或 720p，六种画幅比，首尾帧控制，音频在同一次生成中产出。
@@ -72,13 +70,13 @@ Seedance 2.5 没有列 1080p，也没有 4K 输出。需要其中之一，请找
 
 ### 一次生成 30 秒
 
-30 秒是我们平台上最长的单次生成，只有 [Wan 3.0](https://openrouter.ai/alibaba/wan-3.0) 和 [Wan 3.0 Prime](https://openrouter.ai/alibaba/wan-3.0-prime) 持平。其他所有公布时长范围的模型都止步 20 秒或更短。这一点重要，因为长镜头的替代品就是拼接短镜头，而拼接正是连续性崩掉的地方。如果你的交付物是一条 30 秒广告或一个连续场景，这是最短路径。
+30 秒是我们平台上截至本文核验时最长的单次生成，只有 [Wan 3.0](https://openrouter.ai/alibaba/wan-3.0) 和 [Wan 3.0 Prime](https://openrouter.ai/alibaba/wan-3.0-prime) 持平。其他所有公布时长范围的模型都止步 20 秒或更短。这一点重要，因为长镜头的替代品就是拼接短镜头，而拼接正是连续性崩掉的地方。如果你的交付物是一条 30 秒广告或一个连续场景，可以减少分段生成和拼接的步骤，但不保证连续性。
 
 ### 三种模态的参考
 
-从生成代际 2 开始（含 2.5），[`input_references`](https://openrouter.ai/docs/cookbook/video-generation/reference-to-video) 接受图像、音频和视频素材。图像参考带入一张脸、一个产品或一种风格；视频参考给模型一段可编辑或可延展的现成素材；音频参考给它一条可依循的音轨。我们的模型页列了每次请求最多 50 个参考素材——这是模型页的数字，不是我们端点公布的限制，请把确切上限当作"报告值"而非"实测值"。
+从 Seedance 2.0 开始（包括 2.5），[`input_references`](https://openrouter.ai/docs/cookbook/video-generation/reference-to-video) 接受图像、音频和视频素材。图像参考可引入获授权的人物形象、产品或视觉风格。需要先准备图像时，可参阅[图像生成模型对比](https://openrouter.ai/blog/insights/image-generation-models-compared/)；视频参考给模型一段可编辑或可延展的现成素材；音频参考可提供有权使用的音频参考。我们的模型页列了每次请求最多 50 个参考素材——这是模型页的数字，不是我们端点公布的限制，请把确切上限当作"报告值"而非"实测值"。
 
-视频和音频参考适用于代际 2 起的所有 Seedance 模型，所以在家族内这不是 2.5 独有的。它独有于家族对目录其余部分：Wan 3.0、Veo 3.1 和 Kling v3.0 Pro 都只接受图像参考。
+视频和音频参考适用于代际 2 起的所有 Seedance 模型，所以在家族内这不是 2.5 独有的。这是当时 Seedance 家族与文中其他比较模型的区别：Wan 3.0、Veo 3.1 和 Kling v3.0 Pro 都只接受图像参考。
 
 ### 编辑和延展按更低费率计费
 
@@ -86,19 +84,19 @@ Seedance 2.5 没有列 1080p，也没有 4K 输出。需要其中之一，请找
 
 ### 镜头的两端都能钉，不只是开头
 
-[`frame_images`](https://openrouter.ai/docs/cookbook/video-generation/image-to-video) 接受 `first_frame` 和 `last_frame` 两种类型，你可以钉住一个镜头从哪里开始、在哪里结束，让模型补中间的运动。另一个 30 秒模型 Wan 3.0 只列了 `first_frame`。如果请求同时带帧图和参考素材，帧图优先，任务按图生视频处理——参考不会有可见效果，请求按基础价计费。
+[`frame_images`](https://openrouter.ai/docs/cookbook/video-generation/image-to-video) 接受 `first_frame` 和 `last_frame` 两种类型，你可以钉住一个镜头从哪里开始、在哪里结束，让模型补中间的运动。另一个 30 秒模型 Wan 3.0 只列了 `first_frame`。如果请求同时带帧图和参考素材，帧图优先，任务按[图生视频](https://openrouter.ai/blog/insights/image-to-video-models-compared/)处理——参考不会有可见效果，请求按基础价计费。
 
 ### 音频同趟生成、不加钱
 
 `generate_audio` 默认为 true，而我们的视频 token 单价与音频开关无关，静音并不会省钱。Veo 3.1 带音频 $0.40/秒、不带 $0.20；Seedance 1.5 Pro 对静音输出直接把自己减半。模型页还列了多语言视听生成，所以非英文的台词值得先在这里试一把，再决定要不要为配音单独留预算。
 
-## 它的用武之地（附可直接粘贴的提示词）
+## 适合的场景（原文提示词示例）
 
 长度、参考、附带音频，指向一类具体的活：一个连续场景，或改动一段已有素材。三种情况非常贴合。
 
 ### 一个长镜头
 
-这是最强的适配。30 秒够演一整场戏，模型也不需要你剪。按顺序写好节拍，每个节拍给镜头一条指令。
+这是最强的适配。30 秒可容纳较完整的短场景，通常能减少不同片段的拼接需求。按顺序写好节拍，每个节拍给镜头一条指令。
 
 ```
 A single continuous 30-second take in a working bakery at dawn.
@@ -345,7 +343,7 @@ Seedance 2.5 接受 seed，但并非每个提供商都保证确定性。构建�
 
 ## 一条片段实际花多少钱
 
-这些请求按公式而不是固定秒价计费，这是上量之前最值得搞懂的一件事。token 数是 24 fps 下的（宽 x 高 x fps x 时长）/ 1024，每个 token 按 $0.0000107 计费，带视频参考时 $0.0000064。所以变量只有像素、秒数、以及你是否供了素材——任何片段在跑之前就能算出价来。
+按本文 9 月 3 日的定价数据，这些请求按公式而非固定秒价计费，这是上量之前最值得搞懂的一件事。token 数是 24 fps 下的（宽 x 高 x fps x 时长）/ 1024，每个 token 按 $0.0000107 计费，带视频参考时 $0.0000064。所以变量只有像素、秒数、以及你是否供了素材——对于不含视频参考的片段可事先估算费用，最终计费以提供商实际返回为准。
 
 | **分辨率** | **每秒视频 token** | **每秒** | **10 秒片段** | **30 秒片段** | **带视频参考的每秒** |
 | --- | --- | --- | --- | --- | --- |
@@ -358,11 +356,11 @@ Seedance 2.5 接受 seed，但并非每个提供商都保证确定性。构建�
 
 对账之前有两个细节值得知道。我们的事前估算用每个分辨率档的标准尺寸，所以 720p 的 21:9 片段会按 1280x720 估，最终扣款以任务完成时提供商上报的 token 数为准。带视频参考的请求预先授权固定 $2 而不是按公式，因为 token 数取决于你输入素材的长度，任务跑起来之前无从得知。这类请求的最终扣款仍按上报 token 数以视频输入费率结算。
 
-拿 Veo 3.1 带音频 $0.40/秒作对照：Seedance 2.5 在 480p 大约便宜四倍，720p 大约便宜 1.7 倍。拿 Wan 3.0 的 480p $0.05/秒、720p $0.10/秒作对照：Seedance 2.5 两档都大约贵一倍。它不是最便宜的视频生成方式，它是最便宜的"30 秒 + 尾帧控制/视频参考/音频参考"生成方式。
+拿 Veo 3.1 带音频 $0.40/秒作对照：Seedance 2.5 在 480p 大约便宜四倍，720p 大约便宜 1.7 倍。拿 Wan 3.0 的 480p $0.05/秒、720p $0.10/秒作对照：Seedance 2.5 两档都大约贵一倍。它不是最便宜的视频生成方式，在本文比较的当时报价和功能组合中，它适合需要 30 秒、尾帧控制或视频与音频参考的任务。
 
-## Seedance 2.5 对阵 Seedance 2.0、Wan 3.0 和 Veo 3.1
+## Seedance 2.5 与 Seedance 2.0、Wan 3.0 和 Veo 3.1 的比较
 
-会算一条片段的钱之后，对比就归结为[哪个需求先撞上你](https://openrouter.ai/docs/cookbook/video-generation/choose-video-model)。下面四个模型都在我们目录里，所有数字来自同一天同一个端点。
+会算一条片段的钱之后，对比就归结为[哪一项需求优先](https://openrouter.ai/docs/cookbook/video-generation/choose-video-model)。下面四个模型都在我们目录里，所有数字来自同一天同一个端点。
 
 ![能力矩阵：创作者对 Seedance 2.5 检验的五个类别，长片段、多模态参考、编辑与延展为文档记载，音频为文档记载且有质量反馈，运动真实感仅创作者反馈](https://openrouter.ai/blog/images/seedance-2-5-review-capability-matrix.png)
 
@@ -412,7 +410,7 @@ Seedance 2.5 按视频 token 计费，token 数是 24 fps 下的（宽 x 高 x f
 
 ### 哪个 AI 视频模型最好？
 
-没有唯一最好的视频模型，正确答案取决于哪个需求先撞上你。要 30 秒片段且需要尾帧控制或视频/音频参考，选 Seedance 2.5；要 1080p 和 4K，选 Seedance 2.0；Wan 3.0 也能到 30 秒、每秒更便宜、能到 1080p，但只列了首帧控制；Veo 3.1 适合固定 4/6/8 秒的 4K 片段。它们都走同一个异步视频端点，改一个字段就能用你自己的提示词对比。完整清单见[视频模型合集](https://openrouter.ai/collections/video-models)。
+没有唯一最好的视频模型，正确答案取决于哪一项需求优先。要 30 秒片段且需要尾帧控制或视频/音频参考，选 Seedance 2.5；要 1080p 和 4K，选 Seedance 2.0；Wan 3.0 也能到 30 秒、每秒更便宜、能到 1080p，但只列了首帧控制；Veo 3.1 适合固定 4/6/8 秒的 4K 片段。它们都走同一个异步视频端点，改一个字段就能用你自己的提示词对比。完整清单见[视频模型合集](https://openrouter.ai/collections/video-models)。
 
 ### 我怎么访问 Seedance 2.5 API？
 
@@ -420,7 +418,7 @@ Seedance 2.5 按视频 token 计费，token 数是 24 fps 下的（宽 x 高 x f
 
 ### Seedance 2.5 做音频吗？
 
-做。音频与视频同趟生成，`generate_audio` 默认 true。开不开音频每 token 单价都一样，没有省钱理由去关掉。Veo 3.1 和 Seedance 1.5 Pro 不是这样，两者静音输出都更便宜。模型页还列了多语言视听生成，值得用你的目标语言台词测一把。
+做。音频与视频同趟生成，`generate_audio` 默认 true。开不开音频每 token 单价都一样，按当时单价关闭音频不降低视频 token 单价，仍可按交付需求和授权限制关闭。Veo 3.1 和 Seedance 1.5 Pro 不是这样，两者静音输出都更便宜。模型页还列了多语言视听生成，值得用你的目标语言台词测一把。
 
 ### Seedance 2.5 和 Seedance 2.0 有什么区别？
 

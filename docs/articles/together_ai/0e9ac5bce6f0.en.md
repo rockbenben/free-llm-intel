@@ -1,16 +1,15 @@
 ---
 vendor: together_ai
 title: Kimi K3: the complete developer guide
-original_title: 
+original_title:
 url: https://www.together.ai/blog/kimi-k3-guide
 date: 2026-08-01
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: b6a79c9819f4
+body_sha: 4e17c94ba25e
 ---
-
 
 Model Library
 
@@ -20,8 +19,9 @@ Published 8/1/2026
 
 Everything you need to run Moonshot AI's 2.8T open-weights model on the Together AI API: benchmarks, pricing, and copy-paste code.
 
-- AuthorsZain Hasan, Shobhit Dixit
-- Links in this article[Kimi K3 API & Playground](https://www.together.ai/models/kimi-k3)[ Kimi K3 vs. Fable 5](https://www.together.ai/blog/kimi-k3-vs-claude-fable-5-on-deepswe-cost-and-coding)[Kimi K3 vs GPT 5.6](https://www.together.ai/blog/kimi-k3-vs-gpt-5-6-sol-on-deepswe-cost-coding-and-routing)[ROI calculator](https://www.together.ai/open-model-roi-calculator)‍
+By Zain Hasan, Shobhit Dixit
+
+Related resources: [ROI calculator](https://www.together.ai/open-model-roi-calculator)
 
 What you'll learn
 
@@ -33,6 +33,8 @@ What you'll learn
 - How much does Kimi K3 cost on Together AI?
 
 Kimi K3 is Moonshot AI's most capable model to date: a 2.8-trillion-parameter model and the world's first open-source model in the 3-trillion-parameter class. It is designed for frontier intelligence work like long-horizon coding, end-to-end knowledge work, and deep reasoning. It is also the first open-weights model competing at the GPT 5.6 Sol and Claude Fable 5 tier, and Together AI is working directly with the Moonshot team to serve it.
+
+![](https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a6a3dfd2ebabab7a73eacb1_KimiK3_API.jpeg)
 
 ## The largest open-weight model released
 
@@ -53,6 +55,8 @@ Two architectural updates form K3's backbone, both designed to help information 
 - **Kimi Delta Attention (KDA):** a hybrid linear attention mechanism that provides an efficient foundation for scaling attention across very long contexts. This is the first Kimi model to support a 1M context length.
 - **Attention Residuals (AttnRes):** selectively retrieves representations across model depth rather than accumulating them uniformly.
 
+![](https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a68de21003a8f4b178241d1_k3-arch.avif)
+
 Source: Kimi K3
 
 On top of that, Moonshot pushed Mixture-of-Experts sparsity further with the Stable LatentMoE framework, efficiently activating 16 of 896 experts. At this level of sparsity, roughly 2% of experts activated per token, routing and optimization become first-order challenges, so several supporting techniques enable stable training at 2.8T scale:
@@ -61,6 +65,8 @@ On top of that, Moonshot pushed Mixture-of-Experts sparsity further with the Sta
 - **Per-Head Muon:** extends the Muon optimizer to optimize attention heads independently for more adaptive learning at scale.
 - **Sigmoid Tanh Unit (SiTU):** improves activation control.
 - **Gated MLA:** improves attention selectivity.
+
+![](https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a68e4403f7c166f744ff08a_stable-latentmoe.png)
 
 ## How to use Kimi K3 on Together AI
 
@@ -277,13 +283,15 @@ Key rules:
 - They apply per request and are not retained by the server, so keep the message in later request history yourself. Keeping it preserves both the tool's availability and the cached prefix; dropping it means the model can no longer call that tool and the changed prefix may miss the cache.
 - Appending a dynamic declaration to the end of messages does not affect the cached prefix; removing or modifying an earlier declaration may hurt cache hits after the point of change.
 
+![](https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a68e4a5b38eec947a86dda6_dynamic-tool-loading.png)
+
 Recommended pattern for large tool catalogs:
 
-- **Conversation start:** declare only a single search_tools function (implemented by your backend) plus a few core tools, and advertise searchable domain tags in the system prompt.
-- **First turn:** set tool_choice: "required" to force retrieval before answering.
-- **Inject on demand:** insert the full definitions of matching tools via a system message based on retrieval results.
-- **Call directly:** the model uses the loaded tools in subsequent generations.
-- **Cost trade-off:** decide reasoning_effort before the conversation starts.
+1. **Conversation start:** declare only a single search_tools function (implemented by your backend) plus a few core tools, and advertise searchable domain tags in the system prompt.
+2. **First turn:** set tool_choice: "required" to force retrieval before answering.
+3. **Inject on demand:** insert the full definitions of matching tools via a system message based on retrieval results.
+4. **Call directly:** the model uses the loaded tools in subsequent generations.
+5. **Cost trade-off:** decide reasoning_effort before the conversation starts.
 
 Code Example:
 
@@ -380,6 +388,8 @@ The sampling parameters are fixed and you should omit them from requests. The mo
 
 K3 was trained in preserved thinking history mode, so the trace is the state the next turn depends on. Use the following to preserve thinking tokens from the previous turn and forward them to future turns.
 
+![](https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a68e46dd07bdd9524b1aaef_preserved-thinking.png)
+
 ```
 SECRET = "48213"
 TRACE  = "For the session codeword I will use 48213. Committing to 48213 as the codeword."
@@ -437,6 +447,8 @@ Kimi K3 pricing
 | Output | \$15.00 |
 
 Context window: 1,048,576 tokens (1M). Thinking tokens are billed as output.
+
+![Bar chart titled 'Cost anatomy of one K3 agent turn' comparing costs in dollars for cache-WARM and cache-COLD scenarios. Cache-WARM shows costs broken down into $0.057 for 190k tokens, $0.030 for 10k tokens, $0.120 for 8k reasoning tokens, and $0.030 for 2k answer tokens, totaling $0.237. Cache-COLD shows $0.600 for 200k cache-miss input tokens, $0.120 for 8k reasoning tokens, and $0.030 for 2k answer tokens, totaling $0.750. A note states 'Same work, same tokens, 3.2 times the bill, and nothing about the request looked different.'](https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a68e48397acbd85596f43b3_cost-anatomy.png)
 
 Two cost aspects to internalize:
 
@@ -534,5 +546,3 @@ Making K3 yours starts with a single API call.
 
 - Run Kimi K3 inference: [Kimi K3 API on Together AI](https://www.together.ai/models/kimi-k3)
 - Start building with the API: [read the docs](https://docs.together.ai/docs/quickstart)
-
-## Related articles

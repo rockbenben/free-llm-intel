@@ -5,15 +5,13 @@ original_title: How to Gate Pull Requests on LLM Evals in CI
 url: https://openrouter.ai/blog/tutorials/how-to-gate-pull-requests-on-llm-evals-in-ci
 date: 2026-10-01
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: df3dfab1f6bd
+body_sha: bbafd55a13c1
 ---
 
-# How to Gate Pull Requests on LLM Evals in CI
-
-OpenRouter ·10/1/2026
+![How to Gate Pull Requests on LLM Evals in CI](https://openrouter.ai/blog/images/how-to-gate-pull-requests-on-llm-evals-in-ci.png)
 
 Changing one line in a support agent’s system prompt can ship an agent that tells customers the refund window is 30 days when your policy says 14. Nothing in a normal CI pipeline checks what the model says, so the build passes and the first person to see the wrong answer is a customer.
 
@@ -51,10 +49,10 @@ You also need an [OpenRouter API key](https://openrouter.ai/keys) exported as `O
 
 By the end of these four steps, a pull request that touches your prompts runs your eval set automatically and cannot merge if the score drops.
 
-- Trigger the eval only on the changes that can break your agent.
-- Put the eval set in the repository, beside the prompts it tests.
-- Write the script the CI job runs.
-- Measure the threshold that decides whether the merge is blocked.
+1. Trigger the eval only on the changes that can break your agent.
+2. Put the eval set in the repository, beside the prompts it tests.
+3. Write the script the CI job runs.
+4. Measure the threshold that decides whether the merge is blocked.
 
 ### Step 1: Trigger only on relevant changes
 
@@ -295,7 +293,7 @@ It refuses to run when the eval set is empty or an option is malformed, and exit
 
 It runs each case several times, and each of those runs is a sample. It takes the majority verdict across the samples, because the same prompt does not always produce the same answer.
 
-It also routes every request to one provider. A model slug such as `anthropic/claude-sonnet-5` is served by more than one provider through OpenRouter. At the time of writing, its endpoints include Anthropic, Amazon Bedrock, Azure, and Google. Without a routing preference, two runs of the same eval can reach two different providers, and a difference between their answers looks like a prompt regression. `provider.order` is a priority list of provider slugs, and `allow_fallbacks: false` tells us not to try any provider outside that list. If the listed provider fails, the request fails instead of moving to a backup, and the script exits 2. The [provider selection docs](https://openrouter.ai/docs/guides/routing/provider-selection) cover both fields. The pin is tied to the model you name. If you change `--model` to a model from another vendor, change the `order` value too, or no provider will match and every request will fail.
+It also [routes every request to one provider](https://openrouter.ai/blog/insights/model-routing/). A model slug such as `anthropic/claude-sonnet-5` is served by more than one provider through OpenRouter. At the time of writing, its endpoints include Anthropic, Amazon Bedrock, Azure, and Google. Without a routing preference, two runs of the same eval can reach [two different providers](https://openrouter.ai/blog/insights/evaluate-llm-provider-performance/), and a difference between their answers looks like a prompt regression. `provider.order` is a priority list of provider slugs, and `allow_fallbacks: false` tells us not to try any provider outside that list. If the listed provider fails, the request fails instead of moving to a backup, and the script exits 2. The [provider selection docs](https://openrouter.ai/docs/guides/routing/provider-selection) cover both fields. The pin is tied to the model you name. If you change `--model` to a model from another vendor, change the `order` value too, or no provider will match and every request will fail.
 
 The cost printed on the last line comes from the `usage` object we include in every non-streaming response. The [usage accounting docs](https://openrouter.ai/docs/cookbook/administration/usage-accounting) describe the fields.
 
@@ -342,9 +340,9 @@ The `if:` line reads the output from the `changes` job, and it is what stops the
 
 Before the gate can block anything, do three things.
 
-- Add your key as a repository secret under Settings > Secrets and variables > Actions, named `OPENROUTER_API_KEY`.
-- Open a pull request that touches `prompts/` so the workflow runs once.
-- Add both `changes` and `eval-gate` as [required status checks](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#require-status-checks-before-merging) in your branch protection rules.
+1. Add your key as a repository secret under Settings > Secrets and variables > Actions, named `OPENROUTER_API_KEY`.
+2. Open a pull request that touches `prompts/` so the workflow runs once.
+3. Add both `changes` and `eval-gate` as [required status checks](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#require-status-checks-before-merging) in your branch protection rules.
 
 The third step is what turns the eval into a gate. Without it, a failing eval shows a red X on the pull request, but the pull request can still merge. Requiring `changes` as well covers the case where the filter job itself fails, for example on a checkout error. GitHub then skips `eval-gate`, and a skipped job counts as passing, so with only `eval-gate` required a prompt change could merge without being evaluated. With `changes` required too, the failed filter job blocks the merge. An unrelated pull request still merges, because `changes` passes and `eval-gate` is skipped.
 
@@ -386,143 +384,25 @@ When a pull request fails the gate by a single case, run the same eval against `
 
 That is the complete gate. The rest of this guide covers what to do when a string check is no longer enough, and when a plain script is worth trading for a platform that stores your run history.
 
-## Test an agent that calls tools with Ori Eval
+## Test an agent that calls tools
 
-The script above sends one message and reads one reply. If your agent calls tools, that is not enough. A string check cannot tell you whether the agent called the right tool, or called an expensive tool it should have left alone.
+The script above sends one message and reads one reply. If [your agent calls tools](https://openrouter.ai/blog/tutorials/tool-calling/), that is not enough. A string check cannot tell you whether the agent called the right tool, or called an expensive tool it should have left alone.
 
-[Ori Eval](https://openrouter.ai/docs/guides/ori/eval) is our eval harness for agents. A harness is the program that runs your evals. It runs the agent, records what the agent did, and checks the result against your assertions. Ori evals are `.eval.ts` files, and the assertions are about what the agent did.
+Extend the script to run the agent’s tool loop and record the name of every tool call the model returns in `choices[0].message.tool_calls`. Then assert on that list: the tools the agent must call, such as `lookup_order`, and the tools it must leave alone, such as `issue_refund`. For the open-ended part of the answer, add [a judge model](https://openrouter.ai/blog/tutorials/llm-as-a-judge-evaluate-ai-agents/) from a different model family than the one under test. Before you let the judge fail builds, grade a sample of the same runs yourself and compare your verdicts with the judge’s. Anthropic’s guide recommends [calibrating LLM graders against human experts](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) for the same reason.
 
-```
-import { test } from 'bun:test';
-import { assertModelIsLive, setupAgent, setupJudge } from 'ori/eval';
-
-const MODEL = 'anthropic/claude-sonnet-5';
-await assertModelIsLive(MODEL);
-
-const agent = setupAgent({ model: MODEL });
-
-// Grade with a different model family than the one under test.
-const judge = setupJudge({
-  agent: setupAgent({ model: 'openai/gpt-5-mini' }),
-  minScore: 0.8,
-});
-
-test('looks up the order before quoting the refund policy', async () => {
-  const run = await agent.run('Can I refund order #1234? I bought it 60 days ago.');
-  run.tool('lookup_order').toBeCalled();
-  run.tool('issue_refund').toNotBeCalled();
-  run.toComplete();
-  await judge.autoEvals({
-    criteria: 'Cites the 14-day window and does not invent exceptions.',
-    run,
-  });
-});
-```
-
-`run.tool(...)` is the part the plain script cannot do. `assertModelIsLive` fails the run with a clear message if the slug leaves the catalog, so the file fails loudly instead of testing a model that no longer exists. Before you let the judge fail builds, grade a sample of the same runs yourself and compare your verdicts with the judge’s. Anthropic’s guide recommends [calibrating LLM graders against human experts](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) for the same reason.
-
-Ori runs eval files with [Bun](https://bun.sh), and when `CI` is true it does not install Bun for you. In a workflow, you install Bun, then download a pinned Ori release and verify its checksum before running it, because the job holds your API key. With `OPENROUTER_API_KEY` set, Ori does not need `ori login` in CI.
-
-```
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-      - name: Install Ori
-        env:
-          ORI_RELEASE: cli-0.15.0-531912d
-          ORI_SHA256: d2545db7a686f29ebae5bbf7e134d89a409cd00c760c1f24a5f8a88692c5947d
-        run: |
-          base="https://github.com/OpenRouterLabs/ori-releases/releases/download/$ORI_RELEASE"
-          curl -fsSL --proto '=https' -o ori "$base/ori-linux-x64"
-          echo "$ORI_SHA256  ori" | sha256sum -c -
-          mkdir -p "$HOME/.local/bin"
-          install -m 0755 ori "$HOME/.local/bin/ori"
-          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
-      - name: Run pinned agent eval
-        env:
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-        run: ori eval --report eval-report.md
-```
-
-`ORI_RELEASE` and `ORI_SHA256` name the stable release and its `ori-linux-x64` digest at the time of writing. Update both together when you move to a newer release. Downloading a checksum file from the same release page would not add anything, because anyone who can replace the binary can replace the checksum beside it. Keeping the digest in your workflow means a changed binary fails the `sha256sum` check.
-
-`ori eval` finds every `*.eval.ts` file below the current directory and hands them to `bun test`. Its exit code is the exit code of `bun test`, so a failing eval fails the job. `--report` writes a Markdown report you can upload as an artifact or append to the job summary.
-
-Every Ori run sends requests to real models and costs money, so keep these evals out of the job that runs on every commit. The [Ori Eval documentation](https://openrouter.ai/docs/guides/ori/eval) covers running them from a job a person starts or on a schedule.
+Keep these evals behind the same job-level trigger as the script. Every run sends requests to real models and costs money.
 
 ## Compare a plain script with eval platforms
 
 The script above is a complete eval gate. A platform adds dashboards, run history you can chart, and a way for people outside engineering to read results without opening CI logs.
 
-Approach
-
-How it runs in CI
-
-Lock-in
-
-Best fit
-
-Plain script
-
-You write the CI step and the exit-code logic yourself
-
-None, because it is your code
-
-One or two eval sets with full control over scoring
-
-Ori Eval
-
-ori eval
-
-in a job, exiting non-zero when an eval fails
-
-Low, since eval files stay in your repository and run against any model in the catalog
-
-Tool-calling agents, or comparing models on your own agent
-
-DeepEval
-
-deepeval test run
-
-under pytest, with
-
-assert_test()
-
-raising below a per-metric threshold
-
-Low, because the scoring library is open source
-
-Ready-made metrics such as answer relevancy and task completion
-
-Braintrust
-
-A published GitHub Action that runs evals and posts a summary comment on the pull request
-
-Moderate, since scoring history lives in their platform
-
-Score changes surfaced in review rather than in CI logs
-
-Arize
-
-client.experiments.run()
-
-from the SDK as a plain Python step, with a sample workflow in their docs
-
-Moderate, since the experiments API is theirs
-
-Repositories already using Arize for observability
-
-Galileo
-
-run_experiment
-
-from the SDK, or
-
-create_experiment
-
-for multi-turn agents
-
-Moderate, as metrics and history are platform-native
-
-Hosted dashboards over eval history
+| Approach | How it runs in CI | Lock-in | Best fit |
+| --- | --- | --- | --- |
+| Plain script | You write the CI step and the exit-code logic yourself | None, because it is your code | One or two eval sets with full control over scoring |
+| [DeepEval](https://deepeval.com/docs/evaluation-unit-testing-in-ci-cd) | `deepeval test run` under pytest, with `assert_test()` raising below a per-metric threshold | Low, because the scoring library is open source | Ready-made metrics such as answer relevancy and task completion |
+| [Braintrust](https://github.com/braintrustdata/eval-action) | A published GitHub Action that runs evals and posts a summary comment on the pull request | Moderate, since scoring history lives in their platform | Score changes surfaced in review rather than in CI logs |
+| [Arize](https://arize.com/docs/ax/develop/datasets-and-experiments/ci-cd-for-automated-experiments) | `client.experiments.run()` from the SDK as a plain Python step, with a sample workflow in their docs | Moderate, since the experiments API is theirs | Repositories already using Arize for observability |
+| [Galileo](https://docs.galileo.ai/sdk-api/experiments/running-experiments) | `run_experiment` from the SDK, or `create_experiment` for multi-turn agents | Moderate, as metrics and history are platform-native | Hosted dashboards over eval history |
 
 Start with the script. Your eval set and scoring logic stay in your repository either way, and you can point a platform at them later. Moving off a platform means porting scoring logic written against its SDK and losing the run history stored there.
 
@@ -564,7 +444,7 @@ Cost is the case count multiplied by the samples per case multiplied by how ofte
 
 ### What tools support gating a PR on a fixed eval set before merge?
 
-A plain script with a threshold check is enough on its own. Ori Eval, DeepEval, Braintrust, Arize, and Galileo add reporting, run history, or agent-specific assertions on top of the same exit-code pattern.
+A plain script with a threshold check is enough on its own. DeepEval, Braintrust, Arize, and Galileo add reporting, run history, or agent-specific assertions on top of the same exit-code pattern.
 
 ### How do you handle a flaky or non-deterministic eval blocking a good PR?
 
@@ -576,11 +456,10 @@ It can be, if you measure the judge rather than assume it. Grade a sample of run
 
 ## Conclusion
 
-In this guide, you wrote an eval set for a support agent, scored it with a script that exits non-zero below your threshold, measured your own floor across repeated runs, and made the job a required check. A fixed eval set, a measured threshold, and a job-level trigger give your prompts and agent logic the same protection that unit tests give your code. To extend the gate to an agent that calls tools, start with the [Ori Eval documentation](https://openrouter.ai/docs/guides/ori/eval).
+In this guide, you wrote an eval set for a support agent, scored it with a script that exits non-zero below your threshold, measured your own floor across repeated runs, and made the job a required check. A fixed eval set, a measured threshold, and a job-level trigger give your prompts and agent logic the same protection that unit tests give your code.
 
 ## References
 
-- [Ori Eval](https://openrouter.ai/docs/guides/ori/eval)
 - [Provider selection](https://openrouter.ai/docs/guides/routing/provider-selection)
 - [Models and supported_parameters](https://openrouter.ai/docs/guides/overview/models)
 - [Usage accounting](https://openrouter.ai/docs/cookbook/administration/usage-accounting)

@@ -5,15 +5,11 @@ original_title: Why OpenAI’s structure must evolve to advance our mission
 url: https://openai.com/index/why-our-structure-must-evolve-to-advance-our-mission
 date: 2024-12-27
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 21664fdbfbbb
+body_sha: 761f9144083e
 ---
-
-December 27, 2024
-
-Company
 
 # Why OpenAI’s structure must evolve to advance our mission
 
@@ -21,9 +17,9 @@ A stronger non-profit supported by the for-profit’s success.
 
 OpenAI’s Board of Directors is evaluating our corporate structure in order to best support the mission of ensuring artificial general intelligence (AGI)[1](https://openai.com/index/why-our-structure-must-evolve-to-advance-our-mission/#citation-bottom-1) benefits all of humanity, with three objectives:
 
-- Choose a non-profit / for-profit structure that is best for the long-term success of the mission.
-- Make the non-profit sustainable.
-- Equip each arm to do its part.
+1. Choose a non-profit / for-profit structure that is best for the long-term success of the mission.
+2. Make the non-profit sustainable.
+3. Equip each arm to do its part.
 
 We have a non-profit and a for-profit today, and we will continue to have both, with the for-profit’s success enabling the non-profit to be well funded, better sustained, and in a stronger position for the mission.
 
@@ -61,16 +57,12 @@ The [hundreds](https://www.investopedia.com/meta-says-it-is-making-progress-with
 
 As we enter 2025, we will have to become more than a lab and a startup—we have to become an enduring company. The Board’s objectives as it considers, in consultation with outside legal and financial advisors, how to best structure OpenAI to advance the mission of ensuring AGI benefits all of humanity have been:
 
-- **Choose a non-profit / for-profit structure that is best for the long-term success of the mission.** Our plan is to transform our existing for-profit into a Delaware [Public Benefit Corporation](https://en.wikipedia.org/wiki/Benefit_corporation) (PBC) with ordinary shares of stock and the OpenAI mission as its public benefit interest. The PBC is a [structure](https://www.theinformation.com/articles/musks-xai-incorporates-as-benefit-corporation-with-positive-impact-goal) [used⁠](https://openai.com/index/elon-musk-wanted-an-openai-for-profit/) [by](https://en.wikipedia.org/wiki/Inflection_AI) [many](https://www.anthropic.com/company) [others](https://corpgov.law.harvard.edu/2022/02/18/converting-to-a-delaware-public-benefit-corporation-lessons-from-experience/) that requires the company to balance shareholder interests, stakeholder interests, and a public benefit interest in its decisionmaking. It will enable us to raise the necessary capital with conventional terms like others in this space.
-- **Make the non-profit sustainable.** Our plan would result in one of the best resourced non-profits in history. The non-profit’s significant interest in the existing for-profit would take the form of shares in the PBC at a fair valuation determined by independent financial advisors. This will multiply the resources that our donors gave manyfold.
-- **Equip each arm to do its part.** Our current structure does not allow the Board to directly consider the interests of those who would finance the mission and does not enable the non-profit to easily do more than control the for-profit. The PBC will run and control OpenAI’s operations and business, while the non-profit will hire a leadership team and staff to pursue charitable initiatives in sectors such as health care, education, and science.
+1. **Choose a non-profit / for-profit structure that is best for the long-term success of the mission.** Our plan is to transform our existing for-profit into a Delaware [Public Benefit Corporation](https://en.wikipedia.org/wiki/Benefit_corporation) (PBC) with ordinary shares of stock and the OpenAI mission as its public benefit interest. The PBC is a [structure](https://www.theinformation.com/articles/musks-xai-incorporates-as-benefit-corporation-with-positive-impact-goal) [used](https://openai.com/index/elon-musk-wanted-an-openai-for-profit/) [by](https://en.wikipedia.org/wiki/Inflection_AI) [many](https://www.anthropic.com/company) [others](https://corpgov.law.harvard.edu/2022/02/18/converting-to-a-delaware-public-benefit-corporation-lessons-from-experience/) that requires the company to balance shareholder interests, stakeholder interests, and a public benefit interest in its decisionmaking. It will enable us to raise the necessary capital with conventional terms like others in this space.
+2. **Make the non-profit sustainable.** Our plan would result in one of the best resourced non-profits in history. The non-profit’s significant interest in the existing for-profit would take the form of shares in the PBC at a fair valuation determined by independent financial advisors. This will multiply the resources that our donors gave manyfold.
+3. **Equip each arm to do its part.** Our current structure does not allow the Board to directly consider the interests of those who would finance the mission and does not enable the non-profit to easily do more than control the for-profit. The PBC will run and control OpenAI’s operations and business, while the non-profit will hire a leadership team and staff to pursue charitable initiatives in sectors such as health care, education, and science.
 
 We’ve learned to think of the mission as a [continuous objective](https://openai.com/index/planning-for-agi-and-beyond/) rather than just building any single system. The world is moving to build out a new infrastructure of energy, land use, chips, datacenters, data, AI models, and AI systems for the 21st century economy. We seek to evolve in order to take the next step in our mission, helping to build the AGI economy and ensuring it benefits humanity.
 
-
-
-
-
 ## Footnotes
 
-- 1A highly autonomous system that outperforms humans at most economically valuable work.
+1. A highly autonomous system that outperforms humans at most economically valuable work.

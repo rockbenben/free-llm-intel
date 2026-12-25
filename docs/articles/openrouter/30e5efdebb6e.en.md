@@ -5,15 +5,13 @@ original_title: OpenRouter Video Generation API: A Code-First Guide
 url: https://openrouter.ai/blog/tutorials/video-generation-api
 date: 2026-08-25
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: b4f7b6436181
+body_sha: c49f470c8a37
 ---
 
-# OpenRouter Video Generation API: A Code-First Guide
-
-OpenRouter ·8/25/2026 · Updated 9/24/2026
+![OpenRouter Video Generation API: A Code-First Guide](https://openrouter.ai/blog/images/video-generation-api.png)
 
 Adding video generation to an application is straightforward when you’re testing one model. The complexity shows up when you want to try another. Each provider can have its own endpoint, request parameters, job statuses, polling logic, and output format. That turns a simple model change into another integration to build and maintain.
 
@@ -35,10 +33,10 @@ Keeping the original HTTP request open for that entire period is fragile. A brow
 
 An asynchronous API separates submission from completion:
 
-- Submit the generation request.
-- Receive a job ID immediately.
-- Check the job’s status separately.
-- Download the video when generation completes.
+1. Submit the generation request.
+2. Receive a job ID immediately.
+3. Check the job’s status separately.
+4. Download the video when generation completes.
 
 Your application can keep running while the model works in the background. It can also recover a job after a restart because generation is attached to a persistent job ID rather than a long-lived connection.
 
@@ -60,7 +58,7 @@ This can be worthwhile for teams that already operate GPU infrastructure or requ
 
 ### Using one hosted API through OpenRouter
 
-We keep the generation lifecycle consistent across supported video models. The application uses the same API key, `POST /api/v1/videos` endpoint, job-status flow, and output-retrieval process whether the selected model is Seedance, Veo, Wan, or another model in the catalog.
+We keep the generation lifecycle consistent across supported video models. The application uses the same API key, `POST /api/v1/videos` endpoint, job-status flow, and output-retrieval process whether the selected model is Seedance, Veo, Wan, or another model in the catalog. The same pattern holds for [other modalities like chat, images, and embeddings](https://openrouter.ai/blog/insights/every-modality-one-api/), which run through the same base URL.
 
 The models still have different capabilities. One may support longer durations, while another offers additional aspect ratios, higher resolutions, audio generation, or provider-specific controls. We expose those differences through the video-model endpoint rather than forcing every model into an identical feature set.
 
@@ -110,7 +108,7 @@ The response includes each model’s supported durations, resolutions, aspect ra
 
 Send a POST request to `/api/v1/videos` with the video model. Include a prompt that describes what you want to generate.
 
-`model` is required on every request, and `prompt` is required for text-to-video. Models that support generating a video from image input alone can omit it. You can also provide optional settings such as duration, resolution, aspect ratio, audio generation, reference images, and a seed when the selected model supports them.
+`model` is required on every request, and `prompt` is required for text-to-video. Models that support [generating a video from image input](https://openrouter.ai/blog/insights/image-to-video-models-compared/) alone can omit it. You can also provide optional settings such as duration, resolution, aspect ratio, audio generation, [reference images](https://openrouter.ai/blog/insights/image-generation-models-compared/), and a seed when the selected model supports them.
 
 We’ll use the same prompt throughout the guide:
 
@@ -497,7 +495,7 @@ At the time of writing, the live model endpoint shows Seedance 2.0, Veo 3.1, and
 - Seedance 2.0 currently shows support for four- to 15-second durations and additional aspect ratios.
 - Wan 2.7 currently shows support for two- to 10-second durations and 720p or 1080p resolutions.
 
-A five-second request would validate against Seedance and Wan but fail on Veo. That’s why your application should query `/api/v1/videos/models` before submitting a request rather than assuming that settings accepted by one model will work on another. The numbers above are worth re-checking against that live endpoint before you rely on them, since model capabilities do change.
+A five-second request would validate against Seedance and Wan but fail on Veo. That’s why your application should query `/api/v1/videos/models` before submitting a request rather than assuming that settings accepted by one model will work on another. The numbers above are worth re-checking against that live endpoint before you rely on them, since model capabilities do change. If you need clips longer than 15 seconds, our [Seedance 2.5 review](https://openrouter.ai/blog/insights/seedance-2-5-review/) covers a model that runs to 30 seconds at up to 720p.
 
 The same endpoint also exposes `allowed_passthrough_parameters` for model-specific features. These are the keys you’re permitted to send inside the request’s `provider.options` object, which is keyed by provider slug, such as `provider.options["google-vertex"].parameters`. Only the options for the provider that serves your request are forwarded, and unrecognized keys are dropped. Veo, for example, currently lists controls such as `negativePrompt` and `enhancePrompt`, while Wan exposes options including `negative_prompt` and `prompt_extend`.
 
@@ -583,11 +581,11 @@ In Python, you could process a limited number of jobs with a thread pool or an a
 
 The exact implementation matters less than these rules:
 
-- Save each job ID before beginning to poll.
-- Limit the number of active polling and download operations.
-- Resume unfinished jobs after a worker restart.
-- Don’t resubmit jobs simply because the application restarted.
-- Move completed videos to your own storage promptly.
+1. Save each job ID before beginning to poll.
+2. Limit the number of active polling and download operations.
+3. Resume unfinished jobs after a worker restart.
+4. Don’t resubmit jobs simply because the application restarted.
+5. Move completed videos to your own storage promptly.
 
 The job ID is the durable link between your application and the generation already in progress. Treat it as part of your application state, not as a value that exists only inside one running process.
 
@@ -597,7 +595,7 @@ We’ve covered four steps, and they don’t change no matter which model you’
 
 Once the async lifecycle is right, the model becomes a setting instead of an architecture decision, whether you’re using the three models covered here or any model added later.
 
-If you’re picking a starting point, [browse the video model catalog](https://openrouter.ai/collections/video-models) to see pricing and capabilities side by side before committing to one.
+If you’re picking a starting point, [browse the video model catalog](https://openrouter.ai/collections/video-models) to see pricing and capabilities side by side before committing to one. If your project also needs still images, our [image generation API tutorial](https://openrouter.ai/blog/tutorials/image-generation/) covers the same prompt-to-local-file workflow.
 
 ## Frequently asked questions
 

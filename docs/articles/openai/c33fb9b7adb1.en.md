@@ -5,23 +5,19 @@ original_title: OpenAI Gym Beta
 url: https://openai.com/index/openai-gym-beta
 date: 2016-04-27
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: f874248fe8d7
+body_sha: b7fcce804677
 ---
-
-
-April 27, 2016
-
-Release
 
 # OpenAI Gym Beta
 
-Read Paper
+[Read Paper](https://arxiv.org/abs/1606.01540)
 
+![Openai Gym Beta](https://images.ctfassets.net/kftzwdyauwt9/68408b65-762f-4f71-2d3c9b2dc1da/0d9e1323c7225802bf1fd1ac15b5ad80/image-17.webp?w=3840&q=90&fm=webp)
 
-
+*Historical announcement: the features and offers below reflect the original 2016 public beta.*
 
 We’re releasing the public beta of OpenAI Gym, a toolkit for developing and comparing reinforcement learning (RL) algorithms. It consists of a growing suite of environments (from simulated robots to Atari games), and a site for comparing and reproducing results.
 
@@ -36,7 +32,7 @@ If you’d like to dive in right away, you can work through our [tutorial](https
 Reinforcement learning (RL) is the subfield of machine learning concerned with decision making and motor control. It studies how an agent can learn how to achieve goals in a complex, uncertain environment. It’s exciting for two reasons:
 
 - **RL is very general, encompassing all problems that involve making a sequence of decisions**: for example, controlling a robot’s motors so that it’s able to [run](https://gym.openai.com/envs/Humanoid-v0) and [jump](https://gym.openai.com/envs/Hopper-v0), making business decisions like pricing and inventory management, or playing [video games](https://gym.openai.com/envs#atari) and [board games](https://gym.openai.com/envs#board_game). RL can even be applied to supervised learning problems with [sequential](http://arxiv.org/abs/1511.06732) [or](http://arxiv.org/abs/0907.0786) [structured](http://arxiv.org/abs/1601.01705) outputs.
-- **RL algorithms have started to achieve good results in many difficult environments**. RL has a long history, but until recent advances in deep learning, it required lots of problem-specific engineering. DeepMind’s [Atari results](https://deepmind.com/dqn.html), [BRETT](http://news.berkeley.edu/2015/05/21/deep-learning-robot-masters-skills-via-trial-and-error/) from [Pieter Abbeel’s⁠](https://openai.com/index/welcome-pieter-and-shivon/) group, and [AlphaGo](https://googleblog.blogspot.com/2016/01/alphago-machine-learning-game-go.html) all used deep RL algorithms which did not make too many assumptions about their environment, and thus can be applied in other settings.
+- **RL algorithms have started to achieve good results in many difficult environments**. RL has a long history, but until recent advances in deep learning, it required lots of problem-specific engineering. DeepMind’s [Atari results](https://deepmind.com/dqn.html), [BRETT](http://news.berkeley.edu/2015/05/21/deep-learning-robot-masters-skills-via-trial-and-error/) from [Pieter Abbeel’s](https://openai.com/index/welcome-pieter-and-shivon/) group, and [AlphaGo](https://googleblog.blogspot.com/2016/01/alphago-machine-learning-game-go.html) all used deep RL algorithms which did not make too many assumptions about their environment, and thus can be applied in other settings.
 
 However, RL research is also slowed down by two factors:
 
@@ -53,7 +49,7 @@ OpenAI Gym provides a diverse suite of environments that range from easy to diff
 - [Algorithmic](https://gym.openai.com/envs#algorithmic): perform computations such as adding multi-digit numbers and reversing sequences. One might object that these tasks are easy for a computer. The challenge is to learn these algorithms purely from examples. These tasks have the nice property that it’s easy to vary the difficulty by varying the sequence length.
 - [Atari](https://gym.openai.com/envs#atari): play classic Atari games. We’ve integrated the [Arcade Learning Environment](http://www.arcadelearningenvironment.org/) (which has had a big impact on reinforcement learning research) in an [easy-to-install](https://github.com/openai/gym#atari) form.
 - [Board games](https://gym.openai.com/envs#board_games): play Go on 9x9 and 19x19 boards. Two-player games are fundamentally different than the other settings we’ve included, because there is an adversary playing against you. In our initial release, there is a fixed opponent provided by [Pachi](http://pachi.or.cz/), and we may add other opponents later (patches welcome!). We’ll also likely expand OpenAI Gym to have first-class support for multi-player games.
-- [2D and 3D robots](https://gym.openai.com/envs#mujoco): control a robot in simulation. These tasks use the [MuJoCo](https://www.mujoco.org/) physics engine, which was designed for fast and accurate robot simulation. Included are some environments from a recent [benchmark](http://arxiv.org/abs/1604.06778) by UC Berkeley researchers (who incidentally will be [joining us⁠](https://openai.com/index/team-plus-plus/) this summer). MuJoCo is proprietary software, but offers [free trial](https://www.roboti.us/trybuy.html) licenses.
+- [2D and 3D robots](https://gym.openai.com/envs#mujoco): control a robot in simulation. These tasks use the [MuJoCo](https://www.mujoco.org/) physics engine, which was designed for fast and accurate robot simulation. Included are some environments from a recent [benchmark](http://arxiv.org/abs/1604.06778) by UC Berkeley researchers (who incidentally will be [joining us](https://openai.com/index/team-plus-plus/) this summer). MuJoCo is proprietary software, but offers [free trial](https://www.roboti.us/trybuy.html) licenses.
 
 Over time, we plan to greatly expand this collection of environments. Contributions from the community are more than welcome.
 
@@ -69,10 +65,9 @@ We want OpenAI Gym to be a community effort from the beginning. We’ve starting
 
 - [NVIDIA](http://www.nvidia.com/): technical [Q&A](https://devblogs.nvidia.com/parallelforall/train-reinforcement-learning-agents-openai-gym) with John.
 - [Nervana](http://www.nervanasys.com/): implementation of a [DQN OpenAI Gym agent](http://www.nervanasys.com/openai).
-- [Amazon Web Services (AWS)](https://aws.amazon.com/): $250 credit vouchers for select OpenAI Gym users. If you have an evaluation demonstrating the promise of your algorithm and are resource-constrained from scaling it up, [ping us⁠](mailto:gym@openai.com) for a voucher. (While supplies last!)
+- [Amazon Web Services (AWS)](https://aws.amazon.com/): $250 credit vouchers for select OpenAI Gym users. If you have an evaluation demonstrating the promise of your algorithm and are resource-constrained from scaling it up, [ping us](mailto:gym@openai.com) for a voucher. (While supplies last!)
 
 During the public beta, we’re looking for feedback on how to make this into an even better tool for research. If you’d like to help, you can try your hand at improving the state-of-the-art on each environment, reproducing other people’s results, or even implementing your own environments. Also please join us in the [community chat](https://gym.openai.com/chat)!
-
 
 ## Authors
 

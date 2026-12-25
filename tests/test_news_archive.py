@@ -2465,7 +2465,14 @@ class TestTranslationSkipsIdentifiers(unittest.TestCase):
         pat = re.compile(r"克劳德|格罗克|格洛克|共纹|拥抱人脸|拥抱脸部|拥抱脸|抱脸|拥抱面"
                          r"|法学硕士|双子座|稳定扩散|变压器|扩散器|米斯特拉尔|迷你最大"
                          r"|索拉|反重力|变形金刚|活生生|拉古纳|元人工|公共人工智能|猎鹰"
-                         r"|贴片时间序列|双子座3|奥普斯|十四行诗|俳句")
+                         r"|贴片时间序列|双子座3|奥普斯"
+                         r"|(?:Claude|Anthropic)[\s·：:－-]*(?:十四行诗|俳句)"
+                         r"|(?:十四行诗|俳句)\s*[1-9]\d*(?:\.\d+)+", re.I)
+        # Sonnet / Haiku 同时是真实诗体；只有品牌或数字版本语境才算误译。
+        for text in ("Claude 十四行诗", "俳句 4.5", "Anthropic 俳句"):
+            self.assertIsNotNone(pat.search(text), text)
+        for text in ("献给另一台机器的十四行诗", "用十四行诗与俳句创作故事"):
+            self.assertIsNone(pat.search(text), text)
         # provider_profiles.py 自身是音译对照表（守卫定义），排除
         files = [root / "README.md", root / "llm-news-feeds.md"]
         files += sorted((root / "llm-news").glob("*.md"))

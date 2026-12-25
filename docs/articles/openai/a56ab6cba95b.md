@@ -5,22 +5,17 @@ original_title: Team++
 url: https://openai.com/index/team-plus-plus
 date: 2016-03-31
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 45f50c655918
+body_sha: 45268947a9bc
 ---
-
-
-March 31, 2016
-
-Company
-
-# 团队++
 
 过去几个月里，有一批非常优秀的人加入我们（而且我们仍在招聘）。欢迎大家！
 
-Illustration: Justin Jay Wang × DALL·E
+![DALL·E 2 生成的彩色人群穿过门廊的水彩画](https://images.ctfassets.net/kftzwdyauwt9/4c9dad6f-ee8a-4c6d-6d4ddfbdb65c/723578eb27f56db35bb3d62f6013354e/team-plus-plus.jpg?w=3840&q=90&fm=webp)
+
+插图：Justin Jay Wang × DALL·E
 
 
 ## 全职

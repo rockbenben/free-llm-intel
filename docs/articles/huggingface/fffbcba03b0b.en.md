@@ -5,30 +5,13 @@ original_title: NeoMME: an efficient Multimodal-native and Multilingual Encoder
 url: https://huggingface.co/blog/Hcompany/neomme
 date: 2026-09-03
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 3624bcbb4b63
+body_sha: 5b1e5ed75341
 ---
 
-# NeoMME: an efficient Multimodal-native and Multilingual Encoder
-
-Team
-
-Article
-
-					September 3, 2026
-
-
-
-
-
-
-
-
-
-
-[![Hugging Face](https://img.shields.io/badge/Collection-FFD21E?style=for-the-badge&logo=huggingface&logoColor=000)](https://hf.co/collections/Hcompany/neomme) [![Hugging Face Paper](https://img.shields.io/badge/HF_Paper-FFD21E?style=for-the-badge&logo=huggingface&logoColor=000)](https://huggingface.co/papers/2609.01657) [![arXiv](https://img.shields.io/badge/arXiv-2609.01657-b31b1b.svg?style=for-the-badge)](https://arxiv.org/abs/2609.01657)
+[Hugging Face](https://hf.co/collections/Hcompany/neomme) [Hugging Face Paper](https://huggingface.co/papers/2609.01657) [arXiv](https://arxiv.org/abs/2609.01657)
 
 ![NeoMME logo](https://github.com/tonywu71/colpali-cookbooks/blob/6ef1332da6bcb48c7ef1f19b25bfa555be7031a8/assets/neomme/neomme_logo.webp?raw=true)
 
@@ -52,11 +35,9 @@ Many recent visual document retrievers are adapted from pretrained generative vi
 
 ***NeoMME*** (pronounced "nee-oh-me", IPA /ˈniː.oʊ.mi/) is a multilingual, multimodal foundation encoder that generates vector representations for input text and/or images using a single Transformer encoder. It is not based on an existing pretrained vision tower, text encoder, or text decoder.
 
-Unlike dual-tower and VLM encoders,
+![Comparison of dual-tower, VLM, ModernVBERT, and NeoMME input paths](https://github.com/tonywu71/colpali-cookbooks/blob/481c6ec8866f6f5d39d2d9dd06b5547c2d9a67fa/assets/neomme/architecture.webp?raw=true)
 
-NeoMME
-
-processes image patches and text tokens in one bidirectional Transformer, without a pretrained vision tower or a pretrained text encoder or decoder.
+Unlike dual-tower and VLM encoders, *NeoMME* processes image patches and text tokens in one bidirectional Transformer, without a pretrained vision tower or a pretrained text encoder or decoder.
 
 Images and text use the same computational path, so *NeoMME* can more easily support pretraining, fine-tuning, parallelization, and serving across both modalities.
 
@@ -72,11 +53,9 @@ Images and text use the same computational path, so *NeoMME* can more easily sup
 - **A modern encoder stack:** *NeoMME* uses recent encoder improvements such as grouped-query attention, query-key normalization, gated attention, 2D rotary position embeddings, and squared-ReLU MLPs, among others.
 - **Multilingual text:** we trained a BPE tokenizer with a 131k-token vocabulary from scratch on multilingual text, code, mathematics, and machine-produced image transcripts.
 
-Alternating sliding-window and global-attention layers in the
+![Alternating sliding-window and global-attention layers in NeoMME](https://github.com/tonywu71/colpali-cookbooks/blob/481c6ec8866f6f5d39d2d9dd06b5547c2d9a67fa/assets/neomme/encoder-stack.webp?raw=true)
 
-NeoMME
-
-encoder stack.
+Alternating sliding-window and global-attention layers in the *NeoMME* encoder stack.
 
 ### Learning from images through masked text
 
@@ -84,11 +63,9 @@ We pretrain *NeoMME* from scratch as a discrete masked-diffusion text denoiser. 
 
 Multimodal examples use corruption rates between 0.3 and 1. The image patches remain visible while *NeoMME* reconstructs masked text. With light masking, the model can often recover a missing word from the surrounding text alone. For example, "cat" is a plausible completion of "The [MASK] sat on the mat," even without an image. But high masking forces the model to learn image-grounded descriptions with little to no signal from the non-masked input text tokens.
 
-Higher text corruption removes language-only shortcuts and encourages
+![Effect of text corruption on the textual and visual evidence available to NeoMME](https://github.com/tonywu71/colpali-cookbooks/blob/481c6ec8866f6f5d39d2d9dd06b5547c2d9a67fa/assets/neomme/masked-diffusion.webp?raw=true)
 
-NeoMME
-
-to use visible image evidence.
+Higher text corruption removes language-only shortcuts and encourages *NeoMME* to use visible image evidence.
 
 Pretraining mixes multilingual text, code, mathematics, natural images, and document images. Each model processes about 524 billion packed input tokens, including 290 billion tokens from text-only examples. This text budget is relatively small compared with ModernBERT's 2 trillion training token budget. Hence, we chose the NorMuon optimizer to improve data efficiency during training.
 
@@ -103,20 +80,21 @@ To get a meaningful downstream evaluation of the backbone, we fine-tune *NeoMME*
 - The dense head averages the backbone's hidden state vectors into a normalized vector (mean pooling). Dense embeddings are most common today: they are compact and work naturally with approximate nearest-neighbor (ANN) techniques for fast retrieval.
 - The late-interaction head projects each text token or image patch from the backbone's output hidden states to a 128-dimensional normalized vector. Compared to dense embeddings, the finer granularity preserves local matches between individual query tokens and image regions.
 
-Late-interaction and dense retrieval heads for both
+![Late-interaction and dense retrieval heads for NeoMME](https://github.com/tonywu71/colpali-cookbooks/blob/481c6ec8866f6f5d39d2d9dd06b5547c2d9a67fa/assets/neomme/retrieval-heads.webp?raw=true)
 
-NeoMME
+Late-interaction and dense retrieval heads for both *NeoMME* model sizes.
 
-model sizes.
-
-> Omar Khattab, who introduced late-interaction in ColBERT, explains why the term is more precise than "multi-vector." It describes the granularity and learnability of the scoring function, not simply the number of stored vectors.
-> To learn more about late-interaction, we recommend reading this crash course by Amélie Chatelain.
+> Omar Khattab, who introduced late-interaction in ColBERT, [explains why](https://x.com/lateinteraction/status/1894696983077785980) the term is more precise than "multi-vector." It describes the granularity and learnability of the scoring function, not simply the number of stored vectors.
+>
+> To learn more about late-interaction, we recommend reading [this crash course](https://meet.ameliechatelain.com/lectures/multi-vector-search/) by Amélie Chatelain.
 
 One *NeoMME*-Retriever forward pass returns both representations, which gives you flexibility no matter your use case and infrastructure. We recommend using late-interaction embeddings in general since they are more powerful and can be used easily with open-source libraries like [NextPlaid](https://github.com/lightonai/next-plaid). However, if you have a very large corpora, you can run a single forward pass with *NeoMME*-Retriever to get the dense embedding, retrieve a small number of documents through an ANN index, and then use late-interaction to rerank the retrieved candidates.
 
 ### Competitive retrieval at compact model sizes
 
 We report nDCG@10 on ViDoRe v3. *NeoMME*-Retriever-260M reaches 0.523, the highest score among evaluated models strictly below 800M parameters. It is within 0.002 nDCG@10 of ColQwen2.5 while using about 14× fewer parameters. *NeoMME*-Retriever-800M reaches 0.556, within 0.009 nDCG@10 of the similarly sized [Vultron Retriever Flash (0.8B)](https://huggingface.co/vultr/VultronRetrieverFlash-Qwen3.5-0.8B). Both *NeoMME*-Retriever models lie on the model-size Pareto frontier.
+
+![ViDoRe v3 nDCG@10 versus model size](https://github.com/tonywu71/colpali-cookbooks/blob/c5e737e7e474363822b6f2d95290c0120e0fa993/assets/neomme/vidore-v3-model-size.webp?raw=true)
 
 ViDoRe v3 nDCG@10 versus model size.
 
@@ -145,16 +123,14 @@ Late-interaction storage scales linearly with the number of vectors in the outpu
 
 To reduce the storage footprint of the late-interaction index, we combine two complementary compression methods:
 
-- [Hierarchical token pooling](https://www.answer.ai/posts/colbert-pooling.html) clusters similar document vectors in a given multi-vector embedding and replaces each cluster with its mean, hence reducing the number of vectors stored for each page.
-- [Asymmetric quantization](https://www.mixedbread.com/blog/asymmetric-quant) quantizes document embeddings to int8 or binary. Because query embeddings are not stored and only generated on-the-fly, they can be kept at a higher precision.
+1. [Hierarchical token pooling](https://www.answer.ai/posts/colbert-pooling.html) clusters similar document vectors in a given multi-vector embedding and replaces each cluster with its mean, hence reducing the number of vectors stored for each page.
+2. [Asymmetric quantization](https://www.mixedbread.com/blog/asymmetric-quant) quantizes document embeddings to int8 or binary. Because query embeddings are not stored and only generated on-the-fly, they can be kept at a higher precision.
 
 We tested this setup on ViDoRe v3. With a pooling factor 10 and int8 queries and documents, storage decreased from about 1.5 MB to 39 kB per page, a 39× reduction, while keeping more than 99% of the baseline nDCG@10. A more aggressive configuration uses pooling factor 8, int8 queries, and binary documents. That version uses 6 kB per page (255× smaller) and keeps more than 95% of the original retrieval quality.
 
-Quality and storage frontier for the
+![Quality and storage frontier for the NeoMME-260M late-interaction index](https://github.com/tonywu71/colpali-cookbooks/blob/481c6ec8866f6f5d39d2d9dd06b5547c2d9a67fa/assets/neomme/compression-frontier-260m.webp?raw=true)
 
-NeoMME
-
--260M late-interaction index on ViDoRe v3. Labels show pool factor, retained quality, compression, and storage.
+Quality and storage frontier for the *NeoMME*-260M late-interaction index on ViDoRe v3. Labels show pool factor, retained quality, compression, and storage.
 
 Users can pick a compression setting from that frontier based on storage budget and required retrieval quality.
 
@@ -164,17 +140,15 @@ Before you can search a corpus, a retriever model must turn your documents into 
 
 So we measured image encoding speeds for *NeoMME*-Retriever against other multimodal document retrievers. We used preprocessed image tensors and calibrated the batch size separately for each model and image size. At a matched 2048×2048 input size on one NVIDIA L40S, *NeoMME*-Retriever-260M encodes about 51 pages per second, nearly twice ColModernVBERT's 26 pages per second. Both 260M and 800M *NeoMME*-Retriever models are also faster than the other models we compared on smaller input images.
 
+![Document-encoding throughput across image resolutions on an NVIDIA L40S](https://github.com/tonywu71/colpali-cookbooks/blob/c5e737e7e474363822b6f2d95290c0120e0fa993/assets/neomme/indexing-throughput-l40s.webp?raw=true)
+
 Document-encoding throughput by retriever and input resolution on one NVIDIA L40S.
 
 ### Try *NeoMME*-Retriever yourself!
 
 *NeoMME*-Retriever ([260M](https://huggingface.co/Hcompany/NeoMME-260M-Retriever) and [800M](https://huggingface.co/Hcompany/NeoMME-800M-Retriever)) returns dense and multi-vector embeddings together. The example below scores two text queries against two document-page images with MeanMaxSim late interaction and dense cosine similarity.
 
-Click to see the complete 🤗
-
-transformers
-
-example snippet
+Click to see the complete 🤗 `transformers` example snippet
 
 ```
 # accelerate is an optional dependency needed only when using device_map="auto".
@@ -255,9 +229,9 @@ We provide separate [dense](https://huggingface.co/Hcompany/NeoMME-260M-Retrieve
 
 Visual document retrieval can be used as the first stage of a visual retrieval-augmented generation (RAG) system. Unlike text RAG, which retrieves extracted text chunks, visual RAG retrieves the original page images and sends them to a visual language model. The model can then use tables, plots, diagrams, and page layout that text extraction may flatten or omit. Here is how visual RAG works:
 
-- Indexing: Convert each PDF page to an image, generate an embedding with a retrieval model, and store the embeddings in a vector store.
-- Retrieval: Generate an embedding for the user's query with the same model and retrieve the top-k most relevant pages.
-- Generation: Append the images after the query in the chat message (*e.g.*, `{query}{img_1}{img_2}...{img_k}`) and send it to a VLM to generate the answer.
+1. Indexing: Convert each PDF page to an image, generate an embedding with a retrieval model, and store the embeddings in a vector store.
+2. Retrieval: Generate an embedding for the user's query with the same model and retrieve the top-k most relevant pages.
+3. Generation: Append the images after the query in the chat message (*e.g.*, `{query}{img_1}{img_2}...{img_k}`) and send it to a VLM to generate the answer.
 
 You can test visual RAG directly with *NeoMME*-Retriever in our HF Space: 🤗 [tonywu71/neomme-retriever-demo](https://huggingface.co/spaces/tonywu71/neomme-retriever-demo).
 
@@ -286,33 +260,3 @@ We release all *NeoMME* model checkpoints and a day-zero Hugging Face Transforme
       url={https://arxiv.org/abs/2609.01657},
 }
 ```
-
-### Community
-
-rafal007
-
-16 days ago
-
-Super artykuł
-
-Skeyij
-
-14 days ago
-
-Amazing
-
-
-
-
-
-
-
-
-
-## Models mentioned in this article 7
-
-## Spaces mentioned in this article 1
-
-## Papers mentioned in this article 1
-
-## Collections mentioned in this article 1

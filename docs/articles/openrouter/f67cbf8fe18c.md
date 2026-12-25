@@ -5,16 +5,14 @@ original_title: How to Build a Voice AI Agent
 url: https://openrouter.ai/blog/tutorials/build-voice-ai-agent
 date: 2026-11-10
 lang: zh
-captured: 2026-11-11
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: eddba098c66b
+body_sha: b18a817947b1
 ---
 
-OpenRouter ·11/10/2026
-
-![如何构建语音 AI agent](https://openrouter.ai/blog/images/build-voice-ai-agent.png)![如何构建语音 AI agent](https://openrouter.ai/blog/images/build-voice-ai-agent-dark.png)
+![如何构建语音 AI agent](https://openrouter.ai/blog/images/build-voice-ai-agent.png)
 
 语音 agent 要做的远不止给出一句漂亮回答。它得听懂对方说了什么，决定该做什么，调用需要的工具，还要在停顿变得尴尬之前重新开口。
 
@@ -22,7 +20,7 @@ OpenRouter ·11/10/2026
 
 在三次测试对话的全部 12 个回合里，服务器端首个音频的总体中位时间是 1.9 秒；按 10 月 8 日测试时的促销价计算，四回合对话每分钟处理语音约需 $0.013。
 
-## TL;DR
+## 要点
 
 - 文本转语音约占实测模型成本的 90%，因此语音回复的长度是这个 agent 一个重要的成本因素。
 - 在我们的测试里，按每回合一次 LLM 请求计算，服务器端首个音频的时间估计普通回合为 1.4 秒、工具回合为 2.4 秒。示例代码会多发出几次 LLM 请求，网络传输和播放也会额外耗时。
@@ -41,7 +39,7 @@ OpenRouter ·11/10/2026
 
 这次构建里，我们用[语音转文本 API](https://openrouter.ai/docs/guides/overview/multimodal/stt)转录来电者，用[带工具调用的 Chat Completions](https://openrouter.ai/docs/guides/features/tool-calling)处理对话和订位，再用[文本转语音 API](https://openrouter.ai/docs/guides/overview/multimodal/tts)生成语音回复。
 
-转录 API 返回 JSON 文本，语音 API 返回音频字节。我们的 Python 示例会把生成的音频存成 WAV 文件，稍后再用 LiveKit 处理实时音频和打断。
+转录 API 返回 JSON 文本，[语音 API 返回音频字节](https://openrouter.ai/blog/tutorials/text-to-speech/)。我们的 Python 示例会把生成的音频存成 WAV 文件，稍后再用 LiveKit 处理实时音频和打断。
 
 ## 用 Python 构建语音 agent
 
@@ -376,7 +374,7 @@ agent:  I can't send texts from here, but your
 
 另一个要点是：确保 agent 只确认真实发生过的操作。早期没有 book_table 的版本里，应用根本没建预订，agent 却会告诉来电者订位已确认。
 
-所以预订工具不能只是返回一个响应。接上真实预订系统后，它应该先核实空桌、保存订位，只有操作成功才返回确认。
+所以预订工具不能只是返回一个响应。接上真实预订系统后，工具应先核实空桌及用户确认，保证重复请求不会导致重复订位，并在成功写入后才返回确认。
 
 ## 语音 AI agent 有多快？
 
@@ -416,7 +414,7 @@ agent:  I can't send texts from here, but your
 
 成本明细依然有用。这段对话里 TTS 占了约 90% 的开销，所以把 agent 的语音回复压短，比小幅削减 LLM 的 token 用量更能省成本。
 
-你也可以查每条请求的实际花费。转录响应里带 usage.cost，语音响应则提供 X-Generation-Id 标头，可以借此通过我们的[生成元数据 API](https://openrouter.ai/docs/api/api-reference/generations/get-generation)取回成本。
+你也可以查每条请求的实际花费。[转录响应包含 usage.cost](https://openrouter.ai/blog/tutorials/transcription-on-openrouter/)，语音响应则提供 X-Generation-Id 标头，可以借此通过我们的[生成元数据 API](https://openrouter.ai/docs/api/api-reference/generations/get-generation)取回成本。
 
 ## 该用哪款语音转文本模型？
 
@@ -434,7 +432,7 @@ agent:  I can't send texts from here, but your
 | x-ai/grok-stt-1.0 | 86 | 264 ms | $0.10 |
 | deepgram/nova-3 | 83 | 83 ms | $0.26 |
 
-MAI-Transcribe 2 保住的事实最多，但 Scribe v2 只少一条，速度却快得多。Whisper Large V3 得分和 Scribe 持平，响应却更慢。对我们的预订 agent 来说，Scribe v2 在准确度和速度上平衡得不错，所以 Python 实现选了它。
+MAI-Transcribe 2 保住的事实最多，但 Scribe v2 只少一条，速度却快得多。Whisper Large V3 得分和 Scribe 持平，响应却更慢。对我们的预订 agent 来说，Scribe v2 在在这组样本的准确度和速度之间表现均衡，所以 Python 实现选了它。
 
 每款识别器都会在少见姓名上出错，即便电话号码转对了。比如 “Siobhan Okafor” 在转录里变成了 “Shioban Okafor”、“Siobhan O’Keefe” 和 “Siobhan Akhefer”。
 
@@ -471,7 +469,7 @@ MAI-Transcribe 2 保住的事实最多，但 Scribe v2 只少一条，速度却�
 | **模型** | **服务器返回首个字节的时间中位数** | **测试日成本 / 百万字符** |
 | --- | --- | --- |
 | Grok Voice TTS 1.0 | 80 ms | $15 |
-| Kokoro 82M | 98 ms | $0.62 |
+| Kokoro 82M | 98 ms | $0.99（核对时标价；测试日 $0.62） |
 | Deepgram Aura-2 | 236 ms | $30 |
 | Eleven Flash v2.5 | 275 ms | $20（促销价） |
 | Eleven v4 Turbo | 1,245 ms | $20（促销价） |

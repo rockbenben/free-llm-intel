@@ -5,14 +5,14 @@ original_title: NeoMME: an efficient Multimodal-native and Multilingual Encoder
 url: https://huggingface.co/blog/Hcompany/neomme
 date: 2026-09-03
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 60b53f40ed0b
+body_sha: 9bfccaa8a18e
 ---
 
-[![Hugging Face](https://img.shields.io/badge/Collection-FFD21E?style=for-the-badge&logo=huggingface&logoColor=000)](https://hf.co/collections/Hcompany/neomme) [![Hugging Face Paper](https://img.shields.io/badge/HF_Paper-FFD21E?style=for-the-badge&logo=huggingface&logoColor=000)](https://huggingface.co/papers/2609.01657) [![arXiv](https://img.shields.io/badge/arXiv-2609.01657-b31b1b.svg?style=for-the-badge)](https://arxiv.org/abs/2609.01657)
+[Hugging Face](https://hf.co/collections/Hcompany/neomme) [Hugging Face Paper](https://huggingface.co/papers/2609.01657) [arXiv](https://arxiv.org/abs/2609.01657)
 
 ![NeoMME logo](https://github.com/tonywu71/colpali-cookbooks/blob/6ef1332da6bcb48c7ef1f19b25bfa555be7031a8/assets/neomme/neomme_logo.webp?raw=true)
 
@@ -36,6 +36,8 @@ body_sha: 60b53f40ed0b
 
 ***NeoMME***（读作 "nee-oh-me"，IPA /ˈniː.oʊ.mi/）是一个多语言、多模态基础编码器，用单个 Transformer 编码器为输入文本和/或图像生成向量表征。它不基于任何已有的预训练视觉塔、文本编码器或文本解码器。
 
+![四种多模态编码器输入路径比较](https://github.com/tonywu71/colpali-cookbooks/blob/481c6ec8866f6f5d39d2d9dd06b5547c2d9a67fa/assets/neomme/architecture.webp?raw=true)
+
 不同于双塔和 VLM 编码器，NeoMME 在单个双向 Transformer 中处理图像 patch 与文本 token，没有预训练视觉塔，也没有预训练文本编码器或解码器。
 
 图像与文本使用同一计算路径，因此 *NeoMME* 可以更轻松地跨两种模态支持预训练、微调、并行化与服务。
@@ -52,6 +54,8 @@ body_sha: 60b53f40ed0b
 - **现代化的编码器栈**：*NeoMME* 使用了近期编码器改进，如 grouped-query attention、query-key 归一化、gated attention、2D 旋转位置编码、squared-ReLU MLP 等。
 - **多语言文本**：我们从零用多语言文本、代码、数学和机器生成的图像转录文本训练了一个 13.1 万词表的 BPE tokenizer。
 
+![NeoMME 编码器层](https://github.com/tonywu71/colpali-cookbooks/blob/481c6ec8866f6f5d39d2d9dd06b5547c2d9a67fa/assets/neomme/encoder-stack.webp?raw=true)
+
 NeoMME 编码器栈中滑动窗口层与全局注意力层交替排布。
 
 ### 通过掩码文本从图像中学习
@@ -59,6 +63,8 @@ NeoMME 编码器栈中滑动窗口层与全局注意力层交替排布。
 我们从头预训练 *NeoMME*，把它当作离散 masked-diffusion 文本去噪器。对每个纯文本样本，我们在 0 到 1 之间均匀采样一个破坏率，然后每个符合条件的文本 token 以该速率独立地被 mask。
 
 多模态样本的破坏率在 0.3 到 1 之间。当 *NeoMME* 重建被 mask 的文本时，图像 patch 保持可见。轻度 mask 时，模型常常只靠周边文本就能还原缺失的词。例如，即便没有图像，"cat" 也是 "The [MASK] sat on the mat" 的合理补全。但高强度 mask 迫使模型在几乎没有来自未 mask 文本 token 信号的情况下，学习扎根于图像的描述。
+
+![文本破坏率与视觉证据](https://github.com/tonywu71/colpali-cookbooks/blob/481c6ec8866f6f5d39d2d9dd06b5547c2d9a67fa/assets/neomme/masked-diffusion.webp?raw=true)
 
 更高的文本破坏率移除了「只靠语言」的捷径，促使 NeoMME 利用可见的图像证据。
 
@@ -75,16 +81,20 @@ NeoMME 编码器栈中滑动窗口层与全局注意力层交替排布。
 - dense 头把骨干的 hidden state 向量平均成一个归一化向量（mean pooling）。dense 嵌入是当今最常见的：它们紧凑，并且天然配合近似最近邻（ANN）技术做快速检索。
 - late-interaction 头把骨干输出 hidden states 中的每个文本 token 或图像 patch 投影为 128 维的归一化向量。相比 dense 嵌入，更细的粒度保留了单个查询 token 与图像区域之间的局部匹配。
 
+![两种 NeoMME 检索头](https://github.com/tonywu71/colpali-cookbooks/blob/481c6ec8866f6f5d39d2d9dd06b5547c2d9a67fa/assets/neomme/retrieval-heads.webp?raw=true)
+
 两个 *NeoMME* 尺寸的 late-interaction 与 dense 检索头。
 
-> 在 ColBERT 中提出 late-interaction 的 Omar Khattab 解释了为什么这个词比 "multi-vector" 更精确：它描述的是打分函数的粒度与可学习性，而不只是存储向量的数量。
-> 想更多了解 late-interaction，我们推荐 Amélie Chatelain 的这篇速成教程。
+> 在 ColBERT 中提出 late-interaction 的 Omar Khattab [解释了为什么](https://x.com/lateinteraction/status/1894696983077785980)这个词比 "multi-vector" 更精确：它描述的是打分函数的粒度与可学习性，而不只是存储向量的数量。
+> 想更多了解 late-interaction，我们推荐 Amélie Chatelain 的[这篇速成教程](https://meet.ameliechatelain.com/lectures/multi-vector-search/)。
 
 一次 *NeoMME*-Retriever 前向传播同时返回两种表征，让你无论什么用例和基础设施都有灵活选择。一般情况下我们推荐使用 late-interaction 嵌入，因为它们更强大，并且可以方便地配合 [NextPlaid](https://github.com/lightonai/next-plaid) 这类开源库。不过，如果你有非常大的语料库，可以用 *NeoMME*-Retriever 跑一次前向传播得到 dense 嵌入、通过 ANN 索引检索少量文档，再用 late-interaction 对检索到的候选重排。
 
 ### 紧凑模型尺寸下的有竞争力检索
 
 我们报告 ViDoRe v3 上的 nDCG@10。*NeoMME*-Retriever-260M 达到 0.523，是评测模型中严格小于 800M 参数里的最高分，比 ColQwen2.5 只差 0.002 nDCG@10，而参数量约为其 1/14。*NeoMME*-Retriever-800M 达到 0.556，与同尺寸的 [Vultron Retriever Flash (0.8B)](https://huggingface.co/vultr/VultronRetrieverFlash-Qwen3.5-0.8B) 相差 0.009 nDCG@10。两个 *NeoMME*-Retriever 模型都位于模型尺寸 Pareto 前沿上。
+
+![ViDoRe v3 nDCG@10与模型规模](https://github.com/tonywu71/colpali-cookbooks/blob/c5e737e7e474363822b6f2d95290c0120e0fa993/assets/neomme/vidore-v3-model-size.webp?raw=true)
 
 ViDoRe v3 nDCG@10 对比模型尺寸。
 
@@ -118,6 +128,8 @@ late-interaction 的存储随输出嵌入中向量数量线性增长。更高分
 
 我们在 ViDoRe v3 上测试了这个配置。池化因子 10、查询与文档均为 int8 时，存储从每页约 1.5 MB 降到 39 kB，压缩 39 倍，同时保留基线 nDCG@10 的 99% 以上。更激进的配置用池化因子 8、int8 查询、二值文档：每页 6 kB（缩小 255 倍），并保留原始检索质量的 95% 以上。
 
+![索引的质量与存储折中](https://github.com/tonywu71/colpali-cookbooks/blob/481c6ec8866f6f5d39d2d9dd06b5547c2d9a67fa/assets/neomme/compression-frontier-260m.webp?raw=true)
+
 NeoMME-260M 在 ViDoRe v3 上 late-interaction 索引的质量-存储前沿。标签显示池化因子、保留质量、压缩率与存储。
 
 用户可以基于存储预算和所需检索质量，从该前沿上选择一个压缩档位。
@@ -127,6 +139,8 @@ NeoMME-260M 在 ViDoRe v3 上 late-interaction 索引的质量-存储前沿。�
 在能搜索语料之前，检索模型必须先把你的文档转成嵌入，存进 Qdrant、Weaviate 或 Milvus 这样的向量库。编码更快意味着构建索引和添加新文档更快，从而降低所需的 GPU 在线时长和计算成本。
 
 于是我们测量了 *NeoMME*-Retriever 与其他多模态文档检索器的图像编码速度。我们使用预处理后的图像张量，并为每个模型、每种图像尺寸分别校准 batch size。在一块 NVIDIA L40S 上、以匹配的 2048×2048 输入尺寸，*NeoMME*-Retriever-260M 每秒编码约 51 页，接近 ColModernVBERT 26 页/秒的两倍。在较小的输入图像上，260M 和 800M 两个 *NeoMME*-Retriever 模型也都快于其他对比模型。
+
+![不同分辨率文档编码吞吐](https://github.com/tonywu71/colpali-cookbooks/blob/c5e737e7e474363822b6f2d95290c0120e0fa993/assets/neomme/indexing-throughput-l40s.webp?raw=true)
 
 一块 NVIDIA L40S 上按检索器与输入分辨率统计的文档编码吞吐。
 

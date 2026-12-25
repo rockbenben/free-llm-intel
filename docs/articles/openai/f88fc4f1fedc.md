@@ -5,16 +5,14 @@ original_title: Vixen and Keyhole Panda: China-linked cyber operations
 url: https://openai.com/index/disrupting-malicious-uses-of-ai-vixen-keyhole-panda
 date: 2025-06-01
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 42980963acb4
+body_sha: 6fb15eddf997
 ---
 
-# Vixen 与 Keyhole Panda：中国关联的网络行动
-
-OpenAI 封禁了与多个被公开归因于中华人民共和国的威胁行为者关联的账号——其用 AI 支持漏洞研究、脚本编写、翻译和行动排障。
+OpenAI 封禁了与多个被公开认定与中华人民共和国有关联的威胁行为者关联的账号——其用 AI 支持漏洞研究、脚本编写、翻译和行动排障。
 
 *本案例研究最初发表于 OpenAI [2025 年 6 月](https://cdn.openai.com/threat-intelligence-reports/5f73af09-a3a3-4a55-992e-069237681620/disrupting-malicious-uses-of-ai-june-2025.pdf)报告。*
 
@@ -24,7 +22,7 @@ OpenAI 封禁了与多个被公开归因于中华人民共和国的威胁行为�
 
 ## 行为
 
-这些威胁行为者用中文和英文与我们的模型交互。我们观察到的活动来自相同网络，但按行为可分为不同子集。
+这些威胁行为者用中文和英文与我们的模型交互。我们观察到的活动来自相同网络，但按行为可分为不同活动组。
 
 一个子集用我们的模型辅助开展与开源调研相关的行为，对象为若干关注实体与技术主题。在技术性较强的模型交互中，威胁行为者用我们的模型修改脚本或排查系统配置问题。此类活动涉及 reNgine——一个面向 Web 应用的自动化侦察框架——以及用于绕过登录机制、截获授权令牌的 Selenium 自动化。
 
@@ -52,4 +50,4 @@ OpenAI 封禁了与多个被公开归因于中华人民共和国的威胁行为�
 
 ## 影响
 
-我们禁用了与该活动关联的全部账号，并向行业伙伴共享了相关指标。虽然本次调查对一张 PRC 关联威胁行为者网络及其行动工作流——包括工具开发、开源调研和基础设施画像——提供了异乎寻常的广泛可见性，但我们没有发现证据表明访问我们的模型给了这些行为者无法从多个公开资源获取的新能力或新方向。
+我们禁用了与该活动关联的全部账号，并向行业伙伴共享了相关指标。虽然本次调查对一张 PRC 关联威胁行为者网络及其行动工作流——包括工具开发、开源调研和基础设施画像——提供了较为全面的了解，但我们没有发现证据表明访问我们的模型给了这些行为者无法从多个公开资源获取的新能力或新方向。

@@ -5,18 +5,20 @@ original_title: Ray Serve: Advancing Flexibility with Async Inference, Custom Re
 url: https://anyscale.com/blog/ray-serve-autoscaling-async-inference-custom-routing
 date: 2025-11-11
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: e45fcd61c191
+body_sha: 3a9d9d1c2b4c
 ---
 
 # Ray Serve：以异步推理、自定义请求路由与自定义扩缩推进灵活性
 
-作者：Abrar Sheikh、Harshit Agarwal 和 Akshay Malik | 2025 年 11 月 11 日
+作者：[Abrar Sheikh](https://www.anyscale.com/blog?author=abrar-sheikh)、[Harshit Agarwal](https://www.anyscale.com/blog?author=harshit-agarwal) 和 [Akshay Malik](https://www.anyscale.com/blog?author=akshay-malik) | 2025 年 11 月 11 日
 
 过去一年，**Ray Serve** 已成为团队把多模态 AI 负载——从 LLM 到语音分析、视频流水线——送上生产的首选。
+
+![ray serve 更新](https://images.ctfassets.net/xjan103pcp94/68MhkRCeollpbt5Hi3ONXO/54c7ba20f250cb6793812b83cedac362/export_-_ray_serve.001.png)
 
 *ray serve 更新*
 
@@ -58,7 +60,7 @@ Ray Serve 在这些阶段上提供**统一控制**，处理路由、自动扩缩
 
 Fano AI——一家服务多语种联络中心的香港语言 AI 公司——在 Ray Serve + Kubernetes（经 KubeRay）上运行重型音频流水线（ASR、说话人核验与 LLM 分析）。
 
-> "异步推理对我们必不可少：处理数小时的音频上传与通话后分析，请求才不会超时。进度可跟踪，我们可以安全重试或恢复而不阻塞在线流量。" —— Sam Broughton，Fano AI
+> "异步推理对我们必不可少：处理数小时的音频上传与通话后分析，请求才不会超时。进度可跟踪，我们可以安全重试或恢复而不阻塞在线流量。" —— Sam Broughton，[Fano AI](https://fano.ai)
 
 **工作原理：**
 
@@ -91,7 +93,7 @@ Fano AI——一家服务多语种联络中心的香港语言 AI 公司——在
 5@task_consumer(task_processor_config=processor_config)
 6class SimpleConsumer:
 7    @task_handler(name="process_request")
-8    def process_request(self, data): 
+8    def process_request(self, data):
 9        return f"processed: {data}"
 ```
 
@@ -123,6 +125,8 @@ Fano AI——一家服务多语种联络中心的香港语言 AI 公司——在
 ```
 
 这会搭起两个 deployment——一个负责入队请求并响应状态查询，另一个负责轮询消息队列并执行你的处理逻辑。
+
+![Ray Serve - 路由](https://images.ctfassets.net/xjan103pcp94/3gb24eJwSyRsQKYpHUYBeg/8475b43f07834fd43b7ae92b8a970d7d/diagram.png)
 
 *Ray Serve - 路由*
 
@@ -194,6 +198,8 @@ Ray Serve 的默认路由算法基于各副本的请求数。但有些应用的�
 10class MyApp:
 ```
 
+![Ray Serve - 自定义路由](https://images.ctfassets.net/xjan103pcp94/5nPLBmNGGrwC3LyWva5asy/f52811d822f9175fc3a560a5f74ef49c/image_30.png)
+
 *Ray Serve - 自定义路由*
 
 *文档：*[Custom Request Router 指南](https://docs.ray.io/en/master/serve/advanced-guides/custom-request-router.html)
@@ -258,6 +264,8 @@ Ray Serve 的自定义自动扩缩支持是与 Huawei 合作开发的。我们�
 
 如果你愿意贡献普遍适用的自定义路由或扩缩策略，请到 Slack 或 GitHub 上联系我们。
 
+![Ray Serve - 自定义自动扩缩](https://images.ctfassets.net/xjan103pcp94/jhQEv1nQx8LKTZr9sHj0f/9120bfebef864d4d34a5dd05a25f5838/image_31.png)
+
 *Ray Serve - 自定义自动扩缩*
 
 📘 *文档：*[Custom Autoscaling Policies](https://docs.ray.io/en/master/serve/advanced-guides/advanced-autoscaling.html#custom-autoscaling-policies)
@@ -265,6 +273,8 @@ Ray Serve 的自定义自动扩缩支持是与 Huawei 合作开发的。我们�
 ## 外部扩缩：自带你的逻辑
 
 虽然 Ray Serve 的内建自动扩缩与自定义策略提供了灵活的指标驱动扩缩，但在某些场景你想完全掌控——基于外部数据源与系统扩缩。这正是 External Scaling 的用武之地。该功能将在 Ray 2.52（alpha）引入：External Scaling API 让你以编程方式调整 Serve 应用中任意 deployment 的副本数。与运行在 Serve 控制循环内的自动扩缩不同，外部扩缩由你自己的脚本或服务驱动——非常适合预测式或事件触发的扩缩。
+
+![Ray Serve - 外部扩缩](https://images.ctfassets.net/xjan103pcp94/Ob8XVZ4zClL0VbnDaO8f7/bfa0b73332a79d9fcdf0b202e24581e5/image_32.png)
 
 *Ray Serve - 外部扩缩*
 

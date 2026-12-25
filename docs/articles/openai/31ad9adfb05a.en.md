@@ -5,19 +5,13 @@ original_title: Gym Retro
 url: https://openai.com/index/gym-retro
 date: 2018-05-25
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 7d7b9b8cc380
+body_sha: 545cba755498
 ---
 
-
-May 25, 2018
-
-Release
-
-# Gym Retro
-
+![A colorful collage of square-dimension moving 2D video game interfaces](https://images.ctfassets.net/kftzwdyauwt9/6b6e589c-881e-4e54-495c70c78931/531069d4302b4832fc1106be9f08ba4b/image_138.png?w=3840&q=90&fm=webp)
 
 We’re releasing the full version of [Gym Retro](https://github.com/openai/retro), a platform for reinforcement learning research on games. This brings our publicly-released game count from around 70 Atari games and 30 Sega games to over 1,000 games across a variety of backing emulators. We’re also releasing the tool we use to add new games to the platform.
 
@@ -29,16 +23,17 @@ The ongoing [Retro Contest](https://contest.openai.com/) (ending in a couple wee
 
 ## Integration tool
 
+[View this component on the original page](https://openai.com/index/gym-retro/#integration-tool)
 
 We’re also releasing the tool we use to integrate new games. Provided you have the ROM for a game, this tool lets you easily create save states, find memory locations, and design scenarios that reinforcement learning agents can then solve. We’ve written an [integrator’s guide](https://retro.readthedocs.io/en/latest/integration.html) for people looking to add support for new games.
 
 The integration tool also supports recording and playing movie files that save all the button inputs to the game. These files are small because they only need the starting state and sequence of button presses, as opposed to storing each frame of the output. Movie files like these are useful for visualizing what your reinforcement learning agent is doing as well as storing human input to use as training data.
 
-
 ## Reward farming
 
 While developing Gym Retro we’ve found numerous examples of games where the agent learns to farm for rewards (defined as the increase in game score) rather than completing the implicit mission. In the above clips, characters in *Cheese Cat-Astrophe (left)* and *Blades of Vengeance (right)* become trapped in infinite loops because they’re able to rapidly accrue rewards that way. This highlights a [phenomenon](https://blog.openai.com/faulty-reward-functions/) we’ve discussed previously: the relatively simple reward functions we give to contemporary reinforcement learning algorithms, for instance by maximizing the score in a game, can lead to undesirable behaviors.
 
+[View this component on the original page](https://openai.com/index/gym-retro/#reward-farming)
 
 For games with dense (frequent and incremental) rewards where most of the difficulty comes from needing fast reaction times, reinforcement learning algorithms such as PPO do very well.
 
@@ -46,8 +41,7 @@ In a game such as Gradius (pictured on the right), you get points for each enemy
 
 For games that have a sparse reward or require planning more than a few seconds into the future, existing algorithms have a hard time. Many of the games in the Gym Retro dataset have a sparse reward or require planning, so tackling the full dataset will likely require new techniques that have not been developed yet.
 
-If you are excited about conducting research on transfer learning and meta-learning with an unprecedentedly large dataset, then consider [joining OpenAI⁠](https://openai.com/careers/).
-
+If you are excited about conducting research on transfer learning and meta-learning with an unprecedentedly large dataset, then consider [joining OpenAI](https://openai.com/careers/).
 
 ## Authors
 

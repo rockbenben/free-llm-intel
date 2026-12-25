@@ -5,22 +5,20 @@ original_title: Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt L
 url: https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts
 date: 2026-12-18
 lang: zh
-captured: 2026-12-19
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 39ed750d952b
+body_sha: 586189c45c7a
 ---
 
 # 使用 NVIDIA Nemotron 3.5 Transcribe 进行阿拉伯语 ASR：提示词语言为何重要
 
-企业 + 文章
-
-发布于 2026 年 12 月 18 日
-
 如果提示已经写明“仅使用阿拉伯文字”，那么这条指令用英语写还是用阿拉伯语写，结果会有差别吗？
 
 做阿拉伯语转写时，两种写法都值得试一试。在包含 6,189 个片段的 SADA 测试集上，使用阿拉伯语指令时，NVIDIA Nemotron 3.5 Transcribe 的词错误率（WER）**降低了 19.9%**。后续实验表明，准确率的改善既与指令所用语言有关，也与具体措辞有关。
+
+[观看原始视频](https://cdn-uploads.huggingface.co/production/uploads/69d3b8f1ff3dcb003329920a/x9qvJGM0IgYF76w4iGqBV.mp4)
 
 对同一段阿拉伯语录音，英文提示生成了泰米尔文字。阿拉伯语提示生成的转写文本经过归一化后与参考文本一致。
 
@@ -210,16 +208,3 @@ Nemotron 3.5 Transcribe 是一款可在 Hugging Face 上获取的开放权重模
 - 使用排行榜的 [`eval.py`](https://github.com/Natural-Language-Processing-Elm/open_universal_arabic_asr_leaderboard/blob/main/eval.py)评估自有运行结果，并在 [Open Universal Arabic ASR Leaderboard](https://huggingface.co/spaces/elmresearchcenter/open_universal_arabic_asr_leaderboard)上比较模型。
 - 通过 [Fine-Tuning NVIDIA Nemotron for Saudi Arabic Dialects](https://developer.nvidia.com/blog/fine-tuning-nvidia-nemotron-for-saudi-arabic-dialects-with-a-path-to-other-languages/)将模型适配沙特方言。这是一套面向 Nemotron 3.5 ASR、使用 SADA 的 NeMo 工作流。
 - 通过 [How to Fine-Tune Nemotron 3.5 ASR for Your Language, Domain, or Accent](https://huggingface.co/blog/nvidia/fine-tuning-nemotron-35-asr)，将同样的方法用于其他方言和领域。
-
-
-
-
-
-
-
-
-
-
-
-
-### 社区

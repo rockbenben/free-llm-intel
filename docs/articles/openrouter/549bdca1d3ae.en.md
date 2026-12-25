@@ -5,17 +5,15 @@ original_title: How to Connect SillyTavern to OpenRouter (2026 Guide)
 url: https://openrouter.ai/blog/tutorials/sillytavern-openrouter
 date: 2026-06-18
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 5f40d74cdae9
+body_sha: 8d7c78ee4197
 ---
 
-# How to Connect SillyTavern to OpenRouter (2026 Guide)
+![How to Connect SillyTavern to OpenRouter (2026 Guide)](https://openrouter.ai/blog/images/sillytavern-openrouter.png)
 
-OpenRouter ·6/18/2026 · Updated 9/24/2026
-
-Using several AI models in SillyTavern normally means signing up with Anthropic, Google, Mistral, and a few others separately, each with its own account and often a $20 per month subscription. One OpenRouter key replaces that with a single credit balance and [300+ models](https://openrouter.ai/models) from 70+ providers in one SillyTavern dropdown. Many are free to start, and you can be chatting in about five minutes.
+Using several AI models in SillyTavern normally means signing up with Anthropic, Google, Mistral, and a few others separately, each with its own account and often a $20 per month subscription. One OpenRouter key replaces that with a single credit balance and [hundreds of models](https://openrouter.ai/models) from 80+ providers in one SillyTavern dropdown. Many are free to start, and you can be chatting in about five minutes.
 
 This guide covers the connection steps, the roleplay models to try, the settings that actually matter, and fixes for the errors SillyTavern users hit most. The same key also works in coding agents and editors, see [how to use OpenRouter with any coding agent](https://openrouter.ai/blog/tutorials/any-coding-agent/).
 
@@ -23,11 +21,11 @@ This guide covers the connection steps, the roleplay models to try, the settings
 
 Work in SillyTavern’s API Connections panel. The goal is to point SillyTavern at OpenRouter, verify your key, pick a model, and send one test message before a longer chat.
 
-- Open the API Connections panel (the plug icon in the top bar) and set **API Type** to Chat Completion.
-- Set **Chat Completion Source** to OpenRouter.
-- Click **Authorize** to create a key through the OAuth flow, or generate one at [openrouter.ai/settings/keys](https://openrouter.ai/settings/keys) and paste it into the API key field.
-- Click **Connect** and wait for SillyTavern to verify the key.
-- Pick a model from the dropdown, then click **Test Message**.
+1. Open the API Connections panel (the plug icon in the top bar) and set **API Type** to Chat Completion.
+2. Set **Chat Completion Source** to OpenRouter.
+3. Click **Authorize** to create a key through the OAuth flow, or generate one at [openrouter.ai/settings/keys](https://openrouter.ai/settings/keys) and paste it into the API key field.
+4. Click **Connect** and wait for SillyTavern to verify the key.
+5. Pick a model from the dropdown, then click **Test Message**.
 
 Send that test message before you commit to a long session. A successful Connect only proves SillyTavern can verify your key. Generation can still fail if the model is unavailable, the provider route can’t serve the request, the slug is wrong, your account can’t reach that model, or your prompt exceeds the model’s context window.
 
@@ -52,16 +50,16 @@ DeepSeek V3.2 is the cheap, reliable default for long scenes. For more expressiv
 
 | Model slug | Context | In / Out per 1M | Free variant | Best for |
 | --- | --- | --- | --- | --- |
-| `deepseek/deepseek-v3.2` | 131K | $0.23 / $0.34 | No | Cheap, coherent default for long sessions |
+| `deepseek/deepseek-v3.2` | 164K | $0.28 / $0.42 | No | Cheap, coherent default for long sessions |
 | `deepseek/deepseek-r1-0528` | 164K | $0.50 / $2.15 | No | Reasoning-heavy scenes and planning |
-| `sao10k/l3.3-euryale-70b` | 131K | $0.65 / $0.75 | No | Characterful RP prose with a long window |
-| `gryphe/mythomax-l2-13b` | 4K | $0.06 / $0.06 | No | Classic budget workhorse, tiny context |
+| `sao10k/l3.1-euryale-70b` | 131K | $0.85 / $0.85 | No | Characterful RP prose with a long window |
+| `gryphe/mythomax-l2-13b` | 8K | $0.08 / $0.11 | No | Classic budget workhorse, tiny context |
 | `aion-labs/aion-rp-llama-3.1-8b` | 32K | $0.80 / $1.60 | No | Purpose-built roleplay tune, lightweight |
 | `nousresearch/hermes-4-405b` | 131K | $1.00 / $3.00 | No | Complex cards, strict instruction following |
-| `z-ai/glm-4.6` | 203K | $0.43 / $1.74 | No | Strong general model |
+| `z-ai/glm-4.6` | 205K | $0.55 / $2.20 | No | Strong general model |
 | `mistralai/mistral-large-2512` | 262K | $0.50 / $1.50 | No | Polished paid option, less filtered |
 
-Prices and context windows verified against the OpenRouter catalog on 2026-06-16. Per-token rates change, so confirm on the model’s page before a long session.
+Prices and context windows verified against the OpenRouter catalog on 2026-10-20. Per-token rates change, so confirm on the model’s page before a long session.
 
 Free variants come and go without the model itself changing, and they often run smaller context windows than the paid version. That’s the usual reason a character card starts forgetting mid-scene. Before you build a setup around any free model, check [openrouter.ai/models?q=free](https://openrouter.ai/models?q=free) and confirm the exact `:free` slug is still live.
 
@@ -71,7 +69,7 @@ Start with settings that keep the chat stable, then tune once the connection is 
 
 - Turn streaming on so replies appear as the model generates them.
 - Set the context length slider to the model’s real window from the table above. Free variants are smaller, so check the catalog page, not a third-party guide.
-- Leave fallback providers enabled for reliability. Disable them only when you need to control exactly which provider serves the request.
+- Leave [fallback providers](https://openrouter.ai/blog/insights/model-routing/) enabled for reliability. Disable them only when you need to control exactly which provider serves the request.
 - Use [prompt caching](https://openrouter.ai/docs/guides/best-practices/prompt-caching) for long-running characters with a big system prompt or repeated lorebook context. It doesn’t make requests free, but it cuts the cost of repeated input across turns.
 
 Two routing suffixes go on the end of a model slug. `:nitro` sorts to the fastest provider; `:floor` sorts to the cheapest. Both map to OpenRouter’s [provider routing](https://openrouter.ai/docs/guides/routing/provider-selection) sort options. For long sessions with a fixed character card, `:floor` plus prompt caching meaningfully reduces cost. For time-sensitive generation, reach for `:nitro`.
@@ -80,7 +78,7 @@ One billing note on streaming: aborting a stream stops processing and billing on
 
 ## Keep roleplay chats private
 
-OpenRouter privacy comes down to two layers: what OpenRouter stores, and what the provider serving your request stores. OpenRouter doesn’t store prompts or responses unless you opt into logging, though it keeps usage metadata like token counts and latency. The downstream provider has its own retention policy, which is why routing controls matter.
+OpenRouter privacy comes down to two layers: what OpenRouter stores, and what the provider serving your request stores. OpenRouter doesn’t store prompts or responses unless you opt into logging or content is flagged for CSAM review, though it keeps usage metadata like token counts and latency. The downstream provider has its own retention policy, which is why routing controls matter.
 
 Enable [Zero Data Retention](https://openrouter.ai/docs/guides/routing/provider-selection) to route only to providers that don’t store prompts or responses, per request or account-wide. OpenRouter may offer a small discount for opting into prompt and completion logging; most roleplay users should leave it off rather than expose character cards and chat histories to logs.
 

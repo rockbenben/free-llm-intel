@@ -5,21 +5,15 @@ original_title: Modular: Structured Mojo Kernels Part 1
 url: https://www.modular.com/blog/structured-mojo-kernels-part-1-peak-performance-half-the-code
 date: 2026-03-05
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: e2eb14014cea
+body_sha: d57b86d41e30
 ---
 
-March 5, 2026
+Fabio Riccardi, Modular Kernel Team
 
-# Structured Mojo Kernels Part 1 - Peak Performance, Half the Code
-
-Fabio Riccardi
-
-Modular Kernel Team
-
-Engineering
+![](https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/69a8746e3157610591420126_Gemini_Generated_Image_q348bqq348bqq348.jpeg)
 
 ## GPU programming doesn't have to be this hard
 
@@ -35,15 +29,13 @@ Structured Mojo Kernels are the practical result. They are a set of APIs built a
 
 💡
 
-Try this yourself: All Mojo kernels mentioned in this series are available in the
-
-Modular repository
-
-.
+Try this yourself: All Mojo kernels mentioned in this series are available in the [Modular repository](https://github.com/modular/modular).
 
 ## The solution: structured kernel architecture
 
 Structured Mojo Kernels organize kernel logic into three core components, unified by a shared configuration layer and a shared data management layer.
+
+![Structured Kernel Architecture](https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/69a24ce17a28546386ee768b_Structured_Kernel_Architecture-2026-02-27-171856.png)
 
 Structured Kernel Architecture
 
@@ -71,9 +63,7 @@ In conventional kernel development, adding block-scaled quantization means writi
 
 With structured components, those changes are almost all localized in a single place: the “payload” structure representing the data passed between the components.
 
-mojo
-
-```
+```mojo
 # Monolithic Kernel: Scattered changes across 3000+ lines
 
 # Structured Kernel: Localized changesstruct BlockScaledTilePayload[...](TilePayload):
@@ -91,9 +81,7 @@ The same principle scales to entirely different kernel types. We recently built 
 
 To see why structure matters, here’s what pipeline setup looks like in a real CUTLASS SM100 kernel. The kernel must initialize 6 separate pipeline objects, each with explicit role assignment, arrival counts, transaction bytes, and barrier configuration:
 
-c++
-
-```
+```c++
 // CUTLASS SM100 kernel: pipeline setup.
 // Each pipeline needs: Params struct, role assignment per warp category,
 // arrival counts, transaction bytes, initializing warp ID, and construction.
@@ -213,9 +201,7 @@ var load_order_barrier = LoadOrderBarrier(smem.get_load_order_barrier().ptr)
 
 In structured Mojo kernels, role assignment and arrival counts are encoded in compile-time parameters, eliminating them from the kernel body entirely. The same pipeline setup that required 100+ lines of explicit configuration in CUTLASS becomes:
 
-mojo
-
-```
+```mojo
 # Structured Mojo: pipeline setup
 var tile_payload = Self.TilePayload(smem.act_tiles(), smem.filter_tiles())
 var input_pipeline = Self.InputTilePipeline(
@@ -229,9 +215,7 @@ The type system carries the configuration. No role assignment, no arrival counts
 
 The biggest source of bugs in GPU kernels is pipeline synchronization. In the CUTLASS MMA warp, the programmer manually allocates TMEM, acquires and commits pipeline stages, and handles a multi-step deallocation sequence:
 
-c++
-
-```
+```c++
 // CUTLASS SM100 kernel: MMA warp
 else if (is_participant.mma) {
   // Manual TMEM allocation
@@ -290,9 +274,7 @@ Every `producer_acquire` must pair with a `producer_commit`. The cleanup sequenc
 
 In structured Mojo kernels, context managers make incorrect synchronization unrepresentable:
 
-mojo
-
-```
+```mojo
 # Structured Mojo: MMA warp
 if WarpRole.is_mma():
     var tmem = Self.Tmem.allocate(smem.pipelines.tmem_addr())
@@ -348,36 +330,13 @@ When you do need to go lower, when a specific kernel demands something the struc
 This post introduced the architecture and the motivation. The next three posts get into the specifics:
 
 - [**Part 2: The Three Pillars.**](https://www.modular.com/blog/structured-mojo-kernels-part-2-the-three-pillars) TileIO, TilePipeline, and TileOp explained with real code: how each component works, why the interfaces are designed the way they are, and how they compose into a complete kernel.
-- [**Part 3: Composition in Practice**](https://www.modular.com/blog/structured-mojo-kernels-part-3-composition-in-practice)**.** Extending the architecture for conv2d, block-scaled matmul, and other demanding kernel variants.
-- [**Part 4: Portability and the Road Ahead**](https://www.modular.com/blog/structured-mojo-kernels-part-4-portability-and-the-road-ahead)**.** How the same structured patterns map onto NVIDIA Blackwell and AMD MI300X, and what changes when the underlying hardware does.
+- [**Part 3: Composition in Practice**](https://www.modular.com/blog/structured-mojo-kernels-part-3-composition-in-practice). Extending the architecture for conv2d, block-scaled matmul, and other demanding kernel variants.
+- [**Part 4: Portability and the Road Ahead**](https://www.modular.com/blog/structured-mojo-kernels-part-4-portability-and-the-road-ahead). How the same structured patterns map onto NVIDIA Blackwell and AMD MI300X, and what changes when the underlying hardware does.
 
 ## TL;DR
 
-- **Production GPU kernels are hard to write and harder to maintain.** Modern hardware demands explicit software orchestration of pipelines, barriers, and memory. Existing frameworks respond with enormous complexity.
-- **Structured Mojo Kernels separate concerns.** TileIO, TilePipeline, and TileOp each own one responsibility with clean interfaces between them. Changes stay localized. New kernel variants compose from existing components.
-- **Context managers eliminate synchronization bugs.** The `with` blocks that manage pipeline transitions make incorrect ordering unrepresentable in source code.
-- **Zero-cost abstractions are real.** Mojo’s compile-time metaprogramming and RAII patterns make the structure disappear at runtime. 48% less code, identical performance.
-- **Lightweight, portable, and open.** ~7K lines of library code, runs on NVIDIA and AMD, available in the [Modular repository](https://github.com/modular/modular).
-
-## Read more from Modular
-
-View all blogs
-
-Modular and Qualcomm: Same code, new silicon
-
-August 18, 2026
-
-Why LLM Inference Needs a New Kind of Router - Part 3
-
-June 5, 2026
-
-Three trends from MLSys 2026
-
-May 29, 2026
-
-Build the future of AI with Modular
-
-
-
-- ![Person with blonde hair using a laptop with an Apple logo.](https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/68cc733ff9050921bab7782c_emoji-dev.png)Sign up todaySignup to our Cloud Platform today to get started easily.[Sign Up](https://docs.modular.com/max/get-started)
-- ![Magnifying glass emoji with black handle and round clear lens.](https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/68cc733fb111718bbd49ca31_emoji-zoom.png)Browse open modelsBrowse our model catalog, or deploy your own custom model[Browse models](https://www.modular.com/models)
+1. **Production GPU kernels are hard to write and harder to maintain.** Modern hardware demands explicit software orchestration of pipelines, barriers, and memory. Existing frameworks respond with enormous complexity.
+2. **Structured Mojo Kernels separate concerns.** TileIO, TilePipeline, and TileOp each own one responsibility with clean interfaces between them. Changes stay localized. New kernel variants compose from existing components.
+3. **Context managers eliminate synchronization bugs.** The `with` blocks that manage pipeline transitions make incorrect ordering unrepresentable in source code.
+4. **Zero-cost abstractions are real.** Mojo’s compile-time metaprogramming and RAII patterns make the structure disappear at runtime. 48% less code, identical performance.
+5. **Lightweight, portable, and open.** ~7K lines of library code, runs on NVIDIA and AMD, available in the [Modular repository](https://github.com/modular/modular).

@@ -5,11 +5,11 @@ original_title: How to distribute hyperparameter tuning using Ray Tune
 url: https://anyscale.com/blog/how-to-distribute-hyperparameter-tuning-using-ray-tune
 date: 2022-02-15
 lang: zh
-captured: 2026-10-25
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 2d49667de4ed
+body_sha: 3c5034056fe8
 ---
 
 # 如何使用 Ray Tune 分布式调优超参数
@@ -195,8 +195,6 @@ Ray Tune 现在会根据我们计算机的架构（CPU 数量和每个 CPU 的�
 
 ![blog-distrubuted-hyperparameter-tuning-processing](https://images.ctfassets.net/xjan103pcp94/4BkQcFkzVe4ZYUrov8NzZ3/ceeea98bfc3feca6b43ef52168defdff/blog-distrubuted-hyperparameter-tuning-processing.png)
 
-blog-distrubuted-hyperparameter-tuning-processing
-
 首先，我们需要安装 Ray 模块。在控制台 CLI 里输入下面的命令：
 
 `$ pip install ray`
@@ -204,7 +202,7 @@ blog-distrubuted-hyperparameter-tuning-processing
 请注意，本次练习中，参与集群的所有节点必须保证环境完全一致，这一点非常关键。要特别留意 Ray 和 XGBoost 的版本。本教程中的代码是在以下版本上测试的：
 
 ```
-1$ pip show ray 
+1$ pip show ray
 2Name: ray
 3Version: 1.7.0
 4
@@ -260,12 +258,12 @@ blog-distrubuted-hyperparameter-tuning-processing
 32    x_test = test_df.drop('label', axis=1).values
 33
 34    # define the train set and test set
-35    # in principle the test (valid) data is not used later, 
+35    # in principle the test (valid) data is not used later,
 36    # so we minimize the size to just 5%.
 37    x_train, x_val, y_train, y_val = train_test_split(x, y, test_size=0.05)
 38    print("Shapes - X_train: ", x_train.shape, ", X_val: ", x_val.shape, ", y_train: ", y_train.shape, ", y_val: ", y_val.shape)
 39
-40    # numpy arrays are not accepted in params attributes, 
+40    # numpy arrays are not accepted in params attributes,
 41    # so we use python comprehension notation to build lists
 42    params = {'max_depth': [3, 6, 10, 15],
 43              'learning_rate': [0.01, 0.1, 0.2, 0.3, 0.4],
@@ -276,7 +274,7 @@ blog-distrubuted-hyperparameter-tuning-processing
 48              'num_class': [10]
 49              }
 50
-51    # define the booster classifier indicating the objective as 
+51    # define the booster classifier indicating the objective as
 52    # multiclass "multi:softmax" and try to speed up execution
 53    # by setting parameter tree_method = "hist"
 54    xgbclf = xgb.XGBClassifier(objective="multi:softmax",
@@ -332,7 +330,7 @@ blog-distrubuted-hyperparameter-tuning-processing
 在本地搭建 Ray 集群的一个简单办法是：从命令行手动启动头节点，再把 worker 挂上去：
 
 ```
-1$ ray start --head --port=6379 
+1$ ray start --head --port=6379
 2Local node IP: 192.168.0.196
 32021-10-19 23:38:33,209	INFO services.py:1252 -- View the Ray dashboard at http://127.0.0.1:8265
 4
@@ -370,8 +368,8 @@ Ray 集群跑起来之后，我们只需要在其中一个节点上运行 Python
 ```
 1INFO worker.py:827 -- Connecting to existing Ray cluster at address: 192.168.0.196:6379
 2.
-3. 
-4. 
+3.
+4.
 5Accuracy:  0.82
 6Total elapsed time:  315.5932471752167
 7Best params from main function:  {'max_depth': 3, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.6, 'colsample_bylevel': 0.9, 'n_estimators': 1000, 'num_class': 10}

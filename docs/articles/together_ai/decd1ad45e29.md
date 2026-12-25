@@ -5,24 +5,18 @@ original_title: Qwen3 TTS is now available on Together AI
 url: https://www.together.ai/blog/qwen3-tts
 date: 2026-11-20
 lang: zh
-captured: 2026-11-21
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 159e5cc43539
+body_sha: 903d7d453644
 ---
 
+# Qwen3 TTS is now available on Together AI
 
-模型库
-
-发布于 11/20/2026
-
-# Qwen3 TTS 现已在 Together AI 上线
+作者：Anthony Ji, Charles Duong, Sebastien Beurnier, Sahil Yadav, Sonny Khan
 
 在整个产品里沿用同一个声音，用一句自然语言指令改变它的语气，还能在 10 种语言之间切换，首个音频最快 97ms 返回。
-
-- 作者：Anthony Ji、Charles Duong、Sebastien Beurnier、Sahil Yadav、Sonny Khan
-- 本文中的链接[在 VoiceFinder 中对比声音](https://voicefinder.together.ai/)[Qwen3 TTS 模型页](https://www.together.ai/models/qwen3-tts-12hz-1-7b)[文本转语音文档](https://docs.together.ai/docs/text-to-speech)[Qwen 在 Hugging Face 上的 model card](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice)
 
 摘要
 
@@ -285,5 +279,3 @@ Qwen3 TTS 在 Together Serverless Inference 上每 1M 字符收费 \$20。该模
 ### Qwen3 TTS 是开源的吗？
 
 是。Qwen 以 Apache 2.0 许可发布了 Qwen3 TTS 12Hz 1.7B，权重在 Hugging Face 上。
-
-## 相关文章

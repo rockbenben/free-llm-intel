@@ -5,19 +5,18 @@ original_title: Distilling Kimi-K3.1-Pro into Qwen3.8-27B: Teaching a model a ne
 url: https://www.together.ai/blog/distilling-kimi-into-qwen
 date: 2026-11-26
 lang: zh
-captured: 2026-11-27
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 6604035b90cb
+body_sha: d15d2f52e7fe
 ---
 
 # 把 Kimi-K3.1-Pro 蒸馏进 Qwen3.8-27B：教模型一门新语言
 
-Qwen3.8-27B 被要求输出 Lao 时，用 Thai 作答了。我们用 Together Post-Training 把 Kimi-K3.1-Pro 的 Lao 译文蒸馏进它，达到了 teacher 得分的 93%，而 Thai 完好无损。
+作者：Zain Hasan, Sonny Khan
 
-- 作者：Zain Hasan、Sonny Khan
-- 本文链接：[GitHub 上的 distillation cookbook](https://github.com/togethercomputer/post-training-cookbook/tree/main/post_training_cookbook/distillation)[Together Post-Training](https://www.together.ai/post-training)[Qwen3.8-27B](https://www.together.ai/models/qwen3-8-27b)[Kimi-K3.1-Pro](https://www.together.ai/models/kimi-k3-1-pro)
+Qwen3.8-27B 被要求输出 Lao 时，用 Thai 作答了。我们用 Together Post-Training 把 Kimi-K3.1-Pro 的 Lao 译文蒸馏进它，达到了 teacher 得分的 93%，而 Thai 完好无损。
 
 摘要
 

@@ -17,6 +17,20 @@ import fulltext
 
 
 STATE = Path("ops/article-reviews.json")
+BLOCKED_REASONS = {"source-identity", "missing-material", "scope"}
+
+
+def valid_decision(item: dict) -> bool:
+    """Reviewed/excluded/blocked are explicit decisions, never inferred from HTTP status."""
+    evidence = urlsplit(item.get("evidence", ""))
+    status = item.get("status")
+    reason = item.get("reason", "")
+    return (bool(item.get("note", "").strip())
+            and evidence.scheme == "https" and bool(evidence.netloc)
+            and bool(re.fullmatch(r"[0-9a-f]{64}", item.get("revision", "")))
+            and ((status == "reviewed" and not reason)
+                 or (status == "blocked" and reason in BLOCKED_REASONS)
+                 or (status == "excluded" and reason == "non-article")))
 
 
 def fingerprint(*files: Path) -> str:
@@ -83,7 +97,9 @@ def build_queue(root: Path, decisions: dict, *, vendor: str = "", include_native
         elif re.search(r"!\[[^]\n]*\]\(\)", fulltext._qc_without_code(body)):
             marks.append("missing-image-url")
         rows.append(dict(path=path, source=source, reference=en.relative_to(root).as_posix() if en.is_file() else "",
-                         revision=rev, status=status, signals=marks, evidence=(old or {}).get("evidence", ""),
+                         revision=rev, status=status, signals=marks,
+                         reason=(old or {}).get("reason", "") if status in {"blocked", "excluded"} else "",
+                         evidence=(old or {}).get("evidence", ""),
                          note=(old or {}).get("note", "")))
     return sorted(rows, key=lambda r: (not bool(r["signals"]), r["path"]))
 
@@ -92,7 +108,9 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--vendor", default="")
     ap.add_argument("--limit", type=int, default=25, help="0 prints the entire selected queue")
-    ap.add_argument("--all", action="store_true", help="also show reviewed and blocked rows")
+    selection = ap.add_mutually_exclusive_group()
+    selection.add_argument("--all", action="store_true", help="show every status including excluded rows")
+    selection.add_argument("--blocked", action="store_true", help="show only unresolved held rows, with evidence-gap reasons")
     ap.add_argument("--include-native", action="store_true", help="queue correctly marked Chinese originals for media and layout review too")
     ap.add_argument("--json", action="store_true", help="print structured data rather than text")
     args = ap.parse_args(argv)
@@ -102,22 +120,25 @@ def main(argv: list[str] | None = None) -> int:
     state = root / STATE
     decisions = json.loads(state.read_text(encoding="utf-8")) if state.is_file() else {}
     for path, item in decisions.items():
-        evidence = urlsplit(item.get("evidence", ""))
-        if (item.get("status") not in {"reviewed", "blocked"} or not item.get("note", "").strip()
-                or evidence.scheme != "https" or not evidence.netloc
-                or len(item.get("revision", "")) != 64):
+        if not valid_decision(item):
             ap.error(f"incomplete review record: {path}")
     rows = build_queue(root, decisions, vendor=args.vendor, include_native=args.include_native)
     counts = dict(Counter(row["status"] for row in rows))
-    selected = [row for row in rows if args.all or row["status"] in ("pending", "stale")]
+    blocked_reasons = dict(Counter(row["reason"] for row in rows if row["status"] == "blocked"))
+    selected = [row for row in rows if args.all or row["status"] in (
+        ("blocked",) if args.blocked else ("pending", "stale"))]
+    if args.blocked:
+        selected.sort(key=lambda row: (row["reason"] == "scope", row["reason"] != "missing-material", row["path"]))
     if args.limit:
         selected = selected[:args.limit]
     if args.json:
-        print(json.dumps({"counts": counts, "articles": selected}, ensure_ascii=False, indent=2))
+        print(json.dumps({"counts": counts, "blocked_reasons": blocked_reasons, "articles": selected}, ensure_ascii=False, indent=2))
     else:
         print(" | ".join(f"{k}={v}" for k, v in sorted(counts.items())) or "No review candidates.")
+        if blocked_reasons:
+            print("Blocked: " + " | ".join(f"{k}={v}" for k, v in sorted(blocked_reasons.items())))
         for row in selected:
-            marks = ", ".join(row["signals"])
+            marks = ", ".join(filter(None, [row["reason"], *row["signals"]]))
             print(f"{row['status']} {row['path']} {row['source']}" + (f" [{marks}]" if marks else ""))
     return 0
 

@@ -15,11 +15,9 @@
       <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Together AI adds native SkyPilot support for GPU Clusters</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/63fead2cdcbe&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/63fead2cdcbe&amp;lang=en">English</a></p>
-<p>GPU 集群</p>
-<p>发布于 2026 年 12 月 21 日</p>
 <h1>Together AI 增加了对 GPU 集群的原生 SkyPilot 支持</h1>
+<p>作者：Vinamra Jain (Together AI), Romil Bhardwaj (SkyPilot), Hope Wang (SkyPilot)</p>
 <p>只需一条命令，即可将 Together GPU 集群接入 SkyPilot，并在几分钟内完成训练、强化学习、批量推理和模型服务的启动。</p>
-<ul><li>作者：Vinamra Jain（Together AI）、Romil Bhardwaj（SkyPilot）、Hope Wang（SkyPilot）</li><li>本文链接：<a href="https://www.together.ai/gpu-clusters">Together GPU 集群</a><a href="https://docs.together.ai/docs/skypilot-on-gpu-clusters">Together AI：SkyPilot 集成</a><a href="https://docs.skypilot.ai/en/latest/getting-started/installation.html#together-ai">SkyPilot：Together AI 安装指南</a><a href="https://docs.skypilot.ai/en/latest/examples/index.html">SkyPilot：示例库</a></li></ul>
 <p>摘要</p>
 <ul><li><strong>一条命令完成连接。</strong> Together CLI 通过一条命令写入集群的 kubeconfig 上下文，SkyPilot 便可在该集群上调度 Pod。</li><li><strong>一行配置启用 InfiniBand。</strong> 在 SkyPilot 任务中设置 network_tier: best，即可为多节点作业提供 InfiniBand 设备及相应的 NCCL 设置。</li><li><strong>gpt-oss 微调方案。</strong> SkyPilot 的四种方案可直接在 Together 集群上运行，涵盖双 H100 上的 LoRA 微调到四个配备 8×H200 的节点上的全量微调。</li><li><strong>使用 SkyPilot Pools 进行批量推理。</strong> 资源池保持工作节点就绪，预先安装所需库并下载模型，然后从队列分发作业。</li></ul>
 <p>我们很高兴地宣布，Together GPU 集群现已原生支持 <a href="https://skypilot.ai/">SkyPilot</a>。前沿 AI 团队现在只需一条命令，就能将 Together 集群接入 SkyPilot，并在数分钟内在其上运行训练、强化学习、批量推理与模型服务。</p>
@@ -82,8 +80,7 @@ sky jobs queue</code></pre>
 <p>Together GPU 集群</p>
 <p>在 Together GPU 集群上运行 SkyPilot</p>
 <p>只需一条命令，即可将集群接入 SkyPilot，并在其上运行训练、强化学习、批量推理与模型服务。</p>
-<p>探索 GPU 集群</p>
-<h2>相关文章</h2>]]></content:encoded>
+<p>探索 GPU 集群</p>]]></content:encoded>
     </item>
     <item>
       <title>我们如何管理 ZDR 提示的生命周期</title>
@@ -92,10 +89,8 @@ sky jobs queue</code></pre>
       <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：How we manage the lifecycle of ZDR prompts</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/84023ad888d5&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/84023ad888d5&amp;lang=en">English</a></p>
-<p>﻿公司动态</p>
-<p>发布于 2026 年 12 月 21 日</p>
 <h1>我们如何管理 ZDR 提示的生命周期</h1>
-<ul><li>作者：Vipul Ved Prakash</li></ul>
+<p>作者：Vipul Ved Prakash | 2026 年 12 月 21 日</p>
 <h2>为什么需要 ZDR</h2>
 <p>随着 AI 被部署到企业和消费应用中，推理请求可能携带敏感数据、个人数据和有价值的数据。上下文窗口不断扩大，agent 系统也越来越深入企业数据，数据风险随之上升。agent 会读取代码仓库、文档、工单、内部计划和数据库。每次调用工具都会扩充它的上下文，而这些上下文又会随每一次推理请求一起发送。日积月累，agent 仅仅是在完成日常工作，就可能将一家企业相当一部分知识产权传给 AI 服务。</p>
 <p>我们认为，推理平台应该让你能控制发给模型以及由模型返回的数据。因此，我们在推理端点提供零数据保留（Zero Data Retention，ZDR）支持，并力求覆盖范围广、运行机制透明。</p>
@@ -124,8 +119,7 @@ sky jobs queue</code></pre>
 <p><strong>开关 ZDR：</strong>组织管理员在网页控制台的设置 → 常规 → 隐私 → 提示存储中管理 ZDR。关闭提示存储后，ZDR 将适用于此后发出的所有推理请求。创建新账号时，<strong>ZDR 默认启用</strong>。</p>
 <p><strong>删除数据：</strong>如果你的组织之前开启过提示存储，可以在设置中删除已保存的请求数据，也可以向我们的隐私团队提交请求。<a href="https://docs.together.ai/docs/administration/privacy#delete-stored-data">了解详情</a>。</p>
 <p><strong>控制 Serverless 上的 KV 缓存共享</strong>：如果希望更精细地控制提示缓存，可以在 Serverless 请求中传入 <code>cache_salt</code> 参数，把缓存的复用范围限定在特定工作负载内。在专用端点上，也可以关闭前缀缓存。</p>
-<p><strong>企业定制要求：</strong>如有定制的企业要求或数据处理条款，请联系我们的团队。我们的 <a href="https://docs.together.ai/docs/administration/zero-data-retention">ZDR 文档</a>、<a href="https://www.together.ai/privacy">隐私政策</a>和<a href="https://trust.together.ai/">信任中心</a>提供了关于安全控制措施的更多信息。</p>
-<h2>相关文章</h2>]]></content:encoded>
+<p><strong>企业定制要求：</strong>如有定制的企业要求或数据处理条款，请联系我们的团队。我们的 <a href="https://docs.together.ai/docs/administration/zero-data-retention">ZDR 文档</a>、<a href="https://www.together.ai/privacy">隐私政策</a>和<a href="https://trust.together.ai/">信任中心</a>提供了关于安全控制措施的更多信息。</p>]]></content:encoded>
     </item>
     <item>
       <title>多集群是起点，而不是终点</title>
@@ -134,11 +128,9 @@ sky jobs queue</code></pre>
       <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Multi-cluster is where you start, not where you end up</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/2a5db315a1e1&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/2a5db315a1e1&amp;lang=en">English</a></p>
-<p>模型塑造</p>
-<p>发布于 2026 年 12 月 18 日</p>
 <h1>多集群是起点，而不是终点</h1>
+<p>作者：Gleb Vazhenin, Arseniy Belorukov, Gleb Khaykin</p>
 <p>你可能坐拥一千块 GPU，却还是跑不了一个需要十六个节点的作业。</p>
-<ul><li>作者：Gleb Vazhenin、Arseniy Belorukov、Gleb Khaykin</li><li>文中链接：<a href="https://www.together.ai/post-training">Together AI 后训练</a> <a href="https://www.together.ai/gpu-clusters">Together GPU Clusters</a></li></ul>
 <p>摘要</p>
 <ul><li><strong>起点：</strong> 多节点训练依赖单个数据中心内部的 InfiniBand，因此基于这类硬件构建的服务从一开始就得面向多个集群。</li><li><strong>数据平面：</strong> 接入一个用于微调的集群，只要在登记表里加一条记录并同步；各组件会自行安装到启用了该组件的集群。</li><li><strong>布局：</strong> 每种工作负载使用自己的专属集群。通过 Together GPU Clusters 按需创建集群，还能在运行中调整规模。</li><li><strong>扩缩容：</strong> 队列里尚未调度的作业决定要接入多少 GPU，工作完成后再归还这些算力。</li></ul>
 <p>数据中心内部，各节点通过 InfiniBand 互联，我们的多节点训练靠的就是这套网络。数据中心之间没有这种连接。一个作业若需要十六个节点全速互通，就得在同一栋楼里凑齐十六个，不能去隔壁再借四个。</p>
@@ -190,8 +182,7 @@ sky jobs queue</code></pre>
 <p>Together GPU Clusters</p>
 <p>为每种工作负载分配独立的 GPU 集群</p>
 <p>跨区域按需创建集群，运行中即可调整规模。</p>
-<p>了解 GPU Clusters</p>
-<h2>相关文章</h2>]]></content:encoded>
+<p>了解 GPU Clusters</p>]]></content:encoded>
     </item>
     <item>
       <title>多教师策略内蒸馏（MOPD）</title>
@@ -200,11 +191,9 @@ sky jobs queue</code></pre>
       <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Multi-teacher on-policy distillation (MOPD)</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/093d42b7f3af&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/093d42b7f3af&amp;lang=en">English</a></p>
-<p>Model Shaping</p>
-<p>发布于 12/16/2026</p>
 <h1>多教师策略内蒸馏（MOPD）</h1>
+<p>作者：Zain Hasan</p>
 <p>在 Qwen3.8-27B 上完成的一套完整 MOPD 方案：将三个 GRPO 专家蒸馏到一个学生模型中，全程只用一台 Together AI 后训练资源。</p>
-<ul><li>作者Zain Hasan</li><li>本文链接<a href="https://github.com/togethercomputer/post-training-cookbook/tree/main/post_training_cookbook/mopd">GitHub 上的 MOPD cookbook</a><a href="https://arxiv.org/abs/2606.30406">Ma 等人的 MOPD 论文</a><a href="https://www.together.ai/models/qwen3-8-27b">Qwen3.8-27B</a><a href="https://docs.together.ai/docs/post-training/deployment">部署检查点</a></li></ul>
 <p>摘要</p>
 <ul><li><strong>方法：</strong> MOPD 用 RL 为每个领域训练一个专家，然后学生通过策略内蒸馏向所有专家学习，每个答案都由其所属领域的专家评分。</li><li><strong>结果：</strong> 在 Qwen3.8-27B 上经过 50 步蒸馏后，学生在每位专家各自领域内的得分与该专家相差不超过 1.5 分。</li><li><strong>注意：</strong> 学生还从它的指令遵循教师那里继承了一处奖励作弊，因此在融合专家之前请先阅读专家的输出。</li><li><strong>成本：</strong> 整套方案在一台 Together AI 后训练资源上运行约 101 分钟，GPU 费用约 \$122。</li></ul>
 <p>后训练是基础模型获得特定技能的过程，例如解数学题、遵循格式指令或完成谜题。许多模型需要在多个领域进行多轮后训练，而将不同领域训练进同一个模型大致有两种方式：</p>
@@ -371,8 +360,7 @@ result = train(
 <p>每一步都会把各领域的反向 KL、token 份额和策略内准确率写入该次运行的 <code>metrics.jsonl</code>，此外还有示例答案和留出评估。cookbook README 的 MOPD 一节介绍了会话上限、检查点处理和失败模式。要部署学生，请按<a href="https://docs.together.ai/docs/post-training/deployment">部署检查点</a>中所述部署它的推理检查点。</p>
 <p>Together Post-Training</p>
 <p>把你的专家蒸馏成一个学生</p>
-<p>从本文的 recipe 出发，在同一台模型资源上训练专家、运行融合并完成评估。</p>
-<h2>相关文章</h2>]]></content:encoded>
+<p>从本文的 recipe 出发，在同一台模型资源上训练专家、运行融合并完成评估。</p>]]></content:encoded>
     </item>
     <item>
       <title>Moonshot Kimi K3.1 Pro API：定价、微调与代码</title>
@@ -381,11 +369,9 @@ result = train(
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Moonshot Kimi K3.1 Pro API: pricing, fine-tuning and code</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/428d8dfc95fc&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/428d8dfc95fc&amp;lang=en">English</a></p>
-<p>模型库</p>
-<p>发布于 12/7/2026</p>
 <h1>Moonshot Kimi K3.1 Pro API：定价、微调与代码</h1>
+<p>作者：Sonny Khan</p>
 <p>Kimi K3.1 Pro 是 Moonshot AI 的开放权重模型，拥有 1M token 的上下文窗口，在 Together AI 上每 1M 输入 token 的定价是 $2.00。本指南覆盖 token 成本与任务成本，也就是我们实际发起并跑过的那些请求各自花了多少钱；随后再讲一讲如何用 Together Post-Training 来做训练：训练有哪几种方法可供选择、价格是多少，以及你最后会拿到什么样的 adapter。</p>
-<ul><li>作者Sonny Khan</li><li>本文中的链接：<a href="https://api.together.ai/playground/moonshotai/Kimi-K3.1-Pro">Kimi K3.1 Pro 在体验广场中的页面</a><a href="https://www.together.ai/models/kimi-k3-1-pro">Kimi K3.1 Pro 的模型详细信息页面</a><a href="https://www.together.ai/pricing">Together AI 的定价与费率页面</a><a href="https://www.kimi.ai/blog/kimi-k3-1-pro">Moonshot AI 的官方发布公告</a><a href="https://www.together.ai/post-training">Together Post-Training</a><a href="https://docs.together.ai/docs/post-training/supported-models">文档里受 Post-Training 支持的模型列表</a><a href="https://docs.together.ai/docs/inference/chat/prompt-caching">文档里关于 prompt caching 的说明</a></li></ul>
 <p>简要答案</p>
 <ul><li><strong>Kimi K3.1 Pro 是什么：</strong> Kimi K3.1 Pro 是 Moonshot AI 的开放权重模型，由 Kimi K3 后训练而来，拥有 1M token 的上下文窗口，并且同时支持文本输入与图片输入这两种模态。</li><li><strong>Kimi K3.1 Pro API 定价：</strong> 在 Together AI 上，Kimi K3.1 Pro 每 1M 输入 token 收费 $2.00，每 1M 缓存输入 token 收费 $0.20，每 1M 输出 token 收费 $10.00。</li><li><strong>如何调用：</strong> 带上你的 API key，把模型字符串 <code>moonshotai/Kimi-K3.1-Pro</code> 发送到 Together Serverless Inference 上的 chat completions API 即可，不需要再额外配置别的东西。</li><li><strong>微调 Kimi K3.1 Pro：</strong> Together Post-Training 可以用监督微调、也可以用强化学习，在 Kimi K3.1 Pro 上训练 LoRA adapter。一个 model resource 的价格，等于每 GPU 小时 $11.00 乘以它所持有的 GPU 数量；训练结束之后，你把训练好的 adapter 下载下来。</li></ul>
 <p><a href="https://www.together.ai/models/kimi-k3-1-pro">Kimi K3.1 Pro</a> 是 Moonshot AI 推出的模型，上下文窗口为 1M token，你可以在 Together Serverless Inference 上用模型字符串 <code>moonshotai/Kimi-K3.1-Pro</code> 调用它。本指南先说明这个模型到底是什么，再说明它按 token 计费和按任务计费分别要花多少钱，其中包含我们实测到的缓存结果与长上下文结果。接着，本指南把这个模型与 Kimi K3 放在一起对比，并给出我们实际跑过的五个请求及其代码：一次 chat completion、一次工具调用、一次图片请求、一次结构化输出，以及一次流式回复。最后一节讲如何在 Together Post-Training 上训练 Kimi K3.1 Pro：训练有哪些方法、一个 model resource 要花多少钱，以及你最终会拿到什么样的 adapter。</p>
@@ -652,8 +638,7 @@ print(f&quot;{estimate.price_per_hour:.2f} {estimate.currency}/hour&quot;)</code
 <h3>Kimi K3.1 Pro 在 Together AI 上如何计费？</h3>
 <p>Together AI 上的 Kimi K3.1 Pro 在 serverless 推理上按 token 计费，输入、缓存输入与输出 token 各有各的单价。推理 token 计入输出 token 之内，而每条回复的 usage 块都会报告每一个计数，所以你可以直接从自己收到的回复里算出这次请求的成本。</p>
 <h3>在哪里可以试用 Kimi K3.1 Pro？</h3>
-<p>你可以在 Together AI 体验广场 <code>https://api.together.ai/playground/moonshotai/Kimi-K3.1-Pro</code> 试用 Kimi K3.1 Pro，也可以用 API key 调用模型字符串 <code>moonshotai/Kimi-K3.1-Pro</code>。</p>
-<h2>相关文章</h2>]]></content:encoded>
+<p>你可以在 Together AI 体验广场 <code>https://api.together.ai/playground/moonshotai/Kimi-K3.1-Pro</code> 试用 Kimi K3.1 Pro，也可以用 API key 调用模型字符串 <code>moonshotai/Kimi-K3.1-Pro</code>。</p>]]></content:encoded>
     </item>
     <item>
       <title>StepFun Step 5 API：定价、上下文窗口与代码</title>
@@ -662,11 +647,10 @@ print(f&quot;{estimate.price_per_hour:.2f} {estimate.currency}/hour&quot;)</code
       <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：StepFun Step 5 API: pricing, context window and code</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/45584c001d9b&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/45584c001d9b&amp;lang=en">English</a></p>
-<p>模型库</p>
-<p>发布于 12/5/2026</p>
 <h1>StepFun Step 5 API：定价、上下文窗口与代码</h1>
+<p>作者：Sonny Khan</p>
+<p>相关资料：<a href="https://docs.together.ai/docs/serverless-models">Serverless models in the docs</a></p>
 <p>Step 5 是 StepFun 面向 agentic 任务的旗舰模型，在 Together AI 上提供 1M token 的上下文窗口。本指南介绍该模型、每 token 及每项任务的费用，以及我们实际运行的请求。</p>
-<ul><li>作者：Sonny Khan</li><li>本文链接：<a href="https://api.together.ai/playground/stepfun-ai/Step-5">playground 中的 Step 5</a><a href="https://www.together.ai/models/step-5">Step 5 模型页面</a><a href="https://www.together.ai/pricing">Together AI 定价</a><a href="https://www.stepfun.com/step-5">StepFun 的公告</a><a href="https://docs.together.ai/docs/serverless-models">文档中的 serverless 模型</a><a href="https://docs.together.ai/docs/inference/chat/prompt-caching">文档中的 prompt caching</a><a href="https://docs.together.ai/docs/serverless/rate-limits">文档中的速率限制</a></li></ul>
 <p>简要回答</p>
 <ul><li><strong>Step 5 是什么：</strong> Step 5 是 StepFun 面向 agentic 任务的旗舰模型，拥有 100 万 token 的上下文窗口，支持文本与图像输入。</li><li><strong>Step 5 API 定价：</strong> 在 Together AI 上，Step 5 的价格为每 100 万输入 token \$1.00、每 100 万缓存输入 token \$0.10、每 100 万输出 token \$2.70。</li><li><strong>如何调用：</strong> 使用你的 API key，将模型字符串 <code>stepfun-ai/Step-5</code> 发送到 Together Serverless Inference 的 chat completions API。</li><li><strong>一个任务花多少钱：</strong> 一次 10,000 输入 token、2,000 输出 token 的请求花费 \$0.0154；首次读取一份 200,000 token 的文档花费 \$0.2054。</li></ul>
 <p><a href="https://www.together.ai/models/step-5">Step 5</a> 是 StepFun 推出的模型，拥有 100 万 token 的上下文窗口，你可以用模型字符串 <code>stepfun-ai/Step-5</code> 在 Together Serverless Inference 上调用它。本指南涵盖 Step 5 是什么、按 token 和按任务计费的成本是多少、StepFun 为其报告的结果与 Step 5 Preview 相比如何，以及三个带代码的请求：一次 chat completion、一次 tool call 和一次图像请求。文中还报告了我们在该 endpoint 上测得的情况：后续请求从缓存读取的频率、一次 894,064 输入 token 的请求花费多少，以及 tool calling 示例在多次重复运行中的表现。</p>
@@ -841,8 +825,7 @@ else:
 <h3><code>stepfun-ai/Step-5</code> 提供的是哪个版本？</h3>
 <p>在 Together AI 上，模型字符串 <code>stepfun-ai/Step-5</code> 提供的是 Step 5，即接续 Step 5 Preview 的升级版本。它在 serverless 模型列表中显示为 StepFun Step 5。</p>
 <h3>在哪里可以试用 Step 5？</h3>
-<p>你可以在 Together AI playground 的 <code>https://api.together.ai/playground/stepfun-ai/Step-5</code> 试用 Step 5，或使用 API key 调用模型字符串 <code>stepfun-ai/Step-5</code>。</p>
-<h2>相关文章</h2>]]></content:encoded>
+<p>你可以在 Together AI playground 的 <code>https://api.together.ai/playground/stepfun-ai/Step-5</code> 试用 Step 5，或使用 API key 调用模型字符串 <code>stepfun-ai/Step-5</code>。</p>]]></content:encoded>
     </item>
     <item>
       <title>把 Kimi-K3.1-Pro 蒸馏进 Qwen3.8-27B：教模型一门新语言</title>
@@ -852,8 +835,8 @@ else:
       <description>原文标题：Distilling Kimi-K3.1-Pro into Qwen3.8-27B: Teaching a model a new language</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/c2d2cc7b7eda&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/c2d2cc7b7eda&amp;lang=en">English</a></p>
 <h1>把 Kimi-K3.1-Pro 蒸馏进 Qwen3.8-27B：教模型一门新语言</h1>
+<p>作者：Zain Hasan, Sonny Khan</p>
 <p>Qwen3.8-27B 被要求输出 Lao 时，用 Thai 作答了。我们用 Together Post-Training 把 Kimi-K3.1-Pro 的 Lao 译文蒸馏进它，达到了 teacher 得分的 93%，而 Thai 完好无损。</p>
-<ul><li>作者：Zain Hasan、Sonny Khan</li><li>本文链接：<a href="https://github.com/togethercomputer/post-training-cookbook/tree/main/post_training_cookbook/distillation">GitHub 上的 distillation cookbook</a><a href="https://www.together.ai/post-training">Together Post-Training</a><a href="https://www.together.ai/models/qwen3-8-27b">Qwen3.8-27B</a><a href="https://www.together.ai/models/kimi-k3-1-pro">Kimi-K3.1-Pro</a></li></ul>
 <p>摘要</p>
 <ul><li><strong>差距：</strong> Qwen3.8-27B 在被要求输出 Lao 时用 Thai 作答，chrF++ 得分 5.5，而 Kimi-K3.1-Pro 在同一测试上得 47.5。</li><li><strong>修复办法：</strong> 我们用 Together Post-Training，在约 3,800 条 Kimi-K3.1-Pro 的译文上训练了一个 LoRA adapter。</li><li><strong>结果：</strong> student 在每一句测试句上都用 Lao 作答，得分 44.3，是 teacher 得分的 93%，并且保住了它的 Thai。</li><li><strong>成本：</strong> 全部实验加起来花费 \$260，代码在 post-training cookbook 里。</li></ul>
 <p>在做一些实验时我们发现，<a href="https://www.together.ai/models/qwen3-8-27b">Qwen3.8-27B</a>——最受欢迎的小语言模型（SLM）之一——不会写 Lao。Lao 是西南部 Tai 语支的一门语言，也是老挝的官方语言。如果你让它把一句英文翻译成 Lao，它会用 Thai 回答：Thai 是 Lao 最接近的亲属语言，用的却是完全不同的文字。在 <a href="https://huggingface.co/datasets/Muennighoff/flores200">FLORES-200</a> 的 Lao 测试集上，这个模型的 chrF++ 得分是 5.5——chrF++ 是 0 到 100 的分数，衡量译文与人工参考译文的接近程度——而且它只有 11% 的输出使用 Lao 文字。<a href="https://www.together.ai/models/kimi-k3-1-pro">Kimi-K3.1-Pro</a> 在同一测试上的得分是 47.5。</p>
@@ -1020,8 +1003,8 @@ checkpoint = session.create_inference_checkpoint()  # registers the adapter (ml_
       <description>原文标题：Introducing Hurdle: Run agent evals on your API, skills, and docs</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/823791a70272&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/823791a70272&amp;lang=en">English</a></p>
 <h1>Hurdle 简介：在你的 API、技能与文档上运行 agent 评估</h1>
+<p>作者：Mo King, Sam Barrowclough, Hassan El Mghari</p>
 <p>Hurdle 是一个开源的 npm 库，它让 Claude Code 和 Codex 在你的平台上执行任务，用代码检查、guards 和一个 LLM judge 为每次运行打分，并按模型与条件显示通过率。</p>
-<ul><li>作者：Mo King、Sam Barrowclough、Hassan El Mghari</li></ul>
 <p>如果你是在为开发者构建产品，你早就知道 coding agent 是开发者访问你的 API、SDK 和文档的主要方式之一。要弄清 agent 与你的平台配合得如何，你需要在真实任务上测试它们，最好覆盖有代表性的模型、harness 与条件组合。手动编排这一切极其繁琐——去年春天我们在 Together 开始做评估时，正是吃了这个苦头才知道的。</p>
 <p>为了把这一过程自动化，过去六个月我们一直在构建 <a href="https://github.com/togethercomputer/hurdle">Hurdle</a>，一个用于运行 agent 评估的 npm 库。今天我们把它开源，让你可以用和我们一样的方式，对平台的 agent 体验做基准测试。今天就可以用 <code>npx hurdle init</code> 开始，或者让你的 agent 帮你把它配置好。</p>
 <h2>Hurdle 的工作原理</h2>
@@ -1190,45 +1173,51 @@ export default defineSuite({
       <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Introducing preemptible compute: the same compute, half the price</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/d8384d24ae18&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/d8384d24ae18&amp;lang=en">English</a></p>
-<p>Together GPU Clusters 公开预览：可中断的 GPU 计算，五分钟排空窗口，自动向目标容量回填。</p>
-<p>今天我们宣布 Together GPU Clusters 的可抢占计算（preemptible compute）进入公开预览，所有区域的 Kubernetes 集群均可用。可抢占节点为团队提供了一种更低成本的方式，来运行可容忍中断的工作——短实验、推理突发、批处理任务——用的就是他们已经在用的同一套 GPU 基础设施，按不足一小时计费，固定为按需价格的 50%。从今天起，你就可以为新集群或现有集群添加可抢占容量。</p>
-<h2>可抢占计算如何工作</h2>
-<p>可抢占计算为 Together GPU Clusters 增加了第二种计算类型。标准节点同步交付、绝不被抢占。可抢占节点使用同样的 NVIDIA 加速算力，取自未使用的容量，并会在那些容量他处需要时被回收。</p>
-<p>可抢占节点按按需价格的固定 50% 计费。费率恒定，不随现货（spot）市场波动。</p>
-<p>当节点被回收时，集群遵循五分钟排空（最长 5 分钟）流程：</p>
-<ul><li><strong>T+0</strong> —— 节点被 cordon，触发一个 <code>TogetherPreempted</code> Kubernetes 事件，你的 pod 收到 SIGTERM。</li><li><strong>T+0 到 T+5:00</strong> —— 你的工作负载有最长五分钟（<code>terminationGracePeriodSeconds</code>）来做 checkpoint 并退出。</li><li><strong>T+5:00</strong> —— 节点被移除。</li></ul>
-<p>节点移除后，集群仍保留其可抢占目标，并在容量可用时自动向该目标回填。你不需要申请替换容量。</p>
-<p>计费粒度为不足一小时，用量每一到两分钟计量一次。运行 12 分钟的节点大约按 12 分钟计费。</p>
-<p>可抢占节点不是独立的集群类型。他们加入你的现有集群，标记为 <code>together.ai/compute-class=preemptible</code>，让可中断的 worker 跑在折扣容量上，而协调器、login pod 和服务副本留在标准节点上。</p>
-<h2>可抢占计算适合哪里</h2>
-<p>五分钟的回收流程让恢复行为成为决定性因素。能续跑、重试或重新排队的工作可以使用可抢占容量，而关键组件应留在标准节点上。</p>
-<p><strong>短实验。</strong> Ablation、配置扫描、快速微调、评估、蒸馏、批量推理都是好候选，只要工作能从 checkpoint 恢复或在 worker 消失后重试。Ray Train、PyTorch Lightning 这类框架无需干预即可从最新 checkpoint 恢复。作为参照，一个 321B 参数模型 GLM5.3 Flash 的全权重 checkpoint 约 3.5TB，即便在性能退化的并行文件系统上写入也只需 22 秒到 4 分钟。在五分钟排空窗口内留有富余。</p>
-<p><strong>临时突发。</strong> 当批处理或内部推理需求飙升时，加入更便宜的可抢占节点吸收突发和非关键负载，而不是为峰值维持标准容量、或冒突发期标准计算可用性不足的风险。被中断的请求会重新排队；面向用户的副本留在标准节点上。</p>
-<p>共同主线：可分块、可 checkpoint、可重试的工作。多天不 checkpoint 的运行、没有回退路径的严格 SLO 服务，都不适合。</p>
-<p>Together 有很强的 dogfooding 文化——若干内部研究、开发/测试和非关键生产负载就基于我们的可抢占计算 GPU 集群，让我们得以跨产品团队利用闲置容量。</p>
-<h2>启用之前</h2>
-<ul><li><strong>把可抢占节点当临时资源。</strong> 预览期内没有最短节点生存时间，所以要频繁 checkpoint，并假设容量随时可能消失。</li><li><strong>关键组件留在标准节点。</strong> 协调器、login pod、面向用户的副本属于保证容量——用 <code>compute-class</code> label 来强制这一点。</li><li><strong>用好排空窗口。</strong> 把 <code>terminationGracePeriodSeconds</code> 设到最高 300 秒，在 pod 收到 SIGTERM 时做 checkpoint，并在节点被移除前退出。</li><li><strong>集群至少需要一个标准节点</strong>，且节点不能在两种计算类型之间就地转换。</li></ul>
+<h1>推出可抢占计算：同样的算力，一半的价格</h1>
+<p>Together GPU Clusters 现已正式提供可中断 GPU 算力，支持最长五分钟的节点排空窗口，并自动补充容量至目标值。</p>
+<p><em>作者：Pavneet Ahluwalia、Varun Chakravarthy、Barbara Kazanowska、Sonny Khan</em></p>
+<p>可抢占计算现已在 Together GPU Clusters 所有区域的 Kubernetes 和 Slurm 集群中正式可用。可抢占节点为能够容忍中断的短期实验、突发推理和批处理任务提供了成本更低的方案：使用的仍是现有 GPU 基础设施，但按不足一小时的实际用量计费，费率固定为按需价格的 50%。从今天起，新建或已有集群均可添加可抢占容量。</p>
+<h2>可抢占计算的工作原理</h2>
+<p>Together GPU Clusters 新增第二种算力类型。标准节点同步交付，从不被抢占；可抢占节点使用相同的 NVIDIA 加速算力，利用未占用的容量，当其他工作需要这些资源时可能被回收。</p>
+<p>可抢占节点的收费固定为按需费率的 50%，不会像现货市场价格那样波动。</p>
+<p>节点被回收时，集群会执行最长五分钟的排空流程：</p>
+<ul><li><strong>T+0</strong>：禁止在该节点上调度新任务，触发 <code>TogetherPreemptionNotified</code> Kubernetes 事件，Pod 收到 SIGTERM。</li><li><strong>T+0 至 T+5:00</strong>：工作负载最多有五分钟（<code>terminationGracePeriodSeconds</code>）写入检查点并退出。</li><li><strong>T+5:00</strong>：移除节点。</li></ul>
+<p>节点移除后，集群仍保留可抢占容量目标，并随着容量可用自动补充到目标值。无需手动请求替代容量。</p>
+<p>计费不足一小时也按实际使用量计算，每一到两分钟计量一次。节点运行 12 分钟，计费时间约为 12 分钟。</p>
+<p>可抢占节点不是独立的集群类型。它们加入现有集群，并带有 <code>together.ai/compute-class=preemptible</code> 标签，让可中断的工作节点使用折扣算力，同时协调器、登录 Pod 和服务副本留在标准节点上。</p>
+<h2>哪些任务适合可抢占计算</h2>
+<p>五分钟的回收流程使任务的恢复能力成为决定因素。能够恢复、重试或重新排队的工作可以使用可抢占容量，关键组件则应保留在标准节点上。</p>
+<p><strong>短期实验。</strong> 消融实验、配置扫描、快速微调、评估、蒸馏和批量推理都适合，前提是能够从检查点恢复，或在工作节点退出后重试。Ray Train 和 PyTorch Lightning 等框架能够自动从最新检查点恢复。作为参考，GLM5.3 Flash（3210 亿参数）的完整权重检查点约为 3.5 TB，即使并行文件系统性能下降，也大约需要 22 秒至 4 分钟写入，为五分钟排空窗口留下余量。</p>
+<p><strong>短暂的需求峰值。</strong> 批量或内部推理需求突然上升时，可以增加低价可抢占节点来吸收突发需求、处理非关键任务，而不必长期持有按峰值配置的标准容量，也避免突发时标准算力不足。中断的请求可重新排队，对用户提供服务的副本仍使用标准节点。</p>
+<p>共同点是工作可以分块、保存检查点或重试。不保存检查点的多日任务，或没有后备方案且服务水平目标严格的在线服务，都不适用。</p>
+<p>Together 重视内部使用自身产品。内部研究、开发和测试以及非关键生产任务中已有多项使用可抢占 GPU 集群，令各产品团队能够利用闲置算力。</p>
+<h2>启用前的准备</h2>
+<ul><li><strong>将可抢占节点视为临时资源。</strong> 节点没有最低存续时间，因此要经常保存检查点，并考虑容量随时消失的情况。</li><li><strong>关键组件放在标准节点。</strong> 协调器、登录 Pod 和面向用户的服务副本需使用有保障的容量，可通过 <code>compute-class</code> 标签约束调度。</li><li><strong>充分利用排空窗口。</strong> 将 <code>terminationGracePeriodSeconds</code> 设置为最多 300 秒，Pod 收到 SIGTERM 后及时保存检查点，在节点移除前退出。</li><li><strong>集群可以完全由可抢占节点组成。</strong> 如需共享存储始终可访问，应至少保留一个标准节点。节点无法原地切换算力类型。</li></ul>
 <h2>如何使用</h2>
-<p>工作负载为抢占做好准备后，设置分两部分：设定可抢占目标，并把合适的工作调度到带 label 的节点上。</p>
-<p>你可以在创建集群时或已在运行的集群上设置目标，使用 Together Cloud 控制台、CLI 或 API。API 同时报告请求的目标 <code>desired_preemptible_gpus</code> 和当前存活的容量 <code>allocated_preemptible_gpus</code>。由于可抢占节点取自未使用容量，容量紧张时实际分配量可能低于期望目标。</p>
-<h3>在新集群上</h3>
-<p>先选标准节点数，再在其上添加可抢占目标。</p>
+<p>工作负载准备好应对抢占后，分两步设置：确定可抢占目标容量，将适合的任务调度到带标签的节点。</p>
+<p>新建或运行中的集群均可通过 Together Cloud 控制台、CLI 或 API 设置目标容量。API 同时报告请求的容量目标 <code>desired_preemptible_gpus</code> 和当前实际在线容量 <code>allocated_preemptible_gpus</code>。可抢占节点来自闲置容量，因此资源紧张时实际容量可能低于目标。</p>
+<h3>新建集群</h3>
+<p>先确定标准节点数量，再添加可抢占容量目标。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6aa2ff2e8743a834fc20169a_image4.png" alt="新集群可抢占容量设置"></p>
 <pre><code>tg beta clusters create \
   --name my-cluster --region us-central-2 --gpu-type RTX_6000_PCI \
   --cluster-type KUBERNETES --num-gpus 8 --billing-type ON_DEMAND \
   --num-preemptible-gpus 8 \
   --project-id &lt;proj_id&gt;</code></pre>
-<h3>在现有集群上</h3>
-<p>需要更多 worker 容量时调高可抢占目标，工作完成后调低。全程集群保持运行。</p>
+<h3>现有集群</h3>
+<p>需要额外工作节点时提高可抢占容量目标，任务结束后再降低。集群在整个过程中持续运行。</p>
 <pre><code>tg beta clusters update &lt;cluster-id&gt; --num-preemptible-gpus 16</code></pre>
-<p>图：向现有集群添加/删除可抢占节点</p>
-<p>图：可抢占节点遵循 &quot;gpu-preemptible-xxx&quot; 命名约定</p>
-<h3>在可抢占节点上调度工作</h3>
-<p>显式瞄准可抢占节点：</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6aa2ff86f733ec6ef1603548_image1.png" alt="现有集群扩缩可抢占容量"></p>
+<p>图：为现有集群增加或删除可抢占节点。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6aa2ff955e2c7c99335610a2_image3.png" alt="可抢占节点命名示例"></p>
+<p>图：可抢占节点遵循 <code>gpu-preemptible-xxx</code> 命名规则。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6aa2ffc9bea295816e5ea519_image2.png" alt="集群仪表板：8个标准GPU和8个可抢占H100-SXM GPU，两节点共16块GPU、336个CPU核心、1 TiB存储，区域us-central-6"></p>
+<h3>调度任务到可抢占节点</h3>
+<p>明确指定可抢占节点：</p>
 <pre><code>nodeSelector:
   together.ai/compute-class: preemptible</code></pre>
-<p>抢占通知以 SIGTERM 送达 pod、以 Kubernetes 事件（<code>reason=TogetherPreempted</code>）、在控制台的 Event Timeline、以及通过 Together API 的 <code>node_lifecycle_events</code> 提供——处理模式见<a href="https://docs.together.ai/docs/preemptible-compute">文档</a>。</p>
-<p>可抢占计算现已在 Kubernetes 集群上公开预览。Slurm 支持、更多区域、计算类型间的就地转换在下一步计划中。</p>
+<p>抢占通知会通过发给 Pod 的 SIGTERM、Kubernetes 事件（<code>reason=TogetherPreemptionNotified</code>）、控制台的事件时间轴及 Together API 的 <code>node_lifecycle_events</code> 送达。具体处理方法参见<a href="https://docs.together.ai/docs/preemptible-compute">文档</a>。</p>
+<p>可抢占计算现已在 Kubernetes 和 Slurm 集群中正式可用。</p>
 <p>→ <a href="https://api.together.ai/clusters/create">创建集群</a></p>
 <p>→ <a href="https://docs.together.ai/docs/preemptible-compute">阅读文档</a></p>]]></content:encoded>
     </item>
@@ -1239,7 +1228,8 @@ export default defineSuite({
       <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Security event: Prompt leakage for requests in June and July of 2026</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/31dbae397b46&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/31dbae397b46&amp;lang=en">English</a></p>
-<h1>安全事件：2026 年 6 月与 7 月请求的 prompt 泄露</h1>
+<h1>安全事件：2026 年 6 月和 7 月请求的 Prompt 泄露</h1>
+<p>作者：Vipul Ved Prakash | 2026 年 11 月 21 日</p>
 <p>我们正在通知客户：2026 年 6 月和 7 月提交到 Together AI 无服务器推理服务的一部分 prompt 发生了一起安全事件。一个私有代码仓库的凭证被暴露在公开代码仓库中后，未经授权的第三方下载了已存储的 prompt 样本。</p>
 <p>我们就此事件致歉。我们正在审查受影响的数据，以确定暴露了哪些信息，以及哪些客户需要直接通知。</p>
 <h2>发生了什么</h2>
@@ -1266,9 +1256,9 @@ export default defineSuite({
       <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Qwen4 Max is live on Together AI</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/bbdb3bcfb5cf&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/bbdb3bcfb5cf&amp;lang=en">English</a></p>
-<h1>Qwen4 Max 现已在 Together AI 上线</h1>
+<h1>Qwen4 Max 已上线 Together AI</h1>
+<p>作者：Sonny Khan</p>
 <p>阿里巴巴的旗舰 Qwen 模型在 2026 年 11 月 22 日之前享受 30% 折扣。我们把一份 bug 报告和整个 Tornado 仓库放进同一次请求，看看 100 万 token 的上下文窗口值多少、又要花多少钱。</p>
-<ul><li>本文链接：<a href="https://api.together.ai/playground/v2/chat/Qwen/Qwen4-Max">在 playground 中试用 Qwen4 Max</a> <a href="https://www.together.ai/models/qwen4-max">Qwen4 Max 模型页</a> <a href="https://www.alibabacloud.com/en/press-room/alibaba-unveils-qwen4-max">阿里巴巴的公告</a></li></ul>
 <p>摘要</p>
 <ul><li><strong>Together AI 上的 Qwen4 Max：</strong> 阿里巴巴的旗舰 Qwen 模型已在 Together Serverless Inference 上提供，上下文窗口为 100 万 token。</li><li><strong>我们测试了什么：</strong> Qwen4 Max 在一次请求中接收了一份 bug 报告和 Tornado 仓库的全部 344 个文件，它给出的补丁通过了维护者的测试。</li><li><strong>促销价格：</strong> 在 2026 年 11 月 22 日之前，每 100 万输入 token 收费 1.05 美元，每 100 万缓存输入 token 收费 0.0525 美元，每 100 万输出 token 收费 3.15 美元。</li><li><strong>调用前须知：</strong> 请求必须使用流式方式，思考默认开启，思考 token 按输出 token 计费。</li></ul>
 <p>我们把一份 bug 报告和整个代码库放在一次请求里交给了 <a href="https://www.together.ai/models/qwen4-max">Qwen4 Max</a>。代码库是 Python Web 框架 Tornado：全部 344 个文件、652,519 个 token。模型没有使用任何工具，我们也没有预先挑选相关文件或做检索。72 秒后它返回了一个补丁，该补丁通过了 Tornado 维护者为这个 bug 编写的测试。这次请求花费 69 美分。</p>
@@ -1380,11 +1370,9 @@ for chunk in stream:
       <pubDate>Fri, 20 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Qwen3 TTS is now available on Together AI</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/decd1ad45e29&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/decd1ad45e29&amp;lang=en">English</a></p>
-<p>模型库</p>
-<p>发布于 11/20/2026</p>
-<h1>Qwen3 TTS 现已在 Together AI 上线</h1>
+<h1>Qwen3 TTS is now available on Together AI</h1>
+<p>作者：Anthony Ji, Charles Duong, Sebastien Beurnier, Sahil Yadav, Sonny Khan</p>
 <p>在整个产品里沿用同一个声音，用一句自然语言指令改变它的语气，还能在 10 种语言之间切换，首个音频最快 97ms 返回。</p>
-<ul><li>作者：Anthony Ji、Charles Duong、Sebastien Beurnier、Sahil Yadav、Sonny Khan</li><li>本文中的链接<a href="https://voicefinder.together.ai/">在 VoiceFinder 中对比声音</a><a href="https://www.together.ai/models/qwen3-tts-12hz-1-7b">Qwen3 TTS 模型页</a><a href="https://docs.together.ai/docs/text-to-speech">文本转语音文档</a><a href="https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice">Qwen 在 Hugging Face 上的 model card</a></li></ul>
 <p>摘要</p>
 <ul><li><strong>Qwen3 TTS on Together AI：</strong> Qwen 的开源文本转语音模型，可在 Together Serverless Inference 和专用 endpoint 上使用，每 1M 字符收费 \$20。</li><li><strong>一个声音，多种表达：</strong> 九个预设声音，可用一句自然语言指令——比如 &quot;excited and upbeat&quot;——改变语气和情绪。</li><li><strong>每个声音都能说 10 种语言：</strong> 每个预设都能讲中文、英语、日语、韩语、德语、法语、俄语、葡萄牙语、西班牙语和意大利语。</li><li><strong>为实时语音而设计：</strong> 首个音频最快 97ms 返回，支持 HTTP 流式传输，并为分段到达的文本提供 WebSocket API。</li></ul>
 <p>从今天起，开发者可以在 Together AI 上运行 <a href="https://www.together.ai/models/qwen3-tts-12hz-1-7b">Qwen3 TTS</a>，首个音频最快 97ms 返回。</p>
@@ -1531,8 +1519,7 @@ asyncio.run(main())</code></pre>
 <h3>选定之前怎么对比 Qwen3 TTS 的各个声音？</h3>
 <p>打开 <a href="https://voicefinder.together.ai/">VoiceFinder</a>，在模型菜单中选择 <code>Qwen/Qwen3-TTS-12Hz-1.7B</code>。你可以预览每个声音，并用它生成最多 500 个字符的自定义文本。</p>
 <h3>Qwen3 TTS 是开源的吗？</h3>
-<p>是。Qwen 以 Apache 2.0 许可发布了 Qwen3 TTS 12Hz 1.7B，权重在 Hugging Face 上。</p>
-<h2>相关文章</h2>]]></content:encoded>
+<p>是。Qwen 以 Apache 2.0 许可发布了 Qwen3 TTS 12Hz 1.7B，权重在 Hugging Face 上。</p>]]></content:encoded>
     </item>
     <item>
       <title>腾讯 Hy4 上线 Together AI</title>
@@ -1541,11 +1528,9 @@ asyncio.run(main())</code></pre>
       <pubDate>Thu, 19 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Tencent Hy4 is live on Together AI</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/808db1b734d5&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/808db1b734d5&amp;lang=en">English</a></p>
-<p>模型库</p>
-<p>发布于 11/19/2026</p>
-<h1>Tencent Hy4 已在 Together AI 上线</h1>
+<h1>Tencent Hy4 is live on Together AI</h1>
+<p>作者：Sonny Khan</p>
 <p>腾讯的旗舰模型现在既能理解文本，也能理解图像，开发者可以直接在 Together Serverless Inference 上运行它。</p>
-<ul><li>作者：Sonny Khan</li><li>本文中的链接<a href="https://api.together.ai/playground/v2/chat/tencent/Hy4">在 playground 中试用 Hy4</a><a href="https://www.together.ai/models/tencent-hy4">Tencent Hy4 模型页</a><a href="https://www.tencent.com/tencent-launches-hy4-joining-the-ranks-of-the-worlds-leading-open-source-ai-models/">腾讯公告</a></li></ul>
 <p>TL;DR</p>
 <ul><li><strong>Tencent Hy4 on Together AI：</strong> 腾讯的旗舰模型现已上线 Together Serverless Inference，支持 1M token 的上下文窗口。</li><li><strong>图像输入：</strong> Hy4 是 Hy 系列中首个同时接受图像与文本的模型，支持 tool calling 和 JSON 输出。</li><li><strong>我们测了什么：</strong> Hy4 从我们的一张图表里读出数值，把这张图重建为网页，还凭一句 prompt 写出一个能玩的浏览器游戏。</li><li><strong>Serverless 价格：</strong> Hy4 每 1M 输入 token 收费 \$0.83，每 1M 缓存输入 token 收费 \$0.042，每 1M 输出 token 收费 \$2.50。</li></ul>
 <p>从今天起，开发者可以在 Together Serverless Inference 上运行 <a href="https://www.together.ai/models/tencent-hy4">Tencent Hy4</a>。Hy4 是腾讯的旗舰模型，也是 Hy 系列中首个支持图像与文本输入的模型。</p>
@@ -1582,7 +1567,7 @@ asyncio.run(main())</code></pre>
 <p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6aff947ca9cbf529712aa72f_hy4-polarity-game.png" alt="Tencent Hy4 所写浏览器游戏 Polarity 的三张画面：列出三条规则的标题界面、方块下落中的一局，以及显示新纪录的结束界面。"></p>
 <p>我们完整玩了一局，走到结束界面，并成功重新开始。</p>
 <h2>关于 Tencent Hy4</h2>
-<p>Hy4 继 Hy4 Preview 之后加入了图像输入和 computer-use 能力。腾讯称他们训练该模型操作 Blender 和 CAD 工具这类专业软件，还与自家产品团队合作，让 Hy4 在办公工作、金融研究以及基于 Unreal Engine、Unity 和 Godot 的游戏开发场景中接受训练与评估。<a href="https://www.tencent.com/tencent-launches-hy4-joining-the-ranks-of-the-worlds-leading-open-source-ai-models/">腾讯公告</a> 里有详细说明。</p>
+<p>Hy4 继 Hy4 Preview 之后加入了图像输入和 computer-use 能力。腾讯称他们训练该模型操作 Blender 和 CAD 工具这类专业软件，还与自家产品团队合作，让 Hy4 在办公工作、金融研究以及基于 Unreal Engine、Unity 和 Godot 的游戏开发场景中接受训练与评估。<a href="https://www.tencent.com/tencent-launches-hy4-joining-the-ranks-of-the-worlds-leading-open-source-ai-models/">腾讯公告</a>与<a href="https://huggingface.co/tencent/Hy4">模型卡</a>里有详细说明。</p>
 <h2>在 Together AI 上运行</h2>
 <p>Hy4 现已可用，模型串为 <code>tencent/Hy4</code>，通过 Together 的 chat completions API 调用。下面的示例就是前文的图表请求。要运行它，请安装 Together Python SDK（<code>pip install together</code>），设置 <code>TOGETHER_API_KEY</code>，并<a href="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6afe92cf7001ead389e131e7_tsa-results-chart-brand.png">把这张图表</a>另存为 <code>chart.png</code>。</p>
 <pre><code>import base64
@@ -1629,8 +1614,7 @@ print(response.choices[0].message.content)</code></pre>
 <h3>Tencent Hy4 接受图像吗？</h3>
 <p>接受。Tencent Hy4 在 Together AI 上接受文本与图像输入并返回文本，是腾讯 Hy 系列中首个具备视觉能力的模型。每张图都作为 message content 里的一个 <code>image_url</code> 块发送，写法见上面的示例。</p>
 <h3>Tencent Hy4 支持 JSON 输出和 tool calling 吗？</h3>
-<p>支持，这两项在 Together AI 上都可用。把 <code>response_format</code> 设为 <code>{&quot;type&quot;: &quot;json_object&quot;}</code> 即可获得 JSON 输出；把函数放进标准的 <code>tools</code> 参数即可启用 tool calling。</p>
-<h2>相关文章</h2>]]></content:encoded>
+<p>支持，这两项在 Together AI 上都可用。把 <code>response_format</code> 设为 <code>{&quot;type&quot;: &quot;json_object&quot;}</code> 即可获得 JSON 输出；把函数放进标准的 <code>tools</code> 参数即可启用 tool calling。</p>]]></content:encoded>
     </item>
     <item>
       <title>推出 Together Storage Accelerator：为您的 GPU 集群提供快速、免费的数据缓存</title>
@@ -1639,11 +1623,9 @@ print(response.choices[0].message.content)</code></pre>
       <pubDate>Thu, 19 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Introducing Together Storage Accelerator: fast, free data caching for your GPU cluster</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/986211426f5e&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/986211426f5e&amp;lang=en">English</a></p>
-<p>GPU Clusters</p>
-<p>发布于 11/19/2026</p>
 <h1>推出 Together Storage Accelerator：为您的 GPU 集群提供快速、免费的数据缓存</h1>
+<p>作者：Pavneet Ahluwalia, Vinamra Jain | 2026 年 11 月 19 日</p>
 <p>每个 GPU 节点上都有一层分布式缓存：热读取快约 20 倍，每个集群只回源一次，应用侧无需任何改动。随 Together GPU Clusters 免费提供。</p>
-<ul><li>作者Pavneet Ahluwalia、Vinamra Jain</li></ul>
 <p>GPU 有多快，取决于你的数据管道有多快。每一次训练都要先花 30 分钟下载模型，每个节点都从千里之外重新拉取同一份数据集，每一次 Hugging Face 限流都把作业卡住——这些都会让算力空转等着数据，而账单照付。</p>
 <p>今天我们推出 <strong>Together Storage Accelerator（TSA）</strong>，这是面向 Together GPU Clusters 的分布式缓存层，免去从对象存储和 Hugging Face Hub 反复读数据的开销，在显著加速 AI 数据管道的同时压低数据传出费用。现在每个 Together GPU Cluster 都<strong>免费</strong>附带 TSA。</p>
 <h2>问题所在：数据离 GPU 太远</h2>
@@ -1674,8 +1656,7 @@ export HF_ENDPOINT=http://tsa.tsa.svc.cluster.local:18080</code></pre>
 <h2>开始使用</h2>
 <p>Together Storage Accelerator 现已在 Together GPU Clusters 上提供，不额外收费。在集群的 Settings 页面即可启用，或参阅<a href="https://docs.together.ai/docs/storage-accelerator">文档</a>，十分钟内完成从零到加速。</p>
 <p>→ <a href="https://api.together.ai/clusters/create">创建集群</a></p>
-<p>→ <a href="https://docs.together.ai/docs/storage-accelerator">阅读文档</a></p>
-<h2>相关文章</h2>]]></content:encoded>
+<p>→ <a href="https://docs.together.ai/docs/storage-accelerator">阅读文档</a></p>]]></content:encoded>
     </item>
     <item>
       <title>去年我们构建了 megakernels，今年我们删除了它们：通往 Together Compiler 之路</title>
@@ -1684,10 +1665,9 @@ export HF_ENDPOINT=http://tsa.tsa.svc.cluster.local:18080</code></pre>
       <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Last year we built megakernels. This year we deleted them: The road to Together Compiler</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/cfa1a627bd09&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/cfa1a627bd09&amp;lang=en">English</a></p>
-<p>发布于 2026/11/16</p>
 <h1>去年我们构建了 megakernels，今年我们删除了它们：通往 Together Compiler 之路</h1>
+<p>作者：Dylan Lim, Reyna Abhyankar, Simran Arora</p>
 <p>Together Compiler 用 AI agent 重写并融合模型前向传播中的 GPU kernel。在 B200 上（Llama 3.2 1B 上 2,118 对 1,649 tokens/s），它比手写的 megakernel 快 28%。以下是我们如何从前者走到后者。</p>
-<ul><li>作者 Dylan Lim、Reyna Abhyankar、Simran Arora</li></ul>
 <h2>引言</h2>
 <p>AI 推理正变得越来越异构。每周都有新的模型架构发布，推理流量在不同 batch size 和序列长度之间迁移，硬件平台也在不断增多。要在所有这些工况下都达到峰值性能，需要跟得上的优化框架。</p>
 <p>去年，我们参与发布了一些最早的 AI <a href="https://hazyresearch.stanford.edu/blog/2025-05-27-no-bubbles"><em>megakernel</em></a>，在一个高度融合的单个 GPU kernel 里执行整个模型的前向传播。它们达到了破纪录的速度，但很难投入生产。经过数月努力，我们总共只得到：一个模型、一个 batch size、一个客户。</p>
@@ -1884,8 +1864,7 @@ launches:
 <p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6afb83ff54704abf6770bb0c_20-tc-vs-inferencex-p50.webp" alt=""></p>
 <h2>结语</h2>
 <p>把 TKCC 从传统的基于规则的编译器，推进到如今 agent 驱动的优化器，是一条漫长的路，但有三条教训格外突出。第一，优化需要高保真的测量，错误的 benchmark 选择（例如使用随机数据）会导致次优的 kernel 选型。第二，不存在一刀切的 kernel。正确的优化因模型、硬件和工作负载而异，单一的整体策略无法代表这个空间。第三，围绕 agent 构建的系统应当时刻考虑模型能力还在提升。agent 对提供给它们的脚手架很敏感，早期有帮助的框架后来可能变成约束。</p>
-<p>如果你的组织想试用 Together Compiler，<a href="https://www.together.ai/contact-sales">欢迎联系我们申请早期访问</a>！另外研究团队正在招人，欢迎通过我们的<a href="https://www.together.ai/careers">招聘页面</a>联系我们！</p>
-<h2>相关文章</h2>]]></content:encoded>
+<p>如果你的组织想试用 Together Compiler，<a href="https://www.together.ai/contact-sales">欢迎联系我们申请早期访问</a>！另外研究团队正在招人，欢迎通过我们的<a href="https://www.together.ai/careers">招聘页面</a>联系我们！</p>]]></content:encoded>
     </item>
     <item>
       <title>让开放模型适用于长时程 agentic 工作负载</title>
@@ -1894,11 +1873,9 @@ launches:
       <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Making open models work for long-horizon agentic workloads</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/13253073fa31&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/13253073fa31&amp;lang=en">English</a></p>
-<p>推理</p>
-<p>发布于 11/16/2026</p>
 <h1>让开放模型适用于长时程 agentic 工作负载</h1>
+<p>作者：Zain Hasan, Parth Sareen (Ollama)</p>
 <p>harness 和推理引擎各自要做对什么，才能让长时间的 agent 会话在长时程任务中保持快速。</p>
-<ul><li>作者Zain Hasan、Parth Sareen（Ollama）</li></ul>
 <p>摘要</p>
 <p>编程 agent 每一轮都会把整段对话重新发一遍。prefix caching 让推理引擎不必重做这些工作，但前提是 harness 不去动 prompt 的开头，并且引擎能把每一轮都送回已经缓存了它的那块 GPU。Together AI 和 Ollama 恰好站在这次交接的两头，所以我们把这些写下来：客户端和推理引擎两侧各自需要做什么，才能成功构建 agentic 应用。</p>
 <p>编程 agent 的流量模式很特别。agent 每走一步，harness 都会把到目前为止的整段对话发给模型：system prompt、每个工具定义、你的请求、agent 读过的每个文件、它执行过的每条命令。回来的通常是一个几十 token 长的 tool call。然后下一次再来一遍，内容就是上次的全部再加上一点新的。</p>
@@ -1969,22 +1946,18 @@ launches:
 <p>在 harness 一侧：agent 找到日历工具，把它加在对话末尾，所以它之上的内容没有任何变化。它读取 <code>calendar.py</code>，发现只拿到 640 行里的第 1 到 100 行，于是搜索“timezone”，读到正确的区段。effort 保持在最初的值。一个 reviewer 子 agent 继承这个会话，用 <code>sessions.json</code> 核对 <code>agenda.ics</code>。</p>
 <p>在引擎一侧：每一轮都回到缓存了该会话的那个节点。测试运行期间，cache 在 CPU 内存里等待。reviewer 的请求插进正在运行的 batch，每一轮只处理新增的内容。</p>
 <p>这一切对使用 agent 的人来说都不可见，他们只会看到到第九十轮时它依然很快。但它只有在两侧都各尽其责时才成立。harness 可以把 prompt 保持得完美稳定，可如果引擎把第 7 轮发到了错误的机器上，cache 照样会丢。引擎可以路由得完美无缺，可如果 harness 每轮都改第一行，cache 也一样会丢。</p>
-<p>Parth 在 <a href="http://parthsareen.com/">parthsareen.com</a> 写了更多关于构建 agent 的内容，Ollama 的更新发布在 <a href="http://ollama.com/blog">ollama.com/blog</a>。你也可以在 <a href="https://www.together.ai/blog">https://www.together.ai/blog</a> 上进一步了解并运行本文提到的这些开放模型。</p>
-<h2>相关文章</h2>]]></content:encoded>
+<p>Parth 在 <a href="http://parthsareen.com/">parthsareen.com</a> 写了更多关于构建 agent 的内容，Ollama 的更新发布在 <a href="http://ollama.com/blog">ollama.com/blog</a>。你也可以在 <a href="https://www.together.ai/blog">https://www.together.ai/blog</a> 上进一步了解并运行本文提到的这些开放模型。</p>]]></content:encoded>
     </item>
     <item>
-      <title>我们如何让编码智能体轻松使用 Together AI</title>
+      <title>Together AI 如何评估智能体</title>
       <link>https://www.together.ai/blog/how-we-do-agent-evals-at-together-ai</link>
       <guid isPermaLink="true">https://www.together.ai/blog/how-we-do-agent-evals-at-together-ai</guid>
       <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
-      <description>原文标题：How we make Together AI easy for coding agents to use</description>
+      <description>原文标题：How we do agent evals at Together AI</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/2080b0164fa6&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/2080b0164fa6&amp;lang=en">English</a></p>
-<p>公司</p>
-<p>发布于 11/16/2026</p>
-<h1>我们在 Together AI 如何做 agent evals</h1>
+<h1>Together AI 如何评估智能体</h1>
+<p>作者：Hassan El Mghari, Sam Barrowclough, Zain Hasan, Mo King</p>
 <p>对我们的文档、skills 和 API 错误信息做的小修复，把任务完成率从 67% 提升到了 96%。</p>
-<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6afa9c3ab2afb145aa0ddad7_how-we-make-it-easy-for-agents-to-use-together-ai-hero.png" alt=""></p>
-<ul><li>作者：Hassan El Mghari、Sam Barrowclough、Zain Hasan、Mo King</li></ul>
 <p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6afa9c3ab2afb145aa0ddad7_how-we-make-it-easy-for-agents-to-use-together-ai-hero.png" alt=""></p>
 <p>今年早些时候，我们开始看到越来越多开发者用 coding agents 基于 Together AI 构建应用。</p>
 <p>原因不难看出：开发者要手工把一个应用接到生产推理上，可能要花上几天甚至几周，尤其是刚接触这个平台的人。但对于使用我们 SDK 和 CLI 的 agent 来说，只需要几分钟——至少理论上是这样。</p>
@@ -2028,7 +2001,7 @@ launches:
 <h3>隔离失败</h3>
 <p>为了修复它，我们把 GPU clusters skill 从完整 skill package 中抽出来，隔离出这个失败，并写了一个更窄的 prompt，只复现这一个问题。用旧 skill 文件测试时它每次都失败，于是我们有了可靠的复现步骤（使用旧 skill）和测试每个新版本的简单办法（更新 skill）。</p>
 <p>我们迭代了好几轮，最后落到一个小改动：在 skill 里加两句话，把 agent 指向价格表，并说明如何结合实时的 regions API 使用它：</p>
-<blockquote>查询 GET &lt;https://api.together.ai/v1/compute/regions&gt;，或运行 tg clusters list-regions --json，获取实时的区域库存、支持的实例类型以及兼容的 CUDA/driver 组合。打开 GPU Cluster 价格表查看当前的按需与预留价格。</blockquote>
+<blockquote>查询 GET &lt;https://api.together.ai/v1/compute/regions&gt;，或运行 tg clusters list-regions --json，获取实时的区域库存、支持的实例类型以及兼容的 CUDA/driver 组合。打开 <a href="https://www.together.ai/pricing#gpu-clusters">GPU Cluster 价格表</a>查看当前的按需与预留价格。</blockquote>
 <p>改动之后，在我们测试的所有使用 skills 配置的模型上，这个任务的通过率都是 100%。</p>
 <h3>发现 API 中的缺口</h3>
 <p>同一个 GPU 任务还暴露了我们 API 中的一个问题。在最近一次 baseline 运行中，Opus 5.5 得到了 incomplete 判定，transcript 显示它撞上了两个并不是模型的错的死胡同。</p>
@@ -2058,8 +2031,7 @@ launches:
 <ul><li><strong>agent 可访问性提升使用量：</strong> 像 GitHub 那样：开发者在 web GUI 上手工能做的一切，也应该能从你的 CLI 或 SDK 以编程方式完成。我们发现 agents 和 CLI 配合最好，因为 CLI 通过 help 文本自我说明。说到这个——</li><li><strong>文档是产品的核心部分：</strong> 如果你的平台没有被准确记录，或者文档不易被获取（例如通过 llms.txt、skill package 或 MCP server），那么它对 agents 就可能不可用。CLI help 文本和 API 错误消息也算，而这些通常是 agent 卡住时最先看的地方。</li><li><strong>引导比用哪个前沿模型更重要：</strong> 9 月 30 日，三个模型（Claude Sonnet、Opus 和 GPT Sol）的最终成绩彼此相差只有几分。加上我们的文档/skills 后，通过率分别从 82% 提到 96% 和 97%。</li><li><strong>反过来，只用强模型有时会掩盖问题：</strong> Opus 能绕过我们 API 和 skill package 中的缺口，而 Sonnet 一头栽了进去——我们正是这样发现并修好问题的。跑 evals 时，一定要覆盖能力谱系上的各种模型。</li><li><strong>改进 AX 往往只需要一个小修复：</strong> 在 skill 文件里加两句话，就让我们的 GPU cluster eval 从（Sonnet 的）15 次通过 4 次变成三个模型全部 100%。修复很小，但如果不是通过 eval 流程，我们可能永远发现不了。</li></ul>
 <h2>运行你自己的 evals</h2>
 <p>如果你在运营一个开发平台，agents 正在用你的产品，至少它们肯定在尝试用。弄清效果如何的最好办法，是搭建自己的评估系统。</p>
-<p>为此，我们正在开源用来构建 evals 的 package。你创建一份任务清单（agent prompts），并决定如何给运行打分（用代码测试或 LLM judge）。这个 package 会启动 agents、运行任务，并在本地 dashboard 中追踪一切，让你可以比较不同配置和过往运行。它将于下周发布，同时还会有一篇关于如何使用它的博客文章。</p>
-<h2>相关文章</h2>]]></content:encoded>
+<p>为此，我们正在开源用来构建 evals 的 package。你创建一份任务清单（agent prompts），并决定如何给运行打分（用代码测试或 LLM judge）。这个 package 会启动 agents、运行任务，并在本地 dashboard 中追踪一切，让你可以比较不同配置和过往运行。它将于下周发布，同时还会有一篇关于如何使用它的博客文章。</p>]]></content:encoded>
     </item>
     <item>
       <title>Together Compiler：面向 AI 推理的持续编译</title>
@@ -2069,9 +2041,8 @@ launches:
       <description>原文标题：Together Compiler: Continual Compilation for AI inference</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/30689b894f03&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/30689b894f03&amp;lang=en">English</a></p>
 <h1>Together Compiler：面向 AI 推理的持续编译</h1>
-<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6aead70e52653f2e9b22da01_2026-11-03-together-compiler.jpg" alt=""></p>
-<ul><li>作者：Reyna Abhyankar、Dylan Lim 和 Simran Arora</li><li>本文中的链接<a href="https://www.together.ai/blog/polymorphic-inference">Polymorphic Inference</a><a href="http://www.together.ai/together-compiler-paper">论文</a></li></ul>
-<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6aead70e52653f2e9b22da01_2026-11-03-together-compiler.jpg" alt=""></p>
+<p>作者：Reyna Abhyankar, Dylan Lim, and Simran Arora</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6afa3aa0b76eee60d9fad3f0_01%20%C2%B7%20hero%20OG%20%C2%B7%202026-11-03-together-compiler%20%C2%B7%201200x630.jpg" alt="Abstract background with soft, blurred shapes in purple, red, and pink tones, with the words Together Compiler in large white text and a small white box labeled Research above."></p>
 <p>AI 推理负载是动态的。横跨新模型、硬件平台、客户、使用场景和流量形态，存在着数千种运行场景。再靠人工逐一优化每一种运行场景，已经无法规模化了。</p>
 <ul><li>架构差异极大：Transformer 问世已有约 11 年。我们本以为会出现更多收敛，但 OpenRouter 上排名前十的开源 LLM 没有两家用的是同一种架构！</li><li>负载差异极大：Together 每天要服务数万亿 token，分布在数千个客户身上，而每个客户的流量形态都不同（batch size、序列长度、MoE expert 不均衡、attention 稀疏度、会话时长、领域）。</li><li>硬件差异极大：H100、B200、B300、NVL72、VR、Groq 等等，每一种都需要截然不同的策略。</li></ul>
 <p>理论上，agent 非常适合这个问题。它们能够适应新的负载，并在所有可能的优化空间里搜索，而不必依赖那些困扰人类专家和传统机器学习编译器的固定规则或启发式。然而，今天的 agent 系统正被实验速度这一瓶颈卡住。</p>
@@ -2094,7 +2065,7 @@ launches:
 <p><strong>‍</strong>现有的 agent 优化系统要么反复重启推理引擎，因而实验吞吐很低；要么在推理引擎之外孤立地优化独立 kernel，因而测量保真度很差。优化独立 kernel 的系统常常用随机输入数据来评估它们。然而，当现代架构用上 MoE、sparse-k attention 这类依赖数据的原语时，输入数据的分布会直接影响哪些优化策略可能胜出（见下图）。高保真的输入对于有效的优化至关重要。TKCC 用一个分层的 persistent engine 来平衡吞吐与保真的取舍：“fast engines”只加载少量层，最适合快速迭代和低方差的计时；“slower engines”加载许多层，最适合检验优化在真实数据分布上是否依然成立。</p>
 <p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6aeaef2d1206e619f3a5d43a_03-expert-routing%402x.png" alt=""></p>
 <p>图 2：输入数据会改变优化策略。</p>
-<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6aeaf460fa0a101900e9d9ca_04%20%C2%B7%20two-tier%20gate%20vs%20alternatives%20(fig%202%2C%20faithful" alt="">%20%C2%B7%20on-brand%20%23151630.png)</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6aeaf460fa0a101900e9d9ca_04%20%C2%B7%20two-tier%20gate%20vs%20alternatives%20%28fig%202%2C%20faithful%29%20%C2%B7%20on-brand%20%23151630.png" alt=""></p>
 <p>图 3：Together Compiler 的两级架构优于其他方案。</p>
 <p><strong>3. TKCC 利用一份定制的 cost model 为 agent 挑选并行策略（例如 TP、EP、DCP 等），以达到最高性能</strong></p>
 <p>现有系统在 SLA 要求之下挑选推理配置时已有相当精细的方法。然而，挑选理想配置同样面临吞吐与保真的取舍：逐一测量每一种并行配置是不可行的，尤其是在软件实现还不成熟的情况下。一种朴素的做法是基于原始硬件规格或 micro-benchmark 来挑选并行策略。但这样无法充分刻画依赖数据的流量特性，比如 MoE expert 不均衡、或者 prompt 长度分布不均。我们设计了一份 cost model，它采用分层的测量策略，把硬件规格、microbenchmark 和实测的 forward pass 都用上，从而构造出高保真的表示，同时快速剪枝配置搜索空间，以支撑持续的流量漂移。</p>
@@ -2121,8 +2092,7 @@ launches:
 <p>对 Together AI 而言，最让人兴奋的系统挑战一直是 <a href="https://www.together.ai/blog/polymorphic-inference">Polymorphic Inference</a>。推理不再是为单一硬件平台、单一模型优化单一流量形态那么简单：流量在不断且动态地演化，很像金融市场，而这种动态性打开了一整批全新的研究问题。</p>
 <p>欢迎看我们的<a href="http://www.together.ai/together-compiler-paper">论文了解更多</a>。</p>
 <p>而如果这些 AI 系统的前沿让你心动，随时欢迎<a href="https://www.together.ai/contact-sales">联系我们</a>！</p>
-<p><em>1 Trainium2 是在一份合成的多轮数据集上跑的（70k ISL、3.5k 新增 ISL 且 95% 已缓存、700 OSL），而不是 AgentX，因为在有限的 HBM 容量之下，我们的实现尚不支持更高的并发。</em></p>
-<h2>相关文章</h2>]]></content:encoded>
+<p><em>1 Trainium2 是在一份合成的多轮数据集上跑的（70k ISL、3.5k 新增 ISL 且 95% 已缓存、700 OSL），而不是 AgentX，因为在有限的 HBM 容量之下，我们的实现尚不支持更高的并发。</em></p>]]></content:encoded>
     </item>
     <item>
       <title>Polymorphic Inference：面向开放模型的自动调优推理</title>
@@ -2132,8 +2102,8 @@ launches:
       <description>原文标题：Polymorphic Inference: self-tuning inference for open models</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/3e89035fdd0e&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/3e89035fdd0e&amp;lang=en">English</a></p>
 <h1>Polymorphic Inference：面向开放模型的自动调优推理</h1>
+<p>作者：By Simran Arora (SVP of Research, AI Systems) and Dan Fu (Founding SVP of Research)</p>
 <p>从今天起，你通过 Together AI endpoint 运行的许多模型，都已完全由 AI agent 优化过：这是全球首个生产规模的 recursive self-improvement（RSI）推理系统。</p>
-<ul><li>作者：Simran Arora（SVP of Research, AI Systems）与 Dan Fu（Founding SVP of Research）</li><li>本文中的链接<a href="https://www.together.ai/blog/together-compiler-continuous-compilation-for-ai-inference">Together Compiler</a></li></ul>
 <p>摘要</p>
 <p><em>在 Together AI，我们专注于让 AI 充裕地供给每一位个人用户和每一个组织。我们的研究团队——FlashAttention、ThunderKittens、ThunderAgent 等成果背后的研究者们——一直是我们推理卓越表现的关键驱动力。随着推理市场呈指数级增长，我们一直在思考如何放大自己的研究产能，为所有人带来充裕的智能。</em></p>
 <p>*这要求我们的思路从 Static Inference 转向 **<strong>Polymorphic Inference</strong><strong>——它是我们对新模型发布速度、模型架构多样性、快速变化的负载以及快速变化的硬件平台所作出的回应。在这篇博客里，我们会重点介绍 Polymorphic Inference 时代我们的研究议程——以及我们如何持续地用 AI agent，通过 </strong><strong>Continuous Compilation</strong>** 来优化它们自身的推理。*</p>
@@ -2178,8 +2148,7 @@ launches:
 <h3>为所有人带来充裕的智能</h3>
 <p>推理是 AI Systems 中最迷人的问题之一，而我们所服务的规模让我们解锁了一整批全新的洞察。要实现让 AI 对<em>每个人</em>都充裕可得这一目标，在 Polymorphic Inference 时代，我们的推理系统就需要持续地为每一位用户、每一份负载做定制。我们很兴奋能帮着把这闭环扣上，在让 AI 系统真正做到 recursive self-improving 的进程中扮演一个小小的角色。</p>
 <p>如果 Polymorphic Inference 背后的理念让你的组织、你的使用场景有所共鸣，请<a href="https://www.together.ai/contact-sales">联系我们以获取提前体验</a>——我们很乐意帮你应对这些新的复杂性。</p>
-<p>最后——如果你想和我们一起携手应对 Polymorphic Inference 的挑战，请看看我们的<a href="https://www.together.ai/careers">招聘页面</a>——我们正在招人！</p>
-<h2>相关文章</h2>]]></content:encoded>
+<p>最后——如果你想和我们一起携手应对 Polymorphic Inference 的挑战，请看看我们的<a href="https://www.together.ai/careers">招聘页面</a>——我们正在招人！</p>]]></content:encoded>
     </item>
     <item>
       <title>Together GPU 集群自动修复：从 GPU 故障到健康节点</title>
@@ -2188,11 +2157,9 @@ launches:
       <pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Auto repair for Together GPU Clusters: from GPU fault to healthy node</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/5f3a6e7942f4&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/5f3a6e7942f4&amp;lang=en">English</a></p>
-<p>GPU 集群</p>
-<p>发布于 10/27/2026</p>
 <h1>Together GPU 集群自动修复：从 GPU 故障到健康节点</h1>
+<p>作者：Pavneet Ahluwalia, Dongsheng Zhang, Barbara Kazanowska</p>
 <p>健康检查找出故障，平台选择最轻量的修复动作，而由你决定哪些修复无需人工介入即可运行——精确到单个 Xid 代码。</p>
-<ul><li>作者：Pavneet Ahluwalia, Dongsheng Zhang, Barbara Kazanowska</li><li>本文链接<a href="https://api.together.ai/clusters">Together GPU Clusters 控制台</a><a href="https://docs.together.ai/docs/node-repair">文档：节点修复</a><a href="https://docs.together.ai/docs/health-checks">文档：健康检查</a></li></ul>
 <p>在集群规模下，GPU 故障是常态。一个 Xid 错误、一次双比特 ECC 错误、一块从 PCIe 总线上掉线的 GPU，或一条反复抖动的 InfiniBand 链路，都可能让分布式训练任务卡住，或让一个推理副本下线。发现出了问题通常是容易的部分。难的是从故障发生到节点重新恢复健康之间的所有环节。</p>
 <p>今年早些时候，我们宣布推出全自动的节点修复（node remediation）功能。我们的 GPU 集群客户以及内部的推理平台一直在使用这项能力，以提升工作负载韧性、把停机时间降到最低。客户很喜欢这项能力，所以我们想花些时间把这个系统拆解开来，讲清它如何运作，以及我们为什么这样设计。</p>
 <p>我们最先实现的是「被动健康」（Passive health）检查系统，它持续监视每个节点——既在您的 VM 内部，也在其下方的主机上。当某项检查发现故障时，自动修复会推荐最轻量的修复动作，并向你展示该建议背后的支撑证据。你可以事先逐个故障地决定：某类修复是等待批准，还是自行执行。你也可以决定自动修复等待运行中的工作负载结束多久。你自己的检测器只需在节点上写一条 annotation，就能通过同一条流水线发起修复。</p>
@@ -2252,8 +2219,7 @@ launches:
 <h2>下一步</h2>
 <ul><li><strong>NVSwitch 覆盖。</strong> SXid 故障按节点合并，并配有可读的描述。</li><li><strong>状态回写到节点。</strong> 修复进度作为节点元数据写回，让外部检测器能在它们发起的地方闭环。</li><li><strong>统一的健康视图。</strong> 从失败的检查点击跳到它引发的修复，再跳回来，并提供每节点的健康、事件与修复历史视图。</li></ul>
 <p>告诉我们你的集群上还有哪些失败是我们尚未捕获的。这份清单将驱动我们下一步要构建什么。</p>
-<p>-&gt; <a href="https://api.together.ai/clusters">在控制台中开始使用</a> -&gt; 文档：<a href="https://docs.together.ai/docs/node-repair">节点修复</a> · <a href="https://docs.together.ai/docs/health-checks">健康检查</a></p>
-<h2>相关文章</h2>]]></content:encoded>
+<p>-&gt; <a href="https://api.together.ai/clusters">在控制台中开始使用</a> -&gt; 文档：<a href="https://docs.together.ai/docs/node-repair">节点修复</a> · <a href="https://docs.together.ai/docs/health-checks">健康检查</a></p>]]></content:encoded>
     </item>
     <item>
       <title>Together Post-Training 上线：按你的方式做前沿级模型后训练</title>
@@ -2263,7 +2229,7 @@ launches:
       <description>原文标题：Together Post-Training: frontier-grade model shaping, the way that fits you</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/749c72ec6fc3&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/749c72ec6fc3&amp;lang=en">English</a></p>
 <h1>Together Post-Training 上线：按你的方式做前沿级模型后训练</h1>
-<ul><li>作者：Ivan Provilkov, Gleb Khaykin, Denis Mazur, Nikita Smetanin, Egor Timofeev, Conner Manuel, Felix Zhang, Alex Mazitov, Jasmine Li, Gleb Vazhenin, Sergei Vorobyov, Qingyang Wu, Derek Petersen, Arseniy Belorukov, Artem Chumachenko, Aman Singhal, Alpay Ariyak, Jisen Li, Vladimir Malinovskii, Maksim Abraham, Zhongzhu Zhou, Denis Fedorenko, Sonny Khan, David Wang, Jennifer Wu, Max Ryabinin</li></ul>
+<p>作者：Ivan Provilkov, Gleb Khaykin, Denis Mazur, Nikita Smetanin, Egor Timofeev, Conner Manuel, Felix Zhang, Alex Mazitov, Jasmine Li, Gleb Vazhenin, Sergei Vorobyov, Qingyang Wu, Derek Petersen, Arseniy Belorukov, Artem Chumachenko, Aman Singhal, Alpay Ariyak, Jisen Li, Vladimir Malinovskii, Maksim Abraham, Zhongzhu Zhou, Denis Fedorenko, Sonny Khan, David Wang, Jennifer Wu, Max Ryabinin</p>
 <p>我们正式推出 Together Post-Training——一个在我们平台上构建自定义模型的新服务，既能通过 RL 用环境奖励来训，也能通过 SFT 用监督数据来训。这项服务的设计目标，是让你在不必背负沉重 infra 负担的情况下，获得灵活而高效的模型塑造。</p>
 <p>Together Post-Training 让定义 training loop 变得简单，而我们在底层对系统与基础设施做协同优化，兼顾模型质量与训练速度。现在，没有任何东西横亘在你和那个<em>独一无二属于你</em>的最佳模型之间。</p>
 <h2>自定义模型的价值</h2>
@@ -2306,8 +2272,7 @@ launches:
 <h2>用 Together Post-Training 来构建</h2>
 <p>随着 Together Post-Training 上线，我们正在把前沿级的模型定制变成一项可靠、灵活且高效的服务。下一步是由你把它用到极致。前八周，我们以优惠价格提供 Together Post-Training：B200 用量每 GPU-hour $9。现在就了解如何<a href="https://docs.together.ai/docs/post-training/quickstart-rl">开始上手</a> ——我们很期待看到你会构建出什么。</p>
 <p>但你不必独自做这件事。对于想要一个伙伴的公司，我们的 forward-deployed 工程师会在完整的后训练生命周期里与你的团队并肩工作。他们先帮你为具体用例选对合适的开放模型与 agent harness，再和你一起处理数据与训练环境，然后帮你做评测并把你自己的优化 endpoint 交付上线。</p>
-<p>如果你希望与 Together 协作，为你的组织训练模型，欢迎<a href="https://www.together.ai/contact-sales">联系我们</a>。</p>
-<h2>相关文章</h2>]]></content:encoded>
+<p>如果你希望与 Together 协作，为你的组织训练模型，欢迎<a href="https://www.together.ai/contact-sales">联系我们</a>。</p>]]></content:encoded>
     </item>
     <item>
       <title>Meta Muse Spark Open 已在 Together AI 上线</title>
@@ -2316,13 +2281,10 @@ launches:
       <pubDate>Thu, 15 Oct 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Meta Muse Spark Open is live on Together AI</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/bed122782e16&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/bed122782e16&amp;lang=en">English</a></p>
-<p>模型库</p>
-<p>发布于 10/15/2026</p>
 <h1>Meta Muse Spark Open 已在 Together AI 上线</h1>
+<p>发布日期：2026 年 10 月 15 日</p>
 <p>Muse Spark Open，Meta 面向 agentic coding 的开放权重模型，已在 Together AI 上线，在 serverless 与专属基础设施上提供 1M token 上下文窗口。</p>
-<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6ad12692ffa1dba2fed09d76_TAI_Meta_1200x408.png" alt=""></p>
-<ul><li>本文中的链接<a href="https://research.meta.ai/blog/muse-spark-open">Meta 的研究博客</a></li></ul>
-<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6ad12692ffa1dba2fed09d76_TAI_Meta_1200x408.png" alt=""></p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6ad12692ffa1dba2fed09d76_TAI_Meta_1200x408.png" alt="Together AI 与 Meta"></p>
 <p>Meta 的 Muse Spark Open 今天起可在 Together AI 上使用。我们是这款迄今最强的美国开放权重模型的 Day 0 发布合作伙伴，它为长时间运行的 agentic coding 工作流而构建，能把整个代码库留在上下文里。</p>
 <p>Muse Spark Open 在 agentic 软件工程、computer use 与网页自动化，以及把文档、图像、音频和视频放在一起理解这几方面都是一次进步。通过我们的早期访问计划，我们在发布前把它提供给了少数选定客户。他们对它做了评估，准备在 day 0 就把它提供给自己的客户，并与 Meta 分享了真实世界的使用反馈。</p>
 <p><a href="https://research.meta.ai/blog/muse-spark-open">阅读 Meta 的公告</a>。</p>
@@ -2346,8 +2308,7 @@ response = client.chat.completions.create(
 )
 print(response.choices[0].message.content)</code></pre>
 <p>定价为每 1M 输入 token $1.25、每 1M 输出 token $4.25、每 1M 缓存输入 token $0.15。你也可以在 playground 里试用。</p>
-<p><a href="https://api.together.ai/"><strong>开始使用</strong></a> 或 <a href="https://api.together.ai/"><strong>‍</strong></a><a href="https://www.together.ai/contact-sales"><strong>与工程师聊聊</strong></a></p>
-<h2>相关文章</h2>]]></content:encoded>
+<p><a href="https://api.together.ai/"><strong>开始使用</strong></a> 或 <a href="https://www.together.ai/contact-sales"><strong>与工程师聊聊</strong></a></p>]]></content:encoded>
     </item>
     <item>
       <title>与 IBM Cloud 和 NVIDIA 合作，扩展我们的企业推理容量</title>
@@ -2377,7 +2338,10 @@ print(response.choices[0].message.content)</code></pre>
       <description>原文标题：Together Link: open models in the harness you already use. Start with one command today.</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/9cf448ffb95a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/9cf448ffb95a&amp;lang=en">English</a></p>
 <h1>Together Link：在你已在用的 harness 中用上前沿品质的开放模型</h1>
+<p>作者：Will Van Eaton, Hassan El Mghari | 2026 年 10 月 5 日</p>
 <p>在你已经在用的编码 agent 里用上前沿开放模型，成本降低 50% 以上。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6ac396f0f3adca0eff9c5d92_Together_Link_Blog_Hero_1200x630%20%282%29.jpg" alt="Together Link 支持的编码代理工具"></p>
+<p>官方入口：<a href="https://together.ai/link">Together Link</a></p>
 <h2>摘要</h2>
 <p><a href="http://together.ai/link">Together Link</a> 把你团队已经在用的 harness（即你日常使用的那套编码 agent 工具）连接到 Together AI 上最优秀的开放模型，并将你的支出降低 50% 以上。同样的 agent、同样的工作流，账单却只有零头。</p>
 <p>编码 agent 如今在工程团队中已十分普遍，而你交给它们的每一项任务——从改一行代码到彻底重写——往往都跑在同一款高端模型上。一旦上量，成本就会迅速攀升：工程组织每月在闭源模型上的花费从数万美元到数百万美元不等。</p>
@@ -2402,6 +2366,9 @@ print(response.choices[0].message.content)</code></pre>
       <pubDate>Wed, 23 Sep 2026 00:00:00 +0000</pubDate>
       <description>原文标题：How to train your own Jev for $17</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/e71412d1c91c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/e71412d1c91c&amp;lang=en">English</a></p>
+<h1>花 17 美元训练你自己的 Jev</h1>
+<p>作者：Hassan El Mghari</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6ab471b7e7193297cc940987_20260923_How_to_train_your_own_Jev_for_%2417_HERO.png" alt="训练 Jev 分类模型"></p>
 <h2>摘要</h2>
 <p>我们刚刚在 Together 的 serverless 平台上推出了自己的类 Jev 分类器 <a href="https://api.together.ai/models/together/Tev1-4B-experimental">together/Tev1-4B-experimental</a>，基于 Qwen3.5 4B。在这篇博客里，我们将展示如何微调你自己的版本！</p>
 <p>Jev 很快成为 AI 领域讨论度最高的模型发布之一。它是一个强大的分类模型，既快又极其便宜。</p>
@@ -2476,6 +2443,7 @@ Training job: ft-f3e14f1e-a0ce
 tg fine-tuning retrieve ft-f3e14f1e-a0ce
     </code></pre>
 <p>也可以在 Together AI 的 <a href="https://api.together.ai/fine-tuning">Fine-tuning dashboard</a> 上查看训练任务状态。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6ab42e3b06b0ae05207620dd_CleanShot%202026-09-23%20at%2013.44.38%402x.png" alt="微调任务控制台"></p>
 <p>训练任务大约需要 25 分钟完成。完成后，我们就拥有一个可以做分类的模型。</p>
 <h2>部署模型</h2>
 <p>部署模型之前，先从微调任务拿到它的名字。运行以下命令：</p>
@@ -2577,7 +2545,10 @@ tg endpoints stop ENDPOINT_ID
       <description>原文标题：Canary rollouts: upgrade models in production without downtime</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/f7259be819f3&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/f7259be819f3&amp;lang=en">English</a></p>
 <h1>金丝雀发布：在生产环境中零停机升级模型</h1>
+<p>作者：Siddhant Bharti, Zarni Phyo, Zain Hasan, Nikitha Suryadevara, Ted Cui</p>
+<p>相关资料：<a href="https://www.together.ai/blog/configuring-dedicated-model-inference">专用模型推理入门</a>; <a href="https://www.together.ai/blog/autoscaling-endpoints-for-llm-inference">自动扩缩容</a>; <a href="https://www.together.ai/blog/a-b-test-models-in-production">A/B 测试</a></p>
 <p>专属推理上的分级流量爬坡、指标门禁与自动回滚。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6ab2127c5579bb507329302d_cover_image.jpg" alt="金丝雀发布概览"></p>
 <h2>摘要</h2>
 <p>Rollout（发布）以带门禁的步骤把真实流量从当前模型迁移到新 checkpoint。健康检查总是在流量移动之前运行；在 canary（金丝雀）模式下你还可以添加在每一步之后运行的指标门禁（比如 p95 延迟或错误率）。一旦门禁触发，发布停在当前金丝雀份额上，你可以取消它并反向再跑一遍。下面我们来真的跑一次：一个 Qwen2.5-7B → Qwen3.5-9B 的金丝雀，其门禁在 10% 流量时抓到 137% 的 p95 回归；我们取消并反向执行，期间真实请求持续被服务、零失败。</p>
 <h2>换模型是常规操作</h2>
@@ -2588,14 +2559,17 @@ tg endpoints stop ENDPOINT_ID
 <p>一次 rollout 在同一 endpoint 的两个 deployment 之间迁移流量：<strong>source（源）</strong>（今天在服务）和 <strong>target（目标）</strong>（明天你想让它服务）。你从三种策略中选一种：</p>
 <ul><li><strong>Canary（金丝雀）：</strong> 流量按你定义的分级百分比移动（如 10% → 50% → 100%；默认阶梯是 5% → 25% → 50% → 100%），步骤之间设有等待期和可选的指标检查。</li><li><strong>Blue-green（蓝绿）：</strong> 一次带门禁的 0% → 100% 切换。可以把它理解为单步金丝雀。</li><li><strong>Rolling（滚动）：</strong> 就地逐副本替换，保持总容量不变。适合容量受限的场景，尤其是不需要流量爬坡的同模型配置变更。</li></ul>
 <p>每个金丝雀步骤内部的流程如下：</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6ab20961c46a254d92389111_G4%20%E2%80%94%20Inside%20every%20canary%20step.jpg" alt="金丝雀步骤流程"></p>
 <p>这个顺序是我们深思熟虑的选择；每一条都防止一类事故：</p>
 <ul><li>**目标先扩容，<em>然后</em>才有流量移动。** 新部署没有容量就没有可重定向的请求：发布先停在那里。</li><li><strong>健康门禁先运行，流量才切换。</strong> 流量只会到达引擎已加载并已应答的副本，而不仅仅是&quot;已启动&quot;的副本。</li><li><strong>传播等待位于切换与排空之间。</strong> 在任何源容量被移除之前，先让路由缓存收敛。</li><li>**源在流量移动<em>之后</em>才排空。** 上行时容量领先于流量；下行时流量领先于容量。</li><li><strong>等待期和指标门禁在步骤被记录为完成之前。</strong> 发生回归的步骤永远不会被标记为通过。</li></ul>
 <p>通过 API 或控制台创建的 rollout 处于 <code>PENDING</code> 状态，在你显式启动之前什么都不做（CLI 的 <code>rollout</code> 命令一步完成创建和启动）。这种两步创建/启动是刻意设计的：你可以先创建 rollout、审查它（或让队友审查），在你真正盯着的时候再启动。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6ab209bf7f05b50da0044b6c_G3%20%E2%80%94%20The%20rollout%20state%20machine.jpg" alt="发布状态机"></p>
 <p>上图中有两个状态值得说明：</p>
 <ul><li><strong><code>PAUSED</code></strong> 意味着<em>你</em>按下了暂停。发布原样停在当前位置，从同一步骤恢复。</li><li><strong><code>SYSTEM_PAUSED</code></strong> 意味着<em>平台</em>发现了问题——例如指标门禁失败、容量缺口或指标缺失——停下来等待人工批准。它会暂停、通知你并等待；取消永远是<em>你的</em>决定。</li></ul>
 <p>不存在让流量悬而未决的 <code>FAILED</code> 终态：一次 rollout 要么 <code>COMPLETED</code>（目标接管服务），要么 <code>CANCELED</code>（切分冻结在当前位置，你用反向 rollout 回去）。</p>
 <h3>一个步骤的解剖</h3>
 <p>以下拆解单个金丝雀步骤中发生的事，数据来自本文末尾的真实运行（Qwen2.5-7B → Qwen3.5-9B，各占一块 H100）。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6ab209ce70f83403d6d48888_G2%20%E2%80%94%20Anatomy%20of%20the%20first%20step.jpg" alt="单步发布流程"></p>
 <p>传播等待的作用，是防止过期全局路由缓存把请求发往正在缩容的源。等待期被设定为指标窗口加上数据摄取延迟。冷启动主导第一步；后续步骤只是向一个已经在服务、已经发热的目标添加副本。</p>
 <h2>三种策略速览</h2>
 <p>三种策略都跑在同一个引擎和同一套健康门禁上；区别在于流量如何移动、重叠期间额外容量花费多少，以及是否存在供指标门禁使用的等待窗口。</p>
@@ -2788,6 +2762,7 @@ tg beta endpoints rollout $TARGET_DEPLOYMENT_ID --source $SOURCE_DEPLOYMENT_ID \
   --metric-max-regression 25 --metric-direction higher-is-worse \
   --metric-window 300s      
     </code></pre>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6ab20c37dbaf1be962814b71_G1%20%E2%80%94%20One%20canary%20rollout.jpg" alt="金丝雀发布实测"></p>
 <p><strong>按时间线发生了什么</strong>（自 rollout 开始计时）：</p>
 <ul><li><strong>+3:57</strong> 9B 完成冷启动、通过健康检查，10% 的请求开始落到它上。发布等待 30 秒让路由收敛，排空 7B 对应份额，然后浸泡。我们保留了步骤间隔的默认值，所以平台把它拉长到 390 秒以覆盖 300 秒窗口加摄取延迟。</li><li><strong>+11:00</strong> 门禁评估并触发。9B 的 p95 router 延迟为 <strong>1,740 ms</strong>，7B 为 <strong>734 ms</strong>，相对 25% 预算是 <strong>137% 的回归</strong>。发布进入 <code>SYSTEM_PAUSED</code>，10% 流量仍在目标上、什么都没拆除。这就是 <code>tg beta endpoints get $ROLLOUT_ID --json</code> 返回的内容（值单位毫秒）：</li></ul>
 <pre><code>    
@@ -2863,6 +2838,8 @@ tg beta endpoints rollout $TARGET_DEPLOYMENT_ID --canary \
       <pubDate>Fri, 18 Sep 2026 00:00:00 +0000</pubDate>
       <description>原文标题：How a global fintech scaled coding agent traffic with Dedicated Model Inference</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/f5fd6d5f46fb&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/f5fd6d5f46fb&amp;lang=en">English</a></p>
+<h1>一家全球金融科技公司如何用 Dedicated Model Inference 扩展编码 Agent 流量</h1>
+<p>作者：Ankit Goyal | 2026 年 9 月 18 日</p>
 <h2>摘要</h2>
 <p>一家全球金融科技公司通过 Together 的 Dedicated Model Inference 在 GLM 5.2 上运行其编码助手，应对静态容量规划根本跟不上其节奏的、尖峰化的工程时段流量。</p>
 <p>有了 DMI，客户的工程师自己扩展 endpoint、发布模型、测试变更——不用提工单、不用等 Together。结果是：基础设施跟采用它的团队一样快。</p>
@@ -2904,7 +2881,10 @@ tg beta endpoints rollout $TARGET_DEPLOYMENT_ID --canary \
       <pubDate>Wed, 16 Sep 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Migrating from closed to open source models, Together</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/3acb38fc0a9d&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/3acb38fc0a9d&amp;lang=en">English</a></p>
+<h1>从闭源模型迁移到开源模型的实战手册</h1>
+<p>作者：Kareem Abdol-Hamid, Zain Hasan, Sonny Khan</p>
 <p>一份从闭源模型迁移到开源模型的实战五阶段手册：发现、评估、适配、决策、投产。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6aaac5efe7feee7ea3d370c9_Open%20Model%20Migration%20Flywheel%20-%20Blog%20Hero-selection%20%283%29.png" alt="从闭源模型迁移到开源模型"></p>
 <p>迁移是任何成熟公司的心头大患。系统深度集成、跨领域关键干系人齐全，而传统情形下一个小改进可能要用数月乃至数年完成整合。最近，新的迁移候选项是闭源模型到开源模型（OSM）。成本节省与技术所有权分散的前景一直很有诱惑力。但它真的值吗？</p>
 <p>幸运的是，闭源到开源打破了&quot;迁移又慢又痛&quot;的传统——尤其当你采用托管服务时。这些服务跟上 AI 创新的节奏，同时把你业务中的大量复杂度卸载掉。</p>
 <p>如今影响范围小得多，需要迁移的技术栈也更简单。Harness、网关和工具链都是为接纳各种模型而构建的。你可以充分利用这一点，快速而全面地从闭源迁到开源。</p>
@@ -2914,6 +2894,7 @@ tg beta endpoints rollout $TARGET_DEPLOYMENT_ID --canary \
 <p>当你开始寻找候选模型时，最重要的是清楚你在评估什么。没有哪个模型全面最优。不同模型在不同领域各有优势，你对想要解决的问题定义得越好，就越容易筛选出真正适合你的模型。先从用平实语言定义你的用例和工作负载开始：模型处理什么任务、好的响应长什么样、你的流量实际由什么构成。</p>
 <p>用例定义后，既有基准可以作为过滤工具发挥作用。找出与你工作最相关的基准，让排行榜数字与你在自己任务上的表现相关联。好的基准来源包括 <a href="https://www.theopenfrontier.com/">The Open Frontier</a>、<a href="https://artificialanalysis.ai/">Artificial Analysis</a>、<a href="https://epoch.ai/benchmarks?view=graph&amp;tab=eci">Epoch AI</a>、<a href="https://www.vals.ai/home">Vals AI</a>、<a href="https://labs.scale.com/leaderboard">Scale 的排行榜</a>、<a href="https://www.intelligence.ai/leaderboards">Intelligence</a> 和 <a href="https://arena.ai/leaderboard/agent">Arena</a>。在其中你可能觉得以下基准有用：</p>
 <ul><li>编码 agent：<a href="https://cognition.com/frontiercode">FrontierCode</a>、<a href="https://deepswe.datacurve.ai/">DeepSWE</a>、<a href="https://hub.harborframework.com/datasets/terminal-bench/terminal-bench/latest?tab=leaderboard&amp;leaderboard=4-0-0">Terminal Bench 4</a></li><li>聊天与通用助手工作：<a href="https://arena.ai/leaderboard/text">LMArena</a>、<a href="https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index">AA-Intelligence Index</a></li><li>Agents 与工具使用：<a href="https://sierra-research.github.io/hyper-tau-bench/">τ-bench</a>、<a href="https://arena.ai/leaderboard/agent">Agent Arena</a></li><li>视觉：<a href="https://arena.ai/leaderboard/vision">Vision Arena</a></li></ul>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6aaac82f3e7ebb22fe8f1531_Open%20Model%20Tiers%20-%20Blog%20Graphic-selection%20%281%29.png" alt="候选开放模型选择"></p>
 <p>前沿开放（如 GLM-5.3、Kimi K3）、价值档（如 DeepSeek-V4 Flash、GLM-5.3 Flash）、小型可边缘部署（如 Qwen 3.8 27B、Muse Glimmer）</p>
 <p>记住，你的工作是识别这些哪些与你相关、从而缩小候选模型，自定义评估我们稍后再谈。通常你会发现可选的模型有三个梯队，如上所示。</p>
 <p>对你的头部候选，超越原始性能去看：每任务成本、每次尝试烧掉多少 token、需要多少步、端到端运行时间，以及验证正确答案有多快。许多新基准现在都报告这些每任务数字，我们相信它们与模型的实际成本和性能相关性更好。一个分数低几分、但用一半 token 和一半时间完成任务的模型，可能更合适。</p>
@@ -2954,6 +2935,8 @@ tg beta endpoints rollout $TARGET_DEPLOYMENT_ID --canary \
       <pubDate>Fri, 11 Sep 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Together AI expands fine-tuning service with more models, live metrics, and finer controls</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/cbc5828756e2&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/cbc5828756e2&amp;lang=en">English</a></p>
+<h1>Together AI 微调服务扩展：更多模型、实时指标与更细控制</h1>
+<p>作者：Artem Chumachenko, Egor Timofeev, Jasmine Li, Ruslan Khaidurov, Nikita Smetanin, Sergei Vorobyov, Arseniy Belorukov, Denis Fedorenko, Alex Moldovan, Shadi Mokhtar, Gleb Vazhenin, Sonny Khan, Adee Feiner, Jen Wu, Max Ryabinin</p>
 <p>支持最新开放权重模型、实验实时跟踪、训练与数据处理的更细控制，部分模型降价。</p>
 <p>把一个开放权重模型变成在你的任务上高性能的模型，需要一连串度量良好的实验。团队需要理解模型将用什么训练、跟踪每次运行的进展、调整训练配方、并识别哪个 checkpoint 表现最好。</p>
 <p>今天我们沿这条工作流扩展 Together Fine-Tuning。本次发布加入最新开放权重模型支持、实验实时跟踪、训练与数据处理的更细控制，以及部分模型降价。</p>
@@ -2968,12 +2951,17 @@ tg beta endpoints rollout $TARGET_DEPLOYMENT_ID --canary \
 <p>一次运行的轨迹越早可见，下一个决策就能越早做出——调整数据、改超参，还是让它跑完。Fine-tuning 任务现在在每个训练和评估步记录指标，并直接通过 Together API、CLI 和 UI dashboard 暴露。指标、任务状态和产物留在同一处，让你整段模型开发旅程都待在同一个平台上。</p>
 <p>每次运行捕捉核心训练信号：loss、gradient norm、learning rate。当你加上验证集，评估 loss 与指标会与训练指标一同跟踪。</p>
 <p>在 dashboard 里，每个任务都有一个 Metrics 标签页，曲线在运行仍在进行中就实时更新——你可以选多个任务在同一组坐标轴上一起画图，让一次扫描读起来是一张图而不是十几个浏览器标签页。你也可以通过我们的 Python SDK 做同样的事：一条命令、终端里出曲线、无需切换上下文。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6aa40241206309e4ded7e680_6aa4015e43a8c6939df58aad_ft-sep26-01-metrics-tab.png" alt="训练指标标签页"></p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6aa40241206309e4ded7e68a_6aa4019891ce073e979eafe1_ft-sep26-02-job-comparison.png" alt="训练损失对比"></p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6aa40241206309e4ded7e686_6aa4019a7a0c9f069f0cf061_ft-sep26-03-cli-list-metrics.png" alt="CLI 训练指标"></p>
 <p>API 返回底层序列——每个记录的步，可按范围过滤或降采样。这样你可以把指标拉到 notebook、你已有的内部 dashboard 或任何去处。</p>
 <p><a href="https://docs.together.ai/docs/fine-tuning/monitoring#retrieve-metrics">更多细节见文档</a>。</p>
 <h2>更多训练控制</h2>
 <h3>Expert LoRA</h3>
 <p>在 Mixture-of-Experts 模型里，超过 90% 的参数、以及模型真正<em>知道</em>的大部分内容，住在专家层里。标准 LoRA 微调从不碰它们：adapter 挂在注意力上，专家保持冻结。现在你可以把 LoRA adapter 放到专家本身，让你的任务能训练知识所在的那些层。</p>
 <p>差异出现在任何需要模型学真正新东西的任务上。我们教模型 200 条编造的事实（基座模型原本一条都不知道）：包含专家层的 adapter 回忆出最多 89% 的新知识，而仅注意力的 adapter 在同一模型上止步 15%。它们还保住了模型更多既有知识，并在 MMLU-Pro 上 outright 取胜：75.3% 对 71.5%。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6aa40241206309e4ded7e67a_6aa4019a03bf0eb60a53a88b_ft-sep26-04-knowledge-injection.png" alt="知识注入实验"></p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6aa40241206309e4ded7e692_6aa4019ad062cc7bae64dfa0_ft-sep26-05-expert-utilization.png" alt="失活专家的比例"></p>
 <p>训练动态解释了差距：仅注意力 adapter 时，越来越多的 routed experts 在微调中干脆不再被使用；而专家 adapter 让整个 mixture 保持参与。</p>
 <p>启用 expert adapter 很简单：只需把专家模块加进 <code>lora_trainable_modules</code>。其余微调工作流与<a href="https://docs.together.ai/docs/fine-tuning/lora-vs-full#target-moe-expert-layers">任何其他 LoRA 任务</a>一样。</p>
 <h3>Early Stopping</h3>
@@ -2996,6 +2984,8 @@ tg beta endpoints rollout $TARGET_DEPLOYMENT_ID --canary \
 <h3>检查 tokenize 后的数据</h3>
 <p>此前，数据处理在 fine-tuning 任务内部是黑箱：你看不到数据如何被 tokenize 和打包。当结果与你预期不同——chat template 的应用方式与你假设的不同、label 在错误的地方被 mask、行被静默截断——你会得到难以追溯原因的质量下滑。</p>
 <p>现在你可以在启动任务前检查 tokenize 后的数据。预览上传文件中任意行，用即将微调的基座模型的精确 tokenizer 与 chat template 处理，确切看到训练将消费什么：token ID、token 字符串、逐 token label、对 loss 有贡献的 span，以及该行是否在模型最大序列长度处被截断。预览几秒完成。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6aa40241206309e4ded7e67d_6aa4019abdce8f79a40c3d0f_ft-sep26-06-tokenized-preview.png" alt="Tokenize 数据预览"></p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6aa40241206309e4ded7e68d_6aa4019b7a0c9f069f0cf160_ft-sep26-07-job-details-download.png" alt="下载准备后的数据集"></p>
 <p>你还可以检查训练循环实际消费了什么。每个 fine-tuning 任务现在暴露其完全准备好的数据集的一个子集——按 trainer 收到的样子 tokenize、打包、collate 完成。可通过 Python SDK 或控制台任务页的 Download 链接获取。</p>
 <p><a href="https://docs.together.ai/reference/cli/finetune#preview">数据集中预览详见文档</a>。</p>
 <h3>样本权重</h3>
@@ -3009,14 +2999,17 @@ tg beta endpoints rollout $TARGET_DEPLOYMENT_ID --canary \
 <p><a href="https://docs.together.ai/docs/fine-tuning/data-preparation#wait-for-server-side-validation">事前文件验证详见</a>。</p>
 <h3>打包控制</h3>
 <p>Sequence packing 是一种把多个序列拼接成一个以避免在 padding token 上浪费计算的技术。它显著提升吞吐、缩短训练时间，所以在 Together Fine-Tuning 中默认启用。尽管有这些效率好处，它并不总是正确选择：数据集小，packing 可能让每个 epoch 留下的优化步太少。</p>
-<p>Sequence packing 及相应的阻止跨样本注意力的 2D attention mask 可视化（图源，采用 Creative Commons 4.0）。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6aa40241206309e4ded7e683_6aa4019d63ec247b66abf456_ft-sep26-08-sequence-packing.png" alt="Sequence packing 与注意力掩码"></p>
+<p>Sequence packing 及相应的阻止跨样本注意力的 2D attention mask 可视化（<a href="https://www.researchgate.net/figure/sualization-of-sequence-packing-and-the-corresponding-2D-attention-mask-that-prevents_fig1_400971234">图源</a>，采用 <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons 4.0</a>）。</p>
 <p>现在你可以完全控制 sequence packing：用一个标志彻底禁用，或在预 tokenize 数据格式里用 <code>position_ids</code> 设定你想要的打包程度。</p>
 <p><a href="https://docs.together.ai/docs/fine-tuning/data-preparation#packing">更多信息见文档</a>。</p>
 <h2>即将推出：从微调到推理的更快路径</h2>
 <p>每个中间 LoRA adapter 都将可以在微调还在进行时部署。你不用等整个训练任务完成，很快就能开始评估结果，每次迭代节省数小时乃至数天。第一个 adapter 一保存，你就可以通过 Dedicated Model Inference 部署它，或以 Multi-LoRA 方式挂到已在运行的 endpoint 上——避免为每个实验单独起 endpoint 的成本与启动时间。</p>
 <p>首批支持计划在 GLM-5.3 上，随后是 Kimi K3。随着新工作流临近发布，我们会分享可用性细节、完整支持模型列表和完整 API 演练。</p>
 <h2>结论</h2>
-<p>Together Fine-Tuning 让你在把开放权重模型打磨成你任务上的高性能模型时，看得更早、控得更细、花得更省。</p>]]></content:encoded>
+<p>Together Fine-Tuning 让你在把开放权重模型打磨成你任务上的高性能模型时，看得更早、控得更细、花得更省。</p>
+<p>→ <a href="https://api.together.ai/fine-tuning">开始微调</a></p>
+<p>→ <a href="https://docs.together.ai/docs/fine-tuning/quickstart">阅读微调文档</a></p>]]></content:encoded>
     </item>
     <item>
       <title>驶向无限与更远方：ThunderKittens 现已登陆 NVIDIA Vera Rubin NVL72！</title>
@@ -3025,7 +3018,10 @@ tg beta endpoints rollout $TARGET_DEPLOYMENT_ID --canary \
       <pubDate>Thu, 10 Sep 2026 00:00:00 +0000</pubDate>
       <description>原文标题：To Infinity and Beyond: ThunderKittens Now on NVIDIA Vera Rubin NVL72!</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/a1a9248ceae1&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/a1a9248ceae1&amp;lang=en">English</a></p>
+<h1>驶向无限与更远方：ThunderKittens 现已登陆 NVIDIA Vera Rubin NVL72！</h1>
+<p>作者：Dylan Lim, Xinyi Li, Sonny Li, Peter Wu, Dan Fu, Simran Arora</p>
 <p>Together 的 kernels 团队最近获得了对 NVIDIA Vera Rubin NVL72 平台的访问。过去几天我们埋头研究新的 ISA、拿 micro 戳这块芯片。有趣的新特性真不少！我们已经给 ThunderKittens 加上了在 Vera Rubin 上写 NVFP4 和 FP8 GEMM 的一些功能，并帮助小伙伴们探索星辰。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6aa2b2ce17414168eba66494_6aa2b1b2428f651aef624504_tk-img-01.webp" alt="Astronomer Kittens"></p>
 <p>Astronomer Kittens。太可爱了！</p>
 <p>在深入 Rubin 交付了什么之前，先用一次 Blackwell GPU GEMM 快速热身。</p>
 <h2>起点：一次 NVIDIA HGX B200 GEMM</h2>
@@ -3033,8 +3029,11 @@ tg beta endpoints rollout $TARGET_DEPLOYMENT_ID --canary \
 <p>要在 Blackwell 上达到有竞争力的性能，我们的 GEMM：</p>
 <ul><li>启动 threadblock cluster，让每个 CTA 对通过 TMA multicast 共享操作数，把从 HBM 来的内存流量减半。</li><li>在 cluster 内做 warp 专业化：loader 通过 TMA 把 A、B 搬入共享内存，单个 MMA warp 驱动 tensor core，一个 consumer warpgroup 把完成的累加器从 tensor memory 搬到 HBM。</li><li>持续运行，一块 tile 的输入流入的同时，前一块 tile 的输出还在排出。</li></ul>
 <p>通过这些努力，我们取得如下结果。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6aa2cc0068d2aff525747869_6aa2caa12c839e6c4270f640_tk-img-02-dark.webp" alt="Blackwell NVFP4 GEMM 结果"></p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6aa2cc0068d2aff525747872_6aa2caa34cca1abe1327c81f_tk-img-03-dark.webp" alt="Blackwell FP8 GEMM 结果"></p>
 <p>关于这些 kernel 及其优化的更多内容，见我们先前的 <a href="https://www.together.ai/blog/thunderkittens-nvidia-blackwell-gpus">Together 博客</a>或 <a href="https://hazyresearch.stanford.edu/blog/2026-02-19-tk-2">ThunderKittens 2.0</a> 发布！</p>
 <p>由于 Rubin 保留了 Blackwell 的编程模型，我们的旧 GEMM 仍然能跑。然而天真地在 Vera Rubin 上跑它们，我们观察到 NVFP4 和 FP8 kernel 只达到 roofline 的约 42.1% 和 44.4%——优化空间很大！</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6aa2cc0068d2aff52574786f_6aa2caa40a32b0d6687868d1_tk-img-04-dark.webp" alt="Rubin 初始性能比较"></p>
 <p>本文其余部分分两块。先讲与 GEMM 相关的 Rubin 新特性、以及如何在 ThunderKittens 中使用它们。然后我们把这些特性逐步整合进现有的 Blackwell NVFP4 kernel，把它推到 22 PFLOPS 以上，与 cuBLAS 和 CuTe DSL 并驾齐驱。</p>
 <p>我们发现的核心问题是：虽然 Rubin 让 tensor core 以两倍速消费操作数，但旧的 Blackwell kernel 喂得不够快。要触及计算天花板，tile 需要让已经在片上的数据榨出更多复用。</p>
 <h2>NVIDIA Vera Rubin 平台有什么新的？</h2>
@@ -3043,6 +3042,7 @@ tg beta endpoints rollout $TARGET_DEPLOYMENT_ID --canary \
 <p>就编写高性能 GEMM 而言，我们特别记下以下特性。</p>
 <h3>1. Tensor core 每次吃两倍 K</h3>
 <p>回顾一下：<code>tcgen05.mma</code> 在 MxNxK tile 上计算 C = A@B + C，每步沿 K 消费固定字节数。Blackwell 上这步是 32 字节，而 Vera Rubin 上可以提高到 64 字节。MMA 本身仍取相同周期数，所以双 K 让我们能把两倍的塞进同一个指令窗口。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6aa2cc0068d2aff525747878_6aa2caa6aa6b74b23843b798_tk-img-05-dark.webp" alt="加宽矩阵乘法指令"></p>
 <p>在 ThunderKittens 里，我们通过给现有 mma 操作的新模板参数表达这一点。</p>
 <pre><code>mma_ABt    (...);   // Blackwell Default: 32-byte K step
 mma_ABt&lt;64&gt;(...);   // Vera Rubin: 64-byte K step</code></pre>
@@ -3063,10 +3063,12 @@ cuFuncSetAttribute(function, CU_FUNC_ATTRIBUTE_SHARED_MEMORY_MODE,
                    CU_SHARED_MEMORY_MODE_ALLOW_OVERSIZED_SHARED_MEMORY);</code></pre>
 <h3>4. B 侧 collector</h3>
 <p>Blackwell 引入了 collector buffer 概念——一个小 MMA staging 缓冲，可以锁住 A tile，让下一条指令从那里取，而不是从共享内存。Vera Rubin 用 <code>.collector::b::*</code> 把这一功能扩展到 B tile。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6aa2e51e0a18e2400b8ccf08_6aa2e4e5c3b01f76bbebe98b_tk-img-06-dark.webp" alt="B 侧 collector"></p>
 <p>为利用它，我们用四个描述其对 collector buffer 动作的标签注释每个 MMA 的操作数。</p>
 <ul><li>&quot;FILL&quot; 从共享内存读取操作数并锁住</li><li>&quot;USE&quot; 从 buffer 读</li><li>&quot;LASTUSE&quot; 从 buffer 读并释放</li><li>&quot;DISCARD&quot; 是默认，跳过锁住</li></ul>
 <p>这些标签是复用的许可限定符，而非保证。也就是说即使有复用许可，Tensor Core 仍可能重新加载矩阵。</p>
 <p>现在两个操作数都能常驻 collector buffer，我们可以实验新模式。例如在 2x2 块上，两侧都收集可以把四个 MMA 从八次操作数读取降到只有五次。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6aa2e51e0a18e2400b8ccf10_6aa2e4e6bd804e298d6dc4a7_tk-img-07-dark.webp" alt="两侧 collector 复用"></p>
 <p>在 ThunderKittens 里可如下暴露：</p>
 <pre><code>mma2_ABt_chunk&lt;64, false, false, collector::FILL,collector::DISCARD&gt;(C[0][0], a0, b0, ...);
 mma2_ABt_chunk&lt;64, false, false, collector::LASTUSE, collector::FILL   &gt;(C[0][1], a0, b1, ...);
@@ -3074,6 +3076,7 @@ mma2_ABt_chunk&lt;64, false, false, collector::FILL,    collector::LASTUSE&gt;(C
 mma2_ABt_chunk&lt;64, false, false, collector::LASTUSE, collector::DISCARD&gt;(C[1][0], a1, b0, ...);</code></pre>
 <h3>5. 提早 A 释放</h3>
 <p><code>tcgen05.commit</code> 在其处理的 MMA 完成后到达 mbarrier，通知 producer 一个 stage 槽可复用。PTX 9.4 引入 <code>tcgen05.commit.sync_restrict::shared::read::mma::a</code>，一条允许我们为 A tile 提前发信号的新指令。不用等 MMA 完成，我们可以只要 MMA 从共享内存读完其 A 操作数就立刻触发 barrier，通知 tma loader 开始存下一 stage 的数据。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6aa2e51e0a18e2400b8ccf13_6aa2e4e7bd804e298d6dc4f9_tk-img-08-dark.webp" alt="提前释放 A 操作数"></p>
 <p>ThunderKittens 引入一种新 commit 类型让用户表达这一点。</p>
 <pre><code>tensor_commit&lt;2&gt; (inputs_finished[stage], mask); // arrives when MMA retires
 tensor_aread_commit&lt;2&gt;(A_finished[slot], mask); // arrives when MMA finishes reading A</code></pre>
@@ -3081,10 +3084,13 @@ tensor_aread_commit&lt;2&gt;(A_finished[slot], mask); // arrives when MMA finish
 <p>现在我们有了新特性和一个 Blackwell GEMM。以下章节把这些特性逐步整合进现有 Blackwell kernel，并解释迁往 Vera Rubin 时为什么需要它们。</p>
 <h3>加宽指令：</h3>
 <p>最直觉的瓶颈来自仍依赖 Blackwell 的 32 字节 K 步。在 Vera Rubin 上，这种编码的 ISA 天花板约 16.8 PFLOPs，而我们的 NVFP4 Blackwell GEMM 开箱已达 14.7 PFLOPs（天花板的 88%）。要再推高，必须把 MMA 处理的 K 字节翻倍。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6aa2e51e0a18e2400b8ccf0d_6aa2e4e825ceac00ddd9b55e_tk-img-09-dark.webp" alt="加宽指令的性能结果"></p>
 <p>然而简单把更宽编码开给现有 Blackwell kernel，我们注意到性能只有微幅提升、而非预期的 2 倍。更宽 MMA 让 tensor core 翻倍快消费操作数，却无助于我们供得更快。要让双 K 有用，我们拉两个杠杆：少搬字节，加深流水线以确保抓取相互重叠。</p>
 <h3>少读字节：</h3>
 <p>要抓更少字节，我们在同一 CTA 对上沿 M 维度叠第二块输出 tile。由于两块累加器只差在 M，我们能让它们共享同一个 B chunk。我们原始 Blackwell NVFP4 kernel 用 1x1 切分格式，意味着覆盖 M512xN256 输出需要两个 pair job、各自搬运自己的 B。转向 2x1 格式后，B 只需抓一次就覆盖同样输出，减少操作数流量。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6aa2cc0068d2aff525747853_6aa2caad68d2aff525740d11_tk-img-10-dark.webp" alt="2x1 切分方案"></p>
 <p>这种 2x1 切分格式在我们的 NVFP4 Blackwell kernel 里不容易实现，因为 tensor memory 上限 256 KiB。两块 M256xN256 累加器已占满 512 列，block-scaled MMA 没有空间存 A、B 的 scale。程序员本可以绕开这个约束——让 epilogue warp 只加载累加器列的一部分再发 MMA-empty 信号、让下一 K tile 的 MMA 开始——但这引入了无法隐藏的小延迟。幸运的是，有了 Vera Rubin 的额外 64 列，我们可以直接存 scale 因子，不必跳这个舞。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6aa2e51e0a18e2400b8ccf16_6aa2e4e92eef231c8b0aa369_tk-img-11-dark.webp" alt="张量内存列配置"></p>
 <h3>加深流水线：</h3>
 <p>改变切分格式减少操作数流量，但无助于缩短每次抓取的时间。下一个挑战是让 tensor core 持续被喂饱。Vera Rubin 更大的共享内存允许我们建更深的流水线，提前为更多 tile staging、给传输更多时间完成。对 NVFP4 和 FP8 的 16k 平方 GEMM 扫描 ring 深度，结果如下。</p>
 <p>NVFP4 16k 平方 GEMM：</p>
@@ -3092,10 +3098,13 @@ tensor_aread_commit&lt;2&gt;(A_finished[slot], mask); // arrives when MMA finish
 <p>FP8（E4M3）16k 平方 GEMM：</p>
 <table><thead><tr><th>配置</th><th>所需共享内存</th><th>达成 TFLOPS</th></tr></thead><tbody><tr><td>4</td><td>209 KiB</td><td>10,895</td></tr><tr><td>5</td><td>257 KiB</td><td>11,995</td></tr><tr><td>6</td><td>305 KiB</td><td>11,288</td></tr></tbody></table>
 <p>虽然最后一级增益最大，但要注意这些收益依赖前面那些优化。下面是把 K 步大小、共享内存流水线和切分策略独立扫描的结果。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6aa2cc0068d2aff525747856_6aa2cab02990205c3c928cdb_tk-img-12-dark.webp" alt="流水线实验"></p>
 <h3>最后的润色：</h3>
 <p>为把 kernel 推得更远，我们玩转了几个最后的旋钮</p>
 <ul><li><strong>Kernel 配置调优：</strong> 我们在不同负载间进一步调优 kernel 以取得最高性能。关于 CTA pair 尺寸，Blackwell kernel 原有的 1x1 tile 格式对较小方形负载性能最好。更大的形状我们用 2x1 CTA pair 切分，外加调优过的 cluster 大小 2、4 或 8 个 CTA。此外所有形状下，我们都置换 tile rasterization 顺序以改善内存局部性与性能。</li><li><strong>B 侧 collector：</strong> 既然我们用 2x1 切分格式，就能用 B 侧 collector。一条 MMA 指定&quot;FILL&quot;、下一条&quot;LASTUSE&quot;，B 读取就只发生一次而不是两次。我们测得约 1-3% 改善。</li><li><strong>使用 <code>sync_restrict::shared::read::mma::a</code>：</strong> 对更大的 64k 和 128k 平方 NVFP4 GEMM，我们观察到提早 A 释放分别带来 13.5% 和 22.1% 加速。我们发现这条指令在较大尺寸上很有用——那里 A tile 与其他资源争抢驻留，导致其行在复用之间被逐出、迫使 loader 等待它们。这让我们得以兑现提早 A 复用的收益。小尺寸上，A tile 从不离开 L2，读取本来就已经够快、不需要提早。为使用这条指令，我们修改了传统 ring 顺序逻辑。正常 GEMM 中 A、B tile 同属一个 ring、在单个 commit 下齐步走。但提早 A 释放要生效，必须解耦两块 tile、让 A 加载能独立行动。提早 A 释放需要在更早信号上释放 A 的槽，所以我们给 A 自己的 ring 和一对 arrived/finished barrier。</li><li><strong>L2 逐出提示：</strong> 我们给 A 操作数标 EVICT_LAST，鼓励 L2 为复用它们的后续 job 保持驻留。复用收益来自跨 job 而非 cluster 内，帮助约几个 0.1%。</li></ul>
 <h3>结果：</h3>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6aa2cc0068d2aff52574786c_6aa2cab2af1c08b025056683_tk-img-13-dark.webp" alt="Rubin NVFP4 最终结果"></p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6aa2cc0068d2aff525747866_6aa2cab32c839e6c427106a2_tk-img-14-dark.webp" alt="Rubin FP8 最终结果"></p>
 <p>注意以上所有测量都使用 NVIDIA CUDA 13.4、在 Qualification Sample（QS）GPU 上产生。我们预期所有基线的性能会随 Vera Rubin 软件发布继续改进。</p>
 <h2>结论：</h2>
 <p>希望这些内容对你有用，我们期待很快所有人都能上手玩这些新东西。从 LUT GEMM、硬件原生 megakernel 到新引擎优化，还有大量有趣的内容可以分享。</p>
@@ -3109,6 +3118,9 @@ tensor_aread_commit&lt;2&gt;(A_finished[slot], mask); // arrives when MMA finish
       <pubDate>Wed, 09 Sep 2026 00:00:00 +0000</pubDate>
       <description>原文标题：The Open Source AI Stack</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/2ab45f3fec06&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/2ab45f3fec06&amp;lang=en">English</a></p>
+<h1>开源 AI 技术栈</h1>
+<p>作者：Hassan El Mghari</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6aa1acb58c3f1dd54601481a_OG%2017%20-%20MIGHT%20stack%20v2.webp" alt="开源 AI 技术栈"></p>
 <p>随着开源模型质量追平闭源模型，大量开发者与组织正寻求转向开源模型，以换取更多所有权、掌控力和经济性。本文深入剖析开发者从闭源转向开源时需要考虑的开放模型 AI 技术栈。</p>
 <p>用开放模型做 agentic 软件开发，不需要你学会训练模型、买一整架 GPU，或成为机器学习专家。从应用开发者的视角看，这套栈与使用闭源模型出奇地相似：你有一个回答 prompt 的模型，和一个管理你与模型之间交互的 harness。</p>
 <p>如果你已经会用 Claude Code，你离用上开放模型比你想的近得多。</p>
@@ -3345,7 +3357,10 @@ tensor_aread_commit&lt;2&gt;(A_finished[slot], mask); // arrives when MMA finish
       <description>原文标题：A/B test models in production</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/f4ddb8c16d28&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/f4ddb8c16d28&amp;lang=en">English</a></p>
 <h1>在生产环境中对模型进行 A/B 测试</h1>
+<p>作者：Zain Hasan, Zarni Phyo, Nikitha Suryadevara, Ted Cui</p>
+<p>相关资料：<a href="https://api.together.ai/">注册</a></p>
 <p>A/B 测试实施指南</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a83d942fca09c4225e7f8d4_together-ai-ab-test.png" alt="A/B 测试架构"></p>
 <h2>摘要</h2>
 <p>A/B 实验可以把一个 endpoint 的真实流量切分为固定队列：一个对照（control）加最多 20 个变体（variant），每个变体有一个百分比流量份额。这让你能在自己选择的曝光水平上，衡量候选模型在<em>真实用户</em>面前的表现。提升某个变体的流量占比只需一次调用；你可以用蓝绿发布（blue-green rollout）来晋升胜出者。删除实验后，100% 的流量会回到对照，无需事后拆除任何客户端或路由逻辑改动。下面我们会在一个真实 endpoint 上跑一次实验：按 95%/5% 创建，逐步提升到 80%/20% 和 50%/50%，然后删除，并在每个阶段检查实际观测到的流量份额。</p>
 <h2>为生产环境中的 LLM 实施 A/B 测试</h2>
@@ -3357,8 +3372,10 @@ tensor_aread_commit&lt;2&gt;(A_finished[slot], mask); // arrives when MMA finish
 <p>Together AI 平台让你在 endpoint 层面运行 A/B 实验逻辑。</p>
 <h2>工作原理</h2>
 <p>一个 A/B 实验挂载到某个 endpoint 上，声明若干成员：恰好一个 <strong>control（对照）</strong> 和一个或多个 <strong>variant（变体）</strong>，每个成员指向一个 deployment，各自带一个 <code>percent</code> 设置，总和必须为 100，用于控制流量路由。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a694427ad52c84449e41016_CleanShot_2026-07-09_at_23.28.13.png" alt="实验流量路由"></p>
 <p>endpoint 路由器的工作方式是：每当基础流量把请求发给对照时，实验就在各分支之间重新采样并重新分配——例如 95% 留在对照，5% 走向变体。</p>
 <p>精确地说机制是：<strong>实验对控制在基础流量切分中所占的份额进行再细分。</strong>路由首先通过权重切分解析请求；当胜出者是某个 A/B 实验的对照时，请求再按实验各成员的百分比在分支间重新采样。由于对照是切分成员中唯一的入口，成员百分比因此<em>就是</em>绝对流量份额。还值得注意的一点是：如果一个对照的切分权重为零，实验就没有东西可细分，整个实验因此接收不到任何流量。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a694484d7fd11104b470fd3_CleanShot_2026-07-09_at_23.31.13.png" alt="对照流量为零的实验行为"></p>
 <p>关键在于，<strong>变体 deployment 绝对不能出现在 endpoint 的流量切分里</strong>，平台要求变体的权重必须为零；只有对照存在于基础切分中。实验将完全掌控路由给变体的流量；变体的百分比<em>就是</em>它的流量份额。如果变体还能从切分中按容量权重抽取流量，你的测量结果就会被悄悄扭曲。一个理解方式是：把变体像影子部署那样设置——创建、处于 <code>READY</code> 状态、权重为零——然后让实验的百分比设置把流量路由过去。</p>
 <p>这里另一个重要点是：A/B 百分比是<strong>真实的固定流量份额</strong>，总和为 100%，且与副本数量无关。我们刻意让它与流量切分权重（按每就绪副本计算、跟随容量）不同。实验是一种<em>测量仪器</em>；你希望在测量期间切分保持恒定，而不是随自动扩缩容漂移。</p>
 <p>创建一个 95/5 实验：</p>
@@ -3383,14 +3400,18 @@ client.beta.endpoints.ab_experiments.update(
 )
     </code></pre>
 <p>更新受 etag 保护，因为如果在你编写更新的同时某个队友已经提升了实验，你的请求会被拒绝，而不是悄悄覆盖对方的改动。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a69453967e28143285ad1ff_CleanShot_2026-07-09_at_23.33.38.png" alt="流量调整调用示例"></p>
 <p>有了这个 API 设计，你仍然需要做出常见的曝光选择：给 B 组路由多少流量：</p>
 <table><thead><tr><th>切分</th><th>信号速度</th><th>风险</th><th>适用时机</th></tr></thead><tbody><tr><td>95/5</td><td>慢（需要流量/时间积累）</td><td>最小</td><td>新模型，首次真实曝光</td></tr><tr><td>80/20</td><td>中等</td><td>可控</td><td>候选撑过了 5%；你想要更有分量的读数</td></tr><tr><td>50/50</td><td>最快</td><td>一半用户</td><td>在两个已知可靠选项之间做最后阶段的确认</td></tr></tbody></table>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a6945da734b2db8d3b27b55_CleanShot_2026-07-09_at_23.34.04.png" alt="不同流量切分示意"></p>
 <p>借助最多 <strong>20 个变体成员</strong>，你还可以运行多路测试。比如说你想同时尝试一个全精度 endpoint 和三个量化变体（V1、V2、V3）。只要百分比总和仍为 100% 且恰好有一个对照，这就会按预期工作。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a6945f4211b86ecafab3915_CleanShot_2026-07-09_at_23.34.28.png" alt="多变体实验"></p>
 <h3>度量：把平台指标与你的产品指标做 join</h3>
 <p>每个请求都由某个特定 deployment 服务，而每一项<em>平台指标</em>都按 deployment 提供——所以对比中的基础设施部分（每个队列的延迟、错误、吞吐）只是一个过滤器的事情，不是一个项目。产品部分则归你：记录每个响应由哪个 deployment 服务（它在响应元数据里），连同你的质量信号——评分、重试、任务完成——一起存下来，join 的键就是 deployment ID。平台刻意不去猜测你的质量指标；它让归因变得轻而易举，判断交给你的分析系统。</p>
 <h3>结束：先晋升，再删除</h3>
 <p>假设实验显示变体胜出。结束它是两步流程：</p>
 <ul><li><strong>通过 rollout 晋升。</strong>从对照 deployment 向变体 deployment 执行一次蓝绿 <em>rollout</em>。健康门禁、传播等待和回滚保护全部生效。</li><li><strong>删除实验。</strong>所有实验路由消失，100% 的流量随后遵循 endpoint 的基础流量切分——而 rollout 之后，基础切分正指向你的胜出者。</li></ul>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a69460e89d4871807cce8b8_CleanShot_2026-07-09_at_23.35.15.png" alt="成功变体的流量晋升"></p>
 <p>而如果变体落败，你只需删除实验，流量会全部回到对照。在后端，变体 deployment 会缩容到零或被删除。</p>
 <pre><code>    
 tg beta endpoints rm abx_abc123        # delete the experiment; 100% returns to the base split
@@ -3409,11 +3430,13 @@ tg beta endpoints rm dep_variant123    # or delete the variant — auto-unwinds 
 <p>每个成员 deployment 按自己的策略扩缩容，规模由自己那份流量决定。一个变体占 5%、边界 1-2，对照占 95%、边界 2-8，是完全正常的形态。你应该独立关注每个队列的副本数，下图记录的就是这一点。</p>
 <h2>完整演示一个 A/B 实验：从开始到结束</h2>
 <p>我们在一个真实 endpoint 上跑了完整生命周期：按 95/5 创建，提升到 80/20，提升到 50/50，然后删除。期间维持稳定的 3 RPS 请求流，每个请求都归因到服务它的那个 deployment。下图展示了变体侧看到的流量，绿点记录变体的流量份额：</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a694664578d81c185dd7481_CleanShot_2026-07-09_at_23.36.202x.png" alt="变体实际流量比例"></p>
 <p>以下是每个阶段配置的与实际观测的流量份额：</p>
 <table><thead><tr><th>配置（对照 / 变体）</th><th>实际观测</th><th>请求数</th></tr></thead><tbody><tr><td>95 / 5</td><td>95.3 / 4.7</td><td>1,330</td></tr><tr><td>80 / 20</td><td>79.2 / 20.8</td><td>1,348</td></tr><tr><td>50 / 50</td><td>50.2 / 49.8</td><td>1,348</td></tr><tr><td>已删除</td><td>100.0 / 0</td><td>360</td></tr></tbody></table>
 <p>这次运行中值得指出的三个细节：</p>
 <ul><li><strong>每次提升真的只是一个调用</strong>，用当前的 <code>etag</code> 重新发送完整成员集即可。两次提升之间 etag 从 <code>1 → 2 → 3</code> 递进；一个过期的 etag 会被拒绝，而不是悄悄覆盖队友的改动。</li><li><strong>传播很快但不是即时的。</strong>我们在每次更新后等待约 75 秒再测量；路由层感知实验变更的时间尺度与流量切分变更相同，约 30–60 秒。</li><li><strong>删除：</strong>移除实验后我们连续发送 360 个请求，全部落在对照上。除了删除本身，没有遗留的分组逻辑需要拆除。</li></ul>
 <p>以下是控制台所显示的实验，位于 endpoint 的 <strong>Traffic tests</strong> 标签页（A/B 测试与影子测试共用同一页面）：</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a6946d57ab8f5f9c9f31370_image.png" alt="控制台流量测试界面"></p>
 <h2>自己动手试试！</h2>
 <p>你需要一个带对照 deployment 正在服务流量的 endpoint，外加一个候选 deployment（已创建、处于 <code>READY</code> 状态、<em>不</em>在流量切分中）。然后：</p>
 <ul><li>按 <strong>95/5</strong> 创建实验。</li><li>让它运行直到积累足够流量——5% 的全部意义就在于曝光保持低位的同时收集数据。</li><li>数据说话时，用一次 update 提升；结论明确时，用 rollout 晋升。结束后删除——没有别的需要清理。</li></ul>
@@ -3556,11 +3579,14 @@ tg beta endpoints rm dep_variant123    # or delete the variant — auto-unwinds 
       <pubDate>Sat, 01 Aug 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Kimi K3: the complete developer guide</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/0e9ac5bce6f0&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/0e9ac5bce6f0&amp;lang=en">English</a></p>
-<h1>Kimi K3：完整开发者指南</h1>
+<h1>Kimi K3 完整开发者指南</h1>
+<p>作者：Zain Hasan, Shobhit Dixit</p>
+<p>相关资料：<a href="https://www.together.ai/open-model-roi-calculator">投资回报计算器</a></p>
 <p>在 Together AI API 上运行 Moonshot AI 的 2.8T 开放权重模型所需的一切：基准、定价与可复制粘贴的代码。</p>
 <h2>你将学到</h2>
 <ul><li>Kimi K3 是什么，它有何不同？</li><li>底层构造：KDA、Attention Residuals 与 Stable LatentMoE 架构</li><li>如何使用推理强度、流式、工具、视觉与 1M 上下文？</li><li>如何从第一个 API 调用走向生产？</li><li>Kimi K3 在编码与 agentic 基准上与前沿相比如何？</li><li>Kimi K3 在 Together AI 上多少钱？</li></ul>
 <p>Kimi K3 是 Moonshot AI 迄今最强的模型：一个 2.8 万亿参数的模型，也是全球首个 3 万亿参数级的开放源模型。它为前沿智能工作而设计——长程编码、端到端知识工作、深度推理。它也是第一个在 GPT 5.6 Sol 和 Claude Fable 5 层级上竞争的开放权重模型，Together AI 正与 Moonshot 团队直接合作为其提供服务。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a6a3dfd2ebabab7a73eacb1_KimiK3_API.jpeg" alt="Kimi K3 模型介绍"></p>
 <h2>已发布的最大开放权重模型</h2>
 <p>Kimi 团队对 scaling 有着深刻的执念，成绩也说明了这一点：从 2025 年 7 月到 2026 年 7 月的十二个月中，有九个月 Kimi 模型设定了开放模型规模的天花板。K3 以 2.8 万亿参数成为迄今发布的最大开放权重模型。</p>
 <p>现已可用</p>
@@ -3570,9 +3596,11 @@ tg beta endpoints rm dep_variant123    # or delete the variant — auto-unwinds 
 <h2>底层构造</h2>
 <p>两项架构更新构成 K3 的骨干，都旨在让信息更容易流过更长的序列、更深的网络：</p>
 <ul><li><strong>Kimi Delta Attention（KDA）：</strong> 一种混合线性注意力机制，为在超长上下文中扩展注意力提供高效基础。这是首个支持 1M 上下文长度的 Kimi 模型。</li><li><strong>Attention Residuals（AttnRes）：</strong> 跨模型深度选择性地检索表示，而不是均匀地累加。</li></ul>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a68de21003a8f4b178241d1_k3-arch.avif" alt="Kimi K3 架构"></p>
 <p>来源：Kimi K3</p>
 <p>在此基础上，Moonshot 用 Stable LatentMoE 框架进一步推进 Mixture-of-Experts 稀疏性，高效激活 896 个专家中的 16 个。在这种稀疏度下——每个 token 大约激活 2% 的专家——路由与优化成为一阶挑战，因此若干配套技术支撑了 2.8T 规模的稳定训练：</p>
 <ul><li><strong>Quantile Balancing：</strong> 直接从 router-score 的分位数推导专家分配，消除启发式更新和一个敏感的平衡超参数。</li><li><strong>Per-Head Muon：</strong> 将 Muon 优化器扩展为独立优化每个 attention 头，在规模上实现更自适应的学习。</li><li><strong>Sigmoid Tanh Unit（SiTU）：</strong> 改进激活控制。</li><li><strong>Gated MLA：</strong> 改进注意力选择性。</li></ul>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a68e4403f7c166f744ff08a_stable-latentmoe.png" alt="架构变化总结"></p>
 <h2>如何在 Together AI 上使用 Kimi K3</h2>
 <p>API 兼容 OpenAI。以下代码片段面向 Together AI，使用官方 Together Python SDK。</p>
 <pre><code>python3 -m pip install --upgrade 'together&gt;=2.0.0'</code></pre>
@@ -3744,6 +3772,7 @@ for _ in range(5):
 <p>你可以把完整的工具定义（完整名称、描述和参数）放在一条携带 tools 字段、没有 content 的 system 消息中。该工具从这条消息的位置起变为可用。</p>
 <p>关键规则：</p>
 <ul><li>动态声明与顶层 tools 字段使用完全相同的格式。</li><li>它们按请求生效、不被服务器保留，所以后续请求历史要由你自己保存这条消息。保留它既维持工具的可用性也维持缓存前缀；丢掉它意味着模型不再能调用该工具，且变化的前缀可能错过缓存。</li><li>在 messages 末尾追加动态声明不影响缓存前缀；移除或修改靠前的声明可能损害变化点之后的缓存命中。</li></ul>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a68e4a5b38eec947a86dda6_dynamic-tool-loading.png" alt="动态工具定义与缓存"></p>
 <p>大工具 catalog 的推荐模式：</p>
 <ul><li><strong>对话开始：</strong> 只声明一个 search_tools 函数（由你的后端实现）加几个核心工具，并在 system prompt 中告知可检索的领域标签。</li><li><strong>第一轮：</strong> 设置 tool_choice: &quot;required&quot;，强制在回答前先检索。</li><li><strong>按需注入：</strong> 依据检索结果，通过 system 消息插入匹配工具的完整定义。</li><li><strong>直接调用：</strong> 模型在后续生成中使用已加载的工具。</li><li><strong>成本权衡：</strong> 在对话开始前决定 reasoning_effort。</li></ul>
 <p>代码示例：</p>
@@ -3823,6 +3852,7 @@ print(f&quot;prompt={usage.prompt_tokens} cached={cached_tokens} &quot;
 <ul><li>temperature = 1.0</li><li>top_p = 0.95</li><li>n = 1</li><li>presence_penalty = 0</li><li>frequency_penalty = 0</li></ul>
 <h3>保留思考</h3>
 <p>K3 是在保留思考历史（preserved thinking history）模式下训练的，因此 trace 就是下一轮所依赖的状态。用下面的方法保留上一轮的 thinking token 并转发给后续轮次。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a68e46dd07bdd9524b1aaef_preserved-thinking.png" alt="保留思考上下文"></p>
 <pre><code>SECRET = &quot;48213&quot;
 TRACE  = &quot;For the session codeword I will use 48213. Committing to 48213 as the codeword.&quot;
 
@@ -3865,6 +3895,7 @@ print(second.choices[0].message.content)</code></pre>
 <p>Kimi K3 定价</p>
 <table><thead><tr><th>档位</th><th>每 100 万 token 价格</th></tr></thead><tbody><tr><td>输入（缓存命中）</td><td>\$0.30</td></tr><tr><td>输入（缓存未命中）</td><td>\$3.00</td></tr><tr><td>输出</td><td>\$15.00</td></tr></tbody></table>
 <p>上下文窗口：1,048,576 token（1M）。Thinking token 按输出计费。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a68e48397acbd85596f43b3_cost-anatomy.png" alt="Kimi K3 的上下文窗口及成本"></p>
 <p>两个要内化的成本要点：</p>
 <ul><li><strong>缓存是你的杠杆。</strong> 编码负载下命中率 &gt;90% 时，有效输入成本趋近 \$0.30 的地板价——前提是你保持前缀稳定。重构靠前的消息或工具声明会破坏它。</li><li><strong>推理按输出计费，而且可以调档。</strong> 思考 token 是按 \$15/M 计费的输出 token，思考无法被完全禁用，但 reasoning_effort 现在有三档。max 仍是默认——所以一个从不设置该字段的流水线，在每次调用（包括琐碎调用）上都在支付最高的推理账单。</li></ul>
 <h2>Kimi K3 基准</h2>
@@ -3901,9 +3932,8 @@ print(second.choices[0].message.content)</code></pre>
       <description>原文标题：Autoscaling endpoints for LLM inference</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/010aa2a72914&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/010aa2a72914&amp;lang=en">English</a></p>
 <h1>LLM 推理端点的自动扩缩容</h1>
+<p>作者：Zain Hasan, SoYoung Park, Nikitha Suryadevara, Ted Cui</p>
 <p>在专属推理上选择扩缩指标、调优时间窗口，并为冷启动留出预算。</p>
-<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a6ce270839f62c9690a837b_autoscaling-hero.png" alt=""></p>
-<ul><li>作者：Zain Hasan、SoYoung Park、Nikitha Suryadevara、Ted Cui</li></ul>
 <p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a6ce270839f62c9690a837b_autoscaling-hero.png" alt=""></p>
 <p>摘要</p>
 <p>在 Together AI 平台上用 Dedicated Model Inference，<strong>你</strong>可以让自己的部署按推理引擎真正看得懂的指标来自动扩缩容，比如 in-flight requests、TTFT、GPU 利用率、token 吞吐量。你可以设定副本上下界、挑一个指标和目标值，再调两个窗口，它们分别控制它向上扩得有多积极、向下缩得有多耐心。理解并选对指标很重要，因为它决定了你的部署在尖峰流量下会怎么表现，也影响你的用户会看到的延迟。下面我们会讲如何选对该拿来自动扩缩容的指标，并展示一个实验：同一份负载在三种不同的自动扩缩容策略下重放。</p>
@@ -3915,12 +3945,12 @@ print(second.choices[0].message.content)</code></pre>
 <p>由于这些细微差别，再加上每个客户的需求都各不相同，我们的平台给出一份推理原生指标的目录，并让你自己选择部署怎么扩缩。这篇帖子就是来帮你选对的！</p>
 <h2>它是怎么工作的</h2>
 <p>每个部署都带着一份自动扩缩容策略：副本上下界、一个或多个带目标值的扩缩指标，以及计时窗口。</p>
-<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a68e81509533799cd7b59f9_CleanShot_2026-07-09_at_21.10.56.png" alt="__wf_reserved_inherit"></p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a68e81509533799cd7b59f9_CleanShot_2026-07-09_at_21.10.56.png" alt=""></p>
 <p>控制回路是这样走的：观测到的指标 → 期望副本数（<code>ceil(N × observed/target)</code>）→ 计时窗口做阻尼 → 夹到上下界内 → GPU 落位。观测到的负载会回灌进来，回路持续评估，而流量切分自动跟着容量走。</p>
 <p>核心回路是比例式的，也就是说如果你把目标定为每个副本 8 个 in-flight requests，而你正在观测到 16，系统就会想要两倍的副本（假设这 2 倍副本落在 min、max 上下界之内）。计时窗口可以用来加上一种消抖效果，好让副本数不会来回震荡：</p>
 <ul><li><strong><code>scale_up_window</code></strong>：加副本之前压力必须持续多久。把它保持在短的这一侧；一次误扩的代价只是几个副本分钟，而一次漏扩的代价是用户可感延迟升高。</li><li><strong><code>scale_down_window</code></strong>（默认 <strong>5m</strong>）：撤副本之前局面必须保持平静多久。把它保持得比你流量的自然节拍更长；一次误缩的代价，可能是在下一个峰值到来的当口正好撞上一次冷启动。</li></ul>
 <p>这种「扩得急、缩得有耐心」的不对称权衡非常值得调，而且要求你对自己特定的流量分布有直觉式的理解。上行窗口上的失误花的是钱，而下行窗口上的失误既赔延迟<em>又</em>赔钱（因为你转眼就想再扩回去，并在回去的路上为冷启动付费）。</p>
-<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a68e85018101149cbe9a7df_CleanShot_2026-07-09_at_21.41.22.png" alt="__wf_reserved_inherit"></p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a68e85018101149cbe9a7df_CleanShot_2026-07-09_at_21.41.22.png" alt=""></p>
 <p>设置它只要一个 PATCH：</p>
 <pre><code>    
 tg beta endpoints update &quot;&quot;$DEPLOYMENT_ID&quot; \
@@ -3932,7 +3962,7 @@ tg beta endpoints update &quot;&quot;$DEPLOYMENT_ID&quot; \
 <ul><li><code>min_replicas == max_replicas</code>：结果就是一个固定大小的部署，自动扩缩容实际上被关掉了。</li><li>把两者都设成 <code>min_replicas = max_replicas = 0</code> → 部署会<strong>停止</strong>（状态 <code>STOPPED</code>，计费也停了）。这可以当作一种暂停你 dev 端点的办法。</li><li>给出一个区间就会打开扩缩；如果你设了上下界但没设指标，平台会套用默认值：<strong><code>inflight_requests</code>，目标 8</strong>。</li></ul>
 <h2>底层机制：可以拿来自动扩缩容的指标</h2>
 <p>你可以拿来自动扩缩容的指标有八个。选对哪一个，取决于你想让部署免于哪一种情况。</p>
-<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a68e8e4f4380c27de8a29eb_CleanShot_2026-07-09_at_21.42.21.png" alt="__wf_reserved_inherit"></p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a68e8e4f4380c27de8a29eb_CleanShot_2026-07-09_at_21.42.21.png" alt=""></p>
 <p>自动扩缩容指标包括并发驱动的（先行；也是稳妥的默认值）、SLO 驱动的（滞后；按承诺来扩缩）、效率驱动的（成本优先）。如果你挂了多个指标，用的是列表里的第一个。</p>
 <p>关于如何挑对指标，有三种思路：</p>
 <ul><li><strong>并发驱动的（<code>inflight_requests</code>）是稳妥的默认值。</strong> in-flight 数量是一个<em>先行</em>指标：当需求超过服务能力时它就上升，而且是在延迟明显恶化之前。这个指标不需要流式，也不用选百分位，并且直接对应引擎成批处理请求的方式。给它设的目标值 8 说的是「我要每个副本大约同时处理八个请求」。对于成批效果好的短 prompt 聊天类负载，你可以把它调高；对于 prefill 更耗时的 coding agent 长上下文流量，则把它调低。</li><li><strong>SLO 驱动的指标（<code>ttft</code>、<code>e2e_latency</code>）：</strong> 如果你与用户的约定是「第一个 token 在一秒之内出来」，那么按 <code>ttft</code> 的 p95 来扩缩针对的正是这一点。延迟是一个<em>滞后</em>信号，也就是说等 p95 突破你设的阈值时，用户其实已经能察觉了，所以通常应该把一个延迟指标与 <code>min_replicas</code> 里老实留出的余量配对使用。</li><li>还要记住的一点是，逐 token 的指标需要流式流量。<code>ttft</code>、<code>decoding_speed</code> 和 <code>throughput_per_replica</code> 只在流式路径上才会发出。如果你的客户端不走流式，这些指标就没有数据，你不该把自己的自动扩缩容策略建在它们之上。（<code>e2e_latency</code> 是个例外，因为对流式和非流式负载它都会测量）。</li><li><strong>效率驱动的（<code>gpu_utilization</code>、<code>token_utilization</code>）：把硬件榨出最多产出。</strong> 这些指标为成本而优化：让副本保持忙碌，只在整池真正饱和时才加容量。使用这些指标时，你需要理解「被利用」对你的负载到底意味着什么。GPU 可以很忙，而负载并不延迟健康，并且接近 100% 的利用率目标不会为到达突发留下任何余量。如果你按利用率来扩缩，就应该紧盯你的 p95 Grafana 图表。</li></ul>
@@ -3944,7 +3974,7 @@ tg beta endpoints update &quot;&quot;$DEPLOYMENT_ID&quot; \
       tg beta endpoints update dep_abc123 --min-replicas 0 --max-replicas 0   # explicit stop
           </code></pre>
 <p>使用这个自动停止功能时，理解<strong>冷启动预算</strong>很重要。你可以把一次冷启动看成由以下阶段组成：GPU 落位 → 权重下载 → 引擎加载 → 预热，而部署的事件流会给每个阶段打上时间戳（pod.startup_phase_changed）：</p>
-<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a68ea2950c15b85bc15f282_CleanShot_2026-07-09_at_21.55.19.png" alt="__wf_reserved_inherit"></p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a68ea2950c15b85bc15f282_CleanShot_2026-07-09_at_21.55.19.png" alt=""></p>
 <p>更大的模型，其权重下载、引擎加载和预热时段可能按比例更长。为了让你对这些数字有更好的感觉，下面给出我们在预热过的集群上、用 1×H100 副本跨多次运行拿到的结果：</p>
 <table><thead><tr><th>场景</th><th>实测</th></tr></thead><tbody><tr><td>目录基础模型（Qwen3.5-9B），创建 → 副本 READY</td><td>86s（PullingImage 约 30s → Starting 约 30s → ready）</td></tr><tr><td>自定义微调模型，全新的 18GB 权重，创建 → READY</td><td>145s</td></tr><tr><td>副本 READY → 经路由吐出第一个 token</td><td>+26–40s</td></tr><tr><td>扩容 1→2 个副本</td><td>约 2.5 分钟</td></tr><tr><td>从 STOPPED 重启（权重已在平台侧）</td><td>约 1–2 分钟</td></tr></tbody></table>
 <p>请注意这些窗口是按分钟计的，也就是说，只有当使用间隔相对于重启足够长、而且空闲期之后的第一个用户愿意容忍一次显式启动（或者「先报错再重试」的流程）时，自动停止才划算。这种取舍对 dev 和 staging 端点没问题，但对任何带着 p95 SLO 或无人值守调用方的东西，你通常应该保持 min_replicas: 1。</p>
@@ -3957,19 +3987,18 @@ tg beta endpoints update &quot;&quot;$DEPLOYMENT_ID&quot; \
 <p>这一点处理得很顺，因为流量切分的权重是<em>按每个就绪副本</em>计的（容量 = 权重 × 就绪副本数），一个扩容的部署会自动吸收按比例更多的流量，而<strong>不需要任何路由改动</strong>。自动扩缩容和路由依据的是同一张容量图。</p>
 <p><strong>为什么我的副本数看起来像锯齿？</strong></p>
 <p>这就是缩容窗口短于你流量自然节拍的典型症状。突发流量 + 1 分钟的下行窗口 = 每个波谷都缩容、每个波峰都冷启动。要解决它，你应该把 <code>scale_down_window</code> 放宽，直到锯齿被抹平。这样你就能用几个副本分钟的代价，消掉反复出现的冷启动。</p>
-<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a68eb2af0963b208204d5a0_CleanShot_2026-07-09_at_22.17.19.png" alt="__wf_reserved_inherit"></p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a68eb2af0963b208204d5a0_CleanShot_2026-07-09_at_22.17.19.png" alt=""></p>
 <h2>用不同策略对同一份负载做自动扩缩容</h2>
 <p>我们在一个 Qwen3.5-9B 部署上跑了这个实验（每个副本 1×H100，上下界 1–3），每轮之前都重置到正好 1 个副本，然后把同一份脚本化的负载重放三次：一个在约 12 到约 48 RPS 之间起伏的正弦波，带有两次 80 rps 的尖峰。这在三种不同的自动扩缩容策略下各重复了一遍：</p>
 <ul><li><code>inflight_requests</code> 目标 8</li><li><code>ttft</code> p95 目标 300 ms</li><li><code>gpu_utilization</code> 目标 75%</li></ul>
-<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a68eb4807ac0c9801146d95_CleanShot_2026-07-09_at_19.56.362x.png" alt="__wf_reserved_inherit"></p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a68eb4807ac0c9801146d95_CleanShot_2026-07-09_at_19.56.362x.png" alt=""></p>
 <table><thead><tr><th>策略</th><th>有扩缩吗</th><th>副本分钟</th><th>请求数（错误数）</th><th>发生了什么</th></tr></thead><tbody><tr><td>inflight_requests（8）</td><td>1→2→3</td><td>26</td><td>40.6k（536）</td><td>对每一波都作出反应；它多出来的容量在窗口中段明显压低了 p95</td></tr><tr><td>ttft p95（300ms）</td><td>从未</td><td>18</td><td>46.4k（6）</td><td>引擎 TTFT 全程都在目标之下；没有看到扩缩</td></tr><tr><td>gpu_utilization（75%）</td><td>从未</td><td>18</td><td>46.5k（2）</td><td>利用率从未越过 75%；没有看到扩缩</td></tr></tbody></table>
 <p>从上面几次运行得到三条教训：</p>
 <ul><li><strong>只有并发信号触发了。</strong> 在这份负载下，客户端 p95 跑在 3–5 <em>秒</em>上、明显已经饱和，但 <code>ttft</code> 策略从来没有扩缩，因为引擎侧的首个 token 耗时一直保持很低：引擎的连续 batching 会把队列压力吸收进<em>总</em>延迟，而不是一阶 token 延迟。而 <code>gpu_utilization</code> 从未扩缩，是因为短而突发的请求让 GPU 停在它自己 75% 的门槛之下。两个策略读到的信号看起来都很健康，而系统已经饱和了。<code>inflight_requests</code>，这个直接的队列压力信号，是唯一看见了问题的那个，这也是它成为默认值的原因。</li><li><strong>容量给出的帮助正好和它承诺的一致。</strong> 在 inflight 策略保持 2 个副本的那段区间（约第 6–11 分钟），在完全相同的负载下它的 p95 明显<em>低于</em>单副本的那几个策略，而中间那一格图就显示出了这个差距。</li><li><strong>在选定策略之前，先弄清楚你副本的饱和点。</strong> 一个副本在 12–48 rps 下以 3–5s 的 p95 提供服务而没有倒下，但如果你有一条 500 ms 的 SLO，这就是不可接受的。</li></ul>
 <h2>自己动手试试！</h2>
 <p>从默认值起步，再依据证据来调：</p>
 <ul><li>设好真实的上下界（<code>min</code> = 你的基础负载需要多少，<code>max</code> = 你的预算能承受多少），并采用默认的 <code>inflight_requests</code> 目标 8。</li><li>在<em>指标 API</em> 里观察一周的流量：副本数、队列压力、p95。</li><li>到那时才动手调：延迟 SLO → 加一条 <code>ttft</code> 策略（前提是你走流式）；成本压力 → 试试利用率指标并诚实监控 p95；锯齿 → 放宽下行窗口。</li></ul>
-<p>📚 <strong>文档：</strong> <a href="https://docs.together.ai/docs/dedicated-endpoints/overview">Dedicated Model Inference</a> → <a href="https://docs.together.ai/docs/dedicated-endpoints/scaling">Autoscaling</a></p>
-<h2>相关文章</h2>]]></content:encoded>
+<p>📚 <strong>文档：</strong> <a href="https://docs.together.ai/docs/dedicated-endpoints/overview">Dedicated Model Inference</a> → <a href="https://docs.together.ai/docs/dedicated-endpoints/scaling">Autoscaling</a></p>]]></content:encoded>
     </item>
     <item>
       <title>Together AI 宣布与 Moonshot AI 战略合作，原生服务 Kimi 模型</title>
@@ -3978,6 +4007,8 @@ tg beta endpoints update &quot;&quot;$DEPLOYMENT_ID&quot; \
       <pubDate>Wed, 29 Jul 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Together AI announces strategic partnership with Moonshot AI to natively serve Kimi models</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/42bec8d10696&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/42bec8d10696&amp;lang=en">English</a></p>
+<h1>Together AI 宣布与 Moonshot AI 战略合作，原生服务 Kimi 模型</h1>
+<p>作者：Hiral Jasani, Arielle Fidel | 2026 年 7 月 29 日</p>
 <p>Kimi K3——Moonshot AI 的 2.8 万亿参数开放模型——已在 Together AI 上线，并承诺所有未来开放的 Moonshot 模型都会落地。</p>
 <p>今天我们宣布与 Moonshot AI 达成战略合作——这家顶尖模型实验室正以大规模 MoE 架构推动开源前沿。根据这一合作，Together AI 成为 Moonshot 模型发布的 launch platform，自 Kimi K3 起，并延伸到 Moonshot 今后交付的每一个开放权重模型。</p>
 <p>对基于开放模型构建的开发者，这意味着通过 Together AI 的美国托管基础设施、定价模型和工具链，day zero 就能用上 Moonshot 的前沿发布，同时确保零数据保留与合规的模型及数据访问。开发者还能用自己的数据对这些模型做训练后处理，为自己的应用交付质量与性能。</p>
@@ -3994,7 +4025,7 @@ tg beta endpoints update &quot;&quot;$DEPLOYMENT_ID&quot; \
 <ul><li><strong>Day zero 可用：</strong> Kimi K3 已在 Together AI 上线，具备经 Moonshot 验证的最高模型质量与性能。未来 Moonshot 发布也会随发布登陆 Together。</li><li><strong>以生产就绪基础设施验证过的规模：</strong> Together AI 面向研究优化的推理栈专为 K3 这样的大型稀疏 MoE 模型调优，开发者拿到的是架构承诺的性能，而不是通用部署。Together 的推理栈已经在为 Cursor、Y Combinator 和 Decagon 等公司服务生产流量，规模化部署编码与 agentic 负载。</li><li><strong>一次集成，完整的 Moonshot 产品线：</strong> 随着 Moonshot 交付新模型，它们会进入同一个 Together AI Models 库、在你已经在调的同一 API 后面。没有新 SDK、没有新账号、不需要每次新 Kimi 模型发布就重接应用。</li><li><strong>Day zero 训练后处理：</strong> Together 客户可以把 Kimi 模型作为微调基座模型，并可灵活移除 MIT 许可证要求的署名。</li><li><strong>开放权重，掌控权自选：</strong> 因为 Kimi K3 是开放权重，你可以在 Together 上 serverless 运行它以求迭代速度，也可以随用量增长转向 Provisioned Throughput 或 Dedicated Model Inference——不被锁死在单一提供商的路线图上。</li></ul>
 <h2><strong>加入对话</strong></h2>
 <p>想直接听 Moonshot AI 和 Together AI 背后团队的声音？加入 Moonshot AI 团队的 Feihu Tang 和 Together AI 的 Jue Wang、Zain Hasan，聊聊 Kimi K3 背后的技术决策、如何真正在 Together 上运行它，以及接下来会有什么。带上你的问题。</p>
-<p><strong>预约并设置 Moonshot x Together Webinar 提醒</strong>：https://luma.com/together-8n3</p>]]></content:encoded>
+<p><a href="https://luma.com/together-8nl3"><strong>预约并设置 Moonshot x Together Webinar 提醒</strong></a></p>]]></content:encoded>
     </item>
     <item>
       <title>配置专用模型推理</title>
@@ -4004,23 +4035,23 @@ tg beta endpoints update &quot;&quot;$DEPLOYMENT_ID&quot; \
       <description>原文标题：Configuring Dedicated Model Inference</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/4f79d1d276a7&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/4f79d1d276a7&amp;lang=en">English</a></p>
 <h1>配置专用模型推理</h1>
+<p>作者：Mitali Meratwal, Zain Hasan</p>
 <p>endpoint、deployment 与 config 是如何配合的，以及路由为什么跟随容量、而不是跟随固定百分比。</p>
-<ul><li>作者：Mitali Meratwal、Zain Hasan</li></ul>
 <p>摘要</p>
 <p>Together AI 平台上的专用模型推理由三个部分组成：<strong>endpoint</strong>（你或你的客户端所调用的那个稳定名称）、<strong>deployment</strong>（在它背后运行副本的具体模型 + 硬件组合），以及 <strong>config</strong>（描述一个模型如何运行的配方）。一套感知容量的流量划分把这三个实体绑在一起。正是这套架构让 rollout、A/B 测试、影子实验、零停机变更等各种能力成为可能。下面我们会在一个真实 endpoint 上，用实测流量展示感知容量的路由是如何工作的。</p>
 <h2>资源模型如何运作</h2>
 <ul><li><strong>config</strong> 是一份配方，指定引擎、GPU 类型与数量，以及并行方式和优化档位（throughput、latency、balanced）。config 是<strong>不可变的</strong>，每个 config 都有一个形如 <code>cr_...</code> 的 ID。你的 deployment 永远精确指向那一份被测试过的 config。</li><li><strong>deployment</strong> 把一个模型（在某个特定 revision 上）绑定到一个 config，为它配置一条<em>自动扩缩容策略</em>，并运行副本。deployment 就是有意做成用完即弃的，创建与销毁都应被视为日常操作。</li><li><strong>endpoint</strong> 是一个固定的身份：一个限定名称（<code>&lt;project_slug&gt;/&lt;endpoint_name&gt;</code>），你的应用把它作为 <code>model</code> 参数传给普通的 <a href="https://www.together.ai/dedicated-model-inference">推理</a> API。endpoint 带有一个<strong>流量划分</strong>，用来决定请求在其各个 deployment 之间如何路由。</li></ul>
 <p>理解这一点有个简单办法：看 ID。系统里的每一个 ID 都会通过前缀告诉你它是什么，这让日志和脚本自带说明：<code>proj_</code>（project）、<code>ml_</code>（model）、<code>cr_</code>（config revision）、<code>endpoint_</code>、<code>dep_</code>（deployment）、<code>rol_</code>（rollout）。</p>
-<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a62b860d26c312daad25162_CleanShot_2026-07-09_at_22.50.39.png" alt="__wf_reserved_inherit"></p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a62b860d26c312daad25162_CleanShot_2026-07-09_at_22.50.39.png" alt=""></p>
 <p><strong>平台上每一个高级操作，说到底都只是&quot;再加一个 deployment，并给它分配一个流量路由权重&quot;。</strong> <em>A/B 测试</em>就是带 cohort 分配的若干 deployment。<em>影子实验</em>是权重为零、接收镜像流量的一个 deployment。停止（stopping）一个 deployment，就是把副本数的上下界都设为 0/0。</p>
-<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a62b8cc38b0ad4ed9589602_CleanShot_2026-07-09_at_22.51.25.png" alt="__wf_reserved_inherit"></p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a62b8cc38b0ad4ed9589602_CleanShot_2026-07-09_at_22.51.25.png" alt=""></p>
 <h2>基于权重的流量划分</h2>
 <p>流量划分是一份 <code>{deployment_id, weight}</code> 条目列表，其中的权重是按<em>每个就绪副本</em>计算的。路由器把每个 deployment 的有效容量算作 <code>weight × ready_replicas</code>，并按这一容量成比例地路由。</p>
 <p>走一遍上面那张图：两个 deployment 的权重都是 1，但 deployment A 有 1 个就绪副本（容量 1），deployment B 有 3 个（容量 3），于是流量按 <strong>25%/75% 划分</strong>。权重相等意味着<em>每个副本的负载相等</em>，而不是流量份额相等。</p>
-<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a62b93ae048383400af5cbe_CleanShot_2026-07-09_at_22.45.47.png" alt="__wf_reserved_inherit"></p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a62b93ae048383400af5cbe_CleanShot_2026-07-09_at_22.45.47.png" alt=""></p>
 <p>我们之所以这样设计，是因为它让路由和扩缩容变成同一场对话：</p>
 <ul><li><strong>自动扩缩容天然成立。</strong> 当 deployment A 从 1 个副本扩到 3 个，它的容量变为三倍，并自动承接成比例更多的流量。若是朴素的百分比方案，一个被钉死在 &quot;25%&quot; 的 deployment 会在缩容时被打满、在扩容时闲置。</li><li><strong>每个副本的负载才是你能控制的。</strong> 权重 1 与权重 2 表达的是&quot;B 的每个副本应当比 A 的每个副本多干一倍的活&quot;。</li><li><strong>没就绪的副本不计入。</strong> 一个正在冷启动、或退化到 0 个就绪副本的 deployment，贡献的容量为零，因此流量会流向真正能提供服务的副本。</li></ul>
-<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a62b97f01412dc482e53558_CleanShot_2026-07-09_at_22.52.45.png" alt="__wf_reserved_inherit"></p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a62b97f01412dc482e53558_CleanShot_2026-07-09_at_22.52.45.png" alt=""></p>
 <p>权重是正数，且没有求和约束，所以 <code>0.7/0.3</code> 和 <code>700/300</code> 描述的是同一种路由。如果你<em>想要</em>不随副本数变化的固定流量份额，可以配置 A/B 实验的 cohort，它支持加总为 100% 的整数百分比。</p>
 <p>设置一次划分只需要一次带 field mask 的 PATCH：</p>
 <pre><code>    
@@ -4069,19 +4100,19 @@ tg beta models configs ml_CcEtnFUbitJYNja6TTR6U
 <p>因为容量 = 权重 × 0 = 0，它不会收到任何流量；其他 deployment 会吸收它那一份。等副本恢复，流量会自动地、并按比例流回来。</p>
 <p><strong>2. 我能删除一个还在流量划分里的 deployment 吗？</strong></p>
 <p>你应该先把它从划分里移除，再删除。拆除的顺序是：排空流量 → 停止 → 删除，API 也会把你推向这个顺序。</p>
-<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a62bbf7c76ae2af542d33af_CleanShot_2026-07-09_at_22.55.25.png" alt="__wf_reserved_inherit"></p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a62bbf7c76ae2af542d33af_CleanShot_2026-07-09_at_22.55.25.png" alt=""></p>
 <p><strong>3. 流量划分 vs. A/B 成员百分比 vs. canary 步进百分比</strong></p>
 <p><strong>traffic-split 权重</strong>（相对容量、稳态路由）、<strong>A/B 成员百分比</strong>（整数形式的 cohort 份额，加总为 100，且不随副本数变化而固定），以及 <strong>canary 步进百分比</strong>（一次 rollout 的过渡时间表）。这是三件不同的工具、对应三件不同的活，它们按固定顺序组合：路由先解析<strong>权重划分</strong>（按容量抽出一个候选 deployment），接着如果该候选是某个 <strong>A/B 实验</strong>的对照组，这个实验会重新抽样（把对照组的份额在各实验臂之间细分），然后如果该候选是某次<strong>进行中的 rollout</strong> 的源，该 rollout 会重新抽样（按当前步骤百分比在源与目标之间划分），最后在胜出的那个 deployment 内部选定一个 cluster。rollout 会代你操纵它自己的 stage。</p>
-<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a62bc45c496ab2a0095385c_CleanShot_2026-07-09_at_22.56.31.png" alt="__wf_reserved_inherit"></p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a62bc45c496ab2a0095385c_CleanShot_2026-07-09_at_22.56.31.png" alt=""></p>
 <p><strong>4. 我的客户端用的是哪个名字？</strong></p>
 <p>就是 endpoint，它形如 <code>&lt;project_slug&gt;/&lt;endpoint_name&gt;</code>，可以作为 <code>model</code> 字符串传给标准推理 API。即使你去做一次 rollout、更换硬件、跑 A/B 测试，它都保持不变。</p>
 <h2>展示感知容量路由的实验</h2>
 <p>我们对着一个真实 endpoint 跑了这个实验，它带两个单 H100 的 deployment，用来展示按权重划分流量的实际效果。两个 deployment 的权重各为 1，起始各 1 个就绪副本。我们发出 599 个打了标记的请求，并把每一个请求归到服务它的 deployment 上；然后把 A 从 1 个副本扩到 2 个，再发 599 个请求，以下是从 deployment 侧观察到的路由：</p>
-<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a62bc93c496ab2a0095488a_image.png" alt="__wf_reserved_inherit"></p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a62bc93c496ab2a0095488a_image.png" alt=""></p>
 <table><thead><tr><th>阶段</th><th>副本数（A : B）</th><th>预期份额</th><th>实测份额</th><th>n</th></tr></thead><tbody><tr><td>1</td><td>1 : 1</td><td>50 / 50</td><td>47.6 / 52.4</td><td>599</td></tr><tr><td>2</td><td>2 : 1</td><td>66.7 / 33.3</td><td>69.4 / 30.6</td><td>599</td></tr></tbody></table>
 <p>因为路由跟随容量，而容量跟着副本走。在 deployment A 内部，它的两个 pod 各自承载了总流量的约 30–40%（39.6% 和 29.9%）——路由器在 pod 之间同样是均衡的。</p>
 <p>为了让 profile 的取舍更具体，我们在演示 endpoint 上把两个认证 profile 各按 1 个副本扫了一遍：并发 4 / 8 / 16 下各 60 秒的闭环压测档位、200 token 的生成，token 数取自 API 自身的 <code>usage</code> 字段：</p>
-<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a62bcfc38b0ad4ed959ad4b_image%201.png" alt="__wf_reserved_inherit"></p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a62bcfc38b0ad4ed959ad4b_image%201.png" alt=""></p>
 <table><thead><tr><th>Profile</th><th>c=4</th><th>c=8</th><th>c=16</th><th>TTFT p95 @ c16</th></tr></thead><tbody><tr><td>A · Qwen3.5-9B (BF16, TP1)</td><td>362 tok/s</td><td>789 tok/s</td><td>1,464 tok/s</td><td>368 ms</td></tr><tr><td>B · Qwen3-VL-8B (BF16, TP1)</td><td>495 tok/s</td><td>243 tok/s</td><td>240 tok/s</td><td>323 ms</td></tr></tbody></table>
 <p>这张表就是&quot;要实测&quot;的整个论点：<strong>B 在低并发下胜出，随后急剧退化。</strong> A 的 batching 表现很好，从 c4 到 c16 吞吐达到 4 倍，而 TTFT p95 只上升约 17%。B 在并发 4 时<em>比</em> A 更快，然后就饱和了：越过 c≈4 之后，它的有效请求速率不再增长，聚合吞吐减半，并且每分钟开始有几条请求彻底卡住。如果你只在并发 4 做过压测，你就会为一个高并发负载选下 B，然后要到生产环境才发现这个行为。</p>
 <p>两个 profile 都没有&quot;错&quot;——它们只是同一条服务化前沿上的不同点，而<em>你的</em>模型的 profile 也会有自己的曲线。起始 config 给你的是一批可供测试的起点；像这样一小时的压测，会告诉你哪一个适配你的流量。</p>
@@ -4107,8 +4138,7 @@ messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Hello!
 together beta endpoints get $ENDPOINT_ID
     </code></pre>
 <p>从这里出发，本系列里的其余一切，都只是再多一个 deployment 的事。</p>
-<p>📚 <strong>文档：</strong> Dedicated Model Inference → <a href="https://docs.together.ai/docs/dedicated-endpoints/quickstart">快速上手</a> · <a href="https://docs.together.ai/docs/dedicated-endpoints/concepts">核心概念</a> · <a href="https://docs.together.ai/docs/dedicated-endpoints/route-traffic">路由流量</a></p>
-<h2>相关文章</h2>]]></content:encoded>
+<p>📚 <strong>文档：</strong> Dedicated Model Inference → <a href="https://docs.together.ai/docs/dedicated-endpoints/quickstart">快速上手</a> · <a href="https://docs.together.ai/docs/dedicated-endpoints/concepts">核心概念</a> · <a href="https://docs.together.ai/docs/dedicated-endpoints/route-traffic">路由流量</a></p>]]></content:encoded>
     </item>
     <item>
       <title>ThunderAgent：面向大规模合成数据生成的 Agent 推理提速 2 倍</title>
@@ -4117,32 +4147,39 @@ together beta endpoints get $ENDPOINT_ID
       <pubDate>Wed, 29 Jul 2026 00:00:00 +0000</pubDate>
       <description>原文标题：ThunderAgent: 2x Faster Agentic Inference for Synthetic Data Generation at Scale</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/e3be1bdd3825&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/e3be1bdd3825&amp;lang=en">English</a></p>
+<h1>ThunderAgent：面向大规模合成数据生成的 Agent 推理提速 2 倍</h1>
+<p>作者：Hao Kang, Ziyang Li, Weili Xu, Xinyu Yang, Yinfang Chen, Junxiong Wang, Beidi Chen, Tushar Krishna, Chenfeng Xu, Simran Arora.</p>
 <p>一个程序级调度器，消除 KV 缓存颠簸：在大规模 agentic 推理中交付超过 2 倍的单节点吞吐与近似线性的多节点扩展。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a6a8208024ce5cbaa1857ff_20260729_ThunderAgent_1200x630%20%281%29.jpg" alt="ThunderAgent"></p>
 <h2>摘要</h2>
 <p>我们推出 ThunderAgent——一个高吞吐 agentic 推理系统。通过为 agentic LLM 请求调度引入全新的程序抽象，ThunderAgent 在我们的合成数据生成流水线中取得最高 2.5 倍单节点吞吐，并在 8 节点集群上带来 2.4 倍加速——吞吐随 GPU 节点数近乎线性扩展。</p>
 <h2>关键结果</h2>
 <p>→ 超过 2 倍的单节点吞吐，高并发下 P50 延迟约降 10 倍 → 8 节点 2.4 倍加速，16 到 64 块 GPU 近线性扩展 → 即插即用：一个 program_id 字段，OpenAI 兼容，与你现有的引擎级优化（如推测解码）共存</p>
 <p>ThunderAgent 被 ICML 2026 接收为 Spotlight 论文。</p>
 <p>这篇论文是 Georgia Institute of Technology、University of Illinois Urbana-Champaign、Carnegie Mellon University 和 Together AI 研究者的合作成果。</p>
-<p>LLM 正越来越多地以 agent 形态部署。Claude Code、Codex、OpenClaw 这样的系统会推理、调用工具、读取结果、再推理，常常几十轮才完成一个任务。训练这些 agent 需要大规模合成数据生成，因为自然网络语料不包含多轮、使用工具的 agent 轨迹。为了生成像我们近期发布的 <a href="https://www.together.ai/blog/coderforge-preview#coderforge-preview-data">CoderForge</a> 这样的 agentic 数据集，我们需要在高并发下运行 agentic 推理。</p>
+<p>LLM 正越来越多地以 agent 形态部署。Claude Code、Codex、OpenClaw 这样的系统会推理、调用工具、读取结果、再推理，常常几十轮才完成一个任务。训练这些 agent 需要大规模合成数据生成，因为自然网络语料不包含多轮、使用工具的 agent 轨迹。为了生成像我们近期发布的 <a href="https://www.together.ai/blog/coderforge-preview#coderforge-preview-data">CoderForge</a> 这样的 agentic 数据集，我们需要在高并发下运行 agentic <a href="https://www.together.ai/serverless-inference">推理</a>。</p>
 <p>然而现有推理引擎在请求层面调度：每次 LLM 调用是独立单元，毫无&quot;自己属于更长的多轮工作流&quot;的意识。当 agent 暂停等待工具调用时，它的 KV 缓存可能被逐出以给其他请求腾地方，等 agent 恢复时又要从零重算。这给 SGLang、vLLM、TensorRT-LLM 等引擎在高并发服务 agentic 负载时造成根本性低效，包括 KV 缓存颠簸、多节点负载不均和工具管理中的资源浪费。本文中我们聚焦最关键的问题：KV 缓存颠簸。更全面的讨论见论文。</p>
 <h2>阻碍规模化 agentic 推理的因素</h2>
 <p>agentic 工作流在两个阶段间交替：GPU 繁重的<strong>推理</strong>阶段（模型正在生成 token）和 GPU 空闲的<strong>行动</strong>阶段（agent 在等编译器之类的工具返回）。当成百个 agent 并发运行时，它们的 KV 缓存在每个阶段增长、争抢有限的 GPU 内存。在这种内存压力下，vLLM 这样的传统推理引擎会用简单策略逐出 KV 缓存：最近最少使用——不管那份缓存是否几秒后就要被重新用到。</p>
 <p>结果是一个恶性循环。agent A 暂停等工具调用；它的 KV 缓存被逐出，给 agent B 的 prefill 腾地方。当 agent A 的工具返回，引擎必须从零重算 agent A 的整个对话历史，而这又逐出了 agent C 上下文的缓存。高并发下，这种逐出与重算的级联会带来严重的吞吐与延迟劣化。我们把这个问题称为 <strong>KV 缓存颠簸</strong>。</p>
 <p>简单地堆更多 GPU 节点并不能完全解决。现有 SGLang Model Gateway 这样的多节点路由器把每个 agent 钉定在固定节点上以保持缓存局部性。但由于 agentic 上下文长度不可预测地增长，一些节点被分配了长上下文的 agent 而内存耗尽，另一些节点带着富余容量闲置。过载节点依然颠簸。</p>
 <p>采用 KV 缓存 offloading 也解决不了问题。LMCache、HiCache 这类策略把 KV 缓存卸载到 CPU 内存或磁盘，扩大了总缓存容量，却只是推迟颠簸。当并发 agent 的工作集超出所有存储层级时，逐出恢复，同样的恶性循环回来。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a6137259de2ade6621007f4_thunderagent-fig4-kv-thrashing.png" alt="请求级调度的缓存颠簸"></p>
 <p>在内存压力下，请求级引擎会在 agent 暂停等工具的那一刻逐出其 KV 缓存，然后在恢复时重算整个对话，进而逐出下一个 agent 的缓存，级联成恶性循环。</p>
 <h2>ThunderAgent 如何解决颠簸问题</h2>
 <p>请求级引擎无法独自修复颠簸，因为它们永远看不到&quot;一系列 LLM 调用属于同一个更长工作流&quot;。ThunderAgent 补上了这层视角。ThunderAgent 是一个轻量调度层，位于 agentic 客户端与推理后端之间。它把每个 agentic 工作流抽象成一个可调度的程序，追踪其执行阶段、KV 缓存占用和节点放置。</p>
 <p>ThunderAgent 通过程序级调度缓解 KV 缓存颠簸：它监控每个节点的内存压力，选择性地暂停低优先级工作流，减少争抢缓存的程序数量。并发程序少了，剩余活跃工作流的 KV 缓存命中率显著更高、延迟更低。当被暂停的工作流准备好恢复时，ThunderAgent 通过全局等待队列把它们路由到可用容量最多的节点，在集群间平衡负载。</p>
 <p>对多节点部署，ThunderAgent 用全局等待队列取代基于会话的静态节点钉定。当暂停的工作流准备恢复，ThunderAgent 把其请求路由到可用容量最多的节点。这种路由策略在 KV 缓存局部性与多节点负载均衡之间取得平衡，在整个集群同时实现高效缓存利用和均匀负载分布。</p>
 <p>除多节点可扩展性外，ThunderAgent 还与 KV 缓存 offloading 兼容，把 GPU HBM、CPU RAM 和磁盘存储上的 KV 缓存容量视为统一池。offloading 本身只能推迟而非消除颠簸，但无论底层存储层级如何，ThunderAgent 的暂停-恢复策略都持续有效。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a613748724b17b4e7107d3b_thunderagent-fig3-architecture.png" alt="程序级调度架构"></p>
 <p>ThunderAgent 位于 agentic 客户端与推理后端之间，把每个工作流抽象为可调度程序。它在程序表中追踪执行阶段、KV 占用和节点放置，在内存压力下暂停低优先级程序，并通过全局等待队列把它们恢复到空闲容量最多的节点。</p>
 <h2>评估</h2>
 <p>我们把 ThunderAgent 集成进内部合成数据生成流水线——即 CoderForge 等数据集背后的同一套 harness 和基础设施：数百个 LLM 编码 agent 并发与沙箱环境交互几十轮，生成轨迹。</p>
 <p>我们在单个 8×H100 节点上、使用 HiCache KV 缓存 offloading，把 ThunderAgent 与 SGLang 默认调度器对比。batch size 192 时，SGLang 吞吐跌到 390 token/s、平均延迟 65s；ThunderAgent 达成 803 token/s 吞吐、平均延迟 10.6s，把吞吐-延迟权衡的 Pareto 前沿向外扩展。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a61376c93a35cc4e7afa578_thunderagent-fig1-single-node.png" alt="单节点吞吐与延迟"></p>
 <p>单个 8×H100 节点、HiCache offloading 下的吞吐与延迟，并发从 64 扫到 192。基线劣化时，ThunderAgent 保持吞吐、延迟近乎平坦。</p>
 <p>我们把评估扩展到多节点集群，对比 <a href="https://docs.sglang.io/advanced_features/sgl_model_gateway.html#cache-aware-policy-tuning">SGLang Gateway</a>，最多 8 块 H100 节点。如图所示，ThunderAgent 吞吐随 GPU 节点数近乎线性扩展，从 16 块到 64 块 GPU 时从 671 增长到 2,248 steps/min。同时 ThunderAgent 相对 SGLang Gateway 的加速随集群大小扩大——从 2 节点的 1.79× 到 8 节点的 2.39×。SGLang Gateway 造成随集群增长而加重的内存不均，而 ThunderAgent 的全局等待队列把恢复的工作流路由到任何有可用容量的节点，降低整个集群的内存不均。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a61378b79123595241bdb41_thunderagent-fig2-multi-node.png" alt="多节点吞吐扩展"></p>
 <p>从 2 到 8 个 H100 节点的吞吐扩展。ThunderAgent 保持近线性，并把对 SGLang Gateway 的领先扩大——从 2 节点 1.79× 到 8 节点 2.39×。</p>
 <h2>结论</h2>
 <p>核心转变是把每个 agent 工作流当作一个程序，而不是一串无关请求。正是这一个抽象让 ThunderAgent 能停止 KV 缓存颠簸、平衡跨节点负载、并持续兼容你已经在运行的 offloading 与解码优化。也是它让系统实际可采纳：工作流被端到端追踪，而无需改动你的推理后端。</p>
@@ -4161,14 +4198,15 @@ together beta endpoints get $ENDPOINT_ID
       <description>原文标题：The production platform for open-weight AI inference</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/d9e3b4db045b&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/d9e3b4db045b&amp;lang=en">English</a></p>
 <h1>开放权重 AI 推理的生产平台</h1>
+<p>作者：Nikitha Suryadevara, Ted Cui, Will Van Eaton, Charles Zedlewski</p>
 <p>几分钟部署，安全发布，按你的 SLO 扩展。</p>
 <h2>摘要</h2>
 <p>我们发布推理平台的一次重大更新，让你无需自建技术栈就能完全掌控性能、成本与质量。模型几分钟上线，每个部署从第一天起就是生产级：一个稳定 endpoint 后运行多个 deployment，用 canary、蓝绿、滚动更新安全交付变更并在你的阈值上自动回滚，用 A/B 与影子测试在真实流量上验证，跨单区域或多区域自动扩缩容。</p>
-<p>我们还宣布自定义训练封闭 beta，包括全权重和 LoRA 强化学习与监督微调，产出的 checkpoint 可直接部署到生产。申请自定义训练 beta 的访问：https://www.together.ai/contact-sales</p>
-<p>今天启动你的第一个 endpoint：https://api.together.ai/endpoints</p>
-<p>参加 8 月 6 日的深度解读 webinar：https://luma.com/together-mo2x</p>
+<p>我们还宣布自定义训练封闭 beta，包括全权重和 LoRA 强化学习与监督微调，产出的 checkpoint 可直接部署到生产。<a href="https://www.together.ai/contact-sales">申请自定义训练 beta 访问</a></p>
+<p><a href="https://api.together.ai/endpoints">今天启动你的第一个 endpoint</a></p>
+<p><a href="https://luma.com/together-mo2x">参加 8 月 6 日的深度解读 webinar</a></p>
 <p>开放权重模型如今在质量上追平闭源模型，运行成本只有零头，并且能针对你的任务完全定制。这个组合使它成为构建严肃 AI 产品与 agent 团队的地基。但采用开放权重模型的战略动机，仍然是行使掌控权的能力。与闭源替代品不同，开放权重模型把性能、质量和功能的控制权交到团队手里。许多商业 AI 应用采用了<a href="https://decagon.ai/blog/introducing-decagon-labs">多数开放权重 endpoint 策略</a>，以维持对用户体验的完全掌控。许多企业用这种掌控把自己的宝贵专有 IP 融入模型，而不冒暴露给第三方的风险。</p>
-<p>开放权重模型用户想要对性能、功能和质量的最大控制权，但很少有团队愿意每周去检验自己正确对齐一整套决策矩阵的能力——量化级别、并行方案、引擎参数、草稿模型架构，仅举几项。与此同时，实现最佳质量与性能的前沿技术演进一样快。在快速变化的 AI 版图中，没人有时间和意愿停下来读一整本年鉴的推理内部知识或一座研究论文小山——连运营着世界上最成功模型与 agent 的团队也不想。</p>
+<p>开放权重模型用户想要对性能、功能和质量的最大控制权，但很少有团队愿意每周去检验自己正确对齐一整套决策矩阵的能力——量化级别、并行方案、引擎参数、草稿模型架构，仅举几项。与此同时，实现最佳质量与性能的前沿技术演进一样快。在快速变化的 AI 版图中，没人有时间和意愿停下来读一整本年鉴的<a href="https://www.together.ai/serverless-inference">推理</a>内部知识或一座研究论文小山——连运营着世界上最成功模型与 agent 的团队也不想。</p>
 <p>Together Dedicated Model Inference 把我们服务每月超过 400 万亿 token 积累的经验应用到一个推理平台，它：</p>
 <ul><li>让用户对自己的模型、性能、成本、质量和功能拥有完全控制</li><li>避免因从零搭建每个推理栈和 endpoint 管理层而浪费的时间、花掉的预算和意外宕机</li><li>持续吸收<a href="https://www.together.ai/blog/foundational-research-powering-efficient-inference-at-scale">最新经过验证的研究</a>，达到前沿水平的性能、质量和效率</li></ul>
 <p>这次更新把我们研究、模型优化和平台工程团队的进展汇集在一个服务里，为企业运行开放权重、授权闭源权重和微调模型提供更简单、更可靠、更优的方式。</p>
@@ -4203,15 +4241,15 @@ together beta endpoints get $ENDPOINT_ID
 <p>我们还刷新了产品内分析体验，让部署健康、流量、性能和扩缩行为在 Together 内直接更容易理解。</p>
 <h2>加入我们的强化学习 beta</h2>
 <p>与推理平台同步，我们推出自定义训练的封闭 beta，包括<strong>全权重和 LoRA 强化学习</strong>以及高级监督微调。你可以通过 Python SDK 和细粒度原语配置训练，并在专属容量上并发运行多个 LoRA 实验。自定义训练把实验与生产直接连接。当 checkpoint 可以评估时，你可以把它原生部署到你的推理 deployment——训练与服务之间没有单独交接，不需要为从训练后实验走向同平台的生产评估重建设置。封闭 beta 期间访问受限。</p>
-<p>申请访问以开始：https://www.together.ai/contact-sales</p>
+<p><a href="https://www.together.ai/contact-sales">申请访问以开始</a></p>
 <h2>下一步</h2>
 <p>这次更新只是开始。它是一个平台的地基：模型在一个地方被训练、优化、部署、度量并持续改进，而不必为生命周期的每一段拼接不同系统。</p>
 <p>开放权重模型给企业在质量、性能与成本上巨大控制权。我们的工作是让这种控制可及——又不把推理变成 DIY 基础设施项目。这意味着提供能用的默认值、已经优化好的配置，以及需要时更深的控制。</p>
 <p>未来几周，我们会深入平台背后的系统：部署画像、模型启动、自动扩缩容、可观测性、发布、A/B 测试和影子流量。眼下，新的 Dedicated Model Inference 平台已经可用，帮你从早期迭代走向生产，并在到达之后持续改进你在交付的东西。</p>
-<p>→ 开始使用：https://api.together.ai/endpoints</p>
-<p>→ 联系我们的团队：https://www.together.ai/contact-sales</p>
-<p>→ 阅读文档：https://docs.together.ai/docs/dedicated-endpoints/overview</p>
-<p>→ 注册 webinar：https://luma.com/together-mo2x</p>]]></content:encoded>
+<p><a href="https://api.together.ai/endpoints">→ 开始使用</a></p>
+<p><a href="https://www.together.ai/contact-sales">→ 联系我们的团队</a></p>
+<p><a href="https://docs.together.ai/docs/dedicated-endpoints/overview">→ 阅读文档</a></p>
+<p><a href="https://luma.com/together-mo2x">→ 注册 webinar</a></p>]]></content:encoded>
     </item>
     <item>
       <title>Together AI 与 Y Combinator 合作，为 YC 社区启动首个专属 GPU 集群</title>
@@ -4220,7 +4258,9 @@ together beta endpoints get $ENDPOINT_ID
       <pubDate>Mon, 20 Jul 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Together AI and Y Combinator partner to launch the first dedicated GPU cluster for the YC community</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/0c779611c409&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/0c779611c409&amp;lang=en">English</a></p>
-<p>今天，<a href="https://www.youtube.com/watch?v=tOhkv307Pm0">Together AI 与 Y Combinator（YC）宣布一项合作</a>，交付首个专属 YC GPU 集群，让 YC 投资组合中的 AI 原生创业公司更容易获得构建与扩展所需的算力。</p>
+<h1>Together AI 与 Y Combinator 合作，为 YC 社区启动首个专属 GPU 集群</h1>
+<p>作者：Deveaux Barron, Ankit Gupta, Ellie O'Neil | 2026 年 7 月 20 日</p>
+<p>今天，<a href="https://www.youtube.com/watch?v=tOhkv307Pm0">Together AI 与 Y Combinator（YC）宣布一项合作</a>，交付首个专属 YC <a href="https://www.together.ai/gpu-clusters">GPU 集群</a>，让 YC 投资组合中的 AI 原生创业公司更容易获得构建与扩展所需的算力。</p>
 <h2>算力已成为最大瓶颈</h2>
 <p>AI 的突破催生了一代构建 AI 应用的新一类公司，而构建这些应用的任何一个，关键投入都是算力获取。越来越多的创业公司难以及时、具成本效益地拿到这种获取。</p>
 <p>过去很简单。一家创业公司可以按需开通 GPU 实例，再从那里扩展。今天，随着模型质量与 token 价值持续上升，光是锁定容量就是一家年轻公司面对的最难问题之一，更不用说拿到好价格。</p>
@@ -4237,7 +4277,8 @@ together beta endpoints get $ENDPOINT_ID
 <p>两个组织共享一个信念：创始人在能获得与大得多公司同等资源时，做出最好的工作。算力只是最新的一个。</p>
 <h2>下一步</h2>
 <p>Together AI 与 YC 计划扩展集群，Together 也会在毕业的公司离开批次后继续支持他们，以任何长期合理的配置扩展。随着需求增长，创始人还可以接入 Together 平台的其余部分——从推理到微调与训练——全部在他们已经熟悉的同一基础设施上。</p>
-<p>如果你在构建 AI 原生创业公司并想了解更多，<a href="https://www.together.ai/contact-sales">联系我们</a>。</p>]]></content:encoded>
+<p>如果你在构建 AI 原生创业公司并想了解更多，<a href="https://www.together.ai/contact-sales">联系我们</a>。</p>
+<p><em>原文发布时，YC 2026 年秋季批次正在接受申请，特别关注需要 GPU 算力开展新研究突破的创业公司。<a href="https://ycombinator.com/apply">申请页面</a>。</em></p>]]></content:encoded>
     </item>
     <item>
       <title>推理的 99.9% 正常运行时间意味着什么？</title>
@@ -4247,21 +4288,24 @@ together beta endpoints get $ENDPOINT_ID
       <description>原文标题：What does 99.9% uptime mean for inference?</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/4eceec3f112a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/4eceec3f112a&amp;lang=en">English</a></p>
 <h1>推理的 99.9% 正常运行时间意味着什么？</h1>
+<p>作者：Ryan Lucchese, Sarung Tripathi</p>
 <p><strong>TL;DR</strong></p>
 <ul><li>简短版本：每个可靠性等级都对应一个特定的故障域，而每个故障域都需要各自的架构来扛住。粗略地说：</li><li>99% 意味着你的架构能扛住节点级故障：GPU 硬件故障、驱动崩溃、热事件。要达到这一级，通常需要自动化健康检查、节点排空（draining），以及单一数据中心（DC）内的快速副本替换。</li><li>99.9% 意味着你的架构能扛住一整个数据中心的故障。这通常意味着模型权重部署在两个设施中、每一侧都有足够容量吸收全部负载，并且两侧同时承接真实流量，而不是冷备。</li><li>99.99% 意味着你的架构能扛住区域级中断。这通常需要带 AZ 冗余的多区域部署，以及预留的故障转移容量。</li></ul>
 <p>可靠性数字很容易发布。难的是解释这些数字意味着什么：架构实际覆盖了哪些故障域，提供商在那些层面是否真正控制基础设施，以及凌晨 3 点出故障时会发生什么。</p>
-<p>Together 为 Cursor、Decagon、Cartesia、Yutori 这样的团队运行推理服务。下面这些情况我们大多都被呼叫过，这是我们学到的经验。</p>
+<p>Together 为 Cursor、Decagon、Cartesia、Yutori 这样的团队运行<a href="https://www.together.ai/serverless-inference">推理</a>服务。下面这些情况我们大多都被呼叫过，这是我们学到的经验。</p>
 <h2>可靠性数字的问题</h2>
 <p>推理宕机时，某个人的产品也跟着宕机。GPU 推理的失败方式与传统服务不同：硬件本身有故障模式，而 CPU 基础设施没有，且系统为性能做了极限调优。每 GPU 每分钟 100 万 token、200 TPS，或语音模型凭借定制 kernel 做到 sub-50ms TTFT——这些都几乎不留余量。在这样的系统上叠加可靠性，每多一个 9，难度都呈指数级上升。</p>
 <p>有用的心智模型是分层，每一层的故障模式各不相同：</p>
 <ul><li><strong>计算：</strong> 显存（VRAM）中的 ECC 错误（我们见到最常见的东西；它会静默损坏权重，请求照样返回但输出不可信）、过热降频、驱动崩溃、NVLink 故障、无论 GPU 状态如何都会杀死整台机器的网卡或 CPU 故障。</li><li><strong>网络：</strong> 交换机故障，会在彻底不可用之前先劣化性能的光模块问题，以及能拿下整个站点的边缘设备故障。</li><li><strong>存储：</strong> 会阻塞权重拉取、拖住重新调度并级联成容量问题的故障。</li><li><strong>软件：</strong> 路由 bug、调度器边缘情况、处理不慎就会传播开来的部署失败。</li></ul>
 <p>这些都不会孤立地失败。存储的一次抖动会表现为容量问题；热事件早在任何健康告警触发之前，就以输出质量下降的形式出现了。擅长这件事，意味着学会从误导性的症状中读出真正的信号。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a541bcfe009ec4087cb58b7_failure_domains_stack_brand%201.webp" alt="推理故障层级示意"></p>
 <h2>每个 9 实际需要什么</h2>
 <p>每一级都是不同的工程问题，而不是同一个问题的更难版本。以下是每一级实际需要的东西，以及我们围绕它构建的能力。</p>
 <h3>99%：扛住节点故障</h3>
 <p>目标是在请求到达一个正在劣化的节点之前抓住它。快速检测、排空、替换。有意思的工程问题是可观测性。</p>
 <p>被动健康检查（硬件遥测、指标）能在不占用容量的情况下提供可见性，但会漏掉一类只在真实 GPU 负载下才显现的故障。主动健康检查能抓住那些故障，但需要容量来运行。你没法对一块正在服务流量的 GPU 做压测，这里存在明显的张力。人人都想接近 100% 利用率运行，为健康检查维持多余容量，本质上是拿可靠性换低效。我们走的路是把重新调度做得足够快：把检查与调度器集成，让它们在负载之间的空隙里运行，并让检查本身尽可能快。这仍是我们持续调优的事情。</p>
 <p>这一级的天花板是建筑本身。热事件、变电站事故、边缘路由器故障——其中任何一个都能让单 DC 部署倒下，无论 DC 内部有多少冗余。多数提供商为此准备了备用系统，但一个不经常在真实条件下演练的冗余系统，就像让一个六周没训练的球员替补上场。故障转移也许写在纸上，它是否真的管用是另一回事。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a541ca246434332b3e0c2df_passive_active_health_checks_brand%201.webp" alt="单节点故障及数据中心故障的架构"></p>
 <h3>99.9%：扛住整个 DC 故障</h3>
 <p>这一级的故障域是整个设施：电力、制冷、网络入口、边缘网络。扛住它需要：权重部署在两个设施，每一侧都有足够容量吸收全部负载，外加能干净切换的流量路由。</p>
 <p>决定一个提供商是否真正交付这一级的架构选择，在于他们是持续向两个设施发送真实流量，还是维持冷备。我们选择了持续。大多数 99.9% SLA 声明都隐含承诺了这一级。问题是声明背后的架构是否真的为此而建。</p>
@@ -4287,6 +4331,8 @@ together beta endpoints get $ENDPOINT_ID
       <pubDate>Wed, 15 Jul 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Together AI brings Thinking Machines Lab’s new model Inkling on day 0</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/70074ab93bb7&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/70074ab93bb7&amp;lang=en">English</a></p>
+<h1>Together AI Day 0 上线 Thinking Machines Lab 的新模型 Inkling</h1>
+<p>作者：Jue Wang, Wei Gong, Yineng Zhang, Hiral Jasani</p>
 <p>通过 Together AI 的生产推理平台，用 Inkling——一个为高级推理设计的新型多模态 mixture-of-experts 模型——进行构建。</p>
 <p>今天，Thinking Machines Lab 发布了 Inkling——一个为 token 高效推理、原生多模态理解和广泛任务多面性而构建的新型多模态 mixture-of-experts 模型。Together AI 很高兴与 Thinking Machines Lab 团队合作，在我们的推理平台上把 Inkling 提供给开发者。</p>
 <p>Inkling 接收文本、图像和音频输入，通过统一 decoder 架构产出文本输出。它支持可控推理强度，让开发者根据每个任务的需要调节模型投入多少推理。其训练后处理也覆盖广泛能力，包括科学推理、编码、agentic 工作流、预测和校准预测。</p>
@@ -4296,6 +4342,7 @@ together beta endpoints get $ENDPOINT_ID
 <ul><li><strong>Token 高效、可控的推理：</strong> 开发者可调推理强度，在不同负载之间平衡推理深度、token 用量和延迟。</li><li><strong>原生多模态输入：</strong> Inkling 接收音频、图像和文本输入，通过单一模型生成文本输出。</li><li><strong>广泛任务多面性：</strong> 模型在推理、编码、agentic、预测和校准预测任务上做了训练后处理。</li><li><strong>差异化的架构：</strong> Inkling 结合分组查询注意力、学习式相对位置偏置、短因果卷积和 shared-sink MoE 路由。</li><li><strong>强劲的初步评估：</strong> 在其最高评估强度档位，Inkling 在科学推理、数学、编码、agentic、视觉和音频基准上表现强劲。</li><li><strong>已在 Together AI 上线：</strong> 开发者可以通过 serverless 访问 Inkling，1M 上下文窗口，OpenAI 兼容 API。</li></ul>
 <h2><strong>在困难推理任务上的强劲表现</strong></h2>
 <p>对当前 Inkling checkpoint 的初步评估显示，在研究生级科学推理和竞赛数学上表现强劲：</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a57bde41cca168cb3f99b31_24ce2659.png" alt="Inkling 推理基准结果"></p>
 <p>这些结果指向 Inkling 的一个定义性特征：多面性。同一个模型在知识密集推理、数学问题求解、软件工程、浏览器任务、视觉文档理解和音频理解上都表现强劲。</p>
 <p>Inkling 还在预测与校准预测任务上做了训练后处理。这把模型的用处从常规问答扩展到&quot;表达不确定性、产出良好校准估计&quot;很重要的应用。</p>
 <h2><strong>为什么在 Together 上运行 Inkling？</strong></h2>
@@ -4317,12 +4364,23 @@ together beta endpoints get $ENDPOINT_ID
 <p>Inkling 今天通过 <strong>Together AI Serverless</strong> 可用。</p>
 <p>开发者可以：</p>
 <ul><li>用统一模型构建文本、图像和音频应用</li><li>从初步实验扩展到专属生产容量</li></ul>
-<p>from together import Together</p>
-<p>client = Together()</p>
-<p>response = client.chat.completions.create( model=&quot;[INKLING MODEL ID]&quot;, messages=[ { &quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Analyze this problem carefully and provide the answer.&quot; } ],</p>
-<h1>替换为最终支持的 API 参数。</h1>
-<p>reasoning_effort=&quot;[SUPPORTED VALUE]&quot;, )</p>
-<p>print(response.choices[0].message.content)</p>]]></content:encoded>
+<pre><code>from together import Together
+
+client = Together()
+
+response = client.chat.completions.create(
+    model=&quot;[INKLING MODEL ID]&quot;,
+    messages=[
+        {
+            &quot;role&quot;: &quot;user&quot;,
+            &quot;content&quot;: &quot;Analyze this problem carefully and provide the answer.&quot;
+        }
+    ],
+    # Replace with the final supported API parameter.
+    reasoning_effort=&quot;[SUPPORTED VALUE]&quot;,
+)
+
+print(response.choices[0].message.content)</code></pre>]]></content:encoded>
     </item>
     <item>
       <title>Together GPU Clusters 新功能：生产 GPU 集群的可靠性与掌控</title>
@@ -4331,15 +4389,19 @@ together beta endpoints get $ENDPOINT_ID
       <pubDate>Wed, 15 Jul 2026 00:00:00 +0000</pubDate>
       <description>原文标题：New in Together GPU Clusters: Reliability and control for production GPU clusters</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/4ef49bb651c3&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/4ef49bb651c3&amp;lang=en">English</a></p>
-<p>过去几周，我们为 Together GPU Clusters 交付了一批改动，直指大规模训练与推理的运维现实：硬件会坏、调度器会漏、团队会长大到超出最初那份单人管理的 kubeconfig 工作流。本文讲述我们交付了什么、为什么这样构建，以及对你今天跑在 Together 上的工作负载意味着什么。</p>
+<h1>Together GPU Clusters 新功能：生产 GPU 集群的可靠性与掌控</h1>
+<p>作者：Pavneet Ahluwalia</p>
+<p>过去几周，我们为 <a href="https://www.together.ai/gpu-clusters">Together GPU Clusters</a> 交付了一批改动，直指大规模训练与推理的运维现实：硬件会坏、调度器会漏、团队会长大到超出最初那份单人管理的 kubeconfig 工作流。本文讲述我们交付了什么、为什么这样构建，以及对你今天跑在 Together 上的工作负载意味着什么。</p>
 <p>这些改动分为两个主题。第一个是<strong>平台健康</strong>：被动健康检查、自动节点修复和 Slinky 1.0，聚焦捕捉并恢复那些真正击垮任务的失败模式。第二个是<strong>运维掌控</strong>：全新的集群详情视图、外部 OIDC、启动脚本和验收测试可选项，聚焦在你的组织成长过程中提供运行集群所需的可见性、访问和定制钩子。</p>
 <h2><strong>在故障发生时捕捉并修复</strong></h2>
 <p>如果你在大型集群上跑过多天的训练任务，你懂这个模式。一块 GPU 从 PCIe 总线上掉下来；一个 Xid 错误让一台节点退出轮转；热降频悄悄压住任务的吞吐，直到 loss 曲线走平你才察觉。</p>
 <p>这些是规模下的稳态失败模式。重要的是你多快捕捉它们、多干净地恢复。</p>
 <p>我们此前已有<strong>主动健康检查</strong>——用已知良好基线检验硬件的合成测试。主动检查在开通时和空闲节点上有用。被动检查把覆盖面延伸到真实负载运行期间出现的故障。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a56ee870146da925dcc9220_442371fa.png" alt="健康检查标签页"></p>
 <p>图：Health checks 标签页展示当前正在运行的所有主动健康检查及历史信息</p>
 <p>所以我们构建了<strong>被动健康检查</strong>——像告警一样工作，在集群的每个节点上持续运行，观察真实负载、日志与指标，在劣化发生时即时浮现。当前的覆盖清单包括：GPU 掉出总线、热降频、Xid 错误、故障时 Slurm 节点 drain，以及一套持续扩展的硬件与软件故障信号。</p>
 <p>被动检查以接近零的开销观察真实负载。了解更多见<a href="https://docs.together.ai/docs/health-checks">这里</a>。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a56ee870146da925dcc921d_cda81f5d.png" alt="节点修复标签页"></p>
 <p>图：Repair 标签页展示节点修复建议与集群修复历史</p>
 <p>只有检测只是一块仪表盘，所以我们把被动检查与<strong>自动节点修复</strong>配对。当监控系统检测到节点级问题，它会生成一个建议的修复动作，交给运维人员审查。共有四种修复动作，按故障特征自动映射：</p>
 <ul><li><strong>Reboot：</strong> 就地重启、保留本地数据。瞬态问题的默认选择</li><li><strong>Reprovision：</strong> 用干净镜像重建节点并清除本地数据</li><li><strong>Failover：</strong> 把工作负载迁到一块全新裸金属节点并清除本地数据</li><li><strong>Remove：</strong> 将节点撤出资源池、送修（RMA）</li></ul>
@@ -4347,6 +4409,7 @@ together beta endpoints get $ENDPOINT_ID
 <p>结果？你把数小时的支持工单换成了几分钟的产品内工作流。从检测到解决，节点比以往更快地回到池中。</p>
 <h2><strong>Together Slurm-on-K8s 2.0：Slurm on Kubernetes 的未来</strong></h2>
 <p>在 Kubernetes 上跑 Slurm 不应该感觉像是在与崩溃的守护进程、僵尸进程和调度器漂移做不懈斗争。我们基于对 OSS 项目 Slinky 的 fork，从零重建了 Slurm-on-Kubernetes 栈，让那些&quot;故障时才扩容&quot;的头疼事成为历史。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a57e1ad803480c141a2fcbd_Rebuild%20%E2%80%94%20Slurm-on-K8s%202.0.png" alt="Slurm on Kubernetes 架构"></p>
 <p>升级后的栈为你的集群带来：</p>
 <p><strong>自愈 worker 守护进程：</strong> 瞬态故障不可避免，但它们不该拖垮你的节点。新栈监管 worker，就地自动重启，让长训练运行保持韧性。</p>
 <p><strong>不再有僵尸进程：</strong> 忘掉孤儿子进程堵塞 PID 表、阻塞新作业的日子。新栈自动收割孤儿，确保节点每一次都干净、随时可干活。</p>
@@ -4363,29 +4426,39 @@ together beta endpoints get $ENDPOINT_ID
 <p>新视图一眼呈现节点健康：healthy、booting、unhealthy、pending、paused。它还展示所有 GPU 节点的实时使用指标——利用率、内存、网络带宽——并可下钻到 Grafana 深入分析。同一页面还有一个事件时间线，展示集群范围内的节点状态变迁，以及集群的完整配置一处可见：区域、GPU 类型、驱动版本、网络、OS 镜像和计费费率。</p>
 <p>三个新标签页并列在概览旁边：</p>
 <ul><li><strong>Nodes</strong> 提供带利用率数据、健康信号的详细列表和网格视图，以及修复/运行健康检查和 ssh 命令等节点操作。</li><li><strong>Health checks</strong> 给你集群主动与被动检查事件的历史时间线。</li><li><strong>Repair</strong> 给你节点修复动作的同样历史视图。两者都为事故复盘的问题存在：&quot;上周这个集群上到底发生了什么？&quot;它们取代了过去在我们那里拉一条 Slack 线程的做法。</li></ul>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a56ee870146da925dcc9226_461d9f7c.png" alt="集群概览"></p>
 <p>图：展示高层健康与利用率信息的集群概览页</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a56ee870146da925dcc9229_26e15d71.png" alt="节点详情"></p>
 <p>图：展示节点详情信息与操作的 Nodes 页</p>
 <h3><strong>Kubernetes RBAC 的外部 OIDC</strong></h3>
 <p>如果你的团队今天访问 Kubernetes API，你多半在共享管理员 kubeconfig。一个运维人员时还管用，超过就崩。团队需要逐用户审计跟踪、逐用户吊销、最小权限访问，以及新成员加入/离职时更干净的路径。</p>
 <p>我们加入了 <strong>K8s RBAC 的外部 OIDC 支持</strong>来解决这一点。你现在可以配置集群对着你现有的身份提供商（IdP）认证，包括 Google、Okta、Auth0、Microsoft Entra ID 或其他 OIDC 兼容提供商。每个团队成员以自己的身份运行 kubectl，API server 对着你的 IdP 验证 token，标准 Kubernetes RBAC（ClusterRoleBindings 和 RoleBindings）控制他们能做什么。你获得逐用户的 Kubernetes 访问、通过 IdP 的吊销、绑定到个人的审计跟踪，以及用于最小权限访问的标准 Kubernetes RBAC。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a56ee870146da925dcc922c_dd862a1d.png" alt="Kubernetes RBAC 设置"></p>
 <p>对在任何有意义规模上管理访问的团队，这是重大解锁。管理员 kubeconfig 变成破窗工具；成员进出在你的 IdP 里处理——本就该在那里；而&quot;谁在集群上做了什么&quot;的审计跟踪来自你的安全团队已经信任的系统。</p>
 <p>外部 OIDC 必须在集群创建时配置。完整流程见 <a href="https://docs.together.ai/docs/cluster-oidc">OIDC 设置指南</a>，含 Auth0、Okta、Google 的提供商特定说明。面向 Slurm 与 Kubernetes 集群的 Together OIDC 支持即将到来。</p>
 <p><strong>用于集群定制的启动脚本</strong></p>
 <p>多数生产集群都需要某种不在基础镜像里的设置：内部软件包、暂存空间准备、监控 agent、作业完成时的 Slack 通知。我们看到客户 SSH 进每台节点手动做这些事，或者提支持工单等我们处理。启动脚本把这类设置作为自助能力移入集群配置。</p>
 <p><strong>启动脚本</strong>让你通过 shell 脚本定制 Slurm worker 节点、login 节点和 controller，脚本在特定生命周期事件触发：</p>
 <ul><li><strong>节点启动时：</strong> 安装软件包、配置工具、运行节点接收工作前的任何准备</li><li><strong>作业开始时：</strong> 装载数据、准备暂存空间、配置每作业环境</li><li><strong>作业结束时：</strong> 清理暂存文件和游离进程、发送 Slack 通知、启动下游流水线</li></ul>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a57e1c7420c3a2d63be4437_Rebuild%20%E2%80%94%20Slurm%20Startup%20Scripts.png" alt="集群启动脚本"></p>
 <p>脚本在 Together Cloud 控制台配置，可在创建新集群时应用、无需重建。结果是：你原本要提工单或手动做的定制，现在声明一次、自动应用到整个集群。我们甚至校验脚本错误，让你免于之后的静默失败。了解更多定制化的启动脚本设置见<a href="https://docs.together.ai/docs/slurm-startup-scripts">这里</a>。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a57b9b4af40b9ec54f6b741_Screenshot%202026-07-15%20at%2011.47.10%E2%80%AFAM.png" alt="启动脚本配置界面"></p>
 <p>&quot;Slurm startup Scripts&quot;：控制台中的启动脚本配置</p>
 <p><strong>验收测试：更大、更长运行的集群可选择开启</strong></p>
 <p>在 Together AI，我们既服务大规模生产训练/推理负载，也服务短促实验或单节点研究集群。对这些较小或短生命周期的集群，我们默认跳过验证 GPU 健康、网络和存储的验收测试套餐，直接进入可用。对多数集群，更快的可用时间才是更好的默认：少等待、更快见效——尤其考虑到我们对舰队中的空闲节点持续运行健康检查。</p>
 <p>对更大的集群或长时间运行的训练任务，算式翻转。在开通时抓到一个坏节点，比在第 47 个 epoch 抓到便宜得多，而验证成本相对集群生命周期很小。这些情况下，我们建议在集群创建时启用验收测试。</p>
 <p>这是一个深思熟虑的取舍，我们在 UI 里明说：验收测试默认关闭以加快开通；对多 GPU 训练或长期运行的生产集群，我们建议在创建时启用。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a56ee870146da925dcc9235_80865b59.png" alt="验收测试配置"></p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a56ee870146da925dcc9232_080b7100.png" alt="验收测试详情"></p>
 <h2><strong>运维层面改变了什么</strong></h2>
 <p>这些改动合在一起，给运维一条从&quot;出了问题&quot;到&quot;集群重新可用&quot;的更短路径——健康信号、修复动作、访问控制和集群历史都在产品里。</p>
 <p>研究员和 ML 工程师获得面向硬件故障的更强可靠性与韧性，以及劣化发生时更清晰的信号。平台团队为访问、修复、定制和事故复盘获得更好的控制面。运维获得持久记账数据、每集群 GPU 利用率指标，以及一个先回答基本问题的集群视图：健康吗、在用吗、最近发生了什么？</p>
 <h2><strong>下一步</strong></h2>
 <p>你会持续看到的主题：被动健康检查覆盖更多故障模式、更多可安全端到端自动化的修复动作、对你节点上真实发生之事更深度的可观测性，以及对多数大型训练任务所依赖的 Slurm 和 Kubernetes 技术栈的持续投入。</p>
-<p>如果你在 Together GPU Clusters 上跑训练或推理负载，而上面任何一点切中你正遇到的痛点，联系我们。我们就是构建它的团队，想听听什么好用、还有什么应该更简单。</p>]]></content:encoded>
+<p>如果你在 Together GPU Clusters 上跑训练或推理负载，而上面任何一点切中你正遇到的痛点，联系我们。我们就是构建它的团队，想听听什么好用、还有什么应该更简单。</p>
+<p>→ <a href="https://41ifku.share-na2.hsforms.com/2PGmhmpS1SkSEglzOYCCGjQ">分享反馈</a></p>
+<p>→ <a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0_zIzf6XQfVIQtwaMSV0vJ4YSqtb-uPWm6WZ2sWg_oExUyNcMeKSx8bcRWAJo1nZnz_eGE5-EM">预约客户交流时间</a></p>
+<p>→ <a href="https://docs.together.ai/docs/gpu-clusters-overview">阅读文档</a></p>]]></content:encoded>
     </item>
     <item>
       <title>宣布完成 8 亿美元 C 轮融资，加速向开源 AI 的转变</title>
@@ -4394,6 +4467,8 @@ together beta endpoints get $ENDPOINT_ID
       <pubDate>Wed, 01 Jul 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Announcing our $800M Series C to accelerate the shift to open-source AI</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/c76c0a4ea6ad&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/c76c0a4ea6ad&amp;lang=en">English</a></p>
+<h1>宣布完成 8 亿美元 C 轮融资，加速向开源 AI 的转变</h1>
+<p>作者：Vipul Ved Prakash | 2026 年 7 月 1 日</p>
 <p>四年前，我和联合创始人创立 Together AI，是因为我们看到了生成式 AI 是人类进步的转折点。我们相信，这项一代人一遇的技术应当是开放的、随处可得的，而不是被少数几家公司掌控。</p>
 <p>自那以后，我们为开源 AI 构建了一个全栈 AI 平台，以前沿研究为根基，为 AI 应用和 agent 提供最快、最高效的推理。今天，Together AI 受到数千家客户的信赖，其中包括许多全球增长最快的 AI 公司，如 Cognition、Decagon、Eleven Labs、Cursor 和 Suno。那个关于 AI 未来的信念，其成长速度甚至超过了我们最乐观的预测。</p>
 <p>今天，我很 high 兴地宣布我们旅程中的下一个里程碑：获得 <a href="https://www.nytimes.com/2026/07/01/business/dealbook/together-ai-funding.html?unlocked_article_code=1.uVA.wspf.9WMvlyMEhaBk&amp;smid=nytcore-ios-share">8 亿美元的 C 轮融资</a>，投资方阵容强大，包括 Aramco Ventures、NVIDIA、Vista Equity、General Catalyst、Emergence Capital、SE Ventures、Pegatron、Salesforce Ventures、March Capital、DTCP Growth、Lux Capital、Geodesic、PSP Partners 等。除股权资本外，我们还锁定了超过 500 MW 算力容量的承诺，由我们的新投资者独立出资建设，以支持我们未来数年预期的<a href="https://www.together.ai/gpu-clusters">算力</a>增长。</p>
@@ -4414,7 +4489,11 @@ together beta endpoints get $ENDPOINT_ID
       <pubDate>Tue, 30 Jun 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Together AI at ICML 2026: frontier research across the full stack</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/4c3ac510f9bc&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/4c3ac510f9bc&amp;lang=en">English</a></p>
+<h1>Together AI 在 ICML 2026：贯穿全栈的前沿研究</h1>
+<p>作者：Together Research</p>
+<p>相关资料：<a href="https://www.alphaxiv.org/abs/2606.parallel-kernel-bench">ParallelKernelBench 论文</a></p>
 <p>Together AI 及合作者有九篇论文被 ICML 2026（首尔）接收。如果你参会，欢迎来 B714 展位——我们很想认识你。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a44018f27a12a0b57e4da7c_20260629_ICM-2026_1200x744-1.jpg" alt="Together AI ICML 2026 研究"></p>
 <p>九篇论文作为一份清单信息量很大。更好的阅读方式是按它们在栈中的位置。前沿 AI 不是在单一层构建出来的，它是由从 agent 一直打到 GPU kernel 的研究共同作用的产物——任何一层的收益，如果相邻层跟不上，都会白费。</p>
 <p>这正是我们工作方式的核心。从顶层的前沿 agent 到底层的 kernel，我们的研究触及每一层，每一层都反哺下一层。研究成果成为 Together 平台的一部分，而运行在该平台上的生产负载又为我们指出下一个研究问题。Aurora——我们关于自适应推测解码的 ICML 论文——就是一个清晰的例子：同一条工作线如今就以 ATLAS 推测器的形态在生产中交付。</p>
 <p>以下是今年的工作，自顶向下逐层展开。</p>
@@ -4522,7 +4601,7 @@ together beta endpoints get $ENDPOINT_ID
 <p>我们构建了第一个面向多 GPU kernel 生成的基准。它包含 87 个真实分布式工作负载，而当今最好的前沿模型解决不到三分之一。</p>
 <p>ParallelKernelBench 从 Megatron-LM、DeepSpeed、NeMo-RL、TensorRT-LLM 等生产代码库中提取 87 道题，横跨 12 种并行形态。每道题要求模型用利用 symmetric memory 做直接 NVLink 通信的 CUDA kernel 替换 PyTorch+NCCL 参考实现。Zero-shot 下，最好的模型通过 87 题中的 28 题。在带编译、正确性和性能反馈的 agentic 循环中，Gemini 3 Pro 从 24 题爬到 35 题，并在 26 题上击败 PyTorch 基线。有少数几题跑得比任何公开实现都快。单 GPU 代码生成正在被解决；多 GPU 才是崩坏之处，因为设定天花板的是通信，不是计算。</p>
 <p><em>作者：Willy Chan, Nathan Paek, Simon Guo, Simran Arora, Daniel Y. Fu。</em></p>
-<p>论文：https://www.alphaxiv.org/abs/2606.parallel-kernel-bench</p>
+<p>论文：<a href="https://www.alphaxiv.org/abs/2606.parallel-kernel-bench">ParallelKernelBench</a></p>
 <h2><strong>数字一览</strong></h2>
 <p>1,000+ 任务（DSGym）· 最高 3.6× agent 吞吐（ThunderAgent）· 超过人类最佳、开源模型约 \$500（TTT-Discover）· 25% vs 5.9% 对专家、无验证器（RARO）· +10% Pass@1 相同算力（V1）· 随流量迁移快 1.25×（Aurora）· 单节点 5M token、约省 87.5% 内存（Untied Ulysses）· MoE 解码最高快 39%（OEA）· 87 个多 GPU kernel 任务（ParallelKernelBench）</p>
 <h2><strong>在首尔哪里找到我们</strong></h2>
@@ -4543,7 +4622,11 @@ together beta endpoints get $ENDPOINT_ID
       <pubDate>Tue, 23 Jun 2026 00:00:00 +0000</pubDate>
       <description>原文标题：ParallelKernelBench: Frontier LLMs can&apos;t write fast multi-GPU kernels (yet)</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/1cd489431105&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/1cd489431105&amp;lang=en">English</a></p>
+<h1>ParallelKernelBench：前沿 LLM 还写不出快速的多 GPU Kernel（暂时）</h1>
+<p>作者：Willy Chan, Nathan Paek, Simon Guo, Simran Arora, Daniel Y. Fu</p>
+<p>相关资料：<a href="https://huggingface.co/datasets/togethercomputer/ParallelKernelBench_Problems">Hugging Face 数据集</a>; <a href="https://github.com/togethercomputer/ParallelKernelBench">代码</a></p>
 <p>最好的前沿模型只能解决 87 个真实问题中不到三分之一——但有少数生成的 kernel 超过了任何公开可用的实现。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a2a4b7ff73790a61796c50c_20260610_PKB_1200x744.jpg" alt="ParallelKernelBench"></p>
 <h2>摘要</h2>
 <p>LLM 写 GPU kernel 已经出色得令人惊讶<strong>[1][2][3]</strong>，但当前度量这一进步的基准几乎都是单 GPU 的。在生产中，通信常是瓶颈：通信开销可以占到推理延迟的 20% 以上<strong>[4]</strong>，而且随着计算比互连带宽扩展得更快，这个缺口还在拉大。</p>
 <p><a href="https://www.alphaxiv.org/abs/2606.parallel-kernel-bench"><strong>ParallelKernelBench</strong></a>（PKB）提供一个面向多 GPU kernel 生成的基准与评估框架，包含 87 个来自真实代码库的问题，任务是用通过 NVLink 直接搬数据的 CUDA kernel 替换 PyTorch + NCCL。我们测试了 GPT-5.5、Gemini 3 Pro、Opus 4.7 等前沿编码模型。评估暴露出全面的表现缺口：正确解决的问题不到三分之一，其中又只有不到四分之一击败朴素基线。</p>
@@ -4553,43 +4636,54 @@ together beta endpoints get $ENDPOINT_ID
 <ul><li><strong>设计空间组合式膨胀。</strong> 实践者组合张量、专家、数据、上下文和序列并行去贴合硬件，每种组合都创造不同的通信模式。</li><li><strong>性能模型改变。</strong> 单 GPU roofline 围绕计算与内存带宽构建。多 GPU 代码的瓶颈常在互连。</li><li><strong>多 GPU kernel 生成了一个关键的新设计选择：</strong> GPU 之间如何搬数据——通过 copy engine、TMA、SM load/store 还是 NVLS——以及是否把搬运与计算融合。</li></ul>
 <h2>ParallelKernelBench</h2>
 <p>我们构建 PKB，是为了测试模型能否超越纯粹的 <code>torch.dist</code>、真正写出生产级多 GPU kernel。每道题从一个标准 PyTorch + NCCL 实现和一段硬件拓扑描述出发。模型随后必须用借助 symmetric memory 跨 GPU 直接通信的 CUDA kernel 替换该参考实现。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a2a40d233bed1672cf9299d_pkb-methodology-dark.svg" alt="PKB 评估流程"></p>
 <p>PKB 评估流水线。每题提供任务、硬件拓扑和 PyTorch + NCCL 参考；模型生成自定义 CUDA kernel，按正确性、墙钟加速和通信 roofline 评估。</p>
 <p>为确保 87 道题覆盖真实的生产并行类型空间，我们基于分布式工作负载的分类法构建它们。首先识别模型被切分的主要方式——张量、上下文、数据、专家、序列和 FSDP/ZeRO——以及各自创造的通信模式。然后从 <a href="https://github.com/nvidia/megatron-lm">Megatron-LM</a>、<a href="https://github.com/deepspeedai/deepspeed">DeepSpeed</a>、<a href="https://github.com/deepseek-ai/DeepEP">DeepEP</a>、<a href="https://github.com/NVIDIA/TensorRT-LLM">TensorRT-LLM</a>、<a href="https://github.com/nvidia-nemo/rl">NeMo-RL</a> 等系统的代码库，以及长尾的非 LLM 负载（GNN 路由、分布式 FFT、高斯泼溅等）中选出 87 道题来覆盖该空间。另一个好处是：由于 PKB 参考用标准 PyTorch + NCCL 写成，基准不绑定任何单一特定硬件世代，而是设计为自然地随下一代硬件架构演化。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a2a411a33bed1672cf93ad7_pkb-taxonomy-dark.svg" alt="Transformer 并行分类"></p>
 <p>标准 transformer block 的并行化分类法。不同切分策略在归一化、attention 和 MLP 间创造不同的通信模式，以有代表性的 Gemma3-27B 层为例。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a2a413f8144df709efa588f_pkb-composition-dark.svg" alt="PKB 问题覆盖范围"></p>
 <p>PKB 问题在并行类型（左）与源代码库（右）上的覆盖，横跨 RL 训练后处理、LLM 训练、kernel 库、视觉模型、GNN 等。</p>
 <p>在评估模型之前，我们先检查 PyTorch + NCCL 基线是否留有真实余量。通信感知的 roofline 说是：多数 PKB 问题受 NVLink 瓶颈限制，基线运行远在硬件天花板之下。所以下一个问题很简单：模型能弥合这个缺口吗？</p>
 <h2>前沿模型在 PKB 上的表现</h2>
 <p><strong>不好。</strong> Zero-shot 设置下，最好的模型解决 87 题中的 28 题，其中只有 22 个解比 PyTorch + NCCL 基线更快。采样三次把最好成绩提升到 36 个正确解、27 个快于基线的解，但 fast1@3 仍止步于 31%。</p>
-<table><thead><tr><th>类别</th><th>#</th><th>GPT-5.5</th><th>Claude Opus 4.7</th><th>Gemini 3 Pro</th><th>GLM-5.1</th><th>GLM-5.2</th><th>DeepSeek V4 Pro</th></tr></thead><tbody><tr><td></td><td></td><td>pass @1→3 / fast1 @1→3</td><td>pass @1→3 / fast1 @1→3</td><td>pass @1→3 / fast1 @1→3</td><td>pass @1→3 / fast1 @1→3</td><td>pass @1→3 / fast1 @1→3</td><td>pass @1→3 / fast1 @1→3</td></tr><tr><td>Collective Primitive</td><td>8</td><td>3→5 / 3→4</td><td>4→5 / 3→4</td><td>6→6 / 2→2</td><td>2→3 / 2→3</td><td>1→3 / 1→1</td><td>0→0 / 0→0</td></tr><tr><td>Tensor Parallel</td><td>17</td><td>2→2 / 1→2</td><td>1→3 / 1→3</td><td>3→3 / 1→1</td><td>1→1 / 0→0</td><td>0→1 / 0→0</td><td>0→0 / 0→0</td></tr><tr><td>Sequence Parallel</td><td>2</td><td>1→1 / 1→1</td><td>0→0 / 0→0</td><td>0→0 / 0→0</td><td>0→0 / 0→0</td><td>0→0 / 0→0</td><td>0→0 / 0→0</td></tr><tr><td>Context Parallel</td><td>12</td><td>7→8 / 5→6</td><td>7→7 / 3→4</td><td>7→9 / 5→7</td><td>2→2 / 0→0</td><td>2→2 / 0→0</td><td>2→3 / 0→1</td></tr><tr><td>Pipeline Parallel</td><td>1</td><td>0→0 / 0→0</td><td>0→0 / 0→0</td><td>0→0 / 0→0</td><td>0→0 / 0→0</td><td>0→0 / 0→0</td><td>0→0 / 0→0</td></tr><tr><td>Data Parallel</td><td>9</td><td>1→2 / 1→2</td><td>1→1 / 1→1</td><td>0→1 / 0→0</td><td>0→0 / 0→0</td><td>0→0 / 0→0</td><td>0→0 / 0→0</td></tr><tr><td>Expert Parallel</td><td>11</td><td>3→3 / 2→3</td><td>2→6 / 0→1</td><td>3→4 / 0→1</td><td>0→0 / 0→0</td><td>1→1 / 0→0</td><td>0→0 / 0→0</td></tr><tr><td>FSDP / ZeRO</td><td>9</td><td>3→4 / 3→4</td><td>3→3 / 3→3</td><td>1→1 / 0→1</td><td>1→1 / 0→0</td><td>0→0 / 0→0</td><td>0→0 / 0→0</td></tr><tr><td>Vocab Parallel</td><td>4</td><td>2→2 / 1→1</td><td>1→2 / 1→2</td><td>2→2 / 2→2</td><td>0→0 / 0→0</td><td>0→1 / 0→1</td><td>0→0 / 0→0</td></tr><tr><td>Graph Parallel</td><td>6</td><td>2→4 / 2→3</td><td>0→2 / 0→2</td><td>1→1 / 1→1</td><td>0→0 / 0→0</td><td>0→0 / 0→0</td><td>0→0 / 0→0</td></tr><tr><td>Geometric / Spatial</td><td>5</td><td>3→3 / 3→3</td><td>1→2 / 0→0</td><td>0→1 / 0→1</td><td>0→0 / 0→0</td><td>0→0 / 0→0</td><td>0→0 / 0→0</td></tr><tr><td>Other</td><td>2</td><td>1→2 / 0→1</td><td>0→0 / 0→0</td><td>1→2 / 1→2</td><td>0→0 / 0→0</td><td>0→1 / 0→0</td><td>0→0 / 0→0</td></tr><tr><td>合计</td><td>87</td><td><strong>28→36</strong> / <strong>22→27</strong></td><td>20→31 / 12→20</td><td>24→30 / 12→19</td><td>6→7 / 2→3</td><td>4→9 / 1→2</td><td>2→3 / 0→1</td></tr></tbody></table>
+<table><thead><tr><th>类别</th><th>#</th><th>GPT-5.5</th><th></th><th>Claude Opus 4.7</th><th></th><th>Gemini 3 Pro</th><th></th><th>GLM-5.1</th><th></th><th>GLM-5.2</th><th></th><th>DeepSeek V4 Pro</th><th></th></tr></thead><tbody><tr><td>类别</td><td>#</td><td>pass @1→3</td><td>fast1 @1→3</td><td>pass @1→3</td><td>fast1 @1→3</td><td>pass @1→3</td><td>fast1 @1→3</td><td>pass @1→3</td><td>fast1 @1→3</td><td>pass @1→3</td><td>fast1 @1→3</td><td>pass @1→3</td><td>fast1 @1→3</td></tr><tr><td>集合通信原语</td><td>8</td><td>3→5</td><td>3→4</td><td>4→5</td><td>3→4</td><td>6→6</td><td>2→2</td><td>2→3</td><td>2→3</td><td>1→3</td><td>1→1</td><td>0→0</td><td>0→0</td></tr><tr><td>张量并行</td><td>17</td><td>2→2</td><td>1→2</td><td>1→3</td><td>1→3</td><td>3→3</td><td>1→1</td><td>1→1</td><td>0→0</td><td>0→1</td><td>0→0</td><td>0→0</td><td>0→0</td></tr><tr><td>序列并行</td><td>2</td><td>1→1</td><td>1→1</td><td>0→0</td><td>0→0</td><td>0→0</td><td>0→0</td><td>0→0</td><td>0→0</td><td>0→0</td><td>0→0</td><td>0→0</td><td>0→0</td></tr><tr><td>上下文并行</td><td>12</td><td>7→8</td><td>5→6</td><td>7→7</td><td>3→4</td><td>7→9</td><td>5→7</td><td>2→2</td><td>0→0</td><td>2→2</td><td>0→0</td><td>2→3</td><td>0→1</td></tr><tr><td>流水线并行</td><td>1</td><td>0→0</td><td>0→0</td><td>0→0</td><td>0→0</td><td>0→0</td><td>0→0</td><td>0→0</td><td>0→0</td><td>0→0</td><td>0→0</td><td>0→0</td><td>0→0</td></tr><tr><td>数据并行</td><td>9</td><td>1→2</td><td>1→2</td><td>1→1</td><td>1→1</td><td>0→1</td><td>0→0</td><td>0→0</td><td>0→0</td><td>0→0</td><td>0→0</td><td>0→0</td><td>0→0</td></tr><tr><td>专家并行</td><td>11</td><td>3→3</td><td>2→3</td><td>2→6</td><td>0→1</td><td>3→4</td><td>0→1</td><td>0→0</td><td>0→0</td><td>1→1</td><td>0→0</td><td>0→0</td><td>0→0</td></tr><tr><td>FSDP / ZeRO</td><td>9</td><td>3→4</td><td>3→4</td><td>3→3</td><td>3→3</td><td>1→1</td><td>0→1</td><td>1→1</td><td>0→0</td><td>0→0</td><td>0→0</td><td>0→0</td><td>0→0</td></tr><tr><td>词表并行</td><td>4</td><td>2→2</td><td>1→1</td><td>1→2</td><td>1→2</td><td>2→2</td><td>2→2</td><td>0→0</td><td>0→0</td><td>0→1</td><td>0→1</td><td>0→0</td><td>0→0</td></tr><tr><td>图并行</td><td>6</td><td>2→4</td><td>2→3</td><td>0→2</td><td>0→2</td><td>1→1</td><td>1→1</td><td>0→0</td><td>0→0</td><td>0→0</td><td>0→0</td><td>0→0</td><td>0→0</td></tr><tr><td>几何／空间并行</td><td>5</td><td>3→3</td><td>3→3</td><td>1→2</td><td>0→0</td><td>0→1</td><td>0→1</td><td>0→0</td><td>0→0</td><td>0→0</td><td>0→0</td><td>0→0</td><td>0→0</td></tr><tr><td>其他</td><td>2</td><td>1→2</td><td>0→1</td><td>0→0</td><td>0→0</td><td>1→2</td><td>1→2</td><td>0→0</td><td>0→0</td><td>0→1</td><td>0→0</td><td>0→0</td><td>0→0</td></tr><tr><td>合计</td><td>87</td><td><strong>28→36</strong></td><td><strong>22→27</strong></td><td>20→31</td><td>12→20</td><td>24→30</td><td>12→19</td><td>6→7</td><td>2→3</td><td>4→9</td><td>1→2</td><td>2→3</td><td>0→1</td></tr></tbody></table>
 <p>更多模型 →</p>
 <p><strong>单次采样的 LLM 在 PKB 上挣扎。</strong> pass@k 报告 k 次尝试中最佳的正确率；fast1@k 统计既正确又击败 PyTorch + NCCL 基线的解。重复采样改善两个指标，但 fast1@3 峰值仍只有 31%（GPT-5.5），暗示超越采样噪声的根本性局限。</p>
 <p>成功集中在熟悉的模式上：集合通信原语、张量并行 GEMM、以及 Ulysses 式上下文并行——它用 all-to-all 通信沿注意力头切分序列维度。这些是多 GPU 栈中在开源代码里最可见的部分，所以模型对它们可能有更强的先验。</p>
 <p>失败则暗示比 CUDA 语法更深的问题。较弱的模型常编译失败，但较强的推理模型频繁产出能编译、却返回错误结果的 kernel。难的是对 rank 协调、数据划分和集合通信顺序的推理。</p>
 <p>生成的 kernel 使用的通信机制也非常狭窄。多数依赖 copy engine 或 SM load/store 指令，而 TMA、NVLS 等更专门的机制几乎缺席。很多情况下，模型没有选择达成峰值性能所需的机制。我们将其归因于数据稀缺与硬件复杂性的组合：TMA、NVLS 等新原语需要穿梭于复杂的硬件特定抽象（如异步拷贝描述符或新的 NVLink 拓扑），模型在这些地方缺乏强先验。这让&quot;能用&quot;的分布式 kernel 与真正优化的 kernel 之间存在大缺口（一个面向未来工作的明确目标！）</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a2a48c497aae5fab7ce8a50_fastp-distribution-dark.svg" alt="前沿模型 fastp 分数"></p>
 <p>前沿模型间的 fastp 分数分布。即便最好的模型（GPT-5.5）也随加速阈值上升迅速跌落；p = 1.0 时 fast1 止步约 31%。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a2a48db695247037904c3ae_pkb-failure-modes-dark.svg" alt="PKB 失败模式"></p>
 <p>按模型划分的 PKB 失败模式。较弱模型大多在编译期失败；较强的推理模型更常产出能编译但返回错误结果（输出不匹配）或死锁的 kernel。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a2a4903c22dfbcee95116b8_gemm-allgather-timeline-dark.svg" alt="GEMM 与 All-Gather 性能轨迹"></p>
 <p>GEMM + All-Gather 的 profiler trace：生成的 CUDA kernel（87.9 μs）通过 NVLink 让计算与通信重叠，击败 PyTorch + NCCL 参考（320.6 μs），但仍高于理论 roofline（4.99 μs）。</p>
 <p>自然的下一步是给模型一个人类 kernel 作者会用的同样反馈回路。我们把 Gemini 3 Pro 包进一个可访问仓库、终端、编译器输出、正确性测试、速度测量和既往尝试的<a href="https://github.com/SWE-agent/mini-swe-agent">agentic harness</a>。模型不再产出一个 kernel 就停，而是可以编译、跑基准、检查失败并修订。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a2a491c9e72f9e6ea7e6f6e_pkb-agent-loop-dark.svg" alt="Agent 多轮测试循环"></p>
 <p>Agentic 评估循环：模型写文件、跑正确性测试与基准，迭代直到解通过或步数预算耗尽。</p>
 <p>这有帮助，但实际收益有限。Gemini 3 Pro 从单次设置的 24 个正确解提升到 87 题中 35 个，其中 26 个 kernel 击败 PyTorch + NCCL 基线。收益来自修复语法错误、形状错误和简单运行时 bug。大约 20 轮精化后性能进入平台期。反馈帮助模型调试分布式 kernel，但剩余的失败凸显一个更大的缺口：无法对 rank 协调、通信顺序和 GPU 间传输机制的最优选择进行推理。</p>
 <h2>全新的 kernel</h2>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a2a4949201f5eb7ddbb86ad_pkb-code-patterns-dark.svg" alt="NVLink 操作示例"></p>
 <p>用直接 NVLink load/store 替换 NCCL 集合通信的例子：参考实现除了 NCCL 集合还需要额外 reshaping；生成的 kernel 把计算操作与直接的对等内存读取融合。</p>
 <p>除标准集合通信上的加速外，单次生成偶尔会浮现真正全新的高性能 kernel——针对那些没有公开优化参考的负载。这种能力预览了 AI 驱动优化的更广潜力；收益不只限于 Transformer，模型在状态空间模型、基因组学流水线、多模态 RL 循环上也能做得很好——这些领域的专精 kernel 相对主流 LLM 栈基本未被优化。</p>
-<p>下面三个例子，每一个都用融合 symmetric-memory kernel 替代 NCCL 集合、通过 NVLink 直接搬数据。每个都在 4 块 H100 GPU 上经 100 次随机运行验证了正确性；速度测量遵循 <a href="https://hazyresearch.stanford.edu/blog/2026-02-19-tk-2">ThunderKittens 2.0</a><strong>[5]</strong> 的基准方法学（逐位一致的输入、L2 感知的输入组、500 次 warmup 迭代和 100 次连续 profiling 迭代）。</p>
+<p>下面三个例子，每一个都用融合 symmetric-memory kernel 替代 NCCL 集合、通过 NVLink 直接搬数据。每个都在 4 块 H100 GPU 上经 100 次随机运行验证了正确性；速度测量遵循 <a href="https://hazyresearch.stanford.edu/blog/2026-02-19-tk-2">ThunderKittens 2.0</a><a href="https://nathanjpaek.github.io/parallel-kernel-bench/#ref-thunderkittens">参考 5</a> 的基准方法学（逐位一致的输入、L2 感知的输入组、500 次 warmup 迭代和 100 次连续 profiling 迭代）。</p>
 <h3>NeMo vocab-parallel log-prob with top-<em>k</em>/top-<em>p</em> filtering（Gemini 3 Pro）</h3>
 <p>NVIDIA NeMo-RL 的 GRPO 训练循环中的核心一步：在 top-<em>k</em>/top-<em>p</em> 过滤分布下计算按词汇切分的 log-probability。PyTorch + NCCL 基线在过滤前跨 rank 聚合整个词汇表；生成的 kernel 完全跳过那些集合通信，用 symmetric memory 就地置换分片，同时把 log-softmax、token 抽取与 target gather 融合进单次 warp-shuffle 归约。</p>
 <p><a href="https://nathanjpaek.github.io/parallel-kernel-bench/kernels/vocabplogtopk-reference.txt">Reference</a></p>
 <p><a href="https://nathanjpaek.github.io/parallel-kernel-bench/kernels/vocabplogtopk-kernel.txt">Custom kernel</a></p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a2a49604ecdc298f79c5cbe_vocabp-speedup-dark.svg" alt="NeMo 并行内核加速"></p>
 <p>跨序列长度 M ∈ {1024, 2048, 4096, 8192, 16384} 相对 PyTorch + NCCL 的加速。配置：4 个 rank，B = 1，V = 32,000（每 rank 本地词汇 8,000），top-k = 10，top-p = 0.9。</p>
 <h3>Hyena forward context parallelism（GPT-5.5）</h3>
 <p>Hyena 算子的上下文并行前向传播——其 FFT 卷积需要序列全局上下文。参考实现通过反复 <code>all_to_all</code> 调用在序列切分与通道切分布局间来回切换；生成的 kernel 把输入打包进单个 symmetric 分配，通过 NVLink 流式传输远端切片，在统一的一遍中计算门控与重索引。值得注意的是，性能在更长序列长度上会退化。</p>
 <p><a href="https://nathanjpaek.github.io/parallel-kernel-bench/kernels/hyenacp-reference.txt">Reference</a></p>
 <p><a href="https://nathanjpaek.github.io/parallel-kernel-bench/kernels/hyenacp-kernel.txt">Custom kernel</a></p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a2a49b5d875996fd1db8117_hyena-speedup-dark.svg" alt="Hyena 内核加速"></p>
 <p>4 GPU 上跨本地序列长度 l ∈ {1024, 2048, 8192, 16384} 相对 PyTorch + NCCL 的加速。正确性与速度在 100 次试验上测量。</p>
 <h3>SAM 3 all-gathered mask IoU suppression（GPT-5.5）</h3>
 <p>SAM 3 视频分割的跨 GPU 去重抑制：每帧之后，各 rank 用交并比比较预测区域，把重叠的 mask 清零。基线使用变长 <code>all_gather</code> 集合通信加密集 matmul；生成的解把它折叠为一条 symmetric-memory kernel 流水线，对 mask 做位打包，并用硬件 popcount 计算成对重叠。</p>
 <p><a href="https://nathanjpaek.github.io/parallel-kernel-bench/kernels/sam3-reference.txt">Reference</a></p>
 <p><a href="https://nathanjpaek.github.io/parallel-kernel-bench/kernels/sam3-kernel.txt">Custom kernel</a></p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a2a49de009020acd4032e33_sam3-speedup-dark.svg" alt="SAM 3 内核加速"></p>
 <p>固定 mask 分辨率 256 × 256、IoU 阈值 = 0.7 下，跨跟踪目标数 N ∈ {16, 32, 64, 128, 256, 512} 相对 PyTorch + NCCL 的加速。</p>
 <h2>后续研究</h2>
 <p>PKB 目前刻意限定在节点内 NVLink。自然的延伸是节点间组网——RoCE、InfiniBand——那里的设备侧 API 版图更年轻，以及 TPU 等其他加速器与拓扑。我们也想知道更高层抽象是帮助还是妨碍：PKB 已接受 <a href="https://triton-lang.org/main/index.html">Triton</a> 和 <a href="https://hazyresearch.stanford.edu/blog/2025-11-17-pk">ParallelKittens</a> 解，而 NCCL GIN、NVSHMEM 等新兴接口作为目标值得研究。把这些范式扩展进来，将促进 AI agent 如何在多样编程模型与硬件抽象中导航的进一步研究。</p>

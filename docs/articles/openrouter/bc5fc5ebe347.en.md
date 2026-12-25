@@ -5,15 +5,13 @@ original_title: Build a Reliable Tool-Calling Agent Loop on OpenRouter
 url: https://openrouter.ai/blog/tutorials/build-tool-calling-agent-loop
 date: 2026-09-17
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: a846e4b2d52a
+body_sha: 91e3b1894bfd
 ---
 
-# Build a Reliable Tool-Calling Agent Loop on OpenRouter
-
-OpenRouter ·9/17/2026 · Updated 9/24/2026
+![Build a Reliable Tool-Calling Agent Loop on OpenRouter](https://openrouter.ai/blog/images/build-tool-calling-agent-loop.png)
 
 A tool-calling agent loop repeatedly sends the conversation and available tools to a model, executes any tool calls the model requests, appends the results, and asks the model what to do next. The loop ends when the model returns no tool calls or when an application-defined stop condition fires.
 
@@ -32,13 +30,13 @@ This guide shows you how to build that loop with the OpenRouter TypeScript SDK. 
 
 Set up the task, tools, and message history, then repeat these steps:
 
-- Call the model with the full history and tool definitions.
-- If the response has no tool calls, return the assistant’s text and stop.
-- If this is the last permitted iteration, stop before running the tools. Their results could never reach the model.
-- Stop if a call repeats too many times.
-- Otherwise, run every tool call and append the assistant message and one result per call.
+1. Call the model with the full history and tool definitions.
+2. If the response has no tool calls, return the assistant’s text and stop.
+3. If this is the last permitted iteration, stop before running the tools. Their results could never reach the model.
+4. Stop if a call repeats too many times.
+5. Otherwise, run every tool call and append the assistant message and one result per call.
 
-The loop also needs a hard limit. A model can repeat a failed call or keep searching for a better answer. Without an iteration cap, that behavior can continue until another part of the system stops it.
+The loop also needs a hard limit. A model can [repeat a failed call](https://openrouter.ai/blog/tutorials/ai-agent-infinite-loop/) or keep searching for a better answer. Without an iteration cap, that behavior can continue until another part of the system stops it.
 
 You don’t need an AI agent framework to build or understand this control flow. A small implementation is useful even if you later move the loop into a library.
 
@@ -111,7 +109,7 @@ The tool definition tells the model when to use the function and which arguments
 
 Keep the description specific and include the details the model needs to use the tool correctly. Here, naming the two supported cities helps the model produce valid arguments.
 
-Both models in the list support tool calling. Model availability changes over time, so check the [model catalog](https://openrouter.ai/models?supported_parameters=tools) for the current list of models that support the `tools` parameter before you pick your own.
+Both models in the list [support tool calling](https://openrouter.ai/blog/tutorials/tool-calling/). Model availability changes over time, so check the [model catalog](https://openrouter.ai/models?supported_parameters=tools) for the current list of models that support the `tools` parameter before you pick your own.
 
 ## Step 2: Call the model and read the response
 
@@ -314,11 +312,11 @@ The first iteration returned two `get_weather` calls in one response, which the 
 
 Each control here handles a different failure mode. The iteration and repeat limits stop unproductive behavior inside your application. Your concurrency choice keeps parallel tools from corrupting each other. Model fallback handles an error from the selected model. Auto Exacto changes provider ordering on tool-calling requests.
 
-Start with the stops already in the loop. It returns when the model sends no tool calls, fails when the same call appears three times, and fails when the model still requests tools on iteration `maxIterations`. Keep the hard cap even if you add time, token, or tool-specific limits later.
+Start with the stops already in the loop. It returns when the model sends no tool calls, fails when the same call appears three times, and fails when the model still requests tools on iteration `maxIterations`. Keep the hard cap even if you add time, token, or tool-specific limits later. Limits set at the API key can also stop runaway spend outside the loop, as covered in our guide to [agentic AI governance](https://openrouter.ai/blog/insights/agentic-ai-governance/).
 
 Concurrency is the next choice. The example runs its tool calls with `Promise.all()` because the two lookups are independent. Run calls in order unless you’ve checked that the tools don’t share state. A write followed by a read of the same record must not run in parallel.
 
-Model fallback is the next layer. The [`models` parameter](https://openrouter.ai/docs/guides/routing/model-fallbacks) takes an ordered list. The first model is the preferred choice, and we try the next model in the list when the first returns an error, including rate limits, provider downtime, and content-moderation refusals. Your loop reads `result.model` to see which model answered.
+[Model fallback](https://openrouter.ai/blog/insights/reliability-failover/) is the next layer. The [`models` parameter](https://openrouter.ai/docs/guides/routing/model-fallbacks) takes an ordered list. The first model is the preferred choice, and we try the next model in the list when the first returns an error, including rate limits, provider downtime, and content-moderation refusals. Your loop reads `result.model` to see which model answered.
 
 [Auto Exacto](https://openrouter.ai/docs/guides/routing/auto-exacto) runs by default on every request that includes `tools`. For a model served by more than one provider, we reorder those providers using throughput, tool-calling success rate, and results from our benchmark harness instead of price. Your loop doesn’t change to get it. A model served by one provider has nothing to reorder, so check the provider list on a model’s page to see whether reordering applies to the models you pick. If your loop sends large tool definitions on every turn and prompt-cache hit rate matters more to you than provider quality, you can opt out by setting `provider.sort` to `"price"` or by using the `:floor` model variant.
 
@@ -346,13 +344,13 @@ If your tools already exist behind remote MCP servers, [`@openrouter/mcp`](https
 
 Building the loop yourself remains useful when you want direct control over messages, tool dispatch, and stop conditions. It also gives you a concrete way to understand what an agent framework manages for you.
 
-A larger orchestration system may make sense when your application needs durable workflows or persistent state outside the conversation.
+A larger orchestration system may make sense when your application needs durable workflows or [persistent state outside the conversation](https://openrouter.ai/blog/tutorials/build-always-on-ai-agent/).
 
 ## Next steps
 
-We handle the model request, ordered model fallbacks, and provider routing. Your application handles tool execution and the limits around it.
+We handle the model request, ordered model fallbacks, and [provider routing](https://openrouter.ai/blog/insights/model-routing/). Your application handles tool execution and the limits around it.
 
-For the complete request and response shapes, read the [tool-calling guide](https://openrouter.ai/docs/guides/features/tool-calling). For the SDK request fields used in this guide, see the [TypeScript SDK overview](https://openrouter.ai/docs/client-sdks/typescript/overview). To score the loop’s output with a second model, read [LLM-as-a-Judge: Score AI Agent Outputs Automatically](https://openrouter.ai/blog/tutorials/llm-as-a-judge-evaluate-ai-agents/). To check each tool call against the user’s request before your dispatcher runs it, see [Gate Agent Tool Calls with Jev](https://openrouter.ai/docs/cookbook/building-agents/gate-tool-calls-with-jev).
+For the complete request and response shapes, read the [tool-calling guide](https://openrouter.ai/docs/guides/features/tool-calling). For the SDK request fields used in this guide, see the [TypeScript SDK overview](https://openrouter.ai/docs/client-sdks/typescript/overview). To have the provider run the model’s commands in a sandbox instead of your own handler, see [server-side code execution tools for AI agents](https://openrouter.ai/blog/insights/server-side-code-execution-tools-for-ai-agents-compared/). To score the loop’s output with a second model, read [LLM-as-a-Judge: Score AI Agent Outputs Automatically](https://openrouter.ai/blog/tutorials/llm-as-a-judge-evaluate-ai-agents/). To check each tool call against the user’s request before your dispatcher runs it, see [Gate Agent Tool Calls with Jev](https://openrouter.ai/docs/cookbook/building-agents/gate-tool-calls-with-jev). To run a ready-made agent instead, see [how to use Hermes Agent with OpenRouter](https://openrouter.ai/blog/tutorials/hermes-agent/).
 
 ## FAQ
 

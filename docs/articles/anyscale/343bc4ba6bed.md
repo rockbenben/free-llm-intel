@@ -5,30 +5,20 @@ original_title: Optimizing VLA Fine-Tuning Performance with LeRobot Datasets and
 url: https://anyscale.com/blog/vision-language-action-pipelines-vla-robotics-ray-anyscale
 date: 2026-02-10
 lang: zh
-captured: 2026-10-08
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 8a8571ed711a
+body_sha: b0207fe9a572
 ---
 
 # 利用LeRobot数据集和Ray优化VLA微调性能
 
-作者
-
-Omar Shorbaji
-
-和
-
-Ian Jordan, PhD
-
-|
-
-2026 年 2 月 10 日
+作者：[Omar Shorbaji](https://www.anyscale.com/blog?author=omar-shorbaji) 和 [Ian Jordan, PhD](https://www.anyscale.com/blog?author=ian-jordan-phd) | 2026 年 2 月 10 日
 
 *VLA 微调之所以难以扩展，是因为 LeRobot 数据集格式在并行度与冗余 IO 之间存在一种内在的取舍。本篇博客描述了一种应对这一取舍、优化 VLA 微调性能的方法。*
 
-## Link**引言**
+## **引言**
 
 在这篇文章里，我们会完整走一遍用 Ray 在 LeRobot Dataset 上做分布式 VLA 微调的可工作示例。我们对 [pi0.5](https://www.physicalintelligence.company/blog/pi05) 做微调，用的是 [xvla-soft-fold](https://huggingface.co/datasets/lerobot/xvla-soft-fold) 叠布料数据集（LeRobot v3.0 格式）。
 
@@ -39,9 +29,11 @@ Ian Jordan, PhD
 
 Ray 解决了这些挑战。[Ray Data](https://docs.ray.io/en/latest/data/data.html) 把流式读取、解码和预处理跑在自动伸缩的 CPU worker 上，并通过一条带背压的管线喂给 GPU worker，不至于让 GPU 被 I/O 或图像解码卡住。[Ray Train](https://docs.ray.io/en/latest/train/train.html) 管理跨 GPU 的分布式 PyTorch，包括 DDP 搭建、checkpoint 和故障恢复。这两个阶段被串成一条管线，CPU 与 GPU 容量各自独立扩展。解码是瓶颈时就加 CPU 节点；训练是瓶颈时就加 GPU。
 
-## Link**处理管线 **
+## **处理管线 **
 
 在深入细节之前，下面是一幅表示这条管线的示意图。
+
+![一张机器学习管线示意图，展示了数据存储、读取与预处理步骤、模型训练，以及用于保存进度的 checkpoint 存储](https://images.ctfassets.net/xjan103pcp94/6DNSsmNovAkJaLtJvIE6OM/ab037f29d609fce71631863e46048a8a/image1.png)
 
 一张机器学习管线示意图，展示了数据存储、读取与预处理步骤、模型训练，以及用于保存进度的 checkpoint 存储。
 
@@ -109,7 +101,7 @@ result = trainer.fit()
 
 在接下来几节里，我们逐一讨论这条管线的各个组件
 
-## Link**第 1 部分：读取 LeRobot v3.0 数据格式 **
+## **第 1 部分：读取 LeRobot v3.0 数据格式 **
 
 [LeRobot Dataset v3.0](https://huggingface.co/lerobot) 把数据存成三个分立的部分：分块的 Parquet 文件，存放逐帧的表格数据（动作、状态、时间戳）；分块的 MP4 文件，存放相机观测（每个相机一组视频文件）；以及把前两者关联起来的 episode 元数据，它记录每个 episode 属于哪一个 parquet 分块、哪一个视频文件。
 
@@ -140,7 +132,7 @@ result = trainer.fit()
 
 在更大的数据集上，效果更为显著。例如 DROID（95K+ 个 episode）从 286K 次视频打开降到 2,124 次，**减少达 135×**。
 
-### Link**实现 file-group 分区**
+### **实现 file-group 分区**
 
 这个分区是纯粹的元数据计算。对每个 episode，用它在所有相机上的 (`video_key, chunk_index, file_index`) 指针构造一个键，然后把键相同的连续 episode 合并成按行范围划分的分区：
 
@@ -174,7 +166,7 @@ def _partition_by_file_group(episodes, video_keys):
 
 有了分区策略在手，我们就可以直接从 S3 流式读取数据集，并搭起预处理管线
 
-## Link**第 2 部分：用 Ray Data 做流式处理**
+## **第 2 部分：用 Ray Data 做流式处理**
 
 下面是流式处理的顶层代码
 
@@ -187,15 +179,15 @@ image_keys = util.renamed_image_keys(source, CAMERA_RENAME)
 
 ds = (
     ray.data
-    .read_datasource(source)                                             
-    .map(rename_columns, fn_args=(CAMERA_RENAME,))                    
-    .map_batches(transpose_images, batch_size=32, fn_args=(image_keys,)) 
+    .read_datasource(source)
+    .map(rename_columns, fn_args=(CAMERA_RENAME,))
+    .map_batches(transpose_images, batch_size=32, fn_args=(image_keys,))
 )
 ```
 
 这是一条惰性的、流式的管线。在 trainer 开始拉取之前，不会读取任何数据。一切都跑在 CPU worker 上，带有自动背压，从而在不把 GPU 卡在 I/O 或图像解码上的前提下让 GPU 一直有活干。我们逐步来看。
 
-### Link**Ray Data Datasource**
+### **Ray Data Datasource**
 
 Ray Data 提供了一个 [Datasource](https://docs.ray.io/en/latest/data/api/doc/ray.data.Datasource.html) 抽象，用于把自定义数据源接进流式执行引擎。我们用它来实现 LeRobot 的读取功能。一个 `LeRobotDatasource` 类负责元数据加载、file-group 分区，以及把 parquet 行与解码出的视频帧做流式 join，这一切都藏在 Ray Data 标准的 `read_datasource` 接口后面。
 
@@ -214,7 +206,7 @@ print(source.meta.stats)             # per-feature mean/std for normalization
 
 当调用 `read_datasource(source)` 时，它会创建 99 个 file-group 读取任务（默认的分区方式）。每个任务从 S3 流式读取，用 PyAV 解码 MP4 帧，把它们与 parquet 行 join 起来，并产出 Arrow 批次。我们稍后从 source 的元数据里取出归一化统计量，供训练循环使用。
 
-### Link**相机重命名**
+### **相机重命名**
 
 数据集的相机列名和 Pi05 期望的对不上。这个模型预训练时用的特征名是 `observation.images.base_0_rgb` 这一类，但数据集里是 `observation.images.cam_high`。一个轻量的逐行 `.map` 把它们改名：
 
@@ -230,7 +222,7 @@ def rename_columns(row: dict, rename: dict[str, str]) -> dict:
     return {rename.get(k, k): v for k, v in row.items()}
 ```
 
-### Link**图像转置**
+### **图像转置**
 
 π₀.5 和多数视觉模型一样，期望的排布是 (batch, channels, height, width)。原始数据集把图像存成 (`height, width, channels`) 的 uint8。一个批处理的 `.map_batches` 在 CPU 上做转置和类型转换：
 
@@ -245,7 +237,7 @@ def transpose_images(batch: dict, camera_keys: list[str]) -> dict:
     return result
 ```
 
-## Link**第 3 部分：用 Ray Train 做分布式训练**
+## **第 3 部分：用 Ray Train 做分布式训练**
 
 接下来我们用 DistributedDataParallel（DDP）来分布式地训练，每张 GPU 持有模型的一份完整副本，处理数据的不同分片。每次反向传播之后，DDP 在各个 worker 之间同步梯度，让每份副本都保持一致。这是最简单的分布式策略，也很契合我们的情况——π₀.5 的可训练参数（我们冻结 backbone，只训练 action 和 time projection 这两个头）能轻松放进单张 GPU 的显存。
 
@@ -347,7 +339,7 @@ def train_loop_per_worker(config: dict):
 
 要从 1 张 GPU 扩展到 N 张：改 `ScalingConfig.num_workers`。
 
-## Link**下一步**
+## **下一步**
 
 如果你想自己动手试：
 
@@ -356,7 +348,7 @@ def train_loop_per_worker(config: dict):
 - [Ray Train 文档](https://docs.ray.io/en/latest/train/train.html) 涵盖 `TorchTrainer` 的搭建、FSDP 配置以及 checkpoint 管理。
 - `xvla-soft-fold` 数据集可在 [Hugging Face](https://huggingface.co/datasets/lerobot/xvla-soft-fold) 上获取。
 
-## Link**相关资源**
+## **相关资源**
 
 - [Physical Intelligence：π₀.5——具备开放世界泛化能力的 VLA](https://www.physicalintelligence.company/blog/pi05)
 - [NVIDIA Isaac GR00T N1.5 基础模型](https://developer.nvidia.com/isaac/gr00t)

@@ -5,17 +5,13 @@ original_title: LLM API Key Leaked? What to Do Now
 url: https://openrouter.ai/blog/tutorials/llm-api-key-leaked
 date: 2026-12-08
 lang: en
-captured: 2026-12-08
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: e9ff359a2d0f
+body_sha: cfdf38b6c0d8
 ---
 
-# LLM API Key Leaked? What to Do Now
-
-OpenRouter ·12/8/2026
-
-![LLM API Key Leaked? What to Do Now](https://openrouter.ai/blog/images/llm-api-key-leaked.png)![LLM API Key Leaked? What to Do Now](https://openrouter.ai/blog/images/llm-api-key-leaked-dark.png)
+![LLM API Key Leaked? What to Do Now](https://openrouter.ai/blog/images/llm-api-key-leaked.png)
 
 If your LLM API key leaked in a public repository, a client-side bundle, or a deployment log, anyone holding that string can spend your credits until the key stops working. On OpenRouter, a key with no credit limit can spend your entire balance, including any auto top-ups.
 
@@ -25,7 +21,7 @@ The fix takes minutes. Disable the key, check what it spent, move your apps to a
 
 - Disable the exposed key first. It’s reversible and stops requests at once.
 - Filter the Activity page by API key to see what it spent, and export that before you archive the key.
-- Create a replacement key with a credit limit (limit and limit_reset) and an expiry (expires_at), and update your environment variables.
+- Create a replacement key with a credit limit (`limit` and `limit_reset`) and an expiry (`expires_at`), and update your environment variables.
 - A capped key returns HTTP 402 when its remaining limit can’t cover a request, and HTTP 403 once the limit is fully used. A disabled or deleted key returns HTTP 401.
 - Set a maximum key lifetime and a workspace budget, then audit the rest of your keys on the Security settings page.
 
@@ -74,14 +70,14 @@ With a management key, [POST /api/v1/keys](https://openrouter.ai/docs/api/api-re
 
 The plaintext key is returned only once. Store it in an environment variable or a secrets manager, never in your codebase. You can’t add an expiry to an existing key, because the update endpoint has no expires_at field, so older keys need replacing.
 
-**4. Set a spend limit and an expiry on every key**
+## 4. Set a spend limit and an expiry on every key
 
 We recommend a credit limit on every key. Combine it with an expiry and the account-level controls below.
 
 | Setting | Where to set it | What it does |
 | --- | --- | --- |
-| Credit limit with a reset | Key settings, or limit and limit_reset | Stops the key at the limit each day, week or month. Returns 402 when the remaining limit can’t cover a request, and 403 once the limit is fully used |
-| Expiry | expires_at when you create the key | The key stops working on that date |
+| Credit limit with a reset | Key settings, or `limit` and `limit_reset` | Stops the key at the limit each day, week or month. Returns 402 when the remaining limit can’t cover a request, and 403 once the limit is fully used |
+| Expiry | `expires_at` when you create the key | The key stops working on that date |
 | Maximum key lifetime | Privacy settings | Rejects requests from keys that never expire or that expire later than the maximum lifetime, including existing keys and OAuth keys |
 | Workspace budget | Workspace budgets | A daily, weekly, monthly or lifetime cap on the workspace’s total spend. Returns 403 when reached |
 | IP allowlist (Enterprise) | Security settings | Rejects inference requests from other IP addresses with a 403. Doesn’t apply to management keys |

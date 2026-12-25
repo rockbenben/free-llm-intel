@@ -5,24 +5,20 @@ original_title: Build an AI Code Reviewer with OpenRouter
 url: https://openrouter.ai/blog/tutorials/ai-code-review
 date: 2026-11-01
 lang: zh
-captured: 2026-11-01
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 99e5c7b40178
+body_sha: aa0794bf7713
 ---
 
-# 用 OpenRouter 构建 AI 代码审查器
-
-OpenRouter ·11/1/2026
-
-![用 OpenRouter 构建 AI 代码审查器](https://openrouter.ai/blog/images/ai-code-review.png)![用 OpenRouter 构建 AI 代码审查器](https://openrouter.ai/blog/images/ai-code-review-dark.png)
+![用 OpenRouter 构建 AI 代码审查器](https://openrouter.ai/blog/images/ai-code-review.png)
 
 AI 代码审查器会在你 push 或 merge 之前，检查一处 Git 改动里的 bug 和安全问题。只会读 diff 的审查器不得不去猜文件的其余部分长什么样、猜一个可疑的 bug 在运行时到底会不会失败，而它们给出的修复建议，回来的只是一段要你手动复制粘贴回去的文本。
 
-本指南里的这个审查器使用 OpenRouter 的 [Responses API](https://openrouter.ai/docs/api_reference/responses/overview)，在一个 Linux sandbox 里运行你改动过的文件，通过运行一次检查来确认每个 bug，并把修复以 patch 的形式返回，你可以用一个旗标把它们应用上。在我们测试的四个模型上，针对一处含五个 bug 的改动，一次审查要一到四分钟，费用在 $0.015 到 $0.045 之间。
+本指南里的这个审查器使用 OpenRouter 的 [Responses API](https://openrouter.ai/docs/api_reference/responses/overview)，在一个 Linux sandbox 里运行你改动过的文件，通过运行检查来验证疑似 bug，并把修复以 patch 的形式返回，你可以用一个旗标把它们应用上。在我们测试的四个模型上，针对一处含五个 bug 的改动，一次审查要一到四分钟，费用在 $0.015 到 $0.045 之间。
 
-## Tl;dr
+## 要点
 
 - 一个 233 行的 Python 脚本（`review.py`），只用标准库，可以在本地运行，也可以在 Git `pre-push` hook 里运行，或者在 GitHub Actions 里运行。
 - 把改动过的文件、测试文件和 diff 上传到一个托管的 Linux sandbox，好让模型复现 bug 并提出 V4A patch。
@@ -35,7 +31,7 @@ AI 代码审查器会在你 push 或 merge 之前，检查一处 Git 改动里�
 这个脚本在 Responses API 上组合使用了三个 OpenRouter [server tool](https://openrouter.ai/docs/guides/features/server-tools) 和一个 function tool：
 
 - [Files API](https://openrouter.ai/docs/guides/features/files-api)（beta）：上传每个改动过的文件在改动之后的完整内容、你额外传入的上下文文件（比如测试），以及 Git diff。把完整文件和 diff 一起交给模型，就不会让它去猜 diff 那些 hunk 之外的 import、辅助函数或类型。
-- [Shell server tool](https://openrouter.ai/docs/guides/features/server-tools/shell)（`openrouter:shell`，beta）：在第一条命令运行之前，把上传的文件复制进一个托管 Linux [container](https://openrouter.ai/docs/guides/features/containers) 的主目录，因此任何模型都能对着你的代码运行 Python 和 SQLite。没有 sandbox 的话，模型只能凭空推测运行时行为。Shell tool 在 Responses 和 Messages API 上都可用；Chat Completions 会返回 `400`。
+- [Shell server tool](https://openrouter.ai/docs/guides/features/server-tools/shell)（`openrouter:shell`，beta）：在第一条命令运行之前，把上传的文件复制进一个托管 Linux [container](https://openrouter.ai/docs/guides/features/containers) 的主目录，因此在支持该工具的模型和环境中，可针对代码运行 Python 和 SQLite。没有 sandbox 的话，模型只能凭空推测运行时行为。Shell tool 在 Responses 和 Messages API 上都可用；Chat Completions 会返回 `400`。
 - [Apply Patch server tool](https://openrouter.ai/docs/guides/features/server-tools/apply-patch)（`openrouter:apply_patch`，beta）：让模型以 V4A diff 的形式提出文件改动（`create_file`、`update_file`、`delete_file`）。OpenRouter 会校验 diff 语法，并把语法错误自动送回给模型，同时把真正的文件写入留给你的应用。
 - `submit_review` function tool：一个严格的 JSON schema 工具，模型在结束时会调用它。我们之所以用 function tool 来承载最终答案，是因为当请求里带着工具时，`anthropic/claude-haiku-5.5` 上的 `text.format` 配 `json_schema` 并没有被强制执行，答案会以散文、或者带多余字段的 markdown 围栏形式回来。
 
@@ -304,7 +300,7 @@ if __name__ == "__main__":
 - 工具列表用的是 `{"type": "openrouter:apply_patch"}`。在 Claude 模型上使用原生的 `{"type": "apply_patch"}` 写法，会让每个 patch 都以 `expected object, received string` 校验失败。
 - 每个 patch 都会立即应用到临时的 `work` 目录，脚本会回报 `Applied patch to ...` 或 `Patch failed: ...`。当我们只回答“saved”而不实际应用 patch 时，模型会把同一个 patch 发上两三遍。
 - API 返回的 patch 调用带着 `"type": "openrouter:apply_patch"`，但在下一轮的 `input` 里重放这个类型，一旦有两个 patch 就会报 `400`。把 patch 调用作为 `apply_patch_call` 条目发回去是可行的。
-- patch 的路径来自模型，所以 `inside()` 会解析每一个路径，并在任何写入发生之前拒绝仓库之外的路径。文件名进入 sandbox 的 setup 命令时都做过 shell 引用，所以文件名执行不了命令。即使某次审查中途失败，上传的文件和临时副本也会被清理掉。
+- patch 的路径来自模型，所以 `inside()` 会解析每一个路径，并在任何写入发生之前拒绝仓库之外的路径。文件名进入 sandbox 的 setup 命令时都做过 shell 引用，所以可减少由文件名直接注入 shell 命令的风险。脚本尝试在异常退出时清理上传文件和临时副本；强制终止、网络失败等情况仍应核对清理结果。
 - 每个 hunk 都按它的 `@@` 行来定位，按整行匹配，且绝不会落在上一个 hunk 之前，所以文件里出现两次的片段也能改在正确的位置。如果被点名的那一行不存在，patch 就会失败，模型会被要求给出修正后的 patch，同时什么都不写入。Sonnet 5.5 在每次运行里都会发送形如 `@@ -5,10 +5,13 @@` 的 unified-diff 行范围。对这类情况，只要那段文本确实在那里，旧行号就能为 hunk 定位，并计入前面那些 hunk 造成的位移。如果行号对不上，那么只有当该 hunk 的文本在文件里只出现一次时才会应用它，否则就拒绝这个 patch。
 - 报告里装着完整的模型响应，包括 shell 输出和你代码的片段，所以默认把它写在 `.git` 里面，那里不会被提交。
 - 退出码 `0` 表示没有发现达到 `--block-at`（默认 `high`）的门槛，或者根本没有要审查的东西；`1` 表示至少有一个阻断性的发现；`2` 表示审查没能在八轮之内完成，或者这次改动的文件多于 19 个。
@@ -457,7 +453,7 @@ LOW    app/orders.py:11 (unconfirmed) The diff removed `conn.close()` from get_o
 5 findings, 1 patches, $0.0210, 184s
 ```
 
-脚本以 `1` 退出，因为有三个发现是 `HIGH`。四个发现是靠运行代码 `confirmed` 的，它们的命令和输出保存在 `.git/ai-review.json` 的 `evidence` 里。被删掉的 `conn.close()` 是 `unconfirmed`，因为 CPython 会在函数返回时关闭这个局部连接。传 `--apply` 就会把打过 patch 的 `app/orders.py` 复制进你的工作树。
+脚本以 `1` 退出，因为有三个发现是 `HIGH`。四个发现是靠运行代码 `confirmed` 的，它们的命令和输出保存在 `.git/ai-review.json` 的 `evidence` 里。被删掉的 `conn.close()` 是 `unconfirmed`，因为该次测试没有观察到局部连接造成持续泄漏；不能据此保证所有 Python 实现或调用方式都会及时释放连接。传 `--apply` 就会把打过 patch 的 `app/orders.py` 复制进你的工作树。
 
 ## 第 3 步。在每次 push 之前审查
 
@@ -532,7 +528,7 @@ jobs:
 - 有一次 DeepSeek 审查把八轮全部花在重发 patch 上，却没有调用 `submit_review`，最终以 `2` 退出，花费 $0.034。
 - Haiku 的三个 patch 里有两个把 `total_revenue` 改成按下标索引元组（`order[2]`），而不是修掉 `is not`（它在指出 `get_orders` 返回元组、而 `total_revenue` 期待字典之后才这么做），这会破坏传字典进来的调用方。应用 patch 之前一定要先读一遍。
 
-想要每次审查最低的成本（$0.0153），就从 `anthropic/claude-haiku-5.5` 开始；想要更快的审查（60 s）和在每次运行里都修好全部五个 bug 的 patch（$0.0447），就用 `anthropic/claude-sonnet-5.5`（`--model anthropic/claude-sonnet-5.5`）。你可以在[模型目录](https://openrouter.ai/models)里对比更多模型，并用 [Ori Eval](https://openrouter.ai/docs/guides/ori/eval) 在你自己的仓库上测试它们。
+在这次四款模型的小样本对比中，若优先考虑最低平均成本（$0.0153），就从 `anthropic/claude-haiku-5.5` 开始；想要更快的审查（60 s）和在本次三轮测试中都修好五个预设 bug 的 patch（$0.0447），就用 `anthropic/claude-sonnet-5.5`（`--model anthropic/claude-sonnet-5.5`）。你可以在[模型目录](https://openrouter.ai/models)里对比更多模型，并在你自己的仓库上测试候选模型。
 
 ## 要花多少钱
 
@@ -540,7 +536,7 @@ jobs:
 
 sandbox 的计费从第一条 shell 命令开始，一直到响应完成为止，所以审查期间模型的思考时间也算在内。结果就是，一个更慢的模型即使 token 便宜，也要为 sandbox 付更多钱：每次 Haiku 审查里 sandbox 时长占 $0.0074 到 $0.0159，而更快的 Sonnet 运行是 $0.0047 到 $0.0068。
 
-一个只看 diff 的 Chat Completions 审查器，在 Haiku 5.5 上大约每次审查 $0.001。在 sandbox 里运行代码要贵 10 到 40 倍，而换来的是发现项带着复现证据和经过测试的 patch。
+一个只看 diff 的 Chat Completions 审查器，在 Haiku 5.5 上大约每次审查 $0.001。在 sandbox 里运行代码要贵 10 到 40 倍，代价换来的是部分发现的运行证据及可应用的候选 patch；sandbox 检查针对原始代码，修复后仍要运行本地测试。
 
 ## 限制
 
@@ -554,7 +550,7 @@ sandbox 的计费从第一条 shell 命令开始，一直到响应完成为止�
 
 ### 审查器上传的文件后来会怎么样？
 
-脚本用 Files API 把你的改动文件、你传入的任何上下文文件以及 Git diff 上传到你的 OpenRouter workspace，模型 provider 在审查期间会拿到它们的内容。上传的文件无法再被下载回来，而且只能在 OpenRouter 的 shell sandbox 内部使用。脚本在退出之前会在一个 finally 块里删除每一个上传的文件。
+脚本用 Files API 把你的改动文件、你传入的任何上下文文件以及 Git diff 上传到你的 OpenRouter workspace，模型 provider 在审查期间会拿到它们的内容。上传的文件无法再被下载回来，而且只能在 OpenRouter 的 shell sandbox 内部使用。脚本在 finally 块里尝试删除上传文件；不保证在进程被强制终止或远端删除失败时完成，也不能将删除文件等同于清除提供商留存的数据。
 
 ### 一次 AI 代码审查在 OpenRouter 上要花多少钱？
 
@@ -574,5 +570,4 @@ sandbox 的计费从第一条 shell 命令开始，一直到响应完成为止�
 - [Shell tool 指南](https://openrouter.ai/docs/guides/features/server-tools/shell)和 [Containers 指南](https://openrouter.ai/docs/guides/features/containers)
 - [Apply Patch tool 指南](https://openrouter.ai/docs/guides/features/server-tools/apply-patch)
 - [Files API 指南](https://openrouter.ai/docs/guides/features/files-api)
-- [Ori Eval 文档](https://openrouter.ai/docs/guides/ori/eval)
 - [如何在 CI 里用 LLM eval 给 pull request 设门禁](https://openrouter.ai/blog/tutorials/how-to-gate-pull-requests-on-llm-evals-in-ci/)

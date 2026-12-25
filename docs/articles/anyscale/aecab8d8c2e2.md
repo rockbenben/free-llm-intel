@@ -5,16 +5,16 @@ original_title: Announcing Native Sandboxing in Ray
 url: https://anyscale.com/blog/announcing-native-sandboxing-in-ray
 date: 2026-08-25
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 4ba2b4d6a021
+body_sha: 757a74785fa4
 ---
 
 # 宣布 Ray 原生沙箱能力
 
-作者：Philipp Moritz、Andrew Sy Kim（Google）和 Xinyu Zhang | 2026 年 8 月 25 日
+作者：[Philipp Moritz](https://www.anyscale.com/blog?author=philipp-moritz)、[Andrew Sy Kim（Google）](https://www.anyscale.com/blog?author=andrew-sy-kim-google)和 [Xinyu Zhang](https://www.anyscale.com/blog?author=xinyu-zhang) | 2026 年 8 月 25 日
 
 Agentic RL 需要同时运行大量彼此隔离、执行模型生成代码的环境。如今，用 Ray 构建这类负载的团队，要么依赖托管沙箱服务商，要么在 Ray 集群之外自行构建并运维一套独立的沙箱系统。
 
@@ -33,6 +33,8 @@ Agentic RL 需要同时运行大量彼此隔离、执行模型生成代码的环
 Ray 已成为编排后训练（post-training）负载的通用运行时。veRL、NeMo-RL、SLIME、MILES、SkyRL 等框架已在使用 Ray 协调分布式 trainer、推理引擎、rollout worker 及其他组件。
 
 设计 Ray Sandboxing 时，一个重要目标是让它自然融入现有 Ray 编程模型，而不是为隔离执行引入一套独立抽象。沙箱与 Ray 管理的其他资源有许多相同属性：需要被放置到某台机器、分配资源、创建与销毁、从故障中恢复、并随周边负载一起扩缩。这促使我们用 Ray Actor 来表示每个高层沙箱：
+
+![Ray 集群中的沙箱架构](https://images.ctfassets.net/xjan103pcp94/1V93sS4PlzGnT8MBYIIUn1/097504842e56194486f990e93f403c28/Ray_Cluster.png)
 
 Ray 调度器决定哪台节点运行某个沙箱，并预留相应的 CPU 与内存资源。沙箱 Actor 管理其生命周期，gVisor 在该节点上提供隔离执行环境。
 
@@ -104,6 +106,8 @@ ray.get(pool.close.remote())
 有了 Ray Sandboxes，环境放置对 Ray 来说不过是又一个调度问题。
 
 在 Google Kubernetes Engine 上运行 Ray 时，我们已将系统扩展到 20 秒内在数千个节点上创建 10 万个 gVisor 沙箱。
+
+![沙箱创建时间与规模对比](https://images.ctfassets.net/xjan103pcp94/3KVZdYpRqXwDDouc3Wl9dm/3086260d0c28472e36eae1c61f4a739e/Sandbox_Creation_Time_vs._Scale.png)
 
 沙箱创建时间与规模的对比
 

@@ -5,29 +5,19 @@ original_title: Confidence-Building Measures for Artificial Intelligence: Worksh
 url: https://openai.com/index/confidence-building-measures-for-artificial-intelligence
 date: 2023-08-01
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: b98edd3b919d
+body_sha: 43d14bfb7f72
 ---
 
+[Read paper](https://arxiv.org/abs/2308.00862)
 
-August 1, 2023
-
-Conclusion
-
-Safety
-
-# Confidence-Building Measures for Artificial Intelligence: Workshop proceedings
-
-
-
-
+![A pastel digital landscape painting featuring rolling green hills beneath a pink and blue sky, with fields in the foreground blending soft tones of yellow, lavender, and coral.](https://images.ctfassets.net/kftzwdyauwt9/Z9HqTzpgkOEFSdz1i0Mkl/4a794853a9d3412851d52a0e18d407f3/Confidence-Building_Measures_for_Artificial_Intelligence__Workshop_proceedings.png?w=3840&q=90&fm=webp)
 
 ## Abstract
 
 Foundation models could eventually introduce several pathways for undermining state security: accidents, inadvertent escalation, unintentional conflict, the proliferation of weapons, and the interference with human diplomacy are just a few on a long list. The Confidence-Building Measures for Artificial Intelligence workshop hosted by the Geopolitics Team at OpenAI and the Berkeley Risk and Security Lab at the University of California brought together a multistakeholder group to think through the tools and strategies to mitigate the potential risks introduced by foundation models to international security. Originating in the Cold War, confidence-building measures (CBMs) are actions that reduce hostility, prevent conflict escalation, and improve trust between parties. The flexibility of CBMs make them a key instrument for navigating the rapid changes in the foundation model landscape. Participants identified the following CBMs that directly apply to foundation models and which are further explained in this conference proceedings: 1. crisis hotlines 2. incident sharing 3. model, transparency, and system cards 4. content provenance and watermarks 5. collaborative red teaming and table-top exercises and 6. dataset and evaluation sharing. Because most foundation model developers are non-government entities, many CBMs will need to involve a wider stakeholder community. These measures can be implemented either by AI labs or by relevant government actors.
-
 
 ## Report authors, in order of contribution
 
@@ -77,8 +67,8 @@ Alexa Wehsener (Institute for Security and Technology)
 
 Jessica Young (Microsoft)
 
-All authors provided substantive contributions to the paper through sharing their ideas as participants in the workshop, writing the paper, and/or editorial feedback and direction. The first two authors are listed in order of contribution, and the remaining authors are listed alphabetically. Some workshop participants have chosen to remain anonymous. The claims in this paper do not represent the views of any author’s organization. For questions about this paper, contact Sarah Shoker at [sshoker@openai.com⁠](mailto:sshoker@openai.com) and Andrew Reddie at [areddie@berkeley.edu⁠](mailto:areddie@berkeley.edu).
+All authors provided substantive contributions to the paper through sharing their ideas as participants in the workshop, writing the paper, and/or editorial feedback and direction. The first two authors are listed in order of contribution, and the remaining authors are listed alphabetically. Some workshop participants have chosen to remain anonymous. The claims in this paper do not represent the views of any author’s organization. For questions about this paper, contact Sarah Shoker at [sshoker@openai.com](mailto:sshoker@openai.com) and Andrew Reddie at [areddie@berkeley.edu](mailto:areddie@berkeley.edu).
 
-*Significant contribution, including writing, providing detailed input for the paper, research, workshop organization, and setting the direction of the paper.
+\*Significant contribution, including writing, providing detailed input for the paper, research, workshop organization, and setting the direction of the paper.
 
-**Significant contribution, including providing detailed input for the paper, research, workshop organization, and setting the direction of the paper.
+\*\*Significant contribution, including providing detailed input for the paper, research, workshop organization, and setting the direction of the paper.

@@ -5,19 +5,15 @@ original_title: How to Build Your Own Always-On AI Agent
 url: https://openrouter.ai/blog/tutorials/build-always-on-ai-agent
 date: 2026-10-31
 lang: en
-captured: 2026-10-31
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 339378112a78
+body_sha: a8ff76a65e94
 ---
 
-# How to Build Your Own Always-On AI Agent
+![How to Build Your Own Always-On AI Agent](https://openrouter.ai/blog/images/build-always-on-ai-agent.png)
 
-OpenRouter ·10/31/2026
-
-![How to Build Your Own Always-On AI Agent](https://openrouter.ai/blog/images/build-always-on-ai-agent.png)![How to Build Your Own Always-On AI Agent](https://openrouter.ai/blog/images/build-always-on-ai-agent-dark.png)
-
-An always-on AI agent is a program that wakes up on a schedule, uses tools to check on something, decides what matters, and acts or reports without you asking each time. At DevDay 2026, OpenAI [announced Dots](https://thenewstack.io/openai-dots-gpt6-agents/), its version of always-on agents. You can also build your own, choosing the model, tools, and how much each run can spend.
+An always-on AI agent is a program that wakes up on a schedule, uses tools to check on something, decides what matters, and acts or reports without you asking each time. At DevDay 2026, OpenAI [announced Dots](https://thenewstack.io/openai-dots-gpt6-agents/), its version of always-on agents. You can also build your own, choosing the model, tools, and how much each run can spend. If you’d rather start from an existing agent, our guide to [using Hermes Agent with OpenRouter](https://openrouter.ai/blog/tutorials/hermes-agent/) covers setup, model choice, and routing.
 
 In this tutorial, we build one in TypeScript with the OpenRouter Agent SDK that watches Hacker News for topics you choose, writes a digest of what’s worth reading, remembers what it has already seen across restarts, and stops any run that reaches five cents. Each check costs us between $0.0003 and $0.0012. This same structure works for any agent that should keep running, such as one that watches a repository or a status page, and then takes an action.
 
@@ -33,10 +29,10 @@ In this tutorial, we build one in TypeScript with the OpenRouter Agent SDK that 
 
 An always-on agent needs four things, and each one takes a few lines of code:
 
-- A loop that runs the agent on a schedule.
-- Tools the agent uses to look at the world and act on it.
-- Memory that survives a crash or restart.
-- Limits: a cap on steps and cost for each run, plus human approval for anything with consequences.
+1. A loop that runs the agent on a schedule.
+2. Tools the agent uses to look at the world and act on it.
+3. Memory that survives a crash or restart.
+4. Limits: a cap on steps and cost for each run, plus human approval for anything with consequences.
 
 ![Flow of one scheduled agent check: a timer starts the run, it is skipped while an approval is pending, otherwise callModel runs with tools and limits, writes the digest, and updates the memory files.](https://openrouter.ai/blog/images/build-always-on-ai-agent-flow.png)
 

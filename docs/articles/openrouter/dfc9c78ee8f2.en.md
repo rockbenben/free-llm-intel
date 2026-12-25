@@ -5,15 +5,13 @@ original_title: Nano Banana API: Edit Images with Gemini in Code
 url: https://openrouter.ai/blog/tutorials/nano-banana
 date: 2026-09-09
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 5a14fe6952bb
+body_sha: 810244eed1e3
 ---
 
-# Nano Banana API: Edit Images with Gemini in Code
-
-OpenRouter ·9/9/2026 · Updated 9/24/2026
+![Nano Banana API: Edit Images with Gemini in Code](https://openrouter.ai/blog/images/nano-banana.png)
 
 This guide shows how to edit an image with a text prompt in code. You send the source image and an edit prompt to `google/gemini-3.1-flash-image` through the OpenRouter API, and the edited image comes back in the response. “Nano Banana” is the nickname for Google’s Gemini image models. This slug is Nano Banana 2, the default fast model in that family. Because you reach it through [one API](https://openrouter.ai/blog/announcements/image-api/), you can use a different editing model later by changing one field.
 
@@ -33,9 +31,9 @@ Image editing changes an existing image. Image generation creates a new image fr
 
 You need three things:
 
-- An OpenRouter API key from the [keys page](https://openrouter.ai/keys) and the base URL `https://openrouter.ai/api/v1`.
-- An HTTP client. The samples use Python `requests` and TypeScript `fetch`. You can also use curl or the OpenRouter SDK. Any client that sends a JSON POST with an Authorization header works.
-- A source image, either a local file or a public URL.
+1. An OpenRouter API key from the [keys page](https://openrouter.ai/keys) and the base URL `https://openrouter.ai/api/v1`.
+2. An HTTP client. The samples use Python `requests` and TypeScript `fetch`. You can also use curl or the OpenRouter SDK. Any client that sends a JSON POST with an Authorization header works.
+3. A source image, either a local file or a public URL.
 
 ### Which model to use
 

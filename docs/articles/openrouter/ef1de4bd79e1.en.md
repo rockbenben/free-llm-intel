@@ -5,17 +5,13 @@ original_title: What Is an Agent Harness? How It Works, Explained
 url: https://openrouter.ai/blog/insights/what-is-an-agent-harness
 date: 2026-12-01
 lang: en
-captured: 2026-12-03
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 48b3fb95845a
+body_sha: 1c704b370a9e
 ---
 
-# What Is an Agent Harness? How It Works, Explained
-
-OpenRouter ·12/1/2026
-
-![What Is an Agent Harness? How It Works, Explained](https://openrouter.ai/blog/images/what-is-an-agent-harness.png)![What Is an Agent Harness? How It Works, Explained](https://openrouter.ai/blog/images/what-is-an-agent-harness-dark.png)
+![What Is an Agent Harness? How It Works, Explained](https://openrouter.ai/blog/images/what-is-an-agent-harness.png)
 
 An agent harness is the software around an AI model that runs the conversation loop, executes tools, manages context, and enforces permissions and limits. When you ask a coding agent to fix a bug, the harness supplies the files and test results the model needs, then executes the actions it requests.
 
@@ -95,11 +91,11 @@ When the model requests a file edit, the harness checks the request against its 
 
 ![Example agent loop from request construction through permission checks, tool execution, results, and stopping.](https://openrouter.ai/blog/images/what-is-an-agent-harness-loop.png)
 
-- **Build the request.** Assemble instructions, available tools, and retained conversation history.
-- **Call the model.** Inspect its response and completion status. A normal answer can finish the task; an error or truncated response needs separate handling.
-- **Validate and authorize tool calls.** Check the tool name, arguments, and permissions. A denied call does not run.
-- **Execute permitted actions.** Return results or actionable errors to the conversation. Run dependent actions in order; parallel execution suits independent calls.
-- **Check progress and limits.** Stop when required, or prepare the next request with the updated context.
+1. **Build the request.** Assemble instructions, available tools, and retained conversation history.
+2. **Call the model.** Inspect its response and completion status. A normal answer can finish the task; an error or truncated response needs separate handling.
+3. **Validate and authorize tool calls.** Check the tool name, arguments, and permissions. A denied call does not run.
+4. **Execute permitted actions.** Return results or actionable errors to the conversation. Run dependent actions in order; parallel execution suits independent calls.
+5. **Check progress and limits.** Stop when required, or prepare the next request with the updated context.
 
 As the loop continues, each tool result adds information for the model to consider. To keep later requests within the model’s context limit, the harness may shorten long outputs or summarize older messages, trying to retain the details needed for the unfinished task.
 

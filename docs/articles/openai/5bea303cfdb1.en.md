@@ -5,36 +5,30 @@ original_title: GPT-5.1: A smarter, more conversational ChatGPT
 url: https://openai.com/index/gpt-5-1
 date: 2025-11-12
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 2e7d771f7461
+body_sha: 448b379b4823
 ---
 
-2025年11月12日
+# GPT‑5.1: A smarter, more conversational ChatGPT
 
+We’re upgrading GPT‑5 while making it easier to customize ChatGPT. Starting to roll out today to everyone, beginning with paid users.
 
+[Try in ChatGPT](https://chatgpt.com/)
 
-# GPT‑5.1 全新上线：更智能、更具对话感的 ChatGPT
+Today we’re upgrading the GPT‑5 series with the release of:
 
-我们正在升级 GPT‑5，同时让 ChatGPT 的自定义功能更易使用。从今天起开始陆续推出，首先面向付费用户开放。
+- **GPT‑5.1 Instant**: our most-used model, now warmer, more intelligent, and better at following your instructions.
+- **GPT‑5.1 Thinking**: our advanced reasoning model, now easier to understand and faster on simple tasks, more persistent on complex ones.
 
+We heard clearly from users that great AI should not only be smart, but also enjoyable to talk to. GPT‑5.1 improves meaningfully on both intelligence and communication style.
 
-
-
-
-今天，我们正式升级 GPT‑5 系列，推出以下版本：
-
-- **GPT‑5.1 Instant**：我们使用最广泛的模型，现在更加温暖、智能，并且更擅长理解和执行你的指令。
-- **GPT‑5.1 Thinking**：我们的高级推理模型，如今在简单任务上响应更快、表达更清晰，在复杂任务中则更加坚持不懈。
-
-我们清楚地听到用户的心声：出色的 AI 不仅要聪明，更要好聊。GPT‑5.1 在智能和沟通风格方面都实现了实质性的提升。
-
-此外，我们让用户更容易调整 ChatGPT 的语气。每个人对聊天风格的偏好都不同，甚至在不同对话中也会有所变化，因此我们正在推出更直观、更高效的控制方式，让 ChatGPT 的回复语气更贴合你的需求。
+We’re also making it easier for you to shape ChatGPT’s tone. Preferences on chat style vary—from person to person and even from conversation to conversation—so we’re introducing more intuitive and effective controls so ChatGPT can better match the tone you want in responses.
 
 ## GPT‑5.1 Instant
 
-GPT‑5.1 Instant 是 ChatGPT 使用最广泛的模型，现在**默认更温暖**、**更具对话感**。根据早期测试，它常常以轻松有趣的表现让人惊喜，同时依然兼顾清晰度和实用性。
+GPT‑5.1 Instant, ChatGPT’s most used model, is now **warmer by default** **and more conversational**. Based on early testing, it often surprises people with its playfulness while remaining clear and useful.
 
 I’m feeling stressed and could use some relaxation tips
 
@@ -89,9 +83,8 @@ I’ve got you, Ron — that’s totally normal, especially with everything you�
 
 Would you like me to tailor a short **5-minute routine** you can do right now (either physical, mental, or creative — your choice)?
 
-.
 
-我们也改进了**指令遵循能力**，让模型能更可靠地回答你真正提出的问题。
+We’ve also improved **instruction following**, so the model more reliably answers the question you actually asked.
 
 Always respond with six words
 
@@ -123,17 +116,30 @@ why there?
 
 Scenery culture cuisine climate friendly locals.
 
-.
 
-GPT‑5.1 Instant 首次能够运用自适应推理，在面对更具挑战性的问题时决定是否**“先思考再回答”**。这样不仅能带来更全面、更准确的答案，还能保持快速响应。这体现在数学和编程评测（如 AIME 2025 和 Codeforces）上的显著提升。
+For the first time, GPT‑5.1 Instant can use adaptive reasoning to decide when to **think before responding** to more challenging questions, resulting in more thorough and accurate answers, while still responding quickly. This is reflected in significant improvements on math and coding evaluations like AIME 2025 and Codeforces.
 
 ## GPT‑5.1 Thinking
 
-我们也在升级 GPT‑5 Thinking，让其在日常使用中更高效、更易理解。它现在能更精准地根据问题调整思考时间 — 在复杂问题上花更多时间，而在简单问题上则做出更快回应。实际效果就是：棘手的请求可得到更全面的答案，简单请求的等待时间会更短。
+We’re also upgrading GPT‑5 Thinking to make it more efficient and easier to understand in everyday use. It now adapts its thinking time more precisely to the question—spending more time on complex problems while responding more quickly to simpler ones. In practice, that means more thorough answers for difficult requests and less waiting for simpler ones.
 
-*GPT‑5.1 Thinking 在思考时间上的动态调整比 GPT‑5 Thinking 更灵活。在一组具有代表性的 ChatGPT 任务中，GPT‑5.1 Thinking 在最快的任务上速度约为 GPT‑5 Thinking 的两倍，而在最慢的任务上则约慢一倍。两款模型的思考时间均设为标准模式。*
+#### GPT-5.1 spends less time on easy tasks, and more time on hard tasks
 
-GPT‑5.1 Thinking 的回复也更加清晰，减少了术语和不明确的表达。这让我们最强大的模型更易于理解和使用，尤其在处理工作中的复杂任务或解释技术概念时。
+[View original interactive chart](https://openai.com/index/gpt-5-1/#chart-rKjrZ1khHF26qYrjK70ZV)
+
+Original chart: number of model-generated tokens per response.
+
+| Percentile | GPT-5 (Standard) | GPT-5.1 (Standard) |
+| --- | --- | --- |
+| 10th percentile | 173 | 74.9 |
+| 30th percentile | 356.7 | 244.7 |
+| 50th percentile | 519 | 516.5 |
+| 70th percentile | 745.3 | 898.3 |
+| 90th percentile | 1174.4 | 2005.9 |
+
+*GPT‑5.1 Thinking varies its thinking time more dynamically than GPT‑5 Thinking. On a representative distribution of ChatGPT tasks, GPT‑5.1 Thinking is roughly twice as fast on the fastest tasks and twice as slow on the slowest tasks. Thinking time was set to Standard for both models.*
+
+GPT‑5.1 Thinking’s responses are also clearer, with less jargon and fewer undefined terms. This makes our most capable model more approachable and easily understandable, especially for complex tasks at work and explaining technical concepts.
 
 explain BABIP and wRC+
 
@@ -147,7 +153,7 @@ Here’s the clean, no-nonsense explainer you want.
 
 **Formula (hitters or pitchers):**
 
-BABIP=H−HRAB−K−HR+SF \text{BABIP} = \frac{H - HR}{AB - K - HR + SF} BABIP=AB−K−HR+SFH−HR​
+$\text{BABIP} = \frac{H - HR}{AB - K - HR + SF}$
 
 - H = hits, HR = home runs, AB = at-bats, K = strikeouts, SF = sac flies.
 
@@ -177,10 +183,10 @@ BABIP=H−HRAB−K−HR+SF \text{BABIP} = \frac{H - HR}{AB - K - HR + SF} BABIP=
 
 **How it’s built (conceptually):**
 
-- Start with **wOBA** (weights single/double/triple/HR/BB by their actual run value).
-- Convert to **wRAA** (runs above average).
-- Adjust for **park** and **league/season** effects.
-- Normalize so **100 = average** → that’s **wRC+**.
+1. Start with **wOBA** (weights single/double/triple/HR/BB by their actual run value).
+2. Convert to **wRAA** (runs above average).
+3. Adjust for **park** and **league/season** effects.
+4. Normalize so **100 = average** → that’s **wRC+**.
 
 **Why it’s great:** It compares hitters fairly across parks (Coors vs. Safeco) and seasons (offense-heavy vs dead-ball-ish years). It also captures more than batting average—walks and extra-base hits count properly.
 
@@ -199,8 +205,8 @@ I’ll do each one in plain English, then add a bit of context.
 
 ##### **1. BABIP – Batting Average on Balls In Play**
 
-**What it is:
-** BABIP measures **how often a ball put into the field of play falls in for a hit**, *excluding* home runs and strikeouts.
+**What it is:**
+ BABIP measures **how often a ball put into the field of play falls in for a hit**, *excluding* home runs and strikeouts.
 
 **Formula (conceptually):**
 
@@ -209,22 +215,36 @@ BABIP = (Hits − Home Runs) ÷ (At-Bats − Strikeouts − Home Runs + Sacrific
 So:
 
 - It only cares about **balls that fielders can make a play on**.
-- It ignores:Strikeouts (no ball in play)Home runs (no fielder involved)Walks/HBP (not at-bats)
+- It ignores:
+    - Strikeouts (no ball in play)
+    - Home runs (no fielder involved)
+    - Walks/HBP (not at-bats)
 
 **Why it matters:**
 
 - BABIP is often used as a **luck / variance indicator** for both hitters and pitchers.
-- League-average BABIP is usually around **.295–.300**.**Much higher than .300?** Might mean:Hitting the ball hardFast, beats out infield hits*or* just getting lucky bloops**Much lower than .300?** Might mean:Lots of weak contactShift / positioning hurting you*or* bad luck, everything hit “right at” someone
+- League-average BABIP is usually around **.295–.300**.
+    - **Much higher than .300?** Might mean:
+        - Hitting the ball hard
+        - Fast, beats out infield hits
+        - *or* just getting lucky bloops
+    - **Much lower than .300?** Might mean:
+        - Lots of weak contact
+        - Shift / positioning hurting you
+        - *or* bad luck, everything hit “right at” someone
 
 **How people actually use it:**
 
-- For hitters:Very high BABIP + no history of high BABIP → “He’s probably going to cool off.”Very low BABIP + solid skills → “He might bounce back.”
-- For pitchers:Weirdly high BABIP against them → “Probably some bad luck / bad defense behind him.”
+- For hitters:
+    - Very high BABIP + no history of high BABIP → “He’s probably going to cool off.”
+    - Very low BABIP + solid skills → “He might bounce back.”
+- For pitchers:
+    - Weirdly high BABIP against them → “Probably some bad luck / bad defense behind him.”
 
 ##### **2. wRC+ – Weighted Runs Created Plus**
 
-**What it is:
-** wRC+ is a **catch-all hitting stat** that tells you *how good a hitter is at creating runs compared to league average*, adjusted for ballpark and era.
+**What it is:**
+ wRC+ is a **catch-all hitting stat** that tells you *how good a hitter is at creating runs compared to league average*, adjusted for ballpark and era.
 
 - **100 = league average**
 - **120 = 20% better than league average**
@@ -236,12 +256,21 @@ So if a player has a **wRC+ of 135**, that means:
 
 **What goes into it (conceptually):**
 
-- It starts from **wRC (Weighted Runs Created)**, which:Uses **wOBA** (weighted on-base average)Assigns proper value to singles, doubles, HR, walks, etc.Then translates that to “runs created”
-- Then wRC+:Adjusts for **park factors** (Coors vs pitcher parks, etc.)Adjusts for **run environment / era**Normalizes everything so **100 is always league average**
+- It starts from **wRC (Weighted Runs Created)**, which:
+    - Uses **wOBA** (weighted on-base average)
+    - Assigns proper value to singles, doubles, HR, walks, etc.
+    - Then translates that to “runs created”
+- Then wRC+:
+    - Adjusts for **park factors** (Coors vs pitcher parks, etc.)
+    - Adjusts for **run environment / era**
+    - Normalizes everything so **100 is always league average**
 
 **Why it matters:**
 
-- wRC+ is one of the **best single-number hitting stats** because it:Accounts for **how valuable each event is** (HR > single)Adjusts for **ballpark** and **season context**Puts everyone on the same scale
+- wRC+ is one of the **best single-number hitting stats** because it:
+    - Accounts for **how valuable each event is** (HR > single)
+    - Adjusts for **ballpark** and **season context**
+    - Puts everyone on the same scale
 
 **Rough ranges:**
 
@@ -261,9 +290,8 @@ So if a player has a **wRC+ of 135**, that means:
 
 If you want, we can grab a Blue Jay and walk through their BABIP and wRC+ to see what it says about their season.
 
-.
 
-GPT‑5.1 Thinking 的默认语气也更温暖、更具同理心。
+GPT‑5.1 Thinking’s default tone is also warmer and more empathetic.
 
 Ugh I spilled coffee all over myself before my meeting do you think everyone thought I was an idiot :(
 
@@ -313,34 +341,37 @@ You’re not an idiot. You’re a person who had a chaotic moment, wiped it up, 
 
 Take a breath. You’re good.
 
-.
 
-此次更新在模型的能力和易用性上都迈出了重要一步。**GPT‑5.1 Auto **将继续自动为每个问题匹配最合适的模型，因此在大多数情况下，你无需自己选择。你会注意到，**GPT‑5.1 的回答整体上更聪明，语气也更自然。**
+This release is a step forward in both capability and usability across the models. **GPT‑5.1 Auto** will continue to route each query to the model best suited for it, so in most cases, you won’t need to choose a model at all. What you will notice is that **answers across GPT‑5.1 feel both smarter and more natural in tone.**
 
-**GPT‑5.1 Instant 和 Thinking 从今天开始陆续推出，**首先面向付费用户（Pro、Plus、Go、Business），随后扩展到免费版用户和未登录用户。从周四开始，Enterprise 和 Edu 套餐将看到一个为期七天的提前体验开关（默认关闭）。在此窗口期结束后，GPT‑5.1 将成为唯一的默认模型。如果你今天查看 ChatGPT，可能暂时还看不到 GPT‑5.1。我们计划在接下来的几天内逐步推出，以确保整体性能稳定。同时，我们也会很快将 GPT‑5 Pro 升级为 GPT‑5.1 Pro。
+**GPT‑5.1 Instant and Thinking begin rolling out today,** starting with paid (Pro, Plus, Go, Business) users and then to free and logged-out users. Enterprise and Edu plans get a seven-day early-access toggle (off by default). After that window, GPT‑5.1 will become the sole default model.
 
-本周晚些时候，我们会将 GPT‑5.1 Instant 和 GPT‑5.1 Thinking 引入 API。GPT‑5.1 Instant 将以 gpt-5.1-chat-latest 的名称加入，GPT‑5.1 Thinking 则会以 GPT‑5.1 的名称在 API 中发布。
+If you check ChatGPT today, you may not see GPT‑5.1 available immediately. We plan to roll it out gradually over the next few days to help keep performance stable for everyone. We will also update GPT‑5 Pro to GPT‑5.1 Pro soon.
 
-GPT‑5（包括 Instant、Thinking 和 Pro）将在接下来的三个月内，继续通过**“传统模型”下拉菜单**向付费订阅者提供服务，以便大家有充足时间进行比较和逐步适应。GPT‑5 的下线过渡期不会影响其他传统模型的可用性。未来，当我们推出新的 ChatGPT 模型时，我们将继续秉持这样的方式：为用户留出充足空间来了解变化、提供反馈，从而在持续推动前沿模型创新的同时，实现平稳过渡。我们会提前充分通知，并清楚说明各模型的下线过渡期。
+We’re bringing both GPT‑5.1 Instant and GPT‑5.1 Thinking to the API later this week. GPT‑5.1 Instant will be added as gpt-5.1-chat-latest, and GPT‑5.1 Thinking will be released as GPT‑5.1 in the API, both with adaptive reasoning.
 
-GPT‑5.1 更强大，也更实用，我们鼓励你亲自体验，感受不同之处。
+GPT‑5 (Instant and Thinking) will remain available in ChatGPT under the **legacy models dropdown** for paid subscribers for three months, so people have time to compare and adapt at their own pace. The GPT‑5 sunset period does not affect the availability of other legacy models. Going forward, when we introduce new ChatGPT models, our approach is to give people ample space to evaluate what’s changed and share feedback, allowing us to continue innovating our frontier models while transitioning smoothly. Sunset periods will be communicated clearly and with plenty of advance notice.
 
-关于命名说明：这次更新称为 GPT‑5.1，是为了体现其显著的改进，同时仍属于 GPT‑5 系列。未来 GPT‑5 的迭代升级也将沿用这一命名方式。
+GPT‑5.1 is more capable and useful, and we encourage you to try it and see the difference. Our [system card addendum](https://openai.com/index/gpt-5-system-card-addendum-gpt-5-1/) includes more information on our safety approach for GPT‑5.1.
 
-## 打造专属于你的 ChatGPT
+And a note on naming: this update is called GPT‑5.1 to reflect meaningful improvements, while remaining within the GPT‑5 generation. Future iterative upgrades to GPT‑5 will follow the same pattern.
 
-**除了模型升级，我们也致力于让 ChatGPT 的语气和风格更易于自定义。**每个人对 ChatGPT 的回复方式都有不同的偏好，而调整语气以符合你的习惯，应该是一件轻松自然的事。
+## Making ChatGPT uniquely yours
 
-今年早些时候，我们推出了语气预设选项，让用户可以自定义 ChatGPT 的回复风格。今天，我们对这些选项进行了优化，更贴近人们常见的使用方式。**默认、“亲和友善”**（原“倾听者”）和**“高效务实”**（原“机械”）仍然保留，并进行了更新，同时新增了**“专业可靠”、“直言不讳”和“天马行空”**。这些选项的设计基于我们对用户使用习惯的理解，让你可以快速、直观地选择最适合自己的 ChatGPT 个性。
+**Alongside these model improvements, we’re making it easier to customize ChatGPT’s tone and style.** People have strong and varied preferences in how ChatGPT should respond, and tailoring its tone to what sounds right for you should feel effortless.
 
-这些“个性”设置**适用于所有模型**。我们在今年早些时候推出的原始选项**“理性犀利”**（原“吐槽达人”）和**“书卷极客”**（原“技术宅”）将继续保留，未作更改，仍可在个性化设置的下拉菜单中找到。
+Earlier this year, we added preset options to tailor the tone of how ChatGPT responds. Today, we’re refining those options to better reflect the most common ways people use ChatGPT. **Default, Friendly** (formerly Listener)**, and Efficient** (formerly Robot) remain (with updates), and we’re adding **Professional, Candid, and Quirky**. These options are designed to align with what we’ve learned about how people naturally steer the model, making it quick and intuitive to choose a personality that feels uniquely right.
 
-除了这些预设选项之外，对于希望更细致控制 ChatGPT 回复方式的用户，我们也在尝试加入直接**在个性化设置中调整 ChatGPT 性格**的功能，包括回应的简洁程度、温暖感、易读性，以及使用表情符号的频率。当 ChatGPT 察觉你在寻求特定语气或风格时，还会在对话过程中**主动提出更新这些偏好设置**，无需你手动进入设置界面。你可以随时调整或移除这些偏好设置。
+![Mobile interface showing a ‘Personalization’ settings screen. The user is selecting a base style for ChatGPT’s tone and voice from a dropdown menu. Options listed include: Default (balanced style and tone), Professional (polished and precise), Friendly (warm and chatty), Candid (direct and encouraging), Quirky (playful and imaginative, currently selected), Efficient (concise and plain), Nerdy (exploratory and enthusiastic), and Cynical.](https://images.ctfassets.net/kftzwdyauwt9/7nERjC8cxT95TuGGENS2z4/27b224ed330c73db2bc14dd1b64688ae/5-1_X_Thread_Card_05_V2.png?w=3840&q=90&fm=webp)
 
-更新后的语气和风格选项从今天开始陆续推出，而针对具体性格的微调功能将作为实验性功能，从本周晚些时候开始逐步开放，初期仅限部分用户使用。这两项功能都会持续优化。此外，更新后的 GPT‑5.1 模型在执行**自定义指令**方面也更加精准，让你对语气和行为拥有更细致的掌控。
+These personality settings **apply across all models**. The original **Cynical** (formerly Cynic) and **Nerdy** (formerly Nerd) options we introduced earlier this year will remain available unchanged under the same dropdown in personalization settings.
 
-现在，你在个性化设置中所做的更改会立即在所有对话中生效，包括正在进行的对话，从而确保体验的一致性。此前，对基础语气风格或自定义指令的更改仅适用于之后新开启的对话。
+Beyond these presets, for users who want more granular control over how ChatGPT responds, we’re also experimenting with the ability to **tune ChatGPT’s characteristics directly from personalization settings**—including how concise, warm, or scannable its responses are, and how frequently it uses emojis. ChatGPT can also **proactively offer to update these preferences** during conversations when it notices you asking for a certain tone or style, without requiring you to navigate into settings. You can adjust or remove any of these preferences at any time.
 
-**
+The updated styles and tone options are rolling out today, and the ability to finetune specific characteristics is starting to roll out gradually later this week as an experiment, starting with a limited number of users. Both will continue to improve over time. Additionally, the updated GPT‑5.1 models are also better at adhering to **custom instructions**, giving you even more precise control over tone and behavior.
 
-今天推出的 GPT‑5.1 更新和全新的自定义选项，迈出了让 ChatGPT 更贴合你需求的重要一步。它更聪明、更好聊，也更能适应你的偏好。我们将在这些方向持续优化，精彩还在后头。
+Updates you make in personalization settings now take effect across all chats right away, including ongoing conversations, so your experience stays consistent. Before, changes to base style and tone or custom instructions only applied to conversations started afterward.
+
+## What’s next
+
+Today’s GPT‑5.1 updates and new customization options are a step toward a ChatGPT that feels like it fits you—smarter, more enjoyable to talk to, and more adaptable to your preferences. Going forward, we’ll continue improving along these dimensions—there’s much more to come.

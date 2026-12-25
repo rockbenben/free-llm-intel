@@ -5,14 +5,18 @@ original_title: Kimi K3: the complete developer guide
 url: https://www.together.ai/blog/kimi-k3-guide
 date: 2026-08-01
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 1ec63bb4a632
+body_sha: a1629b522451
 ---
 
-# Kimi K3：完整开发者指南
+# Kimi K3 完整开发者指南
+
+作者：Zain Hasan, Shobhit Dixit
+
+相关资料：[投资回报计算器](https://www.together.ai/open-model-roi-calculator)
 
 在 Together AI API 上运行 Moonshot AI 的 2.8T 开放权重模型所需的一切：基准、定价与可复制粘贴的代码。
 
@@ -26,6 +30,8 @@ body_sha: 1ec63bb4a632
 - Kimi K3 在 Together AI 上多少钱？
 
 Kimi K3 是 Moonshot AI 迄今最强的模型：一个 2.8 万亿参数的模型，也是全球首个 3 万亿参数级的开放源模型。它为前沿智能工作而设计——长程编码、端到端知识工作、深度推理。它也是第一个在 GPT 5.6 Sol 和 Claude Fable 5 层级上竞争的开放权重模型，Together AI 正与 Moonshot 团队直接合作为其提供服务。
+
+![Kimi K3 模型介绍](https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a6a3dfd2ebabab7a73eacb1_KimiK3_API.jpeg)
 
 ## 已发布的最大开放权重模型
 
@@ -46,6 +52,8 @@ Kimi 团队对 scaling 有着深刻的执念，成绩也说明了这一点：从
 - **Kimi Delta Attention（KDA）：** 一种混合线性注意力机制，为在超长上下文中扩展注意力提供高效基础。这是首个支持 1M 上下文长度的 Kimi 模型。
 - **Attention Residuals（AttnRes）：** 跨模型深度选择性地检索表示，而不是均匀地累加。
 
+![Kimi K3 架构](https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a68de21003a8f4b178241d1_k3-arch.avif)
+
 来源：Kimi K3
 
 在此基础上，Moonshot 用 Stable LatentMoE 框架进一步推进 Mixture-of-Experts 稀疏性，高效激活 896 个专家中的 16 个。在这种稀疏度下——每个 token 大约激活 2% 的专家——路由与优化成为一阶挑战，因此若干配套技术支撑了 2.8T 规模的稳定训练：
@@ -54,6 +62,8 @@ Kimi 团队对 scaling 有着深刻的执念，成绩也说明了这一点：从
 - **Per-Head Muon：** 将 Muon 优化器扩展为独立优化每个 attention 头，在规模上实现更自适应的学习。
 - **Sigmoid Tanh Unit（SiTU）：** 改进激活控制。
 - **Gated MLA：** 改进注意力选择性。
+
+![架构变化总结](https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a68e4403f7c166f744ff08a_stable-latentmoe.png)
 
 ## 如何在 Together AI 上使用 Kimi K3
 
@@ -270,6 +280,8 @@ for _ in range(5):
 - 它们按请求生效、不被服务器保留，所以后续请求历史要由你自己保存这条消息。保留它既维持工具的可用性也维持缓存前缀；丢掉它意味着模型不再能调用该工具，且变化的前缀可能错过缓存。
 - 在 messages 末尾追加动态声明不影响缓存前缀；移除或修改靠前的声明可能损害变化点之后的缓存命中。
 
+![动态工具定义与缓存](https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a68e4a5b38eec947a86dda6_dynamic-tool-loading.png)
+
 大工具 catalog 的推荐模式：
 
 - **对话开始：** 只声明一个 search_tools 函数（由你的后端实现）加几个核心工具，并在 system prompt 中告知可检索的领域标签。
@@ -373,6 +385,8 @@ print(f"prompt={usage.prompt_tokens} cached={cached_tokens} "
 
 K3 是在保留思考历史（preserved thinking history）模式下训练的，因此 trace 就是下一轮所依赖的状态。用下面的方法保留上一轮的 thinking token 并转发给后续轮次。
 
+![保留思考上下文](https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a68e46dd07bdd9524b1aaef_preserved-thinking.png)
+
 ```
 SECRET = "48213"
 TRACE  = "For the session codeword I will use 48213. Committing to 48213 as the codeword."
@@ -430,6 +444,8 @@ Kimi K3 定价
 | 输出 | \$15.00 |
 
 上下文窗口：1,048,576 token（1M）。Thinking token 按输出计费。
+
+![Kimi K3 的上下文窗口及成本](https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a68e48397acbd85596f43b3_cost-anatomy.png)
 
 两个要内化的成本要点：
 

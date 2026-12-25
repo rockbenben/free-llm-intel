@@ -1,24 +1,23 @@
 ---
 vendor: openai
 title: Meet Skydive
-original_title: 
+original_title:
 url: https://openai.com/index/meet-skydive
 date: 2026-12-14
 lang: en
-captured: 2026-12-16
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 3dcf96016934
+body_sha: a97b21d3568a
 ---
-
-
-December 14, 2026
 
 # Meet Skydive
 
 Use your computer at the speed of thought.
 
-Skydive is a new interface for your computer that turns words into actions. Just tell it what you want, by speaking or typing, and watch it happen in real-time at speeds [**over 10× faster**⁠](https://openai.com/index/meet-skydive/#a-new-era-of-computing)** than ChatGPT’s existing computer use capabilities**. You can access Skydive through the ChatGPT desktop app for macOS.
+**Update on December 18, 2026:** * Skydive is now available in the ChatGPT desktop app for Windows.*
+
+Skydive is a new interface for your computer that turns words into actions. Just tell it what you want, by speaking or typing, and watch it happen in real-time at speeds [**over 10× faster**](https://openai.com/index/meet-skydive/#a-new-era-of-computing) **than ChatGPT’s existing computer use capabilities**. You can access Skydive through the ChatGPT desktop app for macOS.
 
 With Skydive, you can see what’s on your screen and click, type, and navigate through your apps on your desktop. You can watch what it’s doing, give feedback, and change direction as you go. When using Skydive with your voice, you can perform any task on your computer just by talking to it.
 
@@ -51,7 +50,7 @@ At launch, all ChatGPT users with access to Skydive will be able to use the feat
 - **Pro 100:** 5 hours/week
 - **Pro 200:** 10 hours/week
 - **Pro 500 (Default):** 25 hours/week
-- **Pro 500 (Fastest): **2.7 hours/week
+- **Pro 500 (Fastest):** 2.7 hours/week
 - **Business Premium:** 5 hours/week
 
 For more details, visit the [Help Center](https://help.openai.com/articles/20001745).
@@ -64,7 +63,7 @@ Skydive is the fastest way for AI to operate a computer, and it maintains the hi
 
 To understand how well Skydive performs at getting real work done, we evaluated it on [OSWorld 2.1](https://osworld-v2.xlang.ai/), a benchmark that asks AI to complete tasks in desktop software. We looked at both how long a task takes and whether the task was completed successfully.
 
-While accuracy was similar to that of the same model (GPT‑6.1 Terra) in the existing ChatGPT computer use feature, Skydive takes around 2 minutes per task compared to 11 minutes before—meaning it completed these tasks over 5× faster**.** For context, the reported median human time is 1.6 hours per task.
+While accuracy was similar to that of the same model (GPT‑6.1 Terra) in the existing ChatGPT computer use feature, Skydive takes around 2 minutes per task compared to 11 minutes before—meaning it completed these tasks over 5× faster. For context, the reported median human time is 1.6 hours per task.
 
 ## How we built this
 
@@ -102,24 +101,14 @@ For a long time, getting an idea onto a screen has meant knowing which software 
 
 Hear more about how Skydive can empower people from Danny Kurtzman and Steve Way—best friends, creatives, and the co-founders of The Good Bad Things, a platform dedicated to rewriting the story of disability. Together, they’re using humor, storytelling, and unapologetic conversations to disrupt the way the world sees disability and show that the future is disabled.
 
+## Original videos
 
+[Skydive product demo](https://player.vimeo.com/video/1255049710?h=7dc4f241f3)
 
+[Skydive livestream replay](https://www.youtube.com/watch?v=suIHOhNhgao)
 
-## Keep reading
+[Screen recording of a faster edit in Photoshop, with both responses above.](https://player.vimeo.com/video/1254654048?h=2fd66cbc22)
 
+[Skydive evaluation video](https://player.vimeo.com/video/1255220650?h=bb4965e9e1)
 
-GPT-6 Astra: A new generation of intelligence
-
-ResearchSep 3, 2026
-
-![oai ironclad cua 1x1](https://images.ctfassets.net/kftzwdyauwt9/23y88t0gUd7FSqVFa9n1uq/6d227695a77e7a2cf3e6607bc69e1cf2/oai_ironclad_cua_1x1.png?w=3840&q=90&fm=webp)
-
-Advancing computer use with Ironclad
-
-PublicationOct 6, 2026
-
-![Previewing Ultrafast mode — clean cover](https://images.ctfassets.net/kftzwdyauwt9/74UiHrTiZoKnbvpopDTG1s/d33291d426eac29a4a5c0563e717376d/previewing-ultrafast-mode--cover-1080x1080-v001.png?w=3840&q=90&fm=webp)
-
-Previewing Ultrafast mode: GPT-5.6 Sol at up to 14X the speed
-
-ProductAug 13, 2026
+[Steve and Danny discuss what Skydive means for working with computers.](https://player.vimeo.com/video/1255223692?h=1bc8d5f2d1)

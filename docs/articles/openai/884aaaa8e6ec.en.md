@@ -5,20 +5,13 @@ original_title: Research with ChatGPT
 url: https://openai.com/academy/search-and-deep-research
 date: 2026-04-10
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 1d3ef58aa894
+body_sha: 6d40dfbb2f82
 ---
 
-April 10, 2026
-
-OpenAI Academy
-
-# Research with ChatGPT
-
 Use search and deep research to find, analyze, and synthesize information from across the web.
-
 
 ChatGPT can be a helpful research partner because it quickly brings together information from many sources, making it easier to explore ideas, spot patterns, and understand complex topics. By reasoning through context, citing sources, and producing clear, structured summaries, it helps turn open questions into well-defined insights.
 
@@ -32,11 +25,11 @@ Instead of toggling between multiple browser tabs and summarizing information yo
 
 ### How to use search in a chat
 
-- Open a new chat in ChatGPT.
-- Ask a question that requires current or detailed information (e.g., *“What are the top three AI trends in healthcare in 2025?”*), or click **Web Search** from your tools menu.
-- Look for the small globe icon 🌐 next to the model’s response—this indicates that search was used.
-- Click the citation links in the response to review the original sources.
-- Follow-up with clarifying prompts, like *“Summarize this in 3 bullet points for executives”* or *“Turn this into a customer-facing email draft.”*
+1. Open a new chat in ChatGPT.
+2. Ask a question that requires current or detailed information (e.g., *“What are the top three AI trends in healthcare in 2025?”*), or click **Web Search** from your tools menu.
+3. Look for the small globe icon 🌐 next to the model’s response—this indicates that search was used.
+4. Click the citation links in the response to review the original sources.
+5. Follow-up with clarifying prompts, like *“Summarize this in 3 bullet points for executives”* or *“Turn this into a customer-facing email draft.”*
 
 ### Additional considerations
 
@@ -80,6 +73,8 @@ These features sound similar, but are best for different use cases. Below is a q
 | **Freshness** | Prioritizes the **latest available** information; ideal for breaking news or time-sensitive data. | Uses fresh sources when relevant but focuses on **contextual understanding**, not just recency. |
 | **Complexity of question** | Best for **well-defined, specific** queries. | Best for **open-ended, exploratory** or **strategic** questions without a single right answer. |
 
-## Continue learning with OpenAI Academy
+## Original videos
 
-Discover additional guides and resources to help you build practical AI skills.
+[Search demo video](https://player.vimeo.com/video/1161853659)
+
+[Deep research demo video](https://player.vimeo.com/video/1160384046)

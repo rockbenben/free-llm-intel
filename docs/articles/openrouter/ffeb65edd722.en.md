@@ -1,21 +1,17 @@
 ---
 vendor: openrouter
 title: Build an AI Code Reviewer with OpenRouter
-original_title: 
+original_title:
 url: https://openrouter.ai/blog/tutorials/ai-code-review
 date: 2026-11-01
 lang: en
-captured: 2026-11-01
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: a3e55a96562f
+body_sha: 053c757a6252
 ---
 
-# Build an AI Code Reviewer with OpenRouter
-
-OpenRouter ·11/1/2026
-
-![Build an AI Code Reviewer with OpenRouter](https://openrouter.ai/blog/images/ai-code-review.png)![Build an AI Code Reviewer with OpenRouter](https://openrouter.ai/blog/images/ai-code-review-dark.png)
+![Build an AI Code Reviewer with OpenRouter](https://openrouter.ai/blog/images/ai-code-review.png)
 
 An AI code reviewer checks a Git change for bugs and security issues before you push or merge. Reviewers that only read the diff have to guess what the rest of the file looks like and whether a suspected bug actually fails at runtime, and their suggested fixes come back as text you copy in by hand.
 
@@ -40,11 +36,11 @@ The script combines three OpenRouter [server tools](https://openrouter.ai/docs/g
 
 Each review follows this flow:
 
-- The script gets the diff and changed filenames from Git, adds any `--context` files, and uploads them to `/api/v1/files` (up to 19 files plus the diff, matching the 20-file limit per request).
-- Uploaded files appear in the sandbox home directory as `~/<last 8 chars of file id>-<basename>` (for example `~/NR6q4V8w-orders.py`), so the script puts the exact `cp` commands to rebuild the repository tree in `~/repo` into the prompt instructions.
-- The script starts a `/api/v1/responses` call. The model reads the files, writes and runs short checks in the sandbox to confirm suspected bugs, and proposes patches.
-- When the model sends a patch, the response pauses so the script can apply it to a scratch copy on your machine and tell the model whether it applied. The patch isn’t applied in the sandbox, so the model’s checks ran against the original code. Run your tests after `--apply` to know a fix works.
-- When the model calls `submit_review`, the script deletes the uploaded files, writes the report to `.git/ai-review.json`, optionally copies the patched files into your working tree with `--apply`, and exits `0`, `1`, or `2`.
+1. The script gets the diff and changed filenames from Git, adds any `--context` files, and uploads them to `/api/v1/files` (up to 19 files plus the diff, matching the 20-file limit per request).
+2. Uploaded files appear in the sandbox home directory as `~/<last 8 chars of file id>-<basename>` (for example `~/NR6q4V8w-orders.py`), so the script puts the exact `cp` commands to rebuild the repository tree in `~/repo` into the prompt instructions.
+3. The script starts a `/api/v1/responses` call. The model reads the files, writes and runs short checks in the sandbox to confirm suspected bugs, and proposes patches.
+4. When the model sends a patch, the response pauses so the script can apply it to a scratch copy on your machine and tell the model whether it applied. The patch isn’t applied in the sandbox, so the model’s checks ran against the original code. Run your tests after `--apply` to know a fix works.
+5. When the model calls `submit_review`, the script deletes the uploaded files, writes the report to `.git/ai-review.json`, optionally copies the patched files into your working tree with `--apply`, and exits `0`, `1`, or `2`.
 
 ## Before you start
 
@@ -531,7 +527,7 @@ Notes from the runs:
 - One DeepSeek review spent all eight turns re-sending patches without calling `submit_review`, exiting `2` at a cost of $0.034.
 - Two of Haiku’s three patches changed `total_revenue` to index tuples (`order[2]`) instead of fixing `is not` (after noting that `get_orders` returns tuples while `total_revenue` expects dicts), which breaks callers that pass dicts. Always read patches before applying them.
 
-Start with `anthropic/claude-haiku-5.5` when you want the lowest cost per review ($0.0153), or `anthropic/claude-sonnet-5.5` (`--model anthropic/claude-sonnet-5.5`) when you want faster reviews (60 s) and patches that fixed all five bugs in every run ($0.0447). You can compare more models in the [model catalog](https://openrouter.ai/models) and test them on your own repository with [Ori Eval](https://openrouter.ai/docs/guides/ori/eval).
+Start with `anthropic/claude-haiku-5.5` when you want the lowest cost per review ($0.0153), or `anthropic/claude-sonnet-5.5` (`--model anthropic/claude-sonnet-5.5`) when you want faster reviews (60 s) and patches that fixed all five bugs in every run ($0.0447). You can compare more models in the [model catalog](https://openrouter.ai/models) and test them on your own repository.
 
 ## What it costs
 
@@ -573,5 +569,4 @@ No. When the model proposes a fix with the apply_patch tool, the script applies 
 - [Shell tool guide](https://openrouter.ai/docs/guides/features/server-tools/shell) and [Containers guide](https://openrouter.ai/docs/guides/features/containers)
 - [Apply Patch tool guide](https://openrouter.ai/docs/guides/features/server-tools/apply-patch)
 - [Files API guide](https://openrouter.ai/docs/guides/features/files-api)
-- [Ori Eval documentation](https://openrouter.ai/docs/guides/ori/eval)
 - [How to gate pull requests on LLM evals in CI](https://openrouter.ai/blog/tutorials/how-to-gate-pull-requests-on-llm-evals-in-ci/)

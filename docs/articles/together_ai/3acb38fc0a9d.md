@@ -5,14 +5,20 @@ original_title: "Migrating from closed to open source models, Together"
 url: https://www.together.ai/blog/migrating-from-closed-to-open-source-models
 date: 2026-09-16
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 6b60f3b8e31a
+body_sha: 9757af3aac42
 ---
 
+# 从闭源模型迁移到开源模型的实战手册
+
+作者：Kareem Abdol-Hamid, Zain Hasan, Sonny Khan
+
 一份从闭源模型迁移到开源模型的实战五阶段手册：发现、评估、适配、决策、投产。
+
+![从闭源模型迁移到开源模型](https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6aaac5efe7feee7ea3d370c9_Open%20Model%20Migration%20Flywheel%20-%20Blog%20Hero-selection%20%283%29.png)
 
 迁移是任何成熟公司的心头大患。系统深度集成、跨领域关键干系人齐全，而传统情形下一个小改进可能要用数月乃至数年完成整合。最近，新的迁移候选项是闭源模型到开源模型（OSM）。成本节省与技术所有权分散的前景一直很有诱惑力。但它真的值吗？
 
@@ -34,6 +40,8 @@ body_sha: 6b60f3b8e31a
 - 聊天与通用助手工作：[LMArena](https://arena.ai/leaderboard/text)、[AA-Intelligence Index](https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index)
 - Agents 与工具使用：[τ-bench](https://sierra-research.github.io/hyper-tau-bench/)、[Agent Arena](https://arena.ai/leaderboard/agent)
 - 视觉：[Vision Arena](https://arena.ai/leaderboard/vision)
+
+![候选开放模型选择](https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6aaac82f3e7ebb22fe8f1531_Open%20Model%20Tiers%20-%20Blog%20Graphic-selection%20%281%29.png)
 
 前沿开放（如 GLM-5.3、Kimi K3）、价值档（如 DeepSeek-V4 Flash、GLM-5.3 Flash）、小型可边缘部署（如 Qwen 3.8 27B、Muse Glimmer）
 

@@ -5,15 +5,15 @@ original_title: EU AI Act & Colorado ADMT Compliance: Human Oversight for AI Age
 url: https://openrouter.ai/blog/tutorials/human-oversight-eu-ai-act-compliance-agent-sdk
 date: 2026-06-08
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 1ae2691d3ccb
+body_sha: 7ce30d798a59
 ---
 
-# EU AI Act & Colorado ADMT Compliance: Human Oversight for AI Agents
-
 Kenny Rogers ·6/8/2026 · Updated 9/24/2026
+
+![EU AI Act & Colorado ADMT Compliance: Human Oversight for AI Agents](https://openrouter.ai/blog/images/human-oversight-eu-ai-act-compliance-agent-sdk.jpg)
 
 AI agents aren’t just answering questions anymore. They’re approving loan applications, triaging patient intake forms, running payroll calculations, deciding who gets flagged for fraud review. When one of those calls goes wrong, the liability sits with the deployer.
 
@@ -202,7 +202,7 @@ async function writeAuditLog(entry: AuditEntry): Promise<void> {
 }
 ```
 
-> EU AI Act Article 12 (Record-Keeping) requires that high-risk systems maintain logs for their operational lifetime. Store audit logs in durable, append-only storage with retention policies that match your regulatory requirements.
+> EU AI Act [Article 12](https://artificialintelligenceact.eu/article/12/) (Record-Keeping) requires that high-risk systems maintain logs for their operational lifetime. Store audit logs in durable, append-only storage with retention policies that match your regulatory requirements.
 
 ## 3. Implement timeout-based escalation
 

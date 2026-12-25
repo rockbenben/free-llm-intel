@@ -5,20 +5,20 @@ original_title: Build Your Own Harness with the Agent SDK
 url: https://openrouter.ai/blog/tutorials/create-agent-harness-with-agent-sdk
 date: 2026-04-24
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: ee09f7ee35df
+body_sha: 7381b28a03b0
 translator: agent
 ---
 
-# 使用 Agent SDK 构建您自己的 Harness
+Brian Thomas · 2026-04-24 · 更新于 2026-06-24
 
-Brian Thomas ·4/24/2026 · 更新于 6/24/2026
+![使用 Agent SDK 构建自己的运行框架](https://openrouter.ai/blog/images/agent-harness-builder.png)
 
 我们为"构建你自己的 agent harness"做了两个 [skill](https://github.com/OpenRouterTeam/skills)。第一个 [`create-agent-tui`](https://github.com/OpenRouterTeam/skills/tree/main/skills/create-agent-tui) 脚手架出一个完整的终端 UI，外观可定制——banner、工具展示样式、输入框，可以配成 Codex 风格或 Claude Code 风格。第二个 [`create-headless-agent`](https://github.com/OpenRouterTeam/skills/tree/main/skills/create-headless-agent) 脚手架出一个无头 agent，用于 CLI 工具、API 服务器、队列 worker 和流水线——没有终端 UI，只有结构化输入输出。
 
-把 Claude Code、Codex、Cursor 或任何兼容 skill 的 agent 指向其中一个，描述你要什么，它就生成一个完整可跑的 TypeScript 项目。两者都跑在[刚发布不久的 Agent SDK](https://openrouter.ai/announcements/agent-sdk-with-callmodel)上，兼容 OpenRouter 上的任何模型。
+把 Claude Code、Codex、Cursor 或任何兼容 skill 的 agent 指向其中一个，描述你要什么，它就生成一个完整可跑的 TypeScript 项目。两者都跑在[刚发布不久的 Agent SDK](https://openrouter.ai/blog/tutorials/agent-sdk-with-callmodel)上，兼容 OpenRouter 上的任何模型。
 
 市面上成熟商业 harness 一大把，为什么还要自己搭？
 
@@ -30,10 +30,14 @@ Brian Thomas ·4/24/2026 · 更新于 6/24/2026
 
 ## 现在就试着自己搭一个
 
-- 还没有的话，[拿一个 OpenRouter API key](https://openrouter.ai/settings/keys)
-- 在你的编码 agent 里安装你要的 skill：**Agent TUI**：`gh skill install OpenRouterTeam/skills create-agent-tui`；**Headless agent**：`gh skill install OpenRouterTeam/skills create-headless-agent`
-- 告诉你的 agent 给你搭一个编码助手，以及什么能让你的助手与众不同
-- 运行生成的项目：**Agent TUI**：`bun install && bun run start`；**Headless agent**：`bun install && bun run src/cli.ts -m '~anthropic/claude-opus-latest' -p "What's in this repo?"`
+1. 还没有的话，[拿一个 OpenRouter API key](https://openrouter.ai/settings/keys)
+2. 在你的编码 agent 里安装你要的 skill：
+    - **Agent TUI**：`gh skill install OpenRouterTeam/skills create-agent-tui`
+    - **Headless agent**：`gh skill install OpenRouterTeam/skills create-headless-agent`
+3. 告诉你的 agent 给你搭一个编码助手，以及什么能让你的助手与众不同
+4. 运行生成的项目：
+    - **Agent TUI**：`bun install && bun run start`
+    - **Headless agent**：`bun install && bun run src/cli.ts -m '~anthropic/claude-opus-latest' -p "What's in this repo?"`
 
 Skill 被调用时会呈现一份交互清单。你挑需要的东西：服务器工具（网页搜索、日期时间、图像生成）、本地工具（文件读/写/编辑、grep、glob、shell 等）、harness 模块（会话持久化、上下文压缩、工具审批闸门）、斜杠命令（`/model` 随时换模型、`/new` 开新会话、`/export` 存成 Markdown）。选完之后，它生成整个项目并用 `tsc` 校验类型。
 
@@ -88,4 +92,4 @@ Headless skill 架构相同，只是整个剥掉 TUI 层。生成的 CLI 不通�
 
 生产使用上有两个特性突出。**429/5xx 的安全重试**：生成的 `runAgentWithRetry` 包装器对瞬态 API 错误做指数退避重试——但仅在一次工具调用都没执行过时。`file_write` 或 `shell` 这类会改变状态的工具一旦跑过，从初始提示词重放 agent 会二次执行副作用，重试因此立即抛出。**`--output-schema` 结构化输出**：传入一个 JSON Schema 文件，CLI 会用 Ajv 把 agent 的最终响应对照校验，校验失败以退出码 2 结束。解析器能容忍 markdown 围栏，模型把 JSON 包在代码块里也能工作。
 
-完整的 `callModel` API 参考在 [SDK 文档](https://openrouter.ai/docs/sdks/typescript/call-model/overview)。详细走查见 [Build Your Own Agent TUI](https://openrouter.ai/docs/cookbook/building-agents/create-agent-harness-tui) 和 [Build Your Own Headless Agent](https://openrouter.ai/docs/cookbook/building-agents/create-headless-agent) 指南。想在 Agent SDK 之上做你自己的 skill，从 [skills 仓库](https://github.com/OpenRouterTeam/skills)开始。
+以上代码和安装命令为原公告示例，未执行。完整的 `callModel` API 参考在 [SDK 文档](https://openrouter.ai/docs/sdks/typescript/call-model/overview)。详细走查见 [Build Your Own Agent TUI](https://openrouter.ai/docs/cookbook/building-agents/create-agent-harness-tui) 和 [Build Your Own Headless Agent](https://openrouter.ai/docs/cookbook/building-agents/create-headless-agent) 指南。想在 Agent SDK 之上做你自己的 skill，从 [skills 仓库](https://github.com/OpenRouterTeam/skills)开始。

@@ -1,16 +1,15 @@
 ---
 vendor: together_ai
 title: Announcing the fastest inference for realtime voice AI agents
-original_title: 
+original_title:
 url: https://www.together.ai/blog/the-fastest-inference-for-realtime-voice-ai-agents
 date: 2025-11-04
 lang: en
-captured: 2026-10-30
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 5b8503a9ed93
+body_sha: b6965a646a35
 ---
-
 
 Model Library
 
@@ -18,8 +17,7 @@ Published 11/4/2025
 
 # Announcing the fastest inference for realtime voice AI agents
 
-- AuthorsRajas Bansal, Sahil Yadav, Garima Dhanania, Sri Yanamandra, Charles Zedlewski, Zain Hasan, Derek Petersen, Blaine Kasten, Sonny Khan, Rishabh Bhargava
-- Links in this article[Playground](https://api.together.ai/playground/mistralai/Voxtral-Mini-3B-2507)[Speech-to-Text Documentation](https://docs.together.ai/docs/speech-to-text)[Text-to-Speech Documentation](https://docs.together.ai/docs/text-to-speech)[Model library](http://together.ai/models)‍
+By Rajas Bansal, Sahil Yadav, Garima Dhanania, Sri Yanamandra, Charles Zedlewski, Zain Hasan, Derek Petersen, Blaine Kasten, Sonny Khan, Rishabh Bhargava
 
 Summary
 
@@ -51,7 +49,7 @@ Real-time transcription with industry-leading latency. Carefully tuned voice act
 
 $0.0035/min
 
-Try now
+[Try now](https://www.together.ai/models/whisper-large-v3-streaming)
 
 ## **Text-to-speech: Serverless open-source models**
 
@@ -69,7 +67,7 @@ High-fidelity voice generation with natural prosody. 187ms average time-to-first
 
 $15/1M chars
 
-Try now
+[Try now](https://www.together.ai/models/orpheus-tts)
 
 #### Kokoro TTS
 
@@ -83,7 +81,7 @@ Ultra-fast production-scale voice. 97ms time- to-first-byte—more than 2x faste
 
 $4/1M chars
 
-Try now
+[Try now](https://www.together.ai/models/kokoro-82m)
 
 ## **New audio transcriptions**
 
@@ -101,7 +99,7 @@ Premium multilingual transcription optimized for European languages and challeng
 
 $0.0030/min
 
-Try now
+[Try now](https://www.together.ai/models/voxtral-mini-3b-2507)
 
 #### **Speaker Diarization**
 
@@ -177,7 +175,5 @@ This same approach to scale applies across our stack. Geographic distribution en
 - [Text-to-Speech Documentation](https://docs.together.ai/docs/text-to-speech): Complete API reference for voice generation
 - [Model library](http://together.ai/models): Complete model specifications
 
-**For production deployments:
-**[Contact our sales](https://www.together.ai/contact-sales) team for enterprise options and dedicated infrastructure.
-
-## Related articles
+**For production deployments:**
+[Contact our sales](https://www.together.ai/contact-sales) team for enterprise options and dedicated infrastructure.

@@ -5691,11 +5691,21 @@ def reconcile_unpublished_article_dates(root: Path, bodies: dict, dates: dict[st
             entry.get("zh_path") if entry.get("translator") == "native" else "")
         if not rel:
             continue
-        fm, _ = fulltext.read_body_doc(root / rel)
-        if (fm.get("date") != day or not fm.get("url")
-                or fulltext.bodies_key(vendor, fm["url"]) != key):
-            continue
-        by_vendor.setdefault(vendor, {})[key] = day
+        # The callback is the verified direct-page evidence; stored metadata
+        # still uses the archive date until the transaction below commits.
+        documents = []
+        for body_rel in dict.fromkeys(filter(None, (entry.get("en_path"), entry.get("zh_path")))):
+            try:
+                fm, body = fulltext.read_body_doc(root / body_rel)
+            except (OSError, ValueError):
+                break
+            if (fm.get("date") != (entry.get("date") or "") or not fm.get("url")
+                    or fulltext.bodies_key(vendor, fm["url"]) != key):
+                break
+            documents.append((root / body_rel, fm, body))
+        else:
+            if documents:
+                by_vendor.setdefault(vendor, {})[key] = (day, documents)
     batch = Batch(root, "article-dates")
     updated = {}
     for vendor, candidates in by_vendor.items():
@@ -5725,7 +5735,13 @@ def reconcile_unpublished_article_dates(root: Path, bodies: dict, dates: dict[st
             day = m.group(3) or ""
             if (key in candidates and key not in history and keys[key] == 1
                     and day == (bodies[key].get("date") or "")):
-                new_day = candidates[key]
+                new_day, documents = candidates[key]
+                token = fulltext._pending_bodies.set(batch)
+                try:
+                    for body_path, fm, body in documents:
+                        fulltext.write_body_doc(body_path, dict(fm, date=new_day), body)
+                finally:
+                    fulltext._pending_bodies.reset(token)
                 if m.group(3):
                     line = line[:m.start(3)] + new_day + line[m.end(3):]
                 else:

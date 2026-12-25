@@ -5,20 +5,15 @@ original_title: How Leave a Nest’s CIO caught an outdated slide with his dot
 url: https://openai.com/business/customer-stories/leave-a-nest
 date: 2026-12-02
 lang: en
-captured: 2026-12-04
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 86e328a87b84
+body_sha: 6fc1e582bb13
 ---
-
-
-December 2, 2026
 
 # How Leave a Nest’s CIO caught an outdated slide with his dot
 
 His dot flagged an outdated slide and changed an employee’s usage limit at his direction.
-
-[Contact sales](https://openai.com/contact-sales/)
 
 ![White Leave a Nest Knowledge logo on a red woven background.](https://images.ctfassets.net/kftzwdyauwt9/5jMabEtRiOCBWeRfybeUEJ/1ac887c07cb7603351f4bce58850e8c0/leave-a-nest-knowledge-card.png?w=3840&q=90&fm=webp)
 
@@ -30,17 +25,10 @@ Region: Asia-Pacific & Oceania
 
 Industry: Services
 
-Results
+**Results**
 
-44
-
-active dots across Leave a Nest
-
-Results
-
-1
-
-Slack thread to request, review, and change an employee’s ChatGPT usage limit
+- **44** active dots across Leave a Nest.
+- **1** Slack thread to request, review, and change an employee’s ChatGPT usage limit.
 
 The day before George Yoshida was due to lead a workshop at Salesforce World Tour Tokyo in November 2026, he got a note about slide 37. An explanation in his Google Slides deck was out of date. His dot, an AI agent from OpenAI, had spotted the problem.
 
@@ -99,33 +87,3 @@ Yoshida wants people to talk directly when they face a difficult problem for the
 > “I use Codex when I want to build something. I turn to dots to gather and organize information, flag things I might miss, or talk through an idea that’s still taking shape.”
 
 —George Yoshida, CIO, Leave a Nest Co., Ltd., and President, Leave a Nest Knowledge Co., Ltd.
-
-## Join the new era of work
-
-More than 1 million businesses around the world are achieving meaningful results with OpenAI.
-
-[Contact sales](https://openai.com/contact-sales/)
-
-## Get OpenAI for Business updates
-
-Product updates, practical guides, upcoming events, and more.
-
-## Keep reading
-
-![Holiday Extras Dots — Cover](https://images.ctfassets.net/kftzwdyauwt9/3qli9c38KLQKDDeVUxxMz3/aae2bf91a7f45b2844447ad2b2e579fc/holiday-extras-dots-cover.png?w=3840&q=90&fm=webp)
-
-At Holiday Extras, dots get to work before anyone asks
-
-Nov 16, 2026
-
-![Amplitude Wave — Art card](https://images.ctfassets.net/kftzwdyauwt9/2BBTZsqFM3kvrX5Aq081SW/4636fa59c50e62172558d21effcaeca4/amplitude-wave-art-card.png?w=3840&q=90&fm=webp)
-
-How Amplitude ships product improvements in 1–2 days with OpenAI
-
-Nov 12, 2026
-
-![Holiday Extras — Hero](https://images.ctfassets.net/kftzwdyauwt9/1pQ0jmmXO4srma6UqEuFtH/479d0a9d0ba2501f31c0dc3a0767430b/holiday-extras-hero.png?w=3840&q=90&fm=webp)
-
-Holiday Extras is rethinking what it can build with Codex
-
-Nov 12, 2026

@@ -5,22 +5,22 @@ original_title: EU AI Act & Colorado ADMT Compliance: Human Oversight for AI Age
 url: https://openrouter.ai/blog/tutorials/human-oversight-eu-ai-act-compliance-agent-sdk
 date: 2026-06-08
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 805d19e7d221
+body_sha: 6fc9f7414ed4
 translator: agent
 ---
 
-# 欧盟 AI 法案与科罗拉多州 ADMT 合规：AI 智能体的人工监督
-
 Kenny Rogers ·6/8/2026 · 更新于 9/24/2026
+
+![欧盟 AI 法案与科罗拉多州 ADMT：AI 智能体人工监督](https://openrouter.ai/blog/images/human-oversight-eu-ai-act-compliance-agent-sdk.jpg)
 
 AI agent 已经不只是回答问题了。它们在批贷款申请、分诊病人登记表、跑工资核算、决定谁被标记进欺诈审查。这些决定错一次，责任落在部署方身上。
 
 监管机构已经跟上了。第一个硬性期限在 2026 年 8 月落地。如果你构建的 agent 触及金融服务、医疗、招聘，或任何"输出错了会对真实的人产生真实后果"的领域，合规时钟已经在走。
 
-三项法规汇到同一条义务上：必须有人能够监督、介入并推翻影响人的 AI 驱动决策。[Agent SDK](https://openrouter.ai/docs/sdks/typescript/call-model/overview)里的原语，今天就够把这些控制接进你的 agent。
+原文讨论的两部法规和一个自愿风险管理框架，均关注同一个目标：必须有人能够监督、介入并推翻影响人的 AI 驱动决策。[Agent SDK](https://openrouter.ai/docs/sdks/typescript/call-model/overview)里的原语，今天就够把这些控制接进你的 agent。
 
 | 法规 | 生效时间 | 适用于谁 | 核心要求 |
 | --- | --- | --- | --- |
@@ -30,9 +30,9 @@ AI agent 已经不只是回答问题了。它们在批贷款申请、分诊病�
 
 共同的主线：如果你的 agent 做出或实质影响对人有重大后果的决定（信贷、就业、医疗、安全），你就需要在"模型的建议"和"动作的执行"之间有一道可审查的闸门。
 
-下面是用 `@openrouter/agent` 满足这些要求的 5 个模式，建立在 [HITL tools cookbook](https://openrouter.ai/docs/cookbook/building-agents/hitl-tools)（讲 SDK 机制）之上——这里讲你额外叠加的合规模式。
+下面是用 `@openrouter/agent` 支持这些监督要求的 5 个工程模式，建立在 [HITL tools cookbook](https://openrouter.ai/docs/cookbook/building-agents/hitl-tools)（讲 SDK 机制）之上——这里讲你额外叠加的合规模式。
 
-> 注：本文提供工程模式，不构成法律建议。哪些法规适用于你的具体用例和辖区，请咨询法律顾问。
+> 注：本文反映 2026 年 9 月 24 日更新时的原文观点和日期，提供工程模式，不构成法律建议，也不证明任何实现已经合规。哪些法规适用于你的具体用例和辖区，请咨询法律顾问。
 
 ## 直接交给你的 agent
 
@@ -203,7 +203,7 @@ async function writeAuditLog(entry: AuditEntry): Promise<void> {
 }
 ```
 
-> 欧盟 AI 法案第 12 条（Record-Keeping，记录保存）要求高风险系统在其运行期内持续留日志。审计日志请存放在持久的、只追加的存储里，保留政策与你的法规要求对齐。
+> 欧盟 AI 法案[第 12 条](https://artificialintelligenceact.eu/article/12/)（Record-Keeping，记录保存）要求高风险系统在其运行期内持续留日志。审计日志请存放在持久的、只追加的存储里，保留政策与你的法规要求对齐。
 
 ## 3. 实现基于超时的升级
 
@@ -375,7 +375,7 @@ const text = await resumed.getText();
 
 ## 现在就开建
 
-欧盟 AI 法案的高风险义务 2026 年 8 月落地；科罗拉多 [ADMT 法](https://leg.colorado.gov/bills/sb26-189)2027 年 1 月 1 日生效；NIST AI RMF 是自愿的，但被美国联邦机构日益引用为基线期望。一套实现——风险分类、审计日志、超时升级、持久状态——同时满足这三个框架。
+欧盟 AI 法案的高风险义务 2026 年 8 月落地；科罗拉多 [ADMT 法](https://leg.colorado.gov/bills/sb26-189)2027 年 1 月 1 日生效；NIST AI RMF 是自愿的，但被美国联邦机构日益引用为基线期望。一套实现——风险分类、审计日志、超时升级、持久状态——是原文作者为这三个框架提出的共同工程方案。实际合规仍需结合具体适用范围和要求确认。
 
 Agent SDK 负责暂停执行、跨重启持久状态、按 schema 校验人工响应、干净恢复。你的活是把它接进你的审查工作流和审计存储。
 

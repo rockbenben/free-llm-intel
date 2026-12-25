@@ -5,22 +5,15 @@ original_title: Qodo reviews code 1.5x as fast with 50% fewer tokens
 url: https://openai.com/business/customer-stories/qodo
 date: 2026-12-18
 lang: en
-captured: 2026-12-19
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: f984710bf02b
+body_sha: 0dd2df5865e2
 ---
-
-
-December 18, 2026
-
-Startup
 
 # Qodo reviews code 1.5x as fast with 50% fewer tokens
 
 GPT‑5.6 speeds up reviews and cuts token use compared with GPT‑5.5, while GPT‑6 raises the share of bug findings users act on by 20%.
-
-[Start building](https://openai.com/startups)
 
 Company size: Startup
 
@@ -30,27 +23,19 @@ Industry: Technology
 
 Products: API, Codex
 
-20%
+**20%**: Higher share of bug findings acted on with GPT-6 vs. GPT-5.6 (relative increase)
 
-Higher share of bug findings acted on with GPT-6 vs. GPT-5.6 (relative increase)
+**50%**: Fewer tokens per review with GPT-5.6 vs. GPT-5.5 on Qodo’s benchmark
 
-50%
+**1.5x**: As fast as GPT-5.5 on Qodo’s review benchmark with GPT-5.6
 
-Fewer tokens per review with GPT-5.6 vs. GPT-5.5 on Qodo’s benchmark
-
-1.5x
-
-As fast as GPT-5.5 on Qodo’s review benchmark with GPT-5.6
-
-450K
-
-Hours saved annually by one enterprise retail customer, according to Qodo
+**450K**: Hours saved annually by one enterprise retail customer, according to Qodo
 
 As AI has transformed software development, code generation is happening faster than traditional review processes can scale, particularly in enterprises, where changes must align with complex systems, internal standards, and years of institutional knowledge.
 
 [Qodo](https://www.qodo.ai/) was created to close that gap. Qodo’s first product, PR-Agent, was one of the earliest AI code review agents on the market. Four years later, Qodo has grown into a governance platform that helps enterprises adopt AI-driven development with confidence.
 
-Qodo brings organizational context, codebase standards, and independent review to developers with the Qodo for [Codex⁠](https://openai.com/codex/) plugin. It also uses OpenAI models, including the [GPT‑6 family⁠](https://openai.com/index/gpt-6-for-everyone/), to investigate code issues. In its tests, GPT‑6 Sol had the best recall for finding bugs and rule violations, while GPT‑6 Luna had the best precision and lowest cost.
+Qodo brings organizational context, codebase standards, and independent review to developers with the Qodo for [Codex](https://openai.com/codex/) plugin. It also uses OpenAI models, including the [GPT‑6 family](https://openai.com/index/gpt-6-for-everyone/), to investigate code issues. In its tests, GPT‑6 Sol had the best recall for finding bugs and rule violations, while GPT‑6 Luna had the best precision and lowest cost.
 
 > “When we moved from GPT-5.6 Sol to GPT-6 Sol, we saw an increase in the share of bug findings that our users acted on by about 20%.”
 
@@ -100,31 +85,8 @@ Qodo expects software development to increasingly involve specialized agents tha
 
 Qodo aims to help enterprises scale review and governance alongside AI development, so they can move faster without sacrificing quality, security, or control.
 
-## OpenAI <3 startups
+## Original videos
 
-[Join the community](https://openai.com/leads/startup/)[Start building](https://openai.com/startups)
+[Qodo customer story spotlight video](https://player.vimeo.com/video/1255998041?h=b8652bb1c0)
 
-## Get OpenAI for Business updates
-
-Product updates, practical guides, upcoming events, and more.
-
-## Keep reading
-
-
-![CodeRabbit — Indigo texture art card](https://images.ctfassets.net/kftzwdyauwt9/1YFM9mFKP6ZzABichElFUi/9a6569f02f982f80d80941019f522a99/coderabbit-art-card-1080x1080.png?w=3840&q=90&fm=webp)
-
-CodeRabbit scales agentic software development and ships 20x more
-
-StartupNov 9, 2026
-
-![Momentic — Quiet repeat](https://images.ctfassets.net/kftzwdyauwt9/5Iyi9OkFyMFbaBotaPGNin/831aeaf6475ec50c2143d46768411a5e/momentic-quiet-repeat-card.png?w=3840&q=90&fm=webp)
-
-Momentic builds software tests that adapt as products change
-
-StartupDec 2, 2026
-
-![Cogent Security — cover (sienna)](https://images.ctfassets.net/kftzwdyauwt9/1b77wWqxMlNBg59VRDTuuQ/46601ae75270e4d037359127eb09a76c/cogent-security-cover-sienna.png?w=3840&q=90&fm=webp)
-
-Cogent and OpenAI build cyber defense factories for enterprises
-
-StartupNov 10, 2026
+[Qodo product demonstration](https://player.vimeo.com/video/1252831237?h=9fecdce288)

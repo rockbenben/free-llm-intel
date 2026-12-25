@@ -5,19 +5,15 @@ original_title: Modular: Modular’s bet to break out of the Matrix (Democratizi
 url: https://www.modular.com/blog/modulars-bet-to-break-out-of-the-matrix-democratizing-ai-compute-part-10
 date: 2025-05-08
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 3118f0bbb438
+body_sha: 1a499686554b
 ---
-
-May 8, 2025
-
-# Modular’s bet to break out of the Matrix (Democratizing AI Compute, Part 10)
 
 Chris Lattner
 
-Series
+![](https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/695e4a6ec9ea525c9585bddb_685b34ac6e2a96ffb3f7cce5_685b34abec3180cd4eb825f0_551ea06ebaab2a4643fe2fbdd24d8b79.webp)
 
 Over the course of this series, we’ve seen just how hard it is to break free from the matrix of constraints imposed by the status quo. Everyone wants a solution—developers, startups, hardware vendors—but nothing sticks. Promising efforts flame out. Clever hacks don’t scale. The pace of GenAI accelerates, while **Moore’s Law** fades and the stack only gets heavier.
 
@@ -71,9 +67,9 @@ I’ve been through this before. I’ve seen—and helped solve—industry-scale
 
 For that, I’ve come to value a different lens: the [**Lippitt-Knoster Model for Managing Complex Change**](https://sergiocaredda.eu/organisation/models-the-lippitt-knoster-model-for-managing-complex-change). It outlines six things every successful transformation needs:
 
-The Lippitt-Knoster Model for Managing Complex Change. Image credit:
+![](https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/695e3edaeb9cb3524d0765f9_681b51c3393c4b635c96bbe3_w%253D3840%252Cquality%253D90%252Cfit%253Dscale-down.png)
 
-Sergio Caredda
+The Lippitt-Knoster Model for Managing Complex Change. Image credit: [Sergio Caredda](https://sergiocaredda.eu/organisation/models-the-lippitt-knoster-model-for-managing-complex-change)
 
 **Vision, Consensus, Skills, Incentives, Resources, and Action Plan.**
 
@@ -98,9 +94,11 @@ Once we understood the full complexity of the problem—and the long history of 
 
 **We started with a clear vision**: to make [AI compute accessible, performant, and programmable](https://www.modular.com/blog/the-future-of-ai-depends-on-modularity)—for everyone. Not just for billion-dollar chipmakers or compiler wizards. For researchers, developers, startups, and hardware builders. That meant [rethinking and rebuilding the *entire* stack, not just optimizing one layer](https://www.modular.com/blog/the-case-for-a-next-generation-ai-developer-platform). We needed a system that could scale across use cases, not a point solution [destined to be thrown away](https://petewarden.com/2023/10/15/the-unstoppable-rise-of-disposable-ml-frameworks/) when AI shifts again.
 
-**We **[**assembled a team**](https://www.modular.com/company/careers)** that had lived the pain**. Folks who helped build CUDA, TPUs, MLIR, TensorFlow, PyTorch, and many other software systems. We weren’t armchair critics—we wrote the code, built the infra, and lived the failures. That gave us a deep understanding of both the technical and human sides of the problem—and a shared sense of unfinished business.
+**We** [**assembled a team**](https://www.modular.com/company/careers) **that had lived the pain**. Folks who helped build CUDA, TPUs, MLIR, TensorFlow, PyTorch, and many other software systems. We weren’t armchair critics—we wrote the code, built the infra, and lived the failures. That gave us a deep understanding of both the technical and human sides of the problem—and a shared sense of unfinished business.
 
 But having great people isn’t enough. To take on an industry-scale challenge, we had to **empower them** with the right [environment and values](https://www.modular.com/company/culture). We focused early on **leadership, culture, and product excellence**, because we’d seen how quickly misaligned incentives can derail even great technology. We made space to “build things right” because so little in AI actually is.
+
+![](https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/695e3edaeb9cb3524d0765f5_681b614edc8ff3f82f1ec728_66a76980a81895c66b0ab3b5_mojo-wireframe%2520%281%29.jpeg)
 
 **We are independent and focused on AI infrastructure**—because we knew we couldn’t truly serve the ecosystem if we were secretly trying to sell chips, cloud services, foundation models, or autonomous vehicles. Our incentive had to be aligned with the long-term success of AI software itself—not just one narrow application. We’re not building a chip. Or a cloud. Or a foundation model. We’re building the *neutral ground*—the infrastructure others can build on. An enabler, not a competitor.
 
@@ -118,11 +116,9 @@ Everyone’s racing—the startup speedboats 🚤, the focused yachts ⛵, the m
 
 Instead of entering the same race and dodging torpedoes, we made space for deep research. We stepped back, recharted the map, and spent *years* quietly working on problems others had circled for a decade but never solved. And yes, some people told us we were crazy.
 
-(This popular meme is actually from
+![](https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/695e3edaeb9cb3524d0765f1_681b53253bba9267940c2075_success-straight-768x542.jpeg)
 
-This is a Book
-
-by Demetri Martin)
+(This popular meme is actually from [This is a Book](https://www.amazon.com/gp/product/0446539694?camp=1789&creative=390957&creativeASIN=0446539694) by Demetri Martin)
 
 > 🧪 Taking years for fundamental R&D sounds slow… until you realize everyone else has been stuck for a decade.
 
@@ -177,26 +173,3 @@ Next time, we’ll dig into how it all comes together—starting with a run-thro
 Until then—stay above the waves, keep your compass steady, and chart your own path. ✈️🌊
 
 - Chris
-
-## Read more from Modular
-
-View all blogs
-
-Matrix Multiplication on Blackwell: Part 4 - Breaking SOTA
-
-September 19, 2025
-
-Matrix Multiplication on Blackwell: Part 3 - The Optimizations Behind 85% of SOTA Performance
-
-September 12, 2025
-
-Matrix Multiplication on Blackwell: Part 2 - Using Hardware Features to Optimize Matmul
-
-September 5, 2025
-
-Build the future of AI with Modular
-
-
-
-- ![Person with blonde hair using a laptop with an Apple logo.](https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/68cc733ff9050921bab7782c_emoji-dev.png)Sign up todaySignup to our Cloud Platform today to get started easily.[Sign Up](https://docs.modular.com/max/get-started)
-- ![Magnifying glass emoji with black handle and round clear lens.](https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/68cc733fb111718bbd49ca31_emoji-zoom.png)Browse open modelsBrowse our model catalog, or deploy your own custom model[Browse models](https://www.modular.com/models)

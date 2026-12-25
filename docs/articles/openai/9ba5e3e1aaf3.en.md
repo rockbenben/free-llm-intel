@@ -5,20 +5,19 @@ original_title: Canva enables creativity with AI
 url: https://openai.com/index/canva-cam-adams
 date: 2025-04-07
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 2d5a17062739
+body_sha: ef0688926009
 ---
-
-April 7, 2025
 
 # Canva enables creativity with AI
 
 A conversation with Cameron Adams, Chief Product Officer and Co-founder of Canva.
 
+![OpenAI - Executive Function](https://images.ctfassets.net/kftzwdyauwt9/6powqwohrGMpUcXCfscDbg/1806b5a82e292d9ca6bae0d52523ee30/EF_Ep6_Website_Card_16.9.png?w=3840&q=90&fm=webp)
 
-***Our Executive Function series features perspectives from leaders driving transformation through AI.***
+**Our Executive Function series features perspectives from leaders driving transformation through AI.**
 
 Launched in 2013, Canva is an online design and visual communication platform with a mission to empower everyone in the world to design anything and publish anywhere.
 
@@ -36,7 +35,7 @@ This shift from specific, granular use cases to more holistic workflows has open
 
 > “We’re seeing AI be able to help [...] move from those niche use cases into more workflow oriented things, which enable, I think, true partnership between humans and technology.”
 
-[Listen to the audio clip](https://assets.ctfassets.net/kftzwdyauwt9/3zTAXZhGCwbUrQlEJ94sdA/6f58aaafc17fa55926d2929bd83d1ef1/Canva_clip1.wav)
+[Listen to original audio](https://assets.ctfassets.net/kftzwdyauwt9/3zTAXZhGCwbUrQlEJ94sdA/6f58aaafc17fa55926d2929bd83d1ef1/Canva_clip1.wav)
 
 ## Why do you think AI is so crucial to Canva's future, and are there any specific AI-powered technologies or applications you’ve found to be particularly transformative?
 
@@ -68,7 +67,7 @@ Throughout these advancements we always place people at the centre of creativity
 
 > “What we’re increasingly seeing is that now AI can start connecting those bits together. So not just thinking about one individual bit, but how do I get from idea to deck [...]?”
 
-[Listen to the audio clip](https://assets.ctfassets.net/kftzwdyauwt9/3zWpSyJj4S5NUJ9zMbcdyZ/4042be4c11b713c4d436ac00f9babc4e/Canva_clip2.wav)
+[Listen to original audio](https://assets.ctfassets.net/kftzwdyauwt9/3zWpSyJj4S5NUJ9zMbcdyZ/4042be4c11b713c4d436ac00f9babc4e/Canva_clip2.wav)
 
 ## You mentioned that the era of AI experimentation is over. What signals are you seeing that suggest we’ve officially moved into the next phase?
 
@@ -78,7 +77,7 @@ From a recent Canva survey, 78% of marketing leaders said they see AI as a criti
 
 > “It’s very clear that people with AI are going to do way better than people without AI.”
 
-[Listen to the audio clip](https://assets.ctfassets.net/kftzwdyauwt9/5QaQhffkeSORls1TIViPO8/fc361d430e66be68c79d41d9e333d143/Canva_clip3.wav)
+[Listen to original audio](https://assets.ctfassets.net/kftzwdyauwt9/5QaQhffkeSORls1TIViPO8/fc361d430e66be68c79d41d9e333d143/Canva_clip3.wav)
 
 ## You’ve touched on AI's potential to support artists—could you elaborate on how you see AI impacting artistic recognition, like possibly helping someone win a Grammy?
 
@@ -92,4 +91,4 @@ Building a successful business still relies on understanding your customer and s
 
 It’s about finding the right problem to solve and ensuring there’s a real customer base that will benefit from your solution. Ultimately, passion and persistence are just as important as the technology you use.
 
-*Canva uses OpenAI’s APIs to build parts of Magic Studio, a suite of AI products which make it easy to turn words, visuals, and ideas into extraordinary designs. **Canva also uses ChatGPT Enterprise across the company.** OpenAI and Canva are working together to make design innovation accessible to all.*
+*Canva uses OpenAI’s APIs to build parts of Magic Studio, a suite of AI products which make it easy to turn words, visuals, and ideas into extraordinary designs. Canva also uses ChatGPT Enterprise across the company. OpenAI and Canva are working together to make design innovation accessible to all.*

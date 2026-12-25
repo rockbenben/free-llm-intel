@@ -5,23 +5,18 @@ original_title: OpenAI nonprofit jam
 url: https://openai.com/global-affairs/openai-nonprofit-jam
 date: 2025-07-17
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 871fdaf3e68d
+body_sha: c03c151438a2
 ---
-
-July 17, 2025
-
-Global Affairs
-
-# OpenAI nonprofit jam
 
 Bringing together 1,000 nonprofit leaders across the US to build with AI
 
+![Soft pink and peach gradient background with hints of green, creating an abstract, blurred effect.](https://images.ctfassets.net/kftzwdyauwt9/3Ao5sZOri1hbXxPosarb8m/b9e4a379ab038a835541c7a7c4feacf8/oai_GA_Stories_16.9__2_.png?w=3840&q=90&fm=webp)
 
-***Update on August 14, 2025:****
-Our after-action report features highlights from the Nonprofit Jam, including participant use cases, suggestions to improve future events, and key takeaways on AI adoption for nonprofits. A copy of the report is available *[*here*](https://cdn.openai.com/pdf/oai_nonprofit-jam-report.pdf)*.*
+**Update on August 14, 2025:**
+*Our after-action report features highlights from the Nonprofit Jam, including participant use cases, suggestions to improve future events, and key takeaways on AI adoption for nonprofits. A copy of the report is available* [*here*](https://cdn.openai.com/pdf/oai_nonprofit-jam-report.pdf)*.*
 
 At OpenAI, we build tools to help people solve hard problems—including nonprofits working on the frontlines of their communities. These organizations make a difference for people every day, whether it’s supporting jobseekers trying to find work, helping patients enroll at health clinics, expanding access to education, or connecting people to stable housing. Yet many of these groups operate with limited staff, tight budgets, and little time to explore new technologies that could aid them in their work.
 
@@ -33,11 +28,11 @@ Crucially, those gains will only come if AI companies first listen to the organi
 
 Prior to the event, participants will have access to an [online resource hub](https://academy.openai.com/home/collections/3-steps-to-ai-literacy-for-nonprofits-2025-06-30) on OpenAI Academy to help them learn the basics of AI and prepare for the Nonprofit Jam. Afterward, they’ll join an online community where they can continue learning, connect with peers, and expand on what they started.
 
-The event builds on the success of our [1,000-Scientist AI Jam⁠](https://openai.com/global-affairs/1000-scientist-ai-jam-session/) earlier this year, which brought US national labs researchers together to explore how AI can help advance scientific discovery. Across both efforts, we’re putting powerful AI tools directly into the hands of experts tackling some of our biggest challenges, and learning from how they put these tools to work.
+The event builds on the success of our [1,000-Scientist AI Jam](https://openai.com/global-affairs/1000-scientist-ai-jam-session/) earlier this year, which brought US national labs researchers together to explore how AI can help advance scientific discovery. Across both efforts, we’re putting powerful AI tools directly into the hands of experts tackling some of our biggest challenges, and learning from how they put these tools to work.
 
 OpenAI is providing every Nonprofit Jam participant with 12 months of free access to ChatGPT Plus to support their ongoing work. And in August, we’ll publish a short report with key insights, case studies, and lessons learned to showcase how nonprofits are beginning to integrate AI into their day-to-day work. OpenAI is governed by a nonprofit, so we’re built to prioritize long-term impact and broad public benefit over short-term gains—and to ensure our work impacts the needs of people and organizations everywhere.
 
-*“Nonprofits are often first to step up when communities face tough challenges, but they’re usually the last to benefit from transformative and disruptive new technologies. The Nonprofit Jam flips that script – ensuring nonprofits have access to our leading AI tools. It’s about democratizing innovation so that AI’s benefits reach as many people as possible, not just a select few.” ***– Chris Lehane, Chief Global Affairs Officer, OpenAI**
+*“Nonprofits are often first to step up when communities face tough challenges, but they’re usually the last to benefit from transformative and disruptive new technologies. The Nonprofit Jam flips that script – ensuring nonprofits have access to our leading AI tools. It’s about democratizing innovation so that AI’s benefits reach as many people as possible, not just a select few.”* **– Chris Lehane, Chief Global Affairs Officer, OpenAI**
 
 *“The Nonprofit Jam is a chance to give community leaders the tools, skills, and mindsets to strengthen connection, collaboration, and impact. By combining proven approaches and new ways of working, nonprofits can model how to best use AI to solve real-world challenges.”* **– Stephanie Cornell, Executive Director, Walton Family Foundation**
 
@@ -52,10 +47,8 @@ At each of the 10 Nonprofit Jam locations, regional nonprofit partners and commu
 - Columbus, OH – [The Columbus Foundation](https://columbusfoundation.org/)
 - New York City, NY – [Robin Hood](https://robinhood.org/)
 - Wilmington, DE – [Tech Impact](https://techimpact.org/) and [Delaware Alliance for Nonprofit Advancement](https://delawarenonprofit.org/) (DANA)
-- Bentonville, AR – [Heartland Forward](https://heartlandforward.org/)
+- Bentonville, AR – [Heartland Forward ](https://heartlandforward.org/)
 
 We want to thank the Decoded Futures, National Center for Civic Innovation, and the Fund for the City of New York for supporting the event and sharing their insights on how nonprofits can adopt and leverage technology with participants.
 
 This initiative reflects our commitment to ensuring that the benefits of AI are accessible to everyone. We’re excited to learn from today's participants and to continue building tools that empower communities and expand opportunity.
-
-- [2025](https://openai.com/news/?tags=2025)

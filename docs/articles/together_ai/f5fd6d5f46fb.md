@@ -5,12 +5,16 @@ original_title: "How a global fintech scaled coding agent traffic with Dedicated
 url: https://www.together.ai/blog/global-fintech-scales-coding-agent-traffic-with-dedicated-model-inference
 date: 2026-09-18
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: de2367dcbb51
+body_sha: 944d7042ca32
 ---
+
+# 一家全球金融科技公司如何用 Dedicated Model Inference 扩展编码 Agent 流量
+
+作者：Ankit Goyal | 2026 年 9 月 18 日
 
 ## 摘要
 

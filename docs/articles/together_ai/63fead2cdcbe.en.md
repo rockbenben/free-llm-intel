@@ -5,12 +5,11 @@ original_title: Together AI adds native SkyPilot support for GPU Clusters
 url: https://www.together.ai/blog/skypilot-gpu-clusters
 date: 2026-12-21
 lang: en
-captured: 2026-12-23
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: c75e2f9dcf40
+body_sha: c7c5abf634db
 ---
-
 
 GPU Clusters
 
@@ -20,8 +19,7 @@ Published 12/21/2026
 
 Connect a Together GPU Cluster to SkyPilot with one command and run training, RL, batch inference, and serving on it in minutes.
 
-- AuthorsVinamra Jain (Together AI), Romil Bhardwaj (SkyPilot), Hope Wang (SkyPilot)
-- Links in this article[Together GPU Clusters](https://www.together.ai/gpu-clusters)[Together AI: SkyPilot Integration](https://docs.together.ai/docs/skypilot-on-gpu-clusters)[SkyPilot: installation guide, Together AI](https://docs.skypilot.ai/en/latest/getting-started/installation.html#together-ai)[SkyPilot: examples library](https://docs.skypilot.ai/en/latest/examples/index.html)
+By Vinamra Jain (Together AI), Romil Bhardwaj (SkyPilot), Hope Wang (SkyPilot)
 
 Summary
 
@@ -172,5 +170,3 @@ Run SkyPilot on Together GPU Clusters
 Connect a cluster to SkyPilot with one command and run training, RL, batch inference, and serving on it.
 
 Explore GPU Clusters
-
-## Related articles

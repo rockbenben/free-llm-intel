@@ -1,24 +1,19 @@
 ---
 vendor: together_ai
 title: Announcing our $800M Series C to accelerate the shift to open-source AI
-original_title: 
+original_title:
 url: https://www.together.ai/blog/announcing-our-series-c
 date: 2026-07-01
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 266519b33406
+body_sha: b9d5ebc91832
 ---
-
-
-Company
-
-Published 7/1/2026
 
 # Announcing our $800M Series C to accelerate the shift to open-source AI
 
-- AuthorsVipul Ved Prakash
+By Vipul Ved Prakash | 2026-07-01
 
 Four years ago, my co-founders and I started Together AI because we saw generative AI as a turning point for human progress. We believed this generational technology should be open and abundantly available, not controlled by a handful of companies.
 
@@ -43,5 +38,3 @@ I am proud of the platform we have built that offers choice, control, advantaged
 To our customers, team, and investors: thank you for believing in this vision and helping us bring it to life. This milestone is certainly worth celebrating, but it feels far more like a beginning. We remain in the earliest days of a technological transformation that will reshape every industry.
 
 If our vision resonates with you, reach out — we are hiring across engineering, research, product, and go-to-market.
-
-## Related articles

@@ -5,30 +5,15 @@ original_title: Announcing Native Sandboxing in Ray
 url: https://anyscale.com/blog/announcing-native-sandboxing-in-ray
 date: 2026-08-25
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: d61f1188f5dc
+body_sha: 15f2c2b8a8b3
 ---
-
 
 # Announcing Native Sandboxing in Ray
 
-By
-
-Philipp Moritz
-
-,
-
-Andrew Sy Kim (Google)
-
-and
-
-Xinyu Zhang
-
-|
-
-August 25, 2026
+By [Philipp Moritz](https://www.anyscale.com/blog?author=philipp-moritz), [Andrew Sy Kim (Google)](https://www.anyscale.com/blog?author=andrew-sy-kim-google) and [Xinyu Zhang](https://www.anyscale.com/blog?author=xinyu-zhang) | August 25, 2026
 
 Agentic RL requires running large numbers of isolated environments that execute model-generated code. Today, teams building these workloads with Ray typically either rely on a hosted sandbox provider or build and operate a separate sandboxing system alongside their Ray cluster.
 
@@ -42,13 +27,13 @@ The division of responsibilities is simple: **Ray handles orchestration and scal
 
 Because sandboxes are scheduled as part of a Ray cluster, they participate in the same resource management and autoscaling system as the rest of the workload. On Google Kubernetes Engine, we have scaled this architecture to 100,000 sandboxes in 20 seconds across thousands of nodes.
 
-## LinkSandboxes as Ray Primitives
+## Sandboxes as Ray Primitives
 
 Ray has become a common runtime for orchestrating post-training workloads. Frameworks including veRL, NeMo-RL, SLIME, MILES, and SkyRL already use Ray to coordinate distributed trainers, inference engines, rollout workers, and other components.
 
 When we designed Ray Sandboxing, an important goal was to make it fit naturally into the existing Ray programming model rather than introduce a separate abstraction for isolated execution. A sandbox has many of the same properties as other resources managed by Ray: it needs to be placed on a machine, assigned resources, created and destroyed, recovered from failures, and scaled with the surrounding workload. This led us to represent each high-level sandbox through a Ray Actor:
 
-Ray Cluster
+![Ray Cluster](https://images.ctfassets.net/xjan103pcp94/1V93sS4PlzGnT8MBYIIUn1/097504842e56194486f990e93f403c28/Ray_Cluster.png)
 
 The Ray scheduler decides which node should run a sandbox and reserves the corresponding CPU and memory resources. The sandbox Actor manages its lifecycle, while gVisor provides the isolated execution environment on that node.
 
@@ -111,7 +96,7 @@ print(result.stdout)
 ray.get(pool.close.remote())
 ```
 
-## LinkScaling to 100,000 Sandboxes
+## Scaling to 100,000 Sandboxes
 
 Integrating sandboxing into Ray becomes especially useful when the number of environments grows.
 
@@ -121,9 +106,9 @@ With Ray Sandboxes, environment placement is simply another scheduling problem f
 
 When running Ray on Google Kubernetes Engine, we have scaled the system to 100,000 gVisor sandboxes in 20 seconds, distributed across thousands of nodes.
 
-Sandbox Creation Time vs. Scale
+![Sandbox Creation Time vs. Scale](https://images.ctfassets.net/xjan103pcp94/3KVZdYpRqXwDDouc3Wl9dm/3086260d0c28472e36eae1c61f4a739e/Sandbox_Creation_Time_vs._Scale.png)
 
-## LinkWhy gVisor?
+## Why gVisor?
 
 Running model-generated code means treating the code inside the environment as untrusted.
 
@@ -135,13 +120,13 @@ This combination is particularly useful for agentic workloads: environments rema
 
 gVisor also provides sub-second sandbox startup and low per-sandbox memory overhead, making it possible to use sandboxes as relatively fine-grained distributed resources.
 
-## LinkCommon Patterns for Real-World Workloads
+## Common Patterns for Real-World Workloads
 
 Creating an isolated process is only one part of running real agent workloads. Environments often need different network policies, files and artifacts need to move between the agent and the sandbox, and external systems need a way to invoke sandboxed execution.
 
 Ray Sandboxing includes primitives for each of these patterns.
 
-### Link1. Network isolation
+### 1. Network isolation
 
 Not every sandbox needs the same level of connectivity. An agent may need internet access to call APIs or install packages, while an evaluator running untrusted code should stay isolated. Ray supports four network modes:
 
@@ -162,7 +147,7 @@ sb = sandbox.create(
 ray.get(sb.exec.remote("pip install requests"))
 ```
 
-### Link2. Move files and state
+### 2. Move files and state
 
 In real workloads, you usually need to move more than command strings into a sandbox. For small files, you can read and write bytes directly through the Actor. For larger directory trees, use an archive to preserve permissions, symlinks, and empty directories. Because file transfers go through Ray, they work even when the sandbox runs on a different physical node.
 
@@ -179,7 +164,7 @@ ray.get(
 )
 ```
 
-### Link3. Expose sandboxed execution through MCP
+### 3. Expose sandboxed execution through MCP
 
 Ray Sandboxes can also sit behind an MCP tool, giving MCP-compatible agents a safe way to execute untrusted code without exposing the host environment. The agent only interacts with the tool. Ray and gVisor handle the isolation underneath.
 
@@ -204,7 +189,7 @@ def run_python(code: str) -> str:
     return result.stdout if result.exit_code == 0 else result.stderr
 ```
 
-### Link4. Reduce sandbox privileges
+### 4. Reduce sandbox privileges
 
 For stricter isolation, pass `capabilities=[]` to remove Linux capabilities from the sandbox. Even a root user inside it will then be unable to perform operations such as chown, mknod, or opening raw sockets. If you need lower-level control, `_oci_spec_transform_fn` lets you modify the OCI spec before it reaches gVisor. For example, to remove capabilities or enforce process limits:
 
@@ -229,13 +214,13 @@ sb_id = runtime.create(
 )
 ```
 
-## LinkRun Ray Sandboxes with harbor
+## Run Ray Sandboxes with harbor
 
 [Harbor](https://github.com/harbor-framework/harbor) is a framework for evaluating coding agents such as Claude Code, OpenHands, and Codex CLI on benchmarks including SWE-Bench and Terminal-Bench. Each trial runs inside an isolated task environment.
 
 Ray Sandbox is available as a [native Harbor environment](https://github.com/harbor-framework/harbor/pull/2785). Run Harbor in a Ray cluster, and trials run their task images under gVisor on your own nodes, with the task's network policy enforced by the sandbox.
 
-### LinkInstall and Run
+### Install and Run
 
 Using Harbor with Ray Sandboxing requires Ray 2.58+ and `runsc` [installed](https://gvisor.dev/docs/user_guide/install/) on the Ray base image.
 
@@ -251,7 +236,7 @@ harbor run --dataset terminal-bench@2.0 \
  --n-concurrent 32
 ```
 
-### LinkStatus and Performance
+### Status and Performance
 
 Tasks with a public `[environment].docker_image` (e.g., MedAgentBench) work out of the box. Benchmarks like Terminal-Bench or SWE-Bench require per-task images to be published to a reachable registry. Compose, GPU, or allowlist-based tasks are currently rejected.
 
@@ -262,7 +247,7 @@ Performance metrics on a single 14-CPU dev VM:
 
 Throughput is typically memory-bound per node and scales horizontally via the Ray autoscaler per cluster.
 
-### LinkHow it works
+### How it works
 
 Harbor's environment model maps directly onto Ray Sandbox:
 
@@ -272,13 +257,13 @@ Harbor's environment model maps directly onto Ray Sandbox:
 - **Resources:** Harbor resource requests become Ray scheduling reservations, while runtime limits are enforced inside the sandbox.
 - **Networking:** Harbor's no-network policy maps to network="none". Attempts to override it with broader access are rejected before sandbox creation.
 
-### LinkWhat's Next
+### What's Next
 
 Ray Sandboxing is currently **experimental**, and there are several areas we would like to develop further with the community.
 
 **REST API Service:** We are planning to implement a REST API so users can interact with sandboxes without requiring Ray as a dependency, and enable separating training and sandboxing clusters and run sandboxes as a service. A prototype is available in [this PR](https://github.com/ray-project/ray/pull/65633).
 
-**GPU support. **Ray is already widely used for scheduling mixed CPU and GPU workloads and gVisor [works well with GPUs](https://gvisor.dev/docs/user_guide/gpu/). We would like GPU-backed sandboxes to work out of the box as workloads such as kernel generation and RSI become increasingly important.
+**GPU support.** Ray is already widely used for scheduling mixed CPU and GPU workloads and gVisor [works well with GPUs](https://gvisor.dev/docs/user_guide/gpu/). We would like GPU-backed sandboxes to work out of the box as workloads such as kernel generation and RSI become increasingly important.
 
 **Docker support inside the sandbox.** Some agent tasks themselves expect access to Docker. [gVisor supports running Docker](https://gvisor.dev/docs/tutorials/docker-in-gvisor/) inside a sandbox, and we would like to document and test a configuration that works naturally with Ray Sandboxing.
 
@@ -288,7 +273,7 @@ Ray Sandboxing is currently **experimental**, and there are several areas we wou
 
 If you are interested in any of these projects or have feedback about them, we would love to hear from you (e.g. by creating a github issue or PR).
 
-## LinkTry it
+## Try it
 
 [Ray Sandboxing](https://docs.ray.io/en/master/ray-core/sandboxes.html) is available experimentally starting with **Ray 2.58**.
 
@@ -299,45 +284,3 @@ See the [Ray Sandboxing Guide](https://docs.ray.io/en/master/cluster/kubernetes/
 For feedback, feature requests, or contributions, join the discussion on [GitHub](https://github.com/ray-project/ray/issues/65352).
 
 Our goal is to make sandboxed environments feel like any other distributed primitive in Ray: easy to create, easy to scale, and easy to compose with the rest of an agentic workload.
-
-#### Table of contents
-
-- [Sandboxes as Ray Primitives](https://www.anyscale.com/blog/announcing-native-sandboxing-in-ray#sandboxes-as-ray-primitives)
-- [Scaling to 100,000 Sandboxes](https://www.anyscale.com/blog/announcing-native-sandboxing-in-ray#scaling-to-100,000-sandboxes)
-- [Why gVisor?](https://www.anyscale.com/blog/announcing-native-sandboxing-in-ray#why-gvisor?)
-- [Common Patterns for Real-World Workloads](https://www.anyscale.com/blog/announcing-native-sandboxing-in-ray#common-patterns-for-real-world-workloads)
-- [1. Network isolation](https://www.anyscale.com/blog/announcing-native-sandboxing-in-ray#1.-network-isolation)
-- [2. Move files and state](https://www.anyscale.com/blog/announcing-native-sandboxing-in-ray#2.-move-files-and-state)
-- [3. Expose sandboxed execution through MCP](https://www.anyscale.com/blog/announcing-native-sandboxing-in-ray#3.-expose-sandboxed-execution-through-mcp)
-- [4. Reduce sandbox privileges](https://www.anyscale.com/blog/announcing-native-sandboxing-in-ray#4.-reduce-sandbox-privileges)
-- [Run Ray Sandboxes with harbor](https://www.anyscale.com/blog/announcing-native-sandboxing-in-ray#run-ray-sandboxes-with-harbor)
-- [Install and Run](https://www.anyscale.com/blog/announcing-native-sandboxing-in-ray#install-and-run)
-- [Status and Performance](https://www.anyscale.com/blog/announcing-native-sandboxing-in-ray#status-and-performance)
-- [How it works](https://www.anyscale.com/blog/announcing-native-sandboxing-in-ray#how-it-works)
-- [What's Next](https://www.anyscale.com/blog/announcing-native-sandboxing-in-ray#what's-next)
-- [Try it](https://www.anyscale.com/blog/announcing-native-sandboxing-in-ray#try-it)
-
-#### Sharing
-
-#### Tags
-
-#### Sign up for product updates
-
-#### Recommended content
-
-#### Ray Summit 2026: Physical AI, RL, and the infrastructure that runs them all
-
-
-#### Scaling Ray for AI workloads to 10k node clusters
-
-
-#### Optimizing LLM Serving Efficiency: Moving Beyond KV Cache Reuse to Token-Load Awareness with Ray Serve LLM
-
-
-## Explore Anyscale today
-
-Build, run, and scale any AI workload on Ray with a multi-cloud platform built for production AI.
-
-Start for Free
-
-Talk to an expert

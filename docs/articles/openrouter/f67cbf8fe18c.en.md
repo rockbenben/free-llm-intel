@@ -5,17 +5,13 @@ original_title: How to Build a Voice AI Agent
 url: https://openrouter.ai/blog/tutorials/build-voice-ai-agent
 date: 2026-11-10
 lang: en
-captured: 2026-11-11
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 5194417ae133
+body_sha: 99f9291e3a05
 ---
 
-# How to Build a Voice AI Agent
-
-OpenRouter ·11/10/2026
-
-![How to Build a Voice AI Agent](https://openrouter.ai/blog/images/build-voice-ai-agent.png)![How to Build a Voice AI Agent](https://openrouter.ai/blog/images/build-voice-ai-agent-dark.png)
+![How to Build a Voice AI Agent](https://openrouter.ai/blog/images/build-voice-ai-agent.png)
 
 A voice agent needs to do more than generate a good answer. It must understand what someone said, decide what to do, call any needed tools, and start speaking again before the pause gets awkward.
 
@@ -42,7 +38,7 @@ To reduce that wait, we can start generating speech before the LLM finishes its 
 
 For this build, we’ll use our [speech-to-text API](https://openrouter.ai/docs/guides/overview/multimodal/stt) to transcribe the caller, [Chat Completions with tool calling](https://openrouter.ai/docs/guides/features/tool-calling) to handle the conversation and bookings, and our [text-to-speech API](https://openrouter.ai/docs/guides/overview/multimodal/tts) to generate the spoken response.
 
-The transcription API returns text as JSON, while the speech API returns audio bytes. Our Python example will save the generated audio as WAV files, and later we’ll use LiveKit to handle live audio and interruptions.
+The transcription API returns text as JSON, while the [speech API returns audio bytes](https://openrouter.ai/blog/tutorials/text-to-speech/). Our Python example will save the generated audio as WAV files, and later we’ll use LiveKit to handle live audio and interruptions.
 
 ## Build the voice agent in Python
 
@@ -417,7 +413,7 @@ The ElevenLabs prices above included a 50% launch discount that ended on October
 
 The cost breakdown is still useful. In this conversation, TTS accounted for about 90% of our spending, so keeping the agent’s spoken responses short would have a greater impact on cost than making small reductions to LLM token usage.
 
-You can also track what individual requests actually cost. Transcription responses include usage.cost, while speech responses provide an X-Generation-Id header that you can use to retrieve the cost through our [generation metadata API](https://openrouter.ai/docs/api/api-reference/generations/get-generation).
+You can also track what individual requests actually cost. [Transcription responses include usage.cost](https://openrouter.ai/blog/tutorials/transcription-on-openrouter/), while speech responses provide an X-Generation-Id header that you can use to retrieve the cost through our [generation metadata API](https://openrouter.ai/docs/api/api-reference/generations/get-generation).
 
 ## Which speech-to-text model should you use?
 
@@ -472,7 +468,7 @@ Six representative results are shown below:
 | **Model** | **Median server time to first byte** | **Test-date cost/million characters** |
 | --- | --- | --- |
 | Grok Voice TTS 1.0 | 80 ms | $15 |
-| Kokoro 82M | 98 ms | $0.62 |
+| Kokoro 82M | 98 ms | $0.99 (current price; $0.62 on the test date) |
 | Deepgram Aura-2 | 236 ms | $30 |
 | Eleven Flash v2.5 | 275 ms | $20 promotional |
 | Eleven v4 Turbo | 1,245 ms | $20 promotional |

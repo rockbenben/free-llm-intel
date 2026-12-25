@@ -5,18 +5,14 @@ original_title: LLM API Key Leaked? What to Do Now
 url: https://openrouter.ai/blog/tutorials/llm-api-key-leaked
 date: 2026-12-08
 lang: zh
-captured: 2026-12-08
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: ebcc60d8bf51
+body_sha: 8433be9bac25
 ---
 
-# LLM API key 泄露了？现在该做什么
-
-OpenRouter ·12/8/2026
-
-![LLM API Key Leaked? What to Do Now](https://openrouter.ai/blog/images/llm-api-key-leaked.png)![LLM API Key Leaked? What to Do Now](https://openrouter.ai/blog/images/llm-api-key-leaked-dark.png)
+![LLM API Key Leaked? What to Do Now](https://openrouter.ai/blog/images/llm-api-key-leaked.png)
 
 如果你的 LLM API key 泄露在了公开仓库、客户端 bundle 或者部署日志里，那么任何拿到这串字符的人，都能在你的 key 失效之前把额度花掉。在 OpenRouter 上，一个没有额度上限的 key 可以花光你的全部余额，其中也包括自动充值进来的那部分。
 
@@ -75,7 +71,7 @@ OpenRouter ·12/8/2026
 
 明文 key 只会返回一次。请把它存进环境变量或者密钥管理器，绝不要放进代码库里。你无法给已有的 key 追加有效期，因为更新 endpoint 并没有 expires_at 字段，所以老 key 只能替换掉。
 
-**4. 给每一个 key 都设上消费上限和有效期**
+## 4. 给每一个 key 都设上消费上限和有效期
 
 我们建议给每一个 key 都设一个额度上限，并把它与有效期以及下面这些账号级控制结合起来。
 

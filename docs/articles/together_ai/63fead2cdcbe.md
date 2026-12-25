@@ -5,23 +5,18 @@ original_title: Together AI adds native SkyPilot support for GPU Clusters
 url: https://www.together.ai/blog/skypilot-gpu-clusters
 date: 2026-12-21
 lang: zh
-captured: 2026-12-23
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 8b24d1fab890
+body_sha: 91208b8ac990
 ---
-
-GPU 集群
-
-发布于 2026 年 12 月 21 日
 
 # Together AI 增加了对 GPU 集群的原生 SkyPilot 支持
 
-只需一条命令，即可将 Together GPU 集群接入 SkyPilot，并在几分钟内完成训练、强化学习、批量推理和模型服务的启动。
+作者：Vinamra Jain (Together AI), Romil Bhardwaj (SkyPilot), Hope Wang (SkyPilot)
 
-- 作者：Vinamra Jain（Together AI）、Romil Bhardwaj（SkyPilot）、Hope Wang（SkyPilot）
-- 本文链接：[Together GPU 集群](https://www.together.ai/gpu-clusters)[Together AI：SkyPilot 集成](https://docs.together.ai/docs/skypilot-on-gpu-clusters)[SkyPilot：Together AI 安装指南](https://docs.skypilot.ai/en/latest/getting-started/installation.html#together-ai)[SkyPilot：示例库](https://docs.skypilot.ai/en/latest/examples/index.html)
+只需一条命令，即可将 Together GPU 集群接入 SkyPilot，并在几分钟内完成训练、强化学习、批量推理和模型服务的启动。
 
 摘要
 
@@ -172,5 +167,3 @@ Together GPU 集群
 只需一条命令，即可将集群接入 SkyPilot，并在其上运行训练、强化学习、批量推理与模型服务。
 
 探索 GPU 集群
-
-## 相关文章

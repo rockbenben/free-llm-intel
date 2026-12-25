@@ -5,21 +5,22 @@ original_title: OpenAI Gym Beta
 url: https://openai.com/index/openai-gym-beta
 date: 2016-04-27
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: b29beb08a7f4
+body_sha: bf72bd306d19
 translator: agent
 ---
-
-2016 年 4 月 27 日
-
 
 # OpenAI Gym 公测版
 
 
 
-加载中……
+[阅读论文](https://arxiv.org/abs/1606.01540)
+
+![OpenAI Gym 公测版封面。](https://images.ctfassets.net/kftzwdyauwt9/68408b65-762f-4f71-2d3c9b2dc1da/0d9e1323c7225802bf1fd1ac15b5ad80/image-17.webp?w=3840&q=90&fm=webp)
+
+*历史公告：以下内容反映 2016 年公开测试时的功能和活动。*
 
 我们发布 OpenAI Gym 的公开测试版，这是一个用于开发和比较强化学习（RL）算法的工具包。它由一套不断扩充的环境（从仿真机器人到雅达利游戏）以及一个用于比较和复现结果的网站组成。
 
@@ -34,7 +35,7 @@ OpenAI Gym 兼容用任何框架编写的算法，比如 [Tensorflow](https://ww
 强化学习（RL）是机器学习中关注决策与运动控制的分支。它研究一个智能体如何学会在复杂、不确定的环境中达成目标。它之所以令人兴奋，有两个原因：
 
 - **RL 非常通用，涵盖一切需要做一连串决策的问题**：比如控制机器人的电机让它能[跑](https://gym.openai.com/envs/Humanoid-v0)和[跳](https://gym.openai.com/envs/Hopper-v0)、做定价和库存管理这类商业决策，或者玩[电子游戏](https://gym.openai.com/envs#atari)和[棋盘游戏](https://gym.openai.com/envs#board_game)。RL 甚至能应用于带有[序列](http://arxiv.org/abs/1511.06732)[或](http://arxiv.org/abs/0907.0786)[结构化](http://arxiv.org/abs/1601.01705)输出的监督学习问题。
-- **RL 算法已经在许多高难度环境里取得了不错的成绩**。RL 历史悠久，但在深度学习近期进展之前，它需要大量针对具体问题的工程。DeepMind 的[雅达利成果](https://deepmind.com/dqn.html)、来自 [Pieter Abbeel⁠](https://openai.com/index/welcome-pieter-and-shivon/) 团队的 [BRETT](http://news.berkeley.edu/2015/05/21/deep-learning-robot-masters-skills-via-trial-and-error/)，以及 [AlphaGo](https://googleblog.blogspot.com/2016/01/alphago-machine-learning-game-go.html) 都用到了深度 RL 算法，这些算法对环境做了很少的假设，因此可以迁移到其他场景。
+- **RL 算法已经在许多高难度环境里取得了不错的成绩**。RL 历史悠久，但在深度学习近期进展之前，它需要大量针对具体问题的工程。DeepMind 的[雅达利成果](https://deepmind.com/dqn.html)、来自 [Pieter Abbeel](https://openai.com/index/welcome-pieter-and-shivon/) 团队的 [BRETT](http://news.berkeley.edu/2015/05/21/deep-learning-robot-masters-skills-via-trial-and-error/)，以及 [AlphaGo](https://googleblog.blogspot.com/2016/01/alphago-machine-learning-game-go.html) 都用到了深度 RL 算法，这些算法对环境做了很少的假设，因此可以迁移到其他场景。
 
 不过，RL 研究也被两个因素拖慢了：
 
@@ -47,11 +48,11 @@ OpenAI Gym 就是同时解决这两个问题的一次尝试。
 
 OpenAI Gym 提供一套多样化的环境，从简单到困难，涉及许多不同类型的数据。我们一开始包含以下这些集合：
 
-- [经典控制](https://gym.openai.com/envs#classic_control)和 [玩具文字](https://gym.openai.com/envs#toy_text)：完成小规模任务，大多来自 RL 文献。它们在这里是为了帮你入门。
+- [经典控制](https://gym.openai.com/envs#classic_control)和 [简单文本环境](https://gym.openai.com/envs#toy_text)：完成小规模任务，大多来自 RL 文献。它们在这里是为了帮你入门。
 - [算法](https://gym.openai.com/envs#algorithmic)：执行计算，比如多位数相加、反转序列。也许有人会说这些任务对计算机来说很简单。难点在于纯粹从样例中学出这些算法。这些任务有个好性质：通过改变序列长度就能方便地调节难度。
 - [雅达利](https://gym.openai.com/envs#atari)：玩经典雅达利游戏。我们集成了 [Arcade Learning Environment](http://www.arcadelearningenvironment.org/)（它对强化学习研究影响很大），并以[易于安装](https://github.com/openai/gym#atari)的形式提供。
-- [棋盘游戏](https://gym.openai.com/envs#board_games)：在 9x9 和 19x19 棋盘上玩围棋。双人对弈与我们收录的其他设定有本质不同，因为有一个对手在和你博弈。在我们的首个版本里，提供了一个由 [Pachi](http://pachi.or.cz/) 提供的固定对手，我们之后可能加入其他对手（欢迎提交补丁！）。我们也很可能扩展 OpenAI Gym，让多玩家游戏获得一等公民支持。
-- [2D 和 3D 机器人](https://gym.openai.com/envs#mujoco)：在仿真中控制机器人。这些任务使用 [MuJoCo](https://www.mujoco.org/) 物理引擎，它就是为快速而精确的机器人仿真设计的。其中收录了 UC Berkeley 研究者近期一个[基准](http://arxiv.org/abs/1604.06778)里的一些环境（他们正好今年夏天[加入我们⁠](https://openai.com/index/team-plus-plus/)）。MuJoCo 是专有软件，但提供[免费试用](https://www.roboti.us/trybuy.html)许可。
+- [棋盘游戏](https://gym.openai.com/envs#board_games)：在 9x9 和 19x19 棋盘上玩围棋。双人对弈与我们收录的其他设定有本质不同，因为有一个对手在和你博弈。在我们的首个版本里，提供了一个由 [Pachi](http://pachi.or.cz/) 提供的固定对手，我们之后可能加入其他对手（欢迎提交补丁！）。我们也很可能扩展 OpenAI Gym，让多玩家游戏获得原生支持。
+- [2D 和 3D 机器人](https://gym.openai.com/envs#mujoco)：在仿真中控制机器人。这些任务使用 [MuJoCo](https://www.mujoco.org/) 物理引擎，它就是为快速而精确的机器人仿真设计的。其中收录了 UC Berkeley 研究者近期一个[基准](http://arxiv.org/abs/1604.06778)里的一些环境（他们正好今年夏天[加入我们](https://openai.com/index/team-plus-plus/)）。MuJoCo 是专有软件，但提供[免费试用](https://www.roboti.us/trybuy.html)许可。
 
 随着时间推移，我们计划大幅扩充这套环境集合，非常欢迎社区贡献。
 
@@ -67,7 +68,7 @@ OpenAI Gym 提供一套多样化的环境，从简单到困难，涉及许多不
 
 - [NVIDIA](http://www.nvidia.com/)：与 John 的技术[问答](https://devblogs.nvidia.com/parallelforall/train-reinforcement-learning-agents-openai-gym)。
 - [Nervana](http://www.nervanasys.com/)：一个 [DQN OpenAI Gym 智能体](http://www.nervanasys.com/openai)的实现。
-- [亚马逊云服务（AWS）](https://aws.amazon.com/)：为部分 OpenAI Gym 用户提供 250 美元的抵扣券。如果你有一个能证明算法潜力的评测、却受资源限制无法放大规模，[给我们发邮件⁠](mailto:gym@openai.com)领一张抵扣券。（先到先得！）
+- [亚马逊云服务（AWS）](https://aws.amazon.com/)：为部分 OpenAI Gym 用户提供 250 美元的抵扣券。如果你有一个能证明算法潜力的评测、却受资源限制无法放大规模，[给我们发邮件](mailto:gym@openai.com)申请抵扣券。（当时的活动，数量有限。）
 
 在公测期间，我们在收集反馈，看怎样把它做成一个对研究更好的工具。如果你想帮忙，可以在每个环境上试着推进业界最先进水平、复现别人的结果，甚至实现你自己的环境。也欢迎加入我们的[社区聊天](https://gym.openai.com/chat)！
 

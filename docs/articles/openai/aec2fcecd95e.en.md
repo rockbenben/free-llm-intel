@@ -5,34 +5,21 @@ original_title: GPT-2: 6-month follow-up
 url: https://openai.com/index/gpt-2-6-month-follow-up
 date: 2019-08-20
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 217e015923d5
+body_sha: 7ad7da3a648d
 ---
-
-
-August 20, 2019
-
-Publication
 
 # GPT‑2: 6-month follow-up
 
+[Read paper](https://arxiv.org/abs/1908.09203) · [View code](https://github.com/openai/gpt-2) · [Legal agreement](https://cdn.openai.com/Software%20Access%20Agreement%20Template.docx)
 
-
-
-View code
-
-
-
-Legal agreement
-
-
+![GPT-2 6 Month Follow Up](https://images.ctfassets.net/kftzwdyauwt9/67ab40e4-ca9b-4509-be5089a865ea/097fcea6729c109151e81177db7a4ff2/gpt-2-6-month-follow-up.jpg?w=3840&q=90&fm=webp)
 
 Illustration: Ben Barry
 
-
-We’re releasing the 774 million parameter GPT‑2 language model after the release of our small [124M model⁠](https://openai.com/index/better-language-models/) in February, staged release of our medium [355M model⁠](https://openai.com/index/better-language-models/#update) in May, and subsequent research with partners and the AI community into the model’s potential for misuse and societal benefit. We’re also releasing an open-source legal agreement to make it easier for organizations to initiate model-sharing partnerships with each other, and are publishing a technical report about our experience in coordinating with the wider AI research community on publication norms.
+We’re releasing the 774 million parameter GPT‑2 language model after the release of our small [124M model](https://openai.com/index/better-language-models/) in February, staged release of our medium [355M model](https://openai.com/index/better-language-models/#update) in May, and subsequent research with partners and the AI community into the model’s potential for misuse and societal benefit. We’re also releasing an open-source legal agreement to make it easier for organizations to initiate model-sharing partnerships with each other, and are publishing a technical report about our experience in coordinating with the wider AI research community on publication norms.
 
 ## Key things we’ve learned
 
@@ -59,30 +46,29 @@ We think that a combination of staged release and partnership-based model sharin
 
 ### Timeline
 
-- **January 2019**OpenAI publishes a [blog post⁠](https://openai.com/index/better-language-models/) and [paper](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf) on GPT‑2.
+- **January 2019**: OpenAI publishes a [blog post](https://openai.com/index/better-language-models/) and [paper](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf) on GPT‑2.
 Released small parameter (124M) GPT‑2 model.
-- **February 2019**The Partnership on AI co-hosts a dinner with OpenAI to [discuss publication norms](https://www.partnershiponai.org/when-is-it-appropriate-to-publish-high-stakes-ai-research/), then publishes a blog summarizing the discussion.
-- **April 2019**Released medium parameter (355M) model.
+- **February 2019**: The Partnership on AI co-hosts a dinner with OpenAI to [discuss publication norms](https://www.partnershiponai.org/when-is-it-appropriate-to-publish-high-stakes-ai-research/), then publishes a blog summarizing the discussion.
+- **April 2019**: Released medium parameter (355M) model.
 Released dataset of outputs from large-scale models.
 Released a detection baseline to help people understand how to detect outputs of models like GPT‑2.
-The original blog post is [updated⁠](https://openai.com/index/better-language-models/#update) to reflect these changes.
+The original blog post is [updated](https://openai.com/index/better-language-models/#update) to reflect these changes.
 Adam King [launches](https://twitter.com/adamdanielking/status/1125831730848571392?lang=en) “TalktoTransformer.com”, giving people an interface to play with the newly released models.
 Hugging Face releases a conversational AI demo based on GPT‑2 models, discusses some of the ethical considerations in the release decision, and [decides not to release the large GPT‑2 model](https://medium.com/huggingface/ethical-analysis-of-the-open-sourcing-of-a-state-of-the-art-conversational-ai-852113c324b2).
 Researchers with the University of Washington and Allen Institute for AI Research [reveal GROVER](https://arxiv.org/abs/1905.12616), a GPT‑2–style language model; they do not release the large versions of the model, and conduct research into the detection of the outputs of such models.
-- **May 2019**[OpenAI testifies in Congress](https://www.youtube.com/watch?v=tdLS9MlIWOk) about the implications of synthetic media, including a discussion of synthetic text.
+- **May 2019**: [OpenAI testifies in Congress](https://www.youtube.com/watch?v=tdLS9MlIWOk) about the implications of synthetic media, including a discussion of synthetic text.
 DeepMind discusses GPT‑2 and the importance of appropriate publication norms for generative models in their recent [discussion](https://deepmind.com/blog/article/unsupervised-learning) of unsupervised learning.
 OpenAI commences a research collaboration with the [Partnership on AI](https://www.partnershiponai.org/) for publication norms in AI research. We’re trying to work with a diverse set of AI research organizations to come up with questions scientists may want to ask ahead of publication, and potential frameworks they can use to make publication decisions.
-- **June 2019**[DeepTabNine develops a code autocompleter](https://tabnine.com/blog/deep) based on GPT‑2.
+- **June 2019**: [DeepTabNine develops a code autocompleter](https://tabnine.com/blog/deep) based on GPT‑2.
 [Multi-turn Dialogue Response Generation with Autoregressive Transformer Models](https://arxiv.org/abs/1908.01841)
 [GLTR: Statistical Detection and Visualization of Generated Text](https://www.aclweb.org/anthology/P19-3019)
-- **July 2019**Researchers with the Thoughtful Technology Project and the University of Cambridge published a working paper on “[Reducing malicious use of synthetic media research: Considerations and potential release practices for machine learning](https://arxiv.org/abs/1907.11274)”.
+- **July 2019**: Researchers with the Thoughtful Technology Project and the University of Cambridge published a working paper on “[Reducing malicious use of synthetic media research: Considerations and potential release practices for machine learning](https://arxiv.org/abs/1907.11274)”.
 [Hello, It’s GPT‑2—How Can I Help You? Towards the Use of Pretrained Language Models for Task-Oriented Dialogue Systems](https://arxiv.org/abs/1907.05774)
 AI startup AI21 Labs releases [HAIM](https://www.ai21.com/haim-post), a neural text generator; they only release a 345M variant of the model, “equivalent in size to the publicly released versions of Grover and GPT‑2.”
 NVIDIA Research [trains](https://nv-adlr.github.io/MegatronLM) 8.3 billion parameter GPT‑2 model.
 Released larger parameter (774M) model.
 
-
 ## Footnotes
 
-- AHaving these conversations is difficult, as it involves talking candidly about proprietary systems and it’s unclear who to reach out to in specific organizations to discuss such models and what the appropriate processes are for inter-org discussion about unreleased research.
-- BThese samples were generated via a “human-in-the-loop” process meant to simulate contemporary disinformation operations, where a human generated samples and periodically selected some for exposure to people.
+- **A.** Having these conversations is difficult, as it involves talking candidly about proprietary systems and it’s unclear who to reach out to in specific organizations to discuss such models and what the appropriate processes are for inter-org discussion about unreleased research.
+- **B.** These samples were generated via a “human-in-the-loop” process meant to simulate contemporary disinformation operations, where a human generated samples and periodically selected some for exposure to people.

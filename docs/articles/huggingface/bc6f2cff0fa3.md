@@ -5,11 +5,11 @@ original_title: The Technology Behind BLOOM Training
 url: https://huggingface.co/blog/bloom-megatron-deepspeed
 date: 2022-07-14
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: ok
-body_sha: f2fc1cdaac5e
+body_sha: 29c5936b9fc5
 ---
 
 # BLOOM 训练背后的技术
@@ -130,7 +130,7 @@ ZeRO 驱动的数据并行（ZeRO-DP）如这张来自[博客](https://www.micro
 
 在张量并行（TP）中，每块 GPU 只处理张量的一片，只有在需要完整张量的操作中才聚合出完整张量。
 
-本节使用 Megatron-LM 论文 [Efficient Large-Scale Language Model Training on GPU Clusters](https://arxiv.org/abs/2104.04473) 的概念和图。
+本节使用 [Megatron-LM](https://github.com/NVIDIA/Megatron-LM) 论文 [Efficient Large-Scale Language Model Training on GPU Clusters](https://arxiv.org/abs/2104.04473) 的概念和图。
 
 transformer 的主要构件是后接非线性激活 `GeLU` 的全连接 `nn.Linear`。
 

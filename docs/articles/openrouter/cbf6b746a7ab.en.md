@@ -5,15 +5,15 @@ original_title: OpenRouter Outages on February 17 and 19, 2026
 url: https://openrouter.ai/blog/announcements/openrouter-outages-on-february-17-and-19-2026
 date: 2026-02-20
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 91c68c948795
+body_sha: 3fa034536c8b
 ---
 
-# OpenRouter Outages on February 17 and 19, 2026
-
 OpenRouter Engineering ·2/20/2026 · Updated 6/24/2026
+
+![OpenRouter Outages on February 17 and 19, 2026](https://openrouter.ai/blog/images/openrouter-outages-on-february-17-and-19-2026.jpg)
 
 On February 17th and 19th, OpenRouter experienced related outages caused by failures in a third-party caching dependency. A portion of users saw 500 or 401 errors on all API endpoints for 38 minutes starting at 5:27 AM UTC on February 17th, and for 35 minutes starting at 7:36 AM UTC on February 19th. The chatroom was also degraded during these periods.
 
@@ -69,3 +69,5 @@ A core part of OpenRouter’s promise is reliability. We exist to give you a sta
 | 7:38 AM | Internal alert triggered. Response team online and investigating. |
 | 7:42 AM | Cache began to recover with all entries invalidated. Database unable to handle lookup volume. Users started seeing 401 errors. |
 | 8:11 AM | Cache fully repopulated. Service restored. |
+
+> **Archive note:** This records the vendor’s February 2026 incident report and proposed remediation; it is not a guarantee against future outages.

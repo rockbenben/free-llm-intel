@@ -5,19 +5,15 @@ original_title: Modular: What about Triton and Python eDSLs? (Democratizing AI C
 url: https://www.modular.com/blog/democratizing-ai-compute-part-7-what-about-triton-and-python-edsls
 date: 2025-03-26
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: fbd2172298bb
+body_sha: 37a392b13701
 ---
-
-March 26, 2025
-
-# What about Triton and Python eDSLs? (Democratizing AI Compute, Part 7)
 
 Chris Lattner
 
-Series
+![](https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/695e4a79b797374d248a604c_685b353888942852489677ea_685b353702ee9749d4108bda_a6de9e16970ab4f7de8691755b131cd0.webp)
 
 AI compilers struggle with a fundamental tradeoff: they aim to abstract low-level details for usability and scalability, yet modern GenAI workloads demand programmability and hardware control to deliver top performance. CUDA C++ provides this level of control, but it’s notoriously unwieldy and painful to use. Meanwhile, AI development happens in Python—so naturally, the industry has tried to bridge the gap by bringing GPU programming and Python together.
 
@@ -39,17 +35,17 @@ eDSLs work their magic by capturing Python code before it runs and transforming 
 
 Here's a simple Triton example:
 
-Python
-
+```python
 @triton.jit
 def kernel(x_ptr, y_ptr, BLOCK_SIZE: tl.constexpr):
   offs = tl.arange(0, BLOCK_SIZE)
   x = tl.load(x_ptr + offs)
   tl.store(y_ptr + offs, x)
-
-Copy
+```
 
 When Triton receives this code, it parses the function into an **Abstract Syntax Tree (AST)** that represents the function's structure, including operations and data dependencies. This representation allows Triton to analyze patterns, apply optimizations, and generate efficient GPU code that performs the same operations.
+
+![](https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/695e47952167899b4b179dc1_67e2b49a362ad18a723c0297_GPUCode.jpeg)
 
 By leveraging Python's existing syntax and tooling, eDSL creators can focus on building compiler logic rather than designing an entirely new language with its own parser, syntax, and toolchain.
 
@@ -69,8 +65,7 @@ Of course, there’s no free lunch. eDSLs come with trade-offs, and some can be 
 
 This is the most confusing part of eDSLs. While the code *looks* like regular Python, it doesn’t *behave* like Python in crucial ways:
 
-Python
-
+```python
 # Regular Python: This works as expected
 def works():
   kv = dict((i, i * i) for i in range(5))
@@ -83,8 +78,7 @@ def fails():
   kv = dict((i, i * i) for i in range(5))
   # Built-in function sum isn't implemented
   return sum(kv.values())
-
-Copy
+```
 
 Why? Because an eDSL isn’t *executing* Python—it’s capturing and transforming the function into something else. It decides what constructs to support, and many everyday Python features (like dynamic lists, exception handling, or recursion) may simply not work. This can lead to *silent failures* or *cryptic errors* when something you’d expect to work in Python suddenly doesn’t.
 
@@ -110,8 +104,7 @@ Let’s explore what makes Triton so useful.
 
 Traditional GPU programming forces developers to think in terms of **individual threads**, managing synchronization and complex indexing by hand. Triton simplifies this by operating at the **block level**—where GPUs naturally perform their work—eliminating unnecessary low-level coordination:
 
-Python
-
+```python
 @triton.jit
 def simplified_kernel(input_ptr, output_ptr, n_elements, BLOCK_SIZE: tl.constexpr):
     # One line gets us our block position
@@ -119,23 +112,16 @@ def simplified_kernel(input_ptr, output_ptr, n_elements, BLOCK_SIZE: tl.constexp
     # Create indexes for the entire block at once
     offsets = block_start + tl.arange(0, BLOCK_SIZE)
     # Process a whole block of data in one operation
-    data = tl.load(input_ptr + offsets, mask=offsets
-
-<
-
-n_elements)
+    data = tl.load(input_ptr + offsets, mask=offsets < n_elements)
     # No need to worry about thread synchronization
-
-Copy
+```
 
 This model abstracts away thread management and simplifies basic indexing, but it also makes it **much easier to leverage TensorCores**—the specialized hardware responsible for most of a GPU’s FLOPS:
 
-Python
-
+```python
 # This simple dot product automatically uses TensorCores when available
 result = tl.dot(matrix_a, matrix_b)
-
-Copy
+```
 
 What would require **dozens of lines of complex CUDA code** becomes a single function call, while still achieving high performance. Triton handles the data layout transformations and hardware-specific optimizations automatically.
 
@@ -143,13 +129,11 @@ What would require **dozens of lines of complex CUDA code** becomes a single fun
 
 One of CUDA's most frustrating aspects is managing complex index calculations for multi-dimensional data. Triton dramatically simplifies this:
 
-Python
-
+```python
 # Simple indexing with broadcast semantics
 row_indices = tl.arange(0, BLOCK_M)[:, None]
 col_indices = tl.arange(0, BLOCK_N)[None, :]
-
-Copy
+```
 
 These array manipulations feel similar to NumPy but compile to efficient GPU code with no runtime overhead.
 
@@ -159,11 +143,11 @@ Triton also includes compiler-driven optimizations—like vectorization—and en
 
 ## Where Triton Falls Short
 
-Triton is widely used and very successful for some cases (e.g. researchers working on training frontier models and specialty use cases). However, it isn’t widely adopted for all applications: in particular, it’s not useful for AI inference use-cases, which require maximum efficiency. Furthermore, [despite predictions years ago by industry leaders](https://newsletter.semianalysis.com/p/nvidiaopenaitritonpytorch), Triton has not united the ecosystem or challenged CUDA's dominance. Let’s dig in to understand the additional challenges Triton faces on top of the general limitations of all eDSLs (described earlier).
+Triton is widely used and very successful for some cases (e.g. researchers working on training frontier models and specialty use cases). However, it isn’t widely adopted for all applications: in particular, it’s not useful for AI inference use-cases, which require maximum efficiency. Furthermore, [despite predictions years ago by industry leaders](https://semianalysis.com/2023/01/16/nvidiaopenaitritonpytorch/), Triton has not united the ecosystem or challenged CUDA's dominance. Let’s dig in to understand the additional challenges Triton faces on top of the general limitations of all eDSLs (described earlier).
 
 ###### **Significant GPU Performance/TCO Loss (compared to CUDA C++)**
 
-**‍**Triton **trades performance for productivity** [(as explained by its creator)](https://youtu.be/WnBG7je7tO4?si=VwRalE1KOPX0k3eo&t=1186). While this makes it easier to write GPU code, it also prevents Triton from achieving peak efficiency. The amount varies, but it is common to lose 20% on **NVIDIA’s H100**—which dominates AI compute today.
+Triton **trades performance for productivity** [(as explained by its creator)](https://youtu.be/WnBG7je7tO4?si=VwRalE1KOPX0k3eo&t=1186). While this makes it easier to write GPU code, it also prevents Triton from achieving peak efficiency. The amount varies, but it is common to lose 20% on **NVIDIA’s H100**—which dominates AI compute today.
 
 The problem? **Compilers can’t optimize as well as a skilled CUDA developer, particularly for today’s advanced GPUs.** In my decades of building compilers, I’ve never seen the myth of a “[**sufficiently smart compiler**](https://wiki.c2.com/?SufficientlySmartCompiler)” actually work out! This is why leading AI labs, including DeepSeek, **still rely on CUDA instead of Triton** for demanding workloads: a 20% difference is untenable in GenAI: at scale it is the difference between a $1B cloud bill and an $800M one!
 
@@ -180,6 +164,8 @@ CUDA's complexity is offset by **a mature ecosystem** of tools—Nsight Compute,
 ###### **GPU Portability Without Performance Portability or Generality**
 
 GPU code written in Triton can run “pretty fast” if written for one specific GPU, but that code won’t go fast on different kinds of GPU’s—even across NVIDIA hardware. For example, Triton code optimized for **A100** often performs poorly on **H100** because newer architectures requires different code structures even to get to 80% performance—Triton doesn’t abstract things like pipelining and async memory transfers.
+
+![](https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/695e47952167899b4b179dc6_67e59c944e857865efd4a94d_MemeFry.jpeg)
 
 Triton kernels need to be rewritten for new generations of NVIDIA hardware to unlock their performance.
 
@@ -221,19 +207,17 @@ At **GTC 2025**, NVIDIA announced two new Python eDSLs: **CUTLASS Python** and *
 - **CUTLASS Python** – Presented in [this GTC talk](https://www.nvidia.com/gtc/session-catalog/?tab.catalogallsessionstab=16566177511100015Kus#/session/1738891305735001ygGc), it looks heavily inspired by Google Pallas. It exposes **low-level compiler details** and requires deep hardware knowledge, without the tooling or debuggers that CUDA developers rely on. It’s launching on Blackwell first, and I doubt NVIDIA will open-source it or support other hardware vendors. I’m also curious to see how well Python’s lack of static typing works for writing low-level systems code like this.
 - **cuTile** – This was widely reshared on X [(example)](https://x.com/blelbach/status/1902113767066103949), but aside from a few slides, nothing is known about the availability dates or the technical details. It appears to be positioned as a proprietary Triton alternative. NVIDIA admits [cuTile is approximately 15% slower than TRT-LLM](https://x.com/blelbach/status/1905707348506918967). Given NVIDIA’s focus on peak performance, it’s unclear if it will use cuTile to build its own CUDA libraries. If it ships, **real adoption inside NVIDIA will be the true test**.
 
-These eDSLs are just part of NVIDIA’s sprawling Python GPU ecosystem. At **GTC 2025**, [NVIDIA said](https://www.nvidia.com/gtc/session-catalog/?tab.catalogallsessionstab=16566177511100015Kus&search=what%27s%20new%20in%20cuda#/session/1726614035480001yvEQ), *“There is no one tool—****you are going to pick**** the right tool for the job.”* NVIDIA even had a session called [“1,001 Ways to Write CUDA Kernels in Python”](https://www.nvidia.com/gtc/session-catalog/?tab.catalogallsessionstab=16566177511100015Kus#/session/1727175449007001EIKh)—just the thought of having to pick the right path sounds like a nightmare.
+These eDSLs are just part of NVIDIA’s sprawling Python GPU ecosystem. At **GTC 2025**, [NVIDIA said](https://www.nvidia.com/gtc/session-catalog/?tab.catalogallsessionstab=16566177511100015Kus&search=what%27s%20new%20in%20cuda#/session/1726614035480001yvEQ), *“There is no one tool—****you are going to pick*** *the right tool for the job.”* NVIDIA even had a session called [“1,001 Ways to Write CUDA Kernels in Python”](https://www.nvidia.com/gtc/session-catalog/?tab.catalogallsessionstab=16566177511100015Kus#/session/1727175449007001EIKh)—just the thought of having to pick the right path sounds like a nightmare.
 
-According to NVIDIA, "there's no single tool that's optimal for all applications." (Source: NVIDIA GTC 2025,
+![](https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/695e47952167899b4b179dc9_67e1a27b05acf3e338d1bbe2_Screenshot%25202025-03-22%2520at%252010.44.07%25E2%2580%25AFAM.png)
 
-CUDA: New Features and Beyond
-
-)
+According to NVIDIA, "there's no single tool that's optimal for all applications." (Source: NVIDIA GTC 2025, [CUDA: New Features and Beyond](https://www.nvidia.com/en-us/on-demand/session/gtc24-s62400/))
 
 As a developer, I don’t think that dozens of options with subtle tradeoffs helps me. We need **fewer tools that work better**—not an ever-growing list of tradeoffs. NVIDIA is **fragmenting its own developer ecosystem**.
 
 # MLIR: A Unified Future for AI Compilers?
 
-As I worked to scale Google TPUs in 2017 and 2018, a pattern emerged: **first-generation AI frameworks like TensorFlow and PyTorch lacked scalability, while the second generation AI compilers like **[**XLA**](https://www.modular.com/blog/democratizing-ai-compute-part-6-what-about-ai-compilers)** sacrificed flexibility**. To break this cycle, I led the team to build a new [**MLIR compiler framework**](https://en.wikipedia.org/wiki/MLIR_(software))—a modular, extensible compiler framework designed to support AI’s rapidly evolving hardware landscape.
+As I worked to scale Google TPUs in 2017 and 2018, a pattern emerged: **first-generation AI frameworks like TensorFlow and PyTorch lacked scalability, while the second generation AI compilers like** [**XLA**](https://www.modular.com/blog/democratizing-ai-compute-part-6-what-about-ai-compilers) **sacrificed flexibility**. To break this cycle, I led the team to build a new [**MLIR compiler framework**](https://en.wikipedia.org/wiki/MLIR_(software))—a modular, extensible compiler framework designed to support AI’s rapidly evolving hardware landscape.
 
 Did it succeed? MLIR drove industry-wide breakthroughs—Python DSLs like **Triton, cuTile, and others** were built on top of it, redefining GPU programming. But like [**TVM and XLA**](https://www.modular.com/blog/democratizing-ai-compute-part-6-what-about-ai-compilers) before it, MLIR faces **governance challenges, fragmentation, and competing corporate interests**. The vision of a truly **unified** AI compiler stack still seems just out of reach, caught in the same power struggles that have shaped the industry for decades.
 
@@ -242,26 +226,3 @@ Fragmentation seems inevitable, and resistance is cuTile futile. Can a unifying 
 **Tune in next time**—we’ll dive into MLIR: **the good, the bad… and the organizational dynamics.**
 
 —Chris
-
-## Read more from Modular
-
-View all blogs
-
-Matrix Multiplication on Blackwell: Part 4 - Breaking SOTA
-
-September 19, 2025
-
-Matrix Multiplication on Blackwell: Part 3 - The Optimizations Behind 85% of SOTA Performance
-
-September 12, 2025
-
-Matrix Multiplication on Blackwell: Part 2 - Using Hardware Features to Optimize Matmul
-
-September 5, 2025
-
-Build the future of AI with Modular
-
-
-
-- ![Person with blonde hair using a laptop with an Apple logo.](https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/68cc733ff9050921bab7782c_emoji-dev.png)Sign up todaySignup to our Cloud Platform today to get started easily.[Sign Up](https://docs.modular.com/max/get-started)
-- ![Magnifying glass emoji with black handle and round clear lens.](https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/68cc733fb111718bbd49ca31_emoji-zoom.png)Browse open modelsBrowse our model catalog, or deploy your own custom model[Browse models](https://www.modular.com/models)

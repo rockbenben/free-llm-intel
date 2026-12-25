@@ -5,11 +5,11 @@ original_title: Asynchronous Robot Inference: Decoupling Action Prediction and E
 url: https://huggingface.co/blog/async-robot-inference
 date: 2025-07-10
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: ok
-body_sha: 0da399350266
+body_sha: dfb77faa37d7
 ---
 
 # 异步机器人推理：解耦动作预测与执行
@@ -30,6 +30,8 @@ body_sha: 0da399350266
 ## 入门
 
 想上手异步推理，请跟随[我们的教程](https://huggingface.co/docs/lerobot/en/async)。
+
+[观看原始视频](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/async-inference/seq_vs_async.mov)
 
 *顺序推理（第一个视频）对比异步推理（第二个视频）*。异步推理允许重新规划、收紧控制回路，带来：(1) 失败后的恢复尝试，(2) 任务完成时间约 2 倍加速。顺序推理在抓取物体失败后仍会继续演完当前的动作块，而异步推理可以重新规划并执行新的动作块。两种设置用的是同一个策略！
 
@@ -63,7 +65,13 @@ body_sha: 0da399350266
 
 第 2 步期间机器人是**空闲**的。延迟随模型规模增长（而模型只会越来越大），并可能迅速超过交互时间（通常为 1/`fps` 左右），下面这段视频（来自我们的 [Discord 社区](https://discord.com/invite/ttk5CV6tUw) 🤗）展示了这一点：
 
+[观看原始视频](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/async-inference/lags_videos.mp4)
+
 这直接导致：(1) 任务完成时间上的性能下降——机器人必须等下一个动作块算完；(2) 响应能力下降——(2.1) 队列有动作时长时间开环执行，(2.2) 等待下一块时完全空闲。
+
+![顺序推理空闲期图](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/async-inference/sync.png)
+
+![动作选择耗时图](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/async-inference/time_to_select_action.png)
 
 *(左)*顺序推理*，高亮标出空闲期。（右）*选择动作的耗时*，在本地队列耗尽触发推理时出现尖峰（在 2021 款 MacBook Pro 上用 ACT 模型，推理延迟约 100ms——30fps 下约 3 帧）。*
 
@@ -82,6 +90,8 @@ body_sha: 0da399350266
 *异步推理*通过解耦这两个过程，让当前动作块的执行与下一块的计算在时间上重叠——两者甚至可以在通过网络连接的不同机器上运行。*
 
 结果是控制回路更紧、机器人从不为推理等待。由此带来任务完成时间约 2 倍加速、成功率相当，并且更紧的回路带来更自适应的控制（见下方视频）。
+
+[观看原始视频](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/async-inference/remi-plays-async.mp4)
 
 ## 3. 系统架构
 

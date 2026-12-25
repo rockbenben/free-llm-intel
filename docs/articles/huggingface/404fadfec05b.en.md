@@ -5,27 +5,17 @@ original_title: Generating Human-level Text with Contrastive Search in Transform
 url: https://huggingface.co/blog/introducing-csearch
 date: 2022-11-08
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 6c48976b2121
+body_sha: 0aaeb303babd
 ---
 
-# Generating Human-level Text with Contrastive Search in Transformers 🤗
-
-					November 8, 2022
-
-
-
-
-
-
-
-This article is also available in Chinese [简体中文](https://huggingface.co/blog/zh/introducing-csearch).
+[Open in Colab](https://colab.research.google.com/github/huggingface/blog/blob/main/notebooks/115_introducing_contrastive_search.ipynb)
 
 ### 1. Introduction:
 
-Natural language generation (i.e. text generation) is one of the core tasks in natural language processing (NLP). In this blog, we introduce the current state-of-the-art decoding method, ***Contrastive Search***, for neural text generation. Contrastive search is originally proposed in *"A Contrastive Framework for Neural Text Generation"* [[1]](https://huggingface.co/blog/introducing-csearch#references) ([[Paper]](https://arxiv.org/abs/2202.06417)[[Official Implementation]](https://github.com/yxuansu/SimCTG)) at NeurIPS 2022. Moreover, in this follow-up work, *"Contrastive Search Is What You Need For Neural Text Generation"* [[2]](https://huggingface.co/blog/introducing-csearch#references) ([[Paper]](https://arxiv.org/abs/2210.14140) [[Official Implementation]](https://github.com/yxuansu/Contrastive_Search_Is_What_You_Need)), the authors further demonstrate that contrastive search can generate human-level text using **off-the-shelf** language models across **16** languages.
+Natural language generation (i.e. text generation) is one of the core tasks in natural language processing (NLP). In this blog, we introduce the current state-of-the-art decoding method, ***Contrastive Search***, for neural text generation. Contrastive search is originally proposed in *"A Contrastive Framework for Neural Text Generation"* [1](https://huggingface.co/blog/introducing-csearch#references) ([Paper](https://arxiv.org/abs/2202.06417)[Official Implementation](https://github.com/yxuansu/SimCTG)) at NeurIPS 2022. Moreover, in this follow-up work, *"Contrastive Search Is What You Need For Neural Text Generation"* [2](https://huggingface.co/blog/introducing-csearch#references) ([Paper](https://arxiv.org/abs/2210.14140) [Official Implementation](https://github.com/yxuansu/Contrastive_Search_Is_What_You_Need)), the authors further demonstrate that contrastive search can generate human-level text using **off-the-shelf** language models across **16** languages.
 
 **[Remark]** For users who are not familiar with text generation, please refer more details to [this blog post](https://huggingface.co/blog/how-to-generate).
 
@@ -65,7 +55,7 @@ print(tokenizer.decode(output[0], skip_special_tokens=True))
 print("" + 100 * '-')
 ```
 
-Model Output:
+**Model Output:**
 
 ```
 Output:
@@ -109,7 +99,7 @@ print(tokenizer.decode(output[0], skip_special_tokens=True))
 print("" + 100 * '-')
 ```
 
-Model Output:
+**Model Output:**
 
 ```
 Output:
@@ -140,15 +130,17 @@ In this section, we introduce a new decoding method, ***Contrastive Search***, i
 
 #### 5.1. Decoding Objective:
 
-Given the prefix text x<tx_{< t}x<t​, the selection of the output token xtx_{t}xt​ follows
+Given the prefix text $x_{< t}$, the selection of the output token $x_{t}$ follows
 
-where V(k)V^{(k)}V(k) is the set of top-k predictions from the language model's probability distribution pθ(v∣x<t)p_{\theta}(v|x_{< t})pθ​(v∣x<t​). The first term, i.e. *model confidence*, is the probability of the candidate vvv predicted by the language model. The second term, *degeneration penalty*, measures how discriminative of vvv with respect to the previous context x<t x_{< t}x<t​ and the function s(⋅,⋅)s(\cdot, \cdot)s(⋅,⋅) computes the cosine similarity between the token representations. More specifically, the degeneration penalty is defined as the maximum cosine similarity between the token representation of vvv, i.e. hvh_{v}hv​, and that of all tokens in the context x<tx_{< t}x<t​. Here, the candidate representation hvh_{v}hv​ is computed by the language model given the concatenation of x<tx_{< t}x<t​ and vvv. Intuitively, a larger degeneration penalty of vvv means it is more similar (in the representation space) to the context, therefore more likely leading to the problem of model degeneration. The hyperparameter α\alphaα regulates the importance of these two components. When α=0\alpha=0α=0, contrastive search degenerates to the vanilla greedy search.
+![](https://huggingface.co/blog/assets/115_introducing_contrastive_search/formulation.png)
+
+where $V^{(k)}$ is the set of top-k predictions from the language model's probability distribution $p_{\theta}(v|x_{< t})$. The first term, i.e. *model confidence*, is the probability of the candidate $v$ predicted by the language model. The second term, *degeneration penalty*, measures how discriminative of $v$ with respect to the previous context $x_{< t}$ and the function $s(\cdot, \cdot)$ computes the cosine similarity between the token representations. More specifically, the degeneration penalty is defined as the maximum cosine similarity between the token representation of $v$, i.e. $h_{v}$, and that of all tokens in the context $x_{< t}$. Here, the candidate representation $h_{v}$ is computed by the language model given the concatenation of $x_{< t}$ and $v$. Intuitively, a larger degeneration penalty of $v$ means it is more similar (in the representation space) to the context, therefore more likely leading to the problem of model degeneration. The hyperparameter $\alpha$ regulates the importance of these two components. When $\alpha=0$, contrastive search degenerates to the vanilla greedy search.
 
 **[Remark]** When generating output, contrastive search jointly considers (i) the probability predicted by the language model to maintain the semantic coherence between the generated text and the prefix text; and (ii) the similarity with respect to the previous context to avoid model degeneration.
 
 #### 5.2. Generating Text with Contrastive Search:
 
-Below, we use the same prefix text (i.e. *"DeepMind Company is"*) as in Section [4.1](https://huggingface.co/blog/introducing-csearch#deterministic_methods) and [4.2](https://huggingface.co/blog/introducing-csearch#stochastic_methods), and generate the text with contrastive search (k=4 and α=0.6\alpha=0.6α=0.6). To fully demonstrate the superior capability of contrastive search, we let the language model generate a **long** document with **512** tokens as
+Below, we use the same prefix text (i.e. *"DeepMind Company is"*) as in Section [4.1](https://huggingface.co/blog/introducing-csearch#deterministic_methods) and [4.2](https://huggingface.co/blog/introducing-csearch#stochastic_methods), and generate the text with contrastive search (k=4 and $\alpha=0.6$). To fully demonstrate the superior capability of contrastive search, we let the language model generate a **long** document with **512** tokens as
 
 ```
 from transformers import GPT2Tokenizer, GPT2LMHeadModel
@@ -171,10 +163,10 @@ print("" + 100 * '-')
 
 The arguments are as follows:
 
-- `--top_k`: The hyperparameter kkk in contrastive search.
-- `--penalty_alpha`: The hyperparameter α\alphaα in contrastive search.
+- `--top_k`: The hyperparameter $k$ in contrastive search.
+- `--penalty_alpha`: The hyperparameter $\alpha$ in contrastive search.
 
-Model Output:
+**Model Output:**
 
 ```
 Output:
@@ -221,6 +213,8 @@ and other games on a
 
 To better understand how contrastive search works, we provide a visual comparison between greedy search ([Section 4.1](https://huggingface.co/blog/introducing-csearch#deterministic_methods)) and contrastive search. Specifically, we visualize the token similarity matrix of the generated text from greedy search and contrastive search, respectively. The similarity between two tokens is defined as the cosine similarity between their token representations (i.e. the hidden states of the last transformer layer). The results of greedy search (top) and contrastive search (bottom) are shown in the Figure below.
 
+![](https://huggingface.co/blog/assets/115_introducing_contrastive_search/greedy_search_visualization.png) ![](https://huggingface.co/blog/assets/115_introducing_contrastive_search/contrastive_search_visualization.png)
+
 **[Remark]** From the result of greedy search, we see high similarity scores in the off-diagonal entries which clearly indicates the generated repetitions by greedy search. On the contrary, in the result of contrastive search, the high similarity scores mostly appear in the diagonal entries which verifies that the degeneration problem is successfully addressed. This nice property of contrastive search is achieved by the introduction of degeneration penalty (see [Section 5.1](https://huggingface.co/blog/introducing-csearch#contrastive_objective)) during the decoding process.
 
 ### 6. More Generated Examples:
@@ -233,7 +227,7 @@ In this part, we use GPT-2 to generate text with the prefix text from the origin
 
 > In a shocking finding, scientist discovered a herd of unicorns living in a remote, previously unexplored valley, in the Andes Mountains. Even more surprising to the researchers was the fact that the unicorns spoke perfect English.
 
-Load the language model and prepare the prefix text:
+**Load the language model and prepare the prefix text:**
 
 ```
 import torch
@@ -248,7 +242,7 @@ input_ids = tokenizer(prefix_text, return_tensors='pt').input_ids
 
 ##### 6.1.1. Generating Text with Greedy Search:
 
-Code: [click to expand]
+**Code: [click to expand]**
 
 ```
 output = model.generate(input_ids, max_length=512)
@@ -257,7 +251,7 @@ print(tokenizer.decode(output[0], skip_special_tokens=True))
 print("" + 100 * '-')
 ```
 
-Model Output: [click to expand]
+**Model Output: [click to expand]**
 
 ```
 Output:
@@ -310,7 +304,7 @@ area around 2,000 years ago
 
 ##### 6.1.2. Generating Text with Nucleus Sampling:
 
-Code: [click to expand]
+**Code: [click to expand]**
 
 ```
 torch.manual_seed(0.)
@@ -320,7 +314,7 @@ print(tokenizer.decode(output[0], skip_special_tokens=True))
 print("" + 100 * '-')
 ```
 
-Model Output: [click to expand]
+**Model Output: [click to expand]**
 
 ```
 Output:
@@ -353,7 +347,7 @@ to a real entity
 
 ##### 6.1.3. Generating Text with Contrastive Search:
 
-Code:
+**Code:**
 
 ```
 output = model.generate(input_ids, max_length=512, penalty_alpha=0.6, top_k=4)
@@ -362,7 +356,7 @@ print(tokenizer.decode(output[0], skip_special_tokens=True))
 print("" + 100 * '-')
 ```
 
-Model Output:
+**Model Output:**
 
 ```
 Output:
@@ -406,7 +400,7 @@ In this part, we use the OPT model [[5]](https://huggingface.co/blog/introducing
 
 > Deeper neural networks are more difficult to train. We present a residual learning framework to ease the training of networks that are substantially deeper than those used previously.
 
-Load the language model and prepare the prefix text:
+**Load the language model and prepare the prefix text:**
 
 ```
 import torch
@@ -421,7 +415,7 @@ input_ids = tokenizer(prefix_text, return_tensors='pt').input_ids
 
 ##### 6.2.1. Generating Text with Greedy Search:
 
-Code: [click to expand]
+**Code: [click to expand]**
 
 ```
 output = model.generate(input_ids, max_length=256)
@@ -430,7 +424,7 @@ print(tokenizer.decode(output[0], skip_special_tokens=True))
 print("" + 100 * '-')
 ```
 
-Model Output: [click to expand]
+**Model Output: [click to expand]**
 
 ```
 Output:
@@ -456,7 +450,7 @@ subtracting the residuals of the
 
 ##### 6.2.2. Generating Text with Nucleus Sampling:
 
-Code: [click to expand]
+**Code: [click to expand]**
 
 ```
 torch.manual_seed(0.)
@@ -466,7 +460,7 @@ print(tokenizer.decode(output[0], skip_special_tokens=True))
 print("" + 100 * '-')
 ```
 
-Model Output: [click to expand]
+**Model Output: [click to expand]**
 
 ```
 Output:
@@ -482,7 +476,7 @@ conventional counterparts.
 
 ##### 6.2.3. Generating Text with Contrastive Search:
 
-Code:
+**Code:**
 
 ```
 output = model.generate(input_ids, max_length=256, penalty_alpha=0.6, top_k=6)
@@ -491,7 +485,7 @@ print(tokenizer.decode(output[0], skip_special_tokens=True))
 print("" + 100 * '-')
 ```
 
-Model Output:
+**Model Output:**
 
 ```
 Output:
@@ -541,22 +535,20 @@ For more details of contrastive search, please check our papers and code as
 
 ## Reference:
 
-> [1] Su et al., 2022 "A Contrastive Framework for Neural Text Generation", NeurIPS 2022
+> [1] Su et al., 2022 ["A Contrastive Framework for Neural Text Generation"](https://arxiv.org/abs/2202.06417), NeurIPS 2022
 
-> [2] Su and Collier, 2022 "Contrastive Search Is What You Need For Neural Text Generation", Arxiv 2022
+> [2] Su and Collier, 2022 ["Contrastive Search Is What You Need For Neural Text Generation"](https://arxiv.org/abs/2210.14140), Arxiv 2022
 
-> [3] Fan et al., 2018 "Hierarchical Neural Story Generation", ACL 2018
+> [3] Fan et al., 2018 ["Hierarchical Neural Story Generation"](https://arxiv.org/abs/1805.04833), ACL 2018
 
-> [4] Holtzman et al., 2020 "The Curious Case of Neural Text Degeneration", ICLR 2020
+> [4] Holtzman et al., 2020 ["The Curious Case of Neural Text Degeneration"](https://arxiv.org/abs/1904.09751), ICLR 2020
 
-> [5] Zhang et al., 2022 "OPT: Open Pre-trained Transformer Language Models", Arxiv 2022
+> [5] Zhang et al., 2022 ["OPT: Open Pre-trained Transformer Language Models"](https://arxiv.org/abs/2205.01068), Arxiv 2022
 
-> [6] He et al., 2016 "Deep Residual Learning for Image Recognition", CVPR 2016
+> [6] He et al., 2016 ["Deep Residual Learning for Image Recognition"](https://arxiv.org/abs/1512.03385), CVPR 2016
 
 *- Written by Yixuan Su and Tian Lan*
 
 ## Acknowledgements:
 
 We would like to thank Joao Gante ([@joaogante](https://huggingface.co/joaogante)), Patrick von Platen ([@patrickvonplaten](https://huggingface.co/patrickvonplaten)), and Sylvain Gugger ([@sgugger](https://github.com/sgugger)) for their help and guidance in adding contrastive search mentioned in this blog post into the `transformers` library.
-
-### Community

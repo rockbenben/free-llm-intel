@@ -5,16 +5,14 @@ original_title: Welcome Qwen 4: Cutting-edge intelligence on-device
 url: https://huggingface.co/blog/qwen4
 date: 2026-12-04
 lang: zh
-captured: 2026-12-06
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 28f1239e17f5
+body_sha: efacfc99cff1
 ---
 
 # 欢迎 Qwen 4：端侧前沿智能
-
-发布于 2026 年 12 月 4 日
 
 
 Alibaba Qwen 团队的 [**Qwen4-35B-A3B**](https://huggingface.co/Qwen/Qwen4-35B-A3B/) 已在 Hugging Face 发布！
@@ -256,7 +254,75 @@ mlx_lm.generate --model mlx-community/Qwen4-35B-A3B-4bit-text \
 
 ### SGLang 和 vLLM
 
-建议查阅 [SGLang 文档](https://docs.sglang.io/cookbook/autoregressive/Qwen/Qwen4-35B-A3B)与 [vLLM 文档](https://recipes.vllm.ai/Qwen/Qwen4-35B-A3B)，了解如何在各自的推理引擎上高效运行该模型。
+Qwen4-35B-A3B 可以通过 vLLM 和 SGLang 的专用 `qwen4` 镜像运行。下面的配方在一块 NVIDIA H200 141GB 上运行 BF16 checkpoint，启用 MTP 投机解码（2 个候选 token），并开启工具调用和推理。更多配方请参阅 [vLLM 文档](https://recipes.vllm.ai/Qwen/Qwen4-35B-A3B)和 [SGLang 文档](https://docs.sglang.io/cookbook/autoregressive/Qwen/Qwen4-35B-A3B)。
+
+#### vLLM
+
+```
+docker run --gpus all --shm-size 16g -p 8000:8000 \
+    -v ~/.cache/huggingface:/root/.cache/huggingface \
+    -e HF_TOKEN \
+    vllm/vllm-openai:qwen4 \
+    --model Qwen/Qwen4-35B-A3B \
+    --trust-remote-code \
+    --max-model-len auto \
+    --kv-cache-dtype nvfp4 \
+    --attention-config.indexer_kv_dtype fp8 \
+    --enable-auto-tool-choice \
+    --tool-call-parser qwen4 \
+    --reasoning-parser qwen4 \
+    --speculative-config '{"method": "mtp", "num_speculative_tokens": 2, "index_share_for_mtp_iteration": true}'
+```
+
+在我们的基准中，这套配置的单请求生成速度约为每秒 330 token（首 token 延迟约 90 ms），64 个并发请求时服务器持续输出约每秒 2,660 token。
+
+#### SGLang
+
+```
+docker run --gpus all --shm-size 16g -p 30000:30000 \
+    -v ~/.cache/huggingface:/root/.cache/huggingface \
+    -e HF_TOKEN \
+    lmsysorg/sglang:qwen4 \
+    python3 -m sglang.launch_server \
+    --model-path Qwen/Qwen4-35B-A3B \
+    --host 0.0.0.0 \
+    --port 30000 \
+    --trust-remote-code \
+    --qsa-indexer-dtype fp8_e4m3 \
+    --linear-attn-prefill-backend flashinfer \
+    --linear-attn-decode-backend flashinfer \
+    --linear-attn-verify-backend triton \
+    --mamba-ssm-dtype bfloat16 \
+    --tool-call-parser qwen4 \
+    --reasoning-parser qwen4 \
+    --speculative-algorithm NEXTN \
+    --speculative-num-steps 2 \
+    --speculative-eagle-topk 1 \
+    --speculative-num-draft-tokens 3
+```
+
+在我们的基准中，这套配置的单请求生成速度约为每秒 260 token（首 token 延迟约 80 ms），64 个并发请求时服务器持续输出约每秒 2,180 token。
+
+两种服务器均提供 OpenAI 兼容 API，因此可以发送包含文本、图像或视频输入的 Chat Completions 请求，并通过 `chat_template_kwargs` 调整推理投入程度（`xhigh`、`high`、`low` 或 `off`；SGLang 使用 30000 端口）：
+
+```
+curl http://localhost:8000/v1/chat/completions \
+    -H "Content-Type: application/json" \
+    -d '{
+        "model": "Qwen/Qwen4-35B-A3B",
+        "messages": [
+            {
+                "role": "user",
+                "content": [
+                    {"type": "text", "text": "What do you see in this image?"},
+                    {"type": "image_url", "image_url": {"url": "https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/rabbit.png"}}
+                ]
+            }
+        ],
+        "max_tokens": 1024,
+        "chat_template_kwargs": {"reasoning_effort": "low"}
+    }'
+```
 
 ## **使用 TRL 对 Qwen 4 进行面向网络防御的强化学习**
 
@@ -315,63 +381,306 @@ hf jobs run --name qwen4-alert-triage \
 
 我们请 Qwen 为自己开发的一款 [speculative decoding 基准测试工具](https://github.com/merveenoyan/specbench/blob/main/README.md)制作介绍视频。它采用了 Google 的前端设计 skill 和 Vercel 的网页动画 skill，制作了下方的介绍视频。
 
+[观看原始视频](https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/specbench-vid.mp4)
+
 **幻灯片**
 
 我们只给了 Qwen4-35B-A3B 这样一条提示，让它制作演示文稿：“制作一套教学幻灯片，介绍 llama app 和 llama.cpp 之间的关系，[文档在这里](https://llama.app/docs/introduction)，幻灯片使用与网站相似的品牌风格。”
 
 Qwen 采用了 frontend-slides skill，并进一步询问信息密度与受众。我们让它为开发者制作一套信息密度较高的幻灯片，它便制作出了下方的幻灯片。
 
+[观看原始视频](https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/llama-cpp-app.mp4)
+
 **实时场景生成**
 
 我们让 Qwen4-35B-A3B 在不使用任何 skill 的情况下，生成一段以电影镜头般的视角飞越山峦与云海的场景。提示词可在 trace 中找到。
 
+[观看原始视频](https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/flight.mp4)
+
+## 云端部署
+
+### AWS SageMaker AI
+
+可以使用 Hugging Face 为 SageMaker 提供的 vLLM 容器（`public.ecr.aws/huggingface/huggingface/hubcap:vllm-qwen4`）在 Amazon SageMaker AI 上部署 Qwen4-35B-A3B，该容器从 `SM_VLLM_*` 环境变量中读取 vLLM 参数。由于 SageMaker AI 仅从私有 Amazon ECR 仓库拉取镜像，需要为 Amazon ECR Public 创建拉取缓存规则（每个区域一次），并在自己的账户中缓存镜像：
+
+```
+aws ecr create-pull-through-cache-rule \
+    --ecr-repository-prefix ecr-public \
+    --upstream-registry-url public.ecr.aws \
+    --region us-east-1
+
+aws ecr batch-get-image \
+    --repository-name ecr-public/huggingface/huggingface/hubcap \
+    --image-ids imageTag=vllm-qwen4 \
+    --region us-east-1
+```
+
+缓存镜像需要几分钟，并且需要创建 Amazon ECR 仓库和拉取缓存规则的权限。
+
+下面的配方在 `ml.p5.4xlarge` 实例（1 块 NVIDIA H100 80GB）上运行 FP8 checkpoint。由于 LMCache 不支持 Qwen4-35B-A3B 的混合注意力层，因此将其禁用：
+
+```
+import json
+import os
+
+import boto3
+
+region = "us-east-1"
+name = "qwen4-35b-a3b"
+
+sagemaker = boto3.client("sagemaker", region_name=region)
+account_id = boto3.client("sts").get_caller_identity()["Account"]
+
+sagemaker.create_model(
+    ModelName=name,
+    ExecutionRoleArn=os.getenv("SAGEMAKER_ROLE_ARN"),
+    PrimaryContainer={
+        "Image": f"{account_id}.dkr.ecr.{region}.amazonaws.com/ecr-public/huggingface/huggingface/hubcap:vllm-qwen4",
+        "Environment": {
+            "HF_ENABLE_LMCACHE": "0",
+            "SM_VLLM_MODEL": "Qwen/Qwen4-35B-A3B-FP8",
+            "SM_VLLM_TRUST_REMOTE_CODE": "true",
+            "SM_VLLM_MAX_MODEL_LEN": "auto",
+            "SM_VLLM_KV_CACHE_DTYPE": "nvfp4",
+            "SM_VLLM_ENABLE_AUTO_TOOL_CHOICE": "true",
+            "SM_VLLM_TOOL_CALL_PARSER": "qwen4",
+            "SM_VLLM_REASONING_PARSER": "qwen4",
+            "SM_VLLM_SPECULATIVE_CONFIG": json.dumps({"method": "mtp", "num_speculative_tokens": 2, "index_share_for_mtp_iteration": True}),
+        },
+    },
+)
+
+sagemaker.create_endpoint_config(
+    EndpointConfigName=name,
+    ProductionVariants=[
+        {
+            "VariantName": "AllTraffic",
+            "ModelName": name,
+            "InstanceType": "ml.p5.4xlarge",
+            "InitialInstanceCount": 1,
+            "ContainerStartupHealthCheckTimeoutInSeconds": 1800,
+        }
+    ],
+)
+
+sagemaker.create_endpoint(EndpointName=name, EndpointConfigName=name)
+sagemaker.get_waiter("endpoint_in_service").wait(EndpointName=name)
+```
+
+### Google Cloud
+
+你可以使用 [Hugging Face 为 Google Cloud 提供的 vLLM 容器](https://github.com/huggingface/gcloud-containers)，在 [Gemini Enterprise Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/vllm/use-vllm)（原 Vertex AI）上部署 Qwen4-35B-A3B。下面的配方在 `a3-highgpu-2g` 实例（2 块 NVIDIA H100 80GB）上运行上述 vLLM 配置。
+
+```
+pip install google-cloud-aiplatform openai --upgrade
+```
+
+```
+import os
+
+from google.cloud import aiplatform
+
+aiplatform.init(project=os.getenv("PROJECT_ID"), location="us-central1")
+
+model = aiplatform.Model.upload(
+    display_name="qwen4-35b-a3b",
+    serving_container_image_uri="us-docker.pkg.dev/huggingface-public/containers/vllm:qwen4",
+    serving_container_args=[
+        "--model=Qwen/Qwen4-35B-A3B",
+        "--trust-remote-code",
+        "--max-model-len=auto",
+        "--kv-cache-dtype=nvfp4",
+        "--attention-config.indexer_kv_dtype=fp8",
+        "--enable-auto-tool-choice",
+        "--tool-call-parser=qwen4",
+        "--reasoning-parser=qwen4",
+        '--speculative-config={"method": "mtp", "num_speculative_tokens": 2, "index_share_for_mtp_iteration": true}',
+        "--tensor-parallel-size=2",
+    ],
+    serving_container_invoke_route_prefix="/*",
+    serving_container_shared_memory_size_mb=192 * 1024,  # weights are downloaded to /dev/shm
+    serving_container_deployment_timeout=3600,
+)
+
+endpoint = aiplatform.Endpoint.create(display_name="qwen4-35b-a3b", dedicated_endpoint_enabled=True)
+
+model.deploy(
+    endpoint=endpoint,
+    machine_type="a3-highgpu-2g",
+    accelerator_type="NVIDIA_H100_80GB",
+    accelerator_count=2,
+    deploy_request_timeout=3600,
+)
+```
+
+部署完成后，向专用端点发送 OpenAI 兼容请求：
+
+```
+import google.auth
+from google.auth.transport.requests import Request
+from openai import OpenAI
+
+credentials, _ = google.auth.default(scopes=["https://www.googleapis.com/auth/cloud-platform"])
+credentials.refresh(Request())
+
+client = OpenAI(
+    base_url=f"https://{endpoint.dedicated_endpoint_dns}/v1/{endpoint.resource_name}/invoke/v1",
+    api_key=credentials.token,
+)
+
+response = client.chat.completions.create(
+    model="Qwen/Qwen4-35B-A3B",
+    messages=[{"role": "user", "content": "Explain sparse attention like I am 5"}],
+    extra_body={"chat_template_kwargs": {"reasoning_effort": "low"}},
+)
+print(response.choices[0].message.content)
+```
+
+使用结束后，通过 `endpoint.delete(force=True)` 和 `model.delete()` 删除资源，以停止支付实例费用。
+
+### Microsoft Foundry
+
+[Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) 和 [Qwen4-35B-A3B-FP8](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8) 都已加入 [Microsoft Foundry](https://ai.azure.com/nextgen) 上的 Hugging Face 合集，因此可以在自己的 Azure 订阅中部署到托管计算资源上，使用 vLLM 和 OpenAI 兼容 API。
+
+你可以在 [Microsoft Foundry](https://ai.azure.com/nextgen)（Discover > Models，按 Hugging Face 筛选）上部署，也可以使用 Azure SDK for Python 或 [`hf azure`](https://github.com/huggingface/hf-azure) CLI 扩展，前提是已有 Microsoft Foundry 资源。下方配方在一块 NVIDIA H200 141GB 上以完整 1M 上下文运行 Qwen4-35B-A3B，启用 MTP、工具调用和推理；在我们的基准中，单请求生成速度约为每秒 315 token（首 token 延迟约 95 ms），在 64 个并发请求下持续输出约每秒 2,590 token。
+
+Azure SDK for Python
+
+```
+pip install azure-identity azure-mgmt-cognitiveservices==15.0.0b6 openai
+```
+
+```
+import os
+
+from azure.identity import DefaultAzureCredential
+from azure.mgmt.cognitiveservices import CognitiveServicesManagementClient
+
+foundry = CognitiveServicesManagementClient(
+    credential=DefaultAzureCredential(),
+    subscription_id=os.getenv("AZURE_SUBSCRIPTION_ID"),
+)
+
+foundry.managed_compute_deployments.begin_create_or_update(
+    resource_group_name=os.getenv("AZURE_RESOURCE_GROUP"),
+    account_name=os.getenv("FOUNDRY_ACCOUNT_NAME"),  # your Microsoft Foundry resource name
+    deployment_name="qwen--qwen4-35b-a3b",
+    resource={
+        "sku": {"name": "GlobalManagedCompute", "capacity": 1},
+        "properties": {
+            "model": "azureml://registries/azure-huggingface/models/qwen--qwen4-35b-a3b/versions/1",
+            "deploymentTemplate": "azureml://registries/azure-huggingface/deploymenttemplates/qwen--qwen4-35b-a3b--1m-nvidia-h200/labels/latest",
+            "acceleratorType": "H200_141GB",
+            "versionUpgradeOption": "OnceNewDefaultVersionAvailable",
+        },
+    },
+).result()
+
+# the API key of your Microsoft Foundry resource, to send requests
+os.environ["FOUNDRY_API_KEY"] = foundry.accounts.list_keys(
+    resource_group_name=os.getenv("AZURE_RESOURCE_GROUP"),
+    account_name=os.getenv("FOUNDRY_ACCOUNT_NAME"),
+).key1
+```
+
+`hf azure` CLI 扩展
+
+```
+pip install huggingface_hub openai --upgrade
+hf extensions install huggingface/hf-azure
+
+export AZURE_SUBSCRIPTION_ID=... FOUNDRY_ACCOUNT_NAME=...  # your Microsoft Foundry resource name
+hf azure deploy Qwen/Qwen4-35B-A3B --template 1m-nvidia-h200 --name qwen--qwen4-35b-a3b
+
+# the API key of your Microsoft Foundry resource, to send requests
+export FOUNDRY_API_KEY=$(hf azure accounts keys -o json | jq -r .key1)
+```
+
+部署完成后，使用 OpenAI Python SDK 发送请求，将部署名称作为模型名称：
+
+```
+import os
+
+from openai import OpenAI
+
+client = OpenAI(
+    base_url=f"https://{os.getenv('FOUNDRY_ACCOUNT_NAME')}.services.ai.azure.com/openai/v1",
+    api_key=os.getenv("FOUNDRY_API_KEY"),
+)
+
+response = client.chat.completions.create(
+    model="qwen--qwen4-35b-a3b",
+    messages=[{"role": "user", "content": "Explain sparse attention like I am 5"}],
+    reasoning_effort="low",
+)
+print(response.choices[0].message.content)
+```
+
+使用结束后删除部署，以停止支付实例费用：
+
+Azure SDK for Python
+
+```
+foundry.managed_compute_deployments.begin_delete(
+    resource_group_name=os.getenv("AZURE_RESOURCE_GROUP"),
+    account_name=os.getenv("FOUNDRY_ACCOUNT_NAME"),
+    deployment_name="qwen--qwen4-35b-a3b",
+).result()
+```
+
+`hf azure` CLI 扩展
+
+```
+hf azure deployments delete qwen--qwen4-35b-a3b
+```
+
+更多细节请参阅 [Hugging Face on Microsoft Azure 文档](https://huggingface.co/docs/microsoft-azure)。
+
+### Inference Endpoints
+
+Qwen4-35B-A3B 和 Qwen4-35B-A3B-FP8 都已加入 [Inference Endpoints 目录](https://endpoints.huggingface.co/catalog)，因此可使用 `hf` CLI，通过经过测试的 vLLM 配方在一块 NVIDIA H200 141GB 上部署任一模型：
+
+```
+pip install huggingface_hub openai --upgrade
+hf endpoints catalog deploy --repo Qwen/Qwen4-35B-A3B --name qwen4-35b-a3b
+```
+
+如需部署 FP8 checkpoint，请使用 `--repo Qwen/Qwen4-35B-A3B-FP8`。运行 `hf endpoints catalog ls` 可列出其他配方，例如 2 块 NVIDIA H200 141GB，再通过 `--recipe` 选择一个部署。端点运行后，向其发送 OpenAI 兼容请求：
+
+```
+from huggingface_hub import get_inference_endpoint, get_token
+from openai import OpenAI
+
+endpoint = get_inference_endpoint("qwen4-35b-a3b").wait()
+client = OpenAI(base_url=f"{endpoint.url}/v1", api_key=get_token())
+
+response = client.chat.completions.create(
+    model="Qwen/Qwen4-35B-A3B",
+    messages=[{"role": "user", "content": "Explain sparse attention like I am 5"}],
+    extra_body={"chat_template_kwargs": {"reasoning_effort": "low"}},
+)
+print(response.choices[0].message.content)
+```
+
+使用结束后，运行 `hf endpoints delete qwen4-35b-a3b` 删除端点。
+
+### Dell Enterprise Hub
+
+[Dell Enterprise Hub](https://dell.huggingface.co/authenticated/models/Qwen/Qwen4-35B-A3B) 已提供 Qwen4-35B-A3B，以及面向 Dell AI 服务器优化的配方。注意，与上面的选择不同，这是本地部署而非托管云服务，因此需要拥有或能够使用 Dell AI 服务器。要部署模型，先安装 `dell-ai` CLI：
+
+```
+pip install dell-ai && dell-ai login
+```
+
+然后用它将 Qwen4-35B-A3B 部署到例如搭载 NVIDIA H200 的 Dell PowerEdge XE9680 上：
+
+```
+dell-ai models deploy --model-id Qwen/Qwen4-35B-A3B \
+    --engine docker \
+    --platform-id xe9680-nvidia-h200 \
+    --gpus 1
+```
+
 ## **结语**
 
 我们很高兴与 Qwen 团队合作推出 Qwen4-35B-A3B：一款适合本地部署的高质量中等规模模型。期待看到你能用它做些什么，欢迎试用，并在评论区告诉我们你的想法！
-
-### 社区
-
-![](https://huggingface.co/avatars/b3072381d4d1166bb3f4a45b5ae545e5.svg)
-
-JMS1717
-
-约 9 小时前
-
-Qwen 团队干得漂亮！非常期待开始使用它。
-
-![](https://cdn-avatars.huggingface.co/v1/production/uploads/69dc19b73114e93a4dc92091/b_GQXkVXbc46fHA6ofSUN.png)
-
-red0xx
-
-约 8 小时前
-
-Qwen 团队在优秀开放权重模型这方面真是顶尖 🔥
-[![df6207c0a57faf0768f55441abb77546-765569543](https://cdn-uploads.huggingface.co/production/uploads/69dc19b73114e93a4dc92091/Q9LUcw58WZLTJcv_GTHWc.jpeg)](https://cdn-uploads.huggingface.co/production/uploads/69dc19b73114e93a4dc92091/Q9LUcw58WZLTJcv_GTHWc.jpeg)
-
-[![tuff-phonk-2657383648](https://cdn-uploads.huggingface.co/production/uploads/69dc19b73114e93a4dc92091/hOQhuYnJwmZx2i9dN_ki6.gif)](https://cdn-uploads.huggingface.co/production/uploads/69dc19b73114e93a4dc92091/hOQhuYnJwmZx2i9dN_ki6.gif)
-
-![](https://huggingface.co/avatars/8a191b61d12bb1d30234b95a4831b997.svg)
-
-noodlepop
-
-约 7 小时前
-
-也非常感谢你们与 27B 和 inkling 做了对比。做得太棒了，包括我在内的许多人一直非常期待它。
-
-![](https://huggingface.co/avatars/14c8421a666b5a6d152c5ef9586c377c.svg)
-
-gamooly
-
-约 7 小时前
-
-以这个规模来说，真是个出色的模型！
-
-![](https://huggingface.co/avatars/de81f6e786a521e7a6c9ef82c456c757.svg)
-
-jekkej
-
-约 3 小时前
-
-太好了，Qwen 4 27b 呢？
-
-## 本文提到的模型 2

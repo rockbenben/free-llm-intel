@@ -5,14 +5,12 @@ original_title: AI fundamentals
 url: https://openai.com/academy/what-is-ai
 date: 2026-04-10
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 0062845c1be3
+body_sha: 986f85d8895c
 ---
-
-# AI 基础
 
 了解 AI 的基本概念，包括它是什么、如何工作、如何被使用。
 
@@ -20,7 +18,7 @@ body_sha: 0062845c1be3
 
 ## 什么是 AI？
 
-**人工智能（AI）**是一个广泛的软件类别，能够识别模式、从数据中学习并产出有用的结果。
+**人工智能（AI）**是一类广泛的软件系统，能够识别模式、从数据中学习并产出有用的结果。
 
 你可能已经在日常场景中见过 AI，比如：
 
@@ -28,7 +26,7 @@ body_sha: 0062845c1be3
 - 银行把一笔消费标记为"异常"
 - 客服聊天机器人回答常见问题
 
-AI 是一个类别——不是某个单一工具。在这个类别中有**模型（models）**：从数据中学习、再把所学应用到新情境中的训练完成的系统。有些模型专注于语音、视觉或预测。
+AI 是一个类别——不是某个单一工具。在这个类别中有**模型（models）**：从数据中学习、再把所学应用到新情境中的经过训练的系统。有些模型专注于语音、视觉或预测。
 
 你很可能是通过使用对话式 AI 工具（如 ChatGPT）开始你的 AI 之旅。ChatGPT 背后的模型专注于语言——它们被称为**大语言模型（large language models）**。
 
@@ -69,14 +67,10 @@ OpenAI 和其他前沿研究实验室把这些模型作为其产品的核心来�
 一个简单的层次结构如下：
 
 - **AI** = 整个领域
-- **模型** = 执行特定任务的训练完成的系统
+- **模型** = 执行特定任务的经过训练的系统
 - **大语言模型（LLM）** = 专注于理解和生成语言的模型，由 AI 研究实验室长期训练而来
 - **ChatGPT** = 帮助你高效使用 LLM 的产品
 
 建立这张图景后，你就可以接着学习如何用 ChatGPT 这类工具获得出色结果——先从如何与它对话、拿到你想要的结果学起。
 
 了解[ChatGPT 入门](https://openai.com/academy/getting-started/)和[提示工程（prompt engineering）](https://openai.com/academy/prompting/)。
-
-## 继续在 OpenAI Academy 学习
-
-探索更多指南和资源，帮助你培养实用的 AI 技能。

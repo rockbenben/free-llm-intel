@@ -5,43 +5,31 @@ original_title: Retro Contest
 url: https://openai.com/index/retro-contest
 date: 2018-04-05
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 4d279c02005c
+body_sha: 775674227a4b
 ---
-
-
-April 5, 2018
-
-Milestone
-
-# Retro Contest
 
 We’re launching a transfer learning contest that measures a reinforcement learning algorithm’s ability to generalize from previous experience.
 
-Contest
+[Contest](https://contest.openai.com/) · [Read paper](https://arxiv.org/abs/1804.03720) · [Gym Retro](https://github.com/openai/retro)
 
-
-
-
-
-
-Gym Retro
-
-
+![Retro Contest](https://images.ctfassets.net/kftzwdyauwt9/7bde5ceb-1d4b-477b-7c6979d2a47e/e28f67f48e1ea89b82a7ac9a1b0b2b17/retro-contest.jpg?w=3840&q=90&fm=webp)
 
 Illustration: Timothy J. Reynolds
-
 
 ## Why it matters
 
 In typical RL research, algorithms are tested in the same environment where they were trained, which favors algorithms which are good at memorization and have many hyperparameters. Instead, our contest tests an algorithm on previously unseen video game levels. This contest uses Gym Retro, a new platform integrating classic games into Gym, starting with 30 SEGA Genesis games.
 
-*Update: The* [*results*⁠](https://openai.com/index/retro-contest-results/) *are in!*
+*Update: The* [*results*](https://openai.com/index/retro-contest-results/) *are in!*
 
+[View this component on the original page](https://openai.com/index/retro-contest/)
 
 The [OpenAI Retro Contest](https://contest.openai.com/) gives you a training set of levels from the Sonic The Hedgehog™ series of games, and we evaluate your algorithm on a test set of custom levels that we have created for this contest. The contest will run from April 5 to June 5. To get people started we’re releasing [retro-baselines](https://github.com/openai/retro-baselines), which shows how to run several RL algorithms on the contest tasks.
+
+![Plot All Human 3 28b](https://images.ctfassets.net/kftzwdyauwt9/7554a430-d502-40bf-51e91127747d/e701b8716b91635911140c531d35a57c/plot_all_human_3-28b.png?w=3840&q=90&fm=webp)
 
 Baseline results on the Retro Contest (test set) show that RL algorithms fall far below human performance, even when using transfer learning. Human performance is shown as a dashed horizontal line. The humans only played for one hour, versus eighteen for the algorithms.
 
@@ -49,7 +37,7 @@ You can use any environments or datasets you want at training time, but at test 
 
 ## Sonic Benchmark
 
-To describe the benchmark in detail, as well as provide some baseline results, we are releasing a technical report: [Gotta Learn Fast: A New Benchmark for Generalization in RL](https://arxiv.org/abs/1804.03720). This report contains details about the benchmark as well as results from running [Rainbow DQN](https://arxiv.org/abs/1710.02298), [PPO⁠](https://openai.com/index/openai-baselines-ppo/), and a simple random guessing algorithm called JERK. JERK samples random action sequences in a way that is optimized for Sonic, and as training progresses it replays the top-scoring sequence of actions more frequently.
+To describe the benchmark in detail, as well as provide some baseline results, we are releasing a technical report: [Gotta Learn Fast: A New Benchmark for Generalization in RL](https://arxiv.org/abs/1804.03720). This report contains details about the benchmark as well as results from running [Rainbow DQN](https://arxiv.org/abs/1710.02298), [PPO](https://openai.com/index/openai-baselines-ppo/), and a simple random guessing algorithm called JERK. JERK samples random action sequences in a way that is optimized for Sonic, and as training progresses it replays the top-scoring sequence of actions more frequently.
 
 We found that we could significantly boost PPO’s performance on the test levels by leveraging experience from the training levels. When the network was pre-trained on the training levels and fine-tuned on the test levels, its performance nearly doubled, making it better than the strongest alternative baselines. While this is not the first reported instance of successful transfer learning in RL, it is exciting because it shows that transfer learning can have a large and reliable effect.
 
@@ -69,14 +57,13 @@ The [Gym Retro Beta](https://github.com/openai/retro) utilizes a more modern con
 
 Gym Retro was inspired by the [Retro Learning Environment](https://arxiv.org/abs/1611.02205) but written to be more flexible than RLE; for instance, in Gym Retro you can specify the environment definition through JSON files rather than C++ code, making it easier to integrate new games.
 
+[View this component on the original page](https://openai.com/index/retro-contest/#gym-retro-beta)
 
 Gym Retro is our second generation attempt to build a large dataset of reinforcement learning environments. It builds on some of the same ideas as Universe from late 2016, but we weren’t able to get good results from that implementation because Universe environments ran asynchronously, could only run in real time, and were often unreliable due to screen-based detection of game state. Gym Retro extends the model of the Arcade Learning Environment to a much larger set of potential games.
 
 To get started with Gym Retro check out the Getting Started section on GitHub.
 
-
-Sometimes, algorithms can find exploits within the game. Here, a PPO-trained policy discovers it can slip through the walls of a level to move right and attain a higher score—another example of how particular reward functions can lead to AI agents manifesting [odd behaviors⁠](https://openai.com/index/faulty-reward-functions/).
-
+Sometimes, algorithms can find exploits within the game. Here, a PPO-trained policy discovers it can slip through the walls of a level to move right and attain a higher score—another example of how particular reward functions can lead to AI agents manifesting [odd behaviors](https://openai.com/index/faulty-reward-functions/).
 
 ## Authors
 

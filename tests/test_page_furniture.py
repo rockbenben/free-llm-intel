@@ -44,7 +44,7 @@ class TestOpenAIIntelligentUIExtraction(unittest.TestCase):
     <tr><th>Streaming</th><td><span class="jZau1a_mark" role="img" aria-label="Partial"></span></td></tr>
     </table></div><figcaption>Genuine comparison caption</figcaption></figure>
     <figure data-updated-ui="true"><div class="u095Qa_root">
-    <pre><code>## Bake sale</code></pre></div><figcaption>Genuine code caption</figcaption></figure>
+    <pre><code>## Bake sale</code></pre><span class="relative inline-flex min-h-[27px]">Made with <span>ChatGPT</span></span></div><div class="mt-3"><span>Made with ChatGPT</span></div><figcaption>Genuine code caption</figcaption></figure>
     <figure data-updated-ui="true"><div class="unrecognized_widget">
     <p>Keep unrecognized content</p></div><figcaption>Ordinary caption</figcaption></figure>
     <p>Exposure time appears legitimately in authored prose.</p>
@@ -68,6 +68,16 @@ class TestOpenAIIntelligentUIExtraction(unittest.TestCase):
         for removed in ("Response source", "Compile animation control", "Model output stage",
                         "Hidden duplicate answer", "Made with ChatGPT"):
             self.assertNotIn(removed, markdown)
+
+    def test_original_figure_link_uses_unique_preceding_section_id(self):
+        insertion = '<div id="real-section"><div><h2>Real article section</h2></div></div>'
+        raw = self.HTML.replace('<figure data-updated-ui="true">', insertion + '<figure data-updated-ui="true">', 1)
+        result = ft.extract_article_markdown(raw, self.URL)["markdown"]
+        self.assertIn(self.URL + "#real-section", result)
+        duplicate = raw.replace('</article>', '<div id="real-section"></div></article>')
+        self.assertNotIn(self.URL + "#real-section", ft.extract_article_markdown(duplicate, self.URL)["markdown"])
+        control = raw.replace(insertion, '<div id="not-a-heading">A control label</div>')
+        self.assertNotIn(self.URL + "#not-a-heading", ft.extract_article_markdown(control, self.URL)["markdown"])
 
     def test_unrelated_path_and_host_keep_similar_markup(self):
         for url in ("https://openai.com/index/other", "https://example.com/index/how-we-built-intelligent-ui"):

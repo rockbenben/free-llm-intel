@@ -5,17 +5,15 @@ original_title: Seedance 2.5 Review: What It's Best At and When to Use It
 url: https://openrouter.ai/blog/insights/seedance-2-5-review
 date: 2026-09-09
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 7516385b775b
+body_sha: a797ff5da1af
 ---
 
-# Seedance 2.5 Review: What It's Best At and When to Use It
+![Seedance 2.5 Review: What It's Best At and When to Use It](https://openrouter.ai/blog/images/seedance-2-5-review.png)
 
-OpenRouter ·9/9/2026 · Updated 9/24/2026
-
-Seedance 2.5 has been live on our video API since August 7, 2026, and as of September 3, 2026, the [model page](https://openrouter.ai/bytedance/seedance-2.5) lists it from $0.1028 per second of generated video, which is what 480p works out to. That per-second figure is derived, not fixed. Billing is per video token, and the token count scales with output pixels as well as duration, so a second of 720p costs a little over twice a second of 480p from the same model.
+Seedance 2.5 has been live on [our video API](https://openrouter.ai/blog/insights/every-modality-one-api/) since August 7, 2026, and as of September 3, 2026, the [model page](https://openrouter.ai/bytedance/seedance-2.5) lists it from $0.1028 per second of generated video, which is what 480p works out to. That per-second figure is derived, not fixed. Billing is per video token, and the token count scales with output pixels as well as duration, so a second of 720p costs a little over twice a second of 480p from the same model.
 
 The model is also a different shape from Seedance 2.0. It runs to 30 seconds instead of 15, and it stops at 720p instead of 4K. Below is what it does well, what a clip costs at each resolution, how it compares to Seedance 2.0, Wan 3.0, and Veo 3.1 on our own catalog data, and the cases where we’d recommend a different model.
 
@@ -75,7 +73,7 @@ Thirty seconds is the longest single generation we carry, matched only by [Wan 3
 
 ### References in three modalities
 
-[`input_references`](https://openrouter.ai/docs/cookbook/video-generation/reference-to-video) accepts image, audio, and video assets on Seedance generation 2 and newer, which includes 2.5. Image references carry a face, a product, or a style. A video reference gives the model existing footage to edit or extend. An audio reference gives it a track to work against. Our model page lists up to 50 reference assets per request, which is a model page figure rather than a limit our endpoint publishes, so treat the exact ceiling as reported rather than measured.
+[`input_references`](https://openrouter.ai/docs/cookbook/video-generation/reference-to-video) accepts image, audio, and video assets on Seedance generation 2 and newer, which includes 2.5. Image references carry a face, a product, or a style. If you need to make that image first, we compared [image generation models](https://openrouter.ai/blog/insights/image-generation-models-compared/) on cost, editing, and quality. A video reference gives the model existing footage to edit or extend. An audio reference gives it a track to work against. Our model page lists up to 50 reference assets per request, which is a model page figure rather than a limit our endpoint publishes, so treat the exact ceiling as reported rather than measured.
 
 Video and audio references work on every Seedance model from generation 2 onward, so this isn’t unique to 2.5 inside the family. It does separate the family from the rest of the catalog. Wan 3.0, Veo 3.1, and Kling v3.0 Pro all take image references only.
 
@@ -85,7 +83,7 @@ A request that carries a video reference and no frame images bills at $0.0000064
 
 ### Both ends of a shot, not just the first
 
-[`frame_images`](https://openrouter.ai/docs/cookbook/video-generation/image-to-video) accepts entries typed as `first_frame` and `last_frame`, so you can fix where a shot begins and ends and let the model fill in the motion between them. Wan 3.0, the other 30-second model, lists `first_frame` only. If a request carries both frame images and reference assets, the frame images take priority and the job is treated as image-to-video, so the references will have no visible effect and the request bills at the base rate.
+[`frame_images`](https://openrouter.ai/docs/cookbook/video-generation/image-to-video) accepts entries typed as `first_frame` and `last_frame`, so you can fix where a shot begins and ends and let the model fill in the motion between them. Wan 3.0, the other 30-second model, lists `first_frame` only. If a request carries both frame images and reference assets, the frame images take priority and the job is treated as [image-to-video](https://openrouter.ai/blog/insights/image-to-video-models-compared/), so the references will have no visible effect and the request bills at the base rate.
 
 ### Audio in the same pass, at no extra charge
 

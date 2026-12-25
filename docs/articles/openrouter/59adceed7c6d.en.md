@@ -5,15 +5,15 @@ original_title: Dinner is Served
 url: https://openrouter.ai/blog/insights/dinner-is-served
 date: 2026-06-11
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 19cae19846fe
+body_sha: e31cacfc3ccb
 ---
 
-# Dinner is Served
-
 Afzal Jasani ·6/11/2026 · Updated 8/20/2026
+
+![Dinner is Served](https://openrouter.ai/blog/images/dinner-is-served/header.png)
 
 A few weeks ago I was with my team in SF at a conference. We originally had dinner plans at a pretty standard American restaurant but I had other plans and quickly pulled an audible to get us a reservation for sushi. Last minute changes aren’t ideal but neither is a mediocre meal after working a conference booth all day. Plus who doesn’t love sushi?
 

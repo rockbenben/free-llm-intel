@@ -5,17 +5,13 @@ original_title: Text-to-SQL Agent: How It Works and What Makes It Accurate
 url: https://openrouter.ai/blog/tutorials/text-to-sql-agent
 date: 2026-12-03
 lang: en
-captured: 2026-12-04
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 5303577a8911
+body_sha: 700aaf1b8321
 ---
 
-# Text-to-SQL Agent: How It Works and What Makes It Accurate
-
-OpenRouter ·12/3/2026
-
-![Text-to-SQL Agent: How It Works and What Makes It Accurate](https://openrouter.ai/blog/images/text-to-sql-agent.png)![Text-to-SQL Agent: How It Works and What Makes It Accurate](https://openrouter.ai/blog/images/text-to-sql-agent-dark.png)
+![Text-to-SQL Agent: How It Works and What Makes It Accurate](https://openrouter.ai/blog/images/text-to-sql-agent.png)
 
 When you connect an LLM to a SQL database so people can ask questions in plain English, writing valid SQL is the easy part. Wrong answers often come from the data itself, such as a column that stores cents instead of dollars, or a country column that mixes names with ISO codes. On October 22, 2026, we ran a text-to-SQL agent on six current models through OpenRouter, using a synthetic shop database and 22 questions with known answers. Across completed runs, it answered 95% correctly from the schema alone (244 of 256) and 99% with a five-line note about the data (246 of 248; 93.2% of all 264 attempts including provider errors).
 
@@ -92,8 +88,13 @@ With 44 runs per model on one synthetic database, a one-question gap is too smal
 
 Both setups included the schema, today’s date, and the answer format, and differed only in this notes block. These are the exact notes that took accuracy across completed runs from 95% to 99%:
 
-| Notes on the data: - All money columns are integer cents (unit_price_cents, amount_cents). Divide by 100.0 for dollars (use floating-point division in SQLite, or convert cents after querying, to avoid integer truncation). - orders.status is one of: pending, shipped, delivered, cancelled. - Timestamps are UTC text, ‘YYYY-MM-DD HH:MM:SS’. - customers.country is usually an ISO 3166 code, but some rows use lowercase codes or full country names (for example ‘de’ or ‘Germany’), and some are NULL. - An order’s total is the sum of quantity * unit_price_cents over its order_items. |
-| --- |
+Notes on the data:
+
+- All money columns are integer cents (unit_price_cents, amount_cents). Divide by 100.0 for dollars (use floating-point division in SQLite, or convert cents after querying, to avoid integer truncation).
+- orders.status is one of: pending, shipped, delivered, cancelled.
+- Timestamps are UTC text, ‘YYYY-MM-DD HH:MM:SS’.
+- customers.country is usually an ISO 3166 code, but some rows use lowercase codes or full country names (for example ‘de’ or ‘Germany’), and some are NULL.
+- An order’s total is the sum of quantity * unit_price_cents over its order_items.
 
 ### Write notes for what the schema can’t show
 

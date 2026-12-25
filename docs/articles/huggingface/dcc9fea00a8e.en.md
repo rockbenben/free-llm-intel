@@ -5,21 +5,13 @@ original_title: Supercharged Customer Service with Machine Learning
 url: https://huggingface.co/blog/supercharge-customer-service-with-machine-learning
 date: 2022-04-25
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 0dbea6a2bc87
+body_sha: 618f42845613
 ---
 
-# Supercharged Customer Service with Machine Learning
-
-					April 25, 2022
-
-
-
-
-
-
+[View notebook](https://github.com/patrickvonplaten/notebooks/blob/master/Using_%F0%9F%A4%97_Transformers_and_%F0%9F%A4%97_Datasets_filter_customer_feedback_filtering.ipynb)
 
 In this blog post, we will simulate a real-world customer service use case and use tools machine learning tools of the Hugging Face ecosystem to address it.
 
@@ -653,5 +645,3 @@ At Hugging Face, we have been working a lot to facilitate the optimization of mo
 If you're looking for **highly optimized** solutions which don't require any technical knowledge, you might be interested in the [Inference API](https://huggingface.co/inference-api), a plug & play solution to serve in production a wide variety of machine learning tasks, including sentiment analysis.
 
 Moreover, if you are searching for **support for your custom use cases**, Hugging Face's team of experts can help accelerate your ML projects! Our team answer questions and find solutions as needed in your machine learning journey from research to production. Visit [hf.co/support](https://huggingface.co/support) to learn more and request a quote.
-
-### Community

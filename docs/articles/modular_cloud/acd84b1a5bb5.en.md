@@ -5,19 +5,15 @@ original_title: Modular: Day Zero Launch: Fastest Performance for Gemma 4 on NVI
 url: https://www.modular.com/blog/day-zero-launch-fastest-performance-for-gemma-4-on-nvidia-and-amd
 date: 2026-04-02
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 9adc746e768a
+body_sha: fbf35641b412
 ---
-
-April 2, 2026
-
-# Day Zero Launch: Fastest Performance for Gemma 4 on NVIDIA and AMD
 
 Modular Team
 
-Product
+![](https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/69ce8810230c0424d62cfd3c_Gemma4.png)
 
 Today, Google DeepMind released the Gemma 4 family of models, the latest state-of-the-art open models from the same team behind Google Gemini models. We’re thrilled to be day zero launch partners and invite developers and enterprises to try out Gemma 4’s multimodal capabilities on [Modular Cloud](https://console.modular.com/signup?utm_campaign=day0&utm_source=blog) with state of the art performance on both NVIDIA and AMD.
 
@@ -37,15 +33,15 @@ Whether you're running OCR, video and image understanding, or 256K-context workf
 
 Modular Cloud runs on [MAX](https://www.modular.com/open-source/max), our inference framework that unifies GPU kernels, graph compilation, and high-performance serving in a single hardware-agnostic platform. Modular allows teams to move fast: we optimized Gemma 4 to state-of-the-art across NVIDIA and AMD and brought up a production-ready endpoint on Modular Cloud within a few days.
 
-Performance is a given in MAX, and on NVIDIA B200, **Gemma 4 on MAX is 15% faster than vLLM ****while experiencing no accuracy degradation. ** Stay tuned for more details coming soon.
+Performance is a given in MAX, and on NVIDIA B200, **Gemma 4 on MAX is 15% faster than vLLM** **while experiencing no accuracy degradation.**  Stay tuned for more details coming soon.
 
-| **Accuracy ** | **MAX (B200)** | **vLLM* (B200)** | MAX (MI355) |
+| **Accuracy** | **MAX (B200)** | **vLLM* (B200)** | MAX (MI355) |
 | --- | --- | --- | --- |
 | MMLU Pro | 84.72% | (not measured) | **84.94%** |
 | GSM8K Llama COT | **95.94%** | 94.69% | 94.37% |
 | ChartQA | **84.69%** | 84.38% | 84.38% |
 
-**Benchmarked using the officially provided vllm-0.18.2rc1.dev7*3
+*\*Benchmarked using the officially provided vllm-0.18.2rc1.dev7*3
 
 ## Try Gemma 4 on Modular Cloud Today
 
@@ -54,38 +50,11 @@ Gemma 4 is one of the most capable open models available - but capability only m
 With Modular Cloud, you can:
 
 - **Transition from playground to production without switching stacks** - The same MAX-powered engine that runs your tests runs your production endpoint.
-- **Choose the right GPU for your workload - **Run on NVIDIA or AMD, whichever fits your cost and throughput requirements. The stack picks the right configuration and batch sizing so you're not guessing.
-- **Ship multimodal and long-context features faster - **OCR, video + image understanding, and 256K-context workflows are supported out of the box.
+- **Choose the right GPU for your workload -** Run on NVIDIA or AMD, whichever fits your cost and throughput requirements. The stack picks the right configuration and batch sizing so you're not guessing.
+- **Ship multimodal and long-context features faster -** OCR, video + image understanding, and 256K-context workflows are supported out of the box.
 
 [**Start building on Modular Cloud →**](https://console.modular.com/signup?utm_campaign=day0blog)
 
 Or, try it for free yourself[ with MAX.](https://docs.modular.com/max/get-started/)
 
-*Interested in running MAX on your own infrastructure or in your own cloud? *[*Book a demo*](https://www.modular.com/request-demo)* and we'll walk through a deployment built around your models, hardware, and performance goals.*
-
-Discover what Modular can do for you
-
-Request a demo
-
-## Read more from Modular
-
-View all blogs
-
-Modular 26.5: Mojo 1.0 is here!
-
-August 11, 2026
-
-Modular 26.4: SOTA MoE Serving, Model Bringup via Agent Skills, Mojo 1.0 Beta 2 and More
-
-June 18, 2026
-
-Translating to Mojo via AI Agents
-
-May 13, 2026
-
-Build the future of AI with Modular
-
-
-
-- ![Person with blonde hair using a laptop with an Apple logo.](https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/68cc733ff9050921bab7782c_emoji-dev.png)Sign up todaySignup to our Cloud Platform today to get started easily.[Sign Up](https://docs.modular.com/max/get-started)
-- ![Magnifying glass emoji with black handle and round clear lens.](https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/68cc733fb111718bbd49ca31_emoji-zoom.png)Browse open modelsBrowse our model catalog, or deploy your own custom model[Browse models](https://www.modular.com/models)
+*Interested in running MAX on your own infrastructure or in your own cloud?* [*Book a demo*](https://www.modular.com/request-demo) *and we'll walk through a deployment built around your models, hardware, and performance goals.*

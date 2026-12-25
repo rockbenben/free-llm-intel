@@ -5,35 +5,35 @@ original_title: Why Use OpenRouter for DeepSeek
 url: https://openrouter.ai/blog/insights/why-openrouter-for-deepseek
 date: 2026-07-13
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 5d0e340729d7
+body_sha: 3e9699df8214
 translator: agent
 ---
 
-# 为什么要用 OpenRouter 接入 DeepSeek
+![通过 OpenRouter 接入 DeepSeek](https://openrouter.ai/blog/images/why-openrouter-for-deepseek.png)
 
-OpenRouter ·7/13/2026
+> 本文的提供商数量、价格、用量、模型和路由算法是 2026 年 7 月 13 日的历史数据或当时说明。默认路由后来已有更新，模型参数也应以具体端点的当前协议为准。
 
 DeepSeek 是 OpenRouter 上被使用最多的模型作者。截至 2026 年 7 月 13 日，它在实时[排行榜](https://openrouter.ai/rankings)上按 token 份额排名第一。所以开发者们在 Reddit 上反复问的那个问题是合理的：DeepSeek 走 OpenRouter 路由，还是直连 DeepSeek 的 API？
 
-"DeepSeek"是一个由 16 家公司分别服务的模型：按实时 [V4 Pro 提供商页面](https://openrouter.ai/deepseek/deepseek-v4-pro)，价格相差约 4 倍，吞吐从每秒 4 到 57 token 不等。OpenRouter 的路由层就是为把这片混乱的提供商田野变成单一 slug 而建的——保持在线、保持便宜、保持快，同时在你想把请求钉在某家提供商上时，给你伸手可及的控制项。直连有时是正确选择，我们会明确告诉你什么时候是。
+"DeepSeek"是一个由 16 家公司分别服务的模型：按 7 月 13 日的 [V4 Pro 提供商页面](https://openrouter.ai/deepseek/deepseek-v4-pro)，价格相差约 4 倍，吞吐从每秒 4 到 57 token 不等。OpenRouter 的路由层就是为把这片混乱的提供商生态变成单一 slug 而建的——保持在线、保持便宜、保持快，同时在你想把请求钉在某家提供商上时，给你伸手可及的控制项。直连有时是正确选择，我们会明确告诉你什么时候是。
 
-## 太长不看
+## 要点
 
 - DeepSeek 领跑 OpenRouter 用量：实时[排行榜](https://openrouter.ai/rankings)上按 token 份额的第一作者（2026 年 7 月 13 日核查），总量榜前十里占两席、工具调用榜前十里占两席。
-- 单个 DeepSeek 模型同时在很多提供商上运行。按实时 [V4 Pro 页面](https://openrouter.ai/deepseek/deepseek-v4-pro)，输入价在提供商之间拉开约 4 倍，吞吐从每秒 4 到 57 token。
+- 单个 DeepSeek 模型同时在很多提供商上运行。按当时的 [V4 Pro 页面](https://openrouter.ai/deepseek/deepseek-v4-pro)，输入价在提供商之间拉开约 4 倍，吞吐从每秒 4 到 57 token。
 - 我们不给提供商价格加价。目录价就是你付的价，所以这个价差是真实的提供商经济学，不是我们的利润。
-- 默认负载均衡会把过去 30 秒内发生过显著宕机的提供商降权，并按价格平方倒数向更便宜的提供商倾斜。你可以用 provider 对象上的 `sort`、`max_price` 和 `order`/`only`/`ignore` 字段按速度或价格排序、封顶支出、纳入或排除提供商。
+- 默认负载均衡会把过去 30 秒内发生过显著宕机的提供商降权，并按价格平方倒数向更便宜的提供商倾斜。你可以用 provider 对象上的 `sort`、`max_price` 和 `order`/`only`/`ignore` 字段按速度或价格排序、限制 token 单价、纳入或排除提供商。
 - 粘性路由让多轮对话不在各家托管方之间弹跳，回退保护长时间的工具调用循环，[Fusion](https://openrouter.ai/docs/guides/routing/routers/fusion-router) 在"答错的代价高于额外 token"的难题上提升可靠性。
-- 这一切的成本是按量付费上 5.5% 的平台费。对稳定的单提供商流量，直连可能略占上风。路由换来的是故障转移、提供商钉定，以及改一个字符串就能切换版本。
+- 这一切的成本是按量付费上 5.5% 的平台费。对稳定的单提供商流量，直连可能略占上风。路由换来的是故障转移、指定提供商，以及改一个字符串就能切换版本。
 
 ## DeepSeek 是 OpenRouter 上被使用最多的模型
 
 先说规模，因为它解释了后面的一切。DeepSeek 是 OpenRouter 上最大的 token 来源：按 token 份额的第一模型作者，两个模型进入总榜前十。当一个模型承载这么多生产流量时，好提供商和差提供商之间的差距会很快现形——通常出现在错误日志里，通常在你不方便的时候。
 
-DeepSeek 是一个为计算效率打造的开放权重混合专家（MoE）模型家族，推理和工具调用能力很强。较新的 V4 系列增加了混合注意力系统，让上下文窗口扩展到 1M token 时推理依然高效。OpenRouter 上的阵容覆盖 chat/V3 系列、R1 推理系列、一批蒸馏小模型和较新的 V 系列。当前的旗舰换得够勤，我们不想在这里钉版本号；请查实时 [DeepSeek hub](https://openrouter.ai/deepseek)，别信某篇博客上个月提到的版本。此刻 hub 上列着 22 个 DeepSeek 模型。
+DeepSeek 是一个为计算效率打造的开放权重混合专家（MoE）模型家族，推理和工具调用能力很强。较新的 V4 系列增加了混合注意力系统，让上下文窗口扩展到 1M token 时推理依然高效。OpenRouter 上的阵容覆盖 chat/V3 系列、R1 推理系列、一批蒸馏小模型和较新的 V 系列。当前的旗舰换得够勤，我们不想在这里钉版本号；请查实时 [DeepSeek hub](https://openrouter.ai/deepseek)，别信某篇博客上个月提到的版本。2026 年 7 月 13 日，模型目录列出了 22 个 DeepSeek 模型。
 
 截至 2026 年 7 月 13 日，实时[排行榜](https://openrouter.ai/rankings)上的拆解如下：
 
@@ -45,11 +45,11 @@ DeepSeek 是一个为计算效率打造的开放权重混合专家（MoE）模�
 
 ## "DeepSeek"是一个模型、多家提供商
 
-在 OpenRouter 上调用 DeepSeek 模型时，可能为你服务的是 16 家不同的公司，而它们彼此不能互换。截至 2026 年 7 月 13 日，DeepSeek V4 Pro 通过 OpenRouter 跑在 16 家提供商上，各有各的价格、在线率和速度。这些取舍并不整齐地对齐：眼下最便宜的提供商恰好在线率最好，最慢的提供商收费仍是最低价 3 倍多。你落在表的哪一行，就是"直连还是走路由"这个问题的答案大半。
+在 OpenRouter 上调用 DeepSeek 模型时，可能为你服务的是 16 家不同的公司，而它们彼此不能互换。截至 2026 年 7 月 13 日，DeepSeek V4 Pro 通过 OpenRouter 跑在 16 家提供商上，各有各的价格、在线率和速度。这些取舍并不整齐地对齐：当时最便宜的提供商恰好在线率最好，最慢的提供商收费仍是最低价 3 倍多。你落在表的哪一行，就是"直连还是走路由"这个问题的答案大半。
 
 ![一个 DeepSeek V4 Pro 模型由 16 家提供商服务的示意图，展示 4 张提供商卡片及各自的输入价、在线率和吞吐](https://openrouter.ai/blog/images/deepseek-v4-providers.png)
 
-这是实时 [V4 Pro 提供商表](https://openrouter.ai/deepseek/deepseek-v4-pro)，只截取高低两端。价格一直在动，基于它们做任何设计之前请点进去看当前数字。
+这是当时 [V4 Pro 提供商表](https://openrouter.ai/deepseek/deepseek-v4-pro)，只截取高低两端。价格一直在动，基于它们做任何设计之前请点进去看当前数字。
 
 | 提供商 | 输入价 /M | 在线率 | 吞吐 |
 | --- | --- | --- | --- |
@@ -64,7 +64,7 @@ DeepSeek 是一个为计算效率打造的开放权重混合专家（MoE）模�
 
 ## OpenRouter 把多家提供商变成一个可靠端点
 
-默认情况下，我们的路由层把过去 30 秒内发生过显著宕机的提供商降权，对稳定的提供商按价格平方倒数加权，其余留作回退（完整机制见[提供商选择文档](https://openrouter.ai/docs/guides/routing/provider-selection)）。某家 DeepSeek 提供商退化时，你的请求会在你无感的情况下改路由到另一家。
+按文中当时的默认策略，路由层把过去 30 秒内发生过显著宕机的提供商降权，对稳定的提供商按价格平方倒数加权，其余留作回退（完整机制见[提供商选择文档](https://openrouter.ai/docs/guides/routing/provider-selection)）。某家 DeepSeek 提供商退化时，你的请求会在你无感的情况下改路由到另一家。
 
 提供商在请求中途失败时有两件独立的事发生：路由通过回退提供商重试；[Zero Completion Insurance](https://openrouter.ai/docs/guides/features/zero-completion-insurance)（零补全保险）意味着响应报错或零输出 token 返回时不向你收费。
 
@@ -74,11 +74,11 @@ DeepSeek 是一个为计算效率打造的开放权重混合专家（MoE）模�
 
 | 控制项 | 在 DeepSeek 调用上的作用 |
 | --- | --- |
-| `sort: 'throughput'` / `:nitro` | 路由到最快的提供商。治"DeepSeek 太慢"。 |
+| `sort: 'throughput'` / `:nitro` | 路由到最快的提供商。可优先选择高吞吐端点。 |
 | `sort: 'price'` / `:floor` | 路由到该模型最便宜的提供商。 |
-| `max_price` | 硬性成本上限。宁可请求失败也不超支。 |
+| `max_price` | 硬性 token 单价上限；没有符合单价约束的端点时请求失败，不是总费用上限。 |
 | `order` / `only` / `ignore` | 强制、限定或排除特定的 DeepSeek 提供商。 |
-| `quantizations` | 过滤掉量化差的端点。治质量抱怨。 |
+| `quantizations` | 过滤掉量化差的端点。可限制量化类型，不保证质量。 |
 
 下面这个 DeepSeek 调用要速度，但拒绝为速度多付钱。`max_price` 的值当占位符对待；上线前从实时模型页取当前数字。
 
@@ -106,7 +106,7 @@ const res = await openRouter.chat.send({
 });
 ```
 
-这个请求会从当前最快的可用提供商拿 DeepSeek V4 Pro，但如果每 token 价格超过你设的上限，它根本不会跑。`order`、`only`、`ignore` 和 `quantizations` 是同样的模式，例如 `provider: { only: ['baidu'], quantizations: ['fp8'] }` 把提供商钉定到某家运行特定量化的。我们的[用路由拿最低成本推理](https://openrouter.ai/blog/tutorials/how-to-get-the-lowest-cost-llm-inference-on-openrouter/)指南更细地讲成本控制字段。
+这个请求会从当前最快的可用提供商拿 DeepSeek V4 Pro，但如果每 token 价格超过你设的上限，它根本不会跑。`order`、`only`、`ignore` 和 `quantizations` 是同样的模式，例如 `provider: { only: ['baidu'], quantizations: ['fp8'] }` 把指定提供商到某家运行特定量化的。我们的[用路由拿最低成本推理](https://openrouter.ai/blog/tutorials/how-to-get-the-lowest-cost-llm-inference-on-openrouter/)指南更细地讲成本控制字段。
 
 ## 粘性路由、回退和 Fusion 把单个模型再抬一层
 
@@ -133,7 +133,7 @@ const res = await openRouter.chat.send({
 });
 ```
 
-这个调用先试 DeepSeek V4 Pro，主路径失败时回退到 V4 Flash，一家提供商状态不好不会终结你的运行。
+这个调用先试 DeepSeek V4 Pro，主路径失败时回退到 V4 Flash，可减少一家提供商故障导致整个运行失败的风险。
 
 ### 答错很贵时用 Fusion
 
@@ -152,21 +152,20 @@ const res = await openRouter.chat.send({
 
 每条抱怨都能对上一个具体修法。"太慢"是路由默认值的问题，不是天花板：设 `sort: 'throughput'` 或加 `:nitro` 后缀。"质量参差"是真的，通常原因是量化：用 `quantizations` 字段过滤，或用 `order`/`only` 钉住你测过的提供商。"长时间运行报 400"通常指向某一家出问题的提供商：加一个回退数组，别吊死在单台主机上。
 
-路由的成本：无加价提供商价之上，5.5% 的按量付费平台费。换来的是跨所有 DeepSeek 提供商的故障转移、只为成功付费的计费、提供商钉定，以及不改集成就切换 DeepSeek 版本的能力。对稳定的单提供商流量，这 5.5% 可能赚不回本。对 agent 类的、或真不能宕机的任何东西，通常能。
+路由的成本：无加价提供商价之上，5.5% 的按量付费平台费。换来的是跨所有 DeepSeek 提供商的故障转移、只为成功付费的计费、指定提供商，以及不改集成就切换 DeepSeek 版本的能力。对稳定的单提供商流量，这 5.5% 可能赚不回本。对 agent 类的、或真不能宕机的任何东西，通常能。
 
 ## 把 DeepSeek 模型匹配到工作
 
-先按系列选：V4 用于通用 agentic 工作，R1 用于显式分步推理，成本比深度重要时上蒸馏小模型。然后到实时 [DeepSeek hub](https://openrouter.ai/deepseek) 确认当前 slug，别信博客里的模型名——包括本文——因为旗舰在动，钉死的推荐几周就过期。
+先按系列选：V4 用于通用 agentic 工作，R1 用于显式分步推理，成本比推理深度重要时使用 V4 Flash。然后到实时 [DeepSeek hub](https://openrouter.ai/deepseek) 确认当前 slug，别信博客里的模型名——包括本文——因为旗舰在动，钉死的推荐几周就过期。
 
 | 系列 | 用途 | 示例 slug（当前版本以 hub 为准） |
 | --- | --- | --- |
 | Chat / V3 系列 | 通用聊天与生成 | `deepseek/deepseek-chat`、`deepseek/deepseek-chat-v3-0324` |
 | V3.1 / V3.2 系列 | 混合推理 + 工具调用，效率调校 | `deepseek/deepseek-chat-v3.1`、`deepseek/deepseek-v3.2` |
-| R1 推理系列 | 显式分步推理 | `deepseek/deepseek-r1`、`deepseek/deepseek-r1-0528` |
-| 蒸馏小模型 | 便宜、快、适配小预算 | `deepseek/deepseek-r1-distill-llama-70b` |
+| R1 推理系列 | 显式分步推理 | `deepseek/deepseek-r1-0528` |
 | V4 系列 | 最新的大 MoE，1M token 上下文 | `deepseek/deepseek-v4-pro`、`deepseek/deepseek-v4-flash` |
 
-有一个能力值得记住（但请以模型页确认仍然成立）：截至本文撰写，V3.2 和 V4 模型暴露了一个可选的推理开关。传 `reasoning: { enabled: true }` 打开思考模式、把推理步骤包含在输出里；不开就是同一个 slug 上更快更便宜的非推理响应。V4 模型还接受最高 `xhigh` 的 `reasoning_effort` 以获得最大推理量。
+有一个能力值得记住（但请以模型页确认仍然成立）：截至本文撰写，V3.2 和 V4 模型暴露了一个可选的推理开关。传 `reasoning: { enabled: true }` 打开思考模式、把推理步骤包含在输出里；原文描述未开启推理时可使用非推理响应，并称 V4 支持最高 `xhigh` 的 `reasoning_effort`。这是 OpenRouter 当时的兼容接口说明，并不证明 DeepSeek 原生 API 或所有托管端点接受同样的参数与档位。
 
 ## 5 分钟经 OpenRouter 调用 DeepSeek
 
@@ -208,11 +207,11 @@ const res = await openRouter.chat.send({
 
 ### DeepSeek 在各提供商之间的质量一致吗？
 
-质量因提供商而异，主要原因就是各托管方的量化差异会改变模型的回答。用 `quantizations` 过滤量化差的端点，用 `order` 或 `only` 钉住验证过的提供商，承诺之前用[模型页面](https://openrouter.ai/deepseek/deepseek-v4-pro)上的逐提供商基准做对比。
+质量因提供商而异，主要原因就是各托管方的量化差异会改变模型的回答。用 `quantizations` 限制量化类型，用 `order` 或 `only` 钉住验证过的提供商，正式选择之前用[模型页面](https://openrouter.ai/deepseek/deepseek-v4-pro)上的逐提供商基准做对比。
 
 ### 怎么让 DeepSeek 在 OpenRouter 上更可靠？
 
-默认负载均衡已经在给过去 30 秒有显著宕机的提供商降权。在此基础上：加一个回退数组，用 `order` 钉住一个口碑已验证的提供商，为粘性多轮对话传 `session_id`（见[粘性路由文档](https://openrouter.ai/docs/guides/best-practices/prompt-caching#provider-sticky-routing)）。
+按文中历史策略，默认负载均衡给过去 30 秒有显著宕机的提供商降权。在此基础上：加一个回退数组，用 `order` 钉住一个口碑已验证的提供商，为粘性多轮对话传 `session_id`（见[粘性路由文档](https://openrouter.ai/docs/guides/best-practices/prompt-caching#provider-sticky-routing)）。
 
 ### DeepSeek 在 OpenRouter 上为什么慢或报错？
 
@@ -224,4 +223,4 @@ const res = await openRouter.chat.send({
 
 ### 我该用哪个 DeepSeek 版本？
 
-先按系列选：chat/V3 通用，R1 推理，蒸馏版看成本，V 系列看长上下文。版本号的变更比系列快。然后按上下文窗口、价格和新鲜度从实时 [DeepSeek hub](https://openrouter.ai/deepseek) 挑当前的具体 slug，再用[排行榜](https://openrouter.ai/rankings)看大家在各领域实际在用哪个版本。
+先按系列选：chat/V3 通用，R1 推理，V4 Flash 控制成本，V 系列看长上下文。版本号的变更比系列快。然后按上下文窗口、价格和新鲜度从实时 [DeepSeek hub](https://openrouter.ai/deepseek) 挑当前的具体 slug，再用[排行榜](https://openrouter.ai/rankings)看大家在各领域实际在用哪个版本。

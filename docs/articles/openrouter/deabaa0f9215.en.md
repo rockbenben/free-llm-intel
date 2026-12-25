@@ -5,15 +5,15 @@ original_title: Give any model a terminal and files
 url: https://openrouter.ai/blog/announcements/shell-tool
 date: 2026-09-08
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 2da00f480e7d
+body_sha: d5594e54b6e6
 ---
 
-# Give any model a terminal and files
-
 Brian Thomas ·9/8/2026
+
+![Give any model a terminal and files](https://openrouter.ai/blog/images/shell-tool.png)
 
 Introducing the `openrouter:shell` server tool and the Files API: any model on OpenRouter can now run commands in a hosted Linux container. The Files API enables upload of files for models to work with and the download of outputs. Both are available today in beta.
 
@@ -155,7 +155,7 @@ In the [chatroom](https://openrouter.ai/chat), the same combination works with t
 
 ## Pricing
 
-Shell and Bash usage is billed by sandbox time. The price is **$0.0001 per active second**, metered from the moment a request first runs a sandbox command until the last sandbox command. Time a container spends idle after the request ends is not billed.
+Shell and Bash usage is billed by sandbox time. The price is **$0.0001 per active second**, metered from the moment a request first runs a sandbox command until the response completes. Time a container spends idle after the request ends is not billed.
 
 We bill a minimum of 30 seconds when a request starts a cold container, either a new one or one that has gone idle. If an agent makes several requests to the same container in succession, only the first pays the minimum.
 
@@ -176,3 +176,33 @@ Shell, Bash, the Files API, and containers are in beta and available now. The AP
 - [Files API](https://openrouter.ai/docs/guides/features/files-api)
 - [Containers](https://openrouter.ai/docs/guides/features/containers)
 - [All server tools](https://openrouter.ai/docs/guides/features/server-tools)
+
+## Frequently asked questions
+
+### How do I give a model a shell on OpenRouter?
+
+Send the openrouter:shell tool on a request to the Responses API or the Messages API. OpenRouter runs the model's commands in an isolated Linux container and returns each command's stdout, stderr, and exit or timeout outcome.
+
+### Where do the commands run?
+
+In an isolated Linux container scoped to your account and workspace, not on your machine. Commands run in the home directory, /workspace/home, and files under that directory are saved after every command so a later request with the same container id can reuse them.
+
+### Can the model use files I uploaded?
+
+Only the files you attach. Upload with the Files API, then pass the file ids in the container environment's file_ids field. Each attached file appears in the container as a writable copy, and changes inside the container do not affect the workspace file.
+
+### How do I download a file the model created?
+
+Use the container files endpoints under /api/v1/containers/{container_id}/files to list, read metadata, and stream content. To keep a file for the long term, promote it to a workspace document and it gets a new or_file_ id.
+
+### What is the difference between openrouter:shell and openrouter:bash?
+
+openrouter:shell is the OpenAI-compatible tool and runs commands server-side by default. openrouter:bash is the Anthropic-compatible tool on the Messages API and returns commands to your application by default. Setting engine to openrouter on either tool runs the commands in the OpenRouter sandbox with any model.
+
+### Can I stop my team from using a server tool?
+
+Yes. A workspace admin can turn off any server tool, including shell, from the workspace's Server Tools page. A request that asks for a blocked tool returns a 403 that names the tool.
+
+### Does it work with OpenAI's native shell tool shape?
+
+Yes, on the Responses API. Send OpenAI's { "type": "shell" } shape and OpenRouter maps it to openrouter:shell with the default engine, emits the native shell_call output item, and the request works on any model.

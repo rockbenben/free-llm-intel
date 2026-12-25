@@ -5,17 +5,13 @@ original_title: How to Evaluate a RAG Pipeline
 url: https://openrouter.ai/blog/tutorials/rag-evaluation
 date: 2026-12-07
 lang: en
-captured: 2026-12-07
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: ca6f845e299b
+body_sha: d7fdb9e0d750
 ---
 
-# How to Evaluate a RAG Pipeline
-
-OpenRouter ·12/7/2026
-
-![How to Evaluate a RAG Pipeline](https://openrouter.ai/blog/images/rag-evaluation.png)![How to Evaluate a RAG Pipeline](https://openrouter.ai/blog/images/rag-evaluation-dark.png)
+![How to Evaluate a RAG Pipeline](https://openrouter.ai/blog/images/rag-evaluation.png)
 
 A user tells you your RAG bot gave a wrong answer, and now you have to work out why. RAG evaluation is how you find out.
 

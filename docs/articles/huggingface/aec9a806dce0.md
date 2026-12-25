@@ -5,28 +5,14 @@ original_title: A Gentle Introduction to 8-bit Matrix Multiplication for transfo
 url: https://huggingface.co/blog/hf-bitsandbytes-integration
 date: 2022-08-17
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 32aec5517e4d
+body_sha: 38475c0ff64b
 translator: agent
 ---
 
 # 面向大规模 transformers 的 8-bit 矩阵乘法入门：基于 Hugging Face Transformers、Accelerate 和 bitsandbytes
-
-发布于
-					2022 年 8 月 17 日
-
-
-
-
-
-
-
-
-
-
-本文也有中文版本 [简体中文](https://huggingface.co/blog/zh/hf-bitsandbytes-integration)。
 
 [![thumbnail](https://huggingface.co/blog/assets/96_hf_bitsandbytes_integration/Thumbnail_blue.png)](https://huggingface.co/blog/assets/96_hf_bitsandbytes_integration/Thumbnail_blue.png)
 
@@ -433,20 +419,3 @@ pip install git+https://github.com/huggingface/transformers.git
 ## 致谢
 
 非常感谢以下各位，他们既帮助提升了本文的可读性，也为 `transformers` 的集成过程做出了贡献（按字母顺序）：JustHeuristic (Yozh)、Michael Benayoun、Stas Bekman、Steven Liu、Sylvain Gugger、Tim Dettmers
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-### 社区

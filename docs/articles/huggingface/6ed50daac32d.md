@@ -5,11 +5,11 @@ original_title: Tricks from OpenAI gpt-oss YOU 🫵 can use with transformers
 url: https://huggingface.co/blog/faster-transformers
 date: 2025-09-11
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: ok
-body_sha: 3c39cf503d79
+body_sha: 88617dca141d
 ---
 
 # OpenAI gpt-oss 的技巧：你 🫵 可以在 transformers 中使用
@@ -89,7 +89,7 @@ INFO:root:Using layer `MegaBlocksMoeMLP` from repo `kernels-community/megablocks
 | --- |
 | 图 1：自定义 kernel 的基准测试结果 |
 
-> 你可以在这里探索和把玩基准测试脚本
+> 你可以[在这里探索基准测试脚本](https://huggingface.co/datasets/ariG23498/faster-transformers-scripts/blob/main/benchmark-kernels-with-without.py)。
 
 ### Flash Attention 3
 
@@ -157,7 +157,7 @@ print(cfg.quantization_config)
 
 如果输出中有 `'quant_method': 'mxfp4'`，那么只要条件支持，模型就会自动走 MXFP4 + Triton kernel 的路径。
 
-> 得益于这个 pull request，你可以微调 gpt-oss 模型并以 MXFP4 格式直接保存到 Hub，让部署更顺畅、性能更优。
+> 得益于这个 [pull request](https://github.com/huggingface/transformers/pull/40176)，你可以微调 gpt-oss 模型并以 MXFP4 格式直接保存到 Hub，让部署更顺畅、性能更优。
 
 ### 依赖要求与回退机制
 
@@ -201,7 +201,7 @@ openai/gpt-oss-20b               model            13.8G
 | --- |
 | 图 4：MXFP4 kernel 基准测试 |
 
-> 你可以在这里探索和把玩基准测试脚本
+> 你可以[在这里探索基准测试脚本](https://huggingface.co/datasets/ariG23498/faster-transformers-scripts/blob/main/benchmark-mxfp4-kernels.py)。
 
 ## 张量并行
 
@@ -257,7 +257,7 @@ hf jobs run --detach --flavor l4x4 ghcr.io/astral-sh/uv:debian /bin/bash -c \
   torchrun --nproc-per-node=4 tp_gpt_oss.py"
 ```
 
-> hf jobs 对所有 Hugging Face PRO 和 Enterprise 用户可用。
+> [`hf jobs`](https://huggingface.co/docs/huggingface_hub/guides/jobs) 对所有 Hugging Face PRO 和 Enterprise 用户可用。
 
 幕后，`tp_plan="auto"` 会为每一层选择一个预定义的分片方案，并接好所需的 [collectives（集合通信）](https://huggingface.co/spaces/nanotron/ultrascale-playbook?section=a0:_parallel_programming_crash_course)。想确认哪些张量被分片了，可以用 `print(model._tp_plan)` 查看当前生效的计划。
 
@@ -265,7 +265,7 @@ hf jobs run --detach --flavor l4x4 ghcr.io/astral-sh/uv:debian /bin/bash -c \
 
 当模型大到一块 GPU 装不下、而且你不仅要解决显存摆放、还想要**并行计算**时，就用 TP。TP 往往能随 GPU 数量扩展吞吐，对长序列或大批量尤其如此。
 
-> 如果你好奇 TP 与 device_map="auto"（显存摆放）有何区别，这篇简短的 Stack Overflow 回答解释了两者的差异及各自适用场景。
+> 如果你好奇 TP 与 device_map="auto"（显存摆放）有何区别，这篇简短的 [Stack Overflow 回答](https://stackoverflow.com/questions/78852192/choose-available-gpu-devices-with-device-map)解释了两者的差异及各自适用场景。
 
 想进一步了解 TP，这里有两份必读资料：
 
@@ -336,7 +336,7 @@ hf jobs run --detach --flavor l4x4 ghcr.io/astral-sh/uv:debian /bin/bash -c \
 OpenAI gpt-oss 在滑动与全局注意力层之间交替，如我们稍后所见，随着序列变长，KV cache 总内存会*减半*。这带来了：
 
 - **滑动或混合注意力模型（如 GPT-OSS）的 KV-cache 内存大幅降低**。缓存增长在达到窗口后便趋于平缓（例如 Mistral 是 4K，GPT-OSS 滑动层是 128），而不是随生成 token 总数线性增长。（[GitHub](https://github.com/huggingface/transformers/pull/40039)、[Transformers](https://huggingface.co/docs/transformers/en/model_doc/mistral)）
-- **长提示/长生成场景下的速度与延迟优势**：更小的 KV 张量意味着更轻的注意力读写和更小的内存带宽压力，在越过窗口之后尤为明显（这正是滑动窗口/混合 LLM 的核心动机）。([AI21](https://www.ai21.com/blog/rise-of-hybrid-llms/)、[vLLM Blog](https://vllm.ai/blog/2025-08-05-gpt-oss))
+- **长提示/长生成场景下的速度与延迟优势**：更小的 KV 张量意味着更轻的注意力读写和更小的内存带宽压力，在越过窗口之后尤为明显（这正是滑动窗口/混合 LLM 的核心动机）。([AI21](https://www.ai21.com/blog/rise-of-hybrid-llms/)、[vLLM Blog](https://blog.vllm.ai/2025/08/05/gpt-oss.html))
 
 ### 如何使用
 
@@ -413,7 +413,7 @@ Transformers 通过 `generate_batch` API 支持连续批处理。这不是为生
 | --- |
 | 图 9：连续批处理 vs 静态批处理的 Tokens/Second |
 
-> 你可以在这里把玩基准测试：SB、CB
+> 可以用以下基准测试进行实验：[SB](https://huggingface.co/datasets/ariG23498/faster-transformers-scripts/blob/main/sb-bench.py)、[CB](https://huggingface.co/datasets/ariG23498/faster-transformers-scripts/blob/main/cb-bench.py)。
 
 ## 更快地加载更大的模型
 

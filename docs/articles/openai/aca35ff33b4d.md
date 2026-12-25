@@ -5,18 +5,13 @@ original_title: OpenAI Fellows Winter 2019 & Interns Summer 2019
 url: https://openai.com/index/openai-fellows-interns-2019
 date: 2018-10-09
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: cdaac3bb431e
+body_sha: 9c650c5c800e
 ---
 
-
-October 9, 2018
-
-Company
-
-# OpenAI Fellows 2019 冬季与 Interns 2019 夏季
+![OpenAI 2019 年冬季 Fellows 与夏季实习生项目](https://images.ctfassets.net/kftzwdyauwt9/75d8ea5a-80d8-49d2-ae817c8d3d65/aa2169256fbecc0d43233df6334a1129/OpenAI_Fellows_Winter_2019___Interns_Summer_2019.png?w=3840&q=90&fm=webp)
 
 我们现在开放 2019 年 OpenAI Fellows 与 Interns 项目的申请。
 
@@ -37,7 +32,9 @@ Fellows 与 Interns 项目为目前正在学习 AI、或希望从其他专业转
 
 **对研究的热情**。我们希望与那些有动力深入 AI 研究、且有过以往研究项目经验的研究人员和科学家共事。
 
-2018 年 OpenAI Scholars、Fellows 与 Interns 在一次集体徒步中放松
+![2018 年 OpenAI 学者及实习生集体徒步](https://images.ctfassets.net/kftzwdyauwt9/807bcf4f-a31d-4304-3da9fa23558f/01873d4f9f44ff4f2c4db2c876ed4bf0/Image-from-iOS.jpg?w=3840&q=90&fm=webp)
+
+2018 年 OpenAI Scholars、Fellows 与 Interns 参加集体徒步。
 
 ### 时间安排
 
@@ -48,6 +45,8 @@ Fellows 与 Interns 项目为目前正在学习 AI、或希望从其他专业转
 | 2019/2/4 | 一期开始 |
 | 2019/8/2 | 一期结束 |
 
+
+[查看原文的时间安排组件](https://openai.com/index/openai-fellows-interns-2019/#timeframe)
 
 ## Interns
 
@@ -93,7 +92,7 @@ Fellows 与 Interns 项目为目前正在学习 AI、或希望从其他专业转
 - 你希望转向开展人工智能研究
 - 你能通过以往项目或大量自主学习的证据展示你对 AI 研究的兴趣（如果你正在攻读学位，请改申实习项目。）
 
-*如有疑问，* [*fellows@openai.com*⁠](mailto:fellows@openai.com)
+*如有疑问，* [*fellows@openai.com*](mailto:fellows@openai.com)
 
 #### **Interns**
 
@@ -103,7 +102,7 @@ Fellows 与 Interns 项目为目前正在学习 AI、或希望从其他专业转
 - 你工程能力过硬，同时对研究抱有主要兴趣。
 - 你能至少实习 3 个月，从 2019 年 5 月开始。
 
-*如有疑问，* [*internships@openai.com*⁠](mailto:internships@openai.com)
+*如有疑问，* [*internships@openai.com*](mailto:internships@openai.com)
 
 
 ## 作者

@@ -5,10 +5,10 @@ original_title: MiniMax API Pricing for M3.1 Flash
 url: https://inference.net/guides/minimax-api-pricing
 date: 2026-12-09
 lang: en
-captured: 2026-12-10
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 2e5572be1072
+body_sha: 68f411567fea
 ---
 
 MiniMax M3.1 Flash costs **$0.10 for fresh input, $0.005 for cached input, and $0.50 for output** per million tokens on Inference.net. Call it as [`minimax-m3.1-flash`](https://inference.net/models/minimax-m3-1-flash/) with a 1,000,000-token context window through the OpenAI-compatible Chat Completions API.
@@ -35,9 +35,7 @@ Keep repeated instructions, tool schemas, and reference material at the start of
 
 First [create an API key](https://inference.net/dashboard/api-keys/) and set `INFERENCE_API_KEY` in your terminal. Use the URL including `/v1` for SDK clients.
 
-bash
-
-```
+```bash
 export INFERENCE_API_KEY="your-inference-api-key"
 ```
 
@@ -45,9 +43,7 @@ export INFERENCE_API_KEY="your-inference-api-key"
 
 Install the SDK with `python -m pip install openai`, then run this script.
 
-python
-
-```
+```python
 import os
 from openai import OpenAI
 
@@ -66,9 +62,7 @@ print(response.choices[0].message.content)
 
 Install the SDK with `bun add openai`, save this as `minimax.ts`, then run `bun run minimax.ts`.
 
-typescript
-
-```
+```typescript
 import OpenAI from "openai";
 
 const client = new OpenAI({
@@ -84,9 +78,7 @@ console.log(response.choices[0]?.message.content);
 
 ### curl
 
-curl
-
-```
+```curl
 curl -fsS https://api.inference.net/v1/chat/completions \
   -H "Authorization: Bearer $INFERENCE_API_KEY" \
   -H "Content-Type: application/json" \
@@ -94,83 +86,3 @@ curl -fsS https://api.inference.net/v1/chat/completions \
 ```
 
 See the [MiniMax model family](https://inference.net/models/minimax/) for live pricing or [set up MiniMax in Kilo Code](https://inference.net/guides/kilo-code-deepseek-kimi-setup/).
-
-deepseek-v4.1-flash-1017
-
-Input $0.08/1MOutput $0.635/1MCached $0.007/1M1M context
-
-1M context, low-cost coding and high-volume automation
-
-```
-curl https://api.inference.net/v1/chat/completions \
-  -H "Authorization: Bearer $INFERENCE_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "model": "deepseek-v4.1-flash-1017",
-    "messages": [
-      { "role": "user", "content": "Write a concise TypeScript helper that retries a failed fetch with backoff." }
-    ]
-  }'
-```
-
-| Model | Input / 1M | Cached / 1M | Output / 1M |
-| --- | --- | --- | --- |
-| **DeepSeek V4.1 Flash**1M context | $0.08 | $0.007 | $0.635 |
-| **GLM-5.3**1M context | $0.32 | $0.064 | $3.00 |
-| **Kimi K3.1 Pro**1M context | $1.80 | $0.198 | $9.00 |
-
-`deepseek-v4.1-flash-1017`$0.08 in / $0.635 out / $0.007 cached
-
-```
-curl https://api.inference.net/v1/chat/completions \
-  -H "Authorization: Bearer $INFERENCE_API_KEY" -H "Content-Type: application/json" \
-  -d '{"messages":[{"content":"Hello","role":"user"}],"model":"deepseek-v4.1-flash-1017"}'
-```
-
-## Related reading & models
-
-Back to all guides
-
-GuideDecember 06, 2026
-
-GLM-5 Pricing: GLM-5.3, Flash & GLM-5 API Rates
-
-Live GLM-5.3, GLM-5.3 Flash, and GLM-5 API pricing per 1M tokens on Inference.net, with prompt_cache_key rules, 40-turn session math, and SDK setup.
-
-
-GuideDecember 06, 2026
-
-Kimi K3 Pricing: K3.1 Pro, K3, Fast & K2.6 API Rates
-
-Live Kimi K3 and Kimi K3.1 Pro API pricing per 1M tokens on Inference.net, with 1M-context specs, 40-turn prompt-cache math, and SDK quickstarts.
-
-
-GuideDecember 06, 2026
-
-Qwen API Pricing: Qwen 3 30B A3B & Qwen 3 14B Rates
-
-Live Qwen 3 30B A3B and Qwen 3 14B API pricing per 1M tokens on Inference.net, with cURL and Python setup, Qwen 3.7 migration notes, and FAQs.
-
-
-GuideDecember 04, 2026
-
-DeepSeek V4.1 Flash Cyber API Guide: Setup, Pricing & Agents
-
-Call deepseek-v4.1-flash-1017-cyber ($0.30/$1.00 per 1M, $0.007 cached) for authorized AppSec, pentesting, and security agents with 1.04M context & ZDR.
-
-
-Explore serverless models
-
-Compare open-weight and frontier models, context windows, and per-token pricing.
-
-Inference Pass plans
-
-Predictable monthly access for coding agents and high-volume OpenAI-compatible API workloads.
-
-Pricing & config tools
-
-Estimate monthly LLM spend, prompt-cache savings, and generate copyable agent or SDK configs.
-
-Live speed benchmarks
-
-Inspect rolling 15-minute p50 TTFT and decode tok/s alongside live per-token rates.

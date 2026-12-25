@@ -5,20 +5,15 @@ original_title: Together AI and Meta partner to bring PyTorch Reinforcement Lear
 url: https://www.together.ai/blog/together-ai-and-meta-partner-to-bring-pytorch-reinforcement-learning-to-the-ai-native-cloud
 date: 2025-12-03
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 43abcd7bb51c
+body_sha: 9cfe3fbe7594
 ---
-
-
-Company
-
-Published 12/3/2025
 
 # Together AI and Meta partner to bring PyTorch Reinforcement Learning to the AI Native Cloud
 
-- AuthorsTogether AI Training and Research, The PyTorch team at Meta
+By Together AI Training and Research, The PyTorch team at Meta | 2025-12-03
 
 Summary
 
@@ -51,5 +46,3 @@ Through this partnership, we are building a powerful, open source RL framework o
 We are actively working with teams building the next generation of AI models and applications. If you're exploring what's possible with modern training techniques—whether for next-generation AI applications, advanced agentic systems, or frontier model development—we'd love to connect and discuss how this partnership can accelerate your work.
 
 Read more about our first collaboration with [TorchForge on Instant Clusters in this blog post](https://www.together.ai/blog/torchforge-reinforcement-learning-pipelines)—and try it out yourself today!
-
-## Related articles

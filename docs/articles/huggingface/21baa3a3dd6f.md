@@ -5,16 +5,16 @@ original_title: Post-quantum SSH on the Hub
 url: https://huggingface.co/blog/ssh-post-quantum
 date: 2026-12-08
 lang: zh
-captured: 2026-12-08
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 371e55f8ccf0
+body_sha: 79c98f0414e5
 ---
 
 # Hub 上的后量子 SSH
 
-发布于 2026 年 12 月 8 日
+> **2026 年 12 月 9 日更新：** OpenSSH 版本低于 10.6 时，不要把 `ssh-mldsa44-ed25519` 类型的行加入 `known_hosts`，否则 `ssh-keygen -R` 与 `ssh-keygen -H` 会拒绝整个文件，影响所有主机。官方已更新[下方命令](https://huggingface.co/blog/ssh-post-quantum#on-your-machine)，在旧客户端跳过这些行。如果已经添加，请从 `known_hosts` 文件中移除。感谢报告问题的读者！
 
 **2026 年 12 月 9 日（周三）09:00 UTC**，我们会轮换 `hf.co`（Git over SSH）、`ssh.hf.space`（Spaces）与 `ssh.hf.jobs`（Jobs）的 SSH 主机密钥。每一套新密钥里都包含一把后量子主机密钥。你也可以选择在自己的账户上使用后量子 SSH 密钥。
 
@@ -62,8 +62,13 @@ ssh-keygen -R hf.co
 ssh-keygen -R ssh.hf.space
 ssh-keygen -R ssh.hf.jobs
 
-# Add the new entries, copied from the "known_hosts lines" section below
-cat >> ~/.ssh/known_hosts <<'EOF'
+# Add the new entries, copied from the "known_hosts lines" section below.
+# Clients older than OpenSSH 10.6 do not know ssh-mldsa44-ed25519: skip those lines.
+if ssh -Q key | grep -qx ssh-mldsa44-ed25519; then
+  cat >> ~/.ssh/known_hosts
+else
+  grep -v ssh-mldsa44-ed25519 >> ~/.ssh/known_hosts
+fi <<'EOF'
 <paste the lines here>
 EOF
 
@@ -203,5 +208,3 @@ ssh -v -S none -o IdentitiesOnly=yes -i ~/.ssh/id_mldsa44_ed25519 -T git@hf.co
 ## 面向我们的社区
 
 如果你看到与本篇文章不符的指纹，请通过 [security@huggingface.co](mailto:security@huggingface.co) 联系我们。配置方面的问题，可以在[论坛](https://discuss.huggingface.co/)开一个帖子。感谢你帮助我们让 Hub 保持安全！
-
-### 社区

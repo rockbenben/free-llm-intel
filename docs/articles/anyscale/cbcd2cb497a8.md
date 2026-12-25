@@ -5,16 +5,16 @@ original_title: Advances in Foundation Models — Technology, Society, and Appli
 url: https://anyscale.com/blog/advances-in-foundation-models-technology-society-and-applications
 date: 2023-11-03
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 12fe49561dbc
+body_sha: 962ba0781533
 ---
 
 # 基础模型的进展——技术、社会与应用
 
-作者：Anyscale Ray Team | 2023 年 11 月 3 日
+作者：[Anyscale Ray Team](https://www.anyscale.com/blog?author=anyscale-ray-team) | 2023 年 11 月 3 日
 
 2024 年 6 月更新：Anyscale Endpoints（Anyscale 的 LLM API 服务）与 Private Endpoints（自托管 LLM）现已作为 Anyscale Platform 的一部分提供。点击[这里](https://console.anyscale.com/?utm_source=anyscale&utm_medium=blog&utm_campaign=blog_callout&utm_content=june2024_product_update_subheading)在 Anyscale 平台上开始使用。
 

@@ -5,11 +5,11 @@ original_title: Generating Human-level Text with Contrastive Search in Transform
 url: https://huggingface.co/blog/introducing-csearch
 date: 2022-11-08
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: ok
-body_sha: 6470b3f12a58
+body_sha: 46d77d3c5000
 ---
 
 # 在 Transformers 中用对比搜索生成媲美人类的文本 🤗
@@ -18,11 +18,11 @@ Tian Lan
 
 GMFTBY
 
-本文也有中文版本 [简体中文](https://huggingface.co/blog/zh/introducing-csearch)。
+[在 Colab 中打开](https://colab.research.google.com/github/huggingface/blog/blob/main/notebooks/115_introducing_contrastive_search.ipynb)
 
 ### 1. 引言：
 
-自然语言生成（即文本生成）是自然语言处理（NLP）的核心任务之一。在这篇博客中，我们介绍当前最先进的解码方法——***对比搜索（Contrastive Search）***，用于神经文本生成。对比搜索最初在 NeurIPS 2022 的论文 *"A Contrastive Framework for Neural Text Generation"* [[1]](https://huggingface.co/blog/introducing-csearch#references)（[[论文](https://arxiv.org/abs/2202.06417)][[官方实现](https://github.com/yxuansu/SimCTG)]）中提出。在其后续工作 *"Contrastive Search Is What You Need For Neural Text Generation"* [[2]](https://huggingface.co/blog/introducing-csearch#references)（[[论文](https://arxiv.org/abs/2210.14140) [[官方实现](https://github.com/yxuansu/Contrastive_Search_Is_What_You_Need)]）中，作者进一步证明：对比搜索可以用**现成的**语言模型跨 **16** 种语言生成媲美人类的文本。
+自然语言生成（即文本生成）是自然语言处理（NLP）的核心任务之一。在这篇博客中，我们介绍当前最先进的解码方法——***对比搜索（Contrastive Search）***，用于神经文本生成。对比搜索最初在 NeurIPS 2022 的论文 *"A Contrastive Framework for Neural Text Generation"* [1](https://huggingface.co/blog/introducing-csearch#references)（[论文](https://arxiv.org/abs/2202.06417)] [官方实现](https://github.com/yxuansu/SimCTG)]）中提出。在其后续工作 *"Contrastive Search Is What You Need For Neural Text Generation"* [2](https://huggingface.co/blog/introducing-csearch#references)（[论文](https://arxiv.org/abs/2210.14140) [官方实现](https://github.com/yxuansu/Contrastive_Search_Is_What_You_Need)]）中，作者进一步证明：对比搜索可以用**现成的**语言模型跨 **16** 种语言生成媲美人类的文本。
 
 **[备注]** 不熟悉文本生成的用户，请参阅[这篇博客](https://huggingface.co/blog/how-to-generate)了解更多细节。
 
@@ -137,9 +137,11 @@ One example? Given the details of today
 
 #### 5.1. 解码目标：
 
-给定前文文本 x<tx_{< t}x<t​，输出 token xtx_{t}xt​ 的选择遵循
+给定前文文本 $x_{< t}$，输出 token $x_t$ 的选择遵循
 
-其中 V(k)V^{(k)}V(k) 是语言模型概率分布 pθ(v∣x<t)p_{\theta}(v|x_{< t})pθ​(v∣x<t​) 的 top-k 预测集合。第一项即*模型置信度*，是语言模型预测的候选 token vvv 的概率。第二项*退化惩罚*衡量 vvv 相对于前文上下文 x<t x_{< t}x<t​ 的区分度，函数 s(⋅,⋅)s(\cdot, \cdot)s(⋅,⋅) 计算 token 表示之间的余弦相似度。更具体地说，退化惩罚定义为 vvv 的 token 表示 hvh_{v}hv​ 与上下文 x<tx_{< t}x<t​ 中所有 token 表示之间余弦相似度的最大值。这里，候选表示 hvh_{v}hv​ 是语言模型在 x<tx_{< t}x<t​ 与 vvv 拼接后给出的表示。直观来看，vvv 的退化惩罚越大，说明它在表示空间中与上下文越相似，因此越可能导致模型退化问题。超参数 α\alphaα 调节这两个成分的重要性。当 α=0\alpha=0α=0 时，对比搜索退化为原始的贪心搜索。
+![对比搜索优化公式](https://huggingface.co/blog/assets/115_introducing_contrastive_search/formulation.png)
+
+其中 $V^{(k)}$ 是语言模型概率分布 $p_{\theta}(v|x_{< t})$ 的 top-k 预测集合。第一项即*模型置信度*，是语言模型预测的候选 token $v$ 的概率。第二项*退化惩罚*衡量 $v$ 相对于前文上下文 $x_{< t}$ 的区分度，函数 $s(\cdot, \cdot)$ 计算 token 表示之间的余弦相似度。更具体地说，退化惩罚定义为 $v$ 的 token 表示 $h_v$ 与上下文 $x_{< t}$ 中所有 token 表示之间余弦相似度的最大值。这里，候选表示 $h_v$ 是语言模型在 $x_{< t}$ 与 $v$ 拼接后得出的表示。直观来看，$v$ 的退化惩罚越大，说明它在表示空间中与上下文越相似，因此越可能导致模型退化。超参数 $\alpha$ 调节这两个成分的重要性。当 $\alpha=0$ 时，对比搜索退化为普通贪心搜索。
 
 **[备注]** 生成输出时，对比搜索同时考虑 (i) 语言模型预测的概率，以保持生成文本与前文之间的语义连贯；以及 (ii) 与先前上下文的相似度，以避免模型退化。
 
@@ -217,6 +219,8 @@ and other games on a
 #### 5.3. 对比搜索的可视化演示：
 
 为了更好地理解对比搜索如何工作，我们把贪心搜索（[4.1 节](https://huggingface.co/blog/introducing-csearch#deterministic_methods)）与对比搜索做可视化对比。具体地，我们分别可视化贪心搜索和对比搜索生成文本的 token 相似度矩阵。两个 token 之间的相似度定义为它们 token 表示（即最后一个 transformer 层的隐藏状态）之间的余弦相似度。贪心搜索（上）与对比搜索（下）的结果如下图。
+
+![贪心搜索可视化](https://huggingface.co/blog/assets/115_introducing_contrastive_search/greedy_search_visualization.png) ![对比搜索可视化](https://huggingface.co/blog/assets/115_introducing_contrastive_search/contrastive_search_visualization.png)
 
 **[备注]** 从贪心搜索的结果可以看到，非对角位置出现高相似度分数，清楚表明贪心搜索生成了重复。相反，对比搜索的结果中高相似度分数基本只出现在对角位置，验证了退化问题被成功解决。对比搜索这一出色特性来自解码过程中引入的退化惩罚（见 [5.1 节](https://huggingface.co/blog/introducing-csearch#contrastive_objective)）。
 
@@ -538,17 +542,17 @@ performs better in two-dimensional (2D) and three-dimensional (3D) cases.
 
 ## 参考文献：
 
-> [1] Su et al., 2022 "A Contrastive Framework for Neural Text Generation", NeurIPS 2022
+> [1] Su et al., 2022 ["A Contrastive Framework for Neural Text Generation"](https://arxiv.org/abs/2202.06417), NeurIPS 2022
 
-> [2] Su and Collier, 2022 "Contrastive Search Is What You Need For Neural Text Generation", Arxiv 2022
+> [2] Su and Collier, 2022 ["Contrastive Search Is What You Need For Neural Text Generation"](https://arxiv.org/abs/2210.14140), Arxiv 2022
 
-> [3] Fan et al., 2018 "Hierarchical Neural Story Generation", ACL 2018
+> [3] Fan et al., 2018 ["Hierarchical Neural Story Generation"](https://arxiv.org/abs/1805.04833), ACL 2018
 
-> [4] Holtzman et al., 2020 "The Curious Case of Neural Text Degeneration", ICLR 2020
+> [4] Holtzman et al., 2020 ["The Curious Case of Neural Text Degeneration"](https://arxiv.org/abs/1904.09751), ICLR 2020
 
-> [5] Zhang et al., 2022 "OPT: Open Pre-trained Transformer Language Models", Arxiv 2022
+> [5] Zhang et al., 2022 ["OPT: Open Pre-trained Transformer Language Models"](https://arxiv.org/abs/2205.01068), Arxiv 2022
 
-> [6] He et al., 2016 "Deep Residual Learning for Image Recognition", CVPR 2016
+> [6] He et al., 2016 ["Deep Residual Learning for Image Recognition"](https://arxiv.org/abs/1512.03385), CVPR 2016
 
 *- 作者：Yixuan Su 和 Tian Lan*
 

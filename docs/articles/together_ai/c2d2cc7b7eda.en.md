@@ -1,16 +1,15 @@
 ---
 vendor: together_ai
 title: Distilling Kimi-K3.1-Pro into Qwen3.8-27B: Teaching a model a new language
-original_title: 
+original_title:
 url: https://www.together.ai/blog/distilling-kimi-into-qwen
 date: 2026-11-26
 lang: en
-captured: 2026-11-27
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 737c29ecb5e8
+body_sha: 88ab788dc7cc
 ---
-
 
 Model Shaping
 
@@ -20,8 +19,7 @@ Published 11/26/2026
 
 Qwen3.8-27B answered in Thai when we asked it for Lao. We distilled Kimi-K3.1-Pro's Lao translation into it with Together Post-Training and reached 93% of the teacher's score, with Thai intact.
 
-- AuthorsZain Hasan, Sonny Khan
-- Links in this article[Distillation cookbook on GitHub](https://github.com/togethercomputer/post-training-cookbook/tree/main/post_training_cookbook/distillation)[Together Post-Training](https://www.together.ai/post-training)[Qwen3.8-27B](https://www.together.ai/models/qwen3-8-27b)[Kimi-K3.1-Pro](https://www.together.ai/models/kimi-k3-1-pro)
+By Zain Hasan, Sonny Khan
 
 Summary
 
@@ -72,11 +70,11 @@ End-to-end pipeline: English sentences go to Kimi-K3.1-Pro, are filtered, and be
 
 The steps:
 
-- Collect English source sentences.
-- Have Kimi-K3.1-Pro translate them, with thinking turned off.
-- Drop any translation that isn't mostly in the target script.
-- Fine-tune a LoRA adapter on Qwen3.8-27B with the translations as targets, evaluating on held-out test sentences as it trains.
-- Save the adapter to the model registry.
+1. Collect English source sentences.
+2. Have Kimi-K3.1-Pro translate them, with thinking turned off.
+3. Drop any translation that isn't mostly in the target script.
+4. Fine-tune a LoRA adapter on Qwen3.8-27B with the translations as targets, evaluating on held-out test sentences as it trains.
+5. Save the adapter to the model registry.
 
 We trained the student on Together Post-Training. One model resource both trains the LoRA adapter and samples from it, so we could score the model as it trained. We scored every evaluation on four metrics:
 
@@ -312,6 +310,7 @@ Distill a larger model into your own
 
 Train a LoRA adapter and evaluate it on the same model resource, starting from the recipes in this post.
 
+Get started
 
 ## Appendix: what training looked like
 
@@ -338,5 +337,3 @@ Three observations from these runs:
 - Kimi-K3.1-Pro's Lao is easier for the student to learn than human Lao. The human-reference run and the Lao-only distillation run translate the same FLORES dev sentences, yet the student starts at 0.54 nats per token on the human translations and 0.36 on Kimi-K3.1-Pro's, and finishes at 0.16 against 0.06. Our guess is that one model's translations are more consistent than a team of human translators', so the student has less to fit.
 - The loss drops at every epoch boundary, and held-out quality doesn't follow it. Each drop is the model meeting rows it has already seen. In the four Lao runs, training loss fell by more than half after the first epoch, while Lao chrF++ on the 300 test sentences moved by between −1 and +3 points. More data beat more passes: one epoch of the 4× data reached 43.2 on those sentences, against 41.3 after three epochs of the smaller Lao + Thai set.
 - The five-language run has the highest loss through its first epoch. Four of its five languages started well below the teacher, against one of two in the Lao runs.
-
-## Related articles

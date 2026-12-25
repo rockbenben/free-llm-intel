@@ -5,14 +5,18 @@ original_title: Consistent Web Search and Fetch Across Every Model
 url: https://openrouter.ai/blog/announcements/agentic-web-tools
 date: 2026-05-07
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 3a9872a40a37
+body_sha: 7800580e653e
 ---
 
-介绍 `openrouter:web_search` 和 `openrouter:web_fetch`——两个任何模型都能在请求期间调用的新工具。当模型决定使用其一，OpenRouter 会在服务端执行并把结果返回给模型，无需任何客户端实现。
+David Bai · 2026-05-07 · 更新于 2026-06-24
+
+![跨模型统一的网页搜索与抓取](https://openrouter.ai/blog/images/web-tools-header.png)
+
+介绍 `openrouter:web_search` 和 `openrouter:web_fetch`——两种支持工具调用的模型都能在请求期间使用的新工具。当模型决定使用其一，OpenRouter 会在服务端执行并把结果返回给模型，无需任何客户端实现。
 
 - **Web Search**：一个用于 agentic 搜索的工具，每个请求可搜索 0 到 N 次，由模型自己选择查询词和时机。
 - **Web Fetch**：一个从任意 URL 获取完整页面内容的工具，常用于抓取搜索中找到的页面。
@@ -40,7 +44,7 @@ body_sha: 3a9872a40a37
 
 Web 搜索支持四种引擎：
 
-| Engine | How it works | Pricing |
+| 引擎 | 工作方式 | 价格（原公告） |
 | --- | --- | --- |
 | **Auto**（默认） | 服务商支持则用 native，否则用 Exa | 视情况 |
 | **Native** | 服务商内建搜索（OpenAI、Anthropic、Google、xAI、Perplexity） | 按服务商定价 |
@@ -65,7 +69,7 @@ Web 搜索支持四种引擎：
 
 ## Agentic 循环中的并行搜索
 
-当模型需要跨来源比较信息时，可以在一次请求中并发多次搜索。像“比较排名前三的云 GPU 服务商的价格”这样的触发的可能是三次各自使用不同查询词的独立搜索，然后模型再综合作答。
+当模型需要跨来源比较信息时，可以在一次请求中并发多次搜索。例如“比较排名前三的云 GPU 服务商的价格”可能触发三次各自使用不同查询词的独立搜索，然后模型再综合作答。
 
 ![Parallel web searches running in the background in the OpenRouter chatroom](https://openrouter.ai/blog/images/web-tools-parallel-search.png)
 
@@ -87,7 +91,7 @@ Web 搜索支持四种引擎：
 
 Web fetch 让模型可以从 URL 获取完整页面内容，支持五种引擎。
 
-| Engine | How it works | Pricing |
+| 引擎 | 工作方式 | 价格（原公告） |
 | --- | --- | --- |
 | **Auto**（默认） | 支持则用 native，否则用 Exa | 视情况 |
 | **Native** | 服务商内建 fetch | 按服务商定价 |

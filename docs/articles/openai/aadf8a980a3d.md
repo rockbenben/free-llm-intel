@@ -5,18 +5,13 @@ original_title: OpenAI Scholars 2019: Applications open
 url: https://openai.com/index/openai-scholars-2019
 date: 2018-10-11
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 068981e2b53f
+body_sha: 6ecf87a16df8
 ---
 
-
-October 11, 2018
-
-Company
-
-# OpenAI Scholars 2019：开放申请
+![2019 年 Scholar Nancy Otero](https://images.ctfassets.net/kftzwdyauwt9/eafe660c-aed9-43dd-e7e7bd98f2b8/8ab80e56f015e0b977f9935166645726/openai-scholars-2019.jpg?w=3840&q=90&fm=webp)
 
 2019 年 Scholar Nancy Otero。摄影：Blake Tucker
 
@@ -29,10 +24,15 @@ Company
 
 多样性是 AI 对世界产生积极影响的核心——只有这样才能确保未来先进的 AI 系统是为所有人而构建。虽然我们希望部分 Scholar 会加入 OpenAI（[第一期](http://christinemcleavey.com/) 就发生过这样的事！），但我们更希望这个项目能推动整个行业的多样性。
 
+![2018 年夏季学员 Ifu Aniemeka 展示直觉物理网络](https://images.ctfassets.net/kftzwdyauwt9/5fb8f57f-caa2-4e36-05d419c0791e/c70778b54c6402b531106dede02f2d78/ifu-aniemeka.jpg?w=3840&q=90&fm=webp)
+
+![2018 年夏季学员 Holly Grimm 展示艺术构图属性网络](https://images.ctfassets.net/kftzwdyauwt9/e12fb946-087a-4f1a-65099e2e5fab/5bc6e2d2c38a8deb3679645af2570c59/holly-grimm.jpg?w=3840&q=90&fm=webp)
+
 ## 时间安排
 
-| 2018/10/11 | 申请开放 |
+| 日期 | 事项 |
 | --- | --- |
+| 2018/10/11 | 申请开放 |
 | 2018/11/30 | 申请截止 |
 | 2019/1/10 | 通知所有入选申请人 |
 | 2019/2/1 | 欢迎晚宴——一期开始（线下） |
@@ -43,10 +43,12 @@ Company
 
 - 从 2019 年 2 月 1 日至 2019 年 5 月 2 日，每月 7,500 美元的奖学金，共 3 个月。
 - 价值 25,000 美元的 Amazon Web Services 额度。
-- 完成 Scholars 项目后，与 OpenAI 进行一次保证面试机会，用于全职工作。
+- 完成 Scholars 项目后，与 OpenAI 获得一次 OpenAI 全职岗位的面试机会。
 - 可加入一个 Scholar 与 Mentor 的 Slack 群。如果你在湾区，我们可选地在 OpenAI 办公室为你提供工位（往届 Scholar 普遍认为非常有用）。
-- 一位导师，每周通过视频与你一对一协作，通过聊天/邮件解答你的问题，与你一同设计并推进一个能拉伸你技能的好项目。本期的导师包括：
+- 一位导师，每周通过视频与你一对一协作，通过聊天/邮件解答你的问题，与你一同设计并推进一个能拓展你技能的项目。本期的导师包括：
 
+
+[在原文页面查看导师介绍](https://openai.com/index/openai-scholars-2019/#what-we-provide)
 
 ## 我们寻找什么样的人
 
@@ -59,19 +61,19 @@ Company
 - 你属于科学与工程领域中代表性不足的群体。
 - 你拥有美国工作许可，并在项目期间身在美国；我们会优先考虑能够在线下参与项目的申请人。
 - 你能读懂这篇关于 [微积分](http://wiki.fast.ai/index.php/Calculus_for_Deep_Learning) 的文章和这篇关于 [线性代数](https://www.quantstart.com/articles/matrix-algebra-linear-algebra-for-deep-learning-part-2) 的文章（如果你需要重新温习这些技能，也完全可以）。
-- 你熟悉 Python 编程（掌握其他语言有帮助，但项目期间你主要用 Python 写作）。
+- 你熟悉 Python 编程（掌握其他语言有帮助，但项目期间你主要用 Python 编写代码）。
 
 我们将以以下标准进行选拔：
 
 - **技术能力**。技术背景越扎实，你就越能把精力集中在深度学习本身。
-- **自驱力**。我们希望找到在这 3 个月里肯努力、并且已经证明自己能逼迫自己克服困难工作的人。
+- **自驱力**。我们希望找到在这 3 个月里肯努力、并且已经证明自己能坚持完成具有挑战性的工作的人。
 - **社区建设能力**。我们希望听到那些会激励他人（在项目内和项目外）也去学习深度学习的人。
 
 **申请将采用滚动评审。**
 
-*如有疑问，邮件联系* [*scholars@openai.com*⁠](mailto:scholars@openai.com)
+*如有疑问，邮件联系* [*scholars@openai.com*](mailto:scholars@openai.com)
 
-- [Apply now](https://jobs.lever.co/openai/cf6de4ed-4afd-4ace-9273-8842c003c842)
+- [立即申请](https://jobs.lever.co/openai/cf6de4ed-4afd-4ace-9273-8842c003c842)
 
 
 ## 作者

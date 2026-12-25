@@ -5,16 +5,18 @@ original_title: Supercharged Customer Service with Machine Learning
 url: https://huggingface.co/blog/supercharge-customer-service-with-machine-learning
 date: 2022-04-25
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: ok
-body_sha: cc6cc6b0c3dd
+body_sha: 91176dc0335e
 ---
 
 # 用机器学习为客户服务赋能
 
 Patrick von Platen（patrickvonplaten）
+
+[查看 Notebook](https://github.com/patrickvonplaten/notebooks/blob/master/Using_%F0%9F%A4%97_Transformers_and_%F0%9F%A4%97_Datasets_filter_customer_feedback_filtering.ipynb)
 
 在这篇博客里，我们会模拟一个真实世界的客户服务场景，并用 Hugging Face 生态里的机器学习工具来解决它。
 

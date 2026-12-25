@@ -5,12 +5,11 @@ original_title: Migrating from closed to open source models, Together
 url: https://www.together.ai/blog/migrating-from-closed-to-open-source-models
 date: 2026-09-16
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 373d7550c955
+body_sha: 82649701a876
 ---
-
 
 Inference
 
@@ -20,7 +19,9 @@ Published 9/16/2026
 
 A practical, five-stage playbook for moving from closed models to open source models: discover, evaluate, adapt, decide, and take it to production.
 
-- AuthorsKareem Abdol-Hamid, Zain Hasan, Sonny Khan
+By Kareem Abdol-Hamid, Zain Hasan, Sonny Khan
+
+![Diagram of the open model migration cycle with five steps: Step 01 Discover (track new open-weight releases), Step 02 Evaluate (benchmark quality, latency, cost), Step 03 Adapt (fine-tune or re-prompt), Step 04 Decide (go or no-go based on live performance), Step 05 Production (ship behind existing API with zero downtime). The cycle includes an iterate loop from Adapt to Evaluate and a next lap loop from Production to Discover. Typical lap times shorten from about 6 weeks to 3 weeks, then under a week as routine.](https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6aaac5efe7feee7ea3d370c9_Open%20Model%20Migration%20Flywheel%20-%20Blog%20Hero-selection%20%283%29.png)
 
 Migrations are the bane of any mature company. Systems are deeply integrated, you have key stakeholders across domains, and a small improvement can take months or years to integrate in traditional cases. Recently, the latest candidate for migration has been closed source to open source models (OSM). The promise of cost savings and distributed ownership of technology has always been compelling. Is it worth it though?
 
@@ -43,17 +44,9 @@ With your use-case defined, pre-existing benchmarks become useful as a filtering
 - Agents and tool-use: [τ-bench](https://sierra-research.github.io/hyper-tau-bench/), [Agent Arena](https://arena.ai/leaderboard/agent)
 - Vision: [Vision Arena](https://arena.ai/leaderboard/vision)
 
-Frontier Open
+![Diagram titled 'Three tiers of open models' showing three labeled tiers: Tier 01 Frontier Open with maximum capability featuring GLM-5.3 and Kimi K3; Tier 02 Value Tier as the cost-to-quality sweet spot featuring DeepSeek-V4 Flash and GLM-5.3 Flash; Tier 03 Small & Edge deployable anywhere featuring Qwen 3.8 27B and Muse Glimmer.](https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6aaac82f3e7ebb22fe8f1531_Open%20Model%20Tiers%20-%20Blog%20Graphic-selection%20%281%29.png)
 
-(eg. GLM-5.3, Kimi K3),
-
-Value Tier
-
-(eg. DeepSeek-V4 Flash, GLM-5.3 Flash),
-
-Small and edge-deployable
-
-(eg. Qwen 3.8 27B, Muse Glimmer)
+**Frontier Open** (eg. GLM-5.3, Kimi K3), **Value Tier** (eg. DeepSeek-V4 Flash, GLM-5.3 Flash), **Small and edge-deployable** (eg. Qwen 3.8 27B, Muse Glimmer)
 
 Remember, your job is to identify which of these are relevant for you to narrow down candidate models, we'll talk more about custom evals later. Typically you'll find that there are three tiers of models available to pick from, as shown above.
 
@@ -83,10 +76,10 @@ Frontier open models are getting good enough that they typically work out of the
 
 You have a few levers here, roughly in order of effort:
 
-- **System prompt engineering:** try asking the model differently. Models are trained differently and might need different prompting to work at the same level as your current closed model.
-- **Model inference settings:** sampling parameters like temperature and top_k, preserved thinking, and reasoning effort can all meaningfully change behavior.
-- **Context engineering and the harness itself:** the skills, tools, and MCP servers that make up the software environment the model operates in.
-- **Model weights through fine-tuning or distillation:** the hardest to pull off, since it requires well-defined evals, curated data, and real experimentation, but it can unlock a niche domain and make a small model punch well above its weight.
+1. **System prompt engineering:** try asking the model differently. Models are trained differently and might need different prompting to work at the same level as your current closed model.
+2. **Model inference settings:** sampling parameters like temperature and top_k, preserved thinking, and reasoning effort can all meaningfully change behavior.
+3. **Context engineering and the harness itself:** the skills, tools, and MCP servers that make up the software environment the model operates in.
+4. **Model weights through fine-tuning or distillation:** the hardest to pull off, since it requires well-defined evals, curated data, and real experimentation, but it can unlock a niche domain and make a small model punch well above its weight.
 
 Whichever levers you pull, treat this process as an iterative loop. Set up experiments that isolate a single modification, evaluate its impact, and iterate until you find the things that actually improve evals. Keep your evals modular and your experiments simple. If you're testing too many things and changing too many variables at once, you'll never isolate what's working amongst the confounding noise. A suite of well-defined evals, discussed above, is the most important thing when it comes to fruitfully iterating on the above adaptations.
 
@@ -119,5 +112,3 @@ A roadmap consists of all the steps needed for your OSM adoption. This should in
 We understand that this is a very simplistic overview, but at its core we've seen this transition dozens of times with our largest customers and feel strongly that it's far less cumbersome than a traditional technical migration.
 
 If you're going through a similar migration we encourage you to follow future blogs, or reach out to [sales@together.ai](mailto:sales@together.ai) for any questions. And we'd love any feedback on what may be missing here. Happy building!
-
-## Related articles

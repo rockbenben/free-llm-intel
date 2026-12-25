@@ -5,51 +5,40 @@ original_title: Optimizing VLA Fine-Tuning Performance with LeRobot Datasets and
 url: https://anyscale.com/blog/vision-language-action-pipelines-vla-robotics-ray-anyscale
 date: 2026-02-10
 lang: en
-captured: 2026-10-08
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: d2185ea89462
+body_sha: 20dfcef239d1
 ---
-
 
 # Optimizing VLA Fine-Tuning Performance with LeRobot Datasets and Ray
 
-By
-
-Omar Shorbaji
-
-and
-
-Ian Jordan, PhD
-
-|
-
-February 10, 2026
+By [Omar Shorbaji](https://www.anyscale.com/blog?author=omar-shorbaji) and [Ian Jordan, PhD](https://www.anyscale.com/blog?author=ian-jordan-phd) | February 10, 2026
 
 *VLA fine-tuning is difficult to scale because the LeRobot dataset format poses an inherent tradeoff between parallelism and redundant IO. This blog post describes a method for navigating that tradeoff and optimizing VLA fine-tuning performance.*
 
-## Link**Introduction**
+## **Introduction**
 
 In this post we walk through a complete, working example of distributed VLA fine-tuning with a LeRobot Dataset using Ray. We fine-tune [pi0.5](https://www.physicalintelligence.company/blog/pi05) on the [xvla-soft-fold](https://huggingface.co/datasets/lerobot/xvla-soft-fold) cloth-folding dataset (LeRobot v3.0 format).
 
 Two scaling challenges motivate the design:
 
-- LeRobot Dataset v3.0 is an emerging standard for robot manipulation data, but scaling reads from it can be challenging. Specifically, the format splits each episode across multiple video files (one per camera and additional tabular files for metadata) while simultaneously concatenating many episodes for each camera into the same video file (for space efficiency). As a consequence, naive parallel processing of the episodes in a dataset will require opening each MP4 many times (~45 times on average in the xvla-soft-fold dataset). We propose a file-group partitioning strategy that balances parallelism with redundant video opens. This approach reduces the number of file opens by 15-135x in our experiments.
-- VLA fine-tuning is fundamentally about larger models and larger datasets, which creates a CPU/GPU hardware mismatch. Multi-camera video decoding and preprocessing is CPU- and I/O-bound; training a VLA transformer is GPU-bound. Co-locating them stalls GPUs on I/O. Preprocessing offline adds hours of latency and storage before training can start. The ideal solution decouples the two.
+1. LeRobot Dataset v3.0 is an emerging standard for robot manipulation data, but scaling reads from it can be challenging. Specifically, the format splits each episode across multiple video files (one per camera and additional tabular files for metadata) while simultaneously concatenating many episodes for each camera into the same video file (for space efficiency). As a consequence, naive parallel processing of the episodes in a dataset will require opening each MP4 many times (~45 times on average in the xvla-soft-fold dataset). We propose a file-group partitioning strategy that balances parallelism with redundant video opens. This approach reduces the number of file opens by 15-135x in our experiments.
+2. VLA fine-tuning is fundamentally about larger models and larger datasets, which creates a CPU/GPU hardware mismatch. Multi-camera video decoding and preprocessing is CPU- and I/O-bound; training a VLA transformer is GPU-bound. Co-locating them stalls GPUs on I/O. Preprocessing offline adds hours of latency and storage before training can start. The ideal solution decouples the two.
 
 Ray solves those challenges. [Ray Data](https://docs.ray.io/en/latest/data/data.html) runs streaming, decoding, and preprocessing on auto-scaled CPU workers and feeds GPU workers through a backpressure-aware pipeline.[ Ray Train](https://docs.ray.io/en/latest/train/train.html) manages distributed PyTorch across GPUs, including DDP setup, checkpointing, and fault recovery. The two stages are pipelined together and scale CPU and GPU capacity independently. Add CPU nodes when decoding is the bottleneck. Add GPUs when training is.
 
-## Link**The Pipeline **
+## **The Pipeline**
 
 Before diving into the details, below is a diagram representing the pipeline.
 
-Machine learning pipeline diagram showing data storage, read and preprocessing steps, model training, and checkpoint storage for saving progress.
+![Machine learning pipeline diagram showing data storage, read and preprocessing steps, model training, and checkpoint storage for saving progress.](https://images.ctfassets.net/xjan103pcp94/6DNSsmNovAkJaLtJvIE6OM/ab037f29d609fce71631863e46048a8a/image1.png)
 
 Also, below is the top-level code for the complete solution. Broadly, the code
 
-- reads a lerobot dataset
-- specifies the streaming data pipeline (on CPUs)
-- launches distributed training (on GPUs)
+1. reads a lerobot dataset
+2. specifies the streaming data pipeline (on CPUs)
+3. launches distributed training (on GPUs)
 
 Here is the top-level code.
 
@@ -109,7 +98,7 @@ result = trainer.fit()
 
 In the next sections we discuss each of the pipelines’ components
 
-## Link**Part 1: Reading from the LeRobot v3.0 Data Format **
+## **Part 1: Reading from the LeRobot v3.0 Data Format**
 
 [LeRobot Dataset v3.0](https://huggingface.co/lerobot) stores data in three separate pieces: chunked Parquet files for per-frame tabular data (actions, states, timestamps); chunked MP4 files for camera observations (one set of video files per camera); and episode metadata that ties them together by recording which parquet chunk and which video file each episode belongs to.
 
@@ -140,7 +129,7 @@ Partitioning this way provides a balance between parallelization and video file 
 
 On larger datasets the effect is more dramatic. For example, DROID (95K+ episodes) goes from 286K video opens down to 2,124, a **135× reduction**.
 
-### Link**Implementing File-Group Partitioning**
+### **Implementing File-Group Partitioning**
 
 The partitioning is pure metadata computation. For each episode, build a key from its (`video_key, chunk_index, file_index`) pointers across all cameras, then merge contiguous episodes with matching keys into row-range partitions:
 
@@ -174,7 +163,7 @@ Each (`start_row, end_row`) pair becomes one Ray Data read task. The task opens 
 
 With the partitioning strategy in hand, we can stream the dataset directly from S3 and build the preprocessing pipeline
 
-## Link**Part 2: Streaming with Ray Data**
+## **Part 2: Streaming with Ray Data**
 
 Here is the top-level code for streaming
 
@@ -187,15 +176,15 @@ image_keys = util.renamed_image_keys(source, CAMERA_RENAME)
 
 ds = (
     ray.data
-    .read_datasource(source)                                             
-    .map(rename_columns, fn_args=(CAMERA_RENAME,))                    
-    .map_batches(transpose_images, batch_size=32, fn_args=(image_keys,)) 
+    .read_datasource(source)
+    .map(rename_columns, fn_args=(CAMERA_RENAME,))
+    .map_batches(transpose_images, batch_size=32, fn_args=(image_keys,))
 )
 ```
 
 This is a lazy, streaming pipeline. No data is read until the trainer starts pulling. Everything runs on CPU workers with automatic backpressure, keeping GPU workers fed without blocking them on I/O or image decoding. Let's look at each step.
 
-### Link**Ray Data Datasource**
+### **Ray Data Datasource**
 
 Ray Data offers a[ Datasource](https://docs.ray.io/en/latest/data/api/doc/ray.data.Datasource.html) abstraction for plugging custom data sources into the streaming execution engine. We use it to implement the LeRobot read functionality. A `LeRobotDatasource` class handles metadata loading, file-group partitioning, and the stream-join of parquet rows with decoded video frames, all behind Ray Data's standard `read_datasource` interface.
 
@@ -214,7 +203,7 @@ print(source.meta.stats)             # per-feature mean/std for normalization
 
 When `read_datasource(source)` is called, it creates 99 file-group read tasks (the default partitioning). Each task streams from S3, decodes MP4 frames with PyAV, joins them with parquet rows, and yields Arrow batches. We extract normalization stats from the source metadata for the training loop later.
 
-### Link**Camera Renaming**
+### **Camera Renaming**
 
 The dataset's camera column names don't match what Pi05 expects. The model was pretrained with feature names like `observation.images.base_0_rgb`, but the dataset has `observation.images.cam_high`. A lightweight per-row `.map` renames them:
 
@@ -230,7 +219,7 @@ def rename_columns(row: dict, rename: dict[str, str]) -> dict:
     return {rename.get(k, k): v for k, v in row.items()}
 ```
 
-### Link**Image Transposition**
+### **Image Transposition**
 
 π₀.5, like most vision models, expects (batch, channels, height, width). The raw dataset stores images as (`height, width, channels`) uint8. A batched `.map_batches` transposes and casts on CPU:
 
@@ -245,7 +234,7 @@ def transpose_images(batch: dict, camera_keys: list[str]) -> dict:
     return result
 ```
 
-## Link**Part 3: Distributed Training with Ray Train**
+## **Part 3: Distributed Training with Ray Train**
 
 Next, we distribute training using DistributedDataParallel (DDP), where each GPU holds a full copy of the model and processes a different shard of the data. After each backward pass, DDP synchronizes gradients across workers so every copy stays in sync. This is the simplest distributed strategy and fits our case well - π₀.5's trainable parameters (we freeze the backbone and only train the action and time projection heads) fit comfortably in a single GPU's memory.
 
@@ -347,56 +336,17 @@ Because we're using DDP, where every GPU holds a full copy of the model, only ra
 
 To scale from 1 to N GPUs: change `ScalingConfig.num_workers`.
 
-## Link**What's Next**
+## **What's Next**
 
 If you want to try this yourself:
 
 - [View the full code for this example](https://github.com/anyscale/examples/tree/main/vla_fine_tuning).
 - [Try this example on Anyscale](https://console.anyscale.com/template-preview/vla-fine-tuning) - run the full pipeline on managed GPU clusters with zero infrastructure setup.
 - [Ray Train documentation](https://docs.ray.io/en/latest/train/train.html) covers `TorchTrainer` setup, FSDP configuration, and checkpoint management.
-- The `xvla-soft-fold` dataset is available on[ Hugging Face](https://huggingface.co/datasets/lerobot/xvla-soft-fold).
+- The `xvla-soft-fold` dataset is available on[Hugging Face](https://huggingface.co/datasets/lerobot/xvla-soft-fold).
 
-## Link**Related Resources**
+## **Related Resources**
 
 - [Physical Intelligence: π₀.5 — A VLA with Open-World Generalization](https://www.physicalintelligence.company/blog/pi05)
 - [NVIDIA Isaac GR00T N1.5 Foundation Model](https://developer.nvidia.com/isaac/gr00t)
 - [Distributed AI Training: Multi-GPU with Ray and Anyscale](https://www.anyscale.com/blog/distributed-ai-training-multi-GPU-ray-anyscale)
-
-#### Table of contents
-
-- [Introduction](https://www.anyscale.com/blog/vision-language-action-pipelines-vla-robotics-ray-anyscale#introduction)
-- [The Pipeline ](https://www.anyscale.com/blog/vision-language-action-pipelines-vla-robotics-ray-anyscale#the-pipeline-)
-- [Part 1: Reading from the LeRobot v3.0 Data Format ](https://www.anyscale.com/blog/vision-language-action-pipelines-vla-robotics-ray-anyscale#part-1:-reading-from-the-lerobot-v3.0-data-format-)
-- [Implementing File-Group Partitioning](https://www.anyscale.com/blog/vision-language-action-pipelines-vla-robotics-ray-anyscale#implementing-file-group-partitioning)
-- [Part 2: Streaming with Ray Data](https://www.anyscale.com/blog/vision-language-action-pipelines-vla-robotics-ray-anyscale#part-2:-streaming-with-ray-data)
-- [Ray Data Datasource](https://www.anyscale.com/blog/vision-language-action-pipelines-vla-robotics-ray-anyscale#ray-data-datasource)
-- [Camera Renaming](https://www.anyscale.com/blog/vision-language-action-pipelines-vla-robotics-ray-anyscale#camera-renaming)
-- [Image Transposition](https://www.anyscale.com/blog/vision-language-action-pipelines-vla-robotics-ray-anyscale#image-transposition)
-- [Part 3: Distributed Training with Ray Train](https://www.anyscale.com/blog/vision-language-action-pipelines-vla-robotics-ray-anyscale#part-3:-distributed-training-with-ray-train)
-- [What's Next](https://www.anyscale.com/blog/vision-language-action-pipelines-vla-robotics-ray-anyscale#what's-next)
-- [Related Resources](https://www.anyscale.com/blog/vision-language-action-pipelines-vla-robotics-ray-anyscale#related-resources)
-
-#### Sharing
-
-#### Tags
-
-#### Sign up for product updates
-
-#### Recommended content
-
-#### Benchmarking Multimodal AI Workloads on Ray Data
-
-
-#### Streaming distributed execution across CPUs and GPUs
-
-
-#### Scalable Distributed Training: From Single-GPU Limits to Reliable Multi-Node Runs with Ray on Anyscale
-
-
-## Explore Anyscale today
-
-Build, run, and scale any AI workload on Ray with a multi-cloud platform built for production AI.
-
-Start for Free
-
-Talk to an expert

@@ -5,14 +5,16 @@ original_title: "Modular: Day Zero Launch: Fastest Performance for Gemma 4 on NV
 url: https://www.modular.com/blog/day-zero-launch-fastest-performance-for-gemma-4-on-nvidia-and-amd
 date: 2026-04-02
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: ec3522b61045
+body_sha: 800310f6620d
 ---
 
-# Day Zero 首发：Gemma 4 在 NVIDIA 与 AMD 上的最快性能
+Modular 团队
+
+![](https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/69ce8810230c0424d62cfd3c_Gemma4.png)
 
 今天，Google DeepMind 发布了 Gemma 4 系列模型——来自打造 Google Gemini 模型的同一支团队的最新业界领先开放模型。我们很高兴成为 day zero 首发合作伙伴，邀请开发者和企业在 [Modular Cloud](https://console.modular.com/signup?utm_campaign=day0&utm_source=blog) 上体验 Gemma 4 的多模态能力，在 NVIDIA 和 AMD 上均具备业界领先性能。
 
@@ -32,7 +34,7 @@ Modular 托管 Google 新发布的 [Gemma 4 系列模型](https://huggingface.co
 
 Modular Cloud 运行在 [MAX](https://www.modular.com/open-source/max) 之上——我们的推理框架，将 GPU kernel、图编译和高性能服务统一在一个与硬件无关的平台上。Modular 让团队能够快速行动：我们把 Gemma 4 在 NVIDIA 和 AMD 上都优化到了业界领先水平，并在几天内就在 Modular Cloud 上上线了生产就绪的 endpoint。
 
-高性能是 MAX 与生俱来的，在 NVIDIA B200 上，**Gemma 4 on MAX 比 vLLM 快 15%****，同时没有任何精度损失。**更多细节即将发布，敬请期待。
+高性能是 MAX 与生俱来的，在 NVIDIA B200 上，**Gemma 4 在 MAX 上比 vLLM 快 15%，且未出现精度损失。**更多细节即将发布，敬请期待。
 
 | **精度** | **MAX (B200)** | **vLLM* (B200)** | MAX (MI355) |
 | --- | --- | --- | --- |
@@ -40,11 +42,11 @@ Modular Cloud 运行在 [MAX](https://www.modular.com/open-source/max) 之上—
 | GSM8K Llama COT | **95.94%** | 94.69% | 94.37% |
 | ChartQA | **84.69%** | 84.38% | 84.38% |
 
-**使用官方提供的 vllm-0.18.2rc1.dev7*3 进行基准测试
+*\* 使用官方提供的 vllm-0.18.2rc1.dev7*3 进行基准测试
 
 ## 今天就在 Modular Cloud 上试用 Gemma 4
 
-Gemma 4 是最强大的开放模型之一——但能力只有落地才有意义。Modular Cloud 提供从第一次 API 调用到生产 endpoint 的直线路径，在 NVIDIA 和 AMD 硬件上均经过优化，无需做"基础设施考古"。
+Gemma 4 是最强大的开放模型之一——但能力只有落地才有意义。Modular Cloud 提供从第一次 API 调用到生产 endpoint 的直线路径，在 NVIDIA 和 AMD 硬件上均经过优化，不必耗费时间排查底层基础设施。
 
 借助 Modular Cloud，你可以：
 
@@ -56,4 +58,4 @@ Gemma 4 是最强大的开放模型之一——但能力只有落地才有意义
 
 或者，用 [MAX](https://docs.modular.com/max/get-started/) 自己免费体验。
 
-*有兴趣在你自己的基础设施或自己的云上运行 MAX？*[预约演示](https://www.modular.com/request-demo)，我们将围绕你的模型、硬件和性能目标演示一套部署方案。*
+*有兴趣在自有基础设施或云上运行 MAX？* [预约演示](https://www.modular.com/request-demo)，我们将围绕你的模型、硬件和性能目标演示部署方案。

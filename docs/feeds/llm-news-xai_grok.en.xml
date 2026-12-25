@@ -109,7 +109,7 @@
 <p>The latest Grok Build release adds essential enterprise features to help teams run cloud agents on Windows, keep credentials out of agent VMs, and customize roles for every team member:</p>
 <ul><li><strong>Cloud agents on Windows beta:</strong> kick off agents that run on Windows virtual machines</li><li><strong>Declarative environments:</strong> define environments as code</li><li><strong>Incremental builds:</strong> faster environment builds, without starting from scratch</li><li><strong>Team base configuration:</strong> set a shared base install script once for your team or organization</li><li><strong>HTTP secrets:</strong> prevent agents from directly seeing credentials</li><li><strong>Agentic settings:</strong> change settings by asking your agent</li><li><strong>Project API:</strong> launch Projects programmatically from tickets, CI, or internal tools</li><li><strong>Custom RBAC roles:</strong> create roles with a custom set of permissions</li></ul>
 <p>All features are available starting today, with cloud agents on Windows releasing in beta.</p>
-<p>Try it now</p>
+<p><a href="https://grok.com/build">Try it now</a></p>
 <h2><a href="https://grok.com/news/grok-build-enterprise-updates#run-cloud-agents-on-windows">Run cloud agents on Windows</a></h2>
 <p>Cloud agents are one of the most powerful ways to use Grok Build, and they're now the default way our own engineers work. Until now, they've only run on Linux. Starting today, cloud agents can also <a href="https://docs.grok.com/build/agents-window/cloud-agent/windows">run on Windows</a>, each on its own Windows VM, so they can build and test .NET Framework services and Windows desktop apps.</p>
 <p><a href="https://media.x.ai/v1/website/grokbuild_windowsvm_1-fb2dcc93.mp4">A Grok Build cloud agent working on its own Windows VM</a></p>
@@ -366,26 +366,6 @@ let job = queue.pop().unwrap();</code></pre>
 <p>Cursor becomes the Grok Build desktop app, with improved performance and new features to help teams collaborate. The Grok Build TUI becomes its companion terminal product, now with Cursor’s agent harness and third-party models built in. The core app experience is unchanged: the IDE, your agent sessions, and third-party models all work as they did before.</p>
 <p>In August, SpaceX completed its acquisition of Cursor, bringing the SpaceXSI and Cursor teams under one roof. We’ve brought our product and ML teams together, and as one team, we’re unifying our brand under Grok:</p>
 <ul><li><strong>Grok:</strong> general chat assistant</li><li><strong>Grok Build:</strong> coding app, built for developers and enterprise teams</li><li><strong>Grok Bot:</strong> AI teammates for general knowledge work</li><li><strong>Grok API:</strong> products for voice, image, and more</li><li><strong>Grok Origin:</strong> agent-first code repository</li></ul>
-<ul><li>GrokGeneral chat assistant</li><li>Grok BuildCoding app, built for developers and enterprise teams</li><li>Grok BotAI teammates for general knowledge work</li><li>Grok APIProducts for voice, image, and more</li><li>Grok OriginAgent-first code repository</li></ul>
-<p>Repositories</p>
-<p>billing</p>
-<p>Unify invoice totals</p>
-<p>One tax helper</p>
-<p>Drop legacy rounding</p>
-<p>web</p>
-<p>Usage dashboard</p>
-<p>Unify invoice totalsUnify invoice totals</p>
-<p>Fold the three invoice totals into one helper.</p>
-<p>Ran pnpm test · 48 passed</p>
-<p>2 Files ChangedReview</p>
-<p>totals.ts+24−61</p>
-<p>invoice.ts+3−18</p>
-<p>Unify invoice totalsUnify invoice totals</p>
-<p>Fold the three invoice totals into one helper.</p>
-<p>Ran pnpm test · 48 passed</p>
-<p>2 Files ChangedReview</p>
-<p>totals.ts+24−61</p>
-<p>invoice.ts+3−18</p>
 <h2><a href="https://grok.com/news/cursor-is-now-grok-build#the-new-grok-build">The new Grok Build</a></h2>
 <p>For this release, we completely rewrote the Agents Window, the primary interface for coding with agents in Grok Build. The new Agents Window loads faster, uses less memory, and is 3x more responsive.</p>
 <p>Switching between long agent chats, which used to take up to a few seconds, now feels instant.</p>
@@ -394,14 +374,8 @@ let job = queue.pop().unwrap();</code></pre>
 <p>We did the rewrite itself using Grok Build Projects. A small team of engineers, PMs, and designers worked in one team project, with shared context and multi-agent coordination across team members. The rewrite was completed in weeks instead of the months initially planned.</p>
 <p>We’ve also added many new features to Grok Build in recent weeks, including:</p>
 <ul><li><strong>Projects, rebuilt for multiplayer.</strong> Multiple team members now work with agents in a shared space, with shared context, to ship complex features or migrations.</li><li><strong>Apps.</strong> Deploy what you build as a hosted app, and share it with a URL.</li><li><strong>Agents SDK.</strong> Build your own agents and apps on the same harness that powers Grok Build.</li><li><strong>Computer use, local and in the cloud.</strong> Grok Build agents can drive desktop apps and check UI work, on your machine or on cloud VMs.</li><li><strong>Agents over SSH</strong> now keep working, even with your laptop closed.</li></ul>
-<ul><li>ProjectsRebuilt for multiplayer: your team and its agents in one shared space.Billing refactor<img src="https://grok.com/grok-marketing-site/_next/static/media/ana-reyes.1fn4303c2iqjd.jpg?dpl=5d51ee8f5425abc87437fa4fa6dd97a2d5264687" alt=""><img src="https://grok.com/grok-marketing-site/_next/static/media/marcus-lee.3n0y425p059ju.jpg?dpl=5d51ee8f5425abc87437fa4fa6dd97a2d5264687" alt=""><img src="https://grok.com/grok-marketing-site/_next/static/media/priya-natarajan.4341j5vdc8tkl.jpg?dpl=5d51ee8f5425abc87437fa4fa6dd97a2d5264687" alt=""><img src="https://grok.com/grok-marketing-site/_next/static/media/sara-whitfield.12x53ym0big4g.jpg?dpl=5d51ee8f5425abc87437fa4fa6dd97a2d5264687" alt="">Project createdlots of duplicate logic in this repo, can we unify?Worked for 2s</li><li>AppsDeploy what you build as a hosted app, and share it with a URL.AppsNot nowPublishDT-96KSH</li><li>Agents SDKBuild your own agents on the same harness that powers Grok Build.Triage agentRunningLabels and routes new issuesRunningCode review agentRunningReviews every pull requestRunning</li><li>Computer useAgents drive desktop apps and check UI work, locally or in the cloud.Enable computer useAccess app interfacesAllowUse screenshots as contextAllow</li></ul>
 <p>Grok Build’s new Agents Window is available in open beta today and will be rolled out more broadly in the coming weeks.</p>
 <h2><a href="https://grok.com/news/cursor-is-now-grok-build#grok-build-tui">Grok Build TUI</a></h2>
-<p>launch — grok</p>
-<p>Grok Build</p>
-<p>~/launch · main</p>
-<p>❯  Plan, search, build anything</p>
-<p>/ commands@ files! shell</p>
 <p>The terminal is where many developers building with agents prefer to work. The new Grok Build TUI keeps the original Grok Build TUI interface that developers love, and runs a new, improved version of Cursor’s agent harness underneath. Users coming from the Cursor CLI get a range of new capabilities, including agent-to-agent coordination, workflows, and memory.</p>
 <h3><a href="https://grok.com/news/cursor-is-now-grok-build#whats-new-in-this-release">What’s new in this release</a></h3>
 <ul><li><strong>Third-party model support.</strong> Use the latest models from Anthropic, Google, and open models right in the terminal.</li><li><strong>Code mode and workflows.</strong> Automatically break down large tasks, run them across hundreds of agents in parallel, verify the work, and summarize the results in one report.</li><li><strong>Dynamic memory.</strong> Agents learn from your sessions and carry that knowledge forward, so each session starts where the last one left off.</li><li><strong>Agent-to-agent messaging.</strong> Subagents in a session can talk to each other directly, coordinating and unblocking one another, and you can step in and steer any of them at any level.</li><li><strong>Remote control.</strong> Start a session on your laptop and keep steering it from the Grok Build mobile app. Commands, file edits, and tests still run on your machine.</li></ul>

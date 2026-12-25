@@ -5,22 +5,17 @@ original_title: Research POV: Yes, AGI Can Happen – A Computational Perspectiv
 url: https://www.together.ai/blog/research-pov-yes-agi-can-happen
 date: 2025-12-17
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 989fdee96b67
+body_sha: 9adc8b9dfc60
 ---
-
-
-
-Published 12/17/2025
 
 # Research POV: Yes, AGI Can Happen – A Computational Perspective
 
-- AuthorsTogether AI
-- Links in this article[Yes, AGI Can Happen](https://danfu.org/notes/agi/)
+By Together AI | 2025-12-17
 
-Summary
+## Summary
 
 *Dan Fu, our VP of Kernels, has published a new post challenging the idea that AI is hitting a hardware wall. He argues that we are vastly underutilizing current chips and that better software-hardware co-design will unlock the next order of magnitude in performance.*
 
@@ -39,5 +34,3 @@ While acknowledging the real constraints we face, Dan argues that we are far fro
 If you are interested in the intersection of systems engineering, hardware efficiency, and the future of AI scaling, this is a must-read.
 
 [Read Dan’s full analysis here.](https://danfu.org/notes/agi/)
-
-## Related articles

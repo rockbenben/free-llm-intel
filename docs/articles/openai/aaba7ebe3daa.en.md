@@ -5,29 +5,24 @@ original_title: Evolving OpenAI’s structure
 url: https://openai.com/index/evolving-our-structure
 date: 2025-05-05
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 5045b4d08edc
+body_sha: d9ccaa91ca2d
 ---
-
-
-May 5, 2025
-
-Company
 
 # Evolving OpenAI’s structure
 
+![A blue gradient background](https://images.ctfassets.net/kftzwdyauwt9/i79hUWh2fSdSUgwRpESz3/2c8fb076268951d1bf68988736ccd4bd/oai_Company_WatershedBlog_16.9.png?w=3840&q=90&fm=webp)
 
 *The OpenAI Board has an updated plan for evolving OpenAI’s structure.*
 
-- *OpenAI was founded as a nonprofit, and is today overseen and controlled by that nonprofit. Going forward, it will continue to be overseen and controlled by that nonprofit. *
+- *OpenAI was founded as a nonprofit, and is today overseen and controlled by that nonprofit. Going forward, it will continue to be overseen and controlled by that nonprofit.*
 - *Our for-profit LLC, which has been under the nonprofit since 2019, will transition to a Public Benefit Corporation (PBC)–a purpose-driven company structure that has to consider the interests of both shareholders and the mission.*
-- *The nonprofit will control and also be a large shareholder of the PBC, giving the nonprofit better resources to support many benefits. *
+- *The nonprofit will control and also be a large shareholder of the PBC, giving the nonprofit better resources to support many benefits.*
 - *Our mission remains the same, and the PBC will have the same mission.*
 
-*We made the decision for the nonprofit to retain control of OpenAI after hearing from civic leaders and engaging in constructive dialogue with the offices of the Attorney General of Delaware and the Attorney General of California. We thank both offices and we look forward to continuing these important conversations to make sure OpenAI can continue to effectively pursue its mission of ensuring AGI benefits all of humanity. Sam wrote the letter below to our employees and stakeholders about why we are so excited for this new direction.—Bret Taylor
-*
+*We made the decision for the nonprofit to retain control of OpenAI after hearing from civic leaders and engaging in constructive dialogue with the offices of the Attorney General of Delaware and the Attorney General of California. We thank both offices and we look forward to continuing these important conversations to make sure OpenAI can continue to effectively pursue its mission of ensuring AGI benefits all of humanity. Sam wrote the letter below to our employees and stakeholders about why we are so excited for this new direction.—Bret Taylor*
 
 * * *
 
@@ -63,22 +58,20 @@ It is time for us to evolve our structure. There are three things we want to acc
 - We want our nonprofit to be the largest and most effective nonprofit in history that will be focused on using AI to enable the highest-leverage outcomes for people.
 - We want to deliver beneficial AGI. This includes contributing to the shape of [safety and alignment](https://openai.com/safety/how-we-think-about-safety-alignment/); we are proud of our track record with the systems we have launched, the alignment research we have done, processes like red teaming, and transparency into model behavior with innovations like the [model spec](https://model-spec.openai.com/). As AI accelerates, our commitment to safety grows stronger. We want to make sure democratic AI wins over authoritarian AI.
 
-**We made the decision for the nonprofit to stay in control **after hearing from civic leaders and having discussions with the offices of the Attorneys General of California and Delaware. We look forward to advancing the details of this plan in continued conversation with them, Microsoft, and our newly appointed nonprofit commissioners.
+**We made the decision for the nonprofit to stay in control** after hearing from civic leaders and having discussions with the offices of the Attorneys General of California and Delaware. We look forward to advancing the details of this plan in continued conversation with them, Microsoft, and our newly appointed nonprofit commissioners.
 
 OpenAI was founded as a nonprofit, is today a nonprofit that oversees and controls the for-profit, and going forward will remain a nonprofit that oversees and controls the for-profit. That will not change.
 
-**The for-profit LLC under the nonprofit will transition to a Public Benefit Corporation (PBC) with the same mission. **PBCs have become the standard for-profit structure for other AGI labs like Anthropic and X.ai, as well as many purpose driven companies like Patagonia. We think it makes sense for us, too.
+**The for-profit LLC under the nonprofit will transition to a Public Benefit Corporation (PBC) with the same mission.** PBCs have become the standard for-profit structure for other AGI labs like Anthropic and X.ai, as well as many purpose driven companies like Patagonia. We think it makes sense for us, too.
 
 Instead of our current complex capped-profit structure—which made sense when it looked like there might be one dominant AGI effort but doesn’t in a world of many great AGI companies—we are moving to a normal capital structure where everyone has stock. This is not a sale, but a change of structure to something simpler.
 
-**The nonprofit will continue to control the PBC, and will become a big shareholder in the PBC**, in an amount supported by independent financial advisors, giving the nonprofit resources to support programs so AI can benefit many different communities, consistent with the mission. And as the PBC grows, the nonprofit’s resources will grow, so it can do even more. We’re excited to soon get recommendations from our [nonprofit commission ](https://openai.com/index/nonprofit-commission-advisors/)on how we can help make sure AI benefits everyone—not just a few. Their ideas will focus on how our nonprofit work can support a more democratic AI future, and have real impact in areas like health, education, public services, and scientific discovery.
+**The nonprofit will continue to control the PBC, and will become a big shareholder in the PBC**, in an amount supported by independent financial advisors, giving the nonprofit resources to support programs so AI can benefit many different communities, consistent with the mission. And as the PBC grows, the nonprofit’s resources will grow, so it can do even more. We’re excited to soon get recommendations from our [nonprofit commission](https://openai.com/index/nonprofit-commission-advisors/) on how we can help make sure AI benefits everyone—not just a few. Their ideas will focus on how our nonprofit work can support a more democratic AI future, and have real impact in areas like health, education, public services, and scientific discovery.
 
 We believe this sets us up to continue to make rapid, safe progress and to put great AI in the hands of everyone. Creating AGI is our brick in the path of human progress; we can’t wait to see what bricks you will add next.
 
 Sam Altman
 May 2025
-
-- [2025](https://openai.com/news/?tags=2025)
 
 ## Authors
 

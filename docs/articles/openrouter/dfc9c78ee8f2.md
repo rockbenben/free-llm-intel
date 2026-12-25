@@ -5,16 +5,14 @@ original_title: Nano Banana API: Edit Images with Gemini in Code
 url: https://openrouter.ai/blog/tutorials/nano-banana
 date: 2026-09-09
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 90e85ca63881
+body_sha: 876789f8fba1
 translator: agent
 ---
 
-# Nano Banana API：在代码中使用 Gemini 编辑图像
-
-OpenRouter ·9/9/2026 · 更新于 9/24/2026
+![Nano Banana 图像编辑 API](https://openrouter.ai/blog/images/nano-banana.png)
 
 本指南演示如何在代码里用文本提示词编辑图像：把源图和一条编辑指令通过 OpenRouter API 发给 `google/gemini-3.1-flash-image`，编辑后的图片在响应里回来。"Nano Banana"是 Google Gemini 图像模型的绰号，这个 slug 是 Nano Banana 2——该家族默认的快速模型。因为你是通过[一个 API](https://openrouter.ai/blog/announcements/image-api/)访问它，以后想换别的编辑模型，改一个字段就行。
 
@@ -34,13 +32,13 @@ OpenRouter ·9/9/2026 · 更新于 9/24/2026
 
 三样东西：
 
-- 从 [keys 页面](https://openrouter.ai/keys)拿的 OpenRouter API key，和 base URL `https://openrouter.ai/api/v1`。
-- 一个 HTTP 客户端。示例用 Python `requests` 和 TypeScript `fetch`。也可以用 curl 或 OpenRouter SDK——任何能发带 Authorization 头的 JSON POST 的客户端都行。
-- 一张源图：本地文件或公开 URL。
+1. 从 [keys 页面](https://openrouter.ai/keys)拿的 OpenRouter API key，和 base URL `https://openrouter.ai/api/v1`。
+2. 一个 HTTP 客户端。示例用 Python `requests` 和 TypeScript `fetch`。也可以用 curl 或 OpenRouter SDK——任何能发带 Authorization 头的 JSON POST 的客户端都行。
+3. 一张源图：本地文件或公开 URL。
 
 ### 用哪个模型
 
-本指南默认 `google/gemini-3.1-flash-image`，即 Nano Banana 2。它接受图像输入、返回编辑后的图像。Nano Banana 家族目前有四个成员：Nano Banana 2（`google/gemini-3.1-flash-image`，本指南默认）、Nano Banana 2 Lite（`google/gemini-3.1-flash-lite-image`，最便宜最快）、Nano Banana Pro（`google/gemini-3-pro-image`，更慢但质量更高），以及最初的 Nano Banana（`google/gemini-2.5-flash-image`，这个绰号当年就是从它开始的）。
+本指南默认 `google/gemini-3.1-flash-image`，即 Nano Banana 2。它接受图像输入、返回编辑后的图像。原文发布时列出了 Nano Banana 家族的四个成员：Nano Banana 2（`google/gemini-3.1-flash-image`，本指南默认）、Nano Banana 2 Lite（`google/gemini-3.1-flash-lite-image`，最便宜最快）、Nano Banana Pro（`google/gemini-3-pro-image`，更慢但质量更高），以及最初的 Nano Banana（`google/gemini-2.5-flash-image`，这个绰号当年就是从它开始的）。
 
 图像目录变化很快：模型不断上架、弃用、改价，今天钉住的 slug 以后可能下架。基于某个模型动工之前，先确认它接受图像输入并支持你要的编辑特性。可编辑模型可以在[图像模型合集](https://openrouter.ai/collections/image-models)浏览，目录走查见[图像生成模型](https://openrouter.ai/blog/tutorials/image-generation-models/)。
 
@@ -153,10 +151,10 @@ result = client.images.generate(
 
 生成提示词描述一整张新图；编辑提示词说什么该变、什么别动。先说改动，再点名哪些必须保持不变：
 
-- 换物体："Replace the coffee mug with a glass of orange juice. Keep the hand position and background unchanged."
-- 换背景："Change the background to a snowy street at night. Keep the subject exactly as is."
-- 风格迁移："Render this photo as a watercolor painting. Preserve the composition and the subject's pose."
-- 修文字："Change the sign text to read 'OPEN'. Match the original font and color."
+- 换物体：“把咖啡杯换成一杯橙汁，手的位置和背景保持不变。”
+- 换背景：“把背景换成雪夜街道，主体严格保持原样。”
+- 风格迁移：“将照片渲染成水彩画，保留构图和主体姿势。”
+- 修文字：“将标牌上的文字改为 OPEN，匹配原字体与颜色。”
 
 也可以把提示词写成一小段 JSON 文本：
 

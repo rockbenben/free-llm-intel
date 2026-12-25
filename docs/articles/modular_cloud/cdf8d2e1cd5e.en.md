@@ -5,19 +5,15 @@ original_title: Modular: Modular 26.3: Mojo 1.0 Beta, MAX Video Gen, and more
 url: https://www.modular.com/blog/modular-26-3-mojo-1-0-beta-max-video-gen-and-more
 date: 2026-05-07
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: c46373eefd50
+body_sha: 6e216062002d
 ---
-
-May 7, 2026
-
-# Modular 26.3: Mojo 1.0 Beta, MAX Video Gen, and more
 
 Modular Team
 
-Product
+![](https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/69fcd3ffd5efd9c91c7cef87_26.3CoverImg.jpeg)
 
 Surprise: Mojo 1.0 is officially in beta! Modular’s 26.3 release includes new features and modalities, but the headline is that we’ve officially hit beta for Mojo 1.0, with a clear plan to finalize Mojo 1.0 in the coming months. We share details below, alongside other key announcements in our 26.3 release including video generation in MAX with Wan 2.2 and MAX framework updates.
 
@@ -45,6 +41,8 @@ Along with the Mojo 1.0 beta release, launching this website represents a signif
 
 Whether you’re new to Mojo or an experienced contributor, it’s now more clear than ever where to get everything you need.
 
+![](https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/69fcd3fe3420a7ded366a74c_Screenshot.png)
+
 With all the Mojo documentation on its own site, [docs.modular.com](http://docs.modular.com/) is now focused on what you need to build and serve models with MAX. You only need Mojo with MAX if you’re extending or building custom kernels, which is why the MAX AI kernels library is still at docs.modular.com. For a full look at all the new Mojo updates that accompany the beta, see the [mojolang.org changelog](https://mojolang.org/releases/v1.0.0b1/).
 
 ### Video Generation in MAX
@@ -63,6 +61,8 @@ Real-world models now routinely span multiple GPUs. In 26.3 we've expanded multi
 
 PyTorch's `DTensor` established that placement metadata on a tensor is the right abstraction for reasoning about distribution. JAX's `jax.Array` showed how readable a single tensor type plus named mesh axes can be. MAX borrows from both and adds one thing neither has: the same `.to(...)` call accepts both a `NamedMapping` (JAX-style "this tensor axis maps to that mesh axis") and a `PlacementMapping` (DTensor-style `Replicated` / `Sharded` / `Partial`). You pick whichever fits the problem; both lower to the same representation.
 
+![](https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/69fce9ff01976a4b82287210_JPM-Comparison.svg)
+
 The practical result: `Tensor` is the same type whether it lives on one device or is sharded across a mesh. Sharding is metadata, not a separate code path.
 
 ### Additional highlights
@@ -71,7 +71,7 @@ The practical result: `Tensor` is the same type whether it lives on one device o
 - The NVFP4 grouped matmul kernels were tuned across all tested shapes; `layer_norm`, `topk`, `argsort`, `concat`, and `pad_constant` GPU kernels were tuned; Mojo implementation of the [Programming Massively Parallel Processors](https://www.amazon.com/dp/0443439001?ref=cm_sw_r_ffobk_cp_ud_dp_GRH8M6AK2GESW4JDCE89&social_share=cm_sw_r_ffobk_cp_ud_dp_GRH8M6AK2GESW4JDCE89&bestFormat=true)(PMPP) [textbook examples](https://github.com/modular/modular/tree/main/max/kernels/examples/pmpp) now ship.
 - `max benchmark` gained a sweep mode (concurrency x request-rate, JSON output), KV connector flags moved into `-kv-connector-config`, `-model-override` enables mixed-quant diffusion pipelines, and `Float8Config` is now `QuantConfig` (FP8 + NVFP4 + MXFP4).
 
-*For a full list of changes see the *[*MAX *](https://docs.modular.com/max/changelog/#v263-2026-05-07)*and *[*Mojo *](https://mojolang.org/releases/v1.0.0b1/)*changelogs*
+*For a full list of changes see the* [*MAX* ](https://docs.modular.com/max/changelog/#v263-2026-05-07)*and* [*Mojo* ](https://mojolang.org/releases/v1.0.0b1/)*changelogs*
 
 ## Get started with 26.3
 
@@ -79,9 +79,7 @@ Modular 26.3 is available now, launching Mojo 1.0 Beta, bringing high-performanc
 
 Install or upgrade to get started in minutes:
 
-shell
-
-```
+```shell
 uv pip install --upgrade modular
 ```
 
@@ -101,26 +99,3 @@ Share your feedback on the Mojo 1.0 beta:
 
 - Post feature requests and bug reports in GitHub Issues using [the “Mojo 1.0” label](https://github.com/modular/modular/issues?q=state%3Aopen%20label%3A%22Mojo%201.0%22).
 - Start Mojo 1.0-related discussions in the community forum within [the Mojo 1.0 Beta subcategory](https://forum.modular.com/c/mojo/mojo-1-0-beta/32).
-
-## Read more from Modular
-
-View all blogs
-
-Modular 26.5: Mojo 1.0 is here!
-
-August 11, 2026
-
-Modular 26.4: SOTA MoE Serving, Model Bringup via Agent Skills, Mojo 1.0 Beta 2 and More
-
-June 18, 2026
-
-Translating to Mojo via AI Agents
-
-May 13, 2026
-
-Build the future of AI with Modular
-
-
-
-- ![Person with blonde hair using a laptop with an Apple logo.](https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/68cc733ff9050921bab7782c_emoji-dev.png)Sign up todaySignup to our Cloud Platform today to get started easily.[Sign Up](https://docs.modular.com/max/get-started)
-- ![Magnifying glass emoji with black handle and round clear lens.](https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/68cc733fb111718bbd49ca31_emoji-zoom.png)Browse open modelsBrowse our model catalog, or deploy your own custom model[Browse models](https://www.modular.com/models)

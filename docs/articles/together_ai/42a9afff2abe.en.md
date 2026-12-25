@@ -1,16 +1,15 @@
 ---
 vendor: together_ai
 title: MiniMax Speech 2.6 Turbo now available natively on Together AI
-original_title: 
+original_title:
 url: https://www.together.ai/blog/minimax-speech-2-6
 date: 2025-12-23
 lang: en
-captured: 2026-10-30
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 522789e543f7
+body_sha: daa76934225b
 ---
-
 
 Model Library
 
@@ -20,24 +19,26 @@ Published 12/23/2025
 
 State-of-the-art multilingual TTS with human-level, emotionally aware voices in 40+ languages and real-time latency on dedicated, production-grade infrastructure.
 
-- AuthorsArielle Fidel, Rajas Bansal, Sahil Yadav, Rishabh Bhargava, Sonny Khan
-- Links in this article[MiniMax Speech 2.6 Turbo](https://www.together.ai/models/minimax-speech-2-6-turbo)[TTS Documentation](https://docs.together.ai/docs/text-to-speech)[X](https://x.com/togethercompute)[Discord](https://discord.gg/9Rk6sSeWEG)[We're hiring!](https://www.together.ai/about#careers) [Get Notified](https://www.together.ai/newsletter)‍
+By Arielle Fidel, Rajas Bansal, Sahil Yadav, Rishabh Bhargava, Sonny Khan
+
+Related resources: [TTS Documentation](https://docs.together.ai/docs/text-to-speech)
 
 Summary
 
-- [**MiniMax Speech 2.6 Turbo**](https://www.together.ai/models/minimax-speech-2-6-turbo)** on Together AI: **Top-ranked on Artificial Analysis Arena, available on dedicated infrastructure only on Together AI
+- [**MiniMax Speech 2.6 Turbo**](https://www.together.ai/models/minimax-speech-2-6-turbo) **on Together AI:** Top-ranked on Artificial Analysis Arena, available on dedicated infrastructure only on Together AI
 - Sub-250ms latency, 40-plus languages with streaming inline switching, 10-second voice cloning, automatic emotional awareness
 - Expands elite proprietary TTS models on Together AI alongside Cartesia and Rime models
 - Dedicated GPU endpoints co-located with LLM and STT workloads
 
 Building a real time [voice](https://www.together.ai/solutions/voice) agent usually forces an ugly choice: ship a voice that sounds convincingly human, or ship a voice that responds instantly and holds up in production. Most teams split the difference with a patchwork of providers: one for showcase experiences, another for low latency turns, and others for cloning or global language coverage. Over time that patchwork becomes the product. Behavior diverges by market, latency and quality drift, and "upgrade the voice" turns into a cross vendor infrastructure project instead of a product decision.
 
-Starting today, Together AI, the AI Native Cloud, is the only platform where you can run [MiniMax Speech 2.6 Turbo](https://www.together.ai/models/minimax-speech-2-6-turbo) on dedicated infrastructure alongside your LLM and STT workloads, so naturalness and speed live on one platform instead of being traded off across vendors. MiniMax Speech 2.6 Turbo is benchmarked at the top of public TTS leaderboards, built by the team behind Talkie (150 million users with 90+ minute average sessions), and trained for real conversational interaction rather than read-aloud narration. Requests run on Together AI infrastructure with zero data retention, SOC 2 Type II and HIPAA support, and data residency options. You get a single production surface for streaming delivery, capacity, and debugging with one API, one auth, and unified metrics, so conversational latency becomes an infrastructure guarantee rather than an integration tax.
+Starting today, Together AI, the AI Native Cloud, is the only platform where you can run [MiniMax Speech 2.6 Turbo](https://www.together.ai/models/minimax-speech-2-6-turbo) on dedicated infrastructure alongside your LLM and STT workloads, so naturalness and speed live on one platform instead of being traded off across vendors. MiniMax Speech 2.6 Turbo is benchmarked at the top of public TTS leaderboards and built for real-time conversation. Requests run on Together AI infrastructure with zero data retention, SOC 2 Type II and HIPAA support, and data residency options. You get a single production surface for streaming delivery, capacity, and debugging with one API, one auth, and unified metrics, so conversational latency becomes an infrastructure guarantee rather than an integration tax.
 
 MiniMax multilingual
 
 English to Japanese to Spanish streaming language switching
 
+0:00
 
 2:54
 
@@ -47,7 +48,7 @@ Try now
 
 ## **Why naturalness drives engagement**
 
-MiniMax Speech 2.6 Turbo ranks at the top of Artificial Analysis Arena in blind human evaluation. The model is trained on Talkie conversation data, where 150 million users chose to engage with AI voice for sessions averaging more than 90 minutes. Instead of learning from audiobook and podcast narration, MiniMax Speech 2.6 Turbo learned from real dialogue, which produces different prosody, pacing, and emotional range.
+MiniMax Speech 2.6 Turbo ranks at the top of Artificial Analysis Arena in blind human evaluation. Teams building AI native voice products choose models where voice quality directly drives completion rates. [rest of the existing second paragraph unchanged]
 
 Teams building AI native voice products choose models where voice quality directly drives completion rates. A customer service agent can have correct intent recognition and strong LLM reasoning, but synthetic delivery still causes users to drop. MiniMax Speech 2.6 Turbo is now available on Together AI with performance isolation and reliability tuned for production workloads at scale.
 
@@ -65,6 +66,7 @@ MiniMax emotional awareness
 
 Same phrase in empathetic, upbeat, and serious tones
 
+0:00
 
 2:54
 
@@ -80,6 +82,7 @@ MiniMax voice original
 
 10-second original sample
 
+0:00
 
 2:54
 
@@ -89,6 +92,7 @@ MiniMax voice cloning
 
 Multilingual output generated using a samples
 
+0:00
 
 2:54
 
@@ -112,16 +116,17 @@ Deploy voice agents on Together AI where naturalness determines whether customer
 
 ### **Content generation at scale**
 
-Audiobooks, e-learning courses, and podcast narration where voice quality determines completion rates. Talkie's 90-plus minute average sessions demonstrate that MiniMax Speech 2.6 Turbo voices hold attention. 10-second voice cloning means one narrator voice scales across 40-plus languages with native pronunciation. Deploy content generation workloads on Together AI infrastructure with the same reliability and observability as your other AI workloads.
+Audiobooks, e-learning courses, and podcast narration where voice quality determines completion rates. 10-second voice cloning means one narrator voice scales across 40-plus languages with native pronunciation. Deploy content generation workloads on Together AI infrastructure with the same reliability and observability as your other AI workloads.
 
 ### **Interactive entertainment**
 
-Character voices for games, interactive fiction, and virtual companions. MiniMax Speech 2.6 Turbo delivered the expressiveness that made Talkie successful. Automatic emotional intelligence means characters respond naturally to conversation context. 10-second cloning enables rapid prototyping of character voices. Deploy gaming voice infrastructure on Together AI dedicated endpoints for guaranteed performance during traffic spikes.
+Character voices for games and interactive fiction. Automatic emotional intelligence means characters respond naturally to conversation context. 10-second cloning enables rapid prototyping of character voices. Deploy gaming voice infrastructure on Together AI dedicated endpoints for guaranteed performance during traffic spikes.
 
 MiniMax gaming character voices
 
 Emotional range from angry to cautious to warm
 
+0:00
 
 2:54
 
@@ -168,5 +173,3 @@ Developer experience
 → Read [TTS Documentation](https://docs.together.ai/docs/text-to-speech?_gl=1*151lwcn*_gcl_au*MjY2Mjg2NjAwLjE3NjU1NjExMzIuMTgwNTIyNTk0OC4xNzY2MDg3MDg4LjE3NjYwODcxMDE.*_ga*NDQxNTg3OTU3LjE3NDg1NDkxNjA.*_ga_BS43X21GZ2*czE3NjY0MzczNTckbzk4JGcxJHQxNzY2NDM5NTU2JGo1NCRsMCRoMTUxNTkyODM2Mw..*_ga_BBHKJ5V8S0*czE3NjY0MzczNTckbzk4JGcxJHQxNzY2NDM5NTU2JGo1NCRsMCRoMTY1MDE2MjgzMg..)
 
 → [Contact Sales ](https://www.together.ai/contact-sales)for enterprise dedicated endpoint deployment and volume pricing
-
-## Related articles

@@ -5,16 +5,14 @@ original_title: SweetSpecter: China-linked cyber activity
 url: https://openai.com/index/disrupting-malicious-uses-of-ai-sweetspecter
 date: 2024-10-01
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: bd2a5e313def
+body_sha: 46341811a54a
 ---
 
-# SweetSpecter：中国关联的网络活动
-
-OpenAI 封禁了疑似属于被追踪为 SweetSpecter 的疑似中国背景对手的账号——其用 AI 研究漏洞、编写代码并支持鱼叉式钓鱼活动。
+OpenAI 封禁了可能与被追踪为 SweetSpecter 的疑似中国关联网络行为者有关的账号——其用 AI 研究漏洞、编写代码并支持鱼叉式钓鱼活动。
 
 *本案例研究最初发表于 OpenAI [2024 年 10 月](https://cdn.openai.com/threat-intelligence-reports/influence-and-cyber-operations-an-update_October-2024.pdf)报告。*
 
@@ -24,13 +22,17 @@ OpenAI 封禁了疑似属于被追踪为 SweetSpecter 的疑似中国背景对�
 
 ## 行为
 
-2024 年 5 月，我们收到可信来源线索：其安全团队观察到 SweetSpecter 向部分员工的公务与私人邮箱发送带恶意附件的鱼叉式钓鱼邮件。
+2024 年 5 月，我们收到来自可信来源的线索：对方安全团队观察到 SweetSpecter 向部分员工的公务与私人邮箱发送带恶意附件的鱼叉式钓鱼邮件。
+
+![被安全系统拦截的脱敏邮件](https://images.ctfassets.net/kftzwdyauwt9/Txo0RnAskQHvCSmjPjQZF/946fd08bbff8a4f2c81e36bc3d75c4cb/october-2024-sweetspecter-p11-fig1.png?w=3840&q=90&fm=webp)
 
 *SweetSpecter 发给少数员工的邮件（已脱敏）。这些邮件被我们的安全系统拦截。图片由 Proofpoint 提供。*
 
-在这些邮件中，SweetSpecter 假扮 ChatGPT 用户，向目标员工寻求支持。邮件包含名为"some problems.zip"的恶意附件，内含一个 LNK 文件。该文件包含的代码一旦被打开，会向用户展示一个 DOCX 文件，罗列各种看似 ChatGPT 的错误与服务提示；后台则会解密并执行一种名为 SugarGh0st RAT 的 Windows 恶意软件。该恶意软件旨在让 SweetSpecter 获得对失陷机器的控制，可执行任意命令、截屏并外泄数据。
+在这些邮件中，SweetSpecter 假扮 ChatGPT 用户，向目标员工求助。邮件包含名为"some problems.zip"的恶意附件，内含一个 LNK 文件。该文件包含的代码一旦被打开，会向用户展示一个 DOCX 文件，罗列各种看似 ChatGPT 的错误与服务提示；后台则会解密并执行一种名为 SugarGh0st RAT 的 Windows 恶意软件。该恶意软件旨在让 SweetSpecter 获得对失陷机器的控制，可执行任意命令、截屏并外泄数据。
 
 OpenAI 安全团队联系了疑似被这一鱼叉式钓鱼行动锁定的员工，确认现有安全控制措施使这些邮件从未到达其企业邮箱。
+
+![原文披露的诱饵截图](https://images.ctfassets.net/kftzwdyauwt9/5Ktme12CzJqARsGcSJj1aF/c3eda966f3d9dfa35c41c575e0426798/october-2024-sweetspecter-p12-fig2.png?w=3840&q=90&fm=webp)
 
 *已分析的一个恶意 LNK 文件中的诱饵内容——执行后即显示。*
 

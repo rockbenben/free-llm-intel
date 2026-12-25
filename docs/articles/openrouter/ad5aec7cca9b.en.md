@@ -5,15 +5,13 @@ original_title: Set Up Team AI Spend Controls on OpenRouter
 url: https://openrouter.ai/blog/tutorials/team-spend-controls-setup
 date: 2026-08-07
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: a0691a176887
+body_sha: 0ea72f808b4c
 ---
 
-# Set Up Team AI Spend Controls on OpenRouter
-
-OpenRouter ·8/7/2026
+![Set Up Team AI Spend Controls on OpenRouter](https://openrouter.ai/blog/images/team-spend-controls-setup.png)
 
 As your team grows on OpenRouter, more API keys and broader model access make it harder to see who is spending what. Five controls fix that. An organization gives everyone one shared credit pool. Presets scope models per workload. Per-key limits cap spend per key. Guardrails enforce per-member budgets and model allowlists. And the Activity dashboard shows where the money went.
 
@@ -27,7 +25,7 @@ Make sure you have the following in place before you begin:
 
 - Use an account with a verified email (organization creation requires email verification).
 - Complete the setup as an organization admin so you can manage billing, API keys, member access, and guardrails.
-- Plan your member list in advance. Organizations support up to 10 members by default, with higher limits available through support.
+- Plan your member list in advance. Organizations support up to 20 members by default, with higher limits available through support.
 - Review pricing with your team. Pay-as-you-go has no minimum spend, and the 5.5% platform fee for standard pay-as-you-go accounts applies when you buy credits, not per request. See [Pricing](https://openrouter.ai/pricing).
 
 ## Step 1: Create your organization and pool credits
@@ -57,11 +55,11 @@ Go to [Presets Settings](https://openrouter.ai/settings/presets) and create a pr
 
 For each preset:
 
-- Choose one model or a fallback model array.
-- Configure provider routing preferences with `sort`.
-- Apply provider include/exclude rules.
-- Optionally set `system`, `temperature`, and `top_p`.
-- Save with a stable slug.
+1. Choose one model or a fallback model array.
+2. Configure provider routing preferences with `sort`.
+3. Apply provider include/exclude rules.
+4. Optionally set `system`, `temperature`, and `top_p`.
+5. Save with a stable slug.
 
 Presets are versioned, with each save designated as the new active version that API requests resolve to, and version history is kept so you can roll back. Request-level parameters shallow-override preset values.
 
@@ -175,10 +173,10 @@ Go to [Settings > Privacy](https://openrouter.ai/settings/privacy), scroll to [G
 
 Configure the following:
 
-- **Budget limit:** Set a USD cap with a daily, weekly, or monthly reset. Requests over the cap are rejected with a 403.
-- **Assignment scope:** Assign to an org member (covers all their keys and chat sessions) or to a specific API key (adds an extra layer on top). Only one guardrail is directly assigned per user or key.
-- **Model and provider allowlists:** Only models and providers on the list are permitted. Everything else is blocked, even if a key tries to request it. Leave a list unchecked to allow all.
-- **Optional safety controls:** Zero Data Retention (ZDR) per model group, prompt injection and jailbreak detection, Sensitive Information (PII) redaction or blocking, and custom regex content filters.
+1. **Budget limit:** Set a USD cap with a daily, weekly, or monthly reset. Requests over the cap are rejected with a 403.
+2. **Assignment scope:** Assign to an org member (covers all their keys and chat sessions) or to a specific API key (adds an extra layer on top). Only one guardrail is directly assigned per user or key.
+3. **Model and provider allowlists:** Only models and providers on the list are permitted. Everything else is blocked, even if a key tries to request it. Leave a list unchecked to allow all.
+4. **Optional safety controls:** Zero Data Retention (ZDR) per model group, prompt injection and jailbreak detection, Sensitive Information (PII) redaction or blocking, and custom regex content filters.
 
 Use the **eligibility preview** to see the effective restrictions before you assign.
 
@@ -239,10 +237,10 @@ BYOK spend shown in Activity is estimated using provider list prices and may dif
 
 Before you hand the organization over to your team, run these four checks:
 
-- Make a call through a preset (`@preset/{slug}`) and confirm `usage.cost` comes back in the response. Every response includes the `usage` object automatically.
-- Confirm a capped key’s `limit_remaining` drops after a call via `GET /api/v1/key`.
-- Send a request that violates a guardrail (over budget or off the model allowlist) and confirm it returns a 403.
-- Open Activity, group by Creator, and confirm spend maps to the correct member.
+1. Make a call through a preset (`@preset/{slug}`) and confirm `usage.cost` comes back in the response. Every response includes the `usage` object automatically.
+2. Confirm a capped key’s `limit_remaining` drops after a call via `GET /api/v1/key`.
+3. Send a request that violates a guardrail (over budget or off the model allowlist) and confirm it returns a 403.
+4. Open Activity, group by Creator, and confirm spend maps to the correct member.
 
 Setup is done when requests outside the allowlist return a 403 and the Activity dashboard shows each member’s spend under their name.
 
@@ -258,7 +256,7 @@ Yes. When you create or update a key via the Management API at `/api/v1/keys`, s
 
 ### How many people can be in an OpenRouter organization?
 
-Organizations are capped at 10 members by default. Contact support if you need more. Only admins can purchase credits or view billing, while members create keys and use org resources. All org-key usage draws from one shared credit pool.
+Organizations are capped at 20 members by default. Contact support if you need more. Only admins can purchase credits or view billing, while members create keys and use org resources. All org-key usage draws from one shared credit pool.
 
 ### Can organization members see each other’s usage?
 
@@ -279,3 +277,5 @@ No. Pay-as-you-go has no minimum spend, and a free tier exists. The platform fee
 ### How do I see my OpenRouter usage?
 
 You can see usage in three places. Every API response includes a `usage` object with token counts and cost. `GET /api/v1/key` returns per-key usage fields you can poll from code. And the [Activity page](https://openrouter.ai/activity) shows Spend, Tokens, and Requests, with grouping and CSV or PDF export.
+
+> **Archive note:** The dashboard’s usage metadata does not include prompt content by default. The [Activity dashboard guide](https://openrouter.ai/blog/announcements/activity-dashboard/) explicitly describes optional input/output logging when enabled at request time; do not interpret “never stored” as an unconditional guarantee.

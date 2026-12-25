@@ -5,11 +5,11 @@ original_title: Ray is Joining The PyTorch Foundation
 url: https://anyscale.com/blog/ray-by-anyscale-joins-pytorch-foundation
 date: 2025-10-22
 lang: zh
-captured: 2026-11-05
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 13b3d173980a
+body_sha: a32967adf9b9
 ---
 
 # Ray 加入 PyTorch 基金会
@@ -26,9 +26,7 @@ body_sha: 13b3d173980a
 - 成熟的科技公司：Netflix、ByteDance、Apple、Tencent、Alibaba
 - 大型企业：JPMorgan、BMW、Bridgewater、Workday
 
-![Ray 每周下载量](https://images.ctfassets.net/xjan103pcp94/3taOf5VUlDYr6PMyZZcLj2/0f72b4839582e4ca757e9f9330c46f87/image_23.png)Ray 每周下载量
-
-Ray 每周下载量
+![Ray 每周下载量](https://images.ctfassets.net/xjan103pcp94/3taOf5VUlDYr6PMyZZcLj2/0f72b4839582e4ca757e9f9330c46f87/image_23.png)
 
 ## **早期岁月**
 

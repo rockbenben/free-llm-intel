@@ -5,11 +5,11 @@ original_title: The Open Arabic LLM Leaderboard 2
 url: https://huggingface.co/blog/leaderboard-arabic-v2
 date: 2025-02-10
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: ok
-body_sha: c9339f7cc6a2
+body_sha: 3f692138e671
 ---
 
 # 开放阿拉伯语 LLM 排行榜 2
@@ -49,7 +49,7 @@ body_sha: c9339f7cc6a2
 
 图 2：托管在 huggingface 上的各 MCQ 排行榜，已评估模型数量对上线月数。
 
-数据截至 2025 年 1 月 13 日。覆盖语言：阿拉伯语、简体中文、中国台湾中文、捷克语、荷兰语、法语、希伯来语、冰岛语、意大利语、日语、韩语（v2）、马来语、波斯语、波兰语、葡萄牙语、西班牙语、土耳其语。
+数据截至 2025 年 1 月 13 日。覆盖语言：[阿拉伯语](https://huggingface.co/spaces/OALL/Open-Arabic-LLM-Leaderboard)、[简体中文](https://huggingface.co/spaces/BAAI/open_cn_llm_Leaderboard)、[中国台湾中文](https://huggingface.co/spaces/yentinglin/open-tw-llm-Leaderboard)、[捷克语](https://huggingface.co/spaces/CZLC/BenCzechMark)、[荷兰语](https://huggingface.co/spaces/BramVanroy/open_dutch_llm_Leaderboard)、[法语](https://huggingface.co/spaces/le-leadboard/OpenLLMFrenchLeaderboard)、[希伯来语](https://huggingface.co/spaces/hebrew-llm-Leaderboard/Leaderboard)、[冰岛语](https://huggingface.co/spaces/mideind/icelandic-llm-Leaderboard)、[意大利语](https://huggingface.co/spaces/mii-llm/open_ita_llm_Leaderboard)、[日语](https://huggingface.co/spaces/llm-jp/open-japanese-llm-Leaderboard)、[韩语（v2）](https://huggingface.co/spaces/upstage/open-ko-llm-Leaderboard)、[马来语](https://huggingface.co/spaces/mesolitica/malay-llm-Leaderboard)、[波斯语](https://huggingface.co/spaces/PartAI/open-persian-llm-Leaderboard)、[波兰语](https://huggingface.co/spaces/speakleash/open_pl_llm_Leaderboard)、[葡萄牙语](https://huggingface.co/spaces/eduagarcia/open_pt_llm_Leaderboard)、[西班牙语](https://huggingface.co/spaces/la-Leaderboard/la-Leaderboard)、[土耳其语](https://huggingface.co/spaces/malhajar/OpenLLMTurkishLeaderboard)。
 
 ## 为什么需要一版新排行榜？
 

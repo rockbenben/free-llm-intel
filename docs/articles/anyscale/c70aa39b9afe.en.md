@@ -5,34 +5,19 @@ original_title: Ray Serve: Advancing Flexibility with Async Inference, Custom Re
 url: https://anyscale.com/blog/ray-serve-autoscaling-async-inference-custom-routing
 date: 2025-11-11
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 5d47dcc53881
+body_sha: 06972f07a0a1
 ---
-
 
 # Ray Serve: Advancing Flexibility with Async Inference, Custom Request Routing, and Custom Autoscaling
 
-By
-
-Abrar Sheikh
-
-,
-
-Harshit Agarwal
-
-and
-
-Akshay Malik
-
-|
-
-November 11, 2025
+By [Abrar Sheikh](https://www.anyscale.com/blog?author=abrar-sheikh), [Harshit Agarwal](https://www.anyscale.com/blog?author=harshit-agarwal) and [Akshay Malik](https://www.anyscale.com/blog?author=akshay-malik) | November 11, 2025
 
 Over the past year, **Ray Serve** has become the go-to choice for teams looking to productionize multimodal AI workloads—from LLMs to speech analytics and video pipelines.
 
-ray serve updates
+![ray serve updates](https://images.ctfassets.net/xjan103pcp94/68MhkRCeollpbt5Hi3ONXO/54c7ba20f250cb6793812b83cedac362/export_-_ray_serve.001.png)
 
 We’re introducing four new capabilities that dramatically expand Serve’s flexibility and scalability for modern inference workloads:
 
@@ -43,7 +28,7 @@ We’re introducing four new capabilities that dramatically expand Serve’s fle
 
 Together, these features make it easier to build complex, latency-sensitive, or multi-stage AI systems in production.
 
-## Link**Why Flexibility Matters**
+## **Why Flexibility Matters**
 
 AI workloads are increasingly **heterogeneous**. A single pipeline might combine:
 
@@ -54,7 +39,7 @@ AI workloads are increasingly **heterogeneous**. A single pipeline might combine
 Each stage can have distinct runtime behavior, resource demands, and latency constraints.
 Ray Serve provides **unified control** across these stages, handling routing, autoscaling, batching, and observability—so teams can iterate on models, not infrastructure.
 
-## Link**Async Inference: Handle Long-Running Workloads Safely**
+## **Async Inference: Handle Long-Running Workloads Safely**
 
 Async workloads are common across AI systems — including batch summarization, transcription, video processing, and multi-step agent workflows. These are often implemented using separate queue systems like Celery, Kafka, or custom job schedulers.
 
@@ -68,11 +53,11 @@ Key advantages of using Ray Serve for async workloads:
 - **Consistent Python APIs:** Reuse logic and dependencies across online, async, and streaming workloads.
 - **At least once processing guarantees**: ensure safe execution of tasks during replica failure and service rollouts.
 
-**A real-world example: **
+**A real-world example:**
 
 Fano AI — a Hong Kong–based language-AI company serving multilingual contact centers—runs heavy audio pipelines (ASR, speaker verification, and LLM analytics) on Ray Serve + Kubernetes (via KubeRay).
 
-> “Async inference is necessary for us to handle multi-hour audio uploads and post-call analytics so requests don’t time out. Progress can be tracked, and we can retry or resume safely without blocking online traffic.” — Sam Broughton, Fano AI
+> “Async inference is necessary for us to handle multi-hour audio uploads and post-call analytics so requests don’t time out. Progress can be tracked, and we can retry or resume safely without blocking online traffic.” — Sam Broughton, [Fano AI](https://fano.ai)
 
 **How it works:**
 
@@ -105,7 +90,7 @@ To enable async inference in Ray Serve, there are 2 core components:
 5@task_consumer(task_processor_config=processor_config)
 6class SimpleConsumer:
 7    @task_handler(name="process_request")
-8    def process_request(self, data): 
+8    def process_request(self, data):
 9        return f"processed: {data}"
 ```
 
@@ -138,11 +123,11 @@ To enable async inference in Ray Serve, there are 2 core components:
 
 This will set up two deployments - one responsible for enqueueing requests and responding to status calls. And the other responsible for polling the message queue and executing your processing logic.
 
-Ray Serve - Routing
+![Ray Serve - Routing](https://images.ctfassets.net/xjan103pcp94/3gb24eJwSyRsQKYpHUYBeg/8475b43f07834fd43b7ae92b8a970d7d/diagram.png)
 
 ***Docs:***[ Asynchronous Inference in Ray Serve](https://docs.ray.io/en/master/serve/asynchronous-inference.html)
 
-## Link**Custom Request Routing: Programmable Traffic Control**
+## **Custom Request Routing: Programmable Traffic Control**
 
 Ray Serve’s default routing algorithm works based on the number of requests at different replicas. However, some applications may require routing decisions that depend on the request content, model version at different replicas, or workload state.
 
@@ -208,11 +193,11 @@ Custom routers can commonly be used for:
 10class MyApp:
 ```
 
-Ray Serve - Custom Routing
+![Ray Serve - Custom Routing](https://images.ctfassets.net/xjan103pcp94/5nPLBmNGGrwC3LyWva5asy/f52811d822f9175fc3a560a5f74ef49c/image_30.png)
 
 *Docs:*[ Custom Request Router Guide](https://docs.ray.io/en/master/serve/advanced-guides/custom-request-router.html)
 
-## Link**Custom Autoscaling: Scale What Matters**
+## **Custom Autoscaling: Scale What Matters**
 
 Ray Serve autoscaling typically uses request counts, but that may not be sufficient for complex pipelines. In Ray 2.51, we released support for custom autoscaling policies, giving you full control over scaling your Ray Serve applications. Now developers can:
 
@@ -272,19 +257,19 @@ Support for custom autoscaling in Ray Serve was developed in collaboration with 
 
 If you would like to contribute custom routing or auto-scaling policies that can be generally beneficial, please reach out to us in slack or Github.
 
-Ray Serve - Custom Autoscaling
+![Ray Serve - Custom Autoscaling](https://images.ctfassets.net/xjan103pcp94/jhQEv1nQx8LKTZr9sHj0f/9120bfebef864d4d34a5dd05a25f5838/image_31.png)
 
 📘 *Docs:*[ Custom Autoscaling Policies](https://docs.ray.io/en/master/serve/advanced-guides/advanced-autoscaling.html#custom-autoscaling-policies)
 
-## LinkExternal Scaling: Bring Your Own Logic
+## External Scaling: Bring Your Own Logic
 
 While Ray Serve’s built-in autoscaling and custom policies provide flexible, metric-driven scaling, there are scenarios where you want complete control—scaling based on external data sources and systems. That’s where External Scaling comes in. Going to be introduced in Ray 2.52 (alpha), the External Scaling API lets you programmatically adjust replica counts for any deployment in your Serve application. Unlike autoscaling, which runs inside the Serve control loop, external scaling is driven by your own scripts or services—ideal for predictive or event-triggered scaling.
 
-Ray Serve - External Scaling
+![Ray Serve - External Scaling](https://images.ctfassets.net/xjan103pcp94/Ob8XVZ4zClL0VbnDaO8f7/bfa0b73332a79d9fcdf0b202e24581e5/image_32.png)
 
 **How It Works**
 
-**1. Enable External Scaling: **Set external_scaler_enabled: true in your Serve YAML. This tells Ray Serve that scaling decisions will come from an external controller
+**1. Enable External Scaling:** Set external_scaler_enabled: true in your Serve YAML. This tells Ray Serve that scaling decisions will come from an external controller
 
 ```
 1applications:
@@ -296,7 +281,7 @@ Ray Serve - External Scaling
 7        num_replicas: 1
 ```
 
-**2. Build Your External Scaler. **You can write a simple Python client that scales deployments based on any logic you choose. For example, here’s a predictive scaler that increases replicas during business hours and scales down after hours:
+**2. Build Your External Scaler.** You can write a simple Python client that scales deployments based on any logic you choose. For example, here’s a predictive scaler that increases replicas during business hours and scales down after hours:
 
 ```
 1target = 10 if 9 <= hour < 17 else 3
@@ -310,7 +295,7 @@ This logic can live in a standalone script, cron job, or even a cloud function t
 
 By exposing scaling as an API, Ray Serve now lets you integrate scaling decisions into your broader operational ecosystem—from business workflows to MLOps pipelines. It’s a powerful step toward making scaling intent-driven, not just load-driven.
 
-## Link**Putting It All Together**
+## **Putting It All Together**
 
 Async Inference, Custom Request Routing, and Custom Autoscaling build on Serve’s existing foundation for multi-model and pipeline serving. These additions make Serve more **programmable and adaptable**, giving developers deeper control over how their applications behave.
 
@@ -321,37 +306,3 @@ With these features, teams can:
 - Scale replicas using metrics that reflect real performance needs
 
 Serve continues to bridge the gap between model development and production with a focus on keeping systems Pythonic, composable, and scalable by default.
-
-#### Table of contents
-
-- [Why Flexibility Matters](https://www.anyscale.com/blog/ray-serve-autoscaling-async-inference-custom-routing#why-flexibility-matters)
-- [Async Inference: Handle Long-Running Workloads Safely](https://www.anyscale.com/blog/ray-serve-autoscaling-async-inference-custom-routing#async-inference:-handle-long-running-workloads-safely)
-- [Custom Request Routing: Programmable Traffic Control](https://www.anyscale.com/blog/ray-serve-autoscaling-async-inference-custom-routing#custom-request-routing:-programmable-traffic-control)
-- [Custom Autoscaling: Scale What Matters](https://www.anyscale.com/blog/ray-serve-autoscaling-async-inference-custom-routing#custom-autoscaling:-scale-what-matters)
-- [External Scaling: Bring Your Own Logic](https://www.anyscale.com/blog/ray-serve-autoscaling-async-inference-custom-routing#external-scaling:-bring-your-own-logic)
-- [Putting It All Together](https://www.anyscale.com/blog/ray-serve-autoscaling-async-inference-custom-routing#putting-it-all-together)
-
-#### Sharing
-
-#### Tags
-
-#### Sign up for product updates
-
-#### Recommended content
-
-#### Ray Summit 2026: Physical AI, RL, and the infrastructure that runs them all
-
-
-#### Scaling Ray for AI workloads to 10k node clusters
-
-
-#### Optimizing LLM Serving Efficiency: Moving Beyond KV Cache Reuse to Token-Load Awareness with Ray Serve LLM
-
-
-## Explore Anyscale today
-
-Build, run, and scale any AI workload on Ray with a multi-cloud platform built for production AI.
-
-Start for Free
-
-Talk to an expert

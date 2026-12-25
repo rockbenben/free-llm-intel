@@ -5,19 +5,19 @@ original_title: Cache-aware prefill–decode disaggregation (CPD) for up to 40% 
 url: https://www.together.ai/blog/cache-aware-disaggregated-inference
 date: 2026-03-04
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 279948223b2b
+body_sha: 3ffed0974b67
 ---
 
-
+Research
 
 Published 3/4/2026
 
 # Cache-aware prefill–decode disaggregation (CPD) for up to 40% faster long-context LLM serving
 
-- AuthorsJiejing Zhang, Yubo Wang, Yinghui Liu, Mourya Vangala Srinivasa, Chenxi Li, Jue Wang, Yineng Zhang, Shuaiwen Leon Song, Ce Zhang
+By Jiejing Zhang, Yubo Wang, Yinghui Liu, Mourya Vangala Srinivasa, Chenxi Li, Jue Wang, Yineng Zhang, Shuaiwen Leon Song, Ce Zhang
 
 Summary
 
@@ -33,9 +33,9 @@ To address this gap, we built a cache-aware disaggregation serving architecture,
 
 As a result, the cache-aware disaggregation design enables the system to scale more gracefully under load. As shown in Figure 1, under a tail-sensitive SLA, it consistently sustains higher achievable throughput than conventional baselines. In our evaluation, CPD improves sustainable QPS by up to **35–40%** over existing disaggregated designs, while maintaining tighter tail latency bounds even in the presence of large cold prompts.
 
-Figure 1.
+![](https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/69a985e57d2cf79ec69626c9_699e0b27283a38c060fb90c9_698d67eaf54f2c5593be37bb_Maximum%252520Achievable%252520QPS%252520%281%29.png)
 
-Maximum achievable QPS under latency SLOs.
+**Figure 1.** Maximum achievable QPS under latency SLOs.
 
 ## How CPD works
 
@@ -51,6 +51,8 @@ Prefill and decode are already disaggregated, but CPD adds a dedicated **pre-pre
 
 Under the hood, CPD relies on a **three-level KV-cache hierarchy**, as depicted in Figure 2. The fastest layer lives in GPU memory, followed by host DRAM, and a cluster-wide distributed cache connected via RDMA. When a cold request is processed by a pre-prefill node, its KV state is written to the distributed cache. Subsequent similar requests can fetch this state in bulk at high bandwidth, turning what would have been seconds of compute into hundreds of milliseconds of transfer and light recomputation. Over time, frequently accessed contexts naturally move closer to the GPU, further shrinking latency.
 
+![](https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/69a985e57d2cf79ec69626d3_699e0b27283a38c060fb90d2_698c23e0542aa1604c162687_CPD%252520Figure%2525202.png)
+
 Figure 2. System overview
 
 The router ties this together. For each request, it estimates how much of the prompt can be served from cache. Requests with low reuse are steered to pre-prefill nodes, while high-reuse requests go directly to normal prefill nodes. This **workload separation** prevents large cold prefills from saturating shared compute, while still allowing the system to ingest new context and continuously warm the cache. The result is a serving stack that keeps fast paths fast, even under mixed and bursty long-context workloads.
@@ -58,6 +60,8 @@ The router ties this together. For each request, it estimates how much of the pr
 ## What happens across repeated requests
 
 CPD's benefits become clear when the same or similar long context appears multiple times — which is common in copilots, agents, and multi-turn chat scenarios. Each request moves the workload further away from heavy compute bound and to prefix cache reuse.
+
+![](https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/69a985e57d2cf79ec69626cc_699e0b27283a38c060fb90cc_698c23f828c72af818a008e1_CPD%252520Figure%2525203.png)
 
 Figure 3. The 3 request pattern.
 
@@ -83,8 +87,8 @@ At this point, prefill becomes minimal overhead, and latency shrinks even furthe
 
 We evaluate CPD along two complementary dimensions that are critical for long-context serving systems under real-world load:
 
-- **Latency and throughput scaling under increasing load** — how TTFT (p50 and p90) and per-GPU throughput evolve as target QPS increases.
-- **Effective serving capacity under contention** — how much sustainable QPS per GPU the system can maintain before prefill-side saturation leads to rapid latency inflation.
+1. **Latency and throughput scaling under increasing load** — how TTFT (p50 and p90) and per-GPU throughput evolve as target QPS increases.
+2. **Effective serving capacity under contention** — how much sustainable QPS per GPU the system can maintain before prefill-side saturation leads to rapid latency inflation.
 
 We compare a conventional PD-based deployment against CPD, focusing on how cache-aware disaggregation reshapes saturation behavior and latency under mixed warm and cold workloads:
 
@@ -103,9 +107,9 @@ To reflect realistic long-context inference workloads, we design a benchmark bas
 
 Together, Figure 4 illustrates how CPD reshapes both latency scaling behavior and serving capacity as system load increases.
 
-Figure 4.
+![Four line graphs comparing performance metrics of 2P1D, 2P2D, CPD-1D, and CPD-2D models at varying target QPS.](https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/69a985e57d2cf79ec69626d6_699e0b27283a38c060fb90d5_698c2261c937fd425dab7c2b_74c9bb3d.png)
 
-Performance comparison between 2P1D/2P2D and CPD under increasing target QPS.
+**Figure 4.** Performance comparison between 2P1D/2P2D and CPD under increasing target QPS.
 
 #### Saturation behavior
 
@@ -132,5 +136,3 @@ Figure 4 shows that CPD shifts the operating point of long-context serving under
 Importantly, CPD continues to deliver consistent improvements even when decode capacity is scaled. Under both 1D and 2D settings, CPD sustains higher effective QPS per GPU and exhibits a more gradual increase in median TTFT compared to the corresponding baseline. In addition, CPD maintains comparable or higher decode throughput, indicating that its benefits are not limited to prefill isolation but extend to more efficient end-to-end pipeline utilization.
 
 These improvements are driven not by raw model execution speed, but by cache-aware isolation on the prefill path. By preventing long-running cold prefills from blocking cache-backed warm requests, CPD preserves a fast path for reuse even under high load. This highlights that as context windows grow, system-level scheduling and reuse-aware design become first-order factors in inference performance, alongside model and hardware efficiency.
-
-## Related articles

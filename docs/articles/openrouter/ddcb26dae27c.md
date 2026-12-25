@@ -5,27 +5,23 @@ original_title: How to Extract Tables from a PDF with an LLM
 url: https://openrouter.ai/blog/tutorials/extract-tables-from-pdf-llm
 date: 2026-10-29
 lang: zh
-captured: 2026-10-29
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: d40aedfcdc57
+body_sha: 781b46ba1f7c
 ---
 
-# 如何用 LLM 从 PDF 中提取表格
+![如何用 LLM 从 PDF 中提取表格](https://openrouter.ai/blog/images/extract-tables-from-pdf-llm.png)
 
-OpenRouter ·10/29/2026
+要用 LLM 从 PDF 中提取表格，把 PDF 发给[能读取文件的模型](https://openrouter.ai/docs/guides/overview/multimodal/pdfs)，同时配上一份[严格 JSON schema](https://openrouter.ai/docs/guides/features/structured-outputs)，用来描述表格中的一行。模型可以返回带类型的行，仍应校验数据结构、行数及重要数值。按 schema，数量字段可返回整数，写成 (3,878) 的亏损会变成 -3878，跨两页的表格会作为一个列表返回。
 
-![如何用 LLM 从 PDF 中提取表格](https://openrouter.ai/blog/images/extract-tables-from-pdf-llm.png)![如何用 LLM 从 PDF 中提取表格](https://openrouter.ai/blog/images/extract-tables-from-pdf-llm-dark.png)
-
-要用 LLM 从 PDF 中提取表格，把 PDF 发给[能读取文件的模型](https://openrouter.ai/docs/guides/overview/multimodal/pdfs)，同时配上一份[严格 JSON schema](https://openrouter.ai/docs/guides/features/structured-outputs)，用来描述表格中的一行。模型返回的是带类型的行。数量会以整数返回，写成 (3,878) 的亏损会变成 -3878，跨两页的表格会作为一个列表返回。
-
-我们在五个 PDF 上测试了这套做法，其中两个是扫描件。每个直接读取 PDF 的模型都把 644 个单元格全部答对。我们测试中的失败来自 PDF 抵达模型所走的路径，其中两次还返回了看起来正常、却没有任何报错的响应。
+我们在五个 PDF 上测试了这套做法，其中两个是扫描件。在这批合成文件上，每个直接读取 PDF 的测试模型都正确提取了 644 个单元格。我们测试中的失败来自 PDF 抵达模型所走的路径，其中两次还返回了看起来正常、却没有任何报错的响应。
 
 ## 摘要
 
 - 为一行设定的严格 JSON schema 能把 PDF 表格变成带类型的行，字段描述则负责清理括号表示的负数、脚注标记之类的问题。
-- 在我们的测试中，能读 PDF 的模型对数字文件和扫描件都能处理。读不了 PDF 的模型需要用 `mistral-ocr` 解析器处理扫描件。
+- 在我们的测试中，能读 PDF 的模型对均能处理本次测试中的数字文件和扫描件。对于没有文件输入能力的模型，可使用 `mistral-ocr` 解析器处理扫描件。
 - 扫描件走免费的 `cloudflare-ai` 解析器会返回零行且不报错，所以要拒绝空结果。
 - 长表格可能撞上输出 token 上限而中断，所以任何 `finish_reason` 为“length”的响应都要拒绝。
 
@@ -174,7 +170,7 @@ for row in rows:
 - **读不了 PDF 的模型，配 OCR。** 用 `engine="mistral-ocr"`，或者不设置。它先对每一页做光学字符识别（OCR），费用是每 1,000 页 $2，另外还要付模型的 token 费用。
 - **读不了 PDF 的模型，配免费解析器。** 只有当每个 PDF 都有文本层时才用 `engine="cloudflare-ai"`。导出的发票和报告有文本层，扫描件没有。
 
-下面是把那份扫描版采购订单分别交给各个解析器、再发给 `deepseek/deepseek-v4.1-flash` 的代码。那个模型接受图片但不接受文件，所以 PDF 必须先经过解析器。
+下面是把那份扫描版采购订单分别交给各个解析器、再发给 `deepseek/deepseek-v4.1-flash` 的代码。那个模型接受图片但不接受文件，所以 PDF 必须先经过解析器。OpenRouter 的图像、文件以及[其他模态通过统一 API 接入](https://openrouter.ai/blog/insights/every-modality-one-api/)，切换兼容模型通常需要调整模型标识符及内容类型。
 
 ```
 from extract_tables import extract_table, LINE_ITEMS
@@ -212,7 +208,7 @@ native 引擎只适用于能读文件的模型。我们还是给 DeepSeek V4.1 F
 
 ## 第 4 步：我的长表格为什么回来时被截断了？
 
-模型写下的每一行都要消耗输出 token，所以长表格需要较大的 `max_tokens`。我们那份 58 行的出货记录，视模型不同用了 2,500 到 7,700 个输出 token，这让最啰嗦的模型在 `extract_table` 默认的 8,000 之下几乎没有余量。折算下来每行 43 到 133 个 token。遇到长表格，可以按预计行数每个大约 150 个 token 起步。然后测量你自己的行数，并保留 `finish_reason` 检查，因为每行的开销随模型和 schema 而变。上限设得太低时会发生什么呢。
+模型写下的每一行都要消耗输出 token，所以长表格需要较大的 `max_tokens`。我们那份 58 行的出货记录，视模型不同用了 2,500 到 7,700 个输出 token，这让最啰嗦的模型在 `extract_table` 默认的 8,000 之下几乎没有余量。折算下来每行 43 到 133 个 token。遇到长表格，可以按预计行数、每行约 150 个 token 作为初始估算。然后测量你自己的行数，并保留 `finish_reason` 检查，因为每行的开销随模型和 schema 而变。上限设得太低时会发生什么呢。
 
 ```
 from extract_tables import extract_table, rows_schema
@@ -243,7 +239,7 @@ JSONDecodeError: Unterminated string starting at: line 1 column 627 (char 626)
 
 ## 第 5 步：怎么把这些行写成 CSV？
 
-每一行都带着 schema 中定义的键，所以 `csv.DictWriter` 可以直接从 schema 取列名，并把行原样写出去。Excel 可以直接打开结果。
+每一行都带着 schema 中定义的键，所以 `csv.DictWriter` 可以直接从 schema 取列名，并把行原样写出去。Excel 可以打开结果；若表格来自不受信任的文件，应避免以电子表格公式执行以公式起始字符开头的文本，并校验金额、行数及其他字段。
 
 ```
 import csv
@@ -284,7 +280,7 @@ OCR 路径的实际花费比 DeepSeek 那个看起来很低的 token 价格暗�
 
 ## 什么时候用 PDF 库就够了？
 
-如果你的 PDF 全是数字件，而且每张表格都只有一行表头，那么像 [pdfplumber](https://github.com/jsvine/pdfplumber) 这样的免费库就能把表格找出来。我们在同样的文件上跑过它。它在三个数字 PDF 里找出了每一张表，并把每个单元格都返回成字符串，比如 ‘6,067.00’ 或 ‘(3,878)’。季度报告的两级表头被返回成两行，合并单元格里是 `None`；出货记录则被返回成两张独立的表，每页一张。它在两份扫描件里什么都没找到，因为扫描件没有文本层可读。
+如果你的 PDF 全是数字件，而且每张表格都只有一行表头，那么像 [pdfplumber](https://github.com/jsvine/pdfplumber) 这样的免费库就能把表格找出来。我们在同样的文件上跑过它。它在三个数字 PDF 里找出了每一张表，并把每个单元格都返回成字符串，比如 ‘6,067.00’ 或 ‘(3,878)’。季度报告的两级表头被返回成两行，合并单元格里是 `None`；出货记录则被返回成两张独立的表，每页一张。两份扫描件没有文本层，因此它未能提取任何表格，因为扫描件没有文本层可读。
 
 所以，当你的表格简单、PDF 是数字件时，用库就够了。一旦你开始为合并表头、分页和数字格式写清理代码，第 2 步里的 schema 反而更省事。
 
@@ -342,7 +338,7 @@ console.log(rows.length + " rows, finish_reason=" + choice.finish_reason + ", $"
 
 ## 结论
 
-用 LLM 从 PDF 中提取表格只需要一次请求：把 PDF 作为文件部分发过去，再给一份描述单行的严格 schema。在我们的测试中，准确性来自模型直接读取 PDF，风险则来自 PDF 所走的路径。扫描件上的文本解析器和长表格上的 token 上限，返回的响应看起来都很正常。`extract_table` 里的两个检查能抓住这两种情况，所以无论你跑的是代码的哪个版本，都请保留它们。在确定一条路径之前，先拿你自己 PDF 的一批样本跑一遍，比较行数、耗时和 `usage.cost`。
+用 LLM 从 PDF 中提取表格只需要一次请求：把 PDF 作为文件部分发过去，再给一份描述单行的严格 schema。在我们的测试中，准确性来自模型直接读取 PDF，风险则来自 PDF 所走的路径。扫描件上的文本解析器和长表格上的 token 上限，返回的响应看起来都很正常。`extract_table` 里的两个检查能抓住这两种情况，所以无论你跑的是代码的哪个版本，都请保留它们。在确定提取方案之前，先拿你自己 PDF 的一批样本跑一遍，比较行数、耗时和 `usage.cost`。
 
 ## 常见问题
 
@@ -367,6 +363,6 @@ console.log(rows.length + " rows, finish_reason=" + choice.finish_reason + ", $"
 - [PDF inputs](https://openrouter.ai/docs/guides/overview/multimodal/pdfs) 介绍了用 URL 而不是 base64 发送 PDF、各解析器引擎及其价格，以及文件标注——标注可以让你把解析结果带回去，从而不必为同一份 PDF 付两次解析费用。
 - [Structured outputs](https://openrouter.ai/docs/guides/features/structured-outputs) 解释了严格 JSON schema，以及如何只路由到支持它们的 provider。
 - [Presets](https://openrouter.ai/docs/guides/features/presets) 把模型、system prompt 和 provider 设置存放在同一个名字下。把抽取指令放进 preset 的 system prompt，并让每个服务都调用 `@preset/your-name`，这样它们都用同一份配置。schema 仍然要每次请求都放在 `response_format` 里发送，因为 presets 文档并没有把它列进 preset 会保存的设置。我们的 [presets 指南](https://openrouter.ai/blog/tutorials/presets/) 里有完整的搭建步骤。
-- 如果手头积压了一批 PDF，[Batch API](https://openrouter.ai/docs/batch-quickstart) 会异步执行同样的请求，通常在 24 小时内完成。`anthropic/claude-haiku-5.5:batch` 和 `openai/gpt-6-luna:batch` 的标价是标准每 token 价格的一半。Batch 请求接受的是公开 URL 形式的 PDF，而不是 base64，所以得先把文件托管起来。文件 URL 只在列出了文件输入的模型上有效，因此第 3 步里那条 DeepSeek 配 mistral-ocr 的路径在 batch 中不可用；在 OpenAI 模型上，文件 URL 也只能通过 Responses API 使用。本指南没有测量 batch 运行的表现。
+- 如果手头积压了一批 PDF，[Batch API](https://openrouter.ai/docs/batch-quickstart) 会异步执行同样的请求，通常在 24 小时内完成。`anthropic/claude-haiku-5.5:batch` 和 `openai/gpt-6-luna:batch` 的标价是标准每 token 价格的一半。Batch 请求接受的是公开 URL 形式的 PDF，而不是 base64，所以需要提供 API 能访问的文件 URL；含敏感信息的 PDF 不应随意公开托管，先确认访问控制及数据处理政策。文件 URL 只在列出了文件输入的模型上有效，因此第 3 步里那条 DeepSeek 配 mistral-ocr 的路径在 batch 中不可用；在 OpenAI 模型上，文件 URL 也只能通过 Responses API 使用。本指南没有测量 batch 运行的表现。
 - 如果你在 LangChain 里做这个，[ChatOpenRouter](https://openrouter.ai/blog/tutorials/langchain-chatopenrouter-setup/) 能直接透传 PDF 输入，并支持用 `with_structured_output` 使用严格 JSON schema。
 - 如果你的源文档是图片而不是 PDF，[How to send an image to an LLM](https://openrouter.ai/blog/tutorials/send-image-to-llm/) 介绍了图片内容部分。

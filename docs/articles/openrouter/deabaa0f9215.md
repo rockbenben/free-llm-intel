@@ -5,16 +5,16 @@ original_title: Give any model a terminal and files
 url: https://openrouter.ai/blog/announcements/shell-tool
 date: 2026-09-08
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 3c6de8490cc4
+body_sha: 739b5991015c
 ---
 
-# 给任意模型配上终端和文件
-
 Brian Thomas · 2026-09-08
+
+![为模型提供终端与文件](https://openrouter.ai/blog/images/shell-tool.png)
 
 我们推出 `openrouter:shell` 服务端工具（server tool）和 Files API：OpenRouter 上的任意模型现在都可以在托管的 Linux 容器中运行命令。Files API 支持上传文件供模型处理，也支持下载产出文件。两者今天即以 beta 形式开放。
 
@@ -156,7 +156,7 @@ curl https://openrouter.ai/api/v1/responses \
 
 ## 定价
 
-Shell 和 Bash 的使用按沙箱时间计费。价格是**每活跃秒 $0.0001**，从请求首次运行沙箱命令的时刻起计量，直到最后一条沙箱命令为止。请求结束后容器空闲的时间不计费。
+Shell 和 Bash 的使用按沙箱时间计费。价格是**每活跃秒 $0.0001**，从请求首次运行沙箱命令的时刻起计量，直到该请求的响应完成为止。请求结束后容器空闲的时间不计费。
 
 当请求启动一个冷容器（新建的或已进入休眠的）时，我们按最低 30 秒计费。如果一个 agent 连续向同一容器发出多个请求，只有第一个需要付最低时长。
 
@@ -177,3 +177,33 @@ Shell、Bash、Files API 和容器均处于 beta 阶段，现已可用。API 在
 - [Files API](https://openrouter.ai/docs/guides/features/files-api)
 - [Containers](https://openrouter.ai/docs/guides/features/containers)
 - [All server tools](https://openrouter.ai/docs/guides/features/server-tools)
+
+## 常见问题
+
+### 如何通过 OpenRouter 给模型提供终端？
+
+在 Responses API 或 Messages API 请求中发送 openrouter:shell 工具。OpenRouter 在隔离的 Linux 容器里执行模型发出的命令，并返回每条命令的 stdout、stderr 和退出或超时结果。
+
+### 命令在哪里运行？
+
+在限定为你的账户和工作区的隔离 Linux 容器中，而不是你的电脑上。命令在 /workspace/home 家目录运行，每条命令执行后保存该目录下的文件，后续请求使用同一容器 ID 就可以复用。
+
+### 模型能使用我上传的文件吗？
+
+只能使用你明确附加的文件。先通过 Files API 上传，然后在容器环境的 file_ids 字段传入文件 ID。每个附加文件以可写副本出现，容器内修改不会影响工作区原文件。
+
+### 如何下载模型创建的文件？
+
+使用 /api/v1/containers/{container_id}/files 下的容器文件接口列出文件、读取元数据和流式下载内容。若要长期保留，可将文件提升为工作区文档，它会获得新的 or_file_ ID。
+
+### openrouter:shell 和 openrouter:bash 有什么区别？
+
+openrouter:shell 是兼容 OpenAI 的工具，默认在服务端运行命令。openrouter:bash 是 Messages API 中兼容 Anthropic 的工具，默认把命令返回给你的应用。将任一工具的 engine 设置为 openrouter 后，都可在 OpenRouter 沙箱中运行命令。
+
+### 能禁止团队使用某个服务端工具吗？
+
+可以。工作区管理员能通过 Server Tools 页面关闭任何服务端工具，包括 shell。请求被屏蔽的工具时，将返回指出该工具的 403 错误。
+
+### 兼容 OpenAI 原生 shell 工具的格式吗？
+
+是的，Responses API 支持。发送 OpenAI 的 { "type": "shell" } 格式，OpenRouter 会将其映射为使用默认引擎的 openrouter:shell，并发出原生 shell_call 输出项，可用于任意模型。

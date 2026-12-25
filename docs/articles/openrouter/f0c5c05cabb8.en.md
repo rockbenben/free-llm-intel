@@ -1,21 +1,17 @@
 ---
 vendor: openrouter
 title: How to Stop an AI Agent Stuck in an Infinite Loop
-original_title: 
+original_title:
 url: https://openrouter.ai/blog/tutorials/ai-agent-infinite-loop
 date: 2026-11-12
 lang: en
-captured: 2026-11-12
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 6212345b57f0
+body_sha: 788ab70dff4e
 ---
 
-# How to Stop an AI Agent Stuck in an Infinite Loop
-
-OpenRouter ·11/12/2026
-
-![How to Stop an AI Agent Stuck in an Infinite Loop](https://openrouter.ai/blog/images/ai-agent-infinite-loop.png)![How to Stop an AI Agent Stuck in an Infinite Loop](https://openrouter.ai/blog/images/ai-agent-infinite-loop-dark.png)
+![How to Stop an AI Agent Stuck in an Infinite Loop](https://openrouter.ai/blog/images/ai-agent-infinite-loop.png)
 
 An AI agent gets stuck in an infinite loop when a model keeps calling a tool that fails, usually with the same arguments, because nothing in the agent loop tells it to stop. Each retry resends the whole conversation, so every turn costs more than the last, and a loop left running overnight can cost thousands of dollars.
 
@@ -31,7 +27,7 @@ This guide stops the loop with four guards, which we tested on six current model
 
 ## Why do AI agents get stuck in infinite loops?
 
-An agent loop ends when the model answers without asking for a tool. A tool that keeps failing gives the model no reason to do that. The error goes back into the conversation, the instructions still say to finish the task, and another attempt looks like the right next step. Nothing in the loop counts attempts unless you add code that does.
+An [agent loop](https://openrouter.ai/blog/tutorials/build-tool-calling-agent-loop/) ends when the model answers without asking for a tool. A tool that keeps failing gives the model no reason to do that. The error goes back into the conversation, the instructions still say to finish the task, and another attempt looks like the right next step. Nothing in the loop counts attempts unless you add code that does.
 
 The loop also gets more expensive as it goes, because every turn resends the whole conversation, including every earlier failure. In one run we logged turn by turn, input grew from 131 tokens to 3,262, and the cost per turn nearly quadrupled. With a pricier model and many sessions running at once, that growth is how one night adds up to thousands of dollars.
 
@@ -136,7 +132,7 @@ change the result. Take a different approach, or explain why repetition is requi
 
 When a call is blocked, the SDK skips execute and returns a tool error telling the model it’s repeating itself. Unlike the timeout, this error says another try won’t help. In most runs, the model read it and wrote a final answer straight away, ending with SessionEnd: complete. In the run above it kept asking, so stop ended the run with reason: doom_loop. getDoomLoopVerdict() returns a message only when detection ended the run, which makes it the signal to alert on.
 
-To stop sooner, lower the thresholds. With doomLoop: { ladder: { observe: 2, block: 3, stop: 4 } }, a GPT-6 Luna run ended at streak 4 for $0.0002. The ladder also has two rungs that are off by default. steer sends the model a note that it’s repeating itself, and escalate runs the next turn on a stronger model you pick.
+To stop sooner, lower the thresholds. With doomLoop: { ladder: { observe: 2, block: 3, stop: 4 } }, a GPT-6 Luna run ended at streak 4 for $0.0002. The ladder also has two rungs that are off by default. steer sends the model a note that it’s repeating itself, and escalate [runs the next turn on a stronger model](https://openrouter.ai/blog/insights/confidence-thresholds-for-model-escalation-routing/) you pick.
 
 ## Step 2: Tell the detector what counts as the same call
 

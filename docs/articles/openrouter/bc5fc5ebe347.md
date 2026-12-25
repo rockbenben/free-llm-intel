@@ -5,24 +5,22 @@ original_title: Build a Reliable Tool-Calling Agent Loop on OpenRouter
 url: https://openrouter.ai/blog/tutorials/build-tool-calling-agent-loop
 date: 2026-09-17
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: a86bda86cb76
+body_sha: fc3441d1a777
 translator: agent
 ---
 
-# 在 OpenRouter 上构建可靠的工具调用智能体循环
+![可靠的工具调用 Agent 循环](https://openrouter.ai/blog/images/build-tool-calling-agent-loop.png)
 
-OpenRouter ·9/17/2026 · 更新于 9/24/2026
+工具调用 agent 循环做的事，是反复把对话和可用工具发给模型，执行经应用校验与允许的工具调用，把结果追加进去，再问模型下一步做什么。当模型不再返回工具调用、或应用自定义的停止条件被触发时，循环结束。
 
-工具调用 agent 循环做的事，是反复把对话和可用工具发给模型，执行模型请求的任何工具调用，把结果追加进去，再问模型下一步做什么。当模型不再返回工具调用、或应用自定义的停止条件被触发时，循环结束。
-
-模型决定请求哪个工具，但解析参数、运行函数、判断循环何时必须停止，都是你应用的事。
+模型决定请求哪个工具，但校验参数及权限、运行函数、判断循环何时必须停止，都是你应用的事。
 
 本指南演示如何用 OpenRouter TypeScript SDK 搭这个循环。示例用本地天气数据，不接任何其他服务也能直接跑。
 
-## 太长不看
+## 要点
 
 - 模型请求工具。你的应用执行它们，并按工具调用 ID 每个调用返回一个结果。
 - 每次请求都要带上工具定义，包括拿到工具结果后的后续请求。
@@ -33,13 +31,13 @@ OpenRouter ·9/17/2026 · 更新于 9/24/2026
 
 准备好任务、工具和消息历史，然后重复以下步骤：
 
-- 带上完整历史和工具定义调用模型。
-- 响应没有工具调用，就返回 assistant 文本并停止。
-- 如果这已是最后一个被允许的迭代，在执行工具之前停。它们的结果永远到不了模型那里。
-- 某个调用重复次数过多，就停止。
-- 否则，执行每个工具调用，追加 assistant 消息和每调用一条结果。
+1. 带上完整历史和工具定义调用模型。
+2. 响应没有工具调用，就返回 assistant 文本并停止。
+3. 如果这已是最后一个被允许的迭代，在执行工具之前停。它们的结果永远到不了模型那里。
+4. 某个调用重复次数过多，就停止。
+5. 否则，执行经校验和授权的工具调用，追加 assistant 消息和每调用一条结果。
 
-循环还需要一个硬上限。模型可能反复重试一个失败的调用，或不断寻找更好的答案。没有迭代封顶，这个行为会一直持续，直到系统的其他部分把它掐掉。
+循环还需要一个硬上限。模型可能[反复重试失败的调用](https://openrouter.ai/blog/tutorials/ai-agent-infinite-loop/)，或不断寻找更好的答案。没有迭代封顶，这个行为会一直持续，直到系统的其他部分把它掐掉。
 
 搭建和理解这条控制流不需要 AI agent 框架。就算你日后把循环迁进某个库，一份小实现依然有用。
 
@@ -112,7 +110,7 @@ const weatherByCity: Record<
 
 描述要具体，把模型正确使用该工具所需的信息写进去。这里的做法是点名两个支持的城市，帮模型生成合法参数。
 
-列表里的两个模型都支持工具调用。模型的可用性会随时间变化，选定自己的列表之前，先到[模型目录](https://openrouter.ai/models?supported_parameters=tools)查当前支持 `tools` 参数的模型。
+列表里的两个模型都[支持工具调用](https://openrouter.ai/blog/tutorials/tool-calling/)。模型的可用性会随时间变化，选定自己的列表之前，先到[模型目录](https://openrouter.ai/models?supported_parameters=tools)查当前支持 `tools` 参数的模型。
 
 ## 第 2 步：调用模型并读取响应
 
@@ -260,9 +258,9 @@ async function runAgent(task: string, maxIterations = 10) {
 
 迭代上限的检查发生在模型响应之后、任何工具执行之前。工具结果只有在下一次模型请求时才有用，所以当模型在最后一个被允许的迭代上仍然请求工具时，循环直接停止、不执行它们——那种执行只会留下模型永远看不到也报不出的副作用。
 
-这个上限是循环里唯一的硬限制，检查用的是 `iteration` 与 `maxIterations` 相等。`runAgent()` 在首个请求之前就拒绝任何不是正安全整数的上限，因为 `0`、`1.5`、`NaN` 之类的值永远无法命中，循环会跑到模型自己停止请求工具为止。`Number.isSafeInteger()` 还会拒绝大于 `Number.MAX_SAFE_INTEGER` 的值——在那里 `iteration++` 不再产生不同的值，上限永远达不到。
+在这个示例中，迭代上限负责限制循环次数，检查用的是 `iteration` 与 `maxIterations` 相等。`runAgent()` 在首个请求之前就拒绝任何不是正安全整数的上限，因为 `0`、`1.5`、`NaN` 之类的值永远无法命中，循环会跑到模型自己停止请求工具为止。`Number.isSafeInteger()` 还会拒绝大于 `Number.MAX_SAFE_INTEGER` 的值——在那里 `iteration++` 不再产生不同的值，上限永远达不到。
 
-指纹计数器在同一个工具名加参数串出现三次后终止运行。设成二会拦掉"空结果或瞬时失败后重试一次"的模型；设成三放行那次重试，同时仍能很快拦卡死的模型。这个阈值和 `maxIterations` 默认值都是应用的选择，不是 OpenRouter 的默认。
+指纹计数器在同一个工具名加参数串出现三次后终止运行。对可能产生外部副作用的工具，应另外检查授权并确保重试不会重复提交。设成二会拦掉"空结果或瞬时失败后重试一次"的模型；设成三放行那次重试，同时仍能很快拦卡死的模型。这个阈值和 `maxIterations` 默认值都是应用的选择，不是 OpenRouter 的默认。
 
 生产应用里，比较之前先规范化解析后的参数，让换了格式但内容相同的调用仍被算作重复。你也可以给每个工具设不同的限制。
 
@@ -315,11 +313,11 @@ Lagos is currently warmer than London.
 
 这里的每个控制各管一种失败模式。迭代上限和重复计数管你应用内的无效行为；并发的选择管并行工具互相写坏；模型回退管所选模型的报错；Auto Exacto 管工具调用请求上的提供商排序。
 
-从循环里已有的停止条件开始：模型不发工具调用就返回，同一调用出现三次就失败，在迭代 `maxIterations` 上模型还在请求工具就失败。即使日后加时间、token 或按工具的限制，也要保留这个硬上限。
+从循环里已有的停止条件开始：模型不发工具调用就返回，同一调用出现三次就失败，在迭代 `maxIterations` 上模型还在请求工具就失败。即使日后加时间、token 或按工具的限制，也要保留这个硬上限。[Agent 治理指南](https://openrouter.ai/blog/insights/agentic-ai-governance/)还介绍了在 API 密钥层限制支出，以控制循环之外的异常消耗。
 
 下一个选择是并发。示例用 `Promise.all()` 跑工具调用，因为两个查询互相独立。除非确认工具之间不共享状态，否则请按顺序跑：对同一条记录"先写后读"绝不能并行。
 
-再下一层是模型回退。[`models` 参数](https://openrouter.ai/docs/guides/routing/model-fallbacks)接收有序列表。第一个模型是首选；第一个返回错误——包括限流、提供商宕机和内容审核拒绝——就依次试列表里的下一个。你的循环读 `result.model` 看是哪个模型答的。
+再下一层是[模型回退](https://openrouter.ai/blog/insights/reliability-failover/)。[`models` 参数](https://openrouter.ai/docs/guides/routing/model-fallbacks)接收有序列表。第一个模型是首选；第一个返回错误——包括限流、提供商宕机和内容审核拒绝——可以依次尝试列表中的下一个模型，具体取决于可回退错误及配置；不得通过回退规避内容安全要求。你的循环读 `result.model` 看是哪个模型答的。
 
 [Auto Exacto](https://openrouter.ai/docs/guides/routing/auto-exacto) 默认在每个包含 `tools` 的请求上运行。对有多家提供商的模型，我们按吞吐、工具调用成功率和基准测试成绩来重排提供商，而不是按价格。你的循环不用为此改任何代码。只有一家提供商的模型没有可重排的东西——请查看模型页面的提供商列表，确认重排是否适用于你选的模型。如果你的循环每轮都发送大体量工具定义、且提示词缓存命中率比提供商质量更要紧，可以通过设 `provider.sort` 为 `"price"` 或使用 `:floor` 模型变体来退出。
 
@@ -347,13 +345,13 @@ MCP server（Model Context Protocol，模型上下文协议服务器）把另一
 
 想直接掌控消息、工具分发和停止条件时，自己搭循环依然有价值。它也给你一个具体的途径，理解 agent 框架替你管理了什么。
 
-当你的应用需要持久工作流或对话之外的持久状态时，更大的编排系统才说得通。
+当你的应用需要持久工作流或[对话之外的持久状态](https://openrouter.ai/blog/tutorials/build-always-on-ai-agent/)时，更大的编排系统才说得通。
 
 ## 下一步
 
-模型请求、有序模型回退和提供商路由归我们。工具执行和围着它的限制归你的应用。
+模型请求、有序模型回退和[提供商路由](https://openrouter.ai/blog/insights/model-routing/)由 OpenRouter 处理。工具执行和围着它的限制归你的应用。
 
-完整的请求与响应形态见[工具调用指南](https://openrouter.ai/docs/guides/features/tool-calling)。本指南用到的 SDK 请求字段见 [TypeScript SDK 概览](https://openrouter.ai/docs/client-sdks/typescript/overview)。想用第二个模型给循环的产出打分，读 [LLM 裁判：自动为 AI 智能体的输出打分](https://openrouter.ai/blog/tutorials/llm-as-a-judge-evaluate-ai-agents/)。想在分发器执行前逐条对照用户请求检查工具调用，看 [Gate Agent Tool Calls with Jev](https://openrouter.ai/docs/cookbook/building-agents/gate-tool-calls-with-jev)。
+完整的请求与响应形态见[工具调用指南](https://openrouter.ai/docs/guides/features/tool-calling)。本指南用到的 SDK 请求字段见 [TypeScript SDK 概览](https://openrouter.ai/docs/client-sdks/typescript/overview)。如果需要提供商在自己的沙箱中运行模型请求的命令，而不是使用应用中的处理函数，可参阅[Agent 的服务器端代码执行工具](https://openrouter.ai/blog/insights/server-side-code-execution-tools-for-ai-agents-compared/)。想用第二个模型给循环的产出打分，读 [LLM 裁判：自动为 AI 智能体的输出打分](https://openrouter.ai/blog/tutorials/llm-as-a-judge-evaluate-ai-agents/)。想在分发器执行前逐条对照用户请求检查工具调用，看 [Gate Agent Tool Calls with Jev](https://openrouter.ai/docs/cookbook/building-agents/gate-tool-calls-with-jev)。如果需要现成 Agent，可参阅 [Hermes Agent 接入 OpenRouter 指南](https://openrouter.ai/blog/tutorials/hermes-agent/)。
 
 ## 常见问题
 

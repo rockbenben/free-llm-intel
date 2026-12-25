@@ -5,16 +5,16 @@ original_title: Provider Variance: Introducing Exacto
 url: https://openrouter.ai/blog/announcements/provider-variance-introducing-exacto
 date: 2025-10-21
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 9421b92661ae
+body_sha: b50e5d74adf8
 ---
 
-# Provider 差异：推出 Exacto
-
 Chris Clark · 2025-10-21 · 更新于 2026-06-24
+
+![服务商差异与 Exacto](https://openrouter.ai/blog/images/provider-variance-introducing-exacto.png)
 
 今天，我们推出一组新的 endpoint——`exacto`，它专注于提供更高的工具调用（tool-calling）准确率：通过把请求路由到一组在工具使用成功率上可测量地更高的 provider 子集来实现（[文档](https://openrouter.ai/docs/features/exacto-variant)）。
 
@@ -33,7 +33,10 @@ OpenRouter 每月处理来自全球的数十亿请求，因此我们拥有独特
 ## 基准测试
 
 Artificial Analysis 在 gpt-oss-120b 发布后不久[公布](https://x.com/ArtificialAnlys/status/1955102409044398415)了一组针对它的出色基准测试，显示各家 provider 在某一特定基准上存在显著差异：
- ![](https://imagedelivery.net/Xq3eUzdKO2-MoBklzEEuMQ/1552a4f1-5d60-4bfb-d2ce-1a8974a0d000/public) 性能差异确实显著。但重要的是，这款模型于 2025 年 8 月 5 日发布，而 Artificial Analysis 的这份数据来自 8 月 11 日。我们亲身体会到，provider 需要一些时间来"烧机"（burn in）一个新模型，让它在自己的硬件和推理引擎栈上真正运转起来。我们见过太多次了——从 R1 到 Kimi K2，随着 provider 打磨推理引擎，性能会不断提升。我们的直觉是这种差距会收窄，而事实上，截至 2025 年 9 月，数据变成了[这样](https://artificialanalysis.ai/models/gpt-oss-120b/providers#evaluations)：
+
+![gpt-oss-120b 发布初期的服务商基准](https://imagedelivery.net/Xq3eUzdKO2-MoBklzEEuMQ/1552a4f1-5d60-4bfb-d2ce-1a8974a0d000/public)
+
+性能差异确实显著。但重要的是，这款模型于 2025 年 8 月 5 日发布，而 Artificial Analysis 的这份数据来自 8 月 11 日。我们亲身体会到，provider 需要一些时间来"烧机"（burn in）一个新模型，让它在自己的硬件和推理引擎栈上真正运转起来。我们见过太多次了——从 R1 到 Kimi K2，随着 provider 打磨推理引擎，性能会不断提升。我们的直觉是这种差距会收窄，而事实上，截至 2025 年 9 月，数据变成了[这样](https://artificialanalysis.ai/models/gpt-oss-120b/providers#evaluations)：
 
 ![](https://imagedelivery.net/Xq3eUzdKO2-MoBklzEEuMQ/18a26677-6ede-49b0-ab3a-b57ad5433b00/public)
 
@@ -47,18 +50,18 @@ Artificial Analysis 在 gpt-oss-120b 发布后不久[公布](https://x.com/Artif
 
 接下来，我们将：
 
-- 在新开放权重模型可用后不久对各 provider 进行基准测试
-- （私下）与 provider 分享结果
-- 把任何落在可接受范围之外的 provider 从路由轮换中移除
-- 待性能问题解决后再将其加回
+1. 在新开放权重模型可用后不久对各 provider 进行基准测试
+2. （私下）与 provider 分享结果
+3. 把任何落在可接受范围之外的 provider 从路由轮换中移除
+4. 待性能问题解决后再将其加回
 
 ## 工具调用数据
 
 2025 年 8 月，我们开始推出额外的质量遥测数据，聚焦于工具调用和结构化输出。具体来说，对 OpenRouter 上*每一次* `tool_call` 响应，我们检查三种可能的失败模式：
 
-- LLM 返回的 `tool_call` 是合法的 json 吗？
-- `tool_call` 中的工具名是否存在于原始的 tools 输入中？
-- `tool_call` 的 schema 是否与所提供工具的 schema 匹配？
+1. LLM 返回的 `tool_call` 是合法的 json 吗？
+2. `tool_call` 中的工具名是否存在于原始的 tools 输入中？
+3. `tool_call` 的 schema 是否与所提供工具的 schema 匹配？
 
 这让我们能够针对同一模型，在不同 provider 之间比较工具调用的准确率和调用倾向。由于某些 provider 的使用方式可能存在偏差，我们对大客户做了降采样、跨 provider 比较单一应用各自的准确率，并核查 schema 复杂度是否可比。总体上，我们已测量了数十亿次 LLM 工具调用的准确率。
 
@@ -123,9 +126,9 @@ curl https://openrouter.ai/api/v1/chat/completions \
 
 你会被路由到满足以下全部条件的 provider 之一：
 
-- 在工具调用准确率方面属于头部 provider
-- 工具调用倾向处于正常范围内
-- 在工具调用场景下*没有*被 OpenRouter 用户频繁忽略或拉黑
+1. 在工具调用准确率方面属于头部 provider
+2. 工具调用倾向处于正常范围内
+3. 在工具调用场景下*没有*被 OpenRouter 用户频繁忽略或拉黑
 
 在运行我们的内部工具调用评测套件，以及 [tau2-Bench](https://github.com/sierra-research/tau2-bench) 和 [LiveMCPBench](https://arxiv.org/html/2508.01780v1) 等开源基准时，我们观察到工具调用失败的发生率可测量地更低，模型也更能可靠地利用分派给它的工具。基准测试（本例中是 Kimi K2 0905）显示，通过 `exacto` 工具调用成功率有实质性提升：
 
@@ -137,6 +140,6 @@ curl https://openrouter.ai/api/v1/chat/completions \
 
 ## 结语
 
-虽然我们回答了一些问题，但也怀疑这份分析会引出更多问题。我们期待听取反馈，并预计会有大量后续讨论。请到 [X](https://x.com/openrouterai) 或 [Discord](https://discord.gg/openrouter) 上联系我们参与讨论。如果你对某家 provider 在 exacto 下有具体反馈，请填写[这个表单](https://openrouter.notion.site/2932fd57c4dc8097ba74ffb6d27f39d1?pvs=105)。
+虽然我们回答了一些问题，但也怀疑这份分析会引出更多问题。我们期待听取反馈，并预计会有大量后续讨论。请到 [X](https://x.com/openrouterai) 或 [Discord](https://discord.gg/openrouter) 上联系我们参与讨论。
 
 希望用户觉得 Exacto endpoint 有用。在今年余下的时间里，我们也很期待分享更多数据（无论是基准测试还是实证数据），并将其融入我们的产品。

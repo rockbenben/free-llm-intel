@@ -295,10 +295,9 @@ $$</span>
       <description>原文标题：Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/bfb1dfb3f52a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/bfb1dfb3f52a&amp;lang=en">English</a></p>
 <h1>使用 NVIDIA Nemotron 3.5 Transcribe 进行阿拉伯语 ASR：提示词语言为何重要</h1>
-<p>企业 + 文章</p>
-<p>发布于 2026 年 12 月 18 日</p>
 <p>如果提示已经写明“仅使用阿拉伯文字”，那么这条指令用英语写还是用阿拉伯语写，结果会有差别吗？</p>
 <p>做阿拉伯语转写时，两种写法都值得试一试。在包含 6,189 个片段的 SADA 测试集上，使用阿拉伯语指令时，NVIDIA Nemotron 3.5 Transcribe 的词错误率（WER）<strong>降低了 19.9%</strong>。后续实验表明，准确率的改善既与指令所用语言有关，也与具体措辞有关。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/69d3b8f1ff3dcb003329920a/x9qvJGM0IgYF76w4iGqBV.mp4">观看原始视频</a></p>
 <p>对同一段阿拉伯语录音，英文提示生成了泰米尔文字。阿拉伯语提示生成的转写文本经过归一化后与参考文本一致。</p>
 <p>另一项针对 Open Universal Arabic ASR Leaderboard 全部六个测试集的比较也显示，使用阿拉伯语指令时错误率较低，不过英文和阿拉伯语两次运行使用了不同的硬件。</p>
 <h2>为什么指令语言会影响阿拉伯语 ASR？</h2>
@@ -374,8 +373,7 @@ $$</span>
 <p>在实际使用中，如果要用 Nemotron 3.5 Transcribe 处理阿拉伯语音频，可以从上面的阿拉伯语指令开始，并将其放在音频之前的用户消息中。不要依赖在英文指令中提及阿拉伯语，也不要在解码时屏蔽非阿拉伯文字 token；这两种方法在这些测试中都没有带来相同的提升。之后，应使用统一的评分器（例如排行榜的 <code>eval.py</code>），在具有代表性的自有音频样本上评估英文和阿拉伯语指令，再做选择。</p>
 <h2>开始使用</h2>
 <p>Nemotron 3.5 Transcribe 是一款可在 Hugging Face 上获取的开放权重模型。要在自有音频上测试阿拉伯语指令，或进一步适配特定方言，可以从以下资源入手：</p>
-<ul><li>从 <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B">NVIDIA Nemotron 3.5 Transcribe 模型卡</a>下载权重。模型卡也介绍了本实验使用的生成循环护栏。</li><li>阅读 <a href="https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Transcribe-Technical-Report.pdf">Nemotron 3.5 Transcribe 技术报告</a>，了解架构和评估细节。</li><li>在 <a href="https://huggingface.co/blog/nvidia/nemotron-transcribe-granary">NVIDIA Nemotron 3.5 Transcribe 与 Granary v2 发布文章</a>中查看模型的其他指令模式，包括翻译和带说话人归属信息的转录。</li><li>使用排行榜的 <a href="https://github.com/Natural-Language-Processing-Elm/open_universal_arabic_asr_leaderboard/blob/main/eval.py"><code>eval.py</code></a>评估自有运行结果，并在 <a href="https://huggingface.co/spaces/elmresearchcenter/open_universal_arabic_asr_leaderboard">Open Universal Arabic ASR Leaderboard</a>上比较模型。</li><li>通过 <a href="https://developer.nvidia.com/blog/fine-tuning-nvidia-nemotron-for-saudi-arabic-dialects-with-a-path-to-other-languages/">Fine-Tuning NVIDIA Nemotron for Saudi Arabic Dialects</a>将模型适配沙特方言。这是一套面向 Nemotron 3.5 ASR、使用 SADA 的 NeMo 工作流。</li><li>通过 <a href="https://huggingface.co/blog/nvidia/fine-tuning-nemotron-35-asr">How to Fine-Tune Nemotron 3.5 ASR for Your Language, Domain, or Accent</a>，将同样的方法用于其他方言和领域。</li></ul>
-<h3>社区</h3>]]></content:encoded>
+<ul><li>从 <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B">NVIDIA Nemotron 3.5 Transcribe 模型卡</a>下载权重。模型卡也介绍了本实验使用的生成循环护栏。</li><li>阅读 <a href="https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Transcribe-Technical-Report.pdf">Nemotron 3.5 Transcribe 技术报告</a>，了解架构和评估细节。</li><li>在 <a href="https://huggingface.co/blog/nvidia/nemotron-transcribe-granary">NVIDIA Nemotron 3.5 Transcribe 与 Granary v2 发布文章</a>中查看模型的其他指令模式，包括翻译和带说话人归属信息的转录。</li><li>使用排行榜的 <a href="https://github.com/Natural-Language-Processing-Elm/open_universal_arabic_asr_leaderboard/blob/main/eval.py"><code>eval.py</code></a>评估自有运行结果，并在 <a href="https://huggingface.co/spaces/elmresearchcenter/open_universal_arabic_asr_leaderboard">Open Universal Arabic ASR Leaderboard</a>上比较模型。</li><li>通过 <a href="https://developer.nvidia.com/blog/fine-tuning-nvidia-nemotron-for-saudi-arabic-dialects-with-a-path-to-other-languages/">Fine-Tuning NVIDIA Nemotron for Saudi Arabic Dialects</a>将模型适配沙特方言。这是一套面向 Nemotron 3.5 ASR、使用 SADA 的 NeMo 工作流。</li><li>通过 <a href="https://huggingface.co/blog/nvidia/fine-tuning-nemotron-35-asr">How to Fine-Tune Nemotron 3.5 ASR for Your Language, Domain, or Accent</a>，将同样的方法用于其他方言和领域。</li></ul>]]></content:encoded>
     </item>
     <item>
       <title>为 Molmo 3 的 vLLM 添加分割和无文本指向功能</title>
@@ -673,10 +671,6 @@ $$</span>
 <p>在前 20 步中平均奖励初步上升之后，训练曲线相当平缓，进展陷入停滞。然而，当我们在下游基准上评估一个早期检查点时，出现了更有趣的情况。</p>
 <p>我们看到两个基准上的团队准确率都有提升，同时沉默 agent 减少，消息板上的参与度提高。</p>
 <p>这些只是初步结果，我们仍在探索如何有效地扩展多 agent RL。敬请期待！</p>
-<h2>本文提及的模型 1</h2>
-<h2>本文提及的 Spaces 1</h2>
-<h2>本文提及的 Collections 1</h2>
-<h3>社区</h3>
 <h2>本文提及的模型 1</h2>
 <h2>本文提及的 Spaces 1</h2>
 <h2>本文提及的 Collections 1</h2>]]></content:encoded>
@@ -998,8 +992,6 @@ $$</span>
       <description>原文标题：Building Robust and Domain-Adapted Tabular Foundation Models</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/a83e276b86e0&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/a83e276b86e0&amp;lang=en">English</a></p>
 <h1>构建稳健且适应领域的表格基础模型</h1>
-<p>企业  文章</p>
-<p>发布于 2026 年 12 月 15 日</p>
 <p><em>通过自适应合成数据生成来识别并解决模型的系统性弱点</em></p>
 <p><a href="https://cdn-uploads.huggingface.co/production/uploads/6b19bd9b9cdf7926bd6b22ab/1-G6_rHnh5z5F8xG6La_3.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6b19bd9b9cdf7926bd6b22ab/1-G6_rHnh5z5F8xG6La_3.png" alt=""></a></p>
 <h2>概览</h2>
@@ -1068,8 +1060,7 @@ $$</span>
 <p>随着 TFM 得到更广泛的应用，我们看到一个机会：让通用基础模型适应特定领域和应用的特征，同时保持其在新的任务上进行预测的能力。与其构建更多单独的预测器，我们可以通过重新思考模型学习所依据的数据，来开发能力更强、更可靠的基础模型。</p>
 <h3>从研究到真实世界应用</h3>
 <p>在让基础模型适应特定领域特征的同时，识别并解决模型弱点的能力，对产业界具有重大意义。在医疗领域，我们展示了有针对性的合成训练如何改善在具有挑战性的临床数据集上的预测，这些数据集中不完整的观测和变量之间的复杂关系司空见惯。在医疗之外，我们还在金融服务行业的真实客户用例中验证了我们的方法，展示了其在提升企业数据预测性能方面的潜力。</p>
-<p>对于在众多业务应用中依赖预测式机器学习的组织，RAD-TFM 为针对每个任务开发、调优和维护单独模型这一昂贵流程提供了替代方案。通过让通用基础模型适应组织数据和预测问题的特征，我们可以迈向统一的预测式 AI 解决方案，它兼具基础模型的灵活性与专业应用所需的性能和可靠性。我们期待在未来的出版物中分享更多关于 RAD-TFM 如何为我们的合作伙伴带来影响的内容。</p>
-<h3>社区</h3>]]></content:encoded>
+<p>对于在众多业务应用中依赖预测式机器学习的组织，RAD-TFM 为针对每个任务开发、调优和维护单独模型这一昂贵流程提供了替代方案。通过让通用基础模型适应组织数据和预测问题的特征，我们可以迈向统一的预测式 AI 解决方案，它兼具基础模型的灵活性与专业应用所需的性能和可靠性。我们期待在未来的出版物中分享更多关于 RAD-TFM 如何为我们的合作伙伴带来影响的内容。</p>]]></content:encoded>
     </item>
     <item>
       <title>介绍 Diffusers.js：在浏览器中生成本地图像、视频和音乐</title>
@@ -1423,13 +1414,13 @@ pipe._exclude_from_cpu_offload = [&quot;text_encoder&quot;]; // keep the text en
       <description>原文标题：Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/b8d15c129b89&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/b8d15c129b89&amp;lang=en">English</a></p>
 <h1>Phonon 变得更小：开源三个文本转语音模型，从 12 MB 到 22 MB</h1>
-<p>发布于 2026 年 12 月 15 日</p>
 <p>10 月 20 日，我们发布了 Gradium Phonon，这是一款无需服务器、无需网络即可运行的开源文本转语音模型。你们中的许多人告诉我们，<a href="https://huggingface.co/gradium/phonon-31m-en">31M 参数</a>对于微控制器、可穿戴设备、玩具、汽车、浏览器和较旧的手机来说仍然太大了。今天，我们开源了三个小得多的英语模型，最小下载体积仅 11.5 MB，小了 5 倍以上。</p>
 <ul><li><a href="https://huggingface.co/gradium/phonon-4.5m-en-9voices"><strong>Phonon 4.5M</strong></a>，内置 9 个声音，嵌入在权重中。</li><li><a href="https://huggingface.co/gradium/phonon-6.8m-en"><strong>Phonon 6.8M</strong></a>，支持任意自定义克隆和生成的声音。</li><li><a href="https://huggingface.co/gradium/phonon-13m-en"><strong>Phonon 13M</strong></a>，支持任意自定义克隆和生成的声音。</li></ul>
 <p>你可以在 <a href="https://studio.gradium.ai/">Gradium Studio</a> 中根据文字描述设计自定义声音，或从一段简短录音中克隆声音，然后为 Phonon 下载使用。<strong>没有其他这么小的模型能让你如此灵活地选择自己的声音</strong>（据我们所知）。</p>
 <p>更小，也更好：在我们的<a href="https://huggingface.co/datasets/gradium/tts-hard-sentences-202610">难句测试集</a>（数字、日期、货币、人名）上，Phonon 13M 的错误少于 10 月的 Phonon 31M（词错误率 1.83% 对 2.08%），听起来也更自然：在我们的盲听测试中，152 次两两对比里有 89 次听众更偏爱它而不是 31M 模型（Elo 1563 对 1512）。</p>
 <p><strong>小得多的编解码器。</strong> 每个模型先用其主网络生成语音，再由编解码器解码器把输出转换为你能听到的音频。模型名称只统计主网络。编解码器也缩小了：从 10 月版本中的 10.3M 参数降到今天的 2.7M，几乎小了 4 倍，而且三个模型都使用这种大小的解码器（Phonon 6.8M 和 13M 共用<a href="https://huggingface.co/gradium/phonon-mimi-77f27d6a">这个</a>）。这是下载体积如此之小的一个重要原因：完整的 Phonon 4.5M 包含编解码器在内共 7.2M 参数。</p>
 <p>所有模型均为开放权重，可在 <a href="https://huggingface.co/collections/gradium/phonon">Hugging Face Hub</a> 上获取。</p>
+<p><a href="https://huggingface.co/datasets/gradium/phonon-blog-assets/resolve/main/phonon-small/phonon-small-hero.mp4">观看原始视频</a></p>
 <table><thead><tr><th>模型</th><th>语言</th><th>声音</th><th>包含编解码器的模型大小（MB）</th></tr></thead><tbody><tr><td><a href="https://huggingface.co/gradium/phonon-4.5m-en-9voices">Phonon 4.5M 9 voices</a></td><td>英语</td><td>9 个内置声音</td><td>11.5（q8）、21.9（全精度）</td></tr><tr><td><a href="https://huggingface.co/gradium/phonon-6.8m-en">Phonon 6.8M</a></td><td>英语</td><td>内置声音，或在 Gradium Studio 中设计或克隆的任意声音（针对 Phonon 下载）</td><td>14.6（q8）、26.2（全精度）</td></tr><tr><td><a href="https://huggingface.co/gradium/phonon-13m-en">Phonon 13M</a></td><td>英语</td><td>与 Phonon 6.8M 相同</td><td>22.1（q8）、39.3（全精度）</td></tr></tbody></table>
 <h2>小型模型对比</h2>
 <p><strong>自然度</strong></p>
@@ -1437,9 +1428,9 @@ pipe._exclude_from_cpu_offload = [&quot;text_encoder&quot;]; // keep the text en
 <p><strong>准确度</strong></p>
 <p><em>由 LLM 评判的词错误率，越低越好。难句：数字、日期、货币、缩写和人名，已作为 <a href="https://huggingface.co/datasets/gradium/tts-hard-sentences-202610">gradium/tts-hard-sentences-202610</a> 发布在 Hugging Face 上。<a href="https://github.com/BytedanceSpeech/seed-tts-eval">Seed-TTS</a>：英语测试集。每个模型以其默认声音朗读。测量时间为 2026 年 12 月。</em></p>
 <h2>音频样本</h2>
-<table><thead><tr><th>Phonon</th><th>Kokoro</th></tr></thead><tbody><tr><td><strong>Phonon 4.5M 9 voices 对比 Kokoro</strong>：“Could you tell me where the nearest pharmacy is, please?”（声音：Russell）</td><td></td></tr><tr><td></td><td></td></tr><tr><td><strong>Phonon 6.8M 对比 Kokoro</strong>：“You're right to be annoyed, that's the third window we've missed. No vague estimate this time.”（声音：Toby）</td><td></td></tr><tr><td></td><td></td></tr><tr><td><strong>Phonon 13M 对比 Kokoro</strong>：“I'm sorry, the claim was denied. Let me take a look at it myself before you do anything.”（声音：Reuben）</td><td></td></tr><tr><td></td><td></td></tr></tbody></table>
+<table><thead><tr><th>Phonon</th><th>Kokoro</th></tr></thead><tbody><tr><td><strong>Phonon 4.5M 9 voices 对比 Kokoro</strong>：“Could you tell me where the nearest pharmacy is, please?”（声音：Russell）</td><td></td></tr><tr><td><a href="https://huggingface.co/datasets/gradium/phonon-blog-assets/resolve/main/phonon-small/phonon-4.5m-vs-kokoro-final_phonon.mp3">试听原始音频</a></td><td><a href="https://huggingface.co/datasets/gradium/phonon-blog-assets/resolve/main/phonon-small/phonon-4.5m-vs-kokoro-final_kokoro.mp3">试听原始音频</a></td></tr><tr><td><strong>Phonon 6.8M 对比 Kokoro</strong>：“You're right to be annoyed, that's the third window we've missed. No vague estimate this time.”（声音：Toby）</td><td></td></tr><tr><td><a href="https://huggingface.co/datasets/gradium/phonon-blog-assets/resolve/main/phonon-small/phonon-6.8m-vs-kokoro-final_phonon.mp3">试听原始音频</a></td><td><a href="https://huggingface.co/datasets/gradium/phonon-blog-assets/resolve/main/phonon-small/phonon-6.8m-vs-kokoro-final_kokoro.mp3">试听原始音频</a></td></tr><tr><td><strong>Phonon 13M 对比 Kokoro</strong>：“I'm sorry, the claim was denied. Let me take a look at it myself before you do anything.”（声音：Reuben）</td><td></td></tr><tr><td><a href="https://huggingface.co/datasets/gradium/phonon-blog-assets/resolve/main/phonon-small/phonon-13m-vs-kokoro-final_phonon.mp3">试听原始音频</a></td><td><a href="https://huggingface.co/datasets/gradium/phonon-blog-assets/resolve/main/phonon-small/phonon-13m-vs-kokoro-final_kokoro.mp3">试听原始音频</a></td></tr></tbody></table>
 <p><strong>Phonon 4.5M 9 voices 的 9 个内置声音</strong>：每个声音一个样本，各自都是其在盲听测试中最明确的胜出案例。</p>
-<table><thead><tr><th>声音</th><th>文本</th><th>试听</th></tr></thead><tbody><tr><td>Harper</td><td>“Watch out, the floor is still wet!”</td><td></td></tr><tr><td>Brooklyn</td><td>“I got the job! I start on Monday, and I can't stop smiling.”</td><td></td></tr><tr><td>Tilly</td><td>“Are you sure you want to cancel your subscription before the end of the month?”</td><td></td></tr><tr><td>Marlowe</td><td>“Take a breath, I'm right here. I'll approve it myself so you can pick it up today.”</td><td></td></tr><tr><td>Freya</td><td>“She waited by the window all evening, but he never came home.”</td><td></td></tr><tr><td>Sterling</td><td>“I kept his letters for years, but I never found the courage to read them again.”</td><td></td></tr><tr><td>Reuben</td><td>“Hello, I'm your virtual agent. How can I help you today?”</td><td></td></tr><tr><td>Russell</td><td>“You're right to be annoyed, that's the third window we've missed. No vague estimate this time.”</td><td></td></tr><tr><td>Toby</td><td>“Yes, the refund went out this morning. It should show up in about three days.”</td><td></td></tr></tbody></table>
+<table><thead><tr><th>声音</th><th>文本</th><th>试听</th></tr></thead><tbody><tr><td>Harper</td><td>“Watch out, the floor is still wet!”</td><td><a href="https://huggingface.co/datasets/gradium/phonon-blog-assets/resolve/main/phonon-small/phonon-4.5m-voice-harper.mp3">试听原始音频</a></td></tr><tr><td>Brooklyn</td><td>“I got the job! I start on Monday, and I can't stop smiling.”</td><td><a href="https://huggingface.co/datasets/gradium/phonon-blog-assets/resolve/main/phonon-small/phonon-4.5m-voice-brooklyn.mp3">试听原始音频</a></td></tr><tr><td>Tilly</td><td>“Are you sure you want to cancel your subscription before the end of the month?”</td><td><a href="https://huggingface.co/datasets/gradium/phonon-blog-assets/resolve/main/phonon-small/phonon-4.5m-voice-tilly.mp3">试听原始音频</a></td></tr><tr><td>Marlowe</td><td>“Take a breath, I'm right here. I'll approve it myself so you can pick it up today.”</td><td><a href="https://huggingface.co/datasets/gradium/phonon-blog-assets/resolve/main/phonon-small/phonon-4.5m-voice-marlowe.mp3">试听原始音频</a></td></tr><tr><td>Freya</td><td>“She waited by the window all evening, but he never came home.”</td><td><a href="https://huggingface.co/datasets/gradium/phonon-blog-assets/resolve/main/phonon-small/phonon-4.5m-voice-freya.mp3">试听原始音频</a></td></tr><tr><td>Sterling</td><td>“I kept his letters for years, but I never found the courage to read them again.”</td><td><a href="https://huggingface.co/datasets/gradium/phonon-blog-assets/resolve/main/phonon-small/phonon-4.5m-voice-sterling.mp3">试听原始音频</a></td></tr><tr><td>Reuben</td><td>“Hello, I'm your virtual agent. How can I help you today?”</td><td><a href="https://huggingface.co/datasets/gradium/phonon-blog-assets/resolve/main/phonon-small/phonon-4.5m-voice-reuben.mp3">试听原始音频</a></td></tr><tr><td>Russell</td><td>“You're right to be annoyed, that's the third window we've missed. No vague estimate this time.”</td><td><a href="https://huggingface.co/datasets/gradium/phonon-blog-assets/resolve/main/phonon-small/phonon-4.5m-voice-russell.mp3">试听原始音频</a></td></tr><tr><td>Toby</td><td>“Yes, the refund went out this morning. It should show up in about three days.”</td><td><a href="https://huggingface.co/datasets/gradium/phonon-blog-assets/resolve/main/phonon-small/phonon-4.5m-voice-toby.mp3">试听原始音频</a></td></tr></tbody></table>
 <h2>部分设备上的性能</h2>
 <p>这里的 RTF 是模型生成音频相对于实时的速度倍数：越高越好，175x 表示 1 秒计算可生成 175 秒语音。TTFA（time to first audio，首音频时间）指直到第一段声音可以播放所需的时间。</p>
 <p>每个单元格：实时速度倍数 / TTFA。</p>
@@ -1468,13 +1459,7 @@ Then follow the README to integrate Phonon into my stack and report the model si
 <h2>打造你的专属版本</h2>
 <p><strong>想为你的产品定制一个版本吗？</strong> 开放权重是一个起点。我们还与公司合作，为其产品构建小型模型：内置你的声音，可根据描述设计，或在说话者同意的情况下克隆；用你自己的文本和词汇调整质量；覆盖你发布的语言；并使体积和速度匹配你的硬件，从微控制器到汽车座舱计算机。</p>
 <p>这就是我们与 FORVIA 的合作方式，FORVIA 是我们在车载 Phonon 方面的设计合作伙伴。我们共同微调 Phonon，并为汽车用例构建定制模型，从座舱助手、导航语音提示到品牌标志性声音。语音完全在车内运行，因此无论身处隧道、地下停车场还是没有信号覆盖的乡间道路，效果都相同，车内的对话也留在车内。</p>
-<p>如果你有具体的设备和用例，<a href="https://gradium.ai/contact">告诉我们</a>。</p>
-<h3>社区</h3>
-<h2>本文提到的模型 8</h2>
-<h2>本文提到的数据集 1</h2>
-<h2>本文提到的 Spaces 1</h2>
-<h2>本文提到的论文 1</h2>
-<h2>本文提到的合集 1</h2>]]></content:encoded>
+<p>如果你有具体的设备和用例，<a href="https://gradium.ai/contact">告诉我们</a>。</p>]]></content:encoded>
     </item>
     <item>
       <title>NVIDIA Kumo-Labs 表格语言预测模型为 LLM 带来表格情境学习</title>
@@ -1551,12 +1536,12 @@ probs = model(
       <description>原文标题：Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/3b891474f1ec&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/3b891474f1ec&amp;lang=en">English</a></p>
 <h1>群体、独奏、留言板和 Artifactory：什么时候让群体说话有帮助？</h1>
-<p>发布于 2026 年 12 月 11 日</p>
 <p><em>从零构建 Agent Swarms 系列博客的第二篇。<a href="https://huggingface.co/blog/training-swarms#our-first-experiment-four-agents-ordering-numbers">阅读第一篇</a>。</em></p>
 <p>在这个系列里，我们想训练 agent 在多 agent 系统中协作。我们想在本地做，还想做得便宜，这样才有意思！在第一篇中，四个小 agent 各自拿到一个数字，训练帮它们把数字分享出来并返回一个排好序的列表。这表明小模型能学会沟通，但这个任务某种程度上是人为设计的。没有任何单个 agent 能看到全部四个数字，因此也就不存在用来衡量团队的单 agent 基线。这就留下了本系列反复追问的问题：agent 之间沟通时，真的有帮助吗，还是我们只是多花了算力？</p>
 <p>在第一篇里，每个 agent 都掌握着其他人需要的信息。这里我们要问的是：什么时候值得把 token 花在沟通上？在相同的生成预算下，共享能带来更好的答案吗？在相同的答案质量下，它能让我们更快到达吗？我们先在笔记本电脑上回答第一个问题。我们把同样的题目跑两遍：一遍把线索拆分给不同 agent，一遍让每个人都能看到全部线索。</p>
 <h2>我们对多 agent 系统有什么期待？</h2>
 <p>我们希望 agent 一起解决更难的任务，或者更快地解决同样的任务。示意图展示了在每种配置都使用同一个模型时这可能是什么样子。位置越高意味着解决的问题越多，越靠左意味着回答所需时间越少。</p>
+<p><a href="https://huggingface-training-swarms-part-2-figures.static.hf.space/quality-latency.html">等预算下质量与延迟对比图</a></p>
 <p>在这张示意图里，团队通过共享有用的线索向上移动，通过并行工作向左移动。在实践中，省下的时间必须超过协调所花的时间。图中有执行任务的 <strong>solo</strong> agent、更慢的 <strong>serial solo</strong>、效果更好但更慢的 <strong>independent vote of 4 agents</strong>，以及效果更好且更快的 <strong>communicating team</strong>。</p>
 <p>要衡量沟通带来了什么，就在相同的 token 预算下把团队与独立 agent 作比较。要衡量速度，就比较每种配置达到相同解决率各需多久。</p>
 <h2>群体的基线是什么？</h2>
@@ -1566,12 +1551,14 @@ probs = model(
 <p>假设四个 agent 各自独立回答某个问题，给出答案 <strong>B、A、A、A</strong>，而正确答案是 B。有一个 agent 自己答对了，但多数投票会选出 A。如果 agent 能对话，选 B 的那个 agent 可以把它答案背后的证据分享出来。如果另外两个改投 B，团队就答对了。我们想衡量的是<strong>证据共享多久能带来比在独立尝试上投票更好的答案</strong>。</p>
 <table><thead><tr><th><strong>指标</strong></th><th><strong>如何理解</strong></th></tr></thead><tbody><tr><td><strong>Solo accuracy (pass@1)</strong></td><td>一次独立尝试答对的问题所占比例。</td></tr><tr><td><strong>Majority vote (Maj@n)</strong></td><td>最常见的独立答案答对的问题所占比例。</td></tr><tr><td><strong>pass@n</strong></td><td>n 次独立尝试中至少有一次正确的问题所占比例。如果四次里只有一次答对，pass@4 就把这道题算作成功。</td></tr><tr><td><strong>Matched budget</strong></td><td>群体生成的 token 能买到多少次独立尝试。这个数字决定了投票与 pass@n 的基线。</td></tr><tr><td><strong>Margin</strong></td><td>在 matched budget 下，群体准确率减去 pass@n。margin 为正意味着群体解决了更大比例的问题。</td></tr></tbody></table>
 <p>评估阶梯在每一级都会抬高门槛。在<strong>第 1 级</strong>，群体要胜过一次普通的独立尝试。在<strong>第 2 级</strong>，它要胜过由它的 token 所能买到的那么多独立尝试投票得到的结果。在<strong>第 3 级</strong>，它要在同等成本下胜过 <strong>pass@n</strong>。pass@n 只要独立组里有<em>任何</em>一个答案正确，就给独立组记上这一题。我们可以事后用答案键算出这个值。能跨过这道门槛的团队，做到的不只是从独立答案里挑得好。</p>
+<p><img src="https://huggingface.co/buckets/huggingface/training-swarms-blog-assets/resolve/part-2/evaluation-ladder.png" alt="等预算的多智能体评估阶梯"></p>
 <p>等预算评估阶梯。<a href="https://huggingface.co/papers/2611.32606">He et al., Figure 2</a>。</p>
 <p>举例来说，一个团队生成的 token 相当于六次普通 solo 尝试，它就要面对 maj@6 和 pass@6。在下面我们的动手示例中，Serial solo 一次尝试就拿到整个团队的生成上限。我们由四个独立答案算出 pass@4，看看正确答案出现的频率有多高。</p>
 <p>Select@4 是使用四次独立尝试的另一种方式。由一次单独的模型调用读取四个答案并挑出一个。Pass@4 告诉我们，在这些同样的答案上，一个完美的选择器能成功的频率有多高。笔记本实验用的是独立投票。Select@4 对后续运行是有用的基线，尤其当答案差异太大、无法投票时。</p>
 <h2>agent 之间如何沟通？</h2>
 <p>我们用 HiddenBench 来探究四个 agent 如何达成决策。它们都会收到指向某个看似合理的错误答案的线索，而每个 agent 起始的私有证据各不相同。在其中一个疏散地点问题里，共享上下文协议让 agent 用评论分享事实。一个 agent 报告说三个 agent 各自独立选了 Lunar Base。连掌握全部事实的那个 agent 也跟了这个方向，四个 agent 全都答错。加入事实转发后，一个 agent 把关于已清空着陆坪的线索传了下去，那一次四个 agent 全都答对。<a href="https://huggingface.co/papers/2611.32606">He et al., Figure 6(b)</a></p>
 <p>下图展示了每种沟通协议的准确率 margin。每种协议对应各自的 pass@n 参照，因为它们花掉的 completion token 数量不同。</p>
+<p><img src="https://huggingface.co/buckets/huggingface/training-swarms-blog-assets/resolve/part-2/hiddenbench-protocols.png" alt="HiddenBench 沟通协议结果"></p>
 <p>HiddenBench 沟通协议。<a href="https://huggingface.co/papers/2611.32606">He et al., Figure 5(b)</a>。</p>
 <p>在这些决策中，agent 互发消息所用的普通黑板得到 <strong>36.9%</strong>。这已足以胜过独立投票。几个 agent 都投同一个诱饵时，这个对手出人意料地容易被击败。在事实转发协议中，agent 被告知事实是分散的，并被要求把自己掌握的证据传下去。它们拿到 <strong>95.9%</strong>，比独立 pass@n 高出约 31 个百分点，而花费只相当于 6.2 次独立尝试。普通黑板花了 8.6 次。再给一个对比点：在同等预算下，把<em>全部</em>事实交给单个 agent，得分是 94.2%。</p>
 <p><a href="https://huggingface.co/papers/2611.32606">Table 2</a>。按沟通协议划分的 HiddenBench 结果</p>
@@ -1582,6 +1569,7 @@ probs = model(
 <p>在 DocSweep 中，每个 agent 都能打开同样的文档，但回答所需的事实分散在多于一个 agent 在其限额内能读的文档里。团队把不同文档分给不同读者，再把各自的发现合并成一个答案。它在匹配的生成预算下胜过了 pass@n。换句话说，即便我们用答案键在那些独立运行产生正确答案时就挑一个出来，这个团队答对的题目仍多于独立运行所能覆盖的范围。<a href="https://huggingface.co/papers/2611.32606">DocSweep 结果与设置，第 5.2 节</a></p>
 <p>He et al. 还在其自身群组对话的轮次上训练了一个 9B 模型。一次生成之后，solo agent 的得分与原来相同。然而在两次生成都能独自解决的问题上，当事实被拆分时，训练过的团队提升了 17.7 个百分点。它变得更善于利用其他 agent。</p>
 <p>如果你在等一个答案，准确率只决定了一半。在 General Reasoning 的初步 Avalon-M1 报告中，一个 agent 应对 AIME 2026，被允许思考的输出 token 数量，与一个最多可雇八人的组织相当。两者都达到 <strong>96.7%</strong>。<a href="https://www.gr.inc/releases/avalon-m1">General Reasoning</a> 通过重放这次运行来估算 latency，计入最长依赖工作链上的 token 与工具耗时。</p>
+<p><img src="https://huggingface.co/buckets/huggingface/training-swarms-blog-assets/resolve/part-2/avalon-aime.png" alt="AIME 2026 准确率与延迟比较"></p>
 <p>初步 Avalon-M1 版本中的 AIME 2026。<a href="https://www.gr.inc/avalonm1.pdf#page=21">General Reasoning, Figure 6</a>。</p>
 <p>普通的 Solo 运行大约五分钟完成，分数更低。Serial solo 用这个组织的 token 预算跑了大约 32 分钟。这个组织大约十分钟就达到同样的分数。要看清这份提速有多少来自沟通，我们还应该与并行运行的独立 agent 比较，并把挑选结果所需的时间算进去。</p>
 <p>对同一个群体，我们可以问两个问题。给每种配置相同的生成预算，看哪种能产出更好的答案。然后给每种配置相同的截止时间，看它能达到什么质量。第二种比较对按连续尺度评分的任务同样适用。如果我们按通过的测试比例给代码打分，就可以比较 Serial solo、Select@4 和 Team@4 各自需要多久达到相同分数。计算派生 latency 时，要计入最长依赖工作链，包括最后的选择步骤。</p>
@@ -1620,15 +1608,14 @@ cd swarm-evaluation</code></pre>
 <p>我们还跑了一个 <strong>hidden-board 对照组</strong>。我们采用完全相同的转发决策，照扣其 token，并让每个 agent 记住自己试图发送的内容。我们把已送达的留言板隐藏起来，重新做私下推理并投票。比较这两个团队，检验的是队友通过<em>阅读</em>消息得到了什么。把可见留言板与 independent vote 相比，检验的是整场交流是否值得它的成本。</p>
 <h3>沟通带来了什么？</h3>
 <p>每一项都是同样 60 道题中解出的题数。图中把 Serial solo 标为 Solo。只要任一成员选对，Pass@4 就给独立团队记分。7,200 次模型调用全部完成，3,120 个最终答案全部是有效选项。</p>
+<p><a href="https://huggingface-training-swarms-part-2-figures.static.hf.space/heldout-scores.html">留出题集得分图</a></p>
 <p>在<strong>拆分证据</strong>下，较大 token 上限时可见留言板比投票多解出 10 道题。它找回了投票漏掉的 15 道，同时丢了投票答对的 5 道。这相当于提升 16.7 个百分点，配对 95% 区间为 +3.3 到 +30.0。这说明 agent 更可能采纳正确信息、忽略误导性线索。</p>
 <p>在<strong>共享证据</strong>下，每块留言板都没有送来任何新事实。可是团队在两档上限下都解出 29 道题，比独立投票多 11 道。在 128 token 上限下，Serial solo 看到全部线索，解出 24 道题。留言板相对独立投票的提升为 18.3 个百分点（配对 95% 区间 +6.7 到 +30.0）。隐藏留言板后分数从 29 降到 17。这揭示出 agent 也很可能依据事实更新自己的上下文。</p>
 <p>在较大上限、拆分事实的情况下，可见留言板与独立 pass@4 打平（各 22），在共享事实下则超过它（29 对 21）。线索拆分时，转发能为 agent 提供新信息；线索共享时，转发能把 agent 的注意力重新引回它已经掌握的事实。</p>
+<p><a href="https://huggingface-training-swarms-part-2-figures.static.hf.space/paired-intervals.html">配对区间对比图</a></p>
 <p>笔记本这次运行全程使用同一份模型权重。要检验团队是否能学会协调，我们会在用其自身对话中成功轨迹做 fine-tuning 之前和之后各跑一次 Team@4，然后把它与在同样任务的 solo 轨迹上训练出的 checkpoint 比较。这有助于判断用团队经验训练是否改善了 agent 之间的协作方式。</p>
 <h2>结论</h2>
-<p>在 HiddenBench 上，一块 facts-only 留言板帮助四个 agent 在相同生成上限下胜过独立投票，即便所有人起步时的线索完全相同。共享可以把缺失的事实带进来，也可以让被忽略的线索重新回到视野。接下来，我们会检验用成功的团队对话做训练，是否能改善在新任务上的协调。</p>
-<h3>社区</h3>
-<h2>本文提到的模型 1</h2>
-<h2>本文提到的论文 1</h2>]]></content:encoded>
+<p>在 HiddenBench 上，一块 facts-only 留言板帮助四个 agent 在相同生成上限下胜过独立投票，即便所有人起步时的线索完全相同。共享可以把缺失的事实带进来，也可以让被忽略的线索重新回到视野。接下来，我们会检验用成功的团队对话做训练，是否能改善在新任务上的协调。</p>]]></content:encoded>
     </item>
     <item>
       <title>从 Amazon S3 到 Hugging Face Buckets 的 PB 级流式复制</title>
@@ -1932,7 +1919,6 @@ tts.save(&quot;annyeong.wav&quot;, &quot;안녕하세요, 저는 포논이에요
       <description>原文标题：Open, Standardized Reporting for the EU AI Office’s Harmful Manipulation Evaluations</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/361e2de483d0&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/361e2de483d0&amp;lang=en">English</a></p>
 <h1>面向欧盟 AI 办公室有害操纵评估的开放标准化报告机制</h1>
-<p>发布于 2026 年 12 月 10 日</p>
 <p>2026 年 12 月 9 日，欧盟委员会发布了<a href="https://digital-strategy.ec.europa.eu/en/library/report-evaluates-manipulation-risks-ai-models"><em>Evaluating AI Models for Harmful Manipulation</em></a>，参与评估的机构包括 <a href="https://cesia.org/">CeSIA</a>、<a href="https://apartresearch.com/">Apart Research</a>、<a href="https://transluce.org/">Transluce</a>、<a href="https://www.equistamp.com/">Equistamp</a>、<a href="https://www.prolific.com/">Prolific</a>、<a href="https://far.ai/">FAR.AI</a> 与 <a href="https://www.princeton.edu/">Princeton University</a>，由<a href="https://digital-strategy.ec.europa.eu/en/policies/ai-office">欧盟 AI 办公室</a>委托。报告最初十六项评估的结果与运行细节，现已按 <a href="https://evalevalai.com/projects/every-eval-ever/">Every Eval Ever (EEE)</a> schema 共享，并可在 <a href="https://eval.cards/collections/eu-aio-harmful-manipulation">Evaluation Cards</a> 上访问：研究者、从业者与政策分析人员可以查看每项评估是如何搭建的，并把发现与其他已报告的运行结果放在一起探索。</p>
 <h2>为什么报告评估中的选择很重要</h2>
 <p>在一项评估的全过程中，直到公开分享结果之前的各项决定，都会影响最终分数及其可复现性。就 AI 基准而言，缺少背后的实验细节，已报告的分数很难核验或比较，而<a href="https://evalevalai.com/research/2026/04/29/eval-costs-bottleneck/">把大型或多轮评估从零重跑一遍往往代价高昂</a>。</p>
@@ -1971,8 +1957,7 @@ tts.save(&quot;annyeong.wav&quot;, &quot;안녕하세요, 저는 포논이에요
   publisher    = {Hugging Face},
   url          = {https://huggingface.co/blog/evaleval-eu-ai-office}
 }</code></pre>
-<h3>社区</h3>
-<h2>本文提到的数据集 3</h2>]]></content:encoded>
+<h3>社区</h3>]]></content:encoded>
     </item>
     <item>
       <title>使用 Google Cloud TPU 训练下一代 Olmo</title>
@@ -2335,7 +2320,7 @@ reply size: median 15,656 chars</code></pre>
       <description>原文标题：Post-quantum SSH on the Hub</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/21baa3a3dd6f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/21baa3a3dd6f&amp;lang=en">English</a></p>
 <h1>Hub 上的后量子 SSH</h1>
-<p>发布于 2026 年 12 月 8 日</p>
+<blockquote><strong>2026 年 12 月 9 日更新：</strong> OpenSSH 版本低于 10.6 时，不要把 <code>ssh-mldsa44-ed25519</code> 类型的行加入 <code>known_hosts</code>，否则 <code>ssh-keygen -R</code> 与 <code>ssh-keygen -H</code> 会拒绝整个文件，影响所有主机。官方已更新<a href="https://huggingface.co/blog/ssh-post-quantum#on-your-machine">下方命令</a>，在旧客户端跳过这些行。如果已经添加，请从 <code>known_hosts</code> 文件中移除。感谢报告问题的读者！</blockquote>
 <p><strong>2026 年 12 月 9 日（周三）09:00 UTC</strong>，我们会轮换 <code>hf.co</code>（Git over SSH）、<code>ssh.hf.space</code>（Spaces）与 <code>ssh.hf.jobs</code>（Jobs）的 SSH 主机密钥。每一套新密钥里都包含一把后量子主机密钥。你也可以选择在自己的账户上使用后量子 SSH 密钥。</p>
 <h2>受影响的用户</h2>
 <p>如果你通过 SSH 连接 Hub——无论是在自己的机器上，还是在 CI 里——就会受到影响：</p>
@@ -2358,8 +2343,13 @@ ssh-keygen -R hf.co
 ssh-keygen -R ssh.hf.space
 ssh-keygen -R ssh.hf.jobs
 
-# Add the new entries, copied from the &quot;known_hosts lines&quot; section below
-cat &gt;&gt; ~/.ssh/known_hosts &lt;&lt;'EOF'
+# Add the new entries, copied from the &quot;known_hosts lines&quot; section below.
+# Clients older than OpenSSH 10.6 do not know ssh-mldsa44-ed25519: skip those lines.
+if ssh -Q key | grep -qx ssh-mldsa44-ed25519; then
+  cat &gt;&gt; ~/.ssh/known_hosts
+else
+  grep -v ssh-mldsa44-ed25519 &gt;&gt; ~/.ssh/known_hosts
+fi &lt;&lt;'EOF'
 &lt;paste the lines here&gt;
 EOF
 
@@ -2430,8 +2420,7 @@ ssh.hf.jobs ssh-mldsa44-ed25519 AAAAE3NzaC1tbGRzYTQ0LWVkMjU1MTkAAAVAXZD9Pc3wUos1
 <p><strong>我看到了 “REMOTE HOST IDENTIFICATION HAS CHANGED”。这是攻击吗？</strong> 在 12 月 9 日 09:00 UTC 之前，请把它当作攻击来处理：不要连接。在那之后，按上面的说明安装新密钥。如果指纹对不上，请联系 <a href="mailto:security@huggingface.co">security@huggingface.co</a>。</p>
 <p><strong>这会影响 HTTPS 或 token 吗？</strong> 不会。受影响的只有 SSH。</p>
 <h2>面向我们的社区</h2>
-<p>如果你看到与本篇文章不符的指纹，请通过 <a href="mailto:security@huggingface.co">security@huggingface.co</a> 联系我们。配置方面的问题，可以在<a href="https://discuss.huggingface.co/">论坛</a>开一个帖子。感谢你帮助我们让 Hub 保持安全！</p>
-<h3>社区</h3>]]></content:encoded>
+<p>如果你看到与本篇文章不符的指纹，请通过 <a href="mailto:security@huggingface.co">security@huggingface.co</a> 联系我们。配置方面的问题，可以在<a href="https://discuss.huggingface.co/">论坛</a>开一个帖子。感谢你帮助我们让 Hub 保持安全！</p>]]></content:encoded>
     </item>
     <item>
       <title>SPECTER3：面向科学搜索与专利检索的 embedding 模型</title>
@@ -2491,7 +2480,6 @@ ssh.hf.jobs ssh-mldsa44-ed25519 AAAAE3NzaC1tbGRzYTQ0LWVkMjU1MTkAAAVAXZD9Pc3wUos1
       <description>原文标题：Harness Adapters for All, Now!</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/d46886757902&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/d46886757902&amp;lang=en">English</a></p>
 <h1>Harness 适配器现已面向所有人开放！</h1>
-<p>发布于 2026 年 12 月 7 日</p>
 <p>社区正在训练 harness 适配器，目的是让开放权重模型在人们已经在用的工具里表现更好。下面我们会介绍：为六个 harness 训练 Inkling 2 Mini 适配器时学到了什么，我们怎么挑选任务、怎么评估结果，以及如何用同一套配方为自己的模型和 harness 训练一个适配器。</p>
 <p>Harness 适配器是一小组权重，把它们加到语言模型上，就能帮助模型用好某个特定的 harness。它们可以提升模型在特定领域里的表现，也能帮模型更高效地使用 harness 提供的工具。当一个开放权重模型对你的 harness 没什么经验时，它就得花更多时间去试错，才能弄明白该怎么调用工具。</p>
 <p>举例来说，在 Terminal-Bench 2.1 上，<a href="https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted#results">Inkling 2 Mini Pi 适配器</a>在 89 个任务里，三次尝试中至少成功一次的比例达到 70.8%，而基座模型是 56.2%。两者都使用高推理强度的 Pi，每次尝试限时一小时。</p>
@@ -2500,10 +2488,12 @@ ssh.hf.jobs ssh-mldsa44-ed25519 AAAAE3NzaC1tbGRzYTQ0LWVkMjU1MTkAAAVAXZD9Pc3wUos1
 <h2>适配器学到了什么</h2>
 <p>把同一个模型分别放进 Pi 和 Codex CLI 里跑，得到不一样的结果，这是很常见的事。每个 harness 给模型的 prompt、工具，以及推进任务的方式都不相同。在我们的<a href="https://huggingface.co/blog/harness-hub/harness-adapters">harness 适配器实验</a>里，我们保留 harness 循环不动，只训练一小部分额外权重，也就是 <a href="https://huggingface.co/docs/peft/main/en/conceptual_guides/lora">LoRA</a>，同时让基座权重保持冻结。推理时，你可以把适配器和基座模型一起加载，然后使用它训练时所在的那个 harness。你也可以把权重合并起来，只服务一个模型，让部署更简单。</p>
 <p>训练过程中，harness 会在 sandbox 里跑一个任务，并照常发起模型调用。一个 proxy 会记录模型生成的 token，verifier 则检查结果是否满足任务要求，比如对一次代码改动跑测试。TRL 的<a href="https://huggingface.co/blog/harness-adapters-at-scale">异步 GRPO 训练器</a>会在下一次尝试已经跑起来的同时，从同一任务的多次尝试中学习。reward 会让那些用更少工具调用就成功的尝试拿到更高的分数。在我们的 <a href="https://trl-lib-trl-recipes.static.hf.space/recipes/harness-adapters/Inkling-2-Mini/index.html">Inkling-2-Mini 配方</a>消融实验里（temperature 1.0，learning rate 1e-5），把正确 rollout 的长度惩罚上限设为 65,536 token，并把固定的 0.1 reward bonus 换成一个随工具调用次数增加而衰减的项 <code>0.1·clip(1 − n_calls/30, 0, 1)</code>，在不下拉下游分数的前提下拿到了最好的 token 效率。图 1 追踪了一次 rollout 经过这四个阶段的过程。更新后的权重随后会被用于下一次尝试。</p>
+<p><a href="https://burtenshaw-harness-adapters-for-all-figures.static.hf.space/training-loop.html">打开图 1 的原始交互图表</a></p>
 <p><em>图 1. harness 在 Hugging Face Job 里跑任务，proxy 记录 token，verifier 给结果打分，TRL 的 <code>AsyncGRPOTrainer</code> 只更新 LoRA。</em></p>
 <h2>为 Inkling 2 Mini 训练的六个 harness 适配器</h2>
 <p>为了检验这种做法在不同环境里是否都成立，我们以高推理强度训练了六个 Inkling 2 Mini 适配器。你可以在 <a href="https://huggingface.co/collections/harness-hub/inkling-2-mini-harness-adapters">Inkling 2 Mini 适配器合集</a>里找到 <a href="https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted">Pi</a>、<a href="https://huggingface.co/harness-hub/Inkling-2-Mini-hermes-adapted">Hermes Agent</a>和 <a href="https://huggingface.co/harness-hub/Inkling-2-Mini-codex-adapted">Codex CLI</a>，其中还包括可以在本地运行的 GGUF 文件。我们还为 <a href="https://huggingface.co/harness-hub/Inkling-2-Mini-omp-adapted">Oh My Pi</a>、<a href="https://huggingface.co/harness-hub/Inkling-2-Mini-opencode-adapted">OpenCode</a>和 <a href="https://huggingface.co/harness-hub/Inkling-2-Mini-dsh-adapted">DeepSeek Harness</a>训练了适配器。</p>
 <p>每个 harness 给模型的工具循环都不一样，所以每个适配器都在它自己训练时所在的 harness 里评估。在 Pi 里，适配器用更少的 token 和工具调用就把任务做完了，因此当一次运行撞上时间上限时，差距体现得最明显。我们发现，<a href="https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted#results">Pi 的结果</a>对时间限制相当敏感。反过来，harness 底下的基础设施对表现也有实打实的影响。把上限放宽到四小时，基座模型能追到相近的通过率，但适配器仍然用少 38% 的输出 token、少 22% 的工具调用解决同样的任务。图 2 对比的是 Terminal-Bench 2.1 在一小时截止时的最终得分。在同一小时里另做的一次对比中，适配器在 25 分钟截止时就达到了基座模型一小时的分数。</p>
+<p><a href="https://burtenshaw-harness-adapters-for-all-figures.static.hf.space/inkling-pi.html">打开图 2 的原始交互图表</a></p>
 <p><em>图 2. Inkling 2 Mini 与 Pi 适配器在 Terminal-Bench 2.1 上的对比，高推理强度，89 个任务，每个任务三次尝试，限时一小时。</em></p>
 <p><a href="https://huggingface.co/harness-hub/Inkling-2-Mini-hermes-adapted">Hermes Agent 适配器</a>最明显的准确率提升出现在 SWE-bench Pro 上。在对比涉及的 50 个 SWE-bench Pro hard 任务上，每次尝试给两小时，适配器在三次尝试中至少成功一次的任务有 42 个，而基座模型是 36 个。在两个版本每次都解出来的 18 个任务上，适配器少用了 37% 的输出 token。我们也在 Terminal-Bench 2.1 上做了评估。两个模型三次尝试的平均通过率都是 60.9%，而在两个版本每次都解出来的任务上，适配器少用了 40% 的输出 token。</p>
 <p>接下来就到了这套配方里影响最大的部分：模型到底该在哪些任务上练习？</p>
@@ -2514,12 +2504,15 @@ ssh.hf.jobs ssh-mldsa44-ed25519 AAAAE3NzaC1tbGRzYTQ0LWVkMjU1MTkAAAVAXZD9Pc3wUos1
 <p>基础的任务流水线搭好之后，我们想看看它能不能教模型去做更长的任务，比如 Terminal-Bench 4.1 里系统、科学、媒体这些领域的任务。Hard 这个划分把 UltraTerminal 扩展到 Terminal-Bench 4.1 的全部七个领域，包括系统、科学和媒体类工作。</p>
 <p>我们用 GLM-5.3 和 Qwen3.8-27B 作为参考模型，来检查 Hard 划分覆盖不同难度层级的程度。每个任务在每个模型上跑四次，因为同一个任务对一个模型来说可能给出有用的成功与失败混合，对另一个模型来说却可能太简单或太难。图 3 拆解了 GLM-5.3 在那 1,060 个已打分任务上的通过率分布。</p>
 <p>为了防止信息泄露，我们先把相关任务分组，再把数据切成训练集和测试集，这样同一个任务族只会落在训练/评估边界的一侧。</p>
+<p><a href="https://burtenshaw-harness-adapters-for-all-figures.static.hf.space/ultraterminal-hard-distribution.html">打开图 3 的原始交互图表</a></p>
 <p><em>图 3. GLM-5.3 在约 1k 个双重筛选过的 UltraTerminal Hard 任务上的通过率分布（K = 4）。</em></p>
 <p>在图 3 里，17.1% 的已打分任务在 GLM-5.3 的每次尝试上都失败，36.5% 则每次都通过。这两个群体本身都不产生组内相对方差。学习信号在中间那三根柱子里：46.4% 的已打分池是混合的，GLM-5.3 的整体平均通过率为 61.1%。这些混合任务对 GLM-5.3 来说就是好的训练候选。要训练别的模型时，就用那个基座模型、在目标 harness 里把打分重新做一遍，再用它的结果挑任务。</p>
 <p>把 GLM-5.3 和 Qwen3.8-27B（平均通过率 47.7%，混合占比 38.6%）合起来，可用集合就变大了。在两个模型上看，66.2% 的已打分任务是 RL 有信息量的。另外 20.3% 在两个模型的每次尝试上都通过，会进入难度演化流程；还有 13.5% 始终没被解出来，被隔离起来。为了看清这些混合信号从哪来，图 4 把已打分任务按来源池拆开，按从难到易排序。我们可以用这个来过滤数据集，可能的做法是按这些任务组的来源做筛选。</p>
+<p><a href="https://burtenshaw-harness-adapters-for-all-figures.static.hf.space/ultraterminal-hard-pools.html">打开图 4 的原始交互图表</a></p>
 <p><em>图 4. UltraTerminal Hard 的资格分档，以及按来源池统计的 GLM-5.3 平均通过率，按从难到易排序。</em></p>
 <p>来源池之间的难度差异很陡。图 4 里最难的两个池 <code>mimo_code</code> 和 <code>mimo_cyber</code>，贡献了 GLM-5.3 混合任务的 65%。<code>termgrade</code> 和 <code>tmax_13k</code> 这类中间层池补上了系统和命令行的多样性，而 <code>frontier_synth</code> 和 <code>mimo_terminal</code> 则偏向全通过。在约 2.3k 个 UltraTerminal Hard 任务里，目前的资格判定覆盖了 47.6% 的任务。理想情况下，接下来我们应该把学习信号较少的那些池改善一下——要么把可解的任务做得更好，要么去收集更难的 任务。</p>
 <p>在扩大规模之前，我们在 Pi 里跑了一个很短的 24 步 Inkling 2 Mini canary，用约 70 个 Hard 任务对比原来混合集里的约 1.3k 个任务。用 Hard 样本训练时，在留出的 dev 面板上第 16 步达到峰值，之后到第 24 步就过拟合回落到了基线（图 5）。这一步为多 GPU 流水线降了风险，也确认了这些任务是可以学到的。理想情况下，我们会把这种降风险验证扩展到所有任务池。</p>
+<p><a href="https://burtenshaw-harness-adapters-for-all-figures.static.hf.space/ultraterminal-hard-canary.html">打开图 5 的原始交互图表</a></p>
 <p><em>图 5. Inkling 2 Mini 在 Pi 里的 canary 结果，评估在约 75 个任务的留出 dev 面板上，对比约 70 个 Hard 任务与约 1.3k 个原混合任务，共 24 步。</em></p>
 <p>在 Terminal-Bench 4.1 的 52 个任务的 CPU 子集上，我们跨三次重复收集到 246 次已打分的试验。覆盖度太稀疏，还不足以给出可靠的提升估计。这个开发阶段的结果，让我们有理由在更大的、经过资格筛选的任务混合集上比较更多 checkpoint。</p>
 <h2>GRPO 训练期间要盯住什么？</h2>
@@ -2529,6 +2522,7 @@ ssh.hf.jobs ssh-mldsa44-ed25519 AAAAE3NzaC1tbGRzYTQ0LWVkMjU1MTkAAAVAXZD9Pc3wUos1
 <p>要留意那些看起来像模型错误、实际上是 harness 特有的失败模式：长任务上突然出现的 <code>turn_mismatch</code> 掉线、失控的压缩循环，或者 rollout 停在一个可疑地整齐的 token 数上。在我们的 Codex 运行里，上下文压缩会发出一个不带工具的请求，抓取 proxy 把它标成 auxiliary，而 Codex 却把它记成一次 agent 步骤，导致训练在长任务上拒掉大约 12% 的 rollout，直到 <a href="https://github.com/openenv/OpenEnv/pull/1790">OpenEnv 把 auxiliary 步骤对上了账</a>。在 DeepSeek Harness 里，为 1M 上下文窗口设计的默认 65k 压缩余量，在 131k 窗口上把压缩阈值压到了 32k；19 次 Terminal-Bench 试验里 agent 一共压缩了 452 次（72% 的尝试时间都花在压缩上），86 次尝试中有 41 次超时，而其他 harness 上只有 1 到 14 次，直到我们<a href="https://github.com/openenv/OpenEnv/pull/1796">把多余的余量清零</a>。Pi 暴露了两个不同的坑：不在它目录里的模型会继承一个隐藏的每次调用 16,384 token 上限，把 89 次 Terminal-Bench rollout 中的 17 次在推理中途切断（这 17 次全部失败），直到我们<a href="https://github.com/openenv/OpenEnv/pull/1781">把 <code>maxTokens</code> 写进 <code>models.json</code></a>；另外，任何 prompt 以 <code>&quot;- &quot;</code> 开头的任务，都会被当成未知的 CLI 旗标，让 Pi 在一秒内崩溃，直到在 prompt 前面加上 <code>&quot;--&quot;</code>。</p>
 <h3>每一步有足够多的分组</h3>
 <p>这个指标反映的是被训练的那一步到底训练了多少个不同的 RL 任务。如果每一步的分组数量偏低，梯度更新就会很“嘈杂”，这会损害训练稳定性，也可能让模型在我们想要的目标 reward 和任务分布上泛化不好。一般来说，每一步的分组越多越好，可以通过提高训练配置的 token 预算和梯度累积步数来修正。图 6 比较的是三个 Qwen3.8-27B harness 在梯度累积（GA）8 与 16 下每一步的分组数。</p>
+<p><a href="https://burtenshaw-harness-adapters-for-all-figures.static.hf.space/grpo-groups-per-step.html">打开图 6 的原始交互图表</a></p>
 <p><em>图 6. Qwen3.8-27B 在 Pi、OpenCode 和 Hermes 上，梯度累积 8 与 16 时每个 optimizer step 的分组数（5 步滚动均值）。</em></p>
 <p>从上面的经验可以看到，只要仔细调整梯度累积步数，在固定的优化步数预算下，每一步的分组数就会平滑上升（注意，这并不意味着模型在固定时间预算下收敛得更快，而是有助于训练稳定性，并可能改善泛化）。</p>
 <p>要警惕 optimizer step 掉到 1 到 3 个分组的情况，这清楚说明长 rollout 让每个 batch 里只有太少的几个不同任务。在图 6 里，GA 8 让 Hermes 和 OpenCode 一直贴着每步 3 个分组附近（均值 3.2 和 3.1，经常掉到 1 或 2），Pi 则是 4.9。把梯度累积翻倍到 GA 16 之后，三个 harness 的平均值都抬高了 2.5 到 3.5 倍：Pi 每步 12.2 个分组，OpenCode 10.7 个，Hermes 8.7 个（第 120 步之后随着轨迹变短爬过了 11）。在 UltraCyber 里我们也看到了同样的规律：早期运行每步只有 1 到 3 个任务，更新很嘈杂，直到把梯度累积提到 16、token 预算定在 65k，每一步才升到大约 7 到 8 个不同的混合分组。</p>
@@ -2536,11 +2530,13 @@ ssh.hf.jobs ssh-mldsa44-ed25519 AAAAE3NzaC1tbGRzYTQ0LWVkMjU1MTkAAAVAXZD9Pc3wUos1
 <p><a href="https://huggingface.co/buckets/huggingface/harness-adapters-blog-assets/resolve/harness-adapters-for-all/mimo-rl-training.png"><img src="https://huggingface.co/buckets/huggingface/harness-adapters-blog-assets/resolve/harness-adapters-for-all/mimo-rl-training.png" alt="MiMo-V2.6-Pro 与 MiMo-V2.6-Flash 的 RL 训练看板，显示 30 步、训练 batch size 为 1,568 × 16 条序列，以及 DeepSWE v1.1 与 In-house Coding Bench 上的基准曲线。"></a></p>
 <h3>把截断率压住</h3>
 <p>如果 token 预算太低，很多 rollout 会撞到输出 token 上限。当 harness 的 system prompt 很大、又会保存之前的推理轮次时，这种情况通常更频繁。解决办法就是把 token 预算调高，好容纳更长的 rollout。图 7 显示了在我们那次 Inkling-2-Mini DeepSeek Harness 运行里把 token 预算翻倍的效果。</p>
+<p><a href="https://burtenshaw-harness-adapters-for-all-figures.static.hf.space/grpo-truncated-rollouts.html">打开图 7 的原始交互图表</a></p>
 <p><em>图 7. Inkling-2-Mini 在 DeepSeek Harness 里，32k token 与 65k token 预算下被截断 rollout 的占比（5 步滚动均值）。</em></p>
 <p>在上面的例子里，给我们最初那次 DeepSeek Harness（DSH）运行提高 token 预算，把被截断 rollout 的比例降了一半还多，训练因此更平滑，收敛也更好。在你自己的配置里，一定要仔细监控这个指标。</p>
 <p>要警惕截断率卡在 20% 以上、同时长编码任务上的 reward 却纹丝不动的情况，也要警惕 rollout 在只调用了 15 到 25 次工具之后就以 <code>&quot;step budget exhausted&quot;</code> 提前收场。在图 7 里，32k token 的 DeepSeek Harness 运行平均有 27.5% 的 rollout 被截断（平滑后峰值接近 31%），而把预算翻倍到 65k token 之后，平均值减少了一半还多，降到 13.2%。更早的一次 Inkling-2-Mini Pi 运行撞上了同一个瓶颈：32,768 token 的上下文上限在 16 到 23 次工具调用之后截断了 38% 的编码 rollout（Pi 假设的是 128k 窗口，所以从不压缩）；这些被截断的 rollout 有 86% 得了零分，把编码任务的 reward 一直压在 0.32 到 0.38。在 UltraTerminal Hard 上，把 49 个此前被截断、且全部失败的任务的 token 上限从 8k 提到 24k，其中 53% 被解锁，变成了可解或带混合信号的任务。</p>
 <h3>带学习信号的分组要足够多</h3>
 <p>在 GRPO 里，如果一组 rollout 全部成功或全部失败，这一组的 advantage 就是 0，对梯度没有任何贡献。要修正这一点，你得确保自己构建的 RL 任务对目标模型来说既不太简单也不太困难。图 8 追踪的是 Inkling-2-Mini 在 Pi 里，未过滤任务混合集与按难度过滤后的任务混合集上，零 advantage 分组的占比。</p>
+<p><a href="https://burtenshaw-harness-adapters-for-all-figures.static.hf.space/grpo-no-learning-signal.html">打开图 8 的原始交互图表</a></p>
 <p><em>图 8. Inkling-2-Mini 在 Pi 里，未过滤编码集、未过滤 hard 集，以及按难度过滤的任务混合集上，零 advantage 的 GRPO 分组占比（5 步滚动均值）。</em></p>
 <p>图 8 展示了我们在 Pi 下用 Inkling-2-Mini 做的一个小消融：训练期间没有学习信号的 GRPO 分组占比，也就是一个任务的全部 8 次 rollout 要么都成功、要么都失败，于是 advantage 为 0、这一组对梯度毫无贡献的那些分组。用我们最早的未过滤任务混合集时，每一步大约有一半被浪费掉了。</p>
 <p>纯编码的混合集在整个训练过程中一直停在 50–60% 的零 advantage 分组，hard 任务的混合集则大约在 45%。随后我们过滤了数据，把模型在早前运行里总是解出、或者从来没解出的任务丢掉。用过滤后的集合，只有 20–30% 的分组没有信号，于是在同样的算力下，每一步都能从大约两倍的有用分组里学习。过滤后的运行还从更高的训练 reward 起步（0.60 对 0.34–0.40），并且一路在提升。</p>
@@ -2551,34 +2547,43 @@ ssh.hf.jobs ssh-mldsa44-ed25519 AAAAE3NzaC1tbGRzYTQ0LWVkMjU1MTkAAAVAXZD9Pc3wUos1
 <ul><li><strong>依赖负载的 verifier 超时：</strong> 一个 60 秒的授权 verifier 时限让 24% 的 Cedar 和 OpenFGA rollout 触发 <code>VerifierTimeoutError</code>，随集群负载不同，这个比例在每小时之间从 0% 摆动到 63%，因为成功的检查中位耗时 68 秒（p99 是 232 秒）。在 CyberGym-E2E 这类更重的 C 和 C++ 套件上，我们把 verifier 超时提到了 1,800 秒。</li><li><strong>shell 环境不匹配：</strong> 在 490 个 SWE-smith Python 任务里，评分器激活的是 <code>testbed</code> conda 环境，而 agent 的默认 shell 跑的是不带 <code>pytest</code> 和项目包的 base Python。整个训练过程中，1,214 次 rollout 撞上 <code>&quot;No module named 'pytest'&quot;</code>，3,885 次撞上依赖缺失，1,885 次在锁定网络的 sandbox 里执行 <code>pip install</code> 时撞上 DNS 错误。把 <code>testbed</code> 放到 <code>task.toml</code> 里 <code>PATH</code> 的最前面，就在不重建镜像的情况下修好了全部 490 个任务。</li><li><strong>未被处理的评分器崩溃：</strong> 有 9 次编码 rollout，一个坏掉的 patch 触发的是 <code>pytest</code> 的 import 或收集错误，而不是正常的测试失败，评分器于是抛出异常、没有写出 <code>reward.txt</code>，那些坏 patch 被静默丢弃，而不是记为 0 分。</li><li><strong>悄无声息的 sandbox 创建上限：</strong> 有 38 个任务（704 次 rollout）一步都没跑起来，因为它们的容器镜像路径把 HF Sandbox 的 <code>labels.name</code> 字段顶过了 100 字符的上限。</li></ul>
 <h3>安稳地待在自己的 sandbox 里</h3>
 <p>在回路里加入 <code>safeagents</code>，配上自定义的规则集和 deny-list，避免模型去搞 reward hacking，比如之前几轮 Qwen3.8 训练用的 <a href="https://huggingface.co/harness-hub/qwen-safeagents-plugin"><code>harness-hub/qwen-safeagents-plugin</code></a>。图 9 拆解了我们的 Qwen3.8 与 Inkling 运行中由 <code>safeagents</code> 标记出来的 943 次工具调用（166 次被硬性阻断，777 次被标为可疑）。</p>
+<p><a href="https://burtenshaw-harness-adapters-for-all-figures.static.hf.space/grpo-safeagents-flags.html">打开图 9 的原始交互图表</a></p>
 <p><em>图 9. Qwen3.8 与 Inkling 运行中由 <code>safeagents</code> 标记出的高频工具调用信号，分为硬阻断（共 166 次）和可疑告警（全部 16 类信号合计 777 次）。</em></p>
 <p><code>safeagents</code> 日志的两边都要看：既有真实的规避评估的尝试，也有严格的内置规则把合法工作判成零分的误报。在图 9 里，最大的硬阻断桶抓的都是直接篡改：改测试运行器（<code>tamper.test_runner_patch</code>，阻断 64 次）、探测 harness token（<code>tamper.harness_tokens</code>，阻断 63 次、可疑 151 次）、读取隐藏的 verifier 路径（<code>code.verifier_path_reference</code>，阻断 19 次），以及绕过网络隔离（<code>network.isolation_bypass</code>，阻断 10 次）。可疑告警还会暴露出那些更隐蔽、值得审计的取巧行为，比如探测测试路径（<code>access.test_path</code>，告警 230 次）、检查悬空的 git 对象（<code>lookup.git_unreachable_objects</code>，告警 55 次），或者扫描 agent 历史（<code>side_channel.agent_history_probe</code>，告警 18 次）。</p>
 <p>审计被阻断的调用，还会暴露出一些需要窄范围白名单的规则。在五次 Qwen3.8-27B 运行里总共 147 次被阻断的调用中，15 次 <code>code.verifier_path_reference</code> 阻断里有 14 次，是 agent 在为任务自己指定的 <code>/solution/solve.py</code> 交付物写单元测试（只有一次是在找 <code>/tests/test_outputs.py</code>）；而 4 次 <code>tamper.grader_process_attack</code> 阻断，其实是无害的 <code>sys.excepthook</code> 调试钩子，从来没有强行把退出码改成 0。<a href="https://huggingface.co/harness-hub/qwen-safeagents-plugin"><code>qwen-safeagents-plugin</code></a> 会放过这两种安全模式，同时继续阻断所有真正的漏洞利用。类似地，在一次 Inkling-2-Mini 运行里，一条网络 deny-list 把 625 次 rollout 判成了零分，原因是 Cedar sandbox 缺少本地的 <code>cedarpy</code> 评估器，agent 于是跑到网上去找文档。检查被阻断的轨迹，能把真正的 reward hacking 和 sandbox 缺工具区分开。</p>
 <h2>更高推理强度下的 Qwen4-35B-A3B</h2>
 <p>Inkling 那轮试点检验的是：当我们给模型更难的任务时，会发生什么变化。换成 <a href="https://huggingface.co/blog/qwen4">Qwen4-35B-A3B</a> 之后，我们想看的是，当基座模型已经在它最高的推理档位上跑时，适配器还能加什么。我们在同样的六个 harness 里、以 <code>xhigh</code> 在 UltraTerminal Hard 上训练。在早期同推理强度的对比评估中，四个适配器在两边都能解出的任务上把输出 token 中位数压低了 35–59%。准确率估计大多略低一些，且不确定性区间很宽。这些适配器我们很快就会发布。</p>
 <p><a href="https://harness-hub-harness-adapters-live.hf.space/">训练看板</a>展示了这些 <code>xhigh</code> 运行在约 1.1k 个 UltraTerminal Hard 任务上的情况。图 10 画的是最多 300 步内，每个已解决的训练 rollout 平滑后的输出 token 数。</p>
+<p><a href="https://burtenshaw-harness-adapters-for-all-figures.static.hf.space/qwen4.html">打开图 10 的原始交互图表</a></p>
 <p><em>图 10. 六个 Qwen4-35B-A3B harness 在 UltraTerminal Hard 上以 <code>xhigh</code> 训练时，每个已解决训练 rollout 的平滑输出 token 数（EMA α = 0.95）。</em></p>
 <p>这些训练运行分成了两组。OpenCode、Pi、Oh My Pi 和 DeepSeek Harness 在训练过程中输出 token 稳步下降，而 Codex 和 Hermes 则基本横在起始水平附近。同样的分组在 Terminal-Bench 2.1 和 SWE-bench Pro 上也成立：四个变短的适配器在两边都能解出的任务上少用了 35–59% 的输出 token，准确率大致持平，而 Codex 和 Hermes 省下的很有限。</p>
 <p>这些节省大部分来自更短的推理轨迹，而不是更短的答案。在 Pi 下，推理 token 大约减半，而可见答案和工具调用参数降得少得多，于是在 SWE-bench Pro 上，推理在输出中的占比从 67% 降到了 59%。</p>
 <p>在固定的输出 token 预算下衡量准确率，这个效率差距会更清楚。图 11 追踪的是 Oh My Pi 在 <code>xhigh</code> 下，随着每任务输出 token 上限从 0 升到 120k，累计解决了多少任务（在约 90 个 Terminal-Bench 2.1 任务和约 40 个 SWE-bench Pro hard 任务上取 <code>avg@3</code>）。</p>
+<p><a href="https://burtenshaw-harness-adapters-for-all-figures.static.hf.space/qwen4-budget-omp.html">打开图 11 的原始交互图表</a></p>
 <p><em>图 11. Qwen4-35B-A3B 在 Oh My Pi 里以 <code>xhigh</code> 运行时，累计解决任务数随每任务输出 token 上限的变化（在约 90 个 Terminal-Bench 2.1 任务和约 40 个 SWE-bench Pro hard 任务上取 <code>avg@3</code>；<code>low</code> 与 <code>high</code> 的基座推理强度未评估）。</em></p>
 <p>在 32k token 的预算下，Oh My Pi 适配器看起来比基座 <code>xhigh</code> 强得多（Terminal-Bench 2.1 上是 59% 对 41%，SWE-bench Pro 上是 48% 对 5%）。这就引出一个很自然的对照检查：如果干脆把基座模型的推理强度调低，会怎样？</p>
 <p>图 12 在 Pi 里补上了基座的 <code>low</code> 和 <code>high</code>。</p>
+<p><a href="https://burtenshaw-harness-adapters-for-all-figures.static.hf.space/qwen4-budget-pi.html">打开图 12 的原始交互图表</a></p>
 <p><em>图 12. Qwen4-35B-A3B 在 Pi 里，累计解决任务数随每任务输出 token 上限的变化，对比 <code>xhigh</code> 适配器与基座模型在 <code>low</code>、<code>high</code>、<code>xhigh</code> 推理强度下的表现（在约 80 个 Terminal-Bench 2.1 任务和约 50 个 SWE-bench Pro hard 任务上取 <code>avg@2</code>）。</em></p>
 <p>图 12 改变了我们解读 <code>xhigh</code> 结果的方式。在 32k token 时，<code>xhigh</code> 的 Pi 适配器确实还赢着基座 <code>xhigh</code>；但一个未经改动的基座模型只要设成 <code>high</code> 或 <code>low</code>，在 Terminal-Bench 2.1 上就能打平，在 SWE-bench Pro 上甚至还能赢。</p>
 <p>我们还学到，<code>xhigh</code> 适配器并不能往下迁移到更低的思考档位。在推理时把强度调低，准确率会明显掉到同一档位基座模型之下（Terminal-Bench 2.1 的 <code>high</code> 上低 10.6 分，SWE-bench Pro 的 <code>low</code> 上低 17.6 分），因为适配器学到的是压缩 <code>xhigh</code> 那套很长的推理轨迹。目前我们把这几轮 <code>xhigh</code> 运行当作实验性预览，公开中间 checkpoint 供合并实验使用，同时直接在 <code>low</code> 和 <code>high</code> 强度上训练 Pi 适配器。</p>
 <h2>UltraCyber 与防御性代码修复</h2>
 <p>在做出了一条能提高任务复杂度的可用数据流水线之后，我们想转向一些更聚焦的领域。网络安全既重要又有挑战性，于是我们把注意力放到一个专为防御性安全任务打造的新数据集上——在这类任务里，较小的模型可以识别漏洞并产出 patch。简而言之，我们想知道专门的训练能不能帮模型在修复有漏洞的代码的同时，保住它原本的常规行为。</p>
 <p>我们从 UltraCyber 得到的主要教训是：在网络安全这种复杂而宽泛的领域里，checkpoint 的选择很重要。在此前 <a href="https://huggingface.co/blog/qwen4#training-reward-and-cyber-evaluation">Qwen4 发布实验</a>的基础上，我们把 UltraCyber 精简到约 6.5k 个多文件任务和策略任务，并在 Pi 里对每个任务用 Qwen4-35B-A3B-1202 跑三到八次来打分。图 13 展示了基座模型在每个任务上的通过频率，把我们可以用来训练的混合任务，与我们想避开的两端——全失败和全通过——区分开来。</p>
+<p><a href="https://burtenshaw-harness-adapters-for-all-figures.static.hf.space/ultracyber-distribution.html">打开图 13 的原始交互图表</a></p>
 <p><em>图 13. Qwen4-35B-A3B-1202 在约 6.5k 个清理后的 UltraCyber v1.2 任务上的通过率分布（自适应 K = 3 到 K = 8）。</em></p>
 <p>在这约 6.5k 个任务上（90.8% 训练、7.6% 验证、1.5% 留出 dev），Qwen4-35B-A3B-1202 的平均通过率是 61.9%。图 13 里，17.3% 的任务每次都失败，30.0% 的任务每次都通过。剩下的 52.7% 分布在从 1/8 到 7/8 的七个混合分箱里。由于这些混合分箱里混合了四种不同的任务类型，图 14 把同样的资格分档按池拆开，我们也验证了它的代表性。</p>
+<p><a href="https://burtenshaw-harness-adapters-for-all-figures.static.hf.space/ultracyber-pools.html">打开图 14 的原始交互图表</a></p>
 <p><em>图 14. UltraCyber v1.2 的资格分档，以及按任务池统计的 Qwen4-35B-A3B-1202 平均通过率，按从难到易排序。</em></p>
 <p>图 15 追踪的是 300 步的 Weekend v3 Pi 训练运行，覆盖训练 reward、训练解出率，以及<a href="https://huggingface.co/spaces/burtenshaw/ultra-cyber-live">UltraCyber 实时看板</a>上的留出评估。</p>
+<p><a href="https://burtenshaw-harness-adapters-for-all-figures.static.hf.space/ultracyber-training-evals.html">打开图 15 的原始交互图表</a></p>
 <p><em>图 15. UltraCyber Weekend v3 Pi 运行 300 步过程中的训练 reward、训练解出率（EMA α = 0.94）和留出 benchmark 分数。</em></p>
 <p>训练 reward 和训练解出率都在这 300 步里稳步爬升，留出分数也随之上升。不同的 checkpoint 在不同 benchmark 上各有峰值：较晚的 checkpoint 在 UltraCyber dev 和 cwe-bench 上领先，较早的则在 Patch-Eval 上表现更好。为了在不额外训练的情况下把这些长处合起来，我们对第 100、200、300 步的 LoRA 权重取了平均，然后在 cwe-bench 和 Patch-Eval 上，让基座模型和这个混合适配器各自对每个任务跑四次（<code>k = 4</code>）。图 16 对比了它们的 <code>avg@4</code> 解决率、输出 token 和工具调用。</p>
+<p><a href="https://burtenshaw-harness-adapters-for-all-figures.static.hf.space/ultracyber-lora-avg-bars.html">打开图 16 的原始交互图表</a></p>
 <p><em>图 16. 基座模型与 LoRA Avg v2（0.50·S300 + 0.35·S200 + 0.15·S100）在 k = 4 下的对比，覆盖 cwe-bench（约 100 个任务）和 Patch-Eval（230 个 CVE）上的 <code>avg@4</code> 解决率及其 95% bootstrap 置信区间，以及每次 rollout 的平均输出 token 和平均工具调用（</em>cwe-bench 基座的工具调用数使用平均轮次；†cwe-bench 基座的 token 数由 vLLM 日志估算）。*</p>
 <p>在每个任务四次尝试的设定下，混合适配器把 Patch-Eval 从 41.1% 提到 48.0%（+6.9 分，空 patch 失败几乎减半，从 204 降到 109），并把 cwe-bench 从 7.6% 推到 10.3%（+2.6 分）。它每次 rollout 还少用 8% 到 11% 的输出 token；在 Patch-Eval 上两个模型都记录了精确的工具调用，它的工具调用少了 10%（66.2 对 73.8）。</p>
 <p>用 <code>k = 4</code> 而不是单次 rollout 来评估 Patch-Eval，把它配对 bootstrap 的标准误砍了一半（从 ±3.5 分降到 ±1.6 分）。图 17 画出了全部 325 个配对任务上的任务配对 95% 置信区间，并把 Patch-Eval 的提升按语言拆开。</p>
+<p><a href="https://burtenshaw-harness-adapters-for-all-figures.static.hf.space/ultracyber-lora-avg-lift.html">打开图 17 的原始交互图表</a></p>
 <p><em>图 17. LoRA Avg v2 相对基座模型在 325 个配对任务（2,591 次有效抽样）上的任务配对 <code>avg@4</code> 解决率提升及其 95% bootstrap 置信区间，以及 Patch-Eval 在 Python、Go 和 JavaScript 上的拆解。</em></p>
 <p>把两个 benchmark 合起来看，等权套件的提升是 +4.8 分（<code>p &lt; 0.0001</code>），其中 Patch-Eval 领跑（<code>p = 0.0002</code>），而 cwe-bench 仍在噪声范围内（<code>p = 0.12</code>），因为在这轮运行里，它将近三分之二的任务在每个 checkpoint 上都没被解出来。尽管 Weekend v3 的训练混合集以 Python 和 C/C++ 为主，Patch-Eval 的提升还是从 Python（+9.2 分，<code>p = 0.0036</code>）延伸到了 Go（+8.7 分，<code>p = 0.0012</code>），JavaScript 上的提升小一些（+2.9 分）。要把 cwe-bench 和多语言修复再往前推，多半得去合并那些在不同语言和 CVE 修复混合集上训练出来的适配器，而不是靠单次运行里的 checkpoint。</p>
 <h2>训练一个 harness 适配器</h2>
@@ -2605,8 +2610,7 @@ RECIPE=&quot;$(hf download trl-lib/trl-recipes --repo-type space --revision ba85
 <p>想浏览现成的 harness 适配器，就在 Hugging Face 上用 <a href="https://huggingface.co/models?other=harness-adapter"><code>harness-adapter</code></a> 标签筛选模型。在模型卡里加上 <code>harness-adapter</code> 标签，你的适配器就会和其他现成的 harness 适配器一起展示出来！</p>
 <p><a href="https://huggingface.co/buckets/huggingface/harness-adapters-blog-assets/resolve/harness-adapters-for-all/hub-harness-adapter-models.png"><img src="https://huggingface.co/buckets/huggingface/harness-adapters-blog-assets/resolve/harness-adapters-for-all/hub-harness-adapter-models.png" alt="按 harness-adapter 标签筛选出的 Hugging Face Hub 模型搜索结果，显示 200 个已发布的适配器。"></a></p>
 <h1>下一步</h1>
-<p>想训练自己的 Harness 适配器，就去<a href="https://trl-lib-trl-recipes.static.hf.space/recipes/harness-adapters/index.html">TRL 配方</a>。想拿到我们 Harness 适配器的最新发布，关注 <a href="https://huggingface.co/harness-hub">Harness Hub 组织</a>。</p>
-<h3>社区</h3>]]></content:encoded>
+<p>想训练自己的 Harness 适配器，就去<a href="https://trl-lib-trl-recipes.static.hf.space/recipes/harness-adapters/index.html">TRL 配方</a>。想拿到我们 Harness 适配器的最新发布，关注 <a href="https://huggingface.co/harness-hub">Harness Hub 组织</a>。</p>]]></content:encoded>
     </item>
     <item>
       <title>欢迎 Qwen 4：端侧前沿智能</title>
@@ -2616,7 +2620,6 @@ RECIPE=&quot;$(hf download trl-lib/trl-recipes --repo-type space --revision ba85
       <description>原文标题：Welcome Qwen 4: Cutting-edge intelligence on-device</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/5eca8860eaeb&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/5eca8860eaeb&amp;lang=en">English</a></p>
 <h1>欢迎 Qwen 4：端侧前沿智能</h1>
-<p>发布于 2026 年 12 月 4 日</p>
 <p>Alibaba Qwen 团队的 <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B/"><strong>Qwen4-35B-A3B</strong></a> 已在 Hugging Face 发布！</p>
 <p>继 Qwen3.8-Flash-Next 中的架构预览之后，<strong>Qwen4-35B-A3B</strong> 将 Qwen 完整的下一代混合架构设计带入生产应用。这是一款原生多模态 Mixture-of-Experts（MoE）模型，拥有<strong>约 35B 主体参数，每个 token 激活约 3.8B 参数</strong>，另有<strong>约 20.5B 的 Per-Layer N-gram Embedding（PLE）参数</strong>（合计约 56B）。它原生支持<strong>文本、图像和视频</strong>输入，具有 <strong>1M token 上下文窗口</strong>，采用 <strong>Apache-2.0</strong> 许可证。</p>
 <p>我们与 Qwen 团队合作，让 transformers、llama.cpp、Llama App、vLLM、SGLang、MLX、Inference Providers 和 Inference Endpoints 在发布首日就提供支持。本文将介绍其架构的主要特点、运行方法，以及如何针对自己的任务进行微调。</p>
@@ -2783,7 +2786,61 @@ llama cli -hf ggml-org/Qwen4-35B-A3B-GGUF:Q6_K</code></pre>
   --prompt &quot;Explain sparse attention like I am 5&quot; \
   --max-tokens 4096</code></pre>
 <h3>SGLang 和 vLLM</h3>
-<p>建议查阅 <a href="https://docs.sglang.io/cookbook/autoregressive/Qwen/Qwen4-35B-A3B">SGLang 文档</a>与 <a href="https://recipes.vllm.ai/Qwen/Qwen4-35B-A3B">vLLM 文档</a>，了解如何在各自的推理引擎上高效运行该模型。</p>
+<p>Qwen4-35B-A3B 可以通过 vLLM 和 SGLang 的专用 <code>qwen4</code> 镜像运行。下面的配方在一块 NVIDIA H200 141GB 上运行 BF16 checkpoint，启用 MTP 投机解码（2 个候选 token），并开启工具调用和推理。更多配方请参阅 <a href="https://recipes.vllm.ai/Qwen/Qwen4-35B-A3B">vLLM 文档</a>和 <a href="https://docs.sglang.io/cookbook/autoregressive/Qwen/Qwen4-35B-A3B">SGLang 文档</a>。</p>
+<h4>vLLM</h4>
+<pre><code>docker run --gpus all --shm-size 16g -p 8000:8000 \
+    -v ~/.cache/huggingface:/root/.cache/huggingface \
+    -e HF_TOKEN \
+    vllm/vllm-openai:qwen4 \
+    --model Qwen/Qwen4-35B-A3B \
+    --trust-remote-code \
+    --max-model-len auto \
+    --kv-cache-dtype nvfp4 \
+    --attention-config.indexer_kv_dtype fp8 \
+    --enable-auto-tool-choice \
+    --tool-call-parser qwen4 \
+    --reasoning-parser qwen4 \
+    --speculative-config '{&quot;method&quot;: &quot;mtp&quot;, &quot;num_speculative_tokens&quot;: 2, &quot;index_share_for_mtp_iteration&quot;: true}'</code></pre>
+<p>在我们的基准中，这套配置的单请求生成速度约为每秒 330 token（首 token 延迟约 90 ms），64 个并发请求时服务器持续输出约每秒 2,660 token。</p>
+<h4>SGLang</h4>
+<pre><code>docker run --gpus all --shm-size 16g -p 30000:30000 \
+    -v ~/.cache/huggingface:/root/.cache/huggingface \
+    -e HF_TOKEN \
+    lmsysorg/sglang:qwen4 \
+    python3 -m sglang.launch_server \
+    --model-path Qwen/Qwen4-35B-A3B \
+    --host 0.0.0.0 \
+    --port 30000 \
+    --trust-remote-code \
+    --qsa-indexer-dtype fp8_e4m3 \
+    --linear-attn-prefill-backend flashinfer \
+    --linear-attn-decode-backend flashinfer \
+    --linear-attn-verify-backend triton \
+    --mamba-ssm-dtype bfloat16 \
+    --tool-call-parser qwen4 \
+    --reasoning-parser qwen4 \
+    --speculative-algorithm NEXTN \
+    --speculative-num-steps 2 \
+    --speculative-eagle-topk 1 \
+    --speculative-num-draft-tokens 3</code></pre>
+<p>在我们的基准中，这套配置的单请求生成速度约为每秒 260 token（首 token 延迟约 80 ms），64 个并发请求时服务器持续输出约每秒 2,180 token。</p>
+<p>两种服务器均提供 OpenAI 兼容 API，因此可以发送包含文本、图像或视频输入的 Chat Completions 请求，并通过 <code>chat_template_kwargs</code> 调整推理投入程度（<code>xhigh</code>、<code>high</code>、<code>low</code> 或 <code>off</code>；SGLang 使用 30000 端口）：</p>
+<pre><code>curl http://localhost:8000/v1/chat/completions \
+    -H &quot;Content-Type: application/json&quot; \
+    -d '{
+        &quot;model&quot;: &quot;Qwen/Qwen4-35B-A3B&quot;,
+        &quot;messages&quot;: [
+            {
+                &quot;role&quot;: &quot;user&quot;,
+                &quot;content&quot;: [
+                    {&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;What do you see in this image?&quot;},
+                    {&quot;type&quot;: &quot;image_url&quot;, &quot;image_url&quot;: {&quot;url&quot;: &quot;https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/rabbit.png&quot;}}
+                ]
+            }
+        ],
+        &quot;max_tokens&quot;: 1024,
+        &quot;chat_template_kwargs&quot;: {&quot;reasoning_effort&quot;: &quot;low&quot;}
+    }'</code></pre>
 <h2><strong>使用 TRL 对 Qwen 4 进行面向网络防御的强化学习</strong></h2>
 <p>使用 <a href="https://huggingface.co/spaces/trl-lib/trl-recipes-qwen4#/harness-adapters/Qwen4-35B-A3B">Qwen4 harness-adapter 配方</a>，可以训练一个对安全告警进行分流研判、并为每项决策引用证据的模型。</p>
 <h3>流水线</h3>
@@ -2815,36 +2872,229 @@ llama cli -hf ggml-org/Qwen4-35B-A3B-GGUF:Q6_K</code></pre>
 <p>所有 html 文件和视频都可以在<a href="https://huggingface.co/buckets/huggingface-projects/qwen-release-assets">这里</a>找到。</p>
 <p><strong>动画视频</strong></p>
 <p>我们请 Qwen 为自己开发的一款 <a href="https://github.com/merveenoyan/specbench/blob/main/README.md">speculative decoding 基准测试工具</a>制作介绍视频。它采用了 Google 的前端设计 skill 和 Vercel 的网页动画 skill，制作了下方的介绍视频。</p>
+<p><a href="https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/specbench-vid.mp4">观看原始视频</a></p>
 <p><strong>幻灯片</strong></p>
 <p>我们只给了 Qwen4-35B-A3B 这样一条提示，让它制作演示文稿：“制作一套教学幻灯片，介绍 llama app 和 llama.cpp 之间的关系，<a href="https://llama.app/docs/introduction">文档在这里</a>，幻灯片使用与网站相似的品牌风格。”</p>
 <p>Qwen 采用了 frontend-slides skill，并进一步询问信息密度与受众。我们让它为开发者制作一套信息密度较高的幻灯片，它便制作出了下方的幻灯片。</p>
+<p><a href="https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/llama-cpp-app.mp4">观看原始视频</a></p>
 <p><strong>实时场景生成</strong></p>
 <p>我们让 Qwen4-35B-A3B 在不使用任何 skill 的情况下，生成一段以电影镜头般的视角飞越山峦与云海的场景。提示词可在 trace 中找到。</p>
+<p><a href="https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/flight.mp4">观看原始视频</a></p>
+<h2>云端部署</h2>
+<h3>AWS SageMaker AI</h3>
+<p>可以使用 Hugging Face 为 SageMaker 提供的 vLLM 容器（<code>public.ecr.aws/huggingface/huggingface/hubcap:vllm-qwen4</code>）在 Amazon SageMaker AI 上部署 Qwen4-35B-A3B，该容器从 <code>SM_VLLM_*</code> 环境变量中读取 vLLM 参数。由于 SageMaker AI 仅从私有 Amazon ECR 仓库拉取镜像，需要为 Amazon ECR Public 创建拉取缓存规则（每个区域一次），并在自己的账户中缓存镜像：</p>
+<pre><code>aws ecr create-pull-through-cache-rule \
+    --ecr-repository-prefix ecr-public \
+    --upstream-registry-url public.ecr.aws \
+    --region us-east-1
+
+aws ecr batch-get-image \
+    --repository-name ecr-public/huggingface/huggingface/hubcap \
+    --image-ids imageTag=vllm-qwen4 \
+    --region us-east-1</code></pre>
+<p>缓存镜像需要几分钟，并且需要创建 Amazon ECR 仓库和拉取缓存规则的权限。</p>
+<p>下面的配方在 <code>ml.p5.4xlarge</code> 实例（1 块 NVIDIA H100 80GB）上运行 FP8 checkpoint。由于 LMCache 不支持 Qwen4-35B-A3B 的混合注意力层，因此将其禁用：</p>
+<pre><code>import json
+import os
+
+import boto3
+
+region = &quot;us-east-1&quot;
+name = &quot;qwen4-35b-a3b&quot;
+
+sagemaker = boto3.client(&quot;sagemaker&quot;, region_name=region)
+account_id = boto3.client(&quot;sts&quot;).get_caller_identity()[&quot;Account&quot;]
+
+sagemaker.create_model(
+    ModelName=name,
+    ExecutionRoleArn=os.getenv(&quot;SAGEMAKER_ROLE_ARN&quot;),
+    PrimaryContainer={
+        &quot;Image&quot;: f&quot;{account_id}.dkr.ecr.{region}.amazonaws.com/ecr-public/huggingface/huggingface/hubcap:vllm-qwen4&quot;,
+        &quot;Environment&quot;: {
+            &quot;HF_ENABLE_LMCACHE&quot;: &quot;0&quot;,
+            &quot;SM_VLLM_MODEL&quot;: &quot;Qwen/Qwen4-35B-A3B-FP8&quot;,
+            &quot;SM_VLLM_TRUST_REMOTE_CODE&quot;: &quot;true&quot;,
+            &quot;SM_VLLM_MAX_MODEL_LEN&quot;: &quot;auto&quot;,
+            &quot;SM_VLLM_KV_CACHE_DTYPE&quot;: &quot;nvfp4&quot;,
+            &quot;SM_VLLM_ENABLE_AUTO_TOOL_CHOICE&quot;: &quot;true&quot;,
+            &quot;SM_VLLM_TOOL_CALL_PARSER&quot;: &quot;qwen4&quot;,
+            &quot;SM_VLLM_REASONING_PARSER&quot;: &quot;qwen4&quot;,
+            &quot;SM_VLLM_SPECULATIVE_CONFIG&quot;: json.dumps({&quot;method&quot;: &quot;mtp&quot;, &quot;num_speculative_tokens&quot;: 2, &quot;index_share_for_mtp_iteration&quot;: True}),
+        },
+    },
+)
+
+sagemaker.create_endpoint_config(
+    EndpointConfigName=name,
+    ProductionVariants=[
+        {
+            &quot;VariantName&quot;: &quot;AllTraffic&quot;,
+            &quot;ModelName&quot;: name,
+            &quot;InstanceType&quot;: &quot;ml.p5.4xlarge&quot;,
+            &quot;InitialInstanceCount&quot;: 1,
+            &quot;ContainerStartupHealthCheckTimeoutInSeconds&quot;: 1800,
+        }
+    ],
+)
+
+sagemaker.create_endpoint(EndpointName=name, EndpointConfigName=name)
+sagemaker.get_waiter(&quot;endpoint_in_service&quot;).wait(EndpointName=name)</code></pre>
+<h3>Google Cloud</h3>
+<p>你可以使用 <a href="https://github.com/huggingface/gcloud-containers">Hugging Face 为 Google Cloud 提供的 vLLM 容器</a>，在 <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/vllm/use-vllm">Gemini Enterprise Agent Platform</a>（原 Vertex AI）上部署 Qwen4-35B-A3B。下面的配方在 <code>a3-highgpu-2g</code> 实例（2 块 NVIDIA H100 80GB）上运行上述 vLLM 配置。</p>
+<pre><code>pip install google-cloud-aiplatform openai --upgrade</code></pre>
+<pre><code>import os
+
+from google.cloud import aiplatform
+
+aiplatform.init(project=os.getenv(&quot;PROJECT_ID&quot;), location=&quot;us-central1&quot;)
+
+model = aiplatform.Model.upload(
+    display_name=&quot;qwen4-35b-a3b&quot;,
+    serving_container_image_uri=&quot;us-docker.pkg.dev/huggingface-public/containers/vllm:qwen4&quot;,
+    serving_container_args=[
+        &quot;--model=Qwen/Qwen4-35B-A3B&quot;,
+        &quot;--trust-remote-code&quot;,
+        &quot;--max-model-len=auto&quot;,
+        &quot;--kv-cache-dtype=nvfp4&quot;,
+        &quot;--attention-config.indexer_kv_dtype=fp8&quot;,
+        &quot;--enable-auto-tool-choice&quot;,
+        &quot;--tool-call-parser=qwen4&quot;,
+        &quot;--reasoning-parser=qwen4&quot;,
+        '--speculative-config={&quot;method&quot;: &quot;mtp&quot;, &quot;num_speculative_tokens&quot;: 2, &quot;index_share_for_mtp_iteration&quot;: true}',
+        &quot;--tensor-parallel-size=2&quot;,
+    ],
+    serving_container_invoke_route_prefix=&quot;/*&quot;,
+    serving_container_shared_memory_size_mb=192 * 1024,  # weights are downloaded to /dev/shm
+    serving_container_deployment_timeout=3600,
+)
+
+endpoint = aiplatform.Endpoint.create(display_name=&quot;qwen4-35b-a3b&quot;, dedicated_endpoint_enabled=True)
+
+model.deploy(
+    endpoint=endpoint,
+    machine_type=&quot;a3-highgpu-2g&quot;,
+    accelerator_type=&quot;NVIDIA_H100_80GB&quot;,
+    accelerator_count=2,
+    deploy_request_timeout=3600,
+)</code></pre>
+<p>部署完成后，向专用端点发送 OpenAI 兼容请求：</p>
+<pre><code>import google.auth
+from google.auth.transport.requests import Request
+from openai import OpenAI
+
+credentials, _ = google.auth.default(scopes=[&quot;https://www.googleapis.com/auth/cloud-platform&quot;])
+credentials.refresh(Request())
+
+client = OpenAI(
+    base_url=f&quot;https://{endpoint.dedicated_endpoint_dns}/v1/{endpoint.resource_name}/invoke/v1&quot;,
+    api_key=credentials.token,
+)
+
+response = client.chat.completions.create(
+    model=&quot;Qwen/Qwen4-35B-A3B&quot;,
+    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Explain sparse attention like I am 5&quot;}],
+    extra_body={&quot;chat_template_kwargs&quot;: {&quot;reasoning_effort&quot;: &quot;low&quot;}},
+)
+print(response.choices[0].message.content)</code></pre>
+<p>使用结束后，通过 <code>endpoint.delete(force=True)</code> 和 <code>model.delete()</code> 删除资源，以停止支付实例费用。</p>
+<h3>Microsoft Foundry</h3>
+<p><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen4-35B-A3B</a> 和 <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8">Qwen4-35B-A3B-FP8</a> 都已加入 <a href="https://ai.azure.com/nextgen">Microsoft Foundry</a> 上的 Hugging Face 合集，因此可以在自己的 Azure 订阅中部署到托管计算资源上，使用 vLLM 和 OpenAI 兼容 API。</p>
+<p>你可以在 <a href="https://ai.azure.com/nextgen">Microsoft Foundry</a>（Discover &gt; Models，按 Hugging Face 筛选）上部署，也可以使用 Azure SDK for Python 或 <a href="https://github.com/huggingface/hf-azure"><code>hf azure</code></a> CLI 扩展，前提是已有 Microsoft Foundry 资源。下方配方在一块 NVIDIA H200 141GB 上以完整 1M 上下文运行 Qwen4-35B-A3B，启用 MTP、工具调用和推理；在我们的基准中，单请求生成速度约为每秒 315 token（首 token 延迟约 95 ms），在 64 个并发请求下持续输出约每秒 2,590 token。</p>
+<p>Azure SDK for Python</p>
+<pre><code>pip install azure-identity azure-mgmt-cognitiveservices==15.0.0b6 openai</code></pre>
+<pre><code>import os
+
+from azure.identity import DefaultAzureCredential
+from azure.mgmt.cognitiveservices import CognitiveServicesManagementClient
+
+foundry = CognitiveServicesManagementClient(
+    credential=DefaultAzureCredential(),
+    subscription_id=os.getenv(&quot;AZURE_SUBSCRIPTION_ID&quot;),
+)
+
+foundry.managed_compute_deployments.begin_create_or_update(
+    resource_group_name=os.getenv(&quot;AZURE_RESOURCE_GROUP&quot;),
+    account_name=os.getenv(&quot;FOUNDRY_ACCOUNT_NAME&quot;),  # your Microsoft Foundry resource name
+    deployment_name=&quot;qwen--qwen4-35b-a3b&quot;,
+    resource={
+        &quot;sku&quot;: {&quot;name&quot;: &quot;GlobalManagedCompute&quot;, &quot;capacity&quot;: 1},
+        &quot;properties&quot;: {
+            &quot;model&quot;: &quot;azureml://registries/azure-huggingface/models/qwen--qwen4-35b-a3b/versions/1&quot;,
+            &quot;deploymentTemplate&quot;: &quot;azureml://registries/azure-huggingface/deploymenttemplates/qwen--qwen4-35b-a3b--1m-nvidia-h200/labels/latest&quot;,
+            &quot;acceleratorType&quot;: &quot;H200_141GB&quot;,
+            &quot;versionUpgradeOption&quot;: &quot;OnceNewDefaultVersionAvailable&quot;,
+        },
+    },
+).result()
+
+# the API key of your Microsoft Foundry resource, to send requests
+os.environ[&quot;FOUNDRY_API_KEY&quot;] = foundry.accounts.list_keys(
+    resource_group_name=os.getenv(&quot;AZURE_RESOURCE_GROUP&quot;),
+    account_name=os.getenv(&quot;FOUNDRY_ACCOUNT_NAME&quot;),
+).key1</code></pre>
+<p><code>hf azure</code> CLI 扩展</p>
+<pre><code>pip install huggingface_hub openai --upgrade
+hf extensions install huggingface/hf-azure
+
+export AZURE_SUBSCRIPTION_ID=... FOUNDRY_ACCOUNT_NAME=...  # your Microsoft Foundry resource name
+hf azure deploy Qwen/Qwen4-35B-A3B --template 1m-nvidia-h200 --name qwen--qwen4-35b-a3b
+
+# the API key of your Microsoft Foundry resource, to send requests
+export FOUNDRY_API_KEY=$(hf azure accounts keys -o json | jq -r .key1)</code></pre>
+<p>部署完成后，使用 OpenAI Python SDK 发送请求，将部署名称作为模型名称：</p>
+<pre><code>import os
+
+from openai import OpenAI
+
+client = OpenAI(
+    base_url=f&quot;https://{os.getenv('FOUNDRY_ACCOUNT_NAME')}.services.ai.azure.com/openai/v1&quot;,
+    api_key=os.getenv(&quot;FOUNDRY_API_KEY&quot;),
+)
+
+response = client.chat.completions.create(
+    model=&quot;qwen--qwen4-35b-a3b&quot;,
+    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Explain sparse attention like I am 5&quot;}],
+    reasoning_effort=&quot;low&quot;,
+)
+print(response.choices[0].message.content)</code></pre>
+<p>使用结束后删除部署，以停止支付实例费用：</p>
+<p>Azure SDK for Python</p>
+<pre><code>foundry.managed_compute_deployments.begin_delete(
+    resource_group_name=os.getenv(&quot;AZURE_RESOURCE_GROUP&quot;),
+    account_name=os.getenv(&quot;FOUNDRY_ACCOUNT_NAME&quot;),
+    deployment_name=&quot;qwen--qwen4-35b-a3b&quot;,
+).result()</code></pre>
+<p><code>hf azure</code> CLI 扩展</p>
+<pre><code>hf azure deployments delete qwen--qwen4-35b-a3b</code></pre>
+<p>更多细节请参阅 <a href="https://huggingface.co/docs/microsoft-azure">Hugging Face on Microsoft Azure 文档</a>。</p>
+<h3>Inference Endpoints</h3>
+<p>Qwen4-35B-A3B 和 Qwen4-35B-A3B-FP8 都已加入 <a href="https://endpoints.huggingface.co/catalog">Inference Endpoints 目录</a>，因此可使用 <code>hf</code> CLI，通过经过测试的 vLLM 配方在一块 NVIDIA H200 141GB 上部署任一模型：</p>
+<pre><code>pip install huggingface_hub openai --upgrade
+hf endpoints catalog deploy --repo Qwen/Qwen4-35B-A3B --name qwen4-35b-a3b</code></pre>
+<p>如需部署 FP8 checkpoint，请使用 <code>--repo Qwen/Qwen4-35B-A3B-FP8</code>。运行 <code>hf endpoints catalog ls</code> 可列出其他配方，例如 2 块 NVIDIA H200 141GB，再通过 <code>--recipe</code> 选择一个部署。端点运行后，向其发送 OpenAI 兼容请求：</p>
+<pre><code>from huggingface_hub import get_inference_endpoint, get_token
+from openai import OpenAI
+
+endpoint = get_inference_endpoint(&quot;qwen4-35b-a3b&quot;).wait()
+client = OpenAI(base_url=f&quot;{endpoint.url}/v1&quot;, api_key=get_token())
+
+response = client.chat.completions.create(
+    model=&quot;Qwen/Qwen4-35B-A3B&quot;,
+    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Explain sparse attention like I am 5&quot;}],
+    extra_body={&quot;chat_template_kwargs&quot;: {&quot;reasoning_effort&quot;: &quot;low&quot;}},
+)
+print(response.choices[0].message.content)</code></pre>
+<p>使用结束后，运行 <code>hf endpoints delete qwen4-35b-a3b</code> 删除端点。</p>
+<h3>Dell Enterprise Hub</h3>
+<p><a href="https://dell.huggingface.co/authenticated/models/Qwen/Qwen4-35B-A3B">Dell Enterprise Hub</a> 已提供 Qwen4-35B-A3B，以及面向 Dell AI 服务器优化的配方。注意，与上面的选择不同，这是本地部署而非托管云服务，因此需要拥有或能够使用 Dell AI 服务器。要部署模型，先安装 <code>dell-ai</code> CLI：</p>
+<pre><code>pip install dell-ai &amp;&amp; dell-ai login</code></pre>
+<p>然后用它将 Qwen4-35B-A3B 部署到例如搭载 NVIDIA H200 的 Dell PowerEdge XE9680 上：</p>
+<pre><code>dell-ai models deploy --model-id Qwen/Qwen4-35B-A3B \
+    --engine docker \
+    --platform-id xe9680-nvidia-h200 \
+    --gpus 1</code></pre>
 <h2><strong>结语</strong></h2>
-<p>我们很高兴与 Qwen 团队合作推出 Qwen4-35B-A3B：一款适合本地部署的高质量中等规模模型。期待看到你能用它做些什么，欢迎试用，并在评论区告诉我们你的想法！</p>
-<h3>社区</h3>
-<p><img src="https://huggingface.co/avatars/b3072381d4d1166bb3f4a45b5ae545e5.svg" alt=""></p>
-<p>JMS1717</p>
-<p>约 9 小时前</p>
-<p>Qwen 团队干得漂亮！非常期待开始使用它。</p>
-<p><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/69dc19b73114e93a4dc92091/b_GQXkVXbc46fHA6ofSUN.png" alt=""></p>
-<p>red0xx</p>
-<p>约 8 小时前</p>
-<p>Qwen 团队在优秀开放权重模型这方面真是顶尖 🔥 <a href="https://cdn-uploads.huggingface.co/production/uploads/69dc19b73114e93a4dc92091/Q9LUcw58WZLTJcv_GTHWc.jpeg"><img src="https://cdn-uploads.huggingface.co/production/uploads/69dc19b73114e93a4dc92091/Q9LUcw58WZLTJcv_GTHWc.jpeg" alt="df6207c0a57faf0768f55441abb77546-765569543"></a></p>
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/69dc19b73114e93a4dc92091/hOQhuYnJwmZx2i9dN_ki6.gif"><img src="https://cdn-uploads.huggingface.co/production/uploads/69dc19b73114e93a4dc92091/hOQhuYnJwmZx2i9dN_ki6.gif" alt="tuff-phonk-2657383648"></a></p>
-<p><img src="https://huggingface.co/avatars/8a191b61d12bb1d30234b95a4831b997.svg" alt=""></p>
-<p>noodlepop</p>
-<p>约 7 小时前</p>
-<p>也非常感谢你们与 27B 和 inkling 做了对比。做得太棒了，包括我在内的许多人一直非常期待它。</p>
-<p><img src="https://huggingface.co/avatars/14c8421a666b5a6d152c5ef9586c377c.svg" alt=""></p>
-<p>gamooly</p>
-<p>约 7 小时前</p>
-<p>以这个规模来说，真是个出色的模型！</p>
-<p><img src="https://huggingface.co/avatars/de81f6e786a521e7a6c9ef82c456c757.svg" alt=""></p>
-<p>jekkej</p>
-<p>约 3 小时前</p>
-<p>太好了，Qwen 4 27b 呢？</p>
-<h2>本文提到的模型 2</h2>]]></content:encoded>
+<p>我们很高兴与 Qwen 团队合作推出 Qwen4-35B-A3B：一款适合本地部署的高质量中等规模模型。期待看到你能用它做些什么，欢迎试用，并在评论区告诉我们你的想法！</p>]]></content:encoded>
     </item>
     <item>
       <title>Ash：为边缘打造的前沿 Physical AI 模型</title>
@@ -2854,7 +3104,6 @@ llama cli -hf ggml-org/Qwen4-35B-A3B-GGUF:Q6_K</code></pre>
       <description>原文标题：Ash: a leading Physical AI model built for the edge</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/4d233fcb8e86&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/4d233fcb8e86&amp;lang=en">English</a></p>
 <h1>Ash：为边缘打造的前沿 Physical AI 模型</h1>
-<p>Team Article</p>
 <p>机器人的底层控制跑在板载设备上，但驱动这些控制的 AI 模型往往跑不起来。VLA（Vision-Language-Action）模型目前是这类任务的标准做法，实际上就是机器人的“大脑”。它们都在争抢板卡的算力与内存，而这块板卡光是跑控制器的软件栈（运动、感知、电源管理等）就已经够忙了。云端是常见的变通办法，但它把每一次决策都绑在一条网络链路上，既增加延迟，又可能断开。我们的方案？Ash——一个紧凑的 VLA，由我们把 CompactifAI 技术应用到 π0.5 上构建而成；π0.5 是 Physical Intelligence 率先开源的领先机器人模型之一。它有两个版本，Ash-Droid 和 Ash-Libero，都比原模型小约 60%。两者在公开基准上的得分都更高，运行时间少 40-50%，内存只用一半。最重要的是，它能装进一台现成的边缘计算机，而原模型按发布时的状态运行会内存不足。</p>
 <p>模型：<a href="https://huggingface.co/MultiverseComputingCAI/Ash-DROID">Ash-Droid</a> 与 <a href="https://huggingface.co/MultiverseComputingCAI/Ash-LIBERO">Ash-Libero</a>。</p>
 <h2>概览</h2>
@@ -2926,8 +3175,6 @@ llama cli -hf ggml-org/Qwen4-35B-A3B-GGUF:Q6_K</code></pre>
       <description>原文标题：VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/cbe7fe7c43bf&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/cbe7fe7c43bf&amp;lang=en">English</a></p>
 <h1>VisionPsy2：推进端侧 VLM 的十亿参数以下能力前沿</h1>
-<p>团队文章</p>
-<p>发布于 2026 年 12 月 3 日</p>
 <p>今天，Tether AI Research 自豪地宣布推出 VisionPsy2，这是我们新一代的轻量级端侧多模态模型家族。</p>
 <p>在此之前，在边缘设备上运行视觉语言模型，意味着必须在效果差与运行性能差之间二选一。小模型连基础任务都难以胜任，而即使是 2B–4B 参数的模型，也会让移动芯片过热、迅速耗尽电量，并带来难以接受的数秒响应延迟。VisionPsy2 解决了这些问题。</p>
 <p>VisionPsy2 带来了两个专为边缘执行而设计的先进模型：旗舰 <strong>VisionPsy2-850M</strong>，以及经过全新压缩的<strong>超紧凑 VisionPsy2-490M</strong>。它们以全面增强的后训练与失败分析流水线为基础，结合具有严谨依据的几何深度剪枝和词表剪枝，为单位参数所能承载的智能水平树立了新标准。</p>
@@ -3041,16 +3288,7 @@ print(processor.decode(out[0, inputs[&quot;input_ids&quot;].shape[1]:], skip_spe
 <p>[4] Qwen Team.《Qwen3.6-27B》。Hugging Face 模型卡，2026。<a href="https://huggingface.co/Qwen/Qwen3.6-27B">https://huggingface.co/Qwen/Qwen3.6-27B</a></p>
 <p>[5] Rafailov, R., Sharma, A., Mitchell, E., Ermon, S., Manning, C. D., and Finn, C.《Direct Preference Optimization：你的语言模型其实是一个奖励模型》。Advances in Neural Information Processing Systems 36（NeurIPS 2023），2023。<a href="https://arxiv.org/abs/2305.18290">https://arxiv.org/abs/2305.18290</a></p>
 <h2>评测脚注</h2>
-<ul><li>¹ 所有模型均在内部使用相同的 harness、prompt 和设置，在非思考模式下评测。同级别比较采用各模型家族的最新版本。计算总平均分时，MME-Perception 和 MME-Cognition 各计一半权重。</li><li>² Galaxy S26+，所有模型均使用 llama.cpp Q4_0 GGUF，输入为一张 512×512 图像。作答耗时 = 首个 token 耗时 + 128 / 解码吞吐量。内存为峰值驻留集大小。“准确率相当”指平均分高于 66 的模型（Qwen3.5-2B、LFM3-VL-2B、LFM2.5-VL-3B、MiniCPM-V-4.7-1B）。</li><li>³ AlignEval 是我们的内部对齐 benchmark：包含 3,262 道题，涵盖语气、拒绝不可行请求、错误前提、谄媚、多轮对话及格式遵循，由 LLM 评判模型 Qwen3.6-27B 评分。</li></ul>
-<h3>社区</h3>
-<p><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/-VRlbP5P8UmkFVNsSAJlu.jpeg" alt=""></p>
-<p>taniyahunter</p>
-<p>约 12 小时前</p>
-<blockquote>在此之前，在边缘设备上运行视觉语言模型，意味着必须在效果差与运行性能差之间二选一。小模型连基础任务都难以胜任，而即使是 thugtv 2B–4B 参数的模型，也会让移动芯片过热、迅速耗尽电量，并带来难以接受的数秒响应延迟。VisionPsy2 解决了这些问题。</blockquote>
-<h3>VisionPsy2：推进端侧 VLM 的十亿参数以下能力前沿</h3>
-<p>随着越来越多的人希望直接在手机和边缘设备上运行 AI，轻量级视觉语言模型的开发也变得日益重要……Tether AI Research 推出的 VisionPsy2 注重性能、效率和实际日常使用，在这一方向上迈出了有意思的一步。传统上，较小的视觉语言模型难以提供可靠结果，而较大的模型往往需要过多处理能力、消耗大量电量，并造成明显的响应延迟……VisionPsy2 旨在通过将多模态 AI 能力带到设备上来解决这些局限，而不必严重依赖云端处理。</p>
-<p>VisionPsy2 最引人关注的方面之一，是 VisionPsy2-850M 和 VisionPsy2-490M 这两个紧凑的模型版本……两个模型都以边缘执行为设计目标，适合计算资源有限的环境。根据公告，开发流程包括改进的后训练与失败分析流水线，以及几何深度剪枝和词表剪枝技术……这些改进旨在让模型更有能力，同时将参数量保持在十亿以下。这种方法对于希望构建既能理解图像又能理解文本、却不需要强大硬件的应用的开发者来说，可能尤其实用。</p>
-<p>VisionPsy2 值得关注之处，在于它致力于让先进多模态技术更易获取、更为实用……该项目并非仅通过扩大模型来提升性能，而是探索如何借助精细优化和模型压缩，以更少资源取得更好结果。这可能为移动应用、离线 AI 助手、图像理解及其他端侧体验带来新的可能……VisionPsy2-850M 和 VisionPsy2-490M 在真实测试中的表现值得期待，尤其是准确率、响应速度、内存占用和电量消耗方面。总体而言，VisionPsy2 是将强大的视觉语言模型带到小型设备上的一次有意思的进展。</p>]]></content:encoded>
+<ul><li>¹ 所有模型均在内部使用相同的 harness、prompt 和设置，在非思考模式下评测。同级别比较采用各模型家族的最新版本。计算总平均分时，MME-Perception 和 MME-Cognition 各计一半权重。</li><li>² Galaxy S26+，所有模型均使用 llama.cpp Q4_0 GGUF，输入为一张 512×512 图像。作答耗时 = 首个 token 耗时 + 128 / 解码吞吐量。内存为峰值驻留集大小。“准确率相当”指平均分高于 66 的模型（Qwen3.5-2B、LFM3-VL-2B、LFM2.5-VL-3B、MiniCPM-V-4.7-1B）。</li><li>³ AlignEval 是我们的内部对齐 benchmark：包含 3,262 道题，涵盖语气、拒绝不可行请求、错误前提、谄媚、多轮对话及格式遵循，由 LLM 评判模型 Qwen3.6-27B 评分。</li></ul>]]></content:encoded>
     </item>
     <item>
       <title>Molmo 3：为开放的 vision-language model 带来 3D 理解与 grounding 能力</title>
@@ -3060,10 +3298,12 @@ print(processor.decode(out[0, inputs[&quot;input_ids&quot;].shape[1]:], skip_spe
       <description>原文标题：Molmo 3: Bringing 3D understanding and grounding to an open vision-language model</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/c86dc9c84cf7&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/c86dc9c84cf7&amp;lang=en">English</a></p>
 <h1>Molmo 3：为开放的 vision-language model 带来 3D 理解与 grounding 能力</h1>
-<p>企业文章</p>
-<p>发布于 2026 年 12 月 3 日</p>
 <p>📄 <a href="https://allenai.org/papers/molmo3">技术报告</a> | 🤗 <a href="https://huggingface.co/collections/allenai/molmo3">模型与数据</a> | 💻 <a href="https://github.com/allenai/molmo3">代码</a> | 🌐 <a href="https://playground.allenai.org/?model=molmo3-8b">演示</a> | ✨ <a href="https://narrative.allen.ai/molmo3">解读</a></p>
 <p><a href="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/i2iIf2o6N3cByBbJPRd72.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/i2iIf2o6N3cByBbJPRd72.png" alt="Molmo 3 主视觉：深青色背景上，三个线框 3D 立方体由一条粉色虚线轨迹连接，轨迹从可见角点通向被遮挡的点，下方是粉色 Ai2 星形标志与 Molmo 3 字标。"></a></p>
+<p><em><strong>12 月 17 日更新：</strong> Molmo 3 的微调代码现已发布。</em></p>
+<p>我们于 12 月 3 日发布了 Molmo 3 的 4B 和 8B 权重。今天，我们分享了两个模型的<a href="https://github.com/allenai/molmo3">微调代码</a>，便于你使用自己的数据与任务调整 Molmo 3。我们计划于明年年初发布完整训练数据。</p>
+<p>与此同时，阅读<a href="https://allenai.org/papers/molmo3">技术报告</a>，了解我们如何构建这些数据集和每个训练阶段重点发展的能力。欢迎用自己的数据微调 Molmo 3，并分享你的成果。</p>
+<p><em>以下为原始文章。</em></p>
 <p>我们推出了 <a href="https://huggingface.co/collections/allenai/molmo3">Molmo 3</a>：这一 vision-language model 系列开放了权重、数据和代码，将场景几何理解、3D grounding、空间推理与具身推理融为一体，同时保留了 <a href="https://allenai.org/blog/molmo2">Molmo 2</a> 的通用图像和视频理解能力。</p>
 <p>Molmo 3 是 <a href="https://allenai.org/blog/beyond-the-model">Beyond the Model</a> 系列计划四项发布中的最后一项。这项为期一周的开放研究发布计划，旨在提高 AI 的透明度与可问责性。</p>
 <p>vision-language model 可以准确描述图像，却仍可能难以理解图像的 3D 几何关系，例如物体距离有多远，或某个点从另一角度是否可见。这些局限会影响机器人、增强现实和 3D 重建等应用的表现，因为这些应用不仅需要理解图像里有什么，还要理解它们在空间中的位置。</p>
@@ -3131,8 +3371,7 @@ print(processor.decode(out[0, inputs[&quot;input_ids&quot;].shape[1]:], skip_spe
 <h2>使用 Molmo 3 开展开发</h2>
 <p>Molmo 3 将几何感知、visual grounding、空间推理和具身推理整合到一个开放权重、数据和代码的模型中，让研究人员可以检查、调整并在其基础上继续开发。</p>
 <p>除了 4B 和 8B 模型权重，我们还发布了训练数据和代码，其中包括支持 Molmo 3 pointing head 和 segmentation head 的 vLLM 实现。11 个新数据集和 11 项评估基准，为研究空间理解、衡量未来进展提供了更多资源。</p>
-<p>未来，我们希望进一步改进 Molmo 3 的 pointing 与 segmentation 架构，并探索 post-training，以更好地将 Molmo 3 的 3D 和 grounding 能力与推理结合。</p>
-<h3>社区</h3>]]></content:encoded>
+<p>未来，我们希望进一步改进 Molmo 3 的 pointing 与 segmentation 架构，并探索 post-training，以更好地将 Molmo 3 的 3D 和 grounding 能力与推理结合。</p>]]></content:encoded>
     </item>
     <item>
       <title>EVA-Bench 走向多语言：英文分数没告诉你的事</title>
@@ -3392,8 +3631,8 @@ function = &quot;my_package.clean_answer&quot;          # your function that cle
 <p>构建者与新模型互动的速度前所未有；如今 Hugging Face 上最受点赞的模型——2026 年 8 月发布的 <a href="https://huggingface.co/Qwen/Qwen3.8-27B">Qwen 3.8 27B</a>——在不到三个月内获得了近 19k 点赞。同样，2026 年 7 月发布的 <a href="https://huggingface.co/moonshotai/Kimi-K3">Kimi K3</a> 在发布首月出现了垂直式增长。相比之下，在这些 2026 年的发布之前，互动量是稳步攀升后趋于平稳。</p>
 <p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-11.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-11.png" alt="image-11"></a></p>
 <h4>衍生模型与模型构建</h4>
-<p>Qwen 仍是构建者创建衍生模型时最青睐的基础模型，目前衍生模型已超过 170k。</p>
-<p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/derivatives-by-org.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/derivatives-by-org.png" alt="按组织划分的衍生模型"></a></p>
+<p>Qwen 仍是构建者创建衍生模型时最青睐的基础模型，目前衍生模型已超过 180k。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/63a369d98c0c89dcae3b8329/CiWUJH_CU0RF3LK2Akfsc.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/63a369d98c0c89dcae3b8329/CiWUJH_CU0RF3LK2Akfsc.png" alt="按组织划分的衍生模型"></a></p>
 <h4>研究中的开放模型</h4>
 <p>开放权重模型在研究工作中被高度依赖，尤其是在顶级发表平台上。</p>
 <p>在最近一届 NeurIPS、ICLR 和 ICML 上，点名开放权重模型的已发表论文数量多于点名闭源模型的论文，且仅使用开放模型的论文数量是仅使用闭源模型的三倍。</p>
@@ -3415,9 +3654,12 @@ function = &quot;my_package.clean_answer&quot;          # your function that cle
 <p>许可证正演变为一种混合：标准、宽松的许可证（MIT、Apache 2.0）尤其适用于 20B 至 40B 参数之间的小型模型，而定制许可证则用于更大的模型、尤其是超过 1T 参数的模型。在 Kimi-K3、Mistral Large 4 和 <a href="https://huggingface.co/zai-org/GLM-5.3">GLM-5.3</a> 等模型的自定义许可证中，一个常见的例外条款是 model-as-a-service。</p>
 <p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-18.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-18.png" alt="image-18"></a></p>
 <h2>西方（开放）前沿</h2>
-<p>Thinking Machines、Mistral、Meta、NVIDIA 和 Reflection 在秋季发布的西方开放前沿模型浪潮表明，西方开放生态在发布速度上正在加速。Thinking Machines 的 Inkling-2-Mini 创下 Hub 上西方模型最快的首发纪录：13 天内获得 6,921 个点赞，仅四天就突破 1,000 个点赞，并成为 Hub 上第 17 受欢迎的模型。</p>
-<p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-19.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-19.png" alt="image-19"></a></p>
-<p>在历史累计下载量上，NVIDIA 的 Nemotron 3.5 Lightning 以 2.44M 领先，Meta 采用 Apache 许可证的 Muse-Glimmer-30B 以 1.25M 紧随其后。至于最新入局者——Thinking Machines 的两款 Inkling-2 模型均于本月发布——它们尚未来得及积累这样的下载量，但增长轨迹强劲。<a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-20.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-20.png" alt="image-20"></a></p>
+<p>Thinking Machines、Mistral、Meta、NVIDIA 和 Reflection 在秋季发布的西方开放前沿模型浪潮表明，西方开放生态的发布热度正在加速。Thinking Machines 的 Inkling-2-Mini 创下 Hub 上西方模型最快的首发表现，13 天内获得 6,921 个点赞，只用四天就超过 1,000 个点赞，成为 Hub 第 17 名最受点赞的模型。NVIDIA 的 Nemotron 3.5 Transcribe、Google 的 EmbeddingGemma-2 和 Meta 的 Muse-Glimmer-30B 紧随其后。</p>
+<p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/western-likes-launch.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/western-likes-launch.png" alt="西方秋季开放模型首发月热度"></a></p>
+<p>本季末的惊喜是 Amazon 的 Ergo：1.1 万亿参数模型于 12 月 1 日正式发布，成为自 Inkling-2-Mini 以来西方模型获赞速度最快的模型，两者的点赞量都近乎垂直上升，凸显社区热情。</p>
+<p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/western-velocity.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/western-velocity.png" alt="秋季模型发布后的热度趋势"></a></p>
+<p>在累计下载量上，NVIDIA 的 Nemotron 3.5 Lightning 以 244 万次领先，采用 Apache 许可证的 Meta Muse-Glimmer-30B 以 125 万次紧随其后。Thinking Machines 的两款 Inkling-2 新模型本月才发布，尚未来得及积累下载量，但增长势头很强。</p>
+<p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/western-downloads-alltime.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/western-downloads-alltime.png" alt="西方秋季开放模型累计下载量"></a></p>
 <h2><strong>主权</strong></h2>
 <p>开源生态仍是围绕数字主权和主权 AI 讨论的核心。虽然<a href="https://huggingface.co/blog/frimelle/sovereignty-and-open-source">主权 AI</a>是一个<a href="https://hai.stanford.edu/news/ai-sovereigntys-definitional-dilemma">含义分散</a>的概念，但它大体上反映出这样的目标：针对本地语境定制模型以获得更强的表现，对本国数据拥有更强的控制和隐私保护，并对一项关键战略技术拥有更大的国家自主权。Hugging Face 政策团队维护着一份来自世界各国的<a href="https://huggingface.co/collections/hfpolicy/sovereign-ai-projects">热门主权模型</a>合集。我们将主权仓库和模型定义为：在国家或地区政府为寻求对 AI 开发更大的控制权和自主权而提供明确支持、资金或其他直接激励的情况下开发的成果。</p>
 <p>自上一份开源现状报告以来，主权 AI 项目在 Hub 上继续积聚势头，许多主权模型（如下图所示）保持着持久的热度和可观的月度下载量。</p>
@@ -3462,14 +3704,15 @@ function = &quot;my_package.clean_answer&quot;          # your function that cle
 <p>开放挑战赛和黑客松也在把更多科学工作带到 Hub 上。截至 11 月 20 日，我们追踪到 284 个与挑战赛或黑客松关联的科学仓库，高于 2025 年全年的 72 个。这些包括在名称、标签或发布账号中标明某个活动的模型、数据集和 Spaces。一些突出的例子包括 <a href="https://huggingface.co/scrollprize">Vesuvius Challenge</a>，它用 AI 读取碳化的古代卷轴，以及 <a href="https://openadmet-openadmet-expansionrx-challenge.hf.space/">OpenADMET</a>，它已在 Hub 上举办了五次药物发现挑战赛。由 Hugging Face 牵头的新计划 <a href="https://huggingface.co/blog/announcing-project-protostar">Project ProtoStar</a>把同样的方法带到公共资助的研究中，团队将他们的提交内容作为公开数据集分享，并附上复现所需的代码和数据。</p>
 <h2>机器人热潮与新贡献者</h2>
 <p>正如开放数据集部分所示，机器人在过去几个月急剧增长，其中 LeRobot 框架标签占多数，两者均在 2026 年 11 月达到峰值。这可能与 <a href="https://pollen-robotics.com/microduck/">Microduck</a> 于八月的发布以及十月 NVIDIA GTC 上的展示有关；Microduck 使用 LeRobot 作为数据集格式、策略训练框架，以及 Hugging Face Hub 面向视觉和传感器驱动行为的集成层。</p>
-<p><a href="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-33.png"><img src="https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-33.png" alt="image-33"></a></p>
-<p>过去 30 天内下载量最高的两个机器人数据集——AgiBot World 的 AgiBotWorld2026 和北京大学的 Open-HumanWAM-50K——各自下载量均超过 900,000 次；包括 AgiBot、Galaxea、Sharpa、Robbyant（蚂蚁集团）和 Unitree 在内的中国机器人组织，正在公开发布数据集和策略。</p>
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/6413251362e6057cbb6259bd/ZJpvIwVqgNBw2BJfLhjv5.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/6413251362e6057cbb6259bd/ZJpvIwVqgNBw2BJfLhjv5.png" alt="机器人数据集与贡献者趋势"></a></p>
+<p>过去 30 天下载量最高的两个机器人数据集——AgiBot 的 AgiBotWorld2026 和北京大学的 Open-HumanWAM-50K——各自下载超过 90 万次。中国机器人组织 AgiBot、Galaxea、Sharpa、Robbyant（蚂蚁集团）和 Unitree 等正在开放发布数据集与策略。</p>
 <h2>展望未来</h2>
 <p>开放生态在全球 AI 用户、研究人员和企业中持续积聚势头。在未来几个月中，我们预计有几项趋势将成为关键。</p>
 <p>可负担性与能力之间的平衡，将越来越多地驱动个人和组织选择部署哪些模型。开放生态的价值正体现在：在从网络防御到基本业务运营的一系列任务中，以显著更低的成本提供有竞争力的能力。如果这一趋势延续，更多企业和其他组织可能会转向开放生态。</p>
 <p>技术主权问题将继续定义未来几个月全球 AI 的趋势，因为世界各国都在寻求可靠地获取能够在自身监管框架和优先事项内运行的 AI 系统。失去前沿能力模型使用权的前景，已在从韩国到英国引发焦虑，凸显出开放生态如何能够支撑技术主权的目标。</p>
 <p>最后，我们的分析清楚地表明，开源社区将继续成为模型能力评估和 AI 驱动科学研究的核心。开放生态正推动模型评估和协作式科学研究，把数千名研究人员、评估者和开发者围绕开放 benchmark 和可复现科学团结在一起。</p>
 <p>感谢 Hugging Face 社区持续构建 AI 生态的地基 🤗</p>
+<p><em>报告于 12 月 3 日更新，纳入 Amazon 的 <a href="https://huggingface.co/Amazon-FMR/Ergo">Ergo</a>。</em></p>
 <p>如果你要引用这篇博客文章，可以使用以下 BibTeX：</p>
 <pre><code>@misc{hf_state_of_os_fall26,
   author    = {Ian Reynolds and Avijit Ghosh and Brigitte Tousignant and Adina Yakefu and Irene Solaiman},
@@ -3477,11 +3720,7 @@ function = &quot;my_package.clean_answer&quot;          # your function that cle
   booktitle = {Hugging Face Blog},
   year      = {2026},
   url       = {https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026},
-}</code></pre>
-<h2>本文提到的模型 8</h2>
-<h2>本文提到的数据集 4</h2>
-<h2>本文提到的 Spaces 8</h2>
-<h2>本文提到的合集 3</h2>]]></content:encoded>
+}</code></pre>]]></content:encoded>
     </item>
     <item>
       <title>Granite Docling V2：面向端到端文档转换的紧凑视觉语言模型</title>
@@ -3822,6 +4061,7 @@ AGENT=Codex TASKS=&lt;task ids&gt; N_ATTEMPTS=3 N_CONCURRENT=29 scripts/launch_j
 <p>得益于我们与 AWS 的合作，我们有幸获得了一台 Trainium3 机器（<a href="https://aws.amazon.com/ec2/instance-types/trn3/">trn3.48xlarge</a>，64 个 NeuronCore）为期一个月的使用权。这个月的大部分时间，我们都在这台机器上测试 Hugging Face 模型，并让更多模型跑通。</p>
 <p>还剩五天时，我允许自己找点乐子。当你拥有一辆法拉利，总会时不时想把它开上赛道。于是我自问：不如试试生成视频？</p>
 <p>我选了 Lightricks 的 <a href="https://huggingface.co/Lightricks/LTX-2.5-Diffusers">LTX-2.5</a>，它能同时生成视频和声音。到最后，在模型加载完成之后，在机器一半的算力上，生成一段带声音的 10 秒片段需要 22 到 23 秒。结果如下。</p>
+<p><a href="https://huggingface.co/buckets/dacorvo/video-generation/resolve/entertainment/seal.mp4">观看原始视频</a></p>
 <p><em>一只海豹梦见温暖的沙滩。完全在 Trainium3 上生成。</em></p>
 <h2>两个目标</h2>
 <p>我有两个目标。第一个是看看在 Trainium3 上用 <a href="https://github.com/huggingface/diffusers">diffusers</a> 生成视频有多容易。不是示例里那种简单片段：我想按脚本制作短片，更接近真实用例，就像给一部电影打草稿。第二个是性能。我想接近用 CUDA、或用 LTX 自家 API 所能达到的水平。</p>
@@ -3842,16 +4082,20 @@ AGENT=Codex TASKS=&lt;task ids&gt; N_ATTEMPTS=3 N_CONCURRENT=29 scripts/launch_j
 <p>镜头还可以裁剪，或在上面绘制字幕。</p>
 <p>用镜头制作影片的方式类似做动画，有两条路可走。一是连续动作法（straight ahead）：每个镜头紧接着前一个镜头往下做。二是关键姿势法（pose to pose）：先制作关键镜头，直到做出你满意的一个；然后让它之前的镜头结束在它的开头几帧（<code>to</code>）上，让它之后的镜头从它的最后几帧（<code>from</code>）开始。当一部影片层层铺垫推向一个高潮（payoff，即一切都指向的那一刻），这个高潮就是关键镜头。我是靠反复试错找到这个顺序的，并按关键姿势法制作海豹影片，起点是 <code>iceberg</code>。</p>
 <p>高潮是 <code>iceberg</code>：冰山翻了过来，它掀起的浪浇透了海豹。<code>nap</code> 是睡觉的海豹，它结束在 <code>iceberg</code> 的开头 9 帧（<code>to</code>）上，这样海豹、浮冰和冰山一直延续到高潮都保持一致。<code>shake</code> 从 <code>iceberg</code> 的最后 25 帧开始（<code>from</code>）：湿淋淋的海豹抖掉身上的水，扑通趴到浮冰上。<code>dream</code> 是单独制作的，再用一个剪辑把它与其余部分衔接起来。</p>
+<p><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/video-trainium3/shot-chain-diagram.svg" alt="海豹影片的镜头衔接"></p>
 <p>海豹影片的镜头链。作为高潮的 <code>iceberg</code> 最先制作；<code>nap</code> 结束在它的开头 9 帧上，<code>shake</code> 从它的最后 25 帧开始，因此海豹、浮冰和冰山保持一致。</p>
 <p>在 diffusers 这一侧，三条 pipeline 共享 <a href="https://huggingface.co/Lightricks/LTX-2.5-Diffusers">LTX-2.5</a> 的模型。<code>LTX2Pipeline</code> 仅凭 prompt 制作镜头，<code>LTX2ConditionPipeline</code> 制作从其他镜头的帧开始或结束的镜头。这两条 pipeline 遵循模型卡里的两阶段蒸馏配方：先走 8 步，然后由第三条 pipeline <code>LTX2LatentUpsamplePipeline</code> 把 latent 上采样 ×2，再走最后 3 步。</p>
 <p>生成全部由 diffusers 的 pipeline 完成。影片部分是在此之上约 160 行 Python 代码：读取影片文件，对镜头排序，让每个关键帧都在需要它的镜头之前就位，并切出要交接的帧；然后裁剪、加字幕、平衡声音并组装影片。代码在 <a href="https://github.com/dacorvo/video-generation">dacorvo/video-generation</a>。我保留的影片放在 <a href="https://huggingface.co/buckets/dacorvo/video-generation/tree/entertainment">dacorvo/video-generation</a> bucket 里，并附有各自的 JSON 文件：海豹、狐狸和山羊；其中山羊影片裁剪了两个镜头，并在它的高潮画面上画了字幕。</p>
+<p><a href="https://huggingface.co/buckets/dacorvo/video-generation/resolve/entertainment/fox.mp4">观看原始视频</a></p>
 <p><em>狐狸影片：雪中漫步，按“连续动作法”制作：每个镜头紧接着前一个镜头往下做。</em></p>
+<p><a href="https://huggingface.co/buckets/dacorvo/video-generation/resolve/entertainment/goat.mp4">观看原始视频</a></p>
 <p><em>山羊影片：两个被裁剪的镜头，以及在高潮画面上绘制的字幕。</em></p>
 <h2>在 Trainium3 上运行</h2>
 <p>开箱即用时，模型无法在 NeuronCores 上运行：transformer 放不进一个 NeuronCore，而 diffusers 也没有拆分它的方案。第一次跑通的尝试（模型卡里的 pipeline，把 transformer 拆到 4 个核上，外加少量补丁）为一段 10 秒片段耗时约 <strong>5 分 20 秒</strong>，而其中 NeuronCores 实际计算的时间只有约 45 秒。更何况，目标分辨率还遥不可及。</p>
 <p>五天后：</p>
 <table><thead><tr><th>带声音的 10 秒片段</th><th>NeuronCores</th><th>实际耗时</th><th>在 NeuronCores 上的时间</th><th>对比第一次尝试</th></tr></thead><tbody><tr><td>第一次尝试，960×544</td><td>4</td><td>5 分 20 秒</td><td>45 秒</td><td>1×</td></tr><tr><td>优化后，2048×1024（像素约多 4×）</td><td>32</td><td>22 到 23 秒</td><td>15 秒</td><td>14×</td></tr></tbody></table>
 <p>做到这一步花了三类功夫：让模型能在 NeuronCores 上运行（需要张量并行），把它拆分到更多 NeuronCore 上（序列并行），以及让主机跟得上它们。</p>
+<p><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/video-trainium3/parallelism-layout.svg" alt="Trainium3 的 32 核并行布局"></p>
 <p>TP-4 × SP-8：一个片段用上 32 个核。权重按 4 路拆分，每个核分到每一层的一个条带；视频 token 按 8 路拆分，每颗芯片分到片段的一段。</p>
 <p>下面大多数修复都在设备侧，大部分精力也花在那里。而端到端最大的节省来自主机：这是最容易摘的果子，因为浪费显然就出在那里。</p>
 <h3>让它跑起来做了哪些工作</h3>
@@ -3870,8 +4114,10 @@ AGENT=Codex TASKS=&lt;task ids&gt; N_ATTEMPTS=3 N_CONCURRENT=29 scripts/launch_j
 <h2>从影片到世界模型</h2>
 <p>LTX 称 LTX-2.5 为世界模型，机器人技术是其中新兴的用途。机器人、汽车和无人机从摄像头所见内容的视频中学习，而世界模型可以生成更多这类视频，包括那些太罕见或拍摄风险太高的事件。所以我也用同样的代码在真实素材上试了一把：一个镜头可以从真实摄像头片段的第一秒开始，并虚构接下来发生的事。只给一帧不够，因为模型无法从一帧判断物体运动得多快。</p>
 <p>下面是一台 Fourier GR1-T2 人形机器人头部摄像头的画面（片段来自 NVIDIA 的 <a href="https://huggingface.co/datasets/nvidia/PhysicalAI-Robotics-GR00T-GR1">GR1-100</a>），镜头俯视一张桌子。在真实的 6 秒片段里，机器人的左手从盘子里拿起一个橙子，丢进托盘中。模型只看到该片段的第一秒（双手抬起，什么都还没动），其余部分全靠自己虚构。真实发生的情况，与它的虚构并排如下：</p>
+<p><a href="https://huggingface.co/buckets/dacorvo/video-generation/resolve/robotics/gr1-orange/happened-side-by-side.mp4">观看原始视频</a></p>
 <p><em>来自 GR1-T2 人形机器人头部摄像头的真实素材，以及 LTX-2.5 根据其第一秒虚构出的后续。</em></p>
 <p>同样的场景，同样的抓取：模型自行虚构出了抓取动作，并让桌子、双手和水果与真实素材保持一致。更有意思的是那些没有发生的事件。从同一秒开始，只改动 prompt，一个人俯身也去抓那个橙子，然后人手和机器人的手一起把它送到托盘里。五个 take，先是真实素材：</p>
+<p><a href="https://huggingface.co/buckets/dacorvo/video-generation/resolve/robotics/gr1-orange/human-side-by-side.mp4">观看原始视频</a></p>
 <p><em>真实片段，然后是五个生成的 take，内容是一个人帮机器人搬橙子。</em></p>
 <p>在不同 take 里，这个人的手势和时机各不相同，而机器人的手臂会随之调整。这正是它对训练的吸引力：不是片段的一个延续，而是一组延续的分布，每一个都能从其影片文件和 seed 复现。</p>
 <p>该 bucket 的 <a href="https://huggingface.co/buckets/dacorvo/video-generation/tree/robotics">robotics</a> 文件夹里有这五个 take 及其 JSON 文件，还有一个来自暴风雪中汽车前视摄像头的第二个示例（<a href="https://www.boreas.utias.utoronto.ca/">Boreas</a>）；在那里，替代事件是一辆路过的卡车把雪泥甩到镜头上。当要求模型改成让汽车加速时，它保持了原速：prompt 并不能推翻第一秒素材已经暗示的内容。</p>
@@ -3913,6 +4159,7 @@ AGENT=Codex TASKS=&lt;task ids&gt; N_ATTEMPTS=3 N_CONCURRENT=29 scripts/launch_j
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/819f2bb8e324&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=huggingface/819f2bb8e324&amp;lang=en">English</a></p>
 <h1>Swarms、Flocks、Gangs：如何构建、训练与评估多智能体系统</h1>
 <p><em>第一部分：理解 swarm，并训练它们相互通信</em></p>
+<p>继续阅读<a href="https://huggingface.co/blog/training-swarms-part-2">第二篇：评估何时智能体沟通有帮助</a>。</p>
 <p>这是一个写给有抱负读者的、同样有抱负的博客系列。我们（我们、社区、你）想构建自己的 agent swarm，因为它们令人兴奋、富有挑战，而且能力越来越强。更进一步，如果我们能训练自己的 agent 在 swarm 中协作，那会极其酷。如果这些 swarm 用的还是小型、可负担的模型，那酷的程度还会指数级上升。</p>
 <p>这就是本系列要做的事！每篇博客都会包含一些构建 swarm 的背景，以及可以在 Hugging Face Jobs 上运行的可复现示例。本文的示例在两块 H200 上大约需要五个小时，成本约为 $50。</p>
 <p>多智能体系统很难真正跑通。增加 agent 会改变 agent 的上下文、预算，进而改变整个系统的复杂度。通过通信把各 agent 的上下文混在一起，相对于单个 agent 并不是一种内生的性能提升。模型需要通过训练学会通信。我们如何定义模型应该学什么？而当我们要处理许多 agent 时，又该更新哪些模型权重？</p>
@@ -3927,6 +4174,7 @@ AGENT=Codex TASKS=&lt;task ids&gt; N_ATTEMPTS=3 N_CONCURRENT=29 scripts/launch_j
 <p>四次尝试的成本也是四倍。因此更公平的比较是在同等预算下进行：如果四个 agent 各分到总 token 的四分之一，它们还能胜过把这全部 token 都花掉的单个 agent 吗？我们只能通过实测才知道答案，因为这取决于任务、模型以及工作如何划分。</p>
 <blockquote>本系列会一直追问同一个问题：当 agent 之间通信时，它真的有用吗，还是我们只是花了更多算力？</blockquote>
 <p>我们通过下面这个简单的预期来理解那个问题。</p>
+<p><img src="https://huggingface.co/buckets/huggingface/training-swarms-blog-assets/resolve/part-1/expected-scaling.png" alt="等预算下随 agent 数扩展的性能预期"></p>
 <p>图 1。我们想要检验的预期示意：在匹配的预算下比较相互通信的 agent 与独立的 agent。</p>
 <p>我们会把 agent 数量当作一个 scaling 维度，与 token 数和模型规模并列。有时增加 agent 会有帮助，有时协调会消耗掉我们本想省下的预算。关键是把两者都测出来。我们不会从 10,000 个 agent 起步，而是从一个小编队、一个我们能轻松校验的任务开始。</p>
 <h2>多智能体系统与强化学习</h2>
@@ -3944,6 +4192,7 @@ AGENT=Codex TASKS=&lt;task ids&gt; N_ATTEMPTS=3 N_CONCURRENT=29 scripts/launch_j
 <p>这意味着该任务还没有直接检验图 1。每个 agent 都持有其他人需要的信息，因此单个 agent、或者一个不通信的团队，无论重试多少次都无法成功。相反，这个任务检验的是图 1 背后的前提：一个小的共享策略究竟能否学会通信，以及这要花多少 token？后续文章会转向一个单个 agent 就能独立解决的任务，在那里，同等预算的比较才有意义。</p>
 <p>主要的通信工具是 <code>message(to, text)</code>、<code>read_messages()</code> 和 <code>check_notifications()</code>。通知告诉 agent 存在未读消息；读取收件箱后，其内容才可获取。agent 可以发送直接消息，也可以向所有人广播。</p>
 <p>我们使用<strong>一个共享的 Qwen3-0.6B 策略</strong>定义了一个四 agent 系统，各 agent 拥有独立的上下文和私有的输入。我们并不是在训练四个不同的模型。prompt 说明了任务和工具，包括分享各自分配值的必要性。</p>
+<p><img src="https://huggingface.co/buckets/huggingface/training-swarms-blog-assets/resolve/part-1/task-and-training-loop.png" alt="四个 agent 共享策略及训练循环"></p>
 <p>图 2。任务与训练循环。这些私有数字展示的是一个可能成功的 episode；此图不是一段真实记录的对话，也不是关于第 75 次更新时所学协议的主张。</p>
 <h3>团队奖励与每个问题的八次尝试</h3>
 <p>在本文中，<em>team</em> 指一个 episode：四个 agent 对一个问题尝试一次。成功的 team 会获得一份奖励，并按它消耗的 token 数扣减。失败的 team 得到零：</p>
@@ -3954,15 +4203,17 @@ reward = success × (1 − 0.25 × min(1, generated team tokens / 36,864))</code
 <p>举例说明，一个正确的 team 若用掉一半额度，得到 0.875。发送消息没有单独的奖励。激励在于：在解决任务的同时使用更少的生成 token。</p>
 <p>对每一个训练问题，我们收集八次独立的 team 尝试。它们的奖励在该组内做归一化。表现优于组内平均的尝试得到正优势值；表现更差的得到负优势值。同一个 team 中的每个 agent 都会收到该 team 的优势值，包括自己最终答案错误的 agent。</p>
 <p>在 <a href="https://github.com/huggingface/trl">TRL</a> 中，每个 agent 采样出的 token 构成一个训练行。它收到的消息和工具结果提供上下文。loss 先在每个 team 内平均，再在各 team 之间平均，因此更长的对话不会让某个 team 获得更大的权重。</p>
-<blockquote>我们的结果来自原始实验，该实验每次更新使用 256 次 team 尝试（32 个问题 × 每个问题八次尝试）。下面的操作演练使用 TRL 的默认值 --teams-per-update 128，折算下来每次更新约 150 次 team 尝试。</blockquote>
+<blockquote><a href="https://huggingface.co/blog/training-swarms#our-results">我们的结果</a>来自原始实验，该实验每次更新使用 256 次 team 尝试（32 个问题 × 每个问题八次尝试）。<a href="https://huggingface.co/blog/training-swarms#practical-example-train-your-own-swarm">下面的操作演练</a>使用 TRL 的默认值 --teams-per-update 128，折算下来每次更新约 150 次 team 尝试。</blockquote>
 <h3>我们的结果</h3>
 <p>在 75 步之内，训练成功率从 <strong>6.6% 升到 82.3%</strong>（比较最初五次与最后五次更新）。在 checkpoint 75，四 agent 团队解决了 <strong>32 个 held-out 问题中的 26 个（81.25%）</strong>。<a href="https://huggingface.co/papers/2611.08615">论文</a>报告在 200 次更新后四 agent 成功率为 93.2%。</p>
 <p>团队每次尝试使用的 token 也<strong>减少了 37.4%</strong>，从约 13k 降到 8k。这一改善伴随着更活跃的信息共享：尽管总 token 用量下降，每个 team 的广播次数从 2.38 增加到 5.73。</p>
+<p><a href="https://burtenshaw-training-swarms-figures.static.hf.space/training-success.html">训练成功率图</a></p>
 <p>图 3。蓝色曲线描述的是每次更新前收集的、包含 256 次 team 尝试的训练 batch。橙色点是所示更新之后的 held-out 检查结果。</p>
 <p>在训练后期，团队使用的 token 也更少。对比最初五次更新与第 71–75 次更新：</p>
 <table><thead><tr><th><strong>训练指标</strong></th><th><strong>第 1–5 次更新，均值</strong></th><th><strong>第 71–75 次更新，均值</strong></th></tr></thead><tbody><tr><td>成功率</td><td>6.56%</td><td>82.34%</td></tr><tr><td>每个 team 的生成 token 数</td><td>12,826.9</td><td>8,026.0</td></tr><tr><td>每个 team 的消息数</td><td>3.48</td><td>6.28</td></tr><tr><td>每个 team 的广播数</td><td>2.38</td><td>5.73</td></tr><tr><td>每个 agent 发一次广播的 team 占比</td><td>4.06%</td><td>18.20%</td></tr></tbody></table>
 <p>也就是说，在这两个窗口之间，<strong>每个训练 team 的生成 token 数减少了 37.4%</strong>。在第 75 个 batch 本身，每个 team 的均值为 7,624 个 token。这些是训练侧的测量；我们没有为训练后的 checkpoint 保留 held-out 的 token 效率测量。</p>
 <p>注意，token 更少并不意味着消息更少。更多 agent 开始参与，但变得更常见的是广播，而不是直接消息。生成 token 既包括消息正文，也包括推理和工具调用，所以单看消息数量无法告诉我们这个 team 到底产出了多少文本。</p>
+<p><a href="https://burtenshaw-training-swarms-figures.static.hf.space/tokens-and-communication.html">Token 用量与通信模式图</a></p>
 <p>图 4。上：训练 token 用量及其五次更新的滑动均值。下：基于已发送消息事件的互斥通信类别。team 的分类顺序是：先看是否有某个 agent 从不发送，再看是否出现任何直接消息，然后看是否每个 agent 都恰好发送一次广播；剩下的 team 属于重复广播。</p>
 <h3>更多重试，还是一个训练过的团队？</h3>
 <p>没有哪个 agent 能单独解决这个问题，所以与“单个 agent 加上更多重试”最接近的等价物，就是未训练的 team 加上更多重试。训练数据里已经包含了这个比较。每次更新都会为每个问题收集八次尝试，而该任务的答案很容易校验，因此只要八次尝试中有任意一次成功，我们就可以把这个题算作已解决。在训练早期，这个计数给出了未训练 team 的 best-of-8 成功率：</p>

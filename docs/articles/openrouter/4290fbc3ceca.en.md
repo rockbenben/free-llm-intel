@@ -5,15 +5,15 @@ original_title: Response Healing: Reduce JSON Defects by 80%+
 url: https://openrouter.ai/blog/announcements/response-healing-reduce-json-defects-by-80percent
 date: 2025-12-18
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 4a3a280f82dd
+body_sha: 9e3e6b06860b
 ---
 
-# Response Healing: Reduce JSON Defects by 80%+
-
 Alex Atallah ·12/18/2025 · Updated 6/24/2026
+
+![Response Healing: Reduce JSON Defects by 80%+](https://openrouter.ai/blog/images/response-healing-reduce-json-defects-by-80percent.png)
 
 We expect our APIs to have 99.999% uptime. We’d never tolerate a payment processor that failed 2% of the time. So why do we accept LLMs that routinely break JSON syntax in structured output requests?
 

@@ -5,16 +5,14 @@ original_title: OpenRouter Video Generation API: A Code-First Guide
 url: https://openrouter.ai/blog/tutorials/video-generation-api
 date: 2026-08-25
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: cde08478f495
+body_sha: d7a6e43f4a4e
 translator: agent
 ---
 
-# OpenRouter 视频生成 API：代码优先指南
-
-OpenRouter · 2026/8/25 · 更新于 2026/9/24
+![OpenRouter 视频生成 API 指南](https://openrouter.ai/blog/images/video-generation-api.png)
 
 只测试一个模型时，给应用加视频生成功能很简单。复杂之处在于你想换另一个模型试试。每家供应商都可能有自己的端点、请求参数、任务状态、轮询逻辑和输出格式。于是一次简单的模型更换，就变成了又一次需要构建和维护的集成。
 
@@ -36,10 +34,10 @@ OpenRouter · 2026/8/25 · 更新于 2026/9/24
 
 异步 API 把提交和完成分离开来：
 
-- 提交生成请求。
-- 立即收到一个任务 ID。
-- 另行查询任务状态。
-- 生成完成后下载视频。
+1. 提交生成请求。
+2. 立即收到一个任务 ID。
+3. 另行查询任务状态。
+4. 生成完成后下载视频。
 
 模型在后台工作时，你的应用可以继续运行。而且即使进程重启，也能恢复跟踪任务——因为生成挂在一个持久化的任务 ID 上，而不是挂在一条长期连接上。
 
@@ -61,7 +59,7 @@ OpenRouter · 2026/8/25 · 更新于 2026/9/24
 
 ### 通过 OpenRouter 使用一个托管 API
 
-我们在所有受支持的视频模型上保持统一的生成生命周期。无论选的是 Seedance、Veo、Wan 还是目录里的其他模型，应用用的都是同一个 API key、同一个 `POST /api/v1/videos` 端点、同一套任务状态流程和同一个输出获取流程。
+我们在所有受支持的视频模型上保持统一的生成生命周期。无论选的是 Seedance、Veo、Wan 还是目录里的其他模型，应用用的都是同一个 API key、同一个 `POST /api/v1/videos` 端点、同一套任务状态流程和同一个输出获取流程。聊天、图像和嵌入等[其他模态](https://openrouter.ai/blog/insights/every-modality-one-api/)也使用相同基础 URL。
 
 模型之间的能力依然各不相同。有的支持更长的时长，有的提供更多宽高比、更高分辨率、音频生成或供应商专属控制项。我们把这些差异通过 video-model 端点暴露出来，而不是强行让所有模型拥有一样的功能集。
 
@@ -111,7 +109,7 @@ curl "https://openrouter.ai/api/v1/videos/models" \
 
 向 `/api/v1/videos` 发送 POST 请求，带上视频模型，并在请求中包含描述你想要内容的提示词。
 
-`model` 在每个请求里都是必填的，`prompt` 对文生视频是必填的。支持仅用图像输入生成视频的模型可以省略它。当所选模型支持时，你还可以提供可选设置，如时长、分辨率、宽高比、音频生成、参考图像和种子。
+`model` 在每个请求里都是必填的，`prompt` 对文生视频是必填的。支持仅用[图像输入生成视频](https://openrouter.ai/blog/insights/image-to-video-models-compared/)的模型可以省略它。当所选模型支持时，你还可以提供可选设置，如时长、分辨率、宽高比、音频生成、[参考图像](https://openrouter.ai/blog/insights/image-generation-models-compared/)和种子。
 
 整个指南中我们会用同一个提示词：
 
@@ -410,7 +408,7 @@ download_video(completed_job)
 
 分块流式读取响应，可以避免在写盘之前把整个 MP4 加载进内存。
 
-下面是 TypeScript 的等价实现。注意这一版会把下载内容先缓冲到内存而不是流式写盘——对短片没问题，但如果你经常下载长视频或高分辨率视频，值得换成分管流（piped stream）：
+下面是 TypeScript 的等价实现。注意这一版会把下载内容先缓冲到内存而不是流式写盘——对短片没问题，但如果你经常下载长视频或高分辨率视频，值得换成管道流式写入（piped stream）：
 
 ```
 import { writeFile } from "node:fs/promises";
@@ -498,9 +496,9 @@ download_video(completed_job)
 - Seedance 2.0 目前显示支持四到十五秒时长以及更多宽高比。
 - Wan 2.7 目前显示支持两到十秒时长，以及 720p 或 1080p 分辨率。
 
-一个五秒的请求能在 Seedance 和 Wan 上通过校验，但在 Veo 上会失败。这就是为什么你的应用应该在提交请求前查询 `/api/v1/videos/models`，而不是假设某个模型接受的设置换个模型也能用。上面的数字在你依赖它们之前值得再对着那个实时端点复核一遍，因为模型能力确实会变。
+一个五秒的请求能在 Seedance 和 Wan 上通过校验，但在 Veo 上会失败。这就是为什么你的应用应该在提交请求前查询 `/api/v1/videos/models`，而不是假设某个模型接受的设置换个模型也能用。上面的数字在你依赖它们之前值得再对着那个实时端点复核一遍，因为模型能力确实会变。需要超过 15 秒的片段时，[Seedance 2.5 评测](https://openrouter.ai/blog/insights/seedance-2-5-review/)介绍了最长 30 秒、最高 720p 的模型。
 
-同一个端点还暴露模型专属功能的 `allowed_passthrough_parameters`。这些是你允许放进请求 `provider.options` 对象里的键；`provider.options` 以供应商 slug 为键，例如 `provider.options["google-vertex"].parameters`。只有实际服务你请求的那家供应商的 options 会被转发，无法识别的键会被丢弃。例如 Veo 目前列出了 `negativePrompt`、`enhancePrompt` 这类控制项，而 Wan 暴露了 `negative_prompt`、`prompt_extend` 等选项。
+同一个端点还暴露模型专属功能的 `allowed_passthrough_parameters`。这些是你允许放进请求 `provider.options` 对象里的键；该对象以供应商 slug 为键，例如 `provider.options["google-vertex"].parameters`。只有实际服务你请求的那家供应商的 options 会被转发，无法识别的键会被丢弃。例如 Veo 目前列出了 `negativePrompt`、`enhancePrompt` 这类控制项，而 Wan 暴露了 `negative_prompt`、`prompt_extend` 等选项。
 
 ## 上生产之前值得了解的几件事
 
@@ -584,11 +582,11 @@ job-abc123-completed
 
 具体实现怎么写并不重要，重要的是这几条规则：
 
-- 每个任务 ID 在开始轮询之前就要保存。
-- 限制活跃的轮询与下载操作数量。
-- worker 重启后恢复未完成任务。
-- 不要因为应用重启就重新提交任务。
-- 完成的视频要尽快转移到你自己的存储。
+1. 每个任务 ID 在开始轮询之前就要保存。
+2. 限制活跃的轮询与下载操作数量。
+3. worker 重启后恢复未完成任务。
+4. 不要因为应用重启就重新提交任务。
+5. 完成的视频要尽快转移到你自己的存储。
 
 任务 ID 是你的应用与已在进行的生成之间持久的纽带。把它当作应用状态的一部分，而不是只存在于某一个运行中进程里的值。
 
@@ -598,7 +596,7 @@ job-abc123-completed
 
 一旦这套异步生命周期理顺了，模型就变成了一个配置项，而不是架构决策——无论你用的是本文覆盖的三个模型还是以后新增的任何模型。
 
-如果你在选起点，可以[浏览视频模型目录](https://openrouter.ai/collections/video-models)，在锁定一家之前并排看看各家定价与能力。
+如果你在选起点，可以[浏览视频模型目录](https://openrouter.ai/collections/video-models)，在锁定一家之前并排看看各家定价与能力。如果项目也需要静态图片，[图像生成 API 教程](https://openrouter.ai/blog/tutorials/image-generation/)介绍从提示词到本地文件的同类流程。
 
 ## 常见问题
 

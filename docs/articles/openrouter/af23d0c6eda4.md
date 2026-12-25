@@ -5,24 +5,20 @@ original_title: How to Evaluate a RAG Pipeline
 url: https://openrouter.ai/blog/tutorials/rag-evaluation
 date: 2026-12-07
 lang: zh
-captured: 2026-12-07
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 851e74b4da79
+body_sha: aed874b15818
 ---
 
-# 如何评测 RAG 流水线
+![如何评测 RAG 流水线](https://openrouter.ai/blog/images/rag-evaluation.png)
 
-OpenRouter ·12/7/2026
+用户告诉你，你的 RAG 助手给出了错误答案，现在你得弄清原因。可以通过 RAG 评测定位原因。
 
-![如何评测 RAG 流水线](https://openrouter.ai/blog/images/rag-evaluation.png)![如何评测 RAG 流水线](https://openrouter.ai/blog/images/rag-evaluation-dark.png)
+RAG 流水线回答一个问题分两步。首先在你的文档中检索最可能包含答案的短段落。然后把这些段落交给语言模型，由它写出回复。错误的答案可能来自其中任何一步。检索可能漏掉了正确的段落，也可能模型手里有它却仍然答错了。仅凭最终答案，无法可靠地区分检索错误与生成错误。
 
-用户告诉你，你的 RAG bot 给出了错误答案，现在你得弄清原因。RAG 评测就是找出原因的方式。
-
-RAG 流水线回答一个问题分两步。首先在你的文档中检索最可能包含答案的短段落。然后把这些段落交给语言模型，由它写出回复。错误的答案可能来自其中任何一步。检索可能漏掉了正确的段落，也可能模型手里有它却仍然答错了。只看最终答案，你无法判断是哪一种。
-
-我们想知道每一步各该负多少责任，于是做了一个测试。我们为一个虚构的云厂商写了 100 页文档，提出了 215 个事先知道答案的问题，并让它们在 OpenRouter 上经过四个检索模型、四个 reranker 和三个 chat 模型。当模型基于我们的检索结果作答时，11 个错误答案中只有 3 个由检索造成。另外 8 个里，正确的段落已经摆在模型面前。
+我们想知道每一步各该负多少责任，于是做了一个测试。我们为一个虚构的云厂商写了 100 页文档，提出了 215 个事先知道答案的问题，并让它们在 OpenRouter 上经过四个检索模型、四个重排序模型（reranker）和三个聊天模型。当模型基于我们的检索结果作答时，11 个错误答案中只有 3 个由检索造成。另外 8 个里，正确的段落已经摆在模型面前。
 
 本指南展示如何在你自己的流水线上跑同样的测试，并附上我们 2026 年 11 月 19 日那次运行的数字。我们在一个 API key 后面提供 [embeddings](https://openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request)、[reranking](https://openrouter.ai/docs/api/api-reference/rerank/submit-a-rerank-request) 和 chat 模型，并且[每个响应都会告诉你它花了多少](https://openrouter.ai/docs/guides/administration/usage-accounting)，因此你可以替换每一步的模型，同时比较准确率和成本。
 
@@ -31,8 +27,8 @@ RAG 流水线回答一个问题分两步。首先在你的文档中检索最可�
 - 要找出是哪一步出了问题，就单独测试每一步，用你已经知道答案的问题。
 - 检索在 97% 到 99.5% 的问题上把正确段落放进了前 5 条结果。它漏掉的每个问题都只提到了一个错误码。
 - reranker 是第二个模型，会重新排序检索结果，它把正确段落放到第一位的比例是 97% 到 99%，高于原来的 86.5%。
-- 大多数错误答案不是检索问题。当模型基于我们的检索结果作答时，11 个错误答案中有 8 个的 prompt 里已经带着正确段落，通常是因为模型回复的格式。
-- Cohere 的 reranker 每个问题的成本是写出答案的 24 到 78 倍。`mongodb/rerank-3` 的成本低于一次 DeepSeek 或 Haiku 的作答。
+- 大多数错误答案不是检索问题。当模型基于我们的检索结果作答时，11 个错误答案中有 8 个的提示词已包含正确段落，通常是因为模型回复的格式。
+- 在本次测试中，Cohere 重排序模型的单问题成本为生成答案的 24 到 78 倍。`mongodb/rerank-3` 的成本低于一次 DeepSeek 或 Haiku 的作答。
 
 ## 什么是 RAG 评测？
 
@@ -62,7 +58,7 @@ RAG 评测意味着把 RAG 流水线的检索步骤和作答步骤分开测试�
 
 多数 RAG 流水线中的检索使用 embedding 模型。它把每个 chunk 和每个问题变成一串数字，使含义相近的文本得到相近的数字。检索返回数字与问题最接近的 chunk。要给这一步打分，就把每个问题都过一遍检索，记下 gold chunk 落在哪里。两个指标可以概括结果。
 
-- Recall@K 是 gold chunk 出现在前 K 条结果中的问题占比。如果你的流水线给模型送 5 个 chunk，Recall@5 告诉你模型至少在多少个问题上有机会答对。
+- Recall@K 是 gold chunk 出现在前 K 条结果中的问题占比。如果你的流水线给模型送 5 个 chunk，Recall@5 表示多少问题的正确证据已经被送入候选集合，并不等于模型答对的比例。
 - 平均倒数排名（MRR）奖励把 gold chunk 放在靠前的位置。gold chunk 排第一得 1 分，第二得 0.5 分，第三得 0.33 分，依此类推。[MRR](https://en.wikipedia.org/wiki/Mean_reciprocal_rank) 是这些分数的平均值，MRR@10 把前 10 名之外的 chunk 记为 0。
 
 我们用[我们所服务的 embedding 模型](https://openrouter.ai/models?output_modalities=embeddings)中的四个，把 chunk 和问题发到 `POST /api/v1/embeddings`。我们的[embedding 模型排行榜](https://openrouter.ai/rankings/embeddings)展示了开发者最常用的是哪些。下面的百分比是在 200 个有答案的问题上算的。
@@ -151,7 +147,7 @@ def score_rerank(test_set, model="cohere/rerank-4-fast"):
 
 ## 如何评测生成的答案？
 
-用严格的指令把前几条 chunk 发给你的 chat 模型，把它的回复与期望答案比较。然后重跑同样的问题，但这次确保 gold chunk 在 prompt 里，与另外 4 个检索到的 chunk 并列。我们称之为 oracle context。如果模型即使在 oracle context 下也答错某个问题，错就在模型，因为答案就摆在它面前。对于脚本无法打分的长篇自由回答，见我们关于[用 LLM 做裁判](https://openrouter.ai/blog/tutorials/llm-as-a-judge-evaluate-ai-agents/)的指南。
+用严格的指令把前几条 chunk 发给你的 chat 模型，把它的回复与期望答案比较。然后重跑同样的问题，但这次确保 gold chunk 在 prompt 里，与另外 4 个检索到的 chunk 并列。我们称之为 oracle context。如果模型在 oracle context 下仍答错，在本实验的归因规则中就记为生成侧失败；这也可能与提示词、输出格式或上下文中的干扰信息有关。对于脚本无法打分的长篇自由回答，见我们关于[用 LLM 做裁判](https://openrouter.ai/blog/tutorials/llm-as-a-judge-evaluate-ai-agents/)的指南。
 
 我们测试了来自[排行榜](https://openrouter.ai/rankings)的三个热门 [chat 模型](https://openrouter.ai/blog/tutorials/choose-best-ai-model/)：[`deepseek/deepseek-v4.1-flash`](https://openrouter.ai/deepseek/deepseek-v4.1-flash)、[`openai/gpt-6-luna`](https://openrouter.ai/openai/gpt-6-luna) 和 [`anthropic/claude-haiku-5.5`](https://openrouter.ai/anthropic/claude-haiku-5.5)。我们告诉每个模型只依据这些段落作答、只回复数值及其单位，并在段落中没有答案时回复 `NOT_FOUND`。对 200 个可回答问题，只有给出期望值、没有说 `NOT_FOUND`，且对版本陷阱没有同时给出 legacy 值，才算回复正确。对 15 个不可回答的问题，只有回复了 `NOT_FOUND` 才算正确。
 
@@ -169,11 +165,11 @@ def score_rerank(test_set, model="cohere/rerank-4-fast"):
 
 ## 如何找出是哪一阶段在失败？
 
-对每个错误答案，先把不可回答的问题分出来：如果文档不含答案，模型却编了一个而不是弃答，那永远是生成失败（没有 gold chunk 可检索）。对可回答的问题，检查 gold chunk 是否在你发给模型的 chunk 之中。如果缺失，是检索或 reranker 失败。如果在，是模型失败。在我们的运行中，三个模型都对全部 15 个不可回答的问题干净地弃答，因此下面分解中的每个错误都来自可回答的问题。
+对每个错误答案，先把不可回答的问题分出来：如果文档不含答案，模型却编了一个而不是弃答，在这种评估设计中归为生成侧失败（没有 gold chunk 可检索）。对可回答的问题，检查 gold chunk 是否在你发给模型的 chunk 之中。如果缺失，是检索或 reranker 失败。如果在，则归为生成侧失败，再检查提示词、格式约束和模型的实际回答。在我们的运行中，三个模型都对全部 15 个不可回答的问题干净地弃答，因此下面分解中的每个错误都来自可回答的问题。
 
 ![分解图，把可回答问题的 RAG 评测失败归因于检索漏检、rerank 掉出和生成错误（不可回答的弃答失败单独统计）。](https://openrouter.ai/blog/images/rag-evaluation-failure-attribution.png)
 
-错误答案是这样分布的。前三列数字覆盖使用我们检索结果的六次运行，含 reranker 和不含 reranker。最后一列覆盖三次 oracle 运行，我们有意把 gold chunk 放进 prompt，所以那里的每个错误都是模型的。
+错误答案是这样分布的。前三列数字覆盖使用我们检索结果的六次运行，含 reranker 和不含 reranker。最后一列覆盖三次 oracle 运行，我们有意把 gold chunk 放进 prompt，所以那里的每个错误都归为生成侧。
 
 | 模型 | 错误答案（检索结果） | gold chunk 缺失（检索） | gold chunk 存在（生成） | 错误答案（oracle，全为生成） |
 | --- | --- | --- | --- | --- |
@@ -182,7 +178,7 @@ def score_rerank(test_set, model="cohere/rerank-4-fast"):
 | anthropic/claude-haiku-5.5 | 4 | 1 | 3 | 2 |
 | 总计 | 11 | 3 | 8 | 5 |
 
-三个检索失败都是同一个问题 SA-7955，出现在不含 reranker 的那次运行里。每个模型都回复了 `NOT_FOUND`，因为带答案的 chunk 在检索结果中排第 15。只看最终答案，你会以为文档没有覆盖它。加上 reranker 后，三个模型都修好了。
+三个检索失败都是同一个问题 SA-7955，出现在不含 reranker 的那次运行里。每个模型都回复了 `NOT_FOUND`，因为带答案的 chunk 在检索结果中排第 15。只看最终答案，你会以为文档没有覆盖它。加上 reranker 后，三个模型在该测试问题上的回答均恢复正确。
 
 在那六次运行中，另外 8 个错误发生时答案就在 prompt 里，其中 6 个是格式问题，不是读错。oracle 运行又多了 5 个，全是格式问题。所以对这个测试集来说，下一步要改的是给模型的指令。例如，它应当说明当某个值没有单位、或两个套餐给出不同值时该回复什么。
 
@@ -225,7 +221,7 @@ RAG 测试意味着在每次改动你的 chunking、embedding 模型、reranker 
 
 ### RAG 流水线什么样的 Recall@K 算好？
 
-以你发给模型的 chunk 数量为 K，让 Recall@K 接近 100%，因为模型无法回答一个它从未见过 gold chunk 的问题。在我们 OpenRouter 的测试中，`qwen/qwen3-embedding-8b` 的 Recall@5 为 99.5%，意味着它在 200 个可回答问题上漏了 1 个。因此可能拿到的最高分是 215 中的 214。DeepSeek V4.1 Flash 达到了它，另外两个模型因把某些回复格式化错了而没达到，例如在正确的数字后加了 `NOT_FOUND`。
+以你发给模型的 chunk 数量为 K，让 Recall@K 接近 100%，因为当答案必须以指定证据为依据时，未检索到相应段落会限制模型可靠作答的能力。在我们 OpenRouter 的测试中，`qwen/qwen3-embedding-8b` 的 Recall@5 为 99.5%，意味着它在 200 个可回答问题上漏了 1 个。因此按本实验要求基于正确文档证据答题的评分方式，理论上最高为 215 中的 214。DeepSeek V4.1 Flash 达到了它，另外两个模型因把某些回复格式化错了而没达到，例如在正确的数字后加了 `NOT_FOUND`。
 
 ## 下一步
 

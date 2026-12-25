@@ -5,14 +5,16 @@ original_title: Modular: What about Triton and Python eDSLs? (Democratizing AI C
 url: https://www.modular.com/blog/democratizing-ai-compute-part-7-what-about-triton-and-python-edsls
 date: 2025-03-26
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: c6bc5ed42a31
+body_sha: 35fe51ce4244
 ---
 
-# Triton 与 Python eDSL 怎么样？（AI 算力民主化，第 7 篇）
+Chris Lattner
+
+![](https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/695e4a79b797374d248a604c_685b353888942852489677ea_685b353702ee9749d4108bda_a6de9e16970ab4f7de8691755b131cd0.webp)
 
 AI 编译器受制于一个根本性的权衡：它们为了可用性与可扩展性而抽象掉底层细节，但现代 GenAI 工作负载却要求可编程性与硬件控制力才能达到顶级性能。CUDA C++ 提供了这种控制力，但它出了名的笨重难用。与此同时，AI 开发是在 Python 中进行的——于是业界很自然地尝试把 GPU 编程与 Python 撮合到一起，以弥合这一鸿沟。
 
@@ -34,17 +36,18 @@ eDSL 的魔法在于：在 Python 代码运行之前捕获它，并转换成它�
 
 下面是一个简单的 Triton 例子：
 
-Python
-
+```python
 @triton.jit
 def kernel(x_ptr, y_ptr, BLOCK_SIZE: tl.constexpr):
   offs = tl.arange(0, BLOCK_SIZE)
   x = tl.load(x_ptr + offs)
   tl.store(y_ptr + offs, x)
+```
 
-Copy
 
 当 Triton 收到这段代码时，它会把函数解析为一棵**抽象语法树（AST）**，表示函数的结构，包括操作和数据依赖。这种表示让 Triton 能够分析模式、应用优化，并生成执行相同操作的高效 GPU 代码。
+
+![](https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/695e47952167899b4b179dc1_67e2b49a362ad18a723c0297_GPUCode.jpeg)
 
 借助 Python 既有的语法和工具链，eDSL 的创造者可以专注于构建编译器逻辑，而不必从零设计一门带自己解析器、语法和工具链的全新语言。
 
@@ -64,8 +67,7 @@ Copy
 
 这是 eDSL 最令人困惑之处。代码*看起来*像普通 Python，但在关键方面*表现*得不像 Python：
 
-Python
-
+```python
 # Regular Python: This works as expected
 def works():
   kv = dict((i, i * i) for i in range(5))
@@ -78,8 +80,8 @@ def fails():
   kv = dict((i, i * i) for i in range(5))
   # Built-in function sum isn't implemented
   return sum(kv.values())
+```
 
-Copy
 
 为什么？因为 eDSL 并不是在*执行* Python——它在捕获函数并把它转换成别的东西。由它决定支持哪些构造，而许多日常 Python 特性（如动态列表、异常处理或递归）可能根本不能用。这会导致*静默失败*或*晦涩的错误*——你本以为在 Python 里能用的东西突然不行了。
 
@@ -105,8 +107,7 @@ Triton 起步于哈佛大学的 [Philippe Tillet](https://scholar.google.com/cit
 
 传统 GPU 编程迫使开发者以**单个线程**为单位思考，手工管理同步和复杂索引。Triton 通过在**块（block）级别**运作来简化——这正是 GPU 天然的工作粒度——消除了不必要的底层协调：
 
-Python
-
+```python
 @triton.jit
 def simplified_kernel(input_ptr, output_ptr, n_elements, BLOCK_SIZE: tl.constexpr):
     # One line gets us our block position
@@ -114,23 +115,18 @@ def simplified_kernel(input_ptr, output_ptr, n_elements, BLOCK_SIZE: tl.constexp
     # Create indexes for the entire block at once
     offsets = block_start + tl.arange(0, BLOCK_SIZE)
     # Process a whole block of data in one operation
-    data = tl.load(input_ptr + offsets, mask=offsets
-
-<
-
-n_elements)
+    data = tl.load(input_ptr + offsets, mask=offsets < n_elements)
     # No need to worry about thread synchronization
+```
 
-Copy
 
 这个模型抽象掉了线程管理、简化了基本索引，同时也让**利用 TensorCores 容易得多**——正是这些专用硬件贡献了 GPU 的大部分 FLOPS：
 
-Python
-
+```python
 # This simple dot product automatically uses TensorCores when available
 result = tl.dot(matrix_a, matrix_b)
+```
 
-Copy
 
 原本需要**几十行复杂 CUDA 代码**的事情变成了一次函数调用，同时仍能实现高性能。Triton 自动处理数据布局变换和硬件专属优化。
 
@@ -138,13 +134,12 @@ Copy
 
 CUDA 最令人沮丧的方面之一是为多维数据管理复杂的索引计算。Triton 极大地简化了这一点：
 
-Python
-
+```python
 # Simple indexing with broadcast semantics
 row_indices = tl.arange(0, BLOCK_M)[:, None]
 col_indices = tl.arange(0, BLOCK_N)[None, :]
+```
 
-Copy
 
 这些数组操作与 NumPy 类似，但编译后成为无运行时开销的高效 GPU 代码。
 
@@ -154,11 +149,11 @@ Triton 还包含编译器驱动的优化——比如向量化——并支持简�
 
 ## Triton 的短板
 
-Triton 被广泛使用，在某些场景非常成功（例如研究前沿模型训练的研究者和特定用例）。但它在所有应用上并未被广泛采用：尤其是对要求极致效率的 AI 推理场景，它并不好用。此外，[尽管行业领袖多年前就做出预测](https://newsletter.semianalysis.com/p/nvidiaopenaitritonpytorch)，Triton 并未统一生态，也没能挑战 CUDA 的统治。让我们深挖一下：在一切 eDSL 的通用局限（前文已述）之外，Triton 还面临哪些额外挑战。
+Triton 被广泛使用，在某些场景非常成功（例如研究前沿模型训练的研究者和特定用例）。但它在所有应用上并未被广泛采用：尤其是对要求极致效率的 AI 推理场景，它并不好用。此外，[尽管行业领袖多年前就做出预测](https://semianalysis.com/2023/01/16/nvidiaopenaitritonpytorch/)，Triton 并未统一生态，也没能挑战 CUDA 的统治。让我们深挖一下：在一切 eDSL 的通用局限（前文已述）之外，Triton 还面临哪些额外挑战。
 
 ###### **显著的 GPU 性能/TCO 损失（相比 CUDA C++）**
 
-**‍**Triton **用性能换取生产力**[（其作者本人如此解释）](https://youtu.be/WnBG7je7tO4?si=VwRalE1KOPX0k3eo&t=1186)。这让编写 GPU 代码更容易，但也使 Triton 无法达到峰值效率。损失程度不一，但在如今主导 AI 算力的 **NVIDIA H100** 上损失 20% 是常态。
+Triton **用性能换取生产力**[（其作者本人如此解释）](https://youtu.be/WnBG7je7tO4?si=VwRalE1KOPX0k3eo&t=1186)。这让编写 GPU 代码更容易，但也使 Triton 无法达到峰值效率。损失程度不一，但在如今主导 AI 算力的 **NVIDIA H100** 上损失 20% 是常态。
 
 问题在哪？**编译器无法优化得像熟练的 CUDA 开发者一样好，尤其是在当今的高级 GPU 上。**在我数十年的编译器生涯中，从未见过“[**足够聪明的编译器**](https://wiki.c2.com/?SufficientlySmartCompiler)”的神话真正实现！这就是包括 DeepSeek 在内的领先 AI 实验室**在苛刻负载上仍然依赖 CUDA 而非 Triton** 的原因：20% 的差距在 GenAI 中无法承受——在规模化下，这是 10 亿美元云账单与 8 亿美元云账单的区别！
 
@@ -175,6 +170,8 @@ CUDA 的复杂性被**成熟的工具生态**所抵消——Nsight Compute、pro
 ###### **有 GPU 可移植性，却没有性能可移植性或通用性**
 
 用 Triton 写的 GPU 代码，若针对某一款特定 GPU 编写可以跑得“相当快”，但同样的代码换一种 GPU 就跑不快——即便同在 NVIDIA 硬件之间也是如此。例如，针对 **A100** 优化的 Triton 代码在 **H100** 上往往表现糟糕，因为新架构即使要达到 80% 的性能也需要不同的代码结构——Triton 没有把流水线和异步内存传输这类东西抽象掉。
+
+![](https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/695e47952167899b4b179dc6_67e59c944e857865efd4a94d_MemeFry.jpeg)
 
 Triton kernel 需要为新一代 NVIDIA 硬件重写才能释放其性能。
 
@@ -218,11 +215,9 @@ Python eDSL 的使命不是交付最好的性能——而是让编译器开发�
 
 这些 eDSL 只是 NVIDIA 庞大 Python GPU 生态的一部分。在 **GTC 2025** 上，[NVIDIA 说](https://www.nvidia.com/gtc/session-catalog/?tab.catalogallsessionstab=16566177511100015Kus&search=what%27s%20new%20in%20cuda#/session/1726614035480001yvEQ)，*“没有一种万能工具——****你要为工作****选对工具。”* NVIDIA 甚至有一场题为[《用 Python 编写 CUDA kernel 的一千零一种方法》](https://www.nvidia.com/gtc/session-catalog/?tab.catalogallsessionstab=16566177511100015Kus#/session/1727175449007001EIKh)的演讲——光是想到要选对路径就已是噩梦。
 
-据 NVIDIA 称，“没有单一工具对所有应用都是最优的”。（来源：NVIDIA GTC 2025，
+![](https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/695e47952167899b4b179dc9_67e1a27b05acf3e338d1bbe2_Screenshot%25202025-03-22%2520at%252010.44.07%25E2%2580%25AFAM.png)
 
-CUDA: New Features and Beyond
-
-）
+据 NVIDIA 称，“没有单一工具对所有应用都是最优的”。（来源：NVIDIA GTC 2025，[CUDA: New Features and Beyond](https://www.nvidia.com/en-us/on-demand/session/gtc24-s62400/)）
 
 作为一名开发者，我不认为几十个各有微妙取舍的选项能帮到我。我们需要**更少但更好用的工具**——而不是不断增长的取舍清单。NVIDIA 正在**碎片化自己的开发者生态**。
 

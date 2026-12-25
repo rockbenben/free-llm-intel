@@ -5,20 +5,15 @@ original_title: The next phase of enterprise AI
 url: https://openai.com/index/next-phase-of-enterprise-ai
 date: 2026-04-08
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: c73f1d249797
+body_sha: 1833ea6a2edf
 ---
-
-April 8, 2026
-
-Company
 
 # The next phase of enterprise AI
 
 A note from Denise Dresser, Chief Revenue Officer
-
 
 I just wrapped my first 90 days with OpenAI and have had the opportunity to meet with hundreds of our customers. What has struck me most is their immense sense of urgency and readiness. I’ve spent my entire career at the intersection of technology and enterprise transformation, and yet, I have never seen this level of conviction spread so quickly and consistently across industries. These leaders recognize AI as the most consequential shift of their lifetime, and they’re asking us how to reinvent their companies around it.
 
@@ -26,8 +21,8 @@ I also saw that conviction reflected in our business this quarter. Building on o
 
 It’s clear we’re past the experimentation phase. AI is now doing real work, and as a result, every company is grappling with two main questions:
 
-- How do we put the most capable AI to work across the entire business, not just individual copilots and assistants?
-- How do we make AI part of people’s everyday work, so it helps them unlock their full potential?
+1. How do we put the most capable AI to work across the entire business, not just individual copilots and assistants?
+2. How do we make AI part of people’s everyday work, so it helps them unlock their full potential?
 
 These questions will define how companies operate and compete in the years ahead, and that’s what our enterprise strategy is building toward: Frontier as the underlying intelligence layer governing all of a company’s agents, and a unified AI superapp as the primary experience where employees get things done.
 
@@ -35,11 +30,11 @@ OpenAI is uniquely positioned to shape the future of enterprise because we are o
 
 ## Enabling agents company-wide
 
-As we’ve shared before, the world is in a phase of [capability overhang⁠](https://openai.com/index/ai-for-self-empowerment/), where AI models can already do far more than most people and enterprises are using them for today. We are committed to closing that gap by making frontier intelligence usable, trusted, and embedded in how work actually gets done.
+As we’ve shared before, the world is in a phase of [capability overhang](https://openai.com/index/ai-for-self-empowerment/), where AI models can already do far more than most people and enterprises are using them for today. We are committed to closing that gap by making frontier intelligence usable, trusted, and embedded in how work actually gets done.
 
-One thing I hear over and over is that companies are tired of AI point solutions that don’t talk to each other and just create chaos. They want AI to be a unified operating layer for their business, with AI coworkers grounded in their company’s context, connected to internal systems, external data sources, and governed by the right permissions and controls. That is what we’re providing with [OpenAI Frontier⁠](https://openai.com/index/introducing-openai-frontier/), which is helping customers like Oracle, State Farm, and Uber build, deploy, and manage agents company-wide. While other solutions embed agents within a single product or environment, Frontier enables agents to move across a company’s systems and data, working across tools, and continuing to improve over time.
+One thing I hear over and over is that companies are tired of AI point solutions that don’t talk to each other and just create chaos. They want AI to be a unified operating layer for their business, with AI coworkers grounded in their company’s context, connected to internal systems, external data sources, and governed by the right permissions and controls. That is what we’re providing with [OpenAI Frontier](https://openai.com/index/introducing-openai-frontier/), which is helping customers like Oracle, State Farm, and Uber build, deploy, and manage agents company-wide. While other solutions embed agents within a single product or environment, Frontier enables agents to move across a company’s systems and data, working across tools, and continuing to improve over time.
 
-On top of being a research company building frontier models, we’re also a deployment company. We’ve taken what we’ve learned from working directly with hundreds of large enterprises on integrating AI agents and turned it into a scalable foundation. Together with our [Frontier Alliances⁠](https://openai.com/index/frontier-alliance-partners/) partners McKinsey & Company, Boston Consulting Group (BCG), Accenture, and Capgemini, and other partners like Amazon Web Services (AWS), Databricks, and Snowflake, we help enterprises integrate OpenAI’s intelligence into the infrastructure and data ecosystems they already rely on. For example, our [Stateful Runtime Environment⁠](https://openai.com/index/amazon-partnership), which we’re building with AWS, makes it simple for agents to keep context, remember prior work, and operate across a business' tools and data, so it’s far more effective for complex, real-world use cases.
+On top of being a research company building frontier models, we’re also a deployment company. We’ve taken what we’ve learned from working directly with hundreds of large enterprises on integrating AI agents and turned it into a scalable foundation. Together with our [Frontier Alliances](https://openai.com/index/frontier-alliance-partners/) partners McKinsey & Company, Boston Consulting Group (BCG), Accenture, and Capgemini, and other partners like Amazon Web Services (AWS), Databricks, and Snowflake, we help enterprises integrate OpenAI’s intelligence into the infrastructure and data ecosystems they already rely on. For example, our [Stateful Runtime Environment](https://openai.com/index/amazon-partnership), which we’re building with AWS, makes it simple for agents to keep context, remember prior work, and operate across a business' tools and data, so it’s far more effective for complex, real-world use cases.
 
 ## Empowering individuals and teams
 
@@ -55,4 +50,6 @@ My first quarter at OpenAI has made me more convinced than ever that the AI tran
 
 At OpenAI, I feel the commitment at every level, in every function. We are wholeheartedly focused on continuously earning the right to help enterprises – and the people behind them – reinvent their companies for the future of AGI with clarity, confidence, and trust. It’s the opportunity and responsibility of a lifetime, and I couldn’t be more excited about what we’re building with our customers and partners.
 
-- [2026](https://openai.com/news/?tags=2026)
+## Original videos
+
+[First 90 days interview with Denise Dresser](https://player.vimeo.com/video/1181713627?h=c969b41c44)

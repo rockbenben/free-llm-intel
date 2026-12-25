@@ -5,18 +5,16 @@ original_title: How to Connect SillyTavern to OpenRouter (2026 Guide)
 url: https://openrouter.ai/blog/tutorials/sillytavern-openrouter
 date: 2026-06-18
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: ca615ee088fc
+body_sha: 88933b940bb0
 translator: agent
 ---
 
-# 如何将 SillyTavern 连接到 OpenRouter（2026 指南）
+![SillyTavern 与 OpenRouter 配置](https://openrouter.ai/blog/images/sillytavern-openrouter.png)
 
-OpenRouter ·6/18/2026 · 更新于 9/24/2026
-
-想在 SillyTavern 里用多个 AI 模型，通常意味着分别注册 Anthropic、Google、Mistral 等好几家，每家一个账户，往往还有每月 $20 的订阅。一个 OpenRouter key 把这些换成一份额度余额，外加 SillyTavern 一个下拉框里的 70 多家提供商的 [300 多个模型](https://openrouter.ai/models)。很多可以免费开始，五分钟左右就能开聊。
+想在 SillyTavern 里用多个 AI 模型，通常意味着分别注册 Anthropic、Google、Mistral 等好几家，每家一个账户，往往还有每月 $20 的订阅。一个 OpenRouter key 统一管理额度，外加 SillyTavern 一个下拉框里的 80 多家提供商的 [数百个模型](https://openrouter.ai/models)。很多可以免费开始，五分钟左右就能开聊。
 
 本指南讲连接步骤、值得一试的角色扮演模型、真正要紧的设置，以及 SillyTavern 用户最常撞到的错误的修法。同一个 key 在编码 agent 和编辑器里也通用，见[如何把 OpenRouter 接入任意编码 agent](https://openrouter.ai/blog/tutorials/any-coding-agent/)。
 
@@ -24,11 +22,11 @@ OpenRouter ·6/18/2026 · 更新于 9/24/2026
 
 操作都在 SillyTavern 的 API Connections 面板里。目标是让 SillyTavern 指向 OpenRouter、验证 key、选模型，并在长聊之前先发一条测试消息。
 
-- 打开 API Connections 面板（顶栏的插头图标），把 **API Type** 设为 Chat Completion。
-- 把 **Chat Completion Source** 设为 OpenRouter。
-- 点 **Authorize** 通过 OAuth 流程创建 key，或在 [openrouter.ai/settings/keys](https://openrouter.ai/settings/keys) 生成一个、粘贴进 API key 输入框。
-- 点 **Connect**，等 SillyTavern 验证 key。
-- 从下拉框选一个模型，点 **Test Message**。
+1. 打开 API Connections 面板（顶栏的插头图标），把 **API Type** 设为 Chat Completion。
+2. 把 **Chat Completion Source** 设为 OpenRouter。
+3. 点 **Authorize** 通过 OAuth 流程创建 key，或在 [openrouter.ai/settings/keys](https://openrouter.ai/settings/keys) 生成一个、粘贴进 API key 输入框。
+4. 点 **Connect**，等 SillyTavern 验证 key。
+5. 从下拉框选一个模型，点 **Test Message**。
 
 承诺长时间会话之前先把这条测试消息发了。Connect 成功只证明 SillyTavern 能验证你的 key。模型不可用、路由到的提供商服务不了该请求、slug 错了、账户无权访问那个模型、或提示词超出模型上下文窗口时，生成照样会失败。
 
@@ -53,16 +51,16 @@ DeepSeek V3.2 是长场景便宜可靠的默认。想要更放得开、少些过
 
 | 模型 slug | 上下文 | 输入/输出 每 1M | 免费变体 | 适合 |
 | --- | --- | --- | --- | --- |
-| `deepseek/deepseek-v3.2` | 131K | $0.23 / $0.34 | 无 | 长会话的便宜、连贯默认 |
+| `deepseek/deepseek-v3.2` | 164K | $0.28 / $0.42 | 无 | 长会话的便宜、连贯默认 |
 | `deepseek/deepseek-r1-0528` | 164K | $0.50 / $2.15 | 无 | 重推理的场景与规划 |
-| `sao10k/l3.3-euryale-70b` | 131K | $0.65 / $0.75 | 无 | 有性格的 RP 文风加长窗口 |
-| `gryphe/mythomax-l2-13b` | 4K | $0.06 / $0.06 | 无 | 经典廉价主力，上下文极小 |
+| `sao10k/l3.1-euryale-70b` | 131K | $0.85 / $0.85 | 无 | 有性格的 RP 文风加长窗口 |
+| `gryphe/mythomax-l2-13b` | 8K | $0.08 / $0.11 | 无 | 经典廉价主力，上下文极小 |
 | `aion-labs/aion-rp-llama-3.1-8b` | 32K | $0.80 / $1.60 | 无 | 专为角色扮演调校，轻量 |
 | `nousresearch/hermes-4-405b` | 131K | $1.00 / $3.00 | 无 | 复杂角色卡、严格指令遵循 |
-| `z-ai/glm-4.6` | 203K | $0.43 / $1.74 | 无 | 强劲通用模型 |
+| `z-ai/glm-4.6` | 205K | $0.55 / $2.20 | 无 | 强劲通用模型 |
 | `mistralai/mistral-large-2512` | 262K | $0.50 / $1.50 | 无 | 精致的付费选择，较少过滤 |
 
-*价格与上下文窗口于 2026-06-16 对照 OpenRouter 目录核实。每 token 费率会变，长会话前请在模型页面确认。*
+*价格与上下文窗口于 2026-10-20 对照 OpenRouter 目录核实。每 token 费率会变，长会话前请在模型页面确认。*
 
 免费变体会在模型本体不变的情况下来了又走，且上下文窗口经常比付费版小——角色卡开场中途"失忆"通常就是这个原因。围绕任何免费模型搭配置之前，先到 [openrouter.ai/models?q=free](https://openrouter.ai/models?q=free) 确认那个 `:free` slug 还活着。
 
@@ -72,7 +70,7 @@ DeepSeek V3.2 是长场景便宜可靠的默认。想要更放得开、少些过
 
 - 打开流式输出，回复随模型生成逐字出现。
 - 把上下文长度滑杆设为上表中模型的真实窗口。免费变体更小，请以目录页为准，别信第三方教程。
-- 保留回退提供商开启以保可靠性。只有当你要精确控制请求由哪家提供商服务时才关。
+- 保留[提供商回退](https://openrouter.ai/blog/insights/model-routing/)以提高可靠性。只有当你要精确控制请求由哪家提供商服务时才关。
 - 长生命周期角色——大系统提示词或重复的 lorebook 上下文——用[提示词缓存](https://openrouter.ai/docs/guides/best-practices/prompt-caching)。它不会让请求免费，但把跨轮重复输入的成本砍下来。
 
 两个路由后缀写在模型 slug 结尾：`:nitro` 排到最快的提供商，`:floor` 排到最便宜的。两者都对应 OpenRouter 的[提供商路由](https://openrouter.ai/docs/guides/routing/provider-selection)排序项。固定角色卡的长会话，`:floor` 加提示词缓存能实打实地降成本。时间敏感的生成则用 `:nitro`。
@@ -81,7 +79,7 @@ DeepSeek V3.2 是长场景便宜可靠的默认。想要更放得开、少些过
 
 ## 让角色扮演对话保持私密
 
-OpenRouter 的隐私看两层：OpenRouter 存什么，以及服务你请求的提供商存什么。除非你主动开启日志，OpenRouter 不存提示词或响应，但会保留 token 数、延迟这类用量元数据。下游提供商有自己的保留政策——这就是路由控制重要的原因。
+OpenRouter 的隐私看两层：OpenRouter 存什么，以及服务你请求的提供商存什么。原文称除非主动开启日志，或内容被标记需进行 CSAM 相关安全审查，OpenRouter 默认不存提示词或响应，但会保留 token 数、延迟这类用量元数据。下游提供商有自己的保留政策——这就是路由控制重要的原因。
 
 开启[零数据保留](https://openrouter.ai/docs/guides/routing/provider-selection)，按请求或全账户只路由到不存提示词和响应的提供商。OpenRouter 可能对同意记录提示词与补全提供小额折扣；多数角色扮演用户最好保持关闭，别把角色卡和聊天历史暴露进日志。
 

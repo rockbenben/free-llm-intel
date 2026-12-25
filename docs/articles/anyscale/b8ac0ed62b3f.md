@@ -5,18 +5,18 @@ original_title: Massively Parallel Agentic Simulations with Ray
 url: https://anyscale.com/blog/massively-parallel-agentic-simulations-with-ray
 date: 2025-09-10
 lang: zh
-captured: 2026-11-05
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: ef7a8361c5f4
+body_sha: ecb22916ccf8
 ---
 
 # 用 Ray 做大规模并行 agent 模拟
 
 作者：[Philipp Moritz](https://www.anyscale.com/blog?author=philipp-moritz)、[Sumanth Hegde](https://www.anyscale.com/blog?author=sumanth-hegde)、[Tyler Griggs](https://www.anyscale.com/blog?author=tyler-griggs) 和 [Eric Tang](https://www.anyscale.com/blog?author=eric-tang) | 2025 年 9 月 10 日
 
-![用 Ray 做大规模并行 agent 模拟（题图）](https://images.ctfassets.net/xjan103pcp94/7JUCwEieiRvbaHqx1VYRIu/ca861e91b802a5ba8e2919144885bc8f/Screenshot_2025-09-10_at_10.42.26â__AM.png?w=1200)
+![用 Ray 做大规模并行 agent 模拟（题图）](https://images.ctfassets.net/xjan103pcp94/7JUCwEieiRvbaHqx1VYRIu/ca861e91b802a5ba8e2919144885bc8f/Screenshot_2025-09-10_at_10.42.26%C3%A2__AM.png?w=1200)
 
 在自己的笔记本上跑单个 agent、对接一个托管的 model endpoint（比如 ChatGPT、Claude、Gemini，或者某家开源模型的服务商）很容易，但在一个集群上并行跑上万个 agent 则是一大挑战。而对许多少见却非常有用的 LLM 与 agentic 用例来说，它同时也是一项重要前提，包括：
 
@@ -77,9 +77,7 @@ agent scaffold 实现的是 LLM 外围的那层结构，让它能在某个特定
 
 本文使用一个非常简单的数据集，它由 [cpython](https://github.com/python/cpython) 仓库生成。同样的方法可以为许多不同的仓库生成数据集。格式是一个简化版的 swebench 格式，为「跑完整测试套件来做验证」做了优化。我们从仓库里抓取了约 5500 个 issue，找到与之对应的 PR，并抽取出 `base_commit`（即 PR 的父提交）以及 merge_commit（即包含该 PR 代码的那个提交）。数据集在[这里](https://huggingface.co/datasets/pcmoritz/cpython_dataset)，用来抓取数据集的代码在[这里](https://gist.github.com/pcmoritz/fa911ee735a5a8f5329ea7a7c8adc47d)。
 
-![用 Ray 做大规模并行 agent 模拟 图 1](https://images.ctfassets.net/xjan103pcp94/1UmeTbGXQTiMaAhWXTyNPO/91d3b6aee67d7c308b1c5c255ed99a3c/Screenshot_2025-09-09_at_3.58.33â__PM.png)
-
-用 Ray 做大规模并行 agent 模拟 图 1
+![用 Ray 做大规模并行 agent 模拟 图 1](https://images.ctfassets.net/xjan103pcp94/1UmeTbGXQTiMaAhWXTyNPO/91d3b6aee67d7c308b1c5c255ed99a3c/Screenshot_2025-09-09_at_3.58.33%C3%A2__PM.png)
 
 给定 LLM 生成的一个 patch，可以按下面这样验证：
 
@@ -101,20 +99,20 @@ agent scaffold 实现的是 LLM 外围的那层结构，让它能在某个特定
 要在 podman 下运行 `mini-swe-agent`，你可以这样安装 podman：
 
 ```
-1sudo apt-get -y install podman
-2
-3# The following is required if you want to run podman inside of a container
-4sudo cp /usr/share/containers/containers.conf /etc/containers/containers.conf && sudo sed -i 's/^#cgroup_manager = "systemd"/cgroup_manager = "cgroupfs"/' /etc/containers/containers.conf && sudo sed -i 's/^#events_logger = "journald"/events_logger = "file"/' /etc/containers/containers.conf
-5sudo apt-get install containers-storage
-6sudo cp /usr/share/containers/storage.conf /etc/containers/storage.conf
-7sudo sed -i 's/^#ignore_chown_errors = "false"/ignore_chown_errors = "true"/' /etc/containers/storage.conf
-8# Depending on your execution environment (e.g. if some privileges are missing or if you need access to e.g. GPUs), you might also want to add some of the options from https://github.com/containers/podman/issues/20453#issuecomment-1912725982
+sudo apt-get -y install podman
+
+# The following is required if you want to run podman inside of a container
+sudo cp /usr/share/containers/containers.conf /etc/containers/containers.conf && sudo sed -i 's/^#cgroup_manager = "systemd"/cgroup_manager = "cgroupfs"/' /etc/containers/containers.conf && sudo sed -i 's/^#events_logger = "journald"/events_logger = "file"/' /etc/containers/containers.conf
+sudo apt-get install containers-storage
+sudo cp /usr/share/containers/storage.conf /etc/containers/storage.conf
+sudo sed -i 's/^#ignore_chown_errors = "false"/ignore_chown_errors = "true"/' /etc/containers/storage.conf
+# Depending on your execution environment (e.g. if some privileges are missing or if you need access to e.g. GPUs), you might also want to add some of the options from https://github.com/containers/podman/issues/20453#issuecomment-1912725982
 ```
 
 然后在一个检出了 [https://github.com/SWE-agent/mini-swe-agent](https://github.com/SWE-agent/mini-swe-agent) 的目录里，你可以运行
 
 ```
-1uv run --extra full mini-extra swebench --model openai/gpt-5-nano --subset verified --split test --workers 128 --output <output directory>
+uv run --extra full mini-extra swebench --model openai/gpt-5-nano --subset verified --split test --workers 128 --output <output directory>
 ```
 
 要顺利跑通这个特定基准，你应该在 `swebench.yaml` 里设置下面这些参数：在 `environment` 下加上 `executable: "podman"`，以及 `timeout: 3600` 和 `pull_timeout: 1200`。
@@ -130,86 +128,86 @@ agent scaffold 实现的是 LLM 外围的那层结构，让它能在某个特定
 本节给出一个简单却有效的代码示例，用于从 agent 生成 rollout 数据。我们用一个名为 `Engine` 的 actor，在集群里每个节点起一个 `vllm` 或 `sglang` 服务器，然后用 Ray 任务 `generate_rollout`——每个问题描述一个任务——并行地对它跑大量模拟。每个任务都使用来自 [mini-swe-agent](https://github.com/SWE-agent/mini-swe-agent) 的 `swebench-single` 脚本来执行 rollout。这样的设定让推理这一侧保持简单，因为我们直接可以用 vllm 和 `sglang` 的 CLI 来启动推理引擎。另一种做法是用 [Ray Serve LLM](https://docs.ray.io/en/latest/serve/llm/index.html) 中心化地部署 llm engine，把模型暴露成一个所有 agent 都连过去的全局 endpoint；或者用 `sglang` 配 [sglang router](https://docs.sglang.ai/advanced_features/router.html)。
 
 ```
-1import requests
-2import subprocess
-3from pathlib import Path
-4
-5from datasets import load_dataset
-6import ray
-7
-8ENGINE_ADDRESS = "http://127.0.0.1:8000"
-9
-10@ray.remote(num_gpus=8)
-11class Engine:
-12
-13    def __init__(self, model: str):
-14        self.model = model
-15        self.engine_process = subprocess.Popen(
-16            ["/usr/local/bin/uv", "run", "--with", "vllm",
-17             "vllm", "serve", self.model,
-18             "--tensor-parallel-size", "8",
-19             "--max-model-len", "64000", "--enable-expert-parallel",
-20             # You can add --data-parallel-size if you want to use
-21             # data parallel replicas in addition to tensor and expert parallel
-22             "--enable-auto-tool-choice", "--tool-call-parser", "qwen3_coder"],
-23        )
-24
-25        # If you want to use sglang instead, use the following code:
-26        # self.engine_process = subprocess.Popen(
-27        #     ["/usr/local/bin/uv", "run", "--with", "sglang[all]",
-28        #      "-m", "sglang.launch_server",
-29        #      "--model-path", self.model, "--tp-size", "8",
-30        #      "--enable-ep-moe", "--host", "0.0.0.0", "--port", "8000"],
-31        # )
-32
-33    def wait_for_engine(self):
-34        while True:
-35            try:
-36                result = requests.get(ENGINE_ADDRESS + "/health", timeout=10)
-37            except requests.exceptions.ConnectionError:
-38                continue
-39            if result.status_code == 200:
-40                return
-41
-42@ray.remote(num_cpus=1, scheduling_strategy="SPREAD")
-43def generate_rollout(model: str, dataset_name: str, instance_id: str, target_dir: str):
-44    model_path = "hosted_vllm/" + model
-45    target_path = Path(target_dir) / instance_id/ f"{instance_id}.traj.json"
-46    result = subprocess.run(
-47        ["/usr/local/bin/uv", "run", "mini-extra", "swebench-single",
-48         "--model", model_path, "--subset", dataset_name,
-49         "--split", "train", "--instance", instance_id,
-50         "--environment-class", "bubblewrap",
-51         "--output", target_path,
-52        ],
-53        env={
-54            "HOSTED_VLLM_API_BASE": ENGINE_ADDRESS + "/v1",
-55            "LITELLM_MODEL_REGISTRY_PATH": "/mnt/shared_storage/pcmoritz/model_registry.json",
-56        },
-57        capture_output=True,
-58    )
-59    return result
-60
-61# For this example, we use 5 nodes with 8 GPUs each
-62num_shards = 5
-63model = "Qwen/Qwen3-235B-A22B-Instruct-2507-FP8"
-64dataset_name = "pcmoritz/cpython_dataset"
-65dataset = load_dataset(dataset_name, split="train")
-66
-67executors = [Engine.remote(model) for i in range(num_shards)]
-68ray.get([executor.wait_for_engine.remote() for executor in executors])
-69
-70results = []
-71for record in dataset:
-72    result = generate_rollout.remote(
-73        model,
-74        dataset_name,
-75        record["instance_id"],
-76        "/mnt/shared_storage/pcmoritz/rollouts"
-77    )
-78    results.append(result)
-79
-80ray.get(results)
+import requests
+import subprocess
+from pathlib import Path
+
+from datasets import load_dataset
+import ray
+
+ENGINE_ADDRESS = "http://127.0.0.1:8000"
+
+@ray.remote(num_gpus=8)
+class Engine:
+
+    def __init__(self, model: str):
+        self.model = model
+        self.engine_process = subprocess.Popen(
+            ["/usr/local/bin/uv", "run", "--with", "vllm",
+             "vllm", "serve", self.model,
+             "--tensor-parallel-size", "8",
+             "--max-model-len", "64000", "--enable-expert-parallel",
+             # You can add --data-parallel-size if you want to use
+             # data parallel replicas in addition to tensor and expert parallel
+             "--enable-auto-tool-choice", "--tool-call-parser", "qwen3_coder"],
+        )
+
+        # If you want to use sglang instead, use the following code:
+        # self.engine_process = subprocess.Popen(
+        #     ["/usr/local/bin/uv", "run", "--with", "sglang[all]",
+        #      "-m", "sglang.launch_server",
+        #      "--model-path", self.model, "--tp-size", "8",
+        #      "--enable-ep-moe", "--host", "0.0.0.0", "--port", "8000"],
+        # )
+
+    def wait_for_engine(self):
+        while True:
+            try:
+                result = requests.get(ENGINE_ADDRESS + "/health", timeout=10)
+            except requests.exceptions.ConnectionError:
+                continue
+            if result.status_code == 200:
+                return
+
+@ray.remote(num_cpus=1, scheduling_strategy="SPREAD")
+def generate_rollout(model: str, dataset_name: str, instance_id: str, target_dir: str):
+    model_path = "hosted_vllm/" + model
+    target_path = Path(target_dir) / instance_id/ f"{instance_id}.traj.json"
+    result = subprocess.run(
+        ["/usr/local/bin/uv", "run", "mini-extra", "swebench-single",
+         "--model", model_path, "--subset", dataset_name,
+         "--split", "train", "--instance", instance_id,
+         "--environment-class", "bubblewrap",
+         "--output", target_path,
+        ],
+        env={
+            "HOSTED_VLLM_API_BASE": ENGINE_ADDRESS + "/v1",
+            "LITELLM_MODEL_REGISTRY_PATH": "/mnt/shared_storage/pcmoritz/model_registry.json",
+        },
+        capture_output=True,
+    )
+    return result
+
+# For this example, we use 5 nodes with 8 GPUs each
+num_shards = 5
+model = "Qwen/Qwen3-235B-A22B-Instruct-2507-FP8"
+dataset_name = "pcmoritz/cpython_dataset"
+dataset = load_dataset(dataset_name, split="train")
+
+executors = [Engine.remote(model) for i in range(num_shards)]
+ray.get([executor.wait_for_engine.remote() for executor in executors])
+
+results = []
+for record in dataset:
+    result = generate_rollout.remote(
+        model,
+        dataset_name,
+        record["instance_id"],
+        "/mnt/shared_storage/pcmoritz/rollouts"
+    )
+    results.append(result)
+
+ray.get(results)
 ```
 
 在这个实验里，我们把 environment class 设成了 [bubblewrap](https://github.com/SWE-agent/mini-swe-agent/blob/main/src/minisweagent/environments/extra/bubblewrap.py)。这会确保跑在同一台机器上的所有 agent 彼此隔离、也与系统环境隔离。我们还把结果写入一个共享的 NFS 卷，以便下一步做进一步的后处理和筛选。总的来说，把轨迹文件和其他输出文件（比如日志）写到 NFS 是一种有用的模式，它还让我们能对部分运行做 checkpoint，如果生成脚本被重新执行，就能从上次中断的地方接着跑。
@@ -225,143 +223,143 @@ agent scaffold 实现的是 LLM 外围的那层结构，让它能在某个特定
 下面是我们刚描述的验证流程的代码：
 
 ```
-1import json
-2from pathlib import Path
-3import re
-4import subprocess
-5import tempfile
-6
-7from datasets import load_dataset
-8import ray
-9
-10TEST_CMD = """
-11./configure && prlimit --as=34359738368 make test TESTOPTS="\
-12    --ignore test.test_embed.InitConfigTests.test_init_setpythonhome \
-13    --ignore test.test_os.TestScandir.test_attributes \
-14    --ignore test.test_pathlib.test_pathlib.PathSubclassTest.test_is_mount \
-15    --ignore test.test_pathlib.test_pathlib.PathSubclassTest.test_stat \
-16    --ignore test.test_pathlib.test_pathlib.PathTest.test_is_mount \
-17    --ignore test.test_pathlib.test_pathlib.PathTest.test_stat \
-18    --ignore test.test_pathlib.test_pathlib.PosixPathTest.test_is_mount \
-19    --ignore test.test_pathlib.test_pathlib.PosixPathTest.test_stat \
-20    --ignore test.test_pathlib.PathSubclassTest.test_is_mount \
-21    --ignore test.test_pathlib.PathSubclassTest.test_stat \
-22    --ignore test.test_pathlib.PathTest.test_is_mount \
-23    --ignore test.test_pathlib.PathTest.test_stat \
-24    --ignore test.test_pathlib.PosixPathTest.test_is_mount \
-25    --ignore test.test_pathlib.PosixPathTest.test_stat \
-26    --ignore test.test_perf_profiler.* \
-27    --ignore test.test_pdb.PdbTestInline.test_quit \
-28    --ignore test.test_pdb.PdbTestInline.test_quit_after_interact"
-29"""
-30
-31def safe_subprocess_run(path: Path, command: str | list[str], **kwargs):
-32    """Run the command in a subprocess with error handling."""
-33    try:
-34        result = subprocess.run(
-35            command,
-36            text=True,
-37            **kwargs
-38        )
-39    except Exception as e:
-40        with open(path / "tests.exception", "w") as f:
-41            f.write(str(e))
-42        return None
-43    if result.returncode != 0:
-44        if result.stdout:
-45            with open(path / "tests.out", "w") as f:
-46                f.write(result.stdout)
-47        if result.stderr:
-48            with open(path / "tests.err", "w") as f:
-49                f.write(result.stderr)
-50        return None
-51    return result
-52
-53def run_tests(path: Path, instance: dict[str, str], trajectory: dict):
-54    with tempfile.TemporaryDirectory() as working_dir:
-55        # check out the repository at the base_commit
-56        if not safe_subprocess_run(
-57            path,
-58            f"git init && git remote add origin https://github.com/{instance['repo']} && "
-59            f"git fetch --depth 1 origin {instance['merge_commit']} && "
-60            f"git fetch --depth 1 origin {instance['base_commit']} && git checkout FETCH_HEAD && cd ..",
-61            shell=True,
-62            cwd=working_dir,
-63            capture_output=True,
-64        ):
-65            return
-66        # apply patch from the submission
-67        if trajectory["info"]["submission"]
-68            with tempfile.NamedTemporaryFile(mode="w", delete=False) as f:
-69                f.write(trajectory["info"]["submission"])
-70            print(f"wrote submission patch to {f.name}")
-71            if not safe_subprocess_run(
-72                path,
-73                ["git", "apply", "--exclude", "Lib/test/*", f.name],
-74                cwd=working_dir,
-75                capture_output=True,
-76            ):
-77                return
-78        # apply patches from the PR merge commit (tests only)
-79        result = safe_subprocess_run(
-80            path,
-81            ["git", "diff", instance["base_commit"], instance["merge_commit"]],
-82            cwd=working_dir,
-83            capture_output=True,
-84        )
-85        if not result:
-86            return
-87        if result.stdout != "":
-88            with tempfile.NamedTemporaryFile(mode="w", delete=False) as f:
-89                f.write(result.stdout)
-90            print(f"wrote test patch to {f.name}")
-91            if not safe_subprocess_run(
-92                path,
-93                ["git", "apply", "--include", "Lib/test/*", f.name],
-94                cwd=working_dir,
-95                capture_output=True,
-96            ):
-97                return
-98        # run full test suite
-99        with open(path / "tests.log", "w") as f:
-100            result = safe_subprocess_run(
-101                path,
-102                TEST_CMD,
-103                shell=True,
-104                cwd=working_dir,
-105                stdout=f,
-106                stderr=subprocess.STDOUT,
-107            )
-108            if not result:
-109                return
-110            return {"path": str(path), "exit_code": result.returncode}
-111
-112@ray.remote(num_cpus=1)
-113def run_tests_safe(path: Path, instance: dict[str, str], trajectory: dict):
-114    try:
-115        # Note: We don't actually use the return values here, instead we
-116        # parse the test run log file to determine if the tests passed or not
-117        return run_tests(path, instance, trajectory)
-118    except Exception:
-119        return
-120
-121instances = load_dataset("pcmoritz/cpython_dataset", split="train")
-122results = []
-123
-124for path in Path('/mnt/shared_storage/pcmoritz/rollouts').iterdir():
-125    if path.is_dir():
-126        json_file = path / f"{path.name}.traj.json"
-127        if not json_file.exists():
-128            continue
-129        with open(json_file, 'r') as f:
-130            trajectory = json.load(f)
-131            instance = instances.filter(lambda x: x['instance_id'] == path.name)[0]
-132            if trajectory["info"]["submission"] and re.search(r'Binary files .+ and .+ differ', trajectory["info"]["submission"]):
-133                print(f"skipping instance {instance}")
-134                continue
-135            results.append(run_tests_safe.remote(path, instance, trajectory))
-136
-137ray.get(results)
+import json
+from pathlib import Path
+import re
+import subprocess
+import tempfile
+
+from datasets import load_dataset
+import ray
+
+TEST_CMD = """
+./configure && prlimit --as=34359738368 make test TESTOPTS="\
+    --ignore test.test_embed.InitConfigTests.test_init_setpythonhome \
+    --ignore test.test_os.TestScandir.test_attributes \
+    --ignore test.test_pathlib.test_pathlib.PathSubclassTest.test_is_mount \
+    --ignore test.test_pathlib.test_pathlib.PathSubclassTest.test_stat \
+    --ignore test.test_pathlib.test_pathlib.PathTest.test_is_mount \
+    --ignore test.test_pathlib.test_pathlib.PathTest.test_stat \
+    --ignore test.test_pathlib.test_pathlib.PosixPathTest.test_is_mount \
+    --ignore test.test_pathlib.test_pathlib.PosixPathTest.test_stat \
+    --ignore test.test_pathlib.PathSubclassTest.test_is_mount \
+    --ignore test.test_pathlib.PathSubclassTest.test_stat \
+    --ignore test.test_pathlib.PathTest.test_is_mount \
+    --ignore test.test_pathlib.PathTest.test_stat \
+    --ignore test.test_pathlib.PosixPathTest.test_is_mount \
+    --ignore test.test_pathlib.PosixPathTest.test_stat \
+    --ignore test.test_perf_profiler.* \
+    --ignore test.test_pdb.PdbTestInline.test_quit \
+    --ignore test.test_pdb.PdbTestInline.test_quit_after_interact"
+"""
+
+def safe_subprocess_run(path: Path, command: str | list[str], **kwargs):
+    """Run the command in a subprocess with error handling."""
+    try:
+        result = subprocess.run(
+            command,
+            text=True,
+            **kwargs
+        )
+    except Exception as e:
+        with open(path / "tests.exception", "w") as f:
+            f.write(str(e))
+        return None
+    if result.returncode != 0:
+        if result.stdout:
+            with open(path / "tests.out", "w") as f:
+                f.write(result.stdout)
+        if result.stderr:
+            with open(path / "tests.err", "w") as f:
+                f.write(result.stderr)
+        return None
+    return result
+
+def run_tests(path: Path, instance: dict[str, str], trajectory: dict):
+    with tempfile.TemporaryDirectory() as working_dir:
+        # check out the repository at the base_commit
+        if not safe_subprocess_run(
+            path,
+            f"git init && git remote add origin https://github.com/{instance['repo']} && "
+            f"git fetch --depth 1 origin {instance['merge_commit']} && "
+            f"git fetch --depth 1 origin {instance['base_commit']} && git checkout FETCH_HEAD && cd ..",
+            shell=True,
+            cwd=working_dir,
+            capture_output=True,
+        ):
+            return
+        # apply patch from the submission
+        if trajectory["info"]["submission"]
+            with tempfile.NamedTemporaryFile(mode="w", delete=False) as f:
+                f.write(trajectory["info"]["submission"])
+            print(f"wrote submission patch to {f.name}")
+            if not safe_subprocess_run(
+                path,
+                ["git", "apply", "--exclude", "Lib/test/*", f.name],
+                cwd=working_dir,
+                capture_output=True,
+            ):
+                return
+        # apply patches from the PR merge commit (tests only)
+        result = safe_subprocess_run(
+            path,
+            ["git", "diff", instance["base_commit"], instance["merge_commit"]],
+            cwd=working_dir,
+            capture_output=True,
+        )
+        if not result:
+            return
+        if result.stdout != "":
+            with tempfile.NamedTemporaryFile(mode="w", delete=False) as f:
+                f.write(result.stdout)
+            print(f"wrote test patch to {f.name}")
+            if not safe_subprocess_run(
+                path,
+                ["git", "apply", "--include", "Lib/test/*", f.name],
+                cwd=working_dir,
+                capture_output=True,
+            ):
+                return
+        # run full test suite
+        with open(path / "tests.log", "w") as f:
+            result = safe_subprocess_run(
+                path,
+                TEST_CMD,
+                shell=True,
+                cwd=working_dir,
+                stdout=f,
+                stderr=subprocess.STDOUT,
+            )
+            if not result:
+                return
+            return {"path": str(path), "exit_code": result.returncode}
+
+@ray.remote(num_cpus=1)
+def run_tests_safe(path: Path, instance: dict[str, str], trajectory: dict):
+    try:
+        # Note: We don't actually use the return values here, instead we
+        # parse the test run log file to determine if the tests passed or not
+        return run_tests(path, instance, trajectory)
+    except Exception:
+        return
+
+instances = load_dataset("pcmoritz/cpython_dataset", split="train")
+results = []
+
+for path in Path('/mnt/shared_storage/pcmoritz/rollouts').iterdir():
+    if path.is_dir():
+        json_file = path / f"{path.name}.traj.json"
+        if not json_file.exists():
+            continue
+        with open(json_file, 'r') as f:
+            trajectory = json.load(f)
+            instance = instances.filter(lambda x: x['instance_id'] == path.name)[0]
+            if trajectory["info"]["submission"] and re.search(r'Binary files .+ and .+ differ', trajectory["info"]["submission"]):
+                print(f"skipping instance {instance}")
+                continue
+            results.append(run_tests_safe.remote(path, instance, trajectory))
+
+ray.get(results)
 ```
 
 我们发现在跑这些模拟时，有几个技巧很有用：
@@ -373,18 +371,16 @@ agent scaffold 实现的是 LLM 外围的那层结构，让它能在某个特定
 要准备软件工程的依赖（例如本例里编译 `python3` 所需的依赖），你可以用一个 container file，里面写这样的命令：
 
 ```
-1RUN sudo sed -i 's/# deb-src/deb-src/' /etc/apt/sources.list
-2RUN sudo apt update
-3RUN sudo apt build-dep -y python3
+RUN sudo sed -i 's/# deb-src/deb-src/' /etc/apt/sources.list
+RUN sudo apt update
+RUN sudo apt build-dep -y python3
 ```
 
 - 我们发现，把初始问题描述用一个 huggingface dataset 的形式标准化非常有用；然后为每个问题实例在 NFS 上建一个文件夹，随着处理推进到不同阶段（在我们的例子里是生成 rollout 与给 rollout 打分），把额外的输出陆续写进去。
 
 Anyscale 的任务 dashboard 为你提供了一种便捷的方式来监控 agent 的执行：
 
-![Anyscale dashboard](https://images.ctfassets.net/xjan103pcp94/BLyVfRozKV2VlNrQrHJNo/9d5cdea359205b0fe2e048feb26cef05/Screenshot_2025-08-19_at_12.14.46â__PM.png)
-
-Anyscale dashboard
+![Anyscale dashboard](https://images.ctfassets.net/xjan103pcp94/BLyVfRozKV2VlNrQrHJNo/9d5cdea359205b0fe2e048feb26cef05/Screenshot_2025-08-19_at_12.14.46%C3%A2__PM.png)
 
 借助 dashboard 的 metrics 页面，你还能判断是哪类资源成了执行的瓶颈（例如磁盘吞吐、网络吞吐、CPU 或 GPU 的显存容量、CPU 或 GPU 的计算吞吐），从而为你的具体负载挑选最合适的实例类型，或者对 CPU 这类资源做超额订阅。
 
@@ -417,23 +413,23 @@ Mini-SWE-Agent 与 SkyRL 的集成可以在[这里](https://github.com/NovaSky-A
 从整体上看，我们实现了一个 `MiniSweAgentGenerator`，用一个自定义的 `generate` 方法来生成一批轨迹：
 
 ```
-1class MiniSweAgentGenerator(SkyRLGymGenerator):
-2	async def generate_trajectory(self, prompt, ...): 
-3		...
-4	async def generate(self, generator_input: GeneratorInput) -> GeneratorOutput:
-5		...
-6		prompts = generator_input["prompts"]
-7		env_extras = generator_input["env_extras"]
-8		tasks = []
-9		for i in range(len(prompts)):
-10	           tasks.append(
-11	               self.generate_trajectory(
-12	                  prompts[i],
-13	                  env_extras[i],
-14	               )
-15	           )
-16
-17	       all_outputs = await asyncio.gather(*tasks)
+class MiniSweAgentGenerator(SkyRLGymGenerator):
+	async def generate_trajectory(self, prompt, ...):
+		...
+	async def generate(self, generator_input: GeneratorInput) -> GeneratorOutput:
+		...
+		prompts = generator_input["prompts"]
+		env_extras = generator_input["env_extras"]
+		tasks = []
+		for i in range(len(prompts)):
+	           tasks.append(
+	               self.generate_trajectory(
+	                  prompts[i],
+	                  env_extras[i],
+	               )
+	           )
+
+	       all_outputs = await asyncio.gather(*tasks)
 ```
 
 在 `generate_trajectory` 里，我们启动一个 Ray 任务，为给定的实例生成一条轨迹并做评估。更具体地说，它包括以下内容：
@@ -446,28 +442,28 @@ Mini-SWE-Agent 与 SkyRL 的集成可以在[这里](https://github.com/NovaSky-A
 从整体上看，代码大致如下：
 
 ```
-1@ray.remote(num_cpus=0.01)
-2def init_and_run(instance: dict, litellm_model_name: str, sweagent_config: dict, data_source):
-3    model = get_model(litellm_model_name, sweagent_config.get("model", {}))
-4    error = None
-5    try:
-6        env = get_sb_environment(sweagent_config, instance, data_source)
-7        agent = DefaultAgent(model, env, **sweagent_config.get("agent", {}))
-8        exit_status, model_patch = agent.run(instance["problem_statement"])
-9        eval_result = evaluate_trajectory(instance, model_patch, sweagent_config, data_source)
-10    except Exception as e:
-11        error = str(e)
-12    return agent.messages, eval_result, error
-13
-14class MiniSweAgentGenerator(SkyRLGymGenerator):
-15    async def generate_trajectory(self, prompt, env_extras, ...):
-16        messages, eval_result, error = init_and_run.remote(
-17            env_extras["instance"], 
-18            litellm_model_name, 
-19            sweagent_config, 
-20            data_source
-21        )
-22        ...
+@ray.remote(num_cpus=0.01)
+def init_and_run(instance: dict, litellm_model_name: str, sweagent_config: dict, data_source):
+    model = get_model(litellm_model_name, sweagent_config.get("model", {}))
+    error = None
+    try:
+        env = get_sb_environment(sweagent_config, instance, data_source)
+        agent = DefaultAgent(model, env, **sweagent_config.get("agent", {}))
+        exit_status, model_patch = agent.run(instance["problem_statement"])
+        eval_result = evaluate_trajectory(instance, model_patch, sweagent_config, data_source)
+    except Exception as e:
+        error = str(e)
+    return agent.messages, eval_result, error
+
+class MiniSweAgentGenerator(SkyRLGymGenerator):
+    async def generate_trajectory(self, prompt, env_extras, ...):
+        messages, eval_result, error = init_and_run.remote(
+            env_extras["instance"],
+            litellm_model_name,
+            sweagent_config,
+            data_source
+        )
+        ...
 ```
 
 请注意，完整实现还包含一些用于配置和错误处理的额外逻辑，可以在[这里](https://github.com/NovaSky-AI/SkyRL/pull/222)找到。

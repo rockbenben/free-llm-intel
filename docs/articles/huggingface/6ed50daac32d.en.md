@@ -5,35 +5,11 @@ original_title: Tricks from OpenAI gpt-oss YOU 🫵 can use with transformers
 url: https://huggingface.co/blog/faster-transformers
 date: 2025-09-11
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 73fadc2a20b9
+body_sha: b34064df4623
 ---
-
-# Tricks from OpenAI gpt-oss YOU 🫵 can use with transformers
-
-					September 11, 2025
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-This article is also available in Chinese [简体中文](https://huggingface.co/blog/zh/faster-transformers).
 
 OpenAI recently released their [GPT-OSS series of models](https://huggingface.co/collections/openai/gpt-oss-68911959590a1634ba11c7a4). The models feature some novel techniques like MXFP4 quantization, efficient kernels, a brand new chat format, and more. To enable the release of gpt-oss through `transformers`, we have upgraded the [library](https://github.com/huggingface/transformers/) considerably. The updates make it very efficient to **load**, **run**, and **fine-tune** the models.
 
@@ -65,10 +41,10 @@ The [kernels package](https://huggingface.co/blog/hello-hf-kernels) solves this 
 
 [GPT-OSS](https://github.com/huggingface/transformers/blob/0f1b128d3359a26bd18be99c26d7f04fb3cba914/src/transformers/models/gpt_oss/modeling_gpt_oss.py), a Mixture of Experts (MoE) model, is a big user of Kernels from the Hub. It leverages several custom kernels:
 
-- Liger RMSNorm, used as [`@use_kernel_forward_from_hub("RMSNorm")`](https://github.com/huggingface/transformers/blob/0f1b128d3359a26bd18be99c26d7f04fb3cba914/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L46)`
-- Megablocks MoE kernels: [`@use_kernel_forward_from_hub("MegaBlocksMoeMLP")`](https://github.com/huggingface/transformers/blob/0f1b128d3359a26bd18be99c26d7f04fb3cba914/src/transformers/models/gpt_oss/modular_gpt_oss.py#L160)
-- Flash Attention 3 with [support for attention sinks](https://huggingface.co/kernels-community/vllm-flash-attn3).
-- MXFP4 triton kernels (covered [later](https://huggingface.co/blog/faster-transformers#mxfp4-in-transformers))
+1. Liger RMSNorm, used as [`@use_kernel_forward_from_hub("RMSNorm")`](https://github.com/huggingface/transformers/blob/0f1b128d3359a26bd18be99c26d7f04fb3cba914/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L46)`
+2. Megablocks MoE kernels: [`@use_kernel_forward_from_hub("MegaBlocksMoeMLP")`](https://github.com/huggingface/transformers/blob/0f1b128d3359a26bd18be99c26d7f04fb3cba914/src/transformers/models/gpt_oss/modular_gpt_oss.py#L160)
+3. Flash Attention 3 with [support for attention sinks](https://huggingface.co/kernels-community/vllm-flash-attn3).
+4. MXFP4 triton kernels (covered [later](https://huggingface.co/blog/faster-transformers#mxfp4-in-transformers))
 
 Let's take a look at the first two ones.
 
@@ -110,7 +86,7 @@ INFO:root:Using layer `MegaBlocksMoeMLP` from repo `kernels-community/megablocks
 | --- |
 | Figure 1: Benchmarking results of custom kernels |
 
-> You can explore and play with the benchmarking script here
+> You can explore and play with the benchmarking script [here](https://huggingface.co/datasets/ariG23498/faster-transformers-scripts/blob/main/benchmark-kernels-with-without.py)
 
 ### Flash Attention 3
 
@@ -178,14 +154,14 @@ print(cfg.quantization_config)
 
 If `'quant_method': 'mxfp4'` is present, the model will automatically use the MXFP4 pathway with Triton kernels when supported.
 
-> Thanks to this pull request, you can fine-tune gpt-oss models and save them directly to the Hub in MXFP4 format, streamlining deployment with optimized performance.
+> Thanks to this [pull request](https://github.com/huggingface/transformers/pull/40176), you can fine-tune gpt-oss models and save them directly to the Hub in MXFP4 format, streamlining deployment with optimized performance.
 
 ### Requirements and fallbacks
 
 To run `MXFP4` on GPU you need:
 
-- `accelerate`, `kernels`, and `triton>=3.4` installed. Note that `Pytorch 2.8` already comes with `triton 3.4`, so you only need to manually install triton if using `Pytorch 2.7`.
-- NVIDIA GPU with compute capability `≥ 7.5`. This goes all the way back to Tesla, so you can run `gpt-oss-20b` on the free tiers of Google Colab and Kaggle, and on many consumer GPUs.
+1. `accelerate`, `kernels`, and `triton>=3.4` installed. Note that `Pytorch 2.8` already comes with `triton 3.4`, so you only need to manually install triton if using `Pytorch 2.7`.
+2. NVIDIA GPU with compute capability `≥ 7.5`. This goes all the way back to Tesla, so you can run `gpt-oss-20b` on the free tiers of Google Colab and Kaggle, and on many consumer GPUs.
 
 If these constraints are not met, `transformers` falls back to a higher-precision path (`bfloat16` is used by default), which requires about 4× the memory of MXFP4.
 
@@ -222,13 +198,13 @@ Let's run some benchmarks and see how well the MXFP4 kernels perform. In **Figur
 | --- |
 | Figure 4: MXFP4 kernel benchmark |
 
-> You can explore and play with the benchmarking script here
+> You can explore and play with the benchmarking script [here](https://huggingface.co/datasets/ariG23498/faster-transformers-scripts/blob/main/benchmark-mxfp4-kernels.py)
 
 ## Tensor Parallelism
 
-| [![explaining tensor parallelism](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/tgi/TP.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/tgi/TP.png) |
-| --- |
-| Figure 5: Explanation of tensor parallelism. |
+[![explaining tensor parallelism](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/tgi/TP.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/tgi/TP.png)
+
+Figure 5: Explanation of tensor parallelism.
 
 Tensor Parallelism (TP) splits **tensors inside a layer** across multiple GPUs (as shown in **Figure 5**). Each GPU multiplies its shard in parallel, and then partial results are collected using all-gather or all-reduce operations. This reduces per-GPU memory and keeps all GPUs working on the **same layer**, which improves throughput as sequence length or batch size grow. TP is communication-intensive and generally works best on a **single machine with fast intra-node links**.
 
@@ -278,7 +254,7 @@ hf jobs run --detach --flavor l4x4 ghcr.io/astral-sh/uv:debian /bin/bash -c \
   torchrun --nproc-per-node=4 tp_gpt_oss.py"
 ```
 
-> hf jobs is available for all Hugging Face PRO & Enterprise users.
+> [`hf jobs`](https://huggingface.co/docs/huggingface_hub/guides/jobs) is available for all Hugging Face PRO & Enterprise users.
 
 Under the hood, `tp_plan="auto"` selects a predefined sharding recipe for each layer and wires the necessary [collectives](https://huggingface.co/spaces/nanotron/ultrascale-playbook?section=a0:_parallel_programming_crash_course). You can inspect the active plan with `print(model._tp_plan)` if you want to verify what is being sharded.
 
@@ -286,7 +262,7 @@ Under the hood, `tp_plan="auto"` selects a predefined sharding recipe for each l
 
 Use TP when the model is too large for one GPU and you want **parallel compute**, not only memory placement. TP tends to scale throughput with more GPUs, especially for long sequences or larger batches.
 
-> If you are curious about how TP differs from device_map="auto" (memory placement), this short Stack Overflow answer explains the distinction and when to use each.
+> If you are curious about how TP differs from `device_map="auto"` (memory placement), this short [Stack Overflow answer](https://stackoverflow.com/questions/78852192/choose-available-gpu-devices-with-device-map) explains the distinction and when to use each.
 
 To learn more about TP, here are two must-read resources:
 
@@ -357,7 +333,7 @@ For models that only use sliding window layers, such as Mistral 7B, cache memory
 OpenAI gpt-oss alternates between sliding and global attention layers, which results in total KV cache memory being *halved*, as we'll see, as sequence length increases. This provides us with:
 
 - **Much lower KV‑cache memory** for models with sliding or hybrid attention (e.g. GPT‑OSS). Cache growth plateaus once the window is reached (e.g., 4K for Mistral; 128 for GPT‑OSS sliding layers), instead of scaling linearly with total generated tokens. ([GitHub](https://github.com/huggingface/transformers/pull/40039), [Transformers](https://huggingface.co/docs/transformers/en/model_doc/mistral))
-- **Speed/latency wins** on long prompts/long generations: smaller KV tensors mean lighter attention reads/writes and less memory bandwidth pressure, especially after the window is hit. (This is the central motivation behind sliding‑window/hybrid LLMs.) ([AI21](https://www.ai21.com/blog/rise-of-hybrid-llms/), [vLLM Blog](https://vllm.ai/blog/2025-08-05-gpt-oss))
+- **Speed/latency wins** on long prompts/long generations: smaller KV tensors mean lighter attention reads/writes and less memory bandwidth pressure, especially after the window is hit. (This is the central motivation behind sliding‑window/hybrid LLMs.) ([AI21](https://www.ai21.com/blog/rise-of-hybrid-llms/), [vLLM Blog](https://blog.vllm.ai/2025/08/05/gpt-oss.html))
 
 ### How to use it
 
@@ -434,7 +410,7 @@ We have also performed a benchmark between Continuous Batching and Static Batchi
 | --- |
 | Figure 9: Continuous vs Static Batching Tokens/Second |
 
-> You can play around with the benchmark here: SB, CB
+> You can play around with the benchmark here: [SB](https://huggingface.co/datasets/ariG23498/faster-transformers-scripts/blob/main/sb-bench.py), [CB](https://huggingface.co/datasets/ariG23498/faster-transformers-scripts/blob/main/cb-bench.py)
 
 ## Load larger models faster
 
@@ -462,49 +438,13 @@ This post is a one-time snapshot of a process we repeatedly iterate on towards t
 
 If you want to go further into particular topics, here is a list of links that one should visit:
 
-- [Hugging Face GPT-OSS Recipes Repository](https://github.com/huggingface/gpt-oss-recipes)
-- [Welcome GPT OSS: OpenAI's New Open-Source Model Family](https://huggingface.co/blog/welcome-openai-gpt-oss)
-- [OpenAI Cookbook: GPT-OSS Topic](https://cookbook.openai.com/topic/gpt-oss)
-- [Transformers Documentation: Distributed Inference on Multiple GPUs](https://huggingface.co/docs/transformers/en/perf_infer_gpu_multi)
-- [Matthew Carrigan's X Thread on GPT OSS Innovations](https://x.com/carrigmat/status/1952779877569978797)
-- [YouTube Video: OpenAI GPT OSS Announcement](https://www.youtube.com/watch?v=bbkcEiUjehk)
-- [Transformers PR #36380: Faster Model Loading on Accelerators](https://github.com/huggingface/transformers/pull/36380)
-- [Transformers PR #36335: Update from_pretrained for Tensor Parallelism](https://github.com/huggingface/transformers/pull/36335)
-- [Transformers PR #40039: New Dynamic Sliding Window Layer and Cache](https://github.com/huggingface/transformers/pull/40039)
-- [HAN Lab Blog: How Attention Sinks Keep Language Models Stable](https://hanlab.mit.edu/blog/streamingllm)
-
-### Community
-
-mmalam786
-
-Oct 9, 2025
-
-Very interesting post — I appreciate how you highlight MXFP4 quantization and the performance trade-offs in Transformers. In my own experiments, I applied quantization to a mmalam786/distilbert-sst2-int8-onnx-demo and saw ~20-30% latency reduction with negligible accuracy drop. Do you have insights on how MXFP4 handles activation quantization vs weight quantization in edge scenarios? Happy to share my demo if useful: [https://www.linkedin.com/posts/dr-mm-alam-93991120b_demofirst-aichips-edgeai-activity-7381674484098883584-0Rwn/?utm_source=share&utm_medium=member_desktop&rcm=ACoAADVZuP0BheDJgKL8dWk-bNo7Yd4zhsOnNL4](https://www.linkedin.com/posts/dr-mm-alam-93991120b_demofirst-aichips-edgeai-activity-7381674484098883584-0Rwn/?utm_source=share&utm_medium=member_desktop&rcm=ACoAADVZuP0BheDJgKL8dWk-bNo7Yd4zhsOnNL4)
-
-markrogersjr
-
-Nov 24, 2025
-
-PyTorch now natively supports Flash Attention. I created a PR to add Flash Attention support for GPT-OSS:
-
-[https://github.com/huggingface/transformers/pull/42345](https://github.com/huggingface/transformers/pull/42345)
-
-If you can't wait for the PR to get merged and registered in PyPI, here's a patch:
-
-[https://gist.github.com/markrogersjr/ebada9ad3a31381d8d4e0d956c852569](https://gist.github.com/markrogersjr/ebada9ad3a31381d8d4e0d956c852569)
-
-
-
-
-
-
-
-
-
-## Models mentioned in this article 3
-
-## Datasets mentioned in this article 2
-
-## Spaces mentioned in this article 1
-
-## Collections mentioned in this article 1
+1. [Hugging Face GPT-OSS Recipes Repository](https://github.com/huggingface/gpt-oss-recipes)
+2. [Welcome GPT OSS: OpenAI's New Open-Source Model Family](https://huggingface.co/blog/welcome-openai-gpt-oss)
+3. [OpenAI Cookbook: GPT-OSS Topic](https://cookbook.openai.com/topic/gpt-oss)
+4. [Transformers Documentation: Distributed Inference on Multiple GPUs](https://huggingface.co/docs/transformers/en/perf_infer_gpu_multi)
+5. [Matthew Carrigan's X Thread on GPT OSS Innovations](https://x.com/carrigmat/status/1952779877569978797)
+6. [YouTube Video: OpenAI GPT OSS Announcement](https://www.youtube.com/watch?v=bbkcEiUjehk)
+7. [Transformers PR #36380: Faster Model Loading on Accelerators](https://github.com/huggingface/transformers/pull/36380)
+8. [Transformers PR #36335: Update from_pretrained for Tensor Parallelism](https://github.com/huggingface/transformers/pull/36335)
+9. [Transformers PR #40039: New Dynamic Sliding Window Layer and Cache](https://github.com/huggingface/transformers/pull/40039)
+10. [HAN Lab Blog: How Attention Sinks Keep Language Models Stable](https://hanlab.mit.edu/blog/streamingllm)

@@ -5,19 +5,17 @@ original_title: How to distribute hyperparameter tuning using Ray Tune
 url: https://anyscale.com/blog/how-to-distribute-hyperparameter-tuning-using-ray-tune
 date: 2022-02-15
 lang: en
-captured: 2026-10-25
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 5f229b83ec93
+body_sha: df271524a650
 ---
-
-[Home](https://www.anyscale.com/)[Blog](https://www.anyscale.com/blog)Blog Detail
 
 # How to distribute hyperparameter tuning using Ray Tune
 
 By [Juan Navas](https://www.anyscale.com/blog?author=juan-navas) and [Richard Liaw](https://www.anyscale.com/blog?author=richard-liaw) | February 15, 2022
 
-💡 *This blog post is part 3 in our series on hyperparameter tuning. If you're just getting started, check out part 1, *[*What is hyperparameter tuning?*](https://www.anyscale.com/blog/what-is-hyperparameter-tuning)*. In part 2, *[*How to tune hyperparameters on XGBoost*](https://www.anyscale.com/blog/how-to-tune-hyperparameters-on-xgboost)*, we explore a practical hands-on example.*
+💡 *This blog post is part 3 in our series on hyperparameter tuning. If you're just getting started, check out part 1,* [*What is hyperparameter tuning?*](https://www.anyscale.com/blog/what-is-hyperparameter-tuning)*. In part 2,* [*How to tune hyperparameters on XGBoost*](https://www.anyscale.com/blog/how-to-tune-hyperparameters-on-xgboost)*, we explore a practical hands-on example.*
 
 In the first article of our three-part series, we learned how [tuning hyperparameters](https://www.anyscale.com/blog/what-is-hyperparameter-tuning) helps find the optimal settings for the best results from our machine learning model. Then, in the second article, we learned [how to perform hyperparameter tuning on XGBoost](https://www.anyscale.com/blog/how-to-tune-hyperparameters-on-xgboost), and discovered that our tuned model makes more accurate predictions than our untuned model.
 
@@ -27,7 +25,7 @@ To tune hyperparameters quicker—without compromising quality—we need to empl
 
 In this final article of the series, we’ll demonstrate how to use the [Ray Tune](https://anyscale.com/library/ray-tune) library to distribute the hyperparameter tuning task among several computers. We’ll demonstrate using the distributed machine learning toolkit to tune hyperparameters on multiple local CPUs or in the cloud. We’ll continue to optimize our digit identification model, but we’ll do it quicker by distributing the task.
 
-## LinkPorting hyperparameter tuning to Ray Tune
+## Porting hyperparameter tuning to Ray Tune
 
 [The Ray project](https://www.anyscale.com/ray-open-source) has developed [tune-sklearn](https://github.com/ray-project/tune-sklearn) to serve as a drop-in replacement for scikit-learn’s grid search and random search hyperparameter tuning models, GridSearchCV and RandomizedSearchCV, respectively. It also supports additional search models, like Bayesian search, tree-structured Parzen estimators, and others. It’s just a matter of setting the input parameter **search_optimization** to **bayesian** or **bohb** for Bayesian Optimization, or **hyperopt** for tree-structured Parzen estimators.
 
@@ -190,13 +188,11 @@ With `verbose` set to 2, we can expect output similar to the text below:
 
 The process took over 12 minutes, and it has found the best hyperparameter combination that increases the accuracy to 84.8 percent (from 82.6 percent with the default hyperparameter values, as seen in the previous article).
 
-## LinkDistributing hyperparameter tuning processing
+## Distributing hyperparameter tuning processing
 
 Next, we’ll distribute the hyperparameter tuning load among several computers. We’ll distribute our tuning using [Ray](https://www.ray.io/). We’ll build a Ray cluster comprising a head node and a set of worker nodes. We need to start the head node first. The workers then connect to it.
 
 ![blog-distrubuted-hyperparameter-tuning-processing](https://images.ctfassets.net/xjan103pcp94/4BkQcFkzVe4ZYUrov8NzZ3/ceeea98bfc3feca6b43ef52168defdff/blog-distrubuted-hyperparameter-tuning-processing.png)
-
-blog-distrubuted-hyperparameter-tuning-processing
 
 First, we need to install the Ray module. In our console CLI, we enter the following command:
 
@@ -205,7 +201,7 @@ First, we need to install the Ray module. In our console CLI, we enter the follo
 Note that it’s vital to ensure the environment is precisely the same on all nodes participating in the cluster for this exercise. Pay close attention to the versions of Ray and XGBoost. We’ve tested the code in this tutorial on the following versions:
 
 ```
-1$ pip show ray 
+1$ pip show ray
 2Name: ray
 3Version: 1.7.0
 4
@@ -261,12 +257,12 @@ The new code is below, with changes commented in-line:
 32    x_test = test_df.drop('label', axis=1).values
 33
 34    # define the train set and test set
-35    # in principle the test (valid) data is not used later, 
+35    # in principle the test (valid) data is not used later,
 36    # so we minimize the size to just 5%.
 37    x_train, x_val, y_train, y_val = train_test_split(x, y, test_size=0.05)
 38    print("Shapes - X_train: ", x_train.shape, ", X_val: ", x_val.shape, ", y_train: ", y_train.shape, ", y_val: ", y_val.shape)
 39
-40    # numpy arrays are not accepted in params attributes, 
+40    # numpy arrays are not accepted in params attributes,
 41    # so we use python comprehension notation to build lists
 42    params = {'max_depth': [3, 6, 10, 15],
 43              'learning_rate': [0.01, 0.1, 0.2, 0.3, 0.4],
@@ -277,7 +273,7 @@ The new code is below, with changes commented in-line:
 48              'num_class': [10]
 49              }
 50
-51    # define the booster classifier indicating the objective as 
+51    # define the booster classifier indicating the objective as
 52    # multiclass "multi:softmax" and try to speed up execution
 53    # by setting parameter tree_method = "hist"
 54    xgbclf = xgb.XGBClassifier(objective="multi:softmax",
@@ -333,7 +329,7 @@ Before running the code above, you need to start a Ray cluster. Extensive docume
 A simple way to set up a Ray cluster on-premises is by manually starting a head node and attaching workers to it from the command line:
 
 ```
-1$ ray start --head --port=6379 
+1$ ray start --head --port=6379
 2Local node IP: 192.168.0.196
 32021-10-19 23:38:33,209	INFO services.py:1252 -- View the Ray dashboard at http://127.0.0.1:8265
 4
@@ -371,8 +367,8 @@ We expect an output like this:
 ```
 1INFO worker.py:827 -- Connecting to existing Ray cluster at address: 192.168.0.196:6379
 2.
-3. 
-4. 
+3.
+4.
 5Accuracy:  0.82
 6Total elapsed time:  315.5932471752167
 7Best params from main function:  {'max_depth': 3, 'learning_rate': 0.1, 'subsample': 0.9, 'colsample_bytree': 0.6, 'colsample_bylevel': 0.9, 'n_estimators': 1000, 'num_class': 10}
@@ -382,47 +378,10 @@ The test ran in 315 seconds (approximately 5 minutes). That’s less than half t
 
 Distributing our hyperparameter tuning across a cluster ran much faster than on a single computer. Although our results were virtually identical to scikit-learn, we got those results faster by distributing the work.
 
-## LinkNext Steps
+## Next Steps
 
 [Ray Tune](https://anyscale.com/library/ray-tune) makes it easy to automate and distribute hyperparameter tuning across multiple nodes on multiple machines either locally or in the cloud.
 
 As we saw, using Ray Tune’s TuneSearchCV to replace scikit-learn’s RandomizedSearchCV, running on a Ray cluster allowed us to easily distribute the hyperparameter tuning process across multiple nodes. This can, at most, reduce the time needed to tune by a factor of N — where N is the number of nodes in your Ray cluster — since distributed computing always has some overhead.
 
 If you want to tune your model's hyperparameters quickly, consider trying out Ray and [Ray Tune](https://docs.ray.io/en/latest/tune/index.html) to improve your own models — and [sign up for Anyscale](https://www.anyscale.com/beta) if you’d like to use Ray, but don't want to manage or scale your own cluster.
-
-#### Table of contents
-
-- [Porting hyperparameter tuning to Ray Tune ](https://www.anyscale.com/blog/how-to-distribute-hyperparameter-tuning-using-ray-tune#porting-hyperparameter-tuning-to-ray-tune-)
-- [Distributing hyperparameter tuning processing](https://www.anyscale.com/blog/how-to-distribute-hyperparameter-tuning-using-ray-tune#distributing-hyperparameter-tuning-processing)
-- [Next Steps](https://www.anyscale.com/blog/how-to-distribute-hyperparameter-tuning-using-ray-tune#next-steps)
-
-#### Sharing
-
-#### Tags
-
-Ray Tune
-
-#### Sign up for product updates
-
-#### Recommended content
-
-![Announcing Ray support for PyTorch on Google TPUs](https://images.ctfassets.net/xjan103pcp94/5odqs3bDXHHrUGye7EReO6/12a5fb11fc7d119b1ce905d420821160/ExternalRayTorchTPUblog.png?w=140)
-
-#### Announcing Ray support for PyTorch on Google TPUs
-
-
-![Running Ray at scale on Kubernetes with KubeRay](https://images.ctfassets.net/xjan103pcp94/6rF9ECqCFk5OjE7RftoynJ/e003a1df2ce07a3177dbdd4d1fe76473/Running_Ray_at_scale_on_Kubernetes_with_KubeRay.png?w=140)
-
-#### Running Ray at scale on Kubernetes with KubeRay
-
-
-![Science of Robot Decisions](https://images.ctfassets.net/xjan103pcp94/AH4SiTdLoUM2EzlqZvNq5/20c1da7d646dabf59144a0aa7a0af0d8/Science_of_Robot_Decisions.png?w=140)
-
-#### Scaling the Science of Robot Decisions with Ray on Anyscale
-
-
-## Explore Anyscale today
-
-Build, run, and scale any AI workload on Ray with a multi-cloud platform built for production AI.
-
-[Start for Free](https://authkit.anyscale.com/?utm_source=anyscale&utm_content=exploreblock&utm_medium=website&utm_campaign=cta)[Talk to an expert](https://www.anyscale.com/book/demo?utm_source=anyscale&utm_content=exploreblock&utm_medium=website&utm_campaign=cta)

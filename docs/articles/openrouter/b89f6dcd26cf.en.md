@@ -5,15 +5,13 @@ original_title: Zero Data Retention (ZDR): What It Means for AI APIs
 url: https://openrouter.ai/blog/insights/zero-data-retention
 date: 2026-09-11
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 07dec6a0b862
+body_sha: 7ee8003d214c
 ---
 
-# Zero Data Retention (ZDR): What It Means for AI APIs
-
-OpenRouter ·9/11/2026 · Updated 9/24/2026
+![Zero Data Retention (ZDR): What It Means for AI APIs](https://openrouter.ai/blog/images/zero-data-retention.png)
 
 [Zero Data Retention (ZDR)](https://openrouter.ai/docs/guides/features/zdr) means an AI provider processes your prompt, returns a response, and doesn’t store it afterward. It’s a retention guarantee. It doesn’t keep data inside your network, control what your application logs, or automatically cover third-party tools connected to the request.
 
@@ -40,7 +38,7 @@ ZDR answers one of three separate questions:
 
 A “no training” policy doesn’t necessarily mean ZDR. A provider may decline to train on your data while retaining it temporarily for another reason. The reverse relationship is stronger. An endpoint that doesn’t retain your data can’t later use that data for training.
 
-ZDR routing is also separate from our own logging policy. We don’t store prompt or response content unless you opt in to [input and output logging](https://openrouter.ai/docs/guides/features/input-output-logging). We still retain request metadata such as token counts, latency, model, and cost so you can view usage and activity information.
+ZDR routing is also separate from our own logging policy. We don’t store prompt or response content unless you opt in to [input and output logging](https://openrouter.ai/docs/guides/features/input-output-logging) or the content is flagged for [CSAM review](https://openrouter.ai/blog/announcements/csam-screening). We still retain request metadata such as token counts, latency, model, and cost so you can view usage and activity information.
 
 ## What ZDR covers and what it doesn’t
 
@@ -59,6 +57,8 @@ ZDR has a specific boundary. It covers provider-side retention for eligible infe
 | An endpoint retains data for abuse or legal review | No | We don’t treat a retaining endpoint as ZDR |
 
 “We do not train on your data” may still allow temporary retention for abuse detection or legal obligations. That endpoint doesn’t meet our ZDR definition. You can still use it under a no-training policy, but you shouldn’t describe the request as zero retention.
+
+> **Update, October 2026:** OpenRouter now has a separate Safety Retention tier for endpoints that may retain prompts and responses from any request, only to prevent abuse, and don’t use them for training. Safety Retention endpoints still aren’t ZDR. You can allow or exclude them when you enforce ZDR. See [Introducing Safety Retention](https://openrouter.ai/blog/announcements/introducing-safety-retention) and the [ZDR docs](https://openrouter.ai/docs/guides/features/zdr#allowing-or-excluding-safety-retention).
 
 ZDR enforcement also applies only to inference provider routing. A [web search plugin](https://openrouter.ai/docs/guides/features/plugins/web-search), external tool, or other service you enable can receive request data under its own retention terms. Review those policies separately before using them in a workflow with strict retention requirements.
 
@@ -92,10 +92,10 @@ Use both controls when a policy names a permitted processing location and a rete
 
 Self-hosting keeps inference inside your own infrastructure. Before choosing it, check whether these controls meet your requirements:
 
-- **Region pinning**: Controls where the request is processed.
-- **ZDR routing**: Prevents provider-side storage of prompts and responses.
-- **Per-key or per-workspace guardrails**: Separate one customer’s traffic and policy from another’s.
-- **Your own logging**: Records what was sent and where.
+1. **Region pinning**: Controls where the request is processed.
+2. **ZDR routing**: Prevents provider-side storage of prompts and responses.
+3. **Per-key or per-workspace guardrails**: Separate one customer’s traffic and policy from another’s.
+4. **Your own logging**: Records what was sent and where.
 
 Self-hosting is required when policy prohibits all third-party processing, including transient inference.
 
@@ -105,7 +105,7 @@ A provider offering ZDR doesn’t automatically make every request ZDR-compliant
 
 ### Account-level enforcement in privacy settings
 
-You can enforce ZDR across every request without touching your code, from your account’s [privacy settings](https://openrouter.ai/settings/privacy). ZDR can be required per model group, covering Anthropic, OpenAI, Google, SpaceXAI, and non-frontier endpoints, so you can require it for some model groups and not others. You can also enforce it through [guardrails](https://openrouter.ai/docs/guides/features/guardrails). See the [Zero Data Retention guide](https://openrouter.ai/docs/guides/features/zdr).
+You can enforce ZDR across every request without touching your code, from your account’s [privacy settings](https://openrouter.ai/settings/privacy). ZDR can be required per model group, covering Anthropic, OpenAI, Google, SpaceXSI, and non-frontier endpoints, so you can require it for some model groups and not others. You can also enforce it through [guardrails](https://openrouter.ai/docs/guides/features/guardrails). See the [Zero Data Retention guide](https://openrouter.ai/docs/guides/features/zdr).
 
 [Data policy filtering](https://openrouter.ai/docs/guides/privacy/provider-logging) is a separate switch. It lets you disable providers that store inputs for training. Opt out of training in your account settings and we won’t route to providers that train on your data.
 
@@ -134,11 +134,11 @@ The per-request `zdr` parameter composes as an OR with your account-wide and gua
 
 Check these five points.
 
-- **What exact data does ZDR cover?** Confirm whether it includes prompts, completions, uploaded files, tool inputs, cached representations, and identifiers.
-- **Does the policy apply per provider or per endpoint?** Model features and API endpoints can have different storage requirements. A provider-wide statement may hide exclusions.
-- **What falls outside the policy?** Ask about metadata, plugins, tools, prompt caching, response caching, logging, batch APIs, and stateful features.
-- **How is ZDR enforced?** Look for an account policy, guardrail, or request-level routing control rather than manual provider selection.
-- **How can you verify continued eligibility?** Data policies change. We maintain endpoint-level policy information and publish the current list of ZDR endpoints at `https://openrouter.ai/api/v1/endpoints/zdr`, so routing decisions can follow the current policy rather than a static spreadsheet.
+1. **What exact data does ZDR cover?** Confirm whether it includes prompts, completions, uploaded files, tool inputs, cached representations, and identifiers.
+2. **Does the policy apply per provider or per endpoint?** Model features and API endpoints can have different storage requirements. A provider-wide statement may hide exclusions.
+3. **What falls outside the policy?** Ask about metadata, plugins, tools, prompt caching, response caching, logging, batch APIs, and stateful features.
+4. **How is ZDR enforced?** Look for an account policy, guardrail, or request-level routing control rather than manual provider selection.
+5. **How can you verify continued eligibility?** Data policies change. We maintain endpoint-level policy information and publish the current list of ZDR endpoints at `https://openrouter.ai/api/v1/endpoints/zdr`, so routing decisions can follow the current policy rather than a static spreadsheet.
 
 ## Conclusion
 

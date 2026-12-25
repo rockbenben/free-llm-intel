@@ -5,14 +5,16 @@ original_title: Modular: Structured Mojo Kernels Part 3
 url: https://www.modular.com/blog/structured-mojo-kernels-part-3-composition-in-practice
 date: 2026-03-26
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 445e5d08f49c
+body_sha: 49ee26f8d370
 ---
 
-# 结构化 Mojo 内核（三）：组合实战
+Fabio Riccardi, Modular Kernel Team
+
+![](https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/69c5752c4c0728c530ceb29e_MojoKernel3.jpeg)
 
 在[第 2 篇](https://www.modular.com/blog/structured-mojo-kernels-part-2-the-three-pillars)中，我们建起了结构化 Mojo 内核的三大支柱：负责数据搬运的 TileIO、负责协调的 TilePipeline、负责计算的 TileOp。这三根支柱构成了内核编程的一个强结构抽象——让内核成为模块化、带类型、可测试零件的组合，而不是大块交织逻辑的单体。
 
@@ -20,11 +22,7 @@ body_sha: 445e5d08f49c
 
 💡
 
-代码：本系列提到的所有内核都可以在
-
-Modular 仓库
-
-中找到。
+代码：本系列提到的所有内核均可在 [Modular 仓库](https://github.com/modular/modular) 找到。
 
 ## Blackwell 执行模型
 
@@ -45,9 +43,7 @@ Warp 特化实现了完全重叠：load warp 预取 tile N+1 时，MMA warp 正�
 
 每个 warp 角色都运行在持有其资源的 Mojo 上下文管理器里。MMA warp 的 `MmaWarpContext` 管理完整 TMEM 生命周期：
 
-mojo
-
-```
+```mojo
 struct MmaWarpContext[
     opc: OutputPipelineConfig,
     mma_threads: Int,
@@ -87,9 +83,7 @@ Epilogue 一侧与之镜像：`EpilogueWarpContext.__enter__` 是空操作（同
 
 matmul 内核的 `TileLoaderTMA` 从连续内存加载矩形 tile。Conv2d 把它换成 `TileLoaderTMAIm2col`——在考虑步幅、填充和膨胀的情况下，把输出的空间坐标映射为输入坐标：
 
-mojo
-
-```
+```mojo
 # Matmul: contiguous tile load
 loader_a.load(tiles.a_tile, tiles.barrier, k_coord, m_coord)
 
@@ -147,15 +141,15 @@ Conv2d 靠换组件完成组合。Block-scaled matmul 展示第二种模式：�
 
 Block-scaled 矩阵乘法在标准 matmul 之上为 FP8/FP4 量化推理增加了逐块缩放因子：
 
+![](https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/69c58d461318bb4dfd78e02a_block_scaled_matmul.png)
+
 这改变了数据流：TMA 加载从 2 次变 4 次、缩放因子 tile 需要额外共享内存、epilogue 要感知缩放并在输出时应用因子。在单体内核里，这些改动会散落在数千行中。有了结构化组件，它们收敛到一个地方：payload。这种组合模式适用于任何"payload 类型更新但流水线结构不变"的内核。
 
 ### TilePayload trait
 
 `InputTilePipeline` 的关键设计决策是：流水线按其 payload 类型参数化。流水线管理同步——屏障等待、stage 推进、生产者/消费者角色。payload 管理被同步的东西——哪些 tile、多少个、什么布局。trait 本身只是个标记，结构来自各实现：
 
-mojo
-
-```
+```mojo
 trait TilePayload:
     """Marker trait for tile payload types."""
     pass
@@ -165,9 +159,7 @@ trait TilePayload:
 
 `StandardTilePayload` 为标准 matmul 携带 A、B tiles：
 
-mojo
-
-```
+```mojo
 struct StandardTilePayload[...](TilePayload):
     var a_tiles: Self.ATileArray
     var b_tiles: Self.BTileArray
@@ -181,9 +173,7 @@ struct StandardTilePayload[...](TilePayload):
 
 `BlockScaledTilePayload` 为 MXFP8/NVFP4 增加缩放因子 tiles：
 
-mojo
-
-```
+```mojo
 struct BlockScaledTilePayload[...](TilePayload):
     var a_tiles: Self.ATileArray
     var b_tiles: Self.BTileArray
@@ -202,9 +192,7 @@ struct BlockScaledTilePayload[...](TilePayload):
 
 `BlockwiseFP8TilePayload` 携带 A、B 和 A-scale（B-scale 在 epilogue 期间从全局内存读取）：
 
-mojo
-
-```
+```mojo
 struct BlockwiseFP8TilePayload[...](TilePayload):
     var a_tiles: Self.ATileArray
     var b_tiles: Self.BTileArray
@@ -224,9 +212,7 @@ struct BlockwiseFP8TilePayload[...](TilePayload):
 
 ### 泛型流水线
 
-mojo
-
-```
+```mojo
 struct InputTilePipeline[
     Payload: TilePayload,
     num_group_stages: Int,
@@ -287,8 +273,8 @@ Conv2d 和 block-scaled matmul 代表了实践中内核需求变化的两种最�
 
 ## TL;DR
 
-- **Conv2d 靠换 TileIO 组合而成。**把连续 tile 加载器换成支持 im2col 的变体；整条 matmul 流水线、计算、epilogue、调度器原样复用。约 130 行 conv 特定代码，对比 CUTLASS 870 行的独立内核。
-- **Block-scaled matmul 靠参数化 TilePipeline 组合而成。**`TilePayload` trait 把同步与 tile 存储解耦。三个 payload 实现共享一条流水线，屏障管理零改动。
-- **第 8 个 warp 扩展而不用分叉。**Conv2d 的融合残差加法新增一个 warp 角色，原有七个不动。零开销，因为残差加载藏在计算背后。
-- **抽象是零成本的。**结构化与旧版内核的 SASS 输出完全一致。Llama 基准证实性能持平。
-- **改动保持局部。**新内核由现有组件组合。修复自动传导。每个新内核变体的增量行数可预期，而非整体重写。
+1. **Conv2d 靠换 TileIO 组合而成。**把连续 tile 加载器换成支持 im2col 的变体；整条 matmul 流水线、计算、epilogue、调度器原样复用。约 130 行 conv 特定代码，对比 CUTLASS 870 行的独立内核。
+2. **Block-scaled matmul 靠参数化 TilePipeline 组合而成。**`TilePayload` trait 把同步与 tile 存储解耦。三个 payload 实现共享一条流水线，屏障管理零改动。
+3. **第 8 个 warp 扩展而不用分叉。**Conv2d 的融合残差加法新增一个 warp 角色，原有七个不动。零开销，因为残差加载藏在计算背后。
+4. **抽象是零成本的。**结构化与旧版内核的 SASS 输出完全一致。Llama 基准证实性能持平。
+5. **改动保持局部。**新内核由现有组件组合。修复自动传导。每个新内核变体的增量行数可预期，而非整体重写。

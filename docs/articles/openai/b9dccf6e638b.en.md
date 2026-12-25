@@ -5,22 +5,15 @@ original_title: SweetSpecter: China-linked cyber activity
 url: https://openai.com/index/disrupting-malicious-uses-of-ai-sweetspecter
 date: 2024-10-01
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: c74736312671
+body_sha: 456382d12b17
 ---
-
-October 1, 2024
-
-Safety
-
-# SweetSpecter: China-linked cyber activity
 
 OpenAI banned accounts likely belonging to a suspected China-based adversary tracked as SweetSpecter, using AI to research vulnerabilities, write code, and support spear-phishing activity.
 
-
-*This case study was originally published in OpenAI’s *[*October 2024*](https://cdn.openai.com/threat-intelligence-reports/influence-and-cyber-operations-an-update_October-2024.pdf)* report.*
+*This case study was originally published in OpenAI’s* [*October 2024*](https://cdn.openai.com/threat-intelligence-reports/influence-and-cyber-operations-an-update_October-2024.pdf) *report.*
 
 ## Actor
 
@@ -30,11 +23,15 @@ We identified and banned accounts, which based on an assessment from a credible 
 
 In May 2024, we received a tip from a credible source that their security team observed SweetSpecter sending spear phishing emails with malicious attachments to both corporate and personal email accounts of some of our employees.
 
+![A redacted version of the email sent by SweetSpecter to a small number of our employees. These emails were blocked by our security systems. Image provided courtesy of Proofpoint.](https://images.ctfassets.net/kftzwdyauwt9/Txo0RnAskQHvCSmjPjQZF/946fd08bbff8a4f2c81e36bc3d75c4cb/october-2024-sweetspecter-p11-fig1.png?w=3840&q=90&fm=webp)
+
 *A redacted version of the email sent by SweetSpecter to a small number of our employees. These emails were blocked by our security systems. Image provided courtesy of Proofpoint.*
 
 In these emails, SweetSpecter posed as a ChatGPT user asking for support from the targeted employees. The emails included a malicious attachment called “some problems.zip”, containing an LNK file. This file contained code that would, if opened, present a DOCX file to the user that listed various apparent error and service messages from ChatGPT. In the background, however, Windows malware known as SugarGh0st RAT would be decrypted and executed. The malware is designed to give SweetSpecter control over the compromised machine and allow them to do things like execute arbitrary commands, take screenshots, and exfiltrate data.
 
 OpenAI’s security team contacted employees who were believed to have been targeted in this spear phishing campaign and found that existing security controls prevented the emails from ever reaching their corporate emails.
+
+![Lure content from one of the analyzed malicious LNK files that would get displayed upon execution.](https://images.ctfassets.net/kftzwdyauwt9/5Ktme12CzJqARsGcSJj1aF/c3eda966f3d9dfa35c41c575e0426798/october-2024-sweetspecter-p12-fig2.png?w=3840&q=90&fm=webp)
 
 *Lure content from one of the analyzed malicious LNK files that would get displayed upon execution.*
 

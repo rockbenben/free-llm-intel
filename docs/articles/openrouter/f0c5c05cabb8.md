@@ -5,34 +5,30 @@ original_title: How to Stop an AI Agent Stuck in an Infinite Loop
 url: https://openrouter.ai/blog/tutorials/ai-agent-infinite-loop
 date: 2026-11-12
 lang: zh
-captured: 2026-11-12
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 2f66cc9cbd85
+body_sha: b0d8c585efd5
 ---
 
-# 如何阻止 AI agent 陷入无限循环
+![如何阻止 AI agent 陷入无限循环](https://openrouter.ai/blog/images/ai-agent-infinite-loop.png)
 
-OpenRouter ·11/12/2026
+当模型不断调用一个失败的工具（通常还带着同样的参数），而 Agent 循环没有停止规则，AI Agent 就可能陷入无限循环。每次重试都会把整段对话重发一遍，于是每一轮都比上一轮更贵，一个放任跑上一整夜的循环能烧掉几千美元。
 
-![如何阻止 AI agent 陷入无限循环](https://openrouter.ai/blog/images/ai-agent-infinite-loop.png)![如何阻止 AI agent 陷入无限循环](https://openrouter.ai/blog/images/ai-agent-infinite-loop-dark.png)
+本指南用四道闸拦住循环，我们在六个当下主流模型上做过测试。其中三道跑在你的 agent 内部，通过 [OpenRouter Agent SDK](https://openrouter.ai/blog/tutorials/agent-sdk-with-callmodel/)（@openrouter/agent 0.11.0）实现：doom-loop 检测、判定「哪些调用算重复」的规则，以及对步数和成本的封顶。第四道是给 API key 设额度上限，由我们在服务端强制执行，因此在 Agent 自身的停止逻辑失效时，也能提供额外预算保护。
 
-当模型不断调用一个失败的工具（通常还带着同样的参数），而 agent 循环里没有任何东西叫它停下，AI agent 就卡进了无限循环。每次重试都会把整段对话重发一遍，于是每一轮都比上一轮更贵，一个放任跑上一整夜的循环能烧掉几千美元。
-
-本指南用四道闸拦住循环，我们在六个当下主流模型上做过测试。其中三道跑在你的 agent 内部，通过 [OpenRouter Agent SDK](https://openrouter.ai/blog/tutorials/agent-sdk-with-callmodel/)（@openrouter/agent 0.11.0）实现：doom-loop 检测、判定「哪些调用算重复」的规则，以及对步数和成本的封顶。第四道是给 API key 设额度上限，由我们在服务端强制执行，因此即便你的 agent 代码有 bug 也照样兜得住。
-
-## TL;DR
+## 要点
 
 - 开启 doom-loop 检测后，我们测试的六个模型全都在第三次相同的工具调用时被拦下。不开检测时，18 次运行里有 4 次一直重试到 40 步上限才停。开了之后，18 次里有 16 次在两次真实工具调用后就结束了。
 - callModel 里的 `doomLoop: true` 会拦下第三次相同调用，并在第六次时结束本次运行。
 - 有些模型靠把参数稍作改动绕开检测。一个能对参数做归一化的 `loopKey` 就能拦住它们。
-- `stopWhen: [stepCountIs(n), maxCost(x)]` 给每次运行都封顶，不管循环因何而起。
+- `stopWhen: [stepCountIs(n), maxCost(x)]` 设置单次运行的停止条件，不管循环因何而起；调用结束后的费用检查并非精确的事前扣费上限。
 - API key 上的额度上限封住你的总支出。装不下的请求会以 402 失败，并带 `limit_source: “openrouter_key_limit”`。
 
 ## AI agent 为什么会卡进无限循环？
 
-agent 循环在模型不再请求工具、直接作答时结束。一个持续失败的工具，让模型没有理由这么做。错误被塞回对话，指令仍写着「完成任务」，于是再试一次看起来就是正确的下一步。除非你加上计数的代码，循环里没有任何东西在数尝试次数。
+[Agent 循环](https://openrouter.ai/blog/tutorials/build-tool-calling-agent-loop/)在模型不再请求工具、直接作答时结束。一个持续失败的工具，让模型没有理由这么做。错误被塞回对话，指令仍写着「完成任务」，于是再试一次看起来就是正确的下一步。除非你加上计数的代码，循环里没有任何东西在数尝试次数。
 
 循环越跑也越贵，因为每一轮都会重发整段对话，连之前每次失败都带上。在我们逐轮记录的一次运行里，输入从 131 token 涨到 3,262，单轮成本几乎翻了两番。若用更贵的模型、又有多个会话同时跑，这种增长就是「一晚上烧掉几千美元」的来由。
 
@@ -108,7 +104,7 @@ consistently timed out after 30 seconds on all 41 attempts to fetch this invoice
 | openai/gpt-6-luna | 17, 37, 21 | 0 of 3 | 2, 2, 20 |
 | x-ai/grok-4.7 | 41, 12, 41 | 2 of 3 | 2, 2, 2 |
 
-循环还会一次一个样。Grok 4.7 在同一输入上分别调了 41、12、41 次，所以一次干净利落的测试并不能证明你的 agent 不会循环。全部 18 次运行加起来，检测把工具调用从 314 次砍到 64 次，花费从 $0.29 降到 $0.05。
+多次运行的结果也可能不同。Grok 4.7 在同一输入上分别调了 41、12、41 次，所以一次干净利落的测试并不能证明你的 agent 不会循环。全部 18 次运行加起来，检测把工具调用从 314 次砍到 64 次，花费从 $0.29 降到 $0.05。
 
 ## 第 1 步：打开 doom-loop 检测
 
@@ -133,11 +129,11 @@ with identical arguments (fingerprint 64be4614c5ea3e26…). Repeating the call w
 change the result. Take a different approach, or explain why repetition is required.
 ```
 
-[Doom-loop detection](https://openrouter.ai/docs/agent-sdk/call-model/doom-loop-detection) 按工具名和参数给每次工具调用算指纹。它先把参数规范化，因此 JSON 键换个顺序也藏不住重复。只有当模型看过上一次结果、又再次请求时，才算一次重复——所以同一轮里五次相同的调用只算一次。随着连续次数增长，它沿默认阶梯往上爬：第 2 次 observe、第 3 次 block、第 6 次 stop。
+[Doom-loop detection](https://openrouter.ai/docs/agent-sdk/call-model/doom-loop-detection) 按工具名和参数给每次工具调用算指纹。它先把参数规范化，因此 JSON 键换个顺序也藏不住重复。只有当模型看过上一次结果、又再次请求时，才算一次重复——所以同一轮里五次相同的调用只算一次。随着连续次数增长，检测器逐步触发默认的分级处理：第 2 次 observe、第 3 次 block、第 6 次 stop。
 
 某次调用被 block 时，SDK 跳过 `execute`，返回一个工具错误，告诉模型它在重复自己。和超时不同，这个错误明说再试也没用。多数运行里，模型读到它就直接写了最终回答，以 `SessionEnd: complete` 结束。上面那次它还在继续请求，于是 stop 以 `reason: doom_loop` 结束了运行。`getDoomLoopVerdict()` 仅在检测结束运行时才返回消息，这正好是值得告警的信号。
 
-想更早停，就调低阈值。用 `doomLoop: { ladder: { observe: 2, block: 3, stop: 4 } }` 时，一次 GPT-6 Luna 运行在连续第 4 次就停了，只花 $0.0002。阶梯还有默认关闭的两级：`steer` 给模型发一条「你在重复自己」的提示，`escalate` 让下一轮跑在你指定的更强模型上。
+想更早停，就调低阈值。用 `doomLoop: { ladder: { observe: 2, block: 3, stop: 4 } }` 时，一次 GPT-6 Luna 运行在连续第 4 次就停了，只花 $0.0002。阶梯还有默认关闭的两级：`steer` 给模型发一条「你在重复自己」的提示，`escalate` 让下一轮[升级到你指定的更强模型](https://openrouter.ai/blog/insights/confidence-thresholds-for-model-escalation-routing/)。
 
 ## 第 2 步：告诉检测器什么算「同一次调用」
 
@@ -180,7 +176,7 @@ attempts: 2, cost: $0.0039
 
 现在每种变体都映射到 2291，连续次数持续增长，重复也就一直被拦。六次里有五次在两次真实调用后就停了。第六次里，模型试了另一张发票 `INV-0000`，连续计数被正确地重置了。
 
-把大小写、空格、前缀，以及一切「不改变工具所取记录」的差异都归一化。要完全忽略某个字段（比如模型每次重试都调大的 timeout），就只列出要紧的字段：`loopKey: [‘invoice_id’]`。而本职就是重复的工具，比如轮询任务状态的那个，用 `loopKey: false`。
+仅对业务中确认为等价的大小写、空格、前缀等差异进行归一化，不应将不同记录错误合并。要完全忽略某个字段（比如模型每次重试都调大的 timeout），就只列出要紧的字段：`loopKey: [‘invoice_id’]`。而确实需要重复的工具，例如任务状态轮询，可在另有超时和退避机制时使用 `loopKey: false`。
 
 ## 第 3 步：给每次运行的步数和成本封顶
 
@@ -199,9 +195,9 @@ let failuresInARow = 0; // tool errors in a row, whatever the arguments
 
 `stopWhen` 每轮之后都会检查，任一条件为真即停止运行。`maxCost` 累加我们随每次响应返回的 `usage.cost`，算的正是你被计费的金额。失败计数器不看参数，因此即便没有 `loopKey`，它也能抓住第 2 步里改过参数的调用。在一次同样改参数的 Mistral Large 4 运行里，它在六次调用后结束了会话，花费 $0.0062，`SessionEnd: max_turns`。
 
-每个 `stopWhen` 条件都以 `reason: max_turns` 结束会话，所以若需要区分是哪道封顶，就自己记一条原因。当封顶触发、而模型还有待处理的工具调用时，SDK 会先跑完它们，再在禁用工具调用的情况下多走一轮，好让运行以一段写好的回答收尾。这就是为什么这次在 5 次的上限下跑了 6 次调用，也是第一个 demo 在 40 的上限下跑了 41 次。设 `allowFinalResponse: false` 可跳过这一轮。
+每个 `stopWhen` 条件都以 `reason: max_turns` 结束会话，所以若需要区分是哪道封顶，就自己记一条原因。当封顶触发、而模型还有待处理的工具调用时，SDK 会先跑完它们，再在禁用工具调用的情况下多走一轮，好让运行以一段写好的回答收尾。这就是为什么这次在 5 次的上限下跑了 6 次调用，也是第一个 demo 在 40 的上限下跑了 41 次。设 `allowFinalResponse: false` 可跳过最后补充回答的一轮。具有外部副作用的工具，还应在实际执行前单独检查权限、幂等性及剩余预算。
 
-两道封顶都按你正常运行的水位来设。我们那几次在 Mistral Large 4 上用 4 到 6 轮、花 $0.0018 到 $0.0053，所以 15 步和 $0.01 既留了余量，又不至于放进一次 40 轮的运行。两者里成本上限更要紧，因为越到后面每轮越贵。
+两道封顶都按你正常运行的水位来设。我们那几次在 Mistral Large 4 上用 4 到 6 轮、花 $0.0018 到 $0.0053，所以 15 步和 $0.01 既留了余量，又可显著降低进入长轮次循环的风险。两者里成本上限更要紧，因为越到后面每轮越贵。
 
 不用 Agent SDK 时，同样这几道闸也能塞进任意循环里：按工具名和归一化后的参数计数，第三次重复时不去执行、而是返回一条像「Blocked: tell the user what went wrong」的工具结果，并在步数或累加的 `usage.cost` 越过上限时停下。我们针对 chat completions API 写的 Python 版本，三次运行里都在四步之后、不到 $0.002 就拦住了 Mistral Large 4。
 
@@ -237,7 +233,7 @@ let failuresInARow = 0; // tool errors in a row, whatever the arguments
 
 ## 哪道闸拦哪种循环？
 
-每道闸抓的是不同种类的循环。key 上限全都能抓，但要等 key 的额度花完才生效，所以最适合当最后一层。
+每道闸抓的是不同种类的循环。密钥额度限制可以在剩余额度不足以接受请求时阻止请求，但无法提前辨认循环本身，所以最适合当最后一层。
 
 | **循环** | **doomLoop** | **loopKey** | **stopWhen 封顶** | **Key 上限或 workspace budget** |
 | --- | --- | --- | --- | --- |

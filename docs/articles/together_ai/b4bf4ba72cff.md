@@ -5,14 +5,16 @@ original_title: "Deploy and inference any model from HuggingFace"
 url: https://www.together.ai/blog/deploy-and-inference-any-model-from-huggingface
 date: 2026-05-08
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 0e7efcc67cc9
+body_sha: 60242f72f28b
 ---
 
 # 部署并推理 HuggingFace 上的任何模型
+
+作者：Blaine Kasten
 
 Agents、Skills 加 Together Dedicated Container Inference，让"试任何模型"成为可能。
 
@@ -22,7 +24,7 @@ Agents、Skills 加 Together Dedicated Container Inference，让"试任何模型
 
 ## Netflix 发布新模型的那天
 
-Netflix 最近在 Hugging Face 上发布了 [void-model](https://huggingface.co/netflix/void-model)。发布当天，我的本能和往常一样：我想试试。但"想试一个新模型"和"真的把它跑起来"是两回事。把它弄进一个可用环境、搞定推理服务器配置、弄明白容器设置、把所有东西正确接起来——这一段通常会在"这东西看起来很棒"和"好，我真的在用"之间插入一两天的延迟。
+Netflix 最近在 Hugging Face 上发布了 [void-model](https://huggingface.co/netflix/void-model)。发布当天，我的本能和往常一样：我想试试。但"想试一个新模型"和"真的把它跑起来"是两回事。把它弄进一个可用环境、搞定[推理](https://www.together.ai/dedicated-model-inference)服务器配置、弄明白容器设置、把所有东西正确接起来——这一段通常会在"这东西看起来很棒"和"好，我真的在用"之间插入一两天的延迟。
 
 这一次，这个延迟基本为零。
 
@@ -38,11 +40,15 @@ Netflix 最近在 Hugging Face 上发布了 [void-model](https://huggingface.co/
 
 `npx skills add togethercomputer/skills`
 
+![安装技能的终端界面](https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/69fe22d1f8c75d10e45674d6_DX%20blog_image%201.webp)
+
 这会拉入 [together-dedicated-containers skill](https://github.com/togethercomputer/skills/tree/main/skills/together-dedicated-containers)，它赋予 Goose 使用 Together 基础设施所需的具体知识：如何配置推理服务器、容器规格应该长什么样、给定模型如何把所有东西接起来。
 
 **第 2 步：启动一个 Goose 会话，跑一条 prompt。**
 
 `I want to deploy this model on togethers dedicated containers https://huggingface.co/netflix/void-model`
+
+![向 agent 提出部署任务](https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/69fe23f9c4554c1c761a66ac_DX%20blog%20image%202.webp)
 
 就这些。一句话。
 

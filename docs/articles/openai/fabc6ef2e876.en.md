@@ -5,35 +5,23 @@ original_title: How Virgin Atlantic ships faster with Codex
 url: https://openai.com/index/virgin-atlantic
 date: 2026-05-22
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 7d7fa3fac77c
+body_sha: bb8a880e403d
 ---
-
-
-May 22, 2026
-
-# How Virgin Atlantic ships faster with Codex
 
 Virgin Atlantic used Codex to strengthen test coverage, accelerate refactoring, and ship customer-facing software with greater confidence.
 
+![Virgin Atlantic customer story hero image.](https://images.ctfassets.net/kftzwdyauwt9/6WNcKcxQ4YROa131BHbMqK/3abfa2f73d5eed41b9fcb723c6e24e1e/virgin-atlantic-hero.png?w=3840&q=90&fm=webp)
 
-Company size:
+Company size: Enterprise
 
-Enterprise
+Region: Europe & UK
 
-Region:
+Industry: Travel
 
-Europe & UK
-
-Industry:
-
-Travel
-
-Products:
-
-Codex
+Products: Codex
 
 78–80%
 
@@ -46,7 +34,6 @@ Unit test coverage on new app
 30
 
 Minutes to refactor legacy codebases, down from 2 weeks
-
 
 Virgin Atlantic used Codex to ship its revamped mobile app in time for the Christmas travel rush—one of the highest-risk periods of the year for potentially introducing software bugs.
 
@@ -90,6 +77,6 @@ Codex is reshaping how Virgin Atlantic ships software: from the apps customers u
 
 —Richard Masters, Vice President, Data and AI
 
-## Join the new era of work
+## Original videos
 
-More than 1 million businesses around the world are achieving meaningful results with OpenAI.
+[Virgin Atlantic customer story video](https://player.vimeo.com/video/1191719216?h=4559bcd85a)

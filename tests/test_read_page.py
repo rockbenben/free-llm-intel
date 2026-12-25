@@ -177,6 +177,36 @@ class TestReadPage(unittest.TestCase):
         cls.read_html = READ_HTML.read_text(encoding="utf-8")
         cls.index_html = INDEX_HTML.read_text(encoding="utf-8")
 
+    def test_authored_icons_stay_inline_with_prose_without_shrinking_figures(self):
+        import re
+        for source, core_id, name in (
+            (self.read_html, "fli-read-core", "FLI_READ"),
+            (self.index_html, "fli-core", "FLI"),
+        ):
+            with self.subTest(reader=name):
+                page = self.browser.new_page(viewport={"width": 390, "height": 844})
+                try:
+                    styles = "\n".join(re.findall(r"<style[^>]*>([\s\S]*?)</style>", source))
+                    js = re.search(r'<script id="' + core_id + r'">([\s\S]*?)</script>', source).group(1)
+                    page.set_content("<style>" + styles + "</style><div class='reader-body'></div>")
+                    page.evaluate("""({js, name}) => {
+                      const api = new Function(js + ';return ' + name + ';')();
+                      const wrap = document.querySelector('.reader-body');
+                      const data = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+i7f8AAAAASUVORK5CYII=';
+                      const md = '![A icon](' + data + ') Model A\\n\\n'
+                        + '| Model | Result |\\n| --- | --- |\\n| ![B 图标](' + data + ') Model B | 42 |\\n\\n'
+                        + '![Architecture icon](' + data + ')\\n\\n'
+                        + '![Performance chart](' + data + ')';
+                      wrap.innerHTML = api.mdToHtml(md);
+                      api.prepareMedia(wrap, '', true);
+                    }""", {"js": js, "name": name})
+                    self.assertEqual(page.locator("img.inline-icon").count(), 2)
+                    self.assertEqual(page.locator("img.inline-icon").first.evaluate(
+                        "(el) => getComputedStyle(el).display"), "inline-block")
+                    self.assertEqual(page.locator("img:not(.inline-icon)").count(), 2)
+                finally:
+                    page.close()
+
     def test_logo_matte_keeps_white_and_black_logos_visible_in_both_readers(self):
         import re
         for source in (self.read_html, self.index_html):

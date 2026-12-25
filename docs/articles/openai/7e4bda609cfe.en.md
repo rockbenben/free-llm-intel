@@ -5,20 +5,19 @@ original_title: More on Dota 2
 url: https://openai.com/index/more-on-dota-2
 date: 2017-08-16
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 163db0bb7090
+body_sha: 503cc4274dab
 ---
-
-August 16, 2017
-
-Milestone
 
 # More on Dota 2
 
+![Person with headphones on, focused on playing Dota on a screen in front of them](https://images.ctfassets.net/kftzwdyauwt9/ba4575a3-7d89-40f5-8fea18a441d7/b86f86f6733d1b69561a8323fb382076/more-on-dota-2.jpg?w=3840&q=90&fm=webp)
 
 Our Dota 2 result shows that self-play can catapult the performance of machine learning systems from far below human level to superhuman, given sufficient compute. In the span of a month, our system went from barely matching a high-ranked player to beating the top pros and has continued to improve since then. Supervised deep learning systems can only be as good as their training datasets, but in self-play systems, the available data improves automatically as the agent gets better.
+
+![Chart 1](https://images.ctfassets.net/kftzwdyauwt9/f5a3cc18-6716-4c68-6e6f6a219382/9fb1e9e47b5349b2428c2addb1cb7c21/chart-1.png?w=3840&q=90&fm=webp)
 
 [TrueSkill](https://en.wikipedia.org/wiki/TrueSkill) rating (similar to the ELO rating in chess) of our best bot over time, computed by simulating games between the bots and observing the win ratios. Improvements came from every part of the system, from adding new features to algorithmic improvements to scaling things up. The graph is surprisingly linear, meaning the team improved the bot exponentially over time.
 
@@ -88,4 +87,14 @@ Bot playing versus [SirActionSlacks](http://wiki.teamliquid.net/dota2/SirActionS
 
 One well-established place to start is with behavioral cloning. Dota has about a million public matches a day. The replays for these matches are stored on Valve’s servers for two weeks. We’ve been downloading every expert-level replay since last November, and have amassed a dataset of 5.8M games (each game is about 45 minutes with 10 humans). We use [OpenDota](https://www.opendota.com/) to discover these replays, and are donating $12k (10 years of their fundraising goal) to support the project.
 
-We have many more ideas, and are [hiring⁠](https://openai.com/careers/) engineers (must be intrigued by machine learning, but need not be an expert) and researchers to help us make this happen. We thank Microsoft Azure and Valve for their support in this endeavor.
+We have many more ideas, and are [hiring](https://openai.com/careers/) engineers (must be intrigued by machine learning, but need not be an expert) and researchers to help us make this happen. We thank Microsoft Azure and Valve for their support in this endeavor.
+
+## Original videos
+
+[Sumnail 1v1 Poster](https://player.vimeo.com/video/755252361?h=7863b57517)
+
+[Arteezy 1v1 Poster](https://player.vimeo.com/video/755251991?h=dfde0d983b)
+
+[Pajkatt 1v1 Poster](https://player.vimeo.com/video/755252088?h=4987ec29b9)
+
+[Sir Action Slacks 1v1 Poster](https://player.vimeo.com/video/755252259?h=6947d57da8)

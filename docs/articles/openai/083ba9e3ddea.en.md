@@ -5,19 +5,13 @@ original_title: How Scout24 is building the next generation of real-estate searc
 url: https://openai.com/index/scout24
 date: 2025-12-09
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: baf9d916dc9d
+body_sha: 7b9b411ebc70
 ---
 
-
-December 9, 2025
-
-# How Scout24 is building the next generation of real-estate search with AI
-
 Scout24 is using generative AI to reimagine how people discover where and how they want to live.
-
 
 Scout24 operates Germany’s largest real-estate platform, connecting seekers, homeowners, landlords and agents in one ecosystem. AI has supported areas like fraud detection, marketing efficiency, and property valuation for years, and the rise of powerful large language models created an opportunity to build something new for customers: an intelligent, conversational real-estate assistant.
 
@@ -66,8 +60,6 @@ Scout24’s focus now is on interconnectivity: expanding the real-estate assista
 
 —Gertrud Kolb, Chief Technology Officer, Scout24
 
-## Join the frontier
+## Original videos
 
-More than 1 million businesses around the world are achieving meaningful results with OpenAI.
-
-Contact our team
+[Interview with Gertrud Kolb, Chief Technology Officer, Scout24.](https://player.vimeo.com/video/1144006374?h=645bd6c20b)

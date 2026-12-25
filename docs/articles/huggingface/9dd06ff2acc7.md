@@ -5,11 +5,11 @@ original_title: Profiling in PyTorch (Part 3): Attention is all you profile
 url: https://huggingface.co/blog/torch-attention-profile
 date: 2026-07-10
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: ok
-body_sha: f901dbb6d573
+body_sha: f07d4707037a
 ---
 
 [![Thumbnail of the blog post](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/torch-attention-profile/profile-3-thumbnail.png)](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/torch-attention-profile/profile-3-thumbnail.png)
@@ -26,7 +26,7 @@ body_sha: f901dbb6d573
 
 从 Transformer 架构的角度看，我们接下来要分析的自然对象是另一个基础算法——注意力。注意力虽以二次时间复杂度"臭名昭著"，但已有许多巧妙的技巧来缓解这一问题、让它变快。这里的目标不是详尽讲解每一个技巧，而是观察每一个在分析器下长什么样。
 
-> 本文脚本位于：04_a_naive_attention.py、04_b_inplace_ops_attention.py、04_c_sdpa_attention.py 和 04_d_kernels_attention.py。像之前一样，边读边另开一个标签页对照代码很有帮助。我们在 NVIDIA A100-SXM4-80GB GPU 上运行脚本。在 Hugging Face 基础设施上开一块 GPU 很容易，可以用 Spaces 的 Dev Mode 实验这些脚本，也可以用 Hugging Face Jobs 管线来跑。
+> 本文脚本位于：[`04_a_naive_attention.py`](https://huggingface.co/datasets/ariG23498/profiling-pytorch/blob/main/04_a_naive_attention.py)、[`04_b_inplace_ops_attention.py`](https://huggingface.co/datasets/ariG23498/profiling-pytorch/blob/main/04_b_inplace_ops_attention.py)、[`04_c_sdpa_attention.py`](https://huggingface.co/datasets/ariG23498/profiling-pytorch/blob/main/04_c_sdpa_attention.py) 和 [`04_d_kernels_attention.py`](https://huggingface.co/datasets/ariG23498/profiling-pytorch/blob/main/04_d_kernels_attention.py)。像之前一样，边读边另开一个标签页对照代码很有帮助。我们在 NVIDIA A100-SXM4-80GB GPU 上运行脚本。在 Hugging Face 基础设施上开一块 GPU 很容易，可以用 [Spaces 的 Dev Mode](https://huggingface.co/docs/hub/spaces-dev-mode) 实验这些脚本，也可以用 [Hugging Face Jobs 管线](https://huggingface.co/docs/huggingface_hub/en/guides/jobs)来跑。
 
 ## 朴素注意力
 
@@ -298,7 +298,7 @@ GPU kernel 本质上是由大量小型执行单元执行的一串指令。这些
 
 块被调度到流式多处理器（SM）上——GPU 的主要计算单元。一个块完整地生活在一个 SM 上，而只要*资源足够*，一个 SM 可以同时容纳多个块。这些资源包括寄存器、共享内存、最大常驻线程数和最大常驻 warp 数。所以我们说一个 kernel 的**占用率**低，是指每个 SM 的常驻 warp 少于其理论上限。
 
-> 如果想更多了解线程、块、网格等，这里是一份很好的资源。
+> 如果想更多了解线程、块、网格等，[这里是一份很好的资源](https://huggingface.co/blog/mi300kernels#a-quick-introduction-to-the-mi300x)。
 
 如果你在追踪中点击 flash kernel，它的占用情况会讲述故事（图 17）。
 

@@ -1,21 +1,15 @@
 ---
 vendor: huggingface
 title: VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs
-original_title: 
+original_title:
 url: https://huggingface.co/blog/qvac/visionpsy2-blog
 date: 2026-12-03
 lang: en
-captured: 2026-12-04
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 98629f5cd26f
+body_sha: 4482d0a903f5
 ---
-
-# VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs
-
-Team Article
-
-Published December 3, 2026
 
 Today, Tether AI Research is proud to announce VisionPsy2, the next generation of our lightweight, on-device multimodal model family.
 
@@ -157,16 +151,16 @@ One of the major breakthroughs of this release is VisionPsy2-490M. Rather than t
 
 Traditional depth-pruning methods search for 'idle' layers that change the residual stream the least. While large 3B–13B models contain many near-identity layers, capable sub-1B models have lesser idle computation; every layer actively transforms the representation, frequently acting in coupled 'push-pull' pairs where one layer steps forward and the next corrects or restrains it. Excising a corrective layer unbalances the trajectory for all downstream blocks.
 
-In Pre-Norm decoders (LayerNorm/RMSNorm), each block updates the residual stream according to hi+1=hi+Δih_{i+1} = h_i + \Delta_i, where the vector Δi\Delta_i represents the directional update (the 'step') contributed by layer ii. Because normalization satisfies N(λh)=N(h)N(\lambda h) = N(h) for any positive scale λ>0\lambda > 0, subsequent blocks inspect only the direction of the stream (h^i=hi/∥hi∥)(\hat{h}_i = h_i / \Vert h_i \Vert), never its length. Rather than measuring transformation size, our selection rule evaluates two parameter-free geometric conditions across visual tokens in a single forward pass:
+In Pre-Norm decoders (LayerNorm/RMSNorm), each block updates the residual stream according to $h_{i+1} = h_i + \Delta_i$, where the vector $\Delta_i$ represents the directional update (the 'step') contributed by layer $i$. Because normalization satisfies $N(\lambda h) = N(h)$ for any positive scale $\lambda > 0$, subsequent blocks inspect only the direction of the stream $(\hat{h}_i = h_i / \Vert h_i \Vert)$, never its length. Rather than measuring transformation size, our selection rule evaluates two parameter-free geometric conditions across visual tokens in a single forward pass:
 
-- **Test A (Trajectory Curvature & Reversal):** Does layer ii turn back against the step taken by layer i−1i-1? We measure directional alignment between consecutive updates: cos⁡(Δi−1,Δi)<0\cos(\Delta_{i-1}, \Delta_i) < 0. If consecutive updates share a heading (cos⁡>0)(\cos > 0), adjacent layers can absorb an excised block by lengthening their step. If an update points in opposition (cos⁡<0)(\cos < 0), the two layers act as an indivisible step-and-correction unit; deleting the correction leaves the prior step uncompensated for all downstream layers.
-- **Test B (Radial Stream Cancellation):** Does layer ii cancel information already accumulated in the stream? Projecting an update along the normalized stream (Δi⋅h^i)(\Delta_i \cdot \hat{h}_i) reveals whether it reinforces or subtracts accumulated features. When positive, the layer builds upon previous representations. When negative (rˉi<0)(\bar{r}_i < 0), the layer actively cancels features written by earlier layers or the vision encoder; removing it causes unwanted representations to persist through to the final readout.
+- **Test A (Trajectory Curvature & Reversal):** Does layer $i$ turn back against the step taken by layer $i-1$? We measure directional alignment between consecutive updates: $\cos(\Delta_{i-1}, \Delta_i) < 0$. If consecutive updates share a heading $(\cos > 0)$, adjacent layers can absorb an excised block by lengthening their step. If an update points in opposition $(\cos < 0)$, the two layers act as an indivisible step-and-correction unit; deleting the correction leaves the prior step uncompensated for all downstream layers.
+- **Test B (Radial Stream Cancellation):** Does layer $i$ cancel information already accumulated in the stream? Projecting an update along the normalized stream $(\Delta_i \cdot \hat{h}_i)$ reveals whether it reinforces or subtracts accumulated features. When positive, the layer builds upon previous representations. When negative $(\bar{r}_i < 0)$, the layer actively cancels features written by earlier layers or the vision encoder; removing it causes unwanted representations to persist through to the final readout.
 
-Zero cosine is the natural, threshold-free boundary for both tests. Layers with zero violations (vi=0)(v_i = 0) are designated free layers—they neither reverse their predecessor nor cancel accumulated stream content, making them safe to remove. When target pruning exceeds the free layer budget, candidate layers are ranked lexicographically by (vi,bi,−rˉi)(v_i, b_i, -\bar{r}_i), prioritizing avoiding global stream cancellations over local step reversals. Calibration executes in a single forward pass over 2,000 samples with zero gradient computation. Pruning is executed progressively in a stepped ladder: 24L → 20L → 18L → 16L, recovering the network at each intermediate stage.
+Zero cosine is the natural, threshold-free boundary for both tests. Layers with zero violations $(v_i = 0)$ are designated free layers—they neither reverse their predecessor nor cancel accumulated stream content, making them safe to remove. When target pruning exceeds the free layer budget, candidate layers are ranked lexicographically by $(v_i, b_i, -\bar{r}_i)$, prioritizing avoiding global stream cancellations over local step reversals. Calibration executes in a single forward pass over 2,000 samples with zero gradient computation. Pruning is executed progressively in a stepped ladder: 24L → 20L → 18L → 16L, recovering the network at each intermediate stage.
 
 ## 2. Width Pruning: MLP-Only Intermediate Compression
 
-To compress the network beyond depth pruning, we execute structured width pruning strictly on the intermediate dimensions of the feed-forward MLPs, leaving multi-head attention and Gated DeltaNet linear-attention heads completely untouched. Because the MLP blocks contain ~53% of decoder parameters (i.e., 3×dintermediate×dhidden3 \times d_{\text{intermediate}} \times d_{\text{hidden}} per layer), pruning intermediate neurons absorbs substantial parameter reduction while maintaining multi-head attention routing and token interactions intact.
+To compress the network beyond depth pruning, we execute structured width pruning strictly on the intermediate dimensions of the feed-forward MLPs, leaving multi-head attention and Gated DeltaNet linear-attention heads completely untouched. Because the MLP blocks contain ~53% of decoder parameters (i.e., $3 \times d_{\text{intermediate}} \times d_{\text{hidden}}$ per layer), pruning intermediate neurons absorbs substantial parameter reduction while maintaining multi-head attention routing and token interactions intact.
 
 ## **3. Vocabulary Surgery: Eliminating Embedding Bloat**
 
@@ -202,7 +196,7 @@ A small-scale vision language model that excels on paper is useless if it thrott
 | **Compression Method** | None (Full Foundation) | 2-Sign Test Depth Pruning + Width Pruning + Vocab Surgery |
 | **Context Length** | 131,072 tokens | 131,072 tokens |
 
-** References to Tether AI Research are references to Tether Data, S.A. de C.V.*
+*\* References to Tether AI Research are references to Tether Data, S.A. de C.V.*
 
 # **Quickstart & Deployment Guide**
 
@@ -265,32 +259,3 @@ VisionPsy2 models are released for research and educational exploration into eff
 - ¹ All models evaluated in-house with the same harness, prompts and settings, in non-thinking mode. In-class comparisons use the latest release of each model family. The overall average weights MME-Perception and MME-Cognition at half each.
 - ² Galaxy S26+, llama.cpp Q4_0 GGUF for all models, single 512×512 image. Time to answer = time to first token + 128 / decode throughput. Memory is the peak resident set size. "Comparable accuracy" = models averaging above 66 (Qwen3.5-2B, LFM3-VL-2B, LFM2.5-VL-3B, MiniCPM-V-4.7-1B).
 - ³ AlignEval, our in-house alignment benchmark: 3,262 items covering tone, refusal of infeasible requests, false premises, sycophancy, multi-turn and format following, scored by an LLM judge (Qwen3.6-27B).
-
-
-
-
-
-
-
-
-
-
-
-
-### Community
-
-![](https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/-VRlbP5P8UmkFVNsSAJlu.jpeg)
-
-taniyahunter
-
-about 12 hours ago
-
-> Until now, running vision-language models on edge devices meant choosing between poor quality or poor performance. Small models struggle with basic tasks and even thugtv 2B–4B parameter models overheat mobile chips, drain battery life, and introduce unacceptable multi-second response delays. VisionPsy2 solves these problems.
-
-### VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs
-
-The development of lightweight vision-language models is becoming increasingly important as more people look for ways to run AI directly on their mobile phones and edge devices... VisionPsy2, introduced by Tether AI Research, takes an interesting step in this direction by focusing on performance, efficiency, and practical everyday use. Traditionally, smaller vision-language models have struggled to deliver reliable results, while larger models often require too much processing power, consume significant battery life, and create noticeable response delays... VisionPsy2 aims to address these limitations by bringing multimodal AI capabilities to devices without depending heavily on cloud-based processing.
-
-One of the most interesting aspects of VisionPsy2 is its two compact model versions, VisionPsy2-850M and VisionPsy2-490M... Both models are designed with edge execution in mind, making them suitable for environments where computing resources are limited. According to the announcement, the development process includes an improved post-training and failure-analysis pipeline, along with geometric depth and vocabulary pruning techniques... These improvements are intended to make the models more capable while keeping their parameter counts below one billion. This approach could be particularly useful for developers interested in building applications that can understand both images and text without requiring powerful hardware.
-
-What makes VisionPsy2 worth following is its focus on making advanced multimodal technology more accessible and practical... Instead of simply increasing model size to improve performance, the project explores how careful optimisation and model compression can deliver better results with fewer resources. This could open up new possibilities for mobile applications, offline AI assistants, image understanding, and other on-device experiences... It will be interesting to see how VisionPsy2-850M and VisionPsy2-490M perform in real-world testing, particularly in terms of accuracy, response speed, memory usage, and battery consumption. Overall, VisionPsy2 represents an interesting development in the effort to bring capable vision-language models to smaller devices.

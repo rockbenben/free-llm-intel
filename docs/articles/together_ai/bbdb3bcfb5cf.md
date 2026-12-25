@@ -5,18 +5,18 @@ original_title: Qwen4 Max is live on Together AI
 url: https://www.together.ai/blog/qwen4-max
 date: 2026-11-21
 lang: zh
-captured: 2026-11-22
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 6b47d97f5185
+body_sha: 925e11608c67
 ---
 
-# Qwen4 Max 现已在 Together AI 上线
+# Qwen4 Max 已上线 Together AI
+
+作者：Sonny Khan
 
 阿里巴巴的旗舰 Qwen 模型在 2026 年 11 月 22 日之前享受 30% 折扣。我们把一份 bug 报告和整个 Tornado 仓库放进同一次请求，看看 100 万 token 的上下文窗口值多少、又要花多少钱。
-
-- 本文链接：[在 playground 中试用 Qwen4 Max](https://api.together.ai/playground/v2/chat/Qwen/Qwen4-Max) [Qwen4 Max 模型页](https://www.together.ai/models/qwen4-max) [阿里巴巴的公告](https://www.alibabacloud.com/en/press-room/alibaba-unveils-qwen4-max)
 
 摘要
 

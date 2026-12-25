@@ -5,18 +5,14 @@ original_title: VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs
 url: https://huggingface.co/blog/qvac/visionpsy2-blog
 date: 2026-12-03
 lang: zh
-captured: 2026-12-06
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: bbc66f02d528
+body_sha: f08204883576
 ---
 
 # VisionPsy2：推进端侧 VLM 的十亿参数以下能力前沿
-
-团队文章
-
-发布于 2026 年 12 月 3 日
 
 今天，Tether AI Research 自豪地宣布推出 VisionPsy2，这是我们新一代的轻量级端侧多模态模型家族。
 
@@ -266,32 +262,3 @@ VisionPsy2 模型面向高效边缘视觉语言系统的研究与教学探索而
 - ¹ 所有模型均在内部使用相同的 harness、prompt 和设置，在非思考模式下评测。同级别比较采用各模型家族的最新版本。计算总平均分时，MME-Perception 和 MME-Cognition 各计一半权重。
 - ² Galaxy S26+，所有模型均使用 llama.cpp Q4_0 GGUF，输入为一张 512×512 图像。作答耗时 = 首个 token 耗时 + 128 / 解码吞吐量。内存为峰值驻留集大小。“准确率相当”指平均分高于 66 的模型（Qwen3.5-2B、LFM3-VL-2B、LFM2.5-VL-3B、MiniCPM-V-4.7-1B）。
 - ³ AlignEval 是我们的内部对齐 benchmark：包含 3,262 道题，涵盖语气、拒绝不可行请求、错误前提、谄媚、多轮对话及格式遵循，由 LLM 评判模型 Qwen3.6-27B 评分。
-
-
-
-
-
-
-
-
-
-
-
-
-### 社区
-
-![](https://cdn-avatars.huggingface.co/v1/production/uploads/noauth/-VRlbP5P8UmkFVNsSAJlu.jpeg)
-
-taniyahunter
-
-约 12 小时前
-
-> 在此之前，在边缘设备上运行视觉语言模型，意味着必须在效果差与运行性能差之间二选一。小模型连基础任务都难以胜任，而即使是 thugtv 2B–4B 参数的模型，也会让移动芯片过热、迅速耗尽电量，并带来难以接受的数秒响应延迟。VisionPsy2 解决了这些问题。
-
-### VisionPsy2：推进端侧 VLM 的十亿参数以下能力前沿
-
-随着越来越多的人希望直接在手机和边缘设备上运行 AI，轻量级视觉语言模型的开发也变得日益重要……Tether AI Research 推出的 VisionPsy2 注重性能、效率和实际日常使用，在这一方向上迈出了有意思的一步。传统上，较小的视觉语言模型难以提供可靠结果，而较大的模型往往需要过多处理能力、消耗大量电量，并造成明显的响应延迟……VisionPsy2 旨在通过将多模态 AI 能力带到设备上来解决这些局限，而不必严重依赖云端处理。
-
-VisionPsy2 最引人关注的方面之一，是 VisionPsy2-850M 和 VisionPsy2-490M 这两个紧凑的模型版本……两个模型都以边缘执行为设计目标，适合计算资源有限的环境。根据公告，开发流程包括改进的后训练与失败分析流水线，以及几何深度剪枝和词表剪枝技术……这些改进旨在让模型更有能力，同时将参数量保持在十亿以下。这种方法对于希望构建既能理解图像又能理解文本、却不需要强大硬件的应用的开发者来说，可能尤其实用。
-
-VisionPsy2 值得关注之处，在于它致力于让先进多模态技术更易获取、更为实用……该项目并非仅通过扩大模型来提升性能，而是探索如何借助精细优化和模型压缩，以更少资源取得更好结果。这可能为移动应用、离线 AI 助手、图像理解及其他端侧体验带来新的可能……VisionPsy2-850M 和 VisionPsy2-490M 在真实测试中的表现值得期待，尤其是准确率、响应速度、内存占用和电量消耗方面。总体而言，VisionPsy2 是将强大的视觉语言模型带到小型设备上的一次有意思的进展。

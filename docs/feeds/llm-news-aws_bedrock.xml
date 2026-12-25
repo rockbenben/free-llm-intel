@@ -15,7 +15,6 @@
       <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
       <description>原文标题：Bring third-party guardrails to your AI agents in Amazon Bedrock AgentCore</description>
       <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/efa8d64e4876&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=aws_bedrock/efa8d64e4876&amp;lang=en">English</a></p>
-<h1>在 Amazon Bedrock AgentCore 中为您的 AI 代理引入第三方护栏</h1>
 <p>如果安全团队已经使用某家提供商的服务来检测提示词注入、敏感数据和有害内容，你可能也希望将这些检查应用于 AI agent。难点在于如何让每个 agent 都经过该提供商的检查。各提供商的 API、凭证、结果格式和重试机制都不同。每个 agent 如果各自调用提供商，就必须为每一个 agent 重复集成工作，而且没有一个统一的位置来执行策略，或了解某项操作为什么被允许或拒绝。</p>
 <p>2026 年 6 月，我们宣布在 AgentCore policy（Amazon Bedrock AgentCore 的一项功能）中支持 <a href="https://aws.amazon.com/bedrock/guardrails/">Amazon Bedrock Guardrails</a>，并<a href="https://aws.amazon.com/blogs/machine-learning/new-in-amazon-bedrock-agentcore-build-agents-with-broader-knowledge-and-continuous-learning/">预告将支持第三方护栏提供商</a>。在 AWS re:Invent 2026 上，我们宣布 <a href="https://aws.amazon.com/bedrock/agentcore/">Amazon Bedrock AgentCore</a> 的 policy 功能中的第三方护栏正式可用。借助第三方护栏，你可以对提示词、模型响应和工具交互应用现有提供商的安全检查。随后，AgentCore policy 会在指定的 agent 操作执行之前，统一判定允许还是拒绝。</p>
 <p>首发时支持五家提供商：Check Point AI Guardrails、Netskope AI Guardrails、Rubrik Agent Cloud、SentinelOne Prompt Security 和 Zscaler AI Guard。我们也预告了对 CrowdStrike 的支持计划。</p>
@@ -23,7 +22,7 @@
 <h2>第三方护栏如何工作</h2>
 <p>在 AgentCore 策略中，你可以使用受支持的提供商的安全检查。你需在与 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html">AgentCore gateway</a>（Amazon Bedrock AgentCore 的一项功能）关联的策略引擎中定义控制措施。这些措施适用于经该 gateway 路由、且匹配策略所指定操作和数据路径的请求。</p>
 <p>使用现有的提供商许可证注册提供商，并通过 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity.html">AgentCore Identity</a> 配置其 API 凭证。随后，各提供商会以自己的命名空间出现在策略中。你可以调用单独的检测器并在策略中定义阈值，也可以直接调用安全团队已经在提供商控制台管理的配置方案。</p>
-<p>当请求匹配策略时，AgentCore 会将选定内容发送给提供商。提供商执行检测并返回结果。AgentCore policy 评估这些结果并执行策略决策。检测可以是概率性的，但策略执行是确定性的。</p>
+<p>当请求匹配策略时，AgentCore 会将选定内容发送给提供商。提供商执行检测并返回结果。AgentCore policy 评估这些结果并执行策略决策。检测结果可以是概率性的；给定检测结果及其他条件后，策略按确定性逻辑执行。</p>
 <p>图 1 展示了请求流程。用户或客户端应用向 AgentCore gateway 发送请求，gateway 将受管控请求转交给关联的策略引擎。AgentCore policy 调用已配置的 Amazon Bedrock Guardrails 和第三方提供商的检查，并依据你的 Cedar 策略评估结果。根据评估结果，它会允许或拒绝请求，或隐藏、脱敏输出。获准的请求将到达 gateway 的目标，例如运行于 AgentCore runtime 上的 agent。AgentCore Identity 存储提供商的 API 密钥，策略决策则记录在 AgentCore Observability 和 Amazon CloudWatch 中。若无法连接提供商、请求超时、凭证被拒绝或提供商返回错误，该请求将被拒绝。</p>
 <p><a href="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-22430-1.png"><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-22430-1.png" alt="展示第三方护栏如何融入 AgentCore policy 请求流程的架构图"></a></p>
 <p>图 1：第三方护栏如何融入 AgentCore policy</p>
@@ -32,7 +31,7 @@
 <ul><li><strong>沿用已有的提供商。</strong> 安全团队可以继续使用并调优现有的提供商、检测类别和配置方案，无须为每个 agent 重新创建。</li><li><strong>建立统一的确定性执行点。</strong> AgentCore policy 综合评估 Amazon Bedrock Guardrails、第三方提供商及其他策略条件的结果，作出一致的允许或拒绝决策，并集中呈现执行结果。</li><li><strong>将策略执行置于 agent 之外。</strong> 对通过 AgentCore gateway 的受管控流量，检查由 AgentCore policy 执行。这免去了在各个 agent 中编写集成代码的工作，设计上也有助于防止 agent 改变策略决策。</li></ul>
 <h2>使用场景</h2>
 <p>你可以通过以下方式使用第三方护栏：</p>
-<ul><li><strong>对 gateway 后方的所有 agent 团队应用统一的 AI 安全策略。</strong> 不必由各个 agent 团队单独集成安全提供商，而是由安全团队在 AgentCore policy 中一次性应用现有的提供商配置方案。</li><li><strong>帮助在受管控操作执行前拦截提示词注入。</strong> 在 agent 调用工具或访问数据前，拒绝可能包含提示词注入、越狱尝试或有害内容的请求。</li><li><strong>防止受监管数据出现在响应中。</strong> 对金融服务、医疗保健等行业的工作负载，可在包含个人数据的响应抵达调用方之前将其拦截。对特别敏感的数据，还可以结合提供商检查和 Amazon Bedrock Guardrails。</li></ul>
+<ul><li><strong>对 gateway 后方的所有 agent 团队应用统一的 AI 安全策略。</strong> 不必由各个 agent 团队单独集成安全提供商，而是由安全团队在 AgentCore policy 中一次性应用现有的提供商配置方案。</li><li><strong>帮助在受管控操作执行前拦截提示词注入。</strong> 在 agent 调用工具或访问数据前，拒绝可能包含提示词注入、越狱尝试或有害内容的请求。</li><li><strong>限制受监管数据出现在响应中的风险。</strong> 对金融服务、医疗保健等行业的工作负载，可在包含个人数据的响应抵达调用方之前将其拦截。对特别敏感的数据，还可以结合提供商检查和 Amazon Bedrock Guardrails。</li></ul>
 <h2>示例场景</h2>
 <p>以部署在 AgentCore gateway 后方、运行于 <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html">Amazon Bedrock AgentCore runtime</a> 的客服 agent 为例。安全团队已在护栏提供商处维护了一套配置方案，用于规定公司 AI 应用中提示词允许包含哪些内容。团队希望客服 agent 也遵循同一配置方案，但不在 agent 内添加提供商相关代码。在下面的演示中，你将注册该提供商，并编写一条 forbid（拒绝）策略，对通过 AgentCore gateway 目标路由且符合条件的提示词应用这套配置方案。</p>
 <h2>先决条件</h2>
@@ -86,7 +85,7 @@ when guardrails {
 <h3>步骤 3：测试与监控</h3>
 <p>在强制执行策略之前，先检查策略所作出的决策。</p>
 <ol><li>从 Emits logs only（仅记录日志）模式开始。策略引擎依据你的策略评估每个请求，但不强制执行决策。</li><li>发送多种提示词，包括无害提示词、配置方案应当拦截的提示词，以及边缘情况（部分匹配或接近匹配配置方案中某条规则的提示词）。</li><li>查看决策计数。在 CloudWatch 控制台中，将 Mode 设置为 <code>LOG_ONLY</code>，策略指标 <code>AllowDecisions</code> 和 <code>DenyDecisions</code> 会显示原本应该被允许或拒绝的请求数量。将拒绝数量与预期配置方案应拦截的提示词数量比较。Emits logs only（仅记录日志）模式不会在链路追踪中添加逐请求的策略详情。</li></ol>
-<p><strong>提示：</strong> 边缘情况是最可能需要调优配置方案的地方。如果拒绝数量高于或低于预期，请在提供商控制台调整配置方案。由于策略调用的是配置方案，因此无须修改策略本身。反复测试直至计数符合预期，再将 gateway 的关联设置改为 <strong>Enable enforcement（启用强制执行）</strong>。</p>
+<p><strong>提示：</strong> 边缘情况是最可能需要调优配置方案的地方。如果拒绝数量高于或低于预期，请在提供商控制台调整配置方案。由于策略调用的是配置方案，因此无须修改策略本身。除总数外，还应核对具体误判和漏判；验证达到预期后，再将 gateway 的关联设置改为 <strong>Enable enforcement（启用强制执行）</strong>。</p>
 <p>启用强制执行后，在 CloudWatch 控制台中打开 <strong>GenAI Observability</strong>，选择 <strong>Traces（链路追踪）</strong> 选项卡，再选择一条链路。<strong>AgentCore.Policy.AuthorizeAction</strong> span 会显示策略决策、策略引擎模式、决定该结果的策略，以及各提供商的护栏检查延迟。有关具体检测详情（例如哪项检查标记了提示词以及原因），请参阅提供商的文档或控制台，了解其提供的可观测性选项。</p>
 <p>启用强制执行后，配置方案不允许的提示词将在到达 agent 之前被拒绝，调用方会收到一条 HTTP 403 响应，其中包含拒绝该请求的策略名称：</p>
 <pre><code>HTTP/1.1 403

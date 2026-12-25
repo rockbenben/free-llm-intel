@@ -5,12 +5,18 @@ original_title: "Research POV: Yes, AGI Can Happen – A Computational Perspecti
 url: https://www.together.ai/blog/research-pov-yes-agi-can-happen
 date: 2025-12-17
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 531caf5e4189
+body_sha: 33bcb83737df
 ---
+
+# 研究观点：是的，AGI 可以到来——一个计算视角
+
+作者：Together AI | 2025 年 12 月 17 日
+
+## 摘要
 
 *我们的 Kernels 副总裁 Dan Fu 发布了一篇新文章，反驳"AI 正撞上硬件墙"的说法。他主张我们严重低估了当前芯片的利用率，而更好的软硬件协同设计将解锁下一个数量级的性能。*
 

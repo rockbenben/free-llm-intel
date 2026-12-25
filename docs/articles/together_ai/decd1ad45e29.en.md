@@ -1,16 +1,15 @@
 ---
 vendor: together_ai
 title: Qwen3 TTS is now available on Together AI
-original_title: 
+original_title:
 url: https://www.together.ai/blog/qwen3-tts
 date: 2026-11-20
 lang: en
-captured: 2026-11-21
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 8445ba866fb0
+body_sha: b7ec0d401141
 ---
-
 
 Model Library
 
@@ -20,8 +19,7 @@ Published 11/20/2026
 
 Keep one voice across your product, change its tone with a plain-language instruction and move it between 10 languages, with first audio in as little as 97ms.
 
-- AuthorsAnthony Ji, Charles Duong, Sebastien Beurnier, Sahil Yadav, Sonny Khan
-- Links in this article[Compare voices in VoiceFinder](https://voicefinder.together.ai/)[Qwen3 TTS model page](https://www.together.ai/models/qwen3-tts-12hz-1-7b)[Text-to-speech docs](https://docs.together.ai/docs/text-to-speech)[Qwen's model card on Hugging Face](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice)
+By Anthony Ji, Charles Duong, Sebastien Beurnier, Sahil Yadav, Sonny Khan
 
 Summary
 
@@ -42,6 +40,7 @@ The same sentence can land as good news or bad news depending on how it's said, 
 
 aiden · excited and upbeat
 
+0:00
 
 0:02
 
@@ -49,6 +48,7 @@ aiden · excited and upbeat
 
 aiden · angry and impatient
 
+0:00
 
 0:02
 
@@ -56,6 +56,7 @@ aiden · angry and impatient
 
 aiden · sad and disappointed
 
+0:00
 
 0:02
 
@@ -69,6 +70,7 @@ Every preset voice speaks all 10 supported languages: Chinese, English, Japanese
 
 aiden · English (en)
 
+0:00
 
 0:03
 
@@ -76,6 +78,7 @@ aiden · English (en)
 
 aiden · Spanish (es)
 
+0:00
 
 0:03
 
@@ -83,6 +86,7 @@ aiden · Spanish (es)
 
 aiden · German (de)
 
+0:00
 
 0:04
 
@@ -90,6 +94,7 @@ aiden · German (de)
 
 aiden · Japanese (ja)
 
+0:00
 
 0:05
 
@@ -101,10 +106,10 @@ Supply the text in the language you select; the four clips above use separately 
 
 The quickest way to choose a preset is to hear each one say your own lines. [VoiceFinder](https://voicefinder.together.ai/) lists the Qwen3 TTS voices, plays a sample of each and reads the text you enter in any of them.
 
-- Open [voicefinder.together.ai](https://voicefinder.together.ai/), select `Qwen/Qwen3-TTS-12Hz-1.7B` in the model menu and select **Find voices**.
-- Select **Preview** to play a sample of a voice.
-- Select **Try custom text**, enter up to 500 characters and select **Generate** to hear that voice read your text. Repeat with another voice to compare them on the same text.
-- Select **Show code** to get the request for that voice in Python, TypeScript or cURL.
+1. Open [voicefinder.together.ai](https://voicefinder.together.ai/), select `Qwen/Qwen3-TTS-12Hz-1.7B` in the model menu and select **Find voices**.
+2. Select **Preview** to play a sample of a voice.
+3. Select **Try custom text**, enter up to 500 characters and select **Generate** to hear that voice read your text. Repeat with another voice to compare them on the same text.
+4. Select **Show code** to get the request for that voice in Python, TypeScript or cURL.
 
 The nine preset voices, with each one's native language and Qwen's description:
 
@@ -284,5 +289,3 @@ Open [VoiceFinder](https://voicefinder.together.ai/) and select `Qwen/Qwen3-TTS-
 ### Is Qwen3 TTS open source?
 
 Yes, Qwen released Qwen3 TTS 12Hz 1.7B under the Apache 2.0 license. The weights are on Hugging Face.
-
-## Related articles

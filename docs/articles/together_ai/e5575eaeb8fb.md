@@ -5,12 +5,16 @@ original_title: "Introducing Together AI’s new look"
 url: https://www.together.ai/blog/introducing-together-ai-new-look
 date: 2026-03-02
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 331f7148be8b
+body_sha: 54207a825823
 ---
+
+# Together AI 全新品牌形象发布
+
+作者：Together AI | 2026 年 3 月 2 日
 
 如果你最近访问过我们的网站或体验过我们的产品，今天你可能会注意到一些新东西。我们为 Together AI 推出了焕新的形象——一个更能体现我们使命与方法的面貌。今天，我们很高兴分享这次演变背后的故事。
 

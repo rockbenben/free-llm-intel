@@ -5,14 +5,16 @@ original_title: Modular: Modular’s bet to break out of the Matrix (Democratizi
 url: https://www.modular.com/blog/modulars-bet-to-break-out-of-the-matrix-democratizing-ai-compute-part-10
 date: 2025-05-08
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 810d3038d69d
+body_sha: 471b23c00780
 ---
 
-# Modular 突破矩阵的赌注（AI 计算民主化第十篇）
+Chris Lattner
+
+![](https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/695e4a6ec9ea525c9585bddb_685b34ac6e2a96ffb3f7cce5_685b34abec3180cd4eb825f0_551ea06ebaab2a4643fe2fbdd24d8b79.webp)
 
 纵观整个系列，我们已经看到：想挣脱现状强加的那座约束矩阵有多难。人人都想要解决方案——开发者、初创公司、硬件厂商——但什么都立不住。有希望的努力燃起又熄灭，巧妙的 hacks 无法扩展。GenAI 在加速，**摩尔定律**却在褪色，软件栈只会越背越沉。
 
@@ -66,9 +68,9 @@ AI 这个行业有无限的乐观与炒作，也有实打实的问题——本�
 
 为此，我开始看重另一副透镜：[**Lippitt-Knoster 复杂变革管理模型**](https://sergiocaredda.eu/organisation/models-the-lippitt-knoster-model-for-managing-complex-change)。它列出每次成功变革都需要的六样东西：
 
-Lippitt-Knoster 复杂变革管理模型。图片来源：
+![](https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/695e3edaeb9cb3524d0765f9_681b51c3393c4b635c96bbe3_w%253D3840%252Cquality%253D90%252Cfit%253Dscale-down.png)
 
-Sergio Caredda
+Lippitt-Knoster 复杂变革管理模型。图片来源：[Sergio Caredda](https://sergiocaredda.eu/organisation/models-the-lippitt-knoster-model-for-managing-complex-change)
 
 **愿景、共识、技能、激励、资源、行动计划。**
 
@@ -97,6 +99,8 @@ Sergio Caredda
 
 但只有优秀的人还不够。要接行业级的挑战，必须用合适的[环境与价值观](https://www.modular.com/company/culture)**赋能**他们。我们很早就聚焦**领导力、文化和产品卓越**，因为我们见过错位激励能多快把再好的技术带进沟里。我们给"把事情做对"留出空间——因为 AI 行业里真正做到位的东西太少了。
 
+![](https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/695e3edaeb9cb3524d0765f5_681b614edc8ff3f82f1ec728_66a76980a81895c66b0ab3b5_mojo-wireframe%2520%281%29.jpeg)
+
 **我们保持独立，专注 AI 基础设施**——因为我们知道，如果暗地里还在卖芯片、云服务、基础模型或自动驾驶汽车，就不可能真正服务这个生态。我们的激励必须与 AI 软件本身的长期成功对齐，而不是某一个狭窄应用。我们不做芯片，不做云，也不做基础模型。我们做的是*中立地带*——让别人在其上构建的基础设施。是使能者，不是竞争者。
 
 **我们还需要体量。** 这是宏大的愿景，光有人才和对齐的激励不够，得有真金白银。幸运的是我们募到了足以启动这一使命的资金。更重要的是，我们得到了像 [GV 的 Dave Munichiello](https://www.gv.com/team/dave-munichiello) 和 [General Catalyst 团队](https://www.generalcatalyst.com/team)这样的投资人——他们不仅带来深厚的技术理解，更带来超长的时间维度和"成功对整场领域意味着什么"的信念。
@@ -105,7 +109,7 @@ Sergio Caredda
 
 # 如何攻克一个庞大的开放性研究难题
 
-AI 不是个 sleepy 的行业，系统建设的节奏也不从容。这是一场[惊涛骇浪中的帆船赛](https://www.modular.com/blog/democratizing-ai-compute-part-9-why-do-hw-companies-struggle-to-build-ai-software) 🌊。
+AI 不是一个发展缓慢的行业，系统建设的节奏也不从容。这是一场[惊涛骇浪中的帆船赛](https://www.modular.com/blog/democratizing-ai-compute-part-9-why-do-hw-companies-struggle-to-build-ai-software) 🌊。
 
 人人都在竞赛——初创公司的快艇 🚤、专注的游艇 ⛵、巨型公司的邮轮 🛳️，当然还有 NVIDIA 的航母 🚢。大家抢占有利位置——造芯片、造栈，发基础模型、发平台，锁 API 的同时追逐下一个 GenAI 突破。而在他们相撞的地方，海面上满是残骸：折腾、复杂、碎片化……还有一片建了一半的栈的坟场。
 
@@ -113,11 +117,9 @@ AI 不是个 sleepy 的行业，系统建设的节奏也不从容。这是一场
 
 与其参加同一场竞速、躲避鱼雷，我们为深度研究腾出了空间。我们退后一步，重新画地图，花*数年*安静地啃那些别人绕了十年也没解决的问题。是的，有人说我们疯了。
 
-（这个流行的 meme 其实出自
+![](https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a82c/695e3edaeb9cb3524d0765f1_681b53253bba9267940c2075_success-straight-768x542.jpeg)
 
-This is a Book
-
-，作者 Demetri Martin）
+（这张流行的梗图实际出自 Demetri Martin 的 [This is a Book](https://www.amazon.com/gp/product/0446539694?camp=1789&creative=390957&creativeASIN=0446539694)。）
 
 > 🧪 花数年做基础研发听起来很慢……直到你意识到其他人已经原地卡了十年。
 

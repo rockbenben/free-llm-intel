@@ -5,15 +5,15 @@ original_title: Understand your AI usage: every agent, model, and request
 url: https://openrouter.ai/blog/announcements/activity-dashboard
 date: 2026-08-17
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 191530170379
+body_sha: f00a232c14c3
 ---
 
-# Understand your AI usage: every agent, model, and request
-
 Cailee Moberg ·8/17/2026 · Updated 8/20/2026
+
+![Understand your AI usage: every agent, model, and request](https://openrouter.ai/blog/images/activity-dashboard.png)
 
 Every company that spent the last two years deploying agents is now asking the same question: what are they costing us, and which ones are worth it? OpenRouter’s [Activity dashboard](https://openrouter.ai/activity) and [Analytics API](https://openrouter.ai/docs/api/api-reference/analytics/query-analytics-data) answer that question per agent, per model, per request.
 
@@ -123,3 +123,29 @@ We ran this internally and found a preview model burning ~$6.2K/month at roughly
 [Open Activity](https://openrouter.ai/activity), or start in [Explore](https://openrouter.ai/activity/explore) if you already know the question you want answered. To work from your terminal instead, grab a [management key](https://openrouter.ai/settings/management-keys) and hit the [Analytics API](https://openrouter.ai/docs/api/api-reference/analytics/query-analytics-data).
 
 Tell us what you’d like to see next in [#feedback](https://discord.gg/fVyRaUDgxW) on Discord.
+
+## Frequently asked questions
+
+### What can I see on the Activity dashboard?
+
+Total spend, request volume, token volume, cache hit rate, and blended cost per million tokens, broken down by model, provider, API key, app, user, workspace, country, and more. Organization views rank your top users and apps; personal accounts rank your top API keys and apps.
+
+### How do I save a chart in Activity Explore?
+
+Build the chart you want, open the options menu in the Explore controls, and choose Save current chart. Name it, and in an organization choose whether it's visible to only you or everyone in your organization. Saved charts keep the metric, dimensions, filters, chart type, rollup, ranking, and date range, and you can load, rename, or delete them from the Saved charts menu.
+
+### Can I see the individual requests behind a chart?
+
+Yes. Every chart and ranked table in Activity is clickable. Clicking a bar, a stacked segment, or a ranked row opens your logs filtered to those requests, carrying over both the grouping and the time bucket you clicked.
+
+### Why can't I see the prompt for some generations?
+
+Prompt and completion content is only stored when input and output logging was enabled at the time the request was made. Turn it on under Workspace, then Observability. Enabling it later doesn't recover content for past requests, and organization members may not have permission to read another workspace's prompts.
+
+### Can I query my usage data with the API?
+
+Yes. The Analytics API exposes the same metrics and dimensions as Activity Explore through two endpoints: one that lists the currently supported metrics, dimensions, filter operators, and granularities, and one that runs a query. It requires a management key; regular inference keys get a 403.
+
+### How far back does the data go?
+
+Up to about 365 days for most queries. Some metrics, filters, and dimensions read from raw generation records instead of pre-aggregated data, including latency, throughput, generation ID, data region, and classifier filters. Those are capped at roughly 31 days, as is any query rolled up by hour, and minute rollups are limited to a 3-hour window. Activity tells you when it has clamped your range.

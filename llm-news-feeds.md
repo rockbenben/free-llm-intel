@@ -4,7 +4,7 @@
 
 ## 厂商博客 / 更新动态订阅源
 
-> 由 `crawler_llm_intel.py` 自动整理，最近整理：**2026-12-25 06:19:42**。
+> 由 `crawler_llm_intel.py` 自动整理，最近整理：**2026-12-25 21:34:57**。
 >
 > 各厂商的官方博客、工程文章、更新日志**单独维护在此**，不混入 README 的免费额度情报；
 > 每个厂商下方列出从官方 RSS / 博客页**实际抓取的最新文章**（标题自动汉化、附发布日期与原文链接）。
@@ -42,7 +42,7 @@
 - 📡 [官方 RSS](https://openai.com/news/rss.xml)：`https://openai.com/news/rss.xml`
 - 📰 **最新归档文章**（标题汉化，按发布日期排序）：
   1. [动画世界](https://openai.com/index/animating-worlds)（2026-12-23）
-  2. [另一台机器的 Sonnet](https://openai.com/index/surprising-agent-behavior-in-eim1)（2026-12-23）
+  2. [献给另一台机器的十四行诗](https://openai.com/index/surprising-agent-behavior-in-eim1)（2026-12-23）
   3. [借助 GPT-6.3 Astra，新的金融服务 ChatGPT 变得更加智能](https://openai.com/index/chatgpt-financial-services-updates)（2026-12-22）
   4. [OpenAI 安全案例方法的更新](https://openai.com/index/openai-safety-cases-update)（2026-12-22）
   5. [在加拿大开设 OpenAI 办事处](https://openai.com/index/opening-an-openai-office-in-canada)（2026-12-22）
@@ -358,7 +358,7 @@
   2. [Modular：ai&签署意向书，加入由 Modular 主导的联盟计划，以加速异构 AI 计算](https://www.modular.com/blog/ai-signs-letter-of-intent-to-join-alliance-program-led-by-modular-to-accelerate-heterogeneous-ai-compute)（2026-12-18）
   3. [Modular：MAX 26.8：覆盖 13 种架构的 20 个新模型，以及 Mojo 1.3：求和类型](https://www.modular.com/blog/max-26-8-20-new-models-across-13-architectures-and-mojo-1-3-sum-types)（2026-12-17）
   4. [Modular：通过插件加速 MAX 中的硬件启动](https://www.modular.com/blog/accelerating-hardware-bringup-in-max-with-plugins)（2026-12-15）
-  5. [Modular：Modular 社区资助计划：Mojo 中的人体工程学数据序列化](https://www.modular.com/blog/modular-community-grant-program-ergonomic-data-serialization-in-mojo)（2026-12-14）
+  5. [Modular：Modular 社区资助计划：Mojo 中易用的数据序列化](https://www.modular.com/blog/modular-community-grant-program-ergonomic-data-serialization-in-mojo)（2026-12-14）
   - 📄 完整文章归档（共 112 篇）：[modular_cloud.md](llm-news/modular_cloud.md)
 
 ### AI21 Labs (ai21_labs)
@@ -404,7 +404,7 @@
   3. [我们保持独立，打造全栈 AI 云](https://anyscale.com/blog/building-a-multi-cloud-full-stack-ai-platform)（2026-12-09）
   4. [使用 Ray Train 在 epoch 中途恢复训练](https://anyscale.com/blog/mid-epoch-resumption-ray-train)（2026-11-24）
   5. [Ray Train：通过数据摄取可观测性诊断模型训练中的 GPU 饥饿](https://anyscale.com/blog/diagnosing-gpu-starvation-with-ray-train)（2026-11-17）
-  - 📄 完整文章归档（共 126 篇）：[anyscale.md](llm-news/anyscale.md)
+  - 📄 完整文章归档（共 127 篇）：[anyscale.md](llm-news/anyscale.md)
 
 ### InceptionLabs (inception_labs)
 - 页面：[官方文章索引](https://www.inceptionlabs.ai/sitemap.xml)

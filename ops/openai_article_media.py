@@ -52,11 +52,29 @@ def _public_video(raw):
     return ""
 
 
+def _media_asset_video(record):
+    # Contentful-hosted public clips are also represented as mediaItem assets.
+    # Do not load the video; preserve only its proven original URL.
+    asset = record.get("asset")
+    file = asset.get("file") if isinstance(asset, dict) else None
+    if not isinstance(file, dict) or file.get("contentType") != "video/mp4":
+        return ""
+    raw = file.get("url")
+    if not isinstance(raw, str):
+        return ""
+    page = urlsplit(urljoin("https://openai.com/", raw))
+    if (page.scheme == "https" and page.netloc == "videos.ctfassets.net"
+            and re.fullmatch(r"/kftzwdyauwt9/[A-Za-z0-9]+/[A-Za-z0-9]+/[A-Za-z0-9_.%-]+[.]mp4", page.path)
+            and not page.query and not page.fragment):
+        return page.geturl()
+    return ""
+
+
 def _video_records(payload):
     # JSON string values, never eval a Next.js script or infer a video ID.
     records = []
     field = r'"((?:[^"\\]|\\.)*)"'
-    for match in re.finditer(r'"altText"\s*:\s*' + field + r'\s*,\s*"videoEmbedUrl"\s*:\s*' + field, payload):
+    for match in re.finditer(r'"altText"\s*:\s*' + field + r'\s*,\s*(?:"assetMobile"\s*:\s*null\s*,\s*)?"videoEmbedUrl"\s*:\s*' + field, payload):
         try:
             label, raw = [json.loads('"' + value + '"') for value in match.groups()]
         except ValueError:
@@ -446,11 +464,54 @@ def _static_tabs(payload, base_url, node_type, chinese):
                         raise ValueError("unknown conversation")
                     result.extend(conversation(conv))
                 return result
+            def resolved_code(value):
+                # A long code string may be a byte-framed Flight text row.
+                # Resolve only the declared reference; never evaluate the code.
+                if not isinstance(value, str):
+                    raise ValueError("missing source code")
+                if value.startswith("$$"):
+                    return value[1:]
+                result = _resolve_flight(value, rows)
+                if not isinstance(result, str) or not result.strip():
+                    raise ValueError("unknown source code")
+                return result
+
+            # The CMS code card serializes the copy-button's input as a
+            # second code prop. Suppress only the proven duplicate header
+            # control, not repeated authored examples in different tabs.
+            if tag == "div" and {"overflow-hidden", "rounded-md", "bg-tertiary-100"} <= set(str(props.get("className", "")).split()):
+                parts = props.get("children")
+                if isinstance(parts, list) and len(parts) == 2:
+                    header, snippet = [_resolve_flight(part, rows) for part in parts]
+                    def element(value):
+                        return isinstance(value, list) and len(value) == 4 and value[0] == "$" and isinstance(value[3], dict)
+                    if (element(header) and header[1] == "div" and element(snippet)
+                            and {"relative", "flex", "justify-between", "p-5"} <= set(str(header[3].get("className", "")).split())):
+                        controls = _resolve_flight(header[3].get("children"), rows)
+                        if isinstance(controls, list) and len(controls) == 2:
+                            controls = [_resolve_flight(control, rows) for control in controls]
+                        data = snippet[3]
+                        if (isinstance(controls, list) and len(controls) == 2
+                                and element(controls[0]) and controls[0][1] == "h4"
+                                and element(controls[1]) and str(controls[1][1]).startswith("$L")
+                                and set(controls[1][3]) == {"code"}
+                                and isinstance(data.get("language"), str) and data["language"]
+                                and isinstance(data.get("code"), str)
+                                and resolved_code(data["code"]) == resolved_code(controls[1][3]["code"])):
+                            return walk(controls[0], depth+1) + walk(snippet, depth+1)
             if isinstance(props.get("code"), str):
-                return [item("pre", [props["code"]])]
+                return [item("pre", [resolved_code(props["code"])])]
             if "href" in props and isinstance(props["href"], str):
-                href = urljoin(base_url, props["href"])
-                if urlsplit(href).scheme not in {"https","http","mailto"}:
+                raw_href = _resolve_flight(props["href"], rows)
+                if not isinstance(raw_href, str) or raw_href.startswith("$"):
+                    raise ValueError("unresolved tab link")
+                # Literal parentheses delimit Markdown destinations; escape
+                # them without changing the URL's decoded query or path.
+                href = urljoin(base_url, raw_href).replace("(", "%28").replace(")", "%29")
+                address = urlsplit(href)
+                if (address.scheme not in {"https","http","mailto"}
+                        or address.username or address.password
+                        or (address.scheme in {"https","http"} and not address.hostname)):
                     raise ValueError("unsafe tab link")
                 return [item("a",walk(props.get("children"),depth+1),{"href":href})]
             if tag in allowed:
@@ -669,8 +730,136 @@ def _raw_chart_tables(payload,node_type,base_url,chinese):
                 if isinstance(values,list) and values and len(values)<=5000 and isinstance(values[0],dict):
                     fields=list(values[0])
                     if fields and len(fields)<=40 and all(isinstance(row,dict) and set(row)==set(fields) for row in values):
+                        # Explicit presentation-only model chart fields. Never
+                        # evaluate a Vega expression: accept only the observed
+                        # literal separator filter and exact N/A label rule.
+                        if set(fields) in ({"model","value","highlight"}, {"model","type","value","highlight"}) and all(
+                                isinstance(row["model"],str) and isinstance(row["value"],(int,float))
+                                and not isinstance(row["value"],bool) and isinstance(row["highlight"],bool)
+                                for row in values):
+                            transforms=spec.get("transform",[])
+                            layers=spec.get("layer",[])
+                            color_tests=[layer.get("encoding",{}).get("color",{}).get("condition",{}).get("test")
+                                         for layer in layers if isinstance(layer,dict)
+                                         and isinstance(layer.get("encoding",{}).get("color",{}),dict)
+                                         and isinstance(layer.get("encoding",{}).get("color",{}).get("condition",{}),dict)]
+                            presentation={k:v for k,v in spec.items() if k not in {"data","datasets"}}
+                            serialized=json.dumps(presentation,ensure_ascii=False)
+                            if "datum.highlight" in color_tests and serialized.count("highlight")==color_tests.count("datum.highlight"):
+                                fields=[field for field in fields if field!="highlight"]
+                            if transforms==[{"filter":"datum.model !== '__separator__'"}]:
+                                values=[row for row in values if not (row["model"]=="__separator__" and row["value"]==0 and row["highlight"] is False)]
+                            elif ("type" in fields and isinstance(transforms,list) and len(transforms)==1
+                                  and isinstance(transforms[0],dict) and set(transforms[0])=={"calculate","as"}
+                                  and transforms[0]["as"]=="label" and isinstance(transforms[0]["calculate"],str)):
+                                unavailable=re.fullmatch(
+                                    r"datum\.model === '([^']+)' && datum\.type === '([^']+)' \? 'N/A \(\2\)' : format\(datum\.value, '\.0%'\) \+ ' \(' \+ datum\.type \+ '\)'",
+                                    transforms[0]["calculate"])
+                                if unavailable:
+                                    model,mode=unavailable.groups()
+                                    values=[dict(row,value=None) if row["model"]==model and row["type"]==mode and row["value"]==0 else row for row in values]
                         raw_table=table(fields,[[row[field] for field in fields] for row in values])
                         display_note="官方图表原始数据，不执行图表变换；轴单位和筛选方式请参阅原图。"
+                    elif all(isinstance(row, dict) for row in values):
+                        # A labeled scatter may have row-specific layout flags
+                        # while its actual authored measurements share an exact
+                        # tooltip schema. Use the one visible point layer, not
+                        # label/grid coordinates or computed regression lines.
+                        point_layers = []
+                        for layer in spec.get("layer", []):
+                            if not isinstance(layer, dict) or "data" in layer or "transform" in layer:
+                                continue
+                            mark = layer.get("mark")
+                            if mark != "point" and not (isinstance(mark, dict) and mark.get("type") == "point"):
+                                continue
+                            enc = layer.get("encoding", {})
+                            tips = enc.get("tooltip")
+                            if not isinstance(tips, list) or not 2 <= len(tips) <= 12:
+                                continue
+                            if not all(isinstance(t, dict) and isinstance(t.get("field"), str)
+                                       and t.get("type") in {"nominal", "quantitative", "ordinal", "temporal"}
+                                       and not any(a in t for a in ("aggregate", "bin", "timeUnit")) for t in tips):
+                                continue
+                            columns = [t["field"] for t in tips]
+                            axes = [enc.get(axis, {}) for axis in ("x", "y")]
+                            if (len(set(columns)) != len(columns)
+                                    or not all(isinstance(axis, dict) and axis.get("type") == "quantitative"
+                                               and axis.get("field") in columns
+                                               and not any(a in axis for a in ("aggregate", "bin", "timeUnit")) for axis in axes)):
+                                continue
+                            if all(all(col in row and isinstance(row[col], (str, int, float))
+                                       and not isinstance(row[col], bool) for col in columns) for row in values):
+                                point_layers.append(columns)
+                        if len(point_layers) == 1:
+                            columns = point_layers[0]
+                            raw_table = table(columns, [[row[col] for col in columns] for row in values])
+                            display_note = "官方散点图原始测量值；省略标签布局坐标，不执行回归或其他变换。"
+                        elif not point_layers and isinstance(source.get("name"), str):
+                            # Named datasets may have optional milestone fields and
+                            # tooltip-only formatting calculations. Resolve only
+                            # literal row fields, never execute Vega expressions.
+                            # Raw column names prevent a derived label/unit from
+                            # being applied to an uncomputed value.
+                            top_transforms = spec.get("transform", [])
+                            if not isinstance(top_transforms, list):
+                                continue
+                            def calculation_sources(transforms):
+                                out = {}
+                                for item in transforms:
+                                    if (not isinstance(item, dict)
+                                            or set(item) != {"calculate", "as"}
+                                            or not isinstance(item["calculate"], str)
+                                            or not isinstance(item["as"], str)
+                                            or item["as"] in out):
+                                        return None
+                                    refs = set(re.findall(r"\bdatum\.([A-Za-z_][A-Za-z0-9_]*)\b", item["calculate"]))
+                                    out[item["as"]] = next(iter(refs)) if len(refs) == 1 else None
+                                return out
+                            top_sources = calculation_sources(top_transforms)
+                            literal_fields = set().union(*(set(row) for row in values))
+                            point_columns = []
+                            if top_sources is not None:
+                                for layer in spec.get("layer", []):
+                                    if not isinstance(layer, dict) or "data" in layer:
+                                        continue
+                                    mark = layer.get("mark")
+                                    if not (mark == "point" or isinstance(mark, dict) and mark.get("type") == "point"):
+                                        continue
+                                    local = calculation_sources(layer.get("transform", []))
+                                    if local is None or set(top_sources) & set(local):
+                                        continue
+                                    enc = dict(spec.get("encoding", {}))
+                                    enc.update(layer.get("encoding", {}))
+                                    tips = enc.get("tooltip")
+                                    axes = [enc.get(axis, {}) for axis in ("x", "y")]
+                                    if not (isinstance(tips, list) and 2 <= len(tips) <= 12
+                                            and all(isinstance(axis, dict) and axis.get("field") in literal_fields
+                                                    and axis.get("type") in {"quantitative", "temporal"}
+                                                    and not any(k in axis for k in ("aggregate", "bin", "timeUnit")) for axis in axes)):
+                                        continue
+                                    col = []
+                                    for tip in tips:
+                                        if (not isinstance(tip, dict) or not isinstance(tip.get("field"), str)
+                                                or any(k in tip for k in ("aggregate", "bin", "timeUnit"))):
+                                            break
+                                        field = tip["field"]
+                                        field = {**top_sources, **local}.get(field, field)
+                                        if field not in literal_fields or field in col:
+                                            break
+                                        col.append(field)
+                                    if len(col) != len(tips) or axes[1]["field"] not in col:
+                                        continue
+                                    if not all(all(row.get(c) is None or isinstance(row.get(c), (str, int, float))
+                                                   and not isinstance(row.get(c), bool) for c in col) for row in values):
+                                        continue
+                                    if not all(all(isinstance(row.get(axis["field"]), (str, int, float))
+                                                   and not isinstance(row.get(axis["field"]), bool) for axis in axes) for row in values):
+                                        continue
+                                    point_columns.append(col)
+                            if len(point_columns) == 1:
+                                columns = point_columns[0]
+                                raw_table = table(columns, [[row.get(c) for c in columns] for row in values])
+                                display_note = "官方图表的原始提示字段；缺省值保留为 —，不执行格式化或计算。"
             def label(v):
                 if isinstance(v,list) and all(isinstance(s,str) for s in v):
                     return " · ".join(v)
@@ -693,9 +882,288 @@ def _raw_chart_tables(payload,node_type,base_url,chinese):
     return output
 
 
+def _legacy_visx_tables(payload, node_type, base_url, chinese):
+    """Read literal series from older Visx components; never infer SVG coordinates."""
+    schemas = {
+        "ScatterLinePlotChart": ("model", "cost", "aime"),
+        "HorizontalBarChart": ("name", "value"),
+        "SimpleBarChart": ("name", "value"),
+        "LineChart": ("X", "version", "Y", "error"),
+        "ScalableLineChart": ("name", "X", "Y", "error"),
+        "WhiskersBarChart": ("group", "type", "value", "min", "max"),
+    }
+    records = {}
+    def visit(value):
+        if isinstance(value, dict):
+            if value.get("reactComponent") in schemas and isinstance(value.get("id"), str):
+                key = value["id"]
+                if key not in records:
+                    records[key] = value
+                elif records[key] != value:
+                    records[key] = None
+            for child in value.values():
+                visit(child)
+        elif isinstance(value, list):
+            for child in value:
+                visit(child)
+    for value in _flight_rows(payload).values():
+        visit(value)
+    def node(tag, content, attrs=None):
+        result = node_type(tag, attrs or {})
+        result.children = content if isinstance(content, list) else [content]
+        return result
+    charts = {}
+    for record in records.values():
+        if not isinstance(record, dict):
+            continue
+        data = record.get("data")
+        if not isinstance(data, dict):
+            continue
+        kind = record["reactComponent"]
+        title = data.get("title")
+        rows = data.get("chartData")
+        fields = schemas[kind]
+        if not isinstance(title, str) or not title.strip() or not isinstance(rows, list) or not 0 < len(rows) <= 5000:
+            continue
+        title = " ".join(title.split())
+        if title in charts:
+            charts[title] = None
+            continue
+        if kind == "ScalableLineChart":
+            # Older line charts contain literal nested series. Flatten only a
+            # complete, unique schema; never interpolate or recompute errors.
+            if (data.get("showWhiskers") is not True
+                    or not all(isinstance(series, dict) and set(series) == {"name", "values"}
+                               and isinstance(series["name"], str) and series["name"].strip()
+                               and isinstance(series["values"], list) and series["values"]
+                               and all(isinstance(point, dict) and set(point) == {"X", "Y", "error"}
+                                       for point in series["values"]) for series in rows)
+                    or len({series["name"] for series in rows}) != len(rows)
+                    or sum(len(series["values"]) for series in rows) > 5000):
+                continue
+            rows = [{"name": series["name"], **point} for series in rows for point in series["values"]]
+        # Grouped bars use the Whiskers component even without uncertainty
+        # intervals. Omit both optional bounds only when every row omits both;
+        # mixed or incomplete intervals must fail rather than invent values.
+        grouped_bars = kind == "WhiskersBarChart" and all(
+            isinstance(row, dict) and "min" not in row and "max" not in row for row in rows
+        )
+        if grouped_bars:
+            fields = ("group", "type", "value")
+        try:
+            values = []
+            for row in rows:
+                if not isinstance(row, dict):
+                    raise ValueError("invalid chart row")
+                cells = []
+                for field in fields:
+                    raw = row[field]
+                    if field in {"model", "name", "group", "type", "version"} or (field == "X" and kind == "LineChart"):
+                        if not isinstance(raw, str) or not raw.strip():
+                            raise ValueError("invalid chart category")
+                        cells.append(" ".join(raw.split()))
+                    else:
+                        if isinstance(raw, bool) or not isinstance(raw, (str, int, float)):
+                            raise ValueError("invalid chart value")
+                        number = Decimal(str(raw))
+                        if not number.is_finite():
+                            raise ValueError("invalid chart value")
+                        cells.append(format(number, "f"))
+                values.append(cells)
+            headers = list(fields)
+            if kind == "ScatterLinePlotChart":
+                headers = ["Model", data.get("xAxisLabel") or "cost", data.get("yAxisLabel") or "aime"]
+            elif kind == "HorizontalBarChart":
+                headers = ["Model", data.get("xAxisLabel") or ("Value (" + data["unit"] + ")" if isinstance(data.get("unit"), str) and data["unit"] else "Value")]
+            elif kind == "SimpleBarChart":
+                # Percentage formatting in the source operates on raw fractional
+                # values. Preserve those values, rather than relabeling them %.
+                fmt = data.get("yFormat", {})
+                if (data.get("unit") != "%" or not isinstance(fmt, dict)
+                        or not isinstance(fmt.get("axis"), str)
+                        or not fmt["axis"].startswith("percent")
+                        or not all(Decimal(v[1]) >= 0 and Decimal(v[1]) <= 1 for v in values)):
+                    raise ValueError("unverified simple bar units")
+                headers = ["Category", "Value (raw fraction)"]
+            elif kind == "ScalableLineChart":
+                if (not all(isinstance(data.get(axis), str) and data[axis].strip()
+                            for axis in ("xAxisLabel", "yAxisLabel"))
+                        or any(Decimal(v[3]) < 0 for v in values)):
+                    raise ValueError("unverified series axes or errors")
+                headers = ["Model", data["xAxisLabel"], data["yAxisLabel"], "Error (raw)"]
+            elif kind == "LineChart":
+                if (data.get("showWhiskers") is not True
+                        or any(Decimal(v[3]) < 0 for v in values)):
+                    raise ValueError("unverified line chart error")
+                headers = ["Category", "Model", "Y (raw)", "Error (raw)"]
+            elif grouped_bars:
+                headers = [data.get("yAxisLabel") or "Group", "Model",
+                           data.get("xAxisLabel") or "Value"]
+            if not all(isinstance(v, str) for v in headers):
+                raise ValueError("invalid chart heading")
+            result = [node("h4", title)]
+            subtitle = data.get("subtitle")
+            if isinstance(subtitle, str) and subtitle.strip():
+                result.append(node("p", subtitle))
+            result.extend([
+                node("p", [node("a", "查看原文交互图表" if chinese else "View original interactive chart", {"href": base_url})]),
+                node("p", "原始图表数据，未重新计算。" if chinese else "Original data, not a recomputed chart."),
+                node("table", [node("thead", [node("tr", [node("th", v) for v in headers])]),
+                    node("tbody", [node("tr", [node("td", v) for v in row]) for row in values])]),
+            ])
+            if kind in {"SimpleBarChart", "LineChart"}:
+                caption = data.get("caption")
+                if isinstance(caption, str) and caption.strip():
+                    result.append(node("p", caption))
+            charts[title] = result
+        except (KeyError, TypeError, ValueError, InvalidOperation):
+            charts[title] = None
+    return {title: table for title, table in charts.items() if table is not None}
+
+
+def _legacy_comparison_groups(payload, node_type, chinese):
+    """Recover exact comparison chart data from ordered legacy components."""
+    if '"ComparisonBarChart"' not in payload:
+        return []
+    records = []
+    def walk(value):
+        if isinstance(value, dict):
+            if value.get("__typename") == "componentLegacySnippet":
+                records.append(value)
+            for child in value.values():
+                walk(child)
+        elif isinstance(value, list):
+            for child in value:
+                walk(child)
+    for value in _flight_rows(payload).values():
+        walk(value)
+    if not records or len({r.get("id") for r in records}) != len(records):
+        return []
+    def item(tag, children, attrs=None):
+        n = node_type(tag, attrs or {})
+        n.children = children
+        return n
+    def label_nodes(label):
+        if not isinstance(label, str) or not label.strip():
+            raise ValueError("missing comparison label")
+        if match := re.fullmatch(r"<code>([^<>]+)</code>", label):
+            return [item("code", [html_mod.unescape(match[1])])]
+        if match := re.fullmatch(r"([^<>]*)<a href=['\"]([^'\"<>]+)['\"] target=['\"]_blank['\"]>([^<>]+)</a>([^<>]*)", label):
+            url = urlsplit(html_mod.unescape(match[2]))
+            if url.scheme != "https" or not url.hostname or url.username or url.password:
+                raise ValueError("unsafe comparison source")
+            return [html_mod.unescape(match[1]), item("a", [html_mod.unescape(match[3])], {"href":url.geturl()}), html_mod.unescape(match[4])]
+        if "<" not in label and ">" not in label:
+            return [html_mod.unescape(label)]
+        raise ValueError("unknown label markup")
+    groups = []
+    for record in records:
+        typ = record.get("type")
+        if not isinstance(typ, dict) or typ.get("vueComponent") != "ComparisonBarChart":
+            groups.append([])
+            continue
+        data = record.get("data")
+        try:
+            if not isinstance(data, dict) or not isinstance(data.get("title"), str) or not data["title"].strip():
+                return []
+            rows=data.get("data")
+            if not isinstance(rows,list) or not rows:
+                return []
+            rendered = [item("tr", [item("th", ["项目" if chinese else "Series"]), item("th", ["原始数值" if chinese else "Original value"])])]
+            for row in rows:
+                if (not isinstance(row,dict) or type(row.get("value")) not in (int,float)
+                        or not Decimal(str(row["value"])).is_finite()):
+                    return []
+                rendered.append(item("tr",[item("td",label_nodes(row.get("label"))),item("td",[str(row["value"])])]))
+            groups.append([item("h4",[data["title"]]), item("table",rendered)])
+        except (ValueError, InvalidOperation):
+            return []
+    return groups
+
+
+def _formal_math_problem_groups(payload, node_type, chinese):
+    """Restore authored proof cards from exact, complete static Flight records."""
+    if '"FormalMathProblemCard"' not in payload:
+        return []
+    rows = _flight_rows(payload)
+    records = []
+    def walk(value):
+        if isinstance(value, dict):
+            if (value.get("__typename") == "componentLegacySnippet"
+                    and isinstance(value.get("type"), dict)
+                    and value["type"].get("vueComponent") == "FormalMathProblemCard"):
+                records.append(value)
+            for child in value.values():
+                walk(child)
+        elif isinstance(value, list):
+            for child in value:
+                walk(child)
+    for value in rows.values():
+        walk(value)
+    if not records or len({r.get("id") for r in records}) != len(records):
+        return []
+    def text_node(tag, text):
+        n = node_type(tag)
+        n.children = [text]
+        return n
+    def prose(text):
+        # The legacy widget uses double dollars for both inline and block
+        # math. Keep display blocks and map inline delimiters to single dollars.
+        # A TeX not-equal escape is serialized as a newline followed by e.
+        text = text.replace("$$$$", "$$\n\n$$")
+        text = re.sub(r"(?<= )\ne(?= )", lambda _: r"\ne", text)
+        out = []
+        for block in text.split("\n\n"):
+            block = block.strip()
+            if not block:
+                continue
+            if not re.fullmatch(r"\$\$[^$]+\$\$", block):
+                block = re.sub(r"\$\$([^$]+)\$\$", lambda m: "$"+m[1]+"$", block)
+            out.append(text_node("p", block))
+        return out
+    groups = []
+    index = 1
+    for record in records:
+        items = record.get("data")
+        if not isinstance(items, list) or not items:
+            return []
+        group = []
+        for item in items:
+            if (not isinstance(item, dict) or item.get("id") != index
+                    or not all(isinstance(item.get(k), str) and item[k].strip()
+                               for k in ("note", "prompt", "formal", "informal"))):
+                return []
+            raw = item["formal"]
+            if re.fullmatch(r"\$[0-9a-f]+", raw):
+                raw = rows.get(raw[1:])
+            if not isinstance(raw, str):
+                return []
+            # Only highlighted static code: no script, arbitrary HTML or
+            # executing the theorem. Decode entities after removing known tags.
+            if "\n" not in raw and r"\n" in raw:
+                raw = raw.replace(r"\n", "\n")
+            if not re.fullmatch(r'\s*<pre><code class="nohighlight">[\s\S]*?</code></pre>\s*', raw):
+                return []
+            code = re.sub(r'<(?:pre|code class="nohighlight"|span class="[a-z]+")>|</(?:span|code|pre)>', "", raw)
+            if re.search(r"<[A-Za-z/!]", code):
+                return []
+            code = html_mod.unescape(code).strip("\n")
+            if not code.strip():
+                return []
+            group.extend([text_node("h4", ("题目 " if chinese else "Problem ")+str(index)),
+                          text_node("p", item["note"]), *prose(item["prompt"]),
+                          text_node("h5", "Lean 形式化证明" if chinese else "Lean formal proof"),
+                          text_node("pre", code),
+                          text_node("h5", "非形式化证明" if chinese else "Informal proof"),
+                          *prose(item["informal"])])
+            index += 1
+        groups.append(group)
+    return groups
+
+
 def normalize_openai_media(root, base_url, *, iter_nodes, text_of, node_type, raw_html=""):
     page = urlsplit(base_url)
-    if page.hostname != "openai.com" or not _locale_path(page.path).startswith(("/index/","/business/","/global-affairs/","/signals/")):
+    if page.hostname != "openai.com" or not _locale_path(page.path).startswith(("/index/","/business/","/global-affairs/","/signals/","/academy/")):
         return
 
     def children(node):
@@ -723,7 +1191,19 @@ def normalize_openai_media(root, base_url, *, iter_nodes, text_of, node_type, ra
 
     payload = _flight_payload(raw_html)
     records = _video_records(payload)
-    articles = [n for n in iter_nodes(root) if n.tag == "article" and not n.skip]
+    # Realtime audio demos include semantic <article> placeholders for
+    # waveform cards. They have no authored copy or actual audio/media and
+    # must not make the surrounding real article look ambiguous. Do not drop
+    # image-only articles, genuine audio cards, or any populated article.
+    def empty_waveform_card(node):
+        if not has_class(node, "min-w-0", "pt-6") or text_of(node).strip():
+            return False
+        descendants = list(iter_nodes(node))
+        return (bool(descendants)
+                and all(n.tag in {"div", "span"} and set(n.attrs) <= {"class", "style", "aria-hidden"} for n in descendants)
+                and any(has_class(n, "h-4", "w-24", "rounded-sm", "bg-primary-12") for n in descendants)
+                and sum(has_class(n, "w-0.75", "rounded-full", "bg-primary-12") for n in descendants) >= 2)
+    articles = [n for n in iter_nodes(root) if n.tag == "article" and not n.skip and not empty_waveform_card(n)]
     chinese = page.path.startswith("/zh-")
     for article in articles:
         # A global, non-article marketing banner may be placed inside a
@@ -764,6 +1244,50 @@ def normalize_openai_media(root, base_url, *, iter_nodes, text_of, node_type, ra
             link.children=[text_of(heading[0]).strip()]
             para=node_type("p");para.children=[link]
             card.children=[para]
+
+        # Academy's animated prompt carousel renders two identical tracks
+        # for looping. The visible text is the reusable example, while the
+        # giant chatgpt.com prompt link and action arrow are controls. Only
+        # flatten exact equal tracks with verified prompt-card structure.
+        if _locale_path(page.path).startswith("/academy/"):
+            for track in list(iter_nodes(article)):
+                if track.tag != "div" or not has_class(track, "flex", "w-max", "will-change-transform"):
+                    continue
+                groups = children(track)
+                if (len(groups) != 2 or any(g.tag != "div" or not has_class(g,"flex","w-max","shrink-0","transition-opacity") for g in groups)
+                        or any(isinstance(c,str) and c.strip() for c in track.children)):
+                    continue
+                def prompt_cards(group):
+                    result = []
+                    for wrapper in children(group):
+                        if wrapper.tag != "div" or not has_class(wrapper,"flex","items-start","transition-opacity"):
+                            return []
+                        links = [n for n in iter_nodes(wrapper) if n.tag == "a" and has_class(n,"group/prompt-card")]
+                        if len(links) != 1:
+                            return []
+                        link = links[0]
+                        address = urlsplit(link.attrs.get("href", ""))
+                        query = parse_qsl(address.query, keep_blank_values=True)
+                        titles = [n for n in iter_nodes(link) if n.tag == "p" and has_class(n,"font-semibold","text-pretty")]
+                        bodies = [n for n in iter_nodes(link) if n.tag == "p" and has_class(n,"whitespace-pre-line")]
+                        if (link.attrs.get("aria-label") not in {"Send prompt (opens in a new window)"}
+                                or address.scheme != "https" or address.hostname != "chatgpt.com" or address.path != "/"
+                                or address.username or address.password or len(query) != 1 or query[0][0] != "prompt"
+                                or len(titles) != 1 or len(bodies) != 1 or not text_of(titles[0]).strip()
+                                or re.sub(r"\s+"," ",query[0][1].strip()) != re.sub(r"\s+"," ",text_of(bodies[0]).strip())):
+                            return []
+                        result.append((text_of(titles[0]).strip(), text_of(bodies[0]).strip(),link.attrs["href"]))
+                    return result
+                first, second = [prompt_cards(group) for group in groups]
+                if len(first) < 2 or first != second or len({x[2] for x in first}) != len(first):
+                    continue
+                heading = node_type("h2"); heading.children = ["提示词示例" if chinese else "Example prompts"]
+                content = [heading]
+                for title, body, _ in first:
+                    h = node_type("h3"); h.children = [title]
+                    para = node_type("p"); para.children = [body]
+                    content.extend([h, para])
+                track.children = content
 
         # Responsive historical callouts may be duplicated in the SSR tree.
         # Match the real callout component plus exact text and destinations.
@@ -841,20 +1365,89 @@ def normalize_openai_media(root, base_url, *, iter_nodes, text_of, node_type, ra
                             and text_of(parts[1]).strip() == "OpenAI"):
                         n.skip = True
 
+        # Older author-list blocks put all author/affiliation entries into
+        # a single paragraph of adjacent spans (or link + affiliation pairs).
+        # Separate only complete, explicitly marked entries, never prose.
+        for section in iter_nodes(article):
+            if section.attrs.get("data-testid") != "author-list":
+                continue
+            for paragraph in list(iter_nodes(section)):
+                if paragraph.tag != "p":
+                    continue
+                parts = [c for c in paragraph.children if not isinstance(c,str) or c.strip()]
+                if len(parts)<2 or not all(isinstance(c,node_type) for c in parts):
+                    continue
+                entries = []
+                if all(c.tag=="span" and re.fullmatch(r"[^()]+\([^()]+\)",text_of(c).strip()) for c in parts):
+                    entries = [[c] for c in parts]
+                elif len(parts)%2==0 and all(
+                    parts[i].tag=="a" and text_of(parts[i]).strip()
+                    and parts[i+1].tag=="span" and all(isinstance(x,str) for x in parts[i+1].children)
+                    and re.fullmatch(r"\([^()]+\)",text_of(parts[i+1]).strip())
+                    for i in range(0,len(parts),2)):
+                    entries = [[parts[i], " "+text_of(parts[i+1]).strip()] for i in range(0,len(parts),2)]
+                if len(entries)>=2:
+                    listing = node_type("ul")
+                    for entry in entries:
+                        li=node_type("li");li.children=entry;listing.children.append(li)
+                    paragraph.tag="div";paragraph.children=[listing]
+
         # A legacy authored component may still be a genuine deferred
         # spinner in the server output. The spinner is not article text.
         # Retain a source section link rather than inventing its contents.
         last_anchor=""
         linked_loaders=set()
+        math_groups = _formal_math_problem_groups(payload, node_type, chinese) or _legacy_comparison_groups(payload, node_type, chinese)
+        loaders = [n for n in iter_nodes(article) if n.tag=="div" and n.attrs.get("role")=="status"
+                   and has_class(n,"animate-pulse","max-w-container")
+                   and text_of(n).strip() in {"Loading...","Loading…","加载中……","加载中..."}]
+        # The records have explicit ordered problem IDs; only bind if every
+        # legacy spinner has a corresponding complete authored group.
+        restored_math = {id(n): group for n, group in zip(loaders, math_groups)} if (
+            len(articles) == 1 and len(loaders) == len(math_groups)) else {}
         for n in list(iter_nodes(article)):
             if n.tag=="div" and n.attrs.get("id") and any(h.tag in {"h2","h3","h4"} and text_of(h).strip() for h in iter_nodes(n)):
                 last_anchor=n.attrs["id"]
             if (n.tag=="div" and n.attrs.get("role")=="status" and has_class(n,"animate-pulse","max-w-container")
                     and text_of(n).strip() in {"Loading...","Loading…","加载中……","加载中..."}):
+                if restored_math.get(id(n)):
+                    n.children = restored_math[id(n)]
+                    continue
                 n.children=[]
                 if last_anchor not in linked_loaders:
                     add_source_link(n,last_anchor,"在原文中查看该组件" if chinese else "View this component on the original page")
                     linked_loaders.add(last_anchor)
+
+        # Code comparisons may render each authored line in its own pre and
+        # explicit blank lines as br. Treat only the identified code-snippet
+        # container as one block; the accessible highlight label is not code.
+        for component in iter_nodes(article):
+            if component.tag != "div" or not has_class(component, "code-block", "text-code-snippet"):
+                continue
+            rows = children(component)
+            if (sum(row.tag == "pre" for row in rows) < 2
+                    or any(row.tag not in {"pre", "br"} for row in rows)
+                    or any(isinstance(ch, str) and ch.strip() for ch in component.children)):
+                continue
+            lines = []
+            for row in rows:
+                if row.tag == "br":
+                    lines.append("")
+                    continue
+                parts = children(row)
+                if parts:
+                    if (len(parts) != 1 or parts[0].tag != "span"
+                            or not has_class(row, "highlight") or not has_class(parts[0], "sr-only")
+                            or row.attrs.get("aria-label") != "Highlighted portion of the function"
+                            or text_of(parts[0]).strip() != "Highlighted:"):
+                        break
+                lines.append("".join(ch for ch in row.children if isinstance(ch, str)))
+            else:
+                pre = node_type("pre")
+                code = node_type("code")
+                code.children = ["\n".join(lines)]
+                pre.children = [code]
+                component.children = [pre]
 
         # Older code examples wrap each line in a flex row; the number
         # is a separate decorative span, not part of the authored command.
@@ -934,6 +1527,60 @@ def normalize_openai_media(root, base_url, *, iter_nodes, text_of, node_type, ra
             link=node_type("a",{"href":raw}); link.children=[label]
             para=node_type("p");para.children=[link];component.children.append(para)
 
+        # A replay figure can expose an entire audio timeline as control-only
+        # strings. Preserve the verified title and authored explanation, and
+        # link the original section rather than reproducing playback controls.
+        replay_nodes = [node for node in iter_nodes(article) if not node.skip]
+        section_id = ""
+        for replay in replay_nodes:
+            anchor = replay.attrs.get("id") or ""
+            if anchor and re.fullmatch(r"[a-zA-Z0-9_-]+", anchor) and replay.tag in {"h2", "h3", "div"}:
+                heading_nodes = [node for node in [replay, *iter_nodes(replay)] if not node.skip and node.tag in {"h2", "h3"}]
+                if len(heading_nodes) == 1 and text_of(replay).strip() == text_of(heading_nodes[0]).strip():
+                    section_id = anchor if sum(n.attrs.get("id") == anchor for n in replay_nodes) == 1 else ""
+            if replay.tag != "figure" or not replay.attrs.get("aria-label") or not replay.attrs.get("aria-describedby"):
+                continue
+            # Controls are already skipped by the HTML reader; their attributes
+            # still prove that this is a media replay rather than authored prose.
+            parts = list(iter_nodes(replay))
+            headings = [node for node in parts if not node.skip and node.tag in {"h2", "h3", "h4"} and text_of(node).strip() == replay.attrs["aria-label"]]
+            prose = [node for node in parts if not node.skip and node.tag == "p" and text_of(node).strip()]
+            captions = [node for node in parts if node.tag == "figcaption" and node.attrs.get("id") == replay.attrs["aria-describedby"]]
+            slider = [node for node in parts if node.tag == "input" and node.attrs.get("type") == "range" and "playback position" in node.attrs.get("aria-label", "").lower()]
+            events = [node for node in parts if node.tag == "button" and re.fullmatch(r"Replay .+ at \d+(?:\.\d+)?s", node.attrs.get("aria-label", ""))]
+            if (len(headings) != 1 or len(prose) != 1 or len(captions) != 1 or len(slider) != 1 or len(events) < 2
+                    or any(node.tag in {"img", "audio", "video", "iframe", "a", "table"} for node in parts)):
+                continue
+            replay.children = [headings[0], prose[0]] + ([captions[0]] if text_of(captions[0]).strip() else [])
+            add_source_link(replay, section_id, "查看原文回放演示" if chinese else "View the original interactive replay")
+
+        # An authored interactive figure may be represented by an inline SVG
+        # and a range control. Preserve its accessible explanation and exact
+        # source anchor rather than flattening the control labels into prose.
+        figures = list(iter_nodes(article))
+        for figure in figures:
+            anchor = figure.attrs.get("id") or ""
+            if (figure.tag != "figure" or not re.fullmatch(r"[a-zA-Z0-9_-]+", anchor)
+                    or sum(n.attrs.get("id") == anchor for n in figures) != 1):
+                continue
+            captions = [n for n in children(figure) if n.tag == "figcaption"
+                        and has_class(n, "sr-only") and text_of(n).strip()]
+            sliders = [n for n in iter_nodes(figure) if n.tag == "input"
+                       and n.attrs.get("type") == "range" and n.attrs.get("aria-label")]
+            svgs = [n for n in iter_nodes(figure) if n.tag == "svg"
+                    and n.attrs.get("aria-hidden") == "true"]
+            # Responsive layouts can contain duplicate controls for the same
+            # figure; require that their documented label and range agree.
+            slider_signatures = {(n.attrs.get("aria-label"), n.attrs.get("min"), n.attrs.get("max"))
+                                 for n in sliders}
+            if len(captions) != 1 or len(slider_signatures) != 1 or not svgs:
+                continue
+            if any(n.tag in {"img", "video", "audio", "iframe", "table", "a"}
+                   for n in iter_nodes(figure)):
+                continue
+            figure.children = [captions[0]]
+            add_source_link(figure, anchor, "查看原文交互示意图" if chinese else "View original interactive figure")
+
         # The actual chart ID in the article binds the official raw data.
         charts = _raw_chart_tables(payload,node_type,base_url,chinese)
         if _locale_path(page.path).startswith("/signals/"):
@@ -942,6 +1589,24 @@ def normalize_openai_media(root, base_url, *, iter_nodes, text_of, node_type, ra
             chart_id=holder.attrs.get("id")
             if holder.tag=="div" and chart_id in charts and not text_of(holder).strip() and not children(holder):
                 holder.children=charts[chart_id]
+        # Legacy Visx charts have no chart ID in the rendered DOM; bind a
+        # unique exact title to the actual scrollable chart shell, not prose.
+        visx = _legacy_visx_tables(payload, node_type, base_url, chinese)
+        holders = {}
+        for holder in iter_nodes(article):
+            if holder.tag != "div" or not has_class(holder, "max-w-container", "flex-1"):
+                continue
+            parts = list(iter_nodes(holder))
+            titles = [n for n in parts if n.tag == "h5" and has_class(n, "text-p2", "font-bold", "text-start")]
+            if len(titles) != 1 or not any(n.tag == "div" and has_class(n, "overflow-x-auto") for n in parts):
+                continue
+            if not any(n.tag == "svg" and has_class(n, "overflow-visible") for n in parts):
+                continue
+            title = " ".join(text_of(titles[0]).split())
+            holders.setdefault(title, []).append(holder)
+        for title, matches in holders.items():
+            if len(matches) == 1 and title in visx:
+                matches[0].children = visx[title]
         restored_modal_urls = set()
         modal_matches = list(re.finditer(r'"componentCardsWithModal"\s*:\s*', payload))
         if len(articles) == 1 and len(modal_matches) == 1:
@@ -1033,7 +1698,21 @@ def normalize_openai_media(root, base_url, *, iter_nodes, text_of, node_type, ra
                             para=node_type("p")
                             para.children=[("互动示例：" if chinese else "Interactive examples: ")+labels]
                             shell.children=[para]
-                            add_source_link(shell,last_anchor,"在原文中查看交互示例" if chinese else "View interactive examples on the original page")
+                            # Versioned chart tabs expose a stable container
+                            # ID in the DOM. Bind it only when every exact tab
+                            # button ID belongs to that unique ancestor.
+                            tab_anchor = ""
+                            ancestor = parents.get(id(shell))
+                            while ancestor is not None:
+                                candidate = ancestor.attrs.get("id") or ""
+                                if (re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]+",candidate)
+                                        and all(identity.startswith(candidate+":") and identity.endswith(":tab")
+                                                for identity,_ in identities)
+                                        and sum(n.attrs.get("id")==candidate for n in iter_nodes(article))==1):
+                                    tab_anchor=candidate
+                                    break
+                                ancestor=parents.get(id(ancestor))
+                            add_source_link(shell,tab_anchor or last_anchor,"在原文中查看交互示例" if chinese else "View interactive examples on the original page")
 
         groups, accordion_videos = _accordion_groups(payload, base_url, node_type, chinese)
         if len(articles) == 1 and groups:
@@ -1067,7 +1746,8 @@ def normalize_openai_media(root, base_url, *, iter_nodes, text_of, node_type, ra
                 parts = children(parts[0])
             if (related.tag == "div" and has_class(related, "@container", "w-full")
                     and len(parts) == 2 and has_class(parts[0], "max-w-container", "mb-8", "justify-between")
-                    and any(n.tag in {"h2", "h3"} and text_of(n).strip() in {"Keep reading", "Related articles", "继续阅读", "相关文章"} for n in iter_nodes(parts[0]))
+                    and any((n.tag in {"h2", "h3"} and text_of(n).strip() in {"Keep reading", "Related articles", "Related research", "继续阅读", "相关文章"})
+                            or (n.tag == "h4" and text_of(n).strip() == "Related customer stories") for n in iter_nodes(parts[0]))
                     and all(_locale_path(urlsplit(n.attrs.get("href") or "").path).rstrip("/") in {"/news", "/stories"}
                             for n in iter_nodes(parts[0]) if n.tag == "a")
                     and any(has_class(n, "snap-x", "snap-mandatory", "overflow-x-auto")
@@ -1083,7 +1763,7 @@ def normalize_openai_media(root, base_url, *, iter_nodes, text_of, node_type, ra
                     except ValueError:
                         return False
                     return (dest.scheme == "https" and dest.hostname == "openai.com"
-                            and _locale_path(dest.path).startswith(("/index/","/business/","/global-affairs/","/signals/"))
+                            and _locale_path(dest.path).startswith(("/index/","/business/","/global-affairs/","/signals/","/academy/"))
                             and (any(n.tag == "img" and n.attrs.get("data-nosnippet") == "true" for n in nodes)
                                  or (any(n.attrs.get("data-video-container") == "true" for n in nodes)
                                      and any(n.tag == "button" and n.attrs.get("aria-label") in {"Play video", "播放视频"} for n in nodes)))
@@ -1100,6 +1780,13 @@ def normalize_openai_media(root, base_url, *, iter_nodes, text_of, node_type, ra
         actual = [(label, url) for label, url in records if url not in restored_modal_urls]
         containers = [n for n in iter_nodes(root) if n.attrs.get("data-video-container") == "true" and not n.skip]
         article_containers = [n for n in iter_nodes(article) if n.attrs.get("data-video-container") == "true" and not n.skip]
+        for container in article_containers:
+            # The playback timer is chrome, not authored numerical content.
+            # Remove only matching clock text inside the proven player.
+            for clock in iter_nodes(container):
+                if (clock.tag == "p" and has_class(clock, "cursor-default", "tabular-nums", "select-none")
+                        and re.fullmatch(r"\d{1,2}:\d{2}(?::\d{2})?", text_of(clock).strip())):
+                    clock.skip = True
         # An authored standalone player is distinct from recommendation
         # cards. Match its real container class hierarchy, not dimensions.
         primary=[]
@@ -1109,6 +1796,98 @@ def normalize_openai_media(root, base_url, *, iter_nodes, text_of, node_type, ra
                 nested=[n for n in iter_nodes(node) if n.attrs.get("data-video-container")=="true" and not n.skip]
                 if len(nested)==1:
                     primary.extend(n for n in nested if not any(n is previous for previous in primary))
+        # Local video players may omit isVisible but supply an exact CMS
+        # poster in the rendered DOM. Match each poster and real play control
+        # one-to-one, rather than treating a missing visibility flag as true.
+        poster_restored = False
+        if (len(articles) == 1 and not actual and not restored_modal_urls
+                and article_containers and len(article_containers) == len(containers)):
+            def poster_key(raw):
+                if not isinstance(raw, str):
+                    return ""
+                url = urlsplit(urljoin("https://openai.com/", html_mod.unescape(raw)))
+                if (url.scheme == "https" and url.netloc == "images.ctfassets.net"
+                        and re.fullmatch(r"/kftzwdyauwt9/[A-Za-z0-9]+/[A-Za-z0-9]+/[A-Za-z0-9_.%-]+[.](?:png|jpg|jpeg|webp)", url.path)
+                        and not url.fragment):
+                    return url.path
+                return ""
+
+            poster_records = {}
+            def collect_posters(value):
+                if isinstance(value, dict):
+                    if (value.get("__typename") == "mediaItem"
+                            and value.get("isVisible") is not False
+                            and isinstance(value.get("id"), str)):
+                        poster = value.get("posterImage")
+                        file = poster.get("file") if isinstance(poster, dict) else None
+                        key = poster_key(file.get("url")) if isinstance(file, dict) else ""
+                        url = _media_asset_video(value)
+                        if key and url:
+                            pair = (value["id"], url)
+                            if key not in poster_records:
+                                poster_records[key] = pair
+                            elif poster_records[key] != pair:
+                                poster_records[key] = None
+                    for child in value.values():
+                        collect_posters(child)
+                elif isinstance(value, list):
+                    for child in value:
+                        collect_posters(child)
+            for value in _flight_rows(payload).values():
+                collect_posters(value)
+            matches = []
+            for container in article_containers:
+                nodes = list(iter_nodes(container))
+                images = [n for n in nodes if n.tag == "img" and not n.skip]
+                if (len(images) != 1 or text_of(container).strip() not in {"", "00:00"}
+                        or not any(n.tag == "button" and n.attrs.get("aria-label") in {"Play video", "播放视频"} for n in nodes)):
+                    break
+                match = poster_records.get(poster_key(images[0].attrs.get("src")))
+                if not match:
+                    break
+                matches.append((container, images[0], match))
+            if (len(matches) == len(article_containers)
+                    and len({m[2][0] for m in matches}) == len(matches)
+                    and len({m[2][1] for m in matches}) == len(matches)):
+                for container, image, (_, url) in matches:
+                    link = node_type("a", {"href": url})
+                    link.children = ["观看原始视频" if chinese else "View original video"]
+                    para = node_type("p"); para.children = [link]
+                    container.children = [image, para]
+                poster_restored = True
+
+        # Some legacy mediaItem records have no altText even though the
+        # article includes a genuine deferred video player for each one.
+        # Recover exact visible media URLs only with a one-to-one count and
+        # consistent unique IDs. Never infer labels or fetch/play media.
+        if (len(articles) == 1 and not poster_restored and not restored_modal_urls and
+                len(article_containers) == len(containers) and len(actual) < len(containers)):
+            visible = {}
+            def collect_video(value):
+                if isinstance(value, dict):
+                    if (value.get("__typename") == "mediaItem" and value.get("isVisible") is True
+                            and isinstance(value.get("id"), str)
+                             and (value.get("videoEmbedUrl") or _media_asset_video(value))):
+                        key = value["id"]
+                        url = _public_video(value.get("videoEmbedUrl")) or _media_asset_video(value)
+                        label = value.get("altText", "")
+                        pair = (label if isinstance(label, str) else "", url)
+                        if key not in visible:
+                            visible[key] = pair if url else None
+                        elif visible[key] != pair:
+                            visible[key] = None
+                    for child in value.values():
+                        collect_video(child)
+                elif isinstance(value, list):
+                    for child in value:
+                        collect_video(child)
+            for value in _flight_rows(payload).values():
+                collect_video(value)
+            candidate = list(visible.values())
+            if (len(candidate) == len(containers) and all(candidate)
+                    and len({v[1] for v in candidate}) == len(candidate)
+                    and {v[1] for v in actual}.issubset({v[1] for v in candidate})):
+                actual = candidate
         actual_video_restored = len(articles) == 1 and bool(actual) and (len(actual) == len(containers)
             or (len(actual)==1 and len(primary)==1)
             or (accordion_videos and accordion_videos.issubset(restored_modal_urls) and len(actual) == len(article_containers)))
@@ -1146,7 +1925,7 @@ def normalize_openai_media(root, base_url, *, iter_nodes, text_of, node_type, ra
                 # A video container with a failed/deferred React payload is still
                 # identifiable as an authored video, even with no media URL.
                 # Link the enclosing section (or the article before its first heading).
-                if (not actual_video_restored and any(n.tag == "figure" for n in nodes)
+                if (not actual_video_restored and not poster_restored and any(n.tag == "figure" for n in nodes)
                         and any(n.attrs.get("data-figure-content") == "true" for n in nodes)
                         and any(n.attrs.get("data-video-container") == "true" for n in nodes)
                         and any(n.tag == "template" and "data-dgst" in n.attrs for n in nodes)

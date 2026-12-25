@@ -10,7 +10,7 @@ from contextlib import closing
 from http.client import HTTPConnection
 from pathlib import Path
 from unittest import mock
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
@@ -188,7 +188,23 @@ class TestResponsiveStyles(unittest.TestCase):
         return page
 
     def _goto(self, page, path: str):
-        page.goto(self.base + path, wait_until="networkidle")
+        # A network-idle window is not a rendering contract. On cold or busy CI
+        # hosts the 5-second action timeout can expire even for valid static pages.
+        # Wait for actual HTTP success and the relevant content instead, with a
+        # bounded browser readiness budget independent of action timing.
+        response = page.goto(self.base + path, wait_until="load", timeout=20000)
+        self.assertIsNotNone(response, f"No HTTP response for {path}")
+        self.assertTrue(response.ok, f"HTTP {response.status} for {path}")
+        route = urlsplit(path)
+        if route.path == "/":
+            tab = parse_qs(route.query).get("tab", ["news"])[0]
+            selector = {"changes": "#changes-list .item", "quotas": "#quotas-list .qrow"}.get(tab, "#items .item")
+            page.locator(selector).first.wait_for(state="visible", timeout=20000)
+        elif route.path == "/read.html":
+            page.locator("#article-foot").wait_for(state="visible", timeout=20000)
+        elif route.path == "/digest.html":
+            page.wait_for_function("() => document.querySelector('#raw-link').getAttribute('href') !== '#'", timeout=20000)
+        page.wait_for_function("() => !document.fonts || document.fonts.status === 'loaded'", timeout=20000)
 
     def test_zero_horizontal_overflow_desktop_and_mobile(self):
         routes = [
@@ -206,7 +222,7 @@ class TestResponsiveStyles(unittest.TestCase):
                           ("mobile360", {"width": 360, "height": 740})):
             page = self._new_page(viewport=vp)
             try:
-                page.set_default_timeout(5000)
+                page.set_default_timeout(15000)
                 for route in routes:
                     with self.subTest(viewport=label, route=route):
                         self._goto(page, route)
@@ -228,7 +244,7 @@ class TestResponsiveStyles(unittest.TestCase):
             color_scheme="dark",
         )
         self.addCleanup(page.close)
-        page.set_default_timeout(5000)
+        page.set_default_timeout(15000)
         for route in ("/", "/digest.html", "/releases/", "/digests/", "/rss/", "/free-api/"):
             with self.subTest(route=route):
                 self._goto(page, route)
@@ -255,7 +271,7 @@ class TestResponsiveStyles(unittest.TestCase):
     def test_skip_link_and_free_api_table_alignment(self):
         page = self._new_page(viewport={"width": 1280, "height": 800})
         self.addCleanup(page.close)
-        page.set_default_timeout(5000)
+        page.set_default_timeout(15000)
         for route in ("/", "/read.html?read=" + self.sample_article + "&lang=zh", "/digest.html", "/free-api/"):
             with self.subTest(route=route):
                 self._goto(page, route)
@@ -280,7 +296,7 @@ class TestResponsiveStyles(unittest.TestCase):
     def test_mobile_above_the_fold_reachability(self):
         page = self._new_page(viewport={"width": 360, "height": 740})
         self.addCleanup(page.close)
-        page.set_default_timeout(5000)
+        page.set_default_timeout(15000)
 
         self._goto(page, "/digest.html")
         page.wait_for_function(
@@ -303,7 +319,7 @@ class TestResponsiveStyles(unittest.TestCase):
     def test_mobile_rss_popover_stays_within_viewport(self):
         page = self._new_page(viewport={"width": 360, "height": 740})
         self.addCleanup(page.close)
-        page.set_default_timeout(5000)
+        page.set_default_timeout(15000)
         for route in ("/", "/digest.html", "/rss/"):
             with self.subTest(route=route):
                 self._goto(page, route)
@@ -317,7 +333,7 @@ class TestResponsiveStyles(unittest.TestCase):
     def test_flagship_simplification_metrics(self):
         page = self._new_page(viewport={"width": 1440, "height": 900})
         self.addCleanup(page.close)
-        page.set_default_timeout(5000)
+        page.set_default_timeout(15000)
 
         self._goto(page, "/")
         page.locator("#items .item").first.wait_for(state="visible")
@@ -353,14 +369,16 @@ class TestResponsiveStyles(unittest.TestCase):
                     color_scheme="light",
                 )
                 try:
-                    page.set_default_timeout(5000)
+                    page.set_default_timeout(15000)
                     self._goto(page, route)
                     btn = page.locator("#theme-btn")
                     expect(btn).to_be_visible()
                     btn.click()
                     expect(page.locator("html")).to_have_attribute("data-theme", "dark")
                     self.assertEqual(page.evaluate("localStorage.getItem('fli-theme')"), "dark")
-                    page.reload(wait_until="networkidle")
+                    response = page.reload(wait_until="load", timeout=20000)
+                    self.assertIsNotNone(response)
+                    self.assertTrue(response.ok)
                     expect(page.locator("html")).to_have_attribute("data-theme", "dark")
                     page.locator("#theme-btn").click()
                     self.assertIsNone(page.evaluate("localStorage.getItem('fli-theme')"))

@@ -5,22 +5,20 @@ original_title: Zero Data Retention (ZDR): What It Means for AI APIs
 url: https://openrouter.ai/blog/insights/zero-data-retention
 date: 2026-09-11
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 4b399bec26b2
+body_sha: 26459b6ba3f6
 translator: agent
 ---
 
-# 零数据保留（ZDR）：对 AI API 意味着什么
-
-OpenRouter ·9/11/2026 · 更新于 9/24/2026
+![零数据保留的边界](https://openrouter.ai/blog/images/zero-data-retention.png)
 
 [零数据保留（ZDR）](https://openrouter.ai/docs/guides/features/zdr)的意思是：AI 提供商处理你的提示词、返回一个响应，此后不再存储它。这是一条**保留**承诺。它不保证数据留在你的网络内、管不了你的应用记什么日志，也不自动覆盖挂在请求上的第三方工具。
 
 本文解释 ZDR 覆盖什么、不覆盖什么，以及如何在你的 API 调用上强制执行它。
 
-## 太长不看
+## 内容摘要
 
 - ZDR 阻止符合条件的推理提供商保留你的提示词和响应。
 - 你的数据仍然会到达提供商、仍然会被模型处理。
@@ -41,7 +39,7 @@ ZDR 回答的是三个独立问题中的一个：
 
 "不训练"政策不一定等于 ZDR。提供商可能承诺不拿你的数据训练，但出于其他原因临时保留它。反向关系更强：一个不保留你数据的端点，之后也就无法用那份数据做训练。
 
-ZDR 路由也和我们自己的日志政策分开。除非你主动开启[输入输出日志](https://openrouter.ai/docs/guides/features/input-output-logging)，我们不会存储提示词或响应内容。我们会保留请求元数据——token 数、延迟、模型、成本——以便你查看用量和活动信息。
+ZDR 路由也和我们自己的日志政策分开。按原文，除非主动开启[输入输出日志](https://openrouter.ai/docs/guides/features/input-output-logging)或内容被标记需进行 [CSAM 相关安全审查](https://openrouter.ai/blog/announcements/csam-screening)，OpenRouter 默认不存储提示词或响应内容。我们会保留请求元数据——token 数、延迟、模型、成本——以便你查看用量和活动信息。
 
 ## ZDR 覆盖什么、不覆盖什么
 
@@ -60,6 +58,8 @@ ZDR 有一条明确的边界。它覆盖符合条件的推理端点上的提供�
 | 端点为滥用或法务审查保留数据 | 不覆盖 | 我们不会把一个会保留的端点当作 ZDR |
 
 "我们不拿你的数据训练"仍可能允许为了滥用检测或法律义务做临时保留。这样的端点不符合我们的 ZDR 定义。你在 no-training 政策下仍然可以用它，但别把该请求描述成零保留。
+
+> **2026 年 10 月更新：** OpenRouter 新增独立的 Safety Retention 等级，这些端点可仅为防止滥用而保留任何请求的提示词与响应，且不用于训练。它们仍不属于 ZDR；启用 ZDR 时可独立允许或排除这类端点。见[安全留存公告](https://openrouter.ai/blog/announcements/introducing-safety-retention)及 [ZDR 文档](https://openrouter.ai/docs/guides/features/zdr#allowing-or-excluding-safety-retention)。
 
 ZDR 强制执行也只作用于推理提供商路由。你启用的[网页搜索插件](https://openrouter.ai/docs/guides/features/plugins/web-search)、外部工具或其他服务，可以按其自身的保留条款接收请求数据。在有严格保留要求的工作流里使用它们之前，请单独审阅它们的政策。
 
@@ -93,10 +93,10 @@ ZDR 是众多隐私控制中的一种，每种控制回答的问题不同。
 
 自托管把推理留在你自己的基础设施里。选它之前，先看看这些控制是否已经满足你的要求：
 
-- **区域锁定**：控制请求在哪里被处理。
-- **ZDR 路由**：阻止提供商侧存储提示词和响应。
-- **按 key 或按 workspace 的 guardrails**：把一个客户的流量和政策同另一个隔开。
-- **你自己的日志**：记录发送了什么、去了哪里。
+1. **区域锁定**：控制请求在哪里被处理。
+2. **ZDR 路由**：阻止提供商侧存储提示词和响应。
+3. **按 key 或按 workspace 的 guardrails**：把一个客户的流量和政策同另一个隔开。
+4. **你自己的日志**：记录发送了什么、去了哪里。
 
 当政策禁止一切第三方处理——包括短暂推理本身——时，才需要自托管。
 
@@ -106,7 +106,7 @@ ZDR 是众多隐私控制中的一种，每种控制回答的问题不同。
 
 ### 隐私设置里的账户级强制执行
 
-不碰代码就能对你账户的每个请求强制 ZDR——入口在账户的[隐私设置](https://openrouter.ai/settings/privacy)。ZDR 可以按模型组要求，覆盖 Anthropic、OpenAI、Google、SpaceXAI 和非前沿端点这几组，你可以对某些组要求、对其他组不要求。也可以通过 [guardrails](https://openrouter.ai/docs/guides/features/guardrails) 强制执行。详见[零数据保留指南](https://openrouter.ai/docs/guides/features/zdr)。
+不碰代码就能对你账户的每个请求强制 ZDR——入口在账户的[隐私设置](https://openrouter.ai/settings/privacy)。ZDR 可以按模型组要求，覆盖 Anthropic、OpenAI、Google、SpaceXSI 和非前沿端点这几组，你可以对某些组要求、对其他组不要求。也可以通过 [guardrails](https://openrouter.ai/docs/guides/features/guardrails) 强制执行。详见[零数据保留指南](https://openrouter.ai/docs/guides/features/zdr)。
 
 [数据政策过滤](https://openrouter.ai/docs/guides/privacy/provider-logging)是另一个独立的开关。它让你关闭为训练存储输入的提供商。在账户设置里选择退出训练，我们就不会把请求路由到拿你的数据训练的提供商。
 
@@ -135,11 +135,11 @@ ZDR 是众多隐私控制中的一种，每种控制回答的问题不同。
 
 检查这五点。
 
-- **ZDR 到底覆盖哪些数据？**确认它是否包括提示词、补全、上传文件、工具输入、缓存表示和标识符。
-- **政策是按提供商还是按端点生效？**模型功能和 API 端点可能有不同的存储要求。一句覆盖全提供商的声明可能藏了例外。
-- **什么在政策之外？**问清元数据、插件、工具、提示词缓存、响应缓存、日志、批处理 API 和有状态功能。
-- **ZDR 怎么强制执行？**找账户政策、guardrail 或请求级路由控制，而不是人工选提供商。
-- **如何持续验证资格？**数据政策会变。我们维护端点级的政策信息，并在 `https://openrouter.ai/api/v1/endpoints/zdr` 公布当前的 ZDR 端点清单，路由决策因此能跟着现行政策走，而不是跟着一张静态表格。
+1. **ZDR 到底覆盖哪些数据？**确认它是否包括提示词、补全、上传文件、工具输入、缓存表示和标识符。
+2. **政策是按提供商还是按端点生效？**模型功能和 API 端点可能有不同的存储要求。一句覆盖全提供商的声明可能藏了例外。
+3. **什么在政策之外？**问清元数据、插件、工具、提示词缓存、响应缓存、日志、批处理 API 和有状态功能。
+4. **ZDR 怎么强制执行？**找账户政策、guardrail 或请求级路由控制，而不是人工选提供商。
+5. **如何持续验证资格？**数据政策会变。我们维护端点级的政策信息，并在 `https://openrouter.ai/api/v1/endpoints/zdr` 公布当前的 ZDR 端点清单，路由决策因此能跟着现行政策走，而不是跟着一张静态表格。
 
 ## 结论
 

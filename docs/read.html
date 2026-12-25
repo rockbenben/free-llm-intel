@@ -412,6 +412,12 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   .reader-body img[src*=".svg"]:is([alt$=" diagram" i], [alt$="示意图"]) {
     background: #767676; padding: 0.375rem; box-sizing: border-box;
   }
+  /* Small authored icons beside prose are not standalone figures. */
+  .reader-body img.inline-icon {
+    display: inline-block; width: 1em; height: 1em; object-fit: contain;
+    vertical-align: -0.12em; margin: 0; padding: 0; border: 0;
+    border-radius: 0; background: transparent;
+  }
   .reader-body ul.logo-row, .reader-body ul.media-grid { list-style: none; padding-left: 0; }
   .reader-body ul.logo-row {
     display: flex; flex-wrap: wrap; align-items: center;
@@ -1159,6 +1165,13 @@ var FLI_READ = (function () {
       setUnavailable(el, el.closest('a') ? '' : originalUrl, el.getAttribute('data-alt'));
     });
     wrap.querySelectorAll('img').forEach(function (img) {
+      var context = img.closest('p, li, td, th, h1, h2, h3, h4, h5, h6');
+      if (context && context.textContent.trim() &&
+          /(?:\bicon|图标)$/i.test((img.getAttribute('alt') || '').trim()) &&
+          !img.closest('.media-grid, .logo-row, .stat-card')) {
+        img.classList.add('inline-icon');
+      }
+
       function onError() {
         if (!img.parentNode) return;
         var note = wrap.ownerDocument.createElement('span');

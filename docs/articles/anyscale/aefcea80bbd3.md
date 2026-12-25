@@ -5,16 +5,16 @@ original_title: Ray Data 2.56: Improving Reliability for AI Data Pipelines
 url: https://anyscale.com/blog/ray-data-256-updates
 date: 2026-06-30
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 2398cf7f4fc9
+body_sha: 9d03883a83f1
 ---
 
 # Ray Data 2.56：提升 AI 数据流水线的可靠性
 
-作者：Balaji Veeramani、Justin Yu、Ray Huang、Ayush Kumar、David Dai、Akshay Malik、Richard Liaw 和 Xinyuan Gui | 2026 年 6 月 30 日
+作者：[Balaji Veeramani](https://www.anyscale.com/blog?author=balaji-veeramani)、[Justin Yu](https://www.anyscale.com/blog?author=justin-yu)、[Ray Huang](https://www.anyscale.com/blog?author=ray-huang)、[Ayush Kumar](https://www.anyscale.com/blog?author=ayush-kumar)、[David Dai](https://www.anyscale.com/blog?author=david-dai)、[Akshay Malik](https://www.anyscale.com/blog?author=akshay-malik)、[Richard Liaw](https://www.anyscale.com/blog?author=richard-liaw) 和 [Xinyuan Gui](https://www.anyscale.com/blog?author=xinyuan-gui) | 2026 年 6 月 30 日
 
 Ray Data 是大规模批量推理与训练摄取（ingest）流水线最常见的方案之一。在 Ray Data 2.56 中，我们聚焦用户报告最多的两大可靠性挑战：OOM（内存溢出）故障与不必要的对象溢出（spilling）。
 
@@ -50,9 +50,13 @@ Ray Data 是大规模批量推理与训练摄取（ingest）流水线最常见�
 
 **2.55**
 
+![2.55 下的意外系统级 Worker 失败](https://images.ctfassets.net/xjan103pcp94/3QJarFO2VTN64W1NNBma7w/f48780fb0d30808b2d35afdd95c16ec4/Unexpected_System_Level_Worker_Failures_2.55.png)
+
 *2.55 下的意外系统级 Worker 失败*
 
 **2.56**
+
+![2.56 下的意外系统级 Worker 失败](https://images.ctfassets.net/xjan103pcp94/iBXc5ieGZ2oU2SLAOrILP/085661a33a10beb071e97df244beaf29/Unexpected_System_Level_Worker_Failures_2.56.png)
 
 *2.56 下的意外系统级 Worker 失败*
 
@@ -79,6 +83,8 @@ Ray Data 内部维护着当前对象存储用量估计。这个内部指标还�
 **实验：** 在我们的内部对象存储内存[反压压测](https://github.com/ray-project/ray/blob/14ee057472ffaa034ded79fbca4d7dcb82846119/release/nightly_tests/dataset/backpressure_benchmark.py#L4)中，2.56 的溢出被完全消除（2.55 为 70GiB），对象存储峰值内存降低 41%。
 
 在另一个以数据加载为瓶颈的基准中，由于少预取不必要的 batch、降低了 CUDA stream 争用，训练 step 吞吐实际提升了 25%。详情见这个 [PR](https://github.com/ray-project/ray/pull/63682)。
+
+![对象存储峰值内存](https://images.ctfassets.net/xjan103pcp94/309RZxIFIrSfiI6LZt3oCE/01d41fcb067b8f01932548893597fc26/peak_object_store_memory.png)
 
 *对象存储峰值内存*
 

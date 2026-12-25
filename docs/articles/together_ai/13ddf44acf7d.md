@@ -5,14 +5,16 @@ original_title: "Announcing the Together AI Startup Accelerator, purpose-built f
 url: https://www.together.ai/blog/announcing-together-ai-startup-accelerator
 date: 2025-10-15
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: bc4103e45d6f
+body_sha: 03d127f0fd3a
 ---
 
 # 宣布推出专为 AI 原生应用打造的 Together AI 创业加速器
+
+作者：Deveaux Barron, Prem Prakash | 2025 年 10 月 15 日
 
 为入选的 AI 原生初创公司提供全套支持，包括免费平台额度、工程时间和 GTM 支持。
 

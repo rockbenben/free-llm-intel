@@ -5,15 +5,15 @@ original_title: Consistent Web Search and Fetch Across Every Model
 url: https://openrouter.ai/blog/announcements/agentic-web-tools
 date: 2026-05-07
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 5650587c239a
+body_sha: 1fa1f6de4802
 ---
 
-# Consistent Web Search and Fetch Across Every Model
-
 David Bai ·5/7/2026 · Updated 6/24/2026
+
+![Consistent Web Search and Fetch Across Every Model](https://openrouter.ai/blog/images/web-tools-header.png)
 
 Introducing `openrouter:web_search` and `openrouter:web_fetch`, two new tools that any model can call during a request. When a model decides to use one, OpenRouter executes it server-side and returns the result to the model without requiring any client-side implementation.
 

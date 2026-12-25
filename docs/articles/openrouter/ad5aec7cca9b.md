@@ -5,16 +5,14 @@ original_title: Set Up Team AI Spend Controls on OpenRouter
 url: https://openrouter.ai/blog/tutorials/team-spend-controls-setup
 date: 2026-08-07
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 1c6dda246e68
+body_sha: 5a7ec002da43
 translator: agent
 ---
 
-# 在 OpenRouter 上设置团队 AI 支出控制
-
-OpenRouter ·8/7/2026
+![OpenRouter 团队支出控制](https://openrouter.ai/blog/images/team-spend-controls-setup.png)
 
 团队在 OpenRouter 上成长后，越来越多的 API key 和越来越宽的模型访问让"谁在花什么钱"难以看清。五个控制项解决这件事：组织让所有人共享一份额度池；preset 按工作负载限定模型；按 key 限额封顶单个 key 的支出；guardrails 按成员执行预算和模型白名单；Activity 面板展示钱去了哪。
 
@@ -28,7 +26,7 @@ OpenRouter ·8/7/2026
 
 - 使用邮箱已验证的账户（创建组织要求验证邮箱）。
 - 以组织管理员身份完成配置——你需要管理计费、API key、成员访问和 guardrails。
-- 提前规划成员名单。组织默认支持最多 10 名成员，更高上限可联系支持。
+- 提前规划成员名单。组织默认支持最多 20 名成员，更高上限可联系支持。
 - 和团队过一遍定价。按量付费无最低消费，标准按量账户的 5.5% 平台费发生在购买额度时，不是每次请求。见[定价](https://openrouter.ai/pricing)。
 
 ## 第 1 步：创建组织并汇入额度
@@ -58,11 +56,11 @@ OpenRouter ·8/7/2026
 
 每个 preset：
 
-- 选一个模型或一个回退模型数组。
-- 用 `sort` 配提供商路由偏好。
-- 应用提供商纳入/排除规则。
-- 可选设置 `system`、`temperature` 和 `top_p`。
-- 以稳定的 slug 保存。
+1. 选一个模型或一个回退模型数组。
+2. 用 `sort` 配提供商路由偏好。
+3. 应用提供商纳入/排除规则。
+4. 可选设置 `system`、`temperature` 和 `top_p`。
+5. 以稳定的 slug 保存。
 
 Preset 有版本管理：每次保存都被指定为 API 请求解析到的新 active 版本，版本历史保留、可回滚。请求级参数以浅覆盖方式压过 preset 值。
 
@@ -104,7 +102,7 @@ Preset 只影响显式引用它的请求。需要 key 无法绕开的模型限�
 
 到 [Management Keys](https://openrouter.ai/settings/management-keys) 点 **Create New Key**。
 
-Management API key 处理管理类操作：`/api/v1/keys` 下的 key 管理和 `/api/v1/guardrails` 下的 guardrail 管理。它调不了补全端点，放在开通系统和自动化流水线里是安全的。用它按服务、环境或工程师各建一个 key，让访问和支出按工作负载隔离。
+Management API key 处理管理类操作：`/api/v1/keys` 下的 key 管理和 `/api/v1/guardrails` 下的 guardrail 管理。它不能调用补全端点，适合作为资源配置和自动化流程的管理密钥；仍必须安全保存，因为它有管理权限。用它按服务、环境或工程师各建一个 key，让访问和支出按工作负载隔离。
 
 ### 配置限额、重置和生命周期控制
 
@@ -176,10 +174,10 @@ Guardrail 在"人"这个层面执行策略，不管成员创建了多少 API key
 
 配置以下项：
 
-- **预算上限：**设一个美元封顶，按日、周或月重置。超出上限的请求以 403 拒绝。
-- **分配范围：**分配给组织成员（覆盖其全部 key 和聊天会话），或分配给特定 API key（再叠一层）。每个用户或 key 直接挂一个 guardrail。
-- **模型与提供商白名单：**只有列表内的模型和提供商被允许，其余一律拦截——即使 key 直接请求也一样。留空即全放行。
-- **可选安全控制：**按模型组的零数据保留（ZDR）、提示词注入与越狱检测、敏感信息（PII）脱敏或拦截、自定义正则内容过滤器。
+1. **预算上限：**设一个美元封顶，按日、周或月重置。超出上限的请求以 403 拒绝。
+2. **分配范围：**分配给组织成员（覆盖其全部 key 和聊天会话），或分配给特定 API key（再叠一层）。每个用户或 key 直接挂一个 guardrail。
+3. **模型与提供商白名单：**只有列表内的模型和提供商被允许，其余一律拦截——即使 key 直接请求也一样。不勾选该列表表示允许全部。
+4. **可选安全控制：**按模型组的零数据保留（ZDR）、提示词注入与越狱检测、敏感信息（PII）脱敏或拦截、自定义正则内容过滤器。
 
 分配之前用**资格预览（eligibility preview）**看实际生效的限制。
 
@@ -240,10 +238,10 @@ Activity 里显示的 BYOK 支出按提供商列表价估算，可能和你的�
 
 把组织交给团队之前，跑这四项检查：
 
-- 通过 preset（`@preset/{slug}`）发一次调用，确认响应里带 `usage.cost`。每个响应都会自动带 `usage` 对象。
-- 通过 `GET /api/v1/key` 确认被封顶的 key 在调用后 `limit_remaining` 减少了。
-- 发一个违反 guardrail 的请求（超预算或不在模型白名单内），确认返回 403。
-- 打开 Activity、按 Creator 分组，确认花费归属到正确的成员。
+1. 通过 preset（`@preset/{slug}`）发一次调用，确认响应里带 `usage.cost`。每个响应都会自动带 `usage` 对象。
+2. 通过 `GET /api/v1/key` 确认被封顶的 key 在调用后 `limit_remaining` 减少了。
+3. 发一个违反 guardrail 的请求（超预算或不在模型白名单内），确认返回 403。
+4. 打开 Activity、按 Creator 分组，确认花费归属到正确的成员。
 
 白名单之外的请求返回 403、Activity 面板在每个人名下显示其支出时，配置就完成了。
 
@@ -259,7 +257,7 @@ Activity 里显示的 BYOK 支出按提供商列表价估算，可能和你的�
 
 ### OpenRouter 组织能容纳多少人？
 
-组织默认上限 10 名成员，更多请联系支持。只有管理员能购买额度或查看计费，成员创建 key 并使用组织资源。组织 key 的所有用量都从同一份额度池扣。
+组织默认上限 20 名成员，更多请联系支持。只有管理员能购买额度或查看计费，成员创建 key 并使用组织资源。组织 key 的所有用量都从同一份额度池扣。
 
 ### 组织成员能互相看到用量吗？
 
@@ -280,3 +278,5 @@ Activity 里显示的 BYOK 支出按提供商列表价估算，可能和你的�
 ### 怎么查看我的 OpenRouter 用量？
 
 三处可看。每个 API 响应自带含 token 计数和成本的 `usage` 对象；`GET /api/v1/key` 返回可代码轮询的逐 key 用量字段；[Activity 页面](https://openrouter.ai/activity)展示 Spend、Tokens 和 Requests，支持分组与 CSV/PDF 导出。
+
+> **归档说明：** Activity 的用量元数据默认不包括提示词内容。[Activity 官方说明](https://openrouter.ai/blog/announcements/activity-dashboard/)明确指出，请求发生时启用输入/输出日志会保存相应内容，因此原文“从不存储”不应理解为无条件保证。

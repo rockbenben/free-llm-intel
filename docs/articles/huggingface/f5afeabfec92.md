@@ -5,31 +5,14 @@ original_title: Ecom-RLVE: Adaptive Verifiable Environments for E-Commerce Conve
 url: https://huggingface.co/blog/ecom-rlve
 date: 2026-04-16
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 5cef5d716260
+body_sha: cf57c62fc7f0
 translator: agent
 ---
 
 # Ecom-RLVE：面向电商对话智能体的自适应可验证环境
-
-发布于
-					2026 年 4 月 16 日
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 > TL;DR —— 我们把 RLVE 框架从单轮推理谜题扩展到多轮、工具增强的电商对话。EcomRLVE-GYM 提供 8 个可验证环境——商品发现、替代品推荐、购物车构建、退货、订单跟踪、政策问答、组合规划、多意图旅程——每个环境都有程序化问题生成、12 轴难度课程和算法可验证的奖励。我们用 DAPO 训练了一个 Qwen 3 8B 模型 300 步，并给出初步结果，证明环境扩展与自适应难度可以迁移到智能体式真实世界任务完成上。
@@ -59,6 +42,8 @@ EcomRLVE-GYM 把客户服务的结果变得结构上可验证：
 ## 一个训练回合长什么样
 
 讲框架之前，先看难度 `d = 4` 时一个 EcomRLVE 回合的样子。环境生成一个隐藏目标，模拟用户发起聊天，智能体必须用工具满足请求。每个动作都由算法验证——不需要 LLM 裁判。
+
+![样本训练回合](https://cdn-uploads.huggingface.co/production/uploads/6893dd21467f7d2f5f358a95/qDXS-CPl8DT4JN6Uq6nrt.png)
 
 奖励完全由代码计算：对 `(product, variant, qty)` 元组的 F1，用更少轮次完成的效率奖励，以及检查每个推荐商品 ID 确实被检索过的幻觉检测。如果智能体选了 Lightning 而不是 USB-C 变体，模拟用户会在对话中途纠正它——F1 就会下降。
 
@@ -232,7 +217,7 @@ d=1 时智能体 3 个干净轮次解决任务；d=8 时它一步步失控——
 
 ## 资源
 
-[![Models](https://img.shields.io/badge/%F0%9F%A4%97%20Models-WUFUS-blue)](https://huggingface.co/collections/owlgebra-ai/wufus) [![Data](https://img.shields.io/badge/%F0%9F%A4%97%20Catalog%20Data-Amazebay2M-yellow)](https://huggingface.co/datasets/owlgebra-ai/Amazebay-catalog-2M) [![Code](https://img.shields.io/badge/Github-Code-black)](https://github.com/owlgebra-ai/EcomRLVE-Gym) [![Demo](https://img.shields.io/badge/%F0%9F%A4%97-Space-red)](https://huggingface.co/spaces/owlgebra-ai/EcomRLVE-Gym)
+[Models](https://huggingface.co/collections/owlgebra-ai/wufus) [Data](https://huggingface.co/datasets/owlgebra-ai/Amazebay-catalog-2M) [Code](https://github.com/owlgebra-ai/EcomRLVE-Gym) [Demo](https://huggingface.co/spaces/owlgebra-ai/EcomRLVE-Gym)
 
 环境、验证器和训练配置全部开源：
 
@@ -259,25 +244,3 @@ print(f"{len(catalog)} products loaded")
 - DeepSeek-AI. (2025). *DeepSeek-R1: Incentivizing Reasoning in LLMs through Reinforcement Learning.* Nature.
 - Meta AI. (2024). *Llama 3.1: A Foundation Model for General Intelligence.* [llama.meta.com](https://llama.meta.com)
 - Qwen Team. (2025). *Qwen3 Technical Report.* [arXiv:2505.09388](https://arxiv.org/abs/2505.09388)
-
-## 文中提到的数据集 1
-
-## 文中提到的 Spaces 1
-
-## 文中提到的 Collections 1
-
-### 社区
-
-
-
-
-
-
-
-
-
-## 文中提到的数据集 1
-
-## 文中提到的 Spaces 1
-
-## 文中提到的 Collections 1

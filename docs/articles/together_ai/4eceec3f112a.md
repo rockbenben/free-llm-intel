@@ -5,14 +5,16 @@ original_title: "What does 99.9% uptime mean for inference?"
 url: https://www.together.ai/blog/99-9-uptime-for-inference
 date: 2026-07-16
 lang: zh
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 83c608f430bc
+body_sha: 82aa07d9cd9c
 ---
 
 # 推理的 99.9% 正常运行时间意味着什么？
+
+作者：Ryan Lucchese, Sarung Tripathi
 
 **TL;DR**
 
@@ -23,7 +25,7 @@ body_sha: 83c608f430bc
 
 可靠性数字很容易发布。难的是解释这些数字意味着什么：架构实际覆盖了哪些故障域，提供商在那些层面是否真正控制基础设施，以及凌晨 3 点出故障时会发生什么。
 
-Together 为 Cursor、Decagon、Cartesia、Yutori 这样的团队运行推理服务。下面这些情况我们大多都被呼叫过，这是我们学到的经验。
+Together 为 Cursor、Decagon、Cartesia、Yutori 这样的团队运行[推理](https://www.together.ai/serverless-inference)服务。下面这些情况我们大多都被呼叫过，这是我们学到的经验。
 
 ## 可靠性数字的问题
 
@@ -38,6 +40,8 @@ Together 为 Cursor、Decagon、Cartesia、Yutori 这样的团队运行推理服
 
 这些都不会孤立地失败。存储的一次抖动会表现为容量问题；热事件早在任何健康告警触发之前，就以输出质量下降的形式出现了。擅长这件事，意味着学会从误导性的症状中读出真正的信号。
 
+![推理故障层级示意](https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a541bcfe009ec4087cb58b7_failure_domains_stack_brand%201.webp)
+
 ## 每个 9 实际需要什么
 
 每一级都是不同的工程问题，而不是同一个问题的更难版本。以下是每一级实际需要的东西，以及我们围绕它构建的能力。
@@ -49,6 +53,8 @@ Together 为 Cursor、Decagon、Cartesia、Yutori 这样的团队运行推理服
 被动健康检查（硬件遥测、指标）能在不占用容量的情况下提供可见性，但会漏掉一类只在真实 GPU 负载下才显现的故障。主动健康检查能抓住那些故障，但需要容量来运行。你没法对一块正在服务流量的 GPU 做压测，这里存在明显的张力。人人都想接近 100% 利用率运行，为健康检查维持多余容量，本质上是拿可靠性换低效。我们走的路是把重新调度做得足够快：把检查与调度器集成，让它们在负载之间的空隙里运行，并让检查本身尽可能快。这仍是我们持续调优的事情。
 
 这一级的天花板是建筑本身。热事件、变电站事故、边缘路由器故障——其中任何一个都能让单 DC 部署倒下，无论 DC 内部有多少冗余。多数提供商为此准备了备用系统，但一个不经常在真实条件下演练的冗余系统，就像让一个六周没训练的球员替补上场。故障转移也许写在纸上，它是否真的管用是另一回事。
+
+![单节点故障及数据中心故障的架构](https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a541ca246434332b3e0c2df_passive_active_health_checks_brand%201.webp)
 
 ### 99.9%：扛住整个 DC 故障
 

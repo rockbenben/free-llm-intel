@@ -1,21 +1,15 @@
 ---
 vendor: openai
 title: Using thousands of AI agents to uncover new leads in biological data
-original_title: 
+original_title:
 url: https://openai.com/index/scaling-ai-research-for-complex-biological-data
 date: 2026-10-21
 lang: en
-captured: 2026-10-22
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: b0f66135ecb6
+body_sha: 0a90c1f834dc
 ---
-
-
-October 21, 2026
-
-Publication
-
 
 # Using thousands of AI agents to uncover new leads in biological data
 
@@ -25,10 +19,7 @@ How OpenAI, PerturbAI, and Scripps Research used distributed AI agents to help s
 
 *See how OpenAI, PerturbAI, and Scripps Research deployed thousands of AI agents in parallel to identify promising biological connections in complex data from millions of brain cells.*
 
-*⁠*
-
 *Video credit: PerturbAI.*
-
 
 What if scientists could uncover new clues about Alzheimer’s and Parkinson’s in minutes instead of months? Working together, OpenAI, [PerturbAI](http://perturb.ai), and [Scripps Research](http://scripps.edu) used [thousands of AI agents powered by GPT‑Rosalind](https://www.biorxiv.org/content/10.64898/2026.10.15.759436v1) to analyze and interpret existing experimental data from [millions of mouse brain cells](https://huggingface.co/datasets/perturbai/wholebrain_crispr_atlas) in just 32 minutes. The agents connected the effects of gene disruptions with findings from scientific literature, uncovering unexpected biological connections that can help scientists understand disease and identify research directions for new treatments. The work shows how AI can help researchers explore more of what large biological experiments reveal.
 
@@ -64,6 +55,35 @@ Could a single agent given the entire dataset do just as well as thousands of ag
 
 Scientists have limited time and often focus on the strongest signals in their data. Distributed agents can help examine a wider range of responses, including subtle or unexpected ones, and connect them with relevant scientific literature. Running the agents in parallel allows many perturbations to be investigated at once. This helps scientists explore more of what an experiment contains and identify promising leads that might otherwise be missed.
 
+#### Literature retrieved as workload increases
+
+Mean literature reference counts across three seed tracks at each workload; error bars show the standard error of the mean. Workload categories are equally spaced. At 893 perturbations, distributed agents cite 7,586 references and the single agent averages 10.6667. The three distributed endpoint observations reuse the same full target set.
+
+[View original interactive chart](https://openai.com/index/scaling-ai-research-for-complex-biological-data/#literature-retrieved-as-workload-increases)
+
+Original data, not a recomputed chart.
+
+| perturbations | seriesLabel | references | lower | upper |
+| --- | --- | --- | --- | --- |
+| 1 | Distributed agents | 8.333333333333334 | 7.666666666666667 | 9 |
+| 1 | Single agent | 4.333333333333333 | 3.451416229645136 | 5.21525043702153 |
+| 3 | Distributed agents | 23 | 21.47247476834805 | 24.52752523165195 |
+| 3 | Single agent | 8 | 6.845299461620749 | 9.154700538379252 |
+| 10 | Distributed agents | 87.66666666666667 | 83.82247913510975 | 91.5108541982236 |
+| 10 | Single agent | 12 | 9.918334000533868 | 14.08166599946613 |
+| 30 | Distributed agents | 253.6666666666667 | 246.7786738934094 | 260.5546594399239 |
+| 30 | Single agent | 14 | 9.95854811567262 | 18.04145188432738 |
+| 100 | Distributed agents | 845.3333333333334 | 832.4190862481264 | 858.2475804185403 |
+| 100 | Single agent | 9.333333333333334 | 8.666666666666668 | 10 |
+| 205 | Distributed agents | 1738 | 1727.496032495608 | 1748.503967504392 |
+| 205 | Single agent | 14 | 11.91833400053387 | 16.08166599946613 |
+| 500 | Distributed agents | 4277 | 4275.472474768348 | 4278.527525231652 |
+| 500 | Single agent | 8 | 7 | 9 |
+| 893 | Distributed agents | 7586 | 7586 | 7586 |
+| 893 | Single agent | 10.66666666666667 | 10.33333333333333 | 11 |
+
+*Archive note: The source prose and caption say “more than 700”; the original chart labels 7,586 references at 893 perturbations. Both are retained as published.*
+
 *At the largest workload, distributed agents cited more than 700 references, compared with 11 for a single agent.*
 
 ## Finding the next experiment worth doing
@@ -74,9 +94,36 @@ DCTN1 is involved in moving cargo inside neurons. In the whole-brain CRISPR atla
 
 Human experts also considered this hypothesis novel, consequential and worth following up on. This example shows how connecting an unexpected result with existing knowledge can turn a clue into a testable idea, and potentially a new direction for treating disease.
 
+#### Mean human priority per report
+
+Human priority scores for 40 reports: Top n=20, Middle n=10, Lower n=10. Each filled dot is the report mean of assessable reviewer ratings on a 1–5 scale; horizontal offsets separate overlapping dots. Boxes show inclusive quartiles and medians; whiskers end at observed values within 1.5 times the interquartile range. All observations, including outliers, are shown.
+
+[View original interactive chart](https://openai.com/index/scaling-ai-research-for-complex-biological-data/#mean-human-priority-per-report)
+
+Original data, not a recomputed chart.
+
+| label | n | low | q1 | median | q3 | high |
+| --- | --- | --- | --- | --- | --- | --- |
+| Top | 20 | 2 | 2.666666666666667 | 3 | 3.75 | 4.5 |
+| Middle | 10 | 2.333333333333333 | 2.416666666666667 | 2.666666666666667 | 2.666666666666667 | 3 |
+| Lower | 10 | 2 | 2.333333333333333 | 2.583333333333333 | 2.916666666666667 | 3 |
+
+#### Human two-choice preference
+
+[View original interactive chart](https://openai.com/index/scaling-ai-research-for-complex-biological-data/#human-two-choice-preference)
+
+Original data, not a recomputed chart.
+
+| display | percentage | percentageLabel | countLabel | color |
+| --- | --- | --- | --- | --- |
+| Single agent | 16.66666666666667 | 17% | (n=10) | theme4_blue |
+| Tie | 8.333333333333334 | 8% | (n=5) | theme3_gray |
+| Distributed agent | 75 | 75% | (n=45) | theme2_blue |
+
 In blinded comparisons, human experts preferred distributed-agent reports over single-agent reports 75% of the time.
 
 Scientists remain at the center of discovery. By uncovering more promising leads, AI can help researchers decide which ideas to pursue, design experiments, and interpret results. The goal is to turn more of the information in biological experiments into knowledge that, over time, can help guide the development of better medicines.
 
+## Original videos
 
-## Author
+[Reasoning atlas of biological findings](https://player.vimeo.com/video/1237313920?h=0c81b1925b)

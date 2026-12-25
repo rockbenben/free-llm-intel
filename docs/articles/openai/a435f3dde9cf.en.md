@@ -5,20 +5,13 @@ original_title: Smart Biz iT builds a cyber coach for small businesses with dots
 url: https://openai.com/business/customer-stories/smart-biz-it-dots
 date: 2026-11-30
 lang: en
-captured: 2026-12-01
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: b2fa68c7ece9
+body_sha: 689957add9c6
 ---
 
-
-November 30, 2026
-
-# Smart Biz iT builds a cyber coach for small businesses with dots
-
 Founder Shawn Thornton’s dot coordinates tasks and follow-ups and catches issues, helping his small team serve clients while developing SecuriNav.
-
-[Contact sales](https://openai.com/contact-sales/)
 
 ![White Smart Biz iT logo with a soft shadow over overlapping frosted acrylic layers and a subtle blue edge.](https://images.ctfassets.net/kftzwdyauwt9/3TRqSWb8TVXtZ9OKYfWKwq/0978d8e0dbb6222294d76c3a12434a53/smart-biz-it-dots-cover-shadow.png?w=3840&q=90&fm=webp)
 
@@ -30,7 +23,7 @@ Industry: Services
 
 Products: ChatGPT
 
-Shawn Thornton is building a cybersecurity product while running the services business behind it. At Detroit-based[https://www.smartbizit.com/](https://www.smartbizit.com/)[Smart Biz iT](https://www.smartbizit.com/), his team helps startups and small businesses protect their data and prepare for security reviews. Now they’re turning that expertise into [SecuriNav](https://securinav.com/), their cyber coach that gives business owners a prioritized security plan.
+Shawn Thornton is building a cybersecurity product while running the services business behind it. At Detroit-based [Smart Biz iT](https://www.smartbizit.com/), his team helps startups and small businesses protect their data and prepare for security reviews. Now they’re turning that expertise into [SecuriNav](https://securinav.com/), their cyber coach that gives business owners a prioritized security plan.
 
 Shawn uses his dot, which he named Alfred, as a chief of staff to help manage client work and SecuriNav development.
 
@@ -75,33 +68,3 @@ SecuriNav helps owners respond in the moment and handle the everyday work that m
 Shawn hopes to build on his setup in the future with dots dedicated to engineering, marketing, and security architecture, coordinated through his chief-of-staff dot. He also imagines a dedicated dot for each client, with the context and guidelines for that account.
 
 Smart Biz iT’s larger mission is to put strong cybersecurity within reach of small businesses, so they can protect their customers, earn trust, and pursue bigger opportunities. SecuriNav is a step toward that ambition: making practical security guidance available to more founders without a security team of their own. For Shawn, helping small businesses succeed also connects to Detroit’s future: “I believe when small businesses thrive, Detroit thrives.”
-
-## Join the new era of work
-
-More than 1 million businesses around the world are achieving meaningful results with OpenAI.
-
-[Contact sales](https://openai.com/contact-sales/)
-
-## Get OpenAI for Business updates
-
-Product updates, practical guides, upcoming events, and more.
-
-## Keep reading
-
-![Intentful — Hero art card](https://images.ctfassets.net/kftzwdyauwt9/2ir6HUxIcDOXRHHpjLGfBZ/5b025cf633f0b86e16d8f4f3143e9c55/intentful-dots-hero-c.png?w=3840&q=90&fm=webp)
-
-How Intentful uses dots to make more time for growth
-
-Nov 24, 2026
-
-![oai steuerrecht 1.1](https://images.ctfassets.net/kftzwdyauwt9/5x1014vlOIPdjkarVkus75/32f9a1097944f5c9e33659058123e0c9/oai_steuerrecht_1.1.png?w=3840&q=90&fm=webp)
-
-Steuerrecht.com delivers faster legal analysis with ChatGPT
-
-Oct 27, 2025
-
-![Gondola — art card and hero](https://images.ctfassets.net/kftzwdyauwt9/5B8tYqcVtztQ9PNAvMLPLO/8f2fc1472cb497b2d2b8ff82c0c1eeba/Gondola-Option-A-Art-Card-1080x1080.png?w=3840&q=90&fm=webp)
-
-Gondola doubles revenue as its team builds more with Codex
-
-StartupNov 12, 2026

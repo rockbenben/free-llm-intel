@@ -15,8 +15,8 @@
 4. [OpenRouter 上的提供商安全透明度](https://openrouter.ai/blog/announcements/provider-security-transparency/)（2026-12-21） <!--orig:Provider security transparency on OpenRouter-->
 5. [OpenRouter 上的加密推理：添加 :tee 并且您的提供商无法读取您的提示](https://openrouter.ai/blog/announcements/tee-encrypted-inference/)（2026-12-21） <!--orig:Encrypted inference on OpenRouter: add :tee and your provider can't read your prompts-->
 6. [引入经过验证的 ZDR](https://openrouter.ai/blog/announcements/verified-zdr/)（2026-12-21） <!--orig:Introducing Verified ZDR-->
-7. [Decisions API v1: Decisions and Extractions, one endpoint](https://openrouter.ai/blog/announcements/decisions-api-v1/)（2026-12-15）
-8. [How to Build an AI 2D Game Generator with Nano Banana 3 and OpenRouter MCP](https://openrouter.ai/blog/tutorials/ai-2d-game-generator-nano-banana-3/)（2026-12-14）
+7. [Decisions API v1：统一判断与提取端点](https://openrouter.ai/blog/announcements/decisions-api-v1/)（2026-12-15） <!--orig:Decisions API v1: Decisions and Extractions, one endpoint-->
+8. [如何使用 Nano Banana 3 和 OpenRouter MCP 构建 AI 2D 游戏生成器](https://openrouter.ai/blog/tutorials/ai-2d-game-generator-nano-banana-3/)（2026-12-14） <!--orig:How to Build an AI 2D Game Generator with Nano Banana 3 and OpenRouter MCP-->
 9. [将 Gemini 4 Neon、Nano Banana 3 和 Claude Fable 5.2 配对以获得更好的着陆页](https://openrouter.ai/blog/tutorials/multi-model-landing-page-mcp/)（2026-12-10） <!--orig:Pairing Gemini 4 Neon, Nano Banana 3, and Claude Fable 5.2 for Better Landing Pages-->
 10. [Subagents：它们如何运作，何时能省钱](https://openrouter.ai/blog/tutorials/subagents/)（2026-12-09） <!--orig:Subagents: How They Work and When They Save Money-->
 11. [Claude Skills 是什么，它们如何运作？](https://openrouter.ai/blog/insights/what-are-claude-skills/)（2026-12-09） <!--orig:What Are Claude Skills, and How Do They Work?-->
@@ -160,7 +160,7 @@
 149. [OpenRouter 可靠性和自动故障转移：请求如何保持成功](https://openrouter.ai/blog/insights/reliability-failover/)（2026-06-12） <!--orig:OpenRouter Reliability & Automatic Failover: How Requests Keep Succeeding-->
 150. [用 Fusion 超越前沿模型表现](https://openrouter.ai/blog/announcements/fusion-beats-frontier/)（2026-06-12） <!--orig:Surpassing Frontier Performance with Fusion-->
 151. [开饭了](https://openrouter.ai/blog/insights/dinner-is-served/)（2026-06-11） <!--orig:Dinner is Served-->
-152. [什么是 LLM 网关？您的应用与 AI 模型之间缺失的一层](https://openrouter.ai/blog/insights/llm-gateway/)（2026-06-11） <!--orig:What Is an AI Gateway? Architecture, Routing, and How to Choose One-->
+152. [什么是 AI 网关？架构、路由与选型](https://openrouter.ai/blog/insights/llm-gateway/)（2026-06-11） <!--orig:What Is an AI Gateway? Architecture, Routing, and How to Choose One-->
 153. [Advisor：给任意模型一条通往更强模型的求助线](https://openrouter.ai/blog/announcements/advisor-server-tool/)（2026-06-10） <!--orig:Advisor: Give Any Model a Lifeline to a Smarter One-->
 154. [Gemini 2.5 Flash API - 定价、快速入门和提供商比较](https://openrouter.ai/blog/tutorials/gemini-25-flash-api-pricing-quickstart-provider-comparison/)（2026-06-09） <!--orig:Gemini 2.5 Flash API - Pricing, Quickstart & Provider Comparison-->
 155. [欧盟 AI 法案与科罗拉多州 ADMT 合规：AI 智能体的人工监督](https://openrouter.ai/blog/tutorials/human-oversight-eu-ai-act-compliance-agent-sdk/)（2026-06-08） <!--orig:EU AI Act & Colorado ADMT Compliance: Human Oversight for AI Agents-->

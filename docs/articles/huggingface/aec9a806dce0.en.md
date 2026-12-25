@@ -5,26 +5,11 @@ original_title: A Gentle Introduction to 8-bit Matrix Multiplication for transfo
 url: https://huggingface.co/blog/hf-bitsandbytes-integration
 date: 2022-08-17
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: d0a83b018219
+body_sha: 65d0883f765e
 ---
-
-# A Gentle Introduction to 8-bit Matrix Multiplication for transformers at scale using Hugging Face Transformers, Accelerate and bitsandbytes
-
-					August 17, 2022
-
-
-
-
-
-
-
-
-
-
-This article is also available in Chinese [简体中文](https://huggingface.co/blog/zh/hf-bitsandbytes-integration).
 
 [![thumbnail](https://huggingface.co/blog/assets/96_hf_bitsandbytes_integration/Thumbnail_blue.png)](https://huggingface.co/blog/assets/96_hf_bitsandbytes_integration/Thumbnail_blue.png)
 
@@ -114,9 +99,9 @@ In LLM.int8(), we have demonstrated that it is crucial to comprehend the scale-d
 
 In essence, LLM.int8() seeks to complete the matrix multiplication computation in three steps:
 
-- From the input hidden states, extract the outliers (i.e. values that are larger than a certain threshold) by column.
-- Perform the matrix multiplication of the outliers in FP16 and the non-outliers in int8.
-- Dequantize the non-outlier results and add both outlier and non-outlier results together to receive the full result in FP16.
+1. From the input hidden states, extract the outliers (i.e. values that are larger than a certain threshold) by column.
+2. Perform the matrix multiplication of the outliers in FP16 and the non-outliers in int8.
+3. Dequantize the non-outlier results and add both outlier and non-outlier results together to receive the full result in FP16.
 
 These steps can be summarized in the following animation:
 
@@ -195,7 +180,7 @@ The module responsible for the whole magic described in this blog post is called
 
 Here is a step-by-step example of the following use case: let's say you want to convert a small model in int8 using `bitsandbytes`.
 
-- First we need the correct imports below!
+1. First we need the correct imports below!
 
 ```
 import torch
@@ -205,7 +190,7 @@ import bitsandbytes as bnb
 from bnb.nn import Linear8bitLt
 ```
 
-- Then you can define your own model. Note that you can convert a checkpoint or model of any precision to 8-bit (FP16, BF16 or FP32) but, currently, the input of the model has to be FP16 for our Int8 module to work. So we treat our model here as a fp16 model.
+2. Then you can define your own model. Note that you can convert a checkpoint or model of any precision to 8-bit (FP16, BF16 or FP32) but, currently, the input of the model has to be FP16 for our Int8 module to work. So we treat our model here as a fp16 model.
 
 ```
 fp16_model = nn.Sequential(
@@ -214,14 +199,14 @@ fp16_model = nn.Sequential(
 )
 ```
 
-- Let's say you have trained your model on your favorite dataset and task! Now time to save the model:
+3. Let's say you have trained your model on your favorite dataset and task! Now time to save the model:
 
 ```
 [... train the model ...]
 torch.save(fp16_model.state_dict(), "model.pt")
 ```
 
-- Now that your `state_dict` is saved, let us define an int8 model:
+4. Now that your `state_dict` is saved, let us define an int8 model:
 
 ```
 int8_model = nn.Sequential(
@@ -232,7 +217,7 @@ int8_model = nn.Sequential(
 
 Here it is very important to add the flag `has_fp16_weights`. By default, this is set to `True` which is used to train in mixed Int8/FP16 precision. However, we are interested in memory efficient inference for which we need to use `has_fp16_weights=False`.
 
-- Now time to load your model in 8-bit!
+5. Now time to load your model in 8-bit!
 
 ```
 int8_model.load_state_dict(torch.load("model.pt"))
@@ -290,7 +275,7 @@ tensor([[ 0.0028, -0.0459,  0.0522,  ..., -0.0049, -0.0428,  0.0462],
 
 Which is close enough to the original FP16 values (2 print outs up)!
 
-- Now you can safely infer using your model by making sure your input is on the correct GPU and is in FP16:
+6. Now you can safely infer using your model by making sure your input is on the correct GPU and is in FP16:
 
 ```
 input_ = torch.randn((1, 64), dtype=torch.float16)
@@ -367,10 +352,10 @@ Here we played a very delicate balancing act with the `accelerate` library! Once
 
 Therefore the ultimate recipe is:
 
-- Initialize a model in the `meta` device with the correct modules
-- Set the parameters one by one on the correct GPU device and make sure you never do this procedure twice!
-- Put new keyword arguments in the correct place everywhere, and add some nice documentation
-- Add very extensive tests! Check our tests [here](https://github.com/huggingface/transformers/blob/main/tests/mixed_int8/test_mixed_int8.py) for more details This may sound quite easy, but we went through many hard debugging sessions together, often times involving CUDA kernels!
+1. Initialize a model in the `meta` device with the correct modules
+2. Set the parameters one by one on the correct GPU device and make sure you never do this procedure twice!
+3. Put new keyword arguments in the correct place everywhere, and add some nice documentation
+4. Add very extensive tests! Check our tests [here](https://github.com/huggingface/transformers/blob/main/tests/mixed_int8/test_mixed_int8.py) for more details This may sound quite easy, but we went through many hard debugging sessions together, often times involving CUDA kernels!
 
 All said and done, this integration adventure was very fun; from deep diving and doing some "surgery" on different libraries to aligning everything and making it work!
 
@@ -431,20 +416,3 @@ Currently, language models dominate very large models. Leveraging this method on
 ## Credits
 
 Huge thanks to the following who contributed to improve the readability of the article as well as contributed in the integration procedure in `transformers` (listed in alphabetic order): JustHeuristic (Yozh), Michael Benayoun, Stas Bekman, Steven Liu, Sylvain Gugger, Tim Dettmers
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-### Community

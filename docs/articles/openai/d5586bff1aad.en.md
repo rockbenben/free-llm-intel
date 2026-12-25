@@ -5,22 +5,13 @@ original_title: Sierra completes 3 months of work in 2 days with Codex
 url: https://openai.com/business/customer-stories/sierra-internal-ai-codex
 date: 2026-12-04
 lang: en
-captured: 2026-12-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 9a8887eab7a7
+body_sha: d6f30773de90
 ---
 
-
-December 4, 2026
-
-Startup
-
-# Sierra completes 3 months of work in 2 days with Codex
-
 Sierra uses Codex to build and scale an internal AI platform that helps employees find answers, prepare for meetings, ship code, and more.
-
-[Start building with OpenAI](https://openai.com/startups/)
 
 Company size: Startup
 
@@ -28,27 +19,15 @@ Industry: Technology
 
 Products: Codex
 
-Results
+## Results
 
-1 week
-
-To get an end-to-end cloud agent running with Codex
-
-Results
-
-90%
-
-Of the team using Pinecone within 3 months of launch
-
-Results
-
-2 days
-
-To build role-based access control vs. an estimated 3 months without Codex
+- **1 week:** To get an end-to-end cloud agent running with Codex
+- **90%:** Of the team using Pinecone within 3 months of launch
+- **2 days:** To build role-based access control vs. an estimated 3 months without Codex
 
 [Sierra](https://sierra.ai/) builds AI agents that help companies like DIRECTV and Rocket Mortgage deliver better customer experiences and grow their businesses. To put the same technology to work internally, Sierra built an AI platform called Pinecone to help transform employees’ everyday work.
 
-Allen Chen, an engineer on Sierra’s AI Acceleration team, and his colleagues used [Codex⁠](https://openai.com/codex/) both to build Pinecone and to handle employees’ tasks within it. Three months after Pinecone’s internal launch, more than 90% of Sierra was using it.
+Allen Chen, an engineer on Sierra’s AI Acceleration team, and his colleagues used [Codex](https://openai.com/codex/) both to build Pinecone and to handle employees’ tasks within it. Three months after Pinecone’s internal launch, more than 90% of Sierra was using it.
 
 > “Codex has been there the whole way for us.”
 
@@ -92,31 +71,6 @@ The two-day overhaul covered 80 permissions, major code changes, access-request 
 
 Codex helped Sierra get Pinecone running quickly, and then helped Allen deliver the changes it needed as adoption grew. “Pinecone and Codex have completely transformed the way that everybody at Sierra works,” Allen says. “So it’s hard to imagine what work used to be like before agents.”
 
-## OpenAI <3 startups
+## Original videos
 
-[Join the community](https://openai.com/leads/startup/)[Start building](https://openai.com/startups)
-
-## Get OpenAI for Business updates
-
-Product updates, practical guides, upcoming events, and more.
-
-## Keep reading
-
-
-![Braintrust customer story art card 1x1](https://images.ctfassets.net/kftzwdyauwt9/7hFHaiuRbzcpJRR9SP9ojI/7ea7e178330cd87d5cd1b00891151ed5/oai_braintrust_1x1.png?w=3840&q=90&fm=webp)
-
-How Braintrust turns customer requests into code with Codex
-
-May 29, 2026
-
-![Gondola — art card and hero](https://images.ctfassets.net/kftzwdyauwt9/5B8tYqcVtztQ9PNAvMLPLO/8f2fc1472cb497b2d2b8ff82c0c1eeba/Gondola-Option-A-Art-Card-1080x1080.png?w=3840&q=90&fm=webp)
-
-Gondola doubles revenue as its team builds more with Codex
-
-Nov 12, 2026
-
-![Nextdoor customer stories > oai 1x1](https://images.ctfassets.net/kftzwdyauwt9/2VQiKydNUVAutnHRuCIV4S/3262cc8deff3fe49c6b512f854e14dcf/oai_Nextdoor_1x1.png?w=3840&q=90&fm=webp)
-
-How engineers at Nextdoor use Codex to build without limits
-
-Jun 9, 2026
+[Sierra engineer Allen Chen discusses how his team built Pinecone with Codex.](https://player.vimeo.com/video/1252557540?h=572065a41a)

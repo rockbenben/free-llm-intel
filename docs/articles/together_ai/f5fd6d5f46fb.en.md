@@ -5,24 +5,19 @@ original_title: How a global fintech scaled coding agent traffic with Dedicated 
 url: https://www.together.ai/blog/global-fintech-scales-coding-agent-traffic-with-dedicated-model-inference
 date: 2026-09-18
 lang: en
-captured: 2026-10-05
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: cd4f97d66144
+body_sha: 8db7f804d01d
 ---
-
-
-Inference
-
-Published 9/18/2026
 
 # How a global fintech scaled coding agent traffic with Dedicated Model Inference
 
-- AuthorsAnkit Goyal
+By Ankit Goyal | 2026-09-18
 
 Summary
 
-A global fintech runs its coding assistant on GLM 5.2 through Together's Dedicated Model Inference, handling spiky, engineering-hours traffic that static capacity planning couldn't keep up with. 
+A global fintech runs its coding assistant on GLM 5.2 through Together's Dedicated Model Inference, handling spiky, engineering-hours traffic that static capacity planning couldn't keep up with.
 
 With DMI, the customer's engineers scale endpoints, roll out models, and test changes themselves, no tickets, no waiting on Together. The result: infrastructure that moves as fast as the teams adopting it.
 
@@ -84,15 +79,10 @@ Before DMI, changing a config or adding capacity meant routing through Together:
 
 On DMI, that entire flow moved in-house:
 
-- **Scaling: **the customer adjusts capacity directly, no ticket to Together.
-- **Custom-weight rollouts: **new model versions go live without a redeployment cycle.
-- **Blue/green testing: **the customer validates changes against production traffic on its own timeline.
+- **Scaling:** the customer adjusts capacity directly, no ticket to Together.
+- **Custom-weight rollouts:** new model versions go live without a redeployment cycle.
+- **Blue/green testing:** the customer validates changes against production traffic on its own timeline.
 
 ## What's next: a second workload and region
 
 The deployment stopped being a single endpoint and started being a surface for innovation. That pattern is now repeating as a pipeline, not a one-off. The customer's team is already scoping a dedicated GLM 5.1 node in a new region, sized against a real production workload. It's a different shape of workload than the original coding assistant: a chat-style customer-support NLP workload rather than long-horizon agentic coding, landing on the same infrastructure and provisioning pattern.
-
-
-
-
-## Related articles

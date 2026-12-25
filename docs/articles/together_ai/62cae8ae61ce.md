@@ -5,17 +5,16 @@ original_title: Announcing the fastest inference for realtime voice AI agents
 url: https://www.together.ai/blog/the-fastest-inference-for-realtime-voice-ai-agents
 date: 2025-11-04
 lang: zh
-captured: 2026-10-31
+captured: 2026-12-25
 extractor: readability-v1
 translator: agent
 status: translated
-body_sha: 15cdfa76f77a
+body_sha: 64d2e4d8fb45
 ---
 
 # 宣布面向实时语音 AI agent 的最快推理
 
-- 作者：Rajas Bansal、Sahil Yadav、Garima Dhanania、Sri Yanamandra、Charles Zedlewski、Zain Hasan、Derek Petersen、Blaine Kasten、Sonny Khan、Rishabh Bhargava
-- 本文中的链接[Playground](https://api.together.ai/playground/mistralai/Voxtral-Mini-3B-2507)[语音转文本（Speech-to-Text）文档](https://docs.together.ai/docs/speech-to-text)[文本转语音（Text-to-Speech）文档](https://docs.together.ai/docs/text-to-speech)[Model library](http://together.ai/models)‍
+作者：Rajas Bansal, Sahil Yadav, Garima Dhanania, Sri Yanamandra, Charles Zedlewski, Zain Hasan, Derek Petersen, Blaine Kasten, Sonny Khan, Rishabh Bhargava
 
 摘要
 
@@ -47,7 +46,7 @@ STREAMING WHISPER
 
 $0.0035/min
 
-立即试用
+[立即试用](https://www.together.ai/models/whisper-large-v3-streaming)
 
 ## **Text-to-speech：Serverless 开源模型**
 
@@ -65,7 +64,7 @@ ORPHEUS TTS
 
 $15/1M chars
 
-立即试用
+[立即试用](https://www.together.ai/models/orpheus-tts)
 
 #### Kokoro TTS
 
@@ -79,7 +78,7 @@ KOKORO TTS
 
 $4/1M chars
 
-立即试用
+[立即试用](https://www.together.ai/models/kokoro-82m)
 
 ## **全新音频转写能力**
 
@@ -97,7 +96,7 @@ VOXTRAL
 
 $0.0030/min
 
-立即试用
+[立即试用](https://www.together.ai/models/voxtral-mini-3b-2507)
 
 #### **Speaker Diarization（说话人分离）**
 
@@ -175,5 +174,3 @@ $0.0030/min
 
 **面向生产部署：
 **[联系我们销售](https://www.together.ai/contact-sales)团队，获取企业级选项与 dedicated 基础设施。
-
-## 相关文章

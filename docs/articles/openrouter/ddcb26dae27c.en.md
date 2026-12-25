@@ -5,17 +5,13 @@ original_title: How to Extract Tables from a PDF with an LLM
 url: https://openrouter.ai/blog/tutorials/extract-tables-from-pdf-llm
 date: 2026-10-29
 lang: en
-captured: 2026-10-29
+captured: 2026-12-25
 extractor: readability-v1
 status: ok
-body_sha: 6f336384ca64
+body_sha: cea25af85764
 ---
 
-# How to Extract Tables from a PDF with an LLM
-
-OpenRouter ·10/29/2026
-
-![How to Extract Tables from a PDF with an LLM](https://openrouter.ai/blog/images/extract-tables-from-pdf-llm.png)![How to Extract Tables from a PDF with an LLM](https://openrouter.ai/blog/images/extract-tables-from-pdf-llm-dark.png)
+![How to Extract Tables from a PDF with an LLM](https://openrouter.ai/blog/images/extract-tables-from-pdf-llm.png)
 
 To extract tables from a PDF with an LLM, send the PDF to a [model that can read files](https://openrouter.ai/docs/guides/overview/multimodal/pdfs), together with a [strict JSON schema](https://openrouter.ai/docs/guides/features/structured-outputs) that describes one row of the table. The model returns typed rows. Quantities come back as integers, a loss written as (3,878) comes back as -3878, and a table that runs across two pages comes back as one list.
 
@@ -173,7 +169,7 @@ If a model can read files, we pass the PDF to it directly. If it can’t, we par
 - **A model that can’t read PDFs, with OCR.** Use `engine="mistral-ocr"`, or leave it unset. It runs optical character recognition (OCR) on each page first, for $2 per 1,000 pages on top of the model’s tokens.
 - **A model that can’t read PDFs, with the free parser.** Use `engine="cloudflare-ai"` only if every PDF has a text layer. Exported invoices and reports have one. Scans don’t.
 
-Here is the scanned purchase order sent to `deepseek/deepseek-v4.1-flash` with each parser. That model accepts images but not files, so the PDF has to go through a parser.
+Here is the scanned purchase order sent to `deepseek/deepseek-v4.1-flash` with each parser. That model accepts images but not files, so the PDF has to go through a parser. Images, files and [every other modality run through one API](https://openrouter.ai/blog/insights/every-modality-one-api/) on OpenRouter, so switching usually means changing the model string and the content type.
 
 ```
 from extract_tables import extract_table, LINE_ITEMS
