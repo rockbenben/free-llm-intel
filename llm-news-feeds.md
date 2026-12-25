@@ -4,7 +4,7 @@
 
 ## 厂商博客 / 更新动态订阅源
 
-> 由 `crawler_llm_intel.py` 自动整理，最近整理：**2026-12-25 21:34:57**。
+> 由 `crawler_llm_intel.py` 自动整理，最近整理：**2026-12-26 05:53:32**。
 >
 > 各厂商的官方博客、工程文章、更新日志**单独维护在此**，不混入 README 的免费额度情报；
 > 每个厂商下方列出从官方 RSS / 博客页**实际抓取的最新文章**（标题自动汉化、附发布日期与原文链接）。
@@ -283,6 +283,18 @@
   5. [【模型价格调整】XingChenAGI 语音识别系列 3 款模型开始计费](https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E4%BB%B7%E6%A0%BC%E8%B0%83%E6%95%B4xingchenagi-%E8%AF%AD%E9%9F%B3%E8%AF%86%E5%88%AB%E7%B3%BB%E5%88%97-3-%E6%AC%BE%E6%A8%A1%E5%9E%8B%E5%BC%80%E5%A7%8B%E8%AE%A1%E8%B4%B9)（2026-12-07）
   - 📄 完整文章归档（共 64 篇）：[siliconflow.md](llm-news/siliconflow.md)
 
+### 蚂蚁数科 Ling (ant_dtmaas)
+- 页面：[新闻 / 更新](https://maas.antdigital.com/dt-maas-docs/updates)
+  - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
+- 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-ant_dtmaas.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-ant_dtmaas.xml)
+- 📰 **最新归档文章**（标题汉化，按发布日期排序）：
+  1. [Atria Dawn 折扣调整及 Preview 版本下线公告](https://maas.antdigital.com/dt-maas-docs/updates/atria-dawn-discount-adjustment)（2026-12-25）
+  2. [LingSante-3.1-Flash 退出免费期公告](https://maas.antdigital.com/dt-maas-docs/updates/lingsante-3-1-flash-free-ending)（2026-12-23）
+  3. [部分历史老旧模型下线通知](https://maas.antdigital.com/dt-maas-docs/updates/legacy-models-retirement)（2026-12-22）
+  4. [Ling 及 Ming 部分模型恢复原价公告](https://maas.antdigital.com/dt-maas-docs/updates/ling-ming-list-price-restoration)（2026-12-21）
+  5. [Ling 3.0 Sante、Fin 模型下线公告](https://maas.antdigital.com/dt-maas-docs/updates/ling-3-0-sante-fin-retirement)（2026-12-10）
+  - 📄 完整文章归档（共 17 篇）：[ant_dtmaas.md](llm-news/ant_dtmaas.md)
+
 ### 快手万擎 (streamlake)
 - 页面：[更新日志](https://www.streamlake.com/document/WANQING/mdptalisb06i7ai3zdd)
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
@@ -430,6 +442,6 @@
   - 📄 完整文章归档（共 106 篇）：[inference_net.md](llm-news/inference_net.md)
 
 ---
-共整理 34 个厂商的动态入口（其中 34 个成功提取最新文章），RSS/Atom 源 17 个。
+共整理 35 个厂商的动态入口（其中 35 个成功提取最新文章），RSS/Atom 源 17 个。
 
 <!-- LLM-NEWS:END -->

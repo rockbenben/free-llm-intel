@@ -4700,8 +4700,21 @@ def render_reviewed_readme(path: Path, vendors: list[dict]) -> bool:
     boundary = section.find("\n---\n")
     if boundary < 0:
         return False
-    # The header records the last real crawl. Only the generated tables change.
+    # The last crawl timestamp and fetched page counters are observations, not
+    # configuration counts. Update coverage if a vendor was added/removed, while
+    # keeping the previous crawl's page counts clearly labelled as such.
     header = section[:boundary + 1]
+    coverage = re.search(r"覆盖 \*\*(\d+) 家厂商\*\*", header)
+    if coverage and int(coverage[1]) != len(vendors):
+        header = header[:coverage.start(1)] + str(len(vendors)) + header[coverage.end(1):]
+        header = header.replace(" 家厂商**（深度抓取", " 家厂商**（上次全量巡检深度抓取", 1)
+    config_path = path.parent / "llm-intel.yaml"
+    if config_path.is_file():
+        configured_vendors, configured_sources = parse_yaml(config_path)
+        if {v.get("id") for v in configured_vendors} == {v.get("id") for v in vendors}:
+            subscribed = len({s.get("vendor_id") for s in configured_sources if s.get("type") in NEWS_TYPES})
+            header = re.sub(r"(博客动态订阅[^\n]*?（共 )\d+( 个厂商）)",
+                            lambda match: match[1] + str(subscribed) + match[2], header, count=1)
     evidence: dict[tuple[str, ...], str] = {}
     for match in re.finditer(r"(?m)^\| 字段 \| 详情 \|\n\|------\|------\|\n(?:\|[^\n]*\n)+", section):
         lines = match.group().splitlines()

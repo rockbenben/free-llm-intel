@@ -74,6 +74,14 @@ vendors:
       - hunyuan
     homepage: https://hunyuan.tencent.com/
 
+  - id: ant_dtmaas
+    brand: 蚂蚁数科 Ling
+    products:
+      - ling
+      - dtmaas-api
+      - token-plan-for-agent
+    homepage: https://maas.antdigital.com/
+
   - id: sensetime_sensenova
     brand: 商汤 SenseNova 日日新
     products:
@@ -935,6 +943,33 @@ sources:
     post: {"pageNum": 1, "pageSize": 1000, "renderType": 0}
     accept_language: zh
     page: https://hunyuan.tencent.com/research
+
+  # 蚂蚁数科：价格卡、Agent Credits、旧 Prompt 套餐和按量计费各自核查。
+  # 定价和文档为 SPA；直接 GET 只回壳，实际渲染由已有浏览器兜底。
+  - vendor_id: ant_dtmaas
+    type: pricing
+    url: https://maas.antdigital.com/pricing
+  - vendor_id: ant_dtmaas
+    type: token_plan
+    url: https://maas.antdigital.com/dt-maas-docs/token-plan-agent
+  - vendor_id: ant_dtmaas
+    type: free_quota
+    url: https://maas.antdigital.com/dt-maas-docs/token-plan
+  - vendor_id: ant_dtmaas
+    type: billing
+    url: https://maas.antdigital.com/dt-maas-docs/billing
+  - vendor_id: ant_dtmaas
+    type: free_model
+    url: https://maas.antdigital.com/dt-maas-docs/updates/lingsante-3-1-flash-free-ending
+  - vendor_id: ant_dtmaas
+    type: api_docs
+    url: https://maas.antdigital.com/dt-maas-docs/console/api-key
+  # 产品动态目录渲染后有 17 条独立中文公告，标题均为真实链接；
+  # 日期只从详情页 H1 后明确的「发布时间」取，不用生效时间或标题尾数字。
+  - vendor_id: ant_dtmaas
+    type: news
+    lang: zh
+    url: https://maas.antdigital.com/dt-maas-docs/updates
 
   # 商汤 SenseNova Token Plan
   - vendor_id: sensetime_sensenova

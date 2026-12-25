@@ -54,6 +54,25 @@ class TestLocalFactReadme(unittest.TestCase):
             self.assertFalse(c.render_reviewed_readme(path, vendors))
 
 
+    def test_new_vendor_updates_coverage_without_claiming_a_full_crawl(self):
+        v1 = {"id": "demo_a", "brand": "A", "homepage": "https://a.example"}
+        v2 = {"id": "demo_b", "brand": "B", "homepage": "https://b.example"}
+        stub = {"display_name": "Demo", "category": "domestic", "links": []}
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(c, "get_provider_profile", return_value=stub):
+            root = Path(tmp)
+            path = root / "README.md"
+            intel = c._stub_intel_list([v1])
+            section = c.render_intel_section(intel, 0, c.order_vendor_records(intel))
+            path.write_text(section, encoding="utf-8")
+            (root / "llm-intel.yaml").write_text(yaml.safe_dump({"vendors": [v1, v2], "sources": [
+                {"vendor_id": "demo_b", "type": "news", "url": "https://b.example/news"}]}), encoding="utf-8")
+            self.assertTrue(c.render_reviewed_readme(path, [v1, v2]))
+            after = path.read_text(encoding="utf-8")
+            self.assertIn("覆盖 **2 家厂商**（上次全量巡检深度抓取 **0 个情报页 + 0 个动态页**）", after)
+            self.assertIn("（共 1 个厂商）", after)
+            self.assertIn(next(line for line in section.splitlines() if "最近一次巡检" in line), after)
+            self.assertFalse(c.render_reviewed_readme(path, [v1, v2]))
+
     def test_cli_review_apply_only_keeps_full_readme_and_refreshes_after_recovery(self):
         vendors = [{"id": "demo_a", "brand": "A", "homepage": "https://a.example"},
                    {"id": "demo_b", "brand": "B", "homepage": "https://b.example"}]

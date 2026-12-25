@@ -21,6 +21,7 @@
 
 | 厂商 | 线索 | 复核结论 |
 |---|---|---|
+| **蚂蚁数科 DTMaaS** | [Issue #12](https://github.com/rockbenben/free-llm-intel/issues/12) | ✅ **已收录（2026-12-26）** — 官方案价页浏览器渲染确认新客限一次 ¥0 / 1,000 Credits，Agent 专用 Key 支持托管文本及多模态模型，共用额度；另一 Prompt 计量免费版的现时新客开通资格、赠额有效期、付款方式及邀请奖励具体条款未核实。官方公告另确认 LingSante-3.1-Flash 限免至 2027-01-04 10:00 北京时间。未采用邀请码。 |
 | **Qoder（国际版）** | 用户点名收录 | ✅ **已收录（Part 4 工具类）** — `docs.qoder.com/account/pricing`：Free 档基础模型受每日及每月消息数限制，符合资格的新用户可试用 Pro 14 天，含 300 Credits。`events/100credits`：自 2026-11-19 起，每日 100 Credits 仅限 Pro 试用与个人付费用户手动领取，每份奖励自领取起 30 天内有效。 |
 | **腾讯云 CodeBuddy / WorkBuddy** | 用户点名收录 | ✅ **已收录（Part 4 工具类）** — `codebuddy.cn/pricing`（浏览器渲染）：体验版 ¥0，每月 500 积分 + Auto 全模型限免 + 补全限免无限次；`tencentcloud.com/techpedia/144275`：国际版新用户赠试用积分（两周）、免费用户每日基础积分重置。⚠️ 定价页 SPA，静态抓取只拿到壳页，靠巡检浏览器兜底 |
 | **InceptionLabs** | 「1000 万 tokens 免费计划」 | ✅ **已收录** — 官方文档 `docs.inceptionlabs.ai/get-started` 原文：新账号 **1 亿 free tokens**、**no payment details required**。第三方少记一个数量级。**免费额度藏在文档站**，根站 `/pricing` 是 404 |

@@ -164,6 +164,13 @@ class TestSiteBuilderIsolated(unittest.TestCase):
         self.assertEqual(article.read_text(encoding="utf8"), "historical article")
         self.assertEqual(self._run_build(merged=True)["static_changed"], 0)
 
+    def test_chinese_only_rss_does_not_claim_bilingual_feed(self):
+        (self.docs / "feeds" / "llm-news-alpha.en.xml").unlink()
+        self._run_build()
+        current = (self.docs / "vendors" / "alpha" / "index.html").read_text(encoding="utf8")
+        self.assertIn("自建 RSS（中文）", current)
+        self.assertNotIn('rss-en-alpha', current)
+
     def test_failed_index_update_keeps_manual_content(self):
         path = self.docs / "index.html"
         original = path.read_bytes()

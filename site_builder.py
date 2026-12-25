@@ -1818,7 +1818,16 @@ def _render_vendor_pages(
                     f'<button type="button" class="btn" data-copy-target="rss-en-{_esc(vid)}">复制地址</button>'
                     f'<a class="btn" href="../../feeds/llm-news-{_esc(vid)}.en.xml">打开 XML</a></div>'
                 )
-            rss_note = "官网提供原生 RSS，本站同步提供标题汉化与全文镜像" if is_native else "官网未提供 RSS，本站每日自动抓取并自建中英双语 RSS"
+            if is_native:
+                rss_note = "官网提供原生 RSS，本站同步提供标题汉化与全文镜像"
+            elif rss_zh_exists and rss_en_exists:
+                rss_note = "官网未提供 RSS，本站每日自动抓取并自建中英双语 RSS"
+            else:
+                rss_note = "官网未提供 RSS，本站每日自动抓取并自建 RSS"
+                if rss_zh_exists:
+                    rss_note += "（中文）"
+                elif rss_en_exists:
+                    rss_note += "（英文）"
             rss_block = (
                 f'<section class="card"><h2>官方动态 RSS 订阅</h2>'
                 f'<p style="margin:0 0 var(--sp-8);color:var(--muted);font-size:var(--fs-sm)">{_esc(rss_note)}</p>'

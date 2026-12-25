@@ -4471,6 +4471,35 @@ def _headline_publication_label(root, tree, base_url: str) -> set[str]:
     return candidates
 
 
+def _dtmaas_publication_day(root, tree, page) -> str:
+    """DTMaaS announcements put a labelled publication day directly after H1.
+
+    Sidebar notices and the effective date in the same paragraph are not publication
+    dates. The live Dumi template has no canonical tag, so require its exact route,
+    unique markdown article container and matching document title.
+    """
+    if (page.hostname != "maas.antdigital.com"
+            or not re.fullmatch(r"/dt-maas-docs/updates/[a-z0-9-]+/?", page.path)
+            or len(tree.h1_parts) != 1):
+        return ""
+    containers = [n for n in _iter_nodes(root) if not n.skip and n.tag == "div"
+                  and "markdown" in (n.attrs.get("class") or "").split()
+                  and any(isinstance(ch, _Node) and ch.tag == "h1" and not ch.skip for ch in n.children)]
+    if len(containers) != 1:
+        return ""
+    children = [n for n in containers[0].children if isinstance(n, _Node) and not n.skip]
+    if len(children) < 2 or children[0].tag != "h1" or children[1].tag != "p":
+        return ""
+    title = re.sub(r"\s+", "", _text_of(children[0]))
+    if not title or title != re.sub(r"\s+", "", "".join(tree.title_parts)):
+        return ""
+    metadata = _text_of(children[1]).strip()
+    if metadata.count("发布时间") != 1:
+        return ""
+    match = re.match(r"^发布时间\s*[:：]\s*(\d{4}\s*年\s*\d{1,2}\s*月\s*\d{1,2}\s*日)(?=\s*(?:影响产品\s*[:：]|$))", metadata)
+    return _publication_day(re.sub(r"\s+", "", match[1]), display=True) if match else ""
+
+
 def _extract_meta(root, tree, base_url: str) -> tuple[str, str, str, tuple[str, ...]]:
     title = ""
     for n in _iter_nodes(root):
@@ -4497,6 +4526,8 @@ def _extract_meta(root, tree, base_url: str) -> tuple[str, str, str, tuple[str, 
                 if _publication_day(node.attrs.get("datetime") or ""):
                     values.add(node.attrs["datetime"])
     page = urlsplit(base_url)
+    if dtmaas_day := _dtmaas_publication_day(root, tree, page):
+        values.add(dtmaas_day)
     if not values and matched and page.hostname == "ai.meta.com" and page.path.startswith("/blog/"):
         # Legacy Meta research articles expose the publication day in a unique
         # headline date row, not in JSON-LD; require canonical page identity.
@@ -8809,7 +8840,12 @@ def _body_text_for_lang(md: str) -> str:
     """剔掉代码块与 URL，只留自然语言文本，再量 CJK/拉丁占比。"""
     lines = md.split("\n")
     fenced, _ = _fence_mask(lines)
-    prose = "\n".join(line for i, line in enumerate(lines) if i not in fenced)
+    # A long model-ID column (e.g. a retirement notice) is data, not English
+    # prose. Ignore only code-formatted ASCII identifiers in table rows;
+    # ordinary prose, prompts, and untranslated table-cell sentences stay.
+    identifier = re.compile(r"(?<!`)`(?=[A-Za-z0-9_./:-]*[0-9_./:-])[A-Za-z0-9_][A-Za-z0-9_./:-]*`(?!`)")
+    prose = "\n".join(identifier.sub(" ", line) if line.lstrip().startswith("|") else line
+                      for i, line in enumerate(lines) if i not in fenced)
     # Base64 image payloads are encoded bytes, not natural-language text.
     # Keep the alt text so genuine untranslated labels remain visible to QC.
     prose = re.sub(r"(!\[[^\]\n]*\])\(data:image/[A-Za-z0-9.+-]+;base64,[A-Za-z0-9+/=]+\)", r"\1", prose)

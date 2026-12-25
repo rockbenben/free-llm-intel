@@ -4784,6 +4784,25 @@ class TestFulltextExtractor(unittest.TestCase):
         self.assertEqual(ft.extract_article_markdown(actual + structured(url, "2026-12-20") + body, url)["date"], "")
         self.assertEqual(ft.extract_article_markdown(body.replace("dateTime=", 'itemprop="dateModified" dateTime='), url)["date"], "")
 
+    def test_dtmaas_date_uses_publication_label_not_effective_date_or_sidebar(self):
+        url = "https://maas.antdigital.com/dt-maas-docs/updates/model-free-ending"
+        title = "模型退出免费期公告"
+        header = '<head><title>' + title + '</title></head>'
+        sidebar = '<aside><p>发布时间：2026 年 12 月 28 日</p></aside>'
+        meta = '<p>发布时间：2026 年 12 月 23 日<br>影响产品：DTMaaS<br>生效时间：北京时间 2027 年 1 月 4 日 10:00</p>'
+        body = '<h2>变更内容</h2><p>' + "公告说明与原始价格。" * 30 + '</p>'
+        def extract(metadata, target=url, head=header, rest=body):
+            html = head + sidebar + '<main><div class="markdown"><h1>' + title + '</h1>' + metadata + rest + '</div></main>'
+            return ft.extract_article_markdown(html, target)["date"]
+        self.assertEqual(extract(meta), "2026-12-23")
+        self.assertEqual(extract(meta.replace("发布时间", "生效时间")), "")
+        self.assertEqual(extract(meta.replace("12 月 23 日", "2 月 31 日")), "")
+        self.assertEqual(extract(meta, head='<head><title>另一篇公告</title></head>'), "")
+        self.assertEqual(extract(meta, head="<head><title>模型 退出免费期公告</title></head>"), "2026-12-23")
+        self.assertEqual(extract(meta, target="https://maas.antdigital.com/dt-maas-docs/token-plan"), "")
+        self.assertEqual(extract('<p>变更通知</p>', rest=body + meta), "")
+        self.assertEqual(extract(meta.replace("影响产品：DTMaaS", "发布时间：2026 年 12 月 24 日")), "")
+
     def test_openai_publication_date_uses_plain_article_heading_and_business_hero(self):
         related = '<a href="/index/another"><time class="text-nowrap" dateTime="2026-11-19">Related</time></a>'
         prose = '<p>' + "Real content. " * 30 + '</p>'
@@ -6056,6 +6075,16 @@ class TestFulltextLang(unittest.TestCase):
             ft.extract_article_markdown(self.ZH_HTML, "https://x/p")["markdown"]), "zh")
         self.assertEqual(ft.detect_source_lang(
             ft.extract_article_markdown(self.EN_HTML, "https://x/p")["markdown"]), "en")
+
+    def test_model_id_table_does_not_turn_chinese_notice_into_english(self):
+        models = "\n".join(f"| `qwen-model-{i}-instruct` |" for i in range(30))
+        table = "| 模型 ID |\n| --- |\n" + models
+        zh = "# 模型下线通知\n\n请注意，下列模型将停止提供服务，请及时完成业务迁移与验证。\n\n" + table
+        en = "# Model retirement\n\nPlease migrate the listed models before retirement.\n\n" + table.replace("模型 ID", "Model ID")
+        self.assertEqual(ft.detect_source_lang(zh), "zh")
+        self.assertEqual(ft.detect_source_lang(en), "en")
+        self.assertIn("English sentence in a table", ft._body_text_for_lang("| `English sentence in a table` |"))
+        self.assertIn("ling-3.2-flash", ft._body_text_for_lang("Refer to `ling-3.2-flash` in prose."))
 
     def test_fetch_chinese_native_goes_to_zh_not_en(self):
         with tempfile.TemporaryDirectory() as d:
