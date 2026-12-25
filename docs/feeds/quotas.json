@@ -44,7 +44,7 @@
           "https://platform.deepseek.com/"
         ]
       ],
-      "reviewed": "2026-12-16",
+      "reviewed": "2026-12-26",
       "profile_updated": "2026-12-16",
       "evidence_urls": [
         "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/"
@@ -119,7 +119,7 @@
           "https://platform.qianwenai.com/docs/developer-guides/getting-started/latest-model"
         ]
       ],
-      "reviewed": "2026-12-19",
+      "reviewed": "2026-12-26",
       "profile_updated": "2026-12-24",
       "evidence_urls": [
         "https://platform.qianwenai.com/docs/resources/free-quota",
@@ -698,10 +698,11 @@
       ],
       "tier_caveats": [
         "公开活动页和 MaaS 首页都列出 10 亿 Tokens。领取到账、个人资格与有效期未在未登录页面显示。",
-        "官方 Token Plan 文档只覆盖**付费订阅套餐**：按积分统一计量、不同模型消耗不同积分，且按时段系数浮动（工作日 08:00-22:00 为 1.0 倍，其余时段 0.8 倍）；不能据此推断免费权益"
+        "官方 Token Plan 文档只覆盖**付费订阅套餐**：按积分统一计量、不同模型消耗不同积分，且按时段系数浮动（工作日 08:00-22:00 为 1.0 倍，其余时段 0.8 倍）；不能据此推断免费权益",
+        "活动页另有 Spark-X2.6 1 亿 Tokens 的 ¥2.9 抢购入口，与同页明示的注册领 10 亿 Tokens 不同；不可将付费抢购当成免费额度，也不据此推断注册权益已取消。"
       ],
       "preconditions": "讯飞账号（手机号/微信）注册 + 个人实名认证",
-      "promotions": "年终活动的注册权益列出 10 亿 Tokens。实付满额礼包与 Token Plan 折扣另有付费条件。",
+      "promotions": "年终活动的注册权益仍列出新用户免费领 10 亿 Spark-X2.6 Tokens；另列 1 亿 Tokens 的 ¥2.9 抢购入口，实付满额礼包与 Token Plan 折扣亦有付费条件。",
       "openai_compat": null,
       "links": [
         [
@@ -721,9 +722,11 @@
           "https://www.xfyun.cn/doc/spark/TokenPlan.html"
         ]
       ],
-      "reviewed": "2026-12-18",
-      "profile_updated": "",
-      "evidence_urls": []
+      "reviewed": "2026-12-26",
+      "profile_updated": "2026-12-26",
+      "evidence_urls": [
+        "https://static.xfyun.cn/activities/promotion"
+      ]
     },
     {
       "rank": 13,
@@ -789,13 +792,13 @@
       "free_quota": "注册即送 **14 元** 通用代金券（官方计费 FAQ 原文：“注册即送 14 元额度”），可抵扣付费模型 token 费用；有效期以账户内券面标注为准",
       "validity": "0 元模型长期免费；代金券有效期以账户标注为准",
       "free_models": [
-        "对话 `Xing4.1-Preview`、`Xing4.0-29B`、`PaddleOCR-VL-1.5`、`Hunyuan-MT-7B`、`GLM-Z1-9B-0414` —— 定价页标注「免费」，**0 元调用**",
+        "对话 `Xing4.0-29B`（官方 FAQ 免费示例）、`PaddleOCR-VL-1.5`、`Hunyuan-MT-7B`、`GLM-Z1-9B-0414` —— 官方列为免费；`Xing4.1-Preview` 已标价输入 ¥0.30、输出 ¥1.20/百万 tokens、缓存 ¥0.015/百万 tokens。",
         "向量 `bge-m3`、`bge-large-zh-v1.5`、`bge-large-en-v1.5` 与重排 `bge-reranker-v2-m3` —— **0 元免费**（Pro 版标价 ¥0.07/M tokens）",
-        "图像 `Kolors` —— 生成图片每图片免费；语音 `SenseVoiceSmall`、`XingChenGSR V1.0` —— **0 元免费**（`XingChenASR V3.2`、`XingChenASR V3.2-Ultra`、`XingChenASR-Diarize-V3.0` 为 ¥0.000168/秒收费，`Xing-Audio4.0-ASR-Preview`、`Qwen3-ASR-1.7B`、`CosyVoice2-0.5B` 等按量收费）",
+        "图像 `Kolors` —— 生成图片每图片免费；语音 `SenseVoiceSmall` —— 免费。`XingChenGSR V1.0` 未在本次公开价格表复核到免费标价，不列为已确认免费模型；XingChenASR 系列多款按 ¥0.000168/秒收费，其他语音模型按价目表计费。",
         "付费旗舰（可用 14 元代金券抵扣）：DeepSeek-V4/V4.1 系列、GLM-5.3/5.2、Kimi-K2.7-Code、LongCat-2.0、Qwen3.x 等"
       ],
       "tier_caveats": [
-        "**0 元只覆盖指定开源模型 / 向量 / 重排 / 画图 / 识别语音**（Xing4.1-Preview、PaddleOCR-VL、Hunyuan-MT、bge 系列、Kolors、SenseVoiceSmall、XingChenGSR V1.0 等）；XingChenASR 系列大部转为收费，DeepSeek-V4、GLM-5.x、Kimi-K2.7 等旗舰全部按量计费，需使用 14 元代金券抵扣",
+        "**0 元只覆盖指定对话/翻译、向量/重排、画图/OCR/语音模型**（PaddleOCR-VL、Hunyuan-MT、bge 系列、Kolors、SenseVoiceSmall 等）；Xing4.1-Preview 与 XingChenASR 系列多款已标价，DeepSeek-V4、GLM-5.x、Kimi-K2.7 等旗舰按量计费，可用赠券抵扣。",
         "免费模型清单随定价页「免费」标签调整，接入前以 pricing 页实时标注为准；免费模型有平台固定限速指标"
       ],
       "preconditions": "手机号注册（免费模型无需付费即可调用）",
@@ -804,7 +807,7 @@
         "api_key_label": "控制台申请",
         "api_key_url": "https://cloud.siliconflow.cn/account/ak",
         "base_url": "https://api.siliconflow.cn/v1",
-        "models": "`Xing4.1-Preview`, `PaddleOCR-VL-1.5`, `bge-m3`, `Kolors`",
+        "models": "`THUDM/GLM-Z1-9B-0414`, `PaddlePaddle/PaddleOCR-VL-1.5`, `BAAI/bge-m3`, `Kolors`",
         "summary": "众多 0 元模型 + 注册送 14 元券"
       },
       "links": [
@@ -825,15 +828,15 @@
           "https://docs.siliconflow.com/cn/faqs/billing-rules"
         ]
       ],
-      "reviewed": "2026-12-14",
-      "profile_updated": "2026-12-14",
+      "reviewed": "2026-12-26",
+      "profile_updated": "2026-12-26",
       "evidence_urls": [
         "https://www.siliconflow.cn/pricing",
         "https://docs.siliconflow.com/cn/faqs/billing-rules"
       ],
       "recurring_summary": {
-        "zh": "指定对话、向量、重排、OCR、图像和音频模型（如 Xing4.1-Preview、PaddleOCR-VL-1.5、bge-m3、Kolors）0 元；手机号注册，免费范围和限速按当前定价页。",
-        "en": "Selected chat, embedding, reranking, OCR, image and audio models (such as Xing4.1-Preview, PaddleOCR-VL-1.5, bge-m3 and Kolors) are free. Register by phone; model availability and rate limits follow current pricing."
+        "zh": "指定对话、翻译、向量、重排、OCR、图像和语音模型（如 GLM-Z1-9B-0414、Hunyuan-MT-7B、PaddleOCR-VL-1.5、bge-m3、Kolors、SenseVoiceSmall）0 元；手机号注册，免费范围和限速以当前定价页为准。Xing4.1-Preview 已按量计费。",
+        "en": "Selected chat, translation, embedding, reranking, OCR, image and audio models (including GLM-Z1-9B-0414, Hunyuan-MT-7B, PaddleOCR-VL-1.5, bge-m3, Kolors and SenseVoiceSmall) are free. Register by phone; availability and rate limits follow current pricing. Xing4.1-Preview is now metered."
       }
     },
     {
@@ -1066,14 +1069,14 @@
         "limited"
       ],
       "model_api": false,
-      "summary": "MOSS-MOVA-1.1 音视频生成限免；VL 与 Live 1.1 已恢复计费。",
+      "summary": "MOSS-MOVA-1.1 音视频生成限免至 12 月 28 日 15:00；非文本推理免费额度。",
       "summary_en": "",
       "no_card": false,
       "in_guide": true,
       "free_quota": "官方公开文档未见账户级注册赠金说明；模型限免见「免费模型与额度」",
-      "validity": "MOSS-MOVA-1.1 于 12 月 22 日上线并限时免费；暂未公示截止日期。VL 和 Live 1.1 限免已结束。",
+      "validity": "MOSS-MOVA-1.1 自 12 月 22 日上线限时免费，官方公告将于 2026-12-28 15:00 开始计费。VL 和 Live 1.1 限免已结束。",
       "free_models": [
-        "**限时免费**：MOSS-MOVA-1.1（音视频生成，POST /v1/videos/generations），官方当前列 0 积分。",
+        "**限时免费（至 12 月 28 日 15:00 开始计费）**：MOSS-MOVA-1.1（音视频生成，POST /v1/videos/generations），当前列 0 积分。",
         "已付费：MOSS-VL-1.0（输入 ¥1、输出 ¥6/百万 tokens），MOSS-VL-Realtime-1.0（¥0.04/分钟）；MOSS-Live-1.1 语音/视听活跃 ¥0.25/¥0.40、待机 ¥0.05/¥0.08 每分钟；Nex-N2.6 输入 ¥0.80、缓存读 ¥0.23、输出 ¥2.80/百万 tokens。"
       ],
       "tier_caveats": [
@@ -1081,11 +1084,11 @@
         "Nex-N2.6 是付费推理模型，需留足输出 token 预算。"
       ],
       "preconditions": "注册 MOSS 开放平台账号并创建 API Key（`sk-` 开头），控制台获取；调用带 `Authorization: Bearer <key>`",
-      "promotions": "MOSS-MOVA-1.1 发布后限时免费。",
+      "promotions": "MOSS-MOVA-1.1 当前限时免费，2026-12-28 15:00 开始计费。",
       "openai_compat": {
         "api_key_label": "控制台创建",
         "api_key_url": "https://platform.moss.cn/app/api-keys/",
-        "base_url": "https://api.mosi.cn/v1",
+        "base_url": "https://api.moss.cn/v1",
         "models": "`nex-n2.6`, `nex-n2.6-2026-11-05`",
         "summary": "Nex-N2.6 为多模态语言模型，采用标准价格按 Token 计费"
       },
@@ -1111,8 +1114,8 @@
           "https://platform.moss.cn/docs/errors-and-limits/limits"
         ]
       ],
-      "reviewed": "2026-12-25",
-      "profile_updated": "2026-12-24",
+      "reviewed": "2026-12-26",
+      "profile_updated": "2026-12-26",
       "evidence_urls": [
         "https://platform.moss.cn/docs/models",
         "https://platform.moss.cn/docs/getting-started/quickstart"
@@ -1168,7 +1171,7 @@
           "https://portal.qiniu.com/"
         ]
       ],
-      "reviewed": "2026-12-25",
+      "reviewed": "2026-12-26",
       "profile_updated": "2026-12-24",
       "evidence_urls": [
         "https://www.qiniu.com/ai/free-models/conatus-2026",
@@ -1516,7 +1519,7 @@
           "https://platform.claude.com/docs/en/about-claude/pricing"
         ]
       ],
-      "reviewed": "2026-12-11",
+      "reviewed": "2026-12-26",
       "profile_updated": "2026-12-24",
       "evidence_urls": [
         "https://platform.claude.com/docs/en/about-claude/pricing",
@@ -2023,7 +2026,7 @@
           "https://developers.cloudflare.com/workers-ai/platform/limits/"
         ]
       ],
-      "reviewed": "2026-12-25",
+      "reviewed": "2026-12-26",
       "profile_updated": "2026-12-12",
       "evidence_urls": [
         "https://developers.cloudflare.com/changelog/post/2026-11-05-planned-model-deprecations/",
@@ -2268,9 +2271,8 @@
       "free_quota": "**无免费试用 / 无赠送**：官方计费文档明确“Together AI doesn’t currently offer free trials. To use the platform, you must purchase at least $15 of credits. Free credits on your balance don’t count toward this minimum.”——首次充值最低额为 $15（后续充值最低 $5），赠额不计入充值门槛；预付余额不过期（“prepaid balance credits in your Together AI account do not currently have an expiration date”）",
       "validity": "预付余额不过期；无免费额度",
       "free_models": [
-        "`Ternary Bonsai 27B` —— 输入与输出均定价为 **Free**（需充值门槛）",
-        "`Tev1 4B Experimental` —— 输出免费（Free），输入收取 **$0.042/1M tokens**（需充值门槛）",
-        "**平台调用限制**：官方计费文档明确平台不提供免费试用，使用前组织必须完成最低 $15 充值，且需保持正余额才能调用 API。"
+        "本次公开定价页未复核到原所列 Ternary Bonsai 27B / Tev1 4B Experimental 的有效零价模型权益，不将旧价格作为当前可用免费模型。",
+        "**平台调用限制**：组织首次充值至少 $15 后方能解除 Limited 档；免费赠额不计入门槛。"
       ],
       "tier_caveats": [],
       "preconditions": "注册账号并完成组织首次最低 $15 充值（后续充值最低 $5）",
@@ -2294,11 +2296,12 @@
           "https://www.together.ai/pricing"
         ]
       ],
-      "reviewed": "2026-12-19",
-      "profile_updated": "2026-11-16",
+      "reviewed": "2026-12-26",
+      "profile_updated": "2026-12-26",
       "evidence_urls": [
         "https://www.together.ai/pricing",
-        "https://docs.together.ai/docs/billing-credits"
+        "https://docs.together.ai/docs/billing-credits",
+        "https://docs.together.ai/docs/administration/credits"
       ]
     },
     {
@@ -2914,11 +2917,14 @@
       "no_card": false,
       "in_guide": false,
       "free_quota": "未核实无需付费即可领取的免费推理额度。首次符合资格的付款赠 $5，属于付费优惠。",
-      "validity": "不适用；付费 Starter 按月重置，Pro/Fleet 按周重置。",
+      "validity": "不适用（无已核实免费推理权益）；付费 Starter 高速额度按月重置，Pro/Fleet 按周重置。",
       "free_models": [
         "未核实无需付费的免费推理模型；Inference Pass 是付费订阅。"
       ],
-      "tier_caveats": [],
+      "tier_caveats": [
+        "用尽付费订阅高速额度后托管模型仍可进入标准队列，不自动硬停；可在设置中另启按量超额。合作方模型的标准队列适用范围未确认。",
+        "首次符合资格的付款赠 $5 不是无付款门槛的免费额度。"
+      ],
       "preconditions": "注册账号并按量付费或购买订阅；具体付款方式以官网为准。",
       "promotions": "首次符合资格的付款赠 $5；Inference Pass Starter $20/月、Pro $100/月、Fleet $200/月，均为付费订阅。",
       "openai_compat": null,
@@ -2940,8 +2946,8 @@
           "https://inference.net/"
         ]
       ],
-      "reviewed": "2026-12-25",
-      "profile_updated": "2026-12-23",
+      "reviewed": "2026-12-26",
+      "profile_updated": "2026-12-26",
       "evidence_urls": [
         "https://inference.net/subscription/"
       ]
@@ -3876,7 +3882,7 @@
           "https://cloud.zilliz.com/signup"
         ]
       ],
-      "reviewed": "2026-12-18",
+      "reviewed": "2026-12-26",
       "profile_updated": "",
       "evidence_urls": []
     },

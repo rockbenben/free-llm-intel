@@ -2,7 +2,7 @@
 
 - 站点地址：https://free-llm-intel.aishort.top/
 - 最新数据日期：2026-12-26
-- 收录规模：88 家平台档案 / 35 家持续追踪官方动态 / 293 条第一方模型首发 / 140 条政策异动 / 20 期周报月报
+- 收录规模：88 家平台档案 / 35 家持续追踪官方动态 / 293 条第一方模型首发 / 145 条政策异动 / 20 期周报月报
 - 核实原则：仅采信官方页面可复核事实；模型发布雷达严格只收第一方原厂首发。
 
 ## 一、最新周报与月报摘要
@@ -346,6 +346,11 @@ MCP、CLI 和技能的上下文开销，以及智能体评估中的任务完成�
 
 ## 三、近期政策、定价与免费额度异动（最新 30 条）
 
+- 2026-12-26 | Together AI：当前公开价表未能复核原列两款模型的零价权益；官方充值文档仍要求首次至少 15 美元，免费赠额不解除 Limited 档。（变更：free_models） | 档案：https://free-llm-intel.aishort.top/vendors/together_ai/
+- 2026-12-26 | SiliconFlow 硅基流动：Xing4.1-Preview 已列付费价格，XingChenGSR V1.0 本次未复核到免费标价；保留有官方证据的免费模型和 14 元赠券。（变更：free_models、tier_caveats、openai_compat） | 档案：https://free-llm-intel.aishort.top/vendors/siliconflow/
+- 2026-12-26 | 复旦 MOSS (MOSI)：MOSS-MOVA-1.1 官方公告 12 月 28 日 15:00 开始计费；API 主地址已更换为 api.moss.cn，旧地址仅兼容期保留。（变更：validity、free_models、notes、openai_compat、promotions） | 档案：https://free-llm-intel.aishort.top/vendors/moss/
+- 2026-12-26 | Inference.net：Inference Pass 高速额度用完后托管模型仍可走标准队列；另可选按量超额，仍属付费订阅而非免费权益。（变更：validity、tier_caveats） | 档案：https://free-llm-intel.aishort.top/vendors/inference_net/
+- 2026-12-26 | 讯飞星辰 MaaS：星辰活动页新增 2.9 元购买 1 亿 Tokens 入口，另仍明确新用户注册领 10 亿 Spark-X2.6 Tokens；两类权益分列。（变更：promotions、tier_caveats） | 档案：https://free-llm-intel.aishort.top/vendors/iflytek_maas/
 - 2026-12-25 | 阶跃星辰 StepFun：个人 V0 按量 API 的 TPM 上调到 200 万；公开价表新增 DeepSeek V4.1 Flash 峰谷计价，均非免费权益。（变更：tier_caveats） | 档案：https://free-llm-intel.aishort.top/vendors/stepfun/
 - 2026-12-25 | Parallel Web API：明确 Launch 免费 MCP 无需账号与 Build 绑卡赠额为不同服务入口，维持 API 月赠 $5 条款。（变更：free_quota、free_models、preconditions） | 档案：https://free-llm-intel.aishort.top/vendors/parallel_ai/
 - 2026-12-25 | OpenRouter：明确免费模型请求如使用付费插件（如网页搜索）仍受预算限制，辅助服务可能计费；免费模型限额维持不变。（变更：tier_caveats） | 档案：https://free-llm-intel.aishort.top/vendors/openrouter/
@@ -371,22 +376,17 @@ MCP、CLI 和技能的上下文开销，以及智能体评估中的任务完成�
 - 2026-12-16 | Google Gemini：官方 rate-limits 页新增 `Lyria 4`（`lyria-4`）速率表，其免费层 RPM / TPM / RPD 均为 Not supported，免费模型清单需补充该模型无免费层；其余免费层与费率事实未变。（变更：free_models） | 档案：https://free-llm-intel.aishort.top/vendors/google_gemini/
 - 2026-12-16 | DeepSeek：DeepSeek-V4.1-Flash-1017 已升级为 DeepSeek-V4.1-Flash-1214，调用方式保持不变；旧模型名仍可调用，但请求也会由该新版本提供服务，并按 Flash 价格计费。（变更：free_models） | 档案：https://free-llm-intel.aishort.top/vendors/deepseek/
 - 2026-12-14 | SiliconFlow 硅基流动：天翼 AI 旗下 XingChenASR 系列语音识别模型（V3.2、V3.2-Ultra、Diarize-V3.0）转为按秒收费（¥0.000168/s），免费语音模型仅保留 SenseVoiceSmall 与 XingChenGSR V1.0；天翼 AI 对话模型定价表显示为 Xing4.1-Preview 免费。（变更：free_models、tier_caveats、openai_compat） | 档案：https://free-llm-intel.aishort.top/vendors/siliconflow/
-- 2026-12-14 | 复旦 MOSS (MOSI)：MOSS API 限时 6 折优惠结束恢复原价，Nex-N2.6 及各音频/图像模型计费标准上调；三款模型（MOSS-Live-1.1、MOSS-VL-1.0、MOSS-VL-Realtime-1.0）仍保持限时免费 0 积分。（变更：validity、free_models、tier_caveats、promotions、openai_compat） | 档案：https://free-llm-intel.aishort.top/vendors/moss/
-- 2026-12-12 | Inference.net：订阅方案更新为 Inference Pass（$20/月起），原 $9/月方案下线；新增首笔付款赠送 $5 迎新额度的促销活动，平台依然无免充值免费额度。（变更：free_quota、free_models、promotions） | 档案：https://free-llm-intel.aishort.top/vendors/inference_net/
-- 2026-12-12 | InceptionLabs：官方宣布 Mercury API 正在逐步关停，服务保持完全可用至 2026 年 12 月 28 日，此后将无法访问服务及平台数据。（变更：validity、tier_caveats） | 档案：https://free-llm-intel.aishort.top/vendors/inception_labs/
-- 2026-12-12 | 科大讯飞星火：Spark-X2.5-4B 迭代升级为 Spark-X2.6-4B 并维持限时免费与1M上下文，旗舰模型更新为 Spark-X2.6。（变更：free_quota、free_models、tier_caveats） | 档案：https://free-llm-intel.aishort.top/vendors/iflytek_spark/
-- 2026-12-12 | Cloudflare Workers AI：新增 System One 系列模型（clef 与 clairic 系列）独立限速 500 RPM（变更：tier_caveats） | 档案：https://free-llm-intel.aishort.top/vendors/cloudflare_workers_ai/
 
 ## 四、常设免费模型 API 摘要（不含一次性赠额与付费订阅）
 
 - 智谱 GLM（需手机号 / 实名）：常设权益细节待复核，见官方来源。 | OpenAI兼容: https://open.bigmodel.cn/api/paas/v4 | 最近核查 2026-12-01 | 档案事实更新 2026-12-24 | https://free-llm-intel.aishort.top/vendors/zhipu_glm/
 - 科大讯飞星火 (Spark API)（需手机号 / 实名）：Spark-X2.5-1.7B 定价页标注免费，需实名认证并在产品页点击免费领取；官方未承诺永久有效。 | 最近核查 2026-12-12 | https://free-llm-intel.aishort.top/vendors/iflytek_spark/
-- 硅基流动 (SiliconFlow)（见官方说明）：指定对话、向量、重排、OCR、图像和音频模型（如 Xing4.1-Preview、PaddleOCR-VL-1.5、bge-m3、Kolors）0 元；手机号注册，免费范围和限速按当前定价页。 | OpenAI兼容: https://api.siliconflow.cn/v1 | 最近核查 2026-12-14 | https://free-llm-intel.aishort.top/vendors/siliconflow/
+- 硅基流动 (SiliconFlow)（见官方说明）：指定对话、翻译、向量、重排、OCR、图像和语音模型（如 GLM-Z1-9B-0414、Hunyuan-MT-7B、PaddleOCR-VL-1.5、bge-m3、Kolors、SenseVoiceSmall）0 元；手机号注册，免费范围和限速以当前定价页为准。Xing4.1-Preview 已按量计费。 | OpenAI兼容: https://api.siliconflow.cn/v1 | 最近核查 2026-12-26 | https://free-llm-intel.aishort.top/vendors/siliconflow/
 - 云知声 Token Hub（需手机号 / 实名）：U Plan Free 档免费领取，含 U2-Flash、U2-Med 和 ASR/TTS/OCR 权益；需实名认证及套餐专属 Key，实际额度与有效期见账户订阅概要。 | 最近核查 2026-11-21 | https://free-llm-intel.aishort.top/vendors/unisound_shanhai/
 - Google Gemini (Google AI Studio)（邮箱 / OAuth 注册）：AI Studio 免费层覆盖部分 Gemini Flash、Gemma 4、Embedding 等模型，免绑卡；RPD 按太平洋时间午夜重置，具体限速以控制台为准。免费层数据可能用于产品改进，并非所有模型免费。 | OpenAI兼容: https://generativelanguage.googleapis.com/v1beta/openai/ | 最近核查 2026-12-25 | https://free-llm-intel.aishort.top/vendors/google_gemini/
 - Groq Cloud (LPU 推理)（邮箱 / OAuth 注册）：gpt-oss 120B/20B、Qwen3.8-27B 免费层为 10 RPM / 100 RPD / 8K TPM / 200K TPD，组织级计量；邮箱注册免绑卡，其他模型限额以官方表与控制台为准。 | OpenAI兼容: https://api.groq.com/openai/v1 | 最近核查 2026-11-28 | 档案事实更新 2026-12-23 | https://free-llm-intel.aishort.top/vendors/groq/
 - OpenRouter (模型统一网关)（邮箱 / OAuth 注册）：无需充值即可调用 openrouter/free 或 :free 模型，免绑卡；免费档 20 RPM / 50 RPD，额度按日刷新，模型随供给而变。失败请求也计入日限；调用付费插件（如付费网页搜索）可能另计费。 | OpenAI兼容: https://openrouter.ai/api/v1 | 最近核查 2026-12-25 | https://free-llm-intel.aishort.top/vendors/openrouter/
-- Cloudflare Workers AI（邮箱 / OAuth 注册）：目录内可免费调用的模型共享每日 10,000 Neurons，UTC 0 点重置；Cloudflare 账号免绑卡，部分前沿模型不在免费范围。 | 最近核查 2026-12-25 | https://free-llm-intel.aishort.top/vendors/cloudflare_workers_ai/
+- Cloudflare Workers AI（邮箱 / OAuth 注册）：目录内可免费调用的模型共享每日 10,000 Neurons，UTC 0 点重置；Cloudflare 账号免绑卡，部分前沿模型不在免费范围。 | 最近核查 2026-12-26 | https://free-llm-intel.aishort.top/vendors/cloudflare_workers_ai/
 - Morph Labs（邮箱 / OAuth 注册）：托管模型免费层每月 200 次请求，按月重置；邮箱注册取 Key。具体适用模型与工具以账户条件为准，专用 API 无独立月度免费额度。 | 最近核查 2026-12-25 | https://free-llm-intel.aishort.top/vendors/morph_labs/
 - Mancer（邮箱 / OAuth 注册）：MythoLite（LLaMA 2 13B）标注 FREE，2560 tokens 上下文、单次最多输出 150 tokens；邮箱注册。其他模型不在免费范围。 | 最近核查 2026-11-27 | https://free-llm-intel.aishort.top/vendors/mancer/
 
