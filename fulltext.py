@@ -231,7 +231,7 @@ _FURN_ANYWHERE = {
 
 # 独立的回链只在正文边界匹配。目录、筛选与锚点链接保留。
 _FURN_BACK_LINK_RE = re.compile(
-    r"\[\s*(?:返回文章(?:列表)?|返回博客|返回新闻(?:中心)?|返回首页|"
+    r"\[\s*(?:返回文章(?:列表)?|返回博客|返回新闻(?:中心|动态)?|返回首页|"
     r"Back to Articles|Back to the blog|Back to Blog|Back to Newsroom|Back to News|Back to Home)\s*\]\((https?://[^)\s]+)\)",
     re.I,
 )

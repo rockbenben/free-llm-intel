@@ -70,6 +70,30 @@ class TestBrowsePageRaces(unittest.TestCase):
     def open_article(self, title):
         self.page.get_by_role("link", name=f"读中文全文：{title}", exact=True).click()
 
+    def test_news_notice_preference_and_search(self):
+        article_index = self.article_index()
+        article_index["articles"].append(["模型下线通知", ORIGIN + "/notice", "demo", "2026-11-20", "", "notice", "1", "zh", "", "service"])
+        article_index["articles"].append(["战略合作", ORIGIN + "/company", "demo", "2026-11-20", "", "company", "1", "zh", "", "company"])
+        self.respond(VENDORS_PATH, VENDORS)
+        self.respond(ARTICLES_PATH, article_index)
+        expect(self.page.locator("#items .item")).to_have_count(2)
+        expect(self.page.locator("#notice-count")).to_contain_text("已隐藏 2 条")
+        self.page.locator("#notice-options summary").click()
+        self.page.locator("#include-notices").check()
+        expect(self.page.locator("#items .item")).to_have_count(3)
+        self.assertEqual(self.page.evaluate("localStorage.getItem('fli-include-notices')"), "1")
+        self.page.locator("#include-company").check()
+        expect(self.page.locator("#items .item")).to_have_count(4)
+        self.page.locator("#include-notices").uncheck()
+        expect(self.page.locator("#items .item")).to_have_count(3)
+        self.page.locator("#include-company").uncheck()
+        self.page.locator("#q").fill("下线")
+        expect(self.page.locator("#items .item")).to_have_count(1)
+        expect(self.page.locator("#items")).to_contain_text("模型下线通知")
+        expect(self.page.locator("#notice-count")).to_contain_text("搜索包含公告")
+        self.page.locator("#q").fill("")
+        expect(self.page.locator("#items .item")).to_have_count(2)
+
     def test_late_vendor_index_updates_an_active_filter_and_subscription(self):
         self.respond(ARTICLES_PATH, self.article_index())
         self.page.locator(".item button.row-vendor").get_by_text("demo", exact=True).click()

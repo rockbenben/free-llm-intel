@@ -6741,9 +6741,10 @@ class TestIndexHasSlug(unittest.TestCase):
             self.assertEqual(
                 data["fields"],
                 ["title", "url", "vendor", "date", "original_title", "slug",
-                 "readable", "langs", "link"])
+                 "readable", "langs", "link", "kind"])
             for row in data["articles"]:
-                self.assertEqual(len(row), 9)
+                self.assertEqual(len(row), 10)
+                self.assertIn(row[9], ("news", "service", "company"))
                 # row[1]=url, row[5]=slug；slug 由 fulltext.url_hash 决定
                 self.assertEqual(row[5], ft.url_hash(row[1]),
                                  "slug 必须等于 fulltext.url_hash(url)，与 bodies.json 里的 slug 一致")
@@ -10070,6 +10071,16 @@ class TestExactCaptionGalleries(unittest.TestCase):
                           pre + [fence] + footer + [fence] + post, pre + card + post):
             self.assertNotIn("R25", furniture_drops(unchanged, url).values())
         self.assertNotIn("R25", furniture_drops(combined, "https://example.test/blog/post").values())
+
+    def test_stepfun_news_back_link_is_only_removed_at_article_boundary(self):
+        import fulltext as ft
+        url = "https://www.stepfun.com/news/step-5"
+        link = "[返回新闻动态](https://www.stepfun.com/news)"
+        body = link + "\n\n# 标题\n\n正文。\n\n引用：" + link
+        cleaned = ft.strip_page_furniture(body, url)
+        self.assertNotIn(link, cleaned.split("# 标题")[0])
+        self.assertIn("引用：" + link, cleaned)
+        self.assertIn(link, ft.strip_page_furniture(link, "https://elsewhere.test/post"))
 
     def test_hf_author_cards_without_tags_and_unrated_blog_cards(self):
         from fulltext import furniture_drops, strip_page_furniture

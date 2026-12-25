@@ -4,7 +4,7 @@
 
 ## 厂商博客 / 更新动态订阅源
 
-> 由 `crawler_llm_intel.py` 自动整理，最近整理：**2026-12-26 06:25:58**。
+> 由 `crawler_llm_intel.py` 自动整理，最近整理：**2026-12-26 06:43:03**。
 >
 > 各厂商的官方博客、工程文章、更新日志**单独维护在此**，不混入 README 的免费额度情报；
 > 每个厂商下方列出从官方 RSS / 博客页**实际抓取的最新文章**（标题自动汉化、附发布日期与原文链接）。
@@ -441,7 +441,19 @@
   5. [面向 DeepSeek、Kimi 与 GLM-5.3 的 Cursor API 配置](https://inference.net/guides/cursor-deepseek-kimi-glm-setup/)（2026-12-10）
   - 📄 完整文章归档（共 106 篇）：[inference_net.md](llm-news/inference_net.md)
 
+### 阶跃星辰 StepFun (stepfun)
+- 页面：[新闻 / 更新](https://www.stepfun.com/news)
+  - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
+- 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-stepfun.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-stepfun.xml)
+- 📰 **最新归档文章**（标题汉化，按发布日期排序）：
+  1. [阶跃旗舰模型 Step 5 正式发布！让前沿智能成为日常生产力](https://www.stepfun.com/news/step-5)（2026-12-01）
+  2. [阶跃发布旗舰模型 Step 5 Preview：向前一步，智能效率的新一代“帕累托前沿”](https://www.stepfun.com/news/step-5-preview)（2026-09-20）
+  3. [阶跃发布语音大模型 StepAudio 3，拿下多个全球第一！](https://www.stepfun.com/news/stepaudio-3)（2026-09-15）
+  4. [阶跃与上海期智研究院共建智能体前沿研究院](https://www.stepfun.com/news/shanghai-qizhi-institute)（2026-07-18）
+  5. [WAIC 2026 开幕式主论坛 | 印奇：当智能体走进物理世界](https://www.stepfun.com/news/waic-2026-keynote)（2026-07-17）
+  - 📄 完整文章归档（共 19 篇）：[stepfun.md](llm-news/stepfun.md)
+
 ---
-共整理 35 个厂商的动态入口（其中 35 个成功提取最新文章），RSS/Atom 源 17 个。
+共整理 36 个厂商的动态入口（其中 36 个成功提取最新文章），RSS/Atom 源 17 个。
 
 <!-- LLM-NEWS:END -->

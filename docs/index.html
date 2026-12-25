@@ -354,6 +354,13 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
   input::placeholder { color: var(--muted); }
 
   /* 仅在有筛选条件时才显现的紧凑状态条 */
+  .notice-filter { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--sp-8); margin: 0 0 var(--sp-8); color:var(--muted); font-size:var(--fs-sm); }
+  .notice-filter label { cursor:pointer; display:inline-flex; gap:var(--sp-6); align-items:center; min-height:var(--sp-24); }
+  .notice-filter input { accent-color:var(--accent); }
+  .notice-filter summary { cursor:pointer; min-height:var(--sp-24); }
+  .notice-filter details:not([open]) .notice-options { display:none; }
+  .notice-options { display:flex; flex-wrap:wrap; gap:var(--sp-16); align-items:center; }
+  .row-kind { color:var(--muted); font-size:var(--fs-xs); white-space:nowrap; margin-inline-end:var(--sp-6); }
   .active-bar {
     display: flex; align-items: center; gap: var(--sp-8); flex-wrap: wrap;
     font-size: var(--fs-xs); color: var(--muted);
@@ -917,6 +924,7 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     .reader-body th, .reader-body td { padding: var(--sp-4) var(--sp-6); }
   }
   @media (pointer: coarse) {
+    .notice-filter label { min-height: var(--sp-48); }
     .btn, .chip, .scope-tab { min-height: 36px; }
     .reader-close, .reader-step, .reader-lang button { min-height: 34px; }
     .search-kbd { display: none; }
@@ -1171,7 +1179,7 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
       <div class="toolbar">
         <div class="scope-tabs" role="tablist" aria-label="动态范围">
           <button type="button" class="scope-tab" id="tab-news" role="tab" aria-selected="true"
-                  aria-controls="pane-news" tabindex="0">全部</button>
+                  aria-controls="pane-news" tabindex="0">资讯</button>
           <button type="button" class="scope-tab" id="tab-releases" role="tab" aria-selected="false"
                   aria-controls="pane-releases" tabindex="-1">模型发布</button>
           <button type="button" class="scope-tab" id="tab-changes" role="tab" aria-selected="false"
@@ -1202,13 +1210,17 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
     </search>
 
     <div class="pane" id="pane-news" role="tabpanel" aria-labelledby="tab-news" tabindex="0">
+      <div class="notice-filter" id="notice-filter" hidden>
+        <details id="notice-options"><summary>内容筛选</summary><div class="notice-options"><label><input type="checkbox" id="include-notices"> 服务公告</label><label><input type="checkbox" id="include-company"> 企业动态</label></div></details>
+        <span id="notice-count" class="notice-count" role="status" aria-live="polite"></span>
+      </div>
       <div id="msg" class="msg" role="status" aria-live="polite" data-loading="加载中…">加载中…</div>
       <div class="stream" id="items"></div>
       <!-- SEO-SNAPSHOT:BEGIN -->
 <noscript>
   <section aria-label="最新厂商动态">
-    <p>最新厂商动态（核实截至 2026-12-26 · 35 家官方动态 · 293 个原厂发布 · 145 条政策异动 · 88 家档案）：</p>
-    <ul><li><span>2026-12-25</span> · <a href="vendors/deepseek/">DeepSeek</a>：<a href="https://api-docs.deepseek.com/zh-cn/updates/#%E6%97%B6%E9%97%B4-2026-12-25" rel="noopener noreferrer">Search API 支持图片搜索</a></li><li><span>2026-12-25</span> · <a href="vendors/ant_dtmaas/">蚂蚁数科 Ling</a>：<a href="https://maas.antdigital.com/dt-maas-docs/updates/atria-dawn-discount-adjustment" rel="noopener noreferrer">Atria Dawn 折扣调整及 Preview 版本下线公告</a></li><li><span>2026-12-24</span> · <a href="vendors/xiaomi_mimo/">小米 MiMo</a>：<a href="https://mimo.mi.com/docs/zh-CN/updates/feature/platform#v2282026-12-24" rel="noopener noreferrer">服务支持体系升级：在线咨询与工单中心功能上线</a></li><li><span>2026-12-24</span> · <a href="vendors/siliconflow/">SiliconFlow 硅基流动</a>：<a href="https://docs.siliconflow.cn/docs/release-notes/overview#%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1%E8%B0%83%E6%95%B4deepseek-r1deepseek-v3deepseek-v31-terminus-%E7%B3%BB%E5%88%97%E6%A8%A1%E5%9E%8B%E5%B0%86%E4%B8%8B%E7%BA%BF" rel="noopener noreferrer">【模型服务调整】DeepSeek-R1、DeepSeek-V3、DeepSeek-V3.1-Terminus 系列模型将下线</a></li><li><span>2026-12-24</span> · <a href="vendors/aws_bedrock/">Amazon Bedrock</a>：<a href="https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/" rel="noopener noreferrer">在 Amazon Bedrock AgentCore 中为您的 AI 代理引入第三方护栏</a></li><li><span>2026-12-23</span> · <a href="vendors/sensetime_sensenova/">商汤 SenseNova 日日新</a>：<a href="https://www.sensetime.com/cn/news/sensenova-decision-4b-open-source-20261224-1518" rel="noopener noreferrer">商汤开源 SenseNova Decision 4B：让 AI 决策更快、更准、更省</a></li><li><span>2026-12-23</span> · <a href="vendors/openai/">OpenAI</a>：<a href="https://openai.com/index/surprising-agent-behavior-in-eim1" rel="noopener noreferrer">献给另一台机器的十四行诗</a></li><li><span>2026-12-23</span> · <a href="vendors/openai/">OpenAI</a>：<a href="https://openai.com/index/animating-worlds" rel="noopener noreferrer">动画世界</a></li><li><span>2026-12-23</span> · <a href="vendors/fireworks_ai/">Fireworks AI</a>：<a href="https://fireworks.ai/blog/open-models-are-rapidly-changing-the-economics-of-building-ai-agents/" rel="noopener noreferrer">开放模型正在迅速改变构建人工智能代理的经济性</a></li><li><span>2026-12-23</span> · <a href="vendors/cohere/">Cohere</a>：<a href="https://cohere.com/blog/cohere-and-aleph-alpha-complete-business-combination" rel="noopener noreferrer">Cohere 与 Aleph Alpha 完成业务合并，打造全球领先的主权 AI 企业</a></li><li><span>2026-12-23</span> · <a href="vendors/ant_dtmaas/">蚂蚁数科 Ling</a>：<a href="https://maas.antdigital.com/dt-maas-docs/updates/lingsante-3-1-flash-free-ending" rel="noopener noreferrer">LingSante-3.1-Flash 退出免费期公告</a></li><li><span>2026-12-22</span> · <a href="vendors/xai_grok/">xAI Grok</a>：<a href="https://grok.com/news/how-we-built-grok-android" rel="noopener noreferrer">让智能体有序协作：一个月内为 Android 完成 6,806 个 PR</a></li><li><span>2026-12-22</span> · <a href="vendors/openai/">OpenAI</a>：<a href="https://openai.com/index/opening-an-openai-office-in-canada" rel="noopener noreferrer">在加拿大开设 OpenAI 办事处</a></li><li><span>2026-12-22</span> · <a href="vendors/openai/">OpenAI</a>：<a href="https://openai.com/index/openai-safety-cases-update" rel="noopener noreferrer">OpenAI 安全案例方法的更新</a></li><li><span>2026-12-22</span> · <a href="vendors/openai/">OpenAI</a>：<a href="https://openai.com/index/chatgpt-financial-services-updates" rel="noopener noreferrer">借助 GPT-6.3 Astra，新的金融服务 ChatGPT 变得更加智能</a></li><li><span>2026-12-22</span> · <a href="vendors/moonshot_kimi/">月之暗面 Kimi</a>：<a href="https://www.kimi.com/blog/kimi-k3-2-flash" rel="noopener noreferrer">Kimi K3.2 Flash</a></li><li><span>2026-12-22</span> · <a href="vendors/mistral/">Mistral AI</a>：<a href="https://mistral.ai/news/mistral-discovery/" rel="noopener noreferrer">Mistral 发现：科学家手中的前沿人工智能</a></li><li><span>2026-12-22</span> · <a href="vendors/minimax/">MiniMax</a>：<a href="https://www.minimax.cn/blog/eda-chip-design" rel="noopener noreferrer">迈向芯片设计智能化，MiniMax 与四家 EDA 龙头企业达成战略合作</a></li><li><span>2026-12-22</span> · <a href="vendors/fireworks_ai/">Fireworks AI</a>：<a href="https://fireworks.ai/research/privacy-by-design-fireworks-approach-to-the-dangers-of-context-corruption/" rel="noopener noreferrer">隐私设计：Fireworks 应对上下文损坏危险的方法</a></li><li><span>2026-12-22</span> · <a href="vendors/fireworks_ai/">Fireworks AI</a>：<a href="https://fireworks.ai/blog/flex-spot-generally-available/" rel="noopener noreferrer">Flex 和 Spot 推理现已全面上市，让始终在线的智能变得经济实惠</a></li></ul>
+    <p>最新厂商动态（核实截至 2026-12-26 · 36 家官方动态 · 302 个原厂发布 · 147 条政策异动 · 88 家档案）：</p>
+    <ul><li><span>2026-12-25</span> · <a href="vendors/deepseek/">DeepSeek</a>：<a href="https://api-docs.deepseek.com/zh-cn/updates/#%E6%97%B6%E9%97%B4-2026-12-25" rel="noopener noreferrer">Search API 支持图片搜索</a></li><li><span>2026-12-24</span> · <a href="vendors/xiaomi_mimo/">小米 MiMo</a>：<a href="https://mimo.mi.com/docs/zh-CN/updates/feature/platform#v2282026-12-24" rel="noopener noreferrer">服务支持体系升级：在线咨询与工单中心功能上线</a></li><li><span>2026-12-24</span> · <a href="vendors/aws_bedrock/">Amazon Bedrock</a>：<a href="https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/" rel="noopener noreferrer">在 Amazon Bedrock AgentCore 中为您的 AI 代理引入第三方护栏</a></li><li><span>2026-12-23</span> · <a href="vendors/sensetime_sensenova/">商汤 SenseNova 日日新</a>：<a href="https://www.sensetime.com/cn/news/sensenova-decision-4b-open-source-20261224-1518" rel="noopener noreferrer">商汤开源 SenseNova Decision 4B：让 AI 决策更快、更准、更省</a></li><li><span>2026-12-23</span> · <a href="vendors/openai/">OpenAI</a>：<a href="https://openai.com/index/surprising-agent-behavior-in-eim1" rel="noopener noreferrer">献给另一台机器的十四行诗</a></li><li><span>2026-12-23</span> · <a href="vendors/openai/">OpenAI</a>：<a href="https://openai.com/index/animating-worlds" rel="noopener noreferrer">动画世界</a></li><li><span>2026-12-23</span> · <a href="vendors/fireworks_ai/">Fireworks AI</a>：<a href="https://fireworks.ai/blog/open-models-are-rapidly-changing-the-economics-of-building-ai-agents/" rel="noopener noreferrer">开放模型正在迅速改变构建人工智能代理的经济性</a></li><li><span>2026-12-22</span> · <a href="vendors/xai_grok/">xAI Grok</a>：<a href="https://grok.com/news/how-we-built-grok-android" rel="noopener noreferrer">让智能体有序协作：一个月内为 Android 完成 6,806 个 PR</a></li><li><span>2026-12-22</span> · <a href="vendors/openai/">OpenAI</a>：<a href="https://openai.com/index/openai-safety-cases-update" rel="noopener noreferrer">OpenAI 安全案例方法的更新</a></li><li><span>2026-12-22</span> · <a href="vendors/openai/">OpenAI</a>：<a href="https://openai.com/index/chatgpt-financial-services-updates" rel="noopener noreferrer">借助 GPT-6.3 Astra，新的金融服务 ChatGPT 变得更加智能</a></li><li><span>2026-12-22</span> · <a href="vendors/moonshot_kimi/">月之暗面 Kimi</a>：<a href="https://www.kimi.com/blog/kimi-k3-2-flash" rel="noopener noreferrer">Kimi K3.2 Flash</a></li><li><span>2026-12-22</span> · <a href="vendors/mistral/">Mistral AI</a>：<a href="https://mistral.ai/news/mistral-discovery/" rel="noopener noreferrer">Mistral 发现：科学家手中的前沿人工智能</a></li><li><span>2026-12-22</span> · <a href="vendors/fireworks_ai/">Fireworks AI</a>：<a href="https://fireworks.ai/research/privacy-by-design-fireworks-approach-to-the-dangers-of-context-corruption/" rel="noopener noreferrer">隐私设计：Fireworks 应对上下文损坏危险的方法</a></li><li><span>2026-12-22</span> · <a href="vendors/fireworks_ai/">Fireworks AI</a>：<a href="https://fireworks.ai/blog/flex-spot-generally-available/" rel="noopener noreferrer">Flex 和 Spot 推理现已全面上市，让始终在线的智能变得经济实惠</a></li><li><span>2026-12-22</span> · <a href="vendors/deepinfra/">DeepInfra</a>：<a href="https://deepinfra.com/blog/open-source-api-providers-zero-data-retention" rel="noopener noreferrer">开放权重模型 API 的零数据留存政策对比（2027）</a></li><li><span>2026-12-22</span> · <a href="vendors/deepinfra/">DeepInfra</a>：<a href="https://deepinfra.com/blog/build-ai-agent-sandbox-per-customer" rel="noopener noreferrer">为每位客户分配独立沙箱：在 DeepInfra 上构建 CRM 智能体</a></li><li><span>2026-12-22</span> · <a href="vendors/cohere/">Cohere</a>：<a href="https://cohere.com/blog/from-ai-agents-to-human-agency" rel="noopener noreferrer">从 AI 智能体到人的自主性：2027 年值得关注的四大趋势</a></li><li><span>2026-12-22</span> · <a href="vendors/aws_bedrock/">Amazon Bedrock</a>：<a href="https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/" rel="noopener noreferrer">Zuora 关闭了代理优化循环：使用 Amazon Bedrock AgentCore 和 Amazon SageMaker AI 转变代理 RL 的生产跟踪</a></li><li><span>2026-12-22</span> · <a href="vendors/aws_bedrock/">Amazon Bedrock</a>：<a href="https://aws.amazon.com/blogs/machine-learning/introducing-migrating-evaluators-to-agentcore-skill-automated-migration-of-custom-evaluators-to-amazon-bedrock-agentcore/" rel="noopener noreferrer">介绍将评估器迁移到 AgentCore 技能：将自定义评估器自动迁移到 Amazon Bedrock AgentCore</a></li><li><span>2026-12-22</span> · <a href="vendors/aws_bedrock/">Amazon Bedrock</a>：<a href="https://aws.amazon.com/blogs/machine-learning/how-sap-post-trained-amazon-nova-for-abap-and-proprietary-enterprise-code-with-amazon-nova-forge/" rel="noopener noreferrer">SAP 如何使用 Amazon Nova Forge 对 Amazon Nova 进行 ABAP 和专有企业代码的后训练</a></li></ul>
     <p>静态情报入口：<a href="releases/">模型发布雷达</a> · <a href="digests/">周报与月报</a> · <a href="changes/">政策异动</a> · <a href="vendors/">厂商档案</a> · <a href="rss/">RSS 中心</a> · <a href="free-api/">免费 API 对比</a> · <a href="methodology/">核查方法</a> · <a href="en/" lang="en">English</a> · <a href="llms.txt">llms.txt</a></p>
   </section>
 </noscript>
@@ -1322,6 +1334,7 @@ var FLI = (function () {
       slug: r[5] || '',
       readable: r[6] || '',
       langs: r[7] || '',
+      kind: r[9] || 'news',
       feed: (feeds && feeds[vid]) || ''
     };
   }
@@ -2001,7 +2014,7 @@ var FLI = (function () {
   var state = {
     all: [], articleRows: null, brands: {}, feeds: {}, rank: {},
     vendor: null, q: '', shown: RENDER_CHUNK, rows: [],
-    vendorQuery: '', cache: null, currentView: 'news', currentScope: 'news'
+    vendorQuery: '', cache: null, currentView: 'news', currentScope: 'news', includeNotices: false, includeCompany: false
   };
 
   var el = {
@@ -2010,6 +2023,10 @@ var FLI = (function () {
     items: document.getElementById('items'),
     count: document.getElementById('count'),
     msg: document.getElementById('msg'),
+    noticeFilter: document.getElementById('notice-filter'),
+    includeNotices: document.getElementById('include-notices'),
+    includeCompany: document.getElementById('include-company'),
+    noticeCount: document.getElementById('notice-count'),
     q: document.getElementById('q'),
     moreWrap: document.getElementById('more-wrap'),
     moreBtn: document.getElementById('more-btn'),
@@ -2383,6 +2400,12 @@ var FLI = (function () {
       ext.textContent = '↗';
       a.appendChild(ext);
     }
+    if (it.kind === 'service' || it.kind === 'company') {
+      var kindLabel = document.createElement('span');
+      kindLabel.className = 'row-kind';
+      kindLabel.textContent = it.kind === 'service' ? '服务公告' : '企业动态';
+      titleLine.appendChild(kindLabel);
+    }
     titleLine.appendChild(a);
     main.appendChild(titleLine);
     box.appendChild(main);
@@ -2426,8 +2449,34 @@ var FLI = (function () {
     return li;
   }
 
+  try {
+    state.includeNotices = localStorage.getItem('fli-include-notices') === '1';
+    var companyPreference = localStorage.getItem('fli-include-company');
+    state.includeCompany = companyPreference === null ? state.includeNotices : companyPreference === '1';
+  } catch (e) {}
+  el.includeNotices.checked = state.includeNotices;
+  el.includeCompany.checked = state.includeCompany;
+  function saveNoticePreferences() {
+    state.includeNotices = el.includeNotices.checked;
+    state.includeCompany = el.includeCompany.checked;
+    try {
+      localStorage.setItem('fli-include-notices', state.includeNotices ? '1' : '0');
+      localStorage.setItem('fli-include-company', state.includeCompany ? '1' : '0');
+    } catch (e) {}
+    renderNews(true);
+  }
+  el.includeNotices.addEventListener('change', saveNoticePreferences);
+  el.includeCompany.addEventListener('change', saveNoticePreferences);
+
   function renderNews(resetShown) {
-    var rows = FLI.visible(state.all, state.vendor, state.q, false, 0);
+    var matches = FLI.visible(state.all, state.vendor, state.q, false, 0);
+    var notices = matches.filter(function(it) { return it.kind === 'service' || it.kind === 'company'; }).length;
+    var rows = matches.filter(function(it) {
+      return !!state.q || (it.kind === 'service' ? state.includeNotices : it.kind === 'company' ? state.includeCompany : true);
+    });
+    var hiddenNotices = matches.length - rows.length;
+    el.noticeFilter.hidden = !notices;
+    el.noticeCount.textContent = hiddenNotices ? '已隐藏 ' + hiddenNotices + ' 条公告' : (state.q && notices ? '搜索包含公告' : '');
     state.rows = rows;
     if (resetShown !== false) state.shown = RENDER_CHUNK;
     var slice = rows.slice(0, Math.min(state.shown, rows.length));
@@ -2484,7 +2533,7 @@ var FLI = (function () {
     }
     syncFeedActiveBar(rows.length, state.all.length, state.cache);
     paintMsg(el.msg, rows.length,
-      (state.q || state.vendor !== null) ? '没有匹配的动态，换个关键词或重置厂商试试。' : '还没有动态条目——首次巡检后会自动出现。');
+      hiddenNotices ? '该范围内只有服务公告或企业动态，可勾选上方选项查看。' : ((state.q || state.vendor !== null) ? '没有匹配的动态，换个关键词或重置厂商试试。' : '还没有动态条目——首次巡检后会自动出现。'));
   }
 
   el.moreBtn.addEventListener('click', function () {
@@ -3327,7 +3376,8 @@ var FLI = (function () {
       out.push({
         title: title, link: tagText(n, 'link'), vendorId: '',
         date: FLI.fmtDate(tagText(n, 'pubDate')), orig: tagText(n, 'description'),
-        vendor: brand || FLI.UNKNOWN, feed: feed
+        vendor: brand || FLI.UNKNOWN, feed: feed,
+        kind: Array.from(n.getElementsByTagName('category')).some(function (c) { return c.getAttribute('domain') === 'news-kind' && c.textContent === '服务公告'; }) ? 'service' : (Array.from(n.getElementsByTagName('category')).some(function (c) { return c.getAttribute('domain') === 'news-kind' && c.textContent === '企业动态'; }) ? 'company' : 'news')
       });
     }
     return out;

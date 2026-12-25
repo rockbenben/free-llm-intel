@@ -52,7 +52,7 @@ import sys
 import time
 import xml.etree.ElementTree as ET
 from collections import Counter, OrderedDict
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import date, datetime, timedelta, timezone
 from email.utils import format_datetime, parsedate_to_datetime
 from html.parser import HTMLParser
@@ -136,7 +136,7 @@ INTEL_TYPES = {
 # 「限制条件」页：速率 / 计费规则，作为条件证据补充
 CONDITION_TYPES = {
     "rate_limits", "billing", "billing_rules", "billing_docs",
-    "workers_pricing", "serverless_pricing", "tokenhub",
+    "workers_pricing", "serverless_pricing", "tokenhub", "lifecycle",
 }
 # 「博客 / 动态」页：不进 README，单独输出并发现 RSS
 NEWS_TYPES = {
@@ -165,6 +165,7 @@ TYPE_LABELS = {
     "workers_pricing": "Workers 定价",
     "serverless_pricing": "Serverless 定价",
     "tokenhub": "TokenHub 页",
+    "lifecycle": "模型生命周期与服务公告",
     "blog": "官方博客",
     "engineering": "工程博客",
     "news": "新闻 / 更新",
@@ -3687,6 +3688,12 @@ def discover_intel_links(seed_pages: list[PageResult], fetched: set[str],
 # 巡检主流程
 # ---------------------------------------------------------------------------
 
+def fact_sources(sources: list[dict]) -> list[dict]:
+    """Only evidence sources; opt-in dual-role news pages use the lifecycle role."""
+    return [({**src, "type": "lifecycle"} if src.get("type") in NEWS_TYPES else src)
+            for src in sources if src.get("type") not in NEWS_TYPES or src.get("fact_review") is True]
+
+
 def crawl_vendor(vendor: dict, sources: list[dict], session: requests.Session,
                  delay: float, browser: "BrowserSession | None" = None,
                  timeout: tuple[float, float] = (8.0, 20.0)) -> VendorIntel:
@@ -3731,6 +3738,8 @@ def crawl_vendor(vendor: dict, sources: list[dict], session: requests.Session,
         page.display_url = src.get("page") or ""
         page.article_path_prefix = src.get("article_path_prefix") or ""
         target.append(page)
+        if stype in NEWS_TYPES and src.get("fact_review") is True:
+            intel.intel_pages.append(replace(page, stype="lifecycle"))
         # 列表页若是前端翻页，可用 api 模板和 api_pages 把历史页一起取回来。
         # `{page}` 从 1 开始替换；某一页失败或为空就停（后面的页只会更旧）。
         api_tmpl = (src.get("api") or "").strip()
@@ -4564,7 +4573,7 @@ def run_picks_audit(root: Path, vendors: list[dict], grouped: dict[str, list[dic
                 key = _snapshot_key(vid, page)
                 old = (stored.get(key) or {}).get("sha256")
                 if old and page.snapshot_text:
-                    same = old == _snapshot_hash(page.snapshot_text)
+                    same = old == _snapshot_hash(page.snapshot_text, page.stype == "lifecycle")
                     if not same:
                         n_changed += 1
                     print(f"      快照：{'一致' if same else '已变化'}")
@@ -4818,6 +4827,83 @@ _SYNTHETIC_ANCHOR_RE = re.compile(r"^d-\d{4}-\d{2}-\d{2}-\d+$")
 #: meta_llama 不同：它的 8 条锚点标题全是栏目名（Open Source / Research / Blog Posts /
 #: Computer Vision），正文 0 字，没有承载任何信息，留着只会每天重试抓正文。
 ARCHIVE_DROP_SYNTHETIC_ANCHORS = {"meta_llama"}
+
+
+# Editorial type is independent of factual verification and archive retention.
+# Prefer explicit announcements, not isolated words such as migration or partnership.
+_NOTICE_ACTION_RE = re.compile(
+    r"下线|退役|弃用|停用|停服|停止(?:服务|支持|提供)|退出免费期|免费期(?:结束|到期|终止)|恢复原价|恢复计费|开始计费|"
+    r"(?:折扣|定价|价格|计费|速率限制|限流).{0,12}调整|(?:模型|接口|参数|端点|API|服务|平台|版本|域名|密钥).{0,10}迁移(?:公告|通知)|"
+    r"(?:model|api|endpoint|service|version|parameter).{0,45}\b(?:deprecat\w*|retir\w*|sunset|discontinu\w*)\b|"
+    r"\b(?:deprecation|retirement|sunset|discontinuation) (?:notice|announcement|of|schedule)|"
+    r"(?:end|ending|expiration) of (?:the )?free (?:tier|period|trial)|pricing (?:adjustment|changes?)|"
+    r"promotional period over|platform-wide migration", re.I)
+_NOTICE_CONTEXT_RE = re.compile(
+    r"公告|通知|服务调整|模型|接口|参数|端点|版本|免费期|折扣|计费|价格|停用|"
+    r"\b(?:models?|api|endpoint|service|version|parameter|deprecation|retirement|sunset|notice|pricing|migration)\b", re.I)
+_NOTICE_LABEL_RE = re.compile(r"^【(?:模型服务调整|接口服务调整|服务调整|模型价格调整|价格调整|平台维护)】")
+# A technical guide, a real new capability, or materially expanded free access remains news.
+_NEWS_STRONG_RE = re.compile(
+    r"教程|指南|实战|基准|评测|如何|架构|研究成果|研究论文|开源|技术报告|正式发布|发布了|推出|上线|新增|治理原则|安全原则|处理.{0,30}合作伙伴关系的策略|构建.{0,15}应用|永久降价|"
+    r"\b(?:how to|guide|tutorial|benchmark|research (?:paper|report|results|findings)|open source|open weights|introducing|launch|now available|general availability|building)\b", re.I)
+_COMPANY_HARD_RE = re.compile(
+    r"(?:[A-ZＡ-Ｚ]\s*轮|种子轮|新一轮|完成.{0,25}|面向.{0,15}的)融资|融资.{0,12}(?:亿|万美元|欧元)|"
+    r"(?:宣布|将|完成|正式)?收购.{1,50}|完成.{0,20}(?:业务合并|并购)|(?:出任|任命|加入|组建).{0,30}(?:董事会|董事长|CEO|CTO|总裁|首席)|"
+    r"(?:设立|开设|新建).{0,30}(?:办公室|办事处)|^投资.{1,30}$|"
+    r"\b(?:raises? \$|fundrais\w*|series [a-z] funding|new funding|acquires?|to acquire|acquisition of|"
+    r"appoints? .{0,60} (?:board|officer|CEO|CTO)|joins? .{0,45}board of directors|opening an? .{0,40}office|"
+    r"investing in .{1,40}$|business combination)\b", re.I)
+_COMPANY_NOTICE_RE = re.compile(
+    r"战略合作|达成.{0,8}合作|共建.{0,15}研究院|开幕式主论坛|内容合作|合作伙伴(?:关系|公布)|"
+    r"\b(?:strategic partnership|content partnership|announce[s]? partnership|extend partnership|"
+    r"partnership with .{1,70}$|partnerships?: .{1,70}$)\b", re.I)
+_COMPANY_BODY_NEWS_RE = re.compile(
+    r"(?:模型|API|工具|功能|服务|模型目录).{0,32}(?:现已上线|已正式上线|已在.{0,24}上线|现已可用|已开源)|"
+    r"推出(?:了)?(?:全新|新的)?.{0,30}(?:容器|SDK|API|开发工具)|"
+    r"\b(?:model|API|tool|feature|service).{0,60}(?:is now available|are now available|is live on|is open source)\b", re.I)
+
+
+def news_kind(title: str, original_title: str = "", body: str = "") -> str:
+    """Conservative presentation metadata; never infer from missing bodies."""
+    texts = tuple((text or "").strip() for text in (title, original_title))
+    if any(_COMPANY_HARD_RE.search(text) for text in texts):
+        if re.search(r"终止向.{0,40}提供.{0,20}模型.{0,50}停止服务", body[:4000]):
+            return "service"
+        return "company"
+    if any(_NEWS_STRONG_RE.search(text) for text in texts):
+        return "news"
+    if any(_NOTICE_LABEL_RE.search(text) for text in texts):
+        return "service"
+    combined = " ".join(texts)
+    for text in texts:
+        if (_NOTICE_ACTION_RE.search(text) and _NOTICE_CONTEXT_RE.search(combined)
+                or re.search(r"(?:下线|退役|弃用|停用|停服|停止服务|停止支持|deprecation|retirement)\s*[。！.!]?\s*$", text, re.I)
+                or re.search(r"(?:^|[：: ])(?:deprecation|retirement)(?=[:：])", text, re.I)):
+            return "service"
+        if _COMPANY_NOTICE_RE.search(text):
+            # A partnership can also announce an immediately available model/API.
+            if _COMPANY_BODY_NEWS_RE.search(body[:4000]):
+                return "news"
+            return "company"
+    return "news"
+
+
+def article_news_kind(root: Path, vendor_id: str, url: str, title: str, original_title: str = "") -> str:
+    """Only inspect archived body for ambiguous partnership headlines; no network or AI."""
+    kind = news_kind(title, original_title)
+    if kind != "company":
+        return kind
+    import fulltext as _ft
+    base = root / "docs" / "articles" / vendor_id / _ft.url_hash(url)
+    for suffix in (".md", ".en.md"):
+        try:
+            body = _ft.read_body_doc(base.with_suffix(suffix))[1]
+        except (OSError, ValueError):
+            continue
+        checked = news_kind(title, original_title, body)
+        if checked != kind:
+            return checked
+    return kind
 
 
 def _drops_news_article(vendor_id: str, url: str, *, title: str = "",
@@ -7094,7 +7180,7 @@ def _rss_title(title: str) -> tuple[str, str]:
 
 def _rss_item(art: Article, title_zh: str, brand: str = "",
               source_url: str = "", lang: str = "zh",
-              content_html: str = "", read_html: str = "") -> str:
+              content_html: str = "", read_html: str = "", kind: str | None = None) -> str:
     """单条 <item>；合并流传 brand 以加厂商前缀与 <category>，便于阅读器过滤。
 
     source_url 非空时额外写 <source url>：RSS 2.0 用它标注"这条来自哪个源"。
@@ -7146,6 +7232,11 @@ def _rss_item(art: Article, title_zh: str, brand: str = "",
         lines.append(f"      <pubDate>{pub}</pubDate>")
     if brand:
         lines.append(f"      <category>{_rss_esc(brand)}</category>")
+    kind = kind or news_kind(title_zh, art.title)
+    if kind != "news":
+        label = {"service": "Service notices" if lang == "en" else "服务公告",
+                 "company": "Company notices" if lang == "en" else "企业动态"}[kind]
+        lines.append(f"      <category domain=\"news-kind\">{_rss_esc(label)}</category>")
     if brand and source_url:
         lines.append(f'      <source url="{_rss_esc(source_url)}">{_rss_esc(brand)}</source>')
     if notes:
@@ -7563,6 +7654,25 @@ def write_rss_feeds(out_dir: Path, intel_list: list[VendorIntel], base_url: str 
     # 预览只改变产物落点；RSS 全文和浏览页的可读状态须使用同一份正文台账。
     corpus_feeds_dir = corpus_feeds_dir or out_dir
     corpus_root = corpus_feeds_dir.parent.parent
+    if legacy_original_titles is None:
+        legacy_original_titles = load_original_titles(out_dir / "articles.json")
+
+    def resolved_original_title(vendor_id: str, art: Article) -> str:
+        orig = art.title.strip()
+        if not re.search(r"[A-Za-z]{4}", orig):
+            prev = legacy_original_titles.get((vendor_id, art.url), "")
+            if prev and re.search(r"[A-Za-z]{4}", prev):
+                return prev
+        return orig
+
+    kinds: dict[tuple[str, str], str] = {}
+
+    def kind_for(vendor_id: str, art: Article, title: str) -> str:
+        key = (vendor_id, art.url)
+        if key not in kinds:
+            kinds[key] = article_news_kind(corpus_root, vendor_id, art.url, title,
+                                            resolved_original_title(vendor_id, art))
+        return kinds[key]
     bodies = _load_bodies_for_feed(corpus_feeds_dir)
     langs = news_lang_table() if lang_table is None else lang_table
 
@@ -7645,12 +7755,12 @@ def write_rss_feeds(out_dir: Path, intel_list: list[VendorIntel], base_url: str 
                 if zh:
                     out.append(_rss_item(art, title_zh, brand,
                                         f"{base}/llm-news-{vid}.xml" if base else "",
-                                        content_html=body,
+                                        content_html=body, kind=kind_for(vid, art, title_zh),
                                         read_html=_rss_read_links(art, vid, corpus_root, site_base)))
                 else:
                     out.append(_rss_item(art, title_zh, brand,
                                         f"{base}/llm-news-{vid}.en.xml" if base else "",
-                                        lang="en", content_html=body,
+                                        lang="en", content_html=body, kind=kind_for(vid, art, title_zh),
                                         read_html=_rss_read_links(art, vid, corpus_root, site_base, lang="en")))
             return out
 
@@ -7684,7 +7794,7 @@ def write_rss_feeds(out_dir: Path, intel_list: list[VendorIntel], base_url: str 
                 body = _body_html_for(art, vendor_id, bodies, corpus_feeds_dir, "zh")
                 if degrade and body:
                     body = _summarize_html(body, art.url)
-                out.append(_rss_item(art, t, content_html=body,
+                out.append(_rss_item(art, t, content_html=body, kind=kind_for(vendor_id, art, t),
                                      read_html=_rss_read_links(art, vendor_id, corpus_root, site_base)))
             return out
 
@@ -7732,7 +7842,7 @@ def write_rss_feeds(out_dir: Path, intel_list: list[VendorIntel], base_url: str 
                 body = _body_html_for(a, vendor_id, bodies, corpus_feeds_dir, "en")
                 if degrade and body:
                     body = _summarize_html(body, a.url)
-                out.append(_rss_item(a, t, lang="en", content_html=body,
+                out.append(_rss_item(a, t, lang="en", content_html=body, kind=kind_for(vendor_id, a, t),
                                      read_html=_rss_read_links(a, vendor_id, corpus_root, site_base, lang="en")))
             return out
 
@@ -7794,8 +7904,6 @@ def write_rss_feeds(out_dir: Path, intel_list: list[VendorIntel], base_url: str 
     #    `articles/<vendor>/<slug>.md` 就地读全文（见 CONTRIBUTING.md「订阅与阅读」）；
     #    与 bodies.json 里的 slug 同一份实现，避免 normalize/hash 两处漂移。
     index_rows: list[list[str]] = []
-    if legacy_original_titles is None:
-        legacy_original_titles = load_original_titles(out_dir / "articles.json")
     import fulltext as _ft
     # 正文可读性（浏览页「读全文」按钮的判据）。三态：
     #   "1" 磁盘上已有中文或英文正文 → 一定能读
@@ -7812,15 +7920,7 @@ def write_rss_feeds(out_dir: Path, intel_list: list[VendorIntel], base_url: str 
 
     for _brand, vendor_id, arts, titles_zh in per_vendor:
         for art, t in zip(arts, titles_zh):
-            orig = art.title.strip()
-            key = (vendor_id, art.url)
-            if not re.search(r"[A-Za-z]{4}", orig):
-                # 内存里没有英文原文（纯归档来源的文章，标题已是汉化归档标题，
-                # orig == t）：回退上一版索引的原文，避免旧索引里的英文原文被
-                # 覆盖丢失后永远找不回来。
-                prev = legacy_original_titles.get(key, "")
-                if prev and re.search(r"[A-Za-z]{4}", prev):
-                    orig = prev
+            orig = resolved_original_title(vendor_id, art)
             slug = _ft.url_hash(art.url)
             langs = body_langs(corpus_root, vendor_id, slug)
             index_rows.append([t, art.url, vendor_id, art.date,
@@ -7829,7 +7929,8 @@ def write_rss_feeds(out_dir: Path, intel_list: list[VendorIntel], base_url: str 
                                # `link` 追加在**最后**一列：前八列的位置被页面按
                                # 下标取（readable / langs / slug），插中间会整体错位。
                                # 与 url 不同才写，空串表示「链接就是 url」。
-                               art.link if art.link and art.link != art.url else ""])
+                               art.link if art.link and art.link != art.url else "",
+                               kind_for(vendor_id, art, t)])
     # 有日期的按日期倒序在前，无日期的排后（与页面/feed 的排序约定一致）。
     # sort 稳定 + 输入顺序确定 → 同样内容每次产出的字节一致，`_write_json` 才不会误判「变了」。
     dated_rows = sorted((r for r in index_rows if r[3]), key=lambda r: r[3], reverse=True)
@@ -7838,7 +7939,7 @@ def write_rss_feeds(out_dir: Path, intel_list: list[VendorIntel], base_url: str 
     files += 1
     changed += _write_json(out_dir / "articles.json", {
         "fields": ["title", "url", "vendor", "date", "original_title", "slug",
-                   "readable", "langs", "link"],
+                   "readable", "langs", "link", "kind"],
         "count": len(index_rows),
         "articles": index_rows,
     })
@@ -8677,12 +8778,15 @@ def _digest_article_score(title: str, vendor_id: str, url: str = "") -> int:
         score -= 100
     if url and "#" in url:
         score -= 15
+    kind = news_kind(title)
+    if kind == "company":
+        return -1
     rank = vendor_rank_index(vendor_id)
     if rank < 8:
         score += 20
     elif rank < 20:
         score += 10
-    return score
+    return min(score, DIGEST_ARTICLE_MIN_SCORE - 1) if kind == "service" else score
 
 
 def _digest_reader_links(root: Path, vendor_id: str, url: str, site_base: str) -> list[str]:
@@ -8831,6 +8935,9 @@ def _digest_candidate_articles(root: Path, intel_list: list[VendorIntel], start:
                     and re.search(r"上线|发布|可用|now available|introducing", combined, re.I)
                     and re.search(r"\b(?:GPT|Claude|Gemini|Gemma|Qwen|Kimi|GLM|DeepSeek|Llama|MiniMax|Mistral|Step)\b",
                                   combined, re.I)):
+                continue
+            if (_article_key(art.link or art.url) not in frozen_keys
+                    and article_news_kind(root, intel.vendor_id, art.url, title, art.title) != "news"):
                 continue
             dscore = scores_map.get(_digest_score_key(intel.vendor_id, art.url))
             decision_info: dict | None = None
@@ -9248,6 +9355,10 @@ def score_articles_with_decision(root: Path, intel_list: list[VendorIntel], *,
                 continue
             title = _digest_article_title(art)
             combined = f"{title} {art.title}".strip()
+            # Routine service and corporate notices retain their archive/RSS and factual route.
+            # Do not spend new AI scoring calls on them; frozen selections / existing scores stay intact.
+            if article_news_kind(root, intel.vendor_id, art.url, title, art.title) != "news":
+                continue
             if _DIGEST_DEMOTE_RE.search(combined) or (art.url and _DIGEST_DEMOTE_URL_RE.search(art.url)):
                 continue
             if _DIGEST_SEO_TITLE_RE.search(combined) or (art.url and _DIGEST_SEO_URL_RE.search(art.url)):
@@ -10363,11 +10474,18 @@ def vendor_snapshot_digest(entries: dict, vid: str) -> str:
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
-def _snapshot_fact_text(text: str) -> str:
+_LIFECYCLE_LINE_RE = re.compile(
+    r"下线|退役|弃用|停用|停服|迁移|恢复原价|(?:免费期|折扣).{0,12}(?:结束|终止|到期)|"
+    r"deprecat|retire|sunset|discontinu|end of (?:life|support)|migration|"
+    r"\b20\d{2}[-年/]\d{1,2}[-月/]\d{1,2}\b", re.I)
+
+
+def _snapshot_fact_text(text: str, lifecycle: bool = False) -> str:
     kept = []
     for line in (text or "").splitlines():
         line = re.sub(r"\s+", " ", line).strip()
-        if 4 <= len(line) <= 2000 and _SNAPSHOT_LINE_RE.search(line) \
+        if 4 <= len(line) <= 2000 and (_SNAPSHOT_LINE_RE.search(line) or
+                (lifecycle and _LIFECYCLE_LINE_RE.search(line))) \
                 and not _SNAPSHOT_NOISE_RE.search(line):
             kept.append(line)
     return "\n".join(kept)[:SNAPSHOT_TEXT_LIMIT]
@@ -10379,9 +10497,9 @@ def _snapshot_fact_text(text: str) -> str:
 STRUCTURED_NEWS_TYPES = {'updates', 'changelog'}
 
 
-def _snapshot_hash(text: str) -> str:
+def _snapshot_hash(text: str, lifecycle: bool = False) -> str:
     import hashlib
-    norm = _snapshot_fact_text(text)
+    norm = _snapshot_fact_text(text, lifecycle)
     return hashlib.sha256(norm.encode("utf-8", "ignore")).hexdigest()
 
 
@@ -10445,8 +10563,9 @@ class SnapshotState:
         changed: list[PageResult] = []
         for page in pages:
             key = _snapshot_key(vendor_id, page)
-            fact = _snapshot_fact_text(page.snapshot_text)[:FACT_TEXT_LIMIT]
-            entry = {"sha256": _snapshot_hash(page.snapshot_text), "fact": fact}
+            lifecycle = page.stype == "lifecycle"
+            fact = _snapshot_fact_text(page.snapshot_text, lifecycle)[:FACT_TEXT_LIMIT]
+            entry = {"sha256": _snapshot_hash(page.snapshot_text, lifecycle), "fact": fact}
             staged[key] = entry
             old = self.entries.get(key)
             # 首次见到这条源（新加的 URL / 新加的类型）只落基线快照，**不当变化去核**：
@@ -10686,7 +10805,7 @@ def apply_review_packets(root: Path, snapshots: SnapshotState, vendors: list[dic
     intel_by_id = {}
     for vendor in pending:
         vid = vendor["id"]
-        sources = [src for src in grouped.get(vid, []) if src.get("type") not in NEWS_TYPES]
+        sources = fact_sources(grouped.get(vid, []))
         try:
             intel = refresh_vendor(vendor, sources)
         except Exception as exc:  # 单厂商重验失败，保留补丁供重试
@@ -11763,10 +11882,31 @@ def _cmd_translation_qc(args, root) -> int:
     return 1 if res["hard"] else 0
 
 
+def source_body_browser_urls(articles: list[dict], sources: list[dict]) -> set[str]:
+    """Opt-in by official source origin/path; default requests-only for all other articles."""
+    scopes = [(src.get("vendor_id"), urlparse(src.get("page") or src.get("url", "")))
+              for src in sources if src.get("type") in NEWS_TYPES and src.get("body_browser") is True]
+    result = set()
+    for article in articles:
+        url = article.get("url", "")
+        parsed = urlparse(url)
+        for vendor, scope in scopes:
+            if (article.get("vendor") == vendor and parsed.hostname == scope.hostname
+                    and parsed.path.startswith(scope.path.rstrip("/") + "/")):
+                result.add(url)
+                break
+    return result
+
+
 def _cmd_fetch_bodies(args, root) -> int:
     import fulltext
     articles = fulltext.iter_article_rows(root / "docs/feeds/articles.json")
     articles = select_body_rows(articles, args.fetch_vendor)
+    config_path = root / "llm-intel.yaml"
+    configured_sources = parse_yaml(config_path)[1] if config_path.is_file() else []
+    browser_urls = source_body_browser_urls(articles, configured_sources)
+    def _body_browser_allowed(url: str) -> bool:
+        return not args.no_browser and (args.allow_browser or url in browser_urls)
     bodies = fulltext.load_bodies(root / "docs/feeds/bodies.json")
     # 自愈：把任何旧逻辑误存成 .en.md 的中文原生正文重分类到 .md（幂等、复用缓存、不重抓）
     moved = fulltext.reclassify_bodies(root, bodies, vendors=args.fetch_vendor)
@@ -11810,7 +11950,7 @@ def _cmd_fetch_bodies(args, root) -> int:
         # 文档站 HTML 是 JS 壳时改抓官方 `.md` 端点（见 markdown_body_url）；
         # 台账仍按原 URL 记，身份不漂移。
         target = markdown_body_url(u)
-        page = fetch_url(session, target, "news", browser=browser,
+        page = fetch_url(session, target, "news", browser=browser if _body_browser_allowed(u) else None,
                          timeout=timeout,
                          lang=declared_source_lang(u, news_lang_table()),
                          locale_cookie=declared_source_cookie(u),
@@ -11825,7 +11965,7 @@ def _cmd_fetch_bodies(args, root) -> int:
         覆盖不到「200 + 大量 HTML、但正文是前端渲染的」这一档 —— 实测
         cohere.com/research/* 有 500KB+ HTML 却抽不出 0 字，渲染后是 6000+ 字正文。
         这里直接调 `browser.render` 补上那一档，只在真的读不出来时才多付这一次渲染。"""
-        if not browser.enabled:
+        if not browser.enabled or not _body_browser_allowed(u):
             return ("", False, 0, u)
         rendered = browser.render(u, declared_source_lang(u, news_lang_table()),
                                    locale_cookie=declared_source_cookie(u),
@@ -11836,13 +11976,13 @@ def _cmd_fetch_bodies(args, root) -> int:
         return (html, True, code or 200, final_url or u)
 
     print(f"[维护] 正文抓取：{len(articles)} 篇（{'重抓未译条目' if args.refresh else '只补缺失'}，"
-          f"浏览器兜底{'开' if (args.allow_browser and not args.no_browser) else '关'}）...")
+          f"浏览器兜底{'开' if (not args.no_browser and (args.allow_browser or browser_urls)) else '关'}）...")
     skipped = sum(1 for r in articles if _skip_row(r.get("url") or ""))
     if skipped:
         print(f"  [body-retry] {skipped} 篇在退避窗口内（连续抓不到，隔几天再试）；"
               f"要立刻重试用 --ignore-body-retry。")
     publication_dates: dict[str, str] = {}
-    with BrowserSession(enabled=args.allow_browser and not args.no_browser) as browser:
+    with BrowserSession(enabled=not args.no_browser and bool(args.allow_browser or browser_urls)) as browser:
         written = fulltext.fetch_bodies(root, articles, bodies, fetch=_fetch_body,
                                         today=today, only_missing=not args.refresh,
                                         retry_unreadable=args.retry_unreadable,
@@ -12195,7 +12335,7 @@ def main(args, root):
                 brand = vendor.get("brand", vid)
                 v_sources = grouped.get(vid, [])
                 if args.no_news:
-                    v_sources = [s for s in v_sources if s.get("type") not in NEWS_TYPES]
+                    v_sources = fact_sources(v_sources)
                 # 连续失败自动降级：跳过阈值内的情报源不再拖慢每轮巡检；
                 # 到期自动放行重试一次，抓取成功即清零（--force-sources 关闭本机制）。
                 skipped_src: list[str] = []

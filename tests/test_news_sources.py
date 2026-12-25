@@ -12,6 +12,73 @@ import crawler_llm_intel
 ROOT = Path(__file__).resolve().parent.parent
 
 
+class TestEditorialNoticeScope(unittest.TestCase):
+    def test_service_notices_and_mixed_releases_are_not_confused(self):
+        classify = crawler_llm_intel.news_kind
+        for title in ("Atria Dawn 折扣调整及 Preview 版本下线公告",
+                      "LingSante-3.1-Flash 退出免费期公告",
+                      "部分历史老旧模型下线通知", "Gemini 3.5 Flash 弃用",
+                      "【模型服务调整】Xing4.0-29B 模型将下线", "API 端点迁移公告"):
+            self.assertEqual(classify(title), "service", title)
+        for title, orig in (("用 AgentCore 迁移旧版 ETL", "Migration guide"),
+                            ("推出模型生命周期功能。部分模型指定弃用时间表", "Model deprecation schedule"),
+                            ("Wan2.2 系列下线，MiniMax-H3 上线", "Model retirement"),
+                            ("GPT-4 API 全面可用及 Completions API 旧模型弃用", "GPT-4 API general availability and deprecation"),
+                            ("ChatGPT 免费开放，助力退役美军顺利转型", "ChatGPT for veterans"),
+                            ("模型退役：构建经得起时间的 LLM 应用", "Building LLM applications")):
+            self.assertEqual(classify(title, orig), "news", title)
+        self.assertEqual(classify("阶跃与金蝶战略合作！大模型驱动产业范式变革"), "company")
+        self.assertEqual(classify("官宣！印奇出任阶跃星辰董事长"), "company")
+
+    def test_historical_service_and_company_boundaries(self):
+        classify = crawler_llm_intel.news_kind
+        for title in ("【模型服务调整】DeepSeek-V3.1 模型停止服务",
+                      "【价格调整】LTX-Video 模型开始计费", "【平台维护】6 月 10 日平台维护通知",
+                      "Deep Research 智能体 deep-research-pro-preview-12-2025 弃用",
+                      "Gemini 4 Argon、Gemini 2.5 Pro/Flash 弃用及定价更新"):
+            original = "Gemini API release notes" if title.startswith("Gemini") else ""
+            self.assertEqual(classify(title, original), "service", title)
+        for title in ("OpenRouter 完成 1.13 亿美元 B 轮融资", "OpenAI 任命 Denise Dresser 为首席营收官",
+                      "在加拿大开设 OpenAI 办事处", "OpenAI 将收购 Astral"):
+            self.assertEqual(classify(title), "company", title)
+        for title in ("发布了 gemini-embedding-001，旧模型将弃用", "【功能更新】动态限流上线",
+                      "MiMo-V2.5 系列 API 永久降价", "OpenAI 安全事件披露", "如何迁移旧模型"):
+            self.assertEqual(classify(title), "news", title)
+        title = "Together AI 宣布与 Moonshot AI 战略合作，原生服务 Kimi 模型"
+        self.assertEqual(classify(title), "company")
+        self.assertEqual(classify(title, body="Kimi K3 模型已在 Together AI 上线。"), "news")
+        self.assertEqual(classify(title, body="计划未来上线模型。"), "company")
+        self.assertEqual(classify("Cursor 被 SpaceX 收购后，我们作出的相关决定", body="计划逐步终止向 Cursor 提供 OpenAI 模型的合同，提议于 2026 年 11 月 12 日停止服务。"), "service")
+
+    def test_lifecycle_role_does_not_turn_other_news_into_fact_sources(self):
+        c = crawler_llm_intel
+        sources = [{"type":"updates", "url":"https://a.test/updates", "fact_review":True, "lang":"zh"},
+                   {"type":"news", "url":"https://a.test/news"}, {"type":"pricing", "url":"https://a.test/pricing"}]
+        self.assertEqual([s["type"] for s in c.fact_sources(sources)], ["lifecycle", "pricing"])
+        self.assertEqual(sources[0]["type"], "updates")
+        text = "旧 FAQ 免费模型示例\n2026-12-04 下线模型 Xing4.0-29B\n导航"
+        self.assertNotIn("下线", c._snapshot_fact_text(text))
+        self.assertIn("2026-12-04 下线模型 Xing4.0-29B", c._snapshot_fact_text(text, True))
+        self.assertNotEqual(c._snapshot_hash(text, True), c._snapshot_hash(text))
+        self.assertNotIn("导航", c._snapshot_fact_text(text, True))
+
+    def test_body_browser_is_scoped_to_opted_in_source(self):
+        rows = [{"vendor":"stepfun", "url":"https://www.stepfun.com/news/step-5"},
+                {"vendor":"stepfun", "url":"https://www.stepfun.com/other/a"},
+                {"vendor":"other", "url":"https://www.stepfun.com/news/other"},
+                {"vendor":"stepfun", "url":"https://fake.test/news/a"}]
+        sources = [{"vendor_id":"stepfun", "type":"news", "url":"https://www.stepfun.com/news", "body_browser":True}]
+        self.assertEqual(crawler_llm_intel.source_body_browser_urls(rows, sources), {rows[0]["url"]})
+
+    def test_service_rss_category_keeps_guid_and_vendor_category(self):
+        c = crawler_llm_intel
+        art = c.Article(title="模型下线通知", url="https://x.test/updates#model", date="2026-12-20")
+        item = c._rss_item(art, art.title, "Demo", "https://x.test/feed.xml")
+        self.assertIn('<category>Demo</category>', item)
+        self.assertIn('<category domain="news-kind">服务公告</category>', item)
+        self.assertIn('<guid isPermaLink="true">https://x.test/updates#model</guid>', item)
+
+
 class TestArticleSitemap(unittest.TestCase):
     def test_sitemap_only_uses_same_origin_dated_article_details(self):
         base = "https://publisher.example"

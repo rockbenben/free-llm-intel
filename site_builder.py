@@ -2686,11 +2686,24 @@ def _update_index_html_markers(
         },
     ])
 
+    # Match the default interactive news view; full vendor archives retain every item.
+    hidden_notices: set[tuple[str, str]] = set()
+    try:
+        index = json.loads((docs_dir / "feeds" / "articles.json").read_text(encoding="utf-8"))
+        fields = index.get("fields", [])
+        if all(field in fields for field in ("vendor", "url", "kind")):
+            vendor_i, url_i, kind_i = (fields.index(field) for field in ("vendor", "url", "kind"))
+            hidden_notices = {(row[vendor_i], row[url_i]) for row in index.get("articles", [])
+                              if len(row) > max(vendor_i, url_i, kind_i) and row[kind_i] in ("service", "company")}
+    except (OSError, ValueError, TypeError):
+        pass
     recent_articles: list[tuple[str, str, str, str, str]] = []
     for intel in intel_list:
         vid = getattr(intel, "vendor_id", "")
         brand = getattr(intel, "brand", "") or vid
         for a in _dated_articles(intel):
+            if (vid, getattr(a, "url", "")) in hidden_notices:
+                continue
             title = getattr(a, "display_title", "") or getattr(a, "zh_title", "") or getattr(a, "title", "")
             a_url = _safe_href(getattr(a, "link", "") or getattr(a, "url", ""))
             recent_articles.append((a.date, vid, brand, title, a_url))

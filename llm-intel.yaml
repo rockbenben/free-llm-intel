@@ -968,6 +968,7 @@ sources:
   # 日期只从详情页 H1 后明确的「发布时间」取，不用生效时间或标题尾数字。
   - vendor_id: ant_dtmaas
     type: news
+    fact_review: true
     lang: zh
     url: https://maas.antdigital.com/dt-maas-docs/updates
 
@@ -1050,6 +1051,7 @@ sources:
   # 中文那份隔天被英文快照覆盖、本地精译白做。钉住 cookie = 只留厂商官方中文那一份。
   - vendor_id: siliconflow
     type: updates
+    fact_review: true
     lang: zh
     locale_cookie: FD_LOCALE=cn
     url: https://docs.siliconflow.cn/docs/release-notes/overview
@@ -1364,6 +1366,12 @@ sources:
   - vendor_id: together_ai
     type: billing
     url: https://docs.together.ai/docs/administration/credits
+  - vendor_id: together_ai
+    type: lifecycle
+    url: https://docs.together.ai/docs/deprecations
+  - vendor_id: together_ai
+    type: pricing
+    url: https://docs.together.ai/docs/serverless/models
   - vendor_id: together_ai
     type: api_docs
     url: https://api.together.ai/
@@ -1864,3 +1872,17 @@ sources:
   - vendor_id: stepfun
     type: rate_limits
     url: https://platform.stepfun.com/docs/zh/guides/pricing/rate-limits
+  - vendor_id: stepfun
+    type: billing
+    url: https://platform.stepfun.com/docs/zh/guides/organization/billing
+  - vendor_id: stepfun
+    type: activities
+    url: https://platform.stepfun.com/builder-program
+  - vendor_id: stepfun
+    type: lifecycle
+    url: https://platform.stepfun.com/docs/zh/guides/models/deprecations
+  - vendor_id: stepfun
+    type: news
+    lang: zh
+    body_browser: true
+    url: https://www.stepfun.com/news
