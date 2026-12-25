@@ -194,9 +194,9 @@
 <!-- LLM-INTEL:BEGIN  本章节由 crawler_llm_intel.py 自动生成，请勿手工修改 -->
 
 > 实时追踪国内外大语言模型（LLM）厂商官方公开的**免费 API 额度**、**永久免费模型**与**限时活动调用**情报。
-> 本区块由 `crawler_llm_intel.py` 在**每次运行时**实时巡检官方页面生成（非人工编辑、非服务端持续监控），最近一次巡检：**2026-12-25 06:19:41**；本地手动运行与 GitHub Actions 定时刷新的方法见文首「快速开始 / 更新机制」。
+> 本区块由 `crawler_llm_intel.py` 在**每次运行时**实时巡检官方页面生成（非人工编辑、非服务端持续监控），最近一次巡检：**2026-12-26 06:18:57**；本地手动运行与 GitHub Actions 定时刷新的方法见文首「快速开始 / 更新机制」。
 >
-> 💡 **核心特性**：覆盖 **88 家厂商**（上次全量巡检深度抓取 **175 个情报页 + 50 个动态页**）；海外一手情报自动汉化（品牌与型号名保留原文）；自动过滤页面抓取状态噪点，直接展示具体额度（Tokens/代金券/免费层）、可用模型、有效期与限制条件。
+> 💡 **核心特性**：覆盖 **88 家厂商**（深度抓取 **179 个情报页 + 51 个动态页**）；海外一手情报自动汉化（品牌与型号名保留原文）；自动过滤页面抓取状态噪点，直接展示具体额度（Tokens/代金券/免费层）、可用模型、有效期与限制条件。
 > 📡 **博客动态订阅**：各厂商官方技术博客与更新日志单独维护至 [`llm-news-feeds.md`](llm-news-feeds.md)（共 35 个厂商），可导入 [`llm-news-feeds.opml`](llm-news-feeds.opml) 至 RSS 阅读器跟踪官方动态。
 > 📡 **自建 RSS**（官方没有原生订阅源的厂商也能订）：[网页浏览 / 一键订阅](https://free-llm-intel.aishort.top/) ｜ [全部厂商动态（中文）](https://free-llm-intel.aishort.top/feeds/llm-news-all.xml) ｜ [全部厂商动态（英文）](https://free-llm-intel.aishort.top/feeds/llm-news-all.en.xml) ｜ 单厂商源 `https://free-llm-intel.aishort.top/feeds/llm-news-{vendor_id}.xml`（英文加 `.en.xml`）。全部厂商动态与单厂商源都带 `<content:encoded>` 全文（正文来自 `docs/articles/`），阅读器里就地读完；feed 正文顶部也带在线阅读（中 / EN）链接；浏览页每条都有独立的中 / EN 深链（单语条目只给存在的一版，`?read=` 可分享），点开即就地读对应语言正文；中英两版按语言偏好**二选一**订阅（同订会看到重复条目，`guid` 已用 `?li=1` 区分）。
 > 🛰 **额度变化订阅**（新活动 / 额度调整，前值 → 后值）：[llm-intel-changes.xml](https://free-llm-intel.aishort.top/feeds/llm-intel-changes.xml)
@@ -438,6 +438,7 @@
 | **前置条件 / 限制** | 注册、登录后领取免费版；新客限一次。实名、绑卡或具体支付验证要求须以账户开通流程为准，尚未证实免绑卡。 |
 | **免费层限制 / 注意事项** | • 官方定价卡的约 2,000 次对话、48 张高清图或 10 秒视频是分别消耗同一份 1,000 Credits 的估算，不能叠加；实际消耗与模型和输入输出等有关。<br>• Token Plan for Agent、旧 Prompt 计量的 Token Plan 与按量付费是不同计费方式。必须使用 Agent 套餐专属 API Key；通用按量付费 Key 不抵扣套餐。Agent Credits 用尽后是否硬停尚未明确公示，不保证自动停费。旧 Prompt 套餐 FAQ 则明确：若开通按量付费，调用非套餐模型或耗尽周期额度仍可能计费。<br>• 另一 Token Plan 官方文档列出 ¥0/月、100 次模型调用/5 小时、每周上限 1,000 次的免费版；现时新客开通资格尚未在控制台核实，不计为已验证常设免费权益。 |
 | **邀请 / 特惠活动** | — |
+| **实时巡检证据** | • 输入命中 ¥0.1<br>• 可以，支持叠加购买多个额度叠加包，额度累加合并使用。<br>• Atria Dawn 折扣调整及 Preview 版本下线公告LingSante-3.1-Flash 退出免费期公告部分历史老旧模型下线通知Ling 及 Ming 部分模型恢复原价公告Ling 3.0 Sante、Fin模型下线公告Lin… |
 | **官方直达** | [官方套餐价格与免费领取](https://maas.antdigital.com/pricing) ｜ [Token Plan for Agent（Credits、可用模型）](https://maas.antdigital.com/dt-maas-docs/token-plan-agent) ｜ [Token Plan（Prompt 计量）](https://maas.antdigital.com/dt-maas-docs/token-plan) ｜ [API Key 类型与获取](https://maas.antdigital.com/dt-maas-docs/console/api-key) ｜ [OpenAI 兼容接入示例](https://maas.antdigital.com/dt-maas-docs/agent-guides/opencode) ｜ [按量 API 定价](https://maas.antdigital.com/dt-maas-docs/billing) ｜ [LingSante-3.1-Flash 退出免费期公告](https://maas.antdigital.com/dt-maas-docs/updates/lingsante-3-1-flash-free-ending) ｜ [官方产品动态](https://maas.antdigital.com/dt-maas-docs/updates) |
 | **特别说明** | DTMaaS 提供自研 Ling 与聚合推理服务；OpenAI Chat Completions 兼容。官方公开页面尚未核实邀请奖励数额、领取窗口及有效期，不采用第三方邀请码。 |
 
@@ -569,6 +570,7 @@
 | **前置条件 / 限制** | 360 账号注册并完成实名认证 |
 | **免费层限制 / 注意事项** | • 50 元体验金与 Mem360 限免是不同权益；体验金只按官方说明及控制台所列范围抵扣。 |
 | **邀请 / 特惠活动** | 集成 360 搜索增强能力；模型与价格以 /open/models 页面实时列表为准。 |
+| **实时巡检证据** | • 输入价格：¥0.05 / 张 |
 | **官方直达** | [模型目录](https://ai.360.com/open/zh/models) ｜ [文档翻译试用金](https://ai.360.com/docs/8256484m0) ｜ [Mem360 产品说明](https://ai.360.com/docs/8257429m0) |
 | **特别说明** | 自研模型与第三方托管模型同页计费，注意区分。 |
 
@@ -597,6 +599,7 @@
 | **前置条件 / 限制** | 注册 platform.stepfun.com 账号，个人账户需完成实名认证 |
 | **免费层限制 / 注意事项** | • 原限免只覆盖指定模型，2026-11-23 中午起的官方新价表计费。<br>• Step 5 Preview 仅缓存命中输入价格：2026-10-14 00:30 前已按量调用该模型的用户保留 0.35 元/百万 tokens；其他用户为 0.70 元，非缓存输入与输出另计费。<br>• 个人账户 V0（累计现金充值不足 ¥100）：并发 5、100 RPM、2,000,000 TPM；随充值档位提升，容量不足时官方可能临时调整。<br>• DeepSeek V4.1 Flash 按低谷/高峰时段分别计费；高峰为北京时间工作日 09:00–12:00、14:00–18:00（不含中国法定节假日），其余为低谷。<br>• 收录依据：阶跃星辰自研 Step 系列与 StepAudio 语音模型，并提供 DeepSeek V4.1 Flash 的付费托管推理。 |
 | **邀请 / 特惠活动** | — |
+| **实时巡检证据** | • 10.00 元／个音色<br>• 【价格说明】：自北京时间 2026 年 11 月 23 日中午 12:00:00 起，StepAudio 3 系列模型及相关服务已按下表价格正式计费，限时免费政策已结束。同时，受上游算力资源成本上涨影响，为持续保障服务稳定性与推理质量，我…<br>• 按量付费 API 按账户累计充值金额分档限速，累计充值金额只统计现金充值，代金券不计入。Step Plan 用量由所订阅套餐的月度 Credit 额度管理，不按累计充值金额分档。资源达到容量上限时，我们可能临时调整各档限速。 |
 | **官方直达** | [定价详情](https://platform.stepfun.com/docs/zh/guides/pricing/details) ｜ [实名要求与限速](https://platform.stepfun.com/docs/zh/guides/pricing/rate-limits) ｜ [官方账单说明](https://platform.stepfun.com/docs/zh/guides/organization/billing) ｜ [Builder Program](https://platform.stepfun.com/builder-program) |
 
 ---
@@ -724,6 +727,7 @@
 | **前置条件 / 限制** | 邮箱或 GitHub 登录创建 API Key，免信用卡 |
 | **免费层限制 / 注意事项** | • 免费路由的实际模型随请求和上游供给变化，上游限流或容量不足时可能返回 429。<br>• 自行配置付费模型作为回退时，实际命中付费模型会按量计费。<br>• 账户余额为负时，免费模型调用也会被限制。<br>• 只有所有候选模型端点均免费且不使用付费插件的请求才跳过预算检查；付费网页搜索等辅助服务可能另计费，即使模型调用失败也不代表工具免费。 |
 | **邀请 / 特惠活动** | 一个 API Key 统一切换全球多家模型厂商；购满 10 credits 可将免费模型日限提升至 1,000 次。 |
+| **实时巡检证据** | • 帐户余额，您在整个帐户中的可用积分。如果您的帐户信用余额为负，您可能会看到 402 错误，包括免费模型。添加学分到 p…<br>• 我们在企业计划中提供 OpenRouter 费用折扣。 We do not discount inference.<br>• 不需要。推理按每个计划的提供商标价计费。 OpenRouter 的费用是在您购买积分时收取的，标准版为 5.5%，商业版为 8%，个人购买时不收取… |
 | **官方直达** | [API Key 申请直达](https://openrouter.ai/keys) ｜ [官方主页](https://openrouter.ai/) ｜ [速率限制文档](https://openrouter.ai/docs/api_reference/limits) ｜ [Free Models Router](https://openrouter.ai/openrouter/free) ｜ [免费模型列表](https://openrouter.ai/models?max_price=0) |
 | **特别说明** | 旧举的 llama-3.3-70b / gemini-2.0-flash-exp / deepseek-r1 / qwen-2.5-72b :free ID 均已下架。 |
 
@@ -839,6 +843,7 @@
 | **额度有效期** | 以官方定价页为准 |
 | **前置条件 / 限制** | 支持 GitHub/Google/邮箱/SSO 登录（登录免卡，实际调用需加卡或预付） |
 | **邀请 / 特惠活动** | Batch 8 折；DeepStart 初创项目需提交公司/融资信息申请，金额未公开。 |
+| **实时巡检证据** | • 我们的系统将根据您的需求自动将模型扩展到更多硬件。每个帐户从每个公共模型 200 个并发请求开始，您可以请求更高的…… |
 | **官方直达** | [API Key 控制台直达](https://deepinfra.com/dash/keys) ｜ [官方主页](https://deepinfra.com/) ｜ [模型价格表](https://deepinfra.com/pricing) ｜ [开发者文档](https://docs.deepinfra.com/) |
 | **特别说明** | 旧“注册送 $1.80”说法在现行官方页面无据；接口兼容 OpenAI。 |
 
@@ -911,6 +916,7 @@
 | **前置条件 / 限制** | 邮箱注册获取 API Key |
 | **免费层限制 / 注意事项** | • 免费层 **每月仅 200 次请求**（按月重置），批量 / 高频使用不够<br>• $10 是付费充值起步价，新用户首次充值额外赠 $5；旧随 WarpGrep/Glance 工具附带每月 $10 免费算力额度的说法与官方定价页不符。<br>• Ultra $200/月不限量只适用于 Kimi K3.1 与 DeepSeek V4.1 Flash，不能视作全模型不限量；受审批限制的变体仍须审核。 |
 | **邀请 / 特惠活动** | 面向 AI 编程与智能体场景优化推理延迟，兼容 OpenAI SDK；新用户首次充值送 $5（First top-up +$5 free）；另有面向初创公司的 **Startup Credits**（Up to $1K in API credits for startups）。 |
+| **实时巡检证据** | • Kimi K3.1、GLM-5.4 以及介于两者之间的工具包。一个 API。开始免费。<br>• 降低 LLM API 成本的实用指南。五个杠杆：模型路由（节省 40-70%）、上下文压缩（减少 50-70% 令牌）、提示优化、缓存（缓存 90%...<br>• 人工智能编码的实际成本是：令牌浪费、代理循环、上下文膨胀、订阅堆叠。 Claude、GPT-5、Gemini 的真实定价数据，以及如何削减 40-70% 的支出。 |
 | **官方直达** | [定价页（免费层说明）](https://www.morphllm.com/pricing) ｜ [官方主页](https://www.morphllm.com/) |
 | **特别说明** | 免费额度适合个人开发与轻量调用。 |
 
@@ -997,7 +1003,7 @@
 | **额度有效期** | 不适用；付费 Starter 按月重置，Pro/Fleet 按周重置。 |
 | **前置条件 / 限制** | 注册账号并按量付费或购买订阅；具体付款方式以官网为准。 |
 | **邀请 / 特惠活动** | 首次符合资格的付款赠 $5；Inference Pass Starter $20/月、Pro $100/月、Fleet $200/月，均为付费订阅。 |
-| **实时巡检证据** | • Inference.net 是一个无服务器开放式 LLM 推理平台和 API，适用于应用程序和编码代理，即用即付代币费率为 0% 加价，起价为 0.08 美元/1M inp…<br>• 使用每月通行证呼叫托管和前沿模型，或者开始按代币按需付费，并在首次符合条件的付款时获得 5 美元的欢迎积分。<br>• LLM API 定价和每月订阅 |
+| **实时巡检证据** | • 跨 24 个托管模型和前沿模型的每月推理订阅。专为 Claude Code、OpenCode、Codex 和 Cursor 构建。 |
 | **官方直达** | [官方定价](https://inference.net/subscription/) ｜ [API 快速开始](https://inference.net/docs/api/quickstart/) ｜ [数据保留政策](https://inference.net/docs/data-retention/) ｜ [官方主页](https://inference.net/) |
 | **特别说明** | 平台已从早期的 Gateway 观测平台转型为托管 Serverless LLM API 平台。提供 OpenAI 兼容端点（`/v1/chat/completions`、`/v1/responses`）以及 Anthropic 原生端点（`/v1/messages`），支持 Prompt Caching，默认开启零数据留存（ZDR）。 广告支持模型涉及向广告合作伙伴分享请求与响应，不等同免费推理。 |
 
@@ -1052,6 +1058,7 @@
 | **前置条件 / 限制** | 注册账号并创建 API Key；以模型目录和账户计费条件为准 |
 | **免费层限制 / 注意事项** | • Apodex 的历史零价和 Ling 的限免徽章均不足以证明有可用免费额度。调用前核对现行模型目录及账户额度。<br>• Sandbox 免费额度只适用于 Sandbox，Agent 发出的模型请求另行计费。 |
 | **邀请 / 特惠活动** | — |
+| **实时巡检证据** | • Novita LLM API 推断是基于使用情况的。如果您的帐户有符合条件的试用积分，则可以根据优惠条款进行使用。在测试前检查可用信用。萨…<br>• 对于支持的模型，批量推理可在输入和输出令牌上享受 50% 的介绍性折扣。了解更多 |
 | **官方直达** | [模型 API 定价表](https://novita.ai/pricing) ｜ [现行模型目录](https://novita.ai/models) ｜ [Apodex 上线促销说明](https://blogs.novita.ai/apodex-1-1-mini-on-novita-ai-api-quickstart-pricing/) |
 
 ### 58. Parallel Web API (数据 / 搜索 API)
@@ -1065,6 +1072,7 @@
 | **前置条件 / 限制** | Launch 免费 MCP 网页搜索无需账号。Build 月度 $5 需绑卡，每张卡仅能为一个组织开通；Marketplace 和后付费组织不符合月度赠额资格。 |
 | **免费层限制 / 注意事项** | • 月度额度用尽后，超额用量按标准费率扣卡<br>• Build 档 Search/Extract 限速 600 次/分钟，Decisions API 600 次/分钟，Task API 2,000 次/分钟；Scale 付费档 Search/Extract 限速 3,000 次/分钟（Search 的 Turbo 模式除外）<br>• Task API 起步 $5 / 1,000 次成功运行，Responses API 起步 $10 / 1,000 次成功请求<br>• 注册赠金与 startup credits 以官方定价页为准 |
 | **邀请 / 特惠活动** | — |
+| **实时巡检证据** | • 符合条件的初创公司可以从 Parallel 获得高达 250 美元的免费积分<br>• 新帐户可获得注册积分，每个帐户每月可获得 5 美元的定期免费津贴。免费积分始终在任何已付余额之前支出，因此您只需支付一次...<br>• 规模每月积分在每个付费月末到期。年度积分在 12 个月内提取。企业项目按合同设定。 |
 | **官方直达** | [定价页](https://parallel.ai/pricing) ｜ [月度免费额度说明](https://parallel.ai/blog/free-tier-parallel) ｜ [控制台](https://platform.parallel.ai/) |
 
 ### 59. SambaNova Cloud

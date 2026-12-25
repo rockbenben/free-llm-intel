@@ -4,7 +4,7 @@
 
 ## 厂商博客 / 更新动态订阅源
 
-> 由 `crawler_llm_intel.py` 自动整理，最近整理：**2026-12-26 05:53:32**。
+> 由 `crawler_llm_intel.py` 自动整理，最近整理：**2026-12-26 06:18:58**。
 >
 > 各厂商的官方博客、工程文章、更新日志**单独维护在此**，不混入 README 的免费额度情报；
 > 每个厂商下方列出从官方 RSS / 博客页**实际抓取的最新文章**（标题自动汉化、附发布日期与原文链接）。
@@ -42,7 +42,7 @@
 - 📡 [官方 RSS](https://openai.com/news/rss.xml)：`https://openai.com/news/rss.xml`
 - 📰 **最新归档文章**（标题汉化，按发布日期排序）：
   1. [动画世界](https://openai.com/index/animating-worlds)（2026-12-23）
-  2. [献给另一台机器的十四行诗](https://openai.com/index/surprising-agent-behavior-in-eim1)（2026-12-23）
+  2. [献给另一台机器的 Sonnet](https://openai.com/index/surprising-agent-behavior-in-eim1)（2026-12-23）
   3. [借助 GPT-6.3 Astra，新的金融服务 ChatGPT 变得更加智能](https://openai.com/index/chatgpt-financial-services-updates)（2026-12-22）
   4. [OpenAI 安全案例方法的更新](https://openai.com/index/openai-safety-cases-update)（2026-12-22）
   5. [在加拿大开设 OpenAI 办事处](https://openai.com/index/opening-an-openai-office-in-canada)（2026-12-22）
@@ -67,12 +67,12 @@
   - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-deepseek.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-deepseek.xml)
 - 📰 **最新归档文章**（标题汉化，按发布日期排序）：
-  1. [DeepSeek-V4.1-Flash-1214 发布](https://api-docs.deepseek.com/zh-cn/news/news261214/)（2026-12-14）
-  2. [发布全家桶应用 API](https://api-docs.deepseek.com/zh-cn/updates/#%E6%97%B6%E9%97%B4-2026-11-13)（2026-11-13）
-  3. [DeepSeek 全家桶应用 API 发布](https://api-docs.deepseek.com/zh-cn/news/news261113/)（2026-11-13）
-  4. [开放自研搜索 API](https://api-docs.deepseek.com/zh-cn/updates/#%E6%97%B6%E9%97%B4-2026-10-17)（2026-10-17）
-  5. [DeepSeek-V4.1-Flash-1017 发布](https://api-docs.deepseek.com/zh-cn/news/news261017/)（2026-10-17）
-  - 📄 完整文章归档（共 46 篇）：[deepseek.md](llm-news/deepseek.md)
+  1. [Search API 支持图片搜索](https://api-docs.deepseek.com/zh-cn/updates/#%E6%97%B6%E9%97%B4-2026-12-25)（2026-12-25）
+  2. [DeepSeek-V4.1-Flash-1214 发布](https://api-docs.deepseek.com/zh-cn/news/news261214/)（2026-12-14）
+  3. [发布全家桶应用 API](https://api-docs.deepseek.com/zh-cn/updates/#%E6%97%B6%E9%97%B4-2026-11-13)（2026-11-13）
+  4. [DeepSeek 全家桶应用 API 发布](https://api-docs.deepseek.com/zh-cn/news/news261113/)（2026-11-13）
+  5. [开放自研搜索 API](https://api-docs.deepseek.com/zh-cn/updates/#%E6%97%B6%E9%97%B4-2026-10-17)（2026-10-17）
+  - 📄 完整文章归档（共 47 篇）：[deepseek.md](llm-news/deepseek.md)
 
 ### 通义千问 (aliyun_qwen)
 - 页面：[研究页](https://qwen.ai/research)
@@ -100,7 +100,7 @@
 
 ### Kimi (moonshot_kimi)
 - 页面：[官方博客](https://www.kimi.com/blog/)
-  - ⚠️ 页面 HTML 中未发现 RSS/Atom 链接，已尝试直接从页面提取文章条目
+  - ⚠️ 页面可见文本过少，可能为动态渲染，已尝试直接从页面提取文章条目
 - 📡 **本仓库自建源**（官方没有原生 RSS，标题已汉化）：[`llm-news-moonshot_kimi.xml`](https://free-llm-intel.aishort.top/feeds/llm-news-moonshot_kimi.xml)
 - 📰 **最新归档文章**（标题汉化，按发布日期排序）：
   1. [Kimi K3.2 Flash](https://www.kimi.com/blog/kimi-k3-2-flash)（2026-12-22）

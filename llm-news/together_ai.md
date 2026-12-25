@@ -1,6 +1,6 @@
 # Together AI 文章归档
 
-> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2026-12-23**（标题自动汉化、附发布日期与原文链接）。
+> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2026-12-26**（标题自动汉化、附发布日期与原文链接）。
 > 厂商：Together AI（`together_ai`） ｜ [返回订阅源总览](../llm-news-feeds.md)
 
 ## 订阅入口
@@ -25,7 +25,7 @@
 14. [推出 Together Storage Accelerator：为您的 GPU 集群提供快速、免费的数据缓存](https://www.together.ai/blog/introducing-together-storage-accelerator)（2026-11-19） <!--orig:Introducing Together Storage Accelerator: fast, free data caching for your GPU cluster-->
 15. [去年我们构建了 megakernels，今年我们删除了它们：通往 Together Compiler 之路](https://www.together.ai/blog/road-to-together-compiler)（2026-11-16） <!--orig:Last year we built megakernels. This year we deleted them: The road to Together Compiler-->
 16. [让开放模型适用于长时程 agentic 工作负载](https://www.together.ai/blog/making-open-models-work-for-long-horizon-agentic-workloads)（2026-11-16） <!--orig:Making open models work for long-horizon agentic workloads-->
-17. [Together AI 如何评估智能体](https://www.together.ai/blog/how-we-do-agent-evals-at-together-ai)（2026-11-16） <!--orig:How we do agent evals at Together AI-->
+17. [Together AI 如何评估智能体](https://www.together.ai/blog/how-we-do-agent-evals-at-together-ai)（2026-11-16） <!--orig:How we make Together AI easy for coding agents to use-->
 18. [Together Compiler：面向 AI 推理的持续编译](https://www.together.ai/blog/together-compiler-continual-compilation-for-ai-inference)（2026-11-04） <!--orig:Together Compiler: Continual Compilation for AI inference-->
 19. [Polymorphic Inference：面向开放模型的自动调优推理](https://www.together.ai/blog/polymorphic-inference)（2026-11-04） <!--orig:Polymorphic Inference: self-tuning inference for open models-->
 20. [Together GPU 集群自动修复：从 GPU 故障到健康节点](https://www.together.ai/blog/auto-repair-for-together-gpu-clusters)（2026-10-27） <!--orig:Auto repair for Together GPU Clusters: from GPU fault to healthy node-->

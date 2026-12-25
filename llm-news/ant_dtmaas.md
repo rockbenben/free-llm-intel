@@ -13,7 +13,7 @@
 2. [LingSante-3.1-Flash 退出免费期公告](https://maas.antdigital.com/dt-maas-docs/updates/lingsante-3-1-flash-free-ending)（2026-12-23）
 3. [部分历史老旧模型下线通知](https://maas.antdigital.com/dt-maas-docs/updates/legacy-models-retirement)（2026-12-22）
 4. [Ling 及 Ming 部分模型恢复原价公告](https://maas.antdigital.com/dt-maas-docs/updates/ling-ming-list-price-restoration)（2026-12-21）
-5. [Ling 3.0 Sante、Fin 模型下线公告](https://maas.antdigital.com/dt-maas-docs/updates/ling-3-0-sante-fin-retirement)（2026-12-10）
+5. [Ling 3.0 Sante、Fin 模型下线公告](https://maas.antdigital.com/dt-maas-docs/updates/ling-3-0-sante-fin-retirement)（2026-12-10） <!--orig:Ling 3.0 Sante、Fin模型下线公告-->
 6. [Ling 3.0 部分模型下线公告](https://maas.antdigital.com/dt-maas-docs/updates/ling-3-0-retirement)（2026-12-07）
 7. [Ling-3.2-flash 退出免费期公告](https://maas.antdigital.com/dt-maas-docs/updates/ling-3-2-flash-free-ending)（2026-11-18）
 8. [Atria Dawn 及 Preview 版本退出免费期公告](https://maas.antdigital.com/dt-maas-docs/updates/atria-dawn-free-ending)（2026-11-06）
