@@ -49,8 +49,8 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
 <meta name="twitter:title" content="LLM 情报聚合台 · free-llm-intel">
 <meta name="twitter:description" content="每日自动巡检官方页面，聚合汉化动态、额度变更与可核实免费 API 额度。">
 <meta name="twitter:image" content="https://free-llm-intel.aishort.top/images/social-preview.png">
-<link rel="alternate" type="application/rss+xml" title="LLM 厂商动态（合并流）" href="feeds/llm-news-all.xml">
-<link rel="alternate" type="application/rss+xml" title="LLM Vendor News (merged, English)" href="feeds/llm-news-all.en.xml">
+<link rel="alternate" type="application/rss+xml" title="LLM 厂商精选资讯（合并流）" href="feeds/llm-news-all.xml">
+<link rel="alternate" type="application/rss+xml" title="LLM Selected News (merged, English)" href="feeds/llm-news-all.en.xml">
 <link rel="alternate" type="application/rss+xml" title="LLM 免费额度 · 新活动与新额度变化" href="feeds/llm-intel-changes.xml">
 <link rel="alternate" type="application/rss+xml" title="LLM 情报周报" href="feeds/llm-weekly.xml">
 <link rel="alternate" type="application/rss+xml" title="LLM 情报月报" href="feeds/llm-monthly.xml">
@@ -320,6 +320,15 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     cursor: pointer; touch-action: manipulation;
   }
   .vendor-opt:hover { background: var(--surface-subtle); }
+  .vendor-modes { display:grid; grid-template-columns:1fr 1fr; gap:var(--sp-4); }
+  .vendor-modes .vendor-opt { justify-content:center; }
+  .vendor-entry { display:flex; align-items:center; gap:var(--sp-4); }
+  .vendor-entry .vendor-opt { flex:1; min-width:0; }
+  .vendor-follow { flex:none; min-height:var(--sp-40); padding:var(--sp-4) var(--sp-8); border:1px solid var(--line); border-radius:var(--rd-control); background:var(--surface); color:var(--muted); font:inherit; font-size:var(--fs-xs); cursor:pointer; }
+  .vendor-follow[aria-pressed="true"] { color:var(--accent); border-color:var(--accent-line); background:var(--accent-soft); }
+  .vendor-follow:hover { border-color:var(--accent); }
+  .vendor-modes button:disabled { color:var(--muted); cursor:not-allowed; }
+  @media (pointer:coarse) { .vendor-follow, .vendor-entry .vendor-opt, .vendor-modes .vendor-opt { min-height:var(--sp-48); } }
   .vendor-opt[aria-pressed="true"] {
     background: var(--accent-soft); color: var(--accent); font-weight: 600;
   }
@@ -355,11 +364,9 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
 
   /* 仅在有筛选条件时才显现的紧凑状态条 */
   .notice-filter { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--sp-8); margin: 0 0 var(--sp-8); color:var(--muted); font-size:var(--fs-sm); }
-  .notice-filter label { cursor:pointer; display:inline-flex; gap:var(--sp-6); align-items:center; min-height:var(--sp-24); }
-  .notice-filter input { accent-color:var(--accent); }
-  .notice-filter summary { cursor:pointer; min-height:var(--sp-24); }
-  .notice-filter details:not([open]) .notice-options { display:none; }
-  .notice-options { display:flex; flex-wrap:wrap; gap:var(--sp-16); align-items:center; }
+  .notice-filter[hidden], #single-rss-actions[hidden] { display:none; }
+  .extra-toggle { display:inline-flex; align-items:center; gap:var(--sp-4); min-height:var(--sp-24); cursor:pointer; white-space:nowrap; }
+  .extra-toggle input { accent-color:var(--accent); margin:0; }
   .row-kind { color:var(--muted); font-size:var(--fs-xs); white-space:nowrap; margin-inline-end:var(--sp-6); }
   .active-bar {
     display: flex; align-items: center; gap: var(--sp-8); flex-wrap: wrap;
@@ -924,7 +931,6 @@ try { applyTheme(localStorage.getItem('fli-theme')); } catch (e) {}
     .reader-body th, .reader-body td { padding: var(--sp-4) var(--sp-6); }
   }
   @media (pointer: coarse) {
-    .notice-filter label { min-height: var(--sp-48); }
     .btn, .chip, .scope-tab { min-height: 36px; }
     .reader-close, .reader-step, .reader-lang button { min-height: 34px; }
     .search-kbd { display: none; }
@@ -1117,14 +1123,15 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
           </svg>
         </summary>
         <div class="nav-rss-panel" id="subscribe-panel">
-          <div class="nav-rss-title" id="sub-label">全厂商合并流</div>
+          <div class="nav-rss-title" id="sub-label">全厂商精选资讯</div>
           <code class="nav-rss-url" id="feed-url">./feeds/llm-news-all.xml</code>
-          <div class="nav-rss-actions">
+          <div class="nav-rss-actions" id="single-rss-actions">
             <button type="button" class="btn primary" id="copy-btn" data-copy-target="feed-url">复制地址</button>
             <a class="btn" id="subscribe-link" href="./feeds/llm-news-all.xml">打开 RSS</a>
           </div>
+          <button type="button" class="btn" id="follow-opml" hidden>导出关注厂商 OPML</button>
           <div class="nav-rss-links">
-            <a href="./rss/">全部 34 家 RSS</a>
+            <a href="./rss/">所有 RSS</a>
             <a href="https://github.com/rockbenben/free-llm-intel/blob/main/llm-news-feeds.opml" target="_blank" rel="noopener noreferrer">OPML</a>
             <a href="./feeds/llm-weekly.xml">周报 RSS</a>
           </div>
@@ -1189,6 +1196,7 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
           <details class="vendor-picker" id="vendor-picker">
             <summary id="vendor-picker-label">全部厂商 <span aria-hidden="true">▾</span></summary>
             <div class="vendor-panel">
+              <div class="vendor-modes" id="vendor-modes"><button type="button" class="vendor-opt" id="all-vendors">全部厂商</button><button type="button" class="vendor-opt" id="followed-vendors">仅关注</button></div>
               <input type="search" id="vendor-q" name="vendor-q" placeholder="筛选厂商…" autocomplete="off" aria-label="筛选厂商列表">
               <div class="vendor-list" id="vendor-list"></div>
             </div>
@@ -1211,8 +1219,7 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
 
     <div class="pane" id="pane-news" role="tabpanel" aria-labelledby="tab-news" tabindex="0">
       <div class="notice-filter" id="notice-filter" hidden>
-        <details id="notice-options"><summary>内容筛选</summary><div class="notice-options"><label><input type="checkbox" id="include-notices"> 服务公告</label><label><input type="checkbox" id="include-company"> 企业动态</label></div></details>
-        <span id="notice-count" class="notice-count" role="status" aria-live="polite"></span>
+        <label class="extra-toggle"><input type="checkbox" id="include-extras"> <span id="extra-label">显示非精选</span></label><span id="notice-count" class="notice-count" role="status" aria-live="polite"></span>
       </div>
       <div id="msg" class="msg" role="status" aria-live="polite" data-loading="加载中…">加载中…</div>
       <div class="stream" id="items"></div>
@@ -1220,7 +1227,7 @@ footer.site-footer .footer-links a:hover { color: var(--accent); }
 <noscript>
   <section aria-label="最新厂商动态">
     <p>最新厂商动态（核实截至 2026-12-26 · 36 家官方动态 · 302 个原厂发布 · 147 条政策异动 · 88 家档案）：</p>
-    <ul><li><span>2026-12-25</span> · <a href="vendors/deepseek/">DeepSeek</a>：<a href="https://api-docs.deepseek.com/zh-cn/updates/#%E6%97%B6%E9%97%B4-2026-12-25" rel="noopener noreferrer">Search API 支持图片搜索</a></li><li><span>2026-12-24</span> · <a href="vendors/xiaomi_mimo/">小米 MiMo</a>：<a href="https://mimo.mi.com/docs/zh-CN/updates/feature/platform#v2282026-12-24" rel="noopener noreferrer">服务支持体系升级：在线咨询与工单中心功能上线</a></li><li><span>2026-12-24</span> · <a href="vendors/aws_bedrock/">Amazon Bedrock</a>：<a href="https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/" rel="noopener noreferrer">在 Amazon Bedrock AgentCore 中为您的 AI 代理引入第三方护栏</a></li><li><span>2026-12-23</span> · <a href="vendors/sensetime_sensenova/">商汤 SenseNova 日日新</a>：<a href="https://www.sensetime.com/cn/news/sensenova-decision-4b-open-source-20261224-1518" rel="noopener noreferrer">商汤开源 SenseNova Decision 4B：让 AI 决策更快、更准、更省</a></li><li><span>2026-12-23</span> · <a href="vendors/openai/">OpenAI</a>：<a href="https://openai.com/index/surprising-agent-behavior-in-eim1" rel="noopener noreferrer">献给另一台机器的十四行诗</a></li><li><span>2026-12-23</span> · <a href="vendors/openai/">OpenAI</a>：<a href="https://openai.com/index/animating-worlds" rel="noopener noreferrer">动画世界</a></li><li><span>2026-12-23</span> · <a href="vendors/fireworks_ai/">Fireworks AI</a>：<a href="https://fireworks.ai/blog/open-models-are-rapidly-changing-the-economics-of-building-ai-agents/" rel="noopener noreferrer">开放模型正在迅速改变构建人工智能代理的经济性</a></li><li><span>2026-12-22</span> · <a href="vendors/xai_grok/">xAI Grok</a>：<a href="https://grok.com/news/how-we-built-grok-android" rel="noopener noreferrer">让智能体有序协作：一个月内为 Android 完成 6,806 个 PR</a></li><li><span>2026-12-22</span> · <a href="vendors/openai/">OpenAI</a>：<a href="https://openai.com/index/openai-safety-cases-update" rel="noopener noreferrer">OpenAI 安全案例方法的更新</a></li><li><span>2026-12-22</span> · <a href="vendors/openai/">OpenAI</a>：<a href="https://openai.com/index/chatgpt-financial-services-updates" rel="noopener noreferrer">借助 GPT-6.3 Astra，新的金融服务 ChatGPT 变得更加智能</a></li><li><span>2026-12-22</span> · <a href="vendors/moonshot_kimi/">月之暗面 Kimi</a>：<a href="https://www.kimi.com/blog/kimi-k3-2-flash" rel="noopener noreferrer">Kimi K3.2 Flash</a></li><li><span>2026-12-22</span> · <a href="vendors/mistral/">Mistral AI</a>：<a href="https://mistral.ai/news/mistral-discovery/" rel="noopener noreferrer">Mistral 发现：科学家手中的前沿人工智能</a></li><li><span>2026-12-22</span> · <a href="vendors/fireworks_ai/">Fireworks AI</a>：<a href="https://fireworks.ai/research/privacy-by-design-fireworks-approach-to-the-dangers-of-context-corruption/" rel="noopener noreferrer">隐私设计：Fireworks 应对上下文损坏危险的方法</a></li><li><span>2026-12-22</span> · <a href="vendors/fireworks_ai/">Fireworks AI</a>：<a href="https://fireworks.ai/blog/flex-spot-generally-available/" rel="noopener noreferrer">Flex 和 Spot 推理现已全面上市，让始终在线的智能变得经济实惠</a></li><li><span>2026-12-22</span> · <a href="vendors/deepinfra/">DeepInfra</a>：<a href="https://deepinfra.com/blog/open-source-api-providers-zero-data-retention" rel="noopener noreferrer">开放权重模型 API 的零数据留存政策对比（2027）</a></li><li><span>2026-12-22</span> · <a href="vendors/deepinfra/">DeepInfra</a>：<a href="https://deepinfra.com/blog/build-ai-agent-sandbox-per-customer" rel="noopener noreferrer">为每位客户分配独立沙箱：在 DeepInfra 上构建 CRM 智能体</a></li><li><span>2026-12-22</span> · <a href="vendors/cohere/">Cohere</a>：<a href="https://cohere.com/blog/from-ai-agents-to-human-agency" rel="noopener noreferrer">从 AI 智能体到人的自主性：2027 年值得关注的四大趋势</a></li><li><span>2026-12-22</span> · <a href="vendors/aws_bedrock/">Amazon Bedrock</a>：<a href="https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/" rel="noopener noreferrer">Zuora 关闭了代理优化循环：使用 Amazon Bedrock AgentCore 和 Amazon SageMaker AI 转变代理 RL 的生产跟踪</a></li><li><span>2026-12-22</span> · <a href="vendors/aws_bedrock/">Amazon Bedrock</a>：<a href="https://aws.amazon.com/blogs/machine-learning/introducing-migrating-evaluators-to-agentcore-skill-automated-migration-of-custom-evaluators-to-amazon-bedrock-agentcore/" rel="noopener noreferrer">介绍将评估器迁移到 AgentCore 技能：将自定义评估器自动迁移到 Amazon Bedrock AgentCore</a></li><li><span>2026-12-22</span> · <a href="vendors/aws_bedrock/">Amazon Bedrock</a>：<a href="https://aws.amazon.com/blogs/machine-learning/how-sap-post-trained-amazon-nova-for-abap-and-proprietary-enterprise-code-with-amazon-nova-forge/" rel="noopener noreferrer">SAP 如何使用 Amazon Nova Forge 对 Amazon Nova 进行 ABAP 和专有企业代码的后训练</a></li></ul>
+    <ul><li><span>2026-12-25</span> · <a href="vendors/deepseek/">DeepSeek</a>：<a href="https://api-docs.deepseek.com/zh-cn/updates/#%E6%97%B6%E9%97%B4-2026-12-25" rel="noopener noreferrer">Search API 支持图片搜索</a></li><li><span>2026-12-24</span> · <a href="vendors/aws_bedrock/">Amazon Bedrock</a>：<a href="https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/" rel="noopener noreferrer">在 Amazon Bedrock AgentCore 中为您的 AI 代理引入第三方护栏</a></li><li><span>2026-12-23</span> · <a href="vendors/sensetime_sensenova/">商汤 SenseNova 日日新</a>：<a href="https://www.sensetime.com/cn/news/sensenova-decision-4b-open-source-20261224-1518" rel="noopener noreferrer">商汤开源 SenseNova Decision 4B：让 AI 决策更快、更准、更省</a></li><li><span>2026-12-23</span> · <a href="vendors/openai/">OpenAI</a>：<a href="https://openai.com/index/surprising-agent-behavior-in-eim1" rel="noopener noreferrer">献给另一台机器的十四行诗</a></li><li><span>2026-12-23</span> · <a href="vendors/openai/">OpenAI</a>：<a href="https://openai.com/index/animating-worlds" rel="noopener noreferrer">动画世界</a></li><li><span>2026-12-23</span> · <a href="vendors/fireworks_ai/">Fireworks AI</a>：<a href="https://fireworks.ai/blog/open-models-are-rapidly-changing-the-economics-of-building-ai-agents/" rel="noopener noreferrer">开放模型正在迅速改变构建人工智能代理的经济性</a></li><li><span>2026-12-22</span> · <a href="vendors/xai_grok/">xAI Grok</a>：<a href="https://grok.com/news/how-we-built-grok-android" rel="noopener noreferrer">让智能体有序协作：一个月内为 Android 完成 6,806 个 PR</a></li><li><span>2026-12-22</span> · <a href="vendors/openai/">OpenAI</a>：<a href="https://openai.com/index/openai-safety-cases-update" rel="noopener noreferrer">OpenAI 安全案例方法的更新</a></li><li><span>2026-12-22</span> · <a href="vendors/openai/">OpenAI</a>：<a href="https://openai.com/index/chatgpt-financial-services-updates" rel="noopener noreferrer">借助 GPT-6.3 Astra，新的金融服务 ChatGPT 变得更加智能</a></li><li><span>2026-12-22</span> · <a href="vendors/moonshot_kimi/">月之暗面 Kimi</a>：<a href="https://www.kimi.com/blog/kimi-k3-2-flash" rel="noopener noreferrer">Kimi K3.2 Flash</a></li><li><span>2026-12-22</span> · <a href="vendors/mistral/">Mistral AI</a>：<a href="https://mistral.ai/news/mistral-discovery/" rel="noopener noreferrer">Mistral 发现：科学家手中的前沿人工智能</a></li><li><span>2026-12-22</span> · <a href="vendors/fireworks_ai/">Fireworks AI</a>：<a href="https://fireworks.ai/research/privacy-by-design-fireworks-approach-to-the-dangers-of-context-corruption/" rel="noopener noreferrer">隐私设计：Fireworks 应对上下文损坏危险的方法</a></li><li><span>2026-12-22</span> · <a href="vendors/fireworks_ai/">Fireworks AI</a>：<a href="https://fireworks.ai/blog/flex-spot-generally-available/" rel="noopener noreferrer">Flex 和 Spot 推理现已全面上市，让始终在线的智能变得经济实惠</a></li><li><span>2026-12-22</span> · <a href="vendors/deepinfra/">DeepInfra</a>：<a href="https://deepinfra.com/blog/open-source-api-providers-zero-data-retention" rel="noopener noreferrer">开放权重模型 API 的零数据留存政策对比（2027）</a></li><li><span>2026-12-22</span> · <a href="vendors/deepinfra/">DeepInfra</a>：<a href="https://deepinfra.com/blog/build-ai-agent-sandbox-per-customer" rel="noopener noreferrer">为每位客户分配独立沙箱：在 DeepInfra 上构建 CRM 智能体</a></li><li><span>2026-12-22</span> · <a href="vendors/cohere/">Cohere</a>：<a href="https://cohere.com/blog/from-ai-agents-to-human-agency" rel="noopener noreferrer">从 AI 智能体到人的自主性：2027 年值得关注的四大趋势</a></li><li><span>2026-12-22</span> · <a href="vendors/aws_bedrock/">Amazon Bedrock</a>：<a href="https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/" rel="noopener noreferrer">Zuora 关闭了代理优化循环：使用 Amazon Bedrock AgentCore 和 Amazon SageMaker AI 转变代理 RL 的生产跟踪</a></li><li><span>2026-12-22</span> · <a href="vendors/aws_bedrock/">Amazon Bedrock</a>：<a href="https://aws.amazon.com/blogs/machine-learning/introducing-migrating-evaluators-to-agentcore-skill-automated-migration-of-custom-evaluators-to-amazon-bedrock-agentcore/" rel="noopener noreferrer">介绍将评估器迁移到 AgentCore 技能：将自定义评估器自动迁移到 Amazon Bedrock AgentCore</a></li><li><span>2026-12-22</span> · <a href="vendors/aws_bedrock/">Amazon Bedrock</a>：<a href="https://aws.amazon.com/blogs/machine-learning/how-sap-post-trained-amazon-nova-for-abap-and-proprietary-enterprise-code-with-amazon-nova-forge/" rel="noopener noreferrer">SAP 如何使用 Amazon Nova Forge 对 Amazon Nova 进行 ABAP 和专有企业代码的后训练</a></li><li><span>2026-12-22</span> · <a href="vendors/aws_bedrock/">Amazon Bedrock</a>：<a href="https://aws.amazon.com/blogs/machine-learning/from-keywords-to-intent-how-nice-one-built-ai-powered-arabic-product-search-on-amazon-bedrock/" rel="noopener noreferrer">从关键词到意图：Nice One 如何在 Amazon Bedrock 上构建人工智能驱动的阿拉伯语产品搜索</a></li></ul>
     <p>静态情报入口：<a href="releases/">模型发布雷达</a> · <a href="digests/">周报与月报</a> · <a href="changes/">政策异动</a> · <a href="vendors/">厂商档案</a> · <a href="rss/">RSS 中心</a> · <a href="free-api/">免费 API 对比</a> · <a href="methodology/">核查方法</a> · <a href="en/" lang="en">English</a> · <a href="llms.txt">llms.txt</a></p>
   </section>
 </noscript>
@@ -1343,7 +1350,10 @@ var FLI = (function () {
     return (rankMap && typeof rankMap[id] === 'number') ? rankMap[id] : Infinity;
   }
 
-  function vendorKey(it) { return it.vendorId || it.vendor || UNKNOWN; }
+  function vendorKey(it) {
+    // Keep display-only RSS groups outside the namespace of saved vendor IDs.
+    return it.vendorId || 'unmapped:' + (it.feed || it.vendor || UNKNOWN);
+  }
 
   function vendorList(all, rankMap) {
     var seen = Object.create(null), list = [];
@@ -1366,8 +1376,10 @@ var FLI = (function () {
 
   function visible(all, vendor, q, digest, cap) {
     var ql = (q || '').toLowerCase();
+    // Older lists with display names alone support direct name selection.
+    var byName = vendor !== null && all.every(function(it) { return !it.vendorId && !it.feed; });
     var rows = all.filter(function (it) {
-      if (vendor !== null && vendorKey(it) !== vendor) return false;
+      if (vendor !== null && vendorKey(it) !== vendor && !(byName && it.vendor === vendor)) return false;
       var hay = ((it.title || '') + ' ' + (it.orig || '') + ' ' + (it.vendor || '')).toLowerCase();
       if (ql && hay.indexOf(ql) < 0) return false;
       return true;
@@ -2010,11 +2022,13 @@ var FLI = (function () {
   var QUOTAS = 'feeds/quotas.json';
   var RENDER_CHUNK = 160;
   var CACHE_MAX = 14 * 24 * 3600e3;
+  // Pre-classification caches cannot distinguish complete and selected feeds.
+  var NEWS_CACHE_SCHEMA = 2;
 
   var state = {
-    all: [], articleRows: null, brands: {}, feeds: {}, rank: {},
+    all: [], articleRows: null, brands: {}, feeds: {}, selectedFeeds: {}, rank: {},
     vendor: null, q: '', shown: RENDER_CHUNK, rows: [],
-    vendorQuery: '', cache: null, currentView: 'news', currentScope: 'news', includeNotices: false, includeCompany: false
+    vendorQuery: '', cache: null, currentView: 'news', currentScope: 'news', followed: new Set(), followOnly: false, includeExtras: false, limitedFeed: false, articleError: null
   };
 
   var el = {
@@ -2024,9 +2038,9 @@ var FLI = (function () {
     count: document.getElementById('count'),
     msg: document.getElementById('msg'),
     noticeFilter: document.getElementById('notice-filter'),
-    includeNotices: document.getElementById('include-notices'),
-    includeCompany: document.getElementById('include-company'),
     noticeCount: document.getElementById('notice-count'),
+    includeExtras: document.getElementById('include-extras'),
+    extraLabel: document.getElementById('extra-label'),
     q: document.getElementById('q'),
     moreWrap: document.getElementById('more-wrap'),
     moreBtn: document.getElementById('more-btn'),
@@ -2037,6 +2051,10 @@ var FLI = (function () {
     vendorPickerLabel: document.getElementById('vendor-picker-label'),
     vendorQ: document.getElementById('vendor-q'),
     vendorList: document.getElementById('vendor-list'),
+    allVendors: document.getElementById('all-vendors'),
+    followedVendors: document.getElementById('followed-vendors'),
+    followOpml: document.getElementById('follow-opml'),
+    rssActions: document.getElementById('single-rss-actions'),
     rssMenu: document.getElementById('rss-menu'),
     feedUrl: document.getElementById('feed-url'),
     sub: document.getElementById('subscribe-link'),
@@ -2178,11 +2196,14 @@ var FLI = (function () {
       if (!raw) return null;
       var o = JSON.parse(raw);
       if (!o || typeof o.taken !== 'number' || Date.now() - o.taken > CACHE_MAX) return null;
+      if ((key === 'articles' || key === 'vendors') && o.schema !== NEWS_CACHE_SCHEMA) return null;
       return o;
     } catch (e) { return null; }
   }
   function cacheWrite(key, data) {
-    try { localStorage.setItem('fli-index:' + key, JSON.stringify({ taken: Date.now(), data: data })); } catch (e) {}
+    var record = { taken: Date.now(), data: data };
+    if (key === 'articles' || key === 'vendors') record.schema = NEWS_CACHE_SCHEMA;
+    try { localStorage.setItem('fli-index:' + key, JSON.stringify(record)); } catch (e) {}
   }
   function cacheAgeLabel(o) { return FLI.cacheAgeLabel(o.taken, Date.now()); }
   function cacheSuffix(c) {
@@ -2206,27 +2227,96 @@ var FLI = (function () {
   }
 
   function mapRow(r) { return FLI.mapRow(r, state.brands, state.feeds); }
-  function vendorList() { return FLI.vendorList(state.all, state.rank); }
+  function vendorList() {
+    var list = FLI.vendorList(state.all, state.rank);
+    var present = new Set(list.map(function(v) { return v.key; }));
+    Object.keys(state.feeds).forEach(function(id) {
+      if (!present.has(id)) list.push({key:id, id:id, name:state.brands[id] || id, feed:state.feeds[id], n:0});
+    });
+    state.followed.forEach(function(id) {
+      if (!list.some(function(v) { return v.key === id; })) list.push({key:id, id:id, name:(state.brands[id] || id) + '（暂不可用）', feed:'', n:0});
+    });
+    return list;
+  }
+  try {
+    var savedFollowed = JSON.parse(localStorage.getItem('fli-followed-vendors') || '[]');
+    if (Array.isArray(savedFollowed)) state.followed = new Set(savedFollowed.filter(function(id) { return typeof id === 'string' && /^[a-z0-9_-]+$/i.test(id); }));
+    state.followOnly = state.followed.size > 0 && localStorage.getItem('fli-follow-only') === '1';
+    state.includeExtras = localStorage.getItem('fli-include-extras') === '1';
+  } catch (e) {}
+  function saveFollowPreferences() {
+    try {
+      localStorage.setItem('fli-followed-vendors', JSON.stringify(Array.from(state.followed)));
+      localStorage.setItem('fli-follow-only', state.followOnly ? '1' : '0');
+      localStorage.setItem('fli-include-extras', state.includeExtras ? '1' : '0');
+    } catch (e) {}
+  }
+  function inVendorScope(key) {
+    return state.vendor !== null ? key === state.vendor : !state.followOnly || state.followed.has(key);
+  }
+  function vendorFeed(v) {
+    return state.includeExtras ? v.feed : (state.selectedFeeds[v.key] || '');
+  }
+  function followedFeeds() {
+    return vendorList().filter(function(v) { return v.id && state.followed.has(v.id) && vendorFeed(v); });
+  }
+  el.includeExtras.checked = state.includeExtras;
+  el.includeExtras.addEventListener('change', function() {
+    state.includeExtras = el.includeExtras.checked;
+    saveFollowPreferences(); updateSubscribe(); renderNews(true);
+  });
+  function xmlAttr(value) {
+    return String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  el.followOpml.addEventListener('click', function() {
+    var entries = followedFeeds();
+    if (!entries.length || entries.length !== state.followed.size) return;
+    var body = entries.map(function(v) {
+      var name = xmlAttr(v.name + (state.includeExtras ? ' · 完整动态' : ' · 精选资讯')), url = xmlAttr(new URL(vendorFeed(v), location.href).href);
+      return '<outline type="rss" text="' + name + '" title="' + name + '" xmlUrl="' + url + '"/>';
+    }).join('\n');
+    var file = new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n<opml version="2.0"><head><title>Free LLM Intel · 关注厂商</title></head><body>\n' + body + '\n</body></opml>'], {type:'text/x-opml+xml;charset=utf-8'});
+    var url = URL.createObjectURL(file), a = document.createElement('a');
+    a.href = url; a.download = 'free-llm-intel-followed-' + (state.includeExtras ? 'complete' : 'selected') + '.opml'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+  });
 
   function updateSubscribe() {
     if (!el.feedUrl || !el.sub || !el.subLabel) return;
+    var subscriptions = followedFeeds();
+    el.followOpml.hidden = !state.followed.size;
+    el.followOpml.disabled = subscriptions.length !== state.followed.size;
+    el.followOpml.textContent = el.followOpml.disabled ? '部分关注源暂不可用' : '导出关注厂商 OPML（' + (state.includeExtras ? '完整' : '精选') + '）';
+    el.rssActions.hidden = false;
+    el.feedUrl.hidden = false;
     if (state.currentView === 'news' && state.currentScope === 'changes') {
       var curl = new URL(CHANGES_FEED, location.href).href;
       el.feedUrl.textContent = curl;
       el.sub.setAttribute('href', curl);
       el.sub.textContent = '打开变化流';
-      el.subLabel.textContent = '政策与额度变化流';
+      el.subLabel.textContent = '全部厂商政策与额度变化流';
       return;
     }
     var url = new URL(FEED, location.href).href;
     var label = '打开 RSS';
-    var subDesc = '全厂商合并流';
+    var subDesc = '全厂商精选资讯';
+    if (state.vendor === null && state.followOnly) {
+      el.rssActions.hidden = true;
+      el.feedUrl.hidden = true;
+      el.subLabel.textContent = '关注厂商 · ' + (state.includeExtras ? '完整动态' : '精选资讯') + '（导出 OPML）';
+      return;
+    }
     if (state.vendor !== null) {
       var v = vendorList().find(function (x) { return x.key === state.vendor; });
-      if (v && v.feed) {
-        url = v.feed;
+      if (v && vendorFeed(v)) {
+        url = vendorFeed(v);
         label = '打开单源';
-        subDesc = v.name + ' 单源';
+        subDesc = v.name + ' · ' + (state.includeExtras ? '完整动态' : '精选资讯');
+      } else if (v) {
+        el.rssActions.hidden = true;
+        el.feedUrl.hidden = true;
+        el.subLabel.textContent = v.name + ' · 当前订阅源暂不可用';
+        return;
       }
     }
     el.feedUrl.textContent = url;
@@ -2246,19 +2336,13 @@ var FLI = (function () {
     var list = vendorList();
     var q = state.vendorQuery.trim().toLowerCase();
     var currentName = activeVendorName();
-    el.vendorPicker.dataset.active = state.vendor !== null ? 'true' : 'false';
-    el.vendorPickerLabel.textContent = (currentName || '全部厂商') + ' ▾';
-
+    el.vendorPicker.dataset.active = state.vendor !== null || state.followOnly ? 'true' : 'false';
+    el.vendorPickerLabel.textContent = (currentName || (state.followOnly ? '仅关注 (' + state.followed.size + ')' : '全部厂商')) + ' ▾';
+    el.allVendors.setAttribute('aria-pressed', String(state.vendor === null && !state.followOnly));
+    el.followedVendors.setAttribute('aria-pressed', String(state.vendor === null && state.followOnly));
+    el.followedVendors.textContent = '仅关注 (' + state.followed.size + ')';
+    el.followedVendors.disabled = state.followed.size === 0;
     el.vendorList.replaceChildren();
-    if (!q) {
-      var allBtn = document.createElement('button');
-      allBtn.type = 'button';
-      allBtn.className = 'vendor-opt';
-      allBtn.setAttribute('aria-pressed', String(state.vendor === null));
-      allBtn.textContent = '全部厂商';
-      allBtn.onclick = function () { selectVendor(null); el.vendorPicker.open = false; };
-      el.vendorList.appendChild(allBtn);
-    }
     list.forEach(function (v) {
       if (q && (v.name + ' ' + v.id).toLowerCase().indexOf(q) < 0) return;
       var b = document.createElement('button');
@@ -2276,9 +2360,37 @@ var FLI = (function () {
         selectVendor(state.vendor === v.key ? null : v.key);
         el.vendorPicker.open = false;
       };
-      el.vendorList.appendChild(b);
+      var entry = document.createElement('div');
+      entry.className = 'vendor-entry';
+      entry.appendChild(b);
+      if (v.id) {
+        var follow = document.createElement('button');
+        follow.type = 'button'; follow.className = 'vendor-follow';
+        var selected = state.followed.has(v.key);
+        follow.textContent = selected ? '已关注' : '关注';
+        follow.setAttribute('aria-pressed', String(selected));
+        follow.setAttribute('aria-label', (selected ? '取消关注 ' : '关注 ') + v.name);
+        follow.onclick = function(ev) {
+          ev.stopPropagation(); // The row is rebuilt below; do not treat the detached click as outside the picker.
+          if (state.followed.has(v.key)) state.followed.delete(v.key); else state.followed.add(v.key);
+          if (!state.followed.size) state.followOnly = false;
+          var scrollPosition = el.vendorList.scrollTop;
+          saveFollowPreferences(); renderFeedActiveScope(); renderVendorPicker(); updateSubscribe();
+          el.vendorList.scrollTop = scrollPosition;
+          var replacement = Array.from(el.vendorList.querySelectorAll('.vendor-entry')).find(function(row) { return row.querySelector('.vendor-opt').dataset.vendor === v.key; });
+          if (replacement) replacement.querySelector('.vendor-follow').focus({preventScroll:true});
+        };
+        entry.appendChild(follow);
+      }
+      el.vendorList.appendChild(entry);
     });
   }
+  function setFollowOnly(only) {
+    state.followOnly = only && state.followed.size > 0;
+    saveFollowPreferences(); selectVendor(null); el.vendorPicker.open = false;
+  }
+  el.allVendors.onclick = function() { setFollowOnly(false); };
+  el.followedVendors.onclick = function() { setFollowOnly(true); };
 
   function selectVendor(vendorKey) {
     state.vendor = vendorKey;
@@ -2315,11 +2427,11 @@ var FLI = (function () {
   });
 
   function syncFeedActiveBar(matchCount, totalCount, cacheInfo) {
-    var filtered = state.vendor !== null || !!state.q;
+    var filtered = state.vendor !== null || state.followOnly || !!state.q;
     el.activeBar.hidden = !filtered && !(cacheInfo && cacheInfo.age);
-    if (state.vendor !== null) {
+    if (state.vendor !== null || state.followOnly) {
       el.activeVendorTag.hidden = false;
-      el.activeVendorTag.textContent = activeVendorName() + ' ×';
+      el.activeVendorTag.textContent = (state.vendor !== null ? activeVendorName() : '仅关注 (' + state.followed.size + ')') + ' ×';
     } else {
       el.activeVendorTag.hidden = true;
     }
@@ -2329,9 +2441,11 @@ var FLI = (function () {
       : '') + cacheSuffix(cacheInfo);
   }
 
-  el.activeVendorTag.addEventListener('click', function () { selectVendor(null); });
+  el.activeVendorTag.addEventListener('click', function () { if (state.vendor !== null) selectVendor(null); else setFollowOnly(false); });
   el.feedReset.addEventListener('click', function () {
     state.vendor = null;
+    state.followOnly = false;
+    saveFollowPreferences();
     state.q = '';
     el.q.value = '';
     renderVendorPicker();
@@ -2403,7 +2517,7 @@ var FLI = (function () {
     if (it.kind === 'service' || it.kind === 'company') {
       var kindLabel = document.createElement('span');
       kindLabel.className = 'row-kind';
-      kindLabel.textContent = it.kind === 'service' ? '服务公告' : '企业动态';
+      kindLabel.textContent = it.kind === 'service' ? '服务公告' : '企业动态 / 案例';
       titleLine.appendChild(kindLabel);
     }
     titleLine.appendChild(a);
@@ -2449,38 +2563,30 @@ var FLI = (function () {
     return li;
   }
 
-  try {
-    state.includeNotices = localStorage.getItem('fli-include-notices') === '1';
-    var companyPreference = localStorage.getItem('fli-include-company');
-    state.includeCompany = companyPreference === null ? state.includeNotices : companyPreference === '1';
-  } catch (e) {}
-  el.includeNotices.checked = state.includeNotices;
-  el.includeCompany.checked = state.includeCompany;
-  function saveNoticePreferences() {
-    state.includeNotices = el.includeNotices.checked;
-    state.includeCompany = el.includeCompany.checked;
-    try {
-      localStorage.setItem('fli-include-notices', state.includeNotices ? '1' : '0');
-      localStorage.setItem('fli-include-company', state.includeCompany ? '1' : '0');
-    } catch (e) {}
-    renderNews(true);
-  }
-  el.includeNotices.addEventListener('change', saveNoticePreferences);
-  el.includeCompany.addEventListener('change', saveNoticePreferences);
-
   function renderNews(resetShown) {
-    var matches = FLI.visible(state.all, state.vendor, state.q, false, 0);
-    var notices = matches.filter(function(it) { return it.kind === 'service' || it.kind === 'company'; }).length;
+    if (state.articleError) {
+      syncFeedActiveBar(0, 0, null);
+      failArticles(state.articleError);
+      return;
+    }
+    var matches = FLI.visible(state.all, state.vendor, state.q, false, 0).filter(function(it) { return inVendorScope(FLI.vendorKey(it)); });
     var rows = matches.filter(function(it) {
-      return !!state.q || (it.kind === 'service' ? state.includeNotices : it.kind === 'company' ? state.includeCompany : true);
+      // Search is explicit intent, but still obeys the content preference.
+      return it.kind === 'news' || (state.includeExtras && (state.vendor !== null || state.followOnly || !!state.q || state.followed.has(it.vendorId)));
     });
     var hiddenNotices = matches.length - rows.length;
-    el.noticeFilter.hidden = !notices;
-    el.noticeCount.textContent = hiddenNotices ? '已隐藏 ' + hiddenNotices + ' 条公告' : (state.q && notices ? '搜索包含公告' : '');
+    el.noticeFilter.hidden = false;
+    el.includeExtras.checked = state.includeExtras;
+    var scoped = state.vendor !== null || state.followOnly || !!state.q;
+    var canInclude = scoped || state.followed.size > 0;
+    el.includeExtras.disabled = state.limitedFeed || !canInclude;
+    el.extraLabel.textContent = !canInclude ? '关注后可开启' : (scoped ? '显示非精选' : '含关注厂商非精选');
+    el.noticeCount.textContent = state.limitedFeed ? '仅加载精选 RSS' : (hiddenNotices ? '已隐藏 ' + hiddenNotices + ' 条' : (state.includeExtras ? '含公告与案例' : '仅精选'));
+    el.includeExtras.title = state.vendor !== null || state.followOnly || state.q ? '显示当前范围内的服务公告和企业案例' : '全部厂商视图中，仅显示已关注厂商的非精选动态';
     state.rows = rows;
     if (resetShown !== false) state.shown = RENDER_CHUNK;
     var slice = rows.slice(0, Math.min(state.shown, rows.length));
-    var foldBursts = state.vendor === null && !state.q;
+    var foldBursts = state.vendor === null && !state.followOnly && !state.q;
     var groups = FLI.groupByDateAndBurst(slice, { foldBursts: foldBursts, burstLimit: 3 });
 
     var frag = document.createDocumentFragment();
@@ -2533,7 +2639,7 @@ var FLI = (function () {
     }
     syncFeedActiveBar(rows.length, state.all.length, state.cache);
     paintMsg(el.msg, rows.length,
-      hiddenNotices ? '该范围内只有服务公告或企业动态，可勾选上方选项查看。' : ((state.q || state.vendor !== null) ? '没有匹配的动态，换个关键词或重置厂商试试。' : '还没有动态条目——首次巡检后会自动出现。'));
+      hiddenNotices ? '该范围内只有非精选内容，可开启「显示非精选」或选择厂商。' : ((state.q || state.vendor !== null || state.followOnly) ? '没有匹配的动态，换个关键词或重置厂商试试。' : '还没有动态条目——首次巡检后会自动出现。'));
   }
 
   el.moreBtn.addEventListener('click', function () {
@@ -2559,7 +2665,7 @@ var FLI = (function () {
     var all = releasesState.rows || [];
     var ql = state.q.toLowerCase();
     var rows = all.filter(function (r) {
-      if (state.vendor !== null && r[1] !== state.vendor) return false;
+      if (!inVendorScope(r[1])) return false;
       if (ql && (r[2] + ' ' + r[3] + ' ' + r[4]).toLowerCase().indexOf(ql) < 0) return false;
       return true;
     });
@@ -2655,7 +2761,7 @@ var FLI = (function () {
     host.replaceChildren(frag);
     if (state.currentScope === 'releases') syncFeedActiveBar(rows.length, all.length, releasesState.cache);
     paintMsg(document.getElementById('releases-msg'), rows.length,
-      (state.q || state.vendor !== null) ? '没有匹配的模型发布记录，换个关键词或重置厂商试试。' : '还没有模型发布记录——首次巡检后会自动出现。');
+      (state.q || state.vendor !== null || state.followOnly) ? '没有匹配的模型发布记录，换个关键词或重置厂商试试。' : '还没有模型发布记录——首次巡检后会自动出现。');
   }
 
   function loadReleases() {
@@ -2773,7 +2879,7 @@ var FLI = (function () {
     var all = changesState.rows || [];
     var ql = state.q.toLowerCase();
     var rows = all.filter(function (r) {
-      if (state.vendor !== null && r[2] !== state.vendor) return false;
+      if (!inVendorScope(r[2])) return false;
       if (!ql) return true;
       var hay = plain(r[4] + ' ' + r[5] + ' ' + changeNoteText(r[5]) + ' ' + r[3]).toLowerCase();
       return hay.indexOf(ql) >= 0;
@@ -2857,7 +2963,7 @@ var FLI = (function () {
     list.replaceChildren(frag);
     if (state.currentScope === 'changes') syncFeedActiveBar(rows.length, all.length, changesState.cache);
     paintMsg(document.getElementById('changes-msg'), rows.length,
-      (state.q || state.vendor !== null) ? '没有匹配的变化条目，换个关键词或重置厂商试试。' : '还没有变化条目——首次巡检采纳后会自动出现。');
+      (state.q || state.vendor !== null || state.followOnly) ? '没有匹配的变化条目，换个关键词或重置厂商试试。' : '还没有变化条目——首次巡检采纳后会自动出现。');
   }
 
   function loadChanges() {
@@ -3357,10 +3463,46 @@ var FLI = (function () {
   });
 
   // ---- 数据加载与兜底 ----
+  function feedUrl(path, index) {
+    if (!path) return '';
+    try {
+      var url = new URL(path, new URL(index, location.href));
+      return /^https?:$/.test(url.protocol) ? url.href : '';
+    } catch (e) { return ''; }
+  }
+  function sourceVendorId(feed, selfUrl) {
+    if (!feed) return '';
+    var known = Object.keys(state.feeds).find(function (id) { return state.feeds[id] === feed; });
+    if (known) return known;
+    // Only infer an ID from our own per-vendor feed naming convention.
+    // A brand or a matching filename on a different site is insufficient.
+    try {
+      var base = new URL(selfUrl || FEED, location.href);
+      if (!/^https?:$/.test(base.protocol) || !base.pathname.endsWith('/llm-news-all.xml')) return '';
+      var source = new URL(feed, base);
+      var match = /\/llm-news-([a-z0-9_-]+)\.xml$/i.exec(source.pathname);
+      if (match && match[1] !== 'all' && source.href === new URL('llm-news-' + match[1] + '.xml', base).href) {
+        return match[1];
+      }
+    } catch (e) {}
+    return '';
+  }
   function parseFeed(xmlText) {
     var doc = new DOMParser().parseFromString(xmlText, 'application/xml');
     if (doc.getElementsByTagName('parsererror').length) throw new Error('XML 解析失败');
-    var nodes = doc.getElementsByTagName('item');
+    var channel = doc.querySelector('rss > channel');
+    if (!channel || !Array.from(channel.children).some(function (node) {
+      return node.tagName === 'category' && node.getAttribute('domain') === 'feed-scope' &&
+        node.textContent.trim() === 'selected-v1';
+    })) throw new Error('RSS 版本不匹配，无法确认精选范围');
+    // A mirror can serve the feed at a different origin from its canonical
+    // source URLs. Only the channel's own Atom link defines that directory.
+    var selfLink = Array.from(channel.children).find(function(node) {
+      return node.namespaceURI === 'http://www.w3.org/2005/Atom' && node.localName === 'link' &&
+        node.getAttribute('rel') === 'self';
+    });
+    var selfUrl = selfLink && selfLink.getAttribute('href');
+    var nodes = channel.getElementsByTagName('item');
     var out = [];
     function tagText(node, tag) {
       var n = node.getElementsByTagName(tag)[0];
@@ -3370,11 +3512,11 @@ var FLI = (function () {
       var n = nodes[i];
       var src = n.getElementsByTagName('source')[0];
       var brand = src ? (src.textContent || '').trim() : tagText(n, 'category');
-      var feed = src ? (src.getAttribute('url') || '') : '';
+      var feed = src ? feedUrl(src.getAttribute('url'), selfUrl || FEED) : '';
       var title = tagText(n, 'title');
       if (brand && title.indexOf('[' + brand + '] ') === 0) title = title.slice(brand.length + 3);
       out.push({
-        title: title, link: tagText(n, 'link'), vendorId: '',
+        title: title, link: tagText(n, 'link'), vendorId: sourceVendorId(feed, selfUrl),
         date: FLI.fmtDate(tagText(n, 'pubDate')), orig: tagText(n, 'description'),
         vendor: brand || FLI.UNKNOWN, feed: feed,
         kind: Array.from(n.getElementsByTagName('category')).some(function (c) { return c.getAttribute('domain') === 'news-kind' && c.textContent === '服务公告'; }) ? 'service' : (Array.from(n.getElementsByTagName('category')).some(function (c) { return c.getAttribute('domain') === 'news-kind' && c.textContent === '企业动态'; }) ? 'company' : 'news')
@@ -3384,18 +3526,25 @@ var FLI = (function () {
   }
 
   function applyVendors(index) {
-    state.brands = {}; state.feeds = {}; state.rank = {};
+    state.brands = {}; state.feeds = {}; state.selectedFeeds = {}; state.rank = {};
     ((index && index.vendors) || []).forEach(function (v) {
       state.brands[v.id] = v.brand || v.id;
-      state.feeds[v.id] = v.feed || '';
+      state.feeds[v.id] = feedUrl(v.feed, VENDORS);
+      state.selectedFeeds[v.id] = feedUrl(v.feed_selected, VENDORS);
       if (typeof v.rank === 'number') state.rank[v.id] = v.rank;
     });
     if (state.articleRows) state.all = state.articleRows.map(mapRow);
+    else if (state.limitedFeed) state.all.forEach(function(it) {
+      var id = sourceVendorId(it.feed);
+      if (id) { if (state.vendor === FLI.vendorKey(it)) state.vendor = id; it.vendorId = id; it.vendor = state.brands[id] || it.vendor; }
+    });
     renderVendorPicker();
     updateSubscribe();
   }
 
   function applyArticles(data) {
+    state.articleError = null;
+    state.limitedFeed = false;
     state.articleRows = data.articles || [];
     state.all = state.articleRows.map(mapRow);
   }
@@ -3415,9 +3564,9 @@ var FLI = (function () {
     return r.json();
   });
 
+  var vendorCache = cacheRead('vendors');
+  if (vendorCache) applyVendors(vendorCache.data);
   if (bootCache) {
-    var vc = cacheRead('vendors');
-    if (vc) applyVendors(vc.data);
     state.cache = { age: cacheAgeLabel(bootCache), stale: false };
     applyArticles(bootCache.data);
     renderVendorPicker();
@@ -3432,6 +3581,9 @@ var FLI = (function () {
     }
   });
   articlesNet.then(function (data) {
+    if (!Array.isArray(data.articles) || data.articles.some(function(row) {
+      return !Array.isArray(row) || !['news', 'service', 'company'].includes(row[9]);
+    })) throw new Error('文章分类索引版本过旧');
     cacheWrite('articles', data);
     state.cache = null;
     applyArticles(data);
@@ -3442,7 +3594,7 @@ var FLI = (function () {
   }).catch(function () {
     if (bootCache) {
       state.cache = { age: cacheAgeLabel(bootCache), stale: true };
-      renderNews(false);
+      if (state.currentScope === 'news') renderNews(false);
       return;
     }
     return fetch(FEED, { cache: 'no-cache' }).then(function (r) {
@@ -3450,12 +3602,17 @@ var FLI = (function () {
       return r.text();
     }).then(function (txt) {
       state.all = parseFeed(txt);
+      state.articleError = null;
+      state.limitedFeed = true;
       renderVendorPicker();
       updateSubscribe();
-      renderNews(true);
+      if (state.currentScope === 'news') renderNews(true);
     });
-  }).catch(function () {
-    if (!bootCache) failArticles(new Error('网络不可达'));
+  }).catch(function (err) {
+    if (!bootCache) {
+      state.articleError = err;
+      if (state.currentScope === 'news') renderNews(true);
+    }
   });
 
   // ---- 右侧滑出阅读抽屉（含 ↑/↓ 连读 + 独立页 + 历史与焦点守卫） ----

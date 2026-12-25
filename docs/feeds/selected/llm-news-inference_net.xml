@@ -1,0 +1,625 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Inference.net · 精选资讯</title>
+    <link>https://github.com/rockbenben/free-llm-intel</link>
+    <description>仅收录该厂商精选资讯；摘要、站内全文及原文链接，不含服务公告和企业动态。</description>
+    <language>zh-cn</language>
+    <generator>crawler_llm_intel.py (free-llm-intel)</generator>
+    <atom:link href="https://free-llm-intel.aishort.top/feeds/selected/llm-news-inference_net.xml" rel="self" type="application/rss+xml"/>
+    <lastBuildDate>Wed, 16 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>AI 代码安全审查：自动化漏洞扫描指南</title>
+      <link>https://inference.net/guides/ai-code-security-review-and-vulnerability-scanning/</link>
+      <guid isPermaLink="true">https://inference.net/guides/ai-code-security-review-and-vulnerability-scanning/</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：AI Code Security Review: Automated Vulnerability Scanning Guide</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/a8e445f73f72&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/a8e445f73f72&amp;lang=en">English</a></p>
+<p>静态分析工具能抓到简单的 bug。Semgrep 和 CodeQL 会在三秒内标出未参数化的 SQL 查询或泄露的云密钥。</p>
+<p>真正混进生产环境的，几乎从来不是一行代码的模式匹配。而是被破坏的访问控制：新增的 API 端点忘了检查已登录用户是否属于请求中的组织 ID。或者某个 webhook 处理器在主路径上校验密码学签名，却在回退分支上跳过校验。抓到这类 bug，意味着要在认证中间件和安全假设旁边逐行阅读代码 diff。</p>
+<p>然而，大多数把通用 AI 模型硬塞进 pull request 的团队，都会在一个月内把它关掉。要么机器人用 14 条嘈杂的代码风格挑刺淹没每个 pull request，直到工程师们不再理会它；要么消费级模型因为在 diff 里看到了跨站脚本 payload，而拒绝审查一条安全回归测试。</p>
+<h2>两级防御式审查流水线如何工作</h2>
+<p>如果你想让工程师信任自动化的安全评论，就把这条流水线当作编译器的一遍处理，而不是聊天助手。先运行静态分析，这样就不会浪费模型调用去重发现基础的 lint 规则。然后把 AI 审查拆分给两个
+<p><a href="https://inference.net/guides/ai-code-security-review-and-vulnerability-scanning/">Read full article →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Claude Code 定价（2026）：套餐、工作流与开源方案</title>
+      <link>https://inference.net/guides/claude-code-pricing-and-open-source-pass/</link>
+      <guid isPermaLink="true">https://inference.net/guides/claude-code-pricing-and-open-source-pass/</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Claude Code Pricing (2026): Plans, Workflows &amp; Open-Source Pass</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/0920e2212287&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/0920e2212287&amp;lang=en">English</a></p>
+<p>大多数开发者在采用 Claude Code 两周后都会遇到同样的坎。终端循环感觉很快，也确实有用。随后，一个 5 小时滚动上限在重构进行到一半时于下午 2:30 触发，或者一个直接的 API key 在一下午的多文件编辑中累积出一笔惊人的账单。</p>
+<p>Claude Code 本身可以免费安装。真正决定你的工作流速度和每月账单的，是哪些模型来处理会话的各个部分。由于 Inference.net 在 <code>https://api.inference.net/v1/messages</code> 原生实现了 Anthropic Messages 协议，包括流式传输、工具调用、提示缓存和扩展推理，你可以把开放权重模型直接接入 Claude Code，而无需放弃你已经喜欢的终端体验。</p>
+<h2>为每个编码角色匹配合适的模型</h2>
+<p>Claude Code 已经把你的工作分为三个内部角色：用于架构和艰难调试的重量级规划者、用于常规代码编辑的日常主力，以及用于后台 subagent、仓库搜索和日志摘要的快速助手。大多数人把每一个位置都指向同一个昂贵的专有模型。
+<p><a href="https://inference.net/guides/claude-code-pricing-and-open-source-pass/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>开源模型订阅与按 token 付费 API（2026）</title>
+      <link>https://inference.net/guides/open-source-model-subscription-vs-pay-per-token-api/</link>
+      <guid isPermaLink="true">https://inference.net/guides/open-source-model-subscription-vs-pay-per-token-api/</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Open-Source Model Subscription vs. Pay-Per-Token API (2026)</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/db643f65d0e0&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/db643f65d0e0&amp;lang=en">English</a></p>
+<p>每隔几个月，就会有一个团队问：固定费率的模型订阅是否真的比按 token 付费更划算。大多数比较都用一句含糊的&quot;视情况而定&quot;来回避这个问题。当你正在决定下一季度如何配置终端 agent 时，这帮不上太大忙。</p>
+<p>在实践中，订阅和计量 API 是为截然不同的日常工作流而设计的。一旦你看看自己在一周里实际是如何写代码的，正确的选择很快就会变得显而易见。</p>
+<h2>为什么混合模型编码工作流更青睐 Inference Pass</h2>
+<p>如今几乎没人会一整个月只用单一模型。在一个平常的功能开发下午，你会希望用 DeepSeek V4.1 Flash 搜索代码库并快速跑测试循环，用 GLM-5.3 编写日常功能和重构，而当某个架构级 bug 需要认真推理时，则改用 Kimi K3.1 Pro 或 Claude Opus 5.5。</p>
+<p><a href="https://inference.net/subscription/">Inference Pass</a> 正是围绕这种混合工作流而构建的。你无需为三个不同的厂商订阅分别付费，也不必每次
+<p><a href="https://inference.net/guides/open-source-model-subscription-vs-pay-per-token-api/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>面向 DeepSeek 和 Kimi 的 Cline 与 Roo Code API 配置</title>
+      <link>https://inference.net/guides/cline-roo-code-deepseek-kimi-setup/</link>
+      <guid isPermaLink="true">https://inference.net/guides/cline-roo-code-deepseek-kimi-setup/</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Cline and Roo Code API Setup for DeepSeek and Kimi</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/7410830548a3&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/7410830548a3&amp;lang=en">English</a></p>
+<p>通过 <code>https://api.inference.net/v1</code> 上的 <strong>OpenAI Compatible</strong> 提供商，把 Cline 或已有的 Roo Code 安装连接到 DeepSeek V4.1 Flash 1017 与 Kimi K3.1 Pro。按照原文公布的按量计费规则，Inference.net 在所列 token 费率上不加价。两个模型都会自动应用前缀缓存。</p>
+<h2>连接 Cline 或旧版 Roo Code 安装</h2>
+<ol><li>在 VS Code 里打开该扩展的设置。在 Cline 中，于 <strong>API Provider</strong> 下选择 <strong>OpenAI Compatible</strong>。在 Roo Code 中，用该提供商创建一个 API 配置档案。</li><li>把 <code>https://api.inference.net/v1</code> 填作 base URL。从
+<p><a href="https://inference.net/guides/cline-roo-code-deepseek-kimi-setup/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>面向 DeepSeek、Kimi 与 GLM-5.3 的 Cursor API 配置</title>
+      <link>https://inference.net/guides/cursor-deepseek-kimi-glm-setup/</link>
+      <guid isPermaLink="true">https://inference.net/guides/cursor-deepseek-kimi-glm-setup/</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Cursor API Setup for DeepSeek, Kimi, and GLM-5.3</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/d3fd09a50c90&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/d3fd09a50c90&amp;lang=en">English</a></p>
+<p>用 Cursor 的 OpenAI base URL 覆盖设置，即可在受支持的聊天功能中运行 DeepSeek V4.1 Flash 1017、Kimi K3.1 Pro 或 GLM-5.3。把 URL 设为 <code>https://api.inference.net/v1</code>，并用模型准确的 API ID 添加它。</p>
+<h2>配置自定义 OpenAI endpoint</h2>
+<ol><li>在 <a href="https://inference.net/dashboard/api-keys/">API keys</a> 中创建 Inference.net 密钥。打开 <strong>Cursor Settings &gt; Models</strong>，把它粘贴到 <strong>OpenAI API Key</strong> 中。</li><li>启用 <strong>Override OpenAI Base URL</strong>，填入 <code>https://api.inference.net/v1</code>。不要带 <code>/c
+<p><a href="https://inference.net/guides/cursor-deepseek-kimi-glm-setup/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>托管版 Abliterated LLM API：DeepSeek 与 Kimi Cyber</title>
+      <link>https://inference.net/guides/hosted-abliterated-uncensored-llm-api-guide/</link>
+      <guid isPermaLink="true">https://inference.net/guides/hosted-abliterated-uncensored-llm-api-guide/</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Hosted Abliterated LLM API: DeepSeek and Kimi Cyber</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/e7fe8ad5b297&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/e7fe8ad5b297&amp;lang=en">English</a></p>
+<p>Inference.net 托管 DeepSeek V4.1 Flash 1017 Cyber 与 Kimi K3.1 Pro Cyber，用于防御性发现分诊、修复文档撰写等工作。按该指南，两者可用 API key 访问；开放访问不意味着无使用限制。单独列出的特权模型在使用前需要审核。</p>
+<h2>对比开放访问与特权访问</h2>
+<p><strong>abliterated</strong> 一词（有时被描述为 <strong>uncensored</strong>）指的是对模型拒答行为的改动。它并不意味着 API 不受限制。两档访问都适用可接受使用规则。</p>
+<ul><li><strong>开放访问。</strong> 按官方条款，仅在获得授权的防御性任务中调用所列模型。两个模型都使用全局 base URL <code>https://api.inference.net/v1</code>。</li><li><strong>特权访问。</strong> 标记为 <strong>Requires approval</strong> 的目录条目是另一种产品。请在
+<p><a href="https://inference.net/guides/hosted-abliterated-uncensored-llm-api-guide/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>面向开放模型的 OpenAI Responses API 与 Codex CLI</title>
+      <link>https://inference.net/guides/openai-responses-api-open-models-guide/</link>
+      <guid isPermaLink="true">https://inference.net/guides/openai-responses-api-open-models-guide/</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：OpenAI Responses API and Codex CLI for Open Models</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/799c869b6b4b&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/799c869b6b4b&amp;lang=en">English</a></p>
+<p>使用 Inference.net 的 API 密钥，通过 <code>POST https://api.inference.net/v1/responses</code> 调用开放权重模型。首先发送一条简单的 Responses 请求，确认密钥有效且模型可正常访问，再把同样的基础地址和模型标识填入 Codex 命令行工具。</p>
+<h2>选择支持 Responses 的模型</h2>
+<p>这三个模型同时支持 Responses 接口和工具调用功能。表中价格单位为每百万 token 的美元费用。在更换其他模型之前，请先查阅<a href="https://inference.net/models/">模型目录</a>。</p>
+<table><thead><tr><th>API 模型标识</th><th>新输入</th><th>缓存输入</th><th>输出</th></tr></thead><tbody><tr><td><a href="https://inference.net/models/deepseek-v4-1-flash-1017/"><code>deepseek
+<p><a href="https://inference.net/guides/openai-responses-api-open-models-guide/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Batch LLM API 定价与 OpenAI 迁移指南 (2026)</title>
+      <link>https://inference.net/guides/batch-llm-api-pricing-and-migration-guide/</link>
+      <guid isPermaLink="true">https://inference.net/guides/batch-llm-api-pricing-and-migration-guide/</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Batch LLM API Pricing &amp; OpenAI Migration Guide (2026)</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/2d360dd42d2e&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/2d360dd42d2e&amp;lang=en">English</a></p>
+<h2>什么时候异步 JSONL 批处理 比同步 API 更划算</h2>
+<p>同步接口（<code>POST https://api.inference.net/v1/chat/completions</code>）针对交互式延迟和每分钟并发上限做优化。离线流水线不需要亚秒级响应，而撞上同步速率限制又会被迫在客户端搭建复杂的重试队列。</p>
+<p>只要周转时间可以落在几分钟到 24 小时之间，就把工作负载迁到 <a href="https://inference.net/docs/api/async/batch/">Batch API</a>：</p>
+<ol><li><strong>高吞吐的文档抽取：</strong>把 HTML、PDF、发票和产品页解析成经过校验的 JSON 结构定义。</li><li><strong>离线评测与 LLM-as-a-Judge 打分：</strong>一夜之间给成千上万个 提示词变体或标准评估数据集打分。</li><li><strong>合成数据与 微调 数据生成：</strong>大规模生成带标注的分类、QA 或偏好对。</li><li>
+<p><a href="https://inference.net/guides/batch-llm-api-pricing-and-migration-guide/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>面向长上下文 Agent 的 Ergo 1.0 API 指南</title>
+      <link>https://inference.net/guides/ergo-1-0-api-guide/</link>
+      <guid isPermaLink="true">https://inference.net/guides/ergo-1-0-api-guide/</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Ergo 1.0 API Guide for Long-Context Agents</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/8c950c1bece1&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/8c950c1bece1&amp;lang=en">English</a></p>
+<p>对需要在多轮之间反复查阅同一批长文档或仓库的 agent 工作流，请使用 <a href="https://inference.net/models/ergo-1-0/"><code>ergo-1.0</code></a>。Ergo 1.0 具有 <strong>1,048,576 token 的上下文窗口</strong>，在 Inference.net 上每百万 token 的价格为<strong>新输入 $0.90、缓存输入 $0.027、输出 $2.70</strong>，依据 2026 年 12 月 9 日的<a href="https://api.inference.net/v1/models">公开模型目录</a>。</p>
+<h2>为重复上下文做预算</h2>
+<p>Ergo 的缓存输入价格比新输入价格低 97%。对于一组共 1M 输入 token 的请求，其中 900,000 个命中缓存，再加上 100,000 个输出 token，账单为 <strong>$0.3843</strong>：新输入 $0.09、缓存输入 $0.0243、输出 $0.27。不走缓存的
+<p><a href="https://inference.net/guides/ergo-1-0-api-guide/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Kilo Code 配合 DeepSeek、Kimi 和 MiniMax 的配置指南</title>
+      <link>https://inference.net/guides/kilo-code-deepseek-kimi-setup/</link>
+      <guid isPermaLink="true">https://inference.net/guides/kilo-code-deepseek-kimi-setup/</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Kilo Code Setup with DeepSeek, Kimi, and MiniMax</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/8aba98e1bb50&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/8aba98e1bb50&amp;lang=en">English</a></p>
+<p>要在 Kilo Code 中使用 DeepSeek 或 Kimi，请选择 <strong>OpenAI Compatible</strong>，把 <strong>Base URL</strong> 设为 <code>https://api.inference.net/v1</code>，并粘贴你的 Inference.net API key。日常编码任务可以先从 <a href="https://inference.net/models/deepseek-v4-1-flash-1017/"><code>deepseek-v4.1-flash-1017</code></a> 开始。用彼此独立的 profile 比较模型，无需改动你的代码。</p>
+<h2>配置 OpenAI 兼容 provider</h2>
+<ol><li><a href="https://inference.net/dashboard/api-keys/">创建一个 Inference.net API key</a>。在 VS Code 或 JetBrains 中打开 Kilo Code 扩展设置，并添加一个
+<p><a href="https://inference.net/guides/kilo-code-deepseek-kimi-setup/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>使用 Inference.net 配置 LiteLLM Proxy</title>
+      <link>https://inference.net/guides/litellm-proxy-setup/</link>
+      <guid isPermaLink="true">https://inference.net/guides/litellm-proxy-setup/</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：LiteLLM Proxy Setup with Inference.net</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/9272a3baf952&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/9272a3baf952&amp;lang=en">English</a></p>
+<p>LiteLLM Proxy 通过在每个 deployment 中设置 <code>api_base: https://api.inference.net/v1</code> 和 <code>openai/&lt;model-id&gt;</code> 来连接 Inference.net。客户端调用代理的 <code>model_name</code>，LiteLLM 则把 <code>openai/</code> 之后的 ID 转发给 Inference.net。</p>
+<h2>配置 LiteLLM Proxy</h2>
+<p>把下面内容保存为 <code>config.yaml</code>。它暴露五个别名，并让 <code>coding</code> 回退到 <code>minimax</code>（需接受其费率与模型行为差异）。<code>model_info</code> 里的数值是以美元计的<strong>每 token</strong> 价格，来自 2026 年 12 月 9 日的
+<p><a href="https://inference.net/guides/litellm-proxy-setup/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>长上下文 LLM API 成本与缓存测算 (2026 指南)</title>
+      <link>https://inference.net/guides/long-context-llm-api-cost-and-caching-guide/</link>
+      <guid isPermaLink="true">https://inference.net/guides/long-context-llm-api-cost-and-caching-guide/</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Long-Context LLM API Cost &amp; Caching Math (2026 Guide)</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/175457cf686e&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/175457cf686e&amp;lang=en">English</a></p>
+<h2>多轮 token 的二次方公式</h2>
+<p>由于 chat API 是无状态的，第 <code>t</code> 轮会重发你的静态前缀 <code>P</code>（系统提示词、工具声明、仓库地图）再加上之前所有对话轮次和 工具输出。如果每一轮追加 <code>D</code> 个 token 的用户输入、文件片段、测试输出和助手文本，那么第 <code>t</code> 轮发送的输入 token 就是 <code>P + (t - 1) * D</code>。</p>
+<p>跨 <code>N</code> 轮求和，就得到未命中缓存时输入账单的精确驱动项：</p>
+<pre><code class="language-text">Total Input Tokens (uncached) = N * P + D * N * (N - 1) / 2</code></pre>
+<p><code>N * (N - 1) / 2</code> 这一项，就是 128K 和 200K 上下文窗口会在生产环境里让团队猝不及防的原因。看一个具体的 编程智能体会话：</p>
+<ul>
+<p><a href="https://inference.net/guides/long-context-llm-api-cost-and-caching-guide/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>MiniMax M3.1 Flash API 定价</title>
+      <link>https://inference.net/guides/minimax-api-pricing/</link>
+      <guid isPermaLink="true">https://inference.net/guides/minimax-api-pricing/</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：MiniMax API Pricing for M3.1 Flash</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/ed4fcd2eb77b&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/ed4fcd2eb77b&amp;lang=en">English</a></p>
+<p>截至本文所引 2026 年 12 月 9 日公开目录，MiniMax M3.1 Flash 在 Inference.net 上每百万 token 的价格为<strong>新输入 $0.10、缓存输入 $0.005、输出 $0.50</strong>。用 <a href="https://inference.net/models/minimax-m3-1-flash/"><code>minimax-m3.1-flash</code></a> 调用它，上下文窗口为 1,000,000 token，通过 OpenAI 兼容的 Chat Completions API。</p>
+<h2>比较 MiniMax、DeepSeek 和 GLM Flash 的价格</h2>
+<p>价格以美元计，每 1M token，来自 2026 年 12 月 9 日的<a href="https://api.inference.net/v1/models">公开模型目录</a>。</p>
+<table><thead><tr><th>API 模型 ID</th><th>上下文</th><th>新输入</th>
+<p><a href="https://inference.net/guides/minimax-api-pricing/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>自托管 LLM vs Serverless API 成本：盈亏平衡测算</title>
+      <link>https://inference.net/guides/self-host-llm-vs-serverless-api-cost-guide/</link>
+      <guid isPermaLink="true">https://inference.net/guides/self-host-llm-vs-serverless-api-cost-guide/</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Self-Host LLM vs Serverless API Cost: Break-Even Math</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/f008faa3606a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/f008faa3606a&amp;lang=en">English</a></p>
+<h2>为什么利用率决定了自托管 LLM 的经济性</h2>
+<p>租来的 GPU 按挂钟时间计费（平均每月 <code>730</code> 小时），而 serverless API 只按处理过的 token 计费。一旦把日内流量模式放进表格，这一条结构性差异就会推翻几乎所有纸上谈兵的测算。</p>
+<p>真实产品流量很少一天 24 小时都平在 100% 饱和度上。工作时段的高峰、周末的低谷，以及为延迟留的余量（让队列保持短，使 time-to-first-token 依然灵敏），意味着单租户集群在一个月里的平均<strong>利用率通常在 10% 到 30%</strong>。GPU 每闲置一小时，你每百万 token 的有效成本就按比例抬高一分。</p>
+<p><em>关于定价来源：表中的 GPU 小时费率（每 GPU 小时 <code>$1.14</code>、<code>$2.99</code>、<code>$3.99</code>）是 2026 年 12 月用于说明不同利用率敏感性的示例按需云报价，并非 Inference.net 硬件报价。
+<p><a href="https://inference.net/guides/self-host-llm-vs-serverless-api-cost-guide/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>AI 渗透测试 agent 的 API 配置：Strix、PentAGI 与 Fabric</title>
+      <link>https://inference.net/guides/ai-pentesting-agent-api-setup/</link>
+      <guid isPermaLink="true">https://inference.net/guides/ai-pentesting-agent-api-setup/</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：AI Pentesting Agent API Setup: Strix, PentAGI &amp; Fabric</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/b1a581d32e6b&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/b1a581d32e6b&amp;lang=en">English</a></p>
+<h2>核心方案：自主安全智能体 的两层架构</h2>
+<p>把每条侦察命令、日志过滤和 SAST 告警检查都交给前沿推理模型，预算很快就烧光；而把复杂的多服务漏洞利用验证完全押在一个小 flash 模型上，又会漏掉隐蔽的授权链。生产环境里实用的模式是：在一个 Inference.net API 密钥（<code>https://api.inference.net/v1</code>）之后架一套<strong>两层安全智能体 栈</strong>：</p>
+<ul><li><strong>第 1 层（高吞吐分流与批量扫描）：</strong><a href="https://inference.net/models/deepseek-v4-1-flash-1017-cyber/"><code>deepseek-v4.1-flash-1017-cyber</code></a>（每 100 万 token 输入 <code>$0.30</code>、缓存读 <code>$0.007</code>、输出 <code>$1.00</code>，1,040,000 上下文）负责持续的 拉取请求扫
+<p><a href="https://inference.net/guides/ai-pentesting-agent-api-setup/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>面向开放模型的 Anthropic Messages API：配置与定价</title>
+      <link>https://inference.net/guides/anthropic-messages-api-for-open-models/</link>
+      <guid isPermaLink="true">https://inference.net/guides/anthropic-messages-api-for-open-models/</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Anthropic Messages API for Open Models: Setup &amp; Pricing</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/2426f61d8e43&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/2426f61d8e43&amp;lang=en">English</a></p>
+<h2>直接回答：不需要中转层，就能在开放模型上运行 Anthropic SDK 与 Claude Code</h2>
+<p>Inference.net 在 <code>POST https://api.inference.net/v1/messages</code>（以及供仅限美国服务使用的 <code>https://us.api.inference.net/v1/messages</code>）上提供原生的 Anthropic Messages API。任何为 Anthropic SDK 或 Claude Code 构建的工具，都能调用拥有 百万 token 上下文的开放权重模型，包括 <a href="https://inference.net/models/kimi-k3-1-pro/"><code>moonshotai/kimi-k3.1-pro</code></a>、<a href="https://inference.net/models/kimi-k3-1-pro-cyber/"><code>kimi-k3.1-pro-cyber</code></a>、
+<p><a href="https://inference.net/guides/anthropic-messages-api-for-open-models/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>用开放权重模型运行 Claude Code：配置与成本</title>
+      <link>https://inference.net/guides/claude-code-with-open-weight-models/</link>
+      <guid isPermaLink="true">https://inference.net/guides/claude-code-with-open-weight-models/</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Run Claude Code with Open-Weight Models: Setup &amp; Cost</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/962effe7cade&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/962effe7cade&amp;lang=en">English</a></p>
+<h2>直接答案：不用 proxy，把 Claude Code 接到开放权重模型上</h2>
+<p>Inference.net 原生提供 Anthropic Messages API，地址是 <code>POST https://api.inference.net/v1/messages</code>，因此你只要设置 <code>ANTHROPIC_BASE_URL=&quot;https://api.inference.net&quot;</code> 并覆盖 Claude Code 的模型环境变量，就能在 100 万上下文的开放权重模型（<a href="https://inference.net/models/kimi-k3-1-pro/"><code>moonshotai/kimi-k3.1-pro</code></a>、<a href="https://inference.net/models/deepseek-v4-1-flash/"><code>deepseek-v4.1-flash</code></a>、
+<p><a href="https://inference.net/guides/claude-code-with-open-weight-models/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Kimi K3.1 Pro Cyber API 指南：AppSec 与安全 agent</title>
+      <link>https://inference.net/guides/kimi-k3-1-pro-cyber-api-guide/</link>
+      <guid isPermaLink="true">https://inference.net/guides/kimi-k3-1-pro-cyber-api-guide/</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Kimi K3.1 Pro Cyber API Guide: AppSec &amp; Security Agents</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/72b1f8e5a856&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/72b1f8e5a856&amp;lang=en">English</a></p>
+<h2>模型规格与 接口 参考</h2>
+<p><a href="https://inference.net/models/kimi-k3-1-pro-cyber/">Kimi K3.1 Pro Cyber</a>（<code>kimi-k3.1-pro-cyber</code>）是 Moonshot AI 2.8T 参数 混合专家 旗舰模型的安全研究变体，由 Inference.net 托管。它专为经授权的应用安全（AppSec）代码审计、渗透测试、利用链验证、红队演练、CTF 工作流，以及复杂漏洞研究而构建——在这些场景里，标准拒答分类器会打断多轮安全 Agent。</p>
+<p>其架构、1,048,576 token 上下文窗口、1,048,576 最大输出 token、多模态视觉输入与 接口 能力均与标准 Kimi K3.1 Pro 一致，只是针对经授权的安全工作流降低了拒答率。除底层 Kimi K3.1 Pro 架构之外，并未声称另有独立的安全 基准测试 套件。</p>
+<table><thead><tr><th>规格</th><th>取值</th></tr></thead>
+<p><a href="https://inference.net/guides/kimi-k3-1-pro-cyber-api-guide/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>从 Together、Fireworks 与 DeepInfra 迁移到 Inference.net</title>
+      <link>https://inference.net/guides/migrate-from-together-fireworks-deepinfra/</link>
+      <guid isPermaLink="true">https://inference.net/guides/migrate-from-together-fireworks-deepinfra/</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Migrate from Together, Fireworks &amp; DeepInfra to Inference.net</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/c3500f44f108&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/c3500f44f108&amp;lang=en">English</a></p>
+<h2>直接回答：如何从 Together AI、Fireworks AI 或 DeepInfra 迁移出来</h2>
+<p>由于 Together AI、Fireworks AI、DeepInfra 和 Inference.net 都对外提供 OpenAI 兼容的 Chat Completions 接口，迁移只需要改三处：把 <code>base_url</code> 换成 <code>https://api.inference.net/v1</code>（只想要美国托管的话，换成 <code>https://us.api.inference.net/v1</code>），把 <code>api_key</code> 换成你的 <code>INFERENCE_API_KEY</code>，再把 <code>model</code> 更新为从 <code>GET https://api.inference.net/v1/models</code> 查到的、当前有效的 Inference.net 目录 ID。</p>
+<p>在目标模型支持对应能力的前提下，现有 OpenAI Python
+<p><a href="https://inference.net/guides/migrate-from-together-fireworks-deepinfra/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>结构化输出与 HTML 转 JSON 抽取 API 指南</title>
+      <link>https://inference.net/guides/structured-output-json-extraction-api-guide/</link>
+      <guid isPermaLink="true">https://inference.net/guides/structured-output-json-extraction-api-guide/</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Structured Output &amp; HTML-to-JSON Extraction API Guide</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/df7391f7cdb3&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/df7391f7cdb3&amp;lang=en">English</a></p>
+<h2>直接回答：为严格的 JSON 抽取选择合适的模型档位</h2>
+<p>生产环境中的 HTML 转 JSON 与文档抽取流水线，依赖的是与 OpenAI 兼容的 <code>response_format</code>（即 <code>type: &quot;json_schema&quot;</code> 配合 <code>strict: true</code>），这样可以约束输出结构，减少正则清理和重试，但截断及业务语义仍需校验。在 Inference.net 上，按工作负载的复杂度来挑模型档位即可：</p>
+<ul><li><strong>高吞吐的 HTML 转 JSON 抓取：</strong> <a href="https://inference.net/models/schematron-v2-turbo/"><code>inference-net/schematron-v2-turbo</code></a>（输入 <code>$0.03</code> / 输出 <code>$0.15</code>，每百万 token，128K 上下文，最多 8,192 输出）处理
+<p><a href="https://inference.net/guides/structured-output-json-extraction-api-guide/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>面向企业的 Zero Data Retention（ZDR）LLM API 指南</title>
+      <link>https://inference.net/guides/zero-data-retention-llm-api-guide/</link>
+      <guid isPermaLink="true">https://inference.net/guides/zero-data-retention-llm-api-guide/</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Zero Data Retention (ZDR) LLM API Guide for Enterprise</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/e27c601a4ff9&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/e27c601a4ff9&amp;lang=en">English</a></p>
+<h2>直接回答：Zero Data Retention（ZDR）在 Inference.net 上如何运作</h2>
+<p>Inference.net 上的新团队默认就启用 <strong>Zero Data Retention（ZDR）</strong>，遵循我们的 <a href="https://inference.net/zero-data-retention/">Zero Data Retention Policy</a>，不需要先通过企业合同这一关。在符合 ZDR 条件的 Inference.net 托管模型上，客户内容（prompt、消息、图片、工具定义以及生成的输出）只是为了完成这次请求而被短暂处理，不会被记入日志，处理结束后不会保留，也绝不会被用于训练、微调或基准测试模型。</p>
+<p>只有为保障平台安全、运维和计费所必需的操作性元数据会被保留，包括账户与 API key 标识、请求的模型、时间戳、token 计数、延迟、状态与错误码，以及计费记录。需要正式合同条款的团队，可以通过
+<p><a href="https://inference.net/guides/zero-data-retention-llm-api-guide/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>编码 agent 的最佳 LLM API：定价与上下文指南</title>
+      <link>https://inference.net/guides/best-llm-api-for-coding-agents/</link>
+      <guid isPermaLink="true">https://inference.net/guides/best-llm-api-for-coding-agents/</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Best LLM API for Coding Agents: Pricing &amp; Context Guide</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/d73a1cd241c6&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/d73a1cd241c6&amp;lang=en">English</a></p>
+<h2>快速结论：什么样的 LLM API 最适合编码 agent？</h2>
+<p>一个真正好用的编码 agent API，需要五样具体的东西：<strong>1M 级别的上下文</strong>、<strong>足够深的 prompt 缓存折扣</strong>（编码循环每一轮都会重放 80% 到 90% 完全相同的上下文）、<strong>可靠的工具调用</strong>、<strong>同时兼容 OpenAI <code>/v1/chat/completions</code> 与原生 Anthropic <code>/v1/messages</code></strong>，以及覆盖私有源码的、清晰的 <strong>Zero Data Retention（ZDR）</strong> 说明。在 Inference.net 上，<a href="https://inference.net/models/deepseek-v4-1-flash-1017/"><code>deepseek-v4.1-flash-1017</code></a> 是成本最低的全能默认选择：<strong>每
+<p><a href="https://inference.net/guides/best-llm-api-for-coding-agents/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>2026 年最佳开放权重 LLM：十款模型对比</title>
+      <link>https://inference.net/guides/best-open-source-llms/</link>
+      <guid isPermaLink="true">https://inference.net/guides/best-open-source-llms/</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Best Open-Source LLMs (2026): Top 10 Ranked</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/86398d40a74a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/86398d40a74a&amp;lang=en">English</a></p>
+<h2>2026 年哪个开源 LLM 最好？</h2>
+<p>没有任何一个开放权重模型能赢下所有生产任务。按工作负载约束来选（工具调用、上下文窗口、最大输出上限、模态，以及缓存 token 的经济性）：</p>
+<ul><li><strong>编码 agent（日常循环）：</strong> <a href="https://inference.net/models/deepseek-v4-1-flash-1017/"><code>deepseek-v4.1-flash-1017</code></a>（每 1M <code>$0.08</code> 输入 / <code>$0.635</code> 输出 / <code>$0.007</code> 缓存，1.04M 上下文，视觉 + 工具）或 <a href="https://inference.net/models/minimax-m3-1-flash/"><code>minimax-m3.1-flash</code></a>（<code>$0.10</code> / <code>$0.50</code> / <code>$0.005
+<p><a href="https://inference.net/guides/best-open-source-llms/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>2026 年最便宜的 LLM API：实测每 1M Token 费率与缓存成本计算</title>
+      <link>https://inference.net/guides/cheapest-llm-api/</link>
+      <guid isPermaLink="true">https://inference.net/guides/cheapest-llm-api/</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Cheapest LLM API in 2026: Verified Per-1M Rates &amp; Cache Math</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/91a1cc6781f3&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/91a1cc6781f3&amp;lang=en">English</a></p>
+<h2>2026 年最便宜的 LLM API 是什么？</h2>
+<p>在 Inference.net 上，最便宜的 LLM API endpoint 起于小模型分类任务的 <strong>每 1M 输入 token <code>$0.027</code></strong>（<code>llama-3.2-1b-instruct</code>），以及专用 HTML 转 JSON 抽取的 <strong>每 1M token <code>$0.03</code> 输入 / <code>$0.15</code> 输出</strong>（<code>inference-net/schematron-v2-turbo</code>）。对需要工具调用与视觉、带 1M 上下文的编码 agent，<a href="https://inference.net/models/deepseek-v4-1-flash-1017/"><code>deepseek-v4.1-flash-1017</code></a> 的价格是 <strong><code>$0.08</code> 新输入</strong>、
+<p><a href="https://inference.net/guides/cheapest-llm-api/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>面向 Coding Agent 的 DeepSeek V4.1 Flash 与 Claude Sonnet 对比</title>
+      <link>https://inference.net/guides/deepseek-v4-1-flash-vs-claude-sonnet-coding/</link>
+      <guid isPermaLink="true">https://inference.net/guides/deepseek-v4-1-flash-vs-claude-sonnet-coding/</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：DeepSeek V4.1 Flash vs Claude Sonnet for Coding Agents</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/3f078501d318&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/3f078501d318&amp;lang=en">English</a></p>
+<h2>直接结论：DeepSeek V4.1 Flash 与 Claude Sonnet 4.6</h2>
+<p>对于 Claude Code、Cursor、Cline、Roo Code 与 OpenCode 工作流，<strong><a href="https://inference.net/models/deepseek-v4-1-flash-1017/"><code>deepseek-v4.1-flash-1017</code></a> 在 Inference.net 上每个 40 轮缓存编码会话的成本比 <a href="https://inference.net/models/claude-sonnet-4-6/"><code>claude-sonnet-4-6</code></a> 约为后者的 1/30.3</strong>（<code>$0.0329</code> 对 <code>$0.9978</code>，已计入 Claude 的 5 分钟缓存写入费用，成本降低 <strong>96.7%</strong>），同时提供同级的 1M 上下文（<code>1,040,00
+<p><a href="https://inference.net/guides/deepseek-v4-1-flash-vs-claude-sonnet-coding/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>面向 Coding Agent 的 DeepSeek V4.1、Kimi K3 与 GLM-5.3 对比</title>
+      <link>https://inference.net/guides/deepseek-vs-kimi-vs-glm-coding-agents/</link>
+      <guid isPermaLink="true">https://inference.net/guides/deepseek-vs-kimi-vs-glm-coding-agents/</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：DeepSeek V4.1 vs Kimi K3 vs GLM-5.3 for Coding Agents</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/c006ea8de8a0&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/c006ea8de8a0&amp;lang=en">English</a></p>
+<h2>快速结论：哪个开放权重家族适合你的编程智能体？</h2>
+<p>对于多轮编程智能体（Claude Code、Aider、Continue、Roo Code、Cline、Kilo Code 与 OpenCode），<strong><a href="https://inference.net/models/deepseek-v4-1-flash-1017/"><code>deepseek-v4.1-flash-1017</code></a> 是本文所比较模型中成本最低的默认选项</strong>，每个 40 轮缓存会话 <strong><code>$0.0329</code></strong>（每 1M token 非缓存输入 <code>$0.08</code> / 缓存 <code>$0.007</code> / 输出 <code>$0.635</code>），支持自动前缀缓存与 <code>reasoning_effort: &quot;none&quot;</code>。<strong>
+<p><a href="https://inference.net/guides/deepseek-vs-kimi-vs-glm-coding-agents/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>GLM-5 定价：GLM-5.3、Flash 与 GLM-5 的 API 费率</title>
+      <link>https://inference.net/guides/glm-5-pricing/</link>
+      <guid isPermaLink="true">https://inference.net/guides/glm-5-pricing/</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：GLM-5 Pricing: GLM-5.3, Flash &amp; GLM-5 API Rates</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/e1faca16265b&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/e1faca16265b&amp;lang=en">English</a></p>
+<h2>Inference.net 上 GLM-5 与 GLM-5.3 的实时 API 定价</h2>
+<p>在 Inference.net 上，多模态 <a href="https://inference.net/models/glm-5-3-flash/"><code>glm-5.3-flash</code></a>（支持文本、图像和视频输入，1,048,576 token 上下文）的每百万 token 起始价格为 <strong>非缓存输入 <code>$0.10</code>、缓存读取 <code>$0.029</code>（降低 71.0%）、输出 <code>$0.35</code></strong>。对于更深入的编程任务或长文本综合，<a href="https://inference.net/models/glm-5-3/"><code>glm-5.3</code></a> 的每百万 token 费率为 <strong>非缓存输入 <code>$0.32</code>、缓存读取 <code>$0.064</code>（降低 80.0%）、输出 <code>$3.00
+<p><a href="https://inference.net/guides/glm-5-pricing/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Kimi K3 定价：K3.1 Pro、K3、Fast 与 K2.6 API 费率</title>
+      <link>https://inference.net/guides/kimi-k3-pricing/</link>
+      <guid isPermaLink="true">https://inference.net/guides/kimi-k3-pricing/</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Kimi K3 Pricing: K3.1 Pro, K3, Fast &amp; K2.6 API Rates</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/a1b4d66f8773&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/a1b4d66f8773&amp;lang=en">English</a></p>
+<h2>Kimi K3 与 Kimi K3.1 Pro 的实时 API 定价</h2>
+<p>在 Inference.net 上，Kimi K3 的 API 定价起步于 <a href="https://inference.net/models/kimi-k3/"><code>moonshotai/kimi-k3</code></a> 的 <strong>每百万 非缓存输入 token <code>$1.07</code></strong>、<strong>每百万 缓存读取 <code>$0.107</code></strong>（降低 90.0%）、<strong>每百万 输出 token <code>$15.00</code></strong>；而 <a href="https://inference.net/models/kimi-k3-1-pro/"><code>moonshotai/kimi-k3.1-pro</code></a> 则是 <strong>非缓存输入 <code>$1.80</code></strong>、<strong>缓存输入读取 <code>$0.198
+<p><a href="https://inference.net/guides/kimi-k3-pricing/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>3 行代码实现兼容 OpenAI 的 LLM API 迁移</title>
+      <link>https://inference.net/guides/openai-compatible-llm-api-migration/</link>
+      <guid isPermaLink="true">https://inference.net/guides/openai-compatible-llm-api-migration/</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：OpenAI-Compatible LLM API Migration in 3 Lines of Code</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/d8980340bade&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/d8980340bade&amp;lang=en">English</a></p>
+<h2>直接回答：如何迁移到 OpenAI 兼容的 LLM API</h2>
+<p>要把现有的 OpenAI 应用迁移到 Inference.net，只需改三个值：把 <code>base_url</code>（Node 里是 <code>baseURL</code>）设为 <code>https://api.inference.net/v1</code>（仅美国托管推理可用 <code>https://us.api.inference.net/v1</code>），把 <code>api_key</code> 换成你的 <code>INFERENCE_API_KEY</code>，并把 <code>model</code> 设为 <code>GET https://api.inference.net/v1/models</code> 返回的在线模型 ID（例如 <code>deepseek-v4.1-flash-1017</code>、<code>glm-5.3</code> 或 <code>moonshotai/kimi-k3.1-pro</code>）。原文示例中 <code>m
+<p><a href="https://inference.net/guides/openai-compatible-llm-api-migration/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>OpenCode 配置：DeepSeek V4.1 Flash、Kimi K3 与 GLM-5.3</title>
+      <link>https://inference.net/guides/opencode-deepseek-kimi-setup/</link>
+      <guid isPermaLink="true">https://inference.net/guides/opencode-deepseek-kimi-setup/</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：OpenCode Setup: DeepSeek V4.1 Flash, Kimi K3 &amp; GLM-5.3</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/fd623fa8a42e&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/fd623fa8a42e&amp;lang=en">English</a></p>
+<h2>用 DeepSeek、Kimi K3 与 GLM-5.3 配置 OpenCode</h2>
+<p>你可以在两分钟内让 OpenCode 跑在 Inference.net 上：一个可复制的 <code>opencode.json</code> 文件，或一条 CLI 命令（持有有效 Inference Pass 套餐时运行 <code>inf pass on opencode</code>）。把 <a href="https://inference.net/models/deepseek-v4-1-flash-1017/"><code>deepseek-v4.1-flash-1017</code></a>、<a href="https://inference.net/models/kimi-k3/"><code>moonshotai/kimi-k3</code></a>、<a href="https://inference.net/models/kimi-k3-1-pro/"><code>moonshotai/kimi-k3.1-pro</code></a> 与
+<p><a href="https://inference.net/guides/opencode-deepseek-kimi-setup/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>LLM API 的 Prompt Caching：成本核算、缓存键与代码实现</title>
+      <link>https://inference.net/guides/prompt-caching-llm-api-guide/</link>
+      <guid isPermaLink="true">https://inference.net/guides/prompt-caching-llm-api-guide/</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Prompt Caching for LLM APIs: Math, Keys, and Code</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/50ff6548a810&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/50ff6548a810&amp;lang=en">English</a></p>
+<h2>直接回答：提示词缓存 如何削减 LLM API 账单</h2>
+<p>提示词缓存通过复用字节相同的前置 token 已计算得到的 KV 缓存（系统提示词、工具定义、仓库上下文、过去的对话轮次），使多轮智能体的重复输入以较低缓存读取费率计费，而非每轮完整输入费率。在 Inference.net，<a href="https://inference.net/models/deepseek-v4-1-flash-1017/"><code>deepseek-v4.1-flash-1017</code></a> 的缓存输入费用降低 <strong>91.3%</strong>（每百万 <code>$0.007</code> 对 <code>$0.08</code>），<a href="https://inference.net/models/kimi-k3-1-pro/"><code>moonshotai/kimi-k3.1-pro</code></a> 降低 <strong>89.0%</strong>（<code>$0.198</code> 对 <code>$1.80</code>）
+<p><a href="https://inference.net/guides/prompt-caching-llm-api-guide/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Qwen API 定价：Qwen 3 30B A3B 与 Qwen 3 14B 的费率</title>
+      <link>https://inference.net/guides/qwen-api-pricing/</link>
+      <guid isPermaLink="true">https://inference.net/guides/qwen-api-pricing/</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Qwen API Pricing: Qwen 3 30B A3B &amp; Qwen 3 14B Rates</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/8f250d3ee339&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/8f250d3ee339&amp;lang=en">English</a></p>
+<p><em>编注：官网已将这篇指南从 Qwen 3.7 Plus 改为下列两个 Qwen 3 路由。原发布日期不变，本文按 2026 年 12 月 25 日核对到的版本归档，费率不代表未来目录价格。</em></p>
+<h2>Inference.net 的 Qwen API 定价</h2>
+<p>Inference.net 的 Qwen API 费率从 Apache-2.0 许可的 <a href="https://inference.net/models/qwen3-30b-a3b/"><code>qwen3-30b-a3b</code></a> 每百万输入 <strong><code>$0.12</code></strong>、输出 <strong><code>$0.50</code></strong> 开始，131K 上下文的 <a href="https://inference.net/models/qwen3-14b/"><code>qwen3-14b</code></a> 为每百万输入 <strong><code>$0.2275</code></strong>、输出
+<p><a href="https://inference.net/guides/qwen-api-pricing/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>用于安全测试的 Abliterated 与 Cyber-Tuned LLM 对比</title>
+      <link>https://inference.net/guides/abliterated-vs-cyber-tuned-llms-for-security-testing/</link>
+      <guid isPermaLink="true">https://inference.net/guides/abliterated-vs-cyber-tuned-llms-for-security-testing/</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Abliterated vs Cyber-Tuned LLMs for Security Testing</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/bf90112b3be2&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/bf90112b3be2&amp;lang=en">English</a></p>
+<h2>Abliterated、cyber-tuned LLM 与 jailbreak wrapper 对比</h2>
+<p>安全工程师在评估用于授权渗透测试、AppSec 代码审计、exploit triage 和红队演练的 LLM 时，很快就会遇到三种应对误判性安全拒答的不同方法：</p>
+<ol><li><strong>Abliterated 模型（权重层正交化）：</strong> 作者将 Abliteration 描述为直接调整模型权重中与拒答相关的表示，而非重新进行完整 RLHF 训练，目的是减少对授权网络安全材料的过度拒答，同时保持基础模型的编码、推理及百万上下文能力。</li><li><strong>Cyber-tuned / 安全专用模型：</strong> 为经授权网络安全工作流适配的模型，可通过漏洞分析、逆向工程和防御性分诊等领域的监督微调（SFT），或者将减少误拒的模型与面向安全的服务控制、区域驻留结合。Inference.net 现提供两个无需额外审批的百万上下文模型：
+<p><a href="https://inference.net/guides/abliterated-vs-cyber-tuned-llms-for-security-testing/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>网络安全与渗透测试的最佳 LLM API：工程指南</title>
+      <link>https://inference.net/guides/best-llm-api-for-cybersecurity-and-pentesting/</link>
+      <guid isPermaLink="true">https://inference.net/guides/best-llm-api-for-cybersecurity-and-pentesting/</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Best LLM API for Cybersecurity &amp; Pentesting: Engineering Guide</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/b12e8dcc144a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/b12e8dcc144a&amp;lang=en">English</a></p>
+<h2>网络安全 LLM API 选型：直接对比</h2>
+<p>对经过授权的安全工程工作（应用安全 SAST/DAST 告警分流、限定范围内的渗透测试、红队演练、CTF 与 SOC 告警补充分析），选择 LLM API 取决于是否涉及双用途安全材料、推理链的复杂程度，以及共享代码库或日志上下文有多长。</p>
+<p>Inference.net 在一个 API 密钥下提供两款百万 token 上下文的开放访问安全模型，无供应商审批队列：</p>
+<ul><li><a href="https://inference.net/models/kimi-k3-1-pro-cyber/">Kimi K3.1 Pro Cyber</a>（<code>kimi-k3.1-pro-cyber</code>，每百万输入 <code>$2.00</code>、缓存 <code>$0.20</code>、输出 <code>$10.00</code>）面向复杂多文件应用安全审计、跨服务权限检查以及经授权的深入验证；采用 2.8T 参数 MoE 推理（强度 <code>none</code>/<code>low
+<p><a href="https://inference.net/guides/best-llm-api-for-cybersecurity-and-pentesting/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Claude Code 替代方案：Harness、开放模型与成本</title>
+      <link>https://inference.net/guides/claude-code-alternatives/</link>
+      <guid isPermaLink="true">https://inference.net/guides/claude-code-alternatives/</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Claude Code Alternatives (2026): Harnesses &amp; Open Models</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/5df8b24837a3&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/5df8b24837a3&amp;lang=en">English</a></p>
+<h2>保留 Claude Code，还是切换 harness：直接给出答案</h2>
+<p>替换 Claude Code 之前，先分清两个不同的问题：<strong>模型成本与速率限制</strong>，以及<strong>编辑器工作流</strong>。如果你喜欢 Claude Code 的终端 agent 循环、subagent 和 diff 工具，就不必放弃这个 harness。Inference.net 在 <code>POST https://api.inference.net/v1/messages</code> 原生提供 Anthropic Messages 端点，因此你可以设置 <code>ANTHROPIC_BASE_URL=https://api.inference.net</code>，直接在 Claude Code 中运行开放权重、1M 上下文模型（<code>deepseek-v4.1-flash-1017</code>、<code>glm-5.3</code>、<code>moonshotai/kimi-k3.1-pro</code>），成本仅为专有模型
+<p><a href="https://inference.net/guides/claude-code-alternatives/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>DeepSeek API 定价：实时费率、缓存计算与模型</title>
+      <link>https://inference.net/guides/deepseek-api-pricing/</link>
+      <guid isPermaLink="true">https://inference.net/guides/deepseek-api-pricing/</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：DeepSeek API Pricing: Models and Caching</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/edf4d5b63ce3&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/edf4d5b63ce3&amp;lang=en">English</a></p>
+<h2>Inference.net 上的 DeepSeek API 实时价格</h2>
+<p><strong>DeepSeek V4.1 Flash 1017（<code>deepseek-v4.1-flash-1017</code>）每百万输入 token 费用 <code>$0.08</code>、缓存读取 <code>$0.007</code>（降低 91.3%）、输出 <code>$0.635</code></strong>。提供 1,040,000 token 上下文窗口、视觉和工具调用、美国专属路由（<code>https://us.api.inference.net/v1</code>）以及默认的<a href="https://inference.net/zero-data-retention/">零数据保留</a>。标准 DeepSeek 路由均可通过同一个 API 密钥访问 OpenAI <code>/v1/chat/completions</code>、<code>/v1/responses</code> 和原生 Anthropic <code>/v1/messa
+<p><a href="https://inference.net/guides/deepseek-api-pricing/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>OpenRouter 替代方案：直接 serverless inference 服务商</title>
+      <link>https://inference.net/guides/openrouter-alternatives/</link>
+      <guid isPermaLink="true">https://inference.net/guides/openrouter-alternatives/</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：OpenRouter Alternatives: Direct Serverless Inference Providers</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/827c7fddd95d&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/827c7fddd95d&amp;lang=en">English</a></p>
+<p><em>编注：这是 Inference.net 对竞品的比较及其历史目录报价。零数据保留和美国区域路由仅适用于符合条件的模型；第三方模型遵循上游数据策略。接口兼容不代表所有型号专用参数都支持。</em></p>
+<h2>聚合平台与直接 inference 服务商：直接给出答案</h2>
+<p>OpenRouter 是一个多服务商 API 市场：它位于你的应用与数十家上游 GPU 托管商之间，让你通过一个账号使用数百个模型进行原型开发。如果你的首要任务是探索大量小众或实验性 checkpoint，又不想分别管理各家厂商的合同，就继续使用 OpenRouter。</p>
+<p>当工作负载进入生产环境，并且依赖<strong>单跳路由、确定的服务商行为、已预热 KV-cache 的黏性路由、可预期的 Zero Data Retention（ZDR），或更低的实际单 token 成本</strong>时，应转向<strong>直接 serverless inference 服务商</strong>（如 Inference.net、Together AI、Fireworks AI、Deep
+<p><a href="https://inference.net/guides/openrouter-alternatives/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>DeepSeek V4.1 Flash Cyber API 指南：AppSec 与安全 agent</title>
+      <link>https://inference.net/guides/deepseek-v4-1-flash-cyber-api-guide/</link>
+      <guid isPermaLink="true">https://inference.net/guides/deepseek-v4-1-flash-cyber-api-guide/</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：DeepSeek V4.1 Flash Cyber API Guide: Setup, Pricing &amp; Agents</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/2f8e9d896c4f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/2f8e9d896c4f&amp;lang=en">English</a></p>
+<h2>模型规格与 endpoint 参考</h2>
+<p><a href="https://inference.net/models/deepseek-v4-1-flash-1017-cyber/">DeepSeek V4.1 Flash 1017 Cyber</a>（<code>deepseek-v4.1-flash-1017-cyber</code>）是托管在 Inference.net 上的 DeepSeek V4.1 Flash 的 abliterated 安全研究变体。它面向经授权的应用安全（AppSec）代码审计、渗透测试、红队演练、CTF 工作流、漏洞 triage 以及 SOC 自动化，在这些场景中，标准安全过滤器常因误判而拒答，打断多轮安全 agent。</p>
+<p>作者于 <strong>2026-12-08</strong> 对照 <code>GET https://api.inference.net/v1/models</code> 核对下列规格和费率：</p>
+<table><thead><tr><th>规格</th><th>取值</th></tr>
+<p><a href="https://inference.net/guides/deepseek-v4-1-flash-cyber-api-guide/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>DeepSeek V4.1 Flash 与 Kimi K3 实测：实时速度与开放 harness</title>
+      <link>https://inference.net/blog/benchmarking-deepseek-v4-1-flash-kimi-k3-serverless-inference/</link>
+      <guid isPermaLink="true">https://inference.net/blog/benchmarking-deepseek-v4-1-flash-kimi-k3-serverless-inference/</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Benchmarking DeepSeek V4.1 Flash &amp; Kimi K3: Live Speed</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/25bea9e2abf1&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/25bea9e2abf1&amp;lang=en">English</a></p>
+<p>Inference.net 团队</p>
+<p>大多数 LLM 提供商关于速度的说法，都来自一篇博客文章上线前十分钟、对着一台空闲 GPU 跑的单用户 curl 循环。当真实的 coding agent 以并发 50 发出 40,000 token 的多轮 prompt 时究竟会发生什么，这些数字几乎说明不了什么。</p>
+<p>Inference.net 在 <a href="https://inference.net/benchmarks/">inference.net/benchmarks/</a> 发布真实 API 流量过去 15 分钟的实时速度与延迟（机器可读 Markdown 位于 <code>https://inference.net/benchmarks.md</code>）。使用零依赖、MIT 许可的 <a href="https://inference.net/benchmarks/inference-bench.py">Python 基准测试工具</a>，可测量 <code>https://api.inference.net/v1</code> 或其他 Op
+<p><a href="https://inference.net/blog/benchmarking-deepseek-v4-1-flash-kimi-k3-serverless-inference/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>我们用 Elixir 把 vLLM 分词提速 120 倍</title>
+      <link>https://inference.net/blog/vllm-tokenization-120x-faster-with-elixir/</link>
+      <guid isPermaLink="true">https://inference.net/blog/vllm-tokenization-120x-faster-with-elixir/</guid>
+      <pubDate>Fri, 20 Nov 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：We made vLLM tokenization 120x faster with Elixir</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/13dee7ec1b61&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/13dee7ec1b61&amp;lang=en">English</a></p>
+<p>Harry Bairstow</p>
+<p>过去几个月，我们一直在推理路由栈上下功夫，把重心越来越集中在一个用 Elixir 编写的自定义请求路由器上。这是系列博客的第一篇，讲我们如何把规模做到每天数万亿 token，以及其中的经验。本文聚焦分词器：仅改动分词环节，就在后文的 HTTP 服务请求吞吐基准中让 SGLang 提升 33 倍、vLLM 提升 12 倍。</p>
+<h2>分词到底为什么重要？</h2>
+<p><img src="https://inference.net/assets/request-timeline-Dr9A6UVv.png" alt="推理请求的时间线：分词、prefill，然后每一步解码一个 token，TTFT 标在第一个解码步骤之后"></p>
+<p>处理一个推理请求时，在拿到第一个输出 token 之前要经过 4 个主要阶段：分词、Routing、Prefill 和 Decode。</p>
+<p>我们的路由层依据输入上下文长度做决策。要知道输入有多长，就得先做分词，或者用个粗略估算（比如每四个输入字符算一个 token）。请求路由出去之后，我
+<p><a href="https://inference.net/blog/vllm-tokenization-120x-faster-with-elixir/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>MiniMax M3.1 Flash 在 Inference 上线：Day 0</title>
+      <link>https://inference.net/blog/minimax-m3-1-flash-day-0/</link>
+      <guid isPermaLink="true">https://inference.net/blog/minimax-m3-1-flash-day-0/</guid>
+      <pubDate>Fri, 23 Oct 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：MiniMax M3.1 Flash is live on Inference: Day 0</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/c1d087735d6f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/c1d087735d6f&amp;lang=en">English</a></p>
+<p>Amar Singh</p>
+<p>我们很高兴成为 <a href="https://www.minimax.io/">MiniMax</a> M3.1 Flash 的官方 Day 0 供应商。M3.1 Flash 面向编码、agents 和复杂工作流打造，以有竞争力的成本带来强劲的 agentic 表现，现已在我们 serverless API 上开放。</p>
+<p><a href="https://inference.net/models/minimax-m3-1-flash/?utm_source=blog-minimax-m3-1-flash-day-0&amp;utm_medium=blog&amp;utm_campaign=minimax-m3-1-flash-day-0&amp;utm_content=intro-model-page">在 Inference 上试用</a>或
+<p><a href="https://inference.net/blog/minimax-m3-1-flash-day-0/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>最适合编码的 Claude 模型：按任务选择指南</title>
+      <link>https://inference.net/guides/best-claude-model-for-coding/</link>
+      <guid isPermaLink="true">https://inference.net/guides/best-claude-model-for-coding/</guid>
+      <pubDate>Wed, 26 Aug 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Best Claude Model for Coding: A Task-by-Task Decision Guide</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/9e37a62fe3f9&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/9e37a62fe3f9&amp;lang=en">English</a></p>
+<h2>最适合编码的 Claude 模型取决于任务：从 Sonnet 5 开始（2026 年 8 月）</h2>
+<p>按本文 2026 年 8 月的模型与定价快照，日常编码工作建议从 Sonnet 5 开始；不要将这一历史推荐视为当前最新型号。它很快，自 2026-08-10 起定价永久为每百万 input/output token 收 $2/$10（不是尝鲜价），并提供 1M token 的上下文窗口。当任务真正困难或长时间运行时，上切到 Opus 5（$5/$25）：多文件重构、跨层调试，或者面向快速演进的框架、其 2026 年 5 月知识截止日期会变得要紧的工作。对有边界、可检查、高体量的步骤，下切到 Haiku 4.5（$1/$5）。Fable 5 几乎从来不是编码开销的正确花法（细节见下文）。</p>
+<table><thead><tr><th>编码任务</th><th>建议</th></tr></thead><tbody><tr><td>日常编码</td><td>Sonnet 5</td></tr><tr><td>真正困难或长时间运行</td><td>Opus 5
+<p><a href="https://inference.net/guides/best-claude-model-for-coding/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>AutoEvals 简介：自动找到最适合您任务的模型</title>
+      <link>https://inference.net/blog/introducing-autoevals/</link>
+      <guid isPermaLink="true">https://inference.net/blog/introducing-autoevals/</guid>
+      <pubDate>Wed, 05 Aug 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Introducing AutoEvals: Automatically find the best model for your task</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/3c0d0f2d2ee0&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/3c0d0f2d2ee0&amp;lang=en">English</a></p>
+<p>2026 年 8 月 5 日</p>
+<h1>AutoEvals 简介：自动找到最适合您任务的模型</h1>
+<p>Amar Singh</p>
+<p>现在是 2026 年夏天。几乎每个月都会发布一个新的前沿模型。每个模型都带着一组新的基准数字、一些 X 上的炒作，以及对在生产环境里跑 LLM 的团队来说那个挥之不去的老问题：我们该换吗？</p>
+<p>大多数团队从来没有真正回答过它。诚实地回答意味着：构建一个能代表你真实流量的数据集，为你想要测试的每一家提供商打通 API 访问，写一份 rubric，搭起评判基础设施，烧掉 token 把它整个跑一遍，然后再解读结果。这是一周的工作量，每个模型、每个任务、每次有新东西发布都要来一遍。于是这个问题被搁置。几个月前基于一个价格点和感觉选定的模型继续跑着，因为在生产环境里换模型既<em>困难</em>又有风险。</p>
+<p>而且风险是真实的。基准是别人任务上的平均值。一个模型可以霸榜，却依然在你的工具 schema、你的输出格式、你的边界情况上栽跟头。唯一真正重要的基准是你自己的流量，而在此之前，没有人有时间去跑它。</p>
+<p>
+<p><a href="https://inference.net/blog/introducing-autoevals/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>发票数据提取（2026）：OCR 与结构定义引导的 LLM 对比</title>
+      <link>https://inference.net/content/invoice-data-extraction/</link>
+      <guid isPermaLink="true">https://inference.net/content/invoice-data-extraction/</guid>
+      <pubDate>Tue, 23 Jun 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Invoice Data Extraction (2026): OCR vs Schema-Guided LLMs</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/eb8383301794&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/eb8383301794&amp;lang=en">English</a></p>
+<p><strong>发票数据提取</strong>将非结构化发票转换为带类型的记录（供应商、发票编号、日期、明细、税额和总额），以便会计与 ERP 自动摄取。正确的技术栈取决于输入格式：扫描 PDF 和照片先用云端文档智能服务（Azure AI Document Intelligence、AWS Textract 或 Google Document AI）；供应商门户 HTML、邮件收据，或者数十种供应商版式的 OCR 后文本规范化，则可以采用结构定义引导的提取模型，如 <a href="https://inference.net/models/schematron-v2-turbo/">Schematron V2 Turbo</a> 或 <a href="https://inference.net/models/schematron-v2-small/">Schematron V2 Small</a>。</p>
+<p>完整生产架构与批量入库流程参见
+<p><a href="https://inference.net/content/invoice-data-extraction/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Python 网页抓取工具：BeautifulSoup、Playwright 与 Schematron</title>
+      <link>https://inference.net/content/python-web-scraping-tools/</link>
+      <guid isPermaLink="true">https://inference.net/content/python-web-scraping-tools/</guid>
+      <pubDate>Tue, 23 Jun 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Python Web Scraping Tools: BeautifulSoup, Playwright &amp; Schematron</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/81c2a3185be6&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/81c2a3185be6&amp;lang=en">English</a></p>
+<h1>Python 网页抓取工具：BeautifulSoup、Playwright 与 Schematron</h1>
+<h2>为什么挑一个 Python 抓取工具这么难</h2>
+<p>在 Python 里挑一个网页抓取工具，你首先撞上的是一场地盘之争。用 BeautifulSoup 的人会说 Scrapy 杀鸡用牛刀；用 Scrapy 的人会说 BeautifulSoup 撑不起规模。帖子里总有人坚称什么都得上 Playwright，而另一个人说你连站点那个藏着的 JSON API 都不直接调，就是个业余的。他们每一方都对了一部分，因为他们回答的其实是不同的问题。</p>
+<p>这种混乱来自把抓取当成一件事。它不是。一个抓取任务其实是四件事叠在一起，而大多数 Python 网页抓取库恰好只擅长其中一件。一旦你把这些阶段看清楚，工具之间的选择就不再是互相竞争，而是开始互相组合。</p>
+<p>这四个阶段是 fetch、render、extract、validate。fetch 指的是通过网络拿到原始 HTML；render 指的是执行页面的 JavaScript，让你要的内容真正出
+<p><a href="https://inference.net/content/python-web-scraping-tools/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>面向 AI 就绪提取管线的 Apify 替代方案</title>
+      <link>https://inference.net/content/apify-alternative/</link>
+      <guid isPermaLink="true">https://inference.net/content/apify-alternative/</guid>
+      <pubDate>Mon, 22 Jun 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Apify Alternative (2026): Schema-First HTML-to-JSON API</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/3e01626ab653&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/3e01626ab653&amp;lang=en">English</a></p>
+<p><strong>2026 年团队寻找 Apify 替代品时，真正的瓶颈往往不是获取页面，而是目标网站改版时，演员（Actor）中脆弱的 CSS 选择器需要频繁维护。</strong> 可以保留 Apify（或 Crawlee、Playwright 等开源爬虫）用于 JavaScript 渲染及代理管理，将解析层替换为以 Schema 为先的 HTML 转 JSON API，例如 <a href="https://inference.net/models/schematron/"><code>inference-net/schematron-v2-turbo</code></a>（每百万输入 token <code>$0.03</code>、输出 <code>$0.15</code>，128K 上下文，同步端点默认零数据保留）。</p>
+<h2>什么时候保留 Apify，什么时候换掉抽取层？</h2>
+<p>Apify Actor 包含两项相互独立的职责：获取网页（无头浏览器渲染、代理管理、重试和调度）以及从 HTML 中抽取字段。只有确实希望自托管爬虫时，才需要全面替换平台。如果
+<p><a href="https://inference.net/content/apify-alternative/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>面向网页与申报文件的财务数据提取软件</title>
+      <link>https://inference.net/content/financial-data-extraction/</link>
+      <guid isPermaLink="true">https://inference.net/content/financial-data-extraction/</guid>
+      <pubDate>Mon, 22 Jun 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Financial Data Extraction Software for Web Pages &amp; Filings</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/484609f91d50&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/484609f91d50&amp;lang=en">English</a></p>
+<h2>财务数据提取软件，先要选对处理层</h2>
+<p>在浏览器中打开一份 10-K 申报文件页面、投资者关系页面或财报新闻稿，你要的数字都在那里：分部收入、业绩指引区间、股份数量、财年结束日。打开同一页面的 HTML，这些数字却埋在嵌套表格、脚注标记与模板内容中。数据确实存在，难的是把它提取成数据库可以信赖的内容。</p>
+<p>财务数据提取软件这一层，将财务类网页内容——HTML 申报文件、IR 页面、长表格页面——转换为有类型、经过校验的 JSON。这与主导此类别的 PDF 和 OCR 文档采集工具不是一回事，后者从扫描报表的像素中读取内容。如果你在读本文，很可能已经拿到了页面 HTML，需要的是从中得到可靠的结构化记录。</p>
+<p>抓取通常不是瓶颈。真正的瓶颈是：每个季度、每家公司，都要产出同样字段、同样结构，并保留足够来源信息，让审计人员能将数字追溯到出处。schema 引导的提取模型正是做这件事：给它 schema 和页面 HTML，它就返回符合要求的 JSON。Schematron 就是这样的模型。本指南会介绍财务网页需要哪些 schema、如何将爬取与提取分离、一
+<p><a href="https://inference.net/content/financial-data-extraction/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>房产数据采集：将房源与价格转换为 JSON（2026）</title>
+      <link>https://inference.net/content/real-estate-data-scraping/</link>
+      <guid isPermaLink="true">https://inference.net/content/real-estate-data-scraping/</guid>
+      <pubDate>Sun, 21 Jun 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Real Estate Data Scraping: Listings &amp; Prices to JSON (2026)</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/559d9535d9ed&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/559d9535d9ed&amp;lang=en">English</a></p>
+<p><strong>可靠的房产数据采集应将网页获取与结构化提取分开。</strong> 用浏览器或爬虫获取渲染后的房源 HTML，经 <code>lxml</code> 清理后，使用 <a href="https://inference.net/models/schematron/">Schematron V2</a> 提取地址、价格、卧室、卫浴、面积、经纪人与房源状态等类型化 JSON 数据。共用 Pydantic、Zod 或 JSON Schema 定义所需字段，不必为每种页面布局维护不同选择器。</p>
+<h2>房产数据采集究竟是什么</h2>
+<p>获得房源页面通常并不困难。将 Zillow 或 Redfin 链接交给无头浏览器，等待地图和照片轮播加载后获取 HTML。真正让流水线失效的是之后的步骤：从混乱且不一致的网页标记中得到可信的房源记录。价格可能以三种方式显示，面积埋在规格表中，经纪人姓名藏在嵌入的 JSON 数据里。</p>
+<p>房产数据采集是从网页自动提取地址、价格、卧室和卫浴数量、居住面积、经纪人、开放看房日期及挂牌状态等信息，并形成结构化记录。目标不是原始
+<p><a href="https://inference.net/content/real-estate-data-scraping/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Bright Data 替代方案（2026）：代理服务与数据提取 API 对比</title>
+      <link>https://inference.net/content/bright-data-alternative/</link>
+      <guid isPermaLink="true">https://inference.net/content/bright-data-alternative/</guid>
+      <pubDate>Sun, 21 Jun 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Bright Data Alternative (2026): Proxies vs Extraction API</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/88b1a6c46fa1&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/88b1a6c46fa1&amp;lang=en">English</a></p>
+<p><strong>寻找 Bright Data 的替代方案时，通常将三个不同层次混为一谈：代理网络、浏览器访问以及 HTML 转 JSON 提取。</strong> 如果困难在于网络访问，应由获取层处理并遵守站点的访问条件。如果已经能够获取网页，担忧每条记录的提取费用或字段结构漂移，可以仅替换解析步骤，使用 <a href="https://inference.net/models/schematron/"><code>inference-net/schematron-v2-turbo</code></a>（每百万输入 <code>$0.03</code>、输出 <code>$0.15</code>、128K 上下文，兼容 OpenAI 的 JSON Schema API）。</p>
+<p><em>图 1：分离代理基础设施、浏览器访问与结构优先提取。</em></p>
+<h2>Bright Data 与 Schematron V2：分层比较</h2>
+<p>Bright Data 集成代理网络、Web Unlocker、Scraping Browser、Web Scraper AP
+<p><a href="https://inference.net/content/bright-data-alternative/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>适用于电子商务产品数据的最佳网页抓取 API</title>
+      <link>https://inference.net/content/best-web-scraping-api-ecommerce/</link>
+      <guid isPermaLink="true">https://inference.net/content/best-web-scraping-api-ecommerce/</guid>
+      <pubDate>Sat, 20 Jun 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Best Web Scraping API for E-Commerce Product Data (2026)</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/118e40546c9e&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=inference_net/118e40546c9e&amp;lang=en">English</a></p>
+<p><strong>电商网页抽取的合理技术栈应拆分获取与抽取：用浏览器/代理爬虫（如 Firecrawl、Bright Data 或开源 Crawl4AI）获取渲染后的商品 HTML，再将清洗后的 HTML 送入严格 Schema 抽取模型 <a href="https://inference.net/models/schematron/">Schematron V2</a>。</strong> <code>inference-net/schematron-v2-turbo</code> 每百万输入 <code>$0.03</code>、输出 <code>$0.15</code>；<code>inference-net/schematron-v2-small</code> 每百万输入 <code>$0.05</code>、输出 <code>$0.23</code>。每商品页 10K 输入、2K 输出 token 时，Turbo 每千页 <strong><code>$0.60</code></strong>、Small <strong><code>$0.96</code>
+<p><a href="https://inference.net/content/best-web-scraping-api-ecommerce/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+  </channel>
+</rss>

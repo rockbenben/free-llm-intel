@@ -79,6 +79,17 @@ test('厂商筛选和统计按 ID 区分同名厂商', () => {
   assert.deepEqual(FLI.visible(all, 'one', '', false, 20), [all[0]]);
 });
 
+test('RSS 未识别来源与厂商 ID 同名时仍可独立筛选', () => {
+  const known = { vendor: 'Demo AI', vendorId: 'demo', feed: 'demo.xml' };
+  const foreign = { vendor: 'demo', vendorId: '', feed: 'https://other.example/demo.xml' };
+  const missing = { vendor: 'demo', vendorId: '', feed: '' };
+  const all = [foreign, missing, known];
+  assert.equal(FLI.vendorList(all, {}).length, 3);
+  for (const item of all) {
+    assert.deepEqual(FLI.visible(all, FLI.vendorKey(item), '', false, 20), [item]);
+  }
+});
+
 test('visible: 摘要上限只在「未选厂商且未搜索」时生效', () => {
   const mk = (v) => ({ vendor: v, title: 't', link: '', orig: '', date: '' });
   const all = [];

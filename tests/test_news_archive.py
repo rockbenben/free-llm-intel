@@ -2252,8 +2252,8 @@ class TestFeedLimitedPageFull(unittest.TestCase):
             crawler_llm_intel.write_rss_feeds(out, [self._intel(60)], merged_limit=0)
             merged = (out / "llm-news-all.xml").read_text(encoding="utf-8")
             self.assertEqual(merged.count("<item>"), 60,
-                             "merged_limit=0 时不截；文案改口'收录全部有日期的条目'")
-            self.assertIn("收录全部有日期的条目",
+                             "merged_limit=0 时不截；文案改口'收录全部有日期的资讯'")
+            self.assertIn("收录全部有日期的资讯",
                           crawler_llm_intel.merged_scope_text(0))
 
     def test_explicit_limit_still_works(self):

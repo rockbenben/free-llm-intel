@@ -881,7 +881,7 @@ _COPY_SCRIPT = """
 
 def _site_frame(
     root_rel: str, active_nav: str, language: str = "zh-CN",
-    alternates: dict[str, str] | None = None,
+    alternates: dict[str, str] | None = None, *, follow_controls: bool = False,
 ) -> tuple[str, str]:
     en = language == "en"
 
@@ -915,6 +915,9 @@ def _site_frame(
     lang_aria = "切换到中文版" if en else "Switch to English"
     feed_href = f"{root_rel}feeds/llm-news-all.en.xml" if en else f"{root_rel}feeds/llm-news-all.xml"
     opml_href = f"{REPO_URL}/blob/main/llm-news-feeds.opml"
+    rss_actions_id = ' id="single-rss-actions"' if follow_controls else ""
+    follow_opml = ('          <button type="button" class="btn" id="follow-opml" hidden>导出关注厂商 OPML</button>\n'
+                   if follow_controls else "")
 
     header = f"""<a class="skip-link" href="#main-content">{tr("跳到正文", "Skip to main content")}</a>
 <header class="topbar">
@@ -934,14 +937,14 @@ def _site_frame(
           </svg>
         </summary>
         <div class="nav-rss-panel" id="subscribe-panel">
-          <div class="nav-rss-title" id="sub-label">{tr("全厂商合并流", "Merged English RSS")}</div>
+          <div class="nav-rss-title" id="sub-label">{tr("全厂商精选资讯", "Selected English RSS")}</div>
           <code class="nav-rss-url" id="feed-url">{_esc(feed_href)}</code>
-          <div class="nav-rss-actions">
+          <div class="nav-rss-actions"{rss_actions_id}>
             <button type="button" class="btn primary" id="copy-btn" data-copy-target="feed-url">{tr("复制地址", "Copy URL")}</button>
             <a class="btn" id="subscribe-link" href="{_esc(feed_href)}">{tr("打开 RSS", "Open RSS")}</a>
           </div>
-          <div class="nav-rss-links">
-            <a href="{_esc(root_rel)}rss/">{tr("全部 34 家 RSS", "All RSS feeds")}</a>
+{follow_opml}          <div class="nav-rss-links">
+            <a href="{_esc(root_rel)}rss/">{tr("所有 RSS", "All RSS feeds")}</a>
             <a href="{_esc(opml_href)}" target="_blank" rel="noopener noreferrer">OPML</a>
             <a href="{_esc(root_rel)}feeds/llm-weekly.xml">{tr("周报 RSS", "Weekly RSS")}</a>
           </div>
@@ -1018,7 +1021,7 @@ def _sync_interactive_frames(docs_dir: Path) -> int:
         path = docs_dir / name
         if not path.exists():
             continue
-        header, footer = _site_frame("./", active)
+        header, footer = _site_frame("./", active, follow_controls=(name == "index.html"))
         text = path.read_text(encoding="utf-8")
         blocks = [("STYLE", f"<style>\n{_FRAME_CSS}\n</style>"), ("FOOTER", footer)]
         if sync_header:
@@ -1100,7 +1103,7 @@ def _render_shell(
 <meta name="twitter:title" content="{_esc(title)}">
 <meta name="twitter:description" content="{_esc(description)}">
 <meta name="twitter:image" content="{_esc(og_image)}">
-<link rel="alternate" type="application/rss+xml" title="LLM 厂商动态（合并流）" href="{_esc(root_rel)}feeds/llm-news-all.xml">
+<link rel="alternate" type="application/rss+xml" title="LLM 厂商精选资讯（合并流）" href="{_esc(root_rel)}feeds/llm-news-all.xml">
 <link rel="alternate" type="application/rss+xml" title="LLM 情报周报" href="{_esc(root_rel)}feeds/llm-weekly.xml">
 <link rel="alternate" type="application/rss+xml" title="LLM 免费额度 · 政策变化" href="{_esc(root_rel)}feeds/llm-intel-changes.xml">
 {_json_ld_tag(json_ld)}
@@ -2083,8 +2086,8 @@ def _render_rss_page(
     opml_url = f"{REPO_URL}/blob/main/llm-news-feeds.opml"
 
     core_feeds = [
-        ("全部厂商动态（中文合并流）", f"{base_f}/llm-news-all.xml", "../feeds/llm-news-all.xml", "含标题汉化与双语正文全文"),
-        ("全部厂商动态（英文合并流）", f"{base_f}/llm-news-all.en.xml", "../feeds/llm-news-all.en.xml", "英文原标题与英文正文镜像"),
+        ("全厂商精选资讯（中文）", f"{base_f}/llm-news-all.xml", "../feeds/llm-news-all.xml", "只收资讯；完整服务公告和企业动态见单厂商源"),
+        ("全厂商精选资讯（英文）", f"{base_f}/llm-news-all.en.xml", "../feeds/llm-news-all.en.xml", "精选资讯的英文镜像；完整动态见单厂商英文源"),
         ("免费额度与政策异动流", f"{base_f}/llm-intel-changes.xml", "../feeds/llm-intel-changes.xml", "仅推送官方页面确认的涨跌价、限流、赠额变化"),
         ("LLM 情报周报 RSS", f"{base_f}/llm-weekly.xml", "../feeds/llm-weekly.xml", "每周一更新上周总结、模型首发与精选文章"),
         ("LLM 情报月报 RSS", f"{base_f}/llm-monthly.xml", "../feeds/llm-monthly.xml", "次月 1 日更新月度全景汇总"),
@@ -2110,12 +2113,16 @@ def _render_rss_page(
         en_exists = (feeds_dir / f"llm-news-{vid}.en.xml").exists()
         zh_abs = f"{base_f}/llm-news-{vid}.xml"
         tag = '<span class="pill">官网有原生源</span>' if vid in native_feed_vendors else '<span class="pill ok">官网无 RSS · 本站自建</span>'
-        en_cell = f' · <a href="../feeds/llm-news-{_esc(vid)}.en.xml">EN</a>' if en_exists else ""
+        en_cell = f' · <a href="../feeds/llm-news-{_esc(vid)}.en.xml">完整 EN</a>' if en_exists else ""
+        selected_cell = (f' · <a href="../feeds/selected/llm-news-{_esc(vid)}.xml">精选中文</a>'
+                         if (feeds_dir / "selected" / f"llm-news-{vid}.xml").is_file() else "")
+        if (feeds_dir / "selected" / f"llm-news-{vid}.en.xml").is_file():
+            selected_cell += f' · <a href="../feeds/selected/llm-news-{_esc(vid)}.en.xml">精选 EN</a>'
         source_status = "native" if vid in native_feed_vendors else "mirrored"
         vendor_rows.append(
             f'<tr data-rss-vendor="{_esc(vid)}" data-rss-source="{source_status}"><td><a href="../vendors/{_esc(vid)}/"><strong>{_esc(intel.brand or vid)}</strong></a> {tag}</td>'
             f'<td>{len(dated)} 篇 · {_esc(dated[0].date)}</td>'
-            f'<td><div class="cell-actions"><a href="../feeds/llm-news-{_esc(vid)}.xml">中文 XML</a>{en_cell}'
+            f'<td><div class="cell-actions"><a href="../feeds/llm-news-{_esc(vid)}.xml">完整中文</a>{en_cell}{selected_cell}'
             f'<button type="button" class="btn compact" data-copy-text="{_esc(zh_abs)}">复制地址</button></div></td></tr>'
         )
 
@@ -2467,7 +2474,7 @@ def _render_geo_files(
 - [厂商索引 JSON]({base}feeds/vendors.json)
 - [情报周报 RSS]({base}feeds/llm-weekly.xml)
 - [政策异动 RSS]({base}feeds/llm-intel-changes.xml)
-- [全厂商动态合并 RSS]({base}feeds/llm-news-all.xml)
+- [全厂商精选资讯 RSS]({base}feeds/llm-news-all.xml)
 """
 
     full_lines = [

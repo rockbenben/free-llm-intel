@@ -1,0 +1,663 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>OpenRouter · 精选资讯</title>
+    <link>https://github.com/rockbenben/free-llm-intel</link>
+    <description>仅收录该厂商精选资讯；摘要、站内全文及原文链接，不含服务公告和企业动态。</description>
+    <language>zh-cn</language>
+    <generator>crawler_llm_intel.py (free-llm-intel)</generator>
+    <atom:link href="https://free-llm-intel.aishort.top/feeds/selected/llm-news-openrouter.xml" rel="self" type="application/rss+xml"/>
+    <lastBuildDate>Mon, 21 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Scaling Batch API：可靠且半价的大规模推理</title>
+      <link>https://openrouter.ai/blog/announcements/batch-api-update/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/announcements/batch-api-update/</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Scaling Batch API: reliable and half-price inference at scale</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/69ce5a199179&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/69ce5a199179&amp;lang=en">English</a></p>
+<p>Charles Rockhead · 2026 年 12 月 21 日</p>
+<p><img src="https://openrouter.ai/blog/images/batch-api.png" alt="Scaling Batch API：可靠且半价的大规模推理"></p>
+<p>我们在<a href="https://openrouter.ai/blog/announcements/batch-api/">九月推出 beta 版</a> <a href="https://openrouter.ai/docs/guides/features/batch-api">Batch API</a>时，主张很简单：将不需要立即获得答案的请求打包，接受 24 小时的完成窗口，以标准 token 定价的 50% 支付费用，若叠加提示词缓存则费用更低。</p>
+<p>此后，Batch 从早期 beta 发展为生产级系统，每月处理超过 5 亿次请求，覆盖 <strong>137 个模型</strong>和 <strong>13 家提供商</strong>：</p>
+<ul><li>累计已
+<p><a href="https://openrouter.ai/blog/announcements/batch-api-update/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>确保推理供应链的安全：OpenRouter 如何测试和审核提供商</title>
+      <link>https://openrouter.ai/blog/announcements/securing-the-inference-supply-chain/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/announcements/securing-the-inference-supply-chain/</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Securing the inference supply chain: how OpenRouter tests and audits providers</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/ef4c981d3337&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/ef4c981d3337&amp;lang=en">English</a></p>
+<p>Sasha Blumenfeld ·12/21/2026</p>
+<p><img src="https://openrouter.ai/blog/images/securing-the-inference-supply-chain.png" alt="保障推理供应链安全：OpenRouter 如何测试和审计服务商"></p>
+<p>零数据保留（ZDR）意味着服务商在请求处理完毕后，不保留你的提示词或模型回复。我们希望，无论你选用哪家服务商，这项承诺对每位客户都意味着同样严格的标准，也希望整个生态持续提高标准。</p>
+<p>因此，我们提高了门槛，并继续免费提供这项能力。经验证的 ZDR（Verified ZDR）是面向通过季度独立审计或 Stripe 供应商安全评估的服务商新增的等级。不论是否提供 ZDR，OpenRouter 上的每个端点现在都接受金丝雀探测和指纹检测。对不能向任何人暴露的内容（如源代码、客户记录或未公开的计划），你还可使用可信执行环境（TEE）端点，让模型在服务商无法读取请求内容的硬件环境中运行。这样，你可以放心地把 AI 用到更多工作中，仍能按价格和速度在不
+<p><a href="https://openrouter.ai/blog/announcements/securing-the-inference-supply-chain/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>提供商金丝雀测试</title>
+      <link>https://openrouter.ai/blog/announcements/provider-canary-testing/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/announcements/provider-canary-testing/</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Provider canary testing</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/7ca92374c3e5&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/7ca92374c3e5&amp;lang=en">English</a></p>
+<p>Charles Rockhead 和 Alan Carroll · 2026 年 12 月 21 日</p>
+<p><img src="https://openrouter.ai/blog/images/provider-canary-testing.png" alt="提供商金丝雀测试"></p>
+<p>我们在与提供商签订的协议中规定了零数据保留（ZDR）和其他数据政策。现在，我们希望再往前一步，实际检验提供商有没有兑现承诺。</p>
+<h2>我们在做什么</h2>
+<ol><li><strong>金丝雀测试。</strong> 我们向每个端点发送含有诱饵的请求，不论该端点是否支持 ZDR。诱饵是不应被访问的链接和凭据。如果有人碰了这些诱饵，这就为提示词曾被保留并使用提供了可调查的信号。</li><li><strong>指纹识别。</strong> 我们探测每个端点实际提供的模型和服务方式，发现提供商是否悄悄换了模型，或把你的请求转发给了其他公司。</li></ol>
+<p>这两种方法都不能替代审计或提供商自己的承诺。它们用于检验各家提供商是否遵守了自己声称采用的数据处理规范。
+<p><a href="https://openrouter.ai/blog/announcements/provider-canary-testing/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>OpenRouter 上的提供商安全透明度</title>
+      <link>https://openrouter.ai/blog/announcements/provider-security-transparency/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/announcements/provider-security-transparency/</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Provider security transparency on OpenRouter</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/03b7741222d5&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/03b7741222d5&amp;lang=en">English</a></p>
+<p>Shashank Goyal ·12/21/2026</p>
+<p><img src="https://openrouter.ai/blog/images/provider-security-transparency.png" alt="OpenRouter 上的提供商安全透明度"></p>
+<h2>路由请求之前，先了解每家提供商的安全状况</h2>
+<p>通过 OpenRouter 发送请求时，请求会在 105 家推理提供商中的一家运行。过去，想知道某家提供商在哪里处理你的数据、最近一次渗透测试是什么时候，就得一家一家地翻找信任中心、子处理商名单和 PDF 政策文件。许多提供商甚至不公开这些信息。</p>
+<p>从今天开始，<a href="https://openrouter.ai/providers">提供商页面</a>会在同一张表里展示每家提供商的这些信息。</p>
+<h2>页面上有哪些信息</h2>
+<p>除了各家提供商的训练与保留政策，你现在还能看到四项安全信息：</p>
+<table><thead><tr><th>字段</th><th>含义</th></tr>
+<p><a href="https://openrouter.ai/blog/announcements/provider-security-transparency/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>OpenRouter 上的加密推理：添加 :tee 并且您的提供商无法读取您的提示</title>
+      <link>https://openrouter.ai/blog/announcements/tee-encrypted-inference/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/announcements/tee-encrypted-inference/</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Encrypted inference on OpenRouter: add :tee and your provider can&apos;t read your prompts</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/f515e74d998b&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/f515e74d998b&amp;lang=en">English</a></p>
+<p>Abhinav Pola ·12/21/2026</p>
+<p><img src="https://openrouter.ai/blog/images/tee-encrypted-inference.png" alt="OpenRouter 上的加密推理：添加 :tee 后，提供商无法读取你的提示词"></p>
+<p>零数据保留（ZDR）是一项承诺。提供商签订合同，承诺不保存你的提示词，我们再通过测试核验它是否履约。对许多工作负载来说，这已经够了。但有些场景还不够：即使提供商员工、云主机运营方或潜入提供商网络的攻击者主动查找，你也希望这项保护仍然有效。</p>
+<p>从公告发布当天起，OpenRouter 提供这种保护。在模型 slug 后加上 <code>:tee</code>，OpenRouter 就只会把请求路由给在可信执行环境（TEE）中运行该模型的提供商。TEE 使用经硬件隔离的 CPU 和 GPU，连提供商自己的运维人员也无法读取其中的内存。</p>
+<pre><code>{ &quot;model&quot;: &quot;z-ai/glm-5.3-flash:te
+<p><a href="https://openrouter.ai/blog/announcements/tee-encrypted-inference/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>引入经过验证的 ZDR</title>
+      <link>https://openrouter.ai/blog/announcements/verified-zdr/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/announcements/verified-zdr/</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Introducing Verified ZDR</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/7de1d1a9e2b7&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/7de1d1a9e2b7&amp;lang=en">English</a></p>
+<p>Abhinav Pola ·12/21/2026</p>
+<p><img src="https://openrouter.ai/blog/images/verified-zdr.png" alt="引入经过验证的 ZDR"></p>
+<p>从今天起，OpenRouter 推出<a href="https://openrouter.ai/docs/guides/features/zdr">经过验证的 ZDR（Verified ZDR）</a>。这是零数据保留的新等级，面向满足比标准 ZDR 更高要求的提供商。启用后，你的请求只会发给这些提供商，原公告发布首日覆盖 127 个模型。</p>
+<p>OpenRouter 上的 ZDR 提供商在合同中承诺，不会保留你的数据。协议固然重要，但它只能告诉你提供商承诺做什么，不能告诉你系统实际做了什么。经过验证的 ZDR 在 ZDR 协议之上增加了要求，每个端点都会明确展示自己符合哪些要求。</p>
+<h2>为什么要这么做</h2>
+<p>通过 OpenRouter 发送提示词时，请求在返回响应前，会经过提供商的负载均衡器、网关、代理、推理引擎
+<p><a href="https://openrouter.ai/blog/announcements/verified-zdr/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Decisions API v1：统一判断与提取端点</title>
+      <link>https://openrouter.ai/blog/announcements/decisions-api-v1/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/announcements/decisions-api-v1/</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Decisions API v1: Decisions and Extractions, one endpoint</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/9be6efe4d079&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/9be6efe4d079&amp;lang=en">English</a></p>
+<p>William Kofski ·2026 年 12 月 15 日</p>
+<p>Decisions API 现已进入 v1，并把 Decisions 与 Extractions 统一到一个端点中。向 <code>POST /api/v1/decisions</code> 发送一次请求，就能在一次生成中、同一套 schema 下、同一份账单上，判断一份文档（“这是发票吗？”“适用哪些付款条件？”），并从中提取类型化的值（“发票号码是多少？”“总额是多少？”）。</p>
+<p>我们在 alpha 阶段推出 <a href="https://openrouter.ai/docs/guides/features/decisions">Decisions</a> 和 <a href="https://openrouter.ai/blog/announcements/extractions-api">Extractions</a> 时，把它们作为两个独立端点交付，形态各不相同：<code>questions</code> 用于判断，<code>fields</code> 用于取值。基于 Sy
+<p><a href="https://openrouter.ai/blog/announcements/decisions-api-v1/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>如何使用 Nano Banana 3 和 OpenRouter MCP 构建 AI 2D 游戏生成器</title>
+      <link>https://openrouter.ai/blog/tutorials/ai-2d-game-generator-nano-banana-3/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/ai-2d-game-generator-nano-banana-3/</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：How to Build an AI 2D Game Generator with Nano Banana 3 and OpenRouter MCP</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/2eb957be5038&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/2eb957be5038&amp;lang=en">English</a></p>
+<p>大多数 AI 游戏素材工作流都会在同一个地方卡壳：你生成了一张好看的插画，然后花一个小时试图抠掉白边、让角色在各动画帧里看起来是同一个人，还要让背景画与精灵图相匹配。</p>
+<p>我们在 <a href="https://openrouter.ai/labs/game-generator">OpenRouter Labs 中构建了一个交互式 2D 游戏生成器</a>，它能把一句话（比如“一个赛博朋克拉面外卖员在雨夜东京屋顶间飞奔”）变成一个可玩的横版跑酷游戏。它会生成三层彼此分离的视差背景、透明 PNG 精灵图、四个相互匹配的角色动画姿势、循环的器乐音乐，以及街机风格的播报员。游玩时，你可以点击任何精灵图或背景层进行实时编辑，也可以把整个关卡重新混搭成雨夜、金色日落或像素艺术风格。</p>
+<p><img src="https://openrouter.ai/blog/images/ai-2d-game-generator-ui.jpg" alt="2D 游戏生成器正在运行 Neon Noodle Dash，下方显示分离的视差层和透明精灵图"> <em>在 OpenRouter
+<p><a href="https://openrouter.ai/blog/tutorials/ai-2d-game-generator-nano-banana-3/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>将 Gemini 4 Neon、Nano Banana 3 和 Claude Fable 5.2 配对以获得更好的着陆页</title>
+      <link>https://openrouter.ai/blog/tutorials/multi-model-landing-page-mcp/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/multi-model-landing-page-mcp/</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Pairing Gemini 4 Neon, Nano Banana 3, and Claude Fable 5.2 for Better Landing Pages</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/d6164d040e62&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/d6164d040e62&amp;lang=en">English</a></p>
+<p><img src="https://openrouter.ai/blog/images/multi-model-landing-page-mcp.png" alt="将 Gemini 4 Neon、Nano Banana 3 和 Claude Fable 5.2 配对以获得更好的落地页"></p>
+<p>大多数 agent 自己就能写出还不错的前端代码，可它们生成的落地页读起来、看起来仍像 AI 模板。文案回来时是那种刻意表演式的 AI 套话（AI slop），而如果你要为一件实体产品做页面，你要么自己去拍真实的产品照片，要么就只能将就文本模型能画出的那些内联 SVG 方框。现在 Nano Banana 3 已经足够好，你可以在工作流内部直接生成有创意、可交互的产品摄影。</p>
+<p>你无需离开常用的 agent，也不必编写自定义编排代码就能搭好这套流程。通过连接 <a href="https://openrouter.ai/docs/guides/overview/mcp-server">OpenRouter MCP</a> 和
+<p><a href="https://openrouter.ai/blog/tutorials/multi-model-landing-page-mcp/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Subagents：它们如何运作，何时能省钱</title>
+      <link>https://openrouter.ai/blog/tutorials/subagents/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/subagents/</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Subagents: How They Work and When They Save Money</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/c2f5ef4bf274&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/c2f5ef4bf274&amp;lang=en">English</a></p>
+<p><img src="https://openrouter.ai/blog/images/subagents.png" alt="Subagents：它们如何运作，何时能省钱"></p>
+<p>如果你的 agent 要读很多页面、或者调用很多工具，那些文本最终都会堆进主模型的上下文里，其中每一个 token 都按主模型的价格付费。subagent 的作用，就是让主模型把这类阅读工作交给一个更便宜的模型。这个更便宜的模型叫 worker，它在自己的上下文里干活，只把答案送回来。你的主模型叫 orchestrator，它从不读那些页面。</p>
+<p>为了看清这能省多少，我们在 2026 年 11 月 19 日用 Subagent server tool 做了一次测试。Claude Sonnet 5.5 把阅读工作交给 Claude Haiku 5.5 worker 之后，读的 token 少了 88%，每个任务的成本降了 77%。它仍然把 10 个答案全都答对了。但每个任务的耗时大约翻了一倍，而单独用 Haiku 做同样的活，成本只有 Haiku worker 那套方案的约五分之一。
+<p><a href="https://openrouter.ai/blog/tutorials/subagents/">Read full article →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Claude Skills 是什么，它们如何运作？</title>
+      <link>https://openrouter.ai/blog/insights/what-are-claude-skills/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/insights/what-are-claude-skills/</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：What Are Claude Skills, and How Do They Work?</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/0d019a928871&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/0d019a928871&amp;lang=en">English</a></p>
+<p><img src="https://openrouter.ai/blog/images/what-are-claude-skills.png" alt="Claude Skills 是什么，它们如何运作？"></p>
+<p>多数团队都有一些希望模型每次都照着执行的说明，比如发布说明的格式，或者计费系统要求的字段。把它们全都粘进 <a href="https://openrouter.ai/blog/tutorials/agent-memory/">system prompt</a>，那么每一次请求都会把这些 token 全部发送出去，哪怕用户问的完全是别的事情。Claude skills 避开了这个开销。一个 skill 就是一个文件夹，里面装着说明、参考文件和脚本，Claude 只在有任务与它匹配时才加载。在那之前，模型只看到这个 skill 的名字和一段简短的描述。</p>
+<p>我们还验证了「只在需要时才加载」这个说法站不站得住，包括在 Claude 之外。我们搭了一个 20 个 skill 的库，在 OpenRouter 上分别用
+<p><a href="https://openrouter.ai/blog/insights/what-are-claude-skills/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>LLM API key 泄露了？现在该做什么</title>
+      <link>https://openrouter.ai/blog/tutorials/llm-api-key-leaked/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/llm-api-key-leaked/</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：LLM API Key Leaked? What to Do Now</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/4d15dbdff25c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/4d15dbdff25c&amp;lang=en">English</a></p>
+<p><img src="https://openrouter.ai/blog/images/llm-api-key-leaked.png" alt="LLM API Key Leaked? What to Do Now"></p>
+<p>如果你的 LLM API key 泄露在了公开仓库、客户端 bundle 或者部署日志里，那么任何拿到这串字符的人，都能在你的 key 失效之前把额度花掉。在 OpenRouter 上，一个没有额度上限的 key 可以花光你的全部余额，其中也包括自动充值进来的那部分。</p>
+<p>修复只需要几分钟。先禁用这个 key，查清它花了多少，再把你的应用迁移到一个新 key 上，最后给每一个 key 都设上额度上限和有效期，这样下一次泄露就会停在你设定的上限处。如果这个 key 现在仍然有效，请从第 1 步开始；如果你只是想给其他 key 加上上限，可以直接跳到第 4 步。</p>
+<h2>Tl;dr（速览）</h2>
+<ul><li>先禁用那个已经暴露的 key。这个操作可以撤销，而且能立刻拦住请求。</li><li>在 Activity 页面按 API
+<p><a href="https://openrouter.ai/blog/tutorials/llm-api-key-leaked/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>LLM 拒绝：如何检测并回退到另一个模型</title>
+      <link>https://openrouter.ai/blog/tutorials/llm-refusal-fallback/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/llm-refusal-fallback/</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：LLM Refusal: How to Detect It and Fall Back to Another Model</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/55ccab0114fc&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/55ccab0114fc&amp;lang=en">English</a></p>
+<p><img src="https://openrouter.ai/blog/images/llm-refusal-fallback.png" alt="LLM 拒绝：如何检测并回退到另一个模型"></p>
+<p>当 LLM 拒绝某个请求时，你的应用不一定能收到 API 错误。有时响应会以 HTTP 200 和 <code>finish_reason: &quot;stop&quot;</code> 返回，但文本里写着模型无法帮忙。如果你依赖模型回退来处理失败，这种拒绝仍可能送到用户面前，因为请求本身是成功的。</p>
+<p>我们向五个模型各发送 20 条 prompt、每条跑三次时看到了这一点。300 次请求测试中的 32 次拒绝，全部以正常的 HTTP 200 响应返回，没有任何结构化的拒绝标记，因此没有一次触发基于错误的回退。</p>
+<p>要处理这类响应，你的应用需要识别出拒绝，并判断换个模型试试是否合适。我们测试了三种检测方法，并搭了一个回退循环，看另一个模型能多大概率把答案找回来，以及由此带来的额外成本与延迟。</p>
+<h2>要点速览</h2>
+<ul><li>我们的
+<p><a href="https://openrouter.ai/blog/tutorials/llm-refusal-fallback/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>LLM 的语义缓存：工作原理，以及它何时会给出错误答案</title>
+      <link>https://openrouter.ai/blog/tutorials/semantic-caching/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/semantic-caching/</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Semantic Caching for LLMs: How It Works and When It Serves the Wrong Answer</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/e76822be4709&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/e76822be4709&amp;lang=en">English</a></p>
+<p><img src="https://openrouter.ai/blog/images/semantic-caching.png" alt="LLM 的语义缓存：工作原理，以及它何时会返回错误答案"></p>
+<p>语义缓存让你的应用复用一份已经付过钱的答案。当用户问的事情，你的机器人此前已经用别的说法回答过，你就把存下来的答案直接发回去，而不是再次调用模型。常见的做法是：把每个问题变成一个<a href="https://openrouter.ai/docs/api/reference/embeddings">嵌入</a>，拿它与已经缓存的问题做比较，当<a href="https://en.wikipedia.org/wiki/Cosine_similarity">余弦相似度</a>得分高于某个固定数值（比如 0.8 或 0.9）时，就复用那条答案。</p>
+<p>我们想知道这种做法这种做法给出错误答案的频率，于是在 2026 年 11 月 19 日做了测试。我们为一个虚构的产品写了 180 个支持问题，其中包含一些看起来像某个已缓存问题、但实际上需要不同答案的问题，然后让它
+<p><a href="https://openrouter.ai/blog/tutorials/semantic-caching/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>AI 视频生成 API 每秒价格：28 款模型对比</title>
+      <link>https://openrouter.ai/blog/insights/ai-video-generation-api-pricing/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/insights/ai-video-generation-api-pricing/</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：AI Video Generation API Pricing per Second: 28 Models Compared</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/81782369547e&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/81782369547e&amp;lang=en">English</a></p>
+<p><img src="https://openrouter.ai/blog/images/ai-video-generation-api-pricing.png" alt="每秒计费的 AI 视频生成 API 价格：28 个模型对比"></p>
+<p>在我们 2026 年 11 月 18 日对 OpenRouter 视频生成 API 价格的快照中，HeyGen Video 与 Grok Imagine Video 1.5 Lite（Grok Lite）以 480p 每秒 $0.02 并列。HeyGen 符合条件的 50% 促销把每个受测的五秒片段降到 $0.05，即每秒请求时长 $0.01，这使它在我们测试中拿到最低的账单。</p>
+<p>我们收集了 28 个有文档记录的文生视频模型的价格，并花费 $10.48 在 11 个模型上生成了 28 个片段。我们比较了文字渲染、口语对白，以及一只狗接飞盘。一些更贵的片段运动更自然。另一些则出现物体消失、动作顺序错误和飞盘重复。</p>
+<p>更全面的评测请用我们的
+<p><a href="https://openrouter.ai/blog/insights/ai-video-generation-api-pricing/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>DeepSeek 对比 Claude：价格、质量与实际使用对比</title>
+      <link>https://openrouter.ai/blog/insights/deepseek-vs-claude/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/insights/deepseek-vs-claude/</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：DeepSeek vs Claude: Price, Quality and Real Usage Compared</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/45f95ab7fef5&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/45f95ab7fef5&amp;lang=en">English</a></p>
+<p><img src="https://openrouter.ai/blog/images/deepseek-vs-claude.png" alt="DeepSeek 与 Claude 对比：价格、质量与实际用量"></p>
+<p>如果你在为 coding agent 权衡 DeepSeek 与 Claude，我们推荐日常、规格明确的 agent 工作用 <a href="https://openrouter.ai/blog/insights/deepseek-v4-adoption/">DeepSeek V4.1 Flash 1017</a>，规格模糊和困难推理用 Claude Sonnet 5.5 或 Opus 5.5。在 OpenRouter 上真实的 10 到 49 轮 Claude Code 会话中，成本中位数在 DeepSeek V4.1 Flash 1017 上是 $0.027，Claude Haiku 5.5 是 $0.043，Claude Sonnet 5.5 是 $0.53，Claude Opus 5.5 是 $1.33。对困难任务的建议依据的是 Claude 在
+<p><a href="https://openrouter.ai/blog/insights/deepseek-vs-claude/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>如何评估 RAG Pipeline</title>
+      <link>https://openrouter.ai/blog/tutorials/rag-evaluation/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/rag-evaluation/</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：How to Evaluate a RAG Pipeline</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/af23d0c6eda4&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/af23d0c6eda4&amp;lang=en">English</a></p>
+<p><img src="https://openrouter.ai/blog/images/rag-evaluation.png" alt="如何评测 RAG 流水线"></p>
+<p>用户告诉你，你的 RAG 助手给出了错误答案，现在你得弄清原因。可以通过 RAG 评测定位原因。</p>
+<p>RAG 流水线回答一个问题分两步。首先在你的文档中检索最可能包含答案的短段落。然后把这些段落交给语言模型，由它写出回复。错误的答案可能来自其中任何一步。检索可能漏掉了正确的段落，也可能模型手里有它却仍然答错了。仅凭最终答案，无法可靠地区分检索错误与生成错误。</p>
+<p>我们想知道每一步各该负多少责任，于是做了一个测试。我们为一个虚构的云厂商写了 100 页文档，提出了 215 个事先知道答案的问题，并让它们在 OpenRouter 上经过四个检索模型、四个重排序模型（reranker）和三个聊天模型。当模型基于我们的检索结果作答时，11 个错误答案中只有 3 个由检索造成。另外 8 个里，正确的段落已经摆在模型面前。</p>
+<p>本指南展示如何在你自己的流水线上跑同样的测试，并附上我们
+<p><a href="https://openrouter.ai/blog/tutorials/rag-evaluation/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>agent 记忆：4 种设计、12 次会话实测</title>
+      <link>https://openrouter.ai/blog/tutorials/agent-memory/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/agent-memory/</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Agent Memory: 4 Designs Tested Across 12 Sessions</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/7d8484059539&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/7d8484059539&amp;lang=en">English</a></p>
+<p><img src="https://openrouter.ai/blog/images/agent-memory.png" alt="agent 记忆：4 种设计、12 次会话实测"></p>
+<p>在无状态的 API 调用之间，模型本身不保留记忆。结束与编码助手的对话、再开一个新的，它就已经忘了你的仓库用 pnpm、没人往 main 推、哪台主机跑 staging。当 agent 看起来确实记得你时，那是因为你的应用保存了上一次会话的某些东西，又把它放回了 prompt。</p>
+<p>做这件事有几种方式，最大的差别在于每次请求要带多少东西。我们把同样的 12 次会话、用四种常见设计跑在三个模型上。你会看到每种设计做对了什么、每次请求花多少、在哪里崩掉，以及该先做哪一种。</p>
+<h2>太长不看（Tl;dr）</h2>
+<ul><li>摘要笔记（summary notes）、检索（retrieval）、笔记加检索（notes plus retrieval）在回忆题上各自答对 48 题中的 47 题。完整历史（full history）答对 46 题，而每次请求发送的 toke
+<p><a href="https://openrouter.ai/blog/tutorials/agent-memory/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>按真实用量与成本排名的 AI 编码 agent</title>
+      <link>https://openrouter.ai/blog/insights/ai-coding-agents/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/insights/ai-coding-agents/</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：AI Coding Agents Ranked by Real Usage and Cost</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/323e39828a13&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/323e39828a13&amp;lang=en">English</a></p>
+<p><img src="https://openrouter.ai/blog/images/ai-coding-agents.png" alt="按真实用量与成本排名的 AI 编码 agent"></p>
+<p>我们按 30 天（2026 年 10 月 4 日至 11 月 2 日）的 token 用量，对开发者通过 OpenRouter 运行的 CLI 编码 agent 做了排名，然后比较了每个 agent 在同一模型下会话成本的中位数。</p>
+<p>目标是展示开发者最依赖哪些 agent，以及一次会话的成本更多由你的 agent 还是你的模型决定。这个排名衡量的是采用情况和成本，而不是 agent 所写代码的质量。</p>
+<h2>摘要</h2>
+<ul><li><a href="https://openrouter.ai/apps/claude-code">Claude Code</a> 是 OpenRouter 上使用最多的专用编码 agent，用了 44.69 万亿 token（占全部 CLI agent token 的 22.3%），比前 30 天增长 74%。</li>
+<p><a href="https://openrouter.ai/blog/insights/ai-coding-agents/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>按客户跟踪并限制 LLM 成本（附真实数字）</title>
+      <link>https://openrouter.ai/blog/tutorials/llm-cost-per-customer/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/llm-cost-per-customer/</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Track and Cap LLM Cost per Customer (With Real Numbers)</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/bea5c7495d99&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/bea5c7495d99&amp;lang=en">English</a></p>
+<p><img src="https://openrouter.ai/blog/images/llm-cost-per-customer.png" alt="按客户跟踪并限制 LLM 成本（附真实数字）"></p>
+<p>当你为一款 AI 产品向客户收取固定的月费时，他们付的价格都一样，但他们给你带来的成本未必一样。有的客户可能向较小的模型发送短请求，另一些客户则把长文档发给更贵的模型。这种差异会显著影响你的毛利，这还没算上你是否为每类任务都用了<a href="https://openrouter.ai/blog/tutorials/choose-best-ai-model/">最具性价比的模型</a>。</p>
+<p>我们用三个模拟客户做了测试，每人发起十次请求。最贵那位客户的请求成本是最便宜那位的 225 倍。我们还把成本与三个报表来源做了核对，并测试了当 API key 达到消费上限时会发生什么。</p>
+<p>本文将展示如何通过在请求上打客户 ID 标签、记录实际费用并核对总额是否一致，来按客户跟踪 LLM 成本。我们还会看看如何在应用里、或通过独立的 OpenRouter
+<p><a href="https://openrouter.ai/blog/tutorials/llm-cost-per-customer/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>OpenRouter 的后量子密码学方案</title>
+      <link>https://openrouter.ai/blog/announcements/openrouters-approach-to-post-quantum-cryptography/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/announcements/openrouters-approach-to-post-quantum-cryptography/</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：OpenRouter&apos;s approach to post-quantum cryptography</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/fd13e74c7940&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/fd13e74c7940&amp;lang=en">English</a></p>
+<p><img src="https://openrouter.ai/blog/images/openrouters-approach-to-post-quantum-cryptography.png" alt="OpenRouter 的后量子密码学方案"></p>
+<p>OpenRouter 和 Stripe 已注意到<a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">美国国家安全局（NSA）近期的指导意见</a>，以及多家大型科技公司敦促各组织加快向后量子密码学（PQC）迁移的呼吁，我们正认真对待此事。</p>
+<p>这些建议源于有关未来量子计算机能力的最新密码学研究，并非在描述当前正在发生的攻击。我们没有发现任何迹象表明 OpenRouter 的系统、Stripe 的系统
+<p><a href="https://openrouter.ai/blog/announcements/openrouters-approach-to-post-quantum-cryptography/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>RAG 与 MCP：你的 agent 应该用哪一种？</title>
+      <link>https://openrouter.ai/blog/insights/rag-vs-mcp/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/insights/rag-vs-mcp/</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：RAG vs MCP: Which One Should Your Agent Use?</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/4e1b325f6da0&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/4e1b325f6da0&amp;lang=en">English</a></p>
+<p><img src="https://openrouter.ai/blog/images/rag-vs-mcp.png" alt="RAG 与 MCP：你的 agent 应该用哪一种？"></p>
+<p>把 agent 接入公司数据时，RAG 与 MCP 的选择取决于由谁获取数据。使用<a href="https://openrouter.ai/docs/cookbook/evaluate-and-optimize/rag">检索增强生成（RAG）</a>时，应用会在模型看到问题之前，从索引中一次性取出匹配文本。使用 <a href="https://modelcontextprotocol.io">Model Context Protocol</a>（MCP）时，模型会在自己的回合中调用工具，按需获取确切记录，需要多少次就请求多少次。</p>
+<p>为了观察这种差异的实际影响，我们给向量 RAG、混合 RAG 和一个配备两个 MCP 工具的 agent 提供了同一份产品目录、同样的 40 个问题，并分别用两个模型运行这三种方案。本文将介绍各方案的工作方式、测试结果，以及导致其中一
+<p><a href="https://openrouter.ai/blog/insights/rag-vs-mcp/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>在美国或欧盟服务器上运行 DeepSeek、Kimi 和 GLM</title>
+      <link>https://openrouter.ai/blog/insights/run-deepseek-us-eu-servers/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/insights/run-deepseek-us-eu-servers/</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Run DeepSeek, Kimi and GLM on US or EU Servers</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/324f76f9f7ce&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/324f76f9f7ce&amp;lang=en">English</a></p>
+<p><img src="https://openrouter.ai/blog/images/run-deepseek-us-eu-servers.png" alt="在美国或欧盟服务器上运行 DeepSeek、Kimi 和 GLM"></p>
+<p>美国和欧盟公司的团队希望使用 DeepSeek、Moonshot AI（Kimi）、Z.ai（GLM）、MiniMax 和 Alibaba（Qwen）的模型，但安全团队不允许把 prompt 发往中国的服务器。如今你已经可以在美国服务器上运行 DeepSeek，大多数其他模型也可以。这些实验室<a href="https://openrouter.ai/blog/insights/open-weight-vs-closed-weight-models">公开了模型权重</a>，中国境外的供应商下载权重后，就能在自己的硬件上运行模型。唯一的例外是 Alibaba 最新的 Qwen3.8 模型。Qwen3.8 Flash 有公开权重，但目前除 Alibaba 外尚无其他供应商提供服务；而在我们的目录中，Qwen3.8 Max Prime 没有
+<p><a href="https://openrouter.ai/blog/insights/run-deepseek-us-eu-servers/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Text-to-SQL Agent：工作原理与准确性的关键</title>
+      <link>https://openrouter.ai/blog/tutorials/text-to-sql-agent/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/text-to-sql-agent/</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Text-to-SQL Agent: How It Works and What Makes It Accurate</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/ab32ddcc0f19&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/ab32ddcc0f19&amp;lang=en">English</a></p>
+<p><img src="https://openrouter.ai/blog/images/text-to-sql-agent.png" alt="Text-to-SQL Agent：工作原理与准确性的关键"></p>
+<p>把 LLM 连接到 SQL 数据库，让用户能用普通英语提问时，写出合法 SQL 反而是容易的部分。错误答案往往源于数据本身，例如某列存的是美分而非美元，或国家列混用了名称与 ISO 代码。2026 年 10 月 22 日，我们通过 OpenRouter，在六款当时可用的模型上运行了 text-to-SQL agent，使用合成的商店数据库及 22 道答案已知的问题。在完成的运行中，仅提供 schema 时答对率为 95%（256 次中答对 244 次）；附加五行数据说明后，答对率达到 99%（248 次中答对 246 次；若把提供商错误算入全部 264 次尝试，则为 93.2%）。</p>
+<p>你可以通过 <a href="https://openrouter.ai/docs/guides/features/tool-calling">OpenRouter 的
+<p><a href="https://openrouter.ai/blog/tutorials/text-to-sql-agent/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>agent tracing：看清每一次工具调用与提供商尝试</title>
+      <link>https://openrouter.ai/blog/tutorials/agent-tracing/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/agent-tracing/</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Agent Tracing: See Every Tool Call and Provider Attempt</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/d33b4c1ae0e6&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/d33b4c1ae0e6&amp;lang=en">English</a></p>
+<p><img src="https://openrouter.ai/blog/images/agent-tracing.png" alt="agent tracing：看清每一次工具调用与提供商尝试"></p>
+<p>当 agent <a href="https://openrouter.ai/blog/tutorials/create-agent-harness-with-agent-sdk/">在你的 harness 里运行</a>时，如果它给工具传了错误的参数，或者某一步花了两分钟，请求日志帮不了你太多。它把每次调用单独展示出来，因此你看不到这次运行中是哪一步出了问题，也看不到原因。</p>
+<p>agent tracing 提供了这种视角。它把一次运行的每个步骤记录成一个带时长的 span，再把这些 span 串成一条 trace。你的代码记录工具调用以及运行是如何结束的，<a href="https://openrouter.ai/docs/guides/features/broadcast">OpenRouter Broadcast</a> 则记录每一次模型生成和每一次提
+<p><a href="https://openrouter.ai/blog/tutorials/agent-tracing/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>AI token 到底多少钱？实测真实价格</title>
+      <link>https://openrouter.ai/blog/insights/how-much-does-an-ai-token-cost/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/insights/how-much-does-an-ai-token-cost/</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：How Much Does an AI Token Cost? Real Prices, Measured</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/7f97852ad764&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/7f97852ad764&amp;lang=en">English</a></p>
+<p><img src="https://openrouter.ai/blog/images/how-much-does-an-ai-token-cost.png" alt="AI token 到底多少钱？实测真实价格"></p>
+<p>截至 2026 年 11 月 16 日，OpenRouter 上各付费文本模型的标价中位数为每百万输入 token $0.41、每百万输出 token $1.93，约合每 1,000 个输入 token $0.0004、每 1,000 个输出 token $0.0019。你的账单还不只取决于这个价格，因为模型会把同一段文本切分成不同数量的 token，把推理计为输出，并在不同 provider 和服务层级上收取不同的价格。</p>
+<p>这是跨模型的未加权中位数。我们统计了<a href="https://openrouter.ai/models">模型目录</a>中全部 354 个付费文本模型的标价，然后按我们<a href="https://openrouter.ai/rankings">排行榜</a>中一周的流量对这些价格加权，得到更低的中位数。
+<p><a href="https://openrouter.ai/blog/insights/how-much-does-an-ai-token-cost/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>RAG 对 CAG：我们在三种规模下实测了准确率与成本</title>
+      <link>https://openrouter.ai/blog/insights/rag-vs-cag/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/insights/rag-vs-cag/</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：RAG vs CAG: We Measured Accuracy and Cost at 3 Sizes</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/c46a50c0ec0d&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/c46a50c0ec0d&amp;lang=en">English</a></p>
+<p><img src="https://openrouter.ai/blog/images/rag-vs-cag.png" alt="RAG 对 CAG：我们在三种规模下实测了准确率与成本"></p>
+<p>如果你在做一个聊天机器人或搜索工具，要从自己的文档里找答案，那么把文档交给模型主要有两种方式。检索增强生成（RAG）会针对每个问题检索你的文档，只把看起来相关的那几段发给模型。缓存增强生成（CAG）会把你的全部文档随每个问题一起发给模型，并用 <a href="https://openrouter.ai/docs/guides/best-practices/prompt-caching">prompt caching</a> 把成本控制在可接受的范围。这就是 RAG 与 CAG 之间的选择。</p>
+<p>为了比较两者，我们为一家线上户外用品店搭了一个商品目录，并在约 9K、66K、330K token 三种目录规模下问同样的 40 个问题。所有测试都在 2026 年 11 月 8 日通过 OpenRouter API 运行。在每一种目录规模下，CAG 答对的问题都更多。目录变大
+<p><a href="https://openrouter.ai/blog/insights/rag-vs-cag/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>上下文腐坏：为什么你的 AI agent 在长会话里越来越差</title>
+      <link>https://openrouter.ai/blog/tutorials/context-rot/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/context-rot/</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Context Rot: Why Your AI Agent Gets Worse in Long Sessions</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/38172989e048&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/38172989e048&amp;lang=en">English</a></p>
+<p><img src="https://openrouter.ai/blog/images/context-rot.png" alt="上下文腐坏：为什么你的 AI agent 在长会话里越来越差"></p>
+<p>在 AI agent 中，会话历史经过几十轮后塞满了工具调用、文件读取和日志，而模型越来越不擅长利用窗口里已有的内容。在长会话后段，即使被问的问题始终一样，模型也可能记不清某个测试失败了几次。</p>
+<p>如今部分模型宣称有 1M token 的窗口，所以问题已从会话能否装下，变成装下之后模型是否还能正常工作。我们想知道当前模型会在哪里失灵、有没有便宜的修法，于是通过 OpenRouter，在来自五家实验室的五个模型上跑了同一个长 coding agent 会话，并测试了两种缩短历史的方式。如果你只想要修法，可以跳到如何用压缩修复上下文腐坏。</p>
+<h2>简要结论</h2>
+<ul><li>上下文腐坏指：随着 prompt 变长，模型对 prompt 的利用变差，即使 prompt 远在上下文窗口之内。</li><li>在 2026 年 10 月 22 日对五个 1
+<p><a href="https://openrouter.ai/blog/tutorials/context-rot/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>如何减少 AI agent 的 token 用量（实测）</title>
+      <link>https://openrouter.ai/blog/tutorials/reduce-token-usage-ai-agents/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/reduce-token-usage-ai-agents/</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：How to Reduce Token Usage in AI Agents (Measured)</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/90d8984c1619&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/90d8984c1619&amp;lang=en">English</a></p>
+<p><img src="https://openrouter.ai/blog/images/reduce-token-usage-ai-agents.png" alt="如何减少 AI agent 的 token 用量（实测）"></p>
+<p>AI agent 在每一步都会把整段对话重新发给模型，所以<a href="https://openrouter.ai/blog/tutorials/context-rot/">长会话的 token 数和账单会随着每次调用一起增长</a>。本指南用实测而非猜测，告诉你如何把这两者都降下来。</p>
+<p>我们通过 OpenRouter API 把一段 40 步的编码会话在六种上下文设置下重放——其中包含一次失败的首次压缩尝试——并测量了每种设置的 token、缓存命中、成本和准确率。最贵的一次运行发送的 token 与便宜得多的一次完全相同，差别只出在 system prompt 里的一行。</p>
+<h2>太长不看</h2>
+<ul><li>保持 prompt 开头完全一致，并发送固定的 <code>session_id</code>。在
+<p><a href="https://openrouter.ai/blog/tutorials/reduce-token-usage-ai-agents/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>什么是 agent harness？它如何工作</title>
+      <link>https://openrouter.ai/blog/insights/what-is-an-agent-harness/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/insights/what-is-an-agent-harness/</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：What Is an Agent Harness? How It Works, Explained</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/ef1de4bd79e1&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/ef1de4bd79e1&amp;lang=en">English</a></p>
+<p><img src="https://openrouter.ai/blog/images/what-is-an-agent-harness.png" alt="什么是 agent harness？它如何工作"></p>
+<p>Agent harness（智能体运行系统）是围绕 AI 模型构建的软件：它负责运行对话循环、执行工具、管理上下文，并落实权限与限制。当你让一个编程 Agent 修复缺陷 时，harness 会提供模型所需的文件和测试结果，随后执行经校验且获许可的动作。</p>
+<p>harness 提供给模型的工具与上下文，会影响 agent 能做什么，以及一次会话要花多少钱。每次调用都发送几十个工具定义的 harness，<a href="https://openrouter.ai/blog/tutorials/reduce-token-usage-ai-agents/">可能比只在需要时加载工具的 harness 使用更多的输入 token</a>，即使两者使用同一个模型。</p>
+<h2>简要结论</h2>
+<ul><li>harness 检查模型请求的动作，执行被允
+<p><a href="https://openrouter.ai/blog/insights/what-is-an-agent-harness/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Jevons 悖论还成立吗？</title>
+      <link>https://openrouter.ai/blog/insights/is-jevons-paradox-holding/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/insights/is-jevons-paradox-holding/</guid>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Is Jevons Paradox holding?</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/120932a1d08a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/120932a1d08a&amp;lang=en">English</a></p>
+<p>在 AI 热潮至今的进程中，Jevons 悖论一直是推理领域的决定性法则：随着 token 价格下降，使用量会膨胀到足以把总支出推高的程度。近几个月来，这一动态有所减弱。token 消耗毫无放缓的迹象，但支出增长已急剧放慢。</p>
+<h2>目前的情况</h2>
+<p><img src="https://openrouter.ai/blog/images/is-jevons-paradox-holding-1.png" alt="折线图：2026 年 OpenRouter 上每周付费 token、支出与每 token 价格，以 1 月 5 日当周为基期、采用对数尺度。token 增至 44 倍，支出增至 7.6 倍，每 token 平均价格下降 83%。自 10 月初以来支出大致持平。"></p>
+<p>2026 年迄今为止，token 总量增长了 <strong>44 倍</strong>，而总支出增长了 <strong>7.6 倍</strong>。这种分化在今年秋天变得更加清晰：使用量持续攀升，而支出自 10 月初以来只是微幅上浮。对 token 的胃口显然依旧旺盛，只是买
+<p><a href="https://openrouter.ai/blog/insights/is-jevons-paradox-holding/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Claude 能生成图像吗？可以，借助连接器</title>
+      <link>https://openrouter.ai/blog/tutorials/can-claude-generate-images/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/can-claude-generate-images/</guid>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Can Claude Generate Images? Yes, with a Connector</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/ae640bf57602&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/ae640bf57602&amp;lang=en">English</a></p>
+<p><img src="https://openrouter.ai/blog/images/can-claude-generate-images.png" alt="Claude 能生成图像吗？可以，借助 connector"></p>
+<p>Claude 本身无法生成图像，因为它没有图像模型。借助 connector，它可以调用一个图像模型，把画好的图交到你手上。</p>
+<p>你给出一句简短的请求，Claude 写出详细的 prompt，并在任何计费发生之前拿给你看。图片返回后，Claude 可以查看结果，并对照你的要求做检查。本文把 OpenRouter MCP server 用作 connector，截至 2026 年 11 月 19 日，它可触达来自不同实验室的 74 个图像模型。</p>
+<p>如果你只想要配置步骤，可以跳到<a href="https://openrouter.ai/blog/tutorials/can-claude-generate-images/#how-to-make-images-in-claude-with-a-connector">如何借助
+<p><a href="https://openrouter.ai/blog/tutorials/can-claude-generate-images/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>推理服务提供商的数据处理事件</title>
+      <link>https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/</guid>
+      <pubDate>Sun, 22 Nov 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Data Processing Incidents on Inference Providers</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/26c5ca669b14&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/26c5ca669b14&amp;lang=en">English</a></p>
+<p>本周早些时候，安全<a href="https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens">研究人员报告</a>称，某些推理服务商出现了数据被泄露的情况，或存在表明其数据政策未被遵守的证据。我们一直与研究人员及各服务商密切协作，以理解这些发现，并推动服务商加以处理。</p>
+<p>这些发现并未显示 OpenRouter 本身遭到入侵或出现未经授权的访问。测试结果揭示了有关具体推理服务商的新情况。我们已收到的服务商安全公告实时清单见<a href="https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/#provider-security-announcements">下文</a>。</p>
+<p>作为客户与快速演进的模型及服务商生态之间的运行层，我们非常重视数据政策的执行。我们已采取以下行动：</p>
+<ul><li>根据调查结果，将三家服务商从 OpenRouter 下架。
+<p><a href="https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>OpenRouter 现在为 Hugging Face 提供推理支持</title>
+      <link>https://openrouter.ai/blog/announcements/hugging-face-inference-providers/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/announcements/hugging-face-inference-providers/</guid>
+      <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：OpenRouter Now Powers Inference on Hugging Face</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/2eec90dd0277&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/2eec90dd0277&amp;lang=en">English</a></p>
+<p>Sasha Blumenfeld ·11/16/2026</p>
+<p><img src="https://openrouter.ai/blog/images/hugging-face-inference-providers.jpg" alt="OpenRouter 现在为 Hugging Face 提供推理支持"></p>
+<p>我们打造 OpenRouter，是为了让开发者通过一个 API 就能触达众多模型与提供商，为每个任务选用最合适的模型，并且可以指望它稳定响应。从今天起，这一点也覆盖所有在 Hugging Face 上构建的开发者。Hugging Face Inference Providers 上的聊天模型现在通过 OpenRouter 运行，并沿用 OpenRouter 客户已经依赖的那套跨提供商路由。</p>
+<p>这次集成也是双向的。OpenRouter 现在可以把每个请求的 trace 发送到你自己的 Hugging Face Storage Bucket，这样真实流量里的 prompt 和响应，就和你用来评估、微调模型的模型与数据集放在了一起。
+<p><a href="https://openrouter.ai/blog/announcements/hugging-face-inference-providers/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>管理密钥访问控制收紧</title>
+      <link>https://openrouter.ai/blog/announcements/scoped-management-keys/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/announcements/scoped-management-keys/</guid>
+      <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Tighter Access Controls for Management Keys</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/31a3f5100ae6&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/31a3f5100ae6&amp;lang=en">English</a></p>
+<p>Sasha Blumenfeld ·11/16/2026</p>
+<p><img src="https://openrouter.ai/blog/images/scoped-management-keys.png" alt="管理密钥的访问控制收紧"></p>
+<p>管理密钥不再必须附带整个组织的完整管理员权限。现在你可以把一把密钥设为只读、限制在单个工作区，或者两者同时设，让每把密钥只做它被创建时该做的事。只读密钥可以查看 API 密钥、活动和用量，读写密钥还可以创建、更新和删除 API 密钥。密钥一旦泄露或被误用，受其权限和作用域限制，泄露后的潜在影响范围更小。</p>
+<p>即日起所有组织、所有套餐均可用。你可以从工作区的 Keys 页面或 <a href="https://openrouter.ai/settings/management-keys">Management API Keys</a> 创建密钥；每种密钥能调用哪些路由，请看
+<p><a href="https://openrouter.ai/blog/announcements/scoped-management-keys/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>RAG 中的 reranking：如何用 reranker 修复错误检索</title>
+      <link>https://openrouter.ai/blog/tutorials/reranking-rag/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/reranking-rag/</guid>
+      <pubDate>Fri, 13 Nov 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Reranking in RAG: How to Fix Bad Retrieval with a Reranker</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/a376795fbec6&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/a376795fbec6&amp;lang=en">English</a></p>
+<p><img src="https://openrouter.ai/blog/images/reranking-rag.png" alt="RAG 中的 reranking：如何用 reranker 修复错误检索"></p>
+<p>当 RAG（Retrieval-Augmented Generation）应用给出错误答案、而正确信息明明就在文档里时，可能是检索阶段的问题。向量搜索擅长找出主题相近的分块，但可能将看似相关却不含正确答案的分块排在前面：用户问的是 Growth 套餐，它却把 Enterprise 套餐的 bucket 上限捞了回来。重排序（reranking）可以改善这种情况——例如取向量搜索的前 30 个候选，交给专用的<a href="https://openrouter.ai/docs/api/api-reference/rerank/submit-a-rerank-request">交叉编码器模型</a>，让它针对问题直接给每个块重新打分。</p>
+<p>在 274 个问题的基准测试里，标准向量搜索用 google/gemini-embedding-2，有
+<p><a href="https://openrouter.ai/blog/tutorials/reranking-rag/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>如何阻止 AI 代理陷入无限循环</title>
+      <link>https://openrouter.ai/blog/tutorials/ai-agent-infinite-loop/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/ai-agent-infinite-loop/</guid>
+      <pubDate>Thu, 12 Nov 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：How to Stop an AI Agent Stuck in an Infinite Loop</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/f0c5c05cabb8&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/f0c5c05cabb8&amp;lang=en">English</a></p>
+<p><img src="https://openrouter.ai/blog/images/ai-agent-infinite-loop.png" alt="如何阻止 AI agent 陷入无限循环"></p>
+<p>当模型不断调用一个失败的工具（通常还带着同样的参数），而 Agent 循环没有停止规则，AI Agent 就可能陷入无限循环。每次重试都会把整段对话重发一遍，于是每一轮都比上一轮更贵，一个放任跑上一整夜的循环能烧掉几千美元。</p>
+<p>本指南用四道闸拦住循环，我们在六个当下主流模型上做过测试。其中三道跑在你的 agent 内部，通过 <a href="https://openrouter.ai/blog/tutorials/agent-sdk-with-callmodel/">OpenRouter Agent SDK</a>（@openrouter/agent 0.11.0）实现：doom-loop 检测、判定「哪些调用算重复」的规则，以及对步数和成本的封顶。第四道是给 API key 设额度上限，由我们在服务端强制执行，因此在 Agent 自身的停止逻辑失效时，也
+<p><a href="https://openrouter.ai/blog/tutorials/ai-agent-infinite-loop/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>如何对 LLM 进行基准测试</title>
+      <link>https://openrouter.ai/blog/tutorials/how-to-benchmark-llms/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/how-to-benchmark-llms/</guid>
+      <pubDate>Thu, 12 Nov 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：How to Benchmark LLMs</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/3810ef95d5d9&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/3810ef95d5d9&amp;lang=en">English</a></p>
+<p><img src="https://openrouter.ai/blog/images/how-to-benchmark-llms.png" alt="如何给 LLM 做基准测试"></p>
+<p>用你自己应用的输入与输出格式里拿到的证据来挑模型。把完全相同的任务经 OpenRouter 跑一遍，比较判分后的准确率、<a href="https://openrouter.ai/docs/api/api-reference/generations/get-request-%26-usage-metadata-for-a-generation">计费成本</a>和请求耗时。在我们的 60 个合成任务上，GPT-6.1 Sol 在所测契约与设置下、跨三轮重复通过 180/180 次试验。</p>
+<h2>太长不看（TL;DR）</h2>
+<ul><li>代码检查衡量正确性与输出合规性。</li><li>Sol 在我们的合成集上通过 180/180 次试验；DeepSeek 的回答成本最低，通过 157/180 次。</li><li>与公开排行榜的一致性很弱，Spearman 相关系数仅
+<p><a href="https://openrouter.ai/blog/tutorials/how-to-benchmark-llms/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>我们如何为 OpenRouter 构建自校正本地化系统</title>
+      <link>https://openrouter.ai/blog/announcements/openrouter-in-8-languages/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/announcements/openrouter-in-8-languages/</guid>
+      <pubDate>Thu, 12 Nov 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：How We Built a Self-Correcting Localization System for OpenRouter</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/e36b4ce4d57e&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/e36b4ce4d57e&amp;lang=en">English</a></p>
+<p>Robert Sun ·11/12/2026</p>
+<p><img src="https://openrouter.ai/blog/images/openrouter-in-8-languages-ja-home.png" alt="日语版 OpenRouter 首页。"></p>
+<p>除英语外，OpenRouter 现在还支持 简体中文、Español、Português (Brasil)、Deutsch、Français、日本語 和 한국어。本地化从今天起进入 beta。切换方式：在账户菜单里选一种语言，或直接访问 <a href="https://openrouter.ai/ja">openrouter.ai/ja</a>、<a href="https://openrouter.ai/ko/models">openrouter.ai/ko/models</a> 这类地址。</p>
+<p>
+<p><a href="https://openrouter.ai/blog/announcements/openrouter-in-8-languages/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>自托管 LLM 与 API：自托管何时获得回报</title>
+      <link>https://openrouter.ai/blog/insights/self-hosted-llm-vs-api/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/insights/self-hosted-llm-vs-api/</guid>
+      <pubDate>Thu, 12 Nov 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Self-Hosted LLM vs API: When Does Self-Hosting Pay Off</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/b83853915b10&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/b83853915b10&amp;lang=en">English</a></p>
+<p><img src="https://openrouter.ai/blog/images/self-hosted-llm-vs-api.png" alt="自托管 LLM 对比 API：自托管什么时候才划算"></p>
+<p>如果你为一个开放权重模型付着 API 账单，大概会想：自己买块 GPU 会不会更便宜。GPU 租金是按小时收的，忙也好闲也好都得付；而 API 只按你用掉的 token 收费。</p>
+<p>只有当你的流量能让 GPU 保持足够高的实际利用率，自托管 LLM 才更便宜。按 2026 年 10 月 8 日的价格，一个 27B 参数模型跑在一块租来的 RTX 3090 上，约 12% 负载即可回本；而一个大型 mixture-of-experts 模型跑在租来的 H200 上，在该组租价、吞吐与 API 报价假设下，即使满载也不能低于最便宜的零数据保留（ZDR）API 端点成本。</p>
+<p>本文用
+<p><a href="https://openrouter.ai/blog/insights/self-hosted-llm-vs-api/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>LLM API 速率限制：如何修复 OpenAI 和 Claude 的 429 错误</title>
+      <link>https://openrouter.ai/blog/tutorials/llm-api-rate-limits/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/llm-api-rate-limits/</guid>
+      <pubDate>Wed, 11 Nov 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：LLM API Rate Limits: How to Fix OpenAI and Claude 429 Errors</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/e7198a72e2dd&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/e7198a72e2dd&amp;lang=en">English</a></p>
+<p><img src="https://openrouter.ai/blog/images/llm-api-rate-limits.png" alt="LLM API 速率限制：如何修复 OpenAI 和 Claude 的 429 错误"></p>
+<p>429 Too Many Requests 错误表示你在当前时间窗口内发送的请求数或 token 数超出了限额。OpenAI、Anthropic 和 <a href="https://openrouter.ai/docs/api_reference/limits">OpenRouter</a> 都会返回它，而且通常是在应用第一次承受真实负载、或批处理作业分散到多个 worker 上时首次出现。</p>
+<p>大多数人第一反应是重试，但在默认设置下这往往不够。我们用 OpenAI Python SDK 对着每分钟限额跑了一批 60 个 prompt 的任务，SDK 重试之后仍有 23 个请求失败。每次 SDK 放弃后的 4 到 8 秒，窗口才重置。</p>
+<p>本指南从一个真实的 429 出发，读取它的响应头，再用三种办法修复：按错
+<p><a href="https://openrouter.ai/blog/tutorials/llm-api-rate-limits/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>LLM 量化：fp8 和 fp4 对质量与价格的影响</title>
+      <link>https://openrouter.ai/blog/insights/llm-quantization/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/insights/llm-quantization/</guid>
+      <pubDate>Wed, 11 Nov 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：LLM Quantization: What fp8 and fp4 Do to Quality and Price</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/c553bd36c117&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/c553bd36c117&amp;lang=en">English</a></p>
+<p><img src="https://openrouter.ai/blog/images/llm-quantization.png" alt="LLM 量化：fp8 和 fp4 对质量与价格的影响"></p>
+<p>通过 API 调用开放权重模型时，多个 provider 可能以不同精度提供该模型，例如 16 位 bf16、8 位 fp8 或 4 位 fp4。精度既影响回答，也影响价格。LLM 量化通过用更少的位数存储模型权重来生成这些版本，让模型所需的内存和硬件更少，但可能引入量化误差，准确率损失的大小取决于模型、方法与任务。</p>
+<p>本文介绍这些格式，并给出我们于 2026 年 10 月 20 日在 OpenRouter 上的测量结果：覆盖 1,455 个 provider endpoint，以及提供 <a href="https://openrouter.ai/qwen/qwen3.8-27b">Qwen3.8 27B</a> 的六个 endpoint。测试中，我们没有发现 fp8、fp4 与 fp16 之间的准确率差异，因此单凭精度标签无法预测准确率。较低精度通常更便
+<p><a href="https://openrouter.ai/blog/insights/llm-quantization/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>MCP、CLI 与 skills：各自在上下文中的成本</title>
+      <link>https://openrouter.ai/blog/insights/mcp-vs-cli-vs-skills/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/insights/mcp-vs-cli-vs-skills/</guid>
+      <pubDate>Wed, 11 Nov 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：MCP vs CLI vs Skills: What Each Costs in Context</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/e7e43294033f&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/e7e43294033f&amp;lang=en">English</a></p>
+<p><img src="https://openrouter.ai/blog/images/mcp-vs-cli-vs-skills.png" alt="MCP、CLI 与 skills：各自在上下文中的成本"></p>
+<p>如果客户端在每次请求中发送全部工具定义，这些定义就会占用上下文并按输入 token 计费。一个 <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools">Model Context Protocol</a> (MCP) server 可能给上下文窗口增加数万个 token。常见的替代方案是命令行工具 (CLI)，或一个 <a href="https://agentskills.io/specification">skill</a>。</p>
+<p>我们用一个 GitHub 任务做了测量：分别用 <a href="https://github.com/github/github-mcp-server">GitHub MCP server</a>、
+<p><a href="https://openrouter.ai/blog/insights/mcp-vs-cli-vs-skills/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>扫描文档最佳 OCR 模型实测</title>
+      <link>https://openrouter.ai/blog/insights/best-ocr-model/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/insights/best-ocr-model/</guid>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Best OCR Model for Scanned Documents, Measured</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/1ae83ced6f67&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/1ae83ced6f67&amp;lang=en">English</a></p>
+<p>Kenny Rogers ·11/10/2026</p>
+<p><img src="https://openrouter.ai/blog/images/best-ocr-model.jpg" alt="扫描文档最佳 OCR 模型实测"></p>
+<p>把扫描文档转成可靠的文本并不容易。Tesseract 这类经典 OCR 引擎遇到褪色打印、手写和传真就会失灵。视觉模型能把这些页面读得很准，但有时会写出页面上根本没有的值。我们用自己写的文本做了 8 个测试页，每个字符都能核对，再把它们交给 OpenRouter 上的 15 个视觉模型和 Mistral OCR，以及 Tesseract 进行测试。</p>
+<p>我们测试中表现最好的 OCR 模型是 Claude Opus 5.5，264 个关键值里对了 262 个，每 1,000 页 $16.42。Mistral OCR 性价比最高：264 个里对了 258 个，只要 $2.02。这篇文章给出结果、需要留意的错误，以及用来抓出这些错误的代码。</p>
+<p>这些结果只是个起点。我们的 8 页不是你的文档，所以真要知道哪个模型最适合
+<p><a href="https://openrouter.ai/blog/insights/best-ocr-model/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>如何构建语音 AI agent</title>
+      <link>https://openrouter.ai/blog/tutorials/build-voice-ai-agent/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/build-voice-ai-agent/</guid>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：How to Build a Voice AI Agent</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/f67cbf8fe18c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/f67cbf8fe18c&amp;lang=en">English</a></p>
+<p><img src="https://openrouter.ai/blog/images/build-voice-ai-agent.png" alt="如何构建语音 AI agent"></p>
+<p>语音 agent 要做的远不止给出一句漂亮回答。它得听懂对方说了什么，决定该做什么，调用需要的工具，还要在停顿变得尴尬之前重新开口。</p>
+<p>在本教程里，我们用 Python 把这套完整闭环搭出来。示例是一个餐厅预订 agent：把来电者的话转成文字，用工具查空桌，再把回复变回语音。语音转文本、LLM 和文本转语音都走同一个 <a href="https://openrouter.ai/docs/api_reference/authentication">OpenRouter API 密钥</a>，而且我们把每个成句流式送给 TTS，不必等整段回复生成完。</p>
+<p>在三次测试对话的全部 12 个回合里，服务器端首个音频的总体中位时间是 1.9 秒；按 10 月 8 日测试时的促销价计算，四回合对话每分钟处理语音约需 $0.013。</p>
+<h2>要点</h2>
+<ul>
+<p><a href="https://openrouter.ai/blog/tutorials/build-voice-ai-agent/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>提取 API 简介</title>
+      <link>https://openrouter.ai/blog/announcements/extractions-api/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/announcements/extractions-api/</guid>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Introducing the Extractions API</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/50da944cb891&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/50da944cb891&amp;lang=en">English</a></p>
+<p>William Kofski ·11/10/2026</p>
+<p>Extractions API 现已在 OpenRouter 上线，处于 alpha 阶段。你只需描述需要的字段，就能从文本、图片和 PDF 里抽出具体信息，比如邮件里的人名，或收据上的总金额。</p>
+<p>首发带来三个抽取模型，分别来自 Cloudflare、Inception 和 ScaleDown。可以先读 <a href="https://openrouter.ai/docs/guides/community/extractions">docs</a>，或到 <a href="https://openrouter.ai/cloudflare/clairic#playground">Playground</a> 里试一试。</p>
+<h2>什么是 Extractions？</h2>
+<p>一次 extraction 就是一个请求：你点名要从文档里取哪些字段，每个字段拿回一个带类型的值。<code>state</code> 承载文本（或 <code>assets</code> 里某张图片、某个 PDF 的键
+<p><a href="https://openrouter.ai/blog/announcements/extractions-api/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>如何从任何 LLM 获取结构化输出：JSON Schema、工具调用或决策模型</title>
+      <link>https://openrouter.ai/blog/tutorials/structured-output-llm/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/structured-output-llm/</guid>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：How to Get Structured Output from Any LLM: JSON Schema, Tool Calls, or a Decision Model</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/b125093327d5&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/b125093327d5&amp;lang=en">English</a></p>
+<p><img src="https://openrouter.ai/blog/images/structured-output-llm.png" alt="如何从任何 LLM 获取结构化输出：JSON Schema、工具调用或决策模型"></p>
+<p>当你的代码从模型回复里读字段，比如订单 ID 或退款金额时，它每次都指望拿到干净的 JSON。大多数时候确实能拿到，但时不时模型会把 JSON 裹进代码围栏、多塞一个你没要的字段，或者把数字当文本发过来，代码可能解析失败。如果你用好几个模型，一处补丁盖不住全部，因为每个模型和 provider 处理结构化输出的方式都不一样。</p>
+<p>拿到可靠的 LLM 结构化输出有三条路，选哪条取决于模型支持什么。如果它<a href="https://openrouter.ai/docs/guides/features/structured-outputs">支持结构化输出</a>，就发一份严格的 JSON Schema；如果只支持工具，就让它调用一个用你 schema 的工具；如果只需要一个标签，比如“refund”或“exchange”，
+<p><a href="https://openrouter.ai/blog/tutorials/structured-output-llm/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>推出全新 Auto 与 Auto Code 路由器</title>
+      <link>https://openrouter.ai/blog/announcements/auto-and-auto-code-routers/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/announcements/auto-and-auto-code-routers/</guid>
+      <pubDate>Fri, 06 Nov 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Introducing the New Auto and Auto Code Routers</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/d4042702e0f9&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/d4042702e0f9&amp;lang=en">English</a></p>
+<p>Brian Thomas · 2026-11-06</p>
+<p><img src="https://openrouter.ai/blog/images/auto-and-auto-code-routers.png" alt="推出全新 Auto 与 Auto Code 路由器"></p>
+<p>今天，我们正式推出下一代 Auto Router。基于过去 3 年运营 Auto Router 积累的所有经验，我们采用全新的技术底座从零重构了它：根据不同的基准测试，新路由器的性能最多超越旧版 4 倍；在线上实测中，其 p90 路由耗时加快了 3 倍（从 1.96 秒降至 0.65 秒）。</p>
+<p>对于路由器而言，在基准测试中拿高分往往比在实际业务中表现良好更容易。Auto Router 每月承载来自超过 10 万用户的逾 2.5T token，因此它必须经受住真实场景的考验。</p>
+<p>本次发布不仅包含旗舰通用型 <a href="https://openrouter.ai/openrouter/auto">Auto Router</a>（<code>openrouter/
+<p><a href="https://openrouter.ai/blog/announcements/auto-and-auto-code-routers/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>用 OpenRouter 构建 AI 代码审查器</title>
+      <link>https://openrouter.ai/blog/tutorials/ai-code-review/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/ai-code-review/</guid>
+      <pubDate>Sun, 01 Nov 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Build an AI Code Reviewer with OpenRouter</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/ffeb65edd722&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/ffeb65edd722&amp;lang=en">English</a></p>
+<p><img src="https://openrouter.ai/blog/images/ai-code-review.png" alt="用 OpenRouter 构建 AI 代码审查器"></p>
+<p>AI 代码审查器会在你 push 或 merge 之前，检查一处 Git 改动里的 bug 和安全问题。只会读 diff 的审查器不得不去猜文件的其余部分长什么样、猜一个可疑的 bug 在运行时到底会不会失败，而它们给出的修复建议，回来的只是一段要你手动复制粘贴回去的文本。</p>
+<p>本指南里的这个审查器使用 OpenRouter 的 <a href="https://openrouter.ai/docs/api_reference/responses/overview">Responses API</a>，在一个 Linux sandbox 里运行你改动过的文件，通过运行检查来验证疑似 bug，并把修复以 patch 的形式返回，你可以用一个旗标把它们应用上。在我们测试的四个模型上，针对一处含五个 bug 的改动，一次审查要一到四分钟，费用在 $0.015 到 $0.04
+<p><a href="https://openrouter.ai/blog/tutorials/ai-code-review/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>如何构建你自己的常驻 AI agent</title>
+      <link>https://openrouter.ai/blog/tutorials/build-always-on-ai-agent/</link>
+      <guid isPermaLink="true">https://openrouter.ai/blog/tutorials/build-always-on-ai-agent/</guid>
+      <pubDate>Sat, 31 Oct 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：How to Build Your Own Always-On AI Agent</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/ce2e1bc7f19a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=openrouter/ce2e1bc7f19a&amp;lang=en">English</a></p>
+<p><img src="https://openrouter.ai/blog/images/build-always-on-ai-agent.png" alt="如何构建你自己的常驻 AI agent"></p>
+<p>常驻 AI agent 是一个按预定的时间醒来的程序：它用工具去查看某样东西，判断哪些要紧，然后自行采取行动或作出汇报，不需要你每次去问。在 DevDay 2026 上，OpenAI <a href="https://thenewstack.io/openai-dots-gpt6-agents/">宣布了 Dots</a>，也就是它自己那一版常驻 agent。你也可以自己搭一个，自己挑模型、挑工具，并决定每次运行的预算。如果希望从现有 agent 入手，可参考<a href="https://openrouter.ai/blog/tutorials/hermes-agent/">通过 OpenRouter 使用 Hermes Agent</a>，涉及设置、模型选择和路由。</p>
+<p>在这篇教程里，我们用 OpenRouter Agent SDK 以 TypeScr
+<p><a href="https://openrouter.ai/blog/tutorials/build-always-on-ai-agent/">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+  </channel>
+</rss>

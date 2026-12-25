@@ -1,0 +1,752 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Together AI · 精选资讯</title>
+    <link>https://github.com/rockbenben/free-llm-intel</link>
+    <description>仅收录该厂商精选资讯；摘要、站内全文及原文链接，不含服务公告和企业动态。</description>
+    <language>zh-cn</language>
+    <generator>crawler_llm_intel.py (free-llm-intel)</generator>
+    <atom:link href="https://free-llm-intel.aishort.top/feeds/selected/llm-news-together_ai.xml" rel="self" type="application/rss+xml"/>
+    <lastBuildDate>Mon, 21 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Together AI 增加了对 GPU 集群的原生 SkyPilot 支持</title>
+      <link>https://www.together.ai/blog/skypilot-gpu-clusters</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/skypilot-gpu-clusters</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Together AI adds native SkyPilot support for GPU Clusters</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/63fead2cdcbe&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/63fead2cdcbe&amp;lang=en">English</a></p>
+<h1>Together AI 增加了对 GPU 集群的原生 SkyPilot 支持</h1>
+<p>作者：Vinamra Jain (Together AI), Romil Bhardwaj (SkyPilot), Hope Wang (SkyPilot)</p>
+<p>只需一条命令，即可将 Together GPU 集群接入 SkyPilot，并在几分钟内完成训练、强化学习、批量推理和模型服务的启动。</p>
+<p>摘要</p>
+<ul><li><strong>一条命令完成连接。</strong> Together CLI 通过一条命令写入集群的 kubeconfig 上下文，SkyPilot 便可在该集群上调度 Pod。</li><li><strong>一行配置启用 InfiniBand。</strong> 在 SkyPilot 任务中设置 network_tier: best，即可为多节点作业提供 InfiniBand 设备及相应的 NCCL 设置。</li><li><strong>gpt-oss 微调方案。</strong> SkyPilot 的四种方案可直接在 Togeth
+<p><a href="https://www.together.ai/blog/skypilot-gpu-clusters">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>我们如何管理 ZDR 提示的生命周期</title>
+      <link>https://www.together.ai/blog/zero-data-retention</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/zero-data-retention</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：How we manage the lifecycle of ZDR prompts</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/84023ad888d5&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/84023ad888d5&amp;lang=en">English</a></p>
+<h1>我们如何管理 ZDR 提示的生命周期</h1>
+<p>作者：Vipul Ved Prakash | 2026 年 12 月 21 日</p>
+<h2>为什么需要 ZDR</h2>
+<p>随着 AI 被部署到企业和消费应用中，推理请求可能携带敏感数据、个人数据和有价值的数据。上下文窗口不断扩大，agent 系统也越来越深入企业数据，数据风险随之上升。agent 会读取代码仓库、文档、工单、内部计划和数据库。每次调用工具都会扩充它的上下文，而这些上下文又会随每一次推理请求一起发送。日积月累，agent 仅仅是在完成日常工作，就可能将一家企业相当一部分知识产权传给 AI 服务。</p>
+<p>我们认为，推理平台应该让你能控制发给模型以及由模型返回的数据。因此，我们在推理端点提供零数据保留（Zero Data Retention，ZDR）支持，并力求覆盖范围广、运行机制透明。</p>
+<h2>ZDR 覆盖哪些数据</h2>
+<p>ZDR 默认开启，适用于整个组织。进入组织设置 → 常规 → 隐私 → 提示存储，即可查看或更改这一设置。将提示存储设为“关闭”即启用 ZDR；创建新 API
+<p><a href="https://www.together.ai/blog/zero-data-retention">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>多集群是起点，而不是终点</title>
+      <link>https://www.together.ai/blog/multi-cluster-fine-tuning</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/multi-cluster-fine-tuning</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Multi-cluster is where you start, not where you end up</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/2a5db315a1e1&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/2a5db315a1e1&amp;lang=en">English</a></p>
+<h1>多集群是起点，而不是终点</h1>
+<p>作者：Gleb Vazhenin, Arseniy Belorukov, Gleb Khaykin</p>
+<p>你可能坐拥一千块 GPU，却还是跑不了一个需要十六个节点的作业。</p>
+<p>摘要</p>
+<ul><li><strong>起点：</strong> 多节点训练依赖单个数据中心内部的 InfiniBand，因此基于这类硬件构建的服务从一开始就得面向多个集群。</li><li><strong>数据平面：</strong> 接入一个用于微调的集群，只要在登记表里加一条记录并同步；各组件会自行安装到启用了该组件的集群。</li><li><strong>布局：</strong> 每种工作负载使用自己的专属集群。通过 Together GPU Clusters 按需创建集群，还能在运行中调整规模。</li><li><strong>扩缩容：</strong> 队列里尚未调度的作业决定要接入多少 GPU，工作完成后再归还这些算力。</li></ul>
+<p>数据中心内部，各节点通过 InfiniBand 互联，我们的多节点训练靠的就是这
+<p><a href="https://www.together.ai/blog/multi-cluster-fine-tuning">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>多教师策略内蒸馏（MOPD）</title>
+      <link>https://www.together.ai/blog/multi-teacher-on-policy-distillation</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/multi-teacher-on-policy-distillation</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Multi-teacher on-policy distillation (MOPD)</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/093d42b7f3af&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/093d42b7f3af&amp;lang=en">English</a></p>
+<h1>多教师策略内蒸馏（MOPD）</h1>
+<p>作者：Zain Hasan</p>
+<p>在 Qwen3.8-27B 上完成的一套完整 MOPD 方案：将三个 GRPO 专家蒸馏到一个学生模型中，全程只用一台 Together AI 后训练资源。</p>
+<p>摘要</p>
+<ul><li><strong>方法：</strong> MOPD 用 RL 为每个领域训练一个专家，然后学生通过策略内蒸馏向所有专家学习，每个答案都由其所属领域的专家评分。</li><li><strong>结果：</strong> 在 Qwen3.8-27B 上经过 50 步蒸馏后，学生在每位专家各自领域内的得分与该专家相差不超过 1.5 分。</li><li><strong>注意：</strong> 学生还从它的指令遵循教师那里继承了一处奖励作弊，因此在融合专家之前请先阅读专家的输出。</li><li><strong>成本：</strong> 整套方案在一台 Together AI 后训练资源上运行约 101 分钟，GPU 费用约 \$122。</li></ul>
+<p>后训练是基础模型获得特定技能的过程
+<p><a href="https://www.together.ai/blog/multi-teacher-on-policy-distillation">Read full article →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Moonshot Kimi K3.1 Pro API：定价、微调与代码</title>
+      <link>https://www.together.ai/blog/kimi-k3-1-pro-api</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/kimi-k3-1-pro-api</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Moonshot Kimi K3.1 Pro API: pricing, fine-tuning and code</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/428d8dfc95fc&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/428d8dfc95fc&amp;lang=en">English</a></p>
+<h1>Moonshot Kimi K3.1 Pro API：定价、微调与代码</h1>
+<p>作者：Sonny Khan</p>
+<p>Kimi K3.1 Pro 是 Moonshot AI 的开放权重模型，拥有 1M token 的上下文窗口，在 Together AI 上每 1M 输入 token 的定价是 $2.00。本指南覆盖 token 成本与任务成本，也就是我们实际发起并跑过的那些请求各自花了多少钱；随后再讲一讲如何用 Together Post-Training 来做训练：训练有哪几种方法可供选择、价格是多少，以及你最后会拿到什么样的 adapter。</p>
+<p>简要答案</p>
+<ul><li><strong>Kimi K3.1 Pro 是什么：</strong> Kimi K3.1 Pro 是 Moonshot AI 的开放权重模型，由 Kimi K3 后训练而来，拥有 1M token 的上下文窗口，并且同时支持文本输入与图片输入这两种模态。</li><li><strong>Kimi K3.1 Pro API 定价：</strong> 在 Together A
+<p><a href="https://www.together.ai/blog/kimi-k3-1-pro-api">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>StepFun Step 5 API：定价、上下文窗口与代码</title>
+      <link>https://www.together.ai/blog/step-5-api</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/step-5-api</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：StepFun Step 5 API: pricing, context window and code</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/45584c001d9b&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/45584c001d9b&amp;lang=en">English</a></p>
+<h1>StepFun Step 5 API：定价、上下文窗口与代码</h1>
+<p>作者：Sonny Khan</p>
+<p>相关资料：<a href="https://docs.together.ai/docs/serverless-models">Serverless models in the docs</a></p>
+<p>Step 5 是 StepFun 面向 agentic 任务的旗舰模型，在 Together AI 上提供 1M token 的上下文窗口。本指南介绍该模型、每 token 及每项任务的费用，以及我们实际运行的请求。</p>
+<p>简要回答</p>
+<ul><li><strong>Step 5 是什么：</strong> Step 5 是 StepFun 面向 agentic 任务的旗舰模型，拥有 100 万 token 的上下文窗口，支持文本与图像输入。</li><li><strong>Step 5 API 定价：</strong> 在 Together AI 上，Step 5 的价格为每 100 万输入 token \$1.00、每 100 万缓存输入
+<p><a href="https://www.together.ai/blog/step-5-api">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>把 Kimi-K3.1-Pro 蒸馏进 Qwen3.8-27B：教模型一门新语言</title>
+      <link>https://www.together.ai/blog/distilling-kimi-into-qwen</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/distilling-kimi-into-qwen</guid>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Distilling Kimi-K3.1-Pro into Qwen3.8-27B: Teaching a model a new language</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/c2d2cc7b7eda&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/c2d2cc7b7eda&amp;lang=en">English</a></p>
+<h1>把 Kimi-K3.1-Pro 蒸馏进 Qwen3.8-27B：教模型一门新语言</h1>
+<p>作者：Zain Hasan, Sonny Khan</p>
+<p>Qwen3.8-27B 被要求输出 Lao 时，用 Thai 作答了。我们用 Together Post-Training 把 Kimi-K3.1-Pro 的 Lao 译文蒸馏进它，达到了 teacher 得分的 93%，而 Thai 完好无损。</p>
+<p>摘要</p>
+<ul><li><strong>差距：</strong> Qwen3.8-27B 在被要求输出 Lao 时用 Thai 作答，chrF++ 得分 5.5，而 Kimi-K3.1-Pro 在同一测试上得 47.5。</li><li><strong>修复办法：</strong> 我们用 Together Post-Training，在约 3,800 条 Kimi-K3.1-Pro 的译文上训练了一个 LoRA adapter。</li><li><strong>结果：</strong> student 在每一句测试句上都用 Lao 作答，得分 44.3
+<p><a href="https://www.together.ai/blog/distilling-kimi-into-qwen">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Hurdle 简介：在你的 API、技能与文档上运行 agent 评估</title>
+      <link>https://www.together.ai/blog/introducing-hurdle-run-agent-evals-on-your-api-skills-and-docs</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/introducing-hurdle-run-agent-evals-on-your-api-skills-and-docs</guid>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Introducing Hurdle: Run agent evals on your API, skills, and docs</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/823791a70272&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/823791a70272&amp;lang=en">English</a></p>
+<h1>Hurdle 简介：在你的 API、技能与文档上运行 agent 评估</h1>
+<p>作者：Mo King, Sam Barrowclough, Hassan El Mghari</p>
+<p>Hurdle 是一个开源的 npm 库，它让 Claude Code 和 Codex 在你的平台上执行任务，用代码检查、guards 和一个 LLM judge 为每次运行打分，并按模型与条件显示通过率。</p>
+<p>如果你是在为开发者构建产品，你早就知道 coding agent 是开发者访问你的 API、SDK 和文档的主要方式之一。要弄清 agent 与你的平台配合得如何，你需要在真实任务上测试它们，最好覆盖有代表性的模型、harness 与条件组合。手动编排这一切极其繁琐——去年春天我们在 Together 开始做评估时，正是吃了这个苦头才知道的。</p>
+<p>为了把这一过程自动化，过去六个月我们一直在构建 <a href="https://github.com/togethercomputer/hurdle">Hurdle</a>，一个用于运行 agent 评估的 npm
+<p><a href="https://www.together.ai/blog/introducing-hurdle-run-agent-evals-on-your-api-skills-and-docs">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>推出可抢占计算：同样的算力，一半的价格</title>
+      <link>https://www.together.ai/blog/introducing-preemptible-compute-the-same-compute-half-the-price</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/introducing-preemptible-compute-the-same-compute-half-the-price</guid>
+      <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Introducing preemptible compute: the same compute, half the price</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/d8384d24ae18&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/d8384d24ae18&amp;lang=en">English</a></p>
+<h1>推出可抢占计算：同样的算力，一半的价格</h1>
+<p>Together GPU Clusters 现已正式提供可中断 GPU 算力，支持最长五分钟的节点排空窗口，并自动补充容量至目标值。</p>
+<p><em>作者：Pavneet Ahluwalia、Varun Chakravarthy、Barbara Kazanowska、Sonny Khan</em></p>
+<p>可抢占计算现已在 Together GPU Clusters 所有区域的 Kubernetes 和 Slurm 集群中正式可用。可抢占节点为能够容忍中断的短期实验、突发推理和批处理任务提供了成本更低的方案：使用的仍是现有 GPU 基础设施，但按不足一小时的实际用量计费，费率固定为按需价格的 50%。从今天起，新建或已有集群均可添加可抢占容量。</p>
+<h2>可抢占计算的工作原理</h2>
+<p>Together GPU Clusters 新增第二种算力类型。标准节点同步交付，从不被抢占；可抢占节点使用相同的 NVIDIA 加速算力，利用未占用的容量，当其他工作需要这些资源时可能被回收。</p>
+<p>可抢占
+<p><a href="https://www.together.ai/blog/introducing-preemptible-compute-the-same-compute-half-the-price">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>安全事件：2026 年 6 月和 7 月请求的 Prompt 泄露</title>
+      <link>https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026</guid>
+      <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Security event: Prompt leakage for requests in June and July of 2026</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/31dbae397b46&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/31dbae397b46&amp;lang=en">English</a></p>
+<h1>安全事件：2026 年 6 月和 7 月请求的 Prompt 泄露</h1>
+<p>作者：Vipul Ved Prakash | 2026 年 11 月 21 日</p>
+<p>我们正在通知客户：2026 年 6 月和 7 月提交到 Together AI 无服务器推理服务的一部分 prompt 发生了一起安全事件。一个私有代码仓库的凭证被暴露在公开代码仓库中后，未经授权的第三方下载了已存储的 prompt 样本。</p>
+<p>我们就此事件致歉。我们正在审查受影响的数据，以确定暴露了哪些信息，以及哪些客户需要直接通知。</p>
+<h2>发生了什么</h2>
+<p>作为常规软件测试的一部分，我们收集了获准用于该用途的 prompt 样本，并将其存储在一个私有的 Hugging Face 仓库中。这些样本来自对 MiniMax M3、GLM-5.2 和 Kimi K2.6 模型的请求，主要集中在 2026 年 6 月 24 日、7 月 4 日、7 月 8 日和 7 月 14 日。</p>
+<p>在开发我们的公开 GitHub 仓库 xorl 期间，一个 AI 编码 agent 提
+<p><a href="https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Qwen4 Max 已上线 Together AI</title>
+      <link>https://www.together.ai/blog/qwen4-max</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/qwen4-max</guid>
+      <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Qwen4 Max is live on Together AI</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/bbdb3bcfb5cf&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/bbdb3bcfb5cf&amp;lang=en">English</a></p>
+<h1>Qwen4 Max 已上线 Together AI</h1>
+<p>作者：Sonny Khan</p>
+<p>阿里巴巴的旗舰 Qwen 模型在 2026 年 11 月 22 日之前享受 30% 折扣。我们把一份 bug 报告和整个 Tornado 仓库放进同一次请求，看看 100 万 token 的上下文窗口值多少、又要花多少钱。</p>
+<p>摘要</p>
+<ul><li><strong>Together AI 上的 Qwen4 Max：</strong> 阿里巴巴的旗舰 Qwen 模型已在 Together Serverless Inference 上提供，上下文窗口为 100 万 token。</li><li><strong>我们测试了什么：</strong> Qwen4 Max 在一次请求中接收了一份 bug 报告和 Tornado 仓库的全部 344 个文件，它给出的补丁通过了维护者的测试。</li><li><strong>促销价格：</strong> 在 2026 年 11 月 22 日之前，每 100 万输入 token 收费 1.05 美元，每 100 万缓存输
+<p><a href="https://www.together.ai/blog/qwen4-max">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Qwen3 TTS 现已在 Together AI 上线</title>
+      <link>https://www.together.ai/blog/qwen3-tts</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/qwen3-tts</guid>
+      <pubDate>Fri, 20 Nov 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Qwen3 TTS is now available on Together AI</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/decd1ad45e29&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/decd1ad45e29&amp;lang=en">English</a></p>
+<h1>Qwen3 TTS is now available on Together AI</h1>
+<p>作者：Anthony Ji, Charles Duong, Sebastien Beurnier, Sahil Yadav, Sonny Khan</p>
+<p>在整个产品里沿用同一个声音，用一句自然语言指令改变它的语气，还能在 10 种语言之间切换，首个音频最快 97ms 返回。</p>
+<p>摘要</p>
+<ul><li><strong>Qwen3 TTS on Together AI：</strong> Qwen 的开源文本转语音模型，可在 Together Serverless Inference 和专用 endpoint 上使用，每 1M 字符收费 \$20。</li><li><strong>一个声音，多种表达：</strong> 九个预设声音，可用一句自然语言指令——比如 &quot;excited and upbeat&quot;——改变语气和情绪。</li><li><strong>每个声音都能说 10 种语言：</strong> 每个预设都能讲中文、英语、日语、韩
+<p><a href="https://www.together.ai/blog/qwen3-tts">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>腾讯 Hy4 上线 Together AI</title>
+      <link>https://www.together.ai/blog/tencent-hy4</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/tencent-hy4</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Tencent Hy4 is live on Together AI</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/808db1b734d5&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/808db1b734d5&amp;lang=en">English</a></p>
+<h1>Tencent Hy4 is live on Together AI</h1>
+<p>作者：Sonny Khan</p>
+<p>腾讯的旗舰模型现在既能理解文本，也能理解图像，开发者可以直接在 Together Serverless Inference 上运行它。</p>
+<p>TL;DR</p>
+<ul><li><strong>Tencent Hy4 on Together AI：</strong> 腾讯的旗舰模型现已上线 Together Serverless Inference，支持 1M token 的上下文窗口。</li><li><strong>图像输入：</strong> Hy4 是 Hy 系列中首个同时接受图像与文本的模型，支持 tool calling 和 JSON 输出。</li><li><strong>我们测了什么：</strong> Hy4 从我们的一张图表里读出数值，把这张图重建为网页，还凭一句 prompt 写出一个能玩的浏览器游戏。</li><li><strong>Serverless 价格：</strong> Hy4 每 1M 输入 token 收费
+<p><a href="https://www.together.ai/blog/tencent-hy4">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>推出 Together Storage Accelerator：为您的 GPU 集群提供快速、免费的数据缓存</title>
+      <link>https://www.together.ai/blog/introducing-together-storage-accelerator</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/introducing-together-storage-accelerator</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Introducing Together Storage Accelerator: fast, free data caching for your GPU cluster</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/986211426f5e&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/986211426f5e&amp;lang=en">English</a></p>
+<h1>推出 Together Storage Accelerator：为您的 GPU 集群提供快速、免费的数据缓存</h1>
+<p>作者：Pavneet Ahluwalia, Vinamra Jain | 2026 年 11 月 19 日</p>
+<p>每个 GPU 节点上都有一层分布式缓存：热读取快约 20 倍，每个集群只回源一次，应用侧无需任何改动。随 Together GPU Clusters 免费提供。</p>
+<p>GPU 有多快，取决于你的数据管道有多快。每一次训练都要先花 30 分钟下载模型，每个节点都从千里之外重新拉取同一份数据集，每一次 Hugging Face 限流都把作业卡住——这些都会让算力空转等着数据，而账单照付。</p>
+<p>今天我们推出 <strong>Together Storage Accelerator（TSA）</strong>，这是面向 Together GPU Clusters 的分布式缓存层，免去从对象存储和 Hugging Face Hub 反复读数据的开销，在显著加速 AI 数据管道的同时压低数据传出费用。现在每个 Together
+<p><a href="https://www.together.ai/blog/introducing-together-storage-accelerator">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>去年我们构建了 megakernels，今年我们删除了它们：通往 Together Compiler 之路</title>
+      <link>https://www.together.ai/blog/road-to-together-compiler</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/road-to-together-compiler</guid>
+      <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Last year we built megakernels. This year we deleted them: The road to Together Compiler</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/cfa1a627bd09&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/cfa1a627bd09&amp;lang=en">English</a></p>
+<h1>去年我们构建了 megakernels，今年我们删除了它们：通往 Together Compiler 之路</h1>
+<p>作者：Dylan Lim, Reyna Abhyankar, Simran Arora</p>
+<p>Together Compiler 用 AI agent 重写并融合模型前向传播中的 GPU kernel。在 B200 上（Llama 3.2 1B 上 2,118 对 1,649 tokens/s），它比手写的 megakernel 快 28%。以下是我们如何从前者走到后者。</p>
+<h2>引言</h2>
+<p>AI 推理正变得越来越异构。每周都有新的模型架构发布，推理流量在不同 batch size 和序列长度之间迁移，硬件平台也在不断增多。要在所有这些工况下都达到峰值性能，需要跟得上的优化框架。</p>
+<p>去年，我们参与发布了一些最早的 AI <a href="https://hazyresearch.stanford.edu/blog/2025-05-27-no-bubbles"><em>megakernel</em></a>，在一个高度融
+<p><a href="https://www.together.ai/blog/road-to-together-compiler">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>让开放模型适用于长时程 agentic 工作负载</title>
+      <link>https://www.together.ai/blog/making-open-models-work-for-long-horizon-agentic-workloads</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/making-open-models-work-for-long-horizon-agentic-workloads</guid>
+      <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Making open models work for long-horizon agentic workloads</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/13253073fa31&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/13253073fa31&amp;lang=en">English</a></p>
+<h1>让开放模型适用于长时程 agentic 工作负载</h1>
+<p>作者：Zain Hasan, Parth Sareen (Ollama)</p>
+<p>harness 和推理引擎各自要做对什么，才能让长时间的 agent 会话在长时程任务中保持快速。</p>
+<p>摘要</p>
+<p>编程 agent 每一轮都会把整段对话重新发一遍。prefix caching 让推理引擎不必重做这些工作，但前提是 harness 不去动 prompt 的开头，并且引擎能把每一轮都送回已经缓存了它的那块 GPU。Together AI 和 Ollama 恰好站在这次交接的两头，所以我们把这些写下来：客户端和推理引擎两侧各自需要做什么，才能成功构建 agentic 应用。</p>
+<p>编程 agent 的流量模式很特别。agent 每走一步，harness 都会把到目前为止的整段对话发给模型：system prompt、每个工具定义、你的请求、agent 读过的每个文件、它执行过的每条命令。回来的通常是一个几十 token 长的 tool call。然后下一次再来一遍，内容就是上次的全部再加
+<p><a href="https://www.together.ai/blog/making-open-models-work-for-long-horizon-agentic-workloads">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Together AI 如何评估智能体</title>
+      <link>https://www.together.ai/blog/how-we-do-agent-evals-at-together-ai</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/how-we-do-agent-evals-at-together-ai</guid>
+      <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：How we do agent evals at Together AI</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/2080b0164fa6&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/2080b0164fa6&amp;lang=en">English</a></p>
+<h1>Together AI 如何评估智能体</h1>
+<p>作者：Hassan El Mghari, Sam Barrowclough, Zain Hasan, Mo King</p>
+<p>对我们的文档、skills 和 API 错误信息做的小修复，把任务完成率从 67% 提升到了 96%。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6afa9c3ab2afb145aa0ddad7_how-we-make-it-easy-for-agents-to-use-together-ai-hero.png" alt=""></p>
+<p>今年早些时候，我们开始看到越来越多开发者用 coding agents 基于 Together AI 构建应用。</p>
+<p>原因不难看出：开发者要手工把一个应用接到生产推理上，可能要花上几天甚至几周，尤其是刚接触这个平台的人。但对于使用我们 SDK 和 CLI 的 agent 来说，只需要几分钟——至少理论上是这样。</p>
+<p>实践中，
+<p><a href="https://www.together.ai/blog/how-we-do-agent-evals-at-together-ai">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Together Compiler：面向 AI 推理的持续编译</title>
+      <link>https://www.together.ai/blog/together-compiler-continual-compilation-for-ai-inference</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/together-compiler-continual-compilation-for-ai-inference</guid>
+      <pubDate>Wed, 04 Nov 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Together Compiler: Continual Compilation for AI inference</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/30689b894f03&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/30689b894f03&amp;lang=en">English</a></p>
+<h1>Together Compiler：面向 AI 推理的持续编译</h1>
+<p>作者：Reyna Abhyankar, Dylan Lim, and Simran Arora</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6afa3aa0b76eee60d9fad3f0_01%20%C2%B7%20hero%20OG%20%C2%B7%202026-11-03-together-compiler%20%C2%B7%201200x630.jpg" alt="Abstract background with soft, blurred shapes in purple, red, and pink tones, with the words Together Compiler in large white text and a small white box labeled Research above."></p>
+<p>AI 推理负载是动态的。横跨新模型、硬件平台、客户、
+<p><a href="https://www.together.ai/blog/together-compiler-continual-compilation-for-ai-inference">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Polymorphic Inference：面向开放模型的自动调优推理</title>
+      <link>https://www.together.ai/blog/polymorphic-inference</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/polymorphic-inference</guid>
+      <pubDate>Wed, 04 Nov 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Polymorphic Inference: self-tuning inference for open models</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/3e89035fdd0e&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/3e89035fdd0e&amp;lang=en">English</a></p>
+<h1>Polymorphic Inference：面向开放模型的自动调优推理</h1>
+<p>作者：By Simran Arora (SVP of Research, AI Systems) and Dan Fu (Founding SVP of Research)</p>
+<p>从今天起，你通过 Together AI endpoint 运行的许多模型，都已完全由 AI agent 优化过：这是全球首个生产规模的 recursive self-improvement（RSI）推理系统。</p>
+<p>摘要</p>
+<p><em>在 Together AI，我们专注于让 AI 充裕地供给每一位个人用户和每一个组织。我们的研究团队——FlashAttention、ThunderKittens、ThunderAgent 等成果背后的研究者们——一直是我们推理卓越表现的关键驱动力。随着推理市场呈指数级增长，我们一直在思考如何放大自己的研究产能，为所有人带来充裕的智能。</em></p>
+<p>*这要求我们的思路从 Static Inference 转向 **<strong>Polymorp
+<p><a href="https://www.together.ai/blog/polymorphic-inference">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Together GPU 集群自动修复：从 GPU 故障到健康节点</title>
+      <link>https://www.together.ai/blog/auto-repair-for-together-gpu-clusters</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/auto-repair-for-together-gpu-clusters</guid>
+      <pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Auto repair for Together GPU Clusters: from GPU fault to healthy node</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/5f3a6e7942f4&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/5f3a6e7942f4&amp;lang=en">English</a></p>
+<h1>Together GPU 集群自动修复：从 GPU 故障到健康节点</h1>
+<p>作者：Pavneet Ahluwalia, Dongsheng Zhang, Barbara Kazanowska</p>
+<p>健康检查找出故障，平台选择最轻量的修复动作，而由你决定哪些修复无需人工介入即可运行——精确到单个 Xid 代码。</p>
+<p>在集群规模下，GPU 故障是常态。一个 Xid 错误、一次双比特 ECC 错误、一块从 PCIe 总线上掉线的 GPU，或一条反复抖动的 InfiniBand 链路，都可能让分布式训练任务卡住，或让一个推理副本下线。发现出了问题通常是容易的部分。难的是从故障发生到节点重新恢复健康之间的所有环节。</p>
+<p>今年早些时候，我们宣布推出全自动的节点修复（node remediation）功能。我们的 GPU 集群客户以及内部的推理平台一直在使用这项能力，以提升工作负载韧性、把停机时间降到最低。客户很喜欢这项能力，所以我们想花些时间把这个系统拆解开来，讲清它如何运作，以及我们为什么这样设计。</p>
+<p>我们最先实现的是「被动健康」（Pass
+<p><a href="https://www.together.ai/blog/auto-repair-for-together-gpu-clusters">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Together Post-Training 上线：按你的方式做前沿级模型后训练</title>
+      <link>https://www.together.ai/blog/together-post-training</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/together-post-training</guid>
+      <pubDate>Mon, 19 Oct 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Together Post-Training: frontier-grade model shaping, the way that fits you</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/749c72ec6fc3&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/749c72ec6fc3&amp;lang=en">English</a></p>
+<h1>Together Post-Training 上线：按你的方式做前沿级模型后训练</h1>
+<p>作者：Ivan Provilkov, Gleb Khaykin, Denis Mazur, Nikita Smetanin, Egor Timofeev, Conner Manuel, Felix Zhang, Alex Mazitov, Jasmine Li, Gleb Vazhenin, Sergei Vorobyov, Qingyang Wu, Derek Petersen, Arseniy Belorukov, Artem Chumachenko, Aman Singhal, Alpay Ariyak, Jisen Li, Vladimir Malinovskii, Maksim Abraham, Zhongzhu Zhou, Denis Fedorenko, Sonny Khan, David Wang, Jennifer Wu, Max Ryabinin</p>
+<p>我们正式推出 Together Post-Training——一个在我们平台上构建自定义模型的新服务，
+<p><a href="https://www.together.ai/blog/together-post-training">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Meta Muse Spark Open 已在 Together AI 上线</title>
+      <link>https://www.together.ai/blog/meta-muse-spark-open</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/meta-muse-spark-open</guid>
+      <pubDate>Thu, 15 Oct 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Meta Muse Spark Open is live on Together AI</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/bed122782e16&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/bed122782e16&amp;lang=en">English</a></p>
+<h1>Meta Muse Spark Open 已在 Together AI 上线</h1>
+<p>发布日期：2026 年 10 月 15 日</p>
+<p>Muse Spark Open，Meta 面向 agentic coding 的开放权重模型，已在 Together AI 上线，在 serverless 与专属基础设施上提供 1M token 上下文窗口。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6ad12692ffa1dba2fed09d76_TAI_Meta_1200x408.png" alt="Together AI 与 Meta"></p>
+<p>Meta 的 Muse Spark Open 今天起可在 Together AI 上使用。我们是这款迄今最强的美国开放权重模型的 Day 0 发布合作伙伴，它为长时间运行的 agentic coding 工作流而构建，能把整个代码库留在上下文里。</p>
+<p>Muse Spark Open 在 agentic
+<p><a href="https://www.together.ai/blog/meta-muse-spark-open">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>与 IBM Cloud 和 NVIDIA 合作，扩展我们的企业推理容量</title>
+      <link>https://www.together.ai/blog/expanding-our-enterprise-inference-capacity-with-ibm-cloud-and-nvidia</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/expanding-our-enterprise-inference-capacity-with-ibm-cloud-and-nvidia</guid>
+      <pubDate>Tue, 06 Oct 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Expanding our enterprise inference capacity with IBM Cloud and NVIDIA</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/c5695ee051ae&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/c5695ee051ae&amp;lang=en">English</a></p>
+<h1>与 IBM Cloud 和 NVIDIA 合作，扩展我们的企业推理容量</h1>
+<p>作者：Kai Mak | 2026 年 10 月 6 日</p>
+<p>我们很高兴地宣布，Together AI 正与 IBM 和 NVIDIA 一起扩展企业级的 AI 推理，第一步是在 IBM Cloud 上部署一整个 NVIDIA B300 GPU 集群，底层网络采用 NVIDIA Spectrum-X Ethernet。这是 IBM Cloud 上首个专有的大规模推理集群，我们也是跑在上面的第一个客户。</p>
+<h2>具体发生了什么</h2>
+<ul><li><strong>基础设施</strong>：一个专用的 NVIDIA B300 GPU 集群，为推理专门构建，运行在 IBM Cloud 上。</li><li><strong>分工模式</strong>：我们负责运营推理层，IBM 提供云，NVIDIA 提供芯片与网络。</li><li><strong>发展走向</strong>：token 需求正在呈抛物线增长，我们为此提前布局未来</li></ul>
+<h2>为什么重要
+<p><a href="https://www.together.ai/blog/expanding-our-enterprise-inference-capacity-with-ibm-cloud-and-nvidia">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Together Link：在你已在用的 harness 中用上前沿品质的开放模型</title>
+      <link>https://www.together.ai/blog/together-link-frontier-quality-open-models-in-the-harness-you-already-use</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/together-link-frontier-quality-open-models-in-the-harness-you-already-use</guid>
+      <pubDate>Mon, 05 Oct 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Together Link: open models in the harness you already use. Start with one command today.</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/9cf448ffb95a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/9cf448ffb95a&amp;lang=en">English</a></p>
+<h1>Together Link：在你已在用的 harness 中用上前沿品质的开放模型</h1>
+<p>作者：Will Van Eaton, Hassan El Mghari | 2026 年 10 月 5 日</p>
+<p>在你已经在用的编码 agent 里用上前沿开放模型，成本降低 50% 以上。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6ac396f0f3adca0eff9c5d92_Together_Link_Blog_Hero_1200x630%20%282%29.jpg" alt="Together Link 支持的编码代理工具"></p>
+<p>官方入口：<a href="https://together.ai/link">Together Link</a></p>
+<h2>摘要</h2>
+<p><a href="http://together.ai/link">Together Link</a> 把你团队已经在用的 harness（即你日常使用的那套编码
+<p><a href="https://www.together.ai/blog/together-link-frontier-quality-open-models-in-the-harness-you-already-use">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>花 17 美元训练你自己的 Jev</title>
+      <link>https://www.together.ai/blog/how-to-train-your-own-jev</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/how-to-train-your-own-jev</guid>
+      <pubDate>Wed, 23 Sep 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：How to train your own Jev for $17</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/e71412d1c91c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/e71412d1c91c&amp;lang=en">English</a></p>
+<h1>花 17 美元训练你自己的 Jev</h1>
+<p>作者：Hassan El Mghari</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6ab471b7e7193297cc940987_20260923_How_to_train_your_own_Jev_for_%2417_HERO.png" alt="训练 Jev 分类模型"></p>
+<h2>摘要</h2>
+<p>我们刚刚在 Together 的 serverless 平台上推出了自己的类 Jev 分类器 <a href="https://api.together.ai/models/together/Tev1-4B-experimental">together/Tev1-4B-experimental</a>，基于 Qwen3.5 4B。在这篇博客里，我们将展示如何微调你自己的版本！</p>
+<p>Jev 很快成为 AI 领域讨论度最高的模型发布之一。它是一个强大的分类模型，既快又极其便宜。</p>
+<p>给 J
+<p><a href="https://www.together.ai/blog/how-to-train-your-own-jev">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>金丝雀发布：在生产环境中零停机升级模型</title>
+      <link>https://www.together.ai/blog/canary-rollouts-upgrade-models-in-production-without-downtime</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/canary-rollouts-upgrade-models-in-production-without-downtime</guid>
+      <pubDate>Tue, 22 Sep 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Canary rollouts: upgrade models in production without downtime</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/f7259be819f3&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/f7259be819f3&amp;lang=en">English</a></p>
+<h1>金丝雀发布：在生产环境中零停机升级模型</h1>
+<p>作者：Siddhant Bharti, Zarni Phyo, Zain Hasan, Nikitha Suryadevara, Ted Cui</p>
+<p>相关资料：<a href="https://www.together.ai/blog/configuring-dedicated-model-inference">专用模型推理入门</a>; <a href="https://www.together.ai/blog/autoscaling-endpoints-for-llm-inference">自动扩缩容</a>; <a href="https://www.together.ai/blog/a-b-test-models-in-production">A/B 测试</a></p>
+<p>专属推理上的分级流量爬坡、指标门禁与自动回滚。</p>
+<p>
+<p><a href="https://www.together.ai/blog/canary-rollouts-upgrade-models-in-production-without-downtime">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>一家全球金融科技公司如何用 Dedicated Model Inference 扩展编码 Agent 流量</title>
+      <link>https://www.together.ai/blog/global-fintech-scales-coding-agent-traffic-with-dedicated-model-inference</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/global-fintech-scales-coding-agent-traffic-with-dedicated-model-inference</guid>
+      <pubDate>Fri, 18 Sep 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：How a global fintech scaled coding agent traffic with Dedicated Model Inference</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/f5fd6d5f46fb&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/f5fd6d5f46fb&amp;lang=en">English</a></p>
+<h1>一家全球金融科技公司如何用 Dedicated Model Inference 扩展编码 Agent 流量</h1>
+<p>作者：Ankit Goyal | 2026 年 9 月 18 日</p>
+<h2>摘要</h2>
+<p>一家全球金融科技公司通过 Together 的 Dedicated Model Inference 在 GLM 5.2 上运行其编码助手，应对静态容量规划根本跟不上其节奏的、尖峰化的工程时段流量。</p>
+<p>有了 DMI，客户的工程师自己扩展 endpoint、发布模型、测试变更——不用提工单、不用等 Together。结果是：基础设施跟采用它的团队一样快。</p>
+<h2>工作负载</h2>
+<p>这位客户向几十个市场的数百万用户交付金融产品，增长毫无放缓迹象。要维持这个速度，首先是一个工程问题——公司的工程师正依靠 AI 编码 agent 来做到这一点。</p>
+<p>这把推理放上了公司交付速度的关键路径，而不只是藏在某一个面向客户的功能里。工作负载运行 GLM-5.2——那只为长程编码和 agentic 工作打造的 mixture-of-exp
+<p><a href="https://www.together.ai/blog/global-fintech-scales-coding-agent-traffic-with-dedicated-model-inference">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>从闭源模型迁移到开源模型的实战手册</title>
+      <link>https://www.together.ai/blog/migrating-from-closed-to-open-source-models</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/migrating-from-closed-to-open-source-models</guid>
+      <pubDate>Wed, 16 Sep 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Migrating from closed to open source models, Together</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/3acb38fc0a9d&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/3acb38fc0a9d&amp;lang=en">English</a></p>
+<h1>从闭源模型迁移到开源模型的实战手册</h1>
+<p>作者：Kareem Abdol-Hamid, Zain Hasan, Sonny Khan</p>
+<p>一份从闭源模型迁移到开源模型的实战五阶段手册：发现、评估、适配、决策、投产。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6aaac5efe7feee7ea3d370c9_Open%20Model%20Migration%20Flywheel%20-%20Blog%20Hero-selection%20%283%29.png" alt="从闭源模型迁移到开源模型"></p>
+<p>迁移是任何成熟公司的心头大患。系统深度集成、跨领域关键干系人齐全，而传统情形下一个小改进可能要用数月乃至数年完成整合。最近，新的迁移候选项是闭源模型到开源模型（OSM）。成本节省与技术所有权分散的前景一直很有诱惑力。但它真的值吗？</p>
+<p>幸运的是，闭源到开源打破了&quot;迁移又慢又痛&quot;的传统——尤其当你采用托管服务时
+<p><a href="https://www.together.ai/blog/migrating-from-closed-to-open-source-models">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Together AI 微调服务扩展：更多模型、实时指标与更细控制</title>
+      <link>https://www.together.ai/blog/together-ai-expands-fine-tuning-service-with-more-models-live-metrics-and-finer-controls</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/together-ai-expands-fine-tuning-service-with-more-models-live-metrics-and-finer-controls</guid>
+      <pubDate>Fri, 11 Sep 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Together AI expands fine-tuning service with more models, live metrics, and finer controls</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/cbc5828756e2&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/cbc5828756e2&amp;lang=en">English</a></p>
+<h1>Together AI 微调服务扩展：更多模型、实时指标与更细控制</h1>
+<p>作者：Artem Chumachenko, Egor Timofeev, Jasmine Li, Ruslan Khaidurov, Nikita Smetanin, Sergei Vorobyov, Arseniy Belorukov, Denis Fedorenko, Alex Moldovan, Shadi Mokhtar, Gleb Vazhenin, Sonny Khan, Adee Feiner, Jen Wu, Max Ryabinin</p>
+<p>支持最新开放权重模型、实验实时跟踪、训练与数据处理的更细控制，部分模型降价。</p>
+<p>把一个开放权重模型变成在你的任务上高性能的模型，需要一连串度量良好的实验。团队需要理解模型将用什么训练、跟踪每次运行的进展、调整训练配方、并识别哪个 checkpoint 表现最好。</p>
+<p>今天我们沿这条工作流扩展 Together Fine-Tuning。本次发布加入最新开放权重模型支持、实验实时跟踪、训练与数据处理的更细控制，以及部
+<p><a href="https://www.together.ai/blog/together-ai-expands-fine-tuning-service-with-more-models-live-metrics-and-finer-controls">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>驶向无限与更远方：ThunderKittens 现已登陆 NVIDIA Vera Rubin NVL72！</title>
+      <link>https://www.together.ai/blog/to-infinity-and-beyond-thunderkittens-now-on-nvidia-vera-rubin-nvl72</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/to-infinity-and-beyond-thunderkittens-now-on-nvidia-vera-rubin-nvl72</guid>
+      <pubDate>Thu, 10 Sep 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：To Infinity and Beyond: ThunderKittens Now on NVIDIA Vera Rubin NVL72!</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/a1a9248ceae1&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/a1a9248ceae1&amp;lang=en">English</a></p>
+<h1>驶向无限与更远方：ThunderKittens 现已登陆 NVIDIA Vera Rubin NVL72！</h1>
+<p>作者：Dylan Lim, Xinyi Li, Sonny Li, Peter Wu, Dan Fu, Simran Arora</p>
+<p>Together 的 kernels 团队最近获得了对 NVIDIA Vera Rubin NVL72 平台的访问。过去几天我们埋头研究新的 ISA、拿 micro 戳这块芯片。有趣的新特性真不少！我们已经给 ThunderKittens 加上了在 Vera Rubin 上写 NVFP4 和 FP8 GEMM 的一些功能，并帮助小伙伴们探索星辰。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6aa2b2ce17414168eba66494_6aa2b1b2428f651aef624504_tk-img-01.webp" alt="Astronomer Kittens"></p>
+<p>Astronomer
+<p><a href="https://www.together.ai/blog/to-infinity-and-beyond-thunderkittens-now-on-nvidia-vera-rubin-nvl72">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>开源 AI 技术栈</title>
+      <link>https://www.together.ai/blog/the-open-source-ai-stack</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/the-open-source-ai-stack</guid>
+      <pubDate>Wed, 09 Sep 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：The Open Source AI Stack</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/2ab45f3fec06&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/2ab45f3fec06&amp;lang=en">English</a></p>
+<h1>开源 AI 技术栈</h1>
+<p>作者：Hassan El Mghari</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6aa1acb58c3f1dd54601481a_OG%2017%20-%20MIGHT%20stack%20v2.webp" alt="开源 AI 技术栈"></p>
+<p>随着开源模型质量追平闭源模型，大量开发者与组织正寻求转向开源模型，以换取更多所有权、掌控力和经济性。本文深入剖析开发者从闭源转向开源时需要考虑的开放模型 AI 技术栈。</p>
+<p>用开放模型做 agentic 软件开发，不需要你学会训练模型、买一整架 GPU，或成为机器学习专家。从应用开发者的视角看，这套栈与使用闭源模型出奇地相似：你有一个回答 prompt 的模型，和一个管理你与模型之间交互的 harness。</p>
+<p>如果你已经会用 Claude Code，你离用上开放模型比你想的近得多。</p>
+<h2>MIGHT 技术栈</h2>
+<p>这套栈可以拆成以下独立部
+<p><a href="https://www.together.ai/blog/the-open-source-ai-stack">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>GLM-5.3 对阵 GPT-5.6 Sol：DeepSWE 上的成本、编码能力与路由</title>
+      <link>https://www.together.ai/blog/glm-5-3-vs-gpt-5-6-sol-on-deepswe-cost-coding-and-routing</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/glm-5-3-vs-gpt-5-6-sol-on-deepswe-cost-coding-and-routing</guid>
+      <pubDate>Fri, 21 Aug 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：GLM-5.3 vs. GPT-5.6 Sol on DeepSWE: Cost, Coding, and Routing</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/767b1876e97d&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/767b1876e97d&amp;lang=en">English</a></p>
+<h1>GLM-5.3 对阵 GPT-5.6 Sol：DeepSWE 上的成本、编码能力与路由</h1>
+<p>Sol 赢在首次尝试，GLM-5.3 以一半价格赢下其余全部，而级联胜过两者：85.9%、每任务 \$6.61。</p>
+<h2>关键结论</h2>
+<p>别二选一。先跑 GLM-5.3，测试失败时升级到 GPT-5.6 Sol。这个级联以每个 \$6.61 解决 DeepSWE 85.9% 的任务。Sol 单独跑是 72.7%、每个 \$8.37。高 13 个百分点，还便宜 21%。</p>
+<ul><li>Sol 以微弱优势赢下单发。pass@1 72.7% 对 GLM-5.3 的 69.0%——3.7 个百分点的差距在几个标准差以内。</li><li>GLM-5.3 赢下之后的每一次重试。pass@2 与 Sol 打平（81.1 vs 81.0），pass@4 领先（87.6% vs 85.8%）。</li><li>价差 2.1 倍。每次 rollout \$3.99 对 \$8.37。每 \$100，GLM-5.3 解决 17 个任务，Sol 解决 9 个。</li>
+<p><a href="https://www.together.ai/blog/glm-5-3-vs-gpt-5-6-sol-on-deepswe-cost-coding-and-routing">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>GLM-5.3 对阵 Claude Fable 5：DeepSWE 上的成本、编码能力与路由</title>
+      <link>https://www.together.ai/blog/glm-5-3-vs-claude-fable-5-on-deepswe-cost-coding-and-routing</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/glm-5-3-vs-claude-fable-5-on-deepswe-cost-coding-and-routing</guid>
+      <pubDate>Fri, 21 Aug 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：GLM-5.3 vs. Claude Fable 5 on DeepSWE: Cost, Coding, and Routing</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/f5fcd5096bdf&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/f5fcd5096bdf&amp;lang=en">English</a></p>
+<h1>GLM-5.3 对阵 Claude Fable 5：DeepSWE 上的成本、编码能力与路由</h1>
+<p>首次尝试是统计意义上的平局，而 5.4 倍的价差决定其余一切。</p>
+<h2>关键结论</h2>
+<p>GLM-5.3 与 Claude Fable 5 在 DeepSWE 准确率上的差距落在噪声内，但 GLM-5.3 每任务成本只有五分之一，且赢下所有多尝试指标。当两个模型质量如此接近时，价差就是全部决策。</p>
+<ul><li>首次尝试打平。Fable 5 pass@1 69.7%，GLM-5.3 69.0%——0.7 个百分点的差距落在双方误差条之内。</li><li>GLM-5.3 主宰重试。pass@2 领先（81.1% vs 77.1%），pass@4 领先（87.6% vs 84.1%）——上限更高，价格更低。</li><li>价差 5.4 倍。每次 rollout \$3.99 对 \$21.63。每 \$100，GLM-5.3 解决 17 个任务，Fable 只有 3 个。</li><li>两者接近可互相替代。逐任务相关系数 0.65，是本集合中最
+<p><a href="https://www.together.ai/blog/glm-5-3-vs-claude-fable-5-on-deepswe-cost-coding-and-routing">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>在生产环境中对模型进行 A/B 测试</title>
+      <link>https://www.together.ai/blog/a-b-test-models-in-production</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/a-b-test-models-in-production</guid>
+      <pubDate>Mon, 17 Aug 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：A/B test models in production</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/f4ddb8c16d28&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/f4ddb8c16d28&amp;lang=en">English</a></p>
+<h1>在生产环境中对模型进行 A/B 测试</h1>
+<p>作者：Zain Hasan, Zarni Phyo, Nikitha Suryadevara, Ted Cui</p>
+<p>相关资料：<a href="https://api.together.ai/">注册</a></p>
+<p>A/B 测试实施指南</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a83d942fca09c4225e7f8d4_together-ai-ab-test.png" alt="A/B 测试架构"></p>
+<h2>摘要</h2>
+<p>A/B 实验可以把一个 endpoint 的真实流量切分为固定队列：一个对照（control）加最多 20 个变体（variant），每个变体有一个百分比流量份额。这让你能在自己选择的曝光水平上，衡量候选模型在<em>真实用户</em>面前的表现。提升某个变体的流量占比只需一次调用；你可以用蓝绿发布（blue-green rollout）来晋升胜出者。删除
+<p><a href="https://www.together.ai/blog/a-b-test-models-in-production">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>DeepSeek V4 Pro 0813 对比 Claude Fable 5 在 DeepSWE 上的表现：成本、编码与…</title>
+      <link>https://www.together.ai/blog/deepseek-v4-pro-0813-vs-claude-fable-5-on-deepswe-cost-coding-and-routing</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/deepseek-v4-pro-0813-vs-claude-fable-5-on-deepswe-cost-coding-and-routing</guid>
+      <pubDate>Mon, 17 Aug 2026 00:00:00 +0000</pubDate>
+      <description>完整标题：DeepSeek V4 Pro 0813 对比 Claude Fable 5 在 DeepSWE 上的表现：成本、编码与路由 | 原文标题：DeepSeek V4 Pro 0813 vs Claude Fable 5 on DeepSWE: Cost, Coding, and Routing</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/c9ecaaf8fd2c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/c9ecaaf8fd2c&amp;lang=en">English</a></p>
+<h1>DeepSeek V4 Pro 0813 对阵 Claude Fable 5：DeepSWE 上的成本、编码能力与路由</h1>
+<p>Fable 赢在首次尝试，Pro 赢在其后的每一次尝试，而最便宜的路径是两个都用。</p>
+<h2>关键结论</h2>
+<p>先跑 DeepSeek V4 Pro 0813，失败时才升级到 Claude Fable 5。这个级联以每个任务 \$8.28 的成本解决 DeepSWE 82.7% 的任务。Fable 单独跑是 69.7%、每个 \$21.63。高 13 个百分点，便宜 62%。</p>
+<ul><li>Fable 首次即胜：pass@1 69.7% 对 62.8%，领先 7 个百分点。</li><li>Pro 赢下之后的每一次：pass@2 打平（78.5% vs 77.1%），pass@4 领先（88.5% vs 84.1%）。</li><li>价差达 90 倍。每次 rollout \$0.24 对 \$21.63。每 100 美元，Pro 解决 260 个任务，Fable 只有 3 个。</li><li>它们在任务上错开的方向
+<p><a href="https://www.together.ai/blog/deepseek-v4-pro-0813-vs-claude-fable-5-on-deepswe-cost-coding-and-routing">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>DeepSeek-V4 Flash 0731 与 GPT-5.6 Luna 在 DeepSWE 上的成本与编码对比</title>
+      <link>https://www.together.ai/blog/deepseek-v4-flash-0731-vs-gpt-5-6-luna-on-deepswe-cost-and-coding</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/deepseek-v4-flash-0731-vs-gpt-5-6-luna-on-deepswe-cost-and-coding</guid>
+      <pubDate>Thu, 06 Aug 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：DeepSeek-V4 Flash 0731 vs GPT-5.6 Luna on DeepSWE: Cost and Coding</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/d656bdaac72c&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/d656bdaac72c&amp;lang=en">English</a></p>
+<h1>DeepSeek-V4 Flash 0731 与 GPT-5.6 Luna 在 DeepSWE 上的成本与编码对比</h1>
+<p>这款开放权重模型为「价格-智能比」立下了新的标杆</p>
+<ul><li>作者：Zain Hasan、Shobhit Dixit</li></ul>
+<p>核心要点</p>
+<p>尽管 GPT-5.6 Luna 在每一项质量指标上都是更强的工程师，但 DeepSeek-V4 Flash 0731 足够便宜，以至于一条 DeepSeek 优先的级联（cascade）在准确率和成本上都胜过了单独使用 Luna。</p>
+<ul><li>GPT-5.6 Luna 在 DeepSWE 的 pass@1 上以 67.2% 对 53.3% 决定性领先，差距 14 个百分点，并且在每一个相同的尝试次数上都保持领先。</li><li>DeepSeek-V4 Flash 是 DeepSWE 榜单上最便宜的模型：每次 rollout $0.10 对 $0.61，每 100 美元产出 532 次解题，而 Luna 是 110 次。</li><li>DeepSeek-V4
+<p><a href="https://www.together.ai/blog/deepseek-v4-flash-0731-vs-gpt-5-6-luna-on-deepswe-cost-and-coding">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Kimi K3 完整开发者指南</title>
+      <link>https://www.together.ai/blog/kimi-k3-guide</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/kimi-k3-guide</guid>
+      <pubDate>Sat, 01 Aug 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Kimi K3: the complete developer guide</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/0e9ac5bce6f0&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/0e9ac5bce6f0&amp;lang=en">English</a></p>
+<h1>Kimi K3 完整开发者指南</h1>
+<p>作者：Zain Hasan, Shobhit Dixit</p>
+<p>相关资料：<a href="https://www.together.ai/open-model-roi-calculator">投资回报计算器</a></p>
+<p>在 Together AI API 上运行 Moonshot AI 的 2.8T 开放权重模型所需的一切：基准、定价与可复制粘贴的代码。</p>
+<h2>你将学到</h2>
+<ul><li>Kimi K3 是什么，它有何不同？</li><li>底层构造：KDA、Attention Residuals 与 Stable LatentMoE 架构</li><li>如何使用推理强度、流式、工具、视觉与 1M 上下文？</li><li>如何从第一个 API 调用走向生产？</li><li>Kimi K3 在编码与 agentic 基准上与前沿相比如何？</li><li>Kimi K3 在 Together AI 上多少钱？</li></ul>
+<p>Kimi K3 是 Moonshot AI 迄今最强的
+<p><a href="https://www.together.ai/blog/kimi-k3-guide">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>LLM 推理端点的自动扩缩容</title>
+      <link>https://www.together.ai/blog/autoscaling-endpoints-for-llm-inference</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/autoscaling-endpoints-for-llm-inference</guid>
+      <pubDate>Fri, 31 Jul 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Autoscaling endpoints for LLM inference</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/010aa2a72914&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/010aa2a72914&amp;lang=en">English</a></p>
+<h1>LLM 推理端点的自动扩缩容</h1>
+<p>作者：Zain Hasan, SoYoung Park, Nikitha Suryadevara, Ted Cui</p>
+<p>在专属推理上选择扩缩指标、调优时间窗口，并为冷启动留出预算。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a6ce270839f62c9690a837b_autoscaling-hero.png" alt=""></p>
+<p>摘要</p>
+<p>在 Together AI 平台上用 Dedicated Model Inference，<strong>你</strong>可以让自己的部署按推理引擎真正看得懂的指标来自动扩缩容，比如 in-flight requests、TTFT、GPU 利用率、token 吞吐量。你可以设定副本上下界、挑一个指标和目标值，再调两个窗口，它们分别控制它向上扩得有多积极、向下缩得有多耐心。理解并选对指标很重要，因为它决定了你的部署在尖峰流量下会怎么表现，也影响你的用
+<p><a href="https://www.together.ai/blog/autoscaling-endpoints-for-llm-inference">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Together AI 宣布与 Moonshot AI 战略合作，原生服务 Kimi 模型</title>
+      <link>https://www.together.ai/blog/together-ai-announces-strategic-partnership-with-moonshot-ai-to-natively-serve-kimi-models</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/together-ai-announces-strategic-partnership-with-moonshot-ai-to-natively-serve-kimi-models</guid>
+      <pubDate>Wed, 29 Jul 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Together AI announces strategic partnership with Moonshot AI to natively serve Kimi models</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/42bec8d10696&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/42bec8d10696&amp;lang=en">English</a></p>
+<h1>Together AI 宣布与 Moonshot AI 战略合作，原生服务 Kimi 模型</h1>
+<p>作者：Hiral Jasani, Arielle Fidel | 2026 年 7 月 29 日</p>
+<p>Kimi K3——Moonshot AI 的 2.8 万亿参数开放模型——已在 Together AI 上线，并承诺所有未来开放的 Moonshot 模型都会落地。</p>
+<p>今天我们宣布与 Moonshot AI 达成战略合作——这家顶尖模型实验室正以大规模 MoE 架构推动开源前沿。根据这一合作，Together AI 成为 Moonshot 模型发布的 launch platform，自 Kimi K3 起，并延伸到 Moonshot 今后交付的每一个开放权重模型。</p>
+<p>对基于开放模型构建的开发者，这意味着通过 Together AI 的美国托管基础设施、定价模型和工具链，day zero 就能用上 Moonshot 的前沿发布，同时确保零数据保留与合规的模型及数据访问。开发者还能用自己的数据对这些模型做训练后处理，为自己的应用交付质量与性能
+<p><a href="https://www.together.ai/blog/together-ai-announces-strategic-partnership-with-moonshot-ai-to-natively-serve-kimi-models">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>配置专用模型推理</title>
+      <link>https://www.together.ai/blog/configuring-dedicated-model-inference</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/configuring-dedicated-model-inference</guid>
+      <pubDate>Wed, 29 Jul 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Configuring Dedicated Model Inference</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/4f79d1d276a7&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/4f79d1d276a7&amp;lang=en">English</a></p>
+<h1>配置专用模型推理</h1>
+<p>作者：Mitali Meratwal, Zain Hasan</p>
+<p>endpoint、deployment 与 config 是如何配合的，以及路由为什么跟随容量、而不是跟随固定百分比。</p>
+<p>摘要</p>
+<p>Together AI 平台上的专用模型推理由三个部分组成：<strong>endpoint</strong>（你或你的客户端所调用的那个稳定名称）、<strong>deployment</strong>（在它背后运行副本的具体模型 + 硬件组合），以及 <strong>config</strong>（描述一个模型如何运行的配方）。一套感知容量的流量划分把这三个实体绑在一起。正是这套架构让 rollout、A/B 测试、影子实验、零停机变更等各种能力成为可能。下面我们会在一个真实 endpoint 上，用实测流量展示感知容量的路由是如何工作的。</p>
+<h2>资源模型如何运作</h2>
+<ul><li><strong>config</strong> 是一份配方，指定引擎、GPU 类型与数量，以及并行方式和优化档位（t
+<p><a href="https://www.together.ai/blog/configuring-dedicated-model-inference">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>ThunderAgent：面向大规模合成数据生成的 Agent 推理提速 2 倍</title>
+      <link>https://www.together.ai/blog/thunderagent</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/thunderagent</guid>
+      <pubDate>Wed, 29 Jul 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：ThunderAgent: 2x Faster Agentic Inference for Synthetic Data Generation at Scale</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/e3be1bdd3825&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/e3be1bdd3825&amp;lang=en">English</a></p>
+<h1>ThunderAgent：面向大规模合成数据生成的 Agent 推理提速 2 倍</h1>
+<p>作者：Hao Kang, Ziyang Li, Weili Xu, Xinyu Yang, Yinfang Chen, Junxiong Wang, Beidi Chen, Tushar Krishna, Chenfeng Xu, Simran Arora.</p>
+<p>一个程序级调度器，消除 KV 缓存颠簸：在大规模 agentic 推理中交付超过 2 倍的单节点吞吐与近似线性的多节点扩展。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a6a8208024ce5cbaa1857ff_20260729_ThunderAgent_1200x630%20%281%29.jpg" alt="ThunderAgent"></p>
+<h2>摘要</h2>
+<p>我们推出 ThunderAgent——一个高吞吐 agentic 推理系统。通过为 agentic LLM 请求调度引入
+<p><a href="https://www.together.ai/blog/thunderagent">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>开放权重 AI 推理的生产平台</title>
+      <link>https://www.together.ai/blog/the-production-platform-for-open-weight-ai-inference</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/the-production-platform-for-open-weight-ai-inference</guid>
+      <pubDate>Thu, 23 Jul 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：The production platform for open-weight AI inference</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/d9e3b4db045b&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/d9e3b4db045b&amp;lang=en">English</a></p>
+<h1>开放权重 AI 推理的生产平台</h1>
+<p>作者：Nikitha Suryadevara, Ted Cui, Will Van Eaton, Charles Zedlewski</p>
+<p>几分钟部署，安全发布，按你的 SLO 扩展。</p>
+<h2>摘要</h2>
+<p>我们发布推理平台的一次重大更新，让你无需自建技术栈就能完全掌控性能、成本与质量。模型几分钟上线，每个部署从第一天起就是生产级：一个稳定 endpoint 后运行多个 deployment，用 canary、蓝绿、滚动更新安全交付变更并在你的阈值上自动回滚，用 A/B 与影子测试在真实流量上验证，跨单区域或多区域自动扩缩容。</p>
+<p>我们还宣布自定义训练封闭 beta，包括全权重和 LoRA 强化学习与监督微调，产出的 checkpoint 可直接部署到生产。<a href="https://www.together.ai/contact-sales">申请自定义训练 beta 访问</a></p>
+<p><a href="https://api.together.ai/endpoints">今天启
+<p><a href="https://www.together.ai/blog/the-production-platform-for-open-weight-ai-inference">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Together AI 与 Y Combinator 合作，为 YC 社区启动首个专属 GPU 集群</title>
+      <link>https://www.together.ai/blog/together-yc-gpu-cluster</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/together-yc-gpu-cluster</guid>
+      <pubDate>Mon, 20 Jul 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Together AI and Y Combinator partner to launch the first dedicated GPU cluster for the YC community</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/0c779611c409&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/0c779611c409&amp;lang=en">English</a></p>
+<h1>Together AI 与 Y Combinator 合作，为 YC 社区启动首个专属 GPU 集群</h1>
+<p>作者：Deveaux Barron, Ankit Gupta, Ellie O'Neil | 2026 年 7 月 20 日</p>
+<p>今天，<a href="https://www.youtube.com/watch?v=tOhkv307Pm0">Together AI 与 Y Combinator（YC）宣布一项合作</a>，交付首个专属 YC <a href="https://www.together.ai/gpu-clusters">GPU 集群</a>，让 YC 投资组合中的 AI 原生创业公司更容易获得构建与扩展所需的算力。</p>
+<h2>算力已成为最大瓶颈</h2>
+<p>AI 的突破催生了一代构建 AI 应用的新一类公司，而构建这些应用的任何一个，关键投入都是算力获取。越来越多的创业公司难以及时、具成本效益地拿到这种获取。</p>
+<p>过去很简单。一家创业公司可以按需开通 GPU 实例，再从那里扩展。今天，随着模型质量与 token 价值
+<p><a href="https://www.together.ai/blog/together-yc-gpu-cluster">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>推理的 99.9% 正常运行时间意味着什么？</title>
+      <link>https://www.together.ai/blog/99-9-uptime-for-inference</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/99-9-uptime-for-inference</guid>
+      <pubDate>Thu, 16 Jul 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：What does 99.9% uptime mean for inference?</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/4eceec3f112a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/4eceec3f112a&amp;lang=en">English</a></p>
+<h1>推理的 99.9% 正常运行时间意味着什么？</h1>
+<p>作者：Ryan Lucchese, Sarung Tripathi</p>
+<p><strong>TL;DR</strong></p>
+<ul><li>简短版本：每个可靠性等级都对应一个特定的故障域，而每个故障域都需要各自的架构来扛住。粗略地说：</li><li>99% 意味着你的架构能扛住节点级故障：GPU 硬件故障、驱动崩溃、热事件。要达到这一级，通常需要自动化健康检查、节点排空（draining），以及单一数据中心（DC）内的快速副本替换。</li><li>99.9% 意味着你的架构能扛住一整个数据中心的故障。这通常意味着模型权重部署在两个设施中、每一侧都有足够容量吸收全部负载，并且两侧同时承接真实流量，而不是冷备。</li><li>99.99% 意味着你的架构能扛住区域级中断。这通常需要带 AZ 冗余的多区域部署，以及预留的故障转移容量。</li></ul>
+<p>可靠性数字很容易发布。难的是解释这些数字意味着什么：架构实际覆盖了哪些故障域，提供商在那些层面是否真正控制基础设施，以及凌晨 3 点出故障时会发生
+<p><a href="https://www.together.ai/blog/99-9-uptime-for-inference">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Together AI Day 0 上线 Thinking Machines Lab 的新模型 Inkling</title>
+      <link>https://www.together.ai/blog/together-ai-brings-thinking-machines-labs-new-model-inkling-on-day-0</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/together-ai-brings-thinking-machines-labs-new-model-inkling-on-day-0</guid>
+      <pubDate>Wed, 15 Jul 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Together AI brings Thinking Machines Lab’s new model Inkling on day 0</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/70074ab93bb7&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/70074ab93bb7&amp;lang=en">English</a></p>
+<h1>Together AI Day 0 上线 Thinking Machines Lab 的新模型 Inkling</h1>
+<p>作者：Jue Wang, Wei Gong, Yineng Zhang, Hiral Jasani</p>
+<p>通过 Together AI 的生产推理平台，用 Inkling——一个为高级推理设计的新型多模态 mixture-of-experts 模型——进行构建。</p>
+<p>今天，Thinking Machines Lab 发布了 Inkling——一个为 token 高效推理、原生多模态理解和广泛任务多面性而构建的新型多模态 mixture-of-experts 模型。Together AI 很高兴与 Thinking Machines Lab 团队合作，在我们的推理平台上把 Inkling 提供给开发者。</p>
+<p>Inkling 接收文本、图像和音频输入，通过统一 decoder 架构产出文本输出。它支持可控推理强度，让开发者根据每个任务的需要调节模型投入多少推理。其训练后处理也覆盖广泛能力，包括科学推理、编码、agentic 工作
+<p><a href="https://www.together.ai/blog/together-ai-brings-thinking-machines-labs-new-model-inkling-on-day-0">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Together GPU Clusters 新功能：生产 GPU 集群的可靠性与掌控</title>
+      <link>https://www.together.ai/blog/new-in-together-gpu-clusters-reliability-and-control-for-production-gpu-clusters</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/new-in-together-gpu-clusters-reliability-and-control-for-production-gpu-clusters</guid>
+      <pubDate>Wed, 15 Jul 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：New in Together GPU Clusters: Reliability and control for production GPU clusters</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/4ef49bb651c3&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/4ef49bb651c3&amp;lang=en">English</a></p>
+<h1>Together GPU Clusters 新功能：生产 GPU 集群的可靠性与掌控</h1>
+<p>作者：Pavneet Ahluwalia</p>
+<p>过去几周，我们为 <a href="https://www.together.ai/gpu-clusters">Together GPU Clusters</a> 交付了一批改动，直指大规模训练与推理的运维现实：硬件会坏、调度器会漏、团队会长大到超出最初那份单人管理的 kubeconfig 工作流。本文讲述我们交付了什么、为什么这样构建，以及对你今天跑在 Together 上的工作负载意味着什么。</p>
+<p>这些改动分为两个主题。第一个是<strong>平台健康</strong>：被动健康检查、自动节点修复和 Slinky 1.0，聚焦捕捉并恢复那些真正击垮任务的失败模式。第二个是<strong>运维掌控</strong>：全新的集群详情视图、外部 OIDC、启动脚本和验收测试可选项，聚焦在你的组织成长过程中提供运行集群所需的可见性、访问和定制钩子。</p>
+<h2><strong>在故障发生时捕捉并修复
+<p><a href="https://www.together.ai/blog/new-in-together-gpu-clusters-reliability-and-control-for-production-gpu-clusters">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Together AI 在 ICML 2026：贯穿全栈的前沿研究</title>
+      <link>https://www.together.ai/blog/icml-2026</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/icml-2026</guid>
+      <pubDate>Tue, 30 Jun 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Together AI at ICML 2026: frontier research across the full stack</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/4c3ac510f9bc&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/4c3ac510f9bc&amp;lang=en">English</a></p>
+<h1>Together AI 在 ICML 2026：贯穿全栈的前沿研究</h1>
+<p>作者：Together Research</p>
+<p>相关资料：<a href="https://www.alphaxiv.org/abs/2606.parallel-kernel-bench">ParallelKernelBench 论文</a></p>
+<p>Together AI 及合作者有九篇论文被 ICML 2026（首尔）接收。如果你参会，欢迎来 B714 展位——我们很想认识你。</p>
+<p><img src="https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6a44018f27a12a0b57e4da7c_20260629_ICM-2026_1200x744-1.jpg" alt="Together AI ICML 2026 研究"></p>
+<p>九篇论文作为一份清单信息量很大。更好的阅读方式是按它们在栈中的位置。前沿 AI 不是在单一层构建出来的，它是由从 agent 一直打到 GPU kernel
+<p><a href="https://www.together.ai/blog/icml-2026">Read full article →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>ParallelKernelBench：前沿 LLM 还写不出快速的多 GPU Kernel（暂时）</title>
+      <link>https://www.together.ai/blog/parallelkernelbench</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/parallelkernelbench</guid>
+      <pubDate>Tue, 23 Jun 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：ParallelKernelBench: Frontier LLMs can&apos;t write fast multi-GPU kernels (yet)</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/1cd489431105&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/1cd489431105&amp;lang=en">English</a></p>
+<h1>ParallelKernelBench：前沿 LLM 还写不出快速的多 GPU Kernel（暂时）</h1>
+<p>作者：Willy Chan, Nathan Paek, Simon Guo, Simran Arora, Daniel Y. Fu</p>
+<p>相关资料：<a href="https://huggingface.co/datasets/togethercomputer/ParallelKernelBench_Problems">Hugging Face 数据集</a>; <a href="https://github.com/togethercomputer/ParallelKernelBench">代码</a></p>
+<p>最好的前沿模型只能解决 87 个真实问题中不到三分之一——但有少数生成的 kernel 超过了任何公开可用的实现。</p>
+<p>
+<p><a href="https://www.together.ai/blog/parallelkernelbench">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Kimi K2.7 Code 对比 Claude Fable 5：落地页成本低 94%</title>
+      <link>https://www.together.ai/blog/kimi-k2-7-code-vs-claude-fable-5</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/kimi-k2-7-code-vs-claude-fable-5</guid>
+      <pubDate>Wed, 17 Jun 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Kimi K2.7 Code vs Claude Fable 5: Landing pages that cost 94% less</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/762cfb378a5e&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/762cfb378a5e&amp;lang=en">English</a></p>
+<p><strong>摘要</strong></p>
+<p>我们把 12 个落地页分别交给 Kimi K2.7 Code 和 Claude Fable 5 生成。Kimi 成本低 94%，几乎每个页面的得分只差几分。开源模型不只是更便宜——它们在质量上真正有竞争力。而且差距闭合得比人们意识到的更快。</p>
+<p>我们做了一个实验：让 Kimi K2.7 Code 和 Claude Fable 5 各生成 12 个落地页做并排对比。总体而言，Kimi K2.7 Code 比 Fable 5 便宜约 94%，产出的质量相近——尤其在我们用 design MCP 给 Kimi 提供恰当上下文之后。</p>
+<p>我们把发现发布在 <a href="https://ovsc.vercel.app/">OVSC 网站</a>上，连同 Claude Opus 4.8、Claude Fable 5 和 Kimi K2.7 Code 生成的全部变体。平均下来，Kimi 比 Fable 便宜约 16 倍，比 Opus 便宜约 8 倍。</p>
+<p>OVSC 网站让你浏览所有落地页，并附总成本、tok
+<p><a href="https://www.together.ai/blog/kimi-k2-7-code-vs-claude-fable-5">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>构建企业 AI 的信任：Together AI 获得 ISO 27001:2022 认证</title>
+      <link>https://www.together.ai/blog/iso-27001-2022-certification</link>
+      <guid isPermaLink="true">https://www.together.ai/blog/iso-27001-2022-certification</guid>
+      <pubDate>Wed, 10 Jun 2026 00:00:00 +0000</pubDate>
+      <description>原文标题：Building trust in enterprise AI: Together AI earns ISO 27001:2022 certification</description>
+      <content:encoded><![CDATA[<p class="fli-read">在线阅读：<a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/31d067cccd3a&amp;lang=zh">中文</a> · <a href="https://free-llm-intel.aishort.top/read.html?read=together_ai/31d067cccd3a&amp;lang=en">English</a></p>
+<h1>构建企业 AI 的信任：Together AI 获得 ISO 27001:2022 认证</h1>
+<p>作者：Lisa Ruggiero, Derek Chamorro | 2026 年 6 月 10 日</p>
+<p>ISO 27001:2022 建立在我们既有的合规计划之上，强化我们的承诺：帮助客户在安全、治理良好的基础设施上运行生产级 AI 工作负载。</p>
+<h2>摘要</h2>
+<p>Together AI 已获得 A-LIGN Compliance and Security, Inc.（一家 <a href="https://anab.ansi.org/">ANAB 认可</a>的认证机构）颁发的 ISO 27001:2022 认证，确认我们的信息安全管理体系（ISMS）符合最新的信息安全管理国际标准。这一里程碑建立在我们既有的合规计划之上，强化我们的承诺：帮助客户在安全、治理良好的基础设施上运行生产级 AI 工作负载。</p>
+<p>这份认证反映了一次为期数月、覆盖全面的评估——关于我们如何管理风险、保护数据，并在整个组织和平台持续改进安全。</p>
+<h2>
+<p><a href="https://www.together.ai/blog/iso-27001-2022-certification">阅读完整文章 →</a></p>]]></content:encoded>
+    </item>
+  </channel>
+</rss>

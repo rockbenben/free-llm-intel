@@ -193,7 +193,10 @@ class TestSiteBuilderIsolated(unittest.TestCase):
         ):
             with self.subTest(page=name):
                 page = (source / name).read_text(encoding="utf-8")
-                header, footer = site_builder._site_frame("./", active)
+                header, footer = site_builder._site_frame("./", active, follow_controls=(name == "index.html"))
+                if name == "index.html":
+                    self.assertIn('id="follow-opml"', page)
+                    self.assertIn('id="single-rss-actions"', page)
                 if has_header:
                     self.assertIn(header, page)
                 else:
@@ -230,10 +233,10 @@ class TestSiteBuilderIsolated(unittest.TestCase):
             rss_summary = mobile.locator("#rss-menu summary")
             rss_summary.focus()
             mobile.keyboard.press("Enter")
-            expect(mobile.locator("#rss-menu").get_by_role("link", name="全部 34 家 RSS")).to_be_visible()
+            expect(mobile.locator("#rss-menu").get_by_role("link", name="所有 RSS")).to_be_visible()
             mobile.keyboard.press("Escape")
             expect(rss_summary).to_be_focused()
-            expect(mobile.locator("#rss-menu").get_by_role("link", name="全部 34 家 RSS")).to_be_hidden()
+            expect(mobile.locator("#rss-menu").get_by_role("link", name="所有 RSS")).to_be_hidden()
 
             core = mobile.locator("table.data").first
             expect(core.locator(".rss-address-wide").first).to_be_hidden()

@@ -542,9 +542,10 @@ class TestSelfHostedRss(unittest.TestCase):
         # 4 个产物：合并流 + 2 个单厂商源 + 全量文章索引（articles.json）；
         # 4 条 feed 条目：合并流 2 条 + 单源各 1 条；
         # changed 多 2 是 vendors.json 厂商索引与 articles.json 全量索引
-        self.assertEqual((files, items, changed, skipped), (4, 4, 5, 0))
+        self.assertEqual((files, items, changed, skipped), (6, 6, 7, 0))
         merged = self._read("llm-news-all.xml")
         self.assertIn('<rss version="2.0"', merged)
+        self.assertIn('<category domain="feed-scope">selected-v1</category>', merged)
         self.assertIn('rel="self" type="application/rss+xml"', merged)
         self.assertIn('href="https://example.github.io/repo/feeds/llm-news-all.xml"', merged)
         # 合并流按日期倒序（B 更新），并带厂商前缀与 category 供阅读器过滤
@@ -557,8 +558,29 @@ class TestSelfHostedRss(unittest.TestCase):
             'Vendor B</source>', merged)
         # 单厂商源不带前缀，也不需要 <source>（它本身就是那个源）
         single = self._read("llm-news-vendor_a.xml")
+        self.assertNotIn('domain="feed-scope"', single)
         self.assertIn("<title>A 新文章</title>", single)
         self.assertNotIn("<source ", single)
+
+    def test_merged_feed_selects_news_before_limit_and_keeps_complete_vendor(self):
+        import xml.etree.ElementTree as ET
+        A = crawler_llm_intel.Article
+        a = self._vendor("vendor_a", "Vendor A", [
+            A(title="模型下线通知", url="https://a.test/retire", date="2026-01-04"),
+            A(title="宣布收购 Example", url="https://a.test/company", date="2026-01-03"),
+            A(title="新模型上线", url="https://a.test/news", date="2026-01-02"),
+            A(title="在此页面上", url="https://a.test/notes#d-2026-01-01-1", date="2026-01-01"),
+        ])
+        crawler_llm_intel.write_rss_feeds(self.out_dir, [a], merged_limit=1, vendor_limit=0)
+        links = lambda name: [item.findtext("guid") for item in ET.fromstring(self._read(name)).findall("./channel/item")]
+        self.assertEqual(links("llm-news-all.xml"), ["https://a.test/news"])
+        self.assertEqual(links("llm-news-vendor_a.xml"), ["https://a.test/retire", "https://a.test/company", "https://a.test/news"])
+        self.assertEqual(links("selected/llm-news-vendor_a.xml"), ["https://a.test/news"])
+        self.assertEqual(len(a.all_news_articles), 4)
+        a.all_news_articles = a.all_news_articles[:2]
+        crawler_llm_intel.write_rss_feeds(self.out_dir, [a], merged_limit=1, vendor_limit=0)
+        self.assertEqual(links("llm-news-all.xml"), [])
+        self.assertEqual(links("selected/llm-news-vendor_a.xml"), [])
 
     def test_same_title_entries_collapse_preferring_canonical_url(self):
         """单页新闻列表的同标题重复条目必须在产出层折叠成一条，且保留规范直链。
@@ -3102,6 +3124,13 @@ class TestIndexCoverageIndependent(unittest.TestCase):
             if (vid == "deepseek" and re.fullmatch(
                     r"https://api-docs\.deepseek\.com/(?:zh-cn/)?news/news[0-9]+\.md", url)
                     and crawler_llm_intel._article_key(url[:-3]) in have):
+                continue
+            # These are exact navigation headings, not unreadable articles. Their
+            # historical traces remain in the archive, but not the public index.
+            if "#" in url and any(alias(title) in {
+                    "在此页面上", "on this page", "想找更早的更新日志？", "想找更早的更新日志?",
+                    "想找更早的更新日志", "looking for older changelogs?", "looking for older changelogs"}
+                    for title in (disp, en)):
                 continue
             if "#" in url and vid in crawler_llm_intel.NEWS_CANONICAL_ONLY_VENDORS:
                 continue                      # 这几家只收规范直链（源码里明写的口径）

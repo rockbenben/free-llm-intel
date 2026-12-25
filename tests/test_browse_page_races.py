@@ -14,9 +14,11 @@ ORIGIN = "https://fixture.test"
 ARTICLES_PATH = "/feeds/articles.json"
 VENDORS_PATH = "/feeds/vendors.json"
 DEMO_FEED = ORIGIN + "/feeds/llm-news-demo.xml"
+DEMO_SELECTED = ORIGIN + "/feeds/selected/llm-news-demo.xml"
+OTHER_SELECTED = ORIGIN + "/feeds/selected/other.xml"
 VENDORS = {"vendors": [
-    {"id": "demo", "brand": "Demo AI", "feed": DEMO_FEED, "rank": 0},
-    {"id": "other", "brand": "Other AI", "feed": ORIGIN + "/feeds/other.xml", "rank": 1},
+    {"id": "demo", "brand": "Demo AI", "feed": DEMO_FEED, "feed_selected": DEMO_SELECTED, "rank": 0},
+    {"id": "other", "brand": "Other AI", "feed": ORIGIN + "/feeds/other.xml", "feed_selected": OTHER_SELECTED, "rank": 1},
 ]}
 
 
@@ -63,36 +65,110 @@ class TestBrowsePageRaces(unittest.TestCase):
 
     def article_index(self, *, first_langs="both"):
         return {"articles": [
-            ["文章甲", ORIGIN + "/a", "demo", "2026-11-19", "", "first", "1", first_langs],
-            ["文章乙", ORIGIN + "/b", "other", "2026-11-18", "", "second", "1", "both"],
+            ["文章甲", ORIGIN + "/a", "demo", "2026-11-19", "", "first", "1", first_langs, "", "news"],
+            ["文章乙", ORIGIN + "/b", "other", "2026-11-18", "", "second", "1", "both", "", "news"],
         ]}
 
     def open_article(self, title):
         self.page.get_by_role("link", name=f"读中文全文：{title}", exact=True).click()
 
-    def test_news_notice_preference_and_search(self):
+    def test_legacy_cache_cannot_present_notices_as_selected(self):
+        old = ["模型下线通知", ORIGIN + "/notice", "demo", "2026-11-20", "", "note", "1", "zh", ""]
+        self.page.evaluate("""row => localStorage.setItem('fli-index:articles',
+            JSON.stringify({taken: Date.now(), data: {articles:[row]}}))""", old)
+        self.page.reload()
+        expect(self.page.locator("#items .item")).to_have_count(0)
+        self.respond(VENDORS_PATH, VENDORS)
+        self.respond(ARTICLES_PATH, status=503)
+        self.respond("/feeds/llm-news-all.xml", '<rss><channel><category domain="feed-scope">selected-v1</category></channel></rss>')
+        expect(self.page.locator("#items .item")).to_have_count(0)
+        self.page.reload()
+        index = self.article_index()
+        index["articles"].append(old + ["service"])
+        self.respond(ARTICLES_PATH, index)
+        self.page.reload()
+        self.respond(ARTICLES_PATH, status=503)
+        expect(self.page.locator("#items .item")).to_have_count(2)
+        expect(self.page.locator("#notice-count")).to_contain_text("已隐藏 1 条")
+
+    def test_news_followed_vendor_preferences_and_search(self):
+        import xml.etree.ElementTree as ET
         article_index = self.article_index()
-        article_index["articles"].append(["模型下线通知", ORIGIN + "/notice", "demo", "2026-11-20", "", "notice", "1", "zh", "", "service"])
-        article_index["articles"].append(["战略合作", ORIGIN + "/company", "demo", "2026-11-20", "", "company", "1", "zh", "", "company"])
+        article_index["articles"].extend([
+            ["模型下线通知", ORIGIN + "/notice", "demo", "2026-11-20", "", "notice", "1", "zh", "", "service"],
+            ["战略合作", ORIGIN + "/company", "demo", "2026-11-20", "", "company", "1", "zh", "", "company"],
+            ["另一个维护公告", ORIGIN + "/other-notice", "other", "2026-11-20", "", "othernotice", "1", "zh", "", "service"],
+        ])
         self.respond(VENDORS_PATH, VENDORS)
         self.respond(ARTICLES_PATH, article_index)
-        expect(self.page.locator("#items .item")).to_have_count(2)
-        expect(self.page.locator("#notice-count")).to_contain_text("已隐藏 2 条")
-        self.page.locator("#notice-options summary").click()
-        self.page.locator("#include-notices").check()
-        expect(self.page.locator("#items .item")).to_have_count(3)
-        self.assertEqual(self.page.evaluate("localStorage.getItem('fli-include-notices')"), "1")
-        self.page.locator("#include-company").check()
-        expect(self.page.locator("#items .item")).to_have_count(4)
-        self.page.locator("#include-notices").uncheck()
-        expect(self.page.locator("#items .item")).to_have_count(3)
-        self.page.locator("#include-company").uncheck()
+        items = self.page.locator("#items .item")
+        extras = self.page.locator("#include-extras")
+        expect(items).to_have_count(2)
+        expect(extras).to_be_disabled()
+        expect(self.page.locator("#extra-label")).to_have_text("关注后可开启")
+        expect(self.page.locator("#notice-count")).to_contain_text("已隐藏 3 条")
         self.page.locator("#q").fill("下线")
-        expect(self.page.locator("#items .item")).to_have_count(1)
-        expect(self.page.locator("#items")).to_contain_text("模型下线通知")
-        expect(self.page.locator("#notice-count")).to_contain_text("搜索包含公告")
+        expect(items).to_have_count(0)
+        expect(extras).to_be_enabled()
+        extras.check()
+        expect(items).to_have_count(1)
+        # Clearing the search disables this preference until a vendor is
+        # followed or a new search starts. Wait for the debounced render.
         self.page.locator("#q").fill("")
-        expect(self.page.locator("#items .item")).to_have_count(2)
+        expect(extras).to_be_disabled()
+        expect(extras).to_be_checked()
+        expect(items).to_have_count(2)
+        self.page.locator("#q").fill("下线")
+        expect(items).to_have_count(1)
+        extras.uncheck()
+        expect(items).to_have_count(0)
+        self.page.locator("#q").fill("")
+        expect(extras).to_be_disabled()
+        expect(items).to_have_count(2)
+        self.page.locator("#vendor-picker summary").click()
+        self.page.get_by_role("button", name="关注 Demo AI", exact=True).click()
+        expect(items).to_have_count(2)
+        expect(self.page.locator("#extra-label")).to_have_text("含关注厂商非精选")
+        self.page.locator("#followed-vendors").click()
+        expect(items).to_have_count(1)
+        extras.check()
+        expect(items).to_have_count(3)
+        self.page.locator("#vendor-picker summary").click()
+        self.page.get_by_role("button", name="关注 Other AI", exact=True).click()
+        expect(items).to_have_count(5)
+        self.page.locator("#followed-vendors").click()
+        self.page.locator("#rss-menu summary").click()
+        expect(self.page.locator("#single-rss-actions")).to_be_hidden()
+        with self.page.expect_download() as info:
+            self.page.locator("#follow-opml").click()
+        opml = ET.parse(info.value.path()).getroot()
+        self.assertEqual({r.get("xmlUrl") for r in opml.findall("./body/outline")}, {DEMO_FEED, ORIGIN + "/feeds/other.xml"})
+        self.page.locator("#rss-menu summary").click()
+        extras.uncheck()
+        expect(items).to_have_count(2)
+        self.page.locator("#rss-menu summary").click()
+        with self.page.expect_download() as info:
+            self.page.locator("#follow-opml").click()
+        opml = ET.parse(info.value.path()).getroot()
+        self.assertEqual({r.get("xmlUrl") for r in opml.findall("./body/outline")}, {DEMO_SELECTED, OTHER_SELECTED})
+        self.page.reload()
+        expect(self.page.locator("#vendor-picker-label")).to_contain_text("仅关注 (2)")
+        expect(extras).not_to_be_checked()
+        expect(items).to_have_count(2)
+        self.page.locator("#vendor-picker summary").click()
+        self.page.get_by_role("button", name="取消关注 Other AI", exact=True).click()
+        expect(items).to_have_count(1)
+        self.page.locator("#all-vendors").click()
+        expect(items).to_have_count(2)
+        extras.check()
+        expect(items).to_have_count(4)
+        self.page.locator("#vendor-picker summary").click()
+        self.page.locator("#vendor-list .vendor-opt").filter(has_text="Other AI").click()
+        expect(items).to_have_count(2)
+        expect(self.page.locator("#subscribe-link")).to_have_attribute("href", ORIGIN + "/feeds/other.xml")
+        extras.uncheck()
+        expect(items).to_have_count(1)
+        expect(self.page.locator("#subscribe-link")).to_have_attribute("href", OTHER_SELECTED)
 
     def test_late_vendor_index_updates_an_active_filter_and_subscription(self):
         self.respond(ARTICLES_PATH, self.article_index())
@@ -101,7 +177,7 @@ class TestBrowsePageRaces(unittest.TestCase):
         self.respond(VENDORS_PATH, VENDORS)
         expect(self.page.locator(".item button.row-vendor")).to_have_text("Demo AI")
         expect(self.page.locator("#active-vendor-tag")).to_contain_text("Demo AI")
-        expect(self.page.locator("#subscribe-link")).to_have_attribute("href", DEMO_FEED)
+        expect(self.page.locator("#subscribe-link")).to_have_attribute("href", DEMO_SELECTED)
         expect(self.page.locator("#items .item")).to_have_count(1)
 
     def test_vendor_index_first_still_offers_the_single_vendor_feed(self):
@@ -109,19 +185,95 @@ class TestBrowsePageRaces(unittest.TestCase):
         self.respond(ARTICLES_PATH, self.article_index())
         self.page.locator("#vendor-picker summary").click()
         self.page.locator("#vendor-list button").filter(has_text="Demo AI").click()
-        expect(self.page.locator("#subscribe-link")).to_have_attribute("href", DEMO_FEED)
+        expect(self.page.locator("#subscribe-link")).to_have_attribute("href", DEMO_SELECTED)
+
+    def test_unversioned_merged_feed_is_not_a_selected_fallback(self):
+        self.respond(ARTICLES_PATH, {"articles": [self.article_index()["articles"][0][:9]]})
+        self.respond("/feeds/llm-news-all.xml", (
+            '<rss><channel><item><title>旧版服务公告</title><category domain="feed-scope">selected-v1</category>'
+            f'<link>{ORIGIN}/a</link><source url="{DEMO_FEED}">Demo AI</source></item></channel></rss>'
+        ))
+        expect(self.page.locator("#items .item")).to_have_count(0, timeout=1000)
+        expect(self.page.locator("#msg")).to_contain_text("版本")
+        expect(self.page.locator("#notice-count")).not_to_contain_text("仅加载精选 RSS")
+        failure = self.page.locator("#msg").inner_text()
+        self.page.locator("#tab-changes").click()
+        self.respond("/feeds/intel-changes.json", {"items": []})
+        self.page.locator("#tab-news").click()
+        expect(self.page.locator("#msg")).to_have_text(failure, timeout=1000)
+        self.page.locator("#q").fill("测试")
+        self.respond(VENDORS_PATH, VENDORS)
+        expect(self.page.locator("#msg")).to_have_text(failure)
+        self.page.reload()
+        self.respond(ARTICLES_PATH, self.article_index())
+        expect(self.page.locator("#items .item")).to_have_count(2)
+        expect(self.page.locator("#msg")).to_be_hidden()
+
+    def test_relative_feed_paths_resolve_under_feed_index_for_opml_and_single_vendor(self):
+        import xml.etree.ElementTree as ET
+        self.page.evaluate("""() => {
+            localStorage.setItem('fli-followed-vendors', '["demo"]');
+            localStorage.setItem('fli-follow-only', '1');
+        }""")
+        self.page.goto(ORIGIN + "/project/")
+        vendor = dict(VENDORS["vendors"][0], feed="llm-news-demo.xml", feed_selected="selected/llm-news-demo.xml")
+        self.respond("/project" + VENDORS_PATH, {"vendors": [vendor]})
+        self.respond("/project" + ARTICLES_PATH, self.article_index())
+        for complete, path in [(False, vendor["feed_selected"]), (True, vendor["feed"])]:
+            self.page.locator("#include-extras").set_checked(complete)
+            self.page.locator("#rss-menu summary").click()
+            with self.page.expect_download() as info:
+                self.page.locator("#follow-opml").click()
+            url = ET.parse(info.value.path()).getroot().find("./body/outline").get("xmlUrl")
+            self.assertEqual(url, ORIGIN + "/project/feeds/" + path)
+            self.page.keyboard.press("Escape")
+        self.page.locator("#vendor-picker summary").click()
+        self.page.locator('.vendor-opt[data-vendor="demo"]').click()
+        self.page.locator("#rss-menu summary").click()
+        expect(self.page.locator("#feed-url")).to_have_text(ORIGIN + "/project/feeds/" + vendor["feed"])
+
+    def test_followed_rss_works_without_either_index(self):
+        for cached, mirror in ((False, False), (True, False), (False, True)):
+            with self.subTest(cached=cached, mirror=mirror):
+                feed = ORIGIN + "/feeds/legacy.xml" if cached else DEMO_FEED
+                channel_link = ""
+                if mirror:
+                    feed = "https://canonical.example/feeds/llm-news-demo.xml"
+                    channel_link = ('<atom:link xmlns:atom="http://www.w3.org/2005/Atom" rel="self" '
+                                    'href="https://canonical.example/feeds/llm-news-all.xml"/>')
+                vendors = {"vendors": [{**VENDORS["vendors"][0], "feed": feed}]}
+                self.page.evaluate("""([vendors, cached]) => {
+                    localStorage.clear();
+                    localStorage.setItem('fli-followed-vendors', '["demo"]');
+                    localStorage.setItem('fli-follow-only', '1');
+                    if (cached) localStorage.setItem('fli-index:vendors',
+                        JSON.stringify({taken: Date.now(), schema: 2, data:vendors}));
+                }""", [vendors, cached])
+                self.page.reload()
+                self.respond(VENDORS_PATH, status=503)
+                self.respond(ARTICLES_PATH, status=503)
+                self.respond("/feeds/llm-news-all.xml", (
+                    '<rss><channel><category domain="feed-scope">selected-v1</category>'
+                    f'{channel_link}<item><title>关注动态</title><source url="{feed}">Demo AI</source></item>'
+                    f'<item><title>其他动态</title><source url="{ORIGIN}/feeds/llm-news-other.xml">Other</source></item>'
+                    '<item><title>异站同名</title><source url="https://elsewhere.example/feeds/llm-news-demo.xml">demo</source></item>'
+                    '<item><title>缺来源</title><category>demo</category></item>'
+                    '</channel></rss>'))
+                expect(self.page.locator("#notice-count")).to_contain_text("仅加载精选 RSS")
+                expect(self.page.locator("#items .item")).to_have_count(1, timeout=1000)
+                expect(self.page.locator("#items .item")).to_contain_text("关注动态")
 
     def test_merged_feed_fallback_can_still_select_a_vendor_by_name(self):
         self.respond(ARTICLES_PATH, status=404)
         self.respond("/feeds/llm-news-all.xml", (
-            '<rss><channel><item><title>[Demo AI] 动态</title>'
+            '<rss><channel><category domain="feed-scope">selected-v1</category><item><title>[Demo AI] 动态</title>'
             f'<link>{ORIGIN}/a</link><source url="{DEMO_FEED}">Demo AI</source>'
             '</item></channel></rss>'
         ))
         self.respond(VENDORS_PATH, VENDORS)
         self.page.locator("#vendor-picker summary").click()
         self.page.locator("#vendor-list button").filter(has_text="Demo AI").click()
-        expect(self.page.locator("#subscribe-link")).to_have_attribute("href", DEMO_FEED)
+        expect(self.page.locator("#subscribe-link")).to_have_attribute("href", DEMO_SELECTED)
         expect(self.page.locator("#items .item")).to_have_count(1)
 
     def test_late_chinese_body_cannot_overwrite_english_selection(self):
@@ -243,7 +395,7 @@ class TestBrowsePageRaces(unittest.TestCase):
         expect(trigger).to_be_focused()
 
     def test_filter_and_load_more_keep_keyboard_position(self):
-        rows = [[f"文章 {i}", f"{ORIGIN}/{i}", "demo", "2026-11-19"] for i in range(165)]
+        rows = [[f"文章 {i}", f"{ORIGIN}/{i}", "demo", "2026-11-19", "", "", "", "", "", "news"] for i in range(165)]
         self.respond(ARTICLES_PATH, {"articles": rows})
         self.page.locator("#vendor-picker summary").click()
         self.page.locator('#vendor-list button[data-vendor="demo"]').click()
@@ -296,7 +448,7 @@ class TestBrowsePageRaces(unittest.TestCase):
         self.page.set_viewport_size({"width": 360, "height": 740})
         long_title = "QVAC TranscribePsy2: More Accurate Multilingual Speech Recognition, from Phone to GPU"
         self.respond(ARTICLES_PATH, {"articles": [
-            [long_title, ORIGIN + "/long", "demo", "2026-12-10", long_title, "long", "1", "both"],
+            [long_title, ORIGIN + "/long", "demo", "2026-12-10", long_title, "long", "1", "both", "", "news"],
         ]})
         self.open_article(long_title)
         self.respond("/articles/demo/long.md", "# " + long_title + "\n\n正文。")

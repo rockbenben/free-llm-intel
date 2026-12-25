@@ -299,7 +299,7 @@ RSS_SUMMARY_CHARS = 500
 
 def merged_scope_text(merged_limit: int) -> str:
     """合并流收录范围的文案。0 = 不限制。文案要跟着实际上限走，别写死。"""
-    return "收录全部有日期的条目" if not merged_limit else f"最近 {merged_limit} 条"
+    return "收录全部有日期的资讯" if not merged_limit else f"最近 {merged_limit} 条"
 
 
 def vendor_scope_text(vendor_limit: int) -> str:
@@ -4655,10 +4655,10 @@ def render_intel_section(intel_list: list[VendorIntel], elapsed: float,
         page_part = f"[网页浏览 / 一键订阅]({site}) ｜ " if site else ""
         lines.append(f"> 📡 **自建 RSS**（官方没有原生订阅源的厂商也能订）："
                      f"{page_part}"
-                     f"[全部厂商动态（中文）]({feeds_base}/llm-news-all.xml) ｜ "
-                     f"[全部厂商动态（英文）]({feeds_base}/llm-news-all.en.xml) ｜ "
+                     f"[全厂商精选资讯（中文）]({feeds_base}/llm-news-all.xml) ｜ "
+                     f"[全厂商精选资讯（英文）]({feeds_base}/llm-news-all.en.xml) ｜ "
                      f"单厂商源 `{feeds_base}/llm-news-{{vendor_id}}.xml`（英文加 `.en.xml`）。"
-                     "全部厂商动态与单厂商源都带 `<content:encoded>` 全文（正文来自 `docs/articles/`），"
+                     "精选资讯排除常规服务公告与企业动态；精选资讯与单厂商完整动态都带 `<content:encoded>` 全文（正文来自 `docs/articles/`），"
                      "阅读器里就地读完；feed 正文顶部也带在线阅读（中 / EN）链接；"
                      "浏览页每条都有独立的中 / EN 深链"
                      "（单语条目只给存在的一版，`?read=` 可分享），"
@@ -4866,6 +4866,13 @@ _COMPANY_BODY_NEWS_RE = re.compile(
 def news_kind(title: str, original_title: str = "", body: str = "") -> str:
     """Conservative presentation metadata; never infer from missing bodies."""
     texts = tuple((text or "").strip() for text in (title, original_title))
+    if any(re.search(r"^(?:chore[:(]|日常维护[：:])", text, re.I) and re.search(r"\.github/|workflow|Terraform|CI\b", text, re.I) for text in texts):
+        return "service"
+    # Payment/account administration and support channels are useful to existing customers.
+    if any(re.search(r"^(?:服务支持体系升级|企业用户的账户充值|新增对公合作协议|支持撤销退款|(?:\d{4}[-/]\d{1,2}[-/]\d{1,2}\s+)?(?:新增站内信功能|企业实名认证及对公支付功能上线|充值功能上线|计费功能上线)|.{0,35}API 开放平台(?:计费即将启动|充值功能开放通知))", text, re.I) for text in texts):
+        return "service"
+    if any(re.search(r"签署意向书|首家.{0,12}合作伙伴|视频访谈[：:].{0,60}合作|video interview.{0,60}partner", text, re.I) for text in texts):
+        return "company"
     if any(_COMPANY_HARD_RE.search(text) for text in texts):
         if re.search(r"终止向.{0,40}提供.{0,20}模型.{0,50}停止服务", body[:4000]):
             return "service"
@@ -4889,9 +4896,14 @@ def news_kind(title: str, original_title: str = "", body: str = "") -> str:
 
 
 def article_news_kind(root: Path, vendor_id: str, url: str, title: str, original_title: str = "") -> str:
-    """Only inspect archived body for ambiguous partnership headlines; no network or AI."""
+    """Use verified Dot decisions first, then publisher metadata and archived bodies."""
+    from ops.news_kind_review import reviewed_kind
+    verified = reviewed_kind(root, vendor_id, url)
+    if verified is not None:
+        return verified
     kind = news_kind(title, original_title)
-    if kind != "company":
+    customer_story = bool(re.search(r"/(?:customer[-_]?stor(?:y|ies)|customers|case[-_]?stud(?:y|ies))/", urlparse(url).path, re.I))
+    if kind != "company" and not (kind == "news" and customer_story):
         return kind
     import fulltext as _ft
     base = root / "docs" / "articles" / vendor_id / _ft.url_hash(url)
@@ -4900,10 +4912,16 @@ def article_news_kind(root: Path, vendor_id: str, url: str, title: str, original
             body = _ft.read_body_doc(base.with_suffix(suffix))[1]
         except (OSError, ValueError):
             continue
+        if customer_story and kind == "news":
+            # A real implementation example is still useful to everyone. A vendor's
+            # customer success story without one belongs in the vendor-specific feed.
+            if re.search(r"^```(?:python|javascript|typescript|js|ts|bash|sh|curl|sql|json|go|rust)\b", body, re.M | re.I):
+                return "news"
+            continue
         checked = news_kind(title, original_title, body)
         if checked != kind:
             return checked
-    return kind
+    return "company" if customer_story and kind == "news" else kind
 
 
 def _drops_news_article(vendor_id: str, url: str, *, title: str = "",
@@ -4921,6 +4939,10 @@ def _drops_news_article(vendor_id: str, url: str, *, title: str = "",
     归档要留唯一记录，订阅流只挑能读的，两个判据的代价不一样。
     """
     if _is_retired_news_url(url):
+        return True
+    if (not in_archive and urlparse(url).fragment and re.fullmatch(
+            r"在此页面上|On this page|想找更早的更新日志[？?]?|Looking for older changelogs[?]?",
+            title.strip(), re.I)):
         return True
     if vendor_id == "sensetime_sensenova":
         return not _keeps_sensenova_news(title, url)
@@ -5041,18 +5063,18 @@ def render_news_section(intel_list: list[VendorIntel], feeds_base: str = "",
                      "**官方没有原生 RSS 的厂商也能订阅**（标题同样已汉化，每日随巡检刷新）：")
         if site:
             lines.append(f"> - 网页浏览 / 一键订阅：[{site}]({site})"
-                         "（可按厂商筛选、搜索，页脚列出**全部有动态源的厂商**单源）")
-        lines.append(f"> - 全部厂商动态（聚合有动态源的全部厂商）：[`llm-news-all.xml`]({feeds_base}/llm-news-all.xml)"
+                         "（可关注多个厂商、只看关注、导出个人 OPML，也可按厂商筛选和搜索）")
+        lines.append(f"> - 全厂商精选资讯（覆盖全部有动态源的厂商；不含常规服务公告与企业动态）：[`llm-news-all.xml`]({feeds_base}/llm-news-all.xml)"
                      f"（{merged_scope_text(merged_limit)}，带厂商前缀，可按 `category` 过滤）")
-        lines.append(f"> - 英文镜像（全部厂商动态 · 英文）：[`llm-news-all.en.xml`]({feeds_base}/llm-news-all.en.xml)"
+        lines.append(f"> - 英文镜像（全厂商精选资讯 · 英文）：[`llm-news-all.en.xml`]({feeds_base}/llm-news-all.en.xml)"
                      "（源语言标题，中文原生源的厂商不出现在这里）")
         lines.append(f"> - 单厂商源：`{feeds_base}/llm-news-{{vendor_id}}.xml`"
                      f"（{vendor_scope_text(vendor_limit)}；把 `{{vendor_id}}` 换成下方括号里的厂商 id，"
                      "如 `llm-news-openai.xml`；英文镜像同名加 `.en.xml`）")
-        lines.append("> - ⚠️ 全部厂商动态与各厂商单源**内容重叠**，二选一订阅即可（都订会出现重复条目）；"
+        lines.append("> - ⚠️ 精选资讯与各厂商完整单源**内容重叠**，二选一订阅即可（都订会出现重复条目）；"
                      "中英两版**同时订**会看到同一份新闻各一条（guid 加了 `?li=1` 后缀区分，"
                      "阅读器不会自动去重）。**建议按语言偏好二选一**。")
-        lines.append("> - 全部厂商动态只收有日期的条目；要看全量请用浏览页或单厂商源。")
+        lines.append("> - 精选资讯只收有日期且分类为资讯的条目；服务公告、企业动态保留在单厂商完整源。关注若干厂商可在网页导出个人 OPML。")
         lines.append("> - 每条 feed 的全文顶部都带「在线阅读：中文 / English」链接"
                      "（语料有哪版给哪版）；`<link>` 仍是原文，方便回源核对。")
         if site:
@@ -5267,7 +5289,7 @@ def write_opml(path: Path, intel_list: list[VendorIntel], feeds_base: str = "",
     if self_hosted:
         lines += group("自建源（官方没有原生 RSS）", self_hosted)
         lines += group("全部厂商 · 一条订完", [(
-            "全部厂商 · 官方动态（%s，带厂商前缀）" % merged_scope_text(merged_limit),
+            "全部厂商 · 精选资讯（%s，带厂商前缀）" % merged_scope_text(merged_limit),
             f"{feeds_base}/llm-news-all.xml",
             site or feeds_base,
         )])
@@ -5276,7 +5298,7 @@ def write_opml(path: Path, intel_list: list[VendorIntel], feeds_base: str = "",
         # 建议读者按语言偏好二选一
         lines += group("英文镜像（源语言，与中文源二选一）", english_self)
         lines += group("英文源 · 一条订完", [(
-            "All vendors · official news (%s)" % merged_scope_text(merged_limit),
+            "All vendors · selected news (%s)" % merged_scope_text(merged_limit),
             f"{feeds_base}/llm-news-all.en.xml",
             site or feeds_base,
         )])
@@ -5716,7 +5738,7 @@ def verify_feed_bodies(root: Path) -> list:
                   if entry.get("zh_status") == "translated" and entry.get("zh_path")}
     content_tag = "{http://purl.org/rss/1.0/modules/content/}encoded"
     errs = []
-    for xml in sorted(feeds_dir.glob("llm-news-*.xml")):
+    for xml in sorted([*feeds_dir.glob("llm-news-*.xml"), *(feeds_dir / "selected").glob("llm-news-*.xml")]):
         if xml.name.endswith(".en.xml"):
             continue
         try:
@@ -7270,7 +7292,7 @@ def _rss_read_links(art: Article, vendor_id: str, corpus_root: Path,
 
 def _rss_channel(title: str, description: str, items: list[str], self_url: str,
                  build_date: str, site_url: str = REPO_URL,
-                 lang: str = "zh-cn") -> str:
+                 lang: str = "zh-cn", *, selected: bool = False) -> str:
     head = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"'
@@ -7282,6 +7304,8 @@ def _rss_channel(title: str, description: str, items: list[str], self_url: str,
         f"    <language>{_rss_esc(lang)}</language>",
         "    <generator>crawler_llm_intel.py (free-llm-intel)</generator>",
     ]
+    if selected:
+        head.append('    <category domain="feed-scope">selected-v1</category>')
     if self_url:
         head.append(f'    <atom:link href="{_rss_esc(self_url)}" rel="self"'
                     ' type="application/rss+xml"/>')
@@ -7703,7 +7727,7 @@ def write_rss_feeds(out_dir: Path, intel_list: list[VendorIntel], base_url: str 
     # ---------- 中文侧 ----------
     merged: list[tuple[str, str, Article, str]] = []
     for brand, vid, arts, titles_zh in per_vendor:
-        merged.extend((brand, vid, art, t) for art, t in zip(arts, titles_zh) if art.date)
+        merged.extend((brand, vid, art, t) for art, t in zip(arts, titles_zh) if art.date and kind_for(vid, art, t) == "news")
     merged.sort(key=lambda row: row[2].date, reverse=True)
     seen: set[str] = set()
     picked: list[tuple[str, str, Article, str]] = []
@@ -7728,13 +7752,14 @@ def write_rss_feeds(out_dir: Path, intel_list: list[VendorIntel], base_url: str 
         """
         nonlocal files, items, changed
         items_xml = build_items(False)
-        text = _rss_channel(title, desc, items_xml, self_url, build_date, lang=chan_lang)
+        selected = fname in ("llm-news-all.xml", "llm-news-all.en.xml")
+        text = _rss_channel(title, desc, items_xml, self_url, build_date, lang=chan_lang, selected=selected)
         if len(text.encode("utf-8")) > RSS_SOFT_CAP:
             items_xml = build_items(True)
             suffix = ("（正文降级为首段摘要 + 回源链接）" if chan_lang != "en"
                       else " (articles truncated to preview + link)")
             text = _rss_channel(title, desc + suffix, items_xml, self_url,
-                                build_date, lang=chan_lang)
+                                build_date, lang=chan_lang, selected=selected)
         files += 1
         if count_items:
             items += len(items_xml)
@@ -7743,7 +7768,8 @@ def write_rss_feeds(out_dir: Path, intel_list: list[VendorIntel], base_url: str 
     def _emit_merged(zh: bool) -> None:
         """合并流（中/英）生成，超 RSS_SOFT_CAP 自动降级为首段摘要 + 回源链接。"""
         rows = picked if zh else picked_en
-        if not rows:
+        # A feed must be rewritten even if every recent item is an announcement.
+        if not per_vendor:
             return
 
         def _build(degrade: bool) -> list[str]:
@@ -7765,24 +7791,50 @@ def write_rss_feeds(out_dir: Path, intel_list: list[VendorIntel], base_url: str 
             return out
 
         if zh:
-            title = "全部厂商 · 官方动态"
-            desc = (f"汇总 {len(per_vendor)} 家 LLM 厂商官方博客 / 更新日志的新文章，标题已汉化；"
+            title = "全部厂商 · 精选资讯"
+            desc = (f"汇总 {len(per_vendor)} 家 LLM 厂商官方博客 / 更新日志的精选资讯，标题已汉化；服务公告和企业动态请订阅单厂商源。"
                     "官方没有 RSS 的厂商也在这里（由 free-llm-intel 定时巡检官方页面归档生成）。")
             fname = "llm-news-all.xml"
             chan_lang = "zh-cn"
         else:
-            title = "All Vendors · Official News"
-            desc = ("Aggregated official blogs / changelogs from "
+            title = "All Vendors · Selected News"
+            desc = ("Selected news from official blogs / changelogs of "
                     f"{len(per_vendor)} LLM vendors, kept in the source language. "
-                    "Vendors whose articles are Chinese-native are excluded here. "
+                    "Service and company notices are available in individual vendor feeds. Chinese-native articles are excluded here. "
                     "Generated by free-llm-intel.")
             fname = "llm-news-all.en.xml"
             chan_lang = "en"
         self_url = f"{base}/{fname}" if base else ""
-        _emit_channel(fname, title, desc, self_url, rows[0][2].date, chan_lang,
+        _emit_channel(fname, title, desc, self_url, rows[0][2].date if rows else "", chan_lang,
                       _build, count_items=zh)
 
     _emit_merged(zh=True)
+
+    # Individual selected feeds support OPML without generating one feed per user.
+    # Reuse summaries + canonical reading links rather than duplicating all full bodies.
+    selected_dir = out_dir / "selected"
+    selected_dir.mkdir(exist_ok=True)
+    selected_names: set[str] = set()
+
+    def _emit_selected_vendor(brand: str, vid: str, pairs: list[tuple[Article, str]], lang: str) -> None:
+        suffix = ".en.xml" if lang == "en" else ".xml"
+        name = f"llm-news-{vid}{suffix}"
+        selected_names.add(name)
+        eligible = [(a, t) for a, t in pairs if kind_for(vid, a, t) == "news"]
+        cut = eligible[:vendor_limit] if vendor_limit else eligible
+        def _build(_degrade: bool) -> list[str]:
+            result = []
+            for a, t in cut:
+                html = _body_html_for(a, vid, bodies, corpus_feeds_dir, lang)
+                preview = _summarize_html(html, a.url) if html else ""
+                result.append(_rss_item(a, t, lang=lang, kind="news", content_html=preview,
+                                        read_html=_rss_read_links(a, vid, corpus_root, site_base, lang=lang)))
+            return result
+        title = f"{brand} · {'Selected News (English)' if lang == 'en' else '精选资讯'}"
+        desc = ("Selected official news, with summaries and reading links; excludes service and company notices."
+                if lang == "en" else "仅收录该厂商精选资讯；摘要、站内全文及原文链接，不含服务公告和企业动态。")
+        _emit_channel(f"selected/{name}", title, desc, f"{base}/selected/{name}" if base else "",
+                      next((a.date for a, _t in cut if a.date), ""), "en" if lang == "en" else "zh-cn", _build, count_items=(lang == "zh"))
 
     for brand, vendor_id, arts, titles_zh in per_vendor:
         cut = arts[:vendor_limit] if vendor_limit else arts
@@ -7805,14 +7857,18 @@ def write_rss_feeds(out_dir: Path, intel_list: list[VendorIntel], base_url: str 
             f"共 {len(cut)} 篇，标题汉化），由 free-llm-intel 定时巡检官方页面生成。",
             f"{base}/llm-news-{vendor_id}.xml" if base else "",
             arts[0].date, "zh-cn", _build)
+        _emit_selected_vendor(brand, vendor_id, list(zip(arts, titles_zh)), "zh")
 
     # ---------- 英文侧 ----------
     merged_en: list[tuple[str, str, Article, str]] = []
+    has_eligible_en = False
     for brand, vid, arts, titles_zh in per_vendor:
         for art, t in zip(arts, titles_zh):
             if not art.date or not _english_eligible(art, bodies, vid, langs):
                 continue
-            merged_en.append((brand, vid, art, t))
+            has_eligible_en = True
+            if kind_for(vid, art, t) == "news":
+                merged_en.append((brand, vid, art, t))
     merged_en.sort(key=lambda row: row[2].date, reverse=True)
     seen_en: set[str] = set()
     picked_en: list[tuple[str, str, Article, str]] = []
@@ -7824,7 +7880,7 @@ def write_rss_feeds(out_dir: Path, intel_list: list[VendorIntel], base_url: str 
         picked_en.append(row)
         if merged_limit and len(picked_en) >= merged_limit:
             break
-    if picked_en:
+    if has_eligible_en:
         _emit_merged(zh=False)
 
     # 每厂商英文 feed；全无英文正文则跳过
@@ -7855,6 +7911,7 @@ def write_rss_feeds(out_dir: Path, intel_list: list[VendorIntel], base_url: str 
             "Generated by free-llm-intel.",
             f"{base}/llm-news-{vendor_id}.en.xml" if base else "",
             pairs[0][0].date, "en", _build, count_items=False)
+        _emit_selected_vendor(brand, vendor_id, pairs, "en")
 
     # 本轮这一家已经没有英文正文了，就把它上一轮的 `.en.xml` 收掉。
     # 不这么做会留下「文件还在、没人再写」的僵尸源：`write_opml` 按**文件是否存在**
@@ -7869,6 +7926,11 @@ def write_rss_feeds(out_dir: Path, intel_list: list[VendorIntel], base_url: str 
             if stale.is_file():
                 stale.unlink()
 
+    if clean_removed:
+        for old in selected_dir.glob("llm-news-*.xml"):
+            if old.name not in selected_names:
+                old.unlink()
+
     # ---------- vendors.json 索引 ----------
     _ordered = sorted(
         (
@@ -7877,6 +7939,8 @@ def write_rss_feeds(out_dir: Path, intel_list: list[VendorIntel], base_url: str 
                 "brand": brand,
                 "feed": f"{base}/llm-news-{vendor_id}.xml" if base
                         else f"llm-news-{vendor_id}.xml",
+                "feed_selected": f"{base}/selected/llm-news-{vendor_id}.xml" if base else f"selected/llm-news-{vendor_id}.xml",
+                "feed_selected_en": (f"{base}/selected/llm-news-{vendor_id}.en.xml" if base else f"selected/llm-news-{vendor_id}.en.xml") if vendor_id in vendor_en_emitted else "",
                 "feed_en": (f"{base}/llm-news-{vendor_id}.en.xml" if base
                             else f"llm-news-{vendor_id}.en.xml")
                          if vendor_id in vendor_en_emitted else "",
@@ -11210,7 +11274,7 @@ def render_outputs(root: Path, intel_list: list[VendorIntel], *, feeds_base: str
         print(f"      [warn] {n_future_excluded} 条因发布日期晚于今天被排除在订阅流之外"
               "（归档 .md 中仍保留）——多为源页面日期提取有误，建议核查。")
     elif n_other_excluded:
-        print(f"      {n_other_excluded} 条按判据本身不进订阅流（canonical-only 厂商的合成"
+        print(f"      {n_other_excluded} 条按判据本身不进订阅流（无效导航、canonical-only 厂商的合成"
               " #锚点 条目、同标题影子折叠），归档 .md 中仍全量保留，无需核查。")
     # 模型发布雷达：同一份「归档合并后」全量列表的免费衍生（确定性、无时间戳）
     releases = extract_model_releases(intel_list)

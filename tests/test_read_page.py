@@ -234,10 +234,10 @@ class TestReadPage(unittest.TestCase):
             {"id": "demo", "brand": "Demo AI", "feed": ORIGIN + "/feeds/llm-news-demo.xml", "rank": 0},
         ]}
         self.articles_payload = {
-            "fields": ["title", "url", "vendor", "date", "original_title", "slug", "readable", "langs", "link"],
+            "fields": ["title", "url", "vendor", "date", "original_title", "slug", "readable", "langs", "link", "kind"],
             "articles": [
-                ["第一篇文章", "https://demo.test/first", "demo", "2026-12-10", "First Article", "first", "1", "both", ""],
-                ["缺失正文文章", "https://demo.test/missing", "demo", "2026-12-09", "Missing Article", "missing", "1", "both", ""],
+                ["第一篇文章", "https://demo.test/first", "demo", "2026-12-10", "First Article", "first", "1", "both", "", "news"],
+                ["缺失正文文章", "https://demo.test/missing", "demo", "2026-12-09", "Missing Article", "missing", "1", "both", "", "news"],
             ],
         }
         self.bodies = {

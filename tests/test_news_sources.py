@@ -50,6 +50,41 @@ class TestEditorialNoticeScope(unittest.TestCase):
         self.assertEqual(classify(title, body="计划未来上线模型。"), "company")
         self.assertEqual(classify("Cursor 被 SpaceX 收购后，我们作出的相关决定", body="计划逐步终止向 Cursor 提供 OpenAI 模型的合同，提议于 2026 年 11 月 12 日停止服务。"), "service")
 
+    def test_customer_story_metadata_uses_archived_implementation_evidence(self):
+        import fulltext
+        url = "https://example.test/business/customer-stories/foo"
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            p = root / "docs" / "articles" / "demo" / (fulltext.url_hash(url) + ".md")
+            p.parent.mkdir(parents=True)
+            fulltext.write_body_doc(p, {"vendor":"demo"}, "公司节省了成本，没有实现细节。")
+            self.assertEqual(crawler_llm_intel.article_news_kind(root, "demo", url, "如何使用 API"), "company")
+            fulltext.write_body_doc(p, {"vendor":"demo"}, "实现方法\n```python\nprint(1)\n```\n")
+            self.assertEqual(crawler_llm_intel.article_news_kind(root, "demo", url, "如何使用 API"), "news")
+        self.assertEqual(crawler_llm_intel.news_kind("服务支持体系升级：在线咨询与工单中心功能上线"), "service")
+        self.assertEqual(crawler_llm_intel.news_kind("日常维护：GitHub Terraform 创建/更新 .github/workflows/stale.yaml"), "service")
+
+    def test_dot_classification_bound_to_official_identity_and_body_revision(self):
+        from ops import news_kind_review as review
+        import fulltext
+        url = "https://example.test/news/one"
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            zh, en = review.body_paths(root, "demo", url)
+            fulltext.write_body_doc(zh, {"url": url}, "新模型正式上线。")
+            state = root / review.STATE
+            state.parent.mkdir(parents=True)
+            row = ["新模型上线", url, "demo", "2026-01-01", "", fulltext.url_hash(url), "1", "zh", "", "news"]
+            self.assertEqual(review.queue(root, [], [row], set())[0]["proposed_kind"], "news")
+            record = {"kind":"service", "revision":review.revision(root, "demo", url), "evidence":url, "note":"原文说明是客户名单支持变更，不是真正新模型。"}
+            state.write_text(json.dumps({"demo\t" + url: record}), encoding="utf-8")
+            self.assertEqual(crawler_llm_intel.article_news_kind(root, "demo", url, row[0]), "service")
+            self.assertEqual(review.queue(root, [], [row], set()), [])
+            fulltext.write_body_doc(zh, {"url":url}, "正文有变，需复核。")
+            self.assertEqual(crawler_llm_intel.article_news_kind(root, "demo", url, row[0]), "news")
+            self.assertEqual(review.queue(root, [row], [row], set())[0]["status"], "stale")
+            self.assertFalse(review.valid_decision("demo\t" + url, {**record, "evidence":"https://other.test"}))
+
     def test_lifecycle_role_does_not_turn_other_news_into_fact_sources(self):
         c = crawler_llm_intel
         sources = [{"type":"updates", "url":"https://a.test/updates", "fact_review":True, "lang":"zh"},
