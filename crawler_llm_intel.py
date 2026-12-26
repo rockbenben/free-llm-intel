@@ -569,6 +569,12 @@ class PageParser(HTMLParser):
         self._jina_news_cards = base.hostname == "jina.ai" and base.path.rstrip("/") == "/news"
         self._cohere_blog_cards = base.hostname == "cohere.com" and base.path.rstrip("/") == "/blog"
         self._xai_news_cards = base.hostname in {"spacexsi.com", "grok.com"} and base.path.rstrip("/") == "/news"
+        # Exact publisher markup: Mancer's data-tls=1 cells are observed speed
+        # readings, unlike data-tls=0 context or unmarked price cells.
+        self._mancer_model_table = base.hostname == "mancer.tech" and base.path.rstrip("/") == "/models"
+        self._claude_pricing = base.hostname == "claude.com" and base.path.rstrip("/") == "/pricing"
+        self._volatile_tag = ""
+        self._volatile_depth = 0
         self._a_xai_track = ""
         self._a_xai_title_span_depth = 0
         self._a_card_title_p_depth = 0
@@ -590,10 +596,24 @@ class PageParser(HTMLParser):
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]):
         tag = tag.lower()
+        if self._volatile_tag:
+            if tag == self._volatile_tag:
+                self._volatile_depth += 1
+            return
+        attr = {k.lower(): (v or "") for k, v in attrs}
+        classes = set(attr.get("class", "").split())
+        speed = self._mancer_model_table and (
+            (tag in {"x-intag", "x-outtag"} and attr.get("data-tls") == "1")
+            or (tag == "x-val" and bool(classes & {"m-input_tps", "m-output_tps"})))
+        navbar = self._claude_pricing and tag == "header" and any(
+            cls.startswith("NavBar-module-") and cls.endswith("__header") for cls in classes)
+        if speed or navbar:
+            self._volatile_tag, self._volatile_depth = tag, 1
+            self._chunks.append("\n")
+            return
         if tag in SKIP_TAGS:
             self._skip_depth += 1
             return
-        attr = {k.lower(): (v or "") for k, v in attrs}
         if tag == "title":
             self._in_title = True
         if tag in BLOCK_TAGS:
@@ -662,6 +682,13 @@ class PageParser(HTMLParser):
 
     def handle_endtag(self, tag: str):
         tag = tag.lower()
+        if self._volatile_tag:
+            if tag == self._volatile_tag:
+                self._volatile_depth -= 1
+                if not self._volatile_depth:
+                    self._volatile_tag = ""
+                    self._chunks.append("\n")
+            return
         if tag in SKIP_TAGS and self._skip_depth > 0:
             self._skip_depth -= 1
             return
@@ -695,7 +722,7 @@ class PageParser(HTMLParser):
             self._chunks.append("\n")
 
     def handle_data(self, data: str):
-        if self._skip_depth:
+        if self._skip_depth or self._volatile_tag:
             return
         if self._in_title:
             self._title_parts.append(data)
@@ -6701,6 +6728,38 @@ def write_news_archives(out_dir: Path, intel_list: list[VendorIntel],
                 fresh.zh_title = old_art.zh_title
             frozen_zh = (old_art.zh_title
                          or (old_art.title if _CJK_CHAR_RE.search(old_art.title) else ""))
+            # Listing/SEO titles and brand-name heuristics cannot replace a
+            # verified Agent title pair from the archived original and translation.
+            # Read only when a listing or the heuristic would actually change it.
+            if (body_entry.get("translator") == "agent"
+                    and body_entry.get("en_status") == "ok"
+                    and body_entry.get("zh_status") == "translated"
+                    and (fresh.title != old_art.title
+                         or (fresh.zh_title and fresh.zh_title != frozen_zh)
+                         or frozen_zh != body_entry.get("title")
+                         or _restore_brand_names(frozen_zh, fresh.title) != frozen_zh)):
+                slug = fulltext.url_hash(old_art.url)
+                en_rel = f"docs/articles/{intel.vendor_id}/{slug}.en.md"
+                zh_rel = f"docs/articles/{intel.vendor_id}/{slug}.md"
+                if body_entry.get("en_path") == en_rel and body_entry.get("zh_path") == zh_rel:
+                    try:
+                        en_fm, en_body = fulltext.read_body_doc(out_dir.parent / en_rel)
+                        zh_fm, zh_body = fulltext.read_body_doc(out_dir.parent / zh_rel)
+                    except (OSError, ValueError):
+                        pass
+                    else:
+                        original = en_fm.get("original_title") or en_fm.get("title")
+                        translated = zh_fm.get("title")
+                        if (original and translated and en_body and zh_body
+                                and en_fm.get("status") == "ok" and zh_fm.get("status") == "translated"
+                                and zh_fm.get("translator") == "agent"
+                                and zh_fm.get("original_title") == original
+                                and en_fm.get("body_sha") == body_entry.get("body_sha") == fulltext.body_sha_of(en_body)
+                                and zh_fm.get("body_sha") == fulltext.body_sha_of(zh_body)
+                                and all(fm.get("vendor") == intel.vendor_id and fm.get("url") == old_art.url
+                                        for fm in (en_fm, zh_fm))
+                                and translated == body_entry.get("title")):
+                            fresh.title, fresh.zh_title = original, translated
             # 归档里已有人工/AI 汉化过的中文标题 → 沿用，**包括 changelog / updates
             # 这类结构化发布记录**（2026-10-16 改）。
             #
@@ -8035,11 +8094,10 @@ def write_rss_feeds(out_dir: Path, intel_list: list[VendorIntel], base_url: str 
 
 
 # ---------------------------------------------------------------------------
-# 情报变更日志：AI 核查采纳的「前值 → 后值」历史（最新在前，逐日追加，超上限裁最旧日块）
+# 情报变更日志：AI 核查采纳的「前值 → 后值」历史（最新在前，逐日追加，保留完整证据）
 # ---------------------------------------------------------------------------
 
 CHANGELOG_MD = "llm-intel-changelog.md"
-CHANGELOG_MAX_VENDORS = 150   # 厂商-天 记录条数上限，超出裁剪最旧日块
 
 
 def _changelog_fmt(value) -> str:
@@ -8062,10 +8120,10 @@ def append_intel_changelog(path: Path, run_date: str, entries: list[dict], *, ba
     （前值由调用方在**应用补丁前**取生效档案格式化，后值取 patch.fields。）
     """
     header = ("# 情报变更日志\n\n"
-              "> **产物**（逐日追加，超上限裁最旧日块）：AI 核查每日采纳的免费额度事实变化，"
+              "> **产物**（逐日追加）：AI 核查每日采纳的免费额度事实变化，"
               "带前值 → 后值，最新在前。\n"
-              f"> 保留最近约 {CHANGELOG_MAX_VENDORS} 条厂商-天记录；人工修订请直接改本文件"
-              "（格式合法的改动会随重写保留，被裁掉的旧日块不会回来）。\n")
+              "> 保留完整事实历史，周报和月报引用不随 RSS 展示上限裁剪；人工修订请直接改本文件"
+              "（格式合法的改动会随重写保留）。\n")
     try:
         existing = path.read_text(encoding="utf-8")
     except FileNotFoundError:
@@ -8109,17 +8167,10 @@ def append_intel_changelog(path: Path, run_date: str, entries: list[dict], *, ba
             deduped.append(chunk)
         day_blocks[idx].extend(
             "".join(deduped).splitlines() if any(c.strip() for c in deduped) else [])
-    # 裁剪：从最新日块起累计厂商块数，超限后的旧日块整块丢弃
-    kept: list[list[str]] = []
-    count = 0
-    for blk in day_blocks:
-        n = sum(1 for l in blk[1:] if l.startswith("### "))
-        if kept and count + n > CHANGELOG_MAX_VENDORS:
-            break
-        kept.append(blk)
-        count += n
+    # A closed digest references these immutable day/vendor identities.
+    # Cap the derived RSS, never the evidence ledger that it is based on.
     body = "".join(f"\n## {blk[0]}\n" + "".join(l + "\n" for l in blk[1:])
-                   for blk in kept)
+                   for blk in day_blocks)
     if batch is None:
         _atomic_write_text(path, header + body)
     else:

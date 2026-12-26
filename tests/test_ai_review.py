@@ -250,17 +250,22 @@ class TestIntelChangelogAndStaleReview(unittest.TestCase):
         self.assertLess(content.find("## 2026-09-26"), content.find("## 2026-09-25"),
                         "新日块置顶（最新在前）")
 
-    def test_append_trims_oldest_days_over_budget(self):
+    def test_append_preserves_oldest_days_over_feed_budget(self):
         p = self.root / crawler_llm_intel.CHANGELOG_MD
-        for d in range(1, 13):
+        for d in range(1, 15):
             crawler_llm_intel.append_intel_changelog(
                 p, f"2026-08-{d:02d}",
                 [self._entry(vid=f"v{i}", brand=f"V{i}") for i in range(20)])
         content = p.read_text(encoding="utf-8")
         n_vendors = content.count("### ")
-        self.assertLessEqual(n_vendors, crawler_llm_intel.CHANGELOG_MAX_VENDORS)
-        self.assertNotIn("## 2026-08-01", content, "超预算的最旧日块应整块裁掉")
-        self.assertIn("## 2026-08-12", content)
+        self.assertEqual(n_vendors, 280)
+        self.assertIn("## 2026-08-01", content, "旧策展引用的日块必须保留")
+        self.assertIn("## 2026-08-14", content)
+        self.assertEqual(len(crawler_llm_intel.parse_intel_changelog(content)), 280)
+        out = self.root / "feeds"
+        out.mkdir()
+        self.assertEqual(crawler_llm_intel.write_intel_changes_feed(out, content),
+                         crawler_llm_intel.INTEL_CHANGES_LIMIT)
 
     def test_stale_vendors_orders_oldest_first_and_covers_never_reviewed(self):
         snaps = crawler_llm_intel.SnapshotState(self.root)

@@ -22,6 +22,49 @@ import fulltext as ft
 ROOT = Path(__file__).resolve().parent.parent
 
 
+class TestVerifiedAgentTitleIdentity(unittest.TestCase):
+    def test_listing_seo_and_brand_heuristic_cannot_override_verified_pair(self):
+        c = crawler_llm_intel
+        url = "https://example.org/article"
+        original = "A Sonnet for Another Machine"
+        translated = "献给另一台机器的十四行诗"
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            news = root / "llm-news"
+            news.mkdir()
+            arch = news / "demo.md"
+            arch.write_text(f"1. [{translated}]({url})（2026-12-23） <!--orig:{original}-->\n",
+                            encoding="utf-8")
+            slug = ft.url_hash(url)
+            en_rel = f"docs/articles/demo/{slug}.en.md"
+            zh_rel = f"docs/articles/demo/{slug}.md"
+            en_body, zh_body = "A factual original.", "一篇事实原文。"
+            common = dict(vendor="demo", url=url, date="2026-12-23", original_title=original)
+            ft.write_body_doc(root / en_rel, dict(common, title=original, lang="en", status="ok",
+                                                  body_sha=ft.body_sha_of(en_body)), en_body)
+            ft.write_body_doc(root / zh_rel, dict(common, title=translated, lang="zh", status="translated",
+                                                  translator="agent", body_sha=ft.body_sha_of(zh_body)), zh_body)
+            ft.save_bodies(root / "docs/feeds/bodies.json", {
+                ft.bodies_key("demo", url): dict(slug=slug, en_path=en_rel, zh_path=zh_rel, en_status="ok",
+                                                zh_status="translated", translator="agent", title=translated,
+                                                date="2026-12-23", body_sha=ft.body_sha_of(en_body))})
+            for fresh_title, fresh_zh in ((original, ""), ("An alternative SEO title", ""),
+                                          (original, "未经核实的列表译名")):
+                intel = c.VendorIntel("demo", "Demo", "", [])
+                intel.all_news_articles = [c.Article(fresh_title, url, "2026-12-23", zh_title=fresh_zh)]
+                with mock.patch.object(c, "translate_to_zh", side_effect=AssertionError("verified title must not be translated")):
+                    c.write_news_archives(news, [intel], clean_removed=False)
+                row = c.parse_archived_articles(arch)[0]
+                self.assertEqual((row.title, row.zh_title, row.date), (original, translated, "2026-12-23"))
+            # The same filename/ledger must not authenticate another article.
+            ft.write_body_doc(root / en_rel, dict(common, url="https://example.org/other", title=original,
+                                                  lang="en", status="ok", body_sha=ft.body_sha_of(en_body)), en_body)
+            intel = c.VendorIntel("demo", "Demo", "", [])
+            intel.all_news_articles = [c.Article("Different actual title", url, "2026-12-23")]
+            c.write_news_archives(news, [intel], clean_removed=False)
+            self.assertEqual(c.parse_archived_articles(arch)[0].title, "Different actual title")
+
+
 class TestBigModelUpdateIdentity(unittest.TestCase):
     def test_same_date_anchor_shift_preserves_old_article_and_new_notice(self):
         base = "https://docs.bigmodel.cn/cn/update/new-releases"

@@ -25,6 +25,43 @@ def response(url=PRICING, quote=QUOTE, **extra):
 
 
 class TestReviewEvidence(unittest.TestCase):
+    def test_observed_html_noise_does_not_change_review_material(self):
+        urls = ("https://mancer.tech/models", "https://claude.com/pricing",
+                "https://azure.microsoft.com/en-us/pricing/purchase-options/azure-account")
+        def fixture(speed, trace, nav, price="0.100", condition="Free accounts"):
+            return (
+                f'<table class="model_list"><tr><td>Model A</td><td><x-intag data-tls="0">32768</x-intag></td>'
+                f'<td><x-intag><span class="price_discount">{price}</span></x-intag></td>'
+                f'<td><x-intag data-tls="1">{speed}</x-intag><x-outtag data-tls="1">{speed}</x-outtag></td></tr></table>'
+                f'<div><x-val class="m-input_tps">{speed} tokens/sec</x-val>'
+                f'<x-val class="m-output_tps">{speed} tokens/sec</x-val></div>'
+                f'<p>Data fetched 2026-12-26 22:30:{speed % 60:02d} UTC. Click to refresh.</p>'
+                f'<main>{condition} receive 100 monthly tokens.</main>',
+                f'<header class="NavBar-module-scss-module__abc__header theme-main"><nav>{nav}</nav></header>'
+                f'<main><header>{condition}</header><p>100 monthly tokens</p></main>',
+                f'<div>This is the Trace Id: {trace}</div><main>{condition} receive 100 monthly tokens.</main>',
+            )
+        def vendor(speed, trace, nav, price="0.100", condition="Free accounts"):
+            pages = []
+            for url, html in zip(urls, fixture(speed, trace, nav, price, condition)):
+                text, *_ = crawler.parse_html(html, url)
+                pages.append(crawler.PageResult(url, "pricing", ok=True, text=text,
+                                               snapshot_text=text, snapshot_ok=True))
+            return crawler.VendorIntel("demo", "Demo", "", [], intel_pages=pages)
+        first = vendor(23, "a" * 32, "Featured product")
+        same = vendor(32, "b" * 32, "Different navigation")
+        self.assertEqual(crawler.build_review_prompt(first), crawler.build_review_prompt(same))
+        self.assertIn("32768", crawler.build_review_prompt(first))
+        self.assertIn("0.100", crawler.build_review_prompt(first))
+        self.assertNotEqual(crawler.build_review_prompt(first),
+                            crawler.build_review_prompt(vendor(32, "b" * 32, "Other", "0.200")))
+        self.assertNotEqual(crawler.build_review_prompt(first),
+                            crawler.build_review_prompt(vendor(32, "b" * 32, "Other", condition="Paid accounts only")))
+        self.assertIn("Featured product", crawler.parse_html(fixture(23, "a" * 32, "Featured product")[1],
+                                                            "https://claude.com/other")[0])
+        self.assertIn("23", crawler.parse_html(fixture(23, "a" * 32, "Other")[0],
+                                              "https://example.org/models")[0])
+
     def test_policy_model_change_alone_queues_review(self):
         for rate in ("23 RPM", "23 TPM", "23 requests/min", "23 tokens/sec", "23 requests per minute"):
             with self.subTest(rate=rate), tempfile.TemporaryDirectory() as tmp:

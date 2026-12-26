@@ -30,6 +30,12 @@ _LIVE = re.compile(
     r"\s*(?:(?:tokens?|req(?:uest)?s?)\s*/\s*s(?:ec)?|ms|人)?|[\d.,]+\s*ms", re.I)
 
 
+_REQUEST_DIAGNOSTIC = re.compile(
+    r"This is the Trace Id: [0-9a-f]{32}|"
+    r"Data fetched \d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2} UTC\. Click to refresh\.",
+    re.I)
+
+
 def stable_lines(text: str, *, rate_rows: set[int] | None = None) -> list[str]:
     """Keep fixed table values with their headings, omitting volatile readings only."""
     lines = text.splitlines()
@@ -40,6 +46,9 @@ def stable_lines(text: str, *, rate_rows: set[int] | None = None) -> list[str]:
     for i, raw in enumerate(lines):
         value = raw.strip()
         if not value:
+            continue
+        if _REQUEST_DIAGNOSTIC.fullmatch(value):
+            lines[i] = OMITTED
             continue
         title = value.strip("# :：")
         # Explicit live sections end a preceding table. An unqualified
