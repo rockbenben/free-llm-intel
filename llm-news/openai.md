@@ -1,6 +1,6 @@
 # OpenAI 文章归档
 
-> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2026-12-26**（标题自动汉化、附发布日期与原文链接）。
+> 由 `crawler_llm_intel.py` 自动整理，抓取于 **2026-12-27**（标题自动汉化、附发布日期与原文链接）。
 > 厂商：OpenAI（`openai`） ｜ [返回订阅源总览](../llm-news-feeds.md)
 
 ## 订阅入口
@@ -12,7 +12,7 @@
 ## 全部文章（共 1489 篇，按日期倒序；无日期条目列于最后）
 
 1. [动画世界](https://openai.com/index/animating-worlds)（2026-12-23） <!--orig:Animating worlds-->
-2. [献给另一台机器的十四行诗](https://openai.com/index/surprising-agent-behavior-in-eim1)（2026-12-23） <!--orig:A Sonnet for Another Machine-->
+2. [献给另一台机器的 Sonnet](https://openai.com/index/surprising-agent-behavior-in-eim1)（2026-12-23） <!--orig:A Sonnet for Another Machine-->
 3. [借助 GPT-6.3 Astra，新的金融服务 ChatGPT 变得更加智能](https://openai.com/index/chatgpt-financial-services-updates)（2026-12-22） <!--orig:The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra-->
 4. [OpenAI 安全案例方法的更新](https://openai.com/index/openai-safety-cases-update)（2026-12-22） <!--orig:An update on OpenAI’s approach to safety cases-->
 5. [在加拿大开设 OpenAI 办事处](https://openai.com/index/opening-an-openai-office-in-canada)（2026-12-22） <!--orig:Opening an OpenAI Office in Canada-->
@@ -1263,11 +1263,11 @@
 1250. [GPT 就是 GPT：大型语言模型对劳动力市场影响潜力的初探](https://openai.com/index/gpts-are-gpts)（2023-03-17） <!--orig:GPTs are GPTs: An early look at the labor market impact potential of large language models-->
 1251. [变革视觉无障碍](https://openai.com/index/be-my-eyes)（2023-03-14） <!--orig:Transforming visual accessibility-->
 1252. [Stripe](https://openai.com/index/stripe)（2023-03-14）
-1253. [冰岛政府：为未来守护冰岛语](https://openai.com/index/government-of-iceland)（2023-03-14） <!--orig:Government of Iceland-->
+1253. [冰岛政府：为未来守护冰岛语](https://openai.com/index/government-of-iceland)（2023-03-14） <!--orig:Preserving languages for the future-->
 1254. [填补关键的语言学习空白](https://openai.com/index/duolingo)（2023-03-14） <!--orig:Filling crucial language learning gaps-->
 1255. [GPT-4](https://openai.com/index/gpt-4)（2023-03-14）
 1256. [为课堂虚拟教育赋能](https://openai.com/index/khan-academy)（2023-03-14） <!--orig:Powering virtual education for the classroom-->
-1257. [推出 GPT‑3.5 Turbo 与 Whisper API](https://openai.com/index/introducing-chatgpt-and-whisper-apis)（2023-03-01） <!--orig:Introducing APIs for GPT‑3.5 Turbo and Whisper-->
+1257. [推出 GPT‑3.5 Turbo 与 Whisper API](https://openai.com/index/introducing-chatgpt-and-whisper-apis)（2023-03-01） <!--orig:Introducing ChatGPT and Whisper APIs-->
 1258. [为 AGI 及更远的未来做规划](https://openai.com/index/planning-for-agi-and-beyond)（2023-02-24） <!--orig:Planning for AGI and beyond-->
 1259. [人工智能系统应该如何表现，由谁来决定？](https://openai.com/index/how-should-ai-systems-behave)（2023-02-16） <!--orig:How should AI systems behave, and who should decide?-->
 1260. [隆重推出 ChatGPT Plus](https://openai.com/index/chatgpt-plus)（2023-02-01） <!--orig:Introducing ChatGPT Plus-->
