@@ -314,9 +314,8 @@
 | **额度有效期** | 注册赠金 **40 天**有效（自到账日起、先到期先扣）；TTS 系列与缓存写入为「**限时免费**」，官方未公布截止日 |
 | **前置条件 / 限制** | ¥5 注册权益仅限中国大陆账号，须首次完成实名认证。仅注册不发放。充值及购买套餐按平台认证规则。 |
 | **免费层限制 / 注意事项** | • **平台按量计费，语言模型没有免费层**：免费只覆盖 TTS 系列与缓存写入（均标注「限时」）；`mimo-v2.6-pro` 等主力模型按 token 计费，或改走 Token Plan 订阅（个人版 ¥39 / ¥99 / ¥329 / ¥659 每月）<br>• **「限时免费」官方未公布截止日**，随时可能转正式计费 —— 接入前先看定价页「TTS 系列」那行是否仍写「限时免费」<br>• **注册赠金 40 天过期**（先到期先扣、赠金优先于现金），只能抵按量计费 API 费用，**不能抵 Token Plan 订阅**，不可提现 / 转让 / 找零<br>• **限速**：`mimo-v2.6-pro` / `mimo-v2.6-flash` 均为 **100 RPM / 10M TPM**（单账号所有 API Key 合计）；`mimo-v2.6-pro-ultraspeed` 的限速需联系商务定制<br>• 国内账号充值 / 购买套餐需**实名认证**；海外与国内按区域返回不同 Base URL 与 Key、**额度不互通**；`mimo-v2.5-pro` / `mimo-v2.5` 已于 **2026-10-21 10:00（UTC+8）正式下线**，原模型名称已失效 |
-| **邀请 / 特惠活动** | Refer & Earn 长期活动（官方 2026-08-13 更新）：好友经邀请码注册并完成首笔 **Token Plan** 付费订阅后，邀请人得实付金额 **10%** 返利（Standard / Pro 年付与 Max 订阅为 **20%**，无 30 单上限），好友首单 **9 折**；另有 MiMo Claw 限时特惠 ¥14.9 / 月。 |
-| **邀请 / 拉新奖励** | 官方 6 位邀请码：**填码双方各得 API 体验金**（国内 ¥10 / 海外 $2，注册后自动填入，40 天有效）+ 首单 **9 折**；邀请人在好友首笔付费订阅后额外得 **10% 返利**（年付 / Max 为 20%，上限 30 单，订单完成 3 天后到账）。返利只能抵 API 调用费、**不可抵 Token Plan**。 |
-| **实时巡检证据** | • ¥0.5 /小时<br>• 超 30 次后绑定的被邀请人仍享 Token Plan 套餐首单 9 折<br>• 到账：为确保奖励准确发放，付费赠金将在好友首单完成 3 天后到账（若好友在 3 天内退款，相应赠金不再发放） |
+| **邀请 / 特惠活动** | Refer & Earn 长期活动：注册激励仅中国大陆账号且前 30 次绑定；首笔付费 Token Plan 订阅在绑定 30 天内完成可按符合条件的档位获赠金和折扣。另有 MiMo Claw 限时特惠 ¥14.9 / 月。 |
+| **邀请 / 拉新奖励** | 官方 6 位邀请码：前 30 次绑定，双方各得 ¥10 API 体验金（限中国大陆注册账号，40 天有效），超 30 次仍可绑定但不再发注册赠金。好友绑定后 30 天内完成首笔 Token Plan 套餐实付享 9 折，邀请人得实付金额 10% 赠金（Standard/Pro 年付及 Max 月付/年付为 20%，不受 30 笔上限）；此前已获得至少 1 个月免费 Token Plan 的好友不享该首单优惠及付费赠金。赠金不可抵 Token Plan 套餐。海外邀请赠金以相应地区官方条款为准。 |
 | **官方直达** | [官方主页](https://mimo.xiaomi.com/) ｜ [开放平台 / 控制台](https://mimo.mi.com/platform/) ｜ [新客注册专享](https://mimo.mi.com/docs/zh-CN/quick-start/promotions/new%20user) ｜ [模型与定价总览](https://mimo.mi.com/) ｜ [按量计费定价（中文）](https://mimo.mi.com/docs/zh-CN/price/pay-as-you-go) ｜ [Token Plan 订阅定价](https://mimo.mi.com/docs/zh-CN/price/token-plan) ｜ [API 文档中心](https://mimo.mi.com/docs/welcome) ｜ [开源权重 GitHub](https://github.com/XiaomiMiMo) |
 | **特别说明** | API 兼容 OpenAI（`https://api.xiaomimimo.com/v1`）与 Anthropic（`https://api.xiaomimimo.com/anthropic`）两种协议；Token Plan 使用独立 Base URL 与 `tp-` 前缀 Key。 |
 
@@ -420,12 +419,11 @@
 | **注册福利 / 账户赠送** | 注册即送 **14 元** 通用代金券（官方计费 FAQ 原文：“注册即送 14 元额度”），可抵扣付费模型 token 费用；有效期以账户内券面标注为准 |
 | **额度有效期** | 0 元模型长期免费；代金券有效期以账户标注为准 |
 | **前置条件 / 限制** | 手机号注册（免费模型无需付费即可调用） |
-| **免费层限制 / 注意事项** | • **0 元只覆盖指定对话/翻译、向量/重排、画图/OCR/语音模型**（PaddleOCR-VL、Hunyuan-MT、bge 系列、Kolors、SenseVoiceSmall 等）；Xing4.1-Preview 与 XingChenASR 系列多款已标价，DeepSeek-V4、GLM-5.x、Kimi-K2.7 等旗舰按量计费，可用赠券抵扣。<br>• 免费模型清单随定价调整，接入前核对当前价目表和生命周期公告。官方公告明示 `XingChenAGI/Xing4.0-29B` 于 2026-12-04 下线，`XingChenAGI/XingChenGSR-V1.0` 于 2026-12-25 下线；旧 FAQ 免费示例不能证明当前可调用。各模型实际限流以平台模型详情为准。 |
+| **免费层限制 / 注意事项** | • **0 元只覆盖指定对话/翻译、向量/重排、画图/OCR/语音模型**（PaddleOCR-VL、Hunyuan-MT、bge 系列、Kolors、SenseVoiceSmall 等）；Xing4.1-Preview 与 XingChenASR 系列多款已标价，DeepSeek-V4、GLM-5.x、Kimi-K2.7 等旗舰按量计费，可用赠券抵扣。<br>• 免费模型清单随定价调整，接入前核对当前价目表和生命周期公告。官方公告明示 `XingChenAGI/Xing4.0-29B` 于 2026-12-04 下线，`XingChenAGI/XingChenGSR-V1.0` 于 2026-12-25 下线；旧 FAQ 免费示例不能证明当前可调用。各模型实际限流以平台模型详情为准。<br>• 已开启动态限流的模型不再沿用 L0–L5 固定权益，未接入模型保持按等级限流；2027-01-08 计划下线 DeepSeek-R1、DeepSeek-V3、DeepSeek-V3.1-Terminus（含 Pro 版本）。 |
 | **邀请 / 特惠活动** | 官方有邀请返利活动，但具体奖励金额以控制台活动页公示为准（历史页面金额无法在当前官方页复核，不予采信）。 |
 | **邀请 / 拉新奖励** | **未找到官方邀请活动页**：第三方情报库指向的 `siliconflow.cn/about/reward` 已 307 跳转回官网首页（该路径不存在）；所称「注册 + 推荐各得 16 元、可无限叠加」无法复核，**不予采信**。实际奖励以控制台活动页公示为准。 |
-| **实时巡检证据** | • 0.7 日元/100 万代币<br>• 2025 年 11 月 30 日前已使用的赠送余额，统一转化为一张已用尽代金券：<br>• 【模型服务调整】XingChenGSR-V1.0 模型将下线 |
 | **官方直达** | [官方主页](https://www.siliconflow.cn/) ｜ [定价 / 免费模型清单](https://www.siliconflow.cn/pricing) ｜ [API Key 申请直达](https://cloud.siliconflow.cn/account/ak) ｜ [计费 FAQ（额度说明）](https://docs.siliconflow.com/cn/faqs/billing-rules) |
-| **特别说明** | 免费模型清单随平台调整，以定价页「免费」标签为准；旗舰模型按 token 计费，可用代金券抵扣。 |
+| **特别说明** | 免费模型清单随平台调整，以定价页「免费」标签为准；旗舰模型按 token 计费，可用代金券抵扣。 国内 siliconflow.cn 站：2026-12-09 20:00 前创建的旧版 API Key 需在 2027-01-01 前完成轮转，未轮转旧 Key 将失效；国际站及 tokenplus.cn 不受本次公告影响。 |
 
 ### 15. 蚂蚁数科 Ling
 
@@ -597,9 +595,8 @@
 | **注册福利 / 账户赠送** | 开放平台列明公开模型按实际用量计费。公开定价和账单说明未公示普遍新客赠额。Builder Program 需单独申请。 |
 | **额度有效期** |  |
 | **前置条件 / 限制** | 注册 platform.stepfun.com 账号，个人账户需完成实名认证 |
-| **免费层限制 / 注意事项** | • 原限免只覆盖指定模型，2026-11-23 中午起的官方新价表计费。<br>• Step 5 Preview 仅缓存命中输入价格：2026-10-14 00:30 前已按量调用该模型的用户保留 0.35 元/百万 tokens；其他用户为 0.70 元，非缓存输入与输出另计费。<br>• 个人账户 V0（累计现金充值不足 ¥100）：并发 5、100 RPM、2,000,000 TPM；随充值档位提升，容量不足时官方可能临时调整。<br>• DeepSeek V4.1 Flash 按低谷/高峰时段分别计费；高峰为北京时间工作日 09:00–12:00、14:00–18:00（不含中国法定节假日），其余为低谷。<br>• 收录依据：阶跃星辰自研 Step 系列与 StepAudio 语音模型，并提供 DeepSeek V4.1 Flash 的付费托管推理。 |
+| **免费层限制 / 注意事项** | • 原限免只覆盖指定模型，2026-11-23 中午起的官方新价表计费。<br>• Step 5 Preview 仅缓存命中输入价格：2026-10-14 00:30 前已按量调用该模型的用户保留 0.35 元/百万 tokens；其他用户为 0.70 元，非缓存输入与输出另计费。<br>• 个人账户 V0（累计现金充值不足 ¥100）：并发 5、100 RPM、2,000,000 TPM；随充值档位提升，容量不足时官方可能临时调整。<br>• DeepSeek V4.1 Flash 按低谷/高峰时段分别计费；高峰为北京时间工作日 09:00–12:00、14:00–18:00（不含中国法定节假日），其余为低谷。<br>• 收录依据：阶跃星辰自研 Step 系列与 StepAudio 语音模型，并提供 DeepSeek V4.1 Flash 的付费托管推理。<br>• StepAudio 3 Realtime、Chat、Gen、Music 的四个 -preview ID 公告于北京时间 2026-12-31 失效，迁移到正式 ID；step-router-v1 已于 12 月 22 日 12:00 在 Step Plan 停止服务。 |
 | **邀请 / 特惠活动** | — |
-| **实时巡检证据** | • 10.00 元／个音色<br>• 原推荐替代模型 step-2x-large 也已下线，参见图像模型下线公告<br>• 【价格说明】：自北京时间 2026 年 11 月 23 日中午 12:00:00 起，StepAudio 3 系列模型及相关服务已按下表价格正式计费，限时免费政策已结束。同时，受上游算力资源成本上涨影响，为持续保障服务稳定性与推理质量，我… |
 | **官方直达** | [定价详情](https://platform.stepfun.com/docs/zh/guides/pricing/details) ｜ [实名要求与限速](https://platform.stepfun.com/docs/zh/guides/pricing/rate-limits) ｜ [官方账单说明](https://platform.stepfun.com/docs/zh/guides/organization/billing) ｜ [Builder Program](https://platform.stepfun.com/builder-program) |
 
 ---
@@ -649,8 +646,7 @@
 | **额度有效期** | 每日请求额度（RPD）按项目在太平洋时间午夜重置（12 月为北京时间 16:00） |
 | **前置条件 / 限制** | 仅需 Google 账号即可生成 API Key，免绑信用卡；免费层数据可能用于产品改进 |
 | **免费层限制 / 注意事项** | • **不是所有模型都有免费层**：Flash 级部分模型 / Gemma 4 / Embedding 系列可用，但官方不再逐一公示；`Gemini 4 Carbon/Argon/Neon`、`Genie 4`、`Gemini 3.1 Pro Preview`、`Gemini Omni Flash`、Nano Banana 图像系列**无免费层**，调错模型会直接付费或报错<br>• **隐私代价**：免费层输入/输出数据可能被用于改进 Google 产品；敏感数据不要走免费层<br>• 免费层限速官方已不再公开固定数值，以 AI Studio 内 Rate Limit 页为准；RPD 按太平洋时间午夜重置<br>• $300 Google Cloud 试用金**不能**用于 Gemini API / AI Studio（2026 年 3 月起）；付费层需关联结算账户并预付最低 $5 |
-| **邀请 / 特惠活动** | 付费层预付 $5 起；与 Google Gemini Enterprise Agent Platform（原 Vertex AI）深度集成。 |
-| **实时巡检证据** | • 2. 找到您想要升级到付费套餐的免费套餐项目，然后单击<br>• | **免费** | [活跃项目](https://aistudio.google.com/docs/api-key#google-cloud-projects) 或免费试用；一些项目需要验证…<br>• > 从 2027 年 1 月 12 日开始，所有 Gemini 4 型号上的缓存写入成本为 1.25x 您的服务层的基本输入速率。作为交换，快速缓存通过 defa 变得更加可预测...... |
+| **邀请 / 特惠活动** | 付费层预付 $5 起；与 Google Gemini Enterprise Agent Platform（原 Vertex AI）深度集成。Contributor Tier 仅邀请制：参与模型的 Standard token 费率优惠 50%，换取 Google 可使用提示和回复改进产品；不是免费额度。 |
 | **官方直达** | [API Key 申请直达 (AI Studio)](https://aistudio.google.com/apikey) ｜ [OpenAI 兼容端点快速入门](https://aistudio.google.com/docs/openai) ｜ [AI Studio 官网](https://aistudio.google.com/welcome) ｜ [API 定价文档](https://aistudio.google.com/docs/pricing) ｜ [计费与免费层说明](https://aistudio.google.com/docs/billing) ｜ [速率限制说明](https://aistudio.google.com/docs/rate-limits) ｜ [Gemini 2.5 Flash 迁移](https://aistudio.google.com/docs/whats-new-gemini-3.6#migrate-to-gemini-3-5-flash-lite) |
 | **特别说明** | 自 2026 年 12 月 1 日起，发往 `gemini-2.5-flash` 的 API 请求自动转到 `gemini-3.5-flash-lite`，并适用后者的费率。**2026 年 3 月起，$300 Google Cloud 试用金不能用于支付 Gemini API / AI Studio 费用**。旧“Gemini 1.5 Flash/Pro、Gemma 2、15 RPM/1500 RPD”等型号与数字均已换代或下架。 |
 
@@ -736,13 +732,12 @@
 | 字段 | 详情 |
 |------|------|
 | **平台名称** | [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/) |
-| **免费模型与额度** | • 目录内可免费使用的模型共享 **每日 10,000 Neurons 免费额度**（官方定价页原文 “use a total of 10,000 Neurons per day at no charge”），UTC 0 点刷新；代表模型 `@cf/meta/llama-4-scout-17b`、`llama-3.3-70b-fp8`、`@cf/openai/gpt-oss-120b/20b`、`@cf/qwen/qwen3.8-27b` 等；部分模型（例如 `@cf/zai-org/glm-5.3`、`@cf/deepseek-ai/deepseek-v4.1-flash-1017`）**需 Workers Paid 或预付 AI Gateway credits** |
+| **免费模型与额度** | • 目录内可免费使用的模型共享 **每日 10,000 Neurons 免费额度**（官方定价页原文 “use a total of 10,000 Neurons per day at no charge”），UTC 0 点刷新；代表模型 `@cf/meta/llama-4-scout-17b`、`llama-3.3-70b-fp8`、`@cf/openai/gpt-oss-120b/20b`、`@cf/qwen/qwen3.8-27b` 等；部分模型（例如 `@cf/zai-org/glm-5.3`、`@cf/deepseek-ai/deepseek-v4.1-flash-1017`）**需 Workers Paid 或预付 AI Gateway credits**<br>• 下列模型需 Workers Paid 或预付 AI Gateway credits，不能仅凭免费账户使用：`@cf/moonshotai/kimi-k2.6`、`@cf/moonshotai/kimi-k2.7-code`、`@cf/zai-org/glm-5.2`、`@cf/zai-org/glm-5.3`、`@cf/zai-org/glm-5.3-flash`、`@cf/deepseek-ai/deepseek-v4-flash-0731`、`@cf/deepseek-ai/deepseek-v4.1-flash-1017`、`@cf/deepseek-ai/deepseek-v4.1-flash-1214`、`@cf/deepseek-ai/deepseek-v4-pro-0813`、`@cf/thinkingmachines/inkling-2-small`。 |
 | **注册福利 / 账户赠送** | 注册 Cloudflare 账号即可使用、免绑卡；超额后开通 Workers Paid 按 **$0.011 / 1,000 Neurons** 计费（官方定价页原文） |
 | **额度有效期** | **每日 UTC 0 点重置** |
 | **前置条件 / 限制** | 注册 Cloudflare 账号即可使用，免绑卡 |
 | **免费层限制 / 注意事项** | • 免费额度是账号级 **每日 10,000 Neurons 共享总额度**（不是每模型各 1 万），所有限额每日 00:00 UTC 重置；超额按 $0.011 / 1,000 Neurons 计费，需开通 Workers Paid<br>• 限速按任务类型划分：Text Generation 模型默认限速 300 请求/分钟；System One 模型（clef、clairic 系列）限速 500 请求/分钟；要求付费计费方式的模型按账户、按模型限速，Workers Paid 为 20 请求/分钟，预付 AI Gateway credits 为 50 请求/分钟<br>• 免费层主要面向 Workers 平台内调用；Neurons 换算随模型不同 |
 | **邀请 / 特惠活动** | 与 Cloudflare Workers、Vectorize 向量库、AI Gateway 边缘集成。 |
-| **实时巡检证据** | • 1 Workers Free 计划包括有限的 Workers KV 使用。日常的<br>• 每分钟 720 个请求 |
 | **官方直达** | [Workers AI 文档](https://developers.cloudflare.com/workers-ai/) ｜ [模型目录](https://developers.cloudflare.com/workers-ai/models/) ｜ [定价说明](https://developers.cloudflare.com/workers-ai/platform/pricing/) ｜ [配额与限制](https://developers.cloudflare.com/workers-ai/platform/limits/) |
 | **特别说明** | 超额后开通 Workers Paid 按 **$0.011 / 1,000 Neurons** 计费（官方定价页原文）。 |
 
@@ -751,15 +746,14 @@
 | 字段 | 详情 |
 |------|------|
 | **平台名称** | [Cohere](https://cohere.com/) |
-| **免费模型与额度** | • `Command A+`、`Command A Reasoning`、`Command A Translate`、`Command A Vision`、`Command A`、`Command R+`、`Command R`、`Command R7B`、`North Mini Code` —— Trial Key **每月 1,000 次调用免费**，Chat 端点 Trial 速率 **20 req/min**<br>• `Embed` —— 文本 Trial 速率 **2,000 inputs/min**，图像 `Embed (Images)` Trial 速率 **5 inputs/min**，`EmbedJob` **5 req/min**<br>• `Rerank` —— Trial 速率 **10 req/min**<br>• `Audio Transcriptions` —— Trial 速率 **5 req/min**<br>• `Parse` / `Default` —— Trial 速率 **500 req/min**；`Tokenize` —— Trial 速率 **100 req/min** |
+| **免费模型与额度** | • `Command A+`、`Command A Reasoning`、`Command A Translate`、`Command A Vision`、`Command A`、`Command R+`、`Command R`、`Command R7B`、`North Mini Code` —— Trial Key **每月 1,000 次调用免费**，Chat 端点 Trial 速率 **20 req/min**<br>• `Embed` —— 文本 Trial 速率 **2,000 inputs/min**，图像 `Embed (Images)` Trial 速率 **5 inputs/min**，`EmbedJob` **5 req/min**<br>• `Rerank` —— Trial 速率 **10 req/min**<br>• `Audio Transcriptions` —— Trial 速率 **20 req/min、每月 1,000 次**<br>• `Parse` / `Default` —— Trial 速率 **500 req/min**；`Tokenize` —— Trial 速率 **100 req/min** |
 | **注册福利 / 账户赠送** | **Trial Key 免费**：官方定价页原文 “API calls made from a Trial API key are free”，邮箱注册、免信用卡；但**禁止用于生产或商业用途**（“not permitted to be used for production or commercial purposes”），生产 key 按量计费 |
 | **额度有效期** | 每月 1 日重置 1,000 次 |
 | **前置条件 / 限制** | 邮箱注册即可，免信用卡；Trial Key 仅限非商用开发测试 |
-| **免费层限制 / 注意事项** | • **Trial Key 明令禁止生产 / 商业用途**（官方原文 “not permitted to be used for production or commercial purposes”）；商用需升级生产 key（按量计费）<br>• Trial Key（以及新 Chat 模型变体的 Prod key）每月总计限制 **1,000 次 API 调用**<br>• Trial 速率限制：Chat 各模型 20 req/min，Rerank 10 req/min，Embed 2,000 inputs/min（图像 5 inputs/min），Audio Transcriptions 5 req/min<br>• 官方另外提供免费的 **Evaluation Key**，具备与 Production Key 相同的速率限制，但需联系 sales@cohere.com 申请由官方授予 |
-| **邀请 / 特惠活动** | Trial 速率：Chat 20 req/min、Embed 2,000 inputs/min（Images 5 inputs/min）、Rerank 10 req/min、Audio Transcriptions 5 req/min、Parse 500 req/min。另提供免费 Evaluation Key（与生产级限速相同，需联系 sales@cohere.com 申请）；生产 key 按量计费 |
-| **实时巡检证据** | • 试用密钥是免费的，但使用次数有限。<br>• 试用密钥（以及较新的 Chat 模型变体上的产品密钥）每月仅限 1,000 次 API 调用。<br>• 如果您有任何疑问或想要讨论提高速率限制的问题，请联系 support@cohere.com。 |
+| **免费层限制 / 注意事项** | • **Trial Key 明令禁止生产 / 商业用途**（官方原文 “not permitted to be used for production or commercial purposes”）；商用需升级生产 key（按量计费）<br>• Trial Key（以及新 Chat 模型变体的 Prod key）每月总计限制 **1,000 次 API 调用**<br>• Trial 速率限制：Chat 各模型 20 req/min，Rerank 10 req/min，Embed 2,000 inputs/min（图像 5 inputs/min），Audio Transcriptions 20 req/min<br>• 官方另外提供免费的 **Evaluation Key**，具备与 Production Key 相同的速率限制，但需联系 sales@cohere.com 申请由官方授予 |
+| **邀请 / 特惠活动** | Trial 速率：Chat 20 req/min、Embed 2,000 inputs/min（Images 5 inputs/min）、Rerank 10 req/min、Audio Transcriptions 20 req/min、Parse 500 req/min。另提供免费 Evaluation Key（与生产级限速相同，需联系 sales@cohere.com 申请）；生产 key 按量计费 |
 | **官方直达** | [API Key 控制台直达](https://dashboard.cohere.com/api-keys) ｜ [官方主页](https://cohere.com/) ｜ [定价页](https://cohere.com/pricing) ｜ [速率限制文档](https://docs.cohere.com/docs/rate-limits) |
-| **特别说明** | 文档表格端点名称为 Embed 与 Rerank（未区分 4 或 3.5/4 命名），且包含 Audio Transcriptions (5 req/min)、Parse (500 req/min) 等接口。 |
+| **特别说明** | 文档表格端点名称为 Embed 与 Rerank（未区分 4 或 3.5/4 命名），且包含 Audio Transcriptions (20 req/min)、Parse (500 req/min) 等接口。 |
 
 ### 37. NVIDIA NIM (API Catalog)
 
@@ -895,13 +889,12 @@
 | 字段 | 详情 |
 |------|------|
 | **平台名称** | [Jina AI (Reader / Embeddings / Reranker)](https://jina.ai/) |
-| **免费模型与额度** | • **Reader API**（r.jina.ai 网页转 Markdown）—— 免 key **20 RPM**、免费 key **500 RPM**<br>• `jina-embeddings-v5`、`jina-reranker-v3.5` —— 共享新用户 Key 的一次性 **10M tokens** 免费额度，限非商用 |
+| **免费模型与额度** | • **Reader API**（r.jina.ai 网页转 Markdown）—— 免 key **20 RPM**、免费 key **500 RPM**<br>• `jina-embeddings-v5`、`jina-reranker-v3.5` —— 共享新用户 Key 的一次性 **10M tokens** 免费额度，限非商用<br>• jina-embeddings-v4 —— 官方说明基于 Qwen2.5-VL 的研究许可，通过 API 免费提供，仅限研究和非商用，吞吐受限，不适合生产；未承诺无限量或永久。 |
 | **注册福利 / 账户赠送** | 新用户 API Key 含一次性 **10M tokens 免费额度**（官方定价页），免费赠额限非商用；额度用尽后可购买 token 包 |
 | **额度有效期** | 注册赠额用完即止；Reader 网页转 Markdown 另有免 Key 用量（20 RPM） |
 | **前置条件 / 限制** | GitHub 账号登录获取 API Key，免绑定信用卡 |
 | **免费层限制 / 注意事项** | • Embeddings / Reranker 使用新用户一次性赠额；各端点请求和 token 速率上限见官方文档<br>• 免费赠额仅限非商用；用尽后可购买 token 包。Reader 可免 Key 使用，限 20 RPM |
 | **邀请 / 特惠活动** | Reader 加 r.jina.ai 前缀即可提取任意网页清洁文本/Markdown。 |
-| **实时巡检证据** | • 带有 10M 代币的免费 API 密钥<br>• 在这里尝试一下。每个新的 API 密钥都附带 10M 免费令牌。<br>• 有关我们的培训流程、数据源和评估的详细信息，请参阅 arXiv 上的技术报告。 jina-embeddings-v5 文本模型经过两种训练…… |
 | **官方直达** | [API 定价](https://jina.ai/api-dashboard/pricing/) ｜ [Reader](https://jina.ai/reader/) ｜ [Embeddings](https://jina.ai/embeddings/) ｜ [Reranker](https://jina.ai/reranker/) |
 | **特别说明** | 旧“100 万 tokens”说法已过时（现为 10M）；v3/v2 模型已被 v5/v3.5 取代。 |
 
@@ -1120,9 +1113,8 @@
 | **注册福利 / 账户赠送** | 官方计费文档明确 **GenStudio 不设试用额度**（无注册赠送 token）；免费项见左栏，API 推理按量付费 |
 | **额度有效期** | 官方将所列网页体验及嵌入/重排用量列在免费与暂不计费场景；收费变更以官方公告为准 |
 | **前置条件 / 限制** | 手机号注册；API 推理需充值 |
-| **免费层限制 / 注意事项** | • 暂不计费限于官方计费文档所列用法；常规大语言模型 API 无同类额度 |
+| **免费层限制 / 注意事项** | • 暂不计费限于官方计费文档所列用法；常规大语言模型 API 无同类额度<br>• 原「基础服务」已下线，当前服务等级与限额以控制台服务列表为准。 |
 | **邀请 / 特惠活动** | 跨国产 GPU（昇腾、沐曦、天数智芯、摩尔线程等）统一调度的推理云。 |
-| **实时巡检证据** | • 金额计算单位为元，精度为小数点后 6 位（如 ¥0.000765）。<br>• 租户可在 GenStudio 服务列表页面查看全部模型价格（区分输入与输出价格）。如租户享受折扣，此处展示折后价。<br>• 直接拒绝：无槽位空闲时，多余请求直接拒绝（错误代码：429 concurrency exceeded）。此模式下，您的费用仅为并发槽位的月度订阅费，不产生额外 Token 消耗费用。 |
 | **官方直达** | [计费说明文档](https://docs.infini-ai.com/gen-studio/api/usage-and-billing/billing.html) ｜ [模型列表文档](https://docs.infini-ai.com/gen-studio/models/) ｜ [GenStudio 定价页](https://cloud.infini-ai.com/pricing) |
 | **特别说明** | 不要轻信“注册送 200 万 token”等旧说法，官方文档已明确无试用额度。 |
 
@@ -1408,8 +1400,7 @@
 | **额度有效期** | 按月重置 |
 | **前置条件 / 限制** | GitHub 账号，无需付款方式 |
 | **免费层限制 / 注意事项** | • 免费层可选模型为受限白名单，非全部模型；Autofix 等新能力按套餐区分<br>• 限额数字嵌在定价页 CMS JSON 里，正文匹配需按字符串检索 |
-| **邀请 / 特惠活动** | **已验证的学生、教师与热门开源项目维护者可有资格免费获得 Copilot Pro**（套餐文档原文：Verified teachers, and maintainers of popular open source projects may be eligible for free access to Copilot Pro）；付费 Pro / Pro+ / Business / Enterprise 档解锁更多请求与旗舰模型 |
-| **实时巡检证据** | • GitHub Copilot 免费用户每月只能完成 2,000 次，并且可以访问入门级模型。如果您使用的是免费套餐，您可以通过 Copilot 服务升级到专业版……<br>• Copilot Free 和 Copilot Student 都有 AI 学分津贴。<br>• GitHub AI 积分是您在 GitHub Copilot 中支付 AI 使用费用的方式。每个计划均包含每月津贴：1 个 AI 积分 = 0.01 美元。 |
+| **邀请 / 特惠活动** | **已验证学生可免费使用 Copilot Student；已验证教师及热门开源项目维护者可能有资格免费获得 Copilot Pro**。付费 Pro / Pro+ / Max / Business / Enterprise 档解锁更多额度与模型。 |
 | **官方直达** | [定价页（含 Free 层 FAQ）](https://github.com/features/copilot/plans) ｜ [套餐文档（含学生/教师/OSS 维护者免费资格）](https://docs.github.com/en/copilot/get-started/plans) |
 | **特别说明** | docs.github.com/copilot/get-started/plans 有同源数字表述（“2000 completions per month on Copilot Free”），可互为备份 |
 
@@ -1418,13 +1409,12 @@
 | 字段 | 详情 |
 |------|------|
 | **平台名称** | [Kiro (AWS 背景 Agentic IDE)](https://kiro.dev/) |
-| **免费模型与额度** | • 开源权重模型 —— Free 档可用 DeepSeek 3.2、MiniMax M2.1、MiniMax M2.5、GLM-5 和 Qwen3 Coder Next，按模型倍率消耗每月 50 Credits<br>• Claude Sonnet 4.5 —— Free 档限量可用<br>• Claude Haiku 4.5 —— Free 档可用，0.4x |
+| **免费模型与额度** | • 开源权重模型 —— Free 档可用 DeepSeek 3.2、MiniMax M2.1、MiniMax M2.5、GLM-5 和 Qwen3 Coder Next，按模型倍率消耗每月 50 Credits<br>• Claude Sonnet 4.5 —— Free 档限量可用<br>• Claude Haiku 4.5 —— Free 档可用，0.4x<br>• Auto、Claude Sonnet 4.0 —— 官方模型表 Free 列标记可用，受每月 50 Credits 及平台限制。 |
 | **注册福利 / 账户赠送** | Kiro Free 每月 **50 Credits**；可用模型以官方模型表的 Free 列为准 |
 | **额度有效期** | Free 档 $0/月、credits 按月计；页面 JSON-LD 标注 “Kiro Free” price 0 |
 | **前置条件 / 限制** | 社交账号或 AWS Builder ID 登录（升级付费档时首次登录发放试用） |
-| **免费层限制 / 注意事项** | • 原文注明 “Access is subject to rate limits”；部分模型并非所有国家/地区可用<br>• Kimi K3 从 Pro 起可用，仅限美国推理区域<br>• Pro $20/月 1,000 credits、Pro+ $40/月；加购 credits $0.04/credit |
+| **免费层限制 / 注意事项** | • 原文注明 “Access is subject to rate limits”；部分模型并非所有国家/地区可用<br>• Kimi K3 从 Pro 起可用，仅限美国推理区域<br>• Pro $20/月 1,000 credits、Pro+ $40/月；加购 credits $0.04/credit<br>• GPT 6 Luna、GPT 6.2 Astra、Claude Fable 5.1/5.2 仅限符合条件的企业组织；Kiro Web 面向 Pro、Pro+、Pro Max、Power 用户。 |
 | **邀请 / 特惠活动** | 首次升级 Pro 可获得当月剩余时间免订阅费和 500 试用 Credits；试用 Credits 有效期 12 个月；与 Kiro Free 每月 50 Credits 分开计算。 |
-| **实时巡检证据** | • ClaudeSonnet 4.5 和ClaudeHaiku 4.5，以及开放重量模型<br>• 免费试用：首次升级到专业版时，您可以免费获得当月剩余时间，并可在 12 个月内使用 500 个试用积分。<br>• 管理员可以创建 Kiro 积分池，以 20 美元/席位/月的价格购买积分池席位，并向积分池分配 2 个或更多席位。每个座位可增加 500 个积分…… |
 | **官方直达** | [定价页（Kiro Free）](https://kiro.dev/pricing) ｜ [官方模型档位表](https://kiro.dev/docs/models/) ｜ [官网](https://kiro.dev/) |
 | **特别说明** | Kiro Free 每月 50 Credits；首次升级权益适用条件以定价页为准。 |
 

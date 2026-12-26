@@ -1,7 +1,45 @@
 # 情报变更日志
 
-> **产物**（逐日追加，超上限裁最旧日块）：AI 核查每日采纳的免费额度事实变化，带前值 → 后值，最新在前。
-> 保留最近约 150 条厂商-天记录；人工修订请直接改本文件（格式合法的改动会随重写保留，被裁掉的旧日块不会回来）。
+> **产物**（逐日追加）：AI 核查每日采纳的免费额度事实变化，带前值 → 后值，最新在前。
+> 保留完整事实历史，周报和月报引用不随 RSS 展示上限裁剪；人工修订请直接改本文件（格式合法的改动会随重写保留）。
+
+## 2026-12-27
+### Cloudflare Workers AI（`cloudflare_workers_ai`）
+- 摘要：明确 Workers AI 需要付费计费方式的前沿模型范围，免费共享额度不变。
+- `free_models`：目录内可免费使用的模型共享 **每日 10,000 Neurons 免费额度**（官方定价页原文 “use a total of 10,000 Neurons per day at no charge”），UTC 0 点刷新；代表模型 `@cf/meta/llama-4-scout-17b`、`llama-3.3-70b-fp8`、`@cf/openai/gpt-oss-120b/20b`、`@cf/qwen/qwen3.8-27b` 等；部分模型（例如 `@cf/zai-org/glm-5.3`、`@cf/deepseek-ai/deepseek-v4.1-flash-1017`）**需 Workers Paid 或预付 AI Gateway credits** → 目录内可免费使用的模型共享 **每日 10,000 Neurons 免费额度**（官方定价页原文 “use a total of 10,000 Neurons per day at no charge”），UTC 0 点刷新；代表模型 `@cf/meta/llama-4-scout-17b`、`llama-3.3-70b-fp8`、`@cf/openai/gpt-oss-120b/20b`、`@cf/qwen/qwen3.8-27b` 等；部分模型（例如 `@cf/zai-org/glm-5.3`、`@cf/deepseek-ai/deepseek-v4.1-flash-1017`）**需 Workers Paid 或预付 AI Gateway credits**、下列模型需 Workers Paid 或预付 AI Gateway credits，不能仅凭免费账户使用：`@cf/moonshotai/kimi-k2.6`、`@cf/moonshotai/kimi-k2.7-code`、`@cf/zai-org/glm-5.2`、`@cf/zai-org/glm-5.3`、`@cf/zai-org/glm-5.3-flash`、`@cf/deepseek-ai/deepseek-v4-flash-0731`、`@cf/deepseek-ai/deepseek-v4.1-flash-1017`、`@cf/deepseek-ai/deepseek-v4.1-flash-1214`、`@cf/deepseek-ai/deepseek-v4-pro-0813`、`@cf/thinkingmachines/inkling-2-small`。
+### Cohere（`cohere`）
+- 摘要：Trial Key 的 Audio Transcriptions 官方限速为 20 req/min、每月 1,000 次，不再为 5 req/min。
+- `free_models`：`Command A+`、`Command A Reasoning`、`Command A Translate`、`Command A Vision`、`Command A`、`Command R+`、`Command R`、`Command R7B`、`North Mini Code` —— Trial Key **每月 1,000 次调用免费**，Chat 端点 Trial 速率 **20 req/min**、`Embed` —— 文本 Trial 速率 **2,000 inputs/min**，图像 `Embed (Images)` Trial 速率 **5 inputs/min**，`EmbedJob` **5 req/min**、`Rerank` —— Trial 速率 **10 req/min**、`Audio Transcriptions` —— Trial 速率 **5 req/min**、`Parse` / `Default` —— Trial 速率 **500 req/min**；`Tokenize` —— Trial 速率 **100 req/min** → `Command A+`、`Command A Reasoning`、`Command A Translate`、`Command A Vision`、`Command A`、`Command R+`、`Command R`、`Command R7B`、`North Mini Code` —— Trial Key **每月 1,000 次调用免费**，Chat 端点 Trial 速率 **20 req/min**、`Embed` —— 文本 Trial 速率 **2,000 inputs/min**，图像 `Embed (Images)` Trial 速率 **5 inputs/min**，`EmbedJob` **5 req/min**、`Rerank` —— Trial 速率 **10 req/min**、`Audio Transcriptions` —— Trial 速率 **20 req/min、每月 1,000 次**、`Parse` / `Default` —— Trial 速率 **500 req/min**；`Tokenize` —— Trial 速率 **100 req/min**
+- `tier_caveats`：**Trial Key 明令禁止生产 / 商业用途**（官方原文 “not permitted to be used for production or commercial purposes”）；商用需升级生产 key（按量计费）、Trial Key（以及新 Chat 模型变体的 Prod key）每月总计限制 **1,000 次 API 调用**、Trial 速率限制：Chat 各模型 20 req/min，Rerank 10 req/min，Embed 2,000 inputs/min（图像 5 inputs/min），Audio Transcriptions 5 req/min、官方另外提供免费的 **Evaluation Key**，具备与 Production Key 相同的速率限制，但需联系 sales@cohere.com 申请由官方授予 → **Trial Key 明令禁止生产 / 商业用途**（官方原文 “not permitted to be used for production or commercial purposes”）；商用需升级生产 key（按量计费）、Trial Key（以及新 Chat 模型变体的 Prod key）每月总计限制 **1,000 次 API 调用**、Trial 速率限制：Chat 各模型 20 req/min，Rerank 10 req/min，Embed 2,000 inputs/min（图像 5 inputs/min），Audio Transcriptions 20 req/min、官方另外提供免费的 **Evaluation Key**，具备与 Production Key 相同的速率限制，但需联系 sales@cohere.com 申请由官方授予
+- `promotions`：Trial 速率：Chat 20 req/min、Embed 2,000 inputs/min（Images 5 inputs/min）、Rerank 10 req/min、Audio Transcriptions 5 req/min、Parse 500 req/min。另提供免费 Evaluation Key（与生产级限速相同，需联系 sales@cohere.com 申请）；生产 key 按量计费 → Trial 速率：Chat 20 req/min、Embed 2,000 inputs/min（Images 5 inputs/min）、Rerank 10 req/min、Audio Transcriptions 20 req/min、Parse 500 req/min。另提供免费 Evaluation Key（与生产级限速相同，需联系 sales@cohere.com 申请）；生产 key 按量计费
+- `notes`：文档表格端点名称为 Embed 与 Rerank（未区分 4 或 3.5/4 命名），且包含 Audio Transcriptions (5 req/min)、Parse (500 req/min) 等接口。 → 文档表格端点名称为 Embed 与 Rerank（未区分 4 或 3.5/4 命名），且包含 Audio Transcriptions (20 req/min)、Parse (500 req/min) 等接口。
+### GitHub Copilot（`github_copilot`）
+- 摘要：已验证学生专属 Copilot Student；教师和热门开源维护者仍可能免费获得 Copilot Pro。
+- `promotions`：**已验证的学生、教师与热门开源项目维护者可有资格免费获得 Copilot Pro**（套餐文档原文：Verified teachers, and maintainers of popular open source projects may be eligible for free access to Copilot Pro）；付费 Pro / Pro+ / Business / Enterprise 档解锁更多请求与旗舰模型 → **已验证学生可免费使用 Copilot Student；已验证教师及热门开源项目维护者可能有资格免费获得 Copilot Pro**。付费 Pro / Pro+ / Max / Business / Enterprise 档解锁更多额度与模型。
+### Google Gemini（`google_gemini`）
+- 摘要：新增 Contributor Tier 邀请制标准推理折扣，并非免费额度。
+- `promotions`：付费层预付 $5 起；与 Google Gemini Enterprise Agent Platform（原 Vertex AI）深度集成。 → 付费层预付 $5 起；与 Google Gemini Enterprise Agent Platform（原 Vertex AI）深度集成。 Contributor Tier 仅邀请制：参与模型的 Standard token 费率优惠 50%，换取 Google 可使用提示和回复改进产品；不是免费额度。
+### Infini AI / GenStudio（`infini_ai`）
+- 摘要：GenStudio 基础服务已下线；现有免费网页体验、嵌入/重排与付费推理的区分不变。
+- `tier_caveats`：暂不计费限于官方计费文档所列用法；常规大语言模型 API 无同类额度 → 暂不计费限于官方计费文档所列用法；常规大语言模型 API 无同类额度、原「基础服务」已下线，当前服务等级与限额以控制台服务列表为准。
+### Jina AI（`jina_ai`）
+- 摘要：官方明确 embeddings-v4 因研究许可证免费提供 API，仅限研究及非商用，吞吐受限，不适合生产。
+- `free_models`：**Reader API**（r.jina.ai 网页转 Markdown）—— 免 key **20 RPM**、免费 key **500 RPM**、`jina-embeddings-v5`、`jina-reranker-v3.5` —— 共享新用户 Key 的一次性 **10M tokens** 免费额度，限非商用 → **Reader API**（r.jina.ai 网页转 Markdown）—— 免 key **20 RPM**、免费 key **500 RPM**、`jina-embeddings-v5`、`jina-reranker-v3.5` —— 共享新用户 Key 的一次性 **10M tokens** 免费额度，限非商用、jina-embeddings-v4 —— 官方说明基于 Qwen2.5-VL 的研究许可，通过 API 免费提供，仅限研究和非商用，吞吐受限，不适合生产；未承诺无限量或永久。
+### Kiro（`kiro`）
+- 摘要：Free 模型表补全 Auto、Claude Sonnet 4.0；新旗舰企业审批模型及 Kiro Web 不属于 Free。
+- `free_models`：开源权重模型 —— Free 档可用 DeepSeek 3.2、MiniMax M2.1、MiniMax M2.5、GLM-5 和 Qwen3 Coder Next，按模型倍率消耗每月 50 Credits、Claude Sonnet 4.5 —— Free 档限量可用、Claude Haiku 4.5 —— Free 档可用，0.4x → 开源权重模型 —— Free 档可用 DeepSeek 3.2、MiniMax M2.1、MiniMax M2.5、GLM-5 和 Qwen3 Coder Next，按模型倍率消耗每月 50 Credits、Claude Sonnet 4.5 —— Free 档限量可用、Claude Haiku 4.5 —— Free 档可用，0.4x、Auto、Claude Sonnet 4.0 —— 官方模型表 Free 列标记可用，受每月 50 Credits 及平台限制。
+- `tier_caveats`：原文注明 “Access is subject to rate limits”；部分模型并非所有国家/地区可用、Kimi K3 从 Pro 起可用，仅限美国推理区域、Pro $20/月 1,000 credits、Pro+ $40/月；加购 credits $0.04/credit → 原文注明 “Access is subject to rate limits”；部分模型并非所有国家/地区可用、Kimi K3 从 Pro 起可用，仅限美国推理区域、Pro $20/月 1,000 credits、Pro+ $40/月；加购 credits $0.04/credit、GPT 6 Luna、GPT 6.2 Astra、Claude Fable 5.1/5.2 仅限符合条件的企业组织；Kiro Web 面向 Pro、Pro+、Pro Max、Power 用户。
+### SiliconFlow 硅基流动（`siliconflow`）
+- 摘要：硅基流动国内站旧 Key 轮转截止 2027-01-01；DeepSeek-R1/V3/V3.1-Terminus 系列公告 2027-01-08 下线；动态限流按模型分批。
+- `tier_caveats`：**0 元只覆盖指定对话/翻译、向量/重排、画图/OCR/语音模型**（PaddleOCR-VL、Hunyuan-MT、bge 系列、Kolors、SenseVoiceSmall 等）；Xing4.1-Preview 与 XingChenASR 系列多款已标价，DeepSeek-V4、GLM-5.x、Kimi-K2.7 等旗舰按量计费，可用赠券抵扣。、免费模型清单随定价调整，接入前核对当前价目表和生命周期公告。官方公告明示 `XingChenAGI/Xing4.0-29B` 于 2026-12-04 下线，`XingChenAGI/XingChenGSR-V1.0` 于 2026-12-25 下线；旧 FAQ 免费示例不能证明当前可调用。各模型实际限流以平台模型详情为准。 → **0 元只覆盖指定对话/翻译、向量/重排、画图/OCR/语音模型**（PaddleOCR-VL、Hunyuan-MT、bge 系列、Kolors、SenseVoiceSmall 等）；Xing4.1-Preview 与 XingChenASR 系列多款已标价，DeepSeek-V4、GLM-5.x、Kimi-K2.7 等旗舰按量计费，可用赠券抵扣。、免费模型清单随定价调整，接入前核对当前价目表和生命周期公告。官方公告明示 `XingChenAGI/Xing4.0-29B` 于 2026-12-04 下线，`XingChenAGI/XingChenGSR-V1.0` 于 2026-12-25 下线；旧 FAQ 免费示例不能证明当前可调用。各模型实际限流以平台模型详情为准。、已开启动态限流的模型不再沿用 L0–L5 固定权益，未接入模型保持按等级限流；2027-01-08 计划下线 DeepSeek-R1、DeepSeek-V3、DeepSeek-V3.1-Terminus（含 Pro 版本）。
+- `notes`：免费模型清单随平台调整，以定价页「免费」标签为准；旗舰模型按 token 计费，可用代金券抵扣。 → 免费模型清单随平台调整，以定价页「免费」标签为准；旗舰模型按 token 计费，可用代金券抵扣。 国内 siliconflow.cn 站：2026-12-09 20:00 前创建的旧版 API Key 需在 2027-01-01 前完成轮转，未轮转旧 Key 将失效；国际站及 tokenplus.cn 不受本次公告影响。
+### 阶跃星辰 StepFun（`stepfun`）
+- 摘要：StepAudio 3 四个 preview ID 公告 12 月 31 日失效；Step Plan 的 step-router-v1 已于 12 月 22 日下线。
+- `tier_caveats`：原限免只覆盖指定模型，2026-11-23 中午起的官方新价表计费。、Step 5 Preview 仅缓存命中输入价格：2026-10-14 00:30 前已按量调用该模型的用户保留 0.35 元/百万 tokens；其他用户为 0.70 元，非缓存输入与输出另计费。、个人账户 V0（累计现金充值不足 ¥100）：并发 5、100 RPM、2,000,000 TPM；随充值档位提升，容量不足时官方可能临时调整。、DeepSeek V4.1 Flash 按低谷/高峰时段分别计费；高峰为北京时间工作日 09:00–12:00、14:00–18:00（不含中国法定节假日），其余为低谷。、收录依据：阶跃星辰自研 Step 系列与 StepAudio 语音模型，并提供 DeepSeek V4.1 Flash 的付费托管推理。 → 原限免只覆盖指定模型，2026-11-23 中午起的官方新价表计费。、Step 5 Preview 仅缓存命中输入价格：2026-10-14 00:30 前已按量调用该模型的用户保留 0.35 元/百万 tokens；其他用户为 0.70 元，非缓存输入与输出另计费。、个人账户 V0（累计现金充值不足 ¥100）：并发 5、100 RPM、2,000,000 TPM；随充值档位提升，容量不足时官方可能临时调整。、DeepSeek V4.1 Flash 按低谷/高峰时段分别计费；高峰为北京时间工作日 09:00–12:00、14:00–18:00（不含中国法定节假日），其余为低谷。、收录依据：阶跃星辰自研 Step 系列与 StepAudio 语音模型，并提供 DeepSeek V4.1 Flash 的付费托管推理。、StepAudio 3 Realtime、Chat、Gen、Music 的四个 -preview ID 公告于北京时间 2026-12-31 失效，迁移到正式 ID；step-router-v1 已于 12 月 22 日 12:00 在 Step Plan 停止服务。
+### 小米 MiMo（`xiaomi_mimo`）
+- 摘要：邀请活动 ¥10 绑定赠金仅限中国大陆注册账号，前 30 次绑定；付费首单返利按 30 日窗口及不同订阅档位，纠正旧海外 $2 和额度上限说法。
+- `invite_reward`：官方 6 位邀请码：**填码双方各得 API 体验金**（国内 ¥10 / 海外 $2，注册后自动填入，40 天有效）+ 首单 **9 折**；邀请人在好友首笔付费订阅后额外得 **10% 返利**（年付 / Max 为 20%，上限 30 单，订单完成 3 天后到账）。返利只能抵 API 调用费、**不可抵 Token Plan**。 → 官方 6 位邀请码：前 30 次绑定，双方各得 ¥10 API 体验金（限中国大陆注册账号，40 天有效），超 30 次仍可绑定但不再发注册赠金。好友绑定后 30 天内完成首笔 Token Plan 套餐实付享 9 折，邀请人得实付金额 10% 赠金（Standard/Pro 年付及 Max 月付/年付为 20%，不受 30 笔上限）；此前已获得至少 1 个月免费 Token Plan 的好友不享该首单优惠及付费赠金。赠金不可抵 Token Plan 套餐。海外邀请赠金以相应地区官方条款为准。
+- `promotions`：Refer & Earn 长期活动（官方 2026-08-13 更新）：好友经邀请码注册并完成首笔 **Token Plan** 付费订阅后，邀请人得实付金额 **10%** 返利（Standard / Pro 年付与 Max 订阅为 **20%**，无 30 单上限），好友首单 **9 折**；另有 MiMo Claw 限时特惠 ¥14.9 / 月。 → Refer & Earn 长期活动：注册激励仅中国大陆账号且前 30 次绑定；首笔付费 Token Plan 订阅在绑定 30 天内完成可按符合条件的档位获赠金和折扣。另有 MiMo Claw 限时特惠 ¥14.9 / 月。
 
 ## 2026-12-26
 ### 讯飞星辰 MaaS（`iflytek_maas`）

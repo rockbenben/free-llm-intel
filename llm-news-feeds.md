@@ -4,7 +4,7 @@
 
 ## 厂商博客 / 更新动态订阅源
 
-> 由 `crawler_llm_intel.py` 自动整理，最近整理：**2026-12-27 06:16:09**。
+> 由 `crawler_llm_intel.py` 自动整理，最近整理：**2026-12-27 06:33:37**。
 >
 > 各厂商的官方博客、工程文章、更新日志**单独维护在此**，不混入 README 的免费额度情报；
 > 每个厂商下方列出从官方 RSS / 博客页**实际抓取的最新文章**（标题自动汉化、附发布日期与原文链接）。
@@ -42,7 +42,7 @@
 - 📡 [官方 RSS](https://openai.com/news/rss.xml)：`https://openai.com/news/rss.xml`
 - 📰 **最新归档文章**（标题汉化，按发布日期排序）：
   1. [动画世界](https://openai.com/index/animating-worlds)（2026-12-23）
-  2. [献给另一台机器的 Sonnet](https://openai.com/index/surprising-agent-behavior-in-eim1)（2026-12-23）
+  2. [献给另一台机器的十四行诗](https://openai.com/index/surprising-agent-behavior-in-eim1)（2026-12-23）
   3. [借助 GPT-6.3 Astra，新的金融服务 ChatGPT 变得更加智能](https://openai.com/index/chatgpt-financial-services-updates)（2026-12-22）
   4. [OpenAI 安全案例方法的更新](https://openai.com/index/openai-safety-cases-update)（2026-12-22）
   5. [在加拿大开设 OpenAI 办事处](https://openai.com/index/opening-an-openai-office-in-canada)（2026-12-22）

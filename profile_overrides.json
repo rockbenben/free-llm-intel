@@ -413,12 +413,17 @@
       {
         "quote": "500 requests per minute for the System One models: @cf/cloudflare/clef, @cf/cloudflare/clef-2, @cf/cloudflare/clef-flash, @cf/cloudflare/clef-omni, @cf/cloudflare/clairic, and @cf/cloudflare/clairic-flash",
         "url": "https://developers.cloudflare.com/workers-ai/platform/limits/"
+      },
+      {
+        "quote": "Some models require a paid billing method. This applies to @cf/moonshotai/kimi-k2.6, @cf/moonshotai/kimi-k2.7-code, @cf/zai-org/glm-5.2, @cf/zai-org/glm-5.3, @cf/zai-org/glm-5.3-flash, @cf/deepseek-ai/deepseek-v4-flash-0731, @cf/deepseek-ai/deepseek-v4.1-flash-1017, @cf/deepseek-ai/deepseek-v4.1-flash-1214, @cf/deepseek-ai/deepseek-v4-pro-0813, and @cf/thinkingmachines/inkling-2-small. You can access these models with either the Workers Paid plan or prepaid AI Gateway credits.",
+        "url": "https://developers.cloudflare.com/workers-ai/platform/pricing/"
       }
     ],
-    "_summary": "新增 System One 系列模型（clef 与 clairic 系列）独立限速 500 RPM",
-    "_updated": "2026-12-12 20:18:50",
+    "_summary": "明确 Workers AI 需要付费计费方式的前沿模型范围，免费共享额度不变。",
+    "_updated": "2026-12-27 06:26:16",
     "free_models": [
-      "目录内可免费使用的模型共享 **每日 10,000 Neurons 免费额度**（官方定价页原文 “use a total of 10,000 Neurons per day at no charge”），UTC 0 点刷新；代表模型 `@cf/meta/llama-4-scout-17b`、`llama-3.3-70b-fp8`、`@cf/openai/gpt-oss-120b/20b`、`@cf/qwen/qwen3.8-27b` 等；部分模型（例如 `@cf/zai-org/glm-5.3`、`@cf/deepseek-ai/deepseek-v4.1-flash-1017`）**需 Workers Paid 或预付 AI Gateway credits**"
+      "目录内可免费使用的模型共享 **每日 10,000 Neurons 免费额度**（官方定价页原文 “use a total of 10,000 Neurons per day at no charge”），UTC 0 点刷新；代表模型 `@cf/meta/llama-4-scout-17b`、`llama-3.3-70b-fp8`、`@cf/openai/gpt-oss-120b/20b`、`@cf/qwen/qwen3.8-27b` 等；部分模型（例如 `@cf/zai-org/glm-5.3`、`@cf/deepseek-ai/deepseek-v4.1-flash-1017`）**需 Workers Paid 或预付 AI Gateway credits**",
+      "下列模型需 Workers Paid 或预付 AI Gateway credits，不能仅凭免费账户使用：`@cf/moonshotai/kimi-k2.6`、`@cf/moonshotai/kimi-k2.7-code`、`@cf/zai-org/glm-5.2`、`@cf/zai-org/glm-5.3`、`@cf/zai-org/glm-5.3-flash`、`@cf/deepseek-ai/deepseek-v4-flash-0731`、`@cf/deepseek-ai/deepseek-v4.1-flash-1017`、`@cf/deepseek-ai/deepseek-v4.1-flash-1214`、`@cf/deepseek-ai/deepseek-v4-pro-0813`、`@cf/thinkingmachines/inkling-2-small`。"
     ],
     "tier_caveats": [
       "免费额度是账号级 **每日 10,000 Neurons 共享总额度**（不是每模型各 1 万），所有限额每日 00:00 UTC 重置；超额按 $0.011 / 1,000 Neurons 计费，需开通 Workers Paid",
@@ -471,23 +476,27 @@
       {
         "quote": "Trial keys (and prod keys on newer Chat model variants) are limited to 1,000 API calls a month.",
         "url": "https://docs.cohere.com/docs/rate-limits"
+      },
+      {
+        "quote": "Audio Transcriptions\n20 req / min, 1,000 req / month\nContact sales@cohere.com",
+        "url": "https://docs.cohere.com/docs/rate-limits"
       }
     ],
-    "_summary": "文档正式明确三类 API Key：注册默认分配的 Trial Key 免费但受限（每月 1,000 次）；另设免费的 Evaluation Key，享有与 Production Key 相同的速率限制，需联系销售申请",
-    "_updated": "2026-12-05 11:51:57",
+    "_summary": "Trial Key 的 Audio Transcriptions 官方限速为 20 req/min、每月 1,000 次，不再为 5 req/min。",
+    "_updated": "2026-12-27 06:26:16",
     "free_models": [
       "`Command A+`、`Command A Reasoning`、`Command A Translate`、`Command A Vision`、`Command A`、`Command R+`、`Command R`、`Command R7B`、`North Mini Code` —— Trial Key **每月 1,000 次调用免费**，Chat 端点 Trial 速率 **20 req/min**",
       "`Embed` —— 文本 Trial 速率 **2,000 inputs/min**，图像 `Embed (Images)` Trial 速率 **5 inputs/min**，`EmbedJob` **5 req/min**",
       "`Rerank` —— Trial 速率 **10 req/min**",
-      "`Audio Transcriptions` —— Trial 速率 **5 req/min**",
+      "`Audio Transcriptions` —— Trial 速率 **20 req/min、每月 1,000 次**",
       "`Parse` / `Default` —— Trial 速率 **500 req/min**；`Tokenize` —— Trial 速率 **100 req/min**"
     ],
-    "notes": "文档表格端点名称为 Embed 与 Rerank（未区分 4 或 3.5/4 命名），且包含 Audio Transcriptions (5 req/min)、Parse (500 req/min) 等接口。",
-    "promotions": "Trial 速率：Chat 20 req/min、Embed 2,000 inputs/min（Images 5 inputs/min）、Rerank 10 req/min、Audio Transcriptions 5 req/min、Parse 500 req/min。另提供免费 Evaluation Key（与生产级限速相同，需联系 sales@cohere.com 申请）；生产 key 按量计费",
+    "notes": "文档表格端点名称为 Embed 与 Rerank（未区分 4 或 3.5/4 命名），且包含 Audio Transcriptions (20 req/min)、Parse (500 req/min) 等接口。",
+    "promotions": "Trial 速率：Chat 20 req/min、Embed 2,000 inputs/min（Images 5 inputs/min）、Rerank 10 req/min、Audio Transcriptions 20 req/min、Parse 500 req/min。另提供免费 Evaluation Key（与生产级限速相同，需联系 sales@cohere.com 申请）；生产 key 按量计费",
     "tier_caveats": [
       "**Trial Key 明令禁止生产 / 商业用途**（官方原文 “not permitted to be used for production or commercial purposes”）；商用需升级生产 key（按量计费）",
       "Trial Key（以及新 Chat 模型变体的 Prod key）每月总计限制 **1,000 次 API 调用**",
-      "Trial 速率限制：Chat 各模型 20 req/min，Rerank 10 req/min，Embed 2,000 inputs/min（图像 5 inputs/min），Audio Transcriptions 5 req/min",
+      "Trial 速率限制：Chat 各模型 20 req/min，Rerank 10 req/min，Embed 2,000 inputs/min（图像 5 inputs/min），Audio Transcriptions 20 req/min",
       "官方另外提供免费的 **Evaluation Key**，具备与 Production Key 相同的速率限制，但需联系 sales@cohere.com 申请由官方授予"
     ]
   },
@@ -813,10 +822,18 @@
       {
         "quote": "No credit card required. Verified students have access to the GitHub Copilot Student plan. Learn more",
         "url": "https://github.com/features/copilot/plans"
+      },
+      {
+        "quote": "No credit card required. Verified students have access to the GitHub Copilot Student plan. Learn more",
+        "url": "https://github.com/features/copilot/plans"
+      },
+      {
+        "quote": "Verified teachers and maintainers of popular open source projects may be eligible for free access to Copilot Pro.",
+        "url": "https://docs.github.com/en/copilot/get-started/plans"
       }
     ],
-    "_summary": "GitHub Copilot 移除了 Free 层固定 50 次聊天请求的表述，更新为受限的聊天与 Agent 用量（Limited chat and agent usage）并提供 Haiku 4.5、GPT-5 mini 等入门级模型访问，代码补全维持每月 2,000 次。",
-    "_updated": "2026-11-09 13:03:34",
+    "_summary": "已验证学生专属 Copilot Student；教师和热门开源维护者仍可能免费获得 Copilot Pro。",
+    "_updated": "2026-12-27 06:26:16",
     "free_models": [
       "代码补全 —— 2,000 次/月",
       "Copilot Chat / Agent Mode（Haiku 4.5、GPT-5 mini 等入门级模型） —— 受限聊天与 Agent 用量（Limited chat and agent usage）",
@@ -833,14 +850,11 @@
         "permanent"
       ],
       "tip": "无需信用卡；已验证学生可使用 Student plan，教师及热门开源维护者可申请免费 Copilot Pro"
-    }
+    },
+    "promotions": "**已验证学生可免费使用 Copilot Student；已验证教师及热门开源项目维护者可能有资格免费获得 Copilot Pro**。付费 Pro / Pro+ / Max / Business / Enterprise 档解锁更多额度与模型。"
   },
   "google_gemini": {
     "_evidence": [
-      {
-        "quote": "The following standard interactive rate limits apply to\n[Gemini Decision 1](/docs/models/gemini-decision-1) on the\n[Decisions API](/docs/decisions-api):",
-        "url": "https://aistudio.google.com/docs/rate-limits.md"
-      },
       {
         "quote": "  * Free\n  * 200\n  * 50,000\n  * 10,000",
         "url": "https://aistudio.google.com/docs/rate-limits.md"
@@ -916,10 +930,14 @@
       {
         "quote": "*  Free input & output tokens",
         "url": "https://aistudio.google.com/docs/pricing.md"
+      },
+      {
+        "quote": "> The Gemini API Contributor Tier is invite-only and gives you 50% off Standard\n> token rates. In exchange, Google may use your prompts and responses on\n> participating models to improve our products. Speed and reliability match",
+        "url": "https://aistudio.google.com/docs/pricing.md"
       }
     ],
-    "_summary": "官方 rate-limits 页新增 `Lyria 4`（`lyria-4`）速率表，其免费层 RPM / TPM / RPD 均为 Not supported，免费模型清单需补充该模型无免费层；其余免费层与费率事实未变。",
-    "_updated": "2026-12-16 09:00:45",
+    "_summary": "新增 Contributor Tier 邀请制标准推理折扣，并非免费额度。",
+    "_updated": "2026-12-27 06:26:16",
     "free_models": [
       "`Gemini 3.x Flash`、`Gemma 4`、Gemini Embedding 系列 —— **免费层可用**，多数模型官方不公开逐模型限额，调用前以 AI Studio 的 Rate Limit 页为准",
       "`Gemini Decision 1` —— **免费层可用**：200 RPM / 50,000 TPM / 10,000 RPD（Decisions API；不支持 Batch API）",
@@ -930,6 +948,7 @@
       "`Gemini 4 Carbon`、`Gemini 4 Neon`、`Gemini 4 Argon`、`Genie 4`、`Gemini 3.1 Pro Preview`、`Gemini Omni Flash` (`gemini-omni-1.2-flash`) 与 Nano Banana 图像系列 —— **无免费层**（Free tier 明确标注 Not available / Not supported）",
       "`Lyria 4`（`lyria-4`）—— **无免费层**（rate-limits 页 Free 档 RPM / TPM / RPD 均为 Not supported）"
     ],
+    "promotions": "付费层预付 $5 起；与 Google Gemini Enterprise Agent Platform（原 Vertex AI）深度集成。 Contributor Tier 仅邀请制：参与模型的 Standard token 费率优惠 50%，换取 Google 可使用提示和回复改进产品；不是免费额度。",
     "tier_caveats": [
       "**不是所有模型都有免费层**：Flash 级部分模型 / Gemma 4 / Embedding 系列可用，但官方不再逐一公示；`Gemini 4 Carbon/Argon/Neon`、`Genie 4`、`Gemini 3.1 Pro Preview`、`Gemini Omni Flash`、Nano Banana 图像系列**无免费层**，调错模型会直接付费或报错",
       "**隐私代价**：免费层输入/输出数据可能被用于改进 Google 产品；敏感数据不要走免费层",
@@ -1214,6 +1233,35 @@
     ],
     "validity": "不适用（无已核实免费推理权益）；付费 Starter 高速额度按月重置，Pro/Fleet 按周重置。"
   },
+  "infini_ai": {
+    "_evidence": [
+      {
+        "quote": "「基础服务」已下线。当前服务等级和限额以控制台的服务列表为准。",
+        "url": "https://docs.infini-ai.com/gen-studio/api/usage-and-billing/billing.html"
+      }
+    ],
+    "_summary": "GenStudio 基础服务已下线；现有免费网页体验、嵌入/重排与付费推理的区分不变。",
+    "_updated": "2026-12-27 06:26:16",
+    "tier_caveats": [
+      "暂不计费限于官方计费文档所列用法；常规大语言模型 API 无同类额度",
+      "原「基础服务」已下线，当前服务等级与限额以控制台服务列表为准。"
+    ]
+  },
+  "jina_ai": {
+    "_evidence": [
+      {
+        "quote": "jina-embeddings-v4 is built on the Qwen2.5-VL base model, released under the Qwen Research License, which permits research and non-commercial use only. We therefore cannot license it commercially and provide it free of charge via the API instead. It is also a 3.8B parameter model, so it is inherently slower per request, and we throttle its throughput to manage infrastructure costs. It is not suitable for production workloads, and for the same reason it is not offered through the Elastic Inference Service or as part of Jina On-Prem. For production use, take the jina-embeddings-v5 family: it is faster, stronger on retrieval benchmarks, and can be licensed for commercial use through Elastic Sales.",
+        "url": "https://jina.ai/embeddings/"
+      }
+    ],
+    "_summary": "官方明确 embeddings-v4 因研究许可证免费提供 API，仅限研究及非商用，吞吐受限，不适合生产。",
+    "_updated": "2026-12-27 06:26:16",
+    "free_models": [
+      "**Reader API**（r.jina.ai 网页转 Markdown）—— 免 key **20 RPM**、免费 key **500 RPM**",
+      "`jina-embeddings-v5`、`jina-reranker-v3.5` —— 共享新用户 Key 的一次性 **10M tokens** 免费额度，限非商用",
+      "jina-embeddings-v4 —— 官方说明基于 Qwen2.5-VL 的研究许可，通过 API 免费提供，仅限研究和非商用，吞吐受限，不适合生产；未承诺无限量或永久。"
+    ]
+  },
   "kiro": {
     "_evidence": [
       {
@@ -1223,14 +1271,37 @@
       {
         "quote": "| **Claude Haiku 4.5**  |   200K  |   0.4x  |  US, EU |   ✓  |  ✓  |   ✓  |   ✓    |   ✓   |",
         "url": "https://kiro.dev/docs/models.md"
+      },
+      {
+        "quote": "| **Claude Sonnet 4.0** |   200K  |   1.3x  |  US, EU |   ✓  |  ✓  |   ✓  |    ✓    |   ✓   |\n| **Auto**              |    —    |   1.0x  |  US, EU |   ✓  |  ✓  |   ✓  |    ✓    |   ✓   |\n| **Claude Haiku 4.5**  |   200K  |   0.4x  |  US, EU |   ✓  |  ✓  |   ✓  |    ✓    |   ✓   |",
+        "url": "https://kiro.dev/docs/models.md"
+      },
+      {
+        "quote": "‡ GPT 6 Luna and GPT 6.2 Astra are available to Kiro Enterprise organizations. On an EU profile, which is a Kiro profile in Europe (Frankfurt), they use Global cross-region inference, and administrators enable access through model governance.",
+        "url": "https://kiro.dev/docs/models.md"
+      },
+      {
+        "quote": "† Claude Fable 5.2 and Claude Fable 5.1 are available to Kiro Enterprise customers. Administrators enable access through model governance.",
+        "url": "https://kiro.dev/docs/models.md"
+      },
+      {
+        "quote": "Kiro Web uses the existing credit model. Credits are consumed regardless of which interface the work runs on (IDE, CLI, web, or mobile apps). Available to Kiro Pro, Pro+, Pro Max, and Power users.",
+        "url": "https://kiro.dev/pricing/"
       }
     ],
-    "_summary": "Kiro Free 新增 Claude Haiku 4.5；模型表确认其与 Claude Sonnet 4.5 同属 Free 可用模型。",
-    "_updated": "2026-12-19 09:32:09",
+    "_summary": "Free 模型表补全 Auto、Claude Sonnet 4.0；新旗舰企业审批模型及 Kiro Web 不属于 Free。",
+    "_updated": "2026-12-27 06:26:16",
     "free_models": [
       "开源权重模型 —— Free 档可用 DeepSeek 3.2、MiniMax M2.1、MiniMax M2.5、GLM-5 和 Qwen3 Coder Next，按模型倍率消耗每月 50 Credits",
       "Claude Sonnet 4.5 —— Free 档限量可用",
-      "Claude Haiku 4.5 —— Free 档可用，0.4x"
+      "Claude Haiku 4.5 —— Free 档可用，0.4x",
+      "Auto、Claude Sonnet 4.0 —— 官方模型表 Free 列标记可用，受每月 50 Credits 及平台限制。"
+    ],
+    "tier_caveats": [
+      "原文注明 “Access is subject to rate limits”；部分模型并非所有国家/地区可用",
+      "Kimi K3 从 Pro 起可用，仅限美国推理区域",
+      "Pro $20/月 1,000 credits、Pro+ $40/月；加购 credits $0.04/credit",
+      "GPT 6 Luna、GPT 6.2 Astra、Claude Fable 5.1/5.2 仅限符合条件的企业组织；Kiro Web 面向 Pro、Pro+、Pro Max、Power 用户。"
     ]
   },
   "lightning_ai": {
@@ -2150,22 +2221,6 @@
   "siliconflow": {
     "_evidence": [
       {
-        "quote": "Xing4.0-29B\nXingChenAGI/Xing4.0-29B\n免费\n免费\n-",
-        "url": "https://www.siliconflow.cn/pricing"
-      },
-      {
-        "quote": "bge-large-zh-v1.5\nBAAI/bge-large-zh-v1.5\n免费\n-\n-",
-        "url": "https://www.siliconflow.cn/pricing"
-      },
-      {
-        "quote": "SenseVoiceSmall\nFunAudioLLM/SenseVoiceSmall\n输入 UTF-8 字节每千字符（UTF-8）免费",
-        "url": "https://www.siliconflow.cn/pricing"
-      },
-      {
-        "quote": "FunAudioLLM/CosyVoice2-0.5B\nFunAudioLLM/CosyVoice2-0.5B\n输入 UTF-8 字节每千字符（UTF-8）¥ 0.05",
-        "url": "https://www.siliconflow.cn/pricing"
-      },
-      {
         "quote": "GLM-Z1-9B-0414\nTHUDM/GLM-Z1-9B-0414\n免费\n免费",
         "url": "https://www.siliconflow.cn/pricing"
       },
@@ -2228,16 +2283,33 @@
       {
         "quote": "THUDM/GLM-Z1-9B-0414\n免费\n免费",
         "url": "https://www.siliconflow.cn/pricing"
+      },
+      {
+        "quote": "请所有持有 2026 年 12 月 9 日 20 点前创建的旧版 API Key 的用户，尽快登录 siliconflow.cn 控制台创建新版 API Key，在您的业务代码或应用中完成替换后，及时删除旧版 Key。\n所有未完成轮转的旧版 API Key 将于 2027 年 1 月 1 日统一失效并清理。请您务必在此之前完成切换，避免影响正常业务运行。",
+        "url": "https://docs.siliconflow.cn/docs/release-notes/overview"
+      },
+      {
+        "quote": "说明：本次影响范围仅限 siliconflow.cn 平台，siliconflow.com、tokenplus.cn 用户均不受影响。",
+        "url": "https://docs.siliconflow.cn/docs/release-notes/overview"
+      },
+      {
+        "quote": "为进一步优化资源配置，提供更先进、优质的技术服务，平台将于 2027-01-08（周五） 对下列模型进行下线处理：\ndeepseek-ai/DeepSeek-R1\nPro/deepseek-ai/DeepSeek-R1\ndeepseek-ai/DeepSeek-V3\nPro/deepseek-ai/DeepSeek-V3\ndeepseek-ai/DeepSeek-V3.1-Terminus\nPro/deepseek-ai/DeepSeek-V3.1-Terminus",
+        "url": "https://docs.siliconflow.cn/docs/release-notes/overview"
+      },
+      {
+        "quote": "重要提示：开启该动态限流的模型，将不再沿用 L0–L5 用量等级分层限流，对应模型下已发放且未过期的用量等级权益自动失效；暂未接入动态限流的模型，限流逻辑保持不变，仍按用量等级执行。",
+        "url": "https://docs.siliconflow.cn/docs/release-notes/overview"
       }
     ],
-    "_summary": "官方生命周期公告确认 Xing4.0-29B（12 月 4 日）和 XingChenGSR-V1.0（12 月 25 日）已下线，撤销旧 FAQ 免费示例，保留现行定价为零的模型。",
-    "_updated": "2026-12-26 06:44:16",
+    "_summary": "硅基流动国内站旧 Key 轮转截止 2027-01-01；DeepSeek-R1/V3/V3.1-Terminus 系列公告 2027-01-08 下线；动态限流按模型分批。",
+    "_updated": "2026-12-27 06:26:16",
     "free_models": [
       "`PaddleOCR-VL-1.5`（OCR）、`Hunyuan-MT-7B`（翻译）、`GLM-Z1-9B-0414`（对话）—— 当前官方定价页标注免费；`Xing4.1-Preview` 为付费（输入 ¥0.30、输出 ¥1.20、缓存 ¥0.015/百万 tokens）。",
       "向量 `bge-m3`、`bge-large-zh-v1.5`、`bge-large-en-v1.5` 与重排 `bge-reranker-v2-m3` —— **0 元免费**（Pro 版标价 ¥0.07/M tokens）",
       "图像 `Kolors` —— 生成图片每图片免费；语音 `SenseVoiceSmall` —— 免费。XingChenASR 系列多款按 ¥0.000168/秒计费，其他语音模型以价目表为准。",
       "付费旗舰（可用 14 元代金券抵扣）：DeepSeek-V4/V4.1 系列、GLM-5.3/5.2、Kimi-K2.7-Code、LongCat-2.0、Qwen3.x 等"
     ],
+    "notes": "免费模型清单随平台调整，以定价页「免费」标签为准；旗舰模型按 token 计费，可用代金券抵扣。 国内 siliconflow.cn 站：2026-12-09 20:00 前创建的旧版 API Key 需在 2027-01-01 前完成轮转，未轮转旧 Key 将失效；国际站及 tokenplus.cn 不受本次公告影响。",
     "openai_compat": {
       "api_key_label": "控制台申请",
       "api_key_url": "https://cloud.siliconflow.cn/account/ak",
@@ -2247,7 +2319,8 @@
     },
     "tier_caveats": [
       "**0 元只覆盖指定对话/翻译、向量/重排、画图/OCR/语音模型**（PaddleOCR-VL、Hunyuan-MT、bge 系列、Kolors、SenseVoiceSmall 等）；Xing4.1-Preview 与 XingChenASR 系列多款已标价，DeepSeek-V4、GLM-5.x、Kimi-K2.7 等旗舰按量计费，可用赠券抵扣。",
-      "免费模型清单随定价调整，接入前核对当前价目表和生命周期公告。官方公告明示 `XingChenAGI/Xing4.0-29B` 于 2026-12-04 下线，`XingChenAGI/XingChenGSR-V1.0` 于 2026-12-25 下线；旧 FAQ 免费示例不能证明当前可调用。各模型实际限流以平台模型详情为准。"
+      "免费模型清单随定价调整，接入前核对当前价目表和生命周期公告。官方公告明示 `XingChenAGI/Xing4.0-29B` 于 2026-12-04 下线，`XingChenAGI/XingChenGSR-V1.0` 于 2026-12-25 下线；旧 FAQ 免费示例不能证明当前可调用。各模型实际限流以平台模型详情为准。",
+      "已开启动态限流的模型不再沿用 L0–L5 固定权益，未接入模型保持按等级限流；2027-01-08 计划下线 DeepSeek-R1、DeepSeek-V3、DeepSeek-V3.1-Terminus（含 Pro 版本）。"
     ]
   },
   "stability_ai": {
@@ -2313,16 +2386,25 @@
       {
         "quote": "deepseek-v4.1-flash 按低谷时段和高峰时段分别计价，其他模型按全天统一单价计费。高峰时段为北京时间周一至周五 09:00–12:00、14:00–18:00，不含中国法定节假日；其余时段为低谷时段。",
         "url": "https://platform.stepfun.com/docs/zh/guides/pricing/details"
+      },
+      {
+        "quote": "2026 年 12 月 31 日（北京时间）\nStepAudio 3 Realtime、Chat、Gen 和 Music 的 4 个 -preview 模型 ID 将于当日失效。目前新旧 ID 均可调用。请在下线前按正式版模型 ID 对照表更新请求中的 model 字段，音乐生成接口请更新 model_id 字段。",
+        "url": "https://platform.stepfun.com/docs/zh/guides/models/deprecations"
+      },
+      {
+        "quote": "step-router-v1 已于 2026 年 12 月 22 日 12:00（北京时间）在 Step Plan 停止服务，详见Step Router V1 下线公告。",
+        "url": "https://platform.stepfun.com/docs/zh/guides/models/deprecations"
       }
     ],
-    "_summary": "个人 V0 按量 API 的 TPM 上调到 200 万；公开价表新增 DeepSeek V4.1 Flash 峰谷计价，均非免费权益。",
-    "_updated": "2026-12-25 06:28:46",
+    "_summary": "StepAudio 3 四个 preview ID 公告 12 月 31 日失效；Step Plan 的 step-router-v1 已于 12 月 22 日下线。",
+    "_updated": "2026-12-27 06:26:16",
     "tier_caveats": [
       "原限免只覆盖指定模型，2026-11-23 中午起的官方新价表计费。",
       "Step 5 Preview 仅缓存命中输入价格：2026-10-14 00:30 前已按量调用该模型的用户保留 0.35 元/百万 tokens；其他用户为 0.70 元，非缓存输入与输出另计费。",
       "个人账户 V0（累计现金充值不足 ¥100）：并发 5、100 RPM、2,000,000 TPM；随充值档位提升，容量不足时官方可能临时调整。",
       "DeepSeek V4.1 Flash 按低谷/高峰时段分别计费；高峰为北京时间工作日 09:00–12:00、14:00–18:00（不含中国法定节假日），其余为低谷。",
-      "收录依据：阶跃星辰自研 Step 系列与 StepAudio 语音模型，并提供 DeepSeek V4.1 Flash 的付费托管推理。"
+      "收录依据：阶跃星辰自研 Step 系列与 StepAudio 语音模型，并提供 DeepSeek V4.1 Flash 的付费托管推理。",
+      "StepAudio 3 Realtime、Chat、Gen、Music 的四个 -preview ID 公告于北京时间 2026-12-31 失效，迁移到正式 ID；step-router-v1 已于 12 月 22 日 12:00 在 Step Plan 停止服务。"
     ]
   },
   "tencent_hunyuan": {
@@ -2667,10 +2749,24 @@
       {
         "quote": "Xiaomi MiMo-V2.5-Pro、MiMo-V2.5 已于 2026.10.21 10:00（UTC+8）正式下线，原模型名称已失效，请及时核对并完成 V2.6 系列的切换。",
         "url": "https://mimo.mi.com/docs/zh-CN/price/pay-as-you-go"
+      },
+      {
+        "quote": "前 30 次绑定：双方各得 ¥10 赠金\n超 30 次后：双方均停发 ¥10（不再发注册激励）\n适用范围：¥10 注册赠金仅限注册地区为中国大陆的账号。",
+        "url": "https://mimo.mi.com/docs/zh-CN/quick-start/promotions/refer"
+      },
+      {
+        "quote": "特别惊喜：Standard年费/Pro年费/Max月费和年费会员的付费赠金为 20%，且不受 30 笔上限限制。\n到账： 为确保奖励准确发放，付费赠金将在好友首单完成 3 天后到账（若好友在 3 天内退款，相应赠金不再发放）\n3.3 首单实付定义\n首单： 被邀请人账号生命周期内第一笔 Token Plan 套餐订阅实付（不包括：API 充值）\n实付： 应用折扣后实际现金支付额（即从银行卡 / 第三方支付出去的钱）\n30 天首单窗口： 被邀请人需在绑定邀请码后 30 天内完成首单实付，超过 30 天不再发放付费赠金（注册激励不受影响）。首单 9 折同样适用此 30 天窗口：绑定 30 天后完成的首单不再享受 9 折。\n免费 Token Plan 排除： 若被邀请人此前已获得 1 个月及以上的免费 Token Plan，其首单不再享受 9 折优惠，相应购买也不计入邀请奖励（不发放赠金）",
+        "url": "https://mimo.mi.com/docs/zh-CN/quick-start/promotions/refer"
+      },
+      {
+        "quote": "Token Plan 套餐购买不可抵扣\n5.3 赠金有效期\n有效期 40 天： 从到账那天起算，超过 40 天未使用的部分会自动失效",
+        "url": "https://mimo.mi.com/docs/zh-CN/quick-start/promotions/refer"
       }
     ],
-    "_summary": "MiMo-V2.5-Pro 与 MiMo-V2.5 已于 2026-10-21 10:00（UTC+8）正式下线且模型名称已失效",
-    "_updated": "2026-11-02 10:04:04",
+    "_summary": "邀请活动 ¥10 绑定赠金仅限中国大陆注册账号，前 30 次绑定；付费首单返利按 30 日窗口及不同订阅档位，纠正旧海外 $2 和额度上限说法。",
+    "_updated": "2026-12-27 06:30:18",
+    "invite_reward": "官方 6 位邀请码：前 30 次绑定，双方各得 ¥10 API 体验金（限中国大陆注册账号，40 天有效），超 30 次仍可绑定但不再发注册赠金。好友绑定后 30 天内完成首笔 Token Plan 套餐实付享 9 折，邀请人得实付金额 10% 赠金（Standard/Pro 年付及 Max 月付/年付为 20%，不受 30 笔上限）；此前已获得至少 1 个月免费 Token Plan 的好友不享该首单优惠及付费赠金。赠金不可抵 Token Plan 套餐。海外邀请赠金以相应地区官方条款为准。",
+    "promotions": "Refer & Earn 长期活动：注册激励仅中国大陆账号且前 30 次绑定；首笔付费 Token Plan 订阅在绑定 30 天内完成可按符合条件的档位获赠金和折扣。另有 MiMo Claw 限时特惠 ¥14.9 / 月。",
     "tier_caveats": [
       "**平台按量计费，语言模型没有免费层**：免费只覆盖 TTS 系列与缓存写入（均标注「限时」）；`mimo-v2.6-pro` 等主力模型按 token 计费，或改走 Token Plan 订阅（个人版 ¥39 / ¥99 / ¥329 / ¥659 每月）",
       "**「限时免费」官方未公布截止日**，随时可能转正式计费 —— 接入前先看定价页「TTS 系列」那行是否仍写「限时免费」",
