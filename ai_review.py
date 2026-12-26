@@ -28,6 +28,7 @@ Key 无效等 400/401/403 立即失败不浪费配额；
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -38,6 +39,7 @@ from pathlib import Path
 import requests
 
 from atomic_io import atomic_write_text, backup_corrupt
+from ops import review_material
 
 GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta"
 GEMINI_DECISIONS_URL = f"{GEMINI_BASE_URL}/decisions"
@@ -261,7 +263,7 @@ def build_user_prompt(
         vendor_id: str, brand: str, profile: dict, guide_meta: dict,
         pages: list[dict], char_budget: int = TOTAL_CHAR_BUDGET,
         focus: list[dict] | None = None, *,
-        evidence_by_url: dict[str, list[str]] | None = None) -> str:
+        evidence_by_url: dict[str, list[str]] | None = None, local_packet: bool = False) -> str:
     """pages: [{"url","stype","title","text"}]，按 char_budget 截断。
 
     focus（diff 导向核查）：[{"url","stype","removed":[...],"added":[...]}]。
@@ -281,8 +283,31 @@ def build_user_prompt(
     ]
     # focus 时最贵的整页原文预算减半（diff 已把注意力指到变化行）；
     # 同步记录送模的证据片段，按来源页隔离，避免从拼接后的 prompt 反解析。
+    pages = [dict(page, text="\n".join(review_material.stable_lines(page["text"]))) for page in pages]
+    if local_packet:
+        # The reviewer sees budgeted excerpts. Rebuilding the packet on apply
+        # must still catch changes outside every excerpt and on later pages.
+        material = json.dumps([(p["url"], p["stype"], p["text"]) for p in pages], ensure_ascii=False)
+        parts.append("完整核查材料指纹：" + hashlib.sha256(material.encode()).hexdigest())
     page_urls = {page["url"] for page in pages}
+
+    def source_excerpt(url: str, text: str, limit: int | None = None) -> str:
+        # Never make the two sides of a discarded row one quotable fragment.
+        fragments = []
+        separator = "\n[…]\n"
+        for fragment in text.split(review_material.OMITTED):
+            if limit is not None:
+                if limit <= 0:
+                    break
+                fragment = fragment[:limit]
+                limit -= len(fragment) + len(separator)
+            fragments.append(fragment)
+            if evidence_by_url is not None and fragment:
+                evidence_by_url.setdefault(url, []).append(fragment)
+        return separator.join(fragments)
+
     page_budget_cap = PAGE_CHAR_BUDGET
+    evidence_start = len(parts)
     if focus:
         page_budget_cap //= 2
         parts.append("【本次页面变化行】（- 为旧文本删除行，+ 为新增行；"
@@ -293,21 +318,29 @@ def build_user_prompt(
                 parts.append("- " + line)
             for line in f.get("added", []):
                 parts.append("+ " + line)
-                if evidence_by_url is not None and f.get("url") in page_urls:
+                if evidence_by_url is not None and f.get("url") in page_urls and not f.get("contexts"):
                     evidence_by_url.setdefault(f["url"], []).append(line)
         parts.append("")
     parts.append("【官方页面原文】")
-    total = 0
+    # Changed rows take priority over page prefixes, including later sources.
+    # Never certify a snapshot if the complete diff will not fit.
+    for f in focus or ():
+        for context in f.get("contexts", []):
+            if f["url"] not in page_urls:
+                raise AiReviewError("变更来源不在本次官方页面中")
+            parts.extend([f"===== 变化处原文｜{f['url']} =====", source_excerpt(f["url"], context)])
+    total = sum(len(part) + 1 for part in parts[evidence_start:]) if focus else 0
+    # A local file can carry the full diff even for a legacy truncated baseline.
+    if total > char_budget and not local_packet:
+        raise AiReviewError("变更及上下文超出核查预算，请导出完整核查包复核")
     page_budget = min(page_budget_cap, char_budget)
     for page in pages:
         header = f"\n===== 来源类型 {page['stype']}｜{page['url']}｜{page.get('title','')} ====="
-        body = page["text"][:page_budget]
-        if total + len(header) + len(body) > char_budget:
-            body = body[:max(0, char_budget - total - len(header))]
+        if total + len(header) >= char_budget:
+            break
+        body = source_excerpt(page["url"], page["text"], min(page_budget, char_budget - total - len(header)))
         parts.append(header)
         parts.append(body)
-        if evidence_by_url is not None and body:
-            evidence_by_url.setdefault(page["url"], []).append(body)
         total += len(header) + len(body)
         if total >= char_budget:
             break

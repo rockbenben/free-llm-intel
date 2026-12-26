@@ -13,6 +13,29 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 class TestEditorialNoticeScope(unittest.TestCase):
+    def test_lifecycle_snapshot_keeps_table_identity_and_adjacent_dates(self):
+        c = crawler_llm_intel
+        def vendor(model, day="2026-12-24", counter=23):
+            text = f"模型下线与迁移\n下线模型 ID\n{model}\n{day}\n替代模型\nvoice-2\n{counter} tokens/sec"
+            page = c.PageResult("https://example.org/models", "lifecycle", text=text, ok=True,
+                                snapshot_text=text, snapshot_ok=True)
+            return c.VendorIntel("demo", "Demo", "", [], intel_pages=[page])
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            state = c.SnapshotState(root)
+            state.stage_vendor("demo", vendor("demo/audio-1"))
+            state.commit_vendor("demo")
+            state.save({"demo"}, full_run=True)
+            self.assertFalse(c.SnapshotState(root).stage_vendor("demo", vendor("demo/audio-1", counter=99)))
+            for model, day in [("demo/audio-2", "2026-12-24"), ("demo/audio-1", "2026-12-25")]:
+                with self.subTest(model=model, day=day):
+                    current = c.SnapshotState(root)
+                    self.assertTrue(current.stage_vendor("demo", vendor(model, day), ai_enabled=True))
+                    self.assertIn(model, next(iter(current.staged_snapshot("demo").values()))["fact"])
+            self.assertFalse(c._snapshot_fact_text("demo/audio-1\nvoice-2", False))
+            prefix = ("Model retirement\n" * 4000)
+            self.assertNotEqual(c._snapshot_hash(prefix + "o1", True), c._snapshot_hash(prefix + "o2", True))
+
     def test_service_notices_and_mixed_releases_are_not_confused(self):
         classify = crawler_llm_intel.news_kind
         for title in ("Atria Dawn 折扣调整及 Preview 版本下线公告",

@@ -40,6 +40,7 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import hashlib
 import io
 import json
 import math
@@ -50,6 +51,7 @@ import html as html_mod
 import re
 import sys
 import time
+import uuid
 import xml.etree.ElementTree as ET
 from collections import Counter, OrderedDict
 from dataclasses import dataclass, field, replace
@@ -65,6 +67,7 @@ import yaml
 
 from atomic_io import atomic_write_text as _atomic_write_text, backup_corrupt
 from state_transaction import Batch, StateError, recover, writer_lock
+from ops import daily_facts, review_material
 from ops.recurring import valid_recurring, valid_short_summary
 
 # Playwright 可选依赖安装细节（用途见模块 docstring）：
@@ -10501,9 +10504,7 @@ STALE_REVIEW_PER_RUN = 4
 #: 默认例行复查周期（天）：超过这个周期没核查过的厂商进核查队列。
 #: 每轮只顺带核查 STALE_REVIEW_PER_RUN 家，存量积压时实际间隔会长于此。
 STALE_REVIEW_DAYS = 45
-SNAPSHOT_TEXT_LIMIT = 60_000
-#: 快照里随哈希保存的事实行文本上限（diff 导向核查的语料；控制 state 体积）
-FACT_TEXT_LIMIT = 20_000
+REVIEW_CONTEXT_CHARS = 2_000  # 每侧相邻背景上限，不裁剪变化行本身
 #: 情报源连续抓取失败达该次数（每轮巡检记 1 次）后进入跳过窗口，
 #: 冷却 SOURCE_RETRY_DAYS 天后放行重试一次；期间成功即清零
 SOURCE_SKIP_FAILS = 7
@@ -10525,15 +10526,6 @@ _SNAPSHOT_LINE_RE = re.compile(
     r"^\|(?:[^|]*\|){4}.*✓",
     re.I,
 )
-
-# 看似含数字信号、实为实时性能/状态计数器的行（如 mancer 的 "10439.1 tokens/sec"），
-# 每次抓取都变，必须排除以免假性触发 AI 核查。
-_SNAPSHOT_NOISE_RE = re.compile(
-    r"tokens?\s*/\s*s(?:ec)?\b|token/s|req(?:uest)?s?\s*/\s*s(?:ec)?\b|"
-    r"\d[\d.,]*\s*ms\b|throughput|实时吞吐|当前在线|在线用户",
-    re.I,
-)
-
 
 def _snapshot_key(vendor_id: str, page: PageResult) -> str:
     return f"{vendor_id}|{page.stype}|{page.final_url or page.url}"
@@ -10558,21 +10550,26 @@ def vendor_snapshot_digest(entries: dict, vid: str) -> str:
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
-_LIFECYCLE_LINE_RE = re.compile(
-    r"下线|退役|弃用|停用|停服|迁移|恢复原价|(?:免费期|折扣).{0,12}(?:结束|终止|到期)|"
-    r"deprecat|retire|sunset|discontinu|end of (?:life|support)|migration|"
-    r"\b20\d{2}[-年/]\d{1,2}[-月/]\d{1,2}\b", re.I)
-
-
-def _snapshot_fact_text(text: str, lifecycle: bool = False) -> str:
+def _snapshot_fact_text(text: str, lifecycle: bool = False, *, positions: list[int] | None = None) -> str:
     kept = []
-    for line in (text or "").splitlines():
+    rate_rows = set()
+    lines = review_material.stable_lines(text or "", rate_rows=rate_rows)
+    for i, line in enumerate(lines):
         line = re.sub(r"\s+", " ", line).strip()
-        if 4 <= len(line) <= 2000 and (_SNAPSHOT_LINE_RE.search(line) or
-                (lifecycle and _LIFECYCLE_LINE_RE.search(line))) \
-                and not _SNAPSHOT_NOISE_RE.search(line):
-            kept.append(line)
-    return "\n".join(kept)[:SNAPSHOT_TEXT_LIMIT]
+        if not line or line == review_material.OMITTED:
+            continue
+        if lifecycle:
+            # Tables are flattened to one cell per line. Keep IDs, replacements,
+            # dates and their order, even for short model names like "o1".
+            if line in {"导航", "Skip to content", "Skip to main content"}:
+                continue
+        elif not (i in rate_rows or review_material.ELIGIBILITY.search(line) or review_material.RATE_HEADER.search(line)
+                  or (4 <= len(line) <= 2000 and _SNAPSHOT_LINE_RE.search(line))):
+            continue
+        kept.append(line)
+        if positions is not None:
+            positions.append(i)
+    return "\n".join(kept)
 
 
 
@@ -10638,6 +10635,7 @@ class SnapshotState:
 
     def stage_vendor(self, vendor_id: str, intel: VendorIntel,
                      ai_enabled: bool = False) -> list[PageResult]:
+        self.focus.pop(vendor_id, None)
         # 快照资格只认 requests 阶段的结论（snapshot_ok/snapshot_text），
         # 保证本地带浏览器与 CI --no-browser 两种运行产生完全一致的哈希。
         pages = [p for p in intel.intel_pages
@@ -10648,8 +10646,9 @@ class SnapshotState:
         for page in pages:
             key = _snapshot_key(vendor_id, page)
             lifecycle = page.stype == "lifecycle"
-            fact = _snapshot_fact_text(page.snapshot_text, lifecycle)[:FACT_TEXT_LIMIT]
-            entry = {"sha256": _snapshot_hash(page.snapshot_text, lifecycle), "fact": fact}
+            positions = []
+            fact = _snapshot_fact_text(page.snapshot_text, lifecycle, positions=positions)
+            entry = {"sha256": hashlib.sha256(fact.encode("utf-8", "ignore")).hexdigest(), "fact": fact}
             staged[key] = entry
             old = self.entries.get(key)
             # 首次见到这条源（新加的 URL / 新加的类型）只落基线快照，**不当变化去核**：
@@ -10658,9 +10657,7 @@ class SnapshotState:
             # 重来——新源会长期进不了 entries，等于加了源也没开变化检测。
             if not self.baseline and old is not None and old.get("sha256") != entry["sha256"]:
                 changed.append(page)
-                old_fact = old.get("fact", "")
-                if old_fact:
-                    self._record_focus(vendor_id, page, old_fact, fact)
+                self._record_focus(vendor_id, page, old.get("fact", ""), fact, positions)
         # AI 失败退避：变化条目全部仍在冷却期内时，本次不触发 AI（旧哈希保留），
         # 避免同一批顽固变化每天都消耗免费层 RPD。
         if changed and ai_enabled and not self.baseline:
@@ -10685,18 +10682,44 @@ class SnapshotState:
         return changed
 
     def _record_focus(self, vendor_id: str, page: PageResult,
-                      old_fact: str, new_fact: str) -> None:
-        """记录该页事实行的增删（顺序保持、每侧上限 40 行），供核查 prompt 聚焦。"""
-        old_lines = [l for l in old_fact.splitlines() if l.strip()]
-        new_lines = [l for l in new_fact.splitlines() if l.strip()]
-        old_set, new_set = set(old_lines), set(new_lines)
-        removed = [l for l in old_lines if l not in new_set][:40]
-        added = [l for l in new_lines if l not in old_set][:40]
-        if not removed and not added:
-            return
-        self.focus.setdefault(vendor_id, []).append(
-            {"url": page.final_url or page.url, "stype": page.stype,
-             "removed": removed, "added": added})
+                      old_fact: str, new_fact: str, positions: list[int]) -> None:
+        """按顺序比较完整事实行，保留移位、重复行和变化位置附近的原文。"""
+        from difflib import SequenceMatcher
+        before, after = old_fact.splitlines(), new_fact.splitlines()
+        # Map filtered fact rows back to actual contiguous source lines. Joining
+        # non-adjacent facts could manufacture a quote across an omitted condition.
+        raw = review_material.stable_lines(page.snapshot_text)
+        source = "\n".join(raw)
+        offsets = [0]
+        for line in raw:
+            offsets.append(offsets[-1] + len(line) + 1)
+        removed, added, windows = [], [], []
+        # Relevant conditions can be outside both the raw change window and
+        # the page prefix. Keep them visible even when only the amount changed.
+        anchors = {pos for pos in positions if review_material.ELIGIBILITY.search(raw[pos])
+                   or review_material.RATE_HEADER.search(raw[pos])}
+        for tag, i, j, a, b in SequenceMatcher(None, before, after).get_opcodes():
+            if tag == "equal":
+                continue
+            removed.extend(before[i:j])
+            added.extend(after[a:b])
+            # Neighbouring facts may be thousands of source lines apart.
+            # Window each change in raw coordinates, anchoring a deletion on
+            # the surviving rows on either side. Merge only contiguous ranges.
+            anchors.update(positions[a:b] if a < b else positions[max(0, a - 1):a + 1])
+        for pos in sorted(anchors):
+            # Even a single neighbouring line can be a whole CMS page.
+            start = max(offsets[max(0, pos - 2)], offsets[pos] - REVIEW_CONTEXT_CHARS)
+            end = min(offsets[min(len(raw), pos + 3)], offsets[pos + 1] + REVIEW_CONTEXT_CHARS) - 1
+            if windows and start <= windows[-1][1] + 1:
+                windows[-1] = (windows[-1][0], max(windows[-1][1], end))
+            else:
+                windows.append((start, end))
+        if removed or added:
+            self.focus.setdefault(vendor_id, []).append(
+                {"url": page.final_url or page.url, "stype": page.stype,
+                 "removed": removed, "added": added,
+                 "contexts": [source[start:end] for start, end in windows]})
 
     def record_failure(self, key: str, today: str) -> None:
         """情报源抓取失败计数；连续达阈值后进入跳过窗口（到期自动放行重试一次）。"""
@@ -10811,14 +10834,15 @@ REVIEW_MANIFEST = "manifest.json"
 PACKET_HEADER = "[本地 AI 核查包]"
 
 
-def packet_header(vid: str) -> str:
+def packet_header(vid: str, revision: str) -> str:
     return (f"{PACKET_HEADER} vendor={vid} ｜ 证据引文必须逐字出自本文件"
-            "「【官方页面原文】」区，无事实变化输出 {{\"changed\": false}}")
+            "「【官方页面原文】」区。无论是否变更，都必须在答复 JSON 顶层加入 "
+            f'"packet_revision": "{revision}"。无变化时另填 "changed": false。')
 
 
 def build_review_prompt(intel: VendorIntel, focus: list | None = None, *,
                         evidence_by_url: dict[str, list[str]] | None = None) -> str:
-    """构造与 Gemini 核查完全一致的 prompt（档案 + 页面原文 + 输出格式）。
+    """复用远端核查的档案、原文和输出格式，本地包另附完整材料指纹。
 
     它同时就是**校验语料**：证据闸门只认这份文本里的逐字原文，
     本地 AI 与远端模型走的是同一道闸，没有第二套信任标准。
@@ -10834,14 +10858,14 @@ def build_review_prompt(intel: VendorIntel, focus: list | None = None, *,
     prof = get_provider_profile(intel.vendor_id, intel.brand, intel.homepage)
     return ai_review.build_user_prompt(intel.vendor_id, intel.brand, prof,
                                        get_guide_meta(intel.vendor_id), payload,
-                                       focus=focus, evidence_by_url=evidence_by_url)
+                                       focus=focus, evidence_by_url=evidence_by_url, local_packet=True)
 
 
 def export_review_packets(root: Path, prompts: dict[str, str],
-                          snapshots: "SnapshotState | None" = None) -> int:
+                          snapshots: "SnapshotState | None" = None, *, owner: dict | None = None) -> int:
     """把待核查厂商写成 .ai-review/packets/<vid>.prompt.md，返回份数。
 
-    带 snapshots 时同步登记导出日期和本地快照指纹，供追溯。
+    每次导出都生成新的材料版本，保留旧答复供核对，但不能再次应用。
     """
     if not prompts:
         return 0
@@ -10849,18 +10873,26 @@ def export_review_packets(root: Path, prompts: dict[str, str],
     out.mkdir(parents=True, exist_ok=True)
     manifest = read_packet_manifest(root)
     batch = Batch(root, "review-export")
+    if snapshots is None:
+        snapshots = SnapshotState(root)
     for vid, prompt in prompts.items():
-        batch.put(out / f"{vid}.prompt.md", packet_header(vid) + "\n\n" + prompt + "\n")
-        if snapshots is not None:
-            manifest[vid] = {
-                "digest": vendor_snapshot_digest(snapshots.entries, vid),
-                "exported": date.today().isoformat(),
-                "staged": snapshots.staged_snapshot(vid),
-            }
-    if snapshots is not None:
-        mpath = root / REVIEW_PACKET_DIR / REVIEW_MANIFEST
-        mpath.parent.mkdir(parents=True, exist_ok=True)
-        batch.put(mpath, json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
+        previous = manifest.get(vid, {})
+        entry = manifest[vid] = {
+            "digest": vendor_snapshot_digest(snapshots.entries, vid),
+            "exported": date.today().isoformat(),
+            "staged": snapshots.staged_snapshot(vid),
+        }
+        if owner or previous.get("owner"):
+            entry["owner"] = owner or previous["owner"]
+            if not owner:
+                entry["initial_revision"] = daily_facts.initial_revision(previous)
+        revision = daily_facts.fingerprint({"vendor": vid, "entry": entry, "prompt": prompt,
+                                            "export_id": uuid.uuid4().hex})
+        content = packet_header(vid, revision) + "\n\n" + prompt + "\n"
+        entry.update(packet_revision=revision, prompt_sha256=hashlib.sha256(content.encode()).hexdigest())
+        batch.put(out / f"{vid}.prompt.md", content)
+    mpath = root / REVIEW_PACKET_DIR / REVIEW_MANIFEST
+    batch.put(mpath, json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
     batch.commit()
     return len(prompts)
 
@@ -10911,6 +10943,10 @@ def run_local_review(root: Path, changed_map: dict, intel_by_id: dict,
     accepted: dict[str, dict] = {}
     pdir = root / REVIEW_PACKET_DIR / "packets"
     manifest = read_packet_manifest(root)
+    daily = (root / daily_facts.START).is_file() or any("owner" in entry for entry in manifest.values())
+    if daily:
+        owner = daily_facts.read_owner(root, None, "agent")
+        report = daily_facts.read_report(root, owner)
     for vid in sorted(changed_map):
         patch_file = pdir / f"{vid}.json"
         intel = intel_by_id.get(vid)
@@ -10919,6 +10955,8 @@ def run_local_review(root: Path, changed_map: dict, intel_by_id: dict,
             snapshots.rollback_vendor(vid)
             continue
         try:
+            if daily and not daily_facts.matches(manifest.get(vid, {}), vid, owner, report, pdir):
+                raise ai_review.AiReviewError("核查包与本轮任务或原文不匹配")
             if intel is None:
                 raise ai_review.AiReviewError(f"{vid} 不在本次巡检清单")
             evidence_by_url: dict[str, list[str]] = {}
@@ -10928,16 +10966,20 @@ def run_local_review(root: Path, changed_map: dict, intel_by_id: dict,
                 raise ai_review.AiReviewError("无可用官方页正文")
             originals[vid] = patch_file.read_bytes()
             data = ai_review.parse_json_loose(originals[vid].decode("utf-8"))
+            exported_state = manifest.get(vid, {})
+            revision = exported_state.get("packet_revision")
+            if not isinstance(revision, str) or not re.fullmatch("[0-9a-f]{64}", revision) or data.get("packet_revision") != revision:
+                raise ai_review.AiReviewError("答复缺少当前 packet_revision，请按最新核查包重新核查")
+            exported = (pdir / f"{vid}.prompt.md").read_bytes()
+            header, _, exported_prompt = exported.decode("utf-8").partition("\n\n")
+            if (hashlib.sha256(exported).hexdigest() != exported_state.get("prompt_sha256")
+                    or header != packet_header(vid, revision)):
+                raise ai_review.AiReviewError("核查包与导出材料不一致")
             patch = ai_review.validate_patch(data, evidence_by_url)
-            if not patch["changed"]:
-                exported = (pdir / f"{vid}.prompt.md").read_text(encoding="utf-8")
-                header, _, exported_prompt = exported.partition("\n\n")
-                exported_state = manifest.get(vid)
-                if (header != packet_header(vid)
-                        or exported_prompt.rstrip("\n") != prompt.rstrip("\n")
-                        or not isinstance(exported_state, dict)
-                        or exported_state.get("staged") != snapshots.staged_snapshot(vid)):
-                    raise ai_review.AiReviewError("核查材料已有变化，请重新导包核查")
+            # commit_vendor advances every page, including those not cited in the patch.
+            if (exported_prompt.rstrip("\n") != prompt.rstrip("\n")
+                    or exported_state.get("staged") != snapshots.staged_snapshot(vid)):
+                raise ai_review.AiReviewError("核查材料已有变化，请重新导包核查")
             accepted[vid] = patch
         except (ai_review.AiReviewError, OSError, ValueError) as exc:
             print(f"      [local-reject] {vid}: {exc}", file=sys.stderr)
@@ -10947,13 +10989,16 @@ def run_local_review(root: Path, changed_map: dict, intel_by_id: dict,
     if not accepted:
         return {}
     batch = Batch(root, "review-apply")
+    prepared = {} if patches else None
     if patches:
-        adopt_patches(root, patches, intel_by_id, batch=batch)
+        adopt_patches(root, patches, intel_by_id, batch=batch, prepared=prepared)
     for vid in accepted:
         snapshots.commit_vendor(vid)
         snapshots.mark_reviewed(vid)
         snapshots.changed_pages.pop(vid, None)
     snapshots.save(set(accepted), full_run=False, batch=batch)
+    if daily:
+        results = daily_facts.result_digests(root, snapshots, accepted, prepared)
     if set(accepted).intersection(manifest):
         for vid in accepted:
             manifest.pop(vid, None)
@@ -10962,6 +11007,9 @@ def run_local_review(root: Path, changed_map: dict, intel_by_id: dict,
     for vid in accepted:
         patch_file = pdir / f"{vid}.json"
         batch.put(patch_file.with_suffix(".json.applied"), originals[vid])
+        if daily:
+            receipt = daily_facts.receipt(owner, report["packets"][vid], originals[vid], results[vid])
+            batch.put(patch_file.with_suffix(".receipt"), json.dumps(receipt, sort_keys=True) + "\n")
         batch.remove(patch_file, expected=originals[vid])
     batch.commit()
     if patches:
@@ -10976,7 +11024,7 @@ def run_local_review(root: Path, changed_map: dict, intel_by_id: dict,
     return patches
 
 
-def adopt_patches(root: Path, ai_patches: dict, intel_by_id: dict, *, batch=None) -> int:
+def adopt_patches(root: Path, ai_patches: dict, intel_by_id: dict, *, batch=None, prepared=None) -> int:
     """把过闸补丁写入 overlay、标记变更、追加变更日志（远端与本地核查共用）。
 
     原样从 main 的 Gemini 分支抽出——两条通道若各写一份，漂移只是时间问题。
@@ -10997,7 +11045,10 @@ def adopt_patches(root: Path, ai_patches: dict, intel_by_id: dict, *, batch=None
     own_batch = batch is None
     if own_batch:
         batch = Batch(root, "review")
-    batch.put(overlay_path, ai_review.prepare_patches(overlay_path, ai_patches))
+    payload = ai_review.prepare_patches(overlay_path, ai_patches)
+    batch.put(overlay_path, payload)
+    if prepared is not None:
+        prepared.update(json.loads(payload))
     n_cl = append_intel_changelog(root / CHANGELOG_MD, datetime.now().strftime("%Y-%m-%d"),
                                   changelog_entries, batch=batch)
     report = [f"{vid}: {p['summary']}" for vid, p in ai_patches.items()]
@@ -12504,6 +12555,15 @@ def main(args, root):
             forced_review.add(vid)
     ai_patches: dict[str, dict] = {}
     ai_aborted = False
+    fact_requested = set(changed_map)
+    daily_owner = None
+    if not disk_only and os.environ.get("DAILY_FACT_REPORT_PATH"):
+        daily_owner = daily_facts.read_owner(root, os.environ.get("REFRESH_BASE", ""),
+                                             "agent" if args.review_export else "ci")
+        if not daily_owner:
+            raise ValueError("巡检起始记录与当前运行不匹配")
+    fact_reviewed: set[str] = set()
+    fact_held: set[str] = set()
     if changed_map:
         n_change = len(changed_map) - len(forced_review)
         bits = []
@@ -12520,7 +12580,8 @@ def main(args, root):
                 prompt = build_review_prompt(intel, snapshots.focus.get(vid)) if intel else ""
                 if prompt:
                     prompts[vid] = prompt
-            n = export_review_packets(root, prompts, snapshots)
+            n = export_review_packets(root, prompts, snapshots, owner=daily_owner)
+            fact_held.update(set(changed_map) - set(prompts))
             # 导出 ≠ 核查：全部排队厂商保留旧快照，核查入库后哈希才前进，
             # 否则队列会静默溜走。
             for vid in list(changed_map):
@@ -12537,7 +12598,6 @@ def main(args, root):
             for intel in intel_list:
                 snapshots.commit_vendor(intel.vendor_id)
         else:
-            import os
             import ai_review
             try:
                 backend = ai_review.resolve_backend()
@@ -12569,6 +12629,7 @@ def main(args, root):
                         if p.ok and p.text.strip() and p.stype not in NEWS_TYPES
                     ]
                     if not payload:
+                        fact_held.add(vid)
                         snapshots.rollback_vendor(vid)
                         continue
 
@@ -12607,6 +12668,7 @@ def main(args, root):
                         continue
                     consecutive_errors = 0
                     reviewed.append(vid)
+                    fact_reviewed.add(vid)
                     if patch.get("changed"):
                         ai_patches[vid] = patch
                         print(f"      [ai-update] {intel.brand}：{patch['summary']}")
@@ -12627,8 +12689,9 @@ def main(args, root):
                     news_md_path.read_text(encoding="utf-8"))
             snapshots.update_news_pages(intel_list, full_run=not args.only)
         batch = Batch(root, "review-auto") if ai_patches else None
+        prepared = {} if ai_patches else None
         if ai_patches:
-            adopt_patches(root, ai_patches, intel_by_id, batch=batch)
+            adopt_patches(root, ai_patches, intel_by_id, batch=batch, prepared=prepared)
         state_changed = snapshots.save({v.vendor_id for v in intel_list},
                                        full_run=not args.only, batch=batch)
         if batch is not None:
@@ -12636,6 +12699,19 @@ def main(args, root):
             reload_overrides()
         if state_changed:
             print(f"      快照状态已更新：{SNAPSHOT_STATE}")
+        if daily_owner:
+            report = {**daily_owner,
+                      "requested": sorted(fact_requested), "reviewed": sorted(fact_reviewed),
+                      "held": sorted(fact_held),
+                      "unresolved": sorted(fact_requested - fact_reviewed - fact_held)}
+            if args.review_export:
+                manifest = read_packet_manifest(root)
+                report["packets"] = {vid: daily_facts.fingerprint(manifest[vid]) for vid in report["unresolved"]}
+            else:
+                report["results"] = daily_facts.result_digests(root, snapshots, fact_reviewed, prepared)
+            path = Path(os.environ["DAILY_FACT_REPORT_PATH"])
+            path.parent.mkdir(parents=True, exist_ok=True)
+            _atomic_write_text(path, json.dumps(report, ensure_ascii=False, indent=2) + "\n")
 
     # 自建 RSS 的对外前缀：README 与博客总表都要引用订阅地址，必须在渲染之前解析
     # （CI 里由 GITHUB_REPOSITORY 推导 Pages 地址）。feeds_dir 已在 [2/4] 前算好。

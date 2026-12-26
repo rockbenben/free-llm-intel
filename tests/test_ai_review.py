@@ -758,8 +758,10 @@ class TestLocalReviewChannel(unittest.TestCase):
         self.assertEqual(out, {})
         self.assertEqual(snaps.changed_pages, {},
                          "缺包：哈希不前进（排队靠下次重抓，本地不 commit 即保留旧哈希）")
+        crawler_llm_intel.export_review_packets(self.root, {"demo_vid": crawler_llm_intel.build_review_prompt(self.intel)}, snaps)
         # 臆造证据：拒绝并保持排队
         (d / "demo_vid.json").write_text(_json.dumps({
+            "packet_revision": crawler_llm_intel.read_packet_manifest(self.root)["demo_vid"]["packet_revision"],
             "changed": True, "summary": "s",
             "fields": {"free_quota": "每月 200 万 tokens"},
             "evidence": [{"url": "https://p.example/pricing",
@@ -772,6 +774,7 @@ class TestLocalReviewChannel(unittest.TestCase):
         self.assertEqual(out, {}, "证据无法逐字命中必须被闸门拒绝")
         # 逐字真证据：通过并改名 .applied
         (d / "demo_vid.json").write_text(_json.dumps({
+            "packet_revision": crawler_llm_intel.read_packet_manifest(self.root)["demo_vid"]["packet_revision"],
             "changed": True, "summary": "补充限速说明",
             "fields": {"free_quota": "每月 100 万 tokens，仅限非商用"},
             "evidence": [{"url": "https://p.example/pricing",
@@ -845,13 +848,13 @@ class TestPacketRevalidation(unittest.TestCase):
         page = crawler_llm_intel.PageResult(
             url="https://p.example/pricing", stype="pricing", ok=True,
             final_url="https://p.example/pricing",
-            text=TestLocalReviewChannel.PAGE, title="Pricing",
+            text=TestLocalReviewChannel.PAGE, title="",
             # 快照资格只认 requests 阶段的这两个字段：不填的话厂商压根没有
             # 快照条目，指纹退化成恒定的空摘要，「一致」证明不了任何事。
             snapshot_text=TestLocalReviewChannel.PAGE, snapshot_ok=True)
         self.snaps = crawler_llm_intel.SnapshotState(self.root)
         intel = crawler_llm_intel.VendorIntel(
-            vendor_id="demo_vid", brand="Demo", homepage="https://p.example",
+            vendor_id="demo_vid", brand="Demo", homepage="",
             products=[], intel_pages=[page])
         self.snaps.stage_vendor("demo_vid", intel)
         self.snaps.commit_vendor("demo_vid")
@@ -867,11 +870,11 @@ class TestPacketRevalidation(unittest.TestCase):
         # 这个断裂盖掉了，测试全绿而通道在真实数据上 100% 被拒。
         d = self.root / crawler_llm_intel.REVIEW_PACKET_DIR / "packets"
         d.mkdir(parents=True)
+        self.snaps.stage_vendor("demo_vid", intel)
         crawler_llm_intel.export_review_packets(
-            self.root,
-            {"demo_vid": "【当前生效档案】\n{}\n【官方页面原文】\n"
-                         + TestLocalReviewChannel.PAGE}, self.snaps)
+            self.root, {"demo_vid": crawler_llm_intel.build_review_prompt(intel)}, self.snaps)
         (d / "demo_vid.json").write_text(json.dumps({
+            "packet_revision": crawler_llm_intel.read_packet_manifest(self.root)["demo_vid"]["packet_revision"],
             "changed": True, "summary": "补充限速说明",
             "fields": {"free_quota": "每月 100 万 tokens，仅限非商用"},
             "evidence": [{"url": "https://p.example/pricing",
@@ -880,6 +883,27 @@ class TestPacketRevalidation(unittest.TestCase):
 
     def tearDown(self):
         self.tmp.cleanup()
+
+    def test_reexport_even_identical_material_requires_new_changed_answer(self):
+        c = crawler_llm_intel
+        directory = self.root / c.REVIEW_PACKET_DIR / "packets"
+        packet = directory / "demo_vid.json"
+        old = packet.read_bytes()
+        prompt = packet.with_suffix(".prompt.md").read_text(encoding="utf-8").split("\n\n", 1)[1].rstrip("\n")
+        c.export_review_packets(self.root, {"demo_vid": prompt}, self.snaps)
+        page = c.PageResult(url=self.grouped["demo_vid"][0]["url"], stype="pricing", ok=True,
+                            text=TestLocalReviewChannel.PAGE, snapshot_text=TestLocalReviewChannel.PAGE,
+                            snapshot_ok=True)
+        def apply():
+            return c.apply_review_packets(self.root, self.snaps, self.vendors, self.grouped,
+                                          lambda *_: c.VendorIntel("demo_vid", "Demo", "", [], intel_pages=[page]))
+        self.assertEqual(apply(), set())
+        self.assertEqual(packet.read_bytes(), old)
+        self.assertFalse(packet.with_suffix(".json.applied").exists())
+        self.assertFalse(self.snaps.reviews)
+        revision = c.read_packet_manifest(self.root)["demo_vid"]["packet_revision"]
+        packet.write_text(json.dumps({**json.loads(old), "packet_revision": revision}), encoding="utf-8")
+        self.assertEqual(apply(), {"demo_vid"})
 
     def test_review_replay_does_not_duplicate_evidence_or_lose_pending_patch(self):
         import state_transaction as tx
@@ -1006,7 +1030,7 @@ class TestReviewChannelHardening(unittest.TestCase):
         snaps = crawler_llm_intel.SnapshotState(self.root)
         changed = snaps.stage_vendor(vid, self._intel(self.NEW_TEXT))
         self.assertTrue(changed, "页面文本变化必须被检出")
-        prompt = ("【当前生效档案】\n{}\n【官方页面原文】\n" + self.NEW_TEXT)
+        prompt = crawler_llm_intel.build_review_prompt(self._intel(self.NEW_TEXT), snaps.focus.get(vid))
         crawler_llm_intel.export_review_packets(self.root, {vid: prompt}, snaps)
         snaps.rollback_vendor(vid)
         snaps.save({vid}, full_run=True)
@@ -1014,6 +1038,7 @@ class TestReviewChannelHardening(unittest.TestCase):
         # 填包：证据逐字出自新页面原文
         d = self.root / crawler_llm_intel.REVIEW_PACKET_DIR / "packets"
         (d / f"{vid}.json").write_text(json.dumps({
+            "packet_revision": crawler_llm_intel.read_packet_manifest(self.root)[vid]["packet_revision"],
             "changed": True, "summary": "额度翻倍",
             "fields": {"free_quota": "每月 200 万 tokens"},
             "evidence": [{"url": "https://p.example/pricing",
@@ -1042,13 +1067,14 @@ class TestReviewChannelHardening(unittest.TestCase):
         snaps.save({vid}, full_run=True)
         snaps = crawler_llm_intel.SnapshotState(self.root)
         snaps.stage_vendor(vid, self._intel(self.NEW_TEXT))
-        prompt = ("【当前生效档案】\n{}\n【官方页面原文】\n" + self.NEW_TEXT)
+        prompt = crawler_llm_intel.build_review_prompt(self._intel(self.NEW_TEXT), snaps.focus.get(vid))
         crawler_llm_intel.export_review_packets(self.root, {vid: prompt}, snaps)
         d = self.root / crawler_llm_intel.REVIEW_PACKET_DIR / "packets"
         # 上一轮采纳的残留：第二次过闸时目标文件已存在
         (d / f"{vid}.json.applied").write_text('{"changed": false}',
                                                encoding="utf-8")
         (d / f"{vid}.json").write_text(json.dumps({
+            "packet_revision": crawler_llm_intel.read_packet_manifest(self.root)[vid]["packet_revision"],
             "changed": True, "summary": "额度翻倍",
             "fields": {"free_quota": "每月 200 万 tokens"},
             "evidence": [{"url": "https://p.example/pricing",
@@ -1178,7 +1204,8 @@ class TestReviewChannelHardening(unittest.TestCase):
         snaps.stage_vendor(vid, intel)
         c.export_review_packets(self.root, {vid: c.build_review_prompt(intel)}, snaps)
         packet = self.root / c.REVIEW_PACKET_DIR / "packets/demo_vid.json"
-        packet.write_bytes(b'{"changed":false}')
+        reply = json.dumps({"changed": False, "packet_revision": c.read_packet_manifest(self.root)[vid]["packet_revision"]}).encode()
+        packet.write_bytes(reply)
         publish = tx.atomic_write_bytes
 
         def fail(target, data):
@@ -1192,7 +1219,7 @@ class TestReviewChannelHardening(unittest.TestCase):
         tx.recover(self.root)
         self.assertIn(vid, c.SnapshotState(self.root).reviews)
         self.assertFalse(packet.exists())
-        self.assertEqual(packet.with_suffix(".json.applied").read_bytes(), b'{"changed":false}')
+        self.assertEqual(packet.with_suffix(".json.applied").read_bytes(), reply)
         tx.check_clean(self.root)
 
     def test_local_no_change_requires_matching_current_material(self):
@@ -1204,7 +1231,8 @@ class TestReviewChannelHardening(unittest.TestCase):
             self.root, {vid: crawler_llm_intel.build_review_prompt(intel)}, snaps)
         d = self.root / crawler_llm_intel.REVIEW_PACKET_DIR / "packets"
         packet = d / f"{vid}.json"
-        packet.write_text('{"changed": false}', encoding="utf-8")
+        revision = crawler_llm_intel.read_packet_manifest(self.root)[vid]["packet_revision"]
+        packet.write_text(json.dumps({"changed": False, "packet_revision": revision}), encoding="utf-8")
         # 本轮仍可抓到页面，但「无变化」判断来自较旧的材料。
         self.assertEqual(crawler_llm_intel.apply_review_packets(
             self.root, snaps, self.vendors, self.grouped,

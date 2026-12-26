@@ -59,7 +59,7 @@ def _current(path):
 
 _ALLOWED = re.compile(
     r"profile_overrides\.json|llm-intel-state\.json|llm-intel-changelog\.md|\.ai-changed|"
-    r"\.ai-review/(?:manifest\.json|packets/[\w.-]+\.(?:prompt\.md|json|json\.applied))|"
+    r"\.ai-review/(?:manifest\.json|packets/[\w.-]+\.(?:prompt\.md|json|json\.applied|receipt))|"
     r"docs/feeds/bodies\.json|docs/articles/[\w.-]+/[\w.-]+\.md|llm-news/[\w.-]+\.md"
 )
 
