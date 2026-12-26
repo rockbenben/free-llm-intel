@@ -114,6 +114,16 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - name: Record daily owner and base
+        run: |
+          base="$(git rev-parse HEAD)"
+          mode=agent
+          if [ "$REFRESH_AI_API_ENABLED" = true ]; then mode=ci; fi
+          echo "REFRESH_BASE=$base" >> "$GITHUB_ENV"
+          echo "REFRESH_MODE=$mode" >> "$GITHUB_ENV"
+          mkdir -p .runtime-state
+          printf '{"base":"%s","mode":"%s","run_id":"%s","run_attempt":"%s"}\n' "$base" "$mode" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > .runtime-state/daily-start.json
+
       - name: Setup Python
         uses: actions/setup-python@v7
         with:
@@ -172,6 +182,7 @@ jobs:
       # 宁可不提交，也不拿大面积「解析失败」的 README 覆盖上一轮健康产物。
       - name: Run intel crawler
         env:
+          DAILY_FACT_REPORT_PATH: .runtime-state/daily-facts.json
           OPENAI_API_KEY: ${{ vars.REFRESH_AI_API_ENABLED == 'true' && secrets.OPENAI_API_KEY || '' }}
           GEMINI_API_KEY: ${{ vars.REFRESH_AI_API_ENABLED == 'true' && secrets.GEMINI_API_KEY || '' }}
           # 未设置时走代码默认（见 ai_review）
@@ -193,7 +204,7 @@ jobs:
             if [ ! -f .ai-review/manifest.json ]; then printf '{}\n' > .ai-review/manifest.json; fi
           fi
 
-      # 同一 run 的公开官方证据和快照清单，供本地 Dot 核查；不提交临时包或凭据。
+      # 同一 run 的公开官方证据和快照清单，供已授权的 Agent 核查；不提交临时包或凭据。
       - name: Export local fact review packets
         if: env.REFRESH_AI_API_ENABLED != 'true'
         uses: actions/upload-artifact@v7
@@ -214,17 +225,39 @@ jobs:
       # 刻意不传 --allow-browser：SPA/反爬页记 fetch_failed，由本地 `--fetch-bodies --allow-browser` 回捞。
       # 增强层，失败不挡提交；写坏的产物由 Verify 拦下。
       - name: Fetch article bodies (incremental)
+        id: fetch_bodies
         continue-on-error: true
         run: python refresh_budget.py required python crawler_llm_intel.py --fetch-bodies
+
+      # 仅对本轮新增/变化的 fetch_failed 做一次受控浏览器回捞；不重抓历史失败库。
+      - name: Retry this run's new body failures
+        run: |
+          python -m ops.daily_review retry-keys --base "$REFRESH_BASE" --mode "$REFRESH_MODE" --output .runtime-state/retry-keys.json
+          if [ "$(cat .runtime-state/retry-keys.json | tr -d '[:space:]')" != '[]' ]; then
+            python refresh_budget.py optional python crawler_llm_intel.py --fetch-bodies --fetch-keys-file .runtime-state/retry-keys.json --allow-browser --ignore-body-retry
+          fi
+
+      - name: Reuse verified original-source decisions
+        run: python -m ops.daily_review prepare --base "$REFRESH_BASE" --mode "$REFRESH_MODE" --output .runtime-state/daily-prepared.json
+
+      - name: Capture shared review plan
+        run: python -m ops.daily_review plan --base "$REFRESH_BASE" --mode "$REFRESH_MODE" --output .runtime-state/daily-plan.json
 
       # 正文只调用 Luna。缺 Key、超限或校验失败的整篇仍为 pending。
       - name: Translate new bodies (Luna)
         if: env.REFRESH_AI_API_ENABLED == 'true'
-        continue-on-error: true
         env:
           OPENAI_API_KEY: ${{ vars.REFRESH_AI_API_ENABLED == 'true' && secrets.OPENAI_API_KEY || '' }}
           AI_BODIES_LIMIT: ${{ vars.AI_BODIES_LIMIT || '0' }}
         run: python refresh_budget.py translate python crawler_llm_intel.py --ai-bodies --ai-bodies-limit "$AI_BODIES_LIMIT"
+
+      - name: Review article categories and offer summaries (AI)
+        if: env.REFRESH_AI_API_ENABLED == 'true'
+        env:
+          OPENAI_API_KEY: ${{ vars.REFRESH_AI_API_ENABLED == 'true' && secrets.OPENAI_API_KEY || '' }}
+          GEMINI_API_KEY: ${{ vars.REFRESH_AI_API_ENABLED == 'true' && secrets.GEMINI_API_KEY || '' }}
+          AI_REVIEW_MODEL: ${{ vars.AI_REVIEW_MODEL }}
+        run: python refresh_budget.py required python -m ops.daily_review ai --base "$REFRESH_BASE" --mode ci --output .runtime-state/daily-ai-result.json
 
       - name: Recover interrupted state updates before QC
         run: python state_transaction.py --recover
@@ -239,7 +272,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ vars.REFRESH_AI_API_ENABLED == 'true' && secrets.GEMINI_API_KEY || '' }}
           SCORE_ARTICLES_LIMIT: ${{ vars.SCORE_ARTICLES_LIMIT || '120' }}
-        run: python refresh_budget.py optional python crawler_llm_intel.py --score-articles --score-limit "$SCORE_ARTICLES_LIMIT"
+        run: python refresh_budget.py optional python crawler_llm_intel.py --score-articles --score-daily --score-limit "$SCORE_ARTICLES_LIMIT"
 
       # 只策展尚未冻结在 digest_curations.json 的已结束周期；无 Key 或异常不阻断。
       - name: Curate closed digests (AI)
@@ -257,6 +290,34 @@ jobs:
         env:
           FEEDS_BASE: ${{ vars.FEEDS_BASE }}
         run: python crawler_llm_intel.py --render-only --feeds-base "$FEEDS_BASE"
+
+      - name: Check entire AI batch before publication
+        if: env.REFRESH_AI_API_ENABLED == 'true'
+        env:
+          FETCH_OUTCOME: ${{ steps.fetch_bodies.outcome }}
+        run: |
+          if [ "$FETCH_OUTCOME" != success ]; then
+            echo "::error::Article fetch process failed; cannot certify an entire AI batch."
+            exit 1
+          fi
+          python -m ops.daily_review check --base "$REFRESH_BASE" --mode ci --output .runtime-state/daily-result.json
+
+      - name: Export run ownership and review state
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: daily-handoff-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .runtime-state/daily-start.json
+            .runtime-state/daily-plan.json
+            .runtime-state/daily-prepared.json
+            .runtime-state/daily-facts.json
+            .runtime-state/daily-ai-result.json
+            .runtime-state/daily-result.json
+            .runtime-state/daily-review-holds.json
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 7
 
       # 跑全部用例（ci_suite 从全量推导），校验即将提交的新产物，失败即拦住提交。
       - name: Verify generated artifacts and invariants
@@ -278,6 +339,8 @@ jobs:
             if [ -e "$p" ]; then git add "$p"; fi
           done
           if [ -f digest_curations.json ]; then git add digest_curations.json; fi
+          if [ -f ops/news-kinds.json ]; then git add ops/news-kinds.json; fi
+          if [ -f free_api_summaries_en.json ]; then git add free_api_summaries_en.json; fi
           if [ -f digest_scores.json ]; then git add digest_scores.json; fi
           if [ -f llm-intel-changelog.md ]; then git add llm-intel-changelog.md; fi
           if git diff --cached --quiet; then

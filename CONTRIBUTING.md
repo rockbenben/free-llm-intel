@@ -186,10 +186,39 @@ Fork 后从 `main` 的 `docs/` 发布 GitHub Pages，检查 `docs/CNAME`。订�
 
 `gemini-3.1-flash-lite → gemini-3.8-flash → gemini-3.7-flash → gemini-3.6-flash → gemini-3.5-flash → gemini-2.5-flash → gemini-3.5-flash-lite → gemini-2.5-flash-lite`
 
-正文默认由 Luna 翻译，不使用 Gemini。缺密钥、额度耗尽或服务不可用时直接走 Google 机翻。长文分块验收，任一块失败则整篇留待机翻。设置 `AI_BODIES_LIMIT` 限制每轮尝试篇数（默认 0，不限），巡检通过临时清单 `MT_FALLBACK_PATH` 仅将失败项交给 Google 机翻。受篇数或时间限制未轮到的文章留给下轮 Luna。没有核查 Key 仍可更新新闻。排障时区分抓取冷却 `[source-skip]`、核查冷却 `[ai-cooldown]`、额度耗尽 `[ai-quota]` 和服务故障 `[ai-outage]`。
+正文默认由 Luna 整篇翻译，不使用 Gemini。依据 [GPT-6 Luna 官方模型文档](https://developers.openai.com/api/docs/models/gpt-6-luna)，上下文 1,050,000 tokens、最大输出 128,000 tokens。每次输入完整原文，按原文体量配置输出预算，仅在接口明确返回输出长度限制时以模型最大输出额度重试同一整篇，不按字符数或段落拆分。仍超出真实能力、缺密钥、额度耗尽或服务不可用则整篇保留待译，不发布残篇、不自动回退机翻。设置 `AI_BODIES_LIMIT` 限制本轮尝试篇数（默认 0，不限）。代码、链接、图片和标题结构必须完整校验。必要时由获授权的 Agent 使用足够上下文的模型完成全文。手动机翻命令独立存在，不属于每日精译流程。
 
 ### 搜索与引用入口
 
-静态免费 API 对比页由同一份厂商档案生成，要求明确的 model_api、免费 tier、核查日期及官方证据链接；免绑卡需要 no_card 明确为真，常设视图只包含 permanent/recurring。付费订阅附带额度、仅自托管或非推理权益不计入精选，证据不足留在完整档案。英文页共享分类和官方链接；free_api_summaries_en.json 保存 Dot 精译的短摘要与精确中文源；原文改变时隐藏旧译。常设视图及 llms-full.txt 使用同文件内单独的 recurring 中英摘要，以 recurring_source_sha 绑定实际权益字段；不可复用混合厂商摘要，源字段变化时只显示待复核提示及厂商档案/官方链接，核对后更新源指纹和双语摘要。
+静态免费 API 对比页由同一份厂商档案生成，要求明确的 model_api、免费 tier、核查日期及官方证据链接；免绑卡需要 no_card 明确为真，常设视图只包含 permanent/recurring。付费订阅附带额度、仅自托管或非推理权益不计入精选，证据不足留在完整档案。英文页共享分类和官方链接；free_api_summaries_en.json 保存 Agent 精译的短摘要与精确中文源；原文改变或关键数量、单位、周期、适用范围不匹配时隐藏旧译。单独修改或删除短译也会触发发布校验。短译按条款将用量与适用型号、服务、单位和周期一起核对，区分充值门槛与赠金、开户赠额与总上限。逐项保留数量上下限、日期、模型限免、地域及排除范围、限定用途、账号共享范围、领取方式、付费及实名条件。绑卡、添加付款方式与身份验证须区分必需、可选和可替代的要求。常设视图及 llms-full.txt 使用同文件内单独的 recurring 中英摘要，以 recurring_source_sha 绑定实际权益字段；不可复用混合厂商摘要，源字段变化时只显示待复核提示及厂商档案/官方链接，核对后更新源指纹和双语摘要。
 
 维护 canonical、互惠 hreflang、sitemap 和可直接抓取的 HTML，保留全文阅读器 noindex 与原始 articles 抓取限制。机器人搜索与训练权限分开，不以训练开放换取搜索排名。IndexNow 工作流以 main GitHub Pages 成功部署事件为触发，比较前后发布提交的 canonical 页面变化，并等待真实 EdgeOne 自定义域名 sitemap 内容指纹匹配；配置 INDEXNOW_KEY 与站点根目录公开验证文件后启用。无变化或未配置时跳过。
+
+
+## 每日双模式流水线
+
+Agent 模式不限定执行器或计算机：任何获授权的云端或本地 Agent 均可按同一执行契约处理。
+
+只有一个总开关：GitHub Actions 仓库变量 `REFRESH_AI_API_ENABLED`。每轮启动固定执行者、巡检前 main 提交 SHA、run ID 和 attempt，不根据中途改变的变量重新选择执行者。两种模式共享证据规则、增量候选和发布验收。
+
+| 阶段 | AI API 关闭（默认） | AI API 开启 |
+|---|---|---|
+| 巡检、归档、抓取、规则清洗、日期检查 | CI | CI |
+| 厂商事实核查 | CI 导出官方证据包；Agent 核查并应用 | CI 已配置的 AI 后端核查并通过同一道证据闸门 |
+| 新稿全文精译、资讯分类、权益英文及常设摘要、周月报策展 | Agent | CI AI 后端 |
+| 生成、QC、完整性检查与发布 | Agent 验收后单次提交；CI 只提交巡检输入 | CI 完整批次验收后单次提交 |
+
+分类缺少可核实的原文时，CI 只对台账已确认的不可达、付费墙和目录页登记来源暂缓。临时抓取失败、台账缺失或正文身份不符需要重试或人工核实，完整性检查会保留未完成项。本轮的抓取失败独立于分类队列检查，避免只有台账状态变化时漏报。
+
+- CI 将本轮 `daily-start.json`、`daily-plan.json`、`daily-facts.json` 及（AI 模式）`daily-result.json` 保存在 `daily-handoff-<run_id>-<attempt>`；关闭时另有同轮 `intel-review-packets-<run_id>-<attempt>`。只采用确切 run/attempt 的成功结果，不把跳过的绿色任务视为完成。CI AI 模式失败不是自动切换到 Agent 的授权。
+- Agent 在已授权工作区（云端或本地）的 main 分支，确认无未提交或独立本地提交，fetch 后仅 fast-forward；检查远端已包含本轮巡检产物及起始 SHA。将同轮 `daily-start.json` 和 `daily-facts.json` 原样放入 `.runtime-state/`，将证据包的 manifest 与 packets 放入 `.ai-review/`。核对起始 SHA、模式、run ID、attempt 和初始任务清单后，按 [AI 核查](#ai-核查) 填答并执行 `--review-apply`。若环境提供 `GITHUB_RUN_ID` 与 `GITHUB_RUN_ATTEMPT`，须对应本次巡检。
+- 应用成功时同步写入 `<id>.json.applied` 和 `<id>.receipt`，验收前保留两者。每个导出的厂商都要有同轮回执或仍在清单中且有匹配当前指纹的暂缓理由。单厂商重新导包沿用本轮任务身份，原答复和原暂缓理由均失效。旧答复文件仅供对照，须根据新材料重新核查后填写。验收后将本轮交接文件移出工作目录，避免影响独立核查或下一轮巡检。
+- 先执行 `python -m ops.daily_review prepare --base <巡检前完整SHA> --mode agent|ci`（不用模型）。它只在 Git 基线分类决定完整指纹有效、同一官方英文原文逐字一致、同一索引身份/标题/日期未变且仅中文稿发生变化时，机械继承已有分类，绝不依靠关键词把新内容标为已审核。CI 在精译后自动再做一次；Agent 精译完、开始分类前也再执行。其他分类必须逐篇读官方正文，多篇可分批，但每篇读取完整原文。摘要严格复用同一来源指纹，事实巡检已用页面哈希和已审快照过滤变化；不得用泛化的标题、品牌或相似度替代事实核查。
+- 日常 AI 预评分使用 `--score-articles --score-daily`，只覆盖当前未结束和仍需策展的已结束周/月（包括与已冻结期重叠的文章）；已冻结且不属于任何待策展期的文章无需补评分。手动按时期重评仍可用原参数。新内容的重要性排序和策展本身的质量标准不变。
+- 用 `python -m ops.daily_review plan --base <巡检前完整SHA> --mode agent|ci` 查看共同增量清单。按官方原文核对日期；原生中文保留原文，英文完整精译，不改来源 URL/GUID/代码与事实；新增失败正文逐条回捞。仅官方原文真正不可获得的条目可暂缓，运行中断、模型超限和缺凭据不能作为证据暂缓。没有证据不要推断。
+- 资讯分类按 [订阅与阅读](#订阅与阅读) 的统一规则，写入 `ops/news-kinds.json`，绑定正文指纹及官方 URL。重要模型、能力、研究和可执行经验为精选，服务公告、企业动态保留供关注订阅。
+- 英文权益摘要及常设权益双语摘要写入 `free_api_summaries_en.json`。新增或改写 `recurring` 时同时保存 `source_sha256`、`quote`、`zh` 和 `en`。两种执行模式都要在 `quote` 中逐字引用明确给出免费权益的完整句子或独立条款。中英文都要保留适用人群、指定模型及其限制方向，同时核对前置条件和档位说明。超额单价或独立赠金与资格写在同一句时，资格仍须保留。须先缴押金或支付订阅费才能使用的权益不能标作常设免费。相邻条款中明确指向同一套餐的标价与准入条件要一起核对，即使后半句改以免费额度作主语也要保留它对该套餐的依赖。转折后省略主语的强制要求仍归于前述套餐。注册或验证要求与订阅条件分别核对。中英文常设摘要和短译共用资格校验。明确的绑卡、实名和限定用途不可省略或颠倒，免绑卡档案不得声称必须绑卡。明确免订阅的说明和独立定价的其他套餐不能给免费档增加限制。后文重新提及免费档时，即使只用逗号分隔，也要保留该档的期限和资格条件。仅沿用基线中已生效且未改动的旧摘要时可缺少引文。
+- 双语摘要须保留适用模型、用户范围、数字、数量级、单位及周期。充值是使用前提时不能写成无条件免费，独立充值赠金不计入常设额度。核对同一模型和同一额度的有效期及限制。试用、注册送额、重置时间、限流和计数规则不足以证明常设权益。未明确不限量时不得承诺无限使用。多种计费周期或限制范围不清时先核实，不能用暂缓记录放行错误摘要。
+- Agent 完成所有可取得原文的待译和本轮草稿，按正文规则标记真实 agent 译文；CI 使用已配置模型精译，不回退机器翻译。再完成已结束且有实质内容的未策展周/月报；按时期区分周报行动价值、月报结构趋势。
+- 以本轮 `daily-start.json` 的四个字段为基础，添加 `holds` 并保存为忽略的 `.runtime-state/daily-review-holds.json`。每条暂缓记录须分别记录执行状态、证据类型和具体缺口。只有完成核查且确认官方证据不足才填 `"execution":"reviewed"`。执行失败或中断保持未完成，不得填为已核查。理由需写明具体缺少的官方条款、不可取得的来源或冲突的陈述。可用类型为 `source_unavailable`（原文不可得）、`missing_terms`（缺少适用条款）和 `conflicting_evidence`（官方证据冲突）。分类暂缓还须抄录清单中的 `source_status`，状态变化后重新核查。原生中文稿使用 `native`。只有 `unreachable`、`paywall`、`index_page` 可作为原文不可得的依据。分类因条款缺失或证据冲突暂缓时，必须有与文章身份一致的官方正文。旧记录须重新核实后补齐所需字段。格式示例为 `{"base":"完整SHA","mode":"agent","run_id":"123","run_attempt":"1","holds":{"<vendor>\t<URL>":{"execution":"reviewed","type":"source_unavailable","source_status":"unreachable","revision":"清单中的指纹","reason":"公告原文已撤下"},"summary:<id>":{"execution":"reviewed","type":"missing_terms","revision":"source_sha256","reason":"官方未说明限流策略"},"fact:<vendor>":{"execution":"reviewed","type":"conflicting_evidence","revision":"facts.pending 中的指纹","reason":"定价页和计费说明的免费范围不一致"}}}`。原文抓取失败和日期警告在计划中直接呈现；写明证据边界，禁止伪造日期或用时限掩盖任务。
+- 最后统一执行 `--render-only`、`--translation-qc --qc-base <SHA>`、`python -m ops.daily_review check --base <SHA> --mode agent|ci`、`python -m unittest -v tests.ci_suite`。完整性闸门通过且工作区只有本轮结果才单次提交发布。AI 模式下未译、机翻草稿、未审核、未完成英文权益摘要和未策展等阻塞发布；Agent 模式同样验收，不能分批提前推送。失败先查原因并报告；只有已确认的证据不足可列入暂缓。发布后验证 main、实际部署和线上 RSS/HTML，而不是仅看 CI 绿色。

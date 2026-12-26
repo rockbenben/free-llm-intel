@@ -4915,15 +4915,20 @@ def news_kind(title: str, original_title: str = "", body: str = "") -> str:
 
 
 def article_news_kind(root: Path, vendor_id: str, url: str, title: str, original_title: str = "") -> str:
-    """Use verified Dot decisions first, then publisher metadata and archived bodies."""
+    """Use verified Agent decisions first, then publisher metadata and archived bodies."""
+    return _article_classification(root, vendor_id, url, title, original_title)[0]
+
+
+def _article_classification(root: Path, vendor_id: str, url: str, title: str, original_title: str) -> tuple[str, bool]:
+    """Return the resolved kind and whether review or body evidence decided it."""
     from ops.news_kind_review import reviewed_kind
     verified = reviewed_kind(root, vendor_id, url)
     if verified is not None:
-        return verified
+        return verified, True
     kind = news_kind(title, original_title)
     customer_story = bool(re.search(r"/(?:customer[-_]?stor(?:y|ies)|customers|case[-_]?stud(?:y|ies))/", urlparse(url).path, re.I))
     if kind != "company" and not (kind == "news" and customer_story):
-        return kind
+        return kind, False
     import fulltext as _ft
     base = root / "docs" / "articles" / vendor_id / _ft.url_hash(url)
     for suffix in (".md", ".en.md"):
@@ -4935,12 +4940,12 @@ def article_news_kind(root: Path, vendor_id: str, url: str, title: str, original
             # A real implementation example is still useful to everyone. A vendor's
             # customer success story without one belongs in the vendor-specific feed.
             if re.search(r"^```(?:python|javascript|typescript|js|ts|bash|sh|curl|sql|json|go|rust)\b", body, re.M | re.I):
-                return "news"
+                return "news", True
             continue
         checked = news_kind(title, original_title, body)
         if checked != kind:
-            return checked
-    return "company" if customer_story and kind == "news" else kind
+            return checked, True
+    return ("company" if customer_story and kind == "news" else kind), False
 
 
 def _drops_news_article(vendor_id: str, url: str, *, title: str = "",
@@ -8844,7 +8849,15 @@ def digest_periods(today: date, *, weeks: int = DIGEST_WEEKLY_COUNT,
     return out
 
 
-def _digest_article_score(title: str, vendor_id: str, url: str = "") -> int:
+def _digest_news_eligible(root: Path, vendor: str, art: Article, title: str) -> bool:
+    """Only apply generic PR filters when neither review nor body settled the question."""
+    kind, confirmed = _article_classification(root, vendor, art.url, title, art.title)
+    if kind != "news" or confirmed:
+        return kind == "news"
+    return not (_DIGEST_DEMOTE_RE.search(f"{title} {art.title}") or _DIGEST_DEMOTE_URL_RE.search(art.url))
+
+
+def _digest_article_score(title: str, vendor_id: str, url: str = "", *, eligible: bool = False) -> int:
     """标题信号 + 厂商权重（无 Decision 分数时的候选预排兜底）；负数 = 明确排除。"""
     score = 10
     if _DIGEST_HIGH_RE.search(title):
@@ -8855,9 +8868,9 @@ def _digest_article_score(title: str, vendor_id: str, url: str = "") -> int:
         score += 25
     if _DIGEST_TOPIC_RE.search(title):
         score += 20
-    if _DIGEST_DEMOTE_RE.search(title):
+    if not eligible and _DIGEST_DEMOTE_RE.search(title):
         score -= 80
-    if url and _DIGEST_DEMOTE_URL_RE.search(url):
+    if not eligible and url and _DIGEST_DEMOTE_URL_RE.search(url):
         score -= 100
     if _DIGEST_SEO_TITLE_RE.search(title) or (url and _DIGEST_SEO_URL_RE.search(url)):
         score -= 120
@@ -8865,7 +8878,7 @@ def _digest_article_score(title: str, vendor_id: str, url: str = "") -> int:
         score -= 100
     if url and "#" in url:
         score -= 15
-    kind = news_kind(title)
+    kind = "news" if eligible else news_kind(title)
     if kind == "company":
         return -1
     rank = vendor_rank_index(vendor_id)
@@ -9011,7 +9024,8 @@ def _digest_candidate_articles(root: Path, intel_list: list[VendorIntel], start:
                 continue
             title = _digest_article_title(art)
             combined = f"{title} {art.title}".strip()
-            if _DIGEST_DEMOTE_RE.search(combined) or (art.url and _DIGEST_DEMOTE_URL_RE.search(art.url)):
+            if (_article_key(art.link or art.url) not in frozen_keys
+                    and not _digest_news_eligible(root, intel.vendor_id, art, title)):
                 continue
             if exclude_seo and (_DIGEST_SEO_TITLE_RE.search(combined)
                                 or (art.url and _DIGEST_SEO_URL_RE.search(art.url))):
@@ -9022,9 +9036,6 @@ def _digest_candidate_articles(root: Path, intel_list: list[VendorIntel], start:
                     and re.search(r"上线|发布|可用|now available|introducing", combined, re.I)
                     and re.search(r"\b(?:GPT|Claude|Gemini|Gemma|Qwen|Kimi|GLM|DeepSeek|Llama|MiniMax|Mistral|Step)\b",
                                   combined, re.I)):
-                continue
-            if (_article_key(art.link or art.url) not in frozen_keys
-                    and article_news_kind(root, intel.vendor_id, art.url, title, art.title) != "news"):
                 continue
             dscore = scores_map.get(_digest_score_key(intel.vendor_id, art.url))
             decision_info: dict | None = None
@@ -9043,7 +9054,7 @@ def _digest_candidate_articles(root: Path, intel_list: list[VendorIntel], start:
                         and dscore.get("tag") in DIGEST_SELECTED_TAGS):
                     decision_info["tag"] = dscore["tag"]
             else:
-                score = float(_digest_article_score(combined, intel.vendor_id, art.url))
+                score = float(_digest_article_score(combined, intel.vendor_id, art.url, eligible=True))
                 if score < 0:
                     continue
             raw_rows.append((score, art.date, vendor_rank_index(intel.vendor_id),
@@ -9405,10 +9416,33 @@ def _parse_decision_result(raw: dict, *, model: str = "") -> dict:
     }
 
 
+def _digest_is_frozen(curations: dict, period: dict) -> bool:
+    """The same freeze condition used by automatic curation and daily scoring."""
+    entry = curations.get(f"{period['kind']}:{period['period']}")
+    return entry is not None and (period["kind"] == "weekly" or bool(entry.get("monthly_analysis")))
+
+
+def _daily_score_periods(root: Path, today: date) -> list[dict]:
+    # Current periods and every closed period the curator would still process.
+    # A frozen period can overlap an open month/week: include that overlap.
+    current = digest_periods(today, weeks=1, months=1, include_current=True)
+    curations = load_digest_curations(root / DIGEST_CURATIONS_FILE)
+    # A ledger entry alone is not enough: malformed/stale entries may render
+    # as uncurated. Keep these periods eligible instead of reducing quality.
+    try:
+        index = json.loads((root / "docs/feeds/digests.json").read_text(encoding="utf-8"))
+        verified = {(row["kind"], row["period"]) for row in index.get("digests", [])
+                    if row.get("status") == "closed" and row.get("curator") in ("agent", "llm")}
+    except (OSError, ValueError, TypeError, KeyError, AttributeError):
+        verified = set()
+    return current + [p for p in digest_periods(today)
+                      if not _digest_is_frozen(curations, p) or (p["kind"], p["period"]) not in verified]
+
+
 def score_articles_with_decision(root: Path, intel_list: list[VendorIntel], *,
                                  limit: int = 0, days: int = 0, period: str = "",
                                  force: bool = False, today: date | None = None,
-                                 call_decision_fn=None) -> tuple[int, int, int]:
+                                 call_decision_fn=None, daily: bool = False) -> tuple[int, int, int]:
     """用 Gemini Decision 1 对期内新增文章做增量价值预评分并落盘到 `digest_scores.json`。
 
     返回 (本次新评分篇数, 命中缓存跳过篇数, 失败篇数)。
@@ -9416,7 +9450,11 @@ def score_articles_with_decision(root: Path, intel_list: list[VendorIntel], *,
     import ai_review
     today = today or date.today()
     today_s = today.isoformat()
-    if period:
+    active_periods = _daily_score_periods(root, today) if daily and not period and not days and not force else []
+    if active_periods:
+        start_s = min(p["start"] for p in active_periods)
+        end_s = today_s
+    elif period:
         spec = _resolve_period_arg(period)
         if not spec:
             raise ValueError(f"无法识别周期：{period}")
@@ -9440,13 +9478,13 @@ def score_articles_with_decision(root: Path, intel_list: list[VendorIntel], *,
         for art in intel.all_news_articles:
             if not art.date or not (start_s <= art.date <= end_s):
                 continue
+            if active_periods and not any(p["start"] <= art.date <= p["end"] for p in active_periods):
+                continue
             title = _digest_article_title(art)
             combined = f"{title} {art.title}".strip()
             # Routine service and corporate notices retain their archive/RSS and factual route.
             # Do not spend new AI scoring calls on them; frozen selections / existing scores stay intact.
-            if article_news_kind(root, intel.vendor_id, art.url, title, art.title) != "news":
-                continue
-            if _DIGEST_DEMOTE_RE.search(combined) or (art.url and _DIGEST_DEMOTE_URL_RE.search(art.url)):
+            if not _digest_news_eligible(root, intel.vendor_id, art, title):
                 continue
             if _DIGEST_SEO_TITLE_RE.search(combined) or (art.url and _DIGEST_SEO_URL_RE.search(art.url)):
                 continue
@@ -10418,8 +10456,7 @@ def curate_digests_with_llm(root: Path, intel_list: list[VendorIntel],
     todo: list[dict] = []
     for p in digest_periods(today):
         ckey = f"{p['kind']}:{p['period']}"
-        if (ckey in curations and ckey not in force and p["period"] not in force
-                and (p["kind"] == "weekly" or curations[ckey].get("monthly_analysis"))):
+        if (_digest_is_frozen(curations, p) and ckey not in force and p["period"] not in force):
             continue
         todo.append(p)
     if not todo:
@@ -11292,6 +11329,8 @@ def build_arg_parser() -> argparse.ArgumentParser:
                         help="配合 --score-articles：只评最近 N 天文章（0=按周报/月报常规窗口）")
     parser.add_argument("--score-period", metavar="TARGET", default="",
                         help="配合 --score-articles：只评指定周期（如 weekly:2026-W49 / 2026-11）")
+    parser.add_argument("--score-daily", action="store_true",
+                        help="配合 --score-articles：只评当前及尚未冻结的周期，避免无用途的重复评分")
     parser.add_argument("--score-force", action="store_true",
                         help="配合 --score-articles：忽略缓存重评窗口内文章")
     return parser
@@ -11676,7 +11715,7 @@ def _cmd_score_articles(args, root) -> int:
     intel_list, _changelog_text, _releases = _load_digest_disk_context(root, args)
     scored, skipped, failed = score_articles_with_decision(
         root, intel_list, limit=args.score_limit, days=args.score_days,
-        period=args.score_period, force=args.score_force)
+        period=args.score_period, force=args.score_force, daily=getattr(args, "score_daily", False))
     print(f"  [score-articles] 新增评分 {scored} 篇，缓存跳过 {skipped} 篇，失败 {failed} 篇。")
     return 0
 

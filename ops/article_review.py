@@ -35,10 +35,15 @@ def valid_decision(item: dict) -> bool:
 
 def fingerprint(*files: Path) -> str:
     """Tie the decision to both texts, metadata and English-snapshot presence."""
+    return fingerprint_bytes(*(path.read_bytes() if path.is_file() else None for path in files))
+
+
+def fingerprint_bytes(*files: bytes | None) -> str:
+    """Same evidence fingerprint for disk contents and immutable Git blobs."""
     digest = hashlib.sha256()
-    for path in files:
-        if path.is_file():
-            data = path.read_bytes().replace(b"\r\n", b"\n")
+    for data in files:
+        if data is not None:
+            data = data.replace(b"\r\n", b"\n")
             digest.update(b"file" + len(data).to_bytes(8, "big") + data)
         else:
             digest.update(b"missing")

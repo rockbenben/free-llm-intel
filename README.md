@@ -1576,10 +1576,10 @@ python -m unittest discover
 ## 更新机制
 
 - **定时自动巡检**：[巡检工作流](.github/workflows/refresh-intel.yml)每天北京时间 `06:19` 运行，抓取并校验 `ci_suite()` 后原子提交至 `main`；PR 与推送由 [CI 工作流](.github/workflows/ci.yml)校验。
-- **变化触发核查与逐字证据闸门**：官方页事实文本变化（或超过 `--stale-review-days` 默认 45 天例行复查）时调用 LLM 核查，补丁必须附带页面原文逐字证据才会写入 `profile_overrides.json` 并追加至 `llm-intel-changelog.md`；无 Key 时可用 `--review-export` 与 `--review-apply` 走本地核查。
+- **变化触发核查与逐字证据闸门**：官方页事实文本变化（或超过 `--stale-review-days` 默认 45 天例行复查）时调用 LLM 核查，补丁必须附带页面原文逐字证据才会写入 `profile_overrides.json` 并追加至 `llm-intel-changelog.md`；无 Key 时可用 `--review-export` 与 `--review-apply` 交给云端或本地 Agent 核查。
 - **免费层回退与冷却保护**：核查、标题和策展使用 Gemini 时默认按 `gemini-3.1-flash-lite → gemini-3.8-flash → gemini-3.7-flash → gemini-3.6-flash → gemini-3.5-flash → gemini-2.5-flash → gemini-3.5-flash-lite → gemini-2.5-flash-lite` 顺序在 429 指数退避后回退，日额度耗尽立即止损并保留旧快照；连续失败源与核查失败厂商均按指数冷却。
-- **模型 API**：仓库 **Settings → Secrets and variables → Actions → Variables** 只需配置 `REFRESH_AI_API_ENABLED`。默认关闭，采集、英文正文归档、基础标题机翻、质检和渲染照常，正文留给 Dot 本地精译。
-- 设为 `true` 后，CI 才会使用已配置且可用的模型 API：Luna 翻译正文；可用的模型做事实核查、标题润色及周月报精选；Gemini 为文章评分。缺少凭据、接口未开放或翻译失败时，正文留在待译队列，不自动转 Google 机翻。手动执行和自动重跑均沿用同一个设置。
+- **模型 API**：仓库 **Settings → Secrets and variables → Actions → Variables** 只需配置 `REFRESH_AI_API_ENABLED`。默认关闭，采集、英文正文归档、基础标题机翻、质检和渲染照常，正文留给已授权的云端或本地 Agent 精译。
+- 设为 `true` 后，CI 才会使用已配置且可用的模型 API：Luna 整篇翻译正文（不按固定长度拆分）；可用的模型做事实核查、标题润色及周月报精选；Gemini 为文章评分。缺少凭据、接口未开放或翻译失败时，正文留在待译队列，不自动转 Google 机翻。手动执行和自动重跑均沿用同一个设置。
 - **人工回退**：不认可某次 `chore(ai):` 巡检提交可直接 `git revert`，或删除 `profile_overrides.json` 中对应厂商键恢复 `provider_profiles.py` 基线。
 - **自建部署与完整细则**：Fork 配置 Actions Secret、`docs/` 托管 GitHub Pages 等说明见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
