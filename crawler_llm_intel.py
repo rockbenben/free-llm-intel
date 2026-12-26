@@ -65,6 +65,7 @@ import yaml
 
 from atomic_io import atomic_write_text as _atomic_write_text, backup_corrupt
 from state_transaction import Batch, StateError, recover, writer_lock
+from ops.recurring import valid_recurring, valid_short_summary
 
 # Playwright 可选依赖安装细节（用途见模块 docstring）：
 #   pip install playwright
@@ -509,17 +510,32 @@ BODY_TRANSLATE_SYSTEM = (
     "2. 品牌 / 模型 / 产品 / 术语保留原文（如 Claude、GPT-6、LoRA、MCP、token、"
     "API、endpoint），不强行音译；首次出现的专有名词可在括号内附中文说明。\n"
     "3. 忠实原意，逐段对应：不增译原文没有的营销词、感叹号、总结或免责声明，"
-    "也不漏译段落。语气与原文一致。\n"
+    "也不漏译段落。原文与译文的空行分段、段落顺序、列表项和表格行必须一一对应。语气与原文一致。\n"
     "4. 数字、单位、日期、价格原样保留。\n"
     "输出：仅中文 Markdown 正文，不要任何前后缀说明、不要「译文：」标签、不要外层代码栅栏。")
 
 
 def translate_luna_body(title: str, en_body: str) -> str:
-    """正文仅允许 Luna，失败整篇留给巡检的机翻步骤。"""
+    """Translate the entire official article in one request; never accept a partial reply."""
     import ai_review
 
     user = f"原文标题：{title}\n\n请将以下英文 Markdown 正文译成中文：\n\n{en_body}"
-    return ai_review.call_luna(user, system=BODY_TRANSLATE_SYSTEM)
+    # Reserve output according to source size instead of always reserving the
+    # maximum (which can waste rate-limit capacity on short articles). This is
+    # a budget estimate, not a source limit. Only an explicit length response
+    # permits a second attempt, with the same full document and model maximum.
+    output = min(ai_review.LUNA_MAX_OUTPUT_TOKENS,
+                 max(ai_review.BODY_MAX_TOKENS, len(en_body.encode("utf-8"))))
+    def translate(max_tokens):
+        timeout = max(180.0, min(900.0, max_tokens / 50))
+        return ai_review.call_luna(user, system=BODY_TRANSLATE_SYSTEM,
+                                   max_tokens=max_tokens, timeout=timeout)
+    try:
+        return translate(output)
+    except ai_review.AiReviewOutputLimit:
+        if output == ai_review.LUNA_MAX_OUTPUT_TOKENS:
+            raise
+        return translate(ai_review.LUNA_MAX_OUTPUT_TOKENS)
 
 
 @dataclass
@@ -8424,7 +8440,7 @@ def verified_english_summary(translations: dict, vendor_id: str, source: str) ->
     if not isinstance(entry, dict) or not source or entry.get("source") != source:
         return ""
     en = entry.get("en")
-    return en.strip() if isinstance(en, str) else ""
+    return en.strip() if valid_short_summary(source, en) else ""
 
 
 def recurring_source_sha(row: dict) -> str:
@@ -8442,6 +8458,10 @@ def verified_recurring_summary(translations: dict, row: dict) -> dict:
     entry = saved.get("recurring", {}) if isinstance(saved, dict) else {}
     if (not set(row.get("tiers") or ()) & {"permanent", "recurring"}
             or not isinstance(entry, dict) or entry.get("source_sha256") != recurring_source_sha(row)):
+        return {}
+    # Legacy entries lack quotes. The daily gate limits this fallback to
+    # entries already effective at the base commit.
+    if "quote" in entry and not valid_recurring(row, entry):
         return {}
     if all(isinstance(entry.get(k), str) and entry[k].strip() for k in ("zh", "en")):
         return {k: entry[k].strip() for k in ("zh", "en")}
@@ -11112,6 +11132,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
                         help="只抓这些 vendor_id 的正文（配合 --fetch-bodies；可重复传，"
                              "传多次即多厂商一批跑完）")
     parser.add_argument("--fetch-limit", type=int, default=0, help="本次最多抓多少篇正文（0=不限）")
+    parser.add_argument("--fetch-keys-file", default="", help="只抓 JSON 数组指定的完整 vendor\\tURL 台账键；每日新增失败重试用，空数组不抓")
     parser.add_argument("--refresh", action="store_true", help="正文抓取：重抓未译条目，含已有英文正文")
     parser.add_argument("--retry-unreadable", action="store_true",
                         help="正文抓取：已标 index_page / paywall 的行也重抓（判定可能被源站改版推翻），"
@@ -11650,7 +11671,7 @@ def _cmd_mark_translated(args, root) -> int:
     try:
         fulltext.mark_translated(root, bodies, key=key, zh_body_md=zh.strip("\n"),
                                  translator="agent", today=datetime.now().strftime("%Y-%m-%d"))
-    except fulltext.EmptyTranslationError as exc:
+    except (fulltext.EmptyTranslationError, fulltext.TranslationAlignmentError) as exc:
         print(f"  [mark-translated] {exc}", file=sys.stderr)
         return 2
     fulltext.save_bodies(root / "docs/feeds/bodies.json", bodies)
@@ -11966,14 +11987,22 @@ def _cmd_fetch_bodies(args, root) -> int:
     import fulltext
     articles = fulltext.iter_article_rows(root / "docs/feeds/articles.json")
     articles = select_body_rows(articles, args.fetch_vendor)
+    keys = None
+    targets = articles
+    if getattr(args, "fetch_keys_file", ""):
+        keys = json.loads(Path(args.fetch_keys_file).read_text(encoding="utf-8"))
+        if not isinstance(keys, list) or not all(isinstance(key, str) and "\t" in key for key in keys):
+            raise ValueError("fetch-keys-file must contain an array of complete ledger keys")
+        keys = set(keys)
+        targets = [row for row in articles if fulltext.bodies_key(row["vendor"], row["url"]) in keys]
     config_path = root / "llm-intel.yaml"
     configured_sources = parse_yaml(config_path)[1] if config_path.is_file() else []
-    browser_urls = source_body_browser_urls(articles, configured_sources)
+    browser_urls = source_body_browser_urls(targets, configured_sources)
     def _body_browser_allowed(url: str) -> bool:
         return not args.no_browser and (args.allow_browser or url in browser_urls)
     bodies = fulltext.load_bodies(root / "docs/feeds/bodies.json")
     # 自愈：把任何旧逻辑误存成 .en.md 的中文原生正文重分类到 .md（幂等、复用缓存、不重抓）
-    moved = fulltext.reclassify_bodies(root, bodies, vendors=args.fetch_vendor)
+    moved = 0 if getattr(args, "fetch_keys_file", "") else fulltext.reclassify_bodies(root, bodies, vendors=args.fetch_vendor)
     if moved:
         fulltext.save_bodies(root / "docs/feeds/bodies.json", bodies)
         print(f"  [reclassify] {moved} 条按源语言重分类（中文原生 → .md native）。")
@@ -12039,9 +12068,9 @@ def _cmd_fetch_bodies(args, root) -> int:
         html, final_url, code = rendered
         return (html, True, code or 200, final_url or u)
 
-    print(f"[维护] 正文抓取：{len(articles)} 篇（{'重抓未译条目' if args.refresh else '只补缺失'}，"
+    print(f"[维护] 正文抓取：{len(targets)} 篇（{'重抓未译条目' if args.refresh else '只补缺失'}，"
           f"浏览器兜底{'开' if (not args.no_browser and (args.allow_browser or browser_urls)) else '关'}）...")
-    skipped = sum(1 for r in articles if _skip_row(r.get("url") or ""))
+    skipped = sum(1 for r in targets if _skip_row(r.get("url") or ""))
     if skipped:
         print(f"  [body-retry] {skipped} 篇在退避窗口内（连续抓不到，隔几天再试）；"
               f"要立刻重试用 --ignore-body-retry。")
@@ -12050,12 +12079,13 @@ def _cmd_fetch_bodies(args, root) -> int:
         written = fulltext.fetch_bodies(root, articles, bodies, fetch=_fetch_body,
                                         today=today, only_missing=not args.refresh,
                                         retry_unreadable=args.retry_unreadable,
-                                        limit=args.fetch_limit, save=_flush,
+                                        limit=args.fetch_limit, save=_flush, fetch_keys=keys,
                                         refetch=_refetch_body,
                                         skip=_skip_row, on_result=_on_result,
                                         on_publication_date=publication_dates.__setitem__)
     # 吸收子代理/人工写到磁盘的中文译文（单点写 ledger）
-    rec = fulltext.reconcile_translations(root, bodies)
+    scope = bodies if keys is None else {k: bodies[k] for k in keys if k in bodies}
+    rec = fulltext.reconcile_translations(root, scope)
     if rec:
         print(f"  [reconcile] {rec} 篇磁盘上已有中文译文，标记 translated。")
     fulltext.save_bodies(root / "docs/feeds/bodies.json", bodies)
@@ -12087,7 +12117,7 @@ def _cmd_ai_bodies(args, root, parser) -> int:
     pending = len(fulltext.pending_translation_keys(bodies))
     today = datetime.now().strftime("%Y-%m-%d")
     budget = resolve_bodies_budget(parser, args)
-    chunk_desc = f"长文分块，每次≤{fulltext.BODY_TRANSLATE_CHAR_CAP} 字符"
+    chunk_desc = "整篇原文单次翻译，不按字符数拆分"
     budget_desc = f"{budget:g}s" if budget else "不限"
     print(f"  [ai-bodies] 待译 {pending} 篇，经 {ai_review.LUNA_MODEL} 逐篇译"
           f"（本次上限 {args.ai_bodies_limit or '不限'}；{chunk_desc}；"
@@ -12095,7 +12125,7 @@ def _cmd_ai_bodies(args, root, parser) -> int:
     stats = {}
     done = fulltext.translate_bodies_llm(
         root, bodies, translate_luna_body, today=today, limit=args.ai_bodies_limit,
-        chunk_chars=fulltext.BODY_TRANSLATE_CHAR_CAP, chunk_max=8,
+        char_cap=0,
         budget_seconds=budget, stats=stats, flush_every=1,
         save=lambda b: fulltext.save_bodies(root / "docs/feeds/bodies.json", b))
     fulltext.save_bodies(root / "docs/feeds/bodies.json", bodies)
@@ -12108,8 +12138,7 @@ def _cmd_ai_bodies(args, root, parser) -> int:
     print(f"  本轮译 {done} 篇；待译从 {pending} 降到 {left}"
           f"（{pending - left} 已译，{left} 仍 pending）。")
     # 归类读数：专治「译了 0 篇却看不出为什么」——每篇去哪一类都摊开。
-    print(f"  [ai-bodies] 归类：考虑 {stats.get('considered', 0)}｜译成 {stats.get('translated', 0)}"
-          f"（其中分块成稿 {stats.get('chunked', 0)}）｜超长留档 {stats.get('over_cap', 0)}"
+    print(f"  [ai-bodies] 归类：考虑 {stats.get('considered', 0)}｜整篇译成 {stats.get('translated', 0)}"
           f"｜无正文 {stats.get('no_en', 0)}｜校验不过 {stats.get('rejected', 0)}"
           f"｜调用报错 {stats.get('errored', 0)}｜墙钟到点 {stats.get('budget', 0)}")
     for msg in stats.get("errors", []):

@@ -67,7 +67,11 @@ class TestAiBodiesCli(unittest.TestCase):
         for reply in (response, missing):
             with mock.patch.object(ai_review.requests, "post", return_value=reply) as post:
                 self.assertEqual(self._run(), 0)
-                post.assert_called_once()
+                self.assertEqual(post.call_count, 2 if reply is response else 1)
+                if reply is response:
+                    first, second = (call.kwargs["json"] for call in post.call_args_list)
+                    self.assertEqual(first["messages"], second["messages"])
+                    self.assertEqual(second["max_completion_tokens"], ai_review.LUNA_MAX_OUTPUT_TOKENS)
                 self.assertEqual(post.call_args.args[0], ai_review.LUNA_URL)
                 self.assertNotIn("response_format", post.call_args.kwargs["json"])
             saved = ft.load_bodies(self.root / "docs/feeds/bodies.json")
@@ -95,6 +99,266 @@ class TestAiBodiesCli(unittest.TestCase):
         with mock.patch.object(provider_profiles, "translate_body_to_zh") as mt:
             self.assertEqual(crawler_llm_intel.main(["--mt-bodies"]), 0)
             mt.assert_not_called()
+
+    def test_long_article_is_translated_as_one_complete_request(self):
+        path = self.root / "docs/articles/openai" / f"{self.slug}.en.md"
+        fm, _ = ft.read_body_doc(path)
+        source = "# Beginning\n\n" + ("English explanatory paragraph.\n\n" * 700) + "## End\n\nFinal [link](https://example.com/end)."
+        translated = "# 开始\n\n" + ("完整的中文说明段落。\n\n" * 700) + "## 结束\n\n最后的[链接](https://example.com/end)。"
+        self.assertGreater(len(source), 12000)
+        ft.write_body_doc(path, fm, source)
+        with mock.patch.object(ai_review, "call_luna", return_value=translated) as call:
+            self.assertEqual(self._run(), 0)
+            call.assert_called_once()
+            self.assertTrue(call.call_args.args[0].endswith(source))
+            self.assertGreater(call.call_args.kwargs["max_tokens"], ai_review.BODY_MAX_TOKENS)
+        saved = ft.load_bodies(self.root / "docs/feeds/bodies.json")
+        self.assertEqual(ft.pending_translation_keys(saved), [])
+        _, output = ft.read_body_doc(self.root / saved["openai\thttps://a/p"]["zh_path"])
+        self.assertIn("## 结束", output)
+        self.assertIn("https://example.com/end", output)
+
+    def test_very_large_article_uses_documented_max_output_and_full_source(self):
+        source = "A technical analysis with complete evidence. " * 5000
+        with mock.patch.object(ai_review, "call_luna", return_value="完整翻译") as call:
+            self.assertEqual(crawler_llm_intel.translate_luna_body("Long", source), "完整翻译")
+            call.assert_called_once()
+            self.assertTrue(call.call_args.args[0].endswith(source))
+            self.assertEqual(call.call_args.kwargs["max_tokens"], ai_review.LUNA_MAX_OUTPUT_TOKENS)
+
+    def test_length_retry_uses_same_whole_document_and_never_publishes_partial(self):
+        first = mock.Mock(status_code=200)
+        first.json.return_value = {"choices": [{"message": {"content": "部分翻译"}, "finish_reason": "length"}]}
+        second = mock.Mock(status_code=200)
+        second.json.return_value = {"choices": [{"message": {"content": "这是一篇完整的中文翻译。"}, "finish_reason": "stop"}]}
+        with mock.patch.object(ai_review.requests, "post", side_effect=[first, second]) as post:
+            self.assertEqual(self._run(), 0)
+            self.assertEqual(post.call_count, 2)
+            a, b = (c.kwargs["json"] for c in post.call_args_list)
+            self.assertEqual(a["messages"], b["messages"])
+            self.assertEqual(b["max_completion_tokens"], ai_review.LUNA_MAX_OUTPUT_TOKENS)
+        self.assertFalse(ft.pending_translation_keys(ft.load_bodies(self.root / "docs/feeds/bodies.json")))
+
+    def test_whole_article_rejects_missing_final_heading(self):
+        path = self.root / "docs/articles/openai" / f"{self.slug}.en.md"
+        fm, _ = ft.read_body_doc(path)
+        source = "# First\n\n" + "English prose. " * 50 + "\n\n## Final\n\nLast paragraph."
+        ft.write_body_doc(path, fm, source)
+        with mock.patch.object(ai_review, "call_luna", return_value="# 第一部分\n\n" + "充分长的中文段落。" * 50):
+            self.assertEqual(self._run(), 0)
+        saved = ft.load_bodies(self.root / "docs/feeds/bodies.json")
+        self.assertEqual(len(ft.pending_translation_keys(saved)), 1)
+        self.assertFalse((path.with_suffix("").with_suffix(".md")).exists())
+
+    def test_stop_cannot_hide_partial_or_shifted_prose(self):
+        path = self.root / "docs/articles/openai" / f"{self.slug}.en.md"
+        fm, _ = ft.read_body_doc(path)
+        src = [f"Region {i} will stop accepting requests on December 30. Please migrate now." for i in range(360)]
+        zh = [f"请立即迁移。12 月 30 日起区域 {i} 将停止接受请求。" for i in range(360)]
+        ft.write_body_doc(path, fm, "\n\n".join(src))
+        response = mock.Mock(status_code=200)
+        for output in (zh[:180], zh[1:] + zh[:1], zh[:180] + zh[:180], zh[:-1] + ["最后的区域将停止接受请求。"], zh):
+            response.json.return_value = {"choices": [{"finish_reason": "stop",
+                                                        "message": {"content": "\n\n".join(output)}}]}
+            with mock.patch.object(ai_review.requests, "post", return_value=response) as post:
+                self.assertEqual(self._run(), 0)
+                post.assert_called_once()
+            ledger = ft.load_bodies(self.root / "docs/feeds/bodies.json")
+            self.assertEqual(len(ft.pending_translation_keys(ledger)), int(output != zh))
+            self.assertEqual((path.parent / (self.slug + ".md")).exists(), output == zh)
+
+    def test_whole_translation_checks_unnumbered_prose_and_duplicate_figures(self):
+        en = "The old endpoint will stop accepting requests. "
+        zh = "旧端点将不再接受请求。"
+        self.assertTrue(ft._whole_translation_complete(en * 20, zh * 20))
+        self.assertFalse(ft._whole_translation_complete(en * 20, zh * 10))
+        self.assertFalse(ft._whole_translation_complete((en + "\n\n") * 20, (zh + "\n\n") * 10))
+        self.assertFalse(ft._whole_translation_complete("Costs: 20, 20, 30.", "费用为 20、30。"))
+
+    def test_agent_rejects_swaps_on_registration_and_after_manual_edits(self):
+        path = self.root / "docs/articles/openai" / f"{self.slug}.en.md"
+        fm, _ = ft.read_body_doc(path)
+        src = ("The default model `alpha-1` includes 200 free requests every month. No credit card is needed.\n\n"
+               "The premium model `beta-2` requires a paid subscription. Every request is billed to your account.")
+        ft.write_body_doc(path, fm, src)
+        draft = self.root / "draft.md"
+        def register(text):
+            draft.write_text(text, encoding="utf-8")
+            return crawler_llm_intel.main(["--mark-translated", "openai\thttps://a/p", "--zh-file", str(draft)])
+        swapped = "默认模型 `beta-2` 每月提供 200 次免费请求，无需绑卡。\n\n高级模型 `alpha-1` 需要付费订阅。"
+        valid = "默认模型 `alpha-1` 每月提供 200 次免费请求。\n\n无需绑卡。\n\n高级模型 `beta-2` 需要付费订阅。"
+        ledger = self.root / "docs/feeds/bodies.json"
+        rel = f"docs/articles/openai/{self.slug}.md"
+        before = ledger.read_bytes()
+        duplicate = valid.replace("alpha-1", "beta-2")
+        replacement = valid.replace("alpha-1", "gamma-3")
+        for invalid in (duplicate, replacement):
+            with self.subTest(invalid=invalid):
+                self.assertNotEqual(register(invalid), 0)
+                self.assertEqual(ledger.read_bytes(), before)
+                self.assertFalse((self.root / rel).exists())
+        self.assertNotEqual(register(swapped), 0)
+        self.assertEqual(ledger.read_bytes(), before)
+        self.assertFalse((self.root / rel).exists())
+        self.assertEqual(register(valid), 0)
+        self.assertEqual(crawler_llm_intel.main(["--translation-qc", "--qc-all"]), 0)
+        zh_fm, _ = ft.read_body_doc(self.root / rel)
+        for invalid in (duplicate, replacement):
+            ft.write_body_doc(self.root / rel, zh_fm, invalid)
+            self.assertNotEqual(crawler_llm_intel.main(["--translation-qc", "--qc-all"]), 0)
+        intro = "两款模型分别是 `alpha-1` 和 `beta-2`。\n\n"
+        ft.write_body_doc(path, fm, "We offer `alpha-1` and `beta-2`.\n\n" + src)
+        self.assertEqual(register(intro + valid), 0)
+        # The introduction splits and the two usage paragraphs merge.
+        split_intro = intro.replace(" 和 ", "。\n\n第二款是 ")
+        self.assertEqual(register(split_intro + valid.replace("\n\n", "")), 0)
+        self.assertEqual(crawler_llm_intel.main(["--translation-qc", "--qc-all"]), 0)
+        self.assertNotEqual(register(intro + swapped), 0)
+        ft.write_body_doc(self.root / rel, zh_fm, intro + swapped)
+        self.assertNotEqual(crawler_llm_intel.main(["--translation-qc", "--qc-all"]), 0)
+        ft.write_body_doc(path, fm, src)
+        ft.write_body_doc(self.root / rel, zh_fm, swapped)
+        self.assertNotEqual(crawler_llm_intel.main(["--translation-qc", "--qc-all"]), 0)
+        ft.write_body_doc(path, fm, "- [Free](https://a.org/free)\n- [Paid](https://a.org/paid)")
+        self.assertNotEqual(register("- [免费](https://a.org/paid)\n- [付费](https://a.org/free)"), 0)
+
+    def test_offer_facts_follow_models_within_a_paragraph(self):
+        path = self.root / "docs/articles/openai" / f"{self.slug}.en.md"
+        fm, _ = ft.read_body_doc(path)
+        source = ("The default model alpha-1 includes 200 free requests every month. No credit card is needed. "
+                  "The premium model beta-2 requires a paid subscription. Every request is billed to your account.")
+        ft.write_body_doc(path, fm, source)
+        good = "默认模型 alpha-1 每月提供 200 次免费请求。无需绑定信用卡。高级模型 beta-2 需要付费订阅。每次请求均会从您的账户扣费。"
+        swapped = good.replace("alpha-1", "beta-2").replace("高级模型 beta-2", "高级模型 alpha-1")
+        changed = good.replace("200", "500")
+        translated = path.parent / (self.slug + ".md")
+        draft = self.root / "draft.md"
+        ledger = self.root / "docs/feeds/bodies.json"
+        for bad in (swapped, changed):
+            with self.subTest(bad=bad), mock.patch.object(ai_review, "call_luna", return_value=bad):
+                self.assertEqual(self._run(), 0)
+                self.assertFalse(translated.exists())
+                self.assertEqual(len(ft.pending_translation_keys(ft.load_bodies(ledger))), 1)
+                draft.write_text(bad, encoding="utf-8")
+                self.assertNotEqual(crawler_llm_intel.main(
+                    ["--mark-translated", "openai\thttps://a/p", "--zh-file", str(draft)]), 0)
+                self.assertFalse(translated.exists())
+        with mock.patch.object(ai_review, "call_luna", return_value=good):
+            self.assertEqual(self._run(), 0)
+        zh_fm, _ = ft.read_body_doc(translated)
+        for method in ("agent", "llm"):
+            for text in (good, swapped, changed):
+                ft.write_body_doc(translated, dict(zh_fm, translator=method), text)
+                self.assertEqual(crawler_llm_intel.main(["--translation-qc", "--qc-all"]) == 0, text == good)
+
+    def test_model_offer_alignment_allows_rewording_and_rejects_swapped_facts(self):
+        for check in (ft._agent_anchors_aligned, ft._whole_translation_complete):
+            with self.subTest(check=check):
+                en = "Alpha-1 is free, while Beta-2 is paid."
+                self.assertTrue(check(en, "Beta-2 付费，Alpha-1 免费。"))
+                self.assertFalse(check(en, "Alpha-1 付费，Beta-2 免费。"))
+                rates = "Alpha-1 offers 200 requests and Beta-2 offers 500 requests."
+                self.assertTrue(check(rates, "Alpha-1 提供 200 次请求，Beta-2 提供 500 次请求。"))
+                self.assertFalse(check(rates, "Alpha-1 提供 500 次请求，Beta-2 提供 200 次请求。"))
+        self.assertTrue(ft._agent_anchors_aligned("Alpha-1 includes 10,000 free requests.", "Alpha-1 免费提供 1 万次请求。"))
+        self.assertTrue(ft._agent_anchors_aligned("Alpha-1 costs $10 for 200 calls.", "200 次调用，Alpha-1 价格为 $10。"))
+        self.assertTrue(ft._agent_anchors_aligned(
+            "Paid plan. [Free account](https://example.org/?model=alpha-1)",
+            "付费套餐[注册](https://example.org/?model=alpha-1)。免费账户。"))
+        self.assertFalse(ft._agent_anchors_aligned(
+            "Alpha-1 costs $10 for 200 calls.", "Alpha-1 价格为 $10 提供 500 次调用。"))
+        # An unchanged session total cannot hide a mistranslated line item.
+        row = "| Alpha-1 | $0.0798 | $0.0952 | $0.0918 | $0.2668 |"
+        self.assertTrue(ft._agent_anchors_aligned(row, row))
+        self.assertFalse(ft._agent_anchors_aligned(row, row.replace("$0.0798", "$0.0648")))
+
+    def test_agent_allows_reflow_and_tracks_distinct_models(self):
+        source = "Models alpha-1 and beta-2.\n\nFree alpha-1.\n\nPaid beta-2."
+        self.assertTrue(ft._agent_anchors_aligned(source, "模型 beta-2 和 alpha-1。\n\n免费 alpha-1。\n\n付费 beta-2。"))
+        self.assertFalse(ft._agent_anchors_aligned(source, "模型 alpha-1 和 beta-2。\n\n免费 beta-2。\n\n付费 alpha-1。"))
+        self.assertTrue(ft._agent_anchors_aligned("GPT-4-based tools use GPT-4.", "基于 GPT-4 的工具使用 GPT-4。"))
+        self.assertFalse(ft._agent_anchors_aligned(
+            "Free alpha-1.\n\nPaid beta-2.", "免费 beta-2。\n\n付费 beta-2。"))
+        self.assertFalse(ft._agent_anchors_aligned(
+            "Free alpha-1, paid alpha-10.", "免费 alpha-10，付费 alpha-10。"))
+        self.assertFalse(ft._agent_anchors_aligned(
+            "Free alpha-7B.\n\nPaid alpha-13B.", "免费 alpha-13B。\n\n付费 alpha-13B。"))
+        self.assertTrue(ft._agent_anchors_aligned(
+            "See alpha-1 and beta-2.\n\nSee alpha-1 again.", "参阅 beta-2 和 alpha-1。"))
+        self.assertTrue(ft._agent_anchors_aligned(
+            "See alpha-1.\n\nSee beta-2.\n\nMore on alpha-1.", "参阅 alpha-1。\n\n参阅 beta-2。"))
+        self.assertTrue(ft._agent_anchors_aligned(
+            "See alpha-1.\n\nSee beta-2.", "参阅 beta-2 和 alpha-1。"))
+        self.assertTrue(ft._agent_anchors_aligned(
+            "[Watch](https://example.org/a.mp4)\n\nModel alpha-1.\n\n[Try](https://example.org/try)",
+            "[试用](https://example.org/try)\n\n模型 alpha-1。\n\n[播放](https://example.org/a.mp4)"))
+        self.assertFalse(ft._agent_anchors_aligned(
+            "Free alpha-1.\n\nPaid beta-2.", "免费 beta-2。\n\n付费 alpha-1。"))
+        self.assertFalse(ft._agent_anchors_aligned(
+            "Free alpha-1.\n\nMore on alpha-1.\n\nPaid beta-2.",
+            "免费 beta-2。\n\n详见 beta-2。\n\n付费 alpha-1。"))
+
+    def test_ranking_metric_spacing_is_not_a_model_change(self):
+        src = "Our new classifier improves top-1 accuracy from 70% to 80% on the same benchmark."
+        zh = "在相同的基准测试中，新分类器的 Top 1 准确率从 70% 提高到 80%。"
+        self.assertTrue(ft._whole_translation_complete(src, zh))
+        self.assertFalse(ft._whole_translation_complete(src, zh.replace("Top 1", "Top 5")))
+        self.assertFalse(ft._whole_translation_complete("Test alpha-1 and beta-2.", "测试 alpha-2 和 beta-1。"))
+
+    def test_model_ids_and_links_stay_in_their_translation_units(self):
+        path = self.root / "docs/articles/openai" / f"{self.slug}.en.md"
+        fm, _ = ft.read_body_doc(path)
+        source = ("The default model `alpha-1` includes 200 free requests every month. No credit card is needed.\n\n"
+                  "The premium model `beta-2` requires a paid subscription. Every request is billed to your account.")
+        ft.write_body_doc(path, fm, source)
+        def translation(first, second):
+            return (f"默认模型 `{first}` 每月提供 200 次免费请求，无需绑定信用卡。\n\n"
+                    f"高级模型 `{second}` 需要付费订阅，每次请求都会产生费用并计入你的账户。")
+        swapped = translation("beta-2", "alpha-1")
+        valid = translation("alpha-1", "beta-2")
+        for output, pending in [(swapped, True), (valid, False)]:
+            with mock.patch.object(ai_review, "call_luna", return_value=output):
+                self.assertEqual(self._run(), 0)
+            ledger = ft.load_bodies(self.root / "docs/feeds/bodies.json")
+            self.assertEqual(bool(ft.pending_translation_keys(ledger)), pending)
+            self.assertEqual((path.parent / f"{self.slug}.md").exists(), not pending)
+        rel = next(iter(ledger.values()))["zh_path"]
+        self.assertFalse(ft.translation_qc_pair(self.root, rel)["hard"])
+        zh_fm, _ = ft.read_body_doc(self.root / rel)
+        ft.write_body_doc(self.root / rel, zh_fm, swapped)
+        self.assertTrue(ft.translation_qc_pair(self.root, rel)["hard"])
+        self.assertTrue(ft._whole_translation_complete("Use `foo` and `bar`.", "请使用 `bar` 和 `foo`。"))
+        self.assertFalse(ft._whole_translation_complete(
+            "Model alpha-1 is free.\n\nModel beta-1 is paid.",
+            "beta-1 模型免费。\n\nalpha-1 模型需要付费。"))
+        self.assertFalse(ft._whole_translation_complete(
+            "- [Free](https://a.org/free)\n- [Paid](https://a.org/paid)",
+            "- [免费](https://a.org/paid)\n- [付费](https://a.org/free)"))
+        self.assertFalse(ft._whole_translation_complete(
+            "| `alpha-1` | Free |\n| `beta-2` | Paid |", "| `beta-2` | 免费 |\n| `alpha-1` | 付费 |"))
+
+    def test_short_list_translation_and_day_first_dates(self):
+        path = self.root / "docs/articles/openai" / f"{self.slug}.en.md"
+        fm, _ = ft.read_body_doc(path)
+        src = "This API offers 100 requests per month.\n\n- Sync mode supports batch deployment.\n- Streaming requires a new key."
+        first = "这项接口服务每月为所有用户提供 100 次请求的额度。\n\n- 同步模式支持批量部署。\n- "
+        for last in ("同步模式支持批量部署。", "Streaming requires a new key."):
+            with self.subTest(last=last):
+                ft.write_body_doc(path, fm, src)
+                with mock.patch.object(ai_review, "call_luna", return_value=first + last):
+                    self.assertEqual(self._run(), 0)
+                self.assertTrue(ft.pending_translation_keys(ft.load_bodies(self.root / "docs/feeds/bodies.json")))
+                self.assertFalse((path.parent / (self.slug + ".md")).exists())
+        ft.write_body_doc(path, fm, src + "\n\nAvailable on 30 December 2026 in all regions.")
+        output = first + "流式传输需要新密钥。\n\n所有地区将在 2026 年 12 月 30 日开放使用。"
+        with mock.patch.object(ai_review, "call_luna", return_value=output):
+            self.assertEqual(self._run(), 0)
+        ledger = ft.load_bodies(self.root / "docs/feeds/bodies.json")
+        self.assertFalse(ft.pending_translation_keys(ledger))
+        self.assertFalse(ft.translation_qc_pair(self.root, next(iter(ledger.values()))["zh_path"])["hard"])
+        self.assertTrue(ft._whole_translation_complete("OpenAI API\n\n- Use a new key.\n- Use a new key.",
+                                                       "OpenAI API\n\n- 请使用新密钥。\n- 请使用新密钥。"))
+        self.assertFalse(ft._whole_translation_complete("30 Dec 2026", "2026 年 11 月 30 日"))
 
     def test_missing_luna_never_uses_gemini(self):
         with mock.patch.object(ai_review.requests, "post") as post:
@@ -6714,6 +6978,37 @@ class TestMdHtmlDualRun(unittest.TestCase):
                     self.assertEqual(code.text, self.FENCE_BODY)
 
 
+class TestRetryArticleKeys(unittest.TestCase):
+    def test_single_retry_preserves_sibling_boundaries_and_whole_page_guard(self):
+        url = "https://example.com/updates"
+        html = ("<html><body><article><h1>Recent changes</h1><h2>Other feature</h2><p>"
+                + "The new endpoint accepts batch jobs. " * 10 + "</p><h2>Security updates</h2><p>"
+                + "Change your account settings now. " * 10 + "</p></article></body></html>")
+        first = ft.bodies_key("example", url + "#legacy")
+        for title, expected in (("Other feature", "ok"), ("Unknown feature", "index_page")):
+            with self.subTest(title=title), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                (root / "docs/feeds").mkdir(parents=True)
+                (root / "docs/feeds/articles.json").write_text(json.dumps({
+                    "fields": ["title", "url", "vendor"],
+                    "articles": [[title, url + "#legacy", "example"],
+                                 ["Security updates", url + "#new", "example"]]}), encoding="utf-8")
+                keys = root / "retry.json"
+                keys.write_text(json.dumps([first]), encoding="utf-8")
+                page = mock.Mock(raw=html, ok=True, status_code=200, final_url=url)
+                with mock.patch.object(crawler_llm_intel, "_repo_root", return_value=root), \
+                        mock.patch.object(crawler_llm_intel, "fetch_url", return_value=page) as fetch:
+                    self.assertEqual(crawler_llm_intel.main(["--fetch-bodies", "--no-browser",
+                                                            "--fetch-keys-file", str(keys)]), 0)
+                    fetch.assert_called_once()
+                saved = ft.load_bodies(root / "docs/feeds/bodies.json")
+                self.assertEqual(set(saved), {first})
+                self.assertEqual(saved[first]["en_status"], expected)
+                _, body = ft.read_body_doc(root / saved[first]["en_path"])
+                self.assertNotIn("Security updates", body)
+                self.assertEqual("batch jobs" in body, expected == "ok")
+
+
 class TestIndexHasSlug(unittest.TestCase):
     """阅读器用 articles.json 中的厂商 ID 和 slug 定位 Markdown 文件。
 
@@ -7371,6 +7666,11 @@ class TestFulltextLedgerFetch(unittest.TestCase):
             self.assertEqual(e["zh_status"], "translated")
             self.assertEqual(e["translator"], "agent")
             self.assertEqual(ft.reconcile_translations(Path(d), bodies), 0)  # 幂等
+            e["zh_status"] = ""
+            ft.write_body_doc(Path(d) / e["en_path"], {"url": "https://g/x"}, "Free alpha-1.\n\nPaid beta-2.")
+            ft.write_body_doc(Path(d) / e["zh_path"], {"translator": "agent"}, "免费 beta-2。\n\n付费 alpha-1。")
+            self.assertEqual(ft.reconcile_translations(Path(d), bodies), 0)
+            self.assertEqual(e["zh_status"], "")
 
     def test_iter_article_rows(self):
         with tempfile.TemporaryDirectory() as d:

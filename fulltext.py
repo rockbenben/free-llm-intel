@@ -9970,7 +9970,7 @@ def fetch_bodies(root: Path, rows: list, bodies: dict, *, fetch: Callable,
                  skip: Callable[[str], bool] | None = None,
                  on_result: Callable[[str, str], None] | None = None,
                  on_publication_date: Callable[[str, str], None] | None = None,
-                 limit: int = 0) -> int:
+                 limit: int = 0, fetch_keys: set[str] | None = None) -> int:
     """逐行抓正文写 `.en.md` 并 upsert `bodies`。`fetch(url)->(html,ok,status,final)` 注入。
 
     返回本轮新写/更新的条数。幂等：`only_missing` 时已 `en_status=ok` 的行跳过。
@@ -10024,6 +10024,9 @@ def fetch_bodies(root: Path, rows: list, bodies: dict, *, fetch: Callable,
         if not url or not vendor:
             continue
         key = bodies_key(vendor, url)
+        # Build siblings from the whole index before limiting actual requests.
+        if fetch_keys is not None and key not in fetch_keys:
+            continue
         prev = bodies.get(key, {})
         if prev.get("zh_status") == "translated":
             continue
@@ -10754,6 +10757,10 @@ def translation_qc_pair(root: Path, zh_rel: str, *,
         hard.append("自动译文的 original_title 与原文不一致")
     hard.extend(_translation_code_issues(en, zh, en_fm.get("url", "")))
     hard.extend(_translation_inline_code_issues(en, zh))
+    if fm.get("translator") == "llm" and not _whole_translation_complete(en, zh):
+        hard.append("自动译文段落、结构、数字或模型权益与原文不对应")
+    if fm.get("translator", "agent") == "agent" and not _agent_anchors_aligned(en, zh):
+        hard.append("译文的模型 ID、费用、额度、行内代码或链接与原文错位")
     missing_images = _qc_image_targets(en) - _qc_image_targets(zh)
     if missing_images:
         warn.append(f"请复核 {sum(missing_images.values())} 张原图（译文可能缺图、替代文本括号未转义或使用了本地化图片）")
@@ -10832,7 +10839,7 @@ def translation_qc(root: Path, rel_paths: Iterable[str], *,
 
 
 def reconcile_translations(root: Path, bodies: dict) -> int:
-    """从磁盘吸收译文：某英文源若已有非空 `<slug>.md`，就把 ledger 标 translated。
+    """从磁盘吸收非空且通过关键标识检查的译文。
 
     用于「子代理只写 .md、控制者单点写 ledger」的并发安全收口（避免多进程抢
     bodies.json）。translator 取该 .md frontmatter 里的值（缺省 agent）。
@@ -10853,6 +10860,13 @@ def reconcile_translations(root: Path, bodies: dict) -> int:
         if not _body_identity_matches(key, fm):
             continue
         if body.strip() and strip_page_furniture(body, fm.get("url") or key.split("\t", 1)[1]).strip():
+            if fm.get("translator", "agent") == "agent":
+                source = p.with_suffix(".en.md")
+                try:
+                    if source.is_file() and not _agent_anchors_aligned(read_body_doc(source)[1], body):
+                        continue
+                except (ValueError, OSError):
+                    continue
             if fm.get("translator") != "native":
                 _restore_translation_original_title(root, e, p, indexed_titles)
             e["zh_path"] = rel
@@ -10864,6 +10878,10 @@ def reconcile_translations(root: Path, bodies: dict) -> int:
 
 class EmptyTranslationError(ValueError):
     """译文清洗后没有正文。"""
+
+
+class TranslationAlignmentError(ValueError):
+    """译文中的关键标识与原文不对应。"""
 
 
 def mark_translated(root: Path, bodies: dict, *, key: str, zh_body_md: str,
@@ -10881,9 +10899,13 @@ def mark_translated(root: Path, bodies: dict, *, key: str, zh_body_md: str,
     if not zh_body_md.strip():
         raise EmptyTranslationError("译文清洗后为空")
     zh_path = root / rel
-    if en_fm is None:
-        en_path = root / (e.get("en_path") or "")
-        en_fm = read_body_doc(en_path)[0] if en_path.is_file() else {}
+    if en_fm is None or translator == "agent":
+        en_path = root / e["en_path"] if e.get("en_path") else zh_path.with_suffix(".en.md")
+        source_fm, source = read_body_doc(en_path) if en_path.is_file() else ({}, "")
+        if translator == "agent" and source and not _agent_anchors_aligned(source, zh_body_md):
+            raise TranslationAlignmentError("译文的模型 ID、费用、额度、行内代码或链接与原文错位")
+        if en_fm is None:
+            en_fm = source_fm
     original_title = _body_original_title(root, zh_path, en_fm, indexed_titles)
     if translator == "agent" and zh_path.is_file():
         # 升级译文时保留人工校定过的原题。--zh-file 也可以是尚无 frontmatter 的正文草稿。
@@ -10906,7 +10928,7 @@ def mark_translated(root: Path, bodies: dict, *, key: str, zh_body_md: str,
 # CI 增量翻译（--ai-bodies）：pending 英文正文 → LLM 中文 → .md（translator=llm）
 # ---------------------------------------------------------------------------
 
-#: 正文默认单次上限。机翻调用方另设上限。
+#: 通用有限输入后端的默认字符上限。CI 的整篇 LLM 翻译显式使用 char_cap=0。
 BODY_TRANSLATE_CHAR_CAP = 12_000
 
 #: 正文单轮墙钟预算（秒，`--ai-bodies` / `--mt-bodies` 共用）：到点即停，剩余留 pending。
@@ -11027,6 +11049,206 @@ def _body_part_acceptable(source_parts: tuple[str, list[str], Counter[tuple[str,
             and len(zh_prose) >= max(1, int(len(en_prose) * 0.15)))
 
 
+def _translation_heading_levels(body: str) -> list[int]:
+    """Detect missing or added Markdown headings without comparing translated text."""
+    return [len(m.group(1)) for line in _qc_without_code(body).splitlines()
+            if (m := re.match(r"^ {0,3}(#{1,6})[ \t]+\S", line))]
+
+
+# Ranking metrics such as top-1 / Top 1 are ordinary numeric prose.
+# Inline code remains literal regardless of this distinction.
+_VERSIONED_NAME = re.compile(
+    r"(?<![a-z0-9_-])(?!(?:top|rank)-\d+(?![a-z0-9]|[.-][a-z0-9]))"
+    r"[a-z][a-z0-9]*(?:-[a-z]+)*-v?\d[a-z0-9]*(?:[.-][a-z0-9]+)*", re.I)
+
+
+def _translation_units(body: str) -> list[tuple[str, Counter]]:
+    """Alignment checks only. The model still receives a single unmodified article."""
+    from provider_profiles import _BODY_TOKEN_LEAK_RE, _protect_body_inline
+
+    lines = body.split("\n")
+    fenced, _ = _fence_mask(lines)
+    prose = "\n".join(line if i not in fenced else "" for i, line in enumerate(lines))
+    # Blank lines delimit paragraphs. Contiguous list items and table rows
+    # need their own boundaries, while soft line wraps can vary by language.
+    units = []
+    for block in re.split(r"\n[ \t]*\n+|\n(?=[ \t]*(?:[-+*][ \t]+|\d+[.)][ \t]+|\||#{1,6}[ \t]+))", prose):
+        if not block.strip():
+            continue
+        masked, protected = _protect_body_inline(block)
+        text = _BODY_TOKEN_LEAK_RE.sub("", masked).strip()
+        anchors = Counter((kind, value) for kind, value in protected if kind != "html")
+        anchors.update(("id", value.lower()) for value in _VERSIONED_NAME.findall(text))
+        if text or anchors:
+            units.append((text, anchors))
+    return units
+
+
+def _model_offers_aligned(source: str, translated: str) -> bool:
+    """Compare unambiguous assertions, not the order of models in a sentence."""
+    if not _VERSIONED_NAME.search(source):
+        return True
+    from ops.recurring import model_offer_facts
+    from provider_profiles import _BODY_INLINE_RE
+
+    def facts(body):
+        lines = body.splitlines()
+        fenced, _ = _fence_mask(lines)
+        prose = "\n".join(line for i, line in enumerate(lines) if i not in fenced)
+        # Keep visible labels and inline model literals. A filename or URL
+        # parameter next to a price is not a model mentioned by the author.
+        prose = _BODY_INLINE_RE.sub(
+            lambda m: " " if m["target"] or m["autolink"] or m["url"] or m["html"] else m[0], prose)
+        return model_offer_facts(prose, _VERSIONED_NAME)
+
+    original, output = facts(source), facts(translated)
+    # Compare the same dimension. Reflow can put prices and request counts
+    # in different clauses, and a model may have several pricing tiers.
+    for key in original.keys() & output.keys():
+        expected, actual = original[key], output[key]
+        if expected.isdisjoint(actual) or (len(expected) == len(actual) and expected != actual):
+            return False
+    return True
+
+
+def _agent_anchors_aligned(source: str, translated: str) -> bool:
+    """Allow editorial reflow while checking identifier loss and inversion."""
+    if not _model_offers_aligned(source, translated):
+        return False
+
+    def groups(body):
+        literals, units, identifiers = set(), [], []
+        for text, anchors in _translation_units(body):
+            group = []
+            for kind, value in anchors.elements():
+                # Markdown styling can change during human review.
+                literal = value.strip("\x60")
+                if kind == "code" and _VERSIONED_NAME.fullmatch(literal):
+                    kind, value = "id", literal.lower()
+                    literals.add(value)
+                # Prose, captions and references can move as a whole. Compare
+                # link destinations in tables and link-only list items.
+                if kind in {"code", "id"} or (kind == "link" and (
+                        text.startswith("|") or re.fullmatch(r"(?:[-+*]|\d+[.)])\s+\[.*\]\(\)", text))):
+                    group.append((kind, value))
+            if group:
+                units.append(group)
+                ids = Counter(value for kind, value in group if kind == "id")
+                if ids:
+                    identifiers.append((text, ids))
+        return units, identifiers, literals
+
+    original, left, literal_ids = groups(source)
+    output, right, _ = groups(translated)
+    before = Counter(v for _, row in left for v in row.elements())
+    after = Counter(v for _, row in right for v in row.elements())
+    # A shared introduction or recap can make all occurrence ranges
+    # overlap. Check permutations of the individual model-bearing rows
+    # before falling back to the more permissive reflow check below.
+    if before == after and len(left) == len(right):
+        source_rows = [frozenset(row.items()) for _, row in left]
+        target_rows = [frozenset(row.items()) for _, row in right]
+        if source_rows != target_rows and Counter(source_rows) == Counter(target_rows):
+            # A split and a merge can permute paragraph shapes while every
+            # identifier still appears in its original reading order.
+            # Read the text directly. Counter.elements() groups repeats and
+            # the masking step processes inline code before prose.
+            def reading_order(body):
+                return [name.lower() for name in _VERSIONED_NAME.findall(body) if name.lower() in before]
+            if reading_order(source) != reading_order(translated):
+                return False
+    missing = before.keys() - after.keys()
+    # A literal may acquire its full namespace (e.g. a region prefix).
+    # Changing Markdown emphasis or omitting a repeated mention is fine.
+    for lost in missing & literal_ids:
+        if not any(name.endswith("-" + lost) for name in before.keys() & after.keys()):
+            return False
+    # For prose, compare versioned names in corresponding identifier-bearing
+    # units. Ignore translated suffixes (GPT-4-based) and ambiguous reflow.
+    surplus = after - before
+    if missing and surplus and len(left) == len(right):
+        for (text, src), (_, dst) in zip(left, right):
+            removed, added = src - dst, dst - src
+            if len(removed) != 1 or len(added) != 1:
+                continue
+            old, new = next(iter(removed)), next(iter(added))
+            if old not in missing or new not in surplus:
+                continue
+            if (old in new or new in old) and re.findall(r"\d+", old) == re.findall(r"\d+", new):
+                continue
+            # Plain size labels such as a parameter count in billions are
+            # ambiguous within one family. Code literals were checked above.
+            if (old.split("-")[0] == new.split("-")[0]
+                    and all(re.search(r"\d+[bmk]$", name) for name in (old, new))
+                    and not re.search(r"\b(?:free|paid|pricing|costs?|subscription)\b", text, re.I)):
+                continue
+            return False
+
+    # A definite inversion means all mentions of A precede B in the source,
+    # but every B precedes every A in the translation.
+    end = {a: i for i, group in enumerate(original) for a in group}
+    first, last = {}, {}
+    for i, group in enumerate(output):
+        for anchor in group:
+            first.setdefault(anchor, i)
+            last[anchor] = i
+    completed, seen = {}, set()
+    for i, group in enumerate(original):
+        for anchor in group:
+            if anchor not in seen and anchor in last and last[anchor] < completed.get(anchor[0], -1):
+                return False
+            seen.add(anchor)
+        for anchor in group:
+            if end[anchor] == i and anchor in first:
+                kind = anchor[0]
+                completed[kind] = max(first[anchor], completed.get(kind, -1))
+    return True
+
+
+def _whole_translation_complete(source: str, translated: str) -> bool:
+    if (not _model_offers_aligned(source, translated)
+            or _translation_heading_levels(source) != _translation_heading_levels(translated)
+            or _qc_table_shapes(source) != _qc_table_shapes(translated)):
+        return False
+    original, output = _translation_units(source), _translation_units(translated)
+    if len(original) != len(output):
+        return False
+
+    def numbers(text):
+        # Allow word-order changes within each paragraph but preserve multiplicity.
+        # Anchor the month to a date so that an ordinary "may" stays prose.
+        text = re.sub(r"(?<![\w.-])(\d{1,2})(?:st|nd|rd|th)?\s+(" + _MONTHS + r")\b(?=\.?,?\s+\d{4}\b)",
+                      lambda m: f"{m[1]} {_MONTH_EN[m[2][:3].lower()]}", text, flags=re.I)
+        text = re.sub(r"\b" + _MONTHS + r"(?=\.?\s+(?:\d{1,2}|[12]\d{3})\b)",
+                      lambda m: str(_MONTH_EN[m[0][:3].lower()]), text, flags=re.I)
+        return Counter(re.findall(r"\d+(?:[.,]\d+)*%?", text.replace("％", "%")))
+
+    seen = {}
+    for (en, en_anchors), (zh, zh_anchors) in zip(original, output):
+        if en_anchors != zh_anchors or numbers(en) != numbers(zh):
+            return False
+        # Short instructions often occupy a single list item. Leave product
+        # names and table labels alone, and allow repeated identical sources.
+        source_text = re.sub(r"^(?:[-+*]|\d+[.)])\s+", "", en)
+        target_text = re.sub(r"^(?:[-+*]|\d+[.)])\s+", "", zh)
+        words = re.findall(r"[A-Za-z]+", source_text)
+        short_prose = len(words) >= 3 and any(w.islower() for w in words)
+        if (len(en) >= 100 or short_prose) and _LATIN.search(en):
+            if source_text == target_text and not _CJK.search(en):
+                return False
+            if seen.setdefault((target_text, frozenset(zh_anchors.items())), source_text) != source_text:
+                return False
+        if len(en) >= 100 and _LATIN.search(en):
+            if len(zh) < len(en) * 0.2:
+                return False
+            # Long prose may have no paragraph breaks or figures. Flag a large
+            # loss of sentence boundaries even if the response ended normally.
+            sentences = len(re.findall(r"[.!?]+(?=\s|$)", en))
+            if sentences >= 6 and len(re.findall(r"[。！？!?]+|\.(?=\s|$)", zh)) * 2 <= sentences:
+                return False
+    return True
+
+
 def translate_bodies_llm(root: Path, bodies: dict, translate: Callable, *,
                          today: str, limit: int = 0, save: Callable = None,
                          flush_every: int = 10,
@@ -11039,7 +11261,8 @@ def translate_bodies_llm(root: Path, bodies: dict, translate: Callable, *,
 
     幂等：只动 `pending_translation_keys`（英文 ok 且未 translated）；已译的绝不重译。
     `limit`（>0）封顶本次最多开译几篇。`budget_seconds`（>0）给整轮设墙钟截止：
-    在篇与块之间检查，到点即停。超过 char_cap 时，chunk_chars > 0 允许分块并逐块验收。
+    在篇与块之间检查，到点即停。char_cap=0 表示整篇请求，不设本地字符阈值，保留结构校验。
+    有限输入后端超过 char_cap 时才可按 chunk_chars 分块。
     不产半成品：正文取不到 / 超长 / 调用抛错 / 任一块失败 / 输出校验不过，整篇留 pending，
     绝不写残篇。给定 `save` 时每 `flush_every` 篇落一次 ledger（中断也保住已完成项）。
     返回本轮新译篇数。
@@ -11065,7 +11288,9 @@ def translate_bodies_llm(root: Path, bodies: dict, translate: Callable, *,
                    "chunked": 0, "budget": 0, "errors": [], "failed_keys": []})
     deadline = (time.monotonic() + budget_seconds
                 if budget_seconds > 0 else None)
-    allow_chunks = chunk_chars > 0
+    whole_article = char_cap == 0
+    allow_chunks = not whole_article and chunk_chars > 0
+    strict_structure = whole_article or allow_chunks
     for idx, key in enumerate(keys):
         if deadline is not None and time.monotonic() >= deadline:
             if st is not None:
@@ -11088,7 +11313,7 @@ def translate_bodies_llm(root: Path, bodies: dict, translate: Callable, *,
                 st["no_en"] += 1
             continue
         chunks = [en_body]
-        if len(en_body) > char_cap:
+        if not whole_article and len(en_body) > char_cap:
             if not allow_chunks:
                 if st is not None:
                     st["over_cap"] += 1    # 不分块后端：超长留 pending，交机翻/本地 agent
@@ -11111,7 +11336,7 @@ def translate_bodies_llm(root: Path, bodies: dict, translate: Callable, *,
             for chunk in chunks:
                 if deadline is not None and time.monotonic() >= deadline:
                     raise BodyBudgetExpired("正文墙钟预算耗尽")
-                source_parts = _body_parts(chunk) if allow_chunks else None
+                source_parts = _body_parts(chunk) if strict_structure else None
                 if source_parts is not None and not (_LATIN.search(source_parts[0])
                                                       or _CJK.search(source_parts[0])):
                     parts.append(chunk)
@@ -11121,8 +11346,8 @@ def translate_bodies_llm(root: Path, bodies: dict, translate: Callable, *,
                     zh_part = raw or ""
                 else:
                     zh_part = _clean_llm_translation(
-                        raw, unwrap=not (allow_chunks and _MARKDOWN_FENCE_RE.match(chunk.split("\n", 1)[0])))
-                if allow_chunks and not _body_part_acceptable(source_parts, zh_part):
+                        raw, unwrap=not (strict_structure and _MARKDOWN_FENCE_RE.match(chunk.split("\n", 1)[0])))
+                if strict_structure and not _body_part_acceptable(source_parts, zh_part):
                     break
                 parts.append(zh_part)
             if allow_chunks and deadline is not None and time.monotonic() >= deadline:
@@ -11145,9 +11370,12 @@ def translate_bodies_llm(root: Path, bodies: dict, translate: Callable, *,
                     st["errors"].append(f"{type(exc).__name__}: {str(exc)[:180]}")
             continue
         zh = "\n\n".join(parts)
+        if whole_article:
+            zh = strip_page_furniture(zh, key.partition("\t")[2]).strip("\n")
         accepted = (bool(parts) and len(parts) == len(chunks) and zh != "\n\n".join(chunks)
-                    if allow_chunks else _translation_acceptable(en_body, zh))
-        if not accepted or _translation_code_issues(en_body, zh, en_fm.get("url", "")):
+                    if strict_structure else _translation_acceptable(en_body, zh))
+        if (not accepted or _translation_code_issues(en_body, zh, en_fm.get("url", ""))
+                or (whole_article and not _whole_translation_complete(en_body, zh))):
             if st is not None:
                 st["rejected"] += 1
                 st["failed_keys"].append(key)

@@ -70,6 +70,8 @@ MAX_TOKENS = 4096
 # 正文翻译（--ai-bodies）走纯文本通路，输出是整篇中文 markdown，比 JSON 结构化
 # 结果长得多，单独放宽输出上限；仍受免费层单次响应体量约束。
 BODY_MAX_TOKENS = 8192
+# https://developers.openai.com/api/docs/models/gpt-6-luna (2026-12-26)
+LUNA_MAX_OUTPUT_TOKENS = 128_000
 PAGE_CHAR_BUDGET = 18_000      # 单个来源页送给模型的最大字符数
 TOTAL_CHAR_BUDGET = 60_000     # 单厂商总预算
 
@@ -192,6 +194,10 @@ short 是一句话额度摘要，tip 是一句话防扣费提示；注册页 / �
 
 class AiReviewError(RuntimeError):
     """AI 核查失败（网络、格式或证据校验不过）；调用方应保留旧快照以便下次重试。"""
+
+
+class AiReviewOutputLimit(AiReviewError):
+    """The API explicitly stopped at its output token limit; no partial result."""
 
 
 class AiReviewAbort(AiReviewError):
@@ -349,6 +355,8 @@ def call_luna(prompt: str, *, system: str, max_tokens: int = BODY_MAX_TOKENS,
     try:
         choice = resp.json()["choices"][0]
         text = choice["message"]["content"]
+        if choice["finish_reason"] == "length":
+            raise AiReviewOutputLimit("Luna 输出达到 token 上限，未完成")
         if choice["finish_reason"] != "stop" or not isinstance(text, str) or not text.strip():
             raise AiReviewError("Luna 输出为空或未完成")
     except (ValueError, KeyError, TypeError, IndexError) as exc:
